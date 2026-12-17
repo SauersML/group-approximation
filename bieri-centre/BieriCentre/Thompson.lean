@@ -156,7 +156,7 @@ lemma nat_ne_half (k j : ℕ) : (k : ℚ) ≠ (j : ℚ) - 1 / 2 := by
   have h2 : 2 * k + 1 = 2 * j := by exact_mod_cast h1
   omega
 
-/-- (F0) Splitting the leaves `i < j` in either order gives the same. -/
+/-- Splitting the leaves `i < j` in either order gives the same. -/
 theorem mu_comm {i j : ℕ} (h : i < j) : mu i * mu (j + 1) = mu j * mu i := by
   have hij : (i : ℚ) + 1 ≤ j := by exact_mod_cast h
   have hj : ((j + 1 : ℕ) : ℚ) = (j : ℚ) + 1 := Nat.cast_succ j
@@ -259,7 +259,7 @@ lemma Forest.strip {m n : ℕ} {e : ℚ ≃o ℚ} (h : Forest m n e) {i : ℕ} (
   · exact ⟨n, 1, e', .refl, he', by rw [mul_one, heq]⟩
   · exact ⟨n + 1, mu j, e', .single hj1 hj2, he', heq⟩
 
-/-- (F1) Two forests with the same roots have a common refinement. -/
+/-- Two forests with the same roots have a common refinement. -/
 theorem Forest.ore {m N N' : ℕ} {e e' : ℚ ≃o ℚ} (he : Forest m N e) (he' : Forest m N' e') :
     ∃ (M : ℕ) (a a' : ℚ ≃o ℚ), Forest N M a ∧ Forest N' M a' ∧ e * a = e' * a' := by
   induction he' with
@@ -299,7 +299,7 @@ lemma Marked.mul {n : ℕ} {b h : ℚ ≃o ℚ} (hb : Marked 1 b) (hh : Marked n
   rw [h1]
   exact hbe.trans ha
 
-/-- (F2) Two marked partitions into the same number of intervals differ by an element of F. -/
+/-- Two marked partitions into the same number of intervals differ by an element of F. -/
 lemma Marked.div {n : ℕ} {h h' : ℚ ≃o ℚ} (hh : Marked n h) (hh' : Marked n h') :
     Marked 1 (h' * h⁻¹) := by
   obtain ⟨N, e, he, hhe⟩ := hh
@@ -322,7 +322,7 @@ lemma Marked.split {n : ℕ} {h : ℚ ≃o ℚ} (hh : Marked n h) {i : ℕ} (h1 
   rw [mul_assoc, ← heq, ← mul_assoc]
   exact hhe.trans ha
 
-/-- (F4) Joining the intervals with the numbers `i` and `i + 1`. -/
+/-- Joining the intervals with the numbers `i` and `i + 1`. -/
 lemma Marked.merge {n : ℕ} {h : ℚ ≃o ℚ} (hh : Marked (n + 1) h) {i : ℕ} (h1 : 1 ≤ i)
     (h2 : i ≤ n) : Marked n (h * (mu i)⁻¹) := by
   obtain ⟨N, e, he, hhe⟩ := hh
@@ -337,7 +337,7 @@ lemma Marked.refine {n N : ℕ} {h e : ℚ ≃o ℚ} (hh : Marked n h) (he : For
   | refl => rwa [mul_one]
   | split _ h1 h2 ih => rw [← mul_assoc]; exact ih.split h1 h2
 
-/-- (F7) Two marked partitions have a common refinement. -/
+/-- Two marked partitions have a common refinement. -/
 theorem Marked.common {n n' : ℕ} {h h' : ℚ ≃o ℚ} (hh : Marked n h) (hh' : Marked n' h') :
     ∃ (M : ℕ) (e e' : ℚ ≃o ℚ), Forest n M e ∧ Forest n' M e' ∧ h * e = h' * e' := by
   obtain ⟨N, e, he, hhe⟩ := hh
@@ -406,7 +406,7 @@ lemma mem_mids {n : ℕ} {h : ℚ ≃o ℚ} {x : ℚ} :
     x ∈ mids n h ↔ ∃ k : ℕ, 1 ≤ k ∧ k ≤ n ∧ h ((k : ℚ) - 1 / 2) = x := by
   simp only [mids, Finset.mem_image, Finset.mem_Icc, and_assoc]
 
-/-- (F3) A split adds the midpoint to the break points. -/
+/-- A split adds the midpoint to the break points. -/
 lemma breaks_split {n i : ℕ} (h : ℚ ≃o ℚ) (h1 : 1 ≤ i) (h2 : i ≤ n) :
     breaks (n + 1) (h * mu i) = insert (h ((i : ℚ) - 1 / 2)) (breaks n h) := by
   ext x
@@ -425,7 +425,7 @@ lemma breaks_split {n i : ℕ} (h : ℚ ≃o ℚ) (h1 : 1 ≤ i) (h2 : i ≤ n) 
       · exact ⟨k, hk1, by omega, by rw [RelIso.mul_apply, mu_nat_lt hk]⟩
       · exact ⟨k + 1, by omega, by omega, by rw [RelIso.mul_apply, mu_nat_succ hk]⟩
 
-/-- (F3) The other midpoints stay midpoints. -/
+/-- The other midpoints stay midpoints. -/
 lemma mids_split {n i : ℕ} {h : ℚ ≃o ℚ} {x : ℚ} (hx : x ∈ mids n h)
     (hxi : x ≠ h ((i : ℚ) - 1 / 2)) : x ∈ mids (n + 1) (h * mu i) := by
   obtain ⟨k, hk1, hk2, rfl⟩ := mem_mids.mp hx
@@ -451,29 +451,6 @@ lemma Forest.breaks_subset {n N : ℕ} {e : ℚ ≃o ℚ} (he : Forest n N e) (h
   | split _ h1 h2 ih =>
     rw [← mul_assoc, breaks_split _ h1 h2]
     exact ih.trans (Finset.subset_insert _ _)
-
-/-- (F6), first part: a midpoint of `h` that is a break point of a refinement is split there. -/
-theorem Forest.split_of_mem {n N : ℕ} {e : ℚ ≃o ℚ} (he : Forest n N e) {h : ℚ ≃o ℚ} {i : ℕ}
-    (h1 : 1 ≤ i) (h2 : i ≤ n) (hm : h ((i : ℚ) - 1 / 2) ∈ breaks N (h * e)) :
-    ∃ e', Forest (n + 1) N e' ∧ e = mu i * e' := by
-  rcases he.head_or h1 h2 with h3 | ⟨j, _, _, _, hj, _, _⟩
-  · exact h3
-  · obtain ⟨k, _, _, hk⟩ := mem_breaks.mp hm
-    rw [RelIso.mul_apply] at hk
-    have h4 : e (k : ℚ) = (i : ℚ) - 1 / 2 := h.injective hk
-    exact absurd (e.injective (h4.trans hj.symm)) (nat_ne_half k j)
-
-/-- (F6), second part: a refinement that splits no interval is trivial. -/
-theorem Forest.trivial_of_disjoint {n N : ℕ} {e : ℚ ≃o ℚ} (he : Forest n N e) {h : ℚ ≃o ℚ}
-    (hd : ∀ x ∈ mids n h, x ∉ breaks N (h * e)) : n = N ∧ e = 1 := by
-  rcases he.le.lt_or_eq with hlt | heq
-  · obtain ⟨i, e', h1, h2, he', rfl⟩ := he.head hlt
-    refine absurd ?_ (hd (h ((i : ℚ) - 1 / 2)) (mem_mids.mpr ⟨i, h1, h2, rfl⟩))
-    rw [← mul_assoc]
-    refine he'.breaks_subset (h * mu i) ?_
-    rw [breaks_split h h1 h2]
-    exact Finset.mem_insert_self _ _
-  · exact ⟨heq, he.eq_one heq.ge⟩
 
 /-- A forest is determined by its values at the ends of its leaves. -/
 theorem Forest.ext_breaks (d : ℕ) : ∀ {m n : ℕ} {e t : ℚ ≃o ℚ}, n = m + d → Forest m n e →
@@ -526,7 +503,7 @@ theorem exists_breaks (E : Finset ℚ) (hE : ∀ x ∈ E, x ∈ omegaSet) :
       exact he'.breaks_subset h' ha
     · exact he.breaks_subset h (hs hx)
 
-/-- (F8) Directly below a point of `omegaSet` there are points of `omegaSet`. -/
+/-- Directly below a point of `omegaSet` there are points of `omegaSet`. -/
 theorem omega_left {c : ℚ} (hc : c ∈ omegaSet) (E : Finset ℚ) (hE : ∀ x ∈ E, x ∈ omegaSet) :
     ∃ y ∈ omegaSet, y < c ∧ ∀ x ∈ E, x < c → x < y := by
   obtain ⟨n, h, hh, hsub⟩ := exists_breaks (insert c E) fun x hx => by
@@ -555,7 +532,7 @@ theorem omega_infinite : omegaSet.Infinite := by
     omega_left h1 hfin.toFinset fun x hx => hfin.mem_toFinset.mp hx
   exact lt_irrefl y (hall y (hfin.mem_toFinset.mpr hy) hlt)
 
-/-- (F10) An element of F that fixes all points of `omegaSet` is trivial. -/
+/-- An element of F that fixes all points of `omegaSet` is trivial. -/
 theorem thompson_eq_one {b : ℚ ≃o ℚ} (hb : b ∈ thompson) (hfix : ∀ x ∈ omegaSet, b x = x) :
     b = 1 := by
   obtain ⟨N, e, he, hbe⟩ := mem_thompson.mp hb
@@ -627,7 +604,7 @@ lemma omega_move (T : Finset ℚ) (hT : ∀ x ∈ T, x ∈ omegaSet) {y z : ℚ}
     · rw [← hb2]
       exact RelIso.inv_apply_self _ _
 
-/-- (F9) Finite subsets of `omegaSet` with the same number of members can be moved to each
+/-- Finite subsets of `omegaSet` with the same number of members can be moved to each
 other. -/
 theorem omega_trans (S : Finset ℚ) : ∀ S' : Finset ℚ, (∀ x ∈ S, x ∈ omegaSet) →
     (∀ x ∈ S', x ∈ omegaSet) → S.card = S'.card →
@@ -731,14 +708,14 @@ lemma marked_mirror {n : ℕ} {h : ℚ ≃o ℚ} (hh : Marked n h) : Marked n (m
   rw [mirror_mul]
   exact forest_mirror hhe
 
-/-- (F11) The mirror `x ↦ 1 - x` preserves `omegaSet`. -/
+/-- The mirror `x ↦ 1 - x` preserves `omegaSet`. -/
 theorem omega_mirror {x : ℚ} (hx : x ∈ omegaSet) : 1 - x ∈ omegaSet := by
   obtain ⟨n, h, hh, hx⟩ := hx
   obtain ⟨k, hk1, hk2, rfl⟩ := mem_breaks.mp hx
   refine ⟨n, mirror 1 n h, marked_mirror hh, mem_breaks.mpr ⟨n - k, by omega, by omega, ?_⟩⟩
   rw [mirror_apply, Nat.cast_sub hk2.le, sub_sub_cancel, Nat.cast_one]
 
-/-- (F11) The mirror `x ↦ 1 - x` preserves Thompson's group F. -/
+/-- The mirror `x ↦ 1 - x` preserves Thompson's group F. -/
 theorem thompson_mirror {b : ℚ ≃o ℚ} (hb : b ∈ thompson) :
     ∃ b' ∈ thompson, ∀ x, b' x = 1 - b (1 - x) :=
   ⟨mirror 1 1 b, mem_thompson.mpr (marked_mirror (mem_thompson.mp hb)), fun x => by rw [mirror_apply, Nat.cast_one]⟩

@@ -24,8 +24,8 @@ after Corollary 2, verbatim:
 (Corollary 2, just above it: "Every Q-linear group of type (FP)_∞ has finitely
 generated centre.")
 
-The theorem below answers it: no. For every prime number `p` there is a group
-of type (FP)_∞ whose centre is isomorphic to the additive group `ℤ[1/p]`, and
+The theorem below answers it: no. For every integer `n ≥ 2` there is a group
+of type (FP)_∞ whose centre is isomorphic to the additive group `ℤ[1/n]`, and
 this centre is not finitely generated.
 
 ## Vocabulary
@@ -48,8 +48,7 @@ generated module), `CategoryTheory.ProjectiveResolution` and
 * The question is about type (FP)_∞, and so is the answer. The questions
   whether a group of type FP or of type F can have a centre that is not
   finitely generated are not touched. For type F this is Question 2.5 in
-  I. Belegradek, arXiv:1208.5220. Our searches up to 2026-12-16 found no
-  answer to either.
+  I. Belegradek, arXiv:1208.5220.
 * The group lives in the lowest universe `Type`. This loses nothing: a group of
   type (FP)_∞ is finitely generated, so it is countable and has a copy there.
 * Nothing is assumed from the literature.
@@ -85,15 +84,15 @@ def IsFPInfinity (G : Type) [Group G] : Prop :=
 -- END SHARED BLOCK
 
 /-- **Answer to Bieri's question of 1980: no.** It is not true that every group
-of type (FP)_∞ has a finitely generated centre. More exactly, for every prime
-number `p` there is a group of type (FP)_∞ whose centre is isomorphic to the
-additive group of the ring `ℤ[1/p]`, and this centre is not finitely
+of type (FP)_∞ has a finitely generated centre. More exactly, for every integer
+`n ≥ 2` there is a group of type (FP)_∞ whose centre is isomorphic to the
+additive group of the ring `ℤ[1/n]`, and this centre is not finitely
 generated. -/
 theorem main_result :
     (¬ ∀ (G : Type) [Group G], IsFPInfinity G → (Subgroup.center G).FG) ∧
-    ∀ p : ℕ, p.Prime → ∃ (G : Type) (_ : Group G),
+    ∀ n : ℕ, 2 ≤ n → ∃ (G : Type) (_ : Group G),
       IsFPInfinity G ∧
-      Nonempty (Subgroup.center G ≃* Multiplicative (Localization.Away (p : ℤ))) ∧
+      Nonempty (Subgroup.center G ≃* Multiplicative (Localization.Away (n : ℤ))) ∧
       ¬ (Subgroup.center G).FG := by
   sorry
 

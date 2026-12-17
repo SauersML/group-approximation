@@ -1,203 +1,172 @@
 # A group of type (FP)_∞ whose centre is not finitely generated
 
-A group is of type (FP)_∞ if the trivial module ℤ over its integral group ring
-has a resolution by finitely generated projective modules. This is a strong
-finiteness property; for instance, such a group is finitely generated. R. Bieri
-asked in 1980 whether the centre of such a group is always finitely generated.
-The answer is no: for every prime number `p` there is a group of type (FP)_∞
-whose centre is isomorphic to the additive group of ℤ[1/p].
+R. Bieri wrote in 1980 (*A connection between the integral homology and the centre of a rational
+linear group*, Math. Z. 170 (1980), 263-266, page 264, first comment after Corollary 2):
 
-**This is a short step from print.** H. Abels and K. S. Brown (1987) have, for every `n`, a
-group of type F_n with centre ℤ[1/p]. S. Witzel and M. C. B. Zaremsky
-([arXiv:1405.5491](https://arxiv.org/abs/1405.5491)) glue these groups into one group with
-the help of Thompson's group F and show how to get type F_∞. If one never splits the first
-and the last index in their construction, the centre ℤ[1/p] survives, and type F_∞ follows
-from their Propositions 5.9 and 8.3 and Theorem 7.3. That gives even a stronger answer than
-the theorem here, in about ten lines. We found nobody who had said it.
+> 1) It would be highly interesting to know whether in fact every group of type (FP)_∞ has
+> finitely generated centre.
 
-**What this package adds.** A proof, checked by Lean, that quotes none of these theorems. It
-is for another group and for type (FP)_∞, the type in the question.
+The answer is no.
 
-**What stays open.** The result says nothing about groups of type FP or of type F
-(those with a finite classifying space). Whether a group of type F can have a
-centre that is not finitely generated is Question 2.5 in I. Belegradek, *Obstructions to
-nonpositive curvature for open manifolds* (2012, [arXiv:1208.5220](https://arxiv.org/abs/1208.5220),
-Proc. London Math. Soc. 109 (2014), 763-784); it is not answered here. As is explained there, the
-centre is finitely generated if a group of type FP is elementary amenable, or linear over a field
-of characteristic zero. For type FP we know no place where the question is printed. We found no
-answer to either. The group below contains Thompson's group F, so it has infinite cohomological
-dimension.
+A group is of type (FP)_∞ if the trivial module ℤ has a resolution by finitely generated projective
+modules over the group ring. Such a group is finitely generated, and so are all its homology groups
+with coefficients in ℤ. If it is linear over ℚ, then its centre is finitely generated too; this is
+Bieri's Corollary 2. The example shows that linearity cannot be left out there. For groups that are
+only finitely presented much more was known: A. Ould Houcine (J. Algebra 307 (2007), 1-23) has one
+whose centre contains every countable abelian group.
 
-## The question
+With the results of S. Witzel and M. C. B. Zaremsky the answer is about ten lines away; we found
+nobody who had said it. What this package adds is a complete proof, checked by Lean, that quotes
+none of these results.
 
-R. Bieri, *A connection between the integral homology and the centre of a
-rational linear group*, Math. Z. 170 (1980), 263-266, page 264, first comment
-after Corollary 2:
+## The theorem
 
-> 1) It would be highly interesting to know whether in fact every group of type
-> (FP)_∞ has finitely generated centre.
+For every integer `n ≥ 2` there is a group of type (FP)_∞ whose centre is isomorphic to the additive
+group of the ring ℤ[1/n]. This centre is not finitely generated.
 
-Corollary 2 there says that every ℚ-linear group of type (FP)_∞ has a finitely
-generated centre. So the group below is not linear over ℚ.
+```lean
+theorem main_result :
+    (¬ ∀ (G : Type) [Group G], IsFPInfinity G → (Subgroup.center G).FG) ∧
+    ∀ n : ℕ, 2 ≤ n → ∃ (G : Type) (_ : Group G),
+      IsFPInfinity G ∧
+      Nonempty (Subgroup.center G ≃* Multiplicative (Localization.Away (n : ℤ))) ∧
+      ¬ (Subgroup.center G).FG
+```
 
-The question is from 1980: the paper was printed in that year, and we read this page of
-it. We know no earlier print. The Kourovka Notebook has three other questions of Bieri on type
-(FP)_∞ from its 6th issue of 1978 (6.3, 6.4 and 6.5), but not this one. Bieri's lecture notes
-*Homological dimension of discrete groups* (Queen Mary College, 1976, second edition 1981) we
-did not see.
+[`Challenge.lean`](BieriCentre/Challenge.lean) states this with Mathlib and one definition:
+`IsFPInfinity G` says that the trivial module has a projective resolution in which every module is
+finitely generated, as on page 264 of Bieri's paper. Nothing is assumed from the literature.
+
+## The idea and the steps
+
+In a group of upper triangular matrices whose first and last diagonal entries are 1, the entry in the
+upper right corner is central. For matrices of a fixed size over ℤ[1/n] this group is not of type
+(FP)_∞, by Bieri's Corollary 2. So we take infinitely many rows and columns and let Thompson's group F
+move them.
+
+Let Ω be the set of dyadic numbers strictly between 0 and 1. Take the matrices over ℤ[1/n] with rows
+and columns indexed by Ω that differ from the identity in finitely many places, are upper triangular
+and have powers of `n` on the diagonal. F permutes the indices and keeps their order. Fix `a < c` in
+Ω. The group consists of all products of such a matrix and an element of F that fix the basis vector
+`e_a` and the coordinate function with index `c`.
+
+1. **Centre.** It consists of the matrices `1 + r E_{a,c}` with `r` in ℤ[1/n].
+2. **Finite matrices.** Type FP_k for all `k` passes to extensions and to ascending HNN extensions. So
+   the groups of triangular matrices of finite size, without the condition on the corners, have it.
+3. **General position.** Let Γ(C,Q) be the group of the products that fix the coordinate functions with
+   index in `C` and the basis vectors with index in `Q`; ours is Γ({c},{a}). It acts on a complex of
+   lists of vectors in echelon form, and this reduces Γ(C,Q) to the groups Γ(S,S).
+4. **Cubes.** Γ(S,S) acts on a complex of cubes. Its points are pairs of a dyadic subdivision that
+   contains `S` and a coset of a group of finite matrices; an edge splits one interval. The part with
+   at most `r` intervals has finitely many orbits and is exact up to a degree that grows with `r`.
+
+Steps 3 and 4 use the criterion for actions that is stated below.
 
 ## What this builds on
 
-**The question and its notions.** The question is Robert Bieri's. The finiteness types
-(FP)_n and the first theorems about them are due to Bieri and to the earlier authors cited in
-that paper; that every ℚ-linear group of type (FP)_∞ has a finitely generated centre is
-Corollary 2 there.
+**The matrix groups** with 1 in both corners are due to H. Abels
+([1979](https://doi.org/10.1017/CBO9781107325449.008)). H. Abels and K. S. Brown (*Finiteness
+properties of solvable S-arithmetic groups: an example*, J. Pure Appl. Algebra 44 (1987), 77-83) showed that over ℤ[1/p], `p` a prime number, their finiteness grows
+with the size; so for every `k` a group of type F_k with centre ℤ[1/p] was known. The centre is written
+out by R. Bieri, Y. Cornulier, L. Guyot and R. Strebel ([2014](https://arxiv.org/abs/1010.0271)).
+Triangular matrices indexed by a dense order are due to D. H. McLain
+([1954](https://doi.org/10.1017/S0305004100029819)), and in general to M. Droste and R. Göbel
+([1995](https://doi.org/10.1017/S0305004100073291)).
 
-**The matrix groups.** Groups of upper triangular matrices over ℤ[1/p] whose first and last
-diagonal entries are 1 are due to Herbert Abels (*An example of a finitely presented solvable
-group*, in: Homological Group Theory, London Math. Soc. Lecture Note Ser. 36, 1979). H. Abels and
-K. S. Brown (*Finiteness
-properties of solvable S-arithmetic groups: an example*, J. Pure Appl. Algebra 44 (1987),
-77-83) showed how their finiteness properties grow with the size of the matrices. So there
-was, for every `n`, a group of type F_n with centre ℤ[1/p]; none of these is of type F_∞.
-We did not open that paper; we know its theorem from Theorem 7.3 of the paper of Witzel and
-Zaremsky below. That the centre is ℤ[1/p] is written out in R. Bieri, Y. Cornulier, L. Guyot
-and R. Strebel, *Infinite presentability of groups and condensation*, J. Inst. Math. Jussieu
-13 (2014), 811-848, [arXiv:1010.0271](https://arxiv.org/abs/1010.0271).
+**Matrices and Thompson's group together** are the idea of S. Witzel and M. C. B. Zaremsky (*Thompson
+groups for systems of groups, and their finiteness properties*,
+[2018](https://arxiv.org/abs/1405.5491)). They glue the groups of Abels over ℤ[1/p] along the splittings
+of an interval and prove that the result is of type F_∞ (Theorem 8.10). In their form the centre is
+trivial, by E. Bashwinger and M. C. B. Zaremsky ([2021](https://arxiv.org/abs/2104.04826), Proposition
+4.6). If one never splits the first and the last index, the corner stays central and the arguments of
+Witzel and Zaremsky still apply; these are the ten lines. Central elements that survive the gluing were
+known in other cases: Witzel and Zaremsky name the centre of another of their groups, the units of the
+ring (Section 8.2), and Bashwinger and Zaremsky treat direct powers (Proposition 3.8).
 
-Matrices whose rows and columns are indexed by a dense order, upper triangular and different from
-the identity in finitely many places, are those of D. H. McLain (*A characteristically simple
-group*, Proc. Cambridge Philos. Soc. 50 (1954), 641-642), who took the rational numbers as
-indices and 1 on the diagonal. M. Droste and R. Göbel (*McLain groups over arbitrary rings and
-orderings*, Math. Proc. Cambridge Philos. Soc. 117 (1995), 439-467) studied such groups in general.
-Our matrices are of this kind, with powers of `p` on the diagonal. We did not open the papers of
-Abels, McLain, and Droste and Göbel.
+**Thompson's group.** K. S. Brown and R. Geoghegan ([1984](https://doi.org/10.1007/BF01388451)) showed
+that F is of type (FP)_∞. L. Bartholdi, Y. de Cornulier and D. H. Kochloukova
+([2015](https://arxiv.org/abs/1406.5261), Section 6) use the same action of F on the dyadic numbers for
+wreath products; F. Fournier-Facio, P. H. Kropholler, R. A. Lyman and M. C. B. Zaremsky
+([2025](https://arxiv.org/abs/2506.02319)) study such actions in general. The orbits and stabilizers are
+in the notes of J. W. Cannon, W. J. Floyd and W. R. Parry (Enseign. Math. 42 (1996), 215-256).
 
-**Thompson's group and its action.** That F is of type (FP)_∞ is a theorem of K. S. Brown and
-R. Geoghegan (*An infinite-dimensional torsion-free FP_∞ group*, Invent. Math. 77 (1984),
-367-381); with it they answered another question of Bieri on this type, Kourovka 6.4. F acts on the
-dyadic numbers between 0 and 1 with finitely many orbits on the subsets of each finite size, and the
-stabilizers are powers of F (J. W. Cannon, W. J. Floyd and W. R. Parry, *Introductory notes on
-Richard Thompson's groups*, Enseign. Math. 42 (1996), 215-256). The nearest relative of our group in
-this respect is in L. Bartholdi, Y. de Cornulier and D. H. Kochloukova, *Homological finiteness
-properties of wreath products* (Q. J. Math. 66 (2015), 437-457,
-[arXiv:1406.5261](https://arxiv.org/abs/1406.5261), Section 6): the wreath product of a group H
-with F over the dyadic numbers is of type FP_m exactly when H is. There every point carries a copy
-of H; here the points are the indices of the matrices.
-F. Fournier-Facio, P. H. Kropholler, R. A. Lyman and M. C. B. Zaremsky
-([arXiv:2506.02319](https://arxiv.org/abs/2506.02319), 2025) study which groups besides F have such
-actions. Of these two arXiv papers we read the places that concern F; the other two papers we know from
-them. None of the four is quoted in the proof.
+**The method.** Finiteness properties from filtered complexes are due to K. S. Brown (J. Pure Appl.
+Algebra 44 (1987), 45-75), complexes of cubes for such groups to M. Stein
+([1992](https://doi.org/10.1090/S0002-9947-1992-1094555-4)) and D. S. Farley
+([2003](https://doi.org/10.1016/S0040-9383(02)00029-0)). Extensions are treated in Bieri's lecture notes
+*Homological dimension of discrete groups* (1976).
 
-**Matrices and Thompson's group together.** S. Witzel and M. C. B. Zaremsky (*Thompson groups
-for systems of groups, and their finiteness properties*, on arXiv since 2014, Groups Geom. Dyn. 12
-(2018), 289-358, [arXiv:1405.5491](https://arxiv.org/abs/1405.5491)) glue such matrix groups together along the
-splittings of an interval, as in Richard Thompson's group F, and show that the result can be of
-type F_∞ (Theorem 7.3, Propositions 5.9 and 8.3). E. Bashwinger and M. C. B. Zaremsky (*Von Neumann
-algebras of Thompson-like groups from cloning systems*, 2021,
-[arXiv:2104.04826](https://arxiv.org/abs/2104.04826)) used before us that a central element
-which respects the splittings stays central. The short step from there to Bieri's question is
-described at the top of this page. We took it first, for another group and with their theorems
-quoted, on the page
-`research/type-f-infinity-group-with-centre-z-one-over-p.md` of
-https://github.com/SauersML/group-approximation. The group of this package is a different one,
-and its proof quotes nothing, but the idea to combine triangular matrices with Thompson's group
-is theirs.
+We did not open the works of Abels, Abels and Brown, Brown, Brown and Geoghegan, Cannon, Floyd and
+Parry, Droste and Göbel, Farley, McLain, Ould Houcine and Stein, nor Bieri's lecture notes; we know them
+from papers that cite them. We thank the contributors of Lean and Mathlib. We claim no approval by
+anybody cited here.
 
-**Near in subject, not used.** OpenAI, *A universal group of type F∞*
-([doi](https://doi.org/10.83295/tsxu-xdjz)) and *Simple F∞ overgroups of groups with decidable
-word problem* ([doi](https://doi.org/10.83295/wbzp-uy45)), both of 31 October 2026. Our search
-found no word on centres in either; we did not read them in full.
+## What can be reused
 
-**The tools of the proof.** To get finiteness properties from an action on a complex that is
-filtered by smaller ones is the method of K. S. Brown (*Finiteness properties of groups*, J. Pure
-Appl. Algebra 44 (1987), 45-75). The complex of cubes is modelled on the complexes of M. Stein
-(*Groups of piecewise linear homeomorphisms*, Trans. Amer. Math. Soc. 332 (1992), 477-514) and
-D. S. Farley (*Finiteness and CAT(0) properties of diagram groups*, Topology 42 (2003), 1065-1082)
-for groups like Thompson's. That type (FP)_∞ passes to extensions is in Bieri's lecture notes, as Kourovka 6.3 says. Complexes of vectors in general position are a standard
-tool in homological stability and for finiteness properties. That finiteness of a resolution does
-not depend on the resolution is Schanuel's lemma. We did not open the papers of Brown, Stein and
-Farley for this proof; what is needed is proved here from the beginning, in the form that is
-needed.
+`GroupFP k G` says that `G` is of type FP_k over ℤ, by a partial resolution with free modules of finite
+rank; `isFPInfinity_of_forall` turns this for all `k` into `IsFPInfinity G`. Here `G` and `Q` are
+groups, `ι` is a linear order and `R` a commutative ring.
 
-**Lean.** Lean 4 and Mathlib, with the work of all their contributors. The statement and the proof
-use in particular Mathlib's projective resolutions (Markus Himmel, Kim Morrison, Jakob von Raumer,
-Joël Riou), representations (Antoine Labelle), finitely generated groups (Riccardo Brasca),
-localizations (Kenny Lau, Mario Carneiro, Johan Commelin, Amelia Livingston, Anne Baanen), and
-exterior and Clifford algebras (Zhangir Azerbayev, Adam Topaz, Eric Wieser); the names are those at
-the top of the files.
+**Actions** on exact complexes of permutation modules. `aug` is the sum of the coefficients.
 
-We claim no approval by anybody cited here.
+```lean
+theorem GroupFP.of_exact (n : ℕ) (X : ℕ → Type) [∀ i, MulAction G (X i)]
+    (orb : ∀ i ≤ n, Finite (MulAction.orbitRel.Quotient G (X i)))
+    (stab : ∀ i ≤ n, ∀ x : X i, GroupFP (n - i) (MulAction.stabilizer G x))
+    (d : ∀ i, (X (i + 1) →₀ ℤ) →+ (X i →₀ ℤ))
+    (equiv : ∀ i (g : G) c, d i (c.mapDomain (g • ·)) = (d i c).mapDomain (g • ·))
+    (ne : Nonempty (X 0)) (hd0 : ∀ c, aug _ (d 0 c) = 0)
+    (dd : ∀ i c, d i (d (i + 1) c) = 0)
+    (ex0 : 0 < n → ∀ z, aug _ z = 0 → ∃ c, d 0 c = z)
+    (ex : ∀ i, i + 1 < n → ∀ z, d i z = 0 → ∃ c, d (i + 1) c = z) :
+    GroupFP n G
+```
 
-**Has anybody said it before?** Three searches on 2026-12-16 found no earlier answer. The 16
-papers that OpenAlex lists as citing Bieri's were seen by title, and two of them were searched
-in the text. MathOverflow could not be searched. The same proof in words, with all details, is the
-page `research/finitary-matrix-group-with-centre-z-one-over-p.md` of the repository named above.
+**Extensions and ascending HNN extensions.**
 
-## The statement
+```lean
+theorem GroupFP.of_extension {n : ℕ} (q : G →* Q) (hq : Surjective q)
+    (hker : ∀ m, GroupFP m q.ker) (hQ : GroupFP n Q) : GroupFP n G
 
-[`BieriCentre/Challenge.lean`](BieriCentre/Challenge.lean) states the result using
-only Mathlib and the two definitions in that file (the group ring module ℤ, and the type).
+theorem GroupFP.of_ascending (A : Subgroup G) (t : G)
+    (ht : ∀ a ∈ A, t * a * t⁻¹ ∈ A) (χ : G →* Multiplicative ℤ)
+    (hA : ∀ a ∈ A, χ a = 1) (hχ : χ t = Multiplicative.ofAdd 1)
+    (hgen : ∀ g : G, ∃ i j : ℕ, ∃ a ∈ A, g = t⁻¹ ^ i * a * t ^ j)
+    (h : ∀ n, GroupFP n A) (n : ℕ) : GroupFP n G
+```
 
-* `IsFPInfinity G`: there is a projective resolution (Mathlib's
-  `ProjectiveResolution`) of the trivial ℤ[G]-module ℤ in which every module is
-  finitely generated. This is the definition on page 264 of Bieri's paper.
-* `main_result`, first part: it is not true that every group of type (FP)_∞ has a
-  finitely generated centre.
-* `main_result`, second part: for every prime number `p` there is a group of type
-  (FP)_∞ whose centre is isomorphic to the additive group ℤ[1/p], and this centre
-  is not finitely generated.
+**Triangular matrices.** `Amb ι R` consists of the pairs of linear automorphisms of the finitely
+supported functions `ι →₀ R`, a matrix and its inverse transpose. `Tri P T` is the group of upper
+triangular matrices with diagonal entries in `P` that differ from the identity only at indices in the
+finite set `T`, and `Pow π` is the group of powers of `π`.
 
-No theorem from the literature is assumed: the statement has no hypothesis except
-that `p` is a prime number. Difference from the printed question: the group is in
-the lowest universe `Type`. This loses nothing, because a group of type (FP)_∞ is
-countable.
+```lean
+theorem tri_fp [CharZero R] (p : ℕ) (π : Rˣ) (hπ : (π : R) = p)
+    (hinj : ∀ m : ℤ, π ^ m = 1 → m = 0)
+    (hp : ∀ r : R, ∃ (i : ℕ) (z : ℤ), (p : R) ^ i * r = z) (T : Finset ι) (n : ℕ) :
+    GroupFP n (Tri (Pow π) T : Subgroup (Amb ι R))
+```
 
-## The proof
+**The centre.** `Gam P F Ω hΩ C Q` is the group Γ(C,Q) for any group `F` of order automorphisms of `ι`
+that maps `Ω` to itself.
 
-**The group.** Let `R = ℤ[1/p]`, and let Ω be the set of the dyadic rational numbers
-strictly between the two ends of the line on which Thompson's group F acts (here ℚ
-with a suitable action). Consider matrices over `R` with rows and columns indexed by
-Ω that differ from the identity in finitely many places, are upper triangular, and
-have powers of `p` on the diagonal. F permutes the indices and keeps their order.
-Let 𝔾 be the group of all products of such a matrix and an element of F. Fix two
-points `a < c` in Ω. The group `G` consists of all elements of 𝔾 that fix the basis
-vector `e_a` and the coordinate function with index `c`.
+```lean
+theorem exists_centre_equiv [IsDomain R] (hac : a < c) (ha : a ∈ Ω) (hc : c ∈ Ω) {d : Rˣ}
+    (hdP : d ∈ P) (hd : (d : R) ≠ 1) (hinf : Ω.Infinite)
+    (hF : ∀ b ∈ F, (∀ x ∈ Ω, b x = x) → b = 1) :
+    Nonempty (Subgroup.center (Gam P F Ω hΩ {c} {a} : Subgroup (Amb ι R)) ≃* Multiplicative R)
+```
 
-**The centre.** The matrices `1 + r E_{a,c}` with `r` in `R` lie in the centre, and
-comparing with diagonal and elementary matrices shows that there is nothing else.
+## Scope
 
-**Type (FP)_∞.** For finite sets `P`, `Q` of points let Γ(P,Q) be the subgroup of 𝔾
-that fixes the basis vectors with index in `Q` and the coordinate functions with
-index in `P`; so `G = Γ({c},{a})`.
-
-1. *Algebra.* A group that acts on an exact complex of permutation modules, with
-   finitely many orbits and with stabilizers of type FP_n, is of type FP_n. The
-   property passes to extensions and to ascending HNN extensions. Hence the groups of
-   triangular matrices of finite size are of type FP_n for all `n`.
-2. *General position.* If a point is added to `P` or to `Q`, the group acts on a
-   contractible complex of lists of vectors in echelon form, with one orbit in every
-   dimension. This reduces Γ(P,Q) to the groups Γ(S,S).
-3. *Cubes.* Γ(S,S) acts on a complex of cubes. Its points are pairs of a dyadic
-   subdivision that contains `S` and a coset of a finite triangular group; an edge
-   splits one interval. The whole complex is exact, and the part with at most `r`
-   intervals has finitely many orbits and is exact up to a degree that grows with `r`.
-4. *Connectivity.* Step 3 needs that the complex of pairs (column, row) in general
-   position is highly acyclic. The proof removes, exchanges and cones off vertices.
-
-## Checking it
-
-`comparator-bieri-centre.json` names the compared theorem. The workflow
-`Palomar package` builds the package, prints the axioms of the compared theorem
-(only `propext`, `Classical.choice` and `Quot.sound` are allowed) and, when the
-commit message asks for it, runs the complete Palomar preflight.
-`BieriCentre/ModelTests.lean` tries the definition on known examples and is not part
-of the statement: the trivial group is of type (FP)_∞, and the additive group of
-ℤ[1/2] is not, because a group of type (FP)_∞ is finitely generated.
+The theorem says nothing about groups of type FP or F. Whether a group of type F can have a centre that
+is not finitely generated is Question 2.5 of I. Belegradek ([2014](https://arxiv.org/abs/1208.5220)).
+Our group contains Thompson's group F, so its cohomological dimension is infinite. It lies in the
+lowest universe `Type`; nothing is lost by that, because groups of type (FP)_∞ are countable.
 
 ## How it was made
 
-AI agents, directed by Sauers, found the argument and wrote the Lean proof and all text.
-The AI systems used are not named here. No human expert has reviewed this work.
+AI agents, directed by Sauers, found and formalized the proof and wrote all text. The AI systems used
+are not named here. No human expert has reviewed this work.
 
 Released under the Apache License 2.0; see [`LICENSE`](LICENSE).

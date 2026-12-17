@@ -172,7 +172,7 @@ lemma exists_break_between (p : MarkedPartition) {m k : ℚ} (hm : m ∈ mids p.
   exact ⟨p.map (i : ℚ), mem_breaks.mpr ⟨i, hi1, by omega, rfl⟩,
     p.map.strictMono (by linarith), p.map.strictMono (by linarith)⟩
 
-/-- (F4) Every break point can be removed. -/
+/-- Every break point can be removed. -/
 lemma exists_merge (p : MarkedPartition) {k : ℚ} (hk : k ∈ breaks p.size p.map) :
     ∃ q : MarkedPartition, k ∈ mids q.size q.map ∧ splitAt k q = p := by
   obtain ⟨n, f, hp⟩ := p
@@ -190,7 +190,7 @@ lemma exists_merge (p : MarkedPartition) {k : ℚ} (hk : k ∈ breaks p.size p.m
     exact splitAt_half q hi1 h2
   exact s1.trans (MarkedPartition.ext rfl (inv_mul_cancel_right f (mu i)))
 
-/-- (F4) A break point can be removed in one way only. -/
+/-- A break point can be removed in one way only. -/
 lemma splitAt_inj {k : ℚ} {p q : MarkedPartition} (hp : k ∈ mids p.size p.map)
     (hq : k ∈ mids q.size q.map) (h : splitAt k p = splitAt k q) : p = q := by
   obtain ⟨i, hi1, hi2, hik⟩ := mem_mids.mp hp

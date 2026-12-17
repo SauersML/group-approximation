@@ -23,6 +23,10 @@ namespace BieriCentre
 example : IsFPInfinity Unit :=
   isFPInfinity_of_forall fun n => GroupFP.of_subsingleton n
 
+/-- The definition holds for an infinite group: the free abelian group of rank 3. -/
+example : IsFPInfinity (Multiplicative (Fin 3 → ℤ)) :=
+  isFPInfinity_of_forall (GroupFP.int_pow 3)
+
 /-- Every group of type (FP)_∞ is finitely generated, as it should be. -/
 example (G : Type) [Group G] (h : IsFPInfinity G) : Group.FG G :=
   h.fg
@@ -31,7 +35,7 @@ example (G : Type) [Group G] (h : IsFPInfinity G) : Group.FG G :=
 generated. -/
 example : ¬ IsFPInfinity (Multiplicative (Localization.Away ((2 : ℕ) : ℤ))) := by
   intro h
-  obtain ⟨_, _, π, hπ, _⟩ := away_props Nat.prime_two
-  exact not_fg Nat.prime_two hπ h.fg
+  obtain ⟨_, _, π, hπ, _⟩ := away_props (n := 2) (by omega)
+  exact not_fg (n := 2) (by omega) hπ h.fg
 
 end BieriCentre

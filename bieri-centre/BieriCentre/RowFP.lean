@@ -9,9 +9,10 @@ public import BieriCentre.TriFP
 /-!
 # The groups `Tri P T` for the powers of `p`
 
-`R` is a commutative ring of characteristic zero in which `p` is a unit of infinite order and every
-element becomes an integer after multiplication by a power of `p`; the example is `ℤ[1/p]`. `P` is
-the group of powers of `p`. Then `Tri P T` is of type `FP_n` for all finite `T` and all `n`.
+`R` is a commutative ring of characteristic zero in which the natural number `p` is a unit of
+infinite order and every element becomes an integer after multiplication by a power of `p`. The
+example is `ℤ[1/p]` for `p ≥ 2`; `p` need not be a prime number. `P` is the group of powers of `p`.
+Then `Tri P T` is of type `FP_n` for all finite `T` and all `n`.
 -/
 
 @[expose] public section

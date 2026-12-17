@@ -14,7 +14,7 @@ public import Mathlib.LinearAlgebra.Pi
 * `GroupFP.int_pow`: free abelian groups of finite rank.
 * `GroupFP.row`: the group of all matrices that differ from the identity in one row only, given by
   generators: an ascending HNN extension of a free abelian group.
-* `tri_fp`: the groups `Tri P T`, by induction on `T`: the matrices that differ from the identity
+* `tri_fp_of_row`: the groups `Tri P T`, by induction on `T`: the matrices that differ from the identity
   only in the first row form a normal subgroup, and the quotient is `Tri P (T - min T)`.
 -/
 

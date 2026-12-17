@@ -6,22 +6,24 @@ project:
     A group of type (FP)_∞ whose centre is not finitely generated (a question of Bieri, 1980)
   description: >-
     R. Bieri asked in 1980 (Math. Z. 170, page 264) whether every group of type
-    (FP)_∞ has a finitely generated centre. The answer is no: for every prime
-    number p there is a group of type (FP)_∞ whose centre is isomorphic to the
-    additive group of the ring ℤ[1/p]. This is a short step from print: H. Abels
-    and K. S. Brown (1987) have such a centre for groups of type F_n, for each n,
-    and with the results of S. Witzel and M. Zaremsky (arXiv:1405.5491,
-    Propositions 5.9 and 8.3, Theorem 7.3) a group of type F_∞ with this centre
-    follows in about ten lines; we found nobody who had said it. New here is a
-    proof, checked by Lean, that quotes none of these theorems. The group consists of the products of an
-    upper triangular matrix over ℤ[1/p], with rows and columns indexed by dyadic
-    points, and an element of Thompson's group F, which permutes the points; one
-    column and one row are held fixed, and the entry where they meet is central.
+    (FP)_∞ has a finitely generated centre. The answer is no: for every integer
+    n ≥ 2 there is a group of type (FP)_∞ whose centre is isomorphic to the
+    additive group of the ring ℤ[1/n]. This is a short step from print. For a prime
+    number p, H. Abels and K. S. Brown (1987) have groups of type F_k with centre
+    ℤ[1/p], for each k, and S. Witzel and M. Zaremsky (arXiv:1405.5491, Theorem
+    8.10) glue them into a group of type F_∞. There the centre is lost; if the first
+    and the last index are never split, it stays, and the answer follows in about
+    ten lines. We found nobody who had said it. New here is a proof, checked by
+    Lean, that quotes none of these theorems and treats all n at once. The group
+    consists of the products of an upper triangular matrix over ℤ[1/n], with rows
+    and columns indexed by the dyadic numbers between 0 and 1, and an element of
+    Thompson's group F, which permutes these numbers; one column and one row are
+    held fixed, and the entry where they meet is central.
     Type (FP)_∞ is proved with two actions on acyclic complexes: lists of vectors
     in general position, and cubes of subdivisions with cosets of finite
     triangular groups. No theorem from the literature is assumed. The result says
-    nothing about groups of type F or FP; for type F the question is open (I.
-    Belegradek, arXiv:1208.5220, Question 2.5).
+    nothing about groups of type F or FP; for type F this is Question 2.5 of I.
+    Belegradek, arXiv:1208.5220.
     AI agents, directed by Sauers, found the argument and wrote the Lean proof and
     this text; no human expert has reviewed them.
   authors: [Sauers]
@@ -33,7 +35,7 @@ classification:
   msc2020: [20J05, 20F65, 20F69]
 
 sources:
-  - title: "A group of type (FP)_∞ whose centre is isomorphic to ℤ[1/p]"
+  - title: "A group of type (FP)_∞ whose centre is isomorphic to ℤ[1/n]"
     type: original-proof
     relationship: other
     contributors:
@@ -48,8 +50,10 @@ sources:
       page research/finitary-matrix-group-with-centre-z-one-over-p.md. Web search
       on 2026-12-16 for Bieri's question, for groups of type F_∞ or FP_∞ with an
       infinitely generated, divisible or quasi-cyclic centre, and for centres of
-      Thompson groups from cloning systems: no earlier answer was found. The
-      16 papers that OpenAlex lists as citing Bieri's were seen by title, two of
+      Thompson groups from cloning systems: no earlier answer was found, and no
+      answer for types FP and F. No earlier print of the question was found either;
+      the Kourovka Notebook has three other questions of Bieri on type (FP)_∞ (6.3,
+      6.4 and 6.5, from 1978). The 16 papers that OpenAlex lists as citing Bieri's were seen by title, two of
       them searched in the text. MathOverflow could not be searched.
 
   - title: "A connection between the integral homology and the centre of a rational linear group"
@@ -70,17 +74,19 @@ sources:
     relationship: background
     note: >-
       For every n a group of type F_n with centre ℤ[1/p]. Known to us from Theorem
-      7.3 of the paper of Witzel and Zaremsky; not opened, and not used in the proof.
+      7.3 of the paper of Witzel and Zaremsky. Not opened, and not used in the proof.
   - title: "Thompson groups for systems of groups, and their finiteness properties"
     authors: [Stefan Witzel, Matthew C. B. Zaremsky]
     year: "2018"
     type: paper
     id: "https://arxiv.org/abs/1405.5491"
-    location: "Groups Geom. Dyn. 12 (2018), 289-358; Theorem 7.3, Propositions 5.9 and 8.3"
+    location: "Groups Geom. Dyn. 12 (2018), 289-358; Theorems 7.3 and 8.10, Section 8.2"
     relationship: background
     note: >-
-      Glues matrix groups along Thompson's group F and shows type F_∞ for some of
-      the results; the answer is a short step from there. Not used in the proof.
+      Glues matrix groups along Thompson's group F. With the groups of Abels the
+      result is of type F_∞ (Theorem 8.10); the answer is a short step from there.
+      Section 8.2 names the centre of another of their groups, the units of the
+      ring. Not used in the proof.
   - title: "Infinite presentability of groups and condensation"
     authors: [Robert Bieri, Yves Cornulier, Luc Guyot, Ralph Strebel]
     year: "2014"
@@ -156,8 +162,9 @@ sources:
     location: "arXiv:2104.04826"
     relationship: background
     note: >-
-      Uses that a central element which respects the splittings stays central. Not used in
-      the proof.
+      Proposition 3.8: central elements that survive the gluing, for direct powers.
+      Proposition 4.6: the glued groups of Abels have trivial centre, in the form of
+      Witzel and Zaremsky. Not used in the proof.
   - title: "Groups of piecewise linear homeomorphisms"
     authors: [Melanie Stein]
     year: "1992"
@@ -176,6 +183,33 @@ sources:
     relationship: background
     note: >-
       As the entry before. Not opened.
+  - title: "Introductory notes on Richard Thompson's groups"
+    authors: [J. W. Cannon, W. J. Floyd, W. R. Parry]
+    year: "1996"
+    type: paper
+    location: "Enseign. Math. 42 (1996), 215-256"
+    relationship: background
+    note: >-
+      The action of Thompson's group F on the dyadic numbers, its orbits and
+      stabilizers. Not opened; what is needed is proved here.
+  - title: "Homological dimension of discrete groups"
+    authors: [Robert Bieri]
+    year: "1976"
+    type: other
+    location: "Queen Mary College Mathematics Notes, London"
+    relationship: background
+    note: >-
+      Type (FP)_n and group extensions. Not opened; what is needed is proved here.
+  - title: "Embeddings in finitely presented groups which preserve the center"
+    authors: [Abderezak Ould Houcine]
+    year: "2007"
+    type: paper
+    location: "J. Algebra 307 (2007), 1-23; Corollary 3"
+    relationship: background
+    note: >-
+      A finitely presented group whose centre contains every countable abelian group:
+      what was known for a weaker condition. Not opened; cited from the paper of
+      Belegradek, Remark 2.6.
   - title: "Obstructions to nonpositive curvature for open manifolds"
     authors: [Igor Belegradek]
     year: "2014"
@@ -221,14 +255,12 @@ related_formalizations: []
 status:
   scope: >-
     The statement: not every group of type (FP)_∞ has a finitely generated
-    centre, and for every prime number p there is one with centre isomorphic to
-    ℤ[1/p]. All of its proof is formalized. Not formalized: anything about the
-    stronger types F_∞, FP and F. The whole package was built with Lean 4.37.0
-    in commit 36a6770f4, run 49950723204 of GitHub Actions, without errors. The
-    theorem in Solution.lean was compared with the statement in Challenge.lean,
-    and Lean's kernel checked all files except Challenge.lean, where the proof is
-    left out, a second time. After that commit only texts, and comments in
-    Challenge.lean and Defs.lean, were changed.
+    centre, and for every integer n ≥ 2 there is one with centre isomorphic to
+    ℤ[1/n]. All of its proof is formalized. Not formalized: anything about the
+    stronger types F_∞, FP and F. The version for prime numbers was built completely with Lean 4.37.0 in commit 36a6770f4, run 49950723204 of
+    GitHub Actions, without errors. The present version, for all integers n ≥ 2,
+    has not been built yet; the counts and axioms below are those of the version
+    for prime numbers.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -257,8 +289,9 @@ fidelity:
 review:
   status: "agent-reviewed"
   notes: >-
-    A separate agent compared the statement with the printed page and found no
-    difference except the universe. Six agents read the proof on paper by hand.
+    A separate agent compared the statement, then for prime numbers, with the
+    printed page and found no difference except the universe. Six agents read the
+    proof on paper by hand.
     No human expert has reviewed this work.
 
 alignment:
@@ -267,17 +300,21 @@ alignment:
     - source: "Bieri 1980, page 264, first comment after Corollary 2"
       lean: BieriCentre.main_result
       module: BieriCentre.Challenge
-      status: proved
+      status: "proof written; built for prime numbers, not yet for all n"
       note: "The first part of the theorem is the negative answer; the second part says which centres occur."
 
 acknowledgements: >-
-  The question and the notion of type (FP)_n: Robert Bieri. The matrix groups:
-  Herbert Abels, and D. H. McLain for dense orders of indices; their finiteness properties: H. Abels and K. S. Brown; their
-  centres: R. Bieri, Y. Cornulier, L. Guyot and R. Strebel. Matrix groups glued
+  The question, and type (FP)_n for group extensions: Robert Bieri. Finitely
+  presented groups with large centres: A. Ould Houcine. The matrix groups: Herbert
+  Abels, and D. H. McLain, M. Droste and R. Göbel for dense orders of indices; their
+  finiteness properties: H. Abels and K. S. Brown; their centres: R. Bieri, Y.
+  Cornulier, L. Guyot and R. Strebel. Matrix groups glued
   along Richard Thompson's group F: S. Witzel and M. C. B. Zaremsky; central
-  elements in such groups: E. Bashwinger and M. C. B. Zaremsky. The type of F: K. S.
-  Brown and R. Geoghegan; wreath products over its action on the dyadic numbers: L.
-  Bartholdi, Y. de Cornulier and D. H. Kochloukova. The method of
+  elements in such groups: the same two, and E. Bashwinger and M. C. B. Zaremsky.
+  The type of F: K. S. Brown and R. Geoghegan; its action on the dyadic numbers: J.
+  W. Cannon, W. J. Floyd and W. R. Parry; wreath products over this action: L.
+  Bartholdi, Y. de Cornulier and D. H. Kochloukova; such actions in general: F.
+  Fournier-Facio, P. H. Kropholler, R. A. Lyman and M. C. B. Zaremsky. The method of
   filtered complexes: K. S. Brown; complexes of cubes for groups like Thompson's:
   M. Stein and D. Farley. Schanuel's lemma. Built on Lean 4 and Mathlib, with the
   work of all their contributors. We claim no approval by anybody cited here.
