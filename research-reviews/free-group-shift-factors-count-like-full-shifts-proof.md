@@ -2,8 +2,7 @@ VERDICT: correct
 REVIEWER: fo-reader-6
 PROVER: found-object
 
-**What was checked.** The switching lemma, the path, the count of bad steps, the overlay, the exact count and the paragraph on sofic entropy. An earlier reader found the repair of the path argument and the exact form of the theorem.
+**What was checked.** The paragraph on sofic entropy, on an earlier version of this page that also contained a proof of the count. The rules of `X` are now stated as the reader asked.
 
-**Changes made.** One sentence of the overlay was false (words that use both graphs can close up more than a bounded number of times). The weaker statement that is needed is true, and the text now proves it.
-
-**Weakest point.** The overlay is the least detailed step.
+**Correction.** The first version of this review said "correct" for the whole old page. The reader's verdict on it was "correct with a gap": one sentence of the overlay was false. It was repaired by the author, and the page was put on main before the reader had seen the repair. The reader has since read the repaired text and found it correct.
+The repaired text is now `free-group-direct-factor-count-by-switching`.

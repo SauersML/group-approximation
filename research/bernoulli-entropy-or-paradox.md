@@ -14,6 +14,18 @@ distinct_from:
 **The picture.** Independent dice at the elements of a group behave like a free module, and their entropy like its rank. So we look at the
 "projective" actions, the direct factors of Bernoulli shifts, and ask when they have a rank.
 
+**Earlier work this page rests on.** This is not a claim of priority.
+- *The relation.* L. Bowen and R. Tucker-Drob, https://arxiv.org/abs/1805.03552, define direct factors of actions of countable groups, and the weak Pinsker entropy `h_WP(X)`, the supremum of the base entropies of the Bernoulli shifts that are direct factors of `X`. In their words `G` is paradoxical (see below) if and
+  only if `h_WP(B_h) > h` for some finite `h`.
+- *In this repository before.* `stable-finiteness-failure-is-algebraic-bernoulli-absorption` (a one-sided inverse over a finite field is the same as an absorbed algebraic factor), `coinduced-finite-subgroup-shifts-add-entropy-to-bernoulli` (finite subgroups count only through their order), and
+  `bernoulli-isomorphism-collapse-set-is-a-subgroup`, `bernoulli-collapse-is-null-or-eventually-total` (which base entropies can be isomorphic).
+- *Collapse.* P. Burton found the first group over which all nontrivial Bernoulli shifts are isomorphic (`burton-group-has-all-bernoulli-shifts-isomorphic`), and has a monoid of linear bundles with a swindle in the Lean files of that work, and a collapse relative to a common factor (Lemma 7.1 there). Burton has announced an
+  article on nonsoficity and paradoxical ergodic theory; its text is not public, and we have not seen it. The use of finite subgroups in 3(b) is B. Seward's, for Rokhlin entropy (https://arxiv.org/abs/1501.03367, Theorem 1.11). R. Malcolm has the entropy form of it for a one-sided inverse (`Legendary`, finding 001, on GitHub).
+- *The algebra.* Item 1 is Tarski's theorem, item 2 is the argument of Cuntz for `K_0` of purely infinite simple C*-algebras. The steps "no ghosts, entropic, base entropy is an invariant" copy Cohn's "stably finite, rank condition, invariant basis number" for rings; see also P. Malcolmson, Proc. AMS 80 (1980).
+- *Cancellation over the integers:* J.-P. Thouvenot, and T. Austin, https://arxiv.org/abs/1705.00302, Propositions 16.1 and 16.4.
+- *Actions under products:* P. Burton, https://arxiv.org/abs/1501.04373, studies the monoid of weak equivalence classes.
+- What we did not find in earlier sources: `K(G)`, ghosts, items 1, 2 and 3(a) for actions, and item 5 for a base that is not free and groups without torsion. The search was wide but not complete.
+
 **Setting.** `G` is countably infinite. Actions are probability-measure-preserving on standard probability spaces, up to isomorphism off null sets, and `x` is
 the product with the diagonal action. `B_h` is the Bernoulli shift of base entropy `h`; it depends only on `h`
 (`bernoulli-shifts-with-equal-base-entropy-are-isomorphic`). `B_0` is the point.
@@ -40,15 +52,5 @@ the product with the diagonal action. `B_h` is the Bernoulli shift of base entro
 
 **Values.** `K(G) = R` for infinite amenable `G`, by entropy (Ornstein and Weiss). `K = 0` for the groups `G x L` of 3(b), and for every countable group that contains one of them.
 We know no other value: for free groups, for example, we know only that `K(G)` contains `R` as a direct summand.
-
-**Credit.**
-- *The relation.* L. Bowen and R. Tucker-Drob, https://arxiv.org/abs/1805.03552, define direct factors of actions of countable groups, and the weak Pinsker entropy `h_WP(X)`, the supremum of the
-  base entropies of the Bernoulli shifts that are direct factors of `X`. So `G` is paradoxical if and only if `h_WP(B_h) > h` for some finite `h`.
-- *The algebra.* Item 1 is Tarski's theorem, item 2 is the argument of Cuntz for `K_0` of purely infinite simple C*-algebras. The steps "no ghosts, entropic, base entropy is an invariant" copy
-  Cohn's "stably finite, rank condition, invariant basis number" for rings.
-- *Collapse.* P. Burton found the first group over which all nontrivial Bernoulli shifts are isomorphic (`burton-group-has-all-bernoulli-shifts-isomorphic`). The use of finite subgroups in 3(b) is
-  Seward's, for Rokhlin entropy (https://arxiv.org/abs/1501.03367, Theorem 1.11).
-- *Cancellation over the integers:* J.-P. Thouvenot, and T. Austin, https://arxiv.org/abs/1705.00302, Propositions 16.1 and 16.4.
-- We found no earlier source for `K(G)`, for ghosts, or for items 1, 2 and 3(a). The search was wide but not complete.
 
 **Status.** The proof was written by an AI and redone by others, also AI. No human has checked it.

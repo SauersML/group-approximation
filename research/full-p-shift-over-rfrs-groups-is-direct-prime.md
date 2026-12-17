@@ -4,6 +4,7 @@ id: full-p-shift-over-rfrs-groups-is-direct-prime
 kind: claim
 title: Over free groups, surface groups, right-angled Artin groups and all other RFRS groups the full shift with n symbols is a product of two nontrivial subshifts only if n is composite
 distinct_from:
+  direct-factors-of-full-shifts-over-free-groups: that has the exact count for free groups, and a remark with a shorter proof of primeness for prime n over residually finite-p groups; this has the count along a tower for all RFRS groups.
   full-p-shift-over-hyperbolic-group-not-direct-prime: that gives torsion-free hyperbolic groups where the full p-shift does split; this gives a large class where it does not. Together they answer half of Meyerovitch's problem in both directions.
   free-group-shift-factors-count-like-full-shifts: that counts periodic points over all finite pictures of a free group; this counts only along one tower of subgroups, but for many more groups, and that is enough for primeness.
 ---
@@ -33,6 +34,6 @@ hyperbolic groups are not RFRS.
 
 **Not answered here.** Whether direct factors over these groups are full shifts, and the count for subgroups outside the tower. For free groups the count holds for all subgroups of finite index (`free-group-shift-factors-count-like-full-shifts`).
 
-**Credit.** The count over `Z` is the case `d = 1` of Meyerovitch's Theorem 3.10 (over `Z` the use of periodic points goes back to G. Hansel, as reported there), and the induction on `d` in that paper is the model for our step from a group to the kernel of a map to `Z`. We found no earlier source for groups other than `Z^d`.
+**Credit.** For prime `n` and groups that are residually finite `p`-groups for `p = n`, which include the free, orientable surface and right-angled Artin groups above, there is a shorter proof that does not use the count: see the remark in `direct-factors-of-full-shifts-over-free-groups`, which is earlier than this page. What this page adds is the count in item 1, item 2 for every alphabet, item 4, and RFRS groups as a class. The count over `Z` is the case `d = 1` of Meyerovitch's Theorem 3.10 (over `Z` the use of periodic points goes back to G. Hansel, as reported there), and the induction on `d` in that paper is the model for our step from a group to the kernel of a map to `Z`. We found no earlier source for groups other than `Z^d`.
 
 **Status.** Written and checked by AI only. No human has checked it.
