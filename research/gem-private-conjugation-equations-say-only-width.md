@@ -49,7 +49,8 @@ By `glebsky-weak-soficity-is-metric-free` (Lemma 1.2 of Glebsky 2023), a group i
   `gem-every-distance-inequality-is-bounded-width`: relators on the right, a nontrivial word on the left.
 - *Theorems of the Nikolov-Segal kind.* They say that in finite groups many elements are products of a fixed number of conjugates of given ones. Used for constants that are not 1 in `G`, such
   a statement excludes no group, because it holds over every group.
-- *What is left.* Systems in which unknowns are shared between equations, or in which the unknowns are not only conjugating elements. This page says nothing about them.
+- *Shared unknowns catch no further groups.* If a group is not weakly sofic, then already one width certificate fails for it (Glebsky and Rivera, Theorem 4.3, as recorded in `non-weakly-sofic-group-exists`), and that is a system as in 2. Systems with
+  shared unknowns, or with unknowns that are not only conjugating elements, could at most be easier to handle in finite groups. This page says nothing about how to find one.
 
 ## Attempts
 

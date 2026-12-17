@@ -201,7 +201,7 @@ given. Each item is a plan or a step that was tried, the point where it breaks, 
   "`g_j` is a product of at most `N_j` conjugates of given elements", as they come from theorems of the Nikolov-Segal kind.
   - *Breaks:* over ANY group every element is a product of at most four conjugates of any given element other than `1` and its inverse. So if the conjugating elements of different equations are independent unknowns, only equations whose given elements are
     all `1` can fail, and that is the width certificate again (`gem-private-conjugation-equations-say-only-width`).
-  - *Not covered:* systems in which equations share unknowns.
+  - *Shared unknowns:* they catch no further groups, since a group that is not weakly sofic already fails a width certificate. They could only be easier to handle in finite groups; not worked out.
 - **Colourings and codes on a free group** (`gem-codes-ask-katznelsons-question-in-free-groups`): a second attempt on 2026-12-17 was not pursued. It has no result, positive or negative.
 
 - **Lift rank models from large characteristic to characteristic zero.** (A plan only, not worked out.)
