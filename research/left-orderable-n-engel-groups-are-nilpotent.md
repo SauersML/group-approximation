@@ -17,15 +17,19 @@ A group is *n-Engel* if `[x, y, ..., y] = 1` (`n` copies of `y`) for all `x, y`.
 **Corollary.** Let `G` be a finitely generated `n`-Engel group.
 
 1. If `G` acts on the line `R` by orientation-preserving homeomorphisms, then the image of `G` is nilpotent. If the action has no common fixed point, `G` maps onto `Z`.
-2. If `G` is infinite and simple, then every action of `G` by homeomorphisms on the line or on the circle is trivial. (If there is a finitely generated `n`-Engel group that is not nilpotent, then there is also an infinite simple one. This reduction is in print; O. Macedońska's survey *On Engel and positive laws* has it as Proposition 3.1, as quoted by a search engine. We have not seen the paper.)
+2. If `G` is infinite and simple, then every action of `G` by homeomorphisms on the line or on the circle is trivial. (If there is a finitely generated `n`-Engel group that is not nilpotent, then there is also an infinite simple one. This reduction is in print: B. Bajorska and O. Macedońska, *On locally graded n-Engel and positively n-Engel groups*, Publ. Math. Debrecen 74 (2009), 249-256, Section 3.)
+
+**What was known, and what is new.** That a locally indicable `n`-Engel group is nilpotent, with a bound on the class that depends only on `n`, is known: Y. Kim and A. H. Rhemtulla, *Weak maximality condition and polycyclic groups*, Proc. Amer. Math. Soc. 123 (1995), 711-714 (we know the wording only from a search engine); A. M. W. Glass, *Partially Ordered Groups* (1999), Theorem 6.G, as cited by Navas and by Deroin, Navas and Rivas; and the [slides](https://mathshistory.st-andrews.ac.uk/Groups/2009/slides/longobardi-maj.pdf) of M. Herzog, P. Longobardi and M. Maj (Bath, 2009), pp. 63 and 71, who also say that local indicability would be enough. New here is only that a left-orderable `n`-Engel group is locally indicable, and this is a case of the theorem on laws.
 
 ## Who asked
 
-- A. H. Rhemtulla: "Does every right-orderable n-Engel group have a Conrad right order?" Problem 2.8 in V. V. Bludov, A. M. W. Glass, V. M. Kopytov, N. Ya. Medvedev, *Unsolved problems in ordered and orderable groups*, [arXiv:0906.2621](https://arxiv.org/abs/0906.2621) (2009). **Yes:** a group has such an order exactly if it is locally indicable (Brodskii).
-- Problem 2.25 of the same list: "Is every right-orderable n-Engel group nilpotent?" Their comment: yes for `n <= 4` (Longobardi and Maj; Havas and Vaughan-Lee). **Yes** for all `n`.
+- A. H. Rhemtulla: "Does every right-orderable n-Engel group have a Conrad right order?" Problem 2.8 in V. V. Bludov, A. M. W. Glass, V. M. Kopytov, N. Ya. Medvedev, *Unsolved problems in ordered and orderable groups*, [arXiv:0906.2621](https://arxiv.org/abs/0906.2621) (2009), p. 10. **Yes:** a group has such an order exactly if it is locally indicable (Brodskii).
+- Problem 2.25 of the same list, p. 11: "Is every right-orderable n-Engel group nilpotent?" Their comment, p. 16: yes for `n <= 4` (Longobardi and Maj; Havas and Vaughan-Lee). **Yes** for all `n`.
 - B. Deroin, A. Navas, C. Rivas, *Groups, Orders, and Dynamics*, [arXiv:1408.5805](https://arxiv.org/abs/1408.5805), Section 4.1: "It is an open question whether left-orderable groups satisfying an Engel condition must be nilpotent. This is known to be true if the group is Conrad-orderable." (There an Engel condition has a fixed `n`.) Also in A. Navas, *Groups, orders, and laws*, 2014.
+- M. Herzog, P. Longobardi and M. Maj, slides of 2009 (above), p. 63: "Is every RO k-Engel group nilpotent?" and "Is every RO k-Engel group locally indicable?" **Yes** to both. On p. 76 they ask whether such groups have no free subsemigroup on two generators. **They have none**, since nilpotent groups have none.
+- G. Traustason, slides, Bath 2009, Problem 3: "Is every right orderable n-Engel group nilpotent?"
 
-*Searched on 16 December 2026*, by web searches with excerpts and in the texts above: we found no earlier answer.
+*Searched on 16 December 2026*, by two AI agents, with web searches, in the texts above, and among the papers that cite the list of 2009 and eight older papers (most of them by title only): we found no earlier answer for `n >= 5`. Not searched: MathOverflow, MathSciNet, zbMATH. Not opened: the papers of Kim and Rhemtulla, Glass's book, and the papers of Longobardi and Maj.
 
 Right-orderable and left-orderable are the same property of a group: pass from the order to the order of the inverses.
 
