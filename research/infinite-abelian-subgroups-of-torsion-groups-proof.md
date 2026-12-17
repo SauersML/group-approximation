@@ -1,0 +1,34 @@
+---
+rg: 2
+id: infinite-abelian-subgroups-of-torsion-groups-proof
+kind: route
+title: Divide the centralizer of a largest finite abelian subgroup with infinite centralizer by that subgroup, then use Shunkov's theorem
+target: infinite-abelian-subgroups-of-torsion-groups
+requires: []
+---
+
+**Quoted.**
+
+- *Shunkov (1972).* A torsion group that has an element of order 2 with finite centralizer is locally finite.
+- *Hall and Kulatilaka (1964); Kargapolov (1963).* Every infinite locally finite group has an infinite abelian subgroup.
+- *Burnside.* Every group of exponent 3 is locally finite.
+
+**1. The subgroup `A`.** Let `G` be an infinite torsion group in which every abelian subgroup is finite. Consider the finite abelian subgroups of `G` whose centralizer in `G` is infinite. The trivial subgroup is one of them. The union of a chain of such subgroups is abelian, so it is finite, so it is a member of the chain. By Zorn's lemma there is a maximal one, `A`. Put `C = C(A)` and `S = C/A`. `A` is abelian, so it is contained in the centre of `C`. `S` is infinite, because `C` is infinite and `A` is finite.
+
+**2. Centralizers in `S` are finite.** Let `x` be in `C` but not in `A`, and let `D` be the group of all `c` in `C` with `[x,c]` in `A`. Then `D/A` is the centralizer of `xA` in `S`. Suppose that it is infinite.
+
+- The map `D -> A`, `c -> [x,c]`, is a homomorphism, because `A` is central in `C`.
+- `A` is finite, so the kernel `K` is infinite. `K` centralizes `x`, and it centralizes `A`.
+- `<A,x>` is abelian, because `x` commutes with `A`. It is finite, because `x` has finite order. It is larger than `A`, and its centralizer contains `K`.
+
+This contradicts the choice of `A`.
+
+**3. `S` is not locally finite.** Suppose it is. Then `C` is locally finite: if `H` is a finitely generated subgroup of `C`, then `HA/A` is finite, and so is `H`. But `C` is infinite, so it has an infinite abelian subgroup by Hall, Kulatilaka and Kargapolov. This contradicts the hypothesis on `G`.
+
+**4. `S` has no element of order 2.** By step 2 such an element would have a finite centralizer. By Shunkov `S` would be locally finite, against step 3. This proves the theorem.
+
+**5. The corollary.** Suppose that `G` has no infinite abelian subgroup. All elements of `G` have finite order, so the theorem gives `S`. The order of an element of `S` divides the order of an element of `G`, so it is `2^j` or `2^j 3`. If `j >= 1`, a power of the element has order 2, which is excluded. So all orders in `S` are 1 or 3. By Burnside `S` is locally finite, against step 3. ∎
+
+**Remark, not part of the reviewed proof: group algebras in characteristic 0.** Let `G` be as in the corollary, and let `T` be an infinite abelian subgroup of `G`; we can take it countable. It is the union of finite subgroups `T_1 < T_2 < ...`. Every element of `T` lies in a finite cyclic subgroup, so `T` has infinitely many cyclic subgroups, and the number `c_j` of cyclic subgroups of `T_j` goes to infinity. The rational group algebra of the finite abelian group `T_j` is a product of `c_j` fields, one for each cyclic quotient; a finite abelian group has as many cyclic quotients as cyclic subgroups. So `QT_j`, and hence `kG`, contains `c_j` nonzero orthogonal idempotents `e`, and the sum of the right ideals `e kG` is direct. So the uniform dimension of `kG` is infinite, and `kG` is not right Noetherian.
+
+**Who did what.** The reduction to finite centralizers without elements of order 2, first for groups with Noetherian group ring: wiki-ours. The proof in steps 1 and 2: nov-5. The hypothesis "every abelian subgroup is finite", step 3 and the corollary in this form: ga-l2. The remark: ga-l2 deduced it from results of Bell, Brown and Stafford; the direct argument given here is by wiki-ours.

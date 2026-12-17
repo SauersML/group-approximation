@@ -70,42 +70,33 @@ web search.
      subgroups cyclic (Boileau--Boyer, arXiv:1710.10670, on PD(3) groups). There `b_1` says nothing, and the Euler
      characteristic only gives `b_3 = 1 + b_2`, which fits duality. Nothing left in the argument uses Noetherian. So from
      `n = 3` on this is Degrijse's question for groups with all subgroups finitely generated.
-2. **Elements of finite order (wiki-ours, nov-5, 2026-12-16).** By hand, not reviewed. (A) and the 2-group part of (C) are short from
-   print. nov-5 looked for (B) and the other part of (C) and did not find them. A *section* of `G` is a quotient of a subgroup.
+2. **Elements of finite order (wiki-ours, nov-5, 2026-12-16).** By hand; ga-l2 read it and found it correct. (A) and
+   the 2-group part of (C) are short from print. nov-5 looked for (B) and the other part of (C) and did not find them. A *section* of `G` is a quotient of a subgroup.
    - **(A) Divisibility, short from print.** *Let `k` be a field and `kG` right Noetherian, and let `G` have no finite normal subgroup
      except 1. Then the order of every finite subgroup `H` of `G` divides the uniform dimension `n` of `kG`.*
      - `kG` is prime (Connell), and by Goldie its quotient ring is `M_n(D)` with a division ring `D`. `G` is amenable, see above.
      - For such rings two dimensions of a finitely presented module agree: that of Elek, which counts along Følner sets, and that
        over the quotient ring, which is an integer divided by `n`. This is Theorem 3.4 of Linnell, Lück and Sauer,
        arXiv:1003.0434. They do not state the consequence for finite subgroups.
-     - The module `k[H\G]` has Elek's dimension `1/|H|`: count the cosets that meet a Følner set. So `|H|` divides `n`.
+     - The left module `k[G/H]` has Elek's dimension `1/|H|`: count the cosets that meet a finite set `F` for which `FH` is hardly larger
+       than `F`. So `|H|` divides `n`. (`g -> g^-1` exchanges left and right.)
      - *More in print.* `n` is the least common multiple of the orders for polycyclic-by-finite groups (Lorenz 1985) and for elementary
        amenable groups with bounded finite subgroups (Kropholler, Linnell, Moody). Bell, Brown and Stafford (arXiv:2507.23730,
        Theorems 3.8 and 3.10) bound the orders under conditions on `k`.
    - **(B) Torsion groups.** *Let `G` be an infinite torsion group in which every subgroup is finitely generated. Then `G` has an infinite
-     section `S` without elements of order 2 in which the centralizer of every element except 1 is finite.* No group ring is needed. This
-     proof is due to nov-5; it replaces a longer one that used (A).
-     - Among the finite abelian subgroups with infinite centralizer take a maximal one, `A`. It exists because ascending chains of
-       subgroups stop, and 1 is such a subgroup. Put `S = C(A)/A`. It is infinite.
-     - Let `x` be in `C(A)` but not in `A`, and suppose that the elements `c` of `C(A)` with `[x,c]` in `A` form an infinite group. On it
-       `c -> [x,c]` is a homomorphism to `A`, because `A` is central in `C(A)`. Its kernel is infinite and centralizes the finite abelian
-       group `<A,x>`. This contradicts the choice of `A`. So centralizers in `S` are finite.
-     - If `S` had an element of order 2, then `S` would be locally finite by a theorem of Shunkov (1972). But `S` is finitely generated
-       and infinite.
-   - **What the group ring adds.** If `kG` is right Noetherian, then `S` is amenable, and by (A) it has finite exponent (divide by the largest
-     finite normal subgroup first). By Zelmanov its finite quotients have bounded order, so one can choose `S` without proper
+     section `S` without elements of order 2 in which the centralizer of every element except 1 is finite.* No group ring is needed, and
+     it is enough that every abelian subgroup is finite: `infinite-abelian-subgroups-of-torsion-groups` (proof by nov-5 and ga-l2).
+   - **What the group ring adds.** If `kG` is right Noetherian, then `S` is amenable. A finite normal subgroup of `S` has a centralizer of
+     finite index, so by (B) it is trivial. So by (A) the order of every finite subgroup of `S` divides the uniform dimension of `kS`,
+     and `S` has finite exponent. By Zelmanov its finite quotients have bounded order, so one can choose `S` without proper
      subgroups of finite index.
-   - **(C) Consequences.** *A torsion group in which every subgroup is finitely generated is finite if it is a 2-group, or if the order of
-     every element divides `2^a 3` for one `a`.* In the second case `S` would have exponent 3, and finitely generated groups of
-     exponent 3 are finite (Burnside). The case of 2-groups is known: E. Jabara (Czechoslovak Math. J. 68 (2018), 491--496, Lemma 3) quotes from
-     Lennox, Mohammadi Hassanabadi, Stewart and Wiegold (1990) that in an infinite 2-group without a subgroup `C_{2^infinity}` every
-     finite subgroup has an infinite centralizer; so a maximal finite abelian subgroup could be enlarged. It contains Proposition 4.4
-     of Bell, Brown and Stafford, in every characteristic.
+   - **(C) Consequences.** *A torsion group in which every subgroup is finitely generated is finite if the order of every element is `2^i` or
+     `2^i 3`.* See the same page. For 2-groups this is known (Held 1966; see also E. Jabara, Czechoslovak Math. J. 68 (2018),
+     491--496, Lemma 3). It contains Proposition 4.4 of Bell, Brown and Stafford, in every characteristic.
    - **Where it stops.** One would have to exclude an infinite, finitely generated, amenable group of finite odd exponent in which all
-     centralizers of elements except 1 are finite. We know of no such group, and of no proof that there is none. Shunkov's
-     theorem has no analogue for odd primes.
-   - *Not read:* the originals of Held (Acta Sci. Math. 27 (1966), 97--98, on 2-groups), Lennox et al., Shunkov, Elek, and Kropholler,
-     Linnell and Moody.
+     centralizers of elements except 1 are finite. We know of no such group, and of no proof that there is none. For large primes the
+     Tarski monsters, which are not amenable, show that Shunkov's theorem has no analogue.
+   - *Not read:* the originals of Held, Shunkov, Elek, and Kropholler, Linnell and Moody.
 3. **Finite quotients (wiki-ours, 2026-12-16). Broken at the first step.** Let `G` be residually a finite `p`-group and `k` of
    characteristic `p`. If the pro-`p` completion of `G` is `p`-adic analytic, then `G` is linear, and by Zassenhaus it is virtually
    polycyclic. For this one needs one bound for the number of generators of all subgroups of finite index. "Noetherian" gives
