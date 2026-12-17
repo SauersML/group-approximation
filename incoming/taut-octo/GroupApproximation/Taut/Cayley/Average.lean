@@ -1,5 +1,6 @@
-import GroupApproximation.Taut.Cayley.Main
+import GroupApproximation.Taut.Cayley.Map
 import GroupApproximation.Taut.Cayley.Octonion
+import GroupApproximation.Taut.Det.Image
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 
