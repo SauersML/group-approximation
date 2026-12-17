@@ -18,7 +18,7 @@ David Aldous, [*Empires and Percolation*](https://www.stat.berkeley.edu/~aldous/
 Start with a partition of the plane into cells: squares, triangles, hexagons, or the Voronoi cells of a Poisson process. Two empires are adjacent if they share a piece of boundary of positive length. Adjacent empires `A, B` merge at rate `r(A,B)`. The process *percolates* if at some finite time there is an infinite empire. The page asks
 
 1. for conditions on `r` that are sufficient for percolation, and for conditions that are sufficient for non-percolation;
-2. in particular, whether `r = 1` percolates. The page conjectures that it does.
+2. in particular, whether `r = 1` percolates. The page says: "In the case r = 1 we conjecture that percolation does occur." By the theorem below it does not.
 
 Known before (Proposition 1 of the paper, with `L(A,B)` the length of the common boundary):
 
@@ -27,7 +27,9 @@ Known before (Proposition 1 of the paper, with `L(A,B)` the length of the common
 
 A partial result before ours: A. Kriebel, 10 October 2026, [pull request 1106](https://github.com/AlecKriebel/Math/pull/1106) (AI-assisted, not refereed; we read its summary and its file `CONTOUR_GAP.md`), constructs the process with `r = 1` and shows that on the square lattice there is no infinite empire up to the time `log 2`; whether one appears later is left open there.
 
-The case `r = 1` lies between the two. For it the paper has an argument for percolation, which it calls non-rigorous though convincing, and simulations on an 81 x 81 grid. A note of October 2009 on the page says that the problems remain open.
+A related model: N. Berger, E. B. Procaccia, D. Schmid and D. Sharon, *Cluster-Cluster model in Z^d* ([arXiv:2608.05105](https://arxiv.org/abs/2608.05105), 5 August 2026). In `Z^d` each cluster `C` has one clock of rate `|C|^(-α)`; when it rings, the cluster moves by one step, or merges with a cluster that is in the way. Theorem 1 there: for `α ≥ 0` all clusters stay finite for ever, in every dimension and for every stationary ergodic start. At density 1 no cluster can move, so this is a model of merging neighbours as well. The difference is the clock. There each cluster has one, so its total rate is bounded. Here each pair has one, and an empire with many neighbours merges often. In the plane, at density 1 and started from single sites, every pair merges at rate at most 2 in their model, so this case is also contained in our theorem. Their proof is different: it bounds the flow of mass between dyadic sizes.
+
+The case `r = 1` lies between the two conditions of the paper of 2010. For it the paper has an argument for percolation, which it calls non-rigorous though convincing, and simulations on an 81 x 81 grid. A note of October 2009 on the page says that the problems remain open.
 
 ## Theorem
 
@@ -62,8 +64,8 @@ bounded-merger-rates-never-make-an-infinite-empire-proof
 
 ## What is not answered
 
-* For which unbounded functions `f` does `r = f(L)` percolate? By the above, bounded `f` never does, and `f(L) = L` does.
-* How fast the empires grow. Their number per unit area is at least `e^(-3ct)` times the initial one, by planarity, but we have no upper bound for the mean area of the empire of a given point.
+* Unbounded rates are not treated here. For which `f` the rate `r = f(L)` percolates is answered in `empires-percolate-iff-the-osgood-integral-is-finite`. That page also shows that for bounded rates empires grow at most exponentially.
+* The mean area of the empire of a given point. We have no upper bound for it. The number of empires per unit area is at least `e^(-3ct)` times the initial one, by planarity.
 * Three dimensions. There the graph of adjacent regions can be any graph, and the proof says nothing.
 
 ## Attempts
@@ -94,6 +96,6 @@ Programs and raw output: `experiments/merging-regions/check.py`, `experiments/me
 
 ## Status
 
-Proof written on 2026-12-17. A second AI agent read it by hand from the assumption that it is false, and found no gap. No human expert has checked it, and the key inequality was tested by computer only on graphs with up to 5 vertices; the rest of the proof was not. For a statement of this weight further readers are welcome. We found no earlier answer in a first search (title, authors, page, "constant rate"); a search by somebody else is still to be done, and we do not claim priority.
+Proof written on 2026-12-17. A second AI agent read it by hand from the assumption that it is false, and found no gap. No human expert has checked it, and the key inequality was tested by computer only on graphs with up to 5 vertices; the rest of the proof was not. For a statement of this weight further readers are welcome. We found no earlier answer for one clock per pair. A search by another agent on 17 December 2026 found no earlier criterion for merging regions of the plane. MathOverflow was not searched, and one record on Zenodo that cites the paper of 2010 (21826018) could not be seen, because it is no longer available. We do not claim priority.
 
 The simulations of 2010 were read as support for percolation at `r = 1`, with a giant empire when about 0.15 empires per cell are left. This does not contradict the theorem. The number of empires per cell falls exponentially in time, so a grid with 6561 cells is soon filled by a few empires, whether or not the infinite system percolates. The paper itself notes that for `r = 1` the large empires look less fractal than in bond percolation and that several of them live side by side for a longer time.
