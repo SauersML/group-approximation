@@ -225,7 +225,8 @@ theorem ker_chiA_le {R : Subgroup A} [R.Normal] (hy : y ∈ R) : chiA.ker ≤ R 
         (congrArg (zpowersHom (A ⧸ R) (q x)) (chiA_inD d)).trans (map_one (zpowersHom (A ⧸ R) (q x)))
       exact h1.trans h2.symm
     · have h1 : chiA HNNExtension.t = one'⁻¹ := hnnLift_t ..
-      have h2 : zpowersHom (A ⧸ R) (q x) one' = q x := (zpowersHom_apply (q x) one').trans (zpow_one (q x))
+      have h2 : zpowersHom (A ⧸ R) (q x) one' = q x :=
+        (zpowersHom_apply (A ⧸ R) (q x) one').trans (zpow_one (q x))
       change q HNNExtension.t = zpowersHom (A ⧸ R) (q x) (chiA HNNExtension.t)
       rw [h1, map_inv, h2, ← map_inv, x, inv_inv]
   intro a ha
