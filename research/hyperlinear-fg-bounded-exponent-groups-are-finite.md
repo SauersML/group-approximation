@@ -53,8 +53,10 @@ factors through a finite quotient of `F_m`.
      unbounded dimensions. The MF analogue of that firewall is
      `bounded-exponent-lef-group-defeats-burnside-mf-program`.
    - Amenable groups are hyperlinear, so this claim forbids infinite f.g.
-     amenable groups of finite exponent. A search summary called that
-     existence question open; the source was not pinned against text.
+     amenable groups of finite exponent. M. Sapir asks this
+     existence question in arXiv:0704.2899 (2007), text checked on 2026-12-16. The torsion
+     case of Baer's question on Noetherian group rings is a special case, see
+     `noetherian-torsion-groups-have-simple-sections`.
 3. **Calibration through stability.** By
    `hyperlinear-flexibly-hs-stable-group-is-residually-finite`, a flexibly
    HS-stable hyperlinear f.g. group of finite exponent is residually finite,
