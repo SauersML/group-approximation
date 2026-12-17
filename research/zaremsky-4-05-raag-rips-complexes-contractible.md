@@ -20,6 +20,9 @@ This claim is the question. It is established only through an answer route:
 
 Never write a `requires: []` route into this claim.
 
+**Status: ANSWERED, yes** (AI proof, 16 September 2026): `every-raag-is-rips-type-r`, for every `t ≥ k(k+1) − 1` with `k` the clique number.
+A second AI agent followed every step on 17 December 2026 and found no gap: `research-reviews/every-raag-is-rips-type-r-second-reading.md`. No human expert has read it. The searches listed there found no earlier answer.
+
 **Reading.** `Γ` is a finite simplicial graph and `A_Γ` its right-angled
 Artin group, marked by the standard generating set `V(Γ)`. The word metric
 is the combinatorial (`l^1`) metric on the vertex set of the universal cover
@@ -58,20 +61,20 @@ intersect and have no common point.
 
 - Complete multipartite `Γ` (products of free groups `F_{n_1} × ⋯ × F_{n_k}`,
   e.g. `F_2 × F_2 × F_2` and `Z^2 × F_2`): contractible for `t ≥ k(k+1) − 1`,
-  proved on this graph 2026-09-13, UNREVIEWED
+  proved on this graph 2026-09-13 and now a special case
   (`complete-multipartite-raags-are-rips-type-r`). Combined with free products:
   `raags-with-multipartite-or-triangle-free-components-type-r`.
 
 - P4-free `Γ` (cographs, built by joins and disjoint unions), e.g.
   `Z × (Z^2 * Z)`: contractible for `t ≥ k(k+1) − 1`, proved on this graph
-  2026-09-13, UNREVIEWED (`cograph-raags-are-rips-type-r`). It rests on
+  2026-09-13 and now a special case (`cograph-raags-are-rips-type-r`). It rests on
   `jensen-helly-graphs-have-contractible-rips-complexes` and
   `cograph-salvetti-covers-have-the-jensen-helly-property`.
 
-Open as of 2026-09-13: graphs containing both a triangle and an induced path on
+What was still missing on 2026-09-13: graphs containing both a triangle and an induced path on
 four vertices, outside the free-product closure of the classes above. The
 smallest is the cone `K_1 * P4`, with `A_Γ = Z × A_{P4}`. The whole problem
-reduces to `raag-salvetti-covers-have-the-jensen-helly-property`.
+was reduced to `raag-salvetti-covers-have-the-jensen-helly-property`, which is now proved.
 
 ## Attempts
 

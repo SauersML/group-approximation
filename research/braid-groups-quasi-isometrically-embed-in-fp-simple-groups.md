@@ -10,8 +10,8 @@ distinct_from:
   loop-braid-groups-are-distorted-in-aut-free-groups: that shows the symmetric-automorphism route distorts loop braid groups; this avoids that route for braid groups by stabilizing with handles.
 ---
 
-**ESTABLISHED** through `braid-group-qi-embedding-via-handle-capping-proof`. This is a lane proof, not
-independently reviewed. No priority is claimed. A bounded search found no distortion statement in
+**ESTABLISHED** through `braid-group-qi-embedding-via-handle-capping-proof`. This is a lane proof
+(18 September 2026). A second AI agent followed every step on 17 December 2026 and found no gap: `research-reviews/braid-groups-quasi-isometrically-embed-in-fp-simple-groups-second-reading.md`. No human expert has read it. The searches listed there found no earlier answer. There is no distortion statement in
 BFFHZ (arXiv:2503.21882v2, TeX read) or in the Fournier-Facio--Wu--Zaremsky abstract (arXiv:2603.24687).
 
 **Statement.**

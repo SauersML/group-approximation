@@ -10,6 +10,12 @@ There exist pure C-star algebras `A` and `B` such that `A tensor_min B` is not
 pure, witnessed by an irreducible representation of the tensor product whose
 image contains a nonzero compact operator.
 
+**Status: PROVED** (AI proof, 16 December 2026) by `pure-tensor-entangled-compact-route`. It answers the second sentence of Problem XCV of
+Schafhauser, Tikuisis and White (arXiv:2506.10902): "More generally, is the minimal tensor product of pure C*-algebras pure?" No.
+A second AI agent followed every step on 17 December 2026 and found no gap: `research-reviews/pure-tensor-entangled-compact-counterexample-second-reading.md`. No human expert has read it. The searches listed there found no earlier answer.
+
+**Limits.** The algebras found are neither simple nor exact. Nothing is said here about simple or nuclear pure algebras.
+
 ## Attempts
 
 The implication from an entangled compact witness to this counterexample is

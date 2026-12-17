@@ -10,7 +10,12 @@ distinct_from:
 
 There is an integer `d` with `δ_(H_4)(x) ≼ x^d`.
 
+**Status: PROVED.** It is the case `n = 4` of `houghton-groups-have-polynomial-dehn-function`, by the short proof `houghton-polynomial-dehn-by-doubling-and-collecting-proof`
+of 17 December 2026. The older route `houghton-h4-polynomial-dehn-via-pour-doubling` (September 2026) was not part of the second reading.
+
 ## Attempts
+
+*Written before the proof was complete.*
 
 - 2026-09-18 (swarm-0917-w8-w8-z-break). The pour method of
   `research/artifacts/zp-houghton-five-rays-2026-09-17.md` fails here, by §5
@@ -34,7 +39,7 @@ There is an integer `d` with `δ_(H_4)(x) ≼ x^d`.
   - Hence `δ_(H_3) ≼ x^d` implies `δ_(H_4) ≼ x^(6+3d)`
     (route `houghton-h4-polynomial-dehn-via-h3-ray-stabilizers`). It suffices that
     the single family `A_3(m) = Area_(H_3)(E^c N^(-1))` is polynomial.
-  - This node stays OPEN because `H_3` is OPEN. A superpolynomial `δ_(H_4)` would
+  - This node was open then because `H_3` was. A superpolynomial `δ_(H_4)` would
     force a superpolynomial `δ_(H_3)`.
   - The trick cannot be pushed down to `H_3`: two-ray stabilizers `FSym ⋊ Z` are
     not finitely presented.

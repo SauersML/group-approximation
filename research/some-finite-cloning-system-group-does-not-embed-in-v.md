@@ -11,7 +11,13 @@ There is a cloning system on finite groups whose Thompson-like group `T(G_*)`
 does not embed in Thompson's group `V`. This is the negative answer to the
 embedding sub-question of Zaremsky Problem 2.16.
 
+**Status: PROVED** (AI proofs, 17 September 2026) by `finite-cloning-undecidable-lamp-stabilizer-not-in-v` and by
+`finite-cloning-group-not-in-v-by-period-growth`. A second AI agent followed both on 17 December 2026: `research-reviews/zaremsky-2-16-lehnert-conjecture-second-reading.md`.
+No human expert has read them. The searches listed there found no earlier answer. The groups are not coCF, so Lehnert's conjecture is not touched.
+
 ## Attempts
+
+*Written before the proof was complete.*
 
 - If the witness `T(G_*)` is also coCF, it refutes Lehnert's conjecture
   (`lehnert-conjecture-every-cocf-group-embeds-in-v`); the standing candidates

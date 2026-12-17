@@ -11,8 +11,7 @@ requires:
   - contracting-rsgs-embed-in-fp-simple-groups
 ---
 
-Lane proof, not independently reviewed. The BBMZ statements are read at source, arXiv:2309.06224v3 TeX
-(copy at `$GQ/src/bh-free-03/bbmz2-2309.06224.tex`).
+Lane proof, followed by a second AI agent on 17 December 2026 (`research-reviews/hyperbolic-groups-undistortedly-embed-in-fp-simple-groups-second-reading.md`). The BBMZ statements are read at source, arXiv:2309.06224v3 TeX.
 
 **Imports (BBMZ).**
 - (B1) `thrm:hyp_to_contracting` with its proof. For nontrivial hyperbolic `G`, `G' = G*Z` is hyperbolic,

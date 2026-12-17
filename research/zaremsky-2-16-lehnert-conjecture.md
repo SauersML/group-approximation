@@ -24,6 +24,18 @@ This claim is the question. It is established only through an answer route
 - **Q1 no, hence Q2 no**: `zaremsky-2-16-by-not-cocf` requires
   `some-finite-cloning-system-group-is-not-locally-cocf`.
 
+**Status: ANSWERED, no to both parts** (AI proofs, 17 September 2026), by `some-finite-cloning-system-group-is-not-locally-cocf`:
+- `finite-cloning-group-with-undecidable-lamp-stabilizer` uses only that coCF groups have solvable word problem;
+- `finite-cloning-group-not-locally-cocf-by-period-growth` has a natural computable example, `G_n = Sym({0,1}^n)`, and uses
+  Theorem 2.7 of Bishop, Bodart, Issini and Perego (arXiv:2601.13058).
+
+A second AI agent followed both proofs on 17 December 2026: `research-reviews/zaremsky-2-16-lehnert-conjecture-second-reading.md`. No human expert has read them.
+The searches listed there found no earlier answer. **Lehnert's conjecture itself stays open**: the groups found are not coCF.
+
+**Positive answers for special systems, by others.** Berns-Zieve and others (arXiv:1407.7745) show that the groups `V_(G,θ)` with `G` finite are
+coCF. Bodart, D'Angeli, Perego and Rodaro (arXiv:2608.02111, August 2026) embed them in `V`, and write that this makes progress on
+Problem 2.16. This fits with the negative answer, which is about arbitrary cloning systems.
+
 ## Reading
 
 - *Cloning system*: in the sense of Witzel–Zaremsky, arXiv:1405.5491 (Groups
@@ -112,4 +124,4 @@ This claim is the question. It is established only through an answer route
     then computable and `⟨x_0, x_1, t⟩` has solvable word problem, yet it is not coCF and not
     in `V`, because coCF word problems are decidable in polynomial time (CYK). So any
     positive answer must restrict the class of cloning systems by a complexity condition.
-  - The construction does not bear on Lehnert's conjecture. It awaits a referee.
+  - The construction does not bear on Lehnert's conjecture.

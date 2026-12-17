@@ -15,11 +15,12 @@ https://zaremsky.github.io/open_problems.pdf), Section 1, Problem 14, verbatim:
 This claim is the question. It is established only through an answer route:
 
 - **Computation**: `zaremsky-1-14-by-computation` requires
-  `rover-nekrashevych-bnsr-invariants-are-full`, the current candidate answer.
-  If that candidate fails for some group, a different explicit computation claim
-  replaces it; the route is then rewired to that claim.
+  `rover-nekrashevych-bnsr-invariants-are-full`, which is proved.
 
 Never write a `requires: []` route into this claim.
+
+**Status: ANSWERED** (AI proof, 18 September 2026). `Σ^m` is the whole character sphere whenever the group has type `F_m`, also for the groups
+`V_{d,r}(G)`: `rover-nekrashevych-vdr-sigma-full-for-every-r`. A second AI agent followed every step on 17 December 2026 and found no gap: `research-reviews/rover-nekrashevych-vdr-sigma-full-for-every-r-second-reading.md`. No human expert has read it.
 
 ## Precise reading
 
@@ -49,7 +50,7 @@ Never write a `requires: []` route into this claim.
 - 2026-09-13 (lane z1-14-rover-nek): the character sphere is the sphere of
   sum-invariant characters of `G`, and `Σ^1(V_d(G))` is the whole sphere for every
   finitely generated self-similar `G`. The argument uses small-support living
-  elements that commute with every generator. The higher invariants are open. The
+  elements that commute with every generator. The higher invariants were open then. The
   proposed route is Morse theory on the Stein–Farley complex, whose cell stabilizers
   meet `ker χ` in products of kernels. Details are in
   `rover-nekrashevych-bnsr-invariants-are-full`.

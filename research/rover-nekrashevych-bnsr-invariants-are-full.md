@@ -7,7 +7,11 @@ distinct_from:
   rover-nekrashevych-finite-presentation-criteria: that records finiteness properties, simplicity of the commutator subgroup and the abelianization; this computes the BNSR invariants on the character sphere.
 ---
 
-**OPEN (candidate answer to Zaremsky Problem 1.14).** Let `G <= Aut(T_d)`, `d >= 2`, be a finitely generated
+**ESTABLISHED (answer to Zaremsky Problem 1.14)** by `rover-nekrashevych-bnsr-full-via-type-one-partitions`. A second AI agent followed the
+proof of the more general `rover-nekrashevych-vdr-sigma-full-for-every-r` on 17 December 2026: `research-reviews/rover-nekrashevych-vdr-sigma-full-for-every-r-second-reading.md`.
+No human expert has read it.
+
+Let `G <= Aut(T_d)`, `d >= 2`, be a finitely generated
 self-similar group, and put `Γ = V_d(G)`.
 
 1. **Sphere.** Restriction to `G` (acting on one cone) identifies `Hom(Γ,R)` with the characters `χ: G -> R`
@@ -18,6 +22,8 @@ Model tests. With `G` trivial, `Γ = V_d` has finite abelianization, so both ite
 odometer `a = σ(1, a)` the sphere is `S^0`, and item 2 says both kernels of `Γ -> Z` have type `F_m` whenever `Γ` does.
 
 ## Attempts
+
+*Entries that say "open" were written before the last two.*
 
 - **Item 1: ESTABLISHED** as `rover-nekrashevych-characters-are-sum-invariant` (unreviewed).
 - **Item 2, `m = 1`: ESTABLISHED** as `rover-nekrashevych-groups-have-full-bns-invariant` (unreviewed). The

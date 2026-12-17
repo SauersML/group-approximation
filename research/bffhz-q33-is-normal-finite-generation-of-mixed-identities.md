@@ -16,7 +16,7 @@ reviewed; no priority claimed).
 
 ## The question
 
-Belk--Fournier-Facio--Hyde--Zaremsky, arXiv:2503.21882v2, Question 3.3, as
+Belk--Fournier-Facio--Hyde--Zaremsky, arXiv:2503.21882v2, Question 3.3 (3.2 in version 3), as
 transcribed in `research/artifacts/gq-bh-bh-lit-survey.md` §3: "For G a finitely
 presented simple group, is the quotient of G∗F_n by the Jacobson radical J_G(G∗F_n)
 finitely presented?"

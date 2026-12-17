@@ -39,6 +39,9 @@ after a fixed scaled K-theory identification with A_theta tensor
 O_infinity. Appending them to the two canonical rotation loops
 answers the Kirchberg alternative of the published request.
 
+**Second reading.** A second AI agent followed every step on 17 December 2026 and found no gap: `research-reviews/stw99-problem-l-explicit-automorphism-loops-second-reading.md`. No human expert has read it. The searches listed there found no earlier answer. Loops inside
+`A_θ` itself are not given.
+
 The classification isomorphisms are fixed nonconstructive choices;
 no generator formulas for them are asserted. STW explicitly
 contemplates classification identifications between models in

@@ -21,4 +21,4 @@ follows from the two halves through
 groups* (arXiv:2603.14556, March 2026), Theorem 1.1: `B_3 = <a, b | a^2 = b^3>` is such a group, and it is residually finite. The
 negative half, for `n >= 4`, was not found in earlier work.
 
-**Second reading.** Another AI agent followed both halves on 17 December 2026 and found them right. No human expert has read them.
+**Second reading.** Another AI agent followed both halves on 17 December 2026 and found them right: `research-reviews/braid-group-self-similar-iff-at-most-three-strands-second-reading.md`. No human expert has read them.

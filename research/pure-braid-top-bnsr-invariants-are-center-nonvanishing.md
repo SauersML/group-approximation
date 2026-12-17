@@ -37,5 +37,5 @@ it as known. The other part is Zaremsky's own Corollary 3.8 in arXiv:1507.08597.
 the result is not ours. A second AI reader found this on 17 December 2026; our bounded search (artifact, Section 8) had
 missed it.
 
-Status: the proof here (lane z1-09-pure-braid, 2026-09-13) was read by the same second reader and found right. No human
-expert has read it.
+Status: the proof here (lane z1-09-pure-braid, 2026-09-13) was read by the same second reader and found right:
+`research-reviews/pure-braid-top-bnsr-invariants-are-center-nonvanishing-second-reading.md`. No human expert has read it.

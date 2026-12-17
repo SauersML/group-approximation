@@ -9,8 +9,8 @@ distinct_from:
   full-group-label-length-bounds-distortion: that is the general undistortion lemma; this is its application to the BBMZ chain.
 ---
 
-**ESTABLISHED** by `hyperbolic-undistorted-fp-simple-embedding-proof` (lane proof, not independently
-reviewed; no priority claimed, bounded arXiv-only search).
+**ESTABLISHED** by `hyperbolic-undistorted-fp-simple-embedding-proof` (lane proof, 18 September 2026).
+A second AI agent followed every step on 17 December 2026 and found no gap: `research-reviews/hyperbolic-groups-undistortedly-embed-in-fp-simple-groups-second-reading.md`. No human expert has read it. The searches listed there found no earlier answer.
 
 **Statement.**
 1. For every hyperbolic group `G` there is a finitely presented simple group `S` and an embedding

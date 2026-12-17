@@ -9,9 +9,18 @@ For every `n >= 3` there is an integer `d` with `δ_(H_n)(x) ≼ x^d`, for any
 finite presentation of `H_n`.
 
 S. R. Lee (arXiv:1212.0257, Theorem D) proves `δ_(H_n)(x) ≼ e^x`; this claim
-asks for a polynomial improvement.
+is a polynomial improvement.
+
+**Status: PROVED** by `houghton-polynomial-dehn-by-doubling-and-collecting-proof` (17 December 2026), a short proof
+for all `n >= 3` at once. An AI agent wrote it and a second one checked it; no human expert has read it.
+
+The older route `houghton-polynomial-dehn-by-ray-count` (September 2026) splits by the number of rays. It gives explicit exponents for
+`n >= 5`. Its cases `n = 3` and `n = 4` are long and were not part of the second reading. For `n = 3` a polynomial bound was also proved independently by
+S. Douglas and N. Mghirbi, *Houghton's group H_3 has superpolynomial sofic profile*, Zenodo, doi:10.5281/zenodo.23027624 (29 September 2026), by the same doubling endomorphism.
 
 ## Attempts
+
+*Written before the proof was complete.*
 
 - 2026-09-13 (z1-24-houghton): reduction in progress. The translation part
   `Z^(n-1)` costs `O(x^2)`. Every null-homotopic word of length `x` becomes,
@@ -22,9 +31,9 @@ asks for a polynomial improvement.
   `τ^2 = 1`, `τ σ = σ τ^σ` (carry-and-merge elimination of one point at a
   time). So a polynomial bound follows once every such transposition relation
   between conjugates of `α` by words of length `O(x)` has polynomial area in
-  `H_n`. That is the open crux.
+  `H_n`. That was the open crux.
 - 2026-09-18 (swarm-0917-w8-w8-z-break, host-geometry: five-ray pour splitting).
-  **Partial; the node stays open, and n = 3, 4 are the missing holes.**
+  **Partial at that time: `n = 3, 4` were missing.**
   - Proved `houghton-groups-with-five-or-more-rays-have-polynomial-dehn`
     (`δ ≼ x^(6+log_2 5)` for `n >= 5`), in
     `research/artifacts/zp-houghton-five-rays-2026-09-17.md` (unreviewed).

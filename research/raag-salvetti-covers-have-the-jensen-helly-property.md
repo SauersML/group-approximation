@@ -14,12 +14,17 @@ realization is the cube complex with the l^1 metric on each cube.
 By `every-raag-is-rips-type-r-via-jensen-helly`, this claim answers Zaremsky
 Problem 4.5 affirmatively, with `r_0 = k(k+1) − 1`.
 
+**Status: PROVED** by `raag-salvetti-covers-jensen-helly-via-cube-complexes` (AI proof, 16 September 2026), followed by a second AI
+agent on 17 December 2026: `research-reviews/every-raag-is-rips-type-r-second-reading.md`.
+
 ## Attempts
+
+*Written before the proof was complete.*
 
 - **Products of trees (done).** Complete multipartite `Γ` satisfy it
   (Lemmas J, H, R in
   `research/artifacts/zp-raag-rips-products-of-trees-2026-09-13.md`).
-- **Cographs (done 2026-09-13, UNREVIEWED).** Every P4-free `Γ` satisfies it
+- **Cographs (done 2026-09-13).** Every P4-free `Γ` satisfies it
   (`cograph-salvetti-covers-have-the-jensen-helly-property`): (J) and convex
   bicombings pass to products and to one-vertex wedges. The wedge centre
   (Lemma W in `research/artifacts/zp-raag-rips-cographs-2026-09-13.md`) repairs

@@ -24,5 +24,9 @@ star and `Λ` an irreducible graph with at least two vertices, `χ` equal to `1`
 on `T` and `0` on `Λ`: then `K_χ = BB_T × A_Λ` has quadratic Dehn function and
 `BB_Γ` has cubic Dehn function.
 
-Status: established by `raag-kernel-dehn-function-below-bestvina-brady-proof`,
-unreviewed as of 2026-09-13.
+**Status: PROVED** by `raag-kernel-dehn-function-below-bestvina-brady-proof` (AI proof, 13 September 2026).
+A second AI agent followed every step on 17 December 2026 and found no gap: `research-reviews/raag-kernel-dehn-function-below-bestvina-brady-second-reading.md`. No human expert has read it. The searches listed there found no earlier answer. The example follows quickly from the
+classification of Dehn functions of Bestvina–Brady groups by Chang, García-Mejía and Migliorini (arXiv:2507.07566).
+
+**Scope.** `χ` is zero on `A` and `B`. The example says nothing about characters that are nonzero on every generator:
+`bestvina-brady-dehn-bounds-kernels-with-no-dead-vertices`.

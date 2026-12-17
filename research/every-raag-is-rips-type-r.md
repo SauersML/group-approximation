@@ -11,21 +11,28 @@ For every finite simplicial graph `Γ` there is `r_0(Γ)` such that for all
 `r ≥ r_0(Γ)` the Rips complex `R_r(A_Γ, V(Γ))`, built on the word metric of
 the standard generators, is contractible.
 
+**Status: PROVED** (AI proof, 16 September 2026) by `every-raag-is-rips-type-r-via-jensen-helly`, with `r_0 = k(k+1) − 1`, where `k` is the
+size of a largest clique in `Γ`. A second AI agent followed every step on 17 December 2026 and found no gap: `research-reviews/every-raag-is-rips-type-r-second-reading.md`. No human expert has read it. The searches listed there found no earlier answer. Known before:
+`Z^n` (Virk, arXiv:2405.09134) and the triangle-free case (Li and Sánchez Saldaña, arXiv:2608.24279). In August 2026 Hulbert and
+Zaremsky (arXiv:2608.25614) call the general question open.
+
 This is the affirmative answer to Zaremsky Problem 4.5
 (`zaremsky-4-05-raag-rips-complexes-contractible`). Its negation is
 `some-raag-is-not-rips-type-r`.
 
 Hulbert–Zaremsky (arXiv:2608.25614) predict the stronger form: `R_t(A_Γ)` is
 contractible for every `t ≥ n`, where `n` is the size of a largest clique in
-`Γ` (the cohomological dimension of `A_Γ`).
+`Γ` (the cohomological dimension of `A_Γ`). This sharper form is not proved here.
 
 ## Attempts
+
+*Written before the proof was complete.*
 
 - **Covered classes.** Complete `Γ` (Virk); triangle-free `Γ`
   (Li–Sánchez Saldaña, Theorem 1.5); and, through their free-product closure
   (Theorem 1.3), every `Γ` whose connected components are cliques or
   triangle-free (`raags-with-clique-or-triangle-free-components-are-type-r`).
-- **2026-09-13, products of free groups (UNREVIEWED).** Complete multipartite
+- **2026-09-13, products of free groups (now a special case).** Complete multipartite
   `Γ`, `A_Γ = F_{n_1} × ⋯ × F_{n_k}`, are of type R with `r_0 = k(k+1) − 1`
   (`complete-multipartite-raags-are-rips-type-r`). The proof verifies
   Zaremsky's criterion (arXiv:2410.11993, Theorem 3.1) for l^1 products of trees
@@ -35,12 +42,12 @@ contractible for every `t ≥ n`, where `n` is the size of a largest clique in
   multipartite or triangle-free
   (`raags-with-multipartite-or-triangle-free-components-type-r`), including
   `F_2 × F_2 × F_2` and `Z^2 × F_2`.
-- **Reduction (UNREVIEWED).** Route `every-raag-is-rips-type-r-via-jensen-helly`:
+- **Reduction (used in the final proof).** Route `every-raag-is-rips-type-r-via-jensen-helly`:
   it suffices that every Salvetti cover has Jensen barycentres and Helly number
   `k+1` for l^1-balls (`raag-salvetti-covers-have-the-jensen-helly-property`).
   The proof of the products-of-trees case uses exactly these two properties plus
   rounding (`jensen-helly-graphs-have-contractible-rips-complexes`).
-- **2026-09-13, cographs (UNREVIEWED).** Every P4-free `Γ` gives type R with
+- **2026-09-13, cographs (now a special case).** Every P4-free `Γ` gives type R with
   `r_0 = k(k+1) − 1` (`cograph-raags-are-rips-type-r`), including
   `Z × (Z^2 * Z)`.
 - **Next obstacle.** Graphs containing a triangle and an induced P4. The

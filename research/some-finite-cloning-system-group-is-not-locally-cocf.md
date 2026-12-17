@@ -11,11 +11,19 @@ artifacts:
 
 There is a cloning system on finite groups `G_n` whose Thompson-like group
 `T(G_*)` (or some finitely generated subgroup of it) is not co-context-free.
-This is the negative answer to the coCF sub-question of Zaremsky Problem 2.16;
-if established it is the negation of
-`finite-cloning-system-groups-are-locally-cocf`.
+This is the negative answer to the coCF sub-question of Zaremsky Problem 2.16, and
+the negation of `finite-cloning-system-groups-are-locally-cocf`.
+
+**Status: PROVED** (AI proofs, 17 September 2026), in two ways:
+- `finite-cloning-group-with-undecidable-lamp-stabilizer` uses only that coCF groups have solvable word problem;
+- `finite-cloning-group-not-locally-cocf-by-period-growth` has a natural computable example, `G_n = Sym({0,1}^n)`, and uses
+  Theorem 2.7 of Bishop, Bodart, Issini and Perego (arXiv:2601.13058).
+
+A second AI agent followed both on 17 December 2026: `research-reviews/zaremsky-2-16-lehnert-conjecture-second-reading.md`. No human expert has read them. The searches listed there found no earlier answer.
 
 ## Attempts
+
+*Written before the proof was complete.*
 
 - Route via period growth: a f.g. group with period growth `≻ exp(n^4)` is not
   coCF (Bishop–Bodart–Issini–Perego, arXiv:2601.13058, Thm 2.7). Build a

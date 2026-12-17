@@ -17,6 +17,10 @@ A witness family: with `X = λ_(1,2)`, `Y = λ_(1,3)` and
 `w_m = [Y^m X^m Y^(-m), α]` (`m >= 2`) have length `6m + 2` and area at
 least `m^2 (m - 1)`.
 
+**Second reading.** A second AI agent followed every step on 17 December 2026 and found no gap: `research-reviews/zaremsky-1-24-houghton-dehn-function-second-reading.md`. No human expert has read it. The searches listed there
+found no earlier proof. S. Douglas and N. Mghirbi, *Houghton's group H_3 has superpolynomial sofic profile*, Zenodo, doi:10.5281/zenodo.23027624 (29 September 2026), prove an upper bound
+and ask whether the function is quadratic. It is not.
+
 ## Attempts
 
 - 2026-09-18 (swarm-0917-w13-w13-z-follow, minimal-counterexample): proved by

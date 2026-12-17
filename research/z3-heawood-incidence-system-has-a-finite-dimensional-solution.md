@@ -53,12 +53,14 @@ concerns graph incidence systems nor produces the commuting-observable
 solution group representation here.
 
 **Answered before by others (corrected 17 December 2026).** J. van Dobben de Bruyn and D. Roberson announced finite-dimensional
-solutions without classical ones for small odd primes in June 2025, as a second AI reader found. In September 2026 three
+solutions without classical ones for small odd primes in a [talk of 3 June 2025](https://www.fieldsinstitute.ca/talks/Perfect-strategies-linear-constraint-system-games-modulo-odd-primes),
+and arXiv:2412.10305 itself already announces a solution of Problem 2.9 by van Dobben de Bruyn, as a second AI reader found. In September 2026 three
 preprints settled the general question: L. Ciardo (arXiv:2609.14632), M. Frembs (arXiv:2609.16490, 15 September 2026, a
 classification of the moduli) and *Mermin-Peres magic rectangles modulo odd primes* (arXiv:2609.20746, all moduli), which
-credits the first counterexamples to van Dobben de Bruyn and Roberson. So the existence for `p = 3` is not ours. What stays
+credits the first counterexamples to van Dobben de Bruyn and Roberson. Their dimensions are `2p`, `p` and `p^2`, much smaller than
+`3^8` here. So the existence for `p = 3` is not ours. What stays
 on this page is the explicit certificate on the Heawood graph, dated 17 September 2026. The same reader confirmed it with a
-separate exact program.
+separate exact program, `experiments/second-readings-2026-12-17/heawood_check.py`: `research-reviews/z3-heawood-incidence-system-has-a-finite-dimensional-solution-second-reading.md`.
 
 **Consequence for the flagship.**  The odd-modulus high-girth incidence groups
 were natural candidates for nonhyperlinear solution groups because no Pauli

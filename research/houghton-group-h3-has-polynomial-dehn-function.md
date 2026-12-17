@@ -10,7 +10,15 @@ distinct_from:
 
 There is an integer `d` with `δ_(H_3)(x) ≼ x^d`.
 
+**Status: PROVED.** It is the case `n = 3` of `houghton-groups-have-polynomial-dehn-function`, by the short proof `houghton-polynomial-dehn-by-doubling-and-collecting-proof`
+of 17 December 2026. The older route `houghton-h3-polynomial-dehn-via-five-families` (September 2026) is long and was not part of the second reading.
+
+**Independent proof.** S. Douglas and N. Mghirbi, *Houghton's group H_3 has superpolynomial sofic profile*, Zenodo, doi:10.5281/zenodo.23027624 (29 September 2026), prove the bound
+`O(x^(4 + log_2 107))` by a doubling endomorphism. The lower bound here is cubic: `houghton-group-h3-has-at-least-cubic-dehn-function`.
+
 ## Attempts
+
+*Written before the proof was complete.*
 
 - 2026-09-18 (swarm-0917-w8-w8-z-break). Recorded as the three-ray case of the
   split of `houghton-groups-have-polynomial-dehn-function` by ray count. All pour
@@ -21,7 +29,7 @@ There is an integer `d` with `δ_(H_3)(x) ≼ x^d`.
     distinct rays.
 
   The loops `λ_12^m λ_23^m λ_31^m` are finitary permutations, not trivial words.
-  Lee's exponential bound is the only upper bound known for this case.
+  Lee's exponential bound was the only upper bound known then.
 - 2026-09-18 (swarm-0917-w10-w10-z-follow). Reframing, in
   `research/artifacts/zp-houghton-three-rays-2026-09-18.md`.
   - **Established.** `houghton-h3-dehn-polynomial-iff-five-three-ray-families`
@@ -57,4 +65,4 @@ There is an integer `d` with `δ_(H_3)(x) ≼ x^d`.
   - **Hand audit of Prop 5.** The letterwise lift and its odd step are sound. The
     constant `K` is not explicit, and the area recursion is not machine-checked.
   - The §5/§6 layer and the z-last1 macro areas are still checked only by hand. This
-    claim stays OPEN in this worktree until the z-last1 route lands.
+    claim stayed open until that route landed.

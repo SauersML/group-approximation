@@ -14,6 +14,9 @@ requires:
 All groups carry word metrics for fixed finite generating sets. Homomorphisms are Lipschitz. A finite-index
 overgroup of an undistorted subgroup is undistorted.
 
+Let `n ≥ 2`. For `n = 1` the group `B_1` is trivial and there is nothing to prove; the curve `c_1` of step 3 would then be parallel
+to the puncture.
+
 1. **Framed braids.** Let `Y` be a closed disk `D` minus `n` open round disks `Δ_1, …, Δ_n`, which are
    translates of each other. Let `FB_n` be the mapping classes of `Y` that fix `∂D` pointwise and carry
    each `∂Δ_i` onto some `∂Δ_j` by the translation. This is the framed braid group (standard; Ko–Smolinsky,

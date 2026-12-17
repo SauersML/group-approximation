@@ -14,6 +14,17 @@ https://zaremsky.github.io/open_problems.pdf), Section 1, Problem 24
 presented. Lee proved the Dehn function of H_n is at most exponential. Is it
 polynomial? Quadratic?"
 
+**Status: ANSWERED** (AI proofs, September and December 2026).
+
+- **"Is it polynomial?" Yes**, for every `n >= 3`: `houghton-groups-have-polynomial-dehn-function`.
+- **"Quadratic?" Not for `n = 3`**: the Dehn function of `H_3` is at least cubic, `houghton-group-h3-has-at-least-cubic-dehn-function`.
+- **Open:** whether it is quadratic for `n >= 4`.
+
+Each of the two proofs was followed by an AI agent that had not written it; the record is `research-reviews/zaremsky-1-24-houghton-dehn-function-second-reading.md`.
+No human expert has read them. The searches listed there found no earlier answer for `n >= 4` and none for the cubic bound. For `n = 3`
+a polynomial bound was also proved independently by S. Douglas and N. Mghirbi, *Houghton's group H_3 has superpolynomial sofic profile*, Zenodo, doi:10.5281/zenodo.23027624 (29 September 2026). The problem is unchanged in Zaremsky's list
+of 8 October 2026 ([archived copy](https://web.archive.org/web/20261130033414/https://zaremsky.github.io/open_problems.pdf)).
+
 This claim is the question. It is established only through an answer route:
 
 - **Quadratic** (both answers yes): `zaremsky-1-24-by-quadratic` requires
@@ -36,7 +47,7 @@ The Dehn function is taken for any finite presentation; its `≃`-class does not
 depend on the presentation. "Polynomial" means `δ(x) ≼ x^d` for some `d`;
 "quadratic" means `δ(x) ≃ x^2`.
 
-**Known bounds.**
+**Bounds known before.**
 
 - Upper: `houghton-groups-have-at-most-exponential-dehn-function`
   (S. R. Lee, arXiv:1212.0257, Theorem D).
@@ -54,7 +65,9 @@ depend on the presentation. "Polynomial" means `δ(x) ≼ x^d` for some `d`;
 
 ## Attempts
 
+*Written before the answer.*
+
 - 2026-09-13 (z1-24-houghton): reduction of the Dehn function to the area
   of commutation relations among far-apart transpositions, and a search for
   cheap commuting transporters (translations along lines that avoid a given
-  finite set). Work in progress in `research/artifacts/zp-houghton-dehn-2026-09-13*.md`.
+  finite set). Worked out in `research/artifacts/zp-houghton-dehn-2026-09-13*.md`.

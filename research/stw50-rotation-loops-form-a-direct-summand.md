@@ -17,3 +17,6 @@ This splitting proof alone does not supply the other four generators.
 The subsequent `stw50-kirchberg-kernel-loops-proof` supplies them
 for the Kirchberg alternative using fixed classification
 identifications. The stably finite six-loop request remains open.
+
+**Second reading.** A second AI agent followed every step on 17 December 2026 and found no gap: `research-reviews/stw50-rotation-loops-form-a-direct-summand-second-reading.md`. No human expert has read it. The searches listed there found no earlier answer. The argument is short,
+so experts may know it.

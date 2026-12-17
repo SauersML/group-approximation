@@ -9,8 +9,8 @@ distinct_from:
   hyperbolic-groups-lie-in-the-permutational-class: that puts hyperbolic groups in B_A through type (A) rational similarity groups; this uses the undistortion of the same chain.
 ---
 
-**ESTABLISHED** through `undistorted-type-a-class-closure-proof`. This is a lane proof, not independently
-reviewed. No priority is claimed. The closure arguments are Zaremsky's (arXiv:2405.18354, Propositions 5.5 and
+**ESTABLISHED** through `undistorted-type-a-class-closure-proof`. This is a lane proof (18 September 2026).
+A second AI agent followed every step on 17 December 2026 and found no gap: `research-reviews/undistorted-type-a-class-closure-and-qi-boone-higman-second-reading.md`. No human expert has read it. The searches listed there found no earlier answer. The closure arguments are Zaremsky's (arXiv:2405.18354, Propositions 5.5 and
 5.6), with metrics tracked.
 
 **Definition.** `QB_A` is the class of finitely generated groups `G` with an injective homomorphism `G → E`

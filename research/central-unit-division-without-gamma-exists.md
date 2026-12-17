@@ -19,3 +19,8 @@ So CCEGSTW Question 5.29 (equivalently, the tracially complete form of CETW Ques
 negative answer. The designated trace set `X` is necessarily non-Bauer, by Proposition 5.27.
 
 Proof: route `central-unit-division-without-gamma-exists-via-toms`.
+
+**Credit.** The main work is A. Toms, arXiv:2606.12188, Theorem 5: an algebra without uniform property Γ. What this page adds
+is a short consequence for its tracial completion, which was not found in that paper or elsewhere.
+
+**Second reading.** A second AI agent followed every step on 17 December 2026 and found no gap: `research-reviews/central-unit-division-without-gamma-exists-second-reading.md`. No human expert has read it. Toms's own argument was taken as given.

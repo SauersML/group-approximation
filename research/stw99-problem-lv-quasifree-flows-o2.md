@@ -30,9 +30,12 @@ cocycle perturbation.
 does not change under cocycle conjugacy, which is in A. Kishimoto's work of 2002, as a second AI reader found, and it
 determines `λ`. The harder question is whether `β` is a complete invariant for all pairs of positive frequencies
 `(L_1, L_2)` with irrational ratio. R. Neagu, *Generic classification of the quasi-free flows on the Cuntz algebra O_2*
-(arXiv:2509.00829, 2025), proves this for generic pairs. For all pairs it is open as far as we know. So nothing here is claimed as ours.
+(arXiv:2509.00829, 2025), proves this for generic pairs. For all pairs it is open as far as we know. So nothing here is claimed as ours. Record of the
+second reading: `research-reviews/stw99-problem-lv-quasifree-flows-o2-second-reading.md`.
 
 ## Attempts
+
+*Written before the answer. What it says about `λ ↔ 1/λ` after a rescaling of time is not a classification up to rescaling, see `o2-quasifree-flows-cocycle-conjugacy-classified`.*
 
 * The natural invariant candidates: the crossed product with its dual
   trace-scaling flow (KMS data — the KMS`_β` structure of quasifree

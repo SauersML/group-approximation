@@ -4,7 +4,7 @@ id: houghton-transposition-commutation-area-is-polynomial
 kind: claim
 title: "In H_n (n >= 3), words centralizing the basic transposition commute with it with polynomial area"
 distinct_from:
-  houghton-dehn-polynomially-equivalent-to-commutation-area: that is the established reduction theorem relating the Dehn function to this area; this is the open assertion that the area is polynomial.
+  houghton-dehn-polynomially-equivalent-to-commutation-area: that is the established reduction theorem relating the Dehn function to this area; this is the assertion that the area is polynomial.
   houghton-groups-have-polynomial-dehn-function: that is the polynomial Dehn function statement; by the reduction theorem the two are equivalent, and this one isolates the single relation family that must be controlled.
 ---
 
@@ -12,7 +12,12 @@ For every `n >= 3` there is `k` such that for every word `z` of length `<= ℓ`
 in Lee's generators with `z α z^(-1) = α` in `H_n`, `Area([z, α]) <= C ℓ^k`.
 Here `α = ((1,1),(1,2))`.
 
+**Status: TRUE.** `[z, α]` is a null-homotopic word of length at most `2ℓ + 2`, so its area is bounded by the Dehn function, which is
+polynomial by `houghton-groups-have-polynomial-dehn-function`. That proof does not use this page.
+
 ## Attempts
+
+*Written before that proof.*
 
 - 2026-09-13 (z1-24-houghton), transport. Let `μ` be a shift that fixes
   `(1,1),(1,2)`. Then `[μ, α]` has bounded area, so `[α, D^(μ^m)]` costs `O(m)`

@@ -12,14 +12,14 @@ artifacts:
   - research/artifacts/gq-bh-bh-bbmz-problems-status.md
 ---
 
-**ESTABLISHED** by `thompson-t-mixed-identities-not-fng-proof` (lane proof, not
-reviewed). Priority is unclear: no later answer to BFFHZ Question 3.3 was found
-(bounded search, `research/artifacts/gq-bh-bh-lit-survey.md`), and no priority is
-claimed until a proper literature check.
+**ESTABLISHED** by `thompson-t-mixed-identities-not-fng-proof` (lane proof,
+18 September 2026). A second AI agent followed every step on 17 December 2026 and found no gap: `research-reviews/thompson-t-mixed-identities-are-not-finitely-normally-generated-second-reading.md`. No human expert has read it.
+The searches listed there found no earlier answer.
 
 ## The question
 
-Belk--Fournier-Facio--Hyde--Zaremsky, arXiv:2503.21882v2, Question 3.3. The v2 HTML
+Belk--Fournier-Facio--Hyde--Zaremsky, arXiv:2503.21882v2, Question 3.3. In version 3 (17 September 2026) it is Question 3.2,
+with the same words, and the authors still say that it is unclear to them even for `T`. The v2 HTML
 was fetched on 2026-09-18, and quoted by the fetch as: "For G a finitely presented simple
 group, is the quotient of G∗F_n by the Jacobson radical J_G(G∗F_n) finitely
 presented? That is, is J_G(G∗F_n) finitely normally generated in G∗F_n?" By their
@@ -54,7 +54,7 @@ generation at rank `n` implies it at rank 1.
 
 ## Scope
 
-- **Not claimed: Question 3.2 for T.** Question 3.2 would force only a finite
+- **Not claimed: Question 3.2 for T** (3.1 in version 3). Question 3.2 would force only a finite
   basis for substitution instances (`bffhz-q32-forces-finitely-based-mixed-identities`).
   Substitution instances `w(p(x))` are not supported in `U`, so part 1 does not
   apply to them. Whether `J_1(T)` is finitely based over overgroups is untouched.

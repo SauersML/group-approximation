@@ -5,11 +5,15 @@ kind: claim
 title: "Some Houghton group H_n (n >= 3) has Dehn function exceeding every polynomial"
 distinct_from:
   houghton-groups-have-polynomial-dehn-function: that asserts a polynomial bound for every H_n; this is its negation, that some H_n has no polynomial bound.
+refuted_by:
+  - houghton-groups-have-polynomial-dehn-function
 ---
 
 There is `n >= 3` such that for every `d`, `δ_(H_n)(x) ≼ x^d` fails. With
 Lee's upper bound (`houghton-groups-have-at-most-exponential-dehn-function`)
 the Dehn function would then lie between every polynomial and `e^x`.
+
+**Status: FALSE.** All Dehn functions of Houghton groups with `n >= 3` are polynomially bounded: `houghton-groups-have-polynomial-dehn-function`.
 
 ## Attempts
 

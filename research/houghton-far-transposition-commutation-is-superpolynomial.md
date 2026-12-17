@@ -6,6 +6,8 @@ title: "In some H_n, commuting the top transposition past a transposition pushed
 distinct_from:
   houghton-transposition-commutation-area-is-polynomial: that asserts a polynomial bound for all centralizing words, which would refute this; this is the opposite assertion for one explicit family.
   houghton-carmichael-sections-have-unbounded-edge-area: that shows unbounded areas for Carmichael relators (u_i u_j)^2 over arbitrary conjugators; this asks for superpolynomial growth, as a function of k, for the explicit word [α, α^(g_1^(-k))].
+refuted_by:
+  - houghton-groups-have-polynomial-dehn-function
 ---
 
 For some `n >= 3`, with Lee's presentation (generators `g_i = λ_(1,i+1)`,
@@ -18,6 +20,9 @@ w_k = [α, α^(g_1^(-k))]        (length 4k + 4)
 satisfy: for every `d`, `Area(w_k) <= k^d` fails for infinitely many `k`. The
 second factor `α^(g_1^(-k))` is the transposition `((1,k+1),(1,k+2))`, reached by
 pushing ray `1` outward from ray `2`.
+
+**Status: FALSE.** The words `w_k` have length `4k + 4`, so their areas are bounded by the Dehn function, which is polynomial:
+`houghton-groups-have-polynomial-dehn-function`. Step 4 of `houghton-polynomial-dehn-by-doubling-and-collecting-proof` bounds this family directly.
 
 ## Attempts
 

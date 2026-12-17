@@ -50,6 +50,10 @@ sequence gives `K_0(A tensor_min A) = Z^5`, whereas the compact branch of
 
 ## Scope and literature audit (2026-08-30)
 
+* **The mechanism in print.** `K_1 ⊗ K_1` enters `K_0` of a tensor product and so its Cuntz semigroup. This is in Antoine, Perera and
+  Thiel, [arXiv:1410.0483](https://arxiv.org/abs/1410.0483), Section 6.4, and in Ivanescu and Kučerovský,
+  [arXiv:1501.01038](https://arxiv.org/abs/1501.01038), Remark 3.5, without the conclusion for `Cu(Z)`, as a second AI reader found.
+* **Second reading.** A second AI agent followed every step on 17 December 2026 and found no gap: `research-reviews/stw95-cu-z-tensor-counterexample-second-reading.md`. No human expert has read it. The searches listed there found no earlier answer.
 * [Gong--Lin--Niu's range/classification theorem, Theorem 13.46](https://arxiv.org/abs/1501.00135)
   realizes the nuclear invariant used in the first certificate.
 * [Strict comparison in reduced group C*-algebras, Theorem D](https://doi.org/10.1007/s00222-025-01366-5)
@@ -70,7 +74,8 @@ sequence gives `K_0(A tensor_min A) = Z^5`, whereas the compact branch of
   `pure`, `Cuntz`, `tensor`, `selfless`, `regularity`, and `comparison` found
   no explicit resolution of the general permanence question.  Thus the
   broader half of Problem XCV should remain marked open, not established or
-  refuted by this node.
+  refuted by this node. It was answered later, on 2026-12-16, with no:
+  `pure-tensor-entangled-compact-counterexample`.
 
 The nuclear range example proves that the obstruction is not a tensor-norm,
 exactness, or nonnuclearity pathology.  It is invisible in either factor's

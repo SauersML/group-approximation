@@ -38,7 +38,7 @@ vertex is the open claim `bestvina-brady-dehn-bounds-kernels-with-no-dead-vertic
 groups: they are `n^d` with `d ∈ {1,2,3,4}` read off the graph
 (`bestvina-brady-dehn-function-classification`).
 
-**Status (2026-09-13, unreviewed).** Answered negatively: for `Γ` the
+**Status: ANSWERED, no** (AI proof, 13 September 2026; read by a second AI agent on 17 December 2026, `research-reviews/raag-kernel-dehn-function-below-bestvina-brady-second-reading.md`; by no human expert). The example: for `Γ` the
 suspension of the path on four vertices, `BB_Γ` has cubic Dehn function, while
 the kernel of the character that kills the two suspension vertices is
 `F_2 × F_3`, with quadratic Dehn function. The lower bound does hold whenever
@@ -46,5 +46,5 @@ the kernel of the character that kills the two suspension vertices is
 
 ## Attempts
 
-- 2026-09-13 (lane z1-23-bb-dehn): counterexample `raag-kernel-dehn-function-below-bestvina-brady`, a join with a dead irreducible factor; awaiting review.
+- 2026-09-13 (lane z1-23-bb-dehn): counterexample `raag-kernel-dehn-function-below-bestvina-brady`, a join with a dead irreducible factor.
 - Degrees 1 and 2 of the classification satisfy the bound for every finitely presented kernel, since every such kernel contains `Z^2` when `Γ` is not a tree.

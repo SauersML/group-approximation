@@ -61,3 +61,5 @@ If `u` and `v` generate the CAR algebra instead, `A` and `B` fuse in a nuclear a
 - *Pushouts and extensions of C*-algebras in general:* G. K. Pedersen, J. Funct. Anal. 167 (1999); S. Eilers, T. Loring and G. K. Pedersen, *Morphisms of extensions of C*-algebras: pushing forward the Busby invariant* (1999). We could not open these two. (1) is elementary and may well be known.
 
 We found five papers that cite the questions. We searched the text of two of them and saw the other three only by title. We also looked at the standard sources. We found no answer. The example for 6.2 is short and may be known to experts.
+
+**Second reading.** A second AI agent followed every step on 17 December 2026 and found no gap: `research-reviews/kirchberg-algebras-do-not-amalgamate-second-reading.md`. No human expert has read it.

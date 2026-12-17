@@ -5,6 +5,8 @@ kind: claim
 title: "Every cloning system on finite groups has a locally co-context-free Thompson-like group"
 artifacts:
   - research/artifacts/zp-lehnert-2-16-2026-09-13.md
+refuted_by:
+  - some-finite-cloning-system-group-is-not-locally-cocf
 ---
 
 For every cloning system `((G_n), (ι), (ρ_n), (κ))` (Witzel–Zaremsky) in which
@@ -14,7 +16,12 @@ co-context-free: every finitely generated subgroup of `T(G_*)` is coCF. (When
 subgroups.) This is the affirmative answer to the coCF sub-question of Zaremsky
 Problem 2.16 (`zaremsky-2-16-lehnert-conjecture`).
 
+**Status: FALSE**, by `some-finite-cloning-system-group-is-not-locally-cocf` (17 September 2026). For special
+systems it is true, see the first point below.
+
 ## Attempts
+
+*Written before that proof.*
 
 - Positive for the twisted direct-power / labeled-`V` family
   (`twisted-direct-power-cloning-finite-groups-are-cocf`, Berns-Zieve et al.

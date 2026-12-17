@@ -19,6 +19,7 @@ agent followed the proof on 17 December 2026 and found it right. No human expert
 Boone--Higman property passes to wreath products in version 3 of arXiv:2503.21882 (17 September 2026), four days
 after the first version of this page, and say that it answers Question 5.7. Versions 1 and 2 do not have it. Their theorem is
 about regular wreath products; the claim here allows every top action with finite stabilizers.
+The journal version is doi:10.1112/plms.70221. Record of the second reading: `research-reviews/permutational-boone-higman-closed-under-wreath-products-second-reading.md`.
 
 ## Statement
 

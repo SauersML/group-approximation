@@ -9,7 +9,8 @@ distinct_from:
   rover-nekrashevych-polynomial-activity-tower-sigma-full: that proves full Sigma-invariants for contracting polynomial-activity G through the activity tower; this needs no hypothesis on G beyond type F_m of the whole group.
 ---
 
-**ESTABLISHED (proof in `rover-nekrashevych-vdr-sigma-full-via-type-r-partitions`; unreviewed).**
+**ESTABLISHED (proof in `rover-nekrashevych-vdr-sigma-full-via-type-r-partitions`).** A second AI agent followed every step on 17 December 2026 and found no gap: `research-reviews/rover-nekrashevych-vdr-sigma-full-for-every-r-second-reading.md`. No human expert has read it.
+The searches listed there found no earlier answer.
 
 Let `d >= 2`, `k = d − 1`, `X = {0, ..., d − 1}`, `r >= 1` and `C_r = {0, ..., r − 1} × X^ω`. Let `G <= Aut(X^*)`
 be self-similar, with no other hypothesis: it need not be contracting, finitely generated, or of bounded activity.

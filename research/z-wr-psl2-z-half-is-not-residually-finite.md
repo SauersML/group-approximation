@@ -10,8 +10,10 @@ distinct_from:
   lamp-wreaths-over-psl2-tree-vertices-lie-in-b-a: that proves the same wreath product embeds in a finitely presented simple group; this is compatible with it (finitely presented simple groups need not be residually finite) and says the host can never be residually finite.
 ---
 
-**ESTABLISHED** (lane proof, elementary, not reviewed; no priority claimed, the
-general lemma is likely folklore; the application answers a printed question).
+**ESTABLISHED** (lane proof, elementary, 18 September 2026; the
+general lemma is likely folklore; the application answers a printed question). A second AI agent followed every step on 17 December 2026 and found no gap: `research-reviews/z-wr-psl2-z-half-is-not-residually-finite-second-reading.md`. No human expert has read it.
+The searches listed there found no earlier answer. Once `Λ` is known to be dense in the profinite topology, the result also follows from Y. Cornulier's
+criterion (*Subgroups approximatively of finite index and wreath products*, Proposition 1.7).
 
 ## Statement
 
