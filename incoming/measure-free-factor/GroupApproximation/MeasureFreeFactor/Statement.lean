@@ -13,6 +13,9 @@ D. Gaboriau, *Examples of groups that are measure equivalent to the free group*
 This file has the definitions, taken from these two papers, and the statements. The question of Bridson,
 Tweedale and Wilton is `BridsonTweedaleWiltonQuestion`. The answer to the question of Gaboriau for cyclic
 subgroups is `CyclicAnswer`. Nothing is proved here.
+
+Not covered: the measure free factors of `F_2` that are not cyclic, which are part of Gaboriau's question, and
+the second question of Bridson, Tweedale and Wilton, on towers.
 -/
 
 open MeasureTheory

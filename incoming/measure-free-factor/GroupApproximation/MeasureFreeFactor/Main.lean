@@ -312,12 +312,18 @@ theorem isMeasureFreeFactor_freeGroup {β : Type u} [Countable β] {g : FreeGrou
   have hX₀ : ∀ x, x ∈ X₀ ↔ ∀ γ : FreeGroup β, O.good (d + 2) r q (γ • x) ∧
       ∀ δ : FreeGroup β, δ • γ • x = γ • x → δ = 1 := fun x => Iff.rfl
   have hm : MeasurableSet (X₀ : Set X) := by
+    have h1 : (X₀ : Set X) = {x | ∀ γ : FreeGroup β, O.good (d + 2) r q (γ • x) ∧
+        ∀ δ : FreeGroup β, δ • γ • x = γ • x → δ = 1} := rfl
+    rw [h1]
     refine measurableSet_setOf.2 (Measurable.forall fun γ => Measurable.and ?_ (Measurable.forall fun δ =>
       Measurable.imp ?_ measurable_const))
     · exact (Odometer.measurable_good hres hact (d + 2) r q).comp (hact γ)
     · exact measurableSet_setOf.1 (measurableSet_eq_fun ((hact δ).comp (hact γ)) (hact γ))
-  have hfull : ∀ᵐ x ∂μ, x ∈ X₀ :=
-    ae_all_iff.2 fun γ => (hpres γ).quasiMeasurePreserving.ae (hgood.and hfree)
+  have hfull : ∀ᵐ x ∂μ, x ∈ X₀ := by
+    have h1 : ∀ᵐ x ∂μ, ∀ γ : FreeGroup β, O.good (d + 2) r q (γ • x) ∧
+        ∀ δ : FreeGroup β, δ • γ • x = γ • x → δ = 1 :=
+      ae_all_iff.2 fun γ => (hpres γ).quasiMeasurePreserving.ae (hgood.and hfree)
+    exact h1.mono fun x hx => (hX₀ x).2 hx
   have hfree₀ : ∀ (γ : FreeGroup β) (x : X₀), γ • x = x → γ = 1 := by
     intro γ x h
     refine ((hX₀ x).1 x.2 1).2 γ ?_

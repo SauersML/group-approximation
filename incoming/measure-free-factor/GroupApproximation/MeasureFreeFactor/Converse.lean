@@ -151,11 +151,13 @@ theorem mem_zpowers_of_isMeasureFreeFactor {Γ : Type u} [Group Γ] [Countable �
     intro x
     constructor
     · rintro ⟨n, f, γ, δ, h1, h2, h3⟩
-      exact ⟨_, Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ _
-        (sub_mem_diffSpan (R := (pull S x : Setoid Γ)) (h1 i)), h2, h3⟩
+      exact ⟨∑ i, f i • (single (γ i) 1 - single (δ i) 1), Submodule.sum_mem _ fun i _ =>
+        Submodule.smul_mem _ _ (sub_mem_diffSpan (R := (pull S x : Setoid Γ)) (h1 i)), h2, h3⟩
     · rintro ⟨b, hb, h2, h3⟩
       obtain ⟨n, f, G, hG⟩ := Submodule.mem_span_set'.1 hb
-      choose γ δ h1 h4 using fun i => (G i).2
+      have hG2 : ∀ i, ∃ a c : Γ, (pull S x : Setoid Γ) a c ∧
+          (G i : Γ →₀ ℚ) = single a 1 - single c 1 := fun i => (G i).2
+      choose γ δ h1 h4 using hG2
       have h5 : ∑ i, f i • (single (γ i) 1 - single (δ i) 1) = b := by
         rw [← hG]
         exact Finset.sum_congr rfl fun i _ => by rw [h4 i]
@@ -262,10 +264,15 @@ theorem mem_zpowers_of_isMeasureFreeFactor {Γ : Type u} [Group Γ] [Countable �
           · intro h4
             have := mul_mem (inv_mem h2) h4
             rwa [mul_inv_rev, inv_inv, inv_mul_cancel_right] at this
-        simp only [h3]) hb
+        show (if a ∈ Subgroup.zpowers g then (1 : ℚ) else 0) =
+          if c ∈ Subgroup.zpowers g then (1 : ℚ) else 0
+        by_cases h4 : a ∈ Subgroup.zpowers g
+        · rw [if_pos h4, if_pos (h3.1 h4)]
+        · rw [if_neg h4, if_neg fun h5 => h4 (h3.2 h5)]) hb
     have h2 : linearCombination ℚ (fun a : Γ => if a ∈ Subgroup.zpowers g then (1 : ℚ) else 0) b = 0 := by
       rw [linearCombination_apply, Finsupp.sum]
       refine Finset.sum_eq_zero fun a _ => ?_
+      show b a • (if a ∈ Subgroup.zpowers g then (1 : ℚ) else 0) = 0
       by_cases ha : a ∈ Subgroup.zpowers g
       · obtain ⟨n, rfl⟩ := Subgroup.mem_zpowers_iff.1 ha
         rw [hcon n, zero_smul]
