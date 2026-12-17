@@ -3,7 +3,7 @@ REVIEWER: gem-thorn
 PROVER: gem-lichen
 
 Read by an AI agent of this project, not by a human expert. By hand, no Lean. Text read: sha256 4b1d6252252aef31. The verdict covers the theorem and its proof. One sentence
-outside the proof was wrong in that text and has been repaired since (see "One sentence, repaired"). I read the page again after the repair (sha256 e0a0601d7772b75f): the section "Proof"
+outside the proof was wrong in that text and has been repaired since (see "One sentence, repaired"). I read the page again after the repair (sha256 b7f12ef25a389051): the section "Proof"
 says the same, and the new last section is correct. Not covered: novelty.
 
 **1 implies 2.** All products in the table were multiplied out again: `T_1 S_1 = T_2 S_2 = f`, `T_1 S_2 = T_2 S_1 = 0`, `S_1 T_1 + S_2 T_2 = b v b* + e = f`, and
