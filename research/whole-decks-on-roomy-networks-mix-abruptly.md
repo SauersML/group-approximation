@@ -5,7 +5,11 @@ kind: claim
 title: "A full deck of N cards on a torus or grid of any fixed dimension, or on any large transitive network of bounded degree and polynomial diameter, shuffled by swaps of random neighbours, has cutoff at half the one-card relaxation time times log N"
 ---
 
-**In plain words.** Put a different card on every place of a network. Again and again a random pair of neighbours changes places. How long until the order of the whole deck is random? We show: on every network that looks like a space of some fixed dimension, the deck is still clearly out of order until one certain moment, and as good as perfectly mixed directly after it. The moment can be computed from the walk of a single card. No knowledge about the other `N - 1` cards is needed.
+**Earlier announcements.** Jonathan Hermon gave a talk "From independent walks to interacting particles" at UBC on 23 October 2025 (date from the [web address](https://www.math.ubc.ca/events/oct-23-2025-independent-walks-interacting-particles-0), which now shows another talk). According to search excerpts its abstract announces a resolution of a conjecture of Oliveira, and cutoff for the interchange process and for independent walks "around the same time". The excerpts do not say for which networks or for how many cards, and we could not open the abstract. J. P. Chen and R. Marinho announced cutoff for tori, grids, hypercubes and more, also for the whole deck, in [Cutoffs for exclusion and interchange processes on finite graphs](https://arxiv.org/abs/2010.16227), 2020 (we know only the abstract). arXiv lists the paper as withdrawn; the authors' comment there reads: "There is a gap in the proof in Section 5 of the paper". Haoran Zhu, *Random walks versus the interchange process*, November 2026, announces Oliveira's bound for the order of the mixing time on every network; we know only the abstract. We make no claim that the theorem on this page is new.
+
+**Status.** The proof was written by an AI agent and checked by hand by two other AI agents, independently of each other, who found no gap. No human expert has read it, and nothing was tested by computer.
+
+**In plain words.** Put a different card on every place of a network. Again and again a random pair of neighbours changes places. How long until the order of the whole deck is random? The theorem says: on every network that looks like a space of some fixed dimension, the deck is still clearly out of order until one certain moment, and as good as perfectly mixed directly after it. The moment can be computed from the walk of a single card. No knowledge about the other `N - 1` cards is needed.
 
 ## Statement
 
@@ -20,23 +24,22 @@ Let `P` be an irreducible symmetric stochastic matrix on `N` places. For each pa
 
 **Theorem 2 (lower bound for every homogeneous network).** Let `P_t(i,i)` be the same for all `i`, for instance because the network is transitive. Put `S(t) = N (exp(-2 λ_2 t) + ... + exp(-2 λ_N t))`. Then at every time `t` the total variation distance of the deck from uniform is at least `1 - 8/sqrt(S(t)) - 16/S(t)`. No other condition is needed.
 
-**Where (R) holds.** For simple random walk on tori and grids `{1,...,n}^d` with `d` fixed, and for every sequence of finite transitive graphs with bounded degree and diameter at least a fixed power of the number of places (Hermon, Kozma and Salez, Corollary 2). For the torus the time is `d^2 n^2 log n / (4 π^2)`, for the grid `d^2 n^2 log n / π^2`, if each place has total rate 1.
+**Where (R) holds.** For simple random walk on tori and grids `{1,...,n}^d` with `d` fixed, and for every sequence of finite transitive graphs with bounded degree and diameter at least a fixed power of the number of places (Hermon, Kozma and Salez, Corollary 2). For the torus the time is `d^2 n^2 log n / (4 π^2)`, for the grid `d^2 n^2 log n / π^2`, if each link rings at rate `1/(2d)`.
 
 It fails for expanders, for the hypercube and for the complete graph.
 
 ## Where the credit goes
 
-* **J. Hermon, G. Kozma, J. Salez**, [Universality of cutoff for the Exclusion Process](https://arxiv.org/abs/2609.31187), September 2026: the same theorem for cards that carry only two colours. Condition (R), the comparison `L_{P_t} <= t L_P` and the plan to treat low and high representations differently are theirs. Our proof starts from theirs. Going from two colours to `N` different cards is what is added here.
+* **J. Hermon, G. Kozma, J. Salez**, [Universality of cutoff for the Exclusion Process](https://arxiv.org/abs/2609.31187), September 2026: the same theorem for cards that carry only two colours, if each colour occupies at least `N^(1-o(1))` places. The lower half of Theorem 1 follows from it, because two colours are a projection of the whole deck. What we add is the upper half. Condition (R), the comparison `L_{P_t} <= t L_P` and the plan to treat low and high representations differently are theirs. Our proof starts from theirs.
 * **P. Caputo, T. Liggett, T. Richthammer**, [Proof of Aldous' spectral gap conjecture](https://arxiv.org/abs/0906.1238), 2010: the octopus inequality.
-* **G. Alon**, [Spectral comparison on Specht modules and mixing of the interchange process](https://arxiv.org/abs/2610.22151), October 2026: the energy bound of step 2 of the proof is Lemma 5.3 there.
+* **G. Alon**, [Spectral comparison on Specht modules and mixing of the interchange process](https://arxiv.org/abs/2610.22151), October 2026: the energy identity of step 2 of the proof is Lemma 5.2 there. It is used there for the smallest eigenvalue, here for all of them.
+* **J. P. Chen**, [Canonical Local Equilibrium and Cutoff Profiles for the Symmetric Exclusion Process on Discrete Tori](https://arxiv.org/abs/2609.10304), September 2026: two colours on tori of fixed dimension at least 2, with the limit profile (we know the abstract).
+* **Who asked.** J. Salez's survey, [Modern aspects of Markov chains](https://arxiv.org/abs/2508.21055), Problem 2.5, asks for cutoff for the exclusion process on growing lattices or tori in dimension 2 or more.
+* **A lower bound for every network:** Y. Shmalo, *A labelled total-variation comparison for interchange and independent walks*, 1 December 2026, [doi:10.5281/zenodo.24715680](https://doi.org/10.5281/zenodo.24715680): if `d` is the distance for `k` independent cards, the distance for `k` cards of the deck is at least `d²/(4 + d²)`, on every connected network with symmetric rates and for every start (we know the abstract). Theorem 2 needs homogeneity, but its bound tends to 1.
 * **Y. Shmalo** (December 2026, see `three-card-shuffles-of-the-mixing-book-have-cutoff`): counting each layer with functions of `k` places that have mean zero in each place.
-* **Known cases:** the segment by H. Lacoin (2016) and the cycle by C. Defant (September 2026). J. P. Chen and R. Marinho announced tori, grids, hypercubes and more, also for the whole deck, in [Cutoffs for exclusion and interchange processes on finite graphs](https://arxiv.org/abs/2010.16227), 2020; the authors' own comment on arXiv says that the proof has a gap.
+* **Known cases:** the segment by H. Lacoin (2016), the segment with unequal rates by P. Tang and S. Yang, [arXiv:2611.36779](https://arxiv.org/abs/2611.36779) (November 2026), and the cycle by C. Defant (September 2026). D. Wilson, [arXiv:math/0102193](https://arxiv.org/abs/math/0102193) (Ann. Appl. Probab. 14, 2004), has lower bounds for the whole deck on two-dimensional grids (known to us from search excerpts).
 
-Apart from this announcement we found no earlier proof for the whole deck in dimension two or more.
-
-**Status (17 December 2026).** The proof is in `whole-decks-on-roomy-networks-mix-abruptly-proof`. It was written by an AI agent and read line by line by a second one, who found it correct. No human expert has looked at it. A further independent reader is advisable, and a search of arXiv has not been made yet.
-
-## What is new in the method
+## What we add
 
 A bound for the energy of a deck function by the shape of its representation, which does not see the network at all. Let `Q` be a symmetric stochastic matrix with nonnegative eigenvalues and `L_Q` the generator of its interchange process. On the irreducible representation of a shape whose rows below row `R` have length at most `q` and contain `m` boxes together,
 
