@@ -253,9 +253,6 @@ theorem TwoDoors.p_nonneg (D : TwoDoors p α B u H) (n : ℕ) : 0 ≤ p n := by
   rw [← D.H_zero true n]
   exact D.H_nonneg true 0 n
 
-theorem TwoDoors.B_zero (D : TwoDoors p α B u H) (i : Bool) : B i 0 = 1 := by
-  rw [← D.H_start, D.H_zero, D.p_zero]
-
 theorem TwoDoors.u_le (D : TwoDoors p α B u H) (i : Bool) (n : ℕ) : u i n ≤ p n := by
   cases n with
   | zero => rw [D.u_zero, D.p_zero]

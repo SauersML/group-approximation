@@ -416,9 +416,9 @@ theorem exists_swings (y : Bool → Nml) (hF : (W y).Full) (hS : (W y).Symm) (hy
   exact lt_asymm (h4 false) (h4 true)
 
 /-- **The quotients of an aperiodic random walk can swing by the factor 2 for ever.** There is a
-group with a symmetric, lazy, aperiodic random walk with finitely many kinds of steps, and there are an
-element `x` and a number `a > 0`, such that `P^m_{x,1} / P^m_{1,1}` is less than `a` for infinitely many
-`m` and greater than `2 * a` for infinitely many `m`. -/
+group with a symmetric, aperiodic random walk with finitely many kinds of steps and with `0 < μ 1`, and
+there are an element `x` and a number `a > 0`, such that `P^m_{x,1} / P^m_{1,1}` is less than `a` for
+infinitely many `m` and greater than `2 * a` for infinitely many `m`. -/
 theorem exists_swinging_quotient :
     ∃ (G : Type) (_ : Group G) (μ : G → ℝ),
       IsStepLaw μ ∧ (∀ g, μ g⁻¹ = μ g) ∧ 0 < μ 1 ∧ IsAperiodic μ ∧
@@ -440,9 +440,9 @@ theorem exists_swinging_quotient :
   · simp only [h3]
     exact h2
 
-/-- **Aperiodic random walks need not satisfy SRLP.** There is a group with a symmetric, lazy,
-aperiodic random walk with finitely many kinds of steps that does not have the strong ratio limit
-property. -/
+/-- **Aperiodic random walks need not satisfy SRLP.** There is a group with a symmetric, aperiodic
+random walk with finitely many kinds of steps and with `0 < μ 1` that does not have the strong ratio
+limit property. -/
 theorem exists_not_strongRatioLimitProperty :
     ∃ (G : Type) (_ : Group G) (μ : G → ℝ),
       IsStepLaw μ ∧ (∀ g, μ g⁻¹ = μ g) ∧ 0 < μ 1 ∧ IsAperiodic μ ∧

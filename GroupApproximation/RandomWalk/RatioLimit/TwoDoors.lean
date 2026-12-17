@@ -32,4 +32,8 @@ structure TwoDoors (p : ℕ → ℝ) (α : Bool → ℝ) (B u : Bool → ℕ →
     B i k * u i (n + 1) + α i * ∑ x ∈ antidiagonal n, u i x.1 * H i (k + 1) x.2
   p_succ : ∀ n, p (n + 1) = α false * H false 1 n + α true * H true 1 n
 
+theorem TwoDoors.B_zero {p : ℕ → ℝ} {α : Bool → ℝ} {B u : Bool → ℕ → ℝ} {H : Bool → ℕ → ℕ → ℝ}
+    (D : TwoDoors p α B u H) (i : Bool) : B i 0 = 1 := by
+  rw [← D.H_start, D.H_zero, D.p_zero]
+
 end RatioLimit

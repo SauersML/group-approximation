@@ -15,9 +15,6 @@ namespace RatioLimit
 
 variable {p : ℕ → ℝ} {α : Bool → ℝ} {B u : Bool → ℕ → ℝ} {H : Bool → ℕ → ℕ → ℝ}
 
-theorem TwoDoors.B_zero (D : TwoDoors p α B u H) (i : Bool) : B i 0 = 1 := by
-  rw [← D.H_start, D.H_zero, D.p_zero]
-
 theorem TwoDoors.u_succ (D : TwoDoors p α B u H) (i : Bool) (n : ℕ) :
     u i (n + 1) = p (n + 1) - α i * ∑ x ∈ antidiagonal n, u i x.1 * H i 1 x.2 := by
   have h := D.H_succ i 0 n
