@@ -8,7 +8,8 @@ title: "Full proof: three or more Fleming-Viot particles can die infinitely ofte
 ---
 
 This is the full proof of the theorem on the page `fleming-viot-particles-in-steep-lipschitz-domains`. That page has the question, its source, an
-outline, what was known, and what we tried. In the text below `c` and `C` change from line to line.
+outline, what was known, and what we tried. In the text below `c` and `C` change from line to line. AI agents wrote
+this text, and no human expert has read it.
 
 **The process.** N particles move as independent Brownian motions in a domain D of R^d. A particle that hits the boundary dies and
 is reborn at once at the place of one of the other N-1 particles, chosen uniformly. τ_∞ = limit of the times of death. With
@@ -59,11 +60,12 @@ the junctions s = ρ^j Λ there are funnels of length ≤ C ρ^j. s also denotes
 ≤ C ρ^j/Λ, which changes nothing.
 **The cross-sections.** μ = (1+ρ) Λ/2. Each is contained in the one before:
 - E_0: "in" for s > Λ, "out" for s < Λ. One place where the currents meet, a SEAT: Λ.
-- E'_0: as E_0, but "in" also on (ρ Λ, μ). Two seats, Λ and ρ Λ, with a ridge at μ.
+- E_0': as E_0, but "in" also on (ρ Λ, μ). Two seats, Λ and ρ Λ, with a ridge at μ.
 - E_1 = ρ E_0: "in" for s > ρ Λ, "out" below. One seat: ρ Λ.
-In E_0 and E'_0 the horn ends at s = ρ^J Λ in the FREE BALL |z| < ρ^J Λ, which has no obstacles; in E_1 the free ball is ρ times
-smaller, and the shell between the two is filled up to the horn. E_j = ρ^j E_0, E'_j = ρ^j E'_0.
-**The heights.** D* has the cross-section E_0 for h1 < y ≤ h_-1, E'_0 for h2 < y ≤ h1, E_1 for ρ h1 < y ≤ h2, and so on, with
+
+In E_0 and E_0' the horn ends at s = ρ^J Λ in the FREE BALL |z| < ρ^J Λ, which has no obstacles; in E_1 the free ball is ρ times
+smaller, and the shell between the two is filled up to the horn. E_j = ρ^j E_0, E_j' = ρ^j E_0'.
+**The heights.** D* has the cross-section E_0 for h1 < y ≤ h_-1, E_0' for h2 < y ≤ h1, E_1 for ρ h1 < y ≤ h2, and so on, with
 h1 = ρ^(1/3)A, h2 = ρ^(2/3)A, h_-1 = h2/ρ, h_-2 = h1/ρ, all multiplied by ρ^j for the other slabs. So ρ D* = D*, and the cross-sections
 E(y) grow with y. Floor y = 0.
 Zone changed at h1: s in (ρ Λ, μ). At h2: (μ, Λ) and the outermost shell of the free ball.
@@ -184,8 +186,8 @@ every start, on the floor or not. (Out pieces exist only at heights ≥ cA, so D
 
 **Seats.** Cross-section E_0 frozen, and all particles have s ≤ Λ/(2 ρ^3) at the start. (a) From every such start, all particles are within
 Λ/100 of Λ (in s) at some time ≤ Λ^C, except with probability e^(-c Λ). (b) From there nobody leaves (Λ - Λ/10, Λ + Λ/10)
-within time Λ^C, except with probability e^(-c Λ). The same for E'_0 with the two seats Λ, ρ Λ in (a) and
-(b), and for the copies E_1, E'_-1, E_-1, with the same bound on s (these are all the slabs between the heights ρ A - Λ^C and A/ρ).
+within time Λ^C, except with probability e^(-c Λ). The same for E_0' with the two seats Λ, ρ Λ in (a) and
+(b), and for the copies E_1, E_-1', E_-1, with the same bound on s (these are all the slabs between the heights ρ A - Λ^C and A/ρ).
 By D', no particle passes Λ/ρ^3 in time Λ^C, except with probability e^(-c Λ). Until then D may be used at every time nT; all
 that follows is until then.
 Proof. (a) It is enough to succeed with probability ≥ Λ^(-C) in time Λ^C from every start. Free ball: with
@@ -288,8 +290,9 @@ Claim: speed_h -> speed as h -> 0.
    probability ≥ c all labels but one die exactly once and pick that one. It is broken off (failure) when a line has moved by 1.
    So the number of attempts is geometric and each moves lines by ≤ 1. Hence the periodic processes are uniformly
    ergodic, uniformly in h, and T speed_h = stationary mean displacement -> T speed. Fix h.
+
 **Side wall.** Cylinder |z'| < W, balls near the wall removed. Speed_(h,W) -> speed_h as W -> ∞: the mesh is symmetric
-under z'_i -> -z'_i, so the lateral position is a martingale up to bounded terms away from the wall. Near the wall
+under z_i' -> -z_i', so the lateral position is a martingale up to bounded terms away from the wall. Near the wall
 (distance < T) a stay lasts C(T) in mean and leads to distance T^2 with probability ≥ c(T); from there the
 return takes a mean time ≥ c T^2 W. So the share of time near the wall is ≤ C(T)/W. Away from it a block of
 length T moves the cloud by speed_h T - C or more in mean, near it by -CT at worst. Fix W, smooth the edges.
@@ -348,7 +351,7 @@ K_δ = starts with l ≤ 2 and all distances to the boundary of D* ≥ δ: compa
 *Step 2. l stays ≤ 1 + o(1) until U.* Heights: M, rise ≤ Λ^C except with probability e^(-c Λ), so max y/A ≤ 1 + Λ^C/A. For max s, M is not enough
     (it allows C T_b >> Λ); D' (with its cap) is needed in D_ε. Its proof uses the exact tube only after a regular gathering. Regular
     starts with Λ/ρ ≤ s ≤ Λ/ρ^3 and height ≤ A/ρ have distance ≥ c to the wall, so they form a compact set in (D*)^N; there
-    E max s(T) - max s(0) ≤ -|v_in| T + C T^(1/2) in D* for the fixed T of D', and by step 3 below (coupling, and M for the
+    E max s(T) - max s(0) ≤ -|v_in| T + C T^(1/2) log T in D* for the fixed T of D', and by step 3 below (coupling, and M for the
     tails) the same + 1 in D_ε for ε small. The time before the gathering costs O(1) by G and M, not depending on T. So
     D' holds in D_ε, along the times "gathering + T" (s = Λ/ρ^2 is a junction; D' takes over K beyond it), and max s rises by more than Λ^(1/2) above Λ/ρ^2 before U with
     probability ≤ e^(-c Λ^(1/2)) only.
