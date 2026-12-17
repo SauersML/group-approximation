@@ -5,7 +5,7 @@ kind: claim
 artifacts: []
 title: "For every dimension there is a number m such that conditions on the curvature tensor and its first m derivatives can express exactly those properties of closed manifolds that pass to finite covers"
 distinct_from:
-  curvature-identifies-closed-manifolds: that asks for the same with the curvature tensor alone, without derivatives; it is proved from dimension 9 on and open for the dimensions 5 to 8.
+  curvature-identifies-closed-manifolds: that asks for the same with the curvature tensor alone, without derivatives; it is proved from dimension 5 on, false in the dimensions 2 and 3, and open in dimension 4.
 ---
 **In plain words.** A finite cover of a space looks the same near every point as the space itself. So a condition that is checked point by point cannot hold on a space and fail on its finite covers. This is the only restriction. For example, there is a condition on the curvature and finitely many of its derivatives that a closed manifold can satisfy if and only if it is simply connected, and another one that only the standard sphere can satisfy.
 

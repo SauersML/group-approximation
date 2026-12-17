@@ -5,7 +5,7 @@ kind: claim
 title: "Every closed 4-manifold has a metric whose set of curvature tensors identifies it up to finite covers"
 ---
 
-**Status, 17 December 2026: OPEN. A written proof exists (`research/artifacts/drafts-1217/curvature-set-identifies-closed-4-manifolds-draft.md`); nobody but its author has read it.** It uses no computer. A question of our own; we have not yet searched for earlier sources on dimension 4.
+**Proved by us** (`curvature-set-identifies-closed-4-manifolds-proof`), by hand, on 17 December 2026. One independent reader (an AI, not a human expert) read it and found no gap; the reader's suggestions are in the text. A question of our own. We have searched only a little so far and found no earlier source for dimension 4. Related: a diffeomorphism that preserves the sectional curvature is, in most cases, an isometry (R. S. Kulkarni, *Curvature and metric*, Ann. of Math. 1970; S.-T. Yau, *Curvature preserving diffeomorphisms*, Ann. of Math. 1974; both seen in excerpts only). There a map between the manifolds is given; here only the set of values is given.
 
 ## In plain words
 
@@ -26,10 +26,9 @@ All manifolds are closed, connected and smooth. For a metric `g` let `A(g)` be t
 | dimension | the exact set `A(g)` | a neighbourhood of `A(g)` |
 |---|---|---|
 | 2 | no | no |
-| 3 | no for an open and dense set of metrics (`open-curvature-conditions-in-dimension-three`) | no, for every `M` and `g` (same page) |
+| 3 | no, for an open and dense set of metrics, if "exact set" means that `A(h)` is contained in `A(g)` (`open-curvature-conditions-in-dimension-three`) | no, for every `M` and `g` (same page) |
 | 4 | **yes** (this page) | open |
-| 5 to 8 | open | open |
-| at least 9 | yes | yes (`curvature-tensor-identifies-closed-manifolds`) |
+| at least 5 | yes | yes (`curvature-tensor-identifies-closed-manifolds`) |
 
 ## Ideas that may be useful elsewhere
 

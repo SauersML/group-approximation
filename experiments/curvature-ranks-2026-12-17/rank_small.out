@@ -1,0 +1,44 @@
+python 3.12.3 numpy 2.5.5 p=2147483629
+n=4 weight=1 dim=1 p=2147483629 unknowns=[1, 1, 1, 4, 4, 2, 4, 4, 1, 1, 1] degrees=[0, None, 0, None, None, None, None, None, None, 0, None] tensors=0c54b8ce7df3196e NOT good
+n=4 weight=2 dim=1 p=2147483629 unknowns=[1, 1, 1, 4, 4, 2, 4, 4, 1, 1, 1] degrees=[0, 0, 0, None, None, 0, None, None, 0, None, None] tensors=9d7188768b964982 NOT good
+n=4 E=0: codimension at least 0, needed 5: NOT enough
+part 4 done, seconds=0.0
+
+python 3.12.3 numpy 2.5.5 p=2147483629
+n=7 weight=1 dim=3 p=2147483629 unknowns=[1, 2, 4, 6, 9, 12, 15, 16, 17, 16, 15, 12, 9, 6, 4, 2, 1] degrees=[0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0] tensors=db6eda693170d3ce good
+n=7 weight=2 dim=2 p=2147483629 unknowns=[1, 2, 4, 6, 9, 12, 15, 16, 17, 16, 15, 12, 9, 6, 4, 2, 1] degrees=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0] tensors=cc7185561201a986 good
+n=7 weight=3 dim=1 p=2147483629 unknowns=[1, 2, 4, 6, 9, 12, 15, 16, 17, 16, 15, 12, 9, 6, 4, 2, 1] degrees=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] tensors=41d297ce2ec4f0db good
+n=7 E=0: codimension at least 12, needed 8: enough
+part 7 done, seconds=0.2
+
+python 3.12.3 numpy 2.5.5 p=2147483629
+n=8 weight=1 dim=1 p=2147483629 unknowns=[1, 2, 4, 5, 6, 8, 10, 15, 17, 18, 18, 16, 18, 18, 17, 15, 10, 8, 6, 5, 4, 2, 1] degrees=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] tensors=84fd14e6d9bcb490 good
+n=8 weight=2 dim=2 p=2147483629 unknowns=[1, 2, 4, 5, 6, 8, 10, 15, 17, 18, 18, 16, 18, 18, 17, 15, 10, 8, 6, 5, 4, 2, 1] degrees=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] tensors=8285eec704c38e54 good
+n=8 weight=3 dim=2 p=2147483629 unknowns=[1, 2, 4, 5, 6, 8, 10, 15, 17, 18, 18, 16, 18, 18, 17, 15, 10, 8, 6, 5, 4, 2, 1] degrees=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0] tensors=629031bffff576b1 good
+n=8 weight=4 dim=2 p=2147483629 unknowns=[1, 2, 4, 5, 6, 8, 10, 15, 17, 18, 18, 16, 18, 18, 17, 15, 10, 8, 6, 5, 4, 2, 1] degrees=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 2, 3, 1, 0] tensors=a5396ca74132024f good
+n=8 E=0: codimension at least 14, needed 9: enough
+part 8 done, seconds=0.3
+
+python 3.12.3 numpy 2.5.5 p=2147483629
+n=5 E=2+1+1+1: rank of S -> beta(S o E) at least 40
+n=5 E=2+2+1: rank of S -> beta(S o E) at least 65
+n=5 E=3+2: rank of S -> beta(S o E) at least 74
+n=5 E=projection: rank of S -> beta(S o E) at least 65
+n=6 E=2+2+1+1: rank of S -> beta(S o E) at least 156
+n=5 weight=1 dim H=3 tensors=e01f9921392d196d least=7 ranks (missing vectors: rank) 1,2:7 0,2:9 0,1:10 -1,2:10 -1,1:10 -1,0:10 -2,2:10 -2,1:10 -2,0:10 -2,-1:10
+n=5 weight=2 dim H=3 tensors=e1afae179fabcce4 least=5 ranks (missing vectors: rank) 1,2:5 0,2:7 0,1:9 -1,2:8 -1,1:10 -1,0:10 -2,2:9 -2,1:10 -2,0:10 -2,-1:10
+n=5 weight=-4 dim H=4 tensors=ffddb14cadaad7c3 least=10 ranks (missing vectors: rank) 2:18 1:17 0:16 -1:14 -2:10
+n=5 weight=-3 dim H=4 tensors=238d382616f8278d least=14 ranks (missing vectors: rank) 2:24 1:22 0:21 -1:18 -2:14
+n=5 weight=-2 dim H=4 tensors=e7a89a55ab1aa9ea least=19 ranks (missing vectors: rank) 2:30 1:27 0:26 -1:23 -2:19
+n=5 weight=-1 dim H=4 tensors=641618a83c3bb361 least=25 ranks (missing vectors: rank) 2:35 1:33 0:31 -1:29 -2:25
+n=5 weight=0 dim H=4 tensors=cfd4a99857621a3d least=30 ranks (missing vectors: rank) 2:30 1:30 0:35 -1:30 -2:30
+n=5 weight=1 dim H=4 tensors=e01f9921392d196d least=25 ranks (missing vectors: rank) 2:25 1:29 0:31 -1:33 -2:35
+n=5 weight=2 dim H=4 tensors=e1afae179fabcce4 least=19 ranks (missing vectors: rank) 2:19 1:23 0:26 -1:27 -2:30
+n=5 weight=3 dim H=4 tensors=7a13eabfabe6ce8d least=14 ranks (missing vectors: rank) 2:14 1:18 0:21 -1:22 -2:24
+n=5 weight=4 dim H=4 tensors=d3aec99dafe76498 least=10 ranks (missing vectors: rank) 2:10 1:14 0:16 -1:17 -2:18
+n=6 weight=1 dim H=5 tensors=5d4766364f1a770b least=69 ranks (missing vectors: rank) 3:69 2:71 1:70 -1:74 -2:74 -3:73
+n=6 weight=2 dim H=5 tensors=f84b1b2ebccb599e least=62 ranks (missing vectors: rank) 3:62 2:65 1:67 -1:70 -2:73 -3:74
+n=6 weight=3 dim H=5 tensors=af5b9d9b3c247b8c least=53 ranks (missing vectors: rank) 3:53 2:60 1:60 -1:65 -2:69 -3:71
+n=6 weight=4 dim H=5 tensors=f8c38d8d5f1cddca least=45 ranks (missing vectors: rank) 3:45 2:49 1:55 -1:57 -2:61 -3:62
+n=5 pencil: equations=75 unknowns=74 degree=74 tensors=2db95e0e39b36c17 onto
+part rest done, seconds=17.7

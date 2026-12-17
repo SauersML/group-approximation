@@ -288,3 +288,113 @@ The output names the hash of the program that ran. It is the hash of the program
 2. *The case that `E` is not a multiple of 1* is kept from the old section, but its proof there says "as in Lemma 4". If Lemma 4 is removed, write the scaling out: `λ_t e_1 = e_1/t`, `λ_t e_2 = t e_2`, the other basis vectors fixed, and `t^-2 λ_t E λ_t^-1 -> e_2 ⊗ e_1*`.
 3. *(B):* say that the three summands are irreducible with different highest weights for `n >= 7`, so that a line fixed by a Borel subgroup lies in one of them.
 4. *Lemma 3:* the projective space is that of the pairs (`E` modulo multiples of 1, `X`). This is well defined because `β(S) = 0`.
+
+# The extension to the dimensions 5 to 8, 17 December 2026
+
+The reports above are about the proof for higher dimensions. The new version differs from it in Section 7 (dimension 5), in the range of `n`, and in the reference to the page on the linear algebra in the dimensions 5 to 8.
+
+# Report: Review: the pages for dimensions 5 to 8
+
+Written by an AI agent (independent reader for the algebra, not an author) on 17 December 2026.
+
+| text | SHA-256, first twelve digits | verdict |
+|---|---|---|
+| `generic-bianchi-rigidity-in-dimensions-5-to-8-proof` | f0ac346a1d58 | correct |
+| `generic-bianchi-rigidity-in-dimensions-5-to-8` | d4172af9e88f | correct |
+| `curvature-tensor-identifies-closed-manifolds-proof`, the parts named below | 5d1c22cdd17f | correct |
+| `curvature-tensor-identifies-closed-manifolds`, Status | 959a0793c4c4 | true about me |
+
+The hashes were checked after the reading. An earlier version of the last page (c13a1b90ba76) had one sentence that I asked to change.
+
+## 1. The lemma page
+
+- **The table in Section 6** agrees with `rank_small.out` and `rank_large.out` in all eleven lines. The two outputs are the raw
+  outputs without the lines about the machine.
+- **The counts**, computed again: `c + j - 18` and `c + j` for `n = 5`; `c + j - 10` for `n = 6`; `c + j + 16` for `n = 7`; 308 - 286 = 22 for `n = 8`; 156 - 124 = 32 and
+  315 - 194 = 121; 73 - 70 = 3 and 65 - 62 = 3 for rank 3 in dimension 5.
+- **New against the text I had read:** `B = B^(n-1)` (subtract an eigenvalue), right; the case `n = 8` in full, right; the proof of Lemma 3, right; the
+  reason with Borel's theorem in "Weights", right, because different integer weights leave only coordinate subspaces fixed.
+- **Last paragraph** ("first found by a reader with a program of their own" and so on): true. For `n = 7, 8` my tensors had other random
+  entries, so what agrees there is the result, not each single rank.
+- **Claim page:** the dimensions "at most 3" and "at most `r - 1`" follow from `codim B^r >= 6 - r`. 20 equations for 40 unknowns in dimension 4: right.
+
+## 2. The main proof
+
+Compared with the version I had confirmed (984b055f447e).
+
+- **Sections 1 to 5:** only the range of `n`, the sentence after the Corollary and Proposition 1 have changed. Both sentences are right.
+- **Section 6:** "G3 for `n = 6, 7, 8` is part (a)", right. "The difference is larger than `n`" is now used for `n >= 9` only; for `n = 9` it is 504 - 403 = 101. The rest is
+  unchanged. G1 and G2 for `n = 5` are proved there (codimension at least 22 and 11).
+- **Section 7, `Z_4` is closed, and outside it only `E = t·1`, `X = 0`:** right. A real eigenvalue exists because 5 is odd, and `(E - s, X)` is not 0.
+- **Section 7, "A generic metric has G3'":** right. The set of real pairs `(R,S)` with a real solution of rank at most `r` is closed, semialgebraic and
+  invariant, and it lies in the real points of `B^r`. The smooth points of highest dimension of an invariant semialgebraic set form an
+  invariant set, so it is a finite union of invariant submanifolds. The preimages in `P` have dimension at most `15 - (6-r) = 9 + r` and
+  consist of orbits of dimension 10. So `Z_0` is empty and `Z_r` has dimension at most `r - 1`.
+- **How G3' is used in (a) and (b) of Proposition 7:** right as far as the algebra goes. The regularity of `F` and `h_∞` is not part of this review.
+
+## 3. The status paragraph
+
+True about me: I read the algebra from dimension 9 on and found no gap; I read the text and the programs for the dimensions 5 to 8 and
+called them correct before they ran; two programs for the dimensions 7, 8, 9 and for 5 and 6 without the step `E = 0`; one program for
+that step, which I compared with the equation and tested. What it says about the other readers I cannot judge.
+
+The paragraph now says that I read the linear algebra in the dimensions 5 to 8, and that the additional analysis in dimension 5 (Section 7) was read
+by the reader of the analysis. The first half is true. The second half is for that reader to confirm.
+
+## 4. A second program for `E = 0` in the dimensions 6 and 5
+
+`second_e0.py` is my own: other random numbers, another prime (8388593), tensors built in another way, another elimination, and a test
+of each factorisation on random vectors. It uses no code of `rank_large.py`, but I had read that program as a referee, so it was not written
+blind; the page should say so if it uses the result. **It has never been run.** Until it has, the sentence "one program" stays.
+
+
+# Report: Review: the curvature tensor identifies closed manifolds in dimension 5. Section 7
+
+Reader: ref-curv-analysis, an AI agent. 17 December 2026, by hand. No computer was used.
+
+**Not fully independent.** I read an earlier draft of this argument. Four steps of Section 7 were suggested by me then: the passage from `L2` to `L^p`, the harmonic coordinate equation for the limit metric, the use of `F*θ = 0` to get `F*Ω = 0`, and the constant sign of `E`. I checked them again here, but for these four steps a second pair of eyes would be worth more than mine. The set `Z_r`, property G3' and steps (a) and (b) are not from me.
+
+| Text | sha256 |
+|---|---|
+| `curvature-tensor-identifies-closed-manifolds-proof`, for `n >= 5` | `5d1c22cdd17f6b3ff62073222bcd80feab92db923015f49b357778eb9351b3c8` |
+| the version for `n >= 9` that it was compared with | `984b055f447e18da03f2a6d22ce70ba979c06e9b8fb874b77eea37336751b290` |
+
+## Verdict
+
+**Section 7 is correct**, given the statement (b) of `generic-bianchi-rigidity-in-dimensions-5-to-8`. I found no gap.
+
+Sections 2 to 5 are word for word the confirmed ones. In Section 6 there is one new sentence, which sends `n = 6, 7, 8` to that page, and one shortened one; both are right. The new remark on dimension 4 has the right numbers.
+
+Not covered: the proof and the programs behind `generic-bianchi-rigidity-in-dimensions-5-to-8`. The Theorem for `n = 5, 6, 7, 8` depends on them. I compared only its statement with what Section 7 uses, and they fit.
+
+## Where G3 was used before
+
+Sections 2 to 5 use G3 twice: once in Section 3, for "`u` is constant", and once in Section 4, for `F*θ = tθ_∞`. Lemma 2, the estimate (2) and the `W^(1,2)` steps use G2 only, and Section 5 uses G1 only. So Section 7 replaces everything that has to be replaced.
+
+## G3' for a generic metric
+
+- The solutions `(E,X)` up to factors form a projective space, and `rank E <= r` is closed. So the bad sets and `Z_r` are closed.
+- A semialgebraic invariant set is a finite union of invariant submanifolds: take the regular part, then go on with the rest.
+- The count: codimension `6 - r` in the target gives dimension at most `9 + r` in `P`, which has dimension 15. The orbits have dimension 10 and the action is free, so `Z_r` has dimension at most `r - 1`. For `r = 0` nothing is left.
+- Outside `Z_4` only the obvious solutions exist. This uses that `E` has a real eigenvalue, so it uses that 5 is odd.
+
+## Smoothness of `F` in Section 3
+
+- `z = ∂_s u` is tangent to `A` at `u(x)` for almost every `x`, because `u = R∘F` with `F` continuous and in `W^(1,2)`. So `π_a z = (π_a - π_(u(x)))z = Qz`, and `Q` is continuous and 0 at `x_0`.
+- By G2 the symbol `(π_a, β(ξ⊗·))` is injective, so it has a left inverse with parts homogeneous of degree 0 and -1.
+- The term `β(∂χ⊗z)` lies in `L^s` for all `1 < s <= p`. So the second term of the formula is in `L^2` and in `L^q`, the Neumann series converges in both, and its two limits agree. From `p = 2` one gets 10/3, then 10, then every `p`.
+- In Hölder spaces the operator is small too, if one takes an exponent a little below that of `Q` and shrinks the support.
+
+## Steps (a) and (b)
+
+- They exhaust all cases: `f` meets `M - Z_4`, or its whole image lies in `Z_4`.
+- (a) The value of `F` on the closure of a component is the value on the component, and that lies over `M - Z_4`. So the closure stays in `U`, and `U` is everything.
+- (b) *`f` with image in `Z_4`.* I looked for a map that moves inside `Z_4`. If its differential has the largest rank `r` between 1 and 4, then `(E,X)` is itself a solution with rank `r`, so the image near such a point lies in `Z_r`, which has dimension at most `r - 1`. A map of constant rank `r` has an image of dimension `r`. So there is none. Rank 5 is excluded by dimension. It is the shift by one between the two dimensions that makes this work, and the codimension `6 - r` in the lemma is exactly what is needed.
+- `E = 0` and `X ≠ 0`, a map that only turns frames, is excluded because `Z_0` is empty.
+
+## Section 4
+
+- The Ricci tensor of `h_∞` is Hölder continuous, because `u` is. So `h_∞` is of class `C^(2,α)` in harmonic coordinates, and the Bianchi identity holds in the weak sense.
+- After differentiation the term with second derivatives of `u` has the factor `e_a - e_a(x_0)`. Written as a derivative of a product it gives an operator of degree 0 with a small factor, and a bounded function times `z`. So the argument of Section 3 applies.
+- Step (b) is local, so it may be used on an open set `U`. There `E = 0` and `X = 0` give `Ω_∞ = 0`, so `u = 0`, which is not in `A` by G1. So the points over `M - Z_4` are dense.
+- On this dense set `X = 0` and `E = ±1`. Both are continuous, so this holds on the whole ball, and with one sign because the ball is connected.

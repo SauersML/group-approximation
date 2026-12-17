@@ -2,11 +2,12 @@
 rg: 2
 id: curvature-tensor-identifies-closed-manifolds-proof
 kind: route
-title: Proof that in dimension at least 9 the curvature tensor alone identifies every closed manifold up to finite covers
+title: Proof that in dimension at least 5 the curvature tensor alone identifies every closed manifold up to finite covers
 target: curvature-tensor-identifies-closed-manifolds
 requires:
   - curvature-tensor-and-tangent-bundle
   - curvature-jets-identify-closed-manifolds
+  - generic-bianchi-rigidity-in-dimensions-5-to-8
 ---
 Written by an AI agent on 16 and 17 December 2026.
 
@@ -16,11 +17,11 @@ Written by an AI agent on 16 and 17 December 2026.
 
 so the second Bianchi identity is `β(∇R) = 0`. For `ξ` in `V*`, `ξ ≠ 0`, let `Λ_ξ = {Z in Curv(V) : β(ξ ⊗ Z) = 0}`. These are the products `ξ^2 ∧ H` with `H` symmetric (Kulkarni-Nomizu), `dim Λ_ξ = d`. `Λ` is the union of all `Λ_ξ`; its dimension is `d + n - 1`.
 
-**Theorem.** *Let `n >= 9`. Every `n`-manifold `M` has a metric `g` and an `ε > 0` such that every `n`-manifold `N` with a metric `h` with `A(h)` in the `ε`-neighbourhood of `A(g)` is a finite cover of `M`.*
+**Theorem.** *Let `n >= 5`. Every `n`-manifold `M` has a metric `g` and an `ε > 0` such that every `n`-manifold `N` with a metric `h` with `A(h)` in the `ε`-neighbourhood of `A(g)` is a finite cover of `M`.*
 
-**Corollary.** *Let `n >= 9`. A class of closed `n`-manifolds, closed under diffeomorphisms, is given by an open `O(n)`-invariant condition on the curvature tensor if and only if it contains with `M` all finite covers of `M`.*
+**Corollary.** *Let `n >= 5`. A class of closed `n`-manifolds, closed under diffeomorphisms, is given by an open `O(n)`-invariant condition on the curvature tensor if and only if it contains with `M` all finite covers of `M`.*
 
-The analysis (Sections 2-5) works in every dimension in which some metric on `M` has the properties G1-G3 of Section 1. Only Section 6 needs `n >= 9`.
+The analysis (Sections 2-5) works in every dimension in which some metric on `M` has the properties G1-G3 of Section 1. By Section 6 this is so for `n >= 6`. For `n = 5` a weaker form of G3 is enough (Section 7).
 
 ## 1. Three properties of a generic metric
 
@@ -30,7 +31,7 @@ Let `P = P(M)` be the orthonormal frame bundle, `θ` and `ω` its soldering and 
 - **G2.** For every `a` in `A` the tangent space `T_a A` meets `Λ` only in 0.
 - **G3.** For every point of `P`: if `E` in `End(V)` and `X` in `V* ⊗ so(n)` satisfy `β( v -> S(Ev) - X(v)·R ) = 0`, then `E = t·1` for a number `t`, and `X = 0`.
 
-(`E = t·1`, `X = 0` is always a solution.) **Proposition 1.** *For `n >= 9` a generic metric has G1, G2 and G3.* Proof in Section 6.
+(`E = t·1`, `X = 0` is always a solution.) **Proposition 1.** *For `n >= 6` a generic metric has G1, G2 and G3. For `n = 5` it has G1 and G2.* Proof in Section 6.
 
 Fix such a `g`. For `a` in `A` let `π_a` be the orthogonal projection of `Curv(V)` onto the complement of `T_a A`. As `A` is a compact submanifold, there is a constant `c` with
 
@@ -125,8 +126,10 @@ and `m_1 + 2(m_2+m_3+m_4) = (2k^3 + 12k^2 + 40k + 30)/3 = r(n)`. []
 
 *The case `v = 0`, `n = 5`.* If `X` is not nilpotent, the closure of its orbit contains its semisimple part, which is not 0. For semisimple `X` with eigenvalues `±α, ±β, 0` the kernel on `Curv(V)` has dimension 16 if one of `α, β` is 0, 14 if `α = ±β`, 8 if `α = ±2β` or `β = ±2α`, and 6 otherwise; so the rank is at least 34. The nilpotent orbits, in the order of their closures, are those of types (2,2,1), (3,1,1), (5); for (3,1,1) the rank is 34 (the weight 0 of its `sl_2` has multiplicity 16, and all weights are even). So the rank is 28 on the orbit of `x`, which has dimension 3 up to multiples, and at least 34 for all other `X`. The codimension is at least `min(28 - 14 - 3, 34 - 14 - 9) = 11 > 5`. []
 
+**G3 for `n = 6, 7, 8`** is part (a) of `generic-bianchi-rigidity-in-dimensions-5-to-8`. From here on `n >= 9`.
+
 **G3, `E` not a multiple of 1.** *For such `E` the map `r_E : ker β -> ..., S -> β(v -> S(Ev))` has rank at least `C_n - d`.* The rank depends only on `E` up to conjugation in `GL(V)`, multiples, and adding multiples of 1. There is `e_1` such that `e_2 = Ee_1` is not a multiple of `e_1`. Complete `e_1, e_2` to a basis, and let `λ_t` in `GL(V)` multiply `e_1` by `1/t`, `e_2` by `t`, and fix the other basis vectors. For `t -> ∞` the maps `t^-2 λ_t E λ_t^-1` converge to `E' = e_2 ⊗ e_1*`, and the rank can only drop in the limit. For `E'` one has `r_E'(S) = β(e_1* ⊗ S(e_2))`; here `S(e_2)` is arbitrary in `Curv(V)`, and the kernel of `Z -> β(e_1* ⊗ Z)` is `Λ_ξ` with `ξ = e_1*`, of dimension `d`.
-So for given `R, E, X` the equation in G3 has codimension at least `C_n - d` in `S`. The parameters `(E,X)`, with `E` modulo multiples of 1 and all up to a common multiple, have dimension `n^2 + nd - 2`. The difference is larger than `n` for `n >= 8` (22 for `n = 8`).
+So for given `R, E, X` the equation in G3 has codimension at least `C_n - d` in `S`. The parameters `(E,X)`, with `E` modulo multiples of 1 and all up to a common multiple, have dimension `n^2 + nd - 2`. The difference is larger than `n`.
 
 **G3, `E = t·1`, `n >= 10`.** Then `β(X·R) = 0` with `X ≠ 0`, where `(X·R)(v) = X(v)·R`.
 
@@ -179,11 +182,51 @@ The map `e_w <-> e_-w` is in `O(9)` and changes the sign of the weight. So for c
 
 The program and its output are in `experiments/curvature-ranks-2026-12-17/` (`ranks_first.py`, `ranks_first.out`), with a check sum of the five pairs.
 
-## 7. Remarks
+## 7. Dimension 5
 
-**The number 9** comes from G3 only. G1 and G2 hold for a generic metric from `n = 5` on. For `n = 6, 7, 8` the Theorem would follow from G3 for a generic metric, which is linear algebra in each dimension. For `n = 5` there are 75 equations for 74 unknowns in G3, and we expect that it fails at some points of every `M`.
+For `n = 5` the equation in G3 has 75 equations and 74 unknowns, and we expect that G3 fails at some points of every `M`. The following is enough. For `r = 0, ..., 4` let `Z_r` be the set of points of `M` over which the equation
 
-**Where the method is silent, as it must be.** (a) *Curvature near -1* (Gromov-Thurston manifolds): there `A` is one point, G1 fails, so there is no contradiction. (b) *Dimension 3*: `T_a A` is all of `Curv` for a generic metric, so G2 fails. (c) *Tartar's square* and similar sets of isolated values with fine mixtures: these are solutions that are close to the set only on average, not at every point; a continuous function that is close to isolated values at every point is nearly constant. A smooth metric has a first scale at which its curvature oscillates by `δ`, and this is where Section 3 excludes large jumps.
+    β( v -> S(Ev) - X(v)·R ) = 0                                                (4)
+
+has a solution `(E,X) ≠ 0` with `rank E <= r`.
+
+- **G3'.** `Z_0` is empty, and for `r = 1, ..., 4` the set `Z_r` is a finite union of submanifolds of `M` of dimension at most `r - 1`.
+
+`Z_4` is closed, and over a point outside `Z_4` the only solutions of (4) are `E = t·1`, `X = 0`. For if `(E,X)` is another solution and `s` a real eigenvalue of `E` (there is one, as 5 is odd), then `(E - s, X)` is a solution, not 0, and `E - s` has rank at most 4.
+
+*A generic metric has G3'.* By `generic-bianchi-rigidity-in-dimensions-5-to-8` the pairs `(R,S)` with such a solution form a closed semialgebraic `O(5)`-invariant set of codimension at least `6 - r`. It is a finite union of invariant submanifolds. By the first paragraph of Section 6 and Thom's transversality theorem, for a generic metric the map `(R,S)` on `P` is transversal to all of them. Their preimages in `P`, of dimension 15, have dimension at most `9 + r`, and they consist of orbits of `O(5)`, of dimension 10.
+
+**Proposition 7.** *Let `n = 5`, and let `g` have G1, G2 and G3'. Then the statements of Sections 3 and 4 hold.*
+
+*Proof for Section 3.* Everything up to the map `F` is unchanged: `u = R∘F` on `R^5`, not constant, with `F : R^5 -> P` continuous and in `W^(1,2)_loc`, and `(E,X)` with `F*θ = E`, `F*ω = X` solves (4) at `F(x)`.
+
+*`F` is smooth.* Let `z = ∂_s u` be a derivative of `u`. It is in `L2_loc`, `β(∂z) = 0`, and `z(x)` lies in the tangent space of `A` at `u(x)`. Near a point `x_0`, with `a = u(x_0)`, this gives `π_a z = Qz` with a continuous matrix function `Q` that is as small as we like. Let `χ` be a cut-off function near `x_0`, and `χ_1` another one that is 1 on the support of `χ`. For `w = χz` the ellipticity of `(π_a, β∂)` gives
+
+    w = m_1(D)(χ_1 Q w) + m_2(D)( β(∂χ ⊗ z) )
+
+with multipliers `m_1`, `m_2`, homogeneous of degree 0 and -1 and smooth outside 0. For a given `p` the first term is an operator on `L^p` of norm at most 1/2, if the support of `χ_1` is small. The second term gains one derivative. So `z` in `L^p_loc` implies `z` in `L^q_loc` with `1/q = 1/p - 1/5`, and after finitely many steps `z` is in `L^p_loc` for all `p`. So `u` is Hölder continuous, then `Q` is, then by the same formula in Hölder spaces `z` is, and by differentiating again and again `u` is smooth. As `R` is an embedding of `P/±1`, `F` is smooth.
+
+Let `f : R^5 -> M` be the map below `F`. In frames its differential is `E`.
+
+(a) *Suppose `f` meets `M - Z_4`.* On the open set `U = f^-1(M - Z_4)` we have `E = t·1`, `X = 0`, and as in Section 3 `t` is locally constant and `t^2 R = 0`, so `t = 0` and `dF = 0`. So `F` is constant on every component of `U`, also on its closure. So the closure of a component lies in `U`, and the component is open and closed. Hence `F` is constant.
+
+(b) *Suppose `f(R^5)` lies in `Z_4`.* Let `r` be the largest rank of `E`; it is attained on an open set `U`. If `r = 5`, `f(U)` contains an open set, but `Z_4` has dimension at most 3. If `1 <= r <= 4`, `f` has constant rank `r` on `U`, so `f(U)` contains a submanifold of dimension `r`; but `f(U)` lies in `Z_r`, because of the solution `(E,X)` itself. This is impossible. So `E = 0` everywhere. As `Z_0` is empty, `X = 0`. So `F` is constant.
+
+In both cases `u` is constant, a contradiction.
+
+*Proof for Section 4.* Everything up to the map `F` is unchanged. The limit metric `h_∞` is of class `C^(1,α)` for all `α < 1`, `u` is Hölder continuous and in `W^(1,2)`, and `F` is continuous and in `W^(1,2)`.
+
+*`h_∞` and `F` are smooth.* In harmonic coordinates the metric solves an elliptic equation with the Ricci tensor on the right-hand side, so it is of class `C^(2,α)`, and in an orthonormal frame the connection form `ω_∞` is of class `C^(1,α)`. The Bianchi identity is `β(e_a(u) + ω_∞(e_a)·u) = 0` with the frame `e_a`. Differentiate it in the direction `s`: `z = ∂_s u` solves the same kind of equation as before, with coefficients that are close to constant ones near `x_0`, and with a right-hand side that is a sum of products of bounded functions with `z`, with `∂u` and with 1. As before `z` is in `L^p_loc` for all `p`, and then `z` is Hölder continuous. So the Ricci tensor is of class `C^(1,α)`, the metric of class `C^(3,α)`, and so on.
+
+By the Bianchi identity of `h_∞`, `F*θ = Eθ_∞` and `X = F*ω - ω_∞` solve (4) at `F(x)`. Suppose that `f` maps a nonempty connected open set `U` into `Z_4`. As in (b), `E = 0` and `X = 0` on `U`. So `F*θ = 0` and `F*ω = ω_∞`, and `Ω_∞ = F*Ω = 0`, because `Ω` is a quadratic expression in `θ`. So `u = 0` on `U`, but 0 is not in `A`. So the open set `f^-1(M - Z_4)` is dense. On it, `X = 0`, and `E = 1` or `E = -1` as in Section 4. As `E` and `X` are continuous, this holds on the whole ball, with one sign. The rest of Section 4 is unchanged. []
+
+Section 5 uses G1 and the results of Sections 3 and 4 only. So the Theorem holds for `n = 5`.
+
+## 8. Remarks
+
+**The number 5.** For `n = 4` the method stops: `C_4 = 20`, the tangent spaces of `A` have dimension 10 and `Λ` has dimension 9, so by the count G2 should fail for a generic metric along a surface in `M`; and G3 has 20 equations for 40 unknowns, so it fails everywhere. The Theorem is open there.
+
+**Where the method is silent, as it must be.** (a) *Curvature near -1* (Gromov-Thurston manifolds): there `A` is one point, G1 fails, so there is no contradiction. (b) *Dimension 3*: `T_a A` is all of `Curv` for a generic metric, so G2 fails. There the Theorem is false: `open-curvature-conditions-in-dimension-three`. (c) *Tartar's square* and similar sets of isolated values with fine mixtures: these are solutions that are close to the set only on average, not at every point; a continuous function that is close to isolated values at every point is nearly constant. A smooth metric has a first scale at which its curvature oscillates by `δ`, and this is where Section 3 excludes large jumps.
 
 ## References
 
