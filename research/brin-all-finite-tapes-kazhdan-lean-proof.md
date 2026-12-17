@@ -28,4 +28,4 @@ This is the proof checked in Lean. It follows the proof for `n = 2` (`brin-2v-ha
 
 **Credits.** Who asked and which arguments of others are near to this one stands on the page of the theorem, `brin-all-finite-tapes-kazhdan`.
 
-**Where `n = 1` fails.** Part 2: with one tape there is no store. It must fail, since `V` is infinite and has the Haagerup property (Farley).
+**Where `n = 1` fails.** Part 2: with one tape there is no store. It must fail, since `V` is infinite and has the Haagerup property (Farley). A direct proof in Lean that `V` does not have property (T) is in `brin-nv-kazhdan-exactly-from-two-tapes`.

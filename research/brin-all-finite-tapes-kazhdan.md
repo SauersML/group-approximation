@@ -16,7 +16,7 @@ artifacts:
 
 **Status (2026-12-16).** Proved in Lean 4 for every `n >= 2`, and by a written proof in which three independent reviews by AI agents found no gap. No human expert has reviewed this.
 
-**Statement.** For each finite number of tapes `n` at least two, the ordinary Brin group `nV` has property (T). No uniformity in `n` is asserted. For all sufficiently large `n` this is Theorem 1.1 of Sauer and Schesler, arXiv:2610.09524v2; for `n = 2` it is their Question 1.3.
+**Statement.** For each finite number of tapes `n` at least two, the ordinary Brin group `nV` has property (T). No uniformity in `n` is asserted. For all sufficiently large `n` this is Theorem 1.1 of Sauer and Schesler, arXiv:2610.09524v2; for `n = 2` it is their Question 1.3. For `n = 1` the group is Thompson's group `V`, which does not have property (T), by a theorem of Farley; so among the `nV` with `n >= 1` exactly those with `n >= 2` have it. This is also proved in Lean: `brin-nv-kazhdan-exactly-from-two-tapes`.
 
 **Who asked.** The earliest print that we found is M. C. B. Zaremsky's list *Some open problems*, Section 2, Problem 7, for all `nV` with `n >= 2`: "Do the Brin–Thompson groups nV (n ≥ 2) have the Haagerup property? Or Property (T)?" ([copy of October 2025](https://web.archive.org/web/20251227150449/https://zaremsky.github.io/open_problems.pdf)). By its own words the list was made on 15 June 2023 and later problems carry a date; this one carries none. Others who asked for `n = 2` are named in `brin-2v-has-kazhdan-t`.
 
