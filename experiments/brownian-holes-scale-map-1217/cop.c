@@ -8,14 +8,26 @@
  * If the squares of boxes with a finite closed curve cover a circuit around the hole, then
  * the outer boundary of the union of the insides is such a curve in A.
  *
- * cop sample R N samples seed OUT        writes N_j and V_j for all boxes
- * cop iterate seed vlist FLOWFILE OUT...  q -> F(q), start q(N) = P(V > v) from "front flow"
+ * A strand is a walk from a uniform point of |z| = 5 to the exit from D(0,10): the part of
+ * a piece in D(0,10) before it hits D(0,5) meets no annulus and hits no disc D(5s).
+ * With charge > 0 the set also contains a random-walk loop soup in D(0,10) (Wilson's
+ * algorithm, thinned by Polya urns; charge = 2 alpha). A loop that leaves the disc D(10s)
+ * of a box and hits its D(5s) counts there like strands do; the loops inside D(10s) are a
+ * fresh soup. So q depends on N alone, but now q(0) > 0.
+ *
+ * cop flow R N samples vmax seed CHARGE       how often V = 0, 1, ..., vmax, V > vmax in A
+ * cop sample R N samples seed CHARGE OUT      N_j and V_j for all boxes
+ * cop iterate seed vlist cutlist SMALLFLOW BIGFLOW OUT...    q -> F(q) -> ...
  *
  * iterate: U_j = rank of V_j among all boxes of the same size with the same N_j (ties at
  * random), so U_j is uniform and small for large V_j. Box j is bad if U_j < q(N_j).
- * "real" keeps the U_j of one sample together, "free" draws them independently.
- * Control: v = 0 asks for a curve without contacts. Its true sealing probability is
- * P(V > 0) > 0, so with "real" the iteration must not fall below the start.
+ * Start "raw": q(N) = P(V > v) on the big grid. It may be too small, since a finite grid
+ * underestimates V. Start "safe": t + 2 max(0, t - t') + 2 standard errors, where t, t' are
+ * the values on the big and the small grid; it is 1 if t - t' > .05; and every later value
+ * is an upper confidence bound. "free": as raw, but with independent ranks (too good).
+ * For N > cut always q = 1. The result means something only if it follows the cut-off.
+ * Control 1: v = 0 (no contact allowed) has the true value P(V > 0) > 0.
+ * Control 2: charge 1, where the answer "no" is expected.
  */
 #include <math.h>
 #include <stdint.h>
@@ -69,14 +81,14 @@ static void boxes(void) {
 }
 
 /* ---------- sample ---------- */
-static uint8_t *mark, *used, *from; static int *stack; static int wide, off;
+static uint8_t *mark, *used, *from; static int *stack; static int wide, off, vcap = VCAP;
 
 static int contacts(int cx, int cy, int s) {     /* centre and half side in lattice steps */
     const int o = 3 * s, w = 2 * o + 1, step[4] = {w, -w, 1, -1};
     const size_t area = (size_t)w * w;
     memset(used, 0, area);
     int V = 0;
-    while (V <= VCAP) {
+    while (V <= vcap) {
         memset(from, 255, area);
         int top = 0, end = -1;
 #define MK(v) mark[(size_t)((v) / w - o + cx + off) * wide + ((v) % w - o + cy + off)]
@@ -110,67 +122,135 @@ static int contacts(int cx, int cy, int s) {     /* centre and half side in latt
     return V;
 }
 
-static int sample(char **argv) {
-    const int R = atoi(argv[2]), N = atoi(argv[3]), S = atoi(argv[4]), u = R / 10;
-    uint64_t seed = strtoull(argv[5], 0, 10);
+static int R, u, gap, cx[SIZES], na, lx, ly, counting; static uint8_t *cnt, *on; static int *act;
+static void begin(void) { for (int a = 0; a < na; a++) on[act[a]] = 0; na = 0; lx = 1 << 20; ly = 0; counting = 1; }
+static inline void visit(int x, int y) {
+    if (iabs(x - lx) + iabs(y - ly) < gap) return;
+    lx = x; ly = y;
+    for (int a = 0; a < na;) {
+        struct box b = B[act[a]];
+        long s = u / M[b.z], ex = (long)b.i * cx[b.z] - x, ey = (long)b.j * cx[b.z] - y;
+        if (ex * ex + ey * ey >= 100 * s * s) { on[act[a]] = 0; act[a] = act[--na]; } else a++;
+    }
+    if (norm(x, y) > 4 * u) return;                          /* no disc D(5s) reaches so far */
+    for (int z = 0; z < SIZES; z++) {
+        const int s = u / M[z], g = cx[z], h = half[z];
+        int i0 = (int)ceil((x - 5.0 * s) / g), i1 = (int)floor((x + 5.0 * s) / g);
+        int j0 = (int)ceil((y - 5.0 * s) / g), j1 = (int)floor((y + 5.0 * s) / g);
+        if (i0 < -h) i0 = -h;
+        if (i1 > h) i1 = h;
+        if (j0 < -h) j0 = -h;
+        if (j1 > h) j1 = h;
+        for (int i = i0; i <= i1; i++) for (int j = j0; j <= j1; j++) {
+            int id = at[z][(i + h) * (2 * h + 1) + j + h];
+            if (id < 0 || on[id]) continue;
+            long ex = (long)i * g - x, ey = (long)j * g - y;
+            if (ex * ex + ey * ey < 25L * s * s) { on[id] = 1; act[na++] = id; if (counting && cnt[id] < 255) cnt[id]++; }
+        }
+    }
+}
+static inline void edge(int x, int y, int d) {
+    int a = x + DX[d], b = y + DY[d];
+    if (norm(x, y) > off || norm(a, b) > off) return;
+    mark[(size_t)(x + off) * wide + (y + off)] |= 1 << d;
+    mark[(size_t)(a + off) * wide + (b + off)] |= 1 << (d ^ 1);
+}
+static void strand(int track) {
+    double t = 2 * acos(-1.0) * uni();
+    int x = (int)lround(R / 2.0 * cos(t)), y = (int)lround(R / 2.0 * sin(t)), left = 0; uint64_t bits = 0;
+    if (track) begin();
+    while ((long)x * x + (long)y * y < (long)R * R) {
+        if (track) visit(x, y);
+        if (!left) { bits = next(); left = 32; }
+        int d = bits & 3; bits >>= 2; left--;
+        edge(x, y, d); x += DX[d]; y += DY[d];
+    }
+}
+static void soup(double al, int track) {
+    static uint8_t *tree; static uint32_t *last; static struct pt { short x, y; } *P; static size_t cap = 1 << 22;
+    const int w = 2 * R + 1; const size_t area = (size_t)w * w;
+    if (!tree) { tree = need(area); last = need(area * 4); P = need(cap * sizeof *P); }
+    memset(tree, 0, area);
+#define AT(p) ((size_t)((p).x + R) * w + (p).y + R)
+    for (int x0 = -R + 1; x0 < R; x0++) for (int y0 = -R + 1; y0 < R; y0++) {
+        if ((long)x0 * x0 + (long)y0 * y0 >= (long)R * R || tree[(size_t)(x0 + R) * w + y0 + R]) continue;
+        size_t m = 0; struct pt v = {(short)x0, (short)y0}; int left = 0; uint64_t bits = 0;
+        P[0] = v; last[AT(v)] = 0;
+        while (!tree[AT(v)] && (long)v.x * v.x + (long)v.y * v.y < (long)R * R) {
+            if (!left) { bits = next(); left = 32; }
+            int d = bits & 3; bits >>= 2; left--;
+            v.x += DX[d]; v.y += DY[d];
+            if (++m == cap) { cap *= 2; P = realloc(P, cap * sizeof *P); if (!P) exit(3); }
+            P[m] = v; last[AT(v)] = (uint32_t)m;
+        }
+        for (size_t t = 0; t < m;) {                 /* P[t]: first visit after the earlier part */
+            const struct pt c = P[t]; const size_t z = last[AT(c)];
+            double kept = 0, all = 0;
+            for (size_t b = t; b < z;) {              /* one excursion from c to c */
+                size_t e = b + 1; int r = 0;
+                while (P[e].x != c.x || P[e].y != c.y) { int n = norm(P[e].x - c.x, P[e].y - c.y); if (n > r) r = n; e++; }
+                if (uni() * (1 + all) < al + kept) {
+                    kept += 1;
+                    for (size_t i = b; i < e; i++) {
+                        int ax = P[i + 1].x - P[i].x, ay = P[i + 1].y - P[i].y;
+                        edge(P[i].x, P[i].y, ax ? (ax > 0 ? 0 : 1) : (ay > 0 ? 2 : 3));
+                    }
+                    if (track && 2 * r >= 5 * (u / FINE)) {   /* twice around; only the second time counts */
+                        begin(); counting = 0;
+                        for (size_t i = b; i < e; i++) visit(P[i].x, P[i].y);
+                        counting = 1;
+                        for (size_t i = b; i < e; i++) visit(P[i].x, P[i].y);
+                    }
+                }
+                all += 1; b = e;
+            }
+            tree[AT(c)] = 1; t = z + 1;
+        }
+    }
+}
+static int setup(const char *r, const char *seed_, int biggest) {     /* biggest: half side of the largest annulus */
+    R = atoi(r); u = R / 10;
+    uint64_t seed = strtoull(seed_, 0, 10);
     for (int i = 0; i < 4; i++) s4[i] = sm(&seed);
-    if (u % 20 || R % 10) { fprintf(stderr, "R must be a multiple of 200\n"); return 2; }
-    FILE *out = fopen(argv[6], "wb"); if (!out) return 5;
+    if (R < 200 || R % 200 || R > 16000) { fprintf(stderr, "R must be a multiple of 200\n"); return 2; }
+    off = 3 * u; wide = 2 * off + 1; gap = u / FINE / 4 < 1 ? 1 : u / FINE / 4;
+    const int s = u / biggest; const size_t big = (size_t)(6 * s + 1) * (6 * s + 1);
+    mark = need((size_t)wide * wide); used = need(big); from = need(big); stack = need(big * sizeof *stack);
+    return 0;
+}
+static int flow(char **argv) {
+    const int N = atoi(argv[3]), S = atoi(argv[4]); vcap = atoi(argv[5]);
+    const double al = atof(argv[7]) / 2;
+    if (setup(argv[2], argv[6], 1)) return 2;
+    long *hist = need((vcap + 2) * sizeof *hist);
+    for (int k = 0; k < S; k++) {
+        memset(mark, 0, (size_t)wide * wide);
+        for (int p = 0; p < N; p++) strand(0);
+        if (al > 0) soup(al, 0);
+        hist[contacts(0, 0, u)]++;
+    }
+    printf("flow R=%d N=%d samples=%d vmax=%d :", R, N, S, vcap);
+    for (int v = 0; v <= vcap + 1; v++) printf(" %ld", hist[v]);
+    printf("\n");
+    return 0;
+}
+static int sample(char **argv) {
+    const int N = atoi(argv[3]), S = atoi(argv[4]); const double al = atof(argv[6]) / 2;
+    if (setup(argv[2], argv[5], M[0])) return 2;
+    FILE *out = fopen(argv[7], "wb"); if (!out) return 5;
     boxes();
-    off = 3 * u; wide = 2 * off + 1;
-    const size_t area = (size_t)wide * wide, big = (size_t)(6 * u / 5 + 1) * (6 * u / 5 + 1);
-    mark = need(area); used = need(big); from = need(big); stack = need(big * sizeof *stack);
-    uint8_t *cnt = need(nbox), *val = need(nbox), *on = need(nbox); int *act = need(nbox * sizeof *act);
-    int cx[SIZES]; for (int z = 0; z < SIZES; z++) cx[z] = 2 * u / (M[z] * DEN[z]);
-    const int gap = u / 20 / 4 < 1 ? 1 : u / 20 / 4;
+    cnt = need(nbox); on = need(nbox); act = need(nbox * sizeof *act); uint8_t *val = need(nbox);
+    for (int z = 0; z < SIZES; z++) cx[z] = 2 * u / (M[z] * DEN[z]);
     int head[4] = {R, N, S, nbox}; fwrite(head, sizeof head, 1, out);
     for (int k = 0; k < S; k++) {
-        memset(mark, 0, area); memset(cnt, 0, nbox);
-        for (int p = 0; p < N; p++) {
-            double t = 2 * acos(-1.0) * uni();
-            int x = (int)lround(R / 2.0 * cos(t)), y = (int)lround(R / 2.0 * sin(t));
-            int na = 0, lx = 1 << 20, ly = 0, left = 0; uint64_t bits = 0;
-            memset(on, 0, nbox);
-            while ((long)x * x + (long)y * y < (long)R * R) {
-                if (iabs(x - lx) + iabs(y - ly) >= gap) {
-                    lx = x; ly = y;
-                    for (int a = 0; a < na;) {
-                        struct box b = B[act[a]];
-                        long s = u / M[b.z], ex = (long)b.i * cx[b.z] - x, ey = (long)b.j * cx[b.z] - y;
-                        if (ex * ex + ey * ey >= 100 * s * s) { on[act[a]] = 0; act[a] = act[--na]; } else a++;
-                    }
-                    for (int z = 0; z < SIZES; z++) {
-                        const int s = u / M[z], g = cx[z], h = half[z];
-                        int i0 = (int)ceil((x - 5.0 * s) / g), i1 = (int)floor((x + 5.0 * s) / g);
-                        int j0 = (int)ceil((y - 5.0 * s) / g), j1 = (int)floor((y + 5.0 * s) / g);
-                        if (i0 < -h) i0 = -h;
-                        if (i1 > h) i1 = h;
-                        if (j0 < -h) j0 = -h;
-                        if (j1 > h) j1 = h;
-                        for (int i = i0; i <= i1; i++) for (int j = j0; j <= j1; j++) {
-                            int id = at[z][(i + h) * (2 * h + 1) + j + h];
-                            if (id < 0 || on[id]) continue;
-                            long ex = (long)i * g - x, ey = (long)j * g - y;
-                            if (ex * ex + ey * ey < 25L * s * s) { on[id] = 1; act[na++] = id; if (cnt[id] < 255) cnt[id]++; }
-                        }
-                    }
-                }
-                if (!left) { bits = next(); left = 32; }
-                int d = bits & 3; bits >>= 2; left--;
-                int a = x + DX[d], b = y + DY[d];
-                if (norm(x, y) <= off && norm(a, b) <= off) {
-                    size_t v = (size_t)(x + off) * wide + (y + off), w = (size_t)(a + off) * wide + (b + off);
-                    mark[v] |= 1 << d; mark[w] |= 1 << (d ^ 1);
-                }
-                x = a; y = b;
-            }
-        }
+        memset(mark, 0, (size_t)wide * wide); memset(cnt, 0, nbox);
+        for (int p = 0; p < N; p++) strand(1);
+        if (al > 0) soup(al, 1);
         for (int b = 0; b < nbox; b++)
-            val[b] = !cnt[b] ? 0 : cnt[b] > NCAP ? VCAP + 1 : contacts(B[b].i * cx[B[b].z], B[b].j * cx[B[b].z], u / M[B[b].z]);
+            val[b] = !cnt[b] && al <= 0 ? 0 : cnt[b] > NCAP ? VCAP + 1 : contacts(B[b].i * cx[B[b].z], B[b].j * cx[B[b].z], u / M[B[b].z]);
         fwrite(cnt, 1, nbox, out); fwrite(val, 1, nbox, out);
     }
-    if (fclose(out)) return 5;
-    return 0;
+    return fclose(out) ? 5 : 0;
 }
 
 /* ---------- iterate ---------- */
@@ -200,13 +280,13 @@ static int iterate(int argc, char **argv) {
     uint64_t seed = strtoull(argv[2], 0, 10);
     for (int i = 0; i < 4; i++) s4[i] = sm(&seed);
     boxes();
-    const int F = argc - 5;
+    const int F = argc - 7;
     if (F < 1 || F > 64) return 2;
     int N[64], S[64]; uint8_t *cnt[64], *val[64];
     static double hist[SIZES][NCAP + 1][VCAP + 3];
     for (int f = 0; f < F; f++) {
-        FILE *in = fopen(argv[5 + f], "rb"); int head[4];
-        if (!in || fread(head, sizeof head, 1, in) != 1 || head[3] != nbox) { fprintf(stderr, "bad file %s\n", argv[5 + f]); return 5; }
+        FILE *in = fopen(argv[7 + f], "rb"); int head[4];
+        if (!in || fread(head, sizeof head, 1, in) != 1 || head[3] != nbox) { fprintf(stderr, "bad file %s\n", argv[7 + f]); return 5; }
         N[f] = head[1]; S[f] = head[2];
         if (f && N[f] <= N[f - 1]) { fprintf(stderr, "give the files with N increasing\n"); return 5; }
         cnt[f] = need((size_t)S[f] * nbox); val[f] = need((size_t)S[f] * nbox);
@@ -221,7 +301,7 @@ static int iterate(int argc, char **argv) {
         fclose(in);
     }
     printf("boxes %d, files %d\nP(V_j > v) in small boxes against their count, for v = 0 4 16\n", nbox, F);
-    for (int z = 0; z < SIZES; z++) for (int c = 1; c <= 12; c++) {
+    for (int z = 0; z < SIZES; z++) for (int c = 0; c <= 12; c++) {
         double t = 0, a = 0, b = 0, e = 0;
         for (int v = 0; v < VCAP + 3; v++) { double h = hist[z][c][v]; t += h; if (v > 0) a += h; if (v > 4) b += h; if (v > 16) e += h; }
         if (t > 0) printf("m=%2d count %2d boxes %9.0f : %.3f %.3f %.3f\n", M[z], c, t, a / t, b / t, e / t);
@@ -231,36 +311,49 @@ static int iterate(int argc, char **argv) {
         if (t <= 0) continue;
         for (int v = VCAP + 2; v >= 0; v--) { double h = hist[z][c][v] / t; hist[z][c][v] = up; up += h; }
     }
-    static double tail[NCAP + 1][1024]; int have[NCAP + 1] = {0}, vtop = 1023;
-    FILE *in = fopen(argv[4], "r"); if (!in) return 5;
-    for (int r, n, sa, vm; fscanf(in, " flow R=%d N=%d samples=%d vmax=%d :", &r, &n, &sa, &vm) == 4;) {
-        static long h[1026]; double sum = 0;
-        if (vm > 1022) return 6;
-        for (int v = 0; v <= vm + 1; v++) if (fscanf(in, "%ld", &h[v]) != 1) return 6;
-        if (n <= NCAP) { have[n] = 1; for (int v = vm; v >= 0; v--) { sum += h[v + 1]; tail[n][v] = (sum + 1) / (sa + 1); } }
-        if (vm < vtop) vtop = vm;
-    }
-    fclose(in);
-    for (char *t = strtok(argv[3], ","); t; t = strtok(0, ",")) for (int free_ = 0; free_ < 2; free_++) {
-        const int v0 = atoi(t); double q[256];
-        if (v0 > vtop) continue;
-        q[0] = 0; for (int n = 1; n < 256; n++) q[n] = 1;
-        for (int n = 1; n <= NCAP; n++) {
-            int lo = n, hi = n;
-            while (lo > 0 && !have[lo]) lo--;
-            while (hi <= NCAP && !have[hi]) hi++;
-            if (hi > NCAP) continue;
-            double a = lo ? tail[lo][v0] : 0, b = tail[hi][v0];
-            q[n] = hi == lo ? b : a + (b - a) * (n - lo) / (hi - lo);
+    static double tail[2][NCAP + 1][1024]; static long size[NCAP + 1]; int vtop = 1023;
+    for (int g = 0; g < 2; g++) {                                      /* small grid, big grid */
+        FILE *in = fopen(argv[5 + g], "r"); if (!in) return 5;
+        for (int n = 0; n <= NCAP; n++) tail[g][n][0] = -1;
+        for (int r, n, sa, vm; fscanf(in, " flow R=%d N=%d samples=%d vmax=%d :", &r, &n, &sa, &vm) == 4;) {
+            static long h[1026]; double sum = 0;
+            if (vm > 1022) return 6;
+            for (int v = 0; v <= vm + 1; v++) if (fscanf(in, "%ld", &h[v]) != 1) return 6;
+            if (n <= NCAP) { size[n] = sa; for (int v = vm; v >= 0; v--) { sum += h[v + 1]; tail[g][n][v] = sum / sa; } }
+            if (vm < vtop) vtop = vm;
         }
-        printf("\nstart v=%d, %s\n   N ", v0, free_ ? "free (independent boxes)" : "real (true dependence)");
+        fclose(in);
+    }
+    int cuts[8], nc = 0; for (char *t = strtok(argv[4], ","); t && nc < 8; t = strtok(0, ",")) cuts[nc++] = atoi(t);
+    static const char *const NAME[3] = {"raw", "safe", "free"};
+    for (char *t = strtok(argv[3], ","); t; t = strtok(0, ",")) for (int kind = 0; kind < 3; kind++) for (int cc = 0; cc < nc; cc++) {
+        const int v0 = atoi(t), cut = cuts[cc]; double q[256], known[NCAP + 1];
+        if (v0 > vtop || (kind == 2 && cc)) continue;
+        for (int n = 0; n <= NCAP; n++) {
+            known[n] = -1;
+            if (tail[1][n][0] < 0) continue;
+            double b = tail[1][n][v0], d = tail[0][n][0] < 0 ? 1 : b - tail[0][n][v0];
+            known[n] = kind != 1 ? b : d > .05 ? 1 : b + 2 * (d > 0 ? d : 0) + 2 * sqrt(b * (1 - b) / size[n]) + 1.0 / size[n];
+            if (known[n] > 1) known[n] = 1;
+        }
+        if (known[0] < 0) known[0] = 0;
+        for (int n = 0; n < 256; n++) {
+            q[n] = 1;
+            if (n > cut || n > NCAP) continue;
+            int lo = n, hi = n;
+            while (known[lo] < 0) lo--;
+            while (hi <= NCAP && known[hi] < 0) hi++;
+            if (hi <= NCAP) q[n] = hi == lo ? known[hi] : known[lo] + (known[hi] - known[lo]) * (n - lo) / (hi - lo);
+        }
+        printf("\nstart v=%d, %s, cut %d\n   N ", v0, NAME[kind], cut);
         for (int f = 0; f < F; f++) printf(" %5d", N[f]);
         printf("\n   0 "); for (int f = 0; f < F; f++) printf(" %.3f", q[N[f]]);
         printf("\n");
-        for (int it = 1; it <= 24; it++) {
+        for (int it = 1; it <= 30; it++) {
             double g[64];
             for (int f = 0; f < F; f++) {
                 int bl = 0;
+                if (N[f] > cut) { g[f] = 1; continue; }
                 for (int k = 0; k < S[f]; k++) {
                     const uint8_t *c = cnt[f] + (size_t)k * nbox, *w = val[f] + (size_t)k * nbox;
                     memset(cover, 0, sizeof cover);
@@ -268,7 +361,7 @@ static int iterate(int argc, char **argv) {
                         double p = c[b] > NCAP ? 1 : q[c[b]], r;
                         if (p >= 1) continue;
                         if (p > 0) {
-                            if (free_) r = uni();
+                            if (kind == 2) r = uni();
                             else { const double *a = hist[B[b].z][c[b]]; int v = w[b]; r = a[v] + uni() * ((v ? a[v - 1] : 1) - a[v]); }
                             if (r < p) continue;
                         }
@@ -277,20 +370,26 @@ static int iterate(int argc, char **argv) {
                     }
                     bl += blocked();
                 }
-                g[f] = (bl + 1.0) / (S[f] + 1.0);            /* never exactly 0 */
+                g[f] = (bl + 1.0 + (kind == 1 ? 1.5 * sqrt(bl + 1.0) : 0)) / (S[f] + 1.0);     /* never exactly 0 */
+                if (g[f] > 1) g[f] = 1;
             }
-            for (int n = 1; n < 256; n++) {
+            const double g0 = N[0] == 0 ? g[0] : 0;
+            for (int n = 0; n < 256; n++) {
                 int f = 0; while (f < F && N[f] < n) f++;
-                q[n] = f == F ? 1 : N[f] == n ? g[f] : (f ? g[f - 1] : 0) + (g[f] - (f ? g[f - 1] : 0)) * (n - (f ? N[f - 1] : 0)) / (N[f] - (f ? N[f - 1] : 0));
+                if (n > cut || f == F) { q[n] = 1; continue; }
+                if (n == 0) { q[0] = g0; continue; }
+                double a = f ? g[f - 1] : 0; int m = f ? N[f - 1] : 0;
+                q[n] = a + (g[f] - a) * (n - m) / (N[f] - m);
             }
-            if (it <= 6 || it % 6 == 0) { printf("%4d ", it); for (int f = 0; f < F; f++) printf(" %.3f", g[f]); printf("\n"); }
+            if (it <= 5 || it % 10 == 0) { printf("%4d ", it); for (int f = 0; f < F; f++) printf(" %.3f", g[f]); printf("\n"); }
         }
     }
     return 0;
 }
 
 int main(int argc, char **argv) {
-    if (argc == 7 && !strcmp(argv[1], "sample")) return sample(argv);
-    if (argc >= 6 && !strcmp(argv[1], "iterate")) return iterate(argc, argv);
+    if (argc == 8 && !strcmp(argv[1], "flow")) return flow(argv);
+    if (argc == 8 && !strcmp(argv[1], "sample")) return sample(argv);
+    if (argc >= 8 && !strcmp(argv[1], "iterate")) return iterate(argc, argv);
     fprintf(stderr, "see the head of cop.c\n"); return 2;
 }

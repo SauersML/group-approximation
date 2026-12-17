@@ -8,14 +8,20 @@
 
 **The idea.** Let `q(N)` be the probability that `N` strands leave no closed curve with finitely many contacts in the annulus `[-3,3]^2 - (-1,1)^2`. Cover the annulus with small boxes that have annuli of their own. If the boxes with a good curve form a circuit around the hole, the large annulus has a good curve, too. So the failure probabilities of small boxes give an upper bound `F(q)` for the failure probability of the large annulus. Start with `q(N) = P(more than v contacts)` and apply `F` again and again.
 
-- If the answer is "no", the iteration cannot fall below the true `q`, which is positive.
-- If the iteration runs to 0 for all `N`, this speaks for "yes".
+- If the answer is "no" and the start lies above the true `q`, the iteration stays above the true `q`, which is positive.
+- If the iteration becomes small for all `N` up to the cut-off, and this range moves up with the cut-off, it speaks for "yes".
 - If it gets stuck at positive values, it says nothing: the boxes may just be a poor choice.
 
-**What is not exact.** (1) The end points of the strands are averaged; a proof would need the worst case. (2) After the first step the dependence between neighbouring boxes is taken from the ranks of their contact numbers in the simulation ("real"). Independent boxes ("free") are shown for comparison and are too optimistic. (3) Everything is measured on a grid, and a finite grid underestimates contact numbers. (4) Zeros are replaced by `1/(samples+1)`.
+**What can go wrong.** The value 0 is always a fixed point of `F`. So a start that is too small can run to 0 whatever the answer is. Three precautions, proposed by a second AI agent:
 
-**Built-in control.** For `v = 0` the curve must not touch the paths at all. Here the true failure probability is known to be positive. The "real" iteration must not fall below its start value.
+1. *The start.* A finite grid underestimates contact numbers. The start "safe" adds twice the change between two grids and two standard errors, and it is 1 where the change is above .05. The start "raw" is the plain value and is shown for comparison only.
+2. *Large `N`.* For `N` above a cut-off `q = 1` always. The result has to be compared for several cut-offs. Zeros are never used: a value is at least `1/(samples+1)`, and with "safe" it is an upper confidence bound.
+3. *A control.* The same program with a loop soup of charge 1 added. There we expect the answer "no" (expected, not proved here), so the iteration must not become small.
 
-**Files.** `front.c`: contact numbers in the large annulus by maximum flow (part `flow`; its part `map` is a simpler version with independent boxes and is not used by `run.sh`). `cop.c`: strand counts and contact numbers of all boxes, and the iteration. `run.sh R SAMPLES FLOWSAMPLES` does everything.
+A second control: for `v = 0` the curve must not touch the paths at all, and the true failure probability is known to be positive.
+
+**What is not exact.** The end points of the strands are averaged; a proof would need the worst case. After the first step the dependence between neighbouring boxes is taken from the ranks of their contact numbers in the simulation. Independent boxes ("free") are too optimistic and are shown for comparison only.
+
+**Files.** `cop.c`: contact numbers by maximum flow, strand counts, and the iteration. `run.sh R SAMPLES FLOWSAMPLES CHARGE` does everything.
 
 **Results.** None yet.
