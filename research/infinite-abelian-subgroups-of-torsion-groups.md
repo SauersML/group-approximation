@@ -14,11 +14,13 @@ distinct_from:
 
 **Corollary.** Let `G` be an infinite group in which the order of every element is `2^i` or `2^i 3`, with `i >= 0` that may depend on the element. Then `G` has an infinite abelian subgroup.
 
+**Second corollary.** Let `G` be as in the corollary and `k` any field. Then `kG` has no ascending chain condition on right annihilators. So it is not right Goldie, and not right Noetherian.
+
 **Remark, not part of the statement and not yet read by a second person.** Let `G` be as in the corollary and `k` a field of characteristic 0. Then the group algebra `kG` contains direct sums of any finite number of nonzero right ideals: its uniform dimension is infinite. The argument is at the end of the proof page.
 
 **What is known.** For 2-groups the corollary is a theorem of Held (1966), see `fpbs-held-infinite-abelian-two-subgroup-input`. The proof here rests on a theorem of Shunkov (1972) on elements of order 2 and on the theorem that every infinite locally finite group has an infinite abelian subgroup (Hall and Kulatilaka; Kargapolov). Three web searches on 16 December 2026 found no statement of the case with orders `2^i 3`. That is weak evidence, and specialists may know it.
 
-**Where it comes from.** Baer's question whether a group with a Noetherian group ring is virtually polycyclic, see `noetherian-group-rings-come-from-polycyclic-groups`. Bell, Brown and Stafford (arXiv:2507.23730, next to Corollary 3.12) ask whether `kG` has infinite uniform dimension for every infinite finitely generated torsion group `G` and every field `k`. The remark is a small part of an answer: characteristic 0 and these orders only.
+**Where it comes from.** Baer's question whether a group with a Noetherian group ring is virtually polycyclic, see `noetherian-group-rings-come-from-polycyclic-groups`. Bell, Brown and Stafford (arXiv:2507.23730, next to Corollary 3.12) ask whether `kG` has infinite uniform dimension for every infinite finitely generated torsion group `G` and every field `k`. The proof of the second corollary is their Lemma 3.11. The remark is a small part of an answer: characteristic 0 and these orders only.
 
 **What it does not do.** It says nothing on groups of odd exponent 5 or more, or with elements of order 9. For large primes the Tarski monsters show that Shunkov's theorem has no analogue.
 
