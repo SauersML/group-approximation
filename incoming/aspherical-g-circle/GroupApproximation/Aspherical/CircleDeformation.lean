@@ -10,13 +10,15 @@ that `K` is homotopy equivalent, over the circle, to the complex of a presentati
 matrix, with `x` going once around the circle.
 
 **Theorem** (`isZero_homology_compl_complex_circle`).  The infinite cyclic covering of
-`Circle × S ∖ K` has no homology in positive degrees, wherever `K` lies.
+`Circle × S ∖ K` has no homology in positive degrees, wherever `K` lies.  Nothing is said about
+degree zero, that is, about the components of the covering.
 
 **Theorem** (`compl_complex_circle`).  If `K` lies in codimension two, then this covering is also
 simply connected.
 
-So the complement of `K` has the homotopy groups of a circle, for example for the group of
-`knotWord`, whose complex is not homotopy equivalent to a circle.  No duality theorem is used.
+So in codimension two the complement of `K` has the homotopy groups of a circle.  An example is the
+complex of `knotWord`, which is not homotopy equivalent to a circle (not proved here).  No duality
+theorem is used.
 
 The proof.  By `isCircleLike_complex` the cylinder `K × [-1, 1] → suspension K` can be changed, as a
 family of paths over the circle, to a family that depends on the point of the circle only.  This

@@ -1,4 +1,4 @@
-# aspherical-g-circle, 2026-12-16 22:03: The complement of an acyclic complex over a circle has an infinite cyclic covering without homology in positive degrees, and a simply connected one in codimension two; no duality theorem is used
+# aspherical-g-circle, 2026-12-16 22:07: The complement of an acyclic complex over a circle has an infinite cyclic covering without homology in positive degrees, and a simply connected one in codimension two; no duality theorem is used
 GroupApproximation.Aspherical.Ends GroupApproximation.Aspherical.isSplit_withEnds
 GroupApproximation.Aspherical.Cylinder GroupApproximation.Aspherical.isZero_homology_compl_cylinder GroupApproximation.Aspherical.simplyConnectedSpace_compl_cylinder
 GroupApproximation.Aspherical.CircleComplement GroupApproximation.Aspherical.isZero_homology_compl_circle GroupApproximation.Aspherical.simplyConnectedSpace_compl_circle

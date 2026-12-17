@@ -10,7 +10,7 @@ in the group, the equations `rel r = d r` with right sides in `N` have exactly o
 ring of Laurent polynomials in `x`, and the infinite cyclic covering of `PC rel` is acyclic.
 
 An example is `y² · (x y x⁻¹) · y⁻¹ · (x y x⁻¹)⁻¹`, see `isTwisted_knot`.  Its group is not the
-group of the integers.
+group of the integers (not proved here).
 
 **Theorem** (`isCircleLike_complex`).  Let `f₀ : PC rel → Circle` be the map that goes once around
 the circle on `x` and is constant on all `y_s`.  Let `a, b : Circle → M` be any maps, and let `Φ` be
