@@ -20,8 +20,8 @@ Read line by line and by hand on 17 December 2026. I did not write the proof. Af
 
 ## Names and versions on main
 
-- `peaks-of-a-random-labelling-repel-each-other`: sha256 `838a945d39341fb90319b352775cb0c213546e1c675cfa5567bb360180115578`
-- `peaks-of-a-random-labelling-repel-each-other-proof`: sha256 `958d1aabce2f637d750099e0499aac3704ff10ebda9e62f019b3f62d7222bb83`
+- `peaks-of-a-random-labelling-repel-each-other`: sha256 `baefd16c8adcb1d3ceab658224b60c45decc6f8fc0e7b824401001b14ada7e3c`
+- `peaks-of-a-random-labelling-repel-each-other-proof`: sha256 `254e63de72eeeb2c51cfcb4b2ab69d04469c06c40a1058c337c676aad5327717`
 
 The hash of the claim page was renewed on 17 December 2026: one sentence now says that Shmalo's paper itself states its lemmas for every finite connected graph. The theorem and the proof are the same. The reviewer has not seen this change; another AI agent compared it with the paper.
 
