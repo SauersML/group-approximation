@@ -101,6 +101,10 @@ lemma BM.measurable_ev (f : BM X) : Measurable f.ev := f.2
 lemma BM.norm_ev_le (f : BM X) (x : X) : ‖f.ev x‖ ≤ ‖f‖ :=
   BoundedContinuousFunction.norm_coe_le_norm (f : Disc X →ᵇ ℝ) x
 
+lemma BM.zero_le_norm (f : BM X) : 0 ≤ ‖f‖ := by
+  have h := norm_nonneg (f : Disc X →ᵇ ℝ)
+  exact h
+
 lemma BM.ext {f g : BM X} (h : ∀ x, f.ev x = g.ev x) : f = g :=
   Subtype.ext (BoundedContinuousFunction.ext h)
 
@@ -270,7 +274,8 @@ lemma actW_isAction [IsProbabilityMeasure μ] (hT : CommutingActions μ T) (k : 
     exact e.symm
   norm_le x f :=
     show ‖((actW hT k x f : BM X) : Disc X →ᵇ ℝ)‖ ≤ ‖f‖ from
-      (BoundedContinuousFunction.norm_le (norm_nonneg _)).2 fun _ => f.norm_ev_le _
+      (BoundedContinuousFunction.norm_le (BM.zero_le_norm f)).2 fun p =>
+        f.norm_ev_le (multi T k x⁻¹ p)
 
 /-- The abstract products are the products of the statement. -/
 lemma U_ev (hT : CommutingActions μ T) (k : ℕ) (f : ℕ → BM X) (g : Γ) (p : X) :
@@ -321,7 +326,7 @@ lemma integral_toL2 (m : Measure Γ) [IsProbabilityMeasure m] (w : Γ → BM X) 
       refine (integrable_const (‖a‖ * C)).mono' hma.aestronglyMeasurable (ae_of_all _ fun z => ?_)
       change ‖a.ev z.2 * (w z.1).ev z.2‖ ≤ _
       rw [norm_mul]
-      exact mul_le_mul (a.norm_ev_le _) (hC' _ _) (norm_nonneg _) (norm_nonneg _)
+      exact mul_le_mul (a.norm_ev_le _) (hC' _ _) (norm_nonneg _) (BM.zero_le_norm a)
   rw [e]
   filter_upwards [coeFn_toL2 μ V] with x hx
   rw [hx, hV]
