@@ -31,7 +31,7 @@ The proof of the cited theorem, the other papers named on the page, and whether 
 
 ## Names and versions on main
 
-- `slow-walking-road-nets-fluctuate-by-cube-root`: sha256 `1f377cd32aebba2411667478ce65c09022de50cbfb875690a956b4fc1eed73b3`
+- `slow-walking-road-nets-fluctuate-by-cube-root`: sha256 `be9b38c9fb904e6ebe7f3f9b91636c9e0f7f0c7534540dacd0f263e4cca7639b`
 - `slow-walking-road-nets-fluctuate-by-cube-root-proof`: sha256 `9d289d3ef38590f07011a751e8f40ee1ecd0138d9d91cd7fb21ce71452628586`
 
 Later on 17 December 2026 the claim page got a credit to C. Hirsch, D. Neuhäuser and V. Schmidt. The reader of the proof has not read this. No statement changed.
