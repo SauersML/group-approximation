@@ -1,2 +1,2 @@
-# fm-bieri, 2026-12-16 18:02: Bieri centre: a group of type FP_infinity is finitely generated
-GroupApproximation.BieriCentre.FiniteGen BieriCentre.ker_fg BieriCentre.IsFPInfinity.fg
+# fm-bieri, 2026-12-16 21:05: Bieri centre: the theorem for every integer n at least 2, unused lemmas removed
+GroupApproximation.BieriCentre.Answer BieriCentre.answer BieriCentre.exists_group
