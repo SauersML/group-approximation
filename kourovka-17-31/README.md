@@ -34,7 +34,8 @@ normal subgroup of `G` such that `G/K` is finitely generated. Then `G` has a non
 abelianization.
 
 The second theorem is the new step in its general form; the first uses it with `K = G`. So a nontrivial locally indicable group (each
-nontrivial finitely generated subgroup maps onto the integers) with such a subgroup `K` has infinite abelianization.
+nontrivial finitely generated subgroup maps onto the integers) with such a subgroup `K` has infinite abelianization. The theorem has
+content only for torsion-free groups that are not finitely generated: otherwise take a finite cyclic subgroup, or `G` itself.
 
 No theorem from the literature is assumed. The definition of right-orderable is written out; everything else in the statements is
 Mathlib's.
@@ -100,10 +101,10 @@ groups* (1996), was not opened. We claim no approval by anybody cited here.
 
 ## Scope
 
-The first theorem says that the abelianization is infinite, not that the group maps onto the integers; the example above shows that
-this can fail. In the second theorem neither condition on `K` can be left out. Let `G` be a nontrivial union of free groups, each
-inside the derived subgroup of the next. Then `G` is equal to its derived subgroup, and its nontrivial finitely generated subgroups are
-free, so they have infinite abelianization. Take `K = G`, which is not soluble, or `K = 1`, where `G/K` is not finitely generated.
+The first theorem does not give a map onto the integers; by the example above there may be none. In the second theorem neither
+condition on `K` can be left out. Let `G` be a nontrivial union of free groups, each inside the derived subgroup of the next. Then `G`
+is equal to its derived subgroup, and its nontrivial finitely generated subgroups are free, so they have infinite abelianization. Take
+`K = G`, which is not soluble, or `K = 1`, where `G/K` is not finitely generated.
 
 ## How it was made
 

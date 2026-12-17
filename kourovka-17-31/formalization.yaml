@@ -50,8 +50,13 @@ sources:
       Chiswell and Kropholler, by title and a few of them by text; and parts of the Russian text of
       Bludov, Kopytov and Rhemtulla (Algebra i Logika 48:3 (2009), 291-308). No earlier answer was
       found. A second, separate search on the same day, also in zbMATH, MathOverflow and the papers that
-      cite the list of 2009, by title, found none either. For the second compared theorem, five web searches
-      on the same day, seen only as excerpts, showed no earlier statement. MathSciNet was not searched. The two papers of
+      cite the list of 2009, by title, found none either. For the second
+      compared theorem and its key step, about twenty web searches on the same day, seen mostly as
+      excerpts, topic searches in zbMATH and DataCite, and keyword searches in the text of five papers on
+      right-ordered, locally indicable and solvable groups showed no earlier statement. The
+      agent who made most of these searches had read an earlier version of this proof before. Not opened, though they treat locally indicable
+      groups: R. Strebel (1974), J. Howie (1981), J. Howie and H. R. Schneebeli (1983), and P. H.
+      Kropholler, Amenability and right orderable groups (1993). MathSciNet was not searched. The two papers of
       V. M. Tararin listed below were read in the Russian original, the one of 1991 as an abstract. Not
       opened: the full article behind that abstract, deposited at VINITI (No. 134-B 91); the book of
       Kopytov and Medvedev on right-ordered groups (1996); Longobardi and Maj, On some classes of
@@ -299,12 +304,13 @@ review:
     agents had read the written proof on which the Lean proof is based, with K = G in the first part, and
     found no error in its final form; no single one of them read all sections in that form. One of these
     four also read the complete Lean proof of that version line by line before it first compiled and found
-    no mathematical error. A further agent proposed the second theorem in its present form and followed its
-    proof on paper. Another agent compared the statement with the TeX source of the
-    Kourovka Notebook and found that they match. On 16 December 2026 GitHub Actions built an earlier
-    version with the first theorem only, commit 7d871e77f80b73f2616152b79b6678aa11a6e820, without errors
-    (run 49905814725). The second theorem was added after that build, and the first is now derived from
-    it. No human expert has reviewed this work.
+    no mathematical error. A further agent followed the proof of the second theorem on paper and found no
+    gap. The first statement was also compared with the TeX source of the Kourovka Notebook, and the
+    second with its description in words, by agents who did not write them; they match. On 16 December
+    2026 GitHub Actions built the present Lean files, commit 21ef7bfef1ab0ce77084d774033b92d3cc62efaa,
+    without errors (run 49940396471). The comparison of both theorems passed, and Lean's kernel accepted
+    the proofs of all modules besides the Challenge once more, without checking Mathlib again. Only texts
+    were changed after that build. No human expert has reviewed this work.
 
 alignment:
   namespace: Kourovka1731
