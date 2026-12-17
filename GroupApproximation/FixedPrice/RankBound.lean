@@ -9,13 +9,17 @@ Theorem 7.1 of *A group without fixed price* (OpenAI, 5 October 2026), `RankBoun
 a row system with as many rows as columns that expands and has few bad rows gives a group that needs more than
 `α |V| / 100` generators.
 
-The proof here differs from the one in the source.  It takes a labelled graph with the least number of edges
-(`Graph.lean`) for a supposed small set of generators, and a set `S` of less than `28 α |V|` columns that contains
-the columns of all bad rows, the labels near the branching vertices, and enough rows, such that each other
-row has at least 91 columns outside `S`.  For a column `j` outside `S` one looks at a shortest closed path
-whose value is the generator `j`.  By `exists_shortcut`, which rests on the Greendlinger lemma, either the path
-has a long part that can be replaced by at most twelve edges, and the graph was not the smallest one, or `j` is
-the label of an edge that is not needed for the connection of the graph.  There are too few such edges.
+The proof follows the plan of the source, with another choice of the set `S`, another end and another form of
+the Greendlinger lemma.  The subgroup that the columns in `S` generate does not occur; the letters outside `S`
+are read as edges of the Cayley graph instead (`Exterior.lean`).
+
+One takes a labelled graph with the least number of edges (`Graph.lean`) for a supposed small set of
+generators, and a set `S` of less than `28 α |V|` columns that contains the columns of all bad rows, the
+labels near the branching vertices, and enough rows, such that each other row has at least 91 columns
+outside `S`. For a column `j` outside `S` one looks at a shortest closed path whose value is the generator
+`j`. By `exists_shortcut`, which rests on the Greendlinger lemma, either the path has a long part that can
+be replaced by at most twelve edges, and the graph was not the smallest one, or `j` is the label of an edge
+that is not needed for the connection of the graph. There are too few such edges.
 
 `rankBound_union` is the same bound for the disjoint union of several row systems with `|V|` columns each: the
 group needs more than `α |κ| |V| / 100` generators, if there are `|κ|` systems.  This group is the free product of
