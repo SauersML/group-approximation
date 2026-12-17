@@ -10,7 +10,7 @@ distinct_from:
 
 If a finite complex can be mapped onto a copy of itself, with a way back, and still lose something, then some closed manifold has a self-map of degree 1 that loses the same thing.
 
-**AI proof, read by AI agents only; no human expert; no Lean of the topology. No search was made for this statement. We do not claim to be first.**
+**AI proof, read by AI agents only; no human expert. A form with a weaker bound is proved in Lean (see *In Lean* below). No search was made for this statement. We do not claim to be first.**
 
 A *self-domination* of a complex `X` is a pair of maps `r, s: X -> X` with `r s` homotopic to the identity. Kolodziejczyk ([arXiv:1411.1032](https://arxiv.org/abs/1411.1032)) asked whether `r` must then be a homotopy equivalence if `X` is finite. The answer is no, see `finite-complex-dominates-itself-by-a-non-equivalence`, so the following is not empty.
 
@@ -22,6 +22,8 @@ A *self-domination* of a complex `X` is a pair of maps `r, s: X -> X` with `r s`
 - *Two old questions are linked.* A yes to Hopf's question on maps of degree one (Problem 5.26 of Kirby's list, 1995; according to Hausmann 1987, Hopf raised the part on `pi_1` around 1931) for all closed manifolds would have given a yes to Kolodziejczyk's question (2014). Each counterexample there gives one here.
 - `X` a finite 2-complex with `pi_1(X) = G = G x H`, `H != 1`, and `r` the projection on `pi_1`: self-maps of degree 1 with a kernel on `pi_1`, for every `n >= 5`, without duality.
 - `X = K v (S^2 u_p e^3)`: self-maps of degree 1 that are an isomorphism on `pi_1` and have a kernel on `pi_2`, for `n >= 7`. This is Section 5 of `degree-one-self-maps-need-not-be-equivalences-proof`, where the construction comes from.
+
+**In Lean.** `exists_manifold_of_finiteComplex` in [FiniteComplex.lean](../GroupApproximation/HopfDegreeOne/FiniteComplex.lean), with nothing assumed: if `X` is a finite connected simplicial complex with `v` vertices and `r s` is homotopic to the identity, then for every `n >= 2v + 2` there are a closed connected orientable smooth `n`-manifold `M`, maps `i: X -> M` and `k: M -> X` with `k i` homotopic to 1, and a map `f: M -> M` of degree ±1 with `f i` homotopic to `i r`; `f f` has degree 1. *Not in Lean:* the bound `2d + 1`, and that `M` is stably parallelizable.
 
 **What it does not give.**
 - `f` is not a self-domination of `M`: for closed manifolds these are homotopy equivalences (Berstein and Ganea 1959, as quoted by Kolodziejczyk).

@@ -7,7 +7,7 @@ target: self-dominations-give-degree-one-self-maps
 requires: []
 ---
 
-*AI proof, read by AI agents only; no human expert; no Lean of the topology. By ga-logic, with the construction of big-map.*
+*AI proof, read by AI agents only; no human expert. This proof is not in Lean; a form with a weaker bound is, see `self-dominations-give-degree-one-self-maps`. By ga-logic, with the construction of big-map.*
 
 **Lemma** (Section 3 of `degree-one-self-maps-need-not-be-equivalences-proof`). Let `X` be a finite simplicial complex of dimension `d` in `R^n`, `n >= 2d + 1`, and `W` a smooth regular neighbourhood. Every map `h: W -> W` is homotopic to an orientation preserving embedding `j: W -> int W`.
 
