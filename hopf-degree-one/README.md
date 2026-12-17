@@ -73,19 +73,34 @@ Also included, for Mathlib's singular homology: homotopy invariance, the Mayer-V
 
 ## What this builds on, and what is added
 
-**On the question.** In dimension at most 4 the answer is yes if every homomorphism from the fundamental group onto itself is
-injective (Hausmann 1987, quoted by R. J. [Daverman 1993](https://numdam.org/item/CM_1993__86_2_159_0/), Theorem 2.2). In dimension
-at most 3 this is always so: the group is residually finite (J. Hempel, with geometrization; A. I. Malcev). In every dimension the
-answer is yes for virtually nilpotent groups (Hausmann 1987, quoted by Daverman). For every degree except `1` and `-1`, and every
-dimension from 6 on, Hausmann has self-maps that are not injective on the fundamental group, according to Kirby's list. From a
-homomorphism of groups, Hausmann ([2026](https://arxiv.org/abs/2612.12762), Theorem 4.1) constructs maps of nonzero degree and J. J.
-Rolland ([2015](https://arxiv.org/abs/1508.03670), Theorem 1.1) maps of degree one between two closed manifolds. Added here is a
-construction in which the two manifolds are the same, for every complex that dominates itself.
+**On the question.** Hausmann ([2026](https://arxiv.org/abs/2612.12762)) traces problems of this kind back to H. Hopf's paper of
+1931 (J. reine angew. Math. 165, 225-236). That a map of degree one is onto on the fundamental group is usually credited to P. Olum
+(1953).
+
+If every homomorphism from the fundamental group onto itself is injective, then in dimension at most 4 the map is a homotopy
+equivalence (G. A. Swarup 1973 in dimension 3, Hausmann 1987 up to dimension 4, both quoted by R. J.
+[Daverman 1993](https://numdam.org/item/CM_1993__86_2_159_0/), Theorem 2.2). In dimension at most 3 the group always has this
+property, because it is residually finite (J. Hempel, with geometrization; A. I. Malcev). In every dimension the answer is yes for
+virtually nilpotent groups (Hausmann 1987, quoted by Daverman). For every degree except `1` and `-1`, and every dimension from 6 on,
+Hausmann has self-maps that are not injective on the fundamental group, according to Kirby's list.
+
+Which homomorphisms of groups come from maps of degree one between two closed manifolds was studied by Hausmann in 1982, after a
+question by S. Cappell (*Fundamental group problems related to Poincaré duality*, CMS Conf. Proc. 2, part 2, 327-336). According to
+the review [Zbl 0555.57005](https://zbmath.org/0555.57005) he settles degree `±1` in every dimension from 4 on, and also discusses the
+Hopf problem. By the condition in the review, the homomorphism from `G ≅ G × G` onto `G` that we use comes from such a map between
+two closed manifolds with the same group. J. J. Rolland ([2015](https://arxiv.org/abs/1508.03670), Theorem 1.1) and Hausmann (2026,
+Theorem 4.1, for nonzero degree) have further constructions. Our closed manifold is the boundary of a thickened complex; Hausmann
+(2026, Theorem 9.1) uses such manifolds for self-maps of other degrees. Added here: the two manifolds are the same, and the degree is
+one. The construction works for every complex that dominates itself.
 
 **On complexes that dominate themselves.** D. Kołodziejczyk ([2014](https://arxiv.org/abs/1411.1032)) asked: "Is it true that for
-every polyhedron P, each homotopy domination of P over itself is a homotopy equivalence?" That the answer is no also follows from
-OpenAI's [*A Counterexample to Kaplansky's Direct-Finiteness Conjecture in Characteristic Two*](https://github.com/openai/math/tree/main/preprints/A-Counterexample-to-Kaplanskys-Direct-Finiteness-Conjecture-in-Characteristic-Two-September-23-2026)
-(23 September 2026, Theorem 1.1), by a short argument that is neither in that paper nor formalized here. Here the map moreover is not injective on the fundamental group.
+every polyhedron P, each homotopy domination of P over itself is a homotopy equivalence?" The question is older: Kołodziejczyk's
+article of 2023 (Topology Appl. 339) credits it to a list of problems, probably J. Dydak, A. Kadlof and S. Nowak, *Open problems in
+shape theory*, Warsaw 1981. We have seen only excerpts of the article, and not the list.
+
+That the answer is no also follows from OpenAI's [*A Counterexample to Kaplansky's Direct-Finiteness Conjecture in Characteristic Two*](https://github.com/openai/math/tree/main/preprints/A-Counterexample-to-Kaplanskys-Direct-Finiteness-Conjecture-in-Characteristic-Two-September-23-2026)
+(23 September 2026, Theorem 1.1), by a short argument that is neither in that paper nor formalized here. Here the map moreover is not
+injective on the fundamental group.
 
 Sketch: the paper gives a finitely presented group `G`, a finite field `F` of characteristic 2 and `u`, `v` in `F[G]` with `uv = 1`
 and `vu ≠ 1`. Read them as `k × k` matrices over `F₂[G]`, and lift these to `ℤ/4[G]` so that still `uv = 1`. Let `P` be the 3-sphere
@@ -93,24 +108,39 @@ with a 4-cell attached by degree 2; up to homotopy its self-maps are `ℤ/4`. So
 of `P` and a finite 2-complex with group `G`. The map of `u` has the map of `v` as a right inverse, but it is not injective on `H₃` of
 the universal cover.
 
-**On the group.** Wei Ji and Jiang Yang found a finitely presented group with `G ≅ G × G` before us
-([preprint, 14 December 2026](https://doi.org/10.13140/RG.2.2.26320.14080)); ours is another one. According to a review, R. Hirshon
-announced in 1986 a finitely presented group that is a proper direct factor of itself. Finitely generated groups with `G ≅ G × G` are
-due to J. M. Tyrer Jones (1974) and D. Meier (1982). Whether a finitely generated group can be isomorphic to a proper quotient of
-itself is a question that W. Magnus (1935) credits to Hopf.
+**On the group.** Finitely generated groups with `G ≅ G × G` are due to J. M. Tyrer Jones (1974) and D. Meier (1982). According to a
+review, R. Hirshon announced in 1986 a finitely presented group that is a proper direct factor of itself. Whether a nontrivial
+finitely presented group can be isomorphic to `G × G`, or to `G × H` with `H ≠ 1`, was "still an open question" for Hirshon and Meier
+([1992](https://doi.org/10.1017/S0004972700030422), page 513). It is Problem 21.47 of the
+[Kourovka Notebook](https://arxiv.org/abs/1401.0300) (2026), a "well-known problem" entered by F. Fournier-Facio. G. Baumslag and
+C. F. Miller III ([1988](https://doi.org/10.1112/blms/20.3.239)) had a finitely presented group that maps onto its own square.
+
+Wei Ji and Jiang Yang found a finitely presented group with `G ≅ G × G` before us
+([preprint, 14 December 2026](https://doi.org/10.13140/RG.2.2.26320.14080)); ours is another one. The step from a ring isomorphic to
+its own square to such a group, through elementary matrices, appeared before us: I. Chifan, D. Drimbe and A. Ioana
+([3 December 2026](https://arxiv.org/abs/2612.06551), Theorem 5.3) have a finitely generated group with property (T) that way. A
+finitely presented group with a map onto itself that has a right inverse and is not injective, for which Kołodziejczyk also asks, was
+given before us by bufoproover, in a Lean proof of
+[5 December 2026](https://github.com/lefttosolve2/open-math-agents/pull/195952). Whether a finitely generated group can be isomorphic
+to a proper quotient of itself is a question that W. Magnus (1935) credits to Hopf.
 
 **On the steps.** They go back to M. Kervaire and R. Steinberg (central extensions of Steinberg groups), S. Krstić and J. McCool
 (finite presentations of these groups), H. Hopf (second homology of a group, 1942), H. Tietze and J. H. C. Whitehead (changing a
 presentation), I. Berstein and T. Ganea (complexes dominated by manifolds, 1959), and S. Hartman and J. Mycielski (spaces of step
-functions). Part of the work on singular homology is adapted from
+functions). `nonempty_homotopyEquiv_of_maps` is close to the nerve theorem (K. Borsuk, J. Leray, A. Weil), and
+`exists_smooth_structure_of_shift` to a theorem of Whitehead on smoothing manifolds with transverse fields (Ann. of Math. 73, 1961),
+which we did not open. Part of the work on singular homology is adapted from
 [HamSandwich](https://github.com/akopjan/HamSandwich) by `akopjan` (Apache License 2.0). Everything rests on Mathlib.
 
-We have not seen Hausmann's paper of 1987, only its opening page. Parts of the construction may be in it.
+We have not seen Hausmann's paper of 1982, only its review, and of the one of 1987 only the opening page. Parts of the construction
+may be in them.
 
 ## Scope
 
 The answer covers all dimensions from 10 on. The maps fail on the fundamental group; maps that are injective there, the second half
-of Problem 5.26, are not treated.
+of Problem 5.26, are not treated. Daverman calls a closed manifold *hopfian* if the answer is yes for it, and in 1993 names as
+unsolved whether it is enough that every homomorphism from the group onto itself is injective. Our group is not of this kind, so this
+is not answered here. Aspherical manifolds, for which C. Neofytidis ([2025](https://arxiv.org/abs/2512.07238)) asks the question, are not treated either.
 
 ## How it was made
 
