@@ -122,11 +122,9 @@ sources:
     location: "page 16"
     relationship: background
     note: >-
-      Says that Bowen and Tucker-Drob solved Problem A.4. The theorems printed in arXiv:1105.0648
-      give the special cases above only, and the survey of 2019, by Burton and Kechris, lists the
-      problem as open. By our reading, Theorem 3.9 of Gohla and Thom needs less: Theorem 1.1 of
-      Bowen and Tucker-Drob, or their Remark 3 for finite index, can be used in place of Problem A.4.
-      Not used in the proof.
+      Refers to Bowen and Tucker-Drob for Problem A.4. By our reading, Theorem 1.1 of Bowen and
+      Tucker-Drob, or their Remark 3 for finite index, gives what Theorem 3.9 of Gohla and Thom
+      needs. Not used in the proof.
 
   - title: Global aspects of ergodic group actions
     authors: [Alexander S. Kechris]

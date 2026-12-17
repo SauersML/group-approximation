@@ -4,16 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import Mathlib.Algebra.Polynomial.Basic
-public import Mathlib.Data.ZMod.Defs
-public import Mathlib.GroupTheory.FreeGroup.Basic
-public import Mathlib.GroupTheory.GroupAction.Quotient
-public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
-public import Mathlib.MeasureTheory.Constructions.Polish.Basic
-public import Mathlib.MeasureTheory.Group.Arithmetic
-public import Mathlib.MeasureTheory.Group.Defs
-public import Mathlib.MeasureTheory.Measure.Real
-public import Mathlib.Probability.ProductMeasure
+public import Mathlib
 
 /-!
 # Weak containment in co-induced actions
@@ -28,9 +19,9 @@ The answer is no. There are counterexamples with `Δ = F × ℤ` and `Γ = F × 
 group `F` that maps onto `SL₃(𝔽₂[t])`, for instance for the free group `F` of countable rank. Here
 `Γ` is normal, and the quotient is `ℤ`.
 
-The printed question allows subgroups `Γ` of finite index as well. All counterexamples of
-`problem_3_24` have infinite index, where the question can be seen as a relative form of the Rokhlin
-lemma.
+The printed question allows subgroups `Γ` of finite index as well. The examples that
+`problem_3_24` names, `F × 1` in `F × ℤ`, have infinite index, where the question can be seen as a
+relative form of the Rokhlin lemma.
 
 ## How the words of the question are read
 

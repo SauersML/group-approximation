@@ -4,16 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import Mathlib.Algebra.Polynomial.Basic
-public import Mathlib.Data.ZMod.Defs
-public import Mathlib.GroupTheory.FreeGroup.Basic
-public import Mathlib.GroupTheory.GroupAction.Quotient
-public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
-public import Mathlib.MeasureTheory.Constructions.Polish.Basic
-public import Mathlib.MeasureTheory.Group.Arithmetic
-public import Mathlib.MeasureTheory.Group.Defs
-public import Mathlib.MeasureTheory.Measure.Real
-public import Mathlib.Probability.ProductMeasure
+public import Mathlib
 
 /-!
 # The definitions of the statement
