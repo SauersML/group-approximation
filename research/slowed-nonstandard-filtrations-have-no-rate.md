@@ -7,7 +7,7 @@ distinct_from:
   no-rate-for-nested-finite-equivalence-relations: "That page has an explicit pair on {0,1}^N with the same union, a continuum of hierarchies and actions that are pairwise far apart, and uses no filtration that is not standard. This page gets the existence of such a pair from Vershik's example of 1970, in one page, and for every filtration that is not standard."
 ---
 
-**Status, 2026-12-16.** Proved in `slowed-nonstandard-filtrations-have-no-rate-proof`. Statement and proof were written by an AI agent and read by others. No human expert has checked them.
+**Status, 2026-12-16.** Proved in `slowed-nonstandard-filtrations-have-no-rate-proof`. Statement and proof were written by an AI agent and read by another. A second one has read an earlier version, without the part on actions. No human expert has checked them.
 
 **Short from Vershik 1970, shown here in the form needed for group actions.** The example, and the reason why it is not standard, are A. M. Vershik's. Only the consequence for rates is added here. We found no earlier place where it is drawn.
 

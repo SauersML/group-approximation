@@ -21,7 +21,7 @@ This is Vershik's criterion: an ergodic dyadic hierarchy is standard if and only
 
 For the example we need nothing from the criterion, since there (V) fails by a count.
 
-**Example (Vershik 1970).** Let `Λ_n` be the elements of `Λ` supported in `[0,n)`, `Y = A^Λ`, and `G_n` the orbit relation of `Λ_n` under the shift. This is a dyadic hierarchy, and it is ergodic. Let `g(ω) = ω(0)`. The `g`-names of the classes of independent `ω, ω'` are independent uniform words of length `N = 2^n`. There are `2^(N-1)` bijections `τ`. For each of them the fraction of errors is at most `1/10` with probability at most `2^(H(1/10) N) 3^(N/10) 4^(-N)`, where `H` is the binary entropy. Since `1 + 0.47 + 0.16 - 2 < 0`, the probability of `d_n <= 1/10` tends to 0. The same holds for the diagonal action of `Λ` on `{0,1}^ℕ × A^Λ`, with `g(x,ω) = ω(0)`.
+**Example (Vershik 1970).** Let `Λ_n` be the elements of `Λ` supported in `[0,n)`, `Y = A^Λ`, and `G_n` the orbit relation of `Λ_n` under the shift. This is a dyadic hierarchy, and it is ergodic. Let `g(ω) = ω(0)`. The `g`-names of the classes of independent `ω, ω'` are independent uniform words of length `N = 2^n`. There are `2^(N-1)` bijections `τ`. For each of them the fraction of errors is at most `1/10` with probability at most `2^(H(1/10) N) 3^(N/10) 4^(-N)`, where `H` is the binary entropy. Since `1 + 0.47 + 0.16 - 2 < 0`, the probability of `d_n <= 1/10` tends to 0. The same holds for the diagonal action of `Λ` on `{0,1}^ℕ × A^Λ`, with `g(x,ω) = ω(0)`. This action is ergodic too, since the translation on `{0,1}^ℕ` is ergodic and the shift on `A^Λ` is mixing.
 
 *`𝓕` is dyadic and ergodic.* From `u_k` to `u_k + 1` the first factor goes from `G_k` to `G_(k+1)`, and in all other steps the second factor goes up by one. Since `u_k - k -> ∞`, the union is `G_∞ × E_∞`, which is ergodic.
 
@@ -63,13 +63,13 @@ since `π(Λ_n) = Λ_(k+1)` for `u_k < n <= u_(k+1)`. The map `ψ(x,ω) = x` car
 
 So `T_γ` maps every class of `F_∞` to itself, `ψ T_γ = S_0,γ ψ`, and `T` is a free action whose orbits are the classes of `F_∞`. It preserves the measure, and it is ergodic, since `F_∞` is.
 
-*Far from `S_0`.* Since `S_0` has the orbits of `E_∞`, there is by Borel and Cantelli a rate `k` such that for almost every `x` and all large `n`
+*Far from `S_0`.* Since `S_0` has the orbits of `E_∞`, there is by Borel and Cantelli a rate `h` such that for almost every `x` and all large `n`
 
-    [x]_(E_n) ⊂ B(k(n)) x      and      B(n) x ⊂ [x]_(E_k(n)),                              (4)
+    [x]_(E_n) ⊂ B(h(n)) x      and      B(n) x ⊂ [x]_(E_h(n)),                              (4)
 
-where `B(n)` is the ball in `Γ` acting by `S_0`. By (3), (4) holds for `T`, `𝓕` and the same `k`, whatever the `u_k` are. An orbit equivalence `θ` of `T` and `S_0` with the bound `g` gives for almost every `z` and all large `n`
+where `B(n)` is the ball in `Γ` acting by `S_0`. By (3), (4) holds for `T`, `𝓕` and the same `h`, whatever the `u_k` are. An orbit equivalence `θ` of `T` and `S_0` with the bound `g` gives for almost every `z` and all large `n`
 
-    θ[z]_(F_n)  ⊂  θ( B(k(n)) z )  ⊂  B(g(k(n))) θz  ⊂  [θz]_(E_f(n)),      f = k∘g∘k,
+    θ[z]_(F_n)  ⊂  θ( B(h(n)) z )  ⊂  B(g(h(n))) θz  ⊂  [θz]_(E_f(n)),      f = h∘g∘h,
 
 and the same for `θ^(-1)`. So `θ` is a match of rate `f`. Take the `u_k` for this `f`. By the Proposition and the Example there is no such `θ`.
 
