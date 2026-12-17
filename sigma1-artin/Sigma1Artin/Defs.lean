@@ -4,12 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import Mathlib.Algebra.Group.TypeTags.Hom
-public import Mathlib.Algebra.Ring.Parity
-public import Mathlib.Basic.Real.Basic
-public import Mathlib.Combinatorics.SimpleGraph.Cayley
-public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph
-public import Mathlib.GroupTheory.PresentedGroup
+public import Mathlib
 
 /-!
 # Definitions: `Σ¹`, Artin groups, the living subgraph and the conjecture

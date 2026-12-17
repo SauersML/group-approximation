@@ -4,6 +4,7 @@
 for each edge {u, v} with label n the relation uvu⋯ = vuv⋯ with n letters on both sides. For a nonzero character χ : A_Γ → ℝ, the
 *living subgraph* arises from Γ in two steps: take away the vertices with χ(v) = 0, and take away the edges {u, v} with
 χ(u) + χ(v) = 0 and an even label ≥ 4. It is *dominating* if every vertex with χ(v) = 0 has a neighbour with χ ≠ 0.
+The living subgraph is due to J. Meier and L. VanWyk for graphs with all labels 2, and to Meier in general.
 
 > **Conjecture.** Let A_Γ be an Artin group, then: Σ¹(A_Γ) = {[χ] ∈ S(A_Γ) | Liv^χ is connected and dominant}.
 
@@ -49,26 +50,40 @@ the subgroup that these three generate. Then paths in the Cayley graph need not 
 
 ## What this builds on
 
-Meier proved one half of the conjecture for every Artin group: if the living subgraph is connected and dominating, then [χ] ∈ Σ¹
-(Proc. London Math. Soc. 74 (1997), 151-173). The conjecture is true for trees (Meier; Meier, Meinert and VanWyk, Topology Appl. 110
-(2001), 71-81), for connected graphs of circuit rank 1 (Almeida and Kochloukova, 2015) and 2 (Almeida, J. Group Theory 21 (2018),
-189-228), for even Artin groups in which every closed reduced path with labels > 2 has odd length (Kochloukova), if one prime divides
-half of every even label > 2 (Escartín-Ferrer and Martínez-Pérez, [arXiv:2309.03091](https://arxiv.org/abs/2309.03091)), and for
-balanced Artin groups (Escartín-Ferrer). Here the halves are 2, 2, 2 and the odd number q. For even q the prime 2 divides all four,
-and the conjecture is true for the same graph: the parity of q decides.
+The conjecture extends a theorem of Meier and VanWyk, who proved the equality when all labels are 2 (Proc. London Math. Soc. 71
+(1995), 263-280, [arXiv:math/9310202](https://arxiv.org/abs/math/9310202)). Meier proved one half of it for every Artin group: if the
+living subgraph is connected and dominating, then [χ] ∈ Σ¹ (Proc. London Math. Soc. 74 (1997), 151-173). The conjecture is true
+
+* for complete graphs in which all labels are equal (Meier, 1997);
+* for trees (Meier; Meier, Meinert and VanWyk, Topology Appl. 110 (2001), 71-81);
+* for connected graphs of circuit rank 1 (Almeida and Kochloukova, 2015) and 2 (Almeida, J. Group Theory 21 (2018), 189-228), and for
+  some of every circuit rank (Almeida, J. Group Theory 20 (2017), 793-806);
+* for some Artin groups on the complete graph with four vertices (Almeida and Kochloukova, Comm. Algebra 43 (2015), 702-718);
+* for Artin groups of finite type, and for finite graph products of groups that satisfy it (Almeida and F. F. Lima, Arch. Math. 116
+  (2021), 131-139);
+* for even Artin groups in which every closed reduced path with labels > 2 has odd length (Kochloukova);
+* if one prime divides half of every even label > 2 (Escartín-Ferrer and Martínez-Pérez,
+  [arXiv:2309.03091](https://arxiv.org/abs/2309.03091));
+* for balanced Artin groups, which include the coherent ones (Escartín-Ferrer).
+
+In our example half of the even labels > 2 are 2, 2, 2 and the odd number q. For even q the prime 2 divides all four, and the
+conjecture is true for the same graph: the parity of q decides.
 
 Kochloukova also showed that the kernel of the character on G/G'' is finitely generated. Steps 1 and 2 use the same four edges in G
 itself. Step 3 is the simplest case of Proposition A3.4 in R. Strebel, *Notes on the Sigma invariants*,
 [arXiv:1204.0214](https://arxiv.org/abs/1204.0214). Step 4 is the easy half of the theorem of R. Bieri, W. D. Neumann and R. Strebel
 (Invent. Math. 90 (1987), 451-477). Added are steps 1 and 2 and the conclusion, and everything is proved from the definitions in Lean 4
-with Mathlib.
+with Mathlib. From Mathlib come in particular the Cayley graph (Edward van de Meent) and presented groups (Michael Howes, Newell Jensen
+and Osman Safa).
 
-We did not see the full text of Almeida and Kochloukova, Comm. Algebra 43 (2015), 702-718, on the same graph with other labels.
-Of Meier's paper and of Almeida's thesis we read the abstracts. We claim no approval by anybody cited here.
+We did not see the full text of the paper of Almeida and Kochloukova on the complete graph with four vertices; Kochloukova calls the
+present case open in 2020. The papers of Meier (1997), of Meier, Meinert and VanWyk, of Almeida (2018) and of Almeida and Lima, and
+Almeida's thesis, we know only from abstracts and quotations. We claim no approval by anybody cited here.
 
 ## What can be reused
 
-G is a finitely generated group and χ a character of G, that is, a homomorphism to ℝ.
+G is a finitely generated group and χ a character of G, that is, a homomorphism to ℝ. The first three statements are known parts of the
+theory of Bieri, Neumann and Strebel, here with proofs in Lean.
 
 * `inSigma1_iff`: if χ ≠ 0, then the part of the Cayley graph with χ ≥ 0 is connected for one finite generating set if and only if it
   is connected for every other one.
@@ -79,7 +94,8 @@ G is a finitely generated group and χ a character of G, that is, a homomorphism
 * `mem_of_squares`: step 1 above, for every group, every subgroup H and every odd q.
 
 The definitions are tested on known cases: Σ¹ is the whole character sphere for ℤ and ℤ², and empty for free groups of rank ≥ 2.
-The conjecture is true for complete graphs with all labels 2 and for graphs with at least two vertices and no edges.
+The conjecture is proved for complete graphs with all labels 2 and for graphs with at least two vertices and no edges; both are special
+cases of the theorem of Meier and VanWyk.
 
 ## Scope
 

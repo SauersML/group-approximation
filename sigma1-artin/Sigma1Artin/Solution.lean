@@ -4,7 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import Mathlib.Tactic.DeriveFintype
 public import Sigma1Artin.Artin
 public import Sigma1Artin.Cyclic
 public import Sigma1Artin.Kernel

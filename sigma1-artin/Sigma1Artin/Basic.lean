@@ -4,11 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import Mathlib.Algebra.Order.Archimedean.Real.Basic
-public import Mathlib.Data.Set.Finite.Lattice
-public import Mathlib.GroupTheory.Abelianization.Defs
-public import Mathlib.GroupTheory.Finiteness
-public import Mathlib.Tactic.Linarith
 public import Sigma1Artin.Defs
 
 /-!

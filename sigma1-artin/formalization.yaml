@@ -142,6 +142,38 @@ sources:
       for it), and for the theorem on one half of the conjecture in arXiv:2009.14269, Theorem 2.4. Known to us
       from these two quotations. Not used in the proof.
 
+  - title: "The Bieri-Neumann-Strebel invariants for graph groups"
+    authors: [John Meier, Leonard VanWyk]
+    year: 1995
+    type: paper
+    id: https://arxiv.org/abs/math/9310202
+    location: "Proc. London Math. Soc. (3) 71 (1995), 263-280; Theorem 4.1 of the arXiv version"
+    relationship: background
+    note: >-
+      Introduces the living subgraph and proves the equality of the conjecture when all labels are 2. The
+      two families in Sigma1Artin/ModelTests.lean, complete graphs with all labels 2 and graphs without
+      edges, are special cases. Not used in the proof.
+
+  - title: "The BNS-invariant for some Artin groups of arbitrary circuit rank"
+    authors: [Kisnney Almeida]
+    year: 2017
+    type: paper
+    id: https://arxiv.org/abs/1605.00271
+    location: "J. Group Theory 20 (2017), 793-806"
+    relationship: background
+    note: >-
+      Proves the conjecture for a family of graphs of every circuit rank. Not used in the proof.
+
+  - title: "Finite graph product closure for a conjecture on the BNS-invariant of Artin groups"
+    authors: [Kisnney Emiliano de Almeida, Francismar Ferreira Lima]
+    year: 2021
+    type: paper
+    location: "Arch. Math. 116 (2021), 131-139"
+    relationship: background
+    note: >-
+      Shows that the conjecture passes to finite graph products, and that it holds for Artin groups of finite
+      type. Known to us from its abstract and from arXiv:2009.14269, p. 2. Not used in the proof.
+
   - title: A geometric invariant of discrete groups
     authors: [Robert Bieri, Walter D. Neumann, Ralph Strebel]
     year: 1987
@@ -246,8 +278,10 @@ acknowledgements: >-
   for the largest metabelian quotient, where she observed that the obstruction disappears. That it is not enough that the
   halves 2 and 3 have no common divisor is shown by an example of Marcos Escartín-Ferrer and Conchita Martínez-Pérez. The
   conjecture is due to Kisnney Almeida and Dessislava H. Kochloukova and was inspired by results of John Meier, Holger
-  Meinert and Leonard VanWyk; one half of it is a theorem of John Meier. The invariant and its criterion for kernels are
+  Meinert and Leonard VanWyk; one half of it is a theorem of John Meier. The living subgraph, and the
+  theorem for the case that all labels are 2, are due to John Meier and Leonard VanWyk. The invariant and its criterion for kernels are
   due to Robert Bieri, Walter D. Neumann, Ralph Strebel and Burkhardt Renz. Our first proof used the homology of
   S. P. Novikov and J.-C. Sikorav, in the form printed by Alexander Suciu. The families for which the conjecture
   holds, by the authors above, F. F. Lima, Marcos Escartín-Ferrer and Conchita Martínez-Pérez, show where an
-  example can be. Built on Lean 4 and Mathlib, with the work of all their contributors. We claim no approval by anybody cited here.
+  example can be. Built on Lean 4 and Mathlib, with the work of all their contributors. The Cayley graph in
+  Mathlib is by Edward van de Meent, presented groups are by Michael Howes, Newell Jensen and Osman Safa. We claim no approval by anybody cited here.

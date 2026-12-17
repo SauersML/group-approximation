@@ -4,8 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic
-public import Mathlib.Order.Interval.Finset.Nat
 public import Sigma1Artin.Basic
 public import Sigma1Artin.Kernel
 

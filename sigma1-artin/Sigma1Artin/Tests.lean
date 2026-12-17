@@ -4,9 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import Mathlib.Data.Int.Cast.Lemmas
-public import Mathlib.GroupTheory.FreeGroup.Basic
-public import Mathlib.Logic.Function.Basic
 public import Sigma1Artin.Basic
 
 /-!

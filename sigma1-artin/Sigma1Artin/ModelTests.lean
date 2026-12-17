@@ -4,7 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import Mathlib.GroupTheory.Subgroup.Centralizer
 public import Sigma1Artin.Artin
 public import Sigma1Artin.Tests
 
@@ -17,6 +16,9 @@ These are tests of the statement of the conjecture: it is not false for a trivia
   and both sides of the conjecture are the whole character sphere.
 * `sigma1_eq_of_edgeless`: a graph with at least two vertices and no edges. The Artin group is free,
   and both sides are empty.
+
+Both are special cases of a theorem of J. Meier and L. VanWyk, Proc. London Math. Soc. 71 (1995),
+263-280: the equality holds for every graph with all labels `2`.
 
 The second one uses that `Σ¹` passes to quotients, `inSigma1_of_surjective`.
 -/
