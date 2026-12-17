@@ -113,12 +113,12 @@ sources:
     authors: ["Dmitri Nikshych"]
     year: "1998"
     type: paper
-    id: "https://arxiv.org/abs/1804.01121"
-    location: "Comm. Algebra 26 (1998), 321-342; the link is to the paper of Cuadra and Meir that cites it"
+    location: "Comm. Algebra 26 (1998), 321-342"
     relationship: background
     note: >-
-      Not opened. Twists of the alternating groups by a four-group; the twist of
-      A_n used here is of this kind.
+      Not opened; known to us from the paper of Cuadra and Meir, arXiv:1804.01121.
+      Twists of the alternating groups by a four-group; the twist of A_n used here
+      is of this kind.
 
   - title: "On the maximality conjecture for quantum permutation groups"
     authors: ["Teodor Banica"]
