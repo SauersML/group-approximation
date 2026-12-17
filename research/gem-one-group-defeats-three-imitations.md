@@ -110,7 +110,13 @@ Groups 1 and 2 are the sofic groups of `gem-two-sofic-groups-with-most-of-the-ho
 wrong, by group 2. For other groups something weaker may take the place of (f), see `calming-average-excludes-matrix-models`. The part of the present proof that belongs to (f) is "Copies are free", and
 (e) is one line in the last section.
 
-**Not settled.** (g) looks like a convenience, but we have not rewritten the lemma without it. Not reviewed: the reading of the paper, and the two groups.
+**Correction: (g) is not a convenience.** An earlier version of this page guessed that it is. Without (g) the lemma "Copies are free" is false, already for `G_0`. There the
+copy of `u` in room `k` is `u^(2^k)`. In a model by shuffles `u` has long cycles, so for every small angle `h` there is a diagonal unitary matrix `X` that `u` turns by the angle `h`, up to
+`o(1)`. Then `u^(2^k)` turns `X` by `2^k h`, and an average of finitely many fixed moves hardly changes `X` when `h` is small. So the disturbances in `n` rooms, squared and added
+up, are about `4 + 4^2 + ... + 4^n` times that of `u`, and no number `K` serves for all `n`. A move of order 2 cannot do this, since its only eigenvalues are 1 and -1. The same
+holds for group 1. So (f) makes copies free only together with (g).
+
+**Not reviewed:** the reading of the paper, the two groups, and this correction.
 
 ### Plans that prove too much, and the step where each one breaks
 Many short proofs followed one of these plans. As stated, none of them can work. "On average" means the share of cards for shuffles and the normalized Hilbert-Schmidt norm for
