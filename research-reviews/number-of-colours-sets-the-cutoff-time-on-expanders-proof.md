@@ -150,9 +150,11 @@ of that page were not new to me.
 
 ## Names and versions on main
 
-- `number-of-colours-sets-the-cutoff-time-on-expanders`: sha256 `9034a0e22f543fdd91598e33246f012edb42805a42648bf46c67f53221948423`
+- `number-of-colours-sets-the-cutoff-time-on-expanders`: sha256 `debc84443faefdd4bc1af80a46a717466aa6b9d2db548feffbbc00c9a9bd1ef0`
 - `number-of-colours-sets-the-cutoff-time-on-expanders-proof`: sha256 `67fc4aac0dc39cb978f0f0a8e62334808482fc425d34fdccacaa9c8756ac1f80`
 
 On 17 December 2026, after a systematic search for earlier work, the claim page was corrected: it now says that for two colours the lower half from the worst start on random regular graphs is, by a theorem of J. Hermon and R. Pymar (2020), a short step from print, and it names H. Lacoin for typical starts. No reviewer has seen the new passages, and the hash above is that of the new page. The theorem and the proof page are the same.
 
 Later on 17 December 2026 the claim page changed: what was searched; the credits, with F. Scarabotti (1997) and J. Shen (2026) for the complete graph, Zixuan He and G. Alon; the values of the constant that follow from the theorems of Zhu and of Alon (`1/177` and `0.08`); and what the page `a-deck-with-blanks-on-random-regular-graphs-has-cutoff` adds on the full deck. No reviewer above has seen these passages. The theorem and the proof page are the same.
+
+Later on 17 December 2026 this changed on the claim page: the constant `1/39` that follows from `k-cards-cost-a-twentieth-of-k-free-cards-on-every-network`, and a credit for Theorem 1.3 of Haoran Zhu's paper on independent walks. No reviewer above has seen these changes. The theorems and the steps of the proof are the same.

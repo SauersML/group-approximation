@@ -25,7 +25,7 @@ On the irreducible representation of a partition with first row `N - k` the left
 
 **Corollary.** At time `T` the squared chi-squared distance of the deck from uniform is at most `exp(N² exp(-γT/1100)) - 1`, from every start. So the deck is mixed after `C (log N)/γ`, with a universal `C`.
 
-This is what our proof gives. Zhu has 89 in place of 2200, and a correspondingly better corollary, even for the `L^∞` distance. Up to the constant the theorem is sharp: a single card already shows that the factor `γ` cannot be improved.
+This is what our proof gives. Zhu has 89 in place of 2200, and a correspondingly better corollary, even for the `L^∞` distance. For the bound on each shape the constant is now `1/20` (`k-cards-cost-a-twentieth-of-k-free-cards-on-every-network`), and for `k <= 0.79 N` Theorem 1.3 of Zhu's paper on independent walks is better still. Up to the constant the theorem is sharp: a single card already shows that the factor `γ` cannot be improved.
 
 ## Where the credit goes
 
