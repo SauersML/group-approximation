@@ -1,6 +1,6 @@
 # incoming/cobordism
 
-**Statement only. Nothing here is a claim that it is proved.** Not built yet, not part of the library.
+**Statement only. Nothing here is a claim that it is proved.** All files compile, without `sorry` and with Lean's three standard axioms only (`check.txt` lists what is checked). Not part of the library.
 
 Aim: the exact statement of the cobordism hypothesis (framed, for every dimension n, for every symmetric monoidal (∞,n)-category) in Lean 4 with Mathlib, with nothing assumed. `CobordismHypothesis n` in `Statement.lean` is a proposition, not a theorem. A proof is not planned here for now.
 
