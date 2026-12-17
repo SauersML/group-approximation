@@ -59,3 +59,7 @@ import EndlessLoops.Heisenberg.MeshPin
 import EndlessLoops.Mesh.Defs
 import EndlessLoops.Mesh.Statements
 import EndlessLoops.Mesh.LineStatements
+import EndlessLoops.Mesh.CoinLaw
+import EndlessLoops.Mesh.Paths
+import EndlessLoops.Mesh.Rounds
+import EndlessLoops.Mesh.Sweep

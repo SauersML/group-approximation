@@ -17,4 +17,4 @@ rev = "v4.35.0"
 
 [[lean_lib]]
 name = "EndlessLoops"
-globs = ["EndlessLoops.+"]
+globs = ["EndlessLoops.*"]

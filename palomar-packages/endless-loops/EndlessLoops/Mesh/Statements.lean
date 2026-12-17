@@ -6,9 +6,10 @@ import ElboimSly.Frozen.Defs.IsPoissonPointProcess
 /-!
 # What the pieces prove
 
-`MeshBound` is the estimate in the cube, `CoinLaw` and `DirectedClocks` are about the law of the
-clocks, `LinesOnTheMesh` is about one fixed configuration of clocks. `FiniteCycleBound` follows from
-these four, and `InfiniteCycles` from it by the zero-one law.
+`MeshBound` is the estimate in the cube. It is NOT proved in this package: it is the one hypothesis
+of the main theorem. `CoinLaw` and `DirectedClocks` are about the law of the clocks, `LinesOnTheMesh`
+is about one fixed configuration of clocks. `FiniteCycleBound` follows from these four, and
+`InfiniteCycles` from it by the zero-one law.
 -/
 
 namespace EndlessLoops
@@ -18,7 +19,9 @@ open scoped ENNReal
 
 universe u
 
-/-- The estimate in the cube, on a fine mesh. -/
+/-- The estimate in the cube, on a fine mesh: with a probability bounded away from one the line of the
+origin leaves the inner cube, for all large `β`, in every cube. This is the hypothesis of the main
+theorem and is not proved here. -/
 def MeshBound (d : ℕ) : Prop :=
   ∃ p : ℝ, 0 < p ∧ p < 1 ∧ ∃ β₀ : ℝ, 0 < β₀ ∧ ∀ β : ℝ, β₀ ≤ β → ∀ n : ℕ, ∀ᶠ k : ℕ in atTop,
     open scoped Classical in

@@ -1,4 +1,7 @@
 import EndlessLoops.Mesh.Statements
+import ElboimSly.Foundations.PPP.Law
+import ElboimSly.Foundations.PPP.Finite
+import ElboimSly.Foundations.PPP.Operations
 import ElboimSly.Foundations.PPP.ExistenceExamples
 import ElboimSly.Foundations.Interchange.GoodAsCircle
 
@@ -285,11 +288,15 @@ theorem coinLaw (d : ℕ) : CoinLaw d := by
       (fun ω (t : Tick d n k) => M ω (tickSet d n k β t)) ⁻¹' Set.univ.pi B := by
     ext ω
     rw [Set.mem_preimage, Set.mem_univ_pi]
-    refine Iff.trans (Iff.trans Iff.rfl funext_iff) (forall_congr' fun t => ?_)
+    change coins d n k β (M ω) = c ↔ _
+    rw [funext_iff]
+    refine forall_congr' fun t => ?_
     cases hc : c t <;> simp [coins, B, hc]
   have hw : coinWeight d n β k c =
       ∏ t, (if c t then ringProb β k else 1 - ringProb β k) := rfl
-  refine ⟨hset ▸ hcount (MeasurableSet.univ_pi hB), ?_⟩
+  constructor
+  · rw [hset]
+    exact hcount (MeasurableSet.univ_pi hB)
   rw [hset, ← Measure.map_apply hcount (MeasurableSet.univ_pi hB),
     hM.map_counts_fintype hA pairwise_disjoint_tickSet, Measure.pi_pi, hw,
     ENNReal.ofReal_prod_of_nonneg]
@@ -297,9 +304,9 @@ theorem coinLaw (d : ℕ) : CoinLaw d := by
     rw [directedIntensity_tickSet]
     have hm : 0 ≤ β / (2 * ((k:ℝ)+1)) := by positivity
     cases hc : c t
-    · simp only [B, hc, Bool.false_eq_true, if_false]
+    · simp only [B, hc, Bool.false_eq_true, ↓reduceIte]
       rw [extPoisson_silent hm, one_sub_ringProb]
-    · simp only [B, hc, if_true]
+    · simp only [B, hc, ↓reduceIte]
       rw [extPoisson_rings hm, ringProb]
   · intro t _
     split_ifs
