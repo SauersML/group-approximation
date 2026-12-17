@@ -63,6 +63,18 @@ theorem base_eq [Fintype V] {f : XX G M} {y : V} (h : ∀ p, p ≠ y → (f.1 p)
   by_contra e
   exact depthPt_ne_zero.1 (base_spec (depthPt f)) (h _ e)
 
+/-- A point where only `y` takes part, and its point is not `1`, lies in the chart of `y`. -/
+theorem mem_chart_single {f : XX G M} {y : V} {u : ℂ} (hy : f.1 y = (1, u))
+    (hne : ∀ p, p ≠ y → f.1 p = idle) (hu : u ≠ 1) : f ∈ chart G M (y, {y}) := by
+  have hpos : 0 < (f.1 y).1 := by
+    rw [hy]
+    exact one_pos
+  refine ⟨hpos, fun z ↦ ⟨fun hz ↦ ?_, fun hz ↦ ?_⟩⟩
+  · rw [Finset.mem_singleton.1 hz, hy]
+    exact hu
+  · rw [hne z fun e ↦ hz (Finset.mem_singleton.2 e)]
+    exact snd_idle_ne
+
 end Simple
 
 section Points
@@ -182,6 +194,13 @@ theorem good_empty (h₁ : γ.transport.Full) (h₂ : γ.transport.Faithful)
     exact ((depthRetract G).faithful_comap h₂).push γ.bijective_empty.1
   asph := (depthRetract G).isAsph h₃
 
+/-- The transport in one chart, from the values of its function at the two ends. -/
+theorem ev_of_gau {M : Set V} {y : V} {τ : Finset V} {c : C(I, XX G M)} {a b : γ.Cgrp}
+    (h : ∀ t, c t ∈ chart G M (y, τ)) (ha : γ.gau y (low τ (c 0).1) (c 0) = a)
+    (hb : γ.gau y (low τ (c 1).1) (c 1) = b) : (γ.torusAtlas M).transport.ev c = a⁻¹ * b := by
+  subst ha hb
+  exact γ.ev_chart (i := (y, τ)) (c := c) h
+
 /-! ## One more vertex turns -/
 
 section Step
@@ -214,26 +233,24 @@ theorem gau_single {f : XX G M} {u : ℂ} {n : ℤ} (hy : f.1 y = (1, u))
       rw [low_neg hp', Pi.single_eq_of_ne hp]
   rw [gau, hb, hl, γ.self, map_one, mul_one]
 
+theorem gau_upper {f : XX G M} {u : ℂ} (hy : f.1 y = (1, u)) (hne : ∀ p, p ≠ y → f.1 p = idle)
+    (hu : 0 ≤ u.im) : γ.gau y (low {y} f.1) f = 1 := by
+  have e : (Pi.single y 0 : V → ℤ) = 0 := Pi.single_zero y
+  rw [γ.gau_single hy hne (lower_nonneg hu), e, γ.tor_zero]
+
+theorem gau_lower {f : XX G M} {u : ℂ} (hy : f.1 y = (1, u)) (hne : ∀ p, p ≠ y → f.1 p = idle)
+    (hu : u.im < 0) : γ.gau y (low {y} f.1) f = γ.t y := by
+  rw [γ.gau_single hy hne (lower_neg hu), γ.tor_single, γ.tt_self]
+
 /-- **Only `y` turns**, from the upper half of the circle to the lower half, and not through `1`: this
 gives `t y`. -/
 theorem ev_single {c : C(I, XX G M)} {k : I → ℂ} (hy : ∀ t, (c t).1 y = (1, k t))
     (hne : ∀ t p, p ≠ y → (c t).1 p = idle) (hk : ∀ t, k t ≠ 1) (h0 : 0 ≤ (k 0).im)
     (h1 : (k 1).im < 0) : (γ.torusAtlas M).transport.ev c = γ.t y := by
-  have hchart : ∀ t, c t ∈ chart G M (y, {y}) := by
-    intro t
-    have hpos : 0 < ((c t).1 y).1 := by
-      rw [hy]
-      exact one_pos
-    refine ⟨hpos, fun z ↦ ⟨fun hz ↦ ?_, fun hz ↦ ?_⟩⟩
-    · rw [Finset.mem_singleton.1 hz, hy]
-      exact hk t
-    · rw [hne t z fun e ↦ hz (Finset.mem_singleton.2 e)]
-      exact snd_idle_ne
-  have h : (γ.torusAtlas M).transport.ev c =
-      (γ.gau y (low {y} (c 0).1) (c 0))⁻¹ * γ.gau y (low {y} (c 1).1) (c 1) := γ.ev_chart hchart
-  rw [γ.gau_single (hy 0) (hne 0) (lower_nonneg h0), γ.gau_single (hy 1) (hne 1) (lower_neg h1),
-    Pi.single_zero, γ.tor_zero, inv_one, one_mul, γ.tor_single, γ.tt_self] at h
-  exact h
+  have h : (γ.torusAtlas M).transport.ev c = 1⁻¹ * γ.t y :=
+    γ.ev_of_gau (y := y) (τ := {y}) (fun t ↦ mem_chart_single (hy t) (hne t) (hk t))
+      (γ.gau_upper (hy 0) (hne 0) h0) (γ.gau_lower (hy 1) (hne 1) h1)
+  rw [h, inv_one, one_mul]
 
 omit [Fintype V] in
 /-- On the straight path through the wall only `y` turns. -/
