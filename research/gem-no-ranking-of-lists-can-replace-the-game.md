@@ -6,7 +6,7 @@ title: Lists of matrices can climb one label at a time, up to a loss of share 1/
 distinct_from:
   gem-hotel-proof-with-a-fixed-point: "That page replaces the minimax theorem by Brouwer's theorem and reports that repeating the step gave no contradiction. This page shows why repeating, or taking the best list, cannot work when only the size of the losses is known."
 ---
-Words (list, label, full, symmetric, honest, forms, best of six) as in `notes/short-proof/short.tex`, the proof of `hotel-with-eleven-moves-has-no-matrix-imitation`. The argument below has been checked only by its author.
+Words (list, label, full, symmetric, honest, forms, best of six) as in `notes/short-proof/short.tex`, the proof of `hotel-with-eleven-moves-has-no-matrix-imitation`. The weights, the honesty of the labels and the one falling corner have been checked by a second reader (another AI agent of the project), who agrees.
 
 **Statement.** Let `N >= 2`, let `k` satisfy `k^2 N >= 2^(N-1)`, and let `d = kN`. There are full, symmetric, honest labelled lists `X_0, X_1, ..., X_(N-1)` of `d x d` matrices, with `X_N = X_0`, such that for every `t`:
 
