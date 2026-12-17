@@ -108,13 +108,21 @@ By the hypothesis on `Z`, `c E_{A_n}(|h_i − E_{A_n}(h_i)|²) ≤ k|S| N_n + o(
 
 For a group with property (T) every ergodic action has spectral gap.
 
-## 6. A locally finite group, without freeness
+## 6. Actions that are not free
 
-Let `X = [0,1)` with Lebesgue measure. Let `H_n` be the group of all permutations of the `2^n` dyadic intervals of length `2^{-n}` that fix the first interval; it acts on `X` by translations on these intervals. Then `H_n ⊂ H_{n+1}`. The union `H` is a locally finite group.
+**Lemma 3.** Let `A_n` be asymptotically invariant sets in `X`, and let `g ∈ G` with `μ{x ∈ A_n : gx ≠ x}/μ(A_n) → 0`. Then `g` acts trivially on every factor of `X` that has a uniquely ergodic model.
+
+*Proof.* Let `(Y,ν)` be the model of the factor, `f` continuous on `Y` and `h = f∘π`. If `gx = x` then `(gh)(x) = h(x)`. So `E_{A_n}(|gh − h|) → 0`. By Lemma 1, applied to `|gf − f|`, `∫ |gf − f| dν = 0`. This holds for all continuous `f`. ∎
+
+**Proof of Proposition 5.** For `n ≥ 1` choose an arc `I_n` of length `ℓ_n ≤ 4^{-n}/n` that is so short that the arcs `I_n, I_n + θ, ..., I_n + (n−1)θ` are disjoint. Let `A_n` be their union. Then `μ(A_n) = nℓ_n ≤ 4^{-n}`, and the union `U` of all `A_n` has measure at most 1/3. Let `E` be the set of all `x` with `x ∉ U` and `x + 1/2 ∉ U`. Its measure is at least 1/3, and `E + 1/2 = E`. So `S` is an involution that preserves the measure, and it is not trivial.
+
+The action is ergodic, because `T` is. We have `μ(TA_n Δ A_n) ≤ 2ℓ_n = 2μ(A_n)/n`. Every point of `A_n` is fixed by `S`, because `A_n ∩ E = ∅`. So the sets `A_n` are asymptotically invariant under both generators and hence under the free group. By Lemma 3 the generator `a` acts trivially on every factor with a uniquely ergodic model. It does not act trivially on the circle. ∎
+
+**A locally finite group.** Let `X = [0,1)` with Lebesgue measure. Let `H_n` be the group of all permutations of the `2^n` dyadic intervals of length `2^{-n}` that fix the first interval; it acts on `X` by translations on these intervals. Then `H_n ⊂ H_{n+1}`. The union `H` is a locally finite group.
 
 *The action is ergodic.* Let `B` be invariant. For each `n` the set `B` has the same share in all dyadic intervals of length `2^{-n}` except possibly the first one. By Lebesgue's density theorem this share tends to 0 or 1 at almost every point, along the intervals that contain the point. So the common share tends to 0 or to 1, and `B` is null or conull.
 
-*There are no models.* Let `A_n = [0, 2^{-n})`. Every element of `H` acts trivially on `A_n` for all large `n`. So these sets are asymptotically invariant, and `E_{A_n}(|gh − h|) = 0` for all `h ∈ L^∞(X)`, `g ∈ H` and large `n`. By Lemma 1, a factor `(Y,ν)` with a uniquely ergodic model satisfies `∫ |gf − f| dν = 0` for all continuous `f`. So `H` acts trivially on `(Y,ν)`. Since `Y` is ergodic, it is a single point up to measure zero. ∎
+*There are no models.* Let `A_n = [0, 2^{-n})`. Every element of `H` acts trivially on `A_n` for all large `n`. By Lemma 3 the group `H` acts trivially on every factor with a uniquely ergodic model. Since the factor is ergodic, it is a single point up to measure zero. ∎
 
 ## 7. The theorem up to `ε`
 
