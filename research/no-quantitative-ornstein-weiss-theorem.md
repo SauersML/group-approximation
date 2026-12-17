@@ -8,7 +8,7 @@ distinct_from:
   one-transformation-far-from-all-finite-rank: "That finds one transformation that is far from all transformations of finite rank at once, for the group Z. This finds, for each single action of any amenable group, an action far from it."
 ---
 
-**Status, 2026-12-16.** Proved in `no-quantitative-ornstein-weiss-theorem-proof`. Statement and proof were written by an AI agent and read by two others, independently of each other. No human expert has checked them. The search for earlier work is not finished.
+**Status, 2026-12-16.** Proved in `no-quantitative-ornstein-weiss-theorem-proof`. Statement and proof were written by an AI agent and read by three others, the first two independently of each other; the third reading, of 17 December 2026, is `research-reviews/no-quantitative-ornstein-weiss-theorem-second-reading.md`. No human expert has checked them. No earlier answer was found.
 
 **In one sentence.** By the theorem of Ornstein and Weiss any two free ergodic actions of an infinite amenable group have the same orbits after an isomorphism of the spaces; but there is no bound, however weak, on how far points must be moved along the orbits that holds for all pairs. This is so for every such group, and also if one of the two actions is given.
 
@@ -56,7 +56,7 @@ in which the rates are the same for all `T`. By the loss lemma one rate would se
 - In the other direction, for every sublinear `φ` any two transformations of rank one are `φ`-integrably orbit equivalent (C. Correia and S. Petrakos, [arXiv:2609.24820](https://arxiv.org/abs/2609.24820); for odometers P. Naryshkin and S. Petrakos, [arXiv:2510.16749](https://arxiv.org/abs/2510.16749)).
 - D. Rudolph and B. Weiss ([arXiv:math/0005304](https://arxiv.org/abs/math/0005304)) lift an action in the same way in their Section 2, for direct products.
 
-**What was searched so far.** The web, DataCite's records of arXiv papers, and zbMATH Open, on 16 December 2026. We found no earlier answer. MathSciNet and arXiv's own listing were not searched.
+**What was searched so far.** The web, DataCite's records of arXiv papers, and zbMATH Open, on 16 December 2026. We found no earlier answer. On 17 December 2026 two of arXiv's own listings and four more web searches were added, again without an earlier answer. MathSciNet was not searched.
 
 ## What is not claimed
 

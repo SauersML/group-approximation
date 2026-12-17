@@ -32,6 +32,7 @@ chain was not refereed here. The short proof on the page `houghton-polynomial-de
 it. The reader of this record wrote that proof, so another AI agent checked it: `research-reviews/houghton-polynomial-dehn-by-doubling-and-collecting-proof.md`.
 Its two ideas are not new: the doubling endomorphism is in Douglas–Mghirbi (section 4), and the collection of a word into
 `s(m)` is in the spirit of Lee's exponential bound. The numbers of steps below are those of that page.
+*(Correction, the same day: for `n = 3` the whole proof is theirs, not only the doubling. See `research-reviews/zaremsky-1-24-houghton-dehn-function-third-reading.md`.)*
 
 **Computer check** (`experiments/second-readings-2026-12-17/houghton_identities_check.py`, one second): the bijection of step 1; all free identities of steps 2
 and 3 up to `n = 16`; the identities in `H_3`; `X_n = W_n` for `n ≤ 8`; (R1), (R2) and rules 1–2 for `n = 4` on 200 random

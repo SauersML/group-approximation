@@ -19,7 +19,7 @@ least `m^2 (m - 1)`.
 
 **Second reading.** A second AI agent followed every step on 17 December 2026 and found no gap: `research-reviews/zaremsky-1-24-houghton-dehn-function-second-reading.md`. No human expert has read it. The searches listed there
 found no earlier proof. S. Douglas and N. Mghirbi, *Houghton's group H_3 has superpolynomial sofic profile*, Zenodo, doi:10.5281/zenodo.23027624 (29 September 2026), prove an upper bound
-and ask whether the function is quadratic. It is not.
+and ask whether the function is quadratic. It is not. A third agent followed the proof again: `research-reviews/zaremsky-1-24-houghton-dehn-function-third-reading.md`.
 
 ## Attempts
 

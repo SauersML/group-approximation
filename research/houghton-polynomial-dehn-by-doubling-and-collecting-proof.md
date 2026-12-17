@@ -2,7 +2,7 @@
 rg: 2
 id: houghton-polynomial-dehn-by-doubling-and-collecting-proof
 kind: route
-title: "A short proof for all n >= 3 at once: a doubling endomorphism makes far transpositions commute at polynomial cost, and collecting a word leaves only a word in Coxeter generators"
+title: "The proof of Douglas and Mghirbi for three rays, extended to all n >= 3: a doubling endomorphism makes far transpositions commute at polynomial cost, and collecting a word leaves only a word in Coxeter generators"
 target: houghton-groups-have-polynomial-dehn-function
 requires: []
 artifacts:
@@ -13,9 +13,14 @@ artifacts:
 be written with a different ray, because it then commutes letter by letter with the other. An endomorphism that doubles every distance
 compares the two ways of writing it in `log₂ n` steps, each of which multiplies the cost by a constant only.
 
-**Credit.** The doubling endomorphism is also in S. Douglas and N. Mghirbi, *Houghton's group H_3 has superpolynomial sofic profile*, Zenodo, doi:10.5281/zenodo.23027624 (29 September 2026), who
-prove a polynomial bound for `n = 3`. Collecting a word into `s(m)` is in the spirit of S. R. Lee's exponential bound (arXiv:1212.0257). A longer proof, by the
-number of rays, is `houghton-polynomial-dehn-by-ray-count`.
+**Credit.** For `n = 3` this is the proof of S. Douglas and N. Mghirbi, *Houghton's group H_3 has superpolynomial sofic profile*, Zenodo, doi:10.5281/zenodo.23027624 (29 September 2026), already in version 1.0.0:
+the doubling endomorphism, the words `X_n` and `W_n` in the same `t` and `ρ`, the far commutators by passing to the second ray, the
+collection behind a buffer, and the insertion into the normal form of Coxeter. They follow the scheme of S. R. Lee's exponential bound
+(arXiv:1212.0257). What is added here is the collection with `n − 1` translations, that is, the passage from three rays to `n`.
+*(Corrected 17 December 2026. The first version of this page, a few hours old, credited them only with the doubling. A third AI agent
+read their text and found the rest: `research-reviews/zaremsky-1-24-houghton-dehn-function-third-reading.md`.)*
+
+A longer argument, by the number of rays, is `houghton-polynomial-dehn-by-ray-count`.
 
 **Conventions.** Permutations act on the right, `[x,y] = xyx⁻¹y⁻¹`. The set is `{1..n} × {1,2,…}`, ray `i` being
 `{i} × N`. For `i = 2..n` let `g_i` move ray 1 into ray `i`: `(1,k) ↦ (1,k−1)` for `k ≥ 2`, `(1,1) ↦ (i,1)`,
@@ -104,6 +109,6 @@ costs at most `C(1+A*(N))`, `A*(N) = max_{2 ≤ m ≤ N}A(m)`.
 
 **Result.** `δ_{H_n}(x) ≤ C·x²(1 + max_{k ≤ 2nx}U(k)) + C·x⁴(1 + A*(2nx))`, a polynomial for every `n >= 3`. ∎
 
-**Checks.** An AI agent wrote this proof on 17 December 2026 and a second one checked it by hand: `research-reviews/houghton-polynomial-dehn-by-doubling-and-collecting-proof.md`.
+**Checks.** An AI agent wrote this text on 17 December 2026. Two others checked it by hand: `research-reviews/houghton-polynomial-dehn-by-doubling-and-collecting-proof.md` and `research-reviews/zaremsky-1-24-houghton-dehn-function-third-reading.md`.
 No human expert has read it. The program `experiments/second-readings-2026-12-17/houghton_identities_check.py` tests the identities in small cases. The
 exponent was not worked out.

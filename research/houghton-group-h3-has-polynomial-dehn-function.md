@@ -10,11 +10,12 @@ distinct_from:
 
 There is an integer `d` with `δ_(H_3)(x) ≼ x^d`.
 
-**Status: PROVED.** It is the case `n = 3` of `houghton-groups-have-polynomial-dehn-function`, by the short proof `houghton-polynomial-dehn-by-doubling-and-collecting-proof`
-of 17 December 2026. The older route `houghton-h3-polynomial-dehn-via-five-families` (September 2026) is long and was not part of the second reading.
+**Status: PROVED** by S. Douglas and N. Mghirbi, *Houghton's group H_3 has superpolynomial sofic profile*, Zenodo, doi:10.5281/zenodo.23027624 (29 September 2026), who give the bound
+`O(x^(4 + log_2 107))`. Their proof, extended to all `n >= 3`, is `houghton-polynomial-dehn-by-doubling-and-collecting-proof`; two AI agents checked that text. The lower
+bound known here is cubic: `houghton-group-h3-has-at-least-cubic-dehn-function`.
 
-**Independent proof.** S. Douglas and N. Mghirbi, *Houghton's group H_3 has superpolynomial sofic profile*, Zenodo, doi:10.5281/zenodo.23027624 (29 September 2026), prove the bound
-`O(x^(4 + log_2 107))` by a doubling endomorphism. The lower bound here is cubic: `houghton-group-h3-has-at-least-cubic-dehn-function`.
+The route on this graph, `houghton-h3-polynomial-dehn-via-five-families` (18 September 2026), is long, and nobody has checked it as a whole. So we
+credit the bound to Douglas and Mghirbi.
 
 ## Attempts
 

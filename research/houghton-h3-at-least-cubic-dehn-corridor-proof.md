@@ -213,7 +213,8 @@ and every pair `(i, j)` has opposite signs and is admissible.
 
 Fix `m >= 2`, put `g = Y^m X^m Y^(-m)`, and let
 
-`w_m = g^(-1) α^(-1) g α`, freely equal to `Y^m X^(-m) Y^(-m) α Y^m X^m Y^(-m) α`.
+`w_m = g^(-1) α^(-1) g α`, freely equal to `Y^m X^(-m) Y^(-m) α^(-1) Y^m X^m Y^(-m) α`. (The sign of the first `α` was missing
+here until 17 December 2026. In `H_3` it makes no difference, and nothing below uses it.)
 
 This word has length `6m + 2`. Its `Y`-letters form four blocks, in order of
 appearance:

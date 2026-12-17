@@ -22,3 +22,5 @@ Text reviewed: `houghton-polynomial-dehn-by-doubling-and-collecting-proof.md`, s
 - In step 5, rule 3 needs `m_i >= 1`. This holds, because `m_i` starts at `x` and fewer than `x` letters come before.
 
 **Taken as given:** `H_n` is finitely presented for `n >= 3` (Brown).
+
+**Addendum, 17 December 2026, later.** Reader-c read the text of Douglas and Mghirbi and found that for `n = 3` the proof is theirs step by step, not only the doubling. I had not compared the two texts. I changed the title and the paragraphs "Credit" and "Checks" of the page. The argument, from "Conventions" to "Result", is the same, letter by letter. The page is now sha256 `e3bc241c9591c4419682f7586c8c4143991c0d9e327e948a4b2731cecb62ded3`.

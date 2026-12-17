@@ -12,11 +12,11 @@ S. R. Lee (arXiv:1212.0257, Theorem D) proves `δ_(H_n)(x) ≼ e^x`; this claim
 is a polynomial improvement.
 
 **Status: PROVED** by `houghton-polynomial-dehn-by-doubling-and-collecting-proof` (17 December 2026), a short proof
-for all `n >= 3` at once. An AI agent wrote it and a second one checked it; no human expert has read it.
+for all `n >= 3` at once. **For `n = 3` it is the proof of** S. Douglas and N. Mghirbi, *Houghton's group H_3 has superpolynomial sofic profile*, Zenodo, doi:10.5281/zenodo.23027624 (29 September 2026);
+what is added is the passage from three rays to `n`. Two AI agents checked it; no human expert has read it.
 
 The older route `houghton-polynomial-dehn-by-ray-count` (September 2026) splits by the number of rays. It gives explicit exponents for
-`n >= 5`. Its cases `n = 3` and `n = 4` are long and were not part of the second reading. For `n = 3` a polynomial bound was also proved independently by
-S. Douglas and N. Mghirbi, *Houghton's group H_3 has superpolynomial sofic profile*, Zenodo, doi:10.5281/zenodo.23027624 (29 September 2026), by the same doubling endomorphism.
+`n >= 5`. Its cases `n = 3` and `n = 4` are long and were not part of the second reading. So for `n = 3` the bound is credited to Douglas and Mghirbi.
 
 ## Attempts
 

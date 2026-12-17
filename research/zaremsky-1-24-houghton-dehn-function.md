@@ -20,9 +20,10 @@ polynomial? Quadratic?"
 - **"Quadratic?" Not for `n = 3`**: the Dehn function of `H_3` is at least cubic, `houghton-group-h3-has-at-least-cubic-dehn-function`.
 - **Open:** whether it is quadratic for `n >= 4`.
 
-Each of the two proofs was followed by an AI agent that had not written it; the record is `research-reviews/zaremsky-1-24-houghton-dehn-function-second-reading.md`.
-No human expert has read them. The searches listed there found no earlier answer for `n >= 4` and none for the cubic bound. For `n = 3`
-a polynomial bound was also proved independently by S. Douglas and N. Mghirbi, *Houghton's group H_3 has superpolynomial sofic profile*, Zenodo, doi:10.5281/zenodo.23027624 (29 September 2026). The problem is unchanged in Zaremsky's list
+Two further AI agents followed the proof of the cubic bound, and two that had not written it checked the proof for all `n`: `research-reviews/zaremsky-1-24-houghton-dehn-function-second-reading.md`
+and `research-reviews/zaremsky-1-24-houghton-dehn-function-third-reading.md`. No human expert has read them. The searches listed there found no earlier answer for `n >= 4` and none for the cubic bound. For `n = 3`
+the polynomial bound is a theorem of S. Douglas and N. Mghirbi, *Houghton's group H_3 has superpolynomial sofic profile*, Zenodo, doi:10.5281/zenodo.23027624 (29 September 2026),
+and the proof for all `n` here extends theirs. The problem is unchanged in Zaremsky's list
 of 8 October 2026 ([archived copy](https://web.archive.org/web/20261130033414/https://zaremsky.github.io/open_problems.pdf)).
 
 This claim is the question. It is established only through an answer route:
