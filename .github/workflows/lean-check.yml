@@ -1,6 +1,7 @@
 # Builds the Lean files that wait in incoming/ (see incoming/README.md) on top of main.
-# Read-only: the logs are kept as an artifact of the run, nothing is written back.
-# Started by hand, one run at a time.
+# Read-only: the logs are kept as artifacts of the run, nothing is written back.
+# Started by hand, one run at a time. A run works in rounds: each takes the newest main and
+# hands out its logs at once, so a push to incoming/ needs no branch and no run of its own.
 name: Lean check of incoming files
 
 on:
@@ -11,18 +12,26 @@ on:
         required: false
         default: ''
         type: string
+      skip:
+        description: Lanes to leave out, separated by blanks
+        required: false
+        default: ''
+        type: string
 
 permissions:
   contents: read
 
 concurrency:
-  group: lean-check
+  group: lean-check-rounds
   cancel-in-progress: false
 
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 330
+    timeout-minutes: 345
+    env:
+      FIRST: ${{ inputs.first }}
+      SKIP: ${{ inputs.skip }}
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
@@ -33,6 +42,7 @@ jobs:
             /GroupApproximation.lean
             /incoming/
             /scripts/lean_check.sh
+            /.github/actions/lean-round/
             /lean-toolchain
             /lakefile.toml
             /lake-manifest.json
@@ -43,53 +53,212 @@ jobs:
           path: ${{ runner.temp }}/lean-check-state
           key: lean-check-state-${{ github.run_id }}
           restore-keys: lean-check-state-
-      - name: Is there anything to build?
-        id: look
-        env:
-          OUT: ${{ runner.temp }}/lean-check-logs
-          STATE: ${{ runner.temp }}/lean-check-state/state
-        run: bash scripts/lean_check.sh look | tee -a "$GITHUB_OUTPUT"
       - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
-        if: steps.look.outputs.work == 'yes'
         id: elan
         with:
           path: ~/.elan
           key: ${{ runner.os }}-elan-${{ hashFiles('lean-toolchain') }}
-      - if: steps.look.outputs.work == 'yes' && steps.elan.outputs.cache-hit != 'true'
+      - if: steps.elan.outputs.cache-hit != 'true'
         run: curl https://raw.githubusercontent.com/leanprover/elan/464c9d28395000a2a0128e07081e4956d50eced2/elan-init.sh -sSf | sh -s -- -y
-      - if: steps.look.outputs.work == 'yes'
-        run: echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
-        if: steps.look.outputs.work == 'yes'
         id: deps
         with:
           path: .lake/packages
           key: ${{ runner.os }}-lake-deps-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}
-      - if: steps.look.outputs.work == 'yes' && steps.deps.outputs.cache-hit != 'true'
+      - if: steps.deps.outputs.cache-hit != 'true'
         run: lake exe cache get
       - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
-        if: steps.look.outputs.work == 'yes'
         with:
           path: .lake/build
           key: ${{ runner.os }}-nonsofic-build-none
           restore-keys: ${{ runner.os }}-nonsofic-build-
-      - name: Build each lane
-        if: steps.look.outputs.work == 'yes'
-        env:
-          OUT: ${{ runner.temp }}/lean-check-logs
-          STATE: ${{ runner.temp }}/lean-check-state/state
-          FIRST: ${{ inputs.first }}
+      - name: Settings for the rounds
         run: |
           cp scripts/lean_check.sh "$RUNNER_TEMP/lean_check.sh"
-          bash "$RUNNER_TEMP/lean_check.sh" build
+          { echo "OUT=$RUNNER_TEMP/lean-check-logs"; echo "STATE=$RUNNER_TEMP/lean-check-state/state"; echo "BORN=$(date +%s)"; } >> "$GITHUB_ENV"
+      - uses: ./.github/actions/lean-round
+        with: { number: 1 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 2 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 3 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 4 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 5 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 6 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 7 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 8 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 9 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 10 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 11 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 12 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 13 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 14 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 15 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 16 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 17 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 18 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 19 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 20 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 21 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 22 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 23 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 24 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 25 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 26 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 27 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 28 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 29 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 30 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 31 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 32 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 33 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 34 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 35 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 36 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 37 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 38 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 39 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 40 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 41 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 42 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 43 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 44 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 45 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 46 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 47 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 48 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 49 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 50 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 51 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 52 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 53 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 54 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 55 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 56 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 57 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 58 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 59 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 60 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 61 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 62 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 63 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 64 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 65 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 66 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 67 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 68 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 69 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 70 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 71 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 72 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 73 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 74 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 75 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 76 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 77 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 78 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 79 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 80 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 81 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 82 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 83 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 84 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 85 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 86 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 87 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 88 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 89 }
+      - uses: ./.github/actions/lean-round
+        with: { number: 90 }
       - uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
-        if: always() && steps.look.outputs.work == 'yes'
+        if: always()
         with:
           path: ${{ runner.temp }}/lean-check-state
           key: lean-check-state-${{ github.run_id }}
-      - uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08 # v4
-        if: always() && steps.look.outputs.work == 'yes'
-        with:
-          name: logs
-          path: ${{ runner.temp }}/lean-check-logs
-          retention-days: 14
