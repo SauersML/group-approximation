@@ -8,7 +8,7 @@ distinct_from:
   cheap-symmetric-copies-kill-matrix-models: "That criterion asks for a zoom that is inverted by a mirror and for the full group of a room, and rests on a longer proof with least squares and a choice of a side. This one asks for moves that leave the other rooms alone, needs no zoom, and has a proof of about two pages."
   one-mirrored-cheap-copy-excludes-matrix-models: "That needs only one copying map with price below sqrt(N), but again a mirrored zoom, which allows the map to be repeated. This needs copying maps with price at most e sqrt(N) for every e, or one map for infinitely many rooms."
 ---
-**Status.** Complete proof below, by hand, not yet read by a second reader. No route is attached.
+**Status.** Complete proof below, by hand. Three other AI agents have each read it line by line and found it correct; one review is in `research-reviews/`. Two of them also checked example 3 by hand and with a small program. No human expert has read it, it is not in Lean, and whether the theorem is new has not been searched.
 
 **In words.** A crew works in one half of a house. The other half has a crew of the same kind, and that half fits into each of many rooms of the first half. If one short order makes the first crew do its job in all rooms at once, then finite matrices cannot tell this crew from a commutative one.
 
@@ -71,7 +71,7 @@ Let `O_k` consist of all `s_j`, `1 <= j <= N`, `j != k`, and all `D(s) s_k`. The
 
 So `0 <= |v - sum y_k|^2 <= |v|^2 - sum |y_k|^2 + 9N^2 t C^2 E^2 + o(1)`, and `|v| <= lE + o(1)`. Take `t = 1/(9 N^2 C^2)` and add up over `s`.
 
-**2. A list that is its own offspring.** For a full symmetric list `X` let `Y_k` be the mixture of the `p_j L_k X`, `j = 1, ..., N`, with zeros in the place `j = k`. Let `C_k` consist of all `u/sqrt 2` and `u*/sqrt 2`, where `u` runs through
+**2. A list that is its own offspring.** For a full symmetric list `X` let `Y_k` be the mixture of the `p_j L_k X`, `j = 1, ..., N`, with zeros in the place `j = k`; a zero keeps the height of the member that it replaces. Let `C_k` consist of all `u/sqrt 2` and `u*/sqrt 2`, where `u` runs through
 
     P_+(v1 v2 r)/sqrt 2,    P_-(v1 v2 x_-)/sqrt 2     (two parents),        P_+(v1 v2 x_+)     (one parent),        v1, v2 in Y_k.
 
@@ -97,7 +97,7 @@ So `Q` is the sum of the forms `Q_(t+1) - Q_t`. Replace `X` by a union of symmet
 
 *Proof.* Leaving out the first member of a row gives the shorter row with its own weight, as `Y` is full. The same holds up to `o(1)` for the last member, as `m` can be moved to its other side. Reading backwards with stars turns `|a1 a2 a3 m|` into `|m a1 a2 a3|`, the same up to `o(1)` in total. This gives (ii). For (i) take rows of four. Let `R = sum a b b* a*` over the
 pairs with `h(a) >= h(b)`; it commutes with `m` up to `o(1)`. `<m, Rm>` is the weight of the rows `b*, a*` of two with `h(a) >= h(b)`, so at least `M/2`. The rows with `h(a2) >= h(a1)` and `h(a3) >= h(a4)` weigh `tau(mRmR) = |Rm|^2 >= <m,Rm>^2/M >= M/4`. In such a row the higher one of `a2, a3` is at least as high as both its neighbours. So in rows of three "the middle is
-at least as high as both others" weighs at least `M/8`. It excludes "the last is strictly highest" and "the first is strictly highest", and these two weigh the same. So each of them weighs at most `7M/16`. []
+at least as high as both others" weighs at least `M/8`. It excludes "the last is strictly highest" and "the first is strictly highest", and these two weigh the same. So each of them weighs at most `7M/16`. (We use (i) only for `m = r`, where `M >= delta`, so dividing by `M` does no harm.) []
 
 *The end.* Draw `v, u` in `X` with weight `|u sigma^ v|^2`; the total is `1`. As `sigma^` is self-adjoint, `(v,u)` and `(u*,v*)` weigh the same. So `h(u) > h(v)` weighs at most `1/2`. By part 3 we may draw `u` from `X'` instead. For `u = sigma p_k^-1 u0` the weight is `|u0 (p_k v)|^2`, up to `o(1)` in total. Let `Y` be the mixture of the `p_k X`, `k = 1, ..., N`, and `H` the
 list `C_k` with `Y` in place of `Y_k` and without the projections. As `E(X) -> 0`, and as `a_0, b_0` lie in `A` and commute with the `p_j`, we have `L_k X = X + o(1)`, and `Y` commutes with `w, x_+, x_-, r` up to `o(1)`. So `|C_k - H| <= 2N^(-1/2) + o(1)`, member by member with equal heights, and `H` in place of `C_k` changes the weights by at most
@@ -120,6 +120,10 @@ Together `1/2 + tau(B)/16`. So `1/2 >= (1-h)(1/2 + delta/16 - delta/100 - o(1))`
 
 - *Finitely many generators.* `gem-hotel-with-endless-staff-has-exact-finite-models` has rooms and copies without a finite `S`, and exact finite models.
 - *The price.* Thompson's group `V` has the rooms, but `N` copies cost about `N` letters (`exact-copying-prices-of-v-and-2v`), and `V` is sofic by a preprint (`thompson-v-is-sofic`). Whether a price between `sqrt(N)` and `N` is enough is `matrix-models-force-linear-copying-price`.
+
+## A simplification
+
+By one of the readers: `x_+` is not needed. Take `(1-B)^(1/2)` as the pattern with one parent. It commutes with `w`, the squares still add up to `1`, and in (*) the terms are `|(P_+ m) r|^2 + |(P_+ m)(1-B)^(1/2)|^2 = |P_+ m|^2` and `|(P_- m) r|^2 <= |P_- m|^2`. Then `x^2 = 1` is not used.
 
 ## Attempts
 

@@ -9,7 +9,7 @@ distinct_from:
   one-inequality-behind-both-copying-borders: "That removes finite order from a criterion with a mirror of order two and an inverted zoom, for groups with finite abelianization. Here there is no zoom, and the abelianization may be infinite."
   gem-cheap-copies-and-a-hidden-switch: "That asks for a central sign with a switch and for generators of order two, and treats the operator norm directly."
 ---
-**Status.** Complete proof below, by hand, not yet read by a second reader. It builds on `gem-cheap-copies-look-commutative`, which has no second reader yet either. No route is attached.
+**Status.** Complete proof below, by hand, not yet read by a second reader. It builds on `gem-cheap-copies-look-commutative`, whose proof other AI agents have read and found correct; they did not read the four changes below. No route is attached.
 
 ## Statement
 
