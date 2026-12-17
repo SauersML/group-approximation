@@ -39,7 +39,7 @@ For `n > 2` apply the case `n - 1` in the first coordinate of `Δ_*z ~ (ι_1)_*z
 
     z ~ Σ_l (v_(l,p^l))_* z   at scale s
 
-*for every `k`-cycle `z` of `T_(s_0)(G)` and all `p^1,...,p^n in X`.* First, `z ~ (F u Δ)_*z` by (Prism), where `u = u_1 x ... x u_n: G^n -> X`. By Lemma 1 and (Push) this is `~ Σ_l (F u ι_l)_*z`, and `F u ι_l = v_(l,p)` for `p = (u_1(x_0),...,u_n(x_0))`. Finally, if `p` and `p'` have distance 1, then `v_(l,p)` and `v_(l,p')` have distance at most `2L`, and by (Prism) `(v_(l,p))_*z ~ (v_(l,p'))_*z` at a scale that does not depend on `p`, `p'` or `z`. Any two points of `X` are joined by a path of such steps. So the class of `(v_(l,p))_*z` at this scale does not depend on `p`, however far one goes. This proves the claim.
+*for every `k`-cycle `z` of `T_(s_0)(G)` and all `p^1,...,p^n in X`.* First, `z ~ (F u Δ)_*z` by (Prism), where `u = u_1 x ... x u_n: G^n -> X`. By Lemma 1 and (Push) this is `~ Σ_l (F u ι_l)_*z`, and `F u ι_l = v_(l,p)` for `p = (u_1(x_0),...,u_n(x_0))`. Finally, if `p` and `p'` have distance 1, then `v_(l,p)` and `v_(l,p')` have distance at most `2L`, and by (Prism) `(v_(l,p))_*z ~ (v_(l,p'))_*z` at a scale that does not depend on `p`, `p'` or `z`. Any two points of `X` are joined by a path of such steps. So the class of `(v_(l,p))_*z` at this scale does not depend on `p`, however far one goes. (For lamplighter groups over `Z` this step is in Z. He's paper, with a winding number in place of the class.) This proves the claim.
 
 Choose an address `λ` at this scale `s` and a `k`-cycle `z` of `T_(s_0)(G)` with `λ(z) != 0`. Let `V` be the finite set of its vertices, and `ρ` the largest length of an element of `V`. For `g in G` let `λ_g(w) = λ(g^-1 w)`. By the claim for `gz`,
 
@@ -111,7 +111,7 @@ Given `s`, let `t = 3s`, choose `h in Q` with `|h| > t`, and let `U` be the ball
 
 *`ω` is 0 on a closed walk of length at most `t`.* If the walk does not come to `h`, this is clear. If it does, it stays in `U`. So the lamps outside `U` do not change during the walk. If they are not as required, `ω` is 0 on each edge. If they are, `ω` adds up the changes of the number `[lamp at h shows 1]` along a closed walk, and this is 0.
 
-*`ω` is not 0 on this closed walk `z`:* start at `(1,1)`; change the lamp at 1 to `a`; go to `h`; change the lamp at `h` to `a`; go back; change the lamp at 1 to 1; go to `h`; change the lamp at `h` to 1; go back. The lamp at `h` is changed twice. The first time the lamp at 1 shows `a`, and all others show 1; this counts `0 - 1 = -1`. The second time the lamp at 1 shows 1, and this counts 0. So `ω(z) = -1`. ∎
+*`ω` is not 0 on this closed walk `z`* (for `Q = Z` it is the loop in Section 2 of He's paper)*:* start at `(1,1)`; change the lamp at 1 to `a`; go to `h`; change the lamp at `h` to `a`; go back; change the lamp at 1 to 1; go to `h`; change the lamp at `h` to 1; go back. The lamp at `h` is changed twice. The first time the lamp at 1 shows `a`, and all others show 1; this counts `0 - 1 = -1`. The second time the lamp at 1 shows 1, and this counts 0. So `ω(z) = -1`. ∎
 
 ## Step 6. Pieces
 

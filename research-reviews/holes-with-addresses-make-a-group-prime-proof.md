@@ -114,6 +114,22 @@ All changed passages were read again, and they are correct.
 - *Lemma 1* (`s >= 1`, chains not normalized), *the remark after Lemma 2*, *Theorem 2 for metric spaces*, *Step 6 with Sisto's (AP1)
   and (AP2)*: correct. In the remark, `D` then also depends on the bound for the length of the steps.
 
+## Third reading, 16 December 2026: Lemma 3 and "Quasi-isometries" (proof 20:30, claim 20:32)
+
+Both additions are correct. The rest of the proof was read once more and is as reviewed above.
+
+- *Lemma 3 (the core).* All homologies (`z` to `v_o`, and `v_p` to `v_(p')` for neighbours) are at one scale `s`, which depends on `L`
+  and `s_0` only, so a path of any length in the network costs nothing. `λ` and `z` are chosen for this `s`, so `D` depends on `G` and
+  `L` only. Lemma 1 is not used, and it was the only place that needs type `FP_k`. Tests: translations of `Z` (no address, and the
+  statement fails); right and left multiplication by powers of one lamplighter element (not uniformly Lipschitz, or neighbours not
+  at bounded distance, so no conflict).
+- *Quasi-isometries.* `λ f'_*` is defined at scale `s` because `f'` maps `T_s(G')` to `T_(s')(G)`. It is an address because a
+  quasi-isometry keeps long elements long. `f_*z` lies in `T_(s_1)(G')` for every `s`, so `s_1` serves as `s_0` for `G'`. Correct.
+- *Wording.* On the claim page, "The core" should say that neighbours give maps of bounded distance with one bound for all pairs.
+  Lemma 3 says it (the constant `L`), and the proof needs it.
+
+The sections "Known before" and "Attempts" of the claim, and He's paper, were not reviewed.
+
 ## Not checked
 
 - The proofs of the cited theorems (Brown, Eilenberg-Zilber, Eskin-Fisher-Whyte, Bux-Wortman, Bux-Köhl-Witzel, Sisto,
