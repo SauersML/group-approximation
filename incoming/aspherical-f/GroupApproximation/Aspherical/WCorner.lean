@@ -143,7 +143,7 @@ theorem isEmbedding_model (C : Finset V) (y₀ : V) :
   have h1 : Continuous fun q : S.Model C y₀ => (q.1.1, (⟨q.1.2, q.2.1⟩ : S.Core C)) :=
     (continuous_fst.comp continuous_subtype_val).prodMk
       ((continuous_snd.comp continuous_subtype_val).subtype_mk _)
-  have h2 : Continuous fun q : ((C.erase y₀ : Finset V) → ℂ) × S.Core C => (q.1, (q.2 : S.U → ℝ)) :=
+  have h2 : Continuous fun q : (↥(C.erase y₀) → ℂ) × S.Core C => (q.1, (q.2 : S.U → ℝ)) :=
     continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd)
   exact Topology.IsEmbedding.of_comp h1 h2 Topology.IsEmbedding.subtypeVal
 
@@ -166,7 +166,7 @@ theorem cornerAt_model {C : Finset V} {y₀ : V} (h₀ : y₀ ∈ C) (hC : G.IsC
   have hinj : Function.Injective κ := fun r r' h => Subtype.ext (by rw [← hκ r, ← hκ r', h])
   obtain ⟨hN, hsg⟩ := HalfCube.near_of_norm_eq_one s h0 h1 hs
   obtain ⟨E, hE, _, hE'⟩ := HalfCube.exists_beyond s (S.stable_core C) ⟨q.1.2, q.2.1, hN, hsg⟩
-  obtain ⟨E₂, h2, h3⟩ := exists_prod_left ((C.erase y₀ : Finset V) → ℂ) E
+  obtain ⟨E₂, h2, h3⟩ := exists_prod_left (↥(C.erase y₀) → ℂ) E
   have h4 : ∀ y, y ∈ E₂.source → HalfCube.Near s y.2.1 ∧ (E₂ y).1 = HalfCube.sg s y.2.1 := fun y hy =>
     ⟨(hE' y.2 ((h2 y).1 hy)).1, (h3 y).trans (hE' y.2 ((h2 y).1 hy)).2⟩
   refine CornerAt.of_half (S.isEmbedding_model C y₀) E₂ hinj (fun y hy => ?_) (fun q' hq' r => ?_)
@@ -194,7 +194,7 @@ theorem cornerAt_model {C : Finset V} {y₀ : V} (h₀ : y₀ ∈ C) (hC : G.IsC
     obtain ⟨e₂⟩ := S.model_euclid h₀ hc e₁
     have L1 : Looks (⟨o.1, o.2.1⟩ : S.Core C) ((0 : s → ℝ), o) := ⟨E', h5, h6⟩
     have L2 := ((Looks.refl p).prod L1).trans
-      (Looks.ofHomeo (middleFirst ((C.erase y₀ : Finset V) → ℂ) (s → ℝ) (HalfCube.Wall s (S.Core C))) _)
+      (Looks.ofHomeo (middleFirst (↥(C.erase y₀) → ℂ) (s → ℝ) (HalfCube.Wall s (S.Core C))) _)
     obtain ⟨e, he, _⟩ := L2.symm.trans (Looks.ofHomeo e₂ _)
     exact ⟨e, he⟩
 
@@ -205,14 +205,14 @@ theorem exists_inside {C : Finset V} {y₀ : V} (h₀ : y₀ ∈ C) (hC : G.IsCl
     ∃ e : OpenPartialHomeomorph (S.Model C y₀) (EuclideanSpace ℝ (Fin S.dim)), q ∈ e.source := by
   obtain ⟨hc, ⟨e₁⟩⟩ := S.goodLinks C ⟨y₀, h₀⟩ hC
   obtain ⟨e₂⟩ := S.model_euclid h₀ hc e₁
-  have hV : IsOpen {q : ((C.erase y₀ : Finset V) → ℂ) × (S.U → ℝ) | ‖q.2‖ < 1} :=
+  have hV : IsOpen {q : (↥(C.erase y₀) → ℂ) × (S.U → ℝ) | ‖q.2‖ < 1} :=
     isOpen_lt continuous_snd.norm continuous_const
-  have L : Looks q (⟨q.1, q.2.1⟩ : ↥{q : ((C.erase y₀ : Finset V) → ℂ) × (S.U → ℝ) | q.2 ∈ S.Core C}) :=
+  have L : Looks q (⟨q.1, q.2.1⟩ : ↥{q : (↥(C.erase y₀) → ℂ) × (S.U → ℝ) | q.2 ∈ S.Core C}) :=
     Looks.ofSets (A := S.Model C y₀) (B := {q | q.2 ∈ S.Core C}) (U := Set.univ) (V := {q | ‖q.2‖ < 1})
       (f := fun q => q) (g := fun q => q) isOpen_univ hV continuousOn_id continuousOn_id
       (fun _ h _ _ => h.1) (fun q h h' _ => ⟨h, le_of_lt (h' : ‖q.2‖ < 1)⟩) (fun _ _ _ _ => rfl)
       (fun _ _ _ _ => rfl) q (Set.mem_univ _) _ rfl h1
-  have L' := L.trans (Looks.ofHomeo (sndHomeo ((C.erase y₀ : Finset V) → ℂ) (S.Core C)) _)
+  have L' := L.trans (Looks.ofHomeo (sndHomeo (↥(C.erase y₀) → ℂ) (S.Core C)) _)
   obtain ⟨e, he, _⟩ := L'.trans (Looks.ofHomeo e₂ _)
   exact ⟨e, he⟩
 

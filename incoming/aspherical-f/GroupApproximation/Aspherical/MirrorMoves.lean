@@ -4,16 +4,16 @@ import GroupApproximation.Aspherical.ThetaLocal
 /-!
 # Mirrors that meet shrink to a torus
 
-Let `σ` be a chain of cells with the largest cell `r` (`Stack`). `S.Face σ` is the set of points of `Theta` that lie in all
-mirrors of `σ`. It shrinks within itself (`shrinks_Face`) in two steps:
+Let `κ` be a chain of cells with the largest cell `r` (`Stack`). `S.Face κ` is the set of points of `Theta` that lie in all
+mirrors of `κ`. It shrinks within itself (`shrinks_Face`) in two steps:
 
-* *gather*: move all weights to the cells of `σ` (`gather`, a move in the sense of `HalfCubeMoves.lean`). Afterwards the
-  cells of `σ` have the same weight, and the others have none.
+* *gather*: move all weights to the cells of `κ` (`gather`, a move in the sense of `HalfCubeMoves.lean`). Afterwards the
+  cells of `κ` have the same weight, and the others have none.
 * *settle*: now exactly those coordinates lie in `[1/5, 4/5]` at which `r` has the value `v2`. The pairs among them
   (`S.mid r`) get the norm `1/4`, all others go to `1/2` (`settle`).
 
-What remains is `S.Ends σ r`: here only the directions of the pairs of `S.mid r` are free. `exists_path_Face` moves a point
-of the mirror of `r` into all mirrors of `σ`.
+What remains is `S.Ends κ r`: here only the directions of the pairs of `S.mid r` are free. `exists_path_Face` moves a point
+of the mirror of `r` into all mirrors of `κ`.
 -/
 
 namespace GroupApproximation.Aspherical
@@ -229,41 +229,41 @@ end Fit
 
 /-! ## 4. Gathering the weights on a set of cells -/
 
-variable (σ : Finset (Cell G))
+variable (κ : Finset (Cell G))
 
-/-- The same weight for all cells of `σ`. -/
-def unif (r : Cell G) : ℝ := if r ∈ σ then (σ.card : ℝ)⁻¹ else 0
+/-- The same weight for all cells of `κ`. -/
+def unif (r : Cell G) : ℝ := if r ∈ κ then (κ.card : ℝ)⁻¹ else 0
 
-/-- At the time `t` all weights outside of `σ` are multiplied by `1 - t`, and then all are divided by their sum. -/
+/-- At the time `t` all weights outside of `κ` are multiplied by `1 - t`, and then all are divided by their sum. -/
 def gather (t : ℝ) (x : G → ℝ) (r : Cell G) : ℝ :=
-  ((1 - t) * wt r (sc x) + t * (if r ∈ σ then wt r (sc x) else 0)) / ((1 - t) + t * ∑ r' ∈ σ, wt r' (sc x))
+  ((1 - t) * wt r (sc x) + t * (if r ∈ κ then wt r (sc x) else 0)) / ((1 - t) + t * ∑ r' ∈ κ, wt r' (sc x))
 
-/-- `σ` is a chain with the largest cell `r`. -/
+/-- `κ` is a chain with the largest cell `r`. -/
 structure Stack (r : Cell G) : Prop where
-  mem : r ∈ σ
-  le : ∀ r' ∈ σ, r' ≤ r
-  chain : ∀ r' ∈ σ, ∀ r'' ∈ σ, r' ≤ r'' ∨ r'' ≤ r'
+  mem : r ∈ κ
+  le : ∀ r' ∈ κ, r' ≤ r
+  chain : ∀ r' ∈ κ, ∀ r'' ∈ κ, r' ≤ r'' ∨ r'' ≤ r'
 
-variable {σ}
+variable {κ}
 
 omit [Nonempty G] [DecidableEq G] in
-theorem unif_nonneg (r : Cell G) : 0 ≤ unif σ r := by
+theorem unif_nonneg (r : Cell G) : 0 ≤ unif κ r := by
   unfold unif
   split_ifs
   · exact inv_nonneg.2 (Nat.cast_nonneg _)
   · exact le_rfl
 
 omit [Nonempty G] [DecidableEq G] in
-theorem mem_of_unif {r : Cell G} (h : unif σ r ≠ 0) : r ∈ σ := not_not.1 fun h' ↦ h (if_neg h')
+theorem mem_of_unif {r : Cell G} (h : unif κ r ≠ 0) : r ∈ κ := not_not.1 fun h' ↦ h (if_neg h')
 
 section Gather
 
-variable {x : G → ℝ} (hx : InCube x) (hm : ∀ r ∈ σ, ∀ r', wt r' (sc x) ≤ wt r (sc x)) (hσ : σ.Nonempty)
-include hx hm hσ
+variable {x : G → ℝ} (hx : InCube x) (hm : ∀ r ∈ κ, ∀ r', wt r' (sc x) ≤ wt r (sc x)) (hκ : κ.Nonempty)
+include hx hm hκ
 
-theorem gather_den_pos {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1) : 0 < (1 - t) + t * ∑ r ∈ σ, wt r (sc x) := by
-  obtain ⟨r, hr⟩ := hσ
-  have h1 : 0 < ∑ r ∈ σ, wt r (sc x) := (wt_pos_of_max hx (hm r hr)).trans_le
+theorem gather_den_pos {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1) : 0 < (1 - t) + t * ∑ r ∈ κ, wt r (sc x) := by
+  obtain ⟨r, hr⟩ := hκ
+  have h1 : 0 < ∑ r ∈ κ, wt r (sc x) := (wt_pos_of_max hx (hm r hr)).trans_le
     (Finset.single_le_sum (f := fun r ↦ wt r (sc x)) (fun r _ ↦ wt_nonneg r _) hr)
   rcases ht1.eq_or_lt with e | e
   · rw [e]
@@ -271,41 +271,41 @@ theorem gather_den_pos {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1) : 0 < (1 - t) +
   · have h2 := mul_nonneg ht0 h1.le
     linarith
 
-theorem gather_adm {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1) : Adm x (gather σ t x) where
+theorem gather_adm {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1) : Adm x (gather κ t x) where
   nonneg r := by
-    have h : 0 ≤ if r ∈ σ then wt r (sc x) else 0 := by
+    have h : 0 ≤ if r ∈ κ then wt r (sc x) else 0 := by
       split_ifs
       · exact wt_nonneg _ _
       · exact le_rfl
     exact div_nonneg (add_nonneg (mul_nonneg (sub_nonneg.2 ht1) (wt_nonneg _ _)) (mul_nonneg ht0 h))
-      (gather_den_pos hx hm hσ ht0 ht1).le
+      (gather_den_pos hx hm hκ ht0 ht1).le
   sum_one := by
     unfold gather
     rw [← Finset.sum_div, Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum, sum_wt (sc_box hx), mul_one,
       Finset.sum_ite_mem, Finset.univ_inter]
-    exact div_self (gather_den_pos hx hm hσ ht0 ht1).ne'
+    exact div_self (gather_den_pos hx hm hκ ht0 ht1).ne'
   supp r hr := lt_of_le_of_ne (wt_nonneg r _) fun e ↦ hr (by
     unfold gather
     rw [← e, ite_self, mul_zero, mul_zero, add_zero, zero_div])
 
-/-- The cells of `σ` keep the largest weight. -/
-theorem gather_max {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1) {r : Cell G} (hr : r ∈ σ) (r' : Cell G) :
-    gather σ t x r' ≤ gather σ t x r := by
+/-- The cells of `κ` keep the largest weight. -/
+theorem gather_max {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1) {r : Cell G} (hr : r ∈ κ) (r' : Cell G) :
+    gather κ t x r' ≤ gather κ t x r := by
   have a := hm r hr r'
-  have b : (if r' ∈ σ then wt r' (sc x) else 0) ≤ if r ∈ σ then wt r (sc x) else 0 := by
+  have b : (if r' ∈ κ then wt r' (sc x) else 0) ≤ if r ∈ κ then wt r (sc x) else 0 := by
     rw [if_pos hr]
     split_ifs
     · exact a
     · exact wt_nonneg _ _
   exact div_le_div_of_nonneg_right
     (add_le_add (mul_le_mul_of_nonneg_left a (sub_nonneg.2 ht1)) (mul_le_mul_of_nonneg_left b ht0))
-    (gather_den_pos hx hm hσ ht0 ht1).le
+    (gather_den_pos hx hm hκ ht0 ht1).le
 
-omit hσ in
-theorem gather_one : gather σ 1 x = unif σ := by
+omit hκ in
+theorem gather_one : gather κ 1 x = unif κ := by
   funext r
-  by_cases hr : r ∈ σ
-  · have h1 : ∑ r' ∈ σ, wt r' (sc x) = σ.card * wt r (sc x) := by
+  by_cases hr : r ∈ κ
+  · have h1 : ∑ r' ∈ κ, wt r' (sc x) = κ.card * wt r (sc x) := by
       rw [Finset.sum_congr rfl fun r' hr' ↦ le_antisymm (hm r hr r') (hm r' hr' r), Finset.sum_const, nsmul_eq_mul]
     simp only [gather, unif, sub_self, zero_mul, one_mul, zero_add, if_pos hr]
     rw [h1, div_mul_cancel_right₀ (wt_pos_of_max hx (hm r hr)).ne']
@@ -314,19 +314,19 @@ theorem gather_one : gather σ 1 x = unif σ := by
 end Gather
 
 omit [DecidableEq G] in
-theorem gather_zero (x : G → ℝ) : gather σ 0 x = fun r ↦ wt r (sc x) := by
+theorem gather_zero (x : G → ℝ) : gather κ 0 x = fun r ↦ wt r (sc x) := by
   funext r
   simp only [gather, sub_zero, one_mul, zero_mul, add_zero, div_one]
 
 omit [DecidableEq G] in
 theorem continuous_gather {A : Type*} [TopologicalSpace A] {f : A → ℝ} {g : A → G → ℝ} (hf : Continuous f)
-    (hg : Continuous g) (h : ∀ a, (1 - f a) + f a * ∑ r ∈ σ, wt r (sc (g a)) ≠ 0) :
-    Continuous fun a ↦ gather σ (f a) (g a) := by
+    (hg : Continuous g) (h : ∀ a, (1 - f a) + f a * ∑ r ∈ κ, wt r (sc (g a)) ≠ 0) :
+    Continuous fun a ↦ gather κ (f a) (g a) := by
   have hW : ∀ r : Cell G, Continuous fun a ↦ wt r (sc (g a)) := fun r ↦
     (continuous_wt r).comp (continuous_sc.comp hg)
   refine continuous_pi fun r ↦ ?_
-  have hi : Continuous fun a ↦ if r ∈ σ then wt r (sc (g a)) else 0 := by
-    by_cases hr : r ∈ σ
+  have hi : Continuous fun a ↦ if r ∈ κ then wt r (sc (g a)) else 0 := by
+    by_cases hr : r ∈ κ
     · simp only [if_pos hr]
       exact hW r
     · simp only [if_neg hr]
@@ -336,37 +336,37 @@ theorem continuous_gather {A : Type*} [TopologicalSpace A] {f : A → ℝ} {g : 
 
 namespace Stack
 
-variable {r : Cell G} (h : Stack σ r)
+variable {r : Cell G} (h : Stack κ r)
 include h
 
 omit [Nonempty G] in
-theorem sum_unif : ∑ r, unif σ r = 1 := by
+theorem sum_unif : ∑ r, unif κ r = 1 := by
   unfold unif
-  have h1 : (σ.card : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (Finset.card_pos.2 ⟨r, h.mem⟩).ne'
+  have h1 : (κ.card : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (Finset.card_pos.2 ⟨r, h.mem⟩).ne'
   rw [Finset.sum_ite_mem, Finset.univ_inter, Finset.sum_const, nsmul_eq_mul, mul_inv_cancel₀ h1]
 
 omit [Nonempty G] in
-/-- The mean of the cells of `σ` is `2` exactly where the largest cell is `v2`. -/
-theorem mean_eq_two_iff (v : G) : mean (unif σ) v = 2 ↔ r v = v2 := by
+/-- The mean of the cells of `κ` is `2` exactly where the largest cell is `v2`. -/
+theorem mean_eq_two_iff (v : G) : mean (unif κ) v = 2 ↔ r v = v2 := by
   constructor
   · intro h1
     by_contra h2
-    have hr : 0 < unif σ r := by
+    have hr : 0 < unif κ r := by
       unfold unif
       rw [if_pos h.mem]
       exact inv_pos.2 (Nat.cast_pos.2 (Finset.card_pos.2 ⟨r, h.mem⟩))
     have h3 : val (r v) ≠ 2 := fun e ↦ h2 (eq_two_of_val e)
-    have h4 : ∑ r', unif σ r' * 2 = 2 := by rw [← Finset.sum_mul, h.sum_unif, one_mul]
-    have h5 : ∑ r', unif σ r' * val (r' v) = 2 := h1
+    have h4 : ∑ r', unif κ r' * 2 = 2 := by rw [← Finset.sum_mul, h.sum_unif, one_mul]
+    have h5 : ∑ r', unif κ r' * val (r' v) = 2 := h1
     rcases lt_or_gt_of_ne h3 with e | e
     · refine absurd (h5.trans h4.symm) (Finset.sum_lt_sum (fun r' _ ↦ ?_)
         ⟨r, Finset.mem_univ r, mul_lt_mul_of_pos_left e hr⟩).ne
-      by_cases h' : unif σ r' = 0
+      by_cases h' : unif κ r' = 0
       · rw [h', zero_mul, zero_mul]
       · exact mul_le_mul_of_nonneg_left (val_low (h.le r' (mem_of_unif h') v) e) (unif_nonneg r')
     · refine absurd (h5.trans h4.symm) (Finset.sum_lt_sum (fun r' _ ↦ ?_)
         ⟨r, Finset.mem_univ r, mul_lt_mul_of_pos_left e hr⟩).ne'
-      by_cases h' : unif σ r' = 0
+      by_cases h' : unif κ r' = 0
       · rw [h', zero_mul, zero_mul]
       · exact mul_le_mul_of_nonneg_left (val_high (h.le r' (mem_of_unif h') v) e) (unif_nonneg r')
   · intro e
@@ -544,8 +544,8 @@ theorem continuous_settle {A : Type*} [TopologicalSpace A] {f : A → ℝ} {g : 
 
 variable [Nonempty V]
 
-/-- The points of `Theta` that lie in all mirrors of `σ`. -/
-def Face (σ : Finset (Cell S.U)) : Set S.Theta := {x | ∀ r ∈ σ, S.mir r x.1 = 0}
+/-- The points of `Theta` that lie in all mirrors of `κ`. -/
+def Face (κ : Finset (Cell S.U)) : Set S.Theta := {x | ∀ r ∈ κ, S.mir r x.1 = 0}
 
 theorem move_mem (x : S.Theta) {w : Cell S.U → ℝ} (h : Fit x.1 w) (h1 : ∃ v, x.1 v = 1) :
     move x.1 w ∈ S.Theta ∧ ∀ r, (∀ r', w r' ≤ w r) → S.mir r (move x.1 w) = 0 := by
@@ -601,55 +601,55 @@ theorem settle_mem {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1) (x : S.Theta) (hc :
     · exact Or.inr ⟨scale_eq_two_iff.1 ((hc v).2 h), hcen v h⟩
     · exact Or.inl (S.settle_of_ne t x.1 h)
 
-/-- Where the movement ends: the cells of `σ` have the same weight, the pairs of `mid r` have the norm `1/4`, and all other
+/-- Where the movement ends: the cells of `κ` have the same weight, the pairs of `mid r` have the norm `1/4`, and all other
 coordinates with the value `v2` are `1/2`. -/
-def Ends (σ : Finset (Cell S.U)) (r : Cell S.U) : Set S.Theta :=
-  {x | x ∈ S.Face σ ∧ (∀ v, scale (x.1 v) = mean (unif σ) v) ∧ (∀ y ∈ S.mid r, ‖S.om y x.1‖ = 1 / 4) ∧
+def Ends (κ : Finset (Cell S.U)) (r : Cell S.U) : Set S.Theta :=
+  {x | x ∈ S.Face κ ∧ (∀ v, scale (x.1 v) = mean (unif κ) v) ∧ (∀ y ∈ S.mid r, ‖S.om y x.1‖ = 1 / 4) ∧
     ∀ v, r v = v2 → (∀ y ∈ S.mid r, ∀ b, S.ι (y, b) ≠ v) → x.1 v = 1 / 2}
 
-variable {σ : Finset (Cell S.U)}
+variable {κ : Finset (Cell S.U)}
 
 section Face
 
-variable (h : Stack σ r) (x : S.Theta) (hx : x ∈ S.Face σ)
+variable (h : Stack κ r) (x : S.Theta) (hx : x ∈ S.Face κ)
 include h hx
 
 theorem face_one : ∃ v, x.1 v = 1 := ((mir_zero_iff (S.inCube_Theta x) r).1 (hx r h.mem)).1
 
 omit h in
-theorem face_max : ∀ r ∈ σ, ∀ r', HalfCube.wt r' (sc x.1) ≤ HalfCube.wt r (sc x.1) := fun r hr ↦
+theorem face_max : ∀ r ∈ κ, ∀ r', HalfCube.wt r' (sc x.1) ≤ HalfCube.wt r (sc x.1) := fun r hr ↦
   ((mir_zero_iff (S.inCube_Theta x) r).1 (hx r hr)).2
 
-theorem face_adm {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1) : Adm x.1 (gather σ t x.1) :=
+theorem face_adm {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1) : Adm x.1 (gather κ t x.1) :=
   gather_adm (S.inCube_Theta x) (S.face_max x hx) ⟨r, h.mem⟩ ht0 ht1
 
-/-- The first step keeps `Theta` and the mirrors of `σ`. -/
+/-- The first step keeps `Theta` and the mirrors of `κ`. -/
 theorem gather_mem {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1) :
-    ∃ x' : S.Theta, x'.1 = move x.1 (gather σ t x.1) ∧ x' ∈ S.Face σ := by
+    ∃ x' : S.Theta, x'.1 = move x.1 (gather κ t x.1) ∧ x' ∈ S.Face κ := by
   have h1 := S.move_mem x (Fit.of_adm (S.inCube_Theta x) (S.face_adm h x hx ht0 ht1)) (S.face_one h x hx)
   exact ⟨⟨_, h1.1⟩, rfl, fun r' hr' ↦ h1.2 r' fun r'' ↦
     gather_max (S.inCube_Theta x) (S.face_max x hx) ⟨r, h.mem⟩ ht0 ht1 hr' r''⟩
 
-/-- After the first step the coordinates are those of the mean of `σ`. -/
-theorem scale_gather (v : S.U) : scale (move x.1 (gather σ 1 x.1) v) = mean (unif σ) v := by
+/-- After the first step the coordinates are those of the mean of `κ`. -/
+theorem scale_gather (v : S.U) : scale (move x.1 (gather κ 1 x.1) v) = mean (unif κ) v := by
   have h1 := (Fit.of_adm (S.inCube_Theta x) (S.face_adm h x hx zero_le_one le_rfl)).sc_eq
-  have h2 : gather σ 1 x.1 = unif σ := gather_one (S.inCube_Theta x) (S.face_max x hx)
+  have h2 : gather κ 1 x.1 = unif κ := gather_one (S.inCube_Theta x) (S.face_max x hx)
   rw [h2] at h1 ⊢
   exact congrFun h1 v
 
 end Face
 
-/-- **The points in all mirrors of `σ` can be moved to a torus, within the mirrors.** -/
-theorem shrinks_Face (h : Stack σ r) : Shrinks (S.Face σ) (S.Ends σ r) := by
+/-- **The points in all mirrors of `κ` can be moved to a torus, within the mirrors.** -/
+theorem shrinks_Face (h : Stack κ r) : Shrinks (S.Face κ) (S.Ends κ r) := by
   let t₁ : I → ℝ := fun t ↦ min 1 (2 * (t : ℝ))
   let t₂ : I → ℝ := fun t ↦ max 0 (2 * (t : ℝ) - 1)
   have ht₁ : ∀ t, 0 ≤ t₁ t ∧ t₁ t ≤ 1 := fun t ↦
     ⟨le_min zero_le_one (mul_nonneg zero_le_two t.2.1), min_le_left _ _⟩
   have ht₂ : ∀ t, 0 ≤ t₂ t ∧ t₂ t ≤ 1 := fun t ↦ ⟨le_max_left _ _, max_le zero_le_one (by linarith [t.2.2])⟩
-  let M : I × S.Face σ → S.U → ℝ := fun q ↦ move q.2.1.1 (gather σ (t₁ q.1) q.2.1.1)
-  have hM : ∀ q, ∃ x' : S.Theta, x'.1 = M q ∧ x' ∈ S.Face σ := fun q ↦
+  let M : I × S.Face κ → S.U → ℝ := fun q ↦ move q.2.1.1 (gather κ (t₁ q.1) q.2.1.1)
+  have hM : ∀ q, ∃ x' : S.Theta, x'.1 = M q ∧ x' ∈ S.Face κ := fun q ↦
     S.gather_mem h q.2.1 q.2.2 (ht₁ q.1).1 (ht₁ q.1).2
-  have key : ∀ q, ∃ x' : S.Theta, x'.1 = S.settle r (t₂ q.1) (M q) ∧ x' ∈ S.Face σ := by
+  have key : ∀ q, ∃ x' : S.Theta, x'.1 = S.settle r (t₂ q.1) (M q) ∧ x' ∈ S.Face κ := by
     intro q
     obtain ⟨x', e, hx'⟩ := hM q
     rcases le_total ((q.1 : I) : ℝ) (1 / 2) with ht | ht
@@ -658,7 +658,7 @@ theorem shrinks_Face (h : Stack σ r) : Shrinks (S.Face σ) (S.Ends σ r) := by
     · have e1 : t₁ q.1 = 1 := min_eq_left (by linarith)
       have hc : ∀ v, scale (x'.1 v) = 2 ↔ r v = v2 := fun v ↦ by
         rw [e]
-        change scale (move q.2.1.1 (gather σ (t₁ q.1) q.2.1.1) v) = 2 ↔ _
+        change scale (move q.2.1.1 (gather κ (t₁ q.1) q.2.1.1) v) = 2 ↔ _
         rw [e1, S.scale_gather h q.2.1 q.2.2]
         exact h.mean_eq_two_iff v
       have h1 := S.settle_mem (ht₂ q.1).1 (ht₂ q.1).2 x' hc
@@ -667,12 +667,12 @@ theorem shrinks_Face (h : Stack σ r) : Shrinks (S.Face σ) (S.Ends σ r) := by
     obtain ⟨x', e, -⟩ := key q
     rw [← e]
     exact x'.2
-  have cv : Continuous fun q : I × S.Face σ ↦ q.2.1.1 :=
+  have cv : Continuous fun q : I × S.Face κ ↦ q.2.1.1 :=
     continuous_subtype_val.comp (continuous_subtype_val.comp continuous_snd)
-  have ct : Continuous fun q : I × S.Face σ ↦ 2 * ((q.1 : I) : ℝ) :=
+  have ct : Continuous fun q : I × S.Face κ ↦ 2 * ((q.1 : I) : ℝ) :=
     continuous_const.mul (continuous_subtype_val.comp continuous_fst)
-  have c₁ : Continuous fun q : I × S.Face σ ↦ t₁ q.1 := continuous_const.min ct
-  have c₂ : Continuous fun q : I × S.Face σ ↦ t₂ q.1 := continuous_const.max (ct.sub continuous_const)
+  have c₁ : Continuous fun q : I × S.Face κ ↦ t₁ q.1 := continuous_const.min ct
+  have c₂ : Continuous fun q : I × S.Face κ ↦ t₂ q.1 := continuous_const.max (ct.sub continuous_const)
   have cM : Continuous M := continuous_move.comp (cv.prodMk (continuous_gather c₁ cv fun q ↦
     (gather_den_pos (S.inCube_Theta q.2.1) (S.face_max q.2.1 q.2.2) ⟨r, h.mem⟩ (ht₁ q.1).1 (ht₁ q.1).2).ne'))
   have hom : ∀ q y, S.om y (M q) ≠ 0 := fun q y ↦ by
@@ -690,7 +690,7 @@ theorem shrinks_Face (h : Stack σ r) : Shrinks (S.Face σ) (S.Ends σ r) := by
       rw [Set.Icc.coe_zero, mul_zero]
       exact max_eq_left (by norm_num)
     have e3 : M (0, x) = x.1.1 := by
-      change move x.1.1 (gather σ (t₁ 0) x.1.1) = x.1.1
+      change move x.1.1 (gather κ (t₁ 0) x.1.1) = x.1.1
       rw [e1, gather_zero]
       exact move_self (S.inCube_Theta x.1)
     change S.settle r (t₂ 0) (M (0, x)) = x.1.1
@@ -698,7 +698,7 @@ theorem shrinks_Face (h : Stack σ r) : Shrinks (S.Face σ) (S.Ends σ r) := by
     exact S.settle_zero x.1
   · obtain ⟨x', e, hx'⟩ := key (t, x)
     have e' : (⟨S.settle r (t₂ t) (M (t, x)), hθ (t, x)⟩ : S.Theta) = x' := Subtype.ext e.symm
-    change (⟨S.settle r (t₂ t) (M (t, x)), hθ (t, x)⟩ : S.Theta) ∈ S.Face σ
+    change (⟨S.settle r (t₂ t) (M (t, x)), hθ (t, x)⟩ : S.Theta) ∈ S.Face κ
     rw [e']
     exact hx'
   · have e1 : t₁ 1 = 1 := by
@@ -710,9 +710,9 @@ theorem shrinks_Face (h : Stack σ r) : Shrinks (S.Face σ) (S.Ends σ r) := by
       rw [Set.Icc.coe_one]
       exact (max_eq_right (by norm_num)).trans (by norm_num)
     obtain ⟨x₁, f1, -⟩ := hM (1, x)
-    have f2 : ∀ v, scale (x₁.1 v) = mean (unif σ) v := fun v ↦ by
+    have f2 : ∀ v, scale (x₁.1 v) = mean (unif κ) v := fun v ↦ by
       rw [f1]
-      change scale (move x.1.1 (gather σ (t₁ 1) x.1.1) v) = _
+      change scale (move x.1.1 (gather κ (t₁ 1) x.1.1) v) = _
       rw [e1]
       exact S.scale_gather h x.1 x.2 v
     have hc : ∀ v, scale (x₁.1 v) = 2 ↔ r v = v2 := fun v ↦ by
@@ -724,7 +724,7 @@ theorem shrinks_Face (h : Stack σ r) : Shrinks (S.Face σ) (S.Ends σ r) := by
       change S.settle r (t₂ 1) _ = _
       rw [e2]
     have e' : (⟨S.settle r (t₂ 1) (M (1, x)), hθ (1, x)⟩ : S.Theta) = x₂ := Subtype.ext g1.symm
-    change (⟨S.settle r (t₂ 1) (M (1, x)), hθ (1, x)⟩ : S.Theta) ∈ S.Ends σ r
+    change (⟨S.settle r (t₂ 1) (M (1, x)), hθ (1, x)⟩ : S.Theta) ∈ S.Ends κ r
     rw [e']
     refine ⟨g2, fun v ↦ ?_, fun y hy ↦ ?_, fun v hv hfree ↦ ?_⟩
     · rw [g3]
@@ -756,24 +756,24 @@ theorem mean_single (r : Cell S.U) (v : S.U) : mean (unif {r}) v = val (r v) := 
   change ∑ r', unif {r} r' * val (r' v) = val (r v)
   rw [Finset.sum_congr rfl fun r' _ ↦ h r', Finset.sum_ite_eq' Finset.univ r, if_pos (Finset.mem_univ r)]
 
-/-- **From the end of the mirror of `r` a path within this mirror leads into all mirrors of `σ`.** -/
-theorem exists_path_Face (h : Stack σ r) (x : S.Theta) (hx : x ∈ S.Ends {r} r) :
-    ∃ c : C(I, S.Theta), c 0 = x ∧ (∀ t, c t ∈ S.Face {r}) ∧ c 1 ∈ S.Face σ := by
+/-- **From the end of the mirror of `r` a path within this mirror leads into all mirrors of `κ`.** -/
+theorem exists_path_Face (h : Stack κ r) (x : S.Theta) (hx : x ∈ S.Ends {r} r) :
+    ∃ c : C(I, S.Theta), c 0 = x ∧ (∀ t, c t ∈ S.Face {r}) ∧ c 1 ∈ S.Face κ := by
   have h0 : ∀ v, scale (x.1 v) = val (r v) := fun v ↦ (hx.2.1 v).trans (S.mean_single r v)
   have h1 : ∃ v, x.1 v = 1 := S.face_one (S.stack_single r) x hx.1
-  let w : ℝ → Cell S.U → ℝ := fun s r' ↦ (1 - s) * unif {r} r' + s * unif σ r'
+  let w : ℝ → Cell S.U → ℝ := fun s r' ↦ (1 - s) * unif {r} r' + s * unif κ r'
   have hw0 : ∀ {s : ℝ}, 0 ≤ s → s ≤ 1 → ∀ r', 0 ≤ w s r' := fun hs0 hs1 r' ↦
     add_nonneg (mul_nonneg (sub_nonneg.2 hs1) (unif_nonneg r')) (mul_nonneg hs0 (unif_nonneg r'))
   have hw1 : ∀ s, ∑ r', w s r' = 1 := fun s ↦ by
-    change ∑ r', ((1 - s) * unif {r} r' + s * unif σ r') = 1
+    change ∑ r', ((1 - s) * unif {r} r' + s * unif κ r') = 1
     rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum, h.sum_unif, (S.stack_single r).sum_unif]
     ring
-  have hmem : ∀ {s : ℝ} {r'}, w s r' ≠ 0 → r' ∈ σ := fun {s r'} hr' ↦ by
+  have hmem : ∀ {s : ℝ} {r'}, w s r' ≠ 0 → r' ∈ κ := fun {s r'} hr' ↦ by
     by_contra hn
     refine hr' ?_
-    change (1 - s) * unif {r} r' + s * unif σ r' = 0
+    change (1 - s) * unif {r} r' + s * unif κ r' = 0
     have h2 : unif {r} r' = 0 := if_neg fun e ↦ hn (by rw [Finset.mem_singleton.1 e]; exact h.mem)
-    have h3 : unif σ r' = 0 := if_neg hn
+    have h3 : unif κ r' = 0 := if_neg hn
     rw [h2, h3, mul_zero, mul_zero, add_zero]
   have hfit : ∀ {s : ℝ}, 0 ≤ s → s ≤ 1 → Fit x.1 (w s) := fun hs0 hs1 ↦
     Fit.of_cell h0 (hw0 hs0 hs1) (hw1 _) (fun r' r'' h' h'' ↦ h.chain r' (hmem h') r'' (hmem h''))
@@ -785,7 +785,7 @@ theorem exists_path_Face (h : Stack σ r) (x : S.Theta) (hx : x ∈ S.Ends {r} r
       split_ifs
       · exact le_rfl
       · exact inv_nonneg.2 (Nat.cast_nonneg _)
-    have h3 : unif σ r' ≤ unif σ r := by
+    have h3 : unif κ r' ≤ unif κ r := by
       unfold unif
       rw [if_pos h.mem]
       split_ifs
@@ -802,15 +802,15 @@ theorem exists_path_Face (h : Stack σ r) (x : S.Theta) (hx : x ∈ S.Ends {r} r
   refine ⟨⟨fun s ↦ ⟨move x.1 (w s), (hmv s).1⟩, hc.subtype_mk _⟩, Subtype.ext ?_, fun s r' hr' ↦ ?_, fun r' hr' ↦ ?_⟩
   · funext v
     have h2 : w ((0 : I) : ℝ) = unif {r} := funext fun r' ↦ by
-      change (1 - ((0 : I) : ℝ)) * unif {r} r' + ((0 : I) : ℝ) * unif σ r' = _
+      change (1 - ((0 : I) : ℝ)) * unif {r} r' + ((0 : I) : ℝ) * unif κ r' = _
       rw [Set.Icc.coe_zero, sub_zero, one_mul, zero_mul, add_zero]
     change x.1 v + (mean (w ((0 : I) : ℝ)) v - scale (x.1 v)) / 10 = x.1 v
     rw [h2, S.mean_single, h0, sub_self, zero_div, add_zero]
   · rw [Finset.mem_singleton.1 hr']
     exact (hmv s).2 r (hmax s.2.1 s.2.2)
   · refine (hmv 1).2 r' fun r'' ↦ ?_
-    have h2 : ∀ r', w ((1 : I) : ℝ) r' = unif σ r' := fun r' ↦ by
-      change (1 - ((1 : I) : ℝ)) * unif {r} r' + ((1 : I) : ℝ) * unif σ r' = _
+    have h2 : ∀ r', w ((1 : I) : ℝ) r' = unif κ r' := fun r' ↦ by
+      change (1 - ((1 : I) : ℝ)) * unif {r} r' + ((1 : I) : ℝ) * unif κ r' = _
       rw [Set.Icc.coe_one, sub_self, zero_mul, one_mul, zero_add]
     rw [h2, h2]
     unfold unif

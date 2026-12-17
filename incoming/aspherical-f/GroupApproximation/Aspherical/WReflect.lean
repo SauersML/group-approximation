@@ -33,7 +33,7 @@ variable [DecidableEq V]
 /-- The local model, reflected, is a product. -/
 def unpack [Nonempty V] (C : Finset V) (y₀ : V) (s : Finset (HalfCube.Cell S.U)) :
     Reflect (fun (r : s) (q : S.Model C y₀) => S.mir r.1 q.1.2) ≃ₜ
-      ((C.erase y₀ : Finset V) → ℂ) × HalfCube.Refl (S.Core C) s where
+      (↥(C.erase y₀) → ℂ) × HalfCube.Refl (S.Core C) s where
   toFun p := (p.1.1.1.1, ⟨(p.1.1.1.2, p.1.2), p.1.1.2.1, p.1.1.2.2, p.2⟩)
   invFun q := ⟨(⟨(q.1, q.2.1.1), q.2.2.1, q.2.2.2.1⟩, q.2.1.2), q.2.2.2.2⟩
   left_inv _ := rfl
@@ -44,7 +44,7 @@ def unpack [Nonempty V] (C : Finset V) (y₀ : V) (s : Finset (HalfCube.Cell S.U
     exact (continuous_fst.comp h).prodMk
       (((continuous_snd.comp h).prodMk (continuous_snd.comp continuous_subtype_val)).subtype_mk _)
   continuous_invFun := by
-    have h : Continuous fun q : ((C.erase y₀ : Finset V) → ℂ) × HalfCube.Refl (S.Core C) s => q.2.1 :=
+    have h : Continuous fun q : (↥(C.erase y₀) → ℂ) × HalfCube.Refl (S.Core C) s => q.2.1 :=
       continuous_subtype_val.comp continuous_snd
     exact (((continuous_fst.prodMk (continuous_fst.comp h)).subtype_mk _).prodMk
       (continuous_snd.comp h)).subtype_mk _
@@ -52,13 +52,13 @@ def unpack [Nonempty V] (C : Finset V) (y₀ : V) (s : Finset (HalfCube.Cell S.U
 /-- The product of the `ℂ`'s with the core is `ℝ^n`. -/
 theorem model_euclid [Fintype I] {C : Finset V} {y₀ : V} (h₀ : y₀ ∈ C) (hc : 2 * C.card ≤ Fintype.card I)
     (e : S.Core C ≃ₜ EuclideanSpace ℝ (Fin (Fintype.card I - 2 * C.card))) :
-    Nonempty ((((C.erase y₀ : Finset V) → ℂ) × S.Core C) ≃ₜ EuclideanSpace ℝ (Fin S.dim)) := by
-  have h1 : Module.finrank ℝ ((C.erase y₀ : Finset V) → ℂ) = (C.card - 1) * 2 := by
+    Nonempty (((↥(C.erase y₀) → ℂ) × S.Core C) ≃ₜ EuclideanSpace ℝ (Fin S.dim)) := by
+  have h1 : Module.finrank ℝ (↥(C.erase y₀) → ℂ) = (C.card - 1) * 2 := by
     rw [Module.finrank_pi_fintype]
     simp only [Complex.finrank_real_complex, Finset.sum_const, Finset.card_univ, Fintype.card_coe, smul_eq_mul,
       Finset.card_erase_of_mem h₀]
   have h2 : 0 < C.card := Finset.card_pos.2 ⟨y₀, h₀⟩
-  have h : Module.finrank ℝ (((C.erase y₀ : Finset V) → ℂ) ×
+  have h : Module.finrank ℝ ((↥(C.erase y₀) → ℂ) ×
       EuclideanSpace ℝ (Fin (Fintype.card I - 2 * C.card))) = Module.finrank ℝ (EuclideanSpace ℝ (Fin S.dim)) := by
     rw [Module.finrank_prod, h1, finrank_euclideanSpace_fin, finrank_euclideanSpace_fin]
     unfold dim

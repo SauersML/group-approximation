@@ -421,18 +421,18 @@ section Chart
 variable [DecidableEq V] (C) (y₀ : V)
 
 /-- The complex numbers of the pairs, from the coordinates `ζ`, `b`. -/
-def zz (ζ : (C.erase y₀ : Finset V) → ℂ) (b : S.U → ℝ) (y : V) : ℂ :=
+def zz (ζ : ↥(C.erase y₀) → ℂ) (b : S.U → ℝ) (y : V) : ℂ :=
   if h : y ∈ C.erase y₀ then (mrad ζ : ℂ) * ζ ⟨y, h⟩ else if y = y₀ then (mrad ζ : ℂ) else S.om y b
 
-theorem zz_mem (ζ : (C.erase y₀ : Finset V) → ℂ) (b : S.U → ℝ) (w : (C.erase y₀ : Finset V)) :
+theorem zz_mem (ζ : ↥(C.erase y₀) → ℂ) (b : S.U → ℝ) (w : ↥(C.erase y₀)) :
     S.zz C y₀ ζ b w.1 = (mrad ζ : ℂ) * ζ w := dif_pos w.2
 
-theorem zz_self (ζ : (C.erase y₀ : Finset V) → ℂ) (b : S.U → ℝ) : S.zz C y₀ ζ b y₀ = (mrad ζ : ℂ) := by
+theorem zz_self (ζ : ↥(C.erase y₀) → ℂ) (b : S.U → ℝ) : S.zz C y₀ ζ b y₀ = (mrad ζ : ℂ) := by
   unfold zz
   rw [dif_neg (Finset.notMem_erase y₀ C), if_pos rfl]
 
 variable {C y₀} in
-theorem zz_not (h₀ : y₀ ∈ C) (ζ : (C.erase y₀ : Finset V) → ℂ) (b : S.U → ℝ) {y : V} (hy : y ∉ C) :
+theorem zz_not (h₀ : y₀ ∈ C) (ζ : ↥(C.erase y₀) → ℂ) (b : S.U → ℝ) {y : V} (hy : y ∉ C) :
     S.zz C y₀ ζ b y = S.om y b := by
   unfold zz
   rw [dif_neg fun h => hy (Finset.mem_of_mem_erase h), if_neg]
@@ -441,7 +441,7 @@ theorem zz_not (h₀ : y₀ ∈ C) (ζ : (C.erase y₀ : Finset V) → ℂ) (b :
   exact hy h₀
 
 /-- The coordinates for which the inverse is good. -/
-def Good : Set (((C.erase y₀ : Finset V) → ℂ) × (S.U → ℝ)) :=
+def Good : Set ((↥(C.erase y₀) → ℂ) × (S.U → ℝ)) :=
   {q | (∀ w, 9 / 10 < ‖q.1 w‖ ∧ ‖q.1 w‖ < 11 / 10) ∧ ∀ y : {y // y ∉ C}, 1 / 4 < ‖S.om y.1 q.2‖}
 
 theorem isOpen_good [Finite V] : IsOpen (S.Good C y₀) := by
@@ -449,7 +449,7 @@ theorem isOpen_good [Finite V] : IsOpen (S.Good C y₀) := by
       ⋂ y : {y // y ∉ C}, {q | 1 / 4 < ‖S.om y.1 q.2‖} := by
     ext q
     simp only [Good, Set.mem_inter_iff, Set.mem_iInter, Set.mem_setOf_eq]
-  have h1 : ∀ w, Continuous fun q : ((C.erase y₀ : Finset V) → ℂ) × (S.U → ℝ) => ‖q.1 w‖ := fun w =>
+  have h1 : ∀ w, Continuous fun q : (↥(C.erase y₀) → ℂ) × (S.U → ℝ) => ‖q.1 w‖ := fun w =>
     ((continuous_apply w).comp continuous_fst).norm
   rw [e]
   exact (isOpen_iInter_of_finite fun w =>
@@ -457,28 +457,28 @@ theorem isOpen_good [Finite V] : IsOpen (S.Good C y₀) := by
     (isOpen_iInter_of_finite fun y => isOpen_lt continuous_const ((S.om_continuous y.1).comp continuous_snd).norm)
 
 /-- The local model of `W`. -/
-def Model : Set (((C.erase y₀ : Finset V) → ℂ) × (S.U → ℝ)) := {q | q.2 ∈ S.Core C ∧ ‖q.2‖ ≤ 1}
+def Model : Set ((↥(C.erase y₀) → ℂ) × (S.U → ℝ)) := {q | q.2 ∈ S.Core C ∧ ‖q.2‖ ≤ 1}
 
 /-- The point with positive real `om y₀`. -/
-def pt (q : ((C.erase y₀ : Finset V) → ℂ) × (S.U → ℝ)) : S.U → ℝ := S.put (S.zz C y₀ q.1 q.2) q.2
+def pt (q : (↥(C.erase y₀) → ℂ) × (S.U → ℝ)) : S.U → ℝ := S.put (S.zz C y₀ q.1 q.2) q.2
 
-theorem om_pt_self (q : ((C.erase y₀ : Finset V) → ℂ) × (S.U → ℝ)) : S.om y₀ (S.pt C y₀ q) = (mrad q.1 : ℂ) := by
+theorem om_pt_self (q : (↥(C.erase y₀) → ℂ) × (S.U → ℝ)) : S.om y₀ (S.pt C y₀ q) = (mrad q.1 : ℂ) := by
   unfold pt
   rw [om_put, zz_self]
 
-theorem norm_om_pt_self (q : ((C.erase y₀ : Finset V) → ℂ) × (S.U → ℝ)) : ‖S.om y₀ (S.pt C y₀ q)‖ = mrad q.1 := by
+theorem norm_om_pt_self (q : (↥(C.erase y₀) → ℂ) × (S.U → ℝ)) : ‖S.om y₀ (S.pt C y₀ q)‖ = mrad q.1 := by
   rw [om_pt_self, Complex.norm_real, Real.norm_of_nonneg (mrad_pos _).le]
 
 theorem continuousOn_pt : ContinuousOn (S.pt C y₀) (S.Good C y₀) := by
-  have h0 : ContinuousOn (fun q : ((C.erase y₀ : Finset V) → ℂ) × (S.U → ℝ) => (mrad q.1 : ℂ)) (S.Good C y₀) := by
+  have h0 : ContinuousOn (fun q : (↥(C.erase y₀) → ℂ) × (S.U → ℝ) => (mrad q.1 : ℂ)) (S.Good C y₀) := by
     refine Complex.continuous_ofReal.comp_continuousOn (continuousOn_rad.comp continuous_fst.continuousOn ?_)
     intro q hq w
     exact norm_pos_iff.1 (lt_trans (by norm_num) (hq.1 w).1)
-  have h1 : ContinuousOn (fun q : ((C.erase y₀ : Finset V) → ℂ) × (S.U → ℝ) => S.zz C y₀ q.1 q.2)
+  have h1 : ContinuousOn (fun q : (↥(C.erase y₀) → ℂ) × (S.U → ℝ) => S.zz C y₀ q.1 q.2)
       (S.Good C y₀) := by
     refine continuousOn_pi.2 fun y => ?_
     by_cases hy : y ∈ C.erase y₀
-    · refine (h0.mul ((continuous_apply (⟨y, hy⟩ : (C.erase y₀ : Finset V))).comp continuous_fst).continuousOn).congr ?_
+    · refine (h0.mul ((continuous_apply (⟨y, hy⟩ : ↥(C.erase y₀))).comp continuous_fst).continuousOn).congr ?_
       intro q _
       exact S.zz_mem C y₀ q.1 q.2 ⟨y, hy⟩
     · by_cases hy' : y = y₀
@@ -493,13 +493,13 @@ theorem continuousOn_pt : ContinuousOn (S.pt C y₀) (S.Good C y₀) := by
 
 variable {C y₀}
 
-theorem pt_mem_Theta (h₀ : y₀ ∈ C) {q : ((C.erase y₀ : Finset V) → ℂ) × (S.U → ℝ)} (hq : q ∈ S.Model C y₀)
+theorem pt_mem_Theta (h₀ : y₀ ∈ C) {q : (↥(C.erase y₀) → ℂ) × (S.U → ℝ)} (hq : q ∈ S.Model C y₀)
     (hg : q ∈ S.Good C y₀) : S.pt C y₀ q ∈ S.Theta := by
   obtain ⟨hb, hb1⟩ := hq
   obtain ⟨hζ, hy⟩ := hg
   have hle : mrad q.1 ≤ 5 / 18 := mrad_le fun w => (hζ w).1
   have hne : ∀ w, q.1 w ≠ 0 := fun w => norm_pos_iff.1 (lt_trans (by norm_num) (hζ w).1)
-  have hn : ∀ w : (C.erase y₀ : Finset V), ‖S.zz C y₀ q.1 q.2 w.1‖ = mrad q.1 * ‖q.1 w‖ := fun w => by
+  have hn : ∀ w : ↥(C.erase y₀), ‖S.zz C y₀ q.1 q.2 w.1‖ = mrad q.1 * ‖q.1 w‖ := fun w => by
     rw [zz_mem, norm_mul, Complex.norm_real, Real.norm_of_nonneg (mrad_pos _).le]
   have hn0 : ‖S.zz C y₀ q.1 q.2 y₀‖ = mrad q.1 := by
     rw [zz_self, Complex.norm_real, Real.norm_of_nonneg (mrad_pos _).le]
@@ -535,12 +535,12 @@ variable [Fintype V] {Γ : Type} [Group Γ] (γ : Voltage G Γ) (l : Γ →* Mul
 
 variable (C y₀) in
 /-- The inverse of the chart. -/
-def back (q : ((C.erase y₀ : Finset V) → ℂ) × (S.U → ℝ)) : S.U → ℝ :=
+def back (q : (↥(C.erase y₀) → ℂ) × (S.U → ℝ)) : S.U → ℝ :=
   S.spin y₀ (starRingEnd ℂ (S.ph γ l y₀ (S.pt C y₀ q))) (S.pt C y₀ q)
 
 variable (C y₀) in
 /-- The chart. -/
-def forth (x : S.U → ℝ) : ((C.erase y₀ : Finset V) → ℂ) × (S.U → ℝ) :=
+def forth (x : S.U → ℝ) : (↥(C.erase y₀) → ℂ) × (S.U → ℝ) :=
   (fun w => S.om w.1 x / (‖S.om y₀ x‖ : ℂ), S.flat C (1 / 2) x)
 
 theorem continuousOn_back (h₀ : y₀ ∈ C) : ContinuousOn (S.back C y₀ γ l) (S.Model C y₀ ∩ S.Good C y₀) := by
@@ -561,7 +561,7 @@ theorem continuousOn_back (h₀ : y₀ ∈ C) : ContinuousOn (S.back C y₀ γ l
   exact S.continuous_put.comp_continuousOn (h3.prodMk h1)
 
 /-- What the inverse does. -/
-theorem back_spec (h₀ : y₀ ∈ C) {q : ((C.erase y₀ : Finset V) → ℂ) × (S.U → ℝ)} (hq : q ∈ S.Model C y₀)
+theorem back_spec (h₀ : y₀ ∈ C) {q : (↥(C.erase y₀) → ℂ) × (S.U → ℝ)} (hq : q ∈ S.Model C y₀)
     (hg : q ∈ S.Good C y₀) : S.back C y₀ γ l q ∈ S.W γ l ∧ S.forth C y₀ (S.back C y₀ γ l q) = q := by
   have hT := S.pt_mem_Theta h₀ hq hg
   have hle : mrad q.1 ≤ 5 / 18 := mrad_le fun w => (hg.1 w).1
@@ -609,7 +609,7 @@ theorem back_forth (h₀ : y₀ ∈ C) {x : S.U → ℝ} (hx : x ∈ S.W γ l) (
   have hρ : 0 < ‖S.om y₀ x‖ := norm_pos_iff.2 (S.om_ne_zero hT y₀)
   have hρ' : (‖S.om y₀ x‖ : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 hρ.ne'
   have hhalf : ‖S.om y₀ x‖ ≤ 1 / 2 := (hC ⟨y₀, h₀⟩).le.trans (by norm_num)
-  have hζ : ∀ w : (C.erase y₀ : Finset V), ‖S.om y₀ x‖ * ‖(S.forth C y₀ x).1 w‖ = ‖S.om w.1 x‖ := fun w => by
+  have hζ : ∀ w : ↥(C.erase y₀), ‖S.om y₀ x‖ * ‖(S.forth C y₀ x).1 w‖ = ‖S.om w.1 x‖ := fun w => by
     show ‖S.om y₀ x‖ * ‖S.om w.1 x / (‖S.om y₀ x‖ : ℂ)‖ = ‖S.om w.1 x‖
     rw [norm_div, Complex.norm_real, norm_norm, mul_div_assoc', mul_comm]
     exact mul_div_cancel_right₀ _ hρ.ne'
@@ -661,7 +661,7 @@ theorem forth_mem {x : S.U → ℝ} (hx : x ∈ S.Theta) (hm : x ∈ S.Mid C) :
   exact ⟨h1, S.norm_le_one ⟨h1.1, S.flat_le_one hx.1.2⟩⟩
 
 theorem continuousOn_forth : ContinuousOn (S.forth C y₀) (S.W γ l) := by
-  have h1 : ContinuousOn (fun x => fun w : (C.erase y₀ : Finset V) => S.om w.1 x / (‖S.om y₀ x‖ : ℂ)) (S.W γ l) := by
+  have h1 : ContinuousOn (fun x => fun w : ↥(C.erase y₀) => S.om w.1 x / (‖S.om y₀ x‖ : ℂ)) (S.W γ l) := by
     refine continuousOn_pi.2 fun w => (S.om_continuous w.1).continuousOn.div
       (Complex.continuous_ofReal.comp (S.om_continuous y₀).norm).continuousOn fun x hx => ?_
     exact Complex.ofReal_ne_zero.2 (norm_ne_zero_iff.2 (S.om_ne_zero hx.1 y₀))

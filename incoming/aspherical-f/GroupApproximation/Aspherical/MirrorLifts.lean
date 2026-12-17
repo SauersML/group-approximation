@@ -64,8 +64,7 @@ theorem Shrinks.lift [Group C] [MulAction C E] (hp : IsQuotientCoveringMap p C) 
         rw [hp.map_smul, hK, hK]
         have h4 : (⟨p e'.1, e'.2⟩ : F) = ⟨p e.1, e.2⟩ := Subtype.ext ((congrArg p he).trans (hp.map_smul c))
         exact congrArg (fun x : F ↦ H (t, x)) h4
-      · change K (0, e') = c • K (0, e)
-        rw [hK0, hK0, he]
+      · rw [hK0, hK0, he]
     exact congrFun h3 t
 
 variable [AddCommGroup L] [TopologicalSpace L] {φ : L → X → X} {Y : Set X} {Φ : L → E → E} {A : E → L} {n : C → L}
@@ -146,7 +145,6 @@ theorem contractible (hp : IsQuotientCoveringMap p C) (hF : Shrinks F T) (hT : A
   have hKC : ∀ (z : Z) (t : I), K (t, ⟨z.1, z.2.2⟩) ∈ connectedComponentIn (p ⁻¹' F) x := fun z ↦
     mem_component (f := fun t : I ↦ K (t, ⟨z.1, z.2.2⟩)) (K.continuous.comp (Continuous.prodMk_left _))
       (fun t ↦ hsub (KF t _)) (b₀ := 0) (by
-        change K (0, ⟨z.1, z.2.2⟩) ∈ _
         rw [K0]
         exact z.2.1)
   -- turning a point over the torus stays in the component
@@ -158,7 +156,6 @@ theorem contractible (hp : IsQuotientCoveringMap p C) (hF : Shrinks F T) (hT : A
     mem_component (f := fun a : L ↦ Φ a e)
       (h.lift.continuous continuous_id continuous_const fun _ ↦ hT'.sub he) (fun a ↦ hsub (hTF (hturn a he)))
       (b₀ := 0) (by
-        change Φ 0 e ∈ _
         rw [h.lift.zero _ (hT'.sub he)]
         exact hC)
   let B : Z → E := fun z ↦ Φ (-A (R z)) (R z)

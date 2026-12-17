@@ -84,9 +84,7 @@ theorem coboundary {M : Type} [CommGroup M] (hf : γ.transport.Full) (δ : Γ �
       tri := fun x y z h1 h2 h3 ↦ by rw [← map_mul, γ.tri x y z h1 h2 h3] }
   let T : Transport (Realization G) M :=
     { hol := fun {x y} _ ↦ d (base x) * (d (base y))⁻¹
-      hol_trans := fun {x y z} _ _ ↦ by
-        change d (base x) * (d (base z))⁻¹ = d (base x) * (d (base y))⁻¹ * (d (base y) * (d (base z))⁻¹)
-        group
+      hol_trans := fun {x y z} _ _ ↦ by group
       hol_congr := fun {_ _ _ _} _ ↦ rfl }
   have h1 : ∀ v, (γ.transport.push δ).comap ⟨Subtype.val, continuous_subtype_val⟩ = γ'.starTransport v := fun v ↦
     Transport.ext_hol fun x y p ↦ by
@@ -563,7 +561,8 @@ theorem exists_level [DecidableEq V] [Nonempty V] {h : S.Theta → ℂ} {m : V �
       · refine (γ.pt_of_ne fun e ↦ hb ?_).trans (γ.pt_of_ne hb).symm
         have e1 : a * (b.1 : Γ) = a :=
           congrArg (fun c : (⊤ : Subgroup Γ) × (Set.univ : Set V) ↦ (c.1 : Γ)) e
-        have e2 : b.2 = (Voltage.sheet a y).2 := congrArg Prod.snd e
+        have e2 : b.2 = (Voltage.sheet a y).2 :=
+          congrArg (fun c : (⊤ : Subgroup Γ) × (Set.univ : Set V) ↦ c.2) e
         exact Prod.ext (Subtype.ext (mul_eq_left.1 e1)) e2
     rw [h1, hχ']
   -- the coboundary
