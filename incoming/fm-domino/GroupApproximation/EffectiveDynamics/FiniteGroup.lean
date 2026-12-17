@@ -3,10 +3,11 @@ import GroupApproximation.EffectiveDynamics.Coding
 /-!
 # Finite groups: the answer is yes
 
-Let `G` be finite. Every compact metrizable `G`-space `Y` is a topological factor of the product
-`G × {0,1}^ℕ`, where `G` acts by multiplication on the first coordinate only: the map is
+Let `G` be finite. Every nonempty compact metrizable `G`-space `Y` is a topological factor of the
+product `G × {0,1}^ℕ`, where `G` acts by multiplication on the first coordinate only: the map is
 `(g, z) ↦ g π(z)`, where `π` is a continuous map from the Cantor space onto `Y` (the theorem of
-Hausdorff and Alexandroff). This product is an effective dynamical system.
+Hausdorff and Alexandroff). This product is an effective dynamical system. The empty space is an
+effective dynamical system itself.
 -/
 
 namespace EffectiveDynamics
