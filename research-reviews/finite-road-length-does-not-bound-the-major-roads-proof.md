@@ -21,7 +21,12 @@ No gap was found.
 
 **Not checked.** The definitions were compared with the claim page, not again with the paper of Aldous. Priority was not judged.
 
+- **6.1 (lower bound for the few-town network, added later).** *Time to the line:* the two cases of 1.2 give at most `51 max(1/250, 3/k)`, and `3/k < 1/250` for `k >= 2^14`, so `0.204` for each end. *In the cell:* leaving it costs about `M/2`, staying about `0.134 M`. *On another line:* on heights at least `2k^n` from the ends a slower line is impossible by 2.1, because `z` and `z'` have exactly the heights `a` and `a'`; if no line of level `n` were used, `z` and `z'` would lie in one `n`-cell, but `a'-a >= M/16`. So by 2.2 only the lines at `x - k^n` and `x + k^n` are left; going there and back costs `2(1-1/250) k^n`, and the gain is at most `(1/8)(delta + delta/(4k)) k^n < 0.04 k^n`. So the detour loses against `0.42`. *Points:* the area is `2 (1/250) t * kt/32 = kt^2/4000 >= 1.02` for `t >= 64/sqrt(k)`; the two parts are disjoint, so the events are independent, and `(1-1/e)^2 = 0.3996`. *Count:* `2 * 0.49 * 0.39 / 20 = 0.0191`. *Mean over the scale:* `log_k t` is uniform, `64/sqrt(k)` lies between `1/k` and `1/2`, and `0.018/128 > 10^(-4)`.
+- **6.2.** `4^7 = 2^14`; the weights `2^(-i)` can be summed, the means `1/(i ln 4)` cannot. Finite length in bounded sets holds for each part by 3.2, so for the mixture.
+
 ## Names and versions on main
 
-- `finite-road-length-does-not-bound-the-major-roads`: sha256 `e409e4889d1fd20483e040268db120f7b6aaeef834deb8515db9e81ed0118031`
-- `finite-road-length-does-not-bound-the-major-roads-proof`: sha256 `c478b529315eda70efa87b3c4f3db435a32cc73c59197fb64424207da19b8821`
+- `finite-road-length-does-not-bound-the-major-roads`: sha256 `a1ed489e97f0c3f1f60a51e9b49915d51dd89076875ba9ef4fdac7c06fcf9f59`
+- `finite-road-length-does-not-bound-the-major-roads-proof`: sha256 `36451d505918efcf464a288529cfcf3a7d12ea73df747d52ba9dd0bccba5f9d3`
+
+The first version of this review covered sections 1 to 5. Section 6 and part 3 of the theorem came later the same day (author's file 36451d505918); I compared the two versions, and sections 1 to 5 are the same.

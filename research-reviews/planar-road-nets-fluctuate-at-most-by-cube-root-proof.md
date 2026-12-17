@@ -157,6 +157,8 @@ One word to add: in Lemma 2(a) "whose interior meets 9Q", otherwise goodness loo
 
 ## Names and versions on main
 
-- `planar-road-nets-fluctuate-at-most-by-cube-root`: sha256 `0ad8612f6ef42319c1840af7f6078e06a21c9cc7c20379e7ade032ba9f417e82`
-- `planar-road-nets-fluctuate-at-most-by-cube-root-proof`: sha256 `e053dc9a75fdd8151f25350aa13c0d16bb7b88ee8eef079f545cc252ccad857c`
-- `planar-passage-times-fluctuate-at-most-by-cube-root`: sha256 `1ec255962101a1c288feab4d7a987dd2c4dccc6b374a45fa536fb49a7ca8ed23`
+- `planar-road-nets-fluctuate-at-most-by-cube-root`: sha256 `a55c6bfe09dd3a04011cb68e3914d7cc71066ffbf8e1530c688d24f3c1995805`
+- `planar-road-nets-fluctuate-at-most-by-cube-root-proof`: sha256 `120f309aea858262b636ae413d92e59f7dbd67f6cee223708c5ec86edaf11d40`
+- `planar-passage-times-fluctuate-at-most-by-cube-root`: sha256 `bbafe2a6e30962f4decc521160b041c324873d559a3b455fc667c76814be37f3`
+
+Later the same day the claim page and the page on the reported theorem got a longer credit to the source and the note that one agent has refereed it. In the proof page only the first paragraph changed. The mathematics is the same.

@@ -91,6 +91,7 @@ For epidemics in which people become immune (SIR) there is a similar question of
 - D. Aldous, *The incipient giant component in bond percolation on general finite weighted graphs*, Electron. Commun. Probab. 21 (2016): the same kind of result for bond percolation, that is, for infection without recovery (SI). *The SI and SIR epidemics on general networks*, Probab. Math. Statist. 37 (2017): the translation to epidemics. According to it the method does not extend to recovery.
 - [arXiv 2505.22471](https://arxiv.org/abs/2505.22471), *Phase transitions for contact processes on sparse random graphs via metastability and local limits*: for sparse graphs that converge locally to an extremal limit, bounds between the density on the finite graphs and survival on the limit. There the limit is assumed, and the threshold is identified. Here nothing is assumed about the networks, and the threshold is only shown to exist.
 - The anonymous paper of 12 December 2026 on SIR epidemics (see `sir-epidemics-can-lack-a-sharp-threshold`) does not treat epidemics with reinfection.
+- A. Kriebel, 5 October 2026, [pull request 706](https://github.com/AlecKriebel/Math/pull/706) (AI-assisted, not refereed; we read only its summary): a theorem for complete graphs and other partial results; the general conjecture is called unresolved there.
 - We found no earlier answer to the conjecture. This was a search of six queries on the web on 16 and 17 December 2026, without a search on arXiv and without lists of citing papers.
 
 ## What the theorem does not say

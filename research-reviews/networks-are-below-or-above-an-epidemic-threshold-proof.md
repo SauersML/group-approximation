@@ -31,5 +31,7 @@ needed for one-way weights and open for symmetric ones.
 
 ## Names and versions on main
 
-- `networks-are-below-or-above-an-epidemic-threshold`: sha256 `24e7ae6ce2d57f2e172ce72dd3fc228628e117a56ea4086ed3c0a53ea7ca8fcd`
+- `networks-are-below-or-above-an-epidemic-threshold`: sha256 `79f783fbcb5814ece3cd2a011d4acc9e1de91a309236376e878d7678dcf2d64d`
 - `networks-are-below-or-above-an-epidemic-threshold-proof`: sha256 `ad20e8f84d4b5bf7f38246a3a935a1a9c62a5e455624cc69c0152c5ccf27ddc0`
+
+Later the same day the claim page got one more credit, to partial results of A. Kriebel of October 2026. Nothing else changed.

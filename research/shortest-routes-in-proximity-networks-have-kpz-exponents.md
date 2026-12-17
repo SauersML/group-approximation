@@ -6,7 +6,7 @@ title: "OPEN: in planar proximity networks on random points (Gabriel graph and i
 root: true
 ---
 
-**OPEN, as far as we know.** We found no earlier answer for these networks. The exponent `1/3` for the length was conjectured by Hirsch, Neuhäuser and Schmidt (2016) for the Delaunay triangulation. The upper half, up to powers of `log r`, is in `planar-road-nets-fluctuate-at-most-by-cube-root`; it is as reliable as a recent text of others on which it rests. The lower half is open.
+**OPEN, as far as we know.** We found no earlier answer for these networks. The exponent `1/3` for the length was conjectured by Hirsch, Neuhäuser and Schmidt (2016) for the Delaunay triangulation. The upper half, up to powers of `log r`, is in `planar-road-nets-fluctuate-at-most-by-cube-root`; the exponents `1/3` and `2/3` themselves, from both sides up to powers of `log r`, are in `planar-road-nets-have-exponents-one-third-two-thirds`. Both are as reliable as recent texts of others on which they rest. The exact orders below, without logarithms, are open.
 
 **In plain words.** Scatter towns at random over a plane and join two towns by a straight road when no other town lies in a certain region between them. The shortest route between two far towns is not straight. How far does it stray from the straight line, and how much does its length change from one random map to another?
 
@@ -30,7 +30,7 @@ All these graphs are planar. That matters: two routes that cross must meet in a 
 * **Shortest routes in the same direction merge**, for the Delaunay triangulation and the relative neighbourhood graph: D. Coupier and C. Hirsch, [arXiv:1603.05171](https://arxiv.org/abs/1603.05171).
 * **Simulation:** A. P. Kartun-Giles, M. Barthelemy and C. P. Dettmann, [arXiv:1906.04314](https://arxiv.org/abs/1906.04314) (2019). They report two classes: wandering `3/5` and fluctuation `1/5` for random geometric and nearest-neighbour graphs, and `7/10` and `2/5` for the Gabriel graph, the relative neighbourhood graph and the Delaunay triangulation. The statement above would give `2/3` and `1/3` for the second class.
 * **Upper bound for a related model:** the repository [FPP-fluctuations](https://github.com/scottnarmstrong/FPP-fluctuations) of S. Armstrong (December 2026; its text says that the mathematics is by an AI model) treats passage times for a random density in the plane that is isotropic, bounded above and below, and depends on the noise only within unit distance; Poisson points are allowed as noise. It shows fluctuations of order at most `s^(1/3)`, and reports a proof in Lean.
-* **Matching lower bound for the same model:** a draft in the archive of that repository (`separating.tex`, 13 December 2026), without a Lean proof. We have read it, not checked it independently.
+* **Matching lower bound for the same model:** a draft in the archive of that repository (`separating.tex`, 13 December 2026), without a Lean proof. Two readers here read the parts that we use and found no error.
 * **A Poisson model without a fixed range, with a logarithm:** a draft in the same archive ([`euclidean.tex`](https://github.com/scottnarmstrong/FPP-fluctuations/blob/HEAD/research/archive/20261213T021053Z/euclidean.tex), 13 December 2026) treats the model of Howard and Newman, where any two Poisson points may be joined at cost length^`a`, `a > 1`. It states fluctuations of order at most `s^(1/3) (log s)^((2a-1)/3)`. The README lists no Lean proof for it, and we have not checked the proof. It does not cover road
   networks: there a long edge can always be replaced by two shorter ones, here it cannot.
 * **Smaller than the square root:** S. Armstrong and A. Bou-Rabee, [arXiv:2610.42124](https://arxiv.org/abs/2610.42124), variance at most `C n^(1-eps)` for rotation-invariant models with bounded densities. The repository above builds on it.
@@ -43,14 +43,18 @@ All these graphs are planar. That matters: two routes that cross must meet in a 
 
 ## Attempts
 
-**The upper half: carrying the bounded-density proof over to networks (December 2026).** `planar-road-nets-fluctuate-at-most-by-cube-root` states that `sd(D_r) <= C r^(1/3) (log r)^C`, and that routes stray at most `C r^(2/3) (log r)^C` with high probability, for all networks named above. So the two exponents are at most `1/3` and `2/3`. It follows the proof for bounded densities in the repository above, statement by statement, and is as reliable as that text, which nobody here has refereed. That one can pass to Poisson points without a fixed range at the price of a logarithm was shown first in the draft on the Howard-Newman model there.
+**The upper half: carrying the bounded-density proof over to networks (December 2026).** `planar-road-nets-fluctuate-at-most-by-cube-root` states that `sd(D_r) <= C r^(1/3) (log r)^C`, and that routes stray at most `C r^(2/3) (log r)^C` with high probability, for all networks named above. So the two exponents are at most `1/3` and `2/3`. It follows the proof for bounded densities in the repository above, statement by statement, and is as reliable as that text, which one of our readers has refereed without finding an error in what is used here. That one can pass to Poisson points without a fixed range at the price of a logarithm was shown first in the draft on the Howard-Newman model there.
 Two readers who did not write the proof found it correct, given that text; the first of them had found gaps in an earlier draft, see below. Its steps:
 
 1. *Local routes* (`proximity-network-routes-are-at-most-linear`). For the relative neighbourhood graph, if `uv` is not a road there is a town `w` with `|uw|, |wv| < |uv|`. Repeating this gives chains with decreasing steps, and long chains are very unlikely. A spanning forest made of roads then gives linear route lengths with exponential tails.
 2. *Exploring without a fixed range.* On scale `r` all local irregularities are smaller than a power of `log r`, outside an event of probability smaller than every power of `r`. The exploration from two sources reveals the plane with this margin.
 3. *Contacts between two routes* are counted from an allowance `(log r)^C` upwards. This is where the logarithm enters.
 
-*Open:* a lower bound of the matching order for the length and for the wandering (none is claimed here), and removing the logarithm. For the lower bounds, again up to logarithms, there is a draft that is still being read; it is not here.
+**The lower half (December 2026).** `planar-road-nets-have-exponents-one-third-two-thirds` gives `sd(D_r) >= r^(1/3) (log r)^(-C)`, and wandering at least `r^(2/3) (log r)^(-C)` with probability at least `1 - C/r`. The length at special distances follows the draft `separating.tex` named above: move one of two sources far away and compare loss and gain over many scales. All other distances follow by cutting a long route into pieces. For the wandering, two parallel strips would otherwise give two independent lengths that are almost equal.
+
+*Open:* removing the logarithms.
+
+**A mistake in our first draft of the lower half, found by a reader.** In the text for bounded densities routes end on the far side of the strip. In a network they end at the last town before it, and another route can slip through the gap. We had written "as there" and missed it.
 
 **Two mistakes in our first draft, found by a reader.** We bounded the cost of many bad places along a route as if they were nearly independent. They are not: one long bad region touches many steps and was counted in each of them. It has to be counted once. And a change of the points inside a disc can destroy roads far outside it, so the disc needs a ring of short roads around it which no change inside can touch.
 

@@ -3,10 +3,10 @@ rg: 2
 id: aldous-drift-jump-stationary-law
 kind: claim
 root: true
-title: "Reported: the stationary law of Aldous's drift-jump particle process is given by finite determinants of Bessel functions (Shmalo; We-Solve issue 902; He)"
+title: "Reported: the stationary law of Aldous's drift-jump particle process is given by finite determinants of Bessel functions (Kriebel, from older results; Shmalo; We-Solve issue 902; He)"
 ---
 
-**ANSWERED BY OTHERS, not by us.** Asked by David Aldous, posted on his list of open problems in February 2018: https://www.stat.berkeley.edu/~aldous/Research/OP/left_Hamm.html. The first full answer we found is by Yitzchak Shmalo, *The stationary law of the leftmost particles in Aldous's drift-jump process*, dated 16 October 2026. This page reports it and two later texts, and adds a short check. It has no route on purpose: we know of no review by an outside expert.
+**ANSWERED BY OTHERS, not by us.** Asked by David Aldous, posted on a public list of open problems in February 2018: https://www.stat.berkeley.edu/~aldous/Research/OP/left_Hamm.html. The earliest full answer we found is by Alec Kriebel, 1 October 2026, who also concludes that the formula follows from older results. The next one is by Yitzchak Shmalo, *The stationary law of the leftmost particles in Aldous's drift-jump process*, dated 16 October 2026. This page reports them and two later texts, and adds a short check. It has no route on purpose: we know of no review by an outside expert.
 
 ## The question
 
@@ -34,6 +34,7 @@ The first cases are `p_1 = e^(-x_1)` and `p_2 = e^(-x_2) (G_1 - G_2)(x_2 - x_1)`
 
 - **D. Aldous and P. Diaconis**, unpublished notes of 1993, section 4.1, on Aldous's page: https://www.stat.berkeley.edu/~aldous/Research/OP/patience.pdf. They have the description by a Poisson process and the pile labels (their (42)), the balance equation (their (43)), and the case `k = 2`. They write that it seems impossible to extract useful information from (43).
 - **I. Gessel** (1990): the determinant for one particle.
+- **A. Kriebel**, 1 October 2026, [pull request 246](https://github.com/AlecKriebel/Math/pull/246) (AI-assisted, not refereed; we read only its summary): a proof of the joint stationary law and a program with exact numbers. By its own account all of the mathematics was there before: the description by Aldous and Diaconis, together with the joint laws of A. Borodin and G. Olshanski (2004) and of M. Nica (2014/15), gives the formula, and a finite determinant of Levikson, Rolski and Weiss (2001) covers every event with several thresholds. We have not opened these three papers.
 - **Y. Shmalo**: paper dated 16 October 2026, https://github.com/yspennstate/drift-jump-leftmost-particles, on Zenodo since 9 November 2026 (DOI 10.5281/zenodo.24069910). The paper proves uniqueness, convergence from every start, and `X_i = Γ_(τ_i)`. Here `Γ_1 < Γ_2 < ...` is a Poisson process of rate 1, and, independently, `τ_i` is the first `n` for which `n` uniform random numbers have an increasing subsequence of length `i`. Every joint tail is `e^(-T)` times one determinant of Bessel functions, of size at most `k(k-1)`, where `T` is the largest threshold. The means `E(X_i - X_(i-1))` are the constants `c(i)` of Aldous and Diaconis; so `E X_2 = e`. By its own declaration the theorem on determinants and its proof were found by an AI agent (Codex, OpenAI) and checked by other AI agents, under the author's direction.
 - **W. Nilsson**, issue 902 of We-Solve, 1 December 2026, https://github.com/We-Solve/research/issues/902: formula (1), with one determinant of size `k-1`, and two proofs. The text says that AI agents (GPT-6.2 Astra, OpenAI) did the mathematics. The density is given there as a difference of two terms, which is (2) expanded along its last column.
 - **Zixuan He**, 7 December 2026 (DOI 10.5281/zenodo.24914361): the densities as a series with positive terms and an error bound. The case `k = 2` in the abstract agrees with (2). The same author, 12 December 2026 (DOI 10.5281/zenodo.25126170): the sequence `X_1, X_2, X_3, ...` is not a Markov chain. Aldous and Diaconis had suspected this in 1993.

@@ -9,7 +9,7 @@ title: "If adjacent regions of the plane merge at bounded rates, no infinite reg
 
 ## The question
 
-David Aldous, [*Empires and Percolation*](https://www.stat.berkeley.edu/~aldous/Research/OP/empires.html) (rated 2.6 in his list; read on 2026-12-16), and D. J. Aldous, J. R. Ong, W. Zhou, *Empires and percolation: stochastic merging of adjacent regions*, J. Phys. A 43 (2010) 025001, [arXiv:0911.0601](https://arxiv.org/abs/0911.0601).
+David Aldous, [*Empires and Percolation*](https://www.stat.berkeley.edu/~aldous/Research/OP/empires.html) (rated 2.6 in the list; read on 2026-12-16), and D. J. Aldous, J. R. Ong, W. Zhou, *Empires and percolation: stochastic merging of adjacent regions*, J. Phys. A 43 (2010) 025001, [arXiv:0911.0601](https://arxiv.org/abs/0911.0601).
 
 Start with a partition of the plane into cells: squares, triangles, hexagons, or the Voronoi cells of a Poisson process. Two empires are adjacent if they share a piece of boundary of positive length. Adjacent empires `A, B` merge at rate `r(A,B)`. The process *percolates* if at some finite time there is an infinite empire. The page asks
 
@@ -20,6 +20,8 @@ Known before (Proposition 1 of the paper, with `L(A,B)` the length of the common
 
 * `r ≥ c L` with `c > 0` percolates. The case `r = L` on the square lattice is bond percolation, with critical time `log 2`.
 * If `Σ_j r(A,B_j) peri(B_j) ≤ C peri(A)` for every `A` with neighbours `B_j`, there is no percolation.
+
+A partial result before ours: A. Kriebel, 10 October 2026, [pull request 1106](https://github.com/AlecKriebel/Math/pull/1106) (AI-assisted, not refereed; we read only its summary), constructs the process with `r = 1` and shows that on the square lattice there is no infinite empire up to the time `log 2`; whether one appears later is left open there.
 
 The case `r = 1` lies between the two. For it the paper has an argument for percolation, which it calls non-rigorous though convincing, and simulations on an 81 x 81 grid. A note of October 2009 on the page says that the problems remain open.
 

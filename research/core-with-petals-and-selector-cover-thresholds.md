@@ -47,7 +47,7 @@ The paper asks whether the two bounds "and their mixtures" are the only way. In 
 
 Given `L`, take `M_0 = max(1, L(3q + 1))`. The class is a tree of petals with `q + 1` levels.
 
-**What stays open.** Right after his exercise Talagrand asks about a bound in which the number `n` of covering sets for one member is free, but is paid for. For a class `G` of sets let `S(G)` be the infimum of all `S` with `Σ_(J in G) (p|J|/S)^S ≤ 1`. Is there, for every constant `Q`, a class `A` such that `Q E_p(A) ≤ n S(G) + m` whenever every member of `A` is covered by `n` members of `G` up to `m` points? Talagrand finds this plausible. Theorem 2 does not answer it: in the tree every member is covered by `n = q + 1` sets of a class `G` with `S(G) ≤ 4`, and `E_p(A) ≥ 1 + q/2`. We do not know the answer.
+**What stays open.** Right after the exercise Talagrand asks about a bound in which the number `n` of covering sets for one member is free, but is paid for. For a class `G` of sets let `S(G)` be the infimum of all `S` with `Σ_(J in G) (p|J|/S)^S ≤ 1`. Is there, for every constant `Q`, a class `A` such that `Q E_p(A) ≤ n S(G) + m` whenever every member of `A` is covered by `n` members of `G` up to `m` points? Talagrand finds this plausible. Theorem 2 does not answer it: in the tree every member is covered by `n = q + 1` sets of a class `G` with `S(G) ≤ 4`, and `E_p(A) ≥ 1 + q/2`. We do not know the answer.
 
 ## With a threshold for each covering set
 

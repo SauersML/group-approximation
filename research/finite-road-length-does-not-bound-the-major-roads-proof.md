@@ -82,3 +82,21 @@ So `R` contains this piece of the line. Its points have distance at least `M/32 
 ## 5. The mixture
 
 Let `k_i = 64·4^i` and `w_i = c k_i^(-2/3)` with `Σ w_i = 1`. Choose `i` with probability `w_i` and then `N_(k_i)`. The routes are compatible and the law has all invariances. `E D_1 ≤ 10^4`. The length of `S(1)` per unit area has mean at most `Σ w_i · 10 √k_i = 10c Σ k_i^(-1/6) < ∞`. The length of `E_1` per unit area has mean at least `Σ w_i k_i/(200 ln k_i) = (c/200) Σ k_i^(1/3)/ln k_i = ∞`. So (16) holds and (20) does not. QED
+
+## 6. The pre-SIRSN
+
+**6.1.** *For `k ≥ 2^14` the network `N_k` has `ℓ ≥ 10^(-4) √k/ln k`.*
+
+First in the grid before the last scaling. Let `M`, `C`, `x`, `u` be as in 4.1, and `β = 1/250`. Let `z = (x+b, a)` and `z' = (x+b', a')` with `|b|, |b'| ≤ β k^n`, heights `a < a'` in `[M/4, 3M/4]`, and `M/16 ≤ a'-a ≤ M/8`.
+
+*Claim: `R = R(z,z')` contains the piece of the line at `x` between the heights `a + 2k^n` and `a' - 2k^n`.* We repeat 4.1 with numbers in place of `o(1)`. By 1.2 the time from `z` to `(x,a)` is at most `51 max(β, 3/k) k^n v^(-n) ≤ 0.21 k^n v^(-n)`: if `|b|` is at least `k^(n-1)`, use 1.2 with `n-1` in place of `n`; if `k^(n-1-i) ≤ |b| < k^(n-i)` with `i ≥ 1`, then 1.2 gives at most `17 k^(n-i) v^(-n+1+i) ≤ 51 (3/k) k^n v^(-n)`. The same holds for `z'`. So `R` takes at most `S_0 + 0.42 k^n v^(-n)`, where `S_0 ≤ 1.07 v^(-n) M/8` is the time on the line from `(x,a)` to `(x,a')`. To leave `C` and come back takes at least `2(M/4 - βk^n) v^(-n)`, which is more. So `R` stays in `C`. If the claim is false, then at some height between `a + 2k^n` and `a' - 2k^n` the route runs on another vertical line. As in 4.1 its level is not less than `n`, because the height is not within `k^n` of `a` or `a'`. So it is the line at `x - k^n` or at `x + k^n`, and `R` takes at least `2(1-β) k^n v^(-n)` for its horizontal parts and at least `S_0 - 0.04 k^n v^(-n)` for its vertical parts. This is more than `S_0 + 0.42 k^n v^(-n)`, a contradiction.
+
+Now scale by `κ`, and let `t = κ k^n`. The part of the strip of width `2βt` about the line at `x` with heights between `8kt/32` and `9kt/32` has area `kt^2/4000`, and so has the part between `11kt/32` and `12kt/32`. If `t ≥ 64/√k`, both areas are at least 1. Then with probability at least `(1-1/e)^2 > 0.39` both parts contain a point of the Poisson process of intensity 1. By the claim `S(1)` contains a piece of the line at `x` in `C` of length at least `kt/16 - 4t ≥ kt/20`. There are at least `k/2 - 1 ≥ 0.49 k` such lines in `C`, and as many horizontal ones. So the mean length of `S(1)` per unit area on level `n` is at least `2 · 0.49 k · 0.39 · (kt/20)/(kt)^2 ≥ 0.018/t`.
+
+There is exactly one `n` with `t = t_n ∈ (1/k, 1]`, and `log_k t_n` is uniform on `(-1,0]`. So
+
+`ℓ ≥ (1/ln k) ∫_(64/√k)^1 (0.018/t) dt/t = (0.018/ln k)(√k/64 - 1) ≥ 10^(-4) √k/ln k`,
+
+since `√k ≥ 128`. QED
+
+**6.2.** Let `k_i = 4^i`, `i ≥ 7`, and choose `N_(k_i)` with probability proportional to `k_i^(-1/2)`. In each `N_(k_i)` the network `S(1)` almost surely has finite length in bounded sets, by 3.2; so this holds for the mixture. Also `E D_1 ≤ 10^4`. But the mean length per unit area is at least a constant times `Σ k_i^(-1/2) √k_i/ln k_i = Σ 1/(i ln 4) = ∞`. So the mixture is a pre-SIRSN and not a weak SIRSN. QED

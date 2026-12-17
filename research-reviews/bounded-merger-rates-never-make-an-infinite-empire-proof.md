@@ -22,5 +22,7 @@ No gap was found.
 
 ## Names and versions on main
 
-- `bounded-merger-rates-never-make-an-infinite-empire`: sha256 `b68546ae16f5382ee0f57fd3c1733d276de7885e1ffdcab67e10c230381bdf16`
+- `bounded-merger-rates-never-make-an-infinite-empire`: sha256 `36896b27baea0ef1108a10e81cfcf6908f469bc96447e5f39d7631210e0db431`
 - `bounded-merger-rates-never-make-an-infinite-empire-proof`: sha256 `868698c51d144053a58e52887ee474325a1877e87637784c9648d8cb2f82b5b3`
+
+Later the same day the claim page got one more credit, to partial results of A. Kriebel of October 2026. Nothing else changed.

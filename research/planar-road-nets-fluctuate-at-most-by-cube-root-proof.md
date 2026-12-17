@@ -15,7 +15,7 @@ requires: [proximity-network-routes-are-at-most-linear, planar-passage-times-flu
 
 and with probability `>= 1 - C/r` every shortest route stays within `C r^(2/3) (log r)^C` of the segment from `0` to `r e_1`.
 
-**Source.** [growth] = [`paper/growth.tex`](https://github.com/scottnarmstrong/FPP-fluctuations/blob/b2064d14d9cbde80b6406c311108ebe90cc466c4/paper/growth.tex) in the repository FPP-fluctuations. "Part 1" is `proximity-network-routes-are-at-most-linear` with its proof. It proves the bound without logarithm for bounded densities of unit range.
+**Source.** [growth] = [`paper/growth.tex`](https://github.com/scottnarmstrong/FPP-fluctuations/blob/b2064d14d9cbde80b6406c311108ebe90cc466c4/paper/growth.tex) in the repository FPP-fluctuations. "Part 1" is `proximity-network-routes-are-at-most-linear` with its proof. [growth] proves the bound without logarithm for bounded densities of unit range.
 The plan, the two-source coupling, the count of contacts, the gate and the recursion are theirs. We list for each statement there what changes. Labels in
 brackets are the labels in that file. Where we write "as there", the computation is the same after the changes named.
 

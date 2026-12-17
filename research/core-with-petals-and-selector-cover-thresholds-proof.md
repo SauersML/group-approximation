@@ -7,7 +7,7 @@ target: core-with-petals-and-selector-cover-thresholds
 requires: []
 ---
 
-Notation as on the page of the claim. Steps 1 to 5 write out, with constants, the example that Talagrand gives in the solution of Exercise 13.4.3 of the book of 2021. Steps 6 and 7 are the addition. Fix a real number `M_0 ≥ 1`.
+Notation as on the page of the claim. Steps 1 to 3 give, with our constants and for a slightly smaller class, the example of Exercise 13.4.3 in Talagrand's book of 2021. Steps 4 to 7 are the addition. Fix a real number `M_0 ≥ 1`.
 
 **The class.** Let `n` be a whole number with `n ≥ M_0 + 1`, and let `m` be a whole number with
 

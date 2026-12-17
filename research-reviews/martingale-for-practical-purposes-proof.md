@@ -44,5 +44,7 @@ Aldous's page was read. It asks to make sense of "it is practical to find a stop
 
 ## Names and versions on main
 
-- `martingale-for-practical-purposes`: sha256 `698056deaa1d3f1ccfd297ab69c5cee4df0938e01ffd6701110440e2706a425c`
+- `martingale-for-practical-purposes`: sha256 `cab99ea3377dfd218161cdfdd2c256a533d96d991d9fcadf2071b2862d521233`
 - `martingale-for-practical-purposes-proof`: sha256 `4b4e2356da05eb431a13556632d57a78cd18fa26f98661805ff9530635172290`
+
+Later the same day the claim page got one more credit, to partial results of A. Kriebel of October 2026. Nothing else changed.

@@ -26,5 +26,7 @@ No gap was found.
 
 ## Names and versions on main
 
-- `core-with-petals-and-selector-cover-thresholds`: sha256 `0634c5464294b57422b8085e6a3b2497340e62a84737c56326258d50a6152630`
-- `core-with-petals-and-selector-cover-thresholds-proof`: sha256 `51bd85c6fe54cada689fcfb6245d5d400686f74d36870c05893c3b20cbbdb7c8`
+- `core-with-petals-and-selector-cover-thresholds`: sha256 `0cc5b80c4ce832b795f3f47e1ceeb689a24ae44f641f879472c11ee2ca33cb6b`
+- `core-with-petals-and-selector-cover-thresholds-proof`: sha256 `40c192725eb6cad0f434d80978f06f873ca03111c28fe98d17a39b83022ac0d9`
+
+Later the same day one word changed on the claim page and the opening sentence of the proof page, which now says that Steps 1 to 3 are the example of the book and Steps 4 to 7 the addition. The reader has confirmed these two versions (0cc5b80c4ce8, 40c192725eb6).
