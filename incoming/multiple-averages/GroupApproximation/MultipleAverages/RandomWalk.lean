@@ -261,9 +261,9 @@ lemma tendsto_walk_zero (hκ : Subgroup.closure {g | κ {g} ≠ 0} = ⊤) {H : T
         integrable_of_bdd κ (C := ‖y‖ * ‖y‖) fun g => by
           refine (norm_inner_le_norm _ _).trans ?_
           rw [hπ]
-      rw [e, integral_sub (integrable_const _) (i1.const_mul _), integral_const_mul,
-        integral_inner (hi κ y), ← hT, hy, real_inner_self_eq_norm_sq, integral_const,
-        probReal_univ, one_smul, sub_self]
+      rw [e, integral_sub (integrable_const _) (i1.const_mul _), integral_const, probReal_univ,
+        one_smul, integral_const_mul, integral_inner (hi κ y), ← hT, hy,
+        real_inner_self_eq_norm_sq, sub_self]
     have i2 : Integrable (fun g => ‖π g y - y‖ ^ 2) κ :=
       integrable_of_bdd κ (C := (‖y‖ + ‖y‖) ^ 2) fun g => by
         rw [norm_pow, norm_norm]

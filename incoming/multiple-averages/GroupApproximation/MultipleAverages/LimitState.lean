@@ -51,7 +51,8 @@ lemma abs_integral_sub_le {α : Type*} [Countable α] [MeasurableSpace α]
     rw [integral_sub i (integrable_const _)]
     simp
   rw [e]
-  exact norm_integral_le_of_bdd m h
+  have h' : ∀ a, ‖K a - c‖ ≤ ε := h
+  exact norm_integral_le_of_bdd m h'
 
 section Limit
 
