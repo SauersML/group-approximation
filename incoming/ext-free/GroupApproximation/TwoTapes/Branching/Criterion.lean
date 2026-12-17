@@ -25,7 +25,8 @@ conjugates `D` into `A`, both the element and its inverse.  Then words in `y`, `
 that each of the two subgroups branches into the other.
 
 * `IsBranchingPair.tendsto_comm`: in every asymptotically multiplicative family the matrices of
-  any two elements of `A` asymptotically commute, and so do those of any two elements of `D`.
+  any two elements of `A` asymptotically commute.
+* `IsBranchingPair.tendsto_comm'`: the same for any two elements of `D`.
 * `IsBranchingPair.asympTrivial`: every element of the normal closure of `⁅A, A⁆` tends to `1`.
 * `IsBranchingPair.not_isHyperlinear`, `IsBranchingPair.not_isSofic`: if `A` is not abelian, `G`
   is neither hyperlinear nor sofic.
@@ -49,7 +50,8 @@ each other one conjugates `D` into `A`. -/
 def Branches (D A : Subgroup G) : Prop :=
   ∀ n : ℕ, ∃ r : Fin n → G, ∀ i j, i ≠ j → ∀ d ∈ D, (r i)⁻¹ * r j * d * ((r i)⁻¹ * r j)⁻¹ ∈ A
 
-/-- Conjugation by `g` and conjugation by `g⁻¹` both carry `D` into `A`. -/
+/-- Conjugation by `g` and conjugation by `g⁻¹` both carry `D`, the second subgroup, into `A`, the
+first one.  (In `Branches D A` the order is the other one: `D` branches into `A`.) -/
 def BothWays (A D : Subgroup G) (g : G) : Prop :=
   (∀ d ∈ D, g * d * g⁻¹ ∈ A) ∧ ∀ d ∈ D, g⁻¹ * d * g ∈ A
 
