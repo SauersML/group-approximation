@@ -34,7 +34,7 @@ the conjugator is trivial somewhere on it. Going around the orbit once from ther
 (`exists_short_period`).
 -/
 
-@[expose] public section
+@[expose] public noncomputable section
 
 set_option autoImplicit false
 

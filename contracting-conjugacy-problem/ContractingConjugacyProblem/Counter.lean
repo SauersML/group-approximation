@@ -36,7 +36,7 @@ turns this to `undo 0`, so the residue is forgotten, and `q` goes back to `o`.
 `isTripleSet_gens`. This stays true with the lamps of the file `Lamps.lean`.
 -/
 
-@[expose] public section
+@[expose] public noncomputable section
 
 set_option autoImplicit false
 

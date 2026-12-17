@@ -17,7 +17,7 @@ at `n` (`exists_group`). If the conjugacy problem is solvable, then it is also s
 `q x ^ n b'` (`computablePred_powers`), since the words for these elements can be computed from `n`.
 -/
 
-@[expose] public section
+@[expose] public noncomputable section
 
 set_option autoImplicit false
 
