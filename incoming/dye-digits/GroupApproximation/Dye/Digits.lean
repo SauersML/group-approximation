@@ -157,8 +157,11 @@ theorem ae_exists_pos_add_lt : ∀ᵐ x ∂haar, ∀ q : ℕ, ∃ n, pos n x + q
   have h1 := measureReal_le_pos_add_le measurePreserving_odometer (π := id) measurable_id
     odometer_apply n q
   simp only [id_eq] at h1
-  exact (measureReal_mono (s₂ := {x | 2 ^ n ≤ pos n x + q})
-    fun x hx ↦ not_lt.1 fun h ↦ hx ⟨n, h⟩).trans h1
+  have h2 : {x : ℤ_[2] | ¬ ∃ n, pos n x + q < 2 ^ n} ⊆ {x | 2 ^ n ≤ pos n x + q} := by
+    intro x hx
+    have hx' : ¬ ∃ n, pos n x + q < 2 ^ n := hx
+    exact not_lt.1 fun h ↦ hx' ⟨n, h⟩
+  exact (measureReal_mono h2).trans h1
 
 /-- **The orbits of the odometer.**  For almost every `x` the points `x + k` with `k ∈ ℤ` are the
 points whose digits differ from those of `x` in finitely many places. -/
