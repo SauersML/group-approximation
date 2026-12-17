@@ -7,8 +7,7 @@ import GroupApproximation.HopfDegreeOne.Loops
 
 `DegreeOneAnswer` follows from five statements, each proved in a file of its own, and
 `SmoothDegreeOneAnswer` from one more.  They are
-propositions here, so that this file shows that the parts fit before they are finished.  The file
-`Main` puts the proofs in.
+propositions here, so that one sees how the parts fit together.  The file `Main` puts the proofs in.
 -/
 
 namespace GroupApproximation.HopfDegreeOne

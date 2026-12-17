@@ -28,9 +28,10 @@ What the words mean here.
 
 What is not stated here.
 
-* The number `N` is not computed.  In dimensions 0, 1 and 2 every such map is a homotopy
-  equivalence, so `N` cannot be 0.  From dimension four on the answer is also no, but that has only
-  a written proof, in `research/degree-one-self-maps-need-not-be-equivalences-proof.md`.
+* The number `N`.  In dimensions 0, 1 and 2 every such map is a homotopy equivalence, so `N` cannot
+  be 0.  `N = 10` is enough, see `exists_degreeOne_not_homotopyEquivalence` in the file
+  `DimensionTen`.  From dimension four on the answer is also no, but that has only a written proof,
+  in `research/degree-one-self-maps-need-not-be-equivalences-proof.md`.
 * Kirby's list splits the problem, after Hausmann: (A) is `f` injective on the fundamental group;
   (B) if so, is `f` an isomorphism on `H_*(M; ℤ[π₁(M)])`.  The maps here fail (A), the half that
   Hausmann credits to Hopf.  Nothing is said about (B).
