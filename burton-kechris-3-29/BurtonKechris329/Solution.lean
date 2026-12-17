@@ -92,8 +92,8 @@ theorem problem_3_29 (Γ : Type) [Group Γ] [Countable Γ]
     (ν : Measure Y) [IsProbabilityMeasure ν] (a : PMPAction Γ μ) (b : PMPAction Γ ν)
     (ha : IsFree a) (hb : IsFree b) (hab : WeaklyContained a b) (h : IsTreeable a) :
     IsTreeable b := by
-  letI : MulAction Γ X := mulActionOf a
-  letI : MulAction Γ Y := mulActionOf b
+  let : MulAction Γ X := mulActionOf a
+  let : MulAction Γ Y := mulActionOf b
   have hμ : Invariant Γ μ := a.measurePreserving
   have hν : Invariant Γ ν := b.measurePreserving
   have hrX := measurableEmbedding_embeddingReal X

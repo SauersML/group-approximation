@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-import BurtonKechris329.Answer
+import BurtonKechris329.Solution
 import Mathlib
 
 /-!
@@ -14,18 +14,23 @@ Each definition of the shared block is tried on objects where the answer is know
 it holds and a case where it fails. So a definition that is accidentally always true or always false
 is caught. Nothing here is part of the compared statement, and nothing here is used in its proof.
 
-* `PMPAction`: the trivial action, and the action of a countable group on itself by multiplication
-  from the left, with the counting measure.
-* `IsFree`: holds for the action of a group on itself, fails for the trivial action of a group with
-  more than one element.
-* `WeaklyContained`: every action is weakly contained in itself. An action with a measurable set
-  that is neither null nor conull is not weakly contained in an action on a single point.
-* `IsTreeing`: the treeings of the action of a group on itself are exactly the trees whose vertices
-  are the elements of the group. For the trivial action the graph without edges is a treeing, and
-  the complete graph on two points is not.
-* `IsTreeable`: holds for the action of a countable group on itself. It fails for the exchange of two
-  points that no measurable set separates: a measurable set of edges is then empty or contains
-  loops.
+* `PMPAction`: the trivial action, and the action of a group on itself by multiplication from the
+  left, with the counting measure.
+* `IsFree`: holds for the action of a group on itself, for example of `ℤ`; fails for the trivial
+  action of a group with more than one element.
+* `WeaklyContained`: every action is weakly contained in itself. The action of a group on itself is
+  not weakly contained in a trivial action; for two elements this is the exchange of two points. An
+  action with a measurable set that is neither null nor conull is not weakly contained in an action
+  on a single point.
+* `IsTreeing`: the treeings of the action of a countable group on itself are exactly the trees whose
+  vertices are the elements of the group. The graph without edges fails, since it does not connect
+  the orbit. The complete graph fails for `ℤ/3`, since it has a cycle. For the trivial action the
+  graph without edges is a treeing, and the complete graph on two points is not.
+* `IsTreeable`: holds for every free action of a free group on a standard Borel space. It fails for
+  the exchange of two points that no measurable set separates: a measurable set of edges is then
+  empty or contains loops.
+
+A free action on a standard Borel space that is not treeable is not tested.
 -/
 
 set_option autoImplicit false
@@ -54,7 +59,7 @@ noncomputable def translation : PMPAction Γ (Measure.count : Measure Γ) where
   act_one := one_mul
   act_mul := mul_assoc
   measurePreserving g := by
-    haveI : MeasurableMul Γ :=
+    have : MeasurableMul Γ :=
       ⟨fun _ => Measurable.of_discrete, fun _ => Measurable.of_discrete⟩
     exact measurePreserving_mul_left Measure.count g
 
@@ -70,6 +75,11 @@ theorem isFree_translation (Γ : Type*) [Group Γ] [MeasurableSpace Γ] [Discret
     have hg' : g * x = 1 * x := Eq.trans hg (one_mul x).symm
     exact mul_right_cancel hg'
   exact h
+
+/-- For example, the action of `ℤ` on itself is free. -/
+example [MeasurableSpace (Multiplicative ℤ)] [DiscreteMeasurableSpace (Multiplicative ℤ)] :
+    IsFree (translation (Multiplicative ℤ)) :=
+  isFree_translation _
 
 /-- The trivial action of a group with more than one element is not free. -/
 theorem not_isFree_trivialAction (Γ : Type*) [Group Γ] [Nontrivial Γ] {X : Type*}
@@ -100,6 +110,44 @@ theorem image_one (a : PMPAction Γ μ) (A : Set X) : a.act 1 '' A = A := by
     rw [a.act_one]
     exact hy
   · exact fun hx => ⟨x, hx, a.act_one x⟩
+
+/-- The action of a group with more than one element on itself is not weakly contained in a trivial
+action: some `g` moves the point `1` away from itself, and a trivial action moves nothing. For a group
+with two elements this is the exchange of two points. -/
+theorem not_weaklyContained_trivialAction [Nontrivial Γ] [MeasurableSpace Γ]
+    [DiscreteMeasurableSpace Γ] (ν : Measure X) :
+    ¬ WeaklyContained (translation Γ) (trivialAction Γ ν) := by
+  classical
+  intro h
+  obtain ⟨g, hg⟩ := exists_ne (1 : Γ)
+  have hε : (0 : ℝ) < 1 / 2 := by norm_num
+  obtain ⟨B, _, hB⟩ := h 1 (fun _ => {1}) (fun _ => MeasurableSet.singleton 1) {1, g} _ hε
+  have e1 : (translation Γ).act g '' {1} ∩ {1} = ∅ := by
+    refine Set.eq_empty_iff_forall_notMem.2 ?_
+    rintro _ ⟨⟨y, hy, rfl⟩, hy'⟩
+    have h1 : y = 1 := hy
+    have h2 : g * y = 1 := hy'
+    rw [h1, mul_one] at h2
+    exact hg h2
+  have e2 : (translation Γ).act 1 '' {1} ∩ {1} = {1} := by
+    rw [image_one, Set.inter_self]
+  have e3 : ∀ u : Γ, (trivialAction Γ ν).act u '' B 0 ∩ B 0 = B 0 := by
+    intro u
+    have e : (trivialAction Γ ν).act u '' B 0 = B 0 := Set.image_id (B 0)
+    rw [e, Set.inter_self]
+  have e4 : (Measure.count : Measure Γ).real {1} = 1 := by
+    rw [measureReal_def, Measure.count_singleton, ENNReal.toReal_one]
+  have h1 : |(Measure.count : Measure Γ).real ((translation Γ).act g '' {1} ∩ {1})
+      - ν.real ((trivialAction Γ ν).act g '' B 0 ∩ B 0)| < 1 / 2 :=
+    hB g (Finset.mem_insert_of_mem (Finset.mem_singleton_self g)) 0 0
+  have h2 : |(Measure.count : Measure Γ).real ((translation Γ).act 1 '' {1} ∩ {1})
+      - ν.real ((trivialAction Γ ν).act 1 '' B 0 ∩ B 0)| < 1 / 2 :=
+    hB 1 (Finset.mem_insert_self 1 {g}) 0 0
+  rw [e1, e3, measureReal_empty] at h1
+  rw [e2, e3, e4] at h2
+  have h3 := (abs_lt.1 h1).1
+  have h4 := (abs_lt.1 h2).2
+  linarith
 
 /-- An action with a measurable set that is neither null nor conull is not weakly contained in an
 action on a single point. -/
@@ -186,6 +234,69 @@ example [Nontrivial Γ] : ¬ IsTreeing (translation Γ) ⊥ := by
   exact (SimpleGraph.bot_adj g z).1 hz
 
 end Translation
+
+/-- The complete graph on three points has a cycle. -/
+theorem exists_isCycle_top {X : Type*} {a b c : X} (hab : a ≠ b) (hbc : b ≠ c) (hca : c ≠ a) :
+    ∃ w : (⊤ : SimpleGraph X).Walk a a, w.IsCycle := by
+  have h1 : (⊤ : SimpleGraph X).Adj a b := (SimpleGraph.top_adj a b).2 hab
+  have h2 : (⊤ : SimpleGraph X).Adj b c := (SimpleGraph.top_adj b c).2 hbc
+  have h3 : (⊤ : SimpleGraph X).Adj c a := (SimpleGraph.top_adj c a).2 hca
+  refine ⟨.cons h1 (.cons h2 (.cons h3 .nil)),
+    (SimpleGraph.Walk.cons_isCycle_iff _ _).2 ⟨?_, ?_⟩⟩
+  · rw [SimpleGraph.Walk.cons_isPath_iff, SimpleGraph.Walk.cons_isPath_iff]
+    refine ⟨⟨SimpleGraph.Walk.IsPath.nil, ?_⟩, ?_⟩
+    · simp [hca]
+    · simp [hbc, hab.symm]
+  · simp [Sym2.eq_iff, hab, hbc, hca.symm]
+
+/-- The complete graph is not a treeing of the action of a group on itself if the group has at least
+three elements. -/
+theorem not_isTreeing_top {Γ : Type*} [Group Γ] [MeasurableSpace Γ] [DiscreteMeasurableSpace Γ]
+    {a b c : Γ} (hab : a ≠ b) (hbc : b ≠ c) (hca : c ≠ a) : ¬ IsTreeing (translation Γ) ⊤ := by
+  intro h
+  obtain ⟨w, hw⟩ := exists_isCycle_top hab hbc hca
+  exact Measure.ae_count_iff.1 h.no_cycle a w hw
+
+/-- For example, the complete graph is not a treeing of the action of `ℤ/3` on itself. -/
+example [MeasurableSpace (Multiplicative (ZMod 3))]
+    [DiscreteMeasurableSpace (Multiplicative (ZMod 3))] :
+    ¬ IsTreeing (translation (Multiplicative (ZMod 3))) ⊤ := by
+  have h : ∀ i j : ZMod 3, i ≠ j → Multiplicative.ofAdd i ≠ Multiplicative.ofAdd j :=
+    fun _ _ hij e => hij (Multiplicative.ofAdd.injective e)
+  exact not_isTreeing_top (h 0 1 (by decide)) (h 1 2 (by decide)) (h 2 0 (by decide))
+
+/-! ## Free groups -/
+
+/-- In an action of a free group the steps along the elements of the basis form a word treeing. -/
+theorem isWordTreeing_basis {S X : Type*} [MeasurableSpace X] (μ : Measure X)
+    [MulAction (FreeGroup S) X] :
+    IsWordTreeing μ fun (_ : X) (g : FreeGroup S) => ∃ s, FreeGroup.of s = g := by
+  refine ⟨fun g => meas_const _, ?_, Filter.Eventually.of_forall fun x g => ?_⟩
+  · refine IsForest.of_cocycle (P := fun _ _ => True)
+      ⟨fun _ => trivial, fun _ _ => trivial, fun _ => trivial⟩
+      (σ := fun _ g => FreeGroup.map FreeGroup.of g) ⟨fun {_ g h} _ _ => map_mul _ g h⟩ ?_
+    rintro _ _ ⟨s, rfl⟩
+    exact ⟨trivial, FreeGroup.map.of⟩
+  · induction g using FreeGroup.induction_on generalizing x with
+    | one => exact (isSubrel_gen _).one x
+    | of s => exact Gen.edge ⟨s, rfl⟩
+    | inv_of s ih =>
+      have h := (isSubrel_gen _).inv (ih ((FreeGroup.of s)⁻¹ • x))
+      rwa [smul_inv_smul] at h
+    | mul g h hg hh => exact (isSubrel_gen _).mul (hh x) (hg _)
+
+/-- Every free action of a free group with a countable basis is treeable. For a basis with one element
+these are the free actions of `ℤ`. -/
+theorem isTreeable_freeGroup {S X : Type*} [Countable S] [MeasurableSpace X] [StandardBorelSpace X]
+    {μ : Measure X} (a : PMPAction (FreeGroup S) μ) (ha : IsFree a) : IsTreeable a := by
+  let : MulAction (FreeGroup S) X := mulActionOf a
+  have hμ : Invariant (FreeGroup S) μ := a.measurePreserving
+  have hr := measurableEmbedding_embeddingReal X
+  obtain ⟨h1, h2, h3⟩ :=
+    treeing_graphOf hμ hr.measurable hr.injective ha (isWordTreeing_basis μ)
+  exact ⟨graphOf (fun (_ : X) (g : FreeGroup S) => ∃ s, FreeGroup.of s = g), h1, h2, h3⟩
+
+/-! ## The trivial action -/
 
 /-- For the trivial action the graph without edges is a treeing. -/
 theorem isTreeing_trivialAction (Γ : Type*) [Group Γ] {X : Type*} [MeasurableSpace X]

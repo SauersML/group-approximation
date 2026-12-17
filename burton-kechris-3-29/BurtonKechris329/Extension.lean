@@ -309,6 +309,9 @@ theorem exists_limit_measure [IsProbabilityMeasure ν] (hact : ∀ g : G, Measur
     have e : (fun j => ν {y | (y, conf (K j) y) ∈ s ∪ t})
         = fun j => ν {y | (y, conf (K j) y) ∈ s} + ν {y | (y, conf (K j) y) ∈ t} := by
       funext j
+      have e1 : {y | (y, conf (K j) y) ∈ s ∪ t}
+          = {y | (y, conf (K j) y) ∈ s} ∪ {y | (y, conf (K j) y) ∈ t} := Set.ext fun _ => Iff.rfl
+      rw [e1]
       refine measure_union (Set.disjoint_left.2 fun y hy hy' => ?_) (hmeas j t ht)
       exact Set.disjoint_left.1 hst hy hy'
     rw [e]

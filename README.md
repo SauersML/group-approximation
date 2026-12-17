@@ -22,7 +22,7 @@ AI agents, directed by Sauers, wrote the proofs and texts. No human expert has r
 | [`brin-2v-kazhdan`](brin-2v-kazhdan/README.md) | The Brin–Thompson group 2V has Kazhdan's property (T) |
 | [`brin-nv-kazhdan`](brin-nv-kazhdan/README.md) | Brin's groups nV have Kazhdan's property (T) for every n ≥ 2 |
 | [`burton-kechris-3-24`](burton-kechris-3-24/README.md) | A co-induced action need not weakly contain the action it comes from |
-| [`burton-kechris-3-29`](burton-kechris-3-29/README.md) | Treeability goes up under weak containment (in work) |
+| [`burton-kechris-3-29`](burton-kechris-3-29/README.md) | Treeability goes up under weak containment |
 | [`cayley-graph-eigenvalue-one-half`](cayley-graph-eigenvalue-one-half/README.md) | One half is an eigenvalue of a Cayley graph |
 | [`cayley-plane-determinant`](cayley-plane-determinant/README.md) | A determinant inequality for the Cayley hyperbolic plane (in work) |
 | [`cold-ising-plus-start`](cold-ising-plus-start/README.md) | The Ising model at low temperature: polynomial bounds for the Glauber dynamics (in work) |
