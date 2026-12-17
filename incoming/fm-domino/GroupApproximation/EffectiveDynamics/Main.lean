@@ -21,8 +21,9 @@ is no (`question_5_2_no`). An effective system may live on any recursively compa
 computable metric space; it need not have dimension zero.
 
 Theorem A of the first paper gives the answer no for the groups with *undecidable* domino problem.
-The theorem here is about the case that they leave open, and its proof does not use Theorem A. We
-found no earlier answer for this case. No human expert has reviewed this.
+For these groups the answer is theirs, and the proof here is another one that does not use Theorem A.
+The infinite groups with *decidable* domino problem are the case that they leave open. We found no
+earlier answer for this case. No human expert has reviewed this.
 
 **The proof for an infinite group.** The subshifts of `Tower.lean` carry flags and, for every
 machine that never stops, a bit. In a point of the inverse limit in which the flag `1` stands at

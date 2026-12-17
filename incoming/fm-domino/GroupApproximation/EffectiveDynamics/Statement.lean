@@ -18,10 +18,9 @@ Question 8.12, page 38, verbatim:
 **The answer.** For a group with decidable word problem it is yes if the group is finite and no
 if it is infinite; the domino problem plays no role. Theorem A of the first paper gives the
 answer no for groups with *undecidable* domino problem. The question above is about the groups
-that are left, "such as `ℤ`"; the authors write (Section 2) that "to our current knowledge, the only
-finitely generated groups known to have decidable domino problem are the virtually free groups". So
-the infinite virtually free groups are the known groups for which the answer below is not in that
-paper. We found no earlier answer for them. No human expert has reviewed this.
+that are left, "such as `ℤ`". All infinite virtually free groups are among them ([BP], Section 2).
+We found no earlier answer for infinite groups with decidable domino problem. No human expert has
+reviewed this.
 
 This file contains the definitions and the statement only, with the printed words beside them.
 "[BP]" is the first paper, "[BCR]" the second one.
