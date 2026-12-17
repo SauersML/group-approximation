@@ -19,9 +19,6 @@ namespace Height
 theorem val_injective : Function.Injective (val : Height n p → Fin (n + 2) → ℤ) :=
   fun _ _ ↦ Height.ext
 
-theorem le_def {h g : Height n p} : h ≤ g ↔ ∀ i, h.val i ≤ g.val i :=
-  Iff.rfl
-
 @[simp]
 theorem shift_val (u : ℤ) (h : Height n p) (i : Fin (n + 2)) :
     (h.shift u).val i = h.val i + 2 * u :=

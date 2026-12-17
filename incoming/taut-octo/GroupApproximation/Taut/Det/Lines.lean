@@ -82,10 +82,10 @@ def rmulIsometry (c : K) (hc : ‖c‖ = 1) : V K m →ₗᵢ[ℝ] V K m where
   toFun x := rmul x c
   map_add' x y := by
     ext i
-    simp [add_mul]
+    exact add_mul (x i) (y i) c
   map_smul' r x := by
     ext i
-    simp
+    exact smul_mul_assoc r (x i) c
   norm_map' x := by
     change ‖rmul x c‖ = ‖x‖
     rw [norm_rmul, hc, mul_one]

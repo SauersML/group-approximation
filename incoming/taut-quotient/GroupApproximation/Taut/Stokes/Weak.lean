@@ -118,7 +118,7 @@ theorem integral_fderiv_adj_eq_zero {C D : ℝ≥0} {Q : E → E} (hQ : Lipschit
   have h4 : ∫ x in tsupport ψ, fderiv ℝ ψ x (adj (fderiv ℝ Q x) w) ∂μ =
       ∫ x, fderiv ℝ ψ x (adj (fderiv ℝ Q x) w) ∂μ := by
     refine setIntegral_eq_integral_of_forall_compl_eq_zero fun x hx ↦ ?_
-    rw [fderiv_of_notMem_tsupport hx, zero_apply]
+    rw [fderiv_of_notMem_tsupport ℝ hx, zero_apply]
   rw [← h4, h3]
 
 /-! ### The formula on the whole space -/
@@ -157,7 +157,7 @@ theorem stokes_global (hQ : LipschitzWith C Q) (hξ : ContDiff ℝ 1 ξ) (hξs :
   have hχ' : Continuous (fderiv ℝ χ) := hχ.continuous_fderiv one_ne_zero
   have hξ' : Continuous (fderiv ℝ ξ) := hξ.continuous_fderiv one_ne_zero
   have hχ0 : ∀ x ∉ tsupport χ, χ x = 0 := fun x hx ↦ image_eq_zero_of_notMem_tsupport hx
-  have hχ'0 : ∀ x ∉ tsupport χ, fderiv ℝ χ x = 0 := fun x hx ↦ fderiv_of_notMem_tsupport hx
+  have hχ'0 : ∀ x ∉ tsupport χ, fderiv ℝ χ x = 0 := fun x hx ↦ fderiv_of_notMem_tsupport ℝ hx
   have hf : Integrable (fun x ↦ χ x * ((fderiv ℝ Q x).det * divergence ξ (Q x))) μ := by
     refine integrable_comp_fderiv hQ (G := fun p ↦ χ p.2 * (p.1.det * divergence ξ (Q p.2)))
       ?_ hK fun A x hx ↦ ?_
@@ -197,15 +197,17 @@ theorem stokes_global (hQ : LipschitzWith C Q) (hξ : ContDiff ℝ 1 ξ) (hξs :
     refine integrable_comp_fderiv hQ (G := fun p ↦ (coord j (ξ (Q p.2)) • fderiv ℝ χ p.2 +
       χ p.2 • (coord j).comp ((fderiv ℝ ξ (Q p.2)).comp p.1))
         (adj p.1 (Module.finBasis ℝ E j))) ?_ hK fun A x hx ↦ ?_
-    · refine Continuous.clm_apply (Continuous.add (Continuous.smul ?_ ?_) (Continuous.smul ?_ ?_))
+    · have k1 : Continuous fun p : (E →L[ℝ] E) × E ↦ coord j (ξ (Q p.2)) • fderiv ℝ χ p.2 :=
+        ((coord j).continuous.comp (hξ.continuous.comp (hQc.comp continuous_snd))).smul
+          (hχ'.comp continuous_snd)
+      have k2 : Continuous fun p : (E →L[ℝ] E) × E ↦
+          χ p.2 • (coord j).comp ((fderiv ℝ ξ (Q p.2)).comp p.1) :=
+        (hχ.continuous.comp continuous_snd).smul
+          (continuous_const.clm_comp
+            ((hξ'.comp (hQc.comp continuous_snd)).clm_comp continuous_fst))
+      exact (k1.add k2).clm_apply
         ((continuous_adj.comp continuous_fst).clm_apply continuous_const)
-      · exact (coord j).continuous.comp (hξ.continuous.comp (hQc.comp continuous_snd))
-      · exact hχ'.comp continuous_snd
-      · exact hχ.continuous.comp continuous_snd
-      · exact continuous_const.clm_comp
-          ((hξ'.comp (hQc.comp continuous_snd)).clm_comp continuous_fst)
-    · simp only [hχ0 x hx, hχ'0 x hx, smul_zero, zero_smul, add_zero,
-        zero_apply]
+    · simp only [hχ0 x hx, hχ'0 x hx, smul_zero, zero_smul, add_zero, zero_apply]
   have hzero : ∀ j, ∫ x, (coord j (ξ (Q x)) • fderiv ℝ χ x +
       χ x • (coord j).comp ((fderiv ℝ ξ (Q x)).comp (fderiv ℝ Q x)))
         (adj (fderiv ℝ Q x) (Module.finBasis ℝ E j)) ∂μ = 0 := by
@@ -295,8 +297,7 @@ theorem weakStokes : WeakStokes μ := by
       have c : η (Q x) • ξ (Q x) = ξ (Q x) := (hζξ x hx).eq_of_nhds
       simp only [pull]
       rw [← b, c, a]
-    · rw [fderiv_of_notMem_tsupport hx, zero_apply,
-        zero_apply]
+    · rw [fderiv_of_notMem_tsupport ℝ hx, zero_apply, zero_apply]
   rw [hf, hg]
   exact ⟨h1, h2, h3⟩
 

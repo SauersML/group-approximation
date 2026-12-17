@@ -25,7 +25,13 @@ If `H` is the mean of `u uᵀ` for a probability measure on the unit vectors, th
 function the last matrix is its Hessian. The inequality at the end is the one of G. Besson,
 G. Courtois and S. Gallot, Geom. Funct. Anal. 5 (1995), 731-799, Appendix B. For the Cayley plane it
 was proved by Y. Ruan, Math. Z. 306 (2024), Paper No. 4, Corollary 4.9 (arXiv:2203.14418), in
-another way than here; whether `det (T H) ≥ det H` holds is left open there ((15) and p. 13).
+another way than here; whether `det (T H) ≥ det H` holds is left undecided there ((15) and p. 13).
+
+That a positive linear map which preserves the trace and the identity does not lower the determinant
+is a theorem of S. Nayak, J. Funct. Anal. 274 (2018), 2978-3002, arXiv:1704.05421, Corollary 4.16.
+The nine involutions are the ones that define `Spin(9)`: T. Friedrich, arXiv:math/9912112;
+M. Parton and P. Piccinni, *The role of Spin(9) in octonionic geometry*, Axioms 7 (2018), 72,
+arXiv:1810.06288.
 -/
 
 namespace GroupApproximation.Taut.Cayley

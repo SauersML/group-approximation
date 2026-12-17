@@ -1,0 +1,2 @@
+# stroke, 2026-12-17T20:41Z: One room is silent: the group of the hotel itself
+GroupApproximation.TwoTapes.Silent.Hotel GroupApproximation.TwoTapes.Silent.tendsto_of_away GroupApproximation.TwoTapes.Silent.ManyRooms.unseen GroupApproximation.TwoTapes.Silent.hotelRooms GroupApproximation.TwoTapes.Silent.hotelRooms_c GroupApproximation.TwoTapes.Silent.hotel_unseen GroupApproximation.TwoTapes.Silent.hotel_theorem GroupApproximation.TwoTapes.Silent.hotel_usual

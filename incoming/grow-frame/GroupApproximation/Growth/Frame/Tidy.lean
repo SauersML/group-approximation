@@ -169,12 +169,20 @@ theorem semi_tidyRule (hN : 0 < N) (t : ℝ) (G : Front → ℝ) (h : TidyFront 
 theorem jump_tidyRule (hN : 0 < N) (h g : TidyFront N) :
     (tidyRule N m hN a b p q k).jump h g = (boxRule N m a b p q k).jump h.1 g.1 := by
   unfold Rings.jump
-  classical exact sum_congr rfl fun i _ ↦ if_congr Subtype.ext_iff rfl rfl
+  refine sum_congr rfl fun i _ ↦ ?_
+  by_cases e : (tidyRule N m hN a b p q k).move i h = g
+  · exact (if_pos e).trans (if_pos (congrArg Subtype.val e)).symm
+  · have e' : ¬((tidyRule N m hN a b p q k).move i h).1 = g.1 := fun i ↦ e (Subtype.ext i)
+    exact (if_neg e).trans (if_neg e').symm
 
 theorem leave_tidyRule (hN : 0 < N) (h : TidyFront N) :
     (tidyRule N m hN a b p q k).leave h = (boxRule N m a b p q k).leave h.1 := by
   unfold Rings.leave
-  classical exact sum_congr rfl fun i _ ↦ if_congr Subtype.ext_iff rfl rfl
+  refine sum_congr rfl fun i _ ↦ ?_
+  by_cases e : (tidyRule N m hN a b p q k).move i h = h
+  · exact (if_pos e).trans (if_pos (congrArg Subtype.val e)).symm
+  · have e' : ¬((tidyRule N m hN a b p q k).move i h).1 = h.1 := fun i ↦ e (Subtype.ext i)
+    exact (if_neg e).trans (if_neg e').symm
 
 /-- The adjoint on all fronts is the adjoint on these fronts. -/
 theorem isAdjoint_tidyRule (hN : 0 < N) {μ : Front → ℝ} {p' q' k' c : ℝ}

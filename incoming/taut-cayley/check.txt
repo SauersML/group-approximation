@@ -1,4 +1,4 @@
-# taut-cayley, 2026-12-17T20:14Z: Rigidity: the matrices of the Cayley plane and the determinant inequality
+# taut-cayley, 2026-12-17T20:41Z: Rigidity: the matrices of the Cayley plane and the determinant inequality
 GroupApproximation.Taut.Cayley.Exist GroupApproximation.Taut.Cayley.nineExist
 GroupApproximation.Taut.Cayley.Map GroupApproximation.Taut.Cayley.cayleyMatrices
 GroupApproximation.Taut.Cayley.Mean GroupApproximation.Taut.Cayley.mean_hessian

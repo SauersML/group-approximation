@@ -1,0 +1,4 @@
+# strict-cat, 2026-12-17T20:41Z: Strict infinity-categories without identities (Henry's definition), and two crossing bars in one, first build
+GroupApproximation.StrictCat.Cat Simpson.NUCat.TrivFib.pullback Simpson.NUCat.TrivFib.fibrant Simpson.NUCat.FinPoly.lift Simpson.NUCat.anodyne_arrow Simpson.NUCat.point_not_fibrant Simpson.NUCat.one_fibrant
+GroupApproximation.StrictCat.CatMathlib Simpson.NUCat.isPullback
+GroupApproximation.StrictCat.TwoBars TwoBars.InfCat.loop TwoBars.InfCat.loop_exists TwoBars.InfCat.bars_commute TwoBars.oneEach_bars

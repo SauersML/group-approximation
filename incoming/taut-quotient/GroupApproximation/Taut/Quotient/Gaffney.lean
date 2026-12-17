@@ -33,7 +33,7 @@ theorem continuous_exactDensity (hL : Continuous fun y => (L y : E →L[ℝ] E))
 
 omit [FiniteDimensional ℝ E] in
 theorem exactDensity_eq_zero {ξ : E → E} {z : E} (hz : z ∉ tsupport ξ) : exactDensity L ξ z = 0 := by
-  rw [exactDensity, Stokes.divergence, fderiv_of_notMem_tsupport hz, ContinuousLinearMap.coe_zero,
+  rw [exactDensity, Stokes.divergence, fderiv_of_notMem_tsupport ℝ hz, ContinuousLinearMap.toLinearMap_zero,
     map_zero, mul_zero]
 
 omit [FiniteDimensional ℝ E] in

@@ -162,7 +162,7 @@ theorem integral_sph_frac (hN : 2 ≤ n * Module.finrank ℝ K) (g : hypGroup K 
   have hl : ContinuousOn (fun x : V K n => Real.log ‖den g x‖) (closedBall 0 1) := by
     refine ContinuousOn.log ?_ fun x hx =>
       norm_ne_zero_iff.2 (den_ne_zero g (mem_closedBall_zero_iff.1 hx))
-    exact (continuous_den.comp (continuous_const.prodMk continuous_id)).norm.continuousOn
+    exact (continuous_den_uncurry.comp (continuous_const.prodMk continuous_id)).norm.continuousOn
   have hFg : ContinuousOn (fun x : V K n => F (frac g x)) (closedBall 0 1) :=
     hF.comp (continuousOn_frac_right g) hmaps
   have hc : ∀ c : ℝ, ContinuousOn
@@ -241,7 +241,7 @@ theorem integral_visual0 {f : Bdry K n → ℝ} (hf : Continuous f) :
   rfl
 
 theorem continuous_buse_left (y : Hyp K n) : Continuous fun ξ : Bdry K n => buse ξ y :=
-  (continuous_buse (K := K) (n := n)).comp (f := fun ξ => (ξ, y))
+  (continuous_buse (K := K) (n := n)).comp' (f := fun ξ => (ξ, y))
     (continuous_id.prodMk continuous_const)
 
 theorem integral_visual (y : Hyp K n) (f : Bdry K n → ℝ) :

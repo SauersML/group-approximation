@@ -34,7 +34,7 @@ theorem continuous_mulVec_lift :
   (Units.continuous_val.comp (continuous_subtype_val.comp continuous_fst)).matrix_mulVec
     (continuous_lift.comp continuous_snd)
 
-theorem continuous_den : Continuous fun p : hypGroup K n × V K n => den p.1 p.2 :=
+theorem continuous_den_uncurry : Continuous fun p : hypGroup K n × V K n => den p.1 p.2 :=
   (continuous_apply 0).comp continuous_mulVec_lift
 
 theorem continuousOn_frac :
@@ -43,7 +43,7 @@ theorem continuousOn_frac :
       (p.1.1.1 *ᵥ lift p.2) i.succ * (den p.1 p.2)⁻¹) {p | ‖p.2‖ ≤ 1} := by
     refine continuousOn_pi.2 fun i => ?_
     refine ((continuous_apply i.succ).comp continuous_mulVec_lift).continuousOn.mul ?_
-    exact continuous_den.continuousOn.inv₀ fun p hp => den_ne_zero p.1 hp
+    exact continuous_den_uncurry.continuousOn.inv₀ fun p hp => den_ne_zero p.1 hp
   exact (PiLp.continuous_toLp 2 fun _ : Fin n => K).comp_continuousOn h
 
 theorem continuousOn_frac_right (g : hypGroup K n) :
@@ -134,7 +134,7 @@ noncomputable def rmulB : V K n →L[ℝ] K →L[ℝ] V K n :=
 @[simp] theorem rmulB_apply (x : V K n) (c : K) : rmulB x c = rmul x c := by
   rw [rmulB, LinearMap.mkContinuous₂_apply, LinearMap.mk₂_apply]
 
-theorem inv_eq_smul_star {a : K} (ha : a ≠ 0) : a⁻¹ = (‖a‖ ^ 2)⁻¹ • star a := by
+theorem inv_eq_smul_star_of_ne {a : K} (ha : a ≠ 0) : a⁻¹ = (‖a‖ ^ 2)⁻¹ • star a := by
   have h : ‖a‖ ^ 2 ≠ 0 := pow_ne_zero 2 (norm_ne_zero_iff.2 ha)
   refine inv_eq_of_mul_eq_one_right ?_
   rw [mul_smul_comm, mul_star_self_eq, smul_smul, inv_mul_cancel₀ h, one_smul]
@@ -152,7 +152,7 @@ theorem contDiff_affAct (g : hypGroup K n) {m : WithTop ℕ∞} : ContDiff ℝ m
 theorem frac_eq (g : hypGroup K n) {x : V K n} (hx : den g x ≠ 0) :
     frac g x = (‖den g x‖ ^ 2)⁻¹ • rmul (affAct g x).2 (star (den g x)) := by
   have h : frac g x = rmul (affAct g x).2 (den g x)⁻¹ := rfl
-  rw [h, inv_eq_smul_star hx, ← rmulB_apply, map_smul, rmulB_apply]
+  rw [h, inv_eq_smul_star_of_ne hx, ← rmulB_apply, map_smul, rmulB_apply]
 
 theorem contDiffAt_frac (g : hypGroup K n) {m : WithTop ℕ∞} {x : V K n} (hx : den g x ≠ 0) :
     ContDiffAt ℝ m (frac g) x := by
@@ -172,7 +172,7 @@ theorem contDiffAt_frac (g : hypGroup K n) {m : WithTop ℕ∞} {x : V K n} (hx 
   rw [frac_eq g hy, rmulB_apply, starCLM_apply]
 
 /-- Each element of the group acts by a smooth map, on a neighbourhood of the closed ball. -/
-theorem contDiffOn_frac (g : hypGroup K n) {m : WithTop ℕ∞} :
+theorem contDiffOn_frac_closedBall (g : hypGroup K n) {m : WithTop ℕ∞} :
     ContDiffOn ℝ m (frac g) (Metric.closedBall 0 1) := fun _ hx =>
   (contDiffAt_frac g (den_ne_zero g (mem_closedBall_zero_iff.1 hx))).contDiffWithinAt
 

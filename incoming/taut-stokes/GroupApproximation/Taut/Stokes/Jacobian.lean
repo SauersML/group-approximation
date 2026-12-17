@@ -17,6 +17,11 @@ space that are equal outside `K`. So they have the same image of `K`, and by the
 highest coefficient of the polynomial `det (1 + t DQ)` in `t`, hence a fixed combination of its
 values at finitely many small `t` (`exists_det_eq_sum`). No smoothing and no second derivative is
 needed.
+
+The idea to compare volumes along `x + t Q x`, where they are polynomials in `t`, is that of
+J. Milnor, *Analytic proofs of the "hairy ball theorem" and the Brouwer fixed point theorem*,
+Amer. Math. Monthly 85 (1978), 521-524, and of C. A. Rogers, *A less strange version of Milnor's
+proof of Brouwer's fixed-point theorem*, Amer. Math. Monthly 87 (1980), 525-527.
 -/
 
 set_option autoImplicit false

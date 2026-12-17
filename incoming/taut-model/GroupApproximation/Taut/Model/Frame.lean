@@ -56,9 +56,8 @@ theorem det_pos_of_inner_pos {A : E →L[ℝ] E} (h : ∀ v ≠ 0, 0 < ⟪A v, v
     rw [sub_zero, zero_smul, one_smul, add_zero]
     exact LinearMap.det_id
   by_contra hn
-  have h4 := intermediate_value_Icc' (zero_le_one (α := ℝ)) hc.continuousOn
-  rw [h2, h3] at h4
-  obtain ⟨t, ht, h5⟩ := h4 ⟨not_lt.1 hn, zero_le_one⟩
+  obtain ⟨t, ht, h5⟩ := intermediate_value_Icc' (zero_le_one : (0 : ℝ) ≤ 1) hc.continuousOn
+    ⟨h2.le.trans (not_lt.1 hn), zero_le_one.trans h3.ge⟩
   exact h1 t ht h5
 
 end Positive
@@ -126,10 +125,8 @@ theorem hasFDerivAt_frac_boost_inv (p : Hyp K n) :
     rw [rmulB_apply, rmul_frac _ hy, hT]
   have h4 := h1.unique (h2.congr_of_eventuallyEq h3)
   have hdp : den (boost p)⁻¹ (p : V K n) = c⁻¹ • (1 : K) := by
-    rw [hd, hdot_self, hn]
-    match_scalars
-    field_simp
-    ring
+    have h : c • ((1 : K) - (1 - c⁻¹ ^ 2) • (1 : K)) = (c * c⁻¹ * c⁻¹) • (1 : K) := by module
+    rw [hd, hdot_self, hn, h, mul_inv_cancel₀ hc0.ne', one_mul]
   refine hF.congr_fderiv ?_
   ext1 v
   have h5 := congrArg (fun A : V K n →L[ℝ] V K n => A v) h4
@@ -146,8 +143,7 @@ theorem ch_chart (y : V K n) : ch (chart y : V K n) = √(1 + ‖y‖ ^ 2) := by
   have h1 : 1 - ‖(chart y : V K n)‖ ^ 2 = (1 + ‖y‖ ^ 2)⁻¹ := by
     rw [val_chart, norm_smul, mul_pow, norm_inv, inv_pow,
       Real.norm_of_nonneg (Real.sqrt_nonneg _), Real.sq_sqrt h0.le]
-    field_simp
-    ring
+    linear_combination (-1 : ℝ) * mul_inv_cancel₀ h0.ne'
   rw [ch, h1, Real.sqrt_inv, inv_inv]
 
 theorem chart_symm_apply (x : Hyp K n) : chart.symm x = ch (x : V K n) • (x : V K n) := by
@@ -159,26 +155,25 @@ theorem hasFDerivAt_val_chart (y : V K n) {s : ℝ} (hs : s = √(1 + ‖y‖ ^ 
     HasFDerivAt (fun z : V K n => (chart z : V K n))
       (s⁻¹ • ContinuousLinearMap.id ℝ (V K n) - (s⁻¹ ^ 3) • rankOne y) y := by
   have h0 : 0 < 1 + ‖y‖ ^ 2 := by positivity
-  have hs0 : 0 < s := hs ▸ Real.sqrt_pos.2 h0
   have h1 : HasFDerivAt (fun z : V K n => 1 + ‖z‖ ^ 2) ((2 : ℝ) • innerSL ℝ y) y := by
-    have h := (hasFDerivAt_one_sub_norm_sq y).const_sub 2
+    have h : HasFDerivAt (fun z : V K n => 2 - (1 - ‖z‖ ^ 2)) (-((-2 : ℝ) • innerSL ℝ y)) y :=
+      (hasFDerivAt_one_sub_norm_sq y).const_sub 2
     have h' : (fun z : V K n => 2 - (1 - ‖z‖ ^ 2)) = fun z => 1 + ‖z‖ ^ 2 := by
       funext z
       ring
     rwa [h', neg_smul, neg_neg] at h
   have h2 := h1.sqrt h0.ne'
-  have h3 := (hasDerivAt_inv (x := √(1 + ‖y‖ ^ 2)) (hs ▸ hs0.ne')).comp_hasFDerivAt y h2
+  have h3 := (hasDerivAt_inv (Real.sqrt_pos.2 h0).ne').comp_hasFDerivAt y h2
   have h4 := h3.smul (hasFDerivAt_id (𝕜 := ℝ) y)
-  refine (h4.congr_of_eventuallyEq (Filter.Eventually.of_forall fun z => val_chart z)).congr_fderiv
-    ?_
+  have h5 : HasFDerivAt (fun z : V K n => (chart z : V K n)) _ y :=
+    h4.congr_of_eventuallyEq (Filter.Eventually.of_forall fun z => val_chart z)
+  refine h5.congr_fderiv ?_
   ext1 v
   simp only [add_apply, sub_apply,
     smul_apply, ContinuousLinearMap.smulRight_apply,
     ContinuousLinearMap.id_apply, rankOne_apply, Function.comp_apply, innerSL_apply_apply, id_eq,
     ← hs, smul_eq_mul]
-  match_scalars
-  · field_simp
-  · field_simp
+  module
 
 /-! ## The frame -/
 
@@ -188,22 +183,32 @@ theorem hasFDerivAt_boost_inv_chart (y : V K n) :
         (√(1 + ‖y‖ ^ 2))⁻¹ • rankOne y) y := by
   have h0 : 0 < 1 + ‖y‖ ^ 2 := by positivity
   obtain ⟨s, hs⟩ : ∃ s, s = √(1 + ‖y‖ ^ 2) := ⟨_, rfl⟩
-  have hs0 : 0 < s := hs ▸ Real.sqrt_pos.2 h0
+  have hs0 : 0 < s := by
+    rw [hs]
+    exact Real.sqrt_pos.2 h0
   have hs2 : ‖y‖ ^ 2 = s ^ 2 - 1 := by
     rw [hs, Real.sq_sqrt h0.le]
     ring
   have h1 := (hasFDerivAt_frac_boost_inv (chart y)).comp y (hasFDerivAt_val_chart y hs)
   refine h1.congr_fderiv ?_
   ext1 v
-  simp only [ContinuousLinearMap.comp_apply, add_apply,
-    sub_apply, smul_apply, ContinuousLinearMap.id_apply,
-    ch_chart, val_chart, lineProj_smul, map_sub, map_smul, rankOne_apply, lineProj_self, ← hs]
+  rw [ch_chart]
+  simp only [ContinuousLinearMap.comp_apply, add_apply, sub_apply, smul_apply,
+    ContinuousLinearMap.id_apply, val_chart, lineProj_smul, map_sub, map_smul, rankOne_apply,
+    lineProj_self, ← hs]
   rw [hs2]
-  match_scalars
-  · field_simp
-  · field_simp
-    ring
-  · field_simp
+  have hi : s * s⁻¹ = 1 := mul_inv_cancel₀ hs0.ne'
+  have hj : (1 + s) * (1 + s)⁻¹ = 1 := mul_inv_cancel₀ (by positivity)
+  have c2 : s * (s ^ 2 / (1 + s) * (s⁻¹ ^ 2 * s⁻¹)) = (1 + s)⁻¹ := by
+    linear_combination ((1 + s)⁻¹ * ((s * s⁻¹) ^ 2 + s * s⁻¹ + 1)) * hi
+  have c3 : s * (s⁻¹ ^ 3 * ⟪y, v⟫) +
+      s * (s ^ 2 / (1 + s) * (s⁻¹ ^ 2 * (s⁻¹ ^ 3 * (⟪y, v⟫ * (s ^ 2 - 1))))) = s⁻¹ * ⟪y, v⟫ := by
+    linear_combination (⟪y, v⟫ * (s⁻¹ + s⁻¹ ^ 2 + (s ^ 2 - 1) * (1 + s)⁻¹ * s⁻¹ ^ 2 *
+      ((s * s⁻¹) ^ 2 + s * s⁻¹ + 1))) * hi + (⟪y, v⟫ * (s - 1) * s⁻¹ ^ 2) * hj
+  calc _ = (s * s⁻¹) • v + (s * (s ^ 2 / (1 + s) * (s⁻¹ ^ 2 * s⁻¹))) • lineProj y v -
+        (s * (s⁻¹ ^ 3 * ⟪y, v⟫) +
+          s * (s ^ 2 / (1 + s) * (s⁻¹ ^ 2 * (s⁻¹ ^ 3 * (⟪y, v⟫ * (s ^ 2 - 1)))))) • y := by module
+    _ = _ := by rw [hi, c2, c3, one_smul, mul_smul]
 
 theorem frame_eq (y : V K n) :
     frame y = ContinuousLinearMap.id ℝ (V K n) + (1 + √(1 + ‖y‖ ^ 2))⁻¹ • lineProj y -
@@ -266,8 +271,7 @@ theorem le_inner_frame (y v : V K n) :
 
 theorem det_frame_pos (y : V K n) : 0 < (frame y).det := by
   refine det_pos_of_inner_pos fun v hv => lt_of_lt_of_le ?_ (le_inner_frame y v)
-  have h1 : 0 < ‖v‖ := norm_pos_iff.2 hv
-  positivity
+  exact mul_pos (inv_pos.2 (Real.sqrt_pos.2 (by positivity))) (pow_pos (norm_pos_iff.2 hv) 2)
 
 /-- The frame as an invertible operator. -/
 noncomputable def frameEquiv (y : V K n) : V K n ≃L[ℝ] V K n :=
@@ -289,8 +293,9 @@ theorem continuous_frame : Continuous (frame : V K n → V K n →L[ℝ] V K n) 
       ((hdotL (K := K) (n := n)).continuous.clm_apply continuous_const)
   simp only [rmulB_apply, hdotL_apply] at h3
   simp only [frame_apply]
-  refine (continuous_const.add (((continuous_const.add h1).inv₀ fun y => ?_).smul h3)).sub
-    (((h1.inv₀ h2).mul (by fun_prop)).smul continuous_id)
-  positivity
+  have h4 : ∀ y : V K n, 1 + √(1 + ‖y‖ ^ 2) ≠ 0 := fun y => by positivity
+  have h5 : Continuous fun y : V K n => ⟪y, v⟫ := by fun_prop
+  exact (continuous_const.add (((continuous_const.add h1).inv₀ h4).smul h3)).sub
+    (((h1.inv₀ h2).mul h5).smul continuous_id)
 
 end GroupApproximation.Taut

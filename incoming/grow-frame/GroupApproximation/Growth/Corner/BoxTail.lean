@@ -24,7 +24,6 @@ variable {n : ℕ} {p : ℤ}
 def negate (h : Height n p) : Height n p where
   val i := -h.val i
   step i := by
-    change |-h.val i.succ - -h.val i.castSucc| = 1
     rw [neg_sub_neg, abs_sub_comm]
     exact h.step i
   parity := by

@@ -17,6 +17,10 @@ projections to the Cayley lines of the `w`. The statement is `det H ≤ det ((Ĥ
 inequality (15) of Y. Ruan, *The Cayley hyperbolic space and volume entropy rigidity*,
 arXiv:2203.14418, for the Cayley hyperbolic plane; for the complex and quaternionic hyperbolic
 spaces the inequality is due to G. Besson, G. Courtois and S. Gallot.
+
+The proof writes `(Ĥ - H) / 7` as the image of `H` under a positive linear map that preserves the
+trace and the identity. Such a map does not lower the determinant, by a theorem of S. Nayak,
+J. Funct. Anal. 274 (2018), 2978-3002, arXiv:1704.05421, Corollary 4.16.
 -/
 
 open MeasureTheory
