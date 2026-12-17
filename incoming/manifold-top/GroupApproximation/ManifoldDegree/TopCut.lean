@@ -212,11 +212,15 @@ theorem not_isZero_of_exchange (hM : HasBalls E M) (hk : 1 ≤ k) (hE : Module.f
   have hs : ∀ x : ↥(A' ∩ B'), ((e.symm ⟨x.1, x.2.1⟩ : A) : M) ∈ B := fun x ↦ by
     rw [he, e.apply_symm_apply]
     exact x.2.2
+  have hl : ∀ x : ↥(A ∩ B), ((e.symm (e ⟨x.1, x.2.1⟩) : A) : M) = x.1 := fun x ↦
+    congrArg (fun y : A ↦ (y : M)) (e.symm_apply_apply ⟨x.1, x.2.1⟩)
+  have hr : ∀ x : ↥(A' ∩ B'), ((e (e.symm ⟨x.1, x.2.1⟩) : A') : N) = x.1 := fun x ↦
+    congrArg (fun y : A' ↦ (y : N)) (e.apply_symm_apply ⟨x.1, x.2.1⟩)
   let g : ↥(A ∩ B) ≃ₜ ↥(A' ∩ B') :=
     { toFun := fun x ↦ ⟨(e ⟨x.1, x.2.1⟩).1, (e ⟨x.1, x.2.1⟩).2, (he ⟨x.1, x.2.1⟩).1 x.2.2⟩
       invFun := fun x ↦ ⟨(e.symm ⟨x.1, x.2.1⟩).1, (e.symm ⟨x.1, x.2.1⟩).2, hs x⟩
-      left_inv := fun x ↦ Subtype.ext (congrArg Subtype.val (e.symm_apply_apply ⟨x.1, x.2.1⟩))
-      right_inv := fun x ↦ Subtype.ext (congrArg Subtype.val (e.apply_symm_apply ⟨x.1, x.2.1⟩))
+      left_inv := fun x ↦ Subtype.ext (hl x)
+      right_inv := fun x ↦ Subtype.ext (hr x)
       continuous_toFun := (continuous_subtype_val.comp
         (e.continuous.comp (continuous_subtype_val.subtype_mk _))).subtype_mk _
       continuous_invFun := (continuous_subtype_val.comp
@@ -413,7 +417,10 @@ theorem not_isZero_of_line [Nonempty F] (hM : HasBalls E M) (hk : 2 ≤ k)
   have h₂ : IsZero (Homology (i + 1) ({p : F × ℝ | p.2 ∈ Set.Ioi (0 : ℝ)} : Set (F × ℝ))) :=
     isZero_prod_convex (convex_Ioi 0) ⟨1, one_pos⟩ hF
   haveI : IsEmpty ↥(({p : F × ℝ | p.2 ∈ Set.Iio (0 : ℝ)} : Set (F × ℝ))
-      ∩ {p : F × ℝ | p.2 ∈ Set.Ioi (0 : ℝ)}) := ⟨fun x ↦ lt_asymm x.2.1 x.2.2⟩
+      ∩ {p : F × ℝ | p.2 ∈ Set.Ioi (0 : ℝ)}) := ⟨fun x ↦ by
+    have h : x.1.2 < 0 := x.2.1
+    have h' : 0 < x.1.2 := x.2.2
+    exact lt_asymm h h'⟩
   refine isZero_homology_congr ?_ (isZero_homology_union i (isOpen_Iio.preimage continuous_snd)
     (isOpen_Ioi.preimage continuous_snd) h₁ h₂ (isZero_homology_of_isEmpty (by omega)))
   ext p
