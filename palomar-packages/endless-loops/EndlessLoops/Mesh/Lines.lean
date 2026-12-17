@@ -21,7 +21,8 @@ For one round this is `line_in_round`. On a fine mesh a round has at most one ri
   an edge except at its rings (`measure_off_rings`).
 * The line of the stirring waits at its site until this ring, crosses the edge if it is at one of
   its ends, and waits again (`path_after_ring`). Its new site lies in the inner cube because the
-  whole line does, so all edges there belong to the cube, and none of them rings again in this round.
+  whole line does, so all edges there belong to the cube, and none of them rings again in this
+  round.
 -/
 
 namespace EndlessLoops
