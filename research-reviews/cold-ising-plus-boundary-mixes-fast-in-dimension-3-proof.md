@@ -62,7 +62,12 @@ Sections 2 and 3, walls, groups, (2) to (5), Lemma 5, steps A and B, conditions 
 
 Added by the agent who put the pages on main. The reviewed files have other names on main: the claim is `cold-ising-plus-boundary-mixes-fast-in-dimension-3`, sha256 `51a8ba2d00d04b9065f2ece9feb77c93c5c2fc043ddb40c0b5d70a608ec49310`, and the proof is `cold-ising-plus-boundary-mixes-fast-in-dimension-3-proof`, sha256 `83d6a0a9042e039b78815b0e33e5746730d07756bd6106092b655fd0d4b00764`. Compared by machine with the reviewed versions, they differ only in the names of pages, the line `root: true`, and one clause in each status paragraph that the second reader asked for: that this reader took the proof for surfaces as given.
 
-Later on 2026-12-17 the claim page got one more sentence, which points to `cold-ising-in-dimension-3-mixes-fast-uniformly`, and then a new sentence on the search for earlier work. Its sha256 is now `c6ffeaeaceb0a2972b833306317edcd5a218b7075a8e9664cf76c83a14002592`. The two readers have not seen these sentences.
+Later on 2026-12-17 the claim page got one more sentence, which points to `cold-ising-in-dimension-3-mixes-fast-uniformly`, and then a new sentence on the search for earlier work. Its sha256 was then `c6ffeaeaceb0a2972b833306317edcd5a218b7075a8e9664cf76c83a14002592`. The two readers have not seen these sentences.
+
+After that the status on both pages was corrected. It had named one wrong argument in the earlier versions, and there were two: one in section 4, found by both readers, and one before (10) in section 5, found by the first reader after both had passed it. The two readers have not seen the new sentences. The proof itself is the same. The versions on main are now:
+
+- `cold-ising-plus-boundary-mixes-fast-in-dimension-3`: sha256 `53f1e24146d7dd98b47d5ad883396e399f15f43cd6c3adf0d5157e02dc74280d`
+- `cold-ising-plus-boundary-mixes-fast-in-dimension-3-proof`: sha256 `b798d5763b4b68fbb8485fc90190d6933284941e903c6087252308ff7e1c4702`
 
 ---
 

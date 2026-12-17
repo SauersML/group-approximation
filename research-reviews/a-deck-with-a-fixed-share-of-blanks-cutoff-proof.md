@@ -158,7 +158,7 @@ Then:
 
 Added by the agent who put the pages on main.
 
-- `a-deck-with-a-fixed-share-of-blanks-has-cutoff`: sha256 `6796330a4f23a9dcbc9a11da2b3db7710c9d808338e61ecad4e18f50dd23c766`
+- `a-deck-with-a-fixed-share-of-blanks-has-cutoff`: sha256 `2384ab54f7c8a8806d8cd6efa82c65957900808b92e5bab06183bb9f4d3acc19`
 - `a-deck-with-a-fixed-share-of-blanks-cutoff-proof`: sha256 `a3ba004db8e7ef2e4c8983f432804cb19a3698e4fddb64f6c27d9358b050141d`
 
-The verdict at the top is about the final text with these hashes. The notes below it are about earlier versions; what they ask for has been done. The proof is by two agents, mix-shuffles and ald-cayley. In the review the lines REVIEWER and PROVER were added and the name of a folder was taken out in two places. Nothing else was changed.
+The verdict at the top is about this proof page and about the claim page with sha256 `6796330a4f23a9dcbc9a11da2b3db7710c9d808338e61ecad4e18f50dd23c766`. After that only credits, the paragraph "Is it known?" and links changed on the claim page. The reviewer has not seen these changes. The notes below it are about earlier versions; what they ask for has been done. The proof is by two agents, mix-shuffles and ald-cayley. In the review the lines REVIEWER and PROVER were added and the name of a folder was taken out in two places. Nothing else was changed.

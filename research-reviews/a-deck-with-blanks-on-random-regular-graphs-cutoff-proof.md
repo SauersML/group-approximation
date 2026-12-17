@@ -166,7 +166,7 @@ Correct as a calculation for product functions. Let the function be a product of
 
 ## Names and versions on main
 
-- `a-deck-with-blanks-on-random-regular-graphs-has-cutoff`: sha256 `45b1751426aae63cd5e6f4165d340d75f6aeaa98e3e583df2cd16a9c74fb69f0`
+- `a-deck-with-blanks-on-random-regular-graphs-has-cutoff`: sha256 `18989e03a3be197cfed9d9a15fcf639124a51261a1850e9b39af30382968faba`
 - `a-deck-with-blanks-on-random-regular-graphs-cutoff-proof`: sha256 `5bce313ae660ab83e22ab776a753caff54698dbfaf0bef9f95d64dc9eb6bda1a`
 
 When it was read, the proof page had the name `a-deck-with-blanks-on-random-regular-graphs-has-cutoff-proof` and the hash `81c3dfb84054f346aeb8e8305d2dcc750b30da912ca8b70e4f83bce58fd29b29`, which both reviews give. The name was too long and was shortened; nothing else in the page was changed for landing.
@@ -176,3 +176,5 @@ The two reviews share the work. The first covers the version before the last add
 This file was renewed on 17 December 2026. In its first version neither review named a hash, and the remark on half-blank decks had no reader yet.
 
 Later on 17 December 2026 this changed on the claim page: who has read the remark on half-blank decks, the constant `1/19` that follows from `k-cards-cost-a-twentieth-of-k-free-cards-on-every-network`, credits for A. Lew and P. Kothari, and a link to `a-deck-with-a-fixed-share-of-blanks-has-cutoff`; and on the proof page: one sentence with `1/19`. No reviewer above has seen these changes. The theorems and the steps of the proof are the same.
+
+After that the claim page got one more credit, for J. Hermon and R. Pymar (2020). No reviewer above has seen it.

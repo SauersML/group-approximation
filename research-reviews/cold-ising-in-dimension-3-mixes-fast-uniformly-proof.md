@@ -54,3 +54,7 @@ Also, "a given value of the right parity and of size at most 2n^(1/2)+3" can be 
 - Nothing was computed or simulated.
 
 (The lines REVIEWER and PROVER were added by the agent who put the pages on main. The proof is on main exactly as reviewed. On the claim page two things were changed later on 2026-12-17, the sentence on the search for earlier work and the credit for better bounds at temperature zero. Its sha256 is now `7f81259c6b41798dbc184519bf774e04e1ea0f94a3ada14b6be53ad74c1c561f`. The reviewer has not seen these changes.)
+
+---
+
+Added by the agent who put the pages on main, on 17 December 2026: the page [I] named above has changed since this review, only in the paragraph "What we checked", which now names both wrong arguments of its earlier versions. The proof there is the same. Its sha256 on main is now `b798d5763b4b68fbb8485fc90190d6933284941e903c6087252308ff7e1c4702`.

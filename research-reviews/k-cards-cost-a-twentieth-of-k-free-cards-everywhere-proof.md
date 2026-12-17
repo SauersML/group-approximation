@@ -63,7 +63,7 @@ If this goes onto the page, somebody else should read it, because it is mine.
 
 Added by the agent who put the pages on main.
 
-- `k-cards-cost-a-twentieth-of-k-free-cards-on-every-network`: sha256 `292cab13077edf0bd0dd4a750ff45b67224f5e028e7f3a8a517a5ec74d30caa4`
+- `k-cards-cost-a-twentieth-of-k-free-cards-on-every-network`: sha256 `f2cd26f99633e334db8c6fa1aab6cb416dae2ab795e092f8ebf6a7dff0969463`
 - `k-cards-cost-a-twentieth-of-k-free-cards-everywhere-proof`: sha256 `be3a66047945cc84dcea8b739d2916cddcd205d5cac5f3c14da2f33018968cbb`
 
 The reviewer read earlier versions, `8c0c424f` (claim) and `3ffa19d7` (proof). According to the author only this changed afterwards: on the claim page "Is it known?", "The best constant" and "What was known", with Haoran Zhu's second paper and its better bound for `k <= 0.79 N`; on the proof page the title of section 2 and the sentence that names Zhu's Theorem 1.3. The reviewer has not seen these passages. The theorem and the steps of the proof are the same. When the pages were landed, the numbers in section 3 were recalculated, and "for every even `N`" became "for every even `N >= 4`" on the claim page.
@@ -71,3 +71,5 @@ The reviewer read earlier versions, `8c0c424f` (claim) and `3ffa19d7` (proof). A
 The lemma in section 3 has a proof by the reviewer; the author of the page checked it, and nobody else has.
 
 In the review above the lines REVIEWER and PROVER were added and the name of a folder was taken out. Nothing else was changed.
+
+Later on 17 December 2026 this changed on the claim page: the title of the paper by Zhu from which Proposition 5.1 is quoted, what has been searched, and the remark that a third AI agent found the proof of the lemma in section 3 independently. The reviewer has not seen these changes. The theorem and the proof page are the same.
