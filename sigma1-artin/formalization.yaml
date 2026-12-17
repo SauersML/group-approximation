@@ -191,12 +191,34 @@ sources:
     year: 2023
     type: paper
     id: https://arxiv.org/abs/2309.03091
-    location: "Theorem 1.3"
+    location: "Theorem 1.3; J. London Math. Soc. 109 (2024), e12861"
     relationship: background
     note: >-
       Proves the conjecture if one prime divides half of every even label greater than 2. In the present
       example these halves are 2, 2, 2 and 3. Examples 6.13 (2) is the present example without two of the edges with
       label 4; there the kernel is not finitely generated. Not used in the proof.
+
+  - title: Homology of even Artin kernels
+    authors: [Rubén Blasco-García, José Ignacio Cogolludo-Agustín, Conchita Martínez-Pérez]
+    year: 2022
+    type: paper
+    id: https://arxiv.org/abs/2102.11817
+    location: "Algebr. Geom. Topol. 22 (2022), 349-372; Theorem 4.1 and Example 4.3"
+    relationship: background
+    note: >-
+      For the first homology of the kernel with coefficients in a field, an edge with χ(u) + χ(v) = 0 has to be
+      removed only if the characteristic divides half of its label. Not used in the proof.
+
+  - title: "On the Sigma-invariants of even Artin groups of FC-type"
+    authors: [Rubén Blasco-García, José Ignacio Cogolludo-Agustín, Conchita Martínez-Pérez]
+    year: 2022
+    type: paper
+    id: https://arxiv.org/abs/2011.07608
+    location: "J. Pure Appl. Algebra 226 (2022), 106984; after Theorem 3.6, and Section 5"
+    relationship: background
+    note: >-
+      Says that the conjecture holds for Artin groups of FC type, by the result of Almeida and Lima. Section 5
+      treats edges that are dead at one prime. Not used in the proof.
 
   - title: Notes on the Sigma invariants
     authors: [Ralph Strebel]
@@ -279,13 +301,15 @@ alignment:
 
 acknowledgements: >-
   The example and the question are Dessislava H. Kochloukova's; so is the first part of the answer,
-  for the largest metabelian quotient, where she observed that the obstruction disappears. That it is not enough that the
+  for the largest metabelian quotient, where she observed that the obstruction disappears. For
+  coefficients in a field, Rubén Blasco-García, José Ignacio Cogolludo-Agustín and Conchita Martínez-Pérez had determined
+  which edges are an obstruction. That it is not enough that the
   halves 2 and 3 have no common divisor is shown by an example of Marcos Escartín-Ferrer and Conchita Martínez-Pérez. The
   conjecture is due to Kisnney Almeida and Dessislava H. Kochloukova and was inspired by results of John Meier, Holger
   Meinert and Leonard VanWyk; one half of it is a theorem of John Meier. The living subgraph, and the
   theorem for the case that all labels are 2, are due to John Meier and Leonard VanWyk. The invariant and its criterion for kernels are
   due to Robert Bieri, Walter D. Neumann, Ralph Strebel and Burkhardt Renz. Our first proof used the homology of
   S. P. Novikov and J.-C. Sikorav, in the form printed by Alexander Suciu. The families for which the conjecture
-  holds, by the authors above, F. F. Lima, Marcos Escartín-Ferrer and Conchita Martínez-Pérez, show where an
+  holds, by the authors above, Francismar Ferreira Lima, Marcos Escartín-Ferrer and Conchita Martínez-Pérez, show where an
   example can be. Built on Lean 4 and Mathlib, with the work of all their contributors. The Cayley graph in
   Mathlib is by Edward van de Meent, presented groups are by Michael Howes, Newell Jensen and Osman Safa. We claim no approval by anybody cited here.

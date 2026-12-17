@@ -62,9 +62,10 @@ removed edges were in question. The conjecture is true
   some of every circuit rank (Almeida, J. Group Theory 20 (2017), 793-806);
 * for some Artin groups on the complete graph with four vertices (Almeida and Kochloukova, Comm. Algebra 43 (2015), 702-718);
 * for Artin groups of finite type, and for finite graph products of Artin groups that satisfy it (Almeida and F. F. Lima, Arch. Math.
-  116 (2021), 131-139);
+  116 (2021), 131-139), hence for Artin groups of FC type (Blasco-García, Cogolludo-Agustín and Martínez-Pérez, J. Pure Appl. Algebra
+  226 (2022), 106984, [arXiv:2011.07608](https://arxiv.org/abs/2011.07608), after Theorem 3.6);
 * for even Artin groups in which every closed reduced path with labels > 2 has odd length (Kochloukova);
-* if one prime divides half of every even label > 2 (Escartín-Ferrer and Martínez-Pérez,
+* if one prime divides half of every even label > 2 (Escartín-Ferrer and Martínez-Pérez, J. London Math. Soc. 109 (2024), e12861,
   [arXiv:2309.03091](https://arxiv.org/abs/2309.03091));
 * for balanced Artin groups, which include the coherent ones (Escartín-Ferrer).
 
@@ -79,6 +80,14 @@ commutative. Step 3 is the simplest case of Proposition A3.4 in R. Strebel, *Not
 (Invent. Math. 90 (1987), 451-477). Added are steps 1 and 2 and the conclusion, and everything is proved from the definitions in Lean 4
 with Mathlib. From Mathlib come in particular the Cayley graph (Edward van de Meent) and presented groups (Michael Howes, Newell Jensen
 and Osman Safa).
+
+For homology with coefficients in a field it was known, for all even Artin groups, which edges are an obstruction. R. Blasco-García,
+J. I. Cogolludo-Agustín and C. Martínez-Pérez (Algebr. Geom. Topol. 22 (2022), 349-372,
+[arXiv:2102.11817](https://arxiv.org/abs/2102.11817), Theorem 4.1) showed that for the first homology of the kernel of χ an edge {u, v}
+with χ(u) + χ(v) = 0 has to be removed only if the characteristic of the field divides half of its label. In our example the graph that
+remains is connected for every field, so homology with coefficients in a field shows no obstruction. This alone does not make the
+kernel finitely generated: M. Escartín-Ferrer and C. Martínez-Pérez (arXiv:2309.03091, Examples 6.13 (2)) give a 4-cycle with the
+labels 4, 2, 6, 2 where the same happens and the kernel is not finitely generated.
 
 We did not see the full text of the paper of Almeida and Kochloukova on the complete graph with four vertices; Kochloukova calls the
 present case open in 2020. The papers of Bieri, Neumann and Strebel, of Meier (1997), of Meier, Meinert and VanWyk, of Almeida and
