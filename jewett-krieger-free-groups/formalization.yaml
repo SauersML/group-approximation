@@ -9,10 +9,11 @@ project:
     The theorem of R. Jewett and W. Krieger says that every ergodic measure-preserving transformation is
     isomorphic to a uniquely ergodic homeomorphism of a compact metrizable space. B. Seward asked in 2023
     (arXiv:2305.00248, Question 5.4) whether actions of free groups have such models too. The answer is
-    no. The main theorem gives an ergodic and essentially free measure-preserving action of the free group
-    on two generators on a standard probability space that has no uniquely ergodic topological model. A
-    second, much shorter theorem answers the question as printed for every free group on at least two
-    generators, by an action on the circle that is not essentially free. The third theorem is the reason,
+    no. The main theorem gives, for every countable free group on at least two generators, an ergodic and
+    essentially free measure-preserving action on a standard probability space that has no uniquely
+    ergodic topological model. The question does not say whether the actions are to be free; a second,
+    much shorter theorem gives an action on the circle that is not essentially free, for every free group
+    on at least two generators. The third theorem is the reason,
     and it holds for all groups: an action with a uniquely ergodic model reappears, up to small errors,
     inside all its asymptotically invariant sets, even if the measures of these sets tend to zero. Idea of
     the proof: averages of continuous functions over such sets converge to the integral. In the free
@@ -42,8 +43,9 @@ sources:
     note: >-
       The written proof is in the public repository SauersML/group-approximation, page
       research/jewett-krieger-fails-for-free-groups.md. The Lean proof was first written there, in the
-      folder GroupApproximation/JewettKrieger, and adapted here; the example on the circle was extended
-      from two generators to all free groups on at least two generators. The page contains further
+      folder GroupApproximation/JewettKrieger, for two generators, and adapted and
+      extended here: the free action to all countable free groups on at least two generators, with other
+      matrices, and the example on the circle to all free groups on at least two generators. The page contains further
       statements that are not formalized. AI agents searched for an earlier answer on 16 December 2026, by
       web searches, in arXiv, in the DataCite register with Zenodo, in GitHub issues, in the Palomar registry
       and in three papers that cite the problem list, and found none. MathOverflow, MathSciNet,
@@ -133,16 +135,75 @@ sources:
     relationship: background
     note: The same for weak containment, in a more general form. Not used in the proof.
 
+  - title: Global aspects of ergodic group actions
+    authors: [Alexander S. Kechris]
+    year: 2010
+    type: book
+    location: "Mathematical Surveys and Monographs 160, American Mathematical Society"
+    relationship: background
+    note: >-
+      Introduces weak containment of measure-preserving actions. The condition in the third theorem is a
+      form of it. Not opened, and not used in the proof.
+
+  - title: Infinitesimal containment and sparse factors of iid
+    authors: [Mikołaj Frączyk]
+    year: 2025
+    type: paper
+    id: https://arxiv.org/abs/2512.09301
+    relationship: background
+    note: >-
+      A related notion, about the statistics of an action on sets of small measure. Only its abstract was read for this
+      entry. Not used in the proof.
+
+  - title: Uniqueness of invariant means for measure-preserving transformations
+    authors: [Joseph Rosenblatt]
+    year: 1981
+    type: paper
+    location: "Trans. Amer. Math. Soc. 265 (1981), 623-636"
+    relationship: background
+    note: >-
+      Almost invariant sets, spectral gap and invariant means. Not opened, and not used in the proof.
+
+  - title: Amenability, Kazhdan's property T, strong ergodicity and invariant means for ergodic group-actions
+    authors: [Klaus Schmidt]
+    year: 1981
+    type: paper
+    location: "Ergodic Theory Dynam. Systems 1 (1981), 223-236"
+    relationship: background
+    note: >-
+      Almost invariant sets, spectral gap and invariant means. Not opened, and not used in the proof.
+
+  - title: Kazhdan constants for SL(3,Z)
+    authors: [Marc Burger]
+    year: 1991
+    type: paper
+    location: "J. Reine Angew. Math. 413 (1991), 36-67"
+    relationship: background
+    note: >-
+      The idea of proving a spectral gap by ping-pong on integer vectors. This is the first source of the
+      idea according to Shalom (1999), page 154. Not opened. The proof here is written out completely.
+
+  - title: Bounded generation and Kazhdan's property (T)
+    authors: [Yehuda Shalom]
+    year: 1999
+    type: paper
+    id: https://doi.org/10.1007/BF02698832
+    location: "Publ. Math. IHES 90 (1999), 145-168"
+    relationship: background
+    note: >-
+      Lemmas 2.2 and 3.3 are of the kind of the ping-pong argument used here, and Shalom names M. Burger
+      as its source. The lemmas themselves are not used in the proof.
+
 related_formalizations: []
 
 status:
   scope: >-
-    JewettKriegerFreeGroups/Challenge.lean states three theorems: the essentially free action of the free
-    group on two generators without a uniquely ergodic model, the action on the circle for every free group
+    JewettKriegerFreeGroups/Challenge.lean states three theorems: the essentially free action
+    without a uniquely ergodic model for every countable free group on at least two generators, the action on the circle for every free group
     on at least two generators, and the necessary condition for all groups.
     JewettKriegerFreeGroups/Defs.lean repeats the definitions for the proof files, and
     JewettKriegerFreeGroups/Solution.lean proves the theorems from the other modules. Not formalized: the
-    theorem of Jewett and Krieger itself, and essentially free examples for other free groups.
+    theorem of Jewett and Krieger itself.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -175,9 +236,10 @@ automation:
 fidelity:
   divergences: >-
     The question does not mention ergodicity. An action with a uniquely ergodic model is ergodic, so only
-    ergodic actions can have one, and both examples are ergodic. The question does not ask for free
-    actions; the example on the circle is not essentially free, and the essentially free example is for
-    two generators only. The question says nothing about the space of the model: the theorems exclude
+    ergodic actions can have one, and both examples are ergodic. The question does not say whether the
+    actions are to be free. Both cases are answered: the main theorem is about essentially free actions of
+    countable free groups on at least two generators, and the example on the circle, for all free groups
+    on at least two generators, is not essentially free. The question says nothing about the space of the model: the theorems exclude
     compact metrizable spaces with Borel probability measures and compact Hausdorff spaces with regular
     Borel probability measures. An isomorphism is given by measurable point maps in both directions,
     defined up to null sets; for compact spaces that are not metrizable this is narrower than an
@@ -187,8 +249,8 @@ fidelity:
 review:
   status: agent-reviewed
   notes: >-
-    The written proof was read by one AI agent other than its author, and an AI agent compared the
-    statement of an earlier Lean form with the question. No human expert has reviewed this work.
+    The written proof was read by one AI agent other than its author, and an AI agent compared
+    the three statements of this package with the question on 17 December 2026. No human expert has reviewed this work.
 
 alignment:
   namespace: JewettKriegerFreeGroups
@@ -198,7 +260,8 @@ alignment:
       module: JewettKriegerFreeGroups.Challenge
       status: "proof written; not yet compiled in this package"
       note: >-
-        Answers the question with no, for the free group on two generators, by an essentially free action.
+        Answers the question with no, for every countable free group on at least two generators, by an
+        essentially free action.
     - source: B. Seward, arXiv:2305.00248v1, Question 5.4, page 12
       lean: JewettKriegerFreeGroups.exists_circle_action_without_model
       module: JewettKriegerFreeGroups.Challenge

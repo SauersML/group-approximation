@@ -7,16 +7,16 @@ module
 public import JewettKriegerFreeGroups.Defs
 
 /-!
-# Actions of the free group on two generators
+# Actions of free groups
 
-An action of the free group on two generators is given by two permutations. This file reduces
-statements about all elements of the group to the two generators.
+An action of a free group is given by one permutation for each generator. This file reduces
+statements about all elements of the group to the generators.
 
-* `actionOfPerms`: the action that is given by two permutations.
+* `actionOfPerms`: the action of the free group on two generators that is given by two permutations.
 * `measurePreserving_of_generators`: a measure is invariant if the generators and their inverses
   preserve it.
 * `asymptoticallyInvariant_of_generators`: sets are asymptotically invariant if they are so for the
-  two generators.
+  generators; for two generators.
 * `ergodicSMul_of_ergodic`: an action, of any group, is ergodic if one element acts ergodically.
 -/
 
@@ -34,15 +34,23 @@ universe u w
 /-- The free group on two generators. -/
 abbrev F2 := FreeGroup (Fin 2)
 
+/-- The free group with the generators `0, 1, 2, ...`. -/
+abbrev FN := FreeGroup ℕ
+
+/-- Induction over a free group. -/
+theorem freeGroup_induction {S : Type u} {p : FreeGroup S → Prop} (h1 : p 1)
+    (hof : ∀ s, p (FreeGroup.of s)) (hinv : ∀ g, p g → p g⁻¹)
+    (hmul : ∀ g h, p g → p h → p (g * h)) : ∀ g, p g := by
+  intro g
+  refine FreeGroup.induction_on g h1 hof ?_ ?_
+  · exact fun _ hi => hinv _ hi
+  · exact fun g h hg hh => hmul g h hg hh
+
 /-- Induction over the free group on two generators. -/
 theorem free_induction {p : F2 → Prop} (h1 : p 1) (h0 : p (FreeGroup.of 0))
     (h0' : p (FreeGroup.of 1)) (hinv : ∀ g, p g → p g⁻¹) (hmul : ∀ g h, p g → p h → p (g * h)) :
-    ∀ g, p g := by
-  intro g
-  refine FreeGroup.induction_on g h1 ?_ ?_ ?_
-  · exact Fin.forall_fin_two.mpr ⟨h0, h0'⟩
-  · exact fun _ hi => hinv _ hi
-  · exact fun g h hg hh => hmul g h hg hh
+    ∀ g, p g :=
+  freeGroup_induction h1 (Fin.forall_fin_two.mpr ⟨h0, h0'⟩) hinv hmul
 
 /-! ### The action that is given by two permutations -/
 
@@ -69,19 +77,18 @@ end Perms
 
 section Reduction
 
-variable {X : Type w} [MeasurableSpace X] [MulAction F2 X] {μ : Measure X}
+variable {X : Type w} [MeasurableSpace X] {μ : Measure X}
 
-/-- A measure is invariant if the two generators and their inverses preserve it. -/
-theorem measurePreserving_of_generators
-    (h0 : MeasurePreserving (fun x : X => (FreeGroup.of 0 : F2) • x) μ μ)
-    (h0' : MeasurePreserving (fun x : X => (FreeGroup.of 0 : F2)⁻¹ • x) μ μ)
-    (h1 : MeasurePreserving (fun x : X => (FreeGroup.of 1 : F2) • x) μ μ)
-    (h1' : MeasurePreserving (fun x : X => (FreeGroup.of 1 : F2)⁻¹ • x) μ μ) (g : F2) :
-    MeasurePreserving (fun x : X => g • x) μ μ := by
-  have h : ∀ g : F2, MeasurePreserving (fun x : X => g • x) μ μ ∧
+/-- A measure is invariant if all generators and their inverses preserve it. -/
+theorem measurePreserving_of_generators {S : Type u} [MulAction (FreeGroup S) X]
+    (h0 : ∀ s, MeasurePreserving (fun x : X => (FreeGroup.of s : FreeGroup S) • x) μ μ ∧
+      MeasurePreserving (fun x : X => (FreeGroup.of s : FreeGroup S)⁻¹ • x) μ μ)
+    (g : FreeGroup S) : MeasurePreserving (fun x : X => g • x) μ μ := by
+  have h : ∀ g : FreeGroup S, MeasurePreserving (fun x : X => g • x) μ μ ∧
       MeasurePreserving (fun x : X => g⁻¹ • x) μ μ := by
-    refine free_induction ?_ ⟨h0, h0'⟩ ⟨h1, h1'⟩ ?_ ?_
-    · have e : (fun x : X => (1 : F2) • x) = id := funext fun x => one_smul F2 x
+    refine freeGroup_induction ?_ h0 ?_ ?_
+    · have e : (fun x : X => (1 : FreeGroup S) • x) = id :=
+        funext fun x => one_smul (FreeGroup S) x
       rw [inv_one, e]
       exact ⟨MeasurePreserving.id μ, MeasurePreserving.id μ⟩
     · intro g hg
@@ -98,8 +105,9 @@ theorem measurePreserving_of_generators
   exact (h g).1
 
 /-- Sets are asymptotically invariant if they are so for the two generators. -/
-theorem asymptoticallyInvariant_of_generators [MeasurableConstSMul F2 X] [IsFiniteMeasure μ]
-    [SMulInvariantMeasure F2 X μ] {A : ℕ → Set X} (hA : ∀ n, MeasurableSet (A n))
+theorem asymptoticallyInvariant_of_generators [MulAction F2 X] [MeasurableConstSMul F2 X]
+    [IsFiniteMeasure μ] [SMulInvariantMeasure F2 X μ] {A : ℕ → Set X}
+    (hA : ∀ n, MeasurableSet (A n))
     (hA0 : ∀ n, μ (A n) ≠ 0)
     (h0 : Tendsto (fun n => μ.real (((FreeGroup.of 0 : F2) • A n) ∆ A n) / μ.real (A n)) atTop
       (𝓝 0))

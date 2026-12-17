@@ -108,8 +108,8 @@ example (G : Type) [Group G] :
     letI := trivialAction G Unit
     HasUniquelyErgodicModel.{0, 0, 0} G (Measure.dirac () : Measure Unit) ∧
       HasUniquelyErgodicCompactModel.{0, 0, 0} G (Measure.dirac () : Measure Unit) := by
-  letI := trivialAction G Unit
-  haveI : ContinuousConstSMul G Unit := ⟨fun _ => continuous_id⟩
+  let := trivialAction G Unit
+  have : ContinuousConstSMul G Unit := ⟨fun _ => continuous_id⟩
   have h := hasUniquelyErgodicModel_self G _ (isTheOnlyInvariantMeasure_point G)
   exact ⟨h, h.compact⟩
 
@@ -118,10 +118,10 @@ actions without a model see the first two theorems of the Solution. -/
 example (G : Type) [Group G] :
     letI := trivialAction G Bool
     ¬HasUniquelyErgodicModel.{0, 0, 0} G coin := by
-  letI := trivialAction G Bool
-  haveI : SMulInvariantMeasure G Bool coin := ⟨fun _ _ _ => rfl⟩
+  let := trivialAction G Bool
+  have : SMulInvariantMeasure G Bool coin := ⟨fun _ _ _ => rfl⟩
   intro h
-  haveI := h.ergodic
+  have := h.ergodic
   have h1 := ErgodicSMul.aeconst_of_forall_preimage_smul_ae_eq (G := G) (μ := coin)
     (measurableSet_singleton true) fun _ => eventuallyEqSet_iff.mpr (ae_of_all _ fun _ => Iff.rfl)
   rcases eventuallyEmptyOrUniv_iff.mp h1 with h2 | h2
@@ -162,14 +162,15 @@ example : ¬AsymptoticallyInvariant (Equiv.Perm Bool) coin fun _ => {true} := by
 example (G : Type) [Group G] :
     letI := trivialAction G Unit
     ReappearsInAlmostInvariantParts G (Measure.dirac () : Measure Unit) := by
-  letI := trivialAction G Unit
-  haveI : ContinuousConstSMul G Unit := ⟨fun _ => continuous_id⟩
-  haveI : MeasurableConstSMul G Unit := ⟨fun _ => measurable_id⟩
-  haveI : SMulInvariantMeasure G Unit (Measure.dirac ()) := ⟨fun _ _ _ => rfl⟩
+  let := trivialAction G Unit
+  have : ContinuousConstSMul G Unit := ⟨fun _ => continuous_id⟩
+  have : MeasurableConstSMul G Unit := ⟨fun _ => measurable_id⟩
+  have : SMulInvariantMeasure G Unit (Measure.dirac ()) := ⟨fun _ _ _ => rfl⟩
   exact reappears_of_hasUniquelyErgodicCompactModel.{0, 0, 0}
     (hasUniquelyErgodicModel_self G _ (isTheOnlyInvariantMeasure_point G)).compact
 
 /-- The essentially free example does not. -/
-example : ¬ReappearsInAlmostInvariantParts F2 mu := not_reappears
+example : ¬ReappearsInAlmostInvariantParts FN mu :=
+  not_reappears (MonoidHom.id FN) (a := FreeGroup.of 1) (b := FreeGroup.of 0) rfl rfl
 
 end JewettKriegerFreeGroups

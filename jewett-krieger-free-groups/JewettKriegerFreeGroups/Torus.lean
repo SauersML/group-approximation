@@ -13,9 +13,9 @@ public import JewettKriegerFreeGroups.PingPong
 measure is the Haar probability measure `lam`.
 
 * `gap`: for every measurable set `C` with measure `p`, the number `p (1 - p)` is at most
-  `64` times the sum of the measures of `a⁻¹ C ∆ C` and `b⁻¹ C ∆ C`, for the two generators `a`, `b`
-  of the free group from the file `PingPong`.
-* `null_or_conull`: the first generator acts ergodically.
+  `32` times the sum of the measures of `a⁻¹ C ∆ C` and `b⁻¹ C ∆ C`, for the matrices
+  `a = (10 33; 3 10)` and `b = (1 0; 3 1)`. These are `gen 1` and `gen 0` from the file `PingPong`.
+* `null_or_conull`: the matrix `(10 33; 3 10)` acts ergodically.
 * `null_fixed`: a matrix `M ≠ 1` fixes the second factor of almost no point.
 
 The proof of the first two facts uses Fourier coefficients: they turn the action on the torus into
@@ -357,27 +357,35 @@ theorem dual_matV (n : Ix → ℤ) (c : Fin 2) :
     dual matV n (0, c) = n (0, c) + 3 * n (1, c) ∧ dual matV n (1, c) = n (1, c) := by
   simp [dual, matV]
 
+/-- The matrix `(1 0; 3 1)` acts on the characters. -/
 theorem dual_gen_zero (n : Ix → ℤ) (c : Fin 2) :
-    dual (gen 0) n (0, c) = 10 * n (0, c) + 3 * n (1, c) ∧
-      dual (gen 0) n (1, c) = 3 * n (0, c) + n (1, c) := by
-  have h : dual (gen 0) n = dual matV (dual matU n) := dual_mul matU matV n
+    dual (gen 0) n (0, c) = n (0, c) + 3 * n (1, c) ∧ dual (gen 0) n (1, c) = n (1, c) := by
+  rw [gen_zero]
+  exact dual_matV n c
+
+/-- The matrix `(10 33; 3 10)` acts on the characters. -/
+theorem dual_gen_one (n : Ix → ℤ) (c : Fin 2) :
+    dual (gen 1) n (0, c) = 10 * n (0, c) + 3 * n (1, c) ∧
+      dual (gen 1) n (1, c) = 33 * n (0, c) + 10 * n (1, c) := by
+  have h : dual (gen 1) n = dual matU (dual matV (dual matU n)) := by
+    rw [gen_one, dual_mul, dual_mul]
   have h1 := dual_matU n c
   have h2 := dual_matV (dual matU n) c
-  rw [h, h2.1, h2.2, h1.1, h1.2]
-  constructor
-  · ring
-  · rfl
+  have h3 := dual_matU (dual matV (dual matU n)) c
+  rw [h, h3.1, h3.2, h2.1, h2.2, h1.1, h1.2]
+  constructor <;> ring
 
-/-- **The gap for the free generators `(1 3; 0 1)` and `(1 0; 3 1)`.** -/
-theorem gap_aux {C : Set Torus} (hC : MeasurableSet C) : lam.real C * (1 - lam.real C) ≤
-    32 * (lam.real ((act matU ⁻¹' C) ∆ C) + lam.real ((act matV ⁻¹' C) ∆ C)) := by
+/-- **The spectral gap.** If a set of measure `p` is almost invariant under `(10 33; 3 10)` and
+`(1 0; 3 1)`, then `p (1 - p)` is small. -/
+theorem gap {C : Set Torus} (hC : MeasurableSet C) : lam.real C * (1 - lam.real C) ≤
+    32 * (lam.real ((act (gen 1) ⁻¹' C) ∆ C) + lam.real ((act (gen 0) ⁻¹' C) ∆ C)) := by
   obtain ⟨c, hc0, hc, hM⟩ := exists_coefficients hC
-  have hu : ∑' n, ‖c (dualPerm matU n) - c n‖ ^ 2 = lam.real ((act matU ⁻¹' C) ∆ C) :=
-    (hM matU).tsum_eq.trans (change_inv matU hC)
-  have hv : ∑' n, ‖c (dualPerm matV n) - c n‖ ^ 2 = lam.real ((act matV ⁻¹' C) ∆ C) :=
-    (hM matV).tsum_eq.trans (change_inv matV hC)
+  have hu : ∑' n, ‖c (dualPerm (gen 1) n) - c n‖ ^ 2 = lam.real ((act (gen 1) ⁻¹' C) ∆ C) :=
+    (hM (gen 1)).tsum_eq.trans (change_inv (gen 1) hC)
+  have hv : ∑' n, ‖c (dualPerm (gen 0) n) - c n‖ ^ 2 = lam.real ((act (gen 0) ⁻¹' C) ∆ C) :=
+    (hM (gen 0)).tsum_eq.trans (change_inv (gen 0) hC)
   rw [← hc.tsum_eq, ← hu, ← hv]
-  refine tsum_le_of_pingPong hc.summable (dualPerm matU) (dualPerm matV) coneP coneQ
+  refine tsum_le_of_pingPong hc.summable (dualPerm (gen 1)) (dualPerm (gen 0)) coneP coneQ
     ?_ ?_ ?_ ?_ ?_ ?_ ?_
   · intro n hn
     have h1 : ¬(n (0, 0) = 0 ∧ n (0, 1) = 0 ∧ n (1, 0) = 0 ∧ n (1, 1) = 0) := by
@@ -390,122 +398,108 @@ theorem gap_aux {C : Set Torus} (hC : MeasurableSet C) : lam.real C * (1 - lam.r
     unfold InP InQ
     omega
   · intro n hn
-    have h0 := dual_matU n 0
-    have h1 := dual_matU n 1
-    change dual matU n ∈ coneP
+    have h0 := dual_gen_one n 0
+    have h1 := dual_gen_one n 1
+    change dual (gen 1) n ∈ coneP
     rw [mem_coneP] at hn ⊢
     unfold InP at hn ⊢
     omega
   · intro n hn
-    have h0 := dual_matV n 0
-    have h1 := dual_matV n 1
-    change dual matV n ∈ coneP
+    have h0 := dual_gen_zero n 0
+    have h1 := dual_gen_zero n 1
+    change dual (gen 0) n ∈ coneP
     rw [mem_coneP] at hn ⊢
     unfold InP at hn ⊢
     omega
   · intro n hn m hm hnm
-    have h0 := dual_matU n 0
-    have h1 := dual_matU n 1
-    have h2 := dual_matV m 0
-    have h3 := dual_matV m 1
-    have h : dual matU n = dual matV m := hnm
+    have h0 := dual_gen_one n 0
+    have h1 := dual_gen_one n 1
+    have h2 := dual_gen_zero m 0
+    have h3 := dual_gen_zero m 1
+    have h : dual (gen 1) n = dual (gen 0) m := hnm
     rw [h] at h0 h1
     rw [mem_coneP] at hn hm
     unfold InP at hn hm
     omega
   · intro n hn
-    obtain ⟨m, rfl⟩ := (dualPerm matU).surjective n
+    obtain ⟨m, rfl⟩ := (dualPerm (gen 1)).surjective n
     rw [Equiv.symm_apply_apply]
-    have h0 := dual_matU m 0
-    have h1 := dual_matU m 1
-    have hn' : dual matU m ∈ coneQ := hn
+    have h0 := dual_gen_one m 0
+    have h1 := dual_gen_one m 1
+    have hn' : dual (gen 1) m ∈ coneQ := hn
     rw [mem_coneQ] at hn' ⊢
     unfold InQ at hn' ⊢
     omega
   · intro n hn
-    obtain ⟨m, rfl⟩ := (dualPerm matV).surjective n
+    obtain ⟨m, rfl⟩ := (dualPerm (gen 0)).surjective n
     rw [Equiv.symm_apply_apply]
-    have h0 := dual_matV m 0
-    have h1 := dual_matV m 1
-    have hn' : dual matV m ∈ coneQ := hn
+    have h0 := dual_gen_zero m 0
+    have h1 := dual_gen_zero m 1
+    have hn' : dual (gen 0) m ∈ coneQ := hn
     rw [mem_coneQ] at hn' ⊢
     unfold InQ at hn' ⊢
     omega
   · intro n hn m hm hnm
-    obtain ⟨k, rfl⟩ := (dualPerm matU).surjective n
-    obtain ⟨l, rfl⟩ := (dualPerm matV).surjective m
+    obtain ⟨k, rfl⟩ := (dualPerm (gen 1)).surjective n
+    obtain ⟨l, rfl⟩ := (dualPerm (gen 0)).surjective m
     rw [Equiv.symm_apply_apply, Equiv.symm_apply_apply] at hnm
     subst hnm
-    have h0 := dual_matU k 0
-    have h1 := dual_matU k 1
-    have h2 := dual_matV k 0
-    have h3 := dual_matV k 1
-    have hn' : dual matU k ∈ coneQ := hn
-    have hm' : dual matV k ∈ coneQ := hm
+    have h0 := dual_gen_one k 0
+    have h1 := dual_gen_one k 1
+    have h2 := dual_gen_zero k 0
+    have h3 := dual_gen_zero k 1
+    have hn' : dual (gen 1) k ∈ coneQ := hn
+    have hm' : dual (gen 0) k ∈ coneQ := hm
     rw [mem_coneQ] at hn' hm'
     unfold InQ at hn' hm'
     omega
 
-/-- **The spectral gap.** If a set of measure `p` is almost invariant under both generators, then
-`p (1 - p)` is small. -/
-theorem gap {C : Set Torus} (hC : MeasurableSet C) : lam.real C * (1 - lam.real C) ≤
-    64 * (lam.real ((act (gen 0) ⁻¹' C) ∆ C) + lam.real ((act (gen 1) ⁻¹' C) ∆ C)) := by
-  have h := gap_aux hC
-  have g1 : gen 1 = matV := rfl
-  have g0 : matU = gen 0 * matV⁻¹ := by
-    have h0 : gen 0 = matU * matV := rfl
-    rw [h0, mul_inv_cancel_right]
-  have hA : MeasurableSet (act (gen 0) ⁻¹' C) := measurable_act _ hC
-  have h1 : lam.real ((act matU ⁻¹' C) ∆ C) ≤
-      lam.real ((act (gen 0) ⁻¹' C) ∆ C) + lam.real ((act matV ⁻¹' C) ∆ C) := by
-    have h2 : (act matU ⁻¹' C) = act matV⁻¹ ⁻¹' (act (gen 0) ⁻¹' C) := by
-      ext t
-      rw [Set.mem_preimage, Set.mem_preimage, Set.mem_preimage, ← act_mul, ← g0]
-    have h3 : lam.real ((act matV⁻¹ ⁻¹' (act (gen 0) ⁻¹' C)) ∆ (act matV⁻¹ ⁻¹' C)) =
-        lam.real ((act (gen 0) ⁻¹' C) ∆ C) := by
-      rw [← Set.preimage_symmDiff]
-      exact (measurePreserving_act matV⁻¹).measureReal_preimage
-        (hA.symmDiff hC).nullMeasurableSet
-    rw [h2, ← h3, ← change_inv matV hC]
-    exact measureReal_symmDiff_le C (measure_ne_top _ _) (measure_ne_top _ _)
-  have h4 : 0 ≤ lam.real ((act (gen 0) ⁻¹' C) ∆ C) := measureReal_nonneg
-  rw [g1]
-  linarith
+/-! ### An ergodic matrix -/
 
-/-! ### The first generator is ergodic -/
+/-- For the transpose `A` of `(10 33; 3 10)` the sum of `A²` and the identity is `20 A`. So the
+square of the length is strictly convex along the orbits of `A`. -/
+theorem convex_aux (x y : ℤ) : 3 * ((10 * x + 3 * y) ^ 2 + (33 * x + 10 * y) ^ 2) ≤
+    (10 * (10 * x + 3 * y) + 3 * (33 * x + 10 * y)) ^ 2 +
+      (33 * (10 * x + 3 * y) + 10 * (33 * x + 10 * y)) ^ 2 + (x ^ 2 + y ^ 2) := by
+  have e : (10 * (10 * x + 3 * y) + 3 * (33 * x + 10 * y)) ^ 2 +
+      (33 * (10 * x + 3 * y) + 10 * (33 * x + 10 * y)) ^ 2 + (x ^ 2 + y ^ 2) =
+      3 * ((10 * x + 3 * y) ^ 2 + (33 * x + 10 * y) ^ 2) +
+        (2 * (x - 10 * (10 * x + 3 * y)) ^ 2 + 2 * (y - 10 * (33 * x + 10 * y)) ^ 2 +
+          197 * (10 * x + 3 * y) ^ 2 + 197 * (33 * x + 10 * y) ^ 2) := by ring
+  rw [e]
+  exact le_add_of_nonneg_right (by positivity)
 
-/-- **The matrix `(10 3; 3 1)` acts ergodically.** -/
+/-- **The matrix `(10 33; 3 10)` acts ergodically.** -/
 theorem null_or_conull {C : Set Torus} (hC : MeasurableSet C)
-    (h : lam ((act (gen 0) ⁻¹' C) ∆ C) = 0) : lam C = 0 ∨ lam Cᶜ = 0 := by
+    (h : lam ((act (gen 1) ⁻¹' C) ∆ C) = 0) : lam C = 0 ∨ lam Cᶜ = 0 := by
   obtain ⟨c, hc0, hc, hM⟩ := exists_coefficients hC
-  have h1 := hM (gen 0)
-  rw [change_inv (gen 0) hC, measureReal_def, h, ENNReal.toReal_zero] at h1
-  have hinv : ∀ n, c (dualPerm (gen 0) n) = c n := by
+  have h1 := hM (gen 1)
+  rw [change_inv (gen 1) hC, measureReal_def, h, ENNReal.toReal_zero] at h1
+  have hinv : ∀ n, c (dualPerm (gen 1) n) = c n := by
     intro n
     have h2 := le_hasSum h1 n fun _ _ => sq_nonneg _
-    have h3 : ‖c (dual (gen 0) n) - c n‖ = 0 :=
+    have h3 : ‖c (dual (gen 1) n) - c n‖ = 0 :=
       (pow_eq_zero_iff two_ne_zero).mp (le_antisymm h2 (sq_nonneg _))
     exact sub_eq_zero.mp (norm_eq_zero.mp h3)
   have hzero : ∀ n, c n = 0 := by
     intro n
     by_cases hn : n = 0
     · rw [hn, hc0]
-    refine eq_zero_of_invariant hc.summable (dualPerm (gen 0)) hinv
+    refine eq_zero_of_invariant hc.summable (dualPerm (gen 1)) hinv
       (fun n => n (0, 0) ^ 2 + n (1, 0) ^ 2 + n (0, 1) ^ 2 + n (1, 1) ^ 2) (fun k => ?_) ?_
-    · obtain ⟨m, rfl⟩ := (dualPerm (gen 0)).surjective k
+    · obtain ⟨m, rfl⟩ := (dualPerm (gen 1)).surjective k
       rw [Equiv.symm_apply_apply]
-      change 3 * (dual (gen 0) m (0, 0) ^ 2 + dual (gen 0) m (1, 0) ^ 2 +
-          dual (gen 0) m (0, 1) ^ 2 + dual (gen 0) m (1, 1) ^ 2) ≤
-        dual (gen 0) (dual (gen 0) m) (0, 0) ^ 2 + dual (gen 0) (dual (gen 0) m) (1, 0) ^ 2 +
-          dual (gen 0) (dual (gen 0) m) (0, 1) ^ 2 + dual (gen 0) (dual (gen 0) m) (1, 1) ^ 2 +
+      change 3 * (dual (gen 1) m (0, 0) ^ 2 + dual (gen 1) m (1, 0) ^ 2 +
+          dual (gen 1) m (0, 1) ^ 2 + dual (gen 1) m (1, 1) ^ 2) ≤
+        dual (gen 1) (dual (gen 1) m) (0, 0) ^ 2 + dual (gen 1) (dual (gen 1) m) (1, 0) ^ 2 +
+          dual (gen 1) (dual (gen 1) m) (0, 1) ^ 2 + dual (gen 1) (dual (gen 1) m) (1, 1) ^ 2 +
           (m (0, 0) ^ 2 + m (1, 0) ^ 2 + m (0, 1) ^ 2 + m (1, 1) ^ 2)
-      have e0 := dual_gen_zero (dual (gen 0) m) 0
-      have e1 := dual_gen_zero (dual (gen 0) m) 1
-      have f0 := dual_gen_zero m 0
-      have f1 := dual_gen_zero m 1
+      have e0 := dual_gen_one (dual (gen 1) m) 0
+      have e1 := dual_gen_one (dual (gen 1) m) 1
+      have f0 := dual_gen_one m 0
+      have f1 := dual_gen_one m 1
       rw [e0.1, e0.2, e1.1, e1.2, f0.1, f0.2, f1.1, f1.2]
-      nlinarith [sq_nonneg (10 * m (0, 0) + 3 * m (1, 0)), sq_nonneg (3 * m (0, 0) + m (1, 0)),
-        sq_nonneg (10 * m (0, 1) + 3 * m (1, 1)), sq_nonneg (3 * m (0, 1) + m (1, 1))]
+      linarith [convex_aux (m (0, 0)) (m (1, 0)), convex_aux (m (0, 1)) (m (1, 1))]
     · have h2 : ¬(n (0, 0) = 0 ∧ n (0, 1) = 0 ∧ n (1, 0) = 0 ∧ n (1, 1) = 0) := by
         rintro ⟨h00, h01, h10, h11⟩
         exact hn (funext (forall_ix h00 h01 h10 h11))
@@ -569,12 +563,12 @@ theorem null_ker (p q : ℤ) (h : p ≠ 0 ∨ q ≠ 0) :
       refine ⟨fun i => if i = (0, 1) then s else 0, ?_⟩
       change p • (if ((0, 1) : Ix) = (0, 1) then s else 0)
         + q • (if ((1, 1) : Ix) = (0, 1) then s else 0) = t
-      rw [if_pos rfl, if_neg ne1, smul_zero, add_zero, hs]
+      rw [ite_eq_left rfl, ite_eq_right ne1, smul_zero, add_zero, hs]
     · obtain ⟨s, hs⟩ := hdiv q h t
       refine ⟨fun i => if i = (1, 1) then s else 0, ?_⟩
       change p • (if ((0, 1) : Ix) = (1, 1) then s else 0)
         + q • (if ((1, 1) : Ix) = (1, 1) then s else 0) = t
-      rw [if_pos rfl, if_neg ne2, smul_zero, zero_add, hs]
+      rw [ite_eq_left rfl, ite_eq_right ne2, smul_zero, zero_add, hs]
   have hmp : MeasurePreserving χ lam AddCircle.haarAddCircle :=
     AddMonoidHom.measurePreserving hc hs (by rw [measure_univ, measure_univ])
   exact (hmp.measure_preimage (measurableSet_singleton 0).nullMeasurableSet).trans haar_singleton

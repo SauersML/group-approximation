@@ -17,8 +17,8 @@ This file contains the combinatorial part of the example, without measures.
 * `eq_zero_of_invariant`: a square summable function that is invariant under a permutation
   vanishes at every point with an infinite orbit, here at points where a convex function along the
   orbit is positive.
-* `rho`, `rho_injective`: the matrices `(10 3; 3 1)` and `(1 0; 3 1)` in `SL₂(ℤ)` are free
-  generators of a free group.
+* `gen`, `rho_injective`: let `U` be the matrix `(1 3; 0 1)` and `V` the matrix `(1 0; 3 1)`. The
+  matrices `U ^ n * V * U ^ n` for `n = 0, 1, 2, ...` are free generators of a free group.
 -/
 
 @[expose] public section
@@ -246,42 +246,6 @@ theorem applyVec_ne_zero (M : SL2Z) {w : ℤ × ℤ} (hw : w ≠ 0) : applyVec M
   one_smul w := Subtype.ext (applyVec_one w.1)
   mul_smul M N w := Subtype.ext (applyVec_mul M N w.1)
 
-/-- The ping-pong sets for the generators: vectors near the attracting direction of the generator
-number `i`. For `i = 0` these are the vectors `(x, y)` with `|y| < |x|` and `0 ≤ x y`. -/
-def setX (i : Fin 2) : Set NonzeroVector :=
-  if i = 0 then {w | (0 ≤ w.1.2 ∧ w.1.2 < w.1.1) ∨ (w.1.1 < w.1.2 ∧ w.1.2 ≤ 0)}
-  else {w | (0 ≤ w.1.1 ∧ w.1.1 < w.1.2) ∨ (w.1.2 < w.1.1 ∧ w.1.1 ≤ 0)}
-
-/-- The ping-pong sets for the inverses of the generators. For `i = 0` these are the vectors
-`(x, y)` with `|y| < |x|` and `x y < 0`. -/
-def setY (i : Fin 2) : Set NonzeroVector :=
-  if i = 0 then {w | (w.1.2 < 0 ∧ 0 < w.1.1 + w.1.2) ∨ (0 < w.1.2 ∧ w.1.1 + w.1.2 < 0)}
-  else {w | (w.1.1 < 0 ∧ 0 < w.1.1 + w.1.2) ∨ (0 < w.1.1 ∧ w.1.1 + w.1.2 < 0)}
-
-theorem mem_setX_zero (w : NonzeroVector) : w ∈ setX 0 ↔
-    (0 ≤ w.1.2 ∧ w.1.2 < w.1.1) ∨ (w.1.1 < w.1.2 ∧ w.1.2 ≤ 0) := by
-  unfold setX
-  rw [if_pos rfl]
-  exact Iff.rfl
-
-theorem mem_setX_one (w : NonzeroVector) : w ∈ setX 1 ↔
-    (0 ≤ w.1.1 ∧ w.1.1 < w.1.2) ∨ (w.1.2 < w.1.1 ∧ w.1.1 ≤ 0) := by
-  unfold setX
-  rw [if_neg one_ne_zero]
-  exact Iff.rfl
-
-theorem mem_setY_zero (w : NonzeroVector) : w ∈ setY 0 ↔
-    (w.1.2 < 0 ∧ 0 < w.1.1 + w.1.2) ∨ (0 < w.1.2 ∧ w.1.1 + w.1.2 < 0) := by
-  unfold setY
-  rw [if_pos rfl]
-  exact Iff.rfl
-
-theorem mem_setY_one (w : NonzeroVector) : w ∈ setY 1 ↔
-    (w.1.1 < 0 ∧ 0 < w.1.1 + w.1.2) ∨ (0 < w.1.1 ∧ w.1.1 + w.1.2 < 0) := by
-  unfold setY
-  rw [if_neg one_ne_zero]
-  exact Iff.rfl
-
 /-- A nonzero vector has a nonzero coordinate. -/
 theorem coord_ne_zero (w : NonzeroVector) : w.1.1 ≠ 0 ∨ w.1.2 ≠ 0 := by
   by_contra h
@@ -294,122 +258,131 @@ theorem applyVec_matU (w : ℤ × ℤ) : applyVec matU w = (w.1 + 3 * w.2, w.2) 
 theorem applyVec_matV (w : ℤ × ℤ) : applyVec matV w = (w.1, 3 * w.1 + w.2) := by
   simp [applyVec, matV]
 
-theorem applyVec_matU_inv (w : ℤ × ℤ) : applyVec matU⁻¹ w = (w.1 - 3 * w.2, w.2) := by
-  have h : applyVec matU (w.1 - 3 * w.2, w.2) = w := by
-    rw [applyVec_matU]
-    exact Prod.ext (by simp) rfl
-  calc applyVec matU⁻¹ w = applyVec matU⁻¹ (applyVec matU (w.1 - 3 * w.2, w.2)) := by rw [h]
-    _ = (w.1 - 3 * w.2, w.2) := by rw [← applyVec_mul, inv_mul_cancel, applyVec_one]
+theorem applyVec_matU_pow (n : ℕ) (w : ℤ × ℤ) :
+    applyVec (matU ^ n) w = (w.1 + 3 * ((n : ℤ) * w.2), w.2) := by
+  induction n with
+  | zero => simp [applyVec_one]
+  | succ n ih =>
+    rw [pow_succ', applyVec_mul, ih, applyVec_matU]
+    refine Prod.ext ?_ rfl
+    change w.1 + 3 * ((n : ℤ) * w.2) + 3 * w.2 = w.1 + 3 * (((n + 1 : ℕ) : ℤ) * w.2)
+    push_cast
+    ring
 
-theorem applyVec_matV_inv (w : ℤ × ℤ) : applyVec matV⁻¹ w = (w.1, w.2 - 3 * w.1) := by
-  have h : applyVec matV (w.1, w.2 - 3 * w.1) = w := by
-    rw [applyVec_matV]
-    exact Prod.ext rfl (by simp)
-  calc applyVec matV⁻¹ w = applyVec matV⁻¹ (applyVec matV (w.1, w.2 - 3 * w.1)) := by rw [h]
-    _ = (w.1, w.2 - 3 * w.1) := by rw [← applyVec_mul, inv_mul_cancel, applyVec_one]
+/-- The matrices of the example, `U ^ n * V * U ^ n` for `n = 0, 1, 2, ...`, where `U` is
+`(1 3; 0 1)` and `V` is `(1 0; 3 1)`. -/
+def gen (n : ℕ) : SL2Z := matU ^ n * matV * matU ^ n
 
-/-- A relation on `Fin 2` that holds for `(0, 1)` and `(1, 0)` holds for all distinct pairs. -/
-theorem pairwise_fin_two {r : Fin 2 → Fin 2 → Prop} (h01 : r 0 1) (h10 : r 1 0) : Pairwise r := by
-  have h : ∀ i j : Fin 2, i ≠ j → r i j := Fin.forall_fin_two.mpr
-    ⟨Fin.forall_fin_two.mpr ⟨fun h => absurd rfl h, fun _ => h01⟩,
-      Fin.forall_fin_two.mpr ⟨fun _ => h10, fun h => absurd rfl h⟩⟩
-  exact fun i j => h i j
+theorem gen_zero : gen 0 = matV := by
+  unfold gen
+  rw [pow_zero, one_mul, mul_one]
 
-/-- `(1 3; 0 1)` and `(1 0; 3 1)` are free generators of a free group. -/
-theorem lift_matU_matV_injective :
-    Function.Injective (FreeGroup.lift (![matU, matV] : Fin 2 → SL2Z)) := by
-  letI := vectorAction
-  have incl : ∀ (M : SL2Z) (S R : Set NonzeroVector),
-      (∀ w, w ∉ S → ∀ w' : NonzeroVector, w'.1 = applyVec M w.1 → w' ∈ R) → M • Sᶜ ⊆ R := by
-    intro M S R h
-    rintro _ ⟨w, hw, rfl⟩
-    exact h w hw _ rfl
-  have hXX : Disjoint (setX 0) (setX 1) := Set.disjoint_left.mpr fun _ h0 h1 => by
-    rw [mem_setX_zero] at h0
-    rw [mem_setX_one] at h1
-    omega
-  have hYY : Disjoint (setY 0) (setY 1) := Set.disjoint_left.mpr fun _ h0 h1 => by
-    rw [mem_setY_zero] at h0
-    rw [mem_setY_one] at h1
-    omega
-  refine FreeGroup.injective_lift_of_ping_pong (![matU, matV] : Fin 2 → SL2Z) setX setY
-    (Fin.forall_fin_two.mpr ⟨⟨⟨(1, 0), by decide⟩, ?_⟩, ⟨⟨(0, 1), by decide⟩, ?_⟩⟩)
-    (pairwise_fin_two hXX hXX.symm) (pairwise_fin_two hYY hYY.symm)
-    (Fin.forall_fin_two.mpr ⟨Fin.forall_fin_two.mpr ⟨?_, ?_⟩, Fin.forall_fin_two.mpr ⟨?_, ?_⟩⟩)
-    (Fin.forall_fin_two.mpr ⟨incl matU _ _ ?_, incl matV _ _ ?_⟩)
-    (Fin.forall_fin_two.mpr ⟨incl matU⁻¹ _ _ ?_, incl matV⁻¹ _ _ ?_⟩)
-  · exact (mem_setX_zero _).mpr (Or.inl ⟨le_refl (0 : ℤ), zero_lt_one' ℤ⟩)
-  · exact (mem_setX_one _).mpr (Or.inl ⟨le_refl (0 : ℤ), zero_lt_one' ℤ⟩)
-  · refine Set.disjoint_left.mpr fun w h0 h1 => ?_
-    rw [mem_setX_zero] at h0
-    rw [mem_setY_zero] at h1
-    omega
-  · refine Set.disjoint_left.mpr fun w h0 h1 => ?_
-    rw [mem_setX_zero] at h0
-    rw [mem_setY_one] at h1
-    omega
-  · refine Set.disjoint_left.mpr fun w h0 h1 => ?_
-    rw [mem_setX_one] at h0
-    rw [mem_setY_zero] at h1
-    omega
-  · refine Set.disjoint_left.mpr fun w h0 h1 => ?_
-    rw [mem_setX_one] at h0
-    rw [mem_setY_one] at h1
-    omega
-  · intro w hw w' h
-    have h0 := coord_ne_zero w
-    rw [applyVec_matU] at h
-    rw [mem_setY_zero] at hw
-    rw [mem_setX_zero, h]
-    dsimp only
-    omega
-  · intro w hw w' h
-    have h0 := coord_ne_zero w
-    rw [applyVec_matV] at h
-    rw [mem_setY_one] at hw
-    rw [mem_setX_one, h]
-    dsimp only
-    omega
-  · intro w hw w' h
-    have h0 := coord_ne_zero w
-    rw [applyVec_matU_inv] at h
-    rw [mem_setX_zero] at hw
-    rw [mem_setY_zero, h]
-    dsimp only
-    omega
-  · intro w hw w' h
-    have h0 := coord_ne_zero w
-    rw [applyVec_matV_inv] at h
-    rw [mem_setX_one] at hw
-    rw [mem_setY_one, h]
-    dsimp only
-    omega
+theorem gen_one : gen 1 = matU * matV * matU := by
+  unfold gen
+  rw [pow_one]
 
-/-- The two matrices of the example: `(10 3; 3 1)` for the first generator of the free group and
-`(1 0; 3 1)` for the second one. -/
-def gen : Fin 2 → SL2Z := ![matU * matV, matV]
+theorem applyVec_gen (n : ℕ) (w : ℤ × ℤ) : applyVec (gen n) w =
+    (w.1 + 3 * ((n : ℤ) * w.2) + 3 * ((n : ℤ) * (3 * (w.1 + 3 * ((n : ℤ) * w.2)) + w.2)),
+      3 * (w.1 + 3 * ((n : ℤ) * w.2)) + w.2) := by
+  unfold gen
+  simp only [applyVec_mul, applyVec_matU_pow, applyVec_matV]
 
-/-- The homomorphism from the free group on two generators to `SL₂(ℤ)` that is given by the two
-matrices. -/
-def rho : FreeGroup (Fin 2) →* SL2Z := FreeGroup.lift gen
+/-! ### The ping-pong sets -/
 
-theorem rho_of (i : Fin 2) : rho (FreeGroup.of i) = gen i := FreeGroup.lift_apply_of
+/-- The condition for the ping-pong sets of the generators. The number `p` stands for `n * y`, so
+`x - 3 * p` is the first coordinate of `U ^ (-n)` applied to `(x, y)`. -/
+def InX (x y p : ℤ) : Prop :=
+  (0 ≤ x - 3 * p ∧ x - 3 * p < y) ∨ (y < x - 3 * p ∧ x - 3 * p ≤ 0)
 
-/-- The two matrices are free generators of a free group. -/
+/-- The condition for the ping-pong sets of the inverses of the generators. The number `p` stands
+for `n * y`, so `x + 3 * p` is the first coordinate of `U ^ n` applied to `(x, y)`. -/
+def InY (x y p : ℤ) : Prop :=
+  (x + 3 * p < 0 ∧ 0 < x + 3 * p + y) ∨ (0 < x + 3 * p ∧ x + 3 * p + y < 0)
+
+/-- The ping-pong set for the generator with number `n`. -/
+def setX (n : ℕ) : Set NonzeroVector := {w | InX w.1.1 w.1.2 ((n : ℤ) * w.1.2)}
+
+/-- The ping-pong set for the inverse of the generator with number `n`. -/
+def setY (n : ℕ) : Set NonzeroVector := {w | InY w.1.1 w.1.2 ((n : ℤ) * w.1.2)}
+
+theorem mul_sign (n : ℕ) (y : ℤ) : (0 ≤ y ∧ 0 ≤ (n : ℤ) * y) ∨ (y ≤ 0 ∧ (n : ℤ) * y ≤ 0) := by
+  have hn : (0 : ℤ) ≤ n := Nat.cast_nonneg n
+  rcases le_total 0 y with h | h
+  · exact Or.inl ⟨h, mul_nonneg hn h⟩
+  · exact Or.inr ⟨h, mul_nonpos_of_nonneg_of_nonpos hn h⟩
+
+theorem mul_step {n m : ℕ} (hnm : n < m) (y : ℤ) :
+    (0 ≤ y ∧ (n : ℤ) * y + y ≤ (m : ℤ) * y) ∨ (y ≤ 0 ∧ (m : ℤ) * y ≤ (n : ℤ) * y + y) := by
+  have h1 : (n : ℤ) + 1 ≤ m := by omega
+  have e : ((n : ℤ) + 1) * y = (n : ℤ) * y + y := by rw [add_mul, one_mul]
+  rw [← e]
+  rcases le_total 0 y with h | h
+  · exact Or.inl ⟨h, mul_le_mul_of_nonneg_right h1 h⟩
+  · exact Or.inr ⟨h, mul_le_mul_of_nonpos_right h1 h⟩
+
+theorem not_inX_inX {x y p q : ℤ} (h : (0 ≤ y ∧ p + y ≤ q) ∨ (y ≤ 0 ∧ q ≤ p + y))
+    (h1 : InX x y p) (h2 : InX x y q) : False := by
+  unfold InX at h1 h2
+  omega
+
+theorem not_inY_inY {x y p q : ℤ} (h : (0 ≤ y ∧ p + y ≤ q) ∨ (y ≤ 0 ∧ q ≤ p + y))
+    (h1 : InY x y p) (h2 : InY x y q) : False := by
+  unfold InY at h1 h2
+  omega
+
+theorem not_inX_inY {x y p q : ℤ} (hp : (0 ≤ y ∧ 0 ≤ p) ∨ (y ≤ 0 ∧ p ≤ 0))
+    (hq : (0 ≤ y ∧ 0 ≤ q) ∨ (y ≤ 0 ∧ q ≤ 0)) (h1 : InX x y p) (h2 : InY x y q) : False := by
+  unfold InX at h1
+  unfold InY at h2
+  omega
+
+/-- The matrix `V` maps every vector outside of its second ping-pong set into its first one, written
+in the coordinates that are moved by a power of `U`. -/
+theorem inX_of_not_inY {x y p q : ℤ} (h0 : x ≠ 0 ∨ y ≠ 0) (hp : y ≠ 0 ∨ p = 0)
+    (h : ¬InY x y p) : InX (x + 3 * p + 3 * q) (3 * (x + 3 * p) + y) q := by
+  unfold InY at h
+  unfold InX
+  omega
+
+/-- The homomorphism from the free group with the generators `0, 1, 2, ...` to `SL₂(ℤ)` that is
+given by the matrices `gen n`. -/
+def rho : FreeGroup ℕ →* SL2Z := FreeGroup.lift gen
+
+theorem rho_of (n : ℕ) : rho (FreeGroup.of n) = gen n := FreeGroup.lift_apply_of
+
+/-- **The matrices `gen n` are free generators of a free group.** -/
 theorem rho_injective : Function.Injective rho := by
-  let θ : FreeGroup (Fin 2) →* FreeGroup (Fin 2) :=
-    FreeGroup.lift ![FreeGroup.of 0 * FreeGroup.of 1, FreeGroup.of 1]
-  let κ : FreeGroup (Fin 2) →* FreeGroup (Fin 2) :=
-    FreeGroup.lift ![FreeGroup.of 0 * (FreeGroup.of 1)⁻¹, FreeGroup.of 1]
-  have h1 : κ.comp θ = MonoidHom.id _ :=
-    FreeGroup.ext_hom _ _ (Fin.forall_fin_two.mpr ⟨by simp [θ, κ], by simp [θ, κ]⟩)
-  have h2 : rho = (FreeGroup.lift (![matU, matV] : Fin 2 → SL2Z)).comp θ :=
-    FreeGroup.ext_hom _ _ (Fin.forall_fin_two.mpr ⟨by simp [rho, gen, θ], by simp [rho, gen, θ]⟩)
-  have h3 : Function.Injective θ := fun x y hxy => by
-    have h4 : (κ.comp θ) x = (κ.comp θ) y := congrArg κ hxy
-    rw [h1] at h4
-    exact h4
-  rw [h2, MonoidHom.coe_comp]
-  exact lift_matU_matV_injective.comp h3
+  let := vectorAction
+  have hX : ∀ (n : ℕ) (w : NonzeroVector), w ∉ setY n → gen n • w ∈ setX n := by
+    intro n w hw
+    change InX (applyVec (gen n) w.1).1 (applyVec (gen n) w.1).2
+      ((n : ℤ) * (applyVec (gen n) w.1).2)
+    rw [applyVec_gen]
+    have hp : w.1.2 ≠ 0 ∨ (n : ℤ) * w.1.2 = 0 := by
+      by_cases h : w.1.2 = 0
+      · exact Or.inr (by rw [h, mul_zero])
+      · exact Or.inl h
+    exact inX_of_not_inY (x := w.1.1) (y := w.1.2) (p := (n : ℤ) * w.1.2)
+      (q := (n : ℤ) * (3 * (w.1.1 + 3 * ((n : ℤ) * w.1.2)) + w.1.2)) (coord_ne_zero w) hp hw
+  have hXX : ∀ n m : ℕ, n < m → Disjoint (setX n) (setX m) := fun n m h =>
+    Set.disjoint_left.mpr fun w h1 h2 => not_inX_inX (mul_step h w.1.2) h1 h2
+  have hYY : ∀ n m : ℕ, n < m → Disjoint (setY n) (setY m) := fun n m h =>
+    Set.disjoint_left.mpr fun w h1 h2 => not_inY_inY (mul_step h w.1.2) h1 h2
+  refine FreeGroup.injective_lift_of_ping_pong gen setX setY (fun n => ?_)
+    (fun n m h => (lt_or_gt_of_ne h).elim (hXX n m) fun h' => (hXX m n h').symm)
+    (fun n m h => (lt_or_gt_of_ne h).elim (hYY n m) fun h' => (hYY m n h').symm)
+    (fun n m => Set.disjoint_left.mpr fun w h1 h2 =>
+      not_inX_inY (mul_sign n w.1.2) (mul_sign m w.1.2) h1 h2) (fun n => ?_) (fun n => ?_)
+  · refine ⟨⟨(3 * (n : ℤ), 1), fun h => one_ne_zero (α := ℤ) (congrArg Prod.snd h)⟩, ?_⟩
+    change InX (3 * (n : ℤ)) 1 ((n : ℤ) * 1)
+    unfold InX
+    omega
+  · rintro _ ⟨w, hw, rfl⟩
+    exact hX n w hw
+  · rintro _ ⟨w, hw, rfl⟩
+    by_contra h
+    have h1 : gen n • (gen n)⁻¹ • w ∈ setX n := hX n _ h
+    rw [smul_inv_smul] at h1
+    exact hw h1
 
 end JewettKriegerFreeGroups
