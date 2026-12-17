@@ -26,4 +26,4 @@ try:
     files, listing, msg, drop = incoming.job(lane)
 except incoming.No as x: sys.exit(f"Nothing was noted: {x}")
 incoming.note(lane); t = incoming.hold()
-print(f"noted: {len(files)} files, {len(drop)} to take out; they go up " + (f"after {time.strftime('%H:%M', time.localtime(t))}, no pushes before" if t else "within two minutes") + f", as they lie there then. nx {lane} wait in the background wakes you when the log is there or if something is refused.")
+print(f"noted: {len(files)} files, {len(drop)} to take out; they go up " + (f"after {time.strftime('%H:%M', time.localtime(t))}, no pushes before" if t else "within two minutes") + f", as they lie there then. nx {lane} wait in the background wakes you when the log is there or if something is refused. " + incoming.place(lane))

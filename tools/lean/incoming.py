@@ -56,6 +56,13 @@ def since(lanes=(), answered=None, at=None):
         if answered: h.pop(answered, None)
         if answered and at: h[answered] = at
     return held(change, "since")
+def order(first, old):
+    """The key by which lanes are chosen: the first line of ORDER that fits, then the time since when the lane waits (the same as in scripts/lean_next.sh)."""
+    return lambda x: (next((i for i, p in enumerate(first) if any(fnmatch.fnmatch(x, q) for q in p.split())), len(first)), old.get(x, time.time()))
+def place(lane):
+    """In words, for the author: where the lane stands and since when."""
+    old = since(); t = old.setdefault(lane, time.time()); k = sorted(old, key=order(lines(texts(["incoming/ORDER"])[0]), old))
+    return f"It waits since {time.strftime('%H:%M', time.localtime(t))} and stands at place {k.index(lane) + 1} of {len(k)}. Handing in again costs no lane its place: the first push without a log counts, and the newest files are built."
 def pushed(check):
     """The time in the first line of a check.txt."""
     m = re.match(rb"# [a-z0-9-]+, (\d{4}-\d\d-\d\dT\d\d:\d\dZ): ", check); return calendar.timegm(time.strptime(m[1].decode(), "%Y-%m-%dT%H:%MZ")) if m else int(time.time())
@@ -232,7 +239,7 @@ def machines(want, first):
         j = gh("api", f"repos/{REPO[1]}/actions/runs/{r['databaseId']}/jobs?per_page=100", "-q", '.jobs[]|select(.status!="completed")|.name')
         if j is None: return
         busy += j.split() or ["?"]
-    old = since(); rank = lambda x: (next((i for i, p in enumerate(first) if any(fnmatch.fnmatch(x, q) for q in p.split())), len(first)), old.get(x, time.time())); n = min(MOST, len(want)) - len(busy)
+    rank = order(first, since()); n = min(MOST, len(want)) - len(busy)
     go = [x for x in sorted(want, key=rank) if x not in busy][:max(n, 0)]
     if go and gh("workflow", "run", "lean-lanes.yml", *REPO, "-f", "lanes=" + json.dumps(go)) is not None: print(time.strftime("%T"), "machines started for", *go, "| there were", *busy, flush=True)
 
