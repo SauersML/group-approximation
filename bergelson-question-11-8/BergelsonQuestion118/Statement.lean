@@ -14,8 +14,8 @@ public import Mathlib.RingTheory.Adjoin.Basic
 # Multiple correlations of commuting actions: the question of V. Bergelson
 
 V. Bergelson, *Questions on amenability*, in: Guido's Book of Conjectures, L'Enseignement
-Math. (2) 54 (2008), 32-34, doi:10.5169/seals-109880, asks on p. 34 (quoted from the copy on the
-author's page, which has the page numbers 28-30):
+Math. (2) 54 (2008), 32-34, doi:10.5169/seals-109880, asks on p. 34 (the formula after an earlier
+copy, on the author's page, with the page numbers 28-30):
 
 > QUESTION 11.8. Let `G` be a locally compact group, let `k ∈ ℕ` and let `(T_g^(1))_{g∈G}`,
 > `(T_g^(2))_{g∈G}`, ..., `(T_g^(k))_{g∈G}` be `k` commuting measure-preserving actions of `G` on a
@@ -26,7 +26,7 @@ author's page, which has the page numbers 28-30):
 > where `f_i ∈ L^∞(X, B, μ)`, `i = 0, 1, ..., k`.
 
 This file has the definitions that are needed to state the question. They do not use a topology on
-`G`. The answer is in `BergelsonQuestion118.AllGroups`, and the case of countable
+`G`. The answer is in `BergelsonQuestion118.Solution`, and the case of countable
 groups, on which it rests, in `BergelsonQuestion118.Main`.
 
 * The actions are numbered from `0`: `T 0, ..., T (k - 1)` are the `T^(1), ..., T^(k)` above.
@@ -40,6 +40,8 @@ groups, on which it rests, in `BergelsonQuestion118.Main`.
 -/
 
 @[expose] public section
+
+-- BEGIN SHARED BLOCK (the same bytes in `Challenge.lean` and `Statement.lean`)
 
 set_option autoImplicit false
 
@@ -115,5 +117,7 @@ structure IsRightInvariantMean (m : 𝒜 →ₗ[𝕜] 𝕜) : Prop extends IsMea
   invariant : ∀ (a : G) (φ ψ : 𝒜), (∀ g, (ψ : G → 𝕜) g = (φ : G → 𝕜) (g * a)) → m ψ = m φ
 
 end Means
+
+-- END SHARED BLOCK
 
 end BergelsonQuestion118
