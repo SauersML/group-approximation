@@ -70,6 +70,18 @@ These use the lemmas on the page `labellings-with-few-peaks-grow-in-balance`.
 
 A possible way to (A''), only sketched, is a screening estimate: if the tip of a branch is behind both neighbouring tips by more than a constant times the distance between the branches, then its expected territory is at most half of the larger one of theirs. By the growth rule (item 5 there) such a branch should then fall further behind, and the number of long branches should stay bounded. We cannot prove the estimate, because we have no lower bound on how fast the growth goes sideways. That is also what is missing for (B''): **passage at a bounded cost in every direction**.
 
+## Weaker conditions that would do
+
+For the torus, with the notation of item 10 of `labellings-with-few-peaks-grow-in-balance`: let `f(z) = log(F(z)/H_{0})` and let `M(r)` be the maximum of `f` over all `z != 0` at distance at most `r`.
+
+(C) "No" follows if there are `eta, eps > 0` with `M(eps n) <= (1 - eta) M(n)` for large `n`. For there are at most `N` near pairs per vertex, `F` and `H` differ by powers of `N`, and `M(n) >= c n/log n` is known. So the gain of close peaks only has to be smaller than the largest gain by a fixed factor; neither (A) nor (B) is needed in full.
+
+(R) *Repulsion:* a peak feeds at least as much expected territory on the side away from the other peak as on the side towards it. By item 11 this would settle the case in which the peaks carry the two highest labels. For all pairs one would let the cluster of the higher peak grow first; then one needs in addition that the expected territory of the second peak stays at least `c N`. Neither is proved. (R) holds in every case on the tori 4x4, 4x6, 5x5, 3x8, 3x5 and 3x6, counted exactly.
+
+(B''') (B) follows if there is a `C` such that for all `x, y'` at distance `2 <= d <= n/2` some neighbour `y` of `y'` closer to `x` has `s_y >= (d/n)^C N` with probability at least `(d/n)^C`, given that all peaks lie in `{x,y'}`. By items 1 and 8 each step towards `x` then costs `O(1 + log(n/d))`, in all `O(eps (1 + log(1/eps))) n` from distance `eps n`. No path and no winding is left in this condition. In a small simulation (`n <= 32`, not in this repository) the price of a step looked bounded at `d/n = 1/4`; at `1/8` it still grew a little, which decides nothing.
+
+If (B) fails, some close peaks must stand back to back: at a share of at least about `1/log n` of the steps from distance `eps n` to 0, both peaks have almost no territory on the facing side. The conservation of territory alone does not exclude that.
+
 ## Attempts
 
 1. *A fresh path is too dear.* Both logs come from the same place: a vertex moved
@@ -142,7 +154,8 @@ A possible way to (A''), only sketched, is a screening estimate: if the tip of a
    second peak steps to its first neighbour if it is the only earlier neighbour of
    that one, and otherwise it stays. Without this condition the two directions
    differ: on the path 1-2-3-4 with `x = 1` there are 7 orders for the step from 4
-   to 3 and 4 orders for the step back. By the growth rule, the question
+   to 3 and 4 orders for the step back. A version without any condition, with both peaks at
+   time 0, is item 10 of `labellings-with-few-peaks-grow-in-balance`. By the growth rule, the question
    becomes one of bias: does the second peak expect at least as much territory on
    the side away from `x` as on the side towards `x`? We have no bound on this bias.
 10. *Carrying a peak along its own tree.* With the same weights,

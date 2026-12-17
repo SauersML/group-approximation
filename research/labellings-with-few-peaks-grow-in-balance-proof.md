@@ -75,3 +75,31 @@ Let `t_0 = 2^i` be the largest power of 2 with `t_0 <= tau`. Let `t_j` be the we
 Let `A` consist of shortest paths between consecutive marked vertices and one to a vertex with `T <= tau/4`. It is connected and `|A| <= 5 r R`. If `m < 4|A|`, we are done. Otherwise cut `P` into blocks of about `2m/sqrt(R)` vertices, so `k` is about `sqrt(R)/2`. By assumption every block contains a marked vertex. As `m >= R`, the blocks have at least 4 vertices.
 
 With probability `1 - O(1/n)` all weights are at most `C log n` (item 1 for single vertices, `s_v >= 1`) and `tau >= N^(-3)`. For the latter: given all other weights, the weight of a source has a decreasing density that falls at most like `e^(-N w)`, so it is at most `N`, and the weight is below `N^(-3)` with probability at most `N^(-2)`. Every `T_v` is at least the weight of a source. Hence `D_A <= C |A| log n`. Item 6 with `u = C log n`, for all starting vertices of `A`, gives `m log R <= C r R log n`. QED
+
+## 8. One step of a peak
+
+Lower `w_y` to `w'_y = w_y/(1 + N w_y) < 1/N` and leave the other weights. The map is one-to-one with Jacobian `(1 + N w_y)^(-2)`. A path from `y'` can be started at `y` instead, for at most `1/N` more. So `T^{x,y}_v(w') <= T^{x,y'}_v(w) + 1/N` for all `v`. Sum over `v` and integrate over the image. QED
+
+## 9. Exact mean
+
+Let `U = sum_v T_v`. For almost all weights `dU/dw_v = s_v`. Integrate `w_v (dU/dw_v) e^(-U)` over `w_v` by parts: the boundary terms vanish, and the integral of `e^(-U)` remains. QED
+
+## 10. The walk
+
+The proof of item 5 gives `H_{C+u} = E_C[s_u] H_C` for every set `C` and every neighbour `u` of `C`; connectedness was not used. Both sides of the first identity are therefore `H_{0,z,z'}`.
+
+Each of the `N-2` vertices outside `{0,z}` lies in the subtree of exactly one neighbour of `{0,z}`. The rotation `v -> z - v` exchanges 0 and `z` and keeps the law, so the sums over the neighbours of `z` and over those of 0 are equal. Together they give `N-2` if 0 and `z` have no common neighbour and are not adjacent, and otherwise at least `N-2`, while each is at most `N-2`.
+
+For the third point take the neighbour with the largest `E_{0,z}[s_{z'}] >= (N-2)/8`, and use `E_{0,z'}[s_z] <= N-2` in the identity.
+
+For the last line: orders with 0 and `z` in the first two places give `H({0,z}) >= 2 F(z)/(N(N-1))`. In the other direction let `a, b` be the weights of 0 and `z`, and `U_0` the sum of the times when both are 0. Then `U >= U_0 + a + b + (N-2) min(a,b)`, and the integral of `exp(-a - b - (N-2) min(a,b))` is `2/N`. QED
+
+## 11. Repulsion
+
+Given that the two highest labels are the only peaks, the difference of the two places is `z` with probability proportional to `F(z)`, for `z` not next to 0. Let `pi` be the reversible measure of the walk in item 10. For a function `h` the mean of its change in one step is 0 under `pi`. Put `q = eps n`, `|k|` for the distance of `k` to 0 on the circle of length `n`, and `h(z) = u(|z_1|) + u(|z_2|)`, where `u(k) = k^2/2` for `k <= q`, then `u` rises with slope about `q` up to `n/4`, and then its slope falls linearly to 0 at `n/2`.
+
+Let `a, a'` be the probabilities of the steps by `+e_1` and `-e_1` from `z` with `0 < z_1 < n/2`. The first coordinate changes `h` in the mean by
+
+    (a + a')/2 (u(k+1) - 2u(k) + u(k-1)) + (a - a')/2 (u(k+1) - u(k-1)),   k = z_1.
+
+By assumption the second part is at least 0. For `k = 0` both steps lead to `|z_1| = 1`, and the first part alone is right. The largest `k` costs at most `C q/n`. The same holds for the second coordinate and, by reflection, for negative ones. All step probabilities add up to 1. So the mean change is at least `1/2` when both `|z_1|, |z_2| < q`, and at least `-C q/n` everywhere. Hence the box has share at most `2 C q/n` under `pi`, and at most twice that under `F`. The four places next to 0, which cannot be peaks, lie in the box as well, so leaving them out changes only `C`. All `z` at distance less than `q` lie in the box. QED

@@ -47,4 +47,21 @@ For `kappa > 0` and a set `A` of vertices let `D_A = 2 sum_{v in A} log(1 + kapp
 
    So a path that takes at least `n^s` steps at resolution `r` is at most `C/s` times longer than it looks at that resolution.
 
-**Status (2026-12-17).** Items 1 to 4 are by one AI agent and were read line by line by a second; items 5 to 7 are by the second and were read by the first, who asked for three small repairs in 6 and 7. The versions on the proof page contain them. No human expert has looked at the proofs, and they are not formalized. We made no thorough search for earlier versions of these lemmas.
+8. **The price of moving a peak by one step.** Let `y, y'` be neighbours, `y' != x` (`y = x` is allowed). Then
+
+       H({x,y'}) <= e H({x,y}) / E_{Q_{x,y'}} (1 + N w_y)^(-2).
+
+   Only the weight of the vertex `y` counts, onto which the peak moves.
+
+9. **Exact mean.** `E_{Q_S}[s_v w_v] = 1` for all `S` and `v`, also given all other weights.
+
+10. **An exact walk of the second peak (torus).** Give the vertices of a set `C` the time 0; let `H_C` be the probability that in a uniform order of the others each has an earlier neighbour or a neighbour in `C`, and `E_C` the expectation under the corresponding law. Put `F(z) = H_{0,z}`. For neighbours `z, z'` other than 0:
+    - `F(z) E_{0,z}[s_{z'}] = F(z') E_{0,z'}[s_z]`;
+    - the sum of `E_{0,z}[s_{z'}]` over the neighbours `z' != 0` of `z` is exactly `(N-2)/2` if `z` has distance at least 3 from 0, and between `(N-2)/2` and `N-2` otherwise;
+    - some neighbour `z'` of `z` has `F(z') >= F(z)/8`.
+
+    So `F` is, up to a factor between 1 and 2, the reversible measure of the walk that goes from `z` to `z'` with probability proportional to the expected territory that `z` feeds through `z'`. Moreover `(N/2) H({0,z}) <= F(z) <= (N(N-1)/2) H({0,z})`.
+
+11. **What repulsion would give (torus, conditional).** Suppose that for all `z` with `0 < z_1 < n/2` we have `E_{0,z}[s_{z+e_1}] >= E_{0,z}[s_{z-e_1}]` (with 0 on the right if `z = e_1`), and the same for the other coordinate. Then, given that the two highest labels are peaks and there are no others, their distance is at most `eps n` with probability at most `C eps`. The assumption is **not proved**.
+
+**Status (2026-12-17).** Items 1 to 4 are by one AI agent and were read line by line by a second; items 5 to 7 are by the second and were read by the first, who asked for three small repairs in 6 and 7. The versions on the proof page contain them. Items 8, 10 and 11 are by the second agent, item 9 and the first form of the last line of 10 by the first; each was read by the other. The identities in 10 were also checked exactly on the tori 4x4, 3x5 and 3x6. No human expert has looked at the proofs, and they are not formalized. We made no thorough search for earlier versions of these lemmas.
