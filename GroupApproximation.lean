@@ -7360,6 +7360,8 @@ import GroupApproximation.Meta.AxiomGuard
 import GroupApproximation.Percolation.JumpInequality
 import GroupApproximation.RandomWord.Basic
 import GroupApproximation.RandomWord.EndPoint
+import GroupApproximation.Taut.Frame.Coupling
+import GroupApproximation.Taut.Frame.Defs
 
 /-!
 # An unconditional construction of a finitely presented nonsofic group

@@ -1,2 +1,0 @@
-# taut-frame, 2026-12-17T19:33Z: Couplings of groups: definitions, integrable couplings, exchange of the two groups, ergodicity
-GroupApproximation.Taut.Frame.Coupling GroupApproximation.Taut.IsErgodic.ergodicSMul GroupApproximation.Taut.IsCoupling.sigmaFinite GroupApproximation.Taut.IsCoupling.swap
