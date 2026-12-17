@@ -14,12 +14,12 @@ Suppose that there is a number `n` such that any two elements of `K` satisfy a n
 of length at most `n` (`HasShortRelations`).  If two subgroups `J` and `J'` have the property
 `NearTop`, then so has the subgroup that they generate (`nearTop_sup`).
 
-The proof.  Otherwise `J` and `J'` have no common fixed point above some `T < ⊤`.  Start at a fixed
-point of `J` above `T`, take the next fixed point of `J'`, the next one of `J`, and so on.  This
-never ends, since there are fixed points of both near `⊤`.  Between these points lie intervals
-without a fixed point of `J` or of `J'` (`exists_next`, `exists_points`), and so elements of `J` and
-of `J'` move as many of them as we like off themselves.  This is a row, and so these two elements
-satisfy no relation of length at most `n`.
+The proof.  Otherwise there is some `T < ⊤` such that `J` and `J'` have no common fixed point `z`
+with `T ≤ z < ⊤`.  Start at a fixed point of `J` between `T` and `⊤`, take the next fixed point of
+`J'`, the next one of `J`, and so on.  This never ends, since there are fixed points of both near
+`⊤`.  Between these points lie intervals without a fixed point of `J` or of `J'` (`exists_next`,
+`exists_points`), and so elements of `J` and of `J'` move as many of them as we like off themselves.
+This is a row, and so these two elements satisfy no relation of length at most `n`.
 -/
 
 namespace GroupApproximation
@@ -45,9 +45,10 @@ theorem fixed_sSup (hm : Monotonic K X) {J : Subgroup K} {A : Set X} (h : ∀ x 
     Fixed J (sSup A) :=
   fixed_of_ge hm fun g hg ↦ sSup_le fun a ha ↦ (h a ha g hg).symm.trans_le (hm g _ _ (le_sSup ha))
 
-/-- **The next fixed point.**  Let `J` and `J'` have no common fixed point from `T` on.  After a
-fixed point `x` of `J` comes a first fixed point `z` of `J'`, and there is a point `c` between them
-such that `J'` has no fixed point in `[x, c]` and `J` has none in `[c, z]`. -/
+/-- **The next fixed point.**  Let `J` and `J'` have no common fixed point from `T` on, other than
+`⊤`.  After a fixed point `x` of `J` with `T ≤ x < ⊤` comes a first fixed point `z < ⊤` of `J'`, and
+there is a point `c` between them such that `J'` has no fixed point in `[x, c]` and `J` has none in
+`[c, z]`. -/
 theorem exists_next (hm : Monotonic K X) {J J' : Subgroup K} {T : X}
     (hT : ∀ z, T ≤ z → z < ⊤ → Fixed J z → ¬ Fixed J' z) (hJ' : NearTop X J') {x : X}
     (hTx : T ≤ x) (hx : x < ⊤) (hJx : Fixed J x) :

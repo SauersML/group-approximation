@@ -15,8 +15,9 @@ Call an element *quiet* if it has fixed points below `⊤` that are arbitrarily 
 * An element is quiet, or it moves all points near `⊤` up, or its inverse does
   (`up_or_up_inv`).
 * Products of quiet elements are quiet, by the theorem on common fixed points (`Quiet.mul`).
-* So "`b⁻¹ a` does not move the points near `⊤` up" is a total preorder `a ≤ b` on `K`, invariant
-  under multiplication on both sides (`topPreorder`).
+* So "`b⁻¹ a` does not move the points near `⊤` up" is a preorder `a ≤ b` on `K` (`topPreorder`).
+  It is total and invariant under multiplication on both sides; this is shown in the proof of
+  `exists_surjective_int_of_action`.
 
 If `K` is finitely generated and has no common fixed point near `⊤`, then not all elements are
 quiet, again by the theorem on common fixed points.  So some element is larger than `1`, and `K`
@@ -221,7 +222,7 @@ theorem not_up_mul (hm : Monotonic K X) (hrel : HasShortRelations K) {g h : K} (
 
 /-! ## The preorder -/
 
-/-- The order near `⊤`: `a ≤ b` if `b⁻¹ a` does not move the points near `⊤` up. -/
+/-- The preorder near `⊤`: `a ≤ b` if `b⁻¹ a` does not move the points near `⊤` up. -/
 abbrev topPreorder (hm : Monotonic K X) (hrel : HasShortRelations K) : Preorder K where
   le a b := ¬ Up X (b⁻¹ * a)
   le_refl a := by
