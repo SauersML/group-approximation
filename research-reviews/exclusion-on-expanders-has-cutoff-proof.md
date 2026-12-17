@@ -124,9 +124,11 @@ Novelty: two short web searches and the text of arXiv:2609.31187 v2 showed no st
 
 ## Names and versions on main
 
-- `exclusion-on-expanders-has-cutoff`: sha256 `9f4509c44575574faf0584b66eefe75ad01ea9dc64bc3e1309d8d9f3ef52abe9`
+- `exclusion-on-expanders-has-cutoff`: sha256 `75be0cd318c09e076ba848e88f5b5a287e170d8000dca8b6b6877ba498d850b3`
 - `exclusion-on-expanders-has-cutoff-proof`: sha256 `c98e79674cd04bd725eb9997a5234e4f3eee7493335c9c3e1d6c028cf1b114bb`
 
 The first reviewer read the claim page before its last changes (`a1b98c61c9cf`), which concern the number of readers, what was searched, the description of the paper by Hermon, Kozma and Salez with a quotation, and credits to earlier work. The theorem and the proof are the same.
 
 On 17 December 2026, after a systematic search for earlier work, the claim page was corrected: it now says that the lower half on transitive networks and on random regular graphs is, by a theorem of J. Hermon and R. Pymar (2020), a short step from print, that the plan of the upper half is also that of Hermon, Kozma and Salez, and what was searched. No reviewer has seen the new passages, and the hash above is that of the new page. The theorem and the proof page are the same.
+
+Later on the same day credits were added once more: general theory (G.-Y. Chen and L. Saloff-Coste, 2008) already gives a cutoff at some time in the chi-squared distance, and what the theorem adds is the time and total variation; and J. P. Chen for tori. No reviewer above has seen these passages.
