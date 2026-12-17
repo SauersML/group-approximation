@@ -216,8 +216,12 @@ theorem cylinder_mem {K : Set (Circle × Metric.sphere (0 : V) 1)} (x : K × I) 
       (((x.1 : Circle × Metric.sphere (0 : V) 1).2 : V), 2 * (x.2 : ℝ) - 1)) :
         Circle × (V × ℝ)) ∈ suspension K := by
   have h : 2 * (x.2 : ℝ) - 1 ∈ arm 1 ∪ arm (-1) := by
+    have h₀ : (0 : ℝ) ≤ (x.2 : ℝ) := x.2.2.1
+    have h₁ : (x.2 : ℝ) ≤ 1 := x.2.2.2
+    have h₂ : -1 ≤ 2 * (x.2 : ℝ) - 1 := by linarith
+    have h₃ : 2 * (x.2 : ℝ) - 1 ≤ 1 := by linarith
     rw [arm_union]
-    exact abs_le.2 ⟨by linarith [x.2.2.1], by linarith [x.2.2.2]⟩
+    exact abs_le.2 ⟨h₂, h₃⟩
   exact h.imp (fun h => Or.inl ⟨(x.1, 2 * (x.2 : ℝ) - 1), ⟨x.1.2, h⟩, rfl⟩)
     fun h => Or.inl ⟨(x.1, 2 * (x.2 : ℝ) - 1), ⟨x.1.2, h⟩, rfl⟩
 
@@ -412,15 +416,16 @@ theorem moveMap_one :
   · obtain rfl : u = 1 := hu
     have e₁ : clamp (max (s : ℝ) (2 * ((1 : I) : ℝ) - 1)) = 1 :=
       clamp_of_one_le (le_max_of_le_right (show (1 : ℝ) ≤ 2 * (1 : ℝ) - 1 by norm_num))
-    show (run (Ψ (clamp (2 * ((1 : I) : ℝ)), k))
-      (clamp (max (s : ℝ) (2 * ((1 : I) : ℝ) - 1))) : Circle × (V × ℝ)).2 = (0, 1)
+    show ((run (Ψ (clamp (2 * ((1 : I) : ℝ)), k))
+      (clamp (max (s : ℝ) (2 * ((1 : I) : ℝ) - 1))) : suspension K) : Circle × (V × ℝ)).2 = (0, 1)
     rw [e₁]
     exact (congrArg (fun w : suspension K => (w : Circle × (V × ℝ)).2)
       (run_one (Ψ (clamp (2 * ((1 : I) : ℝ)), k)))).trans rfl
   · obtain rfl : u = 1 := hu
     have e₁ : clamp (2 * ((1 : I) : ℝ) - 1) = 1 :=
       clamp_of_one_le (show (1 : ℝ) ≤ 2 * (1 : ℝ) - 1 by norm_num)
-    show (run (G c) (clamp (2 * ((1 : I) : ℝ) - 1)) : Circle × (V × ℝ)).2 = (0, 1)
+    show ((run (G c) (clamp (2 * ((1 : I) : ℝ) - 1)) : suspension K) :
+      Circle × (V × ℝ)).2 = (0, 1)
     rw [e₁]
     exact (congrArg (fun w : suspension K => (w : Circle × (V × ℝ)).2) (run_one (G c))).trans rfl
   · rfl
