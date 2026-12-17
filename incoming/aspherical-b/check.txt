@@ -14,3 +14,4 @@ GroupApproximation.Aspherical.Realized GroupApproximation.Aspherical.isRealized_
 GroupApproximation.Aspherical.Necklace GroupApproximation.Aspherical.IsFold.isAsph GroupApproximation.Aspherical.IsCut.isAsph GroupApproximation.Aspherical.Transport.faithful_of_power GroupApproximation.Aspherical.necklace_spec
 GroupApproximation.Aspherical.LineGraph GroupApproximation.Aspherical.IsLine.push_mul_push GroupApproximation.Aspherical.IsLine.spread_collect GroupApproximation.Aspherical.IsLine.collect_spread GroupApproximation.Aspherical.IsLine.wall
 GroupApproximation.Aspherical.TowerAspherical GroupApproximation.Aspherical.cylinder_isLine GroupApproximation.Aspherical.attach_isAsph GroupApproximation.Aspherical.grow_isAsph
+# once more, 16 December 21:54: the log of the first build was lost

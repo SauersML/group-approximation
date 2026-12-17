@@ -78,3 +78,4 @@ GroupApproximation.SmoothCAT.RiemannianLocal SmoothCAT.exists_hasExpMaps
 GroupApproximation.SmoothCAT.SmallBalls SmoothCAT.smallBallsHadamard SmoothCAT.locallyHadamard
 GroupApproximation.SmoothCAT.LevelSet SmoothCAT.exists_smooth_structure_of_level
 GroupApproximation.SmoothCAT.SmoothShift SmoothCAT.exists_smooth_structure_of_shifts
+# once more, 16 December 21:54: the log of the first build was lost

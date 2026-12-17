@@ -9,3 +9,4 @@ GroupApproximation.MeasureFreeFactor.Levels GroupApproximation.MeasureFreeFactor
 GroupApproximation.MeasureFreeFactor.Estimate GroupApproximation.MeasureFreeFactor.Odometer.ae_good
 GroupApproximation.MeasureFreeFactor.Converse GroupApproximation.MeasureFreeFactor.mem_zpowers_of_isMeasureFreeFactor
 GroupApproximation.MeasureFreeFactor.Main GroupApproximation.MeasureFreeFactor.isMeasureFreeFactor_zpowers_iff GroupApproximation.MeasureFreeFactor.bridsonTweedaleWilton
+# once more, 16 December 21:54: the log of the first build was lost
