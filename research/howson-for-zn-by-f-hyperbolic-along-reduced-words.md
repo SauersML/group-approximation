@@ -11,7 +11,7 @@ distinct_from:
 
 A group has the *Howson property* if the intersection of any two finitely generated subgroups is finitely generated. *Hyperbolic along reduced words* is defined on the page `howson-for-z2-by-f-iff-no-unipotents`: along every reduced word one part of the space shrinks and the other part grows, exponentially, with the same constants for all words.
 
-**Theorem.** Let `F` be a free group with a finite basis, and let `r: F -> GL(n,Z)` be hyperbolic along reduced words. Then `Z^n x| F` has the Howson property.
+**Theorem.** Let `F` be a free group with a finite basis, and let `r: F -> GL(n,Z)` be hyperbolic along reduced words. Then `Z^n x| F` has the Howson property. If `F` is not cyclic, the hypothesis forces `n` to be even.
 
 The property passes up from subgroups of finite index. So it also holds if `F` is virtually free and has a free subgroup of finite index with this action.
 
@@ -29,7 +29,7 @@ The hypothesis also implies that `r(g)` has no eigenvalue of absolute value 1 fo
 
 ## Credit
 
-The method is that of `howson-for-z2-by-f-iff-no-unipotents`: an intersection is a point stabilizer of an affine action, and such an action makes no far excursions along hyperbolic words. That page names the sources (J. Delgado; S. Ye and Q. Zhang). New here is only that invariant subspaces split along the shrinking and the growing part, so that the quotients `Z^n/N` cause no trouble.
+The method is that of `howson-for-z2-by-f-iff-no-unipotents`: an intersection is a point stabilizer of an affine action, and such an action makes no far excursions along hyperbolic words. That page names the sources (J. Delgado; S. Ye and Q. Zhang). This page adds only that invariant subspaces split along the shrinking and the growing part, so that the quotients `Z^n/N` cause no trouble.
 
 Ventura's question about free-abelian by free groups, quoted on that page, thus has for these actions the answer "always finitely generated", for every `n`. An algorithm is not written out.
 
