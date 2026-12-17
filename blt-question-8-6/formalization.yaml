@@ -39,10 +39,9 @@ sources:
     note: >-
       Committed to the public repository SauersML/group-approximation on 16 December 2026: a proof that
       cites a criterion of Becker, Lubotzky and Thom (commit fae3f7c35d, 05:32 UTC) and a direct proof
-      (628ddedf05, 07:35 UTC). Two searches by different AI agents found
-      no earlier answer, the first on 15 and 16 December 2026, the second on 16 December 2026: arXiv, the
-      web, zbMATH and DataCite. MathSciNet and Google Scholar were not searched. No claim of priority is
-      made.
+      (628ddedf05, 07:35 UTC). Three searches by different AI agents found
+      no earlier answer, on 15 and 16 December 2026: arXiv, the papers that cite the question, the web,
+      zbMATH and DataCite. MathSciNet and Google Scholar were not searched. No claim of priority is made.
 
   - title: Stability and invariant random subgroups
     authors: [Oren Becker, Alexander Lubotzky, Andreas Thom]
@@ -101,7 +100,8 @@ sources:
       Theorems A and B of version 2
     relationship: background
     note: >-
-      A related obstruction for matrices in place of permutations. Not used in the formal proof.
+      A related obstruction for matrices in place of permutations. Appeared in Groups Geom. Dyn. (2026),
+      doi 10.4171/ggd/953. Not used in the formal proof.
 
   - title: "Conditional non-soficity of p-adic Deligne extensions: on a theorem of Gohla and Thom"
     authors: [Michael Chapman, Yotam Dikstein, Alexander Lubotzky]
@@ -114,9 +114,84 @@ sources:
     note: >-
       The nearest construction that we know: a central extension of the lamplighter group in which the
       commutator of two lamps depends only on their distance, amenable and not stable. It is not residually
-      finite, so it is not LERF and does not answer the question. As the paper says, this family of groups
-      was used before by Francesco Fournier-Facio and Anthony Genevois, Proc. Amer. Math. Soc. 151 (2023);
-      that paper was not opened. Not used in the formal proof.
+      finite, so it is not LERF and does not answer the question. The groups are due to Anthony Genevois
+      (MathOverflow 394830) and were used by Francesco Fournier-Facio and Anthony Genevois, Proc. Amer.
+      Math. Soc. 151 (2023); neither was opened. Not used in the formal proof.
+
+  - title: On finite extensions of lamplighter groups
+    authors: [Corentin Bodart]
+    year: 2025
+    type: paper
+    id: https://arxiv.org/abs/2507.13203
+    location: >-
+      Version 2, Propositions 5.1 and 5.3
+    relationship: background
+    note: >-
+      For the same groups of Genevois: such a group is residually finite exactly if its pattern of distances
+      is periodic, and then a subgroup of finite index embeds in the lamplighter group. This is the main
+      reason why the group here is residually finite, one pattern at a time. The Lean proof shows what it
+      needs directly.
+
+  - title: Residual finiteness properties of some of Halls groups
+    authors: [Lukas Vandeputte]
+    year: 2025
+    type: paper
+    id: https://arxiv.org/abs/2508.16452
+    location: >-
+      Version 3, Definition 3.12, Propositions 3.13 and 4.2, Section 5
+    relationship: background
+    note: >-
+      Central extensions of the wreath product of the integers with the integers, with periodic patterns,
+      residual finiteness and conjugacy separability, also with an infinitely generated centre. Not used in
+      the formal proof.
+
+  - title: Uncountably many permutation stable groups
+    authors: [Arie Levit, Alexander Lubotzky]
+    year: 2019
+    type: paper
+    id: https://arxiv.org/abs/1910.11722
+    location: >-
+      Introduction
+    relationship: background
+    note: >-
+      The groups of B. H. Neumann from 1937, which join infinitely many finite groups on common generators,
+      are permutation stable, although they have quotients that are not residually finite. Not used in the
+      formal proof.
+
+  - title: On rigid stabilizers and invariant random subgroups of groups of homeomorphisms
+    authors: [Tianyi Zheng]
+    year: 2019
+    type: paper
+    id: https://arxiv.org/abs/1901.04428
+    location: >-
+      Introduction and Section 6
+    relationship: background
+    note: >-
+      The Grigorchuk group, which is LERF, is permutation stable. Not used in the formal proof.
+
+  - title: Free metabelian groups are permutation stable
+    authors: [Hiroki Ishikura]
+    year: 2023
+    type: paper
+    id: https://arxiv.org/abs/2301.07586
+    location: >-
+      Theorem 1.3
+    relationship: background
+    note: >-
+      Finitely generated free metabelian groups, which are LERF by Alperin, are permutation stable. Not used
+      in the formal proof.
+
+  - title: Sofic groups and profinite topology on free groups
+    authors: [Lev Glebsky, Luis Manuel Rivera]
+    year: 2008
+    type: paper
+    id: J. Algebra 320 (2008)
+    location: >-
+      Theorem 4.3
+    relationship: background
+    note: >-
+      Products of conjugates in finite quotients of free groups, the kind of obstruction used here. Not used
+      in the formal proof.
 
   - title: On amenable Hilbert-Schmidt stable groups
     authors: [Caleb Eckhardt, Tatiana Shulman]
@@ -190,15 +265,20 @@ sources:
       LERF passes to groups that contain a LERF group with finite index. The Lean proof shows this
       again. Not opened.
 
-related_formalizations: []
+related_formalizations:
+  - id: PALOMAR-2026-08-31-000019
+    relationship: other
+    note: >-
+      Marshall Hall's theorem on finitely generated subgroups of free groups, an early theorem on LERF
+      groups. Not used here.
 
 status:
   scope: >-
     Built completely on 16 December 2026 with Lean 4.37.0 (commit 18d9c7f7f, workflow run 49932494726).
     Lean accepted every file, the theorem depends only on the three standard axioms, and the statement in
     Challenge.lean agrees with the one that is proved. Lean's kernel then accepted the proofs of all 13
-    files other than Challenge.lean a second time; Mathlib was not checked again. Only this paragraph was
-    changed after that build.
+    files other than Challenge.lean a second time; Mathlib was not checked again. Only texts
+    were changed after that build.
     BltQuestion86/Challenge.lean states the existence of the group with the definitions of permutation
     stability, LERF and amenability, and BltQuestion86/Solution.lean proves it from the other modules of
     the package. No other result of the paper is formalized.
@@ -246,13 +326,15 @@ alignment:
 
 acknowledgements: >-
   The question and the form of P-stability used here are due to Oren Becker, Alexander Lubotzky and
-  Andreas Thom; Arie Levit and Alexander Lubotzky gave a partial positive answer. Stability in
+  Andreas Thom; Arie Levit and Alexander Lubotzky, Tianyi Zheng and Hiroki Ishikura gave partial positive
+  answers. Stability in
   permutations goes back to Lev Glebsky and Luis Manuel Rivera and to Goulnara Arzhantseva and Liviu
   Paunescu, whose pattern of proof is followed here; Caleb Eckhardt used a related obstruction for
   matrices, Eckhardt and Tatiana Shulman compared both kinds of stability, and Becker, Lubotzky and
-  Thom treated the groups of Herbert Abels. The group is similar to groups used by Francesco
-  Fournier-Facio and Anthony Genevois and by Michael Chapman, Yotam Dikstein and Alexander Lubotzky,
-  with Corentin Bodart, to groups of Philip Hall, and to products of finite groups as used by
+  Thom treated the groups of Herbert Abels. The group is similar to groups introduced by
+  Anthony Genevois and studied by Francesco Fournier-Facio and Genevois, by Corentin Bodart, who found when
+  they are residually finite, by Michael Chapman, Yotam Dikstein and Alexander Lubotzky, and by Lukas
+  Vandeputte, to groups of Philip Hall, and to products of finite groups as used by
   Bernhard H. Neumann and by Jeremie Brieussel and Tianyi Zheng. The LERF part owes ideas to Philip
   Hall, Yves de Cornulier, Roger C. Alperin, Peter Scott, Henry Wilton, David Hilbert and Otto
   Schreier; early theorems on LERF groups are due to Marshall Hall and Anatoly I. Mal'cev.
