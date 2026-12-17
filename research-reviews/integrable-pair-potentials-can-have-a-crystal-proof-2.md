@@ -97,5 +97,7 @@ Later on 17 December 2026 two paragraphs of the claim page, on the question and 
 
 ## Names and versions on main
 
-- `integrable-pair-potentials-can-have-a-crystal`: sha256 `1b634b51a7459e98475f6827a1b72bf043ab659ac0da3cb8c73b6fad2b8ed6c4`
+- `integrable-pair-potentials-can-have-a-crystal`: sha256 `7eac9a23a1d7bc64c241fff9f31058fa9d82d009e9f960564533b14368226cb8`
 - `integrable-pair-potentials-can-have-a-crystal-proof`: sha256 `9d7e9eaf88adc9aadede22ac57ae6a2ffc51dfc28e6e9b3712b8d674fc494be3`
+
+Later on 17 December 2026 the text on earlier work was changed on the claim page: it now credits public claims by Qidong He of December 2026. The theorem and the proof did not change. When this was landed, only the author of the page had read the new lines.

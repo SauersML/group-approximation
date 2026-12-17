@@ -50,5 +50,7 @@ None is open. The two that the reviewer had named last, the triangle page under 
 
 ## Names and versions on main
 
-- `particles-that-like-mirror-images-form-a-crystal`: sha256 `bb05ff3fc2fd69d551c7209b99768b2b4c498666bbe0f68f50856c3017680ec6`
+- `particles-that-like-mirror-images-form-a-crystal`: sha256 `c482431c1647ba41aa501b862e85e27a2b46bde7d09cd28b149df903fff872c6`
 - `particles-that-like-mirror-images-form-a-crystal-proof`: sha256 `49982b813071e75e5a9781b12992e522bfdfe17c1b3051849121150fb24d3b01`
+
+Later on 17 December 2026 the text on earlier work was changed on the claim page: it now credits public claims by Qidong He of December 2026. The theorem and the proof did not change. When this was landed, only the author of the page had read the new lines.
