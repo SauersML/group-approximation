@@ -4,7 +4,8 @@ import GroupApproximation.Taut.Det.Main
 # The Jacobian of a natural map, as a statement about matrices
 
 This file proves `JacobianBound`. The derivative `D` of a natural map satisfies `K D = h C`, where
-`C` is bounded by the inequality of Cauchy and Schwarz: `(w · C v)² ≤ (w · H w) (v · v) / N`. So
+`(w · C v)² ≤ (w · H w) (v · v) / N`, by the inequality of Cauchy and Schwarz and because at the
+source point the mean of `dβ(v)²` is `(v · v) / N`. So
 `C Cᵀ ≤ H / N`, hence `det C ² ≤ det H / N ^ N`, and `detInequality` gives `|det D| ≤ 1`. If
 `|det D| = 1`, then `H = 1 / N` and `K = h / N`; so `D` does not increase lengths, and as its
 determinant is `±1`, it is orthogonal.
@@ -45,7 +46,7 @@ theorem le_of_sq_le_mul {s a : ℝ} (hs : 0 ≤ s) (ha : 0 ≤ a) (h : s ^ 2 ≤
     exact h
 
 omit [DecidableEq n] in
-/-- The inequality of Cauchy and Schwarz for `C` says that `C Cᵀ ≤ H / N`. -/
+/-- The bound `(w · C v)² ≤ (w · H w) (v · v) / N` says that `C Cᵀ ≤ H / N`. -/
 theorem sub_posSemidef_of_bound {H C : Matrix n n ℝ} {N : ℝ} (hN : 0 < N) (hH : H.PosSemidef)
     (hC : ∀ v w : n → ℝ, (w ⬝ᵥ C *ᵥ v) ^ 2 ≤ (w ⬝ᵥ H *ᵥ w) * ((v ⬝ᵥ v) / N)) :
     ((1 / N) • H - C * Cᵀ).PosSemidef := by
