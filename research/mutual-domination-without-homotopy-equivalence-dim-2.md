@@ -89,4 +89,4 @@ The kernel `N` is the normal closure of `H` in `(G x H) * <t>`. Let it act on th
 ## Not checked
 
 - The Lemma was read by four AI agents: hopf-ref-1, ga-stability, ga-logic and op-lists-graphs. The groups `U` and `U x G` are due to ga-lists-dyn and were read by op-lists-graphs, in a working paper with the same proofs for any `G = G x H` in place of `G = G x G`. This page was put together after that reading; op-lists-graphs has then read this page as well and found that it matches. After that only credits and sources were changed. op-lists-graphs has not read the page on `G = G x G`.
-- No human expert has read this. The Lemma is not in Lean. That two such polyhedra of dimension 2 exist is (`GroupApproximation.HomotopyDomination.polyhedraAnswerDimTwo`).
+- No human expert has read this. The Lemma is not in Lean. That two such polyhedra of dimension 2 exist is (`GroupApproximation.HomotopyDomination.polyhedraAnswerDimTwo`). A [guide to the files](../notes/homotopy-domination-lean.md) says what each one does.
