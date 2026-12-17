@@ -57,7 +57,8 @@ sources:
       answer. Covered: arXiv, zbMATH Open, the papers that cite arXiv:0802.2554,
       1705.04091, 2305.14545, 2008.04220, 2409.02359 and 2607.13776, version 52 of
       the Kourovka Notebook, two papers of 2026 with solutions of its problems
-      (arXiv:2607.17477, 2608.29219), DataCite, Zenodo, MathOverflow,
+      (arXiv:2607.17477, 2608.29219), DataCite, Zenodo (mostly titles and
+      descriptions), MathOverflow,
       Nekrashevych's list of publications, the Palomar registry, public lists of
       problems and results found with AI, and general web searches. Not searched:
       MathSciNet, Google Scholar, unpublished work; Nekrashevych's books of 2005
