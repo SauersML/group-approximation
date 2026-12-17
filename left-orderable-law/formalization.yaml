@@ -5,26 +5,27 @@ project:
   name: >-
     A left-orderable group that satisfies a law is locally indicable: a question of Navas
   description: >-
-    A group is left-orderable if it has a total order that is invariant under multiplication on the left.
-    It is locally indicable if every finitely generated subgroup other than the trivial one maps onto the
+    A group is left-orderable if it has a total order that is invariant under multiplication on the left. It
+    is locally indicable if every finitely generated subgroup other than the trivial one maps onto the
     integers. A law is a nontrivial reduced word that becomes trivial whatever elements of the group replace
     its letters. Andrés Navas called it an interesting question in 2007 (arXiv:0710.2466, page 32 of version
     6) whether left-orderable groups with a law are locally indicable, and wrote in 2014 (arXiv:1405.0912,
-    page 2) that this remains open. The theorem answers it: every left-orderable group that satisfies a law is
-    locally indicable. Finitely generated left-orderable groups can be simple, so some hypothesis is needed.
-    The idea of the proof: a finitely generated left-ordered group acts on the complete chain of its lower
-    sets. Call an element quiet if it has fixed points arbitrarily close to the top. If the fixed points of two
-    elements alternate many times, a short reduced word carries a point along this row and never back, so it
-    is not trivial. This finite ping-pong is in the paper of 2014. The step that we add is that one element of a
-    group can move finitely many intervals off themselves at once if for each of them some element does. By
-    it the ping-pong passes from two elements to two subgroups. With a law, the quiet elements therefore form a
-    proper normal subgroup, and all other elements move everything near the top up or everything down. This
-    gives a total preorder that is invariant from both sides, and a finitely generated group with such a
-    preorder maps onto the integers. The package also proves that right-orderable n-Engel groups are locally
-    indicable, for every fixed n, which Herzog, Longobardi and Maj asked in 2009; for n at most 4 this was
-    known. The proof uses Mathlib and Lean's three
-    standard axioms only. AI agents, directed by the author, found the argument and wrote the Lean proof and all
-    text, this abstract included. No human expert has reviewed this work.
+    page 2) that this remains open. The theorem answers it: every left-orderable group that satisfies a law
+    is locally indicable. Finitely generated left-orderable groups can be simple, so some hypothesis is
+    needed. The idea of the proof: a finitely generated left-ordered group acts on the complete chain of its
+    lower sets. Call an element quiet if it has fixed points arbitrarily close to the top. If the fixed
+    points of two elements alternate many times, a short reduced word carries a point along this row and
+    never back, so it is not trivial. This finite ping-pong is in the paper of 2014. One element of a group
+    can move finitely many intervals off themselves at once if for each of them some element does; for the
+    line this is due to Bleak, Kassabov and Matucci (2011), and we prove it for every totally ordered set.
+    By it the ping-pong passes from two elements to two subgroups. With a law, the quiet elements therefore
+    form a proper normal subgroup, and all other elements move everything near the top up or everything
+    down. This gives a total preorder that is invariant from both sides, and a finitely generated group with
+    such a preorder maps onto the integers. A second theorem says that right-orderable n-Engel groups are
+    locally indicable, for every fixed n, which Herzog, Longobardi and Maj asked in 2009; for n at most 4
+    this was known. The proof uses Mathlib and Lean's three standard axioms only. AI agents, directed by the
+    author, found the argument and wrote the Lean proof and all text, this abstract included. No human
+    expert has reviewed this work.
   authors: [Sauers]
   responsible_maintainers: [SauersML]
   license: Apache-2.0
@@ -44,18 +45,21 @@ sources:
           direction
     note: >-
       The written proof is in the public repository SauersML/group-approximation, file
-      research/left-orderable-groups-with-a-law-are-locally-indicable.md. It was first committed there on
-      17 December 2026 at 00:50 UTC (commit 2bca21bd8). A paper with the shorter proof that is formalized here is in the folder papers/law-line.
-      The first step is a finite ping-pong lemma of Navas. That a law excludes long alternation, and that this
-      should be enough, is a plan of Deroin, Navas and Rivas, see their book below. What we add is one element that moves finitely many intervals, and the restriction to one end of
-      the chain. On 16 and 17 December 2026 (UTC) there were three searches by different AI agents: web searches in
-      English and Russian, the papers that cite both papers of Navas and the problem list below (mostly by
-      title or keyword), DataCite
-      with Zenodo, Crossref, public repositories, and the 21st edition of the Kourovka Notebook. We found no earlier
-      answer. MathOverflow, MathSciNet, zbMATH and Google Scholar were not searched, and the book Right-ordered
-      groups by Kopytov and Medvedev (1996) was not opened. A search can miss work, and this is not a
-      certification of priority. The nearest results are Lemma 5.1, Remark 5.4 and Theorem B in the paper of
-      2014 below, Proposition 4.1.9 in the book of Deroin, Navas and Rivas, and the theorems on amenable groups and on groups without free subsemigroups.
+      research/left-orderable-groups-with-a-law-are-locally-indicable.md. It was first committed there on 17
+      December 2026 at 00:50 UTC (commit 2bca21bd8). A paper with the shorter proof that is formalized here
+      is in the folder papers/law-line. The first step is a finite ping-pong lemma of Navas. The plan that a
+      law excludes long alternation, and the question whether this is enough, are in the book of Deroin,
+      Navas and Rivas below. That one element moves finitely many intervals is known for the line (Bleak,
+      Kassabov and Matucci, see below); our proof is a different one. What we add is to use it with rows of
+      bounded length, and the restriction to one end of the chain. On 16 and 17 December 2026 (UTC) there
+      were four searches by different AI agents: web searches in English and Russian, the papers that cite
+      both papers of Navas and the problem list below (mostly by title or keyword), DataCite with Zenodo,
+      Crossref, public repositories, and the 21st edition of the Kourovka Notebook. We found no earlier
+      answer. MathOverflow, MathSciNet, zbMATH and Google Scholar were not searched, and the book
+      Right-ordered groups by Kopytov and Medvedev (1996) was not opened. A search can miss work, and this
+      is not a certification of priority. The nearest results are Lemma 5.1, Remark 5.4 and Theorem B in the
+      paper of 2014 below, Proposition 4.1.9 in the book of Deroin, Navas and Rivas, the two theorems of
+      Holland below, and the theorems on amenable groups and on groups without free subsemigroups.
 
   - title: On the dynamics of (left) orderable groups
     authors: [Andrés Navas]
@@ -68,9 +72,9 @@ sources:
     relationship: background
     note: >-
       Asked in 2007: "The (apparently easier) question of the local indicability for orderable groups
-      satisfying a non-trivial law (or identity) is still interesting." The sentence stands already in version
-      1 (October 2007), page 26. In this paper orderable means left-orderable. The next sentence says that an
-      affirmative answer makes orderable groups with an Engel type identity locally nilpotent.
+      satisfying a non-trivial law (or identity) is still interesting." The sentence stands already in
+      version 1 (October 2007), page 26. In this paper orderable means left-orderable. The next sentence
+      says that an affirmative answer makes orderable groups with an Engel type identity locally nilpotent.
 
   - title: Groups, orders, and laws
     authors: [Andrés Navas]
@@ -78,8 +82,8 @@ sources:
     type: paper
     id: https://arxiv.org/abs/1405.0912
     location: >-
-      arXiv version 1 (5 May 2014), page 2 for the question; Lemma 5.1 (page 11), Example 5.3 and Remark
-      5.4 (page 12); Groups Geom. Dyn. 8 (2014), 863-882
+      arXiv version 1 (5 May 2014), page 2 for the question; Lemma 5.1 (page 11), Example 5.3 and Remark 5.4
+      (page 12); Groups Geom. Dyn. 8 (2014), 863-882
     relationship: background
     note: >-
       "In our approach, we should stress that even for left-orderable groups satisfying a law, local
@@ -95,11 +99,52 @@ sources:
     location: arXiv version 3 (18 December 2025), Proposition 4.1.9 and Question 3.2.20
     relationship: background
     note: >-
-      Proposition 4.1.9: if a left-orderable group satisfies a law, there is an n such that no left order on it
-      has an n-resilient pair. Question 3.2.20 asks whether the last property, for some large n, makes the group
-      locally indicable. The rows of the proof here are close to resilient pairs but not the same, and no answer
-      to Question 3.2.20 is claimed. Section 4.1 names the groups with a law as a relevant class for the
-      question whether left-orderable groups without free subgroups are locally indicable.
+      Proposition 4.1.9: if a left-orderable group satisfies a law, there is an n such that no left order on
+      it has an n-resilient pair. Question 3.2.20 asks whether the last property, for some large n, makes
+      the group locally indicable. The rows of the proof here are close to resilient pairs but not the same,
+      and no answer to Question 3.2.20 is claimed. Section 4.1 names the groups with a law as a relevant
+      class for the question whether left-orderable groups without free subgroups are locally indicable. It
+      also says (page 182 of the file): "It is an open question whether left-orderable groups satisfying an
+      Engel condition must be nilpotent. This is known to be true if the group is Conrad-orderable". For
+      n-Engel groups, with a fixed n, the answer yes follows from this known theorem and engel_result; this
+      step is not formalized here.
+
+  - title: Structure theorems for groups of homeomorphisms of the circle
+    authors: [Collin Bleak, Martin Kassabov, Francesco Matucci]
+    year: 2011
+    type: paper
+    id: https://arxiv.org/abs/0910.0218
+    location: >-
+      arXiv version 4, Lemma 3.9 (page 13), Lemma 1.9 (pages 6 and 16), Corollary 3.10 (page 16); Internat.
+      J. Algebra Comput. 21 (2011), 1007-1036
+    relationship: background
+    note: >-
+      Lemma 3.9 is step 2 of the proof for groups that act on an interval. Its use with ping-pong in Lemma
+      1.9 is the plan of step 3.
+
+  - title: Varieties of automorphism groups of orders
+    authors: [W. Charles Holland]
+    year: 1985
+    type: paper
+    id: https://doi.org/10.1090/S0002-9947-1985-0776402-7
+    location: Trans. Amer. Math. Soc. 288 (1985), 755-763
+    relationship: background
+    note: >-
+      The group of all automorphisms of a totally ordered set is soluble if it satisfies a law. A
+      left-orderable group lies in such a group, but its law need not hold there. Known to us from the
+      abstract.
+
+  - title: The largest proper variety of lattice ordered groups
+    authors: [W. Charles Holland]
+    year: 1976
+    type: paper
+    id: https://doi.org/10.1090/S0002-9939-1976-0406902-0
+    location: Proc. Amer. Math. Soc. 57 (1976), 25-28
+    relationship: background
+    note: >-
+      A lattice-ordered group that satisfies an identity which fails in some lattice-ordered group is
+      normal-valued; hence lattice-ordered groups with a law are locally indicable. A left-orderable group
+      lies in a lattice-ordered group, but its law need not hold there. Known to us from later papers.
 
   - title: Engel conditions on orderable groups and in combinatorial problems
     authors: [Marcel Herzog, Patrizia Longobardi, Mercede Maj]
@@ -110,9 +155,10 @@ sources:
     relationship: background
     note: >-
       "Is every RO k-Engel group locally indicable?", where RO means right-orderable. The answer yes is the
-      theorem locallyIndicable_of_engel of this package. For k at most 4 it was known: the slides (page 81 of
-      the file) quote a theorem of Longobardi and Maj of 1997 that right-orderable 4-Engel groups are nilpotent.
-      The paper of 2014 above says on page 3 that nilpotence is open for n > 4.
+      theorem engel_result of this package. For k at most 4 it was known: the slides (page 81 of the file)
+      quote a theorem of Longobardi and Maj of 1997 that right-orderable 4-Engel groups are nilpotent. For
+      lattice-orderable groups it was known for every k (N. Ya. Medvedev 1988, page 62 of the file). The
+      paper of 2014 above says on page 3 that nilpotence is open for n > 4.
 
   - title: Unsolved problems in ordered and orderable groups
     authors: [V. V. Bludov, A. M. W. Glass, V. M. Kopytov, N. Ya. Medvedev]
@@ -160,19 +206,29 @@ sources:
       Right-ordered groups without nonabelian free subsemigroups have a Conrad order; this covers the laws
       between positive words. Not opened by us.
 
-related_formalizations: []
+related_formalizations:
+  - id: https://github.com/google-deepmind/formal-papers
+    relationship: independent
+    note: >-
+      PaperLib/Algebra/Order/LeftOrderable.lean defines left-orderable, Conradian and locally indicable
+      groups and proves the theorem of Burns and Hale and that bi-orderable groups are locally indicable,
+      which is close to the last step here. It is not used here and has nothing on laws.
 
 status:
   scope: >-
-    LeftOrderableLaw/Challenge.lean states the theorem with the three definitions it needs, and
-    LeftOrderableLaw/Solution.lean proves it from the other modules of the package. LeftOrderableLaw/Engel.lean
-    has the consequence for right-orderable n-Engel groups; it is not part of the compared statement. Not
-    formalized: that these n-Engel groups are nilpotent, and the equivalence with Conrad orders.
+    LeftOrderableLaw/Challenge.lean states both theorems with the five definitions they need, and
+    LeftOrderableLaw/Solution.lean proves them from the other modules of the package. Not formalized: that
+    these n-Engel groups are nilpotent, and the equivalence with Conrad orders.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
   main_results:
     - declaration: LeftOrderableLaw.main_result
+      file: LeftOrderableLaw/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-left-orderable-law.json
+    - declaration: LeftOrderableLaw.engel_result
       file: LeftOrderableLaw/Solution.lean
       sorry_count: 0
       axioms: [propext, Classical.choice, Quot.sound]
@@ -190,14 +246,17 @@ automation:
 fidelity:
   divergences: >-
     The printed definition of local indicability on page 2 of the paper of 2014 speaks of every finitely
-    generated subgroup; the trivial subgroup, which has no homomorphism onto the integers, is left out here, as in the slides of 2009 (page 70 of the file). A law is a nontrivial element of a free group of finite rank, which is the same as a nonempty
-    reduced word. The group may have any cardinality and live in any universe.
+    generated subgroup; the trivial subgroup, which has no homomorphism onto the integers, is left out here,
+    as in the slides of 2009 (page 70 of the file). A law is a nontrivial element of a free group of finite
+    rank, which is the same as a nonempty reduced word. The group may have any cardinality and live in any
+    universe.
 
 review:
   status: agent-reviewed
   notes: >-
     A separate AI agent, who did not write these files, compared the definitions and the statement with both
-    papers of Navas, and the consequence for n-Engel groups with the slides and the problem list. No human expert has reviewed this work.
+    papers of Navas, and the consequence for n-Engel groups with the slides and the problem list. No human
+    expert has reviewed this work.
 
 alignment:
   namespace: LeftOrderableLaw
@@ -205,14 +264,24 @@ alignment:
     - source: A. Navas, arXiv:0710.2466v6, page 32, and arXiv:1405.0912v1, page 2
       lean: LeftOrderableLaw.main_result
       module: LeftOrderableLaw.Challenge
-      status: proof written, not yet compiled
+      status: proved
       note: The answer to the question is yes, for groups of any size and for every law.
+    - source: M. Herzog, P. Longobardi and M. Maj, slides of 13 August 2009, page 70 of the file
+      lean: LeftOrderableLaw.engel_result
+      module: LeftOrderableLaw.Challenge
+      status: proof written, not yet compiled
+      note: >-
+        The answer to the question is yes, for every fixed k. The slides define the Engel condition by
+        repeated commutators; the commutator of x and y is taken here as x⁻¹ y⁻¹ x y.
 
 acknowledgements: >-
-  The question is by Andrés Navas. The first step of the proof is in Navas's paper of 2014, which compares it
-  with work of M. Brin and C. Squier and of M. Brin. The plan that a law excludes long alternation, and that
-  this should be enough, is in the book of B. Deroin, A. Navas and C. Rivas. The larger question is P. Linnell's. The questions on Engel groups are by
-  A. H. Rhemtulla and by M. Herzog, P. Longobardi and M. Maj. The action of a left-ordered group on a chain is
-  classical. That a finitely generated group with an order invariant from both sides maps onto the integers
-  goes back to O. Hölder and P. Conrad; the limit in our proof exists by M. Fekete's lemma. Built on Lean 4 and
-  Mathlib, with the work of all their contributors. We claim no approval by anybody cited here.
+  The question is by Andrés Navas. The first step of the proof is in Navas's paper of 2014, which compares
+  it with work of M. Brin and C. Squier and of M. Brin. The plan that a law excludes long alternation, and
+  the question whether this is enough, are in the book of B. Deroin, A. Navas and C. Rivas. That one element
+  moves finitely many intervals is due to C. Bleak, M. Kassabov and F. Matucci for the line. Known cases are
+  due to D. Witte Morris and to P. Longobardi, M. Maj and A. Rhemtulla, and theorems on larger groups to W.
+  C. Holland. The larger question is P. Linnell's. The questions on Engel groups are by A. H. Rhemtulla and
+  by M. Herzog, P. Longobardi and M. Maj. The action of a left-ordered group on a chain is classical. That a
+  finitely generated group with an order invariant from both sides maps onto the integers goes back to O.
+  Hölder and P. Conrad; the limit in our proof exists by M. Fekete's lemma. Built on Lean 4 and Mathlib,
+  with the work of all their contributors. We claim no approval by anybody cited here.

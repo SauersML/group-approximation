@@ -27,7 +27,7 @@ theorem leftOrderable_int : LeftOrderable (Multiplicative ℤ) :=
   ⟨Multiplicative.linearOrder, fun _ _ _ h ↦ mul_le_mul' le_rfl h⟩
 
 /-- The group with two elements is not left-orderable. -/
-example : ¬ LeftOrderable ℤˣ := by
+theorem not_leftOrderable_units : ¬ LeftOrderable ℤˣ := by
   rintro ⟨o, h⟩
   have h1 : (-1 : ℤˣ) * -1 = 1 := Int.units_mul_self (-1)
   have h2 : (-1 : ℤˣ) ≠ 1 := by decide
@@ -38,6 +38,27 @@ example : ¬ LeftOrderable ℤˣ := by
   · have h4 := h (-1) (-1) 1 h3
     rw [h1, mul_one] at h4
     exact h2 (o.le_antisymm _ _ h3 h4)
+
+/-- The integers are right-orderable. -/
+theorem rightOrderable_int : RightOrderable (Multiplicative ℤ) :=
+  ⟨Multiplicative.linearOrder, fun _ _ _ h ↦ mul_le_mul' h le_rfl⟩
+
+/-- The group with two elements is not right-orderable. -/
+example : ¬ RightOrderable ℤˣ := fun h ↦ not_leftOrderable_units h.leftOrderable
+
+/-- Every commutative group is `1`-Engel. -/
+theorem isEngel_of_comm (G : Type*) [CommGroup G] : IsEngel 1 G := by
+  intro x y
+  change x⁻¹ * y⁻¹ * x * y = 1
+  rw [mul_right_comm x⁻¹ y⁻¹ x, inv_mul_cancel, one_mul, inv_mul_cancel]
+
+/-- The group of permutations of three points is not `2`-Engel. -/
+example : ¬ IsEngel 2 (Equiv.Perm (Fin 3)) := by
+  intro h
+  have h1 : (fun z : Equiv.Perm (Fin 3) ↦ z⁻¹ * (Equiv.swap 1 2)⁻¹ * z * Equiv.swap 1 2)
+      ((fun z : Equiv.Perm (Fin 3) ↦ z⁻¹ * (Equiv.swap 1 2)⁻¹ * z * Equiv.swap 1 2)
+        (Equiv.swap 0 1)) = 1 := h _ _
+  exact absurd h1 (by decide)
 
 /-- Every commutative group satisfies a law: the commutator of two letters. -/
 theorem satisfiesLaw_of_comm (G : Type*) [CommGroup G] : SatisfiesLaw G := by
@@ -63,6 +84,10 @@ example : ¬ SatisfiesLaw (FreeGroup (Fin 2)) := by
 /-- The theorem applies to the integers. -/
 example : LocallyIndicable (Multiplicative ℤ) :=
   main_result leftOrderable_int (satisfiesLaw_of_comm _)
+
+/-- So does the theorem on Engel groups. -/
+example : LocallyIndicable (Multiplicative ℤ) :=
+  engel_result rightOrderable_int 1 (isEngel_of_comm _)
 
 /-- The group with two elements is not locally indicable. -/
 example : ¬ LocallyIndicable ℤˣ := by

@@ -5,10 +5,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import LeftOrderableLaw.Cuts
+public import LeftOrderableLaw.Engel
 public import LeftOrderableLaw.TwoLetters
 
 /-!
-# Proof of the main theorem
+# Proof of the two theorems
 
 Let `H` be a finitely generated subgroup, not trivial, of a left-orderable group with a law.  Then
 `H` has a left order and satisfies the same law.
@@ -24,6 +25,9 @@ Let `H` be a finitely generated subgroup, not trivial, of a left-orderable group
    move everything near the top up or down.  This is a preorder on `H` that is invariant from both
    sides (`TopOrder.lean`).
 5. Such a group maps onto the integers (`Translation.lean`).
+
+The `n`-Engel condition is a law, and a right order becomes a left order by inversion
+(`Engel.lean`).
 -/
 
 @[expose] public section
@@ -43,5 +47,11 @@ theorem main_result {G : Type*} [Group G] (hG : LeftOrderable G) (hw : Satisfies
   letI : LinearOrder H := LinearOrder.lift' (Subtype.val : H → G) Subtype.val_injective
   exact exists_surjective_int_of_leftOrder (fun a b c h ↦ ho a b c h)
     (hw.subgroup H).hasShortRelations
+
+/-- **Every right-orderable `n`-Engel group is locally indicable.**  This answers a question of
+Herzog, Longobardi and Maj (2009). -/
+theorem engel_result {G : Type*} [Group G] (hG : RightOrderable G) (n : ℕ) (h : IsEngel n G) :
+    LocallyIndicable G :=
+  main_result hG.leftOrderable h.satisfiesLaw
 
 end LeftOrderableLaw

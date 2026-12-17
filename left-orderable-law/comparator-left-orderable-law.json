@@ -1,6 +1,6 @@
 {
   "challenge_module": "LeftOrderableLaw.Challenge",
   "solution_module": "LeftOrderableLaw.Solution",
-  "theorem_names": ["LeftOrderableLaw.main_result"],
+  "theorem_names": ["LeftOrderableLaw.main_result", "LeftOrderableLaw.engel_result"],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
 }

@@ -4,33 +4,27 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import LeftOrderableLaw.Solution
+public import LeftOrderableLaw.Defs
 public import Mathlib.Algebra.Field.Rat
 public import Mathlib.Algebra.GroupWithZero.Units.Equiv
+public import Mathlib.Data.Fin.VecNotation
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Ring
 
 /-!
-# Right-orderable n-Engel groups are locally indicable
+# The n-Engel condition is a law
 
-Fix a number `n`.  A group is `n`-Engel if `[x, y, ..., y] = 1` for all `x` and `y`, with `n`
-letters `y`.  Here `[x, y] = x⁻¹ y⁻¹ x y`, and `[x, y, y] = [[x, y], y]` and so on.  This is a law:
-the word is not trivial in the free group, since for the translation `x` by one and the
-multiplication `y` by two on the rational numbers `[x, y, ..., y]` is the translation by
-`(-1/2) ^ n`.  So the main theorem applies to such groups.  A right order becomes a left order by
-inversion.
+Fix a number `n`.  The word `[x, y, ..., y]` with `n` letters `y` is not trivial in the free group:
+for the translation `x` by one and the multiplication `y` by two on the rational numbers it is the
+translation by `(-1/2) ^ n`.  So `n`-Engel groups satisfy a law (`IsEngel.satisfiesLaw`).
 
-M. Herzog, P. Longobardi and M. Maj, *Engel conditions on orderable groups and in combinatorial
-problems*, slides of a talk in Bath, 13 August 2009, page 70 of the file, verbatim: "Is every RO
-k-Engel group locally indicable?"  Here RO means right-orderable.  For `k ≤ 4` the answer
-was known: P. Longobardi and M. Maj proved in 1997 that right-orderable 4-Engel groups are
-nilpotent.
+A right order becomes a left order by inversion (`RightOrderable.leftOrderable`).
 
-V. V. Bludov, A. M. W. Glass, V. M. Kopytov and N. Ya. Medvedev, *Unsolved problems in ordered and
-orderable groups*, arXiv:0906.2621 (2009), Problem 2.8 on page 10, due to A. H. Rhemtulla, verbatim:
-"Does every right-orderable n-Engel group have a Conrad right order?"  By P. Conrad and S. Brodskii
-a group has such an order exactly if it is locally indicable.  That equivalence is not formalized
-here.
+Problem 2.8 of V. V. Bludov, A. M. W. Glass, V. M. Kopytov and N. Ya. Medvedev, *Unsolved problems
+in ordered and orderable groups*, arXiv:0906.2621 (2009), page 10, due to A. H. Rhemtulla, is close
+to the question that `engel_result` answers: "Does every right-orderable n-Engel group have a Conrad
+right order?"  By P. Conrad and S. Brodskii a group has such an order exactly if it is locally
+indicable.  That equivalence is not formalized here.
 -/
 
 @[expose] public section
@@ -39,9 +33,10 @@ set_option autoImplicit false
 
 namespace LeftOrderableLaw
 
-/-- A group with a total order that is invariant under multiplication on the right is
-left-orderable. -/ theorem leftOrderable_of_rightOrder {G : Type*} [Group G] [LinearOrder G]
-    (h : ∀ a b c : G, b ≤ c → b * a ≤ c * a) : LeftOrderable G := by
+/-- Right-orderable groups are left-orderable. -/
+theorem RightOrderable.leftOrderable {G : Type*} [Group G] (h : RightOrderable G) :
+    LeftOrderable G := by
+  obtain ⟨o, h⟩ := h
   refine ⟨LinearOrder.lift' (fun x : G ↦ x⁻¹) inv_injective, fun a b c hbc ↦ ?_⟩
   change (a * b)⁻¹ ≤ (a * c)⁻¹
   rw [mul_inv_rev, mul_inv_rev]
@@ -71,8 +66,8 @@ theorem iterate_addRight (n : ℕ) :
     ring
 
 /-- **The `n`-Engel condition is a law**, for each fixed `n`. -/
-theorem satisfiesLaw_of_engel {G : Type*} [Group G] (n : ℕ)
-    (h : ∀ x y : G, (fun z ↦ z⁻¹ * y⁻¹ * z * y)^[n] x = 1) : SatisfiesLaw G := by
+theorem IsEngel.satisfiesLaw {G : Type*} [Group G] {n : ℕ} (h : IsEngel n G) :
+    SatisfiesLaw G := by
   refine ⟨2, (fun z : FreeGroup (Fin 2) ↦
     z⁻¹ * (FreeGroup.of 1)⁻¹ * z * FreeGroup.of 1)^[n] (FreeGroup.of 0), fun h1 ↦ ?_,
     fun f ↦ (lift_iterate f n).trans (h _ _)⟩
@@ -81,11 +76,5 @@ theorem satisfiesLaw_of_engel {G : Type*} [Group G] (n : ℕ)
   have h3 : (0 : ℚ) = 0 + (-1 / 2) ^ n := DFunLike.congr_fun (h2.trans (iterate_addRight n)) 0
   rw [zero_add] at h3
   exact pow_ne_zero n (by norm_num) h3.symm
-
-/-- **Every right-orderable `n`-Engel group is locally indicable.** -/
-theorem locallyIndicable_of_engel {G : Type*} [Group G] [LinearOrder G]
-    (hG : ∀ a b c : G, b ≤ c → b * a ≤ c * a) (n : ℕ)
-    (h : ∀ x y : G, (fun z ↦ z⁻¹ * y⁻¹ * z * y)^[n] x = 1) : LocallyIndicable G :=
-  main_result (leftOrderable_of_rightOrder hG) (satisfiesLaw_of_engel n h)
 
 end LeftOrderableLaw
