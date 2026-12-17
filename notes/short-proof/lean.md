@@ -2,6 +2,29 @@
 
 This page says which statements of the paper are proved in Lean 4 with Mathlib, under which name, and where Lean goes another way.
 
+## The short paper
+
+**Lean proves Theorem 1 of [the short paper](short.tex) for the same group and by the same proof, and nothing is assumed.** The theorem is `Eleven.theorem_one` in [Eleven/Theorem](../../GroupApproximation/TwoTapes/Eleven/Theorem.lean). It holds for every bijection `β` that the paper allows, for the definitions in the paper and for the usual ones.
+
+| In the short paper | In Lean | File |
+|---|---|---|
+| The group of the eleven moves, and what each move does | `Eleven.PaperGroup`, `Eleven.eleven_spec` and the lemmas before it | [Eleven/Words](../../GroupApproximation/TwoTapes/Eleven/Words.lean) |
+| Lemma 2: eight programs are enough | `Eleven.room_mem`, `Eleven.all_mem`, `Eleven.swp_mem`, `Eleven.c_mem` | [Eleven/Moves](../../GroupApproximation/TwoTapes/Eleven/Moves.lean) |
+| Lemma 3: a group with one of the three properties has a model | `Text.not_mf`, `Text.not_hyperlinear`, `Text.not_sofic`: if `c` stays away from -1, the group has none of them | [Lamps/Text](../../GroupApproximation/TwoTapes/Lamps/Text.lean) |
+| Lemma 4: copies are free, with `K = 1160` | `Hotel.copies_free_number`, `Eleven.hotel_exists_free` | [Hotel/Numbers](../../GroupApproximation/TwoTapes/Hotel/Numbers.lean), [Eleven/Theorem](../../GroupApproximation/TwoTapes/Eleven/Theorem.lean) |
+| Honest labels; averages keep them | `Labels.Honest`, `Labels.honest_act` | [Labels/Honest](../../GroupApproximation/TwoTapes/Labels/Honest.lean) |
+| Lemma 5: an unbeaten list | `Labels.exists_unbeaten_list` | [Labels/Game](../../GroupApproximation/TwoTapes/Labels/Game.lean) |
+| Lemma 6: one higher than the best of six wins | `Labels.best_of_six_wins` | [Labels/BestOfSix](../../GroupApproximation/TwoTapes/Labels/BestOfSix.lean) |
+| Section 6: the checks make the labels honest | `Labels.honest_sifted` | [Labels/View](../../GroupApproximation/TwoTapes/Labels/View.lean) |
+| `H_i` is close to `H`; the average view is quiet; `V⁺` beats `X` | `Labels.LabelRooms.lnorm_clean_sub_le`, `Labels.LabelRooms.quiet_filled`, `Labels.LabelRooms.no_rooms` | [Labels/Rooms](../../GroupApproximation/TwoTapes/Labels/Rooms.lean) |
+| `G` has no model, with `n = 10⁹` rooms | `Labels.away_of_labels`, `Eleven.hotel_away` | [Labels/Late](../../GroupApproximation/TwoTapes/Labels/Late.lean), [Eleven/Theorem](../../GroupApproximation/TwoTapes/Eleven/Theorem.lean) |
+
+**Differences that remain.** A list is symmetric in the paper if it contains `u*` with each member `u`, with the same label; in Lean it is enough that for each label these `u*` form a rotation of the members with this label. The paper cuts the matrices down so that `c = -1`; Lean has `c` near `-1`, which is enough. The errors `o(1)` are explicit numbers in Lean, and "Copies are free" is proved first for actions without errors. Lean uses only rooms `k ≥ 0` for the copies and the switches, as the paper does.
+
+**What was checked.** All ten files passed a build with warnings as errors (Lean and Mathlib 4.32.0, commit `264fc0405`, on main since `65d4cc6b1`); there is no `sorry`, and `Eleven.theorem_one` uses only the axioms `propext`, `Classical.choice` and `Quot.sound`. An AI agent of this project that had not written the files compared the group, the definitions and the theorem with the paper and found that they match. The seven files in `Labels/` are steps of the proof; nobody but their author, an AI agent, has read them. The proof was not checked by a second kernel, and no human expert has read the formal statement.
+
+## The longer paper
+
 **Lean proves Theorem 1 as it is printed, and nothing is assumed.** The theorem is `Thirteen.theorem_one_as_in_text` in [Hotel/TheoremOne](../../GroupApproximation/TwoTapes/Hotel/TheoremOne.lean), on main since commit `6aac43740`. It holds for every bijection `∘` that Detail A allows, for the definitions in Detail B and for the usual ones. Both proofs are those of version 14 of the paper (commit `4d6b849d8`), up to the small differences named below: "not MF" comes from the first proof, "not sofic" and "not hyperlinear" from the second.
 
 For the bijection that the paper gives as an example the group is called `Thirteen.PaperGroup`, and the theorem is also there as `Thirteen.paperGroup_theorem_as_in_text` and, for the usual definitions, `Thirteen.paperGroup_usual_as_in_text` (commits `82ef78d8c` for the first proof and `ecd1a2503` for the second).

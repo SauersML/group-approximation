@@ -38,7 +38,9 @@ switches have cut it into smaller pieces. So it beats the best, and this is impo
 **NOT PEER REVIEWED.** The short paper was written by AI agents. One AI agent that had not written it checked every
 step by hand and found the proof correct ([review](research-reviews/hotel-with-eleven-moves-has-no-matrix-imitation-proof.md));
 a few sentences were [changed after that](research/hotel-with-eleven-moves-has-no-matrix-imitation-proof.md).
-No human expert has checked it, and it is not in Lean.
+No human expert has checked it.
+**In Lean:** the theorem of the short paper is proved in Lean 4 with Mathlib, for the same group and by the same proof, for every choice of the bijection, and nothing is assumed beyond Lean's three standard axioms ([`Eleven.theorem_one`](GroupApproximation/TwoTapes/Eleven/Theorem.lean)).
+No human expert has read the formal statement.
 
 **Background: the longer paper.** [This one](notes/short-proof/lamps.pdf) has 34 pages
 ([source](notes/short-proof/lamps.tex), [exact statement](research/lamp-rooms-group-has-no-matrix-imitation.md)).
