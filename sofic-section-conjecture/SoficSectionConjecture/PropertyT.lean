@@ -5,6 +5,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import Mathlib
+public import SoficSectionConjecture.Library.PropertyT.IntegralColumnPlaneClosure
+public import SoficSectionConjecture.Library.PropertyT.IntegralColumnPlaneSpectralMassBound
 public import SoficSectionConjecture.Library.SL3.SL3ElementaryGeneration
 public import SoficSectionConjecture.Library.ThomGroup.Blocks
 public import SoficSectionConjecture.Library.ThomGroup.RelTLaurent

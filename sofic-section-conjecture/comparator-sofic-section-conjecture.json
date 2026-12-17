@@ -1,0 +1,14 @@
+{
+  "challenge_module": "SoficSectionConjecture.Challenge",
+  "solution_module": "SoficSectionConjecture.Solution",
+  "theorem_names": [
+    "SoficSectionConjecture.exists_not_isSofic_with_sofic_section",
+    "SoficSectionConjecture.not_linearUnimodular",
+    "SoficSectionConjecture.not_sectionConjecture"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
