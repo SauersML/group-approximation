@@ -3,8 +3,8 @@ version: "v0.4"
 
 project:
   name: >-
-    A measure-preserving action that is not weakly contained in the action co-induced from its
-    restriction to a normal subgroup with quotient Z (Burton and Kechris, Problem 3.24)
+    Actions that are not weakly contained in the action co-induced from their restriction to a free
+    normal subgroup with quotient Z (Burton and Kechris, Problem 3.24)
   description: >-
     A. S. Kechris asked (Problem A.4 of Weak containment in the space of actions of a free group,
     printed in 2012, quoted by Bowen in May 2011, and from 2009 by the file date of the author's
@@ -15,21 +15,21 @@ project:
     some shifts (Kechris, in the same article), for Gaussian actions, and, if Gamma is normal of
     infinite index with amenable quotient, for ergodic actions that are not strongly ergodic (Bowen
     and Tucker-Drob, arXiv:1105.0648, Theorem 1.3 and Corollary 5.3); false in general: this is the
-    theorem. The printed question also allows subgroups of finite index, and there the answer no takes a few lines. The
-    theorem treats the case that needs work: Gamma is a normal subgroup of infinite index, and the
-    containment fails for every choice of representatives of the cosets. In the example Delta is
-    SL_3(F_2[t]) x Z, Gamma is the first factor, and Delta acts through this factor on the compact
-    dual group of F_2[t]^3. The characters of this group have the values 1 and -1. If the
+    theorem. For every countable group F with a homomorphism onto SL_3(F_2[t]) it gives a
+    counterexample with Delta = F x Z and Gamma = F x 1, in particular for the free group F of
+    countable rank. So Gamma is normal of infinite index, and the containment fails for every choice of
+    representatives of the cosets. In the first example Delta is SL_3(F_2[t]) x Z, Gamma is the first
+    factor, and Delta acts through this factor on the compact dual group of F_2[t]^3. The characters of this group have the values 1 and -1. If the
     containment held, three functions with these values on the co-induced space would imitate the
     characters of e_1, e_2 and e_1 + e_2. A ping-pong with the degrees of polynomials forces their
     Fourier coefficients onto three lines, the relation between the three characters then forces
     one single large coefficient, and the generator of Z, which acts trivially on the original
     space, would have to fix it. This is impossible for a function with finite support on Z, except
-    0. The compared theorem states that the printed statement is false and that there is a
-    counterexample in which Gamma is normal and of infinite index. The formal proof uses Mathlib
+    0. The other examples are pulled back from this one: the cosets stay the same, and so do the two
+    co-induced actions. The compared theorem states that the printed statement is false, and it gives
+    the counterexamples for all F, and for the free group. The formal proof uses Mathlib
     and Lean's three standard axioms only. AI agents, directed by Sauers, found the argument
     and wrote the Lean proof and all text, this abstract included. No human expert has reviewed it.
-  # People only. Never list an AI model, agent or tool in these two fields.
   authors: [Sauers]
   responsible_maintainers: [SauersML]
   license: Apache-2.0
@@ -53,8 +53,8 @@ sources:
       of infinite index, an action of SL_3(Z) x Z on a torus, was committed on 16 December 2026,
       09:55 UTC (commit 2def3c610). The example of this package is Section 5 of that file (commit
       2843ada47, 16 December 2026, 12:40 UTC). The Lean proof for Lean 4.32.0 is in the same
-      repository, folder GroupApproximation/CoInduction (commit 00b98d18d, 16 December 2026, 12:54
-      UTC). On 16 December 2026 two searches were made by different AI agents. The first
+      repository, folder GroupApproximation/CoInduction (first version: commit 00b98d18d, 16 December
+      2026, 12:54 UTC; the general theorem and the free group were added later on that day). On 16 December 2026 two searches were made by different AI agents. The first
       covered the web, the arXiv lists for "weak containment" together with "co-induced",
       "co-induction" and "measure-preserving", and the papers that cite the survey of
       Burton and Kechris (30), the paper of Bowen and Tucker-Drob (11) and Kechris's article of 2012
@@ -110,8 +110,7 @@ sources:
       action is ergodic but not strongly ergodic, or if it or its restriction is universal. For all
       actions, and such subgroups, it proves the containment in the product of the co-induced action
       with a free action of the quotient (Theorem 1.1); for finite index Remark 3 (page 9) has a
-      similar statement. The map with the weights n^(-1/2) that the README describes for Gaussian
-      actions is Remark 4 (page 13), an alternative proof of Theorem 1.3. The
+      similar statement. Remark 4 (page 13) gives an alternative proof of Theorem 1.3. The
       theorem of this package does not contradict Theorem 1.3; together they show that the action of
       the example is not isomorphic to a Gaussian action. Not used in the proof.
 
@@ -200,15 +199,17 @@ related_formalizations: []
 
 status:
   scope: >-
-    Compiled with Lean and Mathlib 4.37.0 on 16 December 2026 (GitHub Actions run 49859684072, commit
-    63e4528c5dcf2fad0816f55da4000092696479a1). The build was made when the package had a branch of its
-    own. It has been moved into the folder burton-kechris-3-24 of the branch palomar-packages since.
-    BurtonKechris324/Challenge.lean states that the printed statement is false and that there is a
-    counterexample in which the subgroup is normal and of infinite index.
+    The first version, without the general theorem, was compiled with Lean and Mathlib 4.37.0 on 16
+    December 2026 (GitHub Actions run 49859684072, commit 63e4528c5dcf2fad0816f55da4000092696479a1).
+    The present version has not been compiled yet.
+    BurtonKechris324/Challenge.lean states that the printed statement is false and that there are
+    counterexamples F x 1 in F x Z for all countable groups F that map onto SL_3(F_2[t]), and for the
+    free group of countable rank.
+    None of the actions is free, not even if F is a free group: Z acts trivially on the space, and so
+    does the kernel of the homomorphism onto SL_3(F_2[t]). The question does not ask for free
+    actions, and the theorem says nothing about freeness.
     BurtonKechris324/Statement.lean repeats the definitions for the proof files, and
-    BurtonKechris324/Solution.lean proves the theorem from the other modules of the package. The
-    short example of finite index, the examples with SL_n(Z) and free groups, and the case in which
-    the containment holds are only in the written texts and are not formalized.
+    BurtonKechris324/Solution.lean proves the theorem from the other modules of the package.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -235,16 +236,18 @@ fidelity:
     counterexample is one. The groups are countable, the subgroup is infinite and points have
     measure 0, as the article assumes from page 13 on. The co-induced action is defined with a
     choice of representatives of the cosets. The printed statement is read for every
-    choice, and in the counterexample of the second half the containment fails for every choice, so
+    choice, and in the counterexamples the containment fails for every choice, so
     the choice does not matter. The representative of the trivial coset need not be the identity.
 
 review:
   status: agent-reviewed
   notes: >-
     A separate AI agent derived every step of the written proof again and found it correct after
-    small repairs; two others read it line by line. One AI agent read the formal definitions
-    without the article, and another one compared the formal statement with page 20 of the article;
-    both found no mistake. No human expert has reviewed this work.
+    small repairs; two others read it line by line. One AI agent read the formal definitions of the
+    first version without the article, and another one compared the formal statement with page 20 of
+    the article; both found no mistake. The statement of the present version was read by an AI
+    agent that did not write it, in the wording of the repository and without a build; it found that
+    the statement says all that the printed question asks. No human expert has reviewed this work.
 
 alignment:
   namespace: BurtonKechris324
@@ -252,10 +255,10 @@ alignment:
     - source: Burton and Kechris, arXiv:1611.07921v5, page 20, Problem 3.24 (Kechris 2012, Problem A.4)
       lean: BurtonKechris324.problem_3_24
       module: BurtonKechris324.Challenge
-      status: "compiled with Lean and Mathlib 4.37.0"
+      status: "not compiled yet in this version"
       note: >-
         The theorem gives the full answer no to the question as printed, and also the answer no for
-        normal subgroups of infinite index.
+        normal subgroups of infinite index, among them a free group.
 
 acknowledgements: >-
   The question and the notion of weak containment are A. S. Kechris's; the statement follows the

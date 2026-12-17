@@ -4,7 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
+public import Mathlib.Algebra.Polynomial.Basic
+public import Mathlib.Data.ZMod.Defs
+public import Mathlib.GroupTheory.FreeGroup.Basic
 public import Mathlib.GroupTheory.GroupAction.Quotient
+public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
 public import Mathlib.MeasureTheory.Constructions.Polish.Basic
 public import Mathlib.MeasureTheory.Group.Arithmetic
 public import Mathlib.MeasureTheory.Group.Defs
@@ -20,16 +24,13 @@ arXiv:1611.07921v5, page 20, Problem 3.24:
 > Let `Γ ≤ Δ` and assume that the action of `Δ` on `Δ/Γ` is amenable. Is it true that for any
 > `a ∈ A(Δ, X, μ)`, `a ≼ CIND^Δ_Γ(a|Γ)`?
 
-The answer is no. `problem_3_24` says this twice: the printed statement is false, and it stays false
-if one asks in addition that `Γ` is normal and of infinite index.
+The answer is no. There are counterexamples with `Δ = F × ℤ` and `Γ = F × 1` for every countable
+group `F` that maps onto `SL₃(𝔽₂[t])`, for instance for the free group `F` of countable rank. Here
+`Γ` is normal, and the quotient is `ℤ`.
 
-## Finite index and infinite index
-
-The printed question allows subgroups `Γ` of finite index. There the answer "no" is easy: take
-`Δ = Γ × Z/2` with `Γ` countable and not amenable, and let `Δ` act on `Y × {0, 1}`, where `Γ` acts
-on `Y` by the Bernoulli shift and `Z/2` flips `{0, 1}`. The case that needs work is infinite index,
-where the question can be seen as a relative form of the Rokhlin lemma. The second half of
-`problem_3_24` is about this case.
+The printed question allows subgroups `Γ` of finite index as well. All counterexamples of
+`problem_3_24` have infinite index, where the question can be seen as a relative form of the Rokhlin
+lemma.
 
 ## How the words of the question are read
 
@@ -49,8 +50,7 @@ where the question can be seen as a relative form of the Rokhlin lemma. The seco
   the product measure. (Page 42 of the article: the action lives on `(X^T, μ^T)` for a transversal
   `T` of the left cosets that contains the identity. Here any transversal is allowed.) Another
   choice of representatives gives an isomorphic action, so the choice does not matter for weak
-  containment. To be safe, the second half of the theorem is stated for *every* choice of
-  representatives.
+  containment. To be safe, the counterexamples are stated for *every* choice of representatives.
 * **Amenable action of `Δ` on the set `Δ/Γ`** (the usual definition): there is a
   finitely additive probability measure on all subsets of `Δ/Γ` that is invariant under `Δ`.
 -/
@@ -114,20 +114,32 @@ def Problem324 : Prop :=
     (σ : Δ ⧸ Γ → Δ) (hσ : IsSection Γ σ),
     ActsAmenably Δ (Δ ⧸ Γ) → ContainedInCoinduced (X := X) μ hσ
 
-/-- There is a counterexample in which `Γ` is a normal subgroup of infinite index. -/
-def CounterexampleOfInfiniteIndex : Prop :=
-  ∃ (Δ X : Type) (_ : Group Δ) (_ : Countable Δ) (_ : MeasurableSpace X)
-    (_ : StandardBorelSpace X) (_ : MulAction Δ X) (_ : MeasurableConstSMul Δ X)
-    (μ : Measure X) (_ : IsProbabilityMeasure μ) (_ : ∀ x, μ {x} = 0)
-    (_ : SMulInvariantMeasure Δ X μ) (Γ : Subgroup Δ),
-    Γ.Normal ∧ Infinite Γ ∧ Infinite (Δ ⧸ Γ) ∧ ActsAmenably Δ (Δ ⧸ Γ) ∧
+/-- The groups `Γ ≤ Δ` give a counterexample of infinite index: `Δ` is countable, `Γ` is infinite,
+normal and of infinite index, `Δ` acts amenably on `Δ/Γ`, and some action of `Δ` on a standard
+probability space without atoms is not weakly contained in the action that is co-induced from its
+restriction to `Γ`, for any choice of representatives. -/
+def IsCounterexample (Δ : Type) [Group Δ] (Γ : Subgroup Δ) : Prop :=
+  Countable Δ ∧ Γ.Normal ∧ Infinite Γ ∧ Infinite (Δ ⧸ Γ) ∧ ActsAmenably Δ (Δ ⧸ Γ) ∧
+    ∃ (X : Type) (_ : MeasurableSpace X) (_ : StandardBorelSpace X) (_ : MulAction Δ X)
+      (_ : MeasurableConstSMul Δ X) (μ : Measure X) (_ : IsProbabilityMeasure μ)
+      (_ : ∀ x, μ {x} = 0) (_ : SMulInvariantMeasure Δ X μ),
       ∀ (σ : Δ ⧸ Γ → Δ) (hσ : IsSection Γ σ), ¬ ContainedInCoinduced (X := X) μ hσ
+
+/-- The subgroup `F × 1` of `F × ℤ`. -/
+def firstFactor (F : Type) [Group F] : Subgroup (F × Multiplicative ℤ) :=
+  (MonoidHom.snd F (Multiplicative ℤ)).ker
 
 -- END SHARED BLOCK
 
-/-- **Burton and Kechris, Problem 3.24.** The answer is no, and there is a counterexample in
-which `Γ` is a normal subgroup of infinite index. -/
-theorem problem_3_24 : ¬ Problem324 ∧ CounterexampleOfInfiniteIndex := by
+/-- **Burton and Kechris, Problem 3.24.** The answer is no. For every countable group `F` that
+maps onto `SL₃(𝔽₂[t])` there is a counterexample with `Δ = F × ℤ` and `Γ = F × 1`, a normal
+subgroup of infinite index. In particular there is one for the free group of countable rank. -/
+theorem problem_3_24 :
+    ¬ Problem324 ∧
+      (∀ (F : Type) [Group F] [Countable F]
+        (q : F →* Matrix.SpecialLinearGroup (Fin 3) (Polynomial (ZMod 2))), Function.Surjective q →
+          IsCounterexample (F × Multiplicative ℤ) (firstFactor F)) ∧
+      IsCounterexample (FreeGroup ℕ × Multiplicative ℤ) (firstFactor (FreeGroup ℕ)) := by
   sorry
 
 end BurtonKechris324

@@ -12,7 +12,7 @@ import BurtonKechris324.Solution
 Each definition of the shared block is tried on a case where it holds and on a case where it fails,
 so that a definition that is accidentally always true or always false is caught. For the
 co-induced action the two cases are an element that acts as the identity and one that does not.
-`Problem324` and `CounterexampleOfInfiniteIndex` are decided by the compared theorem itself.
+`Problem324` is decided by the compared theorem itself.
 Nothing here is part of the compared statement.
 -/
 
@@ -110,6 +110,21 @@ example (G : Type) [SMul G Empty] : ¬ ActsAmenably G Empty := by
   rw [h4] at h1
   linarith
 
+/-! ### Counterexamples -/
+
+/-- The first example. -/
+example : IsCounterexample Δ Γ := isCounterexample
+
+/-- The whole group has index one, so it never gives a counterexample of infinite index. -/
+example {G : Type} [Group G] : ¬ IsCounterexample G (⊤ : Subgroup G) := by
+  rintro ⟨-, -, -, h, -⟩
+  have := QuotientGroup.subsingleton_quotient_top (G := G)
+  exact not_finite (G ⧸ (⊤ : Subgroup G))
+
+/-- An element of `F × ℤ` lies in the first factor exactly if its second coordinate is `1`. -/
+example {F : Type} [Group F] (g : F × Multiplicative ℤ) : g ∈ firstFactor F ↔ g.2 = 1 :=
+  MonoidHom.mem_ker
+
 /-! ### The conclusion of the question -/
 
 /-- In a space with one point, sets given by propositions have measure `0` or `1`. -/
@@ -141,7 +156,8 @@ example {G : Type} [Group G] [MulAction G Unit] {H : Subgroup G} {σ : G ⧸ H �
   exact (abs_eq_zero.mpr (sub_eq_zero.mpr (h1.trans h2.symm))).trans_lt hε
 
 /-- The action of `SL₃(𝔽₂[t]) × ℤ` on the dual group of `𝔽₂[t]³` is not. -/
-example {σ : Δ ⧸ Γ → Δ} (hσ : IsSection Γ σ) : ¬ ContainedInCoinduced (X := TwoDual A) (haar A) hσ :=
+example {σ : Δ ⧸ Γ → Δ} (hσ : IsSection Γ σ) :
+    ¬ ContainedInCoinduced (X := TwoDual A) (haar A) hσ :=
   not_containedInCoinduced hσ
 
 end BurtonKechris324

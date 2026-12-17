@@ -1,9 +1,6 @@
 /-
 Copyright (c) 2026 Sauers. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-
-Adapted from `GroupApproximation/CoInduction/Counting.lean` in the repository
-SauersML/group-approximation (commit 00b98d18d).
 -/
 module
 
@@ -52,9 +49,6 @@ theorem summable_sq_sub (c d : K →₀ ℝ) (s : Equiv.Perm K) :
     (((summable_sq_comp c s).mul_left 2).add ((summable_sq d).mul_left 2))
   nlinarith [sq_nonneg (c (s k) + d k)]
 
-theorem mass_nonneg (D : Set K) (c : K →₀ ℝ) : 0 ≤ mass D c :=
-  tsum_nonneg fun k => Set.indicator_nonneg (fun _ _ => sq_nonneg _) k
-
 theorem sum_le_mass {D : Set K} (c : K →₀ ℝ) (T : Finset K) (hT : ∀ k ∈ T, k ∈ D) :
     ∑ k ∈ T, c k ^ 2 ≤ mass D c := by
   calc ∑ k ∈ T, c k ^ 2 = ∑ k ∈ T, D.indicator (fun k => c k ^ 2) k :=
@@ -68,12 +62,6 @@ theorem mass_univ (c : K →₀ ℝ) : mass Set.univ c = ∑ k ∈ c.support, c 
   unfold mass
   rw [tsum_congr h]
   exact tsum_eq_sum fun _ hk => sq_eq_zero_of_notMem c hk
-
-theorem mass_le_univ (D : Set K) (c : K →₀ ℝ) : mass D c ≤ mass Set.univ c := by
-  refine Summable.tsum_le_tsum (fun k => ?_) ((summable_sq c).indicator D)
-    ((summable_sq c).indicator Set.univ)
-  exact Set.indicator_le_indicator_of_subset (f := fun k => c k ^ 2) (Set.subset_univ D)
-    (fun k => sq_nonneg (c k)) k
 
 theorem mass_filter_not (D : Set K) [DecidablePred (· ∈ D)] (c : K →₀ ℝ) :
     mass Set.univ (c.filter fun k => ¬k ∈ D) = mass Dᶜ c := by

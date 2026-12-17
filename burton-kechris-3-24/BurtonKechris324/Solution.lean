@@ -1,9 +1,6 @@
 /-
 Copyright (c) 2026 Sauers. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-
-Adapted from `GroupApproximation/CoInduction/Main.lean` in the repository
-SauersML/group-approximation (commit 00b98d18d).
 -/
 module
 
@@ -12,9 +9,9 @@ public import BurtonKechris324.Main
 /-!
 # Burton and Kechris, Problem 3.24: the answer is no
 
-`problem_3_24` is the compared theorem of `BurtonKechris324/Challenge.lean`. The second half is
-`counterexampleOfInfiniteIndex` in `BurtonKechris324/Main.lean`. The first half follows from the
-same example, with an arbitrary choice of representatives.
+`problem_3_24` is the compared theorem of the file `Challenge`. Its three parts are
+`IsCounterexample.not_problem324`, `isCounterexample_of_surjective` and
+`isCounterexample_freeGroup`.
 
 The steps of the proof, by file:
 
@@ -25,7 +22,8 @@ The steps of the proof, by file:
 * `Dual`, `Induced`: the action on the dual group and the characters of the co-induced action.
 * `PingPong`: two shears of `𝔽₂[t]³`.
 * `IntMean`: an invariant mean on the integers.
-* `Main`: the example and the conclusion.
+* `PullBack`: counterexamples pull back along surjective homomorphisms.
+* `Main`: the examples and the conclusion.
 -/
 
 @[expose] public section
@@ -34,13 +32,16 @@ set_option autoImplicit false
 
 namespace BurtonKechris324
 
-/-- **Burton and Kechris, Problem 3.24.** The answer is no, and there is a counterexample in
-which `Γ` is a normal subgroup of infinite index. -/
-theorem problem_3_24 : ¬ Problem324 ∧ CounterexampleOfInfiniteIndex := by
-  refine ⟨fun h => ?_, counterexampleOfInfiniteIndex⟩
-  have hout : IsSection Γ (Quotient.out : Δ ⧸ Γ → Δ) := fun c => QuotientGroup.out_eq' c
-  have := infinite_Γ
-  exact not_containedInCoinduced hout
-    (h Δ (TwoDual A) (haar A) haar_singleton Γ Quotient.out hout actsAmenably)
+/-- **Burton and Kechris, Problem 3.24.** The answer is no. For every countable group `F` that
+maps onto `SL₃(𝔽₂[t])` there is a counterexample with `Δ = F × ℤ` and `Γ = F × 1`, a normal
+subgroup of infinite index. In particular there is one for the free group of countable rank. -/
+theorem problem_3_24 :
+    ¬ Problem324 ∧
+      (∀ (F : Type) [Group F] [Countable F]
+        (q : F →* Matrix.SpecialLinearGroup (Fin 3) (Polynomial (ZMod 2))), Function.Surjective q →
+          IsCounterexample (F × Multiplicative ℤ) (firstFactor F)) ∧
+      IsCounterexample (FreeGroup ℕ × Multiplicative ℤ) (firstFactor (FreeGroup ℕ)) :=
+  ⟨isCounterexample.not_problem324, fun F _ _ q hq => isCounterexample_of_surjective F q hq,
+    isCounterexample_freeGroup⟩
 
 end BurtonKechris324

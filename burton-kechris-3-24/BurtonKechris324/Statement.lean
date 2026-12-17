@@ -1,13 +1,14 @@
 /-
 Copyright (c) 2026 Sauers. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-
-Adapted from `GroupApproximation/CoInduction/Statement.lean` in the repository
-SauersML/group-approximation (commit 00b98d18d).
 -/
 module
 
+public import Mathlib.Algebra.Polynomial.Basic
+public import Mathlib.Data.ZMod.Defs
+public import Mathlib.GroupTheory.FreeGroup.Basic
 public import Mathlib.GroupTheory.GroupAction.Quotient
+public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
 public import Mathlib.MeasureTheory.Constructions.Polish.Basic
 public import Mathlib.MeasureTheory.Group.Arithmetic
 public import Mathlib.MeasureTheory.Group.Defs
@@ -81,14 +82,20 @@ def Problem324 : Prop :=
     (σ : Δ ⧸ Γ → Δ) (hσ : IsSection Γ σ),
     ActsAmenably Δ (Δ ⧸ Γ) → ContainedInCoinduced (X := X) μ hσ
 
-/-- There is a counterexample in which `Γ` is a normal subgroup of infinite index. -/
-def CounterexampleOfInfiniteIndex : Prop :=
-  ∃ (Δ X : Type) (_ : Group Δ) (_ : Countable Δ) (_ : MeasurableSpace X)
-    (_ : StandardBorelSpace X) (_ : MulAction Δ X) (_ : MeasurableConstSMul Δ X)
-    (μ : Measure X) (_ : IsProbabilityMeasure μ) (_ : ∀ x, μ {x} = 0)
-    (_ : SMulInvariantMeasure Δ X μ) (Γ : Subgroup Δ),
-    Γ.Normal ∧ Infinite Γ ∧ Infinite (Δ ⧸ Γ) ∧ ActsAmenably Δ (Δ ⧸ Γ) ∧
+/-- The groups `Γ ≤ Δ` give a counterexample of infinite index: `Δ` is countable, `Γ` is infinite,
+normal and of infinite index, `Δ` acts amenably on `Δ/Γ`, and some action of `Δ` on a standard
+probability space without atoms is not weakly contained in the action that is co-induced from its
+restriction to `Γ`, for any choice of representatives. -/
+def IsCounterexample (Δ : Type) [Group Δ] (Γ : Subgroup Δ) : Prop :=
+  Countable Δ ∧ Γ.Normal ∧ Infinite Γ ∧ Infinite (Δ ⧸ Γ) ∧ ActsAmenably Δ (Δ ⧸ Γ) ∧
+    ∃ (X : Type) (_ : MeasurableSpace X) (_ : StandardBorelSpace X) (_ : MulAction Δ X)
+      (_ : MeasurableConstSMul Δ X) (μ : Measure X) (_ : IsProbabilityMeasure μ)
+      (_ : ∀ x, μ {x} = 0) (_ : SMulInvariantMeasure Δ X μ),
       ∀ (σ : Δ ⧸ Γ → Δ) (hσ : IsSection Γ σ), ¬ ContainedInCoinduced (X := X) μ hσ
+
+/-- The subgroup `F × 1` of `F × ℤ`. -/
+def firstFactor (F : Type) [Group F] : Subgroup (F × Multiplicative ℤ) :=
+  (MonoidHom.snd F (Multiplicative ℤ)).ker
 
 -- END SHARED BLOCK
 
