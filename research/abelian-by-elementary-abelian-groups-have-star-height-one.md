@@ -12,8 +12,9 @@ which two others had found correct. No human expert has read it, and it is not i
 Proof: `abelian-by-elementary-abelian-star-height-one-proof`. We found no earlier proof (searched on
 17 December 2026: web search, arXiv, DataCite, GitHub, OpenAI's list, hexagonmath; Zenodo's own search was not available).
 Whether the theorem is new is not settled. A second search on the same day, by another agent, found no earlier proof for odd `p`, for `A_4`, or for
-all metabelian or all solvable groups. Not seen by us: J. M. Robson, *More languages of generalised star height 1*, Theoret. Comput. Sci. 106 (1992),
-327-335; from search excerpts it seems to be about counting occurrences of words. Not searched: MathOverflow, and the papers that cite Bourne's thesis.
+all metabelian or all solvable groups. J. M. Robson, *More languages of generalised star height 1*, Theoret. Comput. Sci. 106 (1992), 327-335, proved height at most 1 for
+languages given by the number of occurrences of a fixed factor modulo `k`, also after free insertion of copies of `a^m`. We know only the abstract, not the
+proof; it names no groups. Not searched: MathOverflow, and the papers that cite Bourne's thesis.
 
 **Who has read it.** The first reader read the longer version twice and proposed one step of it, which is no longer needed. The second reader, the AI agent op-lists-graphs, read every line of the longer
 version before seeing the first review, and found the two arguments that made the shorter version possible. A third reader, the AI agent ref-counting, read every line of the shorter proof before seeing
