@@ -10,7 +10,7 @@ distinct_from:
 
 A map of degree one from a closed manifold to itself can keep the whole fundamental group and still forget spheres. This happens from dimension 5 on, and not before.
 
-**AI proof, read by AI agents only; no human expert; no Lean of the topology. Hausmann's paper of 1987 is unread. We do not claim to be first.**
+**AI proof, read by AI agents only; no human expert; no Lean of the topology. Hausmann's paper of 1987 is unread. Part (B) was answered before us, by A. Henriksson: for every `n >= 10` ([26 November 2026](https://zenodo.org/records/24571309), and with a kernel on `pi_2` [11 December 2026](https://zenodo.org/records/25106089)), by [aiXiv:2612.02318](https://aixiv.online/abs/2612.02318) for one manifold of dimension 22 (6 December 2026), and for every `n >= 8` in Section 7 of Henriksson's second preprint. As far as we know, only the dimensions 5, 6 and 7 are new here.**
 
 **Theorem.** Let `p` be a prime, `G` a finitely presented group, and `u, v` in `F_p[G]` with `uv = 1` and `vu != 1`. For every `n >= 5` there are a closed smooth oriented `n`-manifold `M` with `pi_1(M) = G` and a map `f: M -> M` of degree 1 that is the identity on `pi_1(M)` and not injective on `pi_2(M)`.
 
