@@ -47,7 +47,7 @@ noncomputable def listWordsLE : ℕ → Finset (List X)
             (ih []).2 (Nat.zero_le n)
           simp [listWordsLE, hnil]
       | cons x w =>
-          rw [listWordsLE, Finset.mem_union, ih, Finset.mem_biUnion]
+          simp only [listWordsLE, Finset.mem_union, ih, Finset.mem_biUnion]
           constructor
           · rintro (h | ⟨y, -, h⟩)
             · exact h.trans (Nat.le_succ n)

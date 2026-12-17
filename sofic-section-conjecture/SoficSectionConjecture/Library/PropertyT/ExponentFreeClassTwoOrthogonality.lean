@@ -813,8 +813,8 @@ theorem epsilonOrthogonality [CompleteSpace E]
   apply ClassTwoApproximation.epsilonOrthogonal_of_stage_estimates
     rho X Y hgen hno
   intro a u hu v hv
-  obtain ⟨S, hS⟩ := ClassTwoApproximation.leftStage_fg X Y a
-  obtain ⟨T, hT⟩ := ClassTwoApproximation.rightStage_fg X Y a
+  obtain ⟨S, hS⟩ := Subgroup.isMulFG_iff.1 (ClassTwoApproximation.leftStage_fg X Y a)
+  obtain ⟨T, hT⟩ := Subgroup.isMulFG_iff.1 (ClassTwoApproximation.rightStage_fg X Y a)
   have hcent0 : ⁅ClassTwoApproximation.rightStage X Y a,
       ClassTwoApproximation.leftStage X Y a⁆ ≤ Subgroup.center G :=
     le_trans (Subgroup.commutator_mono

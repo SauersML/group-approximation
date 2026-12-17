@@ -374,7 +374,7 @@ theorem spectralLift_pullback_characterHomeomorph_symm
       (CommutativeStateSpectralMeasure.spectralLift f) := by
   apply (gelfandStarTransform S).injective
   have hleft :
-      (gelfandStarTransform S).toRingEquiv
+      (gelfandStarTransform S)
           (CommutativeStateSpectralMeasure.spectralLift
             (pullbackRealFunction P
               (characterHomeomorph S u hforward hbackward).symm f)) =
@@ -382,7 +382,7 @@ theorem spectralLift_pullback_characterHomeomorph_symm
           (pullbackRealFunction P
             (characterHomeomorph S u hforward hbackward).symm f) :=
     (gelfandStarTransform S).apply_symm_apply _
-  rw [hleft]
+  refine hleft.trans ?_
   apply ContinuousMap.ext
   intro chi
   have hGelfand :
@@ -391,11 +391,6 @@ theorem spectralLift_pullback_characterHomeomorph_symm
         CommutativeStateSpectralMeasure.complexifyRealFunction f :=
     (gelfandStarTransform S).apply_symm_apply
       (CommutativeStateSpectralMeasure.complexifyRealFunction f)
-  -- One `change`, not two.  This proof used to pass through an intermediate
-  -- form that nothing then referred to, and each `change` is a full defeq check
-  -- of the whole goal against a large pattern over the Gelfand transform and
-  -- the restricted conjugation.  Defeq is transitive, so the first was pure
-  -- cost.
   change (f ((characterHomeomorph S u hforward hbackward).symm chi) : ℂ) =
     ((gelfandStarTransform S)
       (CommutativeStateSpectralMeasure.spectralLift f))
