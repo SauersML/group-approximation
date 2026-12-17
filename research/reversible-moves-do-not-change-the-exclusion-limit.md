@@ -50,6 +50,10 @@ The sign: with these conventions the edge grows fastest where it is flat, so `-h
 * Nothing about rules whose equilibrium is not known, so the question `order-preserving-growth-has-one-law` stays open.
 * Only slope 0 (density 1/2) is treated.
 
+## A check by computer
+
+Exact eigenvalues on half filled rings of up to 18 places, for a neighbouring rule with parallel steps (`experiments/growth-rates-on-rings-1217`: `ringsector.py`, output `ringsector-out.txt`, comparison `ringcompare.py`). The slowest rate times `L^1.5` should tend to a constant that KPZ scaling theory predicts without anything fitted. For the jump probability 1/2 the prediction is 3.870 and the two largest rings give 3.865; the ratio of the jump probabilities 0.6 and 0.5 should be 1.2688, and they give 1.2662. With a small amount of added reversible stirring (0.1) the ratio to the rule without it falls towards 1, about like `1/L`, as the theorem suggests; for larger amounts (0.3 and 1) it falls too, but such small rings don't decide. This is another rule than `R(k,c)`, and it is no part of the proof.
+
 ## Search (17 December 2026)
 
 Two searches, the second one wider. Neither found a public proof. We do not call the result new.

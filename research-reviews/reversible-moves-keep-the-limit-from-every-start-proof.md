@@ -86,3 +86,10 @@ All changed lines are right. My five wording points are in.
 **Claim page, history only.** The claim page now has sha256 `e216e760b832b12f83d474bb662efe19563e6391b570214077be1b9ccdebc0d2`; the proof is unchanged. Only the history changed, not the statement, so the verdict covers it. The dates agree with the public account in `HISTORY.md`. But that account does not say who wrote the 61-page note, so "Zhang's note" says more than it does. I have not looked up Lemma 4.3 of Seppäläinen and Sethuraman.
 
 **Claim page, corrected history.** The claim page now has sha256 `f206ea39c39142281825a871fe1e1cf042d70dd261f736c44a5335594e3b1661`; the proof is unchanged, and so is the statement. The point above on the note is corrected. The verdict covers this version. One half sentence is still a little too strong: "By the account they concern equilibrium starts at one time". The account says this of the later work and of the Lean theorem. For the draft of 4 November it does not say which starts are meant.
+
+The claim page changed once more after this review: half a sentence about a public account made more exact, as ref-couplings asked. weaver-two compared the versions; the statement and the proof page are unchanged.
+
+## Names and versions on main
+
+- `reversible-moves-keep-the-limit-from-every-start`: sha256 `d5f4f4a83f74a0bcefc070a956af34eb7d528a4f821d57f7a1210a640ff21f0b`
+- `reversible-moves-keep-the-limit-from-every-start-proof`: sha256 `429ddd2e6cfcaf472432b158f4653f57c9dc3a90e2d67c4a321844347ae94cc5`

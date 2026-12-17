@@ -97,5 +97,11 @@ i. Section 5, to the line: J converges for continuous G only, since v_N is not 1
 - Claim, sha256 130342b61d9990897f3f53ba43fd1acd1ca0b5ed55785be003a83e020d1ed029. Changed since fba117f2: line 10 (what this is), 25 and 38 (my points f, g), line 40 (what m = 2 gives back) and the section on the search. Line 40 recalculated: with s the rate of a jump by 2, the rule for m = 2 has p(2) = p(-2) = s, p(-1) = c + 2s >= 2s, p(1) - p(-1) = 1 in its unit of time. Right. What the corrigendum says I did not check.
 - The versions a8480a5f (claim) and 67f03344 (proof) in between contain nothing else.
 - Claim, sha256 07100a1c740db2ab1c98681b9fcb41f41cc76fc70e51ac11432ec846a40005d0 (17 December, 13:10). Changed since 130342b6: history only (lines 10, 39, 40 and the section on the search); the proof is untouched, 0412b3ee. The paragraph on earlier claims agrees with the public account it names, as far as I read it, and the quoted place in arXiv:math/0108171 (Lemma 4.3, second argument, with FKG) says what the page says. The verdict holds.
+- Claim, sha256 2985da3afc75065e874530e10afd20375cb67bca45bce31a0005ac3f93ee3acc (17 December, 13:29). Changed since 07100a1c: history and search only (lines 10, 39, 55, 57); the proof is untouched, 0412b3ee. The new paragraph "Earlier texts we could not read" agrees with the public history it names, except that I did not check the date on which the account was added. I did not repeat the searches. The verdict holds.
 
-**Later change, 17 December 2026.** On the claim page only the account of earlier work and of the search changed: it no longer says who wrote the 61-page note, and it says that none of these texts was found in public. Statement and proof are the same. New version of the claim page: sha256 `2985da3afc75065e874530e10afd20375cb67bca45bce31a0005ac3f93ee3acc`. The readings above are of earlier versions of that page.
+The claim page changed once more after this review: a section "A check by computer" on small rings, which is no part of the proof. weaver-two compared the versions; the statement and the proof page are unchanged.
+
+## Names and versions on main
+
+- `reversible-moves-do-not-change-the-exclusion-limit`: sha256 `ab4daf354ae8316fdf8b9cddc7b9be4b41f131c7279567d2a61b6ad40440269e`
+- `reversible-moves-do-not-change-the-exclusion-limit-proof`: sha256 `0412b3eefb2c275eb8f0dc38b3ce7e5fbbbea57abee0bb747d966657075872d3`

@@ -1,0 +1,62 @@
+known case: rate * L^1.5, expected limit about 6.509
+8 unknowns 8 | 7.62935 | residual 1e-15, condition 1.1 
+   check TASEP L=8 found 7.62935, known 7.62935: AGREES
+10 unknowns 25 | 7.45278 | residual 3e-15, condition 1.1 | limit from two sizes 6.746
+   check TASEP L=10 found 7.45278, known 7.45278: AGREES
+12 unknowns 75 | 7.31974 | residual 6e-15, condition 1.1 | limit from two sizes 6.655
+   check TASEP L=12 found 7.31974, known 7.31974: AGREES
+14 unknowns 245 | 7.21786 | residual 9e-16, condition 1.1 | limit from two sizes 6.607
+   check TASEP L=14 found 7.21786, known 7.21786: AGREES
+16 unknowns 800 | 7.13796 | residual 9e-15, condition 1.1 | limit from two sizes 6.579
+   check TASEP L=16 found 7.13796, known 7.13796: AGREES
+
+L = 8
+L 8 p 0.5 e 0 | rate*L^1.5 4.74827 | ratio 1.00000 | (ratio-1)*sqrt(L) 0.0000 | settled, residual 9e-16, condition 1.3 | next moduli 0.37643 0.37643 0.25000 | equilibrium error 2e-16 | 0 s
+   check L=8 p=0.5 e=0 found 4.74827, known 4.74827: AGREES
+L 8 p 0.6 e 0 | rate*L^1.5 6.13591 | ratio 1.29224 | (ratio-1)*sqrt(L) 0.8266 | settled, residual 9e-16, condition 1.4 | next moduli 0.27758 0.27758 0.19391 | equilibrium error 1e-16 | 0 s
+   check L=8 p=0.6 e=0 found 6.13591, known 6.13591: AGREES
+L 8 p 0.5 e 0.1 | rate*L^1.5 5.59974 | ratio 1.17932 | (ratio-1)*sqrt(L) 0.5072 | settled, residual 1e-15, condition 1.2 | next moduli 0.32854 0.32854 0.19384 | equilibrium error 2e-16 | 0 s
+   check L=8 p=0.5 e=0.1 found 5.59974, known 5.59974: AGREES
+L 8 p 0.5 e 0.3 | rate*L^1.5 7.36761 | ratio 1.55164 | (ratio-1)*sqrt(L) 1.5603 | settled, residual 1e-15, condition 1.2 | next moduli 0.25131 0.25131 0.11662 | equilibrium error 2e-16 | 0 s
+   check L=8 p=0.5 e=0.3 found 7.36761, known 7.36761: AGREES
+L 8 p 0.5 e 1 | rate*L^1.5 14.05236 | ratio 2.95947 | (ratio-1)*sqrt(L) 5.5422 | settled, residual 1e-15, condition 1.1 | next moduli 0.10082 0.09099 0.02075 | equilibrium error 2e-16 | 0 s
+   check L=8 p=0.5 e=1 found 14.05236, known 14.05236: AGREES
+
+L = 10
+L 10 p 0.5 e 0 | rate*L^1.5 4.57084 | ratio 1.00000 | (ratio-1)*sqrt(L) 0.0000 | settled, residual 3e-15, condition 1.3 | next moduli 0.51113 0.51113 0.33815 | equilibrium error 4e-16 | 0 s
+   check L=10 p=0.5 e=0 found 4.57084, known 4.57084: AGREES
+L 10 p 0.6 e 0 | rate*L^1.5 5.87861 | ratio 1.28611 | (ratio-1)*sqrt(L) 0.9048 | settled, residual 2e-15, condition 1.5 | next moduli 0.41783 0.41783 0.25437 | equilibrium error 1e-16 | 0 s
+L 10 p 0.5 e 0.1 | rate*L^1.5 5.29518 | ratio 1.15847 | (ratio-1)*sqrt(L) 0.5011 | settled, residual 3e-16, condition 1.3 | next moduli 0.46986 0.46986 0.27632 | equilibrium error 4e-16 | 0 s
+L 10 p 0.5 e 0.3 | rate*L^1.5 6.85036 | ratio 1.49871 | (ratio-1)*sqrt(L) 1.5771 | settled, residual 3e-16, condition 1.2 | next moduli 0.39657 0.39657 0.19039 | equilibrium error 4e-16 | 0 s
+L 10 p 0.5 e 1 | rate*L^1.5 12.92092 | ratio 2.82681 | (ratio-1)*sqrt(L) 5.7769 | settled, residual 2e-15, condition 1.2 | next moduli 0.24301 0.17585 0.06866 | equilibrium error 4e-16 | 0 s
+
+L = 12
+L 12 p 0.5 e 0 | rate*L^1.5 4.45245 | ratio 1.00000 | (ratio-1)*sqrt(L) 0.0000 | settled, residual 2e-16, condition 1.4 | next moduli 0.61010 0.61010 0.42598 | equilibrium error 1e-15 | 0 s
+L 12 p 0.6 e 0 | rate*L^1.5 5.70917 | ratio 1.28225 | (ratio-1)*sqrt(L) 0.9777 | settled, residual 1e-15, condition 1.6 | next moduli 0.52775 0.52775 0.33551 | equilibrium error 9e-17 | 0 s
+L 12 p 0.5 e 0.1 | rate*L^1.5 5.07550 | ratio 1.13993 | (ratio-1)*sqrt(L) 0.4847 | settled, residual 3e-15, condition 1.3 | next moduli 0.57737 0.57737 0.36962 | equilibrium error 1e-15 | 0 s
+L 12 p 0.5 e 0.3 | rate*L^1.5 6.45689 | ratio 1.45019 | (ratio-1)*sqrt(L) 1.5595 | settled, residual 6e-15, condition 1.3 | next moduli 0.51398 0.51398 0.28814 | equilibrium error 1e-15 | 0 s
+L 12 p 0.5 e 1 | rate*L^1.5 12.00203 | ratio 2.69560 | (ratio-1)*sqrt(L) 5.8737 | settled, residual 2e-15, condition 1.2 | next moduli 0.37151 0.27899 0.14504 | equilibrium error 1e-15 | 0 s
+
+L = 14
+L 14 p 0.5 e 0 | rate*L^1.5 4.36813 | ratio 1.00000 | (ratio-1)*sqrt(L) 0.0000 | settled, residual 2e-15, condition 1.4 | next moduli 0.68239 0.68239 0.50342 | equilibrium error 1e-15 | 0 s
+L 14 p 0.6 e 0 | rate*L^1.5 5.58989 | ratio 1.27970 | (ratio-1)*sqrt(L) 1.0465 | settled, residual 4e-16, condition 1.7 | next moduli 0.61105 0.61105 0.41610 | equilibrium error 1e-15 | 0 s
+L 14 p 0.5 e 0.1 | rate*L^1.5 4.91075 | ratio 1.12422 | (ratio-1)*sqrt(L) 0.4648 | settled, residual 2e-15, condition 1.4 | next moduli 0.65699 0.65699 0.45577 | equilibrium error 1e-15 | 0 s
+L 14 p 0.5 e 0.3 | rate*L^1.5 6.15029 | ratio 1.40799 | (ratio-1)*sqrt(L) 1.5266 | settled, residual 3e-15, condition 1.3 | next moduli 0.60401 0.60401 0.38175 | equilibrium error 1e-15 | 0 s
+L 14 p 0.5 e 1 | rate*L^1.5 11.25450 | ratio 2.57650 | (ratio-1)*sqrt(L) 5.8987 | settled, residual 9e-16, condition 1.3 | next moduli 0.47870 0.37848 0.23380 | equilibrium error 1e-15 | 0 s
+
+L = 16
+L 16 p 0.5 e 0 | rate*L^1.5 4.30508 | ratio 1.00000 | (ratio-1)*sqrt(L) 0.0000 | settled, residual 8e-15, condition 1.5 | next moduli 0.73606 0.73606 0.56884 | equilibrium error 3e-16 | 1 s
+L 16 p 0.6 e 0 | rate*L^1.5 5.50153 | ratio 1.27791 | (ratio-1)*sqrt(L) 1.1117 | settled, residual 3e-16, condition 1.8 | next moduli 0.67436 0.67436 0.48661 | equilibrium error 3e-16 | 1 s
+L 16 p 0.5 e 0.1 | rate*L^1.5 4.78308 | ratio 1.11103 | (ratio-1)*sqrt(L) 0.4441 | settled, residual 3e-15, condition 1.4 | next moduli 0.71637 0.71637 0.52967 | equilibrium error 3e-16 | 1 s
+L 16 p 0.5 e 0.3 | rate*L^1.5 5.90549 | ratio 1.37175 | (ratio-1)*sqrt(L) 1.4870 | settled, residual 9e-16, condition 1.4 | next moduli 0.67256 0.67256 0.46361 | equilibrium error 3e-16 | 1 s
+L 16 p 0.5 e 1 | rate*L^1.5 10.63782 | ratio 2.47099 | (ratio-1)*sqrt(L) 5.8840 | settled, residual 7e-16, condition 1.3 | next moduli 0.56457 0.46666 0.32215 | equilibrium error 3e-16 | 1 s
+
+L = 18
+L 18 p 0.5 e 0 | rate*L^1.5 4.25619 | ratio 1.00000 | (ratio-1)*sqrt(L) 0.0000 | settled, residual 2e-15, condition 1.5 | next moduli 0.77680 0.77680 0.62326 | equilibrium error 5e-15 | 9 s
+   the iteration had 4.25619 here; a smaller value now means that it had settled on another eigenvalue
+L 18 p 0.6 e 0 | rate*L^1.5 5.43349 | ratio 1.27661 | (ratio-1)*sqrt(L) 1.1736 | settled, residual 2e-15, condition 1.9 | next moduli 0.72316 0.72316 0.54694 | equilibrium error 2e-15 | 9 s
+L 18 p 0.5 e 0.1 | rate*L^1.5 4.68149 | ratio 1.09993 | (ratio-1)*sqrt(L) 0.4239 | settled, residual 2e-15, condition 1.5 | next moduli 0.76141 0.76141 0.59132 | equilibrium error 5e-15 | 20 s
+L 18 p 0.5 e 0.3 | rate*L^1.5 5.70580 | ratio 1.34059 | (ratio-1)*sqrt(L) 1.4450 | settled, residual 5e-16, condition 1.4 | next moduli 0.72519 0.72519 0.53295 | equilibrium error 5e-15 | 10 s
+L 18 p 0.5 e 1 | rate*L^1.5 10.12108 | ratio 2.37797 | (ratio-1)*sqrt(L) 5.8462 | settled, residual 4e-15, condition 1.3 | next moduli 0.63261 0.54176 0.40286 | equilibrium error 5e-15 | 10 s
+
+COMPLETE, seconds 63

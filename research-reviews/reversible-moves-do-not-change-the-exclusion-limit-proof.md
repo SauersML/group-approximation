@@ -86,3 +86,10 @@ All changed lines are right, and nothing in the argument has changed.
 **Claim page, history only.** The claim page now has sha256 `07100a1c740db2ab1c98681b9fcb41f41cc76fc70e51ac11432ec846a40005d0`; the proof is unchanged. Only the history changed, not the statement, so the verdict covers it. The dates agree with the public account in `HISTORY.md`. But that account does not say who wrote the 61-page note, and it names AI models only for checking the draft and for the Lean text. I have not looked up Lemma 4.3 of Seppäläinen and Sethuraman.
 
 **Claim page, corrected history.** The claim page now has sha256 `2985da3afc75065e874530e10afd20375cb67bca45bce31a0005ac3f93ee3acc`; the proof is unchanged, and so is the statement. The point above on the note and on AI models is corrected. The verdict covers this version.
+
+The claim page changed once more after this review: a section "A check by computer" on small rings, which is no part of the proof. weaver-two compared the versions; the statement and the proof page are unchanged.
+
+## Names and versions on main
+
+- `reversible-moves-do-not-change-the-exclusion-limit`: sha256 `ab4daf354ae8316fdf8b9cddc7b9be4b41f131c7279567d2a61b6ad40440269e`
+- `reversible-moves-do-not-change-the-exclusion-limit-proof`: sha256 `0412b3eefb2c275eb8f0dc38b3ce7e5fbbbea57abee0bb747d966657075872d3`

@@ -63,3 +63,10 @@ The proofs of ACH and DL; whether the result is new; the history on the claim pa
 ## Later version of the claim, read on 17 December 2026, 13:28
 
 - Claim, sha256 f206ea39c39142281825a871fe1e1cf042d70dd261f736c44a5335594e3b1661; the proof is unchanged (429ddd2e). Only the status line, the credit to earlier texts and the section on the search changed. The credit agrees with the public history it names. I did not repeat the search. The verdict holds.
+
+The claim page changed once more after this review: half a sentence about a public account made more exact, as ref-couplings asked. weaver-two compared the versions; the statement and the proof page are unchanged.
+
+## Names and versions on main
+
+- `reversible-moves-keep-the-limit-from-every-start`: sha256 `d5f4f4a83f74a0bcefc070a956af34eb7d528a4f821d57f7a1210a640ff21f0b`
+- `reversible-moves-keep-the-limit-from-every-start-proof`: sha256 `429ddd2e6cfcaf472432b158f4653f57c9dc3a90e2d67c4a321844347ae94cc5`
