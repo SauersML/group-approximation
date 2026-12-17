@@ -12,6 +12,8 @@ Read by an AI agent of this project, by hand, not by a human expert and not in L
 - Hence `area(v) <= (C + c)|v|`. The name of 1 may be any word, and nothing is assumed about the lengths of the names.
 - That a finitely presented group with a linear isoperimetric inequality is hyperbolic is Gromov's theorem, quoted as such.
 
-**The section "Why this ends the plan"** is a remark and not part of the statement.
-- In the virtually cyclic case the argument is complete: the subgroups `<z^k>` are normal, and only 1 lies in all of them.
-- In the other case it quotes Olshanskii and Delzant from memory, and says so. The statement fits what I remember of these theorems, but I have not looked up the wording either. Whoever builds on this remark has to do so.
+**The section "Why this ends the plan"** was rewritten after my first reading. I have read the new text, and it is correct if Delzant's theorem is as quoted.
+- An infinite hyperbolic group has an element `h` of infinite order. The normal closure `N` of `h^n` is free by Delzant's theorem and not trivial, because `h^n` is not 1.
+- If `N` is cyclic, the subgroups of `k`-th powers meet only in 1. If not, no term of the lower central series is trivial, since a free group that is not cyclic is not nilpotent, and by Magnus the terms meet only in 1. This holds for infinite rank, too.
+- These subgroups are characteristic in `N` and so normal in `G`. So some `N_k` does not contain `x`, and the normal closure of any `g != 1` in this `N_k` does not contain `x` either.
+- Not checked: the wording of Delzant's theorem. The page takes it from another paper and says so; I looked up neither.
