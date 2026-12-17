@@ -7,8 +7,9 @@ Genevois's problem of February 2026 ([Oberwolfach Report 8/2026](https://doi.org
 Sauer and E. Schesler, with an appendix by F. Fournier-Facio, [*Higher Brin–Thompson groups are
 Kazhdan*](https://arxiv.org/abs/2610.09524) (2026), Question 1.3: "Does the Brin–Thompson group 2V have property (T)?"
 
-**All of them have property (T), from `n = 2` on.** So `2V, 3V, 4V, …` are finitely presented simple groups that are not
-sofic, no two of them isomorphic. And the proof gives a criterion for property (T) that applies to any group.
+**All of them have property (T), from `n = 2` on.** With theorems of others, `2V, 3V, 4V, …` are therefore finitely
+presented simple groups that are not sofic, no two of them isomorphic. The proof also gives a criterion for property (T)
+that applies to any group.
 
 `nV` is the group that M. G. Brin introduced in 2004: the homeomorphisms of the `n`-th power of the Cantor set which, near
 every point, replace a finite prefix in each of the `n` binary sequences. A discrete group has property (T) if every unitary
@@ -47,8 +48,9 @@ of order at most two and one more element `g`, and suppose:
   all copies at a place back to the originals, and running `k_s` in all `2^m` places at once takes a word in the `k_s` of
   length at most `C(m + 1)`.
 * *A spreading family.* With one constant `C` for all `r`, there are `2^r` elements `q_i`, words in `g` and the `k_s` of
-  length at most `C(r + 1)`, such that every `q_i⁻¹ g q_i` is an equally short word in the `k_s` alone, and such that each
-  `k_s` disturbs the different `q_i` independently of one another; `SpreadingFamily` says exactly what this means.
+  length at most `C(r + 1)`, such that every `q_i⁻¹ g q_i` is an equally short word in the `k_s` alone. And each `k_s`
+  either commutes with all `q_i`, or has a correction at each place `i`: an equally short word `τ_i` in the `k_s`, of order
+  at most two, such that `τ_i k_s` commutes with `q_i`, while `τ_i` commutes with `q_j` and `τ_j` for all `j ≠ i`.
 
 Then the group has property (T). The hypotheses speak of elements of the group and of word lengths; no representation occurs
 in them.
