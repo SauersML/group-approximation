@@ -1,2 +1,0 @@
-# ising-cells, 2026-12-17 13:01: Ising: the finite sum over the cells of exponentials of minus the distance
-GroupApproximation.Ising.TypicalCells ColdIsing.Typical.exists_sum_exp_neg_dist_le

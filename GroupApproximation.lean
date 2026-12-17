@@ -6225,6 +6225,7 @@ import GroupApproximation.HopfDegreeOne.SubspaceHomology
 import GroupApproximation.HopfDegreeOne.Tests
 import GroupApproximation.HopfDegreeOne.Tietze
 import GroupApproximation.HopfDegreeOne.Triangulate
+import GroupApproximation.Ising.TypicalCells
 import GroupApproximation.JewettKrieger.Action
 import GroupApproximation.JewettKrieger.Averages
 import GroupApproximation.JewettKrieger.Circle
