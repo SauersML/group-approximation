@@ -99,11 +99,14 @@ def ring():
 def papers():
     """Typesetting runs that were started and are not fetched yet."""
     T = SET
-    W = json.load(open(T + "/wait.json")) if os.path.exists(T + "/wait.json") else {}
+    load = lambda: json.load(open(T + "/wait.json")) if os.path.exists(T + "/wait.json") else {}
+    def drop(k):   # read again: somebody may have added a paper since
+        w = load(); w.pop(k, None); W.pop(k, None); json.dump(w, open(T + "/wait.new", "w")); os.replace(T + "/wait.new", T + "/wait.json")
+    W = load()
     for k in list(W):   # typeset.py refuses while a run for the registry waits; then the next round tries again
         p = subprocess.run([sys.executable, HERE + "/typeset.py", "start", k, *W[k]], capture_output=True, text=True); print(time.strftime("%T"), "typeset", k, (p.stdout + p.stderr).strip()[-160:], flush=True)
-        if p.returncode == 0: del W[k]; json.dump(W, open(T + "/wait.json", "w"))
-        elif "these go first" not in p.stderr: news(f"typeset {k} could not be started: " + p.stderr.strip()[-160:]); del W[k]; json.dump(W, open(T + "/wait.json", "w"))
+        if p.returncode == 0: drop(k)
+        elif "these go first" not in p.stderr: news(f"typeset {k} could not be started: " + p.stderr.strip()[-160:]); drop(k)
     if not os.path.exists(T + "/open.json") or not json.load(open(T + "/open.json")): return bool(W)
     p = subprocess.run([sys.executable, HERE + "/typeset.py", "get"], capture_output=True, text=True)
     for l in p.stdout.split("\n"):
