@@ -14,6 +14,13 @@ MOST = 8   # machines at once; all repositories of the account share twenty
 class No(Exception): """A lane that cannot go to main, with the reason."""
 class Same(No): """Nothing in the lane has changed: its log is there or will come."""
 
+def fetch(cwd=G):
+    """The newest main. Another program may fetch into the same clone at the same moment, then git refuses one of the two."""
+    for _ in range(4):
+        p = git("fetch", "-q", "origin", f"+refs/heads/main:{M}", ok=True, cwd=cwd)
+        if p.returncode == 0: return
+        time.sleep(1.5)
+    sys.exit("git fetch failed: " + p.stderr.decode()[-400:])
 def tree(lane): p = git("rev-parse", f"{M}:incoming/{lane}", ok=True); return p.stdout.decode().strip() if p.returncode == 0 else ""
 def log(lane): p = f"{D}/logs/{lane}.txt"; return open(p).read() if os.path.exists(p) else ""
 def built(lane, t): return f"\nfolder incoming/{lane}, state {t}\n" in log(lane)
@@ -114,7 +121,7 @@ def commit(lanes):
     with open(LOCK, "w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         for i in range(6):
-            git("fetch", "-q", "origin", f"+refs/heads/main:{M}", cwd=R); git("update-ref", "--no-deref", "HEAD", M, cwd=R); git("read-tree", M, cwd=R)
+            fetch(R); git("update-ref", "--no-deref", "HEAD", M, cwd=R); git("read-tree", M, cwd=R)
             have = set(git("ls-tree", "-r", "--name-only", M, "--", "incoming/", cwd=R).split("\n"))
             git("update-index", "--index-info", cwd=R, inp=("".join(f"0 {'0' * 40}\t{f}\n" for x in lanes.values() for f in x[1] if f in have) + "".join(f"100644 {h}\t{k}\n" for k, h in ids.items())).encode())
             p = git("-c", "rerere.enabled=false", "-c", "gc.auto=0", "-c", "maintenance.auto=false", "commit", "-q", "-m", text, ok=True, cwd=R)
@@ -130,7 +137,7 @@ def flush():
     noted = held()
     if not noted or hold(): return
     if os.environ.get("GA_TURN"): subprocess.run(shlex.split(os.environ["GA_TURN"]), capture_output=True, timeout=900)   # on a machine where only one git shall work at a time
-    git("fetch", "-q", "origin", f"+refs/heads/main:{M}"); main, lanes = Main(), {}
+    fetch(); main, lanes = Main(), {}
     def done(lane, why=None):
         held(lambda h: h.pop(lane, None) if h.get(lane) == noted[lane] else None)   # unless it was noted again meanwhile
         if why: held(lambda h: h.update({lane: why}), "refused"); news(f"incoming/{lane} was not pushed: {why[:300]}")
@@ -187,7 +194,7 @@ def frame(lane):
     text = log(lane); m = re.search(rf"\nfolder incoming/{lane}, state (\w+)\nchecked on main (\w+), run ", text)
     if not m or not text.startswith(f"sha {m[2]}\n"): return   # no log, or done already
     t, B = m[1], m[2]
-    if git("cat-file", "-e", B + "^{commit}", ok=True, env={"GIT_NO_LAZY_FETCH": "1"}).returncode: git("fetch", "-q", "origin", f"+refs/heads/main:{M}")   # never one commit of main with --depth: that cuts its history here
+    if git("cat-file", "-e", B + "^{commit}", ok=True, env={"GIT_NO_LAZY_FETCH": "1"}).returncode: fetch()   # never one commit of main with --depth: that cuts its history here
     if git("rev-parse", f"{B}:incoming/{lane}") != t: sys.exit(f"the log of {lane} does not belong to incoming/{lane} in {B}")
     ls = [l.split("\t") for l in git("ls-tree", "-r", B, "--", f"incoming/{lane}/").split("\n")]; n = len(f"incoming/{lane}/")
     e = {"GIT_INDEX_FILE": D + "/index"}; git("read-tree", B, env=e); when = git("log", "-1", "--format=%cI", B)
@@ -266,7 +273,7 @@ def serve():
             if time.time() - paper > 280:
                 paper = time.time()
                 if papers(): idle = time.time()
-            git("fetch", "-q", "origin", f"+refs/heads/main:{M}", ok=True); whole()
+            fetch(); whole()
             T = {l.split("\t")[1].split("/")[1]: l.split()[2] for l in git("ls-tree", M, "incoming/").split("\n") if l.split()[1:2] == ["tree"]}
             if logs(seen, T): idle = time.time()
             off, first, *listed = texts(["incoming/PAUSED", "incoming/ORDER"] + [f"incoming/{x}/check.txt" for x in T])
