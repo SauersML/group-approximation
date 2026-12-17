@@ -14,4 +14,9 @@
 7. MISSING: the GAP of card 1 for the rank ruler: if rank(kx - xk) <= e n for the generators k, then x is within c(e) n, in rank, of the true
    commutant. The orthogonality that proves it for unitary matrices is gone: rank is not additive over blocks. (Dimension expanders.)
    Step A must be checked against the source before it is believed.
+   CORRECTION (17 Dec, thanks to weak-poplar): as a sentence about all groups GAP is FALSE. It fails for the integers over every field, see
+   gem-almost-commuting-is-not-near-commuting. It fails in the same way for the infinite dihedral group: on Z/n, n odd, take r(i) = -i,
+   r'(i) = 1 - i, and x = 1 on the interval [-a, a], a = (n-3)/4 or (n-5)/4, and 0 elsewhere. x commutes with r, rank(r'x - xr') = 2, but
+   whatever commutes with r and r' commutes with the shift r'r and all its powers, and one power moves the interval off itself. So x is at
+   rank distance at least (2a+1) from the commutant. So GAP can only be asked for one special H, and H must have no such quotient.
 8. LENGTH: A is a citation, B is as long as the unitary proof. This is a road to GOLD, not to short.

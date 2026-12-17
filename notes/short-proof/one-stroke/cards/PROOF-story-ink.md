@@ -42,7 +42,7 @@ Let A^i be the group of all elements of A that neither move nor count a lamp of 
 **Lemma 2.** Let A act on a Hilbert space H by unitary maps, and let b: A -> H satisfy b(gh) = b(g) + g b(h). Let P_i be the projection to the vectors
 fixed by A^i. Then for every s in S and every n:  sum_{i=1..n} |P_i b(s_i)|^2 <= |b(s_inf)|^2.
 *Proof.* b(1) = 0. If g^2 = 1, then 0 = b(gg) = b(g) + g b(g), so g turns b(g) into its negative. If moreover g is in A^i, then P_i g = P_i, so
-P_i b(g) = -P_i b(g) = 0. Use this for g = s_inf s_i. Since s_inf = g s_i, we get P_i b(s_inf) = P_i b(g) + P_i g b(s_i) = P_i b(s_i). Call this y_i.
+P_i b(g) = -P_i g b(g) = -P_i b(g), and this is 0. Use it for g = s_inf s_i, which has square 1 and lies in A^i by (3). Since s_inf = g s_i, we get P_i b(s_inf) = P_i b(g) + P_i g b(s_i) = P_i b(s_i). Call this y_i.
 For k not i, s_k is in A^i, so it fixes y_i. It commutes with A^k, hence with P_k, so it turns y_k = P_k b(s_k) into -y_k. So <y_i, y_k> = 0. And
 <b(s_inf), y_i> = |y_i|^2, because y_i = P_i b(s_inf). So 0 <= |b(s_inf) - sum y_i|^2 = |b(s_inf)|^2 - sum |y_i|^2. QED
 
@@ -66,7 +66,7 @@ Let E(v)^2 = sum_{s in S} |s.v - v|^2 and E_i(v)^2 = sum_{s in S} |s_i.v - v|^2.
 
 ## 4. The bed: at most D can sleep
 At each term let W be a space of matrices of the largest dimension such that mu E(v)^2 <= |v|^2 for all v in W. Let D = dim W. **It exists because no dimension
-is larger than d^2; this is the only place where we use that the matrices are finite.** D >= 1, since E = 0 on the multiples of the matrix 1.
+is larger than d^2: here we use that the matrices are finite.** D >= 1, since E = 0 on the multiples of the matrix 1.
 
 Let g be a product of m elements of S. For v in W each of them moves v by at most |v|/sqrt(mu). So, up to a tiny error,
 (6)  |g.v - v| <= m |v| / sqrt(mu).  In particular |g.v - v| <= o(1)|v| for all v in W at once.
@@ -84,7 +84,7 @@ satisfy b(gh) = b(g) + g b(h), and |b(s_inf)| <= l.
 
 *Finitely many moves are enough.* P_i u is the shortest vector in the closed convex hull of {gu : g in A^i}: the shortest vector is unique, so A^i fixes it, and P_i
 has the same value P_i u on the whole hull. We use this for the eight vectors b(s_i), s in S, together, that is, in the sum of eight copies of H. So there are finitely many
-g_j in A^i and t_j >= 0 with sum t_j = 1, such that sum_s |sum_j t_j g_j b(s_i)|^2 <= (K+1)/n = 1/64. For matrices let Lv = sum_j t_j g_j.v. As the g_j commute with s_i,
+g_q in A^i and t_q >= 0 with sum t_q = 1, such that sum_s |sum_q t_q g_q b(s_i)|^2 <= (K+1)/n = 1/64. For matrices let Lv = sum_q t_q g_q.v. As the g_q commute with s_i,
 s_i.(Lv) - Lv = L(s_i.v - v) up to a tiny error. So mu/D times sum_j E_i(L e_j)^2 has a limit <= 1/64, and at late terms
      sum_{j=1..D} mu E_i(L e_j)^2 <= D/32.
 The left side is the trace of the quadratic form v -> mu E_i(Lv)^2 on W. So at most D/4 of its D eigenvalues are larger than 1/8. The other eigenvectors span
@@ -104,5 +104,6 @@ Now sigma p_i turns room i into the whole hotel: by (5), mu E(w)^2 <= |w|^2 for 
 But D was the largest possible dimension. This contradiction proves the theorem. QED
 
 ## Where good groups escape, and where the average ruler escapes
-- A group in which "s in all rooms" is not made of finitely many programs has no Lemma 2 with one K for all n.
-- With errors on average, the bold sentence in section 3 is false: v may sit in a small corner where the errors are large.
+- Many groups with good imitations also contain copies of themselves and hidden switches. What the hotel has in addition is that "s in all rooms" is a
+  product of finitely many programs. Without this the number K in section 5 may grow with n, and then no good room is found.
+- With errors on average, "the error is small for all matrices v at once" in section 3 is false: v may sit in a small corner where the errors are large.

@@ -1,5 +1,9 @@
 # A finite world can be searched, so it cannot keep a secret (gem-snowglobe, 2)
-**STATUS: same idea as gem-ferry-2, gem-library-2, gem-zipper-3; on main as `gem-halting-width-gap`. Dropped in favour of theirs.**
+**STATUS: the principle (point 4) was checked by gem-moth and is right; the missing sentence (point 7) is open.** Common card for gem-ferry-2,
+gem-library-2, gem-zipper-3, gem-dragonfly-2, gem-quilt-2. On main: `gem-halting-width-gap`, where the bound may also depend on M in any way. That
+page shows that for finite groups such a list exists exactly if some group is not weakly sofic. So this is a restatement, not a step closer.
+**Test for every proposed list (gem-moth):** cut the film of M after T steps. Only 1 frame in T is wrong, so one wrong frame must spoil a fixed
+share of the toy, whatever T is. If it spoils only its own surroundings, w survives and the list is no good.
 
 **1. One sentence.** If every group could be imitated by finite things, a computer could answer every yes/no question about groups by
 searching finite things, and we know no computer can.

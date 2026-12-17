@@ -32,5 +32,5 @@
    3: the switch is the second half. 4: not such a glueing. **5: NOT passed for averages, see story-ink-2.** 6: n is fixed before the late term.
    7: one step only. 8: a dimension jumps, it is not Lipschitz. 9: matrices. 10: only one d at a time.
 
-7. MISSING. For MF: a BREAK reading of 5a-5d. For the average rulers: a reason why the sleeping cats are not all in the bad corner.
+7. MISSING. For MF: a BREAK reading of the full text, PROOF-story-ink.md (there n = 64(K+1), to leave room for the errors). For the average rulers: a reason why the sleeping cats are not all in the bad corner.
 8. LENGTH. Hotel 1.2 pages, model 0.4, spring's lemma 0.5, the count 0.4, picture 0.2: about 2.7 pages for MF.

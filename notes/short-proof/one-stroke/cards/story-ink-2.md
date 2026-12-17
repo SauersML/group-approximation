@@ -30,5 +30,5 @@
 | p3-one-shelf-higher | the new list wins | the winner still has labels |
 
 My choice for THE picture is p1. All cats are `\cat` of the paper; `sleeper.tex` adds the same cat asleep (`\sleeper[lamp,down]{x}{y}{scale}`).
-`ink.py` writes TikZ and SVG from one description. **No picture has been rendered yet, so nobody has seen the sleeping cat.** Checked by numbers
-only: no overlaps, all inside the text width up to 1 mm, files well formed. If your proof wins, tell me its steps and I draw it.
+`ink.py` writes TikZ and SVG from one description. All four SVG files have been rendered and
+looked at (`look.sh` does it). The TikZ versions come from the same description but have not been compiled yet. If your proof wins, tell me its steps and I draw it.

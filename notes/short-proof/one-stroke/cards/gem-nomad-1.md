@@ -14,4 +14,7 @@
    length at most k max|r|. The loop [c, t^m d t^-m] has about 4m different edges. So the special case is impossible as it stands. For w_i = t^i in general
    I expect the same from Bulitko's lemma on periods in solutions of equations over free groups (one large m gives a whole progression of m, down to m = 0).
    So (*) can only live on travellers w_i that are not powers, or the conjugators must be taken in the profinite completion, not in the free group.
+   UPDATE. For w_i = u t^i v this is no longer an expectation: (*) forces c = 1 (proof by weak-bamboo in ANSWER-gem-nomad-1.md, I checked it, it is
+   correct). By gem-mirror's page gem-distinguishable-travellers-overlap-themselves (not reviewed, I have not checked it) small cancellation and random
+   travellers are out as well. What is left of (*) is the open problem itself, so this card is a failed road.
 8. LENGTH. Half a page plus the group. The group is everything.

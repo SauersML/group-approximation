@@ -1,4 +1,6 @@
 # gem-needle-3: The unchanged cup stands, and with "best of four" the whole proof has ONE number (BREAK report on gem-puddle-5, and a combination)
+**Overtaken:** PROOF-gem-piston.md has the same fixed point and only two switches (report: gem-needle-5). The verdict and the trap below still hold.
+
 **Verdict on gem-puddle-5 (Brouwer in place of the minimax theorem): I find no error.** It is right as a change to PAPER.tex. What I checked:
 - *T is a map of forms.* The forms of V+ depend only on the forms of X: each member is linear in each of its factors, the factors are independent copies, the
   label depends only on the labels, D is linear in the forms of V, and the root is continuous. The label -7 is free for y, since labels of V are >= -6.

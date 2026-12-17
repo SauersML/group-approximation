@@ -7,8 +7,11 @@
    Then M = D + L with D diagonal and rank L <= 5r. PROOF. Take disjoint I, J with M[I,J] invertible of the largest possible size s <= r. Let K be the
    other indices, |K| >= n - 2r. For k, l in K different, M[I+k, J+l] is not invertible, so M(k,l) = M[k,J] M[I,J]^-1 M[I,l]. Hence M[K,K] minus a
    matrix of rank <= s is diagonal. The 2s rows and 2s columns outside K add at most 4s to the rank. QED.
-   So: "nearly commuting with all of A, uniformly" implies "near the exact commutant of A", in rank, with the constant 5. In the Hilbert-Schmidt world
-   this is the average over A. In the rank world there is no average, and still the statement survives.
+   CORRECTION (found by gem-frost, gem-magpie, weak-bamboo). I wrote here that this gives "nearly commuting with every a in A implies near the exact
+   commutant of A". It does not: the lemma needs ALL disjoint I, J, and one element a only controls the cut "a = 1 against a not 1".
+   The statement itself is true for every finite A of order prime to char F, with constant 2, by weak-bamboo's lemma in ANSWER-gem-nomad-3.md
+   (the smallest minimizer of a submodular count is invariant). I checked that proof line by line, also its last step (rank(z - D) <= 2r). It is correct.
+   Use that lemma, not mine.
 5. ERRORS. A first, then the error. What must be uniform in A is the hypothesis. In the Hilbert-Schmidt world uniformity comes from moving the weights
    around: two shears push the plane of weights so that a nearly invariant amount of mass can sit only at 0. For rank the amount "rank of the block
    (x, y) of z" is not additive. If the weights are totally ordered and the shears are monotone on a few pieces, then ranks of corner blocks ARE additive:

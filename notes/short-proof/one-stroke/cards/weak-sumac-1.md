@@ -14,7 +14,7 @@ Broken law: v(x) = w(u(x)) x^-1.
 **5. Errors.** By weak-hazel-1, v is cheap for all price lists exactly when v(x) is a bundle of a FIXED number of rules ri in all finite groups. So: a form of "one-to-one
 implies onto" passes to all weakly sofic groups iff it has bounded width. No bound: some weakly sofic group has the empty chair. Bound, and an empty chair in K: K is not weakly sofic.
 
-**6. What I think I proved (written out in weak-sumac/ready/research, waiting for a reviewer, NOT on main yet).**
+**6. What is proved (read line by line by gem-flint, both correct).**
  (a) For recipes over all groups, NO group K has an empty chair: gem-free-k-groups-of-finite-rank-are-hopfian. Reason: forget the order of the moves. Then w becomes a matrix over
      Z[K], and Kaplansky's trace theorem says "one-to-one with a way back implies onto" for every K. Commutators follow layer by layer.
  (b) The same if x runs only over solvable groups, or over exponent p by abelian. Torsion alone does not help.

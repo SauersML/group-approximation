@@ -1,4 +1,5 @@
 # gem-wren-1: The hidden door (a count, nothing else)
+(Second version. Items 5, 7, 8 and the last part are changed after cards/ANSWER-gem-wren-1.md by weak-bamboo.)
 
 1. If my club sits inside your club and both have the same number of members, they are the same club; so in a finite world whoever is friends
    with every second step is friends with every step.
@@ -10,20 +11,23 @@
      G = < a, t, k | t a t^-1 = a^2, k a^2 = a^2 k >.
 4. Without errors. In a finite group Q let C(S) be the elements commuting with S. Then C(S) lies in C(f(S)) = t C(S) t^-1. Same finite size,
    so they are equal. k is in C(f(S)), so k commutes with S. Contradiction. (For matrices: same dimension instead of same size.)
-5. With errors. "Commutes up to e" is a set C_e(S), and we only get C_e(S) inside t C_{Le}(S) t^-1 with L the length of the words f(s).
-   Sizes at different e cannot be compared unless nothing new appears between e and Le. For S = Z this fails for good: that G is built from
-   amenable pieces over Z, so it is sofic. S must be chosen so that "almost commuting" is the same as "close to commuting".
-6. Walls: see card 2, which does the bookkeeping for every ruler at once.
-7. Missing: a finitely generated S with such an f, so that in every imitation of G there is one scale e where C_e(S) and C_{Le}(S) have the
-   same size up to a factor less than 2.
-8. Length if the gap has a one-page proof: 2 to 3 pages.
+5. With errors. C_e = elements commuting with the generators of S up to e. L = length of the words f(s). o = error of the imitation.
+   P(e) = largest number of members of C_e with mutual distances >= d, for a fixed small d. Then P(Le + o) >= 2 P(e) for all e < d, in every
+   imitation of G and for every bi-invariant ruler (put c and kc for each c). Same lemma as in weak-fern-1 and weak-poplar-1.
+6. Walls. Plain counting of C_e is dead (wall 5): in shuffles |C_4e| >= 2 |C_e| holds for free. Proof by weak-bamboo, in the ANSWER file; I
+   went through it line by line and it is right. P does not see small corners.
+7. Missing: S, f as above such that in every good imitation of H = < S, t > (WITHOUT k) some scale e, above the error and below d, has
+   P(Le + o) < 2 P(e). It must be said for H, not for G: for G the doubling of item 5 is proved, so there the sentence would only repeat that
+   G has no imitations. False for S = Z, because that G is sofic.
+   A warning: this may be hard to check even for the best S. Example: S acts on blocks of b cards through a finite group, M equal blocks,
+   e so small that r e b < d (r generators). Codes "agree outside dM - 1 blocks => equal" from above and a greedy choice from below give
+   P(e) = M^((1-d)M) up to a factor (Cb)^M, the same at both scales. A factor 2 is far below what these bounds see. So a proof has to compare the
+   two crowds directly and not compute them.
+8. Length: about 1 1/2 pages are safe. The missing sentence has no idea behind it, so no price.
 
-Same thing in other words: call f(S) < S a hidden door if two imitations of S that agree on f(S) agree on S. Then the two copies of S glued
-along f(S) form a group that cannot be imitated. So "is there a group that no finite thing can imitate" is the question whether, in the world
-of imitable groups, a map can be right-cancellable without being onto.
-
-Correction after a look at main: only one direction of that last sentence is clear (a hidden door gives a group that cannot be imitated).
+A hidden door: f(S) < S such that two imitations of S that agree on f(S) agree on S. Then two copies of S glued along f(S) cannot be imitated.
+Only this direction is clear; the first version claimed both.
 - For shuffles this is on main: sofic-groups-have-nonsurjective-epimorphisms.
-- For ALL finite groups a warning is on main: residually-finite-doubles-are-weakly-sofic. If S is residually finite, two copies of S glued along
-  any subgroup are weakly sofic. So for gold a hidden door needs an S that is not residually finite. That kills the first S one would try.
-  (That page is about the glued copies, not about the group G of point 3, which also has the lift t.)
+- For ALL finite groups there is a warning on main: residually-finite-doubles-are-weakly-sofic. If S is residually finite, two copies of S glued
+  along any subgroup are weakly sofic. So for gold a hidden door needs an S that is not residually finite.
+  (That page is about the glued copies, not about the group G of item 3, which also has the lift t.)
