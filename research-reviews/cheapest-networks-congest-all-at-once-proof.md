@@ -142,3 +142,5 @@ Verdict: correct, no gap found. This reader wrote none of these texts. Read by h
 - **Highways.** For `s >= 2` two neighbours that both lie on highways lie on a common one, so each edge has one price. A trip between different blocks enters a highway and leaves one, so it costs at least 2, and `O(k)` further edges of price `1/k^2` are enough. The other pairs have a share tending to 0 and cost at most `2 + O(1/k)`. In the proof, "all prices of routes" means the prices of cheapest routes.
 
 Not checked by this reader: items 1 to 6 as a reviewer (read once), the sources, and novelty.
+
+**Later version of the claim page, 17 December 2026** (sha256): `b6aa09b8a0803bbae239bdd14b89f04b1b7a6e0d9b2db2b6ae190c5e2d312a03`. Compared line by line with `de52298b4bb8`. Only credit and search notes changed: part of item 6 was known, by Lemma 1 of M. Khandwawala and R. Sundaresan (2010). The theorem and the proof page are the same, and the verdict stays. This reader derived again that the lemma, as the claim page quotes it, gives the condition for `t_c` and the lower bound for `D_1`, and that a count of capacity gives the upper bound. This reader has not opened that paper.
