@@ -69,25 +69,49 @@ The proof shows that such a pair exists; it does not name one.
 * The property holds for symmetric aperiodic walks on amenable groups (A. Avez, 1973), without symmetry too for finitely
   generated ones (Rhiannon Dougall and Richard Sharp, [2024](https://arxiv.org/abs/2309.01766)), and for symmetric aperiodic
   walks on hyperbolic groups (Sébastien Gouëzel, 2014). So the group here is not amenable.
-* It is also known for large classes of symmetric aperiodic walks on relatively hyperbolic groups, among them walks on free
-  products such as `ℤ⁵ * ℤ` (see Dor-On, Dussaule and Gekhtman, [2023](https://arxiv.org/abs/2303.10769), Corollary 5.1).
-  The group here is a free product too, so its walk must lie outside of these classes.
+* It is also known for large classes of symmetric aperiodic walks on relatively hyperbolic groups, among them walks on
+  free products such as `ℤ⁵ * ℤ` (M. Dussaule, 2022; M. Dussaule, M. Peigné and S. Tapie, 2022; see Dor-On, Dussaule and
+  Gekhtman, [2023](https://arxiv.org/abs/2303.10769), page 3 and Corollary 5.1). The group here is a free product too,
+  so its walk must lie outside of these classes.
+* For every symmetric aperiodic walk on a finitely generated group, the elements `x` for which `P^m_{x,1} / P^m_{1,1}`
+  tends to 1 form an amenable subgroup, which is the whole group exactly if the group is amenable (Murray Elder and
+  Cameron Rogers, [2019](https://arxiv.org/abs/1605.04065)).
 * The ratio of the chances for one place at two consecutive times always converges, for irreducible aperiodic walks on groups
   (P. Gerl, 1978; see W. Woess, [2022](https://arxiv.org/abs/2209.00319)).
-* Outside of groups such a failure was known: for a Markov chain (F. J. Dyson, 1960, in K. L. Chung's book), for a graph with
-  weights (Gady Kozma, [2014](https://arxiv.org/abs/1111.4593)), and for the heat kernel of a surface with two ends (B. Li,
-  [2026](https://arxiv.org/abs/2611.39394)). The idea of two halves that take turns is Kozma's.
+* Outside of groups such a failure was known: for a Markov chain (F. J. Dyson, 1960, in K. L. Chung's book), for a graph
+  with weights (Gady Kozma, [2014](https://arxiv.org/abs/1111.4593)), and for the heat kernel of a surface with two ends
+  (B. Li, [2026](https://arxiv.org/abs/2611.39394)). Kozma and Li both start from a conjecture of E. B. Davies (1997) on
+  heat kernels of manifolds. The idea of two halves that take turns is Kozma's.
 * P. Wu and Q. Peng ([2026](https://doi.org/10.5281/zenodo.24746416)) found oscillating ratios for powers of an element of a
   real group algebra, with a negative coefficient, so not for a random walk.
 
 What is added is an example on a group, with a gap as large as one likes. We found no earlier answer to Dor-On's question.
 
-The recursion for walks on free products is of the kind that D. I. Cartwright and P. M. Soardi, W. Woess, D. Voiculescu and
-J. C. McLaughlin found around 1986. That exponential decay of the return probabilities separates amenable from non-amenable
-groups is a theorem of H. Kesten (1959); we prove the two cases that we need. The space of normal subgroups goes back to
-C. Chabauty (1950), M. Gromov (1981) and R. I. Grigorchuk (1984), and the ping-pong argument to F. Klein (1883). The strong
-ratio limit property itself is older than the question: K. L. Chung and P. Erdős (1951), S. Orey (1961), H. Kesten (1963),
-W. E. Pruitt (1965).
+The construction of the groups `F/N` is a known one. J. Brieussel ([2015](https://arxiv.org/abs/1505.03294)) put the two
+generators of a dihedral lamp group at places far apart, so that small balls do not see that they fail to commute, and
+joined infinitely many such groups in one *diagonal product*. J. Brieussel and T. Zheng
+([2021](https://arxiv.org/abs/1510.08040)) did this with many other lamp groups and prescribed in this way, within wide
+limits, how fast the return probabilities decay. Both papers say that this is reminiscent of groups of A. Erschler
+(2006) and of M. Kassabov and I. Pak ([2013](https://arxiv.org/abs/1108.0262)). In step 2 the passage from `N` to
+`N ∩ ker φ_k` is such a diagonal product, with lamps in `SL₂(ℤ)`.
+
+The space of normal subgroups goes back to C. Chabauty (1950), M. Gromov (1981) and R. I. Grigorchuk (1984). The pattern
+of steps 2 to 4 is that of M. G. Benli, R. Grigorchuk and Y. Vorobets ([2014](https://arxiv.org/abs/1303.1560)): two
+dense sets of groups with opposite behaviour, and then by Baire's theorem one group that shows both for ever. They found
+groups with oscillating growth in this way, and they name A. M. Stepin (1996) for the use of Baire category in spaces of
+groups. Here the pattern is used for pairs of groups.
+
+The recursion for walks on free products is of the kind that D. I. Cartwright and P. M. Soardi, W. Woess, D. Voiculescu
+and J. C. McLaughlin found around 1986. That a walk on a free product can inherit the decay of one factor was found by
+D. I. Cartwright (1989) for `ℤᵈ * ℤᵈ` with `d ≥ 5`. E. Candellero and L. A. Gilch
+([2012](https://arxiv.org/abs/0909.1893)) described how the weights of the factors decide which law holds, and M.
+Dussaule, M. Peigné and S. Tapie ([2024](https://arxiv.org/abs/2303.05818)) studied walks at a critical weight. Here the
+weights are balanced too, in the ratio given above.
+
+That exponential decay of the return probabilities separates amenable from non-amenable groups is a theorem of H. Kesten
+(1959); we prove the two cases that we need. The ping-pong argument goes back to F. Klein (1883). The strong ratio limit
+property itself is older than the question: K. L. Chung and P. Erdős (1951), S. Orey (1961), H. Kesten (1963), W. E.
+Pruitt (1965).
 
 We opened the works that are linked here. The others we know only through later papers. We claim no approval by anybody cited
 here.
