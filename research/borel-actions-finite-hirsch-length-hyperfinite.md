@@ -39,10 +39,10 @@ This does not depend on `S` (pass to `H_(cl)`), and it is inherited by `N ∩ Γ
 
 **The idea.** Let `x` be fixed by a finitely generated group `P`. Given a scale, either an element of bounded length that does not belong to `P` in an essential way fixes `x` too, or none does. In the first case `x` lies in one of finitely many sets in which more is known about the stabilizer. This cannot go on for ever, because of a chain condition. In the second case the action looks near `x`, at this scale, like a free action of `N_V(Λ)/Λ`, where `Λ` is a closure of the image of `P`. For free actions one has a rule with a finite window. The number of pieces depends on the scale, but this does no harm: finite unions do not raise the asymptotic dimension.
 
+**Open:** `Z wr Z`, and torsion that grows very fast.
+
 ## Attempts
 
 **What the restriction to one scale does.** The earlier page fixed the image of the stabilizer in the quotient, exactly. This needs countably many subgroups, and it gave no bound for the dimension, so unions over different quotients were out of reach. Here only elements of the stabilizer of bounded length are asked for. The price is a number of pieces that depends on the scale. It costs nothing, because the lemma on finite unions does not count pieces.
 
 **A step that does not work.** For a normal subgroup `F` that is not locally finite one would like to pass from `F` to a larger group as in Section 6 of [CJMST], for all actions at once. The independent sets there have to be chosen after all scales of the clusters are known. If an element outside `F` moves a point `x` inside `Fx`, by an amount that depends on `x`, then the bound for this amount appears only after the independent sets have been chosen, and it can lie between two of the scales. We found no way around this circle. The induction on closed subgroups avoids it, since the clusters are built only where no such element is left.
-
-**What is left.** The proof needs finite Hirsch length (for the chain condition, Lemma 2 on the proof page, and for the finite number `d`) and slow growth of the torsion (for the colourings, Fact 1 there). For `Z wr Z` both the chain condition and the finite dimension fail. For quick growth of the torsion, already with `V = Z`, we do not know the answer.
