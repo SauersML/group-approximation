@@ -14,7 +14,8 @@ project:
     The theorem says yes, for every finite rank
     at least two and with k = 3. P consists of 1 and of the reduced words that begin with one kind
     of pair of letters and end with the other kind; it contains no element other than 1 together
-    with its inverse. The proof is elementary and about one page long. Kielak's theorem is not used
+    with its inverse. A second theorem is about all groups: the property passes from a quotient by a
+    finitely generated normal subgroup to the group, with the same k. Kielak's theorem is not used
     and not formalized. The formal proof uses Mathlib and Lean's three standard axioms only. AI
     agents, directed by Sauers, found the argument and wrote the Lean proof and all text, this
     abstract included. No human expert has reviewed it.
@@ -36,13 +37,17 @@ sources:
         role: >-
           found the argument and wrote the Lean proof, the metadata and all text, directed by Sauers
     note: >-
-      The written proof is in the public repository SauersML/group-approximation, file
-      research/free-group-p-pinverse-p-fg-semigroup-proof.md. In rank three and higher it uses
-      another semigroup than the formal proof. The Lean proof for Lean 4.32.0 is in the same
-      repository, folder GroupApproximation/ThreeSteps (commit cfdfefa0d, 16 December 2026). On 16
-      December 2026 two searches by different AI agents found no earlier answer. zbMATH, arXiv and the DataCite
-      registry were searched; MathSciNet was not, and there is no complete list of the papers that
-      cite Kielak's. A search can miss work, and this is not a certification of priority.
+      Written proof: https://github.com/SauersML/group-approximation, file
+      research/free-group-p-pinverse-p-fg-semigroup-proof.md. In rank three and higher it uses another
+      semigroup than the formal proof. The same Lean proof for Lean 4.32.0 is in the folder
+      GroupApproximation/ThreeSteps there. Literature: on 16 December 2026 two searches by different AI
+      agents found no earlier answer; zbMATH, arXiv and the DataCite registry were searched, MathSciNet
+      was not. OpenAlex, OpenCitations and Crossref together list five works that cite Kielak's paper: the
+      book with the question, A. Navas (arXiv:1712.06462), S. Hermiller and Z. Šunić (arXiv:1609.06288), A.
+      Colacito and G. Metcalfe (arXiv:1809.02574), and J. Alonso, Y. Antolín, J. Brum and C. Rivas
+      (arXiv:2001.10286). We looked at every place where the last four cite it: they use the theorem on two
+      factors or what follows from it for left orders, and none of them treats longer products. A search can
+      miss work, and this is not a certification of priority.
 
   - title: Groups, Orders, and Dynamics
     authors: [Bertrand Deroin, Andrés Navas, Cristóbal Rivas]
@@ -98,11 +103,11 @@ related_formalizations: []
 
 status:
   scope: >-
-    Compiled under Lean 4.37.0, and all proofs of the package accepted a second time by
-    Lean's kernel (commit 2a46461c0, run 49879190513).
-    FreeGroupThreeSteps/Challenge.lean states two theorems with all definitions.
+    FreeGroupThreeSteps/Challenge.lean states three theorems with all definitions.
     FreeGroupThreeSteps/Statement.lean repeats the definitions for the proof files, and
     FreeGroupThreeSteps/Solution.lean proves the theorems from the other modules of the package.
+    FreeGroupThreeSteps/ModelTests.lean tries the definitions on known examples and is not part of the
+    statement.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -113,6 +118,11 @@ status:
       axioms: [propext, Classical.choice, Quot.sound]
       comparator_config: comparator-free-group-three-steps.json
     - declaration: DeroinNavasRivas.three_factors
+      file: FreeGroupThreeSteps/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-free-group-three-steps.json
+    - declaration: DeroinNavasRivas.of_quotient
       file: FreeGroupThreeSteps/Solution.lean
       sorry_count: 0
       axioms: [propext, Classical.choice, Quot.sound]
@@ -131,7 +141,8 @@ fidelity:
   divergences: >-
     The book writes no condition on the rank n in the question; the theorems are for every finite
     n >= 2, and the case n = 1 is a test in ModelTests.lean. The products have exactly k factors,
-    each in P or equal to 1. The indices start at 0 in Lean and at 1 in the book.
+    each in P or equal to 1. The indices start at 0 in Lean and at 1 in the book. The theorem of_quotient is
+    not in the book.
 
 review:
   status: agent-reviewed
@@ -146,16 +157,23 @@ alignment:
     - source: Groups, Orders, and Dynamics, arXiv:1408.5805, Question 2.2.45
       lean: DeroinNavasRivas.question_2_2_45
       module: FreeGroupThreeSteps.Challenge
-      status: "compiled under Lean 4.37.0, commit 2a46461c0, run 49879190513"
+      status: "proved in FreeGroupThreeSteps/Solution.lean"
       note: >-
         The theorem gives the full answer yes, for every finite rank n >= 2.
     - source: Groups, Orders, and Dynamics, arXiv:1408.5805, Question 2.2.45
       lean: DeroinNavasRivas.three_factors
       module: FreeGroupThreeSteps.Challenge
-      status: "compiled under Lean 4.37.0, commit 2a46461c0, run 49879190513"
+      status: "proved in FreeGroupThreeSteps/Solution.lean"
       note: >-
         A stronger form that is not asked for in the book: k = 3, and P contains 1 and no other
         element together with its inverse.
+    - source: Groups, Orders, and Dynamics, arXiv:1408.5805, Question 2.2.45
+      lean: DeroinNavasRivas.of_quotient
+      module: FreeGroupThreeSteps.Challenge
+      status: "proved in FreeGroupThreeSteps/Solution.lean"
+      note: >-
+        Not asked for in the book. For every group G and every finitely generated normal subgroup N: if G/N
+        has the property of the question with k factors, then so has G.
 
 acknowledgements: >-
   The question is due to Bertrand Deroin, Andrés Navas and Cristóbal Rivas. It continues a theorem of

@@ -1,6 +1,6 @@
 {
   "challenge_module": "FreeGroupThreeSteps.Challenge",
   "solution_module": "FreeGroupThreeSteps.Solution",
-  "theorem_names": ["DeroinNavasRivas.question_2_2_45", "DeroinNavasRivas.three_factors"],
+  "theorem_names": ["DeroinNavasRivas.question_2_2_45", "DeroinNavasRivas.three_factors", "DeroinNavasRivas.of_quotient"],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
 }

@@ -22,7 +22,7 @@ AI agents, directed by Sauers, wrote the proofs and texts. No human expert has r
 | [`contracting-group`](contracting-group/README.md) | A contracting group that is not amenable |
 | [`direct-square`](direct-square/README.md) | A nontrivial finitely presented group isomorphic to its direct square |
 | [`first-order-radical-class`](first-order-radical-class/README.md) | A radical class of groups defined by one first-order sentence |
-| [`free-group-three-steps`](free-group-three-steps/README.md) | Every free group of finite rank at least two is P P⁻¹ P for a finitely generated proper subsemigroup P |
+| [`free-group-three-steps`](free-group-three-steps/README.md) | A free group is P P⁻¹ P for a proper finitely generated semigroup P |
 | [`haglund-cat0-group`](haglund-cat0-group/README.md) | A CAT(0) group that is not virtually the group of a nonpositively curved simple complex of finite groups |
 | [`hopf-degree-one`](hopf-degree-one/README.md) | Hopf's question on maps of degree one: the answer is no |
 | [`k1-injectivity`](k1-injectivity/README.md) | A simple C*-algebra that is not K_1-injective |

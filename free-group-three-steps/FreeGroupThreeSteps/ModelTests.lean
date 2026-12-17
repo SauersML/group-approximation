@@ -9,7 +9,7 @@ public import FreeGroupThreeSteps.Main
 /-!
 # Tests of the definitions in the statement
 
-* `alternatingProduct_three` (in `Main.lean`): for `k = 3` the product is `f_1 f_2⁻¹ f_3`.
+* `alternatingProduct_three`: for `k = 3` the product is `f_1 f_2⁻¹ f_3`.
 * `not_reaches_one`: one factor is never enough for a proper subsemigroup, so the property is not
   empty of content.
 * `question_one`: for `n = 1` the answer is yes too, with the positive powers of the generator.

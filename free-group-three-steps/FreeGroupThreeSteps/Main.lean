@@ -10,12 +10,6 @@ public import FreeGroupThreeSteps.Statement
 /-!
 # The answer to the question of Deroin, Navas and Rivas
 
-The proof on paper is
-the page `research/free-group-p-pinverse-p-fg-semigroup-proof.md`
-of the repository SauersML/group-approximation. In rank two the semigroup here is the one of that
-page. In rank three and higher it is a different one, because here one rule for the letters serves
-all ranks.
-
 * `strongAnswer`: for every `n ≥ 2` there is a finitely generated subsemigroup `P` of `F_n` that
   contains `1`, contains no other element together with its inverse, and satisfies `F_n = P P⁻¹ P`.
 * `answer`: the printed question has the answer yes for every `n ≥ 2`, with `k = 3`.

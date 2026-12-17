@@ -8,7 +8,9 @@ public import Mathlib.Algebra.BigOperators.Group.List.Basic
 public import Mathlib.Algebra.Group.Subsemigroup.Basic
 public import Mathlib.Algebra.Ring.Int.Defs
 public import Mathlib.Data.Finset.Defs
+public import Mathlib.GroupTheory.Finiteness
 public import Mathlib.GroupTheory.FreeGroup.Basic
+public import Mathlib.GroupTheory.QuotientGroup.Defs
 
 /-!
 # A question of Deroin, Navas and Rivas on free groups
@@ -22,7 +24,8 @@ version 3, page 93, Question 2.2.45:
 
 The authors write that they "conjecture a negative answer".
 
-`question_2_2_45` says that the answer is yes, and `three_factors` is a stronger form.
+`question_2_2_45` says that the answer is yes, and `three_factors` is a stronger form. `of_quotient` is
+about all groups: the property passes from a quotient by a finitely generated normal subgroup to the group.
 
 ## How the words of the question are read
 
@@ -33,6 +36,8 @@ The authors write that they "conjecture a negative answer".
 * **Finitely generated subsemigroup `P`**: a finite set `S` generates `P` as a semigroup. `P` need
   not contain `1`.
 * **Proper**: `P` is not the whole group.
+* **Any group `G`**: `HasProperty G k` asks for a finitely generated submonoid `P`, so `P` contains `1`, and
+  the factors are taken from `P` itself. This is the same as factors from `P ∪ {1}`.
 * **The product**: there are exactly `k` factors, each of them in `P` or equal to `1`, and the
   exponents are `1, -1, 1, …`. The indices in Lean start at `0`, so the factor with index `i` has
   the exponent `(-1)^i`.
@@ -57,6 +62,13 @@ def Reaches (n k : ℕ) (P : Subsemigroup (FreeGroup (Fin n))) : Prop :=
   ∀ g : FreeGroup (Fin n), ∃ f : Fin k → FreeGroup (Fin n),
     (∀ i, f i ∈ P ∨ f i = 1) ∧ alternatingProduct f = g
 
+/-- The property of the question for any group `G`, with exactly `k` factors: there is a finitely
+generated submonoid `P` of `G`, not the whole group, such that every element of `G` is a product
+`f_1 f_2⁻¹ f_3 ⋯` of `k` factors from `P`. -/
+def HasProperty (G : Type*) [Group G] (k : ℕ) : Prop :=
+  ∃ P : Submonoid G, P.FG ∧ P ≠ ⊤ ∧
+    ∀ g : G, ∃ f : Fin k → G, (∀ i, f i ∈ P) ∧ alternatingProduct f = g
+
 /-- Question 2.2.45 for the free group of rank `n`. -/
 def Question (n : ℕ) : Prop :=
   ∃ k : ℕ, 2 < k ∧ ∃ P : Subsemigroup (FreeGroup (Fin n)),
@@ -79,6 +91,13 @@ theorem three_factors :
       (∃ S : Finset (FreeGroup (Fin n)), Subsemigroup.closure (S : Set (FreeGroup (Fin n))) = P) ∧
       (1 : FreeGroup (Fin n)) ∈ P ∧ (∀ g, g ∈ P → g⁻¹ ∈ P → g = 1) ∧
       ∀ g : FreeGroup (Fin n), ∃ p ∈ P, ∃ q ∈ P, ∃ r ∈ P, g = p * q⁻¹ * r := by
+  sorry
+
+/-- **From a quotient to the group.** Let `N` be a finitely generated normal subgroup of a group `G`. If
+`G ⧸ N` has a finitely generated submonoid, not the whole group, such that every element is a product
+`f_1 f_2⁻¹ f_3 ⋯` of `k` factors from it, then `G` has one too, with the same `k`. -/
+theorem of_quotient {G : Type*} [Group G] (N : Subgroup G) [N.Normal] (hN : N.FG) {k : ℕ}
+    (h : HasProperty (G ⧸ N) k) : HasProperty G k := by
   sorry
 
 end DeroinNavasRivas
