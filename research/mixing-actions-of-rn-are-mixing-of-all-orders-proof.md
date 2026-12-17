@@ -30,7 +30,7 @@ We go through Sections 3 to 5 of [O] with the countable abelian group `Γ` in pl
 | Definition 3.1 | The spaces `Y` and `U` are systems in the sense above, and the factor maps commute with `Γ`. The first object, `Y = X` with a constant parameter, belongs to the class by the second point of Step 0. |
 | Proposition 3.2, saturation | The class of extensions is closed under inverse limits also with the condition of continuity: the functions from finite stages are dense in `L²` of the limit, and the operators are unitary. So there is an object that is saturated in this class. |
 | Lemma 3.4 | The extension is `Y^I` with the law `m_1` and the componentwise action. It is continuous, since products of bounded functions of one component span a dense subspace. So it belongs to the class. All later uses of saturation are for these extensions. |
-| (11), Proposition 5.2 (3) | Countably many translates of null sets are removed. |
+| (11), Proposition 5.2 (3) | As `m_1` is invariant, the conditional laws satisfy `λ_(gp) = g_*λ_p` for every `g ∈ Γ` and almost every tuple `p` of parameters. So exact tuples of lines go to exact tuples, and `g` carries the lines over `u` to those over `gu` and respects the matching. Countably many null sets are removed. |
 | 3.3, 3.5, Section 4, 5.1 | Time does not occur. |
 | Lemma 5.3 | Each `g ∈ Γ` preserves the measure `ξ` on the labels. The operators `V_g` are unitary, `V_gV_h = V_(g+h)`, and the `M_st` commute with them. |
 | Lemma 5.4 | The vector `ψ` gets the coordinates `(M^nV_gv)(z)` for `n ∈ Z` and `g ∈ Γ`, again countably many. The rest is unchanged up to the permutation of the blocks. The group `L` and its automorphism, [O], (49), are not needed here. (For several generators one would get an automorphism `A_g` for each `g`, but these need not form an action. The permutations of the blocks do.) |
@@ -55,7 +55,7 @@ Let `F_b(y) = Σ_(l ∈ B_b(u)) χ_(u,l)(y)` with `u = u(y)`. By orthogonality `
 
 `||F_b(g·) - F_b||² = 2m_b ≥ 2`.
 
-But the action on `Y` is continuous. So there is an open neighbourhood `W` of 0 in `G`, which may depend on `b`, with `S_gb = b` for all `g ∈ Γ ∩ W`.
+But the action on `Y` is continuous. (S. Tikhonov used in this way that a continuous function of time can't jump, to exclude failures at and near the extreme ones; see the claim page. Here the jump is the one between two blocks.) So there is an open neighbourhood `W` of 0 in `G`, which may depend on `b`, with `S_gb = b` for all `g ∈ Γ ∩ W`.
 
 Let `Γ_b = {g ∈ Γ : S_gb = b}`. This is a subgroup of `Γ` that contains `Γ ∩ W`. Its closure `H` in `G` contains `W`, so `H` is an open subgroup. By assumption `H` is not compact. As `Γ_b` is dense in `H`, **there are `g_1, g_2, ...` in `Γ_b` with `g_j → ∞` in `G`**.
 
