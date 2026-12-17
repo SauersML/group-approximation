@@ -2,7 +2,7 @@
 rg: 2
 id: one-city-wins-when-size-beats-distance-proof
 kind: route
-title: "Run two copies from the same state: near an unstable balance their difference grows; and the smallest of several cities has a border long enough to make every balance unstable"
+title: "Run two copies from the same state: near an unstable balance their difference grows; and the border of the smallest city, seen from the city, has enough energy to make every balance unstable"
 target: one-city-wins-when-size-beats-distance
 requires: [spatial-city-growth-has-the-predicted-phases]
 ---
@@ -106,29 +106,80 @@ So from (4.1) on, with probability tending to 1 as `t -> ∞`, the difference st
 
 ## 6. The smallest city: part 2
 
-Let `d = 2`, and let `X` be an equilibrium with support `F`, `|F| ≥ 2`. Let `i` be a city with the smallest share, `a = X_i = |S_i| ≤ 1/2`. For the test numbers `δ_i = 1`, `δ_j = 0` (`j ≠ i`), `X` is unstable if
+Let `d = 2`, let all cities lie in the open square (almost surely they do), and let `X` be an equilibrium with support `F`, `|F| ≥ 2`. Let `i` be a city with the smallest share, `x = x_i`, `S = S_i`, `a = X_i = |S| ≤ 1/2`. For the test numbers `δ_i = 1`, `δ_j = 0` (`j ≠ i`), `X` is unstable if
 
-`(6.1)  (α/β) g > a(1-a)`,  `g = Σ_j g_ij`.
+`(6.1)  (α/β) g > a(1-a)`,  `g = Σ_j g_ij = Σ_j ∫_(Γ_ij) 1/|∇u_ij|`.
 
-*The sphere is convex.* It is the intersection of `Q` with the sets `{|y-x_i| ≤ ρ_j |y-x_j|}`, `ρ_j = (X_i/X_j)^(α/β) ≤ 1`, which are discs or half planes.
+*The sphere is convex.* It is the intersection of `Q` with the sets `{|y-x| ≤ ρ_j |y-x_j|}`, `ρ_j = (X_i/X_j)^(α/β) ≤ 1`, which are discs or half planes.
 
-*A lower bound for `g`.* On `Γ_ij` we have `|y-x_i| ≤ |y-x_j|`, so `|x_i-x_j| ≤ 2|y-x_j|`, and the integrand of `g_ij` is at least `|y-x_i|/2`. Let `Γ` be the part of the border of `S_i` inside the open square and `L` its length. The part of the border of `S_i` within distance `r` of `x_i` belongs to the border of the convex set `S_i ∩ D(x_i,r)`, which lies in a disc of radius `r`; so its length is at most `2πr`. Hence
+**The border seen from the city.** Let `Γ` be the border of `S` inside the open square, `n` its outer normal, and `r(φ)` the distance from `x` to the border of `S` in the direction `φ`. On `Γ_ij` with `ρ = ρ_j < 1`, a part of a circle with centre `c` and radius `R`, we have `x = c + ρR e` with a unit vector `e`. If `ψ` is the angle between `y-c` and `e`, then
 
-`g ≥ (1/2) ∫_Γ |y-x_i| ≥ (1/2) ∫_0^L (l/2π) dl = L^2/(8π)`.
+`|∇u_ij| = (1-ρ^2) R/|y-x|^2`,  `(y-x)·n = (1 - ρ cos ψ) R ≥ (1-ρ) R`.
 
-*Isoperimetric inequality.* A subset of the unit square of area `a ≤ 1/2` has a border inside the square with `L^2 ≥ min(πa, 1)` (classical; the extremal sets are quarter discs at a corner and rectangles).
+So `|∇u_ij| ≤ (1+ρ) (y-x)·n/|y-x|^2 ≤ 2 (y-x)·n/|y-x|^2`; for `ρ = 1` the two ends are equal. Since `ds = (r^2+r'^2)^(1/2) dφ` and `(y-x)·n = r^2 (r^2+r'^2)^(-1/2)`,
 
-If `a ≤ 1/π`, then `g ≥ a/8`, and (6.1) holds for `α/β ≥ 8`, since `a > 0` and so `1-a < 1`. If `1/π < a ≤ 1/2`, then `8g ≥ 1/π > 1/4 ≥ a(1-a)`, and (6.1) holds again. So for `β ≤ α/8` every equilibrium with at least two cities is unstable.
+`(6.2)  g ≥ I/2`,  `I = ∫_Γ (r^2 + r'^2) dφ`.
 
-*Conclusion.* Since `β ≤ α/8 < 2α`, part 1 applies (and `γ ≥ 16`, so the remark in section 3 is enough): almost surely the limit has a support of one city, so `N_(1)(t)/t -> 1`. If `α > 1`, only finitely many cities are founded (A. Ferudun; also part 4 of the first page). Each city outside the support has a bounded population by section 2. So only finitely many people ever live outside the largest city. QED
+We show
 
-*Other dimensions.* For `d ≥ 2` the same proof gives `g ≥ c ∫_Γ |y-x_i|`, the part of the border within `r` of `x_i` has area at most `C r^(d-1)`, so `g ≥ c L^(d/(d-1)) ≥ c a` by the relative isoperimetric inequality in the cube. This gives a constant `c_d > 0`. For `d = 1` and two cities at `1/2 ± D/2` with equal shares, `Γ` is the point `1/2`. Near this equilibrium the derivative exists and (1.1) holds, with `g = D/4`, and `a(1-a) = 1/4`. The form is negative if `(α/β)D < 1`; so the balance is stable for `D < β/α`.
+`(6.3)  I > a(1-a)`.
 
-## 7. The remark on two cities
+Then for `β ≤ α/2` we have `(α/β) g ≥ I > a(1-a)`, so `X` is unstable.
 
-Let `u = log|y-x_1| - log|y-x_2|`, `A(s) = |{y ∈ Q : u ≤ s}|`, and `Γ = {u = s} ∩ Q`, of length `L`. Then `A'(s) = ∫_Γ 1/|∇u| ≥ L^2/∫_Γ |∇u|`. As `u` is harmonic away from the two points and `Γ` is a part of a circle or line that separates them, `∫_Γ |∇u|` is at most the flux through the whole circle or line, `2π`. With `n = min(A, 1-A)` the isoperimetric inequality of section 6 gives `A' ≥ min(πn, 1)/(2π)`. For `n ≤ 1/π` this is `n/2 ≥ A(1-A)/2`, and otherwise it is `1/(2π) > 1/8 ≥ A(1-A)/2`. At an equilibrium of two cities `A' = g_12`, so by (1.1) every such equilibrium is unstable for `β < α/2`. For the best constant in place of `1/2` see the end of section 8.
+**Two bounds.** Let an arc of `Γ` be seen from `x` under the angle `Φ`, let `l` be its length and `r_1, r_2` the distances of its ends from `x`. By Cauchy's inequality
 
-## 8. Two cities below `2/√3`: part 3
+`(6.4)  ∫ (r^2+r'^2) dφ ≥ l^2/Φ`,
+
+and in the same way for several arcs together. For `k > 0`
+
+`(6.5)  ∫ (k^2 r^2 + r'^2) dφ ≥ K (r_1^2+r_2^2) - 2s r_1 r_2`,  `K = k coth(kΦ)`,  `s = k/sinh(kΦ)`,
+
+because the minimum for given ends is attained by the solution of `r'' = k^2 r`. Note `K^2 - s^2 = k^2` and `K - s = k tanh(kΦ/2)`.
+
+We prove (6.3) according to the sides of `Q` that `S` touches. A side counts as touched if `S` meets it in a segment of positive length; single points of contact do not matter for the integrals.
+
+*No side.* `I ≥ ∫ r^2 dφ = 2a`.
+
+*One side.* `Γ` is one arc. Let `α_1, α_2` be the angles at `x` between the normal to this side and the directions to the two ends. Then `Φ = 2π - α_1 - α_2 > π` and `2a = ∫_Γ r^2 dφ + (r_1^2 sin 2α_1 + r_2^2 sin 2α_2)/2`. With `k^2 = 1/2` in (6.5), `I - a ≥ (K-1/4)(r_1^2+r_2^2) - 2s r_1 r_2 > 0`, because `K - s > k tanh(kπ/2) > 1/2`.
+
+*Two sides with a common corner `O`.* If `O` is not in `S`, one arc of `Γ` cuts it off. Add to `S` the piece between this arc and `O`. The set stays convex, `a` increases and `I` decreases. So let `O ∈ S`; we show `I > a`. Now `Γ` is one arc. Let `p, q` be the distances of `x` from the two sides, and `α_1, α_2 ∈ (-π/2, π/2)` the angles at `x` between the normals to the sides and the directions to the ends of `Γ`, positive in the direction away from `O`. So `p = r_1 cos α_1`, `q = r_2 cos α_2`, and `S` occupies the lengths `q + r_1 sin α_1` and `p + r_2 sin α_2` of the two sides. Let `σ = α_1 + α_2`. Then `Φ = 3π/2 - σ`, which lies between `π/2` and `2π`, and
+
+`2a = ∫_Γ r^2 dφ + 2 r_1 r_2 cos α_1 cos α_2 + (r_1^2 sin 2α_1 + r_2^2 sin 2α_2)/2`.
+
+With `k^2 = 1/2` in (6.5)
+
+`I - a ≥ (K - sin(2α_1)/4) r_1^2 + (K - sin(2α_2)/4) r_2^2 - (2s + cos α_1 cos α_2) r_1 r_2`.
+
+The coefficients of the squares are positive, since `K > k > 1/4`. So we need that the determinant of this form is positive. With `w = cos(α_1-α_2)` it is
+
+`T(w) = K^2 - (w/2) K sin σ - (cos^2 σ)/16 - (s + (cos σ)/4)^2 - (w/2)(s + (cos σ)/4)`.
+
+This is linear in `w`, and `-cos σ ≤ w ≤ 1` because `|α_1-α_2| ≤ π - |σ|`. So it is enough to look at the two ends.
+
+`T(-cos σ) = K^2 - s^2 + (K/4) sin 2σ ≥ 1/2 - K/4 > 0`, since `K ≤ k coth(kπ/2) < 0.9`.
+
+`T(1) = (K - (sin σ)/4)^2 - (s + 1/4 + (cos σ)/4)^2`. This is positive if `K - s > (1 + sin σ + cos σ)/4`, that is, if
+
+`(6.6)  √2 tanh(Φ/(2√2)) > 1/2 + (√2/2) cos(σ - π/4)`.
+
+The left side decreases in `σ`; the right side is largest at `σ = 45°` and decreases from there on. For `σ ≤ 45°` the left side is at least 1.248 and the right side at most 1.208. For larger `σ` compare the left side at the right end of an interval with the right side at its left end:
+
+| `σ` | 45° to 60° | 60° to 72° | 72° to 90° | 90° to 120° | 120° to 180° |
+|---|---|---|---|---|---|
+| left side at least | 1.217 | 1.188 | 1.137 | 1.030 | 0.713 |
+| right side at most | 1.208 | 1.184 | 1.131 | 1.001 | 0.684 |
+
+*Two opposite sides, or three sides.* An arc of `Γ` connects two opposite sides. So `l ≥ 1`, and if `h` is the distance of `x` from one of these sides, `r_1^2+r_2^2 ≥ h^2+(1-h)^2 ≥ 1/2`. If `Φ ≤ 4`, then (6.4) gives `I ≥ l^2/4`, and `I ≥ 1/π` if `l = 1`, because then the arc is straight. If `Φ > 4`, then (6.5) with `k = 1` gives `I ≥ tanh(Φ/2)(r_1^2+r_2^2) > 0.96/2`. In all cases `I > 1/4 ≥ a(1-a)`.
+
+*Four sides.* Each arc of `Γ` cuts off one corner. As `S` is convex, the piece cut off lies in the triangle spanned by the corner and the ends of the arc. So its area is at most `l^2/4`, `l` the length of the arc. The areas of the pieces add up to `1-a ≥ 1/2`. So the total length is at least `2 Σ (area)^(1/2) ≥ 2(1-a)^(1/2) ≥ √2`, and (6.4) for all arcs together gives `I ≥ 2/(2π) > 1/4 ≥ a(1-a)`.
+
+This proves (6.3).
+
+*Conclusion.* Since `β ≤ α/2 < 2α`, part 1 applies (and `γ ≥ 4`, so the remark in section 3 is enough): almost surely the limit has a support of one city, so `N_(1)(t)/t -> 1`. If `α > 1`, only finitely many cities are founded (A. Ferudun; also part 4 of the first page). Each city outside the support has a bounded population by section 2. So only finitely many people ever live outside the largest city. QED
+
+*Other dimensions.* Let `d ≥ 2`. On `Γ_ij` we have `|y-x_i| ≤ |y-x_j|`, so `|x_i-x_j| ≤ 2|y-x_j|` and `g ≥ (1/2) ∫_Γ |y-x_i|`. The part of the border within `r` of `x_i` belongs to the border of a convex set in a ball of radius `r`, so its area is at most `C r^(d-1)`. If `L` is the area of `Γ`, this gives `g ≥ c L^(d/(d-1)) ≥ c a` by the relative isoperimetric inequality in the cube, and so a constant `c_d > 0`. For `d = 1` and two cities at `1/2 ± D/2` with equal shares, `Γ` is the point `1/2`. Near this equilibrium the derivative exists and (1.1) holds, with `g = D/4`, and `a(1-a) = 1/4`. The form is negative if `(α/β)D < 1`; so the balance is stable for `D < β/α`.
+
+## 7. Two cities below `2/√3`: part 3
 
 Let `d = 2`, `b = β/α` and `1.154 ≤ b < 2`. Let `ρ = 0.19`, `θ = 47°` and `e = (1,1)/√2`. For `R > 0` let
 
@@ -148,4 +199,4 @@ The two points are mirror images of each other in the circle of centre `c` and r
 
 So `f(z) - z` changes its sign from + to - at `a`. This stays true for all positions near `x_1, x_2` in `Q`, with a zero near `a`. Now the argument of [P, section 9, "The random process"] applies with `a` in place of `1/2`: with positive probability the first arrival is near `x_1`, the second founds a city near `x_2`, and the others up to a late time `t_0` join these two so that the share of city 1 is as close to `a` as we like. From then on, with probability at least `1/2`, it stays in a small interval about `a`, and the later cities have a total share that tends to 0. This proves part 3. QED
 
-*The inequality of section 7.* Take the same `ρ` and `θ`, and let `R -> 0`. In the notation there, at `s = log ρ`, `A'(s)/(A(s)(1-A(s)))` tends to `G/A < 1.0057`. So the constant `1/2` can at best be replaced by `1.0057`, and not by `2/√3`.
+*A remark on the border.* For two cities at `x_1, x_2` let `A(s)` be the area of `{y ∈ Q : |y-x_1| ≤ e^s |y-x_2|}`. By (1.1) an equilibrium with `s = (α/β) log(a/(1-a))` is stable exactly if `A'(s) < (β/α) A(s)(1-A(s))`. Take the same `ρ` and `θ` as above, `s = log ρ`, and let `R -> 0`. Then `A'(s)/(A(s)(1-A(s)))` tends to `G/A < 1.0057`. So the inequality `A' ≥ (2/√3) A(1-A)`, which would make `2/√3` the border for two cities, is false.

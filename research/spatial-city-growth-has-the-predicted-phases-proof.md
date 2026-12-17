@@ -66,7 +66,7 @@ Let `b*(T)` be the largest `b` allowed. If the event of the lemma does not happe
 
 `P(P/2 < Θ(t) ≤ P) ≤ C P e^(-λ)`.
 
-*Proof.* Let `K = Aλ` with a large constant `A`, and define `r ≤ 1` by `r^d = c2 K/P`, `c2` small. Take a net `Y` in `Q` such that the balls `D(y,r/4)`, `y ∈ Y`, cover `Q`; `|Y| ≤ C r^(-d) ≤ CP`. The following holds on `{Θ(t) ≤ P}` for all `y ∈ Y`, outside an event of probability at most `C P e^(-λ)`.
+*Proof.* Let `K` be the least integer `≥ Aλ`, with a large constant `A`, and define `r ≤ 1` by `r^d = c2 K/P`, `c2` small. Take a net `Y` in `Q` such that the balls `D(y,r/4)`, `y ∈ Y`, cover `Q`; `|Y| ≤ C r^(-d) ≤ CP`. The following holds on `{Θ(t) ≤ P}` for all `y ∈ Y`, outside an event of probability at most `C P e^(-λ)`.
 
 *(a)* The number of cities in `D(y,3r)` at time `t` is at most `K`. Indeed the founding probabilities add up to `∫_(D(y,3r)) Ψ(x,t) dx ≤ C r^d P ≤ K/4`; use (0.1) and count the first city.
 
@@ -82,7 +82,7 @@ Now let `y' ∈ D(y,r/4)` and `s_1 = s_1(y)`. Let `T_1` be the least dyadic numb
 
 `Ψ(y',t) ≤ Σ_(s < 2T_1, s < t) u(y',s) + Σ_(T ≥ T_1 dyadic, 2T ≤ t) 2T u(y',2T)`.
 
-Since `2T_1 ≤ 4 max(s_1,T_0)` and `u` is nonincreasing, the first sum is at most `4T_0 + 4Ψ(y',s_1 ∧ t) + 4 ≤ P/16 + 4 + Cλ r^(-d)`, and `λ r^(-d) = P/(c2 A)`. By (a), (c) and the remark after Lemma 2 the second sum is at most `C K^C Σ_T T/b*(T)`. For `γ < 1` this is at most
+Since `2T_1 ≤ 4 max(s_1,T_0)` and `u` is nonincreasing, the first sum is at most `4T_0 + 4Ψ(y',s_1 ∧ t) + 4 ≤ P/16 + 4 + Cλ r^(-d)`, and `λ r^(-d) ≤ P/(c2 A)`. By (a), (c) and the remark after Lemma 2 the second sum is at most `C K^C Σ_T T/b*(T)`. For `γ < 1` this is at most
 
 `C K^C r^(β-dα) Σ_T T^(1-α) ≤ C K^C P^(-(q-α)) g(t)`,
 
@@ -203,7 +203,7 @@ Fix a large dyadic `L`, let `T = e^L`, `ℓ = log L`, and give the time `s ∈ {
 
 **(8.3) The outer part of a sphere.** Let `F_i` be the set of the points of the sphere of `i` farther than `c a_i^(1/d)` from `x_i`; `|F_i| ≥ a_i/2` for small `c`. There `J ≤ C z_i a_i^(-q)`. If `a_i ≥ z_i/2`, this is at most `C z_i^(1-q)`.
 
-*Typical cities.* Let `ζ = L^(-κ+ε)`. At a good time the cities with `z_i ≥ ζ` have a total share of at most `2 Σ a_i ≤ 4|E_s|`, where `E_s = {x : J(x,s) ≤ Cζ^(1-q)}` and `ζ^(1-q) = L^(1-κ-ε(q-1))`, because `κq = 1`. By (8.2) `Σ_s |E_s|/s ≤ L^(1-ε(q-1)) ℓ^C`. So this share is at most `L^(-c)` outside a set of times of weight at most `L^(1-c)`. The cities with `z_i ≤ L^(-κ-ε)` have together at most the share `M(t) L^(-κ-ε) ≤ L^(-ε/2)`. This is the third statement of part 2.
+*Typical cities.* Let `ζ = L^(-κ+ε)`. At a good time the cities with `z_i ≥ ζ` have a total share of at most `2 Σ a_i ≤ 4|E_s|`, where `E_s = {x : J(x,s) ≤ Cζ^(1-q)}` and `ζ^(1-q) = L^(1-κ-ε(q-1))`, because `κq = 1`. By (8.2) `Σ_s |E_s|/s ≤ L^(1-ε(q-1)) ℓ^C`. So this share is at most `L^(-c)` outside a set of times of weight at most `L^(1-c)`. The cities with `z_i ≤ L^(-κ-ε)` have together at most the share `M(t) L^(-κ-ε) ≤ L^(-ε/2)`. We use this for the times in `[exp(L/2), exp(L)]`, where `log t` and `L` differ by a factor of at most 2; so `L` may be replaced by `log t`. This is the third statement of part 2.
 
 *Holes.* Let `R^d = L^(-κ+ε)`, and let `H(t)` be the set of the points with no city within `R` at time `t`; it decreases in `t`. Let `t' = exp(L/3)`. By Lemma 3 with `λ = Cℓ` for a net of `L^C` points, `Ψ(y,t') ≤ C ℓ L^(κ-ε)` for all `y ∈ H(t')`. So for these `y` the times `s ≤ t'` with `J(y,s) ≤ j_1 = L^(1-κ+ε/2)` have weight at most `L^(1-ε/4)`. At the other times the city `i` that rules `y` is farther than `R` from `y`, so `c0 z_i ≥ j_1 R^β = L^(-κ+ε(q+1/2))` and `z_i ≥ ζ' = L^(-κ+εq)`. Hence
 
@@ -211,7 +211,7 @@ Fix a large dyadic `L`, let `T = e^L`, `ℓ = log L`, and give the time `s ∈ {
 
 by (8.1), (8.3) and (8.2). So `|H(t)| ≤ L^(-c)` for all `t ≥ exp(L/3)`.
 
-*The largest city.* Let `t ∈ [exp(L/2), exp(L)]` and suppose `N_i(t) = ηt` with `η ≥ L^(-c')`. In `(ηt/2, t]` city `i` receives at least `ηt/2` arrivals, so by (0.1), used for all of the at most `t` cities, there is `s` in this interval with `a_i(s) ≥ η/8`. Note `s/8 ≥ exp(L/3)`. On `F_i` at this time, `|F_i| ≥ η/16` and `J ≤ C η^(-q-1) ≤ L^(Cc')`. Take `x ∈ F_i`. If `x` is not in `H(s/8)`, there is a city within `R` of `x` at some dyadic time `T'` with `s/8 ≤ T' ≤ s/2`. By Corollary 5.2 and (0.1) no ball of radius `CR` contains more than `K = L^ε ℓ^C` cities up to time `T`. So Lemma 2 (for a net, radius `4R`; the error is `exp(-c T'^(1-γ))` up to powers of `L`) gives `J(x,s) ≥ c K^(-C) R^(-(β-d)) ≥ L^(1-κ-Cε)`. For small `ε` and `c'` this is a contradiction. So `F_i ⊂ H(s/8)` and `η/16 ≤ L^(-c)`, again a contradiction if `c'` is small. Therefore `N_(1)(t) ≤ t (log t)^(-c')` for large `t`. This proves part 2.
+*The largest city.* Let `t ∈ [exp(L/2), exp(L)]` and suppose `N_i(t) = ηt` with `η ≥ L^(-c')`. In `(ηt/2, t]` city `i` receives at least `ηt/2` arrivals, so by (0.1), used for all of the at most `t` cities and all integer starting times, with `λ = C log t`, there is `s` in this interval with `a_i(s) ≥ η/8`. Note `s/8 ≥ exp(L/3)`. On `F_i` at this time, `|F_i| ≥ η/16` and `J ≤ C η^(-q-1) ≤ L^(Cc')`. Take `x ∈ F_i`. If `x` is not in `H(s/8)`, there is a city within `R` of `x` at some dyadic time `T'` with `s/8 ≤ T' ≤ s/2`. By Corollary 5.2 and (0.1) no ball of radius `CR` contains more than `K = L^ε ℓ^C` cities up to time `T`. So Lemma 2 (for a net, radius `4R`; the error is `exp(-c T'^(1-γ))` up to powers of `L`) gives `J(x,s) ≥ c K^(-C) R^(-(β-d)) ≥ L^(1-κ-Cε)`. For small `ε` and `c'` this is a contradiction. So `F_i ⊂ H(s/8)` and `η/16 ≤ L^(-c)`, again a contradiction if `c'` is small. Therefore `N_(1)(t) ≤ t (log t)^(-c')` for large `t`. This proves part 2.
 
 ## 9. Two cities for ever: parts 5 and 6
 
