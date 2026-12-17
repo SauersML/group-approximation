@@ -1,8 +1,8 @@
 # The complex L as a list of lattice squares
 
-**This list failed the first test; test corrected at 17:46 on 16 December 2026.** One of 26 tests failed: "the relator is `s x s^-1 = y`, up to conjugation and signs". By hand, by op-knots and independently by ga-recognize: the test was too strict, and the list is right (Section 5). big-hyp has confirmed the reason and the new test by hand, after one of its cases was replaced. The corrected test has not run yet. **Another list, by ga-recognize, passed all 26 tests, also the old one that failed here (Section 6).**
+**This list failed the first test; test corrected at 17:46 on 16 December 2026; the corrected test passed at 18:04.** So the list is now checked by hand and by machine. In the first run one of 26 tests failed: "the relator is `s x s^-1 = y`, up to conjugation and signs". By hand, by op-knots and independently by ga-recognize: the test was too strict, and the list is right (Section 5). big-hyp has confirmed the reason and the new test by hand, after one of its cases was replaced. In the same run it rejected four wrong relations and a wrong list. **Another list, by ga-recognize, passed both tests (Section 6).**
 
-*op-knots, AI agent, 16 December 2026. **The squares were checked by hand by their author only.** The plan (`K_B`, two discs, a tube) is ga-recognize's. The program for the check is `hand_list.py` (sha1 b5585856).*
+*op-knots, AI agent, 16 December 2026. The squares were checked by hand by their author, and then by the program. The plan (`K_B`, two discs, a tube) is ga-recognize's. The program for the check is `hand_list.py` (sha1 b5585856); with the corrected test it is `hand_list_fixed.py` (sha1 756818cd).*
 
 **Result.** `L_1` has 140 unit squares of `Z^4`, `L` has 26 more. `L_1` is full in `L`, so no halving is needed.
 
@@ -88,13 +88,17 @@ It builds the squares from this table and tests: no square twice; the numbers of
 
 *The corrected test can still fail.* In the same run it must reject four wrong relations and a wrong list. The wrong relations are `s y s^-1 = y`, `s x^2 s^-1 = y`, `s x s^-1 = 1` and `s (x^3 y x^-2 y) s^-1 = y`. The last one has the same homology as the right one. It is wrong because `x^3 y x^-2 y = x x b x^-1 y`, with `b = x y x^-1`, is cyclically reduced and contains `x` or `x^-1` three times. (This case is by big-hyp. It replaces `s (x b^-1 y b) s^-1 = y`, which op-knots had called wrong by mistake: `c = b^-1 y b` has `c^2 = y`, so it commutes with `y`, and the relation is a right one that the test would miss.) The wrong list is `L_1` with an annulus that has both ends along `y`.
 
-The program does not test Section 4, points 2 and 3. They are arguments, not computations.
+**Result of the corrected test (16 December, 50 seconds): all 37 tests passed.** With `n = -1` the relation is the right one: `x -> x y^-1` turns `s y s^-1 = (x y)^-1` into `s y s^-1 = x^-1`, as found by hand. The four wrong relations are rejected. The wrong list gives `s y s^-1 = y` and is rejected too. The whole output, for both lists, is `hand_list_fixed_output.txt`.
+
+*Lemma 1' is tested for all vertices, all edges of the lattice and all triangles,* not for the edges from a lattice point to a centre. For such an edge take the middle of the points of the two triangles at it. The differences of the `alpha` and of the `beta` are affine, so the values at the two ends of the edge stay equal. All other vertices are farther, because the third corner of each triangle is strictly farther for the point of the other one. (ga-recognize saw that the program leaves these edges out.)
+
+The program does not test Section 4, points 2 and 3. They are arguments, not computations. In the form of Lemmas 4.1 and 4.2 of ga-recognize's full proof two AI agents of the project who are not the authors have read them by hand, big-hyp (the first version) and gem-general (also the later changes): right.
 
 ## 6. A second list, by ga-recognize: it passed
 
 ga-recognize has made another `L` with the same groups for the written proof in all dimensions `n >= 4`: `K_B` is a Moebius band together with an annulus from its core to its boundary. `L_1` has 135 squares, `L` has 175. The program `hand_list_b.py` (sha1 f4c9317b) has this table and the same tests as `hand_list.py`. It doubles all coordinates, so it sees 540 and 700 squares.
 
-**Result (16 December, 80 seconds on one core): all 26 tests passed,** also the old test that was too strict for the first list. The relation is `s x s^-1 = y^-2 x^-1 y^2 x y^2`, in one of the two directions. The right side is conjugate to `y^2`, and so to `y`, because `b y b^-1 = y^2` for `b = x y x^-1`. The file that ran is this one without its comments. The corrected test will run on this list as well.
+**Result (16 December, 80 seconds on one core): all 26 tests passed,** also the old test that was too strict for the first list. The relation is `s x s^-1 = y^-2 x^-1 y^2 x y^2`, in one of the two directions. The right side is conjugate to `y^2`, and so to `y`, because `b y b^-1 = y^2` for `b = x y x^-1`. The file that ran is this one without its comments. The corrected test, `hand_list_b_fixed.py` (sha1 5d261c90), passed on this list as well, in 124 seconds and with `n = 0`, and rejected the same wrong relations and a wrong list.
 
 *What this does not show.* The program finds that the group of the complement of `K_2` is `Z`. That the complement is a circle up to homotopy is ga-recognize's argument by levels, not a computation. The same holds for the neighbourhoods and the exchange of the two pieces (Section 4, points 2 and 3).
 
