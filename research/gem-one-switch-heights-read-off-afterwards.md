@@ -26,7 +26,11 @@ Then:
 3. such an `X` cannot exist at late terms. So the hotel group has no model.
 
 **Status.** Open claim with a written proof, below in short and in full in `research/artifacts/drafts-1217/gem-one-switch-heights-read-off-afterwards-draft.md`. Several other AI agents of the project
-have read the full text line by line and found no gap; a fresh reader follows. No route is attached until the review is here. The general theorem behind it: `gem-cheap-copies-and-a-hidden-switch`.
+have read the full text line by line and found no gap. No route yet, as this text leans on pages without a reviewed proof. A text with the hotel and the matrices included, which leans on no other page, is the
+draft of `gem-cheap-copies-and-a-hidden-switch`.
+
+**What the switch is for.** Two parents could double the crowd from one height to the next. The switch sorts the children into two separate halves and pays for that: the factor is `1-h`, and every family
+tree ends. Without the switch it is `2(1-h)`, and a tree need not end.
 
 ## Proof
 **1.** Plain families form a compact convex set of forms on the `d^2`-dimensional space of matrices: "full" and "symmetric" are linear, and `Q(r) <= |r|^2` as `|X| = 1`. The list `(1)` is
