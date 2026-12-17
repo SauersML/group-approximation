@@ -9,11 +9,20 @@ requires: []
 
 # Proof
 
+**The first answer to Question 8 is not this one.** Kaiwen Jin answered it before us, in
+[*Slow Mixing on Vertex-Transitive Graphs of Bounded Diameter*](https://github.com/MColbrook/AIM/pull/206), public since
+3 December 2026, with graphs whose degree `2^r` tends to infinity. We learned of that paper on 17 December 2026, after this
+proof was written. What is proved here is the case of bounded degree: degree 4. Jin's proof works in a similar way. Words in three
+letters take the place of the lamps, two different exchanges of letters must act in turn, each change brings a letter closer
+to random only by a factor 2, and the test is the frequency of one letter with Chebyshev's inequality. In Jin's graphs the
+changes are rare because only one of the `2^r` edges at a vertex makes them. Here they are rare because the two generators
+act at places far apart, and so degree 4 is enough.
+
 **Where the ideas come from.** The groups with these generators are the groups `Γ(h, 3, 2h)` of J. Brieussel, *About the
 speed of random walks on solvable groups* (arXiv 1505.03294, 2015, Section 2.2). The idea to place the two lamp generators
 far apart is from there, and so is the idea to count how often a lamp changes from one generator to the other, as `N_x` does
-in part 2 (proof of Lemma 3.1 there, for the speed of walks on infinite groups). What is added here is the comparison of
-the mixing time with the diameter.
+in part 2 (proof of Lemma 3.1 there, for the speed of walks on infinite groups). What is added here, for these graphs, is
+the comparison of the mixing time with the diameter.
 
 Notation as in the claim. In `(g, z)(g', z') = (x -> g_x g'_(x-z), z + z')` the generator `alpha` is `a` at the place 0,
 and `beta` is `b` at the place `h`. The four generators are different from each other and from 1, and the set is closed
@@ -98,11 +107,12 @@ So the distance in total variation between the walk at time `t` and the uniform 
     1 - 3/k - 32 m^(-1/2).
 
 This tends to 1. Hence `t_mix(G_m) >= k m^2/32` for all large `m`, which is at least `c m^2 log m`. With `Delta = 4` and
-`D <= 5m` we get `t_mix/(Delta D^2) >= k/3200`, and this tends to infinity. The question is answered. ∎
+`D <= 5m` we get `t_mix/(Delta D^2) >= k/3200`, and this tends to infinity. So no constant works, already
+for degree 4. ∎
 
 ## 3. The upper bound
 
-It is not needed for the answer, but it shows that the order is exact.
+It is not needed for this conclusion, but it shows that the order is exact.
 
 **One lamp.** The representations of `S_3` are the trivial one, the sign and `rho`. Given `F`, the mean of the sign of
 `g_x` is `3^(-n)`, where `n >= N_x` is the number of its coins. Let `r` be the norm of `M_a M_b`. Then `r < 1`: `M_b` keeps
