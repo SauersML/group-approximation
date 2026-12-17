@@ -1,0 +1,3 @@
+# grow-times, 2026-12-17T23:24Z: Growth: two exclusion processes at several times differ no more than for pairs of single test functions
+GroupApproximation.Growth.Exact.Loss GroupApproximation.Growth.Exact.loss_nonneg GroupApproximation.Growth.Exact.loss_left_le GroupApproximation.Growth.Exact.loss_right_le
+GroupApproximation.Growth.Exact.Times GroupApproximation.Growth.Exact.lag_eq GroupApproximation.Growth.Exact.lag_nonneg GroupApproximation.Growth.Exact.lag_le
