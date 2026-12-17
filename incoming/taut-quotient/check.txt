@@ -1,0 +1,5 @@
+# taut-quotient, 2026-12-17 13:16: Taut, quotients: the degree of an equivariant family of maps is one integer
+GroupApproximation.Taut.Quotient.Count GroupApproximation.Taut.Quotient.AreaFormula.exists_const
+GroupApproximation.Taut.Quotient.Unfold GroupApproximation.Taut.Quotient.ae_integrableOn_preimage
+GroupApproximation.Taut.Quotient.Exchange GroupApproximation.Taut.Quotient.setIntegral_jac_mul
+GroupApproximation.Taut.Quotient.Degree GroupApproximation.Taut.Quotient.EquivariantFamily.exists_degree
