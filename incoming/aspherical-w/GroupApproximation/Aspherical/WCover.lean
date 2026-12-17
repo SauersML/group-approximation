@@ -149,12 +149,15 @@ theorem component_val {x z : Fib k} (hx : p x.1 ∈ S.Face {r})
   haveI : PreconnectedSpace (connectedComponentIn {z : Fib k | S.mir r (p z.1).1 = 0} x) :=
     isPreconnected_iff_preconnectedSpace.1 isPreconnected_connectedComponentIn
   have hx' : S.mir r (p x.1).1 = 0 := hx r (Finset.mem_singleton_self r)
-  refine mem_component (f := fun w : connectedComponentIn {z : Fib k | S.mir r (p z.1).1 = 0} x ↦ w.1.1)
-    (continuous_subtype_val.comp continuous_subtype_val) (fun w r' hr' ↦ ?_)
+  have key : ∀ w : connectedComponentIn {z : Fib k | S.mir r (p z.1).1 = 0} x,
+      w.1.1 ∈ p ⁻¹' S.Face {r} := fun w r' hr' ↦ by
+    have h1 : w.1 ∈ {z : Fib k | S.mir r (p z.1).1 = 0} := connectedComponentIn_subset _ _ w.2
+    rw [Finset.mem_singleton.1 hr']
+    exact h1
+  exact mem_component (F := p ⁻¹' S.Face {r})
+    (f := fun w : connectedComponentIn {z : Fib k | S.mir r (p z.1).1 = 0} x ↦ w.1.1)
+    (continuous_subtype_val.comp continuous_subtype_val) key
     (b₀ := ⟨x, mem_connectedComponentIn hx'⟩) (mem_connectedComponentIn hx) ⟨z, hz⟩
-  have h1 : S.mir r (p w.1.1).1 = 0 := connectedComponentIn_subset _ _ w.2
-  rw [Finset.mem_singleton.1 hr']
-  exact h1
 
 variable (hk : Continuous k) (hΦ : IsFlowLift p S.flowT Set.univ Φ) (hs : ∀ s e, k (Φ s e) = k e + s)
 
@@ -173,17 +176,18 @@ theorem component_fib {x : Fib k} (hx : p x.1 ∈ S.Face {r}) {z : E}
   haveI : PreconnectedSpace (connectedComponentIn (p ⁻¹' S.Face {r}) x.1) :=
     isPreconnected_iff_preconnectedSpace.1 isPreconnected_connectedComponentIn
   have hx' : S.mir r (p x.1).1 = 0 := hx r (Finset.mem_singleton_self r)
-  refine mem_component (f := fun w : connectedComponentIn (p ⁻¹' S.Face {r}) x.1 ↦ toFib hs w.1)
+  refine mem_component (F := {z : Fib k | S.mir r (p z.1).1 = 0})
+    (f := fun w : connectedComponentIn (p ⁻¹' S.Face {r}) x.1 ↦ toFib hs w.1)
     ((continuous_toFib hk hΦ hs).comp continuous_subtype_val) (fun w ↦ ?_)
     (b₀ := ⟨x.1, mem_connectedComponentIn hx⟩) ?_ ⟨z, hz⟩
-  · have h1 : p w.1 ∈ S.Face {r} := connectedComponentIn_subset _ _ w.2
+  · have h1 : w.1 ∈ p ⁻¹' S.Face {r} := connectedComponentIn_subset _ _ w.2
     have h2 : S.mir r (p w.1).1 = 0 := h1 r (Finset.mem_singleton_self r)
     exact (S.mir_toFib hΦ hs h2 r).trans h2
   · change toFib hs x.1 ∈ _
     rw [toFib_val hΦ hs x]
     exact mem_connectedComponentIn hx'
 
-include hk hΦ in
+include hk hΦ hs in
 /-- **The lifts of the mirrors in the covering of `W` are contractible**, as retracts of those in the covering of `Theta`. -/
 theorem contractible_fib [DecidableEq V] [MulAction γ.Cgrp E] (hf : γ.transport.Full) (hE : IsThetaCover S γ p)
     {σ : Finset (HalfCube.Cell S.U)} (h : HalfCube.Stack σ r) {x : Fib k} (hx : p x.1 ∈ S.Face {r}) :
