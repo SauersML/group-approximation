@@ -6306,6 +6306,8 @@ import GroupApproximation.ManifoldDegree.CompactSupport
 import GroupApproximation.ManifoldDegree.CoversOnce
 import GroupApproximation.ManifoldDegree.LocalDegree
 import GroupApproximation.ManifoldDegree.TopClass
+import GroupApproximation.ManifoldDegree.TopCut
+import GroupApproximation.ManifoldDegree.TopReflected
 import GroupApproximation.Manuscript.SimpleKazhdanSofic.Full.StepanovMatui.MatuiLocal
 import GroupApproximation.Manuscript.NonMFNotes.Full.TorsionFreeGateVK.LetterDisc
 import GroupApproximation.Manuscript.SimpleKazhdanSofic.Full.LVLowKZeroCore.Clearing
