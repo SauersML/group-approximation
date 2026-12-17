@@ -25,7 +25,7 @@ theorem toNat_ceil_bounds (r : ℝ) :
     (|r| + r) / 2 ≤ ((⌈r⌉.toNat : ℕ) : ℝ) ∧ ((⌈r⌉.toNat : ℕ) : ℝ) ≤ (|r| + r) / 2 + 1 := by
   rcases le_or_gt 0 r with h | h
   · have h1 : ((⌈r⌉.toNat : ℕ) : ℤ) = ⌈r⌉ := Int.toNat_of_nonneg (Int.ceil_nonneg h)
-    have h2 : ((⌈r⌉.toNat : ℕ) : ℝ) = (⌈r⌉ : ℝ) := by exact_mod_cast congrArg (Int.cast (R := ℝ)) h1
+    have h2 : ((⌈r⌉.toNat : ℕ) : ℝ) = (⌈r⌉ : ℝ) := by rw [← Int.cast_natCast, h1]
     have h3 := Int.le_ceil r
     have h4 := Int.ceil_lt_add_one r
     rw [h2, abs_of_nonneg h]
@@ -47,8 +47,7 @@ theorem hasSum_count (v z : ℝ) : HasSum (fun u : ℤ ↦ if 0 ≤ u ∧ v + 2 
     · exact fun h ↦ ⟨h.1, by linarith [h.2]⟩
   have h1 := hasSum_sum_of_ne_finset_zero (f := fun u : ℤ ↦
     if u ∈ Ico 0 ⌈(z - v) / 2⌉ then (1 : ℝ) else 0) (s := Ico 0 ⌈(z - v) / 2⌉) fun u hu ↦ if_neg hu
-  rw [sum_congr rfl fun u hu ↦ if_pos hu, sum_const, Int.card_Ico, sub_zero, nsmul_eq_mul,
-    mul_one] at h1
+  rw [sum_ite_mem, inter_self, sum_const, Int.card_Ico, sub_zero, nsmul_eq_mul, mul_one] at h1
   rw [e]
   exact h1
 
@@ -58,14 +57,13 @@ theorem size_from_j (hA : AdjointRule) : SizeFromJ := by
   obtain ⟨L, rfl⟩ : ∃ L, N = L + 1 := ⟨N - 1, by omega⟩
   have hc1 : 0 ≤ 1 + c := by linarith
   have hR := boxRule_nonneg (N := L + 1) (m := m) (a := 0) (b := 0) hc1 hc hk
-  obtain ⟨low, hlow⟩ : ∃ low : Front → ℝ, low = fun y ↦ if (y 0 : ℝ) < T / 2 then 1 else 0 :=
+  obtain ⟨low, hlow⟩ : ∃ low : Front → ℝ, low = fun y : Front ↦ if (y 0 : ℝ) < T / 2 then 1 else 0 :=
     ⟨_, rfl⟩
-  obtain ⟨cnt, hcnt⟩ : ∃ cnt : Front → ℝ, cnt = fun y ↦ ((⌈(T / 2 - y 0) / 2⌉.toNat : ℕ) : ℝ) :=
+  obtain ⟨cnt, hcnt⟩ : ∃ cnt : Front → ℝ, cnt = fun y : Front ↦ ((⌈(T / 2 - y 0) / 2⌉.toNat : ℕ) : ℝ) :=
     ⟨_, rfl⟩
   have low1 : ∀ y, 0 ≤ low y ∧ low y ≤ 1 := by
     intro y
-    rw [hlow]
-    dsimp only
+    simp only [hlow]
     split_ifs <;> norm_num
   have tlow : (boxRule (L + 1) m 0 0 (1 + c) c k).Tame low := tame_of_bounded (M := 1) fun y ↦
     abs_le.2 ⟨by linarith [(low1 y).1], (low1 y).2⟩
@@ -76,7 +74,7 @@ theorem size_from_j (hA : AdjointRule) : SizeFromJ := by
     have h2 : |(T / 2 - (y 0 : ℝ)) / 2| = |(y 0 : ℝ) - T / 2| / 2 := by
       rw [abs_div, abs_two, abs_sub_comm]
     rw [h2] at h1
-    rw [hcnt]
+    simp only [hcnt]
     constructor
     · linarith [h1.1]
     · linarith [h1.2]
@@ -126,8 +124,7 @@ theorem size_from_j (hA : AdjointRule) : SizeFromJ := by
         · have e1 : (fun y : Front ↦ low (y.shift u)) =
               fun y : Front ↦ if 0 ≤ u ∧ (y 0 : ℝ) + 2 * u < T / 2 then (1 : ℝ) else 0 := by
             funext y
-            rw [hlow]
-            dsimp only
+            simp only [hlow]
             have e2 : (((y.shift u) 0 : ℤ) : ℝ) = (y 0 : ℝ) + 2 * u := by
               rw [Front.shift_apply]
               push_cast
@@ -138,15 +135,14 @@ theorem size_from_j (hA : AdjointRule) : SizeFromJ := by
         · have e1 : (fun y : Front ↦ if 0 ≤ u ∧ (y 0 : ℝ) + 2 * u < T / 2 then (1 : ℝ) else 0) =
               fun _ ↦ 0 := funext fun y ↦ if_neg fun h ↦ hu h.1
           rw [if_neg (by omega), e1, semi_const]
-      rw [e]
-      exact h1
+      exact (congrArg (fun F ↦ HasSum F
+        ((boxRule (L + 1) m 0 0 (1 + c) c k).semi T cnt x)) e).mpr h1
   -- `J` is minus this sum
   have hJ : boxJ (L + 1) 0 0 (grow (L + 1) m 0 0 c k) [(above 0, T)] (above (T / 2)) =
       -cornerMean (L + 1) 0 0 ((boxRule (L + 1) m 0 0 (1 + c) c k).semi T cnt) := by
     have e1 : above (T / 2) = fun y ↦ 1 + -1 * low y := by
       funext y
-      rw [hlow, above]
-      dsimp only
+      simp only [hlow, above]
       by_cases h : T / 2 ≤ (y 0 : ℝ)
       · rw [if_pos h, if_neg (not_lt.2 h)]
         ring

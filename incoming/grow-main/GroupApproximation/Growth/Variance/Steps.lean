@@ -76,9 +76,8 @@ theorem sum_signs (c : Fin n → ℝ) :
   exact sum_congr rfl fun σ _ ↦ mul_comm _ _
 
 theorem card_signs (n : ℕ) : (#(univ : Finset (Fin n → Bool)) : ℝ) = 2 ^ n := by
-  rw [card_univ, Fintype.card_fun, Fintype.card_bool, Fintype.card_fin]
-  push_cast
-  rfl
+  rw [card_univ, Fintype.card_fun, Fintype.card_bool, Fintype.card_fin, Nat.cast_pow,
+    Nat.cast_ofNat]
 
 theorem sum_signs_sq (c : Fin n → ℝ) :
     ∑ σ : Fin n → Bool, (∑ j, c j * (sgn (σ j) : ℝ)) ^ 2 = 2 ^ n * ∑ j, c j ^ 2 := by
@@ -135,7 +134,7 @@ theorem sum_between_sq {a b : ℕ} (ha : a ≤ n) (hb : b ≤ n) :
       · rw [if_neg h1]
         split_ifs <;> norm_num
     rw [sum_congr rfl fun j _ ↦ e j, sum_sub_distrib, sum_before ha, sum_before hb,
-      abs_of_nonpos (sub_nonpos.2 (Nat.cast_le.2 h)), neg_sub]
+      abs_of_nonpos (sub_nonpos.2 (Nat.cast_le.2 h : (a : ℝ) ≤ b)), neg_sub]
   · have e : ∀ j : Fin n, between a b j ^ 2 =
         (if (j : ℕ) < a then (1 : ℝ) else 0) - if (j : ℕ) < b then 1 else 0 := by
       intro j
@@ -146,7 +145,7 @@ theorem sum_between_sq {a b : ℕ} (ha : a ≤ n) (hb : b ≤ n) :
       · rw [if_neg h1]
         split_ifs <;> norm_num
     rw [sum_congr rfl fun j _ ↦ e j, sum_sub_distrib, sum_before ha, sum_before hb,
-      abs_of_nonneg (sub_nonneg.2 (Nat.cast_le.2 h))]
+      abs_of_nonneg (sub_nonneg.2 (Nat.cast_le.2 h : (b : ℝ) ≤ a))]
 
 end Signs
 
@@ -254,8 +253,7 @@ theorem flat_step_sq (hy : |y| ≤ (L : ℤ) + 1) (hz : |z| ≤ (L : ℤ) + 1) :
 theorem flat_height_mean (hy : |y| ≤ (L : ℤ) + 1) :
     cornerMean (L + 1) 0 0 (fun h ↦ (h y : ℝ)) = 0 := by
   have h1 := flat_step_mean (z := 0) hy (by rw [abs_zero]; omega)
-  rw [← h1]
-  refine flat_congr fun h h0 ↦ ?_
+  refine Eq.trans (flat_congr fun h h0 ↦ ?_) h1
   rw [h0, Int.cast_zero, sub_zero]
 
 /-- **The spread of the steps.** -/
@@ -272,8 +270,7 @@ theorem steps_spread : StepsSpread := by
   · have hx0 : x = 0 := by exact_mod_cast abs_eq_zero.1 h1.symm
     subst hx0
     refine le_trans (le_of_eq ?_) (Real.sqrt_nonneg _)
-    rw [← flat_const L 0]
-    refine flat_congr fun h _ ↦ ?_
+    refine Eq.trans (flat_congr fun h _ ↦ ?_) (flat_const L 0)
     rw [sub_self, abs_zero]
   · obtain ⟨r, hr⟩ : ∃ r, r = √|(x : ℝ)| := ⟨_, rfl⟩
     have hr0 : 0 < r := by
@@ -282,6 +279,9 @@ theorem steps_spread : StepsSpread := by
     have hr2 : r ^ 2 = |(x : ℝ)| := by
       rw [hr]
       exact Real.sq_sqrt h1.le
+    have h5 : 1 / (2 * r) * r ^ 2 = r / 2 := by
+      rw [one_div_mul_eq_div, div_eq_div_iff (by positivity) two_ne_zero]
+      ring
     rw [← hr]
     calc cornerMean (L + 1) 0 0 (fun h ↦ |(h x : ℝ) - h 0|)
         ≤ cornerMean (L + 1) 0 0 (fun h ↦ 1 / (2 * r) * ((h x : ℝ) - h 0) ^ 2 + r / 2) := by
@@ -294,9 +294,8 @@ theorem steps_spread : StepsSpread := by
           rw [flat_add L (fun h ↦ 1 / (2 * r) * ((h x : ℝ) - h 0) ^ 2) fun _ ↦ r / 2,
             flat_mul_left, hm, flat_const]
       _ = r := by
-          rw [← hr2]
-          field_simp
-          ring
+          rw [← hr2, h5]
+          exact add_halves r
 
 end Flat
 

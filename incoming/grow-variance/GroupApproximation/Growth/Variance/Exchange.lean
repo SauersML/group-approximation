@@ -34,8 +34,9 @@ theorem hasSum_swap {α β : Type*} {f : α → β → ℝ} (h0 : ∀ a b, 0 ≤
     have h3 := h1.hasSum.prod_fiberwise hg
     rw [hs.unique h3]
     exact h1.hasSum
-  have h4 : HasSum (fun p : β × α ↦ f p.2 p.1) s := (Equiv.prodComm β α).hasSum_iff.2 h2
-  exact h4.prod_fiberwise hk
+  have h4 : HasSum (fun p : β × α ↦ f p.2 p.1) s :=
+    ((Equiv.prodComm β α).hasSum_iff (f := fun p : α × β ↦ f p.1 p.2)).2 h2
+  exact HasSum.prod_fiberwise h4 hk
 
 /-- The mean over the rings may be exchanged with a sum of nonnegative functions. -/
 theorem hasSum_semi_index {Ω I U : Type*} [Fintype I] {R : Rings Ω I} (hR : R.Nonneg) {t : ℝ}
@@ -68,7 +69,9 @@ theorem boxWeight_shift (N : ℕ) (u : ℤ) (h : Front) :
     rw [Front.shift_apply, Front.shift_apply]
     constructor <;> intro e <;> linarith
   unfold boxWeight
-  simp only [ht, zero_mul]
+  by_cases h1 : Tidy N h
+  · rw [if_pos (ht.2 h1), if_pos h1, zero_mul, zero_mul, zero_mul, zero_mul]
+  · rw [if_neg fun h2 ↦ h1 (ht.1 h2), if_neg h1]
 
 section Group
 
@@ -106,8 +109,8 @@ theorem hasSum_fronts {φ : Front → ℝ} (h0 : ∀ h, 0 ≤ φ h) {s : ℝ}
       change (if h 0 + 2 * u = 2 * u then boxWeight (L + 1) 0 0 (h.shift u) * φ (h.shift u) else 0) = _
       rw [boxWeight_shift]
       exact if_congr (by constructor <;> intro e <;> omega) rfl rfl
-    rw [e]
-    exact hasSum_cornerMean 0 0 fun h ↦ φ (h.shift u)
+    exact (congrArg (fun F ↦ HasSum F (cornerMean (L + 1) 0 0 fun h ↦ φ (h.shift u))) e).mpr
+      (hasSum_cornerMean 0 0 fun h ↦ φ (h.shift u))
   · obtain ⟨r, hr⟩ : ∃ r : ℤ, h 0 = 2 * r := by
       obtain ⟨r, hr⟩ := h.2.1.two_dvd
       exact ⟨r, hr⟩

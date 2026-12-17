@@ -26,15 +26,17 @@ theorem transport {X : Type*} (τ : ℤ → X ≃ X) (φ ψ : X → ℤ) (hφ : 
   have e1 : ∀ x y, (if φ x = 0 then W x y else 0) =
       ∑' u : ℤ, if φ x = 0 ∧ ψ y = u then W x y else 0 := by
     intro x y
-    have h := tsum_eq_single (f := fun u : ℤ ↦ if φ x = 0 ∧ ψ y = u then W x y else 0) (ψ y)
-      fun u hu ↦ if_neg fun h ↦ hu h.2.symm
+    have h : ∑' u : ℤ, (if φ x = 0 ∧ ψ y = u then W x y else 0) =
+        if φ x = 0 ∧ ψ y = ψ y then W x y else 0 :=
+      tsum_eq_single (ψ y) fun u hu ↦ if_neg fun h ↦ hu h.2.symm
     rw [h]
     simp
   have e2 : ∀ x y, (if ψ y = 0 then W x y else 0) =
       ∑' u : ℤ, if φ x + u = 0 ∧ ψ y = 0 then W x y else 0 := by
     intro x y
-    have h := tsum_eq_single (f := fun u : ℤ ↦ if φ x + u = 0 ∧ ψ y = 0 then W x y else 0) (-φ x)
-      fun u hu ↦ if_neg fun h ↦ hu (by omega)
+    have h : ∑' u : ℤ, (if φ x + u = 0 ∧ ψ y = 0 then W x y else 0) =
+        if φ x + -φ x = 0 ∧ ψ y = 0 then W x y else 0 :=
+      tsum_eq_single (-φ x) fun u hu ↦ if_neg fun h ↦ hu (by omega)
     rw [h]
     simp
   have swap : ∀ f : X → X → ℤ → ℝ≥0∞,

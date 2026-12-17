@@ -1,4 +1,4 @@
-# taut-bary, 2026-12-17T20:53Z: Barycentres of measures on the boundary of a hyperbolic space, and natural maps
+# taut-bary, 2026-12-17T21:09Z: Barycentres of measures on the boundary of a hyperbolic space, and natural maps
 GroupApproximation.Taut.Bary.Busemann GroupApproximation.Taut.Bary.Lines.busemann_line GroupApproximation.Taut.Bary.Lines.hasFDerivAt_grad GroupApproximation.Taut.Bary.Lines.continuousOn_hessAt
 GroupApproximation.Taut.Bary.Param GroupApproximation.Taut.Bary.Lines.smoothFamily_busemann GroupApproximation.Taut.Bary.Lines.smoothFamily_grad
 GroupApproximation.Taut.Bary.Energy GroupApproximation.Taut.Bary.Lines.energyProper GroupApproximation.Taut.Bary.Lines.exists_isBar

@@ -81,14 +81,12 @@ def ofSteps (p q : ℤ) (y : Fin (n + 2)) (hq : Even (q - p - (y : ℕ))) (σ : 
     Height n p where
   val i := q + walk σ i - walk σ y
   step i := by
-    change |q + walk σ i.succ - walk σ y - (q + walk σ i.castSucc - walk σ y)| = 1
     have e : q + walk σ i.succ - walk σ y - (q + walk σ i.castSucc - walk σ y) = sgn (σ i) := by
       rw [walk_succ]
       ring
     rw [e]
     cases σ i <;> decide
   parity := by
-    change Even (q + walk σ 0 - walk σ y - p)
     have e : q + walk σ 0 - walk σ y - p = q - p - (y : ℕ) - (walk σ y - (y : ℕ)) := by
       rw [walk_zero]
       ring
@@ -194,12 +192,11 @@ theorem tsum_slices (f : Height n p → ℝ≥0∞) (y : Fin (n + 2)) :
   rfl
 
 theorem one_div_one_sub_exp_le {x : ℝ} (hx : 0 < x) : (1 - Real.exp (-x))⁻¹ ≤ 1 + 1 / x := by
-  have h1 : Real.exp (-x) < 1 := Real.exp_lt_one (neg_lt_zero.2 hx)
+  have h1 : Real.exp (-x) < 1 := Real.exp_lt_one_iff.2 (neg_lt_zero.2 hx)
   have h2 : x + 1 ≤ Real.exp x := Real.add_one_le_exp x
   have h3 : Real.exp x * Real.exp (-x) = 1 := by rw [← Real.exp_add, add_neg_cancel, Real.exp_zero]
-  have h4 : (x + 1) * Real.exp (-x) ≤ 1 := by
-    rw [← h3]
-    exact mul_le_mul_of_nonneg_right h2 (Real.exp_pos _).le
+  have h4 : (x + 1) * Real.exp (-x) ≤ 1 :=
+    (mul_le_mul_of_nonneg_right h2 (Real.exp_pos _).le).trans h3.le
   rw [inv_le_iff_one_le_mul₀ (sub_pos.2 h1)]
   have h5 : (1 + 1 / x) * (1 - Real.exp (-x)) = (x + 1) * (1 - Real.exp (-x)) / x := by
     have h6 : 1 / x * x = 1 := one_div_mul_cancel hx.ne'
@@ -244,7 +241,7 @@ theorem tsum_parity_le {θ : ℝ} (hθ : 0 < θ) (M : ℝ) (c : ℤ) :
     change q₀ + 2 * (((l - k).toNat : ℕ) : ℤ) = q
     rw [Int.toNat_of_nonneg (by omega)]
     omega
-  have lt1 : Real.exp (-(2 * θ)) < 1 := Real.exp_lt_one (neg_lt_zero.2 (mul_pos two_pos hθ))
+  have lt1 : Real.exp (-(2 * θ)) < 1 := Real.exp_lt_one_iff.2 (neg_lt_zero.2 (mul_pos two_pos hθ))
   have term : ∀ j : ℕ, (if M ≤ ((q₀ + 2 * (j : ℤ) : ℤ) : ℝ) ∧ Even (q₀ + 2 * (j : ℤ) - c) then
       ENNReal.ofReal (Real.exp (-θ * ((q₀ + 2 * (j : ℤ) : ℤ) : ℝ))) else 0) =
       ENNReal.ofReal (Real.exp (-θ * q₀) * Real.exp (-(2 * θ)) ^ j) := by

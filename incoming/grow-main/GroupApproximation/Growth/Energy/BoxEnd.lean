@@ -95,7 +95,7 @@ theorem pathMean_box {I : Type*} [Fintype I] {R : Rings Front I} (hR : R.Nonneg)
   · simp only [if_neg hx, tsum_zero]
 
 /-- The distance of the height at `0` from a number grows at most exponentially. -/
-theorem tame_height (N m : ℕ) (a b p q k c : ℝ) :
+theorem tame_abs_height (N m : ℕ) (a b p q k c : ℝ) :
     (boxRule N m a b p q k).Tame fun h ↦ |(h 0 : ℝ) - c| := by
   have h1 : (boxRule N m a b p q k).Tame fun h ↦ 1 + |(h 0 : ℝ) - c| := by
     refine Rings.tame_of_move (B := 2 * m + 3) (by positivity) fun i h ↦ ?_
@@ -210,7 +210,7 @@ theorem pathMean_forward (hp : 0 ≤ p) (hq : 0 ≤ q) (hk : 0 ≤ k) {T : ℝ} 
     Energy.pathMean (boxRule N m 0 0 p q k) (boxWeight N 0 0) (fun h ↦ h 0) T
       (fun x y ↦ |(y 0 : ℝ) - x 0 - T / 2|) =
       ENNReal.ofReal (boxSize N (boxRule N m 0 0 p q k) T) :=
-  pathMean_box (boxRule_nonneg hp hq hk) hT (tame_height N m 0 0 p q k (T / 2))
+  pathMean_box (boxRule_nonneg hp hq hk) hT (tame_abs_height N m 0 0 p q k (T / 2))
     (fun _ ↦ abs_nonneg _) fun x y hx ↦ by rw [hx, Int.cast_zero, sub_zero]
 
 /-- The reversed rule has a displacement of the same mean size, downwards. -/

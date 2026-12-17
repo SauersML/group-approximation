@@ -1,4 +1,4 @@
-# grow-variance, 2026-12-17T20:26Z: Growth: the flat start, the mean height in equilibrium, and the size of the fluctuations as a value of J
+# grow-variance, 2026-12-17T21:09Z: Growth: the flat start, the mean height in equilibrium, and the size of the fluctuations as a value of J
 GroupApproximation.Growth.Variance.Statement GroupApproximation.Growth.Variance.varianceBound_of
 GroupApproximation.Growth.Variance.Mix GroupApproximation.Growth.Variance.semi_mul_left GroupApproximation.Growth.Variance.semi_add_fun
 GroupApproximation.Growth.Variance.Steps GroupApproximation.Growth.steps_spread GroupApproximation.Growth.flat_step_sq

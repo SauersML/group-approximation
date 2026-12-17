@@ -79,20 +79,19 @@ theorem flat_semi_nonneg (hA : AdjointRule) (hp : 0 ≤ p) (hq : 0 ≤ q) (hk : 
     {ψ : Front → ℝ} (h0 : ∀ h, 0 ≤ ψ h) (hM : ∀ h, ψ h ≤ M) (hs : ∀ u h, ψ (h.shift u) = ψ h) :
     cornerMean (L + 1) 0 0 ((boxRule (L + 1) m 0 0 p q k).semi t ψ) =
       cornerMean (L + 1) 0 0 ψ := by
-  obtain ⟨χ, hχ⟩ : ∃ χ : Front → ℝ, χ = fun h ↦ if h 0 = 0 then 1 else 0 := ⟨_, rfl⟩
+  obtain ⟨χ, hχ⟩ : ∃ χ : Front → ℝ, χ = fun h : Front ↦ if h 0 = 0 then 1 else 0 := ⟨_, rfl⟩
   have hR := boxRule_nonneg (N := L + 1) (m := m) (a := 0) (b := 0) hq hp hk
   have b1 : ∀ h, |ψ h| ≤ M := fun h ↦ by
     rw [abs_of_nonneg (h0 h)]
     exact hM h
   have hχ1 : ∀ h, 0 ≤ χ h ∧ χ h ≤ 1 := by
     intro h
-    rw [hχ]
-    dsimp only
+    simp only [hχ]
     split_ifs <;> norm_num
   have s1 : Summable fun h ↦ boxWeight (L + 1) 0 0 h * |χ h| := by
-    refine (hasSum_cornerMean 0 0 fun _ ↦ 1).summable.congr fun h ↦ ?_
-    rw [abs_of_nonneg (hχ1 h).1, hχ]
-    dsimp only
+    refine (summable_congr fun h ↦ ?_).2 (hasSum_cornerMean 0 0 fun _ ↦ 1).summable
+    rw [abs_of_nonneg (hχ1 h).1]
+    simp only [hχ]
     split_ifs
     · rfl
     · exact mul_zero _
@@ -104,8 +103,7 @@ theorem flat_semi_nonneg (hA : AdjointRule) (hp : 0 ≤ p) (hq : 0 ≤ q) (hk : 
       cornerMean (L + 1) 0 0 ((boxRule (L + 1) m 0 0 p q k).semi t ψ) := by
     rw [cornerMean]
     refine tsum_congr fun h ↦ ?_
-    rw [hχ]
-    dsimp only
+    simp only [hχ]
     split_ifs
     · rw [mul_one]
     · rw [mul_zero, mul_zero]
@@ -139,8 +137,7 @@ theorem flat_semi_nonneg (hA : AdjointRule) (hp : 0 ≤ p) (hq : 0 ≤ q) (hk : 
     have e : (fun u : ℤ ↦ ψ (x.shift u) * (boxRule (L + 1) m 0 0 q p k).semi t χ (x.shift u)) =
         fun u ↦ ψ x * (boxRule (L + 1) m 0 0 q p k).semi t (fun y ↦ χ (y.shift u)) x :=
       funext fun u ↦ by rw [hs, semi_boxRule_shift]
-    rw [e]
-    exact h6
+    exact (congrArg (fun F ↦ HasSum F (ψ x)) e).mpr h6
   exact h2.symm.trans (h1.symm.trans h3.tsum_eq)
 
 /-- **The mean of a bounded function of the shape does not change.** -/
@@ -207,7 +204,7 @@ theorem sum_redraw (h : Front) (x : ℤ) {r : ℕ} (hr : r ≤ m + 1) :
     rw [Front.redraw_apply, Front.redrawn_inside x σ h hr, Int.cast_add, Int.cast_sum]
   rw [sum_congr rfl e2, sum_add_distrib, sum_const, card_univ, Fintype.card_perm, Fintype.card_fin,
     nsmul_eq_mul, sum_comm, sum_congr rfl fun i _ ↦ e1 i, sum_const, card_range, nsmul_eq_mul]
-  field_simp
+  ring
 
 theorem flat_redraw (x : Place (L + 1) m) : cornerMean (L + 1) 0 0 (fun h ↦
     ∑ σ : Equiv.Perm (Fin (m + 1)), (((h.redraw (x : ℤ) σ 0 : ℤ) : ℝ) - (h 0 : ℝ))) = 0 := by
