@@ -78,5 +78,5 @@ In his survey ([arXiv:1705.06619](https://arxiv.org/abs/1705.06619), Section 6.4
 ## 6. What is not claimed
 
 - Nothing for type III_0, and nothing if only one of the two inclusions in the definition of a rate is asked for.
-- For actions of one group and `φ`-integrable orbit equivalence we state only `𝔟 <= κ <= 𝔡`. This does not need (R2): fewer than `𝔟` functions `φ` have, up to constants, a common lower bound that is still unbounded, against Use 2; and every pair has some `φ`, so a family of `𝔡` slow functions suffices.
+- For actions of one group and `φ`-integrable orbit equivalence we state only `𝔟 <= κ <= 𝔡`. This does not need (R2): fewer than `𝔟` functions `φ` have, up to constants, a common lower bound that is still unbounded, against Use 2; and every pair has some `φ`, so a family of `𝔡` slow functions suffices. The exact number is `𝔟`: `orbit-equivalence-needs-exactly-b-rates`.
 - That Use 5 and Use 6 are new is not certain; they are short and use other means than Theorem B.
