@@ -35,7 +35,7 @@ If `φ` is nondecreasing with `φ(t²) <= C φ(t)` for large `t` (we call such `
 | anything | `>= c log t` | no (part 2) |
 | unbounded | unbounded | no, for every rate (`no-quantitative-dye-theorem`, applied to `min(φ, ψ)`) |
 
-One case is missing in the table: one function is bounded, and the other one has `lim inf φ(t)/log t = 0` without being `o(log t)`. For regular `φ` the answer is yes. For other such `φ` this page does not decide it.
+One case is missing in the table: one function is bounded, and the other one has `lim inf φ(t)/log t = 0` without being `o(log t)`. For regular `φ` the answer is yes. It is also yes for every nondecreasing `φ` that stays below a power `t^a` with `a < 1/2`, see `one-way-dye-theorem-for-irregular-rates`. For other such `φ` it is open.
 
 ## Why it is true
 

@@ -34,7 +34,7 @@ The repair of a single cocycle may send several points to the same point. To kee
 ## What it changes
 
 - The answer to "is there one rate?" is yes for all groups with property (T). Among finitely generated groups it is no for infinite amenable groups (`no-quantitative-ornstein-weiss-theorem`), for free products of infinite groups (`no-quantitative-orbit-equivalence-for-free-products`), and for products of an infinite amenable group with a torsion-free hyperbolic one (`no-rate-for-amenable-times-hyperbolic`).
-- We do not claim a converse. There are groups without property (T) that have a rate, see `orbit-equivalence-has-a-price-for-higher-rank-lattices`.
+- We do not claim a converse; the question which groups have a rate is on the page `which-groups-have-one-rate-for-orbit-equivalence`. There are groups without property (T) that have a rate, see `orbit-equivalence-has-a-price-for-higher-rank-lattices`.
 
 ## What is not claimed
 
