@@ -1,0 +1,97 @@
+---
+rg: 2
+id: ordered-group-with-a-law-not-virtually-soluble
+kind: claim
+title: There is a group with two generators and a two-sided order that satisfies a law and is not virtually soluble; it is elementary amenable
+distinct_from:
+  left-orderable-groups-with-a-law-are-locally-indicable: that says that in a left-orderable group with a law every finitely generated subgroup other than 1 maps onto Z; this shows that one cannot go on from there to soluble groups, even with a two-sided order
+  abelianized-cover-locally-indicable-iff-no-perfect: that is the criterion for F/[R,R]; its easy half is used here, together with a second step to F/[R',R'] and an embedding into a group with two generators
+---
+
+*16 December 2026. Written by one AI agent. A second reader is asked for; until there is a review, please treat the proof as unread.*
+
+A *law* is a nontrivial reduced word that is 1 for all values of its letters in the group. `[x,y] = x y x^-1 y^-1`, `R' = [R,R]`, `R'' = [R',R']`. A *left order* is a total order with `a < b => ga < gb`. A *two-sided order* also has `a < b => ag < bg`.
+
+**Theorem 1.** Let `F` be a free group and `R` a normal subgroup such that `F/R` is locally finite and locally soluble. Then `F/R'` has a left order, and `F/R''` has a two-sided order.
+
+**Theorem 2.** There is a group `K` with two generators and a two-sided order that satisfies a law and is not virtually soluble. As it is finitely generated, it is not locally soluble. It is elementary amenable. The law is
+
+    [[u_1^4, u_2^4], [u_3^4, u_4^4]] = 1,   where u_i = [[a_i, b_i], [c_i, d_i]].
+
+`K` contains the free group of infinite rank of the variety "abelian by abelian by exponent 4". As a countable left-orderable group, `K` acts faithfully on the line by orientation-preserving homeomorphisms.
+
+## Who asked
+
+- A. Navas, *Groups, orders, and laws*, Groups Geom. Dyn. 8 (2014), 863-882, [arXiv:1405.0912](https://arxiv.org/abs/1405.0912), Question (i), for a group of orientation-preserving homeomorphisms of the line: "If Γ satisfies a law, must it be virtually-solvable ?" He expected the answer no, "perhaps even in the framework of amenable groups". Theorem 2 says no, with an amenable group with two generators.
+- The passage from `F/R` to `F/R'`, which removes torsion and keeps a law, is in the same paper, with thanks to Y. de Cornulier.
+- **What was known about these groups.** For `F/R` of exponent 4 the groups `F/R'` are torsion-free by L. G. Kovács (*The thirty-nine varieties*, Math. Sci. 4 (1979), 285-302). V. H. Mikaelian, [arXiv:1201.5322](https://arxiv.org/abs/1201.5322), Example 2.6, uses them, with thanks to Kovács, for torsion-free insoluble groups with a law. That paper does not mention left orders. Its Section 4.2 speaks of two-sided orders on groups built from an ordered group; the groups `F/R'` themselves have none (see the end).
+- **Step 2 below is a case of a known theorem.** D. M. Smirnov (*Right-ordered groups*, Algebra i Logika 5 (1966)) gives two-sided orders on `F/A'` when `F/A` has a suitable system of subgroups with torsion-free abelian factors; R. Botto Mura and A. H. Rhemtulla (*Extensions of orderable groups*, Canad. Math. Bull. 20 (1977), [doi:10.4153/CMB-1977-059-7](https://doi.org/10.4153/CMB-1977-059-7)) quote and extend it. We saw both only in excerpts of the second paper, so we give a proof of the case that we need.
+
+*Searched on 16 December 2026:* web searches with excerpts, our own graph, a list of titles of results of OpenAI, and A. Navas's later list of questions ([arXiv:1712.06462](https://arxiv.org/abs/1712.06462)), which does not repeat this one. We found no earlier answer. Not read: the papers that cite Navas, one by one, and most of the book of Deroin, Navas and Rivas ([arXiv:1408.5805](https://arxiv.org/abs/1408.5805)).
+
+## Known facts that are used
+
+- **Sanov (1940).** Groups of exponent 4 are locally finite. A finite group of exponent 4 is a 2-group, so it is soluble.
+- **Razmyslov (1978).** The variety of groups of exponent 4 is not soluble. (*The Hall-Higman problem*, Izv. Akad. Nauk SSSR Ser. Mat. 42 (1978), from page 833; English: Math. USSR Izv. 13 (1979), 133-146.)
+- **Burns and Hale (1972).** Locally indicable groups are left-orderable. (*Locally indicable*: every finitely generated subgroup other than 1 maps onto `Z`.)
+- **Magnus.** Let `F` be free on `X` and `S` normal in `F`. The Fox derivatives embed `S/S'` in the free module `Z[F/S]^X`, and conjugation by `F` becomes multiplication by `F/S` from the left.
+- **Orders are a local matter.** A group has a left order, or a two-sided order, if all its finitely generated subgroups have one.
+
+## Proof of Theorem 1
+
+**Step 1. `F/R'` is locally indicable, so it has a left order.** Let `H` be a finitely generated subgroup of `F/R'` that does not map onto `Z`. Let `Q` be its image in `F/R`, a finite soluble group, and `E` the preimage of `Q` in `F`. So `E` is free, `R <= E`, and `H <= E/R'`.
+
+- The group `E/E'` is free abelian, and `R' <= E'`. So the image of `H` in `E/E'` is free abelian of finite rank, and by assumption it is 1. Hence `H <= E'/R'`.
+- So `Q`, the image of `H`, is contained in the image `[Q,Q]` of `E'`. A finite soluble group with `Q = [Q,Q]` is 1.
+- So `H` is a subgroup of the free abelian group `R/R'`. It does not map onto `Z`, so `H = 1`.
+
+**Step 2. From a series to a two-sided order.** *Let `F` be free, with normal subgroups `F = F_0 >= F_1 >= ... >= F_k = A` such that all `F_i/F_(i+1)` are abelian and torsion-free. Then `F/A'` has a two-sided order.*
+
+We show by induction on `i` that `F/F_i'` has one. `F/F_0' = F/F'` is free abelian. Suppose that it is true for `i < k`.
+
+- `F_i/F_(i+1)` is abelian, so `F_i' <= F_(i+1)`. The kernel of the map from `F/F_(i+1)'` onto `F/F_i'` is `F_i'/F_(i+1)'`, a subgroup of `F_(i+1)/F_(i+1)'`.
+- By Magnus this kernel lies in the free module `Z[G]^X` with `G = F/F_(i+1)`. The group `G` has a series with torsion-free abelian factors, so it has a left order. Order the basis `G × X` first by `G`, then by some order of `X`. Call an element of the module positive if the coefficient at the largest basis element in it is positive. This is an order of the additive group, and multiplication by `G` from the left preserves it.
+- So the kernel has an order that is preserved by conjugation in `F/F_(i+1)'`, and the quotient `F/F_i'` has a two-sided order. Together they give a two-sided order on `F/F_(i+1)'`: call an element positive if its image in the quotient is positive, or if it is a positive element of the kernel. QED
+
+**Step 3. `F/R''` for `F` of finite rank and `F/R` finite soluble.** The group `L = F/R'` is finitely generated and abelian by finite, and by step 1 it is locally indicable. Let `T_0 = L`, and let `T_(i+1)` be the kernel of the map from `T_i` to `(T_i/T_i') ⊗ Q`. All `T_i` are characteristic in `L` and finitely generated, and `T_i/T_(i+1)` is abelian and torsion-free. If `T_i` is not 1, it maps onto `Z`, so the rank of the abelian part of `T_(i+1)` is smaller. So `T_k = 1` for some `k`. The preimages of the `T_i` in `F` are a series as in step 2 with `A = R'`. So `F/R''` has a two-sided order.
+
+**Step 4. The general case.** Every finitely generated subgroup of `F/R''` lies in the image of the subgroup `E` generated by a finite part `Y` of a basis of `F`. Let `S = E ∩ R`. Then `E/S` is a finitely generated subgroup of `F/R`, so it is finite and soluble. We show `E ∩ R'' = S''`; then the image of `E` is `E/S''`, and step 3 applies.
+
+- Let `E_1 = ER`, the preimage of `E/S` in `F`. As a free factor of `F`, `E` is also a free factor of `E_1` (Kurosh). Send every element of a basis of the other factor to an element of `E` with the same image in `F/R`. This gives a retraction `p: E_1 -> E` with `p(R) <= S`. If `y` is in `E ∩ R''`, then `y = p(y)` is in `S''`. QED
+
+## Proof of Theorem 2
+
+**The group `M`.** Let `F` have countably infinite rank, and let `R` be the subgroup generated by all fourth powers. So `F/R` is the free group of infinite rank of exponent 4. By Sanov it is locally finite and locally soluble. By Theorem 1 the group `M = F/R''` has a two-sided order.
+
+- *Law.* All fourth powers of elements of `M` are in `R/R''`, which is soluble of length 2. So `[[x_1^4, x_2^4], [x_3^4, x_4^4]] = 1` in `M`.
+- *Not virtually soluble.* Otherwise the quotient `F/R` of `M` has a soluble normal subgroup of finite index. The finite quotient has exponent 4, so it is soluble. Then `F/R` is soluble, against Razmyslov.
+
+**Two generators.** This is the classical embedding with two wreath products (B. H. Neumann and H. Neumann, 1959; P. Hall). We repeat it, because we need the order and the law.
+
+For a group `X` let `B(X)` be the group of all functions `f: Z -> X` such that `f(n) = 1` for all `n` below some bound. Let `W(X) = B(X) ⋊ <t>`, where `t` has infinite order and `(t f t^-1)(n) = f(n-1)`.
+
+*If `X` has a two-sided order, so has `W(X)`.* Call `f != 1` in `B(X)` positive if `f(n) > 1` at the smallest `n` with `f(n) != 1`. This is a two-sided order on `B(X)`, and `t` preserves it. The quotient is `Z`.
+
+*First step.* For `g` in `M` let `φ_g(n) = g` for `n >= 0` and `φ_g(n) = 1` for `n < 0`. Then `[φ_g, t] = φ_g · (t φ_g^-1 t^-1)` is the function with value `g` at 0 and 1 elsewhere. Let `H` be the subgroup of `W(M)` generated by `t` and all `φ_g`. It is countable, and `M` embeds in `[H,H]`.
+
+*Second step.* Let `H = {h_1, h_2, ...}`. In `W(H)`, where we write `s` for `t`, let `b` be the function with `b(2^i) = h_i` for `i >= 1`, and 1 elsewhere. Let `K = <b, s>`.
+
+- Let `b_i = s^(-2^i) b s^(2^i)`. So `b_i(n) = b(n + 2^i)`, and `b_i(0) = h_i`.
+- Let `i != j`. If `b_i(n)` and `b_j(n)` are both different from 1, then `n + 2^i = 2^k` and `n + 2^j = 2^l`, so `2^k + 2^j = 2^l + 2^i`. Then `k = l` and `j = i`, which is excluded, or `k = i` and `n = 0`.
+- So `[b_i, b_j]` is the function with value `[h_i, h_j]` at 0 and 1 elsewhere. Hence `K` contains all functions with a value from `[H,H]` at 0 and 1 elsewhere. So `M` embeds in `K`.
+
+*Order.* `M`, then `H <= W(M)`, then `K <= W(H)` have two-sided orders.
+
+*Law.* `K' <= B(H)` and `H' <= B(M)`. So `K''` consists of functions with values in `H'`, and these are functions with values in `M`. So `K''` satisfies the law of `M`. The word in the theorem is not trivial in a free group, because the `u_i` are nontrivial words in different letters, so they generate a free group of rank 4.
+
+*Not virtually soluble*, because `K` contains `M`.
+
+*Elementary amenable.* `K''` lies in a power of `M`, so it is soluble by exponent 4, and groups of exponent 4 are locally finite. `K/K''` is soluble. QED
+
+## What it shows, and what stays open
+
+- **No bound from the law.** By [the theorem on laws](left-orderable-groups-with-a-law-are-locally-indicable.md) every finitely generated subgroup of `K` other than 1 maps onto `Z`. One can map onto `Z`, take a finitely generated subgroup of the kernel, and go on. The law gives no bound for the length of this process: the groups `M` of finite rank are soluble, all satisfy the same law, and their derived lengths are not bounded.
+- **One step is not enough for a two-sided order.** `F/R'` with `F/R` of exponent 4 satisfies `[x^4, y^4] = 1`. In a group with a two-sided order this gives `[x,y] = 1`. So `F/R'` has a left order but no two-sided one, and `F/R''` has both.
+- **Other primes.** In place of exponent 4 one can take the locally finite groups of prime exponent `p >= 5`: they form a variety that is not soluble (Bachmuth, Mochizuki and Walkup, Bull. Amer. Math. Soc. 76 (1970), 638-640, for `p = 5`; Razmyslov, 1971).
+- **Infinite Burnside groups do not work.** If `F/R` has finite exponent, then `F/R'` is left-orderable only if `F/R` is locally soluble: [abelianized-cover-locally-indicable-iff-no-perfect](abelianized-cover-locally-indicable-iff-no-perfect.md).
+- **Next question.** Is every left-orderable group with a law amenable? All examples here are. (This is our question; we have not searched whether it was asked.)
