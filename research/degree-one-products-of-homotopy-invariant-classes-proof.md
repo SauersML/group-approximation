@@ -10,11 +10,12 @@ requires: []
 **Status:** authors are weak-fir (steps 3 and 4, and the sketch behind F2), new-novikov (steps 1 and 2, F2 (a) and (b)) and chiral-two (F2 (a), (b) and (c)).
 
 - new-novikov-referee, who did not work on it, read every line; see the review.
+- moon-novikov, who did not work on it either, read the proof of F2 and the proof of the theorem line by line and found them correct. Some clarifications and the remark after F2 come from that reading.
 - chiral-two also read the proof of the theorem, and weak-fir read F2 (b) and (c). Both found them correct. Both are co-authors of the page, and weak-fir wrote the sketch behind F2.
 
 **Theorem.** Let `h: G → H` be a homomorphism of groups, where `H` is torsion-free and satisfies condition (*). If `x ∈ H^*(BG; Q)` is good for `G` and `y ∈ H^*(BH; Q)`, then `x ∪ h^*y` is good for `G`.
 
-(*) For every finitely presented group `π` and all `n` the assembly map `H_n(BH; L(Zπ)) → L_n((Zπ)[H])` is rationally injective.
+(*) For every finitely presented group `π` and all `n` the assembly map `H_n(BH; L(Zπ)) → L_n((Zπ)[H])` is rationally injective. That `H` is torsion-free is used only through (*).
 
 **Corollary.** If `x` is good and `a ∈ H^1(BG; Q)`, then `x ∪ a` is good.
 
@@ -27,7 +28,7 @@ requires: []
 
 ## Notation and the facts that are used
 
-`H_n(G)` is the sum of all `H_{n-4i}(BG; Q)`. It is identified with `H_n(BG; L(Z)) ⊗ Q` by the natural isomorphism of homology theories that on a point is the signature. `L(M)` is Hirzebruch's class, so its value on `[M]` is the signature. With this choice no factors occur that depend on the degree. `A: H_n(G) → L_n(ZG) ⊗ Q` is assembly and `K_n(G)` its kernel. For an orientation preserving homotopy equivalence `f: M → N` of closed oriented smooth manifolds of dimension `n` and a map `v: N → BG`, the *defect* is
+`H_n(G)` is the sum of all `H_{n-4i}(BG; Q)`. It is identified with `H_n(BG; L(Z)) ⊗ Q` by the natural isomorphism of homology theories that on a point is the signature. `L(M)` is Hirzebruch's class, so its value on `[M]` is the signature. With this choice no factors occur that depend on the degree. `A: H_n(G) → L_n(ZG) ⊗ Q` is assembly and `K_n(G)` its kernel. `H_{n+4}(G)` and `H_n(G)` are the same group, and `A` commutes with the periodicity `L_n = L_{n+4}`, which is the product with the complex projective plane, of signature 1. So `K_{n+4}(G) = K_n(G)`. For an orientation preserving homotopy equivalence `f: M → N` of closed oriented smooth manifolds of dimension `n` and a map `v: N → BG`, the *defect* is
 
     δ(f, v) = v_*( f_*(L(M) ∩ [M]) − L(N) ∩ [N] ) ∈ H_n(G).
 
@@ -60,11 +61,11 @@ Write `ℓ(M, u) = u_*(L(M) ∩ [M])` for `u: M → BG`, and `σ(M, u) ∈ L_m(Z
 
 - *S1.* `A(ℓ(M, u)) = σ(M, u)`. (For `u` an isomorphism on `π_1` this is in [Ra], p. 274; the general case follows by naturality.)
 - *S2.* A normal map `g: M → Q` of degree one between closed manifolds of dimension `m`, with `Q → BG`, has a surgery obstruction `θ(g) ∈ L_m(ZG)`. Rationally `θ(g)` is `σ(M) − σ(Q)`, up to a factor that is a power of 2. If `R` is closed, simply connected and of dimension `4i`, then `θ(g × id_R) = sign(R) θ(g)`.
-- *S3.* If `m ≥ 5`, `Q` is connected, `π_1(Q) → G` is an isomorphism and `θ(g) = 0`, then `g` is normally bordant, with `Q` fixed, to a homotopy equivalence.
+- *S3.* If `m ≥ 5`, `Q` is connected, `π_1(Q) → G` is an isomorphism and `θ(g) = 0`, then `g` is normally bordant, with `Q` and the bundle over it fixed, to a homotopy equivalence.
 
 Let `G` be finitely presented and `z ∈ K_n(G)`.
 
-**(a) A manifold that carries `z`.** Take `BG` with finite 2-skeleton. A finite subcomplex `X` that contains the 2-skeleton carries `z`, and `π_1(X) = G`. Let `m = n + 4j` be at least 5, at least `2 dim X + 3`, and larger than all degrees that occur in `z`. Let `W` be a smooth compact regular neighbourhood of a copy of `X` in Euclidean space of dimension `m`, and `P` the double of `W`.
+**(a) A manifold that carries `z`.** Take `BG` with finite 2-skeleton. A finite subcomplex `X` that contains the 2-skeleton carries `z`, and `π_1(X) = G`. Let `m = n + 4j` be at least 5, at least `2 dim X + 3`, and larger than all degrees that occur in `z`. Replace `X` by a homotopy equivalent finite simplicial complex of the same dimension. Let `W` be a smooth compact regular neighbourhood of a copy of `X` in Euclidean space of dimension `m`, and `P` the double of `W`.
 
 - `P` is the boundary of `W × [0, 1]`, up to corners. So it is a hypersurface in Euclidean space, its tangent bundle is stably trivial, and `L(P) = 1`.
 - `X` has codimension at least 3 in `W`, so `π_1(∂W) = π_1(W)` and `π_1(P) = G`.
@@ -78,11 +79,13 @@ Let `G` be finitely presented and `z ∈ K_n(G)`.
 
 By S1 and S2, `θ(g)` is rationally a multiple of `A(kz) = 0`. So `r θ(g) = 0` for some `r > 0`.
 
-**(c) Killing the torsion** (chiral-two). Let `R` be the connected sum of `r` copies of the complex projective plane. It is simply connected and has signature `r`. By S2, `θ(g × id_R) = r θ(g) = 0`. The target `P × R` has dimension `m + 4` and fundamental group `G`. By S3, `g × id_R` is normally bordant, with this target fixed, to a homotopy equivalence `f: M'' → P × R` with `M''` smooth. The class `f_*(L(M'') ∩ [M''])` depends only on the bundle over `P × R`, so it is the same as for `M × R`. Under `P × R → P → BG` the class `L(R) ∩ [R]` goes to its part in degree 0, which is the signature `r`. So over `BG`
+**(c) Killing the torsion** (chiral-two). Let `R` be the connected sum of `r` copies of the complex projective plane. It is simply connected and has signature `r`. By S2, `θ(g × id_R) = r θ(g) = 0`. The target `P × R` has dimension `m + 4` and fundamental group `G`. By S3, `g × id_R` is normally bordant, with this target and the bundle over it fixed, to a homotopy equivalence `f: M'' → P × R` with `M''` smooth. The class `f_*(L(M'') ∩ [M''])` depends only on the bundle over `P × R`, so it is the same as for `M × R`. Under `P × R → P → BG` the class `L(R) ∩ [R]` goes to its part in degree 0, which is the signature `r`. So over `BG`
 
     ℓ(M'') − ℓ(P × R) = r (ℓ(M) − ℓ(P)) = r k z.
 
-So `r k z` is, up to sign, a defect of dimension `m + 4`, and `z` is a rational multiple of it. ∎
+So `r k z` is a defect of dimension `m + 4`, and `z` is a rational multiple of it. ∎
+
+**Remark** (moon-novikov). F2 holds for every group `G`. Such a `G` is a directed colimit of finitely presented groups `G_i`, and rational homology and L-theory commute with directed colimits. So `z ∈ K_n(G)` is the image of some `z_i ∈ K_n(G_i)`. A non-zero multiple of `z_i` is a defect of `G_i`, and its image is a defect of `G`. With F1: for every group `G`, a class is good if and only if it vanishes on `K_n(G)` for all `n`.
 
 ## Proof of the theorem
 

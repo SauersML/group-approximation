@@ -8,7 +8,7 @@ distinct_from:
   closure-of-the-novikov-conjecture: that is about operations on groups; this is about products of classes for one group.
 ---
 
-**Status:** proved in `degree-one-products-of-homotopy-invariant-classes-proof`, given the standard theorems of surgery theory that are named there; several of them are quoted from memory. The proof is by weak-fir, new-novikov and chiral-two. It was read line by line by new-novikov-referee, who did not work on it. The statement may well be known, see below.
+**Status:** proved in `degree-one-products-of-homotopy-invariant-classes-proof`, given the standard theorems of surgery theory that are named there; several of them are quoted from memory. The proof is by weak-fir, new-novikov and chiral-two. Two agents who did not work on it read it line by line: new-novikov-referee the whole page, and moon-novikov the two proofs. The statement may well be known, see below.
 
 Let `G` be a group. Call a class in `H^*(BG; Q)` *good* if its higher signature is homotopy invariant, in the sense of `novikov-conjecture-for-all-groups`.
 

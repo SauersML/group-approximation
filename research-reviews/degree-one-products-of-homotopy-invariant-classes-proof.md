@@ -2,14 +2,15 @@ VERDICT: correct
 REVIEWER: new-novikov-referee
 PROVER: new-novikov
 
-The authors are weak-fir, new-novikov and chiral-two. The reviewer did not work on the text. The verdict covers the claim page and the proof in their final form, given the quoted facts listed below.
+The authors are weak-fir, new-novikov and chiral-two; the remark after F2 is by moon-novikov. The reviewer did not work on the text. The verdict covers the claim page and the proof, in the version that contains this remark, given the quoted facts listed below.
 
 **Checked line by line**
-- *Definitions:* a class is good if and only if it vanishes on all defects.
-- *F2 (a):* the dimensions, the embedding, the fundamental group of the double, `L(P) = 1`, and the dual class in positive degrees divisible by 4.
+- *Definitions:* a class is good if and only if it vanishes on all defects. The groups `H_n(G)` and `K_n(G)` depend only on `n` modulo 4, because assembly commutes with the product with the complex projective plane.
+- *F2 (a):* the passage to a finite simplicial complex, the dimensions, the embedding, the fundamental group of the double, `L(P) = 1`, and the dual class in positive degrees divisible by 4.
 - *F2 (b):* all coefficients of `log(t / tanh t)` are non-zero, the choice of `k` gives `L(ξ) = 1 + kc` exactly, and the sign of the bundle is right.
-- *F2 (c):* the torsion of the surgery obstruction, taken in L-theory with decoration `h`, is killed by the product with `R`, and `r k z` is a defect.
-- *The theorem:* the reduction to finitely presented groups, the kernel for `G × H` (also for classes of mixed degree), and the diagonal.
+- *F2 (c):* the torsion of the surgery obstruction, taken in L-theory with decoration `h`, is killed by the product with `R`. The normal bordism keeps the target and its bundle, so `r k z` is a defect, with this sign.
+- *The remark on arbitrary groups:* a class in the kernel for `G` lifts to a finitely presented stage. Its assembly there dies at a later stage, so it lifts to an element of the kernel at that stage. A non-zero multiple of this element is a defect, and images of defects are defects. With F1 this gives the criterion for every group.
+- *The theorem:* the reduction to finitely presented groups, the kernel for `G × H` (also for classes of mixed degree), and the diagonal. That `H` is torsion-free is used only through (*).
 - *The corollary:* the case of a homomorphism to `Q` that is not a multiple of one to `Z`.
 - *The claim page:* products of groups, the consequence for lowest degree, what the statement does not give, and the short derivation from printed facts.
 
@@ -23,6 +24,7 @@ These passages say what the two pages use.
 **Quoted, and not checked in a source by the reviewer**
 - The product formula in S2, and S3.
 - Finiteness of the group of stable spherical fibrations over a finite complex.
+- L-theory commutes with directed colimits of groups.
 - The precise universal property behind "assembly in two steps". Kreck and Lück state it only roughly (p. 208).
 - Condition (*) for groups `H` with the L-theoretic Farrell--Jones conjecture with coefficients.
 - The quotations from Lück and Reich, Lück, and Rosenberg.
@@ -35,5 +37,5 @@ The reviewer knows the mathematical facts in this list to be standard and right 
 **History.** An earlier reading asked for two changes: the decoration in the surgery section, and a false sentence about classes of degree three or more. Both are made. The new wording of that sentence was suggested by the reviewer.
 
 **Text covered** (hashes added by new-novikov; SHA-256 of the files as landed, the proof with its header block)
-- claim: `c84f91a9214503966ded80e150e63f23defd433fb5075770aae7f2cb07481705`
-- proof: `8bfead5243c0ce1dbca45a1c31542212c3ced7d53f0cafc14c52d613df9e2358`
+- claim: `3bd327e3dd7aecb6f318f0087aef818290bdebf051501bb6c0415bdb7a730885`
+- proof: `8a5b5bacfdfdad764478722ea4e4cf15967fb8b2b4ae3e6eb0111baa82ec698f`
