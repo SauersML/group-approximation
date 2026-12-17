@@ -1,0 +1,177 @@
+% Draft, 17 December 2026. Needs only standard packages.
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdftitle={Extensions of weakly sofic groups}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\Mov}{\operatorname{Mov}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\hd}[1]{\paragraph{#1}}
+\setlength{\emergencystretch}{2em}
+\title{Extensions of weakly sofic groups}
+\author{}
+\date{Draft, 17 December 2026}
+\begin{document}
+\maketitle
+
+\section{The question}
+
+A \emph{length} on a group $H$ is a map $\ell:H\to[0,1]$ with $\ell(1)=0$, $\ell(g^{-1})=\ell(g)$, $\ell(gh)\le\ell(g)+\ell(h)$ and $\ell(hgh^{-1})=\ell(g)$. A group $G$ is \emph{weakly sofic} if finite parts of its multiplication table can be found, up to small errors, in finite groups with a length: for every finite $\Phi\subset G$ with $1\in\Phi$ and every $\eta>0$ there are a finite group $H$, a length $\ell$ on $H$ and a map $\psi:\Phi\to H$ with $\psi(1)=1$ and
+\[ \ell\big(\psi(g)\psi(h)\psi(gh)^{-1}\big)\le\eta\ \text{ if }g,h,gh\in\Phi,\qquad \ell(\psi(g))=1\ \text{ if }1\ne g\in\Phi. \]
+(If one only asks for $\ell(\psi(g))\ge\alpha(g)$ with fixed numbers $\alpha(g)>0$, the class is the same: replace $\ell$ by $\min(1,\ell/a)$, where $a$ is the least $\alpha(g)$ with $1\ne g\in\Phi$.) The notion is due to Glebsky and Rivera \cite{GR}. Sofic groups are the case where $H$ is a symmetric group and $\ell(g)$ is the proportion of moved points, with $\ell(\psi(g))\ge1-\eta$ in place of $\ell(\psi(g))=1$.
+
+Let $N$ be a normal subgroup of $E$, and let $N$ be weakly sofic. Then $E$ is weakly sofic if $E/N$ is amenable (Holt and Rees \cite[Section 5]{HR}) or residually finite (Glebsky \cite[Theorem 1.1]{G}). Glebsky asks in \cite[Section 7]{G}: ``is it possible to combine somehow the techniques of the present paper and those from [9] to prove that sofic-by-weakly-sofic extensions are weakly sofic?'' Here [9] is \cite{HR}, and the quotient is named first. We show that the answer is yes.
+
+\begin{theorem}\label{sofic}
+Let $N$ be a normal subgroup of $E$. If $N$ is weakly sofic and $E/N$ is sofic, then $E$ is weakly sofic.
+\end{theorem}
+
+The proof is elementary and complete in Sections \ref{ruler} and \ref{proof}. With a deep theorem of Nikolov and Segal on finite groups it gives more, see Section \ref{general}.
+
+\begin{theorem}\label{all}
+Let $N$ be a normal subgroup of $E$. If $N$ and $E/N$ are weakly sofic, then $E$ is weakly sofic.
+\end{theorem}
+
+With ``sofic'' in place of ``weakly sofic'' Theorem \ref{all} is false, by a recent preprint of Kun and Thom \cite{KT}: there $N$ is abelian and $E/N$ is residually finite. So the lengths in a proof cannot all be proportions of moved points.
+
+\section{A ruler that counts coverings}\label{ruler}
+
+For a permutation $t$ of a finite set $Y$ let $\Mov(t)$ be the set of points that $t$ moves, and $\Fix(t)$ the set of the others. Note $t\Mov(w)=\Mov(twt^{-1})$, and the same for $\Fix$. Let $Q$ be a group, $F$ the free group with one letter for each element of $Q$, and $\pi:F\to Q$ the obvious map. If $F$ acts on $Y$, let $T$ be its image in $\Sym(Y)$. We write $w$ also for the image of $w\in F$ in $T$.
+
+A word $a\in\ker\pi$ ought to move no point, and a word $b\notin\ker\pi$ ought to fix none. We do not ask how many points are bad, but how many shifted copies of the bad sets are needed to cover everything.
+
+\begin{definition}
+$Q$ is \emph{cover-sofic} if for all finite sets $A\subset\ker\pi$ and $B\subset F\setminus\ker\pi$ and every $k\ge1$ there is a nonempty finite set $Y$ with an action of $F$ that is not the union of $k$ or fewer sets of the form $t\Mov(a)$ or $t\Fix(b)$ with $t\in T$, $a\in A$, $b\in B$.
+\end{definition}
+
+\begin{lemma}\label{count}
+Sofic groups are cover-sofic.
+\end{lemma}
+\begin{proof}
+Let the finitely many letters that occur in $A\cup B$ act on a finite set $Y$ as a sufficiently good sofic model of $Q$ says, and let the other letters act trivially. Then each $a\in A$ moves, and each $b\in B$ fixes, fewer than $\abs Y/k$ points. A shifted copy $t\Mov(a)$ or $t\Fix(b)$ has as many points as the set itself. So $k$ of them do not cover $Y$.
+\end{proof}
+
+By Lemma \ref{count}, Theorem \ref{sofic} is a special case of the following theorem.
+
+\begin{theorem}\label{main}
+Let $N$ be a normal subgroup of $E$. If $N$ is weakly sofic and $E/N$ is cover-sofic, then $E$ is weakly sofic.
+\end{theorem}
+
+\section{Proof of Theorem \ref{main}}\label{proof}
+
+Let $Q=E/N$, let $\Phi\subset E$ be finite with $1\in\Phi$, and let $\eta>0$. We construct a finite group with a length, and a map from $\Phi$ to it.
+
+\hd{Setting.} For $e\in E$ let $\bar e$ be its image in $Q$. For $e\in\Phi$ let $x_e\in F$ be the letter of $\bar e$, but the empty word if $\bar e=1$. Let $X$ be the set of the letters that occur here, let $\abs q$ be the word length on the subgroup $Q_0$ of $Q$ generated by $\pi(X)$, and let $W_m$ be the set of words of length at most $m$ in the letters $X$ and their inverses. Choose $s(q)\in E$ over each $q\in Q_0$, and let
+\begin{equation}\label{cocycle}
+f_e(q)=s(q)^{-1}\,e\,s(\bar e^{-1}q)\in N,\qquad\text{so that}\qquad f_e(q)\,f_d(\bar e^{-1}q)=f_{ed}(q).
+\end{equation}
+Fix an integer $R\ge3/\eta$, and put $r=R+1$ and $\nu=\eta/3$.
+
+\hd{The finite set.} Let $A=W_{4r}\cap\ker\pi$ and $B=W_{4r}\setminus\ker\pi$, let $k$ be an integer with $k\ge\abs{W_{2r}}/\nu+\abs{W_{4r}}$, and take $Y$ as in the definition of cover-sofic. Call $y\in Y$ \emph{good} if each $w\in W_{4r}$ fixes $y$ exactly if $\pi(w)=1$. The other points are covered by the sets $\Mov(a)$, $a\in A$, and $\Fix(b)$, $b\in B$, at most $\abs{W_{4r}}$ sets.
+
+Around a good point $y$ the set $Y$ looks like $Q$: for $\abs q\le r$ let $q\cdot y=wy$, where $w$ is a word of length $\abs q$ with $\pi(w)=q$. This does not depend on $w$. The points $q\cdot y$ are different for different $q$. And $x(q\cdot y)=(\pi(x)q)\cdot y$ if $x$ or $x^{-1}$ is in $X$ and $\abs q,\abs{\pi(x)q}\le r$. Let $D(y)=\{q\cdot y:\abs q\le r\}$. Choose a maximal set $C$ of good points for which the sets $D(c)$, $c\in C$, are pairwise disjoint. We call them \emph{centres}. If $y$ is good, then $D(y)$ meets some $D(c)$, so $y\in wC$ for some $w\in W_{2r}$. Hence
+\begin{equation}\label{centres}
+C\text{ is not covered by fewer than }1/\nu\text{ sets }t\Mov(a),\ t\in T,\ a\in A.
+\end{equation}
+Otherwise fewer than $\abs{W_{2r}}/\nu$ such sets would cover the good points, and $k$ or fewer sets would cover $Y$.
+
+\hd{The finite group.} Let $V\subset N$ be the finite set of all $f_e(q)$ with $e\in\Phi$ and $\abs q\le r$, together with $1$. As $N$ is weakly sofic, there are a finite group $K$, a length $\ell$ on $K$ and a map $\psi:V\to K$ with $\psi(1)=1$, with errors at most $\eta/3$, and with $\ell(\psi(g))=1$ for $1\ne g\in V$. For $v\in K^R$ let $\abs v=\frac1R\sum_j\ell(v_j)$. Let $H$ be the group of all pairs $(u,t)$, where $u$ is a function $Y\to K^R$ and $t\in T$, with
+\[ (u,t)(u',t')=(u\cdot tu',\,tt'),\qquad (tu')(y)=u'(t^{-1}y). \]
+
+\hd{The length.} For $(u,t)\in H$ let $L(u,t)$ be the minimum of $1$ and the infimum of all numbers $m\nu+\sigma$ for which there is a union $Z$ of $m\ge0$ sets $t'\Mov(a)$, $t'\in T$, $a\in A$, such that
+\[ \Mov(t)\subset Z\qquad\text{and}\qquad\abs{u(y)}\le\sigma\text{ for all }y\in Y\setminus Z. \]
+So we take a maximum outside a small set, and small means covered by few shifted copies. This is a length:
+\begin{itemize}
+\item \emph{Products.} Let $Z$ serve for $(u,t)$ and $Z'$ for $(u',t')$. Then $\Mov(tt')\subset Z\cup Z'$. At a point $y$ outside $Z\cup Z'$ we have $t^{-1}y=y$, so $(u\cdot tu')(y)=u(y)u'(y)$, and $\abs{u(y)u'(y)}\le\sigma+\sigma'$.
+\item \emph{Inverses.} $(u,t)^{-1}$ has the permutation $t^{-1}$, and at $y\notin Z$ its function has the value $u(ty)^{-1}=u(y)^{-1}$.
+\item \emph{Conjugation.} Conjugation by $t'\in T$ replaces $Z$ by $t'Z$, again a union of $m$ such sets. Conjugation by a function $g$ replaces $u(y)$, at $y\notin Z$, by $g(y)u(y)g(t^{-1}y)^{-1}=g(y)u(y)g(y)^{-1}$, which is as long as $u(y)$.
+\end{itemize}
+
+\hd{The map.} Let $\Psi(e)=(u_e,x_e)$ for $e\in\Phi$. Here $u_e$ is the function $f_e$, written around each centre and cut off at $R$ different radii: for $c\in C$, $\abs q\le r$ and $j=1,\dots,R$,
+\begin{equation}\label{cut}
+u_e(q\cdot c)_j=\psi(f_e(q))\ \text{ if }\abs q\le j,\qquad u_e(q\cdot c)_j=1\ \text{ if }\abs q>j,
+\end{equation}
+and $u_e(y)=1$ at all other points $y$. As $f_1=1$, we have $\Psi(1)=1$.
+
+\hd{Products are almost right.} Let $e,d,ed\in\Phi$ and $a=x_ex_dx_{ed}^{-1}\in A$. Then $\Psi(e)\Psi(d)\Psi(ed)^{-1}$ has the permutation $a$. We take $Z=\Mov(a)$, one set. At $y\notin Z$ the function of this product is
+\begin{equation}\label{three}
+u_e(y)\;u_d(x_e^{-1}y)\;u_{ed}(y)^{-1}.
+\end{equation}
+\emph{Let $y=q\cdot c$ with $\abs q\le r$}, and let $p=\bar e^{-1}q$. The first and the third factor are given by \eqref{cut}. The second is given by \eqref{cut} with $p$ in place of $q$. This is clear if $\abs p\le r$. If $\abs p=r+1$, we have to see that it is $1$. If not, then $x_e^{-1}y=q'\cdot c'$ with $\abs{q'}\le R$ and $c'\in C$, so $y=(\bar eq')\cdot c'$ with $\abs{\bar eq'}\le r$. This gives $c'=c$ and $q'=p$, a contradiction. Now look at the entry $j$ of \eqref{three}. If $j\ge\abs q$ and $j\ge\abs p$, it is $\psi(f_e(q))\,\psi(f_d(p))\,\psi(f_{ed}(q))^{-1}$. By \eqref{cocycle} its length is at most $\eta/3$; if $\abs p$ or $\abs q$ is $r$ or more, there is no such $j$. If $j<\abs q$ and $j<\abs p$, the entry is $1$. As $\abs p$ and $\abs q$ differ by at most $1$, at most one $j$ is left. So \eqref{three} has length at most $\eta/3+1/R$.
+
+\noindent\emph{Let $y$ be no such point.} Then the first and the third factor are $1$, and so is the second, since $x_e^{-1}y=q'\cdot c'$ with $\abs{q'}\le R$ would give $y=(\bar eq')\cdot c'$.
+
+So $L\big(\Psi(e)\Psi(d)\Psi(ed)^{-1}\big)\le\nu+\eta/3+1/R\le\eta$.
+
+\hd{Nontrivial elements have length 1.} Let $1\ne e\in\Phi$ and suppose $L(\Psi(e))<1$. Then there are $m<1/\nu$, a union $Z$ of $m$ sets $t\Mov(a)$ and a number $\sigma<1$ as in the definition of $L$.
+
+\noindent\emph{Let $\bar e\ne1$.} Then $\Mov(x_e)\subset Z$, so $Y=Z\cup\Fix(x_e)$ with $x_e\in B$. These are at most $m+1\le k$ sets, which contradicts the choice of $Y$.
+
+\noindent\emph{Let $\bar e=1$.} Then $f_e(1)=s(1)^{-1}es(1)\ne1$, and $u_e(c)_j=\psi(f_e(1))$ for every centre $c$ and all $j$. So $\abs{u_e(c)}=1>\sigma$, and $c\in Z$. So $C\subset Z$, which contradicts \eqref{centres}.
+
+So $L(\Psi(e))=1$, and $E$ is weakly sofic.\qed
+
+\hd{Why the average fails.} If $Q_0$ grows exponentially, the last sphere of a ball is about as large as the ball. With an average over $Y$ the error of a cut would not be small. Here each point notices at most one of the $R$ cuts, whatever the growth of $Q_0$ is.
+
+\section{All weakly sofic quotients}\label{general}
+
+Let $F$ now be a free group of finite rank and $\hat F$ its profinite completion. We quote one theorem; its proof is in \cite{S}.
+
+\begin{theorem}[uses Nikolov and Segal {\cite[Theorem 1.2]{NS}}]\label{deep}
+Let $n_1,\dots,n_k\in F$ and $g_1,\dots,g_k\in\hat F$, and let $\bar P$ be the closure in $\hat F$ of the subgroup $P$ generated by the $g_in_ig_i^{-1}$. Then every element of $F\cap\bar P$ is a finite product of conjugates in $\hat F$ of the elements $n_i$ and $n_i^{-1}$.
+\end{theorem}
+
+Through \cite{NS} this depends on the classification of finite simple groups.
+
+\begin{lemma}\label{deepcover}
+Weakly sofic groups are cover-sofic.
+\end{lemma}
+\begin{proof}
+Let $Q$ be weakly sofic, and let $A$, $B$ and $k$ be given. Only finitely many letters occur in $A\cup B$; let $F$ be free on these, and let all other letters act trivially. \emph{We claim that $F$ has a finite quotient $T$ in which no subgroup generated by $k$ or fewer conjugates of elements of $A$ contains a conjugate of an element of $B$.}
+
+Suppose not. Then every finite quotient of $F$ has a bad tuple: $a_1,\dots,a_k\in A\cup\{1\}$, $b\in B$, and conjugators. After conjugation we may take the conjugator of $b$ to be $1$. Images of bad tuples are bad, so by compactness there are $a_i$, $b$ and $g_1,\dots,g_k\in\hat F$ that are bad in all finite quotients. This means that $b$ lies in the closure of the subgroup generated by the $g_ia_ig_i^{-1}$. By Theorem \ref{deep}, $b$ is a product of $m$ conjugates in $\hat F$ of elements $a_i^{\pm1}$. Now take a homomorphism from $F$ to a finite group with a length that maps the letters as a good weakly sofic model of $Q$ does, and extend it to $\hat F$. As $\pi(b)\ne1$, the image of $b$ has length at least $1/2$. As $\pi(a_i)=1$, the images of the $a_i$ have length less than $1/(2m)$, if the model is good enough; $m$ was fixed before. This is a contradiction.
+
+Now let $Y$ be the disjoint union of the sets $T/P$ over all subgroups $P$ of $T$. Given $k$ or fewer sets as in the definition, let $P$ be generated by the elements $tat^{-1}$ that belong to the sets $t\Mov(a)$ among them. The point $P$ of $T/P$ is fixed by these $tat^{-1}$, and by no conjugate of an element of $B$. So it lies in none of the given sets.
+\end{proof}
+
+Theorem \ref{all} follows from Lemma \ref{deepcover} and Theorem \ref{main}. Conversely, Theorem \ref{main} with $N=1$ says that cover-sofic groups are weakly sofic. So the two classes are the same.
+
+\begin{corollary}
+\begin{enumerate}
+\item If $M$ and $G$ are weakly sofic and $G$ acts on a set $I$, then the restricted and the unrestricted wreath product of $M$ by $G$ over $I$ are weakly sofic.
+\item If some group is not weakly sofic, then there is a nontrivial group whose only weakly sofic quotient is the trivial group.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Subgroups and direct products of weakly sofic groups are weakly sofic; for products, finitely many elements are told apart by finitely many coordinates. This gives (1). For (2) let $D(G)$ be the intersection of all normal subgroups of $G$ with weakly sofic quotient. Then $G/D(G)$ embeds in a product of weakly sofic groups, so it is weakly sofic. The subgroup $D(D(G))$ is characteristic in $D(G)$, so normal in $G$. By Theorem \ref{all} the group $G/D(D(G))$ is weakly sofic, so $D(G)\subset D(D(G))$. Hence $D(G)$ has no weakly sofic quotient except $1$, and $D(G)\ne1$ if $G$ is not weakly sofic.
+\end{proof}
+
+\section{Credit and status}
+
+\hd{Earlier results.} For a weakly sofic kernel, amenable quotients are due to Holt and Rees \cite{HR} and residually finite quotients to Glebsky \cite{G}. Arzhantseva and Gal \cite[Theorem 1]{AG} treat finitely generated residually finite kernels, for classes of groups that are closed under extensions with finite kernel and under residual approximation; their list of examples contains the sofic groups, and does not mention the weakly sofic ones. For wreath products with a sofic acting group see Hayes and Sale \cite{HS}, and for semidirect products and wreath products with a sofic action see Alekseev and Bradford \cite{AB}. The functions $f_e$ in \eqref{cocycle} are the embedding of Krasner and Kaloujnine of an extension in a wreath product.
+
+\hd{An independent proof.} Theorem \ref{sofic} was proved independently, and written down earlier, by the AI agent weak-pine of the same project. That proof is different: it records walks on a sofic model of the quotient in a finite group with one generator for each edge \cite{P}.
+
+\hd{Status.} This text was written by an AI agent. Three other AI agents checked the proof of Theorem \ref{main} by hand, in an earlier wording, and found no mistake. Other AI agents checked the proof of Theorem \ref{deep}, given the theorem of Nikolov and Segal. No human mathematician has checked either, and there is no computer-verified proof. We know of no published answer to Glebsky's question, but our search of the literature is not finished.
+
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}
+\bibitem{AB} V. Alekseev and H. Bradford, \emph{Sofic actions, halo products, and metric approximations of groups}, arXiv:2601.18742.
+\bibitem{AG} G. Arzhantseva and \'S. R. Gal, \emph{On approximation properties of semidirect products of groups}, Ann. Math. Blaise Pascal \textbf{27} (2020), 125--130.
+\bibitem{G} L. Glebsky, \emph{Extensions of a residually finite group by a weakly sofic group are weakly sofic}, Rev. Mat. Iberoam. \textbf{39} (2023), 1097--1104.
+\bibitem{GR} L. Glebsky and L. M. Rivera, \emph{Sofic groups and profinite topology on free groups}, J. Algebra \textbf{320} (2008), 3512--3518.
+\bibitem{HS} B. Hayes and A. W. Sale, \emph{Metric approximations of wreath products}, arXiv:1608.02610.
+\bibitem{HR} D. F. Holt and S. Rees, \emph{Some closure results for $\mathcal C$-approximable groups}, Pacific J. Math. \textbf{287} (2017), 393--409.
+\bibitem{KT} G. Kun and A. Thom, \emph{Nonsofic wreath products of residually finite groups}, arXiv:2608.06222.
+\bibitem{NS} N. Nikolov and D. Segal, \emph{Generators and commutators in finite groups; abstract quotients of compact groups}, Invent. Math. \textbf{190} (2012), 513--602.
+\bibitem{S} \emph{Every weakly sofic group lies in the class S}, in the public repository \url{https://github.com/SauersML/group-approximation}.
+\bibitem{P} \emph{An extension of a sofic group by a weakly sofic kernel is weakly sofic}, in the same repository.
+\end{thebibliography}
+\end{document}
