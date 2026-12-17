@@ -102,6 +102,18 @@ sources:
       The naive entropy is 0 if infinitely many elements of the group act trivially. Not used in the
       proof.
 
+  - title: Entropy of group actions beyond uniform lattices
+    authors: [Till Hauser, Friedrich Martin Schneider]
+    year: 2022
+    type: paper
+    id: https://arxiv.org/abs/2202.02088
+    location: "Corollary 6.8; Ergodic Theory Dynam. Systems 45 (2025), 1461-1502"
+    relationship: background
+    note: >-
+      The naive entropy is 0 for every continuous measure-preserving action of a topological group that
+      contains an infinite precompact subset. A discrete group has no such subset, so this does not meet the
+      theorem here. Not used in the proof.
+
   - title: Naive entropy of dynamical systems
     authors: [Peter Burton]
     year: 2016
@@ -266,7 +278,8 @@ acknowledgements: >-
   Romagnoli proved that for amenable groups the infimum formula gives the usual entropy. The theorem is modelled on Tom Meyerovitch's
   theorem for sofic entropy, whose idea of repeating labels is used here; Benjamin Weiss had pointed
   out the case of amenable groups, and Andrei Alpeev and Brandon Seward have related theorems for sofic
-  and Rokhlin entropy. For the topological half a stronger example follows from a theorem of Chunlin Liu.
+  and Rokhlin entropy. Till Hauser and Friedrich Martin Schneider have a theorem on naive entropy 0 for
+  topological groups. For the topological half a stronger example follows from a theorem of Chunlin Liu.
   The proof uses B. H. Neumann's theorem on coset covers, which is in
   Mathlib; the lemma made from it is a case of P. M. Neumann's separation lemma. Built on Lean 4 and Mathlib, with the work of all their contributors. We claim no approval by
   anybody cited here.
