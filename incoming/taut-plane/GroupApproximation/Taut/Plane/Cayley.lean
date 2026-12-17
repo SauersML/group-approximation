@@ -14,8 +14,10 @@ Cayley hyperbolic plane (`cayleyModel`), and `cayleyPlane` is this plane in the 
 space `𝕆²`, with all the properties that the proof of rigidity uses. Its dimension is 16, its lines
 have dimension 8, and its volume entropy is `16 + 8 - 2 = 22` (`cayleyPlane_h`).
 
-The group of isometries, a real form of `F₄`, is not used: enough motions are written down in the
-Siegel domain.
+The space is built, its group is not. The isometry group is the real form `F₄(-20)` of the
+exceptional group `F₄`; it is neither defined nor used here, and nothing is claimed about it or its
+lattices. Enough motions are written down in the Siegel domain. A theorem on this space can speak of
+groups that act on it by isometries, properly and cocompactly.
 -/
 
 open scoped RealInnerProductSpace

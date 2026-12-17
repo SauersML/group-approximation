@@ -80,6 +80,10 @@ theorem quasiRefl_star (hc : c ≠ 0) (hv : c + star c = hdot v v) (z : V K n) :
   rw [h1, rmul_neg_right, sub_neg_eq_add]
   exact sub_add_cancel _ _
 
+theorem quasiRefl_neg (z : V K n) : quasiRefl v c (-z) = -quasiRefl v c z := by
+  rw [quasiRefl, quasiRefl, hdot_neg_right, mul_neg, rmul_neg_right, neg_sub, sub_neg_eq_add,
+    neg_add_eq_sub]
+
 variable [InnerProductSpace ℝ K] [IsHypScalar K]
 
 theorem norm_quasiRefl (hc : c ≠ 0) (hv : c + star c = hdot v v) (z : V K n) :
@@ -87,10 +91,6 @@ theorem norm_quasiRefl (hc : c ≠ 0) (hv : c + star c = hdot v v) (z : V K n) :
   have h : (‖quasiRefl v c z‖ ^ 2) • (1 : K) = (‖z‖ ^ 2) • (1 : K) := by
     rw [← hdot_self, ← hdot_self, hdot_quasiRefl hc hv]
   exact (pow_left_inj₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).1 (smul_one_injective h)
-
-theorem quasiRefl_neg (z : V K n) : quasiRefl v c (-z) = -quasiRefl v c z := by
-  rw [quasiRefl, quasiRefl, hdot_neg_right, mul_neg, rmul_neg_right, neg_sub, sub_neg_eq_add,
-    neg_add_eq_sub]
 
 /-- For two different columns of the same norm the numbers are as required. -/
 theorem quasiRefl_data {a b : V K n} (h : ‖a‖ = ‖b‖) (hab : a ≠ b) :

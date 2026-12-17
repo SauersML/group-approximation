@@ -174,7 +174,7 @@ end Lift
 theorem TrivFib.exists_lift {X Y Z : SSSet} {p : X ⟶ Y} (hp : TrivFib p) (f : Z ⟶ Y) :
     ∃ g : Z ⟶ X, g ≫ p = f := by
   let e : (⊥ : Subfunctor Z).toFunctor ⟶ X :=
-    homMk (B := (⊥ : Subfunctor Z).toFunctor) 
+    homMk (B := (⊥ : Subfunctor Z).toFunctor)
       (fun k (a : (⊥ : Subfunctor Z).obj (op k)) => False.elim a.2)
       (fun k _ _ _ (a : (⊥ : Subfunctor Z).obj (op k)) => False.elim a.2)
   have sq : CommSq e (⊥ : Subfunctor Z).ι p f := by

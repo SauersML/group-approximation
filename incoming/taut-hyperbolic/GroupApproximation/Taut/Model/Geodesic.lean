@@ -59,8 +59,8 @@ theorem ch_geo (ξ : Bdry K n) (a : ℝ) : ch (geo ξ a : V K n) = Real.cosh a :
   have hc := Real.cosh_pos a
   have h : 1 - ‖(geo ξ a : V K n)‖ ^ 2 = (Real.cosh a)⁻¹ ^ 2 := by
     rw [val_geo, norm_smul, ξ.norm_eq, mul_one, Real.norm_eq_abs, sq_abs,
-      Real.tanh_eq_sinh_div_cosh, div_pow, Real.sinh_sq]
-    field_simp
+      Real.tanh_eq_sinh_div_cosh, div_pow, Real.sinh_sq, sub_div,
+      div_self (pow_ne_zero 2 hc.ne')]
     ring
   rw [ch, h, Real.sqrt_sq (inv_pos.2 hc).le, inv_inv]
 
@@ -82,7 +82,10 @@ theorem dist_geo (ξ : Bdry K n) (a b : ℝ) : dist (geo ξ a) (geo ξ b) = |a -
       hdot_smul_right, hdot_self, ξ.norm_eq, one_pow, one_smul, smul_smul,
       norm_one_sub_smul_one h1, Real.cosh_sub, Real.tanh_eq_sinh_div_cosh,
       Real.tanh_eq_sinh_div_cosh]
-    field_simp
+    have hi := mul_inv_cancel₀ ha.ne'
+    have hj := mul_inv_cancel₀ hb.ne'
+    linear_combination (-(Real.sinh a * Real.sinh b) * (Real.cosh b * (Real.cosh b)⁻¹)) * hi -
+      (Real.sinh a * Real.sinh b) * hj
   have h3 := abs_of_nonneg (dist_nonneg (x := geo ξ a) (y := geo ξ b))
   refine le_antisymm ?_ ?_
   · rw [← h3]
@@ -104,7 +107,7 @@ section Exists
 variable [Nontrivial (V K n)]
 
 instance : Nonempty (Bdry K n) := by
-  obtain ⟨ξ, hξ⟩ := NormedSpace.sphere_nonempty (x := (0 : V K n)).2 zero_le_one
+  obtain ⟨ξ, hξ⟩ := (NormedSpace.sphere_nonempty (x := (0 : V K n)) (r := 1)).2 zero_le_one
   exact ⟨Bdry.mk ξ (mem_sphere_zero_iff_norm.1 hξ)⟩
 
 /-- Every point is on a geodesic through the centre. -/
