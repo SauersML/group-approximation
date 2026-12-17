@@ -24,7 +24,21 @@ on 2026-09-13.
 - The circle form (source line 235): "If Γ is an amenable group, and Γ has a faithful,
   orientation-preserving action on S^1, then Γ has a normal subgroup N, such that N is
   locally indicable, and Γ/N is a finite cyclic group."
+  **As quoted, this needs "finitely generated"** (correction of 16 December 2026, see
+  below).
 
 The abstract (source lines 151–159) says the theorem answers a question of P. Linnell.
 The printed theorem numbers were not recorded; the TeX label and the verbatim
 statements above are.
+
+**The circle form needs a finitely generated group.** `Q/Z` acts faithfully on the
+circle by rotations. All its finitely generated subgroups are finite, so its only locally
+indicable subgroup is 1, and `Q/Z` is not finite cyclic. For a finitely generated amenable
+group `Γ` with a faithful, orientation-preserving action on the circle the statement is
+true. Proof: `Γ` preserves a probability measure `μ` on the circle. So the rotation number
+is a homomorphism from `Γ` to `R/Z`. An element of its kernel `K` has a fixed point, so it
+fixes the support of `μ` pointwise. So `K` has a common fixed point and acts faithfully on
+a line, and by the theorem `K` is locally indicable. `Γ/K` is a finitely generated subgroup
+of `R/Z`, so it is `Z^a x C` with `C` finite cyclic. Let `N` be the preimage of `Z^a`. It is
+an extension of a locally indicable group by `Z^a`, so it is locally indicable, and
+`Γ/N = C`.
