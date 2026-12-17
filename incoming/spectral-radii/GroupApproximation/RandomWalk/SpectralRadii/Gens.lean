@@ -448,6 +448,7 @@ theorem exists_finset {H : Type} [Group H] {K : Law H} (hK : K.Symm) (hq : Ratl 
     (hr : IsRad K r) : ∃ (G : Type) (_ : Group G) (S : Finset G),
       (1 : G) ∉ S ∧ (∀ x ∈ S, x⁻¹ ∈ S) ∧ Subgroup.closure (S : Set G) = ⊤ ∧
         spectralRadius (fun x : S => (x : G)) = r := by
+  classical
   obtain ⟨N, hN, m, hm⟩ := exists_denominator hq
   -- there is at least one step
   have hne : Nonempty (Rep K m × Bool) := by
