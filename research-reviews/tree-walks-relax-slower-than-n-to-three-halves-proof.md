@@ -62,5 +62,7 @@ Not checked by me: the papers of others, priority, and the sections "Questions" 
 
 ## Names and versions on main
 
-- `tree-walks-relax-slower-than-n-to-three-halves`: sha256 `c91268a34eb90b8a2f65edac73e7e376fbf4169db67e953ac639865bcf8b3db3`
+- `tree-walks-relax-slower-than-n-to-three-halves`: sha256 `f4c8f865e6995e09910f426c7fdc8add40a0cf201d4ec9f510841e2b023dcd79`
 - `tree-walks-relax-slower-than-n-to-three-halves-proof`: sha256 `df7849cb730b240944d77ece6fb9fab40194635e9ab255bcb996d14b2d4726b3`
+
+Later on 17 December 2026 the claim page got three sentences on a search in arXiv and on one neighbouring chain, and its hash above was renewed. The reader has not read these sentences; the theorem and the proof page did not change.
