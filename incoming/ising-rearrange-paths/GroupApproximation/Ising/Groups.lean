@@ -642,6 +642,7 @@ theorem sum_exp_neg_le (T : Finset ℕ) (hT : ∀ m ∈ T, 1 ≤ m) :
 theorem sum_linked_le_one (x : Cell k) (𝒟 : Finset (Finset (Cell k)))
     (h : ∀ D ∈ 𝒟, x ∈ D ∧ LinkedSets.Linked (fun u ↦ cube u 1) D) :
     ∑ D ∈ 𝒟, ((3 * 3 ^ k : ℝ)⁻¹) ^ D.card ≤ 1 := by
+  classical
   obtain ⟨Δ, hΔ⟩ : ∃ Δ : ℕ, Δ = 3 ^ k := ⟨_, rfl⟩
   have e : (3 : ℝ) ^ k = Δ := by rw [hΔ, Nat.cast_pow, Nat.cast_ofNat]
   have hpos : 1 ≤ Δ := by

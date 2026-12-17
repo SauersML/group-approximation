@@ -70,6 +70,7 @@ theorem changed_columns (U : Finset (Site (k + 1))) : changed (columns U) = U :=
 
 /-! ## 2. Interfaces and walls -/
 
+open scoped Classical in
 /-- The interfaces in `Λ` are the subsets of `Λ` with connected plaquettes. -/
 theorem mem_flatInterfaces (hk : 2 ≤ k) {Λ U : Finset (Site (k + 1))} :
     U ∈ flatInterfaces Λ ↔ U ⊆ Λ ∧ Walls.IsInterface (columns U) := by
@@ -98,6 +99,7 @@ theorem changed_conf (hk : 2 ≤ k) {Λ U : Finset (Site (k + 1))} (hU : U ∈ f
 
 /-! ## 3. Groups -/
 
+open scoped Classical in
 theorem mem_groupsOf {U : Finset (Site (k + 1))} {G : Finset (Walls.Cell k → Walls.Col)} :
     G ∈ groupsOf U ↔ Groups.IsGroup Groups.plaqs (Groups.root k) (wallsOf U) G := by
   unfold groupsOf
