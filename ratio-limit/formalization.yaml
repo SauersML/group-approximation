@@ -107,9 +107,9 @@ sources:
     relationship: background
     note: >-
       An example of a Markov chain on the integers, with steps of length at most 1, that can be stopped for
-      good at 0. The negative and the positive numbers take turns for ever in being the likelier place, and
-      the ratio limit property fails. Known to us through the thesis of T. Kousha; of the paper itself we saw
-      only the summary.
+      good at 0. The negative and the positive numbers take turns for ever in being the likelier place, and T.
+      Kousha showed that the ratio limit property fails for it, see the next entry. Known to us through the
+      thesis of T. Kousha; of the paper itself we saw only the summary.
 
   - title: "Kesten's Yaglom limit counterexample"
     authors: ["T. Kousha"]

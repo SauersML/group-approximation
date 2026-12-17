@@ -79,11 +79,11 @@ The proof shows that such a pair exists; it does not name one.
 * The ratio of the chances for one place at two consecutive times always converges, for irreducible aperiodic walks on groups
   (P. Gerl, 1978; see W. Woess, [2022](https://arxiv.org/abs/2209.00319)).
 * Outside of groups such a failure was known: for a Markov chain (F. J. Dyson, 1960, in K. L. Chung's book), for a chain
-  on the integers that can be stopped for good at 0 (H. Kesten, 1995; known to us through the thesis of Termeh Kousha,
-  [2007](https://ruor.uottawa.ca/handle/10393/27467)), for a graph with weights (Gady Kozma,
-  [2014](https://arxiv.org/abs/1111.4593)), and for the heat kernel of a surface with two ends (B. Li,
-  [2026](https://arxiv.org/abs/2611.39394)). Kozma and Li both start from a conjecture of E. B. Davies (1997) on heat
-  kernels of manifolds. The idea of two halves that take turns is in Kesten's example and in Kozma's graph.
+  on the integers that can be stopped for good at 0 (an example of H. Kesten, 1995; that the property fails for it is
+  shown in the thesis of Termeh Kousha, [2007](https://ruor.uottawa.ca/handle/10393/27467), Section 3.6), for a graph
+  with weights (Gady Kozma, [2014](https://arxiv.org/abs/1111.4593)), and for the heat kernel of a surface with two ends
+  (B. Li, [2026](https://arxiv.org/abs/2611.39394)). Kozma and Li both start from a conjecture of E. B. Davies (1997) on
+  heat kernels of manifolds. The idea of two halves that take turns is in Kesten's example and in Kozma's graph.
 * P. Wu and Q. Peng ([2026](https://doi.org/10.5281/zenodo.24746416)) found oscillating ratios for powers of an element of a
   real group algebra, with a negative coefficient, so not for a random walk.
 
