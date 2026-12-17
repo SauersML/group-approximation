@@ -213,10 +213,12 @@ a map `Θ` from `[[R]]` to the bijections between subsets of `V` which
 Bowen and Burton do not print a definition; they refer to G. Elek and G. Lippner, *Sofic equivalence
 relations* (arXiv:0906.3619). The definition here is Definition 2.1 of L. Cordeiro, *An elementary
 approach to sofic equivalence relations* (arXiv:1608.05608v2), who takes it from N. Ozawa, without
-his condition (i), which he calls unnecessary, and with the measure divided by `ν(S)`. By the remark
-after his Proposition 2.4 it is equivalent to the definition of L. Păunescu, *On sofic actions and
-equivalence relations* (arXiv:1002.0605), who proves that his agrees with the one of Elek and
-Lippner. These equivalences are not proved in Lean here. -/
+his condition (i), which he calls unnecessary, and with the measure divided by `ν(S)`. His `[[R]]` is
+taken modulo null sets; this makes no difference, because maps which preserve products and the trace
+preserve the distance as well (his Theorem 2.2). By the remark after his Proposition 2.4 the
+definition is equivalent to the one of L. Păunescu, *On sofic actions and equivalence relations*
+(arXiv:1002.0605), who proves that his agrees with the one of Elek and Lippner. None of this is
+proved in Lean here. -/
 def IsSoficRelation (ν : Measure S) (R : S → S → Prop) : Prop :=
   ∀ F : Finset (S ≃. S), (∀ φ ∈ F, IsPartialIsomorphism R φ) → ∀ ε : ℝ, 0 < ε →
     ∃ (V : Type) (_ : Finite V) (_ : Nonempty V) (Θ : (S ≃. S) → (V ≃. V)),

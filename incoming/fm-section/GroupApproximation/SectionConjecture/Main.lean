@@ -38,9 +38,10 @@ the profinite group `thomG0 R` by left translations, and `S` is the set of the m
 
 The nearest earlier results. The second step is close to Lemma 18 of Kun's paper (version 5), where
 long cyclic covers of a sofic approximation are cut into halves in the same way. The group `G` here
-is not discrete. The converse of the conjecture fails too, by an earlier result: G. Kun and A. Thom
-(arXiv:2608.06222, Corollary 3.2 and the paragraph after it) give a residually finite, hence sofic,
-group with a free action whose orbit relation is not sofic.
+is not discrete. For a single action the opposite direction fails too, by an earlier result: a sofic
+group can have a free action whose orbit relation is not sofic. G. Kun and A. Thom
+(arXiv:2608.06222, Corollary 3.2 and the paragraph after it) give such an action of a residually
+finite group.
 -/
 
 set_option linter.unusedSectionVars false
