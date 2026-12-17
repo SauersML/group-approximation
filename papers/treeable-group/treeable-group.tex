@@ -1,0 +1,358 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,tikz}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\cost}{\operatorname{cost}}
+\title{A treeable group that is not strongly treeable}
+\author{}
+\date{\normalsize NOT PEER REVIEWED. Written by AI agents and read by other AI agents;\\
+no human expert has checked it, and it is not formalized.}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent A countable group is treeable if the orbit relation of one of its free probability measure preserving
+actions has a treeing, and strongly treeable if this holds for all of them. Gaboriau asked in 2000 whether
+these properties differ. We show that they do, already for torsion-free hyperbolic groups: there is such a
+group that is treeable, but its Bernoulli shift is not. The two actions have the geometric dimensions $1$ and $2$,
+which answers a question that Gaboriau asked in 2002. The example comes from a statement about free groups: a
+finitely generated subgroup can be a free factor of the orbit relation in one free action and not in
+the Bernoulli shift. The lower bounds rest on the recent construction of a group without fixed price \cite{FP}. Independently of it we show that treeability passes from a free action to
+every free action that weakly contains it. This answers a question of Burton and Kechris, and shows that a
+group is strongly treeable exactly if its Bernoulli shift is treeable.
+\end{abstract}
+
+\section{Results}
+
+All groups are countable and all actions are on standard probability spaces, preserve the measure, and are written on
+the right. ``Free'' means free almost everywhere. For an action of $G$ on $(X,\mu)$ and a subgroup $L$ let $\R_L$ be the orbit relation of $L$. A \emph{treeing} of
+a relation is a measurable graph whose components are trees and are the classes. The \emph{cost} of a graph is half its
+mean degree, and the cost of a relation is the infimum of the costs of the graphs that generate it. A free action is
+\emph{treeable} if its orbit relation has a treeing. A group is \emph{treeable} if one of its free actions is, and
+\emph{strongly treeable} if all are. The \emph{Bernoulli shift} of $G$ is $[0,1]^G$ with the product measure. We write $\R*\cS$
+for the free product of two relations \cite{G1}.
+
+\begin{theorem}\label{thm:hyp}
+There is a torsion-free hyperbolic group $G$ that is treeable and whose Bernoulli shift is not treeable. So $G$ is
+not strongly treeable. Every free action of $G$ has geometric dimension $1$ or $2$, and both occur.
+\end{theorem}
+
+The first part answers Question VI.2 of \cite{G1}, asked again in \cite[Question 2.5]{AG} and \cite[Question 2.61]{G3}. In Question B.2 of \cite{CGMT} it shows that one of
+the three containments is strict. By an observation of Kechris the answer to his Problem 14.15 \cite{K} is then
+no: a class-bijective factor of a treeable relation need not be treeable. (Let $a$ be a treeable free action of $G$ and $s$
+the Bernoulli shift. A treeing for $a$ lifts to $a\times s$, and the orbit relation of $s$ is a factor of that of $a\times s$.) In the
+language of \cite{PSV} the orbit relation of $s$ is weakly treeable and not treeable.
+
+The \emph{geometric dimension} of a relation is the least dimension of a measurable field of contractible simplicial
+complexes on which it acts smoothly \cite[D\'ef.\ 3.18]{G4}. Gaboriau asked whether all free actions of a group have the same one
+\cite[p.~98]{G4}. ``It is unknown whether there are groups admitting free p.m.p.\ actions with different geometric dimensions'' \cite[p.~6]{GT};
+``not a single group is known'' \cite[p.~5]{CGMT}. We found no earlier answer; the searches did not cover MathOverflow yet. That the \emph{approximate} dimension can depend on the action is shown in
+\cite[Prop.~4.1]{GT}. The two actions of $G$ also have different costs. So a hyperbolic
+group need not have fixed price; Lubotzky had thought it possible that all hyperbolic groups do \cite[p.~56]{L}. For the groups of closed hyperbolic $3$-manifolds
+this is open \cite{F}. (The group of \cite{FP} is torsion-free too, but it is neither hyperbolic nor treeable.)
+
+A subgroup $J$ of a group $A$ is a \emph{measure free factor} if $\R_A=\R_J*\cS$ for some free action of $A$ and some
+relation $\cS$ \cite[Def.\ 3.1]{G2}. It is a \emph{measure strong free factor} if this holds in every free Borel action
+and for every probability measure, invariant or not \cite[Section 5.1]{CGMT}.
+
+\begin{theorem}\label{thm:free}
+There are a free group $A$ of finite rank and a finitely generated malnormal subgroup $J$ of $A$ such that $\R_A=\R_J*\cS$
+holds for some $\cS$ in one free action of $A$, and for no $\cS$ in the Bernoulli shift of $A$. So a measure free factor of a free group
+need not be a measure strong free factor.
+\end{theorem}
+
+This bears on Question 5.8 of \cite{CGMT}, which asks for all measure strong free factors of a free group.
+
+An action $a$ on $(X,\mu)$ is \emph{weakly contained} in an action $b$ on $(Y,\nu)$ if for all measurable $A_1,\dots,A_n\subset X$, finite $F\subset G$ and
+$\eps>0$ there are $B_1,\dots,B_n\subset Y$ with $|\mu(A_ig\cap A_j)-\nu(B_ig\cap B_j)|<\eps$ for all $i,j$ and $g\in F$. Applied to the partition generated by finitely many
+translates of the $A_i$, this gives the joint statistics of all these translates.
+
+\begin{theorem}\label{thm:weak}
+Let $a$ and $b$ be free actions of a group. If $a$ is treeable and weakly contained in $b$, then $b$ is treeable.
+\end{theorem}
+
+This answers Problem 3.29 of Burton and Kechris \cite{BK}. If $a$ is a factor of $b$, this was observed by Tsankov (\cite[Section 3.8]{BK}; the proof in
+\cite[p.~78]{K1} is written for cost). Burton and Kechris also note that Theorem~\ref{thm:weak} would imply the equivalence of (1) and (2) in the following corollary. Tucker-Drob showed for every
+free $a$ that is weakly contained in $b$, treeable or not, that $b$ has at most the cost of $a$ if $b$ is treeable or has finite cost \cite[Corollary 6.22]{TD}. There
+treeability of $b$ is an assumption.
+
+\begin{corollary}\label{cor:weak}
+For an infinite group $G$ the following are equivalent: (1) $G$ is strongly treeable; (2) the Bernoulli shift of $G$ is treeable;
+(3) the Bernoulli shift of $G$ weakly contains the action of $G$ on some invariant random tree with vertex set $G$.
+\end{corollary}
+
+\noindent\textbf{What the proofs need.} Theorem~\ref{thm:weak} is proved here in full, with no input beyond standard facts.
+Theorem~\ref{thm:free} needs the random models and the rank theorem of \cite{FP} (Proposition 5.2 and Theorem 7.1 there).
+Theorem~\ref{thm:hyp} needs these and the bound for amalgams (Proposition 4.1 there). The paper \cite{FP} is a preprint.
+From Gaboriau \cite{G1} we use throughout: a treeing attains the cost (IV.1); a graph of finite cost that attains the cost is a
+treeing (I.11); a free group of rank $r$ has cost $r$ in all free actions; subrelations of treeable relations are treeable (IV.4); all
+treeings of free actions of one group have the same cost (VI.21).
+
+\medskip
+\noindent\textbf{The idea.} The group of \cite{FP} contains a free group $A$ and a subgroup $J$ of the same rank, such that in the
+Bernoulli shift the edges that one needs besides $\R_J$ to generate $\R_A$ have a cost bounded below by some $\eta>0$. We take many copies of this pair
+and twist all of them by one common generator $c$. Now the rank of $A$ is larger than that of $J$ by one. In the
+Bernoulli shift the copies still do not help each other, so the edges besides $\R_J$ cost more than $1$. But in an action
+chosen by hand, edges of cost $1$ are enough, and then they form a treeing and $J$ is a free factor. This is
+Proposition~\ref{prop:good}, the step that we did not find in the literature. That amalgams over a measure free factor are treeable is
+known \cite[Theorem 3.6]{G2}, \cite[Theorem 2.18]{Al}.
+
+\section{The groups}
+
+Let $\eta>0$ be the constant of \cite{FP} ($\eta=\alpha/100$ there), and let $N\ge 2/\eta$ be an integer. Let $A$ be the free group on
+$a_k,\,b_{k,1},\dots,b_{k,100}$ for $1\le k\le N$, and $c$. Its rank is $101N+1$. Put
+\[
+ g_k=a_kb_{k,1}\,a_kb_{k,2}\cdots a_kb_{k,100}\,c ,\qquad
+ J=\langle\, b_{k,i},\ g_k : 1\le k\le N,\ 1\le i\le 100\,\rangle .
+\]
+So $J$ has $101N$ generators. Let $M\ge 101N$, and let
+\[ G=A*_JA*_J\cdots*_JA \qquad (M\text{ copies of }A). \]
+$G$ is torsion-free. We put $u_{k,0}=1$ and $u_{k,i}=u_{k,i-1}a_kb_{k,i}$, so that $g_k=u_{k,100}\,c$. Since
+$b_{k,i}=a_k^{-1}u_{k,i-1}^{-1}u_{k,i}$, the elements $a_k$, $u_{k,i}$ $(1\le i\le 100)$ and $c$ are also a free basis of $A$.
+With the constants of \cite{FP}, $N$ is larger than $10^{19}$. We made no attempt to make it small.
+
+\begin{lemma}\label{lem:mal}
+$J$ is malnormal in $A$: if $g\in A\setminus J$, then $J\cap gJg^{-1}=1$. The group $G$ is hyperbolic.
+\end{lemma}
+
+\begin{proof}
+The folded graph $\Delta$ of $J$ has a base point $p$ with a loop for each $b_{k,i}$, a point $q$ with an edge $c$ from $q$ to $p$, and for each
+$k$ a path from $p$ to $q$ that spells $a_kb_{k,1}\cdots a_kb_{k,100}$. $J$ is malnormal if the pairs of different vertices span a forest in the product
+$\Delta\times\Delta$. An edge between such pairs comes from two different edges of $\Delta$ with the same label. The label $c$ occurs only once. Let $v_{k,i}$ be
+the point before $b_{k,i}$ on the $k$-th path. An edge with the label $a_k$ ends in some $(v_{k,i},v_{k,j})$ with $i\ne j$; the edges that leave these two
+points have different labels, so no other edge meets this pair. An edge with the label $b_{k,i}$ starts, up to the order, in $(p,v_{k,i})$, since
+the label occurs only at $p$ and at $v_{k,i}$. The only other edge at $v_{k,i}$ is an $a_k$ that arrives, and no $a_k$ arrives at $p$; so no other
+edge meets this pair. So every edge has an end that meets no other edge, and the graph is a forest.
+
+For the second statement we add the copies of $A$ one after the other. An amalgam of two hyperbolic groups over a subgroup that is
+quasi-isometrically embedded in both and malnormal in one is hyperbolic \cite[Theorem 2]{KM}. $J$ is quasi-isometrically
+embedded in $A$, as a finitely generated subgroup of a free group. An amalgam of copies of $A$ over $J$ retracts onto each copy, by the map that
+is the identity on all copies. So $A$, and hence $J$, is quasi-isometrically embedded in it.
+\end{proof}
+
+\section{An action in which \texorpdfstring{$J$}{J} is a free factor}
+
+\begin{proposition}\label{prop:good}
+$A$ has a free action with $\R_A=\R_J*\cS$, where $\cS$ has a treeing of cost $1$. Moreover, $\R_J$ has a treeing of cost $101N$.
+\end{proposition}
+
+Let $A$ act on $X$. A \emph{letter} is a pair $(a_k,x)$ or $(c,x)$ with $x\in X$. It stands for the step from $x$ to $xa_k$ or to $xc$. The path that
+spells $g_k$ from $x$ has $101$ steps that are not in $J$. Their letters form the \emph{row} $(k,x)$:
+\[ (a_k,xu_{k,0}),\ (a_k,xu_{k,1}),\ \dots,\ (a_k,xu_{k,99}),\ (c,xu_{k,100}). \]
+The two ends $x$ and $xg_k$ of the path are in one $J$-orbit. So if $100$ steps of a row stay in some relation that contains $\R_J$, then so does the last one
+(Figure~\ref{fig:row}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.12cm,y=1cm,>=stealth]
+\foreach \i in {0,...,11} \fill (\i,0) circle (1.4pt);
+\foreach \i/\l in {0/2,2/0,4/5,8/1} \draw[very thick,->] (\i+.08,0)--(\i+.92,0) node[midway,above=2pt]{\small $\l$};
+\draw[very thick,dashed,->] (10.08,0)--(10.92,0) node[midway,above=2pt]{\small $\mathbf 7$};
+\foreach \i in {1,3,5,7,9} \draw[gray] (\i+.08,0)--(\i+.92,0);
+\node at (6.5,0) {$\cdots$};
+\foreach \i in {6,7} \fill[white] (\i,0) circle (2.4pt);
+\draw[gray] (6.9,0)--(7.92,0);
+\draw[gray] (0,-.1) .. controls (0,-1.6) and (11,-1.6) .. (11,-.1) node[midway,below=1pt,black]{\small in $J$};
+\node[below left] at (0,0) {\small $x$};
+\node[below right] at (11,0) {\small $xg_k$};
+\foreach \i in {0,2,4,8} \node[below=1pt] at (\i+.5,0) {\scriptsize $a_k$};
+\node[below=1pt] at (10.5,0) {\scriptsize $c$, top};
+\end{tikzpicture}
+\caption{A row, with the levels of its letters. The thin steps are in $J$ and are given for free. When all steps of level below $7$ are
+there, the step of level $7$ is free as well.}\label{fig:row}
+\end{figure}
+
+\begin{lemma}\label{lem:levels}
+One can choose an action of $A$ on $X=[0,1]$, a level in $\{0,1,2,\dots\}$ for each letter, and in each row one place, the \emph{top}, such that
+\emph{(a)} the letter at the top has a larger level than all other letters of the row;
+\emph{(b)} every letter of level at least $1$ is at the top of a row;
+\emph{(c)} the letters of level $0$ have total measure $1$.
+\end{lemma}
+
+\begin{proof}
+Let $\eps=1/(2N)$ and $q=1-\eps$. For each $k$ let $P_k$ be a copy of $[0,1]$, the space of the rows $(k,\cdot)$. Independently give each row the level $m\ge1$ with
+probability $\eps q^{m-1}$, and a \emph{kind}: $c$ with probability $\eps$ and $a$ with probability $q$. The letters $(a_k,\cdot)$ get the level $m\ge 0$ with probability
+$\eps q^m$. The space of the letters $(c,\cdot)$ is split into a part of measure $1-N\eps$, of level $0$, and parts $D_1,\dots,D_N$ of measure
+$\eps$; in $D_k$ the level is $m\ge1$ with probability $\eps q^{m-1}$. So (c) holds, since $N\eps+(1-N\eps)=1$. We now choose measure
+preserving bijections $\beta_{k,i}$ from $P_k$ to $X$, which say which letter a row has in the place $i$.
+
+\emph{Places $0\le i\le 98$.} Rows of level $m$ go to letters of level $m-1$. Both have measure $\eps q^{m-1}$.
+
+\emph{Place $99$.} Rows of kind $a$ and level $m$ go to letters of level $m$. Both have measure $\eps q^m$. This is the top. Rows of kind $c$
+go to the letters of level $0$. Both have measure $\eps$.
+
+\emph{Place $100$.} Rows of kind $c$ and level $m$ go to letters of level $m$ in $D_k$. Both have measure $\eps^2q^{m-1}$. This is the top. Rows of
+kind $a$ go to the letters $(c,\cdot)$ outside of $D_k$, both of measure $q$, by the map that is monotone in the level. The level falls if for all $m\ge1$ the
+rows of level at most $m$ have no larger measure than the letters of level at most $m-1$:
+\[ q(1-q^m)\ \le\ (1-N\eps)+(N-1)\eps(1-q^{m-1})\ =\ q-(N-1)\eps q^{m-1}. \]
+This says $(N-1)\eps\le q^2$, which holds since $(N-1)\eps<\frac12<(\frac34)^2\le q^2$.
+
+Now (a) and (b) are clear. Identify $P_k$ with $X$ by $\beta_{k,0}$, let $u_{k,i}$ act as $\beta_{k,i}\beta_{k,0}^{-1}$, and let $a_k$ and $c$ act trivially.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:good}]
+Let $Y$ be a free action of $A$ and $Z=X\times Y$. Let $E$ consist of the edges $\{z,za_k\}$ and $\{z,zc\}$ whose letter at the first coordinate of $z$ has level
+$0$. By (c) its cost is $1$. Let $\mathcal Q$ be generated by $\R_J$ and $E$. By induction on the level, every step $z\to za_k$ and $z\to zc$ is in $\mathcal Q$: if
+its level is at least $1$, it is at the top of a row by (b), the other steps of the path of this row are in $\mathcal Q$ by (a) and induction, and the ends of the
+path are in one $J$-orbit. So $\mathcal Q=\R_A$. The $101N$ generators of $J$ together with $E$ are a graph of cost $101N+1$ that generates $\R_A$. This is the rank of
+$A$ and hence the cost of $\R_A$. So this graph is a treeing, and both statements follow.
+\end{proof}
+
+\section{The Bernoulli shift of \texorpdfstring{$A$}{A}}
+
+\begin{proposition}\label{prop:bern}
+Let $\Omega$ be a standard probability space whose measure is not a point mass, and $E$ a graph on $\Omega^A$ such that $\R_J$ and $E$ generate $\R_A$. Then $E$ has cost at least $N\eta\ge2$.
+\end{proposition}
+
+\begin{proof}
+Let $A$ act on a finite set $V$ with $n$ points. For $1\le k\le N$ let
+\[ D_k(V)=\bigl\langle\, x_{k,v}\ (v\in V)\ \big|\ x_{k,v}\,x_{k,vu_{k,1}}\cdots x_{k,vu_{k,99}}=1\ (v\in V)\,\bigr\rangle , \]
+and let $D(V)$ be the free product of these $N$ groups. Put $\theta(v,a_k)=x_{k,v}$ and $\theta(v,b_{k,i})=\theta(v,c)=1$. As $A$ is free, $\theta$ extends to $V\times A$ with
+$\theta(v,gh)=\theta(v,g)\,\theta(vg,h)$. Then $\theta(v,g_k)$ is the relation of $D_k(V)$ that belongs to $v$. So $\theta(v,j)=1$ for all $j\in J$.
+
+\emph{Rank.} $D_k(V)$ is the group $D_V$ of \cite[Section 5]{FP} for the subgroup that $a_k$ and $b_{k,1},\dots,b_{k,99}$ generate. Let the basis $a_k,u_{k,i},c$ of $A$ act by independent uniform
+permutations of $V$. By \cite[Proposition 5.2 and its proof]{FP}, for each $k$ the assumptions of the rank theorem \cite[Theorem 7.1]{FP} hold with
+probability tending to $1$ as $n\to\infty$; and each fixed $g\ne1$ in $A$ has $o(n)$ fixed points in the mean. So we can choose a sequence of $V$ with $n\to\infty$, in which each $g\neq 1$ has $o(n)$ fixed points, and
+$\rk D_k(V)>\eta n$ for all $k$. By Grushko's theorem $\rk D(V)=\sum_k\rk D_k(V)>N\eta n$.
+
+\emph{Transfer.} This is the argument of \cite[Proposition 5.1]{FP}. We may assume that the cost $C(E)$ is finite. Split $E$ into pieces $x\mapsto xh_l$ on sets $L_l$ with $\sum_l\mu(L_l)=C(E)$, and let $\tau>0$. For almost every $x$ and every $k$ there is a path from $x$ to
+$xa_k$ of steps in $J$ and pieces of $E$ or their inverses. The action on $\Omega^A$ is free, since each $g\ne1$ in $A$ has infinite order. So the product of its steps is $a_k$. Finitely many of these path types
+suffice for all $k$ and all $x$ outside a set of measure $\tau$. We replace the finitely many $L_l$ that occur in them by sets $L_l'$ that depend on finitely many coordinates, so close that these types suffice outside
+a set of measure $2\tau$, and $\sum_l\mu(L'_l)\le C(E)+\tau$. Now take $V$ from the sequence and independent random points $\omega_v$ of $\Omega$, and let $\xi_v=(\omega_{vg})_{g\in A}$. Then $\xi_{vh}=\xi_vh$, and for all
+but $o(n)$ points $v$ the finitely many coordinates of $\xi_v$ that matter are independent. In $D(V)$ take the elements $\theta(v,h_l)$ for all $v,l$ with $\xi_v\in L'_l$, and all $x_{k,v}$ for those $v$ for which for some $k$ no path type
+works at $\xi_v$. Their expected number is at most $(C(E)+\tau+2\tau N)n+o(n)$. They generate $D(V)$: if a path type for $a_k$ works at $\xi_v$, then $x_{k,v}=\theta(v,a_k)$ is the product of the
+values of $\theta$ along the path; steps in $J$ have the value $1$, and the other values are on the list, or their inverses are. So $N\eta\le C(E)+\tau+2\tau N$ for all $\tau>0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:free}]
+By Lemma~\ref{lem:mal} and Proposition~\ref{prop:good} it remains to look at the Bernoulli shift. Suppose that $\R_A=\R_J*\cS$ there. $\cS$ is treeable, as a subrelation of $\R_A$. A treeing of $\cS$ together with the
+treeing of $\R_J$ by the $101N$ generators is a treeing of $\R_A$, so it has cost $101N+1$. So the treeing of $\cS$ has cost $1$, and together with $\R_J$ it generates $\R_A$. This contradicts Proposition~\ref{prop:bern}.
+\end{proof}
+
+\section{Proof of Theorem \ref{thm:hyp}}
+
+\emph{A treeable action.} By Proposition~\ref{prop:good} and \cite[Theorem 3.6]{G2} $G$ is treeable. We repeat the short argument, since we need the cost. Let $Z$ be the action of $A$ from Proposition~\ref{prop:good}. Let $G$ act on the product $W$ of the actions co-induced from the $M$ copies of $A$ on $Z$, and of a Bernoulli
+shift. This is a free action that maps to $Z$, for each copy $A_i$ of $A$. So $\R_{A_i}=\R_J*\cS_i$ on $W$, where $\cS_i$ has a treeing of cost $1$. Hence $\R_G=\R_J*\cS_1*\cdots*\cS_M$ has a treeing of
+cost $101N+M$.
+
+\emph{The Bernoulli shift.} Let a cyclic group $C_M=\langle t\rangle$ of order $M$ permute the copies of $A$ cyclically and fix $J$. Then
+\[ \Gamma:=G\rtimes C_M\ =\ A*_J(J\times C_M), \]
+because both groups have the generators $A,t$ and the relations $t^M=1$, $[t,J]=1$. Proposition 4.1 of \cite{FP} says: \emph{if $\Gamma=A*_JB$ is finitely generated, $J$ is infinite and $\Gamma$
+acts freely, then $\cost(\R_\Gamma)\ge1+\delta$, where $\delta$ is the infimum of the costs of the graphs $E$ such that $\R_J$ and $E$ generate $\R_A$.}
+
+Let $X=[0,1]^G$, and let $Y=X\times_G\Gamma$ be the induced action: its points are the $[x,\gamma]$ with $[xg,\gamma]=[x,g\gamma]$. It is the disjoint union of the sets $Y_i=\{[x,t^i]\}$, $0\le i<M$, each a copy of $X$ with the
+measure $1/M$. For $a\in A$ we have $[x,t^i]a=[x(t^iat^{-i}),t^i]$. So on $Y_i$ the group $A$ acts like one of its copies in $G$ acts on $X$, that is, as a Bernoulli shift $\Omega^A$, and $J$ acts as itself. By Proposition~\ref{prop:bern} the part of $E$ in $Y_i$ has cost at least $2/M$. So $\delta\ge2$ and
+$\cost(\R_\Gamma)\ge3$ on $Y$. The set $Y_0$ meets every orbit, and $\R_\Gamma$ restricted to it is $\R_G$ on $X$. By Gaboriau's formula for restrictions \cite[II.6]{G1}
+\[ \cost(\R_G)-1=M\,(\cost(\R_\Gamma)-1)\ \ge\ 2M . \]
+So the Bernoulli shift of $G$ has cost at least $1+2M>101N+M$. Since all treeable free actions of $G$ have the same cost, it is not treeable.
+
+\emph{Geometric dimension.} $G$ is an iterated amalgam of free groups over a free group. So it acts freely on a contractible simplicial complex $K$ of
+dimension $2$: realize the groups by finite graphs, join them by cylinders over the graph of $J$, and take the universal cover. The constant field $K$ \cite[D\'ef.\ 3.10]{G4} shows that every free action of $G$ has
+geometric dimension at most $2$. A relation with infinite classes never has dimension $0$, and it has dimension $1$ if and only if it has a treeing \cite[p.~98]{G4}, \cite[Section 4]{GT}. (No proof is printed there that dimension $1$ is enough. Here is one. Let $\R$ act on a field of trees, smoothly on the set $V$ of all vertices. Each tree is mapped injectively to the standard space
+$V/\R$, and trees over equivalent points have the same image. So the edges give a treeing of a relation $\R'$ on $V/\R$. Choose a vertex $s(x)$ in the tree of $x$ in a Borel way. Then $x\mathrel{\R}y$ if and only if $[s(x)]\mathrel{\R'}[s(y)]$, and
+treeability passes down along such Borel reductions \cite[Proposition 3.3]{JKL}.) So the
+first action has dimension $1$ and the Bernoulli shift has dimension $2$. With Lemma~\ref{lem:mal} this proves Theorem~\ref{thm:hyp}. \qed
+
+\section{Treeability goes up under weak containment}
+
+For finite $G$ every free action is treeable, so nothing is to prove. Let $G$ be infinite. A graph $K$ on the orbits of a free action is given by the sets $K_g=\{x:\{x,xg\}\text{ is an edge}\}$; we call $g$ a \emph{label} of this edge. For finite $F\subset G$ let $d_F(K,L)=\sum_{g\in F}\mu(K_g\triangle L_g)$, and let
+$d=\sum_i2^{-i}d_{\{g_i\}}$ for an enumeration $g_1,g_2,\dots$ of $G$. This is a complete metric. The \emph{window statistics} of $K$ are the joint distributions of finitely many of the events $xu\in K_g$.
+
+\begin{lemma}\label{lem:close}
+Let $T$ be a treeing of a free action $z$, and let $K_1,K_2,\dots$ be graphs on the orbits of $z$ whose window statistics tend to those of $T$. Then $z$ has treeings $T_j$ with $d(T_j,K_j)\to0$.
+\end{lemma}
+
+Nothing is assumed about how $K_j$ lies relative to $T$. The idea: $T$ says how to join points, $K_j$ says along which edges, and the universal cover of $K_j$ is a tree that contains both.
+
+\begin{proof}
+Fix a finite symmetric $F\subset G$ and $\kappa>0$. For all large $j$ we construct a treeing $T_j$ with $d_F(T_j,K_j)<10|F|\kappa$. Write $K=K_j$. We choose, in this order, finite sets $F_1,V,U,F_2$ and numbers $e,l,j$:
+\begin{itemize}\itemsep0pt
+\item $F_1\supset F$ symmetric and $V$, such that the edges of $T$ with labels in $F_1$ between points of $xV$ join $x$ to more than $|F|$ points, except for measure $\kappa$;
+\item $e<\kappa$ with $4e|V|^2|F_1|<\kappa$;
+\item $U\supset F_1\cup\{1\}$, such that for each $g\in F_1$ the path of $T$ from $x$ to $xg$ stays in $xU$, except for measure $e$; let $H=U^{-1}U$;
+\item $l$ and a symmetric $F_2$, such that for each $h\in H$ the tree $T$ has a path from $x$ to $xh$ of length at most $l$ with labels in $F_2$, except for measure $e/|U|^2$;
+\item $j$ so large that $K$ has the first property except for measure $2\kappa$ and the last one except for measure $2e/|U|^2$, and that, except for measure $e$, $K$ has no cycle with labels in $F_1\cup F_2$ within $|U|l+1$ such steps of $x$.
+\end{itemize}
+
+\emph{The good part of $T$.} An edge $\{x,xh\}$ of $T$ is \emph{good} if $h\in H$ and $K$ has a path from $x$ to $xh$ of length at most $l$ with labels in $F_2$. We choose one such path for each good edge. Let $P$ be the relation generated by the good edges. For $x\mathrel Py$ let $s(x,y)$ be the reduced path of $K$ that we get
+from the path of $T$ from $x$ to $y$ by replacing each edge by the chosen path and cancelling backtracks. As $T$ is a tree, $s(x,z)$ is $s(x,y)s(y,z)$ after cancelling.
+
+\emph{A tree on every class.} Let $O$ be a class of $P$ and $x\in O$. The reduced paths of $K$ that start in $x$ are the vertices of a tree $C_O$, the universal cover of a component of $K$. The map $y\mapsto s(x,y)$ embeds $O$ in it. Another base point $x'$ gives the same tree, by $p\mapsto s(x',x)p$. Send every vertex of $C_O$ to a nearest
+point of $O$, step by step, each time to the neighbour with the first possible label. The vertices that end in the same point span a subtree. Contract these subtrees. This gives a tree with vertex set $O$, and together a treeing $T_P$ of $P$. Points of $O$ that are neighbours in $C_O$ are neighbours in $T_P$.
+
+\emph{$T_P$ contains most of $K$.} Let $K'$ be the set of the edges $\{x,y\}$ of $K$ with $x\mathrel Py$ for which $s(x,y)$ is this one edge. So $K'\subset T_P$. We claim: \emph{for $g\in F_1$, all $x\in K_g$ outside a set of measure $4e$ have $\{x,xg\}\in K'$.} Outside of measure $e$ the path of $T$ from $x$ to $xg$ stays in $xU$. Outside of measure $2e$
+all its edges are good. The chosen paths along it and the edge $\{xg,x\}$ form a closed path in $K$ of length at most $|U|l+1$. Outside of measure $e$ there is no cycle near $x$, so this closed path cancels completely. Hence $s(x,xg)$ is the edge $\{x,xg\}$.
+
+\emph{Moving the other edges.} Contract the components of $K'$ in $T_P$. The result is a forest whose edges are the edges of $T_P$ outside $K'$. We may replace the ends of such an edge by other points of the same two components of $K'$; we still have a treeing of $P$ that contains $K'$. If one of the two components has more than $|F|$ points, we can move the end
+in it so that the label is not in $F$, since for a fixed other end different points give different labels. We do this, by a fixed rule, for all edges with a label in $F$ for which it is possible. The other ones have both ends in components with at most $|F|$ points. The points in such components have measure at most $3\kappa$: outside of measure $2\kappa$ the edges of $K$
+with labels in $F_1$ between points of $xV$ join $x$ to more than $|F|$ points, and outside of measure $4e|V||F_1|<\kappa$ all these edges are in $K'$.
+
+\emph{The treeing.} Let $T_j$ consist of this treeing of $P$ and the edges of $T$ that are not good. Contracting the classes of $P$ in $T$ gives trees with these edges, so $T_j$ is a treeing of $z$. For labels in $F$ it differs from $K$ by edges of $K$ outside $K'$ (at most $4e|F|$), edges of $T$ that are not good (at most $2e|F|$), and the edges that could not be moved
+(at most $3\kappa|F|$). The sum is less than $10|F|\kappa$. As $F$ and $\kappa$ were arbitrary, the lemma follows.
+\end{proof}
+
+We say that $b$ \emph{imitates} an extension $z$ of $b$ \emph{over} $b$ if for finitely many sets $B_i$ of $z$ there are sets $B_i'$ of $b$ such that the window statistics of the $B_i$, jointly with any finitely many given sets of $b$, are approximated as well as we like by those of the $B'_i$. The following lemma is close to \cite[Lemma 6.16]{GST},
+where the same limit is used for an action that weakly contains the action on a random tree.
+
+\begin{lemma}\label{lem:ext}
+Under the assumptions of Theorem~\ref{thm:weak}, $b$ has a treeable extension $z$ that $b$ imitates over $b$.
+\end{lemma}
+
+\begin{proof}
+Let $T$ be a treeing of $a$. As $a$ is weakly contained in $b$, there are graphs $K_j$ on the orbits of $b$ whose window statistics tend to those of $T$. Let $X$ be the space of $b$. For $x\in X$ let $K_j(x)$ be the graph on $G$ in which $u$ and $ug$ are joined if $\{xu,xug\}$ is an edge of $K_j$. Let $M_j$ be the image of the measure of $b$ under $x\mapsto(x,K_j(x))$. The $M_j$ are
+invariant measures on $X\times\{\text{graphs on }G\}$ with the same projection to $X$, and the second factor is compact. So a subsequence converges to an invariant measure on all sets $B\times(\text{cylinder set})$. Let $z$ be the action with this measure. It extends $b$, so it is free. In the second coordinate we see the law of $T$. As $a$ is free, this is almost surely a tree with vertex set $G$. So $z$ is treeable. Every set
+of $z$ is close to a finite union of sets $B\times(\text{cylinder set})$, and if we put $K_j(x)$ for the graph we get sets of $b$ that imitate it.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:weak}]
+Take $z$ from Lemma~\ref{lem:ext} and a treeing $T^0$ of $z$. Graphs of $b$ are also graphs of $z$. Let $K_0$ be empty. We construct graphs $K_n$ of $b$, treeings $T^n$ of $z$ and numbers $t_n$ with $t_{n+1}\le t_n/2\le2^{-n}$. Given $T^n$ and $K_n$, choose finitely many labels and a length such that $T^n$ joins $x$ to $xg_1,\dots,xg_n$ by paths of this length with these labels with probability more
+than $1-2^{-n}$. Call this event $E_n(T^n)$. It depends on finitely many possible edges, so there is $t_n$ such that $E_n(K)$ and $E_n(L)$ differ by measure at most $2^{-n}$ if $d(K,L)\le4t_n$. Since $b$ imitates $z$ over $b$, there are graphs of $b$ whose window statistics, jointly with $K_n$, tend to those of $T^n$. By Lemma~\ref{lem:close} we can choose $K_{n+1}$ among them such that $E_n(K_{n+1})$ has probability more
+than $1-2^{-n}$, $d(K_{n+1},K_n)<d(T^n,K_n)+t_n$, and there is a treeing $T^{n+1}$ of $z$ with $d(T^{n+1},K_{n+1})<t_n$.
+
+Then $d(K_{m+1},K_m)<t_{m-1}+t_m$ for $m\ge1$. So the $K_n$ and the $T^n$ converge to a graph $K$ of $b$, and $d(K,K_{n+1})\le3t_n$. $K$ has no cycle: a cycle would show in finitely many labels with positive probability, and then also in $T^n$ for large $n$. $K$ joins $x$ to $xg_i$ with probability at least $1-2\cdot2^{-n}$ for every $n\ge i$, hence almost surely. So $K$ is a treeing of $b$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:weak}]
+(1) implies (2). (2) implies (3), because a treeing of the Bernoulli shift $s$ is a factor map from $s$ to trees on $G$. (3) implies (2): let $t$ be the action on the random tree. Then $t\times s$ is free and treeable, and weakly contained in $s\times s\cong s$. (2) implies (1), because every free action weakly contains $s$ \cite{AW}.
+\end{proof}
+
+Theorem~\ref{thm:weak} is false for actions that are not free: the trivial action on $[0,1]$ has the empty treeing, and it is a factor of its product with a free action of $F_2\times\Z$, which is not treeable. With Theorem~\ref{thm:hyp} the corollary shows: no invariant random tree on the group $G$ there is weakly contained in the Bernoulli shift.
+
+\medskip
+\noindent\textbf{Open.} Here $N>10^{19}$, so $A$ has rank more than $10^{21}$. Are there small examples for Theorems~\ref{thm:hyp} and \ref{thm:free}? For instance, does $F_2$ or $F_3$ have a finitely generated subgroup that is a measure free factor and not a measure strong one?
+
+\begin{thebibliography}{CGMT}\itemsep1pt\small
+\raggedright
+\bibitem[AG]{AG} A. Alvarez, D. Gaboriau, \emph{Free products, orbit equivalence and measure equivalence rigidity}, arXiv:0806.2788.
+\bibitem[Al]{Al} J. Alonso, \emph{Measure free factors of free groups}, arXiv:1202.0571.
+\bibitem[AW]{AW} M. Ab\'ert, B. Weiss, \emph{Bernoulli actions are weakly contained in any free action}, arXiv:1103.1063.
+\bibitem[BK]{BK} P. Burton, A. Kechris, \emph{Weak containment of measure preserving group actions}, arXiv:1611.07921.
+\bibitem[CGMT]{CGMT} C. Conley, D. Gaboriau, A. Marks, R. Tucker-Drob, \emph{One-ended spanning subforests and treeability of groups}, arXiv:2104.07431.
+\bibitem[F]{F} M. Fr\k{a}czyk, \emph{Infinitesimal containment and sparse factors of iid}, arXiv:2512.09301.
+\bibitem[FP]{FP} OpenAI, \emph{A group without fixed price}, preprint, 5 October 2026, \url{https://github.com/openai/math}.
+\bibitem[G1]{G1} D. Gaboriau, \emph{Co\^ut des relations d'\'equivalence et des groupes}, Invent. Math. 139 (2000), 41--98.
+\bibitem[G2]{G2} D. Gaboriau, \emph{Examples of groups that are measure equivalent to the free group}, arXiv:math/0503181.
+\bibitem[G3]{G3} D. Gaboriau, \emph{Around the orbit equivalence theory, measure equivalence, cost and $\ell^2$ Betti numbers}, lecture notes, version of 3 October 2025.
+\bibitem[G4]{G4} D. Gaboriau, \emph{Invariants $\ell^2$ de relations d'\'equivalence et de groupes}, Publ. Math. IH\'ES 95 (2002), 93--150.
+\bibitem[GST]{GST} I. Goldbring, B. Seward, R. Tucker-Drob, \emph{Existentially closed measure-preserving actions of approximately treeable groups}, arXiv:2507.03195.
+\bibitem[GT]{GT} D. Gaboriau, R. Tucker-Drob, \emph{Approximations of standard equivalence relations and Bernoulli percolation at $p_u$}, arXiv:1509.00247.
+\bibitem[JKL]{JKL} S. Jackson, A. Kechris, A. Louveau, \emph{Countable Borel equivalence relations}, J. Math. Log. 2 (2002), 1--80.
+\bibitem[K1]{K1} A. Kechris, \emph{Global aspects of ergodic group actions}, Math. Surveys Monogr. 160, Amer. Math. Soc., 2010.
+\bibitem[K2]{K} A. Kechris, \emph{Global aspects of measure preserving equivalence relations and graphs}, New Zealand J. Math. 52 (2021), 691--726.
+\bibitem[KM]{KM} O. Kharlampovich, A. Myasnikov, \emph{Hyperbolic groups and free constructions}, Trans. Amer. Math. Soc. 350 (1998), 571--613.
+\bibitem[L]{L} A. Lubotzky, \emph{Expander graphs in pure and applied mathematics}, arXiv:1105.2389.
+\bibitem[PSV]{PSV} S. Popa, D. Shlyakhtenko, S. Vaes, \emph{Classification of regular subalgebras of the hyperfinite {\rm II}$_1$ factor}, arXiv:1811.06929.
+\bibitem[TD]{TD} R. Tucker-Drob, \emph{Weak equivalence and non-classifiability of measure preserving actions}, arXiv:1211.6395.
+\end{thebibliography}
+\end{document}
