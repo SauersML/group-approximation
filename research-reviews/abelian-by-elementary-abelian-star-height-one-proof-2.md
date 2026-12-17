@@ -96,3 +96,7 @@ most 23 are nilpotent, have an abelian subgroup of index 2, or are `A_4` or the 
 1. Replace the construction of the `y_k` in Lemma 3 by the counting proof, and the three cases of Lemma 5 by the two observations above. Lemma 5 loses its exceptional packet and its citation.
 2. Lemma 1: say why there is one final state: after a word of a prefix code only the empty word can follow.
 3. Lemma 4: say that `E` does not contain the empty word.
+
+**Which text this is about** (added on 17 December 2026, not by the reviewer). This review is about the longer version of the proof, sha256 `e530cad15c724f35...`, in the history of this
+repository under the same file name, for example in commit 9928ad28ad8. The numbers of lemmas and sections are those of that version. The shorter version that replaced it has its own review,
+`abelian-by-elementary-abelian-star-height-one-proof.md` in this folder.
