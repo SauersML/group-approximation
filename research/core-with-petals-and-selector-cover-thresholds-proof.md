@@ -7,7 +7,7 @@ target: core-with-petals-and-selector-cover-thresholds
 requires: []
 ---
 
-Notation as on the page of the claim. Fix a real number `M_0 ≥ 1`.
+Notation as on the page of the claim. Steps 1 to 5 write out, with constants, the example that Talagrand gives in the solution of Exercise 13.4.3 of the book of 2021. Steps 6 and 7 are the addition. Fix a real number `M_0 ≥ 1`.
 
 **The class.** Let `n` be a whole number with `n ≥ M_0 + 1`, and let `m` be a whole number with
 
@@ -74,3 +74,15 @@ As in Step 2, `(ε_i + k ε_(i'))^M ≥ k ε_(i') ε_i^M` for `M ≥ 1`. So with
 `Σ_(J in A_j) (p|J|/M)^M ≥ (2qM)^(-M) ε_i^M ε_(i') T_(i')/t = (2qM)^(-M) K^(2 d_(i') - M d_i)/t`.
 
 Since `d_(i') ≥ M_0 d_i` and `d_(i') ≥ 1`, the exponent of `K` is at least 1. So the sum is at least `K / (t (2q M_0)^(M_0))`, which is above 1 for large `K`. QED
+
+## Step 7: why the tree does not answer Talagrand's question
+
+Let `G` consist of the own sets of all nodes. Every member of `A` is a union of `q + 1` of them. With `S = 4`
+
+`Σ_(J in G) (p|J|/4)^4 = Σ_i T_i ε_i^4 / 256 = (1 + Σ_(i ≥ 1) K^(-d_i)) / 256 ≤ (1 + q/K)/256 ≤ 1` for `K ≥ q`.
+
+So `n S(G) + m ≤ 4(q + 1)` with `n = q + 1` and `m = 0`.
+
+On the other side `E_p(A) ≥ 1 + q/2` for large `K`. The root gives 1 on average. Walk down from the root, and on each level go to a child whose own set meets `X`, if there is one, and to any child if not. A node on level `i - 1` has `K^(3(d_i - d_(i-1)))` children. The own set of a child meets `X` with probability `1 - (1-p)^(n_i) ≥ 1 - e^(-ε_i) ≥ ε_i/2`. So the expected number of children with this property is at least `K^(2 d_i - 3 d_(i-1))/2`. The exponent is 2 for `i = 1`, and `(2D - 3) d_(i-1) ≥ 1` for `i ≥ 2`. The children are independent of each other and of the choices above them. So the walk finds a point of `X` on level `i` with probability at least `1 - e^(-K/2) ≥ 1/2`.
+
+Hence `n S(G) + m ≤ 8 E_p(A)` for these classes.
