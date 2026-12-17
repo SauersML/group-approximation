@@ -92,7 +92,17 @@ The verdict stands. I compared both files with the ones I had signed (c33b159a..
 4. B(x,t) is closed, lambda(W) = 0 is named. Done.
 5. The block is now T everywhere, J only the interval in Lemma 3 (and "Theorem J"). Done.
 Also changed: the status lines, which describe my part correctly, a half-sentence on the constant in point 3 of the claim page, right, and the remark that the example under Attempts is a rough calculation. That example I still have not checked.
-If the claim page is rewritten again, this signature does not cover the new version.
+
+# Third look, 17 December 2026: the versions on main (commit cea73192bbc)
+
+- claim cb9b6c53265ee8f13a045dd7a1750b70b30a63630bc85055eb567ad8e2d024eb  light-road-networks-without-logarithm.md
+- route 54188926a0d03f6d5ec1b170c96094641ec3a3ee9a956a917276594d2ad29b3c  light-road-networks-without-logarithm-second-proof.md
+
+The verdict stands for both.
+- **Route.** Compared by script with 2c68d6b0... (on_main2.py). Changed are the title lines, the status paragraph, and the words "(the sphere is connected)" in Lemma 2. That the two authors did not know each other's work is their statement; I cannot check it.
+- **Claim page.** Rewritten, so I read all of it. The theorem is the same. The explanation agrees with log-2's proof, the paragraph on the second proof with log-3's. What it says about the readers agrees with the reviews by ref-roads, log-3 and me that I have seen;
+  log-2's review of the second proof covers its new part, as the page says. The Attempts are rough calculations and reports, which I did not check.
+- One heading could mislead, no error: "An expensive ball has cheap small balls". The small balls may be expensive too, but then they use other points, as the text below it says.
 
 # First reading, of the first version
 

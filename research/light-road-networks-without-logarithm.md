@@ -28,7 +28,7 @@ In the older proof the logarithm came only from crowded places: balls of size `D
 Let `K = ε^(-(d-1)/2)` be the number of directions that matter.
 
 1. *Two counts.* In a crowded ball, give weights to the points so that they are spread out as evenly as a `(d-1)`-dimensional set would be, with as large a sum `T` as possible. Then the number of tubes that need a road is at most a constant times `K T`, because there are `K` directions, and also at most a constant times `T^2`, because each road joins two places. So a ball is expensive only if `T` is about as large as `K`.
-2. *An expensive ball has cheap small balls.* The weights of a ball of size `D` give a ball of size `D' < D` inside it at most the share `(D'/D)^(d-1)`. To be expensive itself, the small ball needs the share `D'/D`. For `d ≥ 3` this is much more, so it has to use other points.
+2. *A large ball uses little of a small one.* The weights of a ball of size `D` give a ball of size `D' < D` inside it at most the share `(D'/D)^(d-1)`. To be expensive itself, the small ball needs the share `D'/D`. For `d ≥ 3` this is much more, so it has to use other points.
 3. *Paying from the top.* Go through the sizes from large to small, and let each ball pay with those parts of the tree that no much larger ball has used. By 2, enough is left. So each piece of the tree pays for boundedly many sizes, not for `log(1/ε)` of them.
 4. *Blocks of scales.* This works inside a block of about `log(1/ε)` scales. The length of the crowded part of the tree is paid once for each block, by comparing shortest networks through finer and coarser nets, and the sum over the blocks telescopes.
 
