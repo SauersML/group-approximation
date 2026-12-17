@@ -1,0 +1,31 @@
+Summary of runs of long-range-limit-simulation.cpp, 17 December 2026. The output line by line is not in this file.
+Runs: d = 1 with N = 4000000, seed 1, up to chi = 4000; d = 2 (seeds 1 to 4), d = 3 (seeds 1 to 3) and d = 4 (seeds 1 and 2)
+with N = 10000000, up to chi = 10000. The runs for d = 4 were read before their end, at chi = 1448 and 1804.
+For each step of chi: D = log(chi2/chi1)/(s2 - s1), mean over the runs, with the standard error from the runs, and the mean time s at the end of the step.
+
+d = 1, 1 run (no standard error)
+  chi      1 to      4: D 0.7095   s at end 1.954
+  chi      4 to     16: D 0.3873   s at end 5.533
+  chi     16 to     64: D 0.2168   s at end 11.927
+  chi     64 to    256: D 0.1242   s at end 23.085
+  chi    256 to   1024: D 0.0702   s at end 42.841
+d = 2, 4 runs
+  chi      1 to      4: D 0.9288 +- 0.0003  s at end 1.493
+  chi      4 to     16: D 0.8342 +- 0.0003  s at end 3.154
+  chi     16 to     64: D 0.7739 +- 0.0015  s at end 4.946
+  chi     64 to    256: D 0.7235 +- 0.0010  s at end 6.862
+  chi    256 to   1024: D 0.6857 +- 0.0044  s at end 8.884
+  chi   1024 to   4096: D 0.6442 +- 0.0093  s at end 11.037
+d = 3, 3 runs
+  chi      1 to      4: D 1.1168 +- 0.0002  s at end 1.241
+  chi      4 to     16: D 1.4292 +- 0.0011  s at end 2.211
+  chi     16 to     64: D 1.8668 +- 0.0017  s at end 2.954
+  chi     64 to    256: D 2.4630 +- 0.0174  s at end 3.517
+  chi    256 to   1024: D 3.1343 +- 0.0166  s at end 3.959
+  chi   1024 to   4096: D 4.2954 +- 0.1716  s at end 4.289
+d = 4, 2 runs
+  chi      1 to      4: D 1.2758 +- 0.0008  s at end 1.087
+  chi      4 to     16: D 2.1450 +- 0.0013  s at end 1.733
+  chi     16 to     64: D 3.6104 +- 0.0004  s at end 2.117
+  chi     64 to    256: D 6.1718 +- 0.1485  s at end 2.342
+  chi    256 to   1024: D 10.7571 +- 0.0338  s at end 2.471
