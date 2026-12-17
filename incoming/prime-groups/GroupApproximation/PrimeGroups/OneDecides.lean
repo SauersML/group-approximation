@@ -295,7 +295,9 @@ theorem address_eq {k : ℕ} {s : ℝ} {A : Type*} [AddCommGroup A] {φ : cycles
     {E : ℝ → ℝ} (hφ : IsAddress φ g E) (z z₁ : cycles R G s k)
     (h : (z : Chain R G) - (z₁ : Chain R G) ∈ bounds R G s k) : φ z = φ z₁ := by
   have h' : φ (z - z₁) = 0 := hφ.boundary (z - z₁) h
-  rwa [map_sub, sub_eq_zero] at h'
+  have e : φ (z - z₁) = φ z - φ z₁ := AddMonoidHom.map_sub φ z z₁
+  rw [e] at h'
+  exact sub_eq_zero.1 h'
 
 /-- An address is additive on a cycle that is homologous to a sum of two. -/
 theorem address_add {k : ℕ} {s : ℝ} {A : Type*} [AddCommGroup A] {φ : cycles R G s k →+ A} {g : G}
@@ -303,7 +305,10 @@ theorem address_add {k : ℕ} {s : ℝ} {A : Type*} [AddCommGroup A] {φ : cycle
     (h : (z : Chain R G) - (z₁ : Chain R G) - (z₂ : Chain R G) ∈ bounds R G s k) :
     φ z = φ z₁ + φ z₂ := by
   have h' : φ (z - z₁ - z₂) = 0 := hφ.boundary (z - z₁ - z₂) h
-  rwa [map_sub, map_sub, sub_sub, sub_eq_zero] at h'
+  have e₁ : φ (z - z₁ - z₂) = φ (z - z₁) - φ z₂ := AddMonoidHom.map_sub φ (z - z₁) z₂
+  have e₂ : φ (z - z₁) = φ z - φ z₁ := AddMonoidHom.map_sub φ z z₁
+  rw [e₁, e₂, sub_sub] at h'
+  exact sub_eq_zero.1 h'
 
 section TwoArguments
 

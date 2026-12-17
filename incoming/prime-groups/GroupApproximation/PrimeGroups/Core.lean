@@ -114,12 +114,12 @@ theorem hasAddresses_of_quasiIsometric {k : ℕ} (hG : HasAddresses R G k) {H : 
     -- the counter in `H`: go to `G` and count there
     let τ : cycles R H s k →ₗ[R] cycles R G s₁ k :=
       (push e).restrict fun _ hc ↦ cycles_mono b₂ k (push_mem_cycles hN0 heN hc)
-    have hτ : ∀ w, (τ w : Chain R G) = push e (w : Chain R H) := fun _ ↦ rfl
     let ψ : cycles R H s k →+ A := φ.comp τ.toAddMonoidHom
-    have hψ : ∀ w, ψ w = φ (τ w) := fun _ ↦ rfl
     -- its values are taken in a quotient of the cycles of `H`, because of the universe
     have hq : ∀ w, QuotientAddGroup.mk' ψ.ker w = 0 ↔ φ (τ w) = 0 := fun w ↦ by
-      rw [← hψ, ← AddMonoidHom.mem_ker, QuotientAddGroup.ker_mk', AddMonoidHom.mem_ker]
+      have h₁ : QuotientAddGroup.mk' ψ.ker w = 0 ↔ w ∈ ψ.ker := QuotientAddGroup.eq_zero_iff w
+      have h₂ : w ∈ ψ.ker ↔ ψ w = 0 := AddMonoidHom.mem_ker
+      exact h₁.trans h₂
     have hz' : push f (z : Chain R G) ∈ cycles R H (N * s₀ + N) k := push_mem_cycles hN0 hfN hz
     refine ⟨cycles R H s k ⧸ ψ.ker, inferInstance, QuotientAddGroup.mk' ψ.ker,
       ⟨push f (z : Chain R G), cycles_mono hs k hz'⟩, ⟨fun w hw ↦ ?_, fun r w hr hw ↦ ?_⟩, hz',

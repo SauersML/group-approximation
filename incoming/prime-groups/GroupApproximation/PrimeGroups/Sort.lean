@@ -28,7 +28,7 @@ namespace GroupApproximation.PrimeGroups
 
 noncomputable section
 
-section Sort
+section Sorting
 
 variable {R : Type u} [CommRing R] {V : Type v} [LinearOrder V]
 
@@ -74,7 +74,8 @@ theorem ins_cone_self (x : V) (c : Chain R V) : ins x (cone x c) = 0 := by
 
 theorem ins_cone_gt {x y : V} (h : y < x) (c : Chain R V) :
     ins x (cone y c) = -cone y (ins x c) := by
-  have e : (ins x ∘ₗ cone y : Chain R V →ₗ[R] Chain R V) = -(cone y ∘ₗ ins x) :=
+  have e : (ins x ∘ₗ cone y : Chain R V →ₗ[R] Chain R V)
+      = -(cone y ∘ₗ ins x : Chain R V →ₗ[R] Chain R V) :=
     chain_hom_ext fun l ↦ by
       rw [LinearMap.comp_apply, cone_simplex, ins_gt h, LinearMap.neg_apply, LinearMap.comp_apply]
   exact LinearMap.congr_fun e c
@@ -266,7 +267,7 @@ theorem exists_bd_eq_sort_sub {Q : Set V → Prop} (hQ : ∀ A B : Set V, A ⊆ 
       exact fun _ hl ↦ hl.1
     rw [bd_fill h0 hbd n c hc', hz, map_zero, sub_zero, hD']
 
-end Sort
+end Sorting
 
 end
 
