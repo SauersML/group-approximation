@@ -60,13 +60,13 @@ sources:
       in the same repository, folder GroupApproximation/Contracting (abc8868e1342).
       In this package the undecidable iteration is derived directly from Mathlib's
       halting problem, and the second and the third theorem were added.
-      Three literature searches on 2026-12-16 found no earlier answer. Covered:
+      Four literature searches on 2026-12-16 and 2026-12-17 found no earlier answer. Covered:
       the abstracts on arXiv, the papers named below and papers that cite them,
       zbMATH Open, OpenAlex, DataCite, Zenodo, HAL, other preprint sites, the
-      Palomar registry, public lists of results found with AI, and general web
-      searches. Not searched: MathSciNet, MathOverflow directly, the problem list
-      of a workshop at AIM in June 2006 (no longer online), unpublished work. Not
-      everything was read in full; nobody was asked.
+      Palomar registry, public lists of results found with AI, MathOverflow and
+      Math StackExchange, and general web searches. Not searched: MathSciNet, the
+      problem list of a workshop at AIM in June 2006 (no longer online),
+      unpublished work. Not everything was read in full; nobody was asked.
 
   - title: The conjugacy problem in automaton groups is not solvable
     authors: [Zoran Šunić, Enric Ventura]
