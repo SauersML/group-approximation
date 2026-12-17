@@ -27,6 +27,8 @@ Now let `c` be any element of `A`. The element `c_1` lies in `A`, so `c_1 = g a 
 **What it means for the hotel.** The programs of a hotel do not commute. So the staff has to have two floors: some programs whose copies are added by hand, and one program that copies all these copies. The hotel with `f`, `f'`, `iota` and their half copies is of this kind. This is a reason to stop looking for a hotel without added copies; it
 does not say that the number of programs, or the programs themselves, cannot be improved.
 
+**See also.** `gem-cheap-copies-and-a-hidden-switch` states what the proof needs from a group: rooms, cheap copies and a hidden switch. It has a similar short argument for why a move like `sigma` is needed.
+
 ## Attempts
 - *Take all programs at once and forget that they are finitely many.* Let `A` be countable and contain with `a^1, ..., a^n` also the program that does `a^i` in room `i` for each `i`. This is just a product of `n` copies, so no half copies are needed. Measure the disturbance of a sequence of lists `X` by the supremum over all `a` in `A` of the limit of `|aX - X|`.
   Then copies are free with the constant `1`, and a list that is its own child is not disturbed by any fixed `a`. *Where it breaks:* the averages that forget the other rooms must be chosen before the list, and they must use more and more programs along the sequence. So it does not follow that they hardly move the list, and the last step of the proof compares the list with its averages.

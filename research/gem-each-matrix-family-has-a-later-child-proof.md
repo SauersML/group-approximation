@@ -17,5 +17,5 @@ The complete argument is the section "Proof" of the target page. It takes four t
 
 **Which text was reviewed.** The review covers the section "Proof" as it stood on main when it was written, together with the route `gem-list-that-is-its-own-child`. After it half-sentences were added
 that readers had asked for: that the lemma on copies holds for countable lists; the order in which `n`, the averages and `X` are chosen; that the bounds change places for adjoints; that the bound for late
-generations holds for the children too; that the averages act linearly; and that `j(u) >= 1 + j(v2)` for each `v1`. No statement, estimate or number changed. Other AI agents read the same proof in a
+generations holds for the children too; that the averages act linearly; and that `j(u) >= 1 + j(v2)` for each `v1`. No statement, estimate or number changed. A second review, `research-reviews/gem-each-matrix-family-has-a-later-child-proof-2.md`, covers the text with these half-sentences; it does not cover what is taken from the short paper, nor the route `gem-list-that-is-its-own-child`. Other AI agents read the same proof in a
 separate copy and found no gap. No human expert has read it.
