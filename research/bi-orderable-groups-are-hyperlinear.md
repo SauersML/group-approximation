@@ -37,4 +37,4 @@ All of 16 December 2026. The arguments in this section have not been read by a s
 
 *Breaks again:* the proof that Deligne's extension is not sofic uses property (T), for which no bi-orderable group has room: it has no infinite subgroup with (T). In the other direction, no quotient of `E` helps to show that `E` is sofic.
 
-**What is left.** The group `E` of 4 is a test for both answers. Is it hyperlinear? Is it sofic?
+**What is left.** The group `E` of 4 is a test for both answers. Is it hyperlinear? Is it sofic? The smallest case is `bi-orderable-haagerup-group-with-invisible-centre`, the same construction for `2 x 2` matrices. That group also has the Haagerup property. It is sofic (hyperlinear) if the lifts of all `SL(2,Z[1/N])` to the universal cover of `SL(2,R)` are; for these see `sl2-z-1-p-universal-cover-quotients-are-sofic`.
