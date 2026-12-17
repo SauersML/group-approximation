@@ -440,10 +440,10 @@ theorem exists_flat_average [DecidableEq V] {a : V → V → ℝ} {D A ρ θ : �
   linarith
 
 /-- **Long averages shrink small sets.**  Let `0 < ρ ≤ 1 / 2` and `θ = ρ² / 2`.  Let the weights `a` live
-on `U`, which has more than `η |V|` vertices, and suppose that between two parts of `U` with at least
-`θ² η |V| / 16` vertices there is always at least the weight `δ θ² η |V| / 16`.  Let `S` be a subset of
-`U` with at most `θ η |V| / 8` vertices.  If `K > 512 D² / (θ⁵ δ² η)`, then after `K` steps of averaging
-the indicator function of `S` is at least `ρ` at no more than `θ η |V| / 16` vertices. -/
+on `U`, which has more than `η |V|` vertices, and suppose that whenever `U` is split into two parts with
+at least `θ² η |V| / 16` vertices each, the weight between them is at least `δ θ² η |V| / 16`.  Let `S` be
+a subset of `U` with at most `θ η |V| / 8` vertices.  If `K > 512 D² / (θ⁵ δ² η)`, then after `K` steps of
+averaging the indicator function of `S` is at least `ρ` at no more than `θ η |V| / 16` vertices. -/
 theorem card_heavy_le [DecidableEq V] {a : V → V → ℝ} {D η δ θ ρ : ℝ} (ha : IsWeight a D)
     (hη : 0 < η) (hδ : 0 < δ) (hρ : 0 < ρ) (hρ2 : ρ ≤ 1 / 2) (hθ : θ = ρ ^ 2 / 2) {U : Finset V}
     (hU : η * Fintype.card V < #U) (hout : ∀ v w, v ∉ U → a v w = 0)

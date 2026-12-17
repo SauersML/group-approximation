@@ -36,8 +36,8 @@ What the words mean here.
 What is not stated here.
 
 * Reading the bit uses all cells at once.  Nothing is said about a single cell that knows the bit.
-* The condition `ε ≤ 1` in `LostAtOnce` is needed only for the number `5 / ε`: for `ε ≥ 1` the
-  adversary may rewrite all cells, which takes one step, and `5 / ε` can be less than one.
+* The condition `ε ≤ 1` in `LostAtOnce` loses nothing: for `ε ≥ 1` the adversary may rewrite all cells,
+  and everything is forgotten after one step.
 * For one graph the two results do not meet: `LostAtOnce` needs a cut whose size depends on the
   radius, and in `HeldForEver` the radius depends on the cut.  The clean alternative is the one for
   families, where `ε` and the radius do not depend on the graph.
