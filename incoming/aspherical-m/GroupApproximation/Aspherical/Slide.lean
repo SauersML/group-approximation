@@ -262,12 +262,8 @@ theorem exists_slide (h : IsFlow Φ) (hK : IsCompact K) (hne : K.Nonempty) (hN :
   obtain ⟨e, h1, h2⟩ := exists_ofMaps (A := A) (B := B) (o₁.inter o₂) cF cH
     (fun x _ h1 ↦ (hB _ (hM x (s₁ h1.1) _ (Ioo_subset_Icc_self (rσ x h1.1).1))).2 (rσ x h1.1).2)
     (fun x _ h1 ↦ (hA _ (hM x (s₁ h1.1) _ (Ioo_subset_Icc_self (rτ x h1.2).1))).2 (rτ x h1.2).2)
-    (fun x hx h1 h2 ↦ by
-      change Φ (τ (Φ (σ x) x)) (Φ (σ x) x) = x
-      rw [i1 x hx h1 h2, back])
-    (fun x hx h1 h2 ↦ by
-      change Φ (σ (Φ (τ x) x)) (Φ (τ x) x) = x
-      rw [i2 x hx h1 h2, back]) ⟨k, hKA hk⟩ ⟨k, hKB hk⟩
+    (fun x hx h1 h2 ↦ by rw [i1 x hx h1 h2, back])
+    (fun x hx h1 h2 ↦ by rw [i2 x hx h1 h2, back]) ⟨k, hKA hk⟩ ⟨k, hKB hk⟩
   refine ⟨e, fun x hx ↦ ?_⟩
   have h3 : Φ (σ x) x = x := by
     rw [← uσ x (k₁ hx) 0 e0 (by rw [h.zero]; exact (hB x (hKN hx)).1 (hKB hx)), h.zero]

@@ -195,6 +195,19 @@ theorem exists_shrink (h : IsConical ρ) {N : Set O} (hN : IsOpen N) (hc : ∀ x
     have h7 : x ∈ {x | ρ x ≤ 1} ∩ Nᶜ := ⟨hx.le.trans h3', h6⟩
     exact absurd hx (not_lt.2 (isMinOn_iff.1 h5 x h7))
 
+/-- **A partial homeomorphism near the core gives an open embedding of the whole conical space**, with
+the same values on the core. -/
+theorem exists_openEmbedding (h : IsConical ρ) {Z : Type*} [TopologicalSpace Z]
+    (e : OpenPartialHomeomorph O Z) (hc : ∀ x, ρ x = 0 → x ∈ e.source) :
+    ∃ i : O → Z, IsOpenEmbedding i ∧ ∀ x, ρ x = 0 → i x = e x := by
+  obtain ⟨ε, hε, hN⟩ := h.exists_shrink e.open_source hc
+  have h1 : ∀ x, shrink ρ ε x ∈ e.source := fun x ↦ hN _ (h.rho_shrink_lt hε x)
+  have h2 : IsOpenEmbedding fun x ↦ (⟨shrink ρ ε x, h1 x⟩ : e.source) :=
+    IsOpenEmbedding.of_comp _ e.open_source.isOpenEmbedding_subtypeVal
+      (h.isOpenEmbedding_shrink hε)
+  exact ⟨fun x ↦ e (shrink ρ ε x), e.isOpenEmbedding_restrict.comp h2, fun x hx ↦
+    congrArg e (shrink_core h.fixed ε hx)⟩
+
 /-! ## 4. Spaces without the core -/
 
 /-- The space `W` without the core. -/
