@@ -4,10 +4,12 @@ PROVER: up-fusion
 
 The verdict is for these two texts, named by the first twelve digits of their SHA-256 hashes:
 
-- claim `circle-actions-move-every-measure-off-finite-orbits`: 1a899b003e8c
+- claim `circle-actions-move-every-measure-off-finite-orbits`: 21f6ec1934c2
 - proof `circle-actions-move-every-measure-off-finite-orbits-proof`: 4c0fefedb7b2
 
 I worked through both by hand. I had read an earlier version, in which the circle was an addendum to the page on the line, and read everything again here.
+
+The full reading was of the claim in the version 1a899b003e8c. Then the status line, "What was known", the search note and question 1 were changed. I compared the versions line by line: nothing else is different, and I agree with the changes. See "The new credits" below.
 
 **What the verdict depends on.** The proof uses the Lemma of the page `almost-invariant-sets-on-a-line-are-rulers-proof` together with its proof, not only the statement of the claim it requires. I have read that page too, in the version 468e44282dd2, and found it correct.
 
@@ -54,6 +56,13 @@ The three uses follow as written. In the first one `η/(1-η) < 1/(10κℓ^2)`, 
 
 - *`Δ(2,3,8)` satisfies (a).* In the abelianization `2x = 3y = 8z = 0` and `z = -x - y`, so `8y = 0`, hence `y = 0`, and `Z/2` is left. In the double cover the cone point of order 2 disappears, the one of order 3 is doubled, and the one of order 8 becomes one of order 4. The orbifold Euler characteristic agrees: `2 · (-1/24) = -1/12` is that of `Δ(3,3,4)` with genus 0. For `Δ(3,3,4)` one gets `x + y = 0` and `3x = 0`, so `Z/3`. The group is not elementary, so it has no finite orbit on the circle at infinity.
 - *`K = P × B` does not.* `B` is perfect, so the abelianization of `K` is that of `P`, `(Z/4)^2`. `B` is countable and left-orderable, so `K` acts on the line without a common fixed point, and the constant for the line has content. The kernel of the character is the product of `B` with the group `<a, y, z>` of Section 3, and it maps onto `Z`. By the theorem there is no constant on the circle.
+
+## The new credits
+
+- *Witte Morris, arXiv:1210.3671.* The proposition is there as quoted: if an amenable group acts on the circle, its abelianization is infinite or there is a finite orbit.
+- *Duminy, in arXiv:1303.2521.* The smoothness is `C^1` with derivative of bounded variation, the statement is about minimal Cantor sets, and there is an explicit condition on the constants. The page cites this paper for Duminy only; Thurston's theorem is not in it.
+- *Antolín and Rivas, arXiv:1802.05217.* A compact space of relative orders with an invariant measure, for actions on the line, as the page says.
+- *The limit argument for the circle* is called an unchecked sketch on the page. I did not check it either, and nothing depends on it.
 
 ## Not checked
 
