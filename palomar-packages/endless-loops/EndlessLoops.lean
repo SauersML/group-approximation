@@ -67,4 +67,3 @@ import EndlessLoops.Mesh.CubeBound
 import EndlessLoops.Mesh.Conclusion
 import EndlessLoops.Mesh.Lines
 import EndlessLoops.Mesh.Main
-import EndlessLoops.Mesh.RoundCoins
