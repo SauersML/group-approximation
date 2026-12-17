@@ -19,7 +19,7 @@ Put `q(v) = p(v) + 1(v = -1)`. The mean of `q` is 0, so `q` is a sum, with posit
 
     R = L + V,       V = sum_γ w_γ M_γ - S.                                                     (1)
 
-Loops were used in this way by S. R. S. Varadhan (Ann. Inst. H. Poincaré Probab. Statist. 31 (1995), 273-285, Section 5), who refers to the dissertation of L. Xu for the proof of the decomposition. The bound for `V_j` used for (3) is, window by window, the estimate of his Lemma 5.2; by his Section 6, Xu derived and used the basic estimate of this kind.
+Loops were used in this way by S. R. S. Varadhan (Ann. Inst. H. Poincaré Probab. Statist. 31 (1995), 273-285, Section 5), who refers to the dissertation of L. Xu for the proof of the decomposition. The bound for `V_j` used for (3) is, window by window, the estimate of Lemma 5.2 there; by Section 6 there, Xu derived and used the basic estimate of this kind.
 
 `V` is a sum of local pieces `V_j`: one loop with its weight, or minus the flip at one place. Each lives in a *window*, a set of at most `m` neighbouring places with the heights at its ends kept. Given the heights outside, all paths in the window have the same weight in equilibrium, for every `ρ`. And
 

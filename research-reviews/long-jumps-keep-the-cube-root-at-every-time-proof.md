@@ -58,4 +58,6 @@ I compared both pages word by word with the first versions. All four points are 
 ## Names and versions on main
 
 - `long-jumps-keep-the-cube-root-at-every-time`: sha256 `3542fe10f4aec92a36ee02a58e92afc541aff60b23c7015d89fffc71f450a8c3`
-- `long-jumps-keep-the-cube-root-at-every-time-proof`: sha256 `ec684fbc7e8b7e16f16a7ccb7185e01b70a820b2052e373385c758cf1cffd4ee`
+- `long-jumps-keep-the-cube-root-at-every-time-proof`: sha256 `95728e1c6eb737e4e0765f0af284804b81f98b96534bdef1e981acfce7d6dc60`
+
+Later on 17 December 2026 one sentence about a source was worded differently ("there" for "his"). Nothing else changed.
