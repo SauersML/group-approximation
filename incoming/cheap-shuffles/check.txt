@@ -1,0 +1,2 @@
+# cheap-shuffles, 2026-12-17 06:02: Two ways to shuffle the blocks
+GroupApproximation.Dye.Shuffles NoQuantitativeDye.Shape.long_lt NoQuantitativeDye.Shape.short_lt NoQuantitativeDye.Shape.long_inj NoQuantitativeDye.Shape.short_inj NoQuantitativeDye.Shape.row_lt NoQuantitativeDye.Shape.col_eq_short NoQuantitativeDye.Shape.row_eq_short NoQuantitativeDye.Shape.long_succ NoQuantitativeDye.Shape.of_long_succ NoQuantitativeDye.Shape.short_of_long_succ NoQuantitativeDye.Shape.long_of_short_succ
