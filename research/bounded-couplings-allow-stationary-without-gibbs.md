@@ -29,12 +29,20 @@ steady current, fed from infinitely far away, keep it out of equilibrium for eve
 | Case | Answer | Source |
 |---|---|---|
 | system and measure translation invariant, every `d` | yes | R. Holley (1971) |
-| `d = 1, 2` | yes | R. Holley and D. Stroock (1977); extended by B. Jahnel and J. Köppl, arXiv:2303.10640, with rates bounded above and away from zero and without translation invariance |
+| `d = 1, 2` | yes | R. Holley and D. Stroock (1977); also D. W. Stroock's lectures (see below), chapter XII; extended by B. Jahnel and J. Köppl, arXiv:2303.10640, with rates bounded above and away from zero and without translation invariance |
 | a tree instead of `Z^d`, couplings growing quadratically | no | P. Lammers and F. Toninelli, arXiv:2211.01033 |
 | `Z^d`, `d >= 3`, uniform bounds | open, as far as we can find | named as open for `d >= 3` in J. Köppl's public list of counterexamples (November 2026), which does not spell out all hypotheses |
 
-*Not read:* the paper of 1977, and the chapter on stochastic Ising models in T. Liggett's book *Interacting Particle Systems*. So we do not know the exact hypotheses of the one or the
-wording of the question in the other. The other sources were read by AI agents, the paper of Jahnel and Köppl not to its end.
+**Where the question is printed.**
+
+- D. W. Stroock, *Lectures on infinite interacting systems*, Kyoto Lectures in Mathematics 11 (lectures of 1977), https://repository.kulib.kyoto-u.ac.jp/dspace/handle/2433/84916. The spins are ±1. The potential is bounded uniformly in space
+  (p. 2) and the rates lie between two positive constants (p. 54); translation invariance is not assumed. Open Problem (2)(ii), p. 70, asks for the case of one Gibbs measure: "If G(J) has exactly one element, is {T_t, t > 0} ergodic?", and whether "the restriction on dimension" to 1 and 2 is necessary.
+- T. Liggett, *Interacting Particle Systems* (1985), Problem IV.7.1, according to van Enter, Fernández and Sokal, hep-lat/9210032, p. 149. They say that the answer "yes" is expected, and that it is not proved even for the nearest-neighbour Ising model in `d >= 3`.
+- T. Liggett, PNAS 107 (2010), 16413, on the nearest-neighbour model: "This remains an open problem in higher dimensions."
+
+So experts expect the answer "yes", and the title of this page goes against that expectation.
+
+*Not read:* the paper of 1977 and Liggett's book. The other sources were read by AI agents, some of them only in part.
 
 **Why the bounds matter.** If couplings may grow without limit, a conserved quantity can be protected better and better far away. With uniform bounds every quantity that
 is carried by a bounded number of spins leaks at a fixed rate at every place.
