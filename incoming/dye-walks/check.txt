@@ -1,0 +1,3 @@
+# dye-walks, 2026-12-17 05:59: Walks through the orbits of the odometer and their transformations
+GroupApproximation.Dye.FolnerTowerLimit NoQuantitativeDye.FolnerTower.hasOdometerOrbits NoQuantitativeDye.exists_action_of_relation
+GroupApproximation.Dye.Walks NoQuantitativeDye.Walk.exists_follows NoQuantitativeDye.follows_odometer
