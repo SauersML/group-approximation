@@ -20,9 +20,9 @@ def Sheets (G : Type*) := G × (ℕ → Bool)
 
 section Sheets
 
-variable {G : Type*} [Group G]
+variable {G : Type*}
 
-instance : MulAction G (Sheets G) where
+instance [Group G] : MulAction G (Sheets G) where
   smul g x := (g * x.1, x.2)
   one_smul x := Prod.ext (one_mul x.1) rfl
   mul_smul a b x := Prod.ext (mul_assoc a b x.1) rfl
@@ -30,9 +30,9 @@ instance : MulAction G (Sheets G) where
 instance : TopologicalSpace (Sheets G) :=
   @instTopologicalSpaceProd G (ℕ → Bool) ⊥ inferInstance
 
-theorem smul_fst (g : G) (x : Sheets G) : (g • x).1 = g * x.1 := rfl
+theorem smul_fst [Group G] (g : G) (x : Sheets G) : (g • x).1 = g * x.1 := rfl
 
-theorem smul_snd (g : G) (x : Sheets G) : (g • x).2 = x.2 := rfl
+theorem smul_snd [Group G] (g : G) (x : Sheets G) : (g • x).2 = x.2 := rfl
 
 variable [Finite G]
 
@@ -67,7 +67,7 @@ def SheetBad (G : Type*) (c : List (ℕ × Bool)) : Prop :=
   c = (List.range (Nat.card G)).map (fun i => (i, false)) ∨
     ∃ t : ℕ × ℕ, (t.1 < Nat.card G ∧ t.2 < Nat.card G ∧ t.1 ≠ t.2) ∧ c = [(t.1, true), (t.2, true)]
 
-omit [Group G] [Finite G] in
+omit [Finite G] in
 theorem re_sheetBad : REPred (SheetBad G) := by
   have h1 : REPred fun c : List (ℕ × Bool) =>
       c = (List.range (Nat.card G)).map (fun i => (i, false)) :=
@@ -138,7 +138,7 @@ theorem primrec_table {N : ℕ} (f : Fin N → ℕ) :
   · simp [h]
   · simp [h]
 
-theorem isEDS_sheets : IsEDS G (Sheets G) := by
+theorem isEDS_sheets [Group G] : IsEDS G (Sheets G) := by
   classical
   haveI := Fintype.ofFinite G
   refine isEDS_of_coding (re_sheetBad (G := G)) sheetCode ?_ ?_ mem_range_sheetCode_iff
@@ -209,7 +209,11 @@ theorem continuous_smul_limit (T : SubshiftTower G) (g : G) :
 theorem isClosed_limit (T : SubshiftTower G) : IsClosed T.limit := by
   have h : T.limit = ⋂ n, {x | T.map n (x (n + 1)) = x n} := by
     ext x
-    exact Set.mem_iInter.symm
+    constructor
+    · intro hx
+      exact Set.mem_iInter.2 fun n => hx n
+    · intro hx n
+      exact Set.mem_iInter.1 hx n
   rw [h]
   refine isClosed_iInter fun n => ?_
   have h1 : Continuous fun x : (∀ n, (T.space n).carrier) => x (n + 1) := continuous_apply (n + 1)

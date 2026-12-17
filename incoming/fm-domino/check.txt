@@ -1,4 +1,4 @@
-# fm-domino, 2026-12-16 17:47: effective dynamics: Question 5.2 of Barbieri and Poirier
+# fm-domino, 2026-12-16 18:20: effective dynamics: Question 5.2 of Barbieri and Poirier
 GroupApproximation.EffectiveDynamics.Statement
 GroupApproximation.EffectiveDynamics.Enumerable EffectiveDynamics.not_rePred_never EffectiveDynamics.re_chain
 GroupApproximation.EffectiveDynamics.Words EffectiveDynamics.exists_computable_distinct

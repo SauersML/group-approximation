@@ -236,11 +236,13 @@ open Classical in
 noncomputable def mark (s : Fin k → G) (u : ℕ → Word k) (x : G → Fin 4) (e : ℕ) : Bool :=
   decide (Never e ∧ ∃ g, x g = 1 ∧ x (g * wordValue s (u e)) = 2)
 
+open Classical in
 theorem mark_of_carries {x : G → Fin 4} {e : ℕ} {g : G} (he : Never e) (h1 : x g = 1)
     (h2 : x (g * wordValue s (u e)) = 2) : mark s u x e = true := by
   unfold mark
   exact decide_eq_true ⟨he, g, h1, h2⟩
 
+open Classical in
 theorem mark_of_three (hs : Subgroup.closure (Set.range s) = ⊤) {x : G → Fin 4}
     (hx : Legal s u x) {e : ℕ} {g : G} (he : Never e) (h3 : x g = 3) :
     mark s u x e = false := by
