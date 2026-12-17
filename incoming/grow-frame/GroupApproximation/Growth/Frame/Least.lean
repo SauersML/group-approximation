@@ -75,6 +75,10 @@ theorem falls_of (hK : KeepsRising) (hC : Converges) (hI : Interpolation) (hP : 
       boxJ N a b (grow N m a b c₀ k₀) [(F, t)] G - boxJ N a b (grow N m a b c₁ k₁) [(F, t)] G := by
     refine Eq.trans (tsum_congr fun h ↦ ?_)
       ((hsum c₀ k₀ hc₀ hc hk₀ hk).tsum_sub (hsum c₁ k₁ hc₁ le_rfl hk₁ le_rfl))
+    change boxWeight N a b h * (F h * ((grow N m a b c₀ k₀).semi t G h -
+        (grow N m a b c₁ k₁).semi t G h)) =
+      boxWeight N a b h * (F h * (grow N m a b c₀ k₀).semi t G h - isUp h) -
+        boxWeight N a b h * (F h * (grow N m a b c₁ k₁).semi t G h - isUp h)
     ring
   rw [h4] at h3
   exact sub_nonneg.1 h3

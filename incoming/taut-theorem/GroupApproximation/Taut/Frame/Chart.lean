@@ -1,6 +1,7 @@
 import GroupApproximation.Taut.Model.Boost
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
+import Mathlib.Analysis.SpecialFunctions.Sqrt
 
 /-!
 # One chart for hyperbolic space: all of `K ^ n`
@@ -32,8 +33,12 @@ theorem chart_zero : chart (0 : V K n) = 0 :=
   Hyp.ext (by rw [val_chart, smul_zero, Hyp.val_zero])
 
 /-- The chart is smooth as a map to `K ^ n`. -/
-theorem contDiff_val_chart {k : WithTop ℕ∞} : ContDiff ℝ k fun y : V K n => (chart y : V K n) :=
-  OpenPartialHomeomorph.contDiff_univUnitBall
+theorem contDiff_val_chart {k : WithTop ℕ∞} : ContDiff ℝ k fun y : V K n => (chart y : V K n) := by
+  have h : ∀ y : V K n, (0 : ℝ) < 1 + ‖y‖ ^ 2 := fun y => by positivity
+  have h1 : ContDiff ℝ k fun y : V K n => (√(1 + ‖y‖ ^ 2))⁻¹ :=
+    ((contDiff_const.add (contDiff_norm_sq ℝ)).sqrt fun y => (h y).ne').inv
+      fun y => Real.sqrt_ne_zero'.mpr (h y)
+  exact h1.smul contDiff_id
 
 /-- The orthonormal frame at the point `chart y`. -/
 noncomputable def frame (y : V K n) : V K n →L[ℝ] V K n :=

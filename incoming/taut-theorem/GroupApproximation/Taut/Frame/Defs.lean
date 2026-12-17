@@ -12,10 +12,10 @@ measure (M. Gromov). We write `X` for a fundamental domain of `B` and `Y` for on
 stands for the quotient `B \ Ω`, on which `A` acts, and `Y` for `A \ Ω`, on which `B` acts.
 
 For `a : A` and almost every `ω ∈ X` there is exactly one `b : B` with `(a, b) • ω ∈ X`. This is the
-cocycle `A × X → B` of the fundamental domain `X`, up to an inverse. The coupling is *integrable* if
+cocycle `A × X → B` of the fundamental domain `X`. The coupling is *integrable* if
 the word length of this `b` is an integrable function on `X` for every `a`, for a suitable `X`, and
 the same with `A` and `B` exchanged (U. Bader, A. Furman and R. Sauer, arXiv:1006.5193; there it is
-called `ℓ¹`-integrable).
+called integrable, or `L¹`-integrable).
 
 These are the only definitions that the statement of the rigidity theorem needs besides the
 hyperbolic space and its lattices.

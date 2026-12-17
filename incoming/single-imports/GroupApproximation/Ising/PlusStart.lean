@@ -42,8 +42,12 @@ dynamics restricted to the plus phase, at all temperatures below the critical on
 bound `N ^ (1 + o(1))` for `d = 2` and `N ^ O((log N) ^ (d - 1))` for `d ≥ 3`; at low temperature
 they have `exp (C * (log N) ^ (d - 2) * log log N)` for `d ≥ 3` (Remark 3.6).
 
-The theorem here is about the box with plus boundary, and only about large `b`.  It says nothing
-about other starts.
+Other algorithms are known that sample this model in polynomial time at low temperature, for
+instance the one of T. Helmuth, W. Perkins and G. Regts, *Algorithmic Pirogov-Sinai theory*,
+arXiv:1806.11548v4, Theorem 1.2.
+
+The theorem here is only about the dynamics that updates one spin at a time, about the box with plus
+boundary, and about large `b`.  It says nothing about other starts.
 -/
 
 set_option autoImplicit false

@@ -1,0 +1,3 @@
+# steiner, 2026-12-17T20:32Z: Steiner's freeness theorem: the category of an augmented directed complex with a basis
+GroupApproximation.Steiner.Relation Simpson.InfCat.prod_is_iff
+GroupApproximation.Steiner.Cells Simpson.DirCx.cat
