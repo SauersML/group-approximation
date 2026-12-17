@@ -359,7 +359,7 @@ theorem exists_coordinate (j : κ) {k : ℕ} (hj : HasAddresses R (X j) k) (hX :
       have h₃ := dist_triangle (F p j) (F (Function.update p i (p' i)) j) (F p' j)
       rw [Finset.card_insert_of_notMem hi, Nat.cast_add, Nat.cast_one]
       linarith
-  obtain ⟨p, q, hpq⟩ := hunb (Finset.univ.card * D)
+  obtain ⟨p, q, hpq⟩ := hunb ((Finset.univ : Finset ι).card * D)
   exact absurd (hall Finset.univ p q fun i hi ↦ absurd (Finset.mem_univ i) hi) (not_le.2 hpq)
 
 end Coordinate
@@ -500,7 +500,7 @@ theorem factorization_matches {R : Fin n → Type u} [∀ j, CommRing (R j)] {k 
     refine (dist_pi_le_iff dist_nonneg).2 fun i ↦ ?_
     exact (dist_le_pi_dist _ _ i.1).trans (dist_update_right_le q₀ j x x')
   · have e : (fun i : {i // σ i = σ j} ↦ Function.update q₀ j (f j x) i.1)
-        = fun i ↦ f i.1 (cast (congrArg P i.2.symm) x) := by
+        = fun i : {i // σ i = σ j} ↦ f i.1 (cast (congrArg P i.2.symm) x) := by
       funext ⟨i, hi⟩
       obtain rfl : i = j := hbij.1 hi
       exact Function.update_self _ _ _
