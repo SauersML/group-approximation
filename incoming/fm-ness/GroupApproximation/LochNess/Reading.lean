@@ -862,18 +862,14 @@ theorem Sign.labels {e : W → W → W → ℤˣ} (h : P.Sign e) {Q : Type*} [Gr
     P.Labels q fun w x y => q ^ ((e w x y : ℤˣ) : ℤ) := by
   refine ⟨fun w x y => ?_, fun g w x y => ?_, fun w x y wx wy h1 => ?_,
     fun w x y z wx wy wz h1 => ?_⟩
-  · change q ^ ((e w x y : ℤˣ) : ℤ) = q ∨ q ^ ((e w x y : ℤˣ) : ℤ) = q⁻¹
-    rcases Int.units_eq_one_or (e w x y) with h1 | h1
+  · rcases Int.units_eq_one_or (e w x y) with h1 | h1
     · left
       rw [h1, Units.val_one, zpow_one]
     · right
       rw [h1, Units.val_neg, Units.val_one, zpow_neg_one]
-  · change q ^ ((e (g • w) (g • x) (g • y) : ℤˣ) : ℤ) = q ^ ((e w x y : ℤˣ) : ℤ)
-    rw [h.equiv]
-  · change q ^ ((e w y x : ℤˣ) : ℤ) = (q ^ ((e w x y : ℤˣ) : ℤ))⁻¹
-    rw [h.back w x y wx wy h1, Units.val_neg, zpow_neg]
-  · change q ^ ((e w x z : ℤˣ) : ℤ) = q ^ ((e w x y : ℤˣ) : ℤ)
-    rw [h.near w x y z wx wy wz h1]
+  · rw [h.equiv]
+  · rw [h.back w x y wx wy h1, Units.val_neg, zpow_neg]
+  · rw [h.near w x y z wx wy wz h1]
 
 end WeakSystem
 
@@ -943,20 +939,16 @@ theorem exists_hom_of_twists {G : Type*} [Group G] {W : ℕ → Type*} [∀ n, M
     have h1 : 2 * (11 * (P n).c) < (P n).D w x y := hΛ n r _ h
     have h2 := (P n).D_le wx.symm wy.symm
     omega
-  have hf : ∀ n r, (P n).toStrong.Labels (Λ n r)
+  have hlab : ∀ n r, (P n).toStrong.Labels (Λ n r)
       fun w x y => g n r ((P n).toStrong.d w x y) w x y := by
     intro n r
     refine ⟨fun γ w x y => ?_, fun w x y wx wy h => ?_, fun w x y z wx wy wz h h1 => ?_⟩
-    · change g n r ((P n).toStrong.d (γ • w) (γ • x) (γ • y)) (γ • w) (γ • x) (γ • y) =
-        g n r ((P n).toStrong.d w x y) w x y
-      rw [(P n).toStrong.equiv]
+    · rw [(P n).toStrong.equiv]
       exact hge n r _ γ w x y
-    · change g n r ((P n).toStrong.d w x y) w x y * g n r ((P n).toStrong.d w y x) w y x = 1
-      have h2 := big n r w x y wx wy h
+    · have h2 := big n r w x y wx wy h
       obtain ⟨i, e⟩ := hg n r _ h
       rw [(P n).toStrong.symm w y x, e, (hc n i).back w x y wx wy (by omega), mul_inv_cancel]
-    · change g n r ((P n).toStrong.d w x z) w x z = g n r ((P n).toStrong.d w x y) w x y
-      have h2 := big n r w x y wx wy h
+    · have h2 := big n r w x y wx wy h
       have h3 : (P n).D w y z ≤ 11 * (P n).c := h1.le wz
       have h4 := (P n).le_D wy.symm wz.symm
       have h5 : (P n).toStrong.d w x z = (P n).toStrong.d w x y := by
@@ -964,7 +956,7 @@ theorem exists_hom_of_twists {G : Type*} [Group G] {W : ℕ → Type*} [∀ n, M
       obtain ⟨i, e⟩ := hg n r _ h
       rw [h5, e]
       exact (hc n i).near w x y z wx wy wz (by omega)
-  obtain ⟨ρ, h1, h2⟩ := exists_hom_of_words (fun n => (P n).toStrong) b Λ _ hf hΛ
+  obtain ⟨ρ, h1, h2⟩ := exists_hom_of_words (fun n => (P n).toStrong) b Λ _ hlab hΛ
     (fun n r r' l hr hr' hl hl' => by
       obtain ⟨i, hi⟩ := hl
       obtain ⟨i', hi'⟩ := hl'
@@ -982,8 +974,8 @@ theorem exists_hom_of_twists {G : Type*} [Group G] {W : ℕ → Type*} [∀ n, M
           (b n) (F • b n) = c n i w (b n) (f n i • b n) := by
         have h5 : F • b n = f n i • b n := hFf n
         rw [h5, (P n).toStrong.word_eq (hΛ n r) _ w1, List.map_singleton, List.prod_singleton]
-        change g n r ((P n).toStrong.d w (b n) (f n i • b n)) w (b n) (f n i • b n) = _
-        rw [w2, hgs n r i hr]
+        exact (congrArg (fun l => g n r l w (b n) (f n i • b n)) w2).trans
+          (congrFun (congrFun (congrFun (hgs n r i hr) w) (b n)) (f n i • b n))
       exact ((hc n i).mem w (b n) (f n i • b n)).imp h4.trans h4.trans
     have h4 : ρ F ∈ N.map ρ := Subgroup.mem_map_of_mem ρ hF
     rcases h3 with h3 | h3
