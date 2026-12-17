@@ -30,9 +30,7 @@ if "not checked" in flat or "depend" not in flat: stop("the log has no list of a
 odd = {x.strip() for l in re.findall(r"depends on axioms: \[([^\]]*)\]", flat) for x in l.split(",")} - {"propext", "Classical.choice", "Quot.sound"}
 if odd: stop("other axioms:", odd)
 if "--- lines that the source check" in log and not lines_read: stop("read these lines first, then use --lines-read\n" + log.split("--- lines that the source check", 1)[1])
-B = re.search(r"^parent (\w+)", git("cat-file", "commit", C, cwd=G), re.M)[1]   # not C^: a commit fetched with --depth 1 has no parent for git
-if subprocess.run(["git", "cat-file", "-e", B + "^{tree}"], cwd=G, capture_output=True, env={**os.environ, "GIT_NO_LAZY_FETCH": "1"}).returncode:   # the question alone would fetch it with its history
-     git("fetch", "-q", "--depth", "1", "origin", B, cwd=G)
+B = re.search(r"^parent (\w+)", git("cat-file", "commit", C, cwd=G), re.M)[1]
 built = [f for f in git("diff", "--name-only", "--no-renames", B, C, cwd=G).split("\n") if f and f not in TOOL and not f.endswith(".md")]
 files = sorted(only.split(",")) if only else sorted(built)
 if not files or [f for f in files if f not in built or not re.fullmatch(r"GroupApproximation(/[A-Za-z0-9_]+)+\.lean", f)]: stop("not files of this build:", files, "it has", built)
