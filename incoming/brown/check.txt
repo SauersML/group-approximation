@@ -1,4 +1,0 @@
-# brown, 2026-12-16 18:54: Two theorems of M. Brown as general files: inverse limits, collars; M. Brown's generalized Schoenflies theorem
-GroupApproximation.Brown.InverseLimit Brown.nonempty_homeomorph_inverseLimit
-GroupApproximation.Brown.Collar Brown.exists_collar
-GroupApproximation.Brown.Schoenflies Brown.schoenflies

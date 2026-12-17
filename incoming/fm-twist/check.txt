@@ -1,4 +1,0 @@
-# fm-twist, 2026-12-16 19:13: The sign element of a twisted symmetric group has counit 1 and square 1
-GroupApproximation.TwistedSymmetric.DoubleTranspositions TwistedSymmetric.MeetsConjugates.alternatingGroup_le
-GroupApproximation.TwistedSymmetric.Rigidity TwistedSymmetric.TwistedAction.eq_one
-GroupApproximation.TwistedSymmetric.Main TwistedSymmetric.exists_twisted_alternatingGroup_acting_trivially TwistedSymmetric.exists_twisted_symmetricGroup_acting_by_sign TwistedSymmetric.exists_twist_not_quantumPermutation TwistedSymmetric.not_banicaBichonCollinsQuestion
