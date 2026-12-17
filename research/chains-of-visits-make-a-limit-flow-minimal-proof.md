@@ -82,7 +82,7 @@ In a core `g_n` now sends `(r, f, s)` to `(r, f + 2 pi N_n v(r) x(s), s)`, with 
 where `w_r` is the coefficient of `d/dr` in `w`, at most `M_n`. As `|x v' w_r| <= c_0/2`, the bracket is at least `c_0/2`. This is all that is needed:
 
 - *Lemma 1 of `later-steps-cost-nothing-in-the-cores`:* the unit field `X` on the core is the normalised `d/df + (1/(2 pi N_n c_0 v)) d/ds`, with a Lipschitz constant that does not depend on `N_n`. The image of a good vector is, normalised, within a constant times `(1 + M_n)/N_n` of `X`. The rest is unchanged. With a slope that does not depend on `M_n` the bracket could be negative, and the lemma would fail.
-- *Section 1 and section 8:* the angle changes by at least `pi N_n c_0 - M_n` for each unit of `s`. Only constants change.
+- *Section 1 and section 8:* the angle changes by at least `pi N_n c_0 - M_n` for each unit of `s`. Only constants change: the piece of the arc on which `s` changes by `2/(N_n c_0)` has to be replaced by one on which it changes by `3/(N_n c_0)`. On the shorter one the angle might stay just below a full turn; on the longer one it changes by at least `3 pi - 3 M_n/(N_n c_0)`, which is more than `2 pi` for large `N_n`.
 - *Section 5:* `R` still turns each circle.
 
 *The arc.* On a piece of `J` that crosses a small interval of `r`, the angle of `J` changes by at most a bounded amount `K`. The turning adds at least `2 pi N_n x_0 u` times the length of the interval. So on an interval of length `(2 pi + K)/(2 pi N_n x_0 u)` the image runs through all angles. Hence it comes that near to every point of the ring at this height. Now apply `G_(n-1)`. QED
