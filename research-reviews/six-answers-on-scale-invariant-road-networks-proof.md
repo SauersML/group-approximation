@@ -44,7 +44,7 @@ that a germ contains only one ray: two rays from z in one tree share a tail (5.2
 If Aldous's own count G (geodesics in S*(lambda) for a fixed lambda) is meant, add: the probability that Xi(lambda) has a
 point outside B(0,1) whose route from 0 uses T_1 increases in lambda to 1; by scaling it is the probability that Xi(1)
 has such a point outside B(0,sqrt(lambda)), which decreases. So it is 1, and both rays are geodesics in S*(1).
-The failure of uniqueness itself does not need this: it follows from (42) of his Proposition 24.
+The failure of uniqueness itself does not need this: it follows from (42) of Aldous's Proposition 24.
 
 **1.3 Claim page, plain words.** "In that case ... from every house two separate roads lead to infinity" is said of every
 network with two systems. Proved is: in every such network each disc contains points with two germs (4.2); at almost every
@@ -72,7 +72,7 @@ the binary hierarchy; "one or two" is then true realisation by realisation, as t
 - **6.6.** Heights of the triangles at least h/sqrt 2, so z' stays in the star of v if h > 3 sqrt 2 s; 14h at most 84 sqrt 2 s < 120 s.
 - **6.8.** Direct check done street by street; the shortened streets of height at least 1 are joined through midpoints that are
   kept. theta in [1,1.4] is used on both sides (1.4 < sqrt 2).
-- **6.10.** Agrees with Aldous's definitions of Q and Psi (first exit from the delta-disc to last entrance). (50) implies (48), as he states.
+- **6.10.** Agrees with Aldous's definitions of Q and Psi (first exit from the delta-disc to last entrance). (50) implies (48), as Aldous states.
 - **Ergodicity.** Not used. K is invariant and the measure restricted to its complement is still invariant under translations and
   scalings; only this and finite means are used. The one-or-two statement does not assume that the law is ergodic.
 - **Planarity.** Used only through compatibility (two routes meet in a connected set) and the Jordan curve theorem. A crossing in one point is a
@@ -91,7 +91,7 @@ the binary hierarchy; "one or two" is then true realisation by realisation, as t
 
 ### Changes needed
 
-**2.1 Section F.** "By his Proposition 21, for almost all pairs, R(z_1,z_2) without the two discs lies in E_r": Proposition 21
+**2.1 Section F.** "By [Aldous's] Proposition 21, for almost all pairs, R(z_1,z_2) without the two discs lies in E_r": Proposition 21
 does not say this. It gives the joint law with E*(infinity,r) and the independence of the Poisson sample. The statement is true;
 add the reason: put two independent uniform points into the sample. The new law is absolutely continuous with
 respect to the old one, E_r is a.s. unchanged, and the route between the two points without the discs lies in E_r by definition.
@@ -110,9 +110,9 @@ number for each pair, has no such version. Write "in every SIRSN in which the tr
 | D | 35, E len span(Z_1..Z_k) ~ l k | yes, false in general | holds |
 | E | 32 (iv), (51) implies (50) | yes, false, as printed (no uniqueness assumed there) | holds, by 6.10 |
 | F | 31, traffic locally finite on E(infinity,1), 2 < beta < 4 | in part, as stated: full range only with all moments | holds after 2.1 |
-| G | 30 (i), improve Proposition 16 | yes: he has (Delta-1)^(-1/2), here -3/4 | holds |
+| G | 30 (i), improve Proposition 16 | yes: Aldous has (Delta-1)^(-1/2), here -3/4 | holds |
 
-- **N_epsilon is in Aldous's class.** His axioms concern finitely many points and measurability of the law in the points; independent numbers per
+- **N_epsilon is in Aldous's class.** The axioms concern finitely many points and measurability of the law in the points; independent numbers per
   pair satisfy both. The rule uses only ratios, so all invariances stay. E D_1: the sum over dyadic M is right because phi decreases and
   P(M >= t) <= C/t. p(1): the bound holds for every rule. The measurable version is needed only in F.
 - **B.2.** Spacing 2^(j+1) for lines of height exactly j and for the blue vertices on them; probability 1/2 - 2^(-j), at least 1/4 for j >= 2. T_2 crosses the line
@@ -149,7 +149,7 @@ Compared by diff with the versions above. **All six changes are made and hold.**
 
 - `road-networks-have-one-or-two-infinite-road-systems`: sha256 `06cc6bf59d0f40f928d3351ba23354d0df138a207605677a3701565b3c37c2d2`
 - `road-networks-have-one-or-two-infinite-road-systems-proof`: sha256 `e4bf4c4ea8e3044a4a23a59c07f32e32ef9dee0b40af238bbad5a3a908f8c78a`
-- `six-answers-on-scale-invariant-road-networks`: sha256 `48dbceb3df23e2aa7ff0adfc7bbc623e50aa6437abe1a87e37175814e36a5e65`
+- `six-answers-on-scale-invariant-road-networks`: sha256 `ed8474c74764280a2550922b9319a773b529799c7184965ea044ac884cdb6645`
 - `six-answers-on-scale-invariant-road-networks-proof`: sha256 `32668d72d7dcc17b75a3464fd171626098061c154909732c9c4d5761ead7d695`
 
 On 17 December 2026 the claim page got a pointer to `infinite-routes-merge-in-scale-invariant-networks` for question 6 (ii) and (iii), and before that more exact words on the paper of A. Ferudun. The statements and the proof page did not change, and the reader did not read the new lines.
@@ -161,3 +161,5 @@ Still later on 17 December 2026 the proofs of `one-route-to-infinity-does-not-fo
 Later on 17 December 2026 the lines on question 5 on `six-answers-on-scale-invariant-road-networks` were brought up to date: `traffic-on-major-roads-can-be-infinite` is now proved, and the text of Kriebel is called an unmerged draft. The reader has not read this. No statement proved here changed.
 
 Later on 17 December 2026 the last sentence of section G on `six-answers-on-scale-invariant-road-networks-proof` was brought up to date: networks with road length of this order exist, by `least-road-for-nearly-straight-random-networks`; the table on `six-answers-on-scale-invariant-road-networks` now says for question 4 (i) that the exponent is the true one for `E D_1` near 1, by `least-road-for-nearly-straight-random-networks`. The reader has not read this. No statement changed.
+
+Later on 17 December 2026: one link to a manuscript was added in the credits on `six-answers-on-scale-invariant-road-networks`. The reader has not read this. No statement changed.

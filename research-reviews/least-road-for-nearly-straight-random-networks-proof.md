@@ -61,5 +61,7 @@ No human expert has read the proof, and there is no Lean proof. I did not check 
 
 ## Names and versions on main
 
-- `least-road-for-nearly-straight-random-networks`: sha256 `c618fa985186e44525988b8cae91d5b41bf1fc5c04c9b3dfb576477832964cf3`
+- `least-road-for-nearly-straight-random-networks`: sha256 `178c512ec88334e91cae64b81cdcba314938cd8ebff3f8716021d87dcce72cfd`
 - `least-road-for-nearly-straight-random-networks-proof`: sha256 `5a9e4b5e0ce0a6a4a4c04294a501ba18b3f83ff8dbdd0393532b48c2739e5672`
+
+Later on 17 December 2026: the sentence on the search for earlier answers on `least-road-for-nearly-straight-random-networks` now says what was searched and what was not. The reader has not read this. No statement changed.
