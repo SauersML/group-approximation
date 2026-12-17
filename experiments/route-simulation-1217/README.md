@@ -83,29 +83,29 @@ Two runs of `run.sh now`. The start from a line is complete (400, 100 and 40 map
 
 **2019.** Neither the control nor the box gives about 2/5. So we have no explanation for the result of 2019; the two simulations disagree. A second program, `second.py`, which shares no code with `routes.cpp`, now computes the same quantities, to see whether our values depend on the program.
 
-**One of the signs named above has occurred.** For large `b` the mean square divided by `b` grows with `n` at fixed `b` by more than three standard errors (Gabriel graph: 4, 5 and 8 standard errors at `b = 64, 128, 256`; relative neighbourhood graph: 4 at `b = 256`). As announced, the proof is being read again. The bound itself is not violated: the values stay below the one at `b = 1`. Our explanation, found only after the result: for `b` near `n^(2/3)` the quotient has to fall, so `n` should be compared at fixed `b/n^(2/3)`. The first run is not precise enough for that: from `n = 4096` to `n = 16384` at `b/n^(2/3) = 0.40` the quotient changes by the factor 1.01 +- 0.07 for the Gabriel graph and 0.88 +- 0.06 for the relative neighbourhood graph, where 2/5 and 7/10 would give at least 1.14. That excludes such a growth for the second network only. The second test below is made for this comparison.
+**One of the signs named above has occurred.** For large `b` the mean square divided by `b` grows with `n` at fixed `b` by more than three standard errors (Gabriel graph: 4, 5 and 8 standard errors at `b = 64, 128, 256`; relative neighbourhood graph: 4 at `b = 256`). As announced, the proof is being read again. The bound itself is not violated: the values stay below the one at `b = 1`. Our explanation, found only after the result: for `b` near `n^(2/3)` the quotient has to fall, so `n` should be compared at fixed `b/n^(2/3)`. The first run is not precise enough for that: from `n = 4096` to `n = 16384` at `b/n^(2/3) = 0.40` the quotient changes by the factor 1.01 +- 0.07 for the Gabriel graph and 0.88 +- 0.06 for the relative neighbourhood graph, where 2/5 and 7/10 would give 1.14. The mean square also contains a part that does not grow with `b` (about 0.54 and 1.54, estimated from `b = 16` and `b = 32`); with it one expects 1.08 and 1.10 for 2/5, and 0.95 and 0.96 for 1/3. So such a growth is excluded for the second network only, by about 3.5 standard errors; the Gabriel graph decides nothing. The second test below is made for this comparison.
 
 **Corrections (after the result).** In the control, 1/3 and 2/3 with a correction factor `1 + b r^(-1/3)` or `1 + b r^(-2/3)` fit at least as well as a pure power with a free exponent, for the largest distance clearly better. With `r^(-2/3)` the value 2/5 for the length is excluded. With `r^(-1/3)` it is not: `r^(2/5) (1 + 3.3 r^(-1/3))` fits the Gabriel graph about as well. Which of the two corrections is right for these networks is not proved.
 
 ## Second test, written before its run
-**What.** Start from a line, program `routes.cpp` unchanged, new maps with numbers from 100000 on. `Q(b,n)` is the mean of `(V(y+b) - V(y))^2` divided by `b`. Since `8^(2/3) = 4`, the pairs `(b,n)` and `(4b,8n)` have exactly the same `b/n^(2/3)`. We measure `R = Q(4b,8n) / Q(b,n)` for
+**What.** Start from a line, program `routes.cpp` unchanged, new maps with numbers from 100000 on. `E(b,n)` is the mean of `(V(y+b) - V(y))^2`, and `G(b,n) = (E(b,n) - E(b/2,n)) / (b/2)`. In `G` a part of `E` that does not grow with `b` cancels (a reader's suggestion). Since `8^(2/3) = 4`, the pairs `(b,n)` and `(4b,8n)` have exactly the same `b/n^(2/3)`. We measure `R = G(4b,8n) / G(b,n)` for
 
 * `n = 512 -> 4096`, `b = 16, 32` (1000 and 400 maps),
-* `n = 1024 -> 8192`, `b = 32, 64` (1000 and 200 maps),
-* `n = 2048 -> 16384`, `b = 64, 128` (1000 and 120 maps),
+* `n = 1024 -> 8192`, `b = 16, 32` (1000 and 200 maps),
+* `n = 2048 -> 16384`, `b = 32, 64` (1000 and 240 maps),
 
-for both networks. The tasks are in `ratio.sh`, the evaluation is `ratio.py`. The results for `n = 1024, 4096, 16384` of the first run are known; the new maps are independent of them.
+for both networks. The tasks are in `ratio.sh`, the evaluation is `ratio.py`. This plan was changed before its run: the first version, published on the same day, compared `E(b,n)/b` itself, where the constant part can hide a growth, and had half as many maps for `n = 16384`. The results for `n = 1024, 4096, 16384` of the first run are known; the new maps are independent of them.
 
-**What the exponents say.** With 1/3 and 2/3, `R` tends to 1. With 2/5 and 7/10 and no correction, `R` is at least `4^(1/7) = 1.219`, because `Q` falls with `b`.
+**What the exponents say.** With 1/3 and 2/3, `R` tends to 1. With 2/5 and 7/10 and no correction, `R` is at least `4^(1/7) = 1.219`, because `G` falls with `b`.
 
-**Forecast.** Every `R` lies between 0.78 and 1.03, and for the largest pair between 0.85 and 1.03.
+**Forecast.** Every `R` lies between 0.80 and 1.10. The standard error for the largest pair is between 0.03 and 0.05.
 
 **What we will conclude.** Only the largest pair counts, `n = 2048 -> 16384`, with two ratios for each network. "Growth" means: in one of the networks `R` is above 1 by more than three standard errors at both ratios. "1.219 excluded" means: all four ratios are below it by more than three standard errors. `ratio.py` prints the case.
 
-* **A. No growth, 1.219 excluded, no `R` above 1.03.** The data fit 1/3 and 2/3, and a plain 2/5 is excluded.
+* **A. No growth, 1.219 excluded, and none of the four `R` is above 1 by more than two standard errors.** The data fit 1/3 and 2/3, and a plain 2/5 is excluded.
 * **B. Growth, but 1.219 excluded: between the two.** Neither law without a correction is right at these distances. This counts as a sign against the theorem, not as support for 2/5, and the upper bound is read once more. If `R` falls towards 1 from the first pair to the last, a fading correction is a possible explanation, and we call it no more than that. If it stays or rises, we say that the simulation speaks against the theorem.
 * **C. Growth, and 1.219 not excluded.** The simulation speaks for 2/5 and against the theorem. The page says so until the contradiction is explained.
-* **D. Everything else,** for example an `R` of 1.1 that is within three standard errors of 1. Undecided, and not used as support for 1/3. Then we add maps once, 360 more for `n = 16384` with the next numbers, evaluate all of them together by the same rules, and stop. If the case is D again, the answer is that this test cannot decide.
+* **D. Everything else,** for example an `R` that is above 1 by 2.5 standard errors. Undecided, and not used as support for 1/3. Then we add maps once, 720 more for `n = 16384` with the next numbers, evaluate all of them together by the same rules, and stop. If the case is D again, the answer is that this test cannot decide.
 
 **What this test cannot see.** If 2/5 came with the slow correction above, `R` would lie between about 0.86 and 0.98 for these `n`, as for 1/3. Only larger distances help against that. For the main run, slope of the standard deviation between 2048 and 16384 (standard error about 0.008), continued from the fits to the control:
 
@@ -115,3 +115,31 @@ for both networks. The tasks are in `ratio.sh`, the evaluation is `ratio.py`. Th
 | relative neighbourhood graph | 0.314 | 0.326 | 0.343 |
 
 So we now expect 0.31 to 0.33 there. In both networks the slope should be larger than in the control. The first forecast for the main run said 0.34 and falling slopes; it stays above as it was written, and by the control it is probably wrong.
+
+## Main run, changed before its start (17 December, afternoon)
+**What changes.** Nothing of the main run has been looked at yet, except that its first 200 maps at `r = 1024` are also maps of the control. The control and the first test have shown that the comparison between two distances is too weak, so the maps are divided in another way, for about the same computing time:
+
+| `r` | 16 to 128 | 256, 512, 1024 | 2048 | 4096 | 8192 | 16384 |
+|---|---|---|---|---|---|---|
+| maps, first plan | 20000 each | 20000 each | 20000 | 10000 | 4000 | 2000 |
+| maps now | 20000 each | 80000 each | 20000 | 10000 | 4000 | 4000 |
+
+In exchange `run.sh full` no longer contains the control and the start from a line; both have been run with the numbers given above. The large box stays. Program, numbers of maps and random numbers are as before; `tasks.py` and one line of `run.sh` change.
+
+**Evaluation,** `laws.py FILE...`: over all distances `r >= 256`, for each network, `A r^p (1 + b r^(-q))` with `p = 1/3` and `p = 2/5` for the standard deviation of the length, and `q = 1/3` or `2/3`, whichever fits better. Let `D` be the smallest chi-square for 2/5 minus the smallest for 1/3. The largest distance from the segment is evaluated in the same way with 2/3 and 7/10 and reported, but the length decides.
+
+**The lower limit is fixed.** It is 256. Only if in a network neither law fits there with one correction (chi-square above the value that is exceeded with probability 0.001), 512 is used for this network, and if neither fits there, 1024. The first limit with a good fit counts, also if another one would look better. If there is none, the outcome is III. The tables for all three limits are published in any case. With 1024 this run separates the two laws by only 2 to 3 standard errors, even if one correction is enough, so III is then the likely outcome.
+
+**Forecast.** With both corrections free this run separates 1/3 from 2/5 by only 1.8 standard errors; what follows holds if one correction is enough. If the fits to the control continue, `D` is about 35 for the Gabriel graph and about 30 for the relative neighbourhood graph. The slope of the standard deviation between 2048 and 16384 lies between 0.31 and 0.33 (standard error 0.006).
+
+**What we will conclude.**
+* **I.** `D` is at least 9 in both networks and the fit with 1/3 is good (chi-square below the value that is exceeded with probability 0.001): the data are for 1/3 and against 2/5, as long as one correction is enough.
+* **II.** `D` is at most -9 in one of the networks and the fit with 2/5 is good: the data are for 2/5 and against the theorem. The page says so until the contradiction is explained.
+* **III.** Everything else: undecided. This includes the case that neither law fits with one correction.
+* A slope between 2048 and 16384 below 0.296 in one of the networks would be a sign against the lower bound, whatever `D` is: by the control it has to rise there.
+
+On made-up data with these numbers of maps, a true 1/3 gave the right answer for one network in at least 198 of 200 cases, a true 2/5 in 183 (Gabriel graph) and 143 (relative neighbourhood graph) of 200; the rest was undecided or missed the limit 9.
+
+**What this cannot decide.** If both corrections, `r^(-1/3)` and `r^(-2/3)`, are present with free coefficients, then, as said in the forecast, 1.8 standard errors are not enough for a verdict. A difference of more than 4 would need five to seven times the computing time and a distance of 32768. `laws.py` prints this fit too.
+
+**The signs named in the first forecast** stay as they were written. One of them, "the slopes do not go down over the last three spans", will probably occur: by the control we now expect slopes that rise towards 1/3. We had expected the opposite direction.

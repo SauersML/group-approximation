@@ -14,6 +14,6 @@ tasks() {                                     # N MAPS in all, MAPS for one task
   for ((k = 0; k < $2; k += $3)); do echo "$1 $3 $((100000 + k))"; done
 }
 mine() { awk -v i="$1" -v k="$2" 'NR % k == i % k'; }
-tasks 16384 120 2 | mine "${1:-1}" "${2:-1}" | xargs -P 2 -L 1 bash -c 'one $0 $1 $2'      # 5 GB each
+tasks 16384 240 2 | mine "${1:-1}" "${2:-1}" | xargs -P 2 -L 1 bash -c 'one $0 $1 $2'      # 5 GB each
 { tasks 8192 200 5; tasks 4096 400 20; tasks 2048 1000 50; tasks 1024 1000 100; tasks 512 1000 100; } | mine "${1:-1}" "${2:-1}" | xargs -P 4 -L 1 bash -c 'one $0 $1 $2'
 /bin/ls "$OUT" | grep -c '^ratio-'

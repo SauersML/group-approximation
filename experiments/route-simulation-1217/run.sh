@@ -1,7 +1,7 @@
 #!/bin/bash
 # run.sh test                      compile, compare with the definitions, time single runs, look at the width of the strip
 # run.sh first                     200 maps in the wide strip, for the height of the box of 2019
-# run.sh full [PART PARTS]         main run, control, large box, start from a line; or only one part of the tasks
+# run.sh full [PART PARTS]         main run and large box; or only one part of the tasks
 # run.sh box [PART PARTS]          box of 2019; does "first" before, if its results are not there
 # run.sh now [PART PARTS]          start from a line first, then control and box of 2019 round by round
 #
@@ -71,7 +71,7 @@ case "${1:-}" in
   first) first ;;
   full) python3 tasks.py full > "$WORK/list" && work "$WORK/list" "${2:-1}" "${3:-1}" ;;
   box) first; python3 tasks.py box "$OUT"/first-*.txt.gz > "$WORK/list" && work "$WORK/list" "${2:-1}" "${3:-1}" ;;
-  now) first; python3 tasks.py box "$OUT"/first-*.txt.gz > "$WORK/list2" && python3 tasks.py full >> "$WORK/list2" &&
+  now) first; python3 tasks.py box "$OUT"/first-*.txt.gz > "$WORK/list2" && python3 tasks.py now >> "$WORK/list2" &&
     awk -F'\t' -v OFS='\t' '/^line/ {$4 = 0} /^(line|control|box)/' "$WORK/list2" | sort -t "$(printf '\t')" -s -k4,4n > "$WORK/list" && work "$WORK/list" "${2:-1}" "${3:-1}" ;;
   *) sed -n '2,17p' "$0"; exit 2 ;;
 esac

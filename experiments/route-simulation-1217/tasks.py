@@ -1,6 +1,7 @@
 # Prints the list of tasks, one per line:  name <tab> megabytes <tab> command <tab> round
 #   python3 tasks.py first          200 maps in the wide strip for the height of the box of 2019
-#   python3 tasks.py full           main run, control, large box, start from a line
+#   python3 tasks.py full           main run and large box, numbers of maps of the changed plan
+#   python3 tasks.py now            control and start from a line
 #   python3 tasks.py box FILE...    box of 2019; FILE = output of "first"
 # Round 1 holds a tenth of the maps of every part, round 2 the next tenth, and so on. The numbers of maps are those of README.md.
 import gzip, math, sys
@@ -24,12 +25,13 @@ if what == 'first':
 elif what == 'full':
     for j in range(4, 15):
         r = 2 ** j
-        add('main', r, 20000 if r <= 2048 else {4096: 10000, 8192: 4000, 16384: 2000}[r], 2 * strip(r) * (r + 2 * ends(r)), './routes %d %%d %%d' % r)
-    for r in CONTROL:
-        add('control', r, 2000, 2 * strip(r) * (r + 2 * ends(r)), './routes %d %%d %%d 2 0' % r)
+        add('main', r, {256: 80000, 512: 80000, 1024: 80000, 4096: 10000, 8192: 4000, 16384: 4000}.get(r, 20000), 2 * strip(r) * (r + 2 * ends(r)), './routes %d %%d %%d' % r)
     for r in (256, 512, 1024):
         H, m = max(int(.55 * r) + 15, strip(r)), max(int(.22 * r) + 15, ends(r))
         add('wide', r, 2000, 3 * H * (r + 2 * m), './routes wide %d %%d %%d' % r)
+elif what == 'now':
+    for r in CONTROL:
+        add('control', r, 2000, 2 * strip(r) * (r + 2 * ends(r)), './routes %d %%d %%d 2 0' % r)
     for n, maps in ((1024, 400), (4096, 100), (16384, 40)):
         Y = math.ceil(2 * n ** (2 / 3))
         add('line', n, maps, 2 * (Y + strip(n)) * (n + 2 * ends(n)), './routes line %d %%d %%d' % n)
@@ -57,7 +59,7 @@ elif what == 'box':
             half = (a * r ** p + 6 * b * r ** q) / 2
             add('box' + net, r, 2000, 2 * max(2, half) * 1.1 * r, './routes box %d %%d %%d %.3f' % (r, half), tail=' | grep ' + net)
 else:
-    sys.exit('first | full | box FILE...')
+    sys.exit('first | full | now | box FILE...')
 for t in sorted(tasks, key=lambda t: (t[4], -t[0])):
     print('%s\t%d\t%s\t%d' % t[1:])
 print('%d tasks, about %.0f hours of one core at %.0f microseconds for a town' % (len(tasks), sum(t[0] for t in tasks) * PER_TOWN / 3600, PER_TOWN * 1e6), file=sys.stderr)
