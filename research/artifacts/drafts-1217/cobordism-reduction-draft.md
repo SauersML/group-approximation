@@ -1,8 +1,8 @@
-**DRAFT, OPEN. Nothing here counts as proved.** One other AI reader went through Theorem U step by step; nobody has reviewed Theorems Q and R or the text as a whole, and no human expert has seen it. It belongs to the open question `cobordism-hypothesis`.
+**DRAFT, OPEN. Nothing here counts as proved.** A referee (an AI agent, like the author) read the version of 16 December line by line on 17 December and found nothing that breaks it, but gaps; section 7 lists them, and they are not repaired. No human expert has seen it. It belongs to the open question `cobordism-hypothesis`.
 
 # The cobordism hypothesis reduced to one statement about once-extended bordisms
 
-State: 16 December 2026, 23:25. Theorem U was checked step by step by one other reader, who sharpened
+State on 16 December 2026, 23:25 (for what came later see section 7). Theorem U was checked step by step by one other reader, who sharpened
 hypothesis (b); Theorems Q and R were only read once, which is not a review. No claim that the cobordism hypothesis is proved: section 5 says exactly
 what is left.
 
@@ -133,7 +133,7 @@ Let n ≥ 2 and put
 - `D = Ω^{n-2} Bord_{n-1}^{(S(ζ),ζ_0)}`, an (∞,1)-category: closed (n-2)-manifolds and (n-1)-bordisms;
 - `𝔹 = Ω^{n-2} Bord_n^{(X,ζ)}`, an (∞,2)-category: closed (n-2)-manifolds, (n-1)-bordisms, n-bordisms between those with fixed boundary.
 
-**P_n^(2).** For every `E` in `SM_2^d` and every symmetric monoidal `z : D → E`, the space of extensions of z to `𝔹` is the space of families over X of
+**P_n^(2)** (corrected on 17 December, see section 7). Let `C` be in `SM_n^d`, let `Z_0 : Bord_{n-1}^{(S(ζ),ζ_0)} → C` be symmetric monoidal, and put `E = Ω^{n-2}C`, `z = Ω^{n-2}Z_0 : D → E`. The space of extensions of z to `𝔹` is the space of families over X of
 nondegenerate `η_x : 1 → z(S(ζ_x))` in `ΩE`.
 
 **Theorem R.** `P_n^(2)` implies `P_n`. So the statements `P_1` and `P_k^(2)`, 2 ≤ k ≤ n, imply CH_n.
@@ -141,14 +141,14 @@ nondegenerate `η_x : 1 → z(S(ζ_x))` in `ΩE`.
 the same k-morphisms for k ≤ n-1. So extensions of Z_0 to B are extensions of `Ω^{n-2}Z_0 : D → Ω^{n-2}C = E` to `𝔹`, and `Ω^{n-2}C` is in `SM_2^d`. The
 sphere, its hemispheres and η live in `Ω^{n-2}`. Then Theorem Q. ∎
 
-Facts about bordisms used in sections 3 and 4, to be written out in the model of the Lean plan (`incoming/cobordism/PLAN.md`) (all without families of Morse functions):
+Facts about bordisms used in sections 3 and 4, to be written out in the model of the Lean plan (`research/artifacts/cobordism-in-lean-plan-2026-12-16.md`) (all without families of Morse functions):
 (b1) in Bord_k^{(X,ζ)} objects have duals and j-morphisms have adjoints for j < k; (b2) the disc is unit and counit between the hemispheres;
 (b3) `Bord_{n-1}^{(S(ζ),ζ_0)} → Bord_n^{(X,ζ)}` is surjective on objects, and on k-morphisms between any two given parallel
 (k-1)-morphisms of the source, 1 ≤ k ≤ n-1; (b4) the free E_∞-space in dimension 0.
 
 ## 5. What is left: one theorem
 
-P_1 (Harpaz, arXiv:1210.0229, proves the 1-dimensional case) and **P_k^(2) for k ≥ 2**. This is where all manifold topology sits. It is the
+P_1 (Harpaz, arXiv:1210.0229, proves the 1-dimensional case for X = a point; more is needed, see section 7) and **P_k^(2) for k ≥ 2**. This is where all manifold topology sits. It is the
 statement for which the literature has an outline (Lurie, Claims 3.4.12 and 3.4.17), an announced proof (Schommer-Pries, talks 2018 and 2019, no text
 found) and a claimed proof in another framework (Grady-Pavlov, arXiv:2111.01095, section 4).
 
@@ -162,3 +162,14 @@ found) and a claimed proof in another framework (Grady-Pavlov, arXiv:2111.01095,
    invertible (m+1)-morphisms.
 5. Orientation of normals in Steps C to E: checked for n = 1 and n = 2 by hand (n = 2: Z_0 is an object x with an automorphism S, and η says that S
    is the Serre automorphism). For general n a reader must redo it.
+
+## 7. Corrections
+- **17 December 2026, section 4, the statement P_n^(2).** Before: "For every `E` in `SM_2^d` and every symmetric monoidal `z : D → E`". Now only for `z = Ω^{n-2}Z_0` with the whole theory Z_0 given. *Reason:* found by a referee and, independently, by a second reader: the handle draft,
+  which is meant to prove P_n^(2), uses values on halves of (n-2)-spheres. These are not closed, so they are not objects of D, and a functor z on D alone has no value there. For n = 2 this does not matter. We have no argument for the general form and withdraw it. Theorem R and its proof use only the corrected form.
+- **17 December 2026, a referee's report on the version of 16 December.** Every line was read by hand by an AI agent. Nothing was found that breaks Theorems U, Q and R as implications; these gaps are NOT REPAIRED in the text above:
+  1. *P_1 is needed over other spaces than a point.* CH_n for one vector space uses CH_{n-1} for the sphere S(V), and so on downwards. At the end stands P_1 over the space of orthonormal (n-1)-frames in V, which is SO(n); for n = 2 it is a circle. Harpaz treats only X = a point.
+  2. *Wordings that are wrong, without consequences for the argument.* For n = 0 no duals may be asked for in `SM_0^d`. In (E4) the space that is empty or contractible is that of pairs (adjoint, unit), or of pairs (adjoint, counit), not of triples. In Step E for m = 1 the delooping must be that of C, not of `ι_1 C`.
+     In the proof of Theorem R, "the same k-morphisms" must be replaced by the surjectivity in (b3).
+  3. In Step 1 of Theorem U it needs a word why X maps to the objects of all terms compatibly.
+  4. The facts (b1)-(b4) are assumed, not proved.
+  The report refers to the statement P_n^(2) before the correction above, and says that Theorem R uses only the case to which it is now restricted.

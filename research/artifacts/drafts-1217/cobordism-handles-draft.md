@@ -1,12 +1,14 @@
-**DRAFT, UNREAD AND OPEN. Nothing here counts as proved.** Nobody but its author has read it, and section 5 lists the points that are not written out. "Theorem", "Lemma" and "Proof" are names for what the draft tries to show. It belongs to the open question `cobordism-hypothesis`.
+**DRAFT WITH KNOWN ERRORS, OPEN. Nothing here counts as proved.** A referee (an AI agent, like the author) found errors on 17 December 2026; they are listed in section 8 and not repaired. Section 5 lists the points that are not written out. "Theorem", "Lemma" and "Proof" are names for what the draft tries to show. It belongs to the open question `cobordism-hypothesis`.
 
 # The step with the handles: a proof draft of P_n^(2)
 
-State: 16 December 2026. DRAFT, read by nobody else. By our own rule it counts as wrong until two readers have failed to break it. It is meant to supply the
+State on 16 December 2026: draft, read by nobody else. (A referee read it on 17 December, see section 8.) By our own rule it counts as wrong until two readers have failed to break it. It is meant to supply the
 details of Lurie's Claims 3.4.12 and 3.4.17 and Proposition 3.4.20, in the form P_n^(2) of the reduction draft (`cobordism-reduction-draft.md`, called REDUCTION below), section 4. Credits: the statement and
 the index filtration are Lurie's; that the parameter spaces are the fibrewise Stiefel manifolds is on the slides of Schommer-Pries (2019); contractibility
 of framed functions is Eliashberg-Mishachev and Kupers after Igusa; cutting at regular values and microfibrations are the methods of
 Galatius-Madsen-Tillmann-Weiss, Weiss, and Galatius-Randal-Williams. Numbers of quoted theorems are from memory, to be checked.
+
+**Errors found on 17 December: see section 8. Theorem G and section 4 are not proved.**
 
 ## 1. Setting
 
@@ -136,3 +138,13 @@ So Theorem G is the homotopy-coherent form of his theorem, and he must be credit
 
 ## 7. The test in dimension four
 With topological 4-manifolds the proof breaks at Theorem EM: no framed functions, no columns. Good. Everything else would go through, as it should.
+
+## 8. Errors found by a referee (17 December 2026). NOT REPAIRED
+1. **Section 4, the case k ≥ 2, fails as written for n ≥ 3.** Lemma N is applied to "the halves in direction e_k". These are (n-2)-manifolds with boundary, not objects of D, so z has no value on them, and E is only an (∞,2)-category. Smallest case: n = 3, k = 2, where the halves are arcs. For n = 2 this
+   objection does not arise. So nothing here supports P_n^(2) for arbitrary E; the statement is corrected in the reduction text, section 4. Section 4 has not been rewritten for the corrected statement, and point 4 of section 5 stays open.
+2. **Section 2, Step 4, (iii) is false as written.** If a bead contains critical points on several levels, the spaces of disjoint columns need not be contractible. Example: n = 2, two points of index 1 in one bead; the attaching point of the upper one can lie in different components of the complement of the lower
+   column. So the contractibility of the fibres, and with it Theorem G, is not proved.
+3. **"Thin" is not defined.** Step 3 suggests a smaller radius in the same parametrization, section 5, point 2, any standard column inside the old one. The directedness claimed in (ii) and (iii) is not shown.
+4. **Credit that is missing above.** The referee points out that Lemma N is Lurie's Exchange Principle (3.4.21 in arXiv:0905.0465) with left and right exchanged, and that the case k = 1 of section 4 is Lurie's Proposition 3.4.19. The proof of Lemma N given here is a different one.
+
+The report lists further gaps, and it says that the source cited in Step 4 for microfibrations does not cover what it is used for.
