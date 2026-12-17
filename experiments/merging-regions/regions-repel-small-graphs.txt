@@ -1,0 +1,259 @@
+Do large regions at two places repel each other? Program: regions-repel-small-graphs.cpp, which explains the kinds of comparisons and the rates.
+Regions start as single vertices; times 0.05, 0.1, 0.2, 0.4, 0.8, 1.6, 3. A violation is a comparison with 1 - left/right < -1e-9. Two adjacent regions A, B have a, b vertices and c edges between them.
+The last columns show the case with the lowest value: time, sets as hexadecimal bit masks (for sizes: vertex + 256 * size), edges of the graph (truncated in long lines).
+
+rate 1; n = 3: all 2 connected graphs
+  unions   comparisons       252  violations      0  lowest  2.38e-03 at t 0.05, sets (hex) 50405 30202 0, edges 01 02
+  unions+  comparisons       251  violations      0  lowest -6.66e-15 at t 3.00, sets (hex) 20202 10101 0, edges 01 02
+rate 1; n = 4: all 6 connected graphs
+  sets     comparisons       126  violations      0  lowest  4.88e-02 at t 0.05, sets (hex) 6 9 0, edges 01 03 12
+  sets+    comparisons       441  violations      0  lowest -3.11e-15 at t 3.00, sets (hex) 9 6 1, edges 01 02 03 12
+  sizes    comparisons       252  violations      0  lowest  4.88e-02 at t 0.05, sets (hex) 204 208 0, edges 01 03 12
+  unions   comparisons      1512  violations      0  lowest  1.16e-04 at t 0.05, sets (hex) 80b08 50504 0, edges 01 03 12
+  unions+  comparisons      1499  violations      0  lowest -3.11e-15 at t 3.00, sets (hex) 20202 90901 0, edges 01 02 03 12
+rate 1; n = 5: all 21 connected graphs
+  sets     comparisons      3675  violations      0  lowest  2.38e-03 at t 0.05, sets (hex) a 11 0, edges 02 04 12 13
+  sets+    comparisons     14574  violations      0  lowest -2.00e-15 at t 3.00, sets (hex) 9 6 1, edges 01 02 03 04 12
+  sizes    comparisons      4410  violations      0  lowest  2.38e-03 at t 0.05, sets (hex) 208 210 0, edges 02 04 12 13
+  unions   comparisons      8820  violations      0  lowest  5.66e-06 at t 0.05, sets (hex) 101012 90f08 0, edges 02 04 12 13
+  unions+  comparisons      8702  violations      0  lowest -2.22e-15 at t 3.00, sets (hex) 80919 30607 0, edges 01 03 04 12
+rate 1; n = 6: all 112 connected graphs
+  sets     comparisons    101920  violations      0  lowest  1.16e-04 at t 0.05, sets (hex) 12 21 0, edges 03 05 12 14 23
+  sets+    comparisons    456925  violations      0  lowest -8.66e-15 at t 3.00, sets (hex) 21 e 1, edges 01 02 03 04 05 12 13 14 23 24 34
+  sizes    comparisons     70560  violations      0  lowest  1.16e-04 at t 0.05, sets (hex) 210 220 0, edges 03 05 12 14 23
+  unions   comparisons     70560  violations      0  lowest  2.76e-07 at t 0.05, sets (hex) 202020 101411 0, edges 03 05 12 14 23
+  unions+  comparisons     69566  violations      0  lowest -7.33e-15 at t 3.00, sets (hex) 202030 130212 0, edges 01 02 03 04 05 12 13 14 23 24 34
+  three    comparisons     11760  violations      0  lowest  9.52e-02 at t 0.05, sets (hex) c 12 21, edges 01 02 05 14 23
+rate 1; n = 7: all 853 connected graphs
+  sets     comparisons   3260166  violations      0  lowest  5.66e-06 at t 0.05, sets (hex) 22 41 0, edges 04 06 13 15 23 24
+  sets+    comparisons  16484598  violations      0  lowest -5.77e-14 at t 0.05, sets (hex) 41 30 1, edges 04 05 06 13 15 23 24
+  sizes    comparisons   1253910  violations      0  lowest  5.66e-06 at t 0.05, sets (hex) 220 240 0, edges 04 06 13 15 23 24
+  unions   comparisons    752346  violations      0  lowest  1.35e-08 at t 0.05, sets (hex) 20202a 404050 0, edges 04 06 13 15 23 24
+  unions+  comparisons    742943  violations      0  lowest -7.55e-15 at t 0.20, sets (hex) 2022a 614101 0, edges 02 03 04 05 06 12 13 14 15 16
+  three    comparisons   1253910  violations      0  lowest  6.90e-03 at t 0.05, sets (hex) 14 22 41, edges 03 06 13 15 23 24
+rate 1; n = 8: 150 random connected graphs
+  sets     comparisons   2138850  violations      0  lowest  5.66e-06 at t 0.05, sets (hex) 24 42 0, edges 01 04 07 16 25 34 35
+  sets+    comparisons  12164135  violations      0  lowest -5.20e-14 at t 0.05, sets (hex) 82 41 2, edges 01 04 13 14 15 16 24 25 37 56
+  sizes    comparisons    441000  violations      0  lowest  5.66e-06 at t 0.05, sets (hex) 204 240 0, edges 01 04 07 16 25 34 35
+  unions   comparisons    176400  violations      0  lowest  2.76e-07 at t 0.05, sets (hex) a40624 406041 0, edges 01 04 07 16 25 34 35
+  unions+  comparisons    175009  violations      0  lowest -1.47e-14 at t 0.05, sets (hex) 22e602 91121 0, edges 01 02 03 04 05 06 07 12 13 14 15 16 17 23 24 25 26 27 34 35 36 37 45 46 47 56 57 67
+  three    comparisons   1837500  violations      0  lowest  9.18e-03 at t 0.05, sets (hex) a 30 84, edges 03 04 13 16 26 27 45 56
+rate number c of edges between A and B; n = 3: all 2 connected graphs
+  unions   comparisons       252  violations      0  lowest  2.38e-03 at t 0.05, sets (hex) 50405 30202 0, edges 01 02
+  unions+  comparisons       251  violations      0  lowest -6.66e-15 at t 3.00, sets (hex) 20202 10101 0, edges 01 02
+rate number c of edges between A and B; n = 4: all 6 connected graphs
+  sets     comparisons       126  violations      0  lowest  4.88e-02 at t 0.05, sets (hex) 6 9 0, edges 01 03 12
+  sets+    comparisons       441  violations      0  lowest -2.35e-14 at t 3.00, sets (hex) 9 6 1, edges 01 02 03 12
+  sizes    comparisons       252  violations      0  lowest  4.88e-02 at t 0.05, sets (hex) 204 208 0, edges 01 03 12
+  unions   comparisons      1512  violations      0  lowest  1.16e-04 at t 0.05, sets (hex) 80b08 50504 0, edges 01 03 12
+  unions+  comparisons      1499  violations      0  lowest -2.44e-15 at t 3.00, sets (hex) 2020a 90105 0, edges 01 03 12
+rate number c of edges between A and B; n = 5: all 21 connected graphs
+  sets     comparisons      3675  violations      0  lowest  2.38e-03 at t 0.05, sets (hex) a 11 0, edges 02 04 12 13
+  sets+    comparisons     14574  violations      0  lowest -7.80e-13 at t 3.00, sets (hex) 11 e 1, edges 01 02 03 04 12 13
+  sizes    comparisons      4410  violations      0  lowest  2.38e-03 at t 0.05, sets (hex) 208 210 0, edges 02 04 12 13
+  unions   comparisons      8820  violations      0  lowest  5.66e-06 at t 0.05, sets (hex) 101012 90f08 0, edges 02 04 12 13
+  unions+  comparisons      8702  violations      0  lowest -2.22e-15 at t 3.00, sets (hex) 80919 30607 0, edges 01 03 04 12
+rate number c of edges between A and B; n = 6: all 112 connected graphs
+  sets     comparisons    101920  violations      0  lowest  1.16e-04 at t 0.05, sets (hex) 12 21 0, edges 03 05 12 14 23
+  sets+    comparisons    456925  violations      0  lowest -1.16e-11 at t 3.00, sets (hex) 21 16 1, edges 01 02 03 04 05 12 13 14 23
+  sizes    comparisons     70560  violations      0  lowest  1.16e-04 at t 0.05, sets (hex) 210 220 0, edges 03 05 12 14 23
+  unions   comparisons     70560  violations      0  lowest  2.76e-07 at t 0.05, sets (hex) 202020 101411 0, edges 03 05 12 14 23
+  unions+  comparisons     69566  violations      0  lowest -9.33e-15 at t 3.00, sets (hex) 3a0808 150717 0, edges 01 02 03 04 05 12 13 14 15 23 24 25 34 35 45
+  three    comparisons     11760  violations      0  lowest  9.52e-02 at t 0.05, sets (hex) c 12 21, edges 01 02 05 14 23
+rate 2/(a+b); n = 3: all 2 connected graphs
+  unions   comparisons       252  violations      0  lowest  1.59e-03 at t 0.05, sets (hex) 50405 30202 0, edges 01 02
+  unions+  comparisons       251  violations      2  lowest -1.55e-01 at t 0.80, sets (hex) 50505 20206 0, edges 01 02
+rate 2/(a+b); n = 4: all 6 connected graphs
+  sets     comparisons       126  violations      0  lowest  1.96e-02 at t 0.05, sets (hex) 6 9 0, edges 01 03 12
+  sets+    comparisons       441  violations    125  lowest -2.09e-01 at t 1.60, sets (hex) 9 6 1, edges 01 02 03 12
+  sizes    comparisons       252  violations      0  lowest  1.96e-02 at t 0.05, sets (hex) 204 208 0, edges 01 03 12
+  unions   comparisons      1512  violations      0  lowest  4.56e-05 at t 0.05, sets (hex) 80b08 50504 0, edges 01 03 12
+  unions+  comparisons      1499  violations     22  lowest -2.32e-01 at t 0.80, sets (hex) 50505 e0808 0, edges 01 03 12
+rate 2/(a+b); n = 5: all 21 connected graphs
+  sets     comparisons      3675  violations      0  lowest  5.11e-04 at t 0.05, sets (hex) a 11 0, edges 02 04 12 13
+  sets+    comparisons     14574  violations   3250  lowest -3.67e-01 at t 1.60, sets (hex) 19 6 1, edges 01 02 03 04 12
+  sizes    comparisons      4410  violations      0  lowest  5.11e-04 at t 0.05, sets (hex) 208 210 0, edges 02 04 12 13
+  unions   comparisons      8820  violations      0  lowest  1.22e-06 at t 0.05, sets (hex) 101012 90f08 0, edges 02 04 12 13
+  unions+  comparisons      8702  violations    236  lowest -3.22e-01 at t 1.60, sets (hex) 31612 8080c 0, edges 02 04 12 13
+rate 2/(a+b); n = 6: all 112 connected graphs
+  sets     comparisons    101920  violations      0  lowest  1.31e-05 at t 0.05, sets (hex) 12 21 0, edges 03 05 12 14 23
+  sets+    comparisons    456925  violations  83909  lowest -4.93e-01 at t 1.60, sets (hex) 31 c 1, edges 01 02 03 04 05 12 13
+  sizes    comparisons     70560  violations      0  lowest  1.31e-05 at t 0.05, sets (hex) 210 220 0, edges 03 05 12 14 23
+  unions   comparisons     70560  violations      0  lowest  3.10e-08 at t 0.05, sets (hex) 202020 101411 0, edges 03 05 12 14 23
+  unions+  comparisons     69566  violations   2800  lowest -3.84e-01 at t 3.00, sets (hex) 111503 202028 0, edges 03 05 12 14 23
+  three    comparisons     11760  violations      0  lowest  3.88e-02 at t 0.05, sets (hex) c 12 21, edges 01 02 05 14 23
+rate 2/(a+b); n = 7: 100 random connected graphs
+  sets     comparisons    382200  violations      0  lowest  3.26e-07 at t 0.05, sets (hex) 18 44 0, edges 01 05 12 26 34 35
+  sets+    comparisons   1956664  violations 411845  lowest -5.30e-01 at t 1.60, sets (hex) 61 18 20, edges 01 12 15 26 34 35 45
+  sizes    comparisons    147000  violations      0  lowest  3.26e-07 at t 0.05, sets (hex) 210 240 0, edges 01 05 12 26 34 35
+  unions   comparisons     88200  violations      0  lowest  7.67e-10 at t 0.05, sets (hex) 103212 404148 0, edges 01 05 12 26 34 35
+  unions+  comparisons     87406  violations   3954  lowest -4.44e-01 at t 3.00, sets (hex) 94909 40406 0, edges 01 04 05 15 16 23 36
+  three    comparisons    147000  violations      0  lowest  1.51e-03 at t 0.05, sets (hex) 14 21 48, edges 01 05 13 14 24 36
+rate 1/(ab); n = 3: all 2 connected graphs
+  unions   comparisons       252  violations      0  lowest  1.20e-03 at t 0.05, sets (hex) 50405 30202 0, edges 01 02
+  unions+  comparisons       251  violations      5  lowest -2.50e-01 at t 0.80, sets (hex) 50505 20206 0, edges 01 02
+rate 1/(ab); n = 4: all 6 connected graphs
+  sets     comparisons       126  violations      8  lowest -9.60e-03 at t 0.10, sets (hex) 3 c 0, edges 01 02 03 12 13 23
+  sets+    comparisons       441  violations    195  lowest -3.37e-01 at t 1.60, sets (hex) 9 6 1, edges 01 02 03 12
+  sizes    comparisons       252  violations      0  lowest  4.70e-03 at t 0.05, sets (hex) 204 208 0, edges 01 03 12
+  unions   comparisons      1512  violations      0  lowest  2.29e-05 at t 0.05, sets (hex) 80b08 50504 0, edges 01 03 12
+  unions+  comparisons      1499  violations     45  lowest -3.78e-01 at t 0.80, sets (hex) 50505 e0808 0, edges 01 03 12
+rate 1/(ab); n = 5: all 21 connected graphs
+  sets     comparisons      3675  violations    387  lowest -6.20e-02 at t 0.20, sets (hex) 3 1c 0, edges 01 02 03 04 12 13 14 23 24 34
+  sets+    comparisons     14574  violations   5863  lowest -6.15e-01 at t 1.60, sets (hex) 12 c 2, edges 01 04 12 13 23
+  sizes    comparisons      4410  violations      0  lowest  1.88e-04 at t 0.05, sets (hex) 208 210 0, edges 02 04 12 13
+  unions   comparisons      8820  violations      0  lowest  3.83e-07 at t 0.05, sets (hex) 101012 90f08 0, edges 02 04 12 13
+  unions+  comparisons      8702  violations    527  lowest -5.79e-01 at t 1.60, sets (hex) 31612 8080c 0, edges 02 04 12 13
+rate 1/(ab); n = 6: all 112 connected graphs
+  sets     comparisons    101920  violations  13490  lowest -1.91e-01 at t 0.20, sets (hex) d 32 0, edges 01 02 03 04 05 12 13 14 15 23 24 25 34 35 45
+  sets+    comparisons    456925  violations 173685  lowest -8.16e-01 at t 1.60, sets (hex) 9 32 1, edges 01 02 04 05 12 14 15 23
+  sizes    comparisons     70560  violations     10  lowest -1.04e-02 at t 0.20, sets (hex) 310 320 0, edges 03 05 12 14 23
+  unions   comparisons     70560  violations     54  lowest -4.27e-02 at t 0.20, sets (hex) 303034 c1a1d 0, edges 01 02 03 05 12 14 23
+  unions+  comparisons     69566  violations   6318  lowest -8.25e-01 at t 3.00, sets (hex) 111503 202028 0, edges 03 05 12 14 23
+  three    comparisons     11760  violations    122  lowest -1.70e-02 at t 0.05, sets (hex) 3 c 30, edges 01 02 03 04 05 12 13 14 15 23 24 25 34 35 45
+rate random in [0.02,2.02]; n = 3: all 2 connected graphs
+  unions   comparisons       252  violations      0  lowest  9.88e-04 at t 0.05, sets (hex) 40504 30302 0, edges 01 02
+  unions+  comparisons       251  violations      2  lowest -1.56e-02 at t 0.20, sets (hex) 50505 20206 0, edges 01 02 12
+rate random in [0.02,2.02]; n = 4: all 6 connected graphs
+  sets     comparisons       126  violations      3  lowest -2.33e-02 at t 0.10, sets (hex) 3 c 0, edges 01 02 03 12 13 23
+  sets+    comparisons       441  violations     68  lowest -3.65e-01 at t 0.40, sets (hex) c 3 8, edges 01 02 03 12 13 23
+  sizes    comparisons       252  violations      0  lowest  2.61e-02 at t 0.05, sets (hex) 204 208 0, edges 01 03 12
+  unions   comparisons      1512  violations      0  lowest  1.58e-04 at t 0.05, sets (hex) b0908 40407 0, edges 01 03 12
+  unions+  comparisons      1499  violations     17  lowest -2.47e-01 at t 0.80, sets (hex) d0909 20202 0, edges 01 03 12
+rate random in [0.02,2.02]; n = 5: all 21 connected graphs
+  sets     comparisons      3675  violations      4  lowest -2.44e-02 at t 0.10, sets (hex) c 12 0, edges 01 02 03 04 12 13 14 23 24
+  sets+    comparisons     14574  violations    691  lowest -7.70e-01 at t 1.60, sets (hex) d 12 1, edges 01 02 03 04 14 23
+  sizes    comparisons      4410  violations      0  lowest  5.29e-03 at t 0.05, sets (hex) 208 210 0, edges 02 04 12 13
+  unions   comparisons      8820  violations      0  lowest  1.27e-06 at t 0.05, sets (hex) 121014 8080a 0, edges 02 04 12 13
+  unions+  comparisons      8706  violations    129  lowest -2.56e-01 at t 3.00, sets (hex) 111511 20616 0, edges 01 02 04 12 13
+rate random in [0.02,2.02]; n = 6: all 112 connected graphs
+  sets     comparisons    101920  violations     47  lowest -1.95e-02 at t 0.05, sets (hex) a 14 0, edges 01 02 03 05 12 13 15 23 24 34
+  sets+    comparisons    456925  violations  14784  lowest -8.49e-01 at t 0.80, sets (hex) 21 e 1, edges 01 02 03 05 12 13 14 23 24
+  sizes    comparisons     70560  violations      4  lowest -1.26e-02 at t 0.10, sets (hex) 410 220 0, edges 03 05 12 14 23
+  unions   comparisons     70560  violations      1  lowest -8.53e-03 at t 0.05, sets (hex) 212428 181118 0, edges 03 05 12 14 23
+  unions+  comparisons     69557  violations   1069  lowest -5.75e-01 at t 1.60, sets (hex) 353426 90818 0, edges 01 02 05 14 23
+  three    comparisons     11760  violations      0  lowest  5.04e-02 at t 0.05, sets (hex) 3 18 24, edges 01 02 03 04 05 14 15 23 25 34
+rate random, 0.02 or 2; n = 3: all 2 connected graphs
+  unions   comparisons       252  violations      0  lowest  9.99e-07 at t 0.05, sets (hex) 40504 30302 0, edges 01 02
+  unions+  comparisons       251  violations      5  lowest -4.16e+00 at t 1.60, sets (hex) 60606 30101 0, edges 01 02 12
+rate random, 0.02 or 2; n = 4: all 6 connected graphs
+  sets     comparisons       126  violations      7  lowest -4.09e-01 at t 0.80, sets (hex) 3 c 0, edges 01 02 03 12 13 23
+  sets+    comparisons       441  violations     64  lowest -7.83e-01 at t 3.00, sets (hex) a 5 8, edges 02 03 12 13
+  sizes    comparisons       252  violations      7  lowest -3.63e-01 at t 0.80, sets (hex) 201 208 0, edges 01 02 03 12 13 23
+  unions   comparisons      1512  violations      1  lowest -2.54e-01 at t 3.00, sets (hex) c0d0c 30b0a 0, edges 01 02 03 12 13 23
+  unions+  comparisons      1499  violations     18  lowest -1.22e+00 at t 0.80, sets (hex) 60606 a0808 0, edges 01 02 03 12 13 23
+rate random, 0.02 or 2; n = 5: all 21 connected graphs
+  sets     comparisons      3675  violations     38  lowest -1.25e-01 at t 0.20, sets (hex) 5 12 0, edges 01 02 03 04 12 13 14
+  sets+    comparisons     14574  violations   1394  lowest -3.71e+00 at t 3.00, sets (hex) d 12 1, edges 01 02 03 04 14 23
+  sizes    comparisons      4410  violations      3  lowest -7.24e-02 at t 0.20, sets (hex) 201 210 0, edges 01 02 03 04 12 13 14
+  unions   comparisons      8820  violations      1  lowest -4.41e-02 at t 0.05, sets (hex) f0507 111219 0, edges 01 02 03 04 12 13 14
+  unions+  comparisons      8706  violations    238  lowest -1.94e+00 at t 3.00, sets (hex) 110505 a0602 0, edges 01 03 04 12
+rate random, 0.02 or 2; n = 6: all 112 connected graphs
+  sets     comparisons    101920  violations   1207  lowest -4.66e-01 at t 0.80, sets (hex) 12 24 0, edges 01 02 03 04 05 13 14 23 24
+  sets+    comparisons    456904  violations  33617  lowest -2.29e+01 at t 3.00, sets (hex) 32 c 2, edges 01 04 05 12 13 23
+  sizes    comparisons     70560  violations    141  lowest -3.72e-01 at t 0.80, sets (hex) 202 320 0, edges 01 02 03 04 05 13 14 23 24
+  unions   comparisons     70560  violations     43  lowest -2.64e-01 at t 0.80, sets (hex) 121917 2c2222 0, edges 01 02 03 04 05 13 14 23 24
+  unions+  comparisons     69557  violations   2054  lowest -1.40e+01 at t 1.60, sets (hex) 361312 180828 0, edges 01 04 05 12 13 23
+  three    comparisons     11760  violations      8  lowest -1.39e-01 at t 0.10, sets (hex) 9 14 22, edges 01 03 04 05 13 14 15 23 24 25 34
+rate 2c/(a+b); n = 3: all 2 connected graphs
+  unions   comparisons       252  violations      0  lowest  1.59e-03 at t 0.05, sets (hex) 50405 30202 0, edges 01 02
+  unions+  comparisons       251  violations      2  lowest -1.55e-01 at t 0.80, sets (hex) 50505 20206 0, edges 01 02
+rate 2c/(a+b); n = 4: all 6 connected graphs
+  sets     comparisons       126  violations      0  lowest  1.96e-02 at t 0.05, sets (hex) 6 9 0, edges 01 03 12
+  sets+    comparisons       441  violations     21  lowest -2.79e-01 at t 1.60, sets (hex) 9 6 1, edges 01 02 03 12
+  sizes    comparisons       252  violations      0  lowest  1.96e-02 at t 0.05, sets (hex) 204 208 0, edges 01 03 12
+  unions   comparisons      1512  violations      0  lowest  4.56e-05 at t 0.05, sets (hex) 80b08 50504 0, edges 01 03 12
+  unions+  comparisons      1499  violations     17  lowest -2.32e-01 at t 0.80, sets (hex) 50505 e0808 0, edges 01 03 12
+rate 2c/(a+b); n = 5: all 21 connected graphs
+  sets     comparisons      3675  violations      0  lowest  5.11e-04 at t 0.05, sets (hex) a 11 0, edges 02 04 12 13
+  sets+    comparisons     14574  violations    666  lowest -5.07e-01 at t 1.60, sets (hex) 19 6 1, edges 01 02 03 04 12
+  sizes    comparisons      4410  violations      0  lowest  5.11e-04 at t 0.05, sets (hex) 208 210 0, edges 02 04 12 13
+  unions   comparisons      8820  violations      0  lowest  1.22e-06 at t 0.05, sets (hex) 101012 90f08 0, edges 02 04 12 13
+  unions+  comparisons      8702  violations    138  lowest -3.22e-01 at t 1.60, sets (hex) 31612 8080c 0, edges 02 04 12 13
+rate 2c/(a+b); n = 6: all 112 connected graphs
+  sets     comparisons    101920  violations      0  lowest  1.31e-05 at t 0.05, sets (hex) 12 21 0, edges 03 05 12 14 23
+  sets+    comparisons    456925  violations  16357  lowest -7.67e-01 at t 1.60, sets (hex) 31 e 1, edges 01 02 03 04 05 12 13 23
+  sizes    comparisons     70560  violations      0  lowest  1.31e-05 at t 0.05, sets (hex) 210 220 0, edges 03 05 12 14 23
+  unions   comparisons     70560  violations      0  lowest  3.10e-08 at t 0.05, sets (hex) 202020 101411 0, edges 03 05 12 14 23
+  unions+  comparisons     69566  violations   1486  lowest -5.27e-01 at t 1.60, sets (hex) 252524 113018 0, edges 01 02 05 15 23 24 34
+  three    comparisons     11760  violations      0  lowest  3.88e-02 at t 0.05, sets (hex) c 12 21, edges 01 02 05 14 23
+rate 2c/(a+b); n = 7: 100 random connected graphs
+  sets     comparisons    382200  violations      0  lowest  3.26e-07 at t 0.05, sets (hex) 18 44 0, edges 01 05 12 26 34 35
+  sets+    comparisons   1956705  violations  38130  lowest -8.14e-01 at t 1.60, sets (hex) 61 18 20, edges 01 12 15 26 34 35 45
+  sizes    comparisons    147000  violations      0  lowest  3.26e-07 at t 0.05, sets (hex) 210 240 0, edges 01 05 12 26 34 35
+  unions   comparisons     88200  violations      0  lowest  7.67e-10 at t 0.05, sets (hex) 103212 404148 0, edges 01 05 12 26 34 35
+  unions+  comparisons     87406  violations   1654  lowest -4.31e-01 at t 3.00, sets (hex) 94909 40406 0, edges 01 04 05 15 16 23 36
+  three    comparisons    147000  violations      0  lowest  1.51e-03 at t 0.05, sets (hex) 14 21 48, edges 01 05 13 14 24 36
+rate 1/c; n = 3: all 2 connected graphs
+  unions   comparisons       252  violations      0  lowest  2.38e-03 at t 0.05, sets (hex) 50405 30202 0, edges 01 02
+  unions+  comparisons       251  violations      3  lowest -1.90e-02 at t 0.10, sets (hex) 60606 10101 0, edges 01 02 12
+rate 1/c; n = 4: all 6 connected graphs
+  sets     comparisons       126  violations      6  lowest -9.60e-03 at t 0.10, sets (hex) 3 c 0, edges 01 02 03 12 13 23
+  sets+    comparisons       441  violations    112  lowest -2.09e-01 at t 0.40, sets (hex) 3 c 1, edges 01 02 03 12 13 23
+  sizes    comparisons       252  violations      0  lowest  4.88e-02 at t 0.05, sets (hex) 204 208 0, edges 01 03 12
+  unions   comparisons      1512  violations      0  lowest  1.16e-04 at t 0.05, sets (hex) 80b08 50504 0, edges 01 03 12
+  unions+  comparisons      1499  violations     20  lowest -5.37e-02 at t 0.40, sets (hex) 90909 60702 0, edges 01 02 03 12 13
+rate 1/c; n = 5: all 21 connected graphs
+  sets     comparisons      3675  violations    126  lowest -1.01e-01 at t 0.20, sets (hex) 3 1c 0, edges 01 02 03 04 12 13 14 23 24
+  sets+    comparisons     14574  violations   3144  lowest -4.11e-01 at t 0.80, sets (hex) 3 1c 1, edges 01 02 03 04 12 13 14 23 24
+  sizes    comparisons      4410  violations      0  lowest  2.38e-03 at t 0.05, sets (hex) 208 210 0, edges 02 04 12 13
+  unions   comparisons      8820  violations      0  lowest  5.66e-06 at t 0.05, sets (hex) 101012 90f08 0, edges 02 04 12 13
+  unions+  comparisons      8702  violations    270  lowest -1.16e-01 at t 0.80, sets (hex) 11111d 3020b 0, edges 01 02 03 04 12 13 14
+rate 1/c; n = 6: all 112 connected graphs
+  sets     comparisons    101920  violations   2862  lowest -3.74e-01 at t 0.40, sets (hex) d 32 0, edges 01 02 03 04 05 12 13 14 15 24 25 34 35
+  sets+    comparisons    456925  violations  87244  lowest -8.92e-01 at t 0.80, sets (hex) d 32 4, edges 01 02 03 04 05 12 13 14 15 24 25 34 35
+  sizes    comparisons     70560  violations      0  lowest  1.16e-04 at t 0.05, sets (hex) 210 220 0, edges 03 05 12 14 23
+  unions   comparisons     70560  violations     10  lowest -8.49e-03 at t 0.05, sets (hex) c1c0d 30326 0, edges 01 02 03 04 05 12 13 23
+  unions+  comparisons     69566  violations   2862  lowest -2.09e-01 at t 0.40, sets (hex) 2a2a0a 141724 0, edges 01 02 03 04 05 12 13 23
+  three    comparisons     11760  violations     32  lowest -1.70e-02 at t 0.05, sets (hex) 3 c 30, edges 01 02 03 04 05 12 13 14 15 23 24 25 34 35 45
+rate max(a,b); n = 3: all 2 connected graphs
+  unions   comparisons       252  violations      0  lowest  4.68e-03 at t 0.05, sets (hex) 50405 30202 0, edges 01 02
+  unions+  comparisons       251  violations      0  lowest -9.77e-15 at t 3.00, sets (hex) 20202 10101 0, edges 01 02
+rate max(a,b); n = 4: all 6 connected graphs
+  sets     comparisons       126  violations      0  lowest  1.25e-01 at t 0.05, sets (hex) 6 9 0, edges 01 03 12
+  sets+    comparisons       441  violations      0  lowest  3.25e-02 at t 0.05, sets (hex) 6 9 2, edges 01 03 12
+  sizes    comparisons       252  violations      0  lowest  1.25e-01 at t 0.05, sets (hex) 204 208 0, edges 01 03 12
+  unions   comparisons      1512  violations      0  lowest  5.20e-04 at t 0.05, sets (hex) 80b08 50504 0, edges 01 03 12
+  unions+  comparisons      1499  violations      0  lowest -1.11e-15 at t 3.00, sets (hex) 60202 90101 0, edges 01 02 03
+rate max(a,b); n = 5: all 21 connected graphs
+  sets     comparisons      3675  violations      0  lowest  1.69e-02 at t 0.05, sets (hex) a 11 0, edges 02 04 12 13
+  sets+    comparisons     14574  violations      0  lowest  6.31e-03 at t 0.05, sets (hex) a 11 2, edges 02 04 12 13
+  sizes    comparisons      4410  violations      0  lowest  1.69e-02 at t 0.05, sets (hex) 208 210 0, edges 02 04 12 13
+  unions   comparisons      8820  violations      0  lowest  6.51e-05 at t 0.05, sets (hex) 101012 90f08 0, edges 02 04 12 13
+  unions+  comparisons      8702  violations      0  lowest -8.88e-16 at t 3.00, sets (hex) 1d0101 e1a0a 0, edges 01 02 03 04 12 13 14 23 24 34
+rate max(a,b); n = 6: all 112 connected graphs
+  sets     comparisons    101920  violations      0  lowest  2.30e-03 at t 0.05, sets (hex) 12 21 0, edges 03 05 12 14 23
+  sets+    comparisons    456925  violations      0  lowest  9.66e-04 at t 0.05, sets (hex) 21 12 1, edges 03 05 12 14 23
+  sizes    comparisons     70560  violations      0  lowest  2.30e-03 at t 0.05, sets (hex) 210 220 0, edges 03 05 12 14 23
+  unions   comparisons     70560  violations      0  lowest  8.60e-06 at t 0.05, sets (hex) 202020 101411 0, edges 03 05 12 14 23
+  unions+  comparisons     69566  violations      0  lowest -9.55e-15 at t 3.00, sets (hex) 8081a 251325 0, edges 01 02 03 04 05 12 13 14 15 23 24 25 34 35 45
+  three    comparisons     11760  violations      0  lowest  2.34e-01 at t 0.05, sets (hex) c 12 21, edges 03 05 12 14 23
+rate random monotone; n = 3: all 2 connected graphs
+  unions   comparisons       252  violations      0  lowest  1.50e-03 at t 0.05, sets (hex) 40504 20203 0, edges 01 02
+  unions+  comparisons       252  violations      0  lowest -2.22e-16 at t 0.20, sets (hex) 20602 10101 0, edges 01 02
+rate random monotone; n = 4: all 6 connected graphs
+  sets     comparisons       126  violations      0  lowest  3.20e-02 at t 0.05, sets (hex) 6 9 0, edges 01 03 12
+  sets+    comparisons       441  violations      1  lowest -9.36e-03 at t 3.00, sets (hex) 6 9 2, edges 01 02 03 12
+  sizes    comparisons       252  violations      0  lowest  3.20e-02 at t 0.05, sets (hex) 204 208 0, edges 01 03 12
+  unions   comparisons      1512  violations      0  lowest  3.46e-05 at t 0.05, sets (hex) 80809 50404 0, edges 01 03 12
+  unions+  comparisons      1494  violations      0  lowest -6.44e-15 at t 3.00, sets (hex) 50109 a0202 0, edges 02 03 12 13
+rate random monotone; n = 5: all 21 connected graphs and 5000 random connected graphs
+  sets     comparisons    878675  violations      0  lowest  1.25e-04 at t 0.05, sets (hex) 5 18 0, edges 02 12 14 34
+  sets+    comparisons   3566108  violations   2453  lowest -2.65e-01 at t 1.60, sets (hex) c 12 4, edges 03 04 14 23 24
+  sizes    comparisons   1054410  violations      0  lowest  1.25e-04 at t 0.05, sets (hex) 201 208 0, edges 02 12 14 34
+  unions   comparisons   2108820  violations      0  lowest  3.10e-08 at t 0.05, sets (hex) 101710 a080e 0, edges 01 02 14 23
+  unions+  comparisons   2089035  violations    113  lowest -3.07e-02 at t 1.60, sets (hex) 131414 f0809 0, edges 01 02 03 12 14 24 34
+rate random monotone; n = 6: all 112 connected graphs and 1000 random connected graphs
+  sets     comparisons   1011920  violations      0  lowest  3.62e-06 at t 0.05, sets (hex) 14 28 0, edges 01 02 13 24 35
+  sets+    comparisons   4664381  violations    945  lowest -9.62e-02 at t 1.60, sets (hex) c 23 8, edges 03 04 05 13 14 15 23 24
+  sizes    comparisons    700560  violations      0  lowest  3.62e-06 at t 0.05, sets (hex) 210 220 0, edges 01 02 13 24 35
+  unions   comparisons    700560  violations      0  lowest  5.18e-09 at t 0.05, sets (hex) 202028 111010 0, edges 02 03 13 15 24
+  unions+  comparisons    694341  violations     20  lowest -4.51e-02 at t 1.60, sets (hex) 131312 50404 0, edges 01 02 13 14 15 24 25
+  three    comparisons    116760  violations      0  lowest  1.46e-02 at t 0.05, sets (hex) 3 14 28, edges 01 02 13 24 35
+rate random monotone; n = 7: 120 random connected graphs
+  sets     comparisons    458640  violations      0  lowest  2.25e-06 at t 0.05, sets (hex) 18 42 0, edges 01 05 16 24 25 34
+  sets+    comparisons   2355200  violations    154  lowest -2.73e-02 at t 3.00, sets (hex) 22 5d 2, edges 01 02 03 04 12 13 14 15 24 25 26 35 36
+  sizes    comparisons    176400  violations      0  lowest  2.25e-06 at t 0.05, sets (hex) 208 240 0, edges 01 05 16 24 25 34
+  unions   comparisons    105840  violations      0  lowest  1.09e-09 at t 0.05, sets (hex) 202038 424040 0, edges 03 05 12 16 23 34
+  unions+  comparisons    104905  violations      1  lowest -1.98e-03 at t 3.00, sets (hex) 260524 507940 0, edges 04 12 14 16 23 24 25 26 45 46
+  three    comparisons    176400  violations      0  lowest  2.57e-02 at t 0.05, sets (hex) 3 14 60, edges 01 03 15 23 24 26 56
