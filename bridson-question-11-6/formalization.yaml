@@ -208,6 +208,27 @@ sources:
       class is bounded is well known; they refer to É. Ghys, Groups acting on the
       circle, Enseign. Math. (2) 47 (2001), 329-407, which was not opened.
 
+  - title: Introductory notes on Richard Thompson's groups
+    authors: [J. W. Cannon, W. J. Floyd, W. R. Parry]
+    year: "1996"
+    type: paper
+    location: "Enseign. Math. (2) 42 (1996), 215-256"
+    relationship: background
+    note: >-
+      A standard account of Thompson's groups. Cited for the theorem of R. J. Thompson
+      that T is simple. Not used in the proof.
+
+  - title: Central extensions of the Ptolemy-Thompson group and quantized Teichmüller theory
+    authors: [Louis Funar, Vlad Sergiescu]
+    year: "2008"
+    type: paper
+    id: https://arxiv.org/abs/0802.2996
+    relationship: background
+    note: >-
+      Quotes a presentation of T with two generators, due to P. Lochak and L. Schneps,
+      and gives presentations of central extensions of T. The two generators in the
+      proof here are others. Not used in the proof.
+
 related_formalizations: []
 
 status:
