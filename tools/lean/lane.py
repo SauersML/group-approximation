@@ -11,7 +11,7 @@ main is public: no sorry, no axiom, no raised limit, no `set_option warningAsErr
 import glob, os, re, sys, time
 import incoming
 from work import G, JOBS, M, git
-SHARED = {"smoothcat": "fm-djl", "hopf": "fm-hopf", "borsuk": "ga-lists-dyn"}   # lanes of several authors: only this one pushes, for everybody (PUSHER=NAME)
+SHARED = {"smoothcat": "fm-djl", "hopf": "fm-hopf", "borsuk": "ga-lists-dyn", "brown": "fm-djl"}   # lanes of several authors: only this one pushes, for everybody (PUSHER=NAME)
 if len(sys.argv) != 3 or sys.argv[1] not in ("push", "log"): sys.exit(__doc__)
 cmd, lane = sys.argv[1:]
 if not re.fullmatch(r"[a-z0-9-]+", lane): sys.exit("a lane is named with small letters, digits and -")
