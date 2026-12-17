@@ -22,7 +22,7 @@ For the plane, `bounded-merger-rates-never-make-an-infinite-empire` shows the op
 * The theorem for the plane assumes nothing about the rates of infinite regions. This is not needed here either: it is enough that the rates are 1 as long as all regions are finite.
 * The mean number of neighbours of a cell is finite at the start, here as in the plane. What is lost in space is only that it stays bounded when regions merge.
 
-The claim does not say what happens in `Z^3` when one starts from single cubes.
+The claim does not say what happens in `Z^3` when one starts from single cubes. For some other stationary partitions of space into finite regions rate 1 never gives an infinite region, see part (d) of `rate-one-percolates-if-neighbours-rarely-touch`. So in space the answer depends on the start.
 
 ## Why it is true
 

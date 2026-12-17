@@ -37,6 +37,8 @@ Call a cluster with about `m` vertices rich if it has at least `(log m)^2` neigh
 
 For `Z^3` with nearest-neighbour edges this is the missing step. It cannot hold for every partition: in a partition into large cubes all clusters are poor. One has to show that the clusters that form in this process are not like that. In the plane it is false at every time: there almost all vertices in large clusters are in poor ones, because the graph of the clusters is planar. In simulations on `Z^3` a large share of all pairs of large clusters touch each other, but the sizes that can be computed do not decide the question; see `rate-one-can-percolate-at-once-in-space`.
 
+A second condition that would be enough needs only one number, the probability that two random neighbours of a cluster touch each other: see `rate-one-percolates-if-neighbours-rarely-touch`. There is also a newer simulation.
+
 The proof of (a) avoids this step: with long random edges, two clusters with many vertices in the same box are adjacent for any shape they may have.
 
 ## What is not answered
