@@ -5422,10 +5422,13 @@ import GroupApproximation.Contracting.Statement
 import GroupApproximation.Contracting.Tree
 import GroupApproximation.Contracting.Words
 import GroupApproximation.DeepDeadEnds.Config
+import GroupApproximation.DeepDeadEnds.Criterion
 import GroupApproximation.DeepDeadEnds.Defs
+import GroupApproximation.DeepDeadEnds.Examples
 import GroupApproximation.DeepDeadEnds.Lamps
 import GroupApproximation.DeepDeadEnds.Main
 import GroupApproximation.DeepDeadEnds.Metric
+import GroupApproximation.DeepDeadEnds.Question92
 import GroupApproximation.DeepDeadEnds.Staircase
 import GroupApproximation.DeepDeadEnds.Tree
 import GroupApproximation.DeepDeadEnds.WordLength

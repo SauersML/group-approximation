@@ -73,27 +73,6 @@ namespace IsGauge
 
 variable {T : Set F} {C μ : ℕ}
 
-lemma finite_le (hT : IsGauge T C μ) (n : ℕ) : {h : F | wordLength T h ≤ n}.Finite := by
-  refine (finite_norm_le (μ * n)).subset fun h hh => ?_
-  exact (hT.lower h).trans (Nat.mul_le_mul_left μ hh)
-
-lemma exists_eq (hT : IsGauge T C μ) (R : ℕ) : ∃ w : F, wordLength T w = R := by
-  obtain ⟨h, hh⟩ := FreeGroup.norm_surjective (α := Bool) (μ * R + 1)
-  have h1 : R < wordLength T h := by
-    by_contra h1
-    have h2 := Nat.mul_le_mul_left μ (not_lt.1 h1)
-    have h3 := hT.lower h
-    omega
-  obtain ⟨l, h2, h3, h4⟩ := exists_geodesic hT.gen h
-  refine ⟨(l.take R).prod, ?_⟩
-  have h5 := wordLength_prod_le (S := T) (l := l.take R) fun s hs => h2 s (List.mem_of_mem_take hs)
-  have h6 := wordLength_prod_le (S := T) (l := l.drop R) fun s hs => h2 s (List.mem_of_mem_drop hs)
-  have h7 := wordLength_mul_le hT.gen (l.take R).prod (l.drop R).prod
-  rw [List.prod_take_mul_prod_drop, h3] at h7
-  rw [List.length_take] at h5
-  rw [List.length_drop] at h6
-  omega
-
 /-- A path from `v` to `h` passes near the beginning `u` of `h`. -/
 lemma crossing (hT : IsGauge T C μ) {u h : F} (hu : gp u h = u.norm) : ∀ l : List F,
     (∀ s ∈ l, IsLetter T s) → ∀ v : F, v * l.prod = h → gp v h < u.norm →

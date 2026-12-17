@@ -231,12 +231,6 @@ lemma gp_inv_add_canc (g p : F) : gp (g * p)⁻¹ p⁻¹ + canc g p = p.norm := 
 lemma canc_one_left (p : F) : canc 1 p = 0 := by
   rw [canc, inv_one, gp_one_left]
 
-/-- There are finitely many elements of bounded length. -/
-lemma finite_norm_le (n : ℕ) : {g : F | g.norm ≤ n}.Finite := by
-  have h : {l : List (Bool × Bool) | l.length ≤ n}.Finite := List.finite_length_le _ n
-  have h2 := Set.Finite.preimage (f := FreeGroup.toWord) FreeGroup.toWord_injective.injOn h
-  exact h2
-
 instance : Countable F := FreeGroup.toWord_injective.countable
 
 instance : Infinite F := Infinite.of_surjective _ (FreeGroup.norm_surjective (α := Bool))
