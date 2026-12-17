@@ -31,7 +31,9 @@ def IsFlatAt {Y : Type} [MetricSpace Y] (o : Y) (r : ℝ) (x : sphere o r) : Pro
     (∀ p : U × Ioo (-1 : ℝ) 1, dist (c p) o ≤ r ↔ (p.2 : ℝ) ≤ 0) ∧
     ∀ p : U × Ioo (-1 : ℝ) 1, r ≤ dist (c p) o ↔ 0 ≤ (p.2 : ℝ)
 
-/-- The set `C` contains the critical points of the distance from `o`. The point `p` in the last line is the
+/-- The set `C` is chosen in the proof: the critical points of the distance from `o`, in the spherical case only
+those at distance less than `π / 2` from `o`. (At distance `π / 2` there can be infinitely many: take the join of
+two circles, and `o` on one of them.) The point `p` in the last line is the
 point of the segment from `x` to `o` at the distance `r` from `o`. -/
 def StepOfSpheres (m : ℕ) : Prop :=
   ∀ (D : ℝ → ℝ → ℝ → ℝ) (Y : Type) [MetricSpace Y] [ProperSpace Y], IsCurved D Y → IsConic m D Y → ∀ o : Y,

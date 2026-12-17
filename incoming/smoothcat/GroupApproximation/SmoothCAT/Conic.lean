@@ -8,7 +8,7 @@ import GroupApproximation.SmoothCAT.SphericalLaw
 
 A space is CONIC of dimension `m` if near every point it is a cone over a compact CAT(1) space that is a sphere
 and is itself conic of dimension `m - 1`. This holds for complexes of hyperbolic or spherical cells in which all
-links are spheres.
+links are CAT(1) and spheres.
 
 * `ConicBoundary`: the boundary at infinity of a proper CAT(-1) space that is conic of dimension 4 is the sphere
   of dimension 3.
