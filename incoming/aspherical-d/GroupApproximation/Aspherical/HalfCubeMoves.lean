@@ -279,3 +279,4 @@ theorem move_move {x : G → ℝ} {w : Cell G → ℝ} (hx : InCube x) (hw : Adm
 end
 
 end GroupApproximation.Aspherical.HalfCube
+

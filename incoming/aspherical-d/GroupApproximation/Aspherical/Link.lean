@@ -72,7 +72,7 @@ theorem toFan_pairs (a : C × Bool → ℝ) :
   rw [Finset.sum_ite_eq Finset.univ (pv S C e) fun v ↦ a e • S.w v, if_pos (Finset.mem_univ _)]
 
 theorem continuous_toFan : Continuous S.toFan :=
-  continuous_finset_sum _ fun v _ ↦ (continuous_apply v).smul continuous_const
+  continuous_finsetSum _ fun v _ ↦ (continuous_apply v).smul continuous_const
 
 variable {S C}
 
@@ -257,7 +257,7 @@ theorem exists_local_inverse (hC : G.IsClique (C : Set V)) {m : ℕ}
   refine ⟨fun z ↦ s⁻¹ • ((inv (s • σ z + u)).1 +
     pairs S C fun e ↦ -(inv (s • σ z + u)).1 (pv S C e)), ?_, hs.mono fun z hz ↦ ⟨?_, ?_⟩⟩
   · refine continuous_const.smul (hPs.add (continuous_pi fun v ↦ ?_))
-    refine continuous_finset_sum _ fun e _ ↦ ?_
+    refine continuous_finsetSum _ fun e _ ↦ ?_
     split_ifs
     · exact ((continuous_apply (pv S C e)).comp hPs).neg
     · exact continuous_const

@@ -91,3 +91,4 @@ def KirbyProblem526 : Prop :=
     ∀ f : C(M, M), IsIso (homologyMap n f) → IsHomotopyEquivalence f
 
 end GroupApproximation.HopfDegreeOne
+

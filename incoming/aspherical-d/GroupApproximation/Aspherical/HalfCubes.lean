@@ -331,7 +331,7 @@ theorem sum_length {ι : Type*} [Fintype ι] (ρ : ℝ → ι) (A B : ι → ℝ
   have hint : ∀ i ∈ (Finset.univ : Finset ι), Integrable ((Ioo (A i) (B i)).indicator fun _ => f i)
       ((volume : Measure ℝ).restrict (Ioo (0 : ℝ) 1)) := fun i _ =>
     (integrable_const (f i)).indicator measurableSet_Ioo
-  rw [integral_congr_ae e, integral_finset_sum _ hint]
+  rw [integral_congr_ae e, integral_finsetSum _ hint]
   refine Finset.sum_congr rfl fun i _ => ?_
   have hs : Ioo (0 : ℝ) 1 ∩ Ioo (A i) (B i) = Ioo (A i) (B i) :=
     inter_eq_right.2 (Ioo_subset_Ioo (hA i) (hB i))
@@ -611,3 +611,4 @@ theorem scale_move {x s : ℝ} (h : scale x < 2 ∧ s ≤ 2 ∨ 2 < scale x ∧ 
 end
 
 end GroupApproximation.Aspherical.HalfCube
+

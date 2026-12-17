@@ -29,7 +29,7 @@ theorem isHomeomorph_of_inverse {X Y : Type*} [TopologicalSpace X] [TopologicalS
 
 theorem continuous_fan {U I : Type} [Fintype U] (H : SimpleGraph U) (w : U → I → ℝ) :
     Continuous fun x : CliqueCone H ↦ ∑ v, x.1 v • w v :=
-  continuous_finset_sum _ fun v _ ↦
+  continuous_finsetSum _ fun v _ ↦
     ((continuous_apply v).comp continuous_subtype_val).smul continuous_const
 
 /-! ## The octahedral sphere -/
