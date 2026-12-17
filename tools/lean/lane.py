@@ -22,7 +22,7 @@ if who and os.environ.get("PUSHER") != who: sys.exit(f"Nothing was pushed. In th
 if incoming.hold() and not os.environ.get("BATCH") and not os.environ.get("DRY"):   # the Mac needs rest: all pushes go up together later
     import json; f = incoming.D + "/held.json"; h = json.load(open(f)) if os.path.exists(f) else {}
     h[lane] = {k: os.environ[k] for k in ("PUSHER", "REPLACE") if os.environ.get(k)}; json.dump(h, open(f, "w")); t = time.strftime("%H:%M", time.localtime(incoming.hold()))
-    sys.exit(f"Noted, nothing was pushed yet: the Mac is slow for its user, so until {t} nobody pushes. At {t} your job goes up as it lies there then, together with all others in one push. Do not call nx again, just keep the job and its files in order; tt-group does the push and tells you if something in it is refused.")
+    sys.exit(f"Noted, nothing was pushed yet: lanes are held until {t}, because the machines on GitHub or this Mac are needed for something else. At {t} your job goes up as it lies there then, together with all others in one push. Do not call nx again, just keep the job and its files in order; tt-group does the push and tells you if something in it is refused.")
 jobs = sorted(glob.glob(f"{JOBS}/{lane}/*.txt")) or [p for p in [f"{JOBS}/{lane}.txt"] if os.path.exists(p)]
 if not jobs: sys.exit(f"there is no job {JOBS}/{lane}.txt and none in {JOBS}/{lane}/\n\n{__doc__}")
 files, mods, msgs, drop = {}, {}, [], []; PLACE = r"GroupApproximation(/[A-Za-z0-9_]+)+\.lean"

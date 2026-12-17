@@ -104,7 +104,7 @@ for i in range(6):
     p = git("-c", "rerere.enabled=false", "-c", "gc.auto=0", "-c", "maintenance.auto=false", "commit", "-q", "-m", text, ok=True)
     if p.returncode: stop("commit refused:\n" + (p.stdout + p.stderr).decode())
     p = git("push", "-q", "origin", "HEAD:refs/heads/main", ok=True)
-    if p.returncode == 0: print("landed", git("rev-parse", "HEAD").strip()); sys.exit()
+    if p.returncode == 0: h = git("rev-parse", "HEAD").strip(); print("landed", h); os.environ.get("TEMPO") and subprocess.run([sys.executable, "-S", os.environ["TEMPO"], "lane", lane, h]); sys.exit()
     if b"BLOCKED" in p.stderr: break
     time.sleep(2 + i)
 stop("push failed:\n" + p.stderr.decode()[-1000:])
