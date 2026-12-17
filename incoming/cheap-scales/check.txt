@@ -1,0 +1,2 @@
+# cheap-scales, 2026-12-17 05:58: The exponents of the lengths for an unbounded concave rate
+GroupApproximation.Dye.Scales NoQuantitativeDye.IsRate.exists_scales
