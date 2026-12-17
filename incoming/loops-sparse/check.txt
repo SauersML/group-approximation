@@ -1,0 +1,3 @@
+# loops-sparse, 2026-12-17 12:59: Endless loops: binary witnesses and tails of crossings of a sparse random set (after OpenAI, Apache-2.0), for checking
+GroupApproximation.Stirring.Heisenberg.SparseWitness Stirring.Heisenberg.SparseWitness.crossing_witness Stirring.Heisenberg.SparseWitness.admissible_sparse Stirring.Heisenberg.SparseWitness.geometric_candidates_count
+GroupApproximation.Stirring.Heisenberg.CrossingTails Stirring.Heisenberg.SparseWitness.crossing_mass_bound Stirring.Heisenberg.SparseWitness.stretched_tail_of_scales Stirring.Heisenberg.SparseWitness.bad_count_mass Stirring.Heisenberg.Stretched.exists_polynomial_envelope
