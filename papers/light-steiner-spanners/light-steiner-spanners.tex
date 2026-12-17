@@ -60,9 +60,11 @@ Theorem~\ref{thm:main} answers this for $d\ge3$.
 \paragraph{History.} In computer science a network of small stretch is called a \emph{spanner}, a \emph{Steiner} spanner if
 junctions outside $P$ are allowed, and its length divided by $\MST(P)$ is its \emph{lightness}. Without junctions, Das,
 Heffernan and Narasimhan~\cite{DHN93} for $d=3$, and Das, Narasimhan and Salowe~\cite{DNS95} for all $d$, showed
-(with complete proofs in the book of Narasimhan and Smid~\cite{NS07}) that
+that
 the lightness can be bounded in terms of $\varepsilon$ and $d$ alone. We use this for stretch $2$. Le and Solomon~\cite{LS19} found the right power,
-$\varepsilon^{-d}$ up to a logarithm. With junctions much less is needed. Le and Solomon proved the upper bound
+$\varepsilon^{-d}$ up to a logarithm. With junctions much less is needed.
+Rao and Smith~\cite[Section~6]{RS98} studied in 1998 how much less, and sketched a proof that for random points the
+power of $1/\varepsilon$ is still at least $(d-1/d)/2$. Le and Solomon proved the upper bound
 $\varepsilon^{-(d+1)/2}$ for $d\ge3$, up to logarithms of $1/\varepsilon$~\cite[Theorem~1.7]{LS20}, and in the plane
 $\varepsilon^{-1}$ times the logarithm of the ratio of the largest to the smallest distance~\cite{LS20plane}; Bhore and
 T\'oth removed this last factor. So for $d\ge3$ about a factor $\varepsilon^{-1/2}$ was left between the two bounds
@@ -71,8 +73,12 @@ T\'oth removed this last factor. So for $d\ge3$ about a factor $\varepsilon^{-1/
 We use two older ideas. The first is the theorem of Jones~\cite{Jon90} for the plane and Okikiolu~\cite{Oki92}
 for all dimensions, which says how much a connected set of given length can bend, over all places and sizes together. Azzam and
 Schul~\cite{AS12} used it to add shortcuts to a set until its stretch is bounded: they build where the set is not flat,
-and also where small bends have added up. We follow their plan, with stretch $1+\varepsilon$ in place of a constant. The
-second is the shallow-light tree with junctions, studied by Elkin and Solomon~\cite{ES15} and by Solomon~\cite{Sol15}, on which
+and also where small bends have added up. We follow their plan for stretch $1+\varepsilon$.
+Earlier, shortcuts with constant stretch were added to curves by Jones~\cite{Jon90} and by Kenyon and
+Kenyon~\cite{KK92} in the plane and by Garnett, Jones and Marshall~\cite{GJM92} in higher dimensions, and shortcuts with
+any stretch $1+\varepsilon$ to graphs by Das and Narasimhan~\cite{DN95}, who do not say how the length depends on
+$\varepsilon$. The
+second idea is the shallow-light tree with junctions, studied by Elkin and Solomon~\cite{ES15} and by Solomon~\cite{Sol15}, on which
 the planar theorem rests. Our roads begin with similar trees.
 
 \section{The idea}
@@ -631,13 +637,17 @@ LIPIcs 189, arXiv:2012.02216.
 \emph{Dagstuhl Reports} 15 (2025), no.~5, 134--157, doi:10.4230/DagRep.15.5.134.
 \bibitem{DHN93} G. Das, P. Heffernan and G. Narasimhan, Optimally sparse spanners in 3-dimensional Euclidean space,
 \emph{9th SoCG} (1993), 53--62.
+\bibitem{DN95} G. Das and G. Narasimhan, Short cuts in higher dimensional space, \emph{7th CCCG} (1995), 103--108.
 \bibitem{DNS95} G. Das, G. Narasimhan and J. S. Salowe, A new way to weigh malnourished Euclidean graphs,
 \emph{6th SODA} (1995), 215--222.
 \bibitem{ES15} M. Elkin and S. Solomon, Steiner shallow-light trees are exponentially lighter than spanning ones,
 \emph{SIAM J. Comput.} 44 (2015), 996--1025.
 \bibitem{FKT26} D. Frost, K. Kokado and C. D. T\'oth, Euclidean Steiner shallow-light trees in higher dimensions,
 arXiv:2605.26633 (2026).
+\bibitem{GJM92} J. B. Garnett, P. W. Jones and D. E. Marshall, A Lipschitz decomposition of minimal surfaces,
+\emph{J. Differential Geom.} 35 (1992), 659--673.
 \bibitem{Jon90} P. W. Jones, Rectifiable sets and the traveling salesman problem, \emph{Invent. Math.} 102 (1990), 1--15.
+\bibitem{KK92} C. Kenyon and R. Kenyon, How to take short cuts, \emph{Discrete Comput. Geom.} 8 (1992), 251--264.
 \bibitem{LS19} H. Le and S. Solomon, Truly optimal Euclidean spanners, \emph{60th FOCS} (2019), 1078--1100,
 arXiv:1904.12042.
 \bibitem{LS20plane} H. Le and S. Solomon, Light Euclidean spanners with Steiner points, \emph{28th ESA} (2020),
@@ -647,6 +657,8 @@ LIPIcs 173, 67:1--67:22, arXiv:2007.11636.
 \bibitem{NS07} G. Narasimhan and M. Smid, \emph{Geometric Spanner Networks}, Cambridge University Press, 2007.
 \bibitem{Oki92} K. Okikiolu, Characterization of subsets of rectifiable curves in $\mathbb R^n$, \emph{J. London Math.
 Soc.} (2) 46 (1992), 336--348.
+\bibitem{RS98} S. B. Rao and W. D. Smith, Approximating geometrical graphs via ``spanners'' and ``banyans'',
+\emph{30th STOC} (1998), 540--550; cited from the full version of 23 May 1998, Theorem 56.
 \bibitem{Sol15} S. Solomon, Euclidean Steiner shallow-light trees, \emph{J. Comput. Geom.} 6 (2015), no. 2, 113--139.
 \end{thebibliography}
 \end{document}
