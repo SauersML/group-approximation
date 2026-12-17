@@ -7484,10 +7484,12 @@ import GroupApproximation.Taut.Det.Eigen
 import GroupApproximation.Taut.Det.Image
 import GroupApproximation.Taut.Det.Instances
 import GroupApproximation.Taut.Det.Jacobian
+import GroupApproximation.Taut.Det.Lines
 import GroupApproximation.Taut.Det.Main
 import GroupApproximation.Taut.Det.Statement
 import GroupApproximation.Taut.Frame.Coupling
 import GroupApproximation.Taut.Frame.Defs
+import GroupApproximation.Taut.Model.Scalar
 import GroupApproximation.Treeable.Alternating
 import GroupApproximation.Treeable.Amalgam
 import GroupApproximation.Treeable.Blocks
