@@ -1,4 +1,4 @@
-# lean-join, 2026-12-17T21:55Z: Joins of complexes and of functors, the orientals (Steiner, 3.8), and the map of nerves of a diagram of pasting shapes
+# lean-join, 2026-12-17T22:36Z: Joins of complexes and of functors, the orientals (Steiner, 3.8), and the map of nerves of a diagram of pasting shapes
 GroupApproximation.StrictCat.Nu Simpson.DirCx.nonUnital Simpson.DirCx.IsAtom.eq_atom Simpson.DirCx.IsAtom.unital
 GroupApproximation.StrictCat.Maps Simpson.DirCx.ChMap.functor_trans Simpson.DirCx.Incl.functor_atom Simpson.DirCx.Incl.functor_trans
 GroupApproximation.StrictCat.Sub Simpson.DirCx.sub_good Simpson.DirCx.exists_glue
@@ -10,3 +10,4 @@ GroupApproximation.StrictCat.Extend Simpson.DirCx.Acyclic.extend Simpson.DirCx.A
 GroupApproximation.StrictCat.ExtendCocycle Simpson.DirCx.Acyclic.extend_cocycle Simpson.DirCx.Acyclic.extend_functor
 GroupApproximation.StrictCat.Filler Simpson.DirCx.exists_filler
 GroupApproximation.StrictCat.NerveMap Simpson.hasNerveMap
+GroupApproximation.StrictCat.NerveKan Simpson.streetNerve_kan Simpson.streetNerve_trivFib

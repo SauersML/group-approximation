@@ -140,6 +140,22 @@ theorem exists_face (s : (simplex m).B) : ∃ (l : ℕ) (g : Fin (l + 1) ↪o Fi
   exact ⟨s.1.card - 1, s.1.orderEmbOfFin h, Subtype.ext (Finset.map_orderEmbOfFin_univ s.1 h),
     h.symm⟩
 
+/-- A face is determined by its set of vertices. -/
+theorem face_inj {u : Fin (l + 1) ↪o Fin (k + 1)} {u' : Fin (m + 1) ↪o Fin (k + 1)}
+    (h : (simplexIncl u).toFun (full l) = (simplexIncl u').toFun (full m)) :
+    (⟨l, u⟩ : Σ j : ℕ, Fin (j + 1) ↪o Fin (k + 1)) = ⟨m, u'⟩ := by
+  have h₁ : (Finset.univ : Finset (Fin (l + 1))).map u.toEmbedding =
+      (Finset.univ : Finset (Fin (m + 1))).map u'.toEmbedding := congrArg Subtype.val h
+  have h₂ := congrArg Finset.card h₁
+  rw [Finset.card_map, Finset.card_map, Finset.card_univ, Finset.card_univ, Fintype.card_fin,
+    Fintype.card_fin] at h₂
+  obtain rfl : l = m := by omega
+  refine congrArg (Sigma.mk l) (emb_eq (s := Finset.univ.map u.toEmbedding) ?_
+    (fun y => Finset.mem_map_of_mem u.toEmbedding (Finset.mem_univ y)) fun y => ?_)
+  · rw [Finset.card_map, Finset.card_univ, Fintype.card_fin]
+  · rw [h₁]
+    exact Finset.mem_map_of_mem u'.toEmbedding (Finset.mem_univ y)
+
 /-! ## The prescribed parts -/
 
 /-- The parts of `K ⋆ Δ^k` on which the functor is prescribed: `K`, and `K ⋆ Δ^m` for every proper
@@ -268,19 +284,7 @@ theorem agree (h₀ : ∀ m f hm, coneBase hK m ≫ G m f hm = f₀)
     have hx : x = x' := congrArg (fun r : (K.join (simplex k)).B => r.1.1) h₂
     have h₃ : (simplexIncl u).toFun (full l) = (simplexIncl u').toFun (full l') :=
       Option.some.inj (congrArg (fun r : (K.join (simplex k)).B => r.1.2) h₂)
-    have h₄ : (Finset.univ : Finset (Fin (l + 1))).map u.toEmbedding =
-        (Finset.univ : Finset (Fin (l' + 1))).map u'.toEmbedding := congrArg Subtype.val h₃
-    have h₅ := congrArg Finset.card h₄
-    rw [Finset.card_map, Finset.card_map, Finset.card_univ, Finset.card_univ, Fintype.card_fin,
-      Fintype.card_fin] at h₅
-    obtain rfl : l = l' := by omega
-    have hu : u = u' := by
-      refine emb_eq (s := Finset.univ.map u.toEmbedding) ?_
-        (fun y => Finset.mem_map_of_mem u.toEmbedding (Finset.mem_univ y)) fun y => ?_
-      · rw [Finset.card_map, Finset.card_univ, Fintype.card_fin]
-      · rw [h₄]
-        exact Finset.mem_map_of_mem u'.toEmbedding (Finset.mem_univ y)
-    subst hu
+    cases face_inj h₃
     subst hx
     exact v.trans v'.symm
 

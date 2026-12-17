@@ -1,4 +1,4 @@
-# grow-loops, 2026-12-17T22:30Z: Growth: exclusion processes of finite range as local balanced perturbations (loops)
+# grow-loops, 2026-12-17T22:36Z: Growth: exclusion processes of finite range as local balanced perturbations (loops)
 GroupApproximation.Growth.Loops.Law GroupApproximation.Growth.Loops.twoPointLaws GroupApproximation.Growth.Loops.loopOfPlaces
 GroupApproximation.Growth.Loops.Balance GroupApproximation.Growth.Loops.loopBalance
 GroupApproximation.Growth.Loops.WindowForm GroupApproximation.Growth.Loops.windowForm

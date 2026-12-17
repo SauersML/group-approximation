@@ -10,7 +10,9 @@ import Mathlib.Logic.Relation
 /-!
 # Exclusion processes of finite range as growth rules: definitions and statements
 
-These are definitions of propositions, not theorems; what is proved is in the files that prove it.
+These are definitions of propositions, not theorems.  Proved so far, in the other files of this
+folder: `TwoPointLaws`, `LoopOfPlaces`, `LoopBalance` and `WindowForm`.  `ChainsOfMoves` is not
+proved yet.
 
 Particles sit on the steps of a height function on the ring `ZMod N`: the step from `i` to `i + 1`
 goes down if it carries a particle, and up if it is empty.  In the exclusion process with the jump
@@ -34,17 +36,21 @@ rises at rate one, plus a perturbation that is a sum of local ones:
   boundedly many moves inside a window, each with a symmetrised rate that is bounded below, and each
   move serves boundedly many flips.
 
-The decomposition of mean-zero laws into loops is due to S. R. S. Varadhan and L. Xu; the chains of
-exchanges are as in J. Quastel and S. Sarkar, *Convergence of exclusion processes and the KPZ equation
-to the KPZ fixed point*, Lemma 4.1.  Nothing from the literature is assumed.
+The decomposition of mean-zero laws into loops is due to L. Xu and S. R. S. Varadhan.  Two things
+are as in J. Quastel and S. Sarkar, *Convergence of exclusion processes and the KPZ equation to
+the KPZ fixed point*, arXiv:2008.06584v6: the splitting of the perturbation into a mean-zero
+process, that is, the given one plus the reversed `L`, minus the symmetric one, is their (4.5),
+and the chains of exchanges are their Lemma 4.1.  Nothing from the literature is assumed.
 
-These statements are the combinatorial part of a proof that such processes have the KPZ fixed point
-as their limit.  That theorem is not stated or proved here.  It was stated by Quastel and Sarkar
-(withdrawn in May 2025).  According to Lingfu Zhang's account in a public project history
-(`HISTORY.md` in `nitromannitol/KPZ-universality-history`, added on 15 December 2026), Zongrui Yang
-sent a draft on 4 November that aimed to repair the comparison, a 61-page note is dated 16 November,
-and Zhang had the fixed-time theorem formalized in Lean by 13 December, assuming the convergence of
-TASEP.  We found none of these texts in public, so we could not compare.
+These statements are the combinatorial part of a proof that such processes, from equilibrium at
+density 1/2 and from starts with a density, have the KPZ fixed point as their limit.  That theorem
+is not stated or proved here.  It was stated by Quastel and Sarkar (the arXiv version was
+withdrawn in May 2025).  According to Lingfu Zhang's account in a public project history
+(`HISTORY.md` in `nitromannitol/KPZ-universality-history`, added on 15 December 2026), Zongrui
+Yang sent a draft on 4 November that aimed to repair the comparison, a 61-page note is dated 16
+November, and Zhang had the theorem for one fixed time, from equilibrium at density 1/2,
+formalized in Lean by 13 December, assuming the convergence of TASEP.  We found none of these
+texts in public, so we could not compare.
 -/
 
 set_option autoImplicit false
