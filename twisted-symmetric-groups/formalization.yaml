@@ -9,13 +9,15 @@ project:
     T. Banica, J. Bichon and B. Collins asked in 2006 (Quantum permutation
     groups: a survey, arXiv:math/0612724, Section 15, question (2)): "Consider a
     finite quantum group G obtained as a twisting of S_n. Is it true that G is a
-    quantum permutation group?" The answer is no, in a strong form. For every n
+    quantum permutation group?" The answer is no. For every n
     at least 7 the twist of the alternating group A_n by the four-group {1,
     (12)(34), (13)(24), (14)(23)} is a finite quantum group whose only actions on
     finite sets are the trivial ones. Every action of the same twist of S_n on a
     finite set factors through the sign, so it is not a quantum permutation
     group. The three compared theorems state these two results and the negative
-    answer. Idea of the proof: an action of the twisted group on a finite set
+    answer. That every action is trivial, or factors through the sign, follows
+    from the plain no by a known fact on quotients of twisted group algebras
+    (Nichols and Richmond 1996, Nikshych 1998). Idea of the proof: an action of the twisted group on a finite set
     becomes an action of the ordinary group on a noncommutative algebra. The
     characters and the traces of this algebra are fixed by a nontrivial element
     of every conjugate of the four-group, and a group of permutations with this
@@ -26,8 +28,8 @@ project:
     (zenodo.23858973, Section 4.1) states without proof that a twist of S_N by an
     abelian subgroup can be a quantum permutation group only if the twisted
     algebra of functions on the N points is commutative. This includes the
-    twists used here. Nothing is assumed; the
-    axioms are propext, Classical.choice and Quot.sound. AI agents, directed by
+    twists used here. Nothing is assumed; the axioms are propext,
+    Classical.choice and Quot.sound. AI agents, directed by
     Sauers, found the argument and wrote the Lean proof and this text. No human
     expert has reviewed it.
   authors: [Sauers]
@@ -48,18 +50,19 @@ sources:
           found the argument, wrote the Lean proof and the prose, directed by
           the author
     note: >-
-      The page research/twisted-symmetric-groups-not-quantum-permutation.md of
-      https://github.com/SauersML/group-approximation, first committed on 16
-      December 2026, 15:40 UTC (f0f077b4f7fb8d990f19a1d2c4de06572b696be0). The
-      proof in Lean is a shorter one for finite sets, written on the same day.
+      The page
+      https://github.com/SauersML/group-approximation/blob/f0f077b4f7fb8d990f19a1d2c4de06572b696be0/research/twisted-symmetric-groups-not-quantum-permutation.md
+      was first committed on 16 December 2026, 15:40 UTC. The proof in Lean is a shorter one for finite sets, written on the same day.
       From standard tools the argument takes about half a page. On that day two
       searches were made, the second by a different AI agent than the first: the
       web, arXiv, zbMATH and DataCite, the lists of papers that cite
       arXiv:math/0612724 and arXiv:1104.1400, and public lists of recent
-      machine-made proofs. No earlier proof was found. Not covered: MathOverflow,
-      MathSciNet and Google Scholar. Not opened: the journal version of
-      arXiv:1104.1400 (Adv. Math. 229), J. Bichon's paper of 2000 on twists of
-      S_n by disjoint transpositions, and the paper of Nikshych. This is not a
+      machine-made proofs. A third search on the same day, by another AI agent,
+      also covered MathOverflow and the newest works by author names. No earlier
+      proof was found. Not covered: MathSciNet and Google Scholar. Not opened:
+      the journal version of arXiv:1104.1400 (Adv. Math. 229), J. Bichon's paper
+      of 2000 on twists of S_n by disjoint transpositions, and the papers of
+      Movshev, of Nichols and Richmond, and of Nikshych. This is not a
       priority claim. The authors were not asked.
 
   - title: "Quantum permutation groups: a survey"
@@ -86,14 +89,15 @@ sources:
     year: "2011"
     type: paper
     id: "https://arxiv.org/abs/1104.1400"
-    location: "Section 1 for the definitions, Theorem 7.4 and Remark 7.5"
+    location: "Section 1 for the definitions, Theorem 7.4, Remarks 7.5, 7.6 and 7.8, Corollary 7.9, Proposition 8.1, Theorem 8.3"
     relationship: background
     note: >-
       Opened. The first finite quantum groups that are not quantum permutation
-      groups, of dimensions 24 and 120. They are not twists of S_n: a twist of
+      groups, of dimensions 24, 60 and 120 (Theorem 7.4 and Remark 7.6). They are not twists of S_n: a twist of
       S_n has two group-like elements, and these have more. The one of dimension
       24 is the dual of a twist of S_4. By Remark 7.5 the answer to the question
-      is yes for n at most 3.
+      is yes for n at most 3. Corollary 7.9: a twist of a quantum permutation
+      group need not be one.
 
   - title: "Questions on finite quantum permutations"
     authors: ["Teodor Banica"]
@@ -119,6 +123,62 @@ sources:
       Not opened; known to us from the paper of Cuadra and Meir, arXiv:1804.01121.
       Twists of the alternating groups by a four-group; the twist of A_n used here
       is of this kind.
+
+  - title: "Twisting in group algebras of finite groups"
+    authors: ["M. V. Movshev"]
+    year: "1993"
+    type: paper
+    location: "Funct. Anal. Appl. 27 (1993), 240-244"
+    relationship: background
+    note: >-
+      Not opened; known to us from the paper of Cuadra and Meir. Twists of finite
+      groups from 2-cocycles on abelian subgroups.
+
+  - title: "Non-existence of Hopf orders for a twist of the alternating and symmetric groups"
+    authors: ["Juan Cuadra", "Ehud Meir"]
+    year: "2019"
+    type: paper
+    id: "https://arxiv.org/abs/1804.01121"
+    location: "Theorem 3.3 and Remark 3.4"
+    relationship: background
+    note: >-
+      Opened. The same twists of A_n and S_n, for another question.
+
+  - title: "Simple Hopf algebras and deformations of finite groups"
+    authors: ["César Galindo", "Sonia Natale"]
+    year: "2007"
+    type: paper
+    id: "https://arxiv.org/abs/math/0608734"
+    location: "Section 2.2"
+    relationship: background
+    note: >-
+      Section 2.2 was read. Quotients of a twisted group algebra correspond to
+      hereditary subrings of the Grothendieck ring, which a twist does not
+      change; credited there to Nichols and Richmond (J. Pure Appl. Algebra 106, 1996, not opened)
+      and Nikshych. So an action of a twist of a group is faithful or comes from
+      a twist of a proper quotient.
+
+  - title: "Actions of monoidally equivalent compact quantum groups and applications to probabilistic boundaries"
+    authors: ["An De Rijdt", "Nikolas Vander Vennet"]
+    year: "2010"
+    type: paper
+    id: "https://arxiv.org/abs/math/0611175"
+    location: "Abstract and introduction"
+    relationship: background
+    note: >-
+      Abstract and introduction read. Actions correspond under monoidal
+      equivalence; twists are a special case.
+
+  - title: "Module categories over the Drinfeld double of a finite group"
+    authors: ["Viktor Ostrik"]
+    year: "2003"
+    type: paper
+    id: "https://arxiv.org/abs/math/0202130"
+    location: "Section 3"
+    relationship: background
+    note: >-
+      Section 3 was read. The classification of module categories by subgroups
+      with a 2-cocycle; it can also be used to study the actions of a twist.
 
   - title: "On the maximality conjecture for quantum permutation groups"
     authors: ["Teodor Banica"]
@@ -264,8 +324,10 @@ alignment:
 acknowledgements: >-
   The question is due to Teodor Banica, Julien Bichon and Benoît Collins, and
   quantum permutation groups to Shuzhou Wang. The twist by a 2-cocycle is due to
-  Yukio Doi, in the dual form to Vladimir Drinfeld; Michel Enock, Leonid
-  Vainerman and Dmitri Nikshych twisted finite groups by abelian subgroups.
+  Yukio Doi, in the dual form to Vladimir Drinfeld; M. V. Movshev, Michel Enock,
+  Leonid Vainerman and Dmitri Nikshych twisted finite groups by abelian
+  subgroups. An De Rijdt and Nikolas Vander Vennet showed that the actions of
+  monoidally equivalent quantum groups correspond to each other.
   Teodor Banica, Julien Bichon and Sonia Natale found the first finite quantum
   groups that are not quantum permutation groups. Sébastien Palcoux described
   twists of permutation groups that are quantum permutation groups. That
