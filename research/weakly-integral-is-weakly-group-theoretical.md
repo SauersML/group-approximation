@@ -6,7 +6,7 @@ root: true
 title: "Every weakly integral fusion category is weakly group-theoretical"
 ---
 
-**OPEN, as far as we could find.** This is the positive answer to Question 2 in Section 11 of P. Etingof, D. Nikshych and V. Ostrik, *Weakly group-theoretical and solvable fusion categories*, Advances in Mathematics 226 (2011), 176–205, https://arxiv.org/abs/0809.3031. They ask it the other way round: does there exist a weakly integral fusion category which is not weakly group-theoretical? This page only records the question and a literature check of 16 December 2026. It contains no mathematics of ours.
+**OPEN, as far as we could find.** This is the positive answer to Question 2 in Section 11 of P. Etingof, D. Nikshych and V. Ostrik, *Weakly group-theoretical and solvable fusion categories*, Advances in Mathematics 226 (2011), 176–205, https://arxiv.org/abs/0809.3031. They ask it the other way round: does there exist a weakly integral fusion category which is not weakly group-theoretical? This page only records the question and two literature checks, of 16 and 17 December 2026. It contains no mathematics of ours.
 
 ## In plain words
 
@@ -48,6 +48,23 @@ We found no proof and no counterexample. That is a weak statement, because the c
 - Two searches by title in OpenAI's public list of 783 preprints, as of that morning: nothing on this question.
 - *Not done:* a search by author or abstract on arXiv itself. Apart from the overview, none of the papers above was read in full for this page, so its statements about them should be compared with the papers before anybody builds on them.
 
+## Second check, 17 December 2026
+
+Again no proof and no counterexample. Everything in this section was read as a title, an abstract or a search excerpt only, never as a full paper.
+
+**Newer papers near the question, by their abstracts:**
+
+- **Zhenyu Sun**, *Integral cores, small generators, and finite braid group images*, Zenodo, 13 December 2026, https://doi.org/10.5281/zenodo.25140702. It claims partial results for braided categories. Let `X` be a simple object of a complex braided fusion category and `M = FPdim(X)^2`. Then `X` generates a weakly group-theoretical subcategory if `M` is an integer below 49, or `M = 2^a p` with `p` an odd prime and `a` in {0, 1, 2, 3}, or `M` is square-free with at most three odd prime factors.
+- **S. Burciu**, *An Ito-Michler type theorem and the prime class graph of weakly integral braided fusion categories*, https://arxiv.org/abs/2611.04942.
+- **E. Li and Y. Ruan**, *Generalized property F for weakly group-theoretical modular fusion categories*, https://arxiv.org/abs/2610.05177. It assumes weak group-theoreticity and does not prove it.
+- **M. Alekseyev, W. Bruns, J. Dong and S. Palcoux**, *Classifying integral Grothendieck rings up to rank 5 and beyond*, https://arxiv.org/abs/2507.07023.
+- **H. He and Z. Liu**, *Simple Drinfeld Centers from ADE Composites of Fibonacci Categories*, https://arxiv.org/abs/2612.18465. These modular categories are simple but not weakly integral, so they are no counterexample.
+
+**Searched:** three web searches; arXiv by abstract for "weakly group-theoretical" (14 papers); DataCite, which covers arXiv and Zenodo, with six queries for records since June 2025, all authors; OpenAI's public list of 783 preprints by title; the commit list of the repository of Burciu, Dong and Palcoux, whose newest commit was of 7 December 2026.
+
+**Not searched:** hexagonmath.org directly, OpenAlex, MathOverflow, and the papers that cite Etingof, Nikshych and Ostrik one by one.
+
 ## Attempts
 
 - 16 December 2026: stopped after the literature check, no road was tried.
+- 17 December 2026: a second literature check, see above. No road was tried; not pursued.
