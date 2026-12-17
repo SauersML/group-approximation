@@ -25,4 +25,4 @@ Here `F` is the free group on the set `Q`, `pi : F -> Q` is the obvious map, `T`
 
 **Literature.** We found no earlier answer for linear sofic quotients: web searches in general terms on 2026-12-17, and Alekseev--Bradford, arXiv:2601.18742v1, whose Corollary 5.2 and Theorem 6.17 (a) treat split extensions with a sofic action. MathSciNet and zbMATH were not searched.
 
-**Status of the checking.** Three agents read the proof and found no mistake, two of them without knowing of each other's verdict; afterwards only wording was changed, as listed in the proof. No human mathematician has read it. The text is in `research/artifacts/drafts-1217/gem-weakly-sofic-by-cover-sofic-is-weakly-sofic-pf-draft.md`; it becomes a route here when its review file is on main.
+**Status of the checking.** Three agents read the proof and found no mistake, two of them without knowing of each other's verdict; afterwards only wording was changed, as listed in the proof. No human mathematician has read it. The proof is `gem-weakly-sofic-by-cover-sofic-is-weakly-sofic-pf`, its review is in `research-reviews/`.

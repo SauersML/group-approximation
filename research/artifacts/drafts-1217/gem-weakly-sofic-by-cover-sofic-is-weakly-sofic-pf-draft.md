@@ -1,4 +1,4 @@
-**Status.** Three agents read the proof and found no mistake, two of them without knowing of each other's verdict; afterwards only wording was changed, as listed in the proof. No human mathematician has read it. This is a draft until its review file is on main. It proves the claim `gem-weakly-sofic-by-cover-sofic-is-weakly-sofic`.
+**Status.** Replaced on 2026-12-17 by the reviewed route `gem-weakly-sofic-by-cover-sofic-is-weakly-sofic-pf`, which has the same text.
 
 ## 1. Words
 Groups are arbitrary. A *length* on a group H is a map L : H -> [0,1] with L(1) = 0, L(g^-1) = L(g), L(gh) <= L(g) + L(h), L(hgh^-1) = L(g).
