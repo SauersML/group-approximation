@@ -13,9 +13,9 @@ at `l = iy` has 1 and 20 terms, all with positive coefficients.
 - `ray.py DEGREE TRIALS SEED` (Python alone) computes the coefficients exactly, also for `l = iy`, and tests whether they are moments along a ray. `numerators.py` uses it as a check.
 - `quarter_plane.cpp`: `Im s_l(U)` for complex `l`, search for the smallest value over real sizes (floating point).
 - `real_sizes.cpp`: the same kind of search for real `l`: is `s_l(U)` positive and increasing (mode 3), the sharper form (mode 7), and bounds that turned out false (other modes).
-- `dual_series.cpp W`: all coefficients with total size up to `W` in the variables `Z`, 704 bits, and the test of the signs. `first_series.cpp W`: the same in the variables `x`, in floating point.
+- `dual_series.cpp W`: all coefficients with total size up to `W` in the variables `Z`, 704 bits, and the test of the signs. `first_series.cpp W`: the same in the variables `x`, also with 704 bits.
 - `moments.py FILE`: Hankel test for the coefficients on the line of single places, from the output of `dual_series.cpp`.
 
-Results so far (17 December 2026): no negative value for the quarter-plane property (up to 6 other sizes), for the signs (`W = 16`; in `x`, `W = 18`) or in the Hankel tests (`W = 20`).
+Results so far (17 December 2026), small runs: no negative value for the quarter-plane property (random starts: 40, 10, 3 and 1 for 3, 4, 5 and 6 other sizes, all finished; for 5 and 6 this says very little), for the signs (`W = 16`; in `x`, `W = 18`) or in the Hankel tests (`W = 20`).
 
 `numerators.py` and `ray.py` use the recursion of the page, `(2E-1) Psi = sum Z_i Z_j F_ij`, in exact rational arithmetic. The others use the same recursion.
