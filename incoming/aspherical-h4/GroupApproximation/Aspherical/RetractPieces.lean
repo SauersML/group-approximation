@@ -9,7 +9,9 @@ import GroupApproximation.Aspherical.Pieces
   space is locally path connected.
 * `homotopicRel_of_retract_piece`: the statement of `homotopicRel_of_manifold_piece` for a piece `Q`
   that is only a neighbourhood retract of `X`, such that `P ∩ Q` is a neighbourhood retract of `Q`.
-  No charts of a manifold with boundary are needed.
+  No charts of a manifold with boundary are needed.  But here `X` itself is compact, locally path
+  connected and a neighbourhood retract of some `ℝ^ι`; `homotopicRel_of_manifold_piece` assumes
+  nothing of this kind about the part of `X` outside `Q`.
 -/
 
 namespace GroupApproximation.Aspherical
