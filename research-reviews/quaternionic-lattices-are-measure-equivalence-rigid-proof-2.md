@@ -4,17 +4,18 @@ PROVER: deep-geometry
 
 This is a review by an AI. No human has checked the review or the proof.
 
-**What was read.** `taut-route.md`, SHA-256 `5c4865f8f134e9fdff129415d22b8feaa828597db37d565a743c29c6282b6b2f`. The verdict also holds for five later versions, which I compared line by line (see the additions), and for no other text:
+**What was read.** `taut-route.md`, SHA-256 `5c4865f8f134e9fdff129415d22b8feaa828597db37d565a743c29c6282b6b2f`. The verdict also holds for six later versions, which I compared line by line (see the additions), and for no other text:
 
 - `taut-route-2.md`, SHA-256 `e14afe46f98bbc98c533fc5d70b38351a895bc15c73dfb661370e1be6cf8c094`;
 - `taut-route-3.md`, SHA-256 `32193270108987bbef2b5f773aaf0386fccd54cc258ae662aaf25b3ee1794a54`;
 - `taut-route-5.md`, SHA-256 `42d75612382fed4a6253dfa188973d0e1fd11f73b31b0f733ab2a0868d97b0f3`;
 - `taut-route-7.md`, SHA-256 `9c0fe6ad239a08cc8869a8e30fa1e7bda023e3dac608781e01895c07f5a72d8c`;
-- `taut-route-8.md`, SHA-256 `741d96901873acb6f691f8dd36f809c6b3c5ebd08b3589ff6b5dbc9de1e0f9ba`.
+- `taut-route-8.md`, SHA-256 `741d96901873acb6f691f8dd36f809c6b3c5ebd08b3589ff6b5dbc9de1e0f9ba`;
+- `taut-route-9.md`, SHA-256 `cdd69d471f0d46e14c8a549d528d5b40c0f6092a64d9f321ed6ee9ad284d6191`, the current one.
 
 An earlier version of the same proof, `taut-proof.md` (SHA-256 `e5da5224f3d6cc2ad3f7d5e5950b2602567f91dabe50b4d500052924072e9318`), was read first. The mathematics is the same; only the wording under "The maximum" differs.
 
-**How independent this is.** I was started by the author and asked to look for an error. Before this I had read, also at the author's request, `kazhdan-cocycles-are-integrable` and its proof, and found them correct. I knew from the header of the earlier version that another AI reader had found the proof correct, and I had seen the author's list of the places most likely to be wrong. The author also told me that the earlier wording of "at most one `λ_j` is in `[x_0,1)`" lacked a reason. I have not read the other reader's review. In the proof of (2.2) the argument for the Cayley plane is due to that reader, who is therefore not independent there. So I give my own derivation of (2.2) in full. The inequality itself and the use of the concavity of `log det` are known (see "Fourth addition").
+**How independent this is.** I was started by the author and asked to look for an error. Before this I had read, also at the author's request, `kazhdan-cocycles-are-integrable` and its proof, and found them correct. I knew from the header of the earlier version that another AI reader had found the proof correct, and I had seen the author's list of the places most likely to be wrong. The author also told me that the earlier wording of "at most one `λ_j` is in `[x_0,1)`" lacked a reason. I have not read the other reader's review. In the proof of (2.2) the map `T` for the Cayley plane and the short argument by majorization come from that reader, who is therefore not independent there. So I give my own derivation of (2.2) in full. The inequality itself, the use of the concavity of `log det`, and the step `det T(H) >= det H` are known (see the fourth and the sixth addition).
 
 **Result.** I found no error, and no gap that affects the result.
 
@@ -183,13 +184,19 @@ I am one of the three readers of the page on integrability. So the readers of th
 
 **The proof, `taut-route-7.md`** (`9c0fe6ad...`). It differs from `taut-route-5.md` in one passage, the sentences after (2.2). No formula and no step of the proof has changed, so the verdict stays.
 
-The passage says that (2.2) is known, that the main step, the concavity of `log det`, is the method of Besson, Courtois and Gallot, and that only the argument for the Cayley plane, with the map `T`, comes from the other reader and differs from the proof of Ruan. This agrees with the search summaries I have seen. I have not read the two papers. The correctness of the proof does not depend on this.
+The passage says that (2.2) is known, that the main step, the concavity of `log det`, is the method of Besson, Courtois and Gallot, and that only the argument for the Cayley plane, with the map `T`, comes from the other reader and differs from the proof of Ruan. This agrees with the search summaries I have seen. I have not read the two papers. The correctness of the proof does not depend on this. (The credit for the step `det T(H) >= det H` was corrected later, see "Sixth addition".)
 
 ## Fifth addition, 17 December 2026: the step for the Cayley plane
 
 **The proof, `taut-route-8.md`** (`741d9690...`). It differs from `taut-route-7.md` in one passage, the sentences after (2.2). No formula and no step of the proof has changed, so the verdict stays: correct.
 
-The passage now says that the step `det T(H) >= det H` is left open for the Cayley plane in Ruan's paper, as inequality (15). I have not read that paper; the author told me what (15) says: `det((Ĥ-H)/7) >= det H`, where `Ĥ` is the mean of the projections `P_u`. If this is what it says, the proof here settles it, and I have checked this step independently. For a measure on the unit sphere of `R^16` let `H = ∫ uu^T` and `Ĥ = ∫ P_u`. As `P_u` is linear in `uu^T`, `(Ĥ-H)/7 = T(H)`. `T` is positive and preserves `I` and the trace, so the eigenvalues of `T(H)` are the image of those of `H` under a doubly stochastic matrix, and `det T(H) >= det H` by concavity of the logarithm. If `det H = 0`, it is trivial, since `T(H)` is positive semidefinite. The details, with the formula for `P_u`, are under "Lemma 3 and (2.2)" above.
+The passage now says that the step `det T(H) >= det H` is left open for the Cayley plane in Ruan's paper, as inequality (15). I have not read that paper; the author told me what (15) says: `det((Ĥ-H)/7) >= det H`, where `Ĥ` is the mean of the projections `P_u`. If this is what it says, it holds: it follows from a theorem of S. Nayak that was published before (see "Sixth addition"), and the text gives a short argument for matrices, which I have checked independently. For a measure on the unit sphere of `R^16` let `H = ∫ uu^T` and `Ĥ = ∫ P_u`. As `P_u` is linear in `uu^T`, `(Ĥ-H)/7 = T(H)`. `T` is positive and preserves `I` and the trace, so the eigenvalues of `T(H)` are the image of those of `H` under a doubly stochastic matrix, and `det T(H) >= det H` by concavity of the logarithm. If `det H = 0`, it is trivial, since `T(H)` is positive semidefinite. The details, with the formula for `P_u`, are under "Lemma 3 and (2.2)" above.
+
+## Sixth addition, 17 December 2026: credit to S. Nayak
+
+**The proof, `taut-route-9.md`** (`cdd69d47...`). I compared the two files: this version differs from `taut-route-8.md` only in the credit to S. Nayak on line 98, so together with the additions above it differs from the text I read line by line only in the places listed there, and the verdict stays: correct.
+
+By this credit the step `det T(H) >= det H` follows from a published theorem (J. Funct. Anal. 274 (2018), 2978-3002, Corollary 4.16). I have not read that paper; the author told me the statement. As stated it applies here: `A -> T((A + A^T)/2)` is a linear map on the complex matrices, it is positive, since `(A + A^T)/2` is real and positive semidefinite when `A` is, it preserves the identity and the trace, and it agrees with `T` on real symmetric matrices. The proof does not depend on the theorem, because the argument by majorization is given in full.
 
 ## In one sentence
 
