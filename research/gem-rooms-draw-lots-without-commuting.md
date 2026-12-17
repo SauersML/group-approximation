@@ -8,7 +8,7 @@ distinct_from:
   gem-no-staircase-for-matrices: "That ends the drift by moves that mix well. Here only swaps of order 2 are used, and nothing has to mix."
   gem-three-rooms-draw-lots: "That is the election for permutations and numbers."
 ---
-**Status.** A written proof exists; nobody but its author has read it: `research/artifacts/drafts-1217/gem-rooms-draw-lots-without-commuting-draft.md`.
+**Status.** Proved on `gem-rooms-draw-lots-without-commuting-pf`. Another AI agent of the project redid every step by hand and found it correct, see `research-reviews/gem-rooms-draw-lots-without-commuting-pf.md`. No human expert has read it.
 
 **Changed on 17 December.** The first version of this page asked for a rotation close to `1` in part B, and its section on the use for groups had an inclusion in the wrong direction (more programs leave fewer commuting matrices, not more). Both are repaired. Part A is unchanged.
 
@@ -27,7 +27,7 @@ Then `sqrt(2)/n + 3 sqrt(35a + 18b) >= 1/8`. So for `n >= 12` rooms this is impo
 
 ## The three parts
 
-**A. Three rooms with sizes.** Let `e_1, e_2, e_3` be positive invertible matrices, `h_k = s_k e_k s_k`, and suppose that for `j != k` there is a projection `p` with `tau(1-p) <= e` and `p (h_k - 2 e_j) p >= 0`. Then `e >= 1/24`.
+**A. Three rooms with sizes.** Let `e_1, e_2, e_3` be positive invertible matrices, `h_k = s_k e_k s_k`, and suppose that for `j != k` there is a projection `p` with `tau(1-p) <= e` and `p (h_k - 2 e_j) p >= 0`. Then `e >= 1/24`. Any factor `R > 1` in place of 2, and any number `n >= 3` of rooms, is also enough, with a bound that depends on `R` and `n`.
 
 **B. Many rooms with sizes.** Let `e_1, ..., e_n` be self-adjoint, `h_k = s_k e_k s_k`. For self-adjoint `x, y` let `Prob(x <= y)` be the sum of `tau(1_(x = t) 1_(y = s))` over all eigenvalues `t <= s`. If `Prob(h_k <= e_j) <= q` for all `j != k`, then
 `sqrt(2)/n + sqrt(2) (6q)^(1/4) >= 1/8`.
@@ -43,7 +43,7 @@ which is `1/3`, by the trace inequality of Klein. But the swap says `1/2`. *C:* 
 ## What it is for
 
 Let a group contain `n` rooms: subgroups `A_k` and elements `s_k` with `s_k^2 = 1`, such that `s_k A_k s_k = A` is one and the same subgroup for all `k`, and `A` contains `A_j` for all `j`. For `j != k` let some `c` commute with `A_j`, and let some `z` in `A` turn it: `z c z^-1 = w c` with `w` central of finite order, `w != 1`. In an imitation with
-average errors, let `N_k` be an algebra that stands for "all matrices that almost commute with the programs `A_k`". If there are such algebras, then `H_k` stands for the same with `A`, and 1. and 2. hold. That is what `gem-rooms-of-matrices-draw-lots` lists as (b), and C is a proof of (b) that needs neither a corner nor a rotation.
+average errors in which `w` does not go to `1`, cut down to a piece where `w` is a number different from `1`, let `N_k` be an algebra that stands for "all matrices that almost commute with the programs `A_k`". If there are such algebras, then `H_k` stands for the same with `A`, and 1. and 2. hold. That is what `gem-rooms-of-matrices-draw-lots` lists as (b), and C is a proof of (b) that needs neither a corner nor a rotation.
 
 **So of the open points (a), (b), (c) of `gem-no-staircase-for-matrices` only (a) is left:** the matrices that almost commute with finitely many programs are close to an honest algebra. For program groups with property (T) this is known, see `kazhdan-commutants-are-internal` and Alekseev, Liu and Thom (arXiv:2609.37761). We know no short proof for any program group.
 
@@ -55,5 +55,5 @@ average errors, let `N_k` be an algebra that stands for "all matrices that almos
 - **Two rooms are not enough.** Put points `u_1, v_1, u_2, v_2, ..., u_m, v_m` on a circle. Let `s_2` exchange `u_i` and `v_i`, and `s_1` exchange `v_i` and `u_(i+1)`. Let `e_1(u_i) = 4^i`, `e_2(v_i) = 2 * 4^i`,
   `e_2(u_i) = 4^-i`, `e_1(v_i) = 4^-i / 2`. Then `h_1 >= 2 e_2` and `h_2 >= 2 e_1` at all points except `u_1` and `v_m`, where the circle closes. So with two rooms the share of the failures can be as small as one likes.
 - **Fewer than 12 rooms.** The number comes from the estimate, not from an example. We do not know whether three rooms are enough in the main statement.
-- **The factor 2 in A.** The same proof works for a factor `R > 4/3`. For `n` rooms and factor `R` it needs `R > 2(n-1)/n`.
+- **The factor 2 in A.** An earlier version of this page said that the proof needs `R > 2(n-1)/n`. That was too careful: the review shows that every `R > 1` is enough for `n >= 3`. For `n = 2` no factor `R` is enough: take the circle above with `R^2` in place of `4` and `R` in place of `2`.
 - **Rank ruler.** The proofs use positivity. We have no version over finite fields.
