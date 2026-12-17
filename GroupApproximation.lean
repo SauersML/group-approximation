@@ -5350,11 +5350,14 @@ import GroupApproximation.Aspherical.AllDegrees
 import GroupApproximation.Aspherical.Chambers
 import GroupApproximation.Aspherical.CubeExtension
 import GroupApproximation.Aspherical.CubeSimplex
+import GroupApproximation.Aspherical.Davis
 import GroupApproximation.Aspherical.Exchange
 import GroupApproximation.Aspherical.Extension
 import GroupApproximation.Aspherical.HigherHomotopy
 import GroupApproximation.Aspherical.HomotopyAddition
+import GroupApproximation.Aspherical.Lifts
 import GroupApproximation.Aspherical.Reflection
+import GroupApproximation.Aspherical.ReflectionManifold
 import GroupApproximation.Aspherical.SelfMap
 import GroupApproximation.Aspherical.SimplexDeform
 import GroupApproximation.Aspherical.SingularSimplex
