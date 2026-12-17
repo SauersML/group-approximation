@@ -114,7 +114,9 @@ theorem exists_mirrorMap_exchange [Finite J] [CompactSpace W] [T2Space W] [Compa
   haveI : LocallyPathConnectedSpace W := hW.locallyPathConnectedSpace
   -- the union of the mirrors
   have hZ : IsClosed {w | ∃ j, m j w = 0} := by
-    have e : {w | ∃ j, m j w = 0} = ⋃ j, {w | m j w = 0} := Set.ext fun w ↦ mem_iUnion.symm
+    have e : {w | ∃ j, m j w = 0} = ⋃ j, {w | m j w = 0} := by
+      ext w
+      simp only [mem_iUnion, mem_setOf_eq]
     rw [e]
     exact isClosed_iUnion_of_finite hcl
   have hpos : ∀ j x, m j (i x) ≠ 0 := fun j x ↦ (h0.trans_le (hε j x)).ne'
