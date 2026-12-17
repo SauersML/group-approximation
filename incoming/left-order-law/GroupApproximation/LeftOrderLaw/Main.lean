@@ -15,8 +15,11 @@ everything.  If `K` satisfies a law, then any two elements satisfy a nontrivial 
 length: a free group of finite rank lies in the free group of rank two.  So the theorem on actions
 on complete chains applies to every finitely generated subgroup.
 
-The theorem does not need the whole law.  For a finitely generated group it is enough that any two
-elements satisfy some nontrivial relation of bounded length (`exists_surjective_int_of_leftOrder`).
+The proof uses the law only in this form (`HasShortRelations`): there is a number `n` such that any
+two elements satisfy some nontrivial relation of length at most `n`.  This is not a weaker
+condition.  There are only finitely many words of that length, and the normal closures of finitely
+many nontrivial elements of a free group of rank two have a nontrivial element in common, which is a
+law.
 -/
 
 namespace GroupApproximation
