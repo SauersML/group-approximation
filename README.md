@@ -175,6 +175,7 @@
 - **Must all routes to infinity merge if each point of a scale-invariant network has only one?** (Aldous, 2012) [No](research/one-route-to-infinity-does-not-force-merging.md).
 - **How fast do reversible coagulation–fragmentation processes relax?** (Aldous, 2012) [In bounded time exactly below the condensation density](research/clusters-relax-fast-exactly-below-condensation.md).
 - **When is the spectral gap of a network known only from counts predictable?** (Aldous) [Exactly when no rarely seen edge matters](research/network-minimum-predictable-iff-no-rare-edge-matters.md).
+- **Can an invariant red–blue Poisson matching in the plane have tail C/(r log r)?** (Amir, Angel and Holroyd, 2016) [No](research/exact-test-for-invariant-matchings-in-the-plane.md).
 
 **Rigidity and dynamics**
 
@@ -203,6 +204,10 @@
 - **Do reflections of Avramidi's 8-manifold ever give a negative Euler characteristic?** (Avramidi, 2015) [No](research/reflections-keep-l2-homology-above-the-middle.md).
 - **Does the construction of incubulable 3-pseudomanifold groups work with polyhedral metrics?** (Manning and Ruffoni, 2026) [Yes](research/cone-offs-piecewise-hyperbolic-cat-minus-one.md).
 - **Are the homology classes of ℓ¹-seminorm zero always spanned by rational classes?** (Löh, 2022) [No](research/bounded-classes-of-degree-three-not-rational.md).
+- **Can a smooth locally CAT(−1) manifold with sphere at infinity have no nonpositively curved Riemannian metric?** (Davis, Januszkiewicz and Lafont, 2012) [Yes, in every dimension n ≥ 4](research/smooth-cat-minus-one-n-manifolds-not-riemannian.md).
+- **Do quasi-isometries of nilpotent groups without Heisenberg factors coarsely keep the lower central cosets?** (Xie, 2013) [No, never if the group is nonabelian](research/nilpotent-qi-may-lose-fibres-logarithmically.md).
+- **Is every quasi-isometry of a quaternionic Heisenberg group near a generalized affine map?** (Xie, 2013) [No](research/nilpotent-qi-may-lose-fibres-logarithmically.md).
+- **Can a biLipschitz map of the Heisenberg group carry vertical lines infinitely far from vertical lines?** (Xie, 2013) [Yes, all of them at once](research/nilpotent-qi-may-lose-fibres-logarithmically.md).
 
 **Infinite groups**
 
@@ -252,6 +257,17 @@
 - **Does every finitely presented relatively simple pair embed in one with finitely normally generated kernel?** (Fournier-Facio, Wu and Zaremsky, 2026) [No](research/fp-relatively-simple-pair-with-unsolvable-simple-quotient.md).
 - **Are the relatively and the acylindrically hyperbolic groups Borel sets?** (Osin, 2020) [Yes](research/acylindrically-hyperbolic-groups-are-f-sigma.md).
 - **Are all multispinal groups amenable?** (Miller and Steinberg, 2026) [No](research/multispinal-groups-need-not-be-amenable.md). [[Lean](palomar-packages/multispinal-group)]
+- **Is there a group whose spheres are disconnected for every finite generating set?** (Brieussel and Gournay, 2016) [Yes, even an amenable one](research/tidy-walks-through-one-ended-groups.md).
+- **Is conjugacy decidable in Kohl's group CT(Z)?** (Kohl, Kourovka 21.73, 2026) [No](research/ct-z-conjugacy-problem-is-undecidable.md).
+- **Is a twisted Brin–Thompson group of type F_n exactly when its action is of type (A_n)?** (Belk and Zaremsky, 2020) [Yes, for every n](research/twisted-brin-thompson-type-fn-criterion.md).
+- **Does asymptotic dimension equal Hirsch length for every elementary amenable group?** (Engel and Marcinkowski, 2016) [Yes](research/elementary-amenable-asdim-equals-hirsch-length.md).
+- **Does every non-amenable group expand finite-dimensional spaces of decaying functions linearly?** (Gromov, 2008) [Not over R; yes over ultrametric fields](research/gromov-decaying-functions-question-depends-on-field.md).
+- **Is every finitely generated branch group a branch polyspinal group?** (Petschick and Thillaisundaram, 2022) [No](research/branch-groups-need-not-be-polyspinal.md).
+- **If Zⁿ ≀_{Zᵏ} Zᵈ and Zᵐ ≀_{Zʲ} Zᵉ are quasi-isometric, are k = j and d = e?** (Dumoncel, 2026) [Yes, for all k, j ≥ 1](research/wreath-products-over-infinite-groups-are-prime.md).
+- **Is there an explicit, natural finitely presented group that contains GL_n(Q)?** (de la Harpe, Kourovka 14.10(c)) [Yes, one Steinberg group serves every n](research/gl-n-q-explicit-natural-fp-overgroup.md).
+- **Can a one-ended group have bounded retreat depth and still disconnected spheres?** (Brieussel and Gournay, 2016) [Yes, even without any dead ends](research/no-dead-ends-and-still-thick-spheres.md).
+- **Is bounded retreat depth independent of the generators for finitely presented groups?** (Gournay, 2014) [No](research/finitely-presented-with-unbounded-retreat-depth.md).
+- **Is the retreat depth bounded in every group of type F_k, for some k?** (Gournay, 2014) [No, for no k](research/finitely-presented-with-unbounded-retreat-depth.md).
 
 **Operator algebras**
 
@@ -264,6 +280,8 @@
 - **Is Poi(B(ℓ²(G))) ⋊ G Connes-embeddable for every hyperlinear group G?** (Gao, 2020) [Yes](research/poisson-crossed-product-over-hyperlinear-embeddable.md).
 - **For which groups G is the Bernoulli crossed product of R by G QWEP?** (Gao, 2020) [Exactly for the hyperlinear ones](research/bernoulli-over-hyperlinear-groups-is-embeddable.md).
 - **Do all finite simple groups act naturally on vertex algebras?** (Borcherds, about 2000) [Yes, each as the full symmetry group](research/finite-groups-as-full-symmetry-of-holomorphic-voas.md).
+- **Is the C\*-algebra of the second 2-graph of Evans and Sims AF?** (Evans and Sims, 2012) [Yes, it is the stabilized CAR algebra](research/evans-sims-2-graph-algebra-is-af.md).
+- **Has an integral ℓ¹-invertible f without integral left inverse always determinant greater than 1?** (Deninger, 2009; Hayes, 2015) [No, not over every group](research/determinant-one-does-not-force-integral-inverse.md).
 
 **Graphs, geometry and computation**
 
