@@ -165,6 +165,7 @@ theorem late_lavg_left (z : κ → ℕ) (Z : κ' → κ → Mat d) (l : ι → �
   have e : sel (fun v => later (fun q : κ' × κ => z q.2) l k ((i, q), v)) (fun v => lmul (lavg Z) X ((i, q), v))
       = sel (fun v => later z l k (q, v)) fun v => (√(Fintype.card κ' : ℝ))⁻¹ • lmul (Z i) X (q, v) := by
     refine sel_congr (fun v => Iff.rfl) fun v => congrArg msq ?_
+    show (√(Fintype.card κ' : ℝ))⁻¹ • Z i q * X v = (√(Fintype.card κ' : ℝ))⁻¹ • (Z i q * X v)
     exact Matrix.smul_mul _ _ _
   rw [e, sel_rsmul, inv_sqrt_card_sq]
 
@@ -178,6 +179,7 @@ theorem late_lavg_right (z : κ → ℕ) (Z : κ → Mat d) (l : ι → ℕ) (X 
   have e : sel (fun q => later z (fun p : κ' × ι => l p.2) k (q, (i, v))) (fun q => lmul Z (lavg X) (q, (i, v)))
       = sel (fun q => later z l k (q, v)) fun q => (√(Fintype.card κ' : ℝ))⁻¹ • lmul Z (X i) (q, v) := by
     refine sel_congr (fun q => Iff.rfl) fun q => congrArg msq ?_
+    show Z q * ((√(Fintype.card κ' : ℝ))⁻¹ • X i v) = (√(Fintype.card κ' : ℝ))⁻¹ • (Z q * X i v)
     exact Matrix.mul_smul _ _ _
   rw [e, sel_rsmul, inv_sqrt_card_sq]
 
@@ -334,6 +336,7 @@ theorem le_late_mixed (hd : 0 < d) (h : Patterns w x a) (hY : Gens Y l e) (hl : 
         = sel (fun v => later (fun q : Fin 4 × (ι × ι) => blab l (b, q)) l k (q, v))
           fun v => (√(Fintype.card Bool : ℝ))⁻¹ • lmul (plain a b Y) Y (q, v) := by
       refine sel_congr (fun v => Iff.rfl) fun v => congrArg msq ?_
+      show (√(Fintype.card Bool : ℝ))⁻¹ • plain a b Y q * Y v = (√(Fintype.card Bool : ℝ))⁻¹ • (plain a b Y q * Y v)
       exact Matrix.smul_mul _ _ _
     rw [e3, sel_rsmul, inv_sqrt_card_sq]
   have h5 := h1 true

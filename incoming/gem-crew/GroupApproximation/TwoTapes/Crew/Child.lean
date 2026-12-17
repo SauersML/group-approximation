@@ -387,14 +387,22 @@ theorem continuous_view (q : Fin n × (Bool × (Fin 4 × ((Fin n × J) × (Fin n
   obtain ⟨i, b, k, p, p'⟩ := q
   have h1 : ∀ p : Fin n × J, Continuous fun X : J → Mat d => R.hung X i p := fun p => by
     show Continuous fun X : J → Mat d => dropAmp i p.1 • ((R.r p.1 : Mat d) * R.L i (X p.2) * (R.r p.1 : Mat d)ᴴ)
-    exact ((continuous_const.matrix_mul ((R.L i).continuous_of_finiteDimensional.comp (continuous_apply p.2))).matrix_mul
-      continuous_const).const_smul _
+    have h2 : Continuous fun X : J → Mat d => X p.2 := continuous_apply p.2
+    have h3 : Continuous fun X : J → Mat d => R.L i (X p.2) := (R.L i).continuous_of_finiteDimensional.comp h2
+    have h4 : Continuous fun X : J → Mat d => (R.r p.1 : Mat d) * R.L i (X p.2) * (R.r p.1 : Mat d)ᴴ :=
+      (continuous_const.matrix_mul h3).matrix_mul continuous_const
+    exact h4.const_smul (dropAmp i p.1)
   have h2 : Continuous fun X : J → Mat d => litter R.w a b (R.hung X i) (k, (p, p')) := by
     simp only [litter_apply]
     exact (slot R.w a b k).continuous_of_finiteDimensional.comp ((h1 p).matrix_mul (h1 p'))
+  have h3 : Continuous fun X : J → Mat d => (√(Fintype.card Bool : ℝ))⁻¹ • litter R.w a b (R.hung X i) (k, (p, p')) :=
+    h2.const_smul ((√(Fintype.card Bool : ℝ))⁻¹)
+  have h4 : Continuous fun X : J → Mat d => ((R.u * R.r i : UMat d) : Mat d)
+      * ((√(Fintype.card Bool : ℝ))⁻¹ • litter R.w a b (R.hung X i) (k, (p, p'))) * ((R.u * R.r i : UMat d) : Mat d)ᴴ :=
+    (continuous_const.matrix_mul h3).matrix_mul continuous_const
   show Continuous fun X : J → Mat d => (√(Fintype.card (Fin n) : ℝ))⁻¹ • (((R.u * R.r i : UMat d) : Mat d)
       * ((√(Fintype.card Bool : ℝ))⁻¹ • litter R.w a b (R.hung X i) (k, (p, p'))) * ((R.u * R.r i : UMat d) : Mat d)ᴴ)
-  exact ((continuous_const.matrix_mul (h2.const_smul _)).matrix_mul continuous_const).const_smul _
+  exact h4.const_smul ((√(Fintype.card (Fin n) : ℝ))⁻¹)
 
 /-- **Some full symmetric list has the same form as its child.** -/
 theorem exists_own_child (h : Patterns R.w R.x a) (h0 : 0 < η) (h1 : η ≤ 1) :
@@ -402,7 +410,9 @@ theorem exists_own_child (h : Patterns R.w R.x a) (h0 : 0 < η) (h1 : η ≤ 1) 
   refine exists_same_form (fun X => R.child η a X) (fun q => ?_) (fun X hX => ?_) fun X Y hXY => R.cov_child_congr hXY
   · rcases q with q | q
     · show ContinuousOn (fun X : Vx d → Mat d => √(1 - η) • R.view a X q) (fullLists (Vx d) d)
-      exact ((R.continuous_view q).const_smul _).continuousOn
+      have h2 : Continuous fun X : Vx d → Mat d => R.view a X q := R.continuous_view q
+      have h3 : Continuous fun X : Vx d → Mat d => √(1 - η) • R.view a X q := h2.const_smul (√(1 - η))
+      exact h3.continuousOn
     · show ContinuousOn (fun X : Vx d → Mat d => root η (gramR (R.view a X))) (fullLists (Vx d) d)
       exact continuousOn_root h0 h1 (fun k => (R.continuous_view k).continuousOn) fun X hX => R.bdd_view hn h hX.2.bdd
   · have hB := R.bdd_view hn h hX.2.bdd
