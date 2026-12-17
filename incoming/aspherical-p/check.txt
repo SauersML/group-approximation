@@ -1,2 +1,0 @@
-# aspherical-p, 2026-12-16 22:10: The mirrors and the corner coordinates of a space after the exchange of a piece by the flip
-GroupApproximation.Aspherical.MirrorExchange GroupApproximation.Aspherical.IsConical.exists_room GroupApproximation.Aspherical.IsConical.exists_old_of_mirror GroupApproximation.Aspherical.IsConical.meet_exchange GroupApproximation.Aspherical.IsConical.cornerAt_exchange

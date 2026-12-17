@@ -5363,6 +5363,7 @@ import GroupApproximation.Aspherical.CircleComplement
 import GroupApproximation.Aspherical.CircleDeformation
 import GroupApproximation.Aspherical.Conical
 import GroupApproximation.Aspherical.ConicalDef
+import GroupApproximation.Aspherical.CornerAt
 import GroupApproximation.Aspherical.CubeExtension
 import GroupApproximation.Aspherical.CubeSimplex
 import GroupApproximation.Aspherical.Cylinder
@@ -5380,9 +5381,11 @@ import GroupApproximation.Aspherical.HigherHomotopy
 import GroupApproximation.Aspherical.HomotopyAddition
 import GroupApproximation.Aspherical.Inclusions
 import GroupApproximation.Aspherical.Lifts
+import GroupApproximation.Aspherical.LocalChart
 import GroupApproximation.Aspherical.LoopHomology
 import GroupApproximation.Aspherical.Match
 import GroupApproximation.Aspherical.MatchHNN
+import GroupApproximation.Aspherical.MirrorExchange
 import GroupApproximation.Aspherical.NbhdExtensor
 import GroupApproximation.Aspherical.NullToPaths
 import GroupApproximation.Aspherical.PathsOver
