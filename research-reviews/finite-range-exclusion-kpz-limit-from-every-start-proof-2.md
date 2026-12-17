@@ -82,9 +82,14 @@ Whether the result is known. The theorem of Aggarwal, Corwin and Hegde, which ev
 
 - Claim, sha256 499429c8ca2b59fb382d92acbbe2d88092c21fb9597034d65a5b92bb7840afc8 (17 December, 14:09). Changed since a22204a6: line 36 only, as I proposed. It now describes Theorem 7.7 of arXiv:2412.13032v3 correctly. The verdict holds.
 
-Later on 17 December 2026 the condition on the jumps was taken out of both pages, and a credit was added (version 2 of arXiv:2412.13032, Theorem 8.7). This reader had written in the review of the landscape page: "Their proof covers the wider one, but the text has to be changed". The text is changed now: in the proof only the first sentence of Section 4. ref-couplings compared this version; the comparison by this reader is still to come.
+Later on 17 December 2026 the condition on the jumps was taken out of both pages, and a credit was added (version 2 of arXiv:2412.13032, Theorem 8.7). This reader had written in the review of the landscape page: "Their proof covers the wider one, but the text has to be changed". The text is changed now: in the proof only the first sentence of Section 4. ref-couplings compared this version, and so has this reader, see the end.
 
 ## Names and versions on main
 
 - `finite-range-exclusion-has-the-kpz-limit-from-every-start`: sha256 `a0529b56f83499aff957a8ae8f5556328e17d86fe65634b56159a458564636dd`
 - `finite-range-exclusion-kpz-limit-from-every-start-proof`: sha256 `742856749d4812030738155db79c21945736855dfb5d3e7f887a5cd6e2a59b76`
+
+## Later version, compared line by line (17 December, 14:58)
+
+- Proof, sha256 742856749d4812030738155db79c21945736855dfb5d3e7f887a5cd6e2a59b76. Changed since cf008f67: the id and the first sentence of Section 4, where the condition on the jumps is gone. Right: the condition was needed only for (4.1), and the order lemma (proof a3dd8050) now covers every law of finite range with drift whose jumps generate `Z`. Sections 1 to 3 never used it. The verdict holds for this version.
+- Claim, sha256 a0529b56f83499aff957a8ae8f5556328e17d86fe65634b56159a458564636dd. Changed since 499429c8: lines 8, 14, 30, 35, 36, and the point on jumps to the right only is gone. The theorem without the condition is what the proof gives. The quotation from arXiv:2008.06584v6 ("we cannot prove the result for all initial data for exclusion processes at this time") is exact; I did not check the page number. The credit to version 2 of arXiv:2412.13032 is right: I read Theorems 8.6 and 8.7 of version 2 of arXiv:2412.13032 for this; they treat every fixed jump law of finite support, random starts with a density, and take the limit from one start from Theorem 2.2(1) of Quastel and Sarkar. I did not repeat the search. The verdict holds.

@@ -79,3 +79,5 @@ On main one phrase of the claim page differs from the last version named here: o
 
 - `finite-range-exclusion-has-the-directed-landscape`: sha256 `8795b6621a8dcbefa8cc6c3fb27661c7d816b20e53606b3c4ca10714eee11e7c`
 - `finite-range-exclusion-has-the-directed-landscape-proof`: sha256 `629b38b1c368c781575d4a433e9f56836771e65bf672df7a36928bcd265805ac`
+
+**Claim page as it is on main.** sha256 `8795b6621a8dcbefa8cc6c3fb27661c7d816b20e53606b3c4ca10714eee11e7c`. Against 6719698a… one phrase changed: "which was withdrawn later" instead of "and fell with it". It is right, and the verdict covers this version.

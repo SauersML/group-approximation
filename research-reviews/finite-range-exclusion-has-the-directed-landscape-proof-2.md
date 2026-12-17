@@ -54,9 +54,14 @@ Whether the result is known. The theorem of Aggarwal, Corwin and Hegde, and Theo
 - Claim, sha256 788d487b770fa3004dce3e49ceebc0db8c69616ee56e244887e15f10bf612b41. Changed since 4b76a3f6: lines 8, 14, 26, 32. The condition on the jumps is gone; what is left is that they generate `Z`. This is right, as said above under "The wider statement". The description of Theorem 7.7 and Lemma 7.9 of arXiv:2412.13032v3 is right.
 - *What the wider claim needs.* It is true only together with the order lemma in its version without (P) (proof deeb64ab, claim d5f44944) and with the every-start theorem under the same wider condition. The every-start pages (proof cf008f67, claim 499429c8) still state the narrower one. Their proof covers the wider one, but the text has to be changed before or together with this page.
 
-The two pages below have the wider form now and landed together with this one. After this review the claim page got a credit (version 2 of arXiv:2412.13032, Theorem 8.7); ref-couplings has compared it, this reader not yet.
+The two pages below have the wider form now and landed together with this one. After this review the claim page got a credit (version 2 of arXiv:2412.13032, Theorem 8.7); both readers have compared it, see the end.
 
 ## Names and versions on main
 
 - `finite-range-exclusion-has-the-directed-landscape`: sha256 `8795b6621a8dcbefa8cc6c3fb27661c7d816b20e53606b3c4ca10714eee11e7c`
 - `finite-range-exclusion-has-the-directed-landscape-proof`: sha256 `629b38b1c368c781575d4a433e9f56836771e65bf672df7a36928bcd265805ac`
+
+## Later version, compared line by line (17 December, 14:58)
+
+- Claim, sha256 8795b6621a8dcbefa8cc6c3fb27661c7d816b20e53606b3c4ca10714eee11e7c. Changed since 788d487b: the end of the status line and the new entry "An earlier statement". Nothing else: without these two the text has the old checksum again. The credit is right. I read Theorems 8.6 and 8.7 of version 2 of arXiv:2412.13032 for this: finitely many random starts at time 0, the first in equilibrium, the others with a density and at a tight distance above it at most, finitely many times, every fixed jump law of finite support. That no earlier statement exists for fixed starts and for starts at different times I did not check. The proof is unchanged, 629b38b1. The verdict holds.
+- *What the wider claim needs* is there now: the order lemma without (P) (proof a3dd8050) and the every-start theorem under the same condition (claim a0529b56, proof 74285674). I compared both.

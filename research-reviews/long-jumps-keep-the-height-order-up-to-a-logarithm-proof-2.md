@@ -139,3 +139,7 @@ One wording point: in Section 5 say that `Rise` may contain negative numbers and
 
 - `long-jumps-keep-the-height-order-up-to-a-logarithm`: sha256 `d5f449442bd30feb598c00512372e4083ba96a346304ac4293800e9df8f420bf`
 - `long-jumps-keep-the-height-order-up-to-a-logarithm-proof`: sha256 `a3dd8050c9367aabf64732213969efb81f0dc59ede74344ac57f13c5c26da0af`
+
+## Later version, compared line by line (17 December, 14:58)
+
+- Proof, sha256 a3dd8050c9367aabf64732213969efb81f0dc59ede74344ac57f13c5c26da0af. Changed since deeb64ab: the names in line 10 only. The verdict holds.
