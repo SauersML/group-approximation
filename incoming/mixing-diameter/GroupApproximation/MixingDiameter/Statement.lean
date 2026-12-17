@@ -24,6 +24,12 @@ refuted, and the second one, `CayleyGraphsExceed`, is proved.
 
 Nothing is stated here about how fast the mixing time can grow: only that no constant is enough.
 
+K. Jin answered Question 8 with no on 3 December 2026, before this proof, by transitive graphs of
+degree `2 ^ r` and diameter at most `5` (*Slow Mixing on Vertex-Transitive Graphs of Bounded
+Diameter*, https://github.com/MColbrook/AIM/pull/206). There the degree grows. `CayleyGraphsExceed`
+is about the fixed degree `4`. For bounded degree, slides of Y. Peres (*Mixing time and diameter in
+random graphs*, 5 October 2009) say that the mixing time is "conjectured to be at most O(diam)^2".
+
 All graphs are finite and connected; the book does not say it here, but the diameter and the
 convergence to `π` need it. They have at least two vertices, because the simple random walk is not
 defined on a single vertex without edges.

@@ -12,7 +12,8 @@ lose the correlation with their first states, and until then the event is likely
   `q ^ 2 * (k + 1)`. The diameter is at most `28 * q`.
 * `cayleyGraphsExceed`: for every constant `c` there is a finite Cayley graph of degree `4` whose
   mixing time is larger than `c` times the square of its diameter.
-* `not_questionHasPositiveAnswer`: so Question 8 has a negative answer.
+* `not_questionHasPositiveAnswer`: so Question 8 has a negative answer. K. Jin gave this answer
+  before, by graphs of growing degree; see `Statement.lean`.
 -/
 
 noncomputable section
@@ -278,7 +279,8 @@ theorem isRegularOfDegree_congr {V : Type*} {G : SimpleGraph V} {d : ℕ} (i j :
 
 /-- **Question 8 has a negative answer**: there is no constant `c` such that the mixing time of the
 lazy simple random walk is at most `c Δ diam²(G)` for all finite connected transitive graphs `G`
-with vertex degree `Δ` and at least two vertices. -/
+with vertex degree `Δ` and at least two vertices. This answer is due to K. Jin (3 December 2026),
+by other graphs; here it follows from the graphs of degree `4`. -/
 theorem not_questionHasPositiveAnswer : ¬QuestionHasPositiveAnswer := by
   rintro ⟨c, hc⟩
   obtain ⟨Γ, iG, iF, S, h1, h2, h3⟩ := cayleyGraphsExceed (c * 4)
