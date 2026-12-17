@@ -27,8 +27,8 @@ set_option linter.unusedSectionVars false
 
 variable {ℓ : ℕ} {dd : Fin ℓ → ℕ}
 
-/-- **Step D's data, with the splitting pinned.**  Compared with `WuStepDLix`, the field
-`S` is gone: it is `lixChernSplit`, the only value for which `hslice` is dischargeable. -/
+/-- **Step D's data, with the splitting pinned**: the field `S` of `WuStepDLix` is
+`lixChernSplit`. -/
 structure WuStepDPinned (dd : Fin ℓ → ℕ)
     (G : baseM dd → Matrix (VIdx dd) (VIdx dd) ℂ) (hGc : Continuous G)
     (hGu : ∀ m, IsCornerUnitary (Vmat m) (G m)) where
@@ -53,9 +53,9 @@ def WuStepDPinned.toWuStepDLix
   gen := D.gen
   hslice := D.hslice
 
-/-! ## The splitting principle, discharged -/
+/-! ## The splitting principle -/
 
-/-- **Step D's data with both forced fields gone.** -/
+/-- **Step D's data on the slice alone**: the splitting and the splitting principle are supplied. -/
 structure WuStepDSlice (dd : Fin ℓ → ℕ)
     (G : baseM dd → Matrix (VIdx dd) (VIdx dd) ℂ) (hGc : Continuous G)
     (hGu : ∀ m, IsCornerUnitary (Vmat m) (G m)) where

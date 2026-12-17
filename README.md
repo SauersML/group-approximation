@@ -29,7 +29,7 @@ AI agents, directed by Sauers, wrote the proofs and texts. No human expert has r
 | [`free-group-three-steps`](free-group-three-steps/README.md) | A free group is P P⁻¹ P for a proper finitely generated semigroup P |
 | [`haglund-cat0-group`](haglund-cat0-group/README.md) | A CAT(0) group that is not virtually the group of a nonpositively curved simple complex of finite groups |
 | [`hopf-degree-one`](hopf-degree-one/README.md) | A self-map of degree one that is not injective on the fundamental group |
-| [`k1-injectivity`](k1-injectivity/README.md) | A simple C*-algebra that is not K_1-injective |
+| [`k1-injectivity`](k1-injectivity/README.md) | A simple C*-algebra that is not K₁-injective |
 | [`kambites-question-5-4`](kambites-question-5-4/README.md) | Soficity of a monoid is not determined by the right action of its units |
 | [`kit-test`](kit-test/README.md) | Packaging test |
 | [`kourovka-17-31`](kourovka-17-31/README.md) | A nontrivial soluble right-orderable group has infinite abelianization |

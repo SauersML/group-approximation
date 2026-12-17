@@ -76,8 +76,8 @@ theorem rNotZero_cup (p : Bundle X ι) (hp : ∀ x, (p x).trace = 1) (k : ℕ)
 /-- **The chart's section is the zero section.**
 
 It is *not* definitional here, because the homotopy equivalence is assembled from
-`Homeomorph.symm`s and `symm.symm` does not reduce.  So it is taken as a hypothesis
-until that lemma lands, at which point every use below is discharged in one line. -/
+`Homeomorph.symm`s and `symm.symm` does not reduce.  It is proved in
+`isZeroSectionChart`; here it is a hypothesis. -/
 def IsZeroSectionChart (p : Bundle X ι) : Prop :=
   chartSectionProj p = cmap (Bundle.zeroSectionProj p)
 
@@ -87,8 +87,7 @@ def IsZeroSectionChart (p : Bundle X ι) : Prop :=
 the tautological line is constant, so its classifying map is constant and factors
 through a point, which has no `H²`.
 
-Everything here is proved; the only input is the identification of the chart's
-section with the zero section. -/
+The only input is the identification of the chart's section with the zero section. -/
 theorem rChart_tautEuler [Nonempty X] (p : Bundle X ι) (hsec : IsZeroSectionChart p) :
     rChart p 2 (LH.tautEuler p) = 0 := by
   classical

@@ -185,10 +185,9 @@ theorem hasStepAUnitary_of_continuousMvNEquiv
     (fun m => sum_star_mul_self (eSec_mem m)) (fun m => sum_star_mul_self (sSec_mem m))
     (fun m => (w m)ᴴ) hwc.matrix_conjTranspose hsrc hrng hpi
 
-/-! ## 4. Lemma 2, with Step A discharged -/
+/-! ## 4. Lemma 2, from the two cohomological steps -/
 
-/-- **Lemma 2**, in the continuous-field model, with `stepA` gone: only the two
-cohomological steps remain as hypotheses. -/
+/-- **Lemma 2**, in the continuous-field model, from the two cohomological steps. -/
 theorem lemmaTwo_of_stepC_stepD {K : Type*} [Zero K]
     (topClass : (↥sphereOne × baseM dd →
       Matrix (VIdx dd ⊕ VIdx dd) (VIdx dd ⊕ VIdx dd) ℂ) → K)

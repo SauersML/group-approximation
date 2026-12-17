@@ -35,8 +35,7 @@ theorem lixDD_pos (j : ℕ) (i : Fin j) : 0 < lixDD j i := by
 /-- The one topological input of the endpoint: over `M = S⁵ × ∏_{i<j} ℂP^{d_i}` the
 projections `F ⊕ H` and `𝟏² ⊕ H` are not Murray--von Neumann equivalent as
 continuous fields.  Both have pointwise rank `2 + m`, so this is not refutable
-from the trace; it is the genuinely hard statement, and it is the only one the
-C⋆-side takes on faith. -/
+from the trace.  It is proved in `CharClass.lemmaTwoHolds`. -/
 def LemmaTwoHolds : Prop :=
   ∀ j : ℕ, ¬ CharClass.ContinuousMvNEquiv
     (CharClass.FHmat (dd := lixDD j)) (CharClass.EHmat (dd := lixDD j))

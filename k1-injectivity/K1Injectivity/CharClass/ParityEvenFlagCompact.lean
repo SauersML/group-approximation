@@ -9,7 +9,7 @@ public import K1Injectivity.CharClass.LerayHirschCompact
 public import K1Injectivity.CharClass.ParityEvenFlag
 public import K1Injectivity.CharClass.RelativeBundleNonempty
 
-/-! # The flag tower's pullback injectivity, unconditionally -/
+/-! # The flag tower's pullback is injective -/
 
 @[expose] public section
 
@@ -63,7 +63,7 @@ theorem flag_nonempty [CompactSpace X] [Nonempty X] (p : Bundle X ι) (r : ℕ)
       RelativeSupport.nonempty_proj_of_forall (Bundle.flagRest p n) hpos
     exact ⟨(Bundle.flagSucc p n).symm (Classical.arbitrary _)⟩
 
-/-- **The per-stage input, discharged.** -/
+/-- **The projection of each projective bundle of the tower is injective on cohomology.** -/
 theorem flagRest_map_injective [DecidableEq ι] [CompactSpace X] [Nonempty X] (p : Bundle X ι)
     (r : ℕ) (hr : ∀ x, p.rank x = r) (n : ℕ) (hn : n < r) :
     Function.Injective (TotalH.map (cmap (Bundle.projPi (Bundle.flagRest p n)))) := by
@@ -75,8 +75,7 @@ theorem flagRest_map_injective [DecidableEq ι] [CompactSpace X] [Nonempty X] (p
     (fun w => by have h := flagRest_rank_eq p r hr n w; omega) (by omega)).pull_injective
     (by omega) k
 
-/-- **The flag pullback is injective, unconditionally.**  Nothing is left as a
-hypothesis except what the LIX mapping torus has: a compact non-empty base and
+/-- **The flag pullback is injective** over a compact non-empty base, for a bundle of
 constant rank. -/
 theorem flagProj_map_injective_compact [DecidableEq ι] [CompactSpace X] [Nonempty X]
     (p : Bundle X ι)

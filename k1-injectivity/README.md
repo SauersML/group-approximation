@@ -1,120 +1,138 @@
-# A simple C*-algebra that is not K_1-injective
+# A simple C*-algebra that is not K₁-injective
 
-For a C*-algebra A with unit, let U(A) be its unitary group with the norm topology and U_0(A) the path component of 1.
-Stabilizing by diag(u, 1) gives a homomorphism from U(A)/U_0(A) to K_1(A); A is called K_1-injective if it is injective.
-Whether every simple C*-algebra with unit is K_1-injective is one half of a question printed in 1998, and was printed by
-itself in 2025. The answer is no: there is a separable simple C*-algebra A with unit and a unitary u of A that cannot be
-connected to 1 in U(A), although diag(u, 1) can be connected to 1 in the unitary group of the 2 x 2 matrices over A.
+**The question.** Let `A` be a C*-algebra with unit, `U(A)` its unitary group with the norm topology and `U₀(A)` the path
+component of `1`. Sending `u` to `diag(u, 1, …, 1)` gives a homomorphism from `U(A)/U₀(A)` to `K₁(A)`, and `A` is called
+K₁-injective if this homomorphism is injective. C. Schafhauser, A. Tikuisis and S. White asked in 2025, as Problem LIX of
+[Nuclear C*-algebras: 99 problems](https://arxiv.org/abs/2506.10902):
 
-## What this builds on
+> Are all unital simple C*-algebras K₁-injective?
 
-* **The question.** Bruce Blackadar's *K-Theory for Operator Algebras* (second edition, 1998, after 8.1.3) asks, as
-  Andrew Toms reports, whether the map from U(A)/U_0(A) to K_1(A) is bijective for every simple C*-algebra with unit.
-  Jesper Villadsen ([2002](https://doi.org/10.1515/crll.2002.065)) showed that it need not be surjective; a question of
-  this sort was asked by Klaus Thomsen in 1995. The other half, injectivity, is Problem LIX of *Nuclear C\*-algebras: 99
-  problems* by Christopher Schafhauser, Aaron Tikuisis and Stuart White (arXiv:2506.10902, 2025). We did not see the
-  first edition of Blackadar's book (1986), so the question may be older.
-* **What was known.** K_1-injectivity holds for simple purely infinite algebras (Joachim Cuntz, 1981), for stable rank
-  one (Marc Rieffel, 1987), for real rank zero (Huaxin Lin, 1996) and for algebras that absorb the Jiang-Su algebra
-  (Xinhui Jiang, 1997). That it can fail when the algebra is not simple was well known. The 2 x 2 matrices over the
-  continuous functions on the 4-sphere are an example, with the unitary that we use too.
-* **Shape of the algebra.** Jesper Villadsen's inductive limits (1998, 1999), in which a topological obstruction
-  survives in a simple algebra. That a Chern class is this obstruction is Villadsen's idea as well; Toms and Wilhelm
-  Winter ([2009](https://arxiv.org/abs/math/0611059), Section 4) explain the argument. Our algebra is a limit of this
-  kind, over the 4-sphere times products of complex projective spaces. George Elliott, Toan Ho and Andrew Toms (2009)
-  proved that simple diagonal limits have stable rank one, and Rieffel's theorem then gives K_1-injectivity; this is why
-  our point evaluations are twisted by line bundles.
-* **The unitary.** The suspension of the Hopf map, as a map from the 4-sphere to U(2). That the suspension is the
-  nonzero element of a homotopy group with two elements is due to Hans Freudenthal
-  ([1938](http://www.numdam.org/item?id=CM_1938__5__299_0), page 301). That it dies in U(3) follows from the periodicity
-  theorem of Raoul Bott (1959).
-* **The obstruction.** Clutching of vector bundles; Chern classes modulo two, defined through the projective bundle as
-  by Alexander Grothendieck (1958); the Thom class; the squares of Norman Steenrod; the formula of Wu Wen-Tsün (1950).
-  The books are Milnor and Stasheff, *Characteristic Classes* (1974), and Steenrod and Epstein, *Cohomology Operations*
-  (1962).
-* **An independent solution.** Andrew S. Toms, *A simple C\*-algebra which is not K_1-injective* (arXiv:2609.09535),
-  posted 2026-09-08, from the same homotopy class and with a similar inductive limit; the obstruction is proved
-  differently, by spin bordism and an extension of a method of Villadsen that Toms calls matrix trapping. Toms's theorem
-  also gives a nuclear algebra with K_1(A) = 0 and an element of order two. Our written proof of 2026-09-05 states these
-  too; they are not part of the Lean theorems here. Neither work uses the other.
-* **The neighbouring question,** whether properly infinite C*-algebras with unit are K_1-injective, was asked by Étienne
-  Blanchard, Randi Rohde and Mikael Rørdam (2008) and is Problem LXI of the same list. Alexander Ravnanger, Rørdam and
-  Ryo Toyota answered it in the negative ([7 December 2026](https://arxiv.org/abs/2612.11305)), by another method.
-* **Singular homology in Lean.** The files in `K1Injectivity/Singular` are adapted from `akopjan/HamSandwich` (Apache
-  License 2.0), commit `76202dbbb6610ffcebbccfbf7a56f833a4c2a376`.
-* **Lean 4 and Mathlib,** with the work of all their contributors.
+The question is older. B. Blackadar's book *K-Theory for Operator Algebras* (second edition, 1998) asks, as
+[A. S. Toms](https://arxiv.org/abs/2609.09535) reports, whether the homomorphism is bijective for every simple C*-algebra with
+unit. J. Villadsen [showed in 2002](https://doi.org/10.1515/crll.2002.065) that it need not be surjective.
 
-For this package we read Problem LIX and the text around it in arXiv:2506.10902, pages 1 to 4 of arXiv:2609.09535, the
-introduction of arXiv:2612.11305, Section 4.1 of the paper by Toms and Winter, and the first pages of Freudenthal's.
-What is said about Blackadar's question, Thomsen, Cuntz, Lin, Jiang and Villadsen's paper of 2002 comes from the first
-two of these. The other works were not opened again; what is said about them comes from the notes of an earlier version
-of this work. We claim no approval by anybody cited here.
+**The answer is no.** There is a separable simple C*-algebra `A` with unit and a unitary `u` in `A` that cannot be connected
+to `1` in `U(A)`, although `diag(u, 1)` can be connected to `1` in the unitary group of the 2 × 2 matrices over `A`.
 
-## The question
+K-theory sees a unitary only after the matrices have been enlarged. For many simple C*-algebras nothing is lost by that: a
+unitary that K₁ does not see is connected to `1` already in the algebra. The example shows that simplicity alone is not enough
+for this. Toms solved the problem independently, with another obstruction; see below.
 
-C. Schafhauser, A. Tikuisis, S. White, *Nuclear C\*-algebras: 99 problems*, arXiv:2506.10902, Problem LIX:
+## The theorem
 
-> Are all unital simple C*-algebras K_1-injective?
+1. `not_all_simple_unital_k1Injective`: not every nontrivial simple C*-algebra with unit is K₁-injective.
+2. `exists_separable_simple_not_k1Injective`: there is a separable simple C*-algebra with unit that is not K₁-injective.
+3. `exists_separable_simple_stage_two_witness`: there is one with a unitary `u` outside `U₀(A)` such that `diag(u, 1)` lies in
+   `U₀(M₂(A))`.
 
-The first version is of 12 June 2025. The second, of 8 May 2026, still says: "To the best of our knowledge, the
-corresponding question for K_1-injectivity is open."
+Lean checks these three theorems from its three standard axioms, with nothing assumed.
 
-Our [written proof](https://github.com/SauersML/group-approximation/blob/fb38f13adeabc140f2895d100ec588ef44ff6e92/research/artifacts/stw59-simple-ah-k1-counterexample-manuscript-2026-09-05.md)
-has been public in this repository since 2026-09-05 (commit `fb38f13ad`, public by 05:08 UTC). No earlier answer was
-found; we do not claim that the search was complete.
-
-## The statement
-
-[`K1Injectivity/Challenge.lean`](K1Injectivity/Challenge.lean) uses only Mathlib and two definitions. `cornerDiag A n a`
-is the matrix diag(a, 1, ..., 1). `IsK1Injective A` says: if diag(u, 1, ..., 1) is connected to 1 in the unitary group
-of the n x n matrices for some n > 0, then u is connected to 1 in U(A). The three theorems are
-
-1. `ProblemLIX.not_all_simple_unital_k1Injective`: not every nontrivial simple C*-algebra with unit is K_1-injective;
-2. `ProblemLIX.exists_separable_simple_not_k1Injective`: there is a separable counterexample;
-3. `ProblemLIX.exists_separable_simple_stage_two_witness`: in it, n = 2 is enough.
-
-Differences from the printed question:
-
-* The group K_1(A) is not constructed; the kernel of the map to it is described by the direct limit.
-* Simple means that there are no two-sided ideals at all besides 0 and A. The question means closed ideals. With a unit
-  the two agree, and the package proves this.
-* All algebras live in Lean's lowest universe `Type`.
-* That the algebra is nuclear, that K_1(A) = 0 and that the element has order two is not stated in Lean.
+`K₁(A)` is a direct limit over the sizes of matrices. So the statement does not construct it and says instead: if
+`diag(u, 1, …, 1)` is connected to `1` for some size, then `u` is connected to `1`. *Simple* means here that there are no
+two-sided ideals besides `0` and `A`, closed or not. For a C*-algebra with unit this is the same as having no closed ones, and
+the package proves it.
 
 ## The proof
 
-1. **The unitary.** `Analysis/LIXGeneratorUnitary` writes the map from the 4-sphere to U(2) by a formula.
-2. **The stages.** The i-th algebra consists of the sections of the endomorphisms of a vector bundle over the 4-sphere
-   times a product of complex projective spaces: a trivial plane plus tautological line bundles. The connecting maps are
-   a pullback plus point evaluations twisted by line bundles.
-3. **The limit** is separable by construction. It is simple because a nonzero element of a stage becomes full at a later
-   stage: a point evaluation does not kill it (`Analysis/LIXSimplicity`, `Analysis/LIXLimitSimple`).
-4. **diag(u, 1) is connected to 1,** already at the first stage.
-5. **u is not.** A path in the limit gives a path at a finite stage (`Analysis/LIXFiniteStageNullHomotopy`). Such a path
-   would give an isomorphism between two complements in a vector bundle over the 5-sphere times projective spaces, and
-   so a bundle over a mapping torus. Its top Chern class modulo two would be nonzero, because a section of it has
-   exactly one zero, and zero, by Steenrod squares and one case of Wu's formula (`CharClass/LemmaTwoOfHsqHresHclass`).
+**The idea.** Start with a unitary over the 4-sphere that is not connected to `1` but becomes so in larger matrices. Enlarge
+the algebra step by step until it is simple, and use line bundles to keep the matrices from becoming large enough. If the
+unitary could be connected to `1` at some step, there would be a vector bundle whose top Chern class modulo two is not zero by
+geometry and zero by algebra.
 
-The written proof of 2026-09-05 does the last step with integral K-theory instead: there the top Chern number would be
-odd and even.
+1. *The unitary.* The suspension of the Hopf map gives `u : S⁴ → U(2)`. It is not connected to `1`, but `diag(u, 1)` is.
+2. *The stages.* Let `r_j = 2^(j+1)`, let `X_i` be the product of `S⁴` and `ℂP^(r_j)` for `j < i`, and let `L_j` be the
+   tautological line bundle of the `j`-th projective space. `A_i` is the algebra of sections of `End(E_i)`, where `E_i` is the
+   sum of a trivial plane and of `r_j` copies of `L_j` for every `j < i`. The map from `A_i` to `A_(i+1)` sends `a` to
+   `a ⊕ (a(x_i) ⊗ 1)`; the value of `a` at the point `x_i` acts on the `r_i` copies of the new line bundle `L_i`.
+3. *The limit is simple.* The points `x_i` are chosen such that they come back near every point. So a nonzero positive element
+   of a stage is, at a later stage, nonzero at every point, and the ideal that it generates is everything.
+4. *Down to a stage.* If `u` could be connected to `1` in the limit, this could be done at some stage. There `u` acts on the
+   trivial plane, up to a path. By clutching, over `M = S⁵ × Y` with `Y` a product of projective spaces `ℂP^(d_j)`, all `d_j`
+   even, the bundles `F ⊕ H` and `ℂ² ⊕ H` would be isomorphic. Here `F` is the complement of the tautological vector `s(z) = z`
+   in `ℂ³` over `S⁵`, and `H` is the sum of `d_j` copies of `L_j` for every `j`.
+5. *Not zero.* Such an isomorphism gives a unitary automorphism of `ℂ³ ⊕ H` that carries a constant vector `e` to `s`. Glue
+   the ends of `[0, 1] × (ℂ³ ⊕ H)` with it. The result is a bundle `W` over `S¹ × M` of rank `r = 3 + ∑ d_j`, and twice this
+   rank is the dimension of `S¹ × M`. The straight path from `e` to `s` vanishes at one moment over one point of `S⁵`. Together
+   with a section of `H` that vanishes at one point of `Y`, it gives a section of `W` with exactly one zero, and in local
+   coordinates it is a homeomorphism near this zero. So the top class `c_r(W)` modulo two is not zero.
+6. *Zero.* Write `c_k(W) = a_k + t x b_k` modulo two, where `t` and `x` generate the cohomology of `S¹` and `S⁵`, and `a_k` and
+   `b_k` come from `Y`. The sum of the `a_k` is the product of the `(1 + h_j)^(d_j)`, a square modulo two, so `a_k = 0` for odd
+   `k`. Wu's formula says
 
-## Checking it
+   > `Sq^(2i) c_(i+1) = c_i c_(i+1) + c_(i-1) c_(i+2) + ⋯ + c_0 c_(2i+1)`.
 
-`comparator-k1-injectivity.json` names the compared theorems. The workflow `Palomar package` builds the package, prints
-the axioms of the compared theorems (only `propext`, `Classical.choice` and `Quot.sound` are allowed) and, when the
-commit message asks for it, runs the complete Palomar preflight. `K1Injectivity/ModelTests.lean` tries the definitions
-on known examples and is not part of the statement.
+   The part of the left side that contains `t x` is `t x Sq^(2i) b_(i+1)`. It is zero, because `b_(i+1)` has degree `2i − 4`.
+   Comparing with the right side gives `∑ a_q b_(2i+1−q) = 0`, and by induction `b_k = 0` for all odd `k`. Since `r` is odd and
+   `a_r = 0`, also `c_r(W) = 0`. This contradicts step 5.
 
-This is a port to Lean and Mathlib 4.37 of a proof written for 4.32. **It has not been compiled with 4.37 yet.**
+## What this builds on
 
-## What could come next
+* **What was known.** K₁-injectivity holds for simple purely infinite algebras (J. Cuntz, 1981), for stable rank one (M. A.
+  Rieffel, 1987), for real rank zero (H. Lin, 1996) and for algebras that absorb the Jiang-Su algebra (X. Jiang, 1997). That
+  it can fail when the algebra is not simple was well known; the continuous functions from `S⁴` to the 2 × 2 matrices are an
+  example, with the same `u`. On surjectivity K. Thomsen had asked a question of this sort in 1995.
+* **The algebra.** Villadsen built simple inductive limits in which a topological obstruction survives (1998, 1999), and the
+  obstruction is a Chern class there too; Toms and W. Winter explain
+  [this argument](https://arxiv.org/abs/math/0611059) (2009, Section 4). G. A. Elliott, T. M. Ho and Toms
+  [proved in 2009](https://doi.org/10.1016/j.jfa.2008.08.001) that simple limits with diagonal maps have stable rank one. With
+  Rieffel's theorem they are K₁-injective, and this is why the line bundles are needed.
+* **The unitary.** H. Freudenthal [proved in 1938](http://www.numdam.org/item?id=CM_1938__5__299_0) that the maps from `S⁴` to
+  `S³` form two classes, the second given by the suspension of H. Hopf's map. It dies in `U(3)` by R. Bott's periodicity (1959).
+* **The obstruction.** Chern classes modulo two are defined through the projective bundle, as by A. Grothendieck (1958). The
+  squares are N. E. Steenrod's, the formula is Wu Wen-Tsün's (1950). The books behind the Lean proof are *Characteristic
+  Classes* by J. W. Milnor and J. D. Stasheff and *Cohomology Operations* by Steenrod and D. B. A. Epstein.
+* **Andrew S. Toms,** [A simple C*-algebra which is not K₁-injective](https://arxiv.org/abs/2609.09535).
+  Independent solution, posted 2026-09-08, from the same homotopy class and with a similar inductive limit; the
+  obstruction is proved differently, by spin bordism. Toms's theorem also gives nuclear, K_1(A) = 0 and an element of
+  order two. Our written proof of 2026-09-05 states these too; they are not part of the Lean theorems here.
+* **The neighbouring question,** whether properly infinite C*-algebras with unit are K₁-injective, was asked by É. Blanchard,
+  R. Rohde and M. Rørdam (2008) and is Problem LXI of the same list. A. G. Ravnanger, Rørdam and R. Toyota
+  [answered it in the negative](https://arxiv.org/abs/2612.11305) in December 2026, by another method.
+* **Added here:** steps 5 and 6, and with them the proof that `u` survives in the limit.
 
-The written proof says more than the Lean theorems: the algebra is nuclear, K_1(A) = 0 and the element has order two.
-Stating and proving these in Lean as well would be the next step. It has not been started.
+We read Problem LIX and the text around it, the first pages of Toms's paper, the introduction of the one by Ravnanger, Rørdam
+and Toyota, the argument in the paper by Toms and Winter, and Freudenthal's introduction. Blackadar's book and the other works
+were not opened. The Lean files on singular homology and cohomology are adapted from
+[akopjan/HamSandwich](https://github.com/akopjan/HamSandwich) (Apache License 2.0). The formal proof rests on Lean 4 and
+Mathlib, with the work of all their contributors. We claim no approval by anybody cited here.
+
+## What can be reused
+
+A path of unitaries in the closure of an increasing union of closed subalgebras can be moved into one of them:
+
+```lean
+theorem exists_ge_joinedIn_one_of_joined (hclosed : ∀ i, IsClosed (S i : Set B))
+    (hmono : Monotone S) (hdense : Dense (⋃ i, (S i : Set B)))
+    {k : ι} {a : unitary B} (hak : (a : B) ∈ S k) (ha : Joined 1 a) :
+    ∃ j, k ≤ j ∧ JoinedIn (unitaryIn (S j)) 1 a
+```
+
+Such a closure is simple if every nonzero positive element of a subalgebra generates everything in a later one:
+
+```lean
+theorem isSimpleCStar_of_stagewise_full [Nonempty ι] (hclosed : ∀ i, IsClosed (S i : Set B))
+    (hmono : Monotone S) (hdense : Dense (⋃ i, (S i : Set B)))
+    (hfull : ∀ (i : ι) (a : B), a ∈ S i → 0 ≤ a → a ≠ 0 → ∃ j, i ≤ j ∧ IsFullIn (S j) a) :
+    IsSimpleCStar B
+```
+
+The theorem of Leray and Hirsch for the projective bundle of a complex vector bundle `q` of rank `s` over a compact space: the
+cohomology modulo two is free over that of the base, on the powers `1, ξ, …, ξ^(s-1)` of the class of the tautological line.
+
+```lean
+theorem lerayHirschGraded_compact [CompactSpace X] [Nonempty X]
+    (q : Bundle X ι) (s : ℕ) (hs : ∀ x, q.rank x = s) (hs1 : 1 ≤ s) :
+    LerayHirschGraded (projMapOf q) (tautEulerOf q) s
+```
+
+In the first two, `S i` are star subalgebras of a C*-algebra `B` with unit, indexed by a semilattice.
+
+## Scope
+
+The theorems do not say that the algebra is nuclear, and they do not compute `K₁(A)`. All algebras in the statement live in
+Lean's lowest universe.
 
 ## How it was made
 
-AI agents, directed by Sauers, found the argument and wrote the Lean proof and all text. The AI systems used are not
-named here. No human expert has reviewed this work, neither the written proof nor the statement in Lean.
-
-Released under the Apache License 2.0; see [`LICENSE`](LICENSE).
+Found and formalized by AI agents, directed by Sauers. The AI systems used are not named here. No human expert has reviewed
+this work. Released under the Apache License 2.0; see [`LICENSE`](LICENSE).

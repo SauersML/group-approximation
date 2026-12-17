@@ -130,9 +130,8 @@ sources:
     relationship: background
     note: >-
       Independent solution, posted 2026-09-08, from the same homotopy class and with a similar inductive limit; the
-      obstruction is proved differently, by spin bordism. Its theorem also gives a nuclear algebra with K_1(A) = 0 and
-      an element of order two. Our written proof of 2026-09-05 states these too; they are not part of the Lean
-      theorems here. Not used here.
+      obstruction is proved differently, by spin bordism. Toms's theorem also gives nuclear, K_1(A) = 0 and an element
+      of order two. Our written proof of 2026-09-05 states these too; they are not part of the Lean theorems here.
 
   - title: Simple C*-algebras with perforation
     authors: [Jesper Villadsen]
@@ -268,6 +267,8 @@ related_formalizations:
 
 status:
   scope: >-
+    Compiled with Lean and Mathlib 4.37.0 on 16 December 2026 (GitHub Actions run 49964899240, commit
+    09281675dc4a4ae10ba929749d4862f6ea7ec436); afterwards only texts and comments changed.
     K1Injectivity/Challenge.lean states that not every nontrivial simple C*-algebra with unit is K_1-injective, that
     there is a separable counterexample, and that in it the class of a unitary already vanishes in the 2 x 2 matrices.
     K1Injectivity/Solution.lean proves these. Not formalized: that the algebra is nuclear, that K_1(A) = 0, and the
@@ -321,17 +322,17 @@ alignment:
     - source: "Problem LIX: are all unital simple C*-algebras K_1-injective? Answer: no"
       lean: ProblemLIX.not_all_simple_unital_k1Injective
       module: K1Injectivity.Challenge
-      status: "proof written, not yet compiled with this version of Lean"
+      status: proved
       note: "The negation of the printed question."
     - source: "Problem LIX, with a separable counterexample"
       lean: ProblemLIX.exists_separable_simple_not_k1Injective
       module: K1Injectivity.Challenge
-      status: "proof written, not yet compiled with this version of Lean"
+      status: proved
       note: "Stronger than the negation of the question."
     - source: "Problem LIX, with a unitary whose class vanishes in the 2 x 2 matrices"
       lean: ProblemLIX.exists_separable_simple_stage_two_witness
       module: K1Injectivity.Challenge
-      status: "proof written, not yet compiled with this version of Lean"
+      status: proved
       note: "The failure of K_1-injectivity with n = 2 in the definition."
 
 acknowledgements: >-

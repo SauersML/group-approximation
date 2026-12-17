@@ -25,8 +25,8 @@ noncomputable section
 
 variable {N : Type} [TopologicalSpace N] {twoR : ℕ} {z : N}
 
-/-- `locEquiv` and `hg` are no
-longer hypotheses: the local model is `H^{2r}(ℂ^r, ℂ^r ∖ 0; F₂)`, its
+/-- **The top Chern class does not vanish**, from the behaviour of the section near its zero.
+The local model is `H^{2r}(ℂ^r, ℂ^r ∖ 0; F₂)`, its
 one-dimensionality is `localEquiv r`, and the generator is nonzero by
 `localGenerator_ne_zero r`. -/
 theorem topChernClass_ne_zero_of_local (hacyclic : PuncturedAcyclic N twoR z)

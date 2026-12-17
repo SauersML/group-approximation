@@ -43,8 +43,7 @@ theorem hasTopLine_circleTimesFive (e : ↥(unitVectors (Fin 3)) ≃ₜ Sphere 5
 /-- **The top line at the LIX base.**  Induction on the number of projective
 factors, peeling the last one with `baseSnocHomeo` and transporting with
 `HasTopLine.congr`; the base case is `baseNilHomeo` against the two sphere
-factors.  The circle step is already discharged, so this is unconditional given
-the model homeomorphism. -/
+factors.  The circle step is `circleTopLineStep`. -/
 theorem hasTopLine_lixBase (hbase : HasTopLine (↥sphereOne × ↥(unitVectors (Fin 3))) 6) :
     ∀ (ℓ : ℕ) (dd : Fin ℓ → ℕ), (∀ j, 0 < dd j) →
       HasTopLine (↥sphereOne × baseM dd) (2 * (∑ j, dd j) + 6) := by
