@@ -9,5 +9,5 @@ Question behind them: has the Edwards-Anderson model on `Z^d` (independent coupl
 If all couplings at one point `0` change their sign, `<s_0 s_x>` changes its sign. So its expansion in the signs of the star of `0` has odd degrees only. The part of degree one gives a lower bound
 for `G(0,x)`, and the Poincare inequality gives an upper bound, both in terms of the graph without `0`. The tests ask which clean inequalities of this kind are true.
 
-- `sg.c`: exact means over all signs and spins, climbing over the strengths. Eight ratios, listed at the top of the file.
+- `sg.c`: exact means over all signs and spins, climbing over the strengths. Eleven ratios, listed at the top of the file.
 - `run1.sh`: compiles it and runs all tests for 3 to 6 points.

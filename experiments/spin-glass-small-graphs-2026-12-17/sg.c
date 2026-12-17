@@ -13,6 +13,10 @@
  *  6 triple        - E <01><12><20> / sqrt(G01 G12 G20)                 (<= 0 would mean: the triple product has mean >= 0)
  *  7 tree graph    E <01>^2 <02>^2 / ( G01 G02 + sum_w G0w Gw1 Gw2 )
  *  8 four points   E <0123>^2 / ( G01 G23 + G02 G13 + G03 G12 + sum over pairings and w,z of G G G(w,z) G G )
+ *  9 planted against ferromagnet   E[ Zhat <s_0 s_1>^2 ] / <s_0 s_1> of the ferromagnet of test 4
+ * 10 key inequality, common point   ( E <01>^2 <12>^2 - E <01><12><02> ) / ( G01 G12 )
+ * 11 key inequality, two pairs      ( E <01>^2 <23>^2 - E <01><23><0123> ) / ( G01 G23 )
+ *    10 and 11 at most 0 would mean: E <A><B>( <AB> - <A><B> ) >= 0, "less frustration goes with larger squared correlations"
  * Usage: sg N TEST SEED CLIMBS CAP     CAP = largest u allowed (1 = every temperature)
  */
 #include <stdio.h>
@@ -27,7 +31,7 @@ static double rnd(void) { rs ^= rs << 13; rs ^= rs >> 7; rs ^= rs << 17; return 
 static int n, ne, ea[16], eb[16], id[MX][MX];
 static double tau_[16];
 
-typedef struct { double G[MX][MX], P[MX][MX], tri, tree, four; } Res;
+typedef struct { double G[MX][MX], P[MX][MX], tri, tree, four, k3, k4; } Res;
 
 /* exact means on the points in mask (others are cut off) */
 static void means(const double *u, int mask, Res *r) {
@@ -64,6 +68,8 @@ static void means(const double *u, int mask, Res *r) {
         }
         r->tri += C[0][1] * C[1][2] * C[0][2];
         r->tree += C[0][1] * C[0][1] * C[0][2] * C[0][2];
+        r->k3 += C[0][1] * C[1][2] * (C[0][1] * C[1][2] - C[0][2]);
+        if (n >= 4 && Z > 0) r->k4 += C[0][1] * C[2][3] * (C[0][1] * C[2][3] - Q / Z);
         if (Z > 0) r->four += (Q / Z) * (Q / Z);
     }
     for (int i = 0; i < n; i++) for (int j = i; j < n; j++) {
@@ -71,7 +77,7 @@ static void means(const double *u, int mask, Res *r) {
         r->G[i][j] = i == j ? in : in ? r->G[i][j] / tot : 0; r->G[j][i] = r->G[i][j];
         r->P[i][j] = i == j ? in : in ? r->P[i][j] / Zs : 0; r->P[j][i] = r->P[i][j];
     }
-    r->tri /= tot; r->tree /= tot; r->four /= tot;
+    r->tri /= tot; r->tree /= tot; r->four /= tot; r->k3 /= tot; r->k4 /= tot;
 }
 
 static double saw(int a, int b, int used) {
@@ -108,6 +114,9 @@ static double ratio(const double *u, int test) {
     else if (test == 5) { l = f.G[0][1]; r = f.P[0][1]; }
     else if (test == 6) { l = -f.tri; r = sqrt(f.G[0][1] * f.G[1][2] * f.G[0][2]); }
     else if (test == 7) { l = f.tree; r = f.G[0][1] * f.G[0][2]; for (int w = 0; w < n; w++) r += f.G[0][w] * f.G[w][1] * f.G[w][2]; }
+    else if (test == 9) { l = f.P[0][1]; r = ising(0, 1); }
+    else if (test == 10) { l = f.k3; r = f.G[0][1] * f.G[1][2]; }
+    else if (test == 11) { l = f.k4; r = f.G[0][1] * f.G[2][3]; }
     else {
         static const int p[3][4] = {{0, 1, 2, 3}, {0, 2, 1, 3}, {0, 3, 1, 2}};
         l = f.four;
