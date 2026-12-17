@@ -2,7 +2,7 @@
 rg: 2
 id: disjoint-from-bernoulli-but-infinite-naive-entropy
 kind: claim
-title: Free groups, and all groups with a nonabelian free normal subgroup, have free actions with infinite naive entropy that are disjoint from all Bernoulli shifts; zero Rokhlin entropy of all factors does not pass to self-joinings
+title: Free groups have free weakly mixing actions with infinite naive entropy that are disjoint, with all their self-joinings, from every Bernoulli shift, and disjoint from all actions with completely positive Rokhlin entropy
 distinct_from:
   zero-naive-entropy-is-disjoint-from-bernoulli-shifts: that shows that zero naive entropy implies disjointness from Bernoulli shifts, for every countable group; this shows that the converse fails.
   positive-naive-entropy-forces-finite-stabilizers: that is about the stabilizers of points; here the points have trivial stabilizers, and it is the characters that have infinite ones.
@@ -14,13 +14,16 @@ Naive entropy `h(P) = inf_F H(P^F)/|F|` is defined in `zero-naive-entropy-is-dis
 2. let `Y` be any action of `G` in which every element of infinite order acts as a weakly mixing transformation, for example a Bernoulli shift, or any mixing action. In every joining of `Y` with any number of copies of `X`, however these are joined with each other, `Y` is independent of all the copies of `X` together;
 3. the action on `X` is essentially free and weakly mixing.
 
+Moreover:
+
+4. every essentially free ergodic factor of every joining of copies of `X` has zero Rokhlin entropy.
+
 Suppose also that `G` has no elements of finite order except 1. Then:
 
-4. `X` is disjoint from every action of `G` in which almost every point has a nontrivial stabilizer;
-5. if an ergodic action `Y` of `G` is not disjoint from `X`, then `Y` has a nontrivial essentially free factor with zero Rokhlin entropy;
-6. every nontrivial factor of `X` is essentially free and has zero Rokhlin entropy. But for some infinite quotient `Q` of `G`, the full shift `{1,2,3,4}^Q` with the uniform measure, on which `G` acts through `Q`, is a factor of a joining of two copies of `X`. If `G` is free, `Q` is free abelian, and this factor has Rokhlin entropy `log 4`.
+5. `X` is disjoint from every action of `G` in which almost every point has a nontrivial stabilizer; so every nontrivial factor of `X` is essentially free;
+6. if an ergodic action `Y` of `G` is not disjoint from `X`, then `Y` has a nontrivial essentially free factor with zero Rokhlin entropy.
 
-**The groups.** Parts 1 to 3 apply to
+**The groups.** Parts 1 to 4 apply to
 - all nonabelian free groups, of finite or infinite rank;
 - all free products `A * B` of nontrivial countable groups, except when `A` and `B` both have order 2: the kernel of `A * B -> A × B` is free of rank `(|A|-1)(|B|-1)`;
 - the fundamental groups of closed surfaces of genus at least 2, by their commutator subgroups, and `Aut(F_n)` for `n >= 2`, by the inner automorphisms;
@@ -28,16 +31,16 @@ Suppose also that `G` has no elements of finite order except 1. Then:
 
 **The printed question.** L. Bowen, *Zero entropy is generic* (arXiv:1603.02621, Entropy 18 (2016) 220), in the section "Five strengthenings of zero entropy": "when `Γ` is nonamenable, it is an open problem whether any or all of the implications above can be reversed." The introduction asks whether all five properties are equivalent. They are, for an ergodic essentially free action: (1) all essentially free factors have zero Rokhlin entropy, (2) it is disjoint from all Bernoulli shifts, (3) it is disjoint from all actions with completely positive Rokhlin entropy, (4) all factors of all self-joinings have zero Rokhlin entropy, (5) it has zero naive entropy. For sofic groups (5) implies (4), (4) implies (3), (3) implies (2), and (2) implies (1). For amenable groups all are equivalent.
 
-**What this answers.** Let `G` be a nonabelian free group. Then `X` has the properties (1), (2) and (3), and it does not have (4) or (5):
-- (2) is part 2, and (1) is in part 6;
-- (3) is part 5: an action with completely positive Rokhlin entropy is ergodic, and it has no nontrivial factor with zero Rokhlin entropy;
-- (4) fails by part 6, and (5) by part 1.
+**How the list has to be read.** Rokhlin entropy is a good notion only for essentially free actions. If (3) and (4) are taken literally, with all factors, then (5) implies neither of them, not even for `Z²`. For let `Z²` act on the full shift `S = {1,2}^Z` through a surjection `Z² -> Z`, and let `W` be an essentially free weakly mixing action of `Z²` with entropy 0. Then `W × S` is essentially free and ergodic, and its entropy is 0. But the factor `S` has Rokhlin entropy `log 2`, because its generating partitions are the same for `Z²` and for `Z`, and in the same way all nontrivial factors of `S` have positive Rokhlin entropy. So we read (4) as "all essentially free factors of all self-joinings have zero Rokhlin entropy". And we say that an action has completely positive Rokhlin entropy if every nontrivial factor is essentially free and has positive Rokhlin entropy. With this reading the proofs in the source that (5) implies (4) and that (4) implies (3) are complete.
 
-So the five properties are not equivalent, and the step from (4) to (3) cannot be reversed. The same holds for every torsion-free group in the theorem for which the quotient `Q = G/[E,E]` is sofic, where `E` is the free normal subgroup; for example for surface groups. For all groups in the theorem, (2) does not imply (5). We do not know whether (1) implies (2), whether (2) implies (3), or whether (4) implies (5).
+**What this answers.** Let `G` be a nonabelian free group, or any torsion-free group in the theorem. Then `X` has the properties (1), (2), (3) and (4), but not (5):
+- (2) is part 2, and (1) and (4) are part 4. If a factor of a self-joining is not ergodic, its ergodic components are factors of other self-joinings of `X`, because `X` is ergodic;
+- (3) is part 6, and it holds for the literal reading of (3) too;
+- (5) fails by part 1.
 
-The factor that violates (4) is not essentially free. If one admits only ergodic essentially free factors in (4), then `X` has this weaker property too, by part 2 and B. Seward's factor theorem (arXiv:1804.05269): an essentially free ergodic action with positive Rokhlin entropy has a Bernoulli shift as a factor. With this reading it is the step from (5) to (4) that cannot be reversed.
+So the five properties are not equivalent, and it is the step from (5) to (4) that cannot be reversed. For the groups in the theorem that have torsion, `X` has (1), (2) and (4), but not (5). We do not know whether the other steps can be reversed.
 
-**What it means.** Zero naive entropy passes to all self-joinings (Bowen). "All factors have zero Rokhlin entropy" does not: two copies of `X`, each without any factor of positive Rokhlin entropy, can be joined such that together they determine a full shift. For an amenable group positive entropy always shows itself in a Bernoulli factor. Here entropy is as large as possible in the naive sense, uniformly over all finite sets, and no trace of independence can be found, not even after joining the action with itself. So "no relation to Bernoulli shifts" and "zero naive entropy" are two different ideas of determinism. The first is weaker, by `zero-naive-entropy-is-disjoint-from-bernoulli-shifts`.
+**What it means.** For an amenable group positive entropy always shows itself in a Bernoulli factor. Here entropy is as large as possible in the naive sense, uniformly over all finite sets, and no trace of independence can be found, not even after joining the action with itself. So "no relation to Bernoulli shifts" and "zero naive entropy" are two different ideas of determinism. The first is weaker, by `zero-naive-entropy-is-disjoint-from-bernoulli-shifts`.
 
 **The idea.** A character of `X` with an infinite stabilizer cannot correlate with a Bernoulli shift. So we want a module in which every element has an infinite stabilizer, but in which finitely many elements still have many independent translates. Over `Z` this is impossible. Over a free group of infinite rank one can give each element a stabilizer of its own, by a new free generator. Each such step costs at most one dimension for each edge of a tree, and a finite tree has one edge less than it has vertices. So the bound "dimension at least `|F| + 1`" survives infinitely many steps. Inducing the module from a normal subgroup to `G` keeps what is needed.
 
@@ -126,7 +129,7 @@ All `U^p u` have the same integral. So `∫u dJ = 0`. ∎
 
 ## 5. Actions with nontrivial stabilizers
 
-*Proof of part 4.* We show a little more: `G` may have elements of finite order, but almost every stabilizer in the action `Z` contains an element of infinite order. Let `J` be a joining of `X` and `Z`. For `z ∈ N` let `ψ_z` be the conditional expectation of the function `x(z)` given `Z`. Since `J` is invariant, `ψ_{gz}(w) = ψ_z(g^{-1}w)` for `g ∈ G` and almost all `w ∈ Z`. We have to show that `ψ_z = 0` for `z ≠ 0`. For `g ∈ G` let `Z_g` be the set of all `w ∈ Z` with `gw = w`.
+*Proof of part 5.* We show a little more: `G` may have elements of finite order, but almost every stabilizer in the action `Z` contains an element of infinite order. Let `J` be a joining of `X` and `Z`. For `z ∈ N` let `ψ_z` be the conditional expectation of the function `x(z)` given `Z`. Since `J` is invariant, `ψ_{gz}(w) = ψ_z(g^{-1}w)` for `g ∈ G` and almost all `w ∈ Z`. We have to show that `ψ_z = 0` for `z ≠ 0`. For `g ∈ G` let `Z_g` be the set of all `w ∈ Z` with `gw = w`.
 
 *(i) If `g^qz ≠ z` for all `q >= 1`, then `ψ_z = 0` almost everywhere on `Z_g`.* On `Z_g` we have `ψ_z = ψ_{g^qz}` for all `q`. So there `ψ_z` is the conditional expectation of `p^{-1} Σ_{q<p} x(g^qz)`. The characters in this sum are different, so they are orthonormal in `L²(X)`, and the norm of this average is `p^{-1/2}`. Let `p -> ∞`.
 
@@ -136,25 +139,25 @@ Every nonzero element of the infinite set `M` is an `m_j`. So we can choose `j_1
 
     h^q γ_{j_s} m' = γ_{j_s} m'      with m' = γ_{j_r}^{-1}m.
 
-But `h^q ≠ 1`, since `H` is free, and `m'` is a nonzero element of `M_{j_s - 1}` with `m' ≠ m_{j_s}`. This contradicts Lemma 3(b). ∎
+But `h^q ≠ 1`, since `H` is free, and `m'` is a nonzero element of `M_{j_s - 1}` with `m' ≠ m_{j_s}`. This contradicts Lemma 3(b).
+
+In a nontrivial factor of `X` the set of points with nontrivial stabilizer has measure 0 or 1, since the factor is ergodic. It is not 1, since a nontrivial factor is not disjoint from `X`. ∎
 
 ## 6. Rokhlin entropy
 
-Let `G` be torsion-free.
+We use the factor theorem of B. Seward (arXiv:1804.05269): an essentially free ergodic action with positive Rokhlin entropy has a Bernoulli shift with more than one point as a factor.
 
-*Proof of part 5.* Let `J` be a joining of `X` and the ergodic action `Y` that is not the product, and let `ψ_z` be the conditional expectation of `x(z)` given `Y`. Then `ψ_z` is not 0 for some `z ≠ 0`. It has integral 0, so it is not constant. The functions `ψ_z`, `z ∈ N`, generate a factor `Z` of `Y`, which is not trivial, and the joining of `X` and `Z` is not the product. Since `Z` is ergodic, almost all stabilizers are trivial, or almost none. The second is excluded by part 4. So `Z` is essentially free.
+*Proof of part 4.* If a factor of a joining of copies of `X` had positive Rokhlin entropy, and were essentially free and ergodic, then a nontrivial Bernoulli shift would be a factor of this joining. By part 2 it would be independent of all the copies of `X`, and so of itself, a contradiction. ∎
 
-`Z` is a factor of an infinite self-joining of `X`. For this take infinitely many copies of `X`, joined with `Y` by `J` and relatively independent over `Y`. By the law of large numbers the averages of `x_1(z), ..., x_n(z)` converge almost everywhere to `ψ_z`. If `Z` had positive Rokhlin entropy, then by Seward's theorem a Bernoulli shift with more than one point would be a factor of `Z`, and so of this self-joining. By part 2 it would be independent of all the copies of `X`, and so of itself, a contradiction. ∎
+*Proof of part 6.* Let `G` be torsion-free, let `J` be a joining of `X` and the ergodic action `Y` that is not the product, and let `ψ_z` be the conditional expectation of `x(z)` given `Y`. Then `ψ_z` is not 0 for some `z ≠ 0`. It has integral 0, so it is not constant. The functions `ψ_z`, `z ∈ N`, generate a factor `Z` of `Y`, which is not trivial, and the joining of `X` and `Z` is not the product. Since `Z` is ergodic, almost all stabilizers are trivial, or almost none. The second is excluded by part 5. So `Z` is essentially free.
 
-*Proof of part 6.* Let `Y` be a nontrivial factor of `X`. It is ergodic, and it is not disjoint from `X`. So by part 4 it is essentially free. If it had positive Rokhlin entropy, a nontrivial Bernoulli shift would be a factor of `X`, against part 2.
+`Z` is a factor of an infinite self-joining of `X`. For this take infinitely many copies of `X`, joined with `Y` by `J` and relatively independent over `Y`. By the law of large numbers the averages of `x_1(z), ..., x_n(z)` converge almost everywhere to `ψ_z`. So `Z` has zero Rokhlin entropy by part 4. ∎
 
-For the self-joining let `H` act trivially on `V`. There is a homomorphism `φ: M -> V` of `kH`-modules which is the identity on `V ⊂ M`: if it is given on `M_{i-1}`, put `φ(cm) = φ(m)` on `I_i`; this is 0 on `R_i`. It induces a surjective homomorphism of `kG`-modules
+**Remark.** In part 4 the words "essentially free" cannot be left out. Let `H` act trivially on `V`. There is a homomorphism `φ: M -> V` of `kH`-modules which is the identity on `V ⊂ M`: if it is given on `M_{i-1}`, put `φ(cm) = φ(m)` on `I_i`; this is 0 on `R_i`. It induces a surjective homomorphism of `kG`-modules
 
     N = kG ⊗_{kH} M -> kG ⊗_{kH} V = ⊕_{q ∈ Q} qV,      Q = G/H.
 
-The dual group of the right side is a closed `G`-invariant subgroup `S` of `X`. As an action of `G`, with its Haar measure, `S` is the full shift over `Q` whose symbols are the 4 elements of the dual group of `V`. The group `Q` is infinite, because it contains `E/[E,E]`. Let `x ∈ X` and `t ∈ S` be independent, both distributed by the Haar measures. Then `xt` is distributed by the Haar measure of `X`. So the distribution of the pair `(x, xt)` is a joining of `X` with itself, and `t = x^{-1}(xt)` is a factor of it.
-
-The Rokhlin entropy of `S` is the same for `G` and for `Q`. If `Q` is sofic, it is `log 4`, because the sofic entropy of a Bernoulli shift is the entropy of its base (Bowen), and it is a lower bound for the Rokhlin entropy. If `G` is free, we can take `E = G`. Then `Q` is free abelian, and the value `log 4` is classical. ∎
+The dual group of the right side is a closed `G`-invariant subgroup `S` of `X`. With its Haar measure it is the full shift with 4 symbols over the infinite group `Q`, on which `G` acts through `Q`. Let `x ∈ X` and `t ∈ S` be independent, both distributed by the Haar measures. Then the distribution of `(x, xt)` is a joining of `X` with itself, and `t` is a factor of it. If `G` is free and `E = G`, then `Q` is free abelian, and the Rokhlin entropy of this factor is `log 4`. Its naive entropy as an action of `G` is 0, since `H` is infinite and acts trivially.
 
 # A remark on spectra
 
@@ -162,6 +165,6 @@ Let `G = H` be free of infinite rank, and `N = M`. Then by (*) the representatio
 
 # State of checking
 
-Written on 2026-12-16. No second reader has checked it, and there is no Lean version. The proof is complete on this page, except for two cited facts: naive entropy is 0 or infinite (Bowen), used only for the word "infinite" in part 1; and Seward's factor theorem, used in parts 5 and 6 for the words "zero Rokhlin entropy". The list of groups also uses the cited theorem of Dahmani, Guirardel and Osin.
+Written on 2026-12-16. No second reader has checked it, and there is no Lean version. The proof is complete on this page, except for two cited facts: naive entropy is 0 or infinite (Bowen), used only for the word "infinite" in part 1; and Seward's factor theorem, used in parts 4 and 6. An earlier version of this page of the same day said that the step from (4) to (3) cannot be reversed. That used factors that are not essentially free, and for these the list itself is not correct; see "How the list has to be read". The list of groups also uses the cited theorem of Dahmani, Guirardel and Osin.
 
 **Search** (2026-12-16): this repository; the titles in the list of OpenAI's preprints (entropy, Rokhlin, naive, disjoint); the sources of Bowen's papers arXiv:1603.02621 and arXiv:1704.06349 and of P. Burton, *Naive entropy of dynamical systems* (arXiv:1503.06360); web searches. We found no earlier answer. This is not a priority claim.
