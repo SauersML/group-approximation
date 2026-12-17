@@ -50,7 +50,7 @@ The author filed a third text at 6:12 (sha256 `3c38333eacec2c5fb1d47aaa7b14c26bd
 
 **A sharper check at `u = 1`,** with `s = 10`: for large `t`, `D12/s` has to come close to `0.2310` and must not end above it by more than its error. `D/s` lies above it by about `log(t/(t-s))/(2s)`.
 
-**What the run is for now.** It checks the numbers only. The proof for degree 3 is being tried in another way, with second moments.
+**What the run is for now.** It checks the numbers only. When this forecast was filed, the proof for degree 3 was being tried in another way, with second moments. That proof has since been found and does not use these numbers, see `a-full-deck-on-cubic-graphs-mixes-abruptly`.
 
 Even a clear result is numerical evidence only. A theorem needs a proof of a lower bound for `h(u)`.
 
@@ -62,4 +62,4 @@ Even a clear result is numerical evidence only. A theorem needs a proof of a low
 
 ## Results
 
-None yet.
+None yet. The run was started on 17 December 2026 at 7:08.
