@@ -46,8 +46,9 @@ structure CellTable (E : NUCat.{0}) where
   dual : ∀ e, (shape e).B → V → ℤ
   mark_dual : ∀ e b b', (shape e).dim b' = (shape e).dim b →
     ∑ v, (mark e b' v : ℤ) * dual e b v = if b' = b then 1 else 0
-  coef : ∀ e f, (shape f).B → (shape e).B → ℕ
-  step : ∀ e f, bd e f ≠ 0 → ∃ c : DirCx.ChMap (shape f) (shape e), c.c = coef e f ∧
+  coef : ∀ e f, (shape f).B → (shape e).B → ZMod 2
+  step : ∀ e f, bd e f ≠ 0 → ∃ c : DirCx.ChMap (shape f) (shape e),
+    (∀ a b, (c.c a b : ZMod 2) = coef e f a b) ∧
     (∀ a v, mark f a v = ∑ b, c.c a b * mark e b v) ∧
       c.functor (good f) (good e) ≫ map e = map f
 
@@ -207,7 +208,7 @@ abbrev Chain : Type := ∀ e : T.Q, (T.shape e).B → ZMod 2
 
 /-- The pushforward of a family of chains, by the coefficients in the table. -/
 theorem push_eq (m : T.Chain) (e : T.Q) (a : (T.shape e).B) :
-    T.cycle.push m e a = ∑ f, T.bd e f * ∑ b, m f b * (T.coef e f b a : ZMod 2) := by
+    T.cycle.push m e a = ∑ f, T.bd e f * ∑ b, m f b * T.coef e f b a := by
   refine Finset.sum_congr rfl fun f _ => ?_
   by_cases hb : T.bd e f = 0
   · have h₀ : T.cycle.bd e f = 0 := hb
@@ -222,7 +223,8 @@ theorem push_eq (m : T.Chain) (e : T.Q) (a : (T.shape e).B) :
     obtain ⟨c, hc, hf⟩ := T.step e f hb
     have hf' : Fits c := hf
     change ((incl hle).c b a : ZMod 2) = _
-    rw [(fits_incl hle).unique hf', hc]
+    rw [(fits_incl hle).unique hf']
+    exact hc b a
 
 /-- It is enough to give a table over every strict cup product. -/
 theorem cellCertificate_of_table

@@ -27,6 +27,7 @@ variable {N : ℕ} [NeZero N] {h : ZMod N → ℤ} {x y i j : ZMod N} {c : ℝ}
 
 /-! ### The law of the shape does not change -/
 
+omit [NeZero N] in
 theorem flip_val (y : ZMod N) (s : Shape N) :
     (s.flip y).1 = pose 1 (-reflect y s.1 0) (reflect y s.1) :=
   (s.2.1.reflect y).shape_val
