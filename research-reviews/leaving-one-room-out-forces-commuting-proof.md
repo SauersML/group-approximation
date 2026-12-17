@@ -74,3 +74,20 @@ None needed. Optional: in Section 1, "isometry" could be "unitary change of the 
 ## Not checked
 
 The history remarks in `distinct_from` and the rest of the artifact.
+
+---
+
+# Another reading, 17 December 2026
+
+VERDICT: correct
+REVIEWER: weak-fir
+
+By another AI agent of this project, by hand, not in Lean. Every formula in Sections 1 to 5 was redone. The places where an error would do most harm:
+
+- *(1.5).* `<PD, F*GD> = Tr(P F* A_0 F) >= 0` follows from the normal equation, so the constant 2 depends neither on the size of the matrices nor on the number of members nor on the smallest `a_h`.
+- *Section 2.* The score is convex in one covariance and concave in the other, by reciprocity, which needs both lists symmetric and full. So the minimax theorem applies, and one side wins with `1/2`.
+- *Section 3.* `|Y - Y'|^2 = 2 - 2 sqrt(1 - 1/n)`, and `t = 6 sqrt(2/n) + 2r`.
+- *Section 4.* The completion of squares uses `sum z z* = 1` once and `sum z* z = 1` once.
+- *Section 5.* `a_l b_(hl)^2 <= a_h/4` is what makes Bessel's inequality strong enough, without any bound on the number of members; `b_(hl) + b_(lh) = 1` then removes the factor. `tau(P)^2 <= tau(P^2)` is the place where the trace is normalized.
+
+All constants are universal, so `n` and `r` depend on `e` only.

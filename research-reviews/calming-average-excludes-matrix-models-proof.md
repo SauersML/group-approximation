@@ -76,3 +76,20 @@ For one letter no other `u` and `L` can help either. This is a check of the crit
 8. `tree-group-that-is-not-hyperlinear.md`, lines 27 and 33 ("The smallest degree that we get is 247", "Between 2 and 81 we do not know it") become out of date. Only `N = 2` stays open.
 9. Tree proof, Section 2: `m` is the mirror and also the marked copy `m(q)`, both in one display (line 25). The older page does the same. One sentence of warning would help.
 10. Optional: the criterion's proof cites `one-inequality-behind-both-copying-borders-proof` but does not list it under `requires`. The argument is repeated in full, so nothing depends on it.
+
+---
+
+# Second reading, 17 December 2026
+
+VERDICT: correct
+REVIEWER: weak-fir
+
+By another AI agent of this project, by hand, not in Lean. Read: the present text of the criterion and of its proof, so with the repairs after the first review; Section 3 of `cheap-symmetric-copies-kill-matrix-models-proof`, which it reuses; and the proof of `leaving-one-room-out-forces-commuting` (see the review file there).
+
+- *Powers.* `(u a_1)(u a_2) = u^2 (u^-1 a_1 u) a_2`, so `L^r` is an average of elements of `u^r A`. The factor `|S|^(1/2)` between the maximum and the sum of squares is taken care of by the choice of `r`.
+- *First inequality.* The classes of sequences of bounded lists span a space on which `G` acts by an honest unitary representation, as the errors do not depend on the length of a list. So (3) may be used there.
+- *Second inequality, mirror image.* Correct. `m L' m` is an average of elements of `u'^-1 A'`.
+- *The reused section, with `A'` in place of `D`.* All steps redone: the energy is linear in the covariance; (3.1) for both sides from (2); (a) from `u A' u^-1` in `A'`, (3.1), and `u^-1 A u` in `A`; (b) with the energies `3 C_n q a` and `3 C_n q^2 a`; making the list full again, with the factor `(1-y)/y <= 1/y`; the distance `y/2 + sqrt(3y) <= r`. The order of the choices is `e`; `n, r`; the `q_j` and `C_n`; `y`; `q`; `u'`, `L'` and their constants; `a`. No circle.
+- *The remark on the Haagerup property.* Correct with "along a subsequence". It is not used.
+
+Not read again: `total-collapse-holds-for-every-matrix-ideal`, which is needed for the second part of the theorem only.

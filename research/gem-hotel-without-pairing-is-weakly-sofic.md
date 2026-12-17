@@ -22,7 +22,7 @@ Lamps, rooms and moves are as in `hotel-with-eleven-moves-has-no-matrix-imitatio
 In the working models every node has a list of `m` nodes on a circle, with an origin that moves. With `f_++`, the move `f` in all rooms `kl`, `k, l >= 0`, they fail, because it looks at the origins of all children at once, and about a constant number of them are near an end. One could hope to repair this with children whose lists are much longer than
 the list of their parent. The following lemma, written on 17 December 2026, says that this is impossible.
 
-**Lemma (read by the author only).** Let `Y` be a finite set of states as there, but let each node `v` have a list on a circle of its own length `m_v`, which no move changes. Suppose that `sigma`, `p_0`, `f`, `f'` are permutations of `Y` that act as there. For a state chosen at random let `S` be the sum of `1/m_v` over all entries `v` of the list of `a`.
+**Lemma (read and found correct by one AI agent other than its author, by no human).** Let `Y` be a finite set of states as there, but let each node `v` have a list on a circle of its own length `m_v`, which no move changes. Suppose that `sigma`, `p_0`, `f`, `f'` are permutations of `Y` that act as there. For a state chosen at random let `S` be the sum of `1/m_v` over all entries `v` of the list of `a`.
 Then `S > s` with probability at least `1/2 - s`, for every `s > 0`.
 
 *Proof.* All these moves keep the uniform distribution on `Y`. `sigma` exchanges `a` and `b`, so `m_b <= m_a` has the same probability as `m_a <= m_b`, hence at least `1/2`. `p_0` keeps `a` and makes the entry at the origin of `a` the new `b`. So the length of this entry is at most `m_a` with probability at least `1/2`. `f'f` turns the origin of `a` by one step and

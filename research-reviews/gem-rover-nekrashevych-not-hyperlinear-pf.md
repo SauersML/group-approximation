@@ -36,7 +36,13 @@ The room, the commuting and the relabelling were also compared by the program, f
 
 `sigma` exchanges `0u` and `u`. It is in `V_B`, since `B` is the disjoint union of the words `0u` and the words `xw`. `sigma kappa(g) sigma` does `g` to the words that do not begin with `0`; this is `theta(g)`, since every `g` permutes the letters evenly. So the two copies of `W` satisfy the gluing rule, and the homomorphism from `Gamma` is not trivial, so injective, as `Gamma` is simple. `V_B` fits into `V_X(G)`, as there are at least `|X| + 1` words of length two. Correct.
 
-The other ingredient is `tree-group-of-degree-ten-is-not-hyperlinear`. Its proof was redone from the lemma on the average down to hypothesis (3), and is correct. The criterion it cites, `calming-average-excludes-matrix-models`, was not read again. The case of 82 letters does not depend on it.
+The other ingredient is `tree-group-of-degree-ten-is-not-hyperlinear`. Its proof was redone from the lemma on the average down to hypothesis (3), and is correct. The criterion it cites, `calming-average-excludes-matrix-models`, was read afterwards, together with the lemma on which it rests; both are correct, see the review files there. The case of 82 letters does not depend on it.
+
+**A direct proof for three marked letters, without the glued group.** The criterion `calming-average-excludes-matrix-models` applies to `V_X(G)` itself, for every `N >= 3`. Take `A`, `sigma` and `p_y` from the first proof, `y` a letter in `Y`, and `u = sigma p_y`.
+- *(1) and (2)* are part 2 above; they hold for every `N >= 2`.
+- *(3)*: `sigma u sigma = u^-1`, and `u^-1 [g] u = p_y sigma [g] sigma p_y = [g_y]`. This is relation (i) in Section 3 of `tree-group-of-degree-ten-is-not-hyperlinear-proof`, with `[g]` in place of `theta(g)`. The rest of that section uses only this relation and facts about `G`. So it gives the calming average, word for word.
+
+So every homomorphism from `V_X(G)` to the unitary group of a tracial ultraproduct of matrix algebras is trivial on `[A,A] = A`. Neither `Gamma` nor its simplicity is needed. This paragraph is by the reviewer and has been read by nobody else.
 
 ## 5. No copy of Brin's group 2V
 
@@ -47,12 +53,12 @@ So the reason for this result is not a copy of `2V`.
 
 ## 6. The rest
 
-From the cited facts the conclusions follow as written: `V_X(G)` is finitely presented because `G` is contracting; the commutator subgroup `V'` is simple, of index at most 2 as `G` is perfect, and so finitely presented. `V'` contains `A` (first proof) and `Gamma` (second proof), as both are perfect. So it is not hyperlinear, and being simple it has only trivial homomorphisms to hyperlinear groups. If `G` is contained in `H`, then `V_X(G)` is contained in `V_X(H)`. The group of almost automorphisms of the regular tree of degree `d + 1` contains `V_B` for `|X| = d >= 9`.
+From the cited facts the conclusions follow as written: `V_X(G)` is finitely presented because `G` is contracting; the commutator subgroup `V'` is simple, of index at most 2 as `G` is perfect, and so finitely presented. `V'` contains `Gamma`, as `Gamma` is perfect. So it is not hyperlinear, and being simple it has only trivial homomorphisms to hyperlinear groups. (An earlier version of this review said that `V'` is not hyperlinear because it contains `A`. That was too quick: `A` alone is residually finite, and for an odd number of letters the mirror `sigma` need not be in `V'`. Without `Gamma` one can argue so: `V'` has index at most 2, and a group with a hyperlinear subgroup of finite index is hyperlinear, by inducing the matrices.) If `G` is contained in `H`, then `V_X(G)` is contained in `V_X(H)`. The group of almost automorphisms of the regular tree of degree `d + 1` contains `V_B` for `|X| = d >= 9`.
 
 `G` is finitely generated, so countable, and acts faithfully. So the answer to `self-similar-rn-groups-are-sofic`, which asks about all countable self-similar groups, is no.
 
 **A cross-check.** For amenable `G` the group `V_X(G)` is sofic (`amenable-self-similar-rn-groups-are-sofic`). So the result shows once more that `G` is not amenable, in agreement with `contracting-group-that-is-not-amenable`, which has another proof.
 
-**Taken from other pages and not read again.** `one-mirrored-cheap-copy-excludes-matrix-models` and `calming-average-excludes-matrix-models` (the theorems), `rover-nekrashevych-finite-presentation-criteria` (finite presentation, simplicity, abelianization, all from the literature), Corollary 1 of `total-collapse-holds-for-every-matrix-ideal` (for "not MF"), `tree-amalgams-of-self-replicating-groups` (that `Gamma` is simple). Whether the result was known was not searched.
+**Taken from other pages and not read again.** The smoothing step of `one-mirrored-cheap-copy-excludes-matrix-models`, `rover-nekrashevych-finite-presentation-criteria` (finite presentation, simplicity, abelianization, all from the literature), Corollary 1 of `total-collapse-holds-for-every-matrix-ideal` (for "not MF"), `tree-amalgams-of-self-replicating-groups` (that `Gamma` is simple). Whether the result was known was not searched.
 
 **Asked of the author, small.** Say what room `0` is in the paragraph "The same with lists of ever more rooms", and replace the status line.
