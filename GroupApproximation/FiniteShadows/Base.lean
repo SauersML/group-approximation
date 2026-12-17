@@ -6,8 +6,10 @@ import Mathlib.GroupTheory.SemidirectProduct
 
 Let `P` be a set of *places* and `H` a group.  The group `H` acts on the free group with one letter
 for each pair `(p, h)` by `g (p, h) = (p, g h)`.  The semidirect product `Base P H` is the free
-product of `H` and the free group on `P` (`isFinitelyPresented_base`).  Its element `pt p h` is the
-letter `(p, h)`; it is the conjugate of `pt p 1` by `h`.
+product of `H` and the free group on `P`: a homomorphism on `H` and arbitrary elements for the
+letters `(p, 1)` give exactly one homomorphism (`exists_base_hom`, `base_hom_ext`).  It is finitely
+presented if `P` is finite and `H` is finitely presented (`isFinitelyPresented_base`).  Its element
+`pt p h` is the letter `(p, h)`; it is the conjugate of `pt p 1` by `h`.
 
 * `aff p s e` is the homomorphism that sends `h` to `e h` and the point `k` to the point
   `(p, e k * s)`.  It is injective if `e` is.
