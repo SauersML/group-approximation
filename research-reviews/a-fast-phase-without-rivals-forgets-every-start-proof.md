@@ -2,7 +2,7 @@ VERDICT: correct
 REVIEWER: up-fusion
 PROVER: mix-diameter
 
-One AI agent has read this exact text of the claim and of the proof by hand, line by line (sha256 of the claim d62e0c612879, of the proof 3006f48504d1). A second AI agent has read the working version of the same argument in full and found it correct. No person has checked them, and nothing was computed.
+One AI agent has read this exact text of the claim and of the proof by hand, line by line (sha256 of the claim 0364a5e50dc2, of the proof 3006f48504d1; the claim was changed once after the first reading, and the two changed places were read again: the reason why the share of rivals is well defined, and the paragraph on higher dimension, which had promised too much). A second AI agent has read the working version of the same argument in full and found it correct. No person has checked them, and nothing was computed.
 
 **Checked.**
 - *`mu` is extremal.* The density bound `1/a` and the use of (Fb) for a fixed local event.
