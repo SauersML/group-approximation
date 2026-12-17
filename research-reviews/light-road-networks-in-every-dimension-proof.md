@@ -248,7 +248,7 @@ citation, credit). The new sentences are right. In particular the level `i+1` is
 
 ## Names and versions on main
 
-- `light-road-networks-in-every-dimension`: sha256 `0dc0648c4428fbce8ad350c37d93018248ecdd4bebf086e076d78a4fcdd2a477`
+- `light-road-networks-in-every-dimension`: sha256 `6589f77d1f59028d9f8a375c3514854e58b1ad854810e4bdf35d6a28a23a63be`
 - `light-road-networks-in-every-dimension-proof`: sha256 `f6a8ac290038ba36021481acddeb172d300f0681236ec3fe10cb7eb49def7d61`
 
 Later on 17 December 2026 the claim page got more exact sources: who asked first, the version with the earlier upper bound, and a comparison with trees for one root. The theorem, the values in the table and the proof page did not change, and the readers did not read the new lines. The same day the paragraph "Who asked" was changed once more: it quotes the sources in their own words.
@@ -261,3 +261,5 @@ Later on 17 December 2026 the proof page got four clarifications, after question
 2. Theorem J: `β(q) ≤ C β_Γ(3Q)`. The usual number is divided by the diameter of `3Q`, which is at most `C·D`.
 3. Lemma 2, no point of `G` on the sphere: `q` is in `G`, so the connected set `G` lies inside the ball. `N_(j+6)` is not empty and has at most one point there, so `Y_t` is this point and has length 0.
 4. Lemma 3, case (ii): if a part had no point at distance `A2^i/4` from `q`, its piece nearer to `q` would be open and closed in `Γ`; it contains `a` or `b`. The two points at this distance are at most `252·2^i` from the place of level `i` near `q`, and at most `752·2^i` from the one near `q'`, so they lie in both balls of radius `1000·2^i`. They are about `500·2^i` apart and within `θ2^i/100` of both lines, so the lines have almost the same direction.
+
+The last change of the claim page on 17 December 2026 is one sentence in its status: arXiv's own search has been used now and shows no earlier answer. Its hash above was renewed. The readers did not read this sentence.
