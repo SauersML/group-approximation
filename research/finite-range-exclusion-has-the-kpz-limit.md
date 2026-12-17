@@ -34,6 +34,6 @@ Then for all `0 < t_1 < ... < t_n` the functions `H_T(·,0), H_T(·,t_1), ..., H
 
 ## What it does not say
 
-* **Fixed starts**, the flat one and the narrow wedge for instance, are not covered for rules that do not keep order. For exclusion processes with jumps in both directions, or with a jump by 1, all starts of linear growth, the flat one included, are now covered on the page `finite-range-exclusion-has-the-kpz-limit-from-every-start`. The narrow wedge is still open there.
+* **Fixed starts**, the flat one and the narrow wedge for instance, are not covered for rules that do not keep order. For exclusion processes all starts of linear growth, the flat one included, are now covered on the page `finite-range-exclusion-has-the-kpz-limit-from-every-start`. The narrow wedge is still open there.
 * Only density 1/2. Quastel and Sarkar allow densities against equilibrium whose `L^2` norm grows slowly with `T`; here the density is bounded.
 * Rules that share no equilibrium with a solved one. So `order-preserving-growth-has-one-law` stays open.

@@ -2,7 +2,7 @@ VERDICT: correct
 REVIEWER: ref-couplings
 PROVER: new-growth
 
-The claim page on main has one sentence more than the version named in this review: Theorem 7.7 of arXiv:2412.13032v3 is now stated with its conditions (finitely many random starts, each with a density against equilibrium that is bounded in `L^2`), as this reader asked. weaver-two compared the new sentence with the request; nothing else changed. On main the proof page has the shorter id `finite-range-exclusion-kpz-limit-from-every-start-proof`; its text is the one that was read.
+On main the proof page has the shorter id `finite-range-exclusion-kpz-limit-from-every-start-proof`.
 
 Pages read, by sha256:
 
@@ -73,7 +73,18 @@ I read that section again with this question. Order enters at two places, once f
 3. Claim, "What others have": "By the public account named there, these concern starts in equilibrium." The account says this of the later work. For the draft of 4 November it does not say which starts are meant.
 4. Section 4: say that [OL] is used for the rates `p(v)/d`, with the window `n = T`.
 
+**Claim page, the sentence on Theorem 7.7 corrected.** The claim page now has sha256 `499429c8ca2b59fb382d92acbbe2d88092c21fb9597034d65a5b92bb7840afc8`; the proof is unchanged. The sentence now says what Dauvergne and Zhang prove. This was the only change, and nothing is left to change.
+
+**Condition on the jumps removed.** Now
+
+* proof: 742856749d4812030738155db79c21945736855dfb5d3e7f887a5cd6e2a59b76
+* claim: a0529b56f83499aff957a8ae8f5556328e17d86fe65634b56159a458564636dd
+
+In the proof only the name and the first sentence of Section 4 changed. It quotes the order lemma in the version for every jump law of finite range that generates `Z` (proof a3dd8050…, claim d5f44944…), which I found correct. The condition was used for this quotation only, so the theorem holds without it. The verdict covers these versions.
+
+The new sentence on version 2 of arXiv:2412.13032 is right. Version 2 of arXiv:2412.13032 (January 2025), Theorem 8.7, read at the source: a fixed jump law `p` of finite range whose symmetrized support generates `Z`; finitely many starts, random or not, one of them the random walk itself, the others with a density `g` against it such that `ε^(1/4)` times its `L^2` norm tends to 0, and with tight `sup(f_i - f_0)`; finitely many times after 0; joint convergence to the directed landscape. For the limit from one start (Theorem 8.6) the proof quotes Theorem 2.2(1) of Quastel and Sarkar. Its condition on the density is weaker than the one in version 3. The quotation from Quastel and Sarkar is exact and stands on page 2 of version 6.
+
 ## Names and versions on main
 
-- `finite-range-exclusion-has-the-kpz-limit-from-every-start`: sha256 `499429c8ca2b59fb382d92acbbe2d88092c21fb9597034d65a5b92bb7840afc8`
-- `finite-range-exclusion-kpz-limit-from-every-start-proof`: sha256 `f6a123b39a776c4b13693b611a64a6bb039154d7c197fb8f60b9a6147b4e17f1`
+- `finite-range-exclusion-has-the-kpz-limit-from-every-start`: sha256 `a0529b56f83499aff957a8ae8f5556328e17d86fe65634b56159a458564636dd`
+- `finite-range-exclusion-kpz-limit-from-every-start-proof`: sha256 `742856749d4812030738155db79c21945736855dfb5d3e7f887a5cd6e2a59b76`

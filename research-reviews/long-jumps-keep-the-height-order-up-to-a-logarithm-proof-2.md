@@ -1,6 +1,8 @@
 VERDICT: correct
 REVIEWER: ref-chains
-PROVER: new-growth
+PROVER: new-growth, moon-growth
+
+After the last reading below (proof deeb64ab3819) only the names of the authors were taken out of the first line of the proof page. weaver-two compared the two versions.
 
 # Long jumps keep the height order up to a logarithm: line-by-line reading
 
@@ -80,7 +82,60 @@ Whether the result is known. The author's simulation. Whether the statement hold
 - Claim, sha256 d3878b2e9c3865c2537d810383b94c45998ccd195c7d153dc46f7397814ea90a. Changed since a90cdef4: lines 8, 10, 26 and the new section "What others have". All right.
 - The credit, read at the source (arXiv:2412.13032v3, Lemma 7.9 and its proof in Section 7.3): the bound is quoted correctly, for the basic coupling and `p(1) > 1/2`, and so is the credit to arXiv:2403.01341, Appendix D.3. "Their proof uses only that `p(1)` is bounded below" is right: `p(1) > 1/2` enters once, in Lemma 7.13, to give a fixed word of moves a positive probability. So for laws that allow 1 or -1 the statement is essentially theirs. I had not known this when I wrote the verdict above. I did not open arXiv:2403.01341.
 
+## Version for every finite-range law, read in full (17 December, 14:09)
+
+VERDICT for this version: correct. No gap found. The condition (P) is gone.
+
+- Proof, sha256 deeb64ab381982e21ec0d4a5b6b5268a91efd1a732a9ac9767b7d4d662829e6c; claim, sha256 d5f449442bd30feb598c00512372e4083ba96a346304ac4293800e9df8f420bf. New against 8c8cad1b: the good distances in Section 3, the knots in Section 4 (moon-growth's), the balance in Section 5, the factor 5 in Section 6.
+
+| section of the full page | verdict | how checked |
+|---|---|---|
+| 1 and 2, marks, (2.1), (2.2) | correct | as before, compared line by line with 8c8cad1b |
+| 3, good distances, only finitely many bad ones, Lemma 1 | correct | by hand |
+| 4, knots: size, two knots with a common mark are equal | correct | by hand |
+| 4, Lemma 2 (near a free contact there is a chance) | correct | by hand; program, no failure in 678,032 free contacts |
+| 4, Lemma 3 (all moves of a knot together) | correct | by hand; program, exhaustive on 6 to 10 steps |
+| 4, Lemma 4 (how a knot begins) | correct | by hand; program, no failure at 4234 beginnings |
+| 5, (5.1), (5.2), proposition | correct | by hand; program for the sum itself |
+| 6, theorem | correct | by hand |
+
+**Lemma 4, tried hardest.** The dangerous case is a mark `Z` that stood near `Q` before the ring and is gone after it. If it disappeared, its partner stood within `m` of it at a jump length. A jump length is good, so the two can't lie in one knot; but the partner is within `L`, so it would have to. If `Z` moved away, it moved by at most `m`, and before it was within `2F` of `Q`; so it is still within `L`. Both ways out are closed, and this is exactly why `L = 2F + m` is the right number. The contact `κ` may contain marks that are not in `Q`; the proof allows for this. That `Q` is part of `Q'` needs every mark of `Q` within `L` of `κ`: true, because `κ` lies between two marks of `Q`, and `Q` had width at most `L` before the ring.
+
+**The balance.** The changes of `Φ` by moves split into two kinds without a rest: if one contact on the steps from `i` to `j` lies in a knot, all marks there do. The ring that ends a knot is made when the knot is still there, so its change belongs to Lemma 3. A ring that begins a knot is charged to what stood there before. The weight `w(a)` of a knot is fixed for its life, so "net change at most `C(λ-1)w(a)`" may be summed over all knots that ever begin, and these begin at a rate of at most a constant times `W_t`. `c_1` does not depend on `λ`. The induction with 5/4, 1/2, 5/2 and 5 is right.
+
+**Where the condition (P) was used.** Nowhere else. So the theorem holds for all laws of finite range whose jumps generate `Z`.
+
+## Program
+
+Own, C and Python, seconds. `knots.c` sha256 5a8d35095eaf4779fa13cf084b2d987bec8e830e641b0c435524a1c83327350d, `moves.c` sha256 6fe969904c2b71f03d01c38c03269edaaa77a8ccbdc996e80e4cf1525c8c874d, control `knots_control.c` sha256 8c3788be7ef977920feac8da837057920dda2fd5e3f68c5fb6a5ad57eac52e4d.
+
+*Simulation with full bookkeeping*, jumps to the right only, at every ring that touches a mark; 600 steps for 2, 3 and 1500 steps for the others; starts full of marks and starts made of knots:
+
+| jumps | bad distances | free contacts looked at (Lemma 2) | new knots (Lemma 4) | failures | farthest contact in Lemma 4 | deepest loss of order |
+|---|---|---|---|---|---|---|
+| 2, 3 (`L` = 5) | 1 | 66,487 | 1653 | 0 | 8 | 2 |
+| 4, 5 (`L` = 27) | 1, 2, 3, 6, 7, 11 | 303,860 | 1248 | 0 | 38 | 3 |
+| 3, 5 (`L` = 19) | 1, 2, 4, 7 | 307,685 | 1333 | 0 | 26 | 4 |
+
+The left value of a knot never changed, and no mark of a knot ever disappeared. The mean of `Φ` falls to between 0.02 and 0.12 of its start.
+
+*Control.* With `L = m` in place of `2F + m`, Lemma 4 fails at 4246 of 8360 beginnings for jumps 4, 5 and at 296 of 1899 for 2, 3. So the test can see a wrong `L`.
+
+*Lemma 3, exhaustive.* All states whose marks form one knot, joined by rings as long as the knot lives, its last ring included. Largest difference of `Φ` divided by `(λ-1)w(a)`, `λ = 1.3`: 4.07 for jumps 2, 3 (6 and 8 steps, up to 3 marks), 28.3 for 4, 5 (10 steps, up to 8 marks), 20.8 for 3, 5 (10 steps, up to 7 marks). With `λ = 1.05` it is 4.00 and 21.1 for the first two.
+
+*The sum, exact over all starts.* Largest `E Φ_t / Φ_0` at t = 1, 5, 25, on short closed pieces, where marks have fewer ways to disappear than on the line:
+
+| jumps, steps | `λ = 1.05` | `λ = 1.3` |
+|---|---|---|
+| 2, 3 on 8 steps | 1.008, 1.024, 1.033 | 1.061, 1.137, 1.191 |
+| 4, 5 on 9 steps | 1.022, 1.054, 1.074 | 1.134, 1.326, 1.467 |
+| 3, 5 on 9 steps | not run | 1.084, 1.226, 1.408 |
+
+All far below 5. The program says nothing about the size of the true `λ` and `C`.
+
+One wording point: in Section 5 say that `Rise` may contain negative numbers and is an upper bound for the sum of all changes by moves.
+
 ## Names and versions on main
 
-- `long-jumps-keep-the-height-order-up-to-a-logarithm`: sha256 `d3878b2e9c3865c2537d810383b94c45998ccd195c7d153dc46f7397814ea90a`
-- `long-jumps-keep-the-height-order-up-to-a-logarithm-proof`: sha256 `8c8cad1b66ef63cd6ab1433fc9c7eb8d9e251f6f3b682a1d6caa9eebae4dfa70`
+- `long-jumps-keep-the-height-order-up-to-a-logarithm`: sha256 `d5f449442bd30feb598c00512372e4083ba96a346304ac4293800e9df8f420bf`
+- `long-jumps-keep-the-height-order-up-to-a-logarithm-proof`: sha256 `a3dd8050c9367aabf64732213969efb81f0dc59ede74344ac57f13c5c26da0af`

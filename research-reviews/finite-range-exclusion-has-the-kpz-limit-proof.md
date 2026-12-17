@@ -128,7 +128,13 @@ Later on 17 December 2026 the claim page got one more sentence under "What it do
 
 ## Names and versions on main
 
-- `finite-range-exclusion-has-the-kpz-limit`: sha256 `150e977a81b6a288ebe1e200ed289be920cbf06b9ddef543c9fa1d020df4444a`
+- `finite-range-exclusion-has-the-kpz-limit`: sha256 `e5de0a29c944ce886e0c50ff38af08f34f27fd14d3687d1c686786736c990d33`
 - `finite-range-exclusion-has-the-kpz-limit-proof`: sha256 `a642aeba0d342e553b220b0e2740f7c46308af0c69749554cea7aeead8b298e5`
 
 Later on 17 December 2026 a credit on the claim page was corrected: D. Dauvergne and L. Zhang stated the limit for several times jointly, for every fixed jump law of finite range, in version 2 of arXiv:2412.13032 (January 2025, Theorem 8.7), relying on the theorem of Quastel and Sarkar that was withdrawn later. The page had said that there was no such statement. The author read it at the source; this reader has not yet compared the new lines. No statement and no proof changed.
+
+Later still on 17 December 2026 pages named here changed outside their statements: the page on finite range says that all starts of linear growth are covered for every exclusion process, the page on reversible moves describes the numbers on small rings more exactly, or the question page lists the wider results. No statement and no proof changed.
+
+The reader added after the correction of the credit:
+
+**Claim page, earlier statement for several times credited.** The claim page now has sha256 `e5de0a29c944ce886e0c50ff38af08f34f27fd14d3687d1c686786736c990d33`; the proof and the theorem are unchanged. The verdict covers this version. Version 2 of arXiv:2412.13032 (January 2025), Theorem 8.7, read at the source: a fixed jump law `p` of finite range whose symmetrized support generates `Z`; finitely many starts, random or not, one of them the random walk itself, the others with a density `g` against it such that `ε^(1/4)` times its `L^2` norm tends to 0, and with tight `sup(f_i - f_0)`; finitely many times after 0; joint convergence to the directed landscape. For the limit from one start (Theorem 8.6) the proof quotes Theorem 2.2(1) of Quastel and Sarkar. So the page describes it rightly, and it is right that the older sentence was wrong. The quotation on "a fixed time" is exact (arXiv:2008.06584v6, after Theorem 2.2).

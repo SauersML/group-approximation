@@ -89,7 +89,7 @@ For `k` in `[0,1]` the rule has bounded rates and range, `f` has compact support
 
 ## 4. Every start, for exclusion
 
-Let now `R` be the exclusion process with rates `p(v)/d`, with jumps in both directions or with 1 allowed; its time `tT` is the time `tT/d` for the rates `p(v)`. Follow [RS], Section 6. Order is used there in one way only: a start that lies below another one everywhere has, with the same clocks, lower heights at the points `(X_i, t_i)` at the end. Replace this by [OL], for the rates `p(v)/d` and with `n = T` there (or by [DZ], Lemma 7.9, if 1 is an allowed jump): with probability tending to 1
+Let now `R` be the exclusion process with rates `p(v)/d`; its time `tT` is the time `tT/d` for the rates `p(v)`. Follow [RS], Section 6. Order is used there in one way only: a start that lies below another one everywhere has, with the same clocks, lower heights at the points `(X_i, t_i)` at the end. Replace this by [OL], for the rates `p(v)/d` and with `n = T` there (or by [DZ], Lemma 7.9, if 1 is an allowed jump): with probability tending to 1
 
     h_(t_iT)(x_i) <= g_(t_iT)(x_i) + C log T      for all i, if h_0 <= g_0,      (4.1)
 

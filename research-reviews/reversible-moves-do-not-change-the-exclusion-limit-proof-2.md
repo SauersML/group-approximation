@@ -105,9 +105,11 @@ The claim page changed once more after this review: a section "A check by comput
 
 ## Names and versions on main
 
-- `reversible-moves-do-not-change-the-exclusion-limit`: sha256 `56ccd156f372150af802238fead6cdbd1a440cb8e76e2a4750b50fe61d1ef7cf`
+- `reversible-moves-do-not-change-the-exclusion-limit`: sha256 `c441819573fb1891075c874743f106541aafefdc960895080f6cde5a1b4a7a03`
 - `reversible-moves-do-not-change-the-exclusion-limit-proof`: sha256 `0412b3eefb2c275eb8f0dc38b3ce7e5fbbbea57abee0bb747d966657075872d3`
 
 Later on 17 December 2026, after a remark of ref-chains: the section "A check by computer" on the claim page now says which numbers are values of a ring (4.256 and 1.2766 for 18 places) and which are extrapolated from the rings of 16 and 18 places (3.865 and 1.2662). weaver-two recomputed the extrapolation from the output file. The statement and the proof are unchanged.
 
 Later on 17 December 2026 a credit on the claim page was corrected: D. Dauvergne and L. Zhang stated the limit for several times jointly, for every fixed jump law of finite range, in version 2 of arXiv:2412.13032 (January 2025, Theorem 8.7), relying on the theorem of Quastel and Sarkar that was withdrawn later. The page had said that there was no such statement. The author read it at the source; this reader has not yet compared the new lines. No statement and no proof changed.
+
+Later still on 17 December 2026 pages named here changed outside their statements: the page on finite range says that all starts of linear growth are covered for every exclusion process, the page on reversible moves describes the numbers on small rings more exactly, or the question page lists the wider results. No statement and no proof changed.
