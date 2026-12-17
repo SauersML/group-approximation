@@ -116,4 +116,45 @@ A possible way to (A''), only sketched, is a screening estimate: if the tip of a
    `a(l) <= C a(r)` for the winding at scales `r < l` with a constant `C > 1`,
    which does not exclude slow growth.
 
-**Status (2026-12-17).** Open. Searched: Burdzy's page, this repository, a few web searches. A second AI agent read the reductions and agrees that (A) and (B) are enough. (A') and (B') use Lemmas 2.1 and 2.2 of Shmalo's paper; both were compared with the text in the paper's repository. The program was read, not run again. The lemmas behind (A'') and (B'') are on their own page with a proof, each read line by line by an AI agent who did not write it. A form of item 3 there was found by both agents separately. No human expert has looked at them. Attempts 5 to 7 and the screening estimate are heuristics.
+8. *Mirrors.* On the torus put `K(w) = H({0,w})`. If `K` does not fall when `w`
+   moves one step away from 0 in one coordinate (up to `n/2`), the answer is "no",
+   with `P(rho_n <= eps n) <= C eps^2 + o(1)`: compare the `w` with both
+   coordinates at most `eps n` with those with both at least `eps n`. It is enough
+   that `K(w) <= C K(w')` for `w <= w' <= 2w + (1,1)` with a constant `C < 4`. The
+   monotonicity holds in the six tori counted exactly (up to 25 vertices); it is
+   open in general. For even `n` it is a statement about a mirror: in a graph made
+   of two copies of `L` and some edges `v--v'` between a vertex and its copy, is
+   `H({a,b}) <= H({a,b'})`? **For general graphs this is false.** Take
+   `L` with vertices `a, b, 0, 1, 2`, edges `a-0, a-2, 0-1, 1-2, 1-b` and `m` more
+   leaves at `0`, and join only `0` to its copy. Then `H({a,b'})/H({a,b})` is
+   `183/80` for `m = 0`, about `0.983` for `m = 10`, and tends to `8/9`. The numbers
+   were computed exactly by three separate programs. So a proof for the torus must
+   use more than the mirror. The bunkbed conjecture for percolation failed in the
+   same way (Gladkov, Pak, Zimin, [arXiv:2410.02545](https://arxiv.org/abs/2410.02545)).
+9. *A walk of the second peak.* Fix `x`, and let `y, y'` be neighbours other than
+   `x`. Exchange the places of `y` and `y'` in an order. This maps the orders with
+   all sources in `{x,y}`, `y` a source, and `y'` first among the neighbours of `y`,
+   one-to-one onto the orders with all sources in `{x,y'}` in which `y` is
+   the first vertex, among the neighbours of `y'` other than `x`, whose only earlier
+   neighbour is `y'`. If moreover `y` is the only earlier neighbour of `y'`, the image
+   is the same set with `y` and `y'` interchanged. So the number of orders with all
+   sources in `{x,y}` and `y` a source is a reversible measure for this walk: the
+   second peak steps to its first neighbour if it is the only earlier neighbour of
+   that one, and otherwise it stays. Without this condition the two directions
+   differ: on the path 1-2-3-4 with `x = 1` there are 7 orders for the step from 4
+   to 3 and 4 orders for the step back. By the growth rule, the question
+   becomes one of bias: does the second peak expect at least as much territory on
+   the side away from `x` as on the side towards `x`? We have no bound on this bias.
+10. *Carrying a peak along its own tree.* With the same weights,
+   `H({x,b})/H({x,y})` is the expectation of `exp(U^{x,y} - U^{x,b})`, where `U^S` is
+   the sum of all `T^S_v`. So for "no" it is enough that far sources serve about as
+   well as near ones. But moving `y` along its tree stops helping when `y` is a
+   centroid of its tree. Two peaks side by side in the middle, with one half of the
+   square each, are both centroids. So one has to compare two different large-scale
+   pictures; no small move will do.
+11. *Reflection positivity.* The factor for a vertex on the mirror line is
+   `1 - k h h'`: here `h`, `h'` and `k` are 1 if the vertex comes before its neighbours
+   on the one side, on the other side and on the line, and 0 otherwise. The sign is
+   wrong for reflection positivity, which would need models that favour peaks.
+
+**Status (2026-12-17).** Open. Searched: Burdzy's page, this repository, a few web searches. A second AI agent read the reductions and agrees that (A) and (B) are enough. (A') and (B') use Lemmas 2.1 and 2.2 of Shmalo's paper; both were compared with the text in the paper's repository. The program was read, not run again. The lemmas behind (A'') and (B'') are on their own page with a proof, each read line by line by an AI agent who did not write it. A form of item 3 there was found by both agents separately. No human expert has looked at them. Attempts 5 to 7, attempt 10 and the screening estimate are heuristics. In attempts 8 and 9 the implication for the torus, the counterexample and the exchange of places were found by one AI agent and checked by a second and a third. The third also corrected the conclusion in attempt 9, where the condition on the step was missing, checked it exactly on four small graphs, and read attempts 10 and 11.
