@@ -8,17 +8,16 @@ This census records source assignments for individual **sentences**, not just nu
 
 | status | sentences |
 | --- | --- |
-| `formalized` | 156 |
+| `formalized` | 159 |
 | `definition` | 48 |
 | `structural` | 22 |
 | `attribution` | 9 |
-| `partial` | 4 |
 | `open` | 4 |
+| `partial` | 3 |
 | `provenance` | 2 |
-| `unassigned` | 2 |
 | **total** | **247** |
 
-Completely formalized or definitional: **204/247** (82.6%).
+Completely formalized or definitional: **207/247** (83.8%).
 
 A sentence under a single-row ledger anchor inherits that forced row.  A sentence under a multi-row anchor must name its row or rows explicitly in `metadata/NON_MF_SENTENCE_MAP.tsv`; no text-similarity guess and no whole-anchor fallback is accepted.
 
@@ -26,10 +25,6 @@ A sentence under a single-row ledger anchor inherits that forced row.  A sentenc
 
 `partial` records incomplete or conditional formal coverage; `unassigned` means no current assignment is recorded. Neither status by itself refutes the mathematical sentence. `open` records an explicitly open mathematical claim.
 
-* **`unassigned`**, line 257 --- Conversely, Korchagin's amplification~\cite[Proposition~5]{Korchagin} first replaces $V_n$ by $V_n\oplus1$, so that $1$ lies in the spectrum of each $V_n(g)\oplus1$ and the diameter of that spectrum is at least $\opnorm{V_n(g)-1}$, and then passes to an iterated adjoint representation $\operatorname{Ad}^k\circ(V_n\oplus1)$.
-* **`unassigned`**, line 257 --- The summand $1$ is needed because $\operatorname{Ad}$ of a scalar unitary is the identity.
-* **`partial`**, line 257 --- For a fixed nonidentity element $g$ and a subsequence on which $\opnorm{V_n(g)-1}$ is bounded below, a number $k$ of iterations depending only on that lower bound raises the separation of $g$ to $\sqrt2$, while each iteration multiplies the defects by a constant.
-  * Proved, for a different amplification: a tensor power p, bounded in terms of the lower bound alone, raises the separation above 1 and multiplies the defects by at most p. Not proved: that iterates of Ad on the direct sum of V_n and 1 raise the separation to sqrt 2. Reworded sentence, assigned again on 2026-12-17.
 * **`partial`**, line 316 --- For the forward implication, apply Lemma~\ref{lem:local-models} to the finite set of elements represented by the generators, their inverses, and the prefixes of the relators and of the words of $W$, at a scale $\varepsilon$ small against the lengths of those words; the value of a word of length $\ell$ at the model of the generators then lies within $2\ell\varepsilon$ of the model of the element it represents.
   * Proved: the same word induction over the generators, their inverses and the initial or final segments of the words, with the bound (3l+1) epsilon. Not proved: the printed constant 2l epsilon, which uses V(1) = 1. Reworded sentence, assigned again on 2026-12-17.
 * **`partial`**, line 672 --- Theorem~C of~\cite{NonMF} gives a finitely presented torsion-free group with no nontrivial homomorphism to an MF group; such a group is not MF unless it is trivial, and it is not.
@@ -53,7 +48,7 @@ A sentence under a single-row ledger anchor inherits that forced row.  A sentenc
 | Introduction | 12 | 0 |
 | Relation to prior work | 7 | 0 |
 | MF groups | 10 | 0 |
-| Locality and finite certificates | 36 | 2 |
+| Locality and finite certificates | 36 | 0 |
 | HNN extensions with a corona conjugator | 72 | 0 |
 | The reduction | 4 | 0 |
 | The seed | 3 | 0 |
