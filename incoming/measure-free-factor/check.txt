@@ -1,4 +1,4 @@
-# measure-free-factor, 2026-12-16 23:17: Cyclic measure free factors of free groups: an element generates a measure free factor exactly if it is not a proper power
+# measure-free-factor, 2026-12-17 00:59: Cyclic measure free factors of free groups: an element generates a measure free factor exactly if it is not a proper power
 GroupApproximation.MeasureFreeFactor.Statement GroupApproximation.MeasureFreeFactor.CyclicAnswer GroupApproximation.MeasureFreeFactor.BridsonTweedaleWiltonQuestion
 GroupApproximation.MeasureFreeFactor.Linear GroupApproximation.MeasureFreeFactor.exists_eq_succ_of_disjoint GroupApproximation.MeasureFreeFactor.eq_zero_of_no_cycle
 GroupApproximation.MeasureFreeFactor.Chains GroupApproximation.MeasureFreeFactor.boundary_injective GroupApproximation.MeasureFreeFactor.exists_coset_ne_zero

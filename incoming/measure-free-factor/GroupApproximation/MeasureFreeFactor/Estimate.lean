@@ -235,7 +235,7 @@ theorem exp_bound {c : ℝ} (hc : 0 < c) (K l : ℕ) :
   have hF : (0 : ℝ) < ((2 * K + 1).factorial : ℝ) := by exact_mod_cast Nat.factorial_pos _
   have hcT : 0 < c * T := mul_pos hc hT0
   have hexp : Real.exp (-(c * T)) ≤ ((2 * K + 1).factorial : ℝ) / (c * T) ^ (2 * K + 1) := by
-    have h := (div_le_iff₀ hF).1 (Real.pow_div_factorial_le_exp hcT.le (2 * K + 1))
+    have h := (div_le_iff₀ hF).1 (Real.pow_div_factorial_le_exp (c * T) hcT.le (2 * K + 1))
     rw [Real.exp_neg, ← one_div, div_le_div_iff₀ (Real.exp_pos _) (by positivity), one_mul]
     exact h.trans_eq (mul_comm _ _)
   have hA : (2 : ℝ) ^ (K * (l + 1)) = 2 ^ K * B := by
