@@ -1,5 +1,5 @@
 # Exact orders, chapter 2. Costs in the free plane and in the cut map
-**Status, 17 December 2026: a written proof, not yet accepted.** Chapter 2 of 4 for the open question `shortest-routes-in-proximity-networks-have-kpz-exponents`. One reader, an AI agent who did not write it, has read every line of the four chapters, found one condition misstated and several small inaccuracies, and no other error. They are changed here; the changed lines are not confirmed yet. A second, independent reading is under way. Until both have accepted it, this text proves nothing for this graph.
+**Status, 17 December 2026: a written proof, final acceptance still missing.** Chapter 2 of 4 for the open question `shortest-routes-in-proximity-networks-have-kpz-exponents`. Two readers, AI agents who did not write it, have read every line of an earlier version independently. Both found the same misstated condition (chapter 3, (2.2)). One estimate was written for the line through the two ends instead of the segment between them (chapter 3, Corollary 5.2); one reader pointed it out, the other had missed it. The rest were small inaccuracies. All this is corrected here. The proofs of `mu > 1` and of the power lower bound (chapter 2, Section 7) were added afterwards. Until both readers have accepted this version, it proves nothing for this graph.
 
 Notation and results of chapter 1. The arguments of Sections 2 to 6 are those of Sections 3 and 4 of `growth.tex` (github.com/scottnarmstrong/FPP-fluctuations), written out for networks; earlier sources for the single
 steps are named there (Armstrong and Bou-Rabee arXiv:2610.42124, Basu, Sidoravicius and Sly arXiv:2312.14143, Howard and Newman, Newman and Piza). New here: networks instead of densities, and the faces of the cut map.
@@ -171,7 +171,7 @@ height at the beginning of strip `i+1`. This height is independent of strip `i+1
 
 For a rectangle `X` call a route of `G` *certified in `X`* if `B(x_q,rho(q)) ⊂ X` for every cell `q` which it meets. By Lemma 2.1 of chapter 1, whether there is such a route with given properties depends on `w` in `X` only.
 
-**Lemma 6.1 (fast crossing).** There are `B_1, c_1, p_1 > 0` such that for every large record `s`, with probability `>= p_1`, there is a route certified in `[0,s] x [-B_1 w(s), B_1 w(s)]`, from a point within `s^(alpha/2)` of `0` to a point within `s^(alpha/2)` of `s e_1`, of cost `<= s - c_1 R(s)`.
+**Lemma 6.1 (fast crossing).** There are `B_1, c_1, p_1 > 0` such that for every large record `s`, with probability `>= p_1`, there is a route certified in `[0,s] x [-B_1 w(s), B_1 w(s)]`, from a point within `s^(alpha/2)` of `0` to a point within `s^(alpha/2)` of `s e_1`, of cost `<= s - c_1 R(s)`. The same holds, with the same constants, for every rectangle which arises from this one by a rigid motion: the law of `G` is invariant under rigid motions, and the numbers `rho(q)` enter the proof only through their tails.
 
 *Proof.* By Lemma 3.2 and Lemma 2.2, with `B_1` large, with probability `>= p_*/2` the shortest route from `0*` to `(s e_1)*` costs at most `s - c_* R(s)` and stays within `B_1 w(s)/2` of the axis. Apply Lemma 5.1 with `R_0 = s^(alpha/2)/2`: outside a small event the part between the last visit to `B(0,R_0)` and the next visit to `B(s e_1,R_0)` stays at distance `>= R_0/3` from the lines `x_1 = 0` and `x_1 = s`. All `rho(q)` that matter are `<= R_0/10`, outside a small event. Take this part. QED
 
@@ -189,9 +189,51 @@ by Lemma 2.1. (Beyond this range use (1.1) and `F(0) <= Cn`.) As `W >= Q`, the s
 
 ## 7. A lower bound by a power, and many records
 
+**Lemma 7.0.** `mu > 1`.
+
+*Proof.* Here lengths are not divided by `mu`. Let `l` be large; tile the plane by squares of side `l`. A square `Q` is *bad* if a disc of radius `sqrt(l)/4` with centre in `4Q` is empty, or if `3Q` contains a path of `G` whose ends have a distance between `l/4` and `l` and whose length exceeds this distance by at most `l^(-8)`.
+By (1.1) of chapter 1 an edge of length `>= sqrt(l)` with a point in `3Q` gives such an empty disc. Without such edges the path has at least `sqrt(l)/4 - 1` further vertices, all within `2 l^(-7/2)` of the segment between its ends, a region of area `<= 8 l^(-5/2)`. By the Mecke formula for the two ends the probability of this is `<= 81 l^4 P(Poisson(8 l^(-5/2)) >= 10) <= C l^(-21)`. So `P(Q bad) -> 0` for `l -> infinity`, and far squares are independent.
+
+Take a shortest route from `0*` to `(r e_1)*`. Outside a small event its length is `<= Cr`, so it meets at most `C r/l` squares, a connected set, `C` independent of `l`. For each line `x_1 = 2lj`, `1 <= j <= r/(2l) - 1`, take the edge with which the route first crosses it. If this edge is longer than `sqrt(l)`, assign to `j` the square in which it crosses the line; it is bad. Otherwise assign to `j` the square of the first vertex beyond the line, and follow the route from this vertex until it has distance `>= l/4` from it. Different `j` have different squares, and these pieces of
+the route are disjoint. If the square of `j` is not bad, the piece is longer than the distance of its ends by at least `l^(-8)`. If more than half of these squares are bad, a connected set of at most `C r/l` squares contains `r/(8l)` bad ones; this has probability `<= C^(r/l) P(Q bad)^(c r/l) -> 0`, if `l` is large. Otherwise replace the pieces by their chords. The result is still a curve from `0*` to `(r e_1)*`, so the route has length at least `r - o(r) + (r/(8l)) l^(-8)`. QED
+
 **Proposition 7.1.** `q(n) >= c n^(1/20)` for large `n`.
 
-*Proof.* This is the paragraph "A power lower bound without condition (S)" in Section 2 of Part 2 (`planar-road-nets-fluctuate-at-most-by-cube-root-proof`), read there by two readers. It speaks about free costs only and uses, in the notation of this chapter, Lemma 2.2, Proposition 3.3 and Lemma 4.2. The idea of fast discs in a tube is that of Newman and Piza, in the form given to it in `growth.tex`; `mu > 1` and the fast disc for networks are proved in Part 2. QED
+The idea, fast discs in a tube, is that of Newman and Piza, in the form given to it in `growth.tex`. Constants are chosen in the order `tau, delta, eps, eta, delta', r`; then `n -> infinity`.
+
+*Proof.* **A fast disc.** Let `tau = min(1/100, (mu-1)/10)`; then `kap = 1 - (1+5 tau)/mu > 0`. In the unit disc take a finite `eta`-net without three points on a line, with all segments between its points; dilate by `r`. Remove from each segment what lies within a constant `C_eta` of its ends and of its crossings with other segments, so that the remaining *pieces* have distances `>= 10` from each other; for large `r` this is possible. Let `F` consist of points with spacing `1/2` on the pieces and of the points of `Z^2` at distance `>= 3` from the pieces, all inside `B(0,r-1)`.
+Let `S_z` be the event that `w` has in `B(z,r)` exactly one point within `tau` of each point of `z + F`, and no others; `p_r = P(S_z) > 0`. Given `S_z`, these points are independent and uniform in their discs. Neighbours on a piece have an empty lune, so they are joined in RNG, and a route along a piece costs at most `1 - kap` times its length plus a constant.
+
+Let `w^z` be `w` outside `B(z,r)` and an independent sample of `S_z` inside. Theorem 1 of Part 1 holds for `w^z`, with constants that depend on `tau` only: by the remark at its end the proof uses three properties of the points, and `w^z` has them (the density of finding points at `k` given places is `<= C^k`; far regions are independent; a square of side `s` is empty with probability `<= C exp(-c s^2)`). The routes given there consist of edges of RNG. So the connections at the ends of the pieces, at the crossings, and from the points of `B(z,(1+8 delta)r)` to the net cost at most
+`K(distance) + delta' r` each, outside an event of probability `<= C r^C exp(-c delta' r)`. With `eta` small, then `delta'` small (the number of crossings depends on `eta`), then `r` large, outside such an event
+
+    T^z(x,y) <= (1-kap)|x-y| + C delta r     for all x, y in B(z,(1+8 delta) r),                                (7.1)
+
+*also if only edges of RNG of length `<= r/4` in `B(z,2r)` may be used.* These are determined by the points in `B(z,3r)`.
+
+**The ring.** Let `O*_z` be the event that
+(i) every disc of radius `delta r/100` inside `{r < |x-z| < 3r}` holds a point of `w`;
+(ii) there is a closed route `Pi_z` of `G` around `z` in the ring `(1+4 delta) r < |x-z| < (1+6 delta) r`, of cost `<= Cr`, `C` independent of `delta`, and it is the same for every content of `B(z,r)`;
+(iii) given `w` outside `B(z,r)`, the sample inside satisfies (7.1), with the restriction named there, with conditional probability `>= 1 - delta`.
+
+*`O*_z` depends only on `w` in `B(z,4r)` outside `B(z,r)`, and `P(O*_z) -> 1` for `r -> infinity`.* (iii) follows from (7.1) by Markov's inequality. (ii): let (i) hold. As in the proof of Lemma 4.1(2) of chapter 1, *an edge with both ends outside `B(z,(1+2 delta)r)` does not depend on the points in `B(z,r)`*: otherwise its template, or an open disc with its ends on the boundary, meets `B(z,r)`; let `u` be a point of its closure with `|u-z| = (1+delta) r`; the convex hull of `u` and this disc, or the disc over the edge, whose radius is `>= delta r`, contains a disc of radius `delta r/40`
+within `delta r/10` of `u`, and this is not empty. Now take points on the circle `|x-z| = (1+5 delta) r` at distances `a = c delta r`, with the events `N_a` around them, and join neighbours. These routes stay in the ring and cost `<= C (r/a) K a` together. All this is decided in `B(z,4r)`.
+
+**What a change costs.** Let `0` and `n e_1` have distance `>= 4r` from `z`, let `O*_z` hold, and let `T_n^z` belong to `w^z`. If a shortest route `g` for `T_n` does not come inside `Pi_z`, it is still there after the change, and `T_n^z <= T_n`. Otherwise let `x, y` be its first and last common point with `Pi_z`; they exist, as `G` is planar, and the parts of `g` before `x` and after `y` stay. Going from `x` to `y` along `Pi_z` gives `T_n^z - T_n <= Cr` in any case.
+
+Let `Reg_z` be the event that `N_r(z)` holds and `|T(x,y) - |x-y|| <= delta r` for all `x, y in B(z,3r)`. It is local, and `P(Reg_z) -> 1` by Lemma 4.2. On `O*_z ∩ Reg_z`, if `g` comes inside `Pi_z`, the average of `T_n^z - T_n` over the sample is at most `C delta r - kap |x-y|`. If moreover `g` comes within `r/4` of `z`, its part from `x` to `y` costs at least `mr`; so `|x-y| >= mr - delta r >= mr/2`.
+
+**The covariance.** Let `f_z = 1_(O*_z) (1_(S_z) - p_r)`. `O*_z` and `S_z` are independent, so `E f_z = 0` and
+
+    E( T_n f_z ) = p_r E[ 1_(O*_z) (T_n^z - T_n) ].                                                              (7.2)
+
+Take all `z` in a grid of spacing `r/10` within `2 n^(9/10)` of the axis, with distance `>= 4r` from `0` and `n e_1`. Outside an event of probability `o(1)`:
+
+* `g` stays within `n^(9/10)` of the axis, by Lemma 2.2 with `L = n`, `A_L = R(n)`, since `w(n) <= C n^(0.85)` by Proposition 3.3;
+* its length is `<= Cn`; so it comes inside `Pi_z` for at most `C n/r` of the `z`, and within `r/4` of at least `c n/r` of them;
+* at most `eps n/r` of the `z` with `Pi_z` visited fail `O*_z` or `Reg_z`: these are local events whose probability is small for large `r`, and the visited `z` form a connected set of at most `C n/r` places; count connected sets.
+
+So the sum over `z` of `1_(O*_z)(T_n^z - T_n)`, averaged over the samples, is at most `-c kap m n + C delta n + C eps n <= -c' n`. On the exceptional event it is at most `Cr` times the number of visited `z`, so `<= C(n + T_n)`; as `E T_n^2 <= C n^2`, this contributes `o(n)`. By (7.2), `E( T_n sum_z f_z ) <= -c'' p_r n`. The `f_z` are local and have mean 0, so `sum_z f_z` has variance `<= C_r n^(19/10)`. By Cauchy-Schwarz `sd(T_n) >= c_r n^(1/20)`, and `q(n) >= c sd(T_n)`. QED
 
 **Corollary 7.2.** For large `h` at least `c log h` of the intervals `(2^j, 2^(j+1)]` inside `[h^100, h^4000]` contain a record. For all these records `R(s) >= h^4`.
 

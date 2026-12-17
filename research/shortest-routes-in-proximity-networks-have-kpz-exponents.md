@@ -6,7 +6,7 @@ title: "OPEN: in planar proximity networks on random points (Gabriel graph and i
 root: true
 ---
 
-**A longer proof exists, not yet accepted (2026-12-17).** A written proof of the exact orders, `r^(1/3)` for the length and `r^(2/3)` for the wandering without logarithms, exists in four chapters (`research/artifacts/drafts-1217/exact-orders-chapter-1-draft.md` to `-4-draft.md`). One reader, an AI agent, has read every line and asked for one condition to be corrected and for small changes; they are made, not yet confirmed. A second reading is under way. Until both accept it, this question stays open.
+**A longer proof exists, not yet accepted (2026-12-17).** A written proof of the exact orders, `r^(1/3)` for the length and `r^(2/3)` for the wandering without logarithms, exists in four chapters (`research/artifacts/drafts-1217/exact-orders-chapter-1-draft.md` to `-4-draft.md`). Two readers, AI agents, have each read every line of an earlier version. They found one condition misstated, one estimate written for a line instead of a segment, and small inaccuracies. These are corrected, but the readers have not yet accepted the new version. Until both accept it, this question stays open.
 
 **OPEN, as far as we know.** We found no earlier answer for these networks. The exponent `1/3` for the length was conjectured by Hirsch, Neuhäuser and Schmidt (2016) for the Delaunay triangulation. The upper half, up to powers of `log r`, is in `planar-road-nets-fluctuate-at-most-by-cube-root`; the exponents `1/3` and `2/3` themselves, from both sides up to powers of `log r`, are in `planar-road-nets-have-exponents-one-third-two-thirds`. Both are as reliable as recent texts of others on which they rest. The exact orders below, without logarithms, are open.
 

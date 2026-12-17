@@ -1,8 +1,8 @@
 # Exact orders, chapter 1. A map cut along two lines, irregular places, and the cost of moving a source
-**Status, 17 December 2026: a written proof, not yet accepted.** Chapter 1 of 4 for the open question `shortest-routes-in-proximity-networks-have-kpz-exponents`. One reader, an AI agent who did not write it, has read every line of the four chapters, found one condition misstated and several small inaccuracies, and no other error. They are changed here; the changed lines are not confirmed yet. A second, independent reading is under way. Until both have accepted it, this text proves nothing for this graph.
+**Status, 17 December 2026: a written proof, final acceptance still missing.** Chapter 1 of 4 for the open question `shortest-routes-in-proximity-networks-have-kpz-exponents`. Two readers, AI agents who did not write it, have read every line of an earlier version independently. Both found the same misstated condition (chapter 3, (2.2)). One estimate was written for the line through the two ends instead of the segment between them (chapter 3, Corollary 5.2); one reader pointed it out, the other had missed it. The rest were small inaccuracies. All this is corrected here. The proofs of `mu > 1` and of the power lower bound (chapter 2, Section 7) were added afterwards. Until both readers have accepted this version, it proves nothing for this graph.
 
 Goal of the four chapters: for the networks below, `c r^(1/3) <= sd(D_r) <= C r^(1/3)` and the wandering has order `r^(2/3)`, without
-logarithms and with all proofs written out here. Outside input: Theorem 1 of Part 1 (`proximity-network-routes-are-at-most-linear-proof`), standard probability.
+logarithms and with all proofs written out here. Outside input: Theorem 1 of Part 1 (`proximity-network-routes-are-at-most-linear`, with its proof), standard probability.
 The plan (two sources, contacts, a recursion for their number) is that of `growth.tex` in github.com/scottnarmstrong/FPP-fluctuations. What this chapter adds
 is a way to measure the irregularity of the network at each place separately, so that no scale depends on `n`.
 

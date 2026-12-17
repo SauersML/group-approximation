@@ -1,7 +1,7 @@
 # Exact orders, chapter 4. The lower bound, all lengths, and the wandering
-**Status, 17 December 2026: a written proof, not yet accepted.** Chapter 4 of 4 for the open question `shortest-routes-in-proximity-networks-have-kpz-exponents`. One reader, an AI agent who did not write it, has read every line of the four chapters, found one condition misstated and several small inaccuracies, and no other error. They are changed here; the changed lines are not confirmed yet. A second, independent reading is under way. Until both have accepted it, this text proves nothing for this graph.
+**Status, 17 December 2026: a written proof, final acceptance still missing.** Chapter 4 of 4 for the open question `shortest-routes-in-proximity-networks-have-kpz-exponents`. Two readers, AI agents who did not write it, have read every line of an earlier version independently. Both found the same misstated condition (chapter 3, (2.2)). One estimate was written for the line through the two ends instead of the segment between them (chapter 3, Corollary 5.2); one reader pointed it out, the other had missed it. The rest were small inaccuracies. All this is corrected here. The proofs of `mu > 1` and of the power lower bound (chapter 2, Section 7) were added afterwards. Until both readers have accepted this version, it proves nothing for this graph.
 
-**Main Theorem.** For the networks of chapter 1 there are `c, C > 0` such that for all large `r`
+**Main Theorem.** For the networks of chapter 1 `mu > 1`, and there are `c, C > 0` such that for all large `r`
 
     c r^(1/3) <= sd(D_r) <= C r^(1/3),        0 <= E D_r - mu r <= C r^(1/3).
 
@@ -9,7 +9,7 @@ Let `T_r` be the largest distance of a point of the shortest route from the segm
 
     P( c' r^(2/3) <= T_r <= C' r^(2/3) ) >= 1 - eps      for all large r.
 
-The lower bounds are proved by contradiction, along subsequences; so `c` and `c'` get no explicit value. The upper bounds are Corollary 5.2 of chapter 3. For the lower bounds we move one source *away* from the other. The plan of Sections 1 to 5 is that of the draft `research/archive/20261213T021053Z/separating.tex` in github.com/scottnarmstrong/FPP-fluctuations (for bounded densities of unit range, without a Lean proof). Written here: the local scales, the network version of the transfer, a way to let two routes meet at an irregular place (Section 5), and Section 7.
+Both bounds are proved by contradiction, along subsequences; so none of the constants gets an explicit value. The upper bounds are Corollary 5.2 of chapter 3. For the lower bounds we move one source *away* from the other. The plan of Sections 1 to 5 is that of the draft `research/archive/20261213T021053Z/separating.tex` in github.com/scottnarmstrong/FPP-fluctuations (for bounded densities of unit range, without a Lean proof). Written here: the local scales, the network version of the transfer, a way to let two routes meet at an irregular place (Section 5), and Section 7.
 
 **Order of the constants.** `b_* >= 1` (Section 5); then `C_b` (Lemma 2.2); `B`; small `gamma`, then small `lam`; `k`; then `L` large; `D_*` = first power of 2 above `L^(10^6)`; `R_*` = a power of 2 with `R_* >= D_*^8`; and at last `n -> infinity`. In this chapter `C, c` do not depend on `L, R_*, n, a, b`.
 
@@ -169,7 +169,7 @@ Choose `gamma <= g_0/(40K_2)`, then `lam`, then `k` (also with `k lam >= 4B_1 + 
 **Lemma 5.1.** Let `n` run through records, `Q_n = R(n)`, `W_n = w(n)`. On a subsequence `(F([x W_n]) - n)/Q_n` converges in law, locally uniformly in `x`, to a continuous stationary process `Phi`, and `Phi(0)` is not constant.
 
 *Proof.* Take a subsequence as in Lemma 3.1 of chapter 2, and `Phi(x) = min_y D_(0,1)(x,y)`. For bounded `x` the shortest routes end in `|x_2| <= HW_n` outside a small event: the proof of Lemma 6.2 of chapter 2 treats all starting points in an interval of length `W_n` at once, because Lemma 2.1 there does. By Lemma 5.1 of chapter 2, outside an event of probability `C exp(-c n^sigma)`, for all integers `j` in question: `F(j)` is at most the free cost from `(0,j)` to any point `(n,y)` with `|y| <= HW_n`, plus `C n^(alpha/2)`; and at least the smallest of these costs minus `C n^(alpha/2)`, since a shortest route is free from its last point `z_0` on the left face on, and
-`|z_0 - o_j| <= n^(alpha/2)`. So the limit is as stated. It is continuous, since `D_(0,1)(x,y) - (x-y)^2/2` grows only logarithmically. By Corollary 5.2 and Lemma 6.2 of chapter 2, `E Phi(0) >= 0` and `P(Phi(0) <= -c_1/2) >= p_1/2`. QED
+`|z_0 - o_j| <= n^(alpha/2)`. (The free routes to `(n,y)` are tilted against `e_1` by an angle `<= C H W_n/n`, which tends to 0. Lemma 5.1 there, used in their own direction, says that seen from an end they stay within an angle of 60 degrees of it; so they lie in `S` except near their ends.) So the limit is as stated. It is continuous, since `D_(0,1)(x,y) - (x-y)^2/2` grows only logarithmically. By Corollary 5.2 and Lemma 6.2 of chapter 2, `E Phi(0) >= 0` and `P(Phi(0) <= -c_1/2) >= p_1/2`. QED
 
 Fix the subsequence, and a point `u` where the law of `Phi(0)` has no atom and `p_2 = P(Phi(0) <= u) in (0,1)`. As `Phi` is continuous, `P(Phi(0) <= u, Phi(x) <= u) -> p_2 > p_2^2` for `x -> 0`. So there are `delta_0, c_2 > 0` such that for large `n` in the subsequence and all integers `a, b` with `delta_0 W_n <= b-a <= 2 delta_0 W_n`
 
@@ -251,4 +251,4 @@ Choose `K` with `P(|D_(0,1)(0,0)| > K) <= p/2`; this does not depend on `k`. By 
 
 In words: a route that stays close to the line would be a chain of `k` independent pieces. Their sum would vary by `k^(1/2) (r/k)^(1/3) = k^(1/6) r^(1/3)`, more than the length does.
 
-**Proof of the Main Theorem.** `D_r = mu T(0, r e_1)`. Corollary 5.2 of chapter 3 gives the upper bounds, Theorem 6.3 the lower bound for the standard deviation, and Theorem 7.1 the lower bound for the wandering. QED
+**Proof of the Main Theorem.** `mu > 1` is Lemma 7.0 of chapter 2. `D_r = mu T(0, r e_1)`. Corollary 5.2 of chapter 3 gives the upper bounds, Theorem 6.3 the lower bound for the standard deviation, and Theorem 7.1 the lower bound for the wandering. QED

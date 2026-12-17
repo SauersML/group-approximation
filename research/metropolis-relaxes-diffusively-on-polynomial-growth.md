@@ -5,7 +5,7 @@ kind: claim
 title: "On an infinite group of polynomial growth the Metropolis chain aimed at a killed random walk has relaxation time of exact order 1/p"
 ---
 
-**Status.** AI proof, AI review, 17 December 2026. No human expert has checked it. It uses a known theorem of T. Delmotte on heat kernels and the Harnack inequality, which we cite from a later restatement.
+**Status.** AI proof, AI review, 17 December 2026. No human expert has checked it. It uses a known theorem of T. Delmotte on heat kernels and the Harnack inequality, which we cite from a later restatement. A first search on 17 December 2026 (three web searches, read only in excerpts: the Metropolis chain with this target, Poincaré inequalities for the law of a walk on groups of polynomial growth, and Metropolis chains on lattices with exponentially decaying targets) found no earlier statement of this bound. The tools of the proof are standard, so it may well be known to experts. arXiv's own search, Zenodo and GitHub were not searched for it.
 
 **In plain words.** A random walker on a group stops with probability `p` at every step. The Metropolis chain that has this stopping law as its resting law needs a time `τ(p)` to relax. The page `metropolis-relaxation-on-groups-is-entropy` bounds `τ(p)` by the entropy of the walk. On groups of polynomial growth, such as the lattices `Z^D`, that bound is too large by a factor `log(1/p)`. Here the factor is removed: the time is of order `1/p`, the time that the walk itself needs to reach the typical distance.
 
