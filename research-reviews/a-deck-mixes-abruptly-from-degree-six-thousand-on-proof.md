@@ -55,5 +55,7 @@ This reviewer proposed: `ρ(u) = 0` for `ud <= 1` in section 2, the remark on `2
 
 ## Names and versions on main
 
-- `a-full-deck-mixes-abruptly-from-degree-six-thousand-on`: sha256 `eb67cc097ba83467e3abf27e4844dfb2f26e5f920ddf4a3c28891c5a24b8493f`
+- `a-full-deck-mixes-abruptly-from-degree-six-thousand-on`: sha256 `ca226a340d88db10420a47e112ea3007225211807dfa604b8909a2824f33f831`
 - `a-deck-mixes-abruptly-from-degree-six-thousand-on-proof`: sha256 `a8bcf47152c102bda27a979e1bbee5c740c41fff2b358b39cb27c507907e6b89`
+
+Later on 17 December 2026, on the claim page: the cutoff of the full deck in the chi-squared sense, at a time without a name, is now credited to H. Zhu (November 2026), and a question of R. Oliveira is named. The reader has not read these lines. No theorem and no step of the proof changed.
