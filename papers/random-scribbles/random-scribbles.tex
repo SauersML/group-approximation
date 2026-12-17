@@ -1,0 +1,409 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in,top=.75in,bottom=.7in,footskip=.35in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta}
+\usepackage[hidelinks,pdftitle={Two random scribbles never have the same shape},pdfauthor={Sauers}]{hyperref}
+\usepackage{enumitem}
+\setlist{topsep=2pt,itemsep=1pt,parsep=0pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\E}{\mathbf E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Dd}{D}
+\newcommand{\up}{\ell^+}
+\newcommand{\lo}{\ell^-}
+\newcommand{\sm}{\smallsetminus}
+\setlength{\emergencystretch}{2em}
+\setlength{\textfloatsep}{11pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{6pt}
+\definecolor{ink}{RGB}{38,52,92}
+\definecolor{warm}{RGB}{196,70,42}
+\definecolor{leaf}{RGB}{40,120,90}
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Two random scribbles never have the same shape}\\[8pt]
+{\large Sauers}\\[3pt]
+December 2026\\[7pt]
+\begin{minipage}{.86\textwidth}\small
+We prove that the traces of two independent planar Brownian motions are almost surely not homeomorphic. AI agents, directed by the author, found the proof, checked it and wrote this text. No human expert has reviewed it, and it is not formalised.
+\end{minipage}
+\end{center}
+
+\section{The question and the answer}
+
+A point moves at random in the plane for one unit of time and leaves a drawing. We do this twice, independently (Figure~\ref{fig:walks}). Can one drawing be bent and stretched into the other?
+
+\begin{theorem}\label{main}
+Let $X$ and $X'$ be independent Brownian motions in the plane. Almost surely the compact spaces $X[0,1]$ and $X'[0,1]$ are not homeomorphic.
+\end{theorem}
+
+The homeomorphism is between the two sets alone; it need not extend to the plane.
+
+\begin{figure}[b]
+\centering
+\resizebox{!}{3.1cm}{\begin{tikzpicture}
+\pgfmathsetseed{11}
+\draw[ink,line width=.2pt,line join=round] (0,0) \foreach \i in {1,...,2600} { -- ++(.075*rand,.075*rand) };
+\end{tikzpicture}}\hspace{1.8cm}
+\resizebox{!}{3.1cm}{\begin{tikzpicture}
+\pgfmathsetseed{29}
+\draw[warm,line width=.2pt,line join=round] (0,0) \foreach \i in {1,...,2600} { -- ++(.075*rand,.075*rand) };
+\end{tikzpicture}}
+\caption{Two random walks with 2600 steps, as a picture of two Brownian traces.}
+\label{fig:walks}
+\end{figure}
+
+Mandelbrot suggested in 1982 that the trace might be a Sierpi\'nski carpet \cite{Ma}. Burdzy showed that it is not, since it has cut points \cite{Bu}. By Theorem~\ref{main} no other single space can take the place of the carpet. This is not clear in advance, because other random fractals do have one shape: the Brownian tree is almost surely homeomorphic to one fixed tree \cite{CH,BT}, and the carpets of conformal loop ensembles are Sierpi\'nski carpets \cite{CLM}. For Schramm--Loewner curves with $\kappa>4$ Yearwood proved that no homeomorphism of the closed half plane takes one trace to an independent one \cite{Ye}. That proof also finds a word of bits of which each fixed one has probability zero; its bits say which pieces touch the boundary line, and a Brownian trace has no such line. We do not answer the questions in Burdzy's Problem~2 on the topology of the trace \cite{BuP}.
+
+\paragraph{The idea.} Every small feature of the trace occurs everywhere in it, so a feature alone distinguishes nothing. We look at places that each homeomorphism has to respect, the ends of the pieces between cut points. At such an end we read an infinite word of zeros and ones, defined by separation alone. At infinitely many scales a small change of the path flips one letter of the word, or two neighbouring ones, at bounded cost. If a word $w$ had positive probability, then the words that differ from $w$ only there would have infinite total mass, but the expected number of big pieces is finite. So each word has probability zero, and the countably many words of $X'$ do not contain all words of $X$. To control the path near these exceptional points one usually needs a separation lemma. We replace it by looking only at \emph{record scales} (Lemma~\ref{record}). The same trick may help for other exceptional events.
+
+\section{What is used}
+
+$\Dd(x,r)$ is the open disc and $A(x;r,R)$ the open annulus around $x$. Constants $c,C>0$ may change from line to line. We use the following facts.
+\begin{itemize}
+\item[(A)] With positive probability $X[0,1]$ has a \emph{cut time}: $t\in(0,1)$ with $X[0,t)\cap X(t,1]=\emptyset$ \cite{Bu,BB,La}.
+\item[(B)] Let $B_1,B_2,B_3$ be independent Brownian motions from the circle of radius $r$ to the circle of radius $R>r$ about $0$. For each $\eps>0$ there is $C_\eps$ such that $\PP((B_1\cup B_2)\cap B_3=\emptyset)\le C_\eps(r/R)^{2-\eps}$ for all starting points. For uniform starting points this says that the intersection exponent $\xi(2,1)$ is $[(\sqrt{49}+\sqrt{25}-2)^2-4]/48=2$, see \cite[Theorem 1.2]{LSW3} and \cite[Section 2]{LSW}. In general, drop the condition up to radius $2r$; the hitting points there have bounded densities.
+\item[(C)] A Brownian motion from radius $r$ to radius $R$ avoids a given connected set that joins the two circles with probability at most $C(r/R)^{1/2}$ (Beurling).
+\item[(D)] Let $B$ be a locally connected continuum in the sphere $S^2$ without cut points. Each component of $S^2\sm B$ is bounded by a Jordan curve, and for each $d>0$ only finitely many have diameter above $d$ \cite[\S61, II, Theorems 4 and 10]{Ku}. If $E,E'$ are compact, $E\cap E'=\tau$ is finite, $x\in E\sm\tau$, $y\in E'\sm\tau$ and $\eps>0$, then some Jordan curve in the $\eps$-neighbourhood of $E$ separates $x$ from $y$ and meets $E\cup E'$ only in points of $\tau$ (Whyburn's separation theorem \cite{Wh}).
+\end{itemize}
+
+\section{Points visited twice, and cut points}\label{sec:cut}
+
+Here $X$ runs on $[0,T]$, where $T$ is fixed, or exponential and independent, or the first exit time from a disc. For $p$ in the trace let $V(p)$ be the set of its visiting times. If $(u,v)$ is a component of $[0,T]\sm V(p)$, the \emph{germs} after $u$ and before $v$ in $\Dd(p,r)$ are the piece of path from $u$ to the next exit from $\Dd(p,r)$ and the piece from the last entrance before $v$ to $v$, both without $p$.
+
+\begin{lemma}\label{germs}
+Almost surely this holds for every $p\ne X_0,X_T$ that is visited at least twice. Let $u_1,u_2$ be the first and the last visiting time and $(u,v)$ a component of $[u_1,u_2]\sm V(p)$. Then for no small $r$ can the four germs before $u_1$, after $u$, before $v$, after $u_2$ be divided into two nonempty groups such that germs from different groups are disjoint.
+\end{lemma}
+\begin{proof}
+Let $r$ be rational and smaller than $|X_0-p|$, $|X_T-p|$ and $\max_{[u,v]}|X-p|$. Let $\eps=2^{-n}$ and $z\in\eps\Z^2$ with $|z-p|<\eps$. For fixed $z$, outside an event of probability $\eps^3$ the path stays within distance $Cn$ of its start and crosses at most $Cn^2$ times between $\Dd(z,2\eps)$ and the circle of radius $r/2$ about $z$. Take the last inward crossing before $u_1$, the first outward crossing after $u$, the last inward crossing before $v$ and the first outward crossing after $u_2$. They are different, in this order, and each lies in its germ, since between it and the visit of $p$ the path stays in $\Dd(z,r/2)$. For fixed indices their joint law in $A(z;4\eps,r/4)$ has a density of at most $Cn^C$ against four independent Brownian motions, two of them reversed. In each division two crossings avoid a third one, and the fourth avoids at least one of the others. By (B) and (C) this has probability at most $Cn^C\eps^{2-1/10}\eps^{1/2}$. Sum over $Cn^2\eps^{-2}$ points $z$ and $Cn^8$ choices of indices, and let $n\to\infty$.
+\end{proof}
+
+A \emph{cross-arc} at $p$ is a simple arc with $p$ in its interior that meets the trace only in $p$. It cuts small discs around $p$ into two \emph{sides}.
+
+\begin{lemma}\label{cross}
+Almost surely, for every $p\ne X_0,X_T$ and every cross-arc at $p$: if the trace accumulates at $p$ from both sides, then $p$ is visited once, and the path changes sides there.
+\end{lemma}
+\begin{proof}
+Each germ lies on one side, and so does each small loop at $p$. Pieces of path near $p$ that do not touch $p$ stay away from it. So there are visits on both sides. If $p$ is visited once, its two germs are on different sides. Otherwise, if the germs before $u_1$ and after $u_2$ are on different sides, take any component $(u,v)$; if they are on the same side, take one with a germ on the other side. Both contradict Lemma~\ref{germs}.
+\end{proof}
+
+Let $K=X[0,T]$, and let $\mathcal C\subset(0,T)$ be the set of cut times of $X$ on $[0,T]$.
+
+\begin{lemma}\label{cut}
+Almost surely: (a) $\mathcal C$ is closed in $(0,T)$ and has measure zero, and $X_t$ is visited once for $t\in\mathcal C$. (b) The points that disconnect $K$ are the $X_t$, $t\in\mathcal C$. (c) $0$ and $T$ are limits of $\mathcal C$.
+\end{lemma}
+\begin{proof}
+(a) If $\mathcal C\ni t_n\to t$, then $X[0,t)\cap X(t,T]=\emptyset$. If $X_t$ were visited at another time, the germ after $t$ or the one before $t$ would be disjoint from the three others, against Lemma~\ref{germs}. A fixed $t$ is almost surely no cut time. (b) If $p$ disconnects $K$, then $p\ne X_0,X_T$, and by (D) some Jordan curve $J$ with $J\cap K=\{p\}$ has parts of $K$ on both sides, which accumulate at $p$. By Lemma~\ref{cross} $p$ is visited once, at $t$ say, and the connected sets $X[0,t)$, $X(t,T]$ are disjoint. The converse follows from (a). (c) is proved in Section~\ref{sec:as}, from (A), (a) and Lemma~\ref{ends} only.
+\end{proof}
+
+A \emph{gap} is a component $(s,s')$ of $(0,T)\sm\mathcal C$. Its \emph{bead} is $B=X[s,s']$, with \emph{ends} $a=X_s$ and $b=X_{s'}$. By Lemma~\ref{cut}(c), $s$ and $s'$ are cut times, so the bead meets the rest of $K$ only in $a$ and $b$.
+
+\begin{lemma}\label{bead}
+(a) $B$ has no cut point. (b) No set of one or two points of $B\sm\{a,b\}$ separates $a$ from $b$ in $B$. (c) A homeomorphism between two such traces maps beads to beads and ends to ends.
+\end{lemma}
+\begin{proof}
+(a) A cut point of $B$ is not $a$ or $b$, since $X(s,s']$ and $X[s,s')$ are connected. So it disconnects $K$, but $(s,s')$ contains no cut time. (b) Let $\sigma$ be such a set. It separates $X_0$ from $X_T$ in $K$. By (D) there is a Jordan curve $J$ with $J\cap K\subset\sigma$ that separates $X_0$ from $X_T$; take one with as few points of $K$ as possible. Then the trace accumulates at each of these points from both sides, since otherwise $J$ could be moved off it. By Lemma~\ref{cross} the path passes each of them once and changes sides there. It ends on the other side, so their number is odd, hence $1$, and $K$ has a cut point in $B\sm\{a,b\}$. (c) Two points that are no cut points lie in one bead if and only if no cut point separates them.
+\end{proof}
+
+\begin{lemma}\label{ends}
+Let $s$ be a cut time and $a=X_s$. Choose $\delta$ such that the path after $s$ leaves $\Dd(a,\delta)$; then $v<s$ with $E_1=X[v,s]\subset\Dd(a,\delta)$; then $v'>s$ with $E_2=X[s,v']\subset\Dd(a,|X_v-a|/2)$. There are disjoint curves from $X_v$ and $X_{v'}$ to infinity, of which the first misses $E_2$ and the second misses $E_1$.
+\end{lemma}
+\begin{proof}
+The path after $s$ leads from $E_2$ out of $\Dd(a,\delta)$ and misses $E_1$. So a curve leads from $E_2\sm\{a\}$ to infinity without meeting $E_1$. Its last point $q_2$ on $E_2$ is on the boundary of the unbounded component $U$ of the complement of $E_1\cup E_2$. The point $q_1$ of $E_1\cup E_2$ farthest from $a$ is in $E_1$, and the ray from $q_1$ away from $a$ lies in $U$. Since $U\cup\{\infty\}$ is simply connected, it stays connected without this ray. So a curve in $U$ leads from $q_2$ to infinity and misses the ray. Go from $X_v$ along $E_1\sm\{a\}$ to $q_1$ and along the ray, and from $X_{v'}$ along $E_2\sm\{a\}$ to $q_2$ and then in $U$.
+\end{proof}
+
+\paragraph{Cut times in tubes.} Let $d$ be a disc about $0$ inside a rectangle $Q$ about $0$. \emph{With positive probability a Brownian motion from the left side of $Q$ goes to the right side near $Q$ and has a cut time $c$ with $X_c\in d$, such that before $c$ it is in the left half plane or in $d$, and after $c$ in the right half plane or in $d$.} For by (A) and Lemma~\ref{ends}, with rational data, a Brownian path of some fixed duration has with positive probability a cut time and ends that can be led along two fixed disjoint tubes to two points of a large circle, where the first tube misses the part after the cut time and the second the part before it. We put a small copy of this picture into $d$ and join these two points to the two sides of $Q$ by disjoint curves, the first in $d$ or the left half plane, the second in $d$ or the right one. The same holds for a disc in place of $Q$. If the start and the exit are prescribed, the bound is uniform for start and exit in compact arcs.
+
+\section{The word at the end of a bead}\label{sec:word}
+
+Fix a bead $B$ with its end $a=X_s$. The components of $S^2\sm B$ are called \emph{faces}. Let $F$ be the face that contains the past $X[0,s)$. Two different faces \emph{touch} if their boundaries have a common point in $B\sm\{a,b\}$.
+
+\begin{lemma}\label{faces}
+(a) If $q\in B\sm\{a,b\}$ lies on the boundary of two different faces, then $q$ is visited once and lies on the boundary of no third face. (b) $a$ lies on the boundary of no face other than $F$.
+\end{lemma}
+\begin{proof}
+(a) By (D) there is a cross-arc at $q$ with its two halves in the two faces. The trace is on both sides of it, since otherwise the faces would be the same. So Lemma~\ref{cross} applies. An arc in a third face that ends at $q$ would cut one side into two sectors. The only germ on that side lies in one of them, and the other one joins two of the three faces. (b) Otherwise arcs in $F$ and in $G\ne F$ that end at $a$ cut a small disc into two sectors. Since $a$ is visited once, $B$ has only one germ at $a$, and the sector without it joins $F$ and $G$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1.05cm,y=.86cm,line join=round,line cap=round]
+\fill[leaf!14] (3.2,0)--(3.2,1.12)--(5,1.75)--(5,0)--cycle;
+\fill[leaf!14] (2.6,0)--(2.6,-.91)--(4.2,-1.47)--(4.2,0)--cycle;
+\draw[ink,very thick] (7.4,2.59)--(0,0)--(7.4,-2.59);
+\draw[ink,very thick] (0,0)--(7.4,0);
+\foreach \x in {.35,.6,1.05,1.9,3.2,5} \draw[ink,very thick] (\x,0)--(\x,.35*\x);
+\foreach \x in {.45,.8,1.4,2.6,4.2,6.4} \draw[ink,very thick] (\x,0)--(\x,-.35*\x);
+\draw[ink!55,thick] (0,0) .. controls (-.5,.3) and (-.7,-.35) .. (-1.1,.05) .. controls (-1.5,.4) and (-1.7,-.3) .. (-2.3,.1);
+\node[ink!75,above] at (-2.25,.12) {past};
+\draw[warm,thick,dashed] (4.2,1.47)--(3.7,0)--(3.3,-1.155) .. controls (3.05,-2.1) and (-1.3,-2.1) .. (-1.3,0) .. controls (-1.3,2.3) and (3.9,2.5) .. (4.2,1.47);
+\fill[warm] (4.2,1.47) circle (2pt) (3.7,0) circle (2pt) (3.3,-1.155) circle (2pt);
+\node[warm] at (4.5,1.2) {$q_1$};
+\node[warm] at (3.45,.24) {$q_2$};
+\node[warm] at (3.6,-1.62) {$q_3$};
+\node[ink,below=2pt] at (0,-.05) {$a$};
+\node at (4.6,.6) {$G$}; \node at (3,-.45) {$G'$};
+\node at (.9,1.35) {$F$}; \node[warm] at (-1.05,1.25) {$J$};
+\node at (6.4,2.6) {$\up$}; \node at (6.4,-2.62) {$\lo$};
+\node[ink] at (7.8,0) {$\cdots\,b$};
+\end{tikzpicture}
+\caption{A bead near its end $a$ (schematic). The curve $J$ runs through $F$, $G$, $G'$ and meets the bead in three points. Such triples come in classes $(G,G')$, and the classes pile up at $a$.}
+\label{fig:word}
+\end{figure}
+
+Let $\T$ be the set of all three-point sets $\tau\subset B\sm\{a,b\}$ that separate $a$ from $b$ in $B$, and let $A(\tau)$ be the component of $B\sm\tau$ that contains $a$. Let $z_0$ be the point of the Jordan curve $\partial F$ farthest from $a$ (the first one in lexicographic order), and $\up,\lo$ the two arcs of $\partial F\sm\{a,z_0\}$; exchanging their names will transpose all pairs below and change no word. Choose rational numbers $r_*>r_0>r_1$ such that $\Dd(a,8r_*)$ contains none of $b,z_0,X_0$; any two points of $\partial F\cap\Dd(a,2r_0)$ are joined by an arc in $F\cap\Dd(a,r_*)$; and each face $G\ne F$ that meets $\Dd(a,r_1)$ has diameter below $r_0$. This is possible by (D) and Lemma~\ref{faces}(b), and we call such a triple \emph{admissible}. The faces $G\ne F$ that meet $\Dd(a,r_1)$ are called \emph{near}. A Jordan curve in $\Dd(a,4r_*)$ that goes through $F$ from $q$ to $q'$, both on $\partial F$, and returns outside the closure of $F$ separates the two arcs of $\partial F\sm\{q,q'\}$. If one point is on $\up$ and the other on $\lo$, it separates $a$ from $z_0$ and from $b$, which are both outside.
+
+\begin{lemma}\label{triples}
+(a) No near face touches both $\up$ and $\lo$. (b) Let $G,G'$ be near faces that touch. If $q_1\in\partial G\cap\up$, $q_2\in\partial G\cap\partial G'$ and $q_3\in\partial G'\cap\lo$, then $\{q_1,q_2,q_3\}\in\T$. (c) If $\tau\in\T$ and $A(\tau)$ is close enough to $a$, then $\tau$ arises as in (b).
+\end{lemma}
+\begin{proof}
+(a) Otherwise a curve through $F$ and $G$ separates $a$ from $b$ with two points, against Lemma~\ref{bead}(b). (b) The points are different by Lemma~\ref{faces}(a). Take the curve through $F$, $G$, $G'$. (c) By (D), applied to $A(\tau)\cup\tau$ and $B\sm A(\tau)$, and by Lemma~\ref{bead}(b), there is a Jordan curve $J$ close to $a$ that separates $a$ from $b$ with $J\cap B=\tau$. The past leads from $X_0$, outside $J$, to $a$, so $J$ meets $F$. The three arcs of $J\sm\tau$ lie in different faces: otherwise a short cut inside a face between two of them, meeting $J$ only at its ends, splits $J$ into two Jordan curves with one and two points on $B$, and one of them separates $a$ from $b$. So $J$ runs through $F$, $G$, $G'$. By Lemma~\ref{faces}(a) the point between $G$ and $G'$ is not on $\partial F$, and the other two lie on different arcs, since $z_0$ is outside $J$.
+\end{proof}
+
+Let $\Pp$ be the set of pairs $(G,G')$ of near faces that touch, such that $G$ touches $\up$ and $G'$ touches $\lo$.
+
+\begin{lemma}\label{order}
+Outside each neighbourhood of $a$ there are only finitely many pairs of $\Pp$. For different left members $G,H$ the set $\partial G\cap\up$ lies entirely closer to $a$ along $\up$ than $\partial H\cap\up$, or conversely; likewise for right members and $\lo$. With the product order $\Pp$ is totally ordered.
+\end{lemma}
+\begin{proof}
+Infinitely many pairs away from $a$ contain infinitely many faces, with diameters tending to $0$. In the limit we get a point in the closures of $\up$ and $\lo$ that is not $a$, hence $z_0$, which is too far away; or a constant member that reaches both $\up$ and $\lo$, against Lemmas~\ref{faces}(b) and \ref{triples}(a). Suppose $y\in\partial H\cap\up$ lies between $x,z\in\partial G\cap\up$, and $(H,H')\in\Pp$. The curve through $F$ and $G$ with the points $x,z$ separates $y$ from $\lo$. But $H\cup H'$ with $y$, a common boundary point and a point of $\partial H'\cap\lo$ is connected and misses the curve. If $G$ is closer than $H$ and $H'$ closer than $G'$, the same connected set misses the curve through $F,G,G'$, which separates $\partial H\cap\up$ from $\partial H'\cap\lo$.
+\end{proof}
+
+So $\Pp=\{c_1>c_2>\dots\}$ with $c_i\to a$, if $\Pp$ is infinite. Let $x_i=1$ if $c_i$ and $c_{i+1}$ have a common member, and $x_i=0$ if not. Two words are equivalent if they agree after deleting a finite start of each. The class of $x_1x_2\dots$ is denoted by $\omega(B,a)$. Each class is countable. If $\Pp$ is finite, $\omega(B,a)$ is one extra class.
+
+\begin{lemma}\label{top}
+$\omega(B,a)$ depends only on the topological space $B$ with the points $a,b$.
+\end{lemma}
+\begin{proof}
+$\T$ and $A(\tau)$ are defined by separation. For small neighbourhoods $\Omega$ of $a$ the sets $\tau$ with $A(\tau)\subset\Omega$ come from pairs of $\Pp$, and they contain all sets of all but finitely many pairs. In particular $\Pp$ is finite if and only if there are none for small $\Omega$. So it is enough to read pairs, letters and order from them. \emph{Pairs:} two sets with exactly two common points belong to the same pair, since a point determines the two faces at it (Lemma~\ref{faces}(a)); conversely, sets of one pair are joined by changing one point at a time. \emph{Letters:} two different pairs have a common member if and only if they contain sets with exactly one common point; for a common point in $\partial G\cap\partial G'$ would determine the pair, so it is on $\partial F$ and determines the common member. Conversely choose the same point on $\partial F$ for the common member; the other points then differ. \emph{Order:} for different pairs, $c'<c$ if and only if there are $\tau\in c$ and $\tau'\in c'$ with $A(\tau')\subset A(\tau)$. If $c'<c$, choose the same point on $\partial F$ for a common member. Then no point of $\tau$ is inside the curve of $\tau'$: this is clear for the points on $\partial F$, and the member of $c$ that is not in $c'$, with its points on $\partial F$ and in $\tau$, is connected and misses the curve. So $A(\tau')\subset A(\tau)$. If $c<c'$, a point of $\tau'$ on $\partial F$ lies strictly outside the curve of $\tau$. It is in the closure of $A(\tau')$, since otherwise the two other points of $\tau'$ would separate $a$ from $b$. So $A(\tau')\not\subset A(\tau)$.
+\end{proof}
+
+\begin{lemma}\label{local}
+If two beads with the same end $a$ agree in some $\Dd(a,\sigma)$, and so do their pasts, then their word classes at $a$ agree.
+\end{lemma}
+\begin{proof}
+Let $B,\tilde B$ be the beads and $F,\tilde F$ the faces with the pasts. For small $r$ each other face that meets $\Dd(a,r)$ has diameter below $\sigma/2$. Such a face $G$ of $B$ misses $\tilde B$ and has its boundary in $\tilde B$. So it is a face of $\tilde B$, and not $\tilde F$, since $a\notin\partial G$. So the two beads have the same faces in $\Dd(a,r)$ besides $F,\tilde F$, and $F$ and $\tilde F$, their boundaries and the two arcs at $a$ agree near $a$.
+\end{proof}
+
+At the end $b$ the same definitions apply with time reversed.
+
+\section{Counting big beads, and record scales}\label{sec:count}
+
+Let $\mathcal X$ be a Brownian motion that starts uniformly in the unit square and runs for an independent exponential time $T$ with mean $1$. By (A) and Lemma~\ref{cut}(a) there is a power $\delta_0$ of $2$ such that
+\[ m=\E\,\#\{\text{gaps }(s,s'):\ \diam X[s,s']\ge\delta_0,\ |X_s-X_0|\ge\delta_0\}>0. \]
+Also $m<\infty$, and the same for other sizes, because gaps are disjoint time intervals, and in each big one the path moves by $\delta_0/2$. Let $L=\delta_0/4$.
+
+Let $(X_t)_{-e_1\le t\le e_2}$ be a two-sided Brownian motion with independent exponential $e_1,e_2$. In two-sided pictures $X_0=0$. Put $W_1(t)=X_{-t}$, $W_2(t)=X_t$, and let $h_i(r)$ be the first time at which $W_i$ has radius $r$. Integrating the indicator of $u\le s\le u+r^2$ over $u<T$ gives, for each property of gaps,
+\begin{equation}\label{palm}
+\E\,\#\{\text{gaps with the property, }s\ge r^2\}=r^{-2}\,\E_{\text{two-sided}}\#\{\text{gaps with the property, }0\le s\le r^2\le s+e_1\}.
+\end{equation}
+So for small $r$ the event $\mathcal A_r$ that a gap as in the definition of $m$ starts in $[0,r^2]$ has probability at least $\frac m2r^2$; two such gaps would need a move by $\delta_0$ in time $r^2$.
+
+A \emph{configuration} at scale $\rho$ consists of points $x_1,x_2$ on the circle of radius $\rho$ and compact sets $\gamma_1\ni x_1$, $\gamma_2\ni x_2$ and $M$ in the closed disc of radius $\rho$. Let $\beta_1,\beta_2$ be independent Brownian motions from $x_1,x_2$, killed at rate $1$, and let $\mathcal G_\rho$ be the event that
+\begin{itemize}
+\item[(G1)] $\beta_1\cap\beta_2=\beta_1\cap\gamma_2=\beta_2\cap\gamma_1=\emptyset$;
+\item[(G2)] both reach radius $L$ before they are killed;
+\item[(G3)] for each $t>0$ before $\beta_2$ first reaches radius $L$, the rest of $\beta_2$ after $t$ meets $\beta_2[0,t)\cup\gamma_2\cup M$.
+\end{itemize}
+Let $\Phi(\rho)$ be the supremum of $\PP(\mathcal G_\rho)$ over all configurations. If $\rho'>\rho$, then on $\mathcal G_\rho$ the paths up to radius $\rho'$ give a configuration at scale $\rho'$ for which $\mathcal G_{\rho'}$ holds. So
+\begin{equation}\label{markov}
+\PP(\mathcal G_\rho\mid\text{paths up to radius }\rho')\le\Phi(\rho').
+\end{equation}
+For $\rho\le L$, on $\mathcal A_r\cap\{X[0,r^2]\subset\Dd(0,\rho)\}$ the event $\mathcal G_\rho$ holds with $\gamma_1=W_1[0,h_1(\rho)]$, $\gamma_2=X[r^2,h_2(\rho)]$, $M=X[0,r^2]$: the start $s\in[0,r^2]$ of the gap is a cut time, and there is no cut time in $(s,h_2(L)]$.
+
+\begin{lemma}\label{record}
+There are $c'>0$ and infinitely many dyadic $\rho=2^{-k}$ with $\Phi(\rho)\ge c'\rho^2$ and $\Phi(2^l\rho)\le2^{2.1\,l}\,\Phi(\rho)$ for all $l\ge0$ with $2^l\rho\le L$.
+\end{lemma}
+\begin{proof}
+Let $r=2^{-k}$ and let $2^ir$ be the first dyadic radius with $X[0,r^2]\subset\Dd(0,2^ir)$. This $i$ has probability at most $C\exp(-c4^i)$ and is known when $W_2$ reaches radius $2^ir$. So $\frac m24^{-k}\le\sum_{i\le k/2}C\exp(-c4^i)\,\Phi(2^ir)+o(4^{-k})$. With $b_k=4^k\Phi(2^{-k})$ this reads $\frac m2\le\sum_{i\le k/2}C\exp(-c4^i)4^i\,b_{k-i}+o(1)$. Hence $b_k\ge c'$ for infinitely many $k$. For such $k$ let $l$ maximise $2^{-l/10}b_{k-l}$ among all $l\ge0$ with $2^{l-k}\le L$, and let $k'=k-l$. Then $b_{k'}\ge c'$, and $b_{k'-j}\le2^{j/10}b_{k'}$ for all $j\ge0$ with $2^{j-k'}\le L$. These $k'$ are unbounded, since $k'\le k_0$ for infinitely many $k$ would give $b_k\le2^{-(k-k_0)/10}\max_{j\le k_0}b_j\to0$ along them.
+\end{proof}
+
+Such $\rho$ are called \emph{record scales}. For a configuration with $\PP(\mathcal G_\rho)\ge\Phi(\rho)/2$ the path conditioned on $\mathcal G_\rho$ then has a bounded density over any fixed number of scales, by \eqref{markov}. And it does not come back:
+
+\begin{lemma}\label{return}
+Let $\rho$ be a record scale, and $j,n\ge1$. For each configuration, $\mathcal G_\rho$ together with a visit of $\beta_1$ or $\beta_2$ to $\Dd(0,2^j\rho)$ after its first visit to radius $2^{j+n}\rho$ has probability at most $(C2^{3j}2^{-n/4}+o(1))\,\Phi(\rho)$, with $o(1)\to0$ as $\rho\to0$ for fixed $j$.
+\end{lemma}
+\begin{proof}
+Say $\beta_2$ returns after it reaches radius $2^{j+i}\rho$ and before it reaches $R=2^{j+i+1}\rho$, $i\ge n$. By (G2) it must still reach radius $L$. If $R\le L$, it crosses $A(0;2^j\rho,2^{j+i}\rho)$ three times before it reaches $R$, and $\beta_1$ crosses it once. The first two crossings avoid $\beta_1$, and so does the third. By (B) and (C) this has probability at most $Ci\,2^{-2.4i}$, and by \eqref{markov} the future costs at most $\Phi(R)\le2^{2.1(j+i+1)}\Phi(\rho)$. Sum over $i\ge n$. If $R>L$, use $A(0;2^j\rho,L/2)$. The third crossing may be cut short because the path is killed; near radius $r'$ this has probability at most $Cr'^2$, so the third factor is at most $\sum_{r'}Cr'^2(2^j\rho/r')^{1/2}+C(2^j\rho)^{1/2}\le C(2^j\rho)^{1/2}$. Altogether this case has probability at most $C(2^j\rho)^{2.4}$, and $\Phi(\rho)\ge c'\rho^2$. For $\beta_1$ exchange the roles.
+\end{proof}
+
+\section{The surgery}\label{sec:surgery}
+
+We want to prescribe the path up to radius $\rho$ and pay only $c\,\Phi(\rho)$ for the rest. Let $I_-,I_+$ be the arcs of the unit circle with angle at most $1/1000$ to $-1$ and to $1$. An \emph{inner event} $N$ is an event for $W_i[0,h_i(\rho)]$, $i=1,2$, on which $x_1=W_1(h_1(\rho))\in\rho I_-$, $x_2=W_2(h_2(\rho))\in\rho I_+$, and each path has distance at least $\rho/50$ from the arc of the other.
+
+\begin{proposition}\label{surgery}
+There is $c>0$ such that for each small record scale $\rho$ and each inner event $N$, with probability at least $c\,\PP(N)\,\Phi(\rho)$ the event $N$ happens and the paths $\beta_i$, $W_i$ after $h_i(\rho)$, satisfy
+\begin{itemize}
+\item[(S1)] $\beta_1\cap\beta_2=\beta_1\cap W_2=\beta_2\cap W_1=\emptyset$, both reach radius $L$, and $\beta_i\cap\Dd(0,\rho)\subset\Dd(x_i,\rho/100)$;
+\item[(S2)] no $t$ with $h_2(\rho)<t<h_2(L)$ is a cut time of the two-sided path;
+\item[(S3)] $\beta_2$ contains a closed curve in $A(x_2;\rho/250,\rho/200)$ around $x_2$.
+\end{itemize}
+\end{proposition}
+\begin{proof}
+Scale so that $\rho=1$; then $L$ becomes $L/\rho$ and the killing rate $\rho^2$. Take a configuration $(\hat x_i,\hat\gamma_i,\hat M)$ with $\PP(\mathcal G)\ge\Phi/2$, where $\Phi=\Phi(\rho)$, and let $\hat\beta_1,\hat\beta_2$ be its paths. By Lemma~\ref{return} there are $K$ and then $K'$, independent of $\rho$, such that with probability at least $3\Phi/8$ the event $\mathcal G$ happens, the paths avoid $\Dd(0,2)$ after their first visit to radius $K$, and they avoid $\Dd(0,2K)$ after their first visit to radius $K'$. Call this event $\mathcal H$.
+
+Let $\theta_i$ be the time at which $\hat\beta_i$ first has radius $K$, $y_i=\hat\beta_i(\theta_i)$, $\zeta_i$ the path after $\theta_i$, and $\zeta_i^*$ its part up to the first visit to radius $K'$. We keep $\zeta_1,\zeta_2$ and replace the parts before by new paths $b_i$ from $x_i$ that leave $\Dd(0,K)$ at $y_i$. The exit densities from $\Dd(0,K)$ are comparable for all starting points on the unit circle. So the new path has density at least $c$ against: $N$, the law of $(\zeta_1,\zeta_2)$, and independent Brownian motions $b_i$ from $x_i$ conditioned to leave $\Dd(0,K)$ at $y_i$.
+
+\emph{What must be repaired.} The old past is gone, so cut times may appear. Let $U$ be the set of times $t$ of $\zeta_2$ before radius $L$ such that $\zeta_2$ after $t$ does not meet $\zeta_2$ before $t$. On $\mathcal H$ and for $t\in U$, by (G3), $\zeta_2$ after $t$ meets the old past; since it avoids $\Dd(0,2)$ and, after radius $K'$, also $\Dd(0,2K)$, it meets $\hat\beta_2[0,\theta_2]$ before it reaches radius $K'$. Let $u_\beta$ be the last time at which $\zeta_2^*$ is in $\hat\beta_2[0,\theta_2]$, and $p_\beta$ its place. Here $u_\beta>\theta_2$, since Brownian motion meets its past at once, and $p_\beta\ne y_2$, since it does not return to $y_2$. Let $S$ be the supremum of the times $t\in[\theta_2,u_\beta)$ such that $\zeta_2^*$ after $t$ does not meet $\zeta_2^*$ before $t$ ($S=\theta_2$ if there are none). Then on $\mathcal H$ every $t\in U$ satisfies $t\le S$. Moreover $S<u_\beta$: otherwise $\zeta_2^*$ after $u_\beta$ would meet neither $\zeta_2^*$ before $u_\beta$ nor $\hat\beta_2[0,\theta_2]$, and $u_\beta$ would be a cut time of $\hat\beta_2$ up to radius $K'$ at a point visited twice, against Lemma~\ref{cut}(a).
+
+\emph{Conditions on $b_1,b_2$.} (O1) $b_i\cap\overline{\Dd(0,1)}\subset\Dd(x_i,1/100)$. (O2) $b_1\cap b_2=b_1\cap\zeta_2^*=b_2\cap\zeta_1^*=\emptyset$. (O3) $b_2$ meets $\zeta_2^*$ at a time of $\zeta_2^*$ after $S$, and afterwards it draws a closed curve $\lambda$ in $A(x_2;1/250,1/200)$ around $x_2$.
+
+\emph{They suffice.} Assume $N$, $\mathcal H$ and (O1)--(O3). Then (S1) and (S3) are clear. For (S2) let $q$ be the meeting point in (O3). A time of $b_2$ before $\lambda$ begins is no cut time, since $\lambda$ surrounds $x_2$ and meets the path from $0$ to $x_2$. A later time of $b_2$ is none, since $q$ is in its past and $\zeta_2$ visits $q$ again. A time of $\zeta_2$ outside $U$ is none by definition. A time $t\in U$ is none, since $t\le S$, and $q$ is visited by $b_2$ before $t$ and by $\zeta_2$ after $S$.
+
+\emph{Positive probability.} Let $\kappa$ be the infimum over $x_1\in I_-$, $x_2\in I_+$ of the conditional probability of (O1)--(O3), given the old paths up to radius $K'$. It depends only on the old paths between radius $3/2$ and radius $K'$. Let $\mathcal H^*\supset\mathcal H$ be the event that the $\hat\beta_i$ are disjoint between radius $3/2$ and radius $K'$ and $\zeta_i^*$ avoids $\Dd(0,2)$. On $\mathcal H^*$ we have $\kappa>0$ almost surely, because the following curves satisfy (O1)--(O3) with room to spare. Let $\alpha_i\subset\hat\beta_i$ be the part after the last visit to radius $3/2$ before $\theta_i$, from $f_i$ to $y_i$. Curve $1$ goes from $x_1$ through $A(0;1,3/2)$ to $f_1$ and along $\alpha_1$. The rest of this free ring is connected and reaches every point of its outer circle except $f_1$. Follow $\hat\beta_2$ from $p_\beta$ until it reaches radius $3/2$ or $y_2$; this path avoids $\hat\beta_1$ and $\zeta_1^*$. So a second curve goes from $x_2$ through the free ring and along $\hat\beta_2$ to $p_\beta$ (along $\alpha_2$ first, if the path from $p_\beta$ ended in $y_2$), back to $x_2$, around $x_2$, through the ring to $f_2$ and along $\alpha_2$ to $y_2$. Near $p_\beta$ Brownian motion hits the connected set $\zeta_2^*[S'',u_\beta]$, $S<S''<u_\beta$, with positive probability.
+
+\emph{Uniformity.} $\PP(\mathcal H^*,\kappa<\kappa_0)\to0$ as $\kappa_0\to0$, uniformly in $\hat x_1,\hat x_2$, since the law at radius $3/2$ has a bounded density. By \eqref{markov} and Lemma~\ref{record}, $\PP(\mathcal G,\mathcal H^*,\kappa<\kappa_0)\le\Phi(K'\rho)\,\PP(\mathcal H^*,\kappa<\kappa_0)\le CK'^{2.1}\,\Phi\,\PP(\mathcal H^*,\kappa<\kappa_0)\le\Phi/8$ for some fixed $\kappa_0$. So $\PP(\mathcal H,\kappa\ge\kappa_0)\ge\Phi/4$, and the event of the proposition has probability at least $c\,\PP(N)\,\kappa_0\Phi/4$.
+\end{proof}
+
+\section{The block}\label{sec:block}
+
+\begin{figure}[t]
+\centering
+\newcommand{\block}{%
+\fill[leaf!10] (.1,-.15) rectangle (.4,.15);
+\draw[ink,line width=.9pt] (.3,.15)--(.1,.15)--(.1,-.15)--(.2,-.15) (.3,.15)--(.4,.15)--(.4,-.15)--(.2,-.15) (.1,0)--(.2,0);
+\draw[ink,line width=2.4pt] (.2,0)--(.235,0) (.265,0)--(.335,0) (.365,0)--(.4,0) (.3,0)--(.3,.15) (.2,0)--(.2,-.15) (0,0)--(.1,0) (.4,0)--(.5,0);
+\foreach \x/\y in {.1/0,.2/0,.3/0,.4/0,.3/.15,.2/-.15} \fill[ink] (\x,\y) circle (2.2pt);
+\foreach \x/\y in {.15/0,.1/.09,.4/.09,.1/-.09,.4/-.09} \draw[ink,fill=white,line width=.8pt] (\x,\y) circle (1.8pt);
+\node at (.2,.085) {$G$}; \node at (.352,.085) {$H$}; \node at (.15,-.085) {$G'$}; \node at (.3,-.085) {$H'$};
+\node[above left,inner sep=2pt] at (.1,0) {\small$P_0$}; \node[above right,inner sep=2pt] at (.4,0) {\small$P_3$};
+\node[below right,inner sep=2.5pt] at (.2,0) {\small$M_1$}; \node[above left,inner sep=2.5pt] at (.3,0) {\small$M_2$};
+\node[above] at (.3,.15) {\small$P_1$}; \node[below] at (.2,-.15) {\small$P_2$};}
+\newcommand{\onn}[1]{\draw[warm,line width=.9pt] (#1-.015,0)--(#1+.015,0); \draw[warm,fill=white,line width=1pt] (#1,0) circle (2.4pt);}
+\newcommand{\off}[1]{\draw[warm,line width=2.4pt] (#1-.015,0)--(#1+.015,0);}
+\begin{tikzpicture}[x=12.4cm,y=12.4cm,line join=round]
+\begin{scope}\block\onn{.25}\off{.35}\node at (.25,-.225) {State $A$: $(G,G'),(G,H')$, letter $1$};\end{scope}
+\begin{scope}[xshift=7.1cm]\block\off{.25}\onn{.35}\node at (.25,-.225) {State $B$: $(G,G'),(H,H')$, letter $0$};\end{scope}
+\end{tikzpicture}
+\caption{The block. Thin edges are passed once, thick ones several times. The two sides of an edge touch only where there is a small ring. The path comes from the left; $F$ is outside.}
+\label{fig:block}
+\end{figure}
+
+All lengths in this section are in units of $\rho$. The \emph{graph} has the vertices $P_0=(.1,0)$, $M_1=(.2,0)$, $M_2=(.3,0)$, $P_3=(.4,0)$, $P_1=(.3,.15)$, $P_2=(.2,-.15)$ and the edges $e_1$ from $P_0$ over the upper left corner $(.1,.15)$ to $P_1$, $e_2$ from $P_1$ over $(.4,.15)$ to $P_3$, $e_3$ from $P_0$ over $(.1,-.15)$ to $P_2$, $e_4$ from $P_2$ over $(.4,-.15)$ to $P_3$, and the segments $m_1=P_0M_1$, $m_2=M_1M_2$, $m_3=M_2P_3$, $v_1=M_2P_1$, $v_2=M_1P_2$ (Figure~\ref{fig:block}). It has four holes $G,H$ (above) and $G',H'$ (below). The edge $m_1$ separates $G$ from $G'$, $m_2$ separates $G$ from $H'$, and $m_3$ separates $H$ from $H'$; $H$ and $G'$ have no common edge or vertex. The trail
+\[ P_0\,e_1\,P_1\,v_1\,M_2\,m_2\,M_1\,m_1\,P_0\,e_3\,P_2\,v_2\,M_1\,v_2\,P_2\,e_4\,P_3\,m_3\,M_2\,v_1\,P_1\,e_2\,P_3 \]
+uses $v_1,v_2$ twice and the other edges once.
+
+\paragraph{The path.} Choose $\eta$, a small power of $2$, and then $\nu$ much smaller. A \emph{knot} at $q$: at its first arrival the path goes into $\Dd(q,\nu)$, draws a closed curve around $q$ in $A(q;\nu,2\nu)$ and returns into $\Dd(q,\nu)$; at every later passage it visits $\Dd(q,\nu)$. So each passage meets the closed curve in points visited twice. A part of an edge is \emph{tripled} if the path goes through it forth, back and forth, with knots at its ends. Parts passed several times have knots at distances at most $10\nu$. The path stays within $\nu$ of the prescribed curve and follows it at constant speed. The inner event $N$ is the following.
+\begin{itemize}
+\item $W_1$ goes straight from $0$ to $I_-$, in time at least $\rho^2$. $W_2$ goes from $0$ to a knot at $(.05,0)$ once, before time $\rho^2$, and on this way there is a cut time of the two-sided path up to radius $\rho$. The way from there to $P_0$ is tripled.
+\item Then $W_2$ follows the trail, with knots at the vertices. In the middle of each of $e_1,e_2,e_3,e_4,m_1$ the passage has a cut time.
+\item At $m_2$ there is a disc $D_2$ of radius $\eta$ with centre within $\eta/100$ of the middle, and at $m_3$ such a disc $D_3$. Take coordinates (after a reflection) in which the disc has centre $0$ and the edge is passed from left to right. Then $T_1$, the part of the edge from its first knot to a knot at $\mu=(-1.5\eta,0)$, is tripled; next comes the \emph{passage} $X[\alpha,\beta]$ to a knot at $\mu'=(1.5\eta,0)$; and $T_2$, the part from $\mu'$ to the last knot of the edge, is tripled. The passage enters $\Dd(0,\eta)$ at $x$. The part from there to the next exit from $\Dd(0,2\eta)$, at $y$, is called the \emph{inside piece}. Everything else satisfies:
+ (D1) it does not visit $\Dd(0,\eta)$;
+ (D2) in $\Dd(0,2\eta)$ the first two, $T_1$ and the passage before the inside piece, have negative first coordinate, and the last two, the passage after it and $T_2$, have positive first coordinate; outside $\Dd(0,2\eta)$ the first two do not meet the last two, and there none of the four meets $Q=[-.9\eta,.9\eta]\times[-3\eta,3\eta]$;
+ (D3) $x$ and $y$ are at an angle of at most $\pi/4$ from the left and from the right direction.
+\item From $P_3$ to a knot at $(1-\frac1{300},0)$ the way is tripled. Then the path goes to $x_2$, which has distance at most $10^{-4}$ from $(1,0)$.
+\end{itemize}
+This has positive probability, bounded below for all centres of the discs, by the support theorem and Section~\ref{sec:cut} (cut times in tubes).
+
+\begin{figure}[t]
+\centering
+\newcommand{\discpic}{%
+\draw[ink!35] (0,0) circle (2); \draw[ink!60] (0,0) circle (1); \draw[ink!35,dotted,thick] (0,0) circle (.5);
+\foreach \d in {-.07,0,.07} \draw[ink,line width=.7pt] (-3.2,\d)--(-1.5,\d) (1.5,\d)--(3.2,\d);
+\foreach \x in {-1.5,1.5} \draw[ink,line width=.8pt] (\x,0) circle (.15);
+\node[ink,above] at (-2.75,.06) {$T_1$}; \node[ink,above] at (2.75,.06) {$T_2$};}
+\begin{tikzpicture}[scale=.9,line join=round,line cap=round]
+\begin{scope}\discpic
+\draw[warm,thick] (-1.5,0)--(-.95,.2) .. controls (-.6,.7) and (-.75,-.5) .. (-.45,-.1) .. controls (-.3,.4) and (-.05,.35) .. (-.1,.12) .. controls (-.2,-.2) and (-.3,.1) .. (0,0) .. controls (.35,-.15) and (.1,-.4) .. (.3,-.35) .. controls (.75,-.2) and (.5,.6) .. (.9,.5) .. controls (1.2,.4) and (1.1,.9) .. (1.85,.75)--(1.5,0);
+\node[ink,below] at (-1.5,-.14) {$\mu$}; \node[ink,below] at (1.5,-.14) {$\mu'$};
+\fill[warm] (0,0) circle (2.2pt); \node[warm] at (.27,.2) {$X_c$}; \node at (0,1.42) {$G$}; \node at (0,-1.42) {$H'$};
+\node at (0,-2.4) {on};
+\end{scope}
+\begin{scope}[xshift=8.1cm]\discpic
+\draw[warm,thick] (-1.5,0)--(-.95,.2) .. controls (-.3,.6) and (.6,.6) .. (1.15,.25) .. controls (1.3,.42) and (1.72,.42) .. (1.83,0) .. controls (1.8,-.45) and (1.2,-.45) .. (1.17,0) .. controls (1.17,.2) and (1.2,.3) .. (1.1,.33) .. controls (.4,-.75) and (-.5,-.6) .. (-1.15,-.25) .. controls (-1.35,-.45) and (-1.8,-.4) .. (-1.83,0) .. controls (-1.8,.45) and (-1.2,.45) .. (-1.17,0) .. controls (-1.17,-.3) and (-1.1,-.4) .. (-.9,-.45) .. controls (-.3,-.95) and (.9,-1.3) .. (1.85,-.75)--(1.5,0);
+\node[ink] at (-1.62,-.7) {$\mu$}; \node[ink] at (1.25,-.66) {$\mu'$};
+\node[warm] at (1.62,.55) {$\kappa'$}; \node[warm] at (-1.62,.55) {$\kappa$}; \node at (0,1.42) {$G$}; \node at (0,-1.5) {$H'$};
+\node at (0,-2.4) {off};
+\end{scope}
+\end{tikzpicture}
+\caption{A disc in the middle of $m_2$. Left: the holes $G$ and $H'$ touch at $X_c$. Right: they do not touch, since the curve around $\mu$ meets $T_1$ and the curve around $\mu'$ meets $T_2$.}
+\label{fig:disc}
+\end{figure}
+
+\paragraph{States.} A disc is \emph{on} if the inside piece has a cut time $c$ with $X_c\in\Dd(0,\eta/2)$ such that before $c$ it has negative first coordinate or lies in $\Dd(0,\eta/2)$, and after $c$ it has positive first coordinate or lies in $\Dd(0,\eta/2)$. By (D1) and (D2) then
+\begin{equation}\label{on}
+(T_1\cup X[\alpha,c))\cap(X(c,\beta]\cup T_2)=\emptyset.
+\end{equation}
+It is \emph{off} if no $c\in[\alpha,\beta]$ satisfies \eqref{on}. Given everything outside the inside piece, both have probability at least some $c_1>0$ that depends only on $\eta$ and $\nu$. For \emph{on} this is the statement on cut times in tubes, by (D3). For \emph{off} let the path go from $x$ once around $\mu'$, on a closed curve $\kappa'$, then once around $\mu$, on a closed curve $\kappa$, both of radius about $.3\eta$, then to $y$ (Figure~\ref{fig:disc}). Then $\kappa$ meets $T_1$, which leads from $\mu$ out of $\Dd(0,2\eta)$, and $\kappa'$ meets $T_2$. If $c$ is before $\kappa$ begins, then $X(c,\beta]\supset\kappa$ meets $T_1$; if it is later, then $X[\alpha,c)\supset\kappa'$ meets $T_2$. \emph{State $A$:} $D_2$ is on and $D_3$ is off. \emph{State $B$:} $D_2$ is off and $D_3$ is on.
+
+\begin{lemma}\label{block}
+Assume $N$ and (S1)--(S3). Let $s$ be the last cut time in $[0,\rho^2]$ before the first knot. (a) $s$ is the left end of a gap with a bead $B$ of diameter at least $L/2$. For the rest let $\rho\le r_1/100$ for an admissible triple of its end $a$. (b) $G,H,G',H'$ belong to four different near faces, and $(G,G')\in\Pp$. In state $A$ the next pair of $\Pp$ after $(G,G')$, going away from $a$, is $(G,H')$, and $H,H'$ do not touch. In state $B$ it is $(H,H')$, and $G,H'$ do not touch. (c) If only the inside pieces change, and state $A$ becomes state $B$, then one letter of the word at $a$ changes from $1$ to $0$, and at most one more letter changes, the one before it.
+\end{lemma}
+\begin{proof}
+(a) By (S1) cut times before the first knot stay cut times. From the first knot to $h_2(L)$ there are none: in a tripled part a point visited once is missed by two of the three passages; on the trail the trace without the point still connects $P_0$ to $P_3$, since the graph has no bridge; for the last piece before $x_2$ the curve in (S3) surrounds the last knot and meets the tripled part; then (S2).
+
+(b) By (S1) the rest of $B$ enters $\Dd(0,1)$ only near $x_2$. So the points close to the block and outside it, above and below, are joined around $a$ and belong to $F$. We call $\up$ the arc of $\partial F$ that contains the upper side of the block. The lower side is on $\lo$: a curve in $F$ that follows the past from $a$ out of $\Dd(0,1)$ and goes on to $z_0$ has the two sides of the block on different sides.
+
+\emph{Where holes touch.} If two holes touch at $p$, then each compact subset of the trace that separates them contains $p$, and $p$ is visited once. If $p$ is in a part passed several times, or in a knot, or on an edge that does not separate the two holes, then the cycle of the graph around one of the holes can be followed in the trace without $p$: use another passage, or the closed curve of the knot. If $p=X_c$ is in the passage at a disc and \eqref{on} fails, then the two connected sets in \eqref{on} meet, and not at $p$, so the edge without $p$ still joins its two knots, and again the cycle can be followed. The same holds on an edge that is passed once, if $c$ is no cut time of its passage. So two holes touch only at points $X_c$ of a common edge at which \eqref{on} holds, or $c$ is a cut time of a single passage. The same is true for a hole and $F$.
+
+\emph{Conversely}, let $c$ be the cut time in the middle of an edge that is passed once, or the time $c$ of a disc that is on. Then the two sides of the edge touch at $p=X_c$. For let $E$ and $E'$ be the parts of the trace of this edge before and after $c$, both with $p$, so $E\cap E'=\{p\}$. For a disc let $Q$ be the rectangle in (D2); for an edge passed once let $Q$ be a rectangle with vertical sides at distance $10\nu$ from $p$. In $Q$ the trace is part of $E\cup E'$. The left side of $Q$ misses $E'$, the right side misses $E$, and the upper and lower sides are in the two faces. Let $V$ be the component of $Q$ minus the trace that contains the upper side, $W$ the component of $Q\sm\overline V$ that contains the lower side, and $\sigma$ the boundary of $W$ in $Q$. It is connected, because $Q$ is unicoherent, it meets the left and the right side, and $\sigma\subset\partial V\subset E\cup E'$. Without $p$ it would lie in $E$ or in $E'$, but these miss the right or the left side. So $p\in\partial V$, and $p$ is on the boundary of the upper face. In the same way it is on the boundary of the lower one.
+
+Hence $G,G'$ touch, $H,G'$ do not, $G$ and $H$ touch $\up$, $G'$ and $H'$ touch $\lo$, and in the states $A$ and $B$ the holes $G,H'$ touch if and only if $D_2$ is on, and $H,H'$ if and only if $D_3$ is on.
+
+\emph{Neighbours.} From $a$ the middle of $e_1$ comes before that of $e_2$ on $\up$, and the middle of $e_3$ before that of $e_4$ on $\lo$; so $(G,G')$ is the smaller one of the two pairs. All other faces near the graph have diameter at most $C(\nu+\eta)$; we call them small. Let $(\Delta,\Delta')\in\Pp$ be strictly between the two pairs in question. If $\Delta=G$, then $\Delta'$ is a small face that touches $G$ and $\lo$, so it is near $P_0$. But $G'$ touches $\lo$ in the middle of $e_3$, so by Lemma~\ref{order} $\Delta'$ is closer to $a$ than $G'$. If $\Delta=H$, then $\Delta'$ is a small face that touches $H$ and $\lo$, so it is near $P_3$. But $H'$ touches $\lo$ in the middle of $e_4$, so $\Delta'$ is farther than $H'$. Otherwise $\Delta$ is a small face at $e_1\cup e_2$ between the middles of $e_1$ and $e_2$, and no face that touches $\lo$ comes near it.
+
+(c) Small faces within distance $.02$ of the discs are far from $F$, so they are in no pair. The faces at distance at least $.02$ from the discs, and all contacts at such points, do not depend on the inside pieces. Besides these only the contacts of $G,H'$ and of $H,H'$ matter. So $(G,H')$ is replaced by $(H,H')$ in the same place of the order. The letter between $(G,G')$ and this pair is $1$ in state $A$ and $0$ in state $B$, and this pair occurs in only one other letter.
+\end{proof}
+
+\section{No word has positive probability}\label{sec:flip}
+
+Let $\rho=2^{-k}$. For $\mathcal X$ consider discs $D_2,D_3$ of radius $\eta\rho$ around points of the lattice $\frac\eta{128}\rho\Z^2\supset\Z^2$ to which the path comes as in (D1)--(D3). Let $O$ be the path outside the two inside pieces. Given $O$, the inside pieces are independent Brownian motions with given start and exit, up to a density $e^{-\text{duration}}$ from the killing, which changes our bounds only by constants. Call $(s;D_2,D_3)$ \emph{good} at scale $k$ if for some $u\in[s-\rho^2,s]$ the path seen from $X_u$ satisfies (S1)--(S3) and all conditions of $N$ that do not concern the inside pieces, and $s$ is the time in Lemma~\ref{block}. This is a condition on $O$, since the rest of the path does not come to the discs. Given $O$, each of the states $A,B$ has probability at least $c_1^2$. A gap with left end $s$ is \emph{active} at scale $k$ if it has a good triple in state $A$ or $B$.
+
+\begin{proposition}\label{zero}
+With positive probability $\mathcal X$ has a gap that is active at infinitely many scales. For each fixed word $w$, almost surely no such gap has a word equivalent to $w$ at its left end.
+\end{proposition}
+\begin{proof}
+Let $Y$ be the number of gaps of $\mathcal X$ with diameter at least $L/2$, and $Y_k$ the number of those that are active at scale $k$. At record scales $\E Y_k\ge c$, by \eqref{palm} with $r=\rho$, Proposition~\ref{surgery} and Lemma~\ref{record}; here $N$ may prescribe lattice points as centres, because the start of $\mathcal X$ is uniform in the unit square, so the position of the lattice relative to the point $X_0$ in the two-sided picture is uniform and independent of the path. Since $Y_k\le Y$ and $\E Y<\infty$, Fatou's lemma gives $\E\limsup Y_k\ge c$. So with positive probability $Y_k\ge1$ infinitely often, and then one of the finitely many gaps is active infinitely often.
+
+For the second statement fix one of the countably many words in the class of $w$, again called $w$, and rational $r_*,r_0,r_1$. Consider only gaps with diameter at least $L/2$ for which this triple is admissible at $a=X_s$, and scales with $2^{-k}\le r_1/100$. The word of such a gap starts with the largest pair of $\Pp$ that has a set $\{q_1,q_2,q_3\}$ as in Lemma~\ref{triples}(b) in $\Dd(a,r_1/2)$. If the inside pieces at such a scale change, then $F$, $z_0$ and admissibility stay the same, and so does the place where the word starts, since the block lies in $\Dd(a,2\rho)$. Let $n_A(k)$ be the expected number of good triples at scale $k$ in state $A$ whose gap has the word $w$. By Lemma~\ref{block}(c), in state $A$ it depends on $O$ only whether the word is $w$, and under the same $O$ in state $B$ the word differs from $w$ exactly in the letter of the block, or in this letter and the one before it. So
+\[ n_A(k)\le c_1^{-2}\,\E\,\#\{\text{good triples at scale $k$ in state $B$ whose word differs from $w$ in exactly this way}\}. \]
+Sum over $k$. If the word of a gap differs from $w$, the first difference leaves two possibilities for the letter of the block, hence for the pair $(G,G')$. The diameter of $G$ then determines $k$ up to a bounded number of choices, and $D_2,D_3\subset\Dd(a,2\rho)$ up to a bounded number. So $\sum_kn_A(k)\le C\,\E Y<\infty$. The same holds for state $B$. By Borel--Cantelli no gap with the word $w$ is active at infinitely many scales.
+\end{proof}
+
+A gap that is active at infinitely many scales has infinitely many pairs. So for each countable set $\W$ of word classes, with positive probability $\mathcal X$ has a gap whose left end has a word class outside $\W$.
+
+\section{From positive probability to one}\label{sec:as}
+
+Fix a countable set $\W$ of word classes that contains the extra class.
+
+\paragraph{A piece that can be used again.} Let $(s,s')$ be a gap of $\mathcal X$ as above and $a=X_s$. For rational $v<s<v'$ close to $s$, $s$ is a cut time of $X[v,v']$, and the times just after $s$ are not. For if cut times $t_n>s$ of $X[v,v']$ tend to $s$, then, since they are no cut times of $\mathcal X$ and $X[0,s]\cap X(s,T]=\emptyset$, points of $X(s,t_n)$ are visited after $v'$, and in the limit $a$ is visited after $v'$. By Lemma~\ref{local} the word class at $a$ is the same for $X[v,v']$. By Lemma~\ref{ends}, with rational data, a Brownian path of some fixed duration has with positive probability a cut time $s$ with a word class outside $\W$ at $X_s$ and no cut times just after $s$, and its ends can be led to infinity in two fixed tubes such that the parts before and after $s$ stay disjoint.
+
+\paragraph{Many scales.} Let $X_0=0$, $R_n=16^{-n}$, and $h(r)$ the first time at radius $r$. Given $X$ up to $h(R_n)$, with probability at least $c$ the path up to $h(8R_n)$ contains a scaled copy of such a piece in $A(0;2R_n,4R_n)$, the path after $s$ avoids the path before $s$, and there is a later cut time $t'$ of $X[0,h(8R_n)]$ with $X[0,t']\subset\Dd(0,6R_n)$. Let $V_n$ be this event together with the event that after $h(8R_n)$ the path does not return to $\Dd(0,7R_n)$ before $h(1)$. On $V_n$ the trace $X[0,h(1)]$ has a gap in $(0,h(8R_n))$ whose left end has a word class outside $\W$. We have $\PP(V_n)\ge c/n$ and $\PP(V_n\cap V_m)\le C/(n(m-n))$ for $m>n+1$, since from radius $8R_m$ the path has to reach $R_n$ before $7R_m$, and from $8R_n$ it has to reach $1$ before $7R_n$. So $\sum_{n\le k}\PP(V_n)\ge c\log k$ and $\sum_{n,m\le k}\PP(V_n\cap V_m)\le C(\log k)^2$. By the Kochen--Stone lemma infinitely many $V_n$ happen with positive probability.
+
+\paragraph{Zero or one.} Let $Z_t$ be the event that for each $\delta>0$ the trace $X[0,t]$ has a gap inside $(0,\delta)$ whose left end has a word class outside $\W$. If $t_1<t_2$ and $c<t_1$ is a cut time of $X[0,t_2]$, then $X[0,t_1]$ and $X[0,t_2]$ have the same cut times below $c$, since the path after $c$ does not meet $X[0,c)$. So $Z_{t_2}\subset Z_{t_1}$, and in the same way $Z_t$ happens if $t<h(1)$ and infinitely many $V_n$ happen. By scaling $\PP(Z_t)$ does not depend on $t$. The $Z_t$ increase as $t\to0$, and their union belongs to the germ field at time $0$ and has positive probability. By Blumenthal's law it has probability $1$. So $\PP(Z_1)=1$. The same argument with ``a cut time'' in place of ``a gap with a word class outside $\W$'' proves Lemma~\ref{cut}(c) at $0$, and at $T$ by reversal; it uses only (A) and Lemmas~\ref{cut}(a) and \ref{ends}.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Let $\W$ consist of the extra class and the word classes at all ends of beads of $X'[0,1]$. It is countable. For almost every fixed $X'$, almost surely $X[0,1]$ has a bead with an end whose word class is not in $\W$. A homeomorphism $X[0,1]\to X'[0,1]$ would map this bead to a bead and its ends to ends (Lemma~\ref{bead}(c)), and the word class would be the same (Lemma~\ref{top}). The set of pairs of homeomorphic compact sets is analytic, hence measurable for the completed product law, so the theorem follows by Fubini.
+\end{proof}
+
+\begin{thebibliography}{99}\footnotesize\setlength{\itemsep}{0pt}\setlength{\parsep}{1pt}
+\bibitem{BB} R. Bass, K. Burdzy, \emph{Cutting Brownian paths}, Mem. Amer. Math. Soc. 657 (1999).
+\bibitem{BT} M. Bonk, H. Tran, \emph{The continuum self-similar tree}, arXiv:1803.09694.
+\bibitem{Bu} K. Burdzy, \emph{Cut points on Brownian paths}, Ann. Probab. 17 (1989), 1012--1036.
+\bibitem{BuP} K. Burdzy, \emph{My favorite open problems}, Problem 2, \url{https://sites.math.washington.edu/~burdzy/open_mathjax.php}.
+\bibitem{CLM} G. Cai, W.-B. Li, T. Mesikepp, \emph{Quasisymmetric geometry of low-dimensional random spaces}, arXiv:2412.06366.
+\bibitem{CH} D. Croydon, B. Hambly, \emph{Self-similarity and spectral asymptotics for the continuum random tree}, Stochastic Process. Appl. 118 (2008), 730--754.
+\bibitem{Ku} K. Kuratowski, \emph{Topology}, Vol. II, Academic Press, 1968.
+\bibitem{La} G. Lawler, \emph{Hausdorff dimension of cut points for Brownian motion}, Electron. J. Probab. 1 (1996), no. 2.
+\bibitem{LSW} G. Lawler, O. Schramm, W. Werner, \emph{The dimension of the planar Brownian frontier is $4/3$}, arXiv:math/0010165.
+\bibitem{LSW3} G. Lawler, O. Schramm, W. Werner, \emph{Values of Brownian intersection exponents III: Two-sided exponents}, arXiv:math/0005294.
+\bibitem{Ma} B. Mandelbrot, \emph{The Fractal Geometry of Nature}, Freeman, 1982.
+\bibitem{Wh} G. Whyburn, \emph{Analytic Topology}, Amer. Math. Soc., 1942.
+\bibitem{Ye} S. Yearwood, \emph{The topology of SLE$_\kappa$ is random for $\kappa>4$}, Electron. J. Probab. 27 (2022), arXiv:2109.08277.
+\end{thebibliography}
+
+\end{document}
