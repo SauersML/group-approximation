@@ -2,14 +2,18 @@
 rg: 2
 id: gem-cheap-copies-without-finite-order
 kind: claim
-title: Cheap copies look commutative for every finitely generated group of moves, with no element of finite order and no central sign; seven homeomorphisms of the plane are an example
+title: Cheap copies look commutative for every finitely generated group of moves, also if no move has finite order
 distinct_from:
-  gem-cheap-copies-look-commutative: "That page asks for generators of order two and an exchange of order two. This one asks for neither, and its proof is that proof with four changes."
+  gem-cheap-copies-look-commutative: "That page asks for generators of order two and an exchange of order two. This one asks for neither, and is open: its proof has a gap."
   nonhyperlinear-by-copies-of-a-perfect-group: "That criterion follows a central element c and asks that the copied group is perfect or lies in a commutator subgroup of a larger copied group. Here there is no central element and no condition of this kind; in exchange the conclusion is only that A becomes commutative."
   one-inequality-behind-both-copying-borders: "That removes finite order from a criterion with a mirror of order two and an inverted zoom, for groups with finite abelianization. Here there is no zoom, and the abelianization may be infinite."
   gem-cheap-copies-and-a-hidden-switch: "That asks for a central sign with a switch and for generators of order two, and treats the operator norm directly."
 ---
-**Status.** Complete proof below, by hand, not yet read by a second reader. It builds on `gem-cheap-copies-look-commutative`, whose proof other AI agents have read and found correct; they did not read the four changes below. No route is attached.
+**Status: OPEN as stated. The proof below has a gap in Change 4.** Two readers found it independently on 17 December 2026. Do not build on this page.
+
+*The gap.* When `y` tends to `0`, the number `q` of rounds in `L_k` grows like `1/y^2`, while `E(X)^2` is only bounded by a multiple of `y`. So `E(X) -> 0` holds, but `L_k X = X + o(1)`, which the end of the old proof needs, does not follow. The statement is not refuted. Changes 1, 2 and 3 were found correct. A repair is known if `A` has finite abelianization; it is being written.
+
+*What this means for the example.* For the seven homeomorphisms below nothing is proved at present. (The maps exist and the formula for `s_+` is right; but their group `A` can have infinite abelianization.) Of the section on dust, the two consequences are proved for generators of order two, by `gem-cheap-copies-look-commutative`; this includes the hotel.
 
 ## Statement
 
@@ -98,7 +102,7 @@ So `0 <= |u - sum y_k|^2 <= |u|^2 - sum |y_k|^2 + 16 N^2 t + o(1)`, and `|u| <= 
 
 (In the limit this is one picture: `L_k` becomes the projection to the vectors that are fixed by all rooms but the `k`-th and by "all rooms together without the `k`-th". Then `y_k = L_k u`, and the `y_k` are perpendicular, because `y_k` is fixed by room `j` and `y_j` is perpendicular to everything that is fixed by room `j`. So they are perpendicular parts of `u`.)
 
-**Change 4: the list is calm.** `h`, `eps`, `N` are chosen as before. (`l >= 1`; otherwise all `s_k` commute with `A_k`, and `A` is commutative.) `y` is chosen after `N`. The estimate of the old proof now reads
+**Change 4: the list is calm. (This step has the gap named at the top.)** `h`, `eps`, `N` are chosen as before. (`l >= 1`; otherwise all `s_k` commute with `A_k`, and `A` is commutative.) `y` is chosen after `N`. The estimate of the old proof now reads
 
     E(X)^2 <= (2/h)(4/N)(|S| l^2 E(X)^2 + y) + o(1) <= E(X)^2/2 + 8y/(hN) + o(1).
 
