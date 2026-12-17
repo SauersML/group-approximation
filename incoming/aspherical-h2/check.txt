@@ -1,3 +1,0 @@
-# aspherical-h2, 2026-12-16 19:09: Homotopies that are fixed on a closed set, for maps into weakly contractible spaces and into spaces with a weakly contractible covering
-GroupApproximation.Aspherical.SelfMap GroupApproximation.Aspherical.exists_extension_of_homotopy GroupApproximation.Aspherical.map_homotopic_refl_of_extension
-GroupApproximation.Aspherical.RelHomotopy GroupApproximation.Aspherical.exists_push GroupApproximation.Aspherical.WeaklyContractible.exists_extension_of_nbhd GroupApproximation.Aspherical.WeaklyContractible.homotopicRel_of_nbhd GroupApproximation.Aspherical.WeaklyContractible.homotopicRel GroupApproximation.Aspherical.exists_lift_of_null GroupApproximation.Aspherical.homotopicRel_of_loops
