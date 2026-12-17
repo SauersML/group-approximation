@@ -9,6 +9,8 @@ distinct_from:
   universal-fp-group-embeds-in-an-rp-fp3-group: that asks for one recursively presented homological host of a universal group; this is the homotopical statement about all finitely presented groups, equivalent to it through Theorem A of Fournier-Facio--Zaremsky
 ---
 
+**ESTABLISHED (2026-12-16)** by `f3-hosts-for-fp-groups-from-type-fn-plus-1-hosts`. One group of type `F_∞` contains every finitely presented group: OpenAI, [*A universal group of type F∞*](https://github.com/openai/math/tree/main/preprints/A-universal-group-of-type-F-infinity-September-23-2026), 23 September 2026, Theorem 1.1. That group is itself finitely presented, so it is a universal finitely presented group of type `F_∞`. For type `F_3` there is also a proof by L. Bartholdi and R. Mikhailov, [arXiv:2609.37562v2](https://arxiv.org/abs/2609.37562v2), 8 October 2026, Theorem B: for every `n ≥ 2` one group of type `F_n` contains every recursively presented group. Their first version is of 29 September 2026; they say that it was completed before OpenAI's result, which was released on 6 October 2026. Both are preprints; the proofs were not checked here. What follows was written before we knew this.
+
 Every finitely presented group admits an injective homomorphism into a group
 of type `F_3`.
 

@@ -7,6 +7,8 @@ distinct_from:
   ffz-rp-fpn-embedding-gives-fp-fn-embedding: that is the implication from recursively presented FP_n hosts to F_n hosts at every level n; this is the hypothesis of that implication at n = 3, reduced to a single universal group
 ---
 
+**ESTABLISHED (2026-12-16)** by `universal-rp-fp3-host-from-f3-hosts-for-fp-groups`. One group of type `F_∞` contains every finitely presented group: OpenAI, [*A universal group of type F∞*](https://github.com/openai/math/tree/main/preprints/A-universal-group-of-type-F-infinity-September-23-2026), 23 September 2026, Theorem 1.1. It is finitely presented, so it is a recursively presented host of type `FP_3`. Theorem B of L. Bartholdi and R. Mikhailov, [arXiv:2609.37562v2](https://arxiv.org/abs/2609.37562v2), 8 October 2026, is also enough: for every `n ≥ 2` one group of type `F_n` contains every recursively presented group. Their first version is of 29 September 2026; they say that it was completed before OpenAI's result, which was released on 6 October 2026. Their Theorem A says that every countable group embeds in a group of type `FP_n`, for every `n ≥ 2` (`countable-groups-embed-in-type-fp-n-groups`); with `n = 3` it answers Question 1.4 below with yes. These are preprints; the proofs were not checked here. What follows was written before we knew this.
+
 Let `U` be a universal finitely presented group: `U` is finitely presented
 and contains a copy of every finitely presented group (Higman, *Subgroups of
 finitely presented groups*, Proc. Roy. Soc. London Ser. A 262 (1961)). The
