@@ -11,6 +11,8 @@ title: "Schanuel's conjecture holds: m complex numbers linearly independent over
 
 The list also names: `e, pi, log pi, e^pi, pi^e` are jointly algebraically independent; the four exponentials conjecture holds, also in its strong form; and, by a theorem of Macintyre and Wilkie, the first-order theory of the real exponential field is decidable.
 
+This last point answers **Tarski's exponential function problem** with yes. A. Tarski asked whether the theory of the real numbers with exponentiation is decidable. A. Macintyre and A. Wilkie (*On the decidability of the real exponential field*, 1996) proved that it is, if Schanuel's conjecture holds for real numbers.
+
 The statement is taken from OpenAI's list of papers, not from the paper itself.
 
 Source: OpenAI, *Schanuel's conjecture*, 11 December 2026, https://github.com/openai/math/tree/main/preprints/Schanuels-conjecture-December-11-2026
