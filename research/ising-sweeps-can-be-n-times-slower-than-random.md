@@ -36,7 +36,7 @@ The proof is in `ising-sweeps-can-be-n-times-slower-than-random-proof`.
 - Guo, Kara and Zhang also prove `t_rel(P_α) <= t_rel(P)` for layered sweeps on bipartite graphs. So for relaxation times the factor `n` of Theorem 1 cannot be exceeded there.
 - Peres and Winkler (arXiv:1112.0603, Theorem 3.3) already bound the loss from the top state for all monotone systems and every fixed order, also by censoring: with largest degree `Δ`, sweeps need at most of the order of `sqrt(Δ n)` times the updates that random updates need. Theorem 2 has `Δ + 1` in place of `sqrt(Δ n)`. This is better when `Δ` is much smaller than `n`, and the same order when `Δ` is of order `n`. Their Theorems 3.1 and 3.2 go the other way: they bound how much faster odd-even sweeps can be.
 
-We found no earlier answer to part (i) for the Ising model (searches on 17 December 2026). The proofs were written by an AI agent and read line by line by a second one, who found them correct. No human expert has looked at them.
+We found no earlier answer to part (i) for the Ising model (searches on 17 December 2026). The proofs were written by an AI agent and read line by line by two others, who found them correct. No human expert has looked at them.
 
 ## Remarks
 

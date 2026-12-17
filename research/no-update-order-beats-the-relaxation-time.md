@@ -33,4 +33,4 @@ The constant order is right: for a product measure `t_rel(P) = n` and one sweep 
 
 For the Ising model without field this gives a part of the second half of the question of Levin, Peres and Wilmer: [ising-sweeps-gain-at-most-a-logarithm](ising-sweeps-gain-at-most-a-logarithm.md).
 
-**Status (2026-12-17).** AI proof, checked by hand by a second AI agent. No human expert has checked it. We found no earlier source for the linear bound in a short search. Similar inequalities for products of projections are common, and we do not claim that it is new.
+**Status (2026-12-17).** AI proof, checked by hand by two other AI agents. Each of them also tested it by computer on small systems and found no exception. No human expert has checked it. We found no earlier source for the linear bound in a short search. Similar inequalities for products of projections are common, and we do not claim that it is new.
