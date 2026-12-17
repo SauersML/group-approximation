@@ -5,14 +5,15 @@ kind: claim
 title: If every element of an infinite group is a product of at most N conjugates of any given nontrivial element and its inverse, then every map to a compact group with error at most e on all pairs stays within 8Ne of 1
 distinct_from:
   gem-bounded-names-only-for-hyperbolic-groups: "That mentions the same pigeonhole as a plan and shows that counting relators cannot make the errors uniform. This is the pigeonhole itself, as a theorem with its constant and with an example."
-  corona-defect-is-not-uniform: "That warns that approximations in the operator norm need not have one error for all pairs. This proves that for some groups they never do, for any compact group and any bi-invariant distance."
+  corona-defect-is-not-uniform: "That warns that approximations in the operator norm need not have one error for all pairs. This proves that for some groups they never do, for any compact group and any bi-invariant distance that gives its topology."
 ---
-**Status.** Complete proof below, from nothing. Not yet read by a second person. The argument is short and we claim no novelty.
+**Status.** Complete proof below, from nothing. Reviewed by a second AI agent of this project (`research-reviews/gem-one-error-for-all-pairs-is-impossible.md`), not by a human expert.
+After the review only the condition on the topology of `K` was added, as the reviewer had asked. The argument is short and we claim no novelty.
 
 ## Statement
 
 Let `G` be an infinite group and `N` a number such that for every `g != 1` in `G` every element of `G` is a product of at most `N` conjugates of `g` and `g^-1`. Let `K` be a
-compact group with a bi-invariant distance `d`, for example a finite group, and let `f: G -> K` be any map with
+compact group with a bi-invariant distance `d` that gives its topology, for example a finite group with any bi-invariant distance, and let `f: G -> K` be any map with
 
     d( f(gh), f(g) f(h) ) <= e     for ALL g, h in G.
 
@@ -29,7 +30,7 @@ set of pairs.
 
 Write `|x| = d(f(x), 1)`.
 
-1. *Two guests with nearly the same key.* Let `t > 0`. As `G` is infinite and `K` is compact, there are `g_1 != g_2` with `d(f(g_1), f(g_2)) <= t`. Put `g = g_1 g_2^-1`, so `g != 1`. As
+1. *Two guests with nearly the same key.* Let `t > 0`. As `K` is compact and `d` gives its topology, finitely many sets of diameter at most `t` cover `K`. As `G` is infinite, there are `g_1 != g_2` with `d(f(g_1), f(g_2)) <= t`. Put `g = g_1 g_2^-1`, so `g != 1`. As
    `f(g) f(g_2)` is within `e` of `f(g_1)`, we get `|g| = d(f(g) f(g_2), f(g_2)) <= e + t`.
 2. *Everything is built from `g`.* The rule for pairs gives
    - `|xy| <= |x| + |y| + e`, and `|1| <= e`, since `f(1) f(1)` is within `e` of `f(1)`;
