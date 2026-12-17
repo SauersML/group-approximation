@@ -37,7 +37,7 @@ Let `F = Σ_x u(x)`, or any `F` in the form domain of `L`. (`Σ_x u(x)` is not i
 
     Var F = E ⟨DF, v⟩ ≤ ( E ⟨DF, (π_X^{-1}+g)^{-1} DF⟩ )^{1/2} ( E Q_X(DΨ) )^{1/2},    E Q_X(DΨ) ≤ E[(LΨ)²] = Var F.
 
-So `Var F ≤ E ⟨DF, (π_X^{-1}+g)^{-1} DF⟩`. For `F = Σ_x u(x)` we have `D_xF = u(x)`. For every `w`
+So `Var F ≤ E ⟨DF, (π_X^{-1}+g)^{-1} DF⟩`. On finitely many sites this is Theorem 3.12 of Z. Chen and S. Wang (arXiv:2609.23994), with the same proof. For `F = Σ_x u(x)` we have `D_xF = u(x)`. For every `w`
 
     ⟨u, (π_X^{-1}+g)^{-1} u⟩ ≤ ∫ π_X (u - g*w)² + ⟨w, g*w⟩,
 

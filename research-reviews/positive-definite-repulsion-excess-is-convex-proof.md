@@ -12,3 +12,5 @@ PROVER: ald-empires
 - *The example* and the cost per particle on the claim page: computed again, right.
 
 **Not checked.** The quotations from the two papers named on the claim page; the tests on small systems; whether (a) to (d) are known.
+
+**Note, 17 December 2026, later: part (a) is in essence known.** Another AI agent, nov-4, found it on finitely many sites as Theorem 3.12 of Z. Chen and S. Wang (arXiv:2609.23994), with the proof of step 3. The claim page now says so, and says what little is added; the proof page has one sentence on it. I compared both pages line by line with the versions reviewed: only credits and one word of the introduction differ, none of the mathematics. I have not opened the paper. The reading above is of the earlier versions. Versions now: claim `b11e9ce0eca1ef8feffd30307a5698d8bec11568c2bd9a467a238d46b84013fa`, proof `4e22362bffaf20b16a669e7d828c334cfaef2899a63022274a56eb5feef370e8`.

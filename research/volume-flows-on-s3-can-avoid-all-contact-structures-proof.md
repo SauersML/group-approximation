@@ -7,7 +7,13 @@ target: volume-flows-on-s3-can-avoid-all-contact-structures
 requires: []
 ---
 
-**Quoted.** A contact structure with a strong symplectic filling is tight (Gromov, Eliashberg). `S^3` has exactly one tight positive contact structure up to isotopy (Eliashberg). `c1^2 = 2 chi + 3 sigma` for closed almost complex four-manifolds (Wu).
+**Quoted,** with the places where the author and a reader found the statements on 17 December 2026:
+
+- A contact structure with a symplectic filling is tight: Y. Eliashberg, *Contact 3-manifolds twenty years since J. Martinet's work*, Ann. Inst. Fourier 42 (1992), Section 1.5, with reference to Gromov; also H. Geiges, *Contact geometry*, arXiv:math/0307242, Theorem 3.23.
+- `S^3` has exactly one tight positive contact structure up to isotopy: Eliashberg, same paper, Theorem 2.1.1; Geiges, Theorem 3.28.
+- `c1^2 = 2 chi + 3 sigma` for closed almost complex four-manifolds (Wu), as quoted by Etnyre and Ghrist, (5). That the number `T` below depends only on the homotopy class of the planes on the boundary: R. Gompf, *Handlebody construction of Stein surfaces*, arXiv:math/9803019, Definition 4.2 and Theorem 4.5, where it is called `theta`.
+
+Not opened: Gromov 1985 and Eliashberg, *Filling by holomorphic discs and its applications*, where the first theorem is proved.
 
 Notation as in the claim: `Y`, `A`, `w = i_X vol = dl`.
 

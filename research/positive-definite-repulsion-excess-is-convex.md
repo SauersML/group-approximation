@@ -5,7 +5,7 @@ kind: claim
 title: "For a classical gas with positive definite repulsion, the free energy beyond mean field is a convex functional of the density, and the gas never answers an outer field more strongly than mean field says"
 ---
 
-**In plain words.** Mean-field theory replaces the forces between particles by an average force. That is usually an approximation. For a class of soft repulsive gases we show that it is a rigorous bound, at every density: it overestimates how strongly the gas reacts, and it underestimates what it costs to disturb a pattern. So stability proved in mean field, against disturbances of any size, carries over to the true gas.
+**In plain words.** Mean-field theory replaces the forces between particles by an average force. That is usually an approximation. For a class of soft repulsive gases it is a rigorous bound, at every density: it overestimates how strongly the gas reacts, and it underestimates what it costs to disturb a pattern. So stability proved in mean field, against disturbances of any size, carries over to the true gas.
 
 ## Claim
 
@@ -33,7 +33,8 @@ It is a tool for `a-radial-pair-potential-has-a-crystal`. There a crystal has to
 
 ## What was known
 
-* The case `u` arbitrary with the weaker bound `Var ≤ ∫ ρ u²` follows from the spectral gap of Y. Kondratiev, T. Kuna and N. Ohlerich, as stated in A. Göbel, M. Jenssen, M. Michelen, M. Pappik, W. Perkins and L. Schiller (arXiv:2606.28009, Theorem 1.12 and Lemma 2.5). The identity in step 1 of our proof is the one behind such gaps. The same paper (Corollary 1.3) shows that such a gas in `R^d` has no phase transition at any activity if `φ` decays exponentially, as in the example.
-* (a) is an inequality of Brascamp-Lieb type. We have not yet searched for earlier work on (a) to (d).
+* The case `u` arbitrary with the weaker bound `Var ≤ ∫ ρ u²` follows from the spectral gap of Y. Kondratiev, T. Kuna and N. Ohlerich (arXiv:1103.5079, Theorem 3.4 and Section 4.3), as stated in A. Göbel, M. Jenssen, M. Michelen, M. Pappik, W. Perkins and L. Schiller (arXiv:2606.28009, Theorem 1.12 and Lemma 2.5). The identity in step 1 of our proof is the one behind such gaps. The same paper (Corollary 1.3) shows that such a gas in `R^d` has no phase transition at any activity if `φ` decays exponentially, as in the example.
+* **(a) is in essence known.** On finitely many sites, with the state-dependent activity `π_X` in place of the density `ρ`, it is Theorem 3.12 of Z. Chen and S. Wang, *High-Dimensional Ultra-Log-Concave Distributions* (arXiv:2609.23994, September 2026), a discrete Brascamp-Lieb inequality. Their matrix `K_n` is `1/π + g` for a gas with a pair potential, and their proof is the one in step 3. Their Corollary 3.15 is the bound for the covariance. What is added here is short: the bound is concave in `π`, so `π` may be replaced by its mean `ρ`; and the proof is written out for the continuum.
+* (b), (c) and (d) follow from (a) through the Legendre transform. We have not found them stated in earlier work so far; the search is not finished.
 
 One AI agent wrote the proof. Another one read it line by line, found it correct, and supplied part (c) and step 4, which the first one checked. It has not been checked by computer; (a), (b) and (c) were tested on small systems summed exactly.
