@@ -17,7 +17,6 @@ and no clock of the box leads out of this set (`Tidy.move`).
 set_option autoImplicit false
 
 open Finset
-open scoped Nat
 
 namespace GroupApproximation.Growth
 
@@ -199,21 +198,21 @@ section Sums
 variable {α : Type*} [AddCommMonoid α] [TopologicalSpace α]
 
 /-- A sum over all fronts whose terms vanish off the box is a sum over the fronts of the box. -/
-theorem tsum_tidy {φ : Front → α} (hφ : ∀ h, ¬ Tidy N h → φ h = 0) :
-    ∑' h : TidyFront N, φ h.1 = ∑' h, φ h :=
+theorem tsum_tidy {u : Front → α} (hu : ∀ h, ¬ Tidy N h → u h = 0) :
+    ∑' h : TidyFront N, u h.1 = ∑' h, u h :=
   Subtype.val_injective.tsum_eq fun h hh ↦
-    ⟨⟨h, by_contra fun ht ↦ Function.mem_support.1 hh (hφ h ht)⟩, rfl⟩
+    ⟨⟨h, by_contra fun ht ↦ Function.mem_support.1 hh (hu h ht)⟩, rfl⟩
 
-theorem summable_tidy {φ : Front → α} (hφ : ∀ h, ¬ Tidy N h → φ h = 0) :
-    (Summable fun h : TidyFront N ↦ φ h.1) ↔ Summable φ :=
-  Subtype.val_injective.summable_iff fun h hh ↦ hφ h fun ht ↦ hh ⟨⟨h, ht⟩, rfl⟩
+theorem summable_tidy {u : Front → α} (hu : ∀ h, ¬ Tidy N h → u h = 0) :
+    (Summable fun h : TidyFront N ↦ u h.1) ↔ Summable u :=
+  Subtype.val_injective.summable_iff fun h hh ↦ hu h fun ht ↦ hh ⟨⟨h, ht⟩, rfl⟩
 
 end Sums
 
 /-- The case of an integral with the weights of the box. -/
 theorem tsum_boxWeight (a b : ℝ) (f : Front → ℝ) :
     ∑' h : TidyFront N, boxWeight N a b h.1 * f h.1 = ∑' h, boxWeight N a b h * f h :=
-  tsum_tidy (φ := fun h ↦ boxWeight N a b h * f h) fun h ht ↦ by
+  tsum_tidy (u := fun h ↦ boxWeight N a b h * f h) fun h ht ↦ by
     change boxWeight N a b h * f h = 0
     rw [boxWeight_of_not_tidy a b ht, zero_mul]
 

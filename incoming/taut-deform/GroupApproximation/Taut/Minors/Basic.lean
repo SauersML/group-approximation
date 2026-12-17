@@ -20,7 +20,9 @@ variable {E F G : Type*}
   [NormedAddCommGroup F] [NormedSpace ℝ F]
   [NormedAddCommGroup G] [NormedSpace ℝ G]
 
-theorem minorNorm_nonneg (k : ℕ) (A : E →L[ℝ] F) : 0 ≤ minorNorm k A := norm_nonneg _
+theorem minorNorm_nonneg (k : ℕ) (A : E →L[ℝ] F) : 0 ≤ minorNorm k A := by
+  unfold minorNorm
+  exact norm_nonneg _
 
 /-- The norm of a pulled back form. -/
 theorem norm_pullback_le (k : ℕ) (A : E →L[ℝ] F) (ω : F [⋀^Fin k]→L[ℝ] ℝ) :
@@ -161,8 +163,9 @@ theorem minorNorm_comp_isometry (k : ℕ) (A : F →L[ℝ] G) (e : E ≃ₗᵢ[�
           (mul_le_of_le_one_right (minorNorm_nonneg _ _) (minorNorm_le_one h2))
 
 /-- `minorNorm k A` depends continuously on `A`. -/
-theorem continuous_minorNorm (k : ℕ) : Continuous fun A : E →L[ℝ] F => minorNorm k A :=
-  continuous_norm.comp ContinuousAlternatingMap.continuous_compContinuousLinearMapCLM
+theorem continuous_minorNorm (k : ℕ) : Continuous fun A : E →L[ℝ] F => minorNorm k A := by
+  unfold minorNorm
+  exact continuous_norm.comp ContinuousAlternatingMap.continuous_compContinuousLinearMapCLM
 
 section Mixed
 
@@ -200,8 +203,6 @@ theorem abs_piecewise_le [Fintype ι] (ω : F [⋀^ι]→ₗ[ℝ] ℝ) (A : E �
   have e : fixOutside ω s v (fun i => A (x i)) = ω (s.piecewise (fun i => A (x i)) v) := by
     rw [fixOutside_apply]
     congr 1
-    funext l
-    by_cases hl : l ∈ s <;> simp [hl]
   rw [e, Finset.prod_coe_sort s fun i => ‖x i‖] at h
   exact h
 

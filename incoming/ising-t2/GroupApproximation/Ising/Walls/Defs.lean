@@ -1,4 +1,4 @@
-import Mathlib
+import Mathlib.Data.Set.Card
 
 /-!
 # Interfaces and walls: definitions, and the statements between the three parts

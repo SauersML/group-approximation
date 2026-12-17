@@ -62,16 +62,15 @@ theorem sizeOfGrowth_of (h1 : EquilibriumSqueeze) (h2 : SizeFromJ) (h3 : Varianc
   have hN1 : N₁ ≤ N := (le_max_left _ _).trans hN
   have hN2 : N₂ ≤ N := (le_max_right _ _).trans hN
   have hN0 : 0 < N := hN₂.trans_le hN2
-  obtain ⟨h8, h9⟩ := h6 N hN1 (above 0) (above (T / 2)) (isTest_above 0) (isTest_above (T / 2))
+  have h9 :=
+    (h6 N hN1 (above 0) (above (T / 2)) (isTest_above 0) (isTest_above (T / 2))).2
   have e : ∑ x ∈ ({0} : Finset ℤ), √|(x : ℝ)| = 0 := by simp
   rw [e] at h9
   have h10 := h2 N m c k T hN0 hc hk hT0
-  have h11 := h2 N m c 0 T hN0 hc le_rfl hT0
   have h12 := h2 N m c' 0 T hN0 hc' le_rfl hT0
   have h13 : boxSize N (grow N m 0 0 c' 0) T ≤ √(1 + 2 * c') * C * T ^ (1 / 3 : ℝ) :=
     h7 N m hN2 c' hc'
   have h14 : 1 ≤ T ^ (1 / 3 : ℝ) := Real.one_le_rpow hT (by norm_num)
-  refine ⟨by linarith [h10.1, h11.2], ?_⟩
   have h15 : boxSize N (grow N m 0 0 c k) T ≤ 5 * boxSize N (grow N m 0 0 c' 0) T + 12 := by
     linarith [h10.2, h12.1]
   calc boxSize N (grow N m 0 0 c k) T

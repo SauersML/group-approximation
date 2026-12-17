@@ -1,4 +1,4 @@
-# taut-minors, 2026-12-17T19:33Z: Rigidity: norms of minors, Lemma 2 and the bound (6.1)
+# taut-minors, 2026-12-17T20:10Z: Rigidity: norms of minors, Lemma 2 and the bound (6.1)
 GroupApproximation.Taut.Minors.Basic GroupApproximation.Taut.minorsOfProduct GroupApproximation.Taut.minorsOfSum GroupApproximation.Taut.continuous_minorNorm GroupApproximation.Taut.minorNorm_isometry_comp GroupApproximation.Taut.minorNorm_comp_isometry
 GroupApproximation.Taut.Minors.Frames GroupApproximation.Taut.minorsInFrames GroupApproximation.Taut.topMinor
 GroupApproximation.Taut.Minors.LemmaTwo GroupApproximation.Taut.lemmaTwo GroupApproximation.Taut.lemmaTwoForDerivatives GroupApproximation.Taut.deformationBound

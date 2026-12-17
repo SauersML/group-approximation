@@ -123,6 +123,7 @@ theorem IsTypical.mono {m r s : ℝ} {𝒥 : Finset (Finset (Walls.Cell k))}
 theorem remove_mem (hk : 2 ≤ k) (hS : Sizes k L H L Q) {C : ℝ}
     {𝒥 : Finset (Finset (Walls.Cell k))} (hU : U ∈ typicalInterfaces C L 𝒥 (cylinder Q H H))
     (hG : G ∈ groupsOf U) : remove U G ∈ typicalInterfaces C L 𝒥 (cylinder Q H H) := by
+  classical
   obtain ⟨h₁, h₂⟩ := mem_typicalInterfaces.1 hU
   refine mem_typicalInterfaces.2 ⟨capped_remove hk hS h₁ hG, h₂.mono (fun A hA ↦ ?_)
     fun A hA ↦ excess_nonneg (isAllowed_of_mem hk hS h₁ hA)⟩
@@ -360,8 +361,8 @@ theorem fewGroups_of_sums {X C : Type*} (S : Typical.Setting X C) {b : ℝ}
     rw [Finset.sum_filter] at h
     refine le_trans (le_of_eq (Finset.sum_congr rfl fun G _ ↦ ?_)) h
     by_cases hG : S.around u G
-    · rw [if_pos hG, if_pos hG]
-    · rw [if_neg hG, if_neg hG]
+    · rw [if_pos hG]
+    · rw [if_neg hG]
 
 /-- **Few groups.**  For large `b` the numbers `exp (-(b / 2 * m))`, where `m` is the excess of a
 group, add up to at most `1` over all groups near a given cell, and over all groups around it. -/
@@ -401,6 +402,7 @@ noncomputable def allGroups (M : ℕ) (Λ : Finset (Site (k + 1))) :
     Finset (Finset (Walls.Cell k → Walls.Col)) :=
   (capped M Λ).biUnion groupsOf
 
+open scoped Classical in
 theorem mem_allGroups {Λ : Finset (Site (k + 1))} :
     G ∈ allGroups M Λ ↔ ∃ U ∈ capped M Λ, G ∈ groupsOf U := by
   unfold allGroups

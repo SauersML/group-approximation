@@ -117,6 +117,14 @@ theorem tail_slide (g : Site D → ℤ) (b : Bond (D + 1)) :
     Fin.tail (slide g b).1 = Fin.tail b.1 :=
   tail_vert _ _
 
+/-- The plaquettes in `P` over the cells of `Q`. -/
+abbrev over (Q : Finset (Site D)) (P : Finset (Bond (D + 1))) : Finset (Bond (D + 1)) :=
+  P.filter fun p : Bond (D + 1) ↦ (Fin.tail p.1 : Site D) ∈ Q
+
+/-- The plaquettes in `P` over the other cells. -/
+abbrev off (Q : Finset (Site D)) (P : Finset (Bond (D + 1))) : Finset (Bond (D + 1)) :=
+  P.filter fun p : Bond (D + 1) ↦ (Fin.tail p.1 : Site D) ∉ Q
+
 /-- Away from `Q` a visible plaquette of `τ₀` becomes, shifted, a visible plaquette of `τ`. -/
 theorem slide_visible (hD : 1 ≤ D) (h : Shifted (↑Q) g τ₀ τ) (hΛB : ∀ x ∈ Λ, Fin.tail x ∈ B)
     (hBΛ : ∀ x : Site (D + 1), Fin.tail x ∈ B → |x 0 - ℓ| ≤ r → x ∈ Λ) (hg : ∀ v, |g v| ≤ T)
@@ -162,8 +170,7 @@ theorem visible_out (hD : 1 ≤ D) (h : Shifted (↑Q) g τ₀ τ) (hΛB : ∀ x
     (hBΛ : ∀ x : Site (D + 1), Fin.tail x ∈ B → |x 0 - ℓ| ≤ r → x ∈ Λ) (hg : ∀ v, |g v| ≤ T)
     (hs₀ : ∀ p ∈ visible Λ τ₀, |p.1 0 - ℓ| ≤ s) (hs : ∀ p ∈ visible Λ τ, |p.1 0 - ℓ| ≤ s)
     (hr : s + T + 1 ≤ r) :
-    (visible Λ τ).filter (fun p ↦ Fin.tail p.1 ∉ Q) =
-      ((visible Λ τ₀).filter fun p ↦ Fin.tail p.1 ∉ Q).image (slide g) := by
+    off Q (visible Λ τ) = (off Q (visible Λ τ₀)).image (slide g) := by
   refine Finset.ext fun p ↦ ⟨fun hp ↦ ?_, fun hp ↦ ?_⟩
   · have hp' := Finset.mem_filter.1 hp
     have hg' : ∀ v, |(-g) v| ≤ T := fun v ↦ by
@@ -173,13 +180,13 @@ theorem visible_out (hD : 1 ≤ D) (h : Shifted (↑Q) g τ₀ τ) (hΛB : ∀ x
     have h₂ : slide g (slide (-g) p) = p := by
       have h₃ := slide_neg (-g) p
       rwa [neg_neg] at h₃
-    have h₃ : Fin.tail (slide (-g) p).1 ∉ Q := by
+    have h₃ : (Fin.tail (slide (-g) p).1 : Site D) ∉ Q := by
       rw [tail_slide]
       exact hp'.2
     exact Finset.mem_image.2 ⟨slide (-g) p, Finset.mem_filter.2 ⟨h₁, h₃⟩, h₂⟩
   · obtain ⟨q, hq, e⟩ := Finset.mem_image.1 hp
     have hq' := Finset.mem_filter.1 hq
-    have h₃ : Fin.tail (slide g q).1 ∉ Q := by
+    have h₃ : (Fin.tail (slide g q).1 : Site D) ∉ Q := by
       rw [tail_slide]
       exact hq'.2
     rw [← e]
@@ -232,37 +239,37 @@ theorem loss_le_of_shifted (hD : 1 ≤ D) (hβ : 4 ≤ β) {A : ℝ} (hA₀ : 0 
   have hloss : ∀ P : Finset (Bond (D + 1)), loss β Q n P = ∑ p ∈ P, w (Fin.tail p.1) :=
     fun P ↦ Finset.sum_congr rfl fun p _ ↦ (hw _).symm
   have hsplit : ∀ (P : Finset (Bond (D + 1))) (f : Bond (D + 1) → ℝ), ∑ p ∈ P, f p =
-      ∑ p ∈ P.filter (fun p ↦ Fin.tail p.1 ∈ Q), f p +
-        ∑ p ∈ P.filter (fun p ↦ Fin.tail p.1 ∉ Q), f p :=
-    fun P f ↦ (Finset.sum_filter_add_sum_filter_not P _ f).symm
+      ∑ p ∈ over Q P, f p + ∑ p ∈ off Q P, f p :=
+    fun P f ↦ (Finset.sum_filter_add_sum_filter_not P
+      (fun p : Bond (D + 1) ↦ (Fin.tail p.1 : Site D) ∈ Q) f).symm
   have hone : ∀ P : Finset (Bond (D + 1)), (P.card : ℝ) =
-      ∑ p ∈ P.filter (fun p ↦ Fin.tail p.1 ∈ Q), (1 : ℝ) +
-        ∑ p ∈ P.filter (fun p ↦ Fin.tail p.1 ∉ Q), (1 : ℝ) := by
+      ∑ _p ∈ over Q P, (1 : ℝ) + ∑ _p ∈ off Q P, (1 : ℝ) := by
     intro P
-    refine Eq.trans ?_ (hsplit P fun _ ↦ 1)
-    rw [Finset.sum_const, nsmul_eq_mul, mul_one]
+    have e : (P.card : ℝ) = ∑ _p ∈ P, (1 : ℝ) := by
+      rw [Finset.sum_const, nsmul_eq_mul, mul_one]
+    exact e.trans (hsplit P fun _ ↦ 1)
   have hinj : Function.Injective (slide g) := fun a b e ↦ by
     rw [← slide_neg g a, e, slide_neg]
   have hout := visible_out hD h hΛB hBΛ hg hs₀ hs hr
   have hmove : ∀ f : Site D → ℝ,
-      ∑ p ∈ (visible Λ τ).filter (fun p ↦ Fin.tail p.1 ∉ Q), f (Fin.tail p.1) =
-        ∑ p ∈ (visible Λ τ₀).filter (fun p ↦ Fin.tail p.1 ∉ Q), f (Fin.tail p.1) := by
+      ∑ p ∈ off Q (visible Λ τ), f (Fin.tail p.1) =
+        ∑ p ∈ off Q (visible Λ τ₀), f (Fin.tail p.1) := by
     intro f
     rw [hout]
     refine (Finset.sum_image hinj.injOn).trans ?_
     exact Finset.sum_congr rfl fun p _ ↦ congrArg f (tail_slide g p)
-  have h₁ : ∑ p ∈ (visible Λ τ).filter (fun p ↦ Fin.tail p.1 ∉ Q), (1 : ℝ) =
-      ∑ p ∈ (visible Λ τ₀).filter (fun p ↦ Fin.tail p.1 ∉ Q), (1 : ℝ) := hmove fun _ ↦ 1
-  have h₂ : ∑ p ∈ (visible Λ τ).filter (fun p ↦ Fin.tail p.1 ∈ Q), w (Fin.tail p.1) ≤
-      (A + 1) * ∑ p ∈ (visible Λ τ).filter (fun p ↦ Fin.tail p.1 ∈ Q), (1 : ℝ) := by
+  have h₁ : ∑ _p ∈ off Q (visible Λ τ), (1 : ℝ) =
+      ∑ _p ∈ off Q (visible Λ τ₀), (1 : ℝ) := hmove fun _ ↦ 1
+  have h₂ : ∑ p ∈ over Q (visible Λ τ), w (Fin.tail p.1) ≤
+      (A + 1) * ∑ _p ∈ over Q (visible Λ τ), (1 : ℝ) := by
     rw [Finset.mul_sum]
     exact Finset.sum_le_sum fun p _ ↦ by
       rw [mul_one]
       exact hw₁ _
-  have h₃ : ∑ p ∈ (visible Λ τ₀).filter (fun p ↦ Fin.tail p.1 ∈ Q), (1 : ℝ) ≤
-      ∑ p ∈ (visible Λ τ₀).filter (fun p ↦ Fin.tail p.1 ∈ Q), w (Fin.tail p.1) :=
+  have h₃ : ∑ _p ∈ over Q (visible Λ τ₀), (1 : ℝ) ≤
+      ∑ p ∈ over Q (visible Λ τ₀), w (Fin.tail p.1) :=
     Finset.sum_le_sum fun p hp ↦ hw₂ _ (Finset.mem_filter.1 hp).2
-  have h₄ : 0 ≤ ∑ p ∈ (visible Λ τ₀).filter (fun p ↦ Fin.tail p.1 ∉ Q), w (Fin.tail p.1) :=
+  have h₄ : 0 ≤ ∑ p ∈ off Q (visible Λ τ₀), w (Fin.tail p.1) :=
     Finset.sum_nonneg fun p _ ↦ hw₀ _
   have h₅ := hone (visible Λ τ)
   have h₆ := hone (visible Λ τ₀)

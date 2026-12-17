@@ -910,7 +910,7 @@ noncomputable def mid (a : Site (m + 1) → ℤ → ZMod 2) (γ : Site (m + 1) �
 theorem isPath_column (a : Site (m + 1) → ℤ → ZMod 2) (γ : Site (m + 1) → ℤ)
     (R : Finset (Site (m + 1))) (x : Site (m + 1)) (lo : ℤ) (n : ℕ) :
     IsPath (mid a γ R) (state a (heights γ R x) x lo)
-      ((List.range n).map fun i ↦ (x, lo + (i : ℤ))) (state a (heights γ R x) x (lo + n)) := by
+      ((List.range n).map fun i : ℕ ↦ (x, lo + (i : ℤ))) (state a (heights γ R x) x (lo + n)) := by
   induction n with
   | zero =>
     rw [List.range_zero, List.map_nil]
@@ -941,7 +941,7 @@ theorem exists_sweep (γ : Site (m + 1) → ℤ) (lo : ℤ) (n : ℕ) (R : Finse
   · intro x R hx hmax ih
     have hmax' : ∀ v ∈ R, toLex v ≤ toLex x := hmax
     obtain ⟨L, hL, hlen, hpath⟩ := ih
-    refine ⟨L ++ (List.range n).map fun i ↦ (x, lo + (i : ℤ)), fun p hp ↦ ?_, ?_, fun a ha ↦ ?_⟩
+    refine ⟨L ++ (List.range n).map fun i : ℕ ↦ (x, lo + (i : ℤ)), fun p hp ↦ ?_, ?_, fun a ha ↦ ?_⟩
     · rcases List.mem_append.1 hp with hp | hp
       · exact ⟨Finset.mem_insert_of_mem (hL p hp).1, (hL p hp).2⟩
       · obtain ⟨i, hi, e⟩ := List.mem_map.1 hp

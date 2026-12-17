@@ -417,14 +417,12 @@ theorem far_iff_far (hk : 2 ≤ k) {R : ℤ} {φ : Cell k → Prop}
             rw [Finset.mem_insert, or_iff_right hl]
         rw [e]
         refine (ih hjs').trans (hmove _ i j N hji ?_)
-        change R < |if j ∈ s then N else x j|
         rw [if_neg hjs']
         exact hj
     haveI : Nontrivial (Fin k) := Fin.nontrivial_iff_two_le.2 hk
     obtain ⟨i, hi⟩ := exists_ne j
     have h₂ := h₁ (Finset.univ.erase j) (Finset.notMem_erase j _)
     have h₃ := hmove (fun l ↦ if l ∈ Finset.univ.erase j then N else x l) j i N hi (by
-      change R < |if i ∈ Finset.univ.erase j then N else x i|
       rw [if_pos (Finset.mem_erase.2 ⟨hi, Finset.mem_univ i⟩)]
       exact hN)
     have e : Function.update (fun l ↦ if l ∈ Finset.univ.erase j then N else x l) j N =
@@ -594,7 +592,6 @@ theorem isInterface_of_noBubble (hk : 2 ≤ k) (ha : IsConfig g a)
       exact ⟨fun h₃ ↦ Relation.ReflTransGen.trans h₃ h₂,
         fun h₃ ↦ Relation.ReflTransGen.trans h₃ h₂.symm⟩) hx₀ hx
     refine h₁.1 ?_
-    change Joined a p₀ (.hor x₀ (g x₀))
     rw [hp₀]
     exact Relation.ReflTransGen.refl
   -- the others are finitely many

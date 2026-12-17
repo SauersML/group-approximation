@@ -170,6 +170,7 @@ theorem BarycentrePair.minorNorm_inverse_le [FiniteDimensional ℝ E] {H K : E �
     have h1 := h.norm_le_two (hu (K.inverse y) (by rw [real_inner_comm, hy'])).2
     rwa [hK.self_apply_inverse] at h1
 
+omit [InnerProductSpace ℝ E₁] in
 /-- From a bound for the square of `|w| ^ 2` to a bound for `|w|`. -/
 private theorem norm_le_of_sq {w : E} {v : E₁} {s : ℝ} (hs : 0 ≤ s)
     (h : ⟪w, w⟫ ^ 2 ≤ (s * ‖v‖) ^ 2 * ‖w‖ ^ 2) : ‖w‖ ≤ s * ‖v‖ := by

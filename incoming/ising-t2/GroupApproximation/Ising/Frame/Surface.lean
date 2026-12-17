@@ -223,7 +223,6 @@ theorem cube_outside (hk : 2 ≤ k) {L : ℕ} {x : Walls.Cell k} (hx : x ∉ cub
       rw [Function.update_eq_self] at h₃
       have e : (fun j ↦ if j ∈ insert a S then 0 else x j) = Function.update y a 0 := by
         funext j
-        change (if j ∈ insert a S then (0 : ℤ) else x j) = Function.update y a 0 j
         by_cases hj : j = a
         · rw [hj, Function.update_self, if_pos (Finset.mem_insert_self a S)]
         · have hyj : y j = if j ∈ S then 0 else x j := congrFun hy j
@@ -233,7 +232,6 @@ theorem cube_outside (hk : 2 ≤ k) {L : ℕ} {x : Walls.Cell k} (hx : x ∉ cub
   have e₁ : (fun j ↦ if j ∈ Finset.univ.erase i then 0 else x j) =
       Function.update (0 : Walls.Cell k) i (x i) := by
     funext j
-    change (if j ∈ Finset.univ.erase i then (0 : ℤ) else x j) = _
     by_cases hj : j = i
     · rw [hj, Function.update_self, if_neg (Finset.notMem_erase i _)]
     · exact (if_pos (Finset.mem_erase.2 ⟨hj, Finset.mem_univ j⟩)).trans

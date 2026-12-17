@@ -223,7 +223,7 @@ theorem prob_frozen_le (hβ₀ : 0 ≤ β) (hP : ∀ x ∈ P, η x ≠ c) {E : F
     intro a b
     rw [hf, hf, hf, hf]
     exact weight_withSpins_le hβ₀ η C Λ c a b
-  have key := four_functions_theorem hf₀ hf₀ hf₀ hf₀ hlat
+  have key := four_functions_theorem f f f f hf₀ hf₀ hf₀ hf₀ hlat
     (Λ.powerset.filter (fun s ↦ E (withSpins η Λ c s) ∧ withSpins η Λ c s ⊆ Λ \ P)) Λ.powerset
   unfold prob
   rw [div_le_div_iff₀ (total_pos η C (Λ \ P) β) (total_pos η C Λ β), e₁, e₂, e₃, e₄]

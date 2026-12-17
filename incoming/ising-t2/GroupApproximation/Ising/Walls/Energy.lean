@@ -1,4 +1,5 @@
-import Mathlib
+import Mathlib.Data.Int.LeastGreatest
+import Mathlib.Tactic.Linarith
 import GroupApproximation.Ising.Walls.Compose
 
 /-!

@@ -1,4 +1,3 @@
-import Mathlib
 import GroupApproximation.Ising.Walls.Compose
 import GroupApproximation.Ising.Walls.Connected
 import GroupApproximation.Ising.Walls.Decompose

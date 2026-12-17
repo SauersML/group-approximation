@@ -1,4 +1,14 @@
-import Mathlib
+import Mathlib.Algebra.BigOperators.Pi
+import Mathlib.Algebra.Group.Subgroup.Defs
+import Mathlib.Algebra.Group.Submonoid.BigOperators
+import Mathlib.Algebra.Module.Pi
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Algebra.Order.Ring.Int
+import Mathlib.Data.Int.Interval
+import Mathlib.Data.Pi.Interval
+import Mathlib.Data.Set.Finite.Lemmas
+import Mathlib.Order.Interval.Finset.Nat
+import Mathlib.Tactic.Abel
 import GroupApproximation.Ising.Walls.Defs
 
 /-!

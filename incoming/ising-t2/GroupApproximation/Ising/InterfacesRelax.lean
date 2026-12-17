@@ -170,7 +170,7 @@ theorem groupsRelax (hk : 2 ≤ k) (hremoval : Removal k) (hinfluence : Influenc
   have hstd : ∀ U ∈ F₀, ∀ G ∈ groupsOf U, ∀ b ∈ G, Walls.IsStandard b ∧ Walls.IsInterface b :=
     fun U hU G hG b hb ↦ (walls_of_interface hk (hflat U hU)).2.2 b
       ((mem_groupsOf.1 hG).subset hb)
-  have key := GroupRelax.groups_relax hd (𝒫 := F.biUnion id) (F := F) (w := w)
+  have key := GroupRelax.groups_relax hd (𝒞 := F.biUnion id) (F := F) (w := w)
     (rate := 2 / 3 * (β - 1)) (a := β / c)
     (by
       intro G hG

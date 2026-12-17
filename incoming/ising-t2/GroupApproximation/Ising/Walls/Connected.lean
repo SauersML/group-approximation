@@ -1,4 +1,4 @@
-import Mathlib
+import Mathlib.Tactic.Ring
 import GroupApproximation.Ising.Walls.Defs
 
 /-!

@@ -10,6 +10,9 @@ the mean of `f` on the event that the configuration contains `spins η U`.
 * `sq_meanOf_sub_le`: if two sets differ in one site, the square of the difference of the two means
   is at most `6` times the sum of the two conditional variances and of the conditional mean square
   change of `f` when the spin at this site is flipped.
+* `sum_steps_le`: for finitely many such steps, the squares of the differences, summed with weights,
+  are bounded by the energy, if a configuration contains only few of the sets at which a given site
+  is flipped.
 * `sum_paths_le`: let `U i 0, U i 1, …, U i (len i)` be paths in which each set is equal to the one
   before or differs from it in one site.  Suppose that the events of a path are not much less likely
   than its first event, and that a configuration contains only few of the sets at which a given site
@@ -249,6 +252,194 @@ theorem sum_comp_le {α ι : Type*} [DecidableEq α] (J : Finset ι) (v : ι →
   rw [h₂, Finset.sum_const, nsmul_eq_mul]
   exact mul_le_mul_of_nonneg_right (Nat.cast_le.2 (hN x hx)) (hG x hx)
 
+/-- A telescoping sum of at most `k` differences. -/
+theorem sq_sub_le_sum {k m : ℕ} (hm : m ≤ k) (g : ℕ → ℝ) :
+    (g 0 - g m) ^ 2 ≤ k * ∑ j ∈ Finset.range m, (g j - g (j + 1)) ^ 2 := by
+  have h₁ : g 0 - g m = ∑ j ∈ Finset.range m, (g j - g (j + 1)) :=
+    (Finset.sum_range_sub' g m).symm
+  have h₂ : (∑ j ∈ Finset.range m, (g j - g (j + 1))) ^ 2 ≤
+      m * ∑ j ∈ Finset.range m, (g j - g (j + 1)) ^ 2 := by
+    have h := sq_sum_le_card_mul_sum_sq (s := Finset.range m) (f := fun j ↦ g j - g (j + 1))
+    rwa [Finset.card_range] at h
+  rw [h₁]
+  exact h₂.trans (mul_le_mul_of_nonneg_right (Nat.cast_le.2 hm)
+    (Finset.sum_nonneg fun _ _ ↦ sq_nonneg _))
+
+theorem mul_quot_le {B m M y : ℝ} (hM : 0 < M) (hy : 0 ≤ y) (h : m ≤ B * M) :
+    m * (y / M) ≤ B * y := by
+  refine (mul_le_mul_of_nonneg_right h (div_nonneg hy hM.le)).trans (le_of_eq ?_)
+  rw [mul_assoc, mul_div_cancel₀ _ hM.ne']
+
+/-- **One step.**  The set `U'` is `U` with the spin at `v` flipped, and the events of both are at
+most `B` times less likely than `m`.  The number `t` is the mean square change of `f` when the spin
+at `v` is flipped. -/
+theorem mass_mul_sq_le (hd : 2 ≤ d) (hβ : coldFrom d ≤ β) (hΛ : Escapes η Λ)
+    (f : Finset (Site d) → ℝ) {U U' : Finset (Site d)} {v : Site d} (hU' : U' = symmDiff U {v})
+    {B m t : ℝ} (hm : 0 ≤ m) (h₁ : m ≤ B * massOf β η Λ U) (h₂ : m ≤ B * massOf β η Λ U')
+    (ht : t = ∑ V ∈ farSets η Λ U, prob β η Λ (symmDiff U V) *
+      (f (symmDiff U V) - f (symmDiff (symmDiff U V) {v})) ^ 2) :
+    m * (meanOf β η Λ f U - meanOf β η Λ f U') ^ 2 ≤
+      6 * B * (varOf β η Λ f U + varOf β η Λ f U' + t) := by
+  have ht0 : 0 ≤ t := by
+    rw [ht]
+    exact Finset.sum_nonneg fun _ _ ↦ mul_nonneg (prob_pos _).le (sq_nonneg _)
+  have h₃ := sq_meanOf_sub_le hd hβ hΛ f U v
+  rw [← hU', ← ht] at h₃
+  have a₁ := mul_quot_le (massOf_pos (β := β) (η := η) (Λ := Λ) U)
+    (varOf_nonneg (β := β) (η := η) (Λ := Λ) f U) h₁
+  have a₂ := mul_quot_le (massOf_pos (β := β) (η := η) (Λ := Λ) U')
+    (varOf_nonneg (β := β) (η := η) (Λ := Λ) f U') h₂
+  have a₃ := mul_quot_le (massOf_pos (β := β) (η := η) (Λ := Λ) U) ht0 h₁
+  calc m * (meanOf β η Λ f U - meanOf β η Λ f U') ^ 2
+      ≤ m * (6 * (varOf β η Λ f U / massOf β η Λ U + varOf β η Λ f U' / massOf β η Λ U' +
+          t / massOf β η Λ U)) := mul_le_mul_of_nonneg_left h₃ hm
+    _ = 6 * (m * (varOf β η Λ f U / massOf β η Λ U) + m * (varOf β η Λ f U' / massOf β η Λ U') +
+          m * (t / massOf β η Λ U)) := by ring
+    _ ≤ 6 * (B * varOf β η Λ f U + B * varOf β η Λ f U' + B * t) :=
+        mul_le_mul_of_nonneg_left (add_le_add (add_le_add a₁ a₂) a₃) (by norm_num)
+    _ = 6 * B * (varOf β η Λ f U + varOf β η Λ f U' + t) := by ring
+
+open scoped Classical in
+/-- If a configuration contains the sets `U q` of at most `N` steps at each site, it contains those
+of at most `N * #Λ` steps. -/
+theorem card_carries_le {α : Type*} (I : Finset α) {U : α → Finset (Site d)} {v : α → Site d}
+    (hv : ∀ q ∈ I, v q ∈ Λ) {N : ℕ}
+    (hN : ∀ W ⊆ Λ, ∀ x ∈ Λ, (I.filter fun q ↦ v q = x ∧ Carries η W (U q)).card ≤ N)
+    {W : Finset (Site d)} (hW : W ⊆ Λ) :
+    (I.filter fun q ↦ Carries η W (U q)).card ≤ N * Λ.card := by
+  refine Finset.card_le_mul_card_image_of_maps_to (f := v)
+    (fun q hq ↦ hv q (Finset.mem_filter.1 hq).1) N fun x hx ↦ ?_
+  refine le_trans (Finset.card_le_card fun q hq ↦ ?_) (hN W hW x hx)
+  have h := Finset.mem_filter.1 hq
+  have h' := Finset.mem_filter.1 h.1
+  exact Finset.mem_filter.2 ⟨h'.1, h.2, h'.2⟩
+
+open scoped Classical in
+/-- **The flips at the sites of the steps**, compared with the energy. -/
+theorem sum_flips_le (hβ : 0 ≤ β) (f : Finset (Site d) → ℝ) {n : ℕ} (hn : 2 * d ≤ n) {α : Type*}
+    (I : Finset α) {U : α → Finset (Site d)} {v : α → Site d} (hU : ∀ q ∈ I, U q ⊆ Λ)
+    (hv : ∀ q ∈ I, v q ∈ Λ) {N : ℕ}
+    (hN : ∀ W ⊆ Λ, ∀ x ∈ Λ, (I.filter fun q ↦ v q = x ∧ Carries η W (U q)).card ≤ N) :
+    ∑ q ∈ I, ∑ V ∈ farSets η Λ (U q), prob β η Λ (symmDiff (U q) V) *
+        (f (symmDiff (U q) V) - f (symmDiff (symmDiff (U q) V) {v q})) ^ 2 ≤
+      N * (4 * (Λ.card : ℝ) ^ 2 * Real.exp (3 * β * n) * flipEnergy β η Λ f) := by
+  obtain ⟨G, hG⟩ : ∃ G : Finset (Site d) → Site d → ℝ, ∀ W x, G W x =
+      prob β η Λ W * (f W - f (symmDiff W {x})) ^ 2 := ⟨_, fun _ _ ↦ rfl⟩
+  have hG0 : ∀ W x, 0 ≤ G W x := by
+    intro W x
+    rw [hG]
+    exact mul_nonneg (prob_pos _).le (sq_nonneg _)
+  -- one step, as a sum over the configurations
+  have h₁ : ∀ q ∈ I, ∑ V ∈ farSets η Λ (U q), prob β η Λ (symmDiff (U q) V) *
+      (f (symmDiff (U q) V) - f (symmDiff (symmDiff (U q) V) {v q})) ^ 2 =
+        ∑ W ∈ Λ.powerset, if Carries η W (U q) then G W (v q) else 0 := by
+    intro q hq
+    have h := sum_farSets (η := η) (hU q hq) fun W ↦ G W (v q)
+    rw [Finset.sum_filter] at h
+    rw [← h]
+    exact Finset.sum_congr rfl fun V _ ↦ (hG _ _).symm
+  -- one configuration
+  have h₂ : ∀ W ∈ Λ.powerset, (∑ q ∈ I, if Carries η W (U q) then G W (v q) else 0) ≤
+      (N : ℝ) * ∑ x ∈ Λ, G W x := by
+    intro W hW
+    have h₃ : ∀ x ∈ Λ,
+        ((I.filter fun q ↦ Carries η W (U q)).filter fun q ↦ v q = x).card ≤ N := by
+      intro x hx
+      refine le_trans (Finset.card_le_card fun q hq ↦ ?_) (hN W (Finset.mem_powerset.1 hW) x hx)
+      have h := Finset.mem_filter.1 hq
+      have h' := Finset.mem_filter.1 h.1
+      exact Finset.mem_filter.2 ⟨h'.1, h.2, h'.2⟩
+    have h₄ := sum_comp_le (I.filter fun q ↦ Carries η W (U q)) v
+      (fun q hq ↦ hv q (Finset.mem_filter.1 hq).1) h₃ (G := G W) fun x _ ↦ hG0 W x
+    rwa [Finset.sum_filter] at h₄
+  -- one site
+  have h₃ : ∀ x ∈ Λ, ∑ W ∈ Λ.powerset, G W x ≤
+      4 * Λ.card * Real.exp (3 * β * n) * flipEnergy β η Λ f := by
+    intro x hx
+    rw [Finset.sum_congr rfl fun W _ ↦ hG W x]
+    refine (sum_flip_le hβ (Finset.singleton_subset_iff.2 hx) f).trans ?_
+    refine mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (Real.exp_le_exp.2 ?_)
+      (mul_nonneg zero_le_four (Nat.cast_nonneg _))) (flipEnergy_nonneg f)
+    have h₄ : ((bdry ({x} : Finset (Site d))).card : ℝ) ≤ n := by
+      exact_mod_cast (card_bdry_singleton x).trans hn
+    have h₅ := mul_le_mul_of_nonneg_left h₄ hβ
+    have h₆ := mul_nonneg hβ (Nat.cast_nonneg (α := ℝ) n)
+    linarith
+  rw [Finset.sum_congr rfl h₁, Finset.sum_comm]
+  refine (Finset.sum_le_sum h₂).trans ?_
+  rw [← Finset.mul_sum, Finset.sum_comm]
+  refine mul_le_mul_of_nonneg_left ((Finset.sum_le_sum h₃).trans (le_of_eq ?_)) (Nat.cast_nonneg N)
+  rw [Finset.sum_const, nsmul_eq_mul]
+  ring
+
+open scoped Classical in
+/-- **Many steps.**  The step `q` leads from `U q` to `U' q` and flips the spin at `v q`; its weight
+`m q` is at most `B` times the probability of the events at both ends.  The number `N` bounds, for
+each configuration and each site, the number of the steps that flip this site and begin, or end, at
+a set contained in the configuration. -/
+theorem sum_steps_le (hd : 2 ≤ d) (hβ : coldFrom d ≤ β) (hΛ : Escapes η Λ)
+    {f : Finset (Site d) → ℝ} {a b : ℝ} (hf : ∀ W ⊆ Λ, a ≤ f W ∧ f W ≤ b) {n : ℕ}
+    (hn : 2 * d ≤ n) {α : Type*} (I : Finset α) {m : α → ℝ} {U U' : α → Finset (Site d)}
+    {v : α → Site d} {N : ℕ} {B : ℝ} (hB0 : 0 ≤ B) (hm : ∀ q ∈ I, 0 ≤ m q)
+    (hU : ∀ q ∈ I, U q ⊆ Λ) (hU' : ∀ q ∈ I, U' q ⊆ Λ)
+    (hflip : ∀ q ∈ I, v q ∈ Λ ∧ U' q = symmDiff (U q) {v q})
+    (hB : ∀ q ∈ I, m q ≤ B * massOf β η Λ (U q)) (hB' : ∀ q ∈ I, m q ≤ B * massOf β η Λ (U' q))
+    (hN : ∀ W ⊆ Λ, ∀ x ∈ Λ, (I.filter fun q ↦ v q = x ∧ Carries η W (U q)).card ≤ N)
+    (hN' : ∀ W ⊆ Λ, ∀ x ∈ Λ, (I.filter fun q ↦ v q = x ∧ Carries η W (U' q)).card ≤ N) :
+    ∑ q ∈ I, m q * (meanOf β η Λ f (U q) - meanOf β η Λ f (U' q)) ^ 2 ≤
+      6 * B * (N * (6 * (Λ.card : ℝ) ^ 3 * Real.exp (3 * β * n) * flipEnergy β η Λ f +
+        2 * (Λ.card : ℝ) ^ 2 * Real.exp (-(β - coldFrom d) * n) * (b - a) ^ 2)) := by
+  have hβ0 : 0 ≤ β := (coldFrom_nonneg (one_le_two.trans hd)).trans hβ
+  have hv : ∀ q ∈ I, v q ∈ Λ := fun q hq ↦ (hflip q hq).1
+  obtain ⟨T, hT⟩ : ∃ T : α → ℝ, ∀ q, T q = ∑ V ∈ farSets η Λ (U q), prob β η Λ (symmDiff (U q) V) *
+    (f (symmDiff (U q) V) - f (symmDiff (symmDiff (U q) V) {v q})) ^ 2 := ⟨_, fun _ ↦ rfl⟩
+  have h₁ : ∑ q ∈ I, m q * (meanOf β η Λ f (U q) - meanOf β η Λ f (U' q)) ^ 2 ≤
+      6 * B * (∑ q ∈ I, varOf β η Λ f (U q) + ∑ q ∈ I, varOf β η Λ f (U' q) + ∑ q ∈ I, T q) := by
+    rw [← Finset.sum_add_distrib, ← Finset.sum_add_distrib, Finset.mul_sum]
+    exact Finset.sum_le_sum fun q hq ↦ mass_mul_sq_le hd hβ hΛ f (hflip q hq).2 (hm q hq)
+      (hB q hq) (hB' q hq) (hT q)
+  have h₂ := sum_varOf_le hd hβ hΛ hf I hU (fun _ hW ↦ card_carries_le I hv hN hW) n
+  have h₃ := sum_varOf_le hd hβ hΛ hf I hU' (fun _ hW ↦ card_carries_le I hv hN' hW) n
+  have h₄ : ∑ q ∈ I, T q ≤
+      N * (4 * (Λ.card : ℝ) ^ 2 * Real.exp (3 * β * n) * flipEnergy β η Λ f) := by
+    rw [Finset.sum_congr rfl fun q _ ↦ hT q]
+    exact sum_flips_le hβ0 f hn I hU hv hN
+  -- the numbers
+  obtain ⟨L, hL⟩ : ∃ L : ℝ, L = Λ.card := ⟨_, rfl⟩
+  obtain ⟨E, hE⟩ : ∃ E : ℝ, E = Real.exp (3 * β * n) * flipEnergy β η Λ f := ⟨_, rfl⟩
+  obtain ⟨Q, hQ⟩ : ∃ Q : ℝ, Q = Real.exp (-(β - coldFrom d) * n) * (b - a) ^ 2 := ⟨_, rfl⟩
+  have hE0 : 0 ≤ E := by
+    rw [hE]
+    exact mul_nonneg (Real.exp_pos _).le (flipEnergy_nonneg f)
+  have hcube : L ^ 2 ≤ L ^ 3 := by
+    rw [hL]
+    have h : Λ.card ^ 2 ≤ Λ.card ^ 3 := by
+      rcases Nat.eq_zero_or_pos Λ.card with h | h
+      · simp [h]
+      · exact Nat.pow_le_pow_right h (by norm_num)
+    exact_mod_cast h
+  have a₁ : ∑ q ∈ I, varOf β η Λ f (U q) ≤ N * (L ^ 3 * E + L ^ 2 * Q) := by
+    refine h₂.trans (le_of_eq ?_)
+    rw [Nat.cast_mul, hL, hE, hQ]
+    ring
+  have a₂ : ∑ q ∈ I, varOf β η Λ f (U' q) ≤ N * (L ^ 3 * E + L ^ 2 * Q) := by
+    refine h₃.trans (le_of_eq ?_)
+    rw [Nat.cast_mul, hL, hE, hQ]
+    ring
+  have a₃ : ∑ q ∈ I, T q ≤ N * (4 * L ^ 3 * E) := by
+    refine h₄.trans (mul_le_mul_of_nonneg_left ?_ (Nat.cast_nonneg N))
+    calc 4 * (Λ.card : ℝ) ^ 2 * Real.exp (3 * β * n) * flipEnergy β η Λ f = 4 * (L ^ 2 * E) := by
+          rw [hL, hE]
+          ring
+      _ ≤ 4 * (L ^ 3 * E) :=
+          mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hcube hE0) zero_le_four
+      _ = 4 * L ^ 3 * E := by ring
+  have a₄ : 0 ≤ 6 * B := mul_nonneg (by norm_num) hB0
+  refine (h₁.trans (mul_le_mul_of_nonneg_left (add_le_add (add_le_add a₁ a₂) a₃) a₄)).trans
+    (le_of_eq ?_)
+  rw [hL, hE, hQ]
+  ring
+
 open scoped Classical in
 /-- **Paths of sets.**  The path `i` leads from `U i 0` to `U i (len i)`, and its step `j` changes
 nothing or flips the spin at `v i j`.  The number `N` bounds, for each configuration `W` and each
@@ -269,9 +460,6 @@ theorem sum_paths_le (hd : 2 ≤ d) (hβ : coldFrom d ≤ β) (hΛ : Escapes η 
         (meanOf β η Λ f (U i 0) - meanOf β η Λ f (U i (len i))) ^ 2 ≤
       6 * k * B * N * (6 * (Λ.card : ℝ) ^ 3 * Real.exp (3 * β * n) * flipEnergy β η Λ f +
         2 * (Λ.card : ℝ) ^ 2 * Real.exp (-(β - coldFrom d) * n) * (b - a) ^ 2) := by
-  have hd1 : 1 ≤ d := one_le_two.trans hd
-  have hβ0 : 0 ≤ β := (coldFrom_nonneg hd1).trans hβ
-  have hE := flipEnergy_nonneg (β := β) (η := η) (Λ := Λ) f
   -- the steps that change something
   obtain ⟨I, hI⟩ : ∃ I : Finset ((_ : ι) × ℕ), I = (s.sigma fun i ↦ Finset.range (len i)).filter
     fun q ↦ U q.1 (q.2 + 1) ≠ U q.1 q.2 := ⟨_, rfl⟩
@@ -285,8 +473,6 @@ theorem sum_paths_le (hd : 2 ≤ d) (hβ : coldFrom d ≤ β) (hΛ : Escapes η 
     rw [hI] at h
     have h' := Finset.mem_filter.1 h.1
     exact Finset.mem_filter.2 ⟨h'.1, h'.2, h.2⟩
-  replace hN := hsub (fun q ↦ U q.1 q.2) hN
-  replace hN' := hsub (fun q ↦ U q.1 (q.2 + 1)) hN'
   have hmem' : ∀ q ∈ I, (q.1 ∈ s ∧ q.2 < len q.1) ∧ U q.1 (q.2 + 1) ≠ U q.1 q.2 := by
     intro q hq
     rw [hI] at hq
@@ -296,180 +482,43 @@ theorem sum_paths_le (hd : 2 ≤ d) (hβ : coldFrom d ≤ β) (hΛ : Escapes η 
   have hmem : ∀ q ∈ I, q.1 ∈ s ∧ q.2 < len q.1 := fun q hq ↦ (hmem' q hq).1
   have hflip : ∀ q ∈ I, v q.1 q.2 ∈ Λ ∧ U q.1 (q.2 + 1) = symmDiff (U q.1 q.2) {v q.1 q.2} :=
     fun q hq ↦ (hstep q.1 (hmem q hq).1 q.2 (hmem q hq).2).resolve_left (hmem' q hq).2
-  have hvI : ∀ q ∈ I, v q.1 q.2 ∈ Λ := fun q hq ↦ (hflip q hq).1
-  -- `T q` is the mean square change of `f` when the spin at the site of the step is flipped
-  obtain ⟨T, hT⟩ : ∃ T : (_ : ι) × ℕ → ℝ, ∀ q, T q = ∑ V ∈ farSets η Λ (U q.1 q.2),
-    prob β η Λ (symmDiff (U q.1 q.2) V) * (f (symmDiff (U q.1 q.2) V) -
-      f (symmDiff (symmDiff (U q.1 q.2) V) {v q.1 q.2})) ^ 2 := ⟨_, fun _ ↦ rfl⟩
-  have hquot : ∀ {P M y : ℝ}, 0 < M → 0 ≤ y → P ≤ B * M → P * (y / M) ≤ B * y := by
-    intro P M y hM hy hP
-    refine (mul_le_mul_of_nonneg_right hP (div_nonneg hy hM.le)).trans (le_of_eq ?_)
-    rw [mul_assoc, mul_div_cancel₀ _ hM.ne']
-  -- one step
-  have h₁ : ∀ q ∈ I, massOf β η Λ (U q.1 0) *
+  have h₁ : ∑ q ∈ I, massOf β η Λ (U q.1 0) *
       (meanOf β η Λ f (U q.1 q.2) - meanOf β η Λ f (U q.1 (q.2 + 1))) ^ 2 ≤
-        6 * B * (varOf β η Λ f (U q.1 q.2) + varOf β η Λ f (U q.1 (q.2 + 1)) + T q) := by
-    intro q hq
-    obtain ⟨hqs, hql⟩ := hmem q hq
-    have h₂ := sq_meanOf_sub_le hd hβ hΛ f (U q.1 q.2) (v q.1 q.2)
-    rw [← (hflip q hq).2, ← hT q] at h₂
-    have h₃ := mul_le_mul_of_nonneg_left h₂ (massOf_pos (β := β) (η := η) (Λ := Λ) (U q.1 0)).le
-    have hT0 : 0 ≤ T q := by
-      rw [hT q]
-      exact Finset.sum_nonneg fun _ _ ↦ mul_nonneg (prob_pos _).le (sq_nonneg _)
-    have h₄ := hquot (massOf_pos (β := β) (η := η) (Λ := Λ) (U q.1 q.2))
-      (varOf_nonneg (β := β) (η := η) (Λ := Λ) f (U q.1 q.2)) (hB q.1 hqs q.2 hql.le)
-    have h₅ := hquot (massOf_pos (β := β) (η := η) (Λ := Λ) (U q.1 (q.2 + 1)))
-      (varOf_nonneg (β := β) (η := η) (Λ := Λ) f (U q.1 (q.2 + 1))) (hB q.1 hqs (q.2 + 1) hql)
-    have h₆ := hquot (massOf_pos (β := β) (η := η) (Λ := Λ) (U q.1 q.2)) hT0
-      (hB q.1 hqs q.2 hql.le)
-    linarith
+        6 * B * (N * (6 * (Λ.card : ℝ) ^ 3 * Real.exp (3 * β * n) * flipEnergy β η Λ f +
+          2 * (Λ.card : ℝ) ^ 2 * Real.exp (-(β - coldFrom d) * n) * (b - a) ^ 2)) :=
+    sum_steps_le hd hβ hΛ hf hn I (m := fun q ↦ massOf β η Λ (U q.1 0)) (U := fun q ↦ U q.1 q.2)
+      (U' := fun q ↦ U q.1 (q.2 + 1)) (v := fun q ↦ v q.1 q.2) hB0
+      (fun q _ ↦ (massOf_pos (U q.1 0)).le)
+      (fun q hq ↦ hU q.1 (hmem q hq).1 q.2 (hmem q hq).2.le)
+      (fun q hq ↦ hU q.1 (hmem q hq).1 (q.2 + 1) (hmem q hq).2) hflip
+      (fun q hq ↦ hB q.1 (hmem q hq).1 q.2 (hmem q hq).2.le)
+      (fun q hq ↦ hB q.1 (hmem q hq).1 (q.2 + 1) (hmem q hq).2)
+      (hsub (fun q ↦ U q.1 q.2) hN) (hsub (fun q ↦ U q.1 (q.2 + 1)) hN')
   -- one path
   have h₂ : ∀ i ∈ s, massOf β η Λ (U i 0) *
       (meanOf β η Λ f (U i 0) - meanOf β η Λ f (U i (len i))) ^ 2 ≤
         ∑ j ∈ Finset.range (len i), k * (massOf β η Λ (U i 0) *
           (meanOf β η Λ f (U i j) - meanOf β η Λ f (U i (j + 1))) ^ 2) := by
     intro i hi
-    have hm := (massOf_pos (β := β) (η := η) (Λ := Λ) (U i 0)).le
-    have h₃ : meanOf β η Λ f (U i 0) - meanOf β η Λ f (U i (len i)) =
-        ∑ j ∈ Finset.range (len i),
-          (meanOf β η Λ f (U i j) - meanOf β η Λ f (U i (j + 1))) :=
-      (Finset.sum_range_sub' (fun j ↦ meanOf β η Λ f (U i j)) (len i)).symm
-    have h₄ : (∑ j ∈ Finset.range (len i),
-        (meanOf β η Λ f (U i j) - meanOf β η Λ f (U i (j + 1)))) ^ 2 ≤
-          len i * ∑ j ∈ Finset.range (len i),
-            (meanOf β η Λ f (U i j) - meanOf β η Λ f (U i (j + 1))) ^ 2 := by
-      have h := sq_sum_le_card_mul_sum_sq (s := Finset.range (len i))
-        (f := fun j ↦ meanOf β η Λ f (U i j) - meanOf β η Λ f (U i (j + 1)))
-      rwa [Finset.card_range] at h
-    have h₅ : (len i : ℝ) ≤ k := Nat.cast_le.2 (hlen i hi)
-    have h₆ : 0 ≤ ∑ j ∈ Finset.range (len i),
-        (meanOf β η Λ f (U i j) - meanOf β η Λ f (U i (j + 1))) ^ 2 :=
-      Finset.sum_nonneg fun _ _ ↦ sq_nonneg _
-    rw [h₃]
-    refine (mul_le_mul_of_nonneg_left (h₄.trans (mul_le_mul_of_nonneg_right h₅ h₆)) hm).trans
-      (le_of_eq ?_)
+    have h₃ : (meanOf β η Λ f (U i 0) - meanOf β η Λ f (U i (len i))) ^ 2 ≤
+        k * ∑ j ∈ Finset.range (len i),
+          (meanOf β η Λ f (U i j) - meanOf β η Λ f (U i (j + 1))) ^ 2 :=
+      sq_sub_le_sum (hlen i hi) fun j ↦ meanOf β η Λ f (U i j)
+    refine (mul_le_mul_of_nonneg_left h₃ (massOf_pos (U i 0)).le).trans (le_of_eq ?_)
     rw [Finset.mul_sum, Finset.mul_sum]
     exact Finset.sum_congr rfl fun j _ ↦ by ring
   -- all paths
-  have h₃ : ∑ i ∈ s, massOf β η Λ (U i 0) *
-      (meanOf β η Λ f (U i 0) - meanOf β η Λ f (U i (len i))) ^ 2 ≤
-        k * (6 * B * (∑ q ∈ I, varOf β η Λ f (U q.1 q.2) +
-          ∑ q ∈ I, varOf β η Λ f (U q.1 (q.2 + 1)) + ∑ q ∈ I, T q)) := by
-    refine (Finset.sum_le_sum h₂).trans ?_
-    have h₄ : ∑ q ∈ I, (k : ℝ) * (massOf β η Λ (U q.1 0) *
-        (meanOf β η Λ f (U q.1 q.2) - meanOf β η Λ f (U q.1 (q.2 + 1))) ^ 2) =
-          ∑ q ∈ (s.sigma fun i ↦ Finset.range (len i)), (k : ℝ) * (massOf β η Λ (U q.1 0) *
-            (meanOf β η Λ f (U q.1 q.2) - meanOf β η Λ f (U q.1 (q.2 + 1))) ^ 2) := by
-      rw [hI]
-      refine Finset.sum_filter_of_ne fun q _ hq he ↦ hq ?_
-      rw [he]
-      ring
-    rw [Finset.sum_sigma', ← h₄, ← Finset.mul_sum]
-    refine mul_le_mul_of_nonneg_left ?_ (Nat.cast_nonneg _)
-    refine (Finset.sum_le_sum h₁).trans (le_of_eq ?_)
-    rw [← Finset.mul_sum, Finset.sum_add_distrib, Finset.sum_add_distrib]
-  -- the variances
-  have hcount : ∀ g : (_ : ι) × ℕ → Finset (Site d), (∀ W ⊆ Λ, ∀ x ∈ Λ,
-      (I.filter fun q ↦ v q.1 q.2 = x ∧ Carries η W (g q)).card ≤ N) →
-        ∀ W ⊆ Λ, (I.filter fun q ↦ Carries η W (g q)).card ≤ N * Λ.card := by
-    intro g hg W hW
-    refine Finset.card_le_mul_card_image_of_maps_to (f := fun q : (_ : ι) × ℕ ↦ v q.1 q.2)
-      (fun q hq ↦ hvI q (Finset.mem_filter.1 hq).1) N fun x hx ↦ ?_
-    refine le_trans (Finset.card_le_card fun q hq ↦ ?_) (hg W hW x hx)
-    have h := Finset.mem_filter.1 hq
-    have h' := Finset.mem_filter.1 h.1
-    exact Finset.mem_filter.2 ⟨h'.1, h.2, h'.2⟩
-  have h₄ := sum_varOf_le hd hβ hΛ hf I (U := fun q ↦ U q.1 q.2)
-    (fun q hq ↦ hU q.1 (hmem q hq).1 q.2 (hmem q hq).2.le)
-    (hcount (fun q ↦ U q.1 q.2) hN) n
-  have h₅ := sum_varOf_le hd hβ hΛ hf I (U := fun q ↦ U q.1 (q.2 + 1))
-    (fun q hq ↦ hU q.1 (hmem q hq).1 (q.2 + 1) (hmem q hq).2)
-    (hcount (fun q ↦ U q.1 (q.2 + 1)) hN') n
-  -- the flips
-  obtain ⟨G, hG⟩ : ∃ G : Finset (Site d) → Site d → ℝ, ∀ W x, G W x =
-      prob β η Λ W * (f W - f (symmDiff W {x})) ^ 2 := ⟨_, fun _ _ ↦ rfl⟩
-  have hG0 : ∀ W x, 0 ≤ G W x := by
-    intro W x
-    rw [hG]
-    exact mul_nonneg (prob_pos _).le (sq_nonneg _)
-  have h₆ : ∑ q ∈ I, T q ≤ N * ∑ x ∈ Λ, ∑ W ∈ Λ.powerset, G W x := by
-    calc ∑ q ∈ I, T q = ∑ q ∈ I, ∑ W ∈ Λ.powerset,
-          if Carries η W (U q.1 q.2) then G W (v q.1 q.2) else 0 := by
-          refine Finset.sum_congr rfl fun q hq ↦ ?_
-          have h₇ := sum_farSets (η := η) (hU q.1 (hmem q hq).1 q.2 (hmem q hq).2.le)
-            fun W ↦ G W (v q.1 q.2)
-          rw [Finset.sum_filter] at h₇
-          rw [← h₇, hT q]
-          exact Finset.sum_congr rfl fun V _ ↦ (hG _ _).symm
-      _ = ∑ W ∈ Λ.powerset, ∑ q ∈ I,
-          if Carries η W (U q.1 q.2) then G W (v q.1 q.2) else 0 := Finset.sum_comm
-      _ ≤ ∑ W ∈ Λ.powerset, N * ∑ x ∈ Λ, G W x := by
-          refine Finset.sum_le_sum fun W hW ↦ ?_
-          rw [← Finset.sum_filter]
-          refine sum_comp_le (I.filter fun q ↦ Carries η W (U q.1 q.2)) (fun q ↦ v q.1 q.2)
-            (fun q hq ↦ hvI q (Finset.mem_filter.1 hq).1) (fun x hx ↦ ?_) fun x _ ↦ hG0 W x
-          refine le_trans (Finset.card_le_card fun q hq ↦ ?_) (hN W (Finset.mem_powerset.1 hW) x hx)
-          have h := Finset.mem_filter.1 hq
-          have h' := Finset.mem_filter.1 h.1
-          exact Finset.mem_filter.2 ⟨h'.1, h.2, h'.2⟩
-      _ = N * ∑ x ∈ Λ, ∑ W ∈ Λ.powerset, G W x := by
-          rw [← Finset.mul_sum, Finset.sum_comm]
-  have hL := Nat.cast_nonneg (α := ℝ) Λ.card
-  have h₇ : ∑ x ∈ Λ, ∑ W ∈ Λ.powerset, G W x ≤
-      Λ.card * (4 * Λ.card * Real.exp (3 * β * n) * flipEnergy β η Λ f) := by
-    have h₈ : ∀ x ∈ Λ, ∑ W ∈ Λ.powerset, G W x ≤
-        4 * Λ.card * Real.exp (3 * β * n) * flipEnergy β η Λ f := by
-      intro x hx
-      rw [Finset.sum_congr rfl fun W _ ↦ hG W x]
-      refine (sum_flip_le hβ0 (Finset.singleton_subset_iff.2 hx) f).trans ?_
-      refine mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (Real.exp_le_exp.2 ?_)
-        (mul_nonneg zero_le_four hL)) hE
-      have h₉ : ((bdry ({x} : Finset (Site d))).card : ℝ) ≤ n := by
-        exact_mod_cast (card_bdry_singleton x).trans hn
-      have h₁₀ := mul_le_mul_of_nonneg_left h₉ hβ0
-      have h₁₁ := mul_nonneg hβ0 (Nat.cast_nonneg (α := ℝ) n)
-      linarith
-    refine (Finset.sum_le_sum h₈).trans (le_of_eq ?_)
-    rw [Finset.sum_const, nsmul_eq_mul]
-  -- the numbers
-  obtain ⟨L, hLdef⟩ : ∃ L : ℝ, L = Λ.card := ⟨_, rfl⟩
-  obtain ⟨E, hEdef⟩ : ∃ E : ℝ, E = Real.exp (3 * β * n) * flipEnergy β η Λ f := ⟨_, rfl⟩
-  obtain ⟨Q, hQdef⟩ : ∃ Q : ℝ, Q = Real.exp (-(β - coldFrom d) * n) * (b - a) ^ 2 := ⟨_, rfl⟩
-  have hE0 : 0 ≤ E := by
-    rw [hEdef]
-    exact mul_nonneg (Real.exp_pos _).le hE
-  have hN0 := Nat.cast_nonneg (α := ℝ) N
-  have hcube : L ^ 2 ≤ L ^ 3 := by
-    rw [hLdef]
-    have h₈ : Λ.card ^ 2 ≤ Λ.card ^ 3 := by
-      rcases Nat.eq_zero_or_pos Λ.card with h | h
-      · simp [h]
-      · exact Nat.pow_le_pow_right h (by norm_num)
-    exact_mod_cast h₈
-  have a₁ : ∑ q ∈ I, varOf β η Λ f (U q.1 q.2) ≤ N * (L ^ 3 * E + L ^ 2 * Q) := by
-    refine h₄.trans (le_of_eq ?_)
-    rw [Nat.cast_mul, hLdef, hEdef, hQdef]
+  have h₄ : ∑ q ∈ I, (k : ℝ) * (massOf β η Λ (U q.1 0) *
+      (meanOf β η Λ f (U q.1 q.2) - meanOf β η Λ f (U q.1 (q.2 + 1))) ^ 2) =
+        ∑ q ∈ (s.sigma fun i ↦ Finset.range (len i)), (k : ℝ) * (massOf β η Λ (U q.1 0) *
+          (meanOf β η Λ f (U q.1 q.2) - meanOf β η Λ f (U q.1 (q.2 + 1))) ^ 2) := by
+    rw [hI]
+    refine Finset.sum_filter_of_ne fun q _ hq he ↦ hq ?_
+    rw [he]
     ring
-  have a₂ : ∑ q ∈ I, varOf β η Λ f (U q.1 (q.2 + 1)) ≤ N * (L ^ 3 * E + L ^ 2 * Q) := by
-    refine h₅.trans (le_of_eq ?_)
-    rw [Nat.cast_mul, hLdef, hEdef, hQdef]
-    ring
-  have a₃ : ∑ q ∈ I, T q ≤ N * (4 * L ^ 3 * E) := by
-    refine h₆.trans (mul_le_mul_of_nonneg_left (h₇.trans ?_) hN0)
-    have h₈ := mul_le_mul_of_nonneg_right hcube hE0
-    calc (Λ.card : ℝ) * (4 * Λ.card * Real.exp (3 * β * n) * flipEnergy β η Λ f)
-        = 4 * (L ^ 2 * E) := by
-          rw [hLdef, hEdef]
-          ring
-      _ ≤ 4 * (L ^ 3 * E) := mul_le_mul_of_nonneg_left h₈ zero_le_four
-      _ = 4 * L ^ 3 * E := by ring
-  have a₄ : 0 ≤ (k : ℝ) * (6 * B) :=
-    mul_nonneg (Nat.cast_nonneg _) (mul_nonneg (by norm_num) hB0)
-  refine h₃.trans ?_
-  rw [← mul_assoc]
-  refine (mul_le_mul_of_nonneg_left (add_le_add (add_le_add a₁ a₂) a₃) a₄).trans (le_of_eq ?_)
-  rw [hLdef, hEdef, hQdef]
+  refine (Finset.sum_le_sum h₂).trans ?_
+  rw [Finset.sum_sigma', ← h₄, ← Finset.mul_sum]
+  refine (mul_le_mul_of_nonneg_left h₁ (Nat.cast_nonneg k)).trans (le_of_eq ?_)
   ring
 
 open scoped Classical in
