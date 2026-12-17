@@ -73,8 +73,7 @@ theorem exists_lift_deformation (hp : IsQuotientCoveringMap p N) (H : C(I × S, 
       have h4 : (⟨p e', e'.2⟩ : S) = ⟨p e, e.2⟩ :=
         Subtype.ext ((congrArg p he).trans (hp.map_smul n))
       rw [hp.map_smul, h2, h2, h4]
-    · change K (0, e') = n • K (0, e)
-      rw [h1, h1, he]
+    · rw [h1, h1, he]
   exact congrFun h3 t
 
 /-- Let `p` be a covering with a group, and let `S` be a set with a path connected preimage.
@@ -250,7 +249,9 @@ theorem exists_radial_far [T2Space W] (h : IsConical ρ) (hi : IsOpenEmbedding i
             (q.2 : W) ∈ i '' {x | ρ x ≠ 0}} ↦ H₀ (q.1.1, ⟨q.1.2, q.2⟩) :=
           H₀.continuous.comp ((continuous_fst.comp continuous_subtype_val).prodMk
             ((hc0.comp continuous_subtype_val).subtype_mk _))
-        exact h2.congr fun q ↦ (dif_pos q.2).symm
+        have h3 : ∀ (q : I × ↥(i '' {x | ρ x = 0})ᶜ) (hq : (q.2 : W) ∈ i '' {x | ρ x ≠ 0}),
+            H q = H₀ (q.1, ⟨q.2, hq⟩) := fun q hq ↦ dif_pos hq
+        exact h2.congr fun q ↦ (h3 q.1 q.2).symm
       exact h1.continuousAt (hU.mem_nhds hq)
     · have hV : IsOpen {q : I × ↥(i '' {x | ρ x = 0})ᶜ | (q.2 : W) ∉ i '' {x | ρ x ≤ 2}} :=
         ((h.compact 2).image hi.continuous).isClosed.isOpen_compl.preimage hc0
@@ -581,7 +582,7 @@ theorem exists_classifying_exchange [T2Space W] [CompactSpace M] [T2Space M] (h 
       filter_upwards [h2] with w' hw'
       refine (h1c w' ?_).symm
       rintro ⟨x, hx, e⟩
-      exact hw' ⟨x, le_of_lt hx, e⟩
+      exact hw' ⟨x, (show ρ x < 1 from hx).le, e⟩
   let c' : C(h.Exchange hi.injective hi'.injective, Cls Q) := Glued.desc _ _
     ⟨fun a : Off i ρ ↦ c₁ a.1, continuous_iff_continuousAt.2 fun a ↦
       (h3c a.1 a.2).comp continuous_subtype_val.continuousAt⟩
