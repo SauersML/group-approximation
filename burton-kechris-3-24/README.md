@@ -8,8 +8,8 @@ the action *a* that one began with?
 
 A. S. Kechris asked this in 2012 (*Weak containment in the space of actions of a free group*, Israel J. Math. 189, Problem A.4), and
 P. Burton and Kechris asked it again in their survey
-[*Weak containment of measure preserving group actions*](https://arxiv.org/abs/1611.07921) (version of 2019, Problem 3.24, quoted
-here). The sign ≼ means *weakly contained*: finitely many measurable sets, together with their translates by finitely many group
+[*Weak containment of measure preserving group actions*](https://arxiv.org/abs/1611.07921) (first version of
+2016; quoted here from the version of 2019, Problem 3.24). The sign ≼ means *weakly contained*: finitely many measurable sets, together with their translates by finitely many group
 elements, can be imitated in the other space with an arbitrarily small error.
 
 **The answer is no,** even if Γ is normal and Δ/Γ is the group of integers, and even if Γ is a free group. For Γ = 1 it is yes, by the
@@ -60,20 +60,28 @@ Weak containment of actions was introduced by Kechris (2010). Co-induced actions
 [L. Bowen](https://arxiv.org/abs/0906.4573) names W. Lück (2000), D. Gaboriau (2005), A. I. Danilenko (2006), A. H. Dooley,
 V. Ya. Golodets, D. J. Rudolph and S. D. Sinel'shchikov (2008), and A. Ioana.
 
+The question carries a fact about unitary representations over to actions: if Δ acts amenably on Δ/Γ, then every unitary
+representation of Δ is weakly contained in the one induced from its restriction to Γ. A. Lubotzky and Y. Shalom (2004) used this fact,
+and Kechris asked whether actions behave in the same way. The examples here show that they do not.
+
 Kechris names the trivial action and some shifts as cases in which the answer is yes. Bowen and Tucker-Drob,
 [*On a co-induction question of Kechris*](https://arxiv.org/abs/1105.0648) (2011), proved it for all Gaussian actions (Theorem 1.3) and,
 for normal Γ of infinite index with amenable quotient, for ergodic actions that are not strongly ergodic and for actions that are
 universal or have a universal restriction to Γ (Corollary 5.3). For such Γ and every action *a* they also proved that *a* is weakly
 contained in the product of the co-induced action with any free action of the quotient (Theorem 1.1); the examples here show that this
-factor cannot be left out. L. Gohla and A. Thom refer to the question in
-[*High-dimensional expansion and soficity of groups*](https://arxiv.org/abs/2403.09582), page 16; by our reading, Theorem 1.1 of Bowen
-and Tucker-Drob, or their Remark 3 for finite index, gives what is needed there. What is added here are the
-counterexamples.
+factor cannot be left out. L. Gohla and A. Thom write in
+[*High-dimensional expansion and soficity of groups*](https://arxiv.org/abs/2403.09582), page 16, that the problem has been solved by
+Bowen and Tucker-Drob; these authors say that they solve it "in a number of cases" (page 3). By our reading, Theorem 1.1 of Bowen and
+Tucker-Drob, or their Remark 3 for finite index, gives what is needed there. What is added here are the counterexamples.
+
+B. Hayes ([*Coamenability and strong ergodicity*](https://arxiv.org/abs/2605.18433), 2026) proved that for a strongly ergodic action
+of Δ, with Δ acting amenably on Δ/Γ, the group Γ has only countably many ergodic components, each strongly ergodic. That article does
+not treat co-induced actions.
 
 Step 3 follows an idea of M. Burger (1991), which [Y. Shalom](https://doi.org/10.1007/BF02698832) (1999) carried over to polynomial
 rings; [M. Kassabov](https://arxiv.org/abs/math/0502237) (2005) defines the regions by comparing degrees, as here. Step 4 is close to
-the Fourier proof of the linearity test of M. Blum, M. Luby and R. Rubinfeld (1993) by [M. Bellare, D. Coppersmith, J. Håstad, M. Kiwi
-and M. Sudan](https://doi.org/10.1109/18.556674) (1996). Of the works named here without a link, only Kechris's article of 2012 was
+the Fourier proof of the linearity test of M. Blum, M. Luby and R. Rubinfeld (1990) by [M. Bellare, D. Coppersmith, J. Håstad, M. Kiwi
+and M. Sudan](https://doi.org/10.1109/18.556674) (1995, printed 1996). Of the works named here without a link, only Kechris's article of 2012 was
 opened, in the author's copy. We claim no approval by anybody cited here.
 
 ## What can be used elsewhere
@@ -94,7 +102,8 @@ opened, in the author's copy. We claim no approval by anybody cited here.
 
 None of these actions is free, not even if F is a free group: the group ℤ acts trivially on X, and so does the kernel of the
 homomorphism onto SL₃(𝔽₂[t]). The question does not ask for free actions, and the theorem says nothing about freeness. All examples
-have infinite index, although the question also allows finite index. Nothing is said about subgroups that are not normal, or about which
+have infinite index. The question also allows finite index, and there a counterexample is easier: let Γ be nonamenable and
+Δ = Γ × ℤ/2, and take the product of the Bernoulli shift of Γ with the translation of ℤ/2. This is not formalized here. Nothing is said about subgroups that are not normal, or about which
 actions are weakly contained in their co-induced actions.
 
 AI agents, directed by Sauers, found and formalized the proof and wrote this text; no human expert has checked it. The AI systems used

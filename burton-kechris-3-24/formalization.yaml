@@ -8,7 +8,8 @@ project:
   description: >-
     A. S. Kechris asked (Problem A.4 of Weak containment in the space of actions of a free group,
     printed in 2012, quoted by Bowen in May 2011, and from 2009 by the file date of the author's
-    copy), and P. Burton and A. S. Kechris asked again in their survey (2019, Problem 3.24): let Gamma
+    copy), and P. Burton and A. S. Kechris asked again in their survey (first version
+    2016; Problem 3.24 in the version of 2019): let Gamma
     be a subgroup of a countable group Delta such that the action of Delta on Delta/Gamma is
     amenable; is every probability measure preserving action of Delta weakly contained in the
     action that is co-induced from its restriction to Gamma? True for the trivial action and for
@@ -77,6 +78,7 @@ sources:
     note: >-
       "Let Γ ≤ Δ and assume that the action of Δ on Δ/Γ is amenable. Is it true that for any
       a ∈ A(Δ, X, μ), a ≼ CIND^Δ_Γ(a|Γ)?" The survey lists the problem as open.
+      The first version, of 23 November 2016, has it as Problem 3.25.
 
   - title: Weak containment in the space of actions of a free group
     authors: [Alexander S. Kechris]
@@ -124,9 +126,34 @@ sources:
     location: "page 16"
     relationship: background
     note: >-
-      Refers to Bowen and Tucker-Drob for Problem A.4. By our reading, Theorem 1.1 of Bowen and
+      Writes that Problem A.4 has been solved by Bowen and Tucker-Drob, who say on their page 3 that they
+      solve it in a number of cases. By our reading, Theorem 1.1 of Bowen and
       Tucker-Drob, or their Remark 3 for finite index, gives what Theorem 3.9 of Gohla and Thom
       needs. Not used in the proof.
+
+  - title: Finite representations in the unitary dual and Ramanujan groups
+    authors: [Alexander Lubotzky, Yehuda Shalom]
+    year: 2004
+    type: paper
+    id: https://doi.org/10.1090/conm/347/06272
+    location: "Contemp. Math. 347 (2004), 173-189"
+    relationship: background
+    note: >-
+      Kechris (author's copy, page 26) names this article as the model for his question: it uses that a unitary
+      representation is weakly contained in the one induced from its restriction, if the action on the cosets is
+      amenable. Bowen and Tucker-Drob (arXiv:1105.0648v3, page 3 and Lemma 7.3) give this fact with E.2.6 of
+      B. Bekka, P. de la Harpe and A. Valette, Kazhdan's property (T) (2008). Not opened. Not used in the proof.
+
+  - title: Coamenability and strong ergodicity
+    authors: [Ben Hayes]
+    year: 2026
+    type: paper
+    id: https://arxiv.org/abs/2605.18433
+    location: "arXiv version 1, Corollary 1.4"
+    relationship: background
+    note: >-
+      If Delta acts amenably on Delta/Gamma and an action of Delta is strongly ergodic, then Gamma has countably
+      many ergodic components, each strongly ergodic. Co-induced actions are not treated. Not used in the proof.
 
   - title: Global aspects of ergodic group actions
     authors: [Alexander S. Kechris]
@@ -160,9 +187,9 @@ sources:
     location: "Proc. Amer. Math. Soc. 136 (2008), 687-697"
     relationship: background
     note: >-
-      The amenability in the question is necessary, already for the trivial action: Bowen and
-      Tucker-Drob (arXiv:1105.0648v3, page 3) derive this from a theorem of this article on
-      generalized Bernoulli shifts. Not opened. Not used in the proof.
+      The amenability in the question is necessary, already for the trivial action: Kechris (author's copy
+      of the article with the question, page 45) and Bowen and Tucker-Drob (arXiv:1105.0648v3, page 3) derive
+      this from a theorem of this article on generalized Bernoulli shifts. Not opened. Not used in the proof.
 
   - title: "Ergodic theory of amenable group actions. I: The Rohlin lemma"
     authors: [Donald S. Ornstein, Benjamin Weiss]
@@ -207,7 +234,9 @@ sources:
     location: "J. reine angew. Math. 413 (1991), 36-67, section 4"
     relationship: background
     note: >-
-      The first source of the idea of step 3, according to Shalom, page 154. Not opened.
+      The first source of the idea of step 3, according to Shalom, page 154. Not opened. An older result of
+      this kind, for the torus, is due to J. Rosenblatt (Uniqueness of invariant means for measure-preserving
+      transformations, Trans. Amer. Math. Soc. 265 (1981), 623-636; known to us from its abstract only).
 
   - title: Universal lattices and unbounded rank expanders
     authors: [Martin Kassabov]
@@ -235,10 +264,10 @@ sources:
 
   - title: Analysis of Boolean Functions
     authors: [Ryan O'Donnell]
-    year: 2021
+    year: 2014
     type: book
     id: https://arxiv.org/abs/2105.10386
-    location: "page 32, proof of Theorem 1.30"
+    location: "Cambridge University Press, 2014; read in the arXiv version of 2021, page 32, proof of Theorem 1.30"
     relationship: background
     note: >-
       Has the estimate of step 4 for one function, in the proof for the linearity test: the sum of
@@ -319,6 +348,7 @@ acknowledgements: >-
   action that Kechris gives. Step 3 uses the same idea as an argument of M. Burger, which Y. Shalom
   extended to polynomial rings and M. Kassabov to noncommutative ones. Step 4 is close to an
   argument of M. Bellare, D. Coppersmith, J. Håstad, M. Kiwi and M. Sudan for the linearity test of
-  M. Blum, M. Luby and R. Rubinfeld, which is also in the book of R. O'Donnell.
+  M. Blum, M. Luby and R. Rubinfeld, which is also in the book of R. O'Donnell. The fact on unitary
+  representations behind the question was used by A. Lubotzky and Y. Shalom.
   Built on Lean 4 and Mathlib, with the work of all their contributors. We claim no approval by
   anybody cited here.
