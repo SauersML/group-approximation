@@ -8,7 +8,8 @@ distinct_from:
   simple-group-relator-width-in-finite-simple-targets: that bounds the width in one simple group of bounded rank; this gives one list of conjugators that works for all tuples, all fields and all products at once.
 ---
 
-**Status.** Proof below, not yet reviewed. It uses three results from the literature, named where they are used.
+**Status.** Proof below, not yet reviewed. It uses results from the literature, named where they are used. A reviewer should look first at fact (1)
+and compare the two citations of Breuillard--Green--Guralnick--Tao with the source.
 The consequence for weak soficity alone is not new: it is contained in Theorem 4 of Nikolov--Schneider--Thom
 (arXiv:1703.06092). The uniform list is what this page adds; no literature search was made for it.
 
@@ -56,8 +57,15 @@ of the irreducible modules of `S~_n`:
 
 (1) the twists `V_n^(p^i)` with `p^i < q_n` are pairwise non-isomorphic as `S~_n`-modules.
 
-(For twisted types the highest weight is moved by the graph automorphism in an orbit of length `d`. This is why these
-modules were chosen.)
+*Why (1).* Let `lambda` be the highest weight of `V_n`, a fundamental weight. `L(mu)` is the irreducible module of highest weight `mu`, so
+`V_n^(p^i) = L(p^i lambda)`. Steinberg: distinct weights in the ranges below give non-isomorphic irreducible `S~_n`-modules.
+- *Untwisted.* The range is all `q`-restricted weights. The `p^i lambda` with `p^i < q` are distinct and lie in it.
+- *Twisted, `q = q_0^d`.* The range is all `q_0`-restricted weights. `S~_n` is fixed by the `q_0`-Frobenius composed with a graph automorphism
+  `tau` of order `d`, so on `S~_n` the twist by `q_0` replaces a weight by its image under `tau` or its inverse. So the twists `V_n^(p^i)`, `p^i < q`,
+  are the `L(p^j tau^s lambda)` with `p^j < q_0` and `0 <= s < d`. They are distinct, because `lambda` has `d` different images under `tau`: `omega_1` for
+  `A_r` with `r >= 2`, a half-spin weight for `D_r` with `d = 2`, `omega_1` for triality, `omega_1` for `E_6`.
+- *Suzuki and Ree, `q = p^(2k+1)`.* The range is all sums of `p^i mu_i`, `0 <= i <= 2k`, with `mu_i` restricted and zero on the long simple roots. Here
+  `lambda` is the fundamental weight at a short root: `Sp_4` on 4, `F_4` on 26, `G_2` on 7 dimensions. The `p^i lambda` are distinct and in the range.
 
 Lift `a^n` to a tuple `b^n` in `S~_n`. It generates `S~_n`, because `S~_n` is perfect. If `T_m(b^n) = S~_n` then
 `T_m(a^n) = S_n`. So `T_m(b^n) != S~_n` for `m <= n`.
@@ -116,6 +124,11 @@ have the same kernel, a contradiction. So `T = Q`, and `m = m_1 + 1` works. QED
 Steps (2) to (4) use that `H` has finite dimension: a growing chain of closed subgroups stops, and "no exact image in a linear group" can be used
 because the limit is a linear group. For `PSL_N(q)` with `N -> infinity` both are lost. There a relator value can be a transvection, which is not
 trivial but moves almost nothing. The limit is then a group with a rank distance, and nothing here says when `G` maps to one.
+
+**A test for the next rung.** The theorem uses only that `G` is finitely generated and has no nontrivial finite quotient. There are finitely generated
+infinite simple amenable groups (Juschenko--Monod). They satisfy this and are sofic. In a good model by permutations of `n` points, finitely many
+relation values move few points each, so the group they generate moves few points, while a generator that is not 1 in `G` moves almost all. So no
+finite list works for all finite groups there. An argument that uses only the absence of finite quotients therefore stops at this rung.
 
 ## Attempts
 
