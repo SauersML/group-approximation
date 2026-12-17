@@ -75,6 +75,12 @@ theorem plantedDuplicateA : (1 : Nat) + 1 = 2 := rfl
 /-- DUPLICATE + RFL: the same proposition under a second name. -/
 theorem plantedDuplicateB : (1 : Nat) + 1 = 2 := rfl
 
+/-- DUPLICATE: with a variable. -/
+theorem plantedDuplicateC (n : Nat) : 0 + n = n := Nat.zero_add n
+
+/-- DUPLICATE: the same with another name and other brackets. -/
+theorem plantedDuplicateD {m : Nat} : 0 + m = m := Nat.zero_add m
+
 /-- The axiom traversal must descend through PROOF TERMS, not merely notice
 declarations that are themselves axioms.  This theorem's type mentions no
 axiom; only its proof reaches `Classical.choice`.  Asserted directly in

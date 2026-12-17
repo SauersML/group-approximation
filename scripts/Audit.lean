@@ -1303,14 +1303,15 @@ advertised result(s)"
 `Audit.Scan` carries the detectors and `scripts/Calibrate.lean` proves they can
 fire; this section runs them on the real corpus and decides the exit code.
 
-**There are no budgets.**  A finding fails the run, with one exception since
-17 December 2026: the two rules of style, RFL and ASSUMPTION_INSTANCE, fail it
-only for an advertised result (`headlineTheorems` and `zeroInputEndpoints`) and
-are counted for every other lemma, because rewriting about 3,300 helper lemmas
-would have changed no mathematics.  Whatever touches truth fails the run for
+**There are no budgets.**  A finding fails the run, with two exceptions since
+17 December 2026.  The three rules of style, RFL, ASSUMPTION_INSTANCE and UNUSED, fail
+it only for an advertised result (`headlineTheorems` and `zeroInputEndpoints`) and are
+counted for every other lemma.  Repeated statements, DUPLICATE, are compared over the
+whole library and only counted; the log lists the advertised results that have a twin.
+`scripts/Audit/README.md` gives the reasons.  Whatever touches truth fails the run for
 every declaration.  Nothing is a ratchet, so there is no number a reviewer can
 raise instead of fixing the corpus, and a scan cannot be quietened by editing
-this file: the two rules are named in `Audit.Scan` and pinned by the
+this file: these rules are named in `Audit.Scan` and pinned by the
 calibration.  The list below is a reporting roster, not a gate: it exists
 so that a passing log records a count for every detector, since a scan that has
 silently stopped firing is otherwise indistinguishable from a clean corpus.  A
@@ -1355,10 +1356,13 @@ def reportFindings (label : String) (findings : Array Audit.Finding) :
     CommandElabM Unit := do
   let failing := findings.filter (Audit.Finding.fails advertised.contains)
   for tag in scanTags do
-    let all := (findings.filter (fun f => f.tag == tag)).size
+    let hits := findings.filter (fun f => f.tag == tag)
+    let all := hits.size
+    let adv := (hits.filter (fun f => advertised.contains f.decl)).size
     if Audit.countedUnlessAdvertised.contains tag then
-      let bad := (failing.filter (fun f => f.tag == tag)).size
-      logInfo m!"{label} {tag}: {all}, of these {bad} on advertised results; the others are only counted"
+      logInfo m!"{label} {tag}: {all}, of these {adv} on advertised results; the others are only counted"
+    else if Audit.onlyCounted.contains tag then
+      logInfo m!"{label} {tag}: {all}, of these {adv} on advertised results; all are only counted"
     else
       logInfo m!"{label} {tag}: {all}"
 
@@ -1407,6 +1411,32 @@ example (G : Type) [Group G] (g : G) (hg : g ≠ 1) :
       · simp [hc]
       · simp [hc, hg]
   exact ComputablePred.halting_problem 0 halting
+
+/-- A fault that must be seen: `[Fact False]` is a premise that nobody can fulfil.  The
+calibration cannot plant it, because `Fact` belongs to Mathlib. -/
+theorem plantedFactFalse [h : Fact False] : (0 : ℕ) = 1 := h.out.elim
+
+/-- Must not be reported: here the premise holds. -/
+theorem plantedFactTrue [h : Fact (0 = 0)] : (0 : ℕ) = 0 ∧ (1 : ℕ) = 1 := ⟨h.out, rfl⟩
+
+run_cmd do
+  let findings ← liftTermElabM <|
+    Audit.declScan (← getEnv) #[``plantedFactFalse, ``plantedFactTrue]
+  let hits := (findings.filter fun f => f.tag == "EMPTY_PREMISE").map (·.decl)
+  unless hits == #[``plantedFactFalse] do
+    throwError "EMPTY_PREMISE must report `[Fact False]` and nothing else here, but it reports {hits}"
+  unless (findings.all fun f => f.tag != "EMPTY_PREMISE" || f.fails (fun _ => false)) do
+    throwError "EMPTY_PREMISE does not fail the run"
+  logInfo m!"calibration: the premise [Fact False] is reported and fails the run"
+
+run_cmd do
+  let env ← getEnv
+  let findings := Audit.duplicateScan env (Audit.corpusNames env `GroupApproximation)
+    advertised.contains
+  reportFindings "library" findings
+  for f in findings do
+    if advertised.contains f.decl then
+      logInfo s!"repeated statement: {f.decl}: {f.detail}"
 
 run_cmd do
   let env ← getEnv

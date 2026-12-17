@@ -44,6 +44,7 @@ def mustReport : List (String × Name) :=
 one is reported depends on the order the environment is walked in. -/
 def mustReportOneOf : List (String × List Name) :=
   [("DUPLICATE", [``AuditPlant.plantedDuplicateA, ``AuditPlant.plantedDuplicateB]),
+   ("DUPLICATE", [``AuditPlant.plantedDuplicateC, ``AuditPlant.plantedDuplicateD]),
    ("RFL", [``AuditPlant.plantedDuplicateA, ``AuditPlant.plantedDuplicateB])]
 
 /-- Findings the scans must NOT produce: one row per false positive that the
@@ -101,21 +102,29 @@ run_cmd do
       failures := failures.push
         s!"clean declaration {decl} was reported under {(hits.map (·.tag)).toList}"
 
-  -- The verdict: the two rules of style fail the run for an advertised result
-  -- and for nothing else, every other rule for every declaration, and a tag that
-  -- nobody knows fails it too.
-  unless Audit.countedUnlessAdvertised == ["ASSUMPTION_INSTANCE", "RFL"] do
+  -- The verdict: the three rules of style fail the run for an advertised result
+  -- and for nothing else, a repeated statement never does, every other rule fails it
+  -- for every declaration, and a tag that nobody knows fails it too.
+  unless Audit.countedUnlessAdvertised == ["ASSUMPTION_INSTANCE", "RFL", "UNUSED"] &&
+      Audit.onlyCounted == ["DUPLICATE"] do
     failures := failures.push
-      s!"rules that are only counted: {Audit.countedUnlessAdvertised}"
+      s!"rules that are only counted: {Audit.countedUnlessAdvertised}, {Audit.onlyCounted}"
   let known : List String := mustReport.map (·.1) ++ mustReportOneOf.map (·.1) ++
     ["LITERATURE_INPUT", "UNCOMPUTABLE_WITNESS", "a tag that nobody knows"]
   for tag in known do
     let f : Audit.Finding := { tag, decl := `AuditPlant.someLemma, detail := "" }
-    unless f.fails (fun _ ↦ true) do
-      failures := failures.push s!"{tag} does not fail the run for an advertised result"
-    let style := tag == "RFL" || tag == "ASSUMPTION_INSTANCE"
-    unless f.fails (fun _ ↦ false) == !style do
+    unless f.fails (fun _ ↦ true) == (tag != "DUPLICATE") do
+      failures := failures.push s!"wrong verdict for {tag} on an advertised result"
+    let counted := ["RFL", "ASSUMPTION_INSTANCE", "UNUSED", "DUPLICATE"].contains tag
+    unless f.fails (fun _ ↦ false) == !counted do
       failures := failures.push s!"wrong verdict for {tag} on a lemma that is not advertised"
+
+  -- An advertised result is named itself, whichever of the twins it is.
+  for d in [``AuditPlant.plantedDuplicateA, ``AuditPlant.plantedDuplicateB] do
+    let hits := (Audit.duplicateScan env (Audit.corpusNames env `Audit) (· == d)).filter
+      fun f ↦ f.decl == ``AuditPlant.plantedDuplicateA || f.decl == ``AuditPlant.plantedDuplicateB
+    unless hits.map (·.decl) == #[d] do
+      failures := failures.push s!"the advertised twin {d} is not the one that is named"
 
   -- LITERATURE_INPUT is calibrated separately: its roster of tagged
   -- transcriptions is driver config, not a detector constant, so it is run

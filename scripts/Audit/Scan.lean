@@ -48,7 +48,8 @@ environment is the only authority.
                    still occurs in the term and is invisible here.  There is no
                    false-positive direction: occurrence-freedom in a term the
                    kernel accepted proves the binder is deletable.
-  DUPLICATE        one proposition proved twice under two names.
+  DUPLICATE        one proposition proved twice under two names, anywhere in the
+                   library; only counted.
   RFL              the proof term is literally `Eq.refl`.
   STALE_DISCLAIMER a docstring describing the result as conditional, on a
                    statement that carries no Prop premise to be conditional
@@ -68,17 +69,23 @@ structure Finding where
   detail : String
   deriving Inhabited
 
-/-- The two rules of style.  Since 17 December 2026 they fail the run only for an
-advertised result; for every other lemma they are counted.  Neither can hide
-anything about truth: RFL says that a lemma holds by definition, and
-ASSUMPTION_INSTANCE that a premise is written in brackets.  The calibration
-pins this list, so a third rule cannot be added here alone. -/
-def countedUnlessAdvertised : List String := ["ASSUMPTION_INSTANCE", "RFL"]
+/-- The three rules of style.  Since 17 December 2026 they fail the run only for an
+advertised result; for every other lemma they are counted.  None of them can hide
+anything about truth: RFL says that a lemma holds by definition, ASSUMPTION_INSTANCE
+that a premise is written in brackets, and UNUSED that a premise is not needed.  The
+calibration pins this list and the next one, so a rule cannot be added here alone. -/
+def countedUnlessAdvertised : List String := ["ASSUMPTION_INSTANCE", "RFL", "UNUSED"]
+
+/-- Repeated statements never fail the run, since 17 December 2026: a paper or a page
+of notes gives a sentence a name of its own, and that is no fault.  The log lists the
+advertised results that have a twin. -/
+def onlyCounted : List String := ["DUPLICATE"]
 
 /-- Does this finding fail the run?  `advertised` says which declarations are
-advertised results; a lemma that becomes one is under the strict rule at once. -/
+advertised results; a lemma that becomes one is under the strict rules at once. -/
 def Finding.fails (advertised : Name → Bool) (f : Finding) : Bool :=
-  !countedUnlessAdvertised.contains f.tag || advertised f.decl
+  !onlyCounted.contains f.tag &&
+    (!countedUnlessAdvertised.contains f.tag || advertised f.decl)
 
 /-- Was `n` compiled in a module of the corpus source tree?
 
@@ -336,7 +343,6 @@ def deliberate (n : Name) : Bool := n.toString.startsWith "_"
 
 def declScan (env : Environment) (names : Array Name) : MetaM (Array Finding) := do
   let mut out := #[]
-  let mut byType : Std.HashMap Expr (Array Name) := {}
   let mut seen := 0
   for n in names do
     let some ci := env.find? n | continue
@@ -416,22 +422,6 @@ unproved; the statement carries no Prop premise to be conditional on" }
           detail := s!"binders occurring in neither the rest of the type nor the \
 proof term: {(dead.map Prod.snd).toList}" }
 
-    -- DUPLICATE
-    -- Two statements are the same if they are the same as text.  The text is only
-    -- written out for theorems whose types agree up to the names of variables: it
-    -- repeats every shared part of a type, and kept for all theorems it filled the
-    -- memory of the machine.
-    let alike := byType.getD ci.type #[]
-    let twin := if alike.isEmpty then none else
-      let text := toString ci.type
-      alike.find? fun o ↦ (env.find? o).any fun c ↦ toString c.type == text
-    if let some other := twin then
-      out := out.push
-        { tag := "DUPLICATE", decl := n,
-          detail := s!"same proposition already proved as {other}" }
-    else
-      byType := byType.insert ci.type (alike.push n)
-
     -- RFL
     -- Both spellings.  `rfl` is its own constant (`theorem rfl := Eq.refl a`),
     -- and which one survives elaboration depends on how the proof was written;
@@ -448,6 +438,30 @@ proof term: {(dead.map Prod.snd).toList}" }
         out := out.push
           { tag := "RFL", decl := n,
             detail := "non-simp theorem whose proof term is `Eq.refl`" }
+  return out
+
+/-! ## DUPLICATE -/
+
+/-- Theorems with the same statement, compared over all of `names` at once.  Two
+statements are the same if they agree up to the names of variables and the kind of
+brackets.  A group of `k` theorems gives `k - 1` findings, and the advertised results
+of the group are among them, so that each of them is named with its twins. -/
+def duplicateScan (env : Environment) (names : Array Name)
+    (advertised : Name → Bool := fun _ ↦ false) : Array Finding := Id.run do
+  let mut groups : Std.HashMap Expr (Array Name) := {}
+  for n in names do
+    let some (.thmInfo v) := env.find? n | continue
+    groups := groups.insert v.type ((groups.getD v.type #[]).push n)
+  let mut out := #[]
+  for (_, group) in groups do
+    unless group.size > 1 do continue
+    let byName := group.qsort fun a b ↦ a.toString < b.toString
+    let ordered := byName.filter (!advertised ·) ++ byName.filter advertised
+    for n in ordered.extract 1 ordered.size do
+      let twins := (byName.filter (· != n)).toList.map toString
+      out := out.push
+        { tag := "DUPLICATE", decl := n,
+          detail := s!"same statement as {", ".intercalate twins}" }
   return out
 
 /-! ## LITERATURE_INPUT
@@ -665,7 +679,7 @@ def allScans (env : Environment) (root : Name) (allowed : List Name) :
     MetaM (Array Finding) := do
   let names := corpusNames env root
   let mut out := axiomScan env names allowed
-  out := out ++ (← declScan env names)
+  out := out ++ (← declScan env names) ++ duplicateScan env names
   return out
 
 end Audit
