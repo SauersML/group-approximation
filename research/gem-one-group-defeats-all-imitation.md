@@ -33,6 +33,7 @@ Each page says itself whether somebody other than its author has read the proof.
 - `gem-burnside-for-rank-models-over-finite-fields`: open: no infinite finitely generated group of some exponent has rank models over finite fields. Then some group is not weakly sofic, by the route `gem-non-weakly-sofic-from-rank-burnside`.
 - `gem-weakly-sofic-amalgams-over-finite-groups`: open: is the free product of two weakly sofic groups with a common finite subgroup weakly sofic? If not, we are done.
 - `gem-uniform-simplicity-does-not-stop-imitation`: a wall: a group in which every nontrivial element gives everything by eight conjugates can still be sofic. The example is not finitely generated.
+- `gem-private-conjugation-equations-say-only-width`: a wall: over any group every element is a product of at most four conjugates of any given nontrivial element and its inverse, so equations with private unknowns say nothing new.
 - `gem-fg-group-with-two-classes-is-imitable`: open: is some infinite finitely generated group in which all elements except `1` are conjugate weakly sofic? If not, we are done.
 - `gem-central-quotients-of-weakly-sofic-groups`: open: is a weakly sofic group modulo a central subgroup weakly sofic? A counterexample is a group that is not weakly sofic.
 
@@ -45,6 +46,7 @@ Each page says itself whether somebody other than its author has read the proof.
 - `gem-two-laws-of-a-finite-world`: a finite world obeys two laws, fair prices and no infinite crowd. Without either of them everything can be imitated.
 - `gem-covering-models-with-all-shuffles-are-sofic`: a wall for models made by hand: if their shuffles generate all even shuffles, the model is already a sofic one. Not yet read by a second agent.
 - `gem-weakly-sofic-is-sofic-with-submeasures`: weakly sofic is sofic with "a few sets cover everything" in place of "the shares add up to one".
+- `gem-relative-covering-needs-the-determinant`: in `PSL_n(q)` the price of one element in conjugates of another is a ratio of ranks plus a term from the determinant. Not yet read by a second agent.
 - `gem-weakly-sofic-burnside-is-a-rank-question`: for groups of a fixed exponent, weak soficity is a question about ranks over finite fields.
 - `gem-opposite-gears-are-never-almost-metabelian`: the first case of the next line, with a proof that shows where four gears are used.
 - `gem-opposite-gears-stay-far-from-solvable-laws`: in Higman's ring of four gears it would be enough to show that opposite gears almost satisfy one solvable law. This holds for every distance.
