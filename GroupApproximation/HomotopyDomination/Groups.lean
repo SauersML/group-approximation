@@ -10,11 +10,11 @@ product `U(G) × G`, by letters `h_i` that commute with all letters of `A`.  Thi
 second step, which adds the letters `h_i` once more.
 
 * `Kill.lift`, `Kill.hom_ext`: the universal property of the group of `killPres D g`.
-* `exists_words`: if `D.A` presents `U(G) × G` and the letters `h_i` generate `G`, there are words
-  `g j` such that `killPres D g` presents `U(G × G)`.  The new letters `h_i` are the second factor
-  of the free factor `G × G`.  They commute with the two copies of the first factor, and the second
-  factor of the acting copy acts on them by conjugation; so `h_k⁻¹` followed by the old letter `h_k`
-  commutes with them.
+* `exists_words`: if `D.A` presents `U(G) × G` and the letters `h_i`, with their relators, present
+  `G`, there are words `g j` such that `killPres D g` presents `U(G × G)`.  The new letters `h_i`
+  are the second factor of the free factor `G × G`.  They commute with the two copies of the first
+  factor, and the second factor of the acting copy acts on them by conjugation; so `h_k⁻¹` followed
+  by the old letter `h_k` commutes with them.
 * `exists_two_steps`: there are such data, where the second presentation has the group of `A` again
   and the first one has not.
 -/

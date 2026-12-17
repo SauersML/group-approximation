@@ -27,7 +27,8 @@ What the words mean here.
 
 What is not stated here.
 
-* The dimension of the polyhedra.  By a written proof it can be two; Lean does not say so.
+* The dimension of the polyhedra.  That it can be two is `PolyhedraAnswerDimTwo` in
+  `StatementDimTwo`.
 * Without compactness the answer "no" is older: T. E. Stewart (1958) has spaces that are not
   compact, as R. Komendarczyk, S. Kwasik and W. Rosicki report in arXiv:1410.5465.
 -/

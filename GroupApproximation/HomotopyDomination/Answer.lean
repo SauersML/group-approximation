@@ -13,8 +13,9 @@ import GroupApproximation.HopfDegreeOne.Triangulate
   equivalent.
 
 The two polyhedra are the complexes of the two presentations of `exists_pair`, up to homotopy.  They
-are not homotopy equivalent because their fundamental groups `U(G)` and `U(G) × G` are not
-isomorphic.  The words of the statements are explained in `Statement`.
+are not homotopy equivalent because the groups `U(G)` and `U(G) × G` that they present are not
+isomorphic (`mulEquiv_of_homotopyEquiv`).  That these are the fundamental groups is not proved here.
+The words of the statements are explained in `Statement`.
 -/
 
 namespace GroupApproximation.HomotopyDomination
