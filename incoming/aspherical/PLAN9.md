@@ -11,6 +11,11 @@
 - `largeAnswer`: the first statement without the number and without "onto".
 - `not_asphericalHopfQuestion`: hence a self-map of a closed orientable aspherical manifold that is an isomorphism on the top homology need not be a homotopy equivalence.
 
+`GroupApproximation/Aspherical/CoveringAnswer.lean`:
+
+- `not_strongHopfQuestion`: the self-map is not homotopic to a covering map either. So the question of C. Neofytidis (arXiv:1712.03582, Problem 1.2), whether every self-map of non-zero degree of a closed oriented aspherical manifold is a homotopy equivalence or homotopic to a non-trivial covering, has the answer no.
+- `injective_map_of_homotopic_isCoveringMap`: a map that is homotopic to a covering map is injective on the fundamental group, at every base point.
+
 **Nothing is assumed.** Lean reports the three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) for all of them. The definitions are in `GroupApproximation/Aspherical/Statement.lean`, `GroupApproximation/Aspherical/OntoAnswer.lean` and `GroupApproximation/HopfDegreeOne/Statement.lean`.
 
 What the Lean theorem does not say:
