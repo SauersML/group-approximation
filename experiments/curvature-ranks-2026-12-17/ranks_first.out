@@ -1,0 +1,98 @@
+python 3.12.3 numpy 2.5.5
+n=5 m=1 p=2147483629 G3: unknowns=75 rank=62 G3 fails at weight 0 (13 unknowns, rank 10) G2: full rank 10 for every s tensors=2c917522e52a1787794a80c2b0b3d658f95189c781f177b027b2630aa196d19d seconds=0.0
+n=5 m=2 p=2147483629 G3: unknowns=75 rank=51 G3 fails at weight 0 (13 unknowns, rank 9) G2: G2 fails for s = 2 at weight -3: 1 unknowns, rank 0 tensors=a1fe45bc20731c435f366a0af6c65405319c32cb6ca31578de7c0c2091f45000 seconds=0.0
+n=5 m=3 p=2147483629 G3: unknowns=75 rank=41 G3 fails at weight 0 (13 unknowns, rank 6) G2: G2 fails for s = 1 at weight -3: 1 unknowns, rank 0 tensors=b5b9c449fe69847c83a4e6b6b131df4a091b7ecfbb7d6c02025312d4af4a134a seconds=0.0
+n=5 m=4 p=2147483629 G3: unknowns=75 rank=32 G3 fails at weight 0 (13 unknowns, rank 4) G2: G2 fails for s = -2 at weight -3: 1 unknowns, rank 0 tensors=4c21eff371a440c9b9ac3c0a537e6ed6996bd9bf64977fb6069e5740cf2d9b59 seconds=0.0
+n=5 m=5 p=2147483629 G3: unknowns=75 rank=23 G3 fails at weight 0 (13 unknowns, rank 2) G2: G2 fails for s = -2 at weight -3: 1 unknowns, rank 0 tensors=df7345a61e43e9ac2d26e9c9c6a9c1f56d4eba6789b6796d2a47de69b2a0775a seconds=0.0
+n=5 m=6 p=2147483629 G3: unknowns=75 rank=15 G3 fails at weight 0 (13 unknowns, rank 1) G2: G2 fails for s = -2 at weight -3: 1 unknowns, rank 0 tensors=86bae251ce6f27f1d3d319f2fd0e85cf9be2698ff550038b8f83258ca4ec357d seconds=0.0
+n=5 m=7 p=2147483629 G3: unknowns=75 rank=6 G3 fails at weight 0 (13 unknowns, rank 0) G2: G2 fails for s = -2 at weight -3: 1 unknowns, rank 0 tensors=a0c2643e115f8469e985c04bfe3b3051b00609e1892b1da7a0043005fe3bafb0 seconds=0.0
+n=5: NOT PROVED; good positive weights [], needed 3; seconds=0.0
+not proved: [5]
+python 3.12.3 numpy 2.5.5
+n=4 m=1 p=2147483629 G3: unknowns=40 rank=19 level=-1 G2: G2 fails for s = -2 at weight 0: 2 unknowns, rank 1 tensors=5c9963629ab3f3b9524560e4416316224a2446042417ed29b96302911e043c5c seconds=0.0
+n=4 m=2 p=2147483629 G3: unknowns=40 rank=17 level=-1 G2: G2 fails for s = -2 at weight -3: 1 unknowns, rank 0 tensors=daf66062b9661aa52852ee5870ccf44cc68876096cddd73afa81aee6125c250a seconds=0.0
+n=4 m=3 p=2147483629 G3: unknowns=40 rank=14 level=-1 G2: G2 fails for s = -2 at weight 0: 2 unknowns, rank 1 tensors=f02fe65b98e5da4c2da155f594a5d9c08a7589b57b9b8dc1b5dc5d0c6618ccc9 seconds=0.0
+n=4 m=4 p=2147483629 G3: unknowns=40 rank=12 level=-1 G2: G2 fails for s = -2 at weight -3: 1 unknowns, rank 0 tensors=3456e38175798a2ed92b6da653c10d76230a6f57570c5efa67dbe6b368ed000e seconds=0.0
+n=4 m=5 p=2147483629 G3: unknowns=40 rank=6 level=-1 G2: G2 fails for s = -2 at weight -3: 1 unknowns, rank 0 tensors=765301cea07b69e34303ebaad098f66c80d8b2c1ccba2bc4def3008e71e49413 seconds=0.0
+n=4 m=6 p=2147483629 G3: unknowns=40 rank=6 level=-1 G2: G2 fails for s = -2 at weight -3: 1 unknowns, rank 0 tensors=6e680bba02171b1a6939856c891d93e919f8f3b2332d23c5315fb8703d64b3e5 seconds=0.0
+n=4 m=7 p=2147483629 G3: unknowns=40 rank=2 level=-1 G2: G2 fails for s = -2 at weight -3: 1 unknowns, rank 0 tensors=449c5795f2e6fa4e922dce2aa0a980ac4447c2850e92e0cc0e5861f16b550b1f seconds=0.0
+n=4 by ranks: NOT PROVED; needed {0: 3, 1: 2, 2: 2, 3: 1, 4: 1}, found {0: 0, 1: 0, 2: 0, 3: 0, 4: 0}; G2 needed 3, found 0
+n=5 m=1 p=2147483629 G3: unknowns=75 rank=62 level=0 G2: full rank 10 for every s tensors=2c917522e52a1787794a80c2b0b3d658f95189c781f177b027b2630aa196d19d seconds=0.0
+n=5 m=2 p=2147483629 G3: unknowns=75 rank=51 level=-1 G2: G2 fails for s = 2 at weight -3: 1 unknowns, rank 0 tensors=a1fe45bc20731c435f366a0af6c65405319c32cb6ca31578de7c0c2091f45000 seconds=0.0
+n=5 m=3 p=2147483629 G3: unknowns=75 rank=41 level=-1 G2: G2 fails for s = 1 at weight -3: 1 unknowns, rank 0 tensors=b5b9c449fe69847c83a4e6b6b131df4a091b7ecfbb7d6c02025312d4af4a134a seconds=0.0
+n=5 m=4 p=2147483629 G3: unknowns=75 rank=32 level=-1 G2: G2 fails for s = -2 at weight -3: 1 unknowns, rank 0 tensors=4c21eff371a440c9b9ac3c0a537e6ed6996bd9bf64977fb6069e5740cf2d9b59 seconds=0.0
+n=5 m=5 p=2147483629 G3: unknowns=75 rank=23 level=-1 G2: G2 fails for s = -2 at weight -3: 1 unknowns, rank 0 tensors=df7345a61e43e9ac2d26e9c9c6a9c1f56d4eba6789b6796d2a47de69b2a0775a seconds=0.0
+n=5 m=6 p=2147483629 G3: unknowns=75 rank=15 level=-1 G2: G2 fails for s = -2 at weight -3: 1 unknowns, rank 0 tensors=86bae251ce6f27f1d3d319f2fd0e85cf9be2698ff550038b8f83258ca4ec357d seconds=0.0
+n=5 m=7 p=2147483629 G3: unknowns=75 rank=6 level=-1 G2: G2 fails for s = -2 at weight -3: 1 unknowns, rank 0 tensors=a0c2643e115f8469e985c04bfe3b3051b00609e1892b1da7a0043005fe3bafb0 seconds=0.0
+n=5 by ranks: NOT PROVED; needed {0: 3, 1: 3, 2: 2, 3: 2, 4: 1, 5: 1}, found {0: 1, 1: 0, 2: 0, 3: 0, 4: 0, 5: 0}; G2 needed 3, found 1
+not proved: [4, 5]
+python 3.12.3 numpy 2.5.5
+n=6 m=1 p=2147483629 G3: unknowns=126 rank=124 G3 fails at weight -1 (13 unknowns, rank 12) G2: G2 fails for s = 1 at weight 0: 3 unknowns, rank 2 tensors=b4e3c14327070362d63ba697d5158464e41712b1276d5b43592194efa1b14c70 seconds=0.0
+n=6 m=2 p=2147483629 G3: unknowns=126 rank=123 G3 fails at weight -2 (13 unknowns, rank 12) G2: full rank 15 for every s tensors=5e711d2abf299e3031f75471421ae3e183b0f0932e2556384f77667536a969ac seconds=0.0
+n=6 m=3 p=2147483629 G3: unknowns=126 rank=112 G3 fails at weight -1 (13 unknowns, rank 12) G2: full rank 15 for every s tensors=88adc34860ba4724f4b72acab798bb3e30b68df63ed8128e35a1fcb697420a8e seconds=0.0
+n=6 m=4 p=2147483629 G3: unknowns=126 rank=98 G3 fails at weight 0 (14 unknowns, rank 12) G2: G2 fails for s = -1 at weight 0: 3 unknowns, rank 2 tensors=fac8f335824e4073f83ed28440bb58a663a9abdd8df700f5292db8544d310e3b seconds=0.0
+n=6 m=5 p=2147483629 G3: unknowns=126 rank=84 G3 fails at weight 0 (14 unknowns, rank 10) G2: G2 fails for s = -3 at weight 0: 3 unknowns, rank 2 tensors=ca0a37ebd1a70e1fc0a4f2918e3adfa394b906da32a74c21f1e14f777c6d93ce seconds=0.0
+n=6 m=6 p=2147483629 G3: unknowns=126 rank=73 G3 fails at weight 0 (14 unknowns, rank 8) G2: G2 fails for s = -3 at weight -5: 1 unknowns, rank 0 tensors=5ea78f53624aad1148ce43233f21fef01dbe9e778486842c951cc911de770dfd seconds=0.0
+n=6 m=7 p=2147483629 G3: unknowns=126 rank=60 G3 fails at weight 0 (14 unknowns, rank 6) G2: G2 fails for s = -3 at weight -5: 1 unknowns, rank 0 tensors=52ac52fb5e2063aea37a86a080321e1c9a43b897528e9faa96dd4ae161fea4cc seconds=0.0
+n=6 m=8 p=2147483629 G3: unknowns=126 rank=48 G3 fails at weight 0 (14 unknowns, rank 3) G2: G2 fails for s = -3 at weight -5: 1 unknowns, rank 0 tensors=303bd0de7130c9f247f54fc8f017d012522376258a183962cc66c42578ae8570 seconds=0.0
+n=6 m=9 p=2147483629 G3: unknowns=126 rank=39 G3 fails at weight 0 (14 unknowns, rank 2) G2: G2 fails for s = -3 at weight -5: 1 unknowns, rank 0 tensors=516b40950b0b5f40da241354870cc073825dee6a4d8afe6903e981feae11eaf9 seconds=0.0
+n=6 m=10 p=2147483629 G3: unknowns=126 rank=30 G3 fails at weight 0 (14 unknowns, rank 1) G2: G2 fails for s = -3 at weight -5: 1 unknowns, rank 0 tensors=76735172468160c7487e84b11c43a44f814bfe014ecc69662426344a7f4a7e58 seconds=0.0
+n=6 m=11 p=2147483629 G3: unknowns=126 rank=12 G3 fails at weight 0 (14 unknowns, rank 1) G2: G2 fails for s = -3 at weight -5: 1 unknowns, rank 0 tensors=d59c0fe8657034a9b5b9fb146c31c4b46f44c7b092f625048c526b11bbdc94ac seconds=0.0
+n=6: NOT PROVED; good positive weights [], needed 4; seconds=0.1
+n=7 m=1 p=2147483629 G3: unknowns=196 rank=195 good G2: full rank 21 for every s tensors=21eea94cb8e846602420f1e156de9b26cd60016f3bd601bf552c67abb6e4ad7a seconds=0.0
+n=7 m=2 p=2147483629 G3: unknowns=196 rank=195 good G2: full rank 21 for every s tensors=7961d7b35681b8da99f44af53d5efbc28109293802681ad2d546edd885ceae9b seconds=0.0
+n=7 m=3 p=2147483629 G3: unknowns=196 rank=193 G3 fails at weight -5 (8 unknowns, rank 7) G2: full rank 21 for every s tensors=71cefb5a9d276f5d115fe7ba1c58388bd643397bceb5cc646b960f6498f48743 seconds=0.0
+n=7 m=4 p=2147483629 G3: unknowns=196 rank=174 G3 fails at weight -2 (20 unknowns, rank 17) G2: G2 fails for s = 3 at weight -5: 1 unknowns, rank 0 tensors=8694dc4d3f231b97e766f301747af5c58da3bc6464c79009745121972c86da32 seconds=0.0
+n=7 m=5 p=2147483629 G3: unknowns=196 rank=152 G3 fails at weight -1 (22 unknowns, rank 17) G2: G2 fails for s = 2 at weight -5: 1 unknowns, rank 0 tensors=f476c26beaea577036a30476e5447c80c239b2971834e73140ea82925b2f36bb seconds=0.0
+n=7 m=6 p=2147483629 G3: unknowns=196 rank=129 G3 fails at weight 0 (24 unknowns, rank 17) G2: G2 fails for s = -3 at weight -5: 1 unknowns, rank 0 tensors=55df0324e91aa6eee4370a97362ef9c5f1b44b188da3e3f1f96aa11519d8c556 seconds=0.0
+n=7 m=7 p=2147483629 G3: unknowns=196 rank=106 G3 fails at weight 0 (24 unknowns, rank 12) G2: G2 fails for s = -3 at weight -5: 1 unknowns, rank 0 tensors=ab61b648662d931692a72767ec5084dc756e992f320c4e7e472e36e051c7ec91 seconds=0.0
+n=7 m=8 p=2147483629 G3: unknowns=196 rank=85 G3 fails at weight 0 (24 unknowns, rank 7) G2: G2 fails for s = -3 at weight -5: 1 unknowns, rank 0 tensors=06a3192da7fe9f05eb053a192465db1c02fb74658abd544ffcd01479992d592a seconds=0.0
+n=7 m=9 p=2147483629 G3: unknowns=196 rank=64 G3 fails at weight 0 (24 unknowns, rank 4) G2: G2 fails for s = -3 at weight -5: 1 unknowns, rank 0 tensors=331eca5506b2848a176b38ecc58ea2a61132c63db0490e8d5969aa703743ce38 seconds=0.0
+n=7 m=10 p=2147483629 G3: unknowns=196 rank=48 G3 fails at weight 0 (24 unknowns, rank 2) G2: G2 fails for s = -3 at weight -5: 1 unknowns, rank 0 tensors=fa9e7e502cc8a39728e1a67e6220bea32af61424f177e51fbe00ffe384ade169 seconds=0.0
+n=7 m=11 p=2147483629 G3: unknowns=196 rank=15 G3 fails at weight 0 (24 unknowns, rank 1) G2: G2 fails for s = -3 at weight -5: 1 unknowns, rank 0 tensors=5521cb7cca87e7d2c2ce3b7048c2e9fc92e20507f2dcb923964f133633d84fce seconds=0.0
+n=7: NOT PROVED; good positive weights [1, 2], needed 4; seconds=0.2
+n=8 m=1 p=2147483629 G3: unknowns=288 rank=287 good G2: full rank 28 for every s tensors=94d5f7aa85c9b6e2ca2e7455af92abae285778fff3aff9315d6104f14c3e87ae seconds=0.1
+n=8 m=2 p=2147483629 G3: unknowns=288 rank=287 good G2: full rank 28 for every s tensors=9c578587af34648e44522e6aa6398cebff0b71f4c8755df31ea65863703baeb4 seconds=0.1
+n=8 m=3 p=2147483629 G3: unknowns=288 rank=287 good G2: full rank 28 for every s tensors=8ef7ff6fb0536501de4f3904bbd6f13796e347c6ae33c30aa1118e7ea32f6da3 seconds=0.1
+n=8 m=4 p=2147483629 G3: unknowns=288 rank=287 good G2: full rank 28 for every s tensors=a8d2415185559fa32cb742f9a7837155d0eed7411cb3d45a9e5b7841841d5bb6 seconds=0.1
+n=8 m=5 p=2147483629 G3: unknowns=288 rank=284 G3 fails at weight -7 (8 unknowns, rank 7) G2: full rank 28 for every s tensors=66d82bd3768cb7c09cf85b2e97c3058b0440f9a7db6987732cfcbea96a8c37c5 seconds=0.1
+n=8 m=6 p=2147483629 G3: unknowns=288 rank=268 G3 fails at weight -4 (18 unknowns, rank 16) G2: G2 fails for s = 4 at weight -7: 1 unknowns, rank 0 tensors=db7954f15e387a23c43f258cfbeba7b4325e4166e9a89ae68f2c03d100301aea seconds=0.0
+n=8 m=7 p=2147483629 G3: unknowns=288 rank=245 G3 fails at weight -1 (24 unknowns, rank 23) G2: G2 fails for s = 1 at weight 0: 4 unknowns, rank 3 tensors=ff1d7ccb6034f3844b94857ac93df97f758f9bbbdadee985e58fbbaa9400ae15 seconds=0.0
+n=8 m=8 p=2147483629 G3: unknowns=288 rank=222 G3 fails at weight -1 (24 unknowns, rank 22) G2: G2 fails for s = -4 at weight -7: 1 unknowns, rank 0 tensors=f931f352583f35686eecb9223dde9834f8c7194bbf79045280cadf702d30c2a6 seconds=0.0
+n=8 m=9 p=2147483629 G3: unknowns=288 rank=199 G3 fails at weight 0 (24 unknowns, rank 22) G2: G2 fails for s = -4 at weight -7: 1 unknowns, rank 0 tensors=fdf2224cb726d00aba25659a7113da507d54a17e0414838a8cccac30d47bf821 seconds=0.0
+n=8 m=10 p=2147483629 G3: unknowns=288 rank=168 G3 fails at weight 0 (24 unknowns, rank 16) G2: G2 fails for s = -4 at weight -7: 1 unknowns, rank 0 tensors=e31991f6d9ee9ce1f676e005d0637799da35e84fb112bf1758e63ab1bf0e5c42 seconds=0.0
+n=8 m=11 p=2147483629 G3: unknowns=288 rank=146 G3 fails at weight 0 (24 unknowns, rank 11) G2: G2 fails for s = -4 at weight -7: 1 unknowns, rank 0 tensors=14cd5fd778722bbadcfd3c5dada63a63e437cfbf9ce3aac1cbb99b03ace86eae seconds=0.0
+n=8 m=12 p=2147483629 G3: unknowns=288 rank=122 G3 fails at weight 0 (24 unknowns, rank 7) G2: G2 fails for s = -4 at weight -7: 1 unknowns, rank 0 tensors=ef281648ec70701ac6eef9f4c1e54c4d7abf235138ae53c00da5b676eac58b48 seconds=0.0
+n=8 m=13 p=2147483629 G3: unknowns=288 rank=101 G3 fails at weight 0 (24 unknowns, rank 5) G2: G2 fails for s = -4 at weight -7: 1 unknowns, rank 0 tensors=03eaa065a859e080e5fea274fcce289c1ab7e9d1480545000dbfd17156788e5a seconds=0.0
+n=8 m=14 p=2147483629 G3: unknowns=288 rank=76 G3 fails at weight 0 (24 unknowns, rank 3) G2: G2 fails for s = -4 at weight -7: 1 unknowns, rank 0 tensors=43be46da2972d96a873c5deb589adf6680d150f10d48a91d85e7952a1a284a60 seconds=0.0
+n=8 m=15 p=2147483629 G3: unknowns=288 rank=25 G3 fails at weight 0 (24 unknowns, rank 2) G2: G2 fails for s = -4 at weight -7: 1 unknowns, rank 0 tensors=c2ad908d70eaed10afe2267887a81c101360173601af95d2db48e8a96679c6b1 seconds=0.0
+n=8: NOT PROVED; good positive weights [1, 2, 3, 4], needed 5; seconds=0.5
+n=9 m=1 p=2147483629 G3: unknowns=405 rank=404 good G2: full rank 36 for every s tensors=7923f43c27183fcfd0b13078b97f04349a885d20c3784cb844cb467c83cefc60 seconds=0.1
+n=9 m=2 p=2147483629 G3: unknowns=405 rank=404 good G2: full rank 36 for every s tensors=e27cabe3d989d355c093d77e1448dd71596ef9c6bc61dd19f97141f6cdda7a57 seconds=0.1
+n=9 m=3 p=2147483629 G3: unknowns=405 rank=404 good G2: full rank 36 for every s tensors=dfa0bcdd350a3a8e312ca65dec2846c025bea8fc9eff69258b1f1520531a2c6c seconds=0.1
+n=9 m=4 p=2147483629 G3: unknowns=405 rank=404 good G2: full rank 36 for every s tensors=17de30ff4211183d571759e49932e574473f14e6fdda2f821b28a1867b039f05 seconds=0.1
+n=9 m=5 p=2147483629 G3: unknowns=405 rank=404 good G2: full rank 36 for every s tensors=d265841a968f18f7c1510ced3367cffc240f3470adddb7117bf7db535e932bda seconds=0.1
+n=9: PROVED; good positive weights [1, 2, 3, 4, 5], needed 5; seconds=0.6
+n=10 m=1 p=2147483629 G3: unknowns=550 rank=549 good G2: full rank 45 for every s tensors=1c0866d98229e97662a1504d1b893338a106e1080bd7fe68e88772957a6ae417 seconds=0.2
+n=10 m=2 p=2147483629 G3: unknowns=550 rank=549 good G2: full rank 45 for every s tensors=5f49f52968a360c609e627983988a9a1d6487d17e93cf72876a991efbee2ca44 seconds=0.2
+n=10 m=3 p=2147483629 G3: unknowns=550 rank=549 good G2: full rank 45 for every s tensors=c4cc1529d18f8b95d3145a21ca0d3a687622c549260f36a340315b47bfeb1fcc seconds=0.2
+n=10 m=4 p=2147483629 G3: unknowns=550 rank=549 good G2: full rank 45 for every s tensors=52d8ee569ef01c752f7de3084baac09da39b098aee2a62b0db96bac0f4e8f6f5 seconds=0.2
+n=10 m=5 p=2147483629 G3: unknowns=550 rank=549 good G2: full rank 45 for every s tensors=9d5eb132ceb9d6f1ab5efb9ee950fd3e0a4f12ff05495b65b699dd66bfd40d0a seconds=0.2
+n=10 m=6 p=2147483629 G3: unknowns=550 rank=549 good G2: full rank 45 for every s tensors=b079bdb833a02e43c81fb8a4ba7835b49af244a7beedb0cc95bda956a6d4afc6 seconds=0.2
+n=10: PROVED; good positive weights [1, 2, 3, 4, 5, 6], needed 6; seconds=1.1
+n=11 m=1 p=2147483629 G3: unknowns=726 rank=725 good G2: full rank 55 for every s tensors=5d28b2becc3a72dbd782740115d01e7a2d71235ea69cdea805b99bc61874a6af seconds=0.4
+n=11 m=2 p=2147483629 G3: unknowns=726 rank=725 good G2: full rank 55 for every s tensors=8a76ac7fbb7b55e5adab393b7bb59bbef307dcc707e57d600a9ab36161da8556 seconds=0.4
+n=11 m=3 p=2147483629 G3: unknowns=726 rank=725 good G2: full rank 55 for every s tensors=2f6933a2b3d594496d25420fa77a985601c970442495783693d3d6f296ef55c3 seconds=0.3
+n=11 m=4 p=2147483629 G3: unknowns=726 rank=725 good G2: full rank 55 for every s tensors=edca4a129f601b3cedfb7b881955621922ba9abe16c6660622d4da398bd4f53c seconds=0.3
+n=11 m=5 p=2147483629 G3: unknowns=726 rank=725 good G2: full rank 55 for every s tensors=a727b10dd29ea00708ed280a47a7fece2a0792f19678791501693fefaa265aac seconds=0.3
+n=11 m=6 p=2147483629 G3: unknowns=726 rank=725 good G2: full rank 55 for every s tensors=6886f006aa6b8aab26e3d15e1243929928c74aa768a4b0858f28d552264dbb29 seconds=0.3
+n=11: PROVED; good positive weights [1, 2, 3, 4, 5, 6], needed 6; seconds=2.0
+n=12 m=1 p=2147483629 G3: unknowns=936 rank=935 good G2: full rank 66 for every s tensors=a685f092b5ff9c62fe20e992201dfc373c81fa13eb21edbb6c30b75aaf83701c seconds=0.6
+n=12 m=2 p=2147483629 G3: unknowns=936 rank=935 good G2: full rank 66 for every s tensors=b7295f7df09fe29859ff6518177fd75a9a5fa7992163a2b552cad29375f77f31 seconds=0.6
+n=12 m=3 p=2147483629 G3: unknowns=936 rank=935 good G2: full rank 66 for every s tensors=00d5aa356d572a09f73f78462c31474066825993cd4a54e7498268b032e23053 seconds=0.5
+n=12 m=4 p=2147483629 G3: unknowns=936 rank=935 good G2: full rank 66 for every s tensors=442cc4eb4f4ca06fc07d6f81f5c0c041043f2988107ffc0b0bcb2294b90eefbe seconds=0.5
+n=12 m=5 p=2147483629 G3: unknowns=936 rank=935 good G2: full rank 66 for every s tensors=209979e1bb6bc60cd211098f01ed9b9539fb0d11cd863637c847294bf2fa1cc1 seconds=0.5
+n=12 m=6 p=2147483629 G3: unknowns=936 rank=935 good G2: full rank 66 for every s tensors=cbfe6148b786adc9ca589191adfe3d8ead0b52784cd4737107074d56058bb7e3 seconds=0.5
+n=12 m=7 p=2147483629 G3: unknowns=936 rank=935 good G2: full rank 66 for every s tensors=bbbce8014781b97c4d2d74d25743b9b2d8151ee6ba4ee32e1e8aa619adebf6cf seconds=0.4
+n=12: PROVED; good positive weights [1, 2, 3, 4, 5, 6, 7], needed 7; seconds=3.5
+not proved: [6, 7, 8]

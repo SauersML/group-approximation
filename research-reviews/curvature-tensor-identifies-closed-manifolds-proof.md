@@ -141,3 +141,150 @@ Lemma 4 is far from sharp: for `w = 6` the bound is 19 and the smallest rank see
 
 - The estimates of Sections 2 to 5 as such, and the sources quoted there.
 - Novelty. Older work close to G3, seen in search excerpts only: R. S. Kulkarni, *Curvature and metric*, Ann. of Math. 91 (1970), 311-331; S.-T. Yau, *Curvature preserving diffeomorphisms*, Ann. of Math. 100 (1974), 121-130; A. Rendall, ANU CMA Proceedings 19, on whether nearby curvature comes from nearby metrics in dimension 4 (https://maths.anu.edu.au/files/CMAProcVol19-Rendall.pdf).
+
+# Second round, 17 December 2026: Section 6 for every dimension from 9 on
+
+The reports above are about the version for dimension at least 41. Section 6 was then replaced. Both readers read the new section and the proof page that is here now (sha256 984b055f447e) and found them correct. Their reports follow. The programs are in `experiments/curvature-ranks-2026-12-17/`. The file `ranks_first.out` there contains only the result lines of the output that the readers name, so its check sum is another one. The numbers in the two lists of inequalities, for `n = 9` and `n = 10`, and the sum of the four counts in Lemma 5 were computed once more by hand when the page was put here; they are right.
+
+## Review: a new Section 6, Proposition 1 for every n >= 9
+
+Referee for the algebra, 17 December 2026. File read: `curvature-section-6-from-9.md`, sha256
+`fb5f8f596289030e7fd8a6e7f5282379ef80ca5d023332dffdeeff57403d39c6`. It is read together with the proof page d33fa9aa349e, whose parts for G1,
+for G2 with v not 0 and for G3 with E not a multiple of 1 are kept.
+
+### Verdict
+
+**Correct.** Proposition 1' is proved: for n >= 10 by hand, for n = 9 with an exact computation that I repeated with my own program
+and other random numbers. It can replace Section 6 of the proof page, and Lemma 4 there is no longer needed. The theorem then
+holds for n >= 9. Two words are missing in the text for n = 9 (below); no argument changes.
+
+### The merged proof page
+
+File: `curvature-tensor-identifies-closed-manifolds-proof.from9.md`, sha256
+`984b055f447e18da03f2a6d22ce70ba979c06e9b8fb874b77eea37336751b290`. **Verdict on the algebra (Section 6): correct.** I compared it line by
+line with the page d33fa9aa349e and with the frozen section.
+- Sections 1 to 5 differ only in the bound for n, the date and one formula in the notation that is no longer used.
+- Section 6 is the text read here, with the lemmas numbered 4, 5, 6. The four additions are right: the symmetries and the formula for U and T,
+  the scaling for E (the entry from e_1 to e_2 is multiplied by t^2, every other one by at most t), the reason why a line
+  fixed by a Borel subgroup lies in one summand (its weight is the highest weight of only one of them), and the projective space of
+  the pairs (E,X) modulo (1,0).
+- "The first two of these numbers are negative for n = 9": they are -15 and -35, and the third is 4. Right.
+- The remark on n = 5 (75 equations, 74 unknowns) has the right numbers; that G3 fails somewhere on every M is stated there as an
+  expectation, and it is one.
+- *The computation for n = 9, exactly as printed.* I built the five pairs from the formula on the page only and tested them with my own linear
+  algebra (check18.py): rank 404 of 405 for all five, and the five check sums are those in the author's output
+  (`ranks_first.out`, 400967faf06b). With check17.py this is a second program for dimension 9.
+- One word could be added: the 8 bytes are read as a number with the first byte leading (big endian).
+
+### Line by line
+
+- **The principle.** Right. The set of X with rank of L_X at most r is a closed invariant cone; its projective variety has a point
+  fixed by a Borel subgroup, and that is a highest weight line.
+- **Lemma 1.** Right. m_4, ..., m_1 recomputed from Sym^2(Λ^2 V) - Λ^4 V, and the formula in n. Direct rank computation: 58, 104, 170 for
+  n = 6, 7, 8 and 28 for n = 5.
+- **(A), n >= 6.** Right; the difference is 18 for n = 6 and grows. For k = 1 it is 0, so n = 5 does need its own argument.
+- **(A), n = 5.** Right. Kernels of semisimple X from the weights: 16, 14, 8, 6 in exactly the cases named. Nilpotent types (2,2,1), (3,1,1),
+  (5): ranks 28, 34, 42. Codimension at least 11.
+- **Lemma 2(a), (c).** Right. In (c), X(a)b is a multiple of a and disappears because R(a, ...) = 0.
+- **Lemma 2(b).** Right, all signs followed.
+  - Step 1 and step 2 as stated; the three sums R(h,h';e_u,f_u) + R(h,h';e_w,f_w) = 0 give that each is 0.
+  - Step 3: M_vu is symmetric by step 2, and this is needed to bring the first two terms together. The system gives 8 conditions.
+  - Step 4: the first Bianchi identity gives 3R(e_3,h;f_1,f_2) = 0.
+  - *Independence.* Step 1 concerns the component of R without any f; steps 2 and 3 the components with one f, step 3 only what step 2
+    leaves free; step 4 the part Λ^2 H* ⊗ Λ^2 F* of the components with two f. So the numbers add up.
+  - *By machine* (check15.py): the conditions listed have rank exactly 30, 82, 166 for n = 6, 7, 8, equal to the formula, and they
+    all follow from β(X_3·R) = 0. The ranks of X_3 are 50, 108, 198.
+- **Proof of (B).** Right. A closed cone that meets a linear subspace L only in 0 has dimension at most the codimension of L. The three groups are
+  exhaustive, each uses its own dimension and least rank, and the three inequalities are the ones needed. The two polynomial
+  formulas and the table are right; the inequalities hold for n = 10 and increase from there. For n = 9 the first one fails (224
+  against 239, and 227 with the exact rank), as the text says.
+- **Lemma 3.** Right. 5 weights and their negatives give codimension at least 10 > 9.
+- **Computation for n = 9.** Rank 404 of 405 for the weights 1 to 5, in the author's output and in my check17.py. As a control mine gives
+  195 and 193 for n = 7 and the weights 2 and 3, the same as the author's output, where the second one fails.
+  The program that was run (323b8ea5da03) has the same syntax tree as the file I refereed earlier (80b3ff58f846), without its comments.
+
+### Small changes
+
+1. n = 9: say that U is symmetric in (b,i) and in (c,j), and T in (a,b,i) and in (c,j). Without this R and S do not satisfy the Bianchi
+   identities.
+2. n = 9: name the program and its output by hash; a published proof needs both files next to it.
+3. The title, the statement and the corollary of the proof page say n >= 41; so do its lines "Only the count in Section 6 needs
+   n >= 41", the remark "The number 41" and "For 5 <= n <= 40". They change with this section.
+
+The analysis (Sections 2 to 5 of the proof page) is not part of this review.
+
+## Review: the new Section 6, Proposition 1 for every dimension from 9 on
+
+Reader: ref-curv-analysis, an AI agent that had no part in the work. 17 December 2026, by hand.
+
+| Text | sha256 |
+|---|---|
+| the new Section 6, `curvature-section-6-from-9` | `fb5f8f596289030e7fd8a6e7f5282379ef80ca5d023332dffdeeff57403d39c6` |
+| the proof page with this section put in, confirmed here | `984b055f447e18da03f2a6d22ce70ba979c06e9b8fb874b77eea37336751b290` |
+| the program, `rigidity_node.py` | `323b8ea5da0327a1d866f94a8a9b0f5b0521bf5ad5da5184adecdd18a5b529b3` |
+| its output, `ranks1-out.txt` | `547d63cf54c83d7a3b8f77c3cf443bc86cde601e413396df617f3137282341e6` |
+
+### Verdict
+
+**Correct.** For `n >= 10` the proof is by hand and I found no gap. For `n = 9` it is by hand except for one part, G3, which rests on five explicit tensor pairs. I asked for four additions; they are listed at the end, and all four are in the proof page. Dimensions 5 to 8 stay open for G3, as the text says.
+
+I read the program line by line. I did not run it again, and I did not write a second program for `n = 9`.
+
+In the proof page Lemmas 1, 2, 3 of this section are Lemmas 4, 5, 6, and (A) and (B) are the cases `v = 0` of G2 and `E = t·1` of G3. This review uses the old numbers.
+
+### The highest weight argument loses no case
+
+- *Which `X`.* G3 for `E = t·1` is `β(X·R) = 0` with `X ≠ 0`, because `β(S) = 0`. The other `E` are covered by the old count: for `n = 9` it gives `540 - 36 = 504` conditions against `81 + 324 - 2 = 403` parameters.
+- *Which highest weight vectors.* `V ⊗ Λ^2 V` is the sum of `V`, `Λ^3 V` and `T`, with highest weights (1), (1,1,1), (2,1). They are irreducible for `n >= 7` and different. A line fixed by a Borel subgroup has one weight, so it lies in one of the three. So the three vectors in the text are all there are.
+- *Three layers of `X`.* Below `min(σ_3, σ_V)` a closed invariant cone meets `V + Λ^3 V` only in 0, so its dimension is at most `dim T`. Below `σ_V` it meets `V` only in 0, so at most `nd - n`. The rest has at most `nd`. Every `X ≠ 0` is in one of the layers. The three inequalities in the text are what the layers need, since `dim T + n - 1 < nd - 1`.
+- *Complex numbers.* The real bad set lies in the real points of the complex one, and these have real dimension at most its complex dimension.
+
+### Lemma 1 and part (A)
+
+I redid the weight count: in `Sym^2(Λ^2 V)` minus `Λ^4 V` the multiplicities are `m_4 = 1`, `m_3 = 2k`, `m_2 = 2k^2 + k + 4`, `m_1 = (2k^3 + 22k)/3`. This gives `(2k^3 + 12k^2 + 40k + 30)/3`, that is 28, 58, 104, 170, 260, 378 for `n = 5, ..., 10`.
+
+For `n = 5` I redid the kernels of semisimple `X`: 16, 14, 8 and 6. The order of the three nilpotent orbits and the rank 34 for type (3,1,1) are right. The codimension 11 is right.
+
+### Lemma 2
+
+(a) and (c) are right. For (b) I redid all four insertions with signs. The four groups of conditions are independent: `R` with no `f` inserted, with exactly one `f`, and the part of `R` with two `f` that is antisymmetric in them are free components of `Curv(V)`, and step 3 only adds to step 2.
+
+### The count, redone
+
+| | `n = 10` | `n = 11` | `n = 12` |
+|---|---|---|---|
+| `r(n)` | 378 | 528 | 714 |
+| `σ_T = r(n) - d` | 378 - 45 = 333 | 528 - 55 = 473 | 714 - 66 = 648 |
+| `dim T` | 450 - 10 - 120 = 320 | 605 - 11 - 165 = 429 | 792 - 12 - 220 = 560 |
+| needed: more than `dim T + n - 1` | 329 | 439 | 571 |
+| `σ_3`, from the four steps for `n = 10, 11` | 176 + 186 + 80 + 12 = 454 | 286 + 249 + 120 + 15 = 670 | 942 |
+| needed: more than `nd - 1` | 449 | 604 | 791 |
+| `σ_V = C_(n-1)` | 540 | 825 | 1210 |
+| needed: more than `nd + n - 1` | 459 | 615 | 803 |
+
+In dimension 10 the three layers give codimension at least 14, 15 and 91, and more than 10 is needed. The differences `(2n^3 - 27n^2 + 85n - 126)/6` and `(m^3 - 47m - 4)/2`, `m = n - 3`, are right and increase from `n = 10` on.
+
+The exact ranks quoted for comparison fit: for `X_T` they are the bound plus 3 in every dimension from 6 to 11.
+
+### Dimension 9
+
+*What it rests on.* G1 is Lemma 2(a) of the page on tangent bundles. G2 is part (A) and the old count for `v ≠ 0`. Both are by hand. G3 rests on Lemma 3 and on the five pairs `(R,S)` of weights 1 to 5, and on nothing else. The lines for G2 and for other dimensions in the output are not used.
+
+*Lemma 3* is right. Five weights are enough: the exchange of `e_w` and `e_-w` gives the weights -1 to -5, so there are ten elements and the codimension is at least 10.
+
+*The program.* I compared it with the equation `β(S∘E - X·R) = 0`.
+- The unknowns of all weights together are 405 = 81 + 324, so none is missing. For `n = 9` every equation is used; the random choice of equations is only for `n > 12`.
+- The sign of `X` is the opposite one, which does not matter, as `X` runs through a linear space.
+- `R` is in `Curv(V)` and `S` in `ker β` by their form.
+- The products in the elimination stay below `2^62`, so there is no overflow.
+- "Good" is printed only if every block has full rank, and the block of weight 0 full rank minus 1.
+- A rank modulo a prime is at most the rank over the rational numbers, and `E = 1` is a solution. So the rank is exactly 404.
+
+The output names the hash of the program that ran. It is the hash of the program I read. The five lines for `n = 9` all say rank 404 of 405. The runs for `n = 4` to `8` fail, as they must.
+
+### The four additions, all made
+
+1. *Computation:* say that `U` is symmetric in its first two and in its last two indices, `T` in its first three and in its last two, and that an entry is 0 unless the indices add up to the weight. Without this `R` need not be in `Curv(V)`, nor `S` in `ker β`. Give the formula for the entries, or name the program and the hashes of the program and of the five tensors.
+2. *The case that `E` is not a multiple of 1* is kept from the old section, but its proof there says "as in Lemma 4". If Lemma 4 is removed, write the scaling out: `λ_t e_1 = e_1/t`, `λ_t e_2 = t e_2`, the other basis vectors fixed, and `t^-2 λ_t E λ_t^-1 -> e_2 ⊗ e_1*`.
+3. *(B):* say that the three summands are irreducible with different highest weights for `n >= 7`, so that a line fixed by a Borel subgroup lies in one of them.
+4. *Lemma 3:* the projective space is that of the pairs (`E` modulo multiples of 1, `X`). This is well defined because `β(S) = 0`.

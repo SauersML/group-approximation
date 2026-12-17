@@ -18,7 +18,7 @@ All manifolds are closed, connected and smooth, of dimension `n >= 5`. For a met
 
 *Idea.* The curvature tensor of a generic metric determines the point and, up to sign, the frame. So `N` has a map `f` to `M`. The second Bianchi identity is a linear system for the differential of `f` and the difference of the two connections. For generic `g` its only solutions are multiples of the identity, and this makes `f` a local isometry.
 
-**How it relates to the open question.** Here the two sets are exactly equal; in `curvature-identifies-closed-manifolds` they are only nearly equal, which is what open conditions on the curvature need. That is proved for `n >= 41` (`curvature-tensor-identifies-closed-manifolds`) and open for `5 <= n <= 40`.
+**How it relates to the open question.** Here the two sets are exactly equal; in `curvature-identifies-closed-manifolds` they are only nearly equal, which is what open conditions on the curvature need. That is proved for `n >= 9` (`curvature-tensor-identifies-closed-manifolds`) and open for `5 <= n <= 8`.
 
 **Limits.** In dimension 3 there are different homogeneous metrics with the same curvature tensor. For dimension 4 the method gives nothing. If `A(h)` is only a part of `A(g)`, one case is left open in the proof.
 

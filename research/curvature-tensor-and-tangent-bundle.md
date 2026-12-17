@@ -5,7 +5,7 @@ kind: claim
 artifacts: []
 title: "In even dimensions at least 4 there is a condition on the curvature tensor that the sphere can satisfy and no other closed manifold can, and orientability is a curvature condition too"
 distinct_from:
-  curvature-tensor-identifies-closed-manifolds: that treats every property that passes to finite covers, but only in dimension at least 41; this works in small dimensions and sees only the tangent bundle.
+  curvature-tensor-identifies-closed-manifolds: that treats every property that passes to finite covers, but only in dimension at least 9; this works in small dimensions and sees only the tangent bundle.
   curvature-identifies-closed-manifolds: that is the open question for all dimensions at least 5.
 ---
 **In plain words.** Every curvature condition that the round metric satisfies, such as positive or pinched curvature, also allows projective space, because the two look the same near every point. If one chooses another metric on the sphere, close to the round one, this is no longer so. In even dimensions there is a condition on the curvature tensor that a closed manifold can satisfy only if it is the sphere.
