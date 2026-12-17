@@ -9,10 +9,10 @@ distinct_from:
   gem-hotel-with-endless-staff-has-exact-finite-models: "There the programs are not finitely generated, and one move acts in all rooms. Here they are finitely generated, and what is missing is the cheap move for all rooms."
   gem-groups-that-house-themselves: "There a group contains all its eventually constant sequences and is glued into a group without imitations. Here the same glueing is used for a group that contains only the sequences with finitely many entries other than 1, and the result is sofic."
 ---
-**Status.** Written proof below, read only by its author. Hence no route yet.
+**Status.** Proved: route `gem-cheap-copies-cannot-be-dropped-proof`, with a review of steps 1 to 4 below. The reviewer wrote the glueing that step 3 varies, so for step 3 that is not a reading from outside.
 
 **Statement.** There are a sofic group `G`, a central element `c != 1` of it, a finite set `S` of elements of order 2 that generates an amenable group `A`, elements `sigma`, `x_0`, `p_1, p_2, ...` of order 2, and `z_0` in `A`, such that hypotheses (a) and (b) of
-`gem-cheap-copies-and-a-hidden-switch` hold for all rooms `1, 2, 3, ...` at once. As `G` is sofic, it has imitations by permutation matrices in which `c^` does not tend to `1`. So hypothesis (c), "copies are cheap", cannot be left out of that theorem.
+`gem-cheap-copies-and-a-hidden-switch` hold for all rooms `1, 2, 3, ...` at once. As `G` is sofic, it has imitations by permutation matrices in which `c^` does not tend to `1`. So hypothesis (c), "copies are cheap", cannot be left out of that theorem. *Soficity gives imitations with errors on average.* For the worst-case norm this page gives none, so it does not decide whether (c) is needed in a version for MF alone.
 
 **In words.** Finite matrices can have as many rooms as they like, and a switch hidden in each of them. What they cannot have is one short order that is carried out in all the rooms at once.
 
@@ -41,4 +41,4 @@ The semidirect product of `B` with the free product of the `<p_k>` is glued alon
 ## What the two results say together
 - *A price for copies.* In this group `A`, suppose that for some `n >= 10^6` every `s` in `S` has an `s_+` as in (c) for the rooms `1, ..., n`, a product of at most `l` elements of `S`. Then `n < 1000 |S| (l^2 + 1)`, since otherwise the general theorem would apply to the sofic group `G`. So `n` copies cost at least about the root of `n`. That amenable groups pay such a price
   is known here in a better form, `proper-actions-make-every-copying-expensive`; this is a second way to see it, through matrices.
-- *Two groups side by side.* The hotel and this `A` both have a copy of themselves in every room. In the hotel one order of five letters reaches all rooms; here an order for `n` rooms needs more and more letters. The first has no imitation by finite matrices, the second has.
+- *Two groups side by side.* The hotel and this `A` both have a copy of themselves in every room. In the hotel one order of five letters reaches all rooms; here an order for `n` rooms needs more and more letters. The first has no imitation by finite matrices, the second has one with errors on average.

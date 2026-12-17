@@ -38,7 +38,7 @@ have all three.
 - (b): one check tells two patterns apart. This pays for the second parent in "every family tree ends": with one pattern the factor there is `2(1-h)` in place of `1-h`, and a tree need not end.
 
 ## What must not be left out
-- *(c) cannot be dropped*, not even with infinitely many rooms: `gem-cheap-copies-cannot-be-dropped`, a sofic group with (a) and (b), made from the Thue-Morse sequence. (Written proof there, so far read only by its author.)
+- *(c) cannot be dropped*, not even with infinitely many rooms: `gem-cheap-copies-cannot-be-dropped`, a sofic group with (a) and (b), made from the Thue-Morse sequence. (Proved there. The group has imitations with errors on average; for the worst-case norm the question is open.)
 - *Hiding alone is harmless.* The group with generators `u, x, g` and the relations `g u^2 g^-1 = u`, `[x,u^2] = 1` hides `x` from a copy of `<u>` inside `<u>`, and it is sofic. It has no rooms and no central sign, so by itself it says nothing about the theorem without (c).
 - *Something like `sigma` is needed for this proof.* The proof compares a list with its own offspring by the weights `|u tau v|^2` with some `tau` of square 1. The offspring is carried from room `k` to the entire hotel by a move `h_k` with
   `h_k A_k h_k^-1 = A`, where `A_k` is the copy of `A` in room `k`. The parents of the offspring in room `k` are compared with `q_k X`, `q_k = (tau h_k)^-1`, and to be quiet in the other rooms `j` they need `q_k^-1 A_j q_k` inside `A`. If `tau = 1`, then `q_k^-1 A_j q_k = h_k A_j h_k^-1`, and this
