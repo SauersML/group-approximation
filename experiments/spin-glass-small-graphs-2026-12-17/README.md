@@ -23,7 +23,10 @@ for `G(0,x)`, and the Poincare inequality gives an upper bound, both in terms of
 - `chord.c`: the difference is not above the straight line between removing and contracting an edge (false on the triangle), so that induction fails.
 - `check_attempts.py`: the examples of attempts 7 and 9 and the lemma on weights `Zhat^n`, `n >= 2`, with fractions.
 - `exact6.py N STATE SECONDS`: as `exact_pm.py`, fast enough for 6 points, only graphs that do not split; goes on where it stopped. `exact6_control.py N`: with the glass side 2 % larger every graph must fail, and does.
-  `N = 3, 4, 5`: 2, 8, 48 graphs, no violation. `N = 6`: not run yet.
+  `N = 3, 4, 5`: 2, 8, 48 graphs, no violation. `N = 6`: 468 graphs, 467 strict, 1 equal, no violation; 11 seconds.
 - `two-cycles.md`: proof of the flip inequality for graphs with at most two independent cycles. `two_cycles_check.py`: each of its steps with fractions at 3,000 random points, and the walk form against all six edges on 4 points.
 - `check_road.py`: the mean square is not monotone in the strengths (4/5 alone: 0.64, with a second way 1/2: 0.5561); the exponent 2 is sharp; two other forms of the flip inequality; the bound `1 - E tanh^2 <= 0.8/beta` for one bond.
+- `group-form.md`: the flip inequality as a statement about walks on `(Z/2)^r`; what is proved, what failed, what is missing. `group_check.py`: its identities with fractions.
+- `walk2.c`, `walk2_check.py`: the reduced sum `T(y)`, no violation for `r <= 4` (the negative values of `walk2.c` for `r = 4` are rounding, see the check). `cov.c`: each power of `t` for itself, false; with `-DVAR`: the coefficients `T_j`, no violation.
+- `level.c`, `level_check.py`: the form level by level, false for `r = 3` (exact example); `T_j` at random points.
 - `walk.c`, `walk_all.sh`: the walk form on `(Z/2)^r` with all possible steps, `r <= 4`, search with rounding: no violation.

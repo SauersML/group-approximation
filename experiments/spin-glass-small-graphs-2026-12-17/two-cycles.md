@@ -1,6 +1,6 @@
 # The flip inequality for graphs with at most two independent cycles
 
-*Derived by an AI agent on 17 December 2026. Every identity and inequality below was checked with fractions at 3,000 random points (`two_cycles_check.py`). Not yet read by anybody else. Not searched for in the literature.*
+*Derived by an AI agent on 17 December 2026. Every identity and inequality below was checked with fractions at 3,000 random points (`two_cycles_check.py`). Read line by line by a second AI agent, who found it correct and shortened section 6. Not searched for in the literature.*
 
 **Setting.** A finite graph, a strength `u_e` in `[0,1)` for every bond, independent fair signs `x_e = ±u_e`. `Ẑ(x)` is the sum over even subgraphs `C` of `∏_{e in C} x_e`, `N(x)` the same over subgraphs with odd degree exactly at two marked points `0` and `z`, `g = N/Ẑ = ⟨s_0 s_z⟩`. For a set `h` of bonds, `Ẑ_h` is `Ẑ` after the signs in `h` are reversed.
 
@@ -35,7 +35,7 @@ The pair `{0, v_1}` belongs to `+` and the pair `{v_2, v_3}` to `−`. Up to a c
 
     W_h = 16 n_1² S(x,y),    S(x,y) = Σ_± P Q (aP − x bQ)(bP − y aQ) / (P² − xy Q²)².
 
-It remains to show `S ≥ 0` for `x, y` in `[0,1]`.
+It remains to show `S ≥ 0` for `x, y` in `[0,1]`. The denominators are positive: they are squares of `ν(w)ν(w+h)` up to a constant, and `ν > 0` because all `u_e < 1` and the `v_e` generate `V`.
 
 ## 4. It is enough to take x = 1
 
@@ -59,25 +59,23 @@ It applies to the factor `Q = n_3 ± n_2` for every `κ ≤ m = n_2n_3`.
 
 ## 6. The sum at x = 1
 
-As `P² − yQ² = (1−y)P² + yK` and `bP − yaQ = (1−y)bP + yR`, the sum `S(1,y)`, multiplied by the square of the product of the two values of `P² − yQ²`, is
+Put `D = P² − yQ² = (1−y)P² + yK`. From `K b = P R + Q L` one gets
 
-    Σ_± [(1−y)P'² + yK]² · P Q L · [(1−y) bP + yR]
-      = (1−y)³ (i) + (1−y)² y (ii) + (1−y) y² [2K (iii) + K² (iv)] + y³ K² (v),
+    K (bP − yaQ) = K [(1−y) bP + yR] = R D + (1−y) P Q L,
 
-    (i)   = Σ P'⁴ P² Q b L,        (ii)  = Σ (P'⁴ P Q L R + 2K P'² P² Q b L),
-    (iii) = Σ P'² P Q L R,         (iv)  = Σ P² Q b L,         (v) = Σ P Q L R.
+and so
 
-Each of the five is at least 0.
+    K S(1,y) = Σ_± P Q L R / D  +  (1−y) Σ_± (P Q L)² / D².
 
-* **(iv), (v)** are sums over both signs of products of terms `e ± o`. Only products with an even number of `o` survive, with factor 2.
-* **(iii)** is `P P' Σ P' Q L R`, and `P' = 1 ∓ m`: the lemma with `κ = m`.
-* **(ii)**: put `K b = P R + Q L` into the second part. Then (ii) `= P P' ( Σ [P'³ + 2 P P'·P] Q L R + 2 P P' Σ Q² L² )`. Here `P'³ + 2PP'·P = (3 + m²) ∓ m(1 + 3m²)`, and `m(1+3m²)/(3+m²) ≤ m`: the lemma again. The second sum is a sum of squares.
-* **(i)** is `(P P')² Σ P'² Q b L`. With `s = p_2² + p_3²`, `t = q_2² + q_3²`, `σ = p_2²p_3²`, `τ = q_2²q_3²` one has `Q b = q_2q_3 s ± p_2p_3 t`, and
+The second sum is a sum of squares. The first, multiplied by the product `D D'` of the two values of `D`, is
 
-      Σ P'² Q b L = 2 τ (1−p_2²)(1−p_3²) [(1+στ)s − 2σt] + 2 σ (1−q_2²)(1−q_3²) [(1+στ)t − 2τs].
+    (1−y) Σ_± P'² P Q L R  +  yK Σ_± P Q L R.
 
-  Since `t ≤ 1 + τ` and `s ≥ 2√σ`, the first bracket is at least `2√σ (1 − √σ)(1 − √σ τ) ≥ 0`. The second is the same with `p` and `q` exchanged. ∎
+* `Σ P Q L R` is a sum over both signs of a product of terms `e ± o`. Only products with an even number of `o` survive, with factor 2.
+* `Σ P'² P Q L R = P P' Σ P' Q L R`, and `P' = 1 ∓ m`: the lemma with `κ = m`.
+
+So both are at least 0. For `K = 0` take the limit. ∎
 
 ## What is open
 
-`(*)` for `r ≥ 3`. It is exact for all six bonds on 4 points (`r = 3`, `peredge.c`). For general steps, without any graph, a short search with rounding (`walk.c`: all `2(2^r − 1)` steps, 400 climbs each for `r = 1, 2, 3` and 40 for `r = 4`) found no violation. So a proof should not need the graph. For `r ≥ 3` there is no single constant `K` for all pairs, and that is where this proof stops.
+`(*)` for `r ≥ 3`. It is exact for all six bonds on 4 points (`r = 3`, `peredge.c`). For general steps, without any graph, a short search with rounding (`walk.c`: all `2(2^r − 1)` steps, 400 climbs each for `r = 1, 2, 3` and 40 for `r = 4`) found no violation. So a proof should not need the graph. For `r ≥ 3` there is no single constant `K` for all pairs, and that is where this proof stops. The question for all `r`, and what is known about it, is in `group-form.md`.
