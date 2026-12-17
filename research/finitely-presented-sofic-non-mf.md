@@ -27,3 +27,9 @@ witness `W = ClLamp(X) semidirect V` to the finitely presented source, and it
 separates the two approximation radicals on one finitely presented group:
 
     Rad_sof(E) = 1   while   {1,w} <= Rad_MF(E),  w != 1.
+
+**Dates.** The first group that is not MF is due to Sauers. The written proof has been public in this repository since 13 August 2026: Theorem A in the [text of that day](https://github.com/SauersML/group-approximation/blob/525a068bf1dd018c64c3aaf616bbacd7deaeaaf6/non_mf_groups_exist.tex). A Lean proof was [registered](https://palomar-registry.org/entry?id=PALOMAR-2026-08-24-000006&version=1) on 24 August 2026. C. Eckhardt gave examples on 28 August 2026 (https://arxiv.org/abs/2608.28772).
+
+**Which group.** The group of 13 August is the group `E` of this page and of the registered Lean proof, with the letters `x` and `y` exchanged. The text of 13 August lists 42 relators. The Lean statement has 41, because `w^2 = 1` follows from the others: `d = t c t^(-1)` satisfies `d^2 = 1` and `d w d^(-1) = w^(-1)`, and `w` is central. The text of 13 August proves that `E` is not MF. It takes property (T) and the Kazhdan projection from the literature. The registered statement says in addition that `E` is sofic.
+
+**Later texts have other examples.** On 24 August the manuscript `non_mf_groups_exist.tex` was rewritten around another group, the unit group of the binary Leavitt algebra. So whoever compares the present manuscript with the proof of 13 August will find a different main example in it.
