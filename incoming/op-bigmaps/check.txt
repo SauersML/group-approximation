@@ -1,0 +1,3 @@
+# op-bigmaps, 2026-12-16 19:20: Loch Ness monster surface: a homeomorphism that preserves the orientation keeps the direction of the circles
+GroupApproximation.LochNess.Homologous GroupApproximation.LochNess.PingPong.map_circleGen
+GroupApproximation.LochNess.LoopWinding GroupApproximation.LochNess.HalfPlane.exists_direction GroupApproximation.LochNess.HalfPlane.conj_eq_of_conj_eq_or_inv
