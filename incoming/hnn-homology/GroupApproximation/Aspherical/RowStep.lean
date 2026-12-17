@@ -261,6 +261,7 @@ theorem exists_shift [Countable H] (hχ : ∃ s, χ s = Multiplicative.ofAdd 1)
     change χ (s ^ Multiplicative.toAdd n) = n
     rw [map_zpow, hs, ← ofAdd_zsmul, smul_eq_mul, mul_one, ofAdd_toAdd]
   have hl : ∀ p x, lev χ K (α p x) = β p (lev χ K x) := fun p x ↦ lev_smul χ K p x
+  haveI : Countable (Cos χ K) := (QuotientGroup.mk_surjective (s := dead χ K)).countable
   obtain ⟨τ, h1, h2⟩ := exists_equivariant_over β α α hα hα
     (fun x ↦ Multiplicative.ofAdd 1 * lev χ K x) (lev χ K)
     (fun p x ↦ by
@@ -271,7 +272,8 @@ theorem exists_shift [Countable H] (hχ : ∃ s, χ s = Multiplicative.ofAdd 1)
       exact mul_left_comm _ _ _) hl
     (fun n ↦ by
       obtain ⟨x, hx⟩ := hsurj ((Multiplicative.ofAdd 1)⁻¹ * n)
-      exact ⟨x, by rw [hx, mul_inv_cancel_left]⟩) hsurj
+      exact ⟨x, (congrArg (fun m ↦ Multiplicative.ofAdd 1 * m) hx).trans
+        (mul_inv_cancel_left _ _)⟩) hsurj
   exact ⟨τ, fun p ↦ Equiv.ext fun w ↦ h1 p w, h2⟩
 
 /-- **What dies in the new group meets `H` in what dies in `H`.** -/

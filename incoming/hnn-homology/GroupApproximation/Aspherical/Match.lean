@@ -50,6 +50,7 @@ theorem cnt_mapDomain (f : X → Y) (U : Set Y) (a : X →₀ ℤ) :
 
 theorem cnt_singleton (y : X) (a : X →₀ ℤ) : cnt {y} a = a y := by
   have e : cnt {y} = Finsupp.lapply (R := ℤ) y := Finsupp.lhom_ext fun x n ↦ by
+    classical
     by_cases h : x = y
     · subst h
       rw [cnt_single_mem (Set.mem_singleton x), Finsupp.lapply_apply, Finsupp.single_eq_same]
@@ -173,7 +174,7 @@ theorem mono_third {S₁ S₂ : ShortComplex (Rep.{0} k Q)} (h₁ : S₁.ShortEx
     refine this.trans ?_
     change δ h₂ 1 0 rfl ((groupHomology.functor k Q 1).map f.τ₃ z) = 0
     have hz1 : (groupHomology.functor k Q 1).map f.τ₃ z = 0 := hz0
-    rw [hz1, map_zero]
+    exact (congrArg (fun w ↦ (δ h₂ 1 0 rfl).hom w) hz1).trans (map_zero (δ h₂ 1 0 rfl).hom)
 
 end Snake
 
@@ -211,7 +212,6 @@ theorem IsCyclicCover.injective_orbit (h : IsCyclicCover T q) (x : X') :
     Function.Injective fun n ↦ T n x := fun m n hmn ↦ by
   have h1 : T (-n + m) x = x := by
     rw [h.add]
-    change T (-n) (T m x) = x
     rw [show T m x = T n x from hmn, ← h.add, neg_add_cancel, h.zero]
   have := h.free x _ h1
   omega
@@ -276,32 +276,53 @@ theorem IsCyclicCover.exact (h : IsCyclicCover T q) (b : X' →₀ ℤ)
 
 variable {Q : Type} [Group Q] [MulAction Q X'] [MulAction Q X]
 
+theorem shift_equivariant (hT : ∀ (g : Q) n x, T n (g • x) = g • T n x) (g : Q) (x : X') :
+    (single (T 1 (g • x)) 1 - single (g • x) 1 : X' →₀ ℤ) =
+      (perm Q X').ρ g (single (T 1 x) 1 - single x 1 : X' →₀ ℤ) := by
+  change _ = permRho Q X' g (single (T 1 x) 1 - single x 1)
+  rw [map_sub, permRho_single, permRho_single, hT]
+
+theorem proj_equivariant (hq : ∀ (g : Q) x, q (g • x) = g • q x) (g : Q) (x : X') :
+    (single (q (g • x)) 1 : X →₀ ℤ) = (perm Q X).ρ g (single (q x) 1 : X →₀ ℤ) := by
+  change _ = permRho Q X g (single (q x) 1)
+  rw [permRho_single, hq]
+
+/-- `ℤ[X'] → ℤ[X']`, `x ↦ T x - x`, as a map of representations. -/
+def coverF (hT : ∀ (g : Q) n x, T n (g • x) = g • T n x) : perm Q X' ⟶ perm Q X' :=
+  permLin (M := perm Q X') (fun x ↦ (single (T 1 x) 1 - single x 1 : X' →₀ ℤ)) (shift_equivariant hT)
+
+/-- `ℤ[X'] → ℤ[X]`. -/
+def coverG (hq : ∀ (g : Q) x, q (g • x) = g • q x) : perm Q X' ⟶ perm Q X :=
+  permLin (M := perm Q X) (fun x ↦ (single (q x) 1 : X →₀ ℤ)) (proj_equivariant hq)
+
+theorem coverF_single (hT : ∀ (g : Q) n x, T n (g • x) = g • T n x) (x : X') :
+    (coverF hT).hom (single x 1 : X' →₀ ℤ) = (single (T 1 x) 1 - single x 1 : X' →₀ ℤ) :=
+  permLin_single (M := perm Q X') _ (shift_equivariant hT) x
+
+theorem coverG_single (hq : ∀ (g : Q) x, q (g • x) = g • q x) (x : X') :
+    (coverG hq).hom (single x 1 : X' →₀ ℤ) = (single (q x) 1 : X →₀ ℤ) :=
+  permLin_single (M := perm Q X) _ (proj_equivariant hq) x
+
 /-- `0 → ℤ[X'] → ℤ[X'] → ℤ[X] → 0`. -/
 def coverComplex (h : IsCyclicCover T q) (hT : ∀ (g : Q) n x, T n (g • x) = g • T n x)
     (hq : ∀ (g : Q) x, q (g • x) = g • q x) : ShortComplex (Rep.{0} ℤ Q) :=
-  ShortComplex.mk
-    (permLin (M := perm Q X') (fun x ↦ (single (T 1 x) 1 - single x 1 : X' →₀ ℤ)) fun g x ↦ by
-      change _ = permRho Q X' g (single (T 1 x) 1 - single x 1)
-      rw [map_sub, permRho_single, permRho_single, hT])
-    (permLin (M := perm Q X) (fun x ↦ (single (q x) 1 : X →₀ ℤ)) fun g x ↦ by
-      change _ = permRho Q X g (single (q x) 1)
-      rw [permRho_single, hq])
-    (perm_hom_ext fun x ↦ by
-      change (permLin (M := perm Q X) (fun x ↦ (single (q x) 1 : X →₀ ℤ)) _).hom
-        ((permLin (M := perm Q X') (fun x ↦ (single (T 1 x) 1 - single x 1 : X' →₀ ℤ)) _).hom
-          (single x 1 : X' →₀ ℤ)) = 0
-      rw [permLin_single, map_sub, permLin_single, permLin_single, h.inv, sub_self])
+  ShortComplex.mk (coverF hT) (coverG hq) (perm_hom_ext fun x ↦ by
+    have h1 : (coverG hq).hom ((single (T 1 x) 1 : X' →₀ ℤ) - (single x 1 : X' →₀ ℤ)) =
+        (coverG hq).hom (single (T 1 x) 1 : X' →₀ ℤ) - (coverG hq).hom (single x 1 : X' →₀ ℤ) :=
+      map_sub _ _ _
+    change (coverG hq).hom ((coverF hT).hom (single x 1 : X' →₀ ℤ)) = 0
+    rw [coverF_single, h1, coverG_single, coverG_single, h.inv, sub_self])
 
 theorem coverComplex_f_single (h : IsCyclicCover T q)
     (hT : ∀ (g : Q) n x, T n (g • x) = g • T n x) (hq : ∀ (g : Q) x, q (g • x) = g • q x) (x : X') :
     (coverComplex h hT hq).f.hom (single x 1 : X' →₀ ℤ) =
       (single (T 1 x) 1 - single x 1 : X' →₀ ℤ) :=
-  permLin_single _ _ x
+  coverF_single hT x
 
 theorem coverComplex_g_single (h : IsCyclicCover T q)
     (hT : ∀ (g : Q) n x, T n (g • x) = g • T n x) (hq : ∀ (g : Q) x, q (g • x) = g • q x) (x : X') :
     (coverComplex h hT hq).g.hom (single x 1 : X' →₀ ℤ) = (single (q x) 1 : X →₀ ℤ) :=
-  permLin_single _ _ x
+  coverG_single hq x
 
 theorem coverComplex_shortExact (h : IsCyclicCover T q)
     (hT : ∀ (g : Q) n x, T n (g • x) = g • T n x) (hq : ∀ (g : Q) x, q (g • x) = g • q x) :
@@ -315,8 +336,8 @@ theorem coverComplex_shortExact (h : IsCyclicCover T q)
   · obtain ⟨s, hs⟩ := h.surj.hasRightInverse
     have e2 : Finsupp.lmapDomain ℤ ℤ q ∘ₗ Finsupp.lmapDomain ℤ ℤ s = LinearMap.id :=
       Finsupp.lhom_ext fun x n ↦ by
-        rw [LinearMap.comp_apply, Finsupp.lmapDomain_apply, Finsupp.mapDomain_single,
-          Finsupp.lmapDomain_apply, Finsupp.mapDomain_single, hs x, LinearMap.id_apply]
+        rw [LinearMap.comp_apply, Finsupp.lmapDomain_apply, Finsupp.lmapDomain_apply,
+          Finsupp.mapDomain_single, Finsupp.mapDomain_single, hs x, LinearMap.id_apply]
     exact ⟨Finsupp.lmapDomain ℤ ℤ s b,
       (LinearMap.congr_fun e _).trans (LinearMap.congr_fun e2 b)⟩
 

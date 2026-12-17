@@ -180,11 +180,17 @@ theorem covT_smul (q : Q) (n : ℤ) (c : Cov φ θ) : covT φ θ p n (q • c) =
 theorem covQ_smul (q : Q) (c : Cov φ θ) : covQ φ θ (q • c) = q • covQ φ θ c :=
   Quotient.inductionOn' c fun _ ↦ rfl
 
+theorem edgeT_smul (q : Q) (n : ℤ) (x : HNNExtension G A B φ) :
+    (q • x) * ofA φ p ^ n = q • (x * ofA φ p ^ n) :=
+  mul_assoc (q : HNNExtension G A B φ) x _
+
+theorem edgeQ_smul (q : Q) (x : HNNExtension G A B φ) :
+    (QuotientGroup.mk (q • x) : Edge φ) = q • (QuotientGroup.mk x : Edge φ) := rfl
+
 /-- The resolution of `ℤ[E]`. -/
 def edgeRes (h1 : θ (p : G) = Multiplicative.ofAdd 1) (hp : ∀ a : A, ∃ n : ℤ, p ^ n = a) :
     ShortComplex (Rep.{0} ℤ Q) :=
-  coverComplex (Q := Q) (edgeCover φ h1 hp) (fun q _ x ↦ mul_assoc (q : HNNExtension G A B φ) x _)
-    fun _ _ ↦ rfl
+  coverComplex (Q := Q) (edgeCover φ h1 hp) (edgeT_smul φ Q) (edgeQ_smul φ Q)
 
 /-- The resolution of `ℤ[V]`. -/
 def vertRes (h1 : θ (p : G) = Multiplicative.ofAdd 1) : ShortComplex (Rep.{0} ℤ Q) :=
@@ -246,16 +252,18 @@ def resMap {m : ℕ} (h1 : θ (p : G) = Multiplicative.ofAdd 1) (hp : ∀ a : A,
   τ₂ := permLin (M := perm Q (Cov φ θ)) (secondFun φ θ) (secondFun_smul φ θ Q)
   τ₃ := edgeMap (G := Q) (fun q e ↦ src_smul φ q e) (fun q e ↦ tgt_smul φ q e)
   comm₁₂ := perm_hom_ext fun g ↦ by
-    change (vertRes φ Q h1).f.hom ((permLin (M := perm Q (Cov φ θ)) (firstFun φ θ p m) _).hom
+    change (vertRes φ Q h1).f.hom ((permLin (M := perm Q (Cov φ θ)) (firstFun φ θ p m)
+        (firstFun_smul φ θ p Q m)).hom
         (single g 1 : _ →₀ ℤ)) =
-      (permLin (M := perm Q (Cov φ θ)) (secondFun φ θ) _).hom
+      (permLin (M := perm Q (Cov φ θ)) (secondFun φ θ)
+        (secondFun_smul φ θ Q)).hom
         ((edgeRes φ Q h1 hp).f.hom (single g 1 : _ →₀ ℤ))
     have hf : ∀ c : Cov φ θ, (vertRes φ Q h1).f.hom (single c 1 : _ →₀ ℤ) =
         (single (covT φ θ p 1 c) 1 - single c 1 : Cov φ θ →₀ ℤ) :=
       coverComplex_f_single (Q := Q) (vertCover φ h1) (covT_smul φ Q) (covQ_smul φ Q)
     have he : (edgeRes φ Q h1 hp).f.hom (single g 1 : _ →₀ ℤ) =
         (single (g * ofA φ p ^ (1 : ℤ)) 1 - single g 1 : HNNExtension G A B φ →₀ ℤ) :=
-      coverComplex_f_single (Q := Q) (edgeCover φ h1 hp) _ _ g
+      coverComplex_f_single (Q := Q) (edgeCover φ h1 hp) (edgeT_smul φ Q) (edgeQ_smul φ Q) g
     have h0 : (QuotientGroup.mk (g * HNNExtension.t⁻¹) : Cov φ θ) = low φ θ p g 0 :=
       congrArg (QuotientGroup.mk : _ → Cov φ θ) (by simp)
     have hsum : (vertRes φ Q h1).f.hom (∑ i ∈ Finset.range m, single (low φ θ p g i) 1 : _ →₀ ℤ) =
@@ -270,16 +278,18 @@ def resMap {m : ℕ} (h1 : θ (p : G) = Multiplicative.ofAdd 1) (hp : ∀ a : A,
       (single (low φ θ p g m) 1 - single (low φ θ p g 0) 1 : Cov φ θ →₀ ℤ) = _
     abel
   comm₂₃ := perm_hom_ext fun g ↦ by
-    change (vertRes φ Q h1).g.hom ((permLin (M := perm Q (Cov φ θ)) (secondFun φ θ) _).hom
+    change (vertRes φ Q h1).g.hom ((permLin (M := perm Q (Cov φ θ)) (secondFun φ θ)
+        (secondFun_smul φ θ Q)).hom
         (single g 1 : _ →₀ ℤ)) =
-      (edgeMap (G := Q) (src := src φ) (tgt := tgt φ) _ _).hom
+      (edgeMap (G := Q) (src := src φ) (tgt := tgt φ) (fun q e ↦ src_smul φ q e)
+        fun q e ↦ tgt_smul φ q e).hom
         ((edgeRes φ Q h1 hp).g.hom (single g 1 : _ →₀ ℤ))
     have hf : ∀ c : Cov φ θ, (vertRes φ Q h1).g.hom (single c 1 : _ →₀ ℤ) =
         (single (covQ φ θ c) 1 : Vert φ →₀ ℤ) :=
       coverComplex_g_single (Q := Q) (vertCover φ h1) (covT_smul φ Q) (covQ_smul φ Q)
     have he : (edgeRes φ Q h1 hp).g.hom (single g 1 : _ →₀ ℤ) =
         (single (QuotientGroup.mk g) 1 : Edge φ →₀ ℤ) :=
-      coverComplex_g_single (Q := Q) (edgeCover φ h1 hp) _ _ g
+      coverComplex_g_single (Q := Q) (edgeCover φ h1 hp) (edgeT_smul φ Q) (edgeQ_smul φ Q) g
     rw [permLin_single, he, secondFun, map_sub, hf, hf, edgeMap, permLin_single]
     rfl
 
@@ -377,7 +387,8 @@ theorem mono_edgeMap (h1 : θ (p : G) = Multiplicative.ofAdd 1) (hp : ∀ a : A,
     Mono ((groupHomology.functor ℤ Q 1).map (edgeMap (G := Q) (src := src φ) (tgt := tgt φ)
       (fun q e ↦ src_smul φ q e) (fun q e ↦ tgt_smul φ q e))) := by
   have hm' : θ (φ p : G) = Multiplicative.ofAdd ((0 : ℕ) : ℤ) := hm
-  refine mono_third (coverComplex_shortExact (Q := Q) (edgeCover φ h1 hp) _ _)
+  refine mono_third
+    (coverComplex_shortExact (Q := Q) (edgeCover φ h1 hp) (edgeT_smul φ Q) (edgeQ_smul φ Q))
     (coverComplex_shortExact (Q := Q) (vertCover φ h1) (covT_smul φ Q) (covQ_smul φ Q))
     (resMap φ Q h1 hp hm') (isZero_group φ Q 0) fun a ha hb ↦ ?_
   have ha' : H0π (perm Q (HNNExtension G A B φ))
@@ -401,7 +412,7 @@ theorem mono_edgeMap_top {m : ℕ} (h1 : θ (p : G) = Multiplicative.ofAdd 1)
       (edgeMap (G := (⊤ : Subgroup (HNNExtension G A B φ))) (src := src φ) (tgt := tgt φ)
         (fun q e ↦ src_smul φ q e) (fun q e ↦ tgt_smul φ q e))) := by
   refine mono_third (coverComplex_shortExact (Q := (⊤ : Subgroup (HNNExtension G A B φ)))
-      (edgeCover φ h1 hp) _ _)
+      (edgeCover φ h1 hp) (edgeT_smul φ ⊤) (edgeQ_smul φ ⊤))
     (coverComplex_shortExact (Q := (⊤ : Subgroup (HNNExtension G A B φ))) (vertCover φ h1)
       (covT_smul φ ⊤) (covQ_smul φ ⊤))
     (resMap φ ⊤ h1 hp hm) (isZero_group φ ⊤ 0) fun a _ hb ↦ ?_
