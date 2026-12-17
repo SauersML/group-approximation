@@ -128,11 +128,11 @@ status:
     The statement: not every group of type (FP)_∞ has a finitely generated
     centre, and for every prime number p there is one with centre isomorphic to
     ℤ[1/p]. All of its proof is formalized. Not formalized: anything about the
-    stronger types F_∞, FP and F. The 25 library files of the proof were built with
-    Lean 4.37.0 in commit 519af5940, run 49949097075 of GitHub Actions, without
-    errors. Solution.lean, which puts them together, Challenge.lean and
-    ModelTests.lean have not been built with this version yet; the counts and
-    axioms below are those of the same proof under Lean 4.32.0.
+    stronger types F_∞, FP and F. The whole package was built with Lean 4.37.0
+    in commit 36a6770f4, run 49950723204 of GitHub Actions, without errors. The
+    theorem in Solution.lean was compared with the statement in Challenge.lean,
+    and Lean's kernel checked all files except Challenge.lean, where the proof is
+    left out, a second time. After that commit only texts were changed.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -171,7 +171,7 @@ alignment:
     - source: "Bieri 1980, page 264, first comment after Corollary 2"
       lean: BieriCentre.main_result
       module: BieriCentre.Challenge
-      status: "proof written; its library files are compiled, the final theorem is not yet compiled in this package"
+      status: proved
       note: "The first part of the theorem is the negative answer; the second part says which centres occur."
 
 acknowledgements: >-
