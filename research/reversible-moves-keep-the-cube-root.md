@@ -44,6 +44,6 @@ To compare an exclusion process with the totally asymmetric one through its Diri
 
 ## What it suggests
 
-- *Exclusion with longer jumps.* The proof uses reversibility only for one bilinear form. For jump laws of finite range with drift, the difference to the nearest-neighbour process should satisfy the same bound by the known estimate for loops of jumps. That would give the lower bound at fixed times that the averaged results leave open. Not carried out.
+- *Exclusion with longer jumps.* The proof uses reversibility only for one bilinear form. For jump laws of finite range with drift, the difference to the nearest-neighbour process satisfies the same kind of bound, by the known estimate for loops of jumps. This is carried out in `long-jumps-keep-the-cube-root-at-every-time`: for every exclusion process of finite range with drift whose jumps generate `Z`, the variance of the height and the second moment of the second class particle differ from those of the totally asymmetric process with the same drift by a constant factor at most, at every time.
 - *Limit law.* Assume (1), with `|f(h') - f(h)|^2`, also for complex `f` with `f(h+1) = e^(iθ) f(h)`; in the example the proof of (1) works for every `f`. Then the same argument compares the characteristic functions at `θ`: `|φ_e - φ_0| <= (eκ/2) sqrt((1 - |φ_e|^2)(1 - |φ_0|^2))`. This is small for small `e`, but does not tend to 0 as `t` grows.
 - *Flat start.* Open here. Far-away parts of the start have to be controlled.
