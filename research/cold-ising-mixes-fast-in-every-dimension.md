@@ -25,6 +25,12 @@ distinct_from:
 
 The path in the plane is treated as in `sos-surfaces-without-a-floor-mix-in-polynomial-time-proof` and `cold-ising-plus-boundary-mixes-fast-in-dimension-3-proof`. For dimension 2 the theorem is due to S. Ganguly and R. Gheissari (https://arxiv.org/abs/2611.31180); the use of warm starts and weak Poincaré inequalities is theirs. The description of rigid interfaces by walls is due to R. Dobrushin (1972).
 
+## Compared with earlier theorems
+
+- **Dimension 2, plus boundary, worst start, every `β > β_c`.** E. Lubetzky, F. Martinelli, A. Sly and F. Toninelli (https://arxiv.org/abs/1012.1271) prove the bound `n^(c log n)` for the square of side `n`, and S. Ganguly and R. Gheissari (https://arxiv.org/abs/2611.31180) a power of `n`. Both cover all temperatures below the critical one. The claim here needs low temperature, and in dimension 2 it gives nothing new.
+- **Every dimension, torus, random start, every `β > β_c`.** R. Gheissari and A. Sinclair (https://arxiv.org/abs/2106.11296, Theorem 1.1) start the dynamics on the torus with `N` sites from all plus or all minus, each with probability 1/2. They prove that it is mixed after `N^(1+o(1))` for `d = 2` and after a quasi-polynomial time for `d ≥ 3`. There each start is already in one of the two phases, and no droplet has to disappear. Here the boundary is plus and the start can be all minus, so the wrong phase has to be driven out of the whole box. Neither theorem implies the other.
+- As input they need the worst-case mixing time with plus boundary in boxes of side of order `log N`. For `d ≥ 3` they use the trivial bound, exponential in the surface of the box, and they call the worst case a famous open question.
+
 ## The gaps
 
 An AI agent that did not write the draft read it by hand. It found nothing against the claim or against the plan of the proof, and it calls all five gaps local. It proposes a repair for each. The repairs are not written out yet. The whole report, with an example for each gap, is `research/artifacts/drafts-1217/cold-ising-mixes-fast-in-every-dimension-draft-review.md`.
