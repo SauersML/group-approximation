@@ -13,7 +13,7 @@ title: "Independent pieces of Brownian motion, all of length between 1 and 2, ca
 |---|---|
 | the answer "no", with two kinds of pieces in one fixed order (gaps 10, 20, 30, ...) and lengths in `[1,2]` | the draft |
 | a simpler active rule; every fixed loose order, so also almost every order that a coin produces, and gaps that grow as slowly as one likes | this page |
-| not even the past alone is Brownian from any random time (Problem 7.7 below) | stated on this page; the draft's proof gives it too, since its null sets depend only on windows far in the past |
+| not even the past alone is Brownian from any random time (Problem 7.7 below) | follows from the draft together with Theorem 1.1 of Shmalo (5 December 2026, see "What was known"); proved directly on this page |
 
 ## The question
 
@@ -33,7 +33,7 @@ An order of the two kinds is *loose* if for every `m` it contains, among the pie
 - So `X` is not a two-sided Brownian motion from any random time. By scaling this holds for every bound on the lengths.
 - Toss a fair coin for the kind of each piece and then keep the order fixed: it is loose with probability 1, so the theorem holds for almost every such order. (If the coins count as part of the pieces, the pieces are i.i.d., and `X` *is* a two-sided Brownian motion by Theorem 5.1 of Burdzy and Scheutzow. Both are true: a mixture of laws that are singular to Wiener measure can be Wiener measure.) An order whose gaps between active pieces tend to infinity is loose too, however slowly they grow.
 - If the order is periodic from some piece on towards the past, `X` is a two-sided Brownian motion from some random time. This follows from Theorem 5.1 of Burdzy and Scheutzow on i.i.d. pieces with finite mean length: take one period as one piece.
-- The theorem also answers Problem 7.7 of their paper: is there such a path with bounded `T_k` that is not even a *backward* Brownian motion? Yes. The draft does not mention this problem, but its argument answers it as well.
+- Problem 7.7 of their paper asks for such a path with bounded `T_k` that is not even a *backward* Brownian motion. There is one. We do not claim this answer as ours: Shmalo showed that Problem 7.7 is equivalent to asking for bounded pieces that do not give a two-sided Brownian motion, and the draft has such pieces. Shmalo's paper does not mention the draft. The theorem here gives the answer without that equivalence.
 
 ## The idea
 
@@ -43,6 +43,8 @@ Take a true Brownian path and start a walker at every point of the line. All wal
 
 - I.i.d. pieces with finite mean length: yes (Burdzy and Scheutzow, Theorem 5.1).
 - Pieces that are not identically distributed, with a bounded moment of any fixed order: no (their Theorem 5.3).
+- Y. Shmalo, [*Independent cuts and two-sided Brownian motion: three problems of Burdzy and Scheutzow*](https://doi.org/10.5281/zenodo.24869574), 5 December 2026. Theorem 1.1: suppose that from random times that tend to minus infinity the future of a path is a Brownian motion independent of the past, as for every glued path. If its past from *one* random time is a Brownian motion, then it is a two-sided Brownian motion. This answers Problem 7.1 of the 2014 paper with yes; the same paper answers Problems 7.2 and 7.3 with no. It remarks that Problem 7.7 is thereby equivalent to the two-sided question, and leaves it there. We read the proof of Theorem 1.1 in the author's public source and could follow it; in place of its matching lemma we used Thorisson's theorem.
+- Y. Shmalo, [*A Brownian piece in front of a process absolutely continuous with respect to Brownian motion*](https://doi.org/10.5281/zenodo.24292322), November 2026, answers Problem 7.5 of the 2014 paper with yes. We read its abstract only.
 
 ## The exact border
 
@@ -53,4 +55,4 @@ Let the length of piece `k < 0` be confined to a window of width `w_k <= 1`. Eve
 - **One rare pattern.** Try to stop so that a rare pattern shows up too often in `X`. This fails for bounded pieces: the length of `n` pieces has mean of order `n` and fluctuations of order `sqrt(n)`, so by Wald's identity a pattern appears as often as it should. What the pieces can control is the fluctuation `sqrt(n)` itself. This is what coalescence uses.
 - **Left open here.** Orders that are neither loose nor periodic, for example with bounded gaps in a non-periodic pattern such as Thue-Morse.
 
-**Search.** Two web searches on 16 December 2026, read in excerpts, showed no other answer to the question of the title. A third one, for Problem 7.7, showed no answer to it. arXiv's own search was not available that evening. Both proofs come from AI systems; no human expert has confirmed either, as far as we know.
+**Search.** Two web searches on 16 December 2026, read in excerpts, showed no other answer to the question of the title. A third one, for Problem 7.7, showed no answer to it, but it missed Shmalo's paper, which another agent then found through DataCite. The first version of this page did not name that paper. arXiv's own search was not available that evening. Both proofs come from AI systems; no human expert has confirmed either, as far as we know.

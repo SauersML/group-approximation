@@ -16,7 +16,7 @@ For every integer `k` take a Brownian motion `B^k` and an almost surely finite s
 Let `0 <= α_k <= β_k <= ∞` and `α_k < ∞` for `k < 0`, and let `w_k = min(β_k - α_k, 1)`.
 
 1. If `sum_(k<0) w_k^2 < ∞`, then `X` has a Brownian origin for **every** choice of stopping times with `α_k <= T_k <= β_k`.
-2. If `sum_(k<0) w_k^2 = ∞`, then there are stopping times with `α_k <= T_k <= β_k` for which `X` has **no** Brownian origin. For these, not even the past of `X` alone is a Brownian motion from any random time.
+2. If `sum_(k<0) w_k^2 = ∞`, then there are stopping times with `α_k <= T_k <= β_k` for which `X` has **no** Brownian origin. For these, not even the past of `X` alone is a Brownian motion from any random time. (The last sentence follows from the one before by Theorem 1.1 of Y. Shmalo, [*Independent cuts and two-sided Brownian motion: three problems of Burdzy and Scheutzow*](https://doi.org/10.5281/zenodo.24869574), 5 December 2026. The proof here gives it directly.)
 
 Windows are given only for `k < 0`. The pieces with `k >= 0` play no role; in statement 2 they can be chosen freely, for example with length 1.
 

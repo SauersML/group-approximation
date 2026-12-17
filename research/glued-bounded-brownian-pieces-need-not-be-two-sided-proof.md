@@ -80,7 +80,7 @@ This is the hypothesis of Lemma 1, and the theorem follows. ∎
 - *Orders from a coin, then kept fixed.* An infinite sequence of independent fair coins contains every finite word almost surely, so it is loose. The same holds for any coin that shows both sides.
 - *Gaps that tend to infinity.* Such an order is loose by definition.
 - *Orders that are periodic towards the past.* From some piece `-n` backwards, one period is one piece of a sequence of i.i.d. pieces with bounded length. Continue it periodically to all numbers: by Theorem 5.1 of Burdzy and Scheutzow the glued path is a two-sided Brownian motion from some random time. Its past and future at `S_(-n)` are independent, and the future is a Brownian motion. The same is true for `X`, with the same past. So both paths, seen from `S_(-n)`, have the same law.
-- *Problem 7.7 of Burdzy and Scheutzow.* `X` is a backward Brownian motion if there are random times `R_1, R_2, ...` tending to `+∞` such that the past from each `R_i` is a Brownian motion. The theorem excludes even one such time.
+- *Problem 7.7 of Burdzy and Scheutzow.* `X` is a backward Brownian motion if there are random times `R_1, R_2, ...` tending to `+∞` such that the past from each `R_i` is a Brownian motion. The theorem excludes even one such time. By Theorem 1.1 of Shmalo (5 December 2026, named on the page of the claim) this also follows once `X` is known not to be a two-sided Brownian motion.
 
 ## Origin
 

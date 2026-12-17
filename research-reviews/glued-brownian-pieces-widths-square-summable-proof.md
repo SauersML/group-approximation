@@ -36,3 +36,5 @@ Not checked by this reader: Thorisson's paper, the results quoted from Burdzy an
 ## Names on main
 
 Added when the pages were landed: the proof on main is `9996d8519ffe8a82c3508caba0ec0b14f37f055d1f584f43326f392f3b433a1d` and the claim `25118edd1960360431b1aceef213016a46eea66edcd90ef60047dedb4291cdfa`. They are the reviewed files `48f1f0c2e44b` and `d9b2677289bf`; changed are only the id of the proof, which was too long, the link to it, and the words "his page" on the claim page.
+
+Added on 17 December 2026: the claim is now `d2f21d18c810b42c2afea3badf4efabb64defbf49e17c5b65585be4d97d415cc`. The only change is a remark in brackets after statement 2, which gives credit to Theorem 1.1 of Y. Shmalo (5 December 2026). The statement and the proof are the same.

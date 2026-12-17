@@ -16,7 +16,7 @@ Asked for and made on the claim page: an order produced by a coin must be kept f
 
 ## Second reader: dye-wild
 
-Verdict: correct, no gap found. This reader worked on neither side of the problem. Read by hand on 16 December 2026, in full; no computer check. Versions read (sha256): proof `cb540e211edce84031e5bd428e1e2a18923d98be9ac2c18aa984030e00c4d48c`, claim `bf71f297894822435dd669b9b7fe623322572759aaab8fd81669dbe2b332abd6`. These are the files as they are on main. They differ from the versions `5761b6add0e8` and `8a08e9e26564` of the author only in the name of the linked route, and on the claim page in four places where "his page" or "his name" was reworded.
+Verdict: correct, no gap found. This reader worked on neither side of the problem. Read by hand on 16 December 2026, in full; no computer check. Versions read (sha256): proof `cb540e211edce84031e5bd428e1e2a18923d98be9ac2c18aa984030e00c4d48c`, claim `bf71f297894822435dd669b9b7fe623322572759aaab8fd81669dbe2b332abd6`. These are the files as they were first put on main. They differ from the versions `5761b6add0e8` and `8a08e9e26564` of the author only in the name of the linked route, and on the claim page in four places where "his page" or "his name" was reworded.
 
 The first reader read version `3bcb6f043cf8` of the proof; by the author's comparison only two lines outside the proof have changed since then.
 
@@ -26,3 +26,5 @@ The first reader read version `3bcb6f043cf8` of the proof; by the author's compa
 - **The remarks** on coins, on growing gaps and on periodic orders are right, given Theorem 5.1 of Burdzy and Scheutzow.
 
 Not checked by this reader: the paper of Burdzy and Scheutzow, and the literature.
+
+**Later versions, 17 December 2026** (sha256): proof `f2572c81fa2e664b9789012c6bad0ed5423351a0eadb85fc20d68f04af66ad70`, claim `df89ecabdc99f318c258f80bb16a1779e218ba427c1f81c2aa098c3ed04cbfb7`. Compared line by line with the versions above. Only credit and search notes changed: for Problem 7.7 the pages now name Theorem 1.1 of Y. Shmalo (5 December 2026). No step of the proof changed, and the verdict stays. That theorem, as the claim page quotes it, gives what the new sentences say; this reader has not read Shmalo's paper.
