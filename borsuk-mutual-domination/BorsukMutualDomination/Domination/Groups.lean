@@ -408,7 +408,7 @@ theorem exists_words {G : Type} [Group G] (D : ProductData) (eA : D.A.group ≃*
       (φ := a.comp (((MonoidHom.inl (U G) G).comp U.free).comp eH.toMonoidHom))
       (fun s t ↦ by
         have h2 := Kill.commute_word D g (Sum.inl (Sum.inl s)) t
-        rw [e1] at h2
+        rw [e1 _ (Kill.ofA D g) (Kill.ofH D g) s] at h2
         exact h2) (eH.symm x) (eH.symm h)
     change Commute (a (U.free (eH (eH.symm x)), 1)) (b h) at h1
     rw [eH.apply_symm_apply] at h1
@@ -419,7 +419,7 @@ theorem exists_words {G : Type} [Group G] (D : ProductData) (eA : D.A.group ≃*
       (φ := a.comp (((MonoidHom.inl (U G) G).comp U.top).comp eH.toMonoidHom))
       (fun s t ↦ by
         have h2 := Kill.commute_word D g (Sum.inl (Sum.inr s)) t
-        rw [e2] at h2
+        rw [e2 _ (Kill.ofA D g) (Kill.ofH D g) s] at h2
         exact h2) (eH.symm x) (eH.symm h)
     change Commute (a (U.top (eH (eH.symm x)), 1)) (b h) at h1
     rw [eH.apply_symm_apply] at h1
@@ -430,7 +430,7 @@ theorem exists_words {G : Type} [Group G] (D : ProductData) (eA : D.A.group ≃*
       (φ := a.comp ((MonoidHom.inr (U G) G).comp eH.toMonoidHom))
       (fun s t ↦ by
         have h2 := Kill.commute_word D g (Sum.inr s) t
-        rw [e3] at h2
+        rw [e3 _ (Kill.ofA D g) (Kill.ofH D g) s] at h2
         exact h2) (eH.symm k) (eH.symm h)
     change a (1, eH (eH.symm k)) * b h * (a (1, eH (eH.symm k)))⁻¹ =
       Kill.ofH D g (eH.symm k * eH.symm h * (eH.symm k)⁻¹) at h1

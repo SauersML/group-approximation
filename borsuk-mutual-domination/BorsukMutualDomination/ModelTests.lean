@@ -55,9 +55,7 @@ example : IsCompactANR Unit where
 
 /-- The empty complex is a finite polyhedron, and its space is empty. -/
 example : ∃ P : FinitePolyhedron, IsEmpty P.Space :=
-  ⟨⟨0, ⊥, Set.finite_empty⟩, ⟨fun x ↦ by
-    have h : x.1 ∈ (⊥ : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 0))).space := x.2
-    rw [Geometry.SimplicialComplex.space_bot] at h
-    exact Set.notMem_empty _ h⟩⟩
+  ⟨⟨0, ⊥, Set.finite_empty⟩, Set.isEmpty_coe_sort.mpr
+    (Geometry.SimplicialComplex.space_bot (𝕜 := ℝ) (E := EuclideanSpace ℝ (Fin 0)))⟩
 
 end BorsukMutualDomination
