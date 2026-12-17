@@ -1,2 +1,0 @@
-# aspherical-statement, 2026-12-16 21:28: The statement of Hopf's question for aspherical manifolds, for the library: the theorem has its condition in its name
-GroupApproximation.Aspherical.Statement GroupApproximation.Aspherical.not_asphericalHopfQuestion_of_answerIn

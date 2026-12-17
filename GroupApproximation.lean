@@ -5375,6 +5375,7 @@ import GroupApproximation.Aspherical.SingularSimplex
 import GroupApproximation.Aspherical.Slices
 import GroupApproximation.Aspherical.SphereComplement
 import GroupApproximation.Aspherical.Splitting
+import GroupApproximation.Aspherical.Statement
 import GroupApproximation.Aspherical.VanKampen
 import GroupApproximation.Aspherical.WallAspherical
 import GroupApproximation.Aspherical.WallStatement
