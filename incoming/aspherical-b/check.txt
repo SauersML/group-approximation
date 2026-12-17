@@ -1,5 +1,4 @@
-# aspherical-b, 2026-12-16 22:02: Graphs with group elements on their edges: the transport on the complex of cliques, folds, cylinders, and the theorem that attaching a cylinder gives the HNN extension and keeps the complex aspherical. Independent of the page Interface.lean
-GroupApproximation.Aspherical.VoltageTransport GroupApproximation.Aspherical.Voltage.exists_transport GroupApproximation.Aspherical.Voltage.hol_star GroupApproximation.Aspherical.Voltage.hol_segment
+# aspherical-b, 2026-12-17 00:09: Graphs with group elements on their edges: the transport on the complex of cliques, folds, cylinders, and the theorem that attaching a cylinder gives the HNN extension and keeps the complex aspherical. Independent of the page Interface.lean
 GroupApproximation.Aspherical.Fold GroupApproximation.Aspherical.pushFun_comp GroupApproximation.Aspherical.IsFold.homotopyEquiv
 GroupApproximation.Aspherical.Hang GroupApproximation.Aspherical.Voltage.transport_push GroupApproximation.Aspherical.hang_isFold GroupApproximation.Aspherical.fineOdd_isFold GroupApproximation.Aspherical.fine_isFold
 GroupApproximation.Aspherical.Seam GroupApproximation.Aspherical.Seam.val_over GroupApproximation.Aspherical.Seam.sew
