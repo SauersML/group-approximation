@@ -1,0 +1,39 @@
+Rate 1 on small connected graphs, single vertices at the start. Program: two-regions-small-graphs.cpp.
+Ratio = P(X in one region and Y in another one) / (P(X in one region) P(Y in one region)), X and Y disjoint sets of at least two vertices,
+at the times 0.05, 0.1, 0.2, 0.4, 0.8, 1.6, 3. "three pairs": three disjoint pairs in three different regions, divided by the three probabilities.
+n = 4 to 7: all connected graphs up to isomorphism (./bk n 0). n = 8: 1500 random connected graphs for each of the seeds 1 to 5 (./bk 8 1500 seed).
+
+n 4 graphs 6 comparisons 126 ratio above 1: 0
+two pairs max ratio 0.951229425 at t 0.05, sets {12} {03}, edges 01 03 12
+two sets max ratio 0.951229425 at t 0.05, sets {12} {03}, edges 01 03 12
+n 5 graphs 21 comparisons 3675 ratio above 1: 0
+two pairs max ratio 0.997621431 at t 0.05, sets {13} {04}, edges 02 04 12 13
+two sets max ratio 0.997621431 at t 0.05, sets {13} {04}, edges 02 04 12 13
+n 6 graphs 112 comparisons 101920 ratio above 1: 0
+two pairs max ratio 0.999883996 at t 0.05, sets {14} {05}, edges 03 05 12 14 23
+two sets max ratio 0.999883996 at t 0.05, sets {14} {05}, edges 03 05 12 14 23
+three pairs max ratio 0.904837418 at t 0.05, sets {23} {14} {05}, edges 01 02 05 14 23
+n 7 graphs 853 comparisons 3260166 ratio above 1: 0
+two pairs max ratio 0.999994342 at t 0.05, sets {15} {06}, edges 04 06 13 15 23 24
+two sets max ratio 0.999994342 at t 0.05, sets {15} {06}, edges 04 06 13 15 23 24
+three pairs max ratio 0.993096301 at t 0.05, sets {24} {15} {06}, edges 03 06 13 15 23 24
+n 8 graphs 1500 comparisons 21388500 ratio above 1: 0
+two pairs max ratio 0.999999724 at t 0.05, sets {05} {26}, edges 05 13 15 24 26 37 47
+two sets max ratio 0.999999724 at t 0.05, sets {05} {26}, edges 05 13 15 24 26 37 47
+three pairs max ratio 0.997400738 at t 0.05, sets {14} {25} {06}, edges 06 14 17 23 25 37 67
+n 8 graphs 1500 comparisons 21388500 ratio above 1: 0
+two pairs max ratio 0.999999724 at t 0.05, sets {02} {46}, edges 02 14 17 23 35 46 57
+two sets max ratio 0.999999724 at t 0.05, sets {02} {46}, edges 02 14 17 23 35 46 57
+three pairs max ratio 0.996091017 at t 0.05, sets {24} {05} {37}, edges 01 05 14 15 16 24 36 37 67
+n 8 graphs 1500 comparisons 21388500 ratio above 1: 0
+two pairs max ratio 0.999999399 at t 0.05, sets {24} {67}, edges 03 06 07 12 14 15 24 35 67
+two sets max ratio 0.999999399 at t 0.05, sets {24} {67}, edges 03 06 07 12 14 15 24 35 67
+three pairs max ratio 0.996219664 at t 0.05, sets {02} {45} {17}, edges 02 16 17 26 35 36 45 67
+n 8 graphs 1500 comparisons 21388500 ratio above 1: 0
+two pairs max ratio 0.999994342 at t 0.05, sets {35} {07}, edges 01 07 14 16 24 25 35 46
+two sets max ratio 0.999994342 at t 0.05, sets {35} {07}, edges 01 07 14 16 24 25 35 46
+three pairs max ratio 0.997400738 at t 0.05, sets {13} {45} {67}, edges 02 04 06 13 23 45 67
+n 8 graphs 1500 comparisons 21388500 ratio above 1: 0
+two pairs max ratio 0.999999724 at t 0.05, sets {25} {06}, edges 04 06 13 17 25 34 57
+two sets max ratio 0.999999724 at t 0.05, sets {25} {06}, edges 04 06 13 17 25 34 57
+three pairs max ratio 0.997295773 at t 0.05, sets {25} {06} {17}, edges 06 13 17 25 34 37 45 46
