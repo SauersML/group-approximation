@@ -197,6 +197,13 @@ given. Each item is a plan or a step that was tried, the point where it breaks, 
 - **A proof that never uses that `K` is finite.**
   - *Breaks:* every group with the distance "0 if equal, 1 if not" is a group with a bi-invariant distance, and it lives there without errors.
 
+- **Equations that finite groups solve by width theorems** (2026-12-17; proof read by nobody but its author). A group is not weakly sofic exactly if some system of equations is solvable in all finite groups and not over the group. Try the systems
+  "`g_j` is a product of at most `N_j` conjugates of given elements", as they come from theorems of the Nikolov-Segal kind.
+  - *Breaks:* over ANY group every element is a product of at most four conjugates of any given element other than `1` and its inverse. So if the conjugating elements of different equations are independent unknowns, only equations whose given elements are
+    all `1` can fail, and that is the width certificate again (`gem-private-conjugation-equations-say-only-width`).
+  - *Not covered:* systems in which equations share unknowns.
+- **Colourings and codes on a free group** (`gem-codes-ask-katznelsons-question-in-free-groups`): a second attempt on 2026-12-17 was not pursued. It has no result, positive or negative.
+
 ### Plans for "every group is weakly sofic", and the step where each one breaks (2026-12-17)
 - **The proof gives more than it should.** Restrict `K` and look for the line that fails:
   - shuffles with the share of moved cards: this would make every group sofic, which is false (`hotel-with-eleven-moves-has-no-matrix-imitation`);
