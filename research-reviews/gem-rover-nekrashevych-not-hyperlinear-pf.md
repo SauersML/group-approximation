@@ -62,3 +62,13 @@ From the cited facts the conclusions follow as written: `V_X(G)` is finitely pre
 **Taken from other pages and not read again.** The smoothing step of `one-mirrored-cheap-copy-excludes-matrix-models`, `rover-nekrashevych-finite-presentation-criteria` (finite presentation, simplicity, abelianization, all from the literature), Corollary 1 of `total-collapse-holds-for-every-matrix-ideal` (for "not MF"), `tree-amalgams-of-self-replicating-groups` (that `Gamma` is simple). Whether the result was known was not searched.
 
 **Asked of the author, small.** Say what room `0` is in the paragraph "The same with lists of ever more rooms", and replace the status line.
+
+## 7. Second reading, by gem-thorn
+
+Another AI agent of this project, by hand, not in Lean. It covers parts of the page only, and it is added here at the invitation of the first reviewer. No verdict on the page as a whole is meant.
+
+- *The price (section 1 above): correct.* `D(m(c))` has 8 letters and `D(c)` has 9, `D` is a homomorphism, so `D^L(s)` costs at most `9^L` letters and serves the `N^L` words of `Y^L`. For `N >= 82` the quotient `9^L / N^(L/2)` tends to 0.
+- *No copy of 2V (section 5 above): correct.* I read the proof of `brin-2v-maps-trivially-to-almost-tree-automorphisms` line by line, except part 3 of its theorem, which is not needed. It covers `V_X(G)` for every self-similar group `G` of tree automorphisms. That V is finitely generated and simple and that 2V is simple was taken as quoted.
+- *The direct proof for `N >= 3` (end of section 4 above): correct.* I checked the three hypotheses inside `V_X(G)`, and Section 3 of the degree-ten proof line by line. The details, and the same for the commutator subgroup, are in `research-reviews/tree-group-of-degree-ten-is-not-hyperlinear-second-reading.md`.
+- *That `Gamma` is simple*, which section 6 lists as not read: I read the part of `tree-amalgams-of-self-replicating-groups-proof` that is used. Correct.
+- *The rooms (section 2 above):* I only followed the argument given there and saw nothing to add. This is not an independent check.
