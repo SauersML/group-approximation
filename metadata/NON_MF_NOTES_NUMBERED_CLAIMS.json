@@ -698,7 +698,8 @@
       ],
       "extra_assumptions": [],
       "external_inputs": [
-        "Kharlampovich's finitely presented solvable group with undecidable word problem"
+        "Kharlampovich's finitely presented solvable group with undecidable word problem",
+        "Tikuisis--White--Winter theorem: the reduced C*-algebra of a countable amenable group is quasidiagonal"
       ],
       "coverage_gap": "",
       "lean": []

@@ -1,6 +1,8 @@
 # Tikuisis--White--Winter: the reduction wave (local form, transcription
 # validation, and the amenable-trace split)
 
+**Correction, 17 December 2026.** `NuclearAmenableTraceInput` is false as it is written, because it is not restricted to separable algebras (the reason is on the page `stw99-x1-implies-ix1`). The theorems below that assume it therefore say nothing until it is restricted. All of them have a separable algebra at hand.
+
 **Authored 2026-08-19.  UNCOMPILED.**  Three modules, written without a build
 because the instruction was *"do NOT run builds or compile or run any code,
 just edit / add"*.  Nothing here has been elaborated by Lean.

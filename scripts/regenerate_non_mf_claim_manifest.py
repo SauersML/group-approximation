@@ -515,6 +515,8 @@ NOTES_PAPER_PROOFS: dict[str, tuple[str, ...]] = {
     "thm:fixed-radical-membership": (
         "Kharlampovich's finitely presented solvable group with undecidable "
         "word problem",
+        "Tikuisis--White--Winter theorem: the reduced C*-algebra of a countable "
+        "amenable group is quasidiagonal",
     ),
     "thm:notes-visible-quotient": (
         "Mal'cev residual-finiteness theorem; Peter--Weyl point separation",
