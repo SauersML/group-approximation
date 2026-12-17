@@ -10,7 +10,7 @@ linear function on the space of the fan with opposite values `c y > 0` and `- c 
 each pair in `V₁`.  Then `φ` is zero on this copy too.
 
 Both the map to the circle and `φ` grow along the flow of `Theta`, as long as all numbers `om y` stay
-in the right half plane.  So the lemma on sliding applies (`Sphere.exists_slide_W`): near the copy of
+in the right half plane and no pair outside of `V₁` turns.  So the lemma on sliding applies (`Sphere.exists_slide_W`): near the copy of
 the complex, `W` is homeomorphic to the part of `Theta` where `φ` is zero, and the copy does not move.
 -/
 
