@@ -475,6 +475,8 @@ theorem le_avg (hq : 0 < q) {Φ : St q → ℝ} {a C : ℝ}
 /-- The first state: the walker is at the place `0`, and all lamps are in the state `1`. -/
 def start (q : ℕ) : St q := ⟨0, 0, 0, fun _ s => if s = 1 then 1 else 0⟩
 
+theorem start_law (x : ZMod (4 * q)) (s : P3) : (start q).law x s = if s = 1 then 1 else 0 := rfl
+
 theorem isLaw_start : IsLaw fun s : P3 => if s = 1 then (1 : ℝ) else 0 := by
   refine ⟨fun s => ?_, ?_⟩
   · split_ifs

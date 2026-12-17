@@ -283,13 +283,15 @@ theorem lift_pow_eq_avg (F : Conf q → ℝ) (t : ℕ) :
 /-- The first state of `Trips.lean` is the unit of the group. -/
 theorem lift_start (F : Conf q → ℝ) : lift F (start q) = F 1 := by
   have h0 : (start q).place = 0 := Int.cast_zero
-  have h1 : wt (start q).law (fun _ => 1) = 1 := Finset.prod_eq_one fun x _ => if_pos rfl
+  have h1 : wt (start q).law (fun _ => 1) = 1 := Finset.prod_eq_one fun x _ =>
+    (start_law x 1).trans (if_pos rfl)
   have h2 : ∑ g : ZMod (4 * q) → P3, wt (start q).law g * F ⟨g, 0⟩ =
       wt (start q).law (fun _ => 1) * F ⟨fun _ => 1, 0⟩ := by
     refine Finset.sum_eq_single (fun _ => 1) (fun g _ hg => ?_) fun h =>
       absurd (Finset.mem_univ _) h
     obtain ⟨x, hx⟩ := Function.ne_iff.mp hg
-    have h3 : wt (start q).law g = 0 := Finset.prod_eq_zero (Finset.mem_univ x) (if_neg hx)
+    have h3 : wt (start q).law g = 0 := Finset.prod_eq_zero (Finset.mem_univ x)
+      ((start_law x (g x)).trans (if_neg hx))
     rw [h3, zero_mul]
   unfold lift
   rw [h0, h2, h1]

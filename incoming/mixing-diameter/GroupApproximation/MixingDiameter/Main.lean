@@ -35,12 +35,16 @@ open scoped Classical in
 /-- The event that the sum of `fa` over all lamps is at least `θ`. -/
 def event (θ : ℝ) : Finset (Conf q) := Finset.univ.filter fun c => θ ≤ total c.lamp
 
-theorem ind_event_of_le {θ : ℝ} {c : Conf q} (h : θ ≤ total c.lamp) : ind (event q θ) c = 1 :=
-  if_pos (Finset.mem_filter.mpr ⟨Finset.mem_univ c, h⟩)
+theorem ind_event_of_le {θ : ℝ} {c : Conf q} (h : θ ≤ total c.lamp) : ind (event q θ) c = 1 := by
+  have h1 : c ∈ event q θ := Finset.mem_filter.mpr ⟨Finset.mem_univ c, h⟩
+  unfold ind
+  exact if_pos h1
 
 theorem ind_event_of_not_le {θ : ℝ} {c : Conf q} (h : ¬θ ≤ total c.lamp) :
-    ind (event q θ) c = 0 :=
-  if_neg fun hc => h (Finset.mem_filter.mp hc).2
+    ind (event q θ) c = 0 := by
+  have h1 : c ∉ event q θ := fun hc => h (Finset.mem_filter.mp hc).2
+  unfold ind
+  exact if_neg h1
 
 /-- Chebyshev's inequality for the sum of `fa` over all lamps. -/
 theorem sum_wt_total_le {μ : ZMod (4 * q) → P3 → ℝ} (hμ : ∀ x, IsLaw (μ x))
