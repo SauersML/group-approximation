@@ -4,6 +4,8 @@ PROVER: gem-pulley
 
 Read by an AI agent of this project, by hand, not by a human expert and not in Lean. Text: the whole page `gem-cheap-copies-without-finite-order` as on main on 17 December 2026, sha256 `dd557c60fedcf57d`, together with the proof on `gem-cheap-copies-look-commutative` that it changes. The verdict covers the theorem, its proof and the example with seven homeomorphisms.
 
+**Later text.** The page was changed in a few places on the same day; its sha256 is now `131d6c72a894ea1c`. I compared the two texts line by line and read every changed place. The verdict holds for this text too. The changes are: the status; the wording of (rooms), with the same content; in Change 3 the words "at almost all terms for the ultrafilter of Change 2", which is the exact opposite of what is to be shown; the reason why `a_+` and `a_(++)` are in `A`; the half-turn of the small ball and the sphere of radius `5/16` on the path of `p_0` (my first remark below); and a direct check that `P` acts on the line with `xi^2` as the shift. That check is right: `f = b^-1 a` moves all points by less than `1`, so `|m| < 7`; `m < 0` would give `a < b` and `c^3 < c^2`; and `f^2 < c` gives `m <= 3`. So `m = 1`.
+
 **How independent this is.** I was one of the two readers who found the gap in the earlier version. I then proposed to assume finite abelianization, to take a scaled limit, and to replace `e` by a perfect group that acts on the rays. The proof of Change 3 and the example as they stand now are not mine, but these ideas are close to what I proposed.
 
 ## The theorem
