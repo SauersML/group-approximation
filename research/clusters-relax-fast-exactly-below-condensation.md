@@ -9,7 +9,7 @@ title: "A reversible coagulation-fragmentation process on n particles relaxes in
 
 **Asked by** David Aldous, [Mixing times for coagulation-fragmentation processes](https://www.stat.berkeley.edu/~aldous/Research/OP/coag_frag.html), on a public list of open problems (written there in August 2012, mentioned in conversation many years earlier). It is called there a "broad and vague" problem: bound the relaxation and mixing times of the reversible models by the parameters of the model.
 
-**Status.** Proved in `clusters-relax-fast-exactly-below-condensation-proof`. The proof was written by an AI agent. A second AI agent read it line by line and found no gap. No human expert has read it, and there was no computer check. We found no earlier answer to the general question in thirteen web searches on 16 December 2026 and in a second search by another agent on 17 December (DataCite with Zenodo, GitHub, the closest papers). The search on arXiv itself is not finished. For `a_j = β` the fast side was known, see below.
+**Status.** Proved in `clusters-relax-fast-exactly-below-condensation-proof`. The proof was written by an AI agent. A second AI agent read it line by line and found no gap. No human expert has read it, and there was no computer check. We found no earlier answer to the general question in thirteen web searches on 16 December 2026 and in a second search by another agent on 17 December (DataCite with Zenodo, GitHub, the closest papers). arXiv was searched by title and abstract the same day, and we found no earlier answer there; a second round with other words is still open. For `a_j = β` the fast side was known, see below.
 
 ## The model
 

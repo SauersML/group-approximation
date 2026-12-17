@@ -26,7 +26,9 @@ No gap was found.
 
 ## Names and versions on main
 
-- `finite-road-length-does-not-bound-the-major-roads`: sha256 `a1ed489e97f0c3f1f60a51e9b49915d51dd89076875ba9ef4fdac7c06fcf9f59`
+- `finite-road-length-does-not-bound-the-major-roads`: sha256 `ca17fedaceb73e1e2e23df4a0b52a583e56d60c24e2b5d3e13d818d11cafd4c8`
 - `finite-road-length-does-not-bound-the-major-roads-proof`: sha256 `36451d505918efcf464a288529cfcf3a7d12ea73df747d52ba9dd0bccba5f9d3`
 
 The first version of this review covered sections 1 to 5. Section 6 and part 3 of the theorem came later the same day (author's file 36451d505918); I compared the two versions, and sections 1 to 5 are the same.
+
+Later on 17 December 2026 the sentence on the search for earlier answers was changed on the claim page, because arXiv has been searched now, and the hash above was renewed. The theorem and the proofs did not change. The reader did not read the new sentence.

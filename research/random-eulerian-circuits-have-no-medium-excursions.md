@@ -7,9 +7,9 @@ title: "On the d-dimensional torus, d >= 3, every excursion of a uniform random 
 
 **In plain words.** Replace each edge of a large d-dimensional grid with periodic boundary by two one-way streets, one in each direction. A tour that uses every street exactly once is an Eulerian circuit; take one at random, all equally likely. It passes the origin 2d times, which cuts it into 2d excursions. David Aldous conjectured that for `d ≥ 3` each excursion is either tiny (it comes back after a bounded number of steps) or huge (it sees a positive fraction of the whole grid), and never something in between. We prove this.
 
-**Status (17 December 2026).** Proof written by an AI agent. A second AI agent has read the proof line by line and found no gap. No human expert has looked at it, and it is not checked by computer. We found no earlier answer for the torus. A second agent searched independently (web, DataCite, collections of recent solutions); arXiv was not searched yet, and who cites Aldous and Yu could not be checked fully.
+**Status (17 December 2026).** Proof written by an AI agent. A second AI agent has read the proof line by line and found no gap. No human expert has looked at it, and it is not checked by computer. We found no earlier answer for the torus. A second agent searched independently: the web, DataCite, collections of recent solutions, and on 17 December 2026 arXiv by title and abstract, where a second round with other words is still open. Who cites Aldous and Yu could not be checked fully.
 
-**The question.** Asked by David Aldous, in conversation in 1996 and on his [list of open problems](https://www.stat.berkeley.edu/~aldous/Research/OP/euler.html) in 2003; Conjecture 0.1 of D. Aldous and J. Yu, [*Random Eulerian circuits*](https://www.stat.berkeley.edu/~aldous/Papers/aldous_eulerian.pdf), Open Problems in Mathematics 2 (2014). It was repeated in talks of 2018, 2022 and 2023.
+**The question.** Asked by David Aldous, in conversation in 1996 and on a public [list of open problems](https://www.stat.berkeley.edu/~aldous/Research/OP/euler.html) in 2003; Conjecture 0.1 of D. Aldous and J. Yu, [*Random Eulerian circuits*](https://www.stat.berkeley.edu/~aldous/Papers/aldous_eulerian.pdf), Open Problems in Mathematics 2 (2014). It was repeated in talks of 2018, 2022 and 2023.
 
 ## Statement
 
