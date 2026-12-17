@@ -10,8 +10,8 @@ list, or by matrices that keep all lengths (unitary matrices)? **No.** Others sh
 [OpenAI](https://cdn.openai.com/pdf/ten-proofs-oai.pdf) for shuffles (August), and
 [Liu](https://jihaoliu.org/ai-results/nonhyperlinear-groups-exist-2026-09-20.pdf), then
 [Alekseev, Liu and Thom](https://arxiv.org/abs/2609.37761), for matrices with averaged errors (September).
-For errors in the worst direction, the first such group is due to Sauers; the [written proof](research/finitely-presented-sofic-non-mf.md)
-has been public in this repository since 13 August 2026, and a [Lean proof](https://palomar-registry.org/entry?id=PALOMAR-2026-08-24-000006&version=1) was registered on 24 August 2026.
+For errors in the worst direction, the first such group is due to Sauers. A [written proof and a complete Lean proof](research/finitely-presented-sofic-non-mf.md)
+that such groups exist have been public in this repository since 13 August 2026; a Lean proof was [registered](https://palomar-registry.org/entry?id=PALOMAR-2026-08-24-000006&version=1) at Palomar on 24 August 2026.
 [Eckhardt](https://arxiv.org/abs/2608.28772) gave examples on 28 August 2026.
 
 **Start here:** [A group that finite matrices cannot imitate](notes/short-proof/short.pdf), a paper of 9 pages about

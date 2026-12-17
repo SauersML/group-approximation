@@ -105,7 +105,7 @@ So the last column splits. Some of these theorems are true for all groups for an
 |---|---|---|
 | sofic | No **[Lean]** ([page](../../research/universal-leavitt-el4-nonsofic.md)) | OpenAI, August 2026 |
 | hyperlinear | No **[Lean]**, for Brin's group $2V$ ([page](../../research/brin-2v-trivial-maps-to-matrix-ideal-quotients.md)) and for the lamp group of Chapter 2 ([page](../short-proof/lean.md)) | Liu; Alekseev, Liu and Thom, September 2026, for other groups ([page](../../research/non-hyperlinear-group.md)) |
-| MF | No **[Lean]** ([page](../../research/finitely-presented-sofic-non-mf.md)) | Sauers, in this repository: written proof public since 13 August 2026, Lean proof registered on 24 August 2026; then Eckhardt, 28 August |
+| MF | No **[Lean]** ([page](../../research/finitely-presented-sofic-non-mf.md)) | Sauers, in this repository: written proof and complete Lean proof that such groups exist public since 13 August 2026, a Lean proof registered at Palomar on 24 August 2026; then Eckhardt, 28 August |
 | linear sofic over a field of positive characteristic | No **[preprint]** ([page](../../research/group-not-linear-sofic-in-any-positive-characteristic-exists.md)) | OpenAI, September 2026, for characteristic 2; Mghirbi and Douglas, November 2026, for the others |
 | linear sofic over the complex numbers | No **[preprint]**, if one step of the manuscript and one of two theorems on unitary matrices are right ([page](../../research/non-linear-sofic-group.md)) | *A group which is not linearly sofic*, by GPT-6.3 Astra with minor help of Gabor Elek, December 2026 |
 | weakly sofic | Open ([page](../../research/non-weakly-sofic-group-exists.md)) | |
