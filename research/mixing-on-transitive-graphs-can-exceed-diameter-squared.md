@@ -17,7 +17,7 @@ time and diameter in random graphs*, 5 October 2009 (helper.ipam.ucla.edu/public
 bounded degree transitive graphs, Tmix is known to be at most O(diam)^3 and conjectured to be at most O(diam)^2." It is
 called an open problem in the lecture notes of Komjathy and Peres, *Topics in Markov chains: mixing and escape rate*
 (arXiv 1506.04850, after Corollary 5.3), and Peres posed it again as Open Question 1.2 in the open problem session of a
-Simons Institute workshop on 24 February 2016. Breuillard and Tointon also write, for Cayley graphs, that it is not known
+Simons Institute workshop on 24 February 2016, where the bound for the relaxation time is credited to Babai. Breuillard and Tointon also write, for Cayley graphs, that it is not known
 whether the mixing time is always at most of the order of `D^2`, with a constant that depends on the number of generators
 (arXiv 1506.00886, Section 6). For the relaxation time the bound is true (Theorem 13.26 of the book).
 
@@ -26,7 +26,7 @@ whether the mixing time is always at most of the order of `D^2`, with a constant
 The distance here is total variation. In two other distances it was known that `D^2` is not enough: in the uniform norm
 the lamplighter on a ring already needs order `D^3` (Breuillard and Tointon, Section 6, who refer to Haggstrom and
 Jonasson 1997 and to Peres and Revelle 2004), and in relative entropy it needs order `D^2 log D` (Ganapathy and Tetali
-2006, as cited by Salez, Tikhomirov and Youssef, arXiv 2212.06028, Section 1.3). In total variation the usual lamplighter needs only order `D^2`.
+2006, as cited by Salez, Tikhomirov and Youssef, arXiv 2212.06028, Section 1.3). In total variation the usual lamplighter needs only order `D^2` (Haggstrom and Jonasson; Peres and Revelle).
 
 **The graphs.** Let `m = 2h` be even, `m >= 4`. Let `a, b` be two different transpositions in the symmetric group `S_3`.
 Take the wreath product `S_3 wr Z_m`: a state is a pair `(g, z)`, where the walker stands at the place `z` of a ring with
@@ -54,7 +54,8 @@ closer than `m^(-1/2)`, and this needs of order `log m` trips.
 
 **Why the usual lamplighter is not enough.** If all lamp generators act at the walker's place, one trip past a lamp makes
 it almost uniform, because the walker typically spends of order `m` steps there. The mixing time is then of the order of
-the cover time of the ring, `m^2`. The logarithm comes from the distance between the two generators.
+the cover time of the ring, `m^2`. For lamps of any fixed kind, in a closely related walk, this follows from Theorem 1.4 of
+Komjathy and Peres (arXiv 1208.5930). The logarithm comes from the distance between the two generators.
 
 **A consequence.** Lee and Peres (*Harmonic maps on amenable groups and a diffusive lower bound for random walks*, arXiv
 0911.0274, Remark 2.4) mention the possibility that the mean squared distance from the start has a linear lower bound
@@ -65,10 +66,15 @@ against it.
 **What stays open.** For all transitive graphs `t_mix` is at most a constant times `Delta D^2 log(4 |G|)`, by Theorem
 13.26 of the book and the usual bound of the mixing time by the relaxation time; and `log |G| <= D log Delta + 1`. So for
 bounded degree the largest possible mixing time lies, up to constants, between `D^2 log D` and `D^3`. Is
-`C Delta D^2 log D` always enough? We do not know.
+`C Delta D^2 log D` always enough? We do not know: we have no result on it and no recorded attempt.
 
-**Credit for the device.** Placing two lamp generators far apart comes from the groups of Brieussel and Zheng (arXiv
-1510.08040, Section 2). Two days before this page, Zixuan He used it on a ring, with the second half of the lamp
+**Credit for the groups and the device.** The groups are not new. With its generators, `G_m` is the Cayley graph of the
+group called `Γ(h, 3, 2h)` by Jeremie Brieussel, *About the speed of random walks on solvable groups* (arXiv 1505.03294,
+2015, Section 2.2). There the lamps on a ring are dihedral groups (`S_3` is the one of order 6), one lamp generator acts at
+the walker's place and the other one at a fixed distance. The idea to place the two far apart is from that article, and so
+is the idea to count how often the walker changes from one to the other (proof of Lemma 3.1), there for the speed of walks
+on infinite groups. We found no mixing time and no diameter of these groups in it. Brieussel and Zheng (arXiv 1510.08040)
+developed both ideas for many other lamps. Two days before this page, Zixuan He used the device on a ring, with the second half of the lamp
 generators on the opposite side: *Mixing-time slowdown from bounded additions to Cayley generating sets*, 14 December
 2026, doi 10.5281/zenodo.25193140, with lamps in `GL_N(2)`. That paper answers a different question, asked by Itai
 Benjamini and, for bounded degree, by Hermon and Kozma (arXiv 2008.07517, Section 1.1 and Question 1.2): can a few more
@@ -80,7 +86,8 @@ December 2026 the second agent also searched arXiv (7 queries, by title) and fou
 variation. This cannot exclude one. The
 problem list of the AIM workshop of 2016 (aimpl.org/markovmixing) does not contain the question. Not checked: the list of
 the AIM workshop of 2004, *Sharp thresholds for mixing times*, whose pages were not found; MathSciNet; zbMATH; Zenodo's own
-search. Known positive cases: moderate growth (Diaconis and Saloff-Coste for groups; arXiv 2611.41534 for transitive
-graphs), and non-negative curvature (Munch and Salez, arXiv 2206.08294).
+search. Known positive cases: moderate growth (Diaconis and Saloff-Coste for groups; for transitive graphs
+announced by Tessera and Tointon, arXiv 1908.06044, Remark 2.9, proved for bounded degree by Berestycki, Hermon and
+Teyssier, arXiv 2202.02255, Proposition 2.14, and in general by Guo, arXiv 2611.41534), and non-negative curvature (Munch and Salez, arXiv 2206.08294).
 
 **Checked.** A different AI agent redid every line of the proof and found nothing to repair. There is no formal proof yet.

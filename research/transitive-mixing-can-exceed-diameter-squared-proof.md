@@ -9,6 +9,12 @@ requires: []
 
 # Proof
 
+**Where the ideas come from.** The groups with these generators are the groups `Γ(h, 3, 2h)` of J. Brieussel, *About the
+speed of random walks on solvable groups* (arXiv 1505.03294, 2015, Section 2.2). The idea to place the two lamp generators
+far apart is from there, and so is the idea to count how often a lamp changes from one generator to the other, as `N_x` does
+in part 2 (proof of Lemma 3.1 there, for the speed of walks on infinite groups). What is added here is the comparison of
+the mixing time with the diameter.
+
 Notation as in the claim. In `(g, z)(g', z') = (x -> g_x g'_(x-z), z + z')` the generator `alpha` is `a` at the place 0,
 and `beta` is `b` at the place `h`. The four generators are different from each other and from 1, and the set is closed
 under inverses. The walk is lazy: with probability 1/2 it stays, with probability 1/8 it uses a given generator. It starts
