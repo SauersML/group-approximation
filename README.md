@@ -30,7 +30,7 @@
 - **How much road keeps every detour below a fraction ε?** (Aldous and Lando, 2015) [ε^(-3/4) per town](research/road-length-against-detour.md).
 - **How short can such networks be in d ≥ 3 dimensions?** (Bhore and Tóth, 2021; Tóth, 2025) [ε^(-d/2) times the shortest tree](research/light-road-networks-without-logarithm.md), the best possible order.
 - **How many infinite road systems can a scale-invariant road network have?** (Aldous, 2012) [At most two](research/road-networks-have-one-or-two-infinite-road-systems.md).
-- **By how much do shortest routes in random proximity networks vary?** (Aldous; Hirsch, Neuhäuser and Schmidt, 2016) [Length by r^(1/3), place by r^(2/3)](research/shortest-routes-in-proximity-networks-have-kpz-exponents.md).
+- **By how much do shortest routes in random planar proximity networks (Gabriel, relative neighbourhood, Delaunay) vary?** (Aldous; Hirsch, Neuhäuser and Schmidt, 2016) [Length by r^(1/3), place by r^(2/3)](research/shortest-routes-in-proximity-networks-have-kpz-exponents.md).
 - **Can two reflected Brownian motions in a triangle meet at the best rate?** (Burdzy's list, Problem 4) [Yes](research/efficient-couplings-in-every-triangle-from-all-points.md).
 - **Can two reflected Brownian motions with the same noise stay apart in a bounded smooth planar domain?** (Burdzy, Chen and Jones, 2006; Burdzy's list, Problem 5(i)) [No, however many holes it has](research/synchronous-reflected-brownian-motions-converge.md).
 - **Are excursions of random Eulerian circuits on the d-torus, d ≥ 3, always tiny or huge?** (Aldous, 2003) [Yes, never in between](research/random-eulerian-circuits-have-no-medium-excursions.md).
@@ -40,6 +40,7 @@
 - **Are Ising updates in fixed order at most a constant factor slower than random ones?** (Levin, Peres and Wilmer, 2009) [No, it can be n times slower](research/ising-sweeps-can-be-n-times-slower-than-random.md).
 - **Do cities in the Aldous–Huang model grow at the predicted rates?** (Aldous and Huang, 2012) [Yes, above the predicted border](research/spatial-city-growth-has-the-predicted-phases.md).
 - **Can Fleming–Viot particles die infinitely often in finite time in a bounded Lipschitz domain?** (Burdzy's list, Problem 6) [Yes, with N ≥ 3, d ≥ 3](research/fleming-viot-particles-in-steep-lipschitz-domains.md).
+- **Is critical percolation in the plane universal?** (Langlands, Pouliot and Saint-Aubin, 1994; Beffara, 2007) [Yes for fair colours on periodic triangulations with box crossings](research/fair-coin-triangulations-have-cardys-formula.md).
 
 **Rigidity and dynamics**
 
@@ -87,7 +88,9 @@
 - **Is every right-orderable n-Engel group nilpotent?** (Traustason, 2009) [Yes](research/left-orderable-n-engel-groups-are-nilpotent.md).
 - **Can a type [A₂] action have an image that is not finitely presented?** (Fournier-Facio, Wu and Zaremsky, 2026) [Yes](research/a2-action-with-non-finitely-presented-image.md). [[Lean](Palomar/TypeA2Challenge.lean)]
 - **Can (1 − x₁)u = bv always be solved in the group ring of Thompson's group F?** (Guba, 2022) [Yes](research/thompson-f-one-minus-x1-is-ore-with-every-element.md). [[Lean](Palomar/GubaThompsonChallenge.lean)]
+- **Does every hyperbolic group embed quasi-isometrically in a finitely presented simple group?** (Zaremsky, 2022) [Yes](research/hyperbolic-groups-undistortedly-embed-in-fp-simple-groups.md).
 - **How undecidable is it whether a finite presentation defines a simple group?** (Miller, 1992; Chiodo, 2011) [Exactly Π⁰₂-complete](research/simplicity-of-fp-groups-is-pi2-complete.md).
+- **Is the braided Thompson group bV acyclic?** (Zaremsky, Problem 2.9, 2023) [Yes](research/braided-thompson-group-bv-is-acyclic.md).
 - **Is there a duality group whose dualizing module is not free abelian?** (Bieri, 1976) [Yes, in every dimension n ≥ 3](research/duality-group-with-non-free-dualizing-module.md).
 
 **Operator algebras**
@@ -98,6 +101,7 @@
 - **Are all traces on a uniform tracial completion continuous?** (Problem XXII) [No](research/artifacts/stw22-trace-problem-counterexample-audit-2026-08-31.md). [[Lean](Palomar/STWProblemXXIIChallenge.lean)]
 - **Is the Toeplitz algebra of the Dixmier–Douady module properly infinite?** (Blanchard, 2015) [Yes](palomar-packages/older/blanchard-toeplitz/README.md). [[Lean](Palomar/BlanchardToeplitzChallenge.lean)]
 - **Are rationally K-stable AH algebras K-stable?** (Vaidyanathan) [No](research/artifacts/stw59-rational-k-stability-torsion-euler-tower-2026-09-05.md).
+- **Do two nuclear C\*-algebras with a common nuclear subalgebra always lie in one nuclear algebra?** (Farah, Hirshberg and Vignati, 2017) [No](research/kirchberg-algebras-do-not-amalgamate.md).
 - **Is every W\*-bundle with hyperfinite II₁ fibres over a compact metrizable space trivial?** (Bosa, Brown, Sato, Tikuisis, White and Winter, 2015) [No](research/nontrivial-w-star-bundle-with-r-fibres-exists.md).
 
 ## Smaller problems answered
@@ -214,11 +218,14 @@
 - **Can the retreat depth in one group approach half of the length?** (Gapinski, Horak and Weber, 2016; Brieussel and Gournay, 2016) [Yes](research/one-group-with-retreat-depth-near-half-the-length.md).
 - **Do products of two lamplighter groups have trivial scaling group?** (Dumoncel, 2026) [Yes, over one-ended finitely presented amenable groups](research/scaling-groups-of-products-multiply.md).
 - **Is the wreath product of a free group and a Hopfian group Hopfian?** (Bradford and Fournier-Facio, 2022) [Yes](research/wreath-with-centreless-hopfian-base-is-hopfian.md).
+- **Do braid groups embed quasi-isometrically in finitely presented simple groups?** (Zaremsky, 2022) [Yes](research/braid-groups-quasi-isometrically-embed-in-fp-simple-groups.md).
 - **Does every Artin group of finite type embed in a finitely presented simple group?** (Belk, Bleak, Chatterji, Matucci and Perego, 2026) [Yes](research/spherical-artin-groups-satisfy-boone-higman.md).
+- **Can every type [A₂] action be enlarged so that its kernel becomes finitely normally generated?** (Fournier-Facio, Wu and Zaremsky, 2026) [No](research/a2-pair-with-non-removable-kernel-exists.md).
 - **Can a group with only Conradian left orders, infinitely many, have no faithful C¹ action?** (Deroin, Navas and Rivas, Question 4.3.20) [Yes](research/conradian-only-group-without-c1-action.md).
 - **Does the pure mapping class group of a finite-rank graph satisfy the strong Tits alternative?** (Domat, Hoganson and Kwak, 2023) [Yes](research/finite-rank-graphs-satisfy-strong-tits-alternative.md).
 - **Is there a first-order definable radical class, not locally finite, other than all groups?** (Plotkin, Kourovka 6.39, 1978) [Yes](research/first-order-radical-class-not-locally-finite.md). [[Lean](palomar-packages/first-order-radical-class)]
 - **Can a group that never splits over virtually abelian groups split over infinitely many F₂?** (Papasoglu, 2004) [Yes](research/infinitely-many-unfolded-splittings-over-f2.md).
+- **Do strongly shift-similar groups G of type F_m give Houghton-like groups H_n(G) of type F_m?** (Mallery and Zaremsky, 2022) [Yes, for all n](research/strongly-shift-similar-type-f-m-passes-to-houghton-like-groups.md).
 - **Can an infinite finitely generated torsion-free amenable group have no nontrivial finite-dimensional unitary representation?** (Grigorchuk, Kravchenko and Olshanskii, 2014) [Yes](research/torsion-free-amenable-group-without-finite-quotients.md).
 - **Do CT_P(Z) and CT_Q(Z) always generate a proper subgroup of CT_(P ∪ Q)(Z)?** (Kohl, Kourovka 21.75, 2026) [No, they always generate all of it](research/ct-p1-and-ct-p2-always-generate-ct-p1-union-p2.md).
 - **What is the abelianization of Reid's variant of the Higman–Thompson groups with d = 0?** (Reid, MathOverflow 339541, 2019) [Z ⊕ Z/2](research/reid-higman-thompson-variant-d-zero-abelianization.md).
@@ -230,6 +237,7 @@
 - **Is the braided Thompson group bV Hopfian?** (Zaremsky, 2014) [Yes](research/braided-thompson-v-is-hopfian.md).
 - **Are the groups CT_P(Z) pairwise non-isomorphic for different sets P of odd primes?** (Kohl, Kourovka 17.60) [Yes](research/ct-p-z-groups-are-pairwise-nonisomorphic.md).
 - **Does Thompson's group F act coboundedly on the hyperbolic plane?** (Balasubramanya, Fournier-Facio and Zaremsky, 2024) [No](research/thompson-f-has-no-cobounded-action-on-hyperbolic-plane.md).
+- **What are the BNSR invariants of Röver–Nekrashevych groups?** (Zaremsky, Problem 1.14, 2023) [Always the whole character sphere](research/rover-nekrashevych-vdr-sigma-full-for-every-r.md).
 - **Does every virtually torsion-free cubulated group embed in a finitely presented simple group?** (Belk, Bleak, Chatterji, Matucci and Perego, 2026) [Yes](research/virtually-torsion-free-cubulated-groups-satisfy-boone-higman.md).
 - **Is there an explicit finitely presented simple group whose word problem is not primitive recursive?** (Cannonito, Kourovka 7.19) [Yes](research/kourovka-7-19-explicit-fp-simple-group-with-non-pr-word-problem.md).
 - **Does a Rice-Shapiro theorem hold for co-recursive presentations of groups?** (Rauzy, 2024) [No, already for finite groups](research/rice-shapiro-fails-for-lists-of-nontrivial-words.md). [[Lean](GroupApproximation/CoRecursive/Main.lean)]
@@ -237,6 +245,8 @@
 - **Are closed domino snakes decidable on some group that is not virtually free?** (Bartholdi and Salo, 2024) [Yes, even on a one-ended group](research/closed-snakes-decidable-on-a-one-ended-group.md).
 - **Is braided V inner amenable?** (Zaremsky, Problem 2.11) [No](research/braided-v-is-not-inner-amenable.md).
 - **Is CT_P(Z) finitely presented for every finite set P of odd primes?** (Kohl, Kourovka 17.61) [Yes, even of type F_∞](research/ct-p-z-is-a-one-vertex-k-graph-full-group.md).
+- **Is Out(CT(Z)) of order two, generated by conjugation with n ↦ −n−1?** (Kohl, 2010, Kourovka 17.57) [Yes](research/out-ct-z-is-c2.md).
+- **Is the commutator subgroup of the dendrite rearrangement group G_3 simple?** (Tarocchi, 2023) [Yes](research/dendrite-rearrangement-group-g3-has-simple-commutator-subgroup.md).
 - **Does F₂/[N,N] act faithfully on the line if F₂/N is an infinite Burnside group?** (Navas, 2014) [No](research/abelianized-cover-locally-indicable-iff-no-perfect.md).
 - **Is it decidable whether an element of CT(Z) has only finite cycles, or none?** (Kohl, Kourovka 21.74(b), (c)) [No, both are undecidable](research/ct-z-finite-cycle-problems-are-undecidable.md).
 - **Does right-orderability survive making a normal abelian subgroup divisible?** (Bludov, 2009) [Not always](research/divisible-closure-can-destroy-right-orderability.md).
@@ -248,13 +258,18 @@
 - **Do graph products preserve the permutational Boone–Higman property?** (Belk, Fournier-Facio, Hyde and Zaremsky, 2025) [Yes](research/pbh-class-closed-under-graph-products.md).
 - **Do the simple groups form a Π⁰₂-complete set of marked groups?** (Benli and Kaya, 2019) [Yes](research/simple-marked-groups-are-borel-pi2-complete.md).
 - **Are the amenable, the Hopfian and the co-Hopfian marked groups Π⁰₂-complete sets?** (Benli and Kaya, 2019) [Yes, all three](research/amenable-hopfian-cohopfian-groups-are-borel-pi2-complete.md).
+- **Does Z wr_X PSL_2(Z[1/2]) embed in a finitely presented self-similar group?** (Almeida, Dantas and Oliveira-Tosti, 2026) [No, it is not residually finite](research/z-wr-psl2-z-half-is-not-residually-finite.md).
 - **Do any two virtually special hyperbolic groups have a common virtually special quotient?** (Caprace, 2017) [Yes, if both are non-elementary](research/virtually-special-olshanskii-quotients.md).
 - **Is there a group with unbounded retreat depth for every finite generating set?** (Brieussel and Gournay, 2016) [Yes](research/deep-dead-ends-for-every-generating-set.md). [[Lean](palomar-packages/never-bounded-retreat-depth)]
+- **Is there an infinite shift-similar group that is not strongly shift-similar?** (Mallery and Zaremsky, 2022) [Yes](research/infinite-shift-similar-groups-need-not-be-strongly-shift-similar.md).
 - **Is every non-elementary virtually special hyperbolic group with trivial finite radical fully residually finite simple?** (Caprace, 2017) [Yes](research/virtually-special-groups-residually-finite-simple.md).
 - **Is G amenable if every partition into n sets has one of density ≥ 1/n?** (Protasov, 2012) [Yes](research/every-colour-rarer-than-its-share.md).
+- **Are braid groups self-similar?** (Zaremsky, Problem 3.9, 2024) [Only on at most three strands](research/braid-group-self-similar-iff-at-most-three-strands.md).
 - **Is every group acting geometrically on a Euclidean building monotileable?** (MacManus and Mineh, 2024) [Yes](research/all-euclidean-building-groups-are-monotileable.md).
 - **Do the Euclidean Artin groups of type B̃_n embed in finitely presented simple groups?** (Belk, Bleak, Matucci and Zaremsky, 2023) [Yes, for every n ≥ 3](research/b-tilde-artin-groups-satisfy-permutational-boone-higman.md).
 - **Does every finitely presented relatively simple pair embed in one with finitely normally generated kernel?** (Fournier-Facio, Wu and Zaremsky, 2026) [No](research/fp-relatively-simple-pair-with-unsolvable-simple-quotient.md).
+- **For finitely presented simple G, are its mixed identities finitely normally generated in G ∗ Fₙ?** (Belk, Fournier-Facio, Hyde and Zaremsky, 2025) [No, already for Thompson's T](research/thompson-t-mixed-identities-are-not-finitely-normally-generated.md).
+- **For finitely presented G, is the group E(G) generated by constants and identity recursively presented?** (MathOverflow 412219, 2021) [No, not always](research/fp-decidable-group-whose-e-is-not-recursively-presented.md).
 - **Are the relatively and the acylindrically hyperbolic groups Borel sets?** (Osin, 2020) [Yes](research/acylindrically-hyperbolic-groups-are-f-sigma.md).
 - **Are all multispinal groups amenable?** (Miller and Steinberg, 2026) [No](research/multispinal-groups-need-not-be-amenable.md). [[Lean](palomar-packages/multispinal-group)]
 - **Is there a group whose spheres are disconnected for every finite generating set?** (Brieussel and Gournay, 2016) [Yes, even an amenable one](research/tidy-walks-through-one-ended-groups.md).
@@ -264,10 +279,13 @@
 - **Does every non-amenable group expand finite-dimensional spaces of decaying functions linearly?** (Gromov, 2008) [Not over R; yes over ultrametric fields](research/gromov-decaying-functions-question-depends-on-field.md).
 - **Is every finitely generated branch group a branch polyspinal group?** (Petschick and Thillaisundaram, 2022) [No](research/branch-groups-need-not-be-polyspinal.md).
 - **If Zⁿ ≀_{Zᵏ} Zᵈ and Zᵐ ≀_{Zʲ} Zᵉ are quasi-isometric, are k = j and d = e?** (Dumoncel, 2026) [Yes, for all k, j ≥ 1](research/wreath-products-over-infinite-groups-are-prime.md).
+- **Does the genus-two mapping class group embed quasi-isometrically in a finitely presented simple group?** (Zaremsky, 2022) [Yes](research/undistorted-type-a-class-closure-and-qi-boone-higman.md).
+- **Is the noncrossing partition poset a lattice for compact hyperbolic tree Coxeter groups?** (Paolini, 2021) [No, in ranks four and five](research/lanner-tree-noncrossing-intervals-are-not-lattices.md).
 - **Is there an explicit, natural finitely presented group that contains GL_n(Q)?** (de la Harpe, Kourovka 14.10(c)) [Yes, one Steinberg group serves every n](research/gl-n-q-explicit-natural-fp-overgroup.md).
 - **Can a one-ended group have bounded retreat depth and still disconnected spheres?** (Brieussel and Gournay, 2016) [Yes, even without any dead ends](research/no-dead-ends-and-still-thick-spheres.md).
 - **Is bounded retreat depth independent of the generators for finitely presented groups?** (Gournay, 2014) [No](research/finitely-presented-with-unbounded-retreat-depth.md).
 - **Is the retreat depth bounded in every group of type F_k, for some k?** (Gournay, 2014) [No, for no k](research/finitely-presented-with-unbounded-retreat-depth.md).
+- **Is Thompson's group F k-free-like?** (Akhmedov, Stein and Taback, 2009) [Yes, for every k ≥ 2](research/thompson-f-is-k-free-like.md).
 
 **Operator algebras**
 
@@ -276,12 +294,18 @@
 - **Can a property (T) II₁ factor contain a weakly dense quasidiagonal or Popa algebra?** (Brown, 2001) [Yes, every separable II₁ factor does](research/property-t-factors-contain-weakly-dense-popa-algebras.md).
 - **Does every amenable type II₁ factorial tracially complete C\*-algebra have property Γ?** (Carrión et al., 2023) [No](research/amenable-factorial-ii1-tracially-complete-without-gamma.md).
 - **Can C\*_r(G) be matricially weakly semiprojective when G is not amenable?** (Eilers, Shulman and Sørensen, 2018) [Yes](research/matricial-stability-does-not-imply-hs-stability.md).
+- **Does approximately central division of the unit force property Gamma?** (Castillejos, Evington, Tikuisis and White, 2019) [No](research/central-unit-division-without-gamma-exists.md).
 - **Is the boundary quotient of the right algebra of Thompson's monoid nuclear?** (Li, 2017) [Yes, it is O_∞](research/thompson-monoid-right-regular-algebra-is-o-infinity.md).
 - **Is Poi(B(ℓ²(G))) ⋊ G Connes-embeddable for every hyperlinear group G?** (Gao, 2020) [Yes](research/poisson-crossed-product-over-hyperlinear-embeddable.md).
 - **For which groups G is the Bernoulli crossed product of R by G QWEP?** (Gao, 2020) [Exactly for the hyperlinear ones](research/bernoulli-over-hyperlinear-groups-is-embeddable.md).
 - **Do all finite simple groups act naturally on vertex algebras?** (Borcherds, about 2000) [Yes, each as the full symmetry group](research/finite-groups-as-full-symmetry-of-holomorphic-voas.md).
+- **Does the tensor product of two C\*-algebras with Cuntz semigroup Cu(Z) have it too?** (Schafhauser, Tikuisis and White, 2025, Problem XCV) [No, even for simple nuclear ones](research/stw95-cu-z-tensor-counterexample.md).
+- **Is the minimal tensor product of pure C\*-algebras always pure?** (Schafhauser, Tikuisis and White, 2025, Problem XCV) [No](research/pure-tensor-entangled-compact-counterexample.md).
 - **Is the C\*-algebra of the second 2-graph of Evans and Sims AF?** (Evans and Sims, 2012) [Yes, it is the stabilized CAR algebra](research/evans-sims-2-graph-algebra-is-af.md).
 - **Has an integral ℓ¹-invertible f without integral left inverse always determinant greater than 1?** (Deninger, 2009; Hayes, 2015) [No, not over every group](research/determinant-one-does-not-force-integral-inverse.md).
+- **Which explicit loops generate pi_1(Aut(A)) for the Kirchberg algebra A with the K-theory of A_theta?** (Schafhauser, Tikuisis and White, 2025, Problem L) [Six circle actions on graph algebras](research/stw99-problem-l-explicit-automorphism-loops.md).
+- **Do the rotation loops span a direct summand of pi_1(Aut(A_theta))?** (Schafhauser, Tikuisis and White, 2025) [Yes](research/stw50-rotation-loops-form-a-direct-summand.md).
+- **Do Giol-Kerr crossed products and Villadsen algebras have the same tracial completion?** (Schafhauser, Tikuisis and White, 2025, Problem XXXV) [Yes, all of them share one](research/stw99-problem-xxxv-giol-kerr-tracial-completion.md).
 
 **Graphs, geometry and computation**
 
