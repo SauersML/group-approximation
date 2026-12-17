@@ -142,12 +142,11 @@ theorem finite_closure_of_comm {Q : Type*} [Group Q] {S : Set Q} (hS : S.Finite)
       (Subgroup.mem_centralizer_iff.1 (h1 hy) x hx).symm
   have h3 : ∀ x ∈ Subgroup.closure S, ∀ y ∈ Subgroup.closure S, x * y = y * x :=
     fun x hx y hy => Subgroup.mem_centralizer_iff.1 (h2 hy) x hx
+  have hfg : Group.FG (Subgroup.closure S) := Subgroup.isMulFG_iff_finite.2 ⟨S, hS, rfl⟩
   letI : CommGroup (Subgroup.closure S) :=
     { (inferInstance : Group (Subgroup.closure S)) with
       mul_comm := fun x y => Subtype.ext (h3 x.1 x.2 y.1 y.2) }
-  haveI : Group.FG (Subgroup.closure S) := by
-    rw [Group.fg_iff_subgroup_fg]
-    exact ⟨hS.toFinset, by rw [Set.Finite.coe_toFinset]⟩
+  haveI : Group.FG (Subgroup.closure S) := hfg
   refine CommGroup.finite_of_fg_isMulTorsion _ fun x => ?_
   have h4 : ∀ x ∈ Subgroup.closure S, IsOfFinOrder x := by
     intro x hx
