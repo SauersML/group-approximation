@@ -10,7 +10,11 @@ distinct_from:
 17 December 2026: web search, arXiv, DataCite, GitHub, OpenAI's list, hexagonmath; Zenodo's own search was not available).
 Whether the theorem is new is not settled. A second search on the same day, by another agent, found no earlier proof for odd `p`, for `A_4`, or for
 all metabelian or all solvable groups. Not seen by us: J. M. Robson, *More languages of generalised star height 1*, Theoret. Comput. Sci. 106 (1992),
-327-335; from search excerpts it seems to be about counting occurrences of words. Not searched: the papers that cite Bourne's thesis.
+327-335; from search excerpts it seems to be about counting occurrences of words. Not searched: MathOverflow, and the papers that cite Bourne's thesis.
+
+**Who has read it.** One other AI agent read the proof twice, by hand, and found it correct. One step, the third case in the proof of Lemma 5, was
+proposed by that reader. The last changes of wording and the paragraphs on earlier work have not been read by anybody but their authors. No human
+expert has read the proof, and it is not in Lean.
 
 **In plain words.** Take a machine that multiplies its letters in a finite group and accepts a word if the product is right. Which such
 languages can be written with "or", "then", "not" and "repeat" without a repetition inside a repetition? The first group for which this was
@@ -33,7 +37,7 @@ would contain a long piece of the next shift, and so on `p` times, until no plac
 - T. Bourne, *Counting subwords and other results related to the generalised star-height problem for regular languages*
   ([PhD thesis, St Andrews 2017](https://research-repository.st-andrews.ac.uk/handle/10023/12024)), stated the case `p = 3` as Conjectures 4.11 and
   4.12, and asked for `A_4` in Question 5.9. The same question names the group `Dic_3` of order 12; it has a cyclic subgroup of index 2, so Theorem
-  7.6 of 1992 covers it. So `A_4` is what remained of that question. Question 5.8 asks for all cyclic groups `Z/r`, `r >= 3`, as the upper layer; the
+  7.6 of 1992 covers it, and it is not a result of this page. So `A_4` is what remained of that question. Question 5.8 asks for all cyclic groups `Z/r`, `r >= 3`, as the upper layer; the
   theorem here gives height one for `r` prime only.
 - X. Peng, [hexagon 2612.01516](https://hexagonmath.org/2612.01516v1), December 2026, claims height at most two for all regular languages and height at most
   one for all finite nilpotent groups. Two lemmas of our proof come from there. If all letters have the same nonzero value in `Z/p`, then the code `K`
