@@ -119,6 +119,7 @@ theorem mem_coneR_of_isMixed {a : (Fin 3 × A) ⊕ Wt K → ℝ} (h0 : ∀ u, 0 
     exact ((mem_around.1 (h2 c hc)).2.2 i (htop b hb hi) i' (htop b' hb' hi')).imp
       mray_subset.2 mray_subset.2
 
+open scoped Classical in
 /-- **The inverse of `toFan K` gives the coordinates of a fan.** -/
 theorem isFan (hK : ∀ s ∈ K.faces, ∀ v ∈ s, ∀ w ∈ s, v.1 = w.1 → v = w)
     {g : (Fin 3 × Fin 2 → ℝ) → Rays K → ℝ} (g1 : ∀ p, g p ∈ coneR K)
@@ -173,6 +174,7 @@ end Fan
 a thickening with good links, and there is a fan for it in dimension 6. -/
 theorem fanExists : FanExists := by
   intro A _ _ K hK₁ hK₂
+  classical
   have hT := Thicken.isThickening hK₁ hK₂
   have hY : ∀ s ∈ (unionCx (Thicken.around K)).faces, s.card ≤ 4 := by
     rintro s ⟨v, hs⟩

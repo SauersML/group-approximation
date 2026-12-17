@@ -1,5 +1,6 @@
-# smoothcat, 2026-12-16 20:25: SmoothCAT: a fan in dimension 6 gives a smooth structure on the closed 4-manifold (PART A4); SmoothCAT: all parts, a theorem without hypotheses; SmoothCAT: M2, the metric on complexes of spherical simplices; SmoothCAT: the link condition (M3) and CAT(1) for all nearby Gram matrices (M6); SmoothCAT: special subdivision of a complex of dimension 3, first build; SmoothCAT: a closed Riemannian manifold is a geodesic space; the universal cover is a Hadamard space (PART 10 from its halves); SmoothCAT: links after the subdivision, the body, the thickening; SmoothCAT: the theorem of Cartan and Hadamard (PART 4); SmoothCAT: small balls of a manifold of nonpositive curvature are Hadamard spaces (PART 10A)
+# smoothcat, 2026-12-16 22:53: SmoothCAT: a fan in dimension 6 gives a smooth structure on the closed 4-manifold (PART A4); SmoothCAT: all parts, a theorem without hypotheses; SmoothCAT: M2, the metric on complexes of spherical simplices; SmoothCAT: the link condition (M3) and CAT(1) for all nearby Gram matrices (M6); SmoothCAT: a cone is a cone around each of its points; SmoothCAT: almost all balls in a conic CAT(1) sphere are discs; SmoothCAT: special subdivision of a complex of dimension 3, first build; SmoothCAT: a closed Riemannian manifold is a geodesic space; the universal cover is a Hadamard space (PART 10 from its halves); SmoothCAT: links of piecewise linear spheres; SmoothCAT: the theorem of Cartan and Hadamard (PART 4); SmoothCAT: small balls of a manifold of nonpositive curvature are Hadamard spaces (PART 10A)
 GroupApproximation.SmoothCAT.SmoothBody SmoothCAT.IsFan.nonempty_homeomorph SmoothCAT.bodyOfFan
+GroupApproximation.SmoothCAT.LensDisc SmoothCAT.lensesAreDiscs
 GroupApproximation.SmoothCAT.Statement SmoothCAT.question_of_fullAnswer
 GroupApproximation.SmoothCAT.Assumed SmoothCAT.question_of_mainTheorem
 GroupApproximation.SmoothCAT.Hadamard SmoothCAT.IsHadamard.exists_barycentre SmoothCAT.IsHadamard.of_isCAT
@@ -29,6 +30,22 @@ GroupApproximation.SmoothCAT.Main SmoothCAT.plGroupTheorem SmoothCAT.groupTheore
 GroupApproximation.SmoothCAT.SmoothMain SmoothCAT.smoothExample SmoothCAT.smoothGroupTheorem
 GroupApproximation.SmoothCAT.ConicParts SmoothCAT.conicBoundary_of_parts
 GroupApproximation.SmoothCAT.SphericalLaw SmoothCAT.isLaw_sphLaw
+GroupApproximation.SmoothCAT.Steps SmoothCAT.isGood_of_chain
+GroupApproximation.SmoothCAT.Divide SmoothCAT.isGood_of_easy
+GroupApproximation.SmoothCAT.Charts SmoothCAT.isMoves_translations
+GroupApproximation.SmoothCAT.Radial SmoothCAT.IsCurved.exists_radial
+GroupApproximation.SmoothCAT.Shape SmoothCAT.shapeOfCone_of_halves
+GroupApproximation.SmoothCAT.Outer SmoothCAT.isGood_outer
+GroupApproximation.SmoothCAT.Middle SmoothCAT.isGood_middle SmoothCAT.isGood_of_lens
+GroupApproximation.SmoothCAT.Rate SmoothCAT.IsCurved.rate
+GroupApproximation.SmoothCAT.Across SmoothCAT.isGood_across
+GroupApproximation.SmoothCAT.ConicManifold SmoothCAT.conicConstruction_of_parts SmoothCAT.groupExample_of_conic
+GroupApproximation.SmoothCAT.ConicCorner SmoothCAT.conicBody
+GroupApproximation.SmoothCAT.Flat SmoothCAT.isFlatAt_of_serves
+GroupApproximation.SmoothCAT.Shells SmoothCAT.stepsOfDiscs_of_parts
+GroupApproximation.SmoothCAT.BoundaryMain SmoothCAT.conicBoundary
+GroupApproximation.SmoothCAT.GroupMain SmoothCAT.groupExample
+GroupApproximation.SmoothCAT.SphericalConeTheorem SmoothCAT.IsSpherical.of_cone SmoothCAT.IsSpherical.of_cone_ball
 GroupApproximation.SmoothCAT.SphericalComplex SmoothCAT.linkMetricExists
 GroupApproximation.SmoothCAT.SphereTriangles SmoothCAT.susp_tri SmoothCAT.susp_split SmoothCAT.susp_pole SmoothCAT.arccos_sq_mul_le
 GroupApproximation.SmoothCAT.GramForm SmoothCAT.IsGram.exists_good SmoothCAT.Good.coord_le SmoothCAT.Good.exists_coord
@@ -36,6 +53,15 @@ GroupApproximation.SmoothCAT.VertexStar SmoothCAT.Pt.ang_le_of_chain SmoothCAT.P
 GroupApproximation.SmoothCAT.LinkCondition SmoothCAT.isSpherical_ball SmoothCAT.linkCondition
 GroupApproximation.SmoothCAT.CircleLimit SmoothCAT.exists_circle_of_frequently
 GroupApproximation.SmoothCAT.SphericalNearby SmoothCAT.sphericalNearby
+GroupApproximation.SmoothCAT.EasyP SmoothCAT.exists_easy_of_fibre SmoothCAT.isGood_of_param
+GroupApproximation.SmoothCAT.Arcs SmoothCAT.arc_surj SmoothCAT.arc_ker SmoothCAT.arc_err SmoothCAT.arcsMeet_of_eq SmoothCAT.arcsMeet_of_end SmoothCAT.continuous_circleArc
+GroupApproximation.SmoothCAT.Tube SmoothCAT.IsChart.exists_tube SmoothCAT.IsTube.fall
+GroupApproximation.SmoothCAT.LensStep SmoothCAT.isGood_lens SmoothCAT.IsTube.exists_sheets SmoothCAT.LensIsDisc.exists_isLens
+GroupApproximation.SmoothCAT.Faces SmoothCAT.exists_sphereRate SmoothCAT.exists_face SmoothCAT.exists_served
+GroupApproximation.SmoothCAT.EasyT SmoothCAT.translationsAreEasy
+GroupApproximation.SmoothCAT.Suspension SmoothCAT.IsSuspension.nonempty_homeomorph
+GroupApproximation.SmoothCAT.ConePoint SmoothCAT.coneOfPoint
+GroupApproximation.SmoothCAT.Discs SmoothCAT.discsOfSteps
 GroupApproximation.SmoothCAT.RegularSubdivision SmoothCAT.Regular.Cert.exists_simplex SmoothCAT.Regular.Cert.unique
 GroupApproximation.SmoothCAT.SubdivisionTable SmoothCAT.Sub.convex_ok SmoothCAT.Sub.walls_ok SmoothCAT.Sub.cliques_ok
 GroupApproximation.SmoothCAT.SubdivisionModel SmoothCAT.Sub.cert SmoothCAT.Sub.exists_row SmoothCAT.Sub.exists_vec SmoothCAT.Sub.vec_injective
@@ -46,6 +72,8 @@ GroupApproximation.SmoothCAT.CircleReal SmoothCAT.exists_interval SmoothCAT.add_
 GroupApproximation.SmoothCAT.CircleClass SmoothCAT.IsGoodPair.link SmoothCAT.IsGoodPair.isGram SmoothCAT.isGoodPair_linkGram
 GroupApproximation.SmoothCAT.CircleStar SmoothCAT.star_of SmoothCAT.IsGoodPair.equation
 GroupApproximation.SmoothCAT.NoCircles SmoothCAT.goodLinksHaveNoCircles
+GroupApproximation.SmoothCAT.LinksNearby SmoothCAT.linksSphericalNearby
+GroupApproximation.SmoothCAT.ConicLinks SmoothCAT.conicLinks_of SmoothCAT.IsSuspension.isConic
 GroupApproximation.SmoothCAT.PiecewiseAffine SmoothCAT.IsPiecewiseAffineOn.comp SmoothCAT.IsPiecewiseAffineOn.exists_finset
 GroupApproximation.SmoothCAT.Body SmoothCAT.bodyTopology SmoothCAT.bodyIsManifold
 GroupApproximation.SmoothCAT.Links SmoothCAT.linksAfterSubdivision
@@ -57,10 +85,14 @@ GroupApproximation.SmoothCAT.FanSlice SmoothCAT.Fan.isSlice
 GroupApproximation.SmoothCAT.FanJoin SmoothCAT.Fan.toE_surj SmoothCAT.Fan.toZ_surj SmoothCAT.Fan.exists_ray
 GroupApproximation.SmoothCAT.FanGlue SmoothCAT.Fan.toFan_injOn SmoothCAT.Fan.toFan_surj SmoothCAT.Fan.exists_norm_le
 GroupApproximation.SmoothCAT.FanExists SmoothCAT.fanExists
+GroupApproximation.SmoothCAT.PLCone SmoothCAT.PLCone.exists_radial SmoothCAT.PLCone.exists_homogeneous
+GroupApproximation.SmoothCAT.PLLink SmoothCAT.plLinkOfVertex
+GroupApproximation.SmoothCAT.PLSphere SmoothCAT.sphereOfPLCone
 GroupApproximation.SmoothCAT.Spherical SmoothCAT.IsHyperbolic.of_cone SmoothCAT.IsSpherical.exists_add SmoothCAT.isGeodesicSpace_of_points
 GroupApproximation.SmoothCAT.LocalConvexity SmoothCAT.max_principle SmoothCAT.SmallTriangles.convex SmoothCAT.SmallTriangles.mid_sq_le
 GroupApproximation.SmoothCAT.SphericalCone SmoothCAT.smallTriangles_cone
 GroupApproximation.SmoothCAT.SphericalGlobal SmoothCAT.sphericalOfLocal
+GroupApproximation.SmoothCAT.ConicCover SmoothCAT.properOfGeodesic SmoothCAT.conicOfCover
 GroupApproximation.SmoothCAT.LocalGeodesic SmoothCAT.Loc.exists_near
 GroupApproximation.SmoothCAT.Development SmoothCAT.Lifts.isCoveringMap SmoothCAT.Loc.unique_LG
 GroupApproximation.SmoothCAT.UniversalCover SmoothCAT.exists_universalCover SmoothCAT.exists_loc
@@ -78,4 +110,9 @@ GroupApproximation.SmoothCAT.RiemannianLocal SmoothCAT.exists_hasExpMaps
 GroupApproximation.SmoothCAT.SmallBalls SmoothCAT.smallBallsHadamard SmoothCAT.locallyHadamard
 GroupApproximation.SmoothCAT.LevelSet SmoothCAT.exists_smooth_structure_of_level
 GroupApproximation.SmoothCAT.SmoothShift SmoothCAT.exists_smooth_structure_of_shifts
-# once more, 16 December 21:54: the log of the first build was lost
+GroupApproximation.SmoothCAT.ConicEnd SmoothCAT.boundaryOfSteps
+GroupApproximation.SmoothCAT.TwoLaws SmoothCAT.IsCurved.exists_model
+GroupApproximation.SmoothCAT.ChartCone SmoothCAT.chartOfCone
+GroupApproximation.SmoothCAT.FirstVariation SmoothCAT.HasLaw.transfer
+GroupApproximation.SmoothCAT.Rim SmoothCAT.rimIsServed
+GroupApproximation.SmoothCAT.LensMotion SmoothCAT.lensesAreServed SmoothCAT.criticalIsolated

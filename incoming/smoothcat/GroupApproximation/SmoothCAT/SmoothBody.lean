@@ -35,7 +35,6 @@ theorem HasSmoothStructure.of_homeomorph {n : ℕ} {P Q : Type*} [TopologicalSpa
     { atlas := {e | ∃ c ∈ atlas (EuclideanSpace ℝ (Fin n)) Q, e = g.toOpenPartialHomeomorph.trans c}
       chartAt := fun x => g.toOpenPartialHomeomorph.trans (chartAt (EuclideanSpace ℝ (Fin n)) (g x))
       mem_chart_source := fun x => by
-        change x ∈ (g.toOpenPartialHomeomorph.trans (chartAt (EuclideanSpace ℝ (Fin n)) (g x))).source
         rw [OpenPartialHomeomorph.trans_source]
         exact ⟨mem_univ x, mem_chart_source (EuclideanSpace ℝ (Fin n)) (g x)⟩
       chart_mem_atlas := fun x =>

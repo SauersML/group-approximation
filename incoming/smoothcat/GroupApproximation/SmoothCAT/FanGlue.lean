@@ -81,6 +81,11 @@ end Special
 
 /-! ### The new coordinates -/
 
+/-- A linear map is the sum of its values on the basis vectors. -/
+theorem map_eq_sum_unitVec {R E : Type*} [Fintype R] [DecidableEq R] [AddCommGroup E] [Module ℝ E]
+    (T : (R → ℝ) →ₗ[ℝ] E) (x : R → ℝ) : T x = ∑ r, x r • T (unitVec r) :=
+  LinearMap.pi_apply_eq_sum_univ T x
+
 section Glue
 
 variable {A : Type} [Fintype A] [DecidableEq A]
@@ -92,7 +97,7 @@ abbrev Yc (K : Cx (Fin 3 × A)) : Cx (Mixed K) := unionCx (around K)
 abbrev Wt (K : Cx (Fin 3 × A)) : Type := Sub.Vtx (Yc K)
 
 /-- The complexes that belong to the vertices of `K`. -/
-abbrev thick (K : Cx (Fin 3 × A)) : Fin 3 × A → Cx (Wt K) :=
+noncomputable abbrev thick (K : Cx (Fin 3 × A)) : Fin 3 × A → Cx (Wt K) :=
   subdivide (around K) (Sub.sub (Yc K)) fun a => Sub.car a.1
 
 /-- The names of the rays. The third kind consists of the rays that do not belong to `K` or to the
@@ -286,12 +291,12 @@ theorem toFan_surj (hK : ∀ s ∈ K.faces, ∀ v ∈ s, ∀ w ∈ s, v.1 = w.1 
   show toE (toZ K (glue K x)) = p
   rw [ex, ey, ez]
 
+open scoped Classical in
 /-- If only the coordinates of `K` and of the thickening are not zero, then the image is the sum of
 the vectors on these rays. -/
 theorem toFan_eq_sum {x : Rays K → ℝ} (hx : ∀ τ, x (Sum.inr τ) = 0) :
     toFan K x = ∑ u, x (Sum.inl u) • toFan K (unitVec (Sum.inl u)) := by
-  have h : toFan K x = ∑ r, x r • toFan K (unitVec r) :=
-    LinearMap.pi_apply_eq_sum_univ (toFan K) x
+  have h : toFan K x = ∑ r, x r • toFan K (unitVec r) := map_eq_sum_unitVec (toFan K) x
   have h1 : ∑ r, x r • toFan K (unitVec r) = (∑ u, x (Sum.inl u) • toFan K (unitVec (Sum.inl u))) +
       ∑ τ, x (Sum.inr τ) • toFan K (unitVec (Sum.inr τ)) :=
     Fintype.sum_sum_type fun r => x r • toFan K (unitVec r)
@@ -378,6 +383,7 @@ theorem height_cross (hK : ∀ s ∈ K.faces, ∀ v ∈ s, ∀ w ∈ s, v.1 = w.
 theorem exists_norm_le (hK : ∀ s ∈ K.faces, ∀ v ∈ s, ∀ w ∈ s, v.1 = w.1 → v = w) :
     ∃ C : ℝ, ∀ x ∈ coneR K, ∀ v, x (Sum.inl (Sum.inl v)) ≠ 0 →
       ‖toFan K x‖ ≤ C * (|height K x| + ∑ u, x (Sum.inl u)) := by
+  classical
   obtain ⟨S, hS⟩ : ∃ S : Finset ((Fin 3 × A) ⊕ Finset (Big A)) → ℝ, ∀ τ, S τ =
     ray K (Sum.inr τ) (Sum.inr true) + ray K (Sum.inr τ) (Sum.inr false) := ⟨_, fun _ => rfl⟩
   obtain ⟨N, hN⟩ : ∃ N : Rays K → ℝ, ∀ r, N r = ‖toFan K (unitVec r)‖ := ⟨_, fun _ => rfl⟩
@@ -409,8 +415,7 @@ theorem exists_norm_le (hK : ∀ s ∈ K.faces, ∀ v ∈ s, ∀ w ∈ s, v.1 = 
     linarith
   refine ⟨B, fun x hx v hv => ?_⟩
   have h1 : ‖toFan K x‖ ≤ ∑ r, x r * N r := by
-    have h : toFan K x = ∑ r, x r • toFan K (unitVec r) :=
-      LinearMap.pi_apply_eq_sum_univ (toFan K) x
+    have h : toFan K x = ∑ r, x r • toFan K (unitVec r) := map_eq_sum_unitVec (toFan K) x
     rw [h]
     refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun r _ => ?_)
     have e : ‖x r • toFan K (unitVec r)‖ = x r * N r := by
