@@ -8,7 +8,7 @@ distinct_from:
   gem-ten-rotations-cannot-obey-four-hotel-rules: "The same fair bundles, quiet room and doubling. There the matrices are rotations, the staff has eight moves and the rooms are the 1000 of one hotel. Here the matrices only have norm at most 1, so the step to groups needs no repair, the staff has six moves, the rules are stated for any finite staff, and the text is shorter."
   gem-one-quiet-room-doubles-the-best-bundle: "Also a general statement with finitely many rooms. There the conclusion is about imitations of a group by rotations and the constant is larger. Here it is about words and matrices of norm at most 1, with the number of rooms only required to be more than twice the sum of the squared lengths."
 ---
-**Status.** A complete written proof exists. An AI agent of the project who knew earlier versions read every line by hand and found it correct; one missing half-sentence has been added since. The formal review is still to come. No human expert has read it, and it is not in Lean.
+**Status.** Proved, see the route `gem-hotel-rules-fail-for-all-contractions-proof` and its review. An AI agent of the project who knew earlier versions read every line by hand and found it correct, also in the general form stated here. No human expert has read it, no fresh reader yet, and it is not in Lean.
 
 **Statement.** Let `S` be a finite set of letters. For each `s` in `S` let `s_+` and `s_0, s_1, ..., s_n, s_*` be words in `S`, and let `h` be a word in `S`. There are more letters `x, g_1, ..., g_n`, and every letter has an inverse. Suppose that `n` is more than twice the sum over `s` in `S` of the squares of the lengths of the words `s_+`. Then there is a number `D > 0` such that for no `d` there are `d x d` matrices of norm at most 1 for all letters and their inverses which satisfy the following equations up to `D` in the operator norm, for all `s, t` in `S` and all different `j, k` in `0, ..., n, *`:
 1. `s_k s_k = 1`, `s_j t_k = t_k s_j`, `s_+ = s_0 s_1 ... s_n s_*`;
@@ -27,7 +27,7 @@ distinct_from:
 4. In this room take the averaged list and `x` times it. The word `h` almost keeps the first and almost reverses the second, so cut to these parts they are fair together.
 5. `g_k^-1` carries the room to the whole hotel. So there is a fair list, hardly moved, almost twice as large.
 
-**Where it belongs.** The paper `notes/short-proof/one-stroke/gem.tex` proves the same for errors in the worst case and on average, for a group with almost the same rules. Its section on the worst case is this proof in the language of that paper. The page here explains the worst case alone.
+**Where it belongs.** The paper `notes/short-proof/one-stroke/gem.tex` proves the same for errors in the worst case and on average, for a group of ten moves of almost the same hotel. Its section on the worst case is this proof in the language of that paper. The page here explains the worst case alone.
 
 **Whose ideas.** Fair lists and doubling are those of `gem-fair-bundles-double-in-the-hotel`. That one move in all rooms pays for all rooms is `gem-copies-are-free`. Finitely many rooms, equations for matrices with `-1`, and the shortest average come from the two pages named above.
 
