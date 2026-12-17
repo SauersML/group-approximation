@@ -41,7 +41,8 @@ theorem map_pi_comp_mu (B : Type u) [NonUnitalCStarAlgebra B] :
 /-- **Naturality of `μ`**: `μ_C ∘ q(id_𝒦 ⊗ f) = (id_𝒦 ⊗ q f) ∘ μ_B`. -/
 theorem mu_comp_map_map {B C : Type u} [NonUnitalCStarAlgebra B] [NonUnitalCStarAlgebra C]
     (f : B →⋆ₙₐ[ℂ] C) :
-    (Qalg.mu C).comp (Qalg.map (Stab.map f)) = (Stab.map (Qalg.map f)).comp (Qalg.mu B) :=
+    (Qalg.mu C).comp (Qalg.map (A := Stab B) (B := Stab C) (Stab.map f)) =
+      (Stab.map (Qalg.map (A := B) (B := C) f)).comp (Qalg.mu B) :=
   Stab.stabFunctor.mu_comp_map_map f
 
 end Qalg

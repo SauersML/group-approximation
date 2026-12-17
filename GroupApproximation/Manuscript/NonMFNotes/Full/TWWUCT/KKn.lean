@@ -30,29 +30,62 @@ open GroupApproximation.Full.TWWKK
 
 noncomputable section
 
+/-! ### The laws of `f ↦ id_𝒦 ⊗ q f`
+
+Each step is stated for arbitrary algebras, and `Qalg.map` gets its algebras by name: otherwise
+Lean unfolds the algebra structures of `𝒦 ⊗ qA` while it looks for them, and runs into its
+limit. -/
+
+section Laws
+
+variable {X Y Z : Type} [NonUnitalCStarAlgebra X] [NonUnitalCStarAlgebra Y]
+  [NonUnitalCStarAlgebra Z]
+
+theorem stab_map_eq_id {f : X →⋆ₙₐ[ℂ] X} (h : f = NonUnitalStarAlgHom.id ℂ X) :
+    Stab.map f = NonUnitalStarAlgHom.id ℂ (Stab X) := by
+  rw [h, Stab.map_id]
+
+theorem stab_map_eq_comp {k : X →⋆ₙₐ[ℂ] Z} {g : Y →⋆ₙₐ[ℂ] Z} {f : X →⋆ₙₐ[ℂ] Y}
+    (h : k = g.comp f) : Stab.map k = (Stab.map g).comp (Stab.map f) := by
+  rw [h, Stab.map_comp]
+
+theorem stab_map_qalg_map_id (X : Type) [NonUnitalCStarAlgebra X] :
+    Stab.map (Qalg.map (A := X) (B := X) (NonUnitalStarAlgHom.id ℂ X)) =
+      NonUnitalStarAlgHom.id ℂ (Stab (Qalg X)) :=
+  stab_map_eq_id (X := Qalg X) (Qalg.map_id X)
+
+theorem stab_map_qalg_map_comp (f : X →⋆ₙₐ[ℂ] Y) (g : Y →⋆ₙₐ[ℂ] Z) :
+    Stab.map (Qalg.map (A := X) (B := Z) (g.comp f)) =
+      (Stab.map (Qalg.map (A := Y) (B := Z) g)).comp
+        (Stab.map (Qalg.map (A := X) (B := Y) f)) :=
+  stab_map_eq_comp (X := Qalg X) (Y := Qalg Y) (Z := Qalg Z) (Qalg.map_comp g f)
+
+theorem stab_map_qalg_map_nhomotopic {f g : X →⋆ₙₐ[ℂ] Y} (h : NHomotopic f g) :
+    NHomotopic (Stab.map (Qalg.map (A := X) (B := Y) f))
+      (Stab.map (Qalg.map (A := X) (B := Y) g)) :=
+  Stab.map_nhomotopic (X := Qalg X) (Y := Qalg Y) (Qalg.map_nhomotopic h)
+
+end Laws
+
 /-- **The Cuntz functor** `A ↦ 𝒦 ⊗ qA`, bundled as a `KKnFunctor`: the object map is
 `Stab ∘ Qalg`, the morphism map `Stab.map ∘ Qalg.map`, and both factors preserve identities,
 composites and homotopies. -/
 def stabQn : KKnFunctor where
   obj A := Stab (Qalg A)
-  map f := Stab.map (Qalg.map f)
-  map_id A := by
-    show Stab.map (Qalg.map (NonUnitalStarAlgHom.id ℂ A)) = _
-    rw [Qalg.map_id, Stab.map_id]
-  map_comp f g := by
-    show Stab.map (Qalg.map (g.comp f)) = (Stab.map (Qalg.map g)).comp (Stab.map (Qalg.map f))
-    rw [Qalg.map_comp, Stab.map_comp]
-  map_nHomotopic h := Stab.map_nhomotopic (Qalg.map_nhomotopic h)
+  map {A B} f := Stab.map (Qalg.map (A := A) (B := B) f)
+  map_id A := stab_map_qalg_map_id A
+  map_comp f g := stab_map_qalg_map_comp f g
+  map_nHomotopic h := stab_map_qalg_map_nhomotopic h
 
 theorem stabQn_obj (A : SepNUCStarAlgebra) : stabQn.obj A = Stab (Qalg A) :=
   rfl
 
 theorem stabQn_map {A B : SepNUCStarAlgebra} (f : A →⋆ₙₐ[ℂ] B) :
-    stabQn.map f = Stab.map (Qalg.map f) :=
+    stabQn.map f = Stab.map (Qalg.map (A := A) (B := B) f) :=
   rfl
 
 theorem stabQn_map_apply {A B : SepNUCStarAlgebra} (f : A →⋆ₙₐ[ℂ] B) (x : Stab (Qalg A)) :
-    stabQn.map f x = Stab.map (Qalg.map f) x :=
+    stabQn.map f x = Stab.map (Qalg.map (A := A) (B := B) f) x :=
   rfl
 
 /-- Homotopy-equivalent separable algebras are `KKn`-equivalent for the Cuntz functor. -/
