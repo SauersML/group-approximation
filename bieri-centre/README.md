@@ -14,12 +14,10 @@ coefficients in ℤ. If it is linear over ℚ, then its centre is finitely gener
 Corollary 2. The example shows that linearity cannot be left out there. Finitely presented groups whose
 centre is not finitely generated were known long before; see the credits below.
 
-Close to it is Problem 5.11 (A) of Kirby's list ([*Problems in Low-Dimensional
-Topology*](https://people.brandeis.edu/~ruberman/K2.pdf), 1995, entered by G. Mess): is the centre of
-the fundamental group of a finite aspherical complex finitely generated? The list refers to P. E. Conner
-and F. Raymond ([1977](https://doi.org/10.1090/s0002-9904-1977-14179-7)) and adds that the question "is
-also interesting if X is only assumed to have finitely many cells in each dimension". These are the
-types F and F_∞. The theorem here is about type (FP)_∞ and decides neither.
+Problem 5.11 (A) of Kirby's list (1995, entered by G. Mess) asks the same for finite aspherical
+complexes, and for aspherical complexes with finitely many cells in each dimension, that is, for the
+types F and F_∞. The theorem here is about type (FP)_∞. It does not say that the group is finitely
+presented, so it decides neither.
 
 With the results of S. Witzel and M. C. B. Zaremsky the answer to Bieri's question is about ten lines
 away; we found nobody who had said it. What this package adds is a complete proof, checked by Lean, that
@@ -78,9 +76,9 @@ question Bieri names another one, a matrix group of H. Abels with centre ℤ[1/p
 ([2007](https://doi.org/10.1016/j.jalgebra.2006.07.015)) realized every recursively presented abelian
 group as the centre of a finitely presented group, and has one whose centre contains every countable
 abelian group. Acyclic groups with any given abelian group as centre are due to G. Baumslag, E. Dyer and
-A. Heller ([1980](https://doi.org/10.1016/0022-4049(80)90040-7), Theorem 7.1). M. Palmer and X. Wu
-([2025](https://arxiv.org/abs/2510.16879), Corollaries 0.5 and 0.7) find such groups of type F_∞ if the
-given group is finitely generated, and finitely presented ones if it is recursively presented.
+A. Heller ([1980](https://doi.org/10.1016/0022-4049(80)90040-7), Theorem 7.1), and to M. Palmer and X.
+Wu ([2025](https://arxiv.org/abs/2510.16879), Corollaries 0.5 and 0.7) with type F_∞ if the given group
+is finitely generated, and with a finite presentation if it is recursively presented.
 
 **The matrix groups** with 1 in both corners are due to P. Hall
 ([1961](https://doi.org/10.1112/plms/s3-11.1.327)) for size 3 and to H. Abels
@@ -107,18 +105,15 @@ and Zaremsky treat direct powers (Proposition 3.8).
 **Thompson's group.** K. S. Brown and R. Geoghegan ([1984](https://doi.org/10.1007/BF01388451)) showed
 that F is of type (FP)_∞. L. Bartholdi, Y. de Cornulier and D. H. Kochloukova
 ([2015](https://arxiv.org/abs/1406.5261), Section 6) use the same action of F on the dyadic numbers for
-wreath products; F. Fournier-Facio, P. H. Kropholler, R. A. Lyman and M. C. B. Zaremsky
-([2025](https://arxiv.org/abs/2506.02319)) study such actions in general. The orbits and stabilizers are
-in the notes of J. W. Cannon, W. J. Floyd and W. R. Parry (Enseign. Math. 42 (1996), 215-256).
+wreath products. The orbits and stabilizers are in the notes of J. W. Cannon, W. J. Floyd and W. R.
+Parry (Enseign. Math. 42 (1996), 215-256).
 
 **The method.** Finiteness properties from filtered complexes are due to K. S. Brown
 ([1987](https://doi.org/10.1016/0022-4049(87)90015-6)), complexes of cubes for such groups to M. Stein
 ([1992](https://doi.org/10.1090/S0002-9947-1992-1094555-4)) and D. S. Farley
 ([2003](https://doi.org/10.1016/S0040-9383(02)00029-0)). Extensions are treated in Bieri's lecture notes
-*Homological dimension of discrete groups* (1976), and the groups of step 2 are of the kind of the
-constructable soluble groups of G. Baumslag and R. Bieri ([1976](https://doi.org/10.1007/bf01214937)).
-Complexes of vectors in general position, as in step 3, are a standard tool for the homology of linear
-groups; see Yu. P. Nesterenko and A. A. Suslin
+*Homological dimension of discrete groups* (1976). Complexes of vectors in general position, as in step
+3, are a standard tool for the homology of linear groups; see Yu. P. Nesterenko and A. A. Suslin
 ([1990](https://doi.org/10.1070/im1990v034n01abeh000610)).
 
 Step 4 runs like the proof of Witzel and Zaremsky. Its cubes with cosets are of the kind of the
@@ -126,11 +121,11 @@ Stein-Farley complex in their Section 4. Its connectivity lemma is their Proposi
 form, with the same induction and the same numbers; the exchange of vertices in it is their Proposition
 5.13, which they owe to A. Putman, a variant of Hatcher's flow for arc complexes.
 
-We know the following works only from papers that cite them: Abels; Abels and Brown; Baumslag and Bieri;
-Baumslag, Dyer and Heller; Bieri's lecture notes; Brown; Brown and Geoghegan; Cannon, Floyd and Parry;
-Conner and Raymond; Droste and Göbel; Farley; Hall; McLain; Nesterenko and Suslin; Ould Houcine;
-Remeslennikov; Stein. We did not open them. We thank the contributors of Lean and Mathlib. We claim no
-approval by anybody cited here.
+We know the following works only from papers that cite them: Abels; Abels and Brown; Baumslag, Dyer and
+Heller; Bieri's lecture notes; Brown; Brown and Geoghegan; Cannon, Floyd and Parry; Conner and Raymond;
+Droste and Göbel; Farley; Hall; McLain; Nesterenko and Suslin; Ould Houcine; Remeslennikov; Stein. We
+did not open them. We thank the contributors of Lean and Mathlib. We claim no approval by anybody cited
+here.
 
 ## What can be reused
 
@@ -191,7 +186,9 @@ theorem exists_centre_equiv [IsDomain R] (hac : a < c) (ha : a ∈ Ω) (hc : c �
 ## Scope
 
 The theorem says nothing about groups of type FP or F. Whether a group of type F can have a centre that
-is not finitely generated is Problem 5.11 (A) of Kirby's list, and again Question 2.5 of I. Belegradek
+is not finitely generated is Problem 5.11 (A) of Kirby's [*Problems in Low-Dimensional
+Topology*](https://people.brandeis.edu/~ruberman/K2.pdf), which refers to P. E. Conner and F. Raymond
+([1977](https://doi.org/10.1090/s0002-9904-1977-14179-7)), and again Question 2.5 of I. Belegradek
 ([2014](https://arxiv.org/abs/1208.5220)). Our group contains Thompson's group F, so its cohomological
 dimension is infinite. It lies in the lowest universe `Type`; nothing is lost by that, because groups of
 type (FP)_∞ are countable.
