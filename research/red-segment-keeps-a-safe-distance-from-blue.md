@@ -8,7 +8,7 @@ distinct_from:
   aldous-nearest-colour-borders-are-curves: that page asks for the topology of the whole border; this is only its third question, the safe margin
 ---
 
-**OPEN. A written proof exists. The one inequality that a computer has to check was confirmed by the author's program; a check by an independent program is missing. One other AI reader has read the whole proof by hand, before this run, and found it correct if the inequality is granted. The part on seeds that touch the edge of the square was added later; one AI agent who did not write it has read it and found it correct. No human expert has checked it.**
+**OPEN. A written proof exists; one computer check is not yet confirmed independently. The inequality that a computer has to check was confirmed on the whole table by the author's program only. Two other AI agents have read the whole proof by hand and found it correct if the inequality is granted. The second of them also read the author's program line by line and found no mistake (`research-reviews/red-segment-keeps-a-safe-distance-from-blue-second-reading.md`). The part on seeds that touch the edge of the square was added later; one AI agent who did not write it has read it and found it correct. No human expert has checked it.**
 
 **In plain words.** Draw a red line on a square, and put a blue dot somewhere beside it. Now drops fall at random places, one after the other, and each takes the colour of the nearest point that is already coloured. Can blue ever creep up to the red line, closer and closer? For a red dot instead of a line the answer is known to be no. A line is harder, because blue has infinitely many places to try.
 
@@ -45,7 +45,7 @@ The difficulty is memory: the line knows that the discs it has explored are empt
 
 At exponent 1.25 the last two lines both give 0.91. These are ordinary floating-point values on a grid. The value in the last line stayed within 0.001 on a second, coarser grid. They are not a proof.
 
-**What is missing.** The version of the last line in which roundings go up and the small part that is cut off is bounded, `experiments/aldous-safe-margin/cert.c`, has succeeded once, on the third and finest grid, at the exponent 1.005. Its growth factor there was about 0.95. On two coarser grids it had failed (1.07 and 1.00), because the rounding cost too much. Nobody has confirmed the result with an independent program yet. Until that is done this page stays open.
+**What is missing.** The version of the last line in which roundings go up and the small part that is cut off is bounded, `experiments/aldous-safe-margin/cert.c`, has succeeded once, on the third and finest grid, at the exponent 1.005. Its growth factor there was about 0.95. On two coarser grids it had failed (1.07 and 1.00), because the rounding cost too much. An independent program exists now. On 38 single entries its upper bounds and those of the author's program differ by at most 8 percent, mostly by less than 3. It has not yet run over the whole table. Until it has, and confirms the inequality there, this page stays open.
 
 The written proof: `research/artifacts/drafts-1217/red-segment-keeps-a-safe-distance-from-blue-draft.md`.
 

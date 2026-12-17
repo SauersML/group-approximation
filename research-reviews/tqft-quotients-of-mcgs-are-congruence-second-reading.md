@@ -25,12 +25,10 @@ R. Detcherry, P. Godfard, R. Santharoubane, *Density and surjectivity of SO(3)-W
 - **Item 2.** Good places are all places not over p, by the integrality of the SO(3) theory after inverting p. Adjoining a root of unity of order 4 is harmless: right. Ideals of finite index: right.
 - **Item 3 and the corollary.** Right. A permutation matrix that is scalar modulo a prime is the identity.
 
-I tried to break it with Dijkgraaf-Witten theories, for which the image is finite: there item 3 gives the statement directly, and it agrees with item 1. I also compared with genus one: the statement is about surfaces of genus at least 2, and the known examples for the torus with one puncture that are not congruence "in the classical sense" do not contradict it.
-
 ## Not checked
 
 The quoted theorems of Hoshi and Mochizuki, of Boggi for genus 2 and his lemma on centralizers (for this lemma there is also an older source: cyclic subgroups of free groups that are maximal have malnormal completions, Ribes and Zalesskii), Johnson's formula, and the integrality of the SO(3) theory. A caution for the page: A. Putman (arXiv:2610.10775, October 2026) calls an early paper of Boggi on the congruence subgroup problem flawed. Only the case g = 2 and the lemma are used here, not that paper; the page now names the sources for g = 2, as far as they were found.
 
 ## Search (17 December 2026)
 
-A listing of arXiv for "congruence subgroup" with "mapping class" (newest first) and two web searches. Nothing since July 2026 on congruence properties of quantum kernels. Related: Funar and Lochak, arXiv:1702.07866 (one marked point); Detcherry and Santharoubane, arXiv:2309.11906 (kernels, no congruence statement); Klukowski, arXiv:2411.06867 and Boggi, arXiv:2408.12486 (other subgroups); Wilton and Sisto, arXiv:2410.00556 (conditional). MathSciNet was not searched.
+A listing of arXiv for "congruence subgroup" with "mapping class" (newest first; its search words did not include quantum representations) and one web search. Nothing since July 2026 on congruence properties of quantum kernels. Related: Funar and Lochak, arXiv:1702.07866 (one marked point); Detcherry and Santharoubane, arXiv:2309.11906 (kernels, no congruence statement); Klukowski, arXiv:2411.06867 and Boggi, arXiv:2408.12486 (other subgroups); Wilton and Sisto, arXiv:2410.00556 (conditional). MathSciNet was not searched.
