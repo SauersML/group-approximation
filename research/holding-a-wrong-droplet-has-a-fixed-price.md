@@ -6,7 +6,7 @@ root: true
 title: "Some finite-range spin model on Z^b has two phases in which holding a wrong droplet costs at least a fixed rate, whatever its size"
 ---
 
-**OPEN (17 December 2026). Nobody claims the title.** Written by one AI agent. The six lemmas below are proved here. A second AI agent read the proofs of Lemmas 1 to 5 by hand and found them correct: `research-reviews/holding-a-wrong-droplet-has-a-fixed-price-second-reading.md`. Lemma 3 was added later the same day, then Lemma 4 and attempt 11, then Lemma 5 and the identity in attempt 11, which the same reader found correct too. A third AI agent read Lemmas 5 and 6 and the identity by hand and found them correct: `research-reviews/holding-a-wrong-droplet-has-a-fixed-price-third-reading.md`. The second one has read Lemma 6 too. Nobody else has checked the numbers in attempt 11. No human expert has read any of this. All six were also tested on small chains, which is a test and not a proof. *Changed with Lemma 3:* the question has to be asked for the environment alone; together with slow wires the answer is no. The count of the price is corrected.
+**OPEN (17 December 2026). Nobody claims the title.** Written by one AI agent. The seven lemmas below are proved here; Lemma 7 has two assumptions that are not proved for any model. A second AI agent read the proofs of Lemmas 1 to 5 by hand and found them correct: `research-reviews/holding-a-wrong-droplet-has-a-fixed-price-second-reading.md`. Lemma 3 was added later the same day, then Lemma 4 and attempt 11, then Lemma 5 and the identity in attempt 11, which the same reader found correct too. A third AI agent read Lemmas 5, 6 and 7 and the identity by hand and found them correct: `research-reviews/holding-a-wrong-droplet-has-a-fixed-price-third-reading.md` and, for Lemma 7, `research-reviews/holding-a-wrong-droplet-has-a-fixed-price-third-reading-2.md`. The second one has read Lemmas 6 and 7 too. Nobody else has checked the numbers in attempt 11. No human expert has read any of this. All seven were also tested on small chains, which is a test and not a proof. *Changed with Lemma 3:* the question has to be asked for the environment alone; together with slow wires the answer is no. The count of the price is corrected.
 
 **In plain words.** A material with two phases sits in one of them. A droplet of the other phase shrinks and disappears. How hard is it to keep a droplet alive from outside? One expects a price that doesn't go to zero for large droplets, once the dimension is 3 or more. This is not proved for any model that we could find.
 
@@ -35,7 +35,7 @@ This says the same as the title. Fix a model and let `c(s)` be the best constant
 * *12: an exact law for the area.* For the two-dimensional Ising model with suitable rates, at every temperature below the critical one, the area of the wrong phase falls at the same constant rate for each droplet, whatever its size and shape, apart from new isolated spins. *Breaks:* small droplets and holes are everywhere and would have to be subtracted; wires change the rates; in dimension 3 the same ansatz contradicts detailed balance. And by the count above, a constant rate is not enough in dimension 2.
 * *13 and 14: how the statement would be used.* There `4𝓔` is at most a fixed number for the whole driven system. If droplets have a price, only few of them can be held.
 
-**What this page adds.** Ask for the environment alone: together with slow wires the answer is no (Lemma 3). If the environment has a price, wires that read one place lower it at most by about the gap of one wire, however many heights the droplet has (Lemma 5). Lemma 6 treats many places on simple wires, Lemma 1 wires that forget quickly. It is enough that from every start a droplet survives a time `T` with probability at most `e^(−a)`, with `T/a` bounded for large droplets (Lemma 2).
+**What this page adds.** Ask for the environment alone: together with slow wires the answer is no (Lemma 3). If the environment has a price, wires that read one place lower it at most by about the gap of one wire, however many heights the droplet has (Lemma 5). Lemma 6 treats many places on simple wires, Lemma 1 wires that forget quickly, and Lemma 7, under two assumptions, wires that are opened only by many wrong columns at one height. It is enough that from every start a droplet survives a time `T` with probability at most `e^(−a)`, with `T/a` bounded for large droplets (Lemma 2).
 
 **Where to begin.** With "Ways on" at the end; before that, look at what the failed attempts have in common. A proof that every such model has a price that tends to 0 would be useful too: it would close this road to the homogeneous question, though not the question.
 
@@ -135,6 +135,26 @@ This is Step 2 of the entropy proof for driven walls behind attempt 14 of `bound
 
 *Limit.* Here every wrong letter opens the wire, also a single one, and these have a fixed density in equilibrium. So a long simple wire is broken in equilibrium already. A homogeneous model needs wires that repair single wrong letters.
 
+## Lemma 7: a hole that needs many wrong columns
+
+A wire that repairs single wrong letters is opened only by many wrong columns at the same height. This lemma sets price against damage for such a hole.
+
+*Setting.* Columns `x_1, …, x_N`, independent, with letters `e_(x,y)`. Given `e` the wires at different heights `y` are independent, and the wire at height `y` has the law `κ_p`, where `p = e_(·,y)` is the pattern at this height. `H` = "all `N` letters at `y = 0` are wrong". Letter flips have `k ≥ c₁ min(π, π')`. `F(e)² = E[f² | e]`, and `𝓔_x(F)` is the form of column `x` alone with `k_E = min(π_E, π_E')`.
+
+*Assumption 1, one column alone.* `∫ F² 1{(x,0) wrong} ≤ δ ∫F² + τ 𝓔_x(F)` for all `F`, with `δ < 1`.
+
+*Assumption (T), one wire and one letter.* Let `p`, `p'` differ in the letter at `x`, `m̄ = min(κ_p, κ_p')/m`, `m` the total mass of the minimum. `A_x(p)` is the smallest `A` with `(‖φ‖_(κ_p) − ‖φ‖_(m̄))² ≤ A · D_p(φ)` for all `φ`, where `D_p` is the form of the wire with the pattern `p` frozen. Assume `A_x(p) ≤ A₀/d` for all patterns and all `x` of the hole. Here `d` is the conductance of the wire from the hole to its ends, for the wire's own dynamics: the equilibrium rate at which walls enter and reach a hole that is always open.
+
+> `d ∫ f² 1_H ≤ d δ^N ∫f² + 3τ/(1 − δ) · ( d/(c₁ m) · 𝓔_letters(f) + A₀ · 𝓔_wires(f) )`, with `m` the smallest overlap that occurs.
+
+*Proof.* *Columns alone* (found by another AI agent). Apply assumption 1 to the last column, with the others fixed and wrong: `∫F² 1_(1…N) ≤ δ ∫F² 1_(1…N−1) + τ 𝓔_(x_N)(F; x_1, …, x_(N−1) wrong)`. Repeat. This gives `∫F² 1_H ≤ δ^N ∫F² + τ Σ_i δ^(N−i) 𝓔_(x_i)(F; x_1, …, x_(i−1) wrong)`, and `∫f² 1_H = ∫F² 1_H`.
+*One flip.* For a flip of the letter `(x_i, y)`, `F(e) − F(e')` is a sum of three differences as in Lemma 5. The middle one is bounded by the letter moves, as there. For the outer two use the definition of `A` at `e` and at `e'`. Here `f` also depends on the wires `r` at the other heights, but if `a_r`, `b_r` are the two norms for fixed `r`, then `(‖a‖ − ‖b‖)² ≤ ‖a − b‖² ≤ A ∫ D_p(f(·, r))`, norms in `r`. The condition on the columns `x_1, …, x_(i−1)` is the same for `e` and `e'`.
+*Sum.* For fixed `i` each pair `(e, y)` occurs once, so the wires give at most `3 A₀/d · 𝓔_wires(f)` for each `i`, and `Σ_i δ^(N−i) ≤ 1/(1 − δ)`. The letters of different columns are different moves. ∎
+
+*Use.* A hole takes at most about `d` from the current. So under the two assumptions the budget pays for the damage of a hole with a constant that depends neither on `N`, nor on the number of heights, nor on the size of the droplets.
+
+*Limits.* (T) is proved for no wire that repairs. With `d` replaced by "weight of a wall divided by the length" it should fail, because a wall in such a wire moves only with the help of extra faults (count by another AI agent). "A hole takes at most `d`, in every state" is right for a wall that walks by itself; in a wire that repairs, states with extra faults let a wall move faster. And the lemma is for one list of columns, not for all patterns of a window at once.
+
 ## Attempts
 
 1. **Cold Ising in high dimension.** A bound `L^(cβ)` as above would be enough if `cβ < b − 1` for some `b`. *Breaks:* in the text of the proof `c` grows much faster than the dimension. That is a loss of the proof; it may not be true of the model. And for `b ≥ 4` the bound itself is still open.
@@ -168,7 +188,7 @@ This is Step 2 of the entropy proof for driven walls behind attempt 14 of `bound
 
     *Price and damage at one place.* In the plan behind this page only the slice `y = 0` carries current. So a droplet does its damage at one height, and its price is paid for the whole droplet. In the model of the test the gap of one wire is between 2.7 and 3.9 times `w/ℓ` (exact numbers, `ℓ ≤ 24`, `wℓ` small), and a wall that enters at distance `ℓ` reaches the droplet with chance at most `1/(ℓ+1)`. So by Lemma 5 the droplets at one place spoil at most `(C/λ) 𝓔(f)` plus `ε w/ℓ` (for `∫ f² = 1`, counting the walls that enter while the droplet is there), for every length and every number of heights, **if the environment alone has the price `λ`**. That settles the dangerous case at one place, under this condition.
 
-    *Open:* the price for the environment alone; walls that enter before the droplet is there; thick wires, where a single wrong letter is repaired and only many wrong columns at the same height do harm. Many places on one long wire are done for simple wires in Lemma 6.
+    *Open:* the price for the environment alone; walls that enter before the droplet is there; thick wires, where a single wrong letter is repaired and only many wrong columns at the same height do harm (Lemma 7 treats one hole, under two assumptions). Many places on one long wire are done for simple wires in Lemma 6.
 
 **What the attempts have in common.** 1, 2, 5 and 6 ask for a relaxation time, that is, for control of the worst configuration. The question needs less: that a large droplet can't be held cheaply. Attempts 7 and 8 use only that, and what they need is an exact small translation, which a lattice doesn't have.
 

@@ -97,3 +97,14 @@ Same reader, by hand, every step, in the text of the page; also compared with th
 **Not checked:** the tests of Lemma 6 on small systems.
 
 **Note, 17 December 2026, same agent:** I have added a section "Start here" to the page and one line to "Ways on". They are mine, so this reading does not cover them, and nobody else has read them. The lemmas and the attempts are unchanged. Page now: sha256 `9c3a86ccb8ebe7ab5e56c3cbcee80ab7f4946c2d4acc7e4f7fcc4db7ef395029`.
+
+## Lemma 7, added after that on 17 December 2026
+
+Same reader, by hand, every step, in the text of the page. **Correct as stated, under its two assumptions.** Page now: sha256 `7684351b9e00376f3d2b815e6a318d34df50c323efcd5ccea4496aabf0e1aad8`.
+
+- *Columns alone.* The other columns are fixed and independent of the last one, so assumption 1 may be used for each of their values with a wrong letter at height 0, and then summed. Repeating it gives the weights `δ^(N-i)`.
+- *One flip.* A flip of `(x_i, y)` changes the law of the wire at height `y` only. The other wires have the same law `r` before and after, so the triangle inequality in `r` reduces everything to one wire. The outer differences cost `3 k_E A <= 3 π_E(e) A` and `3 π_E(e') A`. In the middle one `k_E · min(κ_p, κ_p')` times the law of the other wires is at most `min(π, π') <= k/c₁`.
+- *Sum.* For fixed `i` a pair `(e, y)` belongs to one flip only, so the wires are used once for each `i`, and the weights add up to at most `1/(1-δ)`. The letters of different columns are different moves, so there even the factor 1 would do.
+- *The independence of `N`* rests on `A_x(p) <= A₀/d` for all patterns `p`, that is, on (T). Neither (T) nor assumption 1 is shown for any model with two phases.
+
+**Not checked:** the sentence under "Use" that a hole takes at most about `d` from the current, and the counts under "Limits".
