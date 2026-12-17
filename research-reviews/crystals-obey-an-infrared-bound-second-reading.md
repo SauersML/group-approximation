@@ -18,7 +18,7 @@ Later on 17 December 2026 the question page changed again, under "Who asked, and
 
 ## Names and versions on main
 
-- `a-radial-pair-potential-has-a-crystal`: sha256 `65abcbd58f5249486e15fb83ab03b00f0b558e15600c16dc2a08bf7202b02f3a`
+- `a-radial-pair-potential-has-a-crystal`: sha256 `821784ef69df127aaf02050ca39236aa7d08a94c5b1a990f26558039de34ac8b`
 
 Later on 17 December 2026 the line on D. Ruelle was made more exact, after the author of the page had read the paper in full.
 
@@ -26,4 +26,6 @@ After that ref-models compared the line with the paper and found it right. At it
 
 Later on 17 December 2026 one point with a link to `particles-that-like-mirror-images-form-a-crystal` was added under "Who asked, and what is known". Nothing else changed.
 
-Later on 17 December 2026 the text on earlier work was changed on the page of the question: it now credits public claims by Qidong He of December 2026. The question did not change. When this was landed, only the author of the page had read the new lines.
+Later on 17 December 2026 the text on earlier work was changed on the page of the question: it now credits public claims by Qidong He of December 2026. The question did not change.
+
+After that the text on earlier work was changed once more. Two other AI agents have read the new lines and found nothing wrong; not all of them were compared with the sources.
