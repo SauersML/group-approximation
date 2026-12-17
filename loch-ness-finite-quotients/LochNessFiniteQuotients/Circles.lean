@@ -525,9 +525,10 @@ theorem exists_hom_of_comparison (hΓ : orientationPreserving ≤ Γ) (hM : IsRe
 
 /-- **Homomorphisms to a given finite group, under one more assumption.** Assume `hS`: at every
 level the distances above some constant, which may depend on the level, have a direction
-(`Twist.WeakSystem.Sign`) that all orientation-preserving homeomorphisms keep. This is not proved in
-this file. Then every finite group `Q` is a quotient of the mapping class group. The elements `s i`
-are any generators of `Q`, and there is no condition on their squares. -/
+(`Twist.WeakSystem.Sign`) that all orientation-preserving homeomorphisms keep. This is
+`HalfPlane.exists_signs` in `Direction/Sign.lean`. Then every finite group `Q` is a quotient of the
+mapping class group. The elements `s i` are any generators of `Q`, and there is no condition on
+their squares. -/
 theorem exists_hom_of_signs (hM : IsRep M) (hC : Comparison M)
     (hS : ∀ n (hn : 1 ≤ n), ∃ (r : ℕ) (e : Classes orientationPreserving (circleGen n) →
       Classes orientationPreserving (circleGen n) → Classes orientationPreserving (circleGen n) →

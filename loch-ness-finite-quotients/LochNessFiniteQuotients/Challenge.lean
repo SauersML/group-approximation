@@ -22,12 +22,17 @@ Problem 2.39 (b), proposed by P. Patel, asks:
 > subgroups?
 
 `lochNessMonster_every_finite_group` answers both with yes. There is a subgroup of index 2, and every
-finite group is a quotient of the mapping class group. The list *Surfaces of
+finite group is a quotient of the mapping class group. Question 2.8 of the first list asks:
+
+> Does there exist a single mapping class group for which every countable (or finite) group is a
+> quotient?
+
+For finite groups the mapping class group of this surface has this property. The list *Surfaces of
 infinite type* of the American Institute of Mathematics, Problem 4.35, asks:
 
 > Are there any finite non-abelian quotients of PMap(S) or Map(S)?
 
-For this surface there are: every finite group is such a quotient.
+For this surface there are: every finite group is a quotient of `Map(S)`.
 
 ## Vocabulary
 

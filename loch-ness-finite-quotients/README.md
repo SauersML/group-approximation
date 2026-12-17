@@ -72,28 +72,28 @@ If the chosen elements of `Q` have order 2, then no direction is needed, and one
 **On the surface.** That `w² = sin(πz)` is the Loch Ness monster was shown by Y. Atarihuana, J. García, R. A. Hidalgo, S. Quispe
 and C. Ramírez Maluendas ([2020](https://arxiv.org/abs/2005.09804), Theorem 6.2). The properties are proved here again.
 
-**On its mapping class group.** Patel and Vlamis ([2017](https://arxiv.org/abs/1703.02665), Proposition 4.6), from a theorem of
-L. Paris, proved that the mapping classes with compact support have no finite quotient. They are dense, so no finite quotient of the
-whole group except the trivial one is continuous. G. Domat and R. Dickmann ([2020](https://arxiv.org/abs/2007.14929), Theorem A.1)
-found homomorphisms to the rational numbers that are not continuous either; M. Bestvina, Domat and K. Rafi
-([2024](https://arxiv.org/abs/2411.12927)) made this a general tool. For other surfaces: Vlamis
-([2020](https://arxiv.org/abs/2012.05993), Corollary 2) found some with no proper subgroup of finite index, and for closed ones
-G. Masbaum and A. W. Reid ([2011](https://arxiv.org/abs/1106.4261), Theorem 1.1) proved that every finite group is a quotient of a
-subgroup of finite index.
+**On its mapping class group.** Patel and Vlamis ([2017](https://arxiv.org/abs/1703.02665), Proposition 4.6), from a theorem of L.
+Paris, proved that the group of the mapping classes with compact support has no finite quotient except the trivial one. These
+classes are dense, so the whole group has no continuous finite quotient except the trivial one. G. Domat and R. Dickmann
+([2020](https://arxiv.org/abs/2007.14929), Theorem A.1) found homomorphisms to the rational numbers that are not continuous
+either; M. Bestvina, Domat and K. Rafi ([2024](https://arxiv.org/abs/2411.12927)) made this a general tool. For other surfaces:
+Vlamis ([2020](https://arxiv.org/abs/2012.05993), Corollary 2) found some with no proper subgroup of finite index, and for closed
+ones G. Masbaum and A. W. Reid ([2011](https://arxiv.org/abs/1106.4261), Theorem 1.1) proved that every finite group is a quotient
+of a subgroup of finite index.
 
-**On the method.** Circles whose images all cross are in Domat (Lemma 4.1, at least two ends) and in Bestvina, Domat and Rafi (proof
-of Theorem A). The numbers `d_w(x, y)` are the annular distances of H. A. Masur and Y. N. Minsky (2000). The projection axioms are due
-to Bestvina, K. Bromberg and K. Fujiwara ([2015](https://arxiv.org/abs/1006.1939)), the strong ones to them and A. Sisto
-([2017](https://arxiv.org/abs/1711.08722), Theorem 4.1), with an inequality of J. Behrstock (2006). The order on the way is
-Proposition 2.3 there; that a third circle disturbs only few is close to Lemma 3.6 there, after M. Hull and D. Osin (2013). Counting
-along a way, forth and back, goes back to R. Brooks (1981), and Bestvina, Bromberg and Fujiwara
-([2016](https://arxiv.org/abs/1306.2394), Section 3 and Theorem 4.2) did it for mapping class groups. Nearest to our words are
-Fujiwara and M. Kapovich ([2016](https://arxiv.org/abs/1312.7407), Section 9.2): they multiply elements of a free group in the order in which patterns occur,
-instead of counting them. Finite quotients by an ultrafilter are in C. Rosendal (2009, Example 1.4), and for surfaces with infinitely
-many ends in K. Mann ([2020](https://arxiv.org/abs/2003.01173), Example 2.3) and, for the pure mapping class group, in Dickmann
-([2023](https://arxiv.org/abs/2306.02599)). Domat and Dickmann also add a point and remove it. The papers of Paris, Masur and Minsky,
-Behrstock, Brooks, Hull and Osin, and that of 2015 by Bestvina, Bromberg and Fujiwara are cited through later ones; we did not open
-them.
+**On the method.** Circles whose images all cross are in Domat (Lemma 4.1, at least two ends) and in Bestvina, Domat and Rafi
+(proof of Theorem A). The numbers `d_w(x, y)` are the annular distances of H. A. Masur and Y. N. Minsky (2000). The projection
+axioms are due to Bestvina, K. Bromberg and K. Fujiwara ([2015](https://arxiv.org/abs/1006.1939)), the strong ones to them and A.
+Sisto ([2017](https://arxiv.org/abs/1711.08722), Theorem 4.1), with an inequality of J. Behrstock (2006). The order on the way is
+Lemma 2.2 and Proposition 2.3 there; that a third circle disturbs only few is close to Lemma 3.6 there, after M. Hull and D. Osin
+(2013). Counting along a way, forth and back, goes back to R. Brooks (1981). Bestvina, Bromberg and Fujiwara
+([2016](https://arxiv.org/abs/1306.2394), Section 3 and Theorem 4.2) did it for mapping class groups, and Domat for surfaces like
+this one. Nearest to our words are Fujiwara and M. Kapovich ([2016](https://arxiv.org/abs/1312.7407), Section 9.2): they multiply
+elements of a free group in the order in which patterns occur, instead of counting them. Finite quotients by an ultrafilter are in
+C. Rosendal (2009, Example 1.4), and for surfaces with infinitely many ends in K. Mann ([2020](https://arxiv.org/abs/2003.01173),
+Example 2.3) and, for the pure mapping class group, in Dickmann ([2023](https://arxiv.org/abs/2306.02599)). Domat and Dickmann
+also add a point and remove it. The papers of Paris, Masur and Minsky, Behrstock, Brooks, Hull and Osin, and that of 2015 by
+Bestvina, Bromberg and Fujiwara are cited through later ones; we did not open them.
 
 Added here: words with values in a finite group, the limit over infinitely many circles, and so finite quotients for a surface with
 one end. We found no earlier answer to the question. Everything rests on Mathlib.
@@ -105,5 +105,4 @@ The theorems are about this one surface. Question 2.4 has a second sentence, on 
 ## How it was made
 
 AI agents, directed by Sauers, found the proof, formalized it and wrote all texts. The AI systems used are not named here.
-**The files have not been compiled completely yet.**
 No human expert has reviewed this work. We claim no approval by anybody cited here. Licence: Apache 2.0.
