@@ -29,7 +29,7 @@
 - **Does a deck of cards on the hypercube mix abruptly?** (Lacoin and Salez, 2019) [Yes](research/a-full-deck-on-the-hypercube-mixes-abruptly.md).
 - **Does an epidemic on a large network have a sharp threshold?** (Aldous, 2017) [Yes](research/networks-are-below-or-above-an-epidemic-threshold.md), under one condition on the recovery rates.
 - **How much road keeps every detour below a fraction ε?** (Aldous and Lando, 2015) [ε^(-3/4) per town](research/road-length-against-detour.md).
-- **How short can such networks be in d ≥ 3 dimensions?** (Bhore and Tóth, 2021; Tóth, 2025) [ε^(-d/2) times the shortest tree](research/light-road-networks-without-logarithm.md), the best possible order.
+- **How short can such networks be in d ≥ 3 dimensions?** (Bhore and Tóth, 2021; Tóth, 2025) [ε^(-d/2) times the shortest tree](research/light-road-networks-without-logarithm.md), the best possible order. [[Lean](palomar-packages/light-road-networks)]
 - **How many infinite road systems can a scale-invariant road network have?** (Aldous, 2012) [At most two](research/road-networks-have-one-or-two-infinite-road-systems.md).
 - **By how much do shortest routes in random planar proximity networks (Gabriel, relative neighbourhood, Delaunay) vary?** (Aldous; Hirsch, Neuhäuser and Schmidt, 2016) [Length by r^(1/3), place by r^(2/3)](research/shortest-routes-in-proximity-networks-have-kpz-exponents.md).
 - **Can two reflected Brownian motions in a triangle meet at the best rate?** (Burdzy's list, Problem 4) [Yes](research/efficient-couplings-in-every-triangle-from-all-points.md).
