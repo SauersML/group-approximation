@@ -248,7 +248,7 @@ theorem tendsto_boost_pow (ζ : Bdry K n) {ω : Bdry K n} (hω : ω ≠ -ζ) :
     rwa [Real.sqrt_zero] at h
   refine squeeze_zero (fun _ => norm_nonneg _) (fun k => ?_) h5
   refine Real.le_sqrt_of_sq_le ?_
-  have h6 := inner_one_sub_le (ζ : V K n) ((T ^ k • ω : Bdry K n) : V K n) 1
+  have h6 := inner_one_sub_smul_le (ζ : V K n) ((T ^ k • ω : Bdry K n) : V K n) 1
   rw [one_mul, one_smul] at h6
   change ‖((T ^ k • ω : Bdry K n) : V K n) - ζ‖ ^ 2 ≤ 2 * ‖1 - hdot (ζ : V K n) (T ^ k • ω : Bdry K n)‖
   rw [norm_sub_rev, norm_sub_sq_real, ζ.norm_eq, (T ^ k • ω).norm_eq, one_pow]

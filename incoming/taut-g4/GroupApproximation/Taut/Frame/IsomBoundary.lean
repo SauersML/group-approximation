@@ -35,7 +35,7 @@ theorem Bdry.nontrivial (ξ : Bdry K n) : Nontrivial (V K n) :=
     rw [h, norm_zero] at h1
     exact zero_ne_one h1⟩⟩
 
-theorem inner_one_sub_le (ξ y : V K n) (s : ℝ) : 1 - s * ⟪ξ, y⟫ ≤ ‖1 - s • hdot ξ y‖ := by
+theorem inner_one_sub_smul_le (ξ y : V K n) (s : ℝ) : 1 - s * ⟪ξ, y⟫ ≤ ‖1 - s • hdot ξ y‖ := by
   have h1 := abs_inner_one_le (1 - s • hdot ξ y)
   rw [inner_sub_right, real_inner_smul_right, inner_one_hdot, real_inner_self_eq_norm_sq,
     norm_one, one_pow] at h1
@@ -44,7 +44,7 @@ theorem inner_one_sub_le (ξ y : V K n) (s : ℝ) : 1 - s * ⟪ξ, y⟫ ≤ ‖1
 /-- The case of equality in the triangle inequality. -/
 theorem Bdry.eq_of_norm_one_sub_le {ξ η : Bdry K n} {s : ℝ} (hs : 0 < s)
     (h : ‖1 - s • hdot (ξ : V K n) η‖ ≤ 1 - s) : ξ = η := by
-  have h1 := (inner_one_sub_le (ξ : V K n) η s).trans h
+  have h1 := (inner_one_sub_smul_le (ξ : V K n) η s).trans h
   have h2 : 1 ≤ ⟪(ξ : V K n), η⟫ := le_of_mul_le_mul_left (by linarith) hs
   have h3 : ‖(ξ : V K n) - η‖ ^ 2 ≤ 0 := by
     rw [norm_sub_sq_real, ξ.norm_eq, η.norm_eq, one_pow]

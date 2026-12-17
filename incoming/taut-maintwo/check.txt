@@ -1,2 +1,2 @@
-# taut-maintwo, 2026-12-17T22:08Z: Rigidity of couplings of cocompact lattices, the quaternionic case and all measure equivalent groups: the pieces put together
+# taut-maintwo, 2026-12-17T22:10Z: Rigidity of couplings of cocompact lattices, the quaternionic case and all measure equivalent groups: the pieces put together
 GroupApproximation.Taut.Frame.MainTwo GroupApproximation.Taut.theoremTwo GroupApproximation.Taut.allGroups GroupApproximation.Taut.allGroups_self GroupApproximation.Taut.isTaut

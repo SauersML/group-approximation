@@ -60,6 +60,7 @@ variable {G X H : Type*} [Group G] [MulAction G X] [Group H] [MeasurableSpace X]
   [MeasurableConstSMul G X] [Countable H] {μ : Measure X} [IsProbabilityMeasure μ]
   [SMulInvariantMeasure G X μ] {S : Finset G} {T : Set H} {c : G → X → H} {r : ℝ}
 
+omit [SMulInvariantMeasure G X μ] in
 /-- The scale `lam` and the number `ε` of the next step satisfy the hypotheses of
 `IsNearlyFixed`. -/
 theorem step_conditions (hsys : IsSystem S T c) (hr : 1 ≤ r) {C₀ κ A l M : ℝ} (hC₀ : 0 ≤ C₀)
@@ -203,11 +204,12 @@ theorem exists_step (hsys : IsSystem S T c) (hr : 1 ≤ r) {C₀ κ A l M : ℝ}
   obtain ⟨hlam0, hε0, hεκ, hlamκ, hcond1, hcond2⟩ :=
     step_conditions hsys hr hC₀ hA hl hlκ hM k hz hzk hlam hε
   obtain ⟨o, ho, ho1, ho2⟩ := hstep z lam ε hz hlam0 hε0 hεκ hlamκ hcond1 hcond2
+  clear hstep hcond1 hcond2 hεκ hlamκ
   obtain ⟨m, hm⟩ : ∃ m : ℝ, m = (S.card + 1) * C₀ := ⟨_, rfl⟩
   have hm0 : 0 ≤ m := by rw [hm]; positivity
   rw [← hm] at hA hzk ⊢
-  have hl16 : 16 ≤ l := by linarith
-  have hl0 : 0 < l := by linarith
+  have hl16 : 16 ≤ l := by linarith only [hl, hA, hm0]
+  have hl0 : 0 < l := by linarith only [hl16]
   obtain ⟨L, hL⟩ : ∃ L : ℝ, L = l ^ 4 := ⟨_, rfl⟩
   rw [← hL] at hzk hlam ⊢
   have hl2 : (1 : ℝ) ≤ l ^ 2 := one_le_pow₀ (by linarith)
@@ -236,7 +238,7 @@ theorem exists_step (hsys : IsSystem S T c) (hr : 1 ≤ r) {C₀ κ A l M : ℝ}
     have h3 : ((⌊lam / 16⌋₊ : ℕ) : ℝ) ≤ lam / 16 := Nat.floor_le (by positivity)
     have h4 : (disp S T c z' x : ℝ) ≤ disp S T c o x + 2 * (⌊lam / 16⌋₊ : ℕ) := by
       exact_mod_cast h2
-    linarith
+    linarith only [h3, h4]
   have hEε : μ.real E ≤ C₀ * ε := ho2
   refine ⟨z', hz', fun j hj => ?_, ?_⟩
   · rcases Nat.lt_or_ge k j with hkj | hjk
@@ -249,17 +251,16 @@ theorem exists_step (hsys : IsSystem S T c) (hr : 1 ≤ r) {C₀ κ A l M : ℝ}
         have h3 := hdisp x
         have h4 : lam / 4 ≤ M * L ^ (k + 1) := by
           have h5 : M * L ^ (k + 1) = l ^ 2 * (l ^ 2 * (M * L ^ k)) := by
-            rw [pow_succ, hL2]
-            ring
+            linear_combination M * L ^ k * hL2
           have h6 : lam ≤ l ^ 2 * lam := le_mul_of_one_le_left hlam0.le hl2
           rw [h5, ← hlam]
-          linarith
+          linarith only [h6, hlam0]
         show 1 / 8 * lam < disp S T c o x
-        linarith
+        linarith only [h2, h3, h4]
       refine (measureReal_mono h1).trans (ho1.trans ?_)
       rw [hε, sub_self, mul_zero, add_zero, pow_succ, ← mul_div_assoc]
       refine div_le_div_of_nonneg_right ?_ hl0.le
-      linarith
+      linarith only [h4k]
     · -- the older scales
       have h1 : {x | M * L ^ j < disp S T c z' x} ⊆
           {x | M * L ^ j < disp S T c z x} ∪ spread S E := by
@@ -285,7 +286,7 @@ theorem exists_step (hsys : IsSystem S T c) (hr : 1 ≤ r) {C₀ κ A l M : ℝ}
         _ ≤ _ := by
             refine div_le_div_of_nonneg_right ?_ hl0.le
             rw [pow_succ]
-            linarith [mul_nonneg hm0 h4k.le]
+            linarith only [mul_nonneg hm0 h4k.le]
   · have h1 : {x | z x ≠ z' x} ⊆ E := by
       intro x hx
       by_contra hxE
