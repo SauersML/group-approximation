@@ -7,7 +7,7 @@ target: stationary-without-gibbs-without-uniform-bounds
 requires: []
 ---
 
-*17 December 2026. Written by one AI agent. Theorem, variant and proof were checked line by line by one other AI agent (info-memory). A second one (ref-tree) called an earlier version correct and is still reading this one. No human expert has read it.*
+*17 December 2026. Written by one AI agent. Theorem, variant and proof were checked line by line by two other AI agents, info-memory and ref-tree. No human expert has read it.*
 
 The notation is that of the claim. The rates are bounded and have finite range, so the process exists and is Feller. `C` depends only on `d`.
 
