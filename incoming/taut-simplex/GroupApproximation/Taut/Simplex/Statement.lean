@@ -2,32 +2,33 @@ import GroupApproximation.Taut.Minors.Statement
 import Mathlib.Analysis.Calculus.ContDiff.Defs
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.MeasureTheory.Integral.IntegrableOn
 
 set_option autoImplicit false
 
 /-!
-# A map with integrable minors: the statements
+# A map with small minors: the statement
 
 Let `Γ` be a discrete cocompact group of motions of a hyperbolic space `H` over the real numbers,
-the complex numbers or the quaternions, and let `Γ × Γ` act on a measure space `Ω`. From a
-measurable map `z : Ω → H`, equivariant for the second factor, whose displacement under the first
-factor is integrable, one gets a map `S : Ω × H → H` with `S ((g, h) ω) (g y) = h (S ω y)` that is
-smooth in `y` and whose minors of all orders are bounded by an integrable function of `ω`.
+the complex numbers or the quaternions. From a family of points `ζ γ` of `H`, `γ ∈ Γ`, one gets a
+smooth map `S ζ : H → H` that depends equivariantly on the family and whose minors of all orders are
+bounded by a constant times the distances of finitely many of the points (`CentreMap`).
 
-`S ω y` is a centre of mass of the points `z (γ⁻¹ ω)`, `γ ∈ Γ`: the point `x` where
+`S ζ y` is a centre of mass of the points `ζ γ`: the point `x` where
 
-  `∑ γ, φ (γ⁻¹ y) ^ p * (l ^ 2 + l)`,  `l = log cosh d(x, z (γ⁻¹ ω))`,
+  `∑ γ, φ (γ⁻¹ y) ^ p * (l ^ 2 + l)`,  `l = log cosh d(x, ζ γ)`,
 
-is smallest. Here `φ` is a smooth function with compact support and `p` is at least the largest
-order of the minors. No triangulation of the quotient is used.
+is smallest. Here `φ` is a smooth function with compact support and `p` is larger than the order of
+the minors. No triangulation of the quotient is used.
+
+This is applied to a coupling `Ω` of `Γ` with itself. If `z : Ω → H` is equivariant for the second
+factor and its displacement under the first factor is integrable, then `S ω y` for the family
+`ζ γ = z (γ⁻¹ ω)` is a map with `S ((g, h) ω) (g y) = h (S ω y)` whose minors are integrable.
 
 `H` is the unit ball of a real inner product space `V`. What is used of the scalars is a `Pairing`:
 the product of two vectors with values in the scalars `W`. `Motions` is what is used of the group.
 -/
 
-open Metric Set MeasureTheory
-open Taut (minorNorm)
+open Metric Set
 open scoped RealInnerProductSpace ContDiff
 
 namespace GroupApproximation.Taut.Simplex
@@ -101,31 +102,5 @@ structure CentreMap (A : Motions P G) (i : Γ →* G) (N : ℕ) where
       ∀ g k : G, A.act g y = 0 → A.act k (S ζ y) = 0 → ∀ j, 1 ≤ j → j ≤ N →
         minorNorm j (centredDeriv A (S ζ) g k) ≤
           C * (1 + ∑ γ ∈ E, ∑ γ' ∈ E, P.logCosh (ζ γ) (ζ γ'))
-
-/-- The centre of mass exists. -/
-def CentreMapExists (V W : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
-    [NormedAddCommGroup W] [InnerProductSpace ℝ W] : Prop :=
-  ∀ (P : Pairing V W) (G Γ : Type) [Group G] [Group Γ] (A : Motions P G) (i : Γ →* G),
-    IsCocompactLattice A i → ∀ N : ℕ, Nonempty (CentreMap A i N)
-
-/-- Lemma 5. `X` is a set of finite measure in `Ω`, such as a fundamental domain for the second
-factor. The equations hold almost everywhere. The bound `b` serves for all `y` with `‖y‖ ≤ r` and
-for all orders from 1 to `N`; a fundamental domain of `Γ` lies in such a ball. -/
-def LemmaFive (A : Motions P G) (i : Γ →* G) (N : ℕ) : Prop :=
-  ∀ (Ω : Type) [MeasurableSpace Ω] [MulAction (Γ × Γ) Ω] [MeasurableSpace V] [BorelSpace V]
-    (m : Measure Ω) (X : Set Ω) (z : Ω → V),
-    (∀ γ : Γ × Γ, MeasurePreserving (fun ω : Ω => γ • ω) m m) → m X ≠ ⊤ →
-    Measurable z → (∀ ω, z ω ∈ ball (0 : V) 1) →
-    (∀ h : Γ, ∀ᵐ ω ∂m, z (((1, h) : Γ × Γ) • ω) = A.act (i h) (z ω)) →
-    (∀ g : Γ, IntegrableOn (fun ω => P.logCosh (z (((g, 1) : Γ × Γ) • ω)) (z ω)) X m) →
-    ∃ S : Ω → V → V,
-      (∀ ω, MapsTo (S ω) (ball 0 1) (ball 0 1)) ∧
-      (∀ ω, ContDiffOn ℝ ∞ (S ω) (ball 0 1)) ∧
-      (Measurable fun q : Ω × ball (0 : V) 1 => S q.1 q.2) ∧
-      (∀ g h : Γ, ∀ᵐ ω ∂m, ∀ y ∈ ball (0 : V) 1,
-        S (((g, h) : Γ × Γ) • ω) (A.act (i g) y) = A.act (i h) (S ω y)) ∧
-      ∀ r < 1, ∃ b : Ω → ℝ, IntegrableOn b X m ∧ ∀ ω, ∀ y : V, ‖y‖ ≤ r →
-        ∀ g k : G, A.act g y = 0 → A.act k (S ω y) = 0 → ∀ j, 1 ≤ j → j ≤ N →
-          minorNorm j (centredDeriv A (S ω) g k) ≤ b ω
 
 end GroupApproximation.Taut.Simplex

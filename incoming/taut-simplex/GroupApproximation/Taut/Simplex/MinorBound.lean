@@ -19,7 +19,6 @@ The proof applies the bound for barycentres (`LemmaTwoForDerivatives`) to `H = Q
 -/
 
 open InnerProductSpace
-open Taut (minorNorm BarycentrePair LemmaTwoForDerivatives)
 open scoped RealInnerProductSpace
 
 namespace GroupApproximation.Taut.Simplex
@@ -257,7 +256,7 @@ theorem minorNorm_le_of_weights [FiniteDimensional ℝ V] (hL2 : LemmaTwoForDeri
   set K' : V →L[ℝ] V := (2 * (1 + t)⁻¹) • K with hK'
   have hpair : BarycentrePair H K' :=
     { pos := isPositive_sumRankOne hc0
-      trace := (trace_sumRankOne_le hc0 hz).trans (by rw [hcsum']; linarith)
+      trace_le := (trace_sumRankOne_le hc0 hz).trans (by rw [hcsum']; linarith)
       lt_one := by linarith
       le := fun v => by
         rw [hHin, hK', _root_.smul_apply, real_inner_smul_left]

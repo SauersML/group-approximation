@@ -114,6 +114,8 @@ theorem hasDerivAt_tanh (s : ℝ) : HasDerivAt Real.tanh (1 / Real.cosh s ^ 2) s
 variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   [NormedAddCommGroup W] [InnerProductSpace ℝ W]
 
+theorem zero_mem_ball' : (0 : V) ∈ ball (0 : V) 1 := mem_ball_self one_pos
+
 theorem one_sub_sq_pos {x : V} (hx : x ∈ ball (0 : V) 1) : 0 < 1 - ‖x‖ ^ 2 := by
   rw [mem_ball_zero_iff] at hx
   have := pow_lt_one₀ (norm_nonneg x) hx two_ne_zero
@@ -330,8 +332,6 @@ theorem contDiffAt_fderiv_profile {x z : V} (hx : x ∈ ball (0 : V) 1)
 
 /-! ### Derivatives at the centre -/
 
-theorem zero_mem_ball : (0 : V) ∈ ball (0 : V) 1 := mem_ball_self one_pos
-
 theorem hasDerivAt_line (e : V) (s : ℝ) :
     HasDerivAt (fun s => Real.tanh s • e) ((1 / Real.cosh s ^ 2) • e) s :=
   (hasDerivAt_tanh s).smul_const e
@@ -372,7 +372,7 @@ theorem hasFDerivAt_fderiv_profile {z : V} (hz : z ∈ ball (0 : V) 1) :
     HasFDerivAt (fun x => fderiv ℝ (fun x => P.profile x z) x) (P.second z) 0 := by
   have h : ContDiffAt ℝ ∞ (fun x => fderiv ℝ (fun x => P.profile x z) x) 0 :=
     ContDiffAt.comp (g := fun q : V × V => fderiv ℝ (fun x => P.profile x q.2) q.1)
-      (f := fun x : V => (x, z)) (0 : V) (P.contDiffAt_fderiv_profile zero_mem_ball hz)
+      (f := fun x : V => (x, z)) (0 : V) (P.contDiffAt_fderiv_profile zero_mem_ball' hz)
       (contDiffAt_id.prodMk contDiffAt_const)
   exact (h.differentiableAt (by simp)).hasFDerivAt
 
@@ -406,7 +406,7 @@ theorem le_second_profile {z : V} (hz : z ∈ ball (0 : V) 1) (v : V) :
   rcases eq_or_ne v 0 with rfl | hv
   · simp
   · have hn := norm_ne_zero_iff.2 hv
-    have hl := P.logCosh_nonneg zero_mem_ball hz
+    have hl := P.logCosh_nonneg zero_mem_ball' hz
     set e := ‖v‖⁻¹ • v with hedef
     have he : ‖e‖ = 1 := by
       rw [hedef, norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ hn]
@@ -443,7 +443,7 @@ theorem fderiv_coshSq_zero {z : V} (hz : z ∈ ball (0 : V) 1) (v : V) :
     have h2 : HasDerivAt (fun s => P.coshSq (Real.tanh s • e) z)
         (fderiv ℝ (fun x => P.coshSq x z) 0 e) 0 := by
       have hd : DifferentiableAt ℝ (fun x => P.coshSq x z) 0 :=
-        (P.contDiffAt_coshSq_left zero_mem_ball hz).differentiableAt (by simp)
+        (P.contDiffAt_coshSq_left zero_mem_ball' hz).differentiableAt (by simp)
       have h := hd.hasFDerivAt.comp_hasDerivAt_of_eq (0 : ℝ) (hasDerivAt_line e 0)
         (by rw [Real.tanh_zero, zero_smul])
       rw [Real.cosh_zero, one_pow, div_one, one_smul] at h
