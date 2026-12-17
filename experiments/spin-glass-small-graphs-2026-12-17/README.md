@@ -1,6 +1,6 @@
 # Small exact tests for the symmetric Ising spin glass
 
-**Status: searches on graphs with at most 6 points. They prove nothing.**
+**Status (17 December 2026).** `exact_pm.py` is an exact computation and settles its question for graphs with at most 5 points and couplings `+-J` of one strength. Everything else is a search with rounding and proves nothing. `sg.c` has never been run.
 
 Question behind them: has the Edwards-Anderson model on `Z^d` (independent couplings with a symmetric law) a phase transition at low temperature, in some finite dimension?
 
@@ -11,3 +11,9 @@ for `G(0,x)`, and the Poincare inequality gives an upper bound, both in terms of
 
 - `sg.c`: exact means over all signs and spins, climbing over the strengths. Eleven ratios, listed at the top of the file.
 - `run1.sh`: compiles it and runs all tests for 3 to 6 points.
+- `exact_pm.py N`: is `E <s_0 s_x>^2 <= E N^2 / E Zhat^2`, the ferromagnet with `tanh K = u^2`? One strength `u` for all edges, all graphs on `N` points, all `u` in (0,1) at once, integers only.
+  Result: `N = 3`: 4 cases, 3 equal, 1 strict. `N = 4`: 21 cases, 11 equal, 10 strict. `N = 5`: 124 cases, 40 equal, 84 strict. No violation, nothing undecided, and the interval never had to be split.
+- `brute_check.py`: sums over all signs and spins with fractions and compares; 39 of 39 differences are the same fraction. Also 600 random choices of strengths on 4 points and 12 on 5 points: no violation.
+- `climb.c`, `climb_all.sh`: a different strength on each edge, 4 and 5 points, doubles. The same comparison and the one-step inequality `G(0,x) <= sum_v u_{0v}^2 G'(v,x)` (`G'`: without the point 0).
+  1,500 climbs on 4 points and 160 on 5 points for each: none above 1. The largest ratios sit in a corner where the edge `0x` is strong and all others are as weak as allowed; there the ratio tends to 1.
+- `triple.c`, `triple_all.sh`: `m, b, c` the three correlations of three points. `E mbc > 0` in all climbs on 3 to 5 points. `E mbc >= E m^2 c^2` is false: ratio 1.06 on the triangle.
