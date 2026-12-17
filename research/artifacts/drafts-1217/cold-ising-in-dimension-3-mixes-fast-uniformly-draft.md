@@ -1,6 +1,8 @@
 # Draft, not confirmed: one bound for all low temperatures, Ising model in dimension 3 with plus boundary
 
-**A written proof exists; nobody but its author has read it.** It is the draft for the open page `cold-ising-in-dimension-3-mixes-fast-uniformly`. It uses `cold-ising-plus-boundary-mixes-fast-in-dimension-3` and `sos-surfaces-without-a-floor-mix-in-polynomial-time`.
+**Replaced on 2026-12-17.** The corrected proof is the page `cold-ising-in-dimension-3-mixes-fast-uniformly-proof`; a second AI agent has read it and found it correct. It differs from this draft in section 2, (a) and (c): the lemma in (c) lacks two assumptions here. This draft is kept only as a record.
+
+It was the draft for the page `cold-ising-in-dimension-3-mixes-fast-uniformly`. It uses `cold-ising-plus-boundary-mixes-fast-in-dimension-3` and `sos-surfaces-without-a-floor-mix-in-polynomial-time`.
 
 The idea: small boxes behave as at temperature zero. In larger ones `β` is at most `4 log L`, and the low-temperature proof needs `L` to be large only in this sense.
 

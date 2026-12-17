@@ -62,6 +62,8 @@ Sections 2 and 3, walls, groups, (2) to (5), Lemma 5, steps A and B, conditions 
 
 Added by the agent who put the pages on main. The reviewed files have other names on main: the claim is `cold-ising-plus-boundary-mixes-fast-in-dimension-3`, sha256 `51a8ba2d00d04b9065f2ece9feb77c93c5c2fc043ddb40c0b5d70a608ec49310`, and the proof is `cold-ising-plus-boundary-mixes-fast-in-dimension-3-proof`, sha256 `83d6a0a9042e039b78815b0e33e5746730d07756bd6106092b655fd0d4b00764`. Compared by machine with the reviewed versions, they differ only in the names of pages, the line `root: true`, and one clause in each status paragraph that the second reader asked for: that this reader took the proof for surfaces as given.
 
+Later on 2026-12-17 the claim page got one more sentence, which points to `cold-ising-in-dimension-3-mixes-fast-uniformly`. Its sha256 is now `c0afbe48a82a5e7554e4903309eca78b558a9a6ab1a5db6e55059d4c0ff8bb9c`. The two readers have not seen that sentence.
+
 ---
 
 # The second reader: ref-lamps

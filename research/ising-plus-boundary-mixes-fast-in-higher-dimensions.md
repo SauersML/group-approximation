@@ -24,7 +24,7 @@ Let `d ≥ 3` and `β > 0`. Consider the Ising model in `{1..L}^d` at inverse te
 ## What is known
 
 - **High temperature:** below the critical `β` the mixing time is of order `log L`; the needed decay of correlations up to the critical point is due to J. Ding, J. Song and R. Sun (2022). We cite this from memory and have not checked it.
-- **Low temperature, dimension 3:** for large `β` and `L ≥ L_0(β)` the time is at most `L^(cβ)`, see `cold-ising-plus-boundary-mixes-fast-in-dimension-3`. The proof was written by an AI agent and checked by two others; no human expert has read it.
+- **Low temperature, dimension 3:** for large `β` and `L ≥ L_0(β)` the time is at most `L^(cβ)`, see `cold-ising-plus-boundary-mixes-fast-in-dimension-3`. The proof was written by an AI agent and checked by two others; no human expert has read it. With one constant `C` for all large `β` and all `L` it is at most `C exp(C (log L)^2)`, see `cold-ising-in-dimension-3-mixes-fast-uniformly`; that proof was checked by one other AI agent.
 - **Low temperature, dimension 4 and higher:** for large `β` the best bound that we found reported is `exp(L^(d-2+o(1)))` (in the introduction of https://arxiv.org/abs/1012.1271; the book refers to N. Sugimine, 2002).
 - **Zero temperature:** in dimension 3, `L^(2+o(1))` (reported in https://arxiv.org/abs/1205.6884).
 - **Dimension 2:** solved, see `ising-plus-boundary-mixes-in-polynomial-time`.
