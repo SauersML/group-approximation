@@ -251,7 +251,7 @@ theorem left_apply (v : seamSet H R R') (u : U) : (h.left v).1 u = 2 * R.indicat
   have big : 1 / 2 < mass R (h.stripPt (v, -1)).1 := by
     rw [w]
     exact one_div_lt_one_div_of_lt k
-      (by linarith [Real.exp_lt_one (show (-1 : ℝ) < 0 by norm_num)])
+      (by linarith [Real.exp_lt_exp.2 (show (-1 : ℝ) < 0 by norm_num), Real.exp_zero])
   have e : (h.left v).1 = drop R' (h.stripPt (v, -1)).1 := retr_left big
   rw [e]
   by_cases hu' : u ∈ R'
@@ -291,15 +291,16 @@ theorem right_apply (v : seamSet H R R') (u : U) :
   · have e₁ : (h.stripPt (v, 1)).1 u = 0 := scale_zero (h.seam_zero v hu hu')
     rw [e₁, zero_div, Set.indicator_of_notMem hu', mul_zero]
 
+/-- If two points have the weight one half on `A`, then so has every point between them. -/
+theorem mass_straight {x y : Realization H} (k : Near x y) (s : I) {A : Set U}
+    (e : mass A x.1 = 1 / 2) (e' : mass A y.1 = 1 / 2) : mass A (straight k s).1 = 1 / 2 := by
+  refine (mass_mix A x.1 y.1 s).trans ?_
+  rw [e, e']
+  ring
+
 /-- A straight path in the wall. -/
 def seamPath {v v' : seamSet H R R'} (k : Near v.1 v'.1) : Path v v' where
-  toFun s := ⟨straight k s, by
-    have m : ∀ A : Set U, mass A v.1.1 = 1 / 2 → mass A v'.1.1 = 1 / 2 →
-        mass A (straight k s).1 = 1 / 2 := fun A e e' ↦ by
-      refine (mass_mix A v.1.1 v'.1.1 s).trans ?_
-      rw [e, e']
-      ring
-    exact ⟨m R v.2.1 v'.2.1, m R' v.2.2 v'.2.2⟩⟩
+  toFun s := ⟨straight k s, mass_straight k s v.2.1 v'.2.1, mass_straight k s v.2.2 v'.2.2⟩
   continuous_toFun := (straight k).continuous.subtype_mk _
   source' := Subtype.ext (straight k).source
   target' := Subtype.ext (straight k).target

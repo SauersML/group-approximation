@@ -108,25 +108,39 @@ theorem IsRealized.hnn {Γ : Type} [Group Γ] (h : IsRealized Γ) {a b : Γ}
   exact (e.symm ▸ Subgroup.mem_top c :
     c ∈ Lap.elements (growVoltage l l' hb ha) (growOld l l' v₀))
 
+/-! ### Isomorphic groups -/
+
+section Iso
+
+variable {V : Type} {G : SimpleGraph V} {Γ Γ' : Type} [Group Γ] [Group Γ'] (γ : Voltage G Γ)
+  (e : Γ ≃* Γ')
+
+theorem Voltage.full_map (h : γ.transport.Full) : (γ.map e.toMonoidHom).transport.Full := by
+  intro x y g
+  obtain ⟨p, hp⟩ := h x y (e.symm g)
+  refine ⟨p, ?_⟩
+  rw [γ.transport_map]
+  change e (γ.transport.hol p) = g
+  rw [hp, e.apply_symm_apply]
+
+theorem Voltage.faithful_map (h : γ.transport.Faithful) :
+    (γ.map e.toMonoidHom).transport.Faithful := by
+  intro x p hp
+  rw [γ.transport_map] at hp
+  exact h x p ((map_eq_one_iff e e.injective).1 hp)
+
+end Iso
+
 /-- A group isomorphic to a realized group is realized. -/
 theorem IsRealized.congr {Γ Γ' : Type} [Group Γ] [Group Γ'] (h : IsRealized Γ) (e : Γ ≃* Γ') :
     IsRealized Γ' := by
   obtain ⟨V, _, _, G, γ, v₀, h₁, h₂, h₄, h₃⟩ := h
-  refine ⟨V, inferInstance, inferInstance, G, γ.map e.toMonoidHom, v₀, ?_, ?_, h₄, fun a ↦ ?_⟩
-  · intro x y g
-    obtain ⟨p, hp⟩ := h₁ x y (e.symm g)
-    refine ⟨p, ?_⟩
-    rw [γ.transport_map]
-    change e (γ.transport.hol p) = g
-    rw [hp, e.apply_symm_apply]
-  · intro x p hp
-    rw [γ.transport_map] at hp
-    have hp' : e (γ.transport.hol p) = 1 := hp
-    exact h₂ x p ((map_eq_one_iff e e.injective).1 hp')
-  · obtain ⟨l⟩ := h₃ (e.symm a)
-    have k : Lap (γ.map e.toMonoidHom) v₀ (e.toMonoidHom (e.symm a)) :=
-      l.map id e.toMonoidHom (fun _ _ k ↦ k) fun _ _ ↦ rfl
-    exact ⟨k.cast (e.apply_symm_apply a)⟩
+  refine ⟨V, inferInstance, inferInstance, G, γ.map e.toMonoidHom, v₀, γ.full_map e h₁,
+    γ.faithful_map e h₂, h₄, fun a ↦ ?_⟩
+  obtain ⟨l⟩ := h₃ (e.symm a)
+  have k : Lap (γ.map e.toMonoidHom) v₀ (e.toMonoidHom (e.symm a)) :=
+    l.map id e.toMonoidHom (fun _ _ k ↦ k) fun _ _ ↦ rfl
+  exact ⟨k.cast (e.apply_symm_apply a)⟩
 
 /-! ## A point and a circle -/
 
