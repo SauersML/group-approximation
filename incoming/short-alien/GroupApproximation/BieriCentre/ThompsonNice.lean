@@ -30,7 +30,7 @@ def rho : ℚ ≃ ℚ where
   right_inv x := sub_sub_cancel 1 x
 
 lemma thompsonMirror : Mirror thompson omegaSet rho where
-  anti x y h := sub_lt_sub_left h 1
+  anti _ _ h := sub_lt_sub_left h 1
   invol x := sub_sub_cancel 1 x
   mem _ hx := omega_mirror hx
   conj _ hb := thompson_mirror hb

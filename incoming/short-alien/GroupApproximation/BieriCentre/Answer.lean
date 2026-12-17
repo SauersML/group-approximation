@@ -28,32 +28,30 @@ theorem exists_group {p : ℕ} (hp : p.Prime) : ∃ (G : Type) (_ : Group G),
     IsFPInfinity G ∧
     Nonempty (Subgroup.center G ≃* Multiplicative (Localization.Away (p : ℤ))) ∧
     ¬ (Subgroup.center G).FG := by
-  obtain ⟨hdom, hchar, π, hπ, hR⟩ := away_props hp
+  obtain ⟨_, _, π, hπ, hR⟩ := away_props hp
   obtain ⟨c, hc⟩ := omega_infinite.nonempty
   obtain ⟨a, ha, hac, _⟩ := omega_left hc ∅ (by simp)
   have hinj := pow_unit_inj hp hπ
   have hT : ∀ (T : Finset ℚ) (n : ℕ),
       GroupFP n (Tri (Pow π) T : Subgroup (Amb ℚ (Localization.Away (p : ℤ)))) :=
     fun T n => tri_fp p π hπ hinj hR T n
-  have hcs : ∀ x ∈ ({c} : Finset ℚ), x ∈ omegaSet := by
-    intro x hx
+  have hcs : ∀ x ∈ ({c} : Finset ℚ), x ∈ omegaSet := fun _ hx => by
     rw [Finset.mem_singleton.1 hx]
     exact hc
-  have has : ∀ x ∈ ({a} : Finset ℚ), x ∈ omegaSet := by
-    intro x hx
+  have has : ∀ x ∈ ({a} : Finset ℚ), x ∈ omegaSet := fun _ hx => by
     rw [Finset.mem_singleton.1 hx]
     exact ha
   have hFP : ∀ n, GroupFP n (Gam (Pow π) thompson omegaSet thompsonNice.inv {c} {a} :
       Subgroup (Amb ℚ (Localization.Away (p : ℤ)))) := fun n =>
     gam_fp thompsonNice thompsonMirror
-      (fun S hS n => gam_diag_fp partitionMarks hT hS n) n {c} {a} hcs has
+      (fun _ hS n => gam_diag_fp partitionMarks hT hS n) n {c} {a} hcs has
   have h1 : (π : Localization.Away (p : ℤ)) ≠ 1 := by
     intro h
-    have h2 := hinj 1 (by rw [zpow_one]; exact Units.ext h)
+    have h2 := hinj 1 (by rw [zpow_one]; exact Units.ext (h.trans Units.val_one.symm))
     exact one_ne_zero h2
   have hcen := exists_centre_equiv (hΩ := thompsonNice.inv) (P := Pow π) hac ha hc
     (d := π) (mem_pow_iff.2 ⟨1, zpow_one π⟩) h1 omega_infinite
-    fun b hb h => thompson_eq_one hb h
+    fun _ hb h => thompson_eq_one hb h
   refine ⟨↥(Gam (Pow π) thompson omegaSet thompsonNice.inv {c} {a} :
     Subgroup (Amb ℚ (Localization.Away (p : ℤ)))), Subgroup.toGroup _,
     isFPInfinity_of_forall hFP, hcen, fun hfg => ?_⟩
@@ -68,8 +66,8 @@ theorem answer :
       IsFPInfinity G ∧
       Nonempty (Subgroup.center G ≃* Multiplicative (Localization.Away (p : ℤ))) ∧
       ¬ (Subgroup.center G).FG := by
-  refine ⟨fun h => ?_, fun p hp => exists_group hp⟩
-  obtain ⟨G, hG, h1, _, h2⟩ := exists_group Nat.prime_two
+  refine ⟨fun h => ?_, fun _ hp => exists_group hp⟩
+  obtain ⟨G, _, h1, _, h2⟩ := exists_group Nat.prime_two
   exact h2 (h G h1)
 
 end BieriCentre
