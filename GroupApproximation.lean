@@ -7414,6 +7414,7 @@ import GroupApproximation.Taut.Frame.Defs
 import GroupApproximation.Treeable.Alternating
 import GroupApproximation.Treeable.Amalgam
 import GroupApproximation.Treeable.Blocks
+import GroupApproximation.Treeable.Bound
 import GroupApproximation.Treeable.Choice
 import GroupApproximation.Treeable.Classes
 import GroupApproximation.Treeable.Compression
@@ -7440,6 +7441,7 @@ import GroupApproximation.Treeable.Stability
 import GroupApproximation.Treeable.Statement
 import GroupApproximation.Treeable.Statistics
 import GroupApproximation.Treeable.Transfer
+import GroupApproximation.Treeable.TreeableNotStrong
 import GroupApproximation.Treeable.Truncate
 import GroupApproximation.Treeable.Weak
 import GroupApproximation.Treeable.Words
