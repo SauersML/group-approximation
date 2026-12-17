@@ -23,6 +23,6 @@ distinct_from:
 
 **Weakly sofic groups by finite shuffles.** A group is weakly sofic if and only if it is cover-sofic, in the sense of `gem-weakly-sofic-by-cover-sofic-is-weakly-sofic`. So weak soficity is soficity with another ruler for the bad places: a set is small if a few shifted copies of it never cover everything.
 
-**What was open.** `residually-solvable-by-weakly-sofic-is-weakly-sofic` records this as not decided. We found no earlier answer in general web searches on 2026-12-17; MathSciNet and zbMATH were not searched.
+**What was open.** `residually-solvable-by-weakly-sofic-is-weakly-sofic` listed this as not decided until 2026-12-17, with a failed attempt that is still there. We found no earlier answer in general web searches on 2026-12-17; MathSciNet and zbMATH were not searched.
 
 **Status of the checking.** For the step from cover-sofic quotients: three agents read the proof and found no mistake, two of them without knowing of each other's verdict; afterwards only wording was changed, as listed in the proof. No human mathematician has read it. That proof is `gem-weakly-sofic-by-cover-sofic-is-weakly-sofic-pf`, with its review. None of the readers read the proof of `every-weakly-sofic-group-is-in-class-s` again; it has its own review.
