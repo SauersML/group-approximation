@@ -8,7 +8,10 @@
    C(Gamma). So |C(L)| > |C(Gamma)|. With matrices: dim C(L) = dim C(Gamma), and yet C(L) contains C(Gamma) tensor (the algebra of E).
 5. ERRORS: "friend" becomes "almost friend". Small's rules are words in Big's rules, so an almost friend of Big with error a is an almost friend of
    Small with error M*a only. The loss M is the whole difficulty. Without help the count only bites when the error is smaller than a power of 1/d.
-6. WALLS: not read yet.
+6. WALLS: DEAD AS IT STANDS (added later). A finitely presented AMENABLE group has everything in line 3, the non-abelian E inside Gamma included:
+   Houghton's group on three rays, moved into itself by freeing three points. So it is imitated by all five rulers, and line 3 alone proves nothing.
+   Page gem-nonabelian-switch-seed-in-an-amenable-group. Gamma must be non-amenable, and a line must use it. The count itself was found before
+   or at the same time by weak-fern-1, weak-poplar-1 and gem-wren-2; use their pages.
 7. MISSING, exactly: a Gamma for which almost friends are near true friends with a loss that does not depend on the size d, for a reason a child can check.
    Finite groups have this property (average over the group). So: can Gamma be put together from finitely many finite groups whose averages
    fit together well enough?

@@ -16,3 +16,9 @@
    the lamps can be broken. Exact statement wanted: from an infinite cluster of whole nodes deduce |Y| > log d, or find a bounded quantity
    that doubles.
 8. Length: 2 pages for shuffles if 7 is solved; matrices need a percolation for projections, which I do not have.
+
+CORRECTION by the author, the same night. Item 5 says too much. True and proved (five lines, exact): with two free letters all but 3 e of the cards lie in
+an INFINITE good cluster. False: that this cluster goes deep. Example: cards = W x Z/H, both letters go one floor up, the ground floor is broken, e = 1/H.
+Every good cluster stays between two broken floors, depth less than 1/e, no better than adding up errors on a road; and nobody climbs for ever.
+So the title is only half true and the card does not work as it stands. Lemma, example and what would revive it:
+research/gem-few-bad-points-leave-infinite-clusters.md on main.

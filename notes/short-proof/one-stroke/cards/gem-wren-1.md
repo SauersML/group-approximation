@@ -21,3 +21,9 @@
 Same thing in other words: call f(S) < S a hidden door if two imitations of S that agree on f(S) agree on S. Then the two copies of S glued
 along f(S) form a group that cannot be imitated. So "is there a group that no finite thing can imitate" is the question whether, in the world
 of imitable groups, a map can be right-cancellable without being onto.
+
+Correction after a look at main: only one direction of that last sentence is clear (a hidden door gives a group that cannot be imitated).
+- For shuffles this is on main: sofic-groups-have-nonsurjective-epimorphisms.
+- For ALL finite groups a warning is on main: residually-finite-doubles-are-weakly-sofic. If S is residually finite, two copies of S glued along
+  any subgroup are weakly sofic. So for gold a hidden door needs an S that is not residually finite. That kills the first S one would try.
+  (That page is about the glued copies, not about the group G of point 3, which also has the lift t.)

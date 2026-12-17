@@ -4,7 +4,8 @@
 3. STATEMENT (U_m). There is C(m) such that for every finite group P = <p_1..p_m> and every bi-invariant length l with l(p_i) <= e,
    every element of [P,P] has length at most C(m) e. For shuffles (supports) and for matrices with the rank ruler it is one line, with C = m,
    and for all of P. For all finite groups I believe it is a form of a theorem of Nikolov and Segal on commutators; TO BE CHECKED, not claimed.
-   It FAILS for the Hilbert-Schmidt and the operator ruler: a tiny rotation has big powers, and there are free pairs of tiny rotations.
+   For INFINITE groups of unitary matrices it fails with the Hilbert-Schmidt and the operator ruler: there are free pairs of tiny rotations.
+   Near on main: nikolov-segal-uniform-commutator-width (width of [P,P], says nothing about lengths). U_m itself I did not find there.
 4. NO ERRORS. Use: G = F/<<R>>. If in every finite quotient of F some m conjugates of relators generate a subgroup whose commutator
    subgroup contains a (m fixed, the conjugators may depend on the quotient), then a is always small: G is not weakly sofic.
    The number of steps does not matter any more, only the number of players.

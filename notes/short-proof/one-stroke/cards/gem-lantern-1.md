@@ -17,3 +17,6 @@
 7. Missing: a group L with no rank imitation over finite fields whose characteristic and size may vary. Exactly that, nothing else.
    Also: check (c), (d) in full detail; the input is finite simple groups, so this is not self-contained.
 8. Length: half a page if (a) and (c) are cited. The user wants self-contained, so this is the last step of a gold paper, not its heart.
+
+NOTE after reading WEAK.md: known on main already, both directions (fg-simple-weakly-sofic-groups-are-finite-field-linear-sofic and
+non-weakly-sofic-iff-no-large-char-rank-models, where only characteristics tending to infinity are left). This card adds nothing new.

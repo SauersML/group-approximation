@@ -11,7 +11,9 @@
 5. ERRORS. S is not continuous. The robust version S_e = smallest S among tuples e-close to Gamma^. Then what one really
    gets is S_e >= 2 S_{Le} with L = word length of the children. That is no contradiction: S_e may grow like
    e^(-c). It only proves that good imitations must be huge (log n at least a power of 1/error).
-6. WALLS. Not read yet (FREE rules).
+6. WALLS (read after the ideas). 1: passed, S is finite only because n is. 5, 6 and 7: NOT passed, see 5 above.
+   ALREADY ON MAIN: conjugate-commuting-perfect-copies-force-exponential-dimension has the exact count, and says
+   why the approximate version only gives a lower bound for the size. So this card is a known failed road.
 7. MISSING. One f.g. Gamma as in 3 and constants C, e0 with S_e <= C S_{e0} for all e < e0 in every imitation, with C
    not depending on the number k of children used: "Gamma^ looks equally big at every resolution".
 8. LENGTH. If 7 had a soft reason: 2 pages. Today: a hole.

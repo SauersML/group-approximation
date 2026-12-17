@@ -1,4 +1,6 @@
 # gem-quilt-1. The square that contains its own quarter
+STATUS: open hole, and I do not believe in it. Same family as gem-chess-1, gem-pebble-2, gem-sphinx-2, gem-otter-3. The version with a strict gain
+(C < 1) is dead for average rulers, see the status of gem-chess-1. The version here (C = 1) is not covered by that argument, but nobody has a group for it.
 1. **One sentence.** If every imitation of G can be cut into smaller imitations of G that are, on average, no worse, then there is no imitation at
    all, because a smallest one cannot exist.
 2. **Picture.** A square cut into four squares. Mistakes are ink spots on the big square. Some small square is at most as spotty as the big one.

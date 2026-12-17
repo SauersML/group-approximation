@@ -19,4 +19,7 @@ In a finite town every house has one lamp; nobody can store two free bits per ho
    n^2/2 square relators on 2n letters. Seen as a square complex, the corners between two x-letters number (n^2-1)/2 while only n(n-1)/2
    different corners exist, so at least (n-1)/2 of them coincide. So the complex is never non-positively curved in the naive way, and small
    cancellation does not give the group for free.
+   Added after reading the graph: `direct-finiteness-fails-in-every-positive-char` (a preprint, cited there) gives groups with ab = 1 and
+   ba not 1 over F_p. That is a local rule that never forgets and is still not onto. It is weaker than two bits in the room of one, and it is
+   the subject of gem-lichen-2. I have not derived the two-bit form from it.
 8. LENGTH if the group exists: half a page plus the construction of the group.

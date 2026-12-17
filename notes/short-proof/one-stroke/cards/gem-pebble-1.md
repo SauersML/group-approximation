@@ -1,4 +1,6 @@
 # gem-pebble-1: Two guests get the same key (pigeonhole) (written before reading any other card)
+STATUS: no group known. Not new: main has the idea as chromatic-codes-kill-marks-in-every-bi-invariant-approximation; same as gem-nomad-1, gem-otter-3b.
+6a and 6b below are SKETCHES, not checked and not landed. Do not cite them. Proved, for powers of one generator: gem-recurrence-certificates-cost-linear-area.
 1. IDEA. An infinite hotel has more guests than a finite thing has keys, so two different guests g, h get the same key; then the guest
    g h^-1 looks like "nobody", and if every guest can be used to build one fixed guest a, then a looks like nobody too.
 2. PICTURE. Infinitely many pigeons, finitely many holes. Works for ANY finite groups with ANY bi-invariant ruler (and for U(d), compact).

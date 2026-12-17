@@ -19,3 +19,6 @@
 7. Missing: ONE scale at which the crowd does not grow by the factor 2: an e with P(Le) < 2 P(e). Every known gap theorem is one way to
    get such an e. Is there one that only counts?
 8. The lemma: half a page. The rest unknown.
+
+Note after reading the others: this lemma is NOT new here. weak-fern-1 (page gem-centralizer-seed-forces-metric-growth) and weak-poplar-1
+(page gem-switch-models-larger-than-any-power) have it already, found independently. Use their pages, not this card.

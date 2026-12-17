@@ -8,11 +8,10 @@
 5. ERRORS: the same line works for EVERY ruler at once if the collisions stay small uniformly: a constant C with
    |[e, t^i s t^-i]| <= C * (error of the finitely many rules) for all i >= 1. Then i = N gives |[e,s]| <= C * error. This would be gold.
    (For unitary matrices t^N is only near 1 for some N; that is enough.)
-6. WALLS: not read yet (rule of the round). My own wall: in a free group "bounded cost for infinitely many i" seems to force the case i = 0 too,
-   because the finitely many shapes of a disc with C cells have long edges in pairs, and long edges can be shortened. I have not proved this.
-   So the bound C must come from FINITE groups themselves (widths of conjugacy classes), not from a formula.
-   What a formula can do: cost growing slower than any function you can compute backwards. That gives imitations that must be astronomically large,
-   not impossible ones.
+6. WALLS: CLOSED ROAD (added later). No formula gives such a C when t is a generator: the cost for i is at least (4i - 2|e| - 2|s|)/M, M = longest
+   rule, unless [e,s] = 1 anyway. Proof: ten lines with Fox derivatives, page gem-recurrence-certificates-cost-linear-area. My first version of this card
+   said that a formula could make the cost grow as slowly as you like. That was wrong. And if the bound comes from finite groups themselves, then i = order
+   of t is included, so it already contains the bounded cost of [e,s]: the detour over tomorrow gains nothing.
 7. MISSING, exactly: a finite set R in a free group F, elements e, s, t, and C, such that in every finite quotient of F, for every i >= 1, the image of
    [e, t^i s t^-i] is a product of at most C conjugates of elements of R and their inverses, while [e,s] is not in the normal closure of R.
 8. LENGTH: one page, if 7 is ever filled. I have no way to fill it today.

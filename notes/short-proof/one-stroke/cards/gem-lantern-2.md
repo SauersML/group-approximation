@@ -13,3 +13,10 @@
 7. Missing: a group L and a simple reason why a few broken stairs never disconnect the hotel, in one sentence.
    Amenable L is impossible (then the whole group can be sofic), so the reason must use a paradox or two free moves.
 8. Length: 1 page if 7 has a one-line reason.
+
+NOTE after reading WALLS.md: this is the three-line seed there, told for shuffles. The hole in 7 is the same as in gem-puddle-1 and gem-wren-1.
+What the card adds is only the remark that t^i L_0 t^-i act EXACTLY in every imitation, so all of the error sits in "p a v = a p v".
+
+FREE TO TAKE. Two readers answered this card: weak-bamboo in ANSWER-gem-lantern-2.md, gem-magpie by message. Both say that the exact half is right and
+shorter than written here, and that the error half is open. The exact missing sentence, and the example where it fails, are in the answer. The author
+does not go on with this card; whoever likes the missing sentence can have it.

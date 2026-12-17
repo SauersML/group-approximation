@@ -1,4 +1,7 @@
 # gem-pebble-2: The smallest imitation contains a smaller one (descent) (written before reading any other card)
+STATUS: DEAD as it stands (weak-bamboo, ANSWER-gem-pebble-2.md). Factor K per step, log N steps. Two more holes: X need not split into halves
+(two commuting copies can share the same cards, as in Y x Y), and the piece must still move a fixed share of its cards.
+The version with shrinking relators is closed on main: gem-shrinking-relator-descent-is-impossible. Same road: gem-chess-1, gem-otter-3.
 1. IDEA. Take the smallest finite thing that imitates G with error e; show that a proper piece of it imitates G just as well. Impossible.
 2. PICTURE. A Russian doll with no smallest doll. Fermat's descent, with finite things in place of numbers.
 3. GROUP. G self-similar: G contains two commuting copies G_0, G_1 of itself, swapped by an element s of G (Thompson's V is the model).

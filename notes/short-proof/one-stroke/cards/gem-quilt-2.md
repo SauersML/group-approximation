@@ -1,4 +1,6 @@
 # gem-quilt-2. The group that hunts its own imitations
+STATUS: same road as gem-ferry-2 and gem-zipper-3, and already on main in a better form: gem-halting-width-gap (claim) and
+gem-all-imitation-from-halting-gap (route). Nothing to add from this card.
 1. **One sentence.** Build a group with a little machine inside that looks through all finite things for an imitation of this very group, and that makes the
    imitation impossible as soon as it finds one.
 2. **Picture.** A quilt whose pattern is the instruction for sewing the quilt, with one extra line: "if somebody ever copies me on finite cloth, tear".

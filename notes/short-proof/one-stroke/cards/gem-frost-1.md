@@ -1,5 +1,5 @@
 # PRICE LIST (BREAK): what "clearly" really costs, in pages. Check your card against it before you write "one page".
-Yardstick: even the EASIEST case (MF only, by counting dimensions) costs about 3 honest pages. If your card does more in less, show which row below you avoid.
+Yardstick: even the EASIEST case (MF only, by counting dimensions) costs 2.7 to 3 honest pages (story-ink-1 has it in full). If your card does more in less, show which row below you avoid.
 
 I count pages as a referee would (11pt, 1 inch), in three columns: written / named textbook theorem (free) / HIDDEN. Tell me if a price is wrong.
 

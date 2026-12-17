@@ -6,6 +6,8 @@
 5. ERRORS. For square matrices rank(1 - AB) = rank(1 - BA) EXACTLY: v -> Bv maps ker(1-AB) into ker(1-BA), and v -> Av maps it back.
    Shuffles of N cards, share of bad cards e, S = supp a, T = supp b. Extend g -> g^ linearly over F_p: A = a^, B = b^.
    AB differs from 1 on at most (|S||T| + 1) e N cards. So rank(1 - BA) <= (|S||T| + 1) e N, and rank of (1 - ba)^ <= 2(|S||T| + 1) e N.
+   First let every g not 1 move nearly all cards (line found missing by gem-frost): act on k-tuples of cards. If g^ and h^ agree on a share at
+   most 1 - q of the cards, they agree on at most (1 - q)^k of the tuples, and errors grow from e to at most ke. Fix k first, then e.
    But c = 1 - ba is not 0. Let U = supp c. For all but |U|^2 e N cards v the cards u^ v, u in U, are different. Pick such cards v_1, v_2, ...
    one after another with disjoint sets U^ v_i: each pick forbids at most |U|^2 cards. The columns c^ v_i are not 0 and live on disjoint
    sets, so they are independent, and rank c^ >= (1 - |U|^2 e) N / |U|^2. For small e this is a contradiction. END OF PROOF.
