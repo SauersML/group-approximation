@@ -52,8 +52,7 @@ theorem exists_wordLE_insert (c : Address (n + 2)) :
   refine ⟨k, fun i ↦ ?_⟩
   induction i with
   | nil =>
-    have e : inside (first [false] ++ c) (insertWord []) = 1 := map_one (inside (first [false] ++ c))
-    rw [e]
+    rw [insertWord, List.map_nil, List.prod_nil, map_one]
     exact wordLE_one halfGen _
   | cons b i ih =>
     rw [insertWord_cons, map_mul]

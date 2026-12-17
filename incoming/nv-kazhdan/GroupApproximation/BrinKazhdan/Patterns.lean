@@ -8,9 +8,9 @@ import Mathlib.Data.Multiset.Bind
 
 M. G. Brin, *Higher dimensional Thompson groups*, Geom. Dedicata 108 (2004) 163-192, Section 4.1 (for `2V`
 Section 2), starts from **patterns**: the cube alone is a pattern, and halving one brick of a pattern across one of
-the `n` directions gives a pattern. Two patterns with equally many bricks, numbered in any way, define a map: it carries the
-brick with a given number in the first pattern to the brick with the same number in the second one, replacing one
-address by the other. The group `nV` consists of the maps obtained in this way.
+the `n` directions gives a pattern. Two patterns with equally many bricks, numbered in any way, define a map: it
+carries the brick with a given number in the first pattern to the brick with the same number in the second one,
+replacing one address by the other. The group `nV` consists of the maps obtained in this way.
 
 `mem_brinV_iff_patterns` says that these are exactly the elements of `brinV n`. A pair of numbered patterns is given
 as a multiset of pairs of addresses, whose first members form a pattern and whose second members form a pattern.
@@ -202,7 +202,7 @@ theorem IsPattern.refine_all (K : Address n → Fin n → ℕ) (s : Multiset (Ad
 /-! ### The comparison -/
 
 /-- **`brinV n` is Brin's group `nV`**: a permutation of the cube belongs to it exactly when two numbered patterns
-define it. -/
+define it. Numbers are not recorded, since only the pairing matters. -/
 theorem mem_brinV_iff_patterns (f : Equiv.Perm (Cube n)) : f ∈ brinV n ↔
     ∃ s : Multiset (Address n × Address n), IsPattern (s.map Prod.fst) ∧ IsPattern (s.map Prod.snd) ∧
       ∀ x ∈ s, ReplacesPrefixes f x.1 x.2 := by

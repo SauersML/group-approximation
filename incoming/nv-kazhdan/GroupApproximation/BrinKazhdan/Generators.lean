@@ -88,7 +88,9 @@ theorem insertWord_cons (b : Bool) (i : List Bool) :
 theorem insertWord_spec (i : List Bool) :
     ReplacesPrefixes (insertWord i : brinV (n + 2)).1 (first [false]) (first (false :: i)) := by
   induction i with
-  | nil => exact replacesPrefixes_one _
+  | nil =>
+    rw [insertWord, List.map_nil, List.prod_nil]
+    exact replacesPrefixes_one _
   | cons b i ih =>
     have h := (insertLetter_spec (n := n) b).append (first i)
     rw [first_append, first_append] at h
@@ -203,7 +205,7 @@ theorem exch_mem_of_half (hK : ∀ h, inside (first [false]) h ∈ K) (hg : extr
         rw [address_append_assoc] at k1 k2
         exact exch_mem_of_into_half hK hg k1 k2
   -- cut both bricks until their words on tape `0` have two letters
-  have split : ∀ q : Address (n + 2), 2 ≤ (q 0).length →
+  have hcut : ∀ q : Address (n + 2), 2 ≤ (q 0).length →
       ∃ (c d : Bool) (r : Address (n + 2)), q = first [c] ++ (first [d] ++ r) := by
     intro q hq
     obtain ⟨c, d, hcd⟩ := List.length_eq_two.1 (List.length_take_of_le hq)
@@ -211,14 +213,14 @@ theorem exch_mem_of_half (hK : ∀ h, inside (first [false]) h ∈ K) (hg : extr
     have e : (first [c] ++ first [d] : Address (n + 2)) = one 0 ((q 0).take 2) := by
       rw [hcd]
       exact first_append [c] [d]
-    rw [← address_append_assoc, e, one_append_cut]
+    rw [← address_append_assoc, e, one_append_cut 0 q]
   refine exch_mem_of_refine 2 fun u hu ↦ ?_
   have hl : ∀ q : Address (n + 2), 2 ≤ ((q ++ u : Address (n + 2)) 0).length := by
     intro q
     rw [append_apply, List.length_append]
     exact (hu 0).trans (Nat.le_add_left _ _)
-  obtain ⟨c, d, q, hq⟩ := split (p ++ u) (hl p)
-  obtain ⟨c', d', r, hr⟩ := split (a ++ u) (hl a)
+  obtain ⟨c, d, q, hq⟩ := hcut (p ++ u) (hl p)
+  obtain ⟨c', d', r, hr⟩ := hcut (a ++ u) (hl a)
   rw [hq, hr]
   exact key c d c' d' q r
 

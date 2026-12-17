@@ -99,7 +99,7 @@ theorem deep_one (s : brinV (n + 2)) :
   have hx' : x = fill (first [c]) u := hx
   have h1 : (deep 1 s).1 (fill (first [c]) u) = fill (first [c]) (s.1 u) := by
     rw [deep_eq]
-    exact cellwise_apply (fun _ ↦ s) (length_first_of rfl) u
+    exact cellwise_apply (fun _ ↦ s) (length_first_of (m := 1) (i := [c]) rfl) u
   rw [hx', h1, mul_apply]
   cases c with
   | false => rw [inside_fixes disjoint_false_true s u, inside_apply]
@@ -138,6 +138,19 @@ theorem swap_spec (c d : Bool) : ReplacesPrefixes
   · exact exch_right (disjoint_first (by decide))
   · exact exch_fixes (disjoint_first (by decide)) (disjoint_first (by decide))
 
+theorem deep_one_shift_spec (c d : Bool) :
+    ReplacesPrefixes (deep 1 shift : brinV (n + 2)).1 (first [c, d]) (first [c] ++ second [d]) := by
+  have h := deep_replaces (m := 1) (i := [c]) rfl (shift_spec (n := n) d)
+  rw [first_append] at h
+  exact h
+
+theorem shift_mul_swap_spec (c d : Bool) : ReplacesPrefixes
+    (shift * exch (first [false, true]) (first [true, false]) : brinV (n + 2)).1 (first [c, d])
+      (first [c] ++ second [d]) := by
+  have h := (shift_spec (n := n) d).append (first [c])
+  rw [first_append, second_append_first] at h
+  exact (swap_spec c d).mul h
+
 theorem shift_mem_exchGroup : (shift : brinV (n + 2)) ∈ exchGroup n := by
   refine mem_of_deep_one (exchGroup n).one_mem
     (exch_mem_exchGroup (first [false, true]) (first [true, false])) ?_
@@ -145,15 +158,8 @@ theorem shift_mem_exchGroup : (shift : brinV (n + 2)) ∈ exchGroup n := by
   refine brinV_ext fun x ↦ ?_
   obtain ⟨w, u, hw, hx⟩ := exists_fill_one 0 2 x
   obtain ⟨c, d, rfl⟩ := List.length_eq_two.1 hw
-  have e1 : (first [c] ++ first [d] : Address (n + 2)) = first [c, d] := first_append [c] [d]
-  have e2 : (first [d] ++ first [c] : Address (n + 2)) = first [d, c] := first_append [d] [c]
-  refine ⟨first [c, d], first [c] ++ second [d], ⟨u, hx.symm⟩, ?_, ?_⟩
-  · rw [← e1]
-    exact deep_replaces rfl (shift_spec d)
-  · rw [← second_append_first]
-    refine (swap_spec c d).mul ?_
-    rw [← e2]
-    exact (shift_spec d).append (first [c])
+  exact ⟨first [c, d], first [c] ++ second [d], ⟨u, hx.symm⟩, deep_one_shift_spec c d,
+    shift_mul_swap_spec c d⟩
 
 /-- **The exchanges of two disjoint bricks generate `nV`.** -/
 theorem exchGroup_eq_top : exchGroup n = ⊤ := by
