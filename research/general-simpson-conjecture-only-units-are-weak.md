@@ -3,16 +3,19 @@ rg: 2
 id: general-simpson-conjecture-only-units-are-weak
 kind: claim
 root: true
-title: "Every weak higher category is equivalent to one in which all compositions are strict and only the identities are weak"
+title: "Question: is every weak higher category equivalent to one in which all compositions are strict and only the identities are weak?"
 ---
 
-**OPEN**, as far as our searches of 16 December 2026 show. C. Simpson conjectured it in 1998 (*Homotopy types of strict
-3-groupoids*, arXiv:math/9810059). The precise form below is S. Henry's (*Regular polygraphs and the Simpson conjecture*,
+**A written proof of 17 December 2026 says no, for spaces, in the form stated below:** `whitehead-products-vanish-with-strict-interchange`. If all compositions are strict and only the units are weak, every Whitehead product `pi_3 x pi_3 -> pi_5` is zero, and in
+`S^3 v S^3` it is not. The first obstruction we know lies in `pi_5`. *Status:* AI proof; AI readers found it correct, no human expert has checked it, and it is not in Lean. It still counts as open here until the search for earlier work is finished. *Credit:* the diagram behind the proof, and its loop, are in print: Zhenyu Sun, *Counterexamples to homotopical pasting for positive polygraphs*, Zenodo 25218849, 15 December 2026, Theorem 1.2 and section 4.4. We found them separately, on 17 December. What is added here: the loop is a Whitehead product, and the consequence for Henry's Conjecture 6.4.1. We have found neither in print so far. For `(infinity,n)`-categories with `n >= 2` see also `only-weak-units-fails-for-infinity-two-categories`, which has a hypothesis on weak units in its statement.
+
+**Not decided: Simpson's own two conjectures.** The question goes back to C. Simpson, 1998 (*Homotopy types of strict
+3-groupoids*, arXiv:math/9810059), whose definition makes fewer compositions strict than the form below. The precise form below is S. Henry's (*Regular polygraphs and the Simpson conjecture*,
 arXiv:1807.02627, 2018, Conjecture 6.4.1, "the general Simpson conjecture").
 
 **In plain words.** Arrows can be composed, arrows between arrows too, and so on. In nature the rules, such as `(ab)c = a(bc)`, hold only
 up to a further arrow, and those further arrows obey rules up to further arrows, without end. One cannot simply demand all the rules as
-equations: then most shapes of spaces are lost, from dimension three on. The conjecture says that the whole trouble comes from doing
+equations: then most shapes of spaces are lost, from dimension three on. The hope was that the whole trouble comes from doing
 nothing. If "do nothing" is only required to be neutral up to a further arrow, every other rule can be an equation.
 
 **Statement for spaces.** A *non-unital infinity-category* is a globular set with all compositions `x #_i y` (for `x`, `y` of any dimensions
@@ -20,7 +23,7 @@ above `i` whose `i`-dimensional target and source agree), strictly associative a
 identities. Let `P+` be the category of polygraphs (free such objects, built by attaching cells) with Henry's weak model structure: the
 cofibrations are the inclusions, and the fibrant objects are those in which every equation "one cell unknown" has a solution up to a cell
 of the next dimension, which gives weak units and weak inverses. *The inclusion of semi-simplicial sets into `P+` by Street's orientals is
-a Quillen equivalence.* So these objects describe exactly the homotopy types of spaces.
+a Quillen equivalence.* So these objects would describe exactly the homotopy types of spaces.
 
 **Statement for categories.** The same for `(infinity,n)`-categories, where the cells above dimension `n`, and the units, are marked as
 invertible.
@@ -40,6 +43,7 @@ strict infinity-categories. A form that makes fewer compositions strict, the *re
 - **Regular form.** Only diagrams that are topological balls, with a sphere as boundary, get a strict composite; whiskering and horizontal
   composition do not. For infinity-groupoids: Henry 2018. For `(infinity,n)`-categories: C. Chanavat and A. Hadzihasanovic,
   *Semi-strictification of (infinity,n)-categories*, 2025 (arXiv:2507.00146).
+- **Compositions of cells of equal dimension, dimension four.** Z. Sun, *Strict composition and weak units in dimension four*, Zenodo 25134091, 12 December 2026, states that weak four-categories with a set of 4-arrows for each boundary have such models: composition of cells of the same dimension is strict, units are weak. This is nearer to Simpson's own form than to the one above. We have read only the abstract.
 - The polygraphs without units form a presheaf category on the shapes of single cells, called plexes (Henry, *Non-unital polygraphs form a
   presheaf category*, arXiv:1711.00744). So no Eckmann-Hilton collapse happens in a free object.
 
@@ -53,10 +57,11 @@ choice depends on ways to cut a diagram into pieces. Two ways differ by a chain 
 shown that a closed chain of such laws always acts trivially. In a category with units it does not: that is the braiding, and it is why the
 fully strict version is false. So the wall is one question: *do closed chains of interchange laws, in all dimensions, act trivially on
 diagrams without identities?* If yes, a realization functor exists. If some closed chain acts non-trivially, the general form is false.
+**By the written proof named at the top, some closed chain acts non-trivially**: the one of two bars that cross, in dimension four. The diagram is in Z. Sun's preprint named there.
 
 ## Attempts
 
-Nothing below is refereed. "Contractible" means equivalent to a point in Henry's weak model structure on `P+`.
+All of these were made before the proof named at the top was written. If it is right, those that aim at a proof for spaces cannot succeed as they stand; they are kept because they show where the difficulty sits. Nothing below is refereed. "Contractible" means equivalent to a point in Henry's weak model structure on `P+`.
 
 - **Choose the space of each cell freely, dimension by dimension: fails** (17 December 2026). To attach a cell of dimension `n+1` one needs
   that the `(n-1)`-spheres given by pairs of parallel arrows do not depend on how the arrows are cut into pieces. What is already built up to
@@ -66,19 +71,19 @@ Nothing below is refereed. "Contractible" means equivalent to a point in Henry's
   composites without any coherence. The cone is such a functor and shows that the terminal polygraph is contractible. For a space with
   something in `pi_n`, a cone twisted by that class would have to send two cells side by side to their product in both orders, so strictly
   it cannot exist. It would live if a functor that is lax for one composition, and strict for all others, is enough.
-- **A closed chain of interchange laws as counterexample: not found** (17 December 2026). For arrows of dimension at most three no
+- **A closed chain of interchange laws as counterexample: found, but not here** (17 December 2026). The chain in the written proof has two bars, not three, see the top of this page. Rings of three and more bars are also in Z. Sun's preprint (Theorem 4.1). What follows is our earlier search, which missed it. For arrows of dimension at most three no
   candidate remains, because diagrams in the plane whose pieces are disjoint in pairs can be pulled apart together. In dimension four there is
   a candidate: three bars in space, each lying over the next in a circle. Each pair can be exchanged, the three cannot be separated at
   once, and the six exchanges form a closed chain that no single law fills. In the simplest such diagram everything is contractible, so
   the chain acts trivially. A counterexample needs such a chain inside a diagram that is itself not contractible, and in the cases we
   looked at the chain could be moved into a contractible part.
-- **Use only contractible cells: open, our main road.** Polygraphs all of whose cells are contractible behave like spaces, by gluing. They
+- **Use only contractible cells.** Polygraphs all of whose cells are contractible behave like spaces, by gluing. They
   include all regular ones, and also cells such as whiskered ones that are not balls. The difficulty moves to composites: two contractible
   cells one after the other can form a 2-sphere, for example from `a #_0 f` through a filler to `a' #_0 i`, where `i` goes from `f` to `f`. The
   conjecture for spaces would follow from this statement: *in the free category on a fibrant polygraph with contractible cells, any two
   parallel arrows of the same homotopy class are joined by an arrow.* Idea for a proof: replace a step from `w` to `w'` by two steps through a
   fixed filler of their common boundary, so that each closed chain breaks into chains inside contractible parts.
-- **Reduce to homology: open.** Eilenberg-Mac Lane objects `K(A,n)` exist as strict categories, and a map from a cell `c` to one is an
+- **Reduce to homology.** Eilenberg-Mac Lane objects `K(A,n)` exist as strict categories, and a map from a cell `c` to one is an
   `n`-cocycle on `c`. If the inclusion of the coboundaries `B^n(-;A)` into the cocycles `Z^n(-;A)`, as presheaves on plexes, is an
   equivalence for all `A` and `n`, then the homology of `K(A,n)` in `P+` is the classical one, and Postnikov towers should give the conjecture.
   The two differ exactly on the cells with cohomology in degree `n`, so this is the same wall seen from the side of algebra.
@@ -89,9 +94,9 @@ Nothing below is refereed. "Contractible" means equivalent to a point in Henry's
   are glued along connected diagrams, except that the two sides of a 2-cell meet in two points, where the cocycle condition of
   that cell gives agreement. So the presheaf `Z^1(-;G)` is the quotient of `E(c) = {functions from the 0-cells of c to G}` by the free action of `G`. The map from
   `E` to the terminal presheaf lifts against every `bd c -> c`, so `E` is contractible, and `Z^1(-;G)` is the homotopy quotient of a point by `G`.
-- **Gluing and pullback: a reformulation, open** (17 December 2026). The conjecture for spaces holds if and only if colimits in the homotopy theory
+- **Gluing and pullback: a reformulation** (17 December 2026). The conjecture for spaces holds if and only if colimits in the homotopy theory
   of `P+` are universal, that is, if what lies over a glued object is glued from what lies over the pieces. One reader
-  found the written proof correct up to repairs that are now in the text: `simpson-iff-colimits-universal`. It does not prove the conjecture.
+  found the written proof correct up to repairs that are now in the text: `simpson-iff-colimits-universal`. If the proof named at the top is right, these colimits are not universal.
 - **Lift composites cell by cell: breaks** (17 December 2026). To prove that rule, take a composite `x = x1 # x2` in the base, each factor one cell in a
   context, and two parallel lifts of `x` that agree up to homotopy. Decompositions lift uniquely, because maps of `P+` send cells to cells. So over
   one cell in a context two parallel lifts differ in one cell only, and whiskering, which is invertible up to homotopy, gives an arrow between

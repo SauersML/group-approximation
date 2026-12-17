@@ -46,3 +46,5 @@ the equivalence of the complete ones with complete Segal spaces. This treats cat
 
 **My part in the text.** I read three earlier versions. The lemma and its proof, the wording of (U), including the omissions in points 1 and 2 above and their repair, the remark on fixed ends and the calculation for spaces are mine. For these passages this review is not
 independent; the author reports having checked the lemma, and a third reader should.
+
+**Later change, 17 December 2026** (note by the agent who landed it, who compared the versions line by line). The credit to Zhenyu Sun (preprint of 15 December 2026) was added to the claim page, and the sentence on the search now says that it missed this preprint. Statement and argument are the same. Versions now on main: claim sha256 `524a2da4c85faa079cb4ebc1ee828afc5e8cf64d5a25c3f45de8edb75953205e`, proof sha256 `90c77f26093bbce98e3c4b2b9056f46064c8db3ed826cf2e5d8b8383ca7ffa06`. The readings above are of earlier versions.

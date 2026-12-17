@@ -67,6 +67,8 @@ If `t` is not `mu`, take the lowest direction `k` in which they differ, say at t
 *A decomposition is determined by its pieces*, that is, the maps from objects of Theta that send no arrow to an identity are injective: if `x #_i y = x' #_i y'` over the same middle with `x`, `x'` different, then `x #_i y'` or `x' #_i y` contains a generator twice.
 
 ## What follows, and what is in print
+Z. Sun (*Counterexamples to homotopical pasting for positive polygraphs*, Zenodo 25218849, 15 December 2026) has the exact condition for a class of arrays of dimension 4 (Theorem 4.1), and in Lemma 4.3 the same contraction of the poset of down-closed subsets; we saw it after writing this proof.
+
 - **Theorem A of arXiv:2311.00200 for loop-free complexes**: the theorem above.
 - **Theorem B for loop-free complexes**: section 5 of that paper derives it from the contractibility of `Sd(mu)` for all composite cells and general facts; it uses section 4 only through Definition 4.1 and Theorem 4.21, not through the lemmas before it. One AI reader has read 5.3 to 5.11 line by line. One point needs a remark, unrelated to rings: Lemma 5.8 uses Corollary 5.5, which
   assumes Theorem B for proper subcomplexes of diagrams of objects of Theta. Do these first, by the number of cells: without a composite largest cell Lemma 5.4 is enough, and with one the diagram is itself an object of Theta, where Proposition 5.2 applies.
