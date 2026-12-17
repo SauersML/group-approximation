@@ -64,11 +64,16 @@ the three lines that are needed. An earlier version of this page counted the fir
 sentence as answered by us. That was wrong. The complex of groups that belongs to the
 action in part 1 is one more example.
 
-**A shorter answer to the last question.** The page `finite-extensions-of-cat0-groups-virtually-simple`
-applies Theorem 1 to finite extensions of torsion-free CAT(0) groups. It has a smaller and explicit
-example, a central extension by `Z/5` of a group of Leary and Minasyan. Its proof needs neither
-the groups of Burger and Mozes nor the gluing theorem. A Lean proof of this project uses that example. What
-the group of Theorem 2 here has in addition: it acts on a complex of dimension two, and it has no finite quotients.
+**A shorter answer to the last question.** The page
+`finite-extensions-of-cat0-groups-virtually-simple` applies Theorem 1 to finite extensions of
+torsion-free CAT(0) groups. It has a smaller and explicit example, a central extension by
+`Z/5` of a group of Leary and Minasyan. Its proof needs neither the groups of Burger and Mozes
+nor the gluing theorem. With that example the answer is also proved in Lean, in
+`GroupApproximation/HaglundCat0Group` (`main_result` in `Solution.lean`), for simple complexes
+of finite groups with a CAT(0) development. That nonpositively curved complexes with a
+complete development have one is quoted there, not proved. The group of Theorem 2 here is not
+in Lean. What it has in addition: it acts on a complex of dimension two, and it has no finite
+quotients.
 
 **An answer was within reach since 1984.** The same page explains that Theorem 1, together with a
 theorem of Raghunathan on cocompact lattices in the universal covering of `Spin(2,n)` (Math. Ann. 266

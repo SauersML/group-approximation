@@ -5,6 +5,7 @@ kind: route
 title: A simple complex splits the group over its torsion, and in the example two coprime numbers of norm 5 keep a commutator alive in every finite quotient
 target: finite-extensions-of-cat0-groups-virtually-simple
 requires: [cat0-group-that-is-never-a-simple-complex-of-groups]
+artifacts: [GroupApproximation/HaglundCat0Group/Defs.lean, GroupApproximation/HaglundCat0Group/Solution.lean]
 ---
 
 Only Theorem 1 of the page in `requires` is used, and its proof is half a page: if a group `H`

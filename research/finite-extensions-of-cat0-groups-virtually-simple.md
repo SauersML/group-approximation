@@ -57,7 +57,7 @@ properly and cocompactly on the product of the plane and the 10-regular tree.
 the same question with a different group. That group acts on a two-dimensional complex and
 has no finite quotients, which `Γ` does not give: `Γ` has many finite quotients. But its proof
 needs the simple groups of Burger and Mozes and a gluing theorem. Theorem 2 needs neither.
-Its proof is one page long, and it is the one used in the Lean proof of this project.
+Its proof is one page long, and the Lean proof below uses the same group.
 
 **An answer was within reach since 1984.** Raghunathan, *Torsion in cocompact lattices in coverings
 of Spin(2,n)*, Math. Ann. 266 (1984), 403–419, proves this as the Main Theorem. Let `n` be odd (and
@@ -85,6 +85,21 @@ the step from (d), and the example in Theorem 2.
 properly and cocompactly on a CAT(-1) space, with a finite extension that splits over no
 subgroup of finite index? Such an extension is a hyperbolic group that is not residually
 finite. For hyperbolic groups in general see `hyperbolic-group-without-finite-quotients`.
+
+## Lean
+
+The answer to Haglund's last question with the group `Γ` of Theorem 2 is proved in Lean, in
+the folder `GroupApproximation/HaglundCat0Group` (`HaglundCat0Group.main_result` in
+`Solution.lean`). It uses only the axioms `propext`, `Classical.choice` and `Quot.sound`, and
+it assumes no published theorem. It says that there is a CAT(0) group no subgroup of finite
+index of which is isomorphic to the fundamental group of a simple complex of finite groups
+with a CAT(0) development; the proof takes `Γ`. A CAT(0) development means here: the
+fundamental group acts by isometries on a complete CAT(0) space, and the stabilizer of every
+point lies in a conjugate of a local group.
+
+Every nonpositively curved complex of groups with a complete development has this property.
+This step is quoted from the theory of complexes of groups and is not proved in Lean. Theorem
+1 in its general form is not in Lean either.
 
 ## Status
 
