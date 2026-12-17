@@ -58,13 +58,51 @@ where `E` multiplies a term by its degree. The first terms of `u` and `v` are `u
 
 `T_ij = R_i R_j ( u_0 v_0 + (2 - v_0) p + (2 - u_0) q + pq )`.
 
-**So all coefficients of `Φ` are at least 0 as soon as this holds: for all `i < k`, all coefficients of `R_i/R_k` except the first one are at most 0.** We checked this exactly for `Σ i k_i ≤ 9`, and for random real sizes with up to 5 other pieces. The pair (2,4), which destroys the same argument for (1), is no exception here.
+**So all coefficients of `Φ` are at least 0 as soon as this holds: for all `i < k`, all coefficients of `R_i/R_k` except the first one are at most 0.** We checked this exactly for `Σ i k_i ≤ 9` (further checks in the next section), and for random real sizes with up to 5 other pieces. The pair (2,4), which destroys the same argument for (1), is no exception here.
 
 On the line of single places `Φ(X) = X/2 + X^2/192 + X^3/2304 + 11731 X^4/209018880 + ...`, and the conjecture reads
 
 `c = max_(X ≥ 0) ( 2√X - Φ(X) )`.
 
 With 1, 2, 3, ..., 9 terms of `Φ` the maximum is 2, 1.9279, 1.9109, ..., 1.8973, decreasing towards 1.8958.
+
+## A stronger property that has survived all tests
+
+Not proved. Programs: `experiments/online-spanning-tree-signs-2026-12-17/`. In the second form put `Z_i = i^2 X_i/4 = x_i (1-s_i)^2` and `s_i = 1 - i b_i/2 = 1 - i/(2R_i)`, a power series in the `Z`
+without constant term. Then `R_i/R_k = (i/k) ( 1 - (s_k - s_i)/(1 - s_i) )`. So the condition above follows if *all coefficients of `s_l` are at least 0 and increase with the size `l`*.
+Let `s_l(U)` be the coefficient of `Π_(u in U) Z_u` for a set `U` of different real sizes. The recursion also makes sense for complex `l`.
+
+**Quarter-plane property (conjecture).** *For real sizes in `U` and complex `l` with `0 ≤ arg l ≤ 90°` we have `Im s_l(U) ≥ 0`.*
+
+* **What it means.** It is the same to say `s_l(U) = ∫ l^2/(l^2 + v^2) dμ_U(v)` with a measure `μ_U ≥ 0`: as a function of `l^2`, `s_l(U)` maps the upper half plane to itself, and it vanishes at 0. Each `l^2/(l^2+v^2)`
+  is positive and increases with `l`, so the condition of the last section follows, and with it all signs of `Φ`. It also follows that `s_l(U)/l^2` decreases with `l`.
+* **At most two other pieces: true.** `s_l(a) = (a/3) l^2/(l+a)^2`, and with `k = a+b`
+
+  `s_l(a,b) = (2l/15) [ (kl+ab)/(l+k) - a^4 (l+b)/(k^2 (l+a)^2) - b^4 (l+a)/(k^2 (l+b)^2) - k l^4/((l+a)^2 (l+b)^2) ] - 2ab l^4/(9 (l+a)^2 (l+b)^2)`.
+
+  For `l = iy` the imaginary parts are `2a^2 y^3/(3(a^2+y^2)^2)`, and for two pieces the following polynomial, divided by `45 k^2 |l+k|^2 |l+a|^4 |l+b|^4`:
+
+  `y^3 (12 a^7b^4 + 30 a^6b^5) + y^5 (8 a^7b^2 + 94 a^6b^3 + 272 a^5b^4) + y^7 (40 a^6b + 154 a^5b^2 + 316 a^4b^3) + y^9 (40 a^4b + 42 a^3b^2)`, plus the same with `a` and `b` exchanged.
+
+  All 20 coefficients are positive. Inside the quarter plane `Im s_l` is harmonic and bounded, it is 0 for
+  real `l`, so it is positive there too.
+* **Three to six other pieces.** A search for the smallest value over real sizes with ratios up to 300 found only positive values (ordinary floating point numbers, not a proof).
+* **The signs themselves** are now checked further: for all integer `l` and all monomials in the `Z` with `l` plus the total size at most 16 (arithmetic with 704 bits), and also for the variables `x` up to 18, where the statement is stronger. No exception.
+* **A sharper form** without exception so far: `s_l(U) (1 + m/l)^2` increases with `l`, where `m` is the smallest size in `U`. For one piece it is constant.
+
+**Moments (conjecture).** *On the line of single places `a_d = ∫_0^1 w^(d-2) dμ(w)` with a measure `μ ≥ 0`.* Then `G` would be analytic in `x_1` outside the half line from 1 to infinity, and `c = 2 - ∫ dμ(w)/(1-w)`.
+All Hankel determinants that can be formed from `a_2, ..., a_20` are positive, also for the differences `a_d - a_(d+1)`; the same is true for `Φ` and `s_1`. That the measure ends at 1 is the real content: a kink before `x_1 = 1`
+could also give positive moments, only with a longer support.
+
+**How far a proof goes.** Follow a best path outward from `x = 0`, and suppose that `Re b_(iy) ≤ 0`, which is the same property for the sums, reaches 0 for the first time at some `y`. There
+
+`d/dr Re b_(iy) = - y Σ_j j x_j ( b_j - Re b_(j+iy) ) ( |Im b_(iy)| - |Im b_(j+iy)| )`.
+
+The first bracket is positive, because `b_l = 2 ∫ (1 - S(u)) e^(-lu) du` with a positive definite `S`, `|S| ≤ 1`, up to that time. The second bracket would have to be positive as well. It is not automatic: much mass of `μ` just below `y` makes it negative.
+So one needs a bound for how fast `μ` can change. (That no first contact comes in from `y = 0` or `y = ∞` would also have to be shown.)
+
+**Bounds along best paths.** By hand, checked only by the two AI agents who found them, and under the assumption that `s_l` is smooth in `l` up to `l = 0` and `l = ∞` along the path: `s_l ≤ Σ_j y_j l/(l+j)`;
+`Σ_j y_j s_j ≤ 1/2 - ε` with an absolute `ε > 0`; and `l ∂s_l/∂l` stays below an absolute constant for all `Σ y_j < 1`. These are statements about sums, not about single coefficients.
 
 ## More patterns
 
@@ -99,9 +137,23 @@ On the signs, that is on (a):
 6. **Generating functions.** With `ψ(s) = Σ y_i e^(-is)` the first terms are `G_1 = 2 ∫ sψ ds` and `G_2 = -(1/3) ∫ sψ^2 ds`. The third one is no longer an integral over one variable with a positive kernel.
 7. **Convergence by majorants.** It breaks at large sizes: a piece of size `i` meets small pieces of size `j` at a rate that is `i/j` times too large for a bound by absolute values. The cancellation needs a derivative in the size at each step, and these losses add up.
 
+On the condition for the `Z`, and on the quarter-plane property (the numbering goes on below):
+
+* **Other families of kernels.** `s_l(U)` is not completely monotone in `1/l`: for two other pieces the pole at `l = -(a+b)` has the wrong sign. `(1/l) ∂_l s_l(U)` is not completely monotone in `l`. Kernels `l^2/(l^2 + 2 cos φ · v l + v^2)`
+  with `φ ≤ 60°` instead of 90° are not enough either.
+* **The same property elsewhere.** In the variables `x`, and for `1/(1-s_l)` in place of `s_l`, the quarter plane is too large (it fails at 90° and holds in our tests at 60°).
+* **Bounds for one size at a time.** For the coefficient `Ψ(U)` of `Φ`, as a function of one size `a` in `U`, `1 - a ∂_a log Ψ ≥ 0` fails (minimum about -0.035, -0.07, -0.09 for 3, 4, 5 pieces). So does `l ∂_l log s_l(U) ≤ 2A/(l+A)`, `A` the sum of `U`, by 0.6 percent.
+* **Moments with complex `l`.** Along a ray `Z = tA` the coefficients of `s_l` passed all tests as moments for real `l` (degree 6), but `Im s_(iy)` does not: `y = 4`, sizes 23 and 34 with weights 1/5 and 4/25, degree 6.
+* **A mixture of squares.** `G_1 - G` is not a positive mixture of functions `(x·β)^2/(1 - x·β)`.
+* **Cutting off large sizes.** If mergers beyond a size `K` are forbidden, the signs are lost: for `K = 1` the solution is `2 arcsinh^2(√x)`, with alternating signs. So no proof can go through such finite systems.
+* **Splitting the equation for `Im s_(iy)(U)`** into the part where `l` itself merges and the part where two others merge: neither part is positive alone.
+
 On the question whether `G` is differentiable:
 
 8. **Smoothness by a second variation.** The second variation of the cost along a best path is `∫ ( Σ_e rate_e (δθ_e)^2 - (1/2) Σ_(i,j) w_i w_j Q_ij )`. Kinks are excluded if a matrix `P_ij = λ/(i+j)^2` satisfies a Riccati inequality along all best paths. At the start `x_1 = 1` this holds in one direction that we tested for `λ` between about 2.3 and 8. With one constant `λ` it fails near `Σ y_i = 1`, because very large pieces have small `i b_i` (down to about 0.7 instead of 2). Up to about `Σ y_i = 0.5` it looks true for `λ ≥ 2`.
 9. **Second derivatives with a sign.** If `∂_l (b_i + b_j - b_(i+j)) ≤ 0` for all sizes, which says that every price limit falls when pieces are added, then the second derivatives are bounded at every inner point (all `y_i > 0`, `Σ y_i < 1`), and kinks are impossible there. In all our numerical tests, with sizes up to 48, this is true. But the inequality is not preserved by the equations alone: when `b` changes by a multiple of `1/i`, it can get lost. A proof needs numbers, not only signs. For single coefficients the inequality is false.
 
 **Status (2026-12-17).** Conjecture and computations by an AI agent. A search by another AI agent on the same day (GitHub, DataCite, the web) found no series and no value of `c` beyond Shmalo's interval; our numbers themselves were not sent to any search service.
+A second search on the same day looked for the sign condition in another form (ratios of power series with positive coefficients, inverse powers of spanning tree polynomials, Hankel matrices with positive minors, optimal control of coagulation)
+and found none. Nearest, by their abstracts: Kaluza's sign criterion ([arXiv:1010.5337](https://arxiv.org/abs/1010.5337)), [arXiv:1301.2449](https://arxiv.org/abs/1301.2449), [arXiv:1807.03271](https://arxiv.org/abs/1807.03271),
+[arXiv:2604.13937](https://arxiv.org/abs/2604.13937).
