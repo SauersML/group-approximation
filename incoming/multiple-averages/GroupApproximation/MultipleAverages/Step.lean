@@ -135,7 +135,7 @@ lemma norm_jLin_le (hν : ∀ N, IsProbabilityMeasure (ν N)) (hι : IsL2 s ι) 
   change θ.τ (gen hW n (Function.update r n a) * gen hW n (Function.update r n a)) ≤ _
   refine le_of_tendsto' (hθ _) fun N => ?_
   haveI := hν N
-  refine (le_abs_self _).trans (norm_integral_le_of_bdd (ν N) fun b => ?_)
+  refine (Real.le_norm_self _).trans (norm_integral_le_of_bdd (ν N) fun b => ?_)
   change |s.τ (U W (Function.update r n a) (n + 1) b⁻¹ * U W (Function.update r n a) (n + 1) b⁻¹)|
     ≤ _
   rw [abs_of_nonneg (s.nonneg _), U_update]
@@ -429,16 +429,15 @@ lemma prod_bcf_apply (k : ℕ) (Φ : ℕ → (Γ →ᵇ A)) (b : Γ) :
 
 /-- The functions of the limit system. -/
 noncomputable def qf (hW : IsAction s W) (n : ℕ) (q r : ℕ → A) (j : ℕ) : Γ →ᵇ A :=
-  mkB (fun b => q j * W (seg (j + 1) (n + 1) b) (r j)) (‖q j‖ * ‖r j‖) fun b =>
+  mkB (fun b => q j * W (seg (j + 1) (n + 1) b) (r j)) (‖q j‖ * ‖r j‖) fun _ =>
     (norm_mul_le _ _).trans (mul_le_mul_of_nonneg_left (hW.norm_le _ _) (norm_nonneg _))
 
 /-- The multiplier of the limit system. -/
 noncomputable def mf (hW : IsAction s W) (n : ℕ) (p : ℕ → A) : Γ →ᵇ A :=
   mkB (fun b => p n * ∏ j ∈ Finset.range n, W (seg (j + 1) (n + 1) b) (p j)) (‖p n‖ * bd p n)
-    fun b => (norm_mul_le _ _).trans (mul_le_mul_of_nonneg_left
+    fun _ => (norm_mul_le _ _).trans (mul_le_mul_of_nonneg_left
       (norm_prod_le_bd (fun j => hW.norm_le _ (p j)) n) (norm_nonneg _))
 
-omit [Countable Γ] [MeasurableSpace Γ] [MeasurableSingletonClass Γ] in
 /-- The computation behind the reduction to `n` factors: it uses that the partial products of the
 actions commute with the products of the remaining ones. -/
 lemma key_pointwise (hW : IsAction s W) (q r p : ℕ → A) (a : A) (g b : Γ) :
@@ -491,8 +490,8 @@ theorem conv_gen (hν : ∀ N, IsProbabilityMeasure (ν N)) (IH : Converges ν n
     rw [hμ.norm_sq, hι.norm_sq]
     refine le_of_tendsto' (S.lim _) fun N => ?_
     haveI := hν N
-    refine (le_abs_self _).trans (norm_integral_le_of_bdd (ν N) fun b => ?_)
-    exact (abs_of_nonneg (s.nonneg a)).le
+    refine (Real.le_norm_self _).trans (norm_integral_le_of_bdd (ν N) fun b => ?_)
+    exact (Real.norm_of_nonneg (s.nonneg a)).le
   obtain ⟨Cs, hCs⟩ : ∃ Cs : L →L[ℝ] M, ∀ a, Cs (ι a) = μ (BoundedContinuousFunction.const Γ a) :=
     ⟨cl.extendOfNorm ι, fun a => LinearMap.extendOfNorm_eq hι.dense ⟨1, hcl⟩ a⟩
   have hself : ∀ (a b : A) (x : L), ⟪ι b, S.m a x⟫_ℝ = ⟪ι (a * b), x⟫_ℝ := by
