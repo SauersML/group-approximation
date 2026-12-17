@@ -16,10 +16,10 @@ of order two of a Klein four-group. The upper end of the root is fixed by `b`, `
 four honest permutations of the set `Space ν` of all points (`sigma`).
 
 A relation of Grigorchuk's group fails only near short tiles (`run_eq_self`). For a point far from
-all open ends, the word acts as it acts on sequences. Near a node we compare with three orbits of
-the group: in the sequences `w 1 ... 1 0 y 1 1 ...`, where the first `0` after `w` is at an index
-that is `0`, `1` or `2` modulo `3`, two of the letters `b`, `c`, `d` change `y` and the third one
-does not. The three orbits together separate the four open ends.
+all open ends, the word acts as it acts on sequences. Near a node we compare with three places in
+the orbit of `1 1 1 ...`: in the sequences `w 1 ... 1 0 y 1 1 ...`, where the first `0` after `w` is
+at an index that is `0`, `1` or `2` modulo `3`, two of the letters `b`, `c`, `d` change `y` and the
+third one does not. The three places together separate the four open ends.
 
 If `ν` tends to infinity, then each relation fails at finitely many points only. So we get a near
 action of Grigorchuk's group (`exists_nearAction`).
@@ -363,7 +363,7 @@ theorem sign_mult : ∀ (j t : Fin 3) (o : Option (Fin 3)),
 theorem sign_ext : ∀ o o' : Option (Fin 3), (∀ j, sign j o = sign j o') → o = o' := by
   decide
 
-/-- The point of the orbit number `j` that is compared with a point near a node: the sequence `w`,
+/-- The sequence number `j` that is compared with a point near a node: the sequence `w`,
 with `0 y` from the index `3 m + j` on, where `y` depends on the open end. -/
 def model (m : ℕ) (j : Fin 3) (o : Option (Fin 3)) (w : ℕ → Bool) (i : ℕ) : Bool :=
   if i = 3 * m + j then false else if i = 3 * m + j + 1 then sign j o else w i
@@ -383,7 +383,7 @@ theorem firstZero_model {m k : ℕ} (hk : k < m) (j : Fin 3) (o : Option (Fin 3)
   · rw [model, if_neg (by omega), if_neg (by omega)]
     exact hw.2
 
-/-- Near a node, where the tiles are long, each letter acts as on the three orbits. -/
+/-- Near a node, where the tiles are long, each letter acts as on the three sequences. -/
 theorem local_step {e : List (Fin 3)} {m r : ℕ} (h1 : m < ν e.length) (h2 : m < ν (e.length + 1))
     (s : Letter) (o : Option (Fin 3)) (w : ℕ → Bool) (hw : ∀ i, r ≤ i → w i = true)
     (hr : r + 1 ≤ m) :

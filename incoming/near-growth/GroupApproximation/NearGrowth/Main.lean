@@ -14,6 +14,8 @@ The answer is no, for Grigorchuk's group.
   `r`.
 * `growth_le_exp` (in `Group.lean`): the growth of the group itself is asymptotically bounded above
   by `exp (n ^ (4 / 5))`. This is a weak form of a theorem of Grigorchuk.
+* `exists_nearAction_not_le_exp_four_fifths`: Grigorchuk's group has a near action of finite type
+  none of whose growth functions is asymptotically bounded above by `exp (n ^ (4 / 5))`.
 * `not_nearActionsGrowAtMostLikeGroup`, `not_question8B1`: so the growth of the near action is not
   bounded above by the growth of the group.
 
@@ -214,15 +216,23 @@ theorem not_asympLE_exp {f : ℕ → ℝ}
   linarith
 
 /-- Grigorchuk's group has a near action of finite type none of whose growth functions is
+asymptotically bounded above by `exp (n ^ (4 / 5))`. -/
+theorem exists_nearAction_not_le_exp_four_fifths :
+    ∃ (X : Type) (α : NearAction grigorchukGroup X), IsFiniteType α ∧
+      (∃ f, IsGrowthFunction α f) ∧ ∀ f, IsGrowthFunction α f →
+        ¬ AsympLE f fun n ↦ Real.exp ((n : ℝ) ^ (4 / 5 : ℝ)) := by
+  obtain ⟨X, α, hα, hex, h⟩ := exists_fast_nearAction (fun r ↦ Real.log r)
+    (Real.tendsto_log_atTop.comp tendsto_natCast_atTop_atTop)
+  exact ⟨X, α, hα, hex, fun f hf ↦ not_asympLE_exp (h f hf) (by norm_num) (by norm_num)⟩
+
+/-- Grigorchuk's group has a near action of finite type none of whose growth functions is
 asymptotically bounded above by the growth of the group. -/
 theorem exists_nearAction_faster_than_group :
     ∃ (X : Type) (α : NearAction grigorchukGroup X), IsFiniteType α ∧
       (∃ f, IsGrowthFunction α f) ∧ ∀ f g, IsGrowthFunction α f →
         IsGroupGrowthFunction grigorchukGroup g → ¬ AsympLE f g := by
-  obtain ⟨X, α, hα, hex, h⟩ := exists_fast_nearAction (fun r ↦ Real.log r)
-    (Real.tendsto_log_atTop.comp tendsto_natCast_atTop_atTop)
-  refine ⟨X, α, hα, hex, fun f g hf hg hfg ↦ ?_⟩
-  refine not_asympLE_exp (h f hf) (β := 4 / 5) (by norm_num) (by norm_num) ?_
+  obtain ⟨X, α, hα, hex, h⟩ := exists_nearAction_not_le_exp_four_fifths
+  refine ⟨X, α, hα, hex, fun f g hf hg hfg ↦ h f hf ?_⟩
   refine AsympLE.trans (fun m n hmn ↦ ?_) (fun n ↦ Real.exp_nonneg _) hfg (growth_le_exp hg)
   exact Real.exp_le_exp.2
     (Real.rpow_le_rpow (Nat.cast_nonneg m) (Nat.cast_le.2 hmn) (by norm_num))
