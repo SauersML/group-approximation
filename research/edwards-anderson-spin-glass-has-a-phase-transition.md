@@ -59,7 +59,12 @@ Write `x_e = tanh(βJ_e)`, `τ = E x_e²`, `Ẑ = 2^(-|Λ|) Σ_s ∏_e (1 + x_e 
 
        (1/|Λ|) Σ_y G_Λ(0,y)  =  1 − V_0 − V_1 − … − V_(k−1).
 
-   By fact 6, `V_j ≤ 0.8 d 2^(j+1)/β`. So the scales up to a small multiple of `β/d` cost little. *(Facts 6 and 7: by hand, by an AI agent, read by nobody; surely known in some form, not searched.)*
+   `V_0 + … + V_j` is the mean of `1 − G(x,y)` over all pairs in a cube of side `n = 2^(j+1)`. The mean distance of a pair is at most `dn/3`, so by fact 6 this sum is at most `0.27 dn/β`: the scales up to a small multiple of `β/d` cost little. *(Facts 6 and 7: by hand, by an AI agent, checked by a second one, who also found the sum in this sharper form; surely known in some form.)*
+8. **A near tie of two states on a whole block is rare.** Let `B` be a set of bonds with Gaussian couplings `J_e = ρJ¹_e + √t J²_e`, `ρ² + t = 1`, with `J¹, J²` independent. Let `u_e = ±1` be any signs, random or not, such that `J²` is independent of `u`, `J¹` and all other couplings together, and let `O = Σ_(e in B) u_e s_e`. Then
+
+       E ( ⟨O²⟩ − ⟨O⟩² )  ≤  0.8 |B|^(3/2) / (β√t).
+
+   *Proof:* integration by parts in the direction `u` gives `E (Σ u_e J²_e) ⟨O⟩ = β√t E(⟨O²⟩ − ⟨O⟩²)`, and the left side is at most `0.8 |B|^(1/2) · |B|`. For one bond this is fact 6. An example for `u` is a third copy `s̃` for couplings in which `J²` is replaced by an independent `J³`. *(Found by a second AI agent, checked by the first. A statement of this kind for the overlap of all bonds is known: [arXiv:1409.2133](https://arxiv.org/abs/1409.2133), as found by a web search, not read.)*
 
 ## Where the flip inequality leads
 
@@ -74,10 +79,29 @@ Write `x_e = tanh(βJ_e)`, `τ = E x_e²`, `Ẑ = 2^(-|Λ|) Σ_s ∏_e (1 + x_e 
 By fact 7 this chain gives order, in the strong sense of a mean over the torus:
 
 1. The exact sum over scales. *Proved (fact 7).*
-2. Small scales: the `V_j` with `2^j ≤ εβ/d` add up to at most `4ε`. *Proved (fact 6).*
+2. Small scales: the `V_j` with `2^j ≤ εβ/d` add up to at most `0.54ε`. *Proved (facts 6 and 7).*
 3. **Open: for some `d` and some `β`, the `V_j` with `2^j > εβ/d` add up to at most `1/2`, for all sizes of the torus.**
 
 In words: two copies with the same couplings rarely differ by a wall on scale `L`, and the more rarely the larger `L` is. In physics one expects `V_j` of order `2^(−θj)/β` with `θ > 0` from dimension three on and `θ < 0` in dimension two *(from memory)*. So step 3 has to use the dimension, and it must fail for `d = 1` and is expected to fail for `d = 2`. *Killed if* walls of all sizes have a probability that does not go to 0 in every dimension.
+
+**A way to step 3 through fact 8** *(by a second AI agent, by hand; the first one checked the exponents)*. Let two copies `s, s'` differ on scale `L`: in some cube of side `L` the signs `q_x = s_x s'_x` are plus and minus in comparable shares. Their wall `W` has at least `c L^(d−1)` bonds. With the third copy `s̃` of fact 8 the two values of `O` differ by `2 Σ_W s̃_e s_e`.
+
+* **Open, H_b:** for `t = L^(−b)`, and given that `s` and `s'` differ on scale `L`, this sum has size at least `c L^(d−1)` with probability at least `c`.
+* *If H_b holds for some `b < d − 4`,* fact 8 gives: `s` and `s'` differ on scale `L` with probability at most `C L^(2 − (d−b)/2)/β`. This is a power of `1/L`, and step 3 follows for large `β`, up to small powers for the word "comparable".
+
+The gain is that H_b is needed only with a fixed positive probability, and what comes out falls like a power of `L`. In words, H_b says: after a small change of the couplings a third copy still sides with `s` or with `s'` along the wall. It uses the dimension, and gives nothing for `d ≤ 4`. *Killed if* the third copy changes sides many times along a typical wall for every such `b`. If walls have about `L^D` bonds and cost about `L^θ`, the usual picture of chaos leaves room only for `θ > (3/2)(d − D)` *(heuristic)*.
+
+**The same idea in an easier model.** `2^k` spins; two neighbouring blocks `B_1, B_2` of `n = 2^j` spins are joined by independent Gaussian couplings of variance `n^(−α)` between all pairs, `1 < α < 2`, for every `j` (the hierarchical model of Dyson with random signs). There are no walls. For `a ⊂ B_1`, `b ⊂ B_2` with `m` spins each let `R_a(u,s)` be the mean of `u_x s_x` over `a`. If `u` does not depend on the couplings between `B_1` and `B_2`, for instance a copy for which exactly these are drawn anew, then fact 8 with `t = 1` gives
+
+    E Var( R_a(u,s) R_b(u,s) )  ≤  0.8 n^(α/2)/(β m),
+
+a power of `1/n` for `m = n^(1−δ)` with `δ < 1 − α/2`. So two copies have the same relative sign of `a` and `b`, measured against `u`, except with probability at most `0.4 n^(α/2)/(β m κ⁴)` or where one of the four overlaps with `u` is below `κ` in size.
+
+* **Open, overlap on small blocks:** for blocks `a` of `n^(1−δ)` spins and this `u`, `|R_a(u,s)| ≤ κ_n` has probability at most `n^(−η)`, for some `δ, η > 0` and a `κ_n` that falls slowly enough.
+* *Why one may hope:* the other half acts on `a` with energy about `m^(1/2) n^((1−α)/2)`, while turning over a half of `a` costs about `m^(1−α/2)`. The quotient is `(m/n)^((α−1)/2)`. *(Heuristic.)*
+* *What this leaves open even then:* the sizes of the overlaps of two copies in `B_1` and `B_2` must agree as well, not only the signs.
+
+We found no proof of a transition in this model for couplings with mean 0. The closest result found is [arXiv:2604.07130](https://arxiv.org/abs/2604.07130): order on the Nishimori line for `1 < α < 3/2`. For the chain with such couplings at distance `n`, the expectation of a transition for `1 < α < 2` goes back to Kotliar, Anderson and Stein. *(One web search, abstracts and excerpts only.)*
 
 **A weaker aim on the same road.** Let `φ(S)` be the sum of `τ_{uv} G_S(0,u)` over the bonds `uv` that leave a finite set `S` around `0`. If at one temperature `φ(S) ≥ 1` for all cubes, then in a cube of side `L` some point of the surface has `G_S(0,u) ≥ c L^(−(d−1))`. So the correlations do not decay exponentially, although they do at high temperature: a transition in this weaker sense. *Open.* By fact 6, `φ` is huge for cubes of side up to a small multiple of `β/d`. This asks for no more than is needed if the one-step inequality `G_Λ(0,x) ≤ Σ_v τ_{0v} G_{Λ∖0}(v,x)` also holds with a set `S` in place of the point `0` (open, not tested): then `φ(S) < 1` for a single `S` already gives exponential decay.
 
@@ -89,6 +113,8 @@ In words: two copies with the same couplings rarely differ by a wall on scale `L
 4. **Couplings that are often zero.** Let a share `p` of the bonds have couplings between 1 and 2 in size, the others none, with `p` slightly above the percolation threshold and temperature far below `p − p_c`. Up to the correlation length of percolation the spins on one cluster hold each other almost rigidly. *It breaks here:* beyond that length one is left with a spin glass of the same kind at low temperature, with loops that contradict each other as often as before. The small parameter is used up.
 5. to 9. These concern the inequality in fact 5; they are on [its own page](spin-glass-flip-inequality.md).
 10. **Step 3 of the low temperature road from the density of walls.** By fact 6 at most a share `0.4/β` of all bonds has different `q` at its ends. A cube of side `L` in which `q` has about as many plus as minus signs contains at least `c L^(d−1)` such bonds. So this has probability at most `C L/β`. *It breaks here:* the bound grows with `L`, as in dimension one, where it gives the right order. The density of the walls alone does not know that large walls are rarer than small ones. One needs a quantity that lives on scale `L`: for instance that the free energy of a wall across a cube of side `L` is of order 1 with a probability that falls like a power of `L`.
+
+11. **H with `t` fixed.** Then fact 8 is strongest. *It is expected to break here:* a fixed share of new couplings changes the preferred side on every large scale, so the third copy sides with `s` on some pieces of the wall and with `s'` on others, and the sum over the wall cancels. Chatterjee ([arXiv:2301.04112](https://arxiv.org/abs/2301.04112)) proves, under conditions that we have not read, that a small change of the couplings brings the site overlap of ground states close to 0. The bond overlap stays positive under any change (Chatterjee, [arXiv:0907.3381](https://arxiv.org/abs/0907.3381)), but on the few bonds of a wall this says nothing. For very small `t`, at most `L^(−(d−1))`, H is harmless, but then the bound grows with `L`. So `t` has to fall with `L`, neither too fast nor too slowly, and the energy of a wall has to enter.
 
 ## The missing statement on road 3
 
