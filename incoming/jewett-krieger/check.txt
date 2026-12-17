@@ -1,4 +1,4 @@
-# jewett-krieger, 2026-12-16 22:01: uniquely ergodic models: a question attributed to Seward
+# jewett-krieger, 2026-12-16 23:08: uniquely ergodic models: a question attributed to Seward
 GroupApproximation.JewettKrieger.Statement JewettKrieger.hasUniquelyErgodicModel_self JewettKrieger.HasUniquelyErgodicModel.compact
 GroupApproximation.JewettKrieger.Averages JewettKrieger.tendsto_integral_of_almost_invariant JewettKrieger.tendsto_integral_cond
 GroupApproximation.JewettKrieger.Necessary JewettKrieger.HasUniquelyErgodicCompactModel.reappears JewettKrieger.ReappearsInAlmostInvariantParts.eventually_exists JewettKrieger.HasUniquelyErgodicModel.ergodic

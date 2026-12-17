@@ -167,7 +167,8 @@ theorem real_piece (n : ℕ) : volume.real (piece n) = ((n : ℝ) + 1) * size n 
 
 theorem volume_piece_le (n : ℕ) :
     volume (piece n) ≤ ENNReal.ofReal (((n : ℝ) + 1) * (2 * radius n)) := by
-  have h : volume (piece n) = ENNReal.ofReal (volume.real (piece n)) := ofReal_measureReal.symm
+  have h : volume (piece n) = ENNReal.ofReal (volume.real (piece n)) :=
+    (ofReal_measureReal (measure_ne_top _ _)).symm
   rw [h, real_piece]
   exact ENNReal.ofReal_le_ofReal
     (mul_le_mul_of_nonneg_left (min_le_right _ _) (by positivity))
@@ -357,10 +358,14 @@ theorem not_essentiallyFree : ¬ EssentiallyFree F2 (volume : Measure UnitAddCir
   intro h
   have hne : (FreeGroup.of 0 * FreeGroup.of 0 : F2) ≠ 1 := by
     intro h1
-    have h2 := congrArg (FreeGroup.lift fun _ : Fin 2 => Multiplicative.ofAdd (1 : ℤ)) h1
-    rw [map_mul, map_one, FreeGroup.lift_apply_of] at h2
-    have h3 : (1 : ℤ) + 1 = 0 := h2
-    exact absurd h3 (by norm_num)
+    let f : F2 →* Multiplicative ℤ := FreeGroup.lift fun _ => Multiplicative.ofAdd (1 : ℤ)
+    have h2 : f (FreeGroup.of 0) * f (FreeGroup.of 0) = 1 :=
+      (map_mul f _ _).symm.trans ((congrArg f h1).trans (map_one f))
+    have h3 : f (FreeGroup.of 0) = Multiplicative.ofAdd (1 : ℤ) := FreeGroup.lift_apply_of
+    rw [h3] at h2
+    have h4 := congrArg Multiplicative.toAdd h2
+    rw [toAdd_mul, toAdd_ofAdd, toAdd_one] at h4
+    exact absurd h4 (by norm_num)
   obtain ⟨x, hx⟩ := (h _ hne).exists
   exact hx (first_mul_first_smul x)
 
