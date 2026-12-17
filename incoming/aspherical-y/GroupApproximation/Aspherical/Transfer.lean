@@ -3,8 +3,8 @@ import GroupApproximation.Aspherical.Hang
 /-!
 # Full and faithful transports along homotopy equivalences
 
-* `injectiveOnLoops_of_homotopy`: if `g ∘ f` is homotopic to the identity, then `f` is injective on
-  loops.
+* `injectiveOnLoops_of_homotopy`: if `X` is path connected and `g ∘ f` is homotopic to the identity
+  of `X`, then `f` is injective on loops.
 * `Transport.Full.comap`, `Transport.Faithful.comap`: a space `X` deforms to a retract `Y`.  If a
   transport on `Y` is full and faithful, then so is the transport that it gives on `X`.
 * `Transport.Full.of_gauge`, `Transport.Faithful.of_gauge`: a change of coordinates does not matter.
@@ -18,7 +18,8 @@ open scoped unitInterval
 
 noncomputable section
 
-/-- **A map with a homotopy inverse on one side is injective on loops.** -/
+/-- **A map from a path connected space with a homotopy inverse on one side is injective on
+loops.** -/
 theorem injectiveOnLoops_of_homotopy {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     [PathConnectedSpace X] (f : C(X, Y)) (g : C(Y, X))
     (h : (ContinuousMap.id X).Homotopy (g.comp f)) : InjectiveOnLoops f := by
