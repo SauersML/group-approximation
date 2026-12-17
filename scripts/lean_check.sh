@@ -7,7 +7,8 @@
 # axioms are printed. The files are laid over this checkout of main, built with the
 # settings of main, and taken away again. Nothing is written to the repository: the
 # logs go to $OUT/NUMBER/LANE.STATE.txt, and $STATE lists the folders that have been built as they
-# are, so each state is built once. incoming/ORDER is read again for every round: the
+# are, so each state is built once. New entries wait in $STATE.new until the logs of the round
+# are handed out (.github/actions/lean-round), so a run that is ended early loses none. incoming/ORDER is read again for every round: the
 # lanes in its lines "first LANE LANE ..." come first, in that order, then the small
 # ones; those in "skip LANE ..." are left out.
 # Warnings are errors, as on main. If a lane fails, its unfinished files are built once
@@ -16,7 +17,7 @@
 set -uo pipefail
 [[ ${1:-} == round && ${2:-} =~ ^[0-9]+$ ]] || { echo "usage: lean_check.sh round NUMBER"; exit 2; }
 OUT=${OUT:?}/$2 STATE=${STATE:?} LIMIT=${LIMIT:-5400} ROUND=${ROUND:-600}
-mkdir -p "$OUT" "$(dirname "$STATE")"; touch "$STATE"
+mkdir -p "$OUT" "$(dirname "$STATE")"; touch "$STATE"; : > "$STATE.new"
 clock() { printf '%(%s)T' -1; }
 
 todo() { # LANE TREE of every folder that has not been built in this state
@@ -28,7 +29,7 @@ todo() { # LANE TREE of every folder that has not been built in this state
     [[ $lane =~ ^[a-z0-9-]+$ && -f incoming/$lane/check.txt ]] || continue
     [[ " $skip " == *" $lane "* ]] && continue
     tree=$(git rev-parse "HEAD:incoming/$lane") || continue
-    grep -qxF "$lane $tree" "$STATE" && continue
+    cat "$STATE" "$STATE.new" | grep -qxF "$lane $tree" && continue
     rank=99 i=0
     for d in $first; do i=$((i + 1)); [[ $d == "$lane" ]] && rank=$i; done
     echo "$rank $(find "incoming/$lane" -name '*.lean' | grep -c .) $lane $tree"
@@ -117,7 +118,7 @@ build() { # LANE TREE SECONDS
     if ((code == 1)) && [[ -z $bad ]]; then second "$lane" 1800; fi
     if ((code)); then echo "--- modules that failed"; sed -nE 's/^✖ \[[0-9/]+\] [A-Za-z]+ ([^ :]+).*/\1/p' "$tmp/full.log" | sort -u; fi
   } > "$log"
-  echo "$lane $tree" >> "$STATE"
+  echo "$lane $tree" >> "$STATE.new"
   echo "== $lane: $(sed -n 2,4p "$log" | tr '\n' ' ')"
   # Back to main: changed files are restored, new ones are moved out of the tree.
   git checkout -q -- GroupApproximation GroupApproximation.lean

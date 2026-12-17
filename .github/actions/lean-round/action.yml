@@ -17,3 +17,6 @@ runs:
         path: ${{ runner.temp }}/lean-check-logs/${{ inputs.number }}
         if-no-files-found: ignore
         retention-days: 14
+    # The logs are handed out: now these states count as built.
+    - shell: bash
+      run: if [[ -s "$STATE.new" ]]; then cat "$STATE.new" >> "$STATE"; echo -n > "$STATE.new"; fi
