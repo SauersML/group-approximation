@@ -1,4 +1,4 @@
-import GroupApproximation.Aspherical.Interface
+import GroupApproximation.Aspherical.SphereStatement
 
 /-!
 # Part D: a flag sphere that contains the doubled complex as a full subcomplex
@@ -192,7 +192,8 @@ variable {p q}
 theorem down_mem (hpq : H.Adj p q) {y : Option U → ℝ} (hy : y ∈ CliqueCone (subdiv H p q)) :
     down p q y ∈ CliqueCone H := by
   obtain ⟨h0, hc⟩ := hy
-  have aux : ∀ u v, (u = p ∨ u = q) → u ≠ v → ¬ H.Adj u v → down p q y u = 0 ∨ down p q y v = 0 := by
+  have aux : ∀ u v, (u = p ∨ u = q) → u ≠ v → ¬ H.Adj u v →
+      down p q y u = 0 ∨ down p q y v = 0 := by
     intro u v hu huv hadj
     have hv : ¬ (v = p ∨ v = q) := by
       rintro (rfl | rfl) <;> rcases hu with rfl | rfl

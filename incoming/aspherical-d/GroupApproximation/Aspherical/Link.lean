@@ -1,4 +1,4 @@
-import GroupApproximation.Aspherical.Interface
+import GroupApproximation.Aspherical.SphereStatement
 
 /-!
 # Part D: the links of a complete fan
