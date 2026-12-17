@@ -7,7 +7,7 @@ artifacts: [research/artifacts/drafts-1217/gem-ten-rotations-cannot-obey-four-ho
 distinct_from:
   gem-fair-bundles-double-in-the-hotel: "The same fair bundles and the same doubling. There the statement is about a sequence of imitations of a group. Here it is about ten orthogonal matrices and finitely many equations, with one error that does not depend on the dimension, and the central sign flip is replaced by the number -1."
 ---
-**Status.** A written proof exists. One reader went through it line by line and found it correct; a second compared it step by step with a longer draft and found no step lost. Both knew versions before it, so a fresh reader is still missing. It is in `research/artifacts/drafts-1217/gem-ten-rotations-cannot-obey-four-hotel-rules-draft.md`, about 2.5 pages by its length, and a third of a page more for the step to groups. Hence no route.
+**Status.** Proved, see the route `gem-ten-rotations-cannot-obey-four-hotel-rules-proof`. Three AI agents of the project have read the proof line by line and found it correct; one of them had not known any earlier version. No human expert has read it. The text is about 2.5 pages by its length, and a third of a page more for the step to groups.
 
 **Statement.** Take ten letters: `S = (f, f', i, z, f_+, f'_+, i_+, z_+)`, `x` and `b`. For `s = f, f', i, z` the letter `s_+` is in `S`; for `s = t_+` with `t` one of these four, `s_+` is the word `i f s f i`. Put `a = f'f`, `s_0 = s_+ a s_+ a^-1`, `s_k = a^k s_0 a^-k` and `z' = f z_0 f`. There is a number `delta > 0` such that for no `d` there are ten orthogonal `d x d` matrices for which these equations hold up to `delta` in the operator norm, for all `s, t` in `S` and all different `j, k` in `0, ..., 999`:
 1. `s_k s_k = 1` and `(s_+ s_k)^2 = 1`;
@@ -15,7 +15,7 @@ distinct_from:
 3. `s_k` commutes with `x` and with `z'`, and `z' x = - x z'`;
 4. `(a^k b) s (a^k b)^-1 = s_k`.
 
-**Why it matters.** The moves of an infinite hotel satisfy the four rules, with a central sign flip `c`, not `1`, in place of `-1`. So the group of ten generators in the draft is not MF, if the proof is right. That non-MF groups exist is known. Only the way is meant to be short. The proof uses nothing about the hotel except the four rules and the lengths of the words.
+**Why it matters.** The moves of an infinite hotel satisfy the four rules, with a central sign flip `c`, not `1`, in place of `-1`. So the group of ten generators in the text is not MF. That non-MF groups exist is known. Only the way is meant to be short. The proof uses nothing about the hotel except the four rules and the lengths of the words.
 
 **The proof in five lines.**
 1. A finite list `Z` of `d x d` matrices is *fair* if the sum of `<u,r>^2` over `u` in `Z` is at most `|r|^2` for all `r`. Then its size `|Z|^2` is at most `d^2`. Words act by `g.u = g u g^-1`. The matrix `1` is not moved at all, so there are fair lists that `S` hardly moves. Take one of almost the largest size.

@@ -1,4 +1,4 @@
-**Status.** This is the draft of the claim, no route. One reader went through it line by line and found it correct; a second compared it step by step with the longer draft that it replaces and found no step lost. Both knew versions before it, so a fresh reader is still missing.
+**Status.** The complete proof, read by three AI agents of the project; see `gem-ten-rotations-cannot-obey-four-hotel-rules-proof`. No human expert has read it.
 
 # A bed for three cats: a hotel that fits into no finite space
 
@@ -50,9 +50,11 @@ Room k looks like the whole hotel: move Y' by a^k b backwards. This gives a fair
 
 ---
 **Box for grown-ups: the group G of the ten moves is not MF.** Let c in G be the move that turns the coin: c = z'x z'^-1 x^-1, cc = 1, c is not 1 and commutes with G. Let unitary matrices g^ be given for g in G, along a sequence of dimensions, with
-||g^h^ - (gh)^|| -> 0 for all g, h. *We show c^ -> 1.* Read unitary matrices as rotations of a real space of twice the dimension. 1^1^ - 1^ -> 0, so 1^ -> 1 and c^c^ -> 1. In suitable axes c^
+||g^h^ - (gh)^|| -> 0 for all g, h. *We show c^ -> 1.* If G were MF, there would be such g^ for which c^ does not tend to 1. Read unitary matrices as rotations of a real space of twice the dimension. 1^1^ - 1^ -> 0, so 1^ -> 1 and c^c^ -> 1. In suitable axes c^
 consists of turns in separate planes and of factors 1 or -1 on separate lines. Done twice it is nearly nothing, so each turn is nearly no turn or nearly a half turn. Let V be the span of the planes and lines where c^ is
 near -1, and p the projection to V. Then c^ - (1 - 2p) -> 0. If c^ does not tend to 1, V is not {0} for infinitely many terms; keep these. As c commutes with G, g^p - pg^ -> 0. So T = pg^ on V has T*T -> 1, and T (T*T)^(-1/2) is a rotation of V near g^. Take these for the ten moves. On V c^ is near -1. So all rules hold with errors that tend to 0, against the theorem. QED
 
 ---
 **Quoted without proof.** In sections 1 to 5 nothing. In the box the normal form of a rotation (turns in separate planes, factors 1 and -1 on separate lines), and that T (T*T)^(-1/2) is a rotation if T*T is near 1.
+
+**Help for reading, not a part of the proof.** A word in the ten moves gets the product of the rotations, and a move that is undone gets its rotation backwards. In section 4, (5) is used with M^m u in place of u. In section 5 the moved copies of Z in the average are moved by words in the moves of O, so room k does not hear it.
