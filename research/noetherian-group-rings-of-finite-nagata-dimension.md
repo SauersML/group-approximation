@@ -5,10 +5,10 @@ kind: claim
 title: A group with Noetherian group ring, all of whose subgroups have finite Assouad-Nagata dimension, is virtually polycyclic
 ---
 
-**Status (16 December 2026).** Written proof below, read only by its author; no second reader yet. It rests on a preprint, see "What this builds on".
+**Status (16 December 2026).** Written proof below, read line by line and found correct by ga-arithmetic. Theorem 1 and the corollary rest on a preprint, Theorem 2 does not; see "What this builds on".
 The general question is open: `noetherian-group-rings-come-from-polycyclic-groups`.
 
-**Theorem 1.** *Let `k` be a field of characteristic 0 and `kG` right Noetherian (this holds if `ZG` is right Noetherian). Suppose that every subgroup
+**Theorem 1.** *Let `k` be a field of characteristic 0 and `kG` right Noetherian (for `k = Q` this holds if `ZG` is right Noetherian). Suppose that every subgroup
 of `G`, with its own word metric, has finite Assouad-Nagata dimension. Then `G` is virtually polycyclic.*
 
 **Theorem 2 (what the proof needs).** *Let `k` be a field and `kG` right Noetherian. Suppose that every infinite subgroup of `G` has a
@@ -23,7 +23,7 @@ The condition in Theorem 2 holds if every subgroup of `G` has Shalom's property 
 dimension, or of finite asymptotic dimension in characteristic 0, contains an infinite finitely generated amenable group without property `H_FD`.
 
 **Corollary.** *An infinite torsion group, or an infinite simple group, whose group algebra over some field is Noetherian has infinite Assouad-Nagata dimension.*
-(It is finitely generated and amenable by Kropholler and Lorensen; then apply Erschler and Mitrofanov.)
+(It is finitely generated and amenable by Kropholler and Lorensen; then apply Corollaries 1.2 and 1.3 of Erschler and Mitrofanov.)
 
 ## Proof
 
@@ -58,7 +58,7 @@ Hence some `G_r` with `r <= asdim G` has `cd_k(G_r) = 0`, and such a group is fi
 ## Remarks
 
 - *Where finite dimension enters.* The Krull dimension of a Noetherian ring always exists, but it can be an infinite ordinal. Then (b) only shows that `κ` increases along
-  the chain, which is no contradiction. The missing case: a residually finite group with Noetherian group ring and virtually polycyclic quotients of unbounded Hirsch length.
+  the chain, which is no contradiction. The missing case leads to a residually finite section of `G` with Noetherian group ring and virtually polycyclic quotients of unbounded Hirsch length.
 - *Why all subgroups.* Asymptotic dimension passes to subgroups. For Assouad-Nagata dimension this is not clear, because a subgroup can be distorted.
   We do not know whether Theorem 1 holds if only `G` itself has finite Assouad-Nagata dimension.
 - *In characteristic `p`* part (a) is not available: see "Checks" on the page of the dimension theorem. Part (b) is.
@@ -70,6 +70,6 @@ Hence some `G_r` with `r <= asdim G` has `cd_k(G_r) = 0`, and such a group is fi
   Assouad-Nagata dimension have `H_FD`. They ask whether such groups are elementary amenable; a yes would also give Theorem 1.
 - Y. Shalom, Acta Math. 192 (2004), Theorem 4.3.1, quoted from that preprint.
 - P. H. Kropholler and K. Lorensen, arXiv:1901.10001, Corollary B.
-- S. P. Fisher, arXiv:2112.00397, addendum: locally indicable groups of finite cohomological dimension with Noetherian group ring are poly-`Z`. Theorem 2 follows the same chain; what is
+- S. P. Fisher, *Improved algebraic fibrings*, arXiv:2112.00397, Corollary 8.3 in the addendum: a locally indicable group of finite cohomological dimension with Noetherian `ZG` is poly-`Z`. The step from `cd(G)` to a smaller `cd(H)` is there taken from Fel'dman. Theorem 2 follows the same chain; what is
   different is where the bound on its length comes from.
 - J. P. Bell, K. A. Brown and J. T. Stafford, arXiv:2507.23730, section 4: Krull dimension as an induction parameter for this question.

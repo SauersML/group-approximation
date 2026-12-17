@@ -5,8 +5,8 @@ kind: claim
 title: The rational homological dimension of an amenable group is at most its asymptotic dimension
 ---
 
-**Status (16 December 2026).** Complete written proof below, read only by its author. No second reader yet, so there is no
-route file. We found no earlier statement in two web searches. The method is not new: see "What this builds on".
+**Status (16 December 2026).** Complete written proof below, read line by line and found correct by ga-arithmetic, and read and found correct by qi-reader-3. For trivial coefficients the theorem is short from print, see "What this builds on"; for arbitrary
+coefficients we found it nowhere. The inequality itself was proposed before, see "Where the question comes from". The method is not new: see "What this builds on".
 
 **Theorem.** *Let `G` be a countable amenable group with `asdim G <= n`, and let `k` be a field of characteristic 0. Then
 `H_j(G; M) = 0` for every `kG`-module `M` and every `j > n`. In short, `hd_k(G) <= asdim G`.*
@@ -16,8 +16,12 @@ route file. We found no earlier statement in two web searches. The method is not
 **Corollary 1.** *Let `G` be amenable of type `FP_∞` over `k` with `asdim G = n` finite. Then `k` has a resolution of length at most
 `n` by finitely generated projective `kG`-modules. In particular `cd_k(G) <= n`.*
 
-**Corollary 2.** *Let `kG` be right Noetherian, `char k = 0`, and `asdim G = n` finite. Then the global dimension of `kG` is at most
+**Corollary 2.** *Let `kG` be right Noetherian, `char k = 0`, and `asdim G = n` finite. (Then `G` is amenable, by Kropholler and Lorensen, arXiv:1901.10001, Corollary B.) Then the global dimension of `kG` is at most
 `n`, and `cd_k(H) <= n` for every subgroup `H` of `G`.*
+
+**Corollary 3.** *For every countable elementary amenable group, `asdim G = hd_Q(G) = h(G)`, the Hirsch length.* See `elementary-amenable-asdim-equals-hirsch-length`; observed by ga-arithmetic.
+
+**Corollary 4.** *Every countable amenable group has `cd_Q(G) <= asdim G + 1`.* For countable groups `cd_Q <= hd_Q + 1` (Bieri). The additive group of the rational numbers shows that the 1 is needed.
 
 Why it is useful. Type `FP_∞` alone does not give finite dimension: Thompson's group `F` is torsion-free of type `F_∞` and has infinite
 cohomological dimension. The usual way out is Kropholler's class of groups that act on finite-dimensional contractible complexes.
@@ -84,8 +88,15 @@ A subgroup `H` has `asdim H <= n`, is amenable, and `kH` is right Noetherian bec
   nothing on `F`, whose asymptotic dimension is infinite.
 - `noetherian-group-rings-of-finite-nagata-dimension`: the use for which it was made.
 
+## Where the question comes from
+
+A. Engel and M. Marcinkowski, *Burghelea conjecture and asymptotic dimension of groups*, arXiv:1610.10076. Their Conjecture 3.16 says that `hd_Q(G)` is finite if `asdim G` is finite, and Remark 3.17 proposes the inequality `hd_Q(G) <= asdim G`, for all discrete groups.
+They quote Dranishnikov: `cd(G) <= asdim G` if `G` is finitely presented and `BG` is finitely dominated. The page proves their inequality for countable amenable groups.
+
 ## What this builds on
 
+- *The case of trivial coefficients.* C. Bönicke, C. Dell'Aiera, J. Gabe and R. Willett, arXiv:2104.05885, Corollary 5.7: uniformly finite homology of a space of bounded geometry vanishes above its asymptotic dimension. For a countable group it is `H_n(G; l^∞(G, Z))`. With the retraction by the mean (Blank and Diana,
+  arXiv:1309.6097, Proposition 3.1) this gives `H_n(G; Q) = 0` for amenable `G` and `n > asdim G`. Step 2 above is the same vanishing with coefficients in any module `M`, and Step 3 the same retraction. The gain is the full homological dimension: `BS(1,2)` has `hd_Q = 2` but `H_2(G; Q) = 0`.
 - Y. Shalom, Acta Math. 192 (2004), and R. Sauer, *Homological invariants and quasi-isometry*, arXiv:math/0312129: the invariant mean as a
   retraction of bounded functions, used to compare homological dimensions of amenable groups under uniform embeddings.
 - J. Block and S. Weinberger: uniformly finite homology. M. Blank and F. Diana, arXiv:1309.6097: ordinary homology of an amenable group inside
@@ -94,5 +105,5 @@ A subgroup `H` has `asdim H <= n`, is amenable, and `kH` is right Noetherian bec
 
 ## Next question
 
-Is `hd_Q(G) <= asdim G` true for every countable group? Step 2 needs no hypothesis. A group of finite asymptotic dimension has property A, but this gives only almost
+Is `hd_Q(G) <= asdim G` true for every countable group? This is the question of Engel and Marcinkowski. Step 2 needs no hypothesis. A group of finite asymptotic dimension has property A, but this gives only almost
 invariant functions with values in `l^1(G)`, and no retraction of `B` onto the constants.
