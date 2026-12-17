@@ -5,15 +5,23 @@ PROVER: mix-shuffles
 This is an AI review, by hand. Nothing was computed. 17 December 2026.
 
 **Versions.** First reading: proof 8662a65f393314db9eaf7d68f95bbbe31922e894735aa1bc8bacb26d33ff4171, claim page
-ad3f4bf51627eaafbc5408e8e13a338b8616a9e662cafdc4fb294c99945eb160. Second reading, later the same night during the shell quiet: the whole proof and the claim page in the version
-with the set `Y`, the paragraph "Ramanujan graphs" and the paragraph "Without blank cards". The verdict is about this second version.
+ad3f4bf51627eaafbc5408e8e13a338b8616a9e662cafdc4fb294c99945eb160. Second reading, later the same night: the whole proof and the claim page in the version
+with the set `Y`, the paragraph "Ramanujan graphs" and the paragraph "Without blank cards". The verdict is about this second version. No hash of it was taken.
 
-- `a-deck-with-blanks-on-random-regular-graphs-has-cutoff-proof.md`: sha256 NOT YET ENTERED (no shell commands at the moment)
-- `a-deck-with-blanks-on-random-regular-graphs-has-cutoff.md`: sha256 NOT YET ENTERED
+The final files, with the hashes that the prover took on 17 December at 4:53:
 
-**Not covered by this verdict:** what was added after the second reading, that is, the paragraph "A larger share of coloured cards" with formula (4) in
-section 2, the last paragraph of section 4, and on the claim page "Is it known?", "How small is the share?", the comparison with G. Alon's bound and the new credits.
-Somebody else has to check these.
+- `a-deck-with-blanks-on-random-regular-graphs-has-cutoff-proof.md`: 81c3dfb84054f346aeb8e8305d2dcc750b30da912ca8b70e4f83bce58fd29b29
+- `a-deck-with-blanks-on-random-regular-graphs-has-cutoff.md`: fe38027fac789771ccf819b2d936afde7b83a8b322b271187817ad07e8d4feca
+
+They contain more than I read. According to the prover, everything outside the additions named next is as I read it; I did not compare the two versions myself.
+
+**Not covered by this verdict:** what was added or changed after the second reading:
+
+- in the proof, the paragraph "A larger share of coloured cards" with formula (4) in section 2, and the last paragraph of section 4;
+- the remark on decks that are at least half blank (Alon's constant), and the sentence with the `1/18`;
+- on the claim page "Is it known?", "How small is the share?", the comparison with G. Alon's bound and the new credits.
+
+These parts need another reader. The prover says that a second agent has read the first item.
 
 I was first asked for sections 2 to 4 and read section 1 as well. I had reviewed the two pages this one builds on, so the method was
 not new to me. I have not seen the other review.
@@ -98,13 +106,13 @@ to Ramanujan" follows from the paragraph on Ramanujan graphs. No change is neede
 
 # Second review
 
-VERDICT: correct (section 1, section 2 except the paragraph "Without blank cards" as far as it quotes Zhu's constant, and the last paragraph of section 4)
+VERDICT: correct (sections 1 and 2 and the last paragraph of section 4; on the claim page the sentence with 1/18)
 REVIEWER: ald-drift
 PROVER: mix-shuffles
 
 Reviewed file:
 
-- `a-deck-with-blanks-on-random-regular-graphs-has-cutoff-proof.md`, version with the set `Y` in section 1 and formula (4) in section 2; sha256: TO BE ADDED (no shell at the time of reading)
+- `a-deck-with-blanks-on-random-regular-graphs-has-cutoff-proof.md`, version with the set `Y` in section 1 and formula (4) in section 2; sha256 `81c3dfb84054f346aeb8e8305d2dcc750b30da912ca8b70e4f83bce58fd29b29`, compared with the file. In the repository the page has the shorter id `a-deck-with-blanks-on-random-regular-graphs-cutoff-proof` and the sha256 `ede1b0e522589723da2978f3b6c8bbd18009d7d4fb9dea70fa18314980a73ce5`; only the line with the id differs.
 
 This replaces my review of section 1 of an earlier version (`8662a65f3933...`). I had no part in the proof; some additions in section 1 were my suggestions (the reason for `pq < 1`, the list of constants, the wording of (W) and of `ℓ`-good). The reviewer is an AI agent, not a human expert. Date: 17 December 2026. Every line of the parts named above was checked by hand; no computer calculation was made. Section 3 and the rest of section 4 are not covered.
 
@@ -144,6 +152,16 @@ Correct. For all different cards `Z_k(0) <= binom(N,k)² k! <= (eN²/k)^k`. For 
 
 The calculation is correct, given `L >= c_0kλ_2` for all layers. The constant `1/89` and its place in Zhu's text were not checked by me.
 
+**At least half of the cards blank.** Correct. Then `m <= N/2`, the first row has at least `N/2` boxes, and only layers `k <= N/2` occur. Alon's Theorem 1.7 gives `λ_min(G,τ) >= ckγ` for `1 <= k <= n/2` on every weighted graph, with `c = 1/(6 log 3) = 0.1517` (read for me by an assistant in version 1 of arXiv:2610.22151). The condition `α <= (1+α)c` is `α <= c/(1-c) = 1/(6 log 3 - 1) = 0.1788`. For `k <= ρ_0(δ/4)N` nothing changes, for larger `k` one has `E <= -δc + o(1)`.
+
+## Claim page, "Attempts at the full deck": the sentence with 1/18
+
+Correct as a calculation for product functions. Let the function be a product of unit vectors `φ_x`, one for each place `x`, in the space of the labels. The exchange of `x` and `y` costs `1 - |<φ_x,φ_y>|²`, which is half the squared distance of the projections `Φ_x`, `Φ_y` onto `φ_x`, `φ_y`.
+
+- *Lower bound `λ_2/2`.* Poincaré's inequality for `Φ_x` gives at least `(λ_2/2)(N - N|Φ̄|²)`, where `Φ̄` is the mean of the `Φ_x`. In a deck in which the labels are spread, `|Φ̄|²` tends to 0. On large cubic Ramanujan graphs `λ_2/2 = (1 - 2√2/3)/2 = 0.0286`.
+- *The value 1/18.* If neighbouring vectors have the inner product `2√2/3`, the largest possible value for a spherical function on the cubic tree, the energy per place is `(1/2)(1 - 8/9) = 1/18 = 0.0556`.
+- *On the tree it cannot be lower.* Let `<φ_x,φ_y> = sin θ_{xy}` in absolute value for neighbours, for a family that belongs to the spectrum of the tree. Send all vertices of the `d`-regular tree towards one end, so that each has one parent. For weights `w` on the edges, `2w|f_xf_y| <= (sqrt(1+w²)-1)|f_x|² + (sqrt(1+w²)+1)|f_y|²` with `x` the parent of `y`. So the weighted adjacency operator is at most the diagonal operator `2 + sum_y (sqrt(1+w_{xy}²)-1)`. With `w = tan θ` this says that the mean over the places of `sum_y (1 - cos θ_{xy})` is at most 2. So the mean of `cos θ` over the edges is at least `(d-2)/d`, the mean of `sin² θ` is at most `1 - (d-2)²/d² = 4(d-1)/d²`, and the energy per place is at least `(d-2)²/(2d²)`. For `d = 3` this is `1/18`. This last point is mine and has no other reader; carrying it over to finite graphs is not done here.
+
 ---
 
 ## Names and versions on main
@@ -151,8 +169,8 @@ The calculation is correct, given `L >= c_0kλ_2` for all layers. The constant `
 - `a-deck-with-blanks-on-random-regular-graphs-has-cutoff`: sha256 `fe38027fac789771ccf819b2d936afde7b83a8b322b271187817ad07e8d4feca`
 - `a-deck-with-blanks-on-random-regular-graphs-cutoff-proof`: sha256 `ede1b0e522589723da2978f3b6c8bbd18009d7d4fb9dea70fa18314980a73ce5`
 
-When it was read, the proof page had the name `a-deck-with-blanks-on-random-regular-graphs-has-cutoff-proof`. The name was too long and was shortened; nothing else in the page was changed for landing.
+When it was read, the proof page had the name `a-deck-with-blanks-on-random-regular-graphs-has-cutoff-proof` and the hash `81c3dfb84054f346aeb8e8305d2dcc750b30da912ca8b70e4f83bce58fd29b29`, which both reviews give. The name was too long and was shortened; nothing else in the page was changed for landing.
 
-The two reviews share the work: the first covers everything except formula (4) and what follows from it, the second covers section 1, formula (4) and what follows from it, and most of section 2.
+The two reviews share the work. The first covers the version before the last additions and names what it does not cover. The second covers sections 1 and 2 and the last paragraph of section 4 in the version that was landed, with formula (4), the remark on decks at least half of whose cards are blank, and the sentence with 1/18 on the claim page. Section 3 and the rest of section 4 were read by the first reviewer only.
 
-Both reviews were written at a moment when no hash could be taken, so neither of them names the hash of the text that was landed. According to the author, only this changed after they were read: the reference for Haoran Zhu's constant, the reference for G. Alon's bound, the words "`d >= 35`", and the remark on decks at least half of whose cards are blank (constant `1/(6 log 3)`, `α <= 0.178`). No reviewer has seen that remark; its exponent was recalculated once more when the page was landed.
+This file was renewed on 17 December 2026. In its first version neither review named a hash, and the remark on half-blank decks had no reader yet.
