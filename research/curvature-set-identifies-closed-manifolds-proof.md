@@ -117,11 +117,11 @@ For `m = 3` (`k = 2, 3`) the difference is at least `5k - k(k-1)/2 = 9, 12`, and
 
 ## 5. Attacks made on it
 
-1. *Dimensions 4 and 3.* The count gives 20 equations for 40 unknowns at `n = 4`, so the method stops where it should; in dimension 3 there are different homogeneous metrics with the same curvature tensor.
+1. *Dimensions 4 and 3.* The count gives 20 equations for 40 unknowns at `n = 4`, so the method stops where it should; in dimension 3 there are different homogeneous metrics with the same curvature tensor (source on the page of the claim).
 2. *Folds.* `f` is not assumed to be an immersion anywhere. A fold would need `df` singular at a limit of points where it is orthogonal.
 3. *Constant curvature, curvature homogeneous spaces.* Excluded, as their tensors do not separate points.
 4. *A second universal solution of `L = 0`.* Excluded by the explicit example, by hand and by machine.
 
 ## 6. Known before
 
-R. S. Kulkarni (*Curvature and metric*, 1970) and S.-T. Yau (*Curvature preserving diffeomorphisms*, 1974): a *diffeomorphism* that preserves sectional curvature is an isometry in most cases. Here no map is given, only the set of tensors. Both are quoted from search excerpts and from memory.
+With all derivatives of the curvature the statement is classical (Cartan's equivalence method; Olver 1995, Theorem 14.30). R. S. Kulkarni (*Curvature and metric*, 1970) and S.-T. Yau (*Curvature preserving diffeomorphisms*, 1974) study a given *diffeomorphism* that preserves sectional curvature through its own differential. Here no map is given, only the set of tensors, and the matching isometries of tangent spaces are not assumed to be the differential of `f`. Details and how far we know these sources: see the page of the claim.

@@ -43,8 +43,10 @@ There are only countably many closed manifolds up to diffeomorphism. Take the ne
 - **Some conditions say nothing.** Every closed manifold of dimension at least 3 has a metric of negative Ricci curvature (J. Lohkamp, *Metrics of negative Ricci curvature*, Ann. of Math. 1994).
 - **Only one direction can hold.** Finite covers can satisfy a condition that the base does not: for positive scalar curvature see https://arxiv.org/abs/2506.13885.
 - **Conditions that survive surgery** are a different, coarser kind: S. Hoelzel, *Surgery stable curvature conditions*, https://arxiv.org/abs/1303.6531.
+- **Classes of metrics given by sets of tensors** are discussed as such by M. Gromov, *Sign and geometric meaning of curvature* (1991), near the end, for `O(n)`-invariant convex cones. Seen in excerpts only; there we saw no question about which classes of manifolds arise.
+- **Exactly equal data with derivatives** are classical: see `curvature-jets-identify-closed-manifolds`.
 - **Without compactness** the topology disappears: https://arxiv.org/abs/1009.2912.
-- *The check of 16 December 2026:* six web searches, read in excerpts only, for the statement, for the question, and for the same thing in the language of local rules and of weak limits; titles in OpenAI's list of preprints. The first two items above are quoted from memory. arXiv itself was not searched. *A second check on 17 December 2026,* with about sixty web searches in all: nobody was found who asked the question. The credits it brought are on the pages for the single theorems.
+- *The check of 16 December 2026:* six web searches, read in excerpts only, for the statement, for the question, and for the same thing in the language of local rules and of weak limits; titles in OpenAI's list of preprints. The first two items above are quoted from memory. A second round on 17 December, web and DataCite, found nobody who asked the question. arXiv's own search is still to come.
 
 ## What we can prove
 

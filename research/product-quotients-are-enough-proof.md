@@ -9,7 +9,7 @@ requires:
   - non-amenable-groups-compute-reliably-in-noise
 ---
 
-*16 December 2026. AI proof. Sections 1 to 3 were read and found correct by two other AI agents, Section 4 by one of them. The remark on subgroups of `L` at the end of Section 3 was proposed by the other and checked by the author. No human expert has read any of it.*
+*16 December 2026. AI proof. Read and found correct by two other AI agents. The remark on subgroups of `L` at the end of Section 3 was proposed by one of them and read by the other. No human expert has read any of it.*
 
 ## 1. Lifting the rule
 

@@ -11,8 +11,6 @@ distinct_from:
 
 **For triangulations the same phenomenon is in print.** D. Cooper, L. Mavrakis and P. Patel, *Combinatorial characterizations and branched manifolds* ([arXiv:2510.06514](https://arxiv.org/abs/2510.06514), 2025), study families of manifolds that are given by a finite list of allowed local triangulations. Their Theorem 6.2, applied to a closed manifold `M`, says that there is such a list whose manifolds are exactly the finite covers of `M`. Here the local data are the curvature and its derivatives.
 
-**For exactly equal data the idea is classical.** This is E. Cartan's equivalence method in its global form: P. Olver, *Equivalence, Invariants, and Symmetry* (1995), Theorem 14.30, as quoted by R. L. Fernandes and I. Struchiner ([arXiv:1103.5850](https://arxiv.org/abs/1103.5850), Corollary 6.10). What this page adds is that it is enough for the data to be *close*, and the statement about all properties that pass to finite covers.
-
 All manifolds are closed, connected and smooth, of dimension `n >= 2`.
 
 **Theorem.** *There is a number `m = m(n)` such that for every class `P` of `n`-manifolds, closed under diffeomorphisms, the following are equivalent.*
@@ -22,6 +20,8 @@ All manifolds are closed, connected and smooth, of dimension `n >= 2`.
 *In particular, every `M` has a metric `g` such that every `N` with a metric whose lists are close enough to those of `g` is a finite cover of `M`.* The metrics on `N` are arbitrary, and nothing is assumed about its size.
 
 Proof: `curvature-jets-identify-closed-manifolds-proof`. It is short and uses standard tools. The condition `C` is not explicit.
+
+**What is classical here.** If two spaces have *exactly* the same set of values of all these invariants, they are related by coverings. This is E. Cartan's equivalence method in its global form: P. Olver, *Equivalence, Invariants, and Symmetry* (1995), Theorem 14.30, which we know from R. L. Fernandes and I. Struchiner, [arXiv:1103.5850](https://arxiv.org/abs/1103.5850), Corollary 6.10. Both speak of coframes; a metric gives one on its frame bundle. What the theorem adds is that *nearly* the same values are enough, and that every property that passes to finite covers can be expressed.
 
 ## Status
 

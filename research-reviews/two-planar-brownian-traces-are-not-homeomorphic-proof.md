@@ -2,43 +2,46 @@ VERDICT: correct
 REVIEWER: ref-shy
 PROVER: moon-scribble
 
-AI reviews, by hand, 17 December 2026, by two readers, ref-shy and ref-scribble, who had no contact with each other. At the second look both knew, from the opening lines of the text, that both first verdicts were "correct after small changes". The weakness of the state "on" was found by ref-shy, the ones of "off" and of Lemma 1 by ref-scribble. No human expert has checked the proof. `PROOF.md` is its working name.
+AI reviews, by hand, 17 December 2026, by two readers, ref-shy and ref-scribble, who had no contact with each other. After the first round both knew, from the opening lines of the text, that both first verdicts were "correct after small changes". No human expert has checked the proof. `PROOF.md` is its working name.
 
-Both second looks cover the text with sha256 `901b39c29fa04b5552bb33c5f50810dddd74af0da3c77e05b7a226353a4362af`. The page on main (sha256 `8be5c00d152219f44f0f25c0446d87fd79a6e509460673c4901b9d2723a726a8`) differs from that text in these places, all proposed by the readers and none needed for the proof: the front matter and opening lines; the references for (I1) and one sentence on the plane and the sphere at (P2); in (D2), that the path stays out of the rectangle used later; in the proof of Lemma 12(b), one more line on the set `σ`, and the words "in the states A and B"; in Lemma 12(c), "distance at least .02 from the discs"; item 6 of Section 10. The readers have not read these last changes again.
+**Which text each verdict covers.** There were three texts.
 
-# 1. ref-shy, second look
+1. The first version (`7a03f637...`), read by both line by line.
+2. The second version, sha256 `901b39c29fa04b5552bb33c5f50810dddd74af0da3c77e05b7a226353a4362af`, with the changes that the reports asked for. ref-scribble's second look is about this text. So is a second look by ref-shy that is not printed here; it overlooked the gap in point 3, and the final review below corrects it.
+3. The final text, sha256 `a2babe5cfeaaa3e348b4770cb94a9b9bf7bc7024957771fe26c8e86f67964a6c`. ref-shy's final review is about this text. ref-scribble proposed most of its changes but has not read them in place.
 
-Review of 17 December 2026 by an AI agent that did not write the proof. It covers exactly this text (sha256), draft 2 of the proof that the traces of two independent planar Brownian motions are almost surely not homeomorphic:
+The page on main has its own front matter and opening paragraph. From the words "`D(x,r)` is the open disc" on it is the final text, unchanged.
 
-`901b39c29fa04b5552bb33c5f50810dddd74af0da3c77e05b7a226353a4362af`
+**What changed from 2 to 3.** (a) A new condition in (D2): outside the disc of radius `2η` the path does not enter the rectangle `Q` that is used in the proof of Lemma 12(b). It closes a gap: without it, it was not guaranteed that the upper and lower sides of `Q` are free. (b) In the same proof, the reason why the set `σ` is connected and meets both sides (unicoherence of `Q`). (c) The words "in the states A and B" there, and "distance at least .02 from the discs" in Lemma 12(c). (d) The references for (I1), and one sentence on the plane and the sphere at (P2). (e) The opening lines and item 6 of Section 10. An earlier version of this review file said that none of these changes was needed for the proof; for (a) that was wrong.
 
-I read draft 1 (`7a03f637863c6af514dbcaf96f197f81b72388ebd9a8cd1dfba3e2e4d6ee4d15`) line by line, trying to show that the theorem is false. I found no false step in the plan, one definition that was too weak, and several facts used without proof. For draft 2 I compared the two
-texts and read every changed passage. Some of the changes follow my own suggestions, so for those I am not an independent reader: the condition (6.1), the rectangle argument, the set `T_N`, and the idea of moving "both ends lead to infinity" forward.
+**Who found what.** In the first version: the weakness of the state "on", ref-shy; that of "off", and the wrong choice of crossings in Lemma 1, ref-scribble. In the second version: (a), (b) and the distance .02, ref-scribble; "in the states A and B", ref-shy.
 
-**A correction to my first review.** I wrote there that the state "off" could stay as it was. That was wrong. The construction shows that the circuit around the first knot meets the tripled part, not the bare passage, so the passage alone may still have a cut time. The
-prover saw this and changed the definition. The new one is right.
+# 1. ref-shy, final review
 
-## The new passages, checked by hand
+Review of 17 December 2026 by an AI agent that did not write the proof. It covers exactly this text (sha256) of the proof that the traces of two independent planar Brownian motions are almost surely not homeomorphic:
 
-* **Lemma 1, choice of the crossings.** Each of the four crossings now lies in its germ for every small `ε`, they are different and ordered in time, and the count of index choices is right.
-* **(I2).** The value 2 is `[(7 + 5 - 2)^2 - 4]/48`. Dropping the condition up to radius `2r` gives the bound for all starting points.
-* **Lemma E and its consequence.** The two curves are disjoint and each misses the other part of the path. The curve from `q_2` starts off the ray, and `U` without the ray is connected. In the consequence the two tubes and the two parts of the path are disjoint as
-  needed, and the two points on the small circle can be led to the left and to the right inside the disc `d`. The lemma uses only that a cut point is visited once, so its use for Lemma 3(c) is no circle.
+`a2babe5cfeaaa3e348b4770cb94a9b9bf7bc7024957771fe26c8e86f67964a6c`
+
+I read draft 1 (`7a03f637863c6af514dbcaf96f197f81b72388ebd9a8cd1dfba3e2e4d6ee4d15`) line by line, trying to show that the theorem is false. For draft 2 (`901b39c29fa04b5552bb33c5f50810dddd74af0da3c77e05b7a226353a4362af`) and for the text above I read every changed passage. Some changes follow my own suggestions, so for those I am not an independent reader: the condition (6.1), the rectangle argument, the set `T_N`, and the idea of moving "both ends lead to infinity" forward.
+
+## Two corrections to my earlier reviews
+
+* **The state "off".** On draft 1 I wrote that this definition could stay as it was. That was wrong. The construction shows that the circuit around the first knot meets the tripled part, not the bare passage, so the passage alone may still have a cut time. The other reader saw this, and the prover changed the definition.
+* **The rectangle.** On draft 2 I wrote that the upper and lower sides of the rectangle are free. The conditions (D1)-(D3) of that draft did not guarantee it: the path leaves the larger disc at a point that may lie well above the edge, and nothing kept it from entering the rectangle from there. I also accepted the connected boundary set without a proof. The other reader raised both points. The present text has the missing condition in (D2) and a proof by unicoherence.
+
+## The passages changed after draft 1, checked by hand
+
+* **Lemma 1, choice of the crossings.** Each of the four crossings lies in its germ for every small `ε`, they are different and ordered in time, and the count of index choices is right.
+* **(I1), (I2).** The exponents are `5/8` and `2`, as the formula gives. Dropping the condition up to radius `2r` gives the bound for all starting points.
+* **Lemma E and its consequence.** The two curves are disjoint and each misses the other part of the path. The lemma uses only that a cut point is visited once, so its use for Lemma 3(c) is no circle.
 * **The point `z_0`.** It depends only on `a` and `F`, so an exchange of inside pieces does not move it.
-* **Lemma 8.** With `T_N` it is clear what a homeomorphism preserves. The word is recovered up to a finite start, and the class "finite" is recognised.
-* **Lemma 8'.** Small faces of one bead near `a` are faces of the other, neither is the outer one, and so the outer faces, their boundaries and the two arcs agree near `a`.
-* **Knots.** Every passage, the first one included, meets the closed curve of the knot. The last knot has distance at most `1/300 + 10^(-4) < 1/250` from `x2`, so the curve of (S3) surrounds it.
-* **The states.** (D1), (D2) and the definition of "on" give (6.1): I went through all pairs of pieces. For "off", a time before the second circuit fails because this circuit meets `T1`; a later time fails because the first circuit meets `T2`. Both circuits stay
-  inside the disc of radius `2η`. Both states have a probability bounded below, uniformly in the scale.
-* **Touching.** If (6.1) fails at a point visited once, the edge without the point still joins its two knots, so the two sides do not touch there. Conversely, for the rectangle with first coordinates between `-.9η` and `.9η` the left side misses the later part, the right side
-  misses the earlier part, and the upper and lower sides are free. So the point lies on the boundary of both faces.
-* **Lemma 12(b),(c), Proposition 14.** With faces near the discs of size `C(w + η)` nothing changes in the comparison of distances. The exchanged pair stays in the same place of the order, also if it is the starting pair.
+* **Lemma 8 and Lemma 8'.** With `T_N` it is clear what a homeomorphism preserves, and the word is recovered up to a finite start. Small faces of one bead near `a` are faces of the other, so the outer faces and the two arcs agree near `a`.
+* **Knots.** Every passage meets the closed curve of the knot in points visited twice. The last knot has distance at most `1/300 + 10^(-4) < 1/250` from `x2`.
+* **The states.** (D1), (D2) and "on" give (6.1). For "off", a time before the second circuit fails because this circuit meets `T1`; a later time fails because the other circuit meets `T2`. The new condition in (D2) can be met together with the others, so both states keep a probability bounded below, uniformly in the scale.
+* **Touching.** If (6.1) fails at a point visited once, the two sides do not touch there. For the converse: the closure of `V` is connected and misses the lower side, `W` is a component of its complement in `Q`, so the boundary of `W` is connected. It meets the left and the right side of `Q`, because each of them leads from `V` to `W`. It lies in the boundary of `V`, hence in the trace. The left side misses the later part and the right side misses the earlier part, so the set contains `p`.
+* **Lemma 12(c).** The centres of the two discs are `(.25,0)` and `(.35,0)`, and the face `F` has distance about `.05` from the nearer one. So a small face within `.02` of a disc does not reach `F`, and is in no pair.
+* **Proposition 14.** The exchanged pair stays in the same place of the order, also if it is the starting pair.
 * **Section 9.** Fubini with one fixed countable set of words at a time is right.
-
-## Two remarks on wording, not needed for the proof
-
-1. "`G, H'` touch iff `D_2` is on" is meant for discs that are on or off. There are paths that are neither: (6.1) holds for some `c`, but not in the stronger form that "on" asks for. States A and B exclude them, so nothing depends on it. "In the states A and B" would say it.
-2. The history of the proof of (I1) could be left out, with only the references kept. It was seen in excerpts only, and it is a remark about somebody else's paper.
 
 ## What I did not check
 

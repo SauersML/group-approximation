@@ -56,4 +56,29 @@ diagrams without identities?* If yes, a realization functor exists. If some clos
 
 ## Attempts
 
-- None recorded yet. Work started on 16 December 2026.
+Nothing below is refereed. "Contractible" means equivalent to a point in Henry's weak model structure on `P+`.
+
+- **Choose the space of each cell freely, dimension by dimension: fails** (17 December 2026). To attach a cell of dimension `n+1` one needs
+  that the `(n-1)`-spheres given by pairs of parallel arrows do not depend on how the arrows are cut into pieces. What is already built up to
+  dimension `n` controls homotopy groups only up to degree `n-2`, one too few, so the induction is circular. A good test for every later
+  idea: the same argument would work with strict identities, where the conclusion is false. A proof has to use that boundaries are not identities.
+- **Strict functors and cones: enough for a point only** (17 December 2026). A strict functor given on generating cells extends to all
+  composites without any coherence. The cone is such a functor and shows that the terminal polygraph is contractible. For a space with
+  something in `pi_n`, a cone twisted by that class would have to send two cells side by side to their product in both orders, so strictly
+  it cannot exist. It would live if a functor that is lax for one composition, and strict for all others, is enough.
+- **A closed chain of interchange laws as counterexample: not found** (17 December 2026). For arrows of dimension at most three no
+  candidate remains, because diagrams in the plane whose pieces are disjoint in pairs can be pulled apart together. In dimension four there is
+  a candidate: three bars in space, each lying over the next in a circle. Each pair can be exchanged, the three cannot be separated at
+  once, and the six exchanges form a closed chain that no single law fills. In the simplest such diagram everything is contractible, so
+  the chain acts trivially. A counterexample needs such a chain inside a diagram that is itself not contractible, and in the cases we
+  looked at the chain could be moved into a contractible part.
+- **Use only contractible cells: open, our main road.** Polygraphs all of whose cells are contractible behave like spaces, by gluing. They
+  include all regular ones, and also cells such as whiskered ones that are not balls. The difficulty moves to composites: two contractible
+  cells one after the other can form a 2-sphere, for example from `a #_0 f` through a filler to `a' #_0 i`, where `i` goes from `f` to `f`. The
+  conjecture for spaces would follow from this statement: *in the free category on a fibrant polygraph with contractible cells, any two
+  parallel arrows of the same homotopy class are joined by an arrow.* Idea for a proof: replace a step from `w` to `w'` by two steps through a
+  fixed filler of their common boundary, so that each closed chain breaks into chains inside contractible parts.
+- **Reduce to homology: open.** Eilenberg-Mac Lane objects `K(A,n)` exist as strict categories, and a map from a cell `c` to one is an
+  `n`-cocycle on `c`. If the inclusion of the coboundaries `B^n(-;A)` into the cocycles `Z^n(-;A)`, as presheaves on plexes, is an
+  equivalence for all `A` and `n`, then the homology of `K(A,n)` in `P+` is the classical one, and Postnikov towers should give the conjecture.
+  The two differ exactly on the cells with cohomology in degree `n`, so this is the same wall seen from the side of algebra.
