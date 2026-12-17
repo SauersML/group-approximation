@@ -2,13 +2,14 @@
 rg: 2
 id: gem-empty-hotel-all-or-nothing
 kind: claim
-title: Every normal subgroup other than 1 of the empty hotel contains all programs, so the empty hotel is weakly sofic exactly if one of its generators survives in some imitation by finite groups
+title: Every normal subgroup other than 1 of the empty hotel contains all programs, so the empty hotel is weakly sofic exactly if the program f survives in some imitation by finite groups
 distinct_from:
   gem-empty-hotel-decides-weak-soficity: that reduces the hotel with switches to the empty hotel; this says which elements of the empty hotel have to die, namely all programs at once, and turns the question into one about a single letter.
   gem-dead-part-is-perfect: that holds for every group and says that the part that always dies is perfect; this determines that part for the empty hotel, up to the open yes or no.
 ---
 
-**Not reviewed.** The proof is below. It does not decide whether the empty hotel is weakly sofic.
+**Reviewed.** Another AI agent of the project redid the proof and found it correct (`research-reviews/gem-empty-hotel-all-or-nothing.md`); that review does not cover the size bound
+quoted in part 4, which has its own. The page does not decide whether the empty hotel is weakly sofic.
 
 ## Statement
 
@@ -31,7 +32,7 @@ An *address* is a finite sequence of integers, possibly empty, or such a sequenc
 conjugates `P` to a group `P_u` which moves only lamps in the cone of `u`: `p_k sigma` conjugates `b_u` to `b_(ku)` for a sequence `u` of integers, and `sigma` conjugates `b_u` to a move in the cone of `*u`.
 
 **Every move is locally a change of address.** For `q in Q` and a lamp there are an address `u` of a cone that contains the lamp, and an address `v`, with `q(ut) = vt` for all `t in T`. This is true for the eight generators,
-with at most two integers in `u`, and it passes to products.
+with at most three integers in `u` (`iota_+` carries `klmt` to `k beta(l,m) t`), and it passes to products.
 
 **A cone that is moved off itself.** Let `q != 1`. Some lamp is moved, so there are `u != v` as above. If neither address begins with the other, the cones of `u` and `v` are disjoint. If `v = uw` or `u = vw`,
 let `a` be an integer that is not the first one of `w`. Then `q` carries the cone of `ua` to that of `va`, and these two are disjoint. So in all cases there is a cone `C` with `q(C)` disjoint from `C`.
@@ -48,6 +49,8 @@ infinite, so the kernel of a homomorphism to a finite group is not `1`, and it c
 list all relations of `Q` as `r_1, r_2, ...`. For every `n` there are a finite group and values of the letters such that `f` is not a product of at most `n` conjugates of values of `r_1, ..., r_n` and their inverses. Let `L(h)` be the least
 number of such conjugates with product `h`, or infinity, and `|h| = min(1, L(h)/n)`. This is a bi-invariant length: it is subadditive and does not change under conjugation, and `L(h) >= 1` for `h != 1`. The `r_i` with `i <= n` have
 length at most `1/n`, and `f` has length `1`. The limit of these groups along an ultrafilter receives a homomorphism from `Q` that does not kill `f`. By part 1 it is injective, so `Q` is weakly sofic.
+
+In place of `f` one can take every other element of `Q` that is not `1`, by the same argument.
 
 **Part 4.** `p_0 sigma` conjugates `b` to `b_0`. Programs in different rooms commute. If `b_1` and `b'_1` are different, then `b_1^(-1) b'_1 = c_1` with `1 != c in P`. And `e c_1 e^(-1) = c_2` moves only lamps in room `2`, so
 `c_1` does not commute with `e in U`. `P` is infinite, since `e` has infinite order. So the size bound of `gem-switch-models-larger-than-any-power` holds for the empty hotel.
