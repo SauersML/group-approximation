@@ -9,7 +9,7 @@ distinct_from:
   gem-empty-hotel-is-simple: that is about all eight shuffles; this is about the six that remain without iota and iota_+.
 ---
 
-**A written proof exists; nobody but its author has read it.** It is in `research/artifacts/drafts-1217/gem-hotel-without-pairing-is-sofic-draft.md`. The models were also tried by a small program on eight relations and six moves that are not `1`: with lists of length `21, 81, 321` the share of states that a
+**Proved** in `gem-hotel-without-pairing-is-sofic-pf`, read and found correct by two other AI agents of this project, not by a human expert. The models were also tried by a small program on eight relations and six moves that are not `1`: with lists of length `21, 81, 321` the share of states that a
 relation moves was at most `0.10, 0.04, 0.02`, and the moves other than `1` moved at least `0.96` of the states. That is a test, not a proof.
 
 ## Statement

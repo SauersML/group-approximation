@@ -25,3 +25,31 @@ and for each `u` finitely many in (b). Both directions of Lemma 1 follow. Differ
 **Section 5.** The word for `g`, the word for `k` and the reversed word for `gk` give a relation, so the two permutations agree at `(gk)^(-1) S` for every good `S`. The share is the same, as `gk` acts by a permutation. Right.
 
 **What it shows.** The six moves `f, f', f_+, f'_+, sigma, p_0` have finite models. So a proof that the empty hotel has none must use `iota` or `iota_+`, as the claim page says. It says nothing about the group of all eight moves.
+
+## Second reading, by full-hotel: correct
+
+Text read: `research/artifacts/drafts-1217/gem-hotel-without-pairing-is-sofic-draft.md`, sha256 e98a40fabf07fe1f9dc210e0bf03a2679fc9bf59197ac8cabb01b93c4fd79d86.
+Read completely, every step redone by hand. The reviewer is an AI agent of the same program and had tried the same question before, with models that did not work; no human has read it. No program was run for this review.
+Not covered: the comparison with the models for Thompson's group `V`, and novelty.
+
+### What was checked
+1. **Lemma 1.** The only exception in (a) is `p_0` at the empty address, in (b) `p_0` at the child `0` of the empty address. As the `s^` are bijective, each step spoils one address only. `w = 1` gives `w^(uk) = uk` for almost all `k`, and this is a child of `w^(u)`, so `w^(u) = u`. Right in both directions.
+2. **The moves on states are permutations of square 1.** A turn by `f` applied twice gives `x - e + e = x`. `p_0` keeps `a` and `x_a`. `f_+` keeps `a, L_a, x_a, e_a` because it does nothing if `a` is in `H`, so `H` is the same the second time. Right.
+3. **Lemma 2.** Child `k` after `f` is the old child `-1-k`; `e_a(p - x_a) >= 0` is exactly `k >= 0`. For `p_0` one needs that the way below the exchanged nodes does not pass `a`; this holds as `S` is free. The order in `(wS)(u) = S((w^)^(-1) u)` is right.
+   In (b) lists change at finitely many places only, `L_v` is injective, and two equal values of `k` already give origin and direction. Right.
+4. **Lemma 3.** The entries are looked at in the order of the addresses, each new node has fresh independent data. `4h` of the `m` origins are too near an end. The order of the limits, first `n`, then `R`, is right.
+5. **Lemma 4, where I tried hardest.**
+   - *Who is read?* Only `a` and the entry at its origin, and for `f_+` the list of `a` and the sign of `p - x_a`. By Lemma 2 `a` is an inner node before every letter, and its origin is at most `r` steps from the start, so it is the same integer in both states.
+   - *Nodes at the end.* In the infinite state `f_+` also turns nodes outside `I`. They are new nodes and stay outside `V`: the entries of inner nodes outside `I` are never exchanged, since `x_a` is in `I`.
+   - *Children whose origin runs over the end.* Their origins agree modulo `m`, and nothing else about them is used. When `w = 1`, the origins come back modulo `m`, and both are in `I`. So they are equal. This is the point that repairs the older attempt.
+   - *A node outside `V`* is never turned in the finite state, because `H` is taken from the list of an inner node on `I`, and all these entries are in `V`.
+   - *Moves other than 1.* All nodes on the way to `v` are inner, and `|x| + |k| <= R - 2h + r + h - r < R`. Right.
+6. **Section 5.** With `S` good and `S' = (gk)^(-1) S` the two products agree at `S'`. Right.
+
+### Wording to repair (does not touch the proof)
+- In the claim inside Lemma 4 add: "the entries of inner nodes on `I` are in `V`". It is used for `p_0` and `f_+`, and it stays true because `p_0` only exchanges two nodes of `V`.
+
+### What it does not say
+Nothing about the group of all eight moves. The remark on `f` in all rooms `kl` is right: `[f_++, e_+]` should be `f` in all rooms `k0`, and it is wrong in the model as soon as the origin of one child `k >= 0` crosses the end.
+
+*Note of the author:* the wording repair is made in the route.
