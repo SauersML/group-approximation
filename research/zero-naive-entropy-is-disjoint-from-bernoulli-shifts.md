@@ -20,6 +20,8 @@ and an action has zero naive entropy if `h(P) = 0` for all finite `P`. A Bernoul
 
 **What this adds.** L. Bowen, *Zero entropy is generic* (arXiv:1603.02621, Entropy 18 (2016) 220), Section 7, compares five strengthenings of zero entropy for ergodic essentially free actions. Among them are (5) zero naive entropy, (3) disjointness from all actions with completely positive Rokhlin entropy, and (2) disjointness from all Bernoulli shifts. He shows that (5) implies (3) for every countable group, and that (3) implies (2) if `Γ` is sofic. His remark there: "If `Γ` is nonsofic then we do not know whether Bernoulli shifts over `Γ` have positive Rokhlin entropy. This is why we cannot say whether" (3) implies (2) "unconditionally". Part 2 gives that (5) implies (2) for every countable group, without a detour through Rokhlin entropy. It does not say whether (3) implies (2). This matters now that groups that are not sofic are known to exist.
 
+**The converse is false.** Free groups have free actions that are disjoint from all Bernoulli shifts and have infinite naive entropy: `disjoint-from-bernoulli-but-infinite-naive-entropy`. That page also says how (3) has to be read, namely with essentially free factors only.
+
 For `Γ = Z` part 2 is a theorem of Furstenberg (1967), and for amenable groups it is classical. The same source asks whether zero naive entropy is closed under joinings. That is so: Bowen's survey *Examples in the entropy theory of countable group actions* (arXiv:1704.06349, Section 2) states as an exercise that there is a largest factor with zero naive entropy. The packing argument for it is written out for products in `free-actions-with-zero-naive-entropy-proof`, and it is the same for joinings.
 
 ## Proof
