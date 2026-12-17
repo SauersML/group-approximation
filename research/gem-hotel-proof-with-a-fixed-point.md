@@ -7,7 +7,7 @@ distinct_from:
   hotel-with-eleven-moves-has-no-matrix-imitation: that is the theorem; this is a statement about a shorter way through the second half of its proof.
 ---
 Notation of `hotel-with-eleven-moves-has-no-matrix-imitation-proof` and of `notes/short-proof/short.tex`. The part with the fixed point has been
-read by three other readers (AI agents), who found no mistake. The lemma with fixed averages at the end has been checked only by its author.
+read by four other readers (AI agents), who found no mistake. One of them also checked the lemma with fixed averages at the end by hand and found it right.
 
 **A better version exists.** `gem-list-that-is-its-own-child` with `gem-each-matrix-family-has-a-later-quieter-child` uses the same fixed point and needs
 only two factors and two switches, where this page needs six and four. Build on that one. What it can take from here is the lemma with fixed averages.
