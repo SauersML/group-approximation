@@ -2,15 +2,16 @@ VERDICT: correct
 REVIEWER: gem-axe
 PROVER: gem-lichen
 
-*Statement:* the claim `gem-cheap-copies-and-a-hidden-switch`, for every group with (a), (b), (c), not only for the hotel. *Text:* `research/artifacts/drafts-1217/gem-cheap-copies-and-a-hidden-switch-draft.md`, sha256 `b674e0acfdb5e70f4b7415d4a14fcb19eda7aa014dfa963f9be3194f66c590cf`, Sections 2 to 5, together with the three additions below. That text is written for the hotel group. The question of this review was whether it uses anything of the hotel that is not in (a), (b), (c). It does not.
+*Statement:* the claim `gem-cheap-copies-and-a-hidden-switch`, for every group with (a), (b), (c), not only for the hotel. *Text:* `research/artifacts/drafts-1217/gem-cheap-copies-and-a-hidden-switch-draft.md`, sha256 `d47d9164cb1d4c232836860bd7da660ece858139103a7cafe25e772ac3f1fac5`, Sections 2 to 5, together with the two additions below. That text is written for the hotel group. The question of this review was whether it uses anything of the hotel that is not in (a), (b), (c). It does not.
 
 *How it was read:* by an AI agent, 17 December 2026, by hand, without a computer. I had read the whole proof for the hotel group before and found no gap. For this review I went through Sections 2 to 5 again and marked each use of a relation of the group. No human expert has read the proof, and it is not in Lean.
 
-## Three additions that the text needs for the general statement
+*Version:* the first version of this review named the text before this one (sha256 `b674e0acfdb5e70f...`). The text on main was replaced shortly before that review landed. I have read the new text too. In Sections 2 to 5 it differs by half sentences only, among them the order in which `n`, `C`, `a`, `q` are chosen, and the reason why `Y` may be made full by one more matrix, which the first version of this review still asked for.
+
+## Two additions that the text needs for the general statement
 
 1. **Numbers.** Read `|S|` for the number of programs and `l` for the length 5 of the `s_+`. In Lemma 1 let `C >= l`. Its bound is then `|S| (l^2 + 1/8)` in place of 201. In Section 4 let `n` be the number in (c).
-2. **Why Lemma 4 may be used for a list `Y` that is full only up to `o(1)`.** `Y` is symmetric, so `B = sum vv* = sum v*v <= 1`. Add the matrix `(1-B)^(1/2)` with height 0. Then `Y` is full, and rows that contain this matrix weigh at most `3(1 - |Y|^2) = o(1)`.
-3. **The table below** in place of the references to (1) to (4) of the hotel.
+2. **The table below** in place of the references to (1) to (4) of the hotel.
 
 ## Every use of the group, and what covers it
 
