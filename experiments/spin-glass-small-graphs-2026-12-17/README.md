@@ -36,3 +36,5 @@ for `G(0,x)`, and the Poincare inequality gives an upper bound, both in terms of
 - `bern2.c`, `bern2_all.sh`: the same with all signed steps at once, two to four of them as variables, rounding with an error bound: no negative coefficient for `r <= 4`; the false statement has some in 7 of 600 trials.
 - `overlap_check.py`: fact 9, the site overlap of copies for slightly different couplings, with fractions on three graphs; no value above the bound.
 - `wall_check.c`: fact 10, near ties along a wall, on three small graphs; spins summed completely, couplings sampled, with standard errors. No violation; for one bond and `t = 1` nearly an equality.
+- `planted.c`, `planted_all.sh`, `planted_check.py`: is the mean of `<s_0 s_x>^2` for fair signs at most that for signs with weight `Zhat`? No violation on 3 to 5 points (search with rounding, with a control), and yes at five exact points of the graph of attempt 5.
+- `temps.py`: the temperatures that the mean over `h` would give for couplings `+-1`.

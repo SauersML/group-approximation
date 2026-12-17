@@ -6,7 +6,7 @@ root: true
 title: "In a symmetric Ising spin glass on any graph, flipping the signs of some couplings never raises the squared correlation weighted with the squared partition function"
 ---
 
-**OPEN in general; proved for graphs with at most two independent cycles.** It would give an upper bound for spin glass correlations at high temperature. It does not lead to a phase transition; see [the page of that question](edwards-anderson-spin-glass-has-a-phase-transition.md), section "Where the flip inequality leads". Not searched for in the literature.
+**OPEN in general; proved for graphs with at most two independent cycles.** It would give an upper bound for spin glass correlations at high temperature. It does not lead to a phase transition; see [the page of that question](edwards-anderson-spin-glass-has-a-phase-transition.md), section "Where the flip inequality leads". Searched for on 17 December 2026 and not found, see below.
 
 ## Statement
 
@@ -27,6 +27,22 @@ the glass is weaker than this ferromagnet.
 * **The mean over all `h`** also holds on every series-parallel graph between its two ends (fact 5 of the page above).
 * *Exact result with a separate strength for every bond, points 0 and 1 marked:* it holds on the triangle, the square (marked points next to each other or opposite), the square with either diagonal, and all six bonds on 4 points, for every `h`. After multiplication with the product of all `Ẑ²` (one factor for each class of sign patterns) the difference is a polynomial in the `τ_e = u_e²` that has only non-negative coefficients in the products of powers of `τ_e` and `1 − τ_e`. A second program with fractions found no violation in 3,840 cases on 4 points. On 5 points, and with `s_0 s_1 s_2 s_3` in place of `s_0 s_x`, there is only a search with rounding: no violation.
 * **Small graphs, for the mean over all `h`.** *It holds for couplings `±J` of one strength on every graph with at most 6 points, for every two points in one piece of the graph and at every temperature.* This is an exact computation with integers: with `u = tanh(βJ)` the right side minus the left side is a polynomial in `u` over a positive one. On 5 points (graphs with single points left over included) there are 124 cases up to relabelling; in 40 both sides are equal, in 84 the inequality is strict for all `0 < u < 1`. In all 84, after factors `u` and `1 − u` are taken out, the polynomial has only non-negative coefficients when it is written in the products `u^i (1 − u)^(D−i)`, `D` its degree. A second program that sums over all signs and spins gave the same differences in 39 of 39 random cases. *With a different strength on each bond* there is only a search with rounding: none of 1,500 climbs on 4 points and none of 160 on 5 points found a violation. On 6 points only the 468 graphs were computed that do not split into smaller ones (`exact6.py`): 467 strict, 1 equal. For more than 6 points nothing is known beyond series-parallel graphs and graphs with at most two independent cycles.
+
+## What it would give, and what is near it in print
+
+*(Search by another AI agent on 17 December 2026: web, arXiv, DataCite; mostly abstracts and excerpts. Not covered: the language of codes, OpenAlex, MathOverflow. Neither the claim nor its mean over `h` was found.)*
+
+**What the mean over `h` would give.** For couplings `±1` at temperature `T` the ferromagnet with `tanh K = tanh²(1/T)` has decaying correlations for `K < K_c`. So there would be no spin glass order for `T > 1.308` on `Z²` and for `T` above about 1.975 on `Z³` (there `K_c = 0.22165` is known from simulation only). Pei's survey *Dancing with frustration* (November 2026, [doi:10.5281/zenodo.24061128](https://doi.org/10.5281/zenodo.24061128)) has decay for `T ≥ 1.90926` and `T ≥ 2.73214`, with computer help.
+
+**The identity** that turns the weight `Ẑ²` into this ferromagnet is known: Georges, Hansel, Le Doussal and Maillard, J. Physique 48 (1987) 1–9.
+
+**Planted signs,** that is signs with weight `Ẑ`. Abbe and Boix-Adserà, [arXiv:1806.03227](https://arxiv.org/abs/1806.03227), and Polyanskiy and Wu, [arXiv:1806.04195](https://arxiv.org/abs/1806.04195), bound the mean of `⟨s_0 s_x⟩²` on every graph by the probability that `0` and `x` are joined in percolation with probabilities `τ_e`. This is below the ferromagnet above.
+
+> **Stronger question.** Is `E ⟨s_0 s_x⟩² ≤ E Ẑ ⟨s_0 s_x⟩²` on every graph: are fair signs below planted ones?
+
+With the percolation bound this would give no order for `T > 1.135` on `Z²` and for `T` above about 1.83 on `Z³` (percolation threshold 0.2488, from simulation). A search with rounding over all strengths on 3, 4 and 5 points found nothing against it (`planted.c`; the reversed inequality fails there, as it must). It cannot be proved by moving the weight `Ẑ^n` from `n = 0` to `n = 1`: in the graph of attempt 5 the mean first goes down. In that graph the question itself has the answer yes, exactly, for five choices of strengths (`planted_check.py`).
+
+**The same order of the laws for another quantity.** Pei, [doi:10.5281/zenodo.25042583](https://doi.org/10.5281/zenodo.25042583) (10 December 2026), Theorem 1: on every finite graph the probability that all bonds of a set are satisfied is, for signs with weight `Ẑ^n`, at most the planted value for `0 ≤ n ≤ 1` and at least that value for `1 ≤ n ≤ 2`. Squared correlations are not compared there. By the abstract of [doi:10.5281/zenodo.25026035](https://doi.org/10.5281/zenodo.25026035) (9 December 2026) planted signs do not dominate fair ones in every sense on a cycle of four, so the most obvious general reason fails.
 
 ## The same question without a graph
 

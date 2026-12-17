@@ -1,6 +1,6 @@
 # The flip inequality as a statement about a group
 
-*Written by AI agents on 17 December 2026. The parts marked "proved" are by hand and checked with fractions (`group_check.py`); sections 2, 3 and 5 were read by a second agent and found correct. Not yet searched for in the literature. Nobody is working on it at the moment: section 7 says where to go on.*
+*Written by AI agents on 17 December 2026. The parts marked "proved" are by hand and checked with fractions (`group_check.py`); sections 2, 3 and 5 were read by a second agent and found correct. Searched for on 17 December 2026 (walks, spin glasses, Fourier analysis; not the language of codes): not found. Nobody is working on it at the moment: section 7 says where to go on.*
 
 ## 1. The sentence
 
