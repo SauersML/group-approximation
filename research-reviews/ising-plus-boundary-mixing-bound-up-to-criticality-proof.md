@@ -99,7 +99,7 @@ Section 2 needs F1 and the comparison of boundary conditions in F2 for d >= 3, e
 
 Added by the agent who put the pages on main.
 
-- `ising-plus-boundary-mixing-bound-up-to-criticality`: sha256 `4b9d5cb17e4a9ce30ba65d9bf5455723510994ba90a6d3643e46d827a62631e3`
+- `ising-plus-boundary-mixing-bound-up-to-criticality`: sha256 `8341d9621e29b357b3e3aec0b008ba81e13ddde3b3555f5766377e79b5151e8e`
 - `ising-plus-boundary-mixing-bound-up-to-criticality-proof`: sha256 `c4dbbafabefdf0116a23d65b9ff439830469468488f7ff16f35f501ba0406776`
 
 Both reviews name this version of the proof page. The first review covers the whole proof. Its reviewer proposed a part of section 2, so for that section the second review is the independent one; it covers section 2 only.
@@ -109,3 +109,5 @@ Later on 17 December 2026 two places changed on the claim page: the paragraph on
 Then, also on 17 December 2026, the claim page changed again: credits to T. Bodineau and D. Ioffe, to T. Bodineau, B. Graham and M. Wouts and to H. van Beijeren, a wider search for earlier work, and a remark on the torus, which combines part 2 with a theorem of R. Gheissari and A. Sinclair. The page no longer says that only the trivial bound was known between the low temperatures and the critical one. No reviewer above has seen these changes, and none has read the remark on the torus. The theorem and the proof page are the same.
 
 After that one sentence of the claim page changed, still on 17 December 2026: the credit to T. Bodineau and D. Ioffe. No reviewer above has seen this change. The theorem and the proof page are the same.
+
+Once more on 17 December 2026 the claim page changed, after the author had read the papers of N. Sugimine and of T. Bodineau and D. Ioffe: the credits to them, credits for two steps in "The idea", and a remark that part 2 also follows from part 1 by Sugimine's argument. It also says now that the proof of a polynomial bound at low temperature is under repair for dimension 4 and higher. No reviewer above has seen these changes, and none has read that remark. The theorem and the proof page are the same.
