@@ -115,6 +115,133 @@ FORBIDDEN_ALLOWLIST = {
     ("sorry / sorryAx", "Palomar/SurjunctiveNonsoficChallenge.lean", 111, "sorry"),
     ("sorry / sorryAx", "Palomar/SurjunctiveNonsoficChallenge.lean", 118, "sorry"),
     ("sorry / sorryAx", "Palomar/TypeA2Challenge.lean", 77, "sorry"),
+    # The holes of the packages for the Palomar registry, one line for each.  A new or
+    # changed challenge file is entered here by hand; until then its `sorry` is an error.
+    ("sorry / sorryAx",
+     "palomar-packages/belegradek-question-8-2/BelegradekQuestion82/Challenge.lean", 169, "sorry"),
+    ("sorry / sorryAx", "palomar-packages/bieri-centre/BieriCentre/Challenge.lean", 97, "sorry"),
+    ("sorry / sorryAx", "palomar-packages/blt-question-8-6/BltQuestion86/Challenge.lean", 84, "sorry"),
+    ("sorry / sorryAx",
+     "palomar-packages/borsuk-mutual-domination/BorsukMutualDomination/Challenge.lean", 121, "sorry"),
+    ("sorry / sorryAx",
+     "palomar-packages/borsuk-mutual-domination/BorsukMutualDomination/Challenge.lean", 125, "sorry"),
+    ("sorry / sorryAx",
+     "palomar-packages/borsuk-mutual-domination/BorsukMutualDomination/Challenge.lean", 135, "sorry"),
+    ("sorry / sorryAx",
+     "palomar-packages/borsuk-mutual-domination/BorsukMutualDomination/Challenge.lean", 146, "sorry"),
+    ("sorry / sorryAx",
+     "palomar-packages/bridson-question-11-6/BridsonQuestion116/Challenge.lean", 102, "sorry"),
+    ("sorry / sorryAx",
+     "palomar-packages/bridson-question-11-6/BridsonQuestion116/Challenge.lean", 111, "sorry"),
+    ("sorry / sorryAx",
+     "palomar-packages/bridson-question-11-6/BridsonQuestion116/Challenge.lean", 121, "sorry"),
+    ("sorry / sorryAx", "palomar-packages/brin-2v-kazhdan/Brin2vKazhdan/Challenge.lean", 280, "sorry"),
+    ("sorry / sorryAx", "palomar-packages/brin-2v-kazhdan/Brin2vKazhdan/Challenge.lean", 285, "sorry"),
+    ("sorry / sorryAx", "palomar-packages/brin-nv-kazhdan/BrinNvKazhdan/Challenge.lean", 281, "sorry"),
+    ("sorry / sorryAx", "palomar-packages/brin-nv-kazhdan/BrinNvKazhdan/Challenge.lean", 285, "sorry"),
+    ("sorry / sorryAx", "palomar-packages/brin-nv-kazhdan/BrinNvKazhdan/Challenge.lean", 289, "sorry"),
+    ("sorry / sorryAx", "palomar-packages/brin-nv-kazhdan/BrinNvKazhdan/Challenge.lean", 293, "sorry"),
+    ("sorry / sorryAx", "palomar-packages/burton-kechris-3-24/BurtonKechris324/Challenge.lean", 134, "sorry"),
+    ("sorry / sorryAx",
+     "palomar-packages/cayley-graph-eigenvalue-one-half/CayleyGraphEigenvalueOneHalf/Challenge.lean", 113, "sorry"),
+    ("sorry / sorryAx",
+     "palomar-packages/cayley-graph-eigenvalue-one-half/CayleyGraphEigenvalueOneHalf/Challenge.lean", 117, "sorry"),
+    ("sorry / sorryAx",
+     "palomar-packages/computable-finite-quotients/ComputableFiniteQuotients/Challenge.lean", 146, "sorry"),
+    ("sorry / sorryAx",
+     "palomar-packages/contracting-conjugacy-problem/ContractingConjugacyProblem/Challenge.lean", 103, "sorry"),
+    ("sorry / sorryAx",
+     "palomar-packages/contracting-conjugacy-problem/ContractingConjugacyProblem/Challenge.lean", 114, "sorry"),
+    ("sorry / sorryAx",
+     "palomar-packages/contracting-conjugacy-problem/ContractingConjugacyProblem/Challenge.lean", 122, "sorry"),
+    ("sorry / sorryAx", "palomar-packages/contracting-group/ContractingGroup/Challenge.lean", 206, "sorry"),
+    ("sorry / sorryAx", "palomar-packages/contracting-group/ContractingGroup/Challenge.lean", 222, "sorry"),
+    ("sorry / sorryAx", "palomar-packages/contracting-group/ContractingGroup/Challenge.lean", 231, "sorry"),
+    ("sorry / sorryAx", "palomar-packages/direct-square/DirectSquare/Challenge.lean", 70, "sorry"),
+    ("sorry / sorryAx",
+     "palomar-packages/every-spectral-radius/EverySpectralRadius/Challenge.lean", 123, "sorry"),
+    ("sorry / sorryAx",
+     "palomar-packages/every-spectral-radius/EverySpectralRadius/Challenge.lean", 127, "sorry"),
+    ("sorry / sorryAx",
+     "palomar-packages/every-spectral-radius/EverySpectralRadius/Challenge.lean", 136, "sorry"),
+    ("sorry / sorryAx",
+     "palomar-packages/every-spectral-radius/EverySpectralRadius/Challenge.lean", 145, "sorry"),
+    ("sorry / sorryAx",
+     "palomar-packages/first-order-radical-class/FirstOrderRadicalClass/Challenge.lean", 150, "sorry"),
+    ("sorry / sorryAx",
+     "palomar-packages/first-order-radical-class/FirstOrderRadicalClass/Challenge.lean", 155, "sorry"),
+    ("sorry / sorryAx",
+     "palomar-packages/first-order-radical-class/FirstOrderRadicalClass/Challenge.lean", 161, "sorry"),
+    ("sorry / sorryAx",
+     "palomar-packages/free-group-three-steps/FreeGroupThreeSteps/Challenge.lean", 84, "sorry"),
+    ("sorry / sorryAx",
+     "palomar-packages/free-group-three-steps/FreeGroupThreeSteps/Challenge.lean", 94, "sorry"),
+    ("sorry / sorryAx",
+     "palomar-packages/free-group-three-steps/FreeGroupThreeSteps/Challenge.lean", 101, "sorry"),
+    ("sorry / sorryAx", "palomar-packages/haglund-cat0-group/HaglundCat0Group/Challenge.lean", 285, "sorry"),
+    ("sorry / sorryAx", "palomar-packages/hopf-degree-one/DegreeOneSelfMap/Challenge.lean", 124, "sorry"),
+    ("sorry / sorryAx", "palomar-packages/hopf-degree-one/DegreeOneSelfMap/Challenge.lean", 129, "sorry"),
+    ("sorry / sorryAx", "palomar-packages/hopf-degree-one/DegreeOneSelfMap/Challenge.lean", 148, "sorry"),
+    ("sorry / sorryAx", "palomar-packages/hopf-degree-one/DegreeOneSelfMap/Challenge.lean", 160, "sorry"),
+    ("sorry / sorryAx",
+     "palomar-packages/jewett-krieger-free-groups/JewettKriegerFreeGroups/Challenge.lean", 142, "sorry"),
+    ("sorry / sorryAx",
+     "palomar-packages/jewett-krieger-free-groups/JewettKriegerFreeGroups/Challenge.lean", 160, "sorry"),
+    ("sorry / sorryAx",
+     "palomar-packages/jewett-krieger-free-groups/JewettKriegerFreeGroups/Challenge.lean", 170, "sorry"),
+    ("sorry / sorryAx", "palomar-packages/k1-injectivity/K1Injectivity/Challenge.lean", 87, "sorry"),
+    ("sorry / sorryAx", "palomar-packages/k1-injectivity/K1Injectivity/Challenge.lean", 94, "sorry"),
+    ("sorry / sorryAx", "palomar-packages/k1-injectivity/K1Injectivity/Challenge.lean", 109, "sorry"),
+    ("sorry / sorryAx",
+     "palomar-packages/kambites-question-5-4/KambitesQuestion54/Challenge.lean", 103, "sorry"),
+    ("sorry / sorryAx", "palomar-packages/kit-test/KitTest/Challenge.lean", 66, "sorry"),
+    ("sorry / sorryAx", "palomar-packages/kourovka-17-31/Kourovka1731/Challenge.lean", 110, "sorry"),
+    ("sorry / sorryAx", "palomar-packages/kourovka-17-31/Kourovka1731/Challenge.lean", 121, "sorry"),
+    ("sorry / sorryAx", "palomar-packages/left-orderable-law/LeftOrderableLaw/Challenge.lean", 91, "sorry"),
+    ("sorry / sorryAx", "palomar-packages/left-orderable-law/LeftOrderableLaw/Challenge.lean", 97, "sorry"),
+    ("sorry / sorryAx",
+     "palomar-packages/locally-indicable-nonsofic/LocallyIndicableNonsofic/Challenge.lean", 177, "sorry"),
+    ("sorry / sorryAx",
+     "palomar-packages/locally-indicable-nonsofic/LocallyIndicableNonsofic/Challenge.lean", 183, "sorry"),
+    ("sorry / sorryAx",
+     "palomar-packages/loch-ness-finite-quotients/LochNessFiniteQuotients/Challenge.lean", 226, "sorry"),
+    ("sorry / sorryAx",
+     "palomar-packages/loch-ness-finite-quotients/LochNessFiniteQuotients/Challenge.lean", 236, "sorry"),
+    ("sorry / sorryAx", "palomar-packages/multispinal-group/MultispinalGroup/Challenge.lean", 205, "sorry"),
+    ("sorry / sorryAx", "palomar-packages/naive-entropy/NaiveEntropy/Challenge.lean", 142, "sorry"),
+    ("sorry / sorryAx", "palomar-packages/naive-entropy/NaiveEntropy/Challenge.lean", 150, "sorry"),
+    ("sorry / sorryAx", "palomar-packages/naive-entropy/NaiveEntropy/Challenge.lean", 154, "sorry"),
+    ("sorry / sorryAx",
+     "palomar-packages/never-bounded-retreat-depth/NeverBoundedRetreatDepth/Challenge.lean", 96, "sorry"),
+    ("sorry / sorryAx",
+     "palomar-packages/older/blanchard-toeplitz/BlanchardToeplitz/Challenge.lean", 183, "sorry"),
+    ("sorry / sorryAx", "palomar-packages/older/gkp-commuting/GkpCommuting/Challenge.lean", 162, "sorry"),
+    ("sorry / sorryAx", "palomar-packages/older/gkp-commuting/GkpCommuting/Challenge.lean", 172, "sorry"),
+    ("sorry / sorryAx", "palomar-packages/older/guba-thompson/GubaThompson/Challenge.lean", 102, "sorry"),
+    ("sorry / sorryAx", "palomar-packages/older/guba-thompson/GubaThompson/Challenge.lean", 110, "sorry"),
+    ("sorry / sorryAx", "palomar-packages/older/higman-five/HigmanSofic/Challenge.lean", 127, "sorry"),
+    ("sorry / sorryAx", "palomar-packages/older/kourovka-10-12/Kourovka1012/Challenge.lean", 110, "sorry"),
+    ("sorry / sorryAx", "palomar-packages/older/kourovka-17-59/Kourovka1759/Challenge.lean", 119, "sorry"),
+    ("sorry / sorryAx", "palomar-packages/older/kourovka-17-59/Kourovka1759/Challenge.lean", 128, "sorry"),
+    ("sorry / sorryAx", "palomar-packages/older/shift-similar/ShiftSimilar/Challenge.lean", 110, "sorry"),
+    ("sorry / sorryAx", "palomar-packages/older/sofic-profile/SoficProfile/Challenge.lean", 209, "sorry"),
+    ("sorry / sorryAx", "palomar-packages/older/sofic-profile/SoficProfile/Challenge.lean", 215, "sorry"),
+    ("sorry / sorryAx", "palomar-packages/older/sofic-profile/SoficProfile/Challenge.lean", 222, "sorry"),
+    ("sorry / sorryAx", "palomar-packages/older/stw-x1/StwX1/Challenge.lean", 168, "sorry"),
+    ("sorry / sorryAx", "palomar-packages/older/stw-x1/StwX1/Challenge.lean", 175, "sorry"),
+    ("sorry / sorryAx", "palomar-packages/older/type-a2/TypeA2/Challenge.lean", 103, "sorry"),
+    ("sorry / sorryAx", "palomar-packages/older/unstable-rigid/UnstableRigid/Challenge.lean", 186, "sorry"),
+    ("sorry / sorryAx", "palomar-packages/older/unstable-rigid/UnstableRigid/Challenge.lean", 194, "sorry"),
+    ("sorry / sorryAx", "palomar-packages/ratio-limit/RatioLimit/Challenge.lean", 122, "sorry"),
+    ("sorry / sorryAx", "palomar-packages/ratio-limit/RatioLimit/Challenge.lean", 128, "sorry"),
+    ("sorry / sorryAx", "palomar-packages/sigma1-artin/Sigma1Artin/Challenge.lean", 248, "sorry"),
+    ("sorry / sorryAx", "palomar-packages/sigma1-artin/Sigma1Artin/Challenge.lean", 254, "sorry"),
+    ("sorry / sorryAx",
+     "palomar-packages/twisted-symmetric-groups/TwistedSymmetricGroups/Challenge.lean", 224, "sorry"),
+    ("sorry / sorryAx",
+     "palomar-packages/twisted-symmetric-groups/TwistedSymmetricGroups/Challenge.lean", 240, "sorry"),
+    ("sorry / sorryAx",
+     "palomar-packages/twisted-symmetric-groups/TwistedSymmetricGroups/Challenge.lean", 245, "sorry"),
     # Messages printed by the axiom drivers: the word stands inside a string.
     ("sorry / sorryAx", "scripts/PalomarAxioms.lean", 82,
      'rejects a solution whose closure exceeds it.  A `sorryAx` here means the \\'),
@@ -634,6 +761,20 @@ CHECKS = [
 ]
 
 
+# Raised limits that are known and being repaired.  They are errors like all others; the line
+# only tells a reader of a red run which part of it is not new.
+BEING_REPAIRED = ("palomar-packages/k1-injectivity/", "palomar-packages/older/stw-x1/",
+                  f"{LIB}/")
+
+
+def being_repaired(f: Findings) -> str:
+    counts = [(part, sum(tag.endswith("budget bump") and detail.startswith(part)
+                         for tag, detail in f.rows)) for part in BEING_REPAIRED]
+    known = [f"{n} in {part}" for part, n in counts if n]
+    return ("known and being repaired, still errors: raised limits, " + ", ".join(known)
+            if known else "")
+
+
 def run(root: Path) -> Findings:
     f = Findings()
     for _, fn in CHECKS:
@@ -849,6 +990,8 @@ def main() -> int:
         return list_orphans(REPO)
     f = run(REPO)
     status = f.report()
+    if known := being_repaired(f):
+        print(known)
     n = len(lean_source_files(REPO))
     verdict = "clean" if status == 0 else "FINDINGS"
     print(f"source scan: {n} Lean sources, {len(f.rows)} findings, {verdict}")
