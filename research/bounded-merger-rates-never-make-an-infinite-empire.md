@@ -66,7 +66,7 @@ bounded-merger-rates-never-make-an-infinite-empire-proof
 
 * Unbounded rates are not treated here. For which `f` the rate `r = f(L)` percolates is answered in `empires-percolate-iff-the-osgood-integral-is-finite`. That page also shows that for bounded rates empires grow at most exponentially.
 * The mean area of the empire of a given point. We have no upper bound for it. The number of empires per unit area is at least `e^(-3ct)` times the initial one, by planarity.
-* Rate 1 for every pair of neighbours in `Z^3`, from single cubes. In three dimensions the graph of adjacent regions can be any graph, and this proof says nothing. Bounded rates *can* give an infinite region there: for a suitable rule with rates 0 and 1 see `two-layers-let-bounded-merger-rates-percolate`, and for rate 1 with a start that is built for the purpose see `rate-one-can-percolate-at-once-in-space`. What would be enough for single cubes is said in `rate-one-percolates-with-long-random-edges`.
+* Rate 1 for every pair of neighbours in `Z^3`, from single cubes. In three dimensions the graph of adjacent regions can be any graph, and this proof says nothing. Bounded rates *can* give an infinite region there: for a suitable rule with rates 0 and 1 see `two-layers-let-bounded-merger-rates-percolate`, and for rate 1 with a start that is built for the purpose see `rate-one-can-percolate-at-once-in-space`. What would be enough for single cubes is said in `rate-one-percolates-with-long-random-edges` and in `rate-one-percolates-if-neighbours-rarely-touch`.
 
 ## Attempts
 

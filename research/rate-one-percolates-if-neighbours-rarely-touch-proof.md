@@ -2,12 +2,12 @@
 rg: 2
 id: rate-one-percolates-if-neighbours-rarely-touch-proof
 kind: route
-title: "Every merger gives one neighbour of a region those neighbours it did not know, so the mean size of a region obeys two exact equations, and it reaches a positive share of all vertices in bounded time if strangers stay in the majority"
+title: "Two exact equations for the mean region size and the mean mass of the neighbours give a differential inequality that blows up; a tree of nested cubes never percolates"
 target: rate-one-percolates-if-neighbours-rarely-touch
 requires: []
 ---
 
-The notation and the numbers (a) to (d) are those of the claim.
+Notation and parts (a) to (d) as in `rate-one-percolates-if-neighbours-rarely-touch`.
 
 **(a)** A merger of `A` and `B` adds `(|A|+|B|)^2 - |A|^2 - |B|^2 = 2|A||B|` to `Σ|A|^2`. Every adjacent pair has rate 1, and the sum of `2|A||B|` over unordered adjacent pairs is `Σ_A |A| u_A`. This is `χ' = S`.
 

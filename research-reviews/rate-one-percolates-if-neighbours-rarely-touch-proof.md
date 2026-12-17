@@ -111,5 +111,7 @@ The page draws the right conclusion: if the trend continues, rate 1 percolates i
 
 ## Names and versions on main
 
-- `rate-one-percolates-if-neighbours-rarely-touch`: sha256 `4d99dd5959872d804a68825dad985d4509030c5ed288765eae96a1648403b07f`
-- `rate-one-percolates-if-neighbours-rarely-touch-proof`: sha256 `8fb479fbb35a4e602e62bef2f4d85fdafd944e7df6b9c70ed250d381ea7cd260`
+- `rate-one-percolates-if-neighbours-rarely-touch`: sha256 `629267c31cb5406ae0718331a012195c91a4864dd5bab1049d97eabaf4edb7c2`
+- `rate-one-percolates-if-neighbours-rarely-touch-proof`: sha256 `dc01513cc3f2d83a63e415ad2985024a3ac0bf4d0000a4b1a64458c1ba29d9b2`
+
+Later on 17 December 2026: on `rate-one-percolates-if-neighbours-rarely-touch` two words changed places ("with bounded regions in space"); the proof page has the title and the opening sentence of its author. No statement and no step of a proof changed.

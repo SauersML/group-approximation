@@ -39,7 +39,7 @@ So at time `T` a random vertex lies with probability at least `δ/2` in a region
 
 **(d) In space the start decides.** For every `d ≥ 2` there is a stationary partition of `Z^d` into finite, but not bounded, connected regions for which rate 1 never gives an infinite region: almost surely all regions are finite at every time.
 
-For comparison, `rate-one-can-percolate-at-once-in-space` has a stationary partition of `R^3` into bounded cells for which rate 1 gives an infinite region at every time `t > 0`. So nothing that is true for all stationary divisions of space can answer the question for `Z^3`. A proof has to use something about the start, for example that the regions are single cubes or have bounded size. We know no example in space with bounded regions for which rate 1 does not percolate.
+For comparison, `rate-one-can-percolate-at-once-in-space` has a stationary partition of `R^3` into bounded cells for which rate 1 gives an infinite region at every time `t > 0`. So nothing that is true for all stationary divisions of space can answer the question for `Z^3`. A proof has to use something about the start, for example that the regions are single cubes or have bounded size. We know no example with bounded regions in space for which rate 1 does not percolate.
 
 Proof: `rate-one-percolates-if-neighbours-rarely-touch-proof`.
 
