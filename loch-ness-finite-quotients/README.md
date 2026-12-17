@@ -81,10 +81,9 @@ classes are dense, so the whole group has no continuous finite quotient except t
 ([2020](https://arxiv.org/abs/2007.14929), Theorem A.1) found homomorphisms to the rational numbers that are not continuous
 either; M. Bestvina, Domat and K. Rafi ([2024](https://arxiv.org/abs/2411.12927)) made this a general tool. For other surfaces:
 Vlamis ([2020](https://arxiv.org/abs/2012.05993), Corollary 2) found some with no proper subgroup of finite index, Dickmann
-([2023](https://arxiv.org/abs/2306.02599), Corollary 1.1) proved the same for the closure of the classes with compact support on
-the nearest relatives of this surface, the Loch Ness monsters with a boundary of lines, and for closed ones G. Masbaum and A. W.
-Reid ([2011](https://arxiv.org/abs/1106.4261), Theorem 1.1) proved that every finite group is a quotient of a subgroup of finite
-index.
+([2023](https://arxiv.org/abs/2306.02599), Corollary 1.1) proved the same for the nearest relatives of this surface, the Loch Ness
+monsters with a boundary of lines, and for closed ones G. Masbaum and A. W. Reid ([2011](https://arxiv.org/abs/1106.4261), Theorem
+1.1) proved that every finite group is a quotient of a subgroup of finite index.
 
 **On the method.** Circles whose images all cross are in Domat (Lemma 4.1, at least two ends) and in Bestvina, Domat and Rafi
 (proof of Theorem A). The numbers `d_w(x, y)` are the annular distances of H. A. Masur and Y. N. Minsky (2000). The projection

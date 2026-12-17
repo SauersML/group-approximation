@@ -279,7 +279,8 @@ sources:
       continuous. For surfaces with infinitely many ends of infinite genus this group has a homomorphism to a
       group with two elements that is not continuous, from Rosendal's example. Corollary 1.1: for disks with
       handles, among them the Loch Ness monsters with a boundary of lines, the closure of the classes with
-      compact support has no proper subgroup of finite index. Not used in the proof.
+      compact support has no proper subgroup of finite index. If there is only one end, this closure is the
+      whole mapping class group. The mapping classes there fix the boundary pointwise. Not used in the proof.
 
   - title: Three perfect mapping class groups
     authors: [Nicholas G. Vlamis]
