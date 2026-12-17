@@ -25,7 +25,7 @@ So the answer depends only on the group `F/R`, not on the presentation.
 
 **Corollary 2 (finite exponent).** Let `F/R` have finite exponent. Then `F/[R,R]` is left-orderable if and only if `F/R` is locally soluble.
 
-The proof for periodic `F/R` is on this page. It uses no other theorem on left orders than the classical action on the line.
+The proof for periodic `F/R` is on this page. It uses no other theorems on left orders than the classical action on the line and, from right to left, the theorem of Burns and Hale.
 
 **Corollary 3 (Burnside groups).** Let the free Burnside group `B(2,n) = F_2/N` be infinite, for example `n >= 665` odd. Then `F_2/[N,N]` is torsion-free and satisfies the law `[x^n, y^n] = 1`, but it is not left-orderable. It has no faithful action by orientation-preserving homeomorphisms on the line.
 
@@ -118,7 +118,7 @@ Let now `F/R'` be left-orderable, and `H` a finitely generated subgroup, not 1. 
 
 **Corollary 3.** `B(2,n)` is finitely generated, infinite, and of finite exponent. A finitely generated soluble group of finite exponent is finite. So `B(2,n)` is not locally soluble, and Corollary 2 applies. For odd `n >= 665` it is infinite by Adyan. A countable group is left-orderable if and only if it acts faithfully on the line by orientation-preserving homeomorphisms. QED
 
-More precisely: with `Q = B(2,n)` and `k` as above, `K = Q^(k)` is infinite, perfect and finitely generated. By step 2 the group `F_2/[N,N]` contains a finitely generated perfect group that maps onto `K`. By the proposition this group has no nontrivial action on the line at all.
+More precisely: with `Q = B(2,n)` and `k` as above, `K = Q^(k)` is infinite, perfect and finitely generated. By step 2 the group `F_2/[N,N]` contains a finitely generated perfect group that maps onto `K`. It has no nontrivial action on the line at all: a perfect group has no subgroup of index 2, so it preserves the orientation, and between two neighbouring common fixed points it would act without a common fixed point, against the proposition.
 
 **Corollary 4** is the case of a finite group in Corollary 2.
 
