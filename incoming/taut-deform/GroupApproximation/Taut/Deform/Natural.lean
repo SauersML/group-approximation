@@ -14,7 +14,6 @@ of `F` carries the gradient of the Busemann function of `b` to that of `Ψ b`, f
 set_option autoImplicit false
 
 open MeasureTheory
-open _root_.Taut
 open scoped RealInnerProductSpace ENNReal
 
 namespace GroupApproximation.Taut.Deform

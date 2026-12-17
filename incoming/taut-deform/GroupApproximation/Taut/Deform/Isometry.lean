@@ -15,7 +15,6 @@ isometry at every point. No theorem on coverings or on local isometries is neede
 set_option autoImplicit false
 
 open MeasureTheory
-open _root_.Taut
 open scoped RealInnerProductSpace ENNReal
 
 namespace GroupApproximation.Taut.Deform
@@ -45,9 +44,9 @@ theorem busemann_natural : ∀ᵐ b ∂𝓗.ν 0, ∀ y z,
     change ⟪𝓗.u (Ψ b) (natural 𝓑 Ψ y), 𝓗.L (natural 𝓑 Ψ y) (fderiv ℝ (natural 𝓑 Ψ) y v)⟫ -
       ⟪𝓗.u b y, 𝓗.L y v⟫ = 0
     rw [h3, sub_self]
-  have h4 := is_const_of_fderiv_eq_zero (𝕜 := ℝ) (fun y => (h1 y).differentiableAt)
-    (fun y => (h1 y).fderiv) y z
-  simp only at h4
+  have h4 : 𝓗.β (Ψ b) (natural 𝓑 Ψ y) - 𝓗.β b y = 𝓗.β (Ψ b) (natural 𝓑 Ψ z) - 𝓗.β b z :=
+    is_const_of_fderiv_eq_zero (𝕜 := ℝ) (fun y => (h1 y).differentiableAt)
+      (fun y => (h1 y).fderiv) y z
   linarith
 
 theorem norm_L_fderiv_natural (y v : E) :

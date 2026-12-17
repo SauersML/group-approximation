@@ -24,7 +24,6 @@ The parameter of the deformation is an angle `s`, with `t = sin² s`. So the wei
 set_option autoImplicit false
 
 open MeasureTheory
-open _root_.Taut
 open scoped RealInnerProductSpace ENNReal
 
 namespace GroupApproximation.Taut.Deform

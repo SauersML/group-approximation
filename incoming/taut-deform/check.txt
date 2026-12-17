@@ -1,4 +1,6 @@
-# taut-deform, 2026-12-17 13:23: Rigidity: the deformation of the round trip, the bound of its minors, and natural maps that preserve volume are isometries
+# taut-deform, 2026-12-17 13:31: Rigidity: the deformation of the round trip, natural maps that preserve volume are isometries, Theorem 1 from its parts
 GroupApproximation.Taut.Deform.Degree GroupApproximation.Taut.Deform.degree_mul_eq_one GroupApproximation.Taut.Deform.abs_jac_eq_one
 GroupApproximation.Taut.Deform.Bound GroupApproximation.Taut.Deform.minorNorm_frameDeriv_mix_le
 GroupApproximation.Taut.Deform.Isometry GroupApproximation.Taut.Deform.natural_isometry
+GroupApproximation.Taut.Deform.RoundTrip GroupApproximation.Taut.Deform.natural_degree_ne_zero
+GroupApproximation.Taut.Deform.Theorem GroupApproximation.Taut.Deform.exists_equivariant_isometries

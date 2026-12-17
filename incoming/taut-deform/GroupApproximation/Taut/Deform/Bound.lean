@@ -15,7 +15,6 @@ volume entropy.
 set_option autoImplicit false
 
 open MeasureTheory
-open _root_.Taut
 open scoped RealInnerProductSpace ENNReal
 
 namespace GroupApproximation.Taut.Deform
@@ -176,6 +175,21 @@ theorem integral_inner_sq_le (μ : Measure B) [IsProbabilityMeasure μ] {g : B �
 theorem frameDeriv_apply (L : E → E ≃L[ℝ] E) (Q : E → E)
     (y v : E) : frameDeriv L Q y v = L (Q y) (fderiv ℝ Q y ((L y).symm v)) := rfl
 
+/-- The derivative of the deformation, by the chain rule. -/
+theorem fderiv_bar_mix (𝓑 : Barycentre 𝓗) {Ψ : B → B} (hΨ : Measurable Ψ)
+    (hΨa : ∀ y, NoAtoms ((𝓗.ν y).map Ψ)) (s : ℝ) (S : E → E) {y : E}
+    (hS : DifferentiableAt ℝ S y) :
+    fderiv ℝ (fun y => 𝓑.bar (mix 𝓗 Ψ (s, y, S y))) y =
+      (fderiv ℝ (fun p => 𝓑.bar (mix 𝓗 Ψ p)) (s, y, S y)).comp
+        ((0 : E →L[ℝ] ℝ).prod ((ContinuousLinearMap.id ℝ E).prod (fderiv ℝ S y))) := by
+  have h1 : HasFDerivAt (fun p => 𝓑.bar (mix 𝓗 Ψ p))
+      (fderiv ℝ (fun p => 𝓑.bar (mix 𝓗 Ψ p)) (s, y, S y)) (s, y, S y) :=
+    (((𝓑.smooth Ψ hΨ hΨa).differentiable one_ne_zero) _).hasFDerivAt
+  have h2 : HasFDerivAt (fun y => (s, y, S y))
+      ((0 : E →L[ℝ] ℝ).prod ((ContinuousLinearMap.id ℝ E).prod (fderiv ℝ S y))) y :=
+    (hasFDerivAt_const s y).prodMk ((hasFDerivAt_id y).prodMk hS.hasFDerivAt)
+  exact (HasFDerivAt.comp y h1 h2).fderiv
+
 /-- **The uniform bound (6.1).** The minors of order `k ≥ 3` of the deformation are bounded by those
 of `S`, with a constant that does not depend on the time `s`, the point or the map `Ψ`. -/
 theorem minorNorm_frameDeriv_mix_le (𝓑 : Barycentre 𝓗)
@@ -231,20 +245,10 @@ theorem minorNorm_frameDeriv_mix_le (𝓑 : Barycentre 𝓗)
     rw [hH w]
     exact le_add_of_nonneg_left (mul_nonneg (sq_nonneg _) (i1 w))
   · refine ContinuousLinearMap.ext fun v => ext_inner_right ℝ fun w => ?_
-    have h1 : HasFDerivAt (fun p => 𝓑.bar (mix 𝓗 Ψ p))
-        (fderiv ℝ (fun p => 𝓑.bar (mix 𝓗 Ψ p)) (s, y, S y)) (s, y, S y) :=
-      (((𝓑.smooth Ψ hΨ hΨa).differentiable one_ne_zero) _).hasFDerivAt
-    have h2 : HasFDerivAt (fun y => (s, y, S y))
-        ((0 : E →L[ℝ] ℝ).prod ((ContinuousLinearMap.id ℝ E).prod (fderiv ℝ S y)))
-        y := (hasFDerivAt_const s y).prodMk ((hasFDerivAt_id y).prodMk hS.hasFDerivAt)
-    have h3 : fderiv ℝ (fun y => 𝓑.bar (mix 𝓗 Ψ (s, y, S y))) y =
-        (fderiv ℝ (fun p => 𝓑.bar (mix 𝓗 Ψ p)) (s, y, S y)).comp
-          ((0 : E →L[ℝ] ℝ).prod
-            ((ContinuousLinearMap.id ℝ E).prod (fderiv ℝ S y))) :=
-      (HasFDerivAt.comp y h1 h2).fderiv
     have h4 := 𝓑.deriv Ψ hΨ hΨa (s, y, S y) ((𝓗.L y).symm v)
       (fderiv ℝ S y ((𝓗.L y).symm v)) w
-    rw [ContinuousLinearMap.comp_apply, frameDeriv_apply, h3, ContinuousLinearMap.add_apply,
+    rw [ContinuousLinearMap.comp_apply, frameDeriv_apply, fderiv_bar_mix 𝓗 𝓑 hΨ hΨa s S hS,
+      ContinuousLinearMap.add_apply,
       inner_add_left, ContinuousLinearMap.comp_apply, ContinuousLinearMap.smul_apply,
       ContinuousLinearMap.smul_apply, real_inner_smul_left, real_inner_smul_left, hB₁, hB₂]
     simp only [← hq] at h4 ⊢
