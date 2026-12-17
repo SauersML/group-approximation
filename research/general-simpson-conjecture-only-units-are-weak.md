@@ -82,3 +82,19 @@ Nothing below is refereed. "Contractible" means equivalent to a point in Henry's
   `n`-cocycle on `c`. If the inclusion of the coboundaries `B^n(-;A)` into the cocycles `Z^n(-;A)`, as presheaves on plexes, is an
   equivalence for all `A` and `n`, then the homology of `K(A,n)` in `P+` is the classical one, and Postnikov towers should give the conjecture.
   The two differ exactly on the cells with cohomology in degree `n`, so this is the same wall seen from the side of algebra.
+  The case `n = 1` holds, for each group `G`, abelian or not (proof below, not read by anybody else). The first open case is `n = 2`, where cells such as
+  Henry's example carry a class. There the statement can be reached for cells of dimension at most four by going through fillers; from
+  dimension five on, arrows whose diagram is not contractible enter.
+  *Proof for `n = 1`.* Each 1-cocycle on the diagram of an arrow is the coboundary of a function on 0-cells, unique up to one constant: diagrams
+  are glued along connected diagrams, except that the two sides of a 2-cell meet in two points, where the cocycle condition of
+  that cell gives agreement. So the presheaf `Z^1(-;G)` is the quotient of `E(c) = {functions from the 0-cells of c to G}` by the free action of `G`. The map from
+  `E` to the terminal presheaf lifts against every `bd c -> c`, so `E` is contractible, and `Z^1(-;G)` is the homotopy quotient of a point by `G`.
+- **Gluing and pullback: a reformulation, open** (17 December 2026). The conjecture for spaces holds if and only if colimits in the homotopy theory
+  of `P+` are universal, that is, if what lies over a glued object is glued from what lies over the pieces. One reader
+  found the written proof correct up to repairs that are now in the text: `simpson-iff-colimits-universal`. It does not prove the conjecture.
+- **Lift composites cell by cell: breaks** (17 December 2026). To prove that rule, take a composite `x = x1 # x2` in the base, each factor one cell in a
+  context, and two parallel lifts of `x` that agree up to homotopy. Decompositions lift uniquely, because maps of `P+` send cells to cells. So over
+  one cell in a context two parallel lifts differ in one cell only, and whiskering, which is invertible up to homotopy, gives an arrow between
+  them. For two cells one must carry the arrow between the two lifts of `t(x1)` across `x2`. If the diagram of `t(x1)` is not contractible, that arrow
+  need not be made of arrows over the single cells of `t(x1)`, and it does not pass through `x2`. It would live with this: *two lifts of a composite
+  that are joined by an arrow are joined by one that can be moved across each further cell.*
