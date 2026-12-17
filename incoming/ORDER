@@ -1,7 +1,15 @@
 # Which lanes are built first, one name or pattern in a line. All others come after them. Read again for every build.
+# What closes a proof:
+stroke
+treeable
+rank
+treeable-*
+berg-ae
+kharl-tww
+# The frames, on which many files stand, and the two large lanes of the Ising model:
+*-frame
 ising-spins
 ising-t2
-stroke
 audit-*
 loops-*
 taut-*

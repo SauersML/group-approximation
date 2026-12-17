@@ -2,7 +2,7 @@
 
 Not built yet, not part of the library, nothing here is a claim.
 
-Each folder `incoming/LANE/` holds Lean files that somebody is working on, with the path they are meant to have later: `incoming/LANE/GroupApproximation/X/Y.lean` becomes `GroupApproximation/X/Y.lean`. The library does not import them. The workflow `lean-lanes` lays each folder over main and builds it by itself, up to eight at the same time. When the files compile and somebody else has read the statements, they move to their place in one commit and disappear from here.
+Each folder `incoming/LANE/` holds Lean files that somebody is working on, with the path they are meant to have later: `incoming/LANE/GroupApproximation/X/Y.lean` becomes `GroupApproximation/X/Y.lean`. The library does not import them. The workflow `lean-lanes` lays each folder over main and builds it by itself, up to twelve at the same time. When the files compile and somebody else has read the statements, they move to their place in one commit and disappear from here.
 
 `ORDER` says which lanes are built first, `PAUSED` names those that are not built for now.
 

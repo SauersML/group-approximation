@@ -10,7 +10,7 @@ A push never takes a file away unless the job names it with `drop`. A newer push
 import fcntl, fnmatch, importlib.util, io, json, os, re, shlex, subprocess, sys, tempfile, time, zipfile
 from pathlib import Path
 from work import CHECKS as D, G, HERE, JOBS, LOCK, M, R, REPO, SET, TRAILER, git
-MOST = 8   # machines at once; all repositories of the account share twenty
+MOST = 12   # machines at once; all repositories of the account share twenty
 class No(Exception): """A lane that cannot go to main, with the reason."""
 class Same(No): """Nothing in the lane has changed: its log is there or will come."""
 

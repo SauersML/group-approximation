@@ -2,7 +2,7 @@
 # Each machine begins with a lane of its own and then goes on with others that still wait, because setting up a
 # machine takes longer than most builds. A red lane stops no other one.
 # Read-only: each log is kept as an artifact of the run, nothing is written back.
-# Started by tools/lean (incoming.py) when lanes wait and fewer than eight machines are at work.
+# Started by tools/lean (incoming.py) when lanes wait and fewer than twelve machines are at work.
 name: Lean lanes
 
 on:
@@ -22,7 +22,7 @@ jobs:
     name: ${{ matrix.lane }}
     strategy:
       fail-fast: false
-      max-parallel: 8 # tools/lean starts no more than eight at once in all, because every repository of the account needs machines
+      max-parallel: 12 # tools/lean starts no more than twelve at once in all, because every repository of the account needs machines
       matrix:
         lane: ${{ fromJSON(inputs.lanes) }}
     runs-on: ubuntu-latest
