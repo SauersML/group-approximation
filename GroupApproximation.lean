@@ -5445,6 +5445,7 @@ import GroupApproximation.Aspherical.RowDef
 import GroupApproximation.Aspherical.RowGroup
 import GroupApproximation.Aspherical.RowQuotient
 import GroupApproximation.Aspherical.RowStep
+import GroupApproximation.Aspherical.RowTower
 import GroupApproximation.Aspherical.Seam
 import GroupApproximation.Aspherical.SelfMap
 import GroupApproximation.Aspherical.Shear
