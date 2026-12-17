@@ -57,7 +57,8 @@ sources:
       repository, folder GroupApproximation/CoInduction (first version: commit 00b98d18d, 16 December
       2026, 12:54 UTC; the general theorem and the free group were added later on that day). The written
       proof also has two things that are not formalized: a counterexample that is essentially free and
-      ergodic, for instance with Delta = F_2 x Z, and the case of free groups F of finite rank. On 16 December 2026 two searches were made by different AI agents. The first
+      ergodic, for instance with Delta = F_2 x Z, and the case of free groups F of finite rank. The counterexample
+      for finite index is in research/relative-rokhlin-lemma-fails-for-co-induced-actions.md of the same repository. On 16 December 2026 two searches were made by different AI agents. The first
       covered the web, the arXiv lists for "weak containment" together with "co-induced",
       "co-induction" and "measure-preserving", and the papers that cite the survey of
       Burton and Kechris (30), the paper of Bowen and Tucker-Drob (11) and Kechris's article of 2012

@@ -12,8 +12,10 @@ P. Burton and Kechris asked it again in their survey
 2016; quoted here from the version of 2019, Problem 3.24). The sign ≼ means *weakly contained*: finitely many measurable sets, together with their translates by finitely many group
 elements, can be imitated in the other space with an arbitrarily small error.
 
-**The answer is no,** even if Γ is normal and Δ/Γ is the group of integers, and even if Γ is a free group. For Γ = 1 it is yes, by the
-Rokhlin lemma for amenable groups (D. Ornstein and B. Weiss, 1980). A yes for all Γ would have been, in the words of L. Bowen and
+**The answer is no,** even if Γ is normal and Δ/Γ is the group of integers, and even if Γ is a free group. For subgroups of finite index,
+which the printed question allows, a counterexample takes only a few lines (see Scope). The theorem here is about infinite index with
+quotient ℤ, the setting in which Bowen and Tucker-Drob proved the answer yes for many actions. For Γ = 1 it is yes, by the Rokhlin
+lemma for amenable groups (D. Ornstein and B. Weiss, 1980). A yes for all Γ would have been, in the words of L. Bowen and
 R. Tucker-Drob, "a relative version of the Rohlin lemma". The assumption that Δ acts amenably on Δ/Γ is necessary, already for the
 trivial action (Kechris and T. Tsankov, 2008).
 
@@ -103,7 +105,10 @@ opened, in the author's copy. We claim no approval by anybody cited here.
 None of these actions is free, not even if F is a free group: the group ℤ acts trivially on X, and so does the kernel of the
 homomorphism onto SL₃(𝔽₂[t]). The question does not ask for free actions, and the theorem says nothing about freeness. All examples
 have infinite index. The question also allows finite index, and there a counterexample is easier: let Γ be nonamenable and
-Δ = Γ × ℤ/2, and take the product of the Bernoulli shift of Γ with the translation of ℤ/2. This is not formalized here. Nothing is said about subgroups that are not normal, or about which
+Δ = Γ × ℤ/2, and take the product of the Bernoulli shift of Γ with the translation of ℤ/2. In this action ℤ/2
+exchanges two halves that are invariant under Γ. The co-induced space has four parts, given by two labels, and by strong ergodicity
+of Bernoulli shifts every set that is almost invariant under Γ is almost a union of such parts. But ℤ/2 maps the part with the labels
+(0,0) to itself, so it cannot exchange such a set with its complement. This is not formalized here. Nothing is said about subgroups that are not normal, or about which
 actions are weakly contained in their co-induced actions.
 
 AI agents, directed by Sauers, found and formalized the proof and wrote this text; no human expert has checked it. The AI systems used
