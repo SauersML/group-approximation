@@ -71,12 +71,12 @@ for i in range(6):
     if differ: stop("these files behind them are not on main, or differ from the build; land them first or push the lane again:", differ)
     over = [f for f in files if f in main]; base = tree(B)
     if [f for f in over if main[f] != base.get(f)]: stop("changed on main since that build:", [f for f in over if main[f] != base.get(f)])
+    two = names.clashes({f: content(mine[f]).decode("utf-8", "replace") for f in files})
+    if two: stop("these names are declared in another file of the library too, so GroupApproximation.lean could not import both; rename them and build again:\n" + "\n".join(f"  {n}: {f} and {g}" for n, f, g in two))
     change = [f for f in over if main[f] != mine[f]]
     if change and not changes_read:
         d = git("diff", "--no-color", "--no-ext-diff", M, C, "--", *change, cwd=G)
         stop("main has these files already, and this landing changes them:", change, "\nRead the difference first, above all the lines that go away: if the lane only has an older copy, take the file out with `drop` and build again. Then use --changes-read.\n" + d[:20000] + ("\n[cut]" if len(d) > 20000 else ""))
-    two = names.clashes({f: content(mine[f]).decode("utf-8", "replace") for f in files})
-    if two: stop("these names are declared in another file of the library too, so GroupApproximation.lean could not import both; rename them and build again:\n" + "\n".join(f"  {n}: {f} and {g}" for n, f, g in two))
     lines = git("show", f"{M}:GroupApproximation.lean").split("\n"); new = []
     for f in files:
         l = "import " + mod(f)
