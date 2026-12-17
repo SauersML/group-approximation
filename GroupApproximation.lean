@@ -5359,6 +5359,10 @@ import GroupApproximation.Aspherical.AcyclicCovering
 import GroupApproximation.Aspherical.AllDegrees
 import GroupApproximation.Aspherical.BalancedComplex
 import GroupApproximation.Aspherical.Bridge
+import GroupApproximation.Aspherical.ChamberCover
+import GroupApproximation.Aspherical.ChamberHomology
+import GroupApproximation.Aspherical.ChamberLoops
+import GroupApproximation.Aspherical.ChamberMirrors
 import GroupApproximation.Aspherical.Chambers
 import GroupApproximation.Aspherical.CircleComplement
 import GroupApproximation.Aspherical.CircleDeformation
@@ -5371,7 +5375,12 @@ import GroupApproximation.Aspherical.ClsPullback
 import GroupApproximation.Aspherical.Collapse
 import GroupApproximation.Aspherical.Conical
 import GroupApproximation.Aspherical.ConicalDef
+import GroupApproximation.Aspherical.ConicalMirrors
+import GroupApproximation.Aspherical.ConicalPiece
+import GroupApproximation.Aspherical.ConicalSphere
 import GroupApproximation.Aspherical.CoreCircle
+import GroupApproximation.Aspherical.CoreData
+import GroupApproximation.Aspherical.CoreLift
 import GroupApproximation.Aspherical.CoreSplit
 import GroupApproximation.Aspherical.Corner
 import GroupApproximation.Aspherical.CornerAt
