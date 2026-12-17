@@ -751,8 +751,6 @@ theorem exists_piece (H : Small bd p z e w) {r : List D} (hr : r ∈ Rs) {c : C}
   have hpt := row_sums n f l b g (fun y => g (σ y))
     (wt σ α (z₀ :: O) ((z₀ :: O) :: Rs).flatten) r (by
       intro y hy
-      change 2 * n y + f y + l y + 2 * b y ≤ wt σ α (z₀ :: O) ((z₀ :: O) :: Rs).flatten y ∧
-        f y + l y ≤ n y + b y ∧ f y + g y = l y + g (σ y)
       have hO := K.row_notMem hr hy
       have hL : y ∈ ((z₀ :: O) :: Rs).flatten := row_live hr hy
       by_cases h1 : α (σ (α (σ y))) = y
@@ -823,8 +821,7 @@ theorem exists_piece (H : Small bd p z e w) {r : List D} (hr : r ∈ Rs) {c : C}
         change α (σ x) ∈ r
         rw [h1, K.pic.inv]
         exact har
-      · change α (α y₀) ∈ r
-        rw [K.pic.inv]
+      · rw [K.pic.inv]
         exact hy₀
     · have h1 := length_le_lsum n r fun y hy =>
         (hn1 y fun h => hgood ⟨y, hy, (hbig y hy h).2.1⟩).ge
