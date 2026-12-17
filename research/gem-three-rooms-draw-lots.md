@@ -8,7 +8,7 @@ distinct_from:
   gem-two-rooms-and-a-switch-are-still-sofic: that is a sofic group with two rooms and no swaps that exchange three rooms; this lemma says what such swaps would add.
   gem-three-pieces-cannot-all-have-sizes: that is a similar election, where two pieces glued together are exchanged with the third; here a swap exchanges one room with the entire hotel, and the page has the size for finite actions of the hotel. The idea of an election is on that page, too.
 ---
-**Status.** Complete arguments are below. Another AI agent of the project has read the lemma and the case without errors and found both right. There is no written review, hence no route.
+**Status.** Complete arguments are below. Another AI agent of the project redid the lemma and the case without errors by hand and found both correct, see `research-reviews/gem-three-rooms-draw-lots.md`. The numbers in the list of failed attempts were not checked. No human expert has read this page. It does not prove that `G` is not sofic: the open question below is what is missing.
 
 ## Statement
 

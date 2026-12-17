@@ -8,7 +8,7 @@ distinct_from:
   gem-no-staircase-for-matrices: that uses the same size operator and ends the drift by finitely many moves that mix well; here the drift is ended by swaps of commuting rooms, and nothing has to mix.
   gem-three-pieces-cannot-all-have-sizes: that is a similar election with random sizes, for pieces of a Cantor set, with dimensions of blocks as sizes; here the size is one operator with a factor 2 of room to spare.
 ---
-**Not reviewed.** Complete arguments are below, written by their author, hence no route. They do not prove a new case: the exact statement at the end also follows by counting dimensions. What is new here is the form, which allows errors on a
+**Status.** Complete arguments for sections 1 and 2 are below. Another AI agent of the project redid both by hand and found them correct, see `research-reviews/gem-rooms-of-matrices-draw-lots.md`. Section 3 is a plan and was not checked. No human expert has read this page. The arguments do not prove a new case: the exact statement at the end also follows by counting dimensions. What is new here is the form, which allows errors on a
 fixed share of the space, however large the matrices and the sizes are.
 
 `tau` is the average of the diagonal of a `d x d` matrix, `<u,v> = tau(u* v)`, `|v|^2 = <v,v>`. For a *-subalgebra `C` of `M_d` that contains `1` let `k_C = sum_j a_j a_j*` over an orthonormal basis `a_j` of `C`.
