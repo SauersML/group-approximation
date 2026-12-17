@@ -185,9 +185,13 @@ def serve_soon():
     fcntl.flock(l, fcntl.LOCK_UN); l.close()
     subprocess.Popen([sys.executable, "-S", os.path.abspath(__file__), "serve"], stdin=subprocess.DEVNULL, stdout=open(D + "/serve.log", "a"), stderr=subprocess.STDOUT, start_new_session=True)
 
+QUIET = [0]
 def gh(*a):
+    """None if GitHub refused. When it says that too much was asked, nothing at all is asked for the next ten minutes."""
+    if time.time() < QUIET[0]: return None
     p = subprocess.run(["gh", *a], capture_output=True, text=True, cwd=G)
-    if p.returncode: print(time.strftime("%T"), "gh failed:", p.stderr.strip()[-200:], flush=True)
+    if p.returncode: print(time.strftime("%T"), "gh failed:", p.stderr.strip()[:300], flush=True)
+    if p.returncode and "rate limit" in p.stderr: QUIET[0] = time.time() + 600; print(time.strftime("%T"), "no questions to GitHub for ten minutes", flush=True)
     return p.stdout if p.returncode == 0 else None
 
 def logs(seen, T):
