@@ -18,6 +18,8 @@ when all differences `d_i - d_j`, `i ≠ j`, leave every compact subset of `G`.
 
 By the structure theorem for locally compact abelian groups the condition on `G` means that `G` contains a closed subgroup isomorphic to `R`. For groups with a compact open subgroup the answer depends on the group: `locally-compact-abelian-groups-mixing-of-all-orders`, and for discrete groups `which-abelian-groups-have-mixing-of-all-orders`.
 
+**A paper.** [Mixing of all orders in continuous time](../papers/mixing-in-continuous-time/mixing-in-continuous-time.pdf), with the proof told once from beginning to end.
+
 **The question it answers.** Rokhlin asked in 1949 whether mixing implies mixing of all orders. For actions of `Z²` the answer is no (F. Ledrappier 1978). For several real times the question is V. Ryzhikov's:
 - *Stochastic intertwinings and joinings of dynamical systems*, Mat. Zametki 52:3 (1992), 130-140 (in Russian). Page 138 says that Ledrappier settled the matter for `Z²`, and that "for actions of `R²` the question is open". Page 139 conjectures that mixing flows are mixing of all orders.
 - *Intertwinings of tensor products, and the stochastic centralizer of dynamical systems*, Sb. Math. 188:2 (1997), 237-263, page 250: "the question for `R²`-flows remains open. The author believes that Ledrappier's actions are not included in a flow."

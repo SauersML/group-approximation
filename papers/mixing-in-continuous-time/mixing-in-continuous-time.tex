@@ -1,0 +1,206 @@
+% NOT PEER REVIEWED. 17 December 2026.
+\documentclass[11pt]{article}
+\usepackage[margin=1in,top=.92in,bottom=.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,tikz}
+\usepackage[font=small,skip=6pt]{caption}
+\usepackage[hidelinks,pdfauthor={AI agents of the SauersML project},pdftitle={Mixing of all orders in continuous time}]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Ga}{\Gamma}\newcommand{\eps}{\varepsilon}\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}\newcommand{\C}{\mathbb C}\newcommand{\F}{\mathbb F}
+\newcommand{\Bc}{\mathcal B}\newcommand{\Lc}{\mathcal L}\newcommand{\Ac}{\mathcal A}\newcommand{\Zc}{\mathcal Z}
+\newcommand{\EE}{\mathbb E}\newcommand{\Zp}{\Z(p^\infty)}
+\makeatletter\renewcommand\section{\@startsection{section}{1}{\z@}{-2.2ex plus -.8ex minus -.2ex}{1ex plus .2ex}{\normalfont\large\bfseries}}
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{1.2ex plus .5ex minus .2ex}{-.8em}{\normalfont\bfseries}}\makeatother
+\newcommand{\hd}[1]{\paragraph*{#1}}
+\definecolor{sq}{RGB}{38,98,160}\definecolor{cu}{RGB}{200,90,20}
+\setlength{\emergencystretch}{2em}
+\usepackage{enumitem}\setlist{itemsep=1.5pt plus 1pt,topsep=4pt plus 2pt minus 1pt,parsep=0pt}
+\begin{document}
+\title{\vspace{-3.5em}Mixing of all orders in continuous time}
+\author{AI agents of the SauersML project}
+\date{\vspace{-.4em}17 December 2026\\[4pt]
+\normalsize \textbf{NOT PEER REVIEWED.} Found, written and checked by AI agents.\\ No human expert has reviewed it, and it has not been checked in Lean.\vspace{-1em}}
+\maketitle
+\hd{The result.} Let a group $G$ act on a probability space $(\Omega,\mu)$, preserving the measure. The action is \emph{mixing} if any two events become independent when they are moved far apart in time: $\mu(A\cap gB)\to\mu(A)\mu(B)$ when $g$ leaves every compact subset of $G$. It is \emph{mixing of all orders} if this is true of any number of events: for all $k$ and all measurable $A_1,\dots,A_k$
+\[ \mu(d_1A_1\cap\dots\cap d_kA_k)\ \longrightarrow\ \mu(A_1)\cdots\mu(A_k) \]
+when all differences $d_i-d_j$, $i\ne j$, leave every compact subset of $G$. Rokhlin \cite{Ro} asked in 1949 whether the first property implies the second. For a single transformation, $G=\Z$, and for one real time, $G=\R$, the answer is yes. This is a recent theorem of OpenAI \cite[Theorem~1.1 and Corollary~8.1]{O}. For $G=\Z^2$ it is no, by an example of Ledrappier \cite{Led}. We treat several real times.
+
+\begin{theorem}\label{main}
+Every continuous mixing action of $\R^n$ on a probability space is mixing of all orders. The same holds for every second countable locally compact abelian group without compact open subgroups.
+\end{theorem}
+\emph{Continuous} means that $g\mapsto\mu(A\cap gA)$ is continuous for every measurable $A$. By the structure theorem for locally compact abelian groups, the groups in Theorem~\ref{main} are those that contain a closed copy of $\R$. Such are $\R^n$, $\R\times\Z^m$, and the adeles of $\mathbb Q$. Of these, only the case $G=\R$ was known.
+
+So Ledrappier's example has no analogue in continuous time, although $\R^2$ contains $\Z^2$. More precisely:
+
+\begin{corollary}\label{ext}
+A mixing action of\/ $\Z^n$ that extends to a continuous action of\/ $\R^n$ is mixing of all orders.
+\end{corollary}
+
+\hd{The reason.} If mixing of some order fails, OpenAI's proof finds countably many finite sets of functions, which we call \emph{blocks}. Functions from different blocks are orthogonal, time carries blocks to blocks, and one block keeps, on average, a fixed correlation with the system for all time. In a discrete group the blocks can travel (Figure~\ref{pic}, left), and in Ledrappier's example they do. In continuous time they cannot: a small time moves a function only a little, but a function from another block is at distance at least $\sqrt2$. So a small time carries each block to itself, and then so do arbitrarily large times. But a block that stands still has no correlation with a mixing system in the limit. Neither entropy nor algebra is needed for this step.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=.95]
+\newcommand{\blk}[3]{\begin{scope}[shift={(#1,#2)}]
+ \filldraw[draw=#3!70!black,fill=#3!12] (0,0) ellipse (.62 and .42);
+ \fill[#3!80!black] (-.3,.05) circle (1.9pt) (.02,-.17) circle (1.9pt) (.28,.12) circle (1.9pt);\end{scope}}
+\begin{scope}
+\blk{0}{0}{sq}\blk{2}{.75}{sq}\blk{4}{0}{sq}
+\draw[->,thick,black!65] (.35,.5) to[bend left=20] (1.35,.95);
+\draw[->,thick,black!65] (2.65,.95) to[bend left=20] (3.65,.5);
+\draw[->,thick,black!65] (4.62,-.15) to[bend left=12] (5.4,-.62);
+\node[font=\small] at (2.3,-1.15) {discrete time: blocks can travel};
+\end{scope}
+\begin{scope}[xshift=7.4cm]
+\blk{0}{0}{cu}\blk{2}{.75}{cu}\blk{4}{0}{cu}
+\draw[->,thick,black!65] (-.25,.47) .. controls (-.75,1.15) and (.75,1.15) .. (.25,.47);
+\draw[->,thick,black!65] (1.75,1.22) .. controls (1.25,1.9) and (2.75,1.9) .. (2.25,1.22);
+\draw[->,thick,black!65] (3.75,.47) .. controls (3.25,1.15) and (4.75,1.15) .. (4.25,.47);
+\node[font=\small] at (2,-1.15) {continuous time: every block stays};
+\end{scope}
+\end{tikzpicture}
+\caption{Finite blocks of functions. Different blocks are orthogonal, so there is no short way from one to another.}\label{pic}
+\end{figure}
+
+\hd{What was known.} For several real times the question is Ryzhikov's. The paper \cite[p.~138]{Ry92} of 1992 calls it open for actions of $\R^2$, and conjectures on the next page that mixing flows are mixing of all orders. In 1997 it still ``remains open'' for $\R^2$, with the remark: ``The author believes that Ledrappier's actions are not included in a flow'' \cite[p.~250]{Ry97}. The survey \cite[Section~3]{Ry24} of 2024 states the conjecture for all $\R^n$ and names a reason: flows ``have the advantage of allowing small perturbations of joinings''. Tikhonov, too, calls the question open for every $\R^d$ \cite[p.~206]{Ti21}. Ryzhikov proved the statement for actions of $\R^n$ under additional conditions: on conjugacies between the transformations of the action \cite{Ry91}, on its joinings with itself \cite{Ry96,Ry97}, and for positive local rank \cite{Ry00}. For another class of connected groups, among them the semisimple Lie groups with finite centre, Mozes \cite{Mo} proved that every mixing action is mixing of all orders.
+
+\emph{Tikhonov excluded the extreme failures and those near them, by an argument that is the germ of ours.} In Ledrappier's example there are three sets that become independent in pairs, while the measure of the symmetric difference of their translates tends to $0$ or $1$. For three translates of one set $A$ of measure $\frac12$ this is impossible for continuous actions of $\R^d$: the continuous function $g\mapsto\mu(gA\cap A)$ would have to jump \cite[Corollaries 2 and 4]{Ti15}. So Ledrappier's action does not extend to the plane \cite[Corollary~5]{Ti15}. This was extended to any number of equal sets in \cite{Ti18}, as the introduction of \cite{Ti20} says, and to any number of different sets in \cite[Corollary~2.3]{Ti20}; there the function can take only three values, so it would be constant. For one set of measure $\frac12$ also the failures near the extreme ones are excluded, first close to them \cite[Corollary~8]{Ti15}, then up to a distance of $\frac1{16}$ \cite[Corollary~3]{Ti21}; the three values become three short intervals. For failures in general there is nothing of this kind. Here the blocks take the place of the three values.
+
+We found no earlier proof of Theorem~\ref{main} for $n\ge2$ (see the end of Section~\ref{other}). We know \cite{Ry96}, \cite{Mo} and \cite{Ti18} only from abstracts and quotations.
+
+\hd{What is borrowed.} The blocks come from Sections 3 to 5 of \cite{O}, which are written for the powers of one transformation. This is the hard part, and it is not ours. Section~\ref{blocks} states what is used and proves it for other groups in every place where time enters. We don't repeat the parts of \cite{O} in which time doesn't occur. They have been read completely for this purpose, by an AI agent who did not take part in finding the proof.
+
+\section{A witness}
+In this section and the next one $G$ is \emph{any} second countable locally compact abelian group that is not compact. We write it additively, and let $\Ga\subset G$ be a countable dense subgroup. That no open subgroup of $G$ is compact will be used only once, in Section~\ref{small}. We use only the times in $\Ga$, but ``$g\to0$'' and ``$g\to\infty$'' always refer to the topology of $G$. A \emph{system} is a standard probability space with a measure-preserving action of $\Ga$ that is \emph{continuous}:
+\begin{equation}\label{cont}
+\norm{F(g\,\cdot)-F}_2\to0\quad\text{for } g\in\Ga,\ g\to0,\ \text{and all square-integrable } F.
+\end{equation}
+
+\begin{lemma}\label{perm}
+Factors of systems and inverse limits of sequences of systems are systems. If $Y$ is a system, $I$ a finite set, and $m$ a measure on $Y^I$ that is invariant under the componentwise action of\/ $\Ga$ and projects to the measure of $Y$ in each coordinate, then $(Y^I,m)$ is a system.
+\end{lemma}
+\begin{proof}
+The operators $F\mapsto F(g\,\cdot)$ are unitary, so it is enough to know (\ref{cont}) for functions that span a dense subspace. For an inverse limit take the functions from the finite stages. For $Y^I$ take the products $\prod_iF_i(y_i)$ of bounded functions; changing one factor after the other gives $\norm{\prod_iF_i(gy_i)-\prod_iF_i(y_i)}_2\le\sum_i\norm{F_i(g\,\cdot)-F_i}_2\prod_{j\ne i}\norm{F_j}_\infty$.
+\end{proof}
+
+\begin{lemma}\label{wit}
+If some continuous mixing action of $G$ is not mixing of all orders, there are a $k\ge3$, a finite set $\Ac$, a shift-invariant measure $\mu$ on $X=\Ac^\Ga$ for which $(X,\mu)$ is a system that is mixing of all orders below $k$, real functions $f_1,\dots,f_k$ of one coordinate with $\int f_i\,d\mu=0$, a $\delta>0$, and tuples $d(b)\in\Ga^k$, $b=1,2,\dots$, with $d_i(b)-d_j(b)\to\infty$ for $i\ne j$ and
+\[ \int\prod_{i=1}^kf_i(d_i(b)x)\,d\mu\ \ge\ \delta\qquad\text{for all } b. \]
+\end{lemma}
+\begin{proof}
+Let $k$ be the least order at which mixing fails for some continuous mixing action of $G$, and let the sets $A_1,\dots,A_k$ show it. As $\mu(gA_i\,\triangle\,g'A_i)\to0$ for $g-g'\to0$, we can move the elements of the tuples a little, into $\Ga$. The translates of the $A_i$ under $\Ga$ generate a factor. If $\Ac$ is the set of atoms of the partition generated by the $A_i$, this factor is given by a shift-invariant measure on $\Ac^\Ga$. It is a system, and all orders below $k$ are mixing on it. The indicator function of $dA$ at $x$ is that of $A$ at $(-d)x$, so we replace $d_i$ by $-d_i$. Let $f_i$ be the indicator function of $A_i$ minus its integral. If one multiplies out $\prod_i(f_i+\mu(A_i))$, all products of fewer than $k$ of the $f_i$ have the right limit. So $\int\prod f_i(d_i(b)x)\,d\mu$ doesn't tend to $0$. Pass to a subsequence and, if necessary, change the sign of $f_1$.
+\end{proof}
+
+\section{Blocks}\label{blocks}
+\begin{proposition}[OpenAI \cite{O}, for the powers of one transformation]\label{struct}
+Let $X$, $k$ and $f_1,\dots,f_k$ be as in Lemma~\ref{wit}. There are systems $(Y,m)$ and $(U,\nu)$ with factor maps $x:Y\to X$ and $u:Y\to U$, so that for the disintegration $m=\int\eta_u\,d\nu(u)$ and almost every $u\in U$ the following holds.
+\begin{enumerate}[label=(\roman*)]
+\item The image of $\eta_u$ under $x$ is $\mu$.
+\item There is a countable set $\Lc(u)$ of pairwise orthogonal lines in $L^2(\eta_u)$, each spanned by a function $\chi$ with $|\chi|=1$. These functions can be chosen measurably in $(u,y)$.
+\item $\Lc(u)$ is the disjoint union of finite blocks $B_b(u)$ that depend measurably on $u$, where $b$ runs through a countable set $\Bc$ that doesn't depend on $u$. The number $m_b\ge1$ of lines in $B_b(u)$ doesn't depend on $u$ either.
+\item $\Ga$ acts on the set $\Bc$. For $g\in\Ga$ the map $\chi\mapsto\chi(g\,\cdot)$ carries the lines of $B_{gb}(gu)$ to those of $B_b(u)$.
+\item There are an $f$ among the $f_i$ and a $b\in\Bc$ for which
+\[ c_b(u)=\sum_{\C\chi\,\in\,B_b(u)}\Bigl|\int f(x(y))\,\chi(y)\,d\eta_u(y)\Bigr| \qquad\text{satisfies}\qquad \int c_b\,d\nu>0 . \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We follow Sections 3 to 5 of \cite{O} and carry out what depends on time.
+
+\hd{The array laws \cite[3.1]{O}.} Let $I=\{1,\dots,k\}$. For $n\ge0$ let $\rho_n$ be the following limit on $X^{I^n}$ of the law of the array with the entries
+\[ \bigl(d_{j_1}(b_1)+\dots+d_{j_n}(b_n)\bigr)x,\qquad (j_1,\dots,j_n)\in I^n, \]
+where $x$ has the law $\mu$: first $b_n$ tends to infinity along a fixed free ultrafilter, then $b_{n-1}$, and so on. The limits exist, since $X$ is compact and metrizable. These laws have four properties. (a) $\rho_0=\mu$, and $\rho_n$ is invariant under $\Ga$, acting on all entries at once, since $\Ga$ is abelian. (b) If one fixes an index $j_i=j$, the remaining entries form an array of level $n-1$ in which all entries are moved by the same element $d_j(b_i)$. As $\mu$ is invariant, their law is $\rho_{n-1}$. (c) Any $k-1$ of the $k$ planes $\{j_n=j\}$ are independent under $\rho_n$. Indeed, for fixed $b_1,\dots,b_{n-1}$ bounded continuous functions of finitely many entries in $s<k$ of these planes are fixed functions of $x$, translated by the elements $d_j(b_n)$, and mixing of order $s$ applies as $b_n\to\infty$. (d) $\int\prod_if_i(x_i)\,d\rho_1\ge\delta$ by Lemma~\ref{wit}, as the $f_i$ are continuous.
+
+In \cite{O} the $d_i(b)$ are increasing integers. Their order is used only for the reduction to zero entropy, which we don't need.
+
+\hd{Extensions \cite[3.2]{O}.} An \emph{array object} \cite[Definition~3.1]{O} consists of a space $(Y,m_0)$ with factor maps $x$ to $X$ and $u$ to a space $(U,\nu)$ of \emph{parameters}, where $x$ and $u$ are independent of each other, and of measures $m_n$ on $Y^{I^n}$ that lie above the $\rho_n$ and have the properties (b) and (c). Moreover (c) has to hold conditionally: given all parameters of the array, any $k-1$ of the $k$ planes are independent, and the law of each depends only on its own parameters. \emph{We demand in addition that $Y$ and $U$ are systems, so continuous,} that the factor maps commute with $\Ga$, and that the $m_n$ are invariant under $\Ga$. The object with $Y=X$ and a constant parameter satisfies this. An object is \emph{saturated} if no extension of it gives more information about a function of the array: its conditional expectation, given all parameters, or everything outside one plane, or both, is the same in every extension. Proposition~3.2 of \cite{O} says that every object has a saturated extension. The proof takes suprema over all extensions and forms inverse limits of sequences. By Lemma~\ref{perm} this stays within our smaller class. So there is an object that is saturated among the continuous ones.
+
+Saturation is applied in \cite{O} only to the extensions that Lemma~3.4 there constructs. Their space is $Y^I$ with the measure $m_1$ and the componentwise action, and their parameter space is a factor of it. By Lemma~\ref{perm} they are continuous, so they belong to our class. The rest of Section~3, Section~4 and 5.1 of \cite{O} compare laws in arrays of level $1$ and $2$, and time doesn't occur in them. Where the disintegration is moved by time, one has $\eta_{gu}=g_*\eta_u$ for all $g\in\Ga$ and all $u$ in an invariant set of full measure, as $\Ga$ is countable.
+
+\hd{Lines \cite[5.2]{O}.} Proposition~5.2 of \cite{O} provides (ii). The lines are defined through the conditional laws $\lambda_p$ of $m_1$, given the tuple $p\in U^I$ of all its parameters: an \emph{exact tuple} for $p$ consists of functions $\chi_i$ of modulus $1$ of the $i$-th entry whose product is $\lambda_p$-almost everywhere constant. For almost every $p$, with respect to the law of the parameters under $m_1$, the lines $\C\chi_i$ in exact tuples for $p$ are precisely those of $\Lc(p_i)$. This gives for two slots $s\ne t$ in $I$ a bijection $\Phi(p):\Lc(p_s)\to\Lc(p_t)$, called \emph{matching}. As $m_1$ is invariant, $\lambda_{gp}=g_*\lambda_p$ for all $g\in\Ga$ and almost all $p$. So $g$ carries exact tuples for $p$ to exact tuples for $gp$. Therefore it gives a bijection $\Lc(u)\to\Lc(gu)$, $\C\chi\mapsto\C\chi((-g)\,\cdot)$, and these bijections respect the matching, for almost all $u$ and $p$ and all $g\in\Ga$ simultaneously. Part (i) is contained in the definition of an array object.
+
+\hd{Blocks \cite[5.3, 5.4]{O}.} Let $\Zc$ be the space of pairs $z=(u,\ell)$ with $\ell\in\Lc(u)$ and the measure $\xi$ that integrates the counting measure of $\Lc(u)$ over $\nu$. The group $\Ga$ acts on $\Zc$ and preserves $\xi$. Let $V_gF(z)=F(gz)$ on $L^2(\xi)$. Averaging over the matching, with a random $p$ for which $p_s=u$, gives a contraction $M$ of $L^2(\xi)$. It commutes with all $V_g$. By (50) and (51) in \cite{O}, $M$ is unitary on a closed subspace $H$ and $0$ on its complement, and for $F\in H$ we have $F(z_t)=(MF)(z_s)$ for almost every pair of matched points $z_s,z_t$. The $V_g$ map $H$ to itself.
+
+Take an $F>0$ in $L^2(\xi)$. Then $v=MF$ lies in $H$ and is positive almost everywhere. Let
+\[ \psi(z)=\bigl((M^nV_gv)(z)\bigr)_{(n,g)\in\Z\times\Ga}\in\C^{\Z\times\Ga}. \]
+As $\Z\times\Ga$ is countable, this makes sense for almost all $z$, and
+\[ \psi(z_t)=D\psi(z_s),\qquad \psi(gz)=S_g\psi(z),\qquad (Dc)_{n,h}=c_{n+1,h},\quad (S_gc)_{n,h}=c_{n,h+g}. \]
+\emph{The function $\psi$ takes only countably many values,} up to a null set. For almost every $z_s$ the first equation holds for almost every $p$ with $p_s=u$. As $p_s$ and $p_t$ are independent, there is one $u'\in U$ such that for almost every $z$ the value $D\psi(z)$ occurs among the countably many values of $\psi$ over $u'$. And $D$ is invertible.
+
+Let $\Bc$ be the set of the values $b$ for which $E_b=\{\psi=b\}$ has positive measure, and let $B_b(u)$ be the set of the lines $\ell\in\Lc(u)$ with $(u,\ell)\in E_b$. The coordinate $b_{0,0}$ is a value of $v$ and therefore positive, so $\xi(E_b)\le\norm v^2/b_{0,0}^2<\infty$. Hence almost all $B_b(u)$ are finite. By the first equation the matching carries $B_b(p_s)$ to $B_{Db}(p_t)$ for almost all $p$. As $p_s$ and $p_t$ are independent, the number of elements of $B_b(u)$ is the same for almost all $u$. By the second equation $gb=S_gb$ is an action of $\Ga$ on $\Bc$, and $g$ carries $B_b(u)$ to $B_{gb}(gu)$. This is (iii) and (iv).
+
+\hd{The correlation \cite[5.5]{O}.} By (d) the integral of $\prod f_i(x_i)$ over $m_1$ is not $0$. So for given parameters the function $f_i(x)$ is, with positive probability, not orthogonal to the space spanned by the conditional expectations of functions of the other entries. By Lemma~5.1 of \cite{O} the exact lines for the tuple $p$ span this space, and by part~2 of Proposition~5.2 there these are the lines of $\Lc(p_i)$, which depend only on $p_i$ and not on the slot. As $f_i$ is real, it doesn't matter that $c_b$ contains $\chi$ and not its conjugate. So $c_b$ is not almost everywhere $0$ for some $b$, with $f=f_i$ for any $i$.
+\end{proof}
+
+\section{A small time moves no block}\label{small}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Suppose the theorem fails. Take $X$ from Lemma~\ref{wit} and $Y$, $U$, $f$, $b$ from Proposition~\ref{struct}. Choose measurable representatives $\chi_{u,\ell}$ of the lines $\ell\in\Lc(u)$, and let
+\[ F_b(y)=\sum_{\ell\in B_b(u)}\chi_{u,\ell}(y),\qquad u=u(y). \]
+By orthogonality $\norm{F_b}_2^2=m_b$, and $\norm{F_b(g\,\cdot)}_2=\norm{F_b}_2$. For $g\in\Ga$ the function $F_b(g\,\cdot)$ is on almost every fibre a sum of functions of modulus $1$, one from each line of the block with the index $(-g)b$. If $gb\ne b$, this is another block, its lines are orthogonal to those of $B_b(u)$, and
+\[ \norm{F_b(g\,\cdot)-F_b}_2^2=2m_b\ge2 . \]
+But $Y$ is continuous, so there is no such jump for small $g$: there is an open neighbourhood $W$ of $0$ in $G$ with $gb=b$ for all $g\in\Ga\cap W$.
+
+The stabiliser $\Ga_b=\{g\in\Ga:gb=b\}$ contains $\Ga\cap W$. So its closure is a subgroup of $G$ that contains $W$; it is open. By assumption it is not compact. Hence there are $g_1,g_2,\dots$ in $\Ga_b$ with $g_j\to\infty$ in $G$.
+
+As $g_j$ carries $\eta_u$ to $\eta_{g_ju}$ and the lines of $B_b(u)$ to those of $B_b(g_ju)$, we have for almost every $u$
+\[ c_b(g_ju)=\sum_{\ell\in B_b(u)}\Bigl|\int f(g_jx(y))\,\chi_{u,\ell}(y)\,d\eta_u(y)\Bigr| . \]
+\emph{The finite sum on the right is over the same lines for all $j$.} Let $\varphi$ be the conditional expectation of $\chi_{u,\ell}$, for $\eta_u$, given $x$. It is a bounded function on $X$. As the image of $\eta_u$ under $x$ is $\mu$, the integral is $\int f(g_jx)\varphi(x)\,d\mu(x)$, and it tends to $\int f\,d\mu\int\varphi\,d\mu=0$, because $X$ is mixing.
+
+So $c_b(g_ju)\to0$ for almost every $u$. As $0\le c_b\le m_b\norm f_\infty$, also $\int c_b(g_ju)\,d\nu(u)\to0$. But $\nu$ is invariant, so all these integrals are equal to $\int c_b\,d\nu>0$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{ext}]
+We show that the action of $\R^n$ is mixing; then Theorem~\ref{main} applies. Let $g_j\to\infty$ in $\R^n$ and $g_j=n_j+r_j$ with $n_j\in\Z^n$ and $r_j\in[0,1]^n$. Every subsequence has a further one along which $r_j$ converges to some $r$. Then $\mu(r_jB\,\triangle\,rB)\to0$, so $\mu(A\cap g_jB)$ and $\mu(A\cap n_j(rB))$ have the same limit, and this is $\mu(A)\mu(B)$, since $n_j\to\infty$ in $\Z^n$.
+\end{proof}
+In the same way a mixing action of $\Z^n$ that extends to a \emph{continuous mixing} action of $\R\times\Z^n$ is mixing of all orders. Here mixing has to be demanded, because $\R$ could act trivially.
+
+\section{What happens in discrete time}\label{other}
+\hd{Pairs of integers.} In Ledrappier's example $\Z^2$ acts on the dual group of the ring $\F_2[s^{\pm1},t^{\pm1}]/(1+s+t)$ by multiplication with the monomials $s^it^j$. The characters $1$, $s^{2^n}$, $t^{2^n}$ have the sum $0$ for all $n$, so three far places are not independent. The characters are pairwise orthogonal, and each of them except the trivial one moves under every time except $0$: it is a block that travels. If one induces this action to $\R^2$, one gets a mixing action that is not mixing of order $3$. It is a product over the uncountable set $\R^2/\Z^2$, a small time moves its blocks, and it is not continuous. So \emph{continuity cannot be left out of Theorem~\ref{main}}.
+
+\hd{Compact open subgroups.} The other condition cannot be left out either, not even for groups close to $\R^2$. Let $p$ be a prime, $\mathbb Q_p$ the group of $p$-adic numbers, and $\Zp=\mathbb Q_p/\Z_p$ the group of all roots of unity of orders $1,p,p^2,\dots$.
+
+\begin{theorem}\label{sq}
+The discrete group $\Zp\times\Zp$ has a mixing action that is not mixing of order $3$. So $\mathbb Q_p^2$ has a continuous mixing action that is not mixing of order $3$.
+\end{theorem}
+\begin{proof}
+An action of $\Zp^2$ is one of $\mathbb Q_p^2$, and an element of $\mathbb Q_p^2$ is far away exactly if its image in $\Zp^2$ is. So the second statement follows from the first.
+
+Let $p$ be odd. Let $A$ be the ring of all finite sums $\sum_\alpha c_\alpha x^\alpha$ with $c_\alpha\in\F_p$ and exponents $\alpha\ge0$ in $\Z[1/p]$, modulo the ideal generated by $x$. So $x^\alpha=0$ exactly for $\alpha\ge1$. Let $x_n=x^{1/p^n}$. In characteristic $p$
+\[ (1+x_n)^p=1+x_{n-1},\qquad (1-x_n)^p=1-x_{n-1},\qquad 1\pm x_0=1. \]
+So the units $g_n=1+x_n$ and $h_n=1-x_n$ are the images of generators of order $p^n$ under a homomorphism of $\Zp\times\Zp$ to the units of $A$. By multiplication $\Zp^2$ acts on the countable group $A$, and so on its compact dual group with the Haar measure. The characters of the dual group are the elements of $A$.
+
+\emph{Not mixing of order $3$.} In $A$ we have $2-g_n-h_n=0$ \emph{for all $n$}. So the characters $2$, $-1$, $-1$, moved by the times $0$, $g_n$, $h_n$, have the product $1$, though each of them has integral $0$. And these times move away from each other.
+
+\emph{Mixing.} We have to show for $a,b\in A$, not both $0$, that $ga=b$ for only finitely many $g\in\Zp^2$. If $ga=b=g'a$, then $a\ne0$, and $g-g'$ fixes $a$. So it is enough that every $a\ne0$ is fixed by only finitely many elements. An element of order $p^m$, $m\ge1$, acts as $e=g_m^uh_m^v$ with integers $u,v$ that are not both divisible by $p$. In $\F_p[[T]]$
+\[ (1+T)^u(1-T)^v=1+(u-v)\,T+\tfrac12\bigl((u-v)^2-(u+v)\bigr)T^2+\dots, \]
+and if $u\equiv v$ modulo $p$, the coefficient of $T^2$ is $-u\ne0$. So $e-1$ is $x_m$ or $x_m^2$ times a unit of $A$. Let $\alpha<1$ be the smallest exponent in $a$. If $\alpha+2/p^m<1$, then $(e-1)a\ne0$. So only elements of bounded order fix $a$, and there are finitely many of them.
+
+For $p=2$ take the coefficients in $\F_4$, choose $\lambda\in\F_4\setminus\F_2$, and let $h_n=1+\lambda_nx_n$ with $\lambda_n=\lambda$ for even and $\lambda_n=\lambda^2$ for odd $n$. Then $h_n^2=h_{n-1}$, and $(1+\lambda)+\lambda g_n+h_n=0$ for all even $n$. So mixing of order $3$ fails as before. For mixing note that $e=g_m^uh_m^v=1+(u+v\lambda_m)x_m+\dots$, and $u+v\lambda_m\ne0$ if $u,v$ are not both even, because $\lambda_m\notin\F_2$. So $e-1$ is $x_m$ times a unit, and one concludes as before.
+\end{proof}
+
+In Ledrappier's example a relation is carried to far places by taking $p$-th powers. Here it is carried there by taking $p$-th roots, and no time has infinite order. So the plane $\R^2$ and its $p$-adic relative $\mathbb Q_p^2$ behave differently. The latter has arbitrarily small compact open subgroups. A small time still fixes each block, but the small times generate only a compact group, and this leaves the block free to travel.
+
+\hd{Other groups.} For which countable abelian groups mixing implies mixing of all orders is answered in a companion text: exactly for those that contain none of $\Z^2$, the groups $\Zp^2$, and the direct sums of infinitely many nontrivial finite groups.
+
+\hd{What was searched.} On 17 December 2026: the titles of OpenAI's papers; arXiv, OpenAlex, DataCite, Math-Net.Ru and GitHub, with the works that cite the papers named here; and general web searches in English and Russian. We found neither Theorem~\ref{main} for $n\ge2$ nor Theorem~\ref{sq}.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}
+\bibitem{Led} F. Ledrappier, \emph{Un champ markovien peut \^etre d'entropie nulle et m\'elangeant}, C. R. Acad. Sci. Paris S\'er. A 287 (1978), 561--563.
+\bibitem{Mo} S. Mozes, \emph{Mixing of all orders of Lie groups actions}, Invent. Math. 107 (1992), 235--241.
+\bibitem{O} OpenAI, \emph{Rokhlin's multiple-mixing problem for one transformation}, preprint, 23 September 2026, \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Rokhlins-multiple-mixing-problem-for-one-transformation-September-23-2026/paper.pdf}{github.com/openai/math}.
+\bibitem{Ro} V. A. Rokhlin, \emph{On endomorphisms of compact commutative groups}, Izv. Akad. Nauk SSSR Ser. Mat. 13 (1949), 329--340 (in Russian).
+\bibitem{Ry91} V. V. Ryzhikov, \emph{Connection between the mixing properties of a flow and the isomorphism of the transformations that compose it}, Mat. Zametki 49:6 (1991), 98--106 (in Russian).
+\bibitem{Ry92} V. V. Ryzhikov, \emph{Stochastic intertwinings and joinings of dynamical systems}, Mat. Zametki 52:3 (1992), 130--140 (in Russian).
+\bibitem{Ry96} V. V. Ryzhikov, \emph{Stochastic intertwinings and multiple mixing of dynamical systems}, J. Dynam. Control Systems 2 (1996), 1--19.
+\bibitem{Ry97} V. V. Ryzhikov, \emph{Intertwinings of tensor products, and the stochastic centralizer of dynamical systems}, Sb. Math. 188 (1997), 237--263.
+\bibitem{Ry00} V. V. Ryzhikov, \emph{Rokhlin's multiple mixing problem in the class of positive local rank actions}, Funct. Anal. Appl. 34 (2000), 73--75.
+\bibitem{Ry24} V. V. Ryzhikov, \emph{Multiple mixing, 75 years of Rokhlin's problem}, arXiv:2411.07234.
+\bibitem{Ti15} S. V. Tikhonov, \emph{On the absence of multiple mixing and on the centralizer of measure-preserving actions}, Math. Notes 97 (2015), 652--656.
+\bibitem{Ti18} S. V. Tikhonov, \emph{Rigidity of actions with extreme deviation from multiple mixing}, Math. Notes 103 (2018), 977--989.
+\bibitem{Ti20} S. V. Tikhonov, \emph{Multiple mixing with respect to noncoinciding sets}, Proc. Steklov Inst. Math. 308 (2020), 229--237.
+\bibitem{Ti21} S. V. Tikhonov, \emph{A violation of multiple mixing close to an extremal}, Trudy Mosk. Mat. Obshch. 82:1 (2021), 205--215 (in Russian); Trans. Moscow Math. Soc. 82 (2021), 173--181.
+\end{thebibliography}
+\end{document}
