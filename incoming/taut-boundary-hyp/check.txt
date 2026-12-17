@@ -1,3 +1,3 @@
-# taut-boundary-hyp, 2026-12-17T20:56Z: Boundary maps of a coupling of a cocompact lattice of O(n,1), U(n,1), Sp(n,1)
+# taut-boundary-hyp, 2026-12-17T21:02Z: Boundary maps of a coupling of a cocompact lattice of O(n,1), U(n,1), Sp(n,1)
 GroupApproximation.Taut.Boundary.Maps GroupApproximation.Taut.Boundary.exists_boundaryMap_left GroupApproximation.Taut.Boundary.exists_boundaryMap_right
 GroupApproximation.Taut.Boundary.Hyp GroupApproximation.Taut.Boundary.boundaryStatement

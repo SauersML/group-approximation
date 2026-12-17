@@ -20,7 +20,7 @@ The last three have `TheoremTwo` as a hypothesis, the theorem on the ergodic cou
 itself, which is the subject of other files. What leads from it to these statements is Proposition 2.9
 and Theorem 2.1 of U. Bader, A. Furman and R. Sauer, *Integrable measure equivalence and rigidity of
 hyperbolic lattices*, Invent. Math. 194 (2013), arXiv:1006.5193. Here it is `wholeGroupStatement` and
-`rigidityStatement`, both proved without hypotheses.
+`rigidityStatement`.
 -/
 
 set_option autoImplicit false

@@ -195,7 +195,7 @@ theorem startByStart_of (hK : KeepsRising) (hC : Converges) (hA : AdjointRule) (
   have uχ : Corner.InUnit χ := hχ.inUnit
   -- the case of an increasing function `G`
   have core : ∀ G : Front → ℝ, Rising D G →
-      boxMass N a b (Corner.side a b G) ≤ ENNReal.ofReal M →
+      boxMass N a b (side a b G) ≤ ENNReal.ofReal M →
       ∑' h, boxWeight N a b h * (χ h *
           ((grow N m a b c 0).semi t G h - (grow N m a b c k).semi t G h) ^ 2) ≤
         ∑' h, boxWeight N a b h * (χ h *
@@ -305,14 +305,14 @@ theorem startByStart_of (hK : KeepsRising) (hC : Converges) (hA : AdjointRule) (
       rw [hΨ']
       exact Corner.cost_semi_le hA hN0 hc0 le_rfl ht0 0 uG
     have cE : Corner.cost N a b 0 (E Ψ) ≤ Corner.cost N a b 0 Ψ := by
-      refine mul_le_mul' le_rfl (boxMass_mono fun h ↦ ?_)
+      refine mul_le_mul' le_rfl (Corner.boxMass_mono fun h ↦ ?_)
       by_cases i : b < a
-      · have e1 : Corner.side a b (E Ψ) h = E Ψ h := if_pos i
-        have e2 : Corner.side a b Ψ h = Ψ h := if_pos i
+      · have e1 : side a b (E Ψ) h = E Ψ h := if_pos i
+        have e2 : side a b Ψ h = Ψ h := if_pos i
         rw [e1, e2, hE, if_pos i]
         exact mul_le_of_le_one_left (uΨ h).1 (uχ h).2
-      · have e1 : Corner.side a b (E Ψ) h = 1 - E Ψ h := if_neg i
-        have e2 : Corner.side a b Ψ h = 1 - Ψ h := if_neg i
+      · have e1 : side a b (E Ψ) h = 1 - E Ψ h := if_neg i
+        have e2 : side a b Ψ h = 1 - Ψ h := if_neg i
         rw [e1, e2, hE, if_neg i, sub_sub_cancel]
         exact mul_le_of_le_one_left (sub_nonneg.2 (uΨ h).2) (uχ h).2
     have cU : Corner.cost N a b (0 + t) U ≤ Corner.cost N a b 0 (E Ψ) := by
@@ -347,7 +347,7 @@ theorem startByStart_of (hK : KeepsRising) (hC : Converges) (hA : AdjointRule) (
               ring
           _ ≤ boxWeight N a b h * (χ h * |Ψ h - Ψ' h|) := mul_le_mul_of_nonneg_left h4 (hw h)
       · -- here the two processes have the same mean over all starts
-        have e1 : Corner.side a b G = fun h ↦ 1 - G h := funext fun h ↦ if_neg i
+        have e1 : side a b G = fun h ↦ 1 - G h := funext fun h ↦ if_neg i
         have h5 : Summable fun h ↦ boxWeight N a b h * (1 - G h) := by
           rw [e1] at hside
           exact Corner.summable_of_mass
@@ -389,9 +389,9 @@ theorem startByStart_of (hK : KeepsRising) (hC : Converges) (hA : AdjointRule) (
   -- both cases
   have uG : Corner.InUnit G := hG.inUnit
   rcases hG with ⟨i, hG⟩ | ⟨i, hG⟩
-  · have e : Corner.side a b G = G := funext fun h ↦ if_pos i
+  · have e : side a b G = G := funext fun h ↦ if_pos i
     exact core G hG (by rw [e]; exact hmass)
-  · have e : Corner.side a b (fun h ↦ 1 - G h) = G := funext fun h ↦
+  · have e : side a b (fun h ↦ 1 - G h) = G := funext fun h ↦
       (if_neg (lt_asymm i)).trans (sub_sub_cancel 1 (G h))
     have h3 := core (fun h ↦ 1 - G h) hG (by rw [e]; exact hmass)
     have e1 : ∀ γ κ h, (grow N m a b γ κ).semi t (fun g ↦ 1 - G g) h =

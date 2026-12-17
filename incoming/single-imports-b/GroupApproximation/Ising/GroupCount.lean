@@ -470,7 +470,8 @@ theorem sum_visible_le (hk : 2 ≤ k) (hF : Groups.Separate F) (hF' : F' ⊆ F) 
     have h₄ : (T.filter fun b ↦ Fin.tail b.1 = v).card ≤ 1 + Groups.load Groups.plaqs F v := by
       omega
     exact_mod_cast h₄
-  have hmaps : ∀ b ∈ T, (Fin.tail b.1 : Site k) ∈ T.image (fun b ↦ Fin.tail b.1) := fun b hb ↦
+  have hmaps : ∀ b ∈ T, (Fin.tail b.1 : Site k) ∈
+      T.image (fun b : Bond (k + 1) ↦ (Fin.tail b.1 : Site k)) := fun b hb ↦
     Finset.mem_image_of_mem (fun b : Bond (k + 1) ↦ (Fin.tail b.1 : Site k)) hb
   rw [← hT]
   calc ∑ b ∈ T, E (Fin.tail b.1)

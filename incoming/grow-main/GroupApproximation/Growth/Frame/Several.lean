@@ -254,7 +254,7 @@ theorem mass_chain (hA : AdjointRule) {N m : ℕ} {a b c k : ℝ} (hN : 0 < N) (
       rw [List.map_cons, List.sum_cons]
     have h1 : boxMass N a b (chain (grow N m a b c k) ((F, t) :: l) G) ≤
         boxMass N a b ((grow N m a b c k).semi t (chain (grow N m a b c k) l G)) :=
-      boxMass_mono fun g ↦ mul_le_of_le_one_left (u.semi hR ht g).1 (hF g).2
+      Corner.boxMass_mono fun g ↦ mul_le_of_le_one_left (u.semi hR ht g).1 (hF g).2
     have h2 := Corner.mass_semi_le hA (N := N) (m := m) (a := a) (b := b) hN hc1 hc hk ht u
     rw [e1] at h2
     calc _ ≤ _ := h1

@@ -1,2 +1,2 @@
-# taut-couple, 2026-12-17T20:24Z: Fundamental domains and subgroups for the boundary maps of a coupling
+# taut-couple, 2026-12-17T21:02Z: Fundamental domains and subgroups for the boundary maps of a coupling
 GroupApproximation.Taut.Boundary.Coupling GroupApproximation.Taut.Boundary.isFundamentalDomain_of_ae_existsUnique GroupApproximation.Taut.Boundary.sigmaFinite_of_domain GroupApproximation.Taut.Boundary.HasGauge.through GroupApproximation.Taut.Boundary.HasCentre.through GroupApproximation.Taut.Boundary.exists_domain_haar

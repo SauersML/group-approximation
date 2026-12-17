@@ -8,10 +8,10 @@ set_option autoImplicit false
 /-!
 # A hyperbolic plane in the ball, and enough motions
 
-`Model E W V` is a Euclidean space `E = W × V` with a product that multiplies the norms, and with the
-projections `lines` to the lines of this product. The unit ball of `E` is the hyperbolic plane. For
-`y` in the ball, `mot y` is the motion that takes `y` to the centre, fixes the boundary point `(1, 0)`
-and is affine on the Siegel domain. It is defined on the closed ball. The two rules
+`Model E W V` is a Euclidean space `E = W × V` with a product that multiplies the norms, and with
+the projections `lines` to the lines of this product. The unit ball of `E` is the hyperbolic plane.
+For `y` in the ball, `mot y` is the motion that takes `y` to the centre, fixes the boundary point
+`(1, 0)` and is affine on the Siegel domain. It is defined on the closed ball. The two rules
 
   `q (mot y p) (mot y r) * (q y p * q y r) = (1 - ‖y‖²)² * q p r`,
   `(1 - ‖mot y p‖²) * q y p = (1 - ‖y‖²) * (1 - ‖p‖²)`,
@@ -75,7 +75,8 @@ theorem contDiffAt_cay {f : G → W × V} (hf : ContDiffAt ℝ n f z) (h : A.one
 theorem contDiffAt_cayInv {f : G → W × V} (hf : ContDiffAt ℝ n f z) (h : (f z).1 ≠ 0) :
     ContDiffAt ℝ n (fun x => A.cayInv (f x)) z := by
   have h1 : ContDiffAt ℝ n (fun x => ivs (f x).1) z := contDiffAt_ivs hf.fst h
-  exact ((contDiffAt_const (c := A.one)).sub h1).prodMk (A.contDiffAt_mul (A.contDiffAt_conj h1) hf.snd)
+  exact ((contDiffAt_const (c := A.one)).sub h1).prodMk
+    (A.contDiffAt_mul (A.contDiffAt_conj h1) hf.snd)
 
 theorem contDiffAt_height {f : G → W × V} (hf : ContDiffAt ℝ n f z) :
     ContDiffAt ℝ n (fun x => A.height (f x)) z :=
@@ -127,8 +128,7 @@ theorem norm_gap_sq (ξ : Bary.Boundary E) (r : E) :
 
 theorem form_smul_left (c : ℝ) (p r : W × V) : M.form (c • p) r = c ^ 2 * M.form p r := by
   have h1 : M.mul (c • p).1 (c • p).2 = c ^ 2 • M.mul p.1 p.2 := by
-    rw [Prod.smul_fst, Prod.smul_snd, map_smul, map_smul, pow_two, mul_smul]
-    rfl
+    rw [Prod.smul_fst, Prod.smul_snd, map_smul, M.mul_smul_fst, pow_two, mul_smul]
   rw [Comp.form, h1, real_inner_smul_left, Prod.smul_fst, Prod.smul_snd, norm_smul, norm_smul,
     mul_pow, mul_pow, Real.norm_eq_abs, sq_abs, Comp.form]
   ring

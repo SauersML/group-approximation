@@ -10,11 +10,11 @@ set_option autoImplicit false
 
 The general theorems on barycentres apply to the hyperbolic plane of a product that multiplies the
 norms: the surface measure of the sphere is the measure seen from the centre (`Model.isVisual`), and
-`Model.space` is this plane in the chart (`Model.isModel`). For the Cayley plane the projections to the
-lines are given by a linear map on symmetric matrices that preserves the trace, the identity and
-positivity (`isLinear_cayleyLines`). So the inequality of G. Besson, G. Courtois and S. Gallot for the
-Jacobian of the natural map holds, and `cayleyBarycentre` has all the properties that the deformation
-uses. For the Cayley plane this inequality is due to Y. Ruan, arXiv:2203.14418.
+`Model.space` is this plane in the chart (`Model.isModel`). For the Cayley plane the projections to
+the lines are given by a linear map on symmetric matrices that preserves the trace, the identity and
+positivity (`isLinear_cayleyLines`). So the inequality of G. Besson, G. Courtois and S. Gallot for
+the Jacobian of the natural map holds, and `cayleyBarycentre` has all the properties that the
+deformation uses. For the Cayley plane this inequality is due to Y. Ruan, arXiv:2203.14418.
 -/
 
 open MeasureTheory Metric Set

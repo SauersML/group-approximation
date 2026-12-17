@@ -22,7 +22,7 @@ is the interface.
 * `mass_contour_le`: a given contour has probability at most `exp (-β * #Γ)`.
 * `card_bdry_le`, `exists_peeling`: a set of sites can be built up site by site in such a way that
   the boundary of each part has at most twice as many plaquettes as the boundary of the whole set.
-* `sum_flip_le`: so flipping a set `V` costs at most `exp (2 * β * #∂V)` times the energy.
+* `sum_flip_le`: so flipping a set `V` costs at most `4 * #Λ * exp (2 * β * #∂V)` times the energy.
 * `sum_varOf_le`: the variances, summed over a family of sets `U`, are bounded by the energy.
 * `sum_varOf_interfaces_le`: the mean of the conditional variance, given the interface.
 * `variance_le_of_no_interface`: the whole variance, if the boundary condition is constant.
@@ -1480,7 +1480,8 @@ theorem sum_flip_le (hβ : 0 ≤ β) {V : Finset (Site d)} (hV : V ⊆ Λ) (f : 
         rw [hD]
         ring
 
-/-- **Removing or adding any short contour** costs at most a factor `exp (3 * β * n)`. -/
+/-- **Removing or adding any short contour** costs at most a factor
+`(#Λ) ^ 2 / 4 * exp (3 * β * n)`. -/
 theorem sum_short_le (hd : 1 ≤ d) (hβ : coldFrom d ≤ β) (n : ℕ) (f : Finset (Site d) → ℝ) :
     ∑ W ∈ Λ.powerset, ∑ Γ ∈ (contours Λ).filter (fun Γ ↦ Γ.card ≤ n),
         prob β η Λ W * (f W - f (symmDiff W (fill Γ))) ^ 2 ≤

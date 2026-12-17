@@ -8,8 +8,8 @@ set_option autoImplicit false
 /-!
 # The Cayley transform and the affine motions of the Siegel domain
 
-Let `A : Comp W V`. A point of `W × V` with `‖(k, v)‖ < 1` is a point of a hyperbolic plane over
-`A` in its ball model. The transform `cay (k, v) = (2 η / ‖η‖², η v / ‖η‖²)`, `η = 1 - k`, carries the
+Let `A : Comp W V`. A point of `W × V` with `‖(k, v)‖ < 1` is a point of a hyperbolic plane over `A`
+in its ball model. The transform `cay (k, v) = (2 η / ‖η‖², η v / ‖η‖²)`, `η = 1 - k`, carries the
 ball to the Siegel domain `0 < height w`, where `height (z, x) = ⟪z, 1⟫ - 1 - ‖x‖²`.
 
 For each point `w` of the Siegel domain there is an affine map `tr w` which takes the image `(2, 0)`
@@ -178,8 +178,7 @@ theorem ker_cay {p q : W × V} (hp : A.one - p.1 ≠ 0) (hq : A.one - q.1 ≠ 0)
         (‖η‖ ^ 2 * ‖θ‖ ^ 2) • A.one - A.star (A.mul θ u) (A.mul η v)) := by
     have e1 : A.star ((‖θ‖ ^ 2)⁻¹ • A.mul θ u) ((‖η‖ ^ 2)⁻¹ • A.mul η v) =
         ((‖θ‖ ^ 2)⁻¹ * (‖η‖ ^ 2)⁻¹) • A.star (A.mul θ u) (A.mul η v) := by
-      rw [map_smul, map_smul, mul_comm, mul_smul]
-      rfl
+      rw [map_smul, A.star_smul_fst, mul_comm, mul_smul]
     simp only [cay, sub_sub_cancel, ivs, A.conj_smul, e1]
     generalize ‖η‖ ^ 2 = c at h1 ⊢
     generalize ‖θ‖ ^ 2 = d at h2 ⊢
@@ -272,8 +271,7 @@ theorem tr_tr {w p : W × V} (hw : 0 < A.height w) (hp : 0 < A.height p) (r : W 
   rw [ht2, hs2]
   refine Prod.ext ?_ ?_
   · have e : A.star (x + t • v) u = A.star x u + t • A.star v u := by
-      rw [map_add, map_smul]
-      rfl
+      rw [A.star_add_fst, A.star_smul_fst]
     simp only [e]
     simp only [map_add, map_smul]
     module
@@ -308,8 +306,7 @@ theorem ker_tr {w : W × V} (hw : 0 < A.height w) (p q : W × V) :
     have e1 : A.star (w.2 + t • q.2) (w.2 + t • p.2) = ‖w.2‖ ^ 2 • A.one + t • A.star w.2 p.2 +
         t • A.star q.2 w.2 + (t * t) • A.star q.2 p.2 := by
       have e2 : ∀ y, A.star (w.2 + t • q.2) y = A.star w.2 y + t • A.star q.2 y := fun y => by
-        rw [map_add, map_smul]
-        rfl
+        rw [A.star_add_fst, A.star_smul_fst]
       rw [e2, map_add, map_add, map_smul, map_smul, A.star_self]
       module
     simp only [tr, ht, A.conj_add, A.conj_sub, A.conj_smul, A.conj_one, A.conj_star, e1, h1]

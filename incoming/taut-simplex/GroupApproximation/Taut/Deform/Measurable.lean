@@ -58,6 +58,7 @@ theorem measurable_fderiv_param {Q : Ω → E → E} (hQm : Measurable fun p : �
   refine ((hQ p.1) p.2).hasFDerivAt.lim v ?_
   exact tendsto_norm_atTop_atTop.comp tendsto_natCast_atTop_atTop
 
+omit [MeasurableSpace E] [BorelSpace E] in
 theorem continuous_symm {L : E → E ≃L[ℝ] E} (hL : Continuous fun y => (L y : Lin E)) :
     Continuous fun y => ((L y).symm : Lin E) := by
   have h1 : (fun y => ((L y).symm : Lin E)) =
@@ -69,6 +70,7 @@ theorem continuous_symm {L : E → E ≃L[ℝ] E} (hL : Continuous fun y => (L y
     ContinuousAt.comp (f := fun y => (L y : Lin E))
       (contDiffAt_map_inverse (𝕜 := ℝ) (n := 0) (L y)).continuousAt hL.continuousAt
 
+omit [MeasurableSpace E] [BorelSpace E] in
 theorem measurable_comp_lin {X : Type*} [MeasurableSpace X] {A A' : X → Lin E}
     (h : Measurable A) (h' : Measurable A') : Measurable fun x => (A x).comp (A' x) :=
   (isBoundedBilinearMap_comp (𝕜 := ℝ) (E := E) (F := E) (G := E)).continuous.measurable.comp
@@ -88,6 +90,7 @@ section Bar
 
 variable {B : Type*} [MeasurableSpace B] {𝓗 : Space E B} {Ω : Type*} [MeasurableSpace Ω]
 
+omit [FiniteDimensional ℝ E] [BorelSpace E] in
 /-- The mixed measures of a measurable family of boundary maps are a measurable family. -/
 theorem measurable_mix {Φ : Ω × B → B} (hΦ : Measurable Φ) (p : ℝ × E × E) :
     Measurable fun ω => mix 𝓗 (fun b => Φ (ω, b)) p := by
@@ -97,9 +100,11 @@ theorem measurable_mix {Φ : Ω × B → B} (hΦ : Measurable Φ) (p : ℝ × E 
       ENNReal.ofReal (Real.cos p.1 ^ 2) * 𝓗.ν p.2.1 A +
         ENNReal.ofReal (Real.sin p.1 ^ 2) * 𝓗.ν p.2.2 (Prod.mk ω ⁻¹' (Φ ⁻¹' A)) := by
     funext ω
-    rw [mix, Measure.add_apply, Measure.smul_apply, Measure.smul_apply, smul_eq_mul, smul_eq_mul,
-      Measure.map_apply (hΦ.comp measurable_prodMk_left) hA]
-    rfl
+    have h2 : Measurable fun b => Φ (ω, b) := hΦ.comp measurable_prodMk_left
+    rw [mix, Measure.add_apply, Measure.smul_apply, Measure.smul_apply, smul_eq_mul, smul_eq_mul]
+    exact congrArg (fun r => ENNReal.ofReal (Real.cos p.1 ^ 2) * 𝓗.ν p.2.1 A +
+      ENNReal.ofReal (Real.sin p.1 ^ 2) * r) (Measure.map_apply h2 hA)
+  change Measurable fun ω => mix 𝓗 (fun b => Φ (ω, b)) p A
   rw [h1]
   exact measurable_const.add ((measurable_measure_prodMk_left (hΦ hA)).const_mul _)
 

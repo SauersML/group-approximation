@@ -161,8 +161,8 @@ theorem flip_state : (state L (σ, v)).flip (((i : ℕ) : ℤ) - L) =
         have e2 : ((i : ℕ) : ℤ) - L + 1 ≠ ((i : ℕ) : ℤ) - L := by omega
         rw [e1, Front.flip_of_ne e2, Front.flip_self, h2, Equiv.swap_apply_right]
         omega
-      · have h3 : (j : ℕ) ≠ i := fun e ↦ h1 (Fin.ext e)
-        have h4 : (j : ℕ) ≠ i + 1 := fun e ↦ h2 (Fin.ext e)
+      · have h3 : (j : ℕ) ≠ (i : ℕ) := fun e ↦ h1 (Fin.ext e)
+        have h4 : (j : ℕ) ≠ (i : ℕ) + 1 := fun e ↦ h2 (Fin.ext e)
         have e1 : ((j : ℕ) : ℤ) - ((L : ℤ) + 1) + 1 ≠ ((i : ℕ) : ℤ) - L := by omega
         have e2 : ((j : ℕ) : ℤ) - ((L : ℤ) + 1) ≠ ((i : ℕ) : ℤ) - L := by omega
         rw [Front.flip_of_ne e1, Front.flip_of_ne e2, Equiv.swap_apply_of_ne_of_ne h1 h2]
@@ -299,7 +299,7 @@ theorem left_state : (state L (σ, v)).liftLeft (-((L + 1 : ℕ) : ℤ)) (sgn (�
   have step := state_step L (σ, v)
   obtain ⟨h, hh⟩ : ∃ h, h = state L (σ, v) := ⟨_, rfl⟩
   rw [← hh] at s z0 ht step ⊢
-  refine eq_state (ht.liftLeft (Nat.succ_pos L) _) (fun j ↦ ?_) ?_
+  refine eq_state (ht.liftLeft (by omega) _) (fun j ↦ ?_) ?_
   · change h.liftLeft _ _ _ = h.liftLeft _ _ _ + sgn (turn 0 σ j)
     rw [Front.liftLeft_apply, Front.liftLeft_apply]
     by_cases h1 : j = 0
@@ -325,8 +325,8 @@ theorem left_stay : (state L (σ, v)).liftLeft (-((L + 1 : ℕ) : ℤ)) (-sgn (�
     state L (σ, v) := by
   by_contra hne
   have s := state_left L σ v
-  have h1 := (Front.liftLeft_of_tidy (s := -sgn (σ 0)) (Nat.succ_pos L) (tidy_state L (σ, v)) rfl
-    fun e ↦ hne e.symm).2.1
+  have h1 := (Front.liftLeft_of_tidy (N := L + 1) (s := -sgn (σ 0)) (by omega)
+    (tidy_state L (σ, v)) rfl fun e ↦ hne e.symm).2.1
   have h2 := sign_or (σ 0)
   omega
 
@@ -341,7 +341,7 @@ theorem right_state : (state L (σ, v)).liftRight ((L + 1 : ℕ) : ℤ)
   rw [← hh] at s z0 ht step ⊢
   have s' : h (((L + 1 : ℕ) : ℤ) - 1) =
       h ((L + 1 : ℕ) : ℤ) + -sgn (σ (Fin.last (2 * L + 1))) := by omega
-  refine eq_state (ht.liftRight (Nat.succ_pos L) _) (fun j ↦ ?_) ?_
+  refine eq_state (ht.liftRight (by omega) _) (fun j ↦ ?_) ?_
   · change h.liftRight _ _ _ = h.liftRight _ _ _ + sgn (turn (Fin.last (2 * L + 1)) σ j)
     have hj := j.isLt
     rw [Front.liftRight_apply, Front.liftRight_apply]
@@ -369,7 +369,7 @@ theorem right_stay : (state L (σ, v)).liftRight ((L + 1 : ℕ) : ℤ)
     (sgn (σ (Fin.last (2 * L + 1)))) = state L (σ, v) := by
   by_contra hne
   have s := state_right L σ v
-  have h1 := (Front.liftRight_of_tidy (s := sgn (σ (Fin.last (2 * L + 1)))) (Nat.succ_pos L)
+  have h1 := (Front.liftRight_of_tidy (N := L + 1) (s := sgn (σ (Fin.last (2 * L + 1)))) (by omega)
     (tidy_state L (σ, v)) rfl fun e ↦ hne e.symm).2.1
   have h2 := sign_or (σ (Fin.last (2 * L + 1)))
   omega

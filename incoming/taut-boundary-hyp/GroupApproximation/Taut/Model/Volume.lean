@@ -270,8 +270,9 @@ theorem measurePreserving_linAct (g : hypGroup K n) :
     MeasurePreserving (linAct g) (volume : Measure (K × V K n)) volume := by
   have h1 := abs_det_linAct g
   have h0 : LinearMap.det (linAct g) ≠ 0 := fun h => by simp [h] at h1
-  haveI : (volume : Measure (K × V K n)).IsAddHaarMeasure :=
-    Measure.prod.instIsAddHaarMeasure (volume : Measure K) (volume : Measure (V K n))
+  haveI : (volume : Measure (K × V K n)).IsAddHaarMeasure := by
+    rw [Measure.volume_eq_prod]
+    infer_instance
   refine ⟨(LinearMap.continuous_of_finiteDimensional _).measurable, ?_⟩
   rw [Measure.map_linearMap_addHaar_eq_smul_addHaar volume h0, abs_inv, h1, inv_one,
     ENNReal.ofReal_one, one_smul]

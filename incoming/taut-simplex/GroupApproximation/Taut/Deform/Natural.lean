@@ -29,19 +29,23 @@ noncomputable def natural (𝓑 : Barycentre 𝓗) (Ψ : B → B) (y : E) : E :=
 /-- A measurable map of the boundary such that the images of the visual measures have no atoms. -/
 structure Admissible (𝓗 : Space E B) (Ψ : B → B) : Prop where
   measurable : Measurable Ψ
-  noAtoms : ∀ y, NoAtoms ((𝓗.ν y).map Ψ)
+  noAtoms : ∀ y, NullSingletonClass ((𝓗.ν y).map Ψ)
 
+omit [FiniteDimensional ℝ E] [BorelSpace E] in
 theorem mix_zero (Ψ : B → B) (y z : E) : mix 𝓗 Ψ (0, y, z) = 𝓗.ν y := by
   simp [mix]
 
+omit [FiniteDimensional ℝ E] [BorelSpace E] in
 theorem mix_pi_div_two (Ψ : B → B) (y z : E) :
     mix 𝓗 Ψ (Real.pi / 2, y, z) = (𝓗.ν z).map Ψ := by
   simp [mix]
 
+omit [FiniteDimensional ℝ E] [BorelSpace E] in
 theorem natural_eq (𝓑 : Barycentre 𝓗) (Ψ : B → B) (y z : E) :
     natural 𝓑 Ψ y = 𝓑.bar (mix 𝓗 Ψ (Real.pi / 2, z, y)) := by
   rw [mix_pi_div_two, natural]
 
+omit [FiniteDimensional ℝ E] [BorelSpace E] in
 theorem hasFDerivAt_natural (𝓑 : Barycentre 𝓗) {Ψ : B → B} (hΨ : Admissible 𝓗 Ψ) (y : E) :
     HasFDerivAt (natural 𝓑 Ψ)
       ((fderiv ℝ (fun p => 𝓑.bar (mix 𝓗 Ψ p)) (Real.pi / 2, y, y)).comp
@@ -56,8 +60,9 @@ theorem hasFDerivAt_natural (𝓑 : Barycentre 𝓗) {Ψ : B → B} (hΨ : Admis
   have h3 : natural 𝓑 Ψ = (fun p => 𝓑.bar (mix 𝓗 Ψ p)) ∘ fun z : E => (Real.pi / 2, y, z) :=
     funext fun z => natural_eq 𝓑 Ψ z y
   rw [h3]
-  exact HasFDerivAt.comp y h1 h2
+  exact HasFDerivAt.comp (f := fun z : E => (Real.pi / 2, y, z)) y h1 h2
 
+omit [FiniteDimensional ℝ E] [BorelSpace E] in
 theorem contDiff_natural (𝓑 : Barycentre 𝓗) {Ψ : B → B} (hΨ : Admissible 𝓗 Ψ) :
     ContDiff ℝ 1 (natural 𝓑 Ψ) := by
   have h3 : natural 𝓑 Ψ = (fun p => 𝓑.bar (mix 𝓗 Ψ p)) ∘
@@ -67,12 +72,22 @@ theorem contDiff_natural (𝓑 : Barycentre 𝓗) {Ψ : B → B} (hΨ : Admissib
   exact (𝓑.smooth Ψ hΨ.measurable hΨ.noAtoms).comp
     (contDiff_const.prodMk (contDiff_const.prodMk contDiff_id))
 
+omit [FiniteDimensional ℝ E] [BorelSpace E] in
 /-- The formula (2.1) for the natural map, in frames. -/
 theorem inner_K_frameDeriv_natural (𝓑 : Barycentre 𝓗) {Ψ : B → B} (hΨ : Admissible 𝓗 Ψ)
     (y v w : E) :
     ⟪𝓑.K ((𝓗.ν y).map Ψ) (natural 𝓑 Ψ y) (frameDeriv 𝓗.L (natural 𝓑 Ψ) y v), w⟫ =
       𝓗.h * ∫ b, ⟪𝓗.u (Ψ b) (natural 𝓑 Ψ y), w⟫ * ⟪𝓗.u b y, v⟫ ∂𝓗.ν y := by
-  have h1 := 𝓑.deriv Ψ hΨ.measurable hΨ.noAtoms (Real.pi / 2, y, y) 0 ((𝓗.L y).symm v) w
+  have h1 : ⟪𝓑.K (mix 𝓗 Ψ (Real.pi / 2, y, y)) (𝓑.bar (mix 𝓗 Ψ (Real.pi / 2, y, y)))
+      (𝓗.L (𝓑.bar (mix 𝓗 Ψ (Real.pi / 2, y, y)))
+        (fderiv ℝ (fun p => 𝓑.bar (mix 𝓗 Ψ p)) (Real.pi / 2, y, y)
+          (0, 0, (𝓗.L y).symm v))), w⟫ =
+      Real.cos (Real.pi / 2) ^ 2 * (𝓗.h * ∫ b, ⟪𝓗.u b (𝓑.bar (mix 𝓗 Ψ (Real.pi / 2, y, y))), w⟫ *
+        ⟪𝓗.u b y, 𝓗.L y 0⟫ ∂𝓗.ν y) +
+      Real.sin (Real.pi / 2) ^ 2 * (𝓗.h *
+        ∫ b, ⟪𝓗.u (Ψ b) (𝓑.bar (mix 𝓗 Ψ (Real.pi / 2, y, y))), w⟫ *
+          ⟪𝓗.u b y, 𝓗.L y ((𝓗.L y).symm v)⟫ ∂𝓗.ν y) :=
+    𝓑.deriv Ψ hΨ.measurable hΨ.noAtoms (Real.pi / 2, y, y) 0 ((𝓗.L y).symm v) w
   have h2 : fderiv ℝ (natural 𝓑 Ψ) y ((𝓗.L y).symm v) =
       fderiv ℝ (fun p => 𝓑.bar (mix 𝓗 Ψ p)) (Real.pi / 2, y, y) (0, 0, (𝓗.L y).symm v) := by
     rw [(hasFDerivAt_natural 𝓑 hΨ y).fderiv]
@@ -96,7 +111,8 @@ theorem transport_ae (𝓑 : Barycentre 𝓗) {Ψ : B → B} (hΨ : Admissible �
   obtain ⟨q, hq⟩ : ∃ q, q = natural 𝓑 Ψ y := ⟨_, rfl⟩
   let D : E →ₗᵢ[ℝ] E := ⟨(frameDeriv 𝓗.L (natural 𝓑 Ψ) y).toLinearMap, hiso⟩
   let U : E ≃ₗᵢ[ℝ] E := D.toLinearIsometryEquiv rfl
-  have hU : ∀ v, U v = frameDeriv 𝓗.L (natural 𝓑 Ψ) y v := fun v => rfl
+  have hU : ∀ v, U v = frameDeriv 𝓗.L (natural 𝓑 Ψ) y v :=
+    fun v => congrFun (D.coe_toLinearIsometryEquiv rfl) v
   let e := stdOrthonormalBasis ℝ E
   have m1 : Measurable fun b => 𝓗.u (Ψ b) q := (𝓗.u_meas q).comp hΨ.measurable
   have m2 : Measurable fun b => U.symm (𝓗.u (Ψ b) q) := U.symm.continuous.measurable.comp m1
@@ -104,12 +120,12 @@ theorem transport_ae (𝓑 : Barycentre 𝓗) {Ψ : B → B} (hΨ : Admissible �
     rw [LinearIsometryEquiv.norm_map, 𝓗.norm_u]
   have n2 : ∀ b, ‖𝓗.u b y‖ = 1 := fun b => 𝓗.norm_u b y
   have ha : ∀ b v, ⟪U.symm (𝓗.u (Ψ b) q), v⟫ = ⟪𝓗.u (Ψ b) q, U v⟫ := fun b v => by
-    rw [← U.inner_map_map, LinearIsometryEquiv.apply_symm_apply]
+    rw [← U.inner_map_map (U.symm (𝓗.u (Ψ b) q)) v, LinearIsometryEquiv.apply_symm_apply]
   -- the mean of the inner product is the trace of `K`, divided by the entropy
   have h1 : ∫ b, ⟪U.symm (𝓗.u (Ψ b) q), 𝓗.u b y⟫ ∂𝓗.ν y = 1 := by
     have h2 : ∀ b, ⟪U.symm (𝓗.u (Ψ b) q), 𝓗.u b y⟫ =
         ∑ i, ⟪𝓗.u (Ψ b) q, U (e i)⟫ * ⟪𝓗.u b y, e i⟫ := fun b => by
-      rw [← e.sum_inner_mul_inner]
+      rw [← e.sum_inner_mul_inner (U.symm (𝓗.u (Ψ b) q)) (𝓗.u b y)]
       refine Finset.sum_congr rfl fun i _ => ?_
       rw [ha, real_inner_comm (𝓗.u b y) (e i)]
     have h3 : ∀ i, 𝓗.h * ∫ b, ⟪𝓗.u (Ψ b) q, U (e i)⟫ * ⟪𝓗.u b y, e i⟫ ∂𝓗.ν y =
@@ -118,8 +134,8 @@ theorem transport_ae (𝓑 : Barycentre 𝓗) {Ψ : B → B} (hΨ : Admissible �
         inner_K_frameDeriv_natural 𝓑 hΨ y (e i)]
     have h4 : 𝓗.h * ∫ b, ⟪U.symm (𝓗.u (Ψ b) q), 𝓗.u b y⟫ ∂𝓗.ν y = 𝓗.h := by
       rw [integral_congr_ae (Filter.Eventually.of_forall h2), integral_finsetSum _ fun i _ =>
-        integrable_inner_mul (𝓗.ν y) m1 (𝓗.u_meas y) (fun b => (𝓗.norm_u _ _).le)
-          (fun b => (𝓗.norm_u _ _).le) (e i) (U (e i)), Finset.mul_sum,
+        integrable_inner_mul (𝓗.ν y) m1 (𝓗.u_meas y) (fun _ => (𝓗.norm_u _ _).le)
+          (fun _ => (𝓗.norm_u _ _).le) (e i) (U (e i)), Finset.mul_sum,
         Finset.sum_congr rfl fun i _ => h3 i]
       have h5 := LinearMap.trace_eq_sum_inner
         (𝓑.K ((𝓗.ν y).map Ψ) q : E →ₗ[ℝ] E) (e.map U)

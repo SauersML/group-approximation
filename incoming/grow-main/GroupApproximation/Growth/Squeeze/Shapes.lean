@@ -110,7 +110,7 @@ theorem lineFlip_of_zero (y : Fin n ⊕ Bool) (σ : Fin (n + 1) → Bool) (h : l
       · rw [h4, Equiv.swap_apply_right, h2]
       · rw [Equiv.swap_apply_of_ne_of_ne h3 h4]
   · have h1 := lineSign_end b σ
-    omega
+    exact absurd h (by omega)
 
 theorem lineFlip_opp (y : Fin n ⊕ Bool) (σ : Fin (n + 1) → Bool) :
     lineFlip y (fun j ↦ !σ j) = fun j ↦ !lineFlip y σ j := by
@@ -132,7 +132,8 @@ theorem lineSign_opp (y : Fin n ⊕ Bool) (σ : Fin (n + 1) → Bool) :
     omega
   · cases b
     · exact sgn_not (σ 0)
-    · exact congrArg Neg.neg (sgn_not (σ (Fin.last n)))
+    · change -sgn (!σ (Fin.last n)) = - -sgn (σ (Fin.last n))
+      rw [sgn_not]
 
 /-- **Balance**: there are as many minima as maxima, if the ends are counted with weight `1 / 2`. -/
 theorem line_balance (σ : Fin (n + 1) → Bool) :

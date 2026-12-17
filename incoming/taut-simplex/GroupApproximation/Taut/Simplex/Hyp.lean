@@ -49,6 +49,19 @@ variable (c : CentreMap (hypMotions K n) Γ.subtype N)
 theorem chart_chartS (ζ : Γ → Hyp K n) (y : V K n) : chart (chartS c ζ y) = hypS c ζ (chart y) :=
   chart.apply_symm_apply _
 
+/-- The inverse of the chart. -/
+theorem symm_chart_eq (x : Hyp K n) : chart.symm x = ch (x : V K n) • (x : V K n) := by
+  obtain ⟨y, rfl⟩ := chart.surjective x
+  have h0 : 0 < 1 + ‖y‖ ^ 2 := by positivity
+  have h1 : 1 - ‖(chart y : V K n)‖ ^ 2 = (1 + ‖y‖ ^ 2)⁻¹ := by
+    rw [val_chart, norm_smul, mul_pow, norm_inv, inv_pow,
+      Real.norm_of_nonneg (Real.sqrt_nonneg _), Real.sq_sqrt h0.le]
+    linear_combination (-1 : ℝ) * mul_inv_cancel₀ h0.ne'
+  have h2 : ch (chart y : V K n) = √(1 + ‖y‖ ^ 2) := by
+    rw [ch, h1, Real.sqrt_inv, inv_inv]
+  rw [Homeomorph.symm_apply_apply, h2, val_chart, smul_smul,
+    mul_inv_cancel₀ (Real.sqrt_pos.2 h0).ne', one_smul]
+
 theorem contDiff_chartS (ζ : Γ → Hyp K n) : ContDiff ℝ 1 (chartS c ζ) := by
   refine contDiff_iff_contDiffAt.2 fun y => ?_
   have hζ : ∀ γ, ((ζ γ : Hyp K n) : V K n) ∈ ball (0 : V K n) 1 := fun γ => val_mem_ball (ζ γ)
@@ -57,13 +70,17 @@ theorem contDiff_chartS (ζ : Γ → Hyp K n) : ContDiff ℝ 1 (chartS c ζ) := 
   have h2 : ContDiffAt ℝ 1 (c.S fun γ => ζ γ) (chart y : V K n) :=
     ((c.smooth _ hζ).contDiffAt (isOpen_ball.mem_nhds (val_mem_ball _))).of_le
       (mod_cast (le_top : (1 : ℕ∞) ≤ ⊤))
-  have h3 : ContDiffAt ℝ 1 (OpenPartialHomeomorph.univUnitBall (E := V K n)).symm
-      (c.S (fun γ => ζ γ) (chart y : V K n)) :=
-    OpenPartialHomeomorph.contDiffOn_univUnitBall_symm.contDiffAt
-      (isOpen_ball.mem_nhds (c.mapsTo _ hζ (val_mem_ball _)))
-  have h4 : ContDiffAt ℝ 1 ((c.S fun γ => ζ γ) ∘ fun z : V K n => (chart z : V K n)) y :=
+  have h3 : ContDiffAt ℝ 1 (fun z : V K n => c.S (fun γ => ζ γ) (chart z : V K n)) y :=
     h2.comp y h1
-  exact ContDiffAt.comp (g := (OpenPartialHomeomorph.univUnitBall (E := V K n)).symm) y h3 h4
+  have h4 : 0 < 1 - ‖c.S (fun γ => ζ γ) (chart y : V K n)‖ ^ 2 :=
+    one_sub_norm_sq_pos (mem_ball_zero_iff.1 (c.mapsTo _ hζ (val_mem_ball _)))
+  have h5 : ContDiffAt ℝ 1 (fun z : V K n => ch (c.S (fun γ => ζ γ) (chart z : V K n))) y :=
+    ((contDiffAt_const.sub (h3.norm_sq ℝ)).sqrt h4.ne').inv (Real.sqrt_pos.2 h4).ne'
+  have h6 : chartS c ζ = fun z : V K n =>
+      ch (c.S (fun γ => ζ γ) (chart z : V K n)) • c.S (fun γ => ζ γ) (chart z : V K n) :=
+    funext fun z => symm_chart_eq (hypS c ζ (chart z))
+  rw [h6]
+  exact h5.smul h3
 
 theorem hypS_smul (ζ : Γ → Hyp K n) (g h : Γ) (y : Hyp K n) :
     hypS c (fun γ => h • ζ (g⁻¹ * γ)) (g • y) = h • hypS c ζ y :=

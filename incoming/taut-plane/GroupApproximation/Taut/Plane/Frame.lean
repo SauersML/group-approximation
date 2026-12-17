@@ -10,14 +10,14 @@ set_option autoImplicit false
 /-!
 # The orthonormal frame, the metric and the volume
 
-The chart is `pt y = y / √(1 + ‖y‖²)`, from the whole Euclidean space onto the ball. The frame at `y`
-is the derivative at `y` of the chart followed by the motion that takes `pt y` to the centre. The
-motions depend smoothly on both variables, so the frame is continuous, and its determinant is
+The chart is `pt y = y / √(1 + ‖y‖²)`, from the whole Euclidean space onto the ball. The frame at
+`y` is the derivative at `y` of the chart followed by the motion that takes `pt y` to the centre.
+The motions depend smoothly on both variables, so the frame is continuous, and its determinant is
 positive because it is 1 at the origin and never 0.
 
 The derivative at `x` of the motion that takes `x` to the centre has the length
-`‖D v‖² (1 - ‖x‖²)² = (1 - ‖x‖²) ‖v‖² + form x v` (`norm_fderiv_mot`). If the lines have dimension `δ`
-and the space has dimension `N`, its determinant is `(1 - ‖x‖²) ^ (-(N + δ) / 2)` up to the sign
+`‖D v‖² (1 - ‖x‖²)² = (1 - ‖x‖²) ‖v‖² + form x v` (`norm_fderiv_mot`). If the lines have dimension
+`δ` and the space has dimension `N`, its determinant is `(1 - ‖x‖²) ^ (-(N + δ) / 2)` up to the sign
 (`det_sq_self`). By the chain rule this is the density of an invariant volume, and it gives the
 determinant of all motions (`det_sq_mot`).
 -/
@@ -221,7 +221,7 @@ theorem norm_fderiv_mot (hx : ‖x‖ < 1) (v : E) :
     rw [hx0]
     exact hasFDerivAt_mot hx hx
   have h2 : HasDerivAt (fun t : ℝ => M.mot x (x + t • v)) (fderiv ℝ (M.mot x) x v) 0 :=
-    h1.comp_hasDerivAt (0 : ℝ) h0
+    HasFDerivAt.comp_hasDerivAt (f := fun t : ℝ => x + t • v) (0 : ℝ) h1 h0
   have h3 := hasDerivAt_iff_tendsto_slope_zero.1 h2
   have h4 : Tendsto (fun t : ℝ => M.q x (x + t • v)) (𝓝[≠] 0) (𝓝 (M.q x x)) := by
     have h : Continuous fun t : ℝ => M.q x (x + t • v) :=
@@ -273,9 +273,8 @@ theorem det_sq_self {δ : ℕ} (hδ : ∀ ξ : Bary.Boundary E,
         ⟪(a • LinearMap.id + (a ^ 2 - a) • (M.lines.proj ξ : E →ₗ[ℝ] E)) v, v⟫ := fun v => by
       have h1 : ⟪(a • LinearMap.id + (a ^ 2 - a) • (M.lines.proj ξ : E →ₗ[ℝ] E)) v, v⟫ =
           a * ‖v‖ ^ 2 + (a ^ 2 - a) * ⟪M.lines.proj ξ v, v⟫ := by
-        rw [LinearMap.add_apply, LinearMap.smul_apply, LinearMap.smul_apply, LinearMap.id_apply,
-          inner_add_left, real_inner_smul_left, real_inner_smul_left, real_inner_self_eq_norm_sq]
-        rfl
+        change ⟪a • v + (a ^ 2 - a) • M.lines.proj ξ v, v⟫ = _
+        rw [inner_add_left, real_inner_smul_left, real_inner_smul_left, real_inner_self_eq_norm_sq]
       rw [h1]
       change ‖fderiv ℝ (M.mot x) x v‖ ^ 2 = _
       have h2 := hr v
@@ -286,11 +285,10 @@ theorem det_sq_self {δ : ℕ} (hδ : ∀ ξ : Bary.Boundary E,
       linear_combination a ^ 2 * h2 - d * h3 + (a * ‖v‖ ^ 2 - a * c) * ha1
     have hsym : ∀ v w, ⟪(a • LinearMap.id + (a ^ 2 - a) • (M.lines.proj ξ : E →ₗ[ℝ] E)) v, w⟫ =
         ⟪v, (a • LinearMap.id + (a ^ 2 - a) • (M.lines.proj ξ : E →ₗ[ℝ] E)) w⟫ := fun v w => by
-      rw [LinearMap.add_apply, LinearMap.smul_apply, LinearMap.smul_apply, LinearMap.id_apply,
-        LinearMap.add_apply, LinearMap.smul_apply, LinearMap.smul_apply, LinearMap.id_apply,
-        inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_left,
-        real_inner_smul_right, real_inner_smul_right]
-      exact congrArg (fun c => a * ⟪v, w⟫ + (a ^ 2 - a) * c) (M.lines.symm ξ v w)
+      change ⟪a • v + (a ^ 2 - a) • M.lines.proj ξ v, w⟫ =
+        ⟪v, a • w + (a ^ 2 - a) • M.lines.proj ξ w⟫
+      rw [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_left,
+        real_inner_smul_right, real_inner_smul_right, M.lines.symm]
     have hidem : ∀ v, (M.lines.proj ξ : E →ₗ[ℝ] E) ((M.lines.proj ξ : E →ₗ[ℝ] E) v) =
         (M.lines.proj ξ : E →ₗ[ℝ] E) v := M.lines.idem ξ
     have h1 := (det_sq_of_norm hsym hS).trans (det_smul_add_proj hidem (hδ ξ) a (a ^ 2 - a))
@@ -391,9 +389,7 @@ theorem fr_injective (y : E) : Function.Injective (M.fr y) := by
     HasFDerivAt.comp (g := fun w => ofPt (M.mot (M.mot (pt y) 0) w))
       (f := fun z => M.mot (pt y) (pt z)) y h2.hasFDerivAt (hasFDerivAt_fr y)
   have h4 : (fun z => ofPt (M.mot (M.mot (pt y) 0) (M.mot (pt y) (pt z)))) = id :=
-    funext fun z => by
-      rw [mot_inv_mot hy (norm_pt_lt z).le, ofPt_pt]
-      rfl
+    funext fun z => (congrArg ofPt (mot_inv_mot hy (norm_pt_lt z).le)).trans (ofPt_pt z)
   rw [h4] at h3
   have h5 := h3.unique (hasFDerivAt_id y)
   intro v w hvw

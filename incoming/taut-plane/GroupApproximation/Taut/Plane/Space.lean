@@ -11,8 +11,8 @@ set_option autoImplicit false
 # The hyperbolic plane of a product has all the properties that the proof uses
 
 `Model.space` puts together what the other files prove for the plane over a product that multiplies
-the norms, read in the chart `y ↦ y / √(1 + ‖y‖²)`. The distance of `y` and `z` is `artanh ‖g z‖` for the
-motion `g` that takes `y` to the centre, so that
+the norms, read in the chart `y ↦ y / √(1 + ‖y‖²)`. The distance of `y` and `z` is `artanh ‖g z‖`
+for the motion `g` that takes `y` to the centre, so that
 `cosh² (dist y z) = q y z / ((1 - ‖y‖²) (1 - ‖z‖²))` for points of the ball (`cosh_sq_dst`).
 -/
 
@@ -249,11 +249,14 @@ theorem exists_path [Nontrivial E] (y z : E) : ∃ c c' : ℝ → E, c 0 = y ∧
       exact (h3.sinh.div h3.cosh (Real.cosh_pos _).ne').smul_const _
     have h3 : DifferentiableAt ℝ
         (fun t : ℝ => M.mot (M.mot (pt y) 0) (Real.tanh (t * d) • (ξ : E))) t :=
-      DifferentiableAt.comp (g := M.mot (M.mot (pt y) 0)) t
-        ((contDiffAt_mot_right (M := M) (n := 1) hy' (hl _)).differentiableAt one_ne_zero) h2
+      DifferentiableAt.comp (g := M.mot (M.mot (pt y) 0))
+        (f := fun t : ℝ => Real.tanh (t * d) • (ξ : E)) t
+        ((contDiffAt_mot_right (M := M) (n := 1) hy' (hl (t * d))).differentiableAt one_ne_zero) h2
     rw [hc]
-    exact DifferentiableAt.comp (g := (ofPt : E → E)) t
-      ((contDiffAt_ofPt (n := 1) (norm_mot_lt hy' (hl _))).differentiableAt one_ne_zero) h3
+    exact DifferentiableAt.comp (g := (ofPt : E → E))
+      (f := fun t : ℝ => M.mot (M.mot (pt y) 0) (Real.tanh (t * d) • (ξ : E))) t
+      ((contDiffAt_ofPt (n := 1) (norm_mot_lt (M := M) hy' (hl (t * d)))).differentiableAt
+        one_ne_zero) h3
   refine ⟨c, deriv c, ?_, ?_, fun t => ⟨(hdiff t).hasDerivAt, ?_⟩⟩
   · rw [hc', zero_mul, Real.tanh_zero, zero_smul, mot_inv_zero hy, ofPt_pt]
   · rw [hc', one_mul, ← hξ, mot_inv_mot hy (norm_pt_lt z).le, ofPt_pt]
@@ -287,8 +290,12 @@ theorem continuous_gr_left (y : E) : Continuous fun b : Bary.Boundary E => M.gr 
 theorem hasFDerivAt_busemann_pt (b : Bary.Boundary E) (y : E) :
     HasFDerivAt (fun z => M.lines.busemann b (pt z)) ((innerSL ℝ (M.gr b y)).comp (M.fr y)) y := by
   have hy := norm_pt_lt y
-  have h1 := M.lines.hasFDerivAt_busemann (bd (M := M) hy b) Bary.zero_mem_ball
-  rw [Bary.Lines.grad_zero, ← mot_self (M := M) hy] at h1
+  have h1 : HasFDerivAt (M.lines.busemann (bd (M := M) hy b)) (innerSL ℝ (M.gr b y))
+      (M.mot (pt y) (pt y)) := by
+    have h := M.lines.hasFDerivAt_busemann (bd (M := M) hy b) Bary.zero_mem_ball
+    rw [Bary.Lines.grad_zero] at h
+    rw [mot_self hy]
+    exact h
   have h2 : HasFDerivAt (fun z => M.lines.busemann (bd (M := M) hy b) (M.mot (pt y) (pt z)))
       ((innerSL ℝ (M.gr b y)).comp (M.fr y)) y :=
     HasFDerivAt.comp (g := M.lines.busemann (bd (M := M) hy b))
@@ -301,7 +308,8 @@ theorem hasFDerivAt_busemann_pt (b : Bary.Boundary E) (y : E) :
 
 theorem busemann_sub_le (b : Bary.Boundary E) (y z : E) :
     M.lines.busemann b (pt y) - M.lines.busemann b (pt z) ≤ M.dst y z := by
-  have h1 := neg_busemann_le (M := M) (norm_mot_pt_lt (M := M) y z) (bd (norm_pt_lt y) b)
+  have h1 := neg_busemann_le (M := M) (norm_mot_pt_lt (M := M) y z)
+    (bd (M := M) (norm_pt_lt y) b)
   rw [busemann_mot (norm_pt_lt y) (norm_pt_lt z), neg_sub] at h1
   exact h1
 

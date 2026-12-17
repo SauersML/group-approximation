@@ -180,9 +180,9 @@ theorem cayleyPlane_h : cayleyPlane.h = 22 := by
   rw [finrank_tangent]
   norm_num
 
-/-- The distance, in the way in which it is usually given: for points `y`, `z` of the ball,
-`cosh² d = (1 - 2 ⟪y, z⟫ + ‖a‖² ‖c‖² + ‖b‖² ‖d‖² + 2 ⟪a* b, c* d⟫) / ((1 - ‖y‖²) (1 - ‖z‖²))` with `y = (a, b)`
-and `z = (c, d)`. -/
+/-- The distance, in the way in which it is usually given: for points `y = (a, b)` and `z = (c, d)`
+of the ball, `cosh² d(y, z)` is the quotient of
+`1 - 2 ⟪y, z⟫ + ‖a‖² ‖c‖² + ‖b‖² ‖d‖² + 2 ⟪a* b, c* d⟫` and `(1 - ‖y‖²) (1 - ‖z‖²)`. -/
 theorem cayleyPlane_dist (y z : Tangent) : Real.cosh (cayleyPlane.dist y z) ^ 2 *
     ((1 - ‖pt y‖ ^ 2) * (1 - ‖pt z‖ ^ 2)) = 1 - 2 * ⟪pt y, pt z⟫ +
       (‖(pt y).fst‖ ^ 2 * ‖(pt z).fst‖ ^ 2 + ‖(pt y).snd‖ ^ 2 * ‖(pt z).snd‖ ^ 2 +

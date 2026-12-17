@@ -44,6 +44,18 @@ variable {W V : Type*} [NormedAddCommGroup W] [InnerProductSpace ℝ W]
 theorem inner_one_one : ⟪A.one, A.one⟫ = 1 := by
   rw [real_inner_self_eq_norm_sq, A.norm_one, one_pow]
 
+theorem mul_add_fst (k k' : W) (v : V) : A.mul (k + k') v = A.mul k v + A.mul k' v :=
+  congrArg (fun f : V →L[ℝ] V => f v) (map_add A.mul k k')
+
+theorem mul_smul_fst (r : ℝ) (k : W) (v : V) : A.mul (r • k) v = r • A.mul k v :=
+  congrArg (fun f : V →L[ℝ] V => f v) (map_smul A.mul r k)
+
+theorem star_add_fst (x x' y : V) : A.star (x + x') y = A.star x y + A.star x' y :=
+  congrArg (fun f : V →L[ℝ] W => f y) (map_add A.star x x')
+
+theorem star_smul_fst (r : ℝ) (x y : V) : A.star (r • x) y = r • A.star x y :=
+  congrArg (fun f : V →L[ℝ] W => f y) (map_smul A.star r x)
+
 theorem inner_mul_left (k : W) (v v' : V) :
     ⟪A.mul k v, A.mul k v'⟫ = ‖k‖ ^ 2 * ⟪v, v'⟫ := by
   rw [real_inner_eq_norm_add_mul_self_sub_norm_mul_self_sub_norm_mul_self_div_two (A.mul k v),
@@ -53,9 +65,7 @@ theorem inner_mul_left (k : W) (v v' : V) :
 
 theorem inner_mul_right (k k' : W) (v : V) :
     ⟪A.mul k v, A.mul k' v⟫ = ⟪k, k'⟫ * ‖v‖ ^ 2 := by
-  have h : A.mul k v + A.mul k' v = A.mul (k + k') v := by
-    rw [map_add]
-    rfl
+  have h : A.mul k v + A.mul k' v = A.mul (k + k') v := (A.mul_add_fst k k' v).symm
   rw [real_inner_eq_norm_add_mul_self_sub_norm_mul_self_sub_norm_mul_self_div_two (A.mul k v),
     real_inner_eq_norm_add_mul_self_sub_norm_mul_self_sub_norm_mul_self_div_two k, h,
     A.norm_mul, A.norm_mul, A.norm_mul]
@@ -66,10 +76,8 @@ theorem inner_mul_add (k k' : W) (v v' : V) :
   have h := A.inner_mul_left (k + k') v v'
   have h1 := A.inner_mul_left k v v'
   have h2 := A.inner_mul_left k' v v'
-  have e : ∀ w, A.mul (k + k') w = A.mul k w + A.mul k' w := fun w => by
-    rw [map_add]
-    rfl
-  rw [e, e, inner_add_left, inner_add_right, inner_add_right, norm_add_sq_real] at h
+  rw [A.mul_add_fst, A.mul_add_fst, inner_add_left, inner_add_right, inner_add_right,
+    norm_add_sq_real] at h
   linear_combination h - h1 - h2
 
 theorem inner_mul_self (k : W) (v : V) : ⟪A.mul k v, v⟫ = ⟪k, A.one⟫ * ‖v‖ ^ 2 := by

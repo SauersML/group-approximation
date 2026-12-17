@@ -10,14 +10,14 @@ set_option autoImplicit false
 # The visual measures
 
 `vis0 E` is the surface measure of the unit sphere, divided by its total mass. The measure seen from
-`y` is `M.lines.visual (vis0 E) h y`, with the density `exp (-h β_ξ(y))` and `h = N + δ - 2`, where `N`
-is the dimension of the space and `δ` the dimension of the lines. The main result is
+`y` is `M.lines.visual (vis0 E) h y`, with the density `exp (-h β_ξ(y))` and `h = N + δ - 2`, where
+`N` is the dimension of the space and `δ` the dimension of the lines. The main result is
 `map_bd_visual`: the motion that takes `y` to the centre carries the measure seen from `y` to the
 measure seen from the centre.
 
 As in the construction of S. J. Patterson and D. Sullivan, the measures on the sphere are limits of
-measures on the ball. These have the density `2 s (1 - ‖x‖²) ^ (s - 1)`, `s → 0`, and their change under a
-motion is known from its determinant (`integral_peak_mot`).
+measures on the ball. These have the density `2 s (1 - ‖x‖²) ^ (s - 1)`, `s → 0`, and their change
+under a motion is known from its determinant (`integral_peak_mot`).
 -/
 
 open MeasureTheory Set Metric Filter Topology
