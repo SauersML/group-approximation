@@ -102,7 +102,7 @@ theorem insertPath_le (hN : m + 1 < N) {x : ZMod N} {s t : Steps m} {h g : RingH
     rw [insertPath_val hN hs, insertPath_val hN ht]
     by_cases hj : (j - x).val < m + 1
     · rw [Loops.put_of_lt s h.1 hj, Loops.put_of_lt t g.1 hj]
-      exact hb _
+      exact hb (j - x).val
     · rw [Loops.put_of_ge s h.1 (not_lt.1 hj), Loops.put_of_ge t g.1 (not_lt.1 hj)]
       exact hg j
   exact key

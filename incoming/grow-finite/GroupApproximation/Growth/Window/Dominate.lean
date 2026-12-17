@@ -1,7 +1,7 @@
 import GroupApproximation.Growth.Window.Compared
 import GroupApproximation.Growth.Window.RingAct
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Order.Interval.Finset.Defs
+import Mathlib.Data.Int.Interval
+import Mathlib.Data.Pi.Interval
 
 /-!
 # The comparison (2.1), summed over all heights and windows

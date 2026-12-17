@@ -235,7 +235,8 @@ section Sums
 
 variable {X Y : Type} [Fintype X] [Fintype Y] [DecidableEq X] [DecidableEq Y]
 
-theorem tsum_left (f : X → ℤ) (g : Y → ℤ) (a : X) (b : Y) (F : X × Y → ℤ) :
+theorem tsum_left {R : Type} [CommRing R] (f : X → R) (g : Y → R) (a : X) (b : Y)
+    (F : X × Y → R) :
     ∑ q : X × Y, ((if b = q.2 then f q.1 else 0) + (if a = q.1 then g q.2 else 0)) * F q =
       ∑ x, f x * F (x, b) + ∑ y, g y * F (a, y) := by
   simp only [add_mul, Finset.sum_add_distrib]
@@ -471,7 +472,8 @@ theorem odim_pos {p : Option K.B × Option L.B} (h : p ≠ (none, none)) :
     omega
 
 /-- A sum over the pairs that are not empty. -/
-theorem sum_ne (F : Option K.B × Option L.B → ℤ) (h : F (none, none) = 0) :
+theorem sum_ne {R : Type} [AddCommMonoid R] (F : Option K.B × Option L.B → R)
+    (h : F (none, none) = 0) :
     ∑ q : {p : Option K.B × Option L.B // p ≠ (none, none)}, F q.1 = ∑ q, F q := by
   refine Fintype.sum_of_injective Subtype.val Subtype.val_injective _ _ (fun q hq => ?_)
     fun _ => rfl
@@ -781,6 +783,10 @@ def joinInr (K L : DirCx) : Incl L (K.join L) where
       cases b' with
       | none => exact absurd (by rw [← ha]) hr
       | some b' => exact ⟨b', Subtype.ext (Prod.ext ha rfl)⟩
+
+/-- The element `c ⋆ m`. -/
+def joinPair {K L : DirCx} (c : K.B) (m : L.B) : (K.join L).B :=
+  ⟨(some c, some m), fun h => Option.some_ne_none c (congrArg Prod.fst h)⟩
 
 namespace Incl
 

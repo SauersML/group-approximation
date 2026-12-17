@@ -18,7 +18,7 @@ third complex, and so can the functor.
 * `DirCx.joinInl_joinMap`, `DirCx.joinInr_joinMap`: it is `g` on the first part and the identity on
   the second.
 * `DirCx.joinRight_joinMap`: it is natural in the second part.
-* `DirCx.joinMap_atom`: the top part of the image of an atom.
+* `DirCx.joinMap_pair`, `DirCx.joinMap_pair_zero`: the top part of the image of the atom of `c ⋆ m`.
 -/
 
 open CategoryTheory
@@ -631,6 +631,36 @@ theorem joinMap_atom (g : K.nu hK ⟶ L.nu hL) (hM : M.Good) (p : (K.join M).B) 
   cases e
   · exact (Cell.flat _ (hasDim_iff.1 (val_hasDim (joinMap g hM) p)).1 h).symm.trans h₁
   · exact h₁
+
+/-- The coefficient of `c' ⋆ m` in the image of the atom of `c ⋆ m` is the coefficient of `c'` in
+the image of the atom of `c`, if `c'` has the dimension of `c`. -/
+theorem joinMap_pair (g : K.nu hK ⟶ L.nu hL) (hM : M.Good) (c : K.B) (m : M.B) (c' : L.B)
+    (h : L.dim c' = K.dim c) (e : Bool) :
+    ((joinMap g hM).toFun (atom (join_good hK hM) (joinPair c m)) : (L.join M).Cell).x e
+      (joinPair c' m) = (g.toFun (atom hK c) : L.Cell).x e c' := by
+  have hd : (L.join M).dim (joinPair c' m) = (K.join M).dim (joinPair c m) := by
+    change L.dim c' + 1 + (M.dim m + 1) - 1 = K.dim c + 1 + (M.dim m + 1) - 1
+    rw [h]
+  have h₁ : (ofHom g).jc ((some c, some m) : Option K.B × Option M.B) (some c', some m) =
+      mat g c c' := if_pos rfl
+  refine (joinMap_atom g hM _ _ hd e).trans (h₁.trans ?_)
+  rw [mat, if_pos h]
+  cases e
+  · exact Cell.flat _ (hasDim_iff.1 (val_hasDim g c)).1 h
+  · rfl
+
+/-- All other coefficients in the dimension of `c ⋆ m` are 0. -/
+theorem joinMap_pair_zero (g : K.nu hK ⟶ L.nu hL) (hM : M.Good) (c : K.B) (m : M.B)
+    (r : (L.join M).B) (hr : (L.join M).dim r = (K.join M).dim (joinPair c m))
+    (h : ∀ c', L.dim c' = K.dim c → r ≠ joinPair c' m) (e : Bool) :
+    ((joinMap g hM).toFun (atom (join_good hK hM) (joinPair c m)) : (L.join M).Cell).x e r = 0 := by
+  refine (joinMap_atom g hM _ _ hr e).trans (Classical.byContradiction fun h₀ => ?_)
+  obtain ⟨h₁, h₂⟩ := (ofHom g).jc_ne h₀
+  obtain ⟨⟨a, b⟩, hr'⟩ := r
+  have hb : some m = b := h₁
+  cases a with
+  | none => exact h₂ rfl
+  | some c' => exact h c' ((ofHom g).dim_eq c c' h₂) (Subtype.ext (Prod.ext rfl hb.symm))
 
 end JoinMap
 
