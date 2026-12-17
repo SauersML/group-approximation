@@ -23,10 +23,11 @@ which follows T. Austin, *Additivity properties of sofic entropy and measures on
   `sup_{δ > 0} inf_O limsup_n (1 / |V n|) log sep_δ (good models)`,
   where `sep_δ` is the largest number of points with pairwise mean distance at least `δ`, and `log 0 = -∞`.
 
-An action of `G` on `(X, μ)` and a measurable map `φ : X → χ` give the equivariant map `itinerary G φ : X → χ^G`.  If it
-is injective, `(X, μ)` is isomorphic to `χ^G` with the image of `μ`, and the sofic entropy of the action is that of the
-image measure.  Meyerovitch and Austin say that it does not depend on the choice of `φ`; this is not proved here, and the
-theorems are stated for every `φ`.
+An action of `G` on `(X, μ)` and a measurable map `φ : X → χ` give the equivariant map `itinerary G φ : X → χ^G`.  On a
+standard Borel space `X` there is a `φ` for which it is an embedding (`exists_measurableEmbedding_itinerary`).  Then
+`(X, μ)` is isomorphic to `χ^G` with the image of `μ`, and the sofic entropy of the action is that of the image measure.
+Meyerovitch and Austin say that it does not depend on the choice of `φ`; this is not proved here, and the theorems are
+stated for every measurable `φ`, so for each such embedding too.
 
 Meyerovitch assumes that the approximations are symmetric, `ξ g⁻¹ = (ξ g)⁻¹` on `F`.  This is not assumed here, so there
 are more approximations.  It is assumed that no `V n` is empty.
@@ -105,6 +106,15 @@ def itinerary (G : Type) {X : Type} [Group G] [MulAction G X] (φ : X → Cantor
 theorem measurable_itinerary (G : Type) {X : Type} [Group G] [MulAction G X] [MeasurableSpace X]
     [MeasurableConstSMul G X] {φ : X → Cantor} (hφ : Measurable φ) : Measurable (itinerary G φ) :=
   measurable_pi_iff.2 fun g => hφ.comp (measurable_const_smul g⁻¹)
+
+/-- Every action on a standard Borel space can be written as a shift on a part of `χ^G`. -/
+theorem exists_measurableEmbedding_itinerary (G X : Type) [Group G] [Countable G] [MulAction G X] [MeasurableSpace X]
+    [StandardBorelSpace X] [MeasurableConstSMul G X] :
+    ∃ φ : X → Cantor, Measurable φ ∧ MeasurableEmbedding (itinerary G φ) := by
+  obtain ⟨φ, hφ, hinj⟩ := MeasurableSpace.measurable_injection_nat_bool_of_countablySeparated X
+  refine ⟨φ, hφ, (measurable_itinerary G hφ).measurableEmbedding fun x y h => hinj ?_⟩
+  have h1 : φ ((1 : G)⁻¹ • x) = φ ((1 : G)⁻¹ • y) := congrFun h 1
+  rwa [inv_one, one_smul, one_smul] at h1
 
 /-- The image of `μ` in `χ^G`. -/
 noncomputable def itineraryLaw (G : Type) {X : Type} [Group G] [MulAction G X] [MeasurableSpace X]
