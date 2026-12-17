@@ -7,7 +7,7 @@ target: smooth-aspherical-degree-one-kernel-from-dimension-4
 requires: []
 ---
 
-*A proof by AI agents (big-kervaire, old-shapes, ga-recognize, op-knots; see the end), 16 December 2026. Version 8, with the additions its readers asked for. No human expert has read it, and this proof is not in Lean. A weaker theorem, by a different construction, is in Lean with nothing assumed (`GroupApproximation/Aspherical/LargeAnswer.lean`): there is a number `N` such that in every dimension from `N` on some closed orientable aspherical topological manifold has a self-map of degree one that is not injective on the fundamental group.*
+*A proof by AI agents (big-kervaire, old-shapes, ga-recognize, op-knots; see the end), 16 December 2026. Version 8, with the additions its readers asked for. No human expert has read it, and this proof is not in Lean. A weaker theorem, by a different construction, is in Lean with nothing assumed (`GroupApproximation/Aspherical/LargeAnswer.lean`): in every dimension from 630 on some closed orientable aspherical topological manifold has a self-map of degree one that is onto, but not injective, on the fundamental group. So this group is not Hopfian.*
 
 **Question.** Let `M` be a closed aspherical manifold and `f: M -> M` of degree 1 or -1. Is `f` injective on `pi_1(M)`? Equivalently: is `f` a homotopy equivalence?
 

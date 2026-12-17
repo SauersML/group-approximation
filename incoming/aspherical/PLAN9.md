@@ -6,15 +6,18 @@
 
 `GroupApproximation/Aspherical/LargeAnswer.lean`:
 
-- `largeAnswer`: there is a number `N` such that in every dimension `n >= N` there is a closed connected orientable aspherical topological manifold with a self-map of degree one that is not injective on the fundamental group. So this map is not a homotopy equivalence.
+- `ontoAnswerIn_of_le`: in every dimension `n >= 630` there is a closed connected orientable aspherical topological manifold with a self-map of degree one that is onto on the fundamental group and not injective. So this map is not a homotopy equivalence.
+- `nonHopfAnswerIn_of_le`: hence in every dimension `n >= 630` there is such a manifold whose fundamental group is not Hopfian.
+- `largeAnswer`: the first statement without the number and without "onto".
 - `not_asphericalHopfQuestion`: hence a self-map of a closed orientable aspherical manifold that is an isomorphism on the top homology need not be a homotopy equivalence.
 
-**Nothing is assumed.** Lean reports the three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) for both. The definitions are in `GroupApproximation/Aspherical/Statement.lean` and `GroupApproximation/HopfDegreeOne/Statement.lean`.
+**Nothing is assumed.** Lean reports the three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) for all of them. The definitions are in `GroupApproximation/Aspherical/Statement.lean`, `GroupApproximation/Aspherical/OntoAnswer.lean` and `GroupApproximation/HopfDegreeOne/Statement.lean`.
 
 What the Lean theorem does not say:
 
 - It has no smooth structure and no small dimensions. The written proof, `research/smooth-aspherical-degree-one-kernel-from-dimension-4-proof.md`, has smooth manifolds in every dimension from 4 on; it was read by AI agents only.
-- It does not name the number `N`, and it does not say that the map is onto on the fundamental group. Both are being added.
+- The number 630 is twice the number of vertices of a graph (314), plus 2. It is not claimed to be the best one.
+- It does not say that the kernel is acyclic. That is in the written proof only.
 
 ## How the proof goes
 
@@ -24,6 +27,9 @@ What the Lean theorem does not say:
 4. **Exchange of a piece** (`Conical.lean`, `ReflectedExchange.lean`, `ExchangeAnswer.lean`). The complex of `A` lies in `W`, and also in a circle times a sphere. A neighbourhood of it is taken out of `W`, and the rest of the circle times the sphere is put in. The space stays aspherical, and now it has a self-map that forgets a loop.
 5. **Reflection** (`Davis.lean`, `MirrorAnswer.lean`). Davis' reflection method makes a closed aspherical manifold out of the space with mirrors, and the self-map goes along.
 6. **Degree** (`ManifoldDegree/TopClass.lean`, `TopReflected.lean`). The self-map covers some open set exactly once. So its square is the identity on the top homology. The top homology is not zero, because the ball of the fan, reflected in all its mirrors, is a closed manifold with an open part in common.
+
+7. **Onto on the group** (`CoverOfSubgroup.lean`, `CoversOnceOnto.lean`). If the map were not onto on the fundamental group, it would lift to the covering space of a proper subgroup. The lift misses a second point over the open set that is covered once. So its local degree is zero there, hence everywhere, and a map that covers a set exactly once has local degree 1 or -1 there.
+8. **The number** (`RowCount.lean`). The graph has 314 vertices.
 
 ## General parts that can be used elsewhere
 
@@ -41,4 +47,5 @@ What the Lean theorem does not say:
 | If a group without homology acts on a space without homology, and the map to the quotient is a covering, then the quotient has no homology | `Bridge.lean` |
 | Groups that act on trees, and when they have no homology | `MatchHNN.lean` |
 | The complete fan of a flag complex, and its links | `Fan.lean` |
+| A map from a closed connected manifold to a connected manifold of the same dimension (at least 2) that covers some open set exactly once is onto on the fundamental group, if the top homology of the first manifold is not zero | `CoversOnceOnto.lean` |
 | The top homology of a closed manifold is `0` or the integers; maps that cover an open set once | `ManifoldDegree/TopClass.lean` |
