@@ -141,6 +141,31 @@ theorem honest_hung (h : Honest X fun k => weight (l k)) (i : Fin n) :
 theorem labSym_view (h : LabSym l X) : LabSym (viewLab n l) (R.view X) :=
   LabSym.lavg fun i => (labSym_sifted R.ck R.sw_herm (R.labSym_hung h i)).lconj (R.u * R.r i)
 
+/-! ### Gains, room by room -/
+
+/-- What `H` gains against the mixture `Y` is the average of what it gains against the copies `p_i X`. -/
+theorem gain_copies_eq : gain (copyLab n l) (R.copies X) (cleanLab n l) (R.mixed X)
+    = (Fintype.card (Fin n) : ℝ)⁻¹ * ∑ i, gain l (lconj (R.r i) X) (cleanLab n l) (R.mixed X) :=
+  gain_mix_left l (fun i => lconj (R.r i) X) (cleanLab n l) (R.mixed X)
+
+theorem lconj_view : lconj R.u (R.view X) = TwoTapes.lavg fun i => lconj (R.r i) (R.clean X i) := by
+  have h : ∀ i, lconj R.u (lconj (R.u * R.r i) (R.clean X i)) = lconj (R.r i) (R.clean X i) := fun i => by
+    rw [← lconj_mul, ← mul_assoc, R.u_sq, one_mul]
+  rw [view, lconj_lavg, funext h]
+
+/-- What `V` gains against `X` is the average of what `H_i` gains against `p_i X`. -/
+theorem gain_view_eq : gain l X (viewLab n l) (lconj R.u (R.view X))
+    = (Fintype.card (Fin n) : ℝ)⁻¹ * ∑ i, gain l (lconj (R.r i) X) (cleanLab n l) (R.clean X i) := by
+  have h1 : ∀ i, gain l X (cleanLab n l) (lconj (R.r i) (R.clean X i))
+      = gain l (lconj (R.r i) X) (cleanLab n l) (R.clean X i) := fun i =>
+    gain_move l X (cleanLab n l) (R.clean X i) (R.r_sq i)
+  have h2 : gain l X (viewLab n l) (TwoTapes.lavg fun i => lconj (R.r i) (R.clean X i))
+      = (Fintype.card (Fin n) : ℝ)⁻¹ * ∑ i, gain l X (cleanLab n l) (lconj (R.r i) (R.clean X i)) :=
+    gain_mix_right l X (cleanLab n l) fun i => lconj (R.r i) (R.clean X i)
+  have h3 : ∑ i, gain l X (cleanLab n l) (lconj (R.r i) (R.clean X i))
+      = ∑ i, gain l (lconj (R.r i) X) (cleanLab n l) (R.clean X i) := Finset.sum_congr rfl fun i _ => h1 i
+  rw [R.lconj_view, h2, h3]
+
 variable (hn : 2 ≤ n)
 
 include hn
@@ -309,8 +334,19 @@ theorem quiet_filled (hα : 0 ≤ α) (hK : 0 ≤ K) (hε : 0 ≤ ε) (hε1 : ε
 
 /-! ### `V⁺` beats `X` -/
 
-/-- What `V` gains against `X`: in each room we may replace `H_i` by `H`, and the average over the rooms is what `H`
-gains against `Y`. -/
+/-- In each room we may replace `H_i` by `H`. -/
+theorem gain_mixed_le (hf : Full X) (hclose : ∀ i, lnorm (R.clean X i - R.mixed X) ≤ 1 / 100) (i : Fin n) :
+    gain l (lconj (R.r i) X) (cleanLab n l) (R.mixed X)
+      ≤ gain l (lconj (R.r i) X) (cleanLab n l) (R.clean X i) + 2 / 100 := by
+  have h1 := gain_sub_le l (hf.lconj (R.r i)) (cleanLab n l) (R.clean X i) (R.mixed X)
+  have h2 : lnorm (R.clean X i) + lnorm (R.mixed X) ≤ 2 := by
+    linarith [(R.bdd_clean hn hf i).lnorm_le, (R.full_mixed hn hf).bdd.lnorm_le]
+  have h3 : lnorm (R.clean X i - R.mixed X) * (lnorm (R.clean X i) + lnorm (R.mixed X)) ≤ 1 / 100 * 2 :=
+    mul_le_mul (hclose i) h2 (add_nonneg (lnorm_nonneg _) (lnorm_nonneg _)) (by norm_num)
+  have h4 := h1.trans h3
+  linarith
+
+/-- What `V` gains against `X`: the average over the rooms is nearly what `H` gains against `Y`. -/
 theorem le_gain_view (hd : 0 < d) (hM : 128000 * (d : ℝ) ^ 2 ≤ 2 ^ M) (hX : Quiet R.g α l X)
     (hclose : ∀ i, lnorm (R.clean X i - R.mixed X) ≤ 1 / 100) :
     1 / 4 - 1 / 500 - 2 / 100 ≤ gain l X (viewLab n l) (lconj R.u (R.view X)) := by
@@ -320,36 +356,14 @@ theorem le_gain_view (hd : 0 < d) (hM : 128000 * (d : ℝ) ^ 2 ≤ 2 ^ M) (hX : 
   -- one higher than the best of six wins
   have h1 : 1 / 4 - 1 / 500 ≤ gain (copyLab n l) (R.copies X) (cleanLab n l) (R.mixed X) :=
     best_of_six_wins hd hM (R.full_copies hn hX.full) (R.labSym_copies hX.symm) (R.honest_copies hX.honest) R.sw
-  have h2 : gain (copyLab n l) (R.copies X) (cleanLab n l) (R.mixed X)
-      = (Fintype.card (Fin n) : ℝ)⁻¹ * ∑ i, gain l (lconj (R.r i) X) (cleanLab n l) (R.mixed X) :=
-    gain_mix_left l (fun i => lconj (R.r i) X) (cleanLab n l) (R.mixed X)
-  -- the view, room by room
-  have h3 : gain l X (viewLab n l) (lconj R.u (R.view X))
-      = (Fintype.card (Fin n) : ℝ)⁻¹ * ∑ i, gain l (lconj (R.r i) X) (cleanLab n l) (R.clean X i) := by
-    have e : lconj R.u (R.view X) = TwoTapes.lavg fun i => lconj (R.r i) (R.clean X i) := by
-      rw [view, lconj_lavg]
-      congr 1
-      funext i
-      rw [← lconj_mul, ← mul_assoc, R.u_sq, one_mul]
-    rw [e]
-    refine (gain_mix_right l X (cleanLab n l) fun i => lconj (R.r i) (R.clean X i)).trans ?_
-    congr 1
-    exact Finset.sum_congr rfl fun i _ => gain_move l X (cleanLab n l) (R.clean X i) (R.r_sq i)
   -- in each room the lists are close
-  have h4 : ∀ i, gain l (lconj (R.r i) X) (cleanLab n l) (R.mixed X)
-      ≤ gain l (lconj (R.r i) X) (cleanLab n l) (R.clean X i) + 2 / 100 := fun i => by
-    have h5 := gain_sub_le l (hX.full.lconj (R.r i)) (cleanLab n l) (R.clean X i) (R.mixed X)
-    have h6 : lnorm (R.clean X i) + lnorm (R.mixed X) ≤ 2 := by
-      linarith [(R.bdd_clean hn hX.full i).lnorm_le, (R.full_mixed hn hX.full).bdd.lnorm_le]
-    have h7 : lnorm (R.clean X i - R.mixed X) * (lnorm (R.clean X i) + lnorm (R.mixed X)) ≤ 1 / 100 * 2 :=
-      mul_le_mul (hclose i) h6 (add_nonneg (lnorm_nonneg _) (lnorm_nonneg _)) (by norm_num)
-    linarith
-  have h8 : ∑ i, gain l (lconj (R.r i) X) (cleanLab n l) (R.mixed X)
+  have h2 : ∑ i, gain l (lconj (R.r i) X) (cleanLab n l) (R.mixed X)
       ≤ ∑ i, gain l (lconj (R.r i) X) (cleanLab n l) (R.clean X i) + Fintype.card (Fin n) * (2 / 100) := by
-    refine (Finset.sum_le_sum fun i _ => h4 i).trans_eq ?_
+    refine (Finset.sum_le_sum fun i _ => R.gain_mixed_le hn hX.full hclose i).trans_eq ?_
     rw [Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
-  have h9 := mul_le_mul_of_nonneg_left h8 (inv_nonneg.2 hn0.le)
-  rw [mul_add, inv_mul_cancel_left₀ hn0.ne', ← h2, ← h3] at h9
+  have h3 := mul_le_mul_of_nonneg_left h2 (inv_nonneg.2 hn0.le)
+  rw [mul_add, inv_mul_cancel_left₀ hn0.ne', ← R.gain_copies_eq (l := l) (X := X),
+    ← R.gain_view_eq (l := l) (X := X)] at h3
   linarith
 
 /-- The view is nearly full. -/
@@ -371,6 +385,7 @@ theorem le_lsq_view (hd : 0 < d) (hf : Full X) (hclose : ∀ i, lnorm (R.clean X
         rw [inv_mul_cancel_left₀ hn0.ne']
     _ ≤ _ := mul_le_mul_of_nonneg_left h3 (inv_nonneg.2 hn0.le)
 
+include R in
 /-- **The end of the proof.**  Take an unbeaten quiet list `X`.  Then `V⁺` is a quiet list that beats it. -/
 theorem no_rooms (hd : 0 < d) (hα : 0 ≤ α) (hK : 0 ≤ K) (hC : 0 ≤ C) (hε : 0 ≤ ε) (hε1 : ε ≤ 1)
     (hclose : 2 * ε + 36 * (C * α + ε) + 6 * (√(2 / n) + (C * α + ε)) ≤ 1 / 100)
