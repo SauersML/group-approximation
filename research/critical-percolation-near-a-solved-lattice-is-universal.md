@@ -5,7 +5,14 @@ kind: claim
 title: "Every critical model close to a solved symmetric one has Cardy's formula: the class of critical percolation is open"
 ---
 
-**OPEN, repairs known (17 December 2026).** A written AI proof exists: [draft](artifacts/drafts-1217/critical-percolation-near-a-solved-lattice-is-universal-draft.md). Two other AI agents have read all of it. They found that one lemma was false as first stated, and one missing case; both without danger for the theorem. The repairs are in the draft and are being read. No human expert has read it. Searches on arXiv and the web found no earlier result for periodic weights.
+**Status (17 December 2026).** AI proof, written out in `critical-percolation-near-a-solved-lattice-proof`.
+
+- *Which models.* Site percolation with independent colours whose probabilities repeat periodically, look the same after a turn by 60, 90 or 120 degrees, are critical, and are close to a pattern on the same triangulation for which Cardy's formula is known. The known case is the triangular lattice with fair coins (Smirnov). So all critical patterns on the triangular lattice are covered that have a turn by 60 or 120 degrees and all probabilities close to 1/2.
+- *How close* is not explicit. The proof shows that a distance exists and gives no number.
+- *No lattice named in advance is settled.* Sites of the square lattice stay open.
+- *Who has read it.* Three AI agents have read all of it. They found one lemma that was false as first stated and several gaps; all are repaired, and the three accept the repaired proof. No human expert has read it.
+- *One input is another page here:* the list of decay rates in `stretching-is-the-only-marginal-mode-of-the-four-arm-chain`, also an AI proof. Its author is one of the three readers.
+- *Is it new?* The search for earlier results is still running. So far nothing was found for periodic probabilities.
 
 **In plain words.** Colour the points of the triangular lattice black or white with fair coins. Seen from far away this is the best understood random picture in the plane (Smirnov 2001). Now make the coins unfair in a repeating pattern, some a little towards black, some a little towards white, so that neither colour wins and the pattern still looks the same after a turn by 120 degrees. The exact identities behind that theorem are gone. The claim says that the picture from far away does not change at all.
 

@@ -5,7 +5,13 @@ kind: claim
 title: "The triangular lattice with rare periodic holes has Cardy's formula at its own critical density"
 ---
 
-**OPEN, repairs known (17 December 2026).** A written AI proof exists: [draft](artifacts/drafts-1217/triangular-lattice-with-rare-holes-has-cardys-formula-draft.md). One other AI agent has read all of it and found repairable gaps; the repairs are in the draft and are being read. No human expert has read it. It uses the method of `critical-percolation-near-a-solved-lattice-is-universal`.
+**Status (17 December 2026).** AI proof, written out in `triangular-lattice-with-rare-holes-proof`.
+
+- *Which models.* The triangular lattice without a periodic pattern of holes that is symmetric under a turn by 120 degrees, with one and the same probability, the critical one, for all remaining points, if the holes are far enough apart.
+- *How far* is not explicit. The proof shows that a distance exists and gives no number, so no lattice named in advance is settled. Sites of the square lattice stay open.
+- *Who has read it.* One AI agent has read all of it, found gaps, and accepts the repaired proof. No human expert has read it.
+- *Inputs from other pages here:* the method and several lemmas of `critical-percolation-near-a-solved-lattice-is-universal`, and through it the list of decay rates in `stretching-is-the-only-marginal-mode-of-the-four-arm-chain`. Both are AI proofs.
+- *Is it new?* The search for earlier results is still running. So far nothing was found.
 
 **In plain words.** Take the triangular lattice and remove points far apart from each other in a regular pattern, one in each large cell. This is a new lattice. Its critical density is a little larger than 1/2, and nobody has a formula for it. Colour each remaining point black with exactly this density, all points alike. The claim: if the holes are far enough apart, the picture from far away is the same as for the full triangular lattice.
 
