@@ -131,7 +131,6 @@ theorem unitaryConj_pullback_of_homotopy {f₀ f₁ : C(X, Z)}
     rw [hFapply, pullback_apply, H.apply_one]
   rwa [h0, h1] at key
 
-set_option maxHeartbeats 1000000 in
 /-- Bundle-isomorphism form: **homotopic maps pull back isomorphic bundles.**
 This is the statement every characteristic-class argument in the campaign
 ultimately rests on. -/

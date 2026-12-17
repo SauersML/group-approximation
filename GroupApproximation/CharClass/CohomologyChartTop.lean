@@ -52,7 +52,6 @@ theorem pull_sInclusion_cpPrU (S : Set ↥(cpProdTop U d)) (k : ℕ)
 
 /-! ## The kernel of the restriction to the punctured piece -/
 
-set_option maxHeartbeats 1000000 in
 /-- **A class restricting to zero on the punctured piece is a multiple of `cpTop`.**
 The degree cast is the one `mvDelta_cup` produces, `(2d+1)+1+m = (2d+1)+m+1`. -/
 theorem exists_of_mvResV_eq_zero (m : ℕ)

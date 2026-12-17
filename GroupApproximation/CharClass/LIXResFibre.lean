@@ -186,7 +186,6 @@ theorem pull_lixTopCoeff_ne_zero {Y : TopCat.{0}} [Nonempty Y] (f : Y ⟶ lixN d
 
 /-! ## 3. The nonvanishing, and `hres` -/
 
-set_option maxHeartbeats 1000000 in
 /-- **The relative Euler class survives the restriction to the trivialising
 ball.**  Equivalently: the Thom class of the mapping-torus bundle pair is not
 killed by the restriction to the bundle pair over the neighbourhood of the

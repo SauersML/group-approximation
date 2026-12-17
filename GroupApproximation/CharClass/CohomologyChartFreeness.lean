@@ -48,7 +48,6 @@ theorem cpTop_cup_injective_all (m : ℕ) (b : Hmod2 (TopCat.of U) m)
   | 0 => exact cpTop_cup_injective_zero U m b h
   | (e + 1) => exact cpTop_cup_injective_closed U (e + 1) (by omega) m b h
 
-set_option maxHeartbeats 1000000 in
 /-- The escaping index, with the rank hypothesis removed. -/
 theorem peelTower_top_index_eq_zero_all (hd : 1 ≤ d + 1) (m j₀ : ℕ)
     (a : (j : ℕ) → Hmod2 (TopCat.of U) (m + 2 * j))
@@ -86,7 +85,6 @@ theorem peelTower_succ_eq (hd : 1 ≤ d + 1) (m k : ℕ)
 
 /-! ## 3. A tower restricts to the tower -/
 
-set_option maxHeartbeats 1000000 in
 /-- **The restriction of a tower is the tower at the smaller rank**, with the same
 coefficients and the same base degree.  Base pullbacks restrict to base pullbacks
 and the generator restricts to the generator, so nothing is reindexed. -/
@@ -114,7 +112,6 @@ theorem pull_sInclusion_peelTower (hd1 : 1 ≤ d + 1 + 1) (hd : 1 ≤ d + 1) (m 
 
 /-! ## 4. Freeness -/
 
-set_option maxHeartbeats 1000000 in
 /-- **Freeness of the tower, at every rank.**  Induction on the rank: the
 restriction supplies every coefficient whose power survives below, and the
 escaping index is the one whose power is the top power here. -/

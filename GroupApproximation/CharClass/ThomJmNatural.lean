@@ -80,7 +80,6 @@ end LH
 
 open LH
 
-set_option maxHeartbeats 1000000 in
 /-- **The Leray–Hirsch coordinates of a relative class are natural.**  Both sides
 of the square are determined by the same combination of column terms, so nothing
 about exactness enters: it is `relToAbs_naturality` followed by `pull_lhTerm_base`
@@ -144,7 +143,6 @@ theorem pull_projInclOn_tautEulerOf (p : Bundle X ι) (U : Set X) :
       = tautEulerOf ((p.restrictTo U).plusOne) :=
   LH.tautEulerOf_comap (⟨Subtype.val, continuous_subtype_val⟩ : C(↥U, X)) p.plusOne
 
-set_option maxHeartbeats 1000000 in
 /-- **The Thom coordinates under a base restriction.**  Coordinate by coordinate,
 the coordinates of the restricted class are the restrictions of the coordinates.
 

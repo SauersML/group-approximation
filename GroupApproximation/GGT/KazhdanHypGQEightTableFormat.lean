@@ -3,7 +3,6 @@ import GroupApproximation.GGT.KazhdanHypGQLinkTransfer
 import GroupApproximation.GGT.KazhdanHypSymplecticQuadrangleStrongRegular
 import GroupApproximation.GGT.KazhdanHypGQTwoTable
 
-set_option maxHeartbeats 800000
 
 /-!
 # Compact finite verification of an unstructured triangle table

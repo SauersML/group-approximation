@@ -59,7 +59,6 @@ theorem peelFree_of_peelFreeAt (d : ℕ) (h : PeelFreeAt d) : PeelFree d := by
 
 /-! ## 2. The collapse -/
 
-set_option maxHeartbeats 1000000 in
 /-- **A tower whose coefficients above `j₀` all vanish is the tower truncated at
 `j₀`, cupped with a power of the generator.**  Proved by induction on the number
 of vanishing coefficients, so the generator accumulates one power at a time and

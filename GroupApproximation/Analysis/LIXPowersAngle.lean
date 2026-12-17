@@ -272,7 +272,6 @@ theorem tendsto_angleParam {X : Type*} {l : Filter X} {u v : X → ℝ} {a b : �
   simp only [angleParam]
   exact (tendsto_const_nhds.min (tendsto_const_nhds.max hraw)).sub tendsto_const_nhds
 
-set_option maxHeartbeats 800000 in
 /-- **Continuity, the cut included.**  Away from the non-positive reals this is
 `Complex.continuousAt_arg`; at the origin it is the damping `‖angleC z‖ = ‖z‖`; and at a
 negative real the two one-sided limits of `arg` are `π` and `−π`, at both of which the

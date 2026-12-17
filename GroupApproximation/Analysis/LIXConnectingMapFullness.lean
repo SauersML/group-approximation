@@ -57,7 +57,6 @@ theorem sum_single_diag {ι R : Type*} [Fintype ι] [DecidableEq ι] [Semiring R
     refine Matrix.single_apply_of_ne _ _ _ _ _ (fun hc => h ?_)
     rw [← hc.1, ← hc.2]
 
-set_option maxHeartbeats 1000000 in
 /-- `ofFunctionMatrix` commutes with finite sums. -/
 theorem ofFunctionMatrix_sum {X : Type*} [TopologicalSpace X] {ι : Type*} [Fintype ι]
     [DecidableEq ι] {κ : Type*} (s : Finset κ) (f : κ → Matrix ι ι C(X, ℂ)) :
@@ -159,7 +158,6 @@ theorem stageEval_connect_ne_zero (i : ℕ) {b : StageAlgebra n i}
   rw [← hentry]
   rfl
 
-set_option maxHeartbeats 1000000 in
 /-- **The matrix-unit averaging.**  For `X` in the corner of `E_j`,
 `∑_{s,t} (E_j E_{st} E_j) X (E_j E_{ts} E_j) = Tr(X) • E_j`.
 

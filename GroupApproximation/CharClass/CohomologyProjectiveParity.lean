@@ -62,7 +62,6 @@ theorem isZero_punct_piece (k : ℕ)
 
 /-! ## 3. A projective factor preserves the vanishing -/
 
-set_option maxHeartbeats 1000000 in
 /-- **The induction step.**  If `U` and `U × ℂP^d` have no odd cohomology, neither
 does `U × ℂP^{d+1}`. -/
 theorem eq_zero_odd_prod_CP_succ (hU : KnHemi.NoOddCohomology U)

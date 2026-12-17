@@ -51,7 +51,6 @@ variable (U : Type) [TopologicalSpace U] (d : ℕ)
 
 /-! ## 1. One peel, with the generator on the right -/
 
-set_option maxHeartbeats 1000000 in
 /-- **`cpSplit_closed` with the generator cupped on the right**, and the degree
 written as `m + 2`.  This is where the single `cup_comm` is spent. -/
 theorem peel_right (hd : 1 ≤ d + 1) (m : ℕ) (z : Hmod2 (cpProdTop U d) (m + 2)) :
@@ -117,7 +116,6 @@ theorem peelTower_succ_of (hd : 1 ≤ d + 1) (m k : ℕ)
 
 /-! ## 3. Existence -/
 
-set_option maxHeartbeats 1000000 in
 /-- **Every class on `U × ℂP^{d+1}` is a tower.**  The recursion is on the degree,
 not the rank: each peel drops the degree by two, and below two `lhLow_gen`
 finishes.  No truncation is needed, because the coefficients beyond the rank

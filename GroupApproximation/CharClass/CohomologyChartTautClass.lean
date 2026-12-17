@@ -77,7 +77,6 @@ theorem cpTop_eq_pull_cpTopPt :
 
 /-! ## The rank-two identification -/
 
-set_option maxHeartbeats 1000000 in
 /-- **Uniqueness of the `cpTop`-coefficient at rank two**, unconditionally: at
 `d = 0` flatness is `exists_flat_zero` and needs no hypothesis. -/
 theorem cpTop_cup_injective_zero (m : ℕ) (b : Hmod2 (TopCat.of U) m)

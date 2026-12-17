@@ -395,7 +395,6 @@ theorem blockCenterTrace_eq_smul_evenScalarElement
     ring
   · simp [blockCenterTrace, diagonalCoefficientSum, hij]
 
-set_option maxHeartbeats 600000 in
 /-- Every tracial state on a concrete block factors through the literal
 center-valued normalized fibre trace. -/
 theorem tracialState_apply_eq_blockCenterTrace

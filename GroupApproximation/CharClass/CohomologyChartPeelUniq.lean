@@ -71,7 +71,6 @@ theorem cpSliceGen_comp_cpPrCP (p : CP (d + 1)) :
 
 /-! ## 3. The base coefficient is unique -/
 
-set_option maxHeartbeats 1000000 in
 /-- **The base coefficient of a peel is determined.**  If a peel vanishes then its
 pullback part vanishes, at every rank and with no hypothesis on the base.  The
 slice at a point of the fibre is a section of the projection, and it kills the

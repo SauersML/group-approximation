@@ -127,7 +127,6 @@ theorem pullLinear_prSub_band_injective (k : ℕ) :
 
 /-! ## 3. The kernel of the connecting map -/
 
-set_option maxHeartbeats 1000000 in
 /-- **The kernel of the connecting map is exactly the image of `pr_A^*`.**  One
 inclusion is exactness plus the fact that both hemispherical pieces are `A`
 through the projection; the other is the same computation of `mvResWU` run
@@ -154,7 +153,6 @@ theorem ker_mvDelta_circle :
 
 /-! ## 4. The circle step -/
 
-set_option maxHeartbeats 1000000 in
 /-- **The circle step.**  If the mod-2 cohomology of `A` is a line in its top
 degree `p`, then that of `A × S¹` is a line in degree `p + 1`. -/
 theorem hasTopLine_prod_circle (hA : HasTopLine A p) : HasTopLine (A × Sphere 1) (p + 1) := by

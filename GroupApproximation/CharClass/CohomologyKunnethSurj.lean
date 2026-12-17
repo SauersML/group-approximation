@@ -57,7 +57,6 @@ theorem pull_cohCast {X Z : TopCat.{0}} (f : X ⟶ Z) {m m' : ℕ} (h : m = m')
 
 /-! ## 2. The two restrictions come from one class on the base -/
 
-set_option maxHeartbeats 1000000 in
 theorem exists_common_restriction (Y : Type) [TopologicalSpace Y] (n k : ℕ)
     (z : Hmod2 (prodTop Y n) k) :
     ∃ a : Hmod2 (TopCat.of Y) k,
@@ -80,7 +79,6 @@ theorem exists_common_restriction (Y : Type) [TopologicalSpace Y] (n k : ℕ)
 
 /-! ## 3. Every class is a pullback plus a connecting-map image -/
 
-set_option maxHeartbeats 1000000 in
 theorem exists_delta_of_sub (Y : Type) [TopologicalSpace Y] (n j : ℕ)
     (z : Hmod2 (prodTop Y n) (j + 1)) :
     ∃ (a : Hmod2 (TopCat.of Y) (j + 1))

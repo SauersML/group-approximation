@@ -102,7 +102,6 @@ theorem knGen_of_injective (n : ℕ) (hn : 1 ≤ n) (t : Hmod2 (TopCat.of (Spher
 
 /-! ## 3. The step -/
 
-set_option maxHeartbeats 1000000 in
 /-- **The Künneth induction step.**  If `t₀` detects classes on the base up to a
 pullback, then its suspension detects them outright. -/
 theorem injective_sphereNext (n : ℕ) (t₀ : Hmod2 (TopCat.of (Sphere n)) n)

@@ -149,7 +149,6 @@ def bandInterHomotopyEquiv (n : ℕ) :
       rw [Opens.coe_inf]; exact upperOpens_inter_lowerOpens n)).toHomotopyEquiv.trans
     (sphereBandHomotopyEquiv n)
 
-set_option maxHeartbeats 1000000 in
 /-- **The sphere step.**  Crossing with `S^{n+1}` raises the top degree by `n+1`,
 provided `n ≥ 1`. -/
 theorem hasTopLine_prod_sphere_succ (A : Type) [TopologicalSpace A] (p n : ℕ) (hn : 1 ≤ n)
@@ -195,7 +194,6 @@ theorem hasTopLine_prod_sphere (hcirc : CircleTopLineStep) (A : Type) [Topologic
 
 /-! ## 6. The projective induction -/
 
-set_option maxHeartbeats 1000000 in
 /-- **The projective step.**  Crossing with `ℂP^{d+1}` raises the top degree by
 `2(d+1)`, the input being the top line of `A × S^{2d+1}`. -/
 theorem hasTopLine_prod_CP_succ (A : Type) [TopologicalSpace A] (p d : ℕ)

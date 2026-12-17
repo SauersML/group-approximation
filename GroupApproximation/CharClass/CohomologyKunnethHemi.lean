@@ -131,7 +131,6 @@ theorem exists_pull_prSub_hemiV (m : ℕ)
 
 /-! ## 3. The kernel of the connecting map is pulled back from `Y` -/
 
-set_option maxHeartbeats 1000000 in
 /-- The restriction of the upper piece to the band is the projection to `Y`, after a
 class on the upper piece is written as a pullback. -/
 theorem mvResWU_pull_prSub (m : ℕ) (ca : Hmod2 (TopCat.of Y) m) :
@@ -140,14 +139,12 @@ theorem mvResWU_pull_prSub (m : ℕ) (ca : Hmod2 (TopCat.of Y) m) :
       = pull (prSub Y n (bandSet Y n)) m ca := by
   rw [mvResWU_eq_pull, cohPullback_apply_eq, ← pull_comp, subInclusion_comp_prSub]
 
-set_option maxHeartbeats 1000000 in
 theorem mvResWV_pull_prSub (m : ℕ) (cb : Hmod2 (TopCat.of Y) m) :
     (mvResWV (hemiU Y n) (hemiV Y n) (hemi_sup Y n) m).hom
         (pull (prSub Y n (hemiVSet Y n)) m cb)
       = pull (prSub Y n (bandSet Y n)) m cb := by
   rw [mvResWV_eq_pull, cohPullback_apply_eq, ← pull_comp, subInclusion_comp_prSub]
 
-set_option maxHeartbeats 1000000 in
 /-- **A sum of restrictions from the two hemispheres is pulled back from `Y`.** -/
 theorem exists_pull_prSub_of_res (m : ℕ)
     (w : Hmod2 (TopCat.of ↥(bandSet Y n)) m)

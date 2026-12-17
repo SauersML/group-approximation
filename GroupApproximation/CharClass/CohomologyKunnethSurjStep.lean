@@ -44,7 +44,6 @@ theorem exists_band_transport (Y : Type) [TopologicalSpace Y] (n j : ℕ)
 
 /-! ## The low step -/
 
-set_option maxHeartbeats 1000000 in
 theorem knLow_succ (n : ℕ) (hlow : KnLow n) : KnLow (n + 1) := by
   intro Y _ k hk z
   match k with
@@ -58,7 +57,6 @@ theorem knLow_succ (n : ℕ) (hlow : KnLow n) : KnLow (n + 1) := by
 
 /-! ## The top step -/
 
-set_option maxHeartbeats 1000000 in
 theorem knTop_succ (n : ℕ) (t₀ : Hmod2 (TopCat.of (Sphere n)) n)
     (htop : KnTop n t₀) : KnTop (n + 1) (sphereNext n t₀) := by
   intro Y _ k m hk z

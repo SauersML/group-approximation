@@ -170,7 +170,6 @@ theorem projTransferChainDegree_ι_canLift (n k : ℕ)
   rw [projTransferChainDegree_ι]
   exact (projTransferOnSimplex_eq_exists n k σ).choose_spec.2
 
-set_option maxHeartbeats 1000000 in
 /-- The pushforward `proj_*` on a basis simplex `τ`:
 `proj_* (ι τ) = ι (sProj τ)`. -/
 theorem projChainMap_ι (n k : ℕ) (τ : singularSimplices (TopCat.of (Sphere n)) k) :

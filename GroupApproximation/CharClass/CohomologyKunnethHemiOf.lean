@@ -65,7 +65,6 @@ theorem exists_pull_prSub_hemiVOf (K : Type) [CommRing K] (Y : Type) [Topologica
 
 /-! ## 2. The restrictions to the band -/
 
-set_option maxHeartbeats 1000000 in
 /-- The restriction of the upper piece to the band is the projection to `Y`, after a class on
 the upper piece is written as a pullback. -/
 theorem mvResWUOf_pull_prSub (K : Type) [CommRing K] (Y : Type) [TopologicalSpace Y] (n m : ℕ)
@@ -75,7 +74,6 @@ theorem mvResWUOf_pull_prSub (K : Type) [CommRing K] (Y : Type) [TopologicalSpac
       = pull (prSub Y n (bandSet Y n)) m ca := by
   rw [mvResWUOf_eq_pull, cohPullbackK_apply_eq, ← pull_comp, subInclusion_comp_prSub]
 
-set_option maxHeartbeats 1000000 in
 /-- The restriction of the lower piece to the band is the projection to `Y`, after a class on
 the lower piece is written as a pullback. -/
 theorem mvResWVOf_pull_prSub (K : Type) [CommRing K] (Y : Type) [TopologicalSpace Y] (n m : ℕ)
@@ -85,7 +83,6 @@ theorem mvResWVOf_pull_prSub (K : Type) [CommRing K] (Y : Type) [TopologicalSpac
       = pull (prSub Y n (bandSet Y n)) m cb := by
   rw [mvResWVOf_eq_pull, cohPullbackK_apply_eq, ← pull_comp, subInclusion_comp_prSub]
 
-set_option maxHeartbeats 1000000 in
 /-- **A sum of restrictions from the two hemispheres is pulled back from `Y`**, over any ring. -/
 theorem exists_pull_prSub_of_resOf (K : Type) [CommRing K] (Y : Type) [TopologicalSpace Y]
     (n m : ℕ) (w : Hmod K (TopCat.of ↥(bandSet Y n)) m)

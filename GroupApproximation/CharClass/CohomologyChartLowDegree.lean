@@ -58,7 +58,6 @@ theorem pull_cpFst_injective (k : ℕ) : Function.Injective (pull (K := ZMod 2) 
 
 /-! ## 2. Surjectivity below degree two -/
 
-set_option maxHeartbeats 1000000 in
 /-- **Below degree two every class is pulled back from the base**, at any rank.
 The induction is on the fibre dimension; the step is the injectivity of the
 restriction to the punctured piece below `2d+2`, and `0` and `1` are below that

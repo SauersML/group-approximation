@@ -131,7 +131,6 @@ instance subsingleton_sphereZeroNeg : Subsingleton ↥(sphereZeroNeg : Set (Sphe
 
 /-! ## 2. The base case of the Künneth induction -/
 
-set_option maxHeartbeats 1000000 in
 /-- **`H^{m+1}(A × S⁰; F₂) = 0` whenever `H^{m+1}(A; F₂) = 0`.**  The two halves of
 `S⁰` are contractible and disjoint. -/
 theorem isZero_prod_sphereZero (A : Type) [TopologicalSpace A] (m : ℕ)

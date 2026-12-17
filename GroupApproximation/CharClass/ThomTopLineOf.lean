@@ -104,7 +104,6 @@ def prodCoverConnectingOf (K : Type) [Field K] (A : Type) [TopologicalSpace A] {
 
 /-! ## 3. The sphere step -/
 
-set_option maxHeartbeats 1000000 in
 /-- **The sphere step over a field.**  Crossing with `S^{n+1}` raises the top degree by
 `n+1`, provided `n ≥ 1`. -/
 theorem hasTopLineOf_prod_sphere_succ (K : Type) [Field K] (A : Type) [TopologicalSpace A]
@@ -184,7 +183,6 @@ theorem pullLinear_prSub_band_injectiveOf (k : ℕ) :
     exact h
   exact pull_knPrY_injectiveOf K A 0 (s : Sphere 0) k (KnHemi.pull_bandHE_injectiveOf K A 0 k h2)
 
-set_option maxHeartbeats 1000000 in
 /-- **The kernel of the connecting map is exactly the image of `pr_A^*`**, over a field. -/
 theorem ker_mvDelta_circleOf :
     LinearMap.ker (mvDeltaOf K (KnHemi.hemiU A 0) (KnHemi.hemiV A 0) (KnHemi.hemi_sup A 0) p).hom
@@ -206,7 +204,6 @@ theorem ker_mvDelta_circleOf :
         = pull (KnHemi.prSub A 0 (KnHemi.bandSet A 0)) p c
     rw [KnHemi.mvResWUOf_pull_prSub, map_zero, add_zero]
 
-set_option maxHeartbeats 1000000 in
 /-- **The circle step over a field.**  If the `K`-cohomology of `A` is a line in its top
 degree `p`, then that of `A × S¹` is a line in degree `p + 1`. -/
 theorem hasTopLineOf_prod_circle (hA : HasTopLineOf K A p) :
@@ -266,7 +263,6 @@ theorem hasTopLineOf_prod_sphere (K : Type) [Field K] (A : Type) [TopologicalSpa
 
 /-! ## 6. The projective induction -/
 
-set_option maxHeartbeats 1000000 in
 /-- **The projective step over a field.**  Crossing with `ℂP^{d+1}` raises the top degree by
 `2(d+1)`, the input being the top line of `A × S^{2d+1}`. -/
 theorem hasTopLineOf_prod_CP_succ (K : Type) [Field K] (A : Type) [TopologicalSpace A]

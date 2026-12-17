@@ -40,7 +40,6 @@ namespace KnCP
 
 variable (U : Type) [TopologicalSpace U] (d : ℕ)
 
-set_option maxHeartbeats 1000000 in
 /-- **A class that extends is flat.**  Its restriction to the intersection factors
 through the chart piece, which is the base. -/
 theorem exists_flat_of_mvResV (k : ℕ) (z : Hmod2 (cpProdTop U d) k) :
@@ -55,7 +54,6 @@ theorem exists_flat_of_mvResV (k : ℕ) (z : Hmod2 (cpProdTop U d) k) :
 
 /-! ## The bottom of the loop -/
 
-set_option maxHeartbeats 1000000 in
 /-- At `d = 0` the punctured piece is the base: `ℂP^0` is a point. -/
 theorem exists_pull_cpPrSub_punct_zero (k : ℕ)
     (w : Hmod2 (TopCat.of ↥(punctUSet U 0)) k) :
@@ -71,7 +69,6 @@ theorem exists_pull_cpPrSub_punct_zero (k : ℕ)
   refine ⟨c, ?_⟩
   rw [← hy, ← hc, pull_punctHE_prU]
 
-set_option maxHeartbeats 1000000 in
 /-- **Flatness at the bottom of the loop.** -/
 theorem exists_flat_zero (k : ℕ) (w : Hmod2 (TopCat.of ↥(punctUSet U 0)) k) :
     ∃ e : Hmod2 (TopCat.of U) k,

@@ -95,7 +95,6 @@ theorem pull_const_zeroGen_neg (Y : Type) [TopologicalSpace Y]
 
 /-! ## 4. The base case -/
 
-set_option maxHeartbeats 1000000 in
 /-- **The base of the Künneth induction.** -/
 theorem knGen_zeroGen : KnGen 0 zeroGen := by
   intro Y _ m v c hc

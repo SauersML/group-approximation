@@ -1,6 +1,5 @@
 import GroupApproximation.GGT.KazhdanHypGQEightTableFormat
 
-set_option maxHeartbeats 800000
 
 /-!
 # Per-point verification for generated triangle tables
@@ -208,8 +207,7 @@ def syntheticW8OnePoint : Table 585 0 := {
 
 theorem syntheticW8OnePoint_checkPoint :
     checkPoint syntheticW8OnePoint 0 = true := by
-  set_option maxRecDepth 4096 in
-  set_option maxHeartbeats 20000 in decide
+  decide +kernel
 
 end GQEightTableFormat
 end KazhdanHyp

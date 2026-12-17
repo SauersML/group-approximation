@@ -62,7 +62,6 @@ theorem lhMap_zero (π : P ⟶ X) (ξ : Hmod2 P 2) (r n : ℕ) :
 
 /-! ## 2. Surjectivity -/
 
-set_option maxHeartbeats 1000000 in
 /-- **The ring-level combination is onto.**  Additivity reduces it to the
 concentrated elements, where the witness is finite and explicit. -/
 theorem lhFun_surjective {π : P ⟶ X} {ξ : Hmod2 P 2} {r : ℕ}

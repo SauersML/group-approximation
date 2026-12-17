@@ -181,9 +181,131 @@ theorem coe_translationSum {m : ℕ} (c : Fin m → ℂ) (γ : Fin m → G) :
     rw [map_smul, reducedInclusion_apply]
     rfl
 
+/-! ## Approximation by combinations without an identity term -/
+
+/-- The coercion of the difference between `a` and a combination of translations. -/
+theorem coe_sub_translationSum (a : ReducedGroupCStar G) {m : ℕ} (c : Fin m → ℂ)
+    (γ : Fin m → G) :
+    ((a - ∑ i : Fin m, c i • reducedLeftRegular G (γ i) : ReducedGroupCStar G) :
+        GroupHilbert G →L[ℂ] GroupHilbert G)
+      = (a : GroupHilbert G →L[ℂ] GroupHilbert G)
+        - ∑ i : Fin m, c i • leftRegularOperator G (γ i) := by
+  have h := map_sub (reducedInclusion G) a
+    (∑ i : Fin m, c i • reducedLeftRegular G (γ i))
+  rw [reducedInclusion_apply, reducedInclusion_apply, reducedInclusion_apply,
+    coe_translationSum] at h
+  exact h
+
+open scoped Classical in
+/-- The identity term of a combination of translations, split off. -/
+theorem translationSum_eq_add_smul_one {m : ℕ} (c : Fin m → ℂ) (γ : Fin m → G) :
+    ∑ i : Fin m, c i • reducedLeftRegular G (γ i)
+      = ∑ i : Fin m, (if γ i = 1 then 0 else c i) • reducedLeftRegular G (γ i)
+        + (∑ i : Fin m, if γ i = 1 then c i else 0) • (1 : ReducedGroupCStar G) := by
+  rw [Finset.sum_smul, ← Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl fun i _ ↦ ?_
+  by_cases hγ : γ i = 1
+  · rw [if_pos hγ, if_pos hγ, zero_smul, zero_add, hγ, reducedLeftRegular_one]
+  · rw [if_neg hγ, if_neg hγ, zero_smul, add_zero]
+
+open scoped Classical in
+/-- The canonical trace of a combination of translations is its coefficient at `1`. -/
+theorem canonicalCoefficientAtOne_translationSum {m : ℕ} (c : Fin m → ℂ)
+    (γ : Fin m → G) :
+    canonicalCoefficientAtOne G (∑ i : Fin m, c i • reducedLeftRegular G (γ i))
+      = ∑ i : Fin m, if γ i = 1 then c i else 0 := by
+  rw [map_sum]
+  refine Finset.sum_congr rfl fun i _ ↦ ?_
+  rw [map_smul, smul_eq_mul, canonicalCoefficientAtOne_reducedLeftRegular, mul_ite,
+    mul_one, mul_zero]
+
+/-- If `τ(a) = 0`, the trace of an approximant of `a` is smaller than the error. -/
+theorem norm_canonicalCoefficientAtOne_lt {a b : ReducedGroupCStar G} {δ : ℝ}
+    (hτa : canonicalFaithfulTracialState G a = 0) (hab : ‖a - b‖ < δ) :
+    ‖canonicalCoefficientAtOne G b‖ < δ := by
+  have hτb : canonicalFaithfulTracialState G b = canonicalCoefficientAtOne G b := rfl
+  have hbound : ‖canonicalFaithfulTracialState G (b - a)‖ ≤ ‖b - a‖ :=
+    Manuscript.MFRecognition.TensorSynchronization.norm_tracialState_le
+      (canonicalFaithfulTracialState G).toTracialState (b - a)
+  rw [FaithfulTracialState.map_sub, hτa, hτb, sub_zero] at hbound
+  exact lt_of_le_of_lt (hbound.trans_eq (norm_sub_rev b a)) hab
+
+/-- Dropping a term `κ • 1` with `‖κ‖ < δ` from an approximant costs less than `δ`. -/
+theorem norm_sub_lt_two_mul_of_eq_add_smul_one {A : Type*} [CStarAlgebra A]
+    (h1 : ‖(1 : A)‖ ≤ 1) {a b b₀ : A} {κ : ℂ} {δ : ℝ} (hab : ‖a - b‖ < δ)
+    (hb : b = b₀ + κ • (1 : A)) (hκ : ‖κ‖ < δ) : ‖a - b₀‖ < 2 * δ := by
+  have hsmul : ‖κ • (1 : A)‖ ≤ ‖κ‖ := by
+    rw [norm_smul]
+    exact mul_le_of_le_one_right (norm_nonneg κ) h1
+  have hdecomp : a - b₀ = (a - b) + κ • (1 : A) := by
+    rw [hb]
+    abel
+  have h := norm_add_le (a - b) (κ • (1 : A))
+  rw [← hdecomp] at h
+  linarith
+
+open scoped Classical in
+/-- An element of trace zero is approximated by combinations of translations whose
+coefficient at the identity vanishes. -/
+theorem exists_translationSum_norm_sub_lt {a : ReducedGroupCStar G}
+    (hτa : canonicalFaithfulTracialState G a = 0) {δ : ℝ} (hδ : 0 < δ) :
+    ∃ (m : ℕ) (c : Fin m → ℂ) (γ : Fin m → G), (∀ i, γ i = 1 → c i = 0) ∧
+      ‖a - ∑ i : Fin m, c i • reducedLeftRegular G (γ i)‖ < 2 * δ := by
+  obtain ⟨m, c, γ, hab⟩ := exists_translationSum_approx G a.2 hδ
+  rw [← coe_sub_translationSum G a c γ, norm_coe_reducedGroupCStar] at hab
+  have hκ := norm_canonicalCoefficientAtOne_lt G hτa hab
+  rw [canonicalCoefficientAtOne_translationSum] at hκ
+  exact ⟨m, fun i ↦ if γ i = 1 then 0 else c i, γ, fun i hi ↦ if_pos hi,
+    norm_sub_lt_two_mul_of_eq_add_smul_one (norm_one_le_one G) hab
+      (translationSum_eq_add_smul_one G c γ) hκ⟩
+
 /-! ## The estimate -/
 
-set_option maxHeartbeats 1000000 in
+/-- Enough averaging elements make `2 r / √n` small. -/
+theorem exists_nat_two_mul_div_sqrt_le (r : ℝ) {δ : ℝ} (hδ : 0 < δ) :
+    ∃ n : ℕ, 0 < n ∧ 2 * r / Real.sqrt n ≤ δ := by
+  obtain ⟨n, hn⟩ := exists_nat_gt ((2 * r / δ) ^ 2)
+  have hnpos : (0 : ℝ) < n := lt_of_le_of_lt (sq_nonneg _) hn
+  have hs : 2 * r / δ ≤ Real.sqrt n := Real.le_sqrt_of_sq_le hn.le
+  refine ⟨n, by exact_mod_cast hnpos, ?_⟩
+  rw [div_le_iff₀ (Real.sqrt_pos.mpr hnpos)]
+  exact ((div_le_iff₀ hδ).mp hs).trans_eq (mul_comm _ _)
+
+/-- `P_C b P_C = 0` for a combination `b` without identity term, if `C` is moved off
+itself by the other translations in `b`. -/
+theorem subsetProjection_conj_coe_translationSum_eq_zero {C : Set G} {m : ℕ}
+    {c : Fin m → ℂ} {γ : Fin m → G} (hc : ∀ i, γ i = 1 → c i = 0)
+    (hC : ∀ i, γ i ≠ 1 → Disjoint (γ i • C) C) :
+    subsetProjection G C *
+        ((∑ i : Fin m, c i • reducedLeftRegular G (γ i) : ReducedGroupCStar G) :
+          GroupHilbert G →L[ℂ] GroupHilbert G) *
+        subsetProjection G C = 0 := by
+  rw [coe_translationSum]
+  refine subsetProjection_conj_translationSum_eq_zero G c γ fun i ↦ ?_
+  by_cases hγ : γ i = 1
+  · exact Or.inl (hc i hγ)
+  · exact Or.inr (hC i hγ)
+
+/-- Replacing `a` by `b` changes the norm of an average by at most `‖a - b‖`. -/
+theorem norm_reducedAverage_le_add (a b : ReducedGroupCStar G) {n : ℕ} (hn : 0 < n)
+    (g : Fin n → G) :
+    ‖(n : ℂ)⁻¹ • ∑ i : Fin n,
+        reducedLeftRegular G (g i) * a * star (reducedLeftRegular G (g i))‖
+      ≤ ‖a - b‖ + ‖(n : ℂ)⁻¹ • ∑ i : Fin n,
+        reducedLeftRegular G (g i) * b * star (reducedLeftRegular G (g i))‖ := by
+  have hsum : ∑ i : Fin n,
+        reducedLeftRegular G (g i) * a * star (reducedLeftRegular G (g i))
+      = ∑ i : Fin n,
+          reducedLeftRegular G (g i) * (a - b) * star (reducedLeftRegular G (g i))
+        + ∑ i : Fin n,
+          reducedLeftRegular G (g i) * b * star (reducedLeftRegular G (g i)) := by
+    rw [← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun i _ ↦ ?_
+    rw [← add_mul, ← mul_add, sub_add_cancel]
+  rw [hsum, smul_add]
+  exact (norm_add_le _ _).trans
+    (add_le_add (norm_reducedAverage_le G (a - b) hn g) le_rfl)
+
 /-- **Powers' averaging estimate follows from the Powers property.**
 
 This is component (C) of `Analysis/PowersAveraging`, reduced to combinatorics.
@@ -192,147 +314,23 @@ theorem powersAveragingEstimate_of_powersProperty (h : PowersProperty G) :
     PowersAveragingEstimate G := by
   classical
   intro a hτa ε hε
-  set δ : ℝ := ε / 4 with hδdef
-  have hδ : 0 < δ := by rw [hδdef]; positivity
-  have hδne : δ ≠ 0 := ne_of_gt hδ
-  -- Approximate `a` by a finite combination of translations.
-  obtain ⟨m, c, γ, happrox⟩ := exists_translationSum_approx G a.2 hδ
-  set b : ReducedGroupCStar G := ∑ i : Fin m, c i • reducedLeftRegular G (γ i) with hbdef
-  have hbcoe : (b : GroupHilbert G →L[ℂ] GroupHilbert G)
-      = ∑ i : Fin m, c i • leftRegularOperator G (γ i) := by
-    rw [hbdef]
-    exact coe_translationSum G c γ
-  have hab : ‖a - b‖ < δ := by
-    have hsub : ((a - b : ReducedGroupCStar G) :
-        GroupHilbert G →L[ℂ] GroupHilbert G)
-        = (a : GroupHilbert G →L[ℂ] GroupHilbert G)
-          - ∑ i : Fin m, c i • leftRegularOperator G (γ i) := by
-      have hmap := map_sub (reducedInclusion G) a b
-      rw [reducedInclusion_apply, reducedInclusion_apply, reducedInclusion_apply,
-        hbcoe] at hmap
-      exact hmap
-    have hnorm := happrox
-    rw [← hsub, norm_coe_reducedGroupCStar] at hnorm
-    exact hnorm
-  -- Zero the coefficients at the identity.
-  set c' : Fin m → ℂ := fun i ↦ if γ i = 1 then 0 else c i with hc'
-  set b₀ : ReducedGroupCStar G := ∑ i : Fin m, c' i • reducedLeftRegular G (γ i)
-    with hb₀
-  set κ : ℂ := ∑ i : Fin m, (if γ i = 1 then c i else 0) with hκdef
-  have hsplit : b = b₀ + κ • 1 := by
-    rw [hbdef, hb₀, hκdef, Finset.sum_smul, ← Finset.sum_add_distrib]
-    refine Finset.sum_congr rfl fun i _ ↦ ?_
-    by_cases hγ : γ i = 1
-    · rw [hc']
-      simp [hγ]
-    · simp [hc', hγ]
-  -- The identity coefficient is the trace of `b`, hence small.
-  have hτb : canonicalFaithfulTracialState G b = κ := by
-    have hlin : canonicalCoefficientAtOne G b
-        = ∑ i : Fin m, c i * canonicalCoefficientAtOne G (reducedLeftRegular G (γ i)) := by
-      rw [hbdef, map_sum]
-      exact Finset.sum_congr rfl fun i _ ↦ by rw [map_smul, smul_eq_mul]
-    show canonicalCoefficientAtOne G b = κ
-    rw [hlin, hκdef]
-    refine Finset.sum_congr rfl fun i _ ↦ ?_
-    rw [canonicalCoefficientAtOne_reducedLeftRegular]
-    by_cases hγ : γ i = 1 <;> simp [hγ]
-  have hκsmall : ‖κ‖ < δ := by
-    have hbound : ‖canonicalFaithfulTracialState G (b - a)‖ ≤ ‖b - a‖ :=
-      Manuscript.MFRecognition.TensorSynchronization.norm_tracialState_le
-        (canonicalFaithfulTracialState G).toTracialState (b - a)
-    have heq : canonicalFaithfulTracialState G (b - a) = κ := by
-      rw [FaithfulTracialState.map_sub, hτa, hτb, sub_zero]
-    rw [heq] at hbound
-    calc ‖κ‖ ≤ ‖b - a‖ := hbound
-      _ = ‖a - b‖ := by rw [← norm_neg, neg_sub]
-      _ < δ := hab
-  have hab₀ : ‖a - b₀‖ < 2 * δ := by
-    have hdecomp : a - b₀ = (a - b) + κ • (1 : ReducedGroupCStar G) := by
-      rw [hsplit]; abel
-    have hsmul : ‖κ • (1 : ReducedGroupCStar G)‖ ≤ ‖κ‖ := by
-      rw [norm_smul]
-      nlinarith [norm_nonneg κ, norm_one_le_one G,
-        norm_nonneg (1 : ReducedGroupCStar G)]
-    calc ‖a - b₀‖ = ‖(a - b) + κ • (1 : ReducedGroupCStar G)‖ := by rw [hdecomp]
-      _ ≤ ‖a - b‖ + ‖κ • (1 : ReducedGroupCStar G)‖ := norm_add_le _ _
-      _ < δ + δ :=
-          add_lt_add_of_lt_of_le hab (le_of_lt (lt_of_le_of_lt hsmul hκsmall))
-      _ = 2 * δ := by ring
+  have hδ : 0 < ε / 4 := by positivity
+  -- Approximate `a` by a finite combination of translations without identity term.
+  obtain ⟨m, c, γ, hc, hab⟩ := exists_translationSum_norm_sub_lt G hτa hδ
   -- Choose the number of averaging elements.
-  set M : ℝ := 2 * ‖b₀‖ / δ with hM
-  have hM0 : 0 ≤ M := by rw [hM]; positivity
-  set n : ℕ := ⌈M ^ 2⌉₊ + 1 with hn
-  have hnpos : 0 < n := Nat.succ_pos _
-  have hnM : M ^ 2 ≤ (n : ℝ) := by
-    have h1 : M ^ 2 ≤ ((⌈M ^ 2⌉₊ : ℕ) : ℝ) := Nat.le_ceil _
-    have h2 : ((⌈M ^ 2⌉₊ : ℕ) : ℝ) ≤ (n : ℝ) := by
-      rw [hn]
-      exact_mod_cast Nat.le_succ _
-    linarith
-  have hsqrtpos : 0 < Real.sqrt n := Real.sqrt_pos.mpr (by exact_mod_cast hnpos)
-  have hMsqrt : M ≤ Real.sqrt n := by
-    have hs := Real.sqrt_le_sqrt hnM
-    rwa [Real.sqrt_sq hM0] at hs
-  have hMd : 2 * ‖b₀‖ = M * δ := by
-    rw [hM]; field_simp
-  have hgain : 2 * ‖b₀‖ / Real.sqrt n ≤ δ := by
-    rw [div_le_iff₀ hsqrtpos, hMd, mul_comm δ (Real.sqrt n)]
-    exact mul_le_mul_of_nonneg_right hMsqrt hδ.le
-  -- The Powers property, at the support of `b₀`.
-  set F : Finset G := (Finset.univ.image γ).erase 1 with hF
-  have hFne : (1 : G) ∉ F := by
-    rw [hF]
-    exact Finset.notMem_erase 1 _
-  obtain ⟨C, D, g, hdisj, hunion, hFC, hgD⟩ := h F hFne n hnpos
-  -- The projection hypothesis.
-  have hPaP : subsetProjection G C *
-      (b₀ : GroupHilbert G →L[ℂ] GroupHilbert G) * subsetProjection G C = 0 := by
-    have hcoe : (b₀ : GroupHilbert G →L[ℂ] GroupHilbert G)
-        = ∑ i : Fin m, c' i • leftRegularOperator G (γ i) := by
-      rw [hb₀]
-      exact coe_translationSum G c' γ
-    rw [hcoe]
-    refine subsetProjection_conj_translationSum_eq_zero G c' γ fun i ↦ ?_
-    by_cases hγ : γ i = 1
-    · left
-      rw [hc']
-      simp [hγ]
-    · right
-      refine hFC (γ i) ?_
-      rw [hF, Finset.mem_erase]
-      exact ⟨hγ, Finset.mem_image.mpr ⟨i, Finset.mem_univ i, rfl⟩⟩
-  -- The estimate on `b₀`, and the contraction on the difference.
-  have hb₀est : ‖(n : ℂ)⁻¹ • ∑ i : Fin n,
-      reducedLeftRegular G (g i) * b₀ * star (reducedLeftRegular G (g i))‖ ≤ δ :=
-    le_trans (norm_reducedAverage_le_of_partition G b₀ hdisj hunion hPaP hnpos g hgD)
-      hgain
-  have hdiff : ((n : ℂ)⁻¹ • ∑ i : Fin n,
-        reducedLeftRegular G (g i) * a * star (reducedLeftRegular G (g i)))
-      - ((n : ℂ)⁻¹ • ∑ i : Fin n,
-        reducedLeftRegular G (g i) * b₀ * star (reducedLeftRegular G (g i)))
-      = (n : ℂ)⁻¹ • ∑ i : Fin n,
-        reducedLeftRegular G (g i) * (a - b₀) * star (reducedLeftRegular G (g i)) := by
-    rw [← smul_sub, ← Finset.sum_sub_distrib]
-    simp only [mul_sub, sub_mul]
-  have hdiffbound : ‖((n : ℂ)⁻¹ • ∑ i : Fin n,
-        reducedLeftRegular G (g i) * a * star (reducedLeftRegular G (g i)))
-      - ((n : ℂ)⁻¹ • ∑ i : Fin n,
-        reducedLeftRegular G (g i) * b₀ * star (reducedLeftRegular G (g i)))‖
-      ≤ ‖a - b₀‖ := by
-    rw [hdiff]
-    exact norm_reducedAverage_le G (a - b₀) hnpos g
-  refine ⟨n, g, hnpos, ?_⟩
-  set X : ReducedGroupCStar G := (n : ℂ)⁻¹ • ∑ i : Fin n,
-    reducedLeftRegular G (g i) * a * star (reducedLeftRegular G (g i)) with hX
-  set Y : ReducedGroupCStar G := (n : ℂ)⁻¹ • ∑ i : Fin n,
-    reducedLeftRegular G (g i) * b₀ * star (reducedLeftRegular G (g i)) with hY
-  have hXY : (X - Y) + Y = X := by abel
-  calc ‖X‖ = ‖(X - Y) + Y‖ := by rw [hXY]
-    _ ≤ ‖X - Y‖ + ‖Y‖ := norm_add_le _ _
-    _ ≤ ‖a - b₀‖ + δ := add_le_add hdiffbound hb₀est
-    _ ≤ 2 * δ + δ := by linarith [hab₀.le]
-    _ ≤ ε := by rw [hδdef]; linarith
+  obtain ⟨n, hn, hgain⟩ := exists_nat_two_mul_div_sqrt_le
+    ‖∑ i : Fin m, c i • reducedLeftRegular G (γ i)‖ hδ
+  -- The Powers property, at the support of the combination.
+  obtain ⟨C, D, g, hdisj, hunion, hFC, hgD⟩ :=
+    h ((Finset.univ.image γ).erase 1) (Finset.notMem_erase 1 _) n hn
+  have hPaP := subsetProjection_conj_coe_translationSum_eq_zero G (C := C) hc
+    fun i hi ↦ hFC (γ i) (Finset.mem_erase.mpr
+      ⟨hi, Finset.mem_image.mpr ⟨i, Finset.mem_univ i, rfl⟩⟩)
+  -- The estimate on the combination, and the contraction on the difference.
+  have hest := norm_reducedAverage_le_of_partition G _ hdisj hunion hPaP hn g hgD
+  refine ⟨n, g, hn, ?_⟩
+  exact ((norm_reducedAverage_le_add G a _ hn g).trans
+    (add_le_add hab.le (hest.trans hgain))).trans (by linarith)
 
 end
 

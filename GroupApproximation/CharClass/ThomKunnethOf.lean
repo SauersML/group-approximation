@@ -44,7 +44,6 @@ namespace GroupApproximation.CharClass
 
 noncomputable section
 
-set_option maxHeartbeats 1000000 in
 /-- **A sphere is a Künneth factor of its own dimension, over a field.** -/
 theorem kunnethFactor_sphereOf (K : Type) [Field K] (n : ℕ) :
     KunnethFactorOf K (Sphere n) n := by

@@ -46,7 +46,6 @@ theorem mvResV_surjective_zero (k : ℕ) (w : Hmod2 (TopCat.of ↥(punctUSet U 0
   obtain ⟨c, hc⟩ := exists_pull_cpPrSub_punct_zero U k w
   exact ⟨pull (cpPrU U 0) k c, by rw [mvResV_pull_cpPrU, hc]⟩
 
-set_option maxHeartbeats 1000000 in
 /-- **The Künneth decomposition with a `ℂP^1` factor.** -/
 theorem decomposition_zero (m : ℕ)
     (z : Hmod2 (cpProdTop U 0) (2 * 0 + 1 + m + 1)) :

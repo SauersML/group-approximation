@@ -96,7 +96,6 @@ theorem pull_prS5 : pull (prS5 Y) 5 (sphereTopClass 5 (by omega)) = sig5 Y := by
 
 /-! ## 2. The degreewise statement -/
 
-set_option maxHeartbeats 1000000 in
 /-- **Künneth injectivity for the two sphere factors, in a single degree.** -/
 theorem tx_inj_degree (m : ℕ) (uu : Hmod2 (YTop Y) (1 + 5 + m))
     (vv : Hmod2 (YTop Y) m)
@@ -143,7 +142,6 @@ theorem tClass_mul_xClass :
   rw [Wu.tClass, Wu.xClass, TotalH.map_of, TotalH.map_of, TotalH.of_mul, pull_prS1,
     pull_prS5]
 
-set_option maxHeartbeats 1000000 in
 /-- **`cc-wu`'s `htx_inj` field.**  The `t x`-coordinate of a class on the
 mapping-torus base is well defined. -/
 theorem htx_inj (u v : TotalH (YTop Y))
@@ -166,7 +164,6 @@ theorem pull_prY_comp (k : ℕ) (c : Hmod2 (YTop Y) k) :
     pull (knPrY (midBase Y) 1) k (pull (knPrY Y 5) k c) = pull (prY Y) k c := by
   rw [prY, pull_comp]
 
-set_option maxHeartbeats 1000000 in
 /-- **The four-term Künneth decomposition of the mapping-torus base.**  A class of
 degree `1 + 5 + m` on `(Y × S⁵) × S¹` is a pullback from `Y` plus a `t`-multiple,
 plus an `x`-multiple, plus a `t x`-multiple.  The two middle terms are genuinely
@@ -249,7 +246,6 @@ theorem hgamma_and_hsq_b (γ : ℕ → TotalH (NTop Y)) (S : ChernSplit Y γ) :
 
 /-! ## 6. The even-degree two-term decomposition -/
 
-set_option maxHeartbeats 1000000 in
 /-- **The two-term decomposition in even degree.**  The two middle coordinates of the
 four-term split sit in the odd degrees `m - 1` and `m - 5` of `Y`, so they vanish as
 soon as `Y` has no odd cohomology.  No extra fact about the class is needed: its
@@ -270,7 +266,6 @@ theorem decomp_even (hodd : KnHemi.NoOddCohomology Y) (k m : ℕ)
   rw [hz, h1, h5]
   simp only [pull_zero, cup_zero, cohCast_zero, add_zero, cohCast_self]
 
-set_option maxHeartbeats 1000000 in
 /-- Below total degree six there is no `t x` part at all, and in even degree the
 `t`-coordinate is odd, so an even class is simply a pullback. -/
 theorem decomp_even_low (hodd : KnHemi.NoOddCohomology Y) (k : ℕ) (hk : Even k)
@@ -292,7 +287,6 @@ theorem decomp_even_low (hodd : KnHemi.NoOddCohomology Y) (k : ℕ) (hk : Even k
     simp only [pull_zero, cup_zero, cohCast_zero, add_zero]
     rw [pull_prY_comp]
 
-set_option maxHeartbeats 1000000 in
 /-- **`ChernSplit` from the parity of the degrees.**  Nothing about the Chern classes
 is used beyond their degree: `γ k` lives in the even degree `2k`, so in the
 four-term split its `t`- and `x`-coordinates sit in the odd degrees `2k - 1` and

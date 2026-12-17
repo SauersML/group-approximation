@@ -93,7 +93,6 @@ theorem chartSquare (p : Bundle X ι) (U : Set X) (n : ℕ) :
 
 /-! ## 3. The bridge is natural in the base -/
 
-set_option maxHeartbeats 1000000 in
 /-- **The Thom bridge is natural in the base.**  `bridgeTotal_natural` with both
 of its squares supplied, so a consumer restricting a class of the vector-bundle
 pair to a compact Hausdorff part of the base can carry it across the bridge.

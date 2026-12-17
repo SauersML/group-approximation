@@ -78,7 +78,6 @@ theorem pull_cpPrSub_inter_injective (m : ℕ) :
 
 /-! ## 4. Vanishing on the punctured piece forces vanishing on the chart -/
 
-set_option maxHeartbeats 1000000 in
 /-- **The asymmetric step.**  The chart piece is the base, and the base injects into
 the intersection, so a class vanishing on the punctured piece vanishes on the chart
 piece as well. -/

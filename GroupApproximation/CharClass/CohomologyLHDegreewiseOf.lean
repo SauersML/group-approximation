@@ -66,7 +66,6 @@ def lhDomainEquivOf (K : Type) [CommRing K] (X : TopCat.{0}) (r n : ℕ)
   left_inv a := by funext i; rfl
   right_inv b := by funext i; rfl
 
-set_option maxHeartbeats 1000000 in
 /-- **The combination is the same after reindexing**, over `K`. -/
 theorem lhMap_eq_sum_lhTermOf {K : Type} [CommRing K] {X P : TopCat.{0}} (π : P ⟶ X)
     (ξ : Hmod K P 2) (r n : ℕ) (h : lhDomainCard r n = r)
@@ -77,7 +76,6 @@ theorem lhMap_eq_sum_lhTermOf {K : Type} [CommRing K] {X P : TopCat.{0}} (π : P
   refine Fintype.sum_equiv (lhIndexEquiv r n h) _ _ (fun i => ?_)
   exact (lhTerm_of_le π ξ (two_mul_le_of_lhDomain i) (a i)).symm
 
-set_option maxHeartbeats 1000000 in
 /-- **A Leray–Hirsch instance over `K`, read at the rank instead of at the cardinal.** -/
 theorem bijective_sum_lhTerm_of_gradedOf {K : Type} [CommRing K] {X P : TopCat.{0}}
     {π : P ⟶ X} {ξ : Hmod K P 2} {r : ℕ} (L : LerayHirschGraded π ξ r) (n : ℕ)
@@ -116,7 +114,6 @@ def lhDomainEquiv2Of (K : Type) [CommRing K] (X : TopCat.{0}) (R n s : ℕ)
   left_inv a := by funext i; rfl
   right_inv b := by funext i; rfl
 
-set_option maxHeartbeats 1000000 in
 theorem lhMap_eq_sum_lhTerm2Of {K : Type} [CommRing K] {X P : TopCat.{0}} (π : P ⟶ X)
     (ξ : Hmod K P 2) (R n s : ℕ) (h : lhDomainCard R n = s)
     (a : (i : Fin (lhDomainCard R n)) → Hmod K X (n - 2 * (i : ℕ))) :
@@ -126,7 +123,6 @@ theorem lhMap_eq_sum_lhTerm2Of {K : Type} [CommRing K] {X P : TopCat.{0}} (π : 
   refine Fintype.sum_equiv (lhIndexEquiv2 R n s h) _ _ (fun i => ?_)
   exact (lhTerm_of_le π ξ (two_mul_le_of_lhDomain i) (a i)).symm
 
-set_option maxHeartbeats 1000000 in
 /-- The coefficient description at a degree whose cardinal is `s`, over `K`. -/
 theorem bijective_sum_lhTerm_of_cardOf {K : Type} [CommRing K] {X P : TopCat.{0}} {π : P ⟶ X}
     {ξ : Hmod K P 2} {R : ℕ} (L : LerayHirschGraded π ξ R) (n s : ℕ)
@@ -145,7 +141,6 @@ theorem bijective_sum_lhTerm_of_cardOf {K : Type} [CommRing K] {X P : TopCat.{0}
 
 /-! ## 3. Restriction carries a column term to a column term -/
 
-set_option maxHeartbeats 1000000 in
 /-- **A column term restricts to the column term at the same index**, over `K`. -/
 theorem pull_lhTermOf {K : Type} [CommRing K] {X P Q : TopCat.{0}} (f : Q ⟶ P) (π : P ⟶ X)
     (π' : Q ⟶ X) (hπ : f ≫ π = π') (ξ : Hmod K P 2) (ξ' : Hmod K Q 2)
@@ -158,7 +153,6 @@ theorem pull_lhTermOf {K : Type} [CommRing K] {X P Q : TopCat.{0}} (f : Q ⟶ P)
 
 /-! ## 4. The restriction one degree below the top is bijective -/
 
-set_option maxHeartbeats 1000000 in
 /-- **The restriction one degree below the top is bijective**, over `K`. -/
 theorem bijective_pull_of_gradedOf {K : Type} [CommRing K] {X P Q : TopCat.{0}} (f : Q ⟶ P)
     (π : P ⟶ X) (π' : Q ⟶ X) (hπ : f ≫ π = π')

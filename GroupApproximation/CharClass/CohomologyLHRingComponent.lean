@@ -69,7 +69,6 @@ def degFun (X : TopCat.{0}) (r n : ℕ) (c : Fin r → TotalH X) :
 
 /-! ## 3. The core lemma -/
 
-set_option maxHeartbeats 1000000 in
 /-- **The degree-`n` component of `lhFun` is `lhMap` on the componentwise
 coefficients.** -/
 theorem component_lhFun (π : P ⟶ X) (ξ : Hmod2 P 2) (r n : ℕ) (c : Fin r → TotalH X) :

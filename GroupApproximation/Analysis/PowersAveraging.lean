@@ -165,7 +165,42 @@ theorem average_mem_ideal {I : Ideal (ReducedGroupCStar G)} [I.IsTwoSided]
   rw [Algebra.smul_def]
   exact Ideal.mul_mem_left _ _ hsum
 
-set_option maxHeartbeats 1000000 in
+/-- A nonzero two-sided ideal contains an element of canonical trace `1`. -/
+theorem exists_mem_trace_eq_one {I : Ideal (ReducedGroupCStar G)} [I.IsTwoSided]
+    (hbot : I ≠ ⊥) : ∃ c ∈ I, canonicalFaithfulTracialState G c = 1 := by
+  obtain ⟨x, hxI, hx0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hbot
+  set τ := canonicalFaithfulTracialState G
+  have hxxI : star x * x ∈ I := Ideal.mul_mem_left _ _ hxI
+  -- Faithfulness: the trace of `x*x` is nonzero.
+  have hne : τ (star x * x) ≠ 0 := fun hz =>
+    hx0 (τ.eq_zero_of_map_star_mul_self_eq_zero hz)
+  -- Normalise so the trace is `1`.
+  refine ⟨(τ (star x * x))⁻¹ • (star x * x), ?_, ?_⟩
+  · rw [Algebra.smul_def]
+    exact Ideal.mul_mem_left _ _ hxxI
+  · rw [map_smul, smul_eq_mul, inv_mul_cancel₀ hne]
+
+/-- An element at distance at most `1/2` from `1` is invertible. -/
+theorem isUnit_of_norm_sub_one_le_half {y : ReducedGroupCStar G} (hy : ‖y - 1‖ ≤ 1 / 2) :
+    IsUnit y := by
+  have hlt : ‖(1 : ReducedGroupCStar G) - y‖ < 1 := by
+    rw [← norm_neg, neg_sub]
+    exact lt_of_le_of_lt hy (by norm_num)
+  have h := (Units.oneSub ((1 : ReducedGroupCStar G) - y) hlt).isUnit
+  simpa using h
+
+/-- Under the averaging estimate, a two-sided ideal with an element of trace `1` is everything. -/
+theorem eq_top_of_mem_trace_eq_one (h : PowersAveragingEstimate G)
+    {I : Ideal (ReducedGroupCStar G)} [I.IsTwoSided] {c : ReducedGroupCStar G} (hcI : c ∈ I)
+    (hτc : canonicalFaithfulTracialState G c = 1) : I = ⊤ := by
+  have hτa : canonicalFaithfulTracialState G (c - 1) = 0 := by
+    rw [map_sub, hτc, (canonicalFaithfulTracialState G).map_one, sub_self]
+  -- The estimate at `ε = 1/2`.
+  obtain ⟨n, g, hn, hbound⟩ := h (c - 1) hτa (1 / 2) (by norm_num)
+  rw [average_sub_one G n hn g c] at hbound
+  exact Ideal.eq_top_of_isUnit_mem _ (average_mem_ideal G n g hcI)
+    (isUnit_of_norm_sub_one_le_half G hbound)
+
 /-- **Component (D), proved: Powers' averaging estimate makes `C*_r(G)`
 simple.**
 
@@ -173,51 +208,12 @@ The estimate is a hypothesis, not a theorem, here; everything else in the
 argument is discharged. -/
 theorem isSimpleCStar_of_powersAveragingEstimate
     (h : PowersAveragingEstimate G) : IsSimpleCStar (ReducedGroupCStar G) := by
-  intro I hI hIclosed
+  intro I hI _
   haveI := hI
   rcases eq_or_ne I ⊥ with hbot | hbot
   · exact Or.inl hbot
-  refine Or.inr ?_
-  -- A nonzero element of the ideal.
-  obtain ⟨x, hxI, hx0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hbot
-  set τ := canonicalFaithfulTracialState G with hτ
-  have hxxI : star x * x ∈ I := Ideal.mul_mem_left _ _ hxI
-  -- Faithfulness: the trace of `x*x` is a nonzero, nonnegative complex number.
-  have hnn : 0 ≤ τ (star x * x) := τ.map_star_mul_self_nonneg x
-  have hne : τ (star x * x) ≠ 0 := fun hz =>
-    hx0 (τ.eq_zero_of_map_star_mul_self_eq_zero hz)
-  set t : ℂ := τ (star x * x) with ht
-  have him : t.im = 0 := ((Complex.nonneg_iff.mp hnn).2).symm
-  have hre : 0 < t.re := by
-    rcases lt_or_eq_of_le (Complex.nonneg_iff.mp hnn).1 with hlt | heq
-    · exact hlt
-    · exact absurd (Complex.ext heq.symm him) hne
-  have htre : t = (t.re : ℂ) := by
-    apply Complex.ext <;> simp [him]
-  -- Normalise so the trace is `1`.
-  set c : ReducedGroupCStar G := ((t.re : ℂ))⁻¹ • (star x * x) with hc
-  have hcI : c ∈ I := by
-    rw [hc, Algebra.smul_def]
-    exact Ideal.mul_mem_left _ _ hxxI
-  have hτc : τ c = 1 := by
-    rw [hc, map_smul, ← ht, htre, smul_eq_mul, Complex.ofReal_re, inv_mul_cancel₀]
-    exact_mod_cast hre.ne'
-  have hτa : τ (c - 1) = 0 := by
-    rw [map_sub, hτc, τ.map_one, sub_self]
-  -- The estimate at `ε = 1/2`.
-  obtain ⟨n, g, hn, hbound⟩ := h (c - 1) hτa (1 / 2) (by norm_num)
-  rw [average_sub_one G n hn g c] at hbound
-  set y : ReducedGroupCStar G := (n : ℂ)⁻¹ • ∑ i : Fin n,
-    reducedLeftRegular G (g i) * c * star (reducedLeftRegular G (g i)) with hy
-  have hyI : y ∈ I := average_mem_ideal G n g hcI
-  -- `‖y - 1‖ ≤ 1/2 < 1`, so `y` is invertible.
-  have hlt : ‖(1 : ReducedGroupCStar G) - y‖ < 1 := by
-    rw [← norm_neg, neg_sub]
-    exact lt_of_le_of_lt hbound (by norm_num)
-  have hunit : IsUnit y := by
-    have := (Units.oneSub ((1 : ReducedGroupCStar G) - y) hlt).isUnit
-    simpa using this
-  exact Ideal.eq_top_of_isUnit_mem _ hyI hunit
+  obtain ⟨c, hcI, hτc⟩ := exists_mem_trace_eq_one G hbot
+  exact Or.inr (eq_top_of_mem_trace_eq_one G h hcI hτc)
 
 end ReducedGroupCStarTrace
 end GroupApproximation

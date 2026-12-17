@@ -41,7 +41,6 @@ is a `W8Table 1755` whose `incident_spec` holds by construction (use
 evaluation into one small kernel decision per point.
 -/
 
-set_option maxHeartbeats 800000
 set_option linter.unusedVariables false
 set_option linter.unusedSectionVars false
 set_option linter.unusedSimpArgs false

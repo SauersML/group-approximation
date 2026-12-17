@@ -32,7 +32,6 @@ open LH
 
 variable {X P : TopCat.{0}}
 
-set_option maxHeartbeats 1000000 in
 /-- **The ring-level combination is injective.**  Reach the `i`-th coefficient in
 degree `m` by looking at degree `2i + m`, where `i` is in range. -/
 theorem lhFun_injective {π : P ⟶ X} {ξ : Hmod2 P 2} {r : ℕ}

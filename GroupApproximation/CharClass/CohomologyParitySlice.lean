@@ -71,7 +71,6 @@ theorem map_nSlice_tClass (p5 : Sphere 5) (p1 : Sphere 1) :
 
 /-! ## 2. The characterisation of `alpha` -/
 
-set_option maxHeartbeats 1000000 in
 /-- **The pullback coefficient of a split is the restriction along the slice.**
 No property of the class is used, and none of the splitting beyond its defining
 equation, so this pins `alpha` for every `ChernSplit` at once. -/
@@ -108,7 +107,6 @@ def ChernSliceValue (v : ∀ k : ℕ, Hmod2 (YTop Y) (2 * k))
   ∀ q : ℕ, TotalH.of (YTop Y) (2 * q) (v q)
     = (sliceClass (Finset.univ : Finset (Fin ℓ)) gen dd).coeff q
 
-set_option maxHeartbeats 1000000 in
 /-- **The bridge.**  Over exactly those two properties, the pullback coefficient
 of the split is the slice polynomial's coefficient.  Nothing else about the class
 enters, and nothing about the splitting beyond its defining equation. -/

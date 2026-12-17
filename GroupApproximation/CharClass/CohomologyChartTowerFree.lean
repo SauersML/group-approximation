@@ -56,7 +56,6 @@ def PeelFree (d : ℕ) : Prop :=
 
 /-! ## 2. The top coefficient always dies -/
 
-set_option maxHeartbeats 1000000 in
 /-- `peel_base_eq_zero` with the generator on the right, which is the side the
 tower is built on. -/
 theorem peel_base_eq_zero_right (hd : 1 ≤ d + 1) (n : ℕ)
@@ -81,7 +80,6 @@ theorem peelTower_zero_eq_zero (hd : 1 ≤ d + 1) (m : ℕ)
   rw [pull_zero]
   exact h
 
-set_option maxHeartbeats 1000000 in
 /-- **The top coefficient of a vanishing tower vanishes, with no bound at all**,
 and what is left is the shorter tower cupped with the generator.  Only the second
 half needs the rank; this half is the slice. -/
@@ -99,7 +97,6 @@ theorem peelTower_succ_top_eq_zero (hd : 1 ≤ d + 1) (m k : ℕ)
 
 /-! ## 3. The connecting class is the top power -/
 
-set_option maxHeartbeats 1000000 in
 /-- **The connecting class of the chart cover is nonzero at every rank.**  At rank
 two this was `cpTopPt_zero_ne_zero`; above it the same argument runs on
 `cpTop_cup_injective_closed`, which is now unconditional. -/

@@ -117,9 +117,9 @@ theorem span_star_mem {x : Ambient A C} (hx : x ∈ Submodule.span ℂ (generato
     rw [star_smul]
     exact Submodule.smul_mem _ (star r) hx
 
-/-- Addition and multiplication of a C⋆-algebra are continuous.  Stated once for a variable
-algebra and handed to the closure below, because the instance search does not identify the two
-ways to the ring structure of the completion `Ambient A C`. -/
+/-- In a C⋆-algebra addition is continuous, and multiplication is continuous in each variable.
+Stated once for a variable algebra and handed to the closure below, because the instance search
+does not identify the two ways to the ring structure of the completion `Ambient A C`. -/
 theorem isSemitopologicalSemiring_of_cstarAlgebra (D : Type) [CStarAlgebra D] :
     IsSemitopologicalSemiring D :=
   inferInstance

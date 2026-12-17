@@ -69,7 +69,6 @@ theorem peelTower_top_coeff_eq_zero (hd : 1 ≤ d + 1) (m k : ℕ)
 
 /-! ## 3. The escaping index -/
 
-set_option maxHeartbeats 1000000 in
 /-- Below the escaping index every power has run past the fibre dimension, so the
 whole tail annihilates the top power and only the escaping coefficient survives. -/
 theorem cup_peelTower_cupPowE_top (hd : 1 ≤ d + 1) (m j₀ : ℕ)
@@ -85,7 +84,6 @@ theorem cup_peelTower_cupPowE_top (hd : 1 ≤ d + 1) (m j₀ : ℕ)
     rw [cup_add_left, cup_assoc', cup_gen_cupPowE_top_eq_zero U d hd, cup_zero,
       cohCast_zero, add_zero]
 
-set_option maxHeartbeats 1000000 in
 /-- **The escaping index.**  If a tower vanishes and every coefficient above `j₀`
 is already known to vanish, and `j₀`'s own power is the top power, then `a j₀`
 vanishes too.  This is the only step of the rank induction that the restriction to

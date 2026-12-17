@@ -66,7 +66,6 @@ def lhDomainEquiv (X : TopCat.{0}) (r n : ℕ) (h : lhDomainCard r n = r) :
 
 /-! ## 3. The transport carries the combination -/
 
-set_option maxHeartbeats 1000000 in
 /-- **The combination is the same after reindexing.**  Every summand of `lhMap`
 is a `lhTerm` at an index the degree admits, so no summand is created or lost. -/
 theorem lhMap_eq_sum_lhTerm (π : P ⟶ X) (ξ : Hmod2 P 2) (r n : ℕ)
@@ -80,7 +79,6 @@ theorem lhMap_eq_sum_lhTerm (π : P ⟶ X) (ξ : Hmod2 P 2) (r n : ℕ)
 
 /-! ## 4. The degreewise reading -/
 
-set_option maxHeartbeats 1000000 in
 /-- **A Leray–Hirsch instance, read at the rank instead of at the cardinal.**  In
 any degree where the two agree, the coefficients form a free family indexed by
 `Fin r`. -/

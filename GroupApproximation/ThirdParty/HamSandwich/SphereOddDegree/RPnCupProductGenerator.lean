@@ -226,7 +226,6 @@ theorem rpAlpha_power_ne_zero_of_additive_computation {n : ℕ}
 
 section Generation
 
-set_option maxHeartbeats 1000000
 
 variable {n : ℕ}
 

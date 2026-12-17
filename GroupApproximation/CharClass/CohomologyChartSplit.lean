@@ -96,7 +96,6 @@ theorem pull_interToPunct_snd_eq_zero (c : Hmod2 (CPtop d) 2) :
 
 /-! ## 3. Flatness, hence surjectivity -/
 
-set_option maxHeartbeats 1000000 in
 /-- **Flatness from the product form.** -/
 theorem flat_of_cpSplit (hd : 1 ≤ d) (hsplit : CPSplit d) (k m : ℕ)
     (hk : 2 + m = k) (w : Hmod2 (TopCat.of ↥(punctUSet U d)) k) :
@@ -116,7 +115,6 @@ theorem flat_of_cpSplit (hd : 1 ≤ d) (hsplit : CPSplit d) (k m : ℕ)
   rw [hres, hzay, pull_add, ← pull_comp, interToPunctModel_comp_fst, pull_cup,
     pull_interToPunct_snd_eq_zero, zero_cup, add_zero]
 
-set_option maxHeartbeats 1000000 in
 /-- **Surjectivity of the restriction from the product form.** -/
 theorem mvResV_surjective_of_cpSplit (hd : 1 ≤ d) (hsplit : CPSplit d) (m : ℕ)
     (w : Hmod2 (TopCat.of ↥(punctUSet U d)) (2 + m)) :
@@ -127,7 +125,6 @@ theorem mvResV_surjective_of_cpSplit (hd : 1 ≤ d) (hsplit : CPSplit d) (m : �
 
 /-! ## 4. Uniqueness of the `cpTop`-coefficient -/
 
-set_option maxHeartbeats 1000000 in
 /-- **The `cpTop`-coefficient is unique.**  Over the hypothesis this is no longer
 circular: `δ`-linearity turns the vanishing into a statement on the intersection,
 exactness makes it a sum of restrictions, flatness makes both of those pullbacks

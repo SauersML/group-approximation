@@ -67,7 +67,6 @@ theorem pull_cpPrU_injective (k : ℕ) : Function.Injective (pull (K := ZMod 2) 
   have h := congrArg (pull (cpSlice U p) k) hc
   rwa [← pull_comp, ← pull_comp, cpSlice_comp_cpPrU, pull_id, pull_id] at h
 
-set_option maxHeartbeats 1000000 in
 theorem exists_pull_cpPrU_of_lt (k : ℕ) (hk : k < 2)
     (z : Hmod2 (cpProdTop U 0) k) :
     ∃ a : Hmod2 (TopCat.of U) k, z = pull (cpPrU U 0) k a := by
@@ -114,7 +113,6 @@ theorem cup_cpTaut (n : ℕ) (b : Hmod2 (TopCat.of U) n) :
       = cohCast (Nat.add_comm 2 n) (cup (cpTop U 0) (pull (cpPrU U 0) n b)) := by
   rw [cpTop_zero_eq_cpTaut, cup_comm_of_even_right even_two (pull (cpPrU U 0) n b) (cpTaut U)]
 
-set_option maxHeartbeats 1000000 in
 theorem lhSurj (n : ℕ) (z : Hmod2 (cpProdTop U 0) (n + 2)) :
     ∃ (a : Hmod2 (TopCat.of U) (n + 2)) (b : Hmod2 (TopCat.of U) n),
       z = pull (cpPrU U 0) (n + 2) a + cup (pull (cpPrU U 0) n b) (cpTaut U) := by
@@ -128,7 +126,6 @@ theorem lhSurj (n : ℕ) (z : Hmod2 (cpProdTop U 0) (n + 2)) :
   refine ⟨a, b, ?_⟩
   rw [cup_cpTaut, ← hb, add_comm z, ← add_assoc, add_self_eq_zero_two, zero_add]
 
-set_option maxHeartbeats 1000000 in
 theorem mvResV_cpTop_zero :
     (mvResV (chartU U 0) (punctU U 0) (cp_sup U 0) (2 * 0 + 1 + 1)).hom
       (cpTop U 0) = 0 :=
@@ -141,7 +138,6 @@ theorem pull_sInclusion_punct_cpTop_zero :
   rw [mvResV_eq_pull, cohPullback_apply_eq] at h
   exact h
 
-set_option maxHeartbeats 1000000 in
 theorem lhUniq (n : ℕ) (a : Hmod2 (TopCat.of U) (n + 2))
     (b : Hmod2 (TopCat.of U) n)
     (h : pull (cpPrU U 0) (n + 2) a

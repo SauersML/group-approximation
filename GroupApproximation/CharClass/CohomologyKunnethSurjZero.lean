@@ -171,7 +171,6 @@ theorem add_add_self_left {M : Type*} [AddCommGroup M] [Module (ZMod 2) M] (x y 
     x + (y + x) = y := by
   rw [add_comm y x, ← add_assoc, add_self_eq_zero_two, zero_add]
 
-set_option maxHeartbeats 1000000 in
 /-- **The base of the Künneth decomposition.** -/
 theorem knTop_zero : KnHemi.KnTop 0 KnHemi.zeroGen := by
   intro Y _ k m hk z

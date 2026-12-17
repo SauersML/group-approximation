@@ -74,7 +74,6 @@ def lhDomainEquiv2 (X : TopCat.{0}) (R n s : ℕ) (h : lhDomainCard R n = s) :
   left_inv a := by funext i; rfl
   right_inv b := by funext i; rfl
 
-set_option maxHeartbeats 1000000 in
 theorem lhMap_eq_sum_lhTerm2 (π : P ⟶ X) (ξ : Hmod2 P 2) (R n s : ℕ)
     (h : lhDomainCard R n = s)
     (a : (i : Fin (lhDomainCard R n)) → Hmod2 X (n - 2 * (i : ℕ))) :
@@ -84,7 +83,6 @@ theorem lhMap_eq_sum_lhTerm2 (π : P ⟶ X) (ξ : Hmod2 P 2) (R n s : ℕ)
   refine Fintype.sum_equiv (lhIndexEquiv2 R n s h) _ _ (fun i => ?_)
   exact (lhTerm_of_le π ξ (two_mul_le_of_lhDomain i) (a i)).symm
 
-set_option maxHeartbeats 1000000 in
 /-- The coefficient description at a degree whose cardinal is `s`. -/
 theorem bijective_sum_lhTerm_of_card {π : P ⟶ X} {ξ : Hmod2 P 2} {R : ℕ}
     (L : LerayHirschGraded π ξ R) (n s : ℕ) (h : lhDomainCard R n = s) :
@@ -102,7 +100,6 @@ theorem bijective_sum_lhTerm_of_card {π : P ⟶ X} {ξ : Hmod2 P 2} {R : ℕ}
 
 /-! ## 2. Restriction carries a column term to a column term -/
 
-set_option maxHeartbeats 1000000 in
 /-- **A column term restricts to the column term at the same index.**  Only the two
 equations enter: the inclusion followed by the projection is the restricted
 projection, and the class restricts to the class. -/
@@ -132,7 +129,6 @@ theorem lhDomainCard_two_mul_sub_one (r : ℕ) (hr : 1 ≤ r) :
 
 /-! ## 4. The restriction is bijective -/
 
-set_option maxHeartbeats 1000000 in
 /-- **The restriction one degree below the top is bijective.**  Both index sets
 have `r` elements there, and the restriction is the identity on coefficients. -/
 theorem bijective_pull_of_graded {Q : TopCat.{0}} (f : Q ⟶ P)

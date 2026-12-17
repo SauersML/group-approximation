@@ -48,7 +48,6 @@ theorem exists_flat_of_lt (k : ℕ) (hk : k < 2 * d + 1)
   refine ⟨e, ?_⟩
   rw [← hx', he, pull_interHE_prU]
 
-set_option maxHeartbeats 1000000 in
 /-- **A class on the punctured piece extends when its restriction to the intersection
 is a pullback from the base.** -/
 theorem mvResV_surjective_of_flat (k : ℕ)
@@ -62,7 +61,6 @@ theorem mvResV_surjective_of_flat (k : ℕ)
     (by rw [mvResWU_pull_cpPrSub, he])
   exact ⟨z, hz⟩
 
-set_option maxHeartbeats 1000000 in
 /-- **Surjectivity of the restriction below the sphere dimension.** -/
 theorem mvResV_surjective_of_lt (k : ℕ) (hk : k < 2 * d + 1)
     (w : Hmod2 (TopCat.of ↥(punctUSet U d)) k) :

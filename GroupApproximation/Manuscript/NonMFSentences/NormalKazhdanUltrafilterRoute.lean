@@ -172,7 +172,6 @@ theorem cornerEmbedSeq_add (Y : ℕ → FiniteModel) (P : ∀ n, Matrix (Y n) (Y
   simp only [CornerCoronaEmbedding.cornerEmbedSeq_apply, lp.coeFn_add, Pi.add_apply]
   exact NormalKazhdanPrintedRoute.cornerEmbed_add (hP n) (c n) (d n)
 
-set_option synthInstance.maxHeartbeats 80000 in
 theorem cornerEmbedSeq_smul (Y : ℕ → FiniteModel) [∀ n, Nonempty (Y n)]
     (P : ∀ n, Matrix (Y n) (Y n) ℂ) (hP : ∀ n, (P n).IsHermitian)
     [∀ n, Nonempty (CornerCoronaEmbedding.cornerModel Y P hP n)] (z : ℂ)

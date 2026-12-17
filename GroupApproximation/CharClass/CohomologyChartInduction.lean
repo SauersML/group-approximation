@@ -116,7 +116,6 @@ theorem pull_sInclusion_cpPrCP_cpGen (hd : 1 ≤ d) (hd1 : 1 ≤ d + 1) :
 
 /-! ## 2. Restriction to the punctured piece, in every degree -/
 
-set_option maxHeartbeats 1000000 in
 /-- **Surjectivity of the restriction in every degree**, over the product form.
 Below the sphere dimension it is unconditional; above it, the product form
 supplies the flatness that `mvResV_surjective_of_flat` wants. -/
@@ -129,7 +128,6 @@ theorem mvResV_surjective_of_cpSplit_all (hd : 1 ≤ d) (hsplit : CPSplit d) (k 
   · obtain ⟨j, rfl⟩ : ∃ j, k = 2 + j := ⟨k - 2, by omega⟩
     exact mvResV_surjective_of_cpSplit U d hd hsplit j w
 
-set_option maxHeartbeats 1000000 in
 /-- **Injectivity of the restriction below `2d+2`.**  A class killed by the
 restriction is a connecting image, and the intersection is `U × S^{2d+1}`, which
 below its dimension carries only pullbacks from `U`; those the connecting map
@@ -150,7 +148,6 @@ theorem eq_zero_of_mvResV_eq_zero_of_lt (k : ℕ) (hk : k < 2 * d + 2)
 
 /-! ## 3. The top class is the generator cupped with something -/
 
-set_option maxHeartbeats 1000000 in
 /-- **`cpTop` is a multiple of the generator**, given generation on the fibre.
 `cpTop` carries no base factor, so `CPGenHyp (d+1)` — a statement with no base in
 it at all — applies to it verbatim. -/
@@ -168,7 +165,6 @@ theorem exists_cup_gen_cpTop (hgen : CPGenHyp (d + 1)) (hd1 : 1 ≤ d + 1) :
 
 /-! ## 4. The base of the induction -/
 
-set_option maxHeartbeats 1000000 in
 /-- **The product form at rank two**, unconditionally.  This is `lhSurj` with the
 degree written the way `CPSplit` writes it and the two factors of the cup product
 in the other order. -/
@@ -185,7 +181,6 @@ theorem cpSplit_one : CPSplit 1 := by
 
 /-! ## 5. The inductive step -/
 
-set_option maxHeartbeats 1000000 in
 /-- **The inductive step.**  Mayer–Vietoris for the chart cover of `U × ℂP^{d+1}`,
 with the inductive hypothesis used both to split on the punctured piece and to
 lift the coefficient back, and `CPGenHyp (d+1)` used once, on the residue. -/
