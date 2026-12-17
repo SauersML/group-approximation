@@ -23,7 +23,9 @@ Theorem A) plus Blackadar--Kirchberg's NF characterization.  The repository
 carries that route in Lean as `TikuisisWhiteWinterStatement UCT` and the
 assembly `tikuisisWhiteWinterStatement_of_core`
 (`GroupApproximation/Analysis/TikuisisWhiteWinterCore.lean`), with the Annals
-theorem and Connes--Haagerup as typed literature inputs.  This problem is the
+theorem and Connes--Haagerup as typed literature inputs, that is, as assumptions
+that are not proved in Lean.  As typed at present, the second assumption leaves out
+separability and is false, so this assembly proves nothing until that is repaired.  This problem is the
 same statement with the `UCT A` binder removed.
 
 In the repository's vocabulary the conclusion is `IsNFAlgebra A`

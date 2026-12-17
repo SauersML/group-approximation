@@ -23,7 +23,7 @@ parameter of this development — it is a definition.**
 | KK-theory | **axiomatized** (`KasparovTheory`), with every downstream consequence proved from the axioms; no inhabitant, and none possible without Hilbert C⋆-modules |
 | the UCT | **defined** (`SatisfiesUCT` = KK-equivalence to a commutative algebra, Rosenberg–Schochet's characterization, but only to algebras with a unit; so at present the Lean form of the theorem of Tikuisis, White and Winter covers less than the printed one, for example not the CAR algebra; repair in `incoming/uct-retract`), with the closure theorems proved |
 | Dadarlat–Eilers | **statement** typed over `KasparovTheory`; the direct-sum machinery it is stated over is proved |
-| TWW | **derived**, not assumed: `TikuisisWhiteWinterTheorem` is produced from finer inputs in two independent ways, and its last step (corona ⇒ quasidiagonal trace) is proved outright |
+| TWW | **not proved**: `TikuisisWhiteWinterTheorem` is derived in two ways from finer inputs, and none of these inputs is proved in this form (one of them, `NuclearAmenableTraceInput`, is false as typed, because it does not ask for separability); only the last step (corona ⇒ quasidiagonal trace) is proved outright |
 
 ## The modules
 
@@ -86,8 +86,9 @@ Layered, each importing only the ones above it.
     multiplicative *on the nose*, with converging normalized traces, is a
     `QuasidiagonalTraceModel`. This is the last step of the Annals argument,
     and it is where `tendsto_norm_sub_mul_of_corona_mul` is spent.
-13. `Analysis/TikuisisWhiteWinterDerivation.lean` — **`TikuisisWhiteWinterTheorem`
-    is no longer assumed.** It is derived twice: from `CoronaEmbeddingInput`
+13. `Analysis/TikuisisWhiteWinterDerivation.lean` — `TikuisisWhiteWinterTheorem`
+    is reduced to finer inputs, **which are assumed, not proved**, so the theorem
+    itself is not proved in Lean. It is derived twice: from `CoronaEmbeddingInput`
     (the Annals argument in the corona form it is *proved* in, with the
     translation back to asymptotic language supplied by 12), and from
     `NuclearAmenableTraceInput` + `TikuisisWhiteWinterCoreInput` (Connes–

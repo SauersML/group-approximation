@@ -1,4 +1,4 @@
-# Tikuisis–White–Winter, formalized at the theorem instead of at its corollary
+# Tikuisis–White–Winter: the statement in Lean, at the theorem instead of at its corollary (not a proof)
 
 **Authored 2026-08-19. UNCOMPILED and UNWIRED — see "Before anything is graded".**
 
