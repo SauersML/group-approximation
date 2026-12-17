@@ -30,7 +30,8 @@ uses this is not tested by group 2. It is tested by `gem-hotel-with-endless-staf
 
 **Reviewed.** The proof is the route `gem-two-sofic-groups-with-most-of-the-hotel-pf`. Another AI agent of the project redid every step and found it correct
 (`research-reviews/gem-two-sofic-groups-with-most-of-the-hotel.md`); no human expert has read it. The review does not cover the cited theorem of Elek and Szabo, nor the page that is cited
-for group 2 in the last section. The paragraph "What group 2 does not have" was added because of the review.
+for group 2 in the last section. A second AI agent read the page independently, with the same verdict,
+and checked that the hypotheses of that cited page hold for the hotel, but not the proof there. The paragraph "What group 2 does not have" was added because of the review.
 
 ## Why neither can be repaired inside this kind of group
 **Group 1.** *Let `A` be commutative and finitely generated, with copies and movers as above, and let `p_k` commute with `A_j` for all `j != k`. If there are more
