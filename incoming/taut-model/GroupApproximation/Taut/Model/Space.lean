@@ -105,7 +105,7 @@ section Action
 variable {K : Type*} [NormedDivisionRing K] [StarRing K] [InnerProductSpace ℝ K] [IsHypScalar K]
   {n : ℕ}
 
-instance : ProperSpace (V K n) := FiniteDimensional.proper_real _
+instance : ProperSpace (V K n) := FiniteDimensional.proper ℝ _
 
 instance : CompactSpace (Bdry K n) :=
   inferInstanceAs (CompactSpace (Metric.sphere (0 : V K n) 1))

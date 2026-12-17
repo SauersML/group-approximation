@@ -1,6 +1,6 @@
 import GroupApproximation.Taut.Minors.Statement
 import Mathlib.Analysis.Calculus.ContDiff.Basic
-import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Analysis.InnerProductSpace.LinearMap
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousLinearMap
 import Mathlib.MeasureTheory.Constructions.Prod.Integral
@@ -11,7 +11,7 @@ import Mathlib.Topology.Algebra.Module.Determinant
 /-!
 # The deformation, and the end of the proof of Theorem 1: definitions and interface
 
-Hyperbolic space over `ℝ`, `ℂ` or the quaternions is read in one chart, all of `ℝ^N`. This file
+Hyperbolic space over `ℝ`, `ℂ` or the quaternions is read in one chart, all of a Euclidean space `E`. This file
 lists what the last part of the proof uses of the space and of the barycentre. Nothing here is
 assumed of the literature: every field is proved for the explicit model in another file. The
 mathematics of this part: the natural maps are due to G. Besson, G. Courtois and
@@ -29,79 +29,81 @@ open scoped RealInnerProductSpace ENNReal
 
 namespace GroupApproximation.Taut.Deform
 
-/-- The chart. -/
-abbrev Chart (N : ℕ) : Type := EuclideanSpace ℝ (Fin N)
-
-/-- Linear maps of the chart. -/
-abbrev Lin (N : ℕ) : Type := Chart N →L[ℝ] Chart N
+/-- Linear maps of `E` to itself. -/
+abbrev Lin (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E] : Type _ := E →L[ℝ] E
 
 /-- Hyperbolic space in one chart, with an orthonormal frame `L y` of the tangent space at each
 point `y`, the gradients `u b y` of the Busemann functions `β b` in this frame, and the visual
 measures `ν y` on the boundary `B`. -/
-structure Space (N : ℕ) (B : Type*) [MeasurableSpace B] where
+structure Space (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E] [MeasurableSpace E]
+    (B : Type*) [MeasurableSpace B] where
   /-- the distance -/
-  dist : Chart N → Chart N → ℝ
+  dist : E → E → ℝ
   /-- the frame: `‖L y v‖` is the length of the tangent vector `v` at `y` -/
-  L : Chart N → Chart N ≃L[ℝ] Chart N
+  L : E → E ≃L[ℝ] E
   /-- the Busemann functions -/
-  β : B → Chart N → ℝ
+  β : B → E → ℝ
   /-- their gradients, in the frame -/
-  u : B → Chart N → Chart N
+  u : B → E → E
   /-- the visual measures -/
-  ν : Chart N → Measure B
+  ν : E → Measure B
   /-- the volume entropy -/
   h : ℝ
   h_pos : 0 < h
   prob : ∀ y, IsProbabilityMeasure (ν y)
   noAtoms : ∀ y, NoAtoms (ν y)
   ac : ∀ y z, ν y ≪ ν z
-  L_cont : Continuous fun y => (L y : Lin N)
-  L_det : ∀ y, 0 < (L y : Lin N).det
+  L_cont : Continuous fun y => (L y : Lin E)
+  L_det : ∀ y, 0 < (L y : Lin E).det
   norm_u : ∀ b y, ‖u b y‖ = 1
   u_cont : ∀ b, Continuous (u b)
   u_meas : ∀ y, Measurable fun b => u b y
-  deriv_β : ∀ b y, HasFDerivAt (β b) ((innerSL ℝ (u b y)).comp (L y : Lin N)) y
+  deriv_β : ∀ b y, HasFDerivAt (β b) ((innerSL ℝ (u b y)).comp (L y : Lin E)) y
   /-- the second half of (0.1) -/
-  second_moment : ∀ y v, ∫ b, ⟪u b y, v⟫ ^ 2 ∂ν y = ‖v‖ ^ 2 / N
+  second_moment : ∀ y v, ∫ b, ⟪u b y, v⟫ ^ 2 ∂ν y = ‖v‖ ^ 2 / Module.finrank ℝ E
   /-- the distance is the largest difference of a Busemann function ... -/
   β_le : ∀ b y z, β b y - β b z ≤ dist y z
   /-- ... and it is nearly reached on a set of positive measure -/
   le_β : ∀ y z, ∀ ε > 0, ν y {b | dist y z - ε < β b y - β b z} ≠ 0
   /-- two points are joined by a path whose speed is at most their distance -/
-  path : ∀ y z, ∃ c c' : ℝ → Chart N, c 0 = y ∧ c 1 = z ∧
+  path : ∀ y z, ∃ c c' : ℝ → E, c 0 = y ∧ c 1 = z ∧
     ∀ t ∈ Set.Icc (0 : ℝ) 1, HasDerivAt c (c' t) t ∧ ‖L (c t) (c' t)‖ ≤ dist y z
   proper : ∀ y r, IsCompact {z | dist y z ≤ r}
   dist_cont : ∀ y, Continuous (dist y)
   dist_self : ∀ y, dist y y = 0
   eq_of_dist : ∀ y z, dist y z = 0 → y = z
 
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+
 /-- The derivative of `Q` at `y`, read in the orthonormal frames at `y` and `Q y`. -/
-noncomputable def frameDeriv {N : ℕ} (L : Chart N → Chart N ≃L[ℝ] Chart N)
-    (Q : Chart N → Chart N) (y : Chart N) : Lin N :=
-  ((L (Q y) : Lin N).comp (fderiv ℝ Q y)).comp ((L y).symm : Lin N)
+noncomputable def frameDeriv (L : E → E ≃L[ℝ] E)
+    (Q : E → E) (y : E) : Lin E :=
+  ((L (Q y) : Lin E).comp (fderiv ℝ Q y)).comp ((L y).symm : Lin E)
+
+variable [MeasurableSpace E] {B : Type*} [MeasurableSpace B]
 
 /-- The volume of the space, in the chart. -/
-noncomputable def Space.vol {N : ℕ} {B : Type*} [MeasurableSpace B] (𝓗 : Space N B) :
-    Measure (Chart N) :=
-  volume.withDensity fun y => ENNReal.ofReal (𝓗.L y : Lin N).det
+noncomputable def Space.vol [FiniteDimensional ℝ E] [BorelSpace E] (𝓗 : Space E B) :
+    Measure E :=
+  volume.withDensity fun y => ENNReal.ofReal (𝓗.L y : Lin E).det
 
 /-- The measures of the deformation: `(1-t) ν_y + t Ψ_* ν_z` with `t = sin² s`, `p = (s, y, z)`. -/
-noncomputable def mix {N : ℕ} {B : Type*} [MeasurableSpace B] (𝓗 : Space N B) (Ψ : B → B)
-    (p : ℝ × Chart N × Chart N) : Measure B :=
+noncomputable def mix (𝓗 : Space E B) (Ψ : B → B)
+    (p : ℝ × E × E) : Measure B :=
   ENNReal.ofReal (Real.cos p.1 ^ 2) • 𝓗.ν p.2.1 +
     ENNReal.ofReal (Real.sin p.1 ^ 2) • (𝓗.ν p.2.2).map Ψ
 
 /-- What is used of the barycentre. `H μ q` and `K μ q` are the integrals of `dβ_b ⊗ dβ_b` and
 of the Hessians of `β_b` at `q`, in the frame at `q`. -/
-structure Barycentre {N : ℕ} {B : Type*} [MeasurableSpace B] (𝓗 : Space N B) where
+structure Barycentre (𝓗 : Space E B) where
   /-- the barycentre -/
-  bar : Measure B → Chart N
+  bar : Measure B → E
   measurable_bar : Measurable fun μ : {μ : Measure B // IsProbabilityMeasure μ} => bar μ
   bar_ν : ∀ y, bar (𝓗.ν y) = y
   /-- the integral of `dβ_b ⊗ dβ_b` -/
-  H : Measure B → Chart N → Lin N
+  H : Measure B → E → Lin E
   /-- the integral of the Hessians -/
-  K : Measure B → Chart N → Lin N
+  K : Measure B → E → Lin E
   H_apply : ∀ (μ : Measure B) [IsProbabilityMeasure μ] q v w,
     ⟪H μ q v, w⟫ = ∫ b, ⟪𝓗.u b q, v⟫ * ⟪𝓗.u b q, w⟫ ∂μ
   /-- `H` is positive with trace 1, without atoms its largest eigenvalue is smaller than 1, and
@@ -109,13 +111,13 @@ structure Barycentre {N : ℕ} {B : Type*} [MeasurableSpace B] (𝓗 : Space N B
   pair : ∀ (μ : Measure B) [IsProbabilityMeasure μ] [NoAtoms μ] q, BarycentrePair (H μ q) (K μ q)
   /-- the trace of the Hessian of a Busemann function is the volume entropy -/
   K_trace : ∀ (μ : Measure B) [IsProbabilityMeasure μ] q,
-    LinearMap.trace ℝ _ (K μ q : Chart N →ₗ[ℝ] Chart N) = 𝓗.h
+    LinearMap.trace ℝ _ (K μ q : E →ₗ[ℝ] E) = 𝓗.h
   /-- smooth dependence of the barycentre of the mixed measures -/
   smooth : ∀ Ψ : B → B, Measurable Ψ → (∀ y, NoAtoms ((𝓗.ν y).map Ψ)) →
     ContDiff ℝ 1 fun p => bar (mix 𝓗 Ψ p)
   /-- (2.1) for the mixed measures, for a change of the two points -/
   deriv : ∀ Ψ : B → B, Measurable Ψ → (∀ y, NoAtoms ((𝓗.ν y).map Ψ)) →
-    ∀ (p : ℝ × Chart N × Chart N) (v v' w : Chart N),
+    ∀ (p : ℝ × E × E) (v v' w : E),
     ⟪K (mix 𝓗 Ψ p) (bar (mix 𝓗 Ψ p)) (𝓗.L (bar (mix 𝓗 Ψ p))
       (fderiv ℝ (fun p => bar (mix 𝓗 Ψ p)) p (0, v, v'))), w⟫ =
     Real.cos p.1 ^ 2 * (𝓗.h * ∫ b, ⟪𝓗.u b (bar (mix 𝓗 Ψ p)), w⟫ *
@@ -129,14 +131,14 @@ structure Barycentre {N : ℕ} {B : Type*} [MeasurableSpace B] (𝓗 : Space N B
         ∀ v, ‖frameDeriv 𝓗.L (fun y => bar ((𝓗.ν y).map Ψ)) y v‖ = ‖v‖)
 
 /-- The group acts on the space and its boundary, by isometries that preserve the orientation. -/
-structure IsometricAction {N : ℕ} {B : Type*} [MeasurableSpace B] (𝓗 : Space N B)
-    (𝓑 : Barycentre 𝓗) (Γ : Type*) [Group Γ] [MulAction Γ (Chart N)] [MulAction Γ B] :
+structure IsometricAction [FiniteDimensional ℝ E] [BorelSpace E] (𝓗 : Space E B)
+    (𝓑 : Barycentre 𝓗) (Γ : Type*) [Group Γ] [MulAction Γ E] [MulAction Γ B] :
     Prop where
-  differentiable : ∀ g : Γ, Differentiable ℝ fun y : Chart N => g • y
+  differentiable : ∀ g : Γ, Differentiable ℝ fun y : E => g • y
   det_eq_one : ∀ (g : Γ) y, (frameDeriv 𝓗.L (fun y => g • y) y).det = 1
   measurable_boundary : ∀ g : Γ, Measurable fun b : B => g • b
   ν_smul : ∀ (g : Γ) y, 𝓗.ν (g • y) = (𝓗.ν y).map fun b => g • b
-  measurePreserving : ∀ g : Γ, MeasurePreserving (fun y : Chart N => g • y) 𝓗.vol 𝓗.vol
+  measurePreserving : ∀ g : Γ, MeasurePreserving (fun y : E => g • y) 𝓗.vol 𝓗.vol
   bar_smul : ∀ (g : Γ) (μ : Measure B) [IsProbabilityMeasure μ] [NoAtoms μ],
     𝓑.bar (μ.map fun b => g • b) = g • 𝓑.bar μ
 

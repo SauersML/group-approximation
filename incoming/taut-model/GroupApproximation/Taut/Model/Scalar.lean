@@ -1,6 +1,7 @@
 import Mathlib.Analysis.Quaternion
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.LinearAlgebra.Dimension.Constructions
 
 /-!
 # The scalars of the hyperbolic spaces: real numbers, complex numbers, quaternions
@@ -53,6 +54,8 @@ theorem norm_star_eq (a : K) : ‖star a‖ = ‖a‖ := by
   · have h := congrArg norm (IsHypScalar.star_mul_self_eq a)
     rw [norm_mul, norm_smul, norm_one, mul_one, Real.norm_of_nonneg (by positivity), sq] at h
     exact mul_right_cancel₀ (norm_ne_zero_iff.2 ha) h
+
+instance (priority := 100) : NormedStarGroup K := ⟨fun a => (norm_star_eq a).le⟩
 
 theorem mul_star_self_eq (a : K) : a * star a = (‖a‖ ^ 2) • (1 : K) := by
   have h := IsHypScalar.star_mul_self_eq (star a)
@@ -199,6 +202,11 @@ theorem inner_rmul_left (x y : V K n) (c : K) : ⟪rmul x c, y⟫ = ⟪c, hdot x
 theorem abs_inner_le_norm_hdot (x y : V K n) : |⟪x, y⟫| ≤ ‖hdot x y‖ := by
   rw [← inner_one_hdot]
   exact abs_inner_one_le _
+
+/-- The real dimension of `K ^ n`. -/
+theorem finrank_V : Module.finrank ℝ (V K n) = n * Module.finrank ℝ K := by
+  rw [(WithLp.linearEquiv 2 ℝ (Fin n → K)).finrank_eq, Module.finrank_pi_fintype]
+  simp
 
 end Vectors
 

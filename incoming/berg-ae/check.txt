@@ -1,0 +1,2 @@
+# berg-ae, 2026-12-17 13:24: Bergelson's Question 11.8 for actions whose laws hold only almost everywhere: exactly one invariant mean, for every group
+GroupApproximation.BergelsonMeans.AlmostEverywhere GroupApproximation.BergelsonMeans.existsUnique_invariant_mean_of_group_ae GroupApproximation.BergelsonMeans.existsUnique_two_sided_invariant_mean_of_group_ae

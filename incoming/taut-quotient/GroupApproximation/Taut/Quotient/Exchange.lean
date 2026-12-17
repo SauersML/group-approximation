@@ -1,4 +1,4 @@
-import GroupApproximation.Taut.Quotient.Count
+import GroupApproximation.Taut.Quotient.SingleMap
 import GroupApproximation.Taut.Quotient.Unfold
 
 /-!
@@ -22,11 +22,11 @@ section Graph
 
 variable {Ω H₁ H₂ : Type*} [MeasurableSpace Ω] [MeasurableSpace H₁] [MeasurableSpace H₂]
   {m : Measure Ω} {μ₁ : Measure H₁} {μ₂ : Measure H₂} [SFinite μ₁] [SFinite μ₂]
-  {Q : Ω → H₁ → H₂} {J : Ω → H₁ → ℝ}
+  {Q : Ω → H₁ → H₂} {J : Ω → H₁ → ℝ} {D : Ω → H₂ → ℤ}
 
 /-- With the density `|J|` on the source, `(ω, y) ↦ (ω, Q ω y)` pulls null sets back to null sets. -/
 theorem quasiMeasurePreserving_graph (hQ : Measurable (uncurry Q)) (hJ : Measurable (uncurry J))
-    (area : ∀ᵐ ω ∂m, AreaFormula μ₁ μ₂ (Q ω) (J ω)) :
+    (area : ∀ᵐ ω ∂m, AreaFormula μ₁ μ₂ (Q ω) (J ω) (D ω)) :
     Measure.QuasiMeasurePreserving (fun x : Ω × H₁ => (x.1, Q x.1 x.2))
       ((m.prod μ₁).withDensity fun x => ‖J x.1 x.2‖ₑ) (m.prod μ₂) := by
   have hR : Measurable fun x : Ω × H₁ => (x.1, Q x.1 x.2) := measurable_fst.prodMk hQ
@@ -38,7 +38,7 @@ theorem quasiMeasurePreserving_graph (hQ : Measurable (uncurry Q)) (hJ : Measura
   filter_upwards [Measure.measure_ae_null_of_prod_null h0, area] with ω h2 h3
   have hQω : Measurable (Q ω) := hQ.of_uncurry_left
   have hSω : MeasurableSet (Prod.mk ω ⁻¹' S) := measurable_prodMk_left hS
-  have h4 := h3.lintegral_preimage_null hQω hSω h2
+  have h4 := h3.null _ hSω h2
   rw [← lintegral_indicator (hQω hSω)] at h4
   rw [← h4]
   refine lintegral_congr fun y => ?_
@@ -55,7 +55,7 @@ theorem isFundamentalDomain_preimage {G : Type*} [Group G] [Countable G] [MulAct
     [MulAction G H₁] [MulAction G H₂] {F₂ : Set (Ω × H₂)} (hF₂ : IsFundamentalDomain G F₂ (m.prod μ₂))
     (hQ : Measurable (uncurry Q)) (hJ : Measurable (uncurry J))
     (hQs : ∀ g : G, ∀ᵐ x ∂m.prod μ₁, Q (g • x.1) (g • x.2) = g • Q x.1 x.2)
-    (area : ∀ᵐ ω ∂m, AreaFormula μ₁ μ₂ (Q ω) (J ω)) :
+    (area : ∀ᵐ ω ∂m, AreaFormula μ₁ μ₂ (Q ω) (J ω) (D ω)) :
     IsFundamentalDomain G ((fun x : Ω × H₁ => (x.1, Q x.1 x.2)) ⁻¹' F₂)
       ((m.prod μ₁).withDensity fun x => ‖J x.1 x.2‖ₑ) := by
   have hR := quasiMeasurePreserving_graph hQ hJ area
@@ -88,7 +88,7 @@ variable {G Ω H₁ H₂ : Type*} [Group G] [Countable G]
   [MeasurableConstSMul G Ω] [MeasurableConstSMul G H₁] [MeasurableConstSMul G H₂]
   {m : Measure Ω} {μ₁ : Measure H₁} {μ₂ : Measure H₂} [SFinite m] [SFinite μ₁] [SFinite μ₂]
   [SMulInvariantMeasure G Ω m] [SMulInvariantMeasure G H₁ μ₁] [SMulInvariantMeasure G H₂ μ₂]
-  {F₁ : Set (Ω × H₁)} {F₂ : Set (Ω × H₂)} {Q : Ω → H₁ → H₂} {J : Ω → H₁ → ℝ}
+  {F₁ : Set (Ω × H₁)} {F₂ : Set (Ω × H₂)} {Q : Ω → H₁ → H₂} {J : Ω → H₁ → ℝ} {D : Ω → H₂ → ℤ}
 
 /-- **The exchange.** If the signed number of preimages is `d` almost everywhere, then the integral
 of `J · q(ω, Q ω y)` over the first quotient is `d` times the integral of `q` over the second. -/
@@ -97,9 +97,8 @@ theorem setIntegral_jac_mul (hF₁ : IsFundamentalDomain G F₁ (m.prod μ₁))
     (hQ : Measurable (uncurry Q)) (hJ : Measurable (uncurry J))
     (hQs : ∀ g : G, ∀ᵐ x ∂m.prod μ₁, Q (g • x.1) (g • x.2) = g • Q x.1 x.2)
     (hJs : ∀ g : G, ∀ᵐ x ∂m.prod μ₁, J (g • x.1) (g • x.2) = J x.1 x.2)
-    (area : ∀ᵐ ω ∂m, AreaFormula μ₁ μ₂ (Q ω) (J ω))
-    (hfin : ∀ᵐ ω ∂m, ∀ᵐ z ∂μ₂, ∀ P : Set H₁, ((Q ω ⁻¹' {z} ∩ P).encard : ℝ≥0∞) < ∞)
-    {d : ℝ} (hd : ∀ᵐ ω ∂m, ∀ᵐ z ∂μ₂, (signedCount (Q ω) (J ω) z : ℝ) = d)
+    (area : ∀ᵐ ω ∂m, AreaFormula μ₁ μ₂ (Q ω) (J ω) (D ω))
+    {d : ℝ} (hd : ∀ᵐ ω ∂m, ∀ᵐ z ∂μ₂, (D ω z : ℝ) = d)
     {q : Ω × H₂ → ℝ} (hq : Measurable q) (hqs : ∀ g : G, ∀ᵐ x ∂m.prod μ₂, q (g • x) = q x)
     (hqi : IntegrableOn q F₂ (m.prod μ₂))
     (hJq : IntegrableOn (fun x : Ω × H₁ => J x.1 x.2 * q (x.1, Q x.1 x.2)) F₁ (m.prod μ₁)) :
@@ -180,9 +179,8 @@ theorem setIntegral_jac_mul (hF₁ : IsFundamentalDomain G F₁ (m.prod μ₁))
   have e6 : Integrable (fun x : Ω × H₁ => J x.1 x.2 * p (x.1, Q x.1 x.2)) (m.prod μ₁) :=
     ((integrable_indicator_iff hS₂).2 e4).congr (ae_of_all _ e5)
   have e7 : ∀ᵐ ω ∂m, ∫ y, J ω y * p (ω, Q ω y) ∂μ₁ = d * ∫ z, p (ω, z) ∂μ₂ := by
-    filter_upwards [e6.prod_right_ae, area, hfin, hd] with ω a b c e
-    have h1 := (b.integral_signed (g := fun z => p (ω, z)) hQ.of_uncurry_left hJ.of_uncurry_left c
-      (hp.comp measurable_prodMk_left) a).2
+    filter_upwards [e6.prod_right_ae, area, hd] with ω a b e
+    have h1 := (b.signed (fun z => p (ω, z)) (hp.comp measurable_prodMk_left) a).2
     rw [h1, ← integral_const_mul]
     exact integral_congr_ae (e.mono fun z hz => congrArg (fun t => t * p (ω, z)) hz)
   calc ∫ x in F₁, J x.1 x.2 * q (x.1, Q x.1 x.2) ∂m.prod μ₁

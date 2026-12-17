@@ -1,4 +1,4 @@
-import Mathlib.Data.Real.ENatENNReal
+import Mathlib.Data.Set.Card
 import Mathlib.Dynamics.Ergodic.Action.Basic
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
 import Mathlib.MeasureTheory.Group.FundamentalDomain
@@ -45,18 +45,15 @@ section Maps
 
 variable {H₁ H₂ : Type*} [MeasurableSpace H₁] [MeasurableSpace H₂]
 
-/-- The number of the points `y` with `Q y = z`, counted with the sign of `J y`. If one of the two
-numbers is infinite, it is replaced by `0`; under the area formula this happens only on a null
-set. -/
-noncomputable def signedCount (Q : H₁ → H₂) (J : H₁ → ℝ) (z : H₂) : ℤ :=
-  ((Q ⁻¹' {z} ∩ {y | 0 < J y}).ncard : ℤ) - ((Q ⁻¹' {z} ∩ {y | J y < 0}).ncard : ℤ)
-
-/-- The area formula for one map `Q` with Jacobian `J`: the integral of `|J|` over a set `P` is the
-integral over `z` of the number of points of `P` that go to `z`. -/
-def AreaFormula (μ₁ : Measure H₁) (μ₂ : Measure H₂) (Q : H₁ → H₂) (J : H₁ → ℝ) : Prop :=
-  ∀ P : Set H₁, MeasurableSet P →
-    AEMeasurable (fun z => ((Q ⁻¹' {z} ∩ P).encard : ℝ≥0∞)) μ₂ ∧
-      ∫⁻ y in P, ‖J y‖ₑ ∂μ₁ = ∫⁻ z, ((Q ⁻¹' {z} ∩ P).encard : ℝ≥0∞) ∂μ₂
+/-- The area formula with signs for one map `Q` with Jacobian `J`. In the application `D z` is the
+number of the points `y` with `Q y = z`, counted with the sign of `J y`. The first field says that sets
+of measure zero in the target do not matter where `J` is not zero. -/
+structure AreaFormula (μ₁ : Measure H₁) (μ₂ : Measure H₂) (Q : H₁ → H₂) (J : H₁ → ℝ)
+    (D : H₂ → ℤ) : Prop where
+  null : ∀ S : Set H₂, MeasurableSet S → μ₂ S = 0 → ∫⁻ y in Q ⁻¹' S, ‖J y‖ₑ ∂μ₁ = 0
+  signed : ∀ g : H₂ → ℝ, Measurable g → Integrable (fun y => J y * g (Q y)) μ₁ →
+    Integrable (fun z => (D z : ℝ) * g z) μ₂ ∧
+      ∫ y, J y * g (Q y) ∂μ₁ = ∫ z, (D z : ℝ) * g z ∂μ₂
 
 /-- Test functions on the target. For a manifold `K j` is a sequence of compact sets that cover it,
 and `tests` are the functions `φ` for which `φ · vol` is the exterior derivative of a smooth form with
@@ -92,13 +89,15 @@ def BoundedMultiplicity (m : Measure Ω) (K : ℕ → Set H₂) : Prop :=
     ∀ i j, ∃ C : ℕ, ∀ᵐ ω ∂m, ∀ z : H₂, {g : G | g • ω ∈ A i ∧ g • z ∈ K j}.encard ≤ C
 
 /-- An equivariant family of maps `Q ω : H₁ → H₂` with Jacobian `J ω` and with a bound `M ω` for the
-minors of one order less, both integrable over a fundamental domain `F₁` in `Ω × H₁`.
+minors of one order less, both integrable over a fundamental domain `F₁` in `Ω × H₁`. The number of
+preimages of `z` under `Q ω`, counted with signs, is `D ω z`.
 
 The field `stokes` is a statement about single maps. In a hyperbolic space it is Stokes' theorem
 for the form `θ = (Q ω)^* ξ` with `dξ = φ · vol`, where `θ` and `dθ` are integrable over the whole
 space: then the integral of `dθ` is zero. -/
 structure EquivariantFamily (m : Measure Ω) (μ₁ : Measure H₁) (μ₂ : Measure H₂)
-    (F₁ : Set (Ω × H₁)) (T : TestSystem μ₂) (Q : Ω → H₁ → H₂) (J M : Ω → H₁ → ℝ) : Prop where
+    (F₁ : Set (Ω × H₁)) (T : TestSystem μ₂) (Q : Ω → H₁ → H₂) (J M : Ω → H₁ → ℝ)
+    (D : Ω → H₂ → ℤ) : Prop where
   measurable_map : Measurable (uncurry Q)
   measurable_jac : Measurable (uncurry J)
   measurable_minor : Measurable (uncurry M)
@@ -107,7 +106,7 @@ structure EquivariantFamily (m : Measure Ω) (μ₁ : Measure H₁) (μ₂ : Mea
   minor_smul : ∀ g : G, ∀ᵐ x ∂m.prod μ₁, M (g • x.1) (g • x.2) = M x.1 x.2
   integrable_jac : IntegrableOn (uncurry J) F₁ (m.prod μ₁)
   integrable_minor : IntegrableOn (uncurry M) F₁ (m.prod μ₁)
-  area : ∀ᵐ ω ∂m, AreaFormula μ₁ μ₂ (Q ω) (J ω)
+  area : ∀ᵐ ω ∂m, AreaFormula μ₁ μ₂ (Q ω) (J ω) (D ω)
   stokes : ∀ᵐ ω ∂m, (∀ j, IntegrableOn (J ω) (Q ω ⁻¹' T.K j) μ₁) →
     (∀ j, IntegrableOn (M ω) (Q ω ⁻¹' T.K j) μ₁) →
       ∀ φ ∈ T.tests, ∫ y, J ω y * φ (Q ω y) ∂μ₁ = 0
@@ -116,8 +115,9 @@ structure EquivariantFamily (m : Measure Ω) (μ₁ : Measure H₁) (μ₂ : Mea
 all maps of the family and almost all points, and it compares the integrals over the two
 quotients. -/
 def IsDegree (m : Measure Ω) (μ₁ : Measure H₁) (μ₂ : Measure H₂) (F₁ : Set (Ω × H₁))
-    (F₂ : Set (Ω × H₂)) (Q : Ω → H₁ → H₂) (J : Ω → H₁ → ℝ) (d : ℤ) : Prop :=
-  (∀ᵐ ω ∂m, ∀ᵐ z ∂μ₂, signedCount (Q ω) (J ω) z = d) ∧
+    (F₂ : Set (Ω × H₂)) (Q : Ω → H₁ → H₂) (J : Ω → H₁ → ℝ) (D : Ω → H₂ → ℤ)
+    (d : ℤ) : Prop :=
+  (∀ᵐ ω ∂m, ∀ᵐ z ∂μ₂, D ω z = d) ∧
     ∀ q : Ω × H₂ → ℝ, Measurable q → (∃ C : ℝ, ∀ x, |q x| ≤ C) →
       (∀ g : G, ∀ᵐ x ∂m.prod μ₂, q (g • x) = q x) →
         ∫ x in F₁, J x.1 x.2 * q (x.1, Q x.1 x.2) ∂m.prod μ₁ = d * ∫ x in F₂, q x ∂m.prod μ₂
@@ -135,9 +135,9 @@ theorem EquivariantFamily.exists_degree {G Ω H₁ H₂ : Type*} [Group G] [Coun
     [ErgodicSMul G Ω m] [SMulInvariantMeasure G H₁ μ₁] [SMulInvariantMeasure G H₂ μ₂]
     {F₁ : Set (Ω × H₁)} {F₂ : Set (Ω × H₂)} (hF₁ : IsFundamentalDomain G F₁ (m.prod μ₁))
     (hF₂ : IsFundamentalDomain G F₂ (m.prod μ₂)) (hF₂' : m.prod μ₂ F₂ ≠ ∞)
-    {T : TestSystem μ₂} {Q : Ω → H₁ → H₂} {J M : Ω → H₁ → ℝ}
-    (h : EquivariantFamily G m μ₁ μ₂ F₁ T Q J M) (hK : BoundedMultiplicity G m T.K) :
-    ∃ d : ℤ, IsDegree G m μ₁ μ₂ F₁ F₂ Q J d
+    {T : TestSystem μ₂} {Q : Ω → H₁ → H₂} {J M : Ω → H₁ → ℝ} {D : Ω → H₂ → ℤ}
+    (h : EquivariantFamily G m μ₁ μ₂ F₁ T Q J M D) (hK : BoundedMultiplicity G m T.K) :
+    ∃ d : ℤ, IsDegree G m μ₁ μ₂ F₁ F₂ Q J D d
 -/
 
 end GroupApproximation.Taut.Quotient

@@ -20,7 +20,9 @@ open scoped RealInnerProductSpace ENNReal
 
 namespace GroupApproximation.Taut.Deform
 
-variable {B : Type*} [MeasurableSpace B] {N : ℕ} {𝓗 : Space N B}
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  [MeasurableSpace E] [BorelSpace E]
+  {B : Type*} [MeasurableSpace B] {𝓗 : Space E B}
 
 section
 
@@ -36,7 +38,7 @@ theorem busemann_natural : ∀ᵐ b ∂𝓗.ν 0, ∀ y z,
     ((contDiff_natural 𝓑 hΨ).differentiable one_ne_zero y).hasFDerivAt
   filter_upwards [transport 𝓑 hΨ hiso] with b hb y z
   have h1 : ∀ y, HasFDerivAt (fun y => 𝓗.β (Ψ b) (natural 𝓑 Ψ y) - 𝓗.β b y)
-      (0 : Chart N →L[ℝ] ℝ) y := fun y => by
+      (0 : E →L[ℝ] ℝ) y := fun y => by
     have h2 := (HasFDerivAt.comp y (𝓗.deriv_β (Ψ b) (natural 𝓑 Ψ y)) (hF y)).sub (𝓗.deriv_β b y)
     refine h2.congr_fderiv (ContinuousLinearMap.ext fun v => ?_)
     have h3 := hb y v
@@ -48,13 +50,13 @@ theorem busemann_natural : ∀ᵐ b ∂𝓗.ν 0, ∀ y z,
   simp only at h4
   linarith
 
-theorem norm_L_fderiv_natural (y v : Chart N) :
+theorem norm_L_fderiv_natural (y v : E) :
     ‖𝓗.L (natural 𝓑 Ψ y) (fderiv ℝ (natural 𝓑 Ψ) y v)‖ = ‖𝓗.L y v‖ := by
   have h := hiso y (𝓗.L y v)
   rwa [frameDeriv_apply, ContinuousLinearEquiv.symm_apply_apply] at h
 
 /-- Distances do not become smaller. -/
-theorem dist_le_dist_natural (y z : Chart N) :
+theorem dist_le_dist_natural (y z : E) :
     𝓗.dist y z ≤ 𝓗.dist (natural 𝓑 Ψ y) (natural 𝓑 Ψ z) := by
   refine le_of_forall_pos_le_add fun ε hε => ?_
   have h1 : ∀ᵐ b ∂𝓗.ν y, 𝓗.β (Ψ b) (natural 𝓑 Ψ y) - 𝓗.β (Ψ b) (natural 𝓑 Ψ z) =
@@ -68,7 +70,7 @@ theorem dist_le_dist_natural (y z : Chart N) :
   linarith
 
 /-- Distances do not become larger. -/
-theorem dist_natural_le_dist (y z : Chart N) :
+theorem dist_natural_le_dist (y z : E) :
     𝓗.dist (natural 𝓑 Ψ y) (natural 𝓑 Ψ z) ≤ 𝓗.dist y z := by
   refine le_of_forall_pos_le_add fun ε hε => ?_
   obtain ⟨b, hb⟩ := (frequently_ae_iff.2
@@ -95,7 +97,7 @@ theorem dist_natural_le_dist (y z : Chart N) :
   linarith
 
 /-- **A natural map whose derivative is an isometry at every point preserves the distance.** -/
-theorem dist_natural (y z : Chart N) :
+theorem dist_natural (y z : E) :
     𝓗.dist (natural 𝓑 Ψ y) (natural 𝓑 Ψ z) = 𝓗.dist y z :=
   le_antisymm (dist_natural_le_dist 𝓑 hΨ hiso y z) (dist_le_dist_natural 𝓑 hΨ hiso y z)
 
@@ -104,12 +106,12 @@ theorem natural_injective : Function.Injective (natural 𝓑 Ψ) := fun y z h =>
   rw [← dist_natural 𝓑 hΨ hiso, h, 𝓗.dist_self]
 
 theorem isOpenMap_natural : IsOpenMap (natural 𝓑 Ψ) := by
-  let D : Chart N → Chart N →ₗᵢ[ℝ] Chart N := fun y =>
+  let D : E → E →ₗᵢ[ℝ] E := fun y =>
     ⟨(frameDeriv 𝓗.L (natural 𝓑 Ψ) y).toLinearMap, hiso y⟩
-  let A : Chart N → Chart N ≃L[ℝ] Chart N := fun y =>
+  let A : E → E ≃L[ℝ] E := fun y =>
     (𝓗.L y).trans (((D y).toLinearIsometryEquiv rfl).toContinuousLinearEquiv.trans
       (𝓗.L (natural 𝓑 Ψ y)).symm)
-  have hA : ∀ y, (A y : Lin N) = fderiv ℝ (natural 𝓑 Ψ) y := fun y => by
+  have hA : ∀ y, (A y : Lin E) = fderiv ℝ (natural 𝓑 Ψ) y := fun y => by
     refine ContinuousLinearMap.ext fun v => ?_
     change (𝓗.L (natural 𝓑 Ψ y)).symm (frameDeriv 𝓗.L (natural 𝓑 Ψ) y (𝓗.L y v)) = _
     rw [frameDeriv_apply, ContinuousLinearEquiv.symm_apply_apply,

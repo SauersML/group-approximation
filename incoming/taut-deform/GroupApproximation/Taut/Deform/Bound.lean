@@ -22,32 +22,34 @@ namespace GroupApproximation.Taut.Deform
 
 section Integral
 
-variable {B : Type*} [MeasurableSpace B] {N : ℕ}
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  [MeasurableSpace E] [BorelSpace E]
+  {B : Type*} [MeasurableSpace B]
 
 theorem integrable_of_bounded {μ : Measure B} [IsFiniteMeasure μ] {f : B → ℝ} (hf : Measurable f)
     {C : ℝ} (h : ∀ b, |f b| ≤ C) : Integrable f μ :=
   Integrable.of_bound hf.aestronglyMeasurable C (Filter.Eventually.of_forall h)
 
-theorem measurable_inner_left {a : B → Chart N} (ha : Measurable a) (w : Chart N) :
+theorem measurable_inner_left {a : B → E} (ha : Measurable a) (w : E) :
     Measurable fun b => ⟪a b, w⟫ :=
   ha.inner measurable_const
 
-theorem abs_inner_le {a : Chart N} (ha : ‖a‖ ≤ 1) (w : Chart N) : |⟪a, w⟫| ≤ ‖w‖ :=
+theorem abs_inner_le {a : E} (ha : ‖a‖ ≤ 1) (w : E) : |⟪a, w⟫| ≤ ‖w‖ :=
   (abs_real_inner_le_norm a w).trans (mul_le_of_le_one_left (norm_nonneg w) ha)
 
-theorem abs_inner_mul_le {a g : Chart N} (ha : ‖a‖ ≤ 1) (hg : ‖g‖ ≤ 1) (v w : Chart N) :
+theorem abs_inner_mul_le {a g : E} (ha : ‖a‖ ≤ 1) (hg : ‖g‖ ≤ 1) (v w : E) :
     |⟪a, w⟫ * ⟪g, v⟫| ≤ ‖w‖ * ‖v‖ := by
   rw [abs_mul]
   exact mul_le_mul (abs_inner_le ha w) (abs_inner_le hg v) (abs_nonneg _) (norm_nonneg _)
 
-theorem integrable_inner_mul (μ : Measure B) [IsFiniteMeasure μ] {a g : B → Chart N}
+theorem integrable_inner_mul (μ : Measure B) [IsFiniteMeasure μ] {a g : B → E}
     (ha : Measurable a) (hg : Measurable g) (ha1 : ∀ b, ‖a b‖ ≤ 1) (hg1 : ∀ b, ‖g b‖ ≤ 1)
-    (v w : Chart N) : Integrable (fun b => ⟪a b, w⟫ * ⟪g b, v⟫) μ :=
+    (v w : E) : Integrable (fun b => ⟪a b, w⟫ * ⟪g b, v⟫) μ :=
   integrable_of_bounded ((measurable_inner_left ha w).mul (measurable_inner_left hg v))
     fun b => abs_inner_mul_le (ha1 b) (hg1 b) v w
 
-theorem integrable_inner_sq (μ : Measure B) [IsFiniteMeasure μ] {a : B → Chart N}
-    (ha : Measurable a) (ha1 : ∀ b, ‖a b‖ ≤ 1) (w : Chart N) :
+theorem integrable_inner_sq (μ : Measure B) [IsFiniteMeasure μ] {a : B → E}
+    (ha : Measurable a) (ha1 : ∀ b, ‖a b‖ ≤ 1) (w : E) :
     Integrable (fun b => ⟪a b, w⟫ ^ 2) μ := by
   have h := integrable_inner_mul μ ha ha ha1 ha1 w w
   simpa only [sq] using h
@@ -78,9 +80,9 @@ theorem sq_integral_mul_le {μ : Measure B} {f g : B → ℝ}
   nlinarith [h4]
 
 /-- The bilinear form `∫ ⟪a, w⟫ ⟪g, v⟫` comes from a linear map. -/
-theorem exists_operator (μ : Measure B) [IsFiniteMeasure μ] {a g : B → Chart N}
+theorem exists_operator (μ : Measure B) [IsFiniteMeasure μ] {a g : B → E}
     (ha : Measurable a) (hg : Measurable g) (ha1 : ∀ b, ‖a b‖ ≤ 1) (hg1 : ∀ b, ‖g b‖ ≤ 1) :
-    ∃ T : Lin N, ∀ v w, ⟪T v, w⟫ = ∫ b, ⟪a b, w⟫ * ⟪g b, v⟫ ∂μ := by
+    ∃ T : Lin E, ∀ v w, ⟪T v, w⟫ = ∫ b, ⟪a b, w⟫ * ⟪g b, v⟫ ∂μ := by
   have hi : ∀ v, Integrable (fun b => ⟪g b, v⟫ • a b) μ := fun v =>
     Integrable.of_bound ((measurable_inner_left hg v).smul ha).aestronglyMeasurable ‖v‖
       (Filter.Eventually.of_forall fun b => by
@@ -88,7 +90,7 @@ theorem exists_operator (μ : Measure B) [IsFiniteMeasure μ] {a g : B → Chart
         calc |⟪g b, v⟫| * ‖a b‖ ≤ ‖v‖ * 1 :=
               mul_le_mul (abs_inner_le (hg1 b) v) (ha1 b) (norm_nonneg _) (norm_nonneg _)
           _ = ‖v‖ := mul_one _)
-  let T₀ : Chart N →ₗ[ℝ] Chart N :=
+  let T₀ : E →ₗ[ℝ] E :=
     { toFun := fun v => ∫ b, ⟪g b, v⟫ • a b ∂μ
       map_add' := fun v v' => by
         simp only [inner_add_right, add_smul]
@@ -107,9 +109,11 @@ end Integral
 
 section Mix
 
-variable {B : Type*} [MeasurableSpace B] {N : ℕ} (𝓗 : Space N B)
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  [MeasurableSpace E] [BorelSpace E]
+  {B : Type*} [MeasurableSpace B] (𝓗 : Space E B)
 
-theorem mix_prob {Ψ : B → B} (hΨ : Measurable Ψ) (p : ℝ × Chart N × Chart N) :
+theorem mix_prob {Ψ : B → B} (hΨ : Measurable Ψ) (p : ℝ × E × E) :
     IsProbabilityMeasure (mix 𝓗 Ψ p) := by
   haveI := 𝓗.prob p.2.1
   haveI := 𝓗.prob p.2.2
@@ -121,7 +125,7 @@ theorem mix_prob {Ψ : B → B} (hΨ : Measurable Ψ) (p : ℝ × Chart N × Cha
     Real.cos_sq_add_sin_sq, ENNReal.ofReal_one]
 
 theorem mix_noAtoms {Ψ : B → B} (hΨa : ∀ y, NoAtoms ((𝓗.ν y).map Ψ))
-    (p : ℝ × Chart N × Chart N) : NoAtoms (mix 𝓗 Ψ p) := by
+    (p : ℝ × E × E) : NoAtoms (mix 𝓗 Ψ p) := by
   haveI := 𝓗.noAtoms p.2.1
   haveI := hΨa p.2.2
   constructor
@@ -130,7 +134,7 @@ theorem mix_noAtoms {Ψ : B → B} (hΨa : ∀ y, NoAtoms ((𝓗.ν y).map Ψ))
     measure_singleton, smul_zero, smul_zero, add_zero]
 
 /-- The integral over a mixed measure. -/
-theorem integral_mix {Ψ : B → B} (hΨ : Measurable Ψ) (p : ℝ × Chart N × Chart N) {f : B → ℝ}
+theorem integral_mix {Ψ : B → B} (hΨ : Measurable Ψ) (p : ℝ × E × E) {f : B → ℝ}
     (hf : Measurable f) {C : ℝ} (hC : ∀ b, |f b| ≤ C) :
     ∫ b, f b ∂mix 𝓗 Ψ p = Real.cos p.1 ^ 2 * ∫ b, f b ∂𝓗.ν p.2.1 +
       Real.sin p.1 ^ 2 * ∫ b, f (Ψ b) ∂𝓗.ν p.2.2 := by
@@ -145,8 +149,8 @@ theorem integral_mix {Ψ : B → B} (hΨ : Measurable Ψ) (p : ℝ × Chart N ×
     integral_map hΨ.aemeasurable hf.aestronglyMeasurable, ENNReal.toReal_ofReal (sq_nonneg _),
     ENNReal.toReal_ofReal (sq_nonneg _), smul_eq_mul, smul_eq_mul]
 
-theorem weighted_form_bound {c h A E X V R : ℝ} (hc0 : 0 ≤ c) (hc1 : c ≤ 1) (hX : X ^ 2 ≤ A * E)
-    (hA : 0 ≤ A) (hE : E ≤ V) (hV : 0 ≤ V) (hR : c * A ≤ R) :
+theorem weighted_form_bound {c h A A' X V R : ℝ} (hc0 : 0 ≤ c) (hc1 : c ≤ 1) (hX : X ^ 2 ≤ A * A')
+    (hA : 0 ≤ A) (hE : A' ≤ V) (hV : 0 ≤ V) (hR : c * A ≤ R) :
     (c * h * X) ^ 2 ≤ h ^ 2 * V * R := by
   have h1 : X ^ 2 ≤ A * V := hX.trans (mul_le_mul_of_nonneg_left hE hA)
   have h2 : c * X ^ 2 ≤ c * (A * V) := mul_le_mul_of_nonneg_left h1 hc0
@@ -160,8 +164,8 @@ theorem weighted_form_bound {c h A E X V R : ℝ} (hc0 : 0 ≤ c) (hc1 : c ≤ 1
         exact h4
     _ = h ^ 2 * V * R := by ring
 
-theorem integral_inner_sq_le (μ : Measure B) [IsProbabilityMeasure μ] {g : B → Chart N}
-    (hg : Measurable g) (hg1 : ∀ b, ‖g b‖ ≤ 1) (v : Chart N) :
+theorem integral_inner_sq_le (μ : Measure B) [IsProbabilityMeasure μ] {g : B → E}
+    (hg : Measurable g) (hg1 : ∀ b, ‖g b‖ ≤ 1) (v : E) :
     ∫ b, ⟪g b, v⟫ ^ 2 ∂μ ≤ ‖v‖ ^ 2 := by
   have h1 : ∫ b, ⟪g b, v⟫ ^ 2 ∂μ ≤ ∫ _, ‖v‖ ^ 2 ∂μ :=
     integral_mono (integrable_inner_sq μ hg hg1 v) (integrable_const _) fun b => by
@@ -169,14 +173,14 @@ theorem integral_inner_sq_le (μ : Measure B) [IsProbabilityMeasure μ] {g : B �
       exact pow_le_pow_left₀ (abs_nonneg _) (abs_inner_le (hg1 b) v) 2
   simpa using h1
 
-theorem frameDeriv_apply (L : Chart N → Chart N ≃L[ℝ] Chart N) (Q : Chart N → Chart N)
-    (y v : Chart N) : frameDeriv L Q y v = L (Q y) (fderiv ℝ Q y ((L y).symm v)) := rfl
+theorem frameDeriv_apply (L : E → E ≃L[ℝ] E) (Q : E → E)
+    (y v : E) : frameDeriv L Q y v = L (Q y) (fderiv ℝ Q y ((L y).symm v)) := rfl
 
 /-- **The uniform bound (6.1).** The minors of order `k ≥ 3` of the deformation are bounded by those
 of `S`, with a constant that does not depend on the time `s`, the point or the map `Ψ`. -/
 theorem minorNorm_frameDeriv_mix_le (𝓑 : Barycentre 𝓗)
-    (hDef : DeformationBound (Chart N) (Chart N) (Chart N)) {Ψ : B → B} (hΨ : Measurable Ψ)
-    (hΨa : ∀ y, NoAtoms ((𝓗.ν y).map Ψ)) (s : ℝ) (S : Chart N → Chart N) {y : Chart N}
+    (hDef : DeformationBound E E E) {Ψ : B → B} (hΨ : Measurable Ψ)
+    (hΨa : ∀ y, NoAtoms ((𝓗.ν y).map Ψ)) (s : ℝ) (S : E → E) {y : E}
     (hS : DifferentiableAt ℝ S y) {k : ℕ} (hk : 3 ≤ k) :
     minorNorm k (frameDeriv 𝓗.L (fun y => 𝓑.bar (mix 𝓗 Ψ (s, y, S y))) y) ≤
       (2 * 𝓗.h) ^ k * 2 ^ (k - 1) *
@@ -231,12 +235,12 @@ theorem minorNorm_frameDeriv_mix_le (𝓑 : Barycentre 𝓗)
         (fderiv ℝ (fun p => 𝓑.bar (mix 𝓗 Ψ p)) (s, y, S y)) (s, y, S y) :=
       (((𝓑.smooth Ψ hΨ hΨa).differentiable one_ne_zero) _).hasFDerivAt
     have h2 : HasFDerivAt (fun y => (s, y, S y))
-        ((0 : Chart N →L[ℝ] ℝ).prod ((ContinuousLinearMap.id ℝ (Chart N)).prod (fderiv ℝ S y)))
+        ((0 : E →L[ℝ] ℝ).prod ((ContinuousLinearMap.id ℝ E).prod (fderiv ℝ S y)))
         y := (hasFDerivAt_const s y).prodMk ((hasFDerivAt_id y).prodMk hS.hasFDerivAt)
     have h3 : fderiv ℝ (fun y => 𝓑.bar (mix 𝓗 Ψ (s, y, S y))) y =
         (fderiv ℝ (fun p => 𝓑.bar (mix 𝓗 Ψ p)) (s, y, S y)).comp
-          ((0 : Chart N →L[ℝ] ℝ).prod
-            ((ContinuousLinearMap.id ℝ (Chart N)).prod (fderiv ℝ S y))) :=
+          ((0 : E →L[ℝ] ℝ).prod
+            ((ContinuousLinearMap.id ℝ E).prod (fderiv ℝ S y))) :=
       (HasFDerivAt.comp y h1 h2).fderiv
     have h4 := 𝓑.deriv Ψ hΨ hΨa (s, y, S y) ((𝓗.L y).symm v)
       (fderiv ℝ S y ((𝓗.L y).symm v)) w

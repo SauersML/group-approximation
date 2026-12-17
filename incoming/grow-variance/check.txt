@@ -1,0 +1,5 @@
+# grow-variance, 2026-12-17 13:24: Growth: the variance of the height of an exclusion process, first files
+GroupApproximation.Growth.Variance.Statement GroupApproximation.Growth.Variance.varianceBound_of
+GroupApproximation.Growth.Variance.Window GroupApproximation.Growth.Variance.MinPlus.four GroupApproximation.Growth.Variance.raise_path
+GroupApproximation.Growth.Variance.Coin GroupApproximation.Growth.Variance.concaveOn_coin GroupApproximation.Growth.Variance.coin_eq_sum
+GroupApproximation.Growth.Variance.Exact GroupApproximation.Growth.Variance.whole_gen_opened

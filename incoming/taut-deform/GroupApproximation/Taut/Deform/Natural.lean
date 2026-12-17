@@ -19,40 +19,42 @@ open scoped RealInnerProductSpace ENNReal
 
 namespace GroupApproximation.Taut.Deform
 
-variable {B : Type*} [MeasurableSpace B] {N : ℕ} {𝓗 : Space N B}
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  [MeasurableSpace E] [BorelSpace E]
+  {B : Type*} [MeasurableSpace B] {𝓗 : Space E B}
 
 /-- The natural map of a map `Ψ` of the boundary. -/
-noncomputable def natural (𝓑 : Barycentre 𝓗) (Ψ : B → B) (y : Chart N) : Chart N :=
+noncomputable def natural (𝓑 : Barycentre 𝓗) (Ψ : B → B) (y : E) : E :=
   𝓑.bar ((𝓗.ν y).map Ψ)
 
 /-- A measurable map of the boundary such that the images of the visual measures have no atoms. -/
-structure Admissible (𝓗 : Space N B) (Ψ : B → B) : Prop where
+structure Admissible (𝓗 : Space E B) (Ψ : B → B) : Prop where
   measurable : Measurable Ψ
   noAtoms : ∀ y, NoAtoms ((𝓗.ν y).map Ψ)
 
-theorem mix_zero (Ψ : B → B) (y z : Chart N) : mix 𝓗 Ψ (0, y, z) = 𝓗.ν y := by
+theorem mix_zero (Ψ : B → B) (y z : E) : mix 𝓗 Ψ (0, y, z) = 𝓗.ν y := by
   simp [mix]
 
-theorem mix_pi_div_two (Ψ : B → B) (y z : Chart N) :
+theorem mix_pi_div_two (Ψ : B → B) (y z : E) :
     mix 𝓗 Ψ (Real.pi / 2, y, z) = (𝓗.ν z).map Ψ := by
   simp [mix]
 
-theorem natural_eq (𝓑 : Barycentre 𝓗) (Ψ : B → B) (y z : Chart N) :
+theorem natural_eq (𝓑 : Barycentre 𝓗) (Ψ : B → B) (y z : E) :
     natural 𝓑 Ψ y = 𝓑.bar (mix 𝓗 Ψ (Real.pi / 2, z, y)) := by
   rw [mix_pi_div_two, natural]
 
-theorem hasFDerivAt_natural (𝓑 : Barycentre 𝓗) {Ψ : B → B} (hΨ : Admissible 𝓗 Ψ) (y : Chart N) :
+theorem hasFDerivAt_natural (𝓑 : Barycentre 𝓗) {Ψ : B → B} (hΨ : Admissible 𝓗 Ψ) (y : E) :
     HasFDerivAt (natural 𝓑 Ψ)
       ((fderiv ℝ (fun p => 𝓑.bar (mix 𝓗 Ψ p)) (Real.pi / 2, y, y)).comp
-        ((0 : Chart N →L[ℝ] ℝ).prod
-          ((0 : Lin N).prod (ContinuousLinearMap.id ℝ (Chart N))))) y := by
+        ((0 : E →L[ℝ] ℝ).prod
+          ((0 : Lin E).prod (ContinuousLinearMap.id ℝ E)))) y := by
   have h1 : HasFDerivAt (fun p => 𝓑.bar (mix 𝓗 Ψ p))
       (fderiv ℝ (fun p => 𝓑.bar (mix 𝓗 Ψ p)) (Real.pi / 2, y, y)) (Real.pi / 2, y, y) :=
     (((𝓑.smooth Ψ hΨ.measurable hΨ.noAtoms).differentiable one_ne_zero) _).hasFDerivAt
-  have h2 : HasFDerivAt (fun z : Chart N => (Real.pi / 2, y, z))
-      ((0 : Chart N →L[ℝ] ℝ).prod ((0 : Lin N).prod (ContinuousLinearMap.id ℝ (Chart N)))) y :=
+  have h2 : HasFDerivAt (fun z : E => (Real.pi / 2, y, z))
+      ((0 : E →L[ℝ] ℝ).prod ((0 : Lin E).prod (ContinuousLinearMap.id ℝ E))) y :=
     (hasFDerivAt_const (Real.pi / 2) y).prodMk ((hasFDerivAt_const y y).prodMk (hasFDerivAt_id y))
-  have h3 : natural 𝓑 Ψ = (fun p => 𝓑.bar (mix 𝓗 Ψ p)) ∘ fun z : Chart N => (Real.pi / 2, y, z) :=
+  have h3 : natural 𝓑 Ψ = (fun p => 𝓑.bar (mix 𝓗 Ψ p)) ∘ fun z : E => (Real.pi / 2, y, z) :=
     funext fun z => natural_eq 𝓑 Ψ z y
   rw [h3]
   exact HasFDerivAt.comp y h1 h2
@@ -60,7 +62,7 @@ theorem hasFDerivAt_natural (𝓑 : Barycentre 𝓗) {Ψ : B → B} (hΨ : Admis
 theorem contDiff_natural (𝓑 : Barycentre 𝓗) {Ψ : B → B} (hΨ : Admissible 𝓗 Ψ) :
     ContDiff ℝ 1 (natural 𝓑 Ψ) := by
   have h3 : natural 𝓑 Ψ = (fun p => 𝓑.bar (mix 𝓗 Ψ p)) ∘
-      fun z : Chart N => (Real.pi / 2, (0 : Chart N), z) :=
+      fun z : E => (Real.pi / 2, (0 : E), z) :=
     funext fun z => natural_eq 𝓑 Ψ z 0
   rw [h3]
   exact (𝓑.smooth Ψ hΨ.measurable hΨ.noAtoms).comp
@@ -68,7 +70,7 @@ theorem contDiff_natural (𝓑 : Barycentre 𝓗) {Ψ : B → B} (hΨ : Admissib
 
 /-- The formula (2.1) for the natural map, in frames. -/
 theorem inner_K_frameDeriv_natural (𝓑 : Barycentre 𝓗) {Ψ : B → B} (hΨ : Admissible 𝓗 Ψ)
-    (y v w : Chart N) :
+    (y v w : E) :
     ⟪𝓑.K ((𝓗.ν y).map Ψ) (natural 𝓑 Ψ y) (frameDeriv 𝓗.L (natural 𝓑 Ψ) y v), w⟫ =
       𝓗.h * ∫ b, ⟪𝓗.u (Ψ b) (natural 𝓑 Ψ y), w⟫ * ⟪𝓗.u b y, v⟫ ∂𝓗.ν y := by
   have h1 := 𝓑.deriv Ψ hΨ.measurable hΨ.noAtoms (Real.pi / 2, y, y) 0 ((𝓗.L y).symm v) w
@@ -85,7 +87,7 @@ theorem inner_K_frameDeriv_natural (𝓑 : Barycentre 𝓗) {Ψ : B → B} (hΨ 
 
 /-- **Equality in the inequality of Cauchy and Schwarz.** Where the derivative of the natural map is
 an isometry, it carries gradients of Busemann functions to such gradients. -/
-theorem transport_ae (𝓑 : Barycentre 𝓗) {Ψ : B → B} (hΨ : Admissible 𝓗 Ψ) (y : Chart N)
+theorem transport_ae (𝓑 : Barycentre 𝓗) {Ψ : B → B} (hΨ : Admissible 𝓗 Ψ) (y : E)
     (hiso : ∀ v, ‖frameDeriv 𝓗.L (natural 𝓑 Ψ) y v‖ = ‖v‖) :
     ∀ᵐ b ∂𝓗.ν y, ∀ v, ⟪𝓗.u (Ψ b) (natural 𝓑 Ψ y), frameDeriv 𝓗.L (natural 𝓑 Ψ) y v⟫ =
       ⟪𝓗.u b y, v⟫ := by
@@ -93,10 +95,10 @@ theorem transport_ae (𝓑 : Barycentre 𝓗) {Ψ : B → B} (hΨ : Admissible �
   haveI : IsProbabilityMeasure ((𝓗.ν y).map Ψ) :=
     Measure.isProbabilityMeasure_map hΨ.measurable.aemeasurable
   obtain ⟨q, hq⟩ : ∃ q, q = natural 𝓑 Ψ y := ⟨_, rfl⟩
-  let D : Chart N →ₗᵢ[ℝ] Chart N := ⟨(frameDeriv 𝓗.L (natural 𝓑 Ψ) y).toLinearMap, hiso⟩
-  let U : Chart N ≃ₗᵢ[ℝ] Chart N := D.toLinearIsometryEquiv rfl
+  let D : E →ₗᵢ[ℝ] E := ⟨(frameDeriv 𝓗.L (natural 𝓑 Ψ) y).toLinearMap, hiso⟩
+  let U : E ≃ₗᵢ[ℝ] E := D.toLinearIsometryEquiv rfl
   have hU : ∀ v, U v = frameDeriv 𝓗.L (natural 𝓑 Ψ) y v := fun v => rfl
-  let e : OrthonormalBasis (Fin N) ℝ (Chart N) := EuclideanSpace.basisFun (Fin N) ℝ
+  let e := stdOrthonormalBasis ℝ E
   have m1 : Measurable fun b => 𝓗.u (Ψ b) q := (𝓗.u_meas q).comp hΨ.measurable
   have m2 : Measurable fun b => U.symm (𝓗.u (Ψ b) q) := U.symm.continuous.measurable.comp m1
   have n1 : ∀ b, ‖U.symm (𝓗.u (Ψ b) q)‖ = 1 := fun b => by
@@ -121,7 +123,7 @@ theorem transport_ae (𝓑 : Barycentre 𝓗) {Ψ : B → B} (hΨ : Admissible �
           (fun b => (𝓗.norm_u _ _).le) (e i) (U (e i)), Finset.mul_sum,
         Finset.sum_congr rfl fun i _ => h3 i]
       have h5 := LinearMap.trace_eq_sum_inner
-        (𝓑.K ((𝓗.ν y).map Ψ) q : Chart N →ₗ[ℝ] Chart N) (e.map U)
+        (𝓑.K ((𝓗.ν y).map Ψ) q : E →ₗ[ℝ] E) (e.map U)
       rw [𝓑.K_trace] at h5
       exact h5.symm
     exact mul_left_cancel₀ 𝓗.h_pos.ne' (h4.trans (mul_one _).symm)
@@ -152,7 +154,7 @@ theorem transport (𝓑 : Barycentre 𝓗) {Ψ : B → B} (hΨ : Admissible 𝓗
     (hiso : ∀ y v, ‖frameDeriv 𝓗.L (natural 𝓑 Ψ) y v‖ = ‖v‖) :
     ∀ᵐ b ∂𝓗.ν 0, ∀ y v, ⟪𝓗.u (Ψ b) (natural 𝓑 Ψ y),
       𝓗.L (natural 𝓑 Ψ y) (fderiv ℝ (natural 𝓑 Ψ) y v)⟫ = ⟪𝓗.u b y, 𝓗.L y v⟫ := by
-  obtain ⟨s, hs, hd⟩ := TopologicalSpace.exists_countable_dense (Chart N)
+  obtain ⟨s, hs, hd⟩ := TopologicalSpace.exists_countable_dense E
   have h1 : ∀ᵐ b ∂𝓗.ν 0, ∀ y ∈ s, ∀ v, ⟪𝓗.u (Ψ b) (natural 𝓑 Ψ y),
       frameDeriv 𝓗.L (natural 𝓑 Ψ) y v⟫ = ⟪𝓗.u b y, v⟫ :=
     (ae_ball_iff hs).2 fun y _ => (𝓗.ac 0 y).ae_le (transport_ae 𝓑 hΨ y (hiso y))
