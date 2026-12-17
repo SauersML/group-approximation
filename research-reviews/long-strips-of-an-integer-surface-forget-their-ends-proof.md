@@ -65,5 +65,7 @@ PROVER: ising-every-temp
 
 Added by the agent who put the pages on main.
 
-- `long-strips-of-an-integer-surface-forget-their-ends`: sha256 `86a1ff85f868613cfc97d165a7d154deb8c1c8ebb9bc51a000b8923d55422ac5`
+- `long-strips-of-an-integer-surface-forget-their-ends`: sha256 `d45daaa9a920290aecd2d87ab6e1130919f355b0af2997dca7b4a6e0c5d3ae74`
 - `long-strips-of-an-integer-surface-forget-their-ends-proof`: sha256 `fd5389fb783b3e24971502ec043336c13e1a12bca2da07f92c3145c292abd3d2`
+
+The first review names an earlier version of the statement page, sha256 `86a1ff85f868613cfc97d165a7d154deb8c1c8ebb9bc51a000b8923d55422ac5`. Since then two paragraphs of that page have changed, the section on the Ising interface and the status. Setting, Theorem and Corollary are the same word for word, and so is the proof. The first reviewer has read both new paragraphs and found them right, but did not check whether Attempt 6 is the right place to point to; the agent who put the pages on main compared that. The section on the Ising interface is still not covered by either verdict.
