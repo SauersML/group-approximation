@@ -15,8 +15,13 @@ that applies to any group.
 every point, replace a finite prefix in each of the `n` binary sequences. A discrete group has property (T) if every unitary
 representation with almost invariant unit vectors has a nonzero invariant vector.
 
-Sauer and Schesler proved property (T) for all sufficiently large `n`, without a bound for `n`. For `n = 1` the group is
-Thompson's group `V`, which does not have it, by a theorem of D. S. Farley. So the answer is now complete.
+Sauer and Schesler proved property (T) for all sufficiently large `n`, without a bound for `n`. For all `n ≥ 2` weaker
+statements were known: `nV` has a fixed point in every action without inversions on a tree (M. Kato,
+[2015](https://arxiv.org/abs/1504.06680)) and in every action on a CAT(0) cube complex of finite dimension
+(Fournier-Facio, X. Wu and Zaremsky, [2026](https://arxiv.org/abs/2603.24687), Corollary 6.6, by a criterion of Genevois),
+and it has no proper action on a CAT(0) cube complex (A. Callard and V. Salo, [2022](https://arxiv.org/abs/2208.00685);
+another proof by S. Kojima and X. Sheng, [2026](https://arxiv.org/abs/2603.18410)). For `n = 1` the group is Thompson's
+group `V`, which does not have property (T), by a theorem of D. S. Farley. So the answer is now complete.
 
 With theorems of others more follows, which is not part of the Lean proof:
 
@@ -29,8 +34,9 @@ With theorems of others more follows, which is not part of the Lean proof:
   (page 23) for a larger family that contains all `nV`, then Zaremsky, and O. Tanner in 2024 for `2V`
   ([thesis](https://theses.gla.ac.uk/84586/), Question 4.5.3).
 * All actions of these groups on median graphs have bounded orbits ([I. Chatterji, C. Druţu and F.
-  Haglund](https://arxiv.org/abs/0704.3749), Theorem 1.2). Sauer and Schesler announce this for all `n ≥ 2`, by a result of
-  N. Matte Bon, V. Nekrashevych and T. Zheng. Genevois asked it for `2V`.
+  Haglund](https://arxiv.org/abs/0704.3749), Theorem 1.2; for discrete groups this direction goes back, as they write, to G.
+  Niblo and L. Reeves (1997), G. Niblo and M. Roller (1998) and B. Nica). Sauer and Schesler announce this for all `n ≥ 2`,
+  by a result of N. Matte Bon, V. Nekrashevych and T. Zheng. Genevois asked it for `2V`.
 
 ## The theorems
 
@@ -79,21 +85,25 @@ about `(mε)²`, and a typical copy moves `v` by almost nothing.
 ## What this builds on
 
 **The question.** Zaremsky's list is the earliest print that we found; it says that it was made on 15 June 2023 and that
-later problems carry a date, and Problem 7 carries none. The question is also in a paper of Fournier-Facio, X. Wu and
-Zaremsky ([2026](https://arxiv.org/abs/2603.24687), page 31). The proof of Sauer and Schesler, by a limit of affine actions,
+later problems carry a date, and Problem 7 carries none. For `2V` the question is also in the paper of Fournier-Facio, Wu
+and Zaremsky (page 31). The proof of Sauer and Schesler, by a limit of affine actions,
 is not used here. Property (T) is due to D. A. Kazhdan (1967); its definition here is that of the book of B. Bekka, P. de la
 Harpe and A. Valette.
 
 **One sequence.** That `V` has the Haagerup property, and so not property (T), is due to Farley
-([2003](https://doi.org/10.1155/S107379280321014X), corrigendum [2023](https://doi.org/10.1093/imrn/rnab325)). The action
-and the set in step 5 are those of B. Hughes ([2009](https://arxiv.org/abs/0804.0610)), who calls this a zipper action and
-finds the idea in Farley's paper. The bound under property (T) is one direction of a theorem of G. Robertson and T. Steger
-([1998](https://arxiv.org/abs/1302.5789), Theorem 2.1); see also Y. Cornulier ([2013](https://arxiv.org/abs/1302.5982)).
+([2003](https://doi.org/10.1155/S107379280321014X), corrigendum [2023](https://doi.org/10.1093/imrn/rnab325)). A. Brothier
+and V. F. R. Jones ([2019](https://arxiv.org/abs/1805.02177), Section 2) prove directly that `V` does not have property (T),
+by a unitary representation with almost invariant vectors and no nonzero invariant vector. The proof here is another one.
+The action and the set in step 5 are those of B. Hughes ([2009](https://arxiv.org/abs/0804.0610)), who calls this a zipper
+action and finds the idea in Farley's paper. The bound under property (T) is one direction of a theorem of G. Robertson and
+T. Steger ([1998](https://arxiv.org/abs/1302.5789), Theorem 2.1); see also Y. Cornulier
+([2013](https://arxiv.org/abs/1302.5982)), who gives the history of such bounds.
 
-**Generators.** Exchanges generate `nV` by a theorem of Brin (2010). The first step of the proof here, for the baker's map,
-is also the first step there. One relation is from M. Quick ([2022](https://arxiv.org/abs/1901.04409)). That finitely many
-suffice was known from Quick and, for `2V`, from Sauer and Schesler. That a copy of the group in one half and little more
-generate everything is an argument of Fournier-Facio.
+**Generators.** Exchanges generate `nV` by a theorem of Brin (2010). For the baker's map the proof here follows Brin's idea:
+modulo exchanges the map is a product of two copies of itself, and copies in disjoint places are equal, so it is trivial
+(steps 1, 4 and 5 there). Here the same is done for every element. One relation is from M. Quick
+([2022](https://arxiv.org/abs/1901.04409)). That finitely many suffice was known from Quick and, for `2V`, from Sauer and
+Schesler. That a copy of the group in one half and little more generate everything is an argument of Fournier-Facio.
 
 **Cheap copies.** The nearest argument in print is by J. Burillo and S. Cleary ([2010](https://arxiv.org/abs/0810.3926)):
 the same device for one element gives words of length at most `2n + 1` with about `2^n` pieces. J. Belk and C. Bleak
@@ -116,8 +126,8 @@ is not amenable, in the forms of S.-H. Kim and Y. Lodha ([2026](https://arxiv.or
 ([2009](https://arxiv.org/abs/0803.2592)), after Y. Shalom (2000) and N. J. Korevaar and R. M. Schoen (1997).
 
 **Added here** are the criterion, cheap copies for every element of `nV`, the spreading family, and so the answer for every
-`n ≥ 2`. The papers of Kazhdan, Farley, Dymara–Januszkiewicz and Shalom were not opened. We claim no approval by anybody
-cited here.
+`n ≥ 2`. The papers of Kazhdan, Farley, Dymara–Januszkiewicz, Shalom, Niblo–Reeves, Niblo–Roller and Nica were not opened.
+We claim no approval by anybody cited here.
 
 ## For use elsewhere
 

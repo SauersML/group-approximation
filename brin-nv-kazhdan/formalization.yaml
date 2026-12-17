@@ -68,7 +68,11 @@ sources:
       was asked. For the criterion itself several general web searches were made
       on 2026-12-16. They found no printed form of it; search results were read,
       not the papers behind them. The nearest is Theorem 2.7 of Sauer and
-      Schesler.
+      Schesler. A last search on 2026-12-17 by an AI
+      agent that had no part in the proof asked again for all nV with n at least
+      2, for the case n = 1, for the generation by exchanges and for the
+      criterion. It found no earlier answer for all n at least 2 and led to the
+      credits below for weaker results and for the case n = 1.
 
   - title: Higher Brin-Thompson groups are Kazhdan
     authors: [Roman Sauer, Eduard Schesler, Francesco Fournier-Facio]
@@ -130,7 +134,11 @@ sources:
       A locally compact second countable group has property (T) if and only if
       every continuous isometric action on a median space has bounded orbits.
       The authors say that the direction used here, from property (T) to bounded
-      orbits, follows from known results. Not formalized here.
+      orbits, follows from known results. For discrete countable groups they name
+      earlier geometric proofs: implicit in G. Niblo and L. Reeves (Geom. Topol. 1
+      (1997), 1-7) and G. Niblo and M. Roller (Proc. Amer. Math. Soc. 126 (1998),
+      693-699), explicit in work of B. Nica; these were not opened. Not
+      formalized here.
 
   - title: "Topological full groups"
     authors: [Owen Tanner]
@@ -230,7 +238,47 @@ sources:
     relationship: background
     note: >-
       Word for word: "as far as we know, the Haagerup and Kazhdan properties are
-      open for 2V".
+      open for 2V". Corollary 6.6, for the trivial group and a set of n
+      points: nV has a fixed point in every action on a CAT(0) cube complex of
+      finite dimension; by a criterion of Genevois (arXiv:1804.01791, Theorem
+      5.1, as cited there). Property (T) contains this statement.
+
+  - title: "Higher dimensional Thompson groups have Serre's property FA"
+    authors: [Motoko Kato]
+    year: "2015"
+    type: paper
+    id: https://arxiv.org/abs/1504.06680
+    location: Theorem 4.6
+    relationship: background
+    note: >-
+      nV has a fixed point in every action without inversions on a tree.
+      Property (T) contains this statement.
+
+  - title: "Distortion element in the automorphism group of a full shift"
+    authors: [Antonin Callard, Ville Salo]
+    year: "2022"
+    type: paper
+    id: https://arxiv.org/abs/2208.00685
+    location: "Corollary 1.2; Ergodic Theory Dynam. Systems 44 (2024), 1757-1817"
+    relationship: background
+    note: >-
+      For n at least 2, nV does not act properly on a CAT(0) cube complex.
+      Property (T) contains this statement, because nV is infinite. Another proof
+      is due to Sadayoshi Kojima and Xiaobing Sheng, On subgroups of
+      Brin-Thompson groups nV (2026, arXiv:2603.18410v3, Corollary 4.3).
+
+  - title: "On the Haagerup and Kazhdan properties of R. Thompson's groups"
+    authors: [Arnaud Brothier, Vaughan F. R. Jones]
+    year: "2019"
+    type: paper
+    id: https://arxiv.org/abs/1805.02177
+    location: "Section 2; J. Group Theory 22 (2019), 795-807"
+    relationship: background
+    note: >-
+      A direct proof that Thompson's group V = 1V does not have property (T): a
+      unitary representation of V with an almost invariant vector and without
+      nonzero vectors invariant under [F, F]. The proof of this case here is
+      another one.
 
   - title: Proper isometric actions of Thompson's groups on Hilbert space
     authors: [Daniel S. Farley]
@@ -361,9 +409,11 @@ sources:
       Transpositions are here called exchanges of two bricks. Lemma 1: the
       baker's map is a product of them (stated for 2V). Step 1 of its proof: up to
       transpositions the baker's map is the product of the baker's maps on two
-      halves. The Lean proof of the generation begins with this step and is
-      different from there on. Simplicity is not used in the
-      proof.
+      halves. Steps 4 and 5: up to transpositions two baker's maps with disjoint
+      supports are equal, and so small ones are trivial; step 3 reduces the lemma
+      to small ones. The Lean proof uses this idea for every element. The paper
+      passes from the baker's map to all elements by the material of Section 12
+      of Brin's paper of 2004. Simplicity is not used in the proof.
 
   - title: "Permutation-based presentations for Brin's higher-dimensional Thompson groups nV"
     authors: [Martyn Quick]
@@ -504,7 +554,8 @@ status:
     All files compiled under Lean 4.37.0, the four theorems depend only on the
     three standard axioms, and leanchecker accepted every module except the
     Challenge (commit 8492c5cbd, GitHub run 49982276485). Since then only the
-    comment at the head of Commensurated.lean has changed in the Lean files.
+    comments at the heads of Commensurated.lean and Generate.lean have changed in
+    the Lean files.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -608,10 +659,17 @@ acknowledgements: >-
   two of them are isomorphic to Collin Bleak and Daniel Lanoue; property (T) to
   David A. Kazhdan; its definition by Kazhdan pairs is taken from Bachir Bekka, Pierre de
   la Harpe and Alain Valette. The case of large n is due to Sauer and Schesler,
-  the case n = 1 to Daniel S. Farley. Its proof here uses an action of Bruce
+  the case n = 1 to Daniel S. Farley; a direct proof of this case is due to
+  Arnaud Brothier and Vaughan F. R. Jones. Weaker statements for all n at least 2
+  are due to Motoko Kato (actions on trees), to Francesco Fournier-Facio, Xiaolei
+  Wu and Matthew C. B. Zaremsky by a criterion of Anthony Genevois (cube
+  complexes of finite dimension), and to Antonin Callard and Ville Salo, with
+  another proof by Sadayoshi Kojima and Xiaobing Sheng (proper actions on cube
+  complexes). The proof for n = 1 here uses an action of Bruce
   Hughes and one direction of a theorem of Guyan Robertson and Tim Steger; an
   account of such bounds is due to Yves Cornulier. In the proof,
-  generation by exchanges is due to Brin, with a relation from Martyn Quick;
+  generation by exchanges is due to Brin, and so is the idea by which it is
+  proved here, for the baker's map; a relation is from Martyn Quick;
   that finitely many exchanges are enough was known from Quick and from Sauer
   and Schesler; that a copy of the group in one half and little more generate
   the group is an argument of Francesco Fournier-Facio; cheap copies of one
@@ -629,6 +687,8 @@ acknowledgements: >-
   due to Fournier-Facio; that all nV are of type F_infinity is due to Martin G. Fluch,
   Marco Marschler, Stefan Witzel and Matthew C. B. Zaremsky; that the actions of
   these groups on median graphs have bounded orbits follows by a theorem of Indira
-  Chatterji, Cornelia Druţu and Frédéric Haglund. Built on Lean 4 and Mathlib,
+  Chatterji, Cornelia Druţu and Frédéric Haglund, and for discrete groups goes
+  back, as they write, to Graham Niblo and Lawrence Reeves, to Niblo and Martin
+  Roller, and to Bogdan Nica. Built on Lean 4 and Mathlib,
   with the work of all their contributors. We claim no approval by anybody cited
   here.
