@@ -22,7 +22,9 @@ No gap was found.
 
 ## Names and versions on main
 
-- `bounded-merger-rates-never-make-an-infinite-empire`: sha256 `36896b27baea0ef1108a10e81cfcf6908f469bc96447e5f39d7631210e0db431`
+- `bounded-merger-rates-never-make-an-infinite-empire`: sha256 `306006d4d2ff332e912c305b6dbab6da100f473141a3f93957f322b038f136dd`
 - `bounded-merger-rates-never-make-an-infinite-empire-proof`: sha256 `868698c51d144053a58e52887ee474325a1877e87637784c9648d8cb2f82b5b3`
 
 Later the same day the claim page got one more credit, to partial results of A. Kriebel of October 2026. Nothing else changed.
+
+On 17 December 2026 the claim page got a section with computer checks, made after the reading, and more exact credits to A. Kriebel. The theorem and the proof page did not change, and the reader did not read the new lines.

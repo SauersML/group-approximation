@@ -48,3 +48,5 @@ Not checked: novelty, the statements about the papers of Ferudun and He, and Per
 The proof on main is the reviewed file, unchanged. The claim on main is `216c3cb9e412b42525e5180809c03a186d4aac18547169bdb87c384ec24a5202`: the reviewed file without the line "root: true", which is for open questions, and with "that page" for "his page". In the text above one path of a local folder was taken out.
 
 I had no part in this work and checked section 7 of the proof by hand, because the equality there is the reviewer's own text. It is right. With `g = sqrt(π) f` the energy is `(1/d) Σ (g(x) - sqrt(λ) g(x'))^2`, the second terms have square sum `(d-1) λ S = (1-ε) S`, and the triangle inequality gives the bound. From `1-ε = (1-p)(1 - 2ε/d + ε^2/d)` one gets `ε = pd/(d-2) + O(p^2)`, hence the limit `4(d-2)^2/d`. I read the rest once, not as a reviewer.
+
+Later, on 17 December 2026, the claim page got credits (A. Kriebel) and a section on close relatives. Its sha256 is now `3038f163bf569b42cdc1809a5d4d8f0e2fd6cb4e853e4117c11e6939d47d94b6`. The theorems and the proof page did not change, and the reviewer did not read the new lines.

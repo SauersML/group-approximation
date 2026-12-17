@@ -3,6 +3,10 @@ rg: 2
 id: bounded-merger-rates-never-make-an-infinite-empire
 kind: claim
 title: "If adjacent regions of the plane merge at bounded rates, no infinite region appears in finite time; in particular rate 1 does not percolate (a question of David Aldous)"
+artifacts:
+  - experiments/merging-regions/check.py
+  - experiments/merging-regions/torus.cpp
+  - experiments/merging-regions/results.txt
 ---
 
 **In plain words.** The plane is divided into small countries. Any two neighbouring countries may unite, at a random time. If every pair of neighbours unites at rate 1, does an infinite empire appear in finite time? The question is from David Aldous, who discussed it with Vlada Limic in 2001. Our proof gives the answer no. The same holds for every rule in which the rates have an upper bound, whatever else they depend on.
@@ -21,7 +25,7 @@ Known before (Proposition 1 of the paper, with `L(A,B)` the length of the common
 * `r ≥ c L` with `c > 0` percolates. The case `r = L` on the square lattice is bond percolation, with critical time `log 2`.
 * If `Σ_j r(A,B_j) peri(B_j) ≤ C peri(A)` for every `A` with neighbours `B_j`, there is no percolation.
 
-A partial result before ours: A. Kriebel, 10 October 2026, [pull request 1106](https://github.com/AlecKriebel/Math/pull/1106) (AI-assisted, not refereed; we read only its summary), constructs the process with `r = 1` and shows that on the square lattice there is no infinite empire up to the time `log 2`; whether one appears later is left open there.
+A partial result before ours: A. Kriebel, 10 October 2026, [pull request 1106](https://github.com/AlecKriebel/Math/pull/1106) (AI-assisted, not refereed; we read its summary and its file `CONTOUR_GAP.md`), constructs the process with `r = 1` and shows that on the square lattice there is no infinite empire up to the time `log 2`; whether one appears later is left open there.
 
 The case `r = 1` lies between the two. For it the paper has an argument for percolation, which it calls non-rigorous though convincing, and simulations on an 81 x 81 grid. A note of October 2009 on the page says that the problems remain open.
 
@@ -64,12 +68,32 @@ bounded-merger-rates-never-make-an-infinite-empire-proof
 
 ## Attempts
 
-* **Peierls contours**, the argument of the paper (its section 3). Look at a circuit of length `2n` in the hexagonal lattice and at the empires that touch it from inside and outside. A merger of two empires on the same side keeps the circuit, a merger across it destroys it. The paper assumes that empires on the same side meet only if they are consecutive along the circuit. Then each merger destroys the circuit with probability 1/2, and the circuit survives all `2n` mergers with probability about `4^(-n)`. There are about `(2+√2)^n = 3.41^n` circuits, so the sum converges, but only just: it diverges as soon as the share of the destroying mergers is below 0.459 instead of 0.5. Empires on the same side also meet behind their neighbours, and each such meeting adds a merger that keeps the circuit. Planarity alone allows the share to fall to about 1/3. The paper names this assumption as the weak point.
+* **Peierls contours**, the argument of the paper (its section 3). Look at a circuit of length `2n` in the hexagonal lattice and at the empires that touch it from inside and outside. A merger of two empires on the same side keeps the circuit, a merger across it destroys it. The paper assumes that empires on the same side meet only if they are consecutive along the circuit. Then each merger destroys the circuit with probability 1/2, and the circuit survives all `2n` mergers with probability about `4^(-n)`. There are about `(2+√2)^n = 3.41^n` circuits, so the sum converges, but only just: it diverges as soon as the share of the destroying mergers is below 0.459 instead of 0.5. Empires on the same side also meet behind their neighbours, and each such meeting adds a merger that keeps the circuit. Planarity alone allows the share to fall to about 1/3. The paper names this assumption as the weak point. A. Kriebel looked at this argument before us (file `CONTOUR_GAP.md` in pull request 1106, 10 October 2026). Three hexagons in a row already give a circuit that touches one inner empire along two separate arcs. For the simplified chain of the paper an exact formula is given there, with the time doubled; this does not change whether the sum converges. The step that is named as missing is an estimate for the true process that is good enough for all circuits together.
 * **Comparison with bond percolation on the graph of the current empires.** This bounds the process from above, but the bound can be useless: there are stationary planar graphs with finite degrees and critical probability 0 (join neighbouring points of coarser and coarser grids by more and more paths of length 2).
 * **Moments.** For `f ≥ 0`, planarity gives `Σ_{A~B} min(f(A), f(B)) ≤ 3 Σ_A f(A)`. This controls mergers between large empires, but not a thin large empire that touches most of the plane. The ghost process was found as a potential that also controls this case.
 
+## Computer checks
+
+**The key inequality.** Lemma 2 of the proof (all possible mergers together cost at most the derivative in `s`) was evaluated for every graph with 2 to 5 vertices, up to repetitions, with clusters of size 1 at the start, `D = 2, 3, 4`, `s = 0.04, 0.1, 0.2, 0.25` and every `R` from 2 to 5. The value `V` was found by going through all policies, the derivative by a difference quotient with step `10^(-6)`. In all 4896 cases the inequality holds (a violation below 0.001 would not have been reported). The largest ratio of the two sides was 0.96, so there is little room to spare. Other starting states and larger graphs were not tried.
+
+**A simulation of `r = 1`** on the torus `(Z/nZ)^2`, started from single cells. The table shows the share of the largest empire, as a mean over 4 runs (2 runs for `n = 2000`).
+
+| time | n = 81 | n = 250 | n = 500 | n = 1000 | n = 2000 |
+|---|---|---|---|---|---|
+| 1 | 0.072 | 0.011 | 0.0042 | 0.0012 | 0.0004 |
+| 1.5 | 0.38 | 0.11 | 0.045 | 0.014 | 0.0050 |
+| 2 | 0.57 | 0.37 | 0.27 | 0.14 | 0.054 |
+| 2.5 | 0.72 | 0.55 | 0.46 | 0.45 | 0.47 |
+| 3 | 0.76 | 0.68 | 0.80 | 0.58 | 0.60 |
+
+* **Up to time 2** the share falls when the torus grows, as the theorem says. The value of 2010 for the start of percolation, about 0.15 empires per cell, belongs to a time shortly before 1 (0.167 per cell at time 0.75, and 0.093 at time 1). On the larger tori no large empire is seen at that time.
+* **At times 2.5 and 3** the picture is open. At time 2.5 the share falls up to `n = 500` and then stays near 0.46; at time 3 there is no steady fall. The single runs differ by a factor of up to 3. These tori are too small to show the limit. The mean area of the empire of a given cell is about 130 at time 1, 2600 at time 1.5 and 64000 at time 2, for `n = 2000`. At the same speed it would be above one million at time 2.5, and the torus has only four million cells.
+* The mean area grows by a factor of 4.3, 4.7, 4.6 and 5.3 in the four quarters between time 1 and time 2. This factor rises slowly. So the simulation alone would not exclude a start of percolation after time 2. That it never starts rests on the proof.
+
+Programs and raw output: `experiments/merging-regions/check.py`, `experiments/merging-regions/torus.cpp`, `experiments/merging-regions/results.txt`.
+
 ## Status
 
-Proof written on 2026-12-17. A second AI agent read it by hand from the assumption that it is false, and found no gap. No human expert has checked it, and nothing was tested by computer. For a statement of this weight further readers are welcome. We found no earlier answer in a first search (title, authors, page, "constant rate"); a search by somebody else is still to be done, and we do not claim priority.
+Proof written on 2026-12-17. A second AI agent read it by hand from the assumption that it is false, and found no gap. No human expert has checked it, and the key inequality was tested by computer only on graphs with up to 5 vertices; the rest of the proof was not. For a statement of this weight further readers are welcome. We found no earlier answer in a first search (title, authors, page, "constant rate"); a search by somebody else is still to be done, and we do not claim priority.
 
 The simulations of 2010 were read as support for percolation at `r = 1`, with a giant empire when about 0.15 empires per cell are left. This does not contradict the theorem. The number of empires per cell falls exponentially in time, so a grid with 6561 cells is soon filled by a few empires, whether or not the infinite system percolates. The paper itself notes that for `r = 1` the large empires look less fractal than in bond percolation and that several of them live side by side for a longer time.
