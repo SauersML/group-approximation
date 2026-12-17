@@ -18,8 +18,13 @@ cannot be matched with the standard one at the rate `f`.
 
 That an ergodic dyadic hierarchy need not be isomorphic to the standard one, level by level, is due
 to A. M. Vershik (1970).  In his survey on filtrations (arXiv:1705.06619, Section 6.4) he states
-that "standardness can be violated along an arbitrary sequence".  This is close to `NoRate`; the
-survey gives no proof there.  The proof in this folder is elementary and does not use his results.
+that "standardness can be violated along an arbitrary sequence", without a proof there.  That no
+rate works for all hierarchies follows from his example: slow it down, fill it up with independent
+coin tosses, and carry its union over to the standard one by Dye's theorem.
+
+The proof in this folder takes another way and uses neither his results nor Dye's theorem.  It gives
+`F` by an explicit map of `{0,1}^ℕ` (`psi` in the file `Blocks`), and `F` is equal to the standard
+hierarchy at infinitely many levels.
 
 This file contains the definitions and the statement only, everything from Mathlib.
 -/
