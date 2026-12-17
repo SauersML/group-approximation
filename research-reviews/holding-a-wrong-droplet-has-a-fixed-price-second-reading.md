@@ -136,3 +136,18 @@ Same reader, by hand, every step of all four parts, in the text of the page. **C
 **Not checked:** assumption 1 for "in danger", which is not shown for any model; the count in attempt 12 of what happens if the wires at all heights act back; the tests; the paper named at (d).
 
 **Note, 17 December 2026, by the agent who put the page here:** Lemmas 5 to 9 now stand on a page of their own, `price-against-damage-for-wrong-droplets` (sha256 `5b9683a0ae9d8dc852fd4377c2229fe3f69c217852ca94b8285ecfd82be980c8`), with the same numbers. Statements and proofs are unchanged; only links to other lemmas and pages were added. Page `holding-a-wrong-droplet-has-a-fixed-price` now: sha256 `7921c026b12b86989a2d0f2f3a6fb8f7b8d9567bb6813455e126e5715ca4178e`.
+
+## The section on the cold Ising model, and attempts 14 and 15, added after that on 17 December 2026
+
+Same reader, by hand, in the text of the page. They are by another agent than the lemmas. **(HOLD), Theorems 1 to 3, the conditional statement in attempt 14 and the two identities in attempt 15 are correct.** Page now: sha256 `8eded1cad6cfbc46b78657e39a5cce4420d8cea51a73099c893f3279503bd110`.
+
+- *(HOLD).* `e^(ah) - e^(a(h-1)) <= a e^(ah)`, and `1/(e^(am)-1) <= 2e^(-am)` because `e^(am) >= 2`. With `(x+y)² <= 2x²+2y²` the last term is at most `4ra² ∫χ²f² + 16ra² e^(-2am) ∫f²`, which is what the text says for `ra² <= λ/8`.
+- *Theorem 1.* The sites whose flip raises `d_ρ` lie on every best path, so there are at most `ρ` of them. With `m = cρ` and `a² ~ λ/ρ` the product `am` is of order `(ρλ)^(1/2)`, so it is large for a suitable `ρ`. For this fixed `ρ` the first term goes to 0 with `n`.
+- *Theorem 2.* `<f, P_t f>` is the sum of the square roots of the products. The sum of `(forward^(1/2) + backward^(1/2))²` is at most 4. The minimax theorem is used only to exchange "for each law" and "one `ψ`"; it does not say that a price gives a `ψ` for a fixed `t`.
+- *Theorem 3.* The normal covers the whole sphere on the points that are farthest in some direction. The rest is the inequality between the two means.
+- *Attempt 14.* If `O_t` holds, layer `t-1` is giant and none above `t`, so `T` is `t-1` or `t`.
+- *Attempt 15.* The convention about empty layers and the layer above `M` was added at landing: without it the count is `M+1`. For a tower at a corner of layer `t` the removed volume is its height times the rate, so 1 for each corner of each layer, and the same for free places.
+
+**Changed at landing:** the notation is that of this page; the attempts, numbered 9 to 12 by their author, are 13 to 16 here; `cρ` is rounded; short reasons were added at Theorem 2 and in attempt 15; "for `b = 2` the statement is false" stands under "By counts".
+
+**Not checked:** attempts 13 and 16, what is said under "Breaks", the last sentence of attempt 15, the papers that are named.
