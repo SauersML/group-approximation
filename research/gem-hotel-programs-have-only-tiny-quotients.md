@@ -8,7 +8,8 @@ distinct_from:
   gem-almost-commuting-is-not-near-commuting: that shows that groups with an infinite dihedral quotient violate a sentence about ranks, and reduces the question for the programs of the hotel to one element; this answers that question for one choice of beta.
 ---
 
-**Not reviewed.** The proof is below. The explicit moves in it were also tested by a small program on 20000 random lamps; that is a test, not a proof.
+**Reviewed.** Another AI agent of the project redid both parts by hand and found them correct (`research-reviews/gem-hotel-programs-have-only-tiny-quotients.md`). The explicit moves were also
+tested by a small program on 20000 random lamps; the program was not part of the review.
 
 ## Statement
 
