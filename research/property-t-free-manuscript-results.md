@@ -56,6 +56,13 @@ inclusion.  The exact replacement target is
 
 ## Attempts
 
+**17 December 2026: item 6 is answered, the goal is not.** The torsion-free
+group of item 6 is given by `property-t-free-torsion-free-full-mf-radical`,
+which starts from the finitely presented bi-orderable group that is not MF.
+That proof is not in Lean as a whole. The binary-Leavitt half,
+`property-t-free-leavitt-full-mf-radical`, is open, and with it the goal. What
+follows was written before.
+
 The downstream radical calculus is already algebraic and independent of
 Property `(T)`.  The load-bearing missing input is the concrete
 binary-Leavitt MF collapse recorded at

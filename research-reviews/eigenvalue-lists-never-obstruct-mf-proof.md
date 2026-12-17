@@ -12,4 +12,8 @@ READ: 17 December 2026, by hand, every step, by an AI agent. No human expert has
 
 **The conclusion about MF.** The finite set, the relations and the error are fixed before `n`, as in any such argument, and for this `n` the lists satisfy all inequalities up to the error. So the conclusion holds in the form in which it is stated: for inequalities between the eigenvalue lists of the factors of single relations. It says nothing about shared matrices in a cycle of relations, nor about sums.
 
+**Other readers, all AI agents.**
+- nm-games and nm-waves read every step and found it correct. Both had worked on the same idea before.
+- nm-knots found the theorem correct in all four parts, and two slips in the proof and two wordings that were too wide. All four are repaired now: in step 4 the condition on the exponents could not be met for elements of finite order as it was written, and `n >= 2` was missing; the conclusion spoke of continuity, although an inequality for sums of `n` eigenvalues may have an error of about `n e`; and a relation that contains one element twice can force more than part 3 shows. I had missed these.
+
 **Not checked.** Whether the statement is known; nothing is claimed as new. The theorems of Gruenberg, Malcev and Poincaré are used as standard.

@@ -2,11 +2,17 @@
 rg: 2
 id: deligne-twisted-no-amenable-trace-via-character-rigidity
 kind: route
-title: Cancel conjugate Maslov multipliers and force an amenable regular trace
+title: "Withdrawn. Cancel conjugate Maslov multipliers and force an amenable regular trace"
 target: deligne-twisted-fibres-have-no-amenable-trace
 requires:
   - deligne-maslov-sector-traces-are-central-regular
 ---
+
+**Withdrawn on 17 December 2026. This is not a proof.** The last step below says that the canonical trace is amenable exactly when the group is amenable. That is true for the reduced group C*-algebra. Here the trace lives on the full algebra of `PSp_4(Z)`, and there it is amenable, because the group is residually finite: `psp4z-trace-is-amenable-on-the-full-algebra`. So there is no contradiction.
+
+The claim is not affected: `deligne-twisted-no-amenable-trace-proof` proves it with property (T) and does not use this step. A proof without property (T) is missing. The steps before the last one are kept below as they were; they show that an amenable trace on a twisted fibre would give an amenable trace on the full algebra of `PSp_4(Z)`, which exists anyway.
+
+## The text as it was
 
 Let `Z=Z(E_3)` and
 

@@ -1,4 +1,4 @@
-**DRAFT, OPEN. It does not prove the cobordism hypothesis; it derives it from statements that are open.** A referee (an AI agent, like the author) read the version of 16 December line by line and found seven gaps. They are repaired in this version; section 7 lists what was changed. The new Lemma O was read by two such readers. The converse in section 4 was read by two; the second of them, the referee, corrected two places. No human expert has seen the text. It belongs to the open question `cobordism-hypothesis`.
+**DRAFT, OPEN. It does not prove the cobordism hypothesis; it derives it from statements that are open.** A referee (an AI agent, like the author) read the version of 16 December line by line and found seven gaps. They are repaired in this version; section 7 lists what was changed. The new Lemma O was read by two such readers. The converse has a text of its own, `research/artifacts/cobordism-converse-2026-12-17.md`. No human expert has seen the text. It belongs to the open question `cobordism-hypothesis`.
 
 # The cobordism hypothesis reduced to one statement about once-extended bordisms
 
@@ -12,7 +12,7 @@ with 0 < k < n has both adjoints; for n = 0 there is no condition, `SM_0^d = SM_
 
 Used from the literature:
 - (E1) `Cat_n` is the ∞-category of complete categories enriched in `Cat_{n-1}`; completion is fully faithful and essentially surjective and is a left
-  adjoint (Gepner-Haugseng, Adv. Math. 279 (2015); Haugseng, comparison with iterated Segal spaces, 2015).
+  adjoint (Gepner-Haugseng, Adv. Math. 279 (2015); Haugseng, *Rectification of enriched ∞-categories*, Algebr. Geom. Topol. 15 (2015), arXiv:1312.3881, Corollary 7.21, for the comparison with iterated Segal spaces).
 - (E2) `B : Alg(Cat_{n-1}) → (Cat_n)_*`, one object with given endomorphisms, is fully faithful, left adjoint to `Ω`, and both preserve products
   (Gepner-Haugseng, section 6.3). Passing to commutative algebras: `B : SM_{n-1} ⇄ SM_n : Ω` is an adjunction and `ΩBK = K`.
 - (E3) A pushout of commutative algebras is the relative tensor product, that is the geometric realization of the bar construction (Lurie, Higher
@@ -20,7 +20,7 @@ Used from the literature:
 - (E4) An adjunction in an (∞,2)-category is detected in the homotopy 2-category. For a given morphism the space of pairs (right adjoint, unit), where the unit belongs to some adjunction, is empty or contractible; the same for pairs
   (right adjoint, counit), and for left adjoints (Riehl-Verity, Adv. Math. 286 (2016), Proposition 4.4.17). (Triples with unit and counit need in addition a chosen homotopy for one triangle identity; we use only pairs.)
 
-The numbers in (E1)-(E4) were checked at the source by a referee on 17 December, except Haugseng's comparison with iterated Segal spaces, which is quoted and was not opened.
+The numbers in (E1)-(E4) were checked at the source on 17 December, by a referee and, for Haugseng's paper, by another reader; not by the author.
 
 ## 1. Theorem U: looping loses nothing
 
@@ -143,11 +143,8 @@ nondegenerate `η_x : 1 → z(S(ζ_x))` in `ΩE`.
 asked for is (b3). So extensions of Z_0 to B are extensions of `Ω^{n-2}Z_0 : D → Ω^{n-2}C = E` to `𝔹`, and `Ω^{n-2}C` is in `SM_2^d`. The
 sphere, its hemispheres and η live in `Ω^{n-2}`. Then Theorem Q. ∎
 
-**The converse.** *If CH_k holds for all k ≤ n, then P_1 and P_k^(2) hold for 2 ≤ k ≤ n* (in both versions of section 2). So, given the facts (b1) to (b4), the statements P_1 and P_k^(2), 2 ≤ k ≤ n, are together equivalent to CH_k, 0 ≤ k ≤ n, in the form of section 2, parts (1) and (2).
-A proof of the framed hypothesis alone, part (2), is not covered: the argument uses part (1), in Step A for S(V) and at the end for X. Whether the converse holds for part (2) alone is not decided here.
-*Proof.* By induction P_k holds for k < n. For n = 1 and X a point this is the last step of Lemma O; for n = 1 and general (X,ζ), where the line bundle need not be trivial, take sections over X as below, with CH_1 (1) and CH_0 (1). Let n ≥ 2. Steps A to E use P_n only to call an extension of Z_0 a nondegenerate η; without it they show, with CH_{n-1}, CH_{n-2} and P_{n-1}, that the space of pairs (Z_0, η), η nondegenerate, on V-framed manifolds is C^≃ by evaluation at the point.
-By (b2) a functor on Bord_n^V gives such a pair, and this map is compatible with evaluation at the point. By CH_n (2) the functors are C^≃ too, so the map is an equivalence, and so are its fibres over Z_0: that is P_n for V. For (X,ζ) both sides are the sections over X of the spaces for the ζ_x, by CH_n (1) and CH_{n-1} (1); so P_n holds for (X,ζ).
-Corollary U_{n-2}, as in the proof of Theorem R, says that P_n^(2) is the same statement as P_n. ∎
+**The converse** is proved in `research/artifacts/cobordism-converse-2026-12-17.md`: *if CH_k holds for all k ≤ n, then P_1 and P_k^(2), 2 ≤ k ≤ n, hold*, in both versions of section 2. So, given the facts (b1) to (b4), the statements P_1 and P_k^(2), 2 ≤ k ≤ n, are together equivalent to CH_k, 0 ≤ k ≤ n, in the form of section 2, parts (1) and (2).
+A proof of the framed hypothesis alone, part (2), is not covered; whether the converse holds for it is not decided.
 
 Facts about bordisms used in sections 3 and 4, proved in `research/artifacts/cobordism-basic-facts-2026-12-17.md` (all without families of Morse functions):
 (b1) in Bord_k^{(X,ζ)} objects have duals and j-morphisms have adjoints for j < k; (b2) the disc is unit and counit between the hemispheres;
@@ -161,9 +158,10 @@ statement for which the literature has an outline (Lurie, Claims 3.4.12 and 3.4.
 found) and a claimed proof in another framework (Grady-Pavlov, arXiv:2111.01095, section 4).
 
 **Lemma O.** Suppose that evaluation at the positive point `Fun^⊗(Bord_1^{fr}, E) = E^≃` is an equivalence for every E in SM_1^d. Then P_1 holds for (X, trivial line), for every space X.
-*Proof.* (No use of Lurie's Theorem 2.4.18, whose proof in dimension 1 uses P_1 itself, his Theorem 3.1.8. The idea is his, section 3.2; spans with local systems are constructed by Haugseng, *Iterated spans and classical topological field theories*. Neither opened for this text.)
-*Conventions.* Bord_1 is here the category before completion, in the version with intervals; maps into complete targets do not see the difference, and the text `research/artifacts/cobordism-cut-points-and-intervals-2026-12-17.md` passes to cut points. Spaces are smaller than a fixed cardinal, chosen so that X and all spaces below are included and finite limits stay inside;
-so Span and Fam(C) are small in a larger universe, and the assumption is applied there. That Harpaz's bordism category agrees with ours is part of the quotation and not checked.
+*Proof.* (No use of Lurie's Theorem 2.4.18, whose proof in dimension 1 uses P_1 itself, his Theorem 3.1.8. The idea is his, section 3.2. The argument is outlined, for every k, in Haugseng, *Iterated spans and classical topological field theories*, Math. Z. 289 (2018), arXiv:1409.0837, Remark 13.7, under assumptions: a functor from bordisms to spans (Remark 12.7), and what Lurie states in 3.2.6 and 3.2.7. We prove what is needed of these for k = 1, and the passage to P_1.
+Completeness and duals of Span and Fam(C) are there too, for every k (Propositions 8.1 and 9.2, Corollaries 9.7, 12.5 and 13.4). The tensor product there comes from deloopings, here from Γ-objects; we have not compared the two, so we keep our own proof of the duals. Haugseng's paper was opened by another reader, not by the author.)
+*Conventions.* Bord_1 is here the category before completion, in the version with intervals; maps into complete targets do not see the difference, and the text `research/artifacts/cobordism-cut-points-and-intervals-2026-12-17.md` passes to cut points. Fix an uncountable regular cardinal κ in the given universe with X κ-small; the spaces K, S and K_{ij} below are κ-small. Up to equivalence there is only a set of such spaces, each has a small space of automorphisms, and finite limits of them are κ-small again.
+So Span and Fam(C) are essentially small in the same universe as C, and the assumption is applied to the same range of E that it speaks about. That Harpaz's bordism category agrees with ours is part of the quotation and not checked.
 *Two categories.* Span: objects are spaces, morphisms are spans, the tensor product is the product. Fam(C): objects are pairs (K, φ : K → C^≃), morphisms are spans K ← S → L with a family over S of morphisms φ(k) → ψ(l). As Segal spaces: Span_k is the space of families `K_{ij}`, 0 ≤ i ≤ j ≤ k, contravariant for inclusion of the intervals [i,j],
 with `K_{ij} = K_{i,i+1} ×_{K_{i+1,i+1}} ... ×_{K_{j-1,j-1}} K_{j-1,j}`; Fam(C)_k adds maps `K_{ij} → C_{j-i}`, natural for inclusions of intervals. Both are complete: a span is invertible exactly if both legs are equivalences, and a morphism of Fam(C) exactly if in addition its family consists of equivalences, and C is complete.
 So `Span^≃` is the space of spaces, and `Fam(C)^≃` the space of pairs (K,φ).
@@ -203,3 +201,5 @@ contractible space, by (E4) at each point of X. So the map is an equivalence. It
   (3) Duals in Fam(C): triangle identities at each point of K alone do not give a homotopy over K. (4) The passage to P_1 is written as a map over Map(X, C^≃). (5) Completeness, the size of the spaces and the comparison with Harpaz's bordism category are named. The new wording was read by one of the two readers, who found one false sentence: in (3) the clause "where ev is the evaluation of a duality" was missing. Without it: vector spaces, x^∨ ⊕ z with ev and coev extended by 0. The clause is in, in the reader's words.
 - **17 December 2026, later.** New: "The converse" in section 4. It was found by a second author and read by the author of this text. Lemma O: the pieces M_{ij} are added one at a time, because intervals may overlap (a referee). Section 0: the note on the numbers.
 - **17 December 2026, "The converse", after the referee's reading.** The statement and the proof for n ≥ 2 were found right. Two places are changed, as the referee proposed: (1) n = 1 was proved only for trivial line bundles; (2) "So no proof of the hypothesis can avoid these statements" claimed too much, because the argument uses part (1) of CH_k and says nothing about a proof of the framed part (2) alone.
+- **17 December 2026, the converse moved, Lemma O.** (1) The proof of the converse is taken out of section 4; there is now one proof, in `research/artifacts/cobordism-converse-2026-12-17.md`. The two corrections of the entry above concern the earlier wording. (2) Lemma O, "Conventions": no larger universe; spaces are bounded by an uncountable regular cardinal of the same universe. *Reason (the referee):* the converse makes an "if and only if", and both sides must speak about the same E.
+  (3) Lemma O and (E1): exact places in two papers of Haugseng, and the credit for the outline of the argument. Before, the text named Haugseng only for the construction of the spans.

@@ -9,7 +9,14 @@ distinct_from:
   torsion-free-finitely-presented-non-mf: that asks only for one torsion-free finitely presented non-MF group and is currently proved by a Kazhdan route; this retains the stronger two-generator, acylindrically hyperbolic, full-radical, and quotient-hereditary conclusions printed in the manuscript.
 ---
 
-**OPEN.**  Construct a two-generated, finitely presented, torsion-free,
+**ANSWERED: yes** (noticed on 17 December 2026), by
+`property-t-free-torsion-free-via-embedding-router`. Its last open input,
+`property-t-free-torsion-free-fp-non-mf-seed`, is given by the finitely
+presented bi-orderable group that is not MF. Acylindrical hyperbolicity is
+taken from a theorem of Minasyan and Osin on amalgams. The whole chain is not
+in Lean. AI proof, AI review, no human expert.
+
+**The question.**  Construct a two-generated, finitely presented, torsion-free,
 acylindrically hyperbolic group `Q` such that
 
 ```text
@@ -26,6 +33,8 @@ main theorem after deleting its explicit assertion that `Q` has Property
 Hull saturation starts from a torsion-free Kazhdan compression group, while
 the binary-Leavitt seed contains involutions and cannot embed in a
 torsion-free group.
+
+*The rest of this page was written before the answer was noticed.*
 
 The approximation-theoretic saturation step is now isolated, with no
 Property `(T)`, in `torsion-free-mf-radical-routing-saturation`.  The live

@@ -16,7 +16,7 @@ For a group `G` let `Rad_sf(G)` be the intersection of the kernels of all homomo
 ## What this rules out
 A proof that an element dies in every matrix model can't consist only of steps that hold in every finite von Neumann algebra with a faithful normal trace. These tools are not enough by themselves:
 - no projection is equivalent to a proper part of itself, in all matrix sizes;
-- a faithful trace, and the comparison of projections by their trace;
+- a faithful trace, and the comparison of projections by their trace (this comparison needs a factor; if `L(G)` is not one, take `L(G * Z)`, which is a factor for every nontrivial `G` and contains `G` too);
 - functional calculus, logarithms of unitaries, the Fuglede-Kadison determinant.
 
 Some step must be true for matrices and false in `L(G)`. Examples of such facts:

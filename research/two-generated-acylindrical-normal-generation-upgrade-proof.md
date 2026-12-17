@@ -199,11 +199,13 @@ We apply (MO) to `Q = A *_C B` with `C=C_1=C_2`.
   `β_L>=0` (Claim 2, and its mirror for the last block).  Then
 
   ```text
-  g v g^{-1} = b a b^{1+α_1} a^{ε_1} ... a^{ε_L} b^{β_L+1} a^{-1} b^{-1}.
+  g v g^{-1} = b a b^{1+α_1} a^{ε_1} ... a^{ε_L} b^{β_L-1} a^{-1} b^{-1}.
   ```
 
-  If `α_1 != -1`, this word is reduced.  If `α_1=-1`, then `g_1=y_1` and
-  `ε_1=+1`, so it begins `b a a`.  In either case the reduced form begins
+  If `α_1 != -1` and `β_L != 1`, this word is reduced.  If `α_1=-1`, then
+  `g_1=y_1` and `ε_1=+1`, so it begins `b a a`.  If `β_L=1`, then
+  `g_L=y_1^{-1}` and `ε_L=-1`, so it ends `a^{-1} a^{-1} b^{-1}`.  So nothing
+  cancels.  In either case the reduced form begins
   with `b`.  Every nontrivial element of `C_2` begins with `a^{±1}` or
   `b^{-1}`, so `C_2 cap g C_2 g^{-1} = 1`.  Both subgroups lie in `B`, which
   embeds in `Q`, so the same holds in `Q`.  The script finds the same witness

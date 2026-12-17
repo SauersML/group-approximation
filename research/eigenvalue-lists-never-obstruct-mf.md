@@ -2,7 +2,7 @@
 rg: 2
 id: eigenvalue-lists-never-obstruct-mf
 kind: claim
-title: "In every group one can give each element a list of eigenvalues so that every single relation is solved by unitary matrices with these lists"
+title: "In every group one can give each element a list of eigenvalues so that every single relation is solved, up to any given error, by unitary matrices with these lists, one for each occurrence"
 ---
 
 **Theorem.** Let `G` be a group, `F` a finite subset, `R` a finite set of relations `g_1 g_2 ... g_k = 1` that hold in `G`, with all `g_i` in `F` (the length `k` may vary), and `e > 0`. Then there are `n` and for each `g` in `F` a list `L(g)` of `n` complex numbers of absolute value 1 such that:
@@ -15,11 +15,12 @@ title: "In every group one can give each element a list of eigenvalues so that e
 
 In general the matrices in 3 are different ones for each relation. By 4 something can go wrong only if the shared matrices form a cycle: a relation that contains an element twice, two relations that share two elements, and so on.
 
-**What it is for.** One could hope to prove that a group is not MF by a chain of inequalities between eigenvalues, such as those of Weyl, Ky Fan and Horn or their versions for products of unitary matrices, which closes up to a strict inequality `x < x`. Each such inequality is a statement about the lists of the factors of one relation. By 3 and continuity the lists `L(g)` satisfy all of them, up to an error that tends to 0 with `e`. So no chain of them, of any length, contradicts itself, for any group.
+**What it is for.** One could hope to prove that a group is not MF by a chain of inequalities between eigenvalues, such as those of Weyl, Ky Fan and Horn or their versions for products of unitary matrices, which closes up to a strict inequality `x < x`. Each such inequality is a statement about the lists of the factors of one relation. Suppose that an argument uses only facts about these lists that hold for all unitary matrices whose product is within `d` of 1. Take `e = d` in part 3. Then the lists `L(g)` satisfy every such fact exactly as it is stated. So no chain of them, of any length, contradicts itself, for any group.
 
 **What it does not cover.**
 - Arguments about the position of eigenvectors around a cycle of relations that share matrices.
-- Eigenvalues of sums such as `u_g + u_h`.
+- Constraints on the lists that come from one matrix occurring twice in the same relation. Part 3 gives each occurrence its own matrix.
+- Eigenvalues of sums such as `u_g + u_h`. For hyperlinear groups see `matrix-law-statements-hold-in-hyperlinear-groups`.
 - Interlacing for corners `P u_g P` with a projection `P` that is tied to several elements.
 
-**Status.** Proof in `eigenvalue-lists-never-obstruct-mf-proof`, by an AI agent, read line by line by a second one. No human expert has read it. We do not claim that the statement is new.
+**Status.** Proof in `eigenvalue-lists-never-obstruct-mf-proof`, by an AI agent, read line by line by four others, two of whom had worked on the same idea. No human expert has read it. We do not claim that the statement is new.

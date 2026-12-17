@@ -50,7 +50,7 @@ Families over all smooth manifolds `X` replace simplices. A path is then a famil
 
 ## What it does not say
 
-- For the definitions of Calaque and Scheimbauer the theorem covers the framed one (9.10), and the plain one (5.6) without its condition (2b), or with (2b) read as "a trivial bundle outside the simplex", which then holds by itself (their Remark 5.9; one of the readers checked that it does not need (2b)). If (2b) means "constant outside the simplex", nothing is proved here.
+- For the definitions of Calaque and Scheimbauer the theorem covers the framed one (9.10), and the plain one (5.6) without its condition (2b), or with (2b) read as "a trivial bundle outside the simplex", which then holds by itself (their Remark 5.9; two of the readers checked that it does not need (2b)). If (2b) means "constant outside the simplex", nothing is proved here.
 - They also ask that `M` is bounded, and the definition above does not. This makes no difference: Step 0 of the proof moves every family into a smaller box whose closure lies in the old one, so by properness the result is bounded, locally in `X`, and bounded families stay bounded on the way. So the levels with and without this condition are equivalent. If one bound over the whole simplex is meant, use section 5.1 of the text on cut points and intervals. The condition has to be removed before gluing: gluing a path of bounded bordisms can give an unbounded one.
 - Nothing about the cobordism hypothesis itself, see `cobordism-hypothesis`.
 - Nothing about completeness of the Segal space. For large `n` it is not complete, and one passes to the completion.

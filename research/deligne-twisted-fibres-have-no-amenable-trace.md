@@ -35,8 +35,10 @@ than Connes-embeddable traces.
 The direct compression fence is
 `deligne-fixed-projective-representation-folner-compression-no-go`.
 
-There is also a completely Property-`(T)`-free proof:
-`deligne-twisted-no-amenable-trace-via-character-rigidity` tensors an
-amenable full-central-character trace with its conjugate, cancels the
-Maslov multiplier, and would make the canonical trace of the nonamenable
-group `PSp_4(Z)` amenable.
+This claim now rests only on the proof with property (T) given above,
+`deligne-twisted-no-amenable-trace-proof`.  A proof without property (T) is
+missing.  The route
+`deligne-twisted-no-amenable-trace-via-character-rigidity` was meant to be one.
+It is withdrawn: its last step takes the canonical trace of the full group
+C-star algebra of `PSp_4(Z)` to be nonamenable, but by
+`psp4z-trace-is-amenable-on-the-full-algebra` it is amenable.

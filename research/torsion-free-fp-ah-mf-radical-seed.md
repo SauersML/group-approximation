@@ -9,7 +9,12 @@ distinct_from:
   map-matricial-stability-non-mf: that gives a sufficient abstract stability criterion; this asks for a concrete finitely presented acylindrically hyperbolic group and a proved marked MF-radical element.
 ---
 
-**OPEN INTRINSIC SEED.**  Construct a finitely presented, torsion-free,
+**ANSWERED: yes** (noticed on 17 December 2026), by
+`intrinsic-mf-radical-seed-via-bi-orderable-group`. The group found there is
+even equal to its MF radical. Whether Higman's group is an example is not
+settled by this. AI proof, AI review, no human expert.
+
+**The question.**  Construct a finitely presented, torsion-free,
 acylindrically hyperbolic group `E` and a nonidentity element `d in E` such
 that
 
@@ -29,6 +34,8 @@ matricial stability); exact finite-dimensional sterility alone does not imply
 identified stability obstruction.
 
 ## Attempts
+
+Written before the answer was noticed. "Open" below means open at that date.
 
 - **2026-09-20: congruence carriers over separated rings, including the
   integral Leavitt level-4 carriers.  The class is DEAD; the target stays

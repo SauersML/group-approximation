@@ -12,7 +12,11 @@ artifacts:
   - experiments/amalgam-two-generation-2026-09-17/check_amalgam.py
 ---
 
-**OPEN RESIDUAL ROUTER.**  Let `P` be a finitely presented torsion-free group
+**ANSWERED: yes**, by
+`two-generated-acylindrical-normal-generation-upgrade-proof`; see also the first
+entry under Attempts.
+
+**The question.**  Let `P` be a finitely presented torsion-free group
 and `1!=p in P` with `normalClosure_P(p)=P`.  Construct in-repository (no
 cited small-cancellation theorem as a premise) a homomorphism `g:P->Q` such
 that `Q` is two-generated, finitely presented, torsion-free and acylindrically
