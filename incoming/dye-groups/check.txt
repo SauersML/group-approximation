@@ -1,0 +1,5 @@
+# dye-groups, 2026-12-17 01:11: No quantitative Dye theorem for groups with odometer orbits
+GroupApproximation.Dye.WordLength NoQuantitativeDye.len_eq_natAbs
+GroupApproximation.Dye.Loss NoQuantitativeDye.TailEquivalent.trans NoQuantitativeDye.exists_tail_of_actions
+GroupApproximation.Dye.Lift NoQuantitativeDye.isFreeErgodic_lift NoQuantitativeDye.tailEquivalent_lift
+GroupApproximation.Dye.OdometerOrbits NoQuantitativeDye.actionsIntegrablyOrbitEquivalent_powers NoQuantitativeDye.noRateForGroupsWithOdometerOrbits
