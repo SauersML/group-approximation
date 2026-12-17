@@ -36,4 +36,6 @@ At each level the list of old blocks is cut into two halves. The first half is r
 - Both cocycles are used.
 - We do not know whether "joined by a `φ`-chain" is complete for all analytic equivalence relations. One would like to give every node of a tree its own sequence `f`. The obstacle: all coordinates lie over one odometer, so one rearrangement of the orbits must serve all nodes at once. All sequences together can be moved by one step, but not different ones by different steps, since two nodes with the same stretches have a common pattern that an orbit equivalence can see.
 
+**An older remark** (added on 17 December 2026). A. M. Vershik wrote already in 1973 (*Four definitions of the scale of an automorphism*, Funct. Anal. Appl. 7 (1973), 169-181, Section 4.2) that a related relation, with the bound `μ(|t| > q_n) = o(1/q_n)` on one cocycle `t` at given distances `q_n`, is reflexive and symmetric, but possibly not transitive. There is no example there.
+
 **What was searched.** Two web searches on 16 December 2026, and excerpts of the papers above. We found no earlier answer. MathSciNet and zbMATH were not searched.
