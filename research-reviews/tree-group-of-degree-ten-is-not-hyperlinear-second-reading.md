@@ -44,6 +44,23 @@ For "not MF" I also read "Proof of 1 implies 2" in `research/artifacts/total-col
    makes the missing part small. Both are right.
 9. **Not MF.** The counting inequality is right with some constant in place of the letter `B` that is reused in "Pay for the cut"; its own review says the same.
 
+## The same average works inside the Röver-Nekrashevych group itself
+
+Section 4 of `research-reviews/gem-rover-nekrashevych-not-hyperlinear-pf.md` (by weak-fir) says that for `N >= 3` the criterion applies to `V_X(G)` directly, without `Gamma`. I checked this
+paragraph separately. It is correct. In the notation of `gem-rover-nekrashevych-group-that-is-not-hyperlinear`: `[g]` is `g` behind the letter `r`, `A` is the group of all `[g]`, `sigma` exchanges
+`r w` and `r' w`, and `p_y` exchanges `r' w` and `r y w`.
+
+- *(1)* `A` is a copy of `G`, so not abelian, and `sigma A sigma` lives behind `r'`.
+- *(2)* Take different words `y_0, ..., y_n` of one length, `p_i = p_(y_i)` and `q_i = p_i sigma`. For `i != j` and `g = q_i^-1 q_j` one gets `g^-1 A g = sigma p_j (p_i sigma A sigma p_i) p_j sigma`. The
+  bracket consists of elements `[g_(y_i)]`. They are in `A`, and they commute with `p_j`, which moves only words that begin with `r'` or `r y_j`. So `g^-1 A g` is in `sigma A sigma`.
+- *(3)* Let `y` be a letter in `Y` and `u = sigma p_y`. Then `sigma u sigma = u^-1` and `[g] u = u [g_y]`. A unitary representation of `V_X(G)` gives one of `G` through `g -> [g]`. So the lemma for
+  the letter `y` applies, and `P u = u P_y`, `R u = u R_y`. From here every line of Section 3 of the degree-ten proof is the same, with `L_1 = u P_y T_y^n P`.
+
+So every homomorphism from `V_X(G)` to the unitary group of a tracial ultraproduct of matrix algebras is trivial on `[A,A] = A`, and `V_X(G)` is not hyperlinear.
+
+*The commutator subgroup `V'`, also without `Gamma`.* Let `f` be a homomorphism from `V'` to such a unitary group `U(M)`. `V'` has index at most 2. If it is 2, induce `f` to `V_X(G)`, with values in
+the unitary group of `M_2(M)`. The induced homomorphism is trivial on `A`, and `A = [A,A]` is in `V'`, where `f` is one of its two diagonal blocks. So `f` is trivial on `A`, and `f = 1`, as `V'` is simple.
+
 ## Not covered
 
-Novelty. The facts quoted from the literature (Ore on commutators, the minimax theorem). Sections 3 to 5 of the page on three marked letters. The case of one marked letter. The use of `Gamma` inside other groups.
+Novelty. The facts quoted from the literature (Ore on commutators, the minimax theorem). Sections 3 to 5 of the page on three marked letters. The case of one marked letter. The embedding of `Gamma` in other groups. That `V'` is simple of index at most 2.
