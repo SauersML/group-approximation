@@ -10,8 +10,8 @@ set_option linter.unusedSectionVars false
 
 The hyperbolic spaces over the real numbers, the complex numbers and the quaternions have Gromov's
 four-point condition (`fourPoint_hyp`). For points of the ball put `N(x,y) = ‖1 - hdot x y‖`. Then
-`N(x,z) ≤ 6 max (N(x,y)) (N(y,z))`, and `cosh d(x,z) = N(x,z) cosh d(0,x) cosh d(0,z)`; this is the
-condition for four points of which one is the centre, and the group moves every point to the centre.
+`N(x,z) ≤ 6 max (N(x,y)) (N(y,z))`, and `cosh d(x,z) = N(x,z) cosh d(0,x) cosh d(0,z)`; this gives
+the condition for four points of which one is the centre, and the group moves every point there.
 With `isHyperbolicGroup_of_action` it follows that a torsion-free cocompact lattice is a
 hyperbolic group (`isHyperbolicGroup_of_isUniformLattice`). That the lattice has no torsion is part
 of `IsUniformLattice`; the proof doesn't need it.
