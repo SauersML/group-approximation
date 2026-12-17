@@ -12,6 +12,8 @@ distinct_from:
 
 **Statement.** Let `N` be a normal subgroup of `E`. If `N` and `E/N` are weakly sofic, then so is `E`.
 
+**What is elementary and what is not.** For a sofic quotient, and for a quotient that is linear sofic over finite fields, the proof is elementary and self-contained: `gem-weakly-sofic-by-cover-sofic-is-weakly-sofic`. Only the step to an arbitrary weakly sofic quotient uses more, namely `every-weakly-sofic-group-is-in-class-s`, and through it the theorem of Nikolov--Segal and the classification of finite simple groups.
+
 **Consequences.**
 
 1. *Wreath products.* For all weakly sofic `A` and `G` and every action of `G` on a set `I`, the groups `A^I x| G` and their subgroups, the restricted wreath products, are weakly sofic. So are the free and the graph wreath products, whose kernels are free and graph products of copies of `A`. No condition on the action is needed.
@@ -21,8 +23,6 @@ distinct_from:
 
 **Weakly sofic groups by finite shuffles.** A group is weakly sofic if and only if it is cover-sofic, in the sense of `gem-weakly-sofic-by-cover-sofic-is-weakly-sofic`. So weak soficity is soficity with another ruler for the bad places: a set is small if a few shifted copies of it never cover everything.
 
-**What it rests on.** `gem-weakly-sofic-by-cover-sofic-is-weakly-sofic` and `every-weakly-sofic-group-is-in-class-s`, which uses the theorem of Nikolov--Segal and so the classification of finite simple groups.
-
 **What was open.** `residually-solvable-by-weakly-sofic-is-weakly-sofic` records this as not decided. We found no earlier answer in general web searches on 2026-12-17; MathSciNet and zbMATH were not searched.
 
-**Status of the checking.** The step from cover-sofic quotients was read by two agents. One of them also read consequences 1 to 4, and neither re-read the proof of `every-weakly-sofic-group-is-in-class-s`, which has its own review. No human mathematician has read it.
+**Status of the checking.** For the step from cover-sofic quotients: three agents read the proof and found no mistake, two of them without knowing of each other's verdict; afterwards only wording was changed, as listed in the proof. No human mathematician has read it. That text is in `research/artifacts/drafts-1217/gem-weakly-sofic-by-cover-sofic-is-weakly-sofic-pf-draft.md` until its review file is on main. None of the readers read the proof of `every-weakly-sofic-group-is-in-class-s` again; it has its own review.
