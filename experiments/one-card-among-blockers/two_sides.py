@@ -18,8 +18,8 @@ from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.environ.get("OUT") or tempfile.mkdtemp()
 COLUMNS = "u sample t s H D D12 D10 D8 D6 D4 top10 top6 leaf".split()
-LONG, SHORT = (5, 65, 5), (3, 63, 3)                                    # s, tmax, every
-CASES = [(0.05, LONG), (0.075, LONG), (0.1, LONG), (0.13, LONG), (0.2, SHORT), (0.3, SHORT), (1, SHORT)]
+LONG, SHORT, TEST = (5, 65, 5), (3, 63, 3), (10, 60, 10)                # s, tmax, every
+CASES = [(0.05, LONG), (0.075, LONG), (0.1, LONG), (0.13, LONG), (0.2, SHORT), (0.3, SHORT), (1, TEST)]
 
 
 def part(exe, case, depth, samples, seed, deadline):
@@ -82,7 +82,7 @@ def main():
                 print(f"{n} of {len(jobs)} parts, {time.time() - start:.0f} s", flush=True)
     left = len(jobs) - sum(map(len, got.values()))
     print(f"parts not started because of the time limit: {left}")
-    print(f"Exact for u = 1: log(2)/3 = {math.log(2) / 3:.5f}. Upper side of h(u): slope of H, D/s. Lower side for large t: D12/s, D10/s, D8/s.")
+    print(f"Exact for u = 1: log(2)/3 = {math.log(2) / 3:.5f}. Upper side of h(u): slope of H, D/s. Lower side: D12/s, D10/s, D8/s, only where three times t, at least 10 apart, agree.")
     for case in CASES:
         if got[case]:
             table(case, got[case])
