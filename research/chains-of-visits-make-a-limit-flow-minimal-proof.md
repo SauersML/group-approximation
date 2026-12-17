@@ -38,6 +38,19 @@ of `p`. This holds for every start and every `p`, and it tends to 0 along the `n
 
 Let `b_1, ..., b_B` be the boxes of `P_n`. Since every box is visited by some box of the next level, there is for each `j` a box of `P_(n+j-1)` from which `b_j` can be reached by a chain; for `j = 1` it is `b_1` itself. Let the hub of `P_(n+j)` visit the hub of `P_(n+j-1)` and this box. Then the hub of `P_(n+B)` reaches all of `P_n`, and every box of `P_(n+B+1)` visits this hub. So (V3) holds for `n` with `m = n+B+1`. Start again with `m` in place of `n`. QED
 
-## 4. Nets
+## 4. Partners
+
+Fix a target `t` in `P_n`. For a box `X` of a level `j > n` let `d(X)` be the smallest distance, in the graph of (ii) on `P_n`, from `t` to a box of `P_n` that `X` reaches by a chain. It is finite by (i) and (ii).
+
+**For every `Y` in `P_j`, `j > n`, with `d(Y) > 0` there is `Y'` in `P_j` that visits a common box with `Y` and has `d(Y') < d(Y)`.** *Proof by induction on `j`.*
+
+- `j = n+1`: let `b` be a box visited by `Y` that is nearest to `t`. By (ii) some box `Y'` of `P_(n+1)` visits both `b` and the next box on a shortest way from `b` to `t`.
+- From `j` to `j+1`: `Y` visits some `Z` in `P_j` with `d(Z) = d(Y)`. There is `Z'` in `P_j` that visits a common box with `Z` and has `d(Z') < d(Z)`. By (iv) some `Y'` in `P_(j+1)` visits both `Z` and `Z'`. So `Z` is visited by `Y` and by `Y'`, and `d(Y') <= d(Z') < d(Y)`.
+
+Choose `p(Y) = Y'` for these `Y`. Every box `X` of the next level visits some `Y`, and by (iii) also `p(Y)`. So `d(X) < d(Y)` if `d(Y) > 0`, and `d(X) = 0` otherwise. The largest value of `d` therefore falls from level to level until it is 0. Then every box reaches `t`, and by (i) this stays true at all later levels.
+
+Now take the boxes of `P_n` as targets one after the other. For a later target, start at the level already reached, and take as target there a box that reaches it; there is one by (i). After finitely many levels every box reaches every box of `P_n`. So (V3) holds for this `n`. Start again from there. QED
+
+## 5. Nets
 
 `G_(n-1)` is fixed, so it is enough to find the points for `g_n`. Outside the boxes `g_n` is the identity. In a box take all points `(r, f, s)` with `r`, `f` and `s` in fine finite nets. At a fixed height `s` the device acts as `p_s R`. Here `R` turns each circle `r = const` by an angle that depends on `r`, `s` and `N_n`, and `p_s` is the isotopy that moves the support of `v`; during the turning `p_s` is the identity, and after the turning back `R` is. A turned net on a circle is a net of the circle, so the image under `R` is again a net of the disc, equally fine. `p_s` has a Lipschitz constant that does not depend on `N_n`: the disc that is shrunk is scaled down, and the ring around it is stretched by a bounded factor. During the turning back the points in the small disc are within `2/N_n` of each other, and nothing changes outside. So the image is a net of the disc in each case, coarser at most by a bounded factor. QED

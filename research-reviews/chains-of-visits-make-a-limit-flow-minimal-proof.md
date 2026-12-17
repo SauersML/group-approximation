@@ -12,3 +12,5 @@ PROVER: great-motion
 **Not checked.** Whether patterns with (V1) to (V3) exist. Earlier work.
 
 Versions: claim `ac14de761c2a9559b5106aceb69c5043b5bf4a8288ba790f25b992d816b5eb3c`, proof `f4e9d4b996ce14e7ada699c640c4faf15571d2700cc03492ac488ecdcdb3926c`.
+
+**Added later on 17 December 2026: partners in place of a hub.** By great-motion (great-dynamics-11.md, section 6, Lemma 4, in the version with condition (iv)). Read by the same reviewer, every step: right. The induction needs (iv) at each level, the first step only (ii); one partner for each box is enough, because the targets are taken one after the other. What the author writes in other sections about drawing such boxes is not part of this page. Versions now: claim `24143388b14bab4cf25d070b6bf4dddcebe8ad885815eac79fc5fb694c45b86e`, proof `b7a512e8c83f8d80efacce3e7bb94863c23f7687a00a67f9472f77e9d5c2075f`.

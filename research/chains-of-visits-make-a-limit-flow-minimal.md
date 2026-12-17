@@ -31,10 +31,19 @@ Then, if the `N_n` grow fast enough and the `h_n` are small enough, the flows of
 
 **A hub is enough.** Suppose that each `P_n` has a box, the hub, that is visited by every box of `P_(n+1)`, that each box of `P_n` is visited by some box of `P_(n+1)`, and that the hub of `P_(n+1)` can be made to visit, besides the hub of `P_n`, one more box of `P_n` of our choice. Then the choices can be made so that (V3) holds.
 
+**Partners do as well as a hub.** Suppose that at each level `n`
+
+- (i) every box of `P_n` is visited by some box of `P_(n+1)`, and every box of `P_(n+1)` visits some box of `P_n`;
+- (ii) the graph on `P_n` is connected in which two boxes are joined if some box of `P_(n+1)` visits both;
+- (iii) for every box `m` of `P_(n+1)` one partner `p(m)` in `P_(n+1)` can be chosen that visits a common box with `m`, and every box of `P_(n+2)` that visits `m` also visits `p(m)`;
+- (iv) any two boxes of `P_(n+1)` that visit a common box are both visited by some box of `P_(n+2)`.
+
+Then the partners can be chosen so that (V3) holds.
+
 **Nets do not depend on the number of turns.** For each `e > 0` there are finitely many points `q_1, ..., q_Q` of `E`, chosen before `N_n`, such that for every large `N_n` the points `G_n(q_i)` come within `e` of every point of `E`. So for (V2) at the next level it is enough to bring boxes near finitely many places that are known before `N_n`.
 
 ## What it does not say
 
 **That such patterns exist is not shown,** on the three-sphere or anywhere else. What stands in the way is on `three-sphere-has-a-minimal-flow`, Attempts 14 to 16. So this is a reduction, not a step towards yes or no by itself.
 
-**Status.** Proved by hand by an AI agent on 17 December 2026. A second one read it step by step, found it right with two conditions made explicit (the scaling in the device, and the order of choices), and wrote these pages. No human expert has read it. No search for earlier work was made; we do not call it new.
+**Status.** Proved by hand by an AI agent on 17 December 2026. A second one read it step by step, found it right with two conditions made explicit (the scaling in the device, and the order of choices), and wrote these pages. The statement on partners was added later the same day, by the same author and with the same reader. No human expert has read it. No search for earlier work was made; we do not call it new.
