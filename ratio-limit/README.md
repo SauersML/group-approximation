@@ -78,10 +78,12 @@ The proof shows that such a pair exists; it does not name one.
   Cameron Rogers, [2019](https://arxiv.org/abs/1605.04065)).
 * The ratio of the chances for one place at two consecutive times always converges, for irreducible aperiodic walks on groups
   (P. Gerl, 1978; see W. Woess, [2022](https://arxiv.org/abs/2209.00319)).
-* Outside of groups such a failure was known: for a Markov chain (F. J. Dyson, 1960, in K. L. Chung's book), for a graph
-  with weights (Gady Kozma, [2014](https://arxiv.org/abs/1111.4593)), and for the heat kernel of a surface with two ends
-  (B. Li, [2026](https://arxiv.org/abs/2611.39394)). Kozma and Li both start from a conjecture of E. B. Davies (1997) on
-  heat kernels of manifolds. The idea of two halves that take turns is Kozma's.
+* Outside of groups such a failure was known: for a Markov chain (F. J. Dyson, 1960, in K. L. Chung's book), for a chain
+  on the integers that can be stopped for good at 0 (H. Kesten, 1995; known to us through the thesis of Termeh Kousha,
+  [2007](https://ruor.uottawa.ca/handle/10393/27467)), for a graph with weights (Gady Kozma,
+  [2014](https://arxiv.org/abs/1111.4593)), and for the heat kernel of a surface with two ends (B. Li,
+  [2026](https://arxiv.org/abs/2611.39394)). Kozma and Li both start from a conjecture of E. B. Davies (1997) on heat
+  kernels of manifolds. The idea of two halves that take turns is in Kesten's example and in Kozma's graph.
 * P. Wu and Q. Peng ([2026](https://doi.org/10.5281/zenodo.24746416)) found oscillating ratios for powers of an element of a
   real group algebra, with a negative coefficient, so not for a random walk.
 
@@ -91,9 +93,9 @@ The construction of the groups `F/N` is a known one. J. Brieussel ([2015](https:
 generators of a dihedral lamp group at places far apart, so that small balls do not see that they fail to commute, and
 joined infinitely many such groups in one *diagonal product*. J. Brieussel and T. Zheng
 ([2021](https://arxiv.org/abs/1510.08040)) did this with many other lamp groups and prescribed in this way, within wide
-limits, how fast the return probabilities decay. Both papers say that this is reminiscent of groups of A. Erschler
-(2006) and of M. Kassabov and I. Pak ([2013](https://arxiv.org/abs/1108.0262)). In step 2 the passage from `N` to
-`N ∩ ker φ_k` is such a diagonal product, with lamps in `SL₂(ℤ)`.
+limits, how fast the return probabilities decay. Both papers compare this with earlier work of A. Erschler (2006) and of
+M. Kassabov and I. Pak ([2013](https://arxiv.org/abs/1108.0262)). In step 2 the passage from `N` to `N ∩ ker φ_k` is
+such a diagonal product, with lamps in `SL₂(ℤ)`.
 
 The space of normal subgroups goes back to C. Chabauty (1950), M. Gromov (1981) and R. I. Grigorchuk (1984). The pattern
 of steps 2 to 4 is that of M. G. Benli, R. Grigorchuk and Y. Vorobets ([2014](https://arxiv.org/abs/1303.1560)): two
@@ -104,14 +106,22 @@ groups. Here the pattern is used for pairs of groups.
 The recursion for walks on free products is of the kind that D. I. Cartwright and P. M. Soardi, W. Woess, D. Voiculescu
 and J. C. McLaughlin found around 1986. That a walk on a free product can inherit the decay of one factor was found by
 D. I. Cartwright (1989) for `ℤᵈ * ℤᵈ` with `d ≥ 5`. E. Candellero and L. A. Gilch
-([2012](https://arxiv.org/abs/0909.1893)) described how the weights of the factors decide which law holds, and M.
-Dussaule, M. Peigné and S. Tapie ([2024](https://arxiv.org/abs/2303.05818)) studied walks at a critical weight. Here the
-weights are balanced too, in the ratio given above.
+([2012](https://arxiv.org/abs/0909.1893)) described how the weights of the factors decide which law holds. At a critical
+weight still other laws can hold, as M. Dussaule, M. Peigné and S. Tapie ([2024](https://arxiv.org/abs/2303.05818))
+showed. Here the weights are balanced too, in the ratio given above.
 
 That exponential decay of the return probabilities separates amenable from non-amenable groups is a theorem of H. Kesten
 (1959); we prove the two cases that we need. The ping-pong argument goes back to F. Klein (1883). The strong ratio limit
 property itself is older than the question: K. L. Chung and P. Erdős (1951), S. Orey (1961), H. Kesten (1963), W. E.
 Pruitt (1965).
+
+The property is meant here as Dor-On defines it: for all `x, y, z` the quotient `P^m_{x,y} / P^m_{z,y}` converges, and
+the limit may depend on `y`. The older definitions of Orey (1961) and Pruitt (1965), quoted by E. A. van Doorn
+([2017](https://www.maths.dur.ac.uk/lms/108/talks/1256vdoo.pdf), slide 3), also ask that the limits are products of a
+function of the starting point and one of the end point. A symmetric walk with finitely many kinds of steps on a
+non-amenable group never satisfies that: the limits `h(x)` of `P^m_{1,x} / P^m_{1,1}` would satisfy `h(xy) = h(x)h(y)`
+and `h(x) = h(x⁻¹)`, so all of them would be 1, and the return probabilities could not decay exponentially. So for these
+walks only Dor-On's form is a question.
 
 We opened the works that are linked here. The others we know only through later papers. We claim no approval by anybody cited
 here.
