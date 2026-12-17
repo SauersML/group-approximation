@@ -223,6 +223,19 @@ sources:
       (Theorem 3). Here the conjugator has to lie in the given group. Groups Geom.
       Dyn. 7 (2013), 323-355; read on arXiv, version 2. Not used in the proof.
 
+  - title: >-
+      Automaton Semigroups and Groups: On the Undecidability of Problems Related to
+      Freeness and Finiteness
+    authors: [Daniele D'Angeli, Emanuele Rodaro, Jan Philipp Wächter]
+    year: "2020"
+    type: paper
+    id: https://arxiv.org/abs/1712.07408
+    location: "Israel J. Math. 237 (2020); arXiv version 3, Section 1"
+    relationship: background
+    note: >-
+      Refers in Section 1 to arXiv:1011.2227 for the contracting case. Not used in the
+      proof.
+
   - title: Contracting Self-similar Groups in Group-Based Cryptography
     authors: [Delaram Kahrobaei, Arsalan Akram Malik, Dmytro Savchuk]
     year: "2024"
