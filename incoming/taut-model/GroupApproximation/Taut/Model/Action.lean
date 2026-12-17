@@ -95,10 +95,10 @@ instance : SecondCountableTopology (hypGroup K n) := by
   haveI : SecondCountableTopology (Matrix (Fin (n + 1)) (Fin (n + 1)) K) :=
     inferInstanceAs (SecondCountableTopology (Fin (n + 1) → Fin (n + 1) → K))
   haveI : SecondCountableTopology (Matrix (Fin (n + 1)) (Fin (n + 1)) K)ᵐᵒᵖ :=
-    MulOpposite.opHomeomorph.secondCountableTopology
+    MulOpposite.opHomeomorph.symm.secondCountableTopology
   haveI : SecondCountableTopology (Matrix (Fin (n + 1)) (Fin (n + 1)) K)ˣ :=
     Units.isEmbedding_embedProduct.secondCountableTopology
-  infer_instance
+  exact Topology.IsEmbedding.subtypeVal.secondCountableTopology
 
 /-! ## Smoothness -/
 
@@ -122,13 +122,13 @@ noncomputable def rmulB : V K n →L[ℝ] K →L[ℝ] V K n :=
         simp [add_mul])
       (fun r x c => by
         ext i
-        simp)
+        simp [smul_mul_assoc])
       (fun x c d => by
         ext i
         simp [mul_add])
       (fun r x c => by
         ext i
-        simp)) 1 fun x c => by
+        simp [mul_smul_comm])) 1 fun x c => by
           rw [LinearMap.mk₂_apply, one_mul, norm_rmul]
 
 @[simp] theorem rmulB_apply (x : V K n) (c : K) : rmulB x c = rmul x c := by
@@ -157,14 +157,18 @@ theorem frac_eq (g : hypGroup K n) {x : V K n} (hx : den g x ≠ 0) :
 theorem contDiffAt_frac (g : hypGroup K n) {m : WithTop ℕ∞} {x : V K n} (hx : den g x ≠ 0) :
     ContDiffAt ℝ m (frac g) x := by
   have hd : ContDiff ℝ m (den g) := contDiff_fst.comp (contDiff_affAct g)
+  have h1 : ContDiff ℝ m fun x : V K n => rmulB (affAct g x).2 :=
+    (rmulB (K := K) (n := n)).contDiff.comp (contDiff_snd.comp (contDiff_affAct g))
+  have h2 : ContDiff ℝ m fun x : V K n => starCLM (den g x) :=
+    (starCLM (K := K)).contDiff.comp hd
   have hs : ContDiff ℝ m fun x : V K n => rmulB (affAct g x).2 (starCLM (den g x)) :=
-    rmulB.isBoundedBilinearMap.contDiff.comp
-      ((contDiff_snd.comp (contDiff_affAct g)).prodMk (starCLM.contDiff.comp hd))
+    h1.clm_apply h2
   have hn : ContDiffAt ℝ m (fun x : V K n => (‖den g x‖ ^ 2)⁻¹) x :=
     (hd.norm_sq ℝ).contDiffAt.inv (pow_ne_zero 2 (norm_ne_zero_iff.2 hx))
   refine (hn.smul hs.contDiffAt).congr_of_eventuallyEq ?_
   have ho : ∀ᶠ y in nhds x, den g y ≠ 0 := hd.continuous.continuousAt.eventually_ne hx
   filter_upwards [ho] with y hy
+  change frac g y = (‖den g y‖ ^ 2)⁻¹ • rmulB (affAct g y).2 (starCLM (den g y))
   rw [frac_eq g hy, rmulB_apply, starCLM_apply]
 
 /-- Each element of the group acts by a smooth map, on a neighbourhood of the closed ball. -/

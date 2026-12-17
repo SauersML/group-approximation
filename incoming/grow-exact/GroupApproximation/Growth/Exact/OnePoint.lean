@@ -130,7 +130,6 @@ theorem Bump.neg (hf : Bump K L f) : Bump K L fun z ↦ -f z where
 
 theorem bump_zero (hL : 0 < L) : Bump (ι := ι) K L fun _ ↦ 0 where
   lip x y := by
-    change |(0 : ℝ) - 0| ≤ _
     rw [sub_self, abs_zero]
     exact mul_nonneg hL.le (Finset.sum_nonneg fun i _ ↦ abs_nonneg _)
   zero _ _ := rfl

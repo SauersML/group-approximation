@@ -159,7 +159,7 @@ theorem hasSum (hφ : Step φ) :
       change φ (⌊r⌋ : ℝ) - (Ici (0 : ℝ)).indicator 1 r = φ u - if 0 ≤ u then 1 else 0
       rw [h4]
       by_cases h5 : 0 ≤ u
-      · have h6 : r ∈ Ici (0 : ℝ) := mem_Ici.2 ((Int.cast_nonneg.2 h5).trans hr.1)
+      · have h6 : r ∈ Ici (0 : ℝ) := mem_Ici.2 ((Int.cast_nonneg h5).trans hr.1)
         rw [indicator_of_mem h6, if_pos h5, Pi.one_apply]
       · have h6 : r ∉ Ici (0 : ℝ) := fun h ↦ h5 (by
           rw [← h4]

@@ -1,4 +1,3 @@
-import Mathlib
 import GroupApproximation.ClusterExpansion.Gas
 import GroupApproximation.Ising.Grid
 import GroupApproximation.ClusterExpansion.LinkedSets

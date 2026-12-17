@@ -1,5 +1,10 @@
 import GroupApproximation.Growth.Sign.Duhamel
 import GroupApproximation.Growth.Sign.Space
+import Mathlib.Analysis.Calculus.FDeriv.Add
+import Mathlib.Analysis.Calculus.FDeriv.Comp
+import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+import Mathlib.Analysis.Calculus.FDeriv.Const
+import Mathlib.Analysis.Calculus.FDeriv.Linear
 
 /-!
 # The derivative of the mean of a product at several times

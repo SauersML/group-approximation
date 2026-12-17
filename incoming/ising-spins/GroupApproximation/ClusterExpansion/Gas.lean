@@ -1,4 +1,4 @@
-import Mathlib
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 
 /-!
 # The cluster expansion of a gas with a hard core, by Möbius inversion

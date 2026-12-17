@@ -13,8 +13,9 @@ one of its coordinates.
 * `ind_filling_eq`, `exists_surround`: a site of `V` lies inside a component of the boundary of `V`,
   and a path in `V` stays inside the same component.  The steps of a path go between sites of one
   unit square, diagonals included.
-* `notMem_of_not_joined`: if no path of minus spins leads from the outer minus region to a height in
-  `T`, then the interface alone has no minus spin there.  The same with plus.
+* `notMem_of_not_joined`: if no path of minus spins leads from a site where the boundary condition
+  is minus, too, to a height in `T`, then the interface alone has no minus spin there.  The same
+  with plus.
 * `exists_long_contour`: if such a path exists although the interface alone has no minus spin at the
   heights in `T`, then a contour crosses these heights.
 -/
@@ -290,7 +291,7 @@ theorem exists_surround (hd : 2 ≤ d) {V : Finset (Site d)} {x : Site d} (hx : 
 
 end Paths
 
-/-! ## 3. Paths of equal spins that come from outside -/
+/-! ## 3. Paths of equal spins from a site where the boundary condition agrees -/
 
 section Joined
 
@@ -319,10 +320,11 @@ theorem add_one_of_ne : ∀ a c : ZMod 2, a ≠ c → a + 1 = c := by decide
 theorem add_eq_one_of_ne : ∀ a b c : ZMod 2, a ≠ c → a + b = c → b = 1 := by decide
 
 open scoped Classical in
-/-- **An interface that reaches the heights in `T` forces a path from outside.**  Let `spins η U` be
-an interface without bubbles and `∂V` a set of contours far from it.  If the boundary condition is
-not `c` at the heights in `T`, and no path of spins `c` leads there from outside, then the interface
-alone leaves the spins at these heights as in the boundary condition. -/
+/-- **An interface that reaches the heights in `T` forces a path of equal spins.**  Let `spins η U`
+be an interface without bubbles and `∂V` a set of contours far from it.  If the boundary condition
+is not `c` at the heights in `T`, and no path of spins `c` leads there from a site where the
+boundary condition is `c`, too, then the interface alone leaves the spins at these heights as in the
+boundary condition. -/
 theorem notMem_of_not_joined (hd : 2 ≤ d) (k : Fin d) {η : Site d → ZMod 2}
     {U V : Finset (Site d)} {c : ZMod 2} {T : ℤ → Prop} (hU : NoBubble (bd (spins η U)))
     (hV : Far (bd (spins η U)) (bdry V)) (hη : ∀ x : Site d, T (x k) → η x ≠ c)
@@ -331,7 +333,7 @@ theorem notMem_of_not_joined (hd : 2 ≤ d) (k : Fin d) {η : Site d → ZMod 2}
   obtain ⟨σ, hσ⟩ : ∃ σ, σ = spins η (symmDiff U V) := ⟨_, rfl⟩
   have hσ' : σ = spins (spins η U) V := by rw [hσ, spins_spins]
   rw [← hσ] at hT
-  -- the spins `c` that are not joined to the outside
+  -- the spins `c` that are not joined to a site where the boundary condition is `c`, too
   obtain ⟨Q, hQ⟩ : ∃ Q : Finset (Site d), ∀ x, x ∈ Q ↔ σ x = c ∧ ¬ Joined η σ c x := by
     refine ⟨(symmDiff U V).filter fun x ↦ σ x = c ∧ ¬ Joined η σ c x, fun x ↦ ?_⟩
     rw [Finset.mem_filter]
@@ -420,8 +422,9 @@ theorem notMem_of_not_joined (hd : 2 ≤ d) (k : Fin d) {η : Site d → ZMod 2}
   have h₆ : (1 : ZMod 2) = 0 := by linear_combination h₃ - h₄ - (c + 1) * two_eq_zero
   exact one_ne h₆
 
-/-- **A path that comes from outside crosses the heights in `T` inside one contour**, if the
-interface alone leaves the spins there as in the boundary condition.  The contour has a plaquette at
+/-- **A path of spins `c` from a site where the boundary condition is `c`, too, crosses the heights
+in `T` inside one contour**, if the boundary condition is not `c` at these heights and the interface
+alone leaves the spins there as in the boundary condition.  The contour has a plaquette at
 the height of the end of the path and one at the height of a site `z` with a neighbour outside
 `T`. -/
 theorem exists_long_contour (hd : 2 ≤ d) (k : Fin d) {η : Site d → ZMod 2}

@@ -1,6 +1,9 @@
-# taut-simplex, 2026-12-17T19:33Z: Rigidity: a map with small minors, the centre of mass of an equivariant family of points
+# taut-simplex, 2026-12-17T20:14Z: Rigidity: an equivariant map with integrable minors for an integrable coupling (a centre of mass)
 GroupApproximation.Taut.Simplex.MinorBound GroupApproximation.Taut.Simplex.minorNorm_le_of_weights
-GroupApproximation.Taut.Simplex.Profile GroupApproximation.Taut.Simplex.Pairing.le_second_profile GroupApproximation.Taut.Simplex.Pairing.strictMono_slope
+GroupApproximation.Taut.Simplex.Profile GroupApproximation.Taut.Simplex.Pairing.le_second_profile
 GroupApproximation.Taut.Simplex.Energy GroupApproximation.Taut.Simplex.exists_local_solution
 GroupApproximation.Taut.Simplex.Centre GroupApproximation.Taut.Simplex.centre_act GroupApproximation.Taut.Simplex.continuousOn_centre
 GroupApproximation.Taut.Simplex.Estimate GroupApproximation.Taut.Simplex.nonempty_centreMap
+GroupApproximation.Taut.Simplex.Return GroupApproximation.Taut.Simplex.integrable_ret GroupApproximation.Taut.Simplex.ae_ret_smul
+GroupApproximation.Taut.Simplex.Model GroupApproximation.Taut.Simplex.isCocompactLattice_of_isUniformLattice
+GroupApproximation.Taut.Simplex.Hyp GroupApproximation.Taut.Simplex.exists_integrable_family

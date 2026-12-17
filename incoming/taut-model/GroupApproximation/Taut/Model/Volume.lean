@@ -41,7 +41,7 @@ noncomputable def rmulIso (u : K) (hu : ‖u‖ = 1) : V K n ≃ₗᵢ[ℝ] V K 
     simp [add_mul]
   map_smul' r x := by
     ext i
-    simp
+    simp [smul_mul_assoc]
   left_inv x := by
     have h : u ≠ 0 := norm_ne_zero_iff.1 (by rw [hu]; exact one_ne_zero)
     simp [rmul_rmul, mul_inv_cancel₀ h]
@@ -63,7 +63,8 @@ theorem volume_preimage_rmul {a : K} (ha : a ≠ 0) {s : Set (V K n)} (hs : Meas
     ext x
     have h2 : rmul (‖a‖⁻¹ • x) (‖a‖ • a⁻¹) = rmul x a⁻¹ := by
       ext i
-      simp [smul_smul, mul_inv_cancel₀ ha'.ne', inv_mul_cancel₀ ha'.ne']
+      rw [rmul_apply, rmul_apply, PiLp.smul_apply, smul_mul_assoc, mul_smul_comm, smul_smul,
+        inv_mul_cancel₀ ha'.ne', one_smul]
     change rmul x a⁻¹ ∈ s ↔ rmul (‖a‖⁻¹ • x) (‖a‖ • a⁻¹) ∈ s
     rw [h2]
   rw [h1, Measure.addHaar_preimage_smul volume (inv_ne_zero ha'.ne'),
@@ -94,7 +95,7 @@ theorem coneConst_ne_zero : coneConst K n ≠ 0 := by
     exact (ENNReal.ofReal_pos.2 (by positivity)).ne'
   refine lt_of_lt_of_le ?_ (measure_mono h1)
   rw [Measure.restrict_apply (measurableSet_singleton _).compl, Set.inter_comm,
-    ← Set.diff_eq, measure_diff_null (measure_singleton _)]
+    ← Set.sdiff_eq, measure_sdiff_null (measure_singleton _)]
   exact Metric.measure_ball_pos _ _ one_pos
 
 /-- The integral of `‖a‖ ^ N` over a ball of `K`, by scaling. -/
@@ -123,7 +124,7 @@ theorem lintegral_ball_pow {R : ℝ} (hR : 0 < R) :
     · have ha' : R • a ∉ Metric.ball (0 : K) R := by
         rw [mem_ball_zero_iff] at ha ⊢
         rw [norm_smul, Real.norm_of_nonneg hR.le]
-        push_neg at ha ⊢
+        rw [not_lt] at ha ⊢
         nlinarith
       rw [Set.indicator_of_notMem ha', Set.indicator_of_notMem ha]
   rw [h1, lintegral_smul_measure, lintegral_indicator Metric.isOpen_ball.measurableSet,
@@ -141,8 +142,11 @@ theorem lintegral_ball_pow {R : ℝ} (hR : 0 < R) :
         ring
 
 theorem measurable_coneProj : Measurable (coneProj : K × V K n → V K n) := by
-  have h : ∀ i, Measurable fun p : K × V K n => p.2 i * p.1⁻¹ := fun i =>
-    ((PiLp.continuous_apply 2 _ i).measurable.comp measurable_snd).mul measurable_fst.inv
+  have h : ∀ i, Measurable fun p : K × V K n => p.2 i * p.1⁻¹ := fun i => by
+    have h1 : Measurable fun p : K × V K n => p.2 i :=
+      (PiLp.continuous_apply 2 (fun _ : Fin n => K) i).measurable.comp measurable_snd
+    have h2 : Measurable fun p : K × V K n => p.1⁻¹ := measurable_fst.inv
+    exact h1.mul h2
   exact (WithLp.measurable_toLp 2 (Fin n → K)).comp (measurable_pi_lambda _ h)
 
 theorem measurableSet_coneRegion : MeasurableSet (coneRegion K n) := by
@@ -266,6 +270,8 @@ theorem measurePreserving_linAct (g : hypGroup K n) :
     MeasurePreserving (linAct g) (volume : Measure (K × V K n)) volume := by
   have h1 := abs_det_linAct g
   have h0 : LinearMap.det (linAct g) ≠ 0 := fun h => by simp [h] at h1
+  haveI : (volume : Measure (K × V K n)).IsAddHaarMeasure :=
+    Measure.prod.instIsAddHaarMeasure (volume : Measure K) (volume : Measure (V K n))
   refine ⟨(LinearMap.continuous_of_finiteDimensional _).measurable, ?_⟩
   rw [Measure.map_linearMap_addHaar_eq_smul_addHaar volume h0, abs_inv, h1, inv_one,
     ENNReal.ofReal_one, one_smul]

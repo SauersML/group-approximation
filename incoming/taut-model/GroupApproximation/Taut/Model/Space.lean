@@ -113,12 +113,12 @@ instance : CompactSpace (Bdry K n) :=
 
 noncomputable instance : MulAction (hypGroup K n) (Hyp K n) where
   smul g x := Hyp.mk (frac g x) (norm_frac_lt g x.norm_lt)
-  one_smul x := Hyp.ext (frac_one _)
+  one_smul _ := Hyp.ext (frac_one _)
   mul_smul g h x := Hyp.ext (frac_mul g h x.norm_lt.le)
 
 noncomputable instance : MulAction (hypGroup K n) (Bdry K n) where
   smul g ξ := Bdry.mk (frac g ξ) (norm_frac_eq g ξ.norm_eq)
-  one_smul ξ := Bdry.ext (frac_one _)
+  one_smul _ := Bdry.ext (frac_one _)
   mul_smul g h ξ := Bdry.ext (frac_mul g h ξ.norm_eq.le)
 
 @[simp] theorem Hyp.val_smul (g : hypGroup K n) (x : Hyp K n) :

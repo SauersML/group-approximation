@@ -150,11 +150,12 @@ section Ratio
 variable {C Λ Λ' : Finset (Site d)} {β : ℝ}
 
 open scoped Classical in
-/-- **The contours that are in `Λ` but not in `Λ'` hardly see the interface.**  Call the contours
-with `G` clear, and let clear contours be far from the plaquettes with `g ≠ 0`.  Suppose that each
-linked set of plaquettes that contains a contour that is not clear and one that is not in `Λ'`
-passes through the height `s` and has at least `n` elements.  Then the ratio of the partition
-functions of the contours far from `g` in `Λ` and in `Λ'` is nearly the same for all `g`. -/
+/-- **The contours that are in `Λ` but not in `Λ'` hardly see the interface.**  Call the sets of
+plaquettes with `G` clear, and let the clear contours in `Λ` be far from the plaquettes with
+`g ≠ 0`.  Suppose that each linked set of plaquettes that contains a set that is not clear, whether
+a contour or not, and a contour in `Λ` that is not in `Λ'` passes through the height `s` and has at
+least `n` elements.  Then the ratio of the partition functions of the contours far from `g` in `Λ`
+and in `Λ'` is nearly the same for all `g`. -/
 theorem log_ratio (hd : 2 ≤ d) (hΛC : Λ ⊆ C) (hsub : Λ' ⊆ Λ) (hβ : 24 * (d : ℝ) ≤ β) (k : Fin d)
     (s : ℤ) (n : ℕ) {G : Finset (Bond d) → Prop}
     (hcross : ∀ A : Finset (Bond d), Linked near A →
@@ -366,7 +367,8 @@ theorem bd_spins_eq_zero {U : Finset (Site d)} {c : ZMod 2} {b : Bond d} (h₁ :
   linear_combination c * two_eq_zero
 
 /-- **Frozen spins far above.**  For the interfaces below the height `s`, the weights with and
-without the frozen spins in `P` are proportional up to a factor close to one. -/
+without the frozen spins in `P` are proportional up to a factor close to one.  Both `Λ` and `Λ`
+without `P` must satisfy `Escapes`. -/
 theorem mass_ratio_up (hd : 2 ≤ d) (hΛ : Escapes η Λ) (hΛ' : Escapes η (Λ \ P)) (hΛC : Λ ⊆ C)
     (hβ : 24 * (d : ℝ) ≤ β) (k : Fin d) {s t : ℤ} {n : ℕ} (hn : s + n ≤ t) {c : ZMod 2}
     (hη : ∀ x : Site d, s < x k → η x = c) (hP : ∀ x ∈ P, t < x k) :
@@ -396,7 +398,8 @@ theorem mass_ratio_up (hd : 2 ≤ d) (hΛ : Escapes η Λ) (hΛ' : Escapes η (�
     have h₂ := card_height k hA (hΓ₂A hb₂) (hΓA hb)
     exact ⟨exists_height k hA (hΓ₂A hb₂) (hΓA hb) hb₂s (by omega), by omega⟩
 
-/-- **Frozen spins far below.** -/
+/-- **Frozen spins far below.**  The same for the interfaces above the height `s`; again both `Λ`
+and `Λ` without `P` must satisfy `Escapes`. -/
 theorem mass_ratio_down (hd : 2 ≤ d) (hΛ : Escapes η Λ) (hΛ' : Escapes η (Λ \ P)) (hΛC : Λ ⊆ C)
     (hβ : 24 * (d : ℝ) ≤ β) (k : Fin d) {s t : ℤ} {n : ℕ} (hn : t + n < s) {c : ZMod 2}
     (hη : ∀ x : Site d, x k ≤ s → η x = c) (hP : ∀ x ∈ P, x k ≤ t) :

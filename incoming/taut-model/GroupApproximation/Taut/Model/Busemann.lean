@@ -51,7 +51,7 @@ noncomputable def rmulL (x : V K n) : K →L[ℝ] V K n :=
         simp [mul_add]
       map_smul' := fun r c => by
         ext i
-        simp } ‖x‖ fun c => (norm_rmul x c).le
+        simp [mul_smul_comm] } ‖x‖ fun c => (norm_rmul x c).le
 
 @[simp] theorem rmulL_apply (x : V K n) (c : K) : rmulL x c = rmul x c := rfl
 
@@ -76,8 +76,8 @@ noncomputable def hessOp (ξ : V K n) : V K n →L[ℝ] V K n :=
 
 theorem hessOp_apply (ξ v : V K n) :
     hessOp ξ v = v + rmul ξ (hdot ξ v) - (2 * ⟪ξ, v⟫) • ξ := by
-  simp only [hessOp, ContinuousLinearMap.sub_apply, ContinuousLinearMap.add_apply,
-    ContinuousLinearMap.smul_apply, ContinuousLinearMap.id_apply, lineProj_apply, rankOne_apply,
+  simp only [hessOp, sub_apply, add_apply,
+    smul_apply, ContinuousLinearMap.id_apply, lineProj_apply, rankOne_apply,
     smul_smul]
 
 theorem inner_hessOp (ξ v w : V K n) :
@@ -294,8 +294,8 @@ theorem hasFDerivAt_norm_sq_one_sub (ξ y : V K n) :
   simp only [hdotL_apply] at h
   refine h.congr_fderiv ?_
   ext v
-  simp only [ContinuousLinearMap.smul_apply, ContinuousLinearMap.comp_apply,
-    ContinuousLinearMap.neg_apply, innerSL_apply_apply, hdotL_apply, inner_neg_right,
+  simp only [smul_apply, ContinuousLinearMap.comp_apply,
+    neg_apply, innerSL_apply_apply, hdotL_apply, inner_neg_right,
     inner_sub_left, inner_one_hdot, inner_lineProj, nsmul_eq_mul, smul_eq_mul]
   push_cast
   ring
@@ -305,8 +305,8 @@ theorem hasFDerivAt_one_sub_norm_sq (y : V K n) :
   have h := ((hasFDerivAt_id (𝕜 := ℝ) y).norm_sq).const_sub 1
   refine h.congr_fderiv ?_
   ext v
-  simp only [ContinuousLinearMap.smul_apply, ContinuousLinearMap.comp_apply,
-    ContinuousLinearMap.neg_apply, innerSL_apply_apply, ContinuousLinearMap.id_apply, id_eq,
+  simp only [smul_apply, ContinuousLinearMap.comp_apply,
+    neg_apply, innerSL_apply_apply, ContinuousLinearMap.id_apply, id_eq,
     nsmul_eq_mul, smul_eq_mul]
   push_cast
   ring
@@ -325,7 +325,7 @@ theorem hasFDerivAt_buseV {ξ y : V K n} (h : ‖ξ‖ * ‖y‖ < 1) (hy : ‖y
   rw [h4]
   refine h3.congr_fderiv ?_
   ext v
-  simp only [ContinuousLinearMap.sub_apply, ContinuousLinearMap.smul_apply, innerSL_apply_apply,
+  simp only [sub_apply, smul_apply, innerSL_apply_apply,
     smul_eq_mul, gradV, inner_add_left, real_inner_smul_left]
   ring
 
@@ -346,10 +346,9 @@ theorem hasFDerivAt_gradV_zero (ξ : V K n) : HasFDerivAt (gradV ξ) (hessOp ξ)
   refine h4.congr_fderiv ?_
   ext1 v
   rw [hessOp_apply]
-  simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply,
-    ContinuousLinearMap.smulRight_apply, Function.comp_apply, innerSL_apply_apply,
-    ContinuousLinearMap.id_apply, hdot_zero_right, sub_zero, norm_one, norm_zero, one_pow, inv_one,
-    one_smul, map_zero, zero_sub, inner_neg_left, inner_zero_left, smul_eq_mul, mul_zero, zero_smul,
+  simp only [add_apply, smul_apply, ContinuousLinearMap.smulRight_apply, Function.comp_apply,
+    innerSL_apply_apply, ContinuousLinearMap.id_apply, hdot_zero_right, sub_zero, norm_one,
+    norm_zero, one_pow, inv_one, one_smul, map_zero, zero_sub, inner_neg_left, smul_eq_mul,
     lineProj_apply, id_eq, smul_zero, add_zero, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true,
     zero_pow]
   module

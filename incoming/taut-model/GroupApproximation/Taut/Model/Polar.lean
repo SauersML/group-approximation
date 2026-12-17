@@ -85,7 +85,7 @@ theorem tendstoUniformlyOn_peak {u : Set ℝ} (hu : IsOpen u) (h1 : (1 : ℝ) �
     rintro k r ⟨hr, hru⟩
     have hrη : r ≤ 1 - min η (1 / 2) := by
       by_contra hlt
-      push_neg at hlt
+      rw [not_le] at hlt
       refine hru (hηu ?_)
       rw [mem_ball, Real.dist_eq, abs_lt]
       have := min_le_left η (1 / 2)
@@ -160,7 +160,6 @@ theorem integral_ball_eq [Nontrivial E] {H : E → ℝ} (hH : IntegrableOn H (ba
     rw [integral_withDensity_eq_integral_smul,
       integral_subtype_comap measurableSet_Ioi fun a => Real.toNNReal (a ^ (dim E - 1)) • F a]
     · refine setIntegral_congr_fun measurableSet_Ioi fun r hr => ?_
-      change Real.toNNReal (r ^ (dim E - 1)) • F r = _
       rw [NNReal.smul_def, Real.coe_toNNReal _ (pow_nonneg (le_of_lt hr) _), smul_eq_mul]
     · exact (measurable_subtype_coe.pow_const _).real_toNNReal
   rw [h2]
@@ -174,7 +173,7 @@ theorem integral_ball_eq [Nontrivial E] {H : E → ℝ} (hH : IntegrableOn H (ba
     rw [mem_ball_zero_iff, norm_smul_sphere hr.1.le]
     exact hr.2
   rw [← setIntegral_congr_fun measurableSet_Ioo h4]
-  refine setIntegral_eq_of_subset_of_forall_diff_eq_zero measurableSet_Ioi
+  refine setIntegral_eq_of_subset_of_forall_sdiff_eq_zero measurableSet_Ioi
     (fun r hr => hr.1) fun r hr => ?_
   have hr1 : 1 ≤ r := by
     by_contra hlt
@@ -329,7 +328,7 @@ theorem integral_sph_inner_sq (hN : 2 ≤ dim E) (v : E) :
     · have h5 : ∀ ξ : sphere (0 : E) 1, ∑ i, ⟪(ξ : E), b i⟫ ^ 2 = 1 := fun ξ => by
         have h6 := b.sum_sq_norm_inner_left (ξ : E)
         rw [mem_sphere_zero_iff_norm.1 ξ.2, one_pow] at h6
-        rw [← h6]
+        refine Eq.trans ?_ h6
         exact Finset.sum_congr rfl fun i _ => by rw [Real.norm_eq_abs, sq_abs]
       simp only [h5, integral_const, smul_eq_mul, mul_one]
     · intro i _

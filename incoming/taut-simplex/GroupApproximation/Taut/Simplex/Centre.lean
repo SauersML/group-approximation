@@ -180,6 +180,7 @@ theorem isCentre_unique {ζ : Γ → V} (hζ : ∀ γ, ζ γ ∈ ball (0 : V) 1)
 
 variable [FiniteDimensional ℝ V]
 
+omit hΓ in
 /-- The centre exists, and it is the point where the sum is smallest. -/
 theorem exists_isCentre (hp : p ≠ 0) {ζ : Γ → V} (hζ : ∀ γ, ζ γ ∈ ball (0 : V) 1) {y : V}
     (hy : y ∈ ball (0 : V) 1) {I : Finset Γ} (hI : ∀ γ, γ ∉ I → weight A i M γ y = 0) :
@@ -199,7 +200,7 @@ theorem exists_isCentre (hp : p ≠ 0) {ζ : Γ → V} (hζ : ∀ γ, ζ γ ∈ 
 theorem isCentre_centre (hp : p ≠ 0) {ζ : Γ → V} (hζ : ∀ γ, ζ γ ∈ ball (0 : V) 1) {y : V}
     (hy : y ∈ ball (0 : V) 1) : IsCentre A i M p ζ y (centre A i M p ζ y) := by
   obtain ⟨I, hI⟩ := exists_support_at (M := M) hΓ hy
-  obtain ⟨x, hx, -⟩ := exists_isCentre hΓ hM hp hζ hy hI
+  obtain ⟨x, hx, -⟩ := exists_isCentre hM hp hζ hy hI
   have h : ∃ x, IsCentre A i M p ζ y x := ⟨x, hx⟩
   rw [centre, dif_pos h]
   exact h.choose_spec
@@ -214,7 +215,7 @@ theorem energy_centre_le (hp : p ≠ 0) {ζ : Γ → V} (hζ : ∀ γ, ζ γ ∈
     (hx' : x' ∈ ball (0 : V) 1) :
     energy P I (fun γ => weight A i M γ y ^ p) ζ (centre A i M p ζ y) ≤
       energy P I (fun γ => weight A i M γ y ^ p) ζ x' := by
-  obtain ⟨x, hx, hmin⟩ := exists_isCentre hΓ hM hp hζ hy hI
+  obtain ⟨x, hx, hmin⟩ := exists_isCentre hM hp hζ hy hI
   rw [eq_centre hΓ hM hp hζ hy hx]
   exact hmin x' hx'
 

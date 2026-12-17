@@ -148,7 +148,9 @@ theorem force_act_eq_zero (hz : ∀ i ∈ I, z i ∈ ball (0 : V) 1) (g : G) {x 
   have h1 := force_comp (w := w) A (fun i hi => A.act_mem g (hz i hi)) g⁻¹ (A.act_mem g hx)
   rw [← h1, A.act_inv_act g hx]
   have h2 : force P I w (fun i => A.act g⁻¹ (A.act g (z i))) x = force P I w z x :=
-    Finset.sum_congr rfl fun i hi => by rw [A.act_inv_act g (hz i hi)]
+    Finset.sum_congr rfl fun i hi => by
+      change w i • fderiv ℝ (fun x => P.profile x (A.act g⁻¹ (A.act g (z i)))) x = _
+      rw [A.act_inv_act g (hz i hi)]
   rw [h2, h, ContinuousLinearMap.zero_comp]
 
 include A in
@@ -220,7 +222,8 @@ theorem contDiffAt_force (hz : ∀ i ∈ I, z i ∈ ball (0 : V) 1) {x : V}
     ContDiffAt.comp (g := fun q : V × V => fderiv ℝ (fun x => P.profile x q.2) q.1)
       (f := fun x : V => (x, z i)) x (P.contDiffAt_fderiv_profile hx (hz i hi))
       (contDiffAt_id.prodMk contDiffAt_const)
-  exact contDiffAt_const.smul h
+  have h0 : ContDiffAt ℝ ∞ (fun _ : V => w i) x := contDiffAt_const
+  exact h0.smul h
 
 section Group
 
@@ -251,7 +254,8 @@ theorem fderiv_force_pos (hz : ∀ i ∈ I, z i ∈ ball (0 : V) 1) (hw : ∀ i 
   -- the derivative of `y ↦ force y v`, computed in two ways
   have hleft : HasFDerivAt (fun y => force P I w z y v)
       ((fderiv ℝ (force P I w z) x).flip v) x := by
-    have h1 := ((contDiffAt_force (w := w) hz hx).differentiableAt (by simp)).hasFDerivAt
+    have h1 := ((contDiffAt_force (P := P) (w := w) hz hx).differentiableAt
+      (by simp)).hasFDerivAt
     have h2 := h1.clm_apply (hasFDerivAt_const v x)
     rwa [ContinuousLinearMap.comp_zero, zero_add] at h2
   have hBd : DifferentiableAt ℝ (fun y => fderiv ℝ (A.act g) y v) x := by

@@ -200,7 +200,7 @@ theorem exists_const_on_ball {U : Set E} {D : E → ℝ} (hD : LocallyIntegrable
         · rw [hgdef, indicator_of_mem ht]
           ring
         · have h2 : fderiv ℝ (weight μ n) (TopologicalSpace.denseSeq E k - t) = 0 :=
-            fderiv_of_notMem_tsupport
+            fderiv_of_notMem_tsupport ℝ
               (notMem_tsupport_weight μ n _ fun h ↦ ht (hsub h))
           rw [h2, zero_apply, neg_zero, mul_zero, mul_zero, neg_zero]
       rw [integral_neg, htest n k j (hsub.trans hU), neg_zero] at h1

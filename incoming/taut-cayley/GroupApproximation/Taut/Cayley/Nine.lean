@@ -1,3 +1,4 @@
+import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Module
 import GroupApproximation.Taut.Cayley.Statement

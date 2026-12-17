@@ -6,8 +6,8 @@ import Mathlib.Topology.Algebra.InfiniteSum.Constructions
 /-!
 # The Banach space of functions that differ from a multiple of `a` by something summable
 
-A pair `e = (c, φ)`, `c` a number and `φ` in `ℓ¹`, stands for every function `f` with
-`ν * f = c * (ν * a) + φ` (`Rep ν a e f`).  An operator `A` on functions for which `ν * A a` is summable
+A pair `e = (c, u)`, `c` a number and `u` in `ℓ¹`, stands for every function `f` with
+`ν * f = c * (ν * a) + u` (`Rep ν a e f`).  An operator `A` on functions for which `ν * A a` is summable
 and which acts on summable functions has a counterpart `T` on such pairs (`Lift`, `exists_lift`), and
 `exp (t T)` is the counterpart of `flow A t` (`Lift.rep_exp`).  The adjoint operator acts on bounded
 functions, and `∑ B * flow R t f = ∑ (flow R' t B) * f` (`tsum_mul_flow`).
@@ -38,63 +38,63 @@ noncomputable def toL1 (f : X → ℝ) (hf : Summable f) : L1 X :=
 
 theorem toL1_apply (f : X → ℝ) (hf : Summable f) (h : X) : toL1 f hf h = f h := rfl
 
-theorem summable_L1 (φ : L1 X) : Summable fun h => φ h := by
+theorem summable_L1 (u : L1 X) : Summable fun h => u h := by
   have h1 := (memℓp_gen_iff (p := (1 : ℝ≥0∞)) (by rw [ENNReal.toReal_one]; exact one_pos)).1
-    (lp.memℓp φ)
+    (lp.memℓp u)
   simp only [ENNReal.toReal_one, Real.rpow_one, Real.norm_eq_abs] at h1
   exact summable_abs_iff.1 h1
 
-theorem norm_L1 (φ : L1 X) : ‖φ‖ = ∑' h, |φ h| := by
-  have h1 := lp.norm_eq_tsum_rpow (p := (1 : ℝ≥0∞)) (by rw [ENNReal.toReal_one]; exact one_pos) φ
+theorem norm_L1 (u : L1 X) : ‖u‖ = ∑' h, |u h| := by
+  have h1 := lp.norm_eq_tsum_rpow (p := (1 : ℝ≥0∞)) (by rw [ENNReal.toReal_one]; exact one_pos) u
   simpa only [ENNReal.toReal_one, Real.rpow_one, Real.norm_eq_abs, div_one] using h1
 
 /-- Evaluation at a point. -/
 noncomputable def evalL1 (h : X) : L1 X →L[ℝ] ℝ :=
   LinearMap.mkContinuous
-    { toFun := fun φ => φ h
+    { toFun := fun u => u h
       map_add' := fun _ _ => rfl
-      map_smul' := fun _ _ => rfl } 1 fun φ => by
+      map_smul' := fun _ _ => rfl } 1 fun u => by
     rw [one_mul]
-    exact lp.norm_apply_le_norm one_ne_zero φ h
+    exact lp.norm_apply_le_norm one_ne_zero u h
 
-theorem evalL1_apply (h : X) (φ : L1 X) : evalL1 h φ = φ h := rfl
+theorem evalL1_apply (h : X) (u : L1 X) : evalL1 h u = u h := rfl
 
-theorem summable_bdd_mul_L1 {B : X → ℝ} (hB : Bdd B) (φ : L1 X) : Summable fun h => B h * φ h := by
+theorem summable_bdd_mul_L1 {B : X → ℝ} (hB : Bdd B) (u : L1 X) : Summable fun h => B h * u h := by
   obtain ⟨M, hM⟩ := hB
-  refine Summable.of_norm_bounded ((summable_L1 φ).abs.mul_left M) fun h => ?_
+  refine Summable.of_norm_bounded ((summable_L1 u).abs.mul_left M) fun h => ?_
   rw [Real.norm_eq_abs, abs_mul]
   exact mul_le_mul_of_nonneg_right (hM h) (abs_nonneg _)
 
-/-- The sum of `B * φ` for a bounded function `B`. -/
+/-- The sum of `B * u` for a bounded function `B`. -/
 noncomputable def pair (B : X → ℝ) (hB : Bdd B) : L1 X →L[ℝ] ℝ :=
   LinearMap.mkContinuousOfExistsBound
-    { toFun := fun φ => ∑' h, B h * φ h
-      map_add' := fun φ ψ => by
-        rw [← (summable_bdd_mul_L1 hB φ).tsum_add (summable_bdd_mul_L1 hB ψ)]
+    { toFun := fun u => ∑' h, B h * u h
+      map_add' := fun u ψ => by
+        rw [← (summable_bdd_mul_L1 hB u).tsum_add (summable_bdd_mul_L1 hB ψ)]
         exact tsum_congr fun h => mul_add _ _ _
-      map_smul' := fun c φ => by
+      map_smul' := fun c u => by
         rw [RingHom.id_apply, smul_eq_mul, ← tsum_mul_left]
         exact tsum_congr fun h => mul_left_comm _ _ _ } (by
     obtain ⟨M, hM⟩ := id hB
-    refine ⟨M, fun φ => ?_⟩
-    have h1 : Summable fun h => ‖B h * φ h‖ := by
+    refine ⟨M, fun u => ?_⟩
+    have h1 : Summable fun h => ‖B h * u h‖ := by
       simp only [Real.norm_eq_abs]
-      exact (summable_bdd_mul_L1 hB φ).abs
-    have h2 : ∀ h, ‖B h * φ h‖ ≤ M * |φ h| := fun h => by
+      exact (summable_bdd_mul_L1 hB u).abs
+    have h2 : ∀ h, ‖B h * u h‖ ≤ M * |u h| := fun h => by
       rw [Real.norm_eq_abs, abs_mul]
       exact mul_le_mul_of_nonneg_right (hM h) (abs_nonneg _)
-    calc ‖∑' h, B h * φ h‖ ≤ ∑' h, ‖B h * φ h‖ := norm_tsum_le_tsum_norm h1
-      _ ≤ ∑' h, M * |φ h| := h1.tsum_le_tsum h2 ((summable_L1 φ).abs.mul_left M)
-      _ = M * ‖φ‖ := by rw [tsum_mul_left, norm_L1])
+    calc ‖∑' h, B h * u h‖ ≤ ∑' h, ‖B h * u h‖ := norm_tsum_le_tsum_norm h1
+      _ ≤ ∑' h, M * |u h| := h1.tsum_le_tsum h2 ((summable_L1 u).abs.mul_left M)
+      _ = M * ‖u‖ := by rw [tsum_mul_left, norm_L1])
 
-theorem pair_apply (B : X → ℝ) (hB : Bdd B) (φ : L1 X) : pair B hB φ = ∑' h, B h * φ h := rfl
+theorem pair_apply (B : X → ℝ) (hB : Bdd B) (u : L1 X) : pair B hB u = ∑' h, B h * u h := rfl
 
 /-! ### Pairs and the functions they stand for -/
 
 /-- Pairs of a number and a summable function. -/
 abbrev Pairs (X : Type*) := ℝ × L1 X
 
-/-- `e = (c, φ)` stands for `f`: `ν * f = c * (ν * a) + φ`. -/
+/-- `e = (c, u)` stands for `f`: `ν * f = c * (ν * a) + u`. -/
 def Rep (ν a : X → ℝ) (e : Pairs X) (f : X → ℝ) : Prop :=
   ∀ h, ν h * f h = e.1 * (ν h * a h) + e.2 h
 
@@ -108,7 +108,7 @@ structure MulLift (ν a : X → ℝ) (T : Pairs X →L[ℝ] Pairs X) (H : X → 
   fst : ∀ e, (T e).1 = e.1
   rep : ∀ e f, Rep ν a e f → Rep ν a (T e) (H * f)
 
-/-- The operator `(c, φ) ↦ (γ * c, c * ψ + T φ)`. -/
+/-- The operator `(c, u) ↦ (γ * c, c * ψ + T u)`. -/
 noncomputable def block (γ : ℝ) (ψ : L1 X) (T : L1 X →L[ℝ] L1 X) : Pairs X →L[ℝ] Pairs X :=
   (γ • ContinuousLinearMap.fst ℝ ℝ (L1 X)).prod
     ((ContinuousLinearMap.fst ℝ ℝ (L1 X)).smulRight ψ + T.comp (ContinuousLinearMap.snd ℝ ℝ (L1 X)))
@@ -124,8 +124,8 @@ where `ν` vanishes. -/
 theorem exists_op {ν : X → ℝ} {A : Op X}
     (hA : ∃ C, ∀ f, (Summable fun h => ν h * f h) →
       (Summable fun h => ν h * A f h) ∧ ∑' h, |ν h * A f h| ≤ C * ∑' h, |ν h * f h|) :
-    ∃ T : L1 X →L[ℝ] L1 X, ∀ (φ : L1 X) (f : X → ℝ), (∀ h, ν h * f h = φ h) →
-      ∀ h, ν h * A f h = T φ h := by
+    ∃ T : L1 X →L[ℝ] L1 X, ∀ (u : L1 X) (f : X → ℝ), (∀ h, ν h * f h = u h) →
+      ∀ h, ν h * A f h = T u h := by
   obtain ⟨C, hC⟩ := hA
   -- functions that vanish where `ν` does not are sent to such functions
   have hzero : ∀ f : X → ℝ, (∀ h, ν h * f h = 0) → ∀ h, ν h * A f h = 0 := by
@@ -144,46 +144,46 @@ theorem exists_op {ν : X → ℝ} {A : Op X}
     have h1 := hzero (f - g) (fun h => by rw [Pi.sub_apply, mul_sub, hfg h, sub_self]) h
     rw [map_sub, Pi.sub_apply, mul_sub] at h1
     exact sub_eq_zero.1 h1
-  -- the function `φ / ν`, and `0` where `ν` is `0`
-  let cut : L1 X → X → ℝ := fun φ h => (ν h)⁻¹ * φ h
-  have hcut1 : ∀ (φ : L1 X) (h : X), ν h ≠ 0 → ν h * cut φ h = φ h := fun φ h hν =>
-    mul_inv_cancel_left₀ hν (φ h)
-  have hcut2 : ∀ (φ : L1 X) (h : X), |ν h * cut φ h| ≤ |φ h| := by
-    intro φ h
+  -- the function `u / ν`, and `0` where `ν` is `0`
+  let cut : L1 X → X → ℝ := fun u h => (ν h)⁻¹ * u h
+  have hcut1 : ∀ (u : L1 X) (h : X), ν h ≠ 0 → ν h * cut u h = u h := fun u h hν =>
+    mul_inv_cancel_left₀ hν (u h)
+  have hcut2 : ∀ (u : L1 X) (h : X), |ν h * cut u h| ≤ |u h| := by
+    intro u h
     by_cases hν : ν h = 0
     · rw [hν, zero_mul, abs_zero]
       exact abs_nonneg _
-    · rw [hcut1 φ h hν]
-  have hcut : ∀ φ : L1 X, Summable fun h => ν h * cut φ h := by
-    intro φ
-    refine Summable.of_norm_bounded (summable_L1 φ).abs fun h => ?_
+    · rw [hcut1 u h hν]
+  have hcut : ∀ u : L1 X, Summable fun h => ν h * cut u h := by
+    intro u
+    refine Summable.of_norm_bounded (summable_L1 u).abs fun h => ?_
     rw [Real.norm_eq_abs]
-    exact hcut2 φ h
-  have hle : ∀ φ : L1 X, ∑' h, |ν h * cut φ h| ≤ ∑' h, |φ h| := fun φ =>
-    (hcut φ).abs.tsum_le_tsum (hcut2 φ) (summable_L1 φ).abs
-  have hadd : ∀ φ ψ : L1 X, cut (φ + ψ) = cut φ + cut ψ := fun φ ψ => funext fun h => mul_add _ _ _
-  have hsmul : ∀ (c : ℝ) (φ : L1 X), cut (c • φ) = c • cut φ := fun c φ =>
+    exact hcut2 u h
+  have hle : ∀ u : L1 X, ∑' h, |ν h * cut u h| ≤ ∑' h, |u h| := fun u =>
+    (hcut u).abs.tsum_le_tsum (hcut2 u) (summable_L1 u).abs
+  have hadd : ∀ u ψ : L1 X, cut (u + ψ) = cut u + cut ψ := fun u ψ => funext fun h => mul_add _ _ _
+  have hsmul : ∀ (c : ℝ) (u : L1 X), cut (c • u) = c • cut u := fun c u =>
     funext fun h => mul_left_comm _ _ _
   let T : L1 X →ₗ[ℝ] L1 X :=
-    { toFun := fun φ => toL1 (fun h => ν h * A (cut φ) h) (hC _ (hcut φ)).1
-      map_add' := fun φ ψ => lp.ext (funext fun h => by
-        change ν h * A (cut (φ + ψ)) h = ν h * A (cut φ) h + ν h * A (cut ψ) h
+    { toFun := fun u => toL1 (fun h => ν h * A (cut u) h) (hC _ (hcut u)).1
+      map_add' := fun u ψ => lp.ext (funext fun h => by
+        change ν h * A (cut (u + ψ)) h = ν h * A (cut u) h + ν h * A (cut ψ) h
         rw [hadd, map_add, Pi.add_apply, mul_add])
-      map_smul' := fun c φ => lp.ext (funext fun h => by
-        change ν h * A (cut (c • φ)) h = c * (ν h * A (cut φ) h)
+      map_smul' := fun c u => lp.ext (funext fun h => by
+        change ν h * A (cut (c • u)) h = c * (ν h * A (cut u) h)
         rw [hsmul, map_smul, Pi.smul_apply, smul_eq_mul, mul_left_comm]) }
-  have hT : ∃ C, ∀ φ, ‖T φ‖ ≤ C * ‖φ‖ := by
-    refine ⟨|C|, fun φ => ?_⟩
-    have h1 : ‖T φ‖ = ∑' h, |ν h * A (cut φ) h| := norm_L1 (T φ)
-    rw [h1, norm_L1 φ]
-    refine (hC _ (hcut φ)).2.trans ?_
-    exact mul_le_mul (le_abs_self C) (hle φ) (tsum_nonneg fun h => abs_nonneg _) (abs_nonneg C)
-  refine ⟨T.mkContinuousOfExistsBound hT, fun φ f hf h => ?_⟩
-  change ν h * A f h = ν h * A (cut φ) h
-  refine hdiff f (cut φ) (fun g => ?_) h
+  have hT : ∃ C, ∀ u, ‖T u‖ ≤ C * ‖u‖ := by
+    refine ⟨|C|, fun u => ?_⟩
+    have h1 : ‖T u‖ = ∑' h, |ν h * A (cut u) h| := norm_L1 (T u)
+    rw [h1, norm_L1 u]
+    refine (hC _ (hcut u)).2.trans ?_
+    exact mul_le_mul (le_abs_self C) (hle u) (tsum_nonneg fun h => abs_nonneg _) (abs_nonneg C)
+  refine ⟨T.mkContinuousOfExistsBound hT, fun u f hf h => ?_⟩
+  change ν h * A f h = ν h * A (cut u) h
+  refine hdiff f (cut u) (fun g => ?_) h
   by_cases hν : ν g = 0
   · rw [hν, zero_mul, zero_mul]
-  · rw [hf g, hcut1 φ g hν]
+  · rw [hf g, hcut1 u g hν]
 
 /-- Every operator that acts on summable functions and sends `a` to a summable function has a
 counterpart. -/
@@ -204,23 +204,23 @@ theorem exists_lift {ν a : X → ℝ} {A : Op X}
 /-- The multiplication by a factor has a counterpart. -/
 theorem exists_mulLift {ν a H : X → ℝ} (hH : Factor ν a H) : ∃ T, MulLift ν a T H := by
   obtain ⟨hb, hs⟩ := hH
-  have hop : ∃ C, ∀ φ : L1 X, ∑' h, |H h * φ h| ≤ C * ∑' h, |φ h| := by
+  have hop : ∃ C, ∀ u : L1 X, ∑' h, |H h * u h| ≤ C * ∑' h, |u h| := by
     obtain ⟨M, hM⟩ := id hb
-    refine ⟨M, fun φ => ?_⟩
+    refine ⟨M, fun u => ?_⟩
     rw [← tsum_mul_left]
-    refine (summable_bdd_mul_L1 hb φ).abs.tsum_le_tsum (fun h => ?_) ((summable_L1 φ).abs.mul_left M)
+    refine (summable_bdd_mul_L1 hb u).abs.tsum_le_tsum (fun h => ?_) ((summable_L1 u).abs.mul_left M)
     rw [abs_mul]
     exact mul_le_mul_of_nonneg_right (hM h) (abs_nonneg _)
   let T : L1 X →ₗ[ℝ] L1 X :=
-    { toFun := fun φ => toL1 (fun h => H h * φ h) (summable_bdd_mul_L1 hb φ)
-      map_add' := fun φ ψ => lp.ext (funext fun h => mul_add _ _ _)
-      map_smul' := fun c φ => lp.ext (funext fun h => mul_left_comm _ _ _) }
-  have hT : ∃ C, ∀ φ, ‖T φ‖ ≤ C * ‖φ‖ := by
+    { toFun := fun u => toL1 (fun h => H h * u h) (summable_bdd_mul_L1 hb u)
+      map_add' := fun u ψ => lp.ext (funext fun h => mul_add _ _ _)
+      map_smul' := fun c u => lp.ext (funext fun h => mul_left_comm _ _ _) }
+  have hT : ∃ C, ∀ u, ‖T u‖ ≤ C * ‖u‖ := by
     obtain ⟨C, hC⟩ := hop
-    refine ⟨C, fun φ => ?_⟩
-    have h1 : ‖T φ‖ = ∑' h, |H h * φ h| := norm_L1 (T φ)
-    rw [h1, norm_L1 φ]
-    exact hC φ
+    refine ⟨C, fun u => ?_⟩
+    have h1 : ‖T u‖ = ∑' h, |H h * u h| := norm_L1 (T u)
+    rw [h1, norm_L1 u]
+    exact hC u
   refine ⟨block 1 (toL1 _ hs) (T.mkContinuousOfExistsBound hT), fun e => ?_, fun e f hf h => ?_⟩
   · rw [block_fst, one_mul]
   · have h1 : T.mkContinuousOfExistsBound hT e.2 h = H h * e.2 h := rfl
@@ -388,16 +388,48 @@ theorem tsum_mul_pow (hA : Dual ν A A') (n : ℕ) : ∀ {B f : X → ℝ}, Bdd 
     rw [h2, h3]
     exact ⟨(hC _ h1).1, (hA.pairing _ _ h1 hB).trans (ih (hA.bdd_apply hB) hf).2⟩
 
+/-- The double series of `∑ B * e^(t A) f` converges absolutely. -/
+theorem summable_series {b : ℕ → X → ℝ} {C M : ℝ} (hC : 0 ≤ C) (hM : 0 ≤ M)
+    (hb : ∀ n h, |b n h| ≤ C ^ n * M) (t : ℝ) {g : X → ℝ} (hg : Summable g) :
+    Summable (Function.uncurry fun (n : ℕ) (h : X) => t ^ n / n ! * (b n h * g h)) := by
+  have s1 : Summable fun n : ℕ => (|t| * C) ^ n / n ! * M :=
+    (Real.summable_pow_div_factorial (|t| * C)).mul_right M
+  have p1 : ∀ n : ℕ, 0 ≤ (|t| * C) ^ n / n ! * M := fun n =>
+    mul_nonneg (div_nonneg (pow_nonneg (mul_nonneg (abs_nonneg t) hC) n) (Nat.cast_nonneg _)) hM
+  have h2 := s1.mul_of_nonneg hg.abs p1 fun h => abs_nonneg (g h)
+  refine Summable.of_norm_bounded h2 fun p => ?_
+  obtain ⟨n, h⟩ := p
+  change ‖t ^ n / n ! * (b n h * g h)‖ ≤ (|t| * C) ^ n / n ! * M * |g h|
+  rw [Real.norm_eq_abs, abs_mul, abs_mul, abs_div, abs_pow, Nat.abs_cast, ← mul_assoc]
+  refine mul_le_mul_of_nonneg_right ?_ (abs_nonneg _)
+  calc |t| ^ n / n ! * |b n h| ≤ |t| ^ n / n ! * (C ^ n * M) :=
+        mul_le_mul_of_nonneg_left (hb n h)
+          (div_nonneg (pow_nonneg (abs_nonneg t) n) (Nat.cast_nonneg _))
+    _ = (|t| * C) ^ n / n ! * M := by
+        rw [mul_pow]
+        ring
+
+/-- The sum of `B * (second coordinate of e^(t T) e)`, as a series. -/
+theorem hasSum_pair_exp (T : Pairs X →L[ℝ] Pairs X) (t : ℝ) (e : Pairs X) {B : X → ℝ}
+    (hB : Bdd B) :
+    HasSum (fun n : ℕ => t ^ n / n ! * ∑' h, B h * ((T ^ n) e).2 h)
+      (∑' h, B h * (exp (t • T) e).2 h) := by
+  obtain ⟨L, hL⟩ : ∃ L : Pairs X →L[ℝ] ℝ, ∀ x, L x = ∑' h, B h * x.2 h :=
+    ⟨(pair B hB).comp (ContinuousLinearMap.snd ℝ ℝ (L1 X)), fun _ => rfl⟩
+  have h1 := hasSum_exp_apply T t e L
+  simp only [hL, smul_eq_mul] at h1
+  exact h1
+
 /-- **The adjoint semigroup**: `∑ B * e^(t A) f = ∑ (e^(t A') B) * f`. -/
 theorem tsum_mul_flow (hA : Dual ν A A') {a : X → ℝ} {T : Pairs X →L[ℝ] Pairs X}
     (hT : Lift ν a T A) {B : X → ℝ} (hB : Bdd B) (t : ℝ) {e : Pairs X} (he : e.1 = 0)
     {f : X → ℝ} (hf : Rep ν a e f) :
     ∑' h, B h * (exp (t • T) e).2 h = ∑' h, flow A' t B h * e.2 h := by
-  have hf' : ∀ h, ν h * f h = e.2 h := fun h => by
-    rw [hf h, he, zero_mul, zero_add]
-  have hfs : Summable fun h => ν h * f h := by
-    simp only [hf']
-    exact summable_L1 e.2
+  obtain ⟨g, hg⟩ : ∃ g : X → ℝ, ∀ h, g h = e.2 h := ⟨fun h => e.2 h, fun _ => rfl⟩
+  have hf' : ∀ h, ν h * f h = g h := fun h => by
+    rw [hf h, he, zero_mul, zero_add, hg]
+  have hgs : Summable g := (summable_L1 e.2).congr fun h => (hg h).symm
+  have hfs : Summable fun h => ν h * f h := hgs.congr fun h => (hf' h).symm
   have hpow : ∀ (n : ℕ) (h : X), ((T ^ n) e).2 h = ν h * (A ^ n) f h := by
     intro n h
     have h1 : ((T ^ n) e).1 = 0 := by
@@ -409,51 +441,25 @@ theorem tsum_mul_flow (hA : Dual ν A A') {a : X → ℝ} {T : Pairs X →L[ℝ]
         rw [pow_succ']
         exact hT.fst _
     rw [hT.rep_pow hf n h, h1, zero_mul, zero_add]
-  have hterm : ∀ n : ℕ, ∑' h, B h * ((T ^ n) e).2 h = ∑' h, (A' ^ n) B h * e.2 h := by
+  have hterm : ∀ n : ℕ, ∑' h, B h * ((T ^ n) e).2 h = ∑' h, (A' ^ n) B h * g h := by
     intro n
     have h1 := (tsum_mul_pow hA n hB hfs).2
     calc ∑' h, B h * ((T ^ n) e).2 h = ∑' h, ν h * (B h * (A ^ n) f h) :=
           tsum_congr fun h => by rw [hpow, mul_left_comm]
       _ = ∑' h, ν h * ((A' ^ n) B h * f h) := h1
-      _ = ∑' h, (A' ^ n) B h * e.2 h :=
+      _ = ∑' h, (A' ^ n) B h * g h :=
           tsum_congr fun h => by rw [mul_left_comm, hf']
-  have h1 : ∑' n : ℕ, t ^ n / n ! * ∑' h, (A' ^ n) B h * e.2 h =
-      ∑' h, B h * (exp (t • T) e).2 h := by
-    have h2 := (hasSum_exp_apply T t e
-      ((pair B hB).comp (ContinuousLinearMap.snd ℝ ℝ (L1 X)))).tsum_eq
-    rw [← h2.trans (pair_apply B hB (exp (t • T) e).2)]
-    refine tsum_congr fun n => ?_
-    rw [← hterm n]
-    rfl
-  obtain ⟨C, M, -, -, hb⟩ := pow_bdd hA hB
-  have hK : Summable (Function.uncurry fun (n : ℕ) (h : X) =>
-      t ^ n / n ! * ((A' ^ n) B h * e.2 h)) := by
-    have h2 : Summable fun p : ℕ × X => (|t * C| ^ p.1 / (p.1)! * |M|) * |e.2 p.2| :=
-      ((Real.summable_pow_div_factorial (|t * C|)).mul_right (|M|)).mul_of_nonneg
-        (summable_L1 e.2).abs
-        (fun n => mul_nonneg (div_nonneg (pow_nonneg (abs_nonneg _) n) (Nat.cast_nonneg _))
-          (abs_nonneg M))
-        fun h => abs_nonneg _
-    refine Summable.of_norm_bounded h2 fun p => ?_
-    obtain ⟨n, h⟩ := p
-    change ‖t ^ n / n ! * ((A' ^ n) B h * e.2 h)‖ ≤ |t * C| ^ n / n ! * |M| * |e.2 h|
-    rw [Real.norm_eq_abs, abs_mul, abs_mul, abs_div, abs_pow, Nat.abs_cast, ← mul_assoc]
-    refine mul_le_mul_of_nonneg_right ?_ (abs_nonneg _)
-    have h3 : |(A' ^ n) B h| ≤ |C| ^ n * |M| := by
-      refine (hb n h).trans ((le_abs_self _).trans ?_)
-      rw [abs_mul, abs_pow]
-    calc |t| ^ n / n ! * |(A' ^ n) B h| ≤ |t| ^ n / n ! * (|C| ^ n * |M|) :=
-          mul_le_mul_of_nonneg_left h3
-            (div_nonneg (pow_nonneg (abs_nonneg t) n) (Nat.cast_nonneg _))
-      _ = |t * C| ^ n / n ! * |M| := by rw [abs_mul, mul_pow]; ring
-  have hcomm := hK.tsum_comm
+  have h1 := (hasSum_pair_exp T t e hB).tsum_eq
+  simp only [hterm] at h1
+  obtain ⟨C, M, hC, hM, hb⟩ := pow_bdd hA hB
+  have hcomm := (summable_series hC hM hb t hgs).tsum_comm
   calc ∑' h, B h * (exp (t • T) e).2 h
-      = ∑' n : ℕ, t ^ n / n ! * ∑' h, (A' ^ n) B h * e.2 h := h1.symm
-    _ = ∑' n : ℕ, ∑' h, t ^ n / n ! * ((A' ^ n) B h * e.2 h) :=
+      = ∑' n : ℕ, t ^ n / n ! * ∑' h, (A' ^ n) B h * g h := h1.symm
+    _ = ∑' n : ℕ, ∑' h, t ^ n / n ! * ((A' ^ n) B h * g h) :=
         tsum_congr fun n => tsum_mul_left.symm
-    _ = ∑' h, ∑' n : ℕ, t ^ n / n ! * ((A' ^ n) B h * e.2 h) := hcomm.symm
+    _ = ∑' h, ∑' n : ℕ, t ^ n / n ! * ((A' ^ n) B h * g h) := hcomm.symm
     _ = ∑' h, flow A' t B h * e.2 h := tsum_congr fun h => by
-        rw [flow, ← tsum_mul_right]
+        rw [flow, ← tsum_mul_right, hg]
         exact tsum_congr fun n => (mul_assoc _ _ _).symm
 
 end Adjoint

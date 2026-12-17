@@ -114,8 +114,10 @@ theorem hasDerivAt_tanh (s : ℝ) : HasDerivAt Real.tanh (1 / Real.cosh s ^ 2) s
 variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   [NormedAddCommGroup W] [InnerProductSpace ℝ W]
 
+omit [InnerProductSpace ℝ V] in
 theorem zero_mem_ball' : (0 : V) ∈ ball (0 : V) 1 := mem_ball_self one_pos
 
+omit [InnerProductSpace ℝ V] in
 theorem one_sub_sq_pos {x : V} (hx : x ∈ ball (0 : V) 1) : 0 < 1 - ‖x‖ ^ 2 := by
   rw [mem_ball_zero_iff] at hx
   have := pow_lt_one₀ (norm_nonneg x) hx two_ne_zero
@@ -413,10 +415,11 @@ theorem le_second_profile {z : V} (hz : z ∈ ball (0 : V) 1) (v : V) :
     have hve : v = ‖v‖ • e := by
       rw [hedef, smul_smul, mul_inv_cancel₀ hn, one_smul]
     have h1 : P.second z v v = ‖v‖ ^ 2 * P.slope₁ e z 0 := by
-      rw [← P.second_unit he hz]
-      conv_lhs => rw [hve]
-      rw [map_smul, map_smul, _root_.smul_apply, smul_eq_mul, smul_eq_mul]
-      ring
+      have h5 : ∀ (T : V →L[ℝ] V →L[ℝ] ℝ) (r : ℝ) (x : V), T (r • x) (r • x) = r ^ 2 * T x x := by
+        intro T r x
+        rw [map_smul, map_smul, _root_.smul_apply, smul_eq_mul, smul_eq_mul]
+        ring
+      rw [← P.second_unit he hz, ← h5, ← hve]
     have h2 : ⟪z, v⟫ = ‖v‖ * ⟪z, e⟫ := by
       conv_lhs => rw [hve]
       rw [inner_smul_right]

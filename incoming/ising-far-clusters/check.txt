@@ -1,0 +1,4 @@
+# ising-far-clusters, 2026-12-17T20:14Z: Ising model in every dimension: long contours through a given height are rare, and frozen spins far away hardly see the interface
+GroupApproximation.Ising.Crossing ColdIsing.TrueLaw.exists_surround ColdIsing.TrueLaw.notMem_of_not_joined ColdIsing.TrueLaw.exists_long_contour ColdIsing.TrueLaw.exists_contour_up ColdIsing.TrueLaw.exists_contour_down
+GroupApproximation.Ising.InterfaceLaw ColdIsing.TrueLaw.sum_law_le_prob ColdIsing.TrueLaw.sum_long_le ColdIsing.TrueLaw.prob_le_sum_law
+GroupApproximation.Ising.FarClusters ColdIsing.TrueLaw.sum_clusters_le ColdIsing.TrueLaw.linked_of_cluster_ne_zero ColdIsing.TrueLaw.log_ratio ColdIsing.TrueLaw.mass_ratio_up ColdIsing.TrueLaw.mass_ratio_down

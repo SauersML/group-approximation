@@ -195,7 +195,7 @@ theorem minorNorm_le_of_weights [FiniteDimensional ℝ V] (hL2 : LemmaTwoForDeri
   obtain ⟨i₀⟩ := hne
   have hR : 1 ≤ R := (ha i₀).trans (haR i₀)
   have hR0 : 0 ≤ R := by linarith
-  set m : ℝ := Fintype.card ι with hmdef
+  set m : ℝ := (Fintype.card ι : ℝ) with hmdef
   have hm : 1 ≤ m := by
     have : 0 < Fintype.card ι := Fintype.card_pos_iff.2 ⟨i₀⟩
     exact_mod_cast this
@@ -215,18 +215,19 @@ theorem minorNorm_le_of_weights [FiniteDimensional ℝ V] (hL2 : LemmaTwoForDeri
   -- the pair of Lemma 2
   set c : ι → ℝ := fun i => (1 + t)⁻¹ * (φ i ^ (q + 2) * a i) with hcdef
   have hc0 : ∀ i, 0 ≤ c i := fun i => mul_nonneg hti.le (hc i)
-  have hcsum : ∑ i, c i = (1 + t)⁻¹ * t := by rw [hcdef, ← Finset.mul_sum]
+  have hcsum : ∑ i, c i = (1 + t)⁻¹ * t := (Finset.mul_sum _ _ _).symm
   have hcsum' : ∑ i, c i = 1 - (1 + t)⁻¹ := by
     rw [hcsum]
-    field_simp
-    ring
+    linear_combination inv_mul_cancel₀ ht0.ne'
   set H : V →L[ℝ] V := sumRankOne c z with hH
-  have hHnorm : ‖H‖ ≤ 1 - (1 + t)⁻¹ := hcsum' ▸ norm_sumRankOne_le hc0 hz
+  have hHnorm : ‖H‖ ≤ 1 - (1 + t)⁻¹ := by
+    rw [← hcsum']
+    exact norm_sumRankOne_le hc0 hz
   have hHin : ∀ v w, ⟪H v, w⟫ =
       (1 + t)⁻¹ * ∑ i, φ i ^ (q + 2) * a i * (⟪z i, v⟫ * ⟪z i, w⟫) := fun v w => by
     rw [hH, inner_sumRankOne, Finset.mul_sum]
     exact Finset.sum_congr rfl fun i _ => by
-      rw [hcdef]
+      simp only [hcdef]
       ring
   have hKK : ∀ v, (1 + t) * ‖v‖ ^ 2 - ∑ i, φ i ^ (q + 2) * a i * (⟪z i, v⟫ * ⟪z i, v⟫) ≤
       2 * ⟪K v, v⟫ := fun v => by

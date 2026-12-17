@@ -1,4 +1,5 @@
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import Mathlib.MeasureTheory.Integral.IntegrableOn
 import GroupApproximation.Taut.Cayley.Map
 
 set_option autoImplicit false

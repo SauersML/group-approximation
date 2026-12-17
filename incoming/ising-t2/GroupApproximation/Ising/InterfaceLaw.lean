@@ -13,7 +13,8 @@ contours `∂V` far from it.
 * `prob η C Λ β E`: the probability of the event `E` for the whole configuration.
 * `sum_law_le_prob`, `prob_le_sum_law`: from events of the interface to events of the configuration
   and back, up to configurations with a long contour through a given height.
-* `sum_long_le`: these are rare, uniformly in the interface and in the height of the cylinder.
+* `sum_long_le`: these are rare, uniformly in the interface and, if the heights are measured along
+  the axis of the cylinder, in the height of the cylinder.
 -/
 
 set_option autoImplicit false
@@ -314,8 +315,9 @@ def HasLong (k : Fin d) (s : ℤ) (n : ℕ) (V : Finset (Site d)) : Prop :=
   ∃ Γ ∈ parts near (bdry V), (∃ b ∈ Γ, b.1 k = s) ∧ n ≤ Γ.card
 
 open scoped Classical in
-/-- **Long contours through a given height are rare**, uniformly in the interface and in the height
-of the cylinder. -/
+/-- **Long contours through a given height are rare**, uniformly in the interface.  If `C` is a
+cylinder with the axis `k`, the bound does not depend on its height, either: `C` enters only through
+the number of plaquettes at the height `s`. -/
 theorem sum_long_le (hd : 2 ≤ d) (hΛ : Escapes η Λ) (hΛC : Λ ⊆ C) (hβ : 8 * (d : ℝ) ≤ β)
     (k : Fin d) (s : ℤ) (n : ℕ)
     (U : Finset (Site d)) :

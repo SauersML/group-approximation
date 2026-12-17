@@ -156,13 +156,17 @@ theorem lev_eq_zero {x : Seq N} (hx : ∃ n : ℕ, x (-(n : ℤ)) = 0) : lev x =
   omega
 
 theorem levT_eq_zero {x : Seq N} : levT x = 0 ↔ x 1 = 0 := by
-  rw [levT]
-  split_ifs with h
-  · exact ⟨fun _ => h, fun _ => rfl⟩
-  · exact ⟨fun h1 => absurd h1 (Nat.succ_ne_zero _), fun h1 => absurd h1 h⟩
+  by_cases h : x 1 = 0
+  · exact ⟨fun _ => h, fun _ => by rw [levT, if_pos h]⟩
+  · refine ⟨fun h1 => absurd h1 ?_, fun h1 => absurd h1 h⟩
+    rw [levT, if_neg h]
+    exact Nat.succ_ne_zero _
 
-theorem meas_letter (i : ℤ) : Meas fun x : Seq N => x i := fun a =>
-  measurable_pi_apply i (measurableSet_singleton a)
+theorem meas_letter (i : ℤ) : Meas fun x : Seq N => x i := by
+  intro a
+  have h : Measurable fun x : Seq N => x i := measurable_pi_apply i
+  have h1 := h (measurableSet_singleton a)
+  exact h1
 
 theorem meas_back : Meas (back : Seq N → ℕ) :=
   meas_sInf fun k => (meas_letter (-(k : ℤ))).map fun a => a = 0
@@ -207,7 +211,7 @@ theorem measurePreserving_shiftS : MeasurePreserving (shiftS N) (seqMeasure N) (
   measurePreserving_reindex (unif N) (j := fun i : ℤ => i + 1) (add_left_injective 1)
 
 theorem measurePreserving_shiftS_inv :
-    MeasurePreserving (shiftS N)⁻¹ (seqMeasure N) (seqMeasure N) :=
+    MeasurePreserving ((shiftS N)⁻¹ : Equiv.Perm (Seq N)) (seqMeasure N) (seqMeasure N) :=
   measurePreserving_reindex (unif N) (j := fun i : ℤ => i - 1) (sub_left_injective)
 
 theorem measurePreserving_flipT (k : Fin N) :

@@ -115,11 +115,12 @@ theorem logCosh_centre_le (hp : p ≠ 0) {ζ : Γ → V} (hζ : ∀ γ, ζ γ �
   have hmin := energy_centre_le hΓ hM hp hζ hy hI (hζ γ₀)
   have hex : ∃ b ∈ I, P.profile x (ζ b) ≤ P.profile (ζ γ₀) (ζ b) := by
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     refine absurd hmin (not_le.2 ?_)
     refine Finset.sum_lt_sum (fun b hb => mul_le_mul_of_nonneg_left (hcon b hb).le
       (pow_nonneg (weight_nonneg A i M b y) p)) ⟨γ₀, hγ₀I, ?_⟩
     refine mul_lt_mul_of_pos_left (hcon γ₀ hγ₀I) ?_
+    change 0 < weight A i M γ₀ y ^ p
     rw [hγ₀, one_pow]
     exact one_pos
   obtain ⟨b, hb, hbp⟩ := hex

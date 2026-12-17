@@ -132,8 +132,8 @@ theorem bistochastic : Det.Bistochastic (cayleyMap S) where
   trace A _ := by
     rw [cayleyMap_apply, trace_smul, trace_sub, trace_smul, trace_add, trace_smul, trace_one, hn,
       trace_sum]
-    simp only [trace_smul, hS.trace_zero hι, smul_zero, Finset.sum_const_zero, add_zero,
-      smul_eq_mul]
+    simp only [trace_smul, hS.trace_zero hι, smul_eq_mul, mul_zero, Finset.sum_const_zero,
+      add_zero]
     push_cast
     ring
   pos := posSemidef_of_unit _ fun u hu => by

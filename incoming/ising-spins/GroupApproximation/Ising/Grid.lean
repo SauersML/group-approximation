@@ -1,4 +1,12 @@
-import Mathlib
+import Mathlib.Algebra.Group.Pi.Lemmas
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Data.Finsupp.Defs
+import Mathlib.Data.Int.Interval
+import Mathlib.Data.Pi.Interval
+import Mathlib.Order.Interval.Finset.Nat
+import Mathlib.Tactic.Abel
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 
 /-!
 # Closed functions on the edges of `ℤ^d` have potentials

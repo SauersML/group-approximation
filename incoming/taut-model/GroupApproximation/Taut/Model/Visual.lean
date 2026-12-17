@@ -76,8 +76,9 @@ theorem integral_hyp (f : V K n → ℝ) :
   have h2 := he.integral_map (μ := Measure.comap (Hyp.val : Hyp K n → V K n) volume)
     fun x => Real.toNNReal (ch x ^ D) • f x
   rw [he.map_comap, range_val] at h2
-  rw [Hyp.volume_def, h1, integral_withDensity_eq_integral_smul
-    (continuous_real_toNNReal.comp (continuous_ch_pow D)).measurable, ← h2]
+  have hm : Measurable fun x : Hyp K n => Real.toNNReal (ch (x : V K n) ^ D) :=
+    (continuous_real_toNNReal.comp (continuous_ch_pow D)).measurable
+  rw [Hyp.volume_def, h1, integral_withDensity_eq_integral_smul hm, ← h2]
   refine setIntegral_congr_fun measurableSet_ball fun x hx => ?_
   change Real.toNNReal (ch x ^ D) • f x = ch x ^ D * f x
   rw [NNReal.smul_def, Real.coe_toNNReal _ (pow_pos (ch_pos (mem_ball_zero_iff.1 hx)) _).le,
@@ -240,7 +241,8 @@ theorem integral_visual0 {f : Bdry K n → ℝ} (hf : Continuous f) :
   rfl
 
 theorem continuous_buse_left (y : Hyp K n) : Continuous fun ξ : Bdry K n => buse ξ y :=
-  continuous_buse.comp (continuous_id.prodMk continuous_const)
+  (continuous_buse (K := K) (n := n)).comp (f := fun ξ => (ξ, y))
+    (continuous_id.prodMk continuous_const)
 
 theorem integral_visual (y : Hyp K n) (f : Bdry K n → ℝ) :
     ∫ ξ, f ξ ∂visual y =
@@ -250,8 +252,10 @@ theorem integral_visual (y : Hyp K n) (f : Bdry K n → ℝ) :
   have h1 : (fun ξ : Bdry K n => ENNReal.ofReal (Real.exp (-(entropy K n * buse ξ y)))) =
       fun ξ : Bdry K n =>
         ((Real.toNNReal (Real.exp (-(entropy K n * buse ξ y))) : NNReal) : ℝ≥0∞) := rfl
-  rw [visual, h1, integral_withDensity_eq_integral_smul
-    (continuous_real_toNNReal.comp hc).measurable]
+  have hm : Measurable fun ξ : Bdry K n =>
+      Real.toNNReal (Real.exp (-(entropy K n * buse ξ y))) :=
+    (continuous_real_toNNReal.comp hc).measurable
+  rw [visual, h1, integral_withDensity_eq_integral_smul hm]
   refine integral_congr_ae (Eventually.of_forall fun ξ => ?_)
   change Real.toNNReal (Real.exp _) • f ξ = _
   rw [NNReal.smul_def, Real.coe_toNNReal _ (Real.exp_pos _).le, smul_eq_mul]
@@ -291,8 +295,11 @@ theorem map_smul_visual0 (hN : 2 ≤ n * Module.finrank ℝ K) (g : hypGroup K n
     (hE.mul Ψ.continuous.continuousOn)
   have hc : Continuous fun ξ : Bdry K n => Real.exp (-(entropy K n * buse ξ y)) :=
     Real.continuous_exp.comp (continuous_const.mul (continuous_buse_left y)).neg
+  have hΦg : Continuous fun ξ : Bdry K n => Φ (g • ξ) := Φ.continuous.comp hg
+  have hcΦ : Continuous fun ξ : Bdry K n => Real.exp (-(entropy K n * buse ξ y)) * Φ ξ :=
+    hc.mul Φ.continuous
   rw [integral_map hg.measurable.aemeasurable Φ.continuous.aestronglyMeasurable, integral_visual,
-    integral_visual0 (Φ.continuous.comp hg), integral_visual0 (hc.mul Φ.continuous)]
+    integral_visual0 hΦg, integral_visual0 hcΦ]
   congr 1
   refine Eq.trans ?_ (h2.trans ?_)
   · refine integral_congr_ae (Eventually.of_forall fun ξ => ?_)
@@ -356,21 +363,29 @@ theorem visual_ne_zero_of_isOpen (y : Hyp K n) {U : Set (Bdry K n)} (hU : IsOpen
   exact h0.elim (measure_ne_top _ _) hpos
 
 /-- The visual measures have no atoms. -/
-theorem noAtoms_visual (hN : 2 ≤ n * Module.finrank ℝ K) (y : Hyp K n) : NoAtoms (visual y) := by
+theorem noAtoms_visual (hN : 2 ≤ n * Module.finrank ℝ K) (y : Hyp K n) :
+    NullSingletonClass (visual y) := by
   have hfin := two_le_finrank_V (K := K) hN
   refine ⟨fun ξ => ?_⟩
   have h0 : visual0 K n {ξ} = 0 := by
     have h1 : sph (V K n) (Bdry.ofSphere ⁻¹' {ξ}) = 0 := by
-      have h2 : (Bdry.ofSphere ⁻¹' {ξ} : Set (sphere (0 : V K n) 1)) = {ξ} := rfl
+      obtain ⟨ζ, hζ⟩ : ∃ ζ : sphere (0 : V K n) 1, Bdry.ofSphere ζ = ξ :=
+        ⟨⟨(ξ : V K n), mem_sphere_zero_iff_norm.2 ξ.norm_eq⟩, rfl⟩
+      have h2 : (Bdry.ofSphere ⁻¹' {ξ} : Set (sphere (0 : V K n) 1)) = {ζ} := by
+        ext η
+        rw [mem_preimage, mem_singleton_iff, mem_singleton_iff, ← hζ]
+        exact ⟨fun h => Subtype.ext (congrArg Bdry.val h), fun h => by rw [h]⟩
       rw [h2, Measure.toSphere_apply' _ (measurableSet_singleton _)]
-      have h3 : Ioo (0 : ℝ) 1 • ((↑) '' ({ξ} : Set (sphere (0 : V K n) 1)) : Set (V K n)) ⊆
-          (Submodule.span ℝ {(ξ : V K n)} : Set (V K n)) := by
+      have h3 : Ioo (0 : ℝ) 1 • ((↑) '' ({ζ} : Set (sphere (0 : V K n) 1)) : Set (V K n)) ⊆
+          (Submodule.span ℝ {(ζ : V K n)} : Set (V K n)) := by
         rintro _ ⟨r, -, _, ⟨η, rfl, rfl⟩, rfl⟩
         exact Submodule.smul_mem _ r (Submodule.mem_span_singleton_self _)
-      have h4 : (volume : Measure (V K n)) (Submodule.span ℝ {(ξ : V K n)} : Set (V K n)) = 0 := by
+      have h4 : (volume : Measure (V K n)) (Submodule.span ℝ {(ζ : V K n)} : Set (V K n)) = 0 := by
         refine Measure.addHaar_submodule _ _ fun h5 => ?_
-        have h6 : Module.finrank ℝ (Submodule.span ℝ {(ξ : V K n)}) ≤ 1 :=
-          finrank_span_singleton_le _
+        have h7 : (ζ : V K n) ≠ 0 := by
+          rw [← norm_ne_zero_iff, mem_sphere_zero_iff_norm.1 ζ.2]
+          exact one_ne_zero
+        have h6 := finrank_span_singleton (K := ℝ) h7
         rw [h5, finrank_top] at h6
         omega
       rw [measure_mono_null h3 h4, mul_zero]

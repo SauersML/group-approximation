@@ -601,7 +601,8 @@ theorem Thin.avoid {z : (ℕ × V × ℕ) × Bool} (hz : z.1 ∈ E) :
     · rw [hy]
       intro h3
       rcases h.2.1 z hz (h3.symm.trans h.1) with h4 | h4
-      · exact h1 (congrArg Prod.fst h4)
+      · have h5 : z.1 = (rv d).1 := congrArg Prod.fst h4
+        exact h1 h5
       · exact h2 d' List.mem_cons_self (congrArg Prod.fst h4).symm
     · exact Thin.avoid hz A d' h.2.2 (fun h3 => h2 d' List.mem_cons_self h3.symm)
         (fun a ha => h2 a (List.mem_cons_of_mem _ ha)) y hy
@@ -877,7 +878,6 @@ theorem Least.exists_near (M : Least x b P E) : ∃ S : Finset V, S.card ≤ 72 
         refine hn 0 (by omega) ?_
         rw [hnear]
         refine Finset.mem_image.2 ⟨rv d, Finset.mem_filter.2 ⟨mem_darts.2 hd, ?_⟩, rfl⟩
-        change 3 ≤ deg E (dst (rv d))
         rw [dst_rv]
         exact h3
       have h4 : deg E (den d) = 2 := by omega

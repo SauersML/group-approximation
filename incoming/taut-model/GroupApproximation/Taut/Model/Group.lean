@@ -176,8 +176,8 @@ theorem one_sub_norm_sq_frac (g : hypGroup K n) {x : V K n} (hx : ‖x‖ ≤ 1)
     rw [hdot_self, sub_smul, one_smul]
   rw [h1, h1, mul_smul_comm, mul_one, smul_mul_assoc, IsHypScalar.star_mul_self_eq, smul_smul] at h
   have h2 := smul_one_injective (K := K) h
-  simp only at h2
-  rw [← h2, mul_comm]
+  rw [mul_comm]
+  exact h2
 
 theorem norm_frac_lt (g : hypGroup K n) {x : V K n} (hx : ‖x‖ < 1) : ‖frac g x‖ < 1 := by
   have h := one_sub_norm_sq_frac g hx.le
@@ -196,7 +196,7 @@ theorem norm_frac_eq (g : hypGroup K n) {x : V K n} (hx : ‖x‖ = 1) : ‖frac
   rw [hx, one_pow, sub_self] at h
   have h2 : 1 - ‖frac g x‖ ^ 2 = 0 := (mul_eq_zero.1 h).resolve_left h1
   have h3 : ‖frac g x‖ ^ 2 = 1 := by linarith
-  exact (sq_eq_one_iff_of_nonneg (norm_nonneg _)).1 h3
+  exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero).1 h3
 
 theorem norm_frac_le (g : hypGroup K n) {x : V K n} (hx : ‖x‖ ≤ 1) : ‖frac g x‖ ≤ 1 := by
   rcases hx.lt_or_eq with h | h

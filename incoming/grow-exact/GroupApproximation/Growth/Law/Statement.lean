@@ -122,7 +122,9 @@ def LawFromBumps : Prop :=
     ⦃j₀ : J⦄ ⦃s₀ : S⦄, Spreads l ν →
     (∀ᶠ T in l, (∀ᵐ z ∂(P T : Measure (J × S → ℝ)), z (j₀, s₀) = 0) ∧
       ∀ᵐ z ∂(P' T : Measure (J × S → ℝ)), z (j₀, s₀) = 0) →
-    Agree l (bumps S) (fun _ _ ↦ 0) (fun T ↦ spread (ν T) (P T)) (fun T ↦ spread (ν T) (P' T)) →
+    Agree l (bumps S) (fun _ _ ↦ 0)
+      (fun T ↦ spread (ν T) (P T : Measure (J × S → ℝ)))
+      (fun T ↦ spread (ν T) (P' T : Measure (J × S → ℝ))) →
     Tendsto P' l (𝓝 Q) → Tendsto P l (𝓝 Q)
 
 /-- **From test functions to the law.**  The same with increasing test functions, or with decreasing
@@ -134,7 +136,9 @@ def LawFromTests : Prop :=
     (∀ᶠ T in l, (∀ᵐ z ∂(P T : Measure (J × S → ℝ)), z (j₀, s₀) = 0) ∧
       ∀ᵐ z ∂(P' T : Measure (J × S → ℝ)), z (j₀, s₀) = 0) →
     tests S ⊆ 𝒞 ∨ cotests S ⊆ 𝒞 →
-    Agree l 𝒞 a (fun T ↦ spread (ν T) (P T)) (fun T ↦ spread (ν T) (P' T)) →
+    Agree l 𝒞 a
+      (fun T ↦ spread (ν T) (P T : Measure (J × S → ℝ)))
+      (fun T ↦ spread (ν T) (P' T : Measure (J × S → ℝ))) →
     Tendsto P' l (𝓝 Q) → Tendsto P l (𝓝 Q)
 
 /-- Every even height `2 * k` has the mass `ε * w (ε * (2 * k))` and sits at `ε * (2 * k)`. -/

@@ -73,8 +73,8 @@ noncomputable def cayleyMap (S : ι → Matrix n n ℝ) : Matrix n n ℝ →ₗ[
     simp only [trace_add, Matrix.mul_add, _root_.add_smul, Finset.sum_add_distrib]
     module
   map_smul' c A := by
-    simp only [trace_smul, Matrix.mul_smul, smul_eq_mul, _root_.mul_smul, ← Finset.smul_sum,
-      RingHom.id_apply]
+    simp only [trace_smul, Matrix.mul_smul, smul_eq_mul, SemigroupAction.mul_smul,
+      ← Finset.smul_sum, RingHom.id_apply]
     module
 
 /-! ## The statements -/
