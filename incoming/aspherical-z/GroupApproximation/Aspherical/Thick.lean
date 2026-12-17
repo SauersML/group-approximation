@@ -41,11 +41,11 @@ theorem isOpenEmbedding_of_inverse {A Y : Type*} [TopologicalSpace A] [Topologic
 /-- The line is an open interval. -/
 def lineIoo : ℝ ≃ₜ Ioo (-1 : ℝ) 1 := (orderIsoIooNegOneOne ℝ).toHomeomorph
 
-theorem turn_eq_circle (t : ℝ) : turn t = (Circle.exp (2 * Real.pi * t) : ℂ) := by
+theorem turn_eq_circle (t : ℝ) : Sphere.turn t = (Circle.exp (2 * Real.pi * t) : ℂ) := by
   rw [Circle.coe_exp]
-  simp only [turn, Complex.ofReal_mul, Complex.ofReal_ofNat]
+  simp only [Sphere.turn, Complex.ofReal_mul, Complex.ofReal_ofNat]
 
-theorem turn_arg {z : ℂ} (hz : ‖z‖ = 1) : turn (Complex.arg z / (2 * Real.pi)) = z := by
+theorem turn_arg {z : ℂ} (hz : ‖z‖ = 1) : Sphere.turn (Complex.arg z / (2 * Real.pi)) = z := by
   have h1 : 2 * Real.pi * (Complex.arg z / (2 * Real.pi)) = Complex.arg z :=
     mul_div_cancel₀ _ Real.two_pi_pos.ne'
   have h2 := Complex.norm_mul_exp_arg_mul_I z
@@ -53,7 +53,7 @@ theorem turn_arg {z : ℂ} (hz : ‖z‖ = 1) : turn (Complex.arg z / (2 * Real.
   rw [turn_eq_circle, h1, Circle.coe_exp]
   exact h2
 
-theorem arg_turn {t : ℝ} (h1 : -(1 / 2) < t) (h2 : t < 1 / 2) : Complex.arg (turn t) = 2 * Real.pi * t := by
+theorem arg_turn {t : ℝ} (h1 : -(1 / 2) < t) (h2 : t < 1 / 2) : Complex.arg (Sphere.turn t) = 2 * Real.pi * t := by
   have h3 : 0 < Real.pi * (t + 1 / 2) := mul_pos Real.pi_pos (by linarith)
   have h4 : 0 < Real.pi * (1 / 2 - t) := mul_pos Real.pi_pos (by linarith)
   rw [turn_eq_circle]
@@ -313,6 +313,12 @@ theorem flowT_flowT (s t : ℝ) (x : S.Theta) (h : s + t = 0) : S.flowT s (S.flo
   rw [h]
   exact S.actsOn_flow.zero x (mem_univ x)
 
+/-- From the part of `Theta` that does not lie over `-1` to `W × ℝ`: follow the flow back to `W`, and
+remember the time. -/
+def unthick (x : S.Slit γ l) : S.W γ l × ℝ :=
+  (⟨(S.flowT (-(Complex.arg (S.phase γ l x.1) / (2 * Real.pi))) x.1).1, S.flow_back_mem γ l x.1⟩,
+    lineIoo.symm ⟨Complex.arg (S.phase γ l x.1) / Real.pi, S.arg_mem_line γ l x⟩)
+
 /-- **`W × ℝ` is an open piece of `Theta`.** -/
 theorem isOpenEmbedding_thickW : IsOpenEmbedding (S.thickW γ l) := by
   have hO : IsOpen (S.Slit γ l) := Complex.isOpen_slitPlane.preimage (S.continuous_phase γ l)
@@ -322,19 +328,34 @@ theorem isOpenEmbedding_thickW : IsOpenEmbedding (S.thickW γ l) := by
   have harg : Continuous fun x : S.Slit γ l ↦ Complex.arg (S.phase γ l x.1) :=
     Complex.continuousOn_arg.comp_continuous ((S.continuous_phase γ l).comp continuous_subtype_val)
       fun x ↦ x.2
-  refine isOpenEmbedding_of_inverse hO ?_ (S.thickW_mem γ l)
-    (fun x ↦ (⟨_, S.flow_back_mem γ l x.1⟩, lineIoo.symm ⟨_, S.arg_mem_line γ l x⟩)) ?_ (fun p ↦ ?_)
-    fun x ↦ ?_
-  · exact hF.comp (((continuous_subtype_val.comp (lineIoo.continuous.comp continuous_snd)).div_const 2).prodMk
-      ((continuous_subtype_val.comp continuous_fst).subtype_mk fun p ↦ p.1.2.1))
-  · refine Continuous.prodMk (Continuous.subtype_mk (continuous_subtype_val.comp
-      (hF.comp ((harg.div_const _).neg.prodMk continuous_subtype_val))) _) ?_
-    exact lineIoo.symm.continuous.comp ((harg.div_const _).subtype_mk _)
+  -- the map is continuous
+  have c1 : Continuous fun p : S.W γ l × ℝ ↦ (lineIoo p.2 : ℝ) / 2 :=
+    (continuous_subtype_val.comp (lineIoo.continuous.comp continuous_snd)).div_const 2
+  have c2 : Continuous fun p : S.W γ l × ℝ ↦ (⟨p.1.1, p.1.2.1⟩ : S.Theta) :=
+    (continuous_subtype_val.comp continuous_fst).subtype_mk _
+  have c3 := hF.comp (c1.prodMk c2)
+  have c4 : Continuous (S.thickW γ l) := c3
+  -- the inverse is continuous
+  have d1 : Continuous fun x : S.Slit γ l ↦ -(Complex.arg (S.phase γ l x.1) / (2 * Real.pi)) :=
+    (harg.div_const _).neg
+  have d2 := hF.comp (d1.prodMk continuous_subtype_val)
+  have d3 : Continuous fun x : S.Slit γ l ↦
+      S.flowT (-(Complex.arg (S.phase γ l x.1) / (2 * Real.pi))) x.1 := d2
+  have d4 : Continuous fun x : S.Slit γ l ↦
+      (⟨(S.flowT (-(Complex.arg (S.phase γ l x.1) / (2 * Real.pi))) x.1).1,
+        S.flow_back_mem γ l x.1⟩ : S.W γ l) := (continuous_subtype_val.comp d3).subtype_mk _
+  have d5 : Continuous fun x : S.Slit γ l ↦
+      (⟨Complex.arg (S.phase γ l x.1) / Real.pi, S.arg_mem_line γ l x⟩ : Ioo (-1 : ℝ) 1) :=
+    (harg.div_const _).subtype_mk _
+  have d6 := d4.prodMk (lineIoo.symm.continuous.comp d5)
+  have d7 : Continuous (S.unthick γ l) := d6
+  refine isOpenEmbedding_of_inverse hO c4 (S.thickW_mem γ l) (S.unthick γ l) d7 (fun p ↦ ?_) fun x ↦ ?_
   · have h := S.arg_phase_thickW γ l p
     refine Prod.ext (Subtype.ext ?_) ?_
     · have h1 : -(Complex.arg (S.phase γ l (S.thickW γ l p)) / (2 * Real.pi)) + (lineIoo p.2 : ℝ) / 2 = 0 := by
         rw [h, mul_comm 2 Real.pi, mul_div_mul_left _ _ Real.pi_ne_zero, neg_add_cancel]
-      exact congrArg Subtype.val (S.flowT_flowT _ _ ⟨p.1.1, p.1.2.1⟩ h1)
+      have h2 := congrArg Subtype.val (S.flowT_flowT _ _ ⟨p.1.1, p.1.2.1⟩ h1)
+      exact h2
     · have h1 : Complex.arg (S.phase γ l (S.thickW γ l p)) / Real.pi = (lineIoo p.2 : ℝ) := by
         rw [h, mul_div_cancel_left₀ _ Real.pi_ne_zero]
       have h2 : (⟨_, S.arg_mem_line γ l ⟨S.thickW γ l p, S.thickW_mem γ l p⟩⟩ : Ioo (-1 : ℝ) 1) =
@@ -490,8 +511,12 @@ theorem mir_thickW (p : S.W γ l × ℝ) (r : HalfCube.Cell S.U) :
 theorem exists_thick : ∃ w : S.W γ l × (ℝ × ℝ) → S.Ball, IsOpenEmbedding w ∧
     ∀ q (r : HalfCube.Cell S.U), S.mir r (w q).1 = 0 ↔ S.mir r q.1.1 = 0 := by
   refine ⟨fun q ↦ S.thickTheta (S.thickW γ l (q.1, q.2.1), q.2.2), ?_, fun q r ↦ ?_⟩
-  · exact (S.isOpenEmbedding_thickTheta.comp ((S.isOpenEmbedding_thickW γ l).prodMap IsOpenEmbedding.id)).comp
-      (Homeomorph.prodAssoc (S.W γ l) ℝ ℝ).symm.isOpenEmbedding
+  · have e1 : IsOpenEmbedding (Prod.map (S.thickW γ l) (id : ℝ → ℝ)) :=
+      (S.isOpenEmbedding_thickW γ l).prodMap IsOpenEmbedding.id
+    have e2 := e1.comp (Homeomorph.prodAssoc (S.W γ l) ℝ ℝ).symm.isOpenEmbedding
+    have e3 : IsOpenEmbedding fun q : S.W γ l × (ℝ × ℝ) ↦ (S.thickW γ l (q.1, q.2.1), q.2.2) := e2
+    have e4 := S.isOpenEmbedding_thickTheta.comp e3
+    exact e4
   · exact (S.mir_thickTheta _ r).trans (S.mir_thickW γ l _ r)
 
 end Ball

@@ -105,12 +105,14 @@ theorem weaklyContractible_mirror {S E N Q : Type} [TopologicalSpace S] [Topolog
   -- the lift in `E`
   obtain ⟨x, hx, ⟨f⟩⟩ := exists_mirror_homeo hp hφ hF hc e hcc' hT hT' hTT (j := j)
     (fun y hy ↦ hloc.eventually_preimage hp.isCoveringMap hy)
-    (fun n x y hn hy hny ↦ hfree n y hn (connectedComponentIn_subset _ _ hy) (by
+    (fun n x y hn hy hny ↦ by
+      have h1 : y ∈ p ⁻¹' {w | m j w = 0} := connectedComponentIn_subset _ _ hy
       rw [connectedComponentIn_eq hy] at hny
-      exact hny)) s hx'
+      exact hfree n y hn h1 hny) s hx'
   obtain ⟨h1, h2⟩ := hlift x hx
-  haveI := ContinuousMap.HomotopyEquiv.simplyConnectedSpace (hY := h1) f.toHomotopyEquiv
-  exact WeaklyContractible.of_acyclic_coe fun i hi ↦ isZero_homology_of_homeomorph f (h2 i hi)
+  refine @WeaklyContractible.of_acyclic_coe _ _ _ ?_ fun i hi ↦
+    isZero_homology_of_homeomorph f (h2 i hi)
+  exact ContinuousMap.HomotopyEquiv.simplyConnectedSpace (hY := h1) f.toHomotopyEquiv
 
 end IsConical
 

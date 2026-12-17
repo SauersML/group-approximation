@@ -144,15 +144,16 @@ theorem isOpen_coneZone [Finite V] : IsOpen (S.coneZone V₁ φ) := by
   rw [e]
   have h1 : ∀ y, Continuous fun x : S.kerCone φ ↦ S.om y x.1 := fun y ↦
     (S.om_continuous y).comp continuous_subtype_val
-  refine (isOpen_iInter_of_finite fun y ↦
-    isOpen_lt continuous_const (Complex.continuous_re.comp (h1 y))).inter ?_
-  refine (isOpen_iInter_of_finite fun y ↦
-    isOpen_lt (Complex.continuous_im.comp (h1 y)).abs continuous_const).inter ?_
-  refine (isOpen_iUnion fun y ↦ isOpen_lt (h1 y).norm continuous_const).inter ?_
-  exact (isOpen_iInter_of_finite fun u ↦
-    isOpen_lt ((continuous_apply u).comp continuous_subtype_val) continuous_const).inter
-      (isOpen_lt continuous_const
-        ((S.continuous_corePart V₁).comp continuous_subtype_val).norm)
+  refine IsOpen.inter ?_ (IsOpen.inter ?_ (IsOpen.inter ?_ (IsOpen.inter ?_ ?_)))
+  · exact isOpen_iInter_of_finite fun y ↦
+      isOpen_lt continuous_const (Complex.continuous_re.comp (h1 y))
+  · exact isOpen_iInter_of_finite fun y ↦
+      isOpen_lt (Complex.continuous_im.comp (h1 y)).abs continuous_const
+  · exact isOpen_iUnion fun y ↦ isOpen_lt (h1 y).norm continuous_const
+  · exact isOpen_iInter_of_finite fun u ↦
+      isOpen_lt ((continuous_apply u).comp continuous_subtype_val) continuous_const
+  · exact isOpen_lt continuous_const
+      ((S.continuous_corePart V₁).comp continuous_subtype_val).norm
 
 variable {S V₁ φ} in
 theorem three_lt {x : S.kerCone φ} (hx : x ∈ S.coneZone V₁ φ) : 3 < ‖S.invs x.1‖ := by

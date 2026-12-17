@@ -66,7 +66,8 @@ theorem pushBy_ne (t : unitInterval) (x : ↥({S.middle}ᶜ : Set S.Ball)) :
     (⟨S.pushBy (t : ℝ) x.1.1 • x.1.1, S.pushBy_mem t x⟩ : S.Ball) ∈ ({S.middle}ᶜ : Set S.Ball) := by
   intro e
   have h1 := (pushBy_bounds (S := S) t.2.1 t.2.2 (S.norm_pos_of_ne x) (S.norm_le_one x.1.2)).1
-  have h2 : S.pushBy (t : ℝ) x.1.1 • x.1.1 = 0 := congrArg Subtype.val (e : _ = S.middle)
+  have h3 := congrArg Subtype.val (e : _ = S.middle)
+  have h2 : S.pushBy (t : ℝ) x.1.1 • x.1.1 = 0 := h3
   exact smul_ne_zero h1.ne' (norm_pos_iff.1 (S.norm_pos_of_ne x)) h2
 
 /-- The ball without the middle point, pushed along the lines through the middle point. -/

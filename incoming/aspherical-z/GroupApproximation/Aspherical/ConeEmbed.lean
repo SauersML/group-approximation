@@ -55,7 +55,7 @@ theorem section_coreMap
       ring
     · rw [h2 y hy, mul_zero]
       rcases S.core_cases V₁ (S.ι (y, b)) with ⟨y', hy', b', e⟩ | ⟨-, h⟩
-      · have h3 : y' = y := congrArg Prod.fst (S.ι.injective e)
+      · have h3 : y' = y := (Prod.ext_iff.1 (S.ι.injective e)).1
         exact absurd (h3 ▸ hy') hy
       · exact h ξ.1
   · rcases S.core_cases V₁ v with ⟨y, -, b, e⟩ | ⟨-, h⟩
@@ -141,7 +141,8 @@ theorem exists_conical_nbhd {c : V → ℝ} (hne : V₁.Nonempty)
     have l₃ := (e₁.trans e₂).left_inv s₃
     rw [v₃] at t₃ l₃
     rw [hψ]
-    exact ⟨t₃, congrArg Subtype.val l₃⟩
+    have l₄ := congrArg Subtype.val l₃
+    exact ⟨t₃, l₄⟩
   obtain ⟨i, hi, hi'⟩ := hc.exists_openEmbedding ψ fun x hx ↦ (hs x (le_of_eq hx)).1
   refine ⟨i, hi, fun ξ u h1 h2 ↦ ?_⟩
   have h3 := S.radius_coreMap h0 ξ

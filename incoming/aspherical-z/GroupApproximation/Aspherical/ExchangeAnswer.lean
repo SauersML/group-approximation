@@ -61,7 +61,7 @@ theorem isQuotientCoveringMap_of_unroll {S Y : Type} [TopologicalSpace S] [Topol
     apply_eq_iff_mem_orbit := fun {e₁ e₂} ↦ ⟨fun h ↦ ?_, ?_⟩
     disjoint := fun e ↦ ?_ }
   · have h1 := (hf e₁).symm.trans ((congrArg k h).trans (hf e₂))
-    obtain ⟨m, hm⟩ := exists_smul_eq e₁ e₂ (congrArg Prod.fst h1) (congrArg Prod.snd h1)
+    obtain ⟨m, hm⟩ := exists_smul_eq e₁ e₂ (Prod.ext_iff.1 h1).1 (Prod.ext_iff.1 h1).2
     exact ⟨m, hm⟩
   · rintro ⟨m, rfl⟩
     refine hk.injective ((hf _).trans (Eq.trans ?_ (hf e₂).symm))

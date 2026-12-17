@@ -63,8 +63,10 @@ theorem Reflected.exists_piece [Finite J'] {w : W × P → B} (hw : IsOpenEmbedd
     exact one_pos.trans_eq (Function.extend_apply' a.1.1.2 1 j' fun ⟨j, e⟩ ↦ hj j e).symm
   have hgf : ∀ a, g ⟨Reflected.piece w κ h1 a, hpO a⟩ = a := fun a ↦ by
     have e : q ⟨Reflected.piece w κ h1 a, hpO a⟩ = (a.1.1.1, a.2) := hw.injective (hq _)
-    exact Prod.ext (Subtype.ext (Prod.ext (congrArg (fun c : W × P ↦ c.1) e)
-      (funext fun j ↦ κ.injective.extend_apply a.1.1.2 1 j))) (congrArg (fun c : W × P ↦ c.2) e)
+    have e1 := congrArg (fun c : W × P ↦ c.1) e
+    have e2 := congrArg (fun c : W × P ↦ c.2) e
+    exact Prod.ext (Subtype.ext (Prod.ext e1
+      (funext fun j ↦ κ.injective.extend_apply a.1.1.2 1 j))) e2
   have hfg : ∀ z : O, Reflected.piece w κ h1 (g z) = z := fun z ↦ by
     refine Subtype.ext (Prod.ext (hq z) (funext fun j' ↦ ?_))
     by_cases hj : ∃ j, κ j = j'
@@ -115,8 +117,9 @@ theorem exists_thick_reflected :
         Reflected (fun (r : S.BallMirror) ↦ {x : S.Ball | S.mir r.1 x.1 = 0}), IsOpenEmbedding e := by
   obtain ⟨w, hw, hm⟩ := S.exists_thick γ l
   let κ : S.Mirror γ l ↪ S.BallMirror :=
-    ⟨fun r ↦ ⟨r.1, r.2.imp fun _ hx ↦ ⟨hx.1.1.1, hx.2⟩⟩, fun r r' e ↦
-      Subtype.ext (congrArg (fun s : S.BallMirror ↦ s.1) e)⟩
+    ⟨fun r ↦ ⟨r.1, r.2.imp fun _ hx ↦ ⟨hx.1.1.1, hx.2⟩⟩, fun r r' e ↦ by
+      have h := congrArg (fun s : S.BallMirror ↦ s.1) e
+      exact Subtype.ext h⟩
   obtain ⟨e, he, -, -⟩ := Reflected.exists_piece
     (F := fun (r : S.Mirror γ l) ↦ {x : S.W γ l | S.mir r.1 x.1 = 0})
     (F' := fun (r : S.BallMirror) ↦ {x : S.Ball | S.mir r.1 x.1 = 0}) hw κ (fun q j ↦ hm q j.1)

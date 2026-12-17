@@ -183,7 +183,8 @@ theorem eq_one_of_toRaag (Φ : Set V) (y : V) {p : Part γ Φ} (hp : p ∈ Lk γ
     | mem q hq =>
       obtain ⟨z, hz, rfl⟩ := hq
       have e : toRaag γ Φ (tt γ Φ z) = if z ∈ Φ then vv G z else 1 := lift_tt ..
-      rw [map_mul, map_mul, map_inv, toRaag_inG, one_mul, inv_one, mul_one, e]
+      rw [map_mul (toRaag γ Φ), map_mul (toRaag γ Φ), map_inv (toRaag γ Φ), toRaag_inG, one_mul, inv_one,
+        mul_one, e]
       by_cases hzΦ : z ∈ Φ
       · rw [if_pos hzΦ, raagLift_vv]
         exact if_pos hz
@@ -278,26 +279,26 @@ theorem exists_iso : ∃ e : Ext (Lk γ Φ y) ≃* Part γ (insert y Φ),
     HNNExtension.lift j (tt γ (insert y Φ) y) fun q ↦ hcomm q q.2
   have hbH : ∀ h, b (inH _ h) = j h := fun h ↦ HNNExtension.lift_of ..
   have hbt : b HNNExtension.t = tt γ (insert y Φ) y := HNNExtension.lift_t ..
-  have hfG : ∀ a, toExt γ (Φ := Φ) (y := y) (inG γ _ a) = inH _ (inG γ Φ a) := fun a ↦ lift_inG ..
-  have hft : ∀ z, toExt γ (Φ := Φ) (y := y) (tt γ _ z) =
+  have hfG : ∀ a, toExt γ hy (inG γ _ a) = inH _ (inG γ Φ a) := fun a ↦ lift_inG ..
+  have hft : ∀ z, toExt γ hy (tt γ _ z) =
       if z = y then HNNExtension.t else inH (Lk γ Φ y) (tt γ Φ z) := fun z ↦ lift_tt ..
-  have h1 : b.comp (toExt γ (Φ := Φ) (y := y)) = MonoidHom.id _ := by
+  have h1 : b.comp (toExt γ hy) = MonoidHom.id _ := by
     refine part_hom_ext γ (fun a ↦ ?_) fun z ↦ ?_
     · rw [MonoidHom.comp_apply, hfG, hbH, hj1, MonoidHom.id_apply]
     · rw [MonoidHom.comp_apply, hft, MonoidHom.id_apply]
       by_cases hz : z = y
       · rw [if_pos hz, hbt, hz]
       · rw [if_neg hz, hbH, hjz z hz]
-  have h2 : (toExt γ (Φ := Φ) (y := y)).comp b = MonoidHom.id _ := by
+  have h2 : (toExt γ hy).comp b = MonoidHom.id _ := by
     refine HNNExtension.hom_ext (part_hom_ext γ (fun a ↦ ?_) fun z ↦ ?_) ?_
-    · change toExt γ (b (inH _ (inG γ Φ a))) = inH _ (inG γ Φ a)
+    · change toExt γ hy (b (inH _ (inG γ Φ a))) = inH _ (inG γ Φ a)
       rw [hbH, hj1, hfG]
-    · change toExt γ (b (inH _ (tt γ Φ z))) = inH _ (tt γ Φ z)
+    · change toExt γ hy (b (inH _ (tt γ Φ z))) = inH _ (tt γ Φ z)
       rw [hbH]
       by_cases hz : z = y
       · rw [hz, hj3, map_one, tt_eq_one γ hy, map_one]
       · rw [hjz z hz, hft, if_neg hz]
-    · change toExt γ (b HNNExtension.t) = HNNExtension.t
+    · change toExt γ hy (b HNNExtension.t) = HNNExtension.t
       rw [hbt, hft, if_pos rfl]
   exact ⟨MonoidHom.toMulEquiv b _ h2 h1, fun a ↦ (hbH _).trans (hj1 a), hbt,
     fun z hz ↦ (hbH _).trans (hj2 z hz)⟩
@@ -393,8 +394,10 @@ def univIso : Part γ Set.univ ≃* γ.Cgrp :=
 
 /-- The count `e` exists. -/
 theorem exists_count [DecidableEq V] : ∃ e, γ.IsCount e := by
-  let c : Monoid.Coprod Γ (FreeGroup V) →* Multiplicative (V → ℤ) :=
-    Monoid.Coprod.lift 1 (FreeGroup.lift fun y ↦ Multiplicative.ofAdd (Pi.single y 1))
+  let f₁ : Γ →* Multiplicative (V → ℤ) := 1
+  let f₂ : FreeGroup V →* Multiplicative (V → ℤ) :=
+    FreeGroup.lift fun y ↦ Multiplicative.ofAdd (Pi.single y 1)
+  let c : Monoid.Coprod Γ (FreeGroup V) →* Multiplicative (V → ℤ) := Monoid.Coprod.lift f₁ f₂
   have hc : Subgroup.normalClosure γ.rels ≤ c.ker := by
     refine Subgroup.normalClosure_le_normal ?_
     rintro _ ⟨y, z, -, rfl⟩
@@ -402,8 +405,8 @@ theorem exists_count [DecidableEq V] : ∃ e, γ.IsCount e := by
     rw [map_commutatorElement, commutatorElement_eq_one_iff_commute]
     exact Commute.all _ _
   refine ⟨QuotientGroup.lift _ c fun a ha ↦ hc ha, ⟨fun a ↦ ?_, fun y ↦ ?_⟩⟩
-  · exact Monoid.Coprod.lift_apply_inl _ _ a
-  · exact (Monoid.Coprod.lift_apply_inr _ _ _).trans FreeGroup.lift_apply_of
+  · exact Monoid.Coprod.lift_apply_inl f₁ f₂ a
+  · exact (Monoid.Coprod.lift_apply_inr f₁ f₂ _).trans FreeGroup.lift_apply_of
 
 /-- **A row `Γ, l, A` stays a row in `Cgrp`**, for a map `χ` that is `l` on `Γ` and one on every
 generator `t y`.  The group `Γ` embeds in `Cgrp`, and what dies when the commutators of `A` are killed

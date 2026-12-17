@@ -47,7 +47,8 @@ theorem old_mem_range_new (h : IsConical ρ) (hi : Function.Injective i) (hi' : 
   · rintro ⟨b, hb⟩
     obtain ⟨p, hp, -⟩ := (Glued.left_eq_right (rimMap_injective (ρ := ρ) hi)
       ((rimMap_injective (ρ := ρ) hi').comp h.flip.injective)).1 hb.symm
-    exact ⟨p.1, congrArg Subtype.val hp⟩
+    have h3 := congrArg Subtype.val hp
+    exact ⟨p.1, h3⟩
 
 /-- **The exchange of a piece that meets no mirror keeps the top homology of the reflected space**, if
 the piece that comes in has no homology one degree lower. -/
