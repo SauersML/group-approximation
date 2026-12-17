@@ -3,7 +3,7 @@
                             puts all noted lanes on main under incoming/LANE/, in one commit [skip ci],
                             fetches the new logs and PDFs,
                             and sees to it that up to MOST machines of the workflow lean-lanes work on what waits.
-  incoming.py wait LANE   sleeps until the log for the newest files of LANE is there, or a refusal, prints it and ends (no loop)
+  incoming.py wait LANE   sleeps until the log for the newest files of LANE is there, or a refusal, prints it and ends (no loop; the sleeper is one cat)
   incoming.py news        the same for everything new of all lanes
 Nobody else pushes lanes, so many authors at the same time cost no more git than one.
 A push never takes a file away unless the job names it with `drop`. A newer push takes the place of one that has not been built yet,
@@ -288,7 +288,7 @@ def serve():
     l = open(D + "/lock", "w")
     try: fcntl.flock(l, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except BlockingIOError: return
-    os.nice(5); seen = set(open(D + "/runs").read().split()) if os.path.exists(D + "/runs") else set(); idle = time.time(); paper = 0
+    os.nice(5); seen = set(open(D + "/runs").read().split()) if os.path.exists(D + "/runs") else set(); idle = time.time(); paper = 0; left = {}
     print(time.strftime("%F %T"), "serving", flush=True)
     while time.time() - idle < 2400 or os.path.exists(D + "/until") and time.time() < float(open(D + "/until").read() or 0):
         begin = time.time()
@@ -306,7 +306,8 @@ def serve():
             if want: idle = time.time(); machines(want, lines(first))
             no, noted = held(name="refused"), held()
             for x in os.listdir(D + "/bells") if os.path.isdir(D + "/bells") else []:
-                if x not in noted and (x in no or x in T and built(x, T[x])): wake(f"{D}/bells/{x}")
+                left[x] = 0 if x in T else left.get(x, 0) + 1   # rounds since the lane has left incoming/
+                if x not in noted and (x in no or x in T and built(x, T[x]) or 0 < left[x] < 4): wake(f"{D}/bells/{x}")
         except (SystemExit, Exception) as x: print(time.strftime("%T"), "round broken off:", type(x).__name__, x, flush=True)   # the next one tries again
         ring(); time.sleep(max(10, 120 - (time.time() - begin)))
 
@@ -317,21 +318,26 @@ def listen():
     if len(open(f).readlines()) <= old: open(D + "/bell").read()
     new = open(f).readlines(); print("".join(new[old:]), end=""); open(s, "w").write(str(len(new)))
 
-def wait(lane):
-    """Sleep on the lane's own named pipe until its newest files have a log, or were refused."""
+def wait(lane, again=False):
+    """Until the newest files of the lane have a log, were refused, or have left incoming/: sleep on the lane's own named pipe.
+    The sleeper is one `cat` (wait.sh), not a Python. It starts nothing and asks nobody; the background process rings."""
     os.makedirs(D + "/bells", exist_ok=True); bell = f"{D}/bells/{lane}"
     if not os.path.exists(bell): os.mkfifo(bell)
     serve_soon()
-    while True:
-        if lane not in held():
-            if why := held(name="refused").get(lane): sys.exit(f"{lane} was not pushed: {why}")
-            if (t := tree(lane)) and built(lane, t): print(log(lane)[:60000]); return
-        open(bell).read()
+    if lane not in held():
+        if why := held(name="refused").get(lane): sys.exit(f"{lane} was not pushed: {why}")
+        t = tree(lane)
+        if t and built(lane, t): print(log(lane)[:60000]); return
+        if not t: print(f"incoming/{lane} is not on main any more: its files have landed or were taken out. Nothing is left to wait for. The last log began:\n" + "\n".join(log(lane).split("\n")[:6])); return
+    if not again:
+        o = subprocess.run(["pgrep", "-f", f"(incoming.py wait {lane}|^cat .*/bells/{lane})$"], capture_output=True, text=True).stdout.split(); o = [x for x in o if int(x) != os.getpid()]
+        if o: print(f"There is a waiter for {lane} already (pid {', '.join(o)}). If it is yours, one is enough: it wakes you too.", flush=True)
+    os.execv("/bin/sh", ["sh", os.path.join(os.path.dirname(os.path.abspath(__file__)), "wait.sh"), bell, lane])
 
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a == ["serve"]: serve()
     elif a == ["start"]: serve_soon()
     elif a == ["news"]: listen()
-    elif len(a) == 2 and a[0] == "wait": wait(a[1])
+    elif len(a) in (2, 3) and a[0] == "wait": wait(a[1], a[2:] == ["again"])
     else: sys.exit(__doc__)
