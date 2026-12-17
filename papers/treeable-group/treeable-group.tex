@@ -274,6 +274,8 @@ Let $T$ be a treeing of a free action $z$, and let $K_1,K_2,\dots$ be graphs on 
 \end{lemma}
 
 Nothing is assumed about how $K_j$ lies relative to $T$. The idea: $T$ says how to join points, $K_j$ says along which edges, and the universal cover of $K_j$ is a tree that contains both.
+The nearest earlier result we know is a theorem of Elek on hyperfinite graphs of bounded degree: if two of them have the same finite statistics,
+then measure preserving bijections make them arbitrarily close \cite[Theorem 3]{E}.
 
 \begin{proof}
 Fix a finite symmetric $F\subset G$ and $\kappa>0$. For all large $j$ we construct a treeing $T_j$ with $d_F(T_j,K_j)<10|F|\kappa$. Write $K=K_j$. We choose, in this order, finite sets $F_1,V,U,F_2$ and numbers $e,l,j$:
@@ -302,8 +304,10 @@ with labels in $F_1$ between points of $xV$ join $x$ to more than $|F|$ points, 
 (at most $3\kappa|F|$). The sum is less than $10|F|\kappa$. As $F$ and $\kappa$ were arbitrary, the lemma follows.
 \end{proof}
 
-We say that $b$ \emph{imitates} an extension $z$ of $b$ \emph{over} $b$ if for finitely many sets $B_i$ of $z$ there are sets $B_i'$ of $b$ such that the window statistics of the $B_i$, jointly with any finitely many given sets of $b$, are approximated as well as we like by those of the $B'_i$. The following lemma is close to \cite[Lemma 6.16]{GST},
-where the same limit is used for an action that weakly contains the action on a random tree.
+We say that $b$ \emph{imitates} an extension $z$ of $b$ \emph{over} $b$ if for finitely many sets $B_i$ of $z$ there are sets $B_i'$ of $b$ such that the window statistics of the $B_i$, jointly with any finitely many given sets of $b$, are approximated as well as we like by those of the $B'_i$. The following lemma is known in substance. Ab\'ert and Elek \cite[Proposition 3 and Theorem 4]{AE} and Conley, Kechris and Tucker-Drob \cite{CKT}
+(see \cite[Proposition 2.8]{BK}) showed with ultraproducts: if $b$ weakly contains $a$, then some action that is weakly equivalent to $b$ has $a$ as a factor.
+In the proof of Ab\'ert and Elek this action also maps to $b$. As a treeing can be pulled back along a factor map (Tsankov), this gives $z$.
+We give a direct proof. The same limit is used in \cite[Lemma 6.16]{GST} for an action that weakly contains the action on a random tree.
 
 \begin{lemma}\label{lem:ext}
 Under the assumptions of Theorem~\ref{thm:weak}, $b$ has a treeable extension $z$ that $b$ imitates over $b$.
@@ -334,11 +338,14 @@ Theorem~\ref{thm:weak} is false for actions that are not free: the trivial actio
 
 \begin{thebibliography}{CGMT}\itemsep1pt\small
 \raggedright
+\bibitem[AE]{AE} M. Ab\'ert, G. Elek, \emph{The space of actions, partition metric and combinatorial rigidity}, arXiv:1108.2147v2.
 \bibitem[AG]{AG} A. Alvarez, D. Gaboriau, \emph{Free products, orbit equivalence and measure equivalence rigidity}, arXiv:0806.2788.
 \bibitem[Al]{Al} J. Alonso, \emph{Measure free factors of free groups}, arXiv:1202.0571.
 \bibitem[AW]{AW} M. Ab\'ert, B. Weiss, \emph{Bernoulli actions are weakly contained in any free action}, arXiv:1103.1063.
 \bibitem[BK]{BK} P. Burton, A. Kechris, \emph{Weak containment of measure preserving group actions}, arXiv:1611.07921.
 \bibitem[CGMT]{CGMT} C. Conley, D. Gaboriau, A. Marks, R. Tucker-Drob, \emph{One-ended spanning subforests and treeability of groups}, arXiv:2104.07431.
+\bibitem[CKT]{CKT} C. Conley, A. Kechris, R. Tucker-Drob, \emph{Ultraproducts of measure preserving actions and graph combinatorics}, Ergodic Theory Dynam. Systems 33 (2013), 334--374.
+\bibitem[E]{E} G. Elek, \emph{Finite graphs and amenability}, J. Funct. Anal. 263 (2012), 2593--2614, arXiv:1204.0449.
 \bibitem[F]{F} M. Fr\k{a}czyk, \emph{Infinitesimal containment and sparse factors of iid}, arXiv:2512.09301.
 \bibitem[FP]{FP} OpenAI, \emph{A group without fixed price}, preprint, 5 October 2026, \url{https://github.com/openai/math}.
 \bibitem[G1]{G1} D. Gaboriau, \emph{Co\^ut des relations d'\'equivalence et des groupes}, Invent. Math. 139 (2000), 41--98.
@@ -352,7 +359,7 @@ Theorem~\ref{thm:weak} is false for actions that are not free: the trivial actio
 \bibitem[K2]{K} A. Kechris, \emph{Global aspects of measure preserving equivalence relations and graphs}, New Zealand J. Math. 52 (2021), 691--726.
 \bibitem[KM]{KM} O. Kharlampovich, A. Myasnikov, \emph{Hyperbolic groups and free constructions}, Trans. Amer. Math. Soc. 350 (1998), 571--613.
 \bibitem[L]{L} A. Lubotzky, \emph{Expander graphs in pure and applied mathematics}, arXiv:1105.2389.
-\bibitem[PSV]{PSV} S. Popa, D. Shlyakhtenko, S. Vaes, \emph{Classification of regular subalgebras of the hyperfinite {\rm II}$_1$ factor}, arXiv:1811.06929.
+\bibitem[PSV]{PSV} S. Popa, D. Shlyakhtenko, S. Vaes, \emph{Classification of regular subalgebras of the hyperfinite {\rm II}$_1$ factor}, J. Math. Pures Appl. 140 (2020), 280--308, arXiv:1811.06929.
 \bibitem[TD]{TD} R. Tucker-Drob, \emph{Shift-minimal groups, fixed price $1$, and the unique trace property}, arXiv:1211.6395.
 \end{thebibliography}
 \end{document}
