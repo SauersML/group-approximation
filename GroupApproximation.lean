@@ -6492,6 +6492,13 @@ import GroupApproximation.PerfectOrGuessing.Guess
 import GroupApproximation.PerfectOrGuessing.Main
 import GroupApproximation.PerfectOrGuessing.Quality
 import GroupApproximation.PerfectOrGuessing.Separate
+import GroupApproximation.QITimesZ.Coarse
+import GroupApproximation.QITimesZ.Further
+import GroupApproximation.QITimesZ.Line
+import GroupApproximation.QITimesZ.Main
+import GroupApproximation.QITimesZ.ModelTests
+import GroupApproximation.QITimesZ.Statement
+import GroupApproximation.QITimesZ.Swallow
 import GroupApproximation.RandomWalk.RatioLimit.Amenable
 import GroupApproximation.RandomWalk.RatioLimit.Bridge
 import GroupApproximation.RandomWalk.RatioLimit.Continuity
