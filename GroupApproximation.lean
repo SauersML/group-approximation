@@ -5359,10 +5359,14 @@ import GroupApproximation.Aspherical.AllDegrees
 import GroupApproximation.Aspherical.BalancedComplex
 import GroupApproximation.Aspherical.Bridge
 import GroupApproximation.Aspherical.Chambers
+import GroupApproximation.Aspherical.CircleComplement
+import GroupApproximation.Aspherical.CircleDeformation
 import GroupApproximation.Aspherical.CubeExtension
 import GroupApproximation.Aspherical.CubeSimplex
+import GroupApproximation.Aspherical.Cylinder
 import GroupApproximation.Aspherical.Davis
 import GroupApproximation.Aspherical.DoubleCone
+import GroupApproximation.Aspherical.Ends
 import GroupApproximation.Aspherical.Exchange
 import GroupApproximation.Aspherical.Extension
 import GroupApproximation.Aspherical.FreeAction
@@ -5377,6 +5381,7 @@ import GroupApproximation.Aspherical.Match
 import GroupApproximation.Aspherical.MatchHNN
 import GroupApproximation.Aspherical.NbhdExtensor
 import GroupApproximation.Aspherical.NullToPaths
+import GroupApproximation.Aspherical.PathsOver
 import GroupApproximation.Aspherical.PermHomology
 import GroupApproximation.Aspherical.Pieces
 import GroupApproximation.Aspherical.Reflection
@@ -5394,6 +5399,8 @@ import GroupApproximation.Aspherical.Slices
 import GroupApproximation.Aspherical.SphereComplement
 import GroupApproximation.Aspherical.Splitting
 import GroupApproximation.Aspherical.Statement
+import GroupApproximation.Aspherical.SuspensionCover
+import GroupApproximation.Aspherical.TwistedComplex
 import GroupApproximation.Aspherical.VanKampen
 import GroupApproximation.Aspherical.WallAspherical
 import GroupApproximation.Aspherical.WallStatement
