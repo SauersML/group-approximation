@@ -62,7 +62,9 @@ Not checked by me: the papers of others, priority, and the sections "Questions" 
 
 ## Names and versions on main
 
-- `tree-walks-relax-slower-than-n-to-three-halves`: sha256 `f4c8f865e6995e09910f426c7fdc8add40a0cf201d4ec9f510841e2b023dcd79`
+- `tree-walks-relax-slower-than-n-to-three-halves`: sha256 `86e37d94d66f704f6399201cb10c4e29d37eb5417e86fc498543bf0869e9a452`
 - `tree-walks-relax-slower-than-n-to-three-halves-proof`: sha256 `df7849cb730b240944d77ece6fb9fab40194635e9ab255bcb996d14b2d4726b3`
 
 Later on 17 December 2026 the claim page got three sentences on a search in arXiv and on one neighbouring chain, and its hash above was renewed. The reader has not read these sentences; the theorem and the proof page did not change.
+
+Once more on 17 December 2026 the claim page changed: credits to R. Gotlieb and J. Schweinsberg, a form of the conjecture from a thesis of E. Cohen with the remark that the theorem excludes it too, and what was read and searched. Its hash above was renewed. The reader has not read these changes; the theorem and the proof page are the same.
