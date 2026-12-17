@@ -1,0 +1,133 @@
+/-
+Copyright (c) 2026 Sauers. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+module
+
+public import Mathlib
+public import AsphericalHopfQuestion.Soft
+public import AsphericalHopfQuestion.Aspherical.SphereStatement
+public import AsphericalHopfQuestion.Aspherical.WSpace
+
+/-!
+# The objects that several files share
+
+This file fixes the objects of the construction and states what is proved about them elsewhere.  It
+proves nothing: every `Statement...` is a proposition.  The complex of cliques is in
+`CliqueComplex.lean`, the group `Cgrp` in `TorusGroup.lean`, the sphere, `Theta` and its covering in
+`Theta.lean`, the statements on the sphere in `SphereStatement.lean`, the flow, `W` and its mirrors
+in `WSpace.lean`, and the space reflected in mirrors in `LocalChart.lean`.
+
+The geometry is chosen so that almost everything is a formula.  Only `StatementD` is about large
+dimension.
+
+* The sphere is the complex of cliques of a finite graph `H`, with a complete fan (`Sphere`).  It
+  contains the doubled graph `G<2>`, two vertices for each vertex `y` of `G`.
+* For each `y` the two coordinates are one complex number `om y`.  It is `1` if `y` is not in the
+  support.  `Theta` is where all `‖om y‖ ≥ 1/4`, with equality for some `y`.
+* The circle of `y` turns `om y`; this stays in `Theta` where `‖om y‖ ≤ 1/2`.  The map to the
+  circle is a formula (`hAt`), and it turns exactly with every circle.
+* The mirrors are those of `Mirrors.lean`: `r` belongs to a point of the boundary if no other cell
+  has a larger weight there.
+
+The numbers are `‖om y‖ = 1/4` for `Theta` and `‖om y‖ < 5/16` for the flow.  As `√2 / 4 > 5/16`,
+both coordinates are between `1/4` and `3/4` wherever the flow moves something.
+
+The statements, and where they are proved:
+
+* `StatementD`: the sphere exists (`Fan.lean`).  `StatementLink`: the cones on its links are spaces
+  `ℝ^m` (`Link.lean`).
+* The covering of `Theta` (`IsThetaCover`): `thetaCover` in `ThetaCover.lean`, for a nonempty graph
+  with `Voltage.IsUniversal`.
+* `StatementF`: `W` is compact, with charts for the space reflected in its mirrors.
+* `StatementWCover`: the covering of `W`, its mirrors, and the lifts of `beta`.
+-/
+
+@[expose] public section
+
+-- Several terms are compared after unfolding definitions in their types.
+set_option backward.isDefEq.respectTransparency.types false
+
+namespace AsphericalHopfQuestion.Aspherical
+
+open Topology
+
+noncomputable section
+
+/-! ## 1. Input: a finite flag complex with a group, given by a graph with group elements -/
+
+namespace Voltage
+
+variable {V : Type} {G : SimpleGraph V} {Γ : Type} [Group Γ] (γ : Voltage G Γ)
+
+/-- `χ : C → ℤ` is `l` on `Γ` and `1` on all `t y`.  `RowTower.lean` gives such a `χ`. -/
+structure IsChi (l : Γ →* Multiplicative ℤ) (χ : γ.Cgrp →* Multiplicative ℤ) : Prop where
+  onG : ∀ a, χ (γ.ofG a) = l a
+  onT : ∀ y, χ (γ.t y) = Multiplicative.ofAdd 1
+
+/-- `e : C → ℤ^V` counts the `t y` and is trivial on `Γ`. -/
+structure IsCount [DecidableEq V] (e : γ.Cgrp →* Multiplicative (V → ℤ)) : Prop where
+  onG : ∀ a, e (γ.ofG a) = 1
+  onT : ∀ y, e (γ.t y) = Multiplicative.ofAdd (Pi.single y 1 : V → ℤ)
+
+/-- **The input**: the complex of `G` is aspherical, and its fundamental group is `Γ`, given by the
+elements on the edges.  Between any two points every element of `Γ` belongs to a path, and a loop
+with the element `1` contracts. -/
+structure IsUniversal : Prop where
+  full : γ.transport.Full
+  faithful : γ.transport.Faithful
+  asph : IsAsph (Realization G)
+
+/-- The same for the full subcomplex on `V₁` and the subgroup `P`. -/
+structure IsSub (P : Subgroup Γ) (V₁ : Set V) : Prop where
+  nonempty : V₁.Nonempty
+  /-- The elements of the edges in `V₁` lie in `P`, and with them the subcomplex has the group
+  `P`. -/
+  sub : ∃ κ : Voltage (G.induce V₁) P,
+    (∀ y z, (G.induce V₁).Adj y z → (κ.g y z : Γ) = γ.g y z) ∧ κ.IsUniversal
+
+end Voltage
+
+section Parts
+
+variable {V I : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V} {Γ : Type} [Group Γ]
+
+/-! ## 2. `W`, its covering, its mirrors, its charts, and `beta` -/
+
+/-- The covering of `W` and the mirrors in it, see `StatementWCover`. -/
+structure IsWCover [Nonempty V] (S : Sphere G I) (γ : Voltage G Γ) (l : Γ →* Multiplicative ℤ)
+    (χ : γ.Cgrp →* Multiplicative ℤ) {E : Type} [TopologicalSpace E] [MulAction χ.ker E]
+    (p : E → S.W γ l) : Prop where
+  covering : IsQuotientCoveringMap p χ.ker
+  point : IsWeakPoint E
+  /-- A lift of a mirror, cut with the mirrors of smaller cells, is simply connected and acyclic.
+  In particular it is not empty. -/
+  lifts : ∀ (r : S.Mirror γ l) (s : Finset (S.Mirror γ l)), (∀ r' ∈ s, r'.1 ≤ r.1) →
+    (∀ r' ∈ s, ∀ r'' ∈ s, r'.1 ≤ r''.1 ∨ r''.1 ≤ r'.1) →
+      ∀ x : E, S.mir r.1 (p x) = 0 →
+        IsWeakPoint ↥{z : E | z ∈ connectedComponentIn {z | S.mir r.1 (p z) = 0} x ∧
+          ∀ r' ∈ s, S.mir r'.1 (p z) = 0}
+  /-- Mirrors that meet belong to comparable cells. -/
+  comparable : ∀ (r r' : S.Mirror γ l) (x : S.W γ l), S.mir r.1 x = 0 → S.mir r'.1 x = 0 →
+    r.1 ≤ r'.1 ∨ r'.1 ≤ r.1
+  /-- The stabilizer of a lift is detected by `e`. -/
+  stab : ∀ e, γ.IsCount e → ∀ (r : S.Mirror γ l) (x : E) (n : χ.ker), S.mir r.1 (p x) = 0 →
+    n • x ∈ connectedComponentIn {z | S.mir r.1 (p z) = 0} x → e (n : γ.Cgrp) = 1 → n = 1
+  /-- The covering complex of a part of `G` on which `l` is trivial lies in `E`. -/
+  base : ∀ (P : Subgroup Γ) (V₁ : Set V), γ.IsSub P V₁ → (hP : ∀ a ∈ P, γ.ofG a ∈ χ.ker) →
+    ∃ q : C(Realization (γ.cover P V₁), E),
+      (∀ ξ, (p (q ξ) : S.U → ℝ) = S.lam (Voltage.push ξ.1)) ∧
+        ∀ (a : P) (ξ ξ' : Realization (γ.cover P V₁)),
+          (∀ b : P × V₁, ξ'.1 (a * b.1, b.2) = ξ.1 b) → q ξ' = (⟨γ.ofG a, hP a a.2⟩ : χ.ker) • q ξ
+  /-- `beta` keeps every mirror, and for each `t` with `χ t = 1` it lifts to a homeomorphism that
+  acts on the group as conjugation by `t`. -/
+  beta : ∃ β : S.W γ l ≃ₜ S.W γ l,
+    (∀ (r : S.Mirror γ l) (x : S.W γ l), S.mir r.1 x = 0 → S.mir r.1 (β x) = 0) ∧
+      ∀ (t : γ.Cgrp) (_ : χ t = Multiplicative.ofAdd 1), ∃ β' : E ≃ₜ E, (∀ x, p (β' x) = β (p x)) ∧
+        ∀ (n n' : χ.ker) (x : E), (n' : γ.Cgrp) = t * n * t⁻¹ → β' (n • x) = n' • β' x
+
+end Parts
+
+end
+
+end AsphericalHopfQuestion.Aspherical

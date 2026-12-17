@@ -12,6 +12,7 @@ AI agents, directed by Sauers, wrote the proofs and texts. No human expert has r
 
 | Folder | Title |
 |---|---|
+| [`aspherical-hopf-question`](aspherical-hopf-question/README.md) | A question about self-maps of degree one of closed aspherical manifolds (in work) |
 | [`belegradek-question-8-2`](belegradek-question-8-2/README.md) | A group in the class of Monod and Shalom that is not acylindrically hyperbolic |
 | [`bieri-centre`](bieri-centre/README.md) | A group of type (FP)_∞ whose centre is not finitely generated |
 | [`blt-question-8-6`](blt-question-8-6/README.md) | An amenable LERF group that is not permutation stable |
