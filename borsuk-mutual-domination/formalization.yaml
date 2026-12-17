@@ -1,0 +1,215 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: >-
+    Two finite polyhedra that homotopy dominate each other and are not homotopy equivalent
+    (Borsuk's question of 1967)
+  description: >-
+    A space X homotopy dominates a space Y if there are maps Y -> X -> Y whose composite is homotopic to
+    the identity. K. Borsuk asked in 1967 (Theory of Retracts, Chapter IX, Problem (12.7), as quoted by
+    D. Kolodziejczyk in 2018): "Is it true that two ANR's homotopy dominating each other have the same
+    homotopy type?" The answer is no: there are two finite connected polyhedra that dominate each other
+    and are not homotopy equivalent. M. Moron asked for a polyhedron that dominates a sequence of
+    polyhedra in which each one dominates the next one and has another homotopy type (published by J. M.
+    Sanjurjo in Open Problems in Topology II, 2007, Problem 1436). The answer yes follows: two such
+    polyhedra, taken in turn, are such a sequence.
+    The proof starts from a finitely presented group G, not trivial, that is isomorphic to its own
+    square, and from the group U = (G * Z) x| G, where the second G acts on the first one by conjugation.
+    U and U x G are retracts of each other and not isomorphic. As the first two homology groups of G
+    vanish, finite complexes for the two groups dominate each other once spheres are added. The way
+    through groups was proposed by R. Komendarczyk, S. Kwasik and W. Rosicki in 2014. Pairs of finitely
+    presented groups that are retracts of each other and not isomorphic were known before, since 30
+    November 2026. No earlier answer for spaces was found. The formal proof uses Mathlib and Lean's three
+    standard axioms only. AI agents, directed by Sauers, found the argument and wrote the Lean proof and
+    all text, this abstract included. No human expert has reviewed this work.
+  authors: [Sauers]
+  responsible_maintainers: [SauersML]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.AT, math.GR, math.GN]
+  msc2020: ["55P15", "55P10", "54C55", "20F05"]
+
+sources:
+  - title: Two finite polyhedra that homotopy dominate each other and are not homotopy equivalent
+    type: original-proof
+    relationship: other
+    contributors:
+      - name: AI agents
+        role: >-
+          found the argument and wrote the Lean proof, the metadata and all text, directed by Sauers
+    note: >-
+      The literature search of 16 December 2026 covered arXiv, the papers that cite arXiv:1410.5465,
+      arXiv:1411.1032 and Kolodziejczyk 2018, the public lists of results on Left to Solve and of the
+      registry, DataCite and Zenodo, and general web searches by topic words. No earlier answer to
+      Borsuk's question for compact ANRs or polyhedra and none to Moron's question was found. MathOverflow,
+      MathSciNet and Google Scholar were not searched. A search can miss work, and this is not a
+      certification of priority.
+
+  - title: 2-dimensional polyhedra with finite depth
+    authors: [Danuta Kołodziejczyk]
+    year: 2018
+    type: paper
+    id: https://doi.org/10.1016/j.topol.2018.02.016
+    location: "Topology Appl. 241 (2018), 50-61; Problems 2 and 3, p. 51"
+    relationship: background
+    contributors:
+      - name: K. Borsuk
+        role: problem-proposer
+      - name: M. Moron
+        role: problem-proposer
+    note: >-
+      Problem 2, from K. Borsuk, Theory of Retracts, 1967, Chapter IX, Problem (12.7): "Is it true that
+      two ANR's homotopy dominating each other have the same homotopy type?" Problem 3, posed by
+      M. Moron, published in J. M. Sanjurjo, Problems from the Madrid department of geometry and topology, in:
+      E. Pearl (ed.), Open Problems in Topology II, 2007, pp. 669-673, Problem 1436, p. 672: "Is there a polyhedron P
+      dominating a sequence of polyhedra {P_i} where P_i homotopy dominates P_{i+1}, but P_i and P_{i+1}
+      have different homotopy types, for every i in N?" The paper was read in full; the two books were
+      not opened. Its theorems give the answer yes to Problem 2 in dimension 2 under conditions on the
+      fundamental group.
+
+  - title: On the Borsuk conjecture concerning homotopy domination
+    authors: [R. Komendarczyk, S. Kwasik, W. Rosicki]
+    year: 2017
+    type: paper
+    id: https://arxiv.org/abs/1410.5465
+    location: "arXiv version 4, Question 3.1, p. 6; J. Homotopy Relat. Struct. 12 (2017), 169-187"
+    relationship: background
+    note: >-
+      Proposes the way through groups: "Find two finitely presented groups G and H, such that G is not
+      isomorphic to H which are retracts of each other" (isomorphism sign in the original), and notes that
+      finite classifying spaces of such groups would answer Borsuk's question.
+
+  - title: Reduction of MathOverflow question 282667 to two statements on Steinberg groups
+    authors: [UlteriorAI]
+    year: 2026
+    type: website
+    id: https://github.com/lefttosolve2/open-math-agents/pull/160971
+    location: "Left to Solve, 30 November 2026"
+    relationship: background
+    note: >-
+      Two finitely presented groups that are retracts of each other and not isomorphic, with two steps
+      argued from published theorems. The groups here are different. Question 282667 is by M. Ramana, 2017.
+
+  - title: Lean proof for MathOverflow question 282667
+    authors: [shubhamphal]
+    year: 2026
+    type: website
+    id: https://github.com/lefttosolve2/open-math-agents/pull/227438
+    location: "Left to Solve, 8 December 2026"
+    relationship: background
+    note: >-
+      A complete Lean proof for a pair of finitely presented groups that are retracts of each other and
+      not isomorphic. The groups here are different, and nothing in this package is taken from it.
+
+  - title: A universal finitely presented Kazhdan group isomorphic to its direct square
+    authors: [Wei Ji, Jiang Yang]
+    year: 2026
+    type: paper
+    id: https://doi.org/10.13140/RG.2.2.26320.14080
+    location: "Preprint, 14 December 2026, Theorem A"
+    relationship: background
+    note: >-
+      The first finitely presented group, not trivial and isomorphic to its own square, that we know. The
+      group used here is the Steinberg group of another ring and was found later.
+
+  - title: Remark on spaces dominated by manifolds
+    authors: [I. Berstein, T. Ganea]
+    year: 1959
+    type: paper
+    location: "Fund. Math. 47 (1959), 45-56"
+    relationship: background
+    note: >-
+      Closed manifolds, for which the answer to Borsuk's question is yes. Not opened; cited after
+      arXiv:1410.5465.
+
+  - title: On R-equivalent spaces
+    authors: [T. E. Stewart]
+    year: 1958
+    type: paper
+    location: "Indag. Math. 20 (1958), 460-462"
+    relationship: background
+    note: >-
+      Spaces that are not compact, dominate each other and are not homotopy equivalent. Not opened; cited
+      after arXiv:1410.5465.
+
+related_formalizations: []
+
+status:
+  scope: >-
+    BorsukMutualDomination/Challenge.lean states three theorems and BorsukMutualDomination/Solution.lean
+    proves them: two finite connected polyhedra that homotopy dominate each other and are not homotopy
+    equivalent, the answer no to Borsuk's question for compact ANRs, and the answer yes to Moron's
+    question. Nothing is assumed. The dimension of the polyhedra is not stated.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: BorsukMutualDomination.exists_polyhedra_pair
+      file: BorsukMutualDomination/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-borsuk-mutual-domination.json
+    - declaration: BorsukMutualDomination.borsukQuestion_no
+      file: BorsukMutualDomination/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-borsuk-mutual-domination.json
+    - declaration: BorsukMutualDomination.exists_moron_sequence
+      file: BorsukMutualDomination/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-borsuk-mutual-domination.json
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      tool_setup: AI agents, directed by the author; Lean compiled on GitHub Actions
+  notes: >-
+    AI agents found the argument and wrote the Lean proof and the text, directed by Sauers. The AI systems
+    used are not named here.
+
+fidelity:
+  divergences: >-
+    Compact ANRs are spaces in Type, and the neighbourhood retraction is asked for in metrizable spaces in
+    Type only; this loses nothing, because a compact metrizable space is a closed subspace of the Hilbert
+    cube. The paper of 2018 assumes that all spaces are connected (p. 50); BorsukQuestion does not assume it,
+    and the polyhedra in the two existence theorems are connected, so both readings are answered. The answer
+    to Moron's question follows from the first theorem, because two polyhedra take turns in the proof. The
+    dimension of the polyhedra is not stated. Problem 4 of the paper, on infinite depth, is not answered.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    A separate AI agent compared the statement with pages 50 to 52 of the paper of 2018 and found that the
+    quotations are exact and that the three theorems say what the text claims. No human expert has
+    reviewed this work.
+
+alignment:
+  namespace: BorsukMutualDomination
+  statements:
+    - source: "K. Borsuk, 1967, as quoted in Kolodziejczyk 2018, Problem 2, p. 51"
+      lean: BorsukMutualDomination.borsukQuestion_no
+      module: BorsukMutualDomination.Challenge
+      status: "proof written, not yet compiled"
+      note: "The printed question is the definition BorsukQuestion; the theorem says that its answer is no."
+    - source: "The same question for finite polyhedra"
+      lean: BorsukMutualDomination.exists_polyhedra_pair
+      module: BorsukMutualDomination.Challenge
+      status: "proof written, not yet compiled"
+      note: "Two finite connected polyhedra. This is stronger than the answer for compact ANRs."
+    - source: "M. Moron, 2007, as quoted in Kolodziejczyk 2018, Problem 3, p. 51"
+      lean: BorsukMutualDomination.exists_moron_sequence
+      module: BorsukMutualDomination.Challenge
+      status: "proof written, not yet compiled"
+      note: "The sequence is indexed by the natural numbers from 0 on."
+
+acknowledgements: >-
+  K. Borsuk and M. Moron for the questions, and D. Kolodziejczyk for the paper that states them side by side;
+  R. Komendarczyk, S. Kwasik and W. Rosicki for the way through groups; UlteriorAI and shubhamphal for
+  the earlier pairs of groups, and M. Ramana for asking; W. Ji and J. Yang for the first group isomorphic to its
+  square; M. Kervaire and R. Steinberg for Steinberg groups, H. Hopf for the formula for the second homology,
+  and J. H. C. Whitehead for complexes that agree after adding spheres. Built on Lean 4 and Mathlib, with
+  the work of all their contributors. We claim no approval by anybody cited here.

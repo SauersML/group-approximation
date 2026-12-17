@@ -1,0 +1,14 @@
+{
+  "challenge_module": "BorsukMutualDomination.Challenge",
+  "solution_module": "BorsukMutualDomination.Solution",
+  "theorem_names": [
+    "BorsukMutualDomination.exists_polyhedra_pair",
+    "BorsukMutualDomination.borsukQuestion_no",
+    "BorsukMutualDomination.exists_moron_sequence"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

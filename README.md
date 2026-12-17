@@ -15,6 +15,7 @@ AI agents, directed by Sauers, wrote the proofs and texts. No human expert has r
 | [`belegradek-question-8-2`](belegradek-question-8-2/README.md) | A group in the class of Monod and Shalom that is not acylindrically hyperbolic |
 | [`bieri-centre`](bieri-centre/README.md) | A group of type (FP)_∞ whose centre is not finitely generated |
 | [`blt-question-8-6`](blt-question-8-6/README.md) | An amenable LERF group that is not permutation stable |
+| [`borsuk-mutual-domination`](borsuk-mutual-domination/README.md) | Two finite polyhedra that dominate each other and are not homotopy equivalent |
 | [`bridson-question-11-6`](bridson-question-11-6/README.md) | A finitely generated group quasi-isometric to its product with the integers |
 | [`brin-2v-kazhdan`](brin-2v-kazhdan/README.md) | The Brin–Thompson group 2V has Kazhdan's property (T) |
 | [`burton-kechris-3-24`](burton-kechris-3-24/README.md) | A co-induced action need not weakly contain the action it comes from |
