@@ -214,9 +214,8 @@ theorem mem_inl_of_conj {f : Monoid.Coprod G (Multiplicative ℤ)} {x y : G} (hx
     toIndexed_ne_one fun h1 ↦ hx (Monoid.Coprod.inl_injective (h1.trans (map_one _).symm))
   rw [toIndexed_inl] at hx'
   obtain ⟨m, hm⟩ := mem_factor_of_conj _ _ _ hx' h'
-  have hf := fromIndexed_toIndexed f
-  rw [hm, fromIndexed_of_false] at hf
-  exact ⟨m, hf.symm⟩
+  exact ⟨m, (fromIndexed_toIndexed f).symm.trans
+    ((congrArg (fromIndexed G) hm).trans (fromIndexed_of_false G m))⟩
 
 /-- If `f` conjugates an element `≠ 1` of `ℤ` into `ℤ`, then `f` lies in `ℤ`. -/
 theorem mem_inr_of_conj {f : Monoid.Coprod G (Multiplicative ℤ)} {x y : Multiplicative ℤ}
@@ -228,9 +227,8 @@ theorem mem_inr_of_conj {f : Monoid.Coprod G (Multiplicative ℤ)} {x y : Multip
     toIndexed_ne_one fun h1 ↦ hx (Monoid.Coprod.inr_injective (h1.trans (map_one _).symm))
   rw [toIndexed_inr] at hx'
   obtain ⟨m, hm⟩ := mem_factor_of_conj _ _ _ hx' h'
-  have hf := fromIndexed_toIndexed f
-  rw [hm, fromIndexed_of_true] at hf
-  exact ⟨_, hf.symm⟩
+  exact ⟨_, (fromIndexed_toIndexed f).symm.trans
+    ((congrArg (fromIndexed G) hm).trans (fromIndexed_of_true G m))⟩
 
 /-- If `G` has at least three elements, then two elements `≠ 1` of `G ∗ ℤ` have conjugates that do
 not commute. -/

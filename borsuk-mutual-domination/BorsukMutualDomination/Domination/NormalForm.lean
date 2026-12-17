@@ -90,11 +90,16 @@ theorem toIndexed_comp_fromIndexed :
   intro i
   cases i with
   | false =>
-      ext g
-      simp
+      refine MonoidHom.ext fun g ↦ ?_
+      change toIndexed G (fromIndexed G (CoprodI.of (M := factor G) (i := false) g)) =
+        CoprodI.of (M := factor G) (i := false) g
+      exact (congrArg (toIndexed G) (fromIndexed_of_false G g)).trans (toIndexed_inl G g)
   | true =>
-      ext z
-      simp
+      refine MonoidHom.ext fun z ↦ ?_
+      change toIndexed G (fromIndexed G (CoprodI.of (M := factor G) (i := true) z)) =
+        CoprodI.of (M := factor G) (i := true) z
+      exact (congrArg (toIndexed G) (fromIndexed_of_true G z)).trans
+        (toIndexed_inr G (MulEquiv.ulift z))
 
 /-- The binary and indexed free products are canonically isomorphic. -/
 def binaryEquivIndexed :

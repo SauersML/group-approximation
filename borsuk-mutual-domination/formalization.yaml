@@ -134,6 +134,39 @@ sources:
       Spaces that are not compact, dominate each other and are not homotopy equivalent. Not opened; cited
       after arXiv:1410.5465.
 
+  - title: What is the theory of shape?
+    authors: [K. Borsuk, J. Dydak]
+    year: 1980
+    type: paper
+    location: "Bull. Austral. Math. Soc. 22 (1980), 161-198, p. 168"
+    relationship: background
+    note: >-
+      Repeats the question for polyhedra, after an example of two continua: "The question if such a
+      situation is possible for polyhedra remains open." J. Dydak, A. Kadlof and S. Nowak, Open Problems in
+      Shape Theory (mimeographed notes, Warsaw, 1981), state the problem for FANRs, as Kolodziejczyk (2018)
+      reports; these notes were not opened.
+
+  - title: Compact ANR's have finite type
+    authors: [J. West]
+    year: 1975
+    type: paper
+    location: "Bull. Amer. Math. Soc. 81 (1975), 163-165"
+    relationship: background
+    note: >-
+      Every compact ANR is homotopy equivalent to a finite polyhedron, so Borsuk's question is the same for
+      polyhedra. Not used in the proof and not opened; cited after Kolodziejczyk (2018).
+
+  - title: Property (T) groups with arbitrarily long direct product decompositions
+    authors: [Ionut Chifan, Daniel Drimbe, Adrian Ioana]
+    year: 2026
+    type: paper
+    id: https://arxiv.org/abs/2612.06551
+    location: "arXiv version 1 (3 December 2026), Section 5"
+    relationship: background
+    note: >-
+      A finitely generated ring isomorphic to its square, and a group of elementary matrices over it. The
+      passage from a ring to a group is the same as here. Finite presentation is not discussed there.
+
 related_formalizations: []
 
 status:
@@ -210,6 +243,8 @@ acknowledgements: >-
   K. Borsuk and M. Moron for the questions, and D. Kolodziejczyk for the paper that states them side by side;
   R. Komendarczyk, S. Kwasik and W. Rosicki for the way through groups; UlteriorAI and shubhamphal for
   the earlier pairs of groups, and M. Ramana for asking; W. Ji and J. Yang for the first group isomorphic to its
-  square; M. Kervaire and R. Steinberg for Steinberg groups, H. Hopf for the formula for the second homology,
+  square, and I. Chifan, D. Drimbe and A. Ioana for the step from a ring to a group; bufoproover for a finitely
+  presented group that is a proper retract of itself; J. Dydak, A. Kadlof and S. Nowak for keeping the question
+  alive, and J. West for compact ANRs; M. Kervaire and R. Steinberg for Steinberg groups, H. Hopf for the formula for the second homology,
   and J. H. C. Whitehead for complexes that agree after adding spheres. Built on Lean 4 and Mathlib, with
   the work of all their contributors. We claim no approval by anybody cited here.

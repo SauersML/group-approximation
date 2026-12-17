@@ -376,7 +376,7 @@ theorem IsCompactANR.of_homeomorph {X Y : Type} [TopologicalSpace X] [Topologica
   have := h.metrizable
   refine ⟨e.compactSpace, e.symm.isEmbedding.metrizableSpace, fun Z _ _ i hi ↦ ?_⟩
   obtain ⟨W, ρ, hW, hsub, hρ⟩ := h.retract Z (i ∘ e) (hi.comp e.isClosedEmbedding)
-  refine ⟨W, (e : C(X, Y)).comp ρ, hW, ?_, fun y hy ↦ ?_⟩
+  refine ⟨W, (⟨e, e.continuous⟩ : C(X, Y)).comp ρ, hW, ?_, fun y hy ↦ ?_⟩
   · rintro _ ⟨y, rfl⟩
     have h1 : i (e (e.symm y)) ∈ W := hsub (Set.mem_range_self (e.symm y))
     rw [e.apply_symm_apply] at h1

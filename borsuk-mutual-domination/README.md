@@ -7,8 +7,13 @@ asked this in 1967, in *Theory of Retracts* (Chapter IX, Problem (12.7)). D. Ko�
 
 > "Is it true that two ANR's homotopy dominating each other have the same homotopy type?"
 
-ANRs, the absolute neighbourhood retracts, are a large class of spaces that contains all finite polyhedra. Next to it stands a
-question posed by M. Moron, published by J. M. Sanjurjo in *Open Problems in Topology II* (edited by E. Pearl, 2007) as Problem 1436:
+ANRs, the absolute neighbourhood retracts, are a large class of spaces that contains all finite polyhedra; by a theorem of J. West
+(1975) every compact ANR is homotopy equivalent to one, so for polyhedra the question is the same. Borsuk himself repeats it for
+polyhedra in 1980, with J. Dydak ("remains open", *What is the theory of shape?*, Bull. Austral. Math. Soc. 22, p. 168), and J. Dydak,
+A. Kadlof and S. Nowak state it for a wider class in their problem list of 1981.
+
+Next to it stands a question posed by M. Moron, published by J. M. Sanjurjo in *Open Problems in Topology II* (edited by E. Pearl,
+2007) as Problem 1436:
 
 > "Is there a polyhedron P dominating a sequence of polyhedra {P_i} where P_i homotopy dominates P_{i+1}, but P_i and P_{i+1}
 > have different homotopy types, for every i ∈ N?"
@@ -17,7 +22,8 @@ question posed by M. Moron, published by J. M. Sanjurjo in *Open Problems in Top
 
 **Why it is interesting.** For sets there is the theorem of Cantor and Bernstein: if each of two sets fits into the other, they have
 the same size. Borsuk asks for the same in topology, where "fits into" means "is a retract up to homotopy". It holds for closed
-manifolds and for many kinds of fundamental groups. It fails in general.
+manifolds and for many kinds of fundamental groups. It fails in general, as W. T. Gowers showed in 1996 for Banach spaces and their
+complemented subspaces.
 
 ## What is proved
 
@@ -39,9 +45,10 @@ conjugation and fixes `ℤ`.
    splits off as a direct factor. So `U × G` is a retract of `U`.
 2. **They differ.** If two normal subgroups of `U` commute with each other, one of them is abelian; this follows from reduced words in
    the free product `G ∗ ℤ`. So `U` is not a product of two groups that are not abelian, and `U` is not isomorphic to `U × G`.
-3. **From groups to spaces.** Both groups have finite presentations, and so finite complexes of dimension 2. A homomorphism gives a map of
-   the complexes, but a retraction of groups need not give a domination: discs and spheres stand in the way. Here `G` is a Steinberg
-   group, and its first two homology groups vanish. So the obstacles can be removed by adding spheres to both complexes.
+3. **From groups to spaces.** Both groups have finite presentations, and so finite complexes of dimension 2. A retraction of groups gives
+   a domination of complexes once enough spheres are added to the larger one. For both directions at once the numbers of spheres must
+   fit, and here homology enters. `G` is a Steinberg group, and its first two homology groups vanish. So the same numbers of spheres
+   serve both directions.
 4. **From complexes to polyhedra.** The complexes are homotopy equivalent to finite simplicial complexes in `ℝⁿ`, and a finite
    polyhedron is a compact ANR.
 
@@ -69,20 +76,26 @@ conjugation and fixes `ℤ`.
   2018 that a condition on the fundamental group is enough. Without compactness the answer "no" is due to T. E. Stewart (1958), as
   reported in arXiv:1410.5465.
 - **The group `G`.** The first finitely presented group `G ≅ G × G ≠ 1` that we know is due to W. Ji and J. Yang (14 December 2026,
-  [doi:10.13140/RG.2.2.26320.14080](https://doi.org/10.13140/RG.2.2.26320.14080)). The one used here is another one.
+  [doi:10.13140/RG.2.2.26320.14080](https://doi.org/10.13140/RG.2.2.26320.14080)). The one used here is another one. Finitely generated
+  ones are due to J. M. Tyrer Jones (1974) and D. Meier (1982), and R. Hirshon and D. Meier (1992) called the finitely presented case
+  open. The step from a ring isomorphic to its square to such a group appeared before us in I. Chifan, D. Drimbe and A. Ioana
+  ([3 December 2026](https://arxiv.org/abs/2612.06551)).
+- **Groups that are proper retracts of themselves.** Both groups of such a pair have this property. D. Kołodziejczyk asked in 2014 for a
+  finitely presented one ([arXiv:1411.1032](https://arxiv.org/abs/1411.1032), Problem 2). bufoproover gave one before us, in a Lean
+  proof of [5 December 2026](https://github.com/lefttosolve2/open-math-agents/pull/195952).
 - **The tools:** free products and reduced words, Hopf's formula for the second homology of a group, Steinberg groups after M. Kervaire
   and R. Steinberg, Tietze's moves between presentations, and J. H. C. Whitehead's idea to add spheres until two complexes agree.
 - **What is added here:** the group `U`, the step from groups to spaces without finite classifying spaces, and the formal proof. No
   earlier answer to either question was found. MathOverflow, MathSciNet and Google Scholar were not searched.
 
-Borsuk's book, the chapter of 2007 and the papers of Stewart and of Berstein and Ganea were not opened; they are cited after the papers
-that quote them. We claim no approval by anybody cited here.
+Borsuk's book, the lists of 1981 and 2007 and the papers of West, Stewart, Berstein and Ganea, Gowers, Tyrer Jones and Meier (1982) were
+not opened; they are cited after papers that quote them. We claim no approval by anybody cited here.
 
 ## Scope
 
 The theorem does not say in which dimension the polyhedra live. Theorem 3 follows from theorem 1: two polyhedra take turns, so the
-sequence in the proof has two homotopy types and not infinitely many. Problem 4 of the paper of 2018 asks for a polyhedron of infinite
-depth, that is, for arbitrarily long chains of dominations that cannot be reversed. It is not answered here.
+sequence in the proof has two homotopy types and not infinitely many. Problem 4 of the paper of 2018, on arbitrarily long chains of
+dominations that cannot be reversed, is not answered here.
 
 ## How it was made
 

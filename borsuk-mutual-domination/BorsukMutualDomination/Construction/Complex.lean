@@ -440,6 +440,11 @@ theorem comp_out (G : C(Y, Z)) (g : S → Path y y)
     G.comp (out g d) = out (fun s ↦ (g s).map G.continuous) fun r ↦ mapDisc G (d r) :=
   hom_ext rfl (fun _ _ ↦ rfl) fun _ _ _ ↦ rfl
 
+/-- Every map out of the complex is given by the images of the loops and discs. -/
+theorem eq_out (F : C(PC rel, Y)) :
+    F = out (fun s ↦ (loop rel s).map F.continuous) fun r ↦ mapDisc F (disc rel r) :=
+  hom_ext rfl (fun _ _ ↦ rfl) fun _ _ _ ↦ rfl
+
 theorem out_loop_disc : out (loop rel) (disc rel) = ContinuousMap.id (PC rel) :=
   hom_ext rfl (fun _ _ ↦ rfl) fun _ _ _ ↦ rfl
 
