@@ -273,9 +273,11 @@ theorem exists_integrable_family [MeasurableSpace K] [BorelSpace K]
     rw [Space.vol]
     infer_instance
   have hwi : ∀ γ, Integrable (w γ) (m.restrict X) := fun γ => integrable_ret hc hX (hfin γ⁻¹)
+  have hs : Integrable (fun ω => ∑ γ ∈ E, ∑ γ' ∈ E, C₁ * (w γ ω + w γ' ω)) (m.restrict X) :=
+    integrable_finsetSum E fun γ _ => integrable_finsetSum E fun γ' _ =>
+      ((hwi γ).add (hwi γ')).const_mul C₁
   have hBi : Integrable B (m.restrict X) :=
-    (integrable_const _).add (((integrable_const _).add (integrable_finsetSum _ fun γ _ =>
-      integrable_finsetSum _ fun γ' _ => ((hwi γ).add (hwi γ')).const_mul C₁)).const_mul C)
+    (integrable_const (1 : ℝ)).add (((integrable_const (1 : ℝ)).add hs).const_mul C)
   have hBi' : Integrable (fun p : Ω × V K n => B p.1) ((m.prod 𝓗.vol).restrict (X ×ˢ D)) := by
     rw [← Measure.prod_restrict]
     exact hBi.comp_fst _
