@@ -3,7 +3,7 @@
 Programs that belong to attempt 14 on the page `fleming-viot-particles-in-plane-lipschitz-domains`.
 
 Three particles move between two walls. When one hits a wall it is reborn at the place of one of the other two. Is the chance that all particles in the end descend from particle 1 a concave function of the starting point of particle 1?
-If so, three particles move away from the tip of a wedge whose opening is small enough (to first order in the opening). It would say nothing about wider wedges. `wedge2d.py`, `outward.py` and `lifetimes.py` are about wedges of a fixed opening, up to 360 degrees.
+If so, three particles move away from the tip of a wedge whose opening is small enough (to first order in the opening). It would say nothing about wider wedges. `wedge2d.py` and `outward.py` are about wedges of a fixed opening, up to 360 degrees.
 
 All programs solve exact linear equations for chains with few sites, in floating point unless it says otherwise; `bounds.py` also evaluates integrals on a grid. They are tests, not proofs.
 Coarse chains are misleading here: a related sign looked right up to 12 sites and was wrong from 14 on.
@@ -96,13 +96,23 @@ The same grids. Does the chance of a particle to win fall when it is moved outwa
 Run: `python3 outward.py` (needs numpy).
 
 Result (17 December 2026): it never falls, in any state, for nine openings from 18 to 360 degrees and for the interval. For the explicit weights with `β = 0.8` the mean gain from one death to the next is positive for all pairs away from the ends of the grid, for 30, 45, 60 and 90 degrees on both grids.
-For `β = 0.5` and `β = 1` the coarser grid shows no wrong sign at 30 and 45 degrees, but the finer one does. So the result for `β = 0.8` needs finer grids, too.
+For `β = 0.5` and `β = 1` the coarser grid shows no wrong sign at 30 and 45 degrees, but the finer one does. By hand: next to a wall every constant `β` gives a wrong sign, in every wedge. The first sites of these grids are too far from the wall to show it. So these weights do not give a proof.
 
 ## `lifetimes.py`
 
-These finer grids, up to 2,200 places, for the explicit weights only and for openings from 20 to 360 degrees. A linear program looks for the best mixture of five kinds of weights.
+Finer grids, up to 2,200 places, for the explicit weights only, and a linear program for the best mixture of five kinds of weights. Not run, and not needed any more: all five are wrong next to a wall, for the same reason.
 
-Run: `python3 lifetimes.py` (needs numpy and scipy). Not run yet.
+## `halfline.py`
+
+Next to a wall the weights have to agree with the true chance for three particles on the half-line. This program solves the equation for that chance and calculates the only weight function of two lifetimes that is possible there. Is it increasing, with values in `[0,1]`?
+
+Run: `python3 halfline.py` (needs numpy). Not run yet.
+
+## `frozen.py`
+
+For narrow wedges. Three particles on an interval, with sites that get denser towards the walls: how strictly does a family win more often when its clock runs slower, compared with the second derivatives in the clocks?
+
+Run: `python3 frozen.py` (needs numpy). Not run yet.
 
 ## Other programs
 
