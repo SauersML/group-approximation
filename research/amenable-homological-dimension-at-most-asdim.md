@@ -6,7 +6,7 @@ title: The rational homological dimension of an amenable group is at most its as
 ---
 
 **Status (16 December 2026).** Complete written proof below, read only by its author. No second reader yet, so there is no
-route file. We found no earlier statement in three web searches. The method is not new: see "What this builds on".
+route file. We found no earlier statement in two web searches. The method is not new: see "What this builds on".
 
 **Theorem.** *Let `G` be a countable amenable group with `asdim G <= n`, and let `k` be a field of characteristic 0. Then
 `H_j(G; M) = 0` for every `kG`-module `M` and every `j > n`. In short, `hd_k(G) <= asdim G`.*

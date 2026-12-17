@@ -103,7 +103,7 @@ web search.
    only that each number is finite. Two things are missing: that the completed group algebra is Noetherian when `kG` is, and that a
    pro-`p` group with Noetherian completed group algebra is `p`-adic analytic. We proved neither and did not search for them.
 4. **Krull dimension as an ordinal (2026-12-16).** Read only by its author. The Krull dimension of `kG` exists whenever `kG` is Noetherian, but it can be an infinite ordinal. Choose an infinite torsion section with the
-   smallest dimension, and among those one with the smallest largest finite subgroup. This sharpens Attempt 2 (B): the section `S` can be taken *simple*, with finite centralizers and finite odd exponent, and every infinite
+   smallest dimension, and among those one with the smallest largest finite subgroup. This adds to Attempt 2 that the section `S` there, with finite centralizers and finite odd exponent, can be taken *simple*, and that every infinite
    subgroup of `S` has a simple subgroup of finite index. No bound on the dimension is assumed. Page: `noetherian-torsion-groups-have-simple-sections`.
    - *Where it stops.* One would have to exclude such an `S` with `kS` Noetherian. The argument uses right ideals only through their dimension.
    - *Krull dimension 1.* Bell, Brown and Stafford show that a counterexample of Krull dimension 1 gives a simple group whose group algebra has only the ideals 0, the augmentation ideal and everything. Such rings exist outside group

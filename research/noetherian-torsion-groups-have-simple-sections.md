@@ -6,7 +6,10 @@ title: An infinite torsion group with Noetherian group algebra has a simple sect
 ---
 
 **Status (16 December 2026).** Written proof below, read only by its author; no second reader yet. It uses statement (A) of
-`noetherian-group-rings-come-from-polycyclic-groups`, Attempt 2, and sharpens statement (B) there. Whether such a group exists is open.
+`noetherian-group-rings-come-from-polycyclic-groups`, Attempt 2. Whether such a group exists is open.
+
+**What was there before.** An infinite section without elements of order 2 and with finite centralizers exists in every infinite torsion group whose abelian subgroups are finite. No group ring is needed for that:
+see `infinite-abelian-subgroups-of-torsion-groups`. The finite odd exponent is in Attempt 2 of the main page. The Krull dimension adds that `S` is simple, and statements 3 to 5.
 
 A *section* of `G` is a quotient `H/N` of a subgroup `H`. For a group `H` with `kH` right Noetherian let `K(H)` be the Krull dimension of the ring `kH` in the sense of
 Gabriel and Rentschler. It exists for every Noetherian ring, as an ordinal; no finiteness is assumed. If all finite subgroups of `H` have bounded order, let `m(H)` be the largest order.
