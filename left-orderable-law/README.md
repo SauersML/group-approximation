@@ -10,6 +10,10 @@ commutative groups.
 * **Andrés Navas, 2007** ([On the dynamics of (left) orderable groups](https://arxiv.org/abs/0710.2466), page 32 of
   version 6; "orderable" means left-orderable there): "The (apparently easier) question of the local indicability for
   orderable groups satisfying a non-trivial law (or identity) is still interesting."
+* **The problem list of Bludov, Glass, Kopytov and Medvedev, 2009** ([Unsolved problems in ordered and orderable
+  groups](https://arxiv.org/abs/0906.2621), comment on Problem 2.35, page 16): "A. Navas has pointed out that there
+  seems to be no known example of a right-orderable group satisfying a group identity which is not Conrad
+  right-orderable." By Conrad and Brodskii, Conrad right-orderable means the same as locally indicable.
 * **Andrés Navas, 2014** ([Groups, orders, and laws](https://arxiv.org/abs/1405.0912), page 2): "even for
   left-orderable groups satisfying a law, local indicability remains an open question."
 
@@ -30,9 +34,8 @@ Herzog, Longobardi and Maj asked this in 2009
 ([slides](https://mathshistory.st-andrews.ac.uk/Groups/2009/slides/longobardi-maj.pdf), page 70 of the file): "Is
 every RO k-Engel group locally indicable?" It follows from Theorem 1, because for a fixed `k` the `k`-Engel condition
 is a law. For `k ≤ 4` it was known (Longobardi and Maj, 1997), and for lattice-orderable groups for every `k` (N. Ya.
-Medvedev, 1988, page 62 of the file; Kim and Rhemtulla, 1993). A. H. Rhemtulla's Problem 2.8 in the [list of Bludov,
-Glass, Kopytov and Medvedev (2009)](https://arxiv.org/abs/0906.2621) asks for a Conrad right order on these groups. By
-Conrad and Brodskii this means the same.
+Medvedev, 1988, page 62 of the file; Kim and Rhemtulla, 1993). A. H. Rhemtulla's Problem 2.8 in the list of 2009 asks
+for a Conrad right order on these groups, which means the same.
 
 The proof in Lean does not assume any other theorem.
 
@@ -85,10 +88,12 @@ proof for actions on the line.
 * **Classical:** the action of a left-ordered group on a chain, free groups of higher rank in the free group of rank
   two, and step 5 (O. Hölder, P. Conrad; the limit exists by M. Fekete's lemma).
 * **Known cases.** Left-orderable groups are locally indicable if they are amenable (Witte Morris, 2006) or have no
-  non-abelian free subsemigroup (Longobardi, Maj and Rhemtulla, 1995 and 2000). Linnell (2001) treats a large class of
-  groups without non-abelian free subgroups. A law even implies solubility for groups of analytic diffeomorphisms of a
-  closed interval (Navas, 2014, Theorem A) and of piecewise linear maps of an interval (Bleak, 2009, with Akhmedov,
-  2003; see also [arXiv:1105.4908](https://arxiv.org/abs/1105.4908)).
+  non-abelian free subsemigroup (Longobardi, Maj and Rhemtulla, 1995 and 2000). For semigroup laws, the laws that
+  equate two positive words, Theorem 1 is due to Longobardi and Maj
+  ([1998](https://doi.org/10.1007/BF02925836)). Linnell (2001) treats a large class of groups without non-abelian free
+  subgroups. A law even implies solubility for groups of analytic diffeomorphisms of a closed interval (Navas, 2014,
+  Theorem A) and of piecewise linear maps of an interval (Bleak, 2009, with Akhmedov, 2003; see also
+  [arXiv:1105.4908](https://arxiv.org/abs/1105.4908)).
 * **Larger groups.** W. C. Holland proved that the group of all automorphisms of a totally ordered set is soluble if
   it satisfies a law ([1985](https://doi.org/10.1090/S0002-9947-1985-0776402-7)), and that lattice-ordered groups with
   a law are normal-valued ([1976](https://doi.org/10.1090/S0002-9939-1976-0406902-0)), hence locally indicable. Every
@@ -96,7 +101,7 @@ proof for actions on the line.
 * **Lean 4 and Mathlib,** with the work of all their contributors.
 
 We opened both papers of Navas, the paper of Bleak, Kassabov and Matucci, the book of Deroin, Navas and Rivas, the
-slides and the problem list. The other works are cited from these texts, from abstracts and from excerpts.
+slides and the problem list. The other works are cited from these texts, from abstracts, reviews and excerpts.
 `formalization.yaml` has the details and some more criteria against laws. The papers of Holland and the book of
 Kopytov and Medvedev, *Right-ordered groups* (1996), were closed to us. We claim no approval by anybody cited here.
 

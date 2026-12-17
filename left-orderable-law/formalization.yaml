@@ -52,15 +52,18 @@ sources:
       Navas and Rivas below. That one element moves finitely many intervals is known for the line (Bleak,
       Kassabov and Matucci, see below); our proof is a different one. What we add is to put the two together
       for a law: a law already excludes a row of bounded length, so one element for finitely many intervals
-      is enough, and only one end of the chain matters. On 16 and 17 December 2026 (UTC) there were four
-      searches by different AI agents: web searches in English and Russian, the papers that cite both papers
-      of Navas and the problem list below (mostly by title or keyword), DataCite with Zenodo, Crossref,
-      public repositories, and the 21st edition of the Kourovka Notebook. We found no earlier answer.
-      MathOverflow, MathSciNet, zbMATH and Google Scholar were not searched, and the book Right-ordered
-      groups by Kopytov and Medvedev (1996) was not opened. A search can miss work, and this is not a
-      certification of priority. The nearest results are Lemma 5.1, Remark 5.4 and Theorem B in the paper of
-      2014 below, Proposition 4.1.9 in the book of Deroin, Navas and Rivas, the two theorems of Holland
-      below, and the theorems on amenable groups and on groups without free subsemigroups.
+      is enough, and only one end of the chain matters. On 16 and 17 December 2026 (UTC) there were five
+      searches by different AI agents: web searches in English, Russian, French, German and Chinese, the
+      papers that cite both papers of Navas and the problem list below (mostly by title or keyword),
+      DataCite with Zenodo, Crossref, arXiv's search interface (46 questions by words and by authors' names,
+      on 17 December, read by title, the near ones by abstract), zbMATH, Semantic Scholar, CORE, HAL, EuDML
+      and J-STAGE (by keyword, of long lists only a part), public repositories, and the 21st edition of the
+      Kourovka Notebook. We found no earlier answer. MathOverflow, MathSciNet and Google Scholar were
+      reached only through web search, and the book Right-ordered groups by Kopytov and Medvedev (1996) was
+      not opened. A search can miss work, and this is not a certification of priority. The nearest results
+      are Lemma 5.1, Remark 5.4 and Theorem B in the paper of 2014 below, Proposition 4.1.9 in the book of
+      Deroin, Navas and Rivas, the two theorems of Holland below, and the theorems on amenable groups, on
+      groups without free subsemigroups and on groups with a semigroup law.
 
   - title: On the dynamics of (left) orderable groups
     authors: [Andrés Navas]
@@ -172,8 +175,9 @@ sources:
     note: >-
       Problem 2.8, due to A. H. Rhemtulla: "Does every right-orderable n-Engel group have a Conrad right
       order?" By Conrad and Brodskii such an order exists exactly if the group is locally indicable; this
-      equivalence is not formalized here. The comment on page 16 records a remark of Navas that no
-      right-orderable group with an identity was known that is not Conrad right-orderable.
+      equivalence is not formalized here. The comment on page 16 is on groups with a law: "A. Navas has
+      pointed out that there seems to be no known example of a right-orderable group satisfying a group
+      identity which is not Conrad right-orderable."
 
   - title: Amenable groups that act on the line
     authors: [Dave Witte Morris]
@@ -207,6 +211,18 @@ sources:
     note: >-
       Right-ordered groups without nonabelian free subsemigroups have a Conrad order; this covers the laws
       between positive words. Not opened by us.
+
+  - title: On some classes of orderable groups
+    authors: [Patrizia Longobardi, Mercede Maj]
+    year: 1998
+    type: paper
+    id: https://doi.org/10.1007/BF02925836
+    location: Rend. Sem. Mat. Fis. Milano 68 (1998), 203-216
+    relationship: background
+    note: >-
+      Right-orderable groups that satisfy a nontrivial semigroup law are locally indicable. This is the
+      theorem main_result for laws that equate two positive words. The paper also proves that
+      right-orderable 4-Engel groups are nilpotent. Known to us from its review in zbMATH (Zbl 1016.20027).
 
   - title: "Finitely generated infinite simple groups of homeomorphisms of the real line"
     authors: [James Hyde, Yash Lodha]
