@@ -1,2 +1,2 @@
-# strict-final, 2026-12-17T22:48Z: The nerve of strict infinity-categories without identities is not an equivalence
+# strict-final, 2026-12-17T22:50Z: The nerve of strict infinity-categories without identities is not an equivalence
 GroupApproximation.StrictCat.NotAnEquivalence Simpson.no_strictCup Simpson.nerveIsNotAnEquivalence
