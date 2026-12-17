@@ -12,9 +12,14 @@ the one onto the union of the other.  A *rate* of such a match is a function `f`
 of level `n` are carried into classes of level `f n`, in both directions, for almost every point and
 all large `n`.
 
-`NoRateForHierarchies` says that no rate works for all: for every `f : ℕ → ℕ` there is a dyadic
-hierarchy `F` on `{0,1}^ℕ` with the same union as the standard one, even equal to it at infinitely
-many levels, that cannot be matched with the standard one at the rate `f`.
+`NoRate` says that no rate works for all: for every `f : ℕ → ℕ` there is a dyadic hierarchy `F` on
+`{0,1}^ℕ` with the same union as the standard one, even equal to it at infinitely many levels, that
+cannot be matched with the standard one at the rate `f`.
+
+That an ergodic dyadic hierarchy need not be isomorphic to the standard one, level by level, is due
+to A. M. Vershik (1970).  In his survey on filtrations (arXiv:1705.06619, Section 6.4) he states
+that "standardness can be violated along an arbitrary sequence".  This is close to `NoRate`; the
+survey gives no proof there.  The proof in this folder is elementary and does not use his results.
 
 This file contains the definitions and the statement only, everything from Mathlib.
 -/
