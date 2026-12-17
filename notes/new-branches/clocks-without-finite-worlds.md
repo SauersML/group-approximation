@@ -24,7 +24,7 @@ So the smallest change of the dial decides. With a third kind of clock, whose ha
 
 **What it is good for.**
 
-- *It answers printed questions.* Lewis Bowen and Peter Burton defined finite pictures for groups that move continuously and listed 19 problems ([arXiv:2106.09118](https://arxiv.org/abs/2106.09118)). The city with the p-adic clock is a group of 5 by 5 matrices. It shows that matrix groups need not have such pictures (Problem 2, if one allows matrices over the p-adic numbers), and that two conjectures (Problems 18 and 19) are false.
+- *It answers printed questions.* Lewis Bowen and Peter Burton defined finite pictures for groups that move continuously and listed 19 problems ([arXiv:2106.09118](https://arxiv.org/abs/2106.09118)). The city with the p-adic clock is a group of 5 by 5 matrices. It shows that matrix groups need not have such pictures (Problem 2, if "linear" means that there is an injective continuous homomorphism to a group of matrices over the p-adic numbers; for closed subgroups of one group GL_n the question stays open here), and that two conjectures (Problems 18 and 19) are false.
 - *It shows where the difficulty sits.* If the clocks may be wrong by a tiny amount, finite cities exist for every dial. Only exactness is impossible. Whoever defines finite pictures for continuous groups has to decide which of the two is meant, and the two are really different.
 - *Nothing discrete is to blame.* The other examples without finite pictures that we know contain a bad discrete group. This one does not: every discrete group inside the city with the p-adic clock has perfect finite pictures.
 
