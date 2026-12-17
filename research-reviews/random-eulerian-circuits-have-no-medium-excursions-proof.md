@@ -47,7 +47,9 @@ I compared the theorem with Conjecture 0.1 in the printed paper of Aldous and Yu
 
 ## Names and versions on main
 
-- `random-eulerian-circuits-have-no-medium-excursions`: sha256 `05de64223ff1d6aec7a9e5c20d4ee7d438749457b66dddb17609d297ef5de0a2`
+- `random-eulerian-circuits-have-no-medium-excursions`: sha256 `2d0dd0f43931893ddb58137c31614714fc316701a33085afc2b6328749ce5341`
 - `random-eulerian-circuits-have-no-medium-excursions-proof`: sha256 `7ae076890422ffcc826c346f02a900ce0bc0d7f1b1988d742c88836d43a22a74`
 
 Later on 17 December 2026 the sentence on the search for earlier answers was changed on the claim page, because arXiv has been searched now, and the hash above was renewed. A few pronouns were changed, too. The theorem and the proofs did not change. The reader did not read the new sentence.
+
+Later on 17 December 2026 the sentence on the searches for earlier results on `random-eulerian-circuits-have-no-medium-excursions` was brought up to date: a further search is done and found nothing earlier. The reader has not read it. No statement changed.

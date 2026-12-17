@@ -156,7 +156,9 @@ the status sentence alone does not affect this review.
 
 ## Names and versions on main
 
-- `largest-common-subtree-has-an-exponent`: sha256 `a08d7c6e986ce18c65b0ded53ce88f8daaf709a382fb585ee9152aa9fec9b8ff`
+- `largest-common-subtree-has-an-exponent`: sha256 `ccc4d8e26277263d20d7f3681e6d36163981b6685941c9587d53178ac642e0a1`
 - `largest-common-subtree-has-an-exponent-proof`: sha256 `1d8ab03b04cfc422f5e7cb1536ec755f74212154241bc4456a9bd34c2b190ed4`
 
 Later on 17 December 2026 the sentence on the search for earlier answers was changed on the claim page, because arXiv has been searched now, and the hash above was renewed. A few pronouns were changed, too. The theorem and the proofs did not change. The reader did not read the new sentence.
+
+Later on 17 December 2026 the sentence on the searches for earlier results on `largest-common-subtree-has-an-exponent` was brought up to date: a further search is done and found nothing earlier. The reader has not read it. No statement changed.

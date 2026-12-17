@@ -52,7 +52,9 @@ First I read the whole proof, sections 0 to 9, in an earlier version with sha256
 
 ## Names and versions on main
 
-- `spatial-city-growth-has-the-predicted-phases`: sha256 `b64ba348bdeb539c1fcce451cd5fc24dbb02bf808c9cfb16b6dfbcf645a7ef8e`
+- `spatial-city-growth-has-the-predicted-phases`: sha256 `d560ba37e06c31d1701d1eec96c04650614ef60389024280a42d874e71cec45e`
 - `spatial-city-growth-has-the-predicted-phases-proof`: sha256 `b438bbcaf89d4eb19dfdbae774a3f0c836ba2747cb12734512fc95581c7a50d7`
 
 Later on 17 December 2026 the sentence on the search for earlier answers was changed on the claim page, because arXiv has been searched now, and the hash above was renewed. The theorem and the proofs did not change. The reader did not read the new sentence.
+
+Later on 17 December 2026 the sentence on the searches for earlier results on `spatial-city-growth-has-the-predicted-phases` was brought up to date: a further search is done and found nothing earlier. The reader has not read it. No statement changed.
