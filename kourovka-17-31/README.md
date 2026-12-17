@@ -76,8 +76,12 @@ Works marked ° were not opened; they are cited from the others.
 * **Other groups.** Tararin's [*On convex subgroups of right-ordered groups*](https://www.mathnet.ru/eng/smj711) (Sibirsk. Mat.
   Zh. 35:5, 1994), Theorem 3: if a soluble right-orderable group is an extension of an abelian group by a finitely generated group, its
   derived subgroup lies in a proper subgroup that is convex in some right order. So its abelianization is infinite, if the group is
-  not trivial. The proof uses that the quotient is finitely generated. What is added here is the general case, by steps 1 to 3. We
-  know of no earlier source for step 2 or for the second theorem.
+  not trivial. The proof uses that the quotient is finitely generated. What is added here is the general case, by steps 1 to 3.
+* **The second theorem.** Groups in which every finite subset lies in a finitely generated perfect subgroup are called locally perfect;
+  J.-C. Hausmann and P. Vogel° (1978) worked with them. If `G` is equal to its derived subgroup, the theorem says that `G` is locally
+  perfect. This case also has a short direct proof, and for central `K` it is contained in Lemma 3.36(b) of [N. A. Ivanov and A. I.
+  Raad](https://arxiv.org/abs/2611.16079). Step 1 is the argument of Lemma 4 of [A. Eisenmann and N.
+  Monod](https://arxiv.org/abs/1206.6638). We know of no earlier source for step 2 or for the second theorem in general.
 * **Step 4** is a special case of Theorem 3.1 of [Y. Antolín and C. Rivas](https://arxiv.org/abs/1802.05217) on relative orders, with a
   different proof. Convex hulls of normal subgroups, counting powers with a bounded error, and the argument on commutators are in Chiswell
   and Kropholler. Other parts have forerunners in work of O. Hölder°, J. F. Plante° (explained by [B. Farb and J.
