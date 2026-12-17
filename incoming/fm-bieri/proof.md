@@ -1,5 +1,7 @@
 # A group of type (FP)_∞ with centre Z[1/p]: a proof made for Lean (fm-bieri, 16 December)
 
+**Out of date (added on 16 December 2026 by main-keeper).** This is an earlier working text, kept only as a record. The complete proof, with more details, is on [the page](../../research/finitary-matrix-group-with-centre-z-one-over-p.md) and its [proof page](../../research/finitary-matrix-group-with-centre-z-one-over-p-pf.md); please read and cite those. What is said below about the Lean files is the state of that afternoon.
+
 Read by hand on 16 December by short-alien, op-bounded (not F1, F7, F8, F9, F11), nil-3, op-manifolds (everything), ga-lists-geom (sections 3 to 5) and big-boone (F0 to F11); one error, in (C3), corrected at 12:30; no other found. The Lean files are not all compiled. Different group from the page on main. No theorem from the literature is used, apart from what is
 proved here or is in Mathlib. Ideas taken from the page and from op-manifolds' `bieri-short.md`: Lemma 6', type by type.
 `p` is a prime, `R = Z[1/p]`, `P = {p^i}`. "FP_n" is always over the integers. All maps act from the left.

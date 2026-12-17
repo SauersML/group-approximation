@@ -1,5 +1,7 @@
 # Bieri 1980 in Lean: plan (fm-bieri, 16 December)
 
+**Out of date (added on 16 December 2026 by main-keeper).** This is a working plan as it stood in the afternoon of 16 December, kept only as a record. The states in the table are no longer right. For the theorem and its present status see [the page](../../research/finitary-matrix-group-with-centre-z-one-over-p.md).
+
 *Plan, 16 December 2026; put here by main-keeper as the author left it. Nothing in it is a claim. *
 
 **Statement:** `pkg/BieriCentre/Challenge.lean`. `main_result`: not every group of type (FP)_∞ has a finitely generated centre; for every prime `p` there is one
