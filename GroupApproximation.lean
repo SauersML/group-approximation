@@ -5445,7 +5445,13 @@ import GroupApproximation.Aspherical.Splitting
 import GroupApproximation.Aspherical.Statement
 import GroupApproximation.Aspherical.SuspensionCover
 import GroupApproximation.Aspherical.Theta
+import GroupApproximation.Aspherical.ThetaCover
+import GroupApproximation.Aspherical.ThetaRetract
+import GroupApproximation.Aspherical.TorusAtlas
 import GroupApproximation.Aspherical.TorusGroup
+import GroupApproximation.Aspherical.TorusInduction
+import GroupApproximation.Aspherical.TorusSpace
+import GroupApproximation.Aspherical.TorusWall
 import GroupApproximation.Aspherical.Tower
 import GroupApproximation.Aspherical.TowerAspherical
 import GroupApproximation.Aspherical.Transfer
