@@ -1,0 +1,55 @@
+---
+rg: 2
+id: light-road-networks-in-every-dimension
+kind: claim
+title: "In dimension d >= 3, roads with junctions that keep every detour below a fraction eps need at most C eps^(-d/2) log(1/eps) times the length of the shortest spanning tree; the power of eps is the best possible"
+---
+
+**In plain words.** Given are finitely many points in space, anywhere. The cheapest way to connect them by direct links is the shortest spanning tree. But on this tree the way from one point to another can be very long. How much more must you build so that between any two points the way is at most a fraction `ε` longer than the straight line, if your roads may branch and cross anywhere? The number asked for is the factor by which the length grows compared with the tree, for the worst set of points. In the plane it was known to be of order `1/ε`. In dimension 3 and higher there was a gap between two powers of `ε`. This page closes the gap up to a logarithm: the lower power is the right one.
+
+**Who asked.** The gap is stated in S. Bhore and C. D. Tóth, *Euclidean Steiner spanners: light and sparse* (SIAM J. Discrete Math. 36, 2022, arXiv:2206.09648, section 10), and again as open by D. Frost, K. Kokado and C. D. Tóth, *Euclidean Steiner shallow-light trees in higher dimensions* (arXiv:2605.26633, 26 May 2026, page 1). We came to it from a question of David Aldous, see `road-length-against-detour`.
+
+**Status.** Proved in `light-road-networks-in-every-dimension-proof`, given two known theorems: the lower bound of Bhore and Tóth, and the theorem of Jones and Okikiolu on sets near curves. The proof was written by an AI agent. Two others checked every step independently of each other and found it correct; the small changes they asked for are made here. No human has refereed it. We found no earlier answer in four web searches on 16 December 2026; arXiv itself could not be searched that night.
+
+## Statement
+
+A **network** on a finite set `P ⊂ R^d` is a finite union of segments that contains `P`; its **stretch** is the largest ratio of the shortest way in the network to the straight distance, over pairs of points of `P`. In computer science this is called a Euclidean Steiner spanner, and the ratio of its length to the length `MST(P)` of a shortest spanning tree is its lightness.
+
+**Theorem.** For every `d ≥ 3` there is a constant `C` such that for all `0 < ε ≤ 1/2` every finite set `P ⊂ R^d` with at least two points has a network with stretch at most `1+ε` and length at most
+
+`C ε^(-d/2) log(1/ε) · MST(P)`.
+
+The bound does not depend on the number of points or on the ratio of the largest to the smallest distance.
+
+**Known lower bound** (Bhore and Tóth, *On Euclidean Steiner (1+ε)-spanners*, STACS 2021, arXiv:2010.02908): for each `d ≥ 2` and `ε ≤ 1/d` there are sets `P` for which every such network has length at least `c ε^(-d/2) · MST(P)`.
+
+| dimension | lower bound | upper bound before | now |
+|---|---|---|---|
+| 2 | `1/ε` | `1/ε` (Bhore and Tóth, SoCG 2021) | |
+| `d ≥ 3` | `ε^(-d/2)` | `ε^(-(d+1)/2)`, times logarithms (H. Le and S. Solomon 2020, arXiv:2008.10582, Theorem 1.7 of the 2020 version, as quoted by Bhore and Tóth) | `ε^(-d/2) log(1/ε)` |
+
+For comparison: without junctions the right power is `ε^(-d)` (Le and Solomon, *Truly optimal Euclidean spanners*). So junctions save exactly the square root, up to logarithms.
+
+## Why it is true
+
+**One place, one scale.** Look at the points in a ball of size `D`. To join all pairs at distance about `D`, take directions in steps of `√ε`, and for each direction only those parallel strips of width `√ε D` that contain points. Each point reaches its strip through a short tree of roads with about `log(1/ε)` stages: near the point the stages are short and may turn by large angles, further out they are long and nearly straight. The lengths of the stages form a geometric series, so only the last one counts. These trees are close in spirit to the Steiner shallow-light trees of M. Elkin and S. Solomon and of S. Solomon, on which the planar theorem of Bhore and Tóth rests. If the points lie near a tree of length `μD` in this ball, all this costs at most `ε^(-d/2) μD`.
+
+**All scales together.** If one did this in every ball of every size, the cost would grow with the number of scales. But most balls need nothing.
+
+* *Straight places.* If the points of a ball lie very near a line, one can travel over the points in between, and the roads of smaller balls are enough.
+* *Bent or branching places.* How far the points are from a line at each place and scale is measured by numbers `β`. The theorem of Jones and Okikiolu says that the sum of `β^2 D` over all places and scales is at most a constant times the length of the tree. This pays for these places.
+* *Small bends that add up.* Many bends, each too small to matter, can add up over many scales. One builds a new road system exactly when the sum has reached `ε`, and then starts counting again. So each small bend is paid only once.
+* *Crowded places*, where the tree is much longer than `D` in the ball. Here one can shorten the shortest network through a coarser net: cut out the ball and reconnect the ends along a sphere. So the length drops when one passes to coarser nets, and all drops together are at most the length of the tree, times the number `log(1/ε)` of scales over which one compares.
+
+The last point is the only source of the logarithm.
+
+## What is still open
+
+1. **The logarithm.** Is `C ε^(-d/2)` enough, as in the plane? A rough calculation for evenly spread examples suggests yes at least for `d ≥ 4`; we have no proof.
+2. **The constant's dependence on `d`.**
+3. **Few roads and little length at the same time.** Bhore and Tóth conjecture that one network cannot reach both lower bounds, for the number of roads and for the length. We did not count the roads of the network built here.
+
+## Attempts
+
+* *One telescoping sum for everything.* We first tried to pay for bends, too, by comparing shortest networks through finer and coarser nets. This fails for small bends spread over many scales, since each comparison sees only `log(1/ε)` scales. The numbers `β` of Jones do not have this defect.
+* *Straight roads in all `ε^(-(d-1)/2)` directions from every point.* This gives only `ε^(-(d+1)/2)`, the bound known before. The tree with stages is what saves the factor `√ε`.
