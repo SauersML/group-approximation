@@ -7489,11 +7489,15 @@ import GroupApproximation.Treeable.Choice
 import GroupApproximation.Treeable.Classes
 import GroupApproximation.Treeable.Compression
 import GroupApproximation.Treeable.Cost
+import GroupApproximation.Treeable.Cut
 import GroupApproximation.Treeable.Deploy
+import GroupApproximation.Treeable.Dimension
+import GroupApproximation.Treeable.DimensionOne
 import GroupApproximation.Treeable.Examples
 import GroupApproximation.Treeable.Extension
 import GroupApproximation.Treeable.GoesUp
 import GroupApproximation.Treeable.GoodAction
+import GroupApproximation.Treeable.GraphRealization
 import GroupApproximation.Treeable.Graphs
 import GroupApproximation.Treeable.Group
 import GroupApproximation.Treeable.Levels
