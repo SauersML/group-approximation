@@ -104,9 +104,11 @@ On main the proof page has the shorter name `reversible-moves-limit-from-the-nar
 
 ## Names and versions on main
 
-- `reversible-moves-keep-the-limit-from-the-narrow-wedge`: sha256 `298143060c54c5928883db6fc8d1c4e97bffe3c11dda0f43516d2e9b041a7beb`
+- `reversible-moves-keep-the-limit-from-the-narrow-wedge`: sha256 `d736c6777445737f762bb931d0b911e8915f7a35ca81d3a8013f2cb814611a4c`
 - `reversible-moves-limit-from-the-narrow-wedge-proof`: sha256 `58cea80119ea7ca14a833c7a0bd5c91873571c314db3e28f14718a16fd5bb47a`
 
 Later on 17 December 2026 both pages changed: a sentence or two on earlier work on each, a constant renamed in Section 5, the FKG inequality taken out of the list of quoted results, and a shorter proof of Corollary 8. This review was written before that. The third review covers the changed lines.
 
 Later on 17 December 2026 the claim page changed in its list of earlier work only: the credit for the bound of order `T^(1/3)` now goes to M. Balázs, E. Cator and T. Seppäläinen, math/0603306, Corollary 7.2, in place of Theorem 2.7 of arXiv:2308.16812, which is about the other tail. The theorem and the proof page did not change. This review does not cover the new credit.
+
+Later on 17 December 2026 the list of earlier work on the claim page changed again: the bound (i) for partially asymmetric exclusion was already in print (A. Aggarwal, I. Corwin, P. Ghosal, arXiv:2204.05395, Proposition B.2), and the page had said that it was not found. The theorem and the proof page did not change. This review does not cover the list of earlier work in this version.
