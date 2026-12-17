@@ -41,9 +41,9 @@ Look at the line near its right end. Call an element of `K` *quiet* if it has fi
 
 - Suppose two quiet elements `y` and `h` have no common fixed points far to the right. Then their fixed points alternate there for ever: some of `y`, some of `h`, some of `y`, and so on. High powers of `y` push the fixed points of `h` next to those of `y`, one place to the left or to the right, and the other way round. So a word of length `L` is a walk of `L` steps along this row, and the row is long enough. At the end the point is close to fixed points of `y` but is not one. It started as one. So the word is not 1.
 - Hence with a law any two quiet elements have common fixed points arbitrarily far to the right. So the quiet elements form a normal subgroup. Every other element finally moves everything to the right, or everything to the left. This is a two-sided order on the quotient, and a finitely generated group with a two-sided order maps onto `Z`.
-- It remains to exclude that all elements are quiet. For finitely many quiet elements we need a common fixed point. Add the generators one after the other. In place of one element `y` there is now a group `J`, and in each gap between its common fixed points *some* element moves the fixed points of `h` away, but we need the *same* element for `L` gaps. A random element of `J` does it: a random walk leaves every bounded set.
+- It remains to exclude that all elements are quiet. For finitely many quiet elements we need a common fixed point. Add the generators one after the other. In place of one element `y` there is now a group `J`, and in each gap between its common fixed points *some* element moves the fixed points of `h` away, but we need the *same* element for `L` gaps. A small argument with intervals gives one (Lemma 2).
 
-The first step, for finite rows, is known: Navas calls it a finite ping-pong lemma. What we add is to look only at one end of the line, where the row cannot stop, and the random element.
+The first step, for finite rows, is known: Navas calls it a finite ping-pong lemma. What we add is to look only at one end of the line, where the row cannot stop, and the one element for many gaps.
 
 ## What the proof needs, and where it stops
 
@@ -86,18 +86,14 @@ Indeed every nontrivial word is conjugate to a word (1) that is not longer, or t
 
 ### Step 2. One element for many gaps
 
-**Lemma 2.** *Let `J` be a finitely generated group acting on `R`. Let `U_1, ..., U_s` be open intervals, each mapped to itself by `J` and without a common fixed point of `J`, and let `I_i` be a compact interval in `U_i`. Then there is one `j` in `J` such that `j(I_i)` and `I_i` are disjoint for all `i`.*
+**Lemma 2.** *Let a group `J` act on `R`. Let `U_1, ..., U_s` be open intervals, each mapped to itself by `J` and without a common fixed point of `J`, and let `I_i` be a compact interval in `U_i`. Then there is one `j` in `J` such that `j(I_i)` and `I_i` are disjoint for all `i`.*
 
-*Proof.* Let `mu` be a symmetric probability measure on `J` whose support is finite and generates `J`. Let `mu^k` be the distribution of a product of `k` independent elements. It is symmetric too.
+*Proof.* By induction on `s`. For `s = 0` there is nothing to show. Let `s >= 1`.
 
-*Claim.* Let `t` be in `U = U_i`, let `C` be compact in `U`, and let `nu_n` be the average of the distributions of `g t`, `g` chosen by `mu^k`, over `k = 1, ..., n`. Then `nu_n(C) -> 0`.
-
-- Suppose not. Then on a subsequence `nu_n(C) >= c > 0`, and a further subsequence converges on continuous functions with compact support in `U` to a measure `nu` with `0 < nu(U) <= 1`. Since `mu * nu_n - nu_n` has total mass at most `2/n`, we get `mu * nu = nu`.
-- Let `F(x) = nu({u in U : u <= x})`. It is monotone, it tends to 0 at the lower end of `U` and to `nu(U)` at the upper end. From `mu * nu = nu` and the symmetry of `mu`: `F(x)` is the average of `F(gx)` over `mu`, for every `x`.
-- The integral of `F^2` over `nu` is equal to the average over `g` of the integral of `F(gx)^2`, again by `mu * nu = nu`. The square of an average is at most the average of the squares, with equality only if all values are equal. So for almost all `x` (with respect to `nu`) we have `F(gx) = F(x)` for all `g` in the support of `mu`. The images of `nu` under these `g` are at most a constant times `nu`, so we can repeat this: for almost all `x`, `F(gx) = F(x)` for all `g` in `J`.
-- Take such an `x`. Its orbit comes arbitrarily close to both ends of `U`, since the supremum and the infimum of an orbit are fixed by `J`. `F` is monotone and constant on the orbit, so it is constant on `U`. But its limits at the two ends are 0 and `nu(U) > 0`. Contradiction.
-
-Now consider the `2s` ends `e` of the intervals `I_i`. By the claim there is a `k` for which the sum over all `e` of the probability of "`g e` is in `I_i`" is less than 1/2 (`g` chosen by `mu^k`, `I_i` the interval with the end `e`). By symmetry the same holds for "`g^-1 e` is in `I_i`". So some `j` in `J` has none of these properties. Let `I_i = [u, v]`. Then `j(u)`, `j(v)`, `j^-1(u)`, `j^-1(v)` are not in `[u, v]`. If `j([u, v])` met `[u, v]`, then `j(u) < u` and `j(v) > v`; so `u < j^-1(u) < v`, a contradiction. QED
+- *Three places in the last interval.* The supremum of an orbit in `U_s` is the upper end of `U_s`: otherwise it would be a common fixed point. So there are `f_1, f_2` in `J` such that, with `f_0 = 1`, the interval `f_0(I_s)` lies to the left of `f_1(I_s)`, and this one to the left of `f_2(I_s)`, and the three are disjoint.
+- *The other intervals.* For `i < s` let `I_i'` be the smallest interval that contains `f_0(I_i)`, `f_1(I_i)` and `f_2(I_i)`. It is compact and lies in `U_i`. By induction there is a `g` in `J` such that `g(I_i')` and `I_i'` are disjoint for all `i < s`.
+- *Six candidates.* Let `j = f_l^-1 g f_k` with `k` in `{0, 1}` and `l` in `{0, 1, 2}`. For `i < s`, `j(I_i)` and `I_i` are disjoint, because `g f_k(I_i)` is in `g(I_i')` and `f_l(I_i)` is in `I_i'`.
+- *One of them is good for `I_s`.* Suppose not. Then for `k = 0` and for `k = 1` the interval `g f_k(I_s)` meets all three intervals `f_0(I_s)`, `f_1(I_s)`, `f_2(I_s)`. So it contains the one in the middle, `f_1(I_s)`. Hence `g f_0(I_s)` and `g f_1(I_s)` have common points. But `f_0(I_s)` and `f_1(I_s)` are disjoint. Contradiction. QED
 
 ### Step 3. Quiet elements have common fixed points
 
@@ -134,4 +130,4 @@ Let `K` be finitely generated and perfect, with a law.
 
 ## Credit
 
-The realization of left-orderable groups on the line is classical. The finite ping-pong argument is known to specialists (Navas 2014 points to it; compare his conditions (2) and (3)). That symmetric random walks on the line have no finite stationary measure is part of a theorem of Deroin, Kleptsyn, Navas and Parwani (*Symmetric random walks on Homeo+(R)*, Ann. Probab. 41 (2013)); the short proof above is included to keep the page complete. Witte Morris (2006) proved that amenable left-orderable groups are locally indicable.
+The realization of left-orderable groups on the line is classical. The finite ping-pong argument is known to specialists (Navas 2014 points to it; compare his conditions (2) and (3)). Witte Morris (2006) proved that amenable left-orderable groups are locally indicable.
