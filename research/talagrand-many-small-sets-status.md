@@ -24,8 +24,8 @@ Talagrand's own list of 2026, *The Status of my favorite problems*, https://mich
 | 5.4 | Bernoulli conjecture | **Yes** | Bednorz and Latała, *On the boundedness of Bernoulli processes*, Annals of Math. 180 (2014), 1167–1203, [arXiv:1305.4292](https://arxiv.org/abs/1305.4292) |
 | 5.7, 6.4, 6.8 | Selector processes: is the event of a very large supremum `p`-small? | **Yes** | Park and Pham, [arXiv:2204.10309](https://arxiv.org/abs/2204.10309), Annals of Math. 199 (2024), 1293–1321. Sharp form: Pham, [arXiv:2412.03540](https://arxiv.org/abs/2412.03540) (read) |
 | 6.3 | Does weakly `p`-small imply `(p/L)`-small? | **Yes** | OpenAI, 23 September 2026: `expectation-thresholds-are-equivalent`. Earlier, with losses: Pham, [arXiv:2412.03540](https://arxiv.org/abs/2412.03540); Park, [arXiv:2609.14681](https://arxiv.org/abs/2609.14681) |
-| 7.1 | Discrete convexity: are the sets that `q` members of a likely family do not cover `p`-small? | **Yes** | OpenAI, 23 September 2026, with `q = 2^75`; their list names a Lean proof: `talagrand-discrete-convexity-conjecture-holds`. (arXiv:2511.17336 has been withdrawn by its authors.) |
-| 7.2 | The same, weakly `p`-small | **Yes**, with two members | Chen Li, [arXiv:2609.08967](https://arxiv.org/abs/2609.08967) (September 2026) |
+| 7.1 | Discrete convexity: are the sets that `q` members of a likely family do not cover `p`-small? | **Yes** | OpenAI, 23 September 2026, with `q = 2^75`; their list names a Lean proof: `talagrand-discrete-convexity-conjecture-holds`. (arXiv:2511.17336 has been withdrawn by its authors.) With two members the uncovered sets are `(p/L)`-small: this follows from 7.2 and 6.3 together. |
+| 7.2 | The same, weakly `p`-small | **Yes**, with two members | Chen Li, [arXiv:2609.08967](https://arxiv.org/abs/2609.08967) (September 2026), for families of measure above `(1-p)/(2-p)` |
 | 7.3, 7.9, 7.12 | Does `μ_p` dominate `T_α ν` for `p`-spread `ν` and one fixed `α`? | **Yes** | Fang and Wang, [arXiv:2609.18458](https://arxiv.org/abs/2609.18458) (read), with the method of Chen Li's paper: `μ_p` dominates `T_α ν` for `δ`-spread `ν` when `αδ(1-p) ≤ p(1-α)` |
 | 8.1 | Kahn–Kalai conjecture | **Yes** | Park and Pham, J. Amer. Math. Soc. 37 (2024), 235–243 |
 | 8.2, 8.3 | Fractional Kahn–Kalai; spread families | **Yes** | Frankston, Kahn, Narayanan, Park, Annals of Math. 194 (2021), 475–495 |
@@ -36,6 +36,8 @@ Talagrand's own list of 2026, *The Status of my favorite problems*, https://mich
 | **10.2** | One polynomial bound for all increasing families; implies 8.5 | **No answer found** | |
 | 10.6, remark | Is the best constant for the family `{S}` equal to 1? | **No answer found** | A small question |
 | 10.9 | 10.2 for the families "at least `k` points" | **No answer found** | A test case |
+
+**Dates for 6.3 and 7.1.** Three texts of autumn 2026 still call questions of this kind open: Talagrand's list and the paper of Park and Talagrand (27 September) both 6.3 and discrete convexity, and version 2 of Li's paper (6 October) discrete convexity. OpenAI's two papers are of 23 September. Talagrand's list and Park and Talagrand do not mention them.
 
 ## 8.4 from Pham's theorem
 
@@ -51,7 +53,7 @@ There should be a universal `L` such that for `0 < p < 1/2`, every `δ > 0` and 
 
 In words: to cover all but a share `e^(-s)` of a `δ`-spread random set, a density of about `sδ` should be enough, in the strong sense of a coupling, and with no dependence on the size of `S`. For `α ≤ 1/2` this follows from the theorem of Fang and Wang. For `α` near 1 their condition needs a density of about `e^s δ`. The conjecture would contain the theorem of Frankston, Kahn, Narayanan and Park.
 
-A relative is Conjecture 4.1 in Tran, [arXiv:2609.20546](https://arxiv.org/abs/2609.20546), where noise is added instead of points being removed. We found no proof of that one either. OpenAI's paper on the second Kahn–Kalai conjecture (24 September 2026) gets around both with a covering theorem for trees.
+A relative is Conjecture 4.1 in Tran, [arXiv:2609.20546](https://arxiv.org/abs/2609.20546), where noise is added instead of points being removed. We found no proof of that one either. Li's section on later developments (6 October 2026) names 7.9 (7.8 in the ACM version) and 9.1 as settled, and says nothing about 8.5 or 10.2. OpenAI's paper on the second Kahn–Kalai conjecture (24 September 2026) gets around both with a covering theorem for trees.
 
 ## Attempts
 
