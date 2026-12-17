@@ -176,7 +176,9 @@ The verdict holds with or without them.
 
 # Names and versions on main
 
-- `light-road-networks-without-logarithm`: sha256 `11cdc311d4d76d9442479d790be35b9683ec2c2ce1527591b58b790723af321c`
+- `light-road-networks-without-logarithm`: sha256 `f1eaa78bafef4be81d8236886950afe5d86b0d26d4c84a13d155238a678829ee`
 - `light-road-networks-without-logarithm-proof`: sha256 `f4d22170f910645b31e6b94c2418f142a13bf46ed401a614a66d5d15151497ce`
 
 On 17 December 2026 the claim page got more exact credits (who asked, the upper bound before). The readers did not read these lines. The proof page is the author's text with the wording changes named at the top.
+
+After that only one heading on the claim page changed, in the explanation of the proof ("A large ball uses little of a small one").

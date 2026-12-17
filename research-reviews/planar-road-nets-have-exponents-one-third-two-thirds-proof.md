@@ -97,5 +97,7 @@ The repairs R1, S1 and S2 are my proposals, so for them I am not an independent 
 
 - `planar-road-nets-have-exponents-one-third-two-thirds`: sha256 `e902bcfb126dc9ddade2acd58e1f3a870fc3ef7fe7f13ca2fe0241579967839f`
 - `planar-road-nets-have-exponents-one-third-two-thirds-proof`: sha256 `c62fe29d4e8e9cac8a26eaf50bb66bc3c23f550a9a24438da16dbbf19feb9f88`
-- `planar-passage-times-fluctuate-at-most-by-cube-root`: sha256 `bbafe2a6e30962f4decc521160b041c324873d559a3b455fc667c76814be37f3`
+- `planar-passage-times-fluctuate-at-most-by-cube-root`: sha256 `728a449c6275ad61ebeb5fc1ce396bfb57f3db13d095095f68d9473fed6ff05f`
 - `planar-passage-times-fluctuate-at-least-by-cube-root`: sha256 `9bd7b283bb824e1c8038a2824acd780c7230d3d4ca88f5788c01986a2a3c5e84`
+
+Later on 17 December 2026 the page `planar-passage-times-fluctuate-at-most-by-cube-root`, which reports a text of others, got credits for the ideas behind that text. What it reports, and what the proof here uses, did not change.
