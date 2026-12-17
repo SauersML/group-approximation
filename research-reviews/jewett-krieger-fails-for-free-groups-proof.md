@@ -63,7 +63,7 @@ I opened arXiv:2305.00248 (version 1, the only one). Section 5.2, Question 5.4 (
 
 ## Names and versions on main
 
-- `jewett-krieger-fails-for-free-groups`: sha256 `d2f15080b9fe7ffe13a2a353b7b7e55d4e4ca5cfb469e1952aa466eddf0f81c8`
+- `jewett-krieger-fails-for-free-groups`: sha256 `5a414fabef2fb224cb41b532f897b15b941486136d2825302c1f729a8a62cb45`
 
 The hashes at the top of this review belong to the drafts that were read. Added on 17 December 2026, after this review, and not read by its reader: the paragraph on the theorem of Glasner and Weiss, the paragraph 'Credit for the plan', and the changed sentences before the first one and in 'The printed question', 'Status' and 'Search'. Another AI agent read these passages and compared them with the sources. The proof page did not change. Later on the same day the link to the paper and the further attempts of 2026-12-17 were added to the claim page, and one sentence in its Status; the reader of this review has not read them.
 
