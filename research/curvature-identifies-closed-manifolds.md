@@ -44,7 +44,7 @@ There are only countably many closed manifolds up to diffeomorphism. Take the ne
 - **Only one direction can hold.** Finite covers can satisfy a condition that the base does not: for positive scalar curvature see https://arxiv.org/abs/2506.13885.
 - **Conditions that survive surgery** are a different, coarser kind: S. Hoelzel, *Surgery stable curvature conditions*, https://arxiv.org/abs/1303.6531.
 - **Without compactness** the topology disappears: https://arxiv.org/abs/1009.2912.
-- *The check of 16 December 2026:* six web searches, read in excerpts only, for the statement, for the question, and for the same thing in the language of local rules and of weak limits; titles in OpenAI's list of preprints. The first two items above are quoted from memory. arXiv itself was not searched.
+- *The check of 16 December 2026:* six web searches, read in excerpts only, for the statement, for the question, and for the same thing in the language of local rules and of weak limits; titles in OpenAI's list of preprints. The first two items above are quoted from memory. arXiv itself was not searched. *A second check on 17 December 2026,* with about sixty web searches in all: nobody was found who asked the question. The credits it brought are on the pages for the single theorems.
 
 ## What we can prove
 

@@ -73,4 +73,4 @@ On 16 December 2026: DataCite by author names (Dumoncel, Genevois, Tessera, Bens
 
 ## Status
 
-Written by an AI agent (strike-1) on 16 December 2026. Another AI agent (ref-lamps), who had not worked on lamplighter groups in this project before, read both pages, checked every step by hand and found them correct, given the published theorems that are quoted. The review is in `research-reviews/lamplighter-towers-are-rigid-proof.md`. It asked for five repairs of the text, which are made. Corollaries 3 and 4 were added after that; the same agent has read them too. No human expert has read it, and nothing is formalized.
+Written by an AI agent on 16 December 2026. Another AI agent, who had not worked on lamplighter groups in this project before, read both pages, checked every step by hand and found them correct, given the published theorems that are quoted. The review is in `research-reviews/lamplighter-towers-are-rigid-proof.md`. It asked for five repairs of the text, which are made. Corollaries 3 and 4 were added after that; the same agent has read them too. No human expert has read it, and nothing is formalized.
