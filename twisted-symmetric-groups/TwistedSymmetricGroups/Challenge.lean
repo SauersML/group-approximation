@@ -226,9 +226,10 @@ theorem twisted_alternatingGroup_acts_trivially (n : ℕ) (hn : 7 ≤ n) :
 /-- **A twisted symmetric group acts on finite sets only through the sign.** For every
 `n ≥ 7` there is a finite quantum group that is a twist of the symmetric group `S_n`
 and has a group-like element `s` with `s² = 1` such that the coefficients of every
-action on a finite set are combinations of `1` and `s`. So the even permutations act
-trivially, and every action comes from the group `S_n / A_n` of order two. In
-particular this quantum group is not a quantum permutation group. -/
+action on a finite set are combinations of `1` and `s`. In the proof `s` is the sign,
+so the even permutations act trivially, and every action comes from the group
+`S_n / A_n` of order two. In particular this quantum group is not a quantum
+permutation group. -/
 theorem twisted_symmetricGroup_acts_through_sign (n : ℕ) (hn : 7 ≤ n) :
     ∃ (H : Type) (_ : Ring H) (_ : StarRing H) (_ : HopfAlgebra ℂ H) (_ : StarModule ℂ H),
       IsFiniteQuantumGroup H ∧ IsTwistOfGroup (Equiv.Perm (Fin n)) H ∧

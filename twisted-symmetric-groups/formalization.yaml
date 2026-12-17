@@ -245,6 +245,10 @@ review:
     printed question and the two sources of the definitions. It did not check
     the proof, which is checked by Lean only. No human expert has reviewed this
     work.
+    Built on 16 December 2026 with Lean and Mathlib 4.37.0 (commit 4aa021b97,
+    GitHub Actions run 49946711779): compilation, comparison of the three
+    theorems with the Challenge file, and a second check of the proofs in Lean's
+    kernel. After that commit only texts and one comment changed.
 
 alignment:
   namespace: TwistedSymmetricGroups
