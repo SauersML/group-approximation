@@ -72,6 +72,12 @@ Write `x_e = tanh(βJ_e)`, `τ = E x_e²`, `Ẑ = 2^(-|Λ|) Σ_s ∏_e (1 + x_e 
 
    So for a copy `s` with `J`, a copy `u` with `J'` and a cube of side `L`, the mean square of the overlap of `s` and `u` on the cube is at most `C(d)/(tL)^d`. *Proof:* expand `⟨s_x s_y⟩` in products of Hermite polynomials of the couplings. If the bonds that occur in a product do not join `x` to `y`, let `A` be the set of points they join to `x`, and flip the signs of all couplings on the boundary of `A`: the product and the law of the couplings stay, `⟨s_x s_y⟩` changes sign, so the coefficient is 0. Every other product has degree at least `|x − y|`, and passing from `J` to `J'` multiplies it by `(1 − t)` to the power of its degree. ∎ *(The argument is Chatterjee's for ground states, [arXiv:2301.04112](https://arxiv.org/abs/2301.04112), Lemma 1; Chen, Kim and Sen, [arXiv:2404.09409](https://arxiv.org/abs/2404.09409), use it for related models. Checked with fractions for couplings `±J` on three small graphs.)*
 
+10. **A near tie along a wall is rare, measured by the size of the wall alone.** Let `J` and `J'` be Gaussian couplings of variance 1 on a finite graph with a common part of variance `1 − t` and independent parts of variance `t`. Take two copies `s, s'` for `J` and two copies `u, u'` for `J'`. On a set `B` of bonds let `w_e = (s_e − s'_e)/2`; this is `s_e` on the wall `W` between `s` and `s'` and 0 elsewhere. In the same way `v_e = (u_e − u'_e)/2` with wall `V`. Then, given `u, u'`,
+
+        mean of (Σ_e v_e w_e)²  ≤  0.4 |V|^(3/2) / (β√t).
+
+    *Proof:* `v` does not depend on the independent part of `J`. In the proof of fact 8 put `v` in place of `u`, so `O = Σ v_e s_e`. Now `|O| ≤ |V|`, and the sum of the fresh couplings against `v` has variance `|V|`, so `E(⟨O²⟩ − ⟨O⟩²) ≤ 0.8 |V|^(3/2)/(β√t)`. With a second copy `s'` the left side is half the mean of `(2 Σ v_e w_e)²`. ∎ *(By hand, not yet read by a second agent. Checked on one bond, a square and all bonds on 4 points, spins summed completely, 100,000 samples of the couplings, `wall_check.c`; for one bond and `t = 1` it is nearly an equality.)*
+
 ## Where the flip inequality leads
 
 **Not to a transition.** It bounds the glass from above by a ferromagnet. Everything that follows from it alone is also true when all correlations of the glass vanish, so it cannot show order. Three hopes, and what becomes of them:
@@ -96,6 +102,24 @@ In words: two copies with the same couplings rarely differ by a wall on scale `L
 * *If H_b holds for some `b < d − 4`,* fact 8 gives: `s` and `s'` differ on scale `L` with probability at most `C L^(2 − (d−b)/2)/β`. This is a power of `1/L`, and step 3 follows for large `β`, up to small powers for the word "comparable".
 
 The gain is that H_b is needed only with a fixed positive probability, and what comes out falls like a power of `L`. In words, H_b says: after a small change of the couplings a third copy still sides with `s` or with `s'` along the wall. It uses the dimension, and gives nothing for `d ≤ 4`. *Killed if* the third copy changes sides many times along a typical wall for every such `b`. **For `b < 1` this is to be expected:** by fact 9 the third copy then has overlap close to 0 with `s` and with `s'` on every cube of side `L`, and on all cubes much larger than `L^b`. This is no proof, because the sum over the wall only asks for neighbours. But it leaves `1 ≤ b < d − 4`, so `d ≥ 6`, if one only knows that a wall has at least `c L^(d−1)` bonds. If walls are rougher, with `L^D` bonds, and the sum in H_b is of that size, the same computation leaves `1 ≤ b < 4D − 3d`; in dimension five this needs `D > 4`. So a change of the couplings that shrinks at least like `1/L` escapes Chatterjee's theorem. Whether H_b then holds is open. If walls have about `L^D` bonds and cost about `L^θ`, the usual picture of chaos leaves room only for `θ > (3/2)(d − D)` *(heuristic)*.
+
+**A better way: count the walls instead of following a third copy.** Fact 10 removes the dimension from the condition. Let `A` be the event that `s` and `s'` differ on scale `L` in a cube `B` of side `L`; then `|W| ≥ c L^(d−1)`. Let `a = w/|W|^(1/2)` be the unit vector of the wall. Fix the common part `J¹` of the couplings and put
+
+    K = E[ a aᵀ 1_A | J¹ ],      tr K = P(A | J¹),      M = (tr K)² / tr K²  ≥ 1.
+
+`M` is the effective number of different walls that the independent part of the couplings and the temperature can still choose from: it is 1 if there is only one wall, and `m` if there are `m` equally likely ones without common bonds.
+
+    P(A)  ≤  0.8 E[M] / ( β √t (c L^(d−1))^(1/2) ).
+
+*Proof.* Given `J¹` the unit vectors `a` of `(s,s')` and `a'` of `(u,u')` are independent with the same law, so `E tr K²` is the mean of `(a·a')²` on both events. By symmetry this is at most twice the part with `|V| ≤ |W|`, and there `(a·a')² ≤ (v·w)²/|V|²`. By fact 10 it is at most `0.8 P(A)/(β√t (cL^(d−1))^(1/2))`. And `P(A)² = (E √M (tr K²)^(1/2))² ≤ E[M] E tr K²`. ∎
+
+* **Open, H\*:** for a fixed `t`, say `t = 1/2`, `E[M] ≤ C L^m` with some `m < (d−1)/2`.
+* *If H\* holds in some dimension,* walls on scale `L` have probability at most `C L^(−((d−1)/2 − m))/β`, and step 3 follows for large `β`, up to small powers for the word "comparable".
+* *What is known:* `M` is at most the number of bonds, about `d L^d`. So the exponent has to come down from `d` to below `(d−1)/2`.
+* *Is it reasonable?* In the usual picture walls have `L^D` bonds and cost about `L^θ`, and one expects `M` of order `L^(D/2−θ)` *(heuristic)*. With `|W|` about `L^D` in place of the lower bound this gives back exactly `L^(−θ)`: nothing is lost any more. In dimension one the condition cannot hold, since `(d−1)/2 = 0`; in dimension two it should fail, since `θ < 0` is expected there.
+* *Killed if* `M` is at least `L^((d−1)/2)` in every dimension.
+
+H\* replaces H_b: there is no third copy, the share `t` need not shrink, and no dimension is excluded from three on.
 
 **The same idea in an easier model.** *(This side road is not followed any further.)* `2^k` spins; two neighbouring blocks `B_1, B_2` of `n = 2^j` spins are joined by independent Gaussian couplings of variance `n^(−α)` between all pairs, `1 < α < 2`, for every `j` (the hierarchical model of Dyson with random signs). There are no walls. For `a ⊂ B_1`, `b ⊂ B_2` with `m` spins each let `R_a(u,s)` be the mean of `u_x s_x` over `a`. If `u` does not depend on the couplings between `B_1` and `B_2`, for instance a copy for which exactly these are drawn anew, then fact 8 with `t = 1` gives
 
@@ -128,7 +152,7 @@ In the literature we found no proof of a transition in this model for couplings 
 
         G(x,y) − t I,        I = β² Σ_e E ( ⟨s_x s_y s_e⟩ − ⟨s_x s_y⟩⟨s_e⟩ )².
 
-    So the third copy follows `s` between `x` and `y` as long as `t I` is small *(proved)*. If a wall on scale `L` has `L^D` bonds and appears with probability about `L^(−ρ)`, then `I` is about `β² L^(D−ρ)` *(heuristic)*, and `t = L^(−b)` with `b` just above `D − ρ` is allowed. Fact 8 then gives back a probability `L^(−ρ')` with `ρ' = 2D − 3d/2 − b/2 = ρ/2 − (3/2)(d − D)`. *It breaks here:* `ρ' < ρ` for every `ρ ≥ 0`, because `D < d`; every round loses, and the induction does not close. With the limit `b = D − 2θ` that the usual picture gives for chaos, fact 8 returns `θ − (3/2)(d − D)`, again with the same loss. The loss comes from the factor `|B|^(3/2)` in fact 8: it counts all bonds of the cube, not only those of the wall. *What would repair it:* fact 8 with the bonds of the wall alone, although the wall depends on the couplings.
+    So the third copy follows `s` between `x` and `y` as long as `t I` is small *(proved)*. If a wall on scale `L` has `L^D` bonds and appears with probability about `L^(−ρ)`, then `I` is about `β² L^(D−ρ)` *(heuristic)*, and `t = L^(−b)` with `b` just above `D − ρ` is allowed. Fact 8 then gives back a probability `L^(−ρ')` with `ρ' = 2D − 3d/2 − b/2 = ρ/2 − (3/2)(d − D)`. *It breaks here:* `ρ' < ρ` for every `ρ ≥ 0`, because `D < d`; every round loses, and the induction does not close. With the limit `b = D − 2θ` that the usual picture gives for chaos, fact 8 returns `θ − (3/2)(d − D)`, again with the same loss. The loss comes from the factor `|B|^(3/2)` in fact 8: it counts all bonds of the cube, not only those of the wall. *Repaired by fact 10:* the wall of two other copies, for couplings with the share `t` drawn anew, can be put into fact 8, so only its own bonds count. What is needed then is H\* above, a count of walls.
 
 ## The missing statement on road 3
 
