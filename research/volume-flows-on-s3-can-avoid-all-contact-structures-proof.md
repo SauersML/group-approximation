@@ -7,7 +7,7 @@ target: volume-flows-on-s3-can-avoid-all-contact-structures
 requires: []
 ---
 
-**Quoted, from memory.** A contact structure with a strong symplectic filling is tight (Gromov, Eliashberg). `S^3` has exactly one tight positive contact structure up to isotopy (Eliashberg). `c1^2 = 2 chi + 3 sigma` for closed almost complex four-manifolds (Wu).
+**Quoted.** A contact structure with a strong symplectic filling is tight (Gromov, Eliashberg). `S^3` has exactly one tight positive contact structure up to isotopy (Eliashberg). `c1^2 = 2 chi + 3 sigma` for closed almost complex four-manifolds (Wu).
 
 Notation as in the claim: `Y`, `A`, `w = i_X vol = dl`.
 
@@ -24,3 +24,10 @@ Let F be the neighbourhood of A and C = Y - F. Suppose X is transverse to ker a,
 Both cases are impossible. QED
 
 A has odd c1, as A.A is odd; so |c1(A)| > 1 means at least 3.
+
+## Remarks from the second reading
+
+- *Gluing* uses the neighbourhood theorem for hypersurfaces in symplectic four-manifolds.
+- *The complex tangent planes* along `S^3` are in the class of `TS^3/X` because `JX` is normal to `S^3` if `J` is compatible with the symplectic form.
+- *The negative half* needs no condition on `c1(A)`.
+- *A shorter way.* Eliashberg calls a contact structure fillable already if the symplectic form of a compact filling vanishes nowhere on its planes, and such structures are tight. Here that holds for `F` in the positive case and for `C` in the negative case, because `ker w` is transverse to the planes. So the collars are not needed.

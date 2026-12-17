@@ -15,7 +15,7 @@ ker w is spanned by a smooth field X without zeros that preserves a volume form:
 
 **Examples.** In the projective plane blown up twice, tube a line to both exceptional spheres: A.A = 1 - 1 - 1 = -1 and c1(A) = 3 + 1 + 1 = 5, or 3 if one of the two is reversed. Infinitely many: in S^2 x S^2 take a sphere in the class (1,b), b >= 0, with square 2b and c1 = 2 + 2b, blow up 2b + 1 points and tube it to the exceptional spheres: A.A = -1, c1(A) = 4b + 3. Different b give planes TS^3/X in different homotopy classes.
 
-**What the proof gives in general.** If (S^3, w) is a hypersurface in a closed symplectic 4-manifold, X can be transverse to a contact structure only if it is homotopic to the Hopf field or to its mirror image.
+**What the proof gives in general.** If (S^3, w) is a hypersurface that separates a closed symplectic 4-manifold, X can be transverse to a contact structure only if it is homotopic to the Hopf field or to its mirror image.
 
 ## What it means for the question on minimal flows
 
@@ -24,7 +24,8 @@ A proof that no smooth volume-preserving flow on the three-sphere is minimal can
 ## What was known
 
 - H. Geiges and K. Zehmisch (https://arxiv.org/abs/1711.08322, Theorem 1.4) have infinitely many forms `w` on `S^3` without a symplectic cobordism to a positive contact sphere. For positive structures this is stronger than what is said here; it says nothing about negative ones. The question behind it is J. Fish's.
-- **Not opened, and to be checked first:** K. Honda, *Confoliations transverse to vector fields* (preprint), which by its title may contain a general criterion; also J. Etnyre and R. Ghrist, *Tight contact structures and Anosov flows*.
-- Four searches found the theorem nowhere. That is not a full search, and we do not call it new.
+- K. Honda, *Confoliations transverse to vector fields* (preprint, 1998), asks the general question which vector fields are transverse to a contact structure, and credits it to W. Thurston. By its introduction it answers it for Morse-Smale fields and for Seifert fibrations. Morse-Smale fields preserve no volume. An AI reader opened pages 1 to 4 of 27 and found no example like the ones here; the rest is unread.
+- J. Etnyre and R. Ghrist, *Tight contact structures and Anosov flows* (Topology Appl. 124, 2002), Section 3, use the same number `T` in the same way, to show that `S^3` has no Anosov flow. It is also four times the number `d3` that Geiges and Zehmisch use. So the way of counting is known.
+- Six web searches found the theorem nowhere. That is not a full search, and we do not call it new. The proof can be made so short that a specialist may know it.
 
-**Status.** Proved by hand by an AI agent on 17 December 2026; the way to count and the infinite family are by a second one, who also read the first version of the proof. A third one read this version step by step and found it right. No human expert has read it. The theorems of Gromov and Eliashberg are quoted from memory.
+**Status.** Proved by hand by an AI agent on 17 December 2026; the way to count and the infinite family are by a second one, who also read the first version of the proof. Two others, separately, read the present version step by step and found the theorem right. No human expert has read it. The theorems of Gromov and Eliashberg are used as they stand: one reader compared their statements with Eliashberg's paper of 1992 (Ann. Inst. Fourier 42, Section 1.5 and Theorem 2.1.1), nobody checked their proofs.
