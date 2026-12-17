@@ -110,17 +110,20 @@ theorem cutDown_div_mem {y : V → ℝ} (h : 0 < cutSum G y) :
 
 theorem single_mem_realization [DecidableEq V] (v : V) :
     (Pi.single v (1 : ℝ) : V → ℝ) ∈ Realization G := by
+  have h1 : (Pi.single v (1 : ℝ) : V → ℝ) v = 1 := by rw [Pi.single_eq_same]
+  have h0 : ∀ w, w ≠ v → (Pi.single v (1 : ℝ) : V → ℝ) w = 0 := fun w h ↦ by
+    rw [Pi.single_apply, if_neg h]
   refine ⟨⟨fun w ↦ ?_, fun a b hab _ ↦ ?_⟩, Set.toFinite _, ?_⟩
   · by_cases h : w = v
-    · rw [h, Pi.single_eq_same]
+    · rw [h, h1]
       exact zero_le_one
-    · exact (Pi.single_eq_of_ne h (1 : ℝ)).ge
+    · exact (h0 w h).ge
   · by_cases h : a = v
-    · exact Or.inr (Pi.single_eq_of_ne (fun e ↦ hab (h.trans e.symm)) (1 : ℝ))
-    · exact Or.inl (Pi.single_eq_of_ne h (1 : ℝ))
+    · exact Or.inr (h0 b fun e ↦ hab (h.trans e.symm))
+    · exact Or.inl (h0 a h)
   · rw [finsum_eq_sum_of_fintype]
-    exact (Finset.sum_eq_single v (fun w _ h ↦ Pi.single_eq_of_ne h (1 : ℝ))
-      fun h ↦ absurd (Finset.mem_univ v) h).trans (Pi.single_eq_same v (1 : ℝ))
+    exact (Finset.sum_eq_single v (fun w _ h ↦ h0 w h)
+      fun h ↦ absurd (Finset.mem_univ v) h).trans h1
 
 theorem nonempty_realization [Nonempty V] : Nonempty (Realization G) := by
   classical

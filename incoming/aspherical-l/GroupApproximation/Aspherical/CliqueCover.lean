@@ -155,7 +155,7 @@ def unrHomeo (h : X → Circle) {j : X → P} (hj : IsEmbedding j) :
     Unr h ≃ₜ {z : ℝ × P | (Circle.exp z.1, z.2) ∈ range fun x ↦ (h x, j x)} :=
   (isEmbedding_unr h hj).toHomeomorph.trans (Homeomorph.setCongr (range_unr h j))
 
-theorem isZero_homology_of_homeomorph {Y Z : Type} [TopologicalSpace Y] [TopologicalSpace Z]
+theorem isZero_homology_along {Y Z : Type} [TopologicalSpace Y] [TopologicalSpace Z]
     (e : Y ≃ₜ Z) {i : ℕ} (hY : IsZero (Homology i Y)) : IsZero (Homology i Z) :=
   haveI := isIso_homologyMap_of_homeomorph i e
   hY.of_iso (CategoryTheory.asIso (homologyMap i (⟨e, e.continuous⟩ : C(Y, Z)))).symm
@@ -343,7 +343,7 @@ theorem unroll_acyclic [Nonempty V] (h₁ : γ.transport.Full) (h₂ : γ.transp
     (γ.exp_windHeight c) (γ.windHeight_smul c) (hc _) (γ.isWeakPoint_total h₁ h₂ h₃) hker
   let e := unrHomeo (γ.windMap c) hj
   exact ⟨isPathConnected_iff_pathConnectedSpace.2 (e.surjective.pathConnectedSpace e.continuous),
-    fun i hi ↦ isZero_homology_of_homeomorph e (h5 i hi)⟩
+    fun i hi ↦ isZero_homology_along e (h5 i hi)⟩
 
 end Voltage
 
