@@ -55,3 +55,13 @@ Newman's theorem and the two papers quoted for the action of `P` were not opened
 - In Change 3, "at terms as late as we like" should be "at almost all terms, for the ultrafilter of Change 2".
 - In "`A` is perfect", say that `s_(++)` is in `A` for all generators `s`, before `alpha` is called a product of six of the `a_(k)`.
 - The status line can now name a reader of the whole page.
+
+## The final wording
+
+Compared later on 17 December 2026: the page as landed in commit 41c1c5eab38, sha256 131d6c72a894ea1c. The places that changed after the reading above are correct:
+- *(rooms)* now asks that `A_k` lies in `A` for every `k`, also if `N = 1`. The example satisfies this.
+- *The check for `P`* is the one above, with `f^2 < c`, so `2m <= 7`, and `m = 1`.
+- *The path of `p_0`.* The sphere of radius `5/16` meets the closure of no room but room `0`: room `1` has radii below `7/64`, room `-1` above `1/2`. The negative first axis avoids all rooms and their limit points. The half-turn on the way is the one that `sigma^-1` makes.
+- The three points under "Wording, optional" are done.
+
+The section "Attempts" was not checked.
