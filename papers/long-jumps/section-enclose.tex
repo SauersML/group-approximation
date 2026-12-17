@@ -1,0 +1,22 @@
+\section{Every start lies between two corners}\label{sec:enclose}
+
+\begin{proof}[Proof of Theorem~\ref{thm:starts}]
+Let $I_1,\dots,I_j$ be compact intervals, and let $g$ be a bounded, increasing Lipschitz function of the numbers $\sup_{I_l}\fh_T(\cdot,t_i)$ and $\inf_{I_l}\fh_T(\cdot,t_i)$. Let $\Phi_T(v)$ and $\Psi_T(v)$ be the means of $g$ for $R$ and for $L$ from
+the start $v$, and write $\ff_T$ for the given start. We show $\Phi_T(\ff_T)-\Psi_T(\ff_T)\to0$.
+
+Fix $\eps>0$. A random corner follows any given start closely on a long interval, with a small but fixed probability, and leaves it on the right side. This is what \cite[Section~6]{A} gives: a raised corner $V_T$ and events $\mathcal E_T$ that depend on $V_T$ only,
+with $\PP(\mathcal E_T)\ge p_0>0$ for all large $T$, such that on $\mathcal E_T$
+\[
+  V_T\ge\ff_T\ \text{ everywhere,}\qquad |\Psi_T(V_T)-\Psi_T(\ff_T)|\le\eps .
+\]
+Only the starts and the process $L$ occur here. By Corollary~\ref{cor:order} we have $\Phi_T(\ff_T)\le\Phi_T(V_T)+C\,T^{-1/3}\log T$ on $\mathcal E_T$, for large $T$. So by Proposition~\ref{prop:corners}
+\[
+  \Phi_T(\ff_T)\PP(\mathcal E_T)\le\EE\bigl[\one_{\mathcal E_T}\Phi_T(V_T)\bigr]+o(1)\le\EE\bigl[\one_{\mathcal E_T}\Psi_T(V_T)\bigr]+o(1)\le\bigl(\Psi_T(\ff_T)+\eps\bigr)\PP(\mathcal E_T)+o(1).
+\]
+Divide by $\PP(\mathcal E_T)\ge p_0$; as $\eps$ was arbitrary, the upper limit of $\Phi_T(\ff_T)-\Psi_T(\ff_T)$ is at most $0$. A corner just below the given start gives the other direction.
+
+By \cite{ACH}, $\Psi_T(\ff_T)$ converges to the value for the KPZ fixed point, so $\Phi_T(\ff_T)$ does. Increasing Lipschitz functions determine the law of a vector. So the suprema and infima converge jointly in law. Points are intervals of length $0$, and if $[-M,M]$ is cut into short
+intervals, the largest difference between supremum and infimum is small, as it is for the limit. This is convergence in law, uniformly on compact sets.
+\end{proof}
+
+Random starts that are independent of the clocks follow from fixed ones as in \cite[Corollary~8.1]{A}. In particular the theorem holds in equilibrium, and for starts with a bounded continuous density against it.

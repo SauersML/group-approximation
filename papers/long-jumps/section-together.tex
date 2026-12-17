@@ -1,0 +1,86 @@
+\section{All starts together}\label{sec:together}
+
+One set of clocks drives the exclusion process from every start at once. In every new stretch of time the clocks are fresh, and they do not see an even
+number added to the height. By Section~\ref{sec:order} they keep order up to a logarithm, which cannot be seen on the scale $T^{1/3}$. So in the limit order is
+exact, and Dauvergne and Zhang \cite{DZ} proved that only one object has all these properties, the \emph{directed landscape} $\cL$ of \cite{DOV}.
+
+Let the process run with rates $p(v)/d$, so that its drift is $1$. For a start given at time $sT$ put, linear in between,
+\[
+  \fh_T(X;s,t)=(T/2)^{-1/3}\Bigl(h_{tT}\bigl(2X(T/2)^{2/3}\bigr)-(t-s)\,T/2\Bigr),\qquad t\ge s .
+\]
+
+\begin{theorem}\label{thm:together}
+Let $p$ have finite support and drift $d>0$, and let the $v$ with $p(v)>0$ generate $\ZZ$. For $i=1,\dots,n$ let fixed starts at times $s_iT$, $s_i\ge0$, be given
+whose rescaled heights are at most $A(1+|X|)$ in absolute value and converge, uniformly on compact sets, to continuous functions $\fh^i$. Then for finitely many
+times $t_{ij}>s_i$, jointly in $i$ and $j$ and uniformly for $X$ in compact sets,
+\[
+  -\fh^i_T(X;s_i,t_{ij})\ \longrightarrow\ \sup_{Y}\bigl(-\fh^i(Y)+\cL(Y,s_i;X,t_{ij})\bigr)\quad\text{in law},
+\]
+with one and the same directed landscape $\cL$ for all $i$ and $j$.
+\end{theorem}
+
+For jump laws that tend to the totally asymmetric process, and for finitely many random starts at time $0$ whose densities against equilibrium are bounded in $L^2$ and which, as functions $-\fh$, exceed one common start in equilibrium by a tight amount at most, under conditions on their growth, this is
+\cite[Theorem~7.7]{DZ}. Version~2 of \cite{DZ} (Theorem~8.7) stated this for every fixed jump law of finite range and random starts with a density, relying on a theorem that was withdrawn later.
+We follow the order of their proof. In rescaled units the error in Corollary~\ref{cor:order} is
+\begin{equation}\label{eq:eps}
+  \eps_T(X)\le C\,T^{-1/3}\bigl(\log T+\log(1+|X|)\bigr).
+\end{equation}
+It tends to $0$ uniformly on compact sets, and for every $r>0$ it is at most $r(1+|X|)$ everywhere, if $T$ is large.
+
+\begin{lemma}\label{lem:farlong}
+Let $\fh_T(X;0,0)\le C_1+q'|X|$ for all $X$, and let $q>\max(q',0)$, $t>0$. The probability that $\fh_T(X;0,t)\ge q|X|$ for some $|X|\ge M$ tends to $0$ if first
+$T\to\infty$, then $M\to\infty$.
+\end{lemma}
+\begin{proof}
+Let $\max(q',0)<Q<q_1<q$, and let $V_T$ be the corner with slopes $-Q$ and $Q$, raised to rescaled height about $C_1+1$ at $0$. First let $V_T$ be the start, and
+let $\Omega$ be the event that $\fh_T(X)-\fh_T(0)\ge\frac12(q_1+Q)|X|$ for some $|X|\ge M$. At time $0$ its probability is at most $C/M$ for large $T$, by Kolmogorov's
+inequality on dyadic intervals; by \eqref{eq:shape} it is small at time $t$ too. If $\fh_T(X;0,t)\ge q_1|X|$ for some $|X|\ge M$ without $\Omega$, then
+$\fh_T(0;0,t)\ge\frac12(q_1-Q)M$, which is unlikely, since this height is tight.
+
+With a probability of at least $p_0>0$ for all large $T$, $V_T$ stays above the given start everywhere, and it does not depend on the clocks. By
+Corollary~\ref{cor:order} the height from the given start is then at most the one from $V_T$ plus $\eps_T(X)\le(q-q_1)|X|$, for $|X|\ge M$ and large $T$, up to a
+probability that tends to $0$. So the probability in the lemma is at most $1/p_0$ times the one for $V_T$ and $q_1$, plus a term that tends to $0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:together}]
+We use \cite[Theorem~5.2]{DZ}. It is stated for rational times and random functions $B_{s,n}$. Any countable dense set of times will do
+\cite[Remark~1.2]{DZ}, and fixed functions are allowed. Write $f$ for minus a rescaled height, and let $[f]$ be the largest height function that is at most the unscaled $-f$ at all lattice
+points. Let $\mathcal P$ be a countable dense set of times in $(-1,\infty)$ that contains all $s_i$ and $t_{ij}$, let $H$ be the countable set of continuous,
+piecewise linear functions with rational break points and values that are constant near $\pm\infty$, and put
+\[
+  B_s(X)=-(A+2+s)|X|,\qquad H_s=H+B_s,\qquad s\in\mathcal P .
+\]
+For $f\in H_s$ let $K^T_{s,t}f=-\fh_T(\cdot;s,t)$ from the start $[f]$ at time $sT$, and let $K^T_i(t)$ be the same from the $i$-th given start. By
+Theorem~\ref{thm:starts} these countably many functions are tight. Along a subsequence they converge jointly, to $K_{s,t}f$ and $K_i(t)$, and by Skorokhod's
+theorem we let them converge almost surely.
+
+\emph{Marginals, independence, shifts.} By Theorem~\ref{thm:starts}, $K_{s,t}f$ is the KPZ fixed point from $f$ after time $t-s$. Disjoint stretches of time use
+different clocks. Even shifts commute with the clocks, $[f+c]$ lies between two even shifts of $[f]$ that differ by a bounded number, and by
+Corollary~\ref{cor:order} this stays so up to $\eps_T$. So $K_{s,t}(f+c)=K_{s,t}f+c$.
+
+\emph{Comparability.} For $s<r$, $f\in H_s$ and $g\in H_r$ the supremum of $g-K_{s,r}f$ is finite: $K_{s,r}f$ has the law of a function that is at least
+$f(X)+\cL(X,s;X,r)\ge-(A+2+s)|X|-C(1+|X|)^{1/2}$ with a random $C$, by \cite{DOV}, and $g$ falls with the larger slope $A+2+r$. For $s=r$ the difference $g-f$ is bounded.
+
+\emph{Order.} Let $s<r<t$, $f\in H_s$, $g\in H_r$ and $\delta>0$. On the event $g\le K_{s,r}f$ we have, up to a probability that tends to $0$,
+\begin{equation}\label{eq:orderlong}
+  g\le K^T_{s,r}f+\delta\qquad\text{on the whole line:}
+\end{equation}
+on $[-M,M]$ by uniform convergence, and outside by Lemma~\ref{lem:farlong} with a slope between $A+2+s$ and $A+2+r$. This compares one evolution with a fixed
+function, so nothing has been lost yet. Let $e$ be the smallest even number that is at least $(r-s)T/2+\delta(T/2)^{1/3}$. By \eqref{eq:orderlong} the height that has
+come from $[f]$ at time $rT$, minus $e$, lies below $[g]$. Whether this happens depends on the clocks before $rT$ only (if it does not happen, take $[g]$ twice). So Corollary~\ref{cor:order} applies to the
+clocks after $rT$, and the two heights are in the same order at time $tT$, up to $C_0\log(T+|x|)$. The centring removes $(r-s)T/2$, so
+$K^T_{r,t}g\le K^T_{s,t}f+3\delta+\eps_T$ on every compact set, for large $T$. (That \eqref{eq:orderlong} implies this, up to a small probability, is a property of
+the joint law for fixed $T$, so Skorokhod's theorem does no harm.) Let $T\to\infty$, then $\delta\to0$: on the event $g\le K_{s,r}f$ we have $K_{r,t}g\le K_{s,t}f$. For
+$s=r$ use Corollary~\ref{cor:order} from the start.
+
+So there is a directed landscape $\cL$ with $K_{s,t}f(X)=\sup_Y\bigl(f(Y)+\cL(Y,s;X,t)\bigr)$ for all $s<t$ in $\mathcal P$ and all $f\in H_s$.
+
+\emph{The given starts.} Fix $i$, and write $s=s_i$, $f=-\fh^i$. Let $g\in H_s$ with $g<f$ everywhere. For large $T$ the given start lies below $[g]$: on compact
+sets by uniform convergence, outside because $g$ falls faster than $-A(1+|X|)$. By Corollary~\ref{cor:order}, $K_{s,t}g\le K_i(t)$ in the limit. The supremum of $g(Y)$
+over these countably many $g$ is $f(Y)$, so
+\[
+  K_i(t)(X)\ \ge\ \sup_Y\bigl(f(Y)+\cL(Y,s;X,t)\bigr)\qquad\text{for all }X .
+\]
+Both sides have the same law, by Theorem~\ref{thm:starts}. Two ordered functions with the same law are equal. So every subsequence has a further one with the limit
+in the theorem.
+\end{proof}

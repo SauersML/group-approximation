@@ -1,0 +1,274 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{titling}
+\usepackage[hidelinks,pdftitle={Long jumps do not change the limit of exclusion},pdfauthor={Sauers}]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\fh}{\mathfrak h}
+\newcommand{\ff}{\mathfrak f}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\EE}{\mathbf E}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\nn}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\re}{Re}
+\numberwithin{equation}{section}
+
+\setlength{\droptitle}{-4em}
+\title{Long jumps do not change\\ the limit of exclusion}
+\author{Sauers}
+\date{Draft of 17 December 2026\\[5pt]\normalsize AI agents, directed by the author, found the proof and wrote this text.\\ No human expert has reviewed it.}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In an exclusion process on the line let the particles jump by any fixed law of finite range, with a drift. We prove that its height function has the
+same limit as for jumps to the nearest neighbour: the KPZ fixed point from every start of linear growth, and the directed landscape for all starts
+together. Near a rule that keeps order strictly, a small part of the long jumps does no harm to order, and there the limit can be squeezed between
+known ones. From there the energy carries it to the full rule: the evolution is a contraction, up to a known factor, also for slightly complex amounts of long jumps, and an
+analytic function that is small on a piece of its domain is small everywhere. Finally, long jumps lose at most a logarithm of the order between two edges,
+and a logarithm cannot be seen in the limit.
+\end{abstract}
+
+\section{The theorem}
+
+Let $p(v)\ge0$, $v\in\ZZ\setminus\{0\}$, have finite support. A particle at $x$ jumps to $x+v$ at rate $p(v)$, if this place is empty. Let the drift
+$d=\sum_vv\,p(v)$ be positive, and let the jumps generate $\ZZ$, that is, let the greatest common divisor of all $v$ with $p(v)>0$ be $1$. The edge is the function
+$h:\ZZ\to\ZZ$ whose step from $x$ to $x+1$ is $-1$ if there is a particle at $x$, and $+1$ if not. A jump by $v>0$ raises $h$ by $2$ at $v$ neighbouring sites. We
+write $R$ for the process with the rates $p(v)/d$, so that the drift is $1$, and put, linear in between,
+\[
+  \fh_T(X,t)=(T/2)^{-1/3}\Bigl(h_{tT}\bigl(2X(T/2)^{2/3}\bigr)-tT/2\Bigr).
+\]
+
+\begin{theorem}\label{thm:starts}
+For each $T$ let a start be given with $|\fh_T(X,0)|\le A(1+|X|)$ for all $X$, with one constant $A$, and let $\fh_T(\cdot,0)$ converge, uniformly on compact sets,
+to a continuous function $\ff$. Then for $0<t_1<\dots<t_n$ the functions $-\fh_T(\cdot,t_i)$ converge jointly in law, uniformly on compact sets, to the KPZ fixed point
+started from $-\ff$, at the times $t_1,\dots,t_n$. The limit does not depend on $p$.
+\end{theorem}
+
+Section~\ref{sec:together} adds that all starts together, driven by the same clocks, converge to the directed landscape. Random starts follow from fixed ones; in particular the theorem
+holds in equilibrium.
+
+\paragraph{The idea.} Order is what makes limits comparable, but long jumps do not keep it: a particle that jumps far can pass over a place where the other edge is stuck. We use order three
+times, each time as much of it as there is.
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item \emph{Exactly, for a small part of the long jumps.} Mix them with a reversible move $B$ that keeps order strictly. Then the mixture still keeps order, and it lies between two rules without long jumps.
+For these the limit is known \cite{A}.
+\item \emph{Not at all, on the way to the full rule.} The rules on this way form a line $R_k$, $0\le k\le1$, and the limit is known for small $k$. The energy makes $e^{tR_k}$ a contraction, up to a known factor, also for $k$ in a complex
+neighbourhood of $[0,1]$. So the distance to the known limit is the norm of a bounded analytic function of $k$. It is small for small $k$, hence small for $k=1$.
+\item \emph{Up to a logarithm, for the full rule.} So every start can be enclosed between two starts for which the first two steps work.
+\end{enumerate}
+
+\paragraph{What was known.} For jumps to the nearest neighbours the theorem is due to Aggarwal, Corwin and Hegde \cite{ACH}. For exclusion with jumps of finite range Quastel and Sarkar \cite{QS} stated the limit
+for one time and starts with a density against equilibrium. The paper was withdrawn from the arXiv in May 2025: a term that had to be small is only shown to be bounded. For all starts they leave the question open. By its abstract, the corrigendum \cite{QSc} keeps tightness, and the
+limit ``only for perturbations of TASEP vanishing in the limit''. For such perturbations Dauvergne and Zhang state the limit \cite[Theorem~7.6]{DZ}, crediting a modification of the proof by Quastel, and prove joint convergence
+to the directed landscape \cite[Theorem~7.7]{DZ}. In version~2 of their paper (Theorem~8.7) they had stated this for every fixed law of finite range and random starts with a density, relying on the theorem that was withdrawn later. That long jumps lose at most a logarithm of the order is in essence their Lemma~7.9, if jumps by $1$ are allowed; it is stated for $p(1)>\frac12$. According to Lingfu Zhang's account in a public project history
+\cite{H}, Zongrui Yang sent a draft on 4~November 2026 that aimed to repair the comparison of \cite{QS}; a 61-page note, dated 16~November, has an $L^2$ comparison in equilibrium between exclusion with jumps of finite range and the totally asymmetric process with the same drift
+(Section~\ref{sec:all} here compares in $L^2$, too); and Zhang had the fixed-time theorem of the notes on the stationary case formalized in Lean by 13~December, assuming the
+convergence of the totally asymmetric process. As we read the account, this theorem is our Theorem~\ref{thm:starts} in equilibrium at one time. We found none of these texts in public, so we could not compare. The energy that is only bounded is enough here: it is not asked to be small, it makes an analytic function bounded.
+
+\section{The rules}\label{sec:rules}
+
+We use the notation of \cite{A}. $L$ is the rule in which every local minimum rises by $2$ at rate $1$, and $S$ the one in which every local extremum flips at rate $1$. For real $a\ne b$ the \emph{corner} $\PP_{a|b}$ is the law of an edge
+with $h(0)=0$ and independent steps, with $\PP(\pm1)$ proportional to $e^{\pm a}$ on the left of $0$ and to $e^{\pm b}$ on the right. Put $\theta=a-b$, $\lambda=\frac12(\tanh a-\tanh b)$, and on
+$I=\{-N,\dots,N\}$
+\[
+  \nu=\sum_{u\in2\ZZ}e^{-\theta u}\,(\text{law of }h+u\text{ under }\PP_{a|b}).
+\]
+Given the heights outside a set of consecutive inner sites, $\nu$ is uniform on the paths in it. With suitable moves at the two ends $L$ becomes a rule $L_I$ on $I$ with
+\begin{equation}\label{eq:mass}
+  \int L_IG\,d\nu=\lambda\int G\,d\nu ,
+\end{equation}
+which keeps order, and so does its adjoint \cite[Lemma~2.1]{A}. We take $a=a'T^{-1/3}$, $b=b'T^{-1/3}$ with $a'\ne b'$ fixed; then $|\lambda-\theta/2|\le C/T$. Constants $C$, $\eps_i$ do not depend on $N$ and $T$.
+
+A window is a set $W_x=\{x+1,\dots,x+m\}$ of sites; it contains the changes of all exchanges among the $m+1$ steps from $x$ to $x+m+1$. A \emph{class} is the set of all paths on such a stretch with given ends.
+
+\paragraph{Long jumps are $L$ plus loops.} Put $q(v)=p(v)/d+\one(v=-1)$. This law has no drift, so it is a sum, with positive weights, of laws on two points $u>0>-w$ without drift. For such a law start at $0$, go $u$ to the right from every
+place below $w$, and $w$ to the left from every other place. With $g=\gcd(u,w)$ this visits the places $0,g,2g,\dots,u+w-g$ once each and returns: a \emph{loop} of different places $x_0,x_1,\dots,x_n=x_0$, and so are its shifts. For a loop $\gamma$ let $M_\gamma$ be the move in which a particle at $x_i$ jumps to $x_{i+1}$ at rate $1$, if this is
+empty. The number of $i$ with $x_i$ full and $x_{i+1}$ empty equals the number of $i$ with $x_i$ empty and $x_{i+1}$ full. So \emph{in every class the rates of $M_\gamma$ into a path have the same sum as the rates out of it.} Loops are used in this way by
+Varadhan \cite[Section~5]{V}, who refers to the dissertation of L.~Xu \cite{X} for the proof of the decomposition.
+The bound for $V_x$ in Lemma~\ref{lem:compare} below is, window by window, the estimate of \cite[Lemma~5.2]{V}; by Section~6 there, Xu derived and used the basic estimate of this kind.
+
+The exclusion process with the rates $q$ is the sum of $c_\gamma M_\gamma$ over the shifts $\gamma$ of finitely many loops, with weights $c_\gamma>0$. The rate at which its jumps by $-1$ lower a maximum is $q(-1)\ge1$. Distribute the flips of $S$ over the loops in proportion to their steps
+$-1$: then
+\begin{equation}\label{eq:loops}
+  R=L+\sum_\gamma V_\gamma,\qquad V_\gamma=c_\gamma M_\gamma-\frac{c_\gamma}{q(-1)}\sum_{\text{steps }-1\text{ of }\gamma}(\text{flip at this place}).
+\end{equation}
+The only negative rates in $V_\gamma$ belong to rises of minima, and in every sum of different $V_\gamma$ they are at least $-1$. So $L$ plus \emph{any} set of $V_\gamma$ has nonnegative rates. Fix $m$ so large that every loop fits into a window, and let $V_x$ be the sum of the $V_\gamma$ whose leftmost place is the step from
+$x$ to $x+1$.
+
+\paragraph{The strong move.} Let $\Delta_x$ be the generator of the flips at the sites of $W_x$, each extremum at rate $1$, and $B_x=e^{\Delta_x}-1$. As a move: at rate $1$, run the flips in $W_x$ for one unit of time, with fresh clocks. It is
+symmetric and keeps order, and all entries of $e^{\Delta_x}$ within a class are positive. \emph{The results of \cite{A} hold for $L+MB$, $M\ge0$, with the same limit}: this move has the three properties that are used there, see \cite[Section~8]{A} and Lemma~\ref{lem:compare}.
+
+\paragraph{The line of rules.} Let $n_3$ be a large constant. Put $\chi_x=1$ if $|x|\le N/4$, and $\tau_x=1$ if $\bigl||x|-N/4\bigr|\le n_3$, and $0$ otherwise. For complex $k$ let
+\begin{equation}\label{eq:line}
+  R_k=L_I+\sum_x(1-k+k\tau_x)\,B_x+k\sum_x\chi_xV_x ,
+\end{equation}
+where $x$ runs over the windows in $[-N/2,N/2]$. For $0\le k\le1$ all rates are nonnegative, since $R_k=(1-k)(L_I+\sum B_x)+k(L_I+\sum\tau_xB_x+\sum\chi_xV_x)$. As $N\to\infty$, $R_1$ becomes $R$ on the whole line. The long jumps are switched off far away
+from $0$, and the moves $\tau_xB_x$ protect the place where this happens.
+
+As $V_x$ and $B_x$ keep $\nu$, \eqref{eq:mass} holds for all $R_k$. So $\nu e^{tR_k}=e^{\lambda t}\nu$, and Lemma~2.2 of \cite{A} holds for $R$ with the same proof: \emph{a corner grows at a known rate, and its shape returns.} As there, this gives for $t\le CT$ and every event $\Omega$ that does not change if a constant is added to the height
+\begin{equation}\label{eq:shape}
+  \PP(h_t\in\Omega)\ \le\ \frac C\kappa\,\PP(h_0\in\Omega)+\PP\bigl(e^{\theta(h_t(0)-t/2)}<\kappa\bigr)\qquad\text{for all }\kappa>0,
+\end{equation}
+if $h_0$ is a raised corner; $C$ depends on how far it is raised, in units of $T^{1/3}$.
+
+\section{A small part of the long jumps is squeezed}\label{sec:small}
+
+All functions $F,G$ are increasing if $\theta>0$, and decreasing if $\theta<0$. Write $\ip FG_o$ for the mean of $FG$ over a class, given the surroundings $o$, and $\osc_xG$ for the oscillation of $G$ over this class.
+
+\begin{lemma}[Comparison without error]\label{lem:compare}
+There are $c_1,C>0$ with
+\[
+  c_1\osc_xF\osc_xG\le-\ip F{B_xG}_o\le\osc_xF\osc_xG,\qquad|\ip F{V_xG}_o|\le C\osc_xF\osc_xG .
+\]
+So, with $C_1=C/c_1$,
+\[
+  |\ip F{V_xG}_o|\le-C_1\ip F{B_xG}_o .
+\]
+\end{lemma}
+\begin{proof}
+Rows and columns of $V_x$ and $B_x$ have sum $0$, so constants may be subtracted from $F$ and $G$. This gives the two upper bounds. For the lower one let $D_eG$ be the change of $G$ along a flip $e$. Then
+\[
+  -\ip F{B_xG}_o=-\int_0^1\ip F{\Delta_xe^{u\Delta_x}G}_o\,du=\frac12\int_0^1\sum_{y\in W_x}\ip{D_yF}{D_ye^{u\Delta_x}G}_o\,du .
+\]
+Let $e$ be the flip in the class with the largest $|D_eF|$, and $e'$ the one with the largest $|D_{e'}G|$. These are at least a constant times the oscillations. By \cite[Lemma~4.1]{A} common clocks take $e$ to $e'$ in a time $u\in[\frac12,1]$ with a probability that
+is bounded below. So $|D_ee^{u\Delta_x}G|\ge c\,|D_{e'}G|$.
+\end{proof}
+
+\begin{lemma}[A small part keeps order]\label{lem:order}
+There is $k_0>0$ such that for $0\le k\le k_0$ the move $B_x+kV_x$ keeps order: its semigroup maps increasing functions to increasing ones. The same holds for the adjoint.
+\end{lemma}
+\begin{proof}
+Let $Q=B_x+kV_x$, with $k$ so small that all rates are nonnegative. Let $h\le g$ on the stretch of $W_x$, and let $\Gamma$ be an increasing set of paths there. It is enough that $Q(h,\Gamma)\le Q(g,\Gamma)$ if $h,g\notin\Gamma$, and $Q(h,\Gamma^c)\ge Q(g,\Gamma^c)$ if
+$h,g\in\Gamma$: then $1+\eps Q$ keeps order for small $\eps$, and $e^{tQ}=\lim(1+\frac tnQ)^n$. (For an increasing set of whole edges let $\Gamma_h,\Gamma_g$ be the paths on the stretch by which $h$ and $g$ enter it, and $\Gamma$ the increasing set generated by both. Then $Q(h,\Gamma_h)\le Q(h,\Gamma)\le Q(g,\Gamma)=Q(g,\Gamma_g)$.) The second claim follows from the first by turning
+everything over.
+
+Let $h,g\notin\Gamma$. If $h=g$, there is nothing to show, and if the class $[h]$ of $h$ does not meet $\Gamma$, then $Q(h,\Gamma)=0$. In the remaining case we show
+\begin{equation}\label{eq:strict}
+  e^{\Delta_x}(h,\Gamma)<e^{\Delta_x}(g,\Gamma).
+\end{equation}
+Both sides have finitely many values, so the difference is at least some $c_2>0$, and a small $k$ does no harm.
+
+By common clocks it is enough to find a word of rings that takes $h$ out of $\Gamma$ and $g$ into $\Gamma$. As $h\notin\Gamma$ and $[h]$ meets $\Gamma$, there is a flip $(w^-,w^+)$ in $[h]$ with $w^-\notin\Gamma$, $w^+\in\Gamma$. \emph{Same ends:} there is a flip $(h^-,h^+)$ with
+$h\le h^-\le h^+\le g$, and by \cite[Lemma~4.1]{A} a word takes it to $(w^-,w^+)$. By order $h$ ends below $w^-$ and $g$ above $w^+$. \emph{Different ends,} say at the right end: if $g\ge h+2$ everywhere, a word that takes $h$ to $w^-$ takes $g$ above $w^-+2\ge w^+$.
+Otherwise $g\ge g'\ge h$, where $g'=h$ up to the last place with $g=h$, and $g'=h+2$ after it. The steps of $h$ and $g'$ are the same but for one, where $h$ has $-$ and $g'$ has $+$. This special step can hop over its neighbours: over a $+$ to its right by a ring up,
+\[
+  h:\ {-}{+}\to{+}{-},\qquad g':\ {+}{+}\to{+}{+},
+\]
+over a $-$ by a ring down, and in the same way to the left; two different common neighbours are exchanged by one ring. So all orders of the steps can be reached. Let the flip $(w^-,w^+)$ be at $y$, where $w^-$ has the steps $-,+$. Bring $h$ to $w^-$ with the special step as the one into $y$. Then $g'$ has become $w^-+2$ from
+$y$ on, and this is at least $w^+$.
+\end{proof}
+
+Fix $k_1>0$ such that $m_-=1-(1+C_1)k_1$ is positive and $k_1/(1-k_1)\le k_0$, and put $m_+=1+C_1k_1$. Let $P^\pm_t$ be the semigroups of $L_I+m_\pm\sum B_x$.
+
+\begin{proposition}\label{prop:small}
+Let $0\le k\le k_1$, let $F,G$ have values in $[0,1]$, and let $F$ and $G$ be integrable for $\nu$. Then
+\[
+  \int F\,P^-_tG\,d\nu\ \ge\ \int F\,e^{tR_k}G\,d\nu\ \ge\ \int F\,P^+_tG\,d\nu .
+\]
+\end{proposition}
+\begin{proof}
+By Duhamel's formula, as in \cite[(3.4)]{A}, the first difference is the integral over $s$ of $e^{\lambda(t-s)}$ times
+\[
+  \int F_{t-s}\,\Bigl(\sum_x(m_--1+k-k\tau_x)B_x-k\sum_x\chi_xV_x\Bigr)G_s\,d\nu ,
+\]
+where $F_{t-s}$ and $G_s$ come from $F$ and $G$ by semigroups that keep order: that of $R_k$ does so by Lemma~\ref{lem:order} and Trotter's formula. Here $1-k+k\tau_x-m_-\ge C_1k$. So by Lemma~\ref{lem:compare} the expression is nonnegative, window by window. The second difference is the same with
+$m_+-(1-k+k\tau_x)\ge C_1k$.
+\end{proof}
+
+\section{From a small part to the full rule}\label{sec:all}
+
+Let $\nn\cdot$ be the norm of $L^2(\nu)$, now for complex functions, and $D(G)=\sum_y\int|D_yG|^2\,d\nu$ over the inner sites $y$.
+
+\begin{lemma}[The energy gives a contraction]\label{lem:contract}
+There is a bounded, simply connected open set $U\subset\mathbb C$ that contains $[0,1]$, the same for all $N$ and $T$, with $\nn{e^{tR_k}G}\le e^{\lambda t/2}\nn G$ for all $k\in U$, $t\ge0$ and $G\in L^2(\nu)$.
+\end{lemma}
+\begin{proof}
+First let $0\le k\le1$. By \eqref{eq:mass} for $|G|^2$,
+\[
+  -\re\ip G{R_kG}+\frac\lambda2\nn G^2=\frac12\int\sum_{h'}r(h,h')\,|G(h')-G(h)|^2\,\nu(dh),
+\]
+$r$ the rates of $R_k$. This is at least $\eps_2D(G)$. For $k\le\frac12$ this is clear from $L_I$, whose rises see every flip. For $k\ge\frac12$ take a flip at $y$. The exchange of the steps at $i$ and $i+v$ has, in one of the two directions, the rate $p(v)/d$ or $p(-v)/d$ in $R$. As the jumps generate $\ZZ$, a chain of boundedly many such exchanges, inside a bounded
+set around $y$, makes the flip. If all loops near $y$ are present, use this chain; $\nu$ gives the paths on it equal weight, and each move serves boundedly many flips. If some are and some are not, $y$ lies in a window with $\tau_x=1$, and $B_x$ contains the flip. If none is, use $L_I$.
+
+By Lemma~\ref{lem:compare}, in the form $|\ip G{V_xG}_o|\le C(\osc_xG)^2$ for complex $G$, and the same bound for $B_x$, a change of $k$ by $z\in\mathbb C$ changes $\ip G{R_kG}$ by at most $C|z|D(G)$. So $\re\ip G{R_kG}\le\frac\lambda2\nn G^2$ in the union $U$ of all discs of radius $\eps_2/C$ around the points of $[0,1]$.
+\end{proof}
+
+\begin{proposition}[Start by start]\label{prop:start}
+There is $\omega\in(0,1)$, which depends on $p$ only, such that for all $N$, $T$ and $t\le CT$, all $G$ with values in $[0,1]$ that are centred at $w+t/2$ in the sense of \cite[(3.1)]{A}, and all $\rho$ with values in $[0,1]$ that are integrable for $\nu$ and monotone in the same direction as $G$
+\[
+  \int\rho\,\bigl(e^{tR_1}G-P^-_tG\bigr)^2d\nu\ \le\ \Bigl(\int\rho\,\bigl|P^-_tG-P^+_tG\bigr|\,d\nu\Bigr)^{\omega}\bigl(C\,T^{1/3}e^{-\theta w}\bigr)^{1-\omega}.
+\]
+\end{proposition}
+\begin{proof}
+Put $\Phi_k=e^{tR_k}G$ and $\Psi^\pm=P^\pm_tG$. \emph{Small $k$.} For $0\le k\le k_1$ all these functions are nonnegative and monotone in the same direction. So $\rho\Phi_k$ and $\rho\Psi^-$ are monotone too, and integrable, since they are at most $\rho$. Proposition~\ref{prop:small} with $F=\rho\Phi_k$ gives $\int\rho\Phi_k(\Psi^--\Phi_k)\,d\nu\ge0$, and with $F=\rho\Psi^-$ it gives the last step in
+\[
+  \int\rho(\Psi^--\Phi_k)^2d\nu\ \le\ \int\rho\Psi^-(\Psi^--\Phi_k)\,d\nu\ \le\ \int\rho\Psi^-(\Psi^--\Psi^+)\,d\nu\ \le\ \int\rho\,|\Psi^--\Psi^+|\,d\nu=:\delta .
+\]
+
+\emph{All $k$.} For fixed $N$ and $T$ the operators $R_k$ are bounded on $L^2(\nu)$ and depend linearly on $k$. So $x(k)=\sqrt\rho\,(\Phi_k-\Psi^-)$ is an analytic function on $U$ with values in $L^2(\nu)$. Its norm is at most $2e^{\lambda t/2}\nn G$: for $\Phi_k$ by Lemma~\ref{lem:contract}, for $\Psi^-$ by Jensen's inequality and \eqref{eq:mass}. And
+$\nn G^2\le\int G\,d\nu\le CT^{1/3}e^{-\theta(w+t/2)}$; this is finite because $\theta\ne0$ and $G$ is monotone in the direction in which $\nu$ has finite mass. As $|\lambda-\theta/2|\le C/T$, we have $\nn{x(k)}^2\le CT^{1/3}e^{-\theta w}=:M$ in $U$. The logarithm of the norm of an analytic function is subharmonic. On $[0,k_1]$ it is at most $\frac12\log\delta$, everywhere at most $\frac12\log M$. So by the theorem of the two
+constants $\nn{x(1)}^2\le\delta^\omega M^{1-\omega}$, where $\omega$ is the harmonic measure of $[0,k_1]$ in $U\setminus[0,k_1]$, seen from $1$. It is positive, and it depends on $U$ and $k_1$ only.
+\end{proof}
+
+So a limit that is known for a small part of the long jumps is the limit for all of them, and a rate of convergence for small $k$ gives one for $k=1$, with the exponent multiplied by $\omega$.
+
+\begin{proposition}\label{prop:corners}
+Let $g$ be a bounded function of the rescaled heights at the times $t_1<\dots<t_n$, continuous for uniform convergence on compact sets. For a start $v$ let $\Phi_T(v)$ and $\Psi_T(v)$ be the mean of $g$ for $R$ and for the totally asymmetric process $L$. Then $\EE|\Phi_T(V_T)-\Psi_T(V_T)|\to0$ for every
+raised corner $V_T$, that is, for $\PP_{a|b}$ plus an even number $u_T$ with $u_TT^{-1/3}$ convergent.
+\end{proposition}
+\begin{proof}
+By \cite[Proposition~5.1]{A} the claim holds for $L+m_-B$ and for $L+m_+B$ in the place of $R$. So we may compare $R$ with $L+m_-B$; let $\Psi_T$ belong to this rule from now on, and $\Psi^+_T$ to $L+m_+B$.
+
+Let first $g=g_1\cdots g_n$ with $g_i$ as in the proof there: Lipschitz functions of finitely many rescaled heights at time $t_i$, and test functions at $t_iT/2$ in the sense of \cite{A}: monotone in the direction fixed above, and passing between $0$ and $1$ within $CT^{1/3}$ of the given height. We show $\int\rho(\Phi_T-\Psi_T)^2d\nu=o(T^{1/3})$ for every test function $\rho$ at $0$, on the whole line. Since the claim holds for $L+m_\pm B$,
+\begin{equation}\label{eq:pm}
+  \int\rho\,|\Psi_T-\Psi_T^+|\,d\nu=o(T^{1/3}):
+\end{equation}
+corners raised by more than $LT^{1/3}$ up or down contribute little for large $L$, and if the others did not, there would be raised corners $V_T$ that contradict the claim. Let $s=t_1T$, and let $\Phi',\Psi',\Psi'^+$ be the means of $g_2\cdots g_n$ for a start at time $s$. With $P_s$ for $R$
+\[
+  \Phi_T-\Psi_T=P_s\bigl(g_1(\Phi'-\Psi')\bigr)+(P_s-P_s^-)(g_1\Psi').
+\]
+The square of the first term has an integral of at most $e^{\lambda s}\int g_1(\Phi'-\Psi')^2d\nu$, which is $o(T^{1/3})$ by induction, with all heights raised by $s/2$, rounded to an even number. For the second use Proposition~\ref{prop:start} for $G=g_1\Psi'$, which is monotone, since $\Psi'$ belongs to a rule that keeps
+order; let $N\to\infty$ there for fixed $T$. The difference $P^-_s(g_1\Psi')-P^+_s(g_1\Psi')$ equals $(\Psi_T-\Psi_T^+)+P^+_s(g_1(\Psi'^+-\Psi'))$, and both terms are $o(T^{1/3})$ by \eqref{eq:pm}.
+
+\emph{One raised corner.} An even number added to the start is added to all heights, for $R$ too, and the $g_i$ are Lipschitz. So $\Phi_T$ and $\Psi_T$ change by at most $C|j|T^{-1/3}$ if the start is raised by $2j$, and
+$\EE|\Phi_T-\Psi_T|(V_T)$ is, up to $C\eps$, its average over the starts $V_T+2j$ with $0\le2j\le\eps T^{1/3}$. By Cauchy--Schwarz and the bound just shown, with $\rho=1$ at these starts up to probability $\eps$, the average is at most $C\eps+o(1)$.
+The passage to all $g$ is the same as in \cite{A}, with \eqref{eq:shape} for the tightness.
+\end{proof}
+
+\input{section-order}
+
+\input{section-enclose}
+
+\input{section-together}
+
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{A} \emph{Reversible moves do not change the limit of a growing edge}, draft of 17 December 2026.
+\bibitem{ACH} A.~Aggarwal, I.~Corwin, M.~Hegde, \emph{KPZ fixed point convergence of the ASEP and stochastic six-vertex models}, arXiv:2412.18117.
+\bibitem{ACHc} A.~Aggarwal, I.~Corwin, M.~Hegde, \emph{Scaling limit of the colored ASEP and stochastic six-vertex models}, arXiv:2403.01341.
+\bibitem{DOV} D.~Dauvergne, J.~Ortmann, B.~Vir\'ag, \emph{The directed landscape}, arXiv:1812.00309.
+\bibitem{DZ} D.~Dauvergne, L.~Zhang, \emph{Characterization of the directed landscape from the KPZ fixed point}, arXiv:2412.13032v3.
+\bibitem{H} \emph{History of the project}, file \texttt{HISTORY.md} in the repository \texttt{nitromannitol/KPZ-universality-history} on GitHub, section ``Lingfu Zhang's account'', added on 15~December 2026, read on 17~December 2026.
+\bibitem{QS} J.~Quastel, S.~Sarkar, \emph{Convergence of exclusion processes and the KPZ equation to the KPZ fixed point}, J.\ Amer.\ Math.\ Soc.\ 36 (2023), 251--289; arXiv:2008.06584v6, withdrawn in version~7.
+\bibitem{QSc} J.~Quastel, S.~Sarkar, corrigendum to \cite{QS}, J.\ Amer.\ Math.\ Soc.\ 39 (2026), 1213--1216.
+\bibitem{V} S.~R.~S.~Varadhan, \emph{Self diffusion of a tagged particle in equilibrium for asymmetric mean zero random walk with simple exclusion}, Ann.\ Inst.\ H.~Poincar\'e Probab.\ Statist.\ 31 (1995), 273--285.
+\bibitem{X} L.~Xu, Ph.D.\ dissertation, New York University, 1993, as cited in \cite{V}.
+\end{thebibliography}
+\end{document}
