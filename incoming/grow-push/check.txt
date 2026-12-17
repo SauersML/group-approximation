@@ -1,0 +1,2 @@
+# grow-push, 2026-12-17T23:38Z: Growth: what one asymmetry loses against another, as a sum over the sites of the box
+GroupApproximation.Growth.Exact.Push GroupApproximation.Growth.Exact.push_nonneg GroupApproximation.Growth.Exact.loss_eq_push GroupApproximation.Growth.Exact.sum_push_height
