@@ -139,9 +139,9 @@ theorem of_adm (hx : InCube x) (hw : Adm x w) : Fit x w where
   nonneg := hw.nonneg
   sum_one := hw.sum_one
   chain r r' hr hr' := HalfCube.wt_chain (sc_box hx) (hw.supp r hr) (hw.supp r' hr')
-  low v e := mean_le hw.nonneg hw.sum_one fun r hr ↦ cell_le_two (sc_box hx) (hw.supp r hr) (le_of_lt e)
-  mid v e := mean_eq_two hx hw e
-  high v e := le_mean hw.nonneg hw.sum_one fun r hr ↦ two_le_cell (sc_box hx) (hw.supp r hr) (le_of_lt e)
+  low _ e := mean_le hw.nonneg hw.sum_one fun r hr ↦ cell_le_two (sc_box hx) (hw.supp r hr) (le_of_lt e)
+  mid _ e := mean_eq_two hx hw e
+  high _ e := le_mean hw.nonneg hw.sum_one fun r hr ↦ two_le_cell (sc_box hx) (hw.supp r hr) (le_of_lt e)
   zero v e := mean_eq_of hw.nonneg hw.sum_one fun r hr ↦ by
     have hs : sc x v = 0 := (congrArg scale e).trans scale_zero
     rw [cell_eq_zero (sc_box hx) (hw.supp r hr) hs]
@@ -743,8 +743,8 @@ theorem shrinks_Face (h : Stack σ r) : Shrinks (S.Face σ) (S.Ends σ r) := by
 omit [Nonempty V] in
 theorem stack_single (r : Cell S.U) : Stack {r} r where
   mem := Finset.mem_singleton_self r
-  le r' hr' := (Finset.mem_singleton.1 hr').le
-  chain r' hr' r'' hr'' := Or.inl ((Finset.mem_singleton.1 hr').trans (Finset.mem_singleton.1 hr'').symm).le
+  le _ hr' := (Finset.mem_singleton.1 hr').le
+  chain _ hr' _ hr'' := Or.inl ((Finset.mem_singleton.1 hr').trans (Finset.mem_singleton.1 hr'').symm).le
 
 omit [Nonempty V] in
 theorem mean_single (r : Cell S.U) (v : S.U) : mean (unif {r}) v = val (r v) := by

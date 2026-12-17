@@ -80,7 +80,7 @@ structure AngleSet (p : E → X) (φ : L → X → X) (Y : Set X) (A : E → L) 
 structure Angles [Group C] [MulAction C E] (p : E → X) (φ : L → X → X) (Y : Set X) (Φ : L → E → E) (A : E → L)
     (n : C → L) : Prop where
   acts : ActsOn φ Y
-  lift : IsLift p φ Y Φ
+  lift : IsFlowLift p φ Y Φ
   cont : Continuous A
   turn : ∀ a e, p e ∈ Y → A (Φ a e) = A e + a
   count : ∀ c e, A (c • e) = A e + n c

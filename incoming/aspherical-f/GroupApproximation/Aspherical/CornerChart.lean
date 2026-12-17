@@ -316,10 +316,11 @@ theorem isOpen_fits : IsOpen {p : (G → ℝ) × (s → ℝ) | Fits s p.1 p.2} :
     simp only [Set.mem_inter_iff, Set.mem_iInter, Set.mem_setOf_eq]
     exact Iff.rfl
   rw [e]
-  refine (isOpen_lt continuous_const (continuous_const.sub (continuous_bot.comp continuous_snd))).inter
-    (isOpen_iInter_of_finite fun r => isOpen_lt continuous_const ?_)
-  exact (((continuous_avgs s).comp continuous_fst).add (continuous_avg.comp continuous_snd)).sub
-    ((continuous_apply r).comp continuous_snd)
+  exact (isOpen_lt continuous_const
+    (continuous_const.sub (Corner.continuous_bot.comp continuous_snd))).inter
+      (isOpen_iInter_of_finite fun r => isOpen_lt continuous_const
+        ((((continuous_avgs s).comp continuous_fst).add (continuous_avg.comp continuous_snd)).sub
+          ((continuous_apply r).comp continuous_snd)))
 
 /-! ## The chart -/
 

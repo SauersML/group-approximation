@@ -7,7 +7,7 @@ import GroupApproximation.HopfDegreeOne.SubspaceHomology
 Let `p : E → X` be a covering with the group `C`, and `E` simply connected and locally path connected.
 
 * `exists_lift`: an action of a real vector space on a part `Y` of `X` lifts to an action on the part of `E` over `Y`.
-  The lift is unique (`IsLift.eq`), it is an action again (`IsLift.add`), and it commutes with `C` (`IsLift.smul`).
+  The lift is unique (`IsFlowLift.eq`), it is an action again (`IsFlowLift.add`), and it commutes with `C` (`IsFlowLift.smul`).
 * `exists_height`: a map `X → circle` lifts to a function `k : E → ℝ`, and `C` changes `k` by a homomorphism `C → ℤ`
   (`exists_char`).
 * Let a flow turn the circle with constant speed. Then the zeros of `k` are a covering of the fibre of `X → circle`, with
@@ -37,7 +37,7 @@ structure ActsOn (φ : L → X → X) (Y : Set X) : Prop where
   add : ∀ a b, ∀ x ∈ Y, φ a (φ b x) = φ (a + b) x
 
 /-- `Φ` is a lift of `φ` to the part of `E` over `Y`. -/
-structure IsLift (p : E → X) (φ : L → X → X) (Y : Set X) (Φ : L → E → E) : Prop where
+structure IsFlowLift (p : E → X) (φ : L → X → X) (Y : Set X) (Φ : L → E → E) : Prop where
   cont : ContinuousOn (fun q : L × E ↦ Φ q.1 q.2) (Set.univ ×ˢ (p ⁻¹' Y))
   proj : ∀ a e, p e ∈ Y → p (Φ a e) = φ a (p e)
   zero : ∀ e, p e ∈ Y → Φ 0 e = e
@@ -47,13 +47,13 @@ theorem ActsOn.continuous {A : Type*} [TopologicalSpace A] (h : ActsOn φ Y) {f 
   h.cont.comp_continuous (hf.prodMk hg) fun a ↦ ⟨Set.mem_univ _, hY a⟩
 
 omit [TopologicalSpace X] in
-theorem IsLift.continuous {A : Type*} [TopologicalSpace A] (h : IsLift p φ Y Φ) {f : A → L} {g : A → E}
+theorem IsFlowLift.continuous {A : Type*} [TopologicalSpace A] (h : IsFlowLift p φ Y Φ) {f : A → L} {g : A → E}
     (hf : Continuous f) (hg : Continuous g) (hY : ∀ a, p (g a) ∈ Y) : Continuous fun a ↦ Φ (f a) (g a) :=
   h.cont.comp_continuous (hf.prodMk hg) fun a ↦ ⟨Set.mem_univ _, hY a⟩
 
 /-- **An action of a real vector space lifts to a covering.** -/
 theorem exists_lift [Module ℝ L] [ContinuousSMul ℝ L] (cov : IsCoveringMap p) (h : ActsOn φ Y) :
-    ∃ Φ : L → E → E, IsLift p φ Y Φ := by
+    ∃ Φ : L → E → E, IsFlowLift p φ Y Φ := by
   classical
   let H : C(I × (L × (p ⁻¹' Y)), X) := ⟨fun q ↦ φ ((q.1 : ℝ) • q.2.1) (p q.2.2),
     h.continuous ((continuous_subtype_val.comp continuous_fst).smul (continuous_fst.comp continuous_snd))
@@ -91,32 +91,31 @@ theorem exists_lift [Module ℝ L] [ContinuousSMul ℝ L] (cov : IsCoveringMap p
       exact h.zero _ he
     exact congrFun h1 1
 
-theorem IsLift.maps (hΦ : IsLift p φ Y Φ) (h : ActsOn φ Y) {e : E} (he : p e ∈ Y) (a : L) : p (Φ a e) ∈ Y := by
+theorem IsFlowLift.maps (hΦ : IsFlowLift p φ Y Φ) (h : ActsOn φ Y) {e : E} (he : p e ∈ Y) (a : L) : p (Φ a e) ∈ Y := by
   rw [hΦ.proj a e he]
   exact h.maps a _ he
 
 section Unique
 
-variable [PreconnectedSpace L] (cov : IsCoveringMap p) (h : ActsOn φ Y) (hΦ : IsLift p φ Y Φ)
+variable [PreconnectedSpace L] (cov : IsCoveringMap p) (h : ActsOn φ Y) (hΦ : IsFlowLift p φ Y Φ)
 include cov hΦ
 
 /-- **The lift is unique**: only one map from `L` over the orbit of `p e` begins at `e`. -/
-theorem IsLift.eq {e : E} (he : p e ∈ Y) {g : L → E} (hg : Continuous g) (hp : ∀ a, p (g a) = φ a (p e))
+theorem IsFlowLift.eq {e : E} (he : p e ∈ Y) {g : L → E} (hg : Continuous g) (hp : ∀ a, p (g a) = φ a (p e))
     (h0 : g 0 = e) (a : L) : g a = Φ a e :=
   congrFun (cov.eq_of_comp_eq hg (hΦ.continuous continuous_id continuous_const fun _ ↦ he)
     (funext fun a ↦ (hp a).trans (hΦ.proj a e he).symm) 0 (h0.trans (hΦ.zero e he).symm)) a
 
 include h in
 /-- The lift is an action. -/
-theorem IsLift.add [ContinuousAdd L] {e : E} (he : p e ∈ Y) (a b : L) : Φ a (Φ b e) = Φ (a + b) e := by
+theorem IsFlowLift.add [ContinuousAdd L] {e : E} (he : p e ∈ Y) (a b : L) : Φ a (Φ b e) = Φ (a + b) e := by
   refine (hΦ.eq cov (hΦ.maps h he b) (g := fun a ↦ Φ (a + b) e)
     (hΦ.continuous (continuous_id.add continuous_const) continuous_const fun _ ↦ he) (fun a ↦ ?_) ?_ a).symm
   · rw [hΦ.proj _ e he, hΦ.proj b e he, h.add a b _ he]
-  · change Φ (0 + b) e = Φ b e
-    rw [zero_add]
+  · rw [zero_add]
 
 /-- The lift commutes with the group of the covering. -/
-theorem IsLift.smul [Group C] [MulAction C E] (hp : IsQuotientCoveringMap p C) {e : E} (he : p e ∈ Y) (a : L)
+theorem IsFlowLift.smul [Group C] [MulAction C E] (hp : IsQuotientCoveringMap p C) {e : E} (he : p e ∈ Y) (a : L)
     (c : C) : Φ a (c • e) = c • Φ a e := by
   haveI := hp.toContinuousConstSMul
   have he' : p (c • e) ∈ Y := by
@@ -125,8 +124,7 @@ theorem IsLift.smul [Group C] [MulAction C E] (hp : IsQuotientCoveringMap p C) {
   refine (hΦ.eq cov he' (g := fun a ↦ c • Φ a e)
     ((hΦ.continuous continuous_id continuous_const fun _ ↦ he).const_smul c) (fun a ↦ ?_) ?_ a).symm
   · rw [hp.map_smul, hp.map_smul, hΦ.proj a e he]
-  · change c • Φ 0 e = c • e
-    rw [hΦ.zero e he]
+  · rw [hΦ.zero e he]
 
 end Unique
 
@@ -207,6 +205,7 @@ theorem exists_height {E : Type*} [TopologicalSpace E] [SimplyConnectedSpace E] 
     unfold turn
     rw [h5]
     exact h6
+  change turn (F e / (2 * Real.pi)) = h e
   rw [h3, turn_add, h4, turn_eq_one_iff.2 ⟨n, rfl⟩, mul_one]
 
 variable {X E C : Type*} [TopologicalSpace X] [TopologicalSpace E] [Group C] [MulAction C E] {p : E → X}
@@ -333,7 +332,7 @@ theorem fib_covering (h1 : ∃ t, χ t = Multiplicative.ofAdd 1) :
     obtain ⟨_, ⟨z, hz, rfl⟩, hz'⟩ := hg
     exact Subtype.ext (hd (g : C) ⟨_, ⟨z.1, hz, rfl⟩, hz'⟩)
 
-variable (hφ : ActsOn φ Set.univ) (hΦ : IsLift p φ Set.univ Φ) (hφh : ∀ s x, h (φ s x) = turn s * h x)
+variable (hφ : ActsOn φ Set.univ) (hΦ : IsFlowLift p φ Set.univ Φ) (hφh : ∀ s x, h (φ s x) = turn s * h x)
 
 omit [TopologicalSpace X] in
 include hk hkh hΦ hφh in

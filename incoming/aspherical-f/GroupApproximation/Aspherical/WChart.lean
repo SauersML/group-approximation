@@ -654,7 +654,7 @@ theorem back_forth (h₀ : y₀ ∈ C) {x : S.U → ℝ} (hx : x ∈ S.W γ l) (
     exact S.flat_other C _ x fun ⟨y, _, b, h⟩ => hv _ h
 
 omit [Fintype V] in
-theorem forth_mem (h₀ : y₀ ∈ C) {x : S.U → ℝ} (hx : x ∈ S.Theta) (hm : x ∈ S.Mid C) :
+theorem forth_mem {x : S.U → ℝ} (hx : x ∈ S.Theta) (hm : x ∈ S.Mid C) :
     S.forth C y₀ x ∈ S.Model C y₀ := by
   have h1 : S.flat C (1 / 2) x ∈ S.Core C :=
     S.flat_mem_core hx.1.1 fun y hy => (hm.1 ⟨y, hy⟩).le.trans (by norm_num)
@@ -697,9 +697,9 @@ theorem exists_chart_W (x₀ : S.W γ l) {O : Set (S.U → ℝ)} (hO : IsOpen O)
   obtain ⟨e, h1, _, h3⟩ := Looks.exists_ofSets (A := S.W γ l) (B := S.Model C y₀) (U := S.Mid C ∩ O)
     (V := S.Good C y₀) (f := S.forth C y₀) (g := S.back C y₀ γ l) (S.isOpen_mid.inter hO) (S.isOpen_good C y₀)
     ((S.continuousOn_forth γ l).mono Set.inter_subset_left) (S.continuousOn_back γ l h₀)
-    (fun x hx hU _ => S.forth_mem h₀ hx.1 hU.1) (fun q hq hV _ => (S.back_spec γ l h₀ hq hV).1)
+    (fun x hx hU _ => S.forth_mem hx.1 hU.1) (fun q hq hV _ => (S.back_spec γ l h₀ hq hV).1)
     (fun x hx hU _ => S.back_forth γ l h₀ hx hU.1) (fun q hq hV _ => (S.back_spec γ l h₀ hq hV).2)
-    x₀ ⟨hm, h0⟩ ⟨S.forth C y₀ x₀, S.forth_mem h₀ hT hm⟩ rfl hgood
+    x₀ ⟨hm, h0⟩ ⟨S.forth C y₀ x₀, S.forth_mem hT hm⟩ rfl hgood
   refine ⟨C, y₀, e, h₀, fun y hy z hz hyz => ?_, h1, fun x hx => ?_⟩
   · have h4 : ∀ y ∈ C, ‖S.om y x₀‖ ≤ 1 / 2 := fun y hy => by
       rw [(hC y).1 hy]

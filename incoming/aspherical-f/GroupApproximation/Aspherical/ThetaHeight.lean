@@ -453,10 +453,10 @@ structure Circ (h : S.Theta → ℂ) (m : V → ℤ) : Prop where
 theorem circ_phase : S.Circ γ l (S.phase γ l) fun _ ↦ 1 where
   cont := S.continuous_phase γ l
   norm := S.norm_phase γ l
-  rot x x' a h := by
+  rot _ _ _ h := by
     rw [S.phase_rot γ l h]
     simp only [Int.cast_one, mul_one]
-  vert x u y hx h0 hne hpos := by
+  vert _ _ y hx h0 hne _ := by
     refine S.phase_sub γ l hx h0 (V₁ := {y}) (fun w hw ↦ not_not.1 fun h ↦ hw (hne w h)) fun a ha b hb hab ↦ ?_
     exact absurd ((show a = y from ha).trans (show b = y from hb).symm) hab.ne
   edge _ _ _ _ hx hyz h0 hne hpos := S.phase_edge γ l hx hyz h0 hne hpos
@@ -482,16 +482,16 @@ theorem circ_dir [DecidableEq V] (y₀ : V) : S.Circ γ 1 (S.dir y₀) (Pi.singl
   norm x := by
     rw [dir, norm_div, Complex.norm_real, norm_norm]
     exact div_self (S.norm_om_pos y₀ x).ne'
-  rot x x' a h := by
+  rot _ _ a h := by
     have h1 : ∑ y, a y * ((Pi.single y₀ 1 : V → ℤ) y : ℝ) = a y₀ := by
       rw [Fintype.sum_eq_single y₀ fun w hw ↦ by rw [Pi.single_eq_of_ne hw, Int.cast_zero, mul_zero],
         Pi.single_eq_same, Int.cast_one, mul_one]
     rw [h1]
     exact S.dir_rot h
-  vert x u y hx h0 _ _ := S.dir_of_pos (by
+  vert _ _ _ hx h0 _ _ := S.dir_of_pos (by
     rw [hx]
     exact S.om_lam_pos h0 y₀)
-  edge x u y z hx _ h0 _ _ := by
+  edge _ _ y z hx _ h0 _ _ := by
     have h1 : γ.zeta 1 y z = 0 := rfl
     rw [h1, Int.cast_zero, mul_zero, turn_zero]
     refine S.dir_of_pos ?_

@@ -204,7 +204,7 @@ omit [Fintype V] [DecidableEq V] [Nonempty V] in
 theorem angles_whirl {A : V → E → ℝ} {n : V → γ.Cgrp →* Multiplicative ℤ} (h1 : ∀ y, Continuous (A y))
     (h2 : ∀ y e, turn (A y e) = S.dir y (p e))
     (h3 : ∀ y c e, A y (c • e) = A y e + (Multiplicative.toAdd (n y c) : ℤ)) (r : Cell S.U)
-    {Φ : (S.mid r → ℝ) → E → E} (hΦ : IsLift p (S.whirl r) (S.MidPairs r) Φ) :
+    {Φ : (S.mid r → ℝ) → E → E} (hΦ : IsFlowLift p (S.whirl r) (S.MidPairs r) Φ) :
     Angles p (S.whirl r) (S.MidPairs r) Φ (fun e (y : S.mid r) ↦ A y.1 e)
       fun c (y : S.mid r) ↦ ((Multiplicative.toAdd (n y.1 c) : ℤ) : ℝ) where
   acts := S.actsOn_whirl r

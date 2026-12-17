@@ -156,7 +156,7 @@ theorem component_val {x z : Fib k} (hx : p x.1 ∈ S.Face {r})
   rw [Finset.mem_singleton.1 hr']
   exact h1
 
-variable (hk : Continuous k) (hΦ : IsLift p S.flowT Set.univ Φ) (hs : ∀ s e, k (Φ s e) = k e + s)
+variable (hk : Continuous k) (hΦ : IsFlowLift p S.flowT Set.univ Φ) (hs : ∀ s e, k (Φ s e) = k e + s)
 
 include hΦ in
 theorem mir_toFib {z : E} (hz : S.mir r (p z).1 = 0) (r' : HalfCube.Cell S.U) :
