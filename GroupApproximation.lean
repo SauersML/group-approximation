@@ -6054,6 +6054,13 @@ import GroupApproximation.Kourovka639.Example
 import GroupApproximation.Kourovka639.Main
 import GroupApproximation.Kourovka639.Radical
 import GroupApproximation.Kourovka639.Statement
+import GroupApproximation.LeftOrderLaw.Defs
+import GroupApproximation.LeftOrderLaw.Main
+import GroupApproximation.LeftOrderLaw.Moving
+import GroupApproximation.LeftOrderLaw.NearTop
+import GroupApproximation.LeftOrderLaw.TopOrder
+import GroupApproximation.LeftOrderLaw.Translation
+import GroupApproximation.LeftOrderLaw.Walk
 import GroupApproximation.LochNess.Annulus
 import GroupApproximation.LochNess.Axis
 import GroupApproximation.LochNess.AxisChart
