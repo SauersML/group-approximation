@@ -4,7 +4,7 @@ id: infinite-power-of-a-modelless-free-group-action-proof
 kind: route
 title: Record, for every N, the list of those coordinates whose label is at most N; the laws of these lists are forced
 target: infinite-power-of-a-modelless-free-group-action
-requires: [jewett-krieger-fails-for-free-groups]
+requires: []
 ---
 `G` is a free group with a basis that contains `a` and `b`; the rank may be infinite. `A = ⟨a⟩`, and `H = ⟨a, bab^{-1}⟩`, a free group of rank 2. For a function `h` and `g ∈ G` let `(gh)(x) = h(g^{-1}x)`.
 
@@ -38,7 +38,7 @@ and all other `t(n,n')` are 0. The other elements of the basis do not change lab
 
 `c E_{A_n}(|h − E_{A_n}(h)|²) ≤ Σ_{s ∈ {a, bab^{-1}}} E_{A_n}(|sh − h|²)`.
 
-By Lemma 2 of the page `jewett-krieger-fails-for-free-groups-proof` every factor of `X` with a uniquely ergodic model satisfies `c||f||² ≤ ||af − f||² + ||bab^{-1}f − f||²` for all `f` with integral 0. For `X` this is false: the functions `1_{A_n} − p_n` are not 0 and are invariant under `H`. ∎
+Let `(Y,ν)` be a uniquely ergodic model of a factor of `X`, and `f` a continuous function on `Y`, which we also regard as a function on `X`. Every limit of the means `E_{A_n}` along an ultrafilter is invariant, so on `C(Y)` it is given by an invariant probability measure, and this is `ν`. So the means of `f`, `|f|²` and `|sf − f|²` over `A_n` tend to their integrals. If `∫f dν = 0`, the inequality above becomes `c||f||² ≤ ||af − f||² + ||bab^{-1}f − f||²`, and by density this holds for all `f ∈ L²(Y,ν)` with integral 0. (This is Lemma 2 of the page `jewett-krieger-fails-for-free-groups-proof`.) For `X` this is false: the functions `1_{A_n} − p_n` are not 0 and are invariant under `H`. ∎
 
 ## 2. The lists
 
@@ -64,7 +64,7 @@ For a word `l ∈ {1,...,N}^r` let `1_l` be the indicator function of the set of
 
 **Lemma 1.** `F − Σ_l F̄(l)1_l` *is in the norm closure of the linear span of the functions* `sh − h`, *where* `s ∈ H` *and* `h ∈ L^∞((X_{≤N})^r)`.
 
-*Proof.* There are finitely many `l`, so it is enough to show this for `f ∈ L^∞(V^r)` with `∫f = 0` and the action of `H` on `V^r`. If it is false, then by the Hahn–Banach theorem there is a bounded real functional on `L^∞(V^r)` that is invariant under `H` and not 0 at `f` (we may take `f` real). Its positive and negative parts are invariant, so they are multiples of invariant means. By (c) the action of `H` on `V^r` has spectral gap, so the integral is the only invariant mean. This contradicts `∫f = 0`. ∎
+*Proof.* There are finitely many `l`, so it is enough to show this for `f ∈ L^∞(V^r)` with `∫f = 0` and the action of `H` on `V^r`. If it is false, then by the Hahn–Banach theorem there is a bounded real functional on `L^∞(V^r)` that is invariant under `H` and not 0 at `f` (we may take `f` real). Its positive and negative parts are invariant, so they are multiples of invariant means. By (c) the action of `H` on `V^r` has spectral gap, so the integral is the only invariant mean (J. Rosenblatt 1981, K. Schmidt 1981). This contradicts `∫f = 0`. ∎
 
 **The algebra.** We choose countable sets `𝒜_{N,r} ⊂ L^∞((X_{≤N})^r)`, for all `N, r ≥ 1`, such that
 
@@ -102,7 +102,7 @@ If `f(x) = 0` and `f'(x) = 1`, the same argument with `T^bx` in place of `x` and
 
 **Step 3: the labels have almost the right law.** *Let `r = N`. Then* `Σ_l |ϑ_{N,N}(l) − w_N(l)| ≤ η_N` *with* `η_N → 0`.
 
-*Proof.* Let `u = ϑ_{N,N}/w_N`. Let `l'` arise from `l` by changing one label from `n` to `n+1`, where `n ≤ N−1`. By (3), `|u(l) − u(l')| ≤ 2Nα_N / (w_N(l)t(l,l'))`. Here `w_N(l) ≥ 2^{−N²}` and `t(l,l') ≥ 2^{−N}α_n ≥ 2^{−N}α_{N−1}`. Any two words are connected by at most `N²` such changes. So any two values of `u` differ by at most
+*Proof.* Let `N ≥ 2` and `u = ϑ_{N,N}/w_N`. Let `l'` arise from `l` by changing one label from `n` to `n+1`, where `n ≤ N−1`. By (3), `|u(l) − u(l')| ≤ 2Nα_N / (w_N(l)t(l,l'))`. Here `w_N(l) ≥ 2^{−N²}` and `t(l,l') ≥ 2^{−N}α_n ≥ 2^{−N}α_{N−1}`. Any two words are connected by at most `N²` such changes. So any two values of `u` differ by at most
 
 `η_N = 2N³ 2^{N²+N} α_N/α_{N−1} = 2N³ 2^{N²+N} 2^{−(12N²−12N+4)}`,
 
