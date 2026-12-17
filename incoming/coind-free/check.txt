@@ -1,4 +1,0 @@
-# coind-free, 2026-12-16 18:14: Co-induced actions: counterexamples pull back along surjections, so there is one with a free group
-GroupApproximation.CoInduction.Counting CoInduction.counting CoInduction.fixed_of_large
-GroupApproximation.CoInduction.PullBack CoInduction.containedInCoinduced_of_comap CoInduction.IsCounterexample.comap CoInduction.IsCounterexample.not_problem324
-GroupApproximation.CoInduction.Main CoInduction.problem_3_24 CoInduction.isCounterexample_of_surjective
