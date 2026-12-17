@@ -7,12 +7,14 @@ target: finite-groups-as-full-symmetry-of-holomorphic-voas
 requires: []
 ---
 
-Statement as on the page `finite-groups-as-full-symmetry-of-holomorphic-voas`. It is conditional on (R1) below.
+Statement as on the page `finite-groups-as-full-symmetry-of-holomorphic-voas`. The proof uses (R1) below, which rests on a preprint.
 
 ## Results used
 
 (R1) A. Riesen, arXiv 2611.03611v1 (2 Nov 2026), Theorem 1.4: V strongly rational, K finite => V^K strongly rational.
-     (Preprint. For solvable K: Miyamoto; Carnahan-Miyamoto. Our K is not solvable, so the preprint is needed.)
+     (R1) follows from McRae, Comm. Math. Phys. 383 (2021) 1939-2019, arXiv 1910.13226, Corollary 4.23 (V^K is strongly rational if it is C2-cofinite), and Corollary 7.1 of
+     Riesen's preprint, version 1 (V^K is C2-cofinite), which is not refereed as far as we know. Two AI readers of this project read the proof of Corollary 7.1 line by line and
+     found it correct, taking theorems of Li and Noether as quoted there. For solvable K: Miyamoto; Carnahan-Miyamoto. Our K is not solvable, so the preprint is needed.
 (R2) V holomorphic, K finite in Aut(V), V^K strongly rational, and (V3): every irreducible V^K-module but V^K has positive lowest weight. For every g in K there is one irreducible g-twisted module V(g)
      (Dong-Li-Mason); every irreducible V^K-module lies in some V(g) (Dong-Ren-Xu); and Rep(V^K) = Z(Vec_K^w) as a braided
      category for a class w in H^3(K, C*), with V as the algebra whose module category is Vec_K^w (Kirillov; Dong-Ng-Ren, arXiv 2108.05225, Theorem 6.2(4),

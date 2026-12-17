@@ -5,11 +5,17 @@ PROVER: shine-pariahs
 AI review of 17 December 2026: one reader, by hand, with small computer calculations; no human and no formal proof.
 
 Files, by sha256:
-- finite-groups-as-full-symmetry-of-holomorphic-voas.md: c562e15d45d83e769eaca1e7f2b526e1d079b5b6f7c3d8b01ed4245dd21d317d
-- finite-groups-as-full-symmetry-of-holomorphic-voas-proof.md: b6f8b057f459ab7ac5f927ce0b8cd963217ea2d5c2e4cbb5e3a01b0a9d2316a8
+- finite-groups-as-full-symmetry-of-holomorphic-voas.md: 7a9a2f5d170ff9e10e59bb24be306d8d2cd247f76ec1c4b57dafe39250327369
+- finite-groups-as-full-symmetry-of-holomorphic-voas-proof.md: 2cac1002ed48fa7b4dfe9fe60b4503e2628d20a3b8cd6fadc57460be3dfa61ba
 
-**What "correct" means here: the implication.** If Theorem 1.4 of A. Riesen, arXiv:2611.03611v1, holds, then the Theorem holds, given the other quoted results (R2) to (R9). **I did not check the proof of that preprint.** Without it
-the Theorem is not proved: the construction needs a group K without abelian normal subgroups except 1, so K cannot be solvable, and the known theorems for solvable groups do not cover it.
+**What "correct" means here.** The Theorem holds, given the quoted results (R1) to (R9). (R1) needs a word of its own, because it rests on a preprint that is not refereed as far as we know.
+- (R1) follows from two parts. R. McRae, arXiv:1910.13226, Corollary 4.23: for V strongly rational and G finite, V^G is strongly rational if it is C2-cofinite. A. Riesen, arXiv:2611.03611v1, Corollary 7.1: V^G is C2-cofinite.
+- I read the proof of Corollary 7.1 line by line (sections 1 to 6, 7.2 and the appendix) and found it correct. The author of the proof reviewed here had read it before and had told me the result, so my reading was not blind. The preprint says that AI tools were
+  used extensively for its arguments.
+- In that reading I took as quoted: the theorems of Li on strong generation and on the two filtrations, and Noether's bound. Of McRae's paper I read section 4.4 only. I did not check his Theorems 4.15 and 4.17, the theorem of Carnahan and Miyamoto for cyclic
+  groups, or the results of Huang, on which Corollary 4.23 rests.
+- If Corollary 7.1 should turn out to be wrong, the proof given here fails: the construction needs a group K without abelian normal subgroups except 1, so K cannot be solvable, and the known theorems for solvable groups do not cover it.
+- An earlier version of the two pages stated the Theorem only under the condition that Riesen's theorem holds, and my earlier review was about that implication. The proof is the same; only (R1) is described anew.
 
 I read earlier texts of the same proof line by line. A comparison by machine shows that the proof page, from "Results used" to the end, and the Theorem on the claim page are the same word for word as the last of them.
 
@@ -17,7 +23,7 @@ I read earlier texts of the same proof line by line. A comparison by machine sho
 asked for. The second way in (R7), for M24 only, is also mine; the proof does not need it.
 
 **The preprint against its use**
-1. Theorem 1.4 as printed: "Let V be a strongly rational VOA and G a finite group of VOA automorphisms. Then V^G is strongly rational." No solvability and no condition on weights. It is used exactly so, for K on V, for K_S on V_S and for the
+1. Theorem 1.4 of the preprint as printed: "Let V be a strongly rational VOA and G a finite group of VOA automorphisms. Then V^G is strongly rational." No solvability and no condition on weights. It is used exactly so, for K on V, for K_S on V_S and for the
    permutation groups in (R7).
 
 **Steps I followed**
@@ -32,11 +38,11 @@ asked for. The second way in (R7), for M24 only, is also mine; the proof does no
 9. Not a tensor product: a vector of weight (2,2) outside the products of vectors of W_2.
 
 **Quoted results whose wording I saw**
-- Riesen, Theorem 1.4. C. Dong, S.-H. Ng, L. Ren, arXiv:2108.05225, Theorem 6.2(4), with the condition (V3). C. Dong, L. Ren, F. Xu, arXiv:1507.03306, Theorem 3.3.
+- Riesen, Theorem 1.4 and Corollary 7.1. McRae, Corollary 4.23. C. Dong, S.-H. Ng, L. Ren, arXiv:2108.05225, Theorem 6.2(4), with the condition (V3). C. Dong, L. Ren, F. Xu, arXiv:1507.03306, Theorem 3.3.
 - D. Evans and T. Gannon, arXiv:1804.11145, section 4.8 to its end. Theorem 4(a) is printed for solvable groups; the two sentences quoted in (R7) are there, and they carry the use made of it here.
 
 **Taken as cited, not opened by this reader**
-- (R3), (R4), (R5), (R6), (R8), (R9); Dong-Li-Mason and Kirillov in (R2); Miyamoto; the sections 7.12 and 7.13 of the book of Etingof, Gelaki, Nikshych and Ostrik in Step 6; Dong-Lin-Ng in "Traces".
+- Li, Noether and the inputs of McRae's corollary, as said above; (R3), (R4), (R5), (R6), (R8), (R9); Dong-Li-Mason and Kirillov in (R2); Miyamoto; the sections 7.12 and 7.13 of the book of Etingof, Gelaki, Nikshych and Ostrik in Step 6; Dong-Lin-Ng in "Traces".
 
 **Not judged**
 - Whether the Theorem is new.
