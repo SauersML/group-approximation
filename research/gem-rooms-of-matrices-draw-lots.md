@@ -43,6 +43,8 @@ corner; (c) the space can be cut down to a piece on which the moves mix. **With 
 
 **Open.** Is there a hotel, with a program group for which (a) has a short proof, such that `k`, `k_T`, `k_1`, `k_2` can be defined for every good imitation, and satisfy the assumptions of part 1 up to a small share?
 
+- The construction must use that finitely many programs control all the others. Part 1 and part 2 do not use it, and for the hotel of `gem-hotel-with-endless-staff-has-exact-finite-models`, whose programs are not finitely generated, finite models without errors exist on every finite list of relations. In (a) this
+  is hidden in the words "finitely many moves of `V`".
 - One letter `t` that carries a room onto a smaller one is not enough: there the size can drift.
 - The programs must not be amenable, see `gem-hotel-programs-must-be-non-amenable`.
 - Over a finite field there is no positivity, and we have no size operator. The proof of part 1 only counts dimensions of common eigenspaces, so it works over every field once four commuting diagonal matrices are given.
