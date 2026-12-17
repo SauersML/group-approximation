@@ -6,7 +6,7 @@ A job has lines of four kinds; # starts a comment:
   msg   one line for the commit
   file  LOCAL-PATH  GroupApproximation/X/Y.lean        a file and the place it is meant for; not needed for files that lie in incoming/LANE/ already
   check GroupApproximation.X.Y  theorem1 theorem2      a module to build, and the theorems whose axioms the log shows
-  drop  GroupApproximation/X/Y.lean                    a file that should leave incoming/LANE/
+  drop  GroupApproximation/X/Y.lean                    a file that should leave incoming/LANE/; a job with nothing but drop lines is fine
 main is public: no sorry, no axiom, no raised limit, no `set_option warningAsError false`; the push is refused otherwise."""
 import glob, os, re, sys, time
 import incoming, names
@@ -38,9 +38,9 @@ for p in jobs:
         elif k == "check" and x and re.fullmatch(r"GroupApproximation(\.[A-Za-z0-9_]+)*", x[0]): mods.setdefault(x[0], []); mods[x[0]] += [t for t in x[1:] if t not in mods[x[0]]]
         elif k == "drop" and len(x) == 1 and re.fullmatch(PLACE, x[0]): drop.append(x[0])
         else: sys.exit(f"wrong line, or no such local file, in {p}:{n}\n{l}")
-if not mods: sys.exit("the job names no module to build (check ...)")
+if not mods and (files or not drop): sys.exit("the job names no module to build (check ...)")
 if set(drop) & set(files): sys.exit(f"both file and drop: {sorted(set(drop) & set(files))}")
 two = names.clashes({f: v.decode("utf-8", "replace") for f, v in files.items() if f.endswith(".lean")})
 if two: print("Warning, this cannot land as it is: these names are declared in another file of the library too.\n" + "\n".join(f"  {n}: {f} and {g}" for n, f, g in two))
 incoming.push(lane, files, "".join(" ".join([m, *t]) + "\n" for m, t in mods.items()), "; ".join(msgs) or lane, drop)
-print("read the log with: nx", lane, "log")
+if mods: print("read the log with: nx", lane, "log")

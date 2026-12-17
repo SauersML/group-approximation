@@ -34,29 +34,33 @@ def scan(files):
 
 def push(lane, files, listing, msg, drop=()):
     git("fetch", "-q", "origin", f"+refs/heads/main:{M}"); now = tree(lane)
-    if now and not built(lane, now) and not os.environ.get("REPLACE"):
+    if listing and now and not built(lane, now) and not os.environ.get("REPLACE"):
         serve_soon(); sys.exit(f"Nothing was pushed: the files of {lane} that lie on main have no log yet. One push per round. If the waiting ones are wrong, use REPLACE=1.")
     bad = scan({f"incoming/{lane}/{k}": v for k, v in files.items()})
     if bad: sys.exit("Nothing was pushed. main's source scan refuses these lines, in incoming/ too (no sorry, no axiom, no raised limit):\n  " + "\n  ".join(bad[:40]) + "\nReplace a stand-in by a proof or by a named hypothesis of the theorem.")
     put = {f"incoming/{lane}/{k}": v for k, v in files.items()}; stamp = time.strftime("%Y-%m-%d %H:%M")
     put[f"incoming/{lane}/check.txt"] = f"# {lane}, {stamp}: {msg}\n{listing}".encode()
     gone = [f"incoming/{lane}/{f}" for f in drop]; rest = [f for f in git("ls-tree", "-r", "--name-only", M, "--", f"incoming/{lane}/").split("\n") if f.endswith(".lean") and f not in put and f not in gone]
+    if not listing:   # only drop lines
+        put = {}; gone += [f"incoming/{lane}/check.txt"] * (not rest)
+        if not set(gone) & set(git("ls-tree", "-r", "--name-only", M, "--", f"incoming/{lane}/").split("\n")): sys.exit(f"Nothing was pushed: none of these files lies in incoming/{lane}/.")
     if rest: print(f"these files lie in incoming/{lane}/ too and stay there:", *[f.split("GroupApproximation/")[-1] for f in rest])
-    if os.environ.get("DRY"): print(f"dry run, nothing pushed: {len(files)} files would go to incoming/{lane}/"); sys.exit()
+    if os.environ.get("DRY"): print(f"dry run, nothing pushed: {len(files)} files would go to incoming/{lane}/, {len(gone)} would leave it"); sys.exit()
     if os.environ.get("BATCH"):   # collected: pushheld.py puts all lanes into one commit
         import pickle; pickle.dump((lane, put, gone, msg), open(os.environ["BATCH"], "wb")); print("ready:", lane, len(files), "files"); sys.exit()
-    ids = blobs(put, R)
+    ids = blobs(put, R) if put else {}
     lock = open(LOCK, "w"); fcntl.flock(lock, fcntl.LOCK_EX)
     for i in range(6):
         git("fetch", "-q", "origin", f"+refs/heads/main:{M}", cwd=R); git("update-ref", "--no-deref", "HEAD", M, cwd=R); git("read-tree", M, cwd=R)
         old = [f for f in gone if git("cat-file", "-e", f"{M}:{f}", ok=True, cwd=R).returncode == 0]
         git("update-index", "--index-info", cwd=R, inp=("".join(f"0 {'0' * 40}\t{f}\n" for f in old) + "".join(f"100644 {h}\t{k}\n" for k, h in ids.items())).encode())
-        git("-c", "rerere.enabled=false", "-c", "gc.auto=0", "-c", "maintenance.auto=false", "commit", "-q", "-m", f"incoming/{lane}, not built yet: {msg} [skip ci]\n\nAgent: {lane}\n{TRAILER}", cwd=R)
+        git("-c", "rerere.enabled=false", "-c", "gc.auto=0", "-c", "maintenance.auto=false", "commit", "-q", "-m", f"incoming/{lane}, {'not built yet' if listing else 'files taken out'}: {msg} [skip ci]\n\nAgent: {lane}\n{TRAILER}", cwd=R)
         p = git("push", "-q", "origin", "HEAD:refs/heads/main", ok=True, cwd=R)
         if p.returncode == 0: break
         if b"BLOCKED" in p.stderr or i == 5: sys.exit("push failed: " + p.stderr.decode()[-800:])
         time.sleep(2 + i)
     sha = git("rev-parse", "HEAD", cwd=R); fcntl.flock(lock, fcntl.LOCK_UN); git("fetch", "-q", "origin", f"+refs/heads/main:{M}"); t = tree(lane)
+    if not listing: print(f"pushed {sha} - taken out of incoming/{lane}/: {len(old)} files"); return t
     print(f"pushed {sha} - {len(files)} files are on main in incoming/{lane}/ (state {t[:9]}); the next round of the builder takes them", flush=True)
     serve_soon(); return t
 
