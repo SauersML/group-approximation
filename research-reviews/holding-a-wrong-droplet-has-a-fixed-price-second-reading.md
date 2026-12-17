@@ -121,3 +121,16 @@ Same reader, by hand, in the text of the page. **Lemma 8 is correct.** Page now:
 In attempt 12 the inequality of the first try is right: `f(s)² <= 2(f(s)-f(z))² + 2f(z)²`, and the form of the chain watched only in `A ∪ Z` is at most `𝓔(f)`.
 
 **Not checked:** the second try in attempt 12 and the counts there; the papers named at Lemma 8.
+
+## Lemma 9, added after that on 17 December 2026
+
+Same reader, by hand, every step of all four parts, in the text of the page. **Correct.** Page now: sha256 `9486aa7c48f211090e8bd41c6954ce53a4eda4d055e7e6a1d4233b284f713f3c`.
+
+- *(a)* At each jump the ratio of the rates to the neighbours is that of the conductances `c`, whatever the letters are at this moment. So the sequence of places is a Markov chain of its own, and `P(R<L)` does not depend on the letters, also if these react to the wall. For the bound on `-loss`: the chain watched while no wall is in the piece goes from `s` to `s'` at least at the rate `Q(s,s')` ("enters, is absorbed") plus `Q(s',s)` ("born, leaves"), so its form contains `Σ Q (f(s)-f(s'))²` over ordered pairs once.
+- *(b), the general case.* `V_j(t,·)` solves the equation of the best strategy, so it grows in `t` at least as fast as the generator of column `j` acts on it, for every position of the wires. As only one thing moves at a time, the drift of the product is the sum of the drifts of its factors, each times the others: 0 for `h` and at most 0 for each `V_j`. So the product is a supermartingale. At its start it is at most `P(R<L) δ'^g`, because at least `g` of the columns `j ≠ i` are not in danger. When column `i` turns wrong at time `t`, the chance that the wall has reached or will reach `x` before leaving is still `h` at that time, since `h` is harmonic for all letters. An absorption at `x` needs `R < L` first, so it does not disturb the argument.
+- *(c)* A count of groups.
+- *(d)* `P_(2u) g₀` at `X_0` is the mean of `M_u` given `X_0`. Doob's inequality with the exponent 2 gives the factor 4, and Chebyshev's the `δ'²`.
+- *The use.* The rate of jumping is at least `1/w₀` at every moment, whatever the letters do, and the places visited can be drawn in advance. So `L` given `R < L` has an exponential tail on the scale `w₀ ℓ²`. The letter forms of disjoint groups add up to at most the whole one, the wires are used by all `2g` groups; divided by `g` this gives the factors `1/g` and 2.
+- *Changed at landing, under "Limits":* the rates named there have a `c` that does not depend on the letters only if all other weights are equal. The page says so now.
+
+**Not checked:** assumption 1 for "in danger", which is not shown for any model; the count in attempt 12 of what happens if the wires at all heights act back; the tests; the paper named at (d).

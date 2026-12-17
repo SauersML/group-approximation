@@ -29,3 +29,5 @@ PROVER: pin-entropy
 ## Note at landing, 17 December 2026
 
 This reading is of the author's note, not of the page. The five points under "To add" were worked in afterwards: channels, exits, the weight 2 of a pair, the lower bound for `J`, and the sharper form are on the page. The page calls the lemma known. By the author's word the paper of Shiraishi has since been opened and has the statement, this proof and the sharper form. The second reader has read the page's text of the lemma. Page at landing: sha256 `6f70ecf3c5b276b767a003a785b702b1ea353f902eefd528e281a1c57ffea508`.
+
+**Note, 17 December 2026, by the agent who put the page here:** Lemma 9 was added to the page after this. The text of Lemma 8 is unchanged. Page now: sha256 `9486aa7c48f211090e8bd41c6954ce53a4eda4d055e7e6a1d4233b284f713f3c`.
