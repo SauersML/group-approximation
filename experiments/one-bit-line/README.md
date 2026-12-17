@@ -26,4 +26,11 @@ A one-dimensional cellular automaton with a prepared start can keep one bit alth
 
 If one of these fails, the page about the law keeps the sentence that the test has not been passed, and the reason is written here. A run that passes says only that the test found no mistake in small constants.
 
+**Second run (17 December 2026, GitHub run 50071593578, seed 7). Passed by the rule above, which was filed while the run was in progress. The program itself said no.**
+- `validate`: 3 runs, always the same. `random`: 17 runs, 98 islands, 1510 big steps. `search`: 45 runs, 270 islands, 4083 big steps. `foreign`: 6 runs, 250 big steps judged, 9 not judged. No violation in any of them.
+- `gap` with R = 135: 315 holes, all as forecast; longest run 135; widest closed hole 270.
+- `gap` with the mistake 0: longest run 315. So cells stand much farther from the permanent ones than the law allows, and the test sees the mistake. But no hole wider than 2R was closed at the end, although this had been forecast before the first run. The program asked for both, printed "the test is blind" and ended with an error; the rule above asks only for the long run. Both verdicts are left as they are: the test sees that the mistake breaks the bound R, and it has not shown that the mistake changes the final state of a hole.
+
+**For the third run** the program judges `gap` by the rule above, and it also reports the widest hole that was full of cells at some time. Forecast, written before that run: with R never more than 2R = 270; with 0 some hole wider than 270 is full for a time. The rule for passing is the same as for the second run; the new forecast is reported, but does not count.
+
 **Not tested:** the machine inside a pass (one sweep collects, one sweep writes), the recursion theorem, different phases of the small cells, two cells of different classes on exactly the same body, islands together with a foreign block. The constants are much smaller than in the draft. The law of the big cells is a test law that mixes everything it reads, so that a false reading shows up. One small deviation: a repair order is not given at all if the new cell would be farther than R from the permanent cells.

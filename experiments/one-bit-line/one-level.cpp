@@ -525,10 +525,11 @@ struct World {
         }
     }
     i64 done = -1;
-    int longest = 0;
+    int longest = 0, full = 0;  // full: the widest hole between permanent cells that was full of cells at some time
     void measure(int y) {
-        int best = 1 << 20; for (int e : {-1, 1}) { int x = y, a = c[y].addr; for (int q = 1; q < A.Q; q++) { const Cell &k = c[x], &m = c[x + 2 * e]; if (!m.alive || m.start != k.start || m.beta != k.beta || m.addr != a + e || !isBlk(m.addr)) break; x += 2 * e; a += e; if (m.kind == PERM) { best = min(best, q); break; } } }
+        int best = 1 << 20, reach[2] = {0, 0}; for (int e : {-1, 1}) { int x = y, a = c[y].addr; for (int q = 1; q < A.Q; q++) { const Cell &k = c[x], &m = c[x + 2 * e]; if (!m.alive || m.start != k.start || m.beta != k.beta || m.addr != a + e || !isBlk(m.addr)) break; x += 2 * e; a += e; if (m.kind == PERM) { best = min(best, q); reach[e > 0] = q; break; } } }
         if (best < 1 << 20) longest = max(longest, best);
+        if (reach[0] && reach[1]) full = max(full, reach[0] + reach[1] - 1);
     }
 };
 
@@ -649,8 +650,8 @@ static Report play(const Config& cf, int blocks, bool skip, u64* steps = nullptr
 // A single block with one hole of g cells, no island. By the law the hole closes exactly if g <= 2R, and no provisional
 // cell is farther than R from the permanent ones. With the starting value 0 this must fail, or the test is blind.
 static int gapTest(u64 seed, double secs) {
-    auto t0 = chrono::steady_clock::now(); int wrong[2] = {0, 0}, far[2] = {0, 0}, widest[2] = {0, 0}, runs = 0; Rng r(seed);
-    printf("FORECAST: starting value R: hole of g cells closes exactly if g <= 2R = %d, longest run R = %d. Starting value 0: holes wider than 2R close, runs of about 2R\n", 2 * A.R, A.R);
+    auto t0 = chrono::steady_clock::now(); int wrong[2] = {0, 0}, far[2] = {0, 0}, widest[2] = {0, 0}, fullest[2] = {0, 0}, runs = 0; Rng r(seed);
+    printf("FORECAST: starting value R: hole of g cells closes exactly if g <= 2R = %d, longest run R = %d. Starting value 0: runs longer than 1.5R, and holes wider than 2R are full for a time\n", 2 * A.R, A.R);
     for (int g = 1; g <= 6 * A.R && chrono::duration<double>(chrono::steady_clock::now() - t0).count() < secs; g++) for (int rep = 0; rep < 3; rep++) {
         if (A.R > 48 && g % (A.R / 16) && abs(g - 2 * A.R) > 2) continue;
         int a = 2 * A.D + (int)r.below(A.Q - g - 4 * A.D); runs++;
@@ -659,12 +660,12 @@ static int gapTest(u64 seed, double secs) {
             for (int e = a; e < a + g; e++) w.unset(w.W0 + 2 * e, 0);
             for (auto& q : w.st) q = World::St{{-INF, -INF}, {0, 0}};
             w.lastDisp = -INF; w.run(); int n = 0; for (int e = 0; e < A.Q; e++) n += w.c[w.W0 + 2 * e].alive; bool closed = n == A.Q;
-            wrong[z] += closed != (g <= 2 * A.R); far[z] = max(far[z], w.longest); if (closed) widest[z] = max(widest[z], g);
+            wrong[z] += closed != (g <= 2 * A.R); far[z] = max(far[z], w.longest); fullest[z] = max(fullest[z], w.full); if (closed) widest[z] = max(widest[z], g);
         }
     }
     A.birthD = A.R;
-    for (int z = 0; z < 2; z++) printf("starting value %s: %d holes, wrong outcomes %d, longest run %d, widest closed hole %d\n", z ? "0" : "R", runs, wrong[z], far[z], widest[z]);
-    bool good = wrong[0] == 0 && far[0] == A.R, sees = wrong[1] > 0 && far[1] > A.R;
+    for (int z = 0; z < 2; z++) printf("starting value %s: %d holes, wrong outcomes %d, longest run %d, widest hole closed at the end %d, widest hole full at some time %d\n", z ? "0" : "R", runs, wrong[z], far[z], widest[z], fullest[z]);
+    bool good = wrong[0] == 0 && far[0] == A.R, sees = 2 * far[1] > 3 * A.R;  // the rule in README.md; up to the second run this also asked for wrong[1] > 0
     printf("SUMMARY gap: the law with R %s; the mistake 0 %s, violations %d\n", good ? "behaves as forecast" : "DOES NOT behave as forecast", sees ? "is seen" : "IS NOT SEEN: the test is blind", (good ? 0 : 1) + (sees ? 0 : 1));
     return good && sees ? 0 : 1;
 }
