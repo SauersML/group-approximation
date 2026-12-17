@@ -18,7 +18,10 @@ compact group with a bi-invariant distance `d`, for example a finite group, and 
 
 Then `d(f(a), 1) <= 8 N e` for all `a` in `G`.
 
-**Example.** `G = PSL_2(k)` with `k` algebraically closed, and `N = 4` (`gem-rigid-norms-do-not-stop-imitation`). So all maps with error `e` on all pairs stay
+*For one element.* The proof uses less. If one fixed `a` is a product of at most `N` conjugates of `g` and `g^-1` for every `g != 1`, then `d(f(a), 1) <= 8 N e` for this `a`.
+
+**Examples.** If all nontrivial elements of an infinite group `G` are conjugate, then `N = 1`: every map with error `e` on all pairs stays within `8e` of 1. Some of these
+groups are sofic (`gem-rigid-norms-do-not-stop-imitation`, part 3). Another example is `G = PSL_2(k)` with `k` algebraically closed, and `N = 4` (`gem-rigid-norms-do-not-stop-imitation`). So all maps with error `e` on all pairs stay
 within `32 e` of 1. If `k` is the algebraic closure of a finite field, the same `G` is a union of finite groups, and so it can be imitated perfectly on every finite
 set of pairs.
 
