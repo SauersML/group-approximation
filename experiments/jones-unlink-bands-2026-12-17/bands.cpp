@@ -113,7 +113,7 @@ static std::vector<int> braid(const std::vector<int>& g, int e, int s) {
   for (int x : g) w.push_back(-x); if (s < 2) w.push_back(s ? -1 : 1); return w;
 }
 static std::string notUnlink(const std::vector<int>& w) {
-  for (auto& c : classes) { double z = 1; for (int i = 0; i < N; i++) z *= c.n; if (z > 25000) continue; long f = colourings(c, w); if (f != (long)c.n * c.n) return c.name + " " + std::to_string(f); }
+  for (auto& c : classes) { double z = 1; for (int i = 0; i < N; i++) z *= c.n; if (z > 50000) continue; long f = colourings(c, w); if (f != (long)c.n * c.n) return c.name + " " + std::to_string(f); }
   return "";
 }
 struct Node { std::vector<Mat> m[2]; Mat b; };
