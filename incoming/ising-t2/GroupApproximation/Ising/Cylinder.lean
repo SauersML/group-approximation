@@ -269,7 +269,7 @@ theorem sum_mass_le (hk : 2 ≤ k) {β A E : ℝ} (hβ : 0 ≤ β) (hA : 0 < A) 
         ring
     _ ≤ Real.exp y * E * ∑ U ∈ low Q H, Real.exp y * w U :=
         mul_le_mul_of_nonneg_left (Finset.sum_le_sum h₂) hEK
-    _ = Real.exp y * E * (Real.exp y * ∑ U ∈ low Q H, w U) := by rw [Finset.mul_sum]
+    _ = Real.exp y * E * (Real.exp y * ∑ U ∈ low Q H, w U) := by rw [← Finset.mul_sum]
     _ ≤ Real.exp y * E * (Real.exp y * 1) :=
         mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hone hK₀) hEK
     _ = Real.exp (y + y) * E := by

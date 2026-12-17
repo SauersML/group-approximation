@@ -1,2 +1,2 @@
-# ising-t2, 2026-12-17 13:26: Ising: a flat interface relaxes in polynomial time, all parts together
+# ising-t2, 2026-12-17 13:28: Ising: a flat interface relaxes in polynomial time, all parts together
 GroupApproximation.Ising.Flat.T2 ColdIsing.Flat.t2

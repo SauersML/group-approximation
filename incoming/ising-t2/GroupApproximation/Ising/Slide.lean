@@ -1033,7 +1033,7 @@ structure Label (m : ℕ) where
   height : ℤ
 
 /-- The heights before a sweep. -/
-def base (g : Site (m + 1) → ℤ) : Bool → ℕ → Site (m + 1) → ℤ
+noncomputable def base (g : Site (m + 1) → ℤ) : Bool → ℕ → Site (m + 1) → ℤ
   | false, k, v => min (g v) (k + 1)
   | true, k, v => max (min (g v) 0) (-k)
 
