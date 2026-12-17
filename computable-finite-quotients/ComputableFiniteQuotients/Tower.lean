@@ -147,9 +147,10 @@ def Moves (r : Letter P H) (x y : P × H) : Prop :=
 
 end Letter
 
-/-- **The tower.**  For finitely many good letters there is a finitely presented group `W` that
-contains `Base P H`, with finitely many elements that move the points as the letters do.  These
-elements and the points in `T` generate no new element of `Base P H`. -/
+/-- **The tower.**  Let `P` be finite and `H` finitely presented.  For finitely many good letters
+there is a finitely presented group `W` that contains `Base P H`, with finitely many elements that
+move the points as the letters do.  These elements and the points in `T` generate no new element of
+`Base P H`. -/
 theorem exists_tower [Finite P] [Group.IsFinitelyPresented H] (T : Set (P × H))
     (l : List (Letter P H)) (hl : ∀ r ∈ l, r.Good T) :
     ∃ (W : Type) (_ : Group W) (_ : Group.IsFinitelyPresented W) (ι : Base P H →* W) (F : Set W),
@@ -229,9 +230,10 @@ theorem exists_tower [Finite P] [Group.IsFinitelyPresented H] (T : Set (P × H))
         refine ⟨HNNExtension.of f, Or.inl ⟨f, hf, rfl⟩, fun x y hxy ↦ ?_⟩
         rw [MonoidHom.comp_apply, MonoidHom.comp_apply, ← h1 x y hxy, map_mul, map_mul, map_inv]
 
-/-- **The points of `T` as the trace of a finitely generated subgroup.**  Suppose that finitely many
-good letters lead from every point of `T` to one point `h` of `T`.  Then the subgroup of the points
-in `T` is the preimage of a finitely generated subgroup of a finitely presented group. -/
+/-- **The points of `T` as the trace of a finitely generated subgroup.**  Let `P` be finite and `H`
+finitely presented.  Suppose that finitely many good letters lead from every point of `T` to one
+point `h` of `T`.  Then the subgroup of the points in `T` is the preimage of a finitely generated
+subgroup of a finitely presented group. -/
 theorem exists_fg_subgroup [Finite P] [Group.IsFinitelyPresented H] (T : Set (P × H))
     (l : List (Letter P H)) (hl : ∀ r ∈ l, r.Good T) (h : P × H) (hT : h ∈ T)
     (hc : ∀ x ∈ T, Relation.ReflTransGen (fun x y ↦ ∃ r ∈ l, r.Moves x y) x h) :
@@ -263,9 +265,10 @@ theorem exists_fg_subgroup [Finite P] [Group.IsFinitelyPresented H] (T : Set (P 
     rintro _ ⟨x, hx, rfl⟩
     exact key x (hc x hx)
 
-/-- **An overgroup from letters.**  Suppose that finitely many good letters lead from every point of
-`T` to one point `h` of `T`, and that on some line the points of `T` are those with number in `T₁`.
-Then the group `Secret T₁` lies in a finitely presented group. -/
+/-- **An overgroup from letters.**  Let `P` be finite and `H` finitely presented.  Suppose that
+finitely many good letters lead from every point of `T` to one point `h` of `T`, and that on some
+line the points of `T` are those with number in `T₁`.  Then the group `Secret T₁` lies in a finitely
+presented group. -/
 theorem exists_overgroup_of_letters [Finite P] [Group.IsFinitelyPresented H] (T : Set (P × H))
     (l : List (Letter P H)) (hl : ∀ r ∈ l, r.Good T) (h : P × H) (hT : h ∈ T)
     (hc : ∀ x ∈ T, Relation.ReflTransGen (fun x y ↦ ∃ r ∈ l, r.Moves x y) x h)

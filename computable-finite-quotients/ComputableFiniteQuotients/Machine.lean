@@ -33,6 +33,11 @@ which the machine halts (`exists_overgroup_of_machine`).
 With the machine of a partial recursive function this holds for every recursively enumerable set of
 powers of two (`exists_overgroup_of_rePred`), in particular for
 `Program.haltSet` (`exists_overgroup_haltSet`).  Higman's embedding theorem is not used.
+
+To let stable letters do the commands of a machine is the classical way of Novikov, Boone and
+Britton to groups with unsolvable word problem.  To write the configurations as integers, so that
+commands become affine maps, is the idea of the modular machines of Aanderaa and Cohen, who also
+used them for a proof of Higman's theorem.
 -/
 
 @[expose] public section
@@ -426,9 +431,11 @@ theorem reach [Finite K] (hS : ∀ l ∈ S, TM2.SupportsStmt S (M l)) (hl₀ : l
 
 /-! ## The group -/
 
-/-- **A stack machine inside a finitely presented group.**  Let `T` be the set of the powers `2 ^ j`
-such that the machine halts if it starts with `j` letters `a₀` above the stack `L₀ k₀`.  Then the
-group `Secret T` lies in a finitely presented group. -/
+/-- **A stack machine inside a finitely presented group.**  Take a machine with finitely many
+stacks, letters and internal states, and a finite set `S` of labels that contains the first label
+`l₀` and that the machine does not leave.  Let `T` be the set of the powers `2 ^ j` such that the
+machine halts if it starts with `j` letters `a₀` above the stack `L₀ k₀`.  Then the group `Secret T`
+lies in a finitely presented group. -/
 theorem exists_overgroup_of_machine [Finite K] [Finite σ]
     (hS : ∀ l ∈ S, TM2.SupportsStmt S (M l)) (hl₀ : l₀ ∈ S) (L₀ : K → List A) (T : Set ℕ)
     (hT : ∀ t : ℕ, t ∈ T ↔ ∃ j : ℕ, t = 2 ^ j ∧ Starts M k₀ a₀ l₀ v₀ j L₀) :

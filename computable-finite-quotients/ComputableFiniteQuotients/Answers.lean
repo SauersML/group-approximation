@@ -11,7 +11,6 @@ public import ComputableFiniteQuotients.Tables
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.GroupTheory.PresentedGroup
 public import Mathlib.GroupTheory.ResiduallyFinite
-public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 
 /-!
 # The two printed questions
@@ -460,44 +459,29 @@ theorem exists_subgroup :
     fun _ g hg ↦ not_computable_of_list h g hg⟩
 
 /-- **Rauzy, Problem 19.**  The group `F₂ × F₂` is finitely presented and residually finite, and it
-has a finitely generated subgroup that does not have computable finite quotients. -/
+has a finitely generated subgroup that has none of the three properties. -/
 theorem problem_19 :
     Group.IsFinitelyPresented (FreeGroup (Fin 2) × FreeGroup (Fin 2)) ∧
       Group.ResiduallyFinite (FreeGroup (Fin 2) × FreeGroup (Fin 2)) ∧
         ∃ P : Subgroup (FreeGroup (Fin 2) × FreeGroup (Fin 2)), P.FG ∧
           ∀ (r : ℕ) (g : Fin r → P), Subgroup.closure (Set.range g) = ⊤ →
-            ¬ ByPresentations g := by
-  obtain ⟨P, hP, h⟩ := exists_subgroup
-  exact ⟨isFinitelyPresented_F2_times_F2, residuallyFinite_F2_times_F2, P, hP,
-    fun r g hg ↦ (h r g hg).1⟩
-
-/-- `F₂ × F₂` in `GL(4, ℚ)`. -/
-noncomputable def embedRat :
-    FreeGroup (Fin 2) × FreeGroup (Fin 2) →* Matrix.GeneralLinearGroup (Fin 4) ℚ :=
-  Matrix.SpecialLinearGroup.toGL.comp
-    ((Matrix.SpecialLinearGroup.map (Int.castRingHom ℚ)).comp Matrices.embed)
-
-theorem embedRat_injective : Function.Injective embedRat := by
-  intro x y h
-  have h1 : Matrix.SpecialLinearGroup.map (Int.castRingHom ℚ) (Matrices.embed x) =
-      Matrix.SpecialLinearGroup.map (Int.castRingHom ℚ) (Matrices.embed y) :=
-    Matrix.SpecialLinearGroup.toGL_injective h
-  exact Matrices.embed_injective (Matrix.SpecialLinearGroup.map_intCast_injective h1)
+            ¬ ByPresentations g ∧ ¬ ByTables g ∧ ¬ ByMarkedTables g :=
+  ⟨isFinitelyPresented_F2_times_F2, residuallyFinite_F2_times_F2, exists_subgroup⟩
 
 /-- **Dong and Rauzy, Problem 6.**  There is a finitely generated linear group with non-computable
-marked finite quotients: a finitely generated group of rational matrices of size four.  It has none
-of the three properties. -/
+marked finite quotients: a finitely generated group of integer matrices of size four and determinant
+one.  It has none of the three properties. -/
 theorem problem_6 :
-    ∃ P : Subgroup (Matrix.GeneralLinearGroup (Fin 4) ℚ), P.FG ∧
+    ∃ P : Subgroup (Matrix.SpecialLinearGroup (Fin 4) ℤ), P.FG ∧
       ∀ (r : ℕ) (g : Fin r → P), Subgroup.closure (Set.range g) = ⊤ →
         ¬ ByPresentations g ∧ ¬ ByTables g ∧ ¬ ByMarkedTables g := by
   obtain ⟨m, l, h⟩ := exists_list
-  have h' : ¬ ByMarkedTables (gen fun i ↦ embedRat (l i)) := by
+  have h' : ¬ ByMarkedTables (gen fun i ↦ Matrices.embed (l i)) := by
     rintro ⟨A, hA, hAd⟩
     refine h ⟨A, hA, fun n D f hf ↦ ?_⟩
     obtain ⟨b, hb, hb'⟩ := hAd n f hf
-    exact ⟨b, hb, Iff.trans hb' (isShadow_map embedRat embedRat_injective)⟩
-  exact ⟨Subgroup.closure (Set.range fun i ↦ embedRat (l i)),
+    exact ⟨b, hb, Iff.trans hb' (isShadow_map Matrices.embed Matrices.embed_injective)⟩
+  exact ⟨Subgroup.closure (Set.range fun i ↦ Matrices.embed (l i)),
     (Subgroup.fg_iff _).mpr ⟨_, rfl, Set.finite_range _⟩,
     fun _ g hg ↦ not_computable_of_list h' g hg⟩
 

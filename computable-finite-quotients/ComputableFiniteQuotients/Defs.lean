@@ -8,7 +8,7 @@ public import Mathlib.Computability.Partrec
 public import Mathlib.GroupTheory.FinitelyPresentedGroup
 public import Mathlib.GroupTheory.PresentedGroup
 public import Mathlib.GroupTheory.ResiduallyFinite
-public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
 public import Mathlib.Computability.Halting
 
 /-!
@@ -20,7 +20,7 @@ two notions that only the proof uses.
 
 @[expose] public section
 
--- BEGIN SHARED BLOCK (byte-identical in `ComputableFiniteQuotients/Challenge.lean` and `ComputableFiniteQuotients/Solution.lean`)
+-- BEGIN SHARED BLOCK (byte-identical in `ComputableFiniteQuotients/Challenge.lean` and `ComputableFiniteQuotients/Defs.lean`)
 
 set_option autoImplicit false
 

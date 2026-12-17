@@ -8,7 +8,7 @@ public import Mathlib.Computability.Partrec
 public import Mathlib.GroupTheory.FinitelyPresentedGroup
 public import Mathlib.GroupTheory.PresentedGroup
 public import Mathlib.GroupTheory.ResiduallyFinite
-public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
 
 /-!
 # Finite quotients that no program can compute
@@ -37,12 +37,12 @@ public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 > quotients?
 
 The theorem below answers both.  For Problem 19 the group is `F₂ × F₂`.  The answer to Problem 6 is
-yes: there is such a group of invertible rational matrices of size four.
+yes: there is such a group of integer matrices of size four and determinant one.
 
 ## Vocabulary
 
 `Partrec`, `Group.IsFinitelyPresented`, `Group.ResiduallyFinite`, `PresentedGroup`, `FreeGroup` and
-`Matrix.GeneralLinearGroup` are Mathlib's.  The definitions made here put Definition 1 and the
+`Matrix.SpecialLinearGroup` are Mathlib's.  The definitions made here put Definition 1 and the
 sentence from Section 5 into Lean.  They differ in the inputs for which an answer is required:
 
 * `ByPresentations`: the finite group is given by a finite presentation, as in Definition 1;
@@ -60,10 +60,11 @@ sentence from Section 5 into Lean.  They differ in the inputs for which an answe
   say how they are given.
 * The printed properties do not depend on the finite generating family.  This is not stated here;
   instead the theorem denies them for *every* finite generating family.
-* For Problem 19 the property of Definition 1 is denied.  For Problem 6 all three are
-  denied.  The sentence that defines the property does not say how the finite group is given;
-  for lists of finite quotients the paper uses Cayley tables.
-* "Linear" is stronger here than in Problem 6: the group consists of rational matrices of size four.
+* All three properties are denied, for both problems.  Problem 19 asks for the first one.  In the
+  paper with Problem 6, the sentence that defines the property does not say how the finite group is
+  given; for lists of finite quotients that paper uses Cayley tables.
+* The answer to Problem 6 is stronger than what is asked: the group consists of integer matrices of
+  size four and determinant one.
 * "Find" in Problem 19: the group `F₂ × F₂` is explicit, but of the subgroup only the existence is
   stated.
 * The groups are in the lowest universe.
@@ -73,7 +74,7 @@ sentence from Section 5 into Lean.  They differ in the inputs for which an answe
 
 @[expose] public section
 
--- BEGIN SHARED BLOCK (byte-identical in `ComputableFiniteQuotients/Challenge.lean` and `ComputableFiniteQuotients/Solution.lean`)
+-- BEGIN SHARED BLOCK (byte-identical in `ComputableFiniteQuotients/Challenge.lean` and `ComputableFiniteQuotients/Defs.lean`)
 
 set_option autoImplicit false
 
@@ -130,16 +131,16 @@ def ByMarkedTables {P : Type} [Group P] {r : ℕ} (g : Fin r → P) : Prop :=
 
 /-- **Both questions.**  *Rauzy, Problem 19:* the group `F₂ × F₂` is finitely presented and
 residually finite, and it has a finitely generated subgroup that does not have computable finite
-quotients.  *Dong and Rauzy, Problem 6:* there is a finitely generated group of invertible rational
-matrices of size four that does not have computable marked finite quotients, in each of the three
-forms defined above. -/
+quotients.  *Dong and Rauzy, Problem 6:* there is a finitely generated group of integer matrices of
+size four and determinant one that does not have computable marked finite quotients.  In both parts
+each of the three properties defined above fails, for every finite generating family. -/
 theorem main_result :
     (Group.IsFinitelyPresented (FreeGroup (Fin 2) × FreeGroup (Fin 2)) ∧
       Group.ResiduallyFinite (FreeGroup (Fin 2) × FreeGroup (Fin 2)) ∧
         ∃ P : Subgroup (FreeGroup (Fin 2) × FreeGroup (Fin 2)), P.FG ∧
           ∀ (r : ℕ) (g : Fin r → P), Subgroup.closure (Set.range g) = ⊤ →
-            ¬ ByPresentations g) ∧
-      ∃ P : Subgroup (Matrix.GeneralLinearGroup (Fin 4) ℚ), P.FG ∧
+            ¬ ByPresentations g ∧ ¬ ByTables g ∧ ¬ ByMarkedTables g) ∧
+      ∃ P : Subgroup (Matrix.SpecialLinearGroup (Fin 4) ℤ), P.FG ∧
         ∀ (r : ℕ) (g : Fin r → P), Subgroup.closure (Set.range g) = ⊤ →
           ¬ ByPresentations g ∧ ¬ ByTables g ∧ ¬ ByMarkedTables g := by
   sorry

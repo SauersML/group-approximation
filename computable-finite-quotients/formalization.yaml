@@ -12,17 +12,19 @@ project:
     Problem 19) for a finitely presented residually finite group with a finitely generated subgroup that does
     not have it. Dong and Rauzy asked in September 2026 (arXiv:2609.15378v1, Problem 6) whether there is a finitely
     generated linear group that does not have it. The theorem answers both: the product of two free
-    groups of rank two has such a subgroup, and so has the group of invertible rational matrices of
-    size four. The property is denied for every finite generating family, and for the second question
-    also for each of three ways to give the finite group: by a finite presentation, by its
-    multiplication table, and by its table when the chosen elements generate it. An algorithm is a
+    groups of rank two has such a subgroup, and so has the group of integer matrices of size four and
+    determinant one. For both questions the property is denied for every finite generating family and
+    for each of three ways to give the finite group: by a finite presentation, by its multiplication
+    table, and by its table when the chosen elements generate it. An algorithm is a
     partial recursive function in Mathlib's sense that stops with the right answer on every input
     that describes a finite group.
     The idea of the proof: put three cards at each of 2^(j+1) places on a circle. An element c of an
     auxiliary group commutes, for each program i that stops, with the exchange of two cards at place
     2^i. So c can be changed by a turn of the three cards at place 2^j exactly if program j does not
-    stop. HNN extensions turn this into a question about homomorphisms from one finitely generated
-    subgroup of the product of two free groups. The auxiliary group has to lie in a finitely presented
+    stop. In that case the auxiliary group has two homomorphisms to the permutations of the cards that
+    agree modulo an abelian normal subgroup, and the stable letter of an HNN extension turns one into
+    the other. This gives a question about homomorphisms from one finitely generated subgroup of the
+    product of two free groups. The auxiliary group has to lie in a finitely presented
     group. This is a case of Higman's embedding theorem; the package proves it directly, from
     Mathlib's compiler for stack machines and a tower of HNN extensions. The proof uses Mathlib and
     Lean's three standard axioms only. AI agents, directed by the author, found the argument and wrote
@@ -50,7 +52,8 @@ sources:
       research/f2xf2-subgroup-with-uncomputable-finite-quotients-proof.md. The theorem was first
       committed there on 16 December 2026 at 11:28 UTC (commit d10fdf930), with another proof; the
       proof formalized here followed at 13:42 UTC (commit d927dacb8). With Higman's embedding
-      theorem (1961) and Mihailova's construction (1966) as given, the proof takes about one page. On
+      theorem (1961) and Mihailova's construction (1966) as given, the proof takes about one page; on
+      this page the cards and the stable letter between two homomorphisms are what we add. On
       16 December 2026 there were two searches by different AI agents: nine web searches (arXiv,
       journals, Zenodo; mostly excerpts) with the later papers of Rauzy on arXiv (2111.01179,
       2111.01190, 2508.11973, 2605.30138v2), and a second one from the printed questions alone, through
@@ -76,8 +79,7 @@ sources:
       generated subgroup that does not have CFQ." It stands in arXiv version 2, dated 2 November
       2020; version 1, by its number from February 2020, was not opened. The author's thesis (Paris,
       2022) repeats the question as Problems 3.2.4 and 6.2.2. Its Problem 6.2.4 begins: "Prove that
-      finitely generated linear groups have CFQ." The group here shows that this cannot be proved. The
-      proof does not use the paper's results.
+      finitely generated linear groups have CFQ." The proof here does not use the paper's results.
 
   - title: Torsion-freeness problem for matrix groups
     authors: [Ruiwen Dong, Emmanuel Rauzy]
@@ -122,6 +124,19 @@ sources:
     relationship: background
     note: >-
       The embedding theorem, of which the package proves one case directly. Not opened by us.
+
+  - title: Modular machines and the Higman-Clapham-Valiev embedding theorem
+    authors: [S. Aanderaa, D. E. Cohen]
+    year: 1980
+    type: paper
+    id: https://doi.org/10.1016/s0049-237x(08)71328-4
+    location: Word Problems II, Stud. Logic Found. Math. 95 (1980), 17-28
+    relationship: background
+    note: >-
+      Configurations of a machine as integers and commands as affine maps, with a proof of Higman's
+      theorem. The machine step here is a variant of this idea. The paper before it in the same volume,
+      "Modular machines, the word problem for finitely presented groups and Collins' theorem" (pages
+      1-16), is about the same machines. Neither was opened by us.
 
   - title: The word problem
     authors: [John L. Britton]
@@ -175,7 +190,8 @@ fidelity:
     for every finite generating family; that it does not depend on the family is not part of the
     statement. The sentence that defines the property in the second paper does not say how the finite
     group is given, and all three ways are denied. Definition 1 does not say how the values of f are
-    given; here they are words in the generators of the presentation. Problem 19 says "Find": the finitely presented
+    given; here they are words in the generators of the presentation. For Problem 19 the other two ways
+    are denied as well, which says more than the question asks. Problem 19 says "Find": the finitely presented
     group is explicit, and of its subgroup only the existence is stated. The groups are in the lowest
     universe.
 
@@ -201,8 +217,8 @@ alignment:
       module: ComputableFiniteQuotients.Challenge
       status: proved
       note: >-
-        Second half of the theorem. The answer is yes, for a subgroup of the invertible rational
-        matrices of size four.
+        Second half of the theorem. The answer is yes, for a subgroup of the integer matrices of size
+        four and determinant one.
 
 acknowledgements: >-
   The property and the questions are by Emmanuel Rauzy and Ruiwen Dong. The kind of subgroup is
