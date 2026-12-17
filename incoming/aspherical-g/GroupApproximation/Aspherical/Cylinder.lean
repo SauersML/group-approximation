@@ -200,10 +200,17 @@ theorem flatten_pos (x : Round V) : 0 < |(coords V x).1| + ‖(coords V x).2‖ 
     · rw [← h₄, abs_eq_zero.1 h₃.symm] at h
       norm_num at h
 
-theorem continuous_flatten : Continuous (flatten : Round V → ℝ × V) :=
-  (((continuous_abs.comp (continuous_fst.comp continuous_coords_round)).add
-    (continuous_norm.comp (continuous_snd.comp continuous_coords_round))).inv₀
-      fun x => (flatten_pos x).ne').smul continuous_coords_round
+theorem continuous_flatten : Continuous (flatten : Round V → ℝ × V) := by
+  have c₁ : Continuous fun x : Round V => |(coords V x).1| :=
+    continuous_abs.comp (continuous_fst.comp continuous_coords_round)
+  have c₂ : Continuous fun x : Round V => ‖(coords V x).2‖ :=
+    continuous_norm.comp (continuous_snd.comp continuous_coords_round)
+  have c₃ : Continuous fun x : Round V => |(coords V x).1| + ‖(coords V x).2‖ := c₁.add c₂
+  have c₄ : Continuous fun x : Round V => (|(coords V x).1| + ‖(coords V x).2‖)⁻¹ :=
+    c₃.inv₀ fun x => (flatten_pos x).ne'
+  have c₅ : Continuous fun x : Round V =>
+      (|(coords V x).1| + ‖(coords V x).2‖)⁻¹ • coords V x := c₄.smul continuous_coords_round
+  exact c₅
 
 theorem flatten_injective : Function.Injective (flatten : Round V → ℝ × V) := by
   intro x y h

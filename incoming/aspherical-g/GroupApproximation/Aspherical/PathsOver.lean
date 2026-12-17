@@ -138,8 +138,11 @@ def family (β : C(X, B)) (P : X × I → M) (hP : Continuous P) (h₀ : ∀ x, 
     (h₁ : ∀ x, P (x, 1) = b (β x)) : C(X, PathsOver a b) where
   toFun x := ⟨(β x, ⟨fun t => P (x, t), hP.comp (continuous_const.prodMk continuous_id)⟩),
     h₀ x, h₁ x⟩
-  continuous_toFun := (β.continuous.prodMk
-    (ContinuousMap.continuous_of_continuous_uncurry _ hP)).subtype_mk fun x => ⟨h₀ x, h₁ x⟩
+  continuous_toFun := by
+    let p : X → C(I, M) := fun x =>
+      ⟨fun t => P (x, t), hP.comp (continuous_const.prodMk continuous_id)⟩
+    have hp : Continuous p := ContinuousMap.continuous_of_continuous_uncurry p hP
+    exact (β.continuous.prodMk hp).subtype_mk fun x => ⟨h₀ x, h₁ x⟩
 
 /-- The paths over one point. -/
 def fibre (β : B) : C(Path (a β) (b β), PathsOver a b) where

@@ -1,4 +1,4 @@
-# aspherical-g, 2026-12-16 18:45: Complements without duality (part G of the aspherical degree-one theorem): a compact set whose maps to path spaces are null has an acyclic complement in the sphere, and a closed set in codimension two has a simply connected one
+# aspherical-g, 2026-12-16 19:10: Complements without duality (part G of the aspherical degree-one theorem): a compact set whose maps to path spaces are null has an acyclic complement in the sphere, and a closed set in codimension two has a simply connected one
 GroupApproximation.Aspherical.Inclusions GroupApproximation.Aspherical.InclIso.union GroupApproximation.Aspherical.isZero_of_excision
 GroupApproximation.Aspherical.Slices GroupApproximation.Aspherical.isSimplyConnected_union GroupApproximation.Aspherical.isSimplyConnected_compl GroupApproximation.Aspherical.InclIso.of_slice
 GroupApproximation.Aspherical.Shear GroupApproximation.Aspherical.inclIso_compl_prod_singleton

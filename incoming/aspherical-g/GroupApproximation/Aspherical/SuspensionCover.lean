@@ -372,10 +372,14 @@ theorem isZero_homology_cap_inter {i : ℕ} (hC : IsZero (Homology i C)) :
     have e : (Subtype.val ∘ d) = fun x : ↥(cap C 1 ∩ cap C (-1)) =>
         (1 - |((x : ↥(susp C)) : ℝ × (V × ℝ)).2.2|)⁻¹ • ((x : ↥(susp C)) : ℝ × (V × ℝ)).2.1 :=
       funext fun x => (hd x).symm
+    have c₁ : Continuous fun x : ↥(cap C 1 ∩ cap C (-1)) =>
+        1 - |((x : ↥(susp C)) : ℝ × (V × ℝ)).2.2| :=
+      continuous_const.sub (continuous_abs.comp (continuous_snd.comp (continuous_snd.comp cx)))
+    have c₂ : Continuous fun x : ↥(cap C 1 ∩ cap C (-1)) =>
+        (1 - |((x : ↥(susp C)) : ℝ × (V × ℝ)).2.2|)⁻¹ :=
+      c₁.inv₀ fun x => (sub_pos.2 (hx x)).ne'
     rw [e]
-    exact ((continuous_const.sub (continuous_abs.comp (continuous_snd.comp
-      (continuous_snd.comp cx)))).inv₀ fun x => (sub_pos.2 (hx x)).ne').smul
-        (continuous_fst.comp (continuous_snd.comp cx))
+    exact c₂.smul (continuous_fst.comp (continuous_snd.comp cx))
   have hv : ∀ x : ↥(cap C 1 ∩ cap C (-1)), (1 - |((x : ↥(susp C)) : ℝ × (V × ℝ)).2.2|) • (d x : V) =
       ((x : ↥(susp C)) : ℝ × (V × ℝ)).2.1 := fun x => by
     rw [← hd x]
