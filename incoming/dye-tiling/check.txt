@@ -1,0 +1,2 @@
+# dye-tiling, 2026-12-17 01:36: The quasi-tiling theorem of Ornstein and Weiss
+GroupApproximation.Dye.Quasitiling NoQuantitativeDye.exists_quasitiling
