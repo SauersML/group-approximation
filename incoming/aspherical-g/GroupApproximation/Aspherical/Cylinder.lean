@@ -61,46 +61,47 @@ theorem coords_ofCoords (y : ℝ × V) (h : y.1 ^ 2 + ‖y.2‖ ^ 2 = 1) :
     coords V (ofCoords y h : Round V) = y := (coords V).apply_symm_apply y
 
 /-- `1 / √(1 + t²)`. -/
-def rad (t : ℝ) : ℝ := (√(1 + t ^ 2))⁻¹
+def latRad (t : ℝ) : ℝ := (√(1 + t ^ 2))⁻¹
 
-theorem rad_pos (t : ℝ) : 0 < rad t :=
+theorem latRad_pos (t : ℝ) : 0 < latRad t :=
   inv_pos.2 (Real.sqrt_pos.2 (add_pos_of_pos_of_nonneg one_pos (sq_nonneg t)))
 
-theorem rad_sq (t : ℝ) : rad t ^ 2 * (1 + t ^ 2) = 1 := by
+theorem latRad_sq (t : ℝ) : latRad t ^ 2 * (1 + t ^ 2) = 1 := by
   have h : 0 < 1 + t ^ 2 := add_pos_of_pos_of_nonneg one_pos (sq_nonneg t)
-  unfold rad
+  unfold latRad
   rw [inv_pow, Real.sq_sqrt h.le, inv_mul_cancel₀ h.ne']
 
-theorem continuous_rad : Continuous rad :=
+theorem continuous_latRad : Continuous latRad :=
   (Real.continuous_sqrt.comp (continuous_const.add (continuous_pow 2))).inv₀ fun t =>
     (Real.sqrt_pos.2 (add_pos_of_pos_of_nonneg one_pos (sq_nonneg t))).ne'
 
 /-- `(t, u) ↦ (t, u) / √(1 + t²)`. -/
 def bipolar (q : ℝ × Metric.sphere (0 : V) 1) : Round V :=
-  ofCoords (rad q.1 * q.1, rad q.1 • (q.2 : V)) (by
-    show (rad q.1 * q.1) ^ 2 + ‖rad q.1 • (q.2 : V)‖ ^ 2 = 1
-    rw [norm_smul, norm_eq_of_mem_sphere q.2, mul_one, Real.norm_of_nonneg (rad_pos _).le]
-    linear_combination rad_sq q.1)
+  ofCoords (latRad q.1 * q.1, latRad q.1 • (q.2 : V)) (by
+    show (latRad q.1 * q.1) ^ 2 + ‖latRad q.1 • (q.2 : V)‖ ^ 2 = 1
+    rw [norm_smul, norm_eq_of_mem_sphere q.2, mul_one, Real.norm_of_nonneg (latRad_pos _).le]
+    linear_combination latRad_sq q.1)
 
 theorem coords_bipolar (q : ℝ × Metric.sphere (0 : V) 1) :
-    coords V (bipolar q : Round V) = (rad q.1 * q.1, rad q.1 • (q.2 : V)) := coords_ofCoords _ _
+    coords V (bipolar q : Round V) = (latRad q.1 * q.1, latRad q.1 • (q.2 : V)) :=
+  coords_ofCoords _ _
 
 theorem norm_coords_bipolar (q : ℝ × Metric.sphere (0 : V) 1) :
-    ‖(coords V (bipolar q : Round V)).2‖ = rad q.1 := by
+    ‖(coords V (bipolar q : Round V)).2‖ = latRad q.1 := by
   rw [coords_bipolar]
-  show ‖rad q.1 • (q.2 : V)‖ = rad q.1
-  rw [norm_smul, norm_eq_of_mem_sphere q.2, mul_one, Real.norm_of_nonneg (rad_pos _).le]
+  show ‖latRad q.1 • (q.2 : V)‖ = latRad q.1
+  rw [norm_smul, norm_eq_of_mem_sphere q.2, mul_one, Real.norm_of_nonneg (latRad_pos _).le]
 
 theorem coords_bipolar_ne (q : ℝ × Metric.sphere (0 : V) 1) :
     (coords V (bipolar q : Round V)).2 ≠ 0 :=
-  norm_ne_zero_iff.1 (by rw [norm_coords_bipolar]; exact (rad_pos _).ne')
+  norm_ne_zero_iff.1 (by rw [norm_coords_bipolar]; exact (latRad_pos _).ne')
 
 theorem continuous_coords_round : Continuous fun x : Round V => coords V x :=
   (coords V).continuous.comp continuous_subtype_val
 
 theorem continuous_bipolar : Continuous (bipolar : ℝ × Metric.sphere (0 : V) 1 → Round V) := by
-  have c : Continuous fun q : ℝ × Metric.sphere (0 : V) 1 => rad q.1 :=
-    continuous_rad.comp continuous_fst
+  have c : Continuous fun q : ℝ × Metric.sphere (0 : V) 1 => latRad q.1 :=
+    continuous_latRad.comp continuous_fst
   exact ((coords V).symm.continuous.comp ((c.mul continuous_fst).prodMk
     (c.smul (continuous_subtype_val.comp continuous_snd)))).subtype_mk _
 
@@ -110,7 +111,7 @@ def bipolarHomeo : ℝ × Metric.sphere (0 : V) 1 ≃ₜ {x : Round V // (coords
   invFun x := (‖(coords V x.1).2‖⁻¹ * (coords V x.1).1, ⟨‖(coords V x.1).2‖⁻¹ • (coords V x.1).2,
     mem_sphere_zero_iff_norm.2 (norm_normalize x.2)⟩)
   left_inv q := by
-    have h := (rad_pos q.1).ne'
+    have h := (latRad_pos q.1).ne'
     refine Prod.ext ?_ (Subtype.ext ?_)
     · show ‖(coords V (bipolar q : Round V)).2‖⁻¹ * (coords V (bipolar q : Round V)).1 = q.1
       rw [norm_coords_bipolar, coords_bipolar]
@@ -122,16 +123,18 @@ def bipolarHomeo : ℝ × Metric.sphere (0 : V) 1 ≃ₜ {x : Round V // (coords
     refine Subtype.ext (Subtype.ext ((coords V).injective ?_))
     have hv : 0 < ‖(coords V x.1).2‖ := norm_pos_iff.2 x.2
     have h := sq_add_sq_round x.1
-    have hr : rad (‖(coords V x.1).2‖⁻¹ * (coords V x.1).1) = ‖(coords V x.1).2‖ := by
+    have hr : latRad (‖(coords V x.1).2‖⁻¹ * (coords V x.1).1) = ‖(coords V x.1).2‖ := by
       have h₁ : 1 + (‖(coords V x.1).2‖⁻¹ * (coords V x.1).1) ^ 2 = (‖(coords V x.1).2‖⁻¹) ^ 2 := by
         have h₂ : ‖(coords V x.1).2‖⁻¹ * ‖(coords V x.1).2‖ = 1 := inv_mul_cancel₀ hv.ne'
         linear_combination (‖(coords V x.1).2‖⁻¹) ^ 2 * h
           - (‖(coords V x.1).2‖⁻¹ * ‖(coords V x.1).2‖ + 1) * h₂
-      unfold rad
+      unfold latRad
       rw [h₁, Real.sqrt_sq (inv_nonneg.2 hv.le), inv_inv]
     refine (coords_bipolar _).trans ?_
-    show (rad (‖(coords V x.1).2‖⁻¹ * (coords V x.1).1) * (‖(coords V x.1).2‖⁻¹ * (coords V x.1).1),
-      rad (‖(coords V x.1).2‖⁻¹ * (coords V x.1).1) • (‖(coords V x.1).2‖⁻¹ • (coords V x.1).2)) =
+    show (latRad (‖(coords V x.1).2‖⁻¹ * (coords V x.1).1) *
+        (‖(coords V x.1).2‖⁻¹ * (coords V x.1).1),
+      latRad (‖(coords V x.1).2‖⁻¹ * (coords V x.1).1) •
+        (‖(coords V x.1).2‖⁻¹ • (coords V x.1).2)) =
         coords V x.1
     rw [hr]
     exact Prod.ext (mul_inv_cancel_left₀ hv.ne' _) (smul_inv_smul₀ hv.ne' _)
@@ -186,10 +189,10 @@ def toLine (C : Set (ℝ × Metric.sphere (0 : V) 1)) : Set (ℝ × V) :=
   (fun q : ℝ × Metric.sphere (0 : V) 1 => (q.1, (q.2 : V))) '' C
 
 /-- Radial projection from the sphere to the set `|s| + ‖v‖ = 1`. -/
-def flatten (x : Round V) : ℝ × V :=
+def joinCoords (x : Round V) : ℝ × V :=
   (|(coords V x).1| + ‖(coords V x).2‖)⁻¹ • coords V x
 
-theorem flatten_pos (x : Round V) : 0 < |(coords V x).1| + ‖(coords V x).2‖ := by
+theorem joinCoords_pos (x : Round V) : 0 < |(coords V x).1| + ‖(coords V x).2‖ := by
   have h := sq_add_sq_round x
   have h₁ := abs_nonneg (coords V x).1
   have h₂ := norm_nonneg (coords V x).2
@@ -200,22 +203,22 @@ theorem flatten_pos (x : Round V) : 0 < |(coords V x).1| + ‖(coords V x).2‖ 
     · rw [← h₄, abs_eq_zero.1 h₃.symm] at h
       norm_num at h
 
-theorem continuous_flatten : Continuous (flatten : Round V → ℝ × V) := by
+theorem continuous_joinCoords : Continuous (joinCoords : Round V → ℝ × V) := by
   have c₁ : Continuous fun x : Round V => |(coords V x).1| :=
     continuous_abs.comp (continuous_fst.comp continuous_coords_round)
   have c₂ : Continuous fun x : Round V => ‖(coords V x).2‖ :=
     continuous_norm.comp (continuous_snd.comp continuous_coords_round)
   have c₃ : Continuous fun x : Round V => |(coords V x).1| + ‖(coords V x).2‖ := c₁.add c₂
   have c₄ : Continuous fun x : Round V => (|(coords V x).1| + ‖(coords V x).2‖)⁻¹ :=
-    c₃.inv₀ fun x => (flatten_pos x).ne'
+    c₃.inv₀ fun x => (joinCoords_pos x).ne'
   have c₅ : Continuous fun x : Round V =>
       (|(coords V x).1| + ‖(coords V x).2‖)⁻¹ • coords V x := c₄.smul continuous_coords_round
   exact c₅
 
-theorem flatten_injective : Function.Injective (flatten : Round V → ℝ × V) := by
+theorem joinCoords_injective : Function.Injective (joinCoords : Round V → ℝ × V) := by
   intro x y h
-  have hx := inv_pos.2 (flatten_pos x)
-  have hy := inv_pos.2 (flatten_pos y)
+  have hx := inv_pos.2 (joinCoords_pos x)
+  have hy := inv_pos.2 (joinCoords_pos y)
   obtain ⟨a, ha⟩ : ∃ a, a = (|(coords V x).1| + ‖(coords V x).2‖)⁻¹ := ⟨_, rfl⟩
   obtain ⟨b, hb⟩ : ∃ b, b = (|(coords V y).1| + ‖(coords V y).2‖)⁻¹ := ⟨_, rfl⟩
   have e : a • coords V x = b • coords V y := by
@@ -240,22 +243,23 @@ theorem flatten_injective : Function.Injective (flatten : Round V → ℝ × V) 
   simp only [inv_smul_smul₀ hx.ne'] at e'
   exact Subtype.ext ((coords V).injective e')
 
-theorem flatten_bipolar (q : ℝ × Metric.sphere (0 : V) 1) :
-    flatten (bipolar q) = squash (q.1, (q.2 : V)) := by
-  have hr := rad_pos q.1
+theorem joinCoords_bipolar (q : ℝ × Metric.sphere (0 : V) 1) :
+    joinCoords (bipolar q) = squash (q.1, (q.2 : V)) := by
+  have hr := latRad_pos q.1
   have h : |(coords V (bipolar q : Round V)).1| + ‖(coords V (bipolar q : Round V)).2‖ =
-      rad q.1 * (1 + |q.1|) := by
+      latRad q.1 * (1 + |q.1|) := by
     rw [norm_coords_bipolar, coords_bipolar]
-    show |rad q.1 * q.1| + rad q.1 = rad q.1 * (1 + |q.1|)
+    show |latRad q.1 * q.1| + latRad q.1 = latRad q.1 * (1 + |q.1|)
     rw [abs_mul, abs_of_pos hr]
     ring
-  have h' : coords V (bipolar q : Round V) = rad q.1 • (q.1, (q.2 : V)) := coords_bipolar q
+  have h' : coords V (bipolar q : Round V) = latRad q.1 • (q.1, (q.2 : V)) := coords_bipolar q
   show (|(coords V (bipolar q : Round V)).1| + ‖(coords V (bipolar q : Round V)).2‖)⁻¹ •
     coords V (bipolar q : Round V) = (1 + |q.1|)⁻¹ • (q.1, (q.2 : V))
-  rw [h, h', smul_smul, mul_inv, mul_comm (rad q.1)⁻¹, mul_assoc, inv_mul_cancel₀ hr.ne', mul_one]
+  rw [h, h', smul_smul, mul_inv, mul_comm (latRad q.1)⁻¹, mul_assoc, inv_mul_cancel₀ hr.ne',
+    mul_one]
 
 theorem image_flatten_polar (C : Set (ℝ × Metric.sphere (0 : V) 1)) :
-    flatten '' polar C = withEnds (toLine C) := by
+    joinCoords '' polar C = withEnds (toLine C) := by
   ext y
   constructor
   · rintro ⟨x, hx, rfl⟩
@@ -265,22 +269,22 @@ theorem image_flatten_polar (C : Set (ℝ × Metric.sphere (0 : V) 1)) :
       have h₂ : |(coords V x).1| = 1 := by
         rw [← sq_abs] at h₁
         exact (pow_eq_one_iff_of_nonneg (abs_nonneg _) two_ne_zero).1 (by linarith)
-      have h₃ : flatten x = coords V x := by
-        unfold flatten
+      have h₃ : joinCoords x = coords V x := by
+        unfold joinCoords
         rw [h, h₂, norm_zero, add_zero, inv_one, one_smul]
       rw [h₃]
       exact Or.inr ⟨h₂, h⟩
-    · rw [flatten_bipolar]
+    · rw [joinCoords_bipolar]
       exact Or.inl ⟨_, ⟨q, hq, rfl⟩, rfl⟩
   · rintro (⟨_, ⟨q, hq, rfl⟩, rfl⟩ | ⟨h₁, h₂⟩)
-    · exact ⟨bipolar q, mem_polar.2 (Or.inr ⟨q, hq, rfl⟩), flatten_bipolar q⟩
+    · exact ⟨bipolar q, mem_polar.2 (Or.inr ⟨q, hq, rfl⟩), joinCoords_bipolar q⟩
     · have h₃ : y.1 ^ 2 + ‖y.2‖ ^ 2 = 1 := by
         rw [h₂, norm_zero, ← sq_abs, h₁]
         norm_num
       refine ⟨ofCoords y h₃, mem_polar.2 (Or.inl ?_), ?_⟩
       · rw [coords_ofCoords]
         exact h₂
-      · unfold flatten
+      · unfold joinCoords
         rw [coords_ofCoords, h₁, h₂, norm_zero, add_zero, inv_one, one_smul]
 
 /-! ## 3. The two theorems -/
@@ -301,8 +305,8 @@ theorem isZero_homology_compl_cylinder [FiniteDimensional ℝ V]
   haveI : FiniteDimensional ℝ (WithLp 2 (ℝ × V)) :=
     LinearEquiv.finiteDimensional (coords V).symm.toLinearEquiv
   haveI : CompactSpace (Round V) := isCompact_iff_compactSpace.1 (isCompact_sphere _ _)
-  have he : IsClosedEmbedding (flatten : Round V → ℝ × V) :=
-    continuous_flatten.isClosedEmbedding flatten_injective
+  have he : IsClosedEmbedding (joinCoords : Round V → ℝ × V) :=
+    continuous_joinCoords.isClosedEmbedding joinCoords_injective
   have hs' : IsSplit ↥(polar C) := hs.of_homeomorph
     ((he.toIsEmbedding.homeomorphImage (polar C)).trans
       (Homeomorph.setCongr (image_flatten_polar C))).symm
@@ -329,7 +333,7 @@ theorem simplyConnectedSpace_compl_cylinder {C : Set (ℝ × Metric.sphere (0 : 
       ext F (bipolar q : Round V) = 0 := by
     intro F q h
     rw [hext, coords_bipolar]
-    show F (rad q.1 • (q.2 : V)) = 0
+    show F (latRad q.1 • (q.2 : V)) = 0
     rw [map_smul, h, smul_zero]
   have hp : ∀ F : V →L[ℝ] ℝ, (∀ q ∈ C, F (q.2 : V) = 0) →
       ∀ x ∈ polar C, ext F (x : Round V) = 0 := by

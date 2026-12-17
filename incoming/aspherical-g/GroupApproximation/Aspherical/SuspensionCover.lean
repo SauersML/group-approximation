@@ -147,7 +147,7 @@ theorem mem_cap_inter {x : ↥(susp C)} :
 def depth (ε : ℝ) (x : ℝ × (V × ℝ)) : ℝ := max (-(ε * x.2.2)) 0
 
 omit [InnerProductSpace ℝ V] in
-theorem continuous_depth (ε : ℝ) : Continuous (depth ε : ℝ × (V × ℝ) → ℝ) :=
+theorem depth_continuous (ε : ℝ) : Continuous (depth ε : ℝ × (V × ℝ) → ℝ) :=
   (continuous_const.mul (continuous_snd.comp continuous_snd)).neg.max continuous_const
 
 /-- First step: pull the points of the other side to height zero. -/
@@ -241,7 +241,7 @@ theorem contractibleSpace_cap {ε : ℝ} (hε : |ε| = 1) : ContractibleSpace �
   -- the first homotopy
   have c₁ : Continuous fun q : I × ↥(cap C ε) =>
       pull ε (q.1 : ℝ) ((q.2 : ↥(susp C)) : ℝ × (V × ℝ)) := by
-    have cd := (continuous_depth (V := V) ε).comp cq
+    have cd := (depth_continuous (V := V) ε).comp cq
     exact (continuous_fst.comp cq).prodMk
       ((((continuous_const.sub ((continuous_const.sub cl).mul cd)).div (continuous_const.sub cd)
         fun q => (sub_pos.2 (hd q.2)).ne').smul

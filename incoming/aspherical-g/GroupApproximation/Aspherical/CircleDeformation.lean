@@ -211,7 +211,7 @@ def upperApex (K : Set (Circle × Metric.sphere (0 : V) 1)) : C(Circle, suspensi
 def toCircle (K : Set (Circle × Metric.sphere (0 : V) 1)) : C(K, Circle) :=
   ⟨fun k => (k : Circle × Metric.sphere (0 : V) 1).1, continuous_fst.comp continuous_subtype_val⟩
 
-theorem cylinder_mem {K : Set (Circle × Metric.sphere (0 : V) 1)} (x : K × I) :
+theorem coneCylinder_mem {K : Set (Circle × Metric.sphere (0 : V) 1)} (x : K × I) :
     (((x.1 : Circle × Metric.sphere (0 : V) 1).1, coneMap (0 : V)
       (((x.1 : Circle × Metric.sphere (0 : V) 1).2 : V), 2 * (x.2 : ℝ) - 1)) :
         Circle × (V × ℝ)) ∈ suspension K := by
@@ -226,18 +226,19 @@ theorem cylinder_mem {K : Set (Circle × Metric.sphere (0 : V) 1)} (x : K × I) 
     fun h => Or.inl ⟨(x.1, 2 * (x.2 : ℝ) - 1), ⟨x.1.2, h⟩, rfl⟩
 
 /-- The cylinder over `K`, with heights `2 t - 1`. -/
-def cylinder (K : Set (Circle × Metric.sphere (0 : V) 1)) : C(K × I, suspension K) where
-  toFun x := ⟨_, cylinder_mem x⟩
+def coneCylinder (K : Set (Circle × Metric.sphere (0 : V) 1)) : C(K × I, suspension K) where
+  toFun x := ⟨_, coneCylinder_mem x⟩
   continuous_toFun := by
     have cv : Continuous fun x : K × I => (x.1 : Circle × Metric.sphere (0 : V) 1) :=
       continuous_subtype_val.comp continuous_fst
     have ct : Continuous fun x : K × I => 2 * (x.2 : ℝ) - 1 :=
       (continuous_const.mul (continuous_subtype_val.comp continuous_snd)).sub continuous_const
     exact ((continuous_fst.comp cv).prodMk ((continuous_coneMap 0).comp
-      ((continuous_subtype_val.comp (continuous_snd.comp cv)).prodMk ct))).subtype_mk cylinder_mem
+      ((continuous_subtype_val.comp (continuous_snd.comp cv)).prodMk ct))).subtype_mk
+        coneCylinder_mem
 
-theorem cylinder_zero (K : Set (Circle × Metric.sphere (0 : V) 1)) (k : K) :
-    cylinder K (k, 0) = lowerApex K (toCircle K k) := by
+theorem coneCylinder_zero (K : Set (Circle × Metric.sphere (0 : V) 1)) (k : K) :
+    coneCylinder K (k, 0) = lowerApex K (toCircle K k) := by
   refine Subtype.ext (Prod.ext rfl ?_)
   have e : 2 * ((0 : I) : ℝ) - 1 = -1 := by
     show 2 * (0 : ℝ) - 1 = -1
@@ -247,8 +248,8 @@ theorem cylinder_zero (K : Set (Circle × Metric.sphere (0 : V) 1)) (k : K) :
   rw [e]
   exact coneMap_of_height_one 0 _ (by rw [abs_neg, abs_one])
 
-theorem cylinder_one (K : Set (Circle × Metric.sphere (0 : V) 1)) (k : K) :
-    cylinder K (k, 1) = upperApex K (toCircle K k) := by
+theorem coneCylinder_one (K : Set (Circle × Metric.sphere (0 : V) 1)) (k : K) :
+    coneCylinder K (k, 1) = upperApex K (toCircle K k) := by
   refine Subtype.ext (Prod.ext rfl ?_)
   have e : 2 * ((1 : I) : ℝ) - 1 = 1 := by
     show 2 * (1 : ℝ) - 1 = 1
@@ -266,9 +267,9 @@ abbrev Pieces (K : Set (Circle × Metric.sphere (0 : V) 1)) : Type :=
 
 /-- The pieces cover the double mapping cylinder, times the interval. -/
 def piecesMap (K : Set (Circle × Metric.sphere (0 : V) 1)) : C(Pieces K, I × suspension K) :=
-  ⟨Sum.elim (fun x => (x.1, cylinder K x.2))
+  ⟨Sum.elim (fun x => (x.1, coneCylinder K x.2))
     (Sum.elim (fun x => (x.1, lowerApex K x.2)) fun x => (x.1, upperApex K x.2)),
-    (continuous_fst.prodMk ((cylinder K).continuous.comp continuous_snd)).sumElim
+    (continuous_fst.prodMk ((coneCylinder K).continuous.comp continuous_snd)).sumElim
       ((continuous_fst.prodMk ((lowerApex K).continuous.comp continuous_snd)).sumElim
         (continuous_fst.prodMk ((upperApex K).continuous.comp continuous_snd)))⟩
 
@@ -317,7 +318,7 @@ theorem cases_pieces (hG : ∀ z, proj (lowerApex K) (upperApex K) (G z) = z)
   rintro (⟨u, k, s⟩ | ⟨u, c⟩ | ⟨u, c⟩)
   · rcases s.2.1.eq_or_lt with h₀ | h₀
     · obtain rfl : s = 0 := Subtype.ext h₀.symm
-      refine Or.inr (Or.inl ⟨u, toCircle K k, Prod.ext rfl (cylinder_zero K k), ?_⟩)
+      refine Or.inr (Or.inl ⟨u, toCircle K k, Prod.ext rfl (coneCylinder_zero K k), ?_⟩)
       show run (Ψ (clamp (2 * (u : ℝ)), k)) (clamp (max ((0 : I) : ℝ) (2 * (u : ℝ) - 1))) =
         run (G (toCircle K k)) (clamp (2 * (u : ℝ) - 1))
       rcases le_total (u : ℝ) (1 / 2) with hu | hu
@@ -331,7 +332,7 @@ theorem cases_pieces (hG : ∀ z, proj (lowerApex K) (upperApex K) (G z) = z)
         rw [e₁, e₂, hΨ₁]
     · rcases s.2.2.eq_or_lt with h₁ | h₁
       · obtain rfl : s = 1 := Subtype.ext h₁
-        refine Or.inr (Or.inr ⟨u, toCircle K k, Prod.ext rfl (cylinder_one K k), ?_⟩)
+        refine Or.inr (Or.inr ⟨u, toCircle K k, Prod.ext rfl (coneCylinder_one K k), ?_⟩)
         show run (Ψ (clamp (2 * (u : ℝ)), k)) (clamp (max ((1 : I) : ℝ) (2 * (u : ℝ) - 1))) =
           upperApex K (toCircle K k)
         have e₁ : max ((1 : I) : ℝ) (2 * (u : ℝ) - 1) = 1 :=
@@ -392,7 +393,7 @@ theorem moveMap_congr (hG : ∀ z, proj (lowerApex K) (upperApex K) (G z) = z)
       rw [hw, hw', e₂]
 
 theorem moveMap_zero (hG : ∀ z, proj (lowerApex K) (upperApex K) (G z) = z)
-    (hΨ₀ : ∀ k s, run (Ψ (0, k)) s = cylinder K (k, s)) :
+    (hΨ₀ : ∀ k s, run (Ψ (0, k)) s = coneCylinder K (k, s)) :
     ∀ z, (piecesMap K z).1 = 0 → moveMap G Ψ z = (piecesMap K z).2 := by
   rintro (⟨u, k, s⟩ | ⟨u, c⟩ | ⟨u, c⟩) hu
   · obtain rfl : u = 0 := hu
@@ -401,7 +402,7 @@ theorem moveMap_zero (hG : ∀ z, proj (lowerApex K) (upperApex K) (G z) = z)
     have e₂ : max (s : ℝ) (2 * ((0 : I) : ℝ) - 1) = s :=
       max_eq_left (show 2 * (0 : ℝ) - 1 ≤ s by linarith [s.2.1])
     show run (Ψ (clamp (2 * ((0 : I) : ℝ)), k)) (clamp (max (s : ℝ) (2 * ((0 : I) : ℝ) - 1))) =
-      cylinder K (k, s)
+      coneCylinder K (k, s)
     rw [e₁, e₂, clamp_coe, hΨ₀]
   · obtain rfl : u = 0 := hu
     have e₁ : clamp (2 * ((0 : I) : ℝ) - 1) = 0 :=
@@ -457,21 +458,22 @@ theorem piecesMap_surjective (K : Set (Circle × Metric.sphere (0 : V) 1)) :
     exact ⟨Sum.inr (Sum.inl (u, (x : Circle × (V × ℝ)).1)),
       Prod.ext rfl (Subtype.ext (Prod.ext rfl e'.symm))⟩
 
-/-- **The double mapping cylinder of `K → Circle` can be deformed into the circle of its upper
-apexes**, if `K → Circle` looks like the identity of the circle to all spaces of paths. -/
-theorem exists_deformation [FiniteDimensional ℝ V] {K : Set (Circle × Metric.sphere (0 : V) 1)}
-    (hK : IsClosed K) [ConnectedSpace K] (h : IsCircleLike (toCircle K)) (ξ : C(Circle, K))
-    (hξ : ((toCircle K).comp ξ).Homotopic (ContinuousMap.id Circle)) :
+/-- **A motion of the paths over the circle deforms the double mapping cylinder.**  Let `G` be a
+family of paths from the lower to the upper apexes over the circle, and let `Ψ` move the vertical
+paths over `K` to the paths of `G`, over the circle.  Then the double mapping cylinder of
+`K → Circle` can be deformed into the circle of its upper apexes. -/
+theorem exists_deformation_of_motion [FiniteDimensional ℝ V]
+    {K : Set (Circle × Metric.sphere (0 : V) 1)} (hK : IsClosed K)
+    (G : C(Circle, PathsOver (lowerApex K) (upperApex K)))
+    (Ψ : C(I × K, PathsOver (lowerApex K) (upperApex K)))
+    (hG : ∀ z, proj (lowerApex K) (upperApex K) (G z) = z)
+    (hΨ₀ : ∀ k s, run (Ψ (0, k)) s = coneCylinder K (k, s)) (hΨ₁ : ∀ k, Ψ (1, k) = G (toCircle K k))
+    (hΨ : ∀ u k, proj (lowerApex K) (upperApex K) (Ψ (u, k)) = toCircle K k) :
     ∃ h : C(I × suspension K, suspension K), (∀ b, h (0, b) = b) ∧
       ∀ b, (h (1, b) : Circle × (V × ℝ)).2 = (0, 1) := by
   haveI : CompactSpace (Metric.sphere (0 : V) 1) :=
     isCompact_iff_compactSpace.1 (isCompact_sphere _ _)
   haveI : CompactSpace K := isCompact_iff_compactSpace.1 hK.isCompact
-  obtain ⟨G, Ψ, hG, hΨ₀, hΨ₁, hΨ⟩ := h.exists_fibrewise ξ hξ
-    (family (a := lowerApex K) (b := upperApex K) (toCircle K) (cylinder K) (cylinder K).continuous
-      (cylinder_zero K) (cylinder_one K)) fun _ => rfl
-  have hΨ₀' : ∀ k s, run (Ψ (0, k)) s = cylinder K (k, s) := fun k s =>
-    congrArg (fun q => run q s) (hΨ₀ k)
   have hsurj := piecesMap_surjective K
   have hquot : IsQuotientMap (piecesMap K) :=
     IsClosedMap.isQuotientMap (piecesMap K).continuous.isClosedMap (piecesMap K).continuous hsurj
@@ -482,12 +484,25 @@ theorem exists_deformation [FiniteDimensional ℝ V] {K : Set (Circle × Metric.
       (hquot.lift_comp (moveMap G Ψ) fun _ _ e => moveMap_congr G Ψ hG hΨ₁ hΨ e) z
   refine ⟨D, fun x => ?_, fun x => ?_⟩
   · obtain ⟨z, hz⟩ := hsurj (0, x)
-    have h₁ := moveMap_zero G Ψ hG hΨ₀' z ((Prod.ext_iff.1 hz).1)
+    have h₁ := moveMap_zero G Ψ hG hΨ₀ z ((Prod.ext_iff.1 hz).1)
     rw [← hz, hD, h₁, hz]
   · obtain ⟨z, hz⟩ := hsurj (1, x)
     have h₁ := moveMap_one G Ψ z ((Prod.ext_iff.1 hz).1)
     rw [← hz, hD]
     exact h₁
+
+/-- **The double mapping cylinder of `K → Circle` can be deformed into the circle of its upper
+apexes**, if `K → Circle` looks like the identity of the circle to all spaces of paths. -/
+theorem exists_deformation [FiniteDimensional ℝ V] {K : Set (Circle × Metric.sphere (0 : V) 1)}
+    (hK : IsClosed K) [ConnectedSpace K] (h : IsCircleLike (toCircle K)) (ξ : C(Circle, K))
+    (hξ : ((toCircle K).comp ξ).Homotopic (ContinuousMap.id Circle)) :
+    ∃ h : C(I × suspension K, suspension K), (∀ b, h (0, b) = b) ∧
+      ∀ b, (h (1, b) : Circle × (V × ℝ)).2 = (0, 1) := by
+  obtain ⟨G, Ψ, hG, hΨ₀, hΨ₁, hΨ⟩ := h.exists_fibrewise ξ hξ
+    (family (a := lowerApex K) (b := upperApex K) (toCircle K) (coneCylinder K)
+      (coneCylinder K).continuous (coneCylinder_zero K) (coneCylinder_one K)) fun _ => rfl
+  exact exists_deformation_of_motion hK G Ψ hG
+    (fun k s => congrArg (fun q => run q s) (hΨ₀ k)) hΨ₁ hΨ
 
 /-! ## 4. The theorem -/
 

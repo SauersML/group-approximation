@@ -138,13 +138,13 @@ def transpose {p : Path y y} (κ : Path p p) : Path (constAt y) (constAt y) wher
   target' := PathsOver.ext p.target fun u => (κ u).target
 
 /-- The loop `ℓ` for `x`, and constant loops for the `y_s`. -/
-def letters (ℓ : Path y y) : Option S → Path y y
+def circleLetters (ℓ : Path y y) : Option S → Path y y
   | none => ℓ
   | some _ => Path.refl y
 
 /-- The loop `ℓ` stays, and the constant loop of `y_s` moves around the sphere `e s`. -/
 def moves (ℓ : Path y y) (e : S → Path (Path.refl y) (Path.refl y)) :
-    ∀ o : Option S, Path (letters ℓ o) (letters ℓ o)
+    ∀ o : Option S, Path (circleLetters ℓ o) (circleLetters ℓ o)
   | none => Path.refl ℓ
   | some s => e s
 
@@ -204,7 +204,7 @@ theorem exists_sphere_of_mem
 theorem exists_disc (ℓ : Path y y) (e : S → Path (Path.refl y) (Path.refl y))
     (w : List (Option S × Bool)) (E : Path (Path.refl y) (Path.refl y))
     (h : loopClass (wordPath (fun o => transpose (moves ℓ e o)) w) = loopClass (transpose E)) :
-    ∃ D : Path (wordPath (letters (S := S) ℓ) w) (Path.refl y),
+    ∃ D : Path (wordPath (circleLetters (S := S) ℓ) w) (Path.refl y),
       ((wordHomotopy (moves ℓ e) w).trans D).Homotopic (D.trans E) := by
   let G : Option S → Path (constAt y) (constAt y) := fun o => transpose (moves ℓ e o)
   obtain ⟨H⟩ : (wordPath G w).Homotopic (transpose E) := homotopic_of_loopClass_eq h
@@ -227,14 +227,14 @@ theorem exists_disc (ℓ : Path y y) (e : S → Path (Path.refl y) (Path.refl y)
       source' := congrArg (fun q => run q x.2) (Path.Homotopy.source H x.1)
       target' := congrArg (fun q => run q x.2) (Path.Homotopy.target H x.1) }
   let F : C(I × I, Path y y) := ⟨P, Path.continuous_uncurry_iff.mp hc⟩
-  let D : Path (wordPath (letters (S := S) ℓ) w) (Path.refl y) :=
+  let D : Path (wordPath (circleLetters (S := S) ℓ) w) (Path.refl y) :=
     { toFun := fun v => F (v, 0)
       continuous_toFun := F.continuous.comp (continuous_id.prodMk continuous_const)
       source' := Path.ext (funext fun t => (h₀ t 0).trans
         (congrArg (fun q : Path y y => q t) (wordHomotopy (moves ℓ e) w).source))
       target' := Path.ext (funext fun t => (h₁ t 0).trans
         (congrArg (fun q : Path y y => q t) E.source)) }
-  refine ⟨D, homotopic_square (wordHomotopy (moves ℓ e) w) D D E F
+  refine ⟨D, homotopic_around_square (wordHomotopy (moves ℓ e) w) D D E F
     (fun u => Path.ext (funext fun t => h₀ t u)) (fun u => Path.ext (funext fun t => h₁ t u))
     (fun _ => rfl) fun v => Path.ext (funext fun t => ?_)⟩
   exact (H (v, t)).2.2.trans (H (v, t)).2.1.symm
@@ -259,8 +259,8 @@ theorem quotient_conj {P : Type} [TopologicalSpace P] {w c : P}
 
 /-- **Two maps with the same loops, constant on the `y_s`, are homotopic.** -/
 theorem homotopic_out_of_twisted (hrel : IsTwisted rel) (ℓ : Path y y)
-    (d d' : ∀ r, Path (wordPath (letters (S := S) ℓ) (rel r)) (Path.refl y)) :
-    (PC.out (letters (S := S) ℓ) d).Homotopic (PC.out (letters (S := S) ℓ) d') := by
+    (d d' : ∀ r, Path (wordPath (circleLetters (S := S) ℓ) (rel r)) (Path.refl y)) :
+    (PC.out (circleLetters (S := S) ℓ) d).Homotopic (PC.out (circleLetters (S := S) ℓ) d') := by
   -- spheres `e s` for which the word `rel r` is the difference of the two discs of `r`
   obtain ⟨c, hc, -⟩ := hrel _ (nullLoops (constAt y)) (nullLoops_comm (constAt y))
     (loopClass (transpose (Path.refl ℓ)))
@@ -274,8 +274,8 @@ theorem homotopic_out_of_twisted (hrel : IsTwisted rel) (ℓ : Path y y)
     rcases o with _ | s
     · rfl
     · exact (he s).symm
-  refine PC.homotopic_out (g := letters (S := S) ℓ) (g' := letters (S := S) ℓ) (moves ℓ e)
-    fun r => ?_
+  refine PC.homotopic_out (g := circleLetters (S := S) ℓ) (g' := circleLetters (S := S) ℓ)
+    (moves ℓ e) fun r => ?_
   obtain ⟨D, hD⟩ := exists_disc ℓ e (rel r) ((d' r).symm.trans (d r))
     ((wordValue_loopClass (fun o => transpose (moves ℓ e o)) (rel r)).symm.trans
       ((congrArg (fun k => wordValue k (rel r)) hc').symm.trans (hc r)))
@@ -385,18 +385,19 @@ theorem exists_circle_map {Y : Type} [TopologicalSpace Y] {y : Y} (ℓ : Path y 
 /-- There is a map to the circle that winds once on `x`. -/
 theorem exists_isWinding (hrel : IsTwisted rel) : ∃ f₀ : C(PC rel, Circle), IsWinding f₀ := by
   let c : Path (1 : Circle) 1 := ⟨around, around_zero, around_one⟩
-  have h : ∀ r, (wordPath (letters (S := S) c) (rel r)).Homotopic (Path.refl 1) := by
+  have h : ∀ r, (wordPath (circleLetters (S := S) c) (rel r)).Homotopic (Path.refl 1) := by
     intro r
-    have h₁ : (fun o => loopClass (letters (S := S) c o)) = withLetter (loopClass c)
+    have h₁ : (fun o => loopClass (circleLetters (S := S) c o)) = withLetter (loopClass c)
         fun _ : S => (1 : (⊥ : Subgroup (FundamentalGroup Circle 1)ᵐᵒᵖ)) := by
       funext o
       rcases o with _ | s
       · rfl
       · rfl
-    exact homotopic_of_loopClass_eq ((wordValue_loopClass (letters (S := S) c) (rel r)).symm.trans
-      ((congrArg (fun k => wordValue k (rel r)) h₁).trans
-        (wordValue_one_of_twisted hrel ⊥ (loopClass c) r)))
-  exact ⟨PC.out (letters (S := S) c) fun r => pathOfHomotopy (Classical.choice (h r)),
+    exact homotopic_of_loopClass_eq
+      ((wordValue_loopClass (circleLetters (S := S) c) (rel r)).symm.trans
+        ((congrArg (fun k => wordValue k (rel r)) h₁).trans
+          (wordValue_one_of_twisted hrel ⊥ (loopClass c) r)))
+  exact ⟨PC.out (circleLetters (S := S) c) fun r => pathOfHomotopy (Classical.choice (h r)),
     fun _ => rfl, fun _ _ => rfl⟩
 
 /-! ## 4. The theorem -/
@@ -426,15 +427,15 @@ theorem isCircleLike_complex (hrel : IsTwisted rel) {f₀ : C(PC rel, Circle)}
         continuous_toFun := (map_continuous H).comp (continuous_id.prodMk continuous_const)
         source' := H.apply_zero _
         target' := (H.apply_one _).trans hf.map_pt }
-    have hs := homotopic_square ((g (some s)).map (proj a b).continuous) C C (Path.refl 1) F
+    have hs := homotopic_around_square ((g (some s)).map (proj a b).continuous) C C (Path.refl 1) F
       (fun t => H.apply_zero _) (fun t => (H.apply_one _).trans (hf.2 s t))
       (fun v => congrArg (fun z => H (v, z)) (PC.loop rel (some s)).source)
       fun v => congrArg (fun z => H (v, z)) (PC.loop rel (some s)).target
     exact (homotopic_of_trans hs).trans (homotopic_out_and_back C)
-  let κ : ∀ o, Path (g o) (letters (S := S) (g none) o) := fun o => match o with
+  let κ : ∀ o, Path (g o) (circleLetters (S := S) (g none) o) := fun o => match o with
     | none => Path.refl (g none)
     | some s => pathOfHomotopy (Classical.choice (homotopic_refl_of_twisted hrel g hg d s))
-  have h₁ : (PC.out g d).Homotopic (PC.out (letters (S := S) (g none))
+  have h₁ : (PC.out g d).Homotopic (PC.out (circleLetters (S := S) (g none))
       fun r => (wordHomotopy κ (rel r)).symm.trans (d r)) :=
     PC.homotopic_out κ fun r => homotopic_there_and_back (wordHomotopy κ (rel r)) (d r)
   obtain ⟨G, hG⟩ := exists_circle_map (g none)
@@ -442,14 +443,14 @@ theorem isCircleLike_complex (hrel : IsTwisted rel) {f₀ : C(PC rel, Circle)}
     rw [← around_zero, hG]
     exact (g none).source
   have hpt : (G.comp f₀) (PC.pt rel) = q := (congrArg G hf.map_pt).trans hG₀
-  have hG₁ : ∀ o t, (G.comp f₀) (PC.loop rel o t) = letters (S := S) (g none) o t := by
+  have hG₁ : ∀ o t, (G.comp f₀) (PC.loop rel o t) = circleLetters (S := S) (g none) o t := by
     rintro (_ | s) t
     · exact (congrArg G (hf.1 t)).trans (hG t)
     · exact (congrArg G (hf.2 s t)).trans hG₀
-  let d' : ∀ r, Path (wordPath (letters (S := S) (g none)) (rel r)) (Path.refl q) := fun r =>
+  let d' : ∀ r, Path (wordPath (circleLetters (S := S) (g none)) (rel r)) (Path.refl q) := fun r =>
     imagePath (G.comp f₀) (PC.disc rel r)
       (fun t => wordPath_map (f := fun x => (G.comp f₀) x) hpt hG₁ (rel r) t) fun _ => hpt
-  have h₂ : G.comp f₀ = PC.out (letters (S := S) (g none)) d' :=
+  have h₂ : G.comp f₀ = PC.out (circleLetters (S := S) (g none)) d' :=
     PC.hom_ext hpt hG₁ fun _ _ _ => rfl
   exact ⟨G, (homotopic_of_eq hΦ').trans (h₁.trans
     ((homotopic_out_of_twisted hrel (g none) _ d').trans (homotopic_of_eq h₂.symm)))⟩

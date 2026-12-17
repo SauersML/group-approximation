@@ -14,7 +14,7 @@ from `a β` to `b β`.  This file needs no fibration theorem, because all homoto
   to a loop over one point of `B`.
 * `loopClass_comm`: two such loops commute.  Indeed the loops over one point are loops in a space of
   paths, and there the fundamental group is commutative.
-* `homotopic_square`: a square gives a homotopy between the two ways around it.
+* `homotopic_around_square`: a square gives a homotopy between the two ways around it.
 -/
 
 set_option backward.defeqAttrib.useBackward true
@@ -31,7 +31,7 @@ noncomputable section
 /-! ## 1. Squares and commuting loops -/
 
 /-- The two ways around a square are homotopic. -/
-theorem homotopic_square {P : Type} [TopologicalSpace P] {p p' q q' : P} (X : Path p q)
+theorem homotopic_around_square {P : Type} [TopologicalSpace P] {p p' q q' : P} (X : Path p q)
     (C' : Path q q') (C : Path p p') (X' : Path p' q') (F : C(I × I, P)) (h₀ : ∀ t, F (0, t) = X t)
     (h₁ : ∀ t, F (1, t) = X' t) (h₂ : ∀ v, F (v, 0) = C v) (h₃ : ∀ v, F (v, 1) = C' v) :
     (X.trans C').Homotopic (C.trans X') := by
@@ -312,7 +312,7 @@ theorem exists_loop_of_null (ℓ : Path (fibre β p) (fibre β p))
       source' := rfl
       target' := (h₁ 1).symm }
   have hs : (ℓ.trans δ).Homotopic (δ.trans q') :=
-    homotopic_square ℓ δ δ q' F h₀ (fun _ => rfl) (fun _ => rfl) fun v => (h₁ v).symm
+    homotopic_around_square ℓ δ δ q' F h₀ (fun _ => rfl) (fun _ => rfl) fun v => (h₁ v).symm
   have hδ : ∀ v, proj a b (δ v) = β := fun v => (hF v 0).trans (Path.Homotopy.source H v)
   have hq' : ∀ t, proj a b (q' t) = β := fun t =>
     (hF 1 t).trans (ContinuousMap.HomotopyWith.apply_one H t)
