@@ -81,7 +81,8 @@ theorem sum_window_le (hd : 3 ≤ d) (hN : IsNet P N) (hK : IsCompact K) (hKc : 
   have hw : ∀ x : ℤ × EuclideanSpace ℝ (Fin d), ∃ (p : EuclideanSpace ℝ (Fin d) → ℝ)
       (κ : EuclideanSpace ℝ (Fin d) → ℕ), FullCells (placeNet N k x)
         (fun a ↦ cubeIndex (2 ^ a * (φ * (c₁ * 2 ^ (-(i : ℤ))) * 2 ^ x.1))) (fun a ↦ ((2 : ℝ) ^ a) ^ (d - 1)) A p κ :=
-    fun x ↦ exists_fullCells _ _ (fun a b hab y z h ↦ cubeIndex_mono hab h) _ (by
+    fun x ↦ exists_fullCells (placeNet N k x) (fun a ↦ cubeIndex (2 ^ a * (φ * (c₁ * 2 ^ (-(i : ℤ))) * 2 ^ x.1)))
+      (fun a b hab y z h ↦ cubeIndex_mono hab h) (fun a ↦ ((2 : ℝ) ^ a) ^ (d - 1)) (by
       change ((2 : ℝ) ^ 0) ^ (d - 1) = 1
       rw [pow_zero, one_pow]) (fun a ↦ pow_pos (pow_pos two_pos a) _) A
   choose p κ hp using hw
@@ -146,7 +147,7 @@ theorem sum_window_le (hd : 3 ≤ d) (hN : IsNet P N) (hK : IsCompact K) (hKc : 
       have g6 := mul_le_mul_of_nonneg_right hS2.le (mul_nonneg hφi.le hX.le)
       have g7 : φ * (c₁ * 2 ^ (-(i : ℤ))) * (φ⁻¹ * 2 ^ x.1) = φ * φ⁻¹ * (c₁ * 2 ^ (-(i : ℤ)) * 2 ^ x.1) := by ring
       rw [g7, mul_inv_cancel₀ hφ.ne', one_mul] at g6
-      linarith
+      exact g6.trans (le_of_eq (by ring))
     refine (mul_le_mul h3 h2 (Nat.cast_nonneg _) (by positivity)).trans (le_of_eq ?_)
     rw [← hφd]
     ring
@@ -185,7 +186,7 @@ theorem sum_window_le (hd : 3 ≤ d) (hN : IsNet P N) (hK : IsCompact K) (hKc : 
         have g7 : (2 : ℝ) ^ i ≤ (2 ^ i) ^ (d - 1) :=
           le_self_pow₀ (one_le_pow₀ (by norm_num)) (Nat.sub_pos_of_lt (lt_of_lt_of_le (by norm_num) hd)).ne'
         have g8 : c₁⁻¹ * 2 ^ i ≤ 2 ^ (B₀ + i * (d - 1) + v) := by
-          have g9 : c₁⁻¹ ≤ 2 ^ B₀ := by linarith
+          have g9 : c₁⁻¹ ≤ 2 ^ B₀ := (le_add_of_nonneg_left hC0).trans hB
           have g10 : c₁⁻¹ * 2 ^ i ≤ 2 ^ B₀ * (2 ^ i) ^ (d - 1) := mul_le_mul g9 g7 (by positivity) (by positivity)
           rw [h2b]
           exact g10.trans (le_mul_of_one_le_right (by positivity) g6)
@@ -194,11 +195,11 @@ theorem sum_window_le (hd : 3 ≤ d) (hN : IsNet P N) (hK : IsCompact K) (hKc : 
         rwa [inv_mul_cancel₀ hH.ne'] at g9)
       (by
         rw [hHi, h2b, mul_pow]
-        have g6 : 16 * 16 ^ d * 2 ^ (d - 1) * (c₁⁻¹) ^ (d - 1) ≤ 2 ^ B₀ := by linarith
+        have g6 : 16 * 16 ^ d * 2 ^ (d - 1) * (c₁⁻¹) ^ (d - 1) ≤ 2 ^ B₀ :=
+          (le_add_of_nonneg_right hc0).trans hB
         have g7 := mul_le_mul_of_nonneg_right g6 (by positivity : (0 : ℝ) ≤ (2 ^ i) ^ (d - 1) * 2 ^ v)
-        linarith) hEm hEG
-      (fun x hx ↦ subset_biUnion_of_mem (u := fun x : ℤ × EuclideanSpace ℝ (Fin d) ↦
-        G ∩ closedBall x.2 (17 * 2 ^ x.1)) (Finset.mem_coe.2 (hFv x hx)))
+        linarith only [g7]) hEm hEG
+      (fun x hx y hy ↦ mem_iUnion₂.2 ⟨x, hFv x hx, hy⟩)
     refine h1.trans (le_of_eq ?_)
     have h3 : ((d - 1 : ℕ) : ℝ) = d - 1 := by rw [Nat.cast_sub hd1, Nat.cast_one]
     rw [Nat.cast_add, Nat.cast_add, Nat.cast_mul, h3]
@@ -239,15 +240,17 @@ theorem sum_window_le (hd : 3 ≤ d) (hN : IsNet P N) (hK : IsCompact K) (hKc : 
   have h1 : (0 : ℝ) ≤ 8 * countConst d * (φ ^ d)⁻¹ := by positivity
   have h2 : (0 : ℝ) ≤ 2 * overlap d * (2 * B₀ + 2 * d + 2) * (1 + i) := by positivity
   refine (mul_le_mul_of_nonneg_left (hsum.trans (mul_le_mul_of_nonneg_left g5 h2)) h1).trans ?_
-  have h3 : (windowConst d B₀ : ℝ) = 8 * countConst d * (2 * overlap d) * (2 * B₀ + 2 * d + 2) *
-      (2 * Besicovitch.multiplicity (EuclideanSpace ℝ (Fin d))) := by
+  have h3 : (windowConst d B₀ : ℝ) = 32 * countConst d * overlap d * (2 * B₀ + 2 * d + 2) *
+      Besicovitch.multiplicity (EuclideanSpace ℝ (Fin d)) := by
     unfold windowConst
     push_cast
     ring
   have h4 : windowConst d B₀ * (1 + i) * (φ ^ d)⁻¹ * (η / (windowConst d B₀ * (1 + i) * (φ ^ d)⁻¹ + 1)) ≤ η := by
     rw [mul_div_assoc', div_le_iff₀ (by linarith)]
-    linarith
+    refine (le_of_eq (mul_comm _ η)).trans (mul_le_mul_of_nonneg_left ?_ hη.le)
+    exact le_add_of_nonneg_right zero_le_one
   refine le_trans (le_of_eq ?_) (add_le_add le_rfl h4)
+  generalize η / (windowConst d B₀ * (1 + i) * (φ ^ d)⁻¹ + 1) = ε
   rw [h3]
   ring
 
@@ -281,7 +284,10 @@ theorem sum_roadBoxes_le (hd : 3 ≤ d) (hN : IsNet P N) (hK : IsCompact K) (hKc
     have h6 : 1 / (64 * d * (d + 1)) ≤ (1 / 8 : ℝ) := by
       refine one_div_le_one_div_of_le (by norm_num) ?_
       nlinarith
-    linarith
+    have h7 : c₁ ≤ 1 / 8 := hc1.trans h6
+    have h8 : 2 * (2 : ℝ) ^ (-(k : ℤ)) ≤ 2 * c₁ := hS1.trans h5
+    have h9 : (1 / 4 : ℝ) ≤ 2 ^ (-(k : ℤ)) := h3.symm.le.trans h2
+    linarith only [h7, h8, h9]
   have hk1 : 1 ≤ k := le_trans (by norm_num) hk3
   have hk3' : (3 : ℤ) ≤ k := by exact_mod_cast hk3
   have hk0 : (0 : ℤ) < k := by linarith

@@ -45,7 +45,7 @@ variable {S S' : Finset (Sym2 (EuclideanSpace ℝ (Fin d)))} {a b c : EuclideanS
 #report in theorem HasWay.edge (h : s(a, b) ∈ S) : HasWay S a b (dist a b) := by
   by_cases hab : a = b
   · subst hab
-    rw [dist_self]
+    rw [_root_.dist_self]
     exact HasWay.refl S _
   · refine ⟨Walk.cons ((fromEdgeSet_adj _).2 ⟨Finset.mem_coe.2 h, hab⟩) Walk.nil, ?_⟩
     rw [Walk.edges_cons, Walk.edges_nil, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero, edgeLength_mk]
@@ -102,7 +102,7 @@ theorem hasWay_chain (S : Finset (Sym2 (EuclideanSpace ℝ (Fin d)))) {a u : Euc
         exact (abs_le.1 h9).1
       have h10 : 0 ≤ 10 * K ^ 2 * θ ^ 2 * H * (25 / 32) ^ I := by positivity
       refine (HasWay.edge hend).le ?_
-      rw [dist_comm, dist_eq_norm]
+      rw [_root_.dist_comm, dist_eq_norm]
       linarith
     | of_succ k hk ih =>
       obtain ⟨t, g, h1, h2, -, h4⟩ := hZ k hk.le
