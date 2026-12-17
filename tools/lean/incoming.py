@@ -6,8 +6,9 @@
   incoming.py wait LANE   sleeps until the log for the newest files of LANE is there, or a refusal, prints it and ends (no loop)
   incoming.py news        the same for everything new of all lanes
 Nobody else pushes lanes, so many authors at the same time cost no more git than one.
-A push never takes a file away unless the job names it with `drop`. A newer push takes the place of one that has not been built yet."""
-import fcntl, fnmatch, importlib.util, io, json, os, re, shlex, subprocess, sys, tempfile, time, zipfile
+A push never takes a file away unless the job names it with `drop`. A newer push takes the place of one that has not been built yet,
+and the lane keeps the time of its first push without an answer (incoming/SINCE): repairing early costs no lane its place."""
+import calendar, fcntl, fnmatch, importlib.util, io, json, os, re, shlex, subprocess, sys, tempfile, time, zipfile
 from pathlib import Path
 from work import CHECKS as D, G, HERE, JOBS, LOCK, M, R, REPO, SET, TRAILER, git
 MOST = 12   # machines at once; all repositories of the account share twenty
@@ -47,6 +48,17 @@ def held(change=None, name="held"):
     return h
 def note(lane):
     held(lambda h: h.pop(lane, None), "refused"); held(lambda h: h.update({lane: {"at": time.time(), **({"REPLACE": "1"} if os.environ.get("REPLACE") else {})}})); serve_soon()
+
+def since(lanes=(), answered=None, at=None):
+    """{lane: time of its first push that has no log yet}. lanes are being pushed now; a log for `answered` has come, and files pushed at `at` still wait."""
+    def change(h):
+        for l in lanes: h.setdefault(l, int(time.time()))
+        if answered: h.pop(answered, None)
+        if answered and at: h[answered] = at
+    return held(change, "since")
+def pushed(check):
+    """The time in the first line of a check.txt."""
+    m = re.match(rb"# [a-z0-9-]+, (\d{4}-\d\d-\d\dT\d\d:\d\dZ): ", check); return calendar.timegm(time.strptime(m[1].decode(), "%Y-%m-%dT%H:%MZ")) if m else int(time.time())
 
 def job(lane):
     """(files, list of the modules to build, message, files to take out) from the job of the lane; only local files are read."""
@@ -119,7 +131,8 @@ def blobs(files, cwd):
 
 def commit(lanes):
     """One commit and one push for {lane: (put, gone, msg, new, remarks)}. Returns the commit, or what git or a hook says against it."""
-    ids = blobs({k: v for x in lanes.values() for k, v in x[0].items()}, R)
+    wait = "# Lanes that wait for their log, and since when. The first push without an answer counts, a newer one does not move it.\n" + "".join(f"{l} {time.strftime('%Y-%m-%dT%H:%MZ', time.gmtime(t))}\n" for l, t in sorted(since([l for l, x in lanes.items() if x[3]]).items(), key=lambda x: x[1]))
+    ids = blobs({"incoming/SINCE": wait.encode(), **{k: v for x in lanes.values() for k, v in x[0].items()}}, R)
     what = [f"incoming/{l}, {'not built yet' if x[3] else 'files taken out'}: {x[2]}" for l, x in lanes.items()]; head = what[0] if len(what) == 1 else "incoming: " + ", ".join(lanes)
     text = f"{head} [skip ci]\n\n" + ("" if len(what) == 1 else "\n".join(what) + "\n\n") + "".join(f"Agent: {l}\n" for l in lanes) + TRAILER
     with open(LOCK, "w") as lock:
@@ -190,6 +203,7 @@ def take(lane, text, run, T):
     B, t = text.split("\n", 1)[0][4:], re.search(rf"\nfolder incoming/{lane}, state (\w+)\n", text)[1]
     text = text.replace(f", state {t}\n", f", state {t}\nchecked on main {B}, run {run}\n", 1); os.makedirs(D + "/built", exist_ok=True); open(f"{D}/built/{lane}-{t[:9]}.txt", "w").write(text)
     if t != T.get(lane) and built(lane, T.get(lane)): return   # an older state that took longer
+    since(answered=lane, at=pushed(texts([f"incoming/{lane}/check.txt"])[0]) if T.get(lane) not in (None, t) else None)
     open(f"{D}/logs/{lane}.new", "w").write(text); os.replace(f"{D}/logs/{lane}.new", f"{D}/logs/{lane}.txt")
     news(f"incoming/{lane}: " + " ".join(text.split("\n")[1:4]) + ("" if t == T.get(lane) else "  (a newer state is on main)"))
 
@@ -218,7 +232,7 @@ def machines(want, first):
         j = gh("api", f"repos/{REPO[1]}/actions/runs/{r['databaseId']}/jobs?per_page=100", "-q", '.jobs[]|select(.status!="completed")|.name')
         if j is None: return
         busy += j.split() or ["?"]
-    rank = lambda x: next((i for i, p in enumerate(first) if fnmatch.fnmatch(x, p)), len(first)); n = min(MOST, len(want)) - len(busy)
+    old = since(); rank = lambda x: (next((i for i, p in enumerate(first) if any(fnmatch.fnmatch(x, q) for q in p.split())), len(first)), old.get(x, time.time())); n = min(MOST, len(want)) - len(busy)
     go = [x for x in sorted(want, key=rank) if x not in busy][:max(n, 0)]
     if go and gh("workflow", "run", "lean-lanes.yml", *REPO, "-f", "lanes=" + json.dumps(go)) is not None: print(time.strftime("%T"), "machines started for", *go, "| there were", *busy, flush=True)
 

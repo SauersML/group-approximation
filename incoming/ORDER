@@ -1,17 +1,6 @@
-# Which lanes are built first, one name or pattern in a line. All others come after them. Read again for every build.
+# Which lanes are built first. All names and patterns in one line count the same; the lane that waits longest goes first
+# there (see SINCE). Whatever fits no line comes after them. Read again for every build.
 # What closes a proof:
-treeable
-ising-spins
-rank
-treeable-*
-stroke
-berg-ae
-# The frames, on which many files stand, and the large lane of the Ising model:
-*-frame
-ising-t2
-ising-*
-single-imports
-audit-*
-loops-*
-taut-*
-grow-*
+treeable ising-spins rank treeable-*
+# The frames, on which many files stand, and what has waited longest without any log:
+*-frame ising-torus ising-t2
