@@ -10,11 +10,11 @@ This census records source assignments for individual **sentences**, not just nu
 | --- | --- |
 | `ledger` | 528 |
 | `formalized` | 202 |
-| `partial` | 41 |
+| `partial` | 43 |
 | `definition` | 31 |
 | `structural` | 30 |
 | `attribution` | 12 |
-| `open` | 5 |
+| `open` | 3 |
 | **total** | **849** |
 
 Completely formalized or definitional: **761/849** (89.6%).
@@ -39,10 +39,10 @@ A sentence under a single-row ledger anchor inherits that forced row.  A sentenc
   * PROVED: the semantic equivalence by corona extraction and diagonal construction (declaration landed in Full/, pending first green build)
 * **`partial`**, line 1371 --- There is one fixed finitely presented non-MF group $U$ for which membership in $\operatorname{Res}_{\mathrm{MF}}(U)$ is undecidable.
   * PROVED: for any operator-MF countable right factor A, membership of a right-factor word in the MF residual of E*A is equivalent to triviality in A, and E*A is finitely presented and non-MF when E is.  NOT PROVED: that some such A has undecidable word problem -- Kharlampovich's group is an external input the corpus deliberately does not assert (see the module docstring)
-* **`open`**, line 1376 --- Let $A$ be Kharlampovich's finitely presented solvable group of derived length three with undecidable word problem \cite{Kharlampovich}.
-  * Kharlampovich's finitely presented solvable group with undecidable word problem; lane NN03b (work orders WO-NN03b-1..5) in progress
-* **`open`**, line 1376 --- It is amenable, so $\Cred(A)$ is quasidiagonal~\cite{TWW} and embeds in a norm matrix corona, and $A$ is MF\@.
-  * quasidiagonality of the reduced C*-algebra of an amenable group (Tikuisis-White-Winter); work orders WO-NN03c-1/2 in progress
+* **`partial`**, line 1376 --- Let $A$ be Kharlampovich's finitely presented solvable group of derived length three with undecidable word problem \cite{Kharlampovich}.
+  * PROVED: the group G(M) of a Minsky machine (Kharlampovich's construction, in the form of Kharlampovich--Myasnikov--Sapir, p = 2) is solvable; the proof gives derived length at most three (`KMS.isSolvable_of_conj_x_commute`).  Equivalent configurations of M have equal elements in G(M) (`KMS.configElem_eq_of_equiv`).  NOT PROVED: that the derived length is exactly three, and the converse direction, that equal elements come from equivalent configurations, which undecidability of the word problem needs.  For it the model group is defined (`Kharlampovich/Backward`), but not yet that the relators of G(M) act trivially on it
+* **`partial`**, line 1376 --- It is amenable, so $\Cred(A)$ is quasidiagonal~\cite{TWW} and embeds in a norm matrix corona, and $A$ is MF\@.
+  * PROVED: G(M) is amenable.  NOT PROVED: quasidiagonality of the reduced C*-algebra of an amenable group (Tikuisis-White-Winter; `TikuisisWhiteWinterCoreInput` is an assumption in the library), and with it that G(M) is MF
 * **`partial`**, line 1393 --- Indeed the forward implication follows by applying $\pi_A$, and the reverse implication is trivial. The inclusion of words in the $A$ factor is computable, so a radical-membership algorithm for $U$ would decide the word problem of $A$.
   * PROVED: both implications of the displayed equivalence, forward by the retraction and reverse by `simp`.  NOT PROVED: that the inclusion of words in the A factor is computable, and the resulting reduction of A's word problem to radical membership in U
 * **`partial`**, line 1966 --- For every finite group $K$, every homomorphism from $W_K$ to a norm matrix corona factors uniquely through $\Phi_K$.
