@@ -6263,6 +6263,7 @@ import GroupApproximation.HopfDegreeOne.Tietze
 import GroupApproximation.HopfDegreeOne.Triangulate
 import GroupApproximation.Ising.Contours
 import GroupApproximation.Ising.Grid
+import GroupApproximation.Ising.Typical
 import GroupApproximation.Ising.TypicalCells
 import GroupApproximation.JewettKrieger.Action
 import GroupApproximation.JewettKrieger.Averages
