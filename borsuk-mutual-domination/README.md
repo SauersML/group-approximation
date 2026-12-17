@@ -125,7 +125,8 @@ more than half of the formal proof, about 8,300 of 15,100 lines.
 - **What is added here:** the group `U`, the step from groups to spaces without finite classifying spaces, dimension two, and the formal
   proof. No earlier answer to Borsuk's or to Moron's question was found. MathSciNet and Google Scholar were not searched, MathOverflow and
   zbMATH only in part.
- Borsuk's book, the lists of 1981 and 2007, the papers of West, Stewart, Berstein and Ganea, Gowers, Kwasik, Tyrer Jones, Meier (1982),
+
+Borsuk's book, the lists of 1981 and 2007, the papers of West, Stewart, Berstein and Ganea, Gowers, Kwasik, Tyrer Jones, Meier (1982),
 Baumslag and Miller, Krstić and McCool, and Hartman and Mycielski, and Kołodziejczyk's of 1996, 2005 and 2016 were not opened; they are
 cited after abstracts, reviews or papers that quote them. We claim no approval by anybody cited here.
 

@@ -45,7 +45,7 @@ sources:
           found the argument and wrote the Lean proof, the metadata and all text, directed by Sauers
     note: >-
       The written proof, of 16 December 2026, is papers/mutual-domination/mutual-domination.pdf in
-      https://github.com/SauersML/group-approximation, commit e7efcfe7952. The pair of groups is the same
+      https://github.com/SauersML/group-approximation, commit d1439929116. The pair of groups is the same
       there; the step from groups to complexes uses the homology of the kernels, where the formal proof
       writes the maps down on loops and discs. The written proof has further theorems, which are not
       claimed here. The literature search of 16 December 2026 covered arXiv, the papers that cite
@@ -352,7 +352,8 @@ status:
     group, and so not a homotopy equivalence; and the answer yes to Moron's question, again in dimension at
     most two. The second and the fourth follow from the first.
     Nothing is assumed. That dimension two is the smallest possible is quoted and not proved.
-    The number of the build of this version is not recorded here yet.
+    The Lean code was built with Lean and Mathlib 4.37.0 and checked a second time by Lean's kernel in
+    commit 8be773185, run 49978870506 of GitHub Actions; after it only texts changed.
     Many modules in Construction and Groups are shared with the package hopf-degree-one of the same
     repository or adapted from it.
   sorry_count: 0
