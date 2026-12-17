@@ -631,7 +631,10 @@ theorem staysValley : StaysValley := by
 
 /-! ### The height -/
 
-theorem valley_height (x : V) : Valley c fun h : V → ℤ ↦ (h x : ℝ) where
+/-- A function of the height at one site.  Its increments may shrink, but not too fast. -/
+theorem valley_site {φ : ℤ → ℝ}
+    (hφ : ∀ b, c * (φ b - φ (b - 2)) ≤ (1 + c) * (φ (b + 2) - φ b)) (x : V) :
+    Valley c fun h : V → ℤ ↦ φ (h x) where
   mixed_nonneg h y z a b h0 _ _ _ _ _ _ := by
     unfold mixed
     by_cases hz : x = z
@@ -649,14 +652,21 @@ theorem valley_height (x : V) : Valley c fun h : V → ℤ ↦ (h x : ℝ) where
     by_cases h0 : x = w
     · subst h0
       simp only [three_mid]
-      push_cast
-      linarith
+      have e1 : b + 1 + 1 = b + 2 := by ring
+      have e2 : b + 1 - 1 = b := by ring
+      have e3 : b - 1 + 1 = b := by ring
+      have e4 : b - 1 - 1 = b - 2 := by ring
+      rw [e1, e2, e3, e4]
+      exact sub_nonneg.2 (hφ b)
     · have k : ∀ ζ η ω ω' : ℤ, three h w 1 ζ η ω x = three h w 1 ζ η ω' x := fun ζ η ω ω' ↦ by
         unfold three
         rw [update_of_ne h0, update_of_ne h0]
       simp only [k (b + 1) (b + 1) (b + 1 + 1) (b + 1 - 1),
         k (b - 1) (b - 1) (b - 1 + 1) (b - 1 - 1)]
       exact le_of_eq (by ring)
+
+theorem valley_height (x : V) : Valley c fun h : V → ℤ ↦ (h x : ℝ) :=
+  valley_site (φ := fun u ↦ (u : ℝ)) (fun b ↦ by push_cast; linarith) x
 
 /-- After `n` rings the height at a site has grown by at most `n` beyond a bound that depends on the
 start. -/

@@ -5,9 +5,10 @@ import GroupApproximation.Growth.Exact.Valley
 
 The box has the sites `-N, ..., N`.  A function `u` of the heights is `Inside N` if it only depends
 on the heights in the box.  The end `e` has one neighbour `e + d` in the box, `d = 1` or `d = -1`.
-It moves like a site whose two neighbours are both `e + d`: it is set to the height of `e + d` plus
-one at a rate proportional to `1 + c`, and to this height minus one at a rate proportional to `c`.
-So in equilibrium the step at the end is a fair one and independent of the others.
+It is set to the height of `e + d` plus one at the rate `(1 + c) * s`, and to this height minus one
+at the rate `c * (1 - s)`, with a number `s` between `0` and `1`.  For `s = 1 / 2` it moves like a
+site whose two neighbours are both `e + d`.  In equilibrium the step at the end is independent of
+the others, and `s` is the probability that it goes up.
 
 `Valley.edge`: this move keeps both families of `Valley c`, for functions inside the box.  The
 heights beyond the end are free, so in the inequalities for the end itself they can be chosen as
@@ -30,10 +31,10 @@ def IsEnd (N e d : ℤ) : Prop :=
   e = -N ∧ d = 1 ∨ e = N ∧ d = -1
 
 /-- The move of the end `e`. -/
-def edge (c : ℝ) (e d : ℤ) (u : (ℤ → ℤ) → ℝ) (h : ℤ → ℤ) : ℝ :=
-  (1 + c) * u (update h e (h (e + d) + 1)) + c * u (update h e (h (e + d) - 1))
+def edge (c s : ℝ) (e d : ℤ) (u : (ℤ → ℤ) → ℝ) (h : ℤ → ℤ) : ℝ :=
+  (1 + c) * s * u (update h e (h (e + d) + 1)) + c * (1 - s) * u (update h e (h (e + d) - 1))
 
-variable {c : ℝ} {u : (ℤ → ℤ) → ℝ} {N e d : ℤ} {h : ℤ → ℤ} {w y z a b : ℤ}
+variable {c s : ℝ} {u : (ℤ → ℤ) → ℝ} {N e d : ℤ} {h : ℤ → ℤ} {w y z a b : ℤ}
 
 theorem long_int : Long ℤ := fun k h0 _ ↦ by
   have h1 : (0 : ℤ) < k := by exact_mod_cast h0
@@ -46,7 +47,8 @@ theorem IsEnd.dir (hE : IsEnd N e d) : d = 1 ∨ d = -1 := by
 /-! ### The terms with given heights -/
 
 theorem edge_terms {v p m : ℤ} (hv : h (e + d) = v) (hp : p = v + 1) (hm : m = v - 1) :
-    edge c e d u h = (1 + c) * u (update h e p) + c * u (update h e m) := by
+    edge c s e d u h =
+      (1 + c) * s * u (update h e p) + c * (1 - s) * u (update h e m) := by
   subst hv hp hm
   rfl
 
@@ -67,6 +69,15 @@ theorem skew_terms {s t s' t' : ℤ} (hs : s = b + 1) (ht : t = b + 2) (hs' : s'
   have e4 : b - 1 - 1 = t' := by omega
   unfold skew
   rw [e1, e2, e3, e4, ← hs, ← hs']
+
+theorem up_nonneg (hc : 0 ≤ c) (hs : 0 ≤ s ∧ s ≤ 1) : 0 ≤ (1 + c) * s :=
+  mul_nonneg (by linarith) hs.1
+
+theorem down_nonneg (hc : 0 ≤ c) (hs : 0 ≤ s ∧ s ≤ 1) : 0 ≤ c * (1 - s) :=
+  mul_nonneg hc (sub_nonneg.2 hs.2)
+
+theorem all_nonneg (hc : 0 ≤ c) (hs : 0 ≤ s ∧ s ≤ 1) : 0 ≤ (1 + c) * s + c * (1 - s) :=
+  add_nonneg (up_nonneg hc hs) (down_nonneg hc hs)
 
 /-! ### Outside the box -/
 
@@ -130,11 +141,11 @@ theorem Valley.skew_end (hu : Valley c u) (hI : Inside N u) (hE : IsEnd N (w - d
 /-! ### The mixed difference after a move of the end -/
 
 theorem mixed_edge_self (hE : IsEnd N e d) (z0 : z ≠ e) (z1 : z ≠ e + d) (e2 : h (e + d) = a) :
-    0 ≤ mixed h e z a b (edge c e d u) := by
+    0 ≤ mixed h e z a b (edge c s e d u) := by
   have hd := hE.dir
-  have m : ∀ α β : ℤ, edge c e d u (update (update h e α) z β) =
-      (1 + c) * u (update (update h e (a + 1)) z β) +
-        c * u (update (update h e (a - 1)) z β) := fun α β ↦ by
+  have m : ∀ α β : ℤ, edge c s e d u (update (update h e α) z β) =
+      (1 + c) * s * u (update (update h e (a + 1)) z β) +
+        c * (1 - s) * u (update (update h e (a - 1)) z β) := fun α β ↦ by
     rw [edge_terms ((pair_apply (by omega) z1.symm α β h).trans e2) rfl rfl,
       upd_comm z0 β (a + 1) (update h e α), upd_comm z0 β (a - 1) (update h e α), upd_idem,
       upd_idem]
@@ -142,16 +153,17 @@ theorem mixed_edge_self (hE : IsEnd N e d) (z0 : z ≠ e) (z1 : z ≠ e + d) (e2
   rw [m, m, m, m]
   exact le_of_eq (by ring)
 
-theorem Valley.mixed_edge_next (hu : Valley c u) (hc : 0 ≤ c) (hI : Inside N u)
+theorem Valley.mixed_edge_next (hu : Valley c u) (hc : 0 ≤ c) (hs : 0 ≤ s ∧ s ≤ 1)
+    (hI : Inside N u)
     (hE : IsEnd N e d) (z0 : z ≠ e) (z1 : z ≠ e + d) (z2 : -N ≤ z) (z3 : z ≤ N)
     (z4 : z ≠ e + d + d) (e1 : h e = a) (e2 : h (e + d + d) = a) (e3 : h (z - d) = b)
-    (e4 : h (z + d) = b) : 0 ≤ mixed h (e + d) z a b (edge c e d u) := by
+    (e4 : h (z + d) = b) : 0 ≤ mixed h (e + d) z a b (edge c s e d u) := by
   have hd := hE.dir
   have ed : e ≠ e + d := by omega
   have ev : ∀ α β p m : ℤ, p = α + 1 → m = α - 1 →
-      edge c e d u (update (update h (e + d) α) z β) =
-        (1 + c) * u (update (update (update h (e + d) α) e p) z β) +
-          c * u (update (update (update h (e + d) α) e m) z β) := fun α β p m hp hm ↦ by
+      edge c s e d u (update (update h (e + d) α) z β) =
+        (1 + c) * s * u (update (update (update h (e + d) α) e p) z β) +
+          c * (1 - s) * u (update (update (update h (e + d) α) e m) z β) := fun α β p m hp hm ↦ by
     rw [edge_terms (by rw [update_of_ne z1.symm, update_self]) hp hm,
       upd_comm z0 β p (update h (e + d) α), upd_comm z0 β m (update h (e + d) α)]
   have f : ∀ α β : ℤ, update (update (update h (e + d) α) e a) z β =
@@ -160,9 +172,9 @@ theorem Valley.mixed_edge_next (hu : Valley c u) (hc : 0 ≤ c) (hI : Inside N u
   have k : ∀ α : ℤ, 0 ≤ mixed (update h (e + d) α) e z α b u := fun α ↦
     hu.mixed_end hI hE (update_self _ _ _) z0 z1 z2 z3
       (by rw [update_of_ne (by omega)]; exact e3) (by rw [update_of_ne (by omega)]; exact e4)
-  have k1 := mul_nonneg (by linarith : 0 ≤ 1 + c) (k (a + 1))
-  have k2 := mul_nonneg hc (k (a - 1))
-  have m := mul_nonneg (by linarith : 0 ≤ 1 + 2 * c) (hu.mixed_dir (h := h) (y := e + d) (z := z)
+  have k1 := mul_nonneg (up_nonneg hc hs) (k (a + 1))
+  have k2 := mul_nonneg (down_nonneg hc hs) (k (a - 1))
+  have m := mul_nonneg (all_nonneg hc hs) (hu.mixed_dir (h := h) (y := e + d) (z := z)
     (a := a) (b := b) hd z1 z4 (by omega) (by rw [add_sub_cancel_right]; exact e1) e2 e3 e4)
   rw [mixed_terms (p := a + 2) (m := a) (by ring) (by ring) rfl rfl, f, f] at k1
   rw [mixed_terms (p := a) (m := a - 2) (by ring) (by ring) rfl rfl, f, f] at k2
@@ -172,35 +184,37 @@ theorem Valley.mixed_edge_next (hu : Valley c u) (hc : 0 ≤ c) (hI : Inside N u
     (by ring) (by ring), f, f, f, f]
   linarith
 
-theorem Valley.mixed_edge_far (hu : Valley c u) (hc : 0 ≤ c) (hE : IsEnd N e d) (y0 : y ≠ e)
+theorem Valley.mixed_edge_far (hu : Valley c u) (hc : 0 ≤ c) (hs : 0 ≤ s ∧ s ≤ 1)
+    (hE : IsEnd N e d) (y0 : y ≠ e)
     (y1 : y ≠ e + d) (y2 : -N ≤ y) (y3 : y ≤ N) (z0 : z ≠ e) (z1 : z ≠ e + d) (z2 : -N ≤ z)
     (z3 : z ≤ N) (h0 : z ≠ y) (h1 : z ≠ y + d) (h2 : y ≠ z + d) (e1 : h (y - d) = a)
     (e2 : h (y + d) = a) (e3 : h (z - d) = b) (e4 : h (z + d) = b) :
-    0 ≤ mixed h y z a b (edge c e d u) := by
+    0 ≤ mixed h y z a b (edge c s e d u) := by
   have hd := hE.dir
   unfold IsEnd at hE
-  have m : ∀ α β : ℤ, edge c e d u (update (update h y α) z β) =
-      (1 + c) * u (update (update (update h e (h (e + d) + 1)) y α) z β) +
-        c * u (update (update (update h e (h (e + d) - 1)) y α) z β) := fun α β ↦ by
+  have m : ∀ α β : ℤ, edge c s e d u (update (update h y α) z β) =
+      (1 + c) * s * u (update (update (update h e (h (e + d) + 1)) y α) z β) +
+        c * (1 - s) * u (update (update (update h e (h (e + d) - 1)) y α) z β) := fun α β ↦ by
     rw [edge_terms (pair_apply y1.symm z1.symm α β h) rfl rfl, upd_pull y0.symm z0.symm,
       upd_pull y0.symm z0.symm]
   have k : ∀ v : ℤ, 0 ≤ mixed (update h e v) y z a b u := fun v ↦
     hu.mixed_dir hd h0 h1 h2 (by rw [update_of_ne (by omega)]; exact e1)
       (by rw [update_of_ne (by omega)]; exact e2) (by rw [update_of_ne (by omega)]; exact e3)
       (by rw [update_of_ne (by omega)]; exact e4)
-  have k1 := mul_nonneg (by linarith : 0 ≤ 1 + c) (k (h (e + d) + 1))
-  have k2 := mul_nonneg hc (k (h (e + d) - 1))
+  have k1 := mul_nonneg (up_nonneg hc hs) (k (h (e + d) + 1))
+  have k2 := mul_nonneg (down_nonneg hc hs) (k (h (e + d) - 1))
   unfold mixed at k1 k2 ⊢
   rw [m, m, m, m]
   linarith
 
 /-- The case in which the first site is the end or its neighbour, and the case in which neither site
 is. -/
-theorem Valley.mixed_edge_half (hu : Valley c u) (hc : 0 ≤ c) (hI : Inside N u)
+theorem Valley.mixed_edge_half (hu : Valley c u) (hc : 0 ≤ c) (hs : 0 ≤ s ∧ s ≤ 1)
+    (hI : Inside N u)
     (hE : IsEnd N e d) (y2 : -N ≤ y) (y3 : y ≤ N) (z2 : -N ≤ z) (z3 : z ≤ N)
     (hz : (z ≠ e ∧ z ≠ e + d) ∨ y = e ∨ y = e + d) (h0 : z ≠ y) (h1 : z ≠ y + d) (h2 : y ≠ z + d)
     (e1 : h (y - d) = a) (e2 : h (y + d) = a) (e3 : h (z - d) = b) (e4 : h (z + d) = b) :
-    0 ≤ mixed h y z a b (edge c e d u) := by
+    0 ≤ mixed h y z a b (edge c s e d u) := by
   have hd := hE.dir
   by_cases y0 : y = e
   · subst y0
@@ -208,25 +222,27 @@ theorem Valley.mixed_edge_half (hu : Valley c u) (hc : 0 ≤ c) (hI : Inside N u
   by_cases y1 : y = e + d
   · subst y1
     rw [add_sub_cancel_right] at e1
-    exact hu.mixed_edge_next hc hI hE (by omega) h0 z2 z3 h1 e1 e2 e3 e4
+    exact hu.mixed_edge_next hc hs hI hE (by omega) h0 z2 z3 h1 e1 e2 e3 e4
   · have hz' : z ≠ e ∧ z ≠ e + d := by omega
-    exact hu.mixed_edge_far hc hE y0 y1 y2 y3 hz'.1 hz'.2 z2 z3 h0 h1 h2 e1 e2 e3 e4
+    exact hu.mixed_edge_far hc hs hE y0 y1 y2 y3 hz'.1 hz'.2 z2 z3 h0 h1 h2 e1 e2 e3 e4
 
-theorem Valley.mixed_edge (hu : Valley c u) (hc : 0 ≤ c) (hI : Inside N u) (hE : IsEnd N e d)
+theorem Valley.mixed_edge (hu : Valley c u) (hc : 0 ≤ c) (hs : 0 ≤ s ∧ s ≤ 1)
+    (hI : Inside N u) (hE : IsEnd N e d)
     (y2 : -N ≤ y) (y3 : y ≤ N) (z2 : -N ≤ z) (z3 : z ≤ N) (h0 : z ≠ y) (h1 : z ≠ y + d)
     (h2 : y ≠ z + d) (e1 : h (y - d) = a) (e2 : h (y + d) = a) (e3 : h (z - d) = b)
-    (e4 : h (z + d) = b) : 0 ≤ mixed h y z a b (edge c e d u) := by
+    (e4 : h (z + d) = b) : 0 ≤ mixed h y z a b (edge c s e d u) := by
   by_cases hz : (z ≠ e ∧ z ≠ e + d) ∨ y = e ∨ y = e + d
-  · exact hu.mixed_edge_half hc hI hE y2 y3 z2 z3 hz h0 h1 h2 e1 e2 e3 e4
+  · exact hu.mixed_edge_half hc hs hI hE y2 y3 z2 z3 hz h0 h1 h2 e1 e2 e3 e4
   · rw [mixed_symm h0.symm]
-    exact hu.mixed_edge_half hc hI hE z2 z3 y2 y3 (by omega) h0.symm h2 h1 e3 e4 e1 e2
+    exact hu.mixed_edge_half hc hs hI hE z2 z3 y2 y3 (by omega) h0.symm h2 h1 e3 e4 e1 e2
 
 /-! ### The skew difference after a move of the end -/
 
-theorem skew_edge_self (hE : IsEnd N e d) : 0 ≤ skew c h e d b (edge c e d u) := by
+theorem skew_edge_self (hE : IsEnd N e d) : 0 ≤ skew c h e d b (edge c s e d u) := by
   have hd := hE.dir
-  have m : ∀ ζ ω : ℤ, edge c e d u (three h e d ζ ζ ω) =
-      (1 + c) * u (three h e d ζ ζ (ζ + 1)) + c * u (three h e d ζ ζ (ζ - 1)) := fun ζ ω ↦ by
+  have m : ∀ ζ ω : ℤ, edge c s e d u (three h e d ζ ζ ω) =
+      (1 + c) * s * u (three h e d ζ ζ (ζ + 1)) + c * (1 - s) * u (three h e d ζ ζ (ζ - 1)) :=
+    fun ζ ω ↦ by
     rw [edge_terms (three_right long_int hd h e ζ ζ ω) rfl rfl]
     unfold three
     rw [upd_idem, upd_idem]
@@ -235,20 +251,22 @@ theorem skew_edge_self (hE : IsEnd N e d) : 0 ≤ skew c h e d b (edge c e d u) 
   exact le_of_eq (by ring)
 
 /-- The site is the neighbour of the end. -/
-theorem Valley.skew_edge_next (hu : Valley c u) (hc : 0 ≤ c) (hI : Inside N u) (hN : 1 ≤ N)
+theorem Valley.skew_edge_next (hu : Valley c u) (hc : 0 ≤ c) (hs : 0 ≤ s ∧ s ≤ 1)
+    (hI : Inside N u) (hN : 1 ≤ N)
     (hE : IsEnd N (w - d) d) (e1 : h (w - d - d) = b) (e2 : h (w + d + d) = b) :
-    0 ≤ skew c h w d b (edge c (w - d) d u) := by
+    0 ≤ skew c h w d b (edge c s (w - d) d u) := by
   have hd := hE.dir
   have hE' := hE
   unfold IsEnd at hE'
-  have ev : ∀ ζ η ω p m : ℤ, p = ω + 1 → m = ω - 1 → edge c (w - d) d u (three h w d ζ η ω) =
-      (1 + c) * u (three h w d p η ω) + c * u (three h w d m η ω) := fun ζ η ω p m hp hm ↦ by
-    have s : ∀ v : ℤ, update (three h w d ζ η ω) (w - d) v = three h w d v η ω := fun v ↦ by
+  have ev : ∀ ζ η ω p m : ℤ, p = ω + 1 → m = ω - 1 → edge c s (w - d) d u (three h w d ζ η ω) =
+      (1 + c) * s * u (three h w d p η ω) + c * (1 - s) * u (three h w d m η ω) :=
+        fun ζ η ω p m hp hm ↦ by
+    have s' : ∀ v : ℤ, update (three h w d ζ η ω) (w - d) v = three h w d v η ω := fun v ↦ by
       unfold three
       rw [upd_comm (by omega : w ≠ w - d) ω v, upd_comm (by omega : w + d ≠ w - d) η v, upd_idem]
-    rw [edge_terms (by rw [sub_add_cancel]; exact three_mid h w d ζ η ω) hp hm, s, s]
-  have q := mul_nonneg (by linarith : 0 ≤ 1 + 2 * c) (hu.skew_dir long_int hd e1 e2)
-  have s : ∀ α β : ℤ, update (update (update h w b) (w - d) α) (w + d) β = three h w d α β b :=
+    rw [edge_terms (by rw [sub_add_cancel]; exact three_mid h w d ζ η ω) hp hm, s', s']
+  have q := mul_nonneg (all_nonneg hc hs) (hu.skew_dir long_int hd e1 e2)
+  have s' : ∀ α β : ℤ, update (update (update h w b) (w - d) α) (w + d) β = three h w d α β b :=
     fun α β ↦ by
       unfold three
       exact (upd_pull (by omega) (by omega) α β b h).symm
@@ -256,12 +274,12 @@ theorem Valley.skew_edge_next (hu : Valley c u) (hc : 0 ≤ c) (hI : Inside N u)
     (by rw [sub_add_cancel, update_self]) (by omega) (by omega) (by omega) (by omega)
     (by rw [add_sub_cancel_right, update_self]) (by rw [update_of_ne (by omega)]; exact e2)
   have k2' := mul_nonneg (mul_nonneg hc (by linarith : 0 ≤ 1 + c)) k2
-  have k1 := mul_nonneg (by linarith : 0 ≤ 1 + c) (hu.skew_end hI hE h (v := b + 1) (s := b + 2)
+  have k1 := mul_nonneg (up_nonneg hc hs) (hu.skew_end hI hE h (v := b + 1) (s := b + 2)
     (t := b + 3) (s' := b) (t' := b - 1) (by ring) (by ring) (by ring) (by ring))
-  have k3 := mul_nonneg hc (hu.skew_end hI hE h (v := b - 1) (s := b) (t := b + 1)
+  have k3 := mul_nonneg (down_nonneg hc hs) (hu.skew_end hI hE h (v := b - 1) (s := b) (t := b + 1)
     (s' := b - 2) (t' := b - 3) (by ring) (by ring) (by ring) (by ring))
   unfold mixed at k2'
-  rw [s, s, s, s] at k2'
+  rw [s', s', s', s'] at k2'
   rw [skew_terms (s := b + 1) (t := b + 2) (s' := b - 1) (t' := b - 2) rfl rfl rfl rfl] at q ⊢
   rw [ev (b + 1) (b + 1) (b + 2) (b + 3) (b + 1) (by ring) (by ring),
     ev (b + 1) (b + 1) b (b + 1) (b - 1) rfl rfl, ev (b - 1) (b - 1) b (b + 1) (b - 1) rfl rfl,
@@ -269,18 +287,19 @@ theorem Valley.skew_edge_next (hu : Valley c u) (hc : 0 ≤ c) (hI : Inside N u)
   linarith
 
 /-- The site is the second site from the end. -/
-theorem Valley.skew_edge_second (hu : Valley c u) (hc : 0 ≤ c) (hI : Inside N u)
+theorem Valley.skew_edge_second (hu : Valley c u) (hc : 0 ≤ c) (hs : 0 ≤ s ∧ s ≤ 1)
+    (hI : Inside N u)
     (hE : IsEnd N (w - d - d) d) (w2 : -N ≤ w) (w3 : w ≤ N) (e1 : h (w - d - d) = b)
-    (e2 : h (w + d + d) = b) : 0 ≤ skew c h w d b (edge c (w - d - d) d u) := by
+    (e2 : h (w + d + d) = b) : 0 ≤ skew c h w d b (edge c s (w - d - d) d u) := by
   have hd := hE.dir
-  have ev : ∀ ζ η ω p m : ℤ, p = ζ + 1 → m = ζ - 1 → edge c (w - d - d) d u (three h w d ζ η ω) =
-      (1 + c) * u (update (three h w d ζ η ω) (w - d - d) p) +
-        c * u (update (three h w d ζ η ω) (w - d - d) m) := fun ζ η ω p m hp hm ↦
+  have ev : ∀ ζ η ω p m : ℤ, p = ζ + 1 → m = ζ - 1 → edge c s (w - d - d) d u (three h w d ζ η ω) =
+      (1 + c) * s * u (update (three h w d ζ η ω) (w - d - d) p) +
+        c * (1 - s) * u (update (three h w d ζ η ω) (w - d - d) m) := fun ζ η ω p m hp hm ↦
     edge_terms (by rw [sub_add_cancel]; exact three_left long_int hd h w ζ η ω) hp hm
   have f : ∀ ζ η ω : ℤ, update (three h w d ζ η ω) (w - d - d) b = three h w d ζ η ω :=
     fun ζ η ω ↦ upd_same
       ((three_apply (by omega) (by omega) (by omega) h ζ η ω).trans e1)
-  have s : ∀ ζ α β : ℤ, update (update (update (update h (w - d) ζ) (w + d) ζ) (w - d - d) α) w β =
+  have s' : ∀ ζ α β : ℤ, update (update (update (update h (w - d) ζ) (w + d) ζ) (w - d - d) α) w β =
       update (three h w d ζ ζ β) (w - d - d) α := fun ζ α β ↦ by
     unfold three
     rw [upd_comm (by omega : w - d - d ≠ w) α β]
@@ -289,13 +308,13 @@ theorem Valley.skew_edge_second (hu : Valley c u) (hc : 0 ≤ c) (hI : Inside N 
       (by rw [sub_add_cancel, update_of_ne (by omega), update_self]) (by omega) (by omega) w2 w3
       (by rw [update_of_ne (by omega), update_self]) (update_self _ _ _)
   have hc' : 0 ≤ 1 + c := by linarith
-  have k1 := mul_nonneg (mul_nonneg hc' hc') (k (b + 1))
-  have k3 := mul_nonneg (mul_nonneg hc hc) (k (b - 1))
-  have q := mul_nonneg (by linarith : 0 ≤ 1 + 2 * c) (hu.skew_dir long_int hd e1 e2)
+  have k1 := mul_nonneg (mul_nonneg hc' (up_nonneg hc hs)) (k (b + 1))
+  have k3 := mul_nonneg (mul_nonneg hc (down_nonneg hc hs)) (k (b - 1))
+  have q := mul_nonneg (all_nonneg hc hs) (hu.skew_dir long_int hd e1 e2)
   rw [mixed_terms (p := b + 2) (m := b) (p' := b + 2) (m' := b) (by ring) (by ring) (by ring)
-    (by ring), s, s, s, s, f, f] at k1
+    (by ring), s', s', s', s', f, f] at k1
   rw [mixed_terms (p := b) (m := b - 2) (p' := b) (m' := b - 2) (by ring) (by ring) (by ring)
-    (by ring), s, s, s, s, f, f] at k3
+    (by ring), s', s', s', s', f, f] at k3
   rw [skew_terms (s := b + 1) (t := b + 2) (s' := b - 1) (t' := b - 2) rfl rfl rfl rfl] at q ⊢
   rw [ev (b + 1) (b + 1) (b + 2) (b + 2) b (by ring) (by ring),
     ev (b + 1) (b + 1) b (b + 2) b (by ring) (by ring),
@@ -303,45 +322,47 @@ theorem Valley.skew_edge_second (hu : Valley c u) (hc : 0 ≤ c) (hI : Inside N 
     ev (b - 1) (b - 1) (b - 2) b (b - 2) (by ring) (by ring), f, f, f, f]
   linarith
 
-theorem Valley.skew_edge_far (hu : Valley c u) (hc : 0 ≤ c) (hE : IsEnd N e d) (w0 : w ≠ e)
+theorem Valley.skew_edge_far (hu : Valley c u) (hc : 0 ≤ c) (hs : 0 ≤ s ∧ s ≤ 1)
+    (hE : IsEnd N e d) (w0 : w ≠ e)
     (w1 : w ≠ e + d) (w4 : w ≠ e + d + d) (w2 : -N ≤ w) (w3 : w ≤ N) (e1 : h (w - d - d) = b)
-    (e2 : h (w + d + d) = b) : 0 ≤ skew c h w d b (edge c e d u) := by
+    (e2 : h (w + d + d) = b) : 0 ≤ skew c h w d b (edge c s e d u) := by
   have hd := hE.dir
   unfold IsEnd at hE
-  have m : ∀ ζ η ω : ℤ, edge c e d u (three h w d ζ η ω) =
-      (1 + c) * u (three (update h e (h (e + d) + 1)) w d ζ η ω) +
-        c * u (three (update h e (h (e + d) - 1)) w d ζ η ω) := fun ζ η ω ↦ by
-    have s : ∀ v : ℤ, update (three h w d ζ η ω) e v = three (update h e v) w d ζ η ω := fun v ↦ by
+  have m : ∀ ζ η ω : ℤ, edge c s e d u (three h w d ζ η ω) =
+      (1 + c) * s * u (three (update h e (h (e + d) + 1)) w d ζ η ω) +
+        c * (1 - s) * u (three (update h e (h (e + d) - 1)) w d ζ η ω) := fun ζ η ω ↦ by
+    have s' : ∀ v : ℤ, update (three h w d ζ η ω) e v = three (update h e v) w d ζ η ω := fun v ↦ by
       unfold three
       rw [upd_comm w0 ω v, upd_pull (by omega : e ≠ w - d) (by omega : e ≠ w + d)]
-    rw [edge_terms (three_apply (by omega) (by omega) w1.symm h ζ η ω) rfl rfl, s, s]
+    rw [edge_terms (three_apply (by omega) (by omega) w1.symm h ζ η ω) rfl rfl, s', s']
   have k : ∀ v : ℤ, 0 ≤ skew c (update h e v) w d b u := fun v ↦
     hu.skew_dir long_int hd (by rw [update_of_ne (by omega)]; exact e1)
       (by rw [update_of_ne (by omega)]; exact e2)
-  have k1 := mul_nonneg (by linarith : 0 ≤ 1 + c) (k (h (e + d) + 1))
-  have k2 := mul_nonneg hc (k (h (e + d) - 1))
+  have k1 := mul_nonneg (up_nonneg hc hs) (k (h (e + d) + 1))
+  have k2 := mul_nonneg (down_nonneg hc hs) (k (h (e + d) - 1))
   unfold skew at k1 k2 ⊢
   rw [m, m, m, m]
   linarith
 
-theorem Valley.skew_edge (hu : Valley c u) (hc : 0 ≤ c) (hI : Inside N u) (hN : 1 ≤ N)
+theorem Valley.skew_edge (hu : Valley c u) (hc : 0 ≤ c) (hs : 0 ≤ s ∧ s ≤ 1)
+    (hI : Inside N u) (hN : 1 ≤ N)
     (hE : IsEnd N e d) (w2 : -N ≤ w) (w3 : w ≤ N) (e1 : h (w - d - d) = b)
-    (e2 : h (w + d + d) = b) : 0 ≤ skew c h w d b (edge c e d u) := by
+    (e2 : h (w + d + d) = b) : 0 ≤ skew c h w d b (edge c s e d u) := by
   by_cases w0 : w = e
   · subst w0
     exact skew_edge_self hE
   by_cases w1 : w = e + d
   · obtain rfl : e = w - d := by omega
-    exact hu.skew_edge_next hc hI hN hE e1 e2
+    exact hu.skew_edge_next hc hs hI hN hE e1 e2
   by_cases w4 : w = e + d + d
   · obtain rfl : e = w - d - d := by omega
-    exact hu.skew_edge_second hc hI hE w2 w3 e1 e2
-  exact hu.skew_edge_far hc hE w0 w1 w4 w2 w3 e1 e2
+    exact hu.skew_edge_second hc hs hI hE w2 w3 e1 e2
+  exact hu.skew_edge_far hc hs hE w0 w1 w4 w2 w3 e1 e2
 
 /-! ### Both families -/
 
 theorem Inside.edge (hI : Inside N u) (hN : 1 ≤ N) (hE : IsEnd N e d) :
-    Inside N (edge c e d u) := by
+    Inside N (edge c s e d u) := by
   intro h g hg
   unfold IsEnd at hE
   have k : ∀ v : ℤ, u (update h e v) = u (update g e v) := fun v ↦ hI _ _ fun s h1 h2 ↦ by
@@ -368,9 +389,10 @@ theorem Inside.turn (hI : Inside N u) {x : ℤ} (h1 : -N < x) (h2 : x < N) :
   · rw [turn_stay (Or.inl rfl) e, turn_stay (Or.inl rfl) (by rw [← g1, ← g2]; exact e), hI h g hg]
 
 /-- **The move of an end keeps both families.** -/
-theorem Valley.edge (hu : Valley c u) (hc : 0 ≤ c) (hI : Inside N u) (hN : 1 ≤ N)
-    (hE : IsEnd N e d) : Valley c (edge c e d u) := by
-  have hI' : Inside N (Exact.edge c e d u) := hI.edge hN hE
+theorem Valley.edge (hu : Valley c u) (hc : 0 ≤ c) (hs : 0 ≤ s ∧ s ≤ 1)
+    (hI : Inside N u) (hN : 1 ≤ N)
+    (hE : IsEnd N e d) : Valley c (edge c s e d u) := by
+  have hI' : Inside N (Exact.edge c s e d u) := hI.edge hN hE
   constructor
   · intro h y z a b h0 h1 h2 e1 e2 e3 e4
     by_cases hy : y < -N ∨ N < y
@@ -379,17 +401,18 @@ theorem Valley.edge (hu : Valley c u) (hc : 0 ≤ c) (hI : Inside N u) (hN : 1 �
     · rw [mixed_symm h0.symm]
       exact (hI'.mixed_left hz).ge
     rcases hE.dir with rfl | rfl
-    · exact hu.mixed_edge hc hI hE (by omega) (by omega) (by omega) (by omega) h0 h1 h2 e1 e2 e3 e4
-    · exact hu.mixed_edge hc hI hE (by omega) (by omega) (by omega) (by omega) h0 (by omega)
+    · exact hu.mixed_edge hc hs hI hE (by omega) (by omega) (by omega) (by omega) h0 h1 h2 e1 e2
+        e3 e4
+    · exact hu.mixed_edge hc hs hI hE (by omega) (by omega) (by omega) (by omega) h0 (by omega)
         (by omega) (by rwa [sub_neg_eq_add]) (by rwa [← sub_eq_add_neg])
         (by rwa [sub_neg_eq_add]) (by rwa [← sub_eq_add_neg])
   · intro h w b e1 e2
     by_cases hw : w < -N ∨ N < w
     · exact (hI'.skew_zero hw).ge
     rcases hE.dir with rfl | rfl
-    · exact hu.skew_edge hc hI hN hE (by omega) (by omega) e1 e2
+    · exact hu.skew_edge hc hs hI hN hE (by omega) (by omega) e1 e2
     · rw [← skew_neg long_int]
-      exact hu.skew_edge hc hI hN hE (by omega) (by omega)
+      exact hu.skew_edge hc hs hI hN hE (by omega) (by omega)
         (by rwa [sub_neg_eq_add, sub_neg_eq_add]) (by rwa [← sub_eq_add_neg, ← sub_eq_add_neg])
 
 /-! ### Sums -/
