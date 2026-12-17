@@ -155,6 +155,20 @@ lemma vt_higherGrid {k a b b' : ℕ} (θ : ⦋b'⦌ ⟶ ⦋b⦌) (x : Fin 1 → 
     (vt (a := a) (higherGrid A n k) θ x : Fin 1 → A) = x :=
   sumMap_some x
 
+lemma hz_hz_higherGrid {k a a' a'' b : ℕ} (θ' : ⦋a''⦌ ⟶ ⦋a'⦌) (θ : ⦋a'⦌ ⟶ ⦋a⦌) (x : Fin 1 → A) :
+    (hz (b := b) (higherGrid A n k) θ' (hz (b := b) (higherGrid A n k) θ x) : Fin 1 → A) = x :=
+  (hz_higherGrid (n := n) (k := k) (b := b) θ' (hz (b := b) (higherGrid A n k) θ x)).trans
+    (hz_higherGrid (n := n) (k := k) (b := b) θ x)
+
+lemma vt_vt_hz_higherGrid {k a a' b b' b'' : ℕ} (φ' : ⦋b''⦌ ⟶ ⦋b'⦌) (φ : ⦋b'⦌ ⟶ ⦋b⦌) (θ : ⦋a'⦌ ⟶ ⦋a⦌)
+    (x : Fin 1 → A) :
+    (vt (a := a') (higherGrid A n k) φ' (vt (a := a') (higherGrid A n k) φ
+      (hz (b := b) (higherGrid A n k) θ x)) : Fin 1 → A) = x :=
+  (vt_higherGrid (n := n) (k := k) (a := a') φ'
+    (vt (a := a') (higherGrid A n k) φ (hz (b := b) (higherGrid A n k) θ x))).trans
+    ((vt_higherGrid (n := n) (k := k) (a := a') φ (hz (b := b) (higherGrid A n k) θ x)).trans
+      (hz_higherGrid (n := n) (k := k) (b := b) θ x))
+
 lemma sumMap_eqToHom {I J : Idx n} (h : I = J) (x : Fin I.1.card → A) :
     HEq (sumMap (a := I.1.card) (b := J.1.card) (eqToHom h).1 x) x := by
   subst h
@@ -176,62 +190,64 @@ def adjOfInverse (x y : A) (hxy : x + y = 0) :
     AdjData (tensorGrid A n) (![x] : Fin 1 → A) (![y] : Fin 1 → A) :=
   have hyx : y + x = 0 := (add_comm y x).trans hxy
   { s := (![x, y] : Fin 2 → A)
-    s_fst := face₂_two _
-    s_snd := face₂_zero _
+    s_fst := face₂_two ![x, y]
+    s_snd := face₂_zero ![x, y]
     t := (![y, x] : Fin 2 → A)
-    t_fst := face₂_two _
-    t_snd := face₂_zero _
+    t_fst := face₂_two ![y, x]
+    t_snd := face₂_zero ![y, x]
     unit := (![0] : Fin 1 → A)
-    unit_source := (vt_tensorGrid _ _).trans (degen₀_eq _).symm
+    unit_source := (vt_tensorGrid _ _).trans
+      (degen₀_eq (hz (b := 0) (tensorGrid A n) (SimplexCategory.δ (1 : Fin 2)) (![x] : Fin 1 → A))).symm
     unit_target := (vt_tensorGrid _ _).trans
-      ((face₂_one _).trans (congrArg (fun a : A => ![a]) hxy)).symm
+      ((face₂_one ![x, y]).trans (congrArg (fun a : A => ![a]) hxy)).symm
     counit := (![0] : Fin 1 → A)
     counit_source := (vt_tensorGrid _ _).trans
-      ((face₂_one _).trans (congrArg (fun a : A => ![a]) hyx)).symm
-    counit_target := (vt_tensorGrid _ _).trans (degen₀_eq _).symm
+      ((face₂_one ![y, x]).trans (congrArg (fun a : A => ![a]) hyx)).symm
+    counit_target := (vt_tensorGrid _ _).trans
+      (degen₀_eq (hz (b := 0) (tensorGrid A n) (SimplexCategory.δ (0 : Fin 2)) (![x] : Fin 1 → A))).symm
     fgf := (![x, y, x] : Fin 3 → A)
-    fgf_left := face₃_three _
-    fgf_right := face₃_zero _
+    fgf_left := face₃_three ![x, y, x]
+    fgf_right := face₃_zero ![x, y, x]
     unitF := (![0, x] : Fin 2 → A)
-    unitF_fst := face₂_two _
-    unitF_snd := (face₂_zero _).trans (vt_tensorGrid _ _).symm
-    unitF_source := (vt_tensorGrid _ _).trans (degen₁_zero _).symm
+    unitF_fst := face₂_two ![0, x]
+    unitF_snd := (face₂_zero ![0, x]).trans (vt_tensorGrid _ _).symm
+    unitF_source := (vt_tensorGrid _ _).trans (degen₁_zero ![x]).symm
     unitF_target := (vt_tensorGrid _ _).trans
-      ((face₃_one _).trans (congrArg (fun a : A => ![a, x]) hxy)).symm
+      ((face₃_one ![x, y, x]).trans (congrArg (fun a : A => ![a, x]) hxy)).symm
     fCounit := (![x, 0] : Fin 2 → A)
-    fCounit_fst := (face₂_two _).trans (vt_tensorGrid _ _).symm
-    fCounit_snd := face₂_zero _
+    fCounit_fst := (face₂_two ![x, 0]).trans (vt_tensorGrid _ _).symm
+    fCounit_snd := face₂_zero ![x, 0]
     fCounit_source := (vt_tensorGrid _ _).trans
-      ((face₃_two _).trans (congrArg (fun a : A => ![x, a]) hyx)).symm
-    fCounit_target := (vt_tensorGrid _ _).trans (degen₁_one _).symm
+      ((face₃_two ![x, y, x]).trans (congrArg (fun a : A => ![x, a]) hyx)).symm
+    fCounit_target := (vt_tensorGrid _ _).trans (degen₁_one ![x]).symm
     triF := (![x] : Fin 1 → A)
     triF_fst := (vt_tensorGrid _ _).trans
-      ((face₂_one _).trans (congrArg (fun a : A => ![a]) (zero_add x))).symm
+      ((face₂_one ![0, x]).trans (congrArg (fun a : A => ![a]) (zero_add x))).symm
     triF_snd := (vt_tensorGrid _ _).trans
-      ((face₂_one _).trans (congrArg (fun a : A => ![a]) (add_zero x))).symm
+      ((face₂_one ![x, 0]).trans (congrArg (fun a : A => ![a]) (add_zero x))).symm
     triF_comp := (vt_tensorGrid _ _).trans (vt_tensorGrid _ _).symm
     triF_left := funext fun i : Fin 0 => i.elim0
     triF_right := funext fun i : Fin 0 => i.elim0
     gfg := (![y, x, y] : Fin 3 → A)
-    gfg_left := face₃_three _
-    gfg_right := face₃_zero _
+    gfg_left := face₃_three ![y, x, y]
+    gfg_right := face₃_zero ![y, x, y]
     gUnit := (![y, 0] : Fin 2 → A)
-    gUnit_fst := (face₂_two _).trans (vt_tensorGrid _ _).symm
-    gUnit_snd := face₂_zero _
-    gUnit_source := (vt_tensorGrid _ _).trans (degen₁_one _).symm
+    gUnit_fst := (face₂_two ![y, 0]).trans (vt_tensorGrid _ _).symm
+    gUnit_snd := face₂_zero ![y, 0]
+    gUnit_source := (vt_tensorGrid _ _).trans (degen₁_one ![y]).symm
     gUnit_target := (vt_tensorGrid _ _).trans
-      ((face₃_two _).trans (congrArg (fun a : A => ![y, a]) hxy)).symm
+      ((face₃_two ![y, x, y]).trans (congrArg (fun a : A => ![y, a]) hxy)).symm
     counitG := (![0, y] : Fin 2 → A)
-    counitG_fst := face₂_two _
-    counitG_snd := (face₂_zero _).trans (vt_tensorGrid _ _).symm
+    counitG_fst := face₂_two ![0, y]
+    counitG_snd := (face₂_zero ![0, y]).trans (vt_tensorGrid _ _).symm
     counitG_source := (vt_tensorGrid _ _).trans
-      ((face₃_one _).trans (congrArg (fun a : A => ![a, y]) hyx)).symm
-    counitG_target := (vt_tensorGrid _ _).trans (degen₁_zero _).symm
+      ((face₃_one ![y, x, y]).trans (congrArg (fun a : A => ![a, y]) hyx)).symm
+    counitG_target := (vt_tensorGrid _ _).trans (degen₁_zero ![y]).symm
     triG := (![y] : Fin 1 → A)
     triG_fst := (vt_tensorGrid _ _).trans
-      ((face₂_one _).trans (congrArg (fun a : A => ![a]) (add_zero y))).symm
+      ((face₂_one ![y, 0]).trans (congrArg (fun a : A => ![a]) (add_zero y))).symm
     triG_snd := (vt_tensorGrid _ _).trans
-      ((face₂_one _).trans (congrArg (fun a : A => ![a]) (zero_add y))).symm
+      ((face₂_one ![0, y]).trans (congrArg (fun a : A => ![a]) (zero_add y))).symm
     triG_comp := (vt_tensorGrid _ _).trans (vt_tensorGrid _ _).symm
     triG_left := funext fun i : Fin 0 => i.elim0
     triG_right := funext fun i : Fin 0 => i.elim0 }
@@ -245,11 +261,11 @@ def adjSelf (k : ℕ) (x : Fin 1 → A) : AdjData (higherGrid A n k) x x where
   t_fst := hz_higherGrid _ _
   t_snd := hz_higherGrid _ _
   unit := x
-  unit_source := (vt_higherGrid _ _).trans ((hz_higherGrid _ _).trans (hz_higherGrid _ _)).symm
+  unit_source := (vt_higherGrid _ _).trans (hz_hz_higherGrid _ _ _).symm
   unit_target := (vt_higherGrid _ _).trans (hz_higherGrid _ _).symm
   counit := x
   counit_source := (vt_higherGrid _ _).trans (hz_higherGrid _ _).symm
-  counit_target := (vt_higherGrid _ _).trans ((hz_higherGrid _ _).trans (hz_higherGrid _ _)).symm
+  counit_target := (vt_higherGrid _ _).trans (hz_hz_higherGrid _ _ _).symm
   fgf := x
   fgf_left := hz_higherGrid _ _
   fgf_right := hz_higherGrid _ _
@@ -267,10 +283,8 @@ def adjSelf (k : ℕ) (x : Fin 1 → A) : AdjData (higherGrid A n k) x x where
   triF_fst := (vt_higherGrid _ _).trans (hz_higherGrid _ _).symm
   triF_snd := (vt_higherGrid _ _).trans (hz_higherGrid _ _).symm
   triF_comp := (vt_higherGrid _ _).trans (vt_higherGrid _ _).symm
-  triF_left := (hz_higherGrid _ _).trans
-    ((vt_higherGrid _ _).trans ((vt_higherGrid _ _).trans (hz_higherGrid _ _))).symm
-  triF_right := (hz_higherGrid _ _).trans
-    ((vt_higherGrid _ _).trans ((vt_higherGrid _ _).trans (hz_higherGrid _ _))).symm
+  triF_left := (hz_higherGrid _ _).trans (vt_vt_hz_higherGrid _ _ _ _).symm
+  triF_right := (hz_higherGrid _ _).trans (vt_vt_hz_higherGrid _ _ _ _).symm
   gfg := x
   gfg_left := hz_higherGrid _ _
   gfg_right := hz_higherGrid _ _
@@ -288,10 +302,8 @@ def adjSelf (k : ℕ) (x : Fin 1 → A) : AdjData (higherGrid A n k) x x where
   triG_fst := (vt_higherGrid _ _).trans (hz_higherGrid _ _).symm
   triG_snd := (vt_higherGrid _ _).trans (hz_higherGrid _ _).symm
   triG_comp := (vt_higherGrid _ _).trans (vt_higherGrid _ _).symm
-  triG_left := (hz_higherGrid _ _).trans
-    ((vt_higherGrid _ _).trans ((vt_higherGrid _ _).trans (hz_higherGrid _ _))).symm
-  triG_right := (hz_higherGrid _ _).trans
-    ((vt_higherGrid _ _).trans ((vt_higherGrid _ _).trans (hz_higherGrid _ _))).symm
+  triG_left := (hz_higherGrid _ _).trans (vt_vt_hz_higherGrid _ _ _ _).symm
+  triG_right := (hz_higherGrid _ _).trans (vt_vt_hz_higherGrid _ _ _ _).symm
 
 /-! ## Fully dualizable means invertible -/
 
@@ -331,13 +343,16 @@ theorem isFullyDualizable_ofMonoid_iff (hn : 0 < n) (x : Fin 1 → A) :
   · rintro ⟨S, hx, hS⟩
     obtain ⟨⟨g, -, B, -⟩, -⟩ := hS 0 hn x hx
     have h0 : (B.unit : Fin 1 → A) = ![0] :=
-      (vt_tensorGrid (n := n) _ _).symm.trans (B.unit_source.trans (degen₀_eq _))
+      (vt_tensorGrid (n := n) (SimplexCategory.δ (1 : Fin 2)) B.unit).symm.trans
+        (B.unit_source.trans (degen₀_eq (hz (b := 0) (tensorGrid A n) (SimplexCategory.δ (1 : Fin 2))
+          (toArrow (k := 0) (monoidPresheaf A n) x))))
     have h1 : (B.unit : Fin 1 → A) = ![coord₂ B.s 0 + coord₂ B.s 1] :=
-      (vt_tensorGrid (n := n) _ _).symm.trans (B.unit_target.trans (face₂_one _))
+      (vt_tensorGrid (n := n) (SimplexCategory.δ (0 : Fin 2)) B.unit).symm.trans
+        (B.unit_target.trans (face₂_one B.s))
     have h2 : ![x 0] = ![coord₂ B.s 0] :=
-      (toArrow_zero (n := n) x).symm.trans (B.s_fst.symm.trans (face₂_two _))
+      (toArrow_zero (n := n) x).symm.trans (B.s_fst.symm.trans (face₂_two B.s))
     have h3 : ![coord₁ g] = ![coord₂ B.s 1] :=
-      (toArrow_zero (n := n) g).symm.trans (B.s_snd.symm.trans (face₂_zero _))
+      (toArrow_zero (n := n) g).symm.trans (B.s_snd.symm.trans (face₂_zero B.s))
     refine ⟨coord₁ g, ?_⟩
     have e2 : x 0 = coord₂ B.s 0 := congrFun h2 0
     have e3 : coord₁ g = coord₂ B.s 1 := congrFun h3 0
