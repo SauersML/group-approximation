@@ -5862,6 +5862,14 @@ import GroupApproximation.HalfEigenvalue.Lamps
 import GroupApproximation.HalfEigenvalue.Main
 import GroupApproximation.HalfEigenvalue.ModelTests
 import GroupApproximation.HalfEigenvalue.Spectral
+import GroupApproximation.HomotopyDomination.Answer
+import GroupApproximation.HomotopyDomination.Assembly
+import GroupApproximation.HomotopyDomination.FinitePolyhedron
+import GroupApproximation.HomotopyDomination.Geometric
+import GroupApproximation.HomotopyDomination.Groups
+import GroupApproximation.HomotopyDomination.Invariance
+import GroupApproximation.HomotopyDomination.Kill
+import GroupApproximation.HomotopyDomination.Statement
 import GroupApproximation.HopfDegreeOne.Assembly
 import GroupApproximation.HopfDegreeOne.Basic
 import GroupApproximation.HopfDegreeOne.Boxes
