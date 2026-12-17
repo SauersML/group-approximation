@@ -16,6 +16,7 @@ the real inner product of `V K n`.
 -/
 
 set_option autoImplicit false
+set_option linter.unusedSectionVars false
 
 open scoped RealInnerProductSpace Quaternion
 
@@ -37,9 +38,12 @@ instance : IsHypScalar ℂ where
     rfl
 
 instance : IsHypScalar ℍ[ℝ] where
+  star_smul r a := by
+    rw [star_trivial r]
+    exact Quaternion.star_smul r a
   star_mul_self_eq a := by
-    rw [Quaternion.star_mul_self, Quaternion.normSq_eq_norm_mul_self, ← sq]
-    ext <;> simp
+    rw [Quaternion.star_mul_self, Quaternion.normSq_eq_norm_mul_self, ← sq,
+      ← Quaternion.coe_mul_eq_smul, mul_one]
 
 section Scalar
 
@@ -81,7 +85,6 @@ theorem inner_one_star_mul (a b : K) : ⟪(1 : K), star a * b⟫ = ⟪a, b⟫ :=
   have h := add_star_eq (star a * b)
   rw [star_mul, star_star, star_mul_add_star_mul a b] at h
   have h' := smul_one_injective (K := K) h
-  simp only at h'
   linarith
 
 theorem inner_one_star (a : K) : ⟪(1 : K), star a⟫ = ⟪(1 : K), a⟫ := by

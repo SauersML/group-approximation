@@ -1,2 +1,0 @@
-# op-walks, 2026-12-17 13:00: SmoothCAT: an ODE depends differentiably on the initial value
-GroupApproximation.SmoothCAT.SmoothFlow SmoothCAT.exists_isSmoothFlow SmoothCAT.IsSmoothFlow.eq_of_hasDerivAt SmoothCAT.IsSmoothFlow.conj

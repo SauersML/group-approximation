@@ -11,6 +11,7 @@ own, so that `Hyp K n` can carry the hyperbolic distance; its topology is that o
 -/
 
 set_option autoImplicit false
+set_option linter.unusedSectionVars false
 
 open scoped RealInnerProductSpace
 

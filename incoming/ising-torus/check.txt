@@ -1,0 +1,2 @@
+# ising-torus, 2026-12-17T19:40Z: Ising model on the torus: definitions and statements
+GroupApproximation.Ising.Torus.Defs ColdIsing.Torus.RandomStart ColdIsing.Torus.HasPlusPhase

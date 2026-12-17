@@ -10,7 +10,7 @@ the squeeze itself.  None of them takes a hypothesis from the literature.
 `EquilibriumSqueeze` and `CornerSqueeze`: for the rule with asymmetry `c` and window
 moves at rate `k`, the quantity `J` lies between its values for two exclusion processes (`k = 0`),
 one with the same `c` and one with a larger one, up to an error with an arbitrarily small factor.
-The upper bound has no error.
+The upper bound has no error.  `SizeOfGrowth` is what follows for the size of the fluctuations.
 
 The proof of the squeeze is one interpolation.  Let `R₀` and `R₁` be two rules.  Run `R₁` up to a
 time and `R₀` afterwards; moving this time from one end to the other changes `J R₁` into `J R₀`
@@ -121,6 +121,32 @@ def Comparison : Prop :=
         windowForm N m a b B V ≤ C * flipForm N a b B V +
           ε * (flipForm N a b B B + flipForm N a b G G) + e
 
+/-- **What the energy costs in equilibrium.**  For test functions of the heights at the sites in
+`A`, centred at the mean height, the variances at the end are at most a constant times the width,
+the roughness of the front, and the size of the fluctuation at the site `0`. -/
+def FlatEndValues : Prop :=
+  ∃ C : ℝ, 0 ≤ C ∧ ∀ (m : ℕ) (c k T K : ℝ) (A : Finset ℤ), 0 ≤ c → 0 ≤ k → 0 ≤ T → 0 ≤ K →
+    A.Nonempty → ∃ N₀ : ℕ, ∀ N ≥ N₀, ∀ F G : Front → ℝ, IsTest A 0 K F → IsTest A (T / 2) K G →
+      ∑' h, boxWeight N 0 0 h *
+          ((grow N m 0 0 c k).semi T G h * (1 - (grow N m 0 0 c k).semi T G h)) ≤
+        C * (1 + K + ∑ x ∈ A, √|(x : ℝ)| + boxSize N (grow N m 0 0 c k) T) ∧
+      ∑' h, boxWeight N 0 0 h *
+          ((growBack N m 0 0 c k).semi T F h * (1 - (growBack N m 0 0 c k).semi T F h)) ≤
+        C * (1 + K + ∑ x ∈ A, √|(x : ℝ)| + boxSize N (grow N m 0 0 c k) T)
+
+/-- The indicator that the height at the site `0` is at least `z`. -/
+noncomputable def above (z : ℝ) (h : Front) : ℝ :=
+  if z ≤ (h 0 : ℝ) then 1 else 0
+
+/-- **The size of the fluctuations is a value of `J`**, up to an additive constant: the mean of
+`h_T(0) - T / 2` is `0`, so half of the mean of its absolute value comes from below. -/
+def SizeFromJ : Prop :=
+  ∀ (N m : ℕ) (c k T : ℝ), 0 < N → 0 ≤ c → 0 ≤ k → 0 ≤ T →
+    -(boxSize N (grow N m 0 0 c k) T / 4) - 1 ≤
+        boxJ N 0 0 (grow N m 0 0 c k) [(above 0, T)] (above (T / 2)) ∧
+      boxJ N 0 0 (grow N m 0 0 c k) [(above 0, T)] (above (T / 2)) ≤
+        -(boxSize N (grow N m 0 0 c k) T / 4)
+
 /-! ## Theorem A: the squeeze, without any hypothesis -/
 
 /-- **The squeeze in equilibrium.**  `F` and `G` depend on the heights at the sites in `A`, at the
@@ -134,6 +160,15 @@ def EquilibriumSqueeze : Prop :=
       boxJ N 0 0 (grow N m 0 0 c' 0) [(F, T)] G -
           ε * (1 + K + ∑ x ∈ A, √|(x : ℝ)| + boxSize N (grow N m 0 0 c' 0) T) ≤
         boxJ N 0 0 (grow N m 0 0 c k) [(F, T)] G
+
+/-- **The size of the fluctuations, for every rule of the family.**  In equilibrium at slope `0`
+the mean of `|h_T(0) - T / 2|` is at least the one of the exclusion process with the same
+asymmetry, minus `4`, and at most a constant times `T ^ (1 / 3)`.  The constant depends on `m`, `c`
+and `k`. -/
+def SizeOfGrowth : Prop :=
+  ∀ (m : ℕ) (c k : ℝ), 0 ≤ c → 0 ≤ k → ∃ C : ℝ, ∀ T : ℝ, 1 ≤ T → ∃ N₀ : ℕ, ∀ N ≥ N₀,
+    boxSize N (grow N m 0 0 c 0) T - 4 ≤ boxSize N (grow N m 0 0 c k) T ∧
+      boxSize N (grow N m 0 0 c k) T ≤ C * T ^ (1 / 3 : ℝ)
 
 /-- The functions `F i` at the beginning of the `i`-th of the intervals of time `t i * ρ ^ 3`, and
 `G` at the end, are test functions on the scale `ρ`: each is centred at the mean height at its

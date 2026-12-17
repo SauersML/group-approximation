@@ -17,6 +17,7 @@ functions and the volume are built from `1 - hdot x y`.
 -/
 
 set_option autoImplicit false
+set_option linter.unusedSectionVars false
 
 open scoped RealInnerProductSpace Matrix
 

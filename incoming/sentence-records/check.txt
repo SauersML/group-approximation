@@ -1,0 +1,3 @@
+# sentence-records, 2026-12-17T19:40Z: The two generated lists of sentences without a theorem, written again by scripts/sentence_records.py: nine rows leave the first list (eight are covered by Lean now, one sentence is no longer in the paper), the reworded open question stays in the second; data only, no theorem changed
+GroupApproximation.Manuscript.Meta.NonMFSentenceRecords GroupApproximation.Manuscript.Meta.nonMFSentenceRecords
+GroupApproximation.Manuscript.Meta.MFRecognitionSentenceRecords GroupApproximation.Manuscript.Meta.mfRecognitionSentenceRecords
