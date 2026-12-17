@@ -1,0 +1,5 @@
+# ratio-swing, 2026-12-16 23:06: Strong ratio limit property: exact comments, one lemma that stood twice only once
+GroupApproximation.RandomWalk.RatioLimit.TwoDoors RatioLimit.TwoDoors.B_zero
+GroupApproximation.RandomWalk.RatioLimit.Continuity RatioLimit.TwoDoors.continuous
+GroupApproximation.RandomWalk.RatioLimit.Door RatioLimit.TwoDoors.exists_lt
+GroupApproximation.RandomWalk.RatioLimit.Main RatioLimit.exists_swinging_quotient RatioLimit.exists_not_strongRatioLimitProperty RatioLimit.not_forall_aperiodic_strongRatioLimitProperty
