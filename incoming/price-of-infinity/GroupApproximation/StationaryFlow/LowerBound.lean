@@ -100,7 +100,8 @@ theorem ofReal_half_rpow_le {S : Finset G} {v : G → G → Ω → ℝ} {n : ℕ
   have hL : (0 : ℝ) < (ball S n).card := by exact_mod_cast one_le_card_ball S n
   have h1 : ((ball S n).card : ℝ) ≤
       ∑ e ∈ S.sigma fun s ↦ boundary S n s, |v e.2 e.1 ω| :=
-    (card_ball_le h).trans_eq (Finset.sum_sigma _ _ fun e ↦ |v e.2 e.1 ω|).symm
+    (card_ball_le h).trans_eq
+      (Finset.sum_sigma S (fun s ↦ boundary S n s) fun e ↦ |v e.2 e.1 ω|).symm
   have h2 : ((S.sigma fun s ↦ boundary S n s).card : ℝ) * lam ≤ ((ball S n).card : ℝ) / 2 := by
     rw [Finset.card_sigma, Nat.cast_sum]
     exact hlam
