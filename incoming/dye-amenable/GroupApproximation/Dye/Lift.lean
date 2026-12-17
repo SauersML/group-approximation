@@ -9,8 +9,9 @@ with the same orbits as `R`, and `T` an ergodic extension of `R` with the factor
 Then `σ g x = R ^ n x` for exactly one `n = expo σ R g x`, and `lift g y = T ^ expo σ R g (π y) y`
 is a free ergodic action of `G` on `Y` with the same orbits as `T`.
 
-`tailEquivalent_lift`: if `σ` and `R` are orbit equivalent by the identity with the tail `w`, then
-so are `lift` and `T`, with the same `w`.  So this tail does not depend on `T`.
+`tailEquivalent_lift`: if the identity is an orbit equivalence of `σ` and `R` with the tail `w`,
+then `lift` and `T` are orbit equivalent with the same tail `w`; in the proof this is again the
+identity.  So this tail does not depend on `T`.
 
 All this holds up to a null set.  Outside the set `good` the lifted action does not move anything.
 -/
@@ -355,8 +356,8 @@ theorem isFreeErgodic_lift [Countable G] [MeasurableEq X] (hσ : IsFreeErgodic �
     · exact Or.inl (ae_eq_empty.1 h)
     · exact Or.inr (ae_eq_univ.1 h)
 
-/-- **The lifting lemma, second half.**  The lifted action has the orbits of `T`, and the tail is
-the one of `σ` and `R`. -/
+/-- **The lifting lemma, second half.**  The lifted action and `T` are orbit equivalent, with the
+tail of `σ` and `R`.  In the proof the orbit equivalence is the identity. -/
 theorem tailEquivalent_lift (horb : ∀ᵐ x ∂μ, x ∈ sameOrbit σ R) (hT : MeasurePreserving T ν ν)
     (hπ : MeasurePreserving π ν μ) (hπT : ∀ᵐ y ∂ν, π (T y) = R (π y)) {w : ℕ → ℕ} {A : Finset G}
     (h₁ : Tail w A μ σ one (powers R) id) (h₂ : Tail w one μ (powers R) A σ id) :

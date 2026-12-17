@@ -390,6 +390,7 @@ theorem ae_hasPartner (g : G) : ∀ᵐ x ∂haar, ∀ᶠ n in atTop, τ.HasPartn
 
 /-! ## The action -/
 
+include τ in
 /-- **The action at the end of the tower.** -/
 theorem hasOdometerOrbits [Countable G] : HasOdometerOrbits G := by
   have h1 : ∀ᵐ x ∂haar, (∀ᶠ n in atTop, pos (τ.k (n + 1)) x ∉ τ.bad n) ∧
@@ -411,21 +412,26 @@ theorem hasOdometerOrbits [Countable G] : HasOdometerOrbits G := by
     intro x hx
     have h2 := hx 0
     rwa [Int.cast_zero, add_zero] at h2
-  refine hasOdometerOrbits_of_relation (R := τ.Rel) hSm hae (fun x hx l l' ↦ ?_) τ.rel_one
+  refine hasOdometerOrbits_of_relation (R := τ.Rel) hSm hae (fun x hx l ↦ ?_) τ.rel_one
     τ.rel_mul (fun x hx g ↦ ?_) (fun x hx g l l' h2 h3 ↦ ?_) (fun x hx l ↦ ?_) τ.eq_one_of_rel
     τ.measurableSet_rel
-  · have h2 := hx (l + l')
-    rwa [Int.cast_add, ← add_assoc] at h2
+  · have hx' : ∀ l : ℤ, x + l ∈ t := hx
+    have h2 : ∀ l' : ℤ, x + l + l' ∈ t := by
+      intro l'
+      have h3 := hx' (l + l')
+      rwa [Int.cast_add, ← add_assoc] at h3
+    exact h2
   · obtain ⟨a, b, c⟩ := hgood x (h0 x hx)
     obtain ⟨y, hy, hr⟩ := τ.exists_partner a (b g)
     obtain ⟨l, rfl⟩ := (c y).1 hy
     exact ⟨l, hr⟩
   · obtain ⟨-, -, c⟩ := hgood x (h0 x hx)
     have h4 : (l : ℤ_[2]) = l' :=
-      add_left_cancel (τ.rel_unique ((c _).2 ⟨l, rfl⟩) ((c _).2 ⟨l', rfl⟩) h2 h3)
+      add_left_cancel (τ.rel_unique ((c (x + l)).2 ⟨l, rfl⟩) ((c (x + l')).2 ⟨l', rfl⟩) h2 h3)
     exact Int.cast_injective h4
   · obtain ⟨a, -, c⟩ := hgood x (h0 x hx)
-    exact τ.exists_rel ((c _).2 ⟨l, rfl⟩) a (hgood _ (hx l)).1
+    have hx' : ∀ l : ℤ, x + l ∈ t := hx
+    exact τ.exists_rel ((c (x + l)).2 ⟨l, rfl⟩) a (hgood (x + l) (hx' l)).1
 
 end FolnerTower
 
