@@ -471,6 +471,8 @@ theorem quarter_le_four : 1 / 4 * msq m - 2 * γ - 8 * γ ^ 2
       rw [← lsq_cut, hW]
       unfold lsq
       refine Finset.sum_congr rfl fun q _ => ?_
+      show msq (cut (fun q : ι × ι => l q.1 ≤ l q.2) (row2 Y m) q)
+        = msq (cut (fun q : ι × ι => l q.1 ≤ l q.2) (lmul Y Y) q * m)
       by_cases h1 : l q.1 ≤ l q.2
       · rw [cut_pos (P := fun q : ι × ι => l q.1 ≤ l q.2) h1, cut_pos (P := fun q : ι × ι => l q.1 ≤ l q.2) h1]
         rfl
