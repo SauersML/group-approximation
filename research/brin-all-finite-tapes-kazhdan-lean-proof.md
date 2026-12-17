@@ -26,4 +26,6 @@ This is the proof checked in Lean. It follows the proof for `n = 2` (`brin-2v-ha
 
 **What others can use.** Parts 3 to 5 are stated for an arbitrary group: a finite family with cheap copies (`CheapCopies`), one more generator with a spreading family (`SpreadingFamily`), and generation. From these three, `exists_invariant_near_unitary` gives property (T).
 
+**Credits.** Who asked and which arguments of others are near to this one stands on the page of the theorem, `brin-all-finite-tapes-kazhdan`.
+
 **Where `n = 1` fails.** Part 2: with one tape there is no store. It must fail, since `V` is infinite and has the Haagerup property (Farley).
