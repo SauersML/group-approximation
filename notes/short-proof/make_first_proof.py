@@ -65,8 +65,8 @@ put("is not sofic, not hyperlinear and not MF.\n\\end{theorem}\n",
     "\\noindent\\textbf{This copy proves only that $G$ is not MF} (Theorem~\\ref{mf}). "
     "That $G$ is not hyperlinear, and hence not sofic, needs a second proof. It is in the paper~\\cite{Paper}.\n")
 cut(r"\hd{What is new.}", r"\hd{How to read this paper.}",
-    r"\hd{What is new.} The first groups that are not MF, as far as we know, were found in 2026, in the repository of this paper (24~August) \cite{Sauers} "
-    r"and then by Eckhardt (28~August) \cite{Eck}. (The paper tells the whole story, also for the other two properties.) "
+    r"\hd{What is new.} The first group that is not MF is due to Sauers \cite{Sauers}; a written proof and a complete Lean proof that such groups exist have been public since 13~August 2026, "
+    r"and a Lean proof was registered at Palomar on 24~August. Eckhardt \cite{Eck} gave examples on 28~August. (The paper tells the whole story, also for the other two properties.) "
     r"New are the group $G$ and the proof. "
     r"As in some of the earlier examples, a subgroup is carried into a proper part of itself by a conjugation, "
     r"and our warm-up is a case of the fact from which Eckhardt started \cite[Section~2]{Eck}. The treatment of small errors is different here."
