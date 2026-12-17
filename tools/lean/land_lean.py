@@ -33,7 +33,7 @@ odd = {x.strip() for l in re.findall(r"depends on axioms: \[([^\]]*)\]", flat) f
 if odd: stop("other axioms:", odd)
 if "--- lines that the source check" in log and not lines_read: stop("read these lines first, then use --lines-read\n" + log.split("--- lines that the source check", 1)[1])
 B = re.search(r"^parent (\w+)", git("cat-file", "commit", C, cwd=G), re.M)[1]
-built = [f for f in git("diff", "--name-only", "--no-renames", B, C, cwd=G).split("\n") if f and f not in TOOL and not f.endswith(".md")]
+built = [f for f in git("diff", "--name-only", "--no-renames", B, C, cwd=G).split("\n") if f.endswith(".lean") and f not in TOOL]   # notes and scripts of a lane were no part of the build
 files = sorted(only.split(",")) if only else sorted(built)
 if not files or [f for f in files if f not in built or not re.fullmatch(r"GroupApproximation(/[A-Za-z0-9_]+)+\.lean", f)]: stop("not files of this build:", files, "it has", built)
 mod = lambda f: f[:-5].replace("/", "."); named = {l.split()[0] for l in git("show", f"{C}:scripts/lean_lane.txt", cwd=G).split("\n") if l.strip() and not l.startswith("#")}
