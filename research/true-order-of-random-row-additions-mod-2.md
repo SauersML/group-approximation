@@ -5,7 +5,7 @@ kind: claim
 root: true
 title: "Random row additions mod 2 need of order n^2 log n steps to mix an invertible n by n matrix, so the known upper bound is sharp"
 ---
-**OPEN.** The title is one of the possible answers; nobody claims it. We found no answer in a short search on 2026-12-16.
+**OPEN.** The title is one possible answer, the one Ben-Hamou asks about. It is neither proved nor refuted: only an order between `n^2/log n` and `n^2 log n` is known. We found no answer in a short search on 2026-12-16.
 
 **The question.** Pick two different rows of an invertible `n x n` matrix over the field with two elements at random, add the first to
 the second, and repeat. Find the order in `n` of the mixing time in total variation, constants aside.
