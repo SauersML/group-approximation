@@ -5387,6 +5387,7 @@ import GroupApproximation.Aspherical.Pieces
 import GroupApproximation.Aspherical.Reflection
 import GroupApproximation.Aspherical.ReflectionManifold
 import GroupApproximation.Aspherical.RelHomotopy
+import GroupApproximation.Aspherical.RetractPieces
 import GroupApproximation.Aspherical.RowDef
 import GroupApproximation.Aspherical.RowGroup
 import GroupApproximation.Aspherical.RowStep

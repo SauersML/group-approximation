@@ -13,8 +13,10 @@ This is the easy half of the theorem of Seifert and van Kampen.
   path connected for `i ≠ j`.  Then the subgroups `loops (U i)` generate `π₁(X, x)`.  The sets
   `U i` themselves need not be connected.
 * `sup_loops`: the case of two sets.
-* `surjective_map_of_isSimplyConnected`: if `V` is simply connected, `π₁(U) → π₁(U ∪ V)` is onto.
-* `simplyConnectedSpace_of_union`: if both are simply connected, then so is the union.
+* `surjective_map_of_isSimplyConnected`: let `V` and `W` be open, and let `V ∩ W` be path connected.
+  If `W` is simply connected, `π₁(V) → π₁(V ∪ W)` is onto.
+* `simplyConnectedSpace_of_union`: if both are simply connected, then so is the union, under the
+  same conditions.
 
 The other half, which says when a loop is not contractible, is not needed in this generality and is
 not proved here.
@@ -292,7 +294,8 @@ theorem loops_eq_bot_of_isSimplyConnected (hx : x ∈ W) (hW : IsSimplyConnected
   rw [Subsingleton.elim p 1]
   exact map_one _
 
-/-- If every loop in `W` is contractible in `V ∪ W`, then `π₁(V) → π₁(V ∪ W)` is onto. -/
+/-- Let `V ∩ W` be path connected.  If every loop in `W` is contractible in `V ∪ W`, then
+`π₁(V) → π₁(V ∪ W)` is onto. -/
 theorem surjective_map_of_null (hV : IsOpen V) (hW : IsOpen W) (hVW : V ∪ W = univ)
     (hc : IsPathConnected (V ∩ W)) (hxV : x ∈ V) (hxW : x ∈ W)
     (h : ∀ γ : Path x x, (∀ s, γ s ∈ W) → γ.Homotopic (Path.refl x)) :
@@ -301,7 +304,8 @@ theorem surjective_map_of_null (hV : IsOpen V) (hW : IsOpen W) (hVW : V ∪ W = 
   rw [loops_eq_bot hxW h, sup_bot_eq] at h1
   exact MonoidHom.range_eq_top.mp h1
 
-/-- If `W` is simply connected, then `π₁(V) → π₁(V ∪ W)` is onto. -/
+/-- Let `V ∩ W` be path connected.  If `W` is simply connected, then `π₁(V) → π₁(V ∪ W)` is
+onto. -/
 theorem surjective_map_of_isSimplyConnected (hV : IsOpen V) (hW : IsOpen W) (hVW : V ∪ W = univ)
     (hc : IsPathConnected (V ∩ W)) (hxV : x ∈ V) (hxW : x ∈ W) (h : IsSimplyConnected W) :
     Function.Surjective (FundamentalGroup.map (incl V) ⟨x, hxV⟩) := by
