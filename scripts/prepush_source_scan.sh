@@ -69,7 +69,7 @@ repo=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
 gitdir=$(git rev-parse --absolute-git-dir 2>/dev/null) || gitdir=""
 
 work=$(mktemp -d "${TMPDIR:-/tmp}/prepush-scan.XXXXXX") || exit 0
-trap 'rm -rf "$work"' EXIT
+trap 'python3 -c "import shutil, sys; shutil.rmtree(sys.argv[1])" "$work"' EXIT
 
 # Every failure below is a hook problem, not a repository problem: fail OPEN,
 # so a broken guard can never be what stops work from landing.

@@ -222,8 +222,8 @@ jobs:
       # axiom outside the allow list, actually USED by an exported theorem,
       # must fail the pipeline -- otherwise "no unpermitted axioms" is
       # indistinguishable from a flag that never worked.  The plant exists
-      # only inside this job; it is never committed, and the tree is restored
-      # afterwards.
+      # only inside this job; it is never committed, and this is the last step on
+      # this machine.
       - name: Negative calibration (planted axiom must be rejected)
         run: |
           set -euo pipefail
@@ -240,4 +240,3 @@ jobs:
             exit 1
           fi
           echo "planted axiom correctly rejected"
-          rm GroupApproximation/PlantedKernelCalibration.lean

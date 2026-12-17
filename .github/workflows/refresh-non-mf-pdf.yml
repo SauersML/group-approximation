@@ -65,7 +65,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          rm -rf build && mkdir -p build
+          mkdir build   # the machine is fresh
           # Pin the timestamp to the source commit so an unchanged manuscript
           # rebuilds to an unchanged file and produces no commit.
           source_epoch="$(git log -1 --format=%ct -- "$TEX_FILE")"

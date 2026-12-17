@@ -392,8 +392,7 @@ jobs:
 
       - name: Compile and lint in pinned TeX Live
         run: |
-          rm -rf build
-          mkdir -p build
+          mkdir build   # the machine is fresh
           source_epoch="$(git log -1 --format=%ct -- "$TEX_FILE")"
           docker run --rm \
             -e SOURCE_DATE_EPOCH="$source_epoch" \
@@ -416,9 +415,7 @@ jobs:
           log_file="build/${base_name}.log"
           temporary_pdf="${PDF_FILE}.tmp"
 
-          rm -rf pdf-render-check
-          rm -f "$temporary_pdf"
-          mkdir -p pdf-render-check
+          mkdir pdf-render-check
 
           # ChkTeX's warnings 9, 12, 13, 25, and 38 are not reliable for this
           # mathematical manuscript: they flag half-open interval notation,

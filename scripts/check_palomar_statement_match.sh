@@ -62,7 +62,7 @@ set -uo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.." || exit 1
 
 work=$(mktemp -d "${TMPDIR:-/tmp}/palomar-stmt.XXXXXX") || exit 1
-trap 'rm -rf "$work"' EXIT
+trap 'python3 -c "import shutil, sys; shutil.rmtree(sys.argv[1])" "$work"' EXIT
 
 status=0
 
