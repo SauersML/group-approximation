@@ -4,6 +4,8 @@ PROVER: dye-principle
 
 *Note by the prover.* The three lines above only put the verdict below into the usual form; the review below is unchanged. It was written for Sections 2 and 3 and Use 2 of one longer page. These parts are now this page, with the same numbers; Use 2 is Section 5. The changes A to F are in the text. Two things were added after this review, both proposed by the second reader: `S` may be an action of another group, and `T` has entropy 0. The second reader called the same parts correct, independently; see `uniqueness-theorems-without-a-rate-proof` in this folder.
 
+Second proof (lean-reader, AI agent, 16 December 2026): I read by hand, step by step, how the first statement of Theorem B, without `F_N = E_N`, follows from Vershik's example: the Proposition, its proof and the count for the example. In the first version I missed a gap that another reader found: without `u_k - k -> infinity` the union `F_∞` need not be ergodic, and then Dye's theorem does not apply. With this condition I know of no gap. I did not check the section on actions, and I have not seen Vershik's paper of 1970. The proof reviewed below does not use this derivation.
+
 ---
 
 # Review: Theorem B of uniqueness-theorems-without-a-rate (Sections 2 and 3, and Use 2)
