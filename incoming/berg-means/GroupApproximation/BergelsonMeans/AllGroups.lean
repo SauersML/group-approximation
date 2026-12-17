@@ -23,8 +23,11 @@ actions depend on `g`, and `(X, μ)` is an arbitrary probability space.
   `k ≥ 2`, nothing is said about means on this algebra that are invariant only under
   `φ ↦ φ (· * a)`. On the larger algebra of the second theorem each side gives the same unique mean.
 
-**What was known** is said in `GroupApproximation.BergelsonMeans.Main`. For groups that are not
-amenable and `k ≥ 2` we found no earlier answer. This is not a priority claim.
+**What was known** is said in `GroupApproximation.BergelsonMeans.Main`. The step from countable
+groups to all groups is an addition only where amenability is missing: the theorem of Zorin-Kranich
+named there holds for amenable groups of any size. The existence of an invariant mean on every group
+follows from its existence on countable groups by compactness. For `k ≥ 2` without amenability we
+found no earlier proof that the mean is unique. This is not a priority claim.
 
 **The proof.** Let `φ` be in the algebra. For a finite set `S ⊆ G`, a countable set `W S ⊆ G` is
 enough to decide whether a combination of the translates of `φ` by elements of `S` is close to a

@@ -91,17 +91,18 @@ lemma exists_bounded_rep {f : X → 𝕜} (hf : MemLp f ∞ μ) :
     exact ENNReal.toReal_nonneg
   have h0 : eLpNormEssSup f μ ≠ ∞ := by
     rw [← eLpNorm_exponent_top]
-    exact hf.2.ne
+    exact hf.eLpNorm_ne_top
   have h1 : ∀ᵐ x ∂μ, ‖f x‖ ≤ C := by
     refine (ae_le_eLpNormEssSup (f := f) (μ := μ)).mono fun x hx => ?_
     have h2 := ENNReal.toReal_mono h0 hx
     rwa [toReal_enorm, ← hC] at h2
   obtain ⟨h, hh, hfh⟩ : ∃ h : X → 𝕜, Measurable h ∧ f =ᵐ[μ] h :=
-    ⟨hf.1.mk f, hf.1.stronglyMeasurable_mk.measurable, hf.1.ae_eq_mk⟩
+    ⟨hf.aestronglyMeasurable.mk f, hf.aestronglyMeasurable.stronglyMeasurable_mk.measurable,
+      hf.aestronglyMeasurable.ae_eq_mk⟩
   refine ⟨fun x => if ‖h x‖ ≤ C then h x else 0,
     Measurable.ite (measurableSet_le hh.norm measurable_const) hh measurable_const,
     ⟨C, fun x => ?_⟩, ?_⟩
-  · change ‖(if ‖h x‖ ≤ C then h x else 0 : 𝕜)‖ ≤ C
+  · change ‖if ‖h x‖ ≤ C then h x else 0‖ ≤ C
     by_cases hx : ‖h x‖ ≤ C
     · rw [if_pos hx]
       exact hx

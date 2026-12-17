@@ -28,12 +28,21 @@ this file. For all other groups see `GroupApproximation.BergelsonMeans.AllGroups
 
 **What was known.** For `k = 1` the answer is yes for all locally compact groups, by the theorem of
 C. Ryll-Nardzewski on weakly almost periodic functions; for `k = 2` and amenable groups it is yes by
-a theorem of V. Bergelson, R. McCutcheon and Q. Zhang (Amer. J. Math. 119 (1997)). Both are noted
-beside the question. For amenable groups and all `k`, the averages of these products over Følner
-sequences converge: this is a theorem of P. Zorin-Kranich (arXiv:1111.7292), who extended the method
-of M. Walsh (arXiv:1109.2922), with a second proof by T. Austin (arXiv:1309.4315). For every
-countable group and all `k`, S. Farhangi's preprint (hexagonmath.org, 2612.01756, Lemma 3.5) shows
-that an invariant mean exists.
+a theorem of V. Bergelson, R. McCutcheon and Q. Zhang (Amer. J. Math. 119 (1997)), which is about
+countable amenable groups. Both are noted beside the question. For `k = 1` the unique mean is
+already in R. Godement (Trans. Amer. Math. Soc. 63 (1948), 1-84), as U. Haagerup, S. Knudby and
+T. de Laat report (arXiv:1412.3033).
+
+For all locally compact amenable groups, countable or not, and all `k`, the averages of these
+products over Følner nets converge, and the limit does not depend on the net: this is a theorem of
+P. Zorin-Kranich (arXiv:1111.7292, Theorem 1.1), who extended the method of M. Walsh
+(arXiv:1109.2922). For amenable groups the uniqueness of the mean follows from it in a few lines,
+though we did not find this written down. (A group such as SO(3) is amenable with its topology but
+not without it; for such a group this is about the continuous actions.) T. Austin gave a second
+proof of the convergence for countable amenable groups (arXiv:1309.4315).
+
+For every countable group and all `k`, S. Farhangi's preprint (hexagonmath.org, 2612.01756,
+Lemma 3.5) shows that an invariant mean exists.
 
 **What is added here.** The mean is unique also for countable groups that are not amenable, for all
 `k ≥ 2`. This rests on the convergence of averages along random walks on every countable group, in
@@ -82,10 +91,12 @@ lemma conj_mem_adjoin (h : ∀ φ ∈ S, (fun g => conj (φ g)) ∈ Algebra.adjo
   · exact Subalgebra.algebraMap_mem _ (conj c)
   · have e : (fun g => conj ((ψ + ψ') g)) = (fun g => conj (ψ g)) + fun g => conj (ψ' g) :=
       funext fun g => map_add _ (ψ g) (ψ' g)
+    change (fun g => conj ((ψ + ψ') g)) ∈ Algebra.adjoin 𝕜 S
     rw [e]
     exact add_mem h1 h2
   · have e : (fun g => conj ((ψ * ψ') g)) = (fun g => conj (ψ g)) * fun g => conj (ψ' g) :=
       funext fun g => map_mul _ (ψ g) (ψ' g)
+    change (fun g => conj ((ψ * ψ') g)) ∈ Algebra.adjoin 𝕜 S
     rw [e]
     exact mul_mem h1 h2
 
@@ -106,7 +117,7 @@ lemma conj_correlation (f : ℕ → X → 𝕜) (g : G) :
   simp only [map_prod]
 
 lemma memLp_conj {f : X → 𝕜} (hf : MemLp f ∞ μ) : MemLp (fun x => conj (f x)) ∞ μ :=
-  hf.of_le (RCLike.continuous_conj.comp_aestronglyMeasurable hf.1)
+  hf.of_le (RCLike.continuous_conj.comp_aestronglyMeasurable hf.aestronglyMeasurable)
     (ae_of_all _ fun x => (RCLike.norm_conj (f x)).le)
 
 lemma conj_mem_correlationAlgebra : ∀ φ ∈ correlationAlgebra 𝕜 μ k T,
