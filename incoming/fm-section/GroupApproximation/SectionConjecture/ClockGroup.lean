@@ -351,6 +351,12 @@ instance : LocallyCompactSpace D.Q :=
 instance : LocallyCompactSpace D.G :=
   D.isClosed_G.isClosedEmbedding_subtypeVal.locallyCompactSpace
 
+instance : SecondCountableTopology D.G := by
+  haveI : Countable D.Q :=
+    (QuotientGroup.mk_surjective (s := Subgroup.zpowers D.z)).countable
+  haveI : SecondCountableTopology D.Q := inferInstance
+  exact (IsEmbedding.subtypeVal : IsEmbedding (Subtype.val : D.G → D.Q × P)).secondCountableTopology
+
 theorem continuous_clock : Continuous D.clock := by
   have h : Continuous fun a ↦ ((1 : D.Q), D.κ a) := continuous_const.prodMk D.continuous_κ
   exact h.subtype_mk fun a ↦ (D.clock a).2

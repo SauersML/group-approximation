@@ -2,7 +2,6 @@ import GroupApproximation.SectionConjecture.ClockGroup
 import GroupApproximation.SectionConjecture.PropertyT
 import Mathlib.Topology.Algebra.Group.Matrix
 import Mathlib.Topology.Instances.ZMod
-import Mathlib.Topology.Metrizable.Urysohn
 
 /-!
 # The section conjecture of Bowen and Burton is false
@@ -163,8 +162,10 @@ instance [SecondCountableTopology R] : SecondCountableTopology (thomG0 R) := by
   haveI : SecondCountableTopology (Matrix (Fin 5) (Fin 5) R) :=
     inferInstanceAs (SecondCountableTopology (Fin 5 → Fin 5 → R))
   haveI : SecondCountableTopology (Matrix.SpecialLinearGroup (Fin 5) R) :=
-    inferInstanceAs (SecondCountableTopology {A : Matrix (Fin 5) (Fin 5) R // A.det = 1})
-  infer_instance
+    (IsEmbedding.subtypeVal : IsEmbedding
+      (Subtype.val : {A : Matrix (Fin 5) (Fin 5) R // A.det = 1} → _)).secondCountableTopology
+  exact (IsEmbedding.subtypeVal : IsEmbedding
+    (Subtype.val : thomG0 R → Matrix.SpecialLinearGroup (Fin 5) R)).secondCountableTopology
 
 instance [TotallyDisconnectedSpace R] : TotallyDisconnectedSpace (thomG0 R) := by
   haveI : TotallyDisconnectedSpace (Matrix (Fin 5) (Fin 5) R) :=
@@ -224,8 +225,10 @@ def thomClock : ClockData (Multiplicative Zhat) (thomG0 ℤ) (thomG0 Zhat) where
     have h1 : a = Multiplicative.ofAdd ((Int.castRingHom Zhat) (corner g)) := by
       rw [← corner_thomMap, h, corner_central, ofAdd_toAdd]
     rw [h1, ← thomMap_central] at h
-    rw [thomMap_injective intCast_zhat_injective h, ← central_zpow]
-    exact Subgroup.zpow_mem_zpowers _ _
+    have h2 : thomCentral ℤ (Multiplicative.ofAdd 1) ^ corner g = g := by
+      rw [central_zpow]
+      exact (thomMap_injective intCast_zhat_injective h).symm
+    exact Subgroup.mem_zpowers_iff.mpr ⟨corner g, h2⟩
 
 instance : Infinite (thomG0 ℤ) := Infinite.of_injective _ (thomCentral_injective (R := ℤ))
 
@@ -234,6 +237,13 @@ instance : Countable (thomG0 ℤ) := by
   haveI : Countable (Matrix.SpecialLinearGroup (Fin 5) ℤ) :=
     inferInstanceAs (Countable {A : Matrix (Fin 5) (Fin 5) ℤ // A.det = 1})
   infer_instance
+
+instance : PolishSpace (thomG0 Zhat) := by
+  haveI : PolishSpace (Matrix (Fin 5) (Fin 5) Zhat) :=
+    inferInstanceAs (PolishSpace (Fin 5 → Fin 5 → Zhat))
+  haveI : PolishSpace (Matrix.SpecialLinearGroup (Fin 5) Zhat) :=
+    (Matrix.SpecialLinearGroup.isClosedEmbedding_val (n := Fin 5) (R := Zhat)).polishSpace
+  exact (isClosed_thomG0 Zhat).isClosedEmbedding_subtypeVal.polishSpace
 
 /-- **The section conjecture of Bowen and Burton is false.** There are a locally compact second
 countable group `G`, a free action of `G` on a standard probability space which preserves the
@@ -248,8 +258,6 @@ theorem not_soficSectionConjecture : ¬SoficSectionConjecture := by
   haveI : BorelSpace (thomG0 Zhat) := ⟨rfl⟩
   letI : MeasurableSpace D.G := borel _
   haveI : BorelSpace D.G := ⟨rfl⟩
-  letI : MetricSpace (thomG0 Zhat) := TopologicalSpace.metrizableSpaceMetric _
-  haveI : PolishSpace (thomG0 Zhat) := inferInstance
   exact D.not_isSofic hasKazhdanPropertyT_thomG0_int
     (h D.G (thomG0 Zhat) (unitHaar (thomG0 Zhat))
       (Filter.Eventually.of_forall fun x g hg ↦ D.eq_one_of_smul_eq g x hg) (range D.clock) D.S
