@@ -30,3 +30,11 @@ Proof: let `d(g)` be the dimension of the contracting part of `r(g)^(-1)`. Take 
 ---
 
 *Note by the prover:* after this report the evenness of `n` with its proof and additions 1 to 4 went into the pages, close to the reader's words. The prover checked the proof of evenness. Nothing else in the argument was changed; the last sentence of (d) and the reason for the first inequality in (a) were written out.
+
+*Second look by the reader, 16 December 2026.* The report above is for the draft with sha256 beginning `e4db8eed950c`. I then read the claim page and the proof page as they stand in b0059765bf3, with all lines that were added or changed. The verdict stays: correct.
+
+- *Evenness of `n`*, now in the theorem itself, and additions 1 to 4: as I meant them.
+- *The first inequality in (a):* right. `h_i` and `h_j` lie on one segment, so the difference of their lengths is their distance.
+- *The last sentence of (d):* right.
+- *New on the claim page: for `n = 3` the absence of unipotents is not enough.* Right. For `g != 1` in `F = <A^N, B^N>`, acting on `Z^2 + Z`, the eigenvalues are `l, 1/l, 1` with `|l| != 1`, so `g` is not unipotent. The last summand is central, so the group contains `F x Z`, which does not have the property.
+- *Quadratic forms, `n = 3`:* the two facts stated are right. Each `g` has the eigenvalue 1 there, and `F` fixes no form except 0. The page claims nothing more.

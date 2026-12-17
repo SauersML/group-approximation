@@ -32,6 +32,8 @@ A group has the *Howson property* if the intersection of any two finitely genera
 - *Groups with the property.* Let `A`, `B` in `SL(2,Z)` have traces larger than 2 in absolute value and no common eigenvector. For large `N` the matrices `A^N`, `B^N` generate a free group in which every element except 1 is hyperbolic (ping-pong). So `Z^2 x| <A^N, B^N>` has the property. It contains `Z^2 x| Z`, and it is not a free product of smaller groups that are known to have it.
 - *Groups without it.* Every group that contains `Z^2 x| F` with `F <= SL(2,Z)` not virtually cyclic and with one unipotent matrix except 1. One does not need a subgroup of finite index in `SL(2,Z)`.
 
+**A remark on Anosov subgroups.** M. Kapovich asks whether the intersection of two Anosov subgroups of `SL(3,Z)` is always finitely generated (problem lists of BIRS 2019, Question 4.5, and ICERM 2022, Problem 3.17). For two Anosov subgroups `H`, `K` inside one and the same `Z^2 x| SL(2,Z)` the answer is yes. They contain no unipotent matrix except 1. So they meet `Z^2` only in 0, their images in `SL(2,Z)` have no unipotents either, and in particular `H` and `K` are virtually free. By Theorem 2, as in the proof of Theorem 1 with `N = 0`, `H ∩ K` is finitely generated. This is a small special case. It says nothing about subgroups that fix no line and no plane, which are the heart of the question.
+
 ## Definition
 
 `r: F -> GL(n,R)` is *hyperbolic along reduced words* if there are `K >= 1` and `0 < q < 1` such that for every reduced word `s_1 ... s_m`, with `A_i = r(s_i)^(-1)`, there are projections `T_0, ..., T_m` of `R^n` with `|T_i| <= K`, `|1 - T_i| <= K`, `A_i T_(i-1) = T_i A_i`, and for `0 <= i <= j <= m`
