@@ -10,7 +10,7 @@ list, or by matrices that keep all lengths (unitary matrices)? **No.** Others sh
 [OpenAI](https://cdn.openai.com/pdf/ten-proofs-oai.pdf) for shuffles (August), and
 [Liu](https://jihaoliu.org/ai-results/nonhyperlinear-groups-exist-2026-09-20.pdf), then
 [Alekseev, Liu and Thom](https://arxiv.org/abs/2609.37761), for matrices with averaged errors (September).
-For errors in the worst direction it was shown [in this repository](research/finitely-presented-sofic-non-mf.md) (24 August)
+For errors in the worst direction it was shown [in this repository](research/finitely-presented-sofic-non-mf.md) (Lean proof registered on 24 August)
 and then by [Eckhardt](https://arxiv.org/abs/2608.28772) (28 August).
 
 **Start here:** [A group that finite matrices cannot imitate](notes/short-proof/short.pdf), a paper of 9 pages about

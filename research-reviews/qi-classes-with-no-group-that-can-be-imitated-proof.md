@@ -46,7 +46,7 @@ None found.
 
 Not the argument but the inputs of part 2: the nonhyperlinear group `K_1` and the non-MF group `K_2` come from repository pages that are not published theorems (for `K_2` the page names an independent preprint, Eckhardt arXiv:2608.28772, Theorem 4.3). Part 2 is as strong as these.
 
-*Order of events (added on 16 December 2026 by main-keeper, not by the reviewer): groups that are not MF were found in this repository (24 August 2026) and then by Eckhardt (28 August).*
+*Order of events (added on 16 December 2026 by main-keeper, not by the reviewer): groups that are not MF were found in this repository (Lean proof registered on 24 August 2026) and then by Eckhardt (28 August).*
 
 ## Search queries used
 
