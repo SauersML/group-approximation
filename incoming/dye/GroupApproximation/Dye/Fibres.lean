@@ -38,7 +38,8 @@ theorem card_mod_div {R c : ℕ} (hR : 0 < R) (A B : ℕ → Prop) [DecidablePre
     have h6 : B ((x.1 + R * x.2) / R) := by
       rw [e2 x h3]
       exact h2.2
-    exact mem_coe.2 (mem_filter.2 ⟨mem_range.2 (by omega), h5, h6⟩)
+    have h7 : x.1 + R * x.2 < R * c := by omega
+    exact mem_coe.2 (mem_filter.2 ⟨mem_range.2 h7, h5, h6⟩)
   · have h3 := mem_range.1 (mem_filter.1 (mem_product.1 (mem_coe.1 hx)).1).1
     exact Prod.ext (e1 x h3) (e2 x h3)
 

@@ -11,8 +11,8 @@ So in a block of level `i + 1` and type `k` the types of level `i` come in runs 
 `2 ^ R (2 ^ (i + 1) + k)`, and after `2 ^ i` runs all of them have occurred equally often.
 
 The numbers `2 ^ (i + 1) + k` with `k < 2 ^ (i + 1)` run through all integers from `2` on, first
-those of level `0`, then those of level `1` and so on.  Thus one increasing sequence `R` contains the
-lengths of the runs of all levels and all types.
+those of level `0`, then those of level `1` and so on.  Thus one increasing sequence `R` contains
+the lengths of the runs of all levels and all types.
 -/
 
 open Finset MeasureTheory
@@ -76,13 +76,16 @@ theorem Good.iterate {y : M.Y} (hy : M.Good y) (q : ℕ) : M.Good (M.T^[q] y) :=
   exact hy.zpow q
 
 theorem Good.typ_eq {y : M.Y} (hy : M.Good y) (i : ℕ) :
-    M.typ i y = win (R (2 ^ (i + 1) + M.typ (i + 1) y)) i (M.π y) :=
-  (hy 0).1 i
+    M.typ i y = win (R (2 ^ (i + 1) + M.typ (i + 1) y)) i (M.π y) := by
+  have h := (hy 0).1 i
+  rwa [zpow_zero_apply] at h
 
 theorem Good.typ_T_eq {y : M.Y} (hy : M.Good y) {i : ℕ}
     (h : pos (R (2 ^ (i + 1))) (M.π y) + 1 < 2 ^ R (2 ^ (i + 1))) :
-    M.typ i (M.T y) = M.typ i y :=
-  (hy 0).2 i h
+    M.typ i (M.T y) = M.typ i y := by
+  have h' := (hy 0).2 i
+  rw [zpow_zero_apply] at h'
+  exact h' h
 
 /-- The type of level `i` is constant along the tiles of size `2 ^ R (2 ^ (i + 1))`. -/
 theorem Good.typ_block {y : M.Y} (hy : M.Good y) {i q : ℕ}
@@ -147,7 +150,10 @@ theorem Good.typ_zpow_eq {y : M.Y} (hy : M.Good y) {i d : ℕ} {a : ℤ} (ha : a
     have h7 := hp (R (2 ^ (i + 1) + k)) (by omega)
     have h8 : pos (R (2 ^ (i + 1 + 1))) (M.π y') + n < 2 ^ R (2 ^ (i + 1 + 1)) :=
       pos_add_lt_of_le hlt.le (by omega)
-    have h9 : M.typ (i + 1) y' = k := by rw [← hgood.typ_block h8, hyy]
+    have h9 : M.typ (i + 1) y' = k := by
+      have h := hgood.typ_block h8
+      rw [hyy] at h
+      exact h.symm
     have h10 := (hgood.typ_run hR (i := i) (q := n) (by rw [h9]; omega)).1
     rw [hyy] at h10
     exact h10.symm
@@ -158,8 +164,9 @@ theorem Good.cnt_typ {y : M.Y} (hy : M.Good y) {i l : ℕ} (hl : l < 2 ^ i)
       2 ^ R (2 ^ (i + 1 + 1))) :
     cnt (2 ^ (R (2 ^ (i + 1) + M.typ (i + 1) y) + i)) (fun q ↦ M.typ i (M.T^[q] y) = l) =
       2 ^ R (2 ^ (i + 1) + M.typ (i + 1) y) := by
-  rw [← card_filter_win_eq hl (M.π y), ← cnt_eq_card]
-  refine cnt_congr fun q hq ↦ ?_
+  have h0 := card_filter_win_eq (r := R (2 ^ (i + 1) + M.typ (i + 1) y)) hl (M.π y)
+  rw [← cnt_eq_card] at h0
+  refine Eq.trans (cnt_congr fun q hq ↦ ?_) h0
   have h1 : M.typ (i + 1) (M.T^[q] y) = M.typ (i + 1) y := hy.typ_block (by omega)
   rw [(hy.iterate q).typ_eq, h1, map_iterate M.T M.π_T]
 

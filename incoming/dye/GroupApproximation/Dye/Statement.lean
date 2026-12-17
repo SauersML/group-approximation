@@ -71,7 +71,7 @@ def NoRateForDye : Prop :=
 /-! ## The stronger form: one of the two is always the odometer `x ↦ x + 1` of the `2`-adic
 integers, and `φ` tends to infinity, monotone or not -/
 
-instance : MeasurableSpace ℤ_[2] := borel ℤ_[2]
+noncomputable instance : MeasurableSpace ℤ_[2] := borel ℤ_[2]
 
 instance : BorelSpace ℤ_[2] := ⟨rfl⟩
 

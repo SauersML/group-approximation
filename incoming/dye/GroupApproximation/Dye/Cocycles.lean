@@ -4,9 +4,9 @@ import GroupApproximation.Dye.Model
 /-!
 # What an integrable orbit equivalence with the odometer gives
 
-A `Link` is an orbit equivalence of the odometer and a transformation `T` with types, with measurable
-cocycles `α` and `β`, together with bounds for the measures of the sets where `|α|` or `|β|` is
-large.  An integrable orbit equivalence gives a link (`exists_link`); the cocycles are measurable by
+A `Link` is an orbit equivalence of the odometer and a transformation `T` with types, with
+measurable cocycles `α` and `β`, together with bounds for the measures of the sets where `|α|` or
+`|β|` is large.  An integrable orbit equivalence gives a link (`exists_link`); the cocycles are measurable by
 themselves, since the orbits are free.
 
 `Link.Nice x` says that everything that holds almost everywhere holds along the whole orbit of `x`.
@@ -182,7 +182,7 @@ namespace Link
 variable {φ : ℝ≥0 → ℝ≥0} {M : TypeModel R} (E : Link φ M)
 
 /-- The type of level `i` at the image of `x`. -/
-def L (i : ℕ) (x : ℤ_[2]) : ℕ :=
+noncomputable def L (i : ℕ) (x : ℤ_[2]) : ℕ :=
   M.typ i (E.F x)
 
 theorem measurable_L (i : ℕ) : Measurable (E.L i) :=
@@ -192,7 +192,7 @@ theorem L_lt (i : ℕ) (x : ℤ_[2]) : E.L i x < 2 ^ i :=
   M.typ_lt i _
 
 /-- The point that `T ^ a` makes of `x`. -/
-def move (a : ℤ) (x : ℤ_[2]) : ℤ_[2] :=
+noncomputable def move (a : ℤ) (x : ℤ_[2]) : ℤ_[2] :=
   E.G ((M.T.toEquiv ^ a) (E.F x))
 
 theorem measurePreserving_move (a : ℤ) : MeasurePreserving (E.move a) haar haar :=

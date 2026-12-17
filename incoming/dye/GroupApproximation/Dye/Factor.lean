@@ -73,7 +73,8 @@ theorem measurePreserving_factor : MeasurePreserving π m haar := by
   rintro _ ⟨n, p, rfl⟩
   rw [Measure.map_apply hπ (hC n p)]
   have h1 := measureReal_pos_eq hT hπ hπT n p
-  have h2 := measureReal_pos_eq measurePreserving_odometer (π := id) measurable_id odometer_apply n p
+  have h2 := measureReal_pos_eq measurePreserving_odometer (π := id) measurable_id
+    odometer_apply n p
   exact (ENNReal.toReal_eq_toReal_iff' (measure_ne_top _ _) (measure_ne_top _ _)).1
     (h1.trans h2.symm)
 

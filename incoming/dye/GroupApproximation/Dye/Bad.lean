@@ -314,8 +314,8 @@ theorem measureReal_leaves_le (n i k s : ℕ) :
 
 variable {E}
 
-/-- The counting: along a tile inside the type `k` every type of level `i` fills its share, up to the
-points from which a period leaves the tile or the block. -/
+/-- The counting: along a tile inside the type `k` every type of level `i` fills its share, up to
+the points from which a period leaves the tile or the block. -/
 theorem Nice.cnt_le {z : ℤ_[2]} (hz : E.Nice z) (hR : StrictMono R) {n i k l : ℕ}
     (hz0 : pos n z = 0) (hk : ∀ q < 2 ^ n, E.L (i + 1) (z + (q : ℕ)) = k) (hl : l < 2 ^ i) :
     2 ^ i * cnt (2 ^ n) (fun q ↦ E.L i (z + (q : ℕ)) = l) ≤

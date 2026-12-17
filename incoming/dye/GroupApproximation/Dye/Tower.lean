@@ -55,12 +55,12 @@ section Powers
 variable {Z : Type*} [MeasurableSpace Z] (T : Z ≃ᵐ Z)
 
 theorem coe_zpow_natCast (n : ℕ) : ⇑(T.toEquiv ^ (n : ℤ)) = T^[n] := by
-  rw [zpow_natCast, ← Equiv.Perm.iterate_eq_pow]
-  rfl
+  rw [zpow_natCast]
+  exact (Equiv.Perm.iterate_eq_pow T.toEquiv n).symm
 
 theorem coe_zpow_neg_natCast (n : ℕ) : ⇑(T.toEquiv ^ (-(n : ℤ))) = T.symm^[n] := by
-  rw [zpow_neg, zpow_natCast, ← inv_pow, ← Equiv.Perm.iterate_eq_pow]
-  rfl
+  rw [zpow_neg, zpow_natCast, ← inv_pow]
+  exact (Equiv.Perm.iterate_eq_pow T.toEquiv⁻¹ n).symm
 
 theorem measurable_zpow (a : ℤ) : Measurable ⇑(T.toEquiv ^ a) := by
   obtain ⟨n, rfl | rfl⟩ := a.eq_nat_or_neg
@@ -81,13 +81,11 @@ theorem zpow_add_apply (a b : ℤ) (z : Z) :
     (T.toEquiv ^ (a + b)) z = (T.toEquiv ^ a) ((T.toEquiv ^ b) z) := by
   rw [zpow_add, Equiv.Perm.mul_apply]
 
-theorem zpow_one_apply (z : Z) : (T.toEquiv ^ (1 : ℤ)) z = T z := by
-  rw [zpow_one]
-  rfl
+theorem zpow_one_apply (z : Z) : (T.toEquiv ^ (1 : ℤ)) z = T z :=
+  congrArg (fun e : Equiv.Perm Z ↦ e z) (zpow_one T.toEquiv)
 
-theorem zpow_zero_apply (z : Z) : (T.toEquiv ^ (0 : ℤ)) z = z := by
-  rw [zpow_zero]
-  rfl
+theorem zpow_zero_apply (z : Z) : (T.toEquiv ^ (0 : ℤ)) z = z :=
+  congrArg (fun e : Equiv.Perm Z ↦ e z) (zpow_zero T.toEquiv)
 
 /-- Along the orbit of `z` the map `π` moves by the odometer. -/
 theorem map_zpow {π : Z → ℤ_[2]} (hπT : ∀ z, π (T z) = π z + 1) (a : ℤ) (z : Z) :
@@ -186,6 +184,8 @@ theorem measureReal_le_of_tower [IsFiniteMeasure m] (n : ℕ) {E E' : Set Z} (hE
           · exact (Finset.measurable_fun_sum _ fun q _ ↦
               (hm.comp (hT.iterate q).measurable).const_mul _).aemeasurable
           · filter_upwards [h] with z hz h0
+            change ∑ q ∈ range (2 ^ n), E.indicator (1 : Z → ℝ≥0∞) (T^[q] z) ≤
+              ∑ q ∈ range (2 ^ n), ENNReal.ofReal c * E'.indicator (1 : Z → ℝ≥0∞) (T^[q] z)
             rw [← mul_sum, key, key]
             have h2 := ENNReal.ofReal_le_ofReal (hz h0)
             rwa [ENNReal.ofReal_mul hc, ENNReal.ofReal_natCast, ENNReal.ofReal_natCast] at h2
@@ -220,7 +220,7 @@ theorem measureReal_pos_lt_le [IsProbabilityMeasure m] (n a : ℕ) :
   have h1 := measureReal_le_of_tower hT hπ hπT n (E := {z | pos n (π z) < a}) (E' := Set.univ)
     (((measurable_pos n).comp hπ) (measurableSet_Iio (a := a))) MeasurableSet.univ
     (c := a / 2 ^ n) (by positivity) (Filter.Eventually.of_forall fun z h0 ↦ by
-      rw [cnt_of_forall fun q _ ↦ Set.mem_univ _]
+      rw [cnt_of_forall (P := fun q ↦ T^[q] z ∈ Set.univ) fun q _ ↦ Set.mem_univ _]
       push_cast
       rw [div_mul_cancel₀ _ (by positivity)]
       have h2 : cnt (2 ^ n) (fun q ↦ T^[q] z ∈ {z | pos n (π z) < a}) ≤ #(range a) := by
