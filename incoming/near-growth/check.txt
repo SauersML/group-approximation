@@ -1,4 +1,4 @@
-# near-growth, 2026-12-16 19:40: NearGrowth: a near action can grow faster than its group
+# near-growth, 2026-12-16 20:42: NearGrowth: a near action can grow faster than its group
 GroupApproximation.NearGrowth.Defs
 GroupApproximation.NearGrowth.Choices NearGrowth.IsGrowthFunction.asympLE NearGrowth.exists_isGrowthFunction
 GroupApproximation.NearGrowth.Group NearGrowth.growth_le_exp

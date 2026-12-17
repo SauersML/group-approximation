@@ -13,7 +13,8 @@ The answer is no, for Grigorchuk's group.
   near action of finite type all of whose growth functions are at least `exp (r / h r)` for large
   `r`.
 * `growth_le_exp` (in `Group.lean`): the growth of the group itself is asymptotically bounded above
-  by `exp (n ^ (4 / 5))`. This is a weak form of a theorem of Grigorchuk.
+  by `exp (n ^ (4 / 5))`. Grigorchuk proved that the growth is subexponential; this bound is a weak
+  form of a theorem of Bartholdi and of Muchnik and Pak.
 * `exists_nearAction_not_le_exp_four_fifths`: Grigorchuk's group has a near action of finite type
   none of whose growth functions is asymptotically bounded above by `exp (n ^ (4 / 5))`.
 * `not_nearActionsGrowAtMostLikeGroup`, `not_question8B1`: so the growth of the near action is not
@@ -165,7 +166,7 @@ theorem AsympLE.trans {f g e : ℕ → ℝ} (he : Monotone e) (h0 : ∀ n, 0 ≤
   linarith
 
 /-- If `exp (r / log r) ≤ f r` for all large `r`, then `f` is not asymptotically bounded above by
-`exp (n ^ β)`, for no `β < 1`. -/
+`exp (n ^ β)`, for any `β` with `0 < β < 1`. -/
 theorem not_asympLE_exp {f : ℕ → ℝ}
     (hf : ∀ᶠ r : ℕ in atTop, Real.exp ((r : ℝ) / Real.log r) ≤ f r) {β : ℝ} (hβ0 : 0 < β)
     (hβ1 : β < 1) : ¬ AsympLE f fun n ↦ Real.exp ((n : ℝ) ^ β) := by
