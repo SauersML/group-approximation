@@ -8,8 +8,8 @@ Everything here is about matrices of one size; no group is mentioned.
 * `esq_hidden_le`, `lnorm_hidden_sub_le`: the list `H(Y)` moves at most six times as much as `Y`;
 * `energy_carry`, `energy_family_le`: energies seen from another place, and for another family of unitaries;
 * `energy_drop_le`: the mixture without the room `i` sees the other rooms only;
-* `avg_le_sc_lavg`, `sc_lavg_le_avg`: (c) of the text, for a mixture in the place of `D` and in the place of
-  the first player.
+* `avg_le_sc_lavg`: the score of a mixture is at least the average score of its parts, since one rule must serve them all;
+* `sc_lavg_le_avg`: for a mixture in the place of the first player the score is at most the average score.
 -/
 
 open Matrix

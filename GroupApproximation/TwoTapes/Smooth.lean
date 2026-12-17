@@ -9,7 +9,7 @@ import Mathlib.Analysis.SpecificLimits.Normed
 For the half `b` and generating switches `s x`, `xen b Φ v` is the sum of the squared displacements of `v` by the generators of the half.
 The element `L b m p` of the group algebra is an average of group elements.  We prove, uniformly over all actions by isometries,
 
-* `exists_smooth`: for every `ρ > 0` there are `m` and `p` with `xen (L v) ≤ ρ xen v` for both halves (`ρ` is the square of the factor in the text);
+* `exists_smooth`: for every `ρ > 0` there are `m` and `p` with `xen (L v) ≤ ρ xen v` for both halves (so `L v` hardly moves);
 * `exists_drift`: `L v` differs from the magnifier applied to `v` by at most a constant times `√(xen v)`.
 -/
 

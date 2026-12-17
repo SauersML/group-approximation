@@ -5,7 +5,10 @@ import GroupApproximation.TwoTapes.Hotel.CopiesModels
 /-!
 # Copies are free
 
-This is Lemma 1 of the text.  `Lam q i` is the average `Λ_i = M_i ^ q`, where `M_i` is the average of the maps
+A list that `A` moves only a little can be made quiet for most of the rooms: over all rooms, the squares of the energies add up
+to at most a number that does not depend on how many rooms there are.
+
+`Lam q i` is the average `Λ_i = M_i ^ q`, where `M_i` is the average of the maps
 `(1 + r) / 2` over the moves `r` outside the room `i`: the copies of the `u j` and `v j` (from the identities
 `1 - s t = ∑ j, (u j - v j) * (1 - h j)`) in the other rooms, or in all rooms but room `i`, and their inverses.
 

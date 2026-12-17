@@ -3,7 +3,7 @@ import GroupApproximation.TwoTapes.Hide
 /-!
 # The list with the hidden switches
 
-For a list `Y` and switches `x e`, all equally likely, `hidden x Y` is the list `H(Y) = YYYQYYY` of the text, where `Q` is
+For a list `Y` and switches `x e`, all equally likely, `hidden x Y` is the list `H(Y) = YYYQYYY`, where `Q` is
 the mixture of the switches.
 
 * `full_hidden`, `lsym_hidden`: `H(Y)` is full and symmetric if `Y` is and the switches are Hermitian;

@@ -4,9 +4,8 @@ import GroupApproximation.TwoTapes.Perfect.Late
 /-!
 # A criterion for groups that are not hyperlinear
 
-This is the theorem of the page `nonhyperlinear-by-copies-of-a-perfect-group`.  To apply it to a group `G`, give a term of
-`FreeCopies G`: this structure lists all hypotheses, with the numbers (H0) to (H4) of the page.  No other file is needed for
-that.  There are two conclusions:
+To apply the criterion to a group `G`, give a term of `FreeCopies G`: this structure lists all hypotheses, (H0) to (H4).  No
+other file is needed for that.  There are two conclusions:
 
 * `FreeCopies.central_to_one`: every good enough approximate representation of `G` by unitary matrices, of any size, sends the
   central element close to `1`, in the normalised Hilbert--Schmidt norm `mnorm`.  This is the finite form of the statement that
@@ -16,7 +15,7 @@ that.  There are two conclusions:
 
 `FreeCopies.ofPerfect` is the case of a perfect group `A`: then `P = A`, and the first half of (H4) is not needed.
 
-No element is supposed to have finite order.  The page also supposes that `G` is countable; the proof does not need it.
+No element is supposed to have finite order, and `G` need not be countable.
 -/
 
 namespace GroupApproximation.TwoTapes.Perfect

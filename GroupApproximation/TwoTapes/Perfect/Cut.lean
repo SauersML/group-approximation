@@ -7,11 +7,11 @@ import GroupApproximation.TwoTapes.Perfect.Rival
 /-!
 # If a central element does not go to `1`, then in some good models it is close to another scalar
 
-Let `c` be central in a group, and suppose that arbitrarily good models do not send `c` close to `1`.  The text cuts a tracial
-ultraproduct at a point of the spectrum of `c`.  Here is a proof in the matrices.  Let `ctr c M` be the normalised trace of the
-matrix of `c`, and let `R` be the largest value that `|ctr c M - 1| ^ 2` can have, up to small errors, in arbitrarily good models
-`M`.  Then `R > 0`.  In a good model that nearly reaches `R`, the matrix of `c` is close to the scalar `ctr c M`: otherwise one of
-the two rivals in `Rival.lean` would be a good model with a larger value.
+Let `c` be central in a group, and suppose that arbitrarily good models do not send `c` close to `1`.  In a tracial ultraproduct
+one could cut at a point of the spectrum of `c`.  Here is a proof in the matrices.  Let `ctr c M` be the normalised trace of the
+matrix of `c`, and let `R` be the largest value that `|ctr c M - 1| ^ 2` can have, up to small errors, in arbitrarily good
+models `M`.  Then `R > 0`.  In a good model that nearly reaches `R`, the matrix of `c` is close to the scalar `ctr c M`:
+otherwise one of the two rivals in `Rival.lean` would be a good model with a larger value.
 
 * `frequently_separated`: a hyperlinear group has arbitrarily good models that separate `c` from `1`;
 * `late_vary`: the comparison with the rivals;

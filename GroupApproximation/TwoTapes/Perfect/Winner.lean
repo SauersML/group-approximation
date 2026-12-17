@@ -4,7 +4,8 @@ import GroupApproximation.TwoTapes.PickSide
 /-!
 # Nobody wins on one side
 
-Lemma 4 of the text.  A list is quiet if it is full and symmetric and has energy at most `α`.
+In one of the two directions of the swap there is a quiet list against which no quiet list scores more than `1/2`.  A list is
+quiet if it is full and symmetric and has energy at most `α`.
 
 * `exists_quiet_side`: for one of the two directions `e` there is a quiet list `X` with `m_X(σᵉ Z) ≤ 1/2` for all
   quiet lists `Z`.  It may depend on the matrices which direction this is.  The minimax theorem is in `PickSide.lean`;

@@ -5,15 +5,17 @@ import GroupApproximation.TwoTapes.NearFit
 /-!
 # Hidden switches are noticed
 
-The proposition with this name in the text, for matrices of any size `d`: `m_Y(YYYQYYY) ≥ 5/8 - 2/N - 16 N ε`.
-`v` is an orthogonal list with squared norms `a`, that is, the pieces of a full symmetric list `Y`; the score
-`sc v a (cov Z)` is `d` times the score `m_Y(Z)` of the text, because norms are plain there.
+For matrices of any size `d`: `m_Y(YYYQYYY) ≥ 5/8 - 2/N - 16 N ε`, where `Q` is the mixture of `N` switches.
+`v` is an orthogonal list with squared norms `a`, that is, the pieces of a full symmetric list `Y`.  Let `R_i` be the right
+multiplication by `v i`.  The score `m_Y(Z)` says how badly `R_i` can be predicted on the members of `Z`: it is the least value
+of `∑ i, (∑ q, |(R_i - F_i) (Z q)| ^ 2 + a i * |F_i| ^ 2)` over all linear rules `F_i`, in normalised norms.  Here norms are plain,
+so `sc v a (cov Z)` is `d * m_Y(Z)`.
 
-* `sc_lip'`: property (d) of the score, `|m_X(Z) - m_X(Z')| ≤ 2 |Z - Z'|` for lists of norm at most `1`;
-* `finely_cut_le`: property (e), finely cut parts are expensive;
+* `sc_lip'`: the score is Lipschitz, `|m_X(Z) - m_X(Z')| ≤ 2 |Z - Z'|` for lists of norm at most `1`;
+* `finely_cut_le`: finely cut parts are expensive;
 * `ask`: we ask a matrix the questions `w 0, w 1, …` until one of them is answered by "minus"; `sum_ask_le` is
   the theorem of Pythagoras for this, and `ask_close` says that small errors add up;
-* `cutList`: the list `H'` of the text, in which the switches are told apart without errors;
+* `cutList`: a list `H'` close to `YYYQYYY`, in which the switches are told apart without errors;
 * `cutList_fine`: the good rows of `H'` are cut `N` times finer (Step 2);
 * `notice`: the proposition.
 -/
@@ -187,7 +189,7 @@ theorem lnorm_lavg_le {X : κ → ι → Mat d} {r : ℝ} (hr : 0 ≤ r) (h : �
   have h2 : lavg (fun _ : κ => (0 : ι → Mat d)) = 0 := smul_zero _
   rwa [h2, sub_zero] at h1
 
-/-- (d) of the text: the score is Lipschitz, for lists of norm at most `1`. -/
+/-- The score is Lipschitz in the list: `|m(D) - m(E)| ≤ 2 |D - E|` for lists of norm at most `1`. -/
 theorem sc_lip' (hv : IsOrth v a) {D E : κ → Mat d} (hD : lnorm D ≤ 1) (hE : lnorm E ≤ 1) :
     sc v a (cov D) ≤ sc v a (cov E) + 2 * d * lnorm (D - E) := by
   have key : ∀ {Z : κ → Mat d}, lnorm Z ≤ 1 → fsq (colMat Z) ≤ d := fun {Z} hZ => by
@@ -202,7 +204,7 @@ theorem sc_lip' (hv : IsOrth v a) {D E : κ → Mat d} (hD : lnorm D ≤ 1) (hE 
   rw [h2, h3, ← cov_eq, ← cov_eq] at h1
   exact h1
 
-/-- (e) of the text: finely cut parts are expensive.  For each `h`, the part `s h` of `Z` is finely cut, compared with the
+/-- Finely cut parts are expensive.  For each `h`, the part `s h` of `Z` is finely cut, compared with the
 piece `v h`; the rows of `M` are matrices `m`. -/
 theorem finely_cut_le (Z : κ → Mat d) (s : ι → Finset κ) {t : ℝ} (ht : 0 < t)
     (h : ∀ h, ∀ M : Matrix (Vx d) (Vx d) ℂ, ∑ q ∈ s h, fsq (M * vecM (Z q)) ≤ t * a h * fsq M) :
@@ -353,7 +355,7 @@ theorem fsq_mul_lavg (M : Matrix (Vx d) (Vx d) ℂ) (X : Fin N → κ → Mat d)
     rfl
   rw [h, Matrix.mul_smul, fsq_smul, Complex.norm_real, Real.norm_eq_abs, sq_abs, inv_sqrt_card_sq, Fintype.card_fin]
 
-/-- The list `H'` of the text: the member `y x_β p` of `YYYQYYY` is replaced by
+/-- The list `H'`, in which the switches are told apart without errors: the member `y x_β p` of `YYYQYYY` is replaced by
 `P_1 ⋯ P_{β-1} (1 - P_β) (y x_β p)`. -/
 def cutList (v : ι → Mat d) (x w : Fin N → UMat d) : Fin N × (((ι × ι) × ι) × ((ι × ι) × ι)) → Mat d :=
   lavg fun e => app (ask N (fun α => keep (w α)) e) (around1 (x e : Mat d) v)
