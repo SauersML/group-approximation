@@ -94,18 +94,25 @@ Two runs of `run.sh now`. The start from a line is complete (400, 100 and 40 map
 * `n = 1024 -> 8192`, `b = 16, 32` (1000 and 200 maps),
 * `n = 2048 -> 16384`, `b = 32, 64` (1000 and 240 maps),
 
-for both networks. The tasks are in `ratio.sh`, the evaluation is `ratio.py`. This plan was changed before its run: the first version, published on the same day, compared `E(b,n)/b` itself, where the constant part can hide a growth, and had half as many maps for `n = 16384`. The results for `n = 1024, 4096, 16384` of the first run are known; the new maps are independent of them.
+for both networks. The tasks are in `ratio.sh`, the evaluation is `ratio.py`. This plan was changed before its run: the first version, published on the same day, compared `E(b,n)/b` itself, where the constant part can hide a growth, had half as many maps for `n = 16384`, and let both networks count in the same way. The results for `n = 1024, 4096, 16384` of the first run are known; the new maps are independent of them.
 
 **What the exponents say.** With 1/3 and 2/3, `R` tends to 1. With 2/5 and 7/10 and no correction, `R` is at least `4^(1/7) = 1.219`, because `G` falls with `b`.
 
 **Forecast.** Every `R` lies between 0.80 and 1.10. The standard error for the largest pair is between 0.03 and 0.05.
 
-**What we will conclude.** Only the largest pair counts, `n = 2048 -> 16384`, with two ratios for each network. "Growth" means: in one of the networks `R` is above 1 by more than three standard errors at both ratios. "1.219 excluded" means: all four ratios are below it by more than three standard errors. `ratio.py` prints the case.
+**What we will conclude.** Only the largest pair counts, `n = 2048 -> 16384`.
 
-* **A. No growth, 1.219 excluded, and none of the four `R` is above 1 by more than two standard errors.** The data fit 1/3 and 2/3, and a plain 2/5 is excluded.
-* **B. Growth, but 1.219 excluded: between the two.** Neither law without a correction is right at these distances. This counts as a sign against the theorem, not as support for 2/5, and the upper bound is read once more. If `R` falls towards 1 from the first pair to the last, a fading correction is a possible explanation, and we call it no more than that. If it stays or rises, we say that the simulation speaks against the theorem.
-* **C. Growth, and 1.219 not excluded.** The simulation speaks for 2/5 and against the theorem. The page says so until the contradiction is explained.
+* *Gabriel graph,* `b = 32` and `64`. "Growth" means: `R` is above 1 by more than three standard errors for both. "1.219 excluded" means: `R` is below 1.219 by more than three standard errors for both.
+* *Relative neighbourhood graph,* only `b = 64`. "Growth" means: `R` is above 1 by more than three standard errors. An `R` near 1 is not used against 2/5. In the first run (`n = 16384`) `G` falls there from 0.323 at `b = 8` to 0.284 at `b = 32`, faster than the growth of `b/n^(2/3)` explains, so a local part may still be present. It makes `R` too small and would favour our own claim. In the Gabriel graph `G` falls only from 0.092 to 0.088, about as much as expected.
+
+`ratio.py` prints the case.
+
+* **A. No growth, 1.219 excluded for the Gabriel graph, and none of the three `R` is above 1 by more than two standard errors.** For the Gabriel graph the data fit 1/3 and 2/3, and a plain 2/5 is excluded. For the relative neighbourhood graph this test then says nothing.
+* **B. Growth in the Gabriel graph only, with 1.219 excluded: between the two.** Neither law without a correction is right at these distances. This counts as a sign against the theorem, not as support for 2/5, and the upper bound is read once more. If `R` falls towards 1 from the first pair to the last, a fading correction is a possible explanation, and we call it no more than that. If it stays or rises, we say that the simulation speaks against the theorem.
+* **C. Growth in the Gabriel graph with 1.219 not excluded, or growth in the relative neighbourhood graph.** The simulation speaks for 2/5 and against the theorem. The page says so until the contradiction is explained.
 * **D. Everything else,** for example an `R` that is above 1 by 2.5 standard errors. Undecided, and not used as support for 1/3. Then we add maps once, 720 more for `n = 16384` with the next numbers, evaluate all of them together by the same rules, and stop. If the case is D again, the answer is that this test cannot decide.
+
+**Reported, but not part of the rule,** because its value in the first run is known: Gabriel graph, `n = 16384`, `G(32)/G(8)`. The first run gave 0.96, as expected for 1/3; a plain 2/5 would give about 1.17.
 
 **What this test cannot see.** If 2/5 came with the slow correction above, `R` would lie between about 0.86 and 0.98 for these `n`, as for 1/3. Only larger distances help against that. For the main run, slope of the standard deviation between 2048 and 16384 (standard error about 0.008), continued from the fits to the control:
 
