@@ -9,7 +9,7 @@ distinct_from:
   simple-group-relator-width-in-finite-simple-targets: that bounds relator width in symmetric and alternating groups for finitely presented simple nonsofic groups with arbitrary lengths; this is an elementary remark about one model at a time, for every group.
 ---
 
-**A complete proof is below; nobody but its author has read it.** It is a wall for people who build models by hand. It is elementary, and we do not claim that it is new.
+**Read by the author only.** A complete proof is below. It is a wall for people who build models by hand. It is elementary, and we do not claim that it is new.
 
 ## Statement
 

@@ -15,6 +15,15 @@ distinct_from:
 
 **Not decided here.** Whether `Q` is weakly sofic. We do not know this. By `gem-empty-hotel-is-simple` the group `Q` is simple, and it is finitely generated. So by `fg-simple-weakly-sofic-groups-are-finite-field-linear-sofic` the hotel is weakly sofic if and only if `Q` has rank models over finite fields.
 
+**State on 17 December 2026: undecided.** What is known about `Q`; all of it was read by AI agents of this project only, by no human:
+
+- `Q` is simple (`gem-empty-hotel-is-simple`).
+- `Q` is uniformly simple: for `q != 1` every element is a product of at most `16` conjugates of `q` and `q^(-1)` (`gem-empty-hotel-is-uniformly-simple`). So in the limit of imitations either all moves die, or no move other than `1` is smaller than another one by more than the factor `16`.
+- Without the pairing, that is for the six moves `f, f', f_+, f'_+, sigma, p_0`, the group is sofic (`gem-hotel-without-pairing-is-sofic`; one agent other than its author read the proof and found it correct). So a proof that `Q` is not weakly sofic must use `iota` or `iota_+`.
+- Those models stop at the move that runs `f` in all rooms `kl`, `k, l >= 0`; see `gem-hotel-without-pairing-is-weakly-sofic`.
+
+There is no proof in either direction. Missing for "yes": finite models that survive this two-level move and the pairing. Missing for "no": a relation with the pairing that forces one move to die in all models. Further steps were not pursued.
+
 **What it excludes.** In the proof for matrices the contradiction is that `c` must be close to `1`. For finite groups with bi-invariant distances the same conclusion, `c` is close to `1` in all models, is false unless the empty hotel already has no models. A proof that `G` is not weakly sofic must work in `Q`, where there is no switch, no check and
 no sign.
 
