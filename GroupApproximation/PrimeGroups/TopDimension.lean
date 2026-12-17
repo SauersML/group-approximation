@@ -4,8 +4,10 @@ import GroupApproximation.PrimeGroups.Sort
 /-!
 # Addresses in the top dimension
 
-Let a group `G` act on a simplicial complex `B` of dimension `k + 1` that is acyclic over `R`, with
-finite stabilizers.  If cycles of dimension less than `k` can be filled in `G` at a bounded scale,
+Let `G` be a group with a left invariant metric whose balls are finite, for example a word metric of
+a finitely generated group.  Let `G` act on a simplicial complex `B` of dimension at most `k + 1`
+that is acyclic over `R`, with finite stabilizers, where `k ≥ 1`.
+If cycles of dimension less than `k` can be filled in `G` at a bounded scale,
 but those of dimension `k` cannot, then the holes of `G` have addresses in dimension `k`
 (`hasAddresses_of_top`).  For a finitely generated group the two conditions say that `G` is of type
 `FP_k` but not of type `FP_(k + 1)` over `R`, by Brown's criterion.  This is not used here.

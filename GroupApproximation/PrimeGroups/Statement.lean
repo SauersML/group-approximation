@@ -177,9 +177,9 @@ end Addresses
 
 /-! ## 4. The statements
 
-They will be proved in this form, for a space `X` with `HasAddresses R X k`, and for
-`UniqueFactorization` for a finite family of spaces that have addresses, each with a ring and a
-dimension of its own. -/
+They are proved in this form in `OneDecides.lean`, `Factorization.lean` and `Cancellation.lean`, for
+a space `X` with `HasAddresses R X k`, and for `UniqueFactorization` for a finite family of spaces
+that have addresses, each with a ring and a dimension of its own. -/
 
 section Statements
 
