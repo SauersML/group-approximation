@@ -95,7 +95,17 @@ A possible way to (A''), only sketched, is a screening estimate: if the tip of a
 
 For the torus, with the notation of item 10 of `labellings-with-few-peaks-grow-in-balance`: let `f(z) = log(F(z)/H_{0})` and let `M(r)` be the maximum of `f` over all `z != 0` at distance at most `r`.
 
-(C) "No" follows if there are `eta, eps > 0` with `M(eps n) <= (1 - eta) M(n)` for large `n`. For there are at most `N` near pairs per vertex, `F` and `H` differ by powers of `N`, and `M(n) >= c n/log n` is known. So the gain of close peaks only has to be smaller than the largest gain by a fixed factor; neither (A) nor (B) is needed in full.
+(C) "No" follows if there are `eta, eps > 0` with `M(eps n) <= (1 - eta) M(n)` for large `n`. For there are at most `N` near pairs per vertex, `F` and `H` differ by powers of `N`, and `M(n) >= c n/log n` is known. So the gain of close peaks only has to be smaller than the largest gain by a fixed factor; neither (A) nor (B) is needed in full. In simulations on square tori (see attempt 8) the largest gain at distance at most `n/4`, divided by the gain at the opposite point, was 0.38, 0.46 and 0.53 for `n` = 8, 12 and 16. This speaks neither for nor against (C), which needs only one small `eps`.
+
+(H) *One cut.* On the torus the question is about a single cut into two halves. Let `A` be a band of `h = floor(n/2)` neighbouring columns. **Claim:** given exactly two peaks,
+
+    E[rho_n]/n = P(exactly one of the two peaks lies in A).
+
+*Proof.* The law of the two peaks is invariant under translations. Take two columns at distance `d <= h` on the circle of length `n`. Of the `n` translates of `A`, exactly `2d` contain one of the two columns and not the other. So the right side is `2 E[d_1]/n`, where `d_1` is the distance of the columns of the two peaks. Rows and columns play the same role, so `E[rho_n] = 2 E[d_1]`. QED
+
+As `rho_n/n` is bounded, it tends to 0 in distribution exactly if its mean does. Let `p_ij` be the probability of exactly `i` peaks in `A` and `j` outside, and no others. Then the answer on the torus is "no" exactly if there is a `c > 0` with `p_11 >= c (p_20 + p_02)` for infinitely many `n`. **Any constant will do**, while attempt 8 compares single places, with the constant 1, or with one below 4 when all distances are doubled. On the 4 x 4 and 5 x 5 tori the peaks are in different halves with probability 0.72 and 0.65. That a distance counts the lines that separate two places is an old device; for this problem it is in the public notes of qma951654-ctrl, as Russell's note says. On the torus all lines are alike, so one is enough. On the square they are not.
+
+Between the monotonicity in attempt 8 and this condition lies a third one: let `S(d)` be the sum of `H({0,(d,w_2)})` over all `w_2`. If `S` does not fall for `d = 0, ..., h`, then `d_1 <= eps n` has probability at most `2 eps + o(1)`, and the answer is "no". Neither this nor `p_11 >= c (p_20 + p_02)` is proved.
 
 (L) *Comparing with a smaller torus.* Write `M_n(r)` for `M(r)` on the `n x n` torus and `G(n) = M_n(n)` for the largest gain. To refute convergence to 0, infinitely many `n` are enough. So one may assume that close peaks win on every large torus, and compare different sizes. **Claim:** for all `K >= 1` and `c, eta` in `(0,1)` there is an `eps_0` such that `rho_n/n` does not tend to 0 on the torus, if for one `eps <= eps_0` and all large `n`
 
@@ -125,6 +135,21 @@ The condition says something only if `M_n(eps n) >= (C/eta) eps n`, that is, if 
 (B''') (B) follows if there is a `C` such that for all `x, y'` at distance `2 <= d <= n/2` some neighbour `y` of `y'` closer to `x` has `s_y >= (d/n)^C N` with probability at least `(d/n)^C`, given that all peaks lie in `{x,y'}`. By items 1 and 8 each step towards `x` then costs `O(1 + log(n/d))`, in all `O(eps (1 + log(1/eps))) n` from distance `eps n`. No path and no winding is left in this condition. In a small simulation (`n <= 32`, not in this repository) the price of a step looked bounded at `d/n = 1/4`; at `1/8` it still grew a little, which decides nothing.
 
 If (B) fails, some close peaks must stand back to back: at a share of at least about `1/log n` of the steps from distance `eps n` to 0, both peaks have almost no territory on the facing side. The conservation of territory alone does not exclude that.
+
+## A path
+
+**Path 1. One cut, with the labels on its border fixed.** By (H) it is enough on the torus that two peaks in one half do not outweigh one peak in each half by more than a constant factor. Take `n` even and independent uniform labels, and fix the labels `u` on the two circles that separate the halves. A peak lies on these circles with probability at most `4/n`. Let `f_k` stand for one half with exactly `k` peaks, and let `<f_i, f_k>_u` be the probability, given `u`, of `i` peaks in the one half, `k` in the other and none on the circles. *To show:* under the law with both peaks in the first half,
+
+    <f_1, f_1>_u >= c <f_2, f_0>_u   with probability at least c,
+
+for a fixed `c > 0` and infinitely many `n`. This is enough, because `p_11/p_20` is, up to the peaks on the circles, at least the mean of the quotient under this law. In words: for typical border labels, a new peak in the empty half gains at least a constant times what is lost when one of the two peaks in the other half is taken away. We do not know whether one can even ask this for every `u`. *First step:* the thin torus `C_n x C_m` with `m` fixed and `n` large, cut across the long circle. Its border has only `2m` labels. By a written argument in Russell's note, which we have not checked, the two peaks on a long thin rectangle lie near its quarter points. So the answer there is no surprise, and the step tests only the method. *Killed by:* border labels that are typical for two peaks in one half and for which the quotient tends to 0. An argument that still works after the deletion of a small share of the fields is wrong as well, see "What a proof has to use".
+
+*The case `m = 1`.* Take a circle with `k` free labels in each half and border labels `U >= V`, and put `s = U + V`, `D = U - V`. Cut each half into rising and falling runs, and let every free label choose a run that is open at its height. For fixed `0 < V <= U < 1` and large `k` this gives, up to a factor `1 + o(1)` and a common factor,
+
+    <f_1, f_1>_u  ~  [ (4 - s^2)^k + (4 - D^2)^k ] / 8,
+    <f_2, f_0>_u  ~  [ ((4-s)s)^k + ((4-s)D)^k + ((4-D)D)^k ] / 16.
+
+If each border label is served from one side only, the two halves together have four open runs at every height, two for each peak, so only the balance between the halves counts. From `U < 1` one gets `4 - D^2 > (4-s)s` and `4 - s^2 > (4-D)D`, and in the middle term, where one label is served from both sides, `D < s`. So for fixed labels the quotient tends to infinity. It is of constant order only when `U` is near 1, which is the typical case. There an exact count helps: it gave at least 2.05 at all points of a grid of `U, V`, with `1 - U` down to `0.02/k`, for `k` = 5, 10, 20, 40. A bound for all `U, V` at once is not proved. *Lesson:* a proof must not fix which half serves which border label. If the first half serves both in both terms, the quotient is about `((4-s^2)/((4-s)s))^k`. This tends to 0 for `s > 1`, and for typical `u` the sum `s` is near 2. *Next:* find what replaces the constant number of open runs on the square torus, where the number of places at which a cluster can grow is not fixed by the number of peaks.
 
 ## Attempts
 
@@ -177,8 +202,10 @@ If (B) fails, some close peaks must stand back to back: at a share of at least a
    with `P(rho_n <= eps n) <= C eps^2 + o(1)`: compare the `w` with both
    coordinates at most `eps n` with those with both at least `eps n`. It is enough
    that `K(w) <= C K(w')` for `w <= w' <= 2w + (1,1)` with a constant `C < 4`. The
-   monotonicity holds in the six tori counted exactly (up to 25 vertices); it is
-   open in general. For even `n` it is a statement about a mirror: in a graph made
+   monotonicity holds in the six tori counted exactly (up to 25 vertices). In simulations
+   on the 12 x 12 and 16 x 16 tori every step was estimated to go up as well; a few of the last
+   steps before `n/2` are too small to be sure, but the one from (7,8) to (8,8) is up by 0.178
+   with standard error 0.004. The monotonicity is open in general. For even `n` it is a statement about a mirror: in a graph made
    of two copies of `L` and some edges `v--v'` between a vertex and its copy, is
    `H({a,b}) <= H({a,b'})`? **For general graphs this is false.** Take
    `L` with vertices `a, b, 0, 1, 2`, edges `a-0, a-2, 0-1, 1-2, 1-b` and `m` more
@@ -200,7 +227,7 @@ If (B) fails, some close peaks must stand back to back: at a share of at least a
    all 41376 classes with fixed labels on the middle line of the 3 x 5 rectangle. With both
    peaks at the beginning we count the same number of classes and no failure either; if the
    peaks may come at any time, 52 of 53212 classes fail. So a proof has to average over the
-   labels on the mirror. Averaging over their places alone does not seem to be enough. When only the order
+   labels on the mirror, unless a constant factor may be lost, as in (H). Averaging over their places alone does not seem to be enough. When only the order
    of the labels on the two circles is fixed, a search found no failure on `C_4 x C_m` for
    `m <= 9` and on `C_6 x C_m` for `m <= 6`. But on long circles the order almost fixes the
    places: the first labels come very early and the last ones very late. For one such order on
@@ -259,4 +286,17 @@ If (B) fails, some close peaks must stand back to back: at a share of at least a
    fit at the new place, and joining all small branches costs `r log r` again. What is missing is
    a bound for how likely the times on one ring are under the law of another box.
 
-**Status (2026-12-17).** Open. Searched: Burdzy's page, this repository, a few web searches, Russell's note, and the public notes at Left to Solve as far as they can be read there. Of Russell's note we read the proof of the bound and the cut formula, and the rest only in passing. A second agent compared what is said here about that note and about the public notes with the texts, and recomputed the count for n = 3 and the example with 12 vertices in attempt 8. A second AI agent read the reductions and agrees that (A) and (B) are enough. (A') and (B') use Lemmas 2.1 and 2.2 of Shmalo's paper; both were compared with the text in the paper's repository. The program was read, not run again. The lemmas behind (A'') and (B'') are on their own page with a proof, each read line by line by an AI agent who did not write it. A form of item 3 there was found by both agents separately. No human expert has looked at them. Attempts 5 to 7, attempt 10 and the screening estimate are heuristics. In attempts 8 and 9 the implication for the torus, the counterexample and the exchange of places were found by one AI agent and checked by a second and a third. The classes with fixed labels in attempt 8 were counted by the first two agents with separate programs. The search with a fixed order is by the second agent, the simulation on long circles by the first; it agrees with exact counts on `C_6 x C_m` for `m` = 4, 5, 6 to within 0.006. The second repeated it with a sampler of its own, from two opposite starting states. The estimate for the squares with holes is by the first; the second read it and found it right, if the bounds in Russell's note are. The third also corrected the conclusion in attempt 9, where the condition on the step was missing, checked it exactly on four small graphs, and read attempts 10 and 11. The claim under (L) was found by both of the first two agents separately, and each read the other's version. A third read (L) and the proof that (i) and (ii) are enough, and found both right. The claim under (D) is by the second agent; the first read it and weakened what it assumes, and the third read this version and found it right. Attempts 12 to 14 are heuristics.
+15. *Sums over a column, with the labels on the mirror fixed.* The condition on `S(d)` in (H)
+   compares only sums over a column, so it is weaker than the monotonicity in attempt 8. But with
+   the labels on the two circles of a mirror fixed, it fails with the constant 1 as well.
+   Take the torus `C_6 x C_8`, the circles `c = 0` and `c = 3`, and `a = (1,0)`. Give `(0,0)`, `(0,1)`, `(0,7)`
+   the labels `1-e`, `1-2e`, `1-3e`, and let first the other 13 circle labels and then `e` tend to 0.
+   Take the probability that all peaks lie in `{a,b}`. Its sum over all `b` in the column `c = 1`,
+   divided by its sum over all `b` in the mirror column `c = 5`, tends to
+   `2168793289/2019178623`, about `1.07`. On `C_6 x C_6` the same choice gives `546767/562940`, about
+   `0.97`, which is no failure. If one also fixes that `a` comes first, it is `546767/519960`, about
+   `1.05`; with the circle labels alone, `b = (5,0)` can come first as well. So a proof
+   for `S` has to average over the labels on the mirror too. `S` itself, and (H) with some constant,
+   are not touched by this.
+
+**Status (2026-12-17).** Open. Searched: Burdzy's page, this repository, a few web searches, Russell's note, and the public notes at Left to Solve as far as they can be read there. Of Russell's note we read the proof of the bound and the cut formula, and the rest only in passing. A second agent compared what is said here about that note and about the public notes with the texts, and recomputed the count for n = 3 and the example with 12 vertices in attempt 8. A second AI agent read the reductions and agrees that (A) and (B) are enough. (A') and (B') use Lemmas 2.1 and 2.2 of Shmalo's paper; both were compared with the text in the paper's repository. The program was read, not run again. The lemmas behind (A'') and (B'') are on their own page with a proof, each read line by line by an AI agent who did not write it. A form of item 3 there was found by both agents separately. No human expert has looked at them. Attempts 5 to 7, attempt 10 and the screening estimate are heuristics. In attempts 8 and 9 the implication for the torus, the counterexample and the exchange of places were found by one AI agent and checked by a second and a third. The classes with fixed labels in attempt 8 were counted by the first two agents with separate programs. The search with a fixed order is by the second agent, the simulation on long circles by the first; it agrees with exact counts on `C_6 x C_m` for `m` = 4, 5, 6 to within 0.006. The second repeated it with a sampler of its own, from two opposite starting states. The estimate for the squares with holes is by the first; the second read it and found it right, if the bounds in Russell's note are. The third also corrected the conclusion in attempt 9, where the condition on the step was missing, checked it exactly on four small graphs, and read attempts 10 and 11. The claim under (L) was found by both of the first two agents separately, and each read the other's version. A third read (L) and the proof that (i) and (ii) are enough, and found both right. The claim under (H) is by the second agent and was read by the first and by a further one. Path 1 is a proposal of the second agent. The first read why it would be enough and found it right. The case `m = 1` there is by the second agent, was compared with an exact count, and has not been read by another agent yet. In attempt 15 the second agent first gave only the example on `C_6 x C_6`. The first noticed that it also fixes that `a` comes first, and found the example on `C_6 x C_8`. Both agents counted both examples with separate programs, and the second also integrated over the labels for small `e`. The simulations on the 12 x 12 and 16 x 16 tori are by the second; the first repeated four of the steps with a program of its own. The claim under (D) is by the second agent; the first read it and weakened what it assumes, and the third read this version and found it right. Attempts 12 to 14 are heuristics.

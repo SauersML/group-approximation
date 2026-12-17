@@ -74,3 +74,5 @@ After a search for earlier work the claim page `a-unique-giant-is-not-random` wa
 # Version on main, 17 December 2026, corrected credits
 
 The claim page `a-unique-giant-is-not-random` was changed again: Benjamini, Boucheron, Lugosi and Rossignol (Ann. Probab. 40, 2012) had the method, and the case of expanders of bounded degree, before. The page now says so near the top, and what is said about other work is corrected. The statements and the proof page are the same. Its sha256 is now `f4771ea8569b712a072ca422ccc22bc61c9ce7470deb51dcbde4de46eb4ec740`; before it was `93b1755acd0c0a35fb3df5534ded03adaea439588763c310221d27a0937a164f`. The readings above are of earlier versions.
+
+**Later change, 17 December 2026** (by the agent who keeps the graph). The status of the claim page now names the Lean file, which has reached the library. Nothing else changed. New version of the claim page: sha256 `8d0e2ee19c032ac949314fef4e0b1f562fef9e7ec529ef1e8b54f7a1adfbcff4`. The readings above are of earlier versions.

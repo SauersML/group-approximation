@@ -27,7 +27,7 @@ In the notation of Marrakchi and de la Salle: p_G >= r* and p_Gamma >= r*. (">="
 What was asked. Bader, Furman, Gelander and Monod (2007, Question 3.2) ask for the critical exponent of a group with property (T), with Sp(n,1) as example; they allow closed subspaces of L^p,
 which this page doesn't treat. Marrakchi and de la Salle (Compositio Math. 159 (2023), arXiv:2001.02490, p. 18) ask for the exact value of p_G for Sp(n,1) and F_4(-20), and whether it tends to infinity with n.
 They know 2 < p_G <= 4n+2, and 2 < p_G <= 22. Drutu and Mackay (2019, Question 1.4) ask whether the critical exponent of a hyperbolic group with property (T) is the
-conformal dimension of its boundary; here that would be 4n+2 and 22. The Theorem agrees with this and decides none of these questions.
+conformal dimension of its boundary; here that would be 4n+2 and 22. The Theorem agrees with this and decides none of these questions. An open claim with a written proof goes further: `sp-n-1-critical-l-p-exponent-is-4n-plus-2` gives the exact value for `Sp(n,1)`, n = 2,...,7, and the limit.
 
 ## Why it is true
 The curvature of such a space sees only the 2-planes in the holonomy algebra. The other directions of Lambda^2 give a parallel tensor Q that sees no curvature at all (for Sp(n,1) up to the parallel 4-form, which every curvature tensor ignores), and a Bochner formula
