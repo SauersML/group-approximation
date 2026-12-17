@@ -7,7 +7,7 @@ target: central-extensions-qi-iff-classes-agree-up-to-scale
 requires: []
 ---
 
-The geometric part follows `every-fg-group-embeds-in-a-qi-rigid-group-proof`; everything is written out again, because here all spaces have one more direction, the lattice is chosen with more care, and the conclusion is sharper.
+The geometric part follows `every-fg-group-embeds-in-a-qi-rigid-group-proof`; everything is written out again, because here all spaces have one more direction, the lattice is chosen with more care, and the conclusion is sharper. Section 6, the comparison of two extensions by a map over the identity of `G`, is a theorem of K. Whyte, *Coarse bundles*, https://arxiv.org/abs/1006.3347 (2010), Theorem 0.3, for finitely presented groups; it is proved here again for all finitely generated `G`.
 
 **Conventions.** Finitely generated groups carry word metrics. A *coarse embedding* `f` satisfies `r_-(d(x,y)) <= d(f(x),f(y)) <= r_+(d(x,y))` with `r_-(s) -> infinity`; the pair `(r_-, r_+)` is its *control*. A finitely generated subgroup is coarsely embedded, and so are all its cosets, with one common control. "Bounded" means: by a constant that depends on the groups and the controls only. `N_r(Y)` is the `r`-neighbourhood. QI means quasi-isometry.
 
