@@ -49,5 +49,7 @@ Novelty; Zhu's text, and so the numbers of the theorems quoted from it (1.1, 1.2
 
 ## Names and versions on main
 
-- `most-two-colour-patterns-on-expanders-mix-abruptly`: sha256 `2b47ebf16b68581f9bc914eda781469b7559f26618f1224a00b4382ba2369493`
+- `most-two-colour-patterns-on-expanders-mix-abruptly`: sha256 `5f3b0abf78ae64a88c329ce3b0a128cce389a02ba87387e7cc015e0d7c2eb0c7`
 - `most-two-colour-patterns-on-expanders-mix-abruptly-proof`: sha256 `6957a0ed79bb71492541668c3edfb09ae4fda7dc2bb8801bbb97ce3dfbb526a0`
+
+On 17 December 2026, after a systematic search for earlier work, the claim page was corrected: the question about typical starts is credited to H. Lacoin, the theorem number of Haoran Zhu is new, and what was searched is listed. No reviewer has seen the new passages, and the hash above is that of the new page. The theorem and the proof page are the same.

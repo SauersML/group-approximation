@@ -27,6 +27,6 @@ The constant: if `L >= c_0 k λ_2` on the shapes with `k` boxes below the first 
 
 ## Where the credit goes
 
-* The two-colour case is `exclusion-on-expanders-has-cutoff`; the credit given there holds here too, in particular to **J. Hermon, G. Kozma, J. Salez**, [Universality of cutoff for the Exclusion Process](https://arxiv.org/abs/2609.31187), September 2026.
+* The two-colour case is `exclusion-on-expanders-has-cutoff`; the credit given there holds here too. For two colours the lower half from the worst start is, on random regular graphs, a short step from a theorem of J. Hermon and R. Pymar (2020). H. Lacoin studied typical starts on the circle ([arXiv:1401.7296](https://arxiv.org/abs/1401.7296)). For many colours we name in particular **J. Hermon, G. Kozma, J. Salez**, [Universality of cutoff for the Exclusion Process](https://arxiv.org/abs/2609.31187), September 2026.
 * **Haoran Zhu**, [Random walks versus the interchange process](https://haoran-horace-zhu.github.io/assets/pdf/zhu-random-walks-versus-interchange-process.pdf), November 2026: Oliveira's inequality in the strong form.
 * The question behind this page is on `every-homogeneous-network-shuffles-a-deck-abruptly`.

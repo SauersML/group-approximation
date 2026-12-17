@@ -124,7 +124,9 @@ Novelty: two short web searches and the text of arXiv:2609.31187 v2 showed no st
 
 ## Names and versions on main
 
-- `exclusion-on-expanders-has-cutoff`: sha256 `a55869add8fde7e9e4b6c509e55a94727eebf4039011562da804414f09f3d127`
+- `exclusion-on-expanders-has-cutoff`: sha256 `9f4509c44575574faf0584b66eefe75ad01ea9dc64bc3e1309d8d9f3ef52abe9`
 - `exclusion-on-expanders-has-cutoff-proof`: sha256 `c98e79674cd04bd725eb9997a5234e4f3eee7493335c9c3e1d6c028cf1b114bb`
 
 The first reviewer read the claim page before its last changes (`a1b98c61c9cf`), which concern the number of readers, what was searched, the description of the paper by Hermon, Kozma and Salez with a quotation, and credits to earlier work. The theorem and the proof are the same.
+
+On 17 December 2026, after a systematic search for earlier work, the claim page was corrected: it now says that the lower half on transitive networks and on random regular graphs is, by a theorem of J. Hermon and R. Pymar (2020), a short step from print, that the plan of the upper half is also that of Hermon, Kozma and Salez, and what was searched. No reviewer has seen the new passages, and the hash above is that of the new page. The theorem and the proof page are the same.

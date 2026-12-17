@@ -150,5 +150,7 @@ of that page were not new to me.
 
 ## Names and versions on main
 
-- `number-of-colours-sets-the-cutoff-time-on-expanders`: sha256 `d8734f1cbfe3756401ec5b965ce7ef3ab0d883b88cbb1d6ae632210636afbb4d`
+- `number-of-colours-sets-the-cutoff-time-on-expanders`: sha256 `cf90839c518203248abe93bc92f454b63e206344b78322d1adfccd64cb5eb8e3`
 - `number-of-colours-sets-the-cutoff-time-on-expanders-proof`: sha256 `67fc4aac0dc39cb978f0f0a8e62334808482fc425d34fdccacaa9c8756ac1f80`
+
+On 17 December 2026, after a systematic search for earlier work, the claim page was corrected: it now says that for two colours the lower half from the worst start on random regular graphs is, by a theorem of J. Hermon and R. Pymar (2020), a short step from print, and it names H. Lacoin for typical starts. No reviewer has seen the new passages, and the hash above is that of the new page. The theorem and the proof page are the same.
