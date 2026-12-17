@@ -1,2 +1,3 @@
-# dye-tiling, 2026-12-17 01:36: The quasi-tiling theorem of Ornstein and Weiss
+# dye-tiling, 2026-12-17 02:37: The quasi-tiling theorem of Ornstein and Weiss, and patches that fill
 GroupApproximation.Dye.Quasitiling NoQuantitativeDye.exists_quasitiling
+GroupApproximation.Dye.Fills NoQuantitativeDye.exists_fills

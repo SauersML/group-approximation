@@ -22,11 +22,13 @@ variable {G : Type} [Group G]
 
 /-! ### Invariant sets -/
 
+open Classical in
 /-- Points of an invariant set that are moved out of it are few. -/
 theorem Invariant.card_le {K F B : Finset G} {δ : ℝ} (h : Invariant K δ F) {k : G} (hk : k ∈ K)
     (hB : ∀ f ∈ B, f ∈ F ∧ k * f ∉ F) : (#B : ℝ) ≤ δ * #F :=
   le_trans (Nat.cast_le.2 (card_le_card fun f hf ↦ mem_filter.2 (hB f hf))) (h.2 k hk)
 
+open Classical in
 /-- A way to show that a set is invariant. -/
 theorem invariant_of_card_le {K F : Finset G} {δ : ℝ} (hF : F.Nonempty)
     (h : ∀ k ∈ K, ∀ B : Finset G, (∀ f ∈ B, f ∈ F ∧ k * f ∉ F) → (#B : ℝ) ≤ δ * #F) :
