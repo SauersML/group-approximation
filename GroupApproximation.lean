@@ -5362,6 +5362,7 @@ import GroupApproximation.Aspherical.Chambers
 import GroupApproximation.Aspherical.CircleComplement
 import GroupApproximation.Aspherical.CircleDeformation
 import GroupApproximation.Aspherical.CliqueComplex
+import GroupApproximation.Aspherical.CliqueRetract
 import GroupApproximation.Aspherical.ClsPullback
 import GroupApproximation.Aspherical.Collapse
 import GroupApproximation.Aspherical.Conical
@@ -5380,6 +5381,8 @@ import GroupApproximation.Aspherical.ExchangeMap
 import GroupApproximation.Aspherical.ExchangeSelfMap
 import GroupApproximation.Aspherical.Extension
 import GroupApproximation.Aspherical.Fan
+import GroupApproximation.Aspherical.FanChart
+import GroupApproximation.Aspherical.FanCone
 import GroupApproximation.Aspherical.FreeAction
 import GroupApproximation.Aspherical.Glue
 import GroupApproximation.Aspherical.GlueOpen
@@ -5426,6 +5429,7 @@ import GroupApproximation.Aspherical.Statement
 import GroupApproximation.Aspherical.SuspensionCover
 import GroupApproximation.Aspherical.Theta
 import GroupApproximation.Aspherical.TorusGroup
+import GroupApproximation.Aspherical.Twist
 import GroupApproximation.Aspherical.TwistedComplex
 import GroupApproximation.Aspherical.VanKampen
 import GroupApproximation.Aspherical.VoltageTransport
