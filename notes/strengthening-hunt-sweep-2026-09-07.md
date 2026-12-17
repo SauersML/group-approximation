@@ -280,8 +280,8 @@ name, declaring file, for completeness of the original list):
 Every `*Input`-named `structure`/`def : Prop` the original grep found is now
 checked (addendum above); none remain from that list. Excluded from the
 pattern on inspection, not overlooked: `StabilizationInput` (wrong, corrected
-17 December 2026: it is a `Prop`, and false for every nontrivial unital algebra,
-`not_stabilizationInput`; no theorem rests on it), `SumBoundInput`,
+17 December 2026: it was a `Prop`, and false for every nontrivial unital algebra;
+no theorem that is used rested on it, and it has been taken out), `SumBoundInput`,
 `QuasiSumBoundInput`, `AuxiliaryCyclePathInput`, `TwoHalfPathInput`,
 `FreeProductInput`, `IsBoundedLemma44Input`, `OmegaInput`, `RandomGroupInput`,
 `LatticeRouteInput`, `SpectralRouteInput`, `TarskiInput`, `RopeInput` are all

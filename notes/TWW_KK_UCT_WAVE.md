@@ -23,7 +23,7 @@ parameter of this development — it is a definition.**
 | KK-theory | **axiomatized** (`KasparovTheory`), with every downstream consequence proved from the axioms; no inhabitant, and none possible without Hilbert C⋆-modules |
 | the UCT | **defined** (`SatisfiesUCT` = KK-equivalence to a commutative algebra, Rosenberg–Schochet's characterization, but only to algebras with a unit; so at present the Lean form of the theorem of Tikuisis, White and Winter covers less than the printed one, for example not the CAR algebra; repair in `incoming/uct-retract`), with the closure theorems proved |
 | Dadarlat–Eilers | **statement** typed over `KasparovTheory`; the direct-sum machinery it is stated over is proved |
-| TWW | **not proved**: `TikuisisWhiteWinterTheorem` is derived in two ways from finer inputs, and none of these inputs is proved in this form (one of them, `NuclearAmenableTraceInput`, is false as typed, because it does not ask for separability); only the last step (corona ⇒ quasidiagonal trace) is proved outright |
+| TWW | **not proved**: `TikuisisWhiteWinterTheorem` is derived in two ways from finer inputs. One of them, `NuclearAmenableTraceInput`, is proved (`nuclearAmenableTraceInput` in `NonMFNotes.Full.TWWSchafhauser.EmbeddingNuclearInput`); `CoronaEmbeddingInput` and `TikuisisWhiteWinterCoreInput` are not, and each way needs one of these two. The last step (corona ⇒ quasidiagonal trace) is proved outright |
 
 ## The modules
 
@@ -87,12 +87,12 @@ Layered, each importing only the ones above it.
     `QuasidiagonalTraceModel`. This is the last step of the Annals argument,
     and it is where `tendsto_norm_sub_mul_of_corona_mul` is spent.
 13. `Analysis/TikuisisWhiteWinterDerivation.lean` — `TikuisisWhiteWinterTheorem`
-    is reduced to finer inputs, **which are assumed, not proved**, so the theorem
-    itself is not proved in Lean. It is derived twice: from `CoronaEmbeddingInput`
+    is reduced to finer inputs. **Each way needs one that is assumed, not proved**, so
+    the theorem itself is not proved in Lean. It is derived twice: from `CoronaEmbeddingInput`
     (the Annals argument in the corona form it is *proved* in, with the
     translation back to asymptotic language supplied by 12), and from
     `NuclearAmenableTraceInput` + `TikuisisWhiteWinterCoreInput` (Connes–
-    Haagerup plus the local amenable-trace form, through the diagonal argument
+    Haagerup, by now proved, plus the local amenable-trace form, through the diagonal argument
     already proved in `QuasidiagonalTraceLocal`). Group endpoints re-derived
     with no TWW binder and with the ucp binder discharged by
     `Quasidiagonal.ucpContractive`.
@@ -168,7 +168,8 @@ a free variable.
 
 After the derivation wave, what is finally assumed is: the Annals argument in
 **one of two finer forms** — `CoronaEmbeddingInput`, or
-`NuclearAmenableTraceInput` + `TikuisisWhiteWinterCoreInput` — plus
+`TikuisisWhiteWinterCoreInput` (its companion `NuclearAmenableTraceInput` is proved
+since 17 December 2026) — plus
 `KasparovTheory` (Kasparov), Lance and Tu. `TikuisisWhiteWinterTheorem` itself
 is derived, not postulated.
 

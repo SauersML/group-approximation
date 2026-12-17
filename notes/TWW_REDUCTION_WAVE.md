@@ -1,7 +1,7 @@
 # Tikuisis--White--Winter: the reduction wave (local form, transcription
 # validation, and the amenable-trace split)
 
-**Correction, 17 December 2026.** `NuclearAmenableTraceInput` is false as it is written, because it is not restricted to separable algebras (the reason is on the page `stw99-x1-implies-ix1`). The theorems below that assume it therefore say nothing until it is restricted. All of them have a separable algebra at hand.
+**Correction, 17 December 2026.** In the form that this note describes, `NuclearAmenableTraceInput` was false, because it was not restricted to separable algebras (the reason is on the page `stw99-x1-implies-ix1`). It asks for a separable algebra now, and it is proved: `nuclearAmenableTraceInput` in `NonMFNotes.Full.TWWSchafhauser.EmbeddingNuclearInput`. So of the two inputs below only `TikuisisWhiteWinterCoreInput` is still an assumption.
 
 **Authored 2026-08-19.  UNCOMPILED.**  Three modules, written without a build
 because the instruction was *"do NOT run builds or compile or run any code,
@@ -128,7 +128,7 @@ diagonal argument.  Split:
 | | statement | owner |
 |---|---|---|
 | 1 | amenable trace = ucp models approximately multiplicative in the **`2`-norm** | `AmenableTraceModel` --- definition |
-| 2 | on a nuclear algebra every trace is amenable | `NuclearAmenableTraceInput` --- Connes/Haagerup/Choi--Effros; **input** |
+| 2 | on a separable nuclear algebra every faithful trace is amenable | `NuclearAmenableTraceInput` --- Connes/Haagerup/Choi--Effros; **input** here, proved since |
 | 3 | faithful **amenable** trace on separable nuclear UCT ⟹ **locally** quasidiagonal | `TikuisisWhiteWinterCoreInput` --- TWW; **input** |
 | 4 | locally quasidiagonal + separable ⟹ quasidiagonal | **proved**, previous module |
 

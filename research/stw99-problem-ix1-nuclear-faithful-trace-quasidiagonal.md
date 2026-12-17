@@ -23,10 +23,11 @@ Theorem A) plus Blackadar--Kirchberg's NF characterization.  The repository
 carries that route in Lean as `TikuisisWhiteWinterStatement UCT` and the
 assembly `tikuisisWhiteWinterStatement_of_core`
 (`GroupApproximation/Analysis/TikuisisWhiteWinterCore.lean`), with the Annals
-theorem and Connes--Haagerup as typed literature inputs, that is, as assumptions
-that are not proved in Lean.  As typed at present, the second assumption leaves out
-separability and is false, so this assembly proves nothing until that is repaired.  This problem is the
-same statement with the `UCT A` binder removed.
+theorem (`TikuisisWhiteWinterCoreInput`) as an assumption that is not proved in Lean.
+Its second assumption, the theorem of Connes and Haagerup that faithful traces on
+separable nuclear algebras are amenable, is proved in Lean (`nuclearAmenableTraceInput`,
+`GroupApproximation/Manuscript/NonMFNotes/Full/TWWSchafhauser/EmbeddingNuclearInput.lean`).
+This problem is the same statement with the `UCT A` binder removed.
 
 In the repository's vocabulary the conclusion is `IsNFAlgebra A`
 (Blackadar--Kirchberg: nuclear and quasidiagonal), so the statement reads
