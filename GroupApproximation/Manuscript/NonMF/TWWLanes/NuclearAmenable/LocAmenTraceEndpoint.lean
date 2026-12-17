@@ -37,6 +37,10 @@ by the PowersStormer sibling lane; see `LocAmenTraceOutright.lean` for the uncon
 namespace GroupApproximation
 namespace Manuscript.NonMF.TWWLanes.NuclearAmenable
 
+open GroupApproximation.Full.TWWSchafhauser (ContractionSqrtCommutatorControl)
+open GroupApproximation.Full.TWWSchafhauser.Connes (layerLinear layerLinear_comp_ucp layerModel
+  layer_one)
+
 open Quasidiagonal CStarExactness
 open scoped Matrix.Norms.L2Operator
 
@@ -65,14 +69,14 @@ theorem locAmenTrace_ucpKraus_of_isNuclear {A : Type u} [CStarAlgebra A]
     have hform : IsCompletelyPositiveOnMatrices Z ⇑ρ₀ :=
       CoronaChoiEffros.isCompletelyPositiveOnMatrices_of_isCompletelyPositive Z ρ₀ hρCP
     obtain ⟨h1, hcp⟩ :=
-      ConnesTrick.layerLinear_comp_ucp (fun _ ↦ Fintype.card Z) ρ₀ hρ1 hform
-    refine ⟨ConnesTrick.layerModel Z (fun _ ↦ Fintype.card Z),
-      ConnesTrick.layerLinear (fun _ ↦ Fintype.card Z) ∘ₗ ρ₀,
+      layerLinear_comp_ucp (fun _ ↦ Fintype.card Z) ρ₀ hρ1 hform
+    refine ⟨layerModel Z (fun _ ↦ Fintype.card Z),
+      layerLinear (fun _ ↦ Fintype.card Z) ∘ₗ ρ₀,
       locAmenTraceColumn Z (Fintype.card Z) P, h1, hcp, ?_, ?_⟩
     · exact (NuclearDensity.choiEffros_krausMap_one
           (locAmenTraceColumn Z (Fintype.card Z) P)).symm.trans
         ((congrArg (NuclearDensity.choiEffrosKrausMap (locAmenTraceColumn Z (Fintype.card Z) P))
-          (ConnesTrick.layer_one (fun _ : Z ↦ Fintype.card Z)).symm).trans ((hP 1).trans hψ1))
+          (layer_one (fun _ : Z ↦ Fintype.card Z)).symm).trans ((hP 1).trans hψ1))
     · intro a ha
       exact (congrArg (fun x ↦ ‖x - a‖) (hP (ρ₀ a))).trans_le (happ a ha)
 
@@ -80,7 +84,7 @@ theorem locAmenTrace_ucpKraus_of_isNuclear {A : Type u} [CStarAlgebra A]
 
 /-- The nuclear trace density Statement, from the square-root commutator Statement alone. -/
 theorem locAmenTrace_nuclearTraceApproxDensity_of_contractionSqrt
-    (hsqrt : NuclearDensity.ContractionSqrtCommutatorStatement) :
+    (hsqrt : ContractionSqrtCommutatorControl) :
     NuclearTraceApproxDensityStatement.{u} :=
   NuclearDensity.choiEffrosUcp_nuclearTraceApproxDensityStatement
     (fun A inst hn ↦ @locAmenTrace_ucpKraus_of_isNuclear A inst hn) hsqrt
@@ -90,7 +94,7 @@ theorem locAmenTrace_nuclearTraceApproxDensity_of_contractionSqrt
 /-- **Lane nm-tww-29 reduction.**  `NuclearLocallyAmenableTraceStatement` follows from
 `ContractionSqrtCommutatorStatement` alone. -/
 theorem locAmenTrace_nuclearLocallyAmenableTrace_of_contractionSqrt
-    (hsqrt : NuclearDensity.ContractionSqrtCommutatorStatement) :
+    (hsqrt : ContractionSqrtCommutatorControl) :
     NuclearLocallyAmenableTraceStatement.{u} :=
   nuclearLocallyAmenableTrace_of_connesTrick_of_nuclearDensity
     ConnesTrick.connesTrickStatement_holds

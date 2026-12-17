@@ -15,6 +15,8 @@ the lane nm-tww-25 and nm-tww-28c endpoints, so that the only remaining input fo
 namespace GroupApproximation
 namespace Manuscript.NonMF.TWWLanes.NuclearDensity
 
+open GroupApproximation.Full.TWWSchafhauser (IsMatrixLeftBimoduleCPAP)
+
 noncomputable section
 
 universe u

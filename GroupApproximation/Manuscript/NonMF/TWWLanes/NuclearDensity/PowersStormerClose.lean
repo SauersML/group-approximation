@@ -1,6 +1,12 @@
 import GroupApproximation.Manuscript.NonMF.TWWLanes.NuclearDensity.PowersStormerAlgebra
 import GroupApproximation.Manuscript.NonMF.TWWLanes.NuclearDensity.PowersStormerUnitary
-import GroupApproximation.Manuscript.NonMF.TWWLanes.NuclearDensity.CloseSqrt
+import GroupApproximation.Manuscript.NonMFNotes.Full.TWWSchafhauser.EmbeddingConnesDefs
+import GroupApproximation.Manuscript.NonMF.TWWLanes.NuclearDensity.Statement
+import GroupApproximation.Analysis.MatrixAbsoluteValue
+import GroupApproximation.Manuscript.NonMF.TWWLanes.NuclearAmenable.Glue
+import Mathlib.Analysis.Matrix.Spectrum
+import Mathlib.Analysis.CStarAlgebra.Unitary.Span
+import Mathlib.Analysis.Matrix.PosDef
 import GroupApproximation.Sofic.LeavittTraceFloor
 import GroupApproximation.Meta.AxiomGuard
 
@@ -25,6 +31,9 @@ So `‖yT − Ty‖₂² ≤ 2η + 4√η`, and `η = min(ε/4, ε²/64)` gives 
 
 namespace GroupApproximation
 namespace Manuscript.NonMF.TWWLanes.NuclearDensity
+
+open GroupApproximation.Full.TWWSchafhauser renaming
+  ContractionSqrtCommutatorControl → ContractionSqrtCommutatorStatement
 
 open Matrix
 open scoped Matrix.Norms.L2Operator ComplexOrder
@@ -114,7 +123,8 @@ theorem powersStormer_le_of_sq_le {ε η c : ℝ} (hε : 0 < ε) (hη : η ≤ �
     (hc : 0 ≤ c) (hc2 : c ^ 2 ≤ 4 * η) : c ≤ ε / 4 := by
   by_contra hlt
   have hlt' : ε / 4 < c := not_le.mp hlt
-  have h3 : 0 < (c - ε / 4) * (c + ε / 4) := mul_pos (by linarith) (by linarith)
+  have h3 : 0 < (c - ε / 4) * (c + ε / 4) :=
+    mul_pos (by linarith) (add_pos_of_nonneg_of_pos hc (by linarith))
   nlinarith [hc]
 
 #audit_axioms GroupApproximation.Manuscript.NonMF.TWWLanes.NuclearDensity.powersStormer_le_of_sq_le

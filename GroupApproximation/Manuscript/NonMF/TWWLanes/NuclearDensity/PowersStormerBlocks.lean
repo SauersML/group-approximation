@@ -17,8 +17,12 @@ These are block-matrix helpers on `m ⊕ m`:
   off-diagonal block matrix times `G`.
 -/
 
+set_option linter.unusedSectionVars false
+
 namespace GroupApproximation
 namespace Manuscript.NonMF.TWWLanes.NuclearDensity
+
+open GroupApproximation.Full.TWWSchafhauser.Connes (re_trace_conjTranspose_mul_self)
 
 open Matrix
 open scoped Matrix.Norms.L2Operator ComplexOrder
@@ -51,11 +55,17 @@ theorem powersStormer_posSemidef_fromBlocks {P Q : Matrix m m ℂ} (hP : P.PosSe
           * fromCols (1 : Matrix m m ℂ) (0 : Matrix m m ℂ)
         + (fromCols (0 : Matrix m m ℂ) (1 : Matrix m m ℂ))ᴴ * Q
           * fromCols (0 : Matrix m m ℂ) (1 : Matrix m m ℂ) := by
-    rw [Matrix.mul_assoc, Matrix.mul_assoc, mul_fromCols, mul_fromCols,
+    have hP1 : P * fromCols (1 : Matrix m m ℂ) (0 : Matrix m m ℂ)
+        = fromCols P (0 : Matrix m m ℂ) := by
+      rw [mul_fromCols, Matrix.mul_one, Matrix.mul_zero]
+    have hQ1 : Q * fromCols (0 : Matrix m m ℂ) (1 : Matrix m m ℂ)
+        = fromCols (0 : Matrix m m ℂ) Q := by
+      rw [mul_fromCols, Matrix.mul_one, Matrix.mul_zero]
+    rw [Matrix.mul_assoc, Matrix.mul_assoc, hP1, hQ1,
       conjTranspose_fromCols_eq_fromRows_conjTranspose,
       conjTranspose_fromCols_eq_fromRows_conjTranspose, fromRows_mul_fromCols,
       fromRows_mul_fromCols, fromBlocks_add]
-    simp only [conjTranspose_one, conjTranspose_zero, one_mul, zero_mul, mul_one, mul_zero,
+    simp only [conjTranspose_one, conjTranspose_zero, Matrix.one_mul, Matrix.zero_mul,
       add_zero, zero_add]
   rw [e]
   exact (hP.conjTranspose_mul_mul_same _).add (hQ.conjTranspose_mul_mul_same _)
@@ -135,7 +145,7 @@ theorem powersStormer_norm_toBlocks₁₂_le {G : Matrix (m ⊕ m) (m ⊕ m) ℂ
 /-- The `(1,2)` block has squared Hilbert--Schmidt norm at most that of the whole matrix. -/
 theorem powersStormer_re_trace_gram_toBlocks₁₂_le (M : Matrix (m ⊕ m) (m ⊕ m) ℂ) :
     (trace ((toBlocks₁₂ M)ᴴ * toBlocks₁₂ M)).re ≤ (trace (Mᴴ * M)).re := by
-  rw [ConnesTrick.re_trace_conjTranspose_mul_self, ConnesTrick.re_trace_conjTranspose_mul_self]
+  rw [re_trace_conjTranspose_mul_self, re_trace_conjTranspose_mul_self]
   simp only [Fintype.sum_sum_type, Finset.sum_add_distrib, Matrix.toBlocks₁₂, Matrix.of_apply]
   have hA : 0 ≤ ∑ i, ∑ j, Complex.normSq (M (Sum.inl i) (Sum.inl j)) :=
     Finset.sum_nonneg fun _ _ ↦ Finset.sum_nonneg fun _ _ ↦ Complex.normSq_nonneg _

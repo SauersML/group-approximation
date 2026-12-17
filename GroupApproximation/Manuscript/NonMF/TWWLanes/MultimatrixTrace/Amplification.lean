@@ -25,6 +25,8 @@ namespace NonMF
 namespace TWWLanes
 namespace MultimatrixTrace
 
+open scoped Matrix
+
 noncomputable section
 
 variable {r : ℕ} {k : Fin r → ℕ}

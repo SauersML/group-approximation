@@ -112,8 +112,8 @@ theorem isApprox_inr_act (hE : IsCompleteModule E) (x : ℕ → E.carrier) (k : 
   have hsnd : (adjFun hE x (single n ((((rgen x n)⁻¹ : ℝ) : ℂ) • b))).2 = E.act (x k) b := by
     rw [adjFun_single_snd, gen_act_inv, hk]
   have hdiff : adjFun hE x (single n ((((rgen x n)⁻¹ : ℝ) : ℂ) • b))
-        - (((0 : (standardModule ℕ B).carrier), E.act (x k) b) :
-          (prod (standardModule ℕ B) E).carrier)
+        - @id (prod (standardModule ℕ B) E).carrier
+          ((0 : (standardModule ℕ B).carrier), E.act (x k) b)
       = ((single n (((wt n : ℝ) : ℂ) • (((rgen x n)⁻¹ : ℝ) : ℂ) • b), (0 : E.carrier)) :
           (prod (standardModule ℕ B) E).carrier) := by
     refine Prod.ext ?_ ?_
@@ -124,8 +124,8 @@ theorem isApprox_inr_act (hE : IsCompleteModule E) (x : ℕ → E.carrier) (k : 
       rw [hsnd, sub_self]
   show (prod (standardModule ℕ B) E).norm
       (adjFun hE x (single n ((((rgen x n)⁻¹ : ℝ) : ℂ) • b))
-        - (((0 : (standardModule ℕ B).carrier), E.act (x k) b) :
-          (prod (standardModule ℕ B) E).carrier)) ≤ ε
+        - @id (prod (standardModule ℕ B) E).carrier
+          ((0 : (standardModule ℕ B).carrier), E.act (x k) b)) ≤ ε
   rw [hdiff, Adjointable.norm_inl, norm_single, norm_smul, norm_smul,
     Complex.norm_of_nonneg (wt_pos n).le,
     Complex.norm_of_nonneg (inv_nonneg.mpr (rgen_pos x n).le)]

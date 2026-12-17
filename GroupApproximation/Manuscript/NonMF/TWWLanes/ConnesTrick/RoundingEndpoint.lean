@@ -1,4 +1,8 @@
-import GroupApproximation.Manuscript.NonMF.TWWLanes.ConnesTrick.RoundingTrace
+import GroupApproximation.Manuscript.NonMFNotes.Full.TWWSchafhauser.EmbeddingConnesRoundingDefect
+import GroupApproximation.Manuscript.NonMFNotes.Full.TWWSchafhauser.EmbeddingConnesRoundingFloor
+import GroupApproximation.Manuscript.NonMFNotes.Full.TWWSchafhauser.EmbeddingConnesRoundingTrace
+import GroupApproximation.Manuscript.NonMF.TWWLanes.ConnesTrick.Endpoint
+import GroupApproximation.Sofic.NormTraceGap
 import GroupApproximation.Meta.AxiomGuard
 
 /-!
@@ -25,6 +29,10 @@ Everything here is proved.
 
 namespace GroupApproximation
 namespace Manuscript.NonMF.TWWLanes.ConnesTrick
+
+open GroupApproximation.Full.TWWSchafhauser.Connes (hsNorm_layerModel_le
+  norm_sub_normTrace_layer_le roundLayers roundLayers_le sub_card_le_sum_roundLayers
+  sum_normSq_round_defect_le sum_roundLayers_le)
 
 open Matrix Quasidiagonal Finset
 open scoped Matrix.Norms.L2Operator

@@ -65,7 +65,7 @@ theorem isQuasidiagonalTrace_of_commutativeOrAF
     (hS : S.IsCommutative ∨ Nonempty (MultimatrixAFPresentation S))
     (τ : FaithfulTracialState S) :
     Quasidiagonal.IsQuasidiagonalTrace (fun a : S ↦ τ a) := by
-  rcases hS with hc | ⟨P⟩
+  rcases hS with hc | ⟨⟨P⟩⟩
   · exact hcomm S inferInstance hc τ
   · exact haf S P τ
 

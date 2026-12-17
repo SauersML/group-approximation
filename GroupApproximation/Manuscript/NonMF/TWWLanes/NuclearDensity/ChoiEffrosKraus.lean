@@ -1,4 +1,4 @@
-import GroupApproximation.Manuscript.NonMF.TWWLanes.NuclearDensity.CloseCPAP
+import GroupApproximation.Manuscript.NonMF.TWWLanes.NuclearDensity.Statement
 import GroupApproximation.Meta.AxiomGuard
 
 /-!

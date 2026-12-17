@@ -13,6 +13,8 @@ Finite-dimensional identities and estimates over an arbitrary finite index type 
 * block identities for the Hermitian doubling `[[0, y], [yᴴ, 0]]`.
 -/
 
+set_option linter.unusedSectionVars false
+
 namespace GroupApproximation
 namespace Manuscript.NonMF.TWWLanes.NuclearDensity
 

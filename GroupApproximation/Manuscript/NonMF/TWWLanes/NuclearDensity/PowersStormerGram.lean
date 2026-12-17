@@ -1,4 +1,6 @@
-import GroupApproximation.Manuscript.NonMF.TWWLanes.ConnesTrick.DiagonalMatrix
+import GroupApproximation.Manuscript.NonMFNotes.Full.TWWSchafhauser.EmbeddingConnesDiagonalMatrix
+import GroupApproximation.Manuscript.NonMF.TWWLanes.NuclearAmenable.Glue
+import Mathlib.Analysis.Matrix.Spectrum
 import Mathlib.Analysis.CStarAlgebra.Matrix
 import GroupApproximation.Meta.AxiomGuard
 
@@ -18,6 +20,8 @@ L2 operator norm.
 namespace GroupApproximation
 namespace Manuscript.NonMF.TWWLanes.NuclearDensity
 
+open GroupApproximation.Full.TWWSchafhauser.Connes (re_trace_conjTranspose_mul_self)
+
 open Matrix
 open scoped Matrix.Norms.L2Operator ComplexOrder
 
@@ -28,7 +32,7 @@ variable {n : Type*} [Fintype n] [DecidableEq n]
 /-- The squared Hilbert--Schmidt norm is nonnegative (any finite index type). -/
 theorem powersStormer_re_trace_gram_nonneg (Z : Matrix n n ℂ) :
     0 ≤ (trace (Zᴴ * Z)).re := by
-  rw [ConnesTrick.re_trace_conjTranspose_mul_self]
+  rw [re_trace_conjTranspose_mul_self]
   exact Finset.sum_nonneg fun _ _ ↦ Finset.sum_nonneg fun _ _ ↦ Complex.normSq_nonneg _
 
 #audit_axioms GroupApproximation.Manuscript.NonMF.TWWLanes.NuclearDensity.powersStormer_re_trace_gram_nonneg
@@ -38,8 +42,8 @@ theorem powersStormer_norm_trace_sq_le (A B : Matrix n n ℂ) :
     ‖trace (Aᴴ * B)‖ ^ 2 ≤ (trace (Aᴴ * A)).re * (trace (Bᴴ * B)).re := by
   have hsum : trace (Aᴴ * B) = ∑ i, ∑ j, star (A j i) * B j i := by
     simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, Matrix.conjTranspose_apply]
-  rw [hsum, ConnesTrick.re_trace_conjTranspose_mul_self A,
-    ConnesTrick.re_trace_conjTranspose_mul_self B]
+  rw [hsum, re_trace_conjTranspose_mul_self A,
+    re_trace_conjTranspose_mul_self B]
   calc ‖∑ i, ∑ j, star (A j i) * B j i‖ ^ 2
       ≤ (∑ i, ∑ j, ‖A j i‖ * ‖B j i‖) ^ 2 := by
         refine pow_le_pow_left₀ (norm_nonneg _) ?_ 2

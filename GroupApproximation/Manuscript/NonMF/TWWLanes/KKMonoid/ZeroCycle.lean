@@ -52,7 +52,7 @@ variable (B : Type v) [NonUnitalCStarAlgebra B]
     exact (zero_mul b).symm
   inner_star _ _ := by
     show star (0 : B) = 0
-    exact star_zero
+    exact star_zero B
   inner_self_isPositive _ := OrderZero.isPositiveElem_zero
   inner_self_eq_zero _ _ := rfl
 

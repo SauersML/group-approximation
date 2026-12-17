@@ -44,7 +44,7 @@ theorem isCauchy_partialSum {E : CStarModule.{v, w} B} (a : ℕ → E.carrier) {
       _ ≤ ∑ i ∈ Finset.Ico m n, r i := Finset.sum_le_sum fun i _ => ha i
       _ ≤ |∑ i ∈ Finset.Ico m n, r i| := le_abs_self _
       _ ≤ ε := hd.le
-  intro m n hm hn
+  refine ⟨N, fun m n hm hn => ?_⟩
   rcases le_total m n with hmn | hnm
   · rw [modNorm_sub_comm]
     exact hle m n hm hn hmn

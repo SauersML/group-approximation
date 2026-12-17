@@ -97,14 +97,14 @@ theorem kkEquiv_add_right_of_step {M M' : KasparovBimodule.{u, v, w} A B} (h : K
   cases h with
   | unitary hU => exact KKEquiv.of_unitaryEquiv (UnitaryEquiv.add hU (UnitaryEquiv.refl N))
   | homotopy hH => exact KKEquiv.of_operatorHomotopic (operatorHomotopic_add_right hH N)
-  | degenerate M₀ D hD =>
-    have h₁ : KKEquiv ((M₀.add D).add N) (M₀.add (D.add N)) :=
-      KKEquiv.of_unitaryEquiv (unitaryEquiv_add_assoc M₀ D N)
-    have h₂ : KKEquiv (M₀.add (D.add N)) (M₀.add (N.add D)) :=
-      KKEquiv.of_unitaryEquiv (UnitaryEquiv.add (UnitaryEquiv.refl M₀) (unitaryEquiv_add_comm D N))
-    have h₃ : KKEquiv (M₀.add (N.add D)) ((M₀.add N).add D) :=
-      KKEquiv.of_unitaryEquiv (unitaryEquiv_add_assoc M₀ N D).symm
-    exact h₁.trans (h₂.trans (h₃.trans (KKEquiv.add_degenerate (M₀.add N) hD)))
+  | degenerate _ D hD =>
+    have h₁ : KKEquiv ((M'.add D).add N) (M'.add (D.add N)) :=
+      KKEquiv.of_unitaryEquiv (unitaryEquiv_add_assoc M' D N)
+    have h₂ : KKEquiv (M'.add (D.add N)) (M'.add (N.add D)) :=
+      KKEquiv.of_unitaryEquiv (UnitaryEquiv.add (UnitaryEquiv.refl M') (unitaryEquiv_add_comm D N))
+    have h₃ : KKEquiv (M'.add (N.add D)) ((M'.add N).add D) :=
+      KKEquiv.of_unitaryEquiv (unitaryEquiv_add_assoc M' N D).symm
+    exact h₁.trans (h₂.trans (h₃.trans (KKEquiv.add_degenerate (M'.add N) hD)))
 
 #audit_axioms GroupApproximation.Manuscript.NonMF.TWWLanes.KKMonoidLane.kkEquiv_add_right_of_step
 

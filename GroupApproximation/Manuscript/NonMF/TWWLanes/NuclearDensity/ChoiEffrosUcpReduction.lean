@@ -23,6 +23,9 @@ The composites feed the result into the lane nm-tww-27 endpoints.
 namespace GroupApproximation
 namespace Manuscript.NonMF.TWWLanes.NuclearDensity
 
+open GroupApproximation.Full.TWWSchafhauser renaming
+  ContractionSqrtCommutatorControl → ContractionSqrtCommutatorStatement
+
 open Matrix Quasidiagonal
 open scoped Matrix.Norms.L2Operator ComplexOrder
 

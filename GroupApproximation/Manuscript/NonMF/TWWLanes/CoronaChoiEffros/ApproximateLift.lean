@@ -68,7 +68,7 @@ theorem nontrivial_of_starAlgHom_normMatrixCorona
 /-- The underlying linear map of `Φ`. -/
 def starHomLinear (Φ : A →⋆ₐ[ℂ] NormMatrixCStarCorona X) :
     A →ₗ[ℂ] NormMatrixCStarCorona X :=
-  (Φ.toNonUnitalStarAlgHom : A →ₗ[ℂ] NormMatrixCStarCorona X)
+  Φ.toAlgHom.toLinearMap
 
 #audit_axioms GroupApproximation.Manuscript.NonMF.TWWLanes.CoronaChoiEffros.starHomLinear
 

@@ -46,11 +46,11 @@ theorem exists_apply_eq_trace_mul {k : ℕ} (φ : Matrix (Fin k) (Fin k) ℂ →
       intro i c
       have h1 : Matrix.single i i c = c • Matrix.single i i (1 : ℂ) := by
         rw [Matrix.smul_single, smul_eq_mul, mul_one]
-      have ha : Matrix.single i ⟨0, hk⟩ (1 : ℂ) * Matrix.single ⟨0, hk⟩ i (1 : ℂ) =
+      have ha : Matrix.single i (⟨0, hk⟩ : Fin k) (1 : ℂ) * Matrix.single (⟨0, hk⟩ : Fin k) i (1 : ℂ) =
           Matrix.single i i 1 := by
         rw [Matrix.single_mul_single_same, mul_one]
-      have hb : Matrix.single ⟨0, hk⟩ i (1 : ℂ) * Matrix.single i ⟨0, hk⟩ (1 : ℂ) =
-          Matrix.single ⟨0, hk⟩ ⟨0, hk⟩ 1 := by
+      have hb : Matrix.single (⟨0, hk⟩ : Fin k) i (1 : ℂ) * Matrix.single i (⟨0, hk⟩ : Fin k) (1 : ℂ) =
+          Matrix.single (⟨0, hk⟩ : Fin k) (⟨0, hk⟩ : Fin k) 1 := by
         rw [Matrix.single_mul_single_same, mul_one]
       have h2 : φ (Matrix.single i i (1 : ℂ)) = d := by
         rw [← ha, hφ, hb, hd]

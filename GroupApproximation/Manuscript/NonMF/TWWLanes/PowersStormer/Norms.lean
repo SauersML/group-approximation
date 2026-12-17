@@ -49,11 +49,7 @@ theorem re_trace_mul_self_eq_hsNormSq {x : Matrix n n ℂ} (hx : x.IsHermitian) 
   rw [Matrix.diag_apply, Matrix.mul_apply, Complex.re_sum]
   refine Finset.sum_congr rfl fun j _ => ?_
   rw [← hx.apply j i]
-  first
-    | rw [Complex.star_def, Complex.mul_conj, Complex.ofReal_re, Complex.sq_norm]
-    | (simp only [Complex.mul_re, Complex.star_def, Complex.conj_re, Complex.conj_im,
-        Complex.sq_norm, Complex.normSq_apply]
-       ring)
+  rw [Complex.star_def, Complex.mul_conj, Complex.ofReal_re, Complex.sq_norm]
 
 #audit_axioms GroupApproximation.Manuscript.NonMF.TWWLanes.PowersStormer.re_trace_mul_self_eq_hsNormSq
 

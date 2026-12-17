@@ -48,10 +48,7 @@ theorem isCompleteModule_prod {E : CStarModule.{v, w} B} {F : CStarModule.{v, w'
   refine ⟨max N₁ N₂, fun n hn => ?_⟩
   have ha : E.norm ((u n).1 - y₁) ≤ ε / 2 := hN₁ n (le_trans (le_max_left _ _) hn)
   have hb : F.norm ((u n).2 - y₂) ≤ ε / 2 := hN₂ n (le_trans (le_max_right _ _) hn)
-  calc (prod E F).norm (u n - (y₁, y₂))
-      ≤ E.norm (u n - (y₁, y₂)).1 + F.norm (u n - (y₁, y₂)).2 := norm_prod_le _
-    _ ≤ ε / 2 + ε / 2 := add_le_add ha hb
-    _ = ε := add_halves ε
+  exact le_trans (norm_prod_le _) (le_trans (add_le_add ha hb) (add_halves ε).le)
 
 #audit_axioms GroupApproximation.Manuscript.NonMF.TWWLanes.KasparovStab.isCompleteModule_prod
 

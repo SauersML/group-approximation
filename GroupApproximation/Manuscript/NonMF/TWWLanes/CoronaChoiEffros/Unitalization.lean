@@ -83,8 +83,10 @@ theorem exists_ucp_coordinates_lift [TopologicalSpace.SeparableSpace A]
   · show φ n a + ω.toCLM a • ((1 : Matrix (X n) (X n) ℂ) - φ n 1) =
       additiveUnitalization (φ n) ω a
     exact (additiveUnitalization_apply (φ n) ω a).symm
-  · rw [← quotient_apply_eq_mk, map_add, map_smul, map_sub, map_one, hq a, hq 1, map_one,
-      sub_self, smul_zero, add_zero]
+  · have hzero : ω.toCLM a • (0 : NormMatrixCStarCorona X) = 0 := smul_zero _
+    rw [← quotient_apply_eq_mk, map_add, map_smul, map_sub, map_one, hq a, hq 1, map_one,
+      sub_self]
+    exact (congrArg (fun y ↦ Φ a + y) hzero).trans (add_zero _)
 
 #audit_axioms GroupApproximation.Manuscript.NonMF.TWWLanes.CoronaChoiEffros.exists_ucp_coordinates_lift
 

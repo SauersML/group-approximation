@@ -107,9 +107,11 @@ theorem c00_coe_sum_apply {ι : Type*} (s : Finset ι) (g : ι → (c00 B).carri
     (∑ i ∈ s, g i).1.1 j = ∑ i ∈ s, (g i).1.1 j := by
   classical
   refine Finset.induction_on s ?_ ?_
-  · rw [Finset.sum_empty, Finset.sum_empty] <;> rfl
+  · rw [Finset.sum_empty, Finset.sum_empty]
+    rfl
   · intro i s hi ih
-    rw [Finset.sum_insert hi, Finset.sum_insert hi, ← ih] <;> rfl
+    rw [Finset.sum_insert hi, Finset.sum_insert hi, ← ih]
+    rfl
 
 #audit_axioms GroupApproximation.Manuscript.NonMF.TWWLanes.KasparovClosed.c00_coe_sum_apply
 

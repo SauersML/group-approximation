@@ -13,6 +13,8 @@ Let `U` be unitary, `T ≥ 0` and `h = T²`. Apply the corpus Powers--Størmer i
 namespace GroupApproximation
 namespace Manuscript.NonMF.TWWLanes.NuclearDensity
 
+open GroupApproximation.Full.TWWSchafhauser.Connes (trace_conj_unitary)
+
 open Matrix
 open scoped Matrix.Norms.L2Operator ComplexOrder
 
@@ -46,7 +48,7 @@ theorem powersStormer_unitary_commutator {U T h : Matrix n n ℂ} (hU1 : Uᴴ * 
           rw [Matrix.conjTranspose_mul, Matrix.conjTranspose_conjTranspose]
           simp only [mul_assoc]
       _ = trace ((U * T - T * U)ᴴ * (U * T - T * U)) :=
-          ConnesTrick.trace_conj_unitary U _ hU1
+          trace_conj_unitary U _ hU1
   rw [hl, hsq, mul_assoc (U * (T * T) - T * T * U) Uᴴ u] at hps
   have hu1 : u * uᴴ = 1 := by
     rw [← Matrix.star_eq_conjTranspose]

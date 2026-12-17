@@ -22,6 +22,10 @@ The endpoint composes the reduction with `nuclearDensityGapStatement_of_close` (
 namespace GroupApproximation
 namespace Manuscript.NonMF.TWWLanes.NuclearDensity
 
+open GroupApproximation.Full.TWWSchafhauser (IsMatrixLeftBimoduleCPAP)
+open GroupApproximation.Full.TWWSchafhauser renaming
+  ContractionSqrtCommutatorControl → ContractionSqrtCommutatorStatement
+
 open Matrix Quasidiagonal
 open scoped Matrix.Norms.L2Operator ComplexOrder
 

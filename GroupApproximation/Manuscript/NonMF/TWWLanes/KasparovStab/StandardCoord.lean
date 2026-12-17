@@ -75,9 +75,11 @@ theorem coe_sum_apply {ι : Type*} (s : Finset ι) (g : ι → (standardModule �
     (j : ℕ) : (∑ i ∈ s, g i).1 j = ∑ i ∈ s, (g i).1 j := by
   classical
   refine Finset.induction_on s ?_ ?_
-  · rw [Finset.sum_empty, Finset.sum_empty] <;> rfl
+  · rw [Finset.sum_empty, Finset.sum_empty]
+    rfl
   · intro i s hi ih
-    rw [Finset.sum_insert hi, Finset.sum_insert hi, ← ih] <;> rfl
+    rw [Finset.sum_insert hi, Finset.sum_insert hi, ← ih]
+    rfl
 
 #audit_axioms GroupApproximation.Manuscript.NonMF.TWWLanes.KasparovStab.coe_sum_apply
 

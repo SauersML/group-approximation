@@ -66,7 +66,7 @@ theorem afClosed_isQuasidiagonalTrace_commutativeOrAF_tracialState
     (hS : S.IsCommutative ∨ Nonempty (MultimatrixAFPresentation S))
     (τ : TracialState S) :
     Quasidiagonal.IsQuasidiagonalTrace (fun a : S ↦ τ a) := by
-  rcases hS with hc | ⟨P⟩
+  rcases hS with hc | ⟨⟨P⟩⟩
   · exact CommutativeQD.pointEval_isQuasidiagonalTrace_of_commutative_tracialState
       (A := S) hc τ
   · exact afClosed_isQuasidiagonalTrace_of_multimatrixAFPresentation_tracialState P τ

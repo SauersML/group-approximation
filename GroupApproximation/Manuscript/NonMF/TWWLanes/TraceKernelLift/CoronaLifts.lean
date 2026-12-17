@@ -75,7 +75,10 @@ theorem exists_selfAdjoint_lift_norm_le (ω : Ultrafilter ℕ)
     rw [star_inv₀, star_ofNat]
   refine ⟨(2⁻¹ : ℂ) • (y0 + star y0), IsSelfAdjoint.smul h2 (IsSelfAdjoint.add_star_self y0),
     ?_, ?_⟩
-  · rw [norm_smul, norm_inv, Complex.norm_ofNat]
+  · have hsm : ‖(2⁻¹ : ℂ) • (y0 + star y0)‖ ≤ ‖(2⁻¹ : ℂ)‖ * ‖y0 + star y0‖ :=
+      norm_smul_le (2⁻¹ : ℂ) (y0 + star y0)
+    rw [norm_inv, Complex.norm_ofNat] at hsm
+    refine hsm.trans ?_
     calc (2 : ℝ)⁻¹ * ‖y0 + star y0‖ ≤ (2 : ℝ)⁻¹ * (‖y0‖ + ‖star y0‖) :=
           mul_le_mul_of_nonneg_left (norm_add_le _ _) (by norm_num)
       _ = ‖y0‖ := by

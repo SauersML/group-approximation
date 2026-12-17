@@ -29,6 +29,8 @@ namespace PowersStormer
 open Matrix
 open scoped ComplexOrder
 
+set_option linter.unusedSectionVars false
+
 noncomputable section
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
@@ -46,9 +48,7 @@ theorem exists_unitary_diagonalize {d : Matrix n n ℂ} (hd : d.IsHermitian) :
   · have hconj := hd.conjStarAlgAut_star_eigenvectorUnitary
     rw [Unitary.conjStarAlgAut_star_apply] at hconj
     rw [← Matrix.star_eq_conjTranspose]
-    first
-      | exact hconj
-      | simpa using hconj
+    exact hconj
 
 #audit_axioms GroupApproximation.Manuscript.NonMF.TWWLanes.PowersStormer.exists_unitary_diagonalize
 

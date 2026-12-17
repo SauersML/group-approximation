@@ -17,6 +17,8 @@ Lane `nm-tww-08`, step 2, which is bookkeeping.
   This is the diagonal selection used in `DiagonalLift`.
 -/
 
+set_option linter.unusedSectionVars false
+
 namespace GroupApproximation
 namespace Manuscript
 namespace NonMF

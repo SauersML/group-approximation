@@ -1,4 +1,6 @@
-import GroupApproximation.Manuscript.NonMF.TWWLanes.NuclearDensity.TraceFacts
+import GroupApproximation.Manuscript.NonMFNotes.Full.TWWSchafhauser.EmbeddingConnesTraceFacts
+import GroupApproximation.Manuscript.NonMF.TWWLanes.NuclearDensity.Statement
+import GroupApproximation.Analysis.ShulmanTraceClasses
 import GroupApproximation.Manuscript.MFRecognition.TensorSynchronizationData
 import GroupApproximation.Meta.AxiomGuard
 
@@ -24,6 +26,10 @@ Separability of `A` and faithfulness of `τ` are never used.
 
 namespace GroupApproximation
 namespace Manuscript.NonMF.TWWLanes.NuclearDensity
+
+open GroupApproximation.Full.TWWSchafhauser.Connes (apply_star_of_nonneg densityOf
+  densityOf_posSemidef trace_T_mul_T trace_conjTranspose_mul_T trace_densityOf
+  trace_densityOf_mul)
 
 open Matrix Quasidiagonal
 open scoped Matrix.Norms.L2Operator ComplexOrder

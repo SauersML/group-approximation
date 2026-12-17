@@ -1,3 +1,4 @@
+import GroupApproximation.Analysis.SoficHyperlinearTrace
 import GroupApproximation.Manuscript.NonMF.TWWLanes.AmenableUltraHom.TailSequence
 import GroupApproximation.Meta.AxiomGuard
 
@@ -27,6 +28,7 @@ namespace TWWLanes
 namespace AmenableUltraHom
 
 open Filter
+open scoped Matrix.Norms.L2Operator
 
 universe u
 
@@ -55,12 +57,15 @@ def tailHom (l : Filter ℕ) (hl : l ≤ atTop) :
     rw [tailSeq_one]
     exact map_one (TracialUltraproduct.tracialMatrixQuotientQuotient (tailSpace M N) l)
   map_mul' a b := by
-    have hzero : TracialUltraproduct.tracialMatrixQuotientMk (tailSpace M N) l
-        (tailSeq M N (a * b) - tailSeq M N a * tailSeq M N b) = 0 :=
-      (TracialUltraproduct.tracialMatrixQuotientMk_eq_zero_iff (tailSpace M N) l
-        _).mpr ((tendsto_hsNorm_tailSeq_mul M N a b).mono_left hl)
-    rw [map_sub, map_mul, sub_eq_zero] at hzero
-    exact hzero
+    have hclass : TracialUltraproduct.tracialMatrixQuotientMk (tailSpace M N) l
+          (tailSeq M N (a * b))
+        = TracialUltraproduct.tracialMatrixQuotientMk (tailSpace M N) l
+          (tailSeq M N a * tailSeq M N b) :=
+      ShulmanTrace.mk_eq_mk_of_isHilbertSchmidtNull (X := tailSpace M N)
+        ((tendsto_hsNorm_tailSeq_mul M N a b).mono_left hl)
+    exact hclass.trans (map_mul
+      (TracialUltraproduct.tracialMatrixQuotientQuotient (tailSpace M N) l)
+      (tailSeq M N a) (tailSeq M N b))
   map_zero' := by
     show TracialUltraproduct.tracialMatrixQuotientQuotient (tailSpace M N) l
       (tailSeq M N 0) = 0

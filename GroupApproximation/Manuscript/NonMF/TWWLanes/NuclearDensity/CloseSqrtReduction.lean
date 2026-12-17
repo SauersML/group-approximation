@@ -1,4 +1,11 @@
-import GroupApproximation.Manuscript.NonMF.TWWLanes.NuclearDensity.CloseSqrt
+import GroupApproximation.Manuscript.NonMFNotes.Full.TWWSchafhauser.EmbeddingConnesDefs
+import GroupApproximation.Manuscript.NonMFNotes.Full.TWWSchafhauser.EmbeddingConnesSqrt
+import GroupApproximation.Manuscript.NonMF.TWWLanes.NuclearDensity.Statement
+import GroupApproximation.Analysis.MatrixAbsoluteValue
+import GroupApproximation.Manuscript.NonMF.TWWLanes.NuclearAmenable.Glue
+import Mathlib.Analysis.Matrix.Spectrum
+import Mathlib.Analysis.CStarAlgebra.Unitary.Span
+import Mathlib.Analysis.Matrix.PosDef
 import GroupApproximation.Meta.AxiomGuard
 
 /-!
@@ -20,6 +27,11 @@ Fix a unital `A`, a finite `F` and `ε > 0`.
 
 namespace GroupApproximation
 namespace Manuscript.NonMF.TWWLanes.NuclearDensity
+
+open GroupApproximation.Full.TWWSchafhauser renaming
+  ContractionSqrtCommutatorControl → ContractionSqrtCommutatorStatement
+open GroupApproximation.Full.TWWSchafhauser.Connes (commutator_eq_four
+  exists_posSemidef_mul_self_eq re_trace_gram_four_le)
 
 open Matrix
 open scoped Matrix.Norms.L2Operator ComplexOrder

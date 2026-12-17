@@ -1,5 +1,7 @@
 import GroupApproximation.Manuscript.NonMF.TWWLanes.NuclearDensity.Reduction
-import GroupApproximation.Manuscript.NonMF.TWWLanes.NuclearDensity.CloseCPAPReduction
+import GroupApproximation.Manuscript.NonMFNotes.Full.TWWSchafhauser.EmbeddingConnesCPAP
+import GroupApproximation.Manuscript.NonMFNotes.Full.TWWSchafhauser.EmbeddingConnesDefs
+import GroupApproximation.Manuscript.NonMF.TWWLanes.NuclearDensity.Statement
 import GroupApproximation.Manuscript.NonMF.TWWLanes.NuclearDensity.CloseSqrtReduction
 import GroupApproximation.Meta.AxiomGuard
 
@@ -20,6 +22,11 @@ result with the lane nm-tww-12 endpoint.
 
 namespace GroupApproximation
 namespace Manuscript.NonMF.TWWLanes.NuclearDensity
+
+open GroupApproximation.Full.TWWSchafhauser (IsMatrixLeftBimoduleCPAP)
+open GroupApproximation.Full.TWWSchafhauser renaming
+  ContractionSqrtCommutatorControl → ContractionSqrtCommutatorStatement
+open GroupApproximation.Full.TWWSchafhauser.Connes (isMatrixCPAP_of_leftBimodule)
 
 open Matrix
 open scoped Matrix.Norms.L2Operator ComplexOrder
