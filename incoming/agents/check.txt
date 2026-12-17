@@ -1,4 +1,4 @@
-# agents, 2026-12-16 20:33: Agents in groups: definitions, tests, and proofs of the four theorems
+# agents, 2026-12-16 21:36: Agents in groups: definitions, tests, and proofs of the four theorems
 GroupApproximation.AgentsInGroups.Statement
 GroupApproximation.AgentsInGroups.Words AgentsInGroups.exists_ask
 GroupApproximation.AgentsInGroups.Runs AgentsInGroups.exists_agent AgentsInGroups.exists_patient

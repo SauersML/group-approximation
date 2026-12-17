@@ -254,7 +254,8 @@ theorem computablePred_gens : ComputablePred fun w : Word (Fin 3) => value gens 
     PrimrecPred.and (h₂ 0) (h₂ 1)
   have h₄ : PrimrecPred fun w : Word (Fin 3) => ∀ i < w.length + 1,
       value gens w (source w i 0) = source w i 0 ∧ value gens w (source w i 1) = source w i 1 :=
-    h₃.forall_lt.comp (Primrec.succ.comp Primrec.list_length) Primrec.id
+    (h₃.forall_mem_list.comp (Primrec.list_range.comp (Primrec.succ.comp Primrec.list_length))
+      Primrec.id).of_eq fun _ => forall_congr' fun _ => imp_congr_left List.mem_range
   exact (h₁.and h₄).computablePred.of_eq fun w => (value_gens_eq_one_iff w).symm
 
 end WordProblem
@@ -573,11 +574,11 @@ theorem coe_landMarks (i : Fin 2) : (landMarks i : Equiv.Perm ℕ) = marks i := 
   fin_cases i <;> rfl
 
 theorem coe_value_landGens (w : Word (Fin 3)) :
-    (value landGens w : Equiv.Perm ℕ) = value gens w :=
+    ((value landGens w : Land) : Equiv.Perm ℕ) = value gens w :=
   map_value Land.subtype landGens w
 
 theorem coe_value_landMarks (w : Word (Fin 2)) :
-    (value landMarks w : Equiv.Perm ℕ) = value marks w := by
+    ((value landMarks w : Land) : Equiv.Perm ℕ) = value marks w := by
   refine (map_value Land.subtype landMarks w).trans ?_
   congr 1
   exact funext coe_landMarks
