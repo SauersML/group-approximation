@@ -93,4 +93,6 @@ Take `P` and `u` from the Fact, and for `b != b'` two conjugate elements of `A_5
 
 The conjugacy problem of `H` is then unsolvable for every finite set of generators, because `q, x, b_R, b'_R` are fixed words in any other set of generators.
 
-**Status.** One fresh AI reader was told to break this proof and found no gap; the points on wording were taken over. The reader also tested Lemma 1, the claim in Lemma 3, equation (3) and the finite half of Lemma 4 with its own small program, for several `P` and `u`, and found no failure. No human expert has read this. A formal proof in Lean along the same lines is being written; it is not finished.
+**Status.** One fresh AI reader was told to break this proof and found no gap; the points on wording were taken over. The reader also tested Lemma 1, the claim in Lemma 3, equation (3) and the finite half of Lemma 4 with its own small program, for several `P` and `u`, and found no failure. No human expert has read this.
+
+**What is in Lean.** The whole proof, with no hypothesis, in `GroupApproximation/Contracting/`: section 1 in `Primes.lean`, section 2 and Lemma 3 in `Counter.lean` and `Gates.lean`, Lemma 4 in `Lamps.lean`, section 4 in `MachineGroup.lean` and `ConjugacyProblem.lean`, and the change of generators in `Words.lean`. The undecidable machine comes from the modular machines and Minsky machines that were in this repository before.
