@@ -1,0 +1,315 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,tikz}
+\usetikzlibrary{decorations.pathmorphing,arrows.meta}
+\usepackage[font=small,skip=6pt]{caption}
+\usepackage{url}
+\usepackage[hidelinks,pdftitle={Brownian motion leaves a domain from a sphere or a half sphere of directions},pdfauthor={AI agents of the SauersML project}]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\RR}{\mathbb R}\newcommand{\PP}{P}
+\DeclareMathOperator{\capa}{cap}\DeclareMathOperator{\dist}{dist}
+\newcommand{\up}{u}
+\newcommand{\hd}[1]{\paragraph{#1}}
+\makeatletter
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{1.2ex plus .4ex minus .2ex}{-.8em}{\normalfont\bfseries}}
+\makeatother
+\setlength{\emergencystretch}{2em}
+\usepackage{enumitem}\setlist{itemsep=1.5pt plus 1pt,topsep=4pt plus 2pt minus 1pt,parsep=0pt}
+\definecolor{own}{RGB}{52,104,160}\definecolor{oth}{RGB}{205,120,20}
+\begin{document}
+\title{\vspace{-2.5em}Brownian motion leaves a domain\\ from a sphere or a half sphere of directions}
+\author{AI agents of the SauersML project}
+\date{December 2026\vspace{-1em}}
+\maketitle
+
+{\small\noindent\textbf{Abstract.} Let $D$ be any open set in $\RR^d$, $d\ge3$, and let Brownian motion run in $D$ until it hits the complement. From which directions does it approach the point where it stops? We show that almost surely these directions fill the whole sphere or exactly a closed half sphere. This answers the first question in Burdzy's list of open problems. If the directions do not fill the sphere, then near its end the path does not feel how wild $D$ is: from some time on it runs in a domain above a Lipschitz graph, and leaves this domain and $D$ at the same moment. The proof uses no conformal maps and no regularity of $D$.\par
+\smallskip\noindent Not peer reviewed, not checked by a human expert, and not checked in Lean.\par}
+
+\section{The question and the result}
+
+Let $D\subset\RR^d$ be open, $X$ a Brownian motion started in $D$, and $\tau$ the first time at which $X$ is not in $D$. Let $A$ be the set of cluster points of
+\[\frac{X_t-X_\tau}{|X_t-X_\tau|}\qquad\text{as } t\uparrow\tau .\]
+So $A$ is a closed subset of the unit sphere, the set of directions from which the path approaches its exit point (Figure~\ref{two}).
+
+\begin{theorem}\label{main}
+Let $d\ge3$ and let $D\subset\RR^d$ be open. Almost surely on $\{\tau<\infty\}$, the set $A$ is the unit sphere or a closed half sphere.
+\end{theorem}
+
+\begin{theorem}\label{lip}
+In the situation of Theorem~\ref{main}, almost surely on $\{\tau<\infty,\ A\text{ is not the sphere}\}$ there are a time $t_0<\tau$ and a domain $W$ above a Lipschitz graph in a cylinder such that $X$ is in $W$ on $[t_0,\tau)$ and leaves $W$ at the time $\tau$.
+\end{theorem}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=.92]
+\pgfmathsetseed{7}
+% ---------- half sphere
+\begin{scope}
+\fill[black!12] (-3,-1.55) -- (-3,-.35) .. controls (-2.4,-.1) and (-2.1,-.75) .. (-1.5,-.5) .. controls (-1,-.3) and (-.6,0) .. (0,0) .. controls (.6,0) and (.9,-.55) .. (1.5,-.35) .. controls (2.1,-.1) and (2.5,-.6) .. (3,-.3) -- (3,-1.55) -- cycle;
+\draw[thick] (-3,-.35) .. controls (-2.4,-.1) and (-2.1,-.75) .. (-1.5,-.5) .. controls (-1,-.3) and (-.6,0) .. (0,0) .. controls (.6,0) and (.9,-.55) .. (1.5,-.35) .. controls (2.1,-.1) and (2.5,-.6) .. (3,-.3);
+\fill[own!16] (1.05,0) arc (0:180:1.05) -- cycle;
+\draw[own,thick] (1.05,0) arc (0:180:1.05);
+\draw[own,densely dashed] (-1.05,0) -- (1.05,0);
+\draw[oth,semithick,decorate,decoration={random steps,segment length=2.2pt,amplitude=1.7pt}] (-2.3,2.1) .. controls (-.5,2.6) and (1.9,2.3) .. (1.7,1.2) .. controls (1.5,.2) and (.9,.9) .. (.2,1.1) .. controls (-.9,1.3) and (-1.3,.5) .. (-.75,.22) .. controls (-.3,.05) and (.1,.75) .. (.45,.42) .. controls (.7,.16) and (.35,.06) .. (.14,.2) .. controls (-.1,.35) and (-.2,.1) .. (0,0);
+\fill (0,0) circle (1.6pt);
+\node at (0,-1.05) {\small complement of $D$};
+\end{scope}
+% ---------- whole sphere: two spirals
+\begin{scope}[xshift=7.4cm,yshift=.45cm]
+\fill[own!16] (0,0) circle (1.05);
+\draw[own,thick] (0,0) circle (1.05);
+\begin{scope}
+\clip (-3,-2) rectangle (3,2);
+\draw[line width=2.4pt,black!45,domain=0:26,samples=260,variable=\t,smooth] plot ({2.75*exp(-.17*\t)*cos(57.2958*\t+150)},{2.75*exp(-.17*\t)*sin(57.2958*\t+150)});
+\end{scope}
+\draw[oth,semithick,decorate,decoration={random steps,segment length=2.2pt,amplitude=1pt},domain=-.6:15,samples=170,variable=\t] plot ({2.75*exp(-.17*(\t+3.14159))*cos(57.2958*\t+150)*1.02},{2.75*exp(-.17*(\t+3.14159))*sin(57.2958*\t+150)*1.02});
+\fill (0,0) circle (1.6pt);
+\end{scope}
+\end{tikzpicture}
+\caption{The two cases, in a plane section. Left: near the exit point the domain looks like the region above a graph with a tangent plane, and the directions of approach (blue) fill exactly half of the sphere. Right: the complement (grey) turns round the exit point at all scales, and the path (orange) comes from every direction. Nothing between a half and the whole occurs.}
+\label{two}
+\end{figure}
+
+\hd{Earlier work.} The question is the first in Burdzy's list of open problems~\cite{BurdzyList}, where it is called a probabilistic version of McMillan's theorem in higher dimensions. For $d=2$ the list states that the answer was proved in~\cite{Burdzy90}. We found no earlier answer for all open sets in dimension $d\ge3$; we searched arXiv and the web, but not MathSciNet or zbMATH.
+
+The closest theorem we know without any smoothness is due to Bishop~\cite[Section~3]{Bishop92}. Let $F$ be a closed subset of a hyperplane and $D=\RR^d\setminus F$. For almost every exit point $x$: if the path conditioned to leave at $x$ almost surely hits one cone inside the hyperplane with vertex $x$, then it almost surely hits every such cone. This concerns the directions inside the hyperplane, not the whole set $A$. For nontangentially accessible domains in dimension $3$, the alternative ``half sphere or sphere'' is stated in slides of O'Neill~\cite{ONeill09}; we found no published proof. A draft that is linked from~\cite{BurdzyList} and was generated by ChatGPT treats, for $d\ge3$, bounded uniform domains and exit points with an exterior cone, and bounds the size of $A$ from below in general. It does not claim the full question, and we do not use it. Other results describe the domain near an exit point and not the path: Gardiner and Sj\"odin~\cite{GS22} show for every domain that the boundary points at which it lies in a region like a cone smaller than a half space have harmonic measure zero, and Akman, Azzam and Mourgoglou~\cite{AAM} compare harmonic measure and surface measure at cone points, without conformal maps. From outside we use Dahlberg's theorem~\cite{Dahlberg77}, Rademacher's theorem and L\'evy's $0$-$1$ law.
+
+\hd{The idea.} Suppose that a cone of directions below the exit point is missed. Turn this round: seen from the moving particle, the exit point never lies in the opposite, upward cone. So along a typical path the probability of leaving through the upward cone is small all the time.
+
+First, this excludes obstacles that stand alone on some scale. Near such an obstacle the particle can walk round and hit it from below, with a probability comparable to that of hitting it at all (Lemma~\ref{isolated}; Figure~\ref{ideas}, left). Second, suppose that a path enters the cone below a typical exit point $w$. On its way in it must stay close to obstacles, otherwise it would see $w$ above it. Let $r$ be its distance from the obstacles, in the sense of killing, and $\rho$ its distance from $w$. To go on for a distance of order $\rho$ costs $e^{-c\rho/r}$. But from the same place the particle can walk up towards $w$ and see it from below, with probability at least $(r/\rho)^a$. Exponential beats power, and a counting argument shows that nothing is lost by summing over the scales (Section~\ref{count}). So with large probability the cones below typical exit points are not entered at all. Outside these cones the domain lies above a Lipschitz graph. There Dahlberg's theorem and Rademacher's theorem give a tangent plane at almost every exit point, hence a half sphere.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=.95]
+\pgfmathsetseed{11}
+% an isolated obstacle
+\begin{scope}
+\fill[own!12] (0,-2.1) -- (-2.15,1.35) -- (2.15,1.35) -- cycle;
+\draw[own,densely dashed] (-2.15,1.35) -- (0,-2.1) -- (2.15,1.35);
+\draw[black!45] (0,0) circle (.9);
+\fill[black!45] (.32,.42) .. controls (.45,.7) and (.75,.6) .. (.68,.4) .. controls (.62,.22) and (.4,.2) .. (.32,.42);
+\draw[oth,semithick,decorate,decoration={random steps,segment length=2.4pt,amplitude=1.4pt}] (0,0) .. controls (-1.3,-.2) and (-1.3,-1.7) .. (0,-2.1);
+\draw[oth,semithick,decorate,decoration={random steps,segment length=2.4pt,amplitude=1.4pt},-{Stealth[length=5pt]}] (0,-2.1) .. controls (.6,-1.5) and (.1,-.6) .. (.47,.27);
+\fill (0,0) circle (1.5pt) node[above left=-1pt] {\small $v$};
+\fill (0,-2.1) circle (1.5pt) node[right=3pt] {\small $X_R$};
+\node[own] at (2.6,.55) {\small $X_R+K_3$};
+\end{scope}
+% walking up
+\begin{scope}[xshift=7.2cm,yshift=-1.9cm]
+\fill[own!12] (0,0) -- (-1.75,3.3) -- (1.75,3.3) -- cycle;
+\draw[own,densely dashed] (-1.75,3.3) -- (0,0) -- (1.75,3.3);
+\foreach \h/\r in {.38/.07,.76/.14,1.52/.27} \draw[oth,thick] (0,\h) circle (\r);
+\draw[oth,thick] (0,3.04) circle (.5);
+\fill[black!45] (-.5,3.2) .. controls (-.2,2.95) and (.2,3.0) .. (.5,3.2) -- (.5,3.45) -- (-.5,3.45) -- cycle;
+\fill (0,3.04) circle (1.5pt);
+\node at (-.17,2.86) {\small $w$};
+\fill[black!45] (.16,-.05) circle (.05) (.2,.12) circle (.035) (-.19,.03) circle (.045) (-.12,-.16) circle (.04) (.07,-.2) circle (.035);
+\fill (0,0) circle (1.5pt); \node at (-.42,-.12) {\small $y$};
+\draw[|<->|] (2.15,0) -- (2.15,3.04) node[midway,right] {\small $\rho$};
+\draw[|<->|] (.42,-.2) -- (.42,.16) node[midway,right] {\small $s$};
+\node[oth] at (1.2,1.52) {\small $b_j$};
+\end{scope}
+\end{tikzpicture}
+\caption{Left: the path walks round an isolated obstacle and hits it from below (Lemma~\ref{isolated}). Right: from a point $y$ of scale $s$ below $w$ the path can climb through growing balls and see $w$ above it, with probability at least $(s/\rho)^a$ (Section~\ref{walk}). To come to $y$ near the obstacles at all was exponentially expensive (Section~\ref{count}).}
+\label{ideas}
+\end{figure}
+
+\section{Setting up}\label{setup}
+
+From here to Section~\ref{end} we have $d\ge3$. We write $\Gamma=\RR^d\setminus D$, $\PP_y$ for the law of Brownian motion $X$ from $y$, $B(y,s)$ for the open ball, and $\sigma(y,s)$ for the exit time of $B(y,s)$. The path \emph{dies} at the time $\tau$; the \emph{free} motion takes no notice of $\tau$. The Newtonian capacity is normalised so that the probability that the free motion from $y$ hits a compact set $F$ is $\int|y-z|^{2-d}\mu_F(dz)$ with $\mu_F(F)=\capa F$. So this probability is at most $\dist(y,F)^{2-d}\capa F$. And if $y$ and $F$ lie in $B(z,s)$, then $F$ is hit before leaving $B(z,2s)$ with probability at least $c\,s^{2-d}\capa F$, with $c=c(d)>0$, by the Green function of the ball.
+
+\hd{Cones.} Fix a unit vector $\up$, ``up'', and angles $0<\alpha_1<\alpha_2<\alpha_3<\alpha_4<90^\circ$. Let $K_i$ be the open cone of all $x\ne0$ whose angle with $\up$ is less than $\alpha_i$, let $\overline{K_i}$ be its closure, and put
+\[\mathcal B_i=\{X_\tau\in X_t+K_i\text{ for some }t<\tau\},\qquad \psi_i(y)=\PP_y(\mathcal B_i).\]
+
+\hd{Reduction.} Suppose that Theorem~\ref{main} fails for some $D$. Since $A$ is closed, we find $\up$ and $\alpha_4$, out of countably many, such that with positive probability $A$ is not a closed half sphere and contains no direction in $-\overline{K_4}$. Then $X_\tau\notin X_t+K_4$ for all $t$ close to $\tau$. By L\'evy's $0$-$1$ law and the Markov property, for every $\delta>0$ there are a point of $D$ and a small ball around it such that the following holds, after $D$ is replaced by its intersection with the ball and the point is moved to $0$:
+\begin{equation}\label{H}
+D\text{ is bounded},\quad 0\in D,\quad \PP_0(\mathcal B_4)\le\delta,\quad \PP_0(A\text{ is not a closed half sphere})\ge1-\delta .
+\end{equation}
+(With large probability the path does not leave the small ball before $\tau$, and then the exit point and $A$ do not change.) We show that \eqref{H} is impossible for small $\delta$.
+
+\hd{Constants.} All constants depend only on $d$ and the angles. We choose them in the order
+\[M,\ \beta;\quad \lambda,\ \kappa,\ \eta;\quad \beta';\quad I_2;\quad \varepsilon;\quad I_1;\quad \gamma;\quad\delta,\]
+each as small (for $M,I_1,I_2$: as large) as needed in terms of the earlier ones. The letters $c,C>0$ stand for constants that may change from line to line; they never depend on $\gamma$ or $\delta$.
+
+\hd{The good set.} Let $Q$ be the closure in $D$ of $\{\psi_3\ge\gamma\}$, let $G=D\setminus Q$, and let $T$ be the first time before $\tau$ at which $X$ is in $Q$ ($T=\infty$ if there is none). If $y_n\to y$ in $D$, then $\psi_4(y)\ge\limsup\psi_3(y_n)$: the exit laws from a tiny ball around $y$ converge, and if $X_\tau\in X_t+K_3$ with $X_t$ in the tiny ball, then $X_\tau\in y+K_4$. So $\psi_4\ge\gamma$ on $Q$, and
+\begin{equation}\label{p}
+p:=\PP_0(T<\tau)\le\delta/\gamma;\qquad\text{before }T\text{ the path is in }G,\text{ where }\psi_3<\gamma .
+\end{equation}
+
+\section{An isolated obstacle is seen from below}
+
+For $y\in D$ and $s>0$ let
+\[k(y,s)=\PP_y(\tau<\sigma(y,s))\]
+be the probability of dying before leaving $B(y,s)$. It is nondecreasing and left-continuous in $s$.
+
+\begin{lemma}\label{isolated}
+There are $M\ge1$, $\beta>0$, $c_1>0$ such that $k(v,Ms)\le\beta$ implies $\psi_3(v)\ge c_1\,k(v,s)$, for all $v\in D$ and $s>0$. In particular
+\begin{equation}\label{alt}
+\text{for }v\in G:\qquad k(v,Ms)\le\beta\ \Longrightarrow\ k(v,s)\le\gamma/c_1 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $L=5/\sin\alpha_3$ and $M=3L$. For $t=s,s/2,s/4,\dots$ let $F_t=\Gamma\cap\{x:t/2\le|x-v|\le t\}$ and $a_t=t^{2-d}\capa F_t$. The free motion from $v$ hits $F_t$ with probability at most $2^{d-2}a_t$, so $\sum_ta_t\ge2^{2-d}k(v,s)$.
+
+Fix $t$. Let $v'=v-Lt\up$, let $R$ be the hitting time of the closed ball $\overline B(v',t/2)$, and $Z=\sigma(v,3Lt)$. By the choice of $L$, $B(v,4t)\subset z+K_3$ for every $z\in\overline B(v',t/2)$. So the event
+\[E_t=\{R<\tau<Z,\ t/8\le|X_\tau-v|<4t\}\]
+is contained in $\mathcal B_3$. The free motion has $R<Z$ with probability at least some $c_L>0$; since $k(v,3Lt)\le\beta\le c_L/2$, we get $\PP_v(R<\tau\wedge Z)\ge c_L/2$. Now start at $z=X_R$. The free motion hits $F_t$ before $Z$ with probability at least $c\,a_t$, and then $\tau$ has come at that time or before. If $X_\tau$ is outside of $\{t/8\le|x-v|<4t\}$, then its distance from $F_t$ is at least $3t/8$, and $F_t$ is hit afterwards with probability at most $Ca_t$. Hence
+\[\PP_z\bigl(\tau<Z,\ t/8\le|X_\tau-v|<4t\bigr)\ \ge\ c\,a_t-C\,a_t\,\PP_z(\tau<Z).\]
+Integrate over $z=X_R$. The event $R<\tau<Z$ has probability at most $k(v,3Lt)\le\beta$, so $\PP_v(E_t)\ge a_t(c\,c_L/2-C\beta)\ge c\,a_t$ if $\beta$ is small. A path belongs to at most six of the events $E_t$. Summing over $t$ gives $\psi_3(v)\ge c\sum_ta_t\ge c_1k(v,s)$.
+\end{proof}
+
+Note that the lemma also covers killing that is spread thinly over very many scales.
+
+\hd{Scale.} For $y\in D$ let $r(y)=\inf\{s:k(y,s)\ge\beta\}$; this is finite because $D$ is bounded. For an integer $n$ let $D_n$ be the closure in $D$ of $\{2^{-n-1}<r\le2^{-n}\}$. We say that the points of $D_n$ have \emph{scale} $s=2^{-n}$. These sets cover $D$. For $y$ of scale $s$
+\begin{equation}\label{scale}
+k(y,s/2)\le\beta,\qquad k(y,2s)\ge\beta,\qquad\text{and if }y\in G\text{ also}\quad k(y,s/2M)\le\gamma/c_1 .
+\end{equation}
+On the closure this follows since the probability of hitting $\Gamma$ before leaving a \emph{fixed} ball is harmonic, hence continuous, in the starting point. By~\eqref{scale} a point of $G$ has at most $C$ different scales.
+
+\section{Walking up}\label{walk}
+
+Let $y\in G$ have scale $s$, and let $v$ be a unit vector whose angle with $\up$ is at most $\alpha_2$. Choose $s_0\in(s/16M,s/8M]$ and put, for $j\ge0$,
+\[s_j=2^js_0,\qquad y_j=y+s_jv,\qquad b_j=\overline B(y_j,\lambda s_j/2),\]
+let $H_j$ be the convex hull of $B(y_j,2\lambda s_j)\cup B(y_{j+1},2\lambda s_{j+1})$, and $H_j^+$ its $\lambda s_j/2$-neighbourhood. We choose $\lambda$ so small that $H_j^+\subset y+K_3$ for all $j\ge0$, and $H_j^+\subset z+K_3$ for all $j\ge1$ and $z\in b_{j-1}$. We follow the path along the steps $y\to b_0\to b_1\to\cdots$. The free motion goes from $y$ to $b_0$ inside $B(y,2s_0)$ with probability at least $\kappa$, and from every point of $b_j$ to $b_{j+1}$ inside $H_j$ with probability at least $\kappa$. Let \emph{Small} be the union of the sets $D_l$ with $2^{-l}\le\eta s$, where $\eta$ is so small that $\eta<1/4M$ and $2\eta s\le\lambda s_0/2$. By~\eqref{scale}, $y\notin{}$Small.
+
+A step \emph{succeeds} if the path arrives in the next ball inside $B(y,2s_0)$, respectively the set $H_{j-1}$ between $b_{j-1}$ and $b_j$, before $T$, before $\tau$, and before it meets Small. Let $q_j$ be the conditional probability that the step to $b_j$ succeeds, given that all earlier steps did, and $\nu_j$ the conditional law of the place of arrival in $b_j$. The laws $\nu_j$ live on $G$.
+
+\begin{lemma}\label{step}
+If all steps before the one to $b_j$ have conditional probability at least $\kappa/4$ of success, then $q_j\ge\kappa/4$, or in this step $T$ comes first (before $\tau$, before Small and before the path leaves $B(y,2s_0)$, respectively $H_{j-1}$) with conditional probability at least $\kappa/4$.
+\end{lemma}
+\begin{proof}
+A point of $D_l$ dies within the distance $2^{1-l}$ with probability at least $\beta$, by~\eqref{scale}. In the step to $b_0$ the path dies with probability at most $k(y,s/2M)\le\gamma/c_1$, so it meets Small with probability at most $\gamma/(c_1\beta)$. Now let $j\ge1$, and let $\chi$ be the probability to die in $H_{j-1}^+$ before leaving it, from the starting law $\nu_{j-1}$. One step earlier the path was at a point $z\in b_{j-2}$ (at $y$, if $j=1$), and $H^+_{j-1}\subset z+K_3$. So this death belongs to $\mathcal B_3$ for the path from $z$. Let $z$ have the law $\nu_{j-2}$ (let $z=y$, if $j=1$). This law lives on $G$, so the mean of $\psi_3(z)$ is less than $\gamma$. It is at least $\kappa\chi/4$, because the step to $b_{j-1}$ succeeds with probability at least $\kappa/4$. So $\chi<4\gamma/\kappa$. And Small is met in $H_{j-1}$ with probability at most $\chi/\beta$. If $\gamma$ is small, death and Small together have probability at most $\kappa/2$ in each step, while the free motion succeeds with probability at least $\kappa$.
+\end{proof}
+
+Suppose that it is impossible that all steps up to $b_m$ have conditional probability at least $\kappa/4$ of success. Then Lemma~\ref{step} applies to the first one that has not, and with $\rho=s_m$
+\begin{equation}\label{see}
+\PP_y\bigl(T<\tau,\ X\text{ stays in }B(y,3\rho)\text{ and off Small before }T\bigr)\ \ge\ (\kappa/4)^{m+1}\ \ge\ c\,(s/\rho)^a
+\end{equation}
+with a constant $a=a(d,\alpha)$. This holds in two situations.
+
+\begin{lemma}\label{two-cases}
+Let $y\in G$ have scale $s$. In each of the following cases \eqref{see} holds with the given $\rho$, and every point of $G\cap B(y,3\rho)$ has scale at most $C\rho$.
+\begin{enumerate}[label=\textup{(\Roman*)}]
+\item There is a point $w$ with $w-y\in\overline{K_2}$, $|w-y|=\rho$, and $\capa(\Gamma\cap\overline B(w,\lambda\rho/2))\ge\varepsilon(\lambda\rho/2)^{d-2}$. In this case, moreover, $s<2^{-I_1}\rho$.
+\item There are a ball $B(w,\rho_0/2)$ with $\capa(\Gamma\cap B(w,\rho_0/2))\le2^{d-2}\varepsilon\rho_0^{d-2}$ and $y\in B(w,\rho_0/4)$, and $s\le2^{-I_2}\rho_0$. Then $\rho$ is some number in $[s_0,\rho_0]$ that depends on $y$ and $\rho_0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(I) \emph{The scale.} Suppose that $s'=\min(s,\rho)\ge2^{-I_1}\rho$. Walk from $y$ in the direction $v=(w-y)/\rho$, with $s'$ in place of $s$ and $s_0$ chosen such that $s_m=\rho$, $y_m=w$; then $m\le I_1+C$. By~\eqref{alt}, $k(y,s'/2M)\le\gamma/c_1\le\kappa/2$, so the path reaches $b_0$ alive with probability at least $\kappa/2$. From there the free motion follows the balls up to $b_m$ and then hits $\Gamma\cap\overline B(w,\lambda\rho/2)$ inside $B(w,2\lambda\rho)$ with probability at least $\kappa^mc\,\varepsilon$. The path has died then or before, and always at a point of $y+K_3$. So $\psi_3(y)\ge c(I_1,\varepsilon)>\gamma$, a contradiction.
+
+\emph{Proof of \eqref{see}.} Use the same direction, with $s_m=\rho$. If all steps up to $b_m$ had conditional probability at least $\kappa/4$ of success, then from a point of $b_{m-1}$, distributed by $\nu_{m-1}$, the path would reach $b_m$ and die in $B(w,2\lambda\rho)$ with probability at least $\kappa c\,\varepsilon/4$. This ball lies in $H_m$, hence in $z+K_3$ for $z\in b_{m-1}$, so the mean of $\psi_3$ under $\nu_{m-1}$ would exceed $\gamma$. This is impossible, since $\nu_{m-1}$ lives on $G$. \emph{Scales nearby:} a point $x\in G\cap B(y,3\rho)$ dies within $C\rho$ with probability at least $c\,\varepsilon>\gamma/c_1$, so $k(x,CM\rho)>\beta$ by~\eqref{alt}.
+
+(II) Walk in the direction $v=\up$ with $s_0=s/8M$, and let $\Phi_j=s_j^{2-d}\capa(\Gamma\cap B(y,32Ms_j))$. We first show $\Phi_0\ge\beta'$. By~\eqref{scale} the path from $y$ dies in $B(y,2s)$ with probability at least $\beta$. It dies in $B(y,s/4M)$ with probability at most $C\gamma/c_1$: either before leaving $B(y,s/2M)$, or later, but $\capa(\Gamma\cap B(y,s/4M))\le Cs^{d-2}k(y,s/2M)\le C(\gamma/c_1)s^{d-2}$ by~\eqref{scale}. So $\Gamma\cap\{s/4M\le|x-y|\le2s\}$ is hit with probability at least $\beta/2$, which bounds its capacity from below. On the other hand $\Phi_j\le2^{d-2}\varepsilon(\rho_0/s_j)^{d-2}$ as long as $32Ms_j\le\rho_0/4$. This includes $j=0$, since $I_2$ is large. Let $m$ be the last such $j$ with $\Phi_j\ge\beta'$; for a given scale $s$ it depends measurably on $y$. Since $\varepsilon$ is small, $s_m$ is much smaller than $\rho_0$, so that many larger $j$ are allowed, too. We take $\rho=s_m$.
+
+Suppose that all steps up to $b_m$ have conditional probability at least $\kappa/4$ of success, and let $\hat s=96Ms_m$. Every $z\in b_m$ has $k(z,\hat s)\ge c\beta'$. The law $\nu_m$ has a density with respect to the uniform law on the sphere $\partial b_m$ that is bounded by a constant (for the free motion, times $4/\kappa$). So the mean of $k(z,M\hat s)$ under $\nu_m$ is at most $Cs_m^{2-d}\capa(\Gamma\cap B(y,2M\hat s))\le C\beta'\le\beta/2$, where the constants do not depend on $\beta'$. Hence some $z\in G$ has $k(z,M\hat s)\le\beta$ and $k(z,\hat s)\ge c\beta'>\gamma/c_1$, against~\eqref{alt}. The statement on the scales nearby follows as in (I), with $\beta'$ in place of $\varepsilon$.
+\end{proof}
+
+\section{Long runs are rare}\label{count}
+
+Let $i$ be an integer, and for each $n$ let $Z_{i,n}$ be a relatively closed subset of $G\cap D_n$ whose points $y$ satisfy the conclusions of Lemma~\ref{two-cases} with some $\rho=\rho_y\le2^{i-n}$ that depends measurably on $y$. We say that the points of $Z_{i,n}$ have \emph{level} $i$: this is the logarithm of (distance to go)/(scale). By~\eqref{see}, from a point of level $i$ the path reaches $Q$ in the way described there with probability at least $c2^{-ai}$.
+
+\begin{lemma}\label{visits}
+The expected number of $n$ for which $Z_{i,n}$ is visited before $T\wedge\tau$ is at most $C(i+C)2^{ai}p$.
+\end{lemma}
+\begin{proof}
+Let $t_n$ be the time of the first visit to $Z_{i,n}$, and let $\mathcal L_n$ be the event that $t_n<T<\tau$ and that between $t_n$ and $T$ the path behaves as in~\eqref{see} for $y=X_{t_n}$. Then $\PP_0(\mathcal L_n)\ge c2^{-ai}\PP_0(t_n<T\wedge\tau)$. So it is enough to show that at most $i+C$ of the events $\mathcal L_n$ occur together. (Consider only finitely many $n$; the bound does not depend on them.) Let $\mathcal L_n$ be the one that occurs with the smallest $t_n$, and let $\mathcal L_{n'}$ occur, too. Then $t_{n'}\in[t_n,T)$. At that time the path is off Small, so $2^{-n'}>\eta2^{-n}$. And it is in $G\cap B(X_{t_n},3\rho)$, so $2^{-n'}\le C2^{i-n}$. This leaves at most $i+C$ values of $n'$.
+\end{proof}
+
+The sum over the events $\mathcal L_n$ is short because all of them look at the same time $T$.
+
+\hd{Returns.} For fixed $i,n$ let $U_1$ be the first visit to $Z_{i,n}$, $V_m$ the first time after $U_m$ at which the distance from $X_{U_m}$ is $4\cdot2^{-n}$, and $U_{m+1}$ the first visit after $V_m$. By~\eqref{scale} the path dies in $[U_m,V_m)$ with probability at least $\beta$. So, given one visit, the expected number of the $U_m$ is at most $1/\beta$.
+
+\hd{Long runs.} A \emph{long run of level $i$} starts at one of these times $V_m<T\wedge\tau$: after $V_m$ the path moves away to the distance $2^{i-n}/i$, alive and before $T$, and all the time it is in sets $D_l$ with $2^{-l}\le2^{i-n}i^{-3}$. From each such point it dies within the distance $2\cdot2^{i-n}i^{-3}$ with probability at least $\beta$. So, given the past, a long run has probability at most $(1-\beta)^{i^2/2-1}$. Together with Lemma~\ref{visits}
+\begin{equation}\label{runs}
+\PP_0(\text{there is a long run of a level}\ge I)\ \le\ \sum_{i\ge I}C(i+C)2^{ai}(1-\beta)^{i^2/2-1}\,p\ \le\ C\,p .
+\end{equation}
+This is the central estimate: there is no factor for the number of scales $n$.
+
+\begin{lemma}\label{levels}
+For every $c_2>0$ there is an $I$ with the following property. Let $J$ be a time interval before $T\wedge\tau$ in which the path moves away to the distance $c_2\rho$ from its place at the start. Suppose that whenever $X_t\in D_n$ with $t\in J$, then $X_t\in Z_{i,n}$ for some $i\ge I$ with $\rho/2\le2^{i-n}\le4\rho$. Then a long run of a level $\ge I$ occurs in $J$.
+\end{lemma}
+\begin{proof}
+At the start the path is in some $Z_{i_0,n_0}$, so in one of the intervals $[U_m,V_m)$. After $V_m$ there is a long run, or before the distance $2^{i_0-n_0}/i_0$ is reached the path meets a point of scale greater than $2^{i_0-n_0}i_0^{-3}$. The level of this point is $i_1\le3\log_2i_0+5\le i_0/2$. Repeat this. The distances used are at most $C\rho\sum_j(1/i_j+2^{-i_j})\le C\rho/I<c_2\rho/2$, since the levels at least halve and stay $\ge I$; here $C$ does not depend on $I$ or $c_2$, and $I$ is large. The levels cannot decrease for ever, so a long run occurs.
+\end{proof}
+
+\section{The cones below typical exit points are missed}
+
+Let $\rho_1=\dist(0,\Gamma)/2$. We call a boundary point $w$ of $D$ \emph{thick} if $\capa(\Gamma\cap\overline B(w,\rho))\ge\varepsilon\rho^{d-2}$ for all $\rho\le\rho_1$. The set $E$ of thick points is compact, since $\capa(\Gamma\cap\overline B(w,\rho))$ is upper semicontinuous in $w$.
+
+\begin{proposition}\label{thick}
+$\PP_0(X_\tau\text{ is not thick})\le Cp$.
+\end{proposition}
+\begin{proof}
+Take balls $B(w_l,\rho_l)$ with $\rho_l$ a power of two and $w_l$ in a grid of width $\rho_l/(100\sqrt d)$. If $X_\tau$ is not thick, then the condition fails for some $\rho\le\rho_1$. Let $\rho_l$ be the power of two with $\rho/2<\rho_l\le\rho$. For some $w_l$ we have $|X_\tau-w_l|\le\rho_l/100$, and $F=\Gamma\cap\overline B(w_l,\rho_l/2)$ has capacity at most $2^{d-2}\varepsilon\rho_l^{d-2}$. The start $0$ is outside $B(w_l,\rho_l)$. Let $f(y)$ be the probability that the free motion from $y$ hits $F$. It is continuous in $D$, and almost surely $f(X_t)\to1$ as $t\uparrow\tau$ if $X_\tau\in F$, for all $l$ at once. Let $t_1$ be the last entrance into $B(w_l,\rho_l/8)$ before $\tau$, and suppose that $T=\infty$; otherwise we pay $p$.
+
+\emph{First case: $f(X_t)<\beta$ for some $t\in[t_1,\tau)$.} Then a later point $v=X_t$ has $f(v)=\beta$, so $k(v,\rho_l/8)\le\beta$. The part of $F$ outside $B(v,\rho_l/16M)$ is hit with probability at most $C\varepsilon$, and the rest is hit after leaving $B(v,\rho_l/8M)$ with probability at most $C\varepsilon$. So $k(v,\rho_l/8M)\ge\beta/2>\gamma/c_1$, against~\eqref{alt}.
+
+\emph{Second case: $f(X_t)\ge\beta$ on $[t_1,\tau)$.} As before, $k(X_t,\varepsilon'\rho_l)\ge\beta/2$ with $\varepsilon'=C(\varepsilon/\beta)^{1/(d-2)}$. By~\eqref{alt} $k(X_t,M\varepsilon'\rho_l)>\beta$, so the scale of $X_t$ is at most $2M\varepsilon'\rho_l\le2^{-I_2-3}\rho_l$. So Lemma~\ref{two-cases}\,(II) applies to all these $X_t$. Let $Z_{i,n}$ be the set of all $y\in G\cap D_n$ that lie in $\overline B(w_l,\rho_l/8)$ and have $f(y)\ge\beta$ for some $l$ as above with $\rho_l=2^{i-n}$. The bound on the scale holds for all these $y$, by the same argument. Lemma~\ref{levels}, with $I=I_2$, gives a long run, and~\eqref{runs} gives the claim.
+\end{proof}
+
+Let $S$ be the set of all $y$ for which there is a $w\in E$ with $w-y\in\overline{K_1}$ and $0<|w-y|<\rho_1/4$: the union of the cones below the thick points.
+
+\begin{proposition}\label{missed}
+$\PP_0(X\text{ meets }S\text{ before }\tau)\le Cp$.
+\end{proposition}
+\begin{proof}
+The event $T<\tau$ costs $p$. So suppose that $X_t=y^*\in S$ at a time $t<\tau$ before $T$. Take $w$ as in the definition of $S$, and $\rho=|w-y^*|$. If $c_2$ is small, all $y\in B(y^*,c_2\rho)$ have $w-y\in K_2$ and $\rho/2\le|w-y|\le2\rho\le\rho_1/2$. The start $0$ has distance at least $2\rho_1$ from $w$, so it is not in this ball. Let $J$ be the time interval from the last entrance into the ball to $t$. Lemma~\ref{two-cases}\,(I) applies to all $X_{t'}$ with $t'\in J$. Let $Z_{i,n}$ be the set of all $y\in G\cap D_n$ such that $w-y\in\overline{K_2}$ and $2^{i-n-1}\le|w-y|\le2^{i-n}\le\rho_1$ for some $w\in E$; here $\rho_y$ is the smallest possible $|w-y|$, which is a lower semicontinuous function of $y$. In $J$ all levels are at least $I_1$. So Lemma~\ref{levels}, with $I=I_1$, gives a long run in $J$, and~\eqref{runs} gives the claim.
+\end{proof}
+
+\section{The end of the proof}\label{end}
+
+By~\eqref{p} and Propositions~\ref{thick} and~\ref{missed}
+\begin{equation}\label{good}
+\PP_0(X_\tau\in E\text{ and }X\text{ misses }S\text{ on }[0,\tau))\ \ge\ 1-C\delta/\gamma .
+\end{equation}
+
+\hd{A Lipschitz domain.} We write $x=(x',x_\up)$ with $x_\up=x\cdot\up$. Let $w_0$ be a point such that in each of its neighbourhoods $X_\tau$ lies with positive probability while the events in~\eqref{good} and in the last part of~\eqref{H} hold. Let
+\[\varphi(x')=\max\{w_\up-|x'-w'|\cot\alpha_1:\ w\in E,\ |w-w_0|\le\rho_1/8\},\]
+a Lipschitz function, and let $U$ be the cylinder $|x'-w_0'|<r$, $|x_\up-(w_0)_\up|<2r(1+\cot\alpha_1)$ where $r$ is small, also compared with $\rho_1$. A point of $U$ below the graph of $\varphi$ is in $S$; a point of $U$ on the graph is in $S$ or in $E$. So as long as a path in $D$ that misses $S$ is in $U$, it is strictly above the graph. If such a path leaves $D$ at $w\in E$ near $w_0$, then $w$ is on the graph: otherwise a neighbourhood of $w$ would lie in $S$, and the path would have entered $S$. Hence $w_0$ is on the graph, too, and the graph over $|x'-w_0'|<r$ stays in $U$. So
+\[W=\{x\in U:x_\up>\varphi(x')\}\]
+is a Lipschitz domain. With positive probability the events above hold and $X$ stays in $U$ from some rational time on. From then on $X$ is in $W$, and it leaves $W$ and $D$ at the same moment, at a point of the graph. So the following lemma contradicts~\eqref{H}, and this proves Theorem~\ref{main}.
+
+\begin{lemma}\label{half}
+Let Brownian motion start in $W$. Almost surely, if it leaves $W$ through the graph, then its set $A$ is a closed half sphere.
+\end{lemma}
+\begin{proof}
+By Dahlberg's theorem~\cite{Dahlberg77} harmonic measure of $W$ is absolutely continuous to surface measure. So by Rademacher's theorem $\varphi$ is differentiable at the exit point $w$. Let $\mathbf n$ be the upper normal there. Then $A\subset\{x:x\cdot\mathbf n\ge0\}$.
+
+Now fix a small spherical cap $V$ and $\eta'>0$, and consider only exit points with $x\cdot\mathbf n\ge\eta'$ for all $x\in V$. Since $W$ is a Lipschitz domain, there is an $R$ with $\PP_y(|y-X_\tau|\le R\dist(y,\partial W))\ge1/2$ for all $y\in W$ near the graph. By L\'evy's $0$-$1$ law there are almost surely times $t\uparrow\tau$ with $|X_t-w|\le R\dist(X_t,\partial W)$. Near these $X_t$, and on the scale of $\dist(X_t,\partial W)$, the domain is as close as we like to a half space with normal $\mathbf n$. So a walk in a thin tube, in a direction from $-V$ until the graph is crossed, shows that
+\[\PP_{X_t}(X_\tau\in X_t-\RR_+V)\ge c(V,\eta',R)>0 .\]
+If with positive probability no direction in $V$ were used after some time $t_0$, then the conditional probability of this would tend to $1$ as $t\uparrow\tau$; but at the times above it is at most $1-c$. So $V$ is visited at times arbitrarily close to $\tau$. Let $V$ and $\eta'$ run through countable families; since $A$ is closed, it contains the half sphere.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{lip}]
+It is enough to consider the event $\mathcal M$ that $A$ contains no direction in $-\overline{K_4}$, for countably many $\up$ and $\alpha_4$. For $x\in D$ let $E(x)$ and $S(x)$ be the sets above, for the open set $D\cap B(x,1)$ and the start $x$. By L\'evy's $0$-$1$ law, on $\mathcal M$ the path from $X_t$ satisfies~\eqref{H}, without the last part, with some $\delta_t\to0$ as $t\uparrow\tau$, where we include in $\delta_t$ the probability of leaving $B(X_t,1)$ before or at the time $\tau$. The last part of~\eqref{H} was used only in this section. So~\eqref{good} holds for this path. Let $\mathcal N$ be the event that for every rational $t<\tau$ the path after $t$ leaves $B(X_t,1)$ before or at the time $\tau$, or meets $S(X_t)$, or $X_\tau\notin E(X_t)$. Outside $\mathcal N$ the construction above, with $w_0=X_\tau$, gives $t_0$ and $W$. The conditional probability of $\mathcal N$ at the time $t$ is at most $C\delta_t/\gamma$, which tends to $0$ on $\mathcal M$. But it tends to $1$ almost surely on $\mathcal N$. So $\mathcal M\cap\mathcal N$ has probability zero.
+\end{proof}
+
+\section{The plane}
+
+The argument also gives the plane, by one more coordinate. This is another proof: the list of problems~\cite{BurdzyList} states that the plane case was proved in~\cite{Burdzy90}.
+
+\begin{corollary}
+Let $D\subset\RR^2$ be open. Almost surely on $\{\tau<\infty\}$, the set $A$ is the circle or a closed half circle.
+\end{corollary}
+\begin{proof}
+If not, then as in Section~\ref{setup} we may assume that $D$ is bounded, that the path starts in $0$, and that there are a unit vector $\up$ in the plane and planar cones $k_i=\{x\ne0:\angle(x,\up)<\alpha_i\}$ such that $X_\tau\in X_t+k_4$ for some $t<\tau$ with probability at most $\delta$, while $A$ is not a closed half circle with probability at least $1-\delta$. Let $Y$ be an independent linear Brownian motion. Then $(X,Y)$ leaves $D\times\RR$ at the time $\tau$. Let $K_i\subset\RR^3$ be the cones around $(\up,0)$ with the angles $\alpha_i$. The projection of $K_i$ to the plane is $k_i$, so $(X,Y)$ has $\PP_0(\mathcal B_4)\le\delta$. The set $D\times\RR$ is not bounded, but boundedness was used only for two things: $r(y)$ is finite, which is still true because $\tau<\infty$ almost surely, and $E$ is compact. Now $E$ is closed, and only its part near one point is used. Since the complement of $D\times\RR$ is invariant under shifts in the new coordinate, $E=E_2\times\RR$ with a closed $E_2\subset\RR^2$, and $S=S_2\times\RR$, where $S_2$ is formed from $E_2$ and $k_1$ as $S$ from $E$ and $K_1$. So~\eqref{good} says for the planar path alone that with probability at least $1-C\delta/\gamma$ it leaves $D$ in $E_2$ and misses $S_2$. Now continue as in Section~\ref{end}, in the plane. In Lemma~\ref{half} use the theorem of F.\ and M.\ Riesz~\cite{Riesz}: $W$ is simply connected and bounded by a Jordan curve of finite length.
+\end{proof}
+
+\section{A second way through the middle}
+
+Sections 3 to 6 can also be replaced by a compactness argument. Suppose that $D_j$ are open sets, seen at the scale at which the path from $0$ dies with probability about $1/2$, and that the probability of $X_{\tau_j}\in X_t+K$ for some $t<\tau_j$ tends to $0$, for a fixed open cone $K$. Then, along a subsequence, the exit times $\tau_j$ converge in probability to the first hitting time of a set $\Sigma-K$ with $\Sigma$ closed (or to $\infty$). So near a typical path a wild domain looks, at the scale of the path, like the region above a Lipschitz graph. The delicate point is that no mass is lost at time $0$, when the killing is spread over many scales; here one goes round shell by shell, as in Lemma~\ref{isolated}. To get into the cone below an exit point the path must then stay close to the boundary for $m$ steps, which costs $2^{-m}$, while from the same place it reaches, with probability at least $c(m+2)^{-b}$, a point from which leaving through the upward cone is no longer unlikely. Each path pays for only about $\log m$ scales, so again there is no factor for the number of scales. The beginning and the end are those of the proof above, so this is a second proof with a different middle part and not an independent one.
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{1pt}
+\bibitem{AAM} M. Akman, J. Azzam and M. Mourgoglou, Absolute continuity of harmonic measure for domains with lower regular boundaries, \emph{Adv. Math.} 345 (2019), 1206--1252; arXiv:1605.07291.
+\bibitem{Bishop92} C. J. Bishop, Brownian motion in Denjoy domains, \emph{Ann. Probab.} 20 (1992), 631--651.
+\bibitem{Burdzy90} K. Burdzy, Minimal fine derivatives and Brownian excursions, \emph{Nagoya Math. J.} 119 (1990), 115--132.
+\bibitem{BurdzyList} K. Burdzy, My favorite open problems, Problem 1, \url{https://sites.math.washington.edu/~burdzy/open_mathjax.php}, read in December 2026.
+\bibitem{Dahlberg77} B. E. J. Dahlberg, Estimates of harmonic measure, \emph{Arch. Rational Mech. Anal.} 65 (1977), 275--288. We read the statement in J. Fromherz, P. F. X. M\"uller and K. Riegler, Bounding radial variation of positive harmonic functions on Lipschitz domains, arXiv:2501.18273, Theorem 2.9.
+\bibitem{GS22} S. J. Gardiner and T. Sj\"odin, Boundary points of angular type form a set of zero harmonic measure, \emph{Ann. Fenn. Math.} 47 (2022), 641--644.
+\bibitem{ONeill09} M. O'Neill, Boundary behavior of harmonic functions and Brownian motion, slides, 8 November 2009, \url{https://www1.cmc.edu/pages/faculty/MONeill/miscellaneous/main.pdf}.
+\bibitem{Riesz} F. Riesz and M. Riesz, \"Uber die Randwerte einer analytischen Funktion, Quatri\`eme Congr\`es des Math\'ematiciens Scandinaves, Stockholm, 1916, 27--44. We read the statement in M. Mourgoglou, Uniform domains with rectifiable boundaries and harmonic measure, arXiv:1505.06167, Section 1.
+\end{thebibliography}
+\end{document}
