@@ -18,7 +18,7 @@ Let `D` be a closed triangle and `m > 0` the smallest positive eigenvalue of `-�
 
 The printed question is about acute triangles and asks only for the rate `m - ε` for every `ε > 0`. Here `m` is the eigenvalue of `-Δ/2`, half of that of the Laplacian. If the second eigenfunction takes different values at `x` and `y`, no coupling has a better rate.
 
-**What is not claimed.** The pair `(X, Y)` alone need not be a Markov process. The coupling uses a hidden third point and remembers which of three rules it is following. Burdzy and Kendall speak of Markovian couplings; whether a pair that is itself Markov can reach the exact rate from all starting points is not settled here. For every rate below `m`, Shmalo has such pairs in right, obtuse and isosceles triangles.
+**What is not claimed.** The pair `(X, Y)` alone need not be a Markov process. The coupling uses a hidden third point and remembers which of three rules it is following. Burdzy and Kendall speak of Markovian couplings; a pair that is itself Markov and reaches the exact rate from all starting points is on `efficient-markov-couplings-in-every-triangle`. For every rate below `m`, Shmalo had such pairs before, in right, obtuse and isosceles triangles.
 
 ## The idea
 
