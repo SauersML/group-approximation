@@ -17,7 +17,7 @@ The surface is called *rough* at `β` if the variance of the height in the middl
 
 **Theorem.** Let the surface be rough at `β`. For `L ≥ L_0(β)` and `5(log L)^2 ≤ n ≤ L` the mixing time (worst start, distance `1/4` in total variation) is at most `exp((log L)^8)`.
 
-J. Fröhlich and T. Spencer proved in 1981 that the surface is rough at small `β`.
+J. Fröhlich and T. Spencer proved in 1981 that the surface is rough at small `β`. In the sense used here, by the variance and with fixed boundary heights, it is a theorem of S. Ott and F. Schweiger (https://arxiv.org/abs/2505.16804, Theorem 1.1): at small `β` the variance grows at least like `log L`. They note that the earlier results do not directly give this.
 
 ## What is quoted and not checked
 
@@ -37,6 +37,8 @@ The proof rests on three published theorems. Their statements were read at the s
 
 - A power of `L`. We expect one, but the proof does not show it.
 - The range of `β` between the low temperatures of `sos-surfaces-without-a-floor-mix-in-polynomial-time` and the rough phase.
-- The Ising model. This surface has no overhangs and no bubbles. For the interface of the Ising model in dimension 3 two pieces are missing: a set explored from the edge that leaves a boundary exactly one level higher, bubbles included, and a bound for the mean height of the interface next to such a set.
+- The Ising model. This surface has no overhangs and no bubbles. For the interface of the Ising model in dimension 3 we cannot climb many levels in this way, and we have no bound for the mean height of the interface next to an explored set.
 
-**Status.** Proof: `rough-sos-surfaces-mix-in-quasi-polynomial-time-proof`, written by AI agents on 2026-12-17. Another AI agent, who had no part in it, read it; see the review. No human expert has read it. **Whether the theorem was known has not been searched**, so nothing here is called new.
+**Status.** Proof: `rough-sos-surfaces-mix-in-quasi-polynomial-time-proof`, written by AI agents on 2026-12-17. Another AI agent read it and found it correct, given the quoted theorems; see the review. That reader had no part in it, except for one clause in Lemma 4, the order of the two walls. No human expert has read it.
+
+**Earlier work.** A web search on 17 December 2026 found no earlier bound of this kind for this surface in its rough phase. At every temperature Proposition 2.3 of P. Caputo, E. Lubetzky, F. Martinelli, A. Sly and F. L. Toninelli (https://arxiv.org/abs/1205.6884) gives `exp(O(β L n))`; for low temperature and no floor their Theorem 3 gives `exp(L^(1/2+o(1)))`, and they expect a power of `L`. For rough surfaces with uniform weights, such as lozenge tilings, powers of `L` are known (M. Luby, D. Randall, A. Sinclair; B. Laslier, F. L. Toninelli, https://arxiv.org/abs/2207.01444). The search did not cover MathSciNet, zbMATH and theses.
