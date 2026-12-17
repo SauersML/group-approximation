@@ -39,7 +39,7 @@ The repair of a single cocycle may send several points to the same point. To kee
 ## What is not claimed
 
 - The exponents are not explicit. They come from an argument by contradiction.
-- The integrals are finite, but there is no common bound for them. In Theorem 2 a common bound is impossible in general: `SL(3, Z[x])`, which has property (T), has infinitely many homomorphisms onto `SL(3, Z)` up to conjugation. Under `x -> n` the element `e_12(x) e_21(1)` goes to a matrix with trace `3 + n`. (The remark is in [arXiv:1005.5056](https://arxiv.org/abs/1005.5056), where M. Kassabov is thanked.)
+- The integrals are finite, but there is no common bound for them. For two hyperbolic groups a common bound for both cocycles, with some rate that may be slower than a power, is conjectured in `tame-maps-in-hyperbolic-orbits-are-not-many-to-one`. In Theorem 2 a common bound is impossible in general: `SL(3, Z[x])`, which has property (T), has infinitely many homomorphisms onto `SL(3, Z)` up to conjugation. Under `x -> n` the element `e_12(x) e_21(1)` goes to a matrix with trace `3 + n`. (The remark is in [arXiv:1005.5056](https://arxiv.org/abs/1005.5056), where M. Kassabov is thanked.)
 - We do not say for which of these groups bounded cocycles are always enough.
 
 ## Credit and search

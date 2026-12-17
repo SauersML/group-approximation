@@ -42,6 +42,6 @@ The rate that comes out is extremely slow, since minimal solutions are used agai
 
 ## What is not claimed
 
-- For `S` that do not have discrete spectrum nothing is said about `u_S`. It is open whether one rate works for `u_T` and `u_S` alone, for all pairs `S, T`.
+- For `S` that do not have discrete spectrum nothing is said about `u_S`. It is open whether one rate works for `u_T` and `u_S` alone, for all pairs `S, T`; see `one-rate-for-two-unitaries-of-the-hyperfinite-factor`, with what was tried.
 - The rate is not computed, and is certainly far from the best one.
 - Only `u_T` and one projection (or a finite partition with a fixed number of sets) are treated. For arbitrary finite sets in the hyperfinite factor there is no such `η`: otherwise the factor of the free group on two generators, which embeds in an ultrapower of the hyperfinite factor, would be amenable.
