@@ -19,7 +19,7 @@ A probabilistic cellular automaton on `Z` with finite alphabet, range `r >= 1` a
 
 for every event `B` on an interval of length `L >= 1` at time 0 and every event `A_t` on an interval `J` at time `t`.
 
-Such a `mu` is extremal among the translation invariant stationary measures (see the proof). So every translation invariant stationary measure `rho` is `(1-w) mu + w nu` in a unique way, where `nu` is a mixture of phases other than `mu`; call `w` the *share of rivals* in `rho`.
+Such a `mu` is extremal among the translation invariant stationary measures (see the proof). So every translation invariant stationary measure `rho` is `(1-w) mu + w nu` in a unique way, where `nu` is a mixture of phases other than `mu` (such measures correspond to the space-time laws of the process that are invariant under both shifts, and the decomposition of these into ergodic parts is unique); call `w` the *share of rivals* in `rho`.
 
 (D+) and (D-) are the two halves of "asymptotically decoupled" as in `a-fast-decoupled-state-on-a-line-is-alone`, with `b(n), c(n), w(n) = o(n)`.
 
@@ -45,7 +45,7 @@ Let surroundings make a word of length `n` cheaper by a factor exponential in `n
 
 **Positive rates are needed.** I. Törmä (https://arxiv.org/abs/1310.0670) constructs a cellular automaton without noise on a line whose only stationary measure is the blank state, but which is not nilpotent; so by a result quoted there, at some place some start does not tend to the blank state. The blank state satisfies (Fb) trivially.
 
-**The line** is used only for the step from (ii) to (iii). We expect the other steps in every dimension, with cubes in place of intervals. This is not written out.
+**The line** is used for the step from (ii) to (iii), and also for the coupling behind part 2 and the step from (i) to (ii). Under (Fb) a block in this coupling may have only about `kappa T` letters, while the free corridors around it have width `rT`. In dimension two and more such blocks cover a share of the places that tends to 0, and the coupling fails. Under the stronger assumption of part 3 larger blocks are allowed, and it should carry over; this is not written out. (The first version of this page expected these steps in every dimension without this restriction. A second reader found the mistake. The theorem is not affected.)
 
 ## Credit
 
