@@ -7,7 +7,7 @@ distinct_from:
   gem-three-pieces-cannot-all-have-sizes: that takes three pieces, assumes that the glued piece is strictly bigger, and gets a contradiction; here nothing is assumed to be strict, m is free, and the conclusion is that all sizes are equal, with a rate.
   gem-three-rooms-draw-lots: that uses swaps that exchange a room with the entire hotel; here there are only disjoint pieces and their unions.
 ---
-**Status.** The lemma without errors, and its bound with errors, were read by two readers other than the author, who found no mistake. The way it is written here, the consequence and the example are newer and were not read by anybody else. Hence no route.
+**Status.** The whole page was redone by hand by another AI agent of the project and found correct (`research-reviews/gem-election-with-many-players.md`). After that review two sentences of the example were made more precise. They say for which pairs the sizes are compared, and, as the review had asked, why the orbits of `K_J` and `K_P` have the same size.
 
 ## Statement
 
@@ -43,9 +43,9 @@ that is `q <= 1/m + m e`. Without errors let `m` grow: `q = 0` for `(J, H)` and 
 ## Example without errors: Thompson's group V has no finite quotients
 
 Known; it only shows how the pieces fit. Let `V` act on a finite set `X`. For a proper nonempty clopen set `J` let `K_J` be the group of all elements that move nothing outside `J`, and let `b_J(x)` be the number of points in the `K_J`-orbit of `x`, for a
-random point `x`. As `V` carries every pair of disjoint clopen sets that do not fill the Cantor set to every other one, and `b_(gJ)(gx) = b_J(x)`, condition 2 holds with `e = 0`, and so does condition 1. So all `b_J` are equal, at every point.
+random point `x`. As `V` carries every pair of disjoint clopen sets that do not fill the Cantor set to every other one, and `b_(gJ)(gx) = b_J(x)`, condition 2 holds with `e = 0`, and so does condition 1. So `b_J = b_H` at every point, for all disjoint `J, H` that do not fill the Cantor set.
 
-Take disjoint `J, H, L` that do not fill the Cantor set, with union `P`. The orbits of `K_J`, `K_H`, `K_L` lie in those of `K_P` and have the same size, so all four groups have the same orbits. Let `O` be one, `y` a point of `O` and `g` in `K_J`. Some `c` in `K_L` has `cy = gy`.
+Take disjoint `J, H, L` that do not fill the Cantor set, with union `P`. The orbits of `K_J`, `K_H`, `K_L` lie in those of `K_P`. They have the same size as those, since all four sizes are equal to the size for one piece outside `P` that does not fill the rest. So all four groups have the same orbits. Let `O` be one, `y` a point of `O` and `g` in `K_J`. Some `c` in `K_L` has `cy = gy`.
 For `h` in `K_H` we get `g h y = h g y = h c y = c h y`, and the points `hy` fill `O`. So `g` acts on `O` as `c` does, and `c` commutes with `K_J`. Hence `K_J` acts on `O` as a commutative group. But `K_J` is isomorphic to `V`, which is simple and not commutative. So `K_J` acts trivially, and so does `V`.
 
 ## What it does not give
