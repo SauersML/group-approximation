@@ -169,7 +169,7 @@ theorem nearTop_sup (hm : Monotonic K X) (hrel : HasShortRelations K) {J J' : Su
     intro i
     refine exists_moving hm _ _ c (fun m ↦ c (m + 1)) fun m hmi ↦ ?_
     have hb := (Finset.mem_filter.mp hmi).2
-    refine exists_smul_lt hm _ ((h2 m).trans (h1 (m + 1))).le fun z hz hz' ↦ ?_
+    refine exists_smul_lt hm _ fun z hz hz' ↦ ?_
     rw [← hb]
     exact h5 m z hz hz'
   choose y hy hyM using hmove

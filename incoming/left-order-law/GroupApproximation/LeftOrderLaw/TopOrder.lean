@@ -225,11 +225,9 @@ theorem not_up_mul (hm : Monotonic K X) (hrel : HasShortRelations K) {g h : K} (
 abbrev topPreorder (hm : Monotonic K X) (hrel : HasShortRelations K) : Preorder K where
   le a b := ¬ Up X (b⁻¹ * a)
   le_refl a := by
-    change ¬ Up X (a⁻¹ * a)
     rw [inv_mul_cancel]
     exact not_up_one
   le_trans a b c hab hbc := by
-    change ¬ Up X (c⁻¹ * a)
     have h : ¬ Up X (c⁻¹ * b * (b⁻¹ * a)) := not_up_mul hm hrel hbc hab
     have h1 : c⁻¹ * b * (b⁻¹ * a) = c⁻¹ * a := by group
     rwa [h1] at h

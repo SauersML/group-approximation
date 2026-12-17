@@ -154,7 +154,7 @@ theorem exists_moving (hm : Monotonic K X) (J : Subgroup K) {ι : Type*} (S : Fi
 
 /-- In a complete order an interval without a common fixed point of `J` can be moved off itself. -/
 theorem exists_smul_lt {X : Type*} [MulAction K X] [CompleteLinearOrder X] (hm : Monotonic K X)
-    (J : Subgroup K) {u v : X} (huv : u ≤ v) (h : ∀ x, u ≤ x → x ≤ v → ¬ Fixed J x) :
+    (J : Subgroup K) {u v : X} (h : ∀ x, u ≤ x → x ≤ v → ¬ Fixed J x) :
     ∃ k ∈ J, k • v < u := by
   by_contra hne
   have h1 : ∀ k ∈ J, u ≤ k • v := fun k hk ↦ not_lt.mp fun h2 ↦ hne ⟨k, hk, h2⟩

@@ -271,7 +271,6 @@ theorem exists_limit (H : Count f F) (hf : 1 < f)
       rw [le_div_iff₀ hn]
       linarith
   refine ⟨-hsub.lim, (hsub.tendsto_lim hbdd).neg.congr fun n ↦ ?_⟩
-  change -(-(F (a ^ n) : ℝ) / n) = (F (a ^ n) : ℝ) / n
   ring
 
 end Count

@@ -1,4 +1,4 @@
-# left-order-law, 2026-12-16 19:40: left-orderable groups with a law: they are locally indicable
+# left-order-law, 2026-12-16 20:25: left-orderable groups with a law: they are locally indicable
 GroupApproximation.LeftOrderLaw.Moving GroupApproximation.LeftOrderLaw.exists_moving
 GroupApproximation.LeftOrderLaw.Walk GroupApproximation.LeftOrderLaw.Row.lift_ne_one
 GroupApproximation.LeftOrderLaw.NearTop GroupApproximation.LeftOrderLaw.nearTop_sup
