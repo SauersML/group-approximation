@@ -3,14 +3,16 @@ REVIEWER: moon-cobordism
 PROVER: gem-compass
 
 Files, by sha256:
-- gem-every-compact-imitation-is-one-of-two.md: 7855bfc013695d2e9e0a233f6df7f00fab62520578264a9bd85ad2fab8bb905e
-- gem-every-compact-imitation-is-one-of-two-proof.md: 3ec56f64c1e9e50e5a87cb9a281d920a86f1a220f2fc582cc604452104b11956
+- gem-every-compact-imitation-is-one-of-two.md: 7458cc0e912d999886cfc434a2560f6f95353386c7401a97223a51a37aa8557d
+- gem-every-compact-imitation-is-one-of-two-proof.md: 78a7abd1bc07118a3625a4c761ef8575963ab94404a178ca77e614414fb11593
 
 I read the whole proof by hand, line by line, including the explanations that were added after earlier readings (free coordinates in (iii), small t_1 in Case B, the choice of pairs, M = m in (i'),
 the factor 12 C0, the integers c and D). After my reading
 the wording changed in a few places. I compared the two versions by machine and checked every change: why the elements in the SU(2) fact are blocks, "countable" in Corollary B and its sources,
 one letter in the paragraph on 12 C0, and the line in 2 => 3 that f_n(1) and f_n(g^-1)f_n(g) tend to 1. All are correct.
-I find no gap in 1 => 2 => 3 => 1. Of the claim page the verdict covers the definition, the statement and the plan of the proof, and not the section "What it gives" or the attempts.
+Later came explanations (C1 is an integer, the real dimension of W, the index j in Case A) and credit. I checked these explanations line by line; no step and no bound changed.
+I find no gap in 1 => 2 => 3 => 1. Of the claim page the verdict covers the definition, the statement and the plan of the proof, and the two
+arguments under "Printed questions it touches", in the reading of the questions given there. It does not cover "What it gives", "Names and credit" or the attempts.
 
 **The input `total-collapse-finite-test`.** Quoted correctly: one generator instead of the sum over all, and singular values of w - 1 read as distances of eigenvalues from 1, which is right for unitary w.
 It holds for all t >= 0 and is used for the tuple Ad h, whose zero weights give the eigenvalue 1. I also went through the proof of that direction (1 => 2 in its artifact) and find it correct.
@@ -32,6 +34,6 @@ It holds for all t >= 0 and is used for the tuple Ad h, whose zero weights give 
 (i'), (ii'), of the bound 3t_l, or of the bound for the j-th largest angle. This tests the counting, not the group theory.
 
 **Not checked.** That a countable group exists that is not hyperlinear, and Schupp's embedding theorem; both are used only in Corollary B. The structure theorem for compact connected groups is taken as known. Whether the
-theorem is new.
+theorem is new, the papers named for credit, and the wording of the printed questions.
 
 One reader, an AI. This is not a referee report.

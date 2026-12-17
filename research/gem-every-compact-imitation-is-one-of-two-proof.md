@@ -105,5 +105,5 @@ With (1): M(h_i;2t) <= 24 C0 sum_r M(r(h); t/(2C0)). Put C1 = 24 C0 q, an intege
 ## What is used
 TC (`total-collapse-finite-test`), the structure theorem for compact connected groups, root systems, and for Corollary B two more facts: Schupp's embedding theorem for countable groups, and that a countable group exists that is not hyperlinear (`non-hyperlinear-group`).
 Credit for Step 3: comparing two elements of a compact simple group by their sorted angles is the subject of Stolz and Thom, arXiv:1207.0977, Lemma 4.15 and Theorem 4.16; the SU(2) fact is
-their Lemma 4.2, after Nikolov and Segal, Invent. Math. 190 (2012). Lemma 4.15 and Theorem 4.16 fail as stated (Dowerk and Thom, arXiv:1506.08549, Remark 5.3;
-`pu-ultraproduct-normal-subgroup-lattice-is-not-distributive`) and are not used here. The Claim is about commutators [h_i, v], where the obstruction, a determinant, disappears.
+their Lemma 4.2, after Nikolov and Segal, Invent. Math. 190 (2012). Lemma 4.15 and Theorem 4.16 are not used here. On the lemma see Dowerk and Thom, arXiv:1506.08549, Remark 5.3; on the theorem
+see `pu-ultraproduct-normal-subgroup-lattice-is-not-distributive`, a page that nobody has reviewed yet. The Claim is about commutators [h_i, v], where the obstruction, a determinant, disappears.
