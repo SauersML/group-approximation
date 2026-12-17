@@ -5605,6 +5605,8 @@ import GroupApproximation.BrinKazhdan.Words
 import GroupApproximation.Brown.Collar
 import GroupApproximation.Brown.InverseLimit
 import GroupApproximation.Brown.Schoenflies
+import GroupApproximation.ClusterExpansion.Gas
+import GroupApproximation.ClusterExpansion.LinkedSets
 import GroupApproximation.CoInduction.Counting
 import GroupApproximation.CoInduction.Dual
 import GroupApproximation.CoInduction.Induced
@@ -6259,6 +6261,8 @@ import GroupApproximation.HopfDegreeOne.SubspaceHomology
 import GroupApproximation.HopfDegreeOne.Tests
 import GroupApproximation.HopfDegreeOne.Tietze
 import GroupApproximation.HopfDegreeOne.Triangulate
+import GroupApproximation.Ising.Contours
+import GroupApproximation.Ising.Grid
 import GroupApproximation.Ising.TypicalCells
 import GroupApproximation.JewettKrieger.Action
 import GroupApproximation.JewettKrieger.Averages
