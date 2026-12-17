@@ -22,7 +22,7 @@ is false, by the examples of G. M. Bergman (1991).
 
 New is only the case of groups that are not finitely generated, and not of all of them: for a group with an abelian normal subgroup and
 finitely generated quotient the answer follows from a theorem of V. M. Tararin (1994). So it was known for metabelian groups: if `G'` is
-abelian and `G/G'` is finite, then `G` is such a group.
+abelian and `G/G'` is finite, then `G` is such a group. The first new case is derived length three.
 
 Right-orderable groups are the groups that act faithfully on some totally ordered set and preserve the order. In general they can be
 equal to their derived subgroup, as G. M. Bergman showed in 1991. Soluble ones behave better: each nontrivial finitely generated
