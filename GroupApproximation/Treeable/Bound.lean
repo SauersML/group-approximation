@@ -21,8 +21,9 @@ The finite models are stated for the points `v, σ_1 v, ..., σ_99 v` with indep
 and here the points of a row are `u_{k,i} v`. Both are the same, because `a_k` and the `u_{k,i}` with
 `i > 0` are, together with `c`, free generators of `A` as well (`toNew`, `toOld`).
 
-The statements are Propositions 5.1 and 5.2 with Theorem 7.1 of OpenAI, *A group without fixed price*
-(2026), put together.
+The method is that of Propositions 5.1 and 5.2 with Theorem 7.1 of OpenAI, *A group without fixed price*
+(2026). The group there has one row of letters and the bound is a small constant; here there are `N` rows,
+and the bound grows with `N`.
 -/
 
 set_option autoImplicit false

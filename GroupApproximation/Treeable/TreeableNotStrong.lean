@@ -14,8 +14,8 @@ Treeings have the least cost of all graphings, so this cost would be less than `
 the shift costs at least `3`.
 
 This answers Question VI.2 of D. Gaboriau, *Coût des relations d'équivalence et des groupes*, Invent.
-Math. 139 (2000), where it is also proved that treeings have the least cost. The lower bound for the
-Bernoulli shift (`exists_blocks`) is due to OpenAI, *A group without fixed price* (2026).
+Math. 139 (2000), where it is also proved that treeings have the least cost. The method of the lower bound
+for the Bernoulli shift (`exists_blocks`) is that of OpenAI, *A group without fixed price* (2026).
 -/
 
 set_option autoImplicit false
