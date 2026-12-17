@@ -32,6 +32,8 @@ Let `L` be the surface of infinite genus with one end and without boundary (the 
 - Palmer and Wu, *Big mapping class groups with uncountable integral homology*, [arXiv:2212.11942](https://arxiv.org/abs/2212.11942), find torsion in the abelianization for genus 2.
 - The tools are not new: the projection axioms of Bestvina, Bromberg and Fujiwara, in the exact form of [arXiv:1711.08722](https://arxiv.org/abs/1711.08722), and counting of patterns as for quasimorphisms. A quasimorphism to the integers is only known up to a bounded error, which destroys parity. With many patterns in each ring the error is a bounded number of wrong bits instead, and parity survives.
 
+**What is in Lean.** That there is a subgroup of index 2, without any hypothesis: `lochNessMonster_exists_index_two` in `GroupApproximation/LochNess/MainCover.lean`. Lean works with one surface, the set of all `(z, w)` in `C x C` with `w^2 = sin(pi z)`. It proves that this surface is connected and orientable, without boundary, with one end and infinite genus (`isLochNessMonster_surface` in `GroupApproximation/LochNess/Monster.lean`). That every surface with these properties is homeomorphic to it is the classification of surfaces, which is quoted and not proved in Lean. The sign is also defined on the homeomorphisms that reverse the orientation, and it is not the orientation: `exists_index_two_of_all` in the same file. Not in Lean are the number of homomorphisms, the surface with one puncture, and the consequence for the abelianization.
+
 **What stays open.**
 
 - Is there torsion of odd order in the abelianization of `Map(L)`?
