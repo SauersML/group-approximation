@@ -18,6 +18,9 @@ weakly sofic. So `D(E)` is the set of elements that die in every weakly sofic qu
 3. In particular let `c` be a central element of `E` that vanishes in every finite quotient. If `E/<c>` is weakly sofic, then `c` survives in some weakly sofic
    imitation of `E`, however `c` behaves in finite quotients.
 
+**More is known now.** By `gem-weakly-sofic-groups-closed-under-extensions` also `D(D(E)) = D(E)`: the dead part has no weakly sofic quotient except the trivial one. That uses the theorem of Nikolov--Segal; parts 1 to 3 here do not need the closure under all extensions. What it means for the largest perfect subgroup is on
+`gem-only-the-perfect-core-can-fail`.
+
 **What it answers.** The question was: a central element `c` vanishes in every exact finite quotient; when does it vanish in every approximate one? Never by itself. It can only
 be swept away as part of a perfect normal subgroup that is not central, and then the group below `c` had the same defect before `c` was added.
 
