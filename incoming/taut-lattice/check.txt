@@ -1,0 +1,3 @@
+# taut-lattice, 2026-12-17 13:13: Torsion-free cocompact lattices: statements, fundamental domain, cut-off function, generators
+GroupApproximation.Taut.Lattice.Action GroupApproximation.Taut.fundamentalDomainOfUniform GroupApproximation.Taut.finitelyGeneratedOfUniform
+GroupApproximation.Taut.Lattice.Cutoff GroupApproximation.Taut.cutoffOfUniform
