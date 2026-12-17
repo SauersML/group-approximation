@@ -23,6 +23,7 @@ Each page says itself whether somebody other than its author has read the proof.
 
 - `gem-cheap-copies-and-a-hidden-switch`: **the theorem without the hotel**: three properties of a group that finite matrices cannot have together, namely rooms, cheap copies in all rooms, and a switch that is hidden from all rooms but one.
 - `gem-cheap-copies-cannot-be-dropped`: why the third property is needed: a sofic group has rooms and a hidden switch, for all rooms at once, but no cheap copies. Not yet read by a second agent.
+- `gem-no-dust-sees-the-sign-of-the-hotel`: one theorem for the first three properties at once: four rules for the moves force `c` to be lost, whatever errors count as negligible. A paper of about six and a half pages; nobody but its writer has read it as a whole.
 - `gem-cheap-copies-look-commutative`: the same without a switch: if one short order makes a crew do its job in many rooms at once, then in every imitation on average the crew becomes commutative. By hand, not yet read by a second agent.
 - `gem-one-average-serves-all-lists`: the averages can be fixed before the matrices and the list are known. The proofs by a fixed point need this.
 - `gem-each-matrix-family-has-a-later-quieter-child`: every family of matrices has a child that is quieter and later. With Brouwer's theorem this is a complete argument, by the route `gem-list-that-is-its-own-child`.
@@ -69,6 +70,7 @@ Each page says itself whether somebody other than its author has read the proof.
 - `gem-hotel-with-endless-staff-has-exact-finite-models`: without "finitely many programs" there are exact finite models.
 - `gem-six-programs-run-the-hotel`: six programs are enough, because a mirror can be a check at the same time.
 - `gem-endless-deck-is-invisible`: **a group that everybody knows**: if some countable group cannot be imitated in some kind of finite world, then nothing at all of the group of all permutations of an endless deck is seen there.
+- `gem-hotel-programs-have-only-tiny-quotients`: for a natural choice of the bijection, the plain programs have no quotients except themselves and groups with at most eight elements.
 - `gem-one-move-cannot-copy-the-whole-staff`: the half copies have to be added by hand: one program that copies every program would make all programs commute.
 - `gem-hotel-programs-must-be-non-amenable`: the programs and switches cannot generate an amenable group.
 - `gem-one-parent-or-no-labels-is-not-enough`: generations, two parents and four patterns are each needed in the fair comparison.

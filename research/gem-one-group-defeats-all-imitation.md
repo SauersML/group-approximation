@@ -43,8 +43,10 @@ Each page says itself whether somebody other than its author has read the proof.
 - `gem-one-definition-and-the-usual-five`: one short definition covers the usual ones of all five properties.
 - `gem-movement-at-most-m-times-mistakes`: for each of five rulers, a word dies in all imitations exactly if it moves at most `m` times as much as the rules are broken.
 - `gem-two-laws-of-a-finite-world`: a finite world obeys two laws, fair prices and no infinite crowd. Without either of them everything can be imitated.
+- `gem-covering-models-with-all-shuffles-are-sofic`: a wall for models made by hand: if their shuffles generate all even shuffles, the model is already a sofic one. Not yet read by a second agent.
 - `gem-weakly-sofic-is-sofic-with-submeasures`: weakly sofic is sofic with "a few sets cover everything" in place of "the shares add up to one".
 - `gem-weakly-sofic-burnside-is-a-rank-question`: for groups of a fixed exponent, weak soficity is a question about ranks over finite fields.
+- `gem-opposite-gears-are-never-almost-metabelian`: the first case of the next line, with a proof that shows where four gears are used.
 - `gem-opposite-gears-stay-far-from-solvable-laws`: in Higman's ring of four gears it would be enough to show that opposite gears almost satisfy one solvable law. This holds for every distance.
 - `gem-hyperbolic-failures-in-bounded-exponent`: if a hyperbolic group fails such a property, so does an infinite group of bounded exponent.
 - `gem-exponent-law-for-all-elements-gives-finite`: if all `N`-th powers in the models are uniformly short, the group that is seen is finite.
@@ -62,6 +64,8 @@ Each page says itself whether somebody other than its author has read the proof.
 - `gem-only-the-perfect-core-can-fail`: a group is weakly sofic exactly if its largest perfect subgroup is. So only perfect groups matter.
 - `gem-dead-part-is-perfect`: what dies in all weakly sofic imitations is a perfect subgroup. A central, abelian or soluble part never dies alone.
 - `gem-empty-hotel-decides-weak-soficity`: for weak soficity the switches, checks and sign of the hotel do no work. Only its eight shuffles of rooms count, and for them the question is open.
+- `gem-empty-hotel-is-uniformly-simple`: more than simple: every element is a product of at most sixteen conjugates of any given nontrivial element and its inverse. Not yet read by a second agent.
+- `gem-hotel-without-pairing-is-weakly-sofic`: open test case: the empty hotel without the move that turns two levels of rooms into one.
 - `gem-empty-hotel-is-simple`: these eight shuffles generate a simple group. So the question about them is a question about ranks.
 - `gem-empty-hotel-all-or-nothing`: in these eight shuffles every normal subgroup except `1` contains all programs. So one generator decides.
 - `gem-weakly-sofic-epimorphisms-are-onto`: in weakly sofic groups a subgroup never determines an element outside it. So glueing two copies along a subgroup finds nothing.
