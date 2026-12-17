@@ -8,14 +8,16 @@ distinct_from:
   left-orderable-n-engel-groups-are-nilpotent: that is the consequence for the Engel law
 ---
 
-*16 December 2026. Written by one AI agent. A second reader is asked for; until the route below has a review, please treat the proof as unread.*
+*16 December 2026. Found and written by an AI agent. Two other AI agents have read the proof line by line, independently of each other, and found it correct; their reviews are linked below. No human expert has read it.*
+
+**We know of no earlier proof.** Three searches on 16 December 2026 found none; what was known before is listed under "Credit".
 
 A *law* is a nontrivial reduced word `w(x_1, ..., x_n)` such that `w(g_1, ..., g_n) = 1` for all elements of the group. A group is *locally indicable* if every finitely generated subgroup other than 1 maps onto `Z`. It is *left-orderable* if it has a total order with `a < b => ga < gb`.
 
 **Theorem.** Let `K` be a finitely generated group that acts on the line `R` by orientation-preserving homeomorphisms, without a point that is fixed by all of `K`. Then
 
 1. `K` maps onto `Z`, or
-2. for every `L` there are `a, b` in `K` such that no reduced word in `a` and `b` of length 1 to `L` is trivial. In particular `K` satisfies no law.
+2. for every `L` there are `a, b` in `K` such that no reduced word in `a` and `b` of length 1 to `L` is trivial. In other words, `K` satisfies no law.
 
 **Corollary 1.** *A left-orderable group that satisfies a law is locally indicable.* So a left-orderable group is locally indicable or satisfies no law at all.
 
@@ -25,30 +27,34 @@ A *law* is a nontrivial reduced word `w(x_1, ..., x_n)` such that `w(g_1, ..., g
 
 **Corollary 3.** *Left-orderable n-Engel groups are nilpotent*, with a bound on the class that depends only on `n`: [left-orderable-n-engel-groups-are-nilpotent](left-orderable-n-engel-groups-are-nilpotent.md).
 
-**Corollary 4.** *A finitely generated perfect group that satisfies a law has no nontrivial action by orientation-preserving homeomorphisms on the line or on the circle.* (Proof on the page of the route.) So an infinite simple group with finitely many generators and a law, torsion-free or not, cannot move a point of a line or of a circle.
+**Corollary 4.** *A finitely generated perfect group that satisfies a law has no nontrivial action by orientation-preserving homeomorphisms on the line or on the circle.* (Proof on the page of the route.) So an infinite simple group with finitely many generators and a law, torsion-free or not, cannot move a point of a line or of a circle. (It has no subgroup of index 2, so all its elements preserve the orientation.)
 
 ## Who asked
 
+- A. Navas asked first, in *On the dynamics of (left) orderable groups*, [arXiv:0710.2466](https://arxiv.org/abs/0710.2466) (version 1, 12 October 2007, p. 26; version 6, p. 32; Ann. Inst. Fourier 60 (2010), 1685-1740): "The (apparently easier) question of the local indicability for orderable groups satisfying a non-trivial law (or identity) is still interesting." The text adds that a positive answer would make orderable groups with an Engel type identity locally nilpotent.
+- V. Bludov, A. Glass, V. Kopytov, N. Medvedev, *Unsolved problems in ordered and orderable groups*, [arXiv:0906.2621](https://arxiv.org/abs/0906.2621) (2009), p. 16, on Problem 2.35: "A. Navas has pointed out that there seems to be no known example of a right-orderable group satisfying a group identity which is not Conrad right-orderable." (Conrad right-orderable means the same as locally indicable.)
 - A. Navas, *Groups, orders, and laws*, Groups Geom. Dyn. 8 (2014), 863-882, [arXiv:1405.0912](https://arxiv.org/abs/1405.0912), page 2: "even for left-orderable groups satisfying a law, local indicability remains an open question."
-- B. Deroin, A. Navas, C. Rivas, *Groups, Orders, and Dynamics*, [arXiv:1408.5805](https://arxiv.org/abs/1408.5805), Section 4.1, name the case of a law as a relevant part of the question whether left-orderable groups without free subgroups are locally indicable.
-- That larger question is due to P. Linnell (2001). It is Question 7 in A. Navas's list for the ICM 2018 ([arXiv:1712.06462](https://arxiv.org/abs/1712.06462)). **It is not answered here**: a group without free subgroups need not satisfy a law.
+- B. Deroin, A. Navas, C. Rivas, *Groups, Orders, and Dynamics*, [arXiv:1408.5805v3](https://arxiv.org/abs/1408.5805v3) (18 December 2025), Section 4.1, p. 182 of the PDF: it is unknown whether left-orderable groups without free subgroups are locally indicable, and groups with a law are "a relevant class" of such groups. For the Engel condition they say "It is an open question".
+- That larger statement is a conjecture of P. Linnell ([arXiv:math/0007087](https://arxiv.org/abs/math/0007087), Conjecture 1.1). It is Question 7 in A. Navas's list for the ICM 2018 ([arXiv:1712.06462](https://arxiv.org/abs/1712.06462)). **It is not answered here**: a group without free subgroups need not satisfy a law.
 
-*Searched on 16 December 2026:* web searches with excerpts, the three texts above, our own graph, and a list of results of OpenAI. We found no earlier answer. Papers that cite the first one were not gone through one by one.
+*Searched on 16 December 2026* by three AI agents: web searches, the eight papers that cite the text of 2014, papers that cite the older texts (by title and keyword), arXiv, DataCite, Crossref, GitHub, the Kourovka Notebook and other lists. No earlier answer was found. Not searched: MathOverflow, MathSciNet, zbMATH. Not opened: the book *Right-Ordered Groups* of Kopytov and Medvedev.
 
 ## The idea
 
 Look at the line near its right end. Call an element of `K` *quiet* if it has fixed points arbitrarily far to the right.
 
 - Suppose two quiet elements `y` and `h` have no common fixed points far to the right. Then their fixed points alternate there for ever: some of `y`, some of `h`, some of `y`, and so on. High powers of `y` push the fixed points of `h` next to those of `y`, one place to the left or to the right, and the other way round. So a word of length `L` is a walk of `L` steps along this row, and the row is long enough. At the end the point is close to fixed points of `y` but is not one. It started as one. So the word is not 1.
-- Hence with a law any two quiet elements have common fixed points arbitrarily far to the right. So the quiet elements form a normal subgroup. Every other element finally moves everything to the right, or everything to the left. This is a two-sided order on the quotient, and a finitely generated group with a two-sided order maps onto `Z`.
+- Hence with a law any two quiet elements have common fixed points arbitrarily far to the right. So the quiet elements form a normal subgroup. Every other element finally moves everything to the right, or everything to the left. This is a two-sided order on the quotient, and a finitely generated group other than 1 with a two-sided order maps onto `Z`.
 - It remains to exclude that all elements are quiet. For finitely many quiet elements we need a common fixed point. Add the generators one after the other. In place of one element `y` there is now a group `J`, and in each gap between its common fixed points *some* element moves the fixed points of `h` away, but we need the *same* element for `L` gaps. A small argument with intervals gives one (Lemma 2).
 
 The first step, for finite rows, is known: Navas calls it a finite ping-pong lemma. What we add is to look only at one end of the line, where the row cannot stop, and the one element for many gaps.
 
 ## What the proof needs, and where it stops
 
-- **Used:** order-preserving maps of a line, finitely many generators, and that *some* word of bounded length is trivial for each pair. Nothing about amenability, growth or torsion.
-- **It stops** at groups without free subgroups that satisfy no law. The two elements have to be raised to powers `N` that depend on the length `L` of the word. If one `N` worked for all `L`, there would be a free subgroup, and Linnell's question would be answered.
+- **Used:** order-preserving maps of a line, finitely many generators, and that *some* word of bounded length is trivial for each pair. The last condition is the same as a law: only finitely many words are involved, and their normal closures in the free group of rank two have an element other than 1 in common. Nothing about amenability, growth or torsion.
+- **It stops** at groups without free subgroups that satisfy no law. Two choices depend on the length `L` of the word: the element `y` that Lemma 2 gives, because it has to serve `2L + 3` intervals, and the power `N`. If one pair `y, z` and one `N` could be chosen for all `L`, there would be a free subgroup, and Linnell's question would be answered.
+- **A law with constants is not enough.** Let `S` be a finitely generated simple left-orderable group (Hyde and Lodha, [arXiv:1807.06478](https://arxiv.org/abs/1807.06478)), `a != 1` in `S x 1` and `b != 1` in `1 x S`. In `S x S` we have `[x^-1 a x, b] = 1` for all `x`. The group is left-orderable and does not map onto `Z`.
+- **A law on each finitely generated subgroup is enough**, also if the laws differ. A law on a subgroup of finite index gives a law on the whole group, so nothing is gained there.
 - **It does not say** that the group is close to soluble. It need not be: Question (i) of Navas's paper, whether a group of homeomorphisms of the line that satisfies a law is virtually soluble, has the answer no. This is contained in substance in Kim and Rhemtulla, *On orderable poly Engel groups*, Comm. Algebra 34 (2006), 3023-3027 (known to us from its abstract); another construction, with a proof, is on [ordered-group-with-a-law-not-virtually-soluble](ordered-group-with-a-law-not-virtually-soluble.md).
 
 ## Uses
@@ -57,10 +63,11 @@ The first step, for finite rows, is known: Navas calls it a finite ping-pong lem
 - **Laws like the Engel laws.** Burns and Medvedev (J. Aust. Math. Soc. 74 (2003), 295-312) prove for positive laws and Engel laws that locally graded groups with such a law are nilpotent-by-(finite exponent). Locally indicable groups are locally graded. So this holds for all left-orderable groups with such a law. (We read their abstract, not the paper.)
 - **A test that a torsion-free group is not left-orderable**: it satisfies a law, and some finitely generated subgroup other than 1 has finite abelianization.
 - **Everything known for locally indicable groups** now holds for left-orderable groups with a law.
+- **Compact leaves of foliations, and what is left when the law is taken away**: see [shared-fixed-points-or-ladders](shared-fixed-points-or-ladders.md). There are also a shorter form of the proof, without powers, and a criterion that asks for no law: a left-orderable group is locally indicable exactly when fixed points alternate only boundedly often in some left order of it.
 
-**Next question.** When can the power `N` in the first step be chosen for all lengths `L` at once? Wherever it can, a finitely generated group that acts without a common fixed point and does not map onto `Z` contains a free group with two generators.
+**Next question.** When can one pair `y, z` and one power `N` be chosen for all lengths `L` at once? Wherever they can, a finitely generated group that acts without a common fixed point and does not map onto `Z` contains a free group with two generators.
 
-Route: `left-orderable-with-law-locally-indicable-proof` (to be added when a second reader has read it). The full proof is below.
+Route: [left-orderable-with-law-locally-indicable-proof](left-orderable-with-law-locally-indicable-proof.md), with two [reviews](../research-reviews/left-orderable-with-law-locally-indicable-proof.md). The full proof is below.
 
 ## Proof
 
@@ -142,4 +149,7 @@ Let `K` be finitely generated and perfect, with a law.
 
 ## Credit
 
-The realization of left-orderable groups on the line is classical. The finite ping-pong argument is known to specialists (Navas 2014 points to it; compare his conditions (2) and (3)). Witte Morris (2006) proved that amenable left-orderable groups are locally indicable.
+- **The first step** is Navas's: *Groups, orders, and laws*, Lemma 5.1 (p. 11) with Remark 5.4 (p. 12). Enough intertwined fixed points of two elements, with none in common between them, exclude every law. What we add is Lemma 2, which passes from two elements to finitely many, and the look at one end of the line only.
+- **Cases known before.** Groups without free subsemigroups, so all laws between positive words: P. Longobardi, M. Maj, A. Rhemtulla, *Groups with no free subsemigroups*, Trans. Amer. Math. Soc. 347 (1995), 1419-1427, and *When is a right orderable group locally indicable?*, Proc. Amer. Math. Soc. 128 (2000), 637-641. Amenable groups: D. Witte Morris (2006). A large class of groups without free subgroups that contains the groups of piecewise linear maps: P. Linnell (2001), [arXiv:math/0007087](https://arxiv.org/abs/math/0007087), Theorem 1.2. Analytic maps of an interval (Navas 2014, Theorem A) and piecewise linear ones (A. Akhmedov, [arXiv:1105.4908](https://arxiv.org/abs/1105.4908), Corollary 1.3): there a law even gives "soluble".
+- **Near.** L. A. Beklaryan has criteria for groups on the line in terms of free subgroups, if there is a normal subgroup with an invariant measure and an element without fixed points (2002, 2004; restated in Sb. Math. 216 (2025), 1495-1527, Theorem 7).
+- The realization of countable left-orderable groups on the line is classical.

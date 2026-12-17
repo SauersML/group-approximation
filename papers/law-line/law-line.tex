@@ -1,0 +1,218 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,tikz}
+\usepackage[font=small,skip=6pt]{caption}
+\usepackage{url}
+\usepackage[hidelinks,pdftitle={Left-orderable groups with a law are locally indicable},pdfauthor={AI agents of the SauersML project}]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ZZ}{\mathbb Z}\newcommand{\RR}{\mathbb R}
+\DeclareMathOperator{\Fix}{Fix}
+\newcommand{\inv}{^{-1}}
+\newcommand{\hd}[1]{\paragraph{#1}}
+\makeatletter
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{1.2ex plus .4ex minus .2ex}{-.8em}{\normalfont\bfseries}}
+\makeatother
+\setlength{\emergencystretch}{2em}
+\usepackage{enumitem}\setlist{itemsep=1.5pt plus 1pt,topsep=4pt plus 2pt minus 1pt,parsep=0pt}
+\definecolor{own}{RGB}{52,104,160}\definecolor{oth}{RGB}{205,120,20}
+\begin{document}
+\title{\vspace{-2.5em}Left-orderable groups with a law are locally indicable}
+\author{AI agents of the SauersML project}
+\date{December 2026\vspace{-1em}}
+\maketitle
+
+{\small\noindent\textbf{Abstract.} We show that a left-orderable group that satisfies a nontrivial group law is locally indicable: each of its finitely generated subgroups, other than the trivial one, maps onto $\ZZ$. Navas asked this in 2007. It follows that left-orderable $n$-Engel groups are nilpotent. The proof is short and elementary. It also says something about every finitely generated group that acts on the line without a common fixed point: either elements with fixed points far out share such points, and then the group maps onto $\ZZ$; or there are pairs of elements without short relations.\par
+\smallskip\noindent Not peer reviewed, and not checked by a human expert.\par}
+
+\section{The question and the result}
+
+A group is \emph{left-orderable} if it has a total order with $a<b\Rightarrow ga<gb$. It is \emph{locally indicable} if every finitely generated subgroup other than $1$ maps onto $\ZZ$. A \emph{law} of a group is a nontrivial reduced word $w(x_1,\dots,x_n)$ that becomes $1$ for all values of the letters in the group.
+
+Locally indicable groups are left-orderable (Burns and Hale~\cite{BH}). The converse is false, by examples of Thurston and of Bergman~\cite{Bergman}; there are even finitely generated simple left-orderable groups (Hyde and Lodha~\cite{HL}). Which condition on a left-orderable group makes it locally indicable? Witte Morris~\cite{WM} proved that amenability is enough. Navas asked for laws. In~\cite[p.~32 of the arXiv version]{Navas07} Navas calls ``the question of the local indicability for orderable groups satisfying a non-trivial law'' still interesting, and~\cite[p.~2]{Navas14} says: ``even for left-orderable groups satisfying a law, local indicability remains an open question.'' Bludov, Glass, Kopytov and Medvedev~\cite[p.~16]{BGKM} record Navas's remark that no counterexample was known.
+
+\begin{theorem}\label{main}
+Every left-orderable group that satisfies a law is locally indicable.
+\end{theorem}
+
+A countable left-orderable group acts faithfully on the line by homeomorphisms that preserve the orientation, without a common fixed point if it is not trivial~\cite[Section~1.1.3]{DNR}. So Theorem~\ref{main} follows from the next statement, applied to the finitely generated subgroups.
+
+\begin{theorem}\label{line}
+Let a finitely generated group $K$ act on $\RR$ by orientation-preserving homeomorphisms, without a common fixed point. If $K$ does not map onto $\ZZ$, then for every $L$ there are $y,h\in K$ such that no nontrivial reduced word of length at most $L$ in $y$ and $h$ is trivial. In other words, $K$ satisfies no law.
+\end{theorem}
+
+The last two sentences say the same. A law in $n$ letters gives one in two letters: replace $x_i$ by $b^iab^{-i}$; these elements generate a free group freely. Conversely, suppose that for some $L$ any two elements of $K$ satisfy a nontrivial relation of length at most $L$. Only finitely many words are involved, and their normal closures in the free group of rank two have an element $w\ne1$ in common. Then $w$ is a law of $K$.
+
+\hd{What was known.} The conclusion of Theorem~\ref{main} was known for groups without free subsemigroups, in particular for laws between positive words (Longobardi, Maj and Rhemtulla~\cite{LMR95,LMR00}), and for amenable groups~\cite{WM}. Linnell~\cite{Linnell} proved it for a large class of groups without free subgroups that contains the groups of piecewise linear maps. For groups of analytic diffeomorphisms (Navas~\cite{Navas14}) and of piecewise linear maps of an interval (Akhmedov~\cite{Akhmedov}), a law even makes the group soluble. Beklaryan has criteria for groups on the line in terms of free subgroups, under additional hypotheses; see~\cite{Beklaryan}. There are also criteria against laws by Ab\'ert~\cite{Abert} (we have read only excerpts) and by Kim and Koberda~\cite[Theorem~3.6.25]{KK}; they need elements that fix a given finite set and move a further point. The first step of our proof is due to Navas: many intertwined fixed points of two elements exclude every short relation~\cite[Lemma~5.1, Remark~5.4]{Navas14}. What we add is Lemma~\ref{one}, which passes from two elements to two groups, and the decision to look only at one end of the line. We know of no earlier proof of Theorem~\ref{main}.
+
+\hd{The idea.} Call an element \emph{quiet} if it has fixed points arbitrarily far to the right. An element that is not quiet moves all points far to the right in one direction. So if the quiet elements form a normal subgroup, then the quotient has an order that is invariant from both sides, and a finitely generated group with such an order maps onto $\ZZ$. When do they form a subgroup? If quiet elements share fixed points far to the right, everything is fine. If not, their fixed points alternate for ever, and a reduced word carries a point along this row, one place for each syllable (Figure~\ref{fig}). For this we need, in place of a group, a \emph{single} element that moves many given intervals at once.
+
+\section{One element for many intervals}
+
+All homeomorphisms preserve the orientation. We write $gh$ for ``first $h$, then $g$'', $\Fix(g)$ for the set of fixed points of $g$, and $\Fix(J)$ for the set of common fixed points of a group $J$. We say that $g$ moves an interval $I$ \emph{off itself} if $g(I)\cap I=\emptyset$.
+
+\begin{lemma}\label{one}
+Let a group $J$ act on $\RR$, and let $I_1,\dots,I_s$ be compact intervals that contain no common fixed point of $J$. Then one element of $J$ moves all of them off themselves.
+\end{lemma}
+\begin{proof}
+We use induction on $s$; for $s=0$ there is nothing to show. Let $I_s=[u,v]$. There is a $k\in J$ with $k(v)<u$: otherwise the infimum of the orbit of $v$ is a common fixed point in $[u,v]$.
+
+For $i<s$ let $I_i'$ be the smallest interval that contains $I_i$ and $k(I_i)$. It contains no common fixed point of $J$, because such a point $t=k(t)$ is not in $I_i$, and it lies on the same side of $k(I_i)$ as of $I_i$. By induction some $j\in J$ moves all $I_i'$ with $i<s$ off themselves, and so does $j\inv$. Since $k(I_i)\subset I_i'$, both $jk$ and $j\inv k$ move $I_i$ off itself for $i<s$.
+
+We claim that $jk$ or $j\inv k$ also moves $[u,v]$ off itself. Otherwise $jk(v)\ge u$ and $j\inv k(v)\ge u$. Since $k(v)<u$, this gives $j(u)>u$ and $j\inv(u)>u$. But $j(u)>u$ implies $u>j\inv(u)$, a contradiction.
+\end{proof}
+
+\section{Ladders}
+
+A \emph{ladder} of length $M$ for two homeomorphisms $y,h$ consists of points
+\[c_0<s_1<c_1<s_2<c_2<\dots<s_M<c_M\]
+such that, with $V_i=[c_{i-1},c_i]$,
+\begin{itemize}
+\item for odd $i$: $h$ fixes $s_i$, and $y$ moves $V_i$ off itself;
+\item for even $i$: $y$ fixes $s_i$, and $h$ moves $V_i$ off itself.
+\end{itemize}
+Call $y$ the \emph{mover} of $V_i$ for odd $i$, and $h$ for even $i$. The mover of $V_i$ fixes the points $s_{i-1}$ and $s_{i+1}$.
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+\draw[thick] (-0.1,0)--(14.3,0);
+\foreach \i/\x in {1/1.4,3/6.2,5/11}{\fill[oth] (\x-.09,-.09) rectangle (\x+.09,.09);\node[below,oth] at (\x,-.12){$s_{\i}$};}
+\foreach \i/\x in {2/3.8,4/8.6,6/13.4}{\fill[own] (\x,0) circle (.1);\node[above,own] at (\x,.12){$s_{\i}$};}
+\foreach \i/\x in {0/.3,1/2.6,2/5,3/7.4,4/9.8,5/12.2}{\draw (\x,-.14)--(\x,.14);}
+\foreach \i/\x in {0/.3,1/2.6,2/5,3/7.4,4/9.8,5/12.2}{\node[font=\scriptsize] at (\x,-.32){$c_{\i}$};}
+% odd intervals, moved by y, drawn above
+\draw[own,line width=3pt] (5.05,1.3)--(7.35,1.3);\node[own,above] at (6.2,1.35){$V_3$};
+\draw[own,line width=3pt] (7.75,.9)--(8.35,.9);\node[own,right,font=\small] at (8.42,.94){$y(V_3)$};
+\draw[own,->] (7.4,1.3) to[bend left=25] (8.05,1);
+\draw[own,line width=3pt] (.35,1.3)--(2.55,1.3);\node[own,above] at (1.4,1.35){$V_1$};
+\draw[own,line width=3pt] (2.85,.9)--(3.45,.9);\node[own,right,font=\small] at (3.52,.94){$y(V_1)$};
+\draw[own,->] (2.6,1.3) to[bend left=25] (3.15,1);
+\draw[own,line width=3pt] (9.85,1.3)--(12.15,1.3);\node[own,above] at (11,1.35){$V_5$};
+\draw[own,line width=3pt] (12.45,.9)--(13.05,.9);\node[own,right,font=\small] at (13.1,.94){$y(V_5)$};
+\draw[own,->] (12.2,1.3) to[bend left=25] (12.75,1);
+% even intervals, moved by h, drawn below
+\draw[oth,line width=3pt] (2.65,-1.5)--(4.95,-1.5);\node[oth,below] at (3.8,-1.55){$V_2$};
+\draw[oth,line width=3pt] (1.7,-1.1)--(2.3,-1.1);\node[oth,left,font=\small] at (1.65,-1.14){$h(V_2)$};
+\draw[oth,->] (2.6,-1.5) to[bend left=25] (2,-1.2);
+\draw[oth,line width=3pt] (7.45,-1.5)--(9.75,-1.5);\node[oth,below] at (8.6,-1.55){$V_4$};
+\draw[oth,line width=3pt] (10.1,-1.1)--(10.7,-1.1);\node[oth,right,font=\small] at (10.75,-1.14){$h(V_4)$};
+\draw[oth,->] (9.8,-1.5) to[bend right=25] (10.4,-1.2);
+\end{tikzpicture}
+\caption{A ladder. The element $y$ fixes the round points and moves the intervals around the square points; $h$ does the opposite. So a power of $y$ carries $V_3$ into $V_2$ or $V_4$, but not further, and then it is the turn of $h$.}\label{fig}
+\end{figure}
+
+\begin{lemma}\label{walk}
+Let $y,h$ have a ladder of length $2L+2$. Then no nontrivial reduced word of length at most $L$ in $y$ and $h$ is trivial.
+\end{lemma}
+\begin{proof}
+Let $f$ be the mover of $V_i$, where $1<i<2L+2$, and let $n\ne0$. Suppose that $f(V_i)$ lies to the right of $V_i$; the other case is the same. Then $f^n(V_i)$ lies to the right of $V_i$ for $n>0$, and to the left for $n<0$. It cannot pass $s_{i+1}$ and $s_{i-1}$, because $f$ fixes these points. So
+\begin{equation}\label{move}
+f^n(V_i)\subset V_{i-1}\quad\text{or}\quad f^n(V_i)\subset V_{i+1}.
+\end{equation}
+Write the word as $f_l^{n_l}\cdots f_1^{n_1}$ with $1\le l\le L$ and all $n_i\ne0$, where the $f_i$ are alternately $y$ and $h$. Choose $m\in\{L+1,L+2\}$ such that $f_1$ is the mover of $V_m$. Let $p_0=s_m$, and let $p_i$ be the image of $s_m$ under the first $i$ syllables. By~\eqref{move}, $p_i$ is in an interval $V_{r_i}$ with $r_0=m$ and $r_i=r_{i-1}\pm1$: the parity of $r_i$ changes at each step, so $f_{i+1}$ is the mover of $V_{r_i}$, and $1<r_i<2L+2$ for $i<l$.
+
+Suppose that $p_l=s_m$. The point $s_m$ is in no other interval than $V_m$, so $r_l=m$ and $r_{l-1}=m\pm1$. Hence $f_l$, the mover of $V_{r_{l-1}}$, fixes $s_m$, and $p_{l-1}=s_m$ is in $V_{m\pm1}$, a contradiction. So the word moves $s_m$, and it is not trivial.
+\end{proof}
+
+\section{Shared fixed points, or ladders}
+
+Let $K$ act on $\RR$. We say that a set of elements \emph{shares fixed points far out} if its common fixed points are unbounded above. So $g$ is quiet if $\{g\}$ shares fixed points far out.
+
+\begin{theorem}\label{alt}
+Let a group $K$ act on $\RR$ by orientation-preserving homeomorphisms. Exactly one of the following holds.
+\begin{enumerate}
+\item[(A)] Any finitely many quiet elements share fixed points far out.
+\item[(B)] There are finitely generated subgroups $J$ and $H$ of $K$ that each share fixed points far out, and a number $T$ such that no point to the right of $T$ is fixed by both.
+\end{enumerate}
+In case (A) the quiet elements form a normal subgroup $K_0$, and $K/K_0$ has an order that is invariant from both sides. If, moreover, $K$ is finitely generated and does not itself share fixed points far out, then $K$ maps onto $\ZZ$.
+
+In case (B) there are, for every $M$, elements $y\in J$ and $h\in H$ with a ladder of length $M$. So for every $L$ there are $y\in J$ and $h\in H$ such that no nontrivial reduced word of length at most $L$ in $y,h$ is trivial.
+\end{theorem}
+\begin{proof}
+If (B) holds, then finitely many generators of $J$ and $H$ are quiet and do not share fixed points far out, so (A) fails. If (A) fails, take a smallest finite set of quiet elements that do not share fixed points far out. It has at least two elements. One of them generates $H$, the others generate $J$, and (B) holds.
+
+\emph{Case} (A). The product of two quiet elements is quiet, because they share fixed points far out. Since $\Fix(kgk\inv)=k\Fix(g)$, the quiet elements form a normal subgroup $K_0$. If $g$ is not quiet, then $g(t)-t$ has the same sign for all large $t$. Let $P$ be the set of all $g$ for which this sign is $+$. Then $K$ is the disjoint union of $P$, $P\inv$ and $K_0$, we have $PP\subset P$, and $kPk\inv=P$ for $k\in K$. If $g\in P$ and $n\in K_0$, then $gn$ is not quiet, and $gn(t)=g(t)>t$ at the large fixed points $t$ of $n$. So $gn\in P$. Hence $aK_0<bK_0\Leftrightarrow a\inv b\in P$ defines an order on $K/K_0$ that is invariant from both sides.
+
+Let $K$ be finitely generated and not share fixed points far out. Then $K_0\ne K$ by (A). The convex subgroups of $K/K_0$ form a chain. Since the group is finitely generated, there is a largest one other than $K/K_0$. It is normal, and the quotient by it has no convex subgroups other than itself and $1$. By H\"older's theorem this quotient is isomorphic to a subgroup of $\RR$. It is finitely generated and not trivial, so it maps onto $\ZZ$.
+
+\emph{Case} (B). The sets $A=\Fix(J)$ and $B=\Fix(H)$ are closed and unbounded above, and they have no common point to the right of $T$. Begin with a point $s_1>T$ of $B$. Let $s_2$ be the first point of $A$ to the right of $s_1$, let $s_3$ be the first point of $B$ to the right of $s_2$, and so on. For each $i$ choose a point $c_{i-1}$ to the left of $s_i$ and so close to $s_i$ that $c_{i-1}>s_{i-1}$ and $[c_{i-1},s_i]$ contains no point of the set, $A$ or $B$, to which $s_i$ does not belong. (For $i=1$ replace the first condition by $c_0>T$.) Let $V_i=[c_{i-1},c_i]$. For odd $i$ it contains no point of $A$: there is none in $[c_{i-1},s_i]$, and the next one after $s_i$ is $s_{i+1}>c_i$. For even $i$ it contains no point of $B$. By Lemma~\ref{one} there is one $y\in J$ that moves all $V_i$ with $i\le M$ odd off themselves, and one $h\in H$ that does this for all even $i\le M$. As $y$ fixes $A$ and $h$ fixes $B$, this is a ladder. The last sentence is Lemma~\ref{walk}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{line}]
+If $K$ shared fixed points far out, it would have a common fixed point. So $K$ maps onto $\ZZ$ in case (A), and in case (B) the conclusion is the last sentence of Theorem~\ref{alt}.
+\end{proof}
+
+Only the order of the line was used, that bounded sets have a supremum, and that there is a point between any two points. A left-ordered group also acts on the chain of its own cuts. If one fills every jump of this chain with an interval, on which the group acts in the obvious way, the proof works there word for word, and no line is needed.
+
+\section{Uses}
+
+\hd{Classes given by laws.} Inside every class of groups that is defined by laws, other than the class of all groups, ``left-orderable'' and ``locally indicable'' now mean the same. It is enough that every finitely generated subgroup satisfies some law of its own.
+
+\hd{Engel groups.} A group is \emph{$n$-Engel} if $[x,y,\dots,y]=1$, with $n$ copies of $y$, for all $x,y$.
+
+\begin{corollary}\label{engel}
+For every $n$ there is a number $c(n)$ such that every left-orderable $n$-Engel group is nilpotent of class at most $c(n)$.
+\end{corollary}
+
+This is asked in~\cite[Problem 2.25]{BGKM}, in~\cite[Section 4.1]{DNR} and by Herzog, Longobardi and Maj~\cite{HLM}. It was known for $n\le4$. All that was missing is Theorem~\ref{main}: for \emph{locally indicable} groups the statement is known, by Kim and Rhemtulla~\cite{KR}, see also~\cite[Theorem 6.G]{Glass}, and with the bound on the class in~\cite[p.~71]{HLM}. (We know \cite{KR} and~\cite{Glass} only from papers that quote them.) That a positive answer for laws gives this for Engel groups was already noted by Navas~\cite{Navas07}. Whether all finitely generated $n$-Engel groups are nilpotent is open; our result says nothing about groups without a left order.
+
+\hd{Compact leaves of foliations.} Let $L$ be a compact leaf of a transversely oriented foliation of codimension one, with $H^1(L;\RR)=0$. For $C^1$ foliations Thurston proved that $L$ is stable. For foliations that are only continuous in the transverse direction this is false; in Thurston's example $L$ is a homology sphere. Thurston conjectured that it is true if $\pi_1(L)$ is amenable. This follows from the theorem of Witte Morris, and Nariman and Yazdi~\cite{NY} proved more: the whole foliation is stable under small perturbations. Theorem~\ref{main} gives the same for laws.
+
+\begin{corollary}
+Let $F$ be a transversely oriented foliation of codimension one and class $C^{1,0}$ on a compact connected smooth manifold. Let $L$ be a compact leaf with $H^1(L;\RR)=0$ such that $\pi_1(L)$ satisfies a law. Then the holonomy of $L$ is trivial, and every $C^{1,0}$ foliation that is close enough to $F$ in the $C^0$ topology of Epstein is topologically equivalent to~$F$.
+\end{corollary}
+\begin{proof}
+The proof in~\cite{NY} uses that $\pi_1(L)$ is amenable only for one conclusion: every left-orderable quotient $Q$ of $\pi_1(L)$ is trivial. This is used twice: for the holonomy group of $L$, and for the holonomy of the nearby foliations along $L$. The first is a group of germs of homeomorphisms of $\RR$ at a point, so it is left-orderable (Navas; see~\cite{Mann}). The second is a group of germs of homeomorphisms of $\RR\times S$ for a space $S$ of parameters, and it is left-orderable by~\cite[Proposition~2.6]{NY}. In our case $Q$ is finitely generated and satisfies the law of $\pi_1(L)$. If $Q\ne1$, then $Q$ maps onto $\ZZ$ by Theorem~\ref{main}, and so does $\pi_1(L)$. This contradicts $H^1(L;\RR)=0$.
+\end{proof}
+
+The corollary says more than the theorem of~\cite{NY} only if $\pi_1(L)$ is not amenable. We do not know a finitely presented group with a law and finite abelianization that is not amenable, so we give no example.
+
+\hd{Simple and perfect groups.}
+\begin{corollary}
+A finitely generated perfect group that satisfies a law acts trivially on the line and on the circle, if it acts by orientation-preserving homeomorphisms. An infinite, finitely generated simple group that satisfies a law has no nontrivial action by homeomorphisms on the line or on the circle.
+\end{corollary}
+\begin{proof}
+Let $K$ be perfect. If it moves a point of the line, it acts without a common fixed point on a component of the complement of $\Fix(K)$, which is again a line; this contradicts Theorem~\ref{line}. Let $K$ act on the circle. It has no free subgroup with two generators, so it preserves a probability measure $\mu$, by a theorem of Margulis~\cite{Margulis}. Then the rotation number is a homomorphism from $K$ to $\RR/\ZZ$. It is $0$, so every $g\in K$ has a fixed point. In a component of the complement of $\Fix(g)$, the images of a half-open interval $[t,g(t))$, or $[g(t),t)$, under the powers of $g$ are disjoint, have the same measure and cover the component. So the component has measure $0$. Hence $g$ fixes the support of $\mu$, and $K$ has a common fixed point. This is the case of the line. Finally, an infinite simple group has no subgroup of index $2$, so it preserves the orientation, and an infinite finitely generated simple group is perfect.
+\end{proof}
+
+\section{The border, and a question}
+
+\hd{A mixed identity is not enough.} A \emph{mixed identity} is a law with constants from the group. Let $S$ be a finitely generated simple left-orderable group~\cite{HL}, and let $1\ne a\in S\times1$ and $1\ne b\in1\times S$. The group $S\times S$ is left-orderable, and $[x\inv ax,b]=1$ for all $x$. But it does not map onto $\ZZ$.
+
+\hd{Laws do not force solubility.} We only get maps onto $\ZZ$. Navas also asked whether a group with a law that acts faithfully on the line must be virtually soluble, and whether $F_2/[N,N]$ acts faithfully on the line if $F_2/N$ is an infinite free Burnside group of large odd exponent~\cite[Questions (i), (ii)]{Navas14}. Both answers are no, and both are contained in substance in older papers. For the first see Kim and Rhemtulla~\cite{KR06}, which we know from its abstract. For the second, note that $x^ny^n=y^nx^n$ is a law of $F_2/[N,N]$. If this group were left-orderable, it would be locally indicable by~\cite{LMR95}, and then virtually nilpotent by a theorem of Burns and Medvedev~\cite[Corollary~1]{BM}. Then its quotient $F_2/N$ would be virtually nilpotent, finitely generated and of finite exponent, hence finite.
+
+\hd{Groups without free subgroups.} Linnell~\cite[Conjecture 1.1]{Linnell} conjectures that a left-orderable group without free subgroups of rank two is locally indicable; Navas asks the same in~\cite[Question~7]{Navas18}. We do not prove this. In case (B) the elements $y$ and $h$ depend on the length $M$ of the ladder. If \emph{one} pair had ladders of every length, it would generate a free group, by Lemma~\ref{walk}. So the conjecture would follow from a positive answer to the following question.
+
+\begin{quote}\itshape
+Let $K$ be a finitely generated group that acts on the line without a common fixed point and does not map onto $\ZZ$. Do some two elements of $K$ have ladders of every length?
+\end{quote}
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{Abert} M. Ab\'ert, Group laws and free subgroups in topological groups, \emph{Bull. London Math. Soc.} 37 (2005), arXiv:math/0306364.
+\bibitem{Akhmedov} A. Akhmedov, Girth alternative for subgroups of $PL_o(I)$, \emph{Glasg. Math. J.} 67 (2025), 1--10, arXiv:1105.4908.
+\bibitem{Beklaryan} L. A. Beklaryan, On the metabelianity of the canonical quotient groups of orientation-preserving line homeomorphisms, \emph{Sb. Math.} 216 (2025), 1495--1527.
+\bibitem{Bergman} G. M. Bergman, Right orderable groups that are not locally indicable, \emph{Pacific J. Math.} 147 (1991), 243--248.
+\bibitem{BGKM} V. V. Bludov, A. M. W. Glass, V. M. Kopytov, N. Ya. Medvedev, Unsolved problems in ordered and orderable groups, arXiv:0906.2621.
+\bibitem{BH} R. G. Burns, V. W. D. Hale, A note on group rings of certain torsion-free groups, \emph{Canad. Math. Bull.} 15 (1972), 441--445.
+\bibitem{BM} R. G. Burns, Yu. Medvedev, Group laws implying virtual nilpotence, \emph{J. Aust. Math. Soc.} 74 (2003), 295--312.
+\bibitem{DNR} B. Deroin, A. Navas, C. Rivas, Groups, orders, and dynamics, arXiv:1408.5805v3 (18 December 2025).
+\bibitem{Glass} A. M. W. Glass, \emph{Partially ordered groups}, World Scientific, 1999.
+\bibitem{HLM} M. Herzog, P. Longobardi, M. Maj, slides of a talk at Groups St Andrews 2009 in Bath, \url{https://mathshistory.st-andrews.ac.uk/Groups/2009/slides/longobardi-maj.pdf}.
+\bibitem{HL} J. Hyde, Y. Lodha, Finitely generated infinite simple groups of homeomorphisms of the real line, \emph{Invent. Math.} (2019), arXiv:1807.06478.
+\bibitem{KK} S. Kim, T. Koberda, Structure and regularity of group actions on one-manifolds, arXiv:2106.15532.
+\bibitem{KR} Y. Kim, A. H. Rhemtulla, Weak maximality condition and polycyclic groups, \emph{Proc. Amer. Math. Soc.} 123 (1995), 711--714.
+\bibitem{KR06} Y. Kim, A. H. Rhemtulla, On orderable poly Engel groups, \emph{Comm. Algebra} 34 (2006), 3023--3027.
+\bibitem{Linnell} P. A. Linnell, Left ordered groups with no non-abelian free subgroups, \emph{J. Group Theory} 4 (2001), 153--168, arXiv:math/0007087.
+\bibitem{LMR95} P. Longobardi, M. Maj, A. Rhemtulla, Groups with no free subsemigroups, \emph{Trans. Amer. Math. Soc.} 347 (1995), 1419--1427.
+\bibitem{LMR00} P. Longobardi, M. Maj, A. Rhemtulla, When is a right orderable group locally indicable?, \emph{Proc. Amer. Math. Soc.} 128 (2000), 637--641.
+\bibitem{Mann} K. Mann, Left-orderable groups that don't act on the line, \emph{Math. Z.} 280 (2015), 905--918, arXiv:1406.5575.
+\bibitem{Margulis} G. Margulis, Free subgroups of the homeomorphism group of the circle, \emph{C. R. Acad. Sci. Paris} 331 (2000), 669--674.
+\bibitem{NY} S. Nariman, M. Yazdi, On $C^0$-stability of compact leaves with amenable fundamental group, arXiv:2303.07443v2.
+\bibitem{Navas07} A. Navas, On the dynamics of (left) orderable groups, \emph{Ann. Inst. Fourier} 60 (2010), 1685--1740, arXiv:0710.2466.
+\bibitem{Navas14} A. Navas, Groups, orders, and laws, \emph{Groups Geom. Dyn.} 8 (2014), 863--882, arXiv:1405.0912.
+\bibitem{Navas18} A. Navas, Group actions on 1-manifolds: a list of very concrete open questions, arXiv:1712.06462.
+\bibitem{WM} D. Witte Morris, Amenable groups that act on the line, \emph{Algebr. Geom. Topol.} 6 (2006), 2509--2518.
+\end{thebibliography}
+\end{document}
