@@ -48,7 +48,7 @@ The proof gives $N=2(36\cdot504^2\cdot49+1)$, about $9\cdot10^8$; we made no att
 
 \hd{What was known.} Wise and Wu--Ye pass to a finite cover in which all pieces are products $\Sigma\times S^1$ with $\Sigma$ of positive genus. For manifolds of this kind Wu and Ye~\cite[Proposition 3.8]{WY} have the uniform size $73$, and Wise has the size $5$ if every $\Sigma$ has an even number of boundary circles. The index of the cover depends on the manifold, and so does the size for the whole group. We do not pass to a cover. Our gluing step is the degree argument of Wise, which goes back to Shalen~\cite{Shalen}; related criteria are due to Douba and Tsouvalas~\cite{DT}. What we add are representations of the original Seifert pieces, in one dimension for all of them. In searches of the arXiv and of the web we found no earlier bound that covers all Seifert fibred manifolds.
 
-\hd{The idea.} Let $P\cong\ZZ^2$ be the group of a torus between two Seifert pieces. The hyperbolic structure on the base of the first piece gives a representation of its group in which the own fibre acts trivially on $P$ and the fibre of the neighbour is unipotent. To glue, we also need the opposite: the own fibre unipotent and the fibre of the neighbour trivial. For small pieces, such as the exterior of the trefoil, this is usually impossible on its own. It becomes possible if every torus also carries many copies of the regular representation of the finite group $P/7P$. Such representations exist in the fixed dimension $504$, by theorems of Crawley-Boevey and Shaw. They have enough first cohomology, and a cup product in it removes the obstruction. And the regular representation looks the same from both sides.
+\hd{The idea.} Let $P\cong\ZZ^2$ be the group of a torus between two Seifert pieces. The hyperbolic structure on the base of the first piece gives a representation of its group. In the restriction to $P$ the own fibre acts trivially and the fibre of the neighbour is unipotent. To glue, we also need the opposite: the own fibre unipotent and the fibre of the neighbour trivial. For small pieces, such as the exterior of the trefoil, this is usually impossible on its own. It becomes possible if every torus also carries many copies of the regular representation of the finite group $P/7P$. A sum of seven irreducible representations of dimension $504$ does this; they exist by theorems of Crawley-Boevey and Shaw. They have enough first cohomology, and a cup product in it removes the obstruction. And the regular representation looks the same from both sides.
 
 \begin{remark}[on all $3$-manifolds]
 Mixed manifolds are not covered, and for them \emph{the question stays open}. By classical arguments the following are equivalent: (a) the fundamental group of every $3$-manifold, compact or not, is linear over some field; (b) there is one $N$ such that the fundamental group of every mixed manifold embeds in $\GL_N(\CC)$. So a negative answer to the question would give an open $3$-manifold whose group is not linear. We give the argument at the end of Section~\ref{rest}.
@@ -68,7 +68,7 @@ with $b=0$ unless $r=k=0$. The boundary groups are $P_e=\langle c_e,z\rangle\con
 Let $D_1,\dots,D_q$ be conjugacy classes of diagonalizable matrices in $\GL_D(\CC)$ whose determinants have product $1$. Let $\mu_s$ be the largest multiplicity of an eigenvalue of $D_s$. If $D-\mu_s\ge2$ for all $s$ and $\sum_s(D-\mu_s)>2D$, then there are $A_s\in D_s$ with $A_1\cdots A_q=1$ that have no common invariant subspace other than $0$ and $\CC^D$.
 \end{proposition}
 \begin{proof}
-Order the eigenvalues of each class by decreasing multiplicity. Let $\alpha$ be the dimension vector on the star-shaped graph with $D$ at the centre and, along the arm of $D_s$, the numbers that remain when the multiplicities are subtracted from $D$ one after the other. Let $(\cdot,\cdot)$ be the symmetric form of the graph, $p(\alpha)=1-\frac12(\alpha,\alpha)$, and $\epsilon_0$ the basis vector of the centre. By \cite[Theorem 1.1]{CBS} it is enough that $\alpha$ is a positive root and that $p(\alpha)>p(\beta)+p(\gamma)+\cdots$ for all decompositions $\alpha=\beta+\gamma+\cdots$ into at least two positive roots. The arms decrease strictly, with steps that do not increase, and $(\alpha,\epsilon_0)=2D-\sum(D-\mu_s)<0$ at the centre. So $\alpha$ is in the fundamental region, and it is a positive root. By \cite[Theorem 8.1]{CB} the inequality can fail only in three cases. In the first, the support is extended Dynkin and $\alpha$ is a multiple of its imaginary root; then $(\alpha,\epsilon_0)=0$. In the second, two neighbouring entries are $1$; the arms exclude this. In the third, an entry $1$ is next to an extended Dynkin graph on which $\alpha$ is a multiple of its imaginary root. This graph contains the centre and, as $D-\mu_s\ge2$, all neighbours of the centre, so again $(\alpha,\epsilon_0)=0$.
+Order the eigenvalues of each class by decreasing multiplicity. Let $\alpha$ be the dimension vector on the star-shaped graph with $D$ at the centre and, along the arm of $D_s$, the numbers that remain when the multiplicities are subtracted from $D$ one after the other. Let $(\cdot,\cdot)$ be the symmetric form of the graph, $p(\alpha)=1-\frac12(\alpha,\alpha)$, and $\epsilon_0$ the basis vector of the centre. By \cite[Theorem 1.1]{CBS} it is enough that the determinants have product $1$, that $\alpha$ is a positive root, and that $p(\alpha)>p(\beta)+p(\gamma)+\cdots$ for all decompositions $\alpha=\beta+\gamma+\cdots$ into at least two positive roots. The arms decrease strictly, with steps that do not increase, and $(\alpha,\epsilon_0)=2D-\sum(D-\mu_s)<0$ at the centre. So $\alpha$ is in the fundamental region, and it is a positive root. By \cite[Theorem 8.1]{CB}, for $\lambda=0$, the inequality can fail only in three cases. In the first, the support is extended Dynkin and $\alpha$ is a multiple of its imaginary root; then $(\alpha,\epsilon_0)=0$. In the second, two neighbouring entries are $1$; the arms exclude this. In the third, an entry $1$ is next to an extended Dynkin graph on which $\alpha$ is a multiple of its imaginary root. This graph contains the centre, because a part of an arm is not extended Dynkin, and, as $D-\mu_s\ge2$, all neighbours of the centre, so again $(\alpha,\epsilon_0)=0$.
 \end{proof}
 
 Fix $d=504=7\cdot72$.
@@ -95,12 +95,12 @@ Proposition~\ref{ds} gives an irreducible tuple with product $1$. For $g=0$ this
 
 On $P_e$ the representation $F_\zeta$ is the sum of all characters of $P_e/7P_e$ with $z=\zeta$, each $72$ times. So for $k\ge1$
 \begin{equation}\label{reg}
-\textstyle\sum_{\zeta}F_\zeta|_{P_e}=72\Reg,\qquad\text{and}\quad F:=1+F''+\sum_{\zeta\ne1}F_\zeta\ \text{ also has }\ F|_{P_e}=72\Reg .
+\textstyle\sum_{\zeta}F_\zeta|_{P_e}=72\Reg,\qquad\text{and}\quad S:=1+F''+\sum_{\zeta\ne1}F_\zeta\ \text{ also has }\ S|_{P_e}=72\Reg .
 \end{equation}
 
 \section{Unipotents with prescribed values}\label{unip}
 
-For $X,Y,C\in\End(\CC^d)$ let $U(X,Y,C)=\begin{pmatrix}1&X&C\\0&1&Y\\0&0&1\end{pmatrix}$, a matrix of size $3d$.
+For $X,Y,C\in\End(\CC^d)$ let $U(X,Y,C)$ be the block matrix with the rows $(1,X,C)$, $(0,1,Y)$, $(0,0,1)$, of size $3d$.
 
 \begin{lemma}\label{key}
 Let $t\in\CC$, and for every $e$ let $h_e\colon P_e\to\CC$ be a homomorphism with $h_e(z)=t$. For $\zeta$ as in Lemma~\ref{fin} there is a representation $\rho$ of $G$ of dimension $3d$ with $\rho(z)=\zeta\,U(0,0,t)$ whose restriction to every $P_e$ is conjugate to $p\mapsto U(0,0,h_e(p))F_\zeta(p)$, that is, equal to $E_2(h_e)\otimes F_\zeta+F_\zeta$ if $h_e\ne0$.
@@ -120,7 +120,7 @@ As $\dim A^s\le d\mu_s$, the inequality $\sum(d-\mu_s)>2d$ gives $\chi<0$ if $g=
 \end{align*}
 and $\rho(b_j)$ like $\rho(a_j)$, with any entries $*$. Scalar entries in the corner are central here. So $\rho(x_i)^{\alpha_i}\rho(z)^{\beta_i}=1$, and $\rho|_{P_e}$ is as required. Only the long relation is left. As $X$ and $Y$ are cocycles and $F(z^b)=1$, the product $[\rho(a_1),\rho(b_1)]\cdots\rho(c_k)$ is $U(0,0,Q)$ for some $Q\in A$. It has to be $\rho(z)^b$, so we need $Q=bt$.
 
-\emph{$Q$ can be made scalar.} If we change the $C_s$ and the entries $*$, then $Q$ changes by an arbitrary element of $\sum_w(1-w)A$, where $w$ runs over $usu\inv$ for $s=x_i,c_e$ and over $u\,aba\inv u\inv$ and $(ua)\,ba\inv b\inv(ua)\inv$ for the handles $[a,b]$; here $u$ is the part of the long relation before $s$ or $[a,b]$. These $w$ generate $G$ modulo $z$. As $(1-ww')B=(1-w)(w'\cdot B)+(1-w')B$, the sum is the span of all $(1-w)A$, $w\in G$. Its annihilator under the trace form is $A^G=\CC$, so it is the space of matrices of trace $0$. Hence we can reach $Q=q\in\CC$, and $q=\tr(Q)/d$ does not depend on these choices.
+\emph{$Q$ can be made scalar.} If we change the $C_s$ and the entries $*$, then $Q$ changes by an arbitrary element of $\sum_w(1-w)A$, where $w$ runs over $ysy\inv$ for $s=x_i,c_e$ and over $y\,aba\inv y\inv$ and $(ya)\,ba\inv b\inv(ya)\inv$ for the handles $[a,b]$; here $y$ is the part of the long relation before $s$ or $[a,b]$. These $w$ generate $G$ modulo $z$. As $(1-ww')B=(1-w)(w'\cdot B)+(1-w')B$, the sum is the span of all $(1-w)A$, $w\in G$. Its annihilator under the trace form is $A^G=\CC$, so it is the space of matrices of trace $0$. Hence we can reach $Q=q\in\CC$, and $q=\tr(Q)/d$ does not depend on these choices.
 
 \emph{$Q$ can be made equal to $bt$.} We have
 \[ \textstyle d(q-bt)=d\Bigl(\sum_eh_e(c_e)-t\sum_i\frac{\beta_i}{\alpha_i}-bt\Bigr)+\kappa(X,Y), \]
@@ -137,7 +137,7 @@ because $72^2\cdot49=504^2$.
 
 Let $M$ be a closed orientable irreducible graph manifold that is not geometric. We cut it along its JSJ tori. A vertex $v$ of the resulting graph is a piece with group $G_v$, and an oriented edge $e$ from $v$ to $w$ is a boundary torus of the piece $v$ that is glued to a boundary torus of $w$; $\eb$ is the same edge backwards. Let $P_e\subset G_v$ be the group of this torus. There are two kinds of pieces:
 \begin{itemize}
-\item pieces whose base orbifold $O_v$ is hyperbolic, perhaps not orientable, with fibre $z_v$;
+\item pieces whose base orbifold $O_v$ is hyperbolic, perhaps not orientable, with fibre $z_v$ (a piece $T^2\times[0,1]$ does not occur, because then $M$ would be a torus bundle and geometric);
 \item twisted interval bundles over the Klein bottle. Here the only boundary group $P$ has index $2$ in $G_v$. Two such pieces are not glued to each other, because then $M$ would be geometric.
 \end{itemize}
 
@@ -147,11 +147,11 @@ This is symmetric in $e$ and $\eb$. Its dimension is $N_0=2\cdot504^2\cdot18\cdo
 
 \hd{Hyperbolic base.} The isometry group of the hyperbolic plane, including the isometries that reverse the orientation, is $\SO(2,1)$. Let $R_v\colon G_v\to\SO(2,1)$ be the holonomy of a complete hyperbolic structure of finite area on the interior of $O_v$. Its kernel is $\langle z_v\rangle$. On $P_e$ the fibre acts trivially and the boundary circle is parabolic, so $R_v|_{P_e}=E_3(\eta_e)$.
 
-The centralizer $G_v^0$ of $z_v$ has index $1$ or $2$ in $G_v$, it contains the abelian groups $P_e$, and it is a group as in Section~\ref{finite}. For a representation $B$ of $G_v^0$ let $I(B)$ be the induced representation of $G_v$ if the index is $2$, and $B+B$ otherwise. On $G_v^0$ we take $F$ from \eqref{reg}, $W'=W(\eta_\eb)$, where we choose the factors such that $\eta_\eb(z_v)=1$ for all $e$, and $W''=W(\eta_e)$, where $\eta_e(z_v)=0$ for all $e$. If the index is $2$, every boundary circle of $O_v$ has two lifts, with groups $P_e$ and $\gamma\inv P_e\gamma$ for some $\gamma\in G_v\setminus G_v^0$. For the second one we take the homomorphisms $p\mapsto-\eta_\eb(\gamma p\gamma\inv)$ and $p\mapsto\eta_e(\gamma p\gamma\inv)$. As $\gamma z_v\gamma\inv=z_v\inv$, their values at $z_v$ are again $1$ and $0$. The restriction of $I(B)$ to $P_e$ is the sum of $B|_{P_e}$ and of $B|_{\gamma\inv P_e\gamma}$, transported to $P_e$ by $\gamma$. Both parts have the same type, because a sign does not change $E_r(h)$. With $a=72\cdot49$, so that $72a=504^2$, put
-\[ V_v=R_v\otimes I(F)^a\,+\,I(W'\otimes W'^*)\,+\,I(W'')^{2a}. \]
+The centralizer $G_v^0$ of $z_v$ has index $1$ or $2$ in $G_v$, it contains the abelian groups $P_e$, and it is a group as in Section~\ref{finite}. For a representation $B$ of $G_v^0$ let $I(B)$ be the induced representation of $G_v$ if the index is $2$, and $B+B$ otherwise. On $G_v^0$ we take $S$ from \eqref{reg}, $W'=W(\eta_\eb)$, where we choose the factors such that $\eta_\eb(z_v)=1$ for all $e$, and $W''=W(\eta_e)$, where $\eta_e(z_v)=0$ for all $e$. If the index is $2$, every boundary circle of $O_v$ has two lifts, with groups $P_e$ and $\gamma\inv P_e\gamma$ for some $\gamma\in G_v\setminus G_v^0$. For the second one we take the homomorphisms $p\mapsto-\eta_\eb(\gamma p\gamma\inv)$ and $p\mapsto\eta_e(\gamma p\gamma\inv)$. As $\gamma z_v\gamma\inv=z_v\inv$, their values at $z_v$ are again $1$ and $0$. The restriction of $I(B)$ to $P_e$ is the sum of $B|_{P_e}$ and of $B|_{\gamma\inv P_e\gamma}$, transported to $P_e$ by $\gamma$. Both parts have the same type, because a sign does not change $E_r(h)$. With $a=72\cdot49$, so that $72a=504^2$, put
+\[ V_v=a\,R_v\otimes I(S)\,+\,I(W'\otimes W'^*)\,+\,2a\,I(W''). \]
 By \eqref{reg} and \eqref{W} the three summands restrict to $P_e$ as $2\cdot504^2\Reg$ times
 \[ E_3(\eta_e),\qquad E_3(\eta_\eb)+2E_2(\eta_\eb)+2,\qquad 2E_2(\eta_e)+2 . \]
-So $V_v|_{P_e}=T_e$. The representation $V_v$ is faithful, since $R_v$ has kernel $\langle z_v\rangle$, and $z_v$ has infinite order on the second summand. As $F$ contains the trivial representation, so does $I(F)$. Hence
+So $V_v|_{P_e}=T_e$. The representation $V_v$ is faithful, since $R_v$ has kernel $\langle z_v\rangle$, and $z_v$ has infinite order on the second summand. As $S$ contains the trivial representation, so does $I(S)$. Hence
 \begin{equation}\label{split}
 V_v=R_v+V_v'\qquad\text{for a representation $V_v'$ of $G_v$.}
 \end{equation}
@@ -168,7 +168,7 @@ Indeed, two isotropic vectors in $\RR^{2,1}$ are orthogonal only if they are pro
 
 \begin{figure}[ht]
 \centering
-\begin{tikzpicture}[x=1cm,y=1cm,line width=.6pt]
+\begin{tikzpicture}[x=1cm,y=.86cm,line width=.6pt]
 \foreach \x/\n in {0/v,7/w} {
  \draw[rounded corners=2pt] (\x-.2,-.2) rectangle (\x+2.7,3.35);
  \node at (\x+1.25,3.65) {$V_\n$};}
@@ -183,7 +183,7 @@ Indeed, two isotropic vectors in $\RR^{2,1}$ are orthogonal only if they are pro
 \node[left] at (-.3,2.72) {\small invariant under $G_v$}; \node[right] at (9.8,1.57) {\small invariant under $G_w$};
 \node[left] at (-.3,1.57) {\small invariant under $P_e$}; \node[right] at (9.8,2.72) {\small invariant under $P_e$};
 \end{tikzpicture}
-\caption{The gluing map of a torus. The hyperbolic part $R_w$ of one side goes into the part $V_v'=L_e+{}$rest of the other side. On $R_v$ the fibre of $v$ acts trivially and the fibre of $w$ is unipotent; on $L_e$ it is the other way round.}\label{fig}
+\caption{The gluing map of a torus takes $R_w$ into $V_v'=L_e+{}$rest. On $R_v$ the fibre of $v$ acts trivially and the fibre of $w$ is unipotent; on $L_e$ it is the other way round.}\label{fig}
 \end{figure}
 
 \hd{The gluing maps.} Let $e$ go from $v$ to $w$. As $V_v$ and $V_w$ both restrict to $T_e$, there are isomorphisms $C_e\colon V_w\to V_v$ of representations of the edge group. We choose them with $C_\eb=C_e\inv$ and as follows.
@@ -205,23 +205,23 @@ Let $e,f$ start at $v$, and let $h\in G_v$. If $\varphi_eh\,x_f=0$, then $e=f$ a
 Let $O_v$ be hyperbolic. The two summands in \eqref{split} are invariant under $G_v$, so there are no mixed terms, and $\varphi_eh\,x_f$ is a sum of two monomials in the variables with complex coefficients. One of them has the coefficient $\ell_e^*(h\ell_f)$. The two monomials are different, also for $f=\eb$, where they are $\la'\mu$ and $\mu'\la$ up to order. So $\ell_e^*(h\ell_f)=0$, and we use \eqref{see}. If $v$ is of the second kind, then $e=f$, and for $h\notin P$ the monomial $\mu'\mu$ has the coefficient $u_2^*(hu_1)=1$.
 \end{proof}
 
-\hd{The degree argument.} Let $u$ be one more variable, choose signs with $\varepsilon_\eb=-\varepsilon_e$, and put
-\[ X_e=(1+\varepsilon_eu\,x_e\varphi_e)C_e=C_e+\varepsilon_eu\,x_e\varphi_\eb . \]
+\hd{The degree argument.} Let $\tau$ be one more variable, choose signs with $\varepsilon_\eb=-\varepsilon_e$, and put
+\[ X_e=(1+\varepsilon_e\tau\,x_e\varphi_e)C_e=C_e+\varepsilon_e\tau\,x_e\varphi_\eb . \]
 Then $X_\eb=X_e\inv$, because $\varphi_ex_e=0$, and $X_e$ is an isomorphism of representations of the edge group, like $C_e$. So the $V_v$ and the $X_e$ define a representation of $\pi_1(M)$, the fundamental group of the graph of groups, of dimension $N_0$ over a field of rational functions.
 
-It is faithful. Let $1\ne g\in\pi_1(M)$, written as a path $g=h_0e_1h_1e_2\cdots e_nh_n$ with the least possible number $n$ of edges. If $n=0$, then $g$ acts nontrivially, because the $V_v$ are faithful. Let $n\ge1$. For no $i$ we have $e_{i+1}=\eb_i$ and $h_i\in P_{\eb_i}$, since otherwise the path could be shortened. So $\varphi_{\eb_i}h_ix_{e_{i+1}}\ne0$ by Lemma~\ref{pair}. The coefficient of $u^n$ in the matrix of $g$ is
+It is faithful. Let $1\ne g\in\pi_1(M)$, written as a path $g=h_0e_1h_1e_2\cdots e_nh_n$ with the least possible number $n$ of edges. If $n=0$, then $g$ acts nontrivially, because the $V_v$ are faithful. Let $n\ge1$. For no $i$ we have $e_{i+1}=\eb_i$ and $h_i\in P_{\eb_i}$, since otherwise the path could be shortened. So $\varphi_{\eb_i}h_ix_{e_{i+1}}\ne0$ by Lemma~\ref{pair}. The coefficient of $\tau^n$ in the matrix of $g$ is
 \[ \pm\,h_0x_{e_1}\,(\varphi_{\eb_1}h_1x_{e_2})\cdots(\varphi_{\eb_{n-1}}h_{n-1}x_{e_n})\,\varphi_{\eb_n}h_n\ne0 , \]
 so $g$ acts nontrivially. This proves Theorem~\ref{main} for all graph manifolds that are not geometric, with size $N_0$.
 
 \section{The other manifolds}\label{rest}
 
-\hd{Geometric manifolds.} Let $M$ be closed, orientable and geometric. For seven of the eight geometries the isometry group of the model space is a linear Lie group that contains $\pi_1(M)$, so one small size is enough. In the remaining geometry, that of the universal cover of $\SL_2(\RR)$, $M$ is Seifert fibred over a closed hyperbolic orbifold with holonomy $R\colon\pi_1(M)\to\SO(2,1)$, whose kernel is generated by the fibre $z$. Lemma~\ref{key} with $k=0$, $\zeta=1$, $t=1$ gives a representation of the centralizer of $z$, of dimension $3d$, in which $z$ is unipotent and not $1$. The centralizer has index at most $2$. So $R$ plus the induced representation is faithful, of dimension at most $3+6d<N_0$.
+\hd{Geometric manifolds.} Let $M$ be closed, orientable and geometric. For seven of the eight geometries the isometry group of the model space is a linear Lie group that contains $\pi_1(M)$, so one small size is enough. (For Nil it is $\mathrm{Nil}\rtimes\mathrm O(2)$, for Sol a finite extension of Sol.) In the remaining geometry, that of the universal cover of $\SL_2(\RR)$, $M$ is Seifert fibred over a closed hyperbolic orbifold with holonomy $R\colon\pi_1(M)\to\SO(2,1)$, whose kernel is generated by the fibre $z$. Lemma~\ref{key} with $k=0$, $\zeta=1$, $t=1$ gives a representation of the centralizer of $z$, of dimension $3d$, in which $z$ is unipotent and not $1$. The centralizer has index at most $2$. So $R$ plus the induced representation is faithful, of dimension at most $3+6d<N_0$.
 
 \begin{lemma}[going back to Nisnevich]\label{free}
 Let $A_1,A_2,\dots$ be countably many countable subgroups of $\GL_n(\CC)$, $n\ge2$. Their free product embeds in $\GL_{n+1}(\CC)$.
 \end{lemma}
 \begin{proof}
-Embed $\GL_n$ in $\GL_{n+1}$ by adding an entry $1$. Now no $a\ne1$ in $A_i$ is scalar. Choose, one after the other, vectors $x_i$ and covectors $\varphi_i$ with $\varphi_ix_i=0$, with $\varphi_iax_i\ne0$ for all $1\ne a\in A_i$, and $\varphi_ix_j\ne0$ for $i\ne j$. This is possible, because the pairs $(x,\varphi)$ with $\varphi x=0$ form an irreducible variety, and countably many proper closed subsets have to be avoided. Let $s$ be a variable and $g_i=1+s\,x_i\varphi_i$. For $1\ne a\in A_i$ the matrix $g_iag_i\inv$ has degree $2$ in $s$ with leading coefficient $-(\varphi_iax_i)\,x_i\varphi_i$. So a product of $m$ such matrices, with indices $i_1,\dots,i_m$ and neighbours different, has degree $2m$: its leading coefficient is a nonzero multiple of $(\varphi_{i_1}x_{i_2})\cdots(\varphi_{i_{m-1}}x_{i_m})\,x_{i_1}\varphi_{i_m}$. Hence the groups $g_iA_ig_i\inv$ generate their free product.
+Embed $\GL_n$ in $\GL_{n+1}$ by adding an entry $1$. Now no $a\ne1$ in $A_i$ is scalar. Choose, one after the other, vectors $x_i$ and covectors $\varphi_i$ with $\varphi_ix_i=0$, with $\varphi_iax_i\ne0$ for all $1\ne a\in A_i$, and $\varphi_ix_j\ne0$ for $i\ne j$. This is possible, because the pairs $(x,\varphi)$ with $\varphi x=0$ form an irreducible variety, and countably many closed subsets have to be avoided. They are proper: as $a$ is not scalar, there is $x$ with $ax\notin\CC x$, and then $\varphi$ with $\varphi x=0$ and $\varphi ax\ne0$. Let $s$ be a variable and $g_i=1+s\,x_i\varphi_i$. For $1\ne a\in A_i$ the matrix $g_iag_i\inv$ has degree $2$ in $s$ with leading coefficient $-(\varphi_iax_i)\,x_i\varphi_i$. So a product of $m$ such matrices, with indices $i_1,\dots,i_m$ and neighbours different, has degree $2m$: its leading coefficient is a nonzero multiple of $(\varphi_{i_1}x_{i_2})\cdots(\varphi_{i_{m-1}}x_{i_m})\,x_{i_1}\varphi_{i_m}$. Hence the groups $g_iA_ig_i\inv$ generate their free product.
 \end{proof}
 
 \hd{End of the proof of Theorem~\ref{main}.} Let $M$ be closed and orientable without mixed summands. Then $\pi_1(M)$ is a free product of groups $\ZZ$ and of groups of irreducible manifolds, all contained in $\GL_{N_0}(\CC)$. By Lemma~\ref{free} it embeds in $\GL_{N_0+1}(\CC)$. If $M$ is not orientable, we induce from the orientable double cover. So $N=2(N_0+1)$ is enough. \qed
@@ -232,11 +232,11 @@ Suppose that (b) fails. Then for every $j$ there is a mixed manifold $M_j$ whose
 
 \hd{What is open.} We do not know whether one size works for all mixed manifolds. Lemma~\ref{key} uses first cohomology that is there because the Euler characteristic $\chi$ is negative. The group of a hyperbolic piece has Euler characteristic $0$, and we have no replacement for the lemma there.
 
-\begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}
+\begin{thebibliography}{99}\small\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
 \bibitem{AFW} M. Aschenbrenner, S. Friedl, H. Wilton, $3$-manifold groups, arXiv:1205.0202v3.
 \bibitem{K3} R. I. Baykur, R. C. Kirby, D. Ruberman (eds.), \emph{K3: A New Problem List in Low-Dimensional Topology}, Math. Surveys Monogr. 295, Amer. Math. Soc., 2026.
 \bibitem{Button} J. O. Button, A $3$-manifold group which is not four dimensional linear, \emph{J. Pure Appl. Algebra} 218 (2014), 1604--1619, arXiv:1210.3068.
-\bibitem{CB} W. Crawley-Boevey, Geometry of the moment map for representations of quivers, \emph{Compositio Math.} 126 (2001).
+\bibitem{CB} W. Crawley-Boevey, Geometry of the moment map for representations of quivers, \emph{Compositio Math.} 126 (2001), 257--293.
 \bibitem{CBS} W. Crawley-Boevey, P. Shaw, Multiplicative preprojective algebras, middle convolution and the Deligne--Simpson problem, \emph{Adv. Math.} 201 (2006), arXiv:math/0404186.
 \bibitem{DT} S. Douba, K. Tsouvalas, Matrix entries, unipotents, and linearity of amalgams, arXiv:2603.23969; On transversality in flag manifolds and linearity of amalgams, arXiv:2607.28863.
 \bibitem{FGT} S. Friedl, M. Gill, S. Tillmann, Linear representations of $3$-manifold groups over rings, arXiv:1703.06609.
