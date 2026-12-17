@@ -88,10 +88,12 @@ Later on 17 December 2026 the claim page got one more sentence under "What it do
 ## Names and versions on main
 
 - `finite-range-exclusion-has-the-kpz-limit`: sha256 `b779647f75cd9e7bfcc4cb2c278c29b0a76269e1f1498d1d2d5e7e69a11e3e67`
-- `finite-range-exclusion-has-the-kpz-limit-proof`: sha256 `a642aeba0d342e553b220b0e2740f7c46308af0c69749554cea7aeead8b298e5`
+- `finite-range-exclusion-has-the-kpz-limit-proof`: sha256 `89166c5ce5d8db817e34073fb9ade0745b1e1f2335544996353a8bb365ad4111`
 
 Later on 17 December 2026 a credit on the claim page was corrected: D. Dauvergne and L. Zhang stated the limit for several times jointly, for every fixed jump law of finite range, in version 2 of arXiv:2412.13032 (January 2025, Theorem 8.7), relying on the theorem of Quastel and Sarkar that was withdrawn later. The page had said that there was no such statement. The author read it at the source; this reader has not yet compared the new lines. No statement and no proof changed.
 
 Later still on 17 December 2026 pages named here changed outside their statements: the page on finite range says that all starts of linear growth are covered for every exclusion process, the page on reversible moves describes the numbers on small rings more exactly, or the question page lists the wider results. No statement and no proof changed.
 
 Later on 17 December 2026 one sentence about a public account of other work was made more exact: the theorem formalized in Lean is that of the notes on the stationary case. No statement and no proof changed.
+
+Later on 17 December 2026 one sentence of credit was added after the review, in Section 6: the splitting of `R - L` there is (4.5) in Quastel and Sarkar, arXiv:2008.06584v6. The mathematics did not change.
