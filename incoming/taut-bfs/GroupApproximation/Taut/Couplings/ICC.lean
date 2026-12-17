@@ -28,10 +28,9 @@ namespace GroupApproximation.Taut.Couplings
 section Dynamics
 
 variable {G B : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
-  [SecondCountableTopology G] [MeasurableSpace G] [BorelSpace G] [MetricSpace B] [MulAction G B]
-  [ContinuousSMul G B] {κ : Measure G}
+  [MeasurableSpace G] [BorelSpace G] [MetricSpace B] [MulAction G B] [ContinuousSMul G B]
+  {κ : Measure G}
 
-omit [SecondCountableTopology G] in
 /-- For almost every `x` the image of the repelling point `q` is `q` or the attracting point `p`. -/
 theorem ae_smul_eq_or [IsProbabilityMeasure κ] {a : G} {p q : B} (hq : a • q = q)
     (ha : ∀ b : B, b ≠ q → Tendsto (fun n : ℕ => a ^ n • b) atTop (𝓝 p))
@@ -179,7 +178,9 @@ theorem stronglyICC_of_isLattice {Γ G : Type*} [Group Γ] [Countable Γ] [Group
     have hm2 : MeasurableSet (Prod.mk g ⁻¹' ((fun p : G × G => p.1 * p.2 * p.1⁻¹) ⁻¹' E)) :=
       measurable_prodMk_left (hconjm hE)
     have h1 : φ E g = κ.map (fun x => ι k⁻¹ * x * (ι k⁻¹)⁻¹)
-        (Prod.mk g ⁻¹' ((fun p : G × G => p.1 * p.2 * p.1⁻¹) ⁻¹' E)) := by rw [hκ]
+        (Prod.mk g ⁻¹' ((fun p : G × G => p.1 * p.2 * p.1⁻¹) ⁻¹' E)) := by
+      change κ _ = _
+      rw [hκ]
     rw [h1, Measure.map_apply hm1 hm2]
     change κ _ = κ _
     congr 1
@@ -194,7 +195,7 @@ theorem stronglyICC_of_isLattice {Γ G : Type*} [Group Γ] [Countable Γ] [Group
   have hνdef : ν = (μ F)⁻¹ • ((μ.restrict F).prod κ).map fun p : G × G => p.1 * p.2 * p.1⁻¹ := rfl
   have hmap : ∀ E, MeasurableSet E →
       ((μ.restrict F).prod κ).map (fun p : G × G => p.1 * p.2 * p.1⁻¹) E = ∫⁻ g in F, φ E g ∂μ :=
-    fun E hE => by rw [Measure.map_apply hconjm hE, Measure.prod_apply (hconjm hE)]
+    fun E hE => (Measure.map_apply hconjm hE).trans (Measure.prod_apply (hconjm hE))
   haveI : IsFiniteMeasure (μ.restrict F) := ⟨by
     rw [Measure.restrict_apply_univ]
     exact hFfin.lt_top⟩

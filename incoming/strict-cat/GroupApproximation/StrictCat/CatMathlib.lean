@@ -30,9 +30,9 @@ variable {B C D E : NUCat.{u}}
 @[ext] theorem hom_ext {f g : C ⟶ D} (h : ∀ x, NUCat.Hom.toFun f x = NUCat.Hom.toFun g x) : f = g :=
   NUCat.Hom.ext (funext h)
 
-@[simp] theorem cat_id_toFun (x : C.carrier) : NUCat.Hom.toFun (𝟙 C) x = x := rfl
+@[simp] theorem id_toFun (x : C.carrier) : NUCat.Hom.toFun (𝟙 C) x = x := rfl
 
-@[simp] theorem cat_comp_toFun (f : C ⟶ D) (g : D ⟶ E) (x : C.carrier) :
+@[simp] theorem comp_toFun (f : C ⟶ D) (g : D ⟶ E) (x : C.carrier) :
     NUCat.Hom.toFun (f ≫ g) x = NUCat.Hom.toFun g (NUCat.Hom.toFun f x) := rfl
 
 /-- Fibrant objects, as a property of objects. -/

@@ -1,3 +1,3 @@
-# taut-bfs, 2026-12-17T20:47Z: Couplings of lattices: uniqueness, couplings that aren't ergodic, rigidity, whole group
+# taut-bfs, 2026-12-17T20:58Z: Couplings of lattices: uniqueness, couplings that aren't ergodic, rigidity, whole group
 GroupApproximation.Taut.Couplings.Haar GroupApproximation.Taut.Couplings.uniquenessStatement GroupApproximation.Taut.Couplings.nonergodicStatement GroupApproximation.Taut.Couplings.rigidityStatement GroupApproximation.Taut.Couplings.wholeGroupStatement
 GroupApproximation.Taut.Couplings.ICC GroupApproximation.Taut.Couplings.stronglyICC_id_of_dynamics GroupApproximation.Taut.Couplings.stronglyICC_of_isLattice

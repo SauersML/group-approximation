@@ -100,14 +100,17 @@ theorem finite_preimage_of_isCompact (hι : Function.Injective ι) (hd : Discret
   have h3 := Measure.finite_const_le_meas_of_disjoint_iUnion m (pos_iff_ne_zero.2 hn) hAs hdis hfin
   have h4 : {l | m A ≤ m (As l)} = univ := eq_univ_of_forall fun l =>
     ((h.mp (1, (l : Λ))).measure_preimage hA.nullMeasurableSet).ge
-  have h5 : (univ : Set {l : Λ | ρ l ∈ C}).Finite := h4 ▸ h3
+  have h5 : (univ : Set {l : Λ | ρ l ∈ C}).Finite := by
+    rw [← h4]
+    exact h3
   haveI : Finite {l : Λ | ρ l ∈ C} := Set.finite_univ_iff.1 h5
   exact Set.toFinite _
 
 omit [Countable Λ] [SecondCountableTopology G] [MeasurableSpace G] [BorelSpace G] in
 /-- A homomorphism that maps only finitely many elements into each compact set has a discrete
 image. -/
-theorem discrete_range (hfin : ∀ C : Set G, IsCompact C → {l : Λ | ρ l ∈ C}.Finite) : DiscreteTopology ρ.range := by
+theorem discrete_range (hfin : ∀ C : Set G, IsCompact C → {l : Λ | ρ l ∈ C}.Finite) :
+    DiscreteTopology ρ.range := by
   obtain ⟨C, hC, hC1⟩ := WeaklyLocallyCompactSpace.exists_compact_mem_nhds (1 : G)
   have h1 : {x : ρ.range | (x : G) ∈ C}.Finite := by
     refine ((hfin C hC).image ρ.rangeRestrict).subset ?_
@@ -137,7 +140,7 @@ theorem isLattice_range {μ : Measure G} [μ.IsHaarMeasure] [μ.IsMulRightInvari
     finite_preimage_of_isCompact hι hΓ.discrete h hΨ he hC
   have hker : {l : Λ | ρ l = 1}.Finite := (hfin {1} isCompact_singleton).subset fun l hl => hl
   have hdisc : DiscreteTopology ρ.range := discrete_range hfin
-  refine ⟨(hker.subset fun l hl => ρ.mem_ker.1 hl : (ρ.ker : Set Λ).Finite).to_subtype, hdisc, ?_⟩
+  refine ⟨(hker.subset fun l hl => MonoidHom.mem_ker.1 hl : (ρ.ker : Set Λ).Finite).to_subtype, hdisc, ?_⟩
   haveI : Countable ρ.range := ρ.rangeRestrict_surjective.countable
   haveI := h.sigmaFinite
   obtain ⟨D, hDm, hD⟩ := exists_domain_of_discrete (j := ρ.range.subtype)

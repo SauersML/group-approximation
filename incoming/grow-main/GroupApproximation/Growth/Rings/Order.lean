@@ -79,6 +79,7 @@ theorem semi_le_semi (hR : R.Nonneg) {t : ℝ} (ht : 0 ≤ t) {f g : Ω → ℝ}
     (hg : R.Tame g) (h : ∀ x, f x ≤ g x) (x : Ω) : R.semi t f x ≤ R.semi t g x :=
   semi_le_semi_of_run hR ht hf hg fun _ ↦ h _
 
+omit [Fintype I] in
 theorem tame_const (c : ℝ) : R.Tame fun _ ↦ c :=
   tame_of_bounded (M := |c|) fun _ ↦ le_rfl
 
@@ -97,6 +98,7 @@ theorem abs_semi_le (hR : R.Nonneg) {t : ℝ} (ht : 0 ≤ t) {f : Ω → ℝ} {M
     (x : Ω) : |R.semi t f x| ≤ M :=
   abs_le.2 (semi_mem hR ht (fun y ↦ abs_le.1 (h y)) x)
 
+omit [Fintype I] in
 /-- **Order.**  The same rings keep the order of any two starts. -/
 theorem run_mono [Preorder Ω] (h : ∀ i, Monotone (R.move i)) (l : List I) :
     Monotone fun x ↦ R.run x l := by
@@ -111,6 +113,7 @@ theorem semi_mono [Preorder Ω] (hR : R.Nonneg) (h : ∀ i, Monotone (R.move i))
 
 /-! ### Symmetries -/
 
+omit [Fintype I] in
 theorem run_symm {σ : Ω → Ω} {e : I ≃ I} (h : ∀ i x, R.move (e i) (σ x) = σ (R.move i x))
     (l : List I) : ∀ x, R.run (σ x) (l.map e) = σ (R.run x l) := by
   induction l with

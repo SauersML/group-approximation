@@ -132,7 +132,8 @@ theorem hasFDerivAt_frac_boost_inv (p : Hyp K n) :
   have h5 := congrArg (fun A : V K n →L[ℝ] V K n => A v) h4
   simp only [add_apply, ContinuousLinearMap.comp_apply,
     ContinuousLinearMap.flip_apply, Function.comp_apply, h0, hdp, map_zero,
-    zero_apply, zero_add, map_smul, rmulB_apply, rmul_one] at h5
+    zero_apply, zero_add] at h5
+  rw [map_smul, rmulB_apply, rmul_one] at h5
   rw [smul_apply, add_apply, ← h5, smul_smul,
     mul_inv_cancel₀ hc0.ne', one_smul]
 

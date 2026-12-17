@@ -466,7 +466,7 @@ theorem mass_mul_ways (hN : 0 < N) (a b : ℝ) (x : Place N m) (h g : TidyFront 
   classical
   rw [ways_symm hN x g h]
   by_cases h1 : Front.SameOutside m x.1 h.1 g.1
-  · rw [mass, mass, Front.boxWeight_of_sameOutside hN x a b h1]
+  · rw [mass, mass, Front.boxWeight_of_sameOutside x a b h1]
   · have h2 : ways hN x h g = 0 := by
       rw [ways]
       refine Finset.sum_eq_zero fun σ _ ↦ ?_

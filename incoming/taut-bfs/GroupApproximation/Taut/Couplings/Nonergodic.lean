@@ -88,6 +88,7 @@ theorem exists_isTwisted {Γ G Ω : Type u} [Group Γ] [Countable Γ] [Group G] 
     ⟨measurable_quotAct hD hm hDm γ, map_quotAct hD h.mp hDm γ⟩
   obtain ⟨κ, _, hκ⟩ := exists_disintegration μ (orbitMap Γ : X → OrbitSpace Γ X)
   have hp : Measurable (orbitMap Γ : X → OrbitSpace Γ X) := measurable_orbitMap
+  have hsc : suspend Γ Γ μ = m := suspend_comap hD hDm h.mp
   -- the good components
   have hfin : ∀ᵐ b ∂μ.map (orbitMap Γ), suspend Γ Γ (κ b) Y < ∞ := by
     have h1 : ∀ b, suspend Γ Γ (κ b) Y =
@@ -95,8 +96,7 @@ theorem exists_isTwisted {Γ G Ω : Type u} [Group Γ] [Countable Γ] [Group G] 
       suspend_apply hm h.measY
     have h2 : ∫⁻ b, ∫⁻ x : X, ∑' c : Γ, Y.indicator (1 : Ω → ℝ≥0∞) (((1 : Γ), c) • (x : Ω)) ∂κ b
         ∂μ.map (orbitMap Γ) = m Y := by
-      rw [hκ.lintegral_eq hp (measurable_count hm h.measY), ← suspend_apply hm h.measY,
-        suspend_comap hD hDm h.mp]
+      rw [hκ.lintegral_eq hp (measurable_count hm h.measY), ← suspend_apply hm h.measY, hsc]
     have h3 : ∀ᵐ b ∂μ.map (orbitMap Γ), ∫⁻ x : X, ∑' c : Γ,
         Y.indicator (1 : Ω → ℝ≥0∞) (((1 : Γ), c) • (x : Ω)) ∂κ b < ∞ :=
       ae_lt_top (measurable_count hm h.measY).lintegral_kernel (by rw [h2]; exact h.finY)
@@ -123,13 +123,14 @@ theorem exists_isTwisted {Γ G Ω : Type u} [Group Γ] [Countable Γ] [Group G] 
     (fun L hL => measurableSet_isTwisted (S := X × Code) hD hm hDm (Kernel.prodMkRight Code θ)
       (F := fun z => L (z.1.2, z.2)) (hL.comp ((measurable_snd.comp measurable_fst).prodMk
         measurable_snd)))
-    (fun t ht f f' hf hf' h1 h2 => IsTwisted.ae_eq hD hICC hm hDm (hcoup _ ht) hf hf' h1 h2)
+    (fun t ht f f' hf hf' h1 h2 =>
+      IsTwisted.ae_eq hD hICC hm hDm (hcoup (orbitMap Γ t) ht) hf hf' h1 h2)
     (fun t ht => by
-      obtain ⟨Φ, hΦ⟩ := hT Ω (suspend Γ Γ (κ (orbitMap Γ t))) (hcoup _ ht)
-        (isErgodic_suspend hD hm (hg _ ht).2.1)
+      obtain ⟨Φ, hΦ⟩ := hT Ω (suspend Γ Γ (κ (orbitMap Γ t))) (hcoup (orbitMap Γ t) ht)
+        (isErgodic_suspend hD hm (hg (orbitMap Γ t) ht).2.1)
       have h1 := isTwisted_of_isTautening hD hm hΦ
       exact ⟨fun x => Φ x, hΦ.measurable.comp measurable_subtype_coe, h1,
-        fun f' _ he => h1.congr hD hm hDm (hg _ ht).1 he⟩)
+        fun f' _ he => h1.congr hD hm hDm (hg (orbitMap Γ t) ht).1 he⟩)
   have hT₀ : ∀ᵐ x ∂μ, x ∈ T₀ := by
     have h1 : ∀ᵐ b ∂μ.map (orbitMap Γ), b ∉ N := by
       rw [ae_iff]

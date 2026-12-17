@@ -33,6 +33,7 @@ theorem exists_disintegration [StandardBorelSpace X] [Nonempty X] (μ : Measure 
     [IsFiniteMeasure μ] (p : X → B) :
     ∃ κ : Kernel B X, IsMarkovKernel κ ∧ IsDisintegration μ p κ := by
   let ρ : Measure (B × X) := μ.map fun x => (p x, x)
+  haveI : IsFiniteMeasure ρ := inferInstanceAs (IsFiniteMeasure (μ.map fun x => (p x, x)))
   have h1 : ρ.fst = μ.map p := Measure.fst_map_prodMk measurable_id
   refine ⟨ρ.condKernel, inferInstance, ⟨?_⟩⟩
   rw [← h1]
@@ -151,7 +152,7 @@ theorem exists_factor [Countable Γ] {V : Type*} [MeasurableSpace V] [Measurable
       have h2 : w ((δ * γ) • y) = w y := h1 _
       have h3 : w (γ • y) = w y := h1 _
       rw [smul_smul, h2, h3]
-  have hinv' : ∀ x y : X, (MulAction.orbitRel Γ X) x y → w' x = w' y := by
+  have hinv' : ∀ x y : X, (MulAction.orbitRel Γ X).r x y → w' x = w' y := by
     intro x y hxy
     obtain ⟨γ, rfl⟩ : ∃ γ : Γ, γ • y = x := hxy
     change (if γ • y ∈ S then w (γ • y) else v₀) = if y ∈ S then w y else v₀
@@ -160,7 +161,10 @@ theorem exists_factor [Countable Γ] {V : Type*} [MeasurableSpace V] [Measurable
       exact hy γ
     · rw [if_neg hy, if_neg fun h => hy ((hSγ γ y).1 h)]
   refine ⟨Quotient.lift w' hinv', measurable_from_quotient.2 hw', ?_⟩
-  exact (ae_all_iff.2 hinv).mono fun x hx => if_pos hx
+  filter_upwards [ae_all_iff.2 hinv] with x hx
+  have hxS : x ∈ S := hx
+  change (if x ∈ S then w x else v₀) = w x
+  rw [if_pos hxS]
 
 end Orbits
 

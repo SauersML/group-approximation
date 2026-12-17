@@ -53,10 +53,10 @@ theorem exists_domain_of_model (hι : Function.Injective ι) (hΓ : IsLattice μ
   obtain ⟨D, hDm, hDfin, hD⟩ := exists_left_domain hι hΓ
   have hW : MeasurableSet {ω | (i' ω).1 ∈ D} := (measurable_fst.comp hi') hDm
   have hi'q : Measure.QuasiMeasurePreserving i' m (μ.prod ν) := by
-    refine ⟨hi', ?_⟩
-    rw [← hi.map_eq, Measure.map_map hi' hi.measurable]
     have h4 : (μ.prod ν).map (i' ∘ i) = (μ.prod ν).map id := Measure.map_congr h1
-    rw [h4, Measure.map_id]
+    have h5 : m.map i' = μ.prod ν := by
+      rw [← hi.map_eq, Measure.map_map hi' hi.measurable, h4, Measure.map_id]
+    exact ⟨hi', Measure.absolutelyContinuous_of_eq h5⟩
   have h5 : ∀ g : G, ∀ᵐ ω ∂m, i' (act g ω) = (g * (i' ω).1, (i' ω).2) := by
     intro g
     have h6 : ∀ᵐ p ∂μ.prod ν, i' (i (g * p.1, p.2)) = (g * p.1, p.2) :=
@@ -73,8 +73,8 @@ theorem exists_domain_of_model (hι : Function.Injective ι) (hΓ : IsLattice μ
     rw [← hi.measure_preimage hW.nullMeasurableSet, measure_congr h6, Measure.prod_prod]
     exact ENNReal.mul_ne_top hDfin (measure_ne_top ν univ)
   · filter_upwards [ae_all_iff.2 fun k : Γ => h5 (ι k)] with ω hω
-    have e : ∀ k : Γ, act (ι k) ω ∈ {ω | (i' ω).1 ∈ D} ↔ ι k * (i' ω).1 ∈ D := fun k => by
-      rw [mem_setOf_eq, hω k]
+    have e : ∀ k : Γ, act (ι k) ω ∈ {ω | (i' ω).1 ∈ D} ↔ ι k * (i' ω).1 ∈ D := fun k =>
+      iff_of_eq (congrArg (fun q : G × Y => q.1 ∈ D) (hω k))
     obtain ⟨k, hk, hu⟩ := hD (i' ω).1
     exact ⟨k, (e k).2 hk, fun k' hk' => hu k' ((e k').1 hk')⟩
 
@@ -95,8 +95,11 @@ theorem isCoupling_restrict {Γ : Type*} {G Ω : Type u} [Group Γ] [Countable �
     hι hΓ hi hi' h1 h2 h3
   obtain ⟨V, hV, hVfin, hVd⟩ := exists_domain_of_model (act := fun g ω => ((1 : G), g) • ω)
     hι hΓ hj hj' h1' h2' h3'
-  refine ⟨fun g => h.measurable_smul.comp measurable_prodMk_left, fun g => h.invariant _,
-    h.ne_zero, ⟨W, hW, hWfin, ?_⟩, ⟨V, hV, hVfin, ?_⟩⟩
+  have hM : ∀ g : Γ × Γ, Measurable fun ω : Ω => (ι g.1, ι g.2) • ω := fun g =>
+    h.measurable_smul.comp measurable_prodMk_left
+  have hI : ∀ g : Γ × Γ, m.map (fun ω : Ω => (ι g.1, ι g.2) • ω) = m := fun g =>
+    h.invariant (ι g.1, ι g.2)
+  refine ⟨hM, hI, h.ne_zero, ⟨W, hW, hWfin, ?_⟩, ⟨V, hV, hVfin, ?_⟩⟩
   · filter_upwards [hWd] with ω hω
     simpa only [hs, map_one] using hω
   · filter_upwards [hVd] with ω hω
@@ -150,8 +153,9 @@ theorem ae_moved_eq (hICC : StronglyICC ι)
           group
         have e3 : ∀ (a b : Γ) (x : G), ι (a * b) * x = ι a * (ι b * x) := fun a b x => by
           rw [map_mul, mul_assoc]
-        exact Prod.ext e1 (Prod.ext (Prod.ext (e2 _ _ _ _ _) (e3 _ _ _))
-          (Prod.ext (e2 _ _ _ _ _) (e3 _ _ _))) }
+        exact Prod.ext e1 (Prod.ext
+          (Prod.ext (e2 k.2.1.1 k'.2.1.1 k.1 k'.1 z.2.1.1) (e3 k.2.1.2 k'.2.1.2 z.2.1.2))
+          (Prod.ext (e2 k.2.2.1 k'.2.2.1 k.1 k'.1 z.2.2.1) (e3 k.2.2.2 k'.2.2.2 z.2.2.2))) }
   have hFm : Measurable (moved Φ : Ω × (G × G) → G) :=
     ((measurable_fst.comp measurable_snd).inv.mul
       (hΦ.comp (hsm.comp (measurable_snd.prodMk measurable_fst)))).mul
@@ -175,7 +179,7 @@ theorem ae_moved_eq (hICC : StronglyICC ι)
     intro c a b
     filter_upwards [hsq.ae (hΦe a b)] with p hp
     have e : (ι a * p.2.1 * (ι c)⁻¹, ι b * p.2.2) * (ι c, (1 : G)) = (ι a, ι b) * p.2 :=
-      Prod.ext (inv_mul_cancel_right _ _) (mul_one _)
+      Prod.ext (inv_mul_cancel_right (ι a * p.2.1) (ι c)) (mul_one (ι b * p.2.2))
     rw [moved_smul, e]
     change ι c * ((ι a * p.2.1)⁻¹ * Φ (((ι a, ι b) * p.2) • p.1) * (ι b * p.2.2)) * (1 : G)⁻¹ =
       ι c * (p.2.1⁻¹ * Φ (p.2 • p.1) * p.2.2)
@@ -251,11 +255,13 @@ theorem ae_moved_eq (hICC : StronglyICC ι)
       have e : ∀ x : G × G, moved Φ (((1 : G), ι c) • z.1, (x.1, x.2 * (ι c)⁻¹)) =
           moved Φ (z.1, x) * (ι c)⁻¹ := fun x => by
         have e' : (x.1, x.2 * (ι c)⁻¹) * ((1 : G), ι c) = x :=
-          Prod.ext (mul_one _) (inv_mul_cancel_right _ _)
-        rw [moved_smul, e', one_mul]
+          Prod.ext (mul_one x.1) (inv_mul_cancel_right x.2 (ι c))
+        rw [moved_smul, e']
+        change (1 : G) * moved Φ (z.1, x) * (ι c)⁻¹ = _
+        rw [one_mul]
       change (moved Φ (((1 : G), ι c) • z.1, (z.2.1.1, z.2.1.2 * (ι c)⁻¹)))⁻¹ *
         moved Φ (((1 : G), ι c) • z.1, (z.2.2.1, z.2.2.2 * (ι c)⁻¹)) = _
-      rw [e, e, mul_inv_rev, inv_inv]
+      rw [e z.2.1, e z.2.2, mul_inv_rev, inv_inv]
       simp only [mul_assoc]
   filter_upwards [key] with z hz
   exact inv_mul_eq_one.1 hz
@@ -286,8 +292,9 @@ theorem exists_equivariant (hICC : StronglyICC ι) (hμ0 : μ ≠ 0)
       (measurePreserving_prodAssoc m (μ.prod μ) (μ.prod μ)).quasiMeasurePreserving.ae h1
     exact Measure.measurePreserving_swap.quasiMeasurePreserving.ae h3
   obtain ⟨g₀, hg₀⟩ := (Measure.ae_ae_of_ae_prod h2).exists
-  have h4 : ∀ᵐ ω ∂m, ∀ᵐ g ∂μ.prod μ, moved Φ (ω, g) = moved Φ (ω, g₀) :=
-    Measure.ae_ae_of_ae_prod hg₀
+  have h4 : ∀ᵐ ω ∂m, ∀ᵐ g ∂μ.prod μ, moved Φ (ω, g) = moved Φ (ω, g₀) := by
+    have h5 := Measure.ae_ae_of_ae_prod hg₀
+    exact h5
   refine ⟨fun ω => moved Φ (ω, g₀), ?_, fun a b => ?_⟩
   · exact (measurable_const.mul (hΦ.comp (hmp g₀).measurable)).mul measurable_const
   · filter_upwards [h4, (hmp (a, b)).quasiMeasurePreserving.ae h4] with ω e1 e2
@@ -297,7 +304,8 @@ theorem exists_equivariant (hICC : StronglyICC ι) (hμ0 : μ ≠ 0)
     have u1' : moved Φ (ω, g * (a, b)) = moved Φ (ω, g₀) := u1
     have u2' : moved Φ ((a, b) • ω, g) = moved Φ ((a, b) • ω, g₀) := u2
     change moved Φ ((a, b) • ω, g₀) = a * moved Φ (ω, g₀) * b⁻¹
-    rw [← u2', moved_smul, u1']
+    exact u2'.symm.trans ((moved_smul Φ (a, b) ω g).trans
+      (congrArg (fun x : G => a * x * b⁻¹) u1'))
 
 end Extension
 
@@ -320,7 +328,7 @@ theorem wholeGroupStatement : WholeGroupStatement := by
   have hμ0 : μ ≠ 0 := by
     intro h0
     have h4 : μ univ ≠ 0 := (isOpen_univ.measure_pos μ univ_nonempty).ne'
-    exact h4 (by rw [h0]; simp)
+    exact h4 (Measure.measure_univ_eq_zero.2 h0)
   exact exists_equivariant hICC hμ0 h.measurable_smul h.invariant hDm hDfin hD hW hWfin hWd
     hΦ.measurable hΦ.equivariant
 

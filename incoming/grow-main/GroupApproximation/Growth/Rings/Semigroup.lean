@@ -213,7 +213,7 @@ theorem hasSum_semi {f : Ω → ℝ} (hf : R.Tame f) (t : ℝ) (x : Ω) :
 
 /-! ### Tame functions stay tame -/
 
-theorem abs_gen_pow_le {f : Ω → ℝ} {x : Ω} {C B : ℝ} (hB : 0 ≤ B)
+theorem abs_gen_pow_le {f : Ω → ℝ} {x : Ω} {C B : ℝ}
     (h : ∀ l : List I, |f (R.run x l)| ≤ C * B ^ l.length) (n : ℕ) :
     ∀ l : List I, |(R.gen ^ n) f (R.run x l)| ≤ C * (R.absTotal * (B + 1)) ^ n * B ^ l.length := by
   induction n with
@@ -246,16 +246,16 @@ theorem Tame.gen_pow {f : Ω → ℝ} (hf : R.Tame f) (n : ℕ) : R.Tame ((R.gen
   intro x
   obtain ⟨C, B, hC, hB, h⟩ := hf x
   have h0 := R.absTotal_nonneg
-  exact ⟨C * (R.absTotal * (B + 1)) ^ n, B, by positivity, hB, abs_gen_pow_le hB h n⟩
+  exact ⟨C * (R.absTotal * (B + 1)) ^ n, B, by positivity, hB, abs_gen_pow_le h n⟩
 
 theorem Tame.gen {f : Ω → ℝ} (hf : R.Tame f) : R.Tame (R.gen f) := by
   have h := hf.gen_pow 1
   rwa [pow_one] at h
 
-theorem abs_gen_pow_le_nil {f : Ω → ℝ} {x : Ω} {C B : ℝ} (hB : 0 ≤ B)
+theorem abs_gen_pow_le_nil {f : Ω → ℝ} {x : Ω} {C B : ℝ}
     (h : ∀ l : List I, |f (R.run x l)| ≤ C * B ^ l.length) (n : ℕ) :
     |(R.gen ^ n) f x| ≤ C * (R.absTotal * (B + 1)) ^ n := by
-  have h1 := abs_gen_pow_le hB h n []
+  have h1 := abs_gen_pow_le h n []
   rwa [List.length_nil, pow_zero, mul_one] at h1
 
 theorem Tame.semi {f : Ω → ℝ} (hf : R.Tame f) (t : ℝ) : R.Tame (R.semi t f) := by
@@ -264,7 +264,7 @@ theorem Tame.semi {f : Ω → ℝ} (hf : R.Tame f) (t : ℝ) : R.Tame (R.semi t 
   obtain ⟨D, hD⟩ : ∃ D, D = R.absTotal * (B + 1) := ⟨_, rfl⟩
   refine ⟨C * Real.exp (|t| * D), B, by positivity, hB, fun l ↦ ?_⟩
   have h1 : ∀ n, |(R.gen ^ n) f (R.run x l)| ≤ C * B ^ l.length * D ^ n := fun n ↦ by
-    refine (abs_gen_pow_le hB h n l).trans (le_of_eq ?_)
+    refine (abs_gen_pow_le h n l).trans (le_of_eq ?_)
     rw [hD]
     ring
   have h2 := tsum_of_norm_bounded ((hasSum_exp (|t| * D)).mul_left (C * B ^ l.length))
@@ -319,7 +319,7 @@ theorem semi_add {f : Ω → ℝ} (hf : R.Tame f) (s t : ℝ) :
   funext x
   obtain ⟨C, B, hC, hB, h⟩ := hf x
   have hD : 0 ≤ R.absTotal * (B + 1) := mul_nonneg R.absTotal_nonneg (by positivity)
-  have h1 := hasSum_double hD (abs_gen_pow_le_nil hB h) s t
+  have h1 := hasSum_double hD (abs_gen_pow_le_nil h) s t
   rw [(hasSum_semi hf (s + t) x).tsum_eq] at h1
   have h2 := h1.prod_fiberwise (g := fun n : ℕ ↦ s ^ n / (n ! : ℝ) * R.semi t ((R.gen ^ n) f) x)
     fun n ↦ by
@@ -335,8 +335,8 @@ theorem semi_add {f : Ω → ℝ} (hf : R.Tame f) (s t : ℝ) :
 /-- **The derivative in the time.** -/
 theorem hasDerivAt_semi {f : Ω → ℝ} (hf : R.Tame f) (t : ℝ) (x : Ω) :
     HasDerivAt (fun s ↦ R.semi s f x) (R.semi t (R.gen f) x) t := by
-  obtain ⟨C, B, _, hB, h⟩ := hf x
-  have h1 := hasDerivAt_expSeries (abs_gen_pow_le_nil hB h) t
+  obtain ⟨C, B, _, _, h⟩ := hf x
+  have h1 := hasDerivAt_expSeries (abs_gen_pow_le_nil h) t
   have e1 : (fun s : ℝ ↦ ∑' n : ℕ, s ^ n / (n ! : ℝ) * (R.gen ^ n) f x) = fun s ↦ R.semi s f x :=
     funext fun s ↦ (hasSum_semi hf s x).tsum_eq
   have e2 : ∑' n : ℕ, t ^ n / (n ! : ℝ) * (R.gen ^ (n + 1)) f x = R.semi t (R.gen f) x := by

@@ -37,8 +37,7 @@ theorem tsum_indicator_smul (hD : ∀ ω : Ω, ∃! b : B, ((1 : A), b) • ω �
   refine Eq.trans (tsum_congr fun b => ?_)
     (((Equiv.mulLeft c).trans (Equiv.mulRight (toDom hD ((a, (1 : B)) • ω))⁻¹)).tsum_eq
       fun b : B => E.indicator (1 : Ω → ℝ≥0∞) (((1 : A), b) • (rep hD ((a, (1 : B)) • ω) : Ω)))
-  rw [h b]
-  rfl
+  exact congrArg (E.indicator (1 : Ω → ℝ≥0∞)) (h b)
 
 variable [MeasurableSpace Ω]
 
@@ -236,7 +235,7 @@ theorem measurable_extend (hm : ∀ g : Γ × Γ, Measurable fun ω : Ω => g �
   measurable_comp_toDom hD hm hDm (F := fun q ω => f (rep hD ω) * ι q) fun q =>
     (hf.comp (measurable_rep hD hm hDm)).mul measurable_const
 
-variable [MeasurableInv G] [MeasurableEq G]
+variable [MeasurableEq G]
 
 theorem isTautening_extend (hm : ∀ g : Γ × Γ, Measurable fun ω : Ω => g • ω)
     (hDm : MeasurableSet D) {f : D → G} (hf : Measurable f) (h : IsTwisted ι hD ν f) :
@@ -251,6 +250,8 @@ theorem isTautening_extend (hm : ∀ g : Γ × Γ, Measurable fun ω : Ω => g �
     rw [extend, rep_smul_right, toDom_smul_right, rep_coe, toDom_coe, one_mul, map_inv]
   rw [e1, e2, extend, rep_smul_right, toDom_smul_right, hx, map_mul, map_inv, map_mul]
   group
+
+variable [MeasurableInv G]
 
 /-- Two solutions on `D` agree almost everywhere. -/
 theorem IsTwisted.ae_eq (hICC : StronglyICC ι) (hm : ∀ g : Γ × Γ, Measurable fun ω : Ω => g • ω)

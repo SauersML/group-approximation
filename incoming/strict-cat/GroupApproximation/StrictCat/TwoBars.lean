@@ -1,9 +1,9 @@
 /-
 Two crossing bars in a strict infinity-category: `A | B = B | A`.
 
-The definition is S. Henry, arXiv:1711.00744, Definition 1.1.1 (R. Street's one-sorted
-definition), and A.5 for the non-unital ones, axiom by axiom and in the same order.
-No library is used.
+The definition, `InfCat` in `Cat.lean`, is S. Henry, arXiv:1711.00744, Definition 1.1.1 (R. Street's
+one-sorted definition), and A.5 for the ones without identities, axiom by axiom and in the same
+order. No library is used.
 
 The diagram and its loop of interchange laws are in print: Zhenyu Sun, *Counterexamples to
 homotopical pasting for positive polygraphs*, Zenodo 25218849, 15 December 2026, Theorem 1.2 and
@@ -13,60 +13,17 @@ due to S. Forest and S. Mimram (LICS 2019; Forest, arXiv:1903.00282, section 1.4
 What this file does NOT show: that the loop is a Whitehead product in a space, or anything about
 Henry's Conjecture 6.4.1 (arXiv:1807.02627). It contains only what the strict laws give.
 -/
+import GroupApproximation.StrictCat.Cat
 
-namespace TwoBars
+set_option autoImplicit false
+
+namespace Simpson
 
 universe u
-
-/-- Henry, 1711.00744, Definition 1.1.1. `src k`, `tgt k` are `pi_k^-`, `pi_k^+`, and
-`comp n x y h` is `x #_n y`, which exists exactly if `pi_n^+ x = pi_n^- y`. -/
-structure InfCat (X : Type u) where
-  src : Nat → X → X
-  tgt : Nat → X → X
-  /-- axiom 1 -/
-  comp : (n : Nat) → (x y : X) → tgt n x = src n y → X
-  /-- axiom 2 -/
-  exists_dim : ∀ x, ∃ n, src n x = x ∧ tgt n x = x
-  /-- axiom 3, `n < m` -/
-  src_src_lt : ∀ {n m} x, n < m → src n (src m x) = src n x
-  src_tgt_lt : ∀ {n m} x, n < m → src n (tgt m x) = src n x
-  tgt_src_lt : ∀ {n m} x, n < m → tgt n (src m x) = tgt n x
-  tgt_tgt_lt : ∀ {n m} x, n < m → tgt n (tgt m x) = tgt n x
-  /-- axiom 3, `n ≥ m` -/
-  src_src_ge : ∀ {n m} x, m ≤ n → src n (src m x) = src m x
-  src_tgt_ge : ∀ {n m} x, m ≤ n → src n (tgt m x) = tgt m x
-  tgt_src_ge : ∀ {n m} x, m ≤ n → tgt n (src m x) = src m x
-  tgt_tgt_ge : ∀ {n m} x, m ≤ n → tgt n (tgt m x) = tgt m x
-  /-- axiom 4 -/
-  src_comp_self : ∀ n x (h : tgt n (src n x) = src n x), comp n (src n x) x h = x
-  comp_tgt_self : ∀ n x (h : tgt n x = src n (tgt n x)), comp n x (tgt n x) h = x
-  /-- axiom 5 -/
-  src_comp : ∀ n x y h, src n (comp n x y h) = src n x
-  tgt_comp : ∀ n x y h, tgt n (comp n x y h) = tgt n y
-  src_comp_gt : ∀ {n k} x y h, n < k → ∃ h', src k (comp n x y h) = comp n (src k x) (src k y) h'
-  tgt_comp_gt : ∀ {n k} x y h, n < k → ∃ h', tgt k (comp n x y h) = comp n (tgt k x) (tgt k y) h'
-  /-- axiom 6: if one side is defined, so is the other, and they are equal -/
-  assoc : ∀ n x y z h₁ h₂, ∃ h₃ h₄, comp n x (comp n y z h₁) h₂ = comp n (comp n x y h₃) z h₄
-  assoc' : ∀ n x y z h₃ h₄, ∃ h₁ h₂, comp n (comp n x y h₃) z h₄ = comp n x (comp n y z h₁) h₂
-  /-- axiom 7: if the left side is defined, so is the right, and they are equal -/
-  interchange : ∀ {k n} x y z w h₁ h₂ h₃, k < n → ∃ h₄ h₅ h₆,
-    comp k (comp n x y h₁) (comp n z w h₂) h₃ = comp n (comp k x z h₄) (comp k y w h₅) h₆
 
 namespace InfCat
 
 variable {X : Type u} (C : InfCat X)
-
-/-- `x` is an arrow of dimension at most `n` (Henry's "n-arrow"). -/
-def IsArrow (n : Nat) (x : X) : Prop := C.src n x = x
-
-/-- `x` has dimension exactly `n`. -/
-def HasDim (n : Nat) (x : X) : Prop := C.IsArrow n x ∧ ∀ m, m < n → ¬ C.IsArrow m x
-
-/-- Henry, 1711.00744, A.5: the two additional axioms of a non-unital infinity-category. -/
-structure NonUnital : Prop where
-  src_dim : ∀ n m x, C.HasDim m x → n < m → C.HasDim n (C.src n x)
-  tgt_dim : ∀ n m x, C.HasDim m x → n < m → C.HasDim n (C.tgt n x)
-  comp_dim : ∀ k n m x y h, C.HasDim n x → C.HasDim m y → C.HasDim (max n m) (C.comp k x y h)
 
 /-- The composite as a relation: `z` is `x #_n y`. All calculations are done with it. -/
 def Is (n : Nat) (x y z : X) : Prop := ∃ h, C.comp n x y h = z
@@ -636,4 +593,4 @@ theorem oneEach_bars :
 #print axioms oneEach_nonUnital
 #print axioms oneEach_bars
 
-end TwoBars
+end Simpson

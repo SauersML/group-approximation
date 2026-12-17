@@ -60,7 +60,7 @@ theorem exists_strictCoupling_of_lattices {A B G : Type*} [Group A] [Countable A
   refine ⟨act, D⁻¹, X, fun k => (hmp k).measurable, fun k => (hmp k).map_eq, fun h0 => ?_,
     hDm.inv, measure_inv_ne_top hDfin, fun g => ?_, hXm, hXfin, fun g => ?_⟩
   · have h1 : μ univ ≠ 0 := (isOpen_univ.measure_pos μ univ_nonempty).ne'
-    exact h1 (by rw [h0]; simp)
+    exact h1 (Measure.measure_univ_eq_zero.2 h0)
   · have e : ∀ a : A, (ι a * g * (j 1)⁻¹)⁻¹ = g⁻¹ * (ι a)⁻¹ := fun a => by
       rw [map_one, inv_one, mul_one, mul_inv_rev]
     obtain ⟨a, ha, hu⟩ := hD g⁻¹

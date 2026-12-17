@@ -79,9 +79,8 @@ theorem ae_setIntegral_eq_zero [MeasurableSpace.CountablyGenerated X]
       ae_invariant hμ h] with b h1 h2 h3 h4
     have e : (Lp.compMeasurePreserving (fun x : X => γ • x) (hμ γ) f - f : Lp ℝ 2 μ) =ᵐ[κ b]
         fun x => f (γ • x) - f x := by
-      filter_upwards [h1, h2] with x a b
-      rw [a, Pi.sub_apply, b]
-      rfl
+      filter_upwards [h1, h2] with x u w
+      exact u.trans (congrArg (fun y : ℝ => y - f x) w)
     have hmp : MeasurePreserving (fun x : X => γ • x) (κ b) (κ b) := ⟨(hμ γ).measurable, h4 γ⟩
     have h5 : Integrable (fun x => f (γ • x)) (κ b) := hmp.integrable_comp_of_integrable h3
     refine ⟨(h5.sub h3).congr e.symm, fun S hS hSi => ?_⟩
@@ -92,17 +91,20 @@ theorem ae_setIntegral_eq_zero [MeasurableSpace.CountablyGenerated X]
       exact h7.symm
     rw [integral_congr_ae (ae_restrict_of_ae e), integral_sub h5.restrict h3.restrict, h6, sub_self]
   · filter_upwards [h.ae hp (Lp.coeFn_zero ℝ 2 μ)] with b h1
-    refine ⟨(integrable_zero X ℝ (κ b)).congr h1.symm, fun S _ _ => ?_⟩
+    have h1' : ((0 : Lp ℝ 2 μ) : X → ℝ) =ᵐ[κ b] fun _ => (0 : ℝ) := h1
+    refine ⟨(integrable_const (0 : ℝ)).congr h1'.symm, fun S _ _ => ?_⟩
     exact integral_eq_zero_of_ae (ae_restrict_of_ae h1)
   · intro v w _ _ hv hw
     filter_upwards [hv, hw, h.ae hp (Lp.coeFn_add v w)] with b h1 h2 h3
-    refine ⟨(h1.1.add h2.1).congr h3.symm, fun S hS hSi => ?_⟩
+    have h3' : ((v + w : Lp ℝ 2 μ) : X → ℝ) =ᵐ[κ b] (v : X → ℝ) + (w : X → ℝ) := h3
+    refine ⟨(h1.1.add h2.1).congr h3'.symm, fun S hS hSi => ?_⟩
     have h4 : ∫ x in S, (v + w : Lp ℝ 2 μ) x ∂κ b = ∫ x in S, (v x + w x) ∂κ b :=
       integral_congr_ae (ae_restrict_of_ae h3)
     rw [h4, integral_add h1.1.restrict h2.1.restrict, h1.2 S hS hSi, h2.2 S hS hSi, add_zero]
   · intro c v _ hv
     filter_upwards [hv, h.ae hp (Lp.coeFn_smul c v)] with b h1 h2
-    refine ⟨(h1.1.const_mul c).congr h2.symm, fun S hS hSi => ?_⟩
+    have h2' : ((c • v : Lp ℝ 2 μ) : X → ℝ) =ᵐ[κ b] fun x => c * v x := h2
+    refine ⟨(h1.1.const_mul c).congr h2'.symm, fun S hS hSi => ?_⟩
     have h4 : ∫ x in S, (c • v : Lp ℝ 2 μ) x ∂κ b = ∫ x in S, c * v x ∂κ b :=
       integral_congr_ae (ae_restrict_of_ae h2)
     rw [h4, integral_const_mul, h1.2 S hS hSi, mul_zero]
@@ -115,10 +117,11 @@ omit [Countable Γ] in
 theorem memLp_deviation {A : Set X} (hA : MeasurableSet A) : MemLp (deviation κ A) 2 μ := by
   have hφ : Measurable fun x : X => (κ (orbitMap Γ x)).real A :=
     (κ.measurable_coe hA).ennreal_toReal.comp measurable_orbitMap
-  refine (memLp_indicator_const 2 hA (1 : ℝ) (Or.inr (measure_ne_top μ A))).sub
-    (MemLp.of_bound hφ.aestronglyMeasurable 1 (Filter.Eventually.of_forall fun x => ?_))
-  rw [Real.norm_of_nonneg measureReal_nonneg]
-  exact measureReal_le_one
+  have h1 : MemLp (fun x : X => (κ (orbitMap Γ x)).real A) 2 μ := by
+    refine MemLp.of_bound hφ.aestronglyMeasurable 1 (Filter.Eventually.of_forall fun x => ?_)
+    rw [Real.norm_of_nonneg measureReal_nonneg]
+    exact measureReal_le_one
+  exact (memLp_indicator_const 2 hA (1 : ℝ) (Or.inr (measure_ne_top μ A))).sub h1
 
 /-- The deviation is orthogonal to every invariant function. -/
 theorem inner_deviation_eq_zero (h : IsDisintegration μ (orbitMap Γ) κ)
@@ -206,9 +209,10 @@ theorem ae_independent [MeasurableSpace.CountablyGenerated X]
     have hI : ∫⁻ b, ⨅ n, ∫⁻ x, ‖a x - v n x‖ₑ ∂κ b ∂μ.map (orbitMap Γ) = 0 := by
       by_contra hne
       obtain ⟨n, hn⟩ := ENNReal.exists_inv_nat_lt hne
-      refine absurd (le_trans (lintegral_mono fun b => iInf_le _ n) ?_) (not_le.2 hn)
-      rw [h.lintegral_eq hp (hmeas n)]
-      exact hvn n
+      have h2 : ∫⁻ b, ⨅ n, ∫⁻ x, ‖a x - v n x‖ₑ ∂κ b ∂μ.map (orbitMap Γ) ≤
+          ∫⁻ b, ∫⁻ x, ‖a x - v n x‖ₑ ∂κ b ∂μ.map (orbitMap Γ) :=
+        lintegral_mono fun b => iInf_le (fun n => ∫⁻ x, ‖a x - v n x‖ₑ ∂κ b) n
+      exact not_le.2 hn (h2.trans ((h.lintegral_eq hp (hmeas n)).le.trans (hvn n)))
     exact (lintegral_eq_zero_iff (Measurable.iInf fun n => (hmeas n).lintegral_kernel)).1 hI
   filter_upwards [h1, ae_all_iff.2 fun n => ae_setIntegral_eq_zero hμ h (hv n),
     h.ae hp (memLp_deviation (μ := μ) (κ := κ) hA).coeFn_toLp,
