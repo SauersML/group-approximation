@@ -21,6 +21,7 @@ Each page says itself whether somebody other than its author has read the proof.
 
 **Shorter proofs of the hotel theorem.**
 
+- `gem-cheap-copies-and-a-hidden-switch`: **the theorem without the hotel**: three properties of a group that finite matrices cannot have together, namely rooms, cheap copies in all rooms, and a switch that is hidden from all rooms but one.
 - `gem-each-matrix-family-has-a-later-quieter-child`: every family of matrices has a child that is quieter and later. With Brouwer's theorem this is a complete argument, by the route `gem-list-that-is-its-own-child`.
 - `gem-hotel-proof-where-a-child-beats-its-parents`: a second half of the proof without the minimax theorem and without Brouwer: some family is not clearly beaten, and then its child beats it.
 - `gem-hotel-proof-with-a-fixed-point`: the older proof with Brouwer in place of the minimax theorem.
@@ -53,6 +54,8 @@ Each page says itself whether somebody other than its author has read the proof.
 
 - `gem-two-sofic-groups-with-most-of-the-hotel`: **two test groups**: they are sofic and have most of the hotel. A new argument must fail on both.
 - `gem-hotel-with-endless-staff-has-exact-finite-models`: without "finitely many programs" there are exact finite models.
+- `gem-six-programs-run-the-hotel`: six programs are enough, because a mirror can be a check at the same time.
+- `gem-endless-deck-is-invisible`: **a group that everybody knows**: if some countable group cannot be imitated in some kind of finite world, then nothing at all of the group of all permutations of an endless deck is seen there.
 - `gem-hotel-programs-must-be-non-amenable`: the programs and switches cannot generate an amenable group.
 - `gem-one-parent-or-no-labels-is-not-enough`: generations, two parents and four patterns are each needed in the fair comparison.
 - `gem-no-ranking-of-lists-can-replace-the-game`: lists can climb step by step and be back at the start. So no single number can replace the game.
