@@ -13,6 +13,11 @@ off itself, then one element of `J` moves all of them off themselves (`exists_mo
 The proof is an induction on the number of intervals.  Let `k` move the last one down, and let `j`
 move the others, each enlarged by its image under `k`.  Then `j k` or `j⁻¹ k` moves all of them.
 
+For groups of homeomorphisms of an interval this is Lemma 3.9 of C. Bleak, M. Kassabov and F.
+Matucci, *Structure theorems for groups of homeomorphisms of the circle*, Internat. J. Algebra
+Comput. 21 (2011), 1007–1036, arXiv:0910.0218.  The proof here is a different one and works on every
+totally ordered set.
+
 If `X` is complete and `[u, v]` contains no common fixed point of `J`, then some element of `J`
 moves it off itself (`exists_smul_lt`): otherwise the infimum of the orbit of `v` is such a point.
 -/

@@ -1,2 +1,0 @@
-# left-order-law, 2026-12-16 22:44: left-orderable groups with a law: right-orderable n-Engel groups are locally indicable
-GroupApproximation.LeftOrderLaw.Engel GroupApproximation.LeftOrderLaw.IsEngel.satisfiesLaw GroupApproximation.LeftOrderLaw.exists_surjective_int_of_engel
