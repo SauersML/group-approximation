@@ -74,9 +74,9 @@ than `ε`. One of the copies is calmer than `H`.
 
 ## What this builds on
 
-**The question** was in print before the 16th issue. R. I. Grigorchuk, *Solved and unsolved problems around one group* (2005),
-Problem 3.3, asks: "Is every contracting self-similar group amenable?" Grigorchuk and Z. Šunić (*Self-similarity and branching
-in group theory*, 2007, Problem 23) ask it again and attribute it to Nekrashevych, with the book *Self-similar groups* of 2005.
+**The question** was in print before the 16th issue. R. I. Grigorchuk, *Solved and unsolved problems around one group*
+([2005](https://doi.org/10.1007/3-7643-7447-0_5)), Problem 3.3, asks: "Is every contracting self-similar group amenable?" Grigorchuk and Z. Šunić (*Self-similarity and branching in
+group theory*, [2007](https://doi.org/10.1017/cbo9780511721212.003), Problem 23) ask it again and attribute it to Nekrashevych, with the book *Self-similar groups* of 2005.
 Bartholdi ([2011](https://arxiv.org/abs/1107.5339)) and Bartholdi and P. V. Silva ([2010](https://arxiv.org/abs/1012.1531))
 report it as a conjecture of Nekrashevych that all contracting groups are amenable. It was printed again by Nekrashevych (2008),
 by Bartholdi, Kaimanovich and Nekrashevych (2008), in Bartholdi's survey ([2017](https://arxiv.org/abs/1705.04091), Problem
