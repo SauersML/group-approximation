@@ -9,7 +9,8 @@ composition is addition (`oneObject A`).
 * It is complete if and only if `0` is the only invertible element of `A` (`isWeakEq_completeMap_oneObject_iff`).
   So it is complete for `ℕ`, but not for `ℤ`, where the arrow `1` is invertible and not an identity.
 
-So completeness is not an empty condition, and `invertibles` contains exactly the invertible arrows.
+So completeness is not an empty condition. In this example `invertibles` contains exactly the invertible arrows
+(`mem_invertibles_oneObject_iff`). No example here shows that the Segal condition excludes anything.
 -/
 
 set_option autoImplicit false

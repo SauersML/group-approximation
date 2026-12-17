@@ -4,9 +4,10 @@ import GroupApproximation.Cobordism.CheckDualizable
 /-!
 # Checks of the bordisms, and the case n = 1 with values in a commutative monoid
 
-The main result `range_evalPoint_le` is the first half of the cobordism hypothesis in dimension 1 for targets that
-are commutative monoids: the value of a symmetric monoidal functor `Bord 1 → A` at the framed point is fully
-dualizable, that is, invertible.
+The main result `range_evalPoint_le` is the first of the two claims of `CobordismHypothesis 1`, for targets that are
+commutative monoids: the value of a symmetric monoidal functor `Bord 1 → A` at the framed point is fully
+dualizable, that is, invertible. The second claim, that evaluation is a weak equivalence, is not shown, not even
+for these targets.
 
 The proof uses the geometry. The parabola `x = -v²` with cut points `-1` and `1` is a bordism from two points with
 opposite framings to the empty manifold (`par`). Three families over the affine 1-simplex
@@ -14,8 +15,8 @@ opposite framings to the empty manifold (`par`). Three families over the affine 
 * move its vertex to infinity, which leaves the two lines `v = 1` and `v = -1` (`bend`),
 * move the line `v = -1` to the standard point (`slide`).
 
-If the definition of `Bord` had no bent curves, or if framings, cut points or parts were treated wrongly, this
-proof would break.
+The proof would break if `Bord` had too few bordisms, for example no bent curves, or reindexed them wrongly. It does
+not notice if `Bord` has too many, for example if a condition on framings or cut points were missing.
 -/
 
 set_option autoImplicit false
@@ -820,7 +821,7 @@ lemma idx_eq_cell : idx 1 0 = cell 1 0 := rfl
 
 variable (A)
 
-/-- **The first half of the cobordism hypothesis in dimension 1 for commutative monoids**: evaluation at the point has
+/-- **The first of the two claims of `CobordismHypothesis 1`, for commutative monoids**: evaluation at the point has
 values in the fully dualizable objects. -/
 theorem range_evalPoint_le :
     SSet.Subcomplex.range (evalPoint (ofMonoid A 1)) ≤ fullyDualizable (ofMonoid A 1).X := by

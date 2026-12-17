@@ -7,6 +7,10 @@ import GroupApproximation.Cobordism.InfCat
   `IsWeakEq` if and only if it is bijective (`isWeakEq_discrete_iff`).
 * Every commutative monoid is a symmetric monoidal (∞,n)-category for every `n` (`ofMonoid`), and there
   the tensor product, read off from the simplicial circle, is the addition (`tensor_ofMonoid`).
+
+What is not tested: every weak equivalence shown in the check files is bijective in each degree, and every map
+shown not to be one is a map of discrete sets. So nothing here tests homotopies. The example `ofMonoid` shows that
+the conditions can be met together; it does not show that `segal`, `complete`, `globular` or `line` exclude anything.
 -/
 
 set_option autoImplicit false
@@ -275,7 +279,8 @@ def ofMonoid (n : ℕ) : SymMonInfCat.{u} n where
     bijective_of_eq_self _ fun x => sumMap_some x
 
 /-- **Check of `circle`**: in the category with one object given by a commutative monoid the composite of
-two arrows, that is, the inner face of a 2-simplex, is the sum. -/
+two arrows, that is, the inner face of a 2-simplex, is the sum. The map is written out here with `sumMap` and
+`cutMap`; by definition it is the one that `ofMonoid` and `circle` give. -/
 theorem tensor_ofMonoid (x : Fin 2 → A) :
     sumMap (cutMap (SimplexCategory.Hom.toOrderHom (SimplexCategory.δ (1 : Fin 3)))) x =
       fun _ : Fin 1 => x 0 + x 1 := by

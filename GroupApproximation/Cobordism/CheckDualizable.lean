@@ -9,7 +9,8 @@ and only if it has an inverse (`isFullyDualizable_ofMonoid_iff`). So in `ℕ` on
 `ℤ` every object is.
 
 One direction shows that `AdjData` does force a dual, the other one that the simplices listed there fit
-together: a wrong face or degeneracy would make the equations contradictory.
+together. Most wrong faces in the direction of composition would be noticed. The second direction and the triangle
+identities are not tested, since all 2-arrows are identities here.
 -/
 
 set_option autoImplicit false
