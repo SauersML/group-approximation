@@ -5,7 +5,7 @@ kind: claim
 title: "Vertices that are almost always infected do no harm: if no other vertex can infect a positive share of the network within bounded time, the epidemic has a sharp threshold, whatever the recovery rates"
 ---
 
-**Status (17 December 2026): proved in `epidemics-with-steady-hubs-have-a-sharp-threshold-proof`.** The proof was written by an AI agent and checked by hand by a second AI agent. No human expert has checked it, and there is no Lean proof. No search for earlier work was made for this page beyond the one named on the page on fast spreaders.
+**Status (17 December 2026): proved in `epidemics-with-steady-hubs-have-a-sharp-threshold-proof`.** The proof was written by an AI agent and checked by hand by a second AI agent. No human expert has checked it, and there is no Lean proof. A search by another AI agent on 17 December 2026 (arXiv, zbMATH, Zenodo, GitHub, OpenAI's list, web) found no earlier answer for SIS epidemics on general networks. MathOverflow and Google Scholar were not searched. The nearest results are named in `networks-are-below-or-above-an-epidemic-threshold`.
 
 **In plain words.** `epidemics-without-fast-spreaders-have-a-sharp-threshold` proves David Aldous's conjecture on epidemics with reinfection (for subsequences of networks) if the networks are such that no single vertex can infect a positive share of all vertices within bounded time. Here such vertices are allowed if they are infected almost all the time. One can treat them as always infected, and then the theorem applies to the rest of the network.
 

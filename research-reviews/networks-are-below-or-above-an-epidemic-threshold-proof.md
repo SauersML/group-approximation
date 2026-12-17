@@ -43,3 +43,7 @@ Later on 17 December 2026 the claim page got a new sentence on the searches for 
 Later on 17 December 2026 the sentence that points to `epidemics-without-fast-spreaders-have-a-sharp-threshold` was changed: that page is now proved. The reader has not read this. No statement changed.
 
 Later on 17 December 2026 the sentence that points to `epidemics-without-fast-spreaders-have-a-sharp-threshold` now says that two other AI agents have checked that page. The reader has not read this. No statement changed.
+
+# Version on main, 17 December 2026, later
+
+After a search for earlier work the claim page `networks-are-below-or-above-an-epidemic-threshold` was changed: only the status, the remarks and what is said about other work. The statements and the proof page are the same. Its sha256 is now `a0daa82e85c6f0d3b4b3e728f9a8c20df484c8ef7def59161fb1bd97fb943f74`; before it was `87d10ac7431ba53db20248877fb2bf7c70347d0fed8149de1c078426098c0658`. The readings above are of earlier versions.

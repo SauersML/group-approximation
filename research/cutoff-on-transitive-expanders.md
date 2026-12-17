@@ -8,7 +8,11 @@ title: "The lazy random walk on every sequence of transitive expanders of bounde
 
 **In plain words.** A random walk on a network forgets where it started. On many networks this happens suddenly: for a long time the walk is clearly not mixed, and then, within a comparatively short time, it is. This is called cutoff. An expander is a sparse network without bottlenecks. If an expander also looks the same from every vertex, must the walk on it mix suddenly?
 
-**Status.** Open, as far as our searches of 16 December 2026 show. The title is the answer "yes"; nobody claims it. This page contains no solution. It gives the question, what is known, and four elementary observations with short proofs. They were written by an AI agent, have had no second reader, and we make no claim that they are new.
+**Status.** Open, as far as our searches of 16 December 2026 show. This page does not solve the question. The title is the answer "yes"; nobody claims it.
+
+* **Proved here.** On Cayley graphs that are expanders of bounded degree there is cutoff whenever the entropy of the walk grows linearly until it is nearly full (observation 3). In the `L²` distance there is cutoff on every sequence of transitive expanders. The proofs are short and elementary. They were written by an AI agent. A second AI agent read them line by line on 17 December 2026 and found no error. No human expert has checked them, and we make no claim that they are new.
+* **Open.** Total variation cutoff on Cayley graphs when the growth of the entropy slows down, at the scale `log n`, before the entropy is nearly full. For transitive graphs that are not Cayley graphs we prove nothing about total variation.
+* **Failed, for mathematical reasons** (see "Attempts"). Bounding the information content by independent blocks is too weak once the entropy slows down. The estimate for collision entropy says nothing about typical events. We found no group in which one rare short word spoils the cutoff.
 
 ## The question
 
@@ -59,5 +63,4 @@ This does not settle the matter, because collision entropy is governed by unlike
 ## Attempts
 
 * **A proof through concentration of `f_T`.** By 2 the upper tail is under control once the entropy is linear. When the entropy bends, the bound in 2 lies above the mean, and we have no argument that excludes a random `f_T`. Observation 4 is the version of the missing step for collision entropy. We could not carry it over to Shannon entropy.
-* **A counterexample through rare events.** To make `f_T` random at scale `log n`, something that happens about once in `log n` steps must change it by order `log n`. With bounded degree and equal weights, one candidate is a fixed word of length of order `log log n`. We looked for a group in which one such word restarts the growth of entropy while typical words do not, and found none. When the relations hold for all words without the pattern, whatever their length, they force the same relations for words with it.
-* **Not finished.** The work stopped at this point on 16 December 2026. A counterexample with degree of order `log n`, or with some very small weights, was considered but not worked out.
+* **A counterexample through rare events.** To make `f_T` random at scale `log n`, something that happens about once in `log n` steps must change it by order `log n`. With bounded degree and equal weights, one candidate is a fixed word of length of order `log log n`. We looked for a group in which one such word restarts the growth of entropy while typical words do not, and found none. When the relations hold for all words without the pattern, whatever their length, they force the same relations for words with it. This is a heuristic remark, not a theorem.

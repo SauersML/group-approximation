@@ -5,7 +5,7 @@ kind: claim
 title: "If no single vertex can infect a positive share of the network within bounded time, the infected share has a limit that is not random, for all but countably many infection rates and whatever the recovery rates; so there is a sharp threshold"
 ---
 
-**Status (17 December 2026): proved in `epidemics-without-fast-spreaders-proof`.** The proof was written by an AI agent and checked by hand by two other AI agents. No human expert has checked it, and there is no Lean proof.
+**Status (17 December 2026): proved in `epidemics-without-fast-spreaders-proof`.** The proof was written by an AI agent and checked by hand by two other AI agents. No human expert has checked it, and there is no Lean proof. A search by another AI agent on 17 December 2026 (arXiv, zbMATH, Zenodo, GitHub, OpenAI's list, web) found no earlier answer for SIS epidemics on general networks. MathOverflow and Google Scholar were not searched. The nearest results are named in `networks-are-below-or-above-an-epidemic-threshold`.
 
 **In plain words.** `networks-are-below-or-above-an-epidemic-threshold` answers a conjecture of David Aldous on epidemics with reinfection under one assumption, (T): all but a small share of the vertices recover at a bounded rate. Here there is no assumption on the recovery rates at all. Instead we assume that a single infected vertex cannot infect, on average, a positive share of all vertices within a bounded time. Then, along a subsequence of networks and for all but countably many infection rates `θ`, the infected share is even close to a fixed number, and the sharp threshold follows.
 

@@ -107,3 +107,7 @@ Later on 17 December 2026 the item "Third plan" under the attempts on the claim 
 Later on 17 December 2026 the second and the third plan under the attempts on the claim page were brought up to date: the draft on steady hubs is now `epidemics-with-steady-hubs-have-a-sharp-threshold`, and a third unread draft is linked. The readers have not read these lines. No statement changed.
 
 Later on 17 December 2026 the third plan under the attempts on `epidemics-without-fast-spreaders-have-a-sharp-threshold` was brought up to date: two drafts are now the page `large-outbreaks-of-symmetric-epidemics-meet`, and `few-recoveries-end-an-epidemic` is linked. The section on what is left of the question now lists what was reached for the open case, with a judgement, marked as such, on where all attempts lead. The readers have not read these lines. No statement changed.
+
+# Version on main, 17 December 2026, later
+
+After a search for earlier work the claim page `epidemics-without-fast-spreaders-have-a-sharp-threshold` was changed: only the status, the remarks and what is said about other work. The statements and the proof page are the same. Its sha256 is now `d96786bd8df259e07528f450471539eeaf9df4a924d1a1b7c1767e7b64f0f4e5`; before it was `4b4e998a51d3f7c1d5cf98581a6a864847f1268f829197f4ac66591d43276f8f`. The readings above are of earlier versions.
