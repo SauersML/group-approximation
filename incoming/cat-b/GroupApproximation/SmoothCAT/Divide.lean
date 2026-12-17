@@ -21,6 +21,8 @@ open Set Metric Filter Topology
 
 namespace SmoothCAT
 
+set_option linter.unusedSectionVars false
+
 variable {Y : Type*} [MetricSpace Y] {o : Y} {R : ℝ} {c : ℝ → Y → Y} {κ Λ δ : ℝ} {φ φ' : Y → ℝ}
 
 /-! ### Motions -/
