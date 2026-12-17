@@ -30,7 +30,8 @@ https://arxiv.org/abs/1104.1400, called [BBN].
   Section 1, gives the formula: "By a *twisting deformation* of a Hopf algebra `H` we understand a
   twist `H^σ` in the sense of Doi, where `σ : H ⊗ H → k` is a convolution invertible normalized
   `2`-cocycle. That is, `H^σ = H` as a coalgebra, with multiplication
-  `[x] [y] = σ(x₁, y₁) σ⁻¹(x₃, y₃) [x₂ y₂]`." This is `IsTwistOf`.
+  `[x] [y] = σ(x₁, y₁) σ⁻¹(x₃, y₃) [x₂ y₂]`." This is `IsTwistOf`. The cocycle identity in
+  `IsTwoCocycle` is the usual one; the two papers do not print it.
 * [BBN], Section 1, (1.1) and (1.2): `A_s(m)` is "the algebra given by generators `u_{ij}`,
   `1 ≤ i, j ≤ m`, with relations making `(u_{ij})` a magic matrix, that is,
   `u_{ij} u_{ik} = δ_{jk} u_{ij}`, `u_{ij} u_{kj} = δ_{ik} u_{ij}`, `∑ u_{il} = 1 = ∑ u_{li}`", with
@@ -40,7 +41,8 @@ https://arxiv.org/abs/1104.1400, called [BBN].
   quantum group, bigger than `S_n`. Its subgroups are called quantum permutation groups." [BBN],
   Section 1: "By a (finite) *quantum permutation algebra* we shall understand a (finite
   dimensional) quotient Hopf algebra `H` of `A_s(n)`." This is `IsQuantumPermutationAlgebra`.
-  The number of points is not prescribed.
+  The number of points is not prescribed. In [BBC] magic matrices and `A_s(n)` are defined in
+  Section 5.
 
 **On the star.** In [BBC] `A_s(m)` is the `C*`-algebra with the same generators and relations, and
 quotients are quotients of `C*`-algebras. `IsQuantumPermutationAlgebra` asks only for a surjective

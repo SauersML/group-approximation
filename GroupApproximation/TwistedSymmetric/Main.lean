@@ -2,31 +2,44 @@ import GroupApproximation.TwistedSymmetric.KleinTwist
 import GroupApproximation.TwistedSymmetric.Rigidity
 
 /-!
-# Twists of symmetric groups that are not quantum permutation groups
+# Actions of twisted alternating and symmetric groups on finite sets
 
 **The question.** T. Banica, J. Bichon, B. Collins, *Quantum permutation groups: a survey*, 2006,
 https://arxiv.org/abs/math/0612724, Section 15, question (2): "Consider a finite quantum group `G`
 obtained as a twisting of `S_n`. Is it true that `G` is a quantum permutation group?"
 
-**The answer is no** (`not_banicaBichonCollinsQuestion`). For every `n ≥ 7` the twist of `S_n` by
-the four-group `{1, (0 1)(2 3), (0 2)(1 3), (0 3)(1 2)}` is a finite quantum group that is not a
-quantum permutation group (`exists_twist_not_quantumPermutation`). The cocycle is unitary, and the
-star is the star of `C(S_n)` twisted by it.
+**The theorems.** Every finite group acts faithfully on a finite set, for example on itself. A
+finite quantum group need not. Twist the alternating group `A_n` or the symmetric group `S_n`,
+`n ≥ 7`, by the four-group `{1, (0 1)(2 3), (0 2)(1 3), (0 3)(1 2)}`. An action of a finite quantum
+group with the algebra `H` on `m` points is a homomorphism of Hopf algebras from `A_s(m)` to `H`.
 
-**What stays open here.** The theorem says nothing about `n = 4, 5, 6`, and nothing about other
-twists for `n ≥ 7`.
+* `exists_twisted_alternatingGroup_acting_trivially`: every action of the twisted `A_n` on a finite
+  set is trivial.
+* `exists_twisted_symmetricGroup_acting_by_sign`: every action of the twisted `S_n` on a finite set
+  factors through the sign.
+* `not_banicaBichonCollinsQuestion`: so the answer to the question is no. For every `n ≥ 7` the
+  twisted `S_n` is not a quantum permutation group (`exists_twist_not_quantumPermutation`).
+
+The cocycle is unitary, and the star is the star of the functions on the group twisted by it.
+
+**What they do not say.** The theorems are about `n ≥ 7` and about one twist of each group. For
+`n ≤ 4` the answer to the question is yes in print: Remark 7.5 of https://arxiv.org/abs/1104.1400
+for `n ≤ 3`, and Section 16 of the survey for `n = 4`.
 
 **The proof.** A homomorphism of Hopf algebras from `A_s(m)` to the twist is a magic matrix of
-functions on `S_n`. It gives an action of the twisted group on `m` points (`action`). By the
+functions on the group. It gives an action of the twisted group on `m` points (`action`). By the
 rigidity theorem `TwistedAction.eq_one` the even permutations act trivially, so all functions in the
-image are constant on the cosets of the alternating group, and the homomorphism is not surjective.
+image are constant on the cosets of the alternating group.
 
 **Earlier work.** D. Nikshych, *K_0-rings and twisting of finite-dimensional semisimple Hopf
-algebras*, Comm. Algebra 26 (1998), twisted the alternating groups by a four-group. T. Banica,
-J. Bichon, S. Natale, *Finite quantum groups and quantum permutation groups*, 2011,
+algebras*, Comm. Algebra 26 (1998), twisted the alternating groups by a four-group. T. Banica, J.
+Bichon, S. Natale, *Finite quantum groups and quantum permutation groups*, 2011,
 https://arxiv.org/abs/1104.1400, Theorem 7.4, found the first finite quantum groups that are not
 quantum permutation groups. The Hopf algebras there are not twists of `C(S_n)`; the one of dimension
-24 is the dual of a twist of `C(S_4)`.
+24 is the dual of a twist of `C(S_4)`. *On the maximality conjecture for quantum permutation
+groups*, 1 November 2026, https://doi.org/10.5281/zenodo.23858973, Section 4.1, states without proof
+that a twist of `S_N` by an abelian subgroup can be a quantum permutation group only if the twisted
+algebra of functions on the `N` points is commutative.
 -/
 
 namespace TwistedSymmetric
@@ -136,32 +149,33 @@ lemma action_single (t : G) (i j : Fin m) :
 
 end Action
 
-/-! ### The symmetric group -/
+/-! ### Groups that contain all even permutations -/
 
-section Symmetric
+section Even
 
-variable {α : Type} [Fintype α] [DecidableEq α] (p : Fin 7 ↪ α) {m : ℕ}
+variable {α : Type} [Fintype α] [DecidableEq α] {G : Type} [Group G] {K : KleinPair G}
+  {p : Fin 7 ↪ α} (E : EvenEmbedding K p) {m : ℕ}
 
-lemma a_mem (r : Fin 4) : (kleinPair p).a r ∈ alternatingGroup α := by
+lemma a_mem (r : Fin 4) : K.a r ∈ E.even := by
   match r with
   | 0 => exact one_mem _
-  | 1 => exact kleinX_mem p
+  | 1 => exact E.x_mem
   | 2 => exact one_mem _
-  | 3 => exact kleinX_mem p
+  | 3 => exact E.x_mem
 
-lemma b_mem (r : Fin 4) : (kleinPair p).b r ∈ alternatingGroup α := by
+lemma b_mem (r : Fin 4) : K.b r ∈ E.even := by
   match r with
   | 0 => exact one_mem _
   | 1 => exact one_mem _
-  | 2 => exact kleinY_mem p
-  | 3 => exact kleinY_mem p
+  | 2 => exact E.y_mem
+  | 3 => exact E.y_mem
 
-variable {p}
+variable [Fintype G] [DecidableEq G]
 
-/-- All functions in the image of `A_s(m)` are constant on the cosets of the alternating group. -/
-lemma image_invariant (f : MagicAlgebra m →ₐc[ℂ] KleinTwist (kleinPair p)) (a : MagicAlgebra m) :
-    ∀ g ∈ alternatingGroup α, ∀ t, KleinTwist.val (kleinPair p) (f a) (g * t) =
-      KleinTwist.val (kleinPair p) (f a) t := by
+/-- All functions in the image of `A_s(m)` are constant on the cosets of the group of even
+permutations. -/
+lemma image_invariant (f : MagicAlgebra m →ₐc[ℂ] KleinTwist K) (a : MagicAlgebra m) :
+    ∀ g ∈ E.even, ∀ t, KleinTwist.val K (f a) (g * t) = KleinTwist.val K (f a) t := by
   induction a using MagicAlgebra.induction with
   | scalar z =>
     intro g _ t
@@ -169,33 +183,146 @@ lemma image_invariant (f : MagicAlgebra m →ₐc[ℂ] KleinTwist (kleinPair p))
   | gen i j =>
     intro g hg t
     change entry f i j (g * t) = entry f i j t
-    rw [← action_single, ← action_single, map_mul, (action f).eq_one hg, one_mul]
+    rw [← action_single, ← action_single, map_mul, (action f).eq_one E hg, one_mul]
   | mul a b ha hb =>
     intro g hg t
     rw [map_mul, KleinTwist.val_mul]
-    have move (h : Equiv.Perm α → ℂ) (hh : ∀ g ∈ alternatingGroup α, ∀ t, h (g * t) = h t)
-        {s : Equiv.Perm α} (hs : s ∈ alternatingGroup α) (s' : Equiv.Perm α) :
-        h (s * (g * t) * s') = h (s * t * s') := by
+    have move (h : G → ℂ) (hh : ∀ g ∈ E.even, ∀ t, h (g * t) = h t) {s : G} (hs : s ∈ E.even)
+        (s' : G) : h (s * (g * t) * s') = h (s * t * s') := by
       have e1 : s * (g * t) * s' = s * g * (t * s') := by group
       rw [e1, hh _ (mul_mem hs hg), mul_assoc, hh _ hs]
     unfold mulFun
     refine Finset.sum_congr rfl fun r _ => Finset.sum_congr rfl fun s _ => ?_
-    rw [move _ ha (a_mem p r), move _ hb (b_mem p r)]
+    rw [move _ ha (a_mem E r), move _ hb (b_mem E r)]
   | add a b ha hb =>
     intro g hg t
     rw [map_add, map_add, Pi.add_apply, Pi.add_apply, ha g hg, hb g hg]
+
+end Even
+
+/-! ### The alternating group -/
+
+section Alternating
+
+variable {α : Type} [Fintype α] [DecidableEq α] {m : ℕ}
+
+/-- **A twisted alternating group has no action on a finite set except the trivial one.** Every
+homomorphism of Hopf algebras from `A_s(m)` to the twist takes `a` to the number `ε(a)`. -/
+theorem alternating_action_trivial (p : Fin 7 ↪ α)
+    (f : MagicAlgebra m →ₐc[ℂ] KleinTwist (kleinPairAlt p)) (a : MagicAlgebra m) :
+    f a = algebraMap ℂ (KleinTwist (kleinPairAlt p)) (counit (R := ℂ) a) := by
+  apply (KleinTwist.val (kleinPairAlt p)).injective
+  funext t
+  have h := image_invariant (EvenEmbedding.alternating p) f a t
+    ((EvenEmbedding.alternating p).mem_even.mpr t.2) 1
+  rw [mul_one] at h
+  have h1 : KleinTwist.val (kleinPairAlt p) (f a) 1 = counit (R := ℂ) a :=
+    LinearMap.congr_fun (CoalgHomClass.counit_comp f) a
+  rw [h, h1, KleinTwist.val_algebraMap]
+
+end Alternating
+
+/-! ### The symmetric group -/
+
+section Symmetric
+
+variable {α : Type} [Fintype α] [DecidableEq α] {m : ℕ}
+
+/-- The sign of a permutation, as an element of the twist. -/
+def signElement (p : Fin 7 ↪ α) : KleinTwist (kleinPair p) :=
+  (KleinTwist.val (kleinPair p)).symm fun t => ((Equiv.Perm.sign t : ℤ) : ℂ)
+
+lemma val_signElement (p : Fin 7 ↪ α) (t : Equiv.Perm α) :
+    KleinTwist.val (kleinPair p) (signElement p) t = ((Equiv.Perm.sign t : ℤ) : ℂ) := rfl
+
+/-- The sign is group-like. -/
+lemma comul_signElement (p : Fin 7 ↪ α) :
+    comul (R := ℂ) (signElement p) = signElement p ⊗ₜ[ℂ] signElement p := by
+  refine tensor_ext (KleinTwist.val (kleinPair p)) fun g h => ?_
+  rw [KleinTwist.comul_eq, evalTwo_comulOf, evalTwo_tmul, val_signElement, val_signElement,
+    val_signElement, map_mul, Units.val_mul, Int.cast_mul]
+
+lemma val_combination (p : Fin 7 ↪ α) (z w : ℂ) (t : Equiv.Perm α) :
+    KleinTwist.val (kleinPair p) (z • 1 + w • signElement p) t =
+      z + w * ((Equiv.Perm.sign t : ℤ) : ℂ) := by
+  rw [map_add, map_smul, map_smul, Pi.add_apply, Pi.smul_apply, Pi.smul_apply, val_signElement,
+    smul_eq_mul, smul_eq_mul]
+  exact congrArg (fun u : ℂ => u + w * ((Equiv.Perm.sign t : ℤ) : ℂ)) (mul_one z)
+
+/-- **Every action of a twisted symmetric group on a finite set factors through the sign.** The
+image of every homomorphism of Hopf algebras from `A_s(m)` to the twist lies in the span of `1` and
+the sign. -/
+theorem symmetric_action_mem_span (p : Fin 7 ↪ α)
+    (f : MagicAlgebra m →ₐc[ℂ] KleinTwist (kleinPair p)) (a : MagicAlgebra m) :
+    f a ∈ Submodule.span ℂ {1, signElement p} := by
+  have hp : p 0 ≠ p 1 := p.injective.ne (by decide)
+  have key (g : Equiv.Perm α) (hg : g ∈ alternatingGroup α) (t : Equiv.Perm α) :
+      KleinTwist.val (kleinPair p) (f a) (g * t) = KleinTwist.val (kleinPair p) (f a) t :=
+    image_invariant (EvenEmbedding.symmetric p) f a g
+      ((EvenEmbedding.symmetric p).mem_even.mpr hg) t
+  refine Submodule.mem_span_pair.mpr
+    ⟨(KleinTwist.val (kleinPair p) (f a) 1 +
+        KleinTwist.val (kleinPair p) (f a) (Equiv.swap (p 0) (p 1))) / 2,
+      (KleinTwist.val (kleinPair p) (f a) 1 -
+        KleinTwist.val (kleinPair p) (f a) (Equiv.swap (p 0) (p 1))) / 2, ?_⟩
+  apply (KleinTwist.val (kleinPair p)).injective
+  funext t
+  rw [val_combination]
+  rcases Int.units_eq_one_or (Equiv.Perm.sign t) with ht | ht
+  · have e := key t (Equiv.Perm.mem_alternatingGroup.mpr ht) 1
+    rw [mul_one] at e
+    rw [e, ht, Units.val_one, Int.cast_one]
+    ring
+  · have hs : t * Equiv.swap (p 0) (p 1) ∈ alternatingGroup α := by
+      rw [Equiv.Perm.mem_alternatingGroup, map_mul, ht, Equiv.Perm.sign_swap hp, neg_mul_neg,
+        one_mul]
+    have e := key _ hs (Equiv.swap (p 0) (p 1))
+    rw [mul_assoc, Equiv.swap_mul_self, mul_one] at e
+    rw [e, ht, Units.val_neg, Units.val_one, Int.cast_neg, Int.cast_one]
+    ring
 
 /-- On at least seven points, the twist by the four-group is not a quantum permutation algebra. -/
 theorem not_isQuantumPermutationAlgebra (p : Fin 7 ↪ α) :
     ¬ IsQuantumPermutationAlgebra (KleinTwist (kleinPair p)) := by
   rintro ⟨m, f, hf⟩
   obtain ⟨a, ha⟩ := hf ((KleinTwist.val (kleinPair p)).symm (Pi.single 1 1))
-  have h := image_invariant f a (kleinX p) (kleinX_mem p) 1
+  have h := image_invariant (EvenEmbedding.symmetric p) f a (kleinX p)
+    ((EvenEmbedding.symmetric p).mem_even.mpr (kleinX_mem p)) 1
   rw [ha, LinearEquiv.apply_symm_apply, mul_one, Pi.single_eq_of_ne (kleinX_ne_one p),
     Pi.single_eq_same] at h
   exact zero_ne_one h
 
 end Symmetric
+
+/-! ### The theorems -/
+
+/-- **A finite quantum group that acts on finite sets only trivially.** For every `n ≥ 7` some twist
+of the alternating group `A_n` is a finite quantum group all of whose actions on finite sets are
+trivial. An action on `m` points is a homomorphism of Hopf algebras from `A_s(m)`; it is trivial if
+it takes every `a` to the number `ε(a)`. -/
+theorem exists_twisted_alternatingGroup_acting_trivially (n : ℕ) (hn : 7 ≤ n) :
+    ∃ (H : Type) (_ : Ring H) (_ : StarRing H) (_ : HopfAlgebra ℂ H) (_ : StarModule ℂ H),
+      IsFiniteQuantumGroup H ∧ IsTwistOf (FunctionAlgebra (alternatingGroup (Fin n))) H ∧
+        ∀ (m : ℕ) (f : MagicAlgebra m →ₐc[ℂ] H) (a : MagicAlgebra m),
+          f a = algebraMap ℂ H (counit (R := ℂ) a) :=
+  ⟨KleinTwist (kleinPairAlt (Fin.castLEEmb hn)), _, _, _, _, KleinTwist.isFiniteQuantumGroup _,
+    KleinTwist.isTwistOf _, fun _ f a => alternating_action_trivial _ f a⟩
+
+/-- **A twisted symmetric group acts on finite sets only through the sign.** For every `n ≥ 7` some
+twist of `S_n` is a finite quantum group with a group-like element `s` such that in every action on
+a finite set all coefficients are combinations of `1` and `s`. It is not a quantum permutation
+group. -/
+theorem exists_twisted_symmetricGroup_acting_by_sign (n : ℕ) (hn : 7 ≤ n) :
+    ∃ (H : Type) (_ : Ring H) (_ : StarRing H) (_ : HopfAlgebra ℂ H) (_ : StarModule ℂ H),
+      IsFiniteQuantumGroup H ∧ IsTwistOf (FunctionAlgebra (Equiv.Perm (Fin n))) H ∧
+        (∃ s : H, comul (R := ℂ) s = s ⊗ₜ[ℂ] s ∧
+          ∀ (m : ℕ) (f : MagicAlgebra m →ₐc[ℂ] H) (a : MagicAlgebra m),
+            f a ∈ Submodule.span ℂ {1, s}) ∧
+        ¬ IsQuantumPermutationAlgebra H :=
+  ⟨KleinTwist (kleinPair (Fin.castLEEmb hn)), _, _, _, _, KleinTwist.isFiniteQuantumGroup _,
+    KleinTwist.isTwistOf _,
+    ⟨signElement _, comul_signElement _, fun _ f a => symmetric_action_mem_span _ f a⟩,
+    not_isQuantumPermutationAlgebra _⟩
 
 /-- For every `n ≥ 7` there is a finite quantum group that is a twist of `S_n` and not a quantum
 permutation group. -/

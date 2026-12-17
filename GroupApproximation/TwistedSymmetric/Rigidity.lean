@@ -2,7 +2,7 @@ import GroupApproximation.TwistedSymmetric.DoubleTranspositions
 import GroupApproximation.TwistedSymmetric.KleinPair
 
 /-!
-# A twisted symmetric group cannot move a point of a finite set
+# A twisted symmetric or alternating group cannot move a point of a finite set
 
 An action of the twisted group on a finite set `X` is the same as a representation `V` of the
 ordinary group `G` on the space of functions on `X` with `V g 1 = 1` and
@@ -11,9 +11,10 @@ ordinary group `G` on the space of functions on `X` with `V g 1 = 1` and
 
 that is, `V g ∘ m = m ∘ F (V g ⊗ V g) F` for the pointwise product `m`. This is `TwistedAction`.
 
-**Theorem** (`TwistedAction.eq_one`). Let `G` be the symmetric group of a finite set with at least
-seven points and let `x, y` generate the four-group that is regular on four of them. Then every
-even permutation acts trivially.
+**Theorem** (`TwistedAction.eq_one`). Let `G` be a group of permutations of a finite set with at
+least seven points that contains all even permutations, and let `x, y` generate the four-group that
+is regular on four of the points. Then every even permutation acts trivially. The condition on `G`
+is `EvenEmbedding`; the two cases are the symmetric and the alternating group.
 
 **The proof.** An element of `G` that commutes with `x` and `y` acts by automorphisms of the
 functions, so by a map of the points. In particular `x` and `y` give commuting involutions `ξ, η`
@@ -22,13 +23,13 @@ is an automorphism.
 
 1. A character of `(ℂ^X, ∘)` is fixed by one of `x, y, xy` (`exists_fixed`), because functions with
    different signs under `x, y` anticommute. This holds for the character composed with any `g` too.
-   So its stabiliser in `G` meets every conjugate of the four-group and contains the alternating
-   group.
+   So its stabiliser in `G` meets every conjugate of the four-group and contains all even
+   permutations.
 2. If the orbit of a point `i` under `ξ, η` has two points, there is a character of `(ℂ^X, ∘)` that
    lives on this orbit and is not fixed by both `x` and `y`. This contradicts 1.
 3. If the orbit has four points, then the functions on it form an algebra of 2 × 2 matrices for
    `∘`. Its trace `τ` is the sum over the orbit. Every trace of `(ℂ^X, ∘)` is fixed by `x` and `y`,
-   so the alternating group fixes `τ`. The 3-cycle `(4 5 6)` commutes with `x` and `y` and fixes
+   so all even permutations fix `τ`. The 3-cycle `(4 5 6)` commutes with `x` and `y` and fixes
    `τ`, so it permutes the four points and commutes there with a regular four-group. An element of
    order three cannot do this unless it fixes the four points. The even permutations that act
    trivially on the functions on the orbit form a normal subgroup of the alternating group. It
@@ -494,9 +495,9 @@ lemma eq_zero_of_orbitSum {i : X} (hi : W.Free i) {u : X → ℂ}
 
 end TwistedAction
 
-/-! ### The symmetric group -/
+/-! ### Groups that contain all even permutations -/
 
-section Symmetric
+section Even
 
 variable {α : Type} [DecidableEq α]
 
@@ -508,19 +509,162 @@ def kleinPair (p : Fin 7 ↪ α) : KleinPair (Equiv.Perm α) where
   hy := kleinY_mul_self p
   hxy := kleinX_mul_kleinY p
 
+/-- The transposition `(4 5)` commutes with `x`. -/
+lemma farSwap_kleinX (p : Fin 7 ↪ α) :
+    Equiv.swap (p 4) (p 5) * kleinX p = kleinX p * Equiv.swap (p 4) (p 5) := by
+  have h (i : Fin 7) (h4 : i ≠ 4) (h5 : i ≠ 5) : Equiv.swap (p 4) (p 5) (p i) = p i :=
+    Equiv.swap_apply_of_ne_of_ne (p.injective.ne h4) (p.injective.ne h5)
+  have e := conj_dt (Equiv.swap (p 4) (p 5)) (p 0) (p 1) (p 2) (p 3)
+  rw [h 0 (by decide) (by decide), h 1 (by decide) (by decide), h 2 (by decide) (by decide),
+    h 3 (by decide) (by decide)] at e
+  exact mul_inv_eq_iff_eq_mul.mp e
+
+/-- The transposition `(4 5)` commutes with `y`. -/
+lemma farSwap_kleinY (p : Fin 7 ↪ α) :
+    Equiv.swap (p 4) (p 5) * kleinY p = kleinY p * Equiv.swap (p 4) (p 5) := by
+  have h (i : Fin 7) (h4 : i ≠ 4) (h5 : i ≠ 5) : Equiv.swap (p 4) (p 5) (p i) = p i :=
+    Equiv.swap_apply_of_ne_of_ne (p.injective.ne h4) (p.injective.ne h5)
+  have e := conj_dt (Equiv.swap (p 4) (p 5)) (p 0) (p 2) (p 1) (p 3)
+  rw [h 0 (by decide) (by decide), h 2 (by decide) (by decide), h 1 (by decide) (by decide),
+    h 3 (by decide) (by decide)] at e
+  exact mul_inv_eq_iff_eq_mul.mp e
+
+variable [Fintype α]
+
+/-- The pair `x = (0 1)(2 3)`, `y = (0 2)(1 3)` in the alternating group. -/
+def kleinPairAlt (p : Fin 7 ↪ α) : KleinPair (alternatingGroup α) where
+  x := ⟨kleinX p, kleinX_mem p⟩
+  y := ⟨kleinY p, kleinY_mem p⟩
+  hx := Subtype.ext (kleinX_mul_self p)
+  hy := Subtype.ext (kleinY_mul_self p)
+  hxy := Subtype.ext (kleinX_mul_kleinY p)
+
+/-- The group `G` is, by `ι`, a group of permutations of `α` that contains all even permutations,
+and the two elements of `K` are the permutations `(0 1)(2 3)` and `(0 2)(1 3)`. -/
+structure EvenEmbedding {G : Type} [Group G] (K : KleinPair G) (p : Fin 7 ↪ α) where
+  /-- the elements of `G` as permutations -/
+  ι : G →* Equiv.Perm α
+  /-- different elements are different permutations -/
+  inj : Function.Injective ι
+  /-- `x = (0 1)(2 3)` -/
+  map_x : ι K.x = kleinX p
+  /-- `y = (0 2)(1 3)` -/
+  map_y : ι K.y = kleinY p
+  /-- all even permutations occur -/
+  le_range : alternatingGroup α ≤ ι.range
+
+namespace EvenEmbedding
+
+/-- The symmetric group. -/
+def symmetric (p : Fin 7 ↪ α) : EvenEmbedding (kleinPair p) p where
+  ι := MonoidHom.id (Equiv.Perm α)
+  inj := Function.injective_id
+  map_x := rfl
+  map_y := rfl
+  le_range := fun g _ => ⟨g, rfl⟩
+
+/-- The alternating group. -/
+def alternating (p : Fin 7 ↪ α) : EvenEmbedding (kleinPairAlt p) p where
+  ι := (alternatingGroup α).subtype
+  inj := Subtype.val_injective
+  map_x := rfl
+  map_y := rfl
+  le_range := fun g hg => ⟨⟨g, hg⟩, rfl⟩
+
+variable {G : Type} [Group G] {K : KleinPair G} {p : Fin 7 ↪ α} (E : EvenEmbedding K p)
+
+/-- The elements of `G` that are even permutations. -/
+def even : Subgroup G := (alternatingGroup α).comap E.ι
+
+lemma mem_even {g : G} : g ∈ E.even ↔ E.ι g ∈ alternatingGroup α := Iff.rfl
+
+lemma even_le {S : Subgroup G} (h : alternatingGroup α ≤ S.map E.ι) : E.even ≤ S := by
+  intro g hg
+  obtain ⟨g', hg', e⟩ := h (E.mem_even.mp hg)
+  have e' : g' = g := E.inj e
+  rw [← e']
+  exact hg'
+
+/-- Every conjugate of the four-group in the symmetric group is a conjugate in `G`, because an odd
+permutation can be multiplied by `(4 5)`. -/
+lemma exists_conj (σ : Equiv.Perm α) : ∃ g : G, ∀ k : G, k = K.x ∨ k = K.y ∨ k = K.x * K.y →
+    E.ι (g * k * g⁻¹) = σ * E.ι k * σ⁻¹ := by
+  rcases Int.units_eq_one_or (Equiv.Perm.sign σ) with h | h
+  · obtain ⟨g, hg⟩ := E.le_range (Equiv.Perm.mem_alternatingGroup.mpr h)
+    exact ⟨g, fun k _ => by rw [map_mul, map_mul, map_inv, hg]⟩
+  · have h45 : p 4 ≠ p 5 := p.injective.ne (by decide)
+    have hσ : σ * Equiv.swap (p 4) (p 5) ∈ alternatingGroup α := by
+      rw [Equiv.Perm.mem_alternatingGroup, map_mul, h, Equiv.Perm.sign_swap h45, neg_mul_neg,
+        one_mul]
+    obtain ⟨g, hg⟩ := E.le_range hσ
+    refine ⟨g, fun k hk => ?_⟩
+    have hs : Equiv.swap (p 4) (p 5) * E.ι k = E.ι k * Equiv.swap (p 4) (p 5) := by
+      rcases hk with rfl | rfl | rfl
+      · rw [E.map_x, farSwap_kleinX]
+      · rw [E.map_y, farSwap_kleinY]
+      · rw [map_mul, E.map_x, E.map_y, ← mul_assoc, farSwap_kleinX, mul_assoc, farSwap_kleinY,
+          mul_assoc]
+    rw [map_mul, map_mul, map_inv, hg, mul_assoc σ, hs]
+    group
+
+/-- A subgroup of `G` that meets every conjugate of the four-group contains all even
+permutations. -/
+lemma even_le_of_meets {S : Subgroup G} (h : ∀ g : G, g * K.x * g⁻¹ ∈ S ∨ g * K.y * g⁻¹ ∈ S ∨
+    g * (K.x * K.y) * g⁻¹ ∈ S) : E.even ≤ S := by
+  refine E.even_le (MeetsConjugates.alternatingGroup_le (p := p) fun σ => ?_)
+  obtain ⟨g, hg⟩ := E.exists_conj σ
+  rcases h g with h | h | h
+  · refine Or.inl (Subgroup.mem_map.mpr ⟨_, h, ?_⟩)
+    rw [hg _ (Or.inl rfl), E.map_x]
+  · refine Or.inr (Or.inl (Subgroup.mem_map.mpr ⟨_, h, ?_⟩))
+    rw [hg _ (Or.inr (Or.inl rfl)), E.map_y]
+  · refine Or.inr (Or.inr (Subgroup.mem_map.mpr ⟨_, h, ?_⟩))
+    rw [hg _ (Or.inr (Or.inr rfl)), map_mul, E.map_x, E.map_y]
+
+lemma exists_ι_eq_farCycle : ∃ g : G, E.ι g = farCycle p :=
+  E.le_range (isThreeCycle_farCycle p).mem_alternatingGroup
+
+/-- The 3-cycle `(4 5 6)` as an element of `G`. -/
+noncomputable def far : G := E.exists_ι_eq_farCycle.choose
+
+lemma ι_far : E.ι E.far = farCycle p := E.exists_ι_eq_farCycle.choose_spec
+
+lemma far_mem : E.far ∈ E.even := by
+  rw [mem_even, ι_far]
+  exact (isThreeCycle_farCycle p).mem_alternatingGroup
+
+lemma far_x : E.far * K.x = K.x * E.far :=
+  E.inj (by rw [map_mul, map_mul, ι_far, E.map_x, farCycle_kleinX])
+
+lemma far_y : E.far * K.y = K.y * E.far :=
+  E.inj (by rw [map_mul, map_mul, ι_far, E.map_y, farCycle_kleinY])
+
+lemma far_cube : E.far * (E.far * E.far) = 1 :=
+  E.inj (by rw [map_mul, map_mul, ι_far, farCycle_cube, map_one])
+
+lemma x_mem : K.x ∈ E.even := by
+  rw [mem_even, E.map_x]
+  exact kleinX_mem p
+
+lemma y_mem : K.y ∈ E.even := by
+  rw [mem_even, E.map_y]
+  exact kleinY_mem p
+
+end EvenEmbedding
+
 namespace TwistedAction
 
-variable [Fintype α] {p : Fin 7 ↪ α} {X : Type} (W : TwistedAction (kleinPair p) X)
+variable {G : Type} [Group G] {K : KleinPair G} {p : Fin 7 ↪ α} (E : EvenEmbedding K p) {X : Type}
+  (W : TwistedAction K X)
 
-omit [Fintype α] in
-/-- If for every `g` one of `x, y, xy` fixes `L ∘ V g`, then the stabiliser of `L` meets every
-conjugate of the four-group. -/
-lemma meetsConjugates_stab {L : (X → ℂ) →ₗ[ℂ] ℂ}
-    (h : ∀ g, (∀ u, L (W.V g (W.V (kleinPair p).x u)) = L (W.V g u)) ∨
-      (∀ u, L (W.V g (W.V (kleinPair p).y u)) = L (W.V g u)) ∨
-      ∀ u, L (W.V g (W.V ((kleinPair p).x * (kleinPair p).y) u)) = L (W.V g u)) :
-    MeetsConjugates p (W.stab L) := by
-  intro g
+include E
+
+/-- If for every `g` one of `x, y, xy` fixes `L ∘ V g`, then all even permutations fix `L`. -/
+lemma even_le_stab {L : (X → ℂ) →ₗ[ℂ] ℂ}
+    (h : ∀ g, (∀ u, L (W.V g (W.V K.x u)) = L (W.V g u)) ∨
+      (∀ u, L (W.V g (W.V K.y u)) = L (W.V g u)) ∨
+      ∀ u, L (W.V g (W.V (K.x * K.y) u)) = L (W.V g u)) : E.even ≤ W.stab L := by
+  refine E.even_le_of_meets fun g => ?_
   rcases h g with h | h | h
   · exact Or.inl (W.conj_mem_stab h)
   · exact Or.inr (Or.inl (W.conj_mem_stab h))
@@ -529,16 +673,16 @@ lemma meetsConjugates_stab {L : (X → ℂ) →ₗ[ℂ] ℂ}
 variable [Fintype X] [DecidableEq X]
 
 /-- Step 1: even permutations fix every character of `∘`. -/
-lemma IsChar.alternatingGroup_le {W : TwistedAction (kleinPair p) X} {L : (X → ℂ) →ₗ[ℂ] ℂ}
-    (h : W.IsChar L) : alternatingGroup α ≤ W.stab L :=
-  (W.meetsConjugates_stab fun g => (h.comp g).exists_fixed).alternatingGroup_le
+lemma IsChar.even_le {W : TwistedAction K X} {L : (X → ℂ) →ₗ[ℂ] ℂ} (h : W.IsChar L) :
+    E.even ≤ W.stab L :=
+  W.even_le_stab E fun g => (h.comp g).exists_fixed
 
 /-- Step 2: a point is free or fixed. -/
 lemma free_or_fixed (i : X) : W.Free i ∨ W.Fixed i := by
-  have hx (L : (X → ℂ) →ₗ[ℂ] ℂ) (hL : W.IsChar L) (u : X → ℂ) :
-      L (W.V (kleinPair p).x u) = L u := hL.alternatingGroup_le (kleinX_mem p) u
-  have hy (L : (X → ℂ) →ₗ[ℂ] ℂ) (hL : W.IsChar L) (u : X → ℂ) :
-      L (W.V (kleinPair p).y u) = L u := hL.alternatingGroup_le (kleinY_mem p) u
+  have hx (L : (X → ℂ) →ₗ[ℂ] ℂ) (hL : W.IsChar L) (u : X → ℂ) : L (W.V K.x u) = L u :=
+    hL.even_le E E.x_mem u
+  have hy (L : (X → ℂ) →ₗ[ℂ] ℂ) (hL : W.IsChar L) (u : X → ℂ) : L (W.V K.y u) = L u :=
+    hL.even_le E E.y_mem u
   have key (h : W.ξ i = i ∨ W.η i = i) : W.Fixed i := by
     have hc := W.isChar_proj h
     constructor
@@ -563,50 +707,43 @@ lemma free_or_fixed (i : X) : W.Free i ∨ W.Fixed i := by
   · exact Or.inl ⟨h1, h2, h3⟩
 
 /-- Even permutations fix every trace of `∘`. -/
-lemma IsTrace.alternatingGroup_le {W : TwistedAction (kleinPair p) X} {L : (X → ℂ) →ₗ[ℂ] ℂ}
-    (h : W.IsTrace L) : alternatingGroup α ≤ W.stab L :=
-  (W.meetsConjugates_stab fun g =>
-    Or.inl ((h.comp g).fixed W.free_or_fixed).1).alternatingGroup_le
+lemma IsTrace.even_le {W : TwistedAction K X} {L : (X → ℂ) →ₗ[ℂ] ℂ} (h : W.IsTrace L) :
+    E.even ≤ W.stab L :=
+  W.even_le_stab E fun g => Or.inl ((h.comp g).fixed (W.free_or_fixed E)).1
 
-omit [Fintype α] in
 /-- The 3-cycle `(4 5 6)` acts by a map of the points. -/
-lemma exists_far : ∃ γ : X → X, (∀ f i, W.V (farCycle p) f i = f (γ i)) ∧
+lemma exists_far : ∃ γ : X → X, (∀ f i, W.V E.far f i = f (γ i)) ∧
     (∀ i, γ (γ (γ i)) = i) ∧ (∀ i, γ (W.ξ i) = W.ξ (γ i)) ∧ ∀ i, γ (W.η i) = W.η (γ i) := by
-  obtain ⟨γ, hγ⟩ := W.exists_map (g := farCycle p) (farCycle_kleinX p) (farCycle_kleinY p)
+  obtain ⟨γ, hγ⟩ := W.exists_map E.far_x E.far_y
   refine ⟨γ, hγ, fun i => point_ext fun f => ?_, fun i => point_ext fun f => ?_,
     fun i => point_ext fun f => ?_⟩
-  · have e : W.V (farCycle p * (farCycle p * farCycle p)) f i = f (γ (γ (γ i))) := by
+  · have e : W.V (E.far * (E.far * E.far)) f i = f (γ (γ (γ i))) := by
       rw [V_mul, V_mul, hγ, hγ, hγ]
-    rw [← e, farCycle_cube, V_one]
-  · have e : W.V ((kleinPair p).x * farCycle p) f i = W.V (farCycle p * (kleinPair p).x) f i := by
-      rw [show (kleinPair p).x * farCycle p = farCycle p * (kleinPair p).x from
-        (farCycle_kleinX p).symm]
+    rw [← e, E.far_cube, V_one]
+  · have e : W.V (K.x * E.far) f i = W.V (E.far * K.x) f i := by rw [E.far_x]
     rw [V_mul, V_mul, V_x, hγ, hγ, V_x] at e
     exact e
-  · have e : W.V ((kleinPair p).y * farCycle p) f i = W.V (farCycle p * (kleinPair p).y) f i := by
-      rw [show (kleinPair p).y * farCycle p = farCycle p * (kleinPair p).y from
-        (farCycle_kleinY p).symm]
+  · have e : W.V (K.y * E.far) f i = W.V (E.far * K.y) f i := by rw [E.far_y]
     rw [V_mul, V_mul, V_y, hγ, hγ, V_y] at e
     exact e
 
+omit E in
 /-- The four points of the orbit of `i`. -/
 def InOrbit (i j : X) : Prop := j = i ∨ j = W.ξ i ∨ j = W.η i ∨ j = W.ξ (W.η i)
 
 /-- The 3-cycle fixes the four points of a free orbit. -/
 lemma far_fixes {i : X} (hi : W.Free i) {j : X} (hj : W.InOrbit i j) (f : X → ℂ) :
-    W.V (farCycle p) f j = f j := by
-  obtain ⟨γ, hγ, h3, hξ, hη⟩ := W.exists_far
+    W.V E.far f j = f j := by
+  obtain ⟨γ, hγ, h3, hξ, hη⟩ := W.exists_far E
   have inj {k l : X} (h : γ k = γ l) : k = l := by rw [← h3 k, h, h3]
-  have hmem : farCycle p ∈ alternatingGroup α := (isThreeCycle_farCycle p).mem_alternatingGroup
   have hO : W.InOrbit i (γ i) := by
     by_contra hno
     have n1 : i ≠ γ i := fun e => hno (Or.inl e.symm)
     have n2 : W.ξ i ≠ γ i := fun e => hno (Or.inr (Or.inl e.symm))
     have n3 : W.η i ≠ γ i := fun e => hno (Or.inr (Or.inr (Or.inl e.symm)))
     have n4 : W.ξ (W.η i) ≠ γ i := fun e => hno (Or.inr (Or.inr (Or.inr e.symm)))
-    have e : W.orbitSum i (W.V (farCycle p) (Pi.single (γ i) 1)) =
-        W.orbitSum i (Pi.single (γ i) 1) :=
-      (W.isTrace_orbitSum i).alternatingGroup_le hmem (Pi.single (γ i) 1)
+    have e : W.orbitSum i (W.V E.far (Pi.single (γ i) 1)) = W.orbitSum i (Pi.single (γ i) 1) :=
+      (W.isTrace_orbitSum i).even_le E E.far_mem (Pi.single (γ i) 1)
     rw [orbitSum_apply, orbitSum_apply, hγ, hγ, hγ, hγ, Pi.single_eq_same,
       Pi.single_eq_of_ne n1, Pi.single_eq_of_ne n2, Pi.single_eq_of_ne n3,
       Pi.single_eq_of_ne n4, Pi.single_eq_of_ne (fun h => hi.hξ (inj h)),
@@ -635,8 +772,9 @@ lemma far_fixes {i : X} (hi : W.Free i) {j : X} (hj : W.InOrbit i j) (f : X → 
   · rw [h, hη, hfix]
   · rw [h, hξ, hη, hfix]
 
-/-- The permutations that act trivially on the functions on the orbit of `i`. -/
-def orbitKernel (i : X) : Subgroup (Equiv.Perm α) where
+omit E in
+/-- The elements that act trivially on the functions on the orbit of `i`. -/
+def orbitKernel (i : X) : Subgroup G where
   carrier := {g | ∀ f j, W.InOrbit i j → W.V g f j = f j}
   mul_mem' {g h} hg hh f j hj := by rw [V_mul, hg _ j hj, hh _ j hj]
   one_mem' f j _ := by rw [V_one]
@@ -646,13 +784,12 @@ def orbitKernel (i : X) : Subgroup (Equiv.Perm α) where
     exact e.symm
 
 /-- An even permutation maps functions that vanish on a free orbit to such functions. -/
-lemma vanish {i : X} (hi : W.Free i) {h : Equiv.Perm α} (hh : h ∈ alternatingGroup α)
-    {f : X → ℂ} (hf : ∀ j, W.InOrbit i j → f j = 0) (j : X) (hj : W.InOrbit i j) :
-    W.V h f j = 0 := by
+lemma vanish {i : X} (hi : W.Free i) {h : G} (hh : h ∈ E.even) {f : X → ℂ}
+    (hf : ∀ j, W.InOrbit i j → f j = 0) (j : X) (hj : W.InOrbit i j) : W.V h f j = 0 := by
   have key (v : X → ℂ) : W.orbitSum i (W.circ (W.V h f) v) = 0 := by
     have e : W.orbitSum i (W.V h (W.circ f (W.V h⁻¹ v))) =
         W.orbitSum i (W.circ f (W.V h⁻¹ v)) :=
-      (W.isTrace_orbitSum i).alternatingGroup_le hh (W.circ f (W.V h⁻¹ v))
+      (W.isTrace_orbitSum i).even_le E hh (W.circ f (W.V h⁻¹ v))
     rw [V_circ, V_mul_inv] at e
     rw [e, orbitSum_circ, hf i (Or.inl rfl), hf (W.ξ i) (Or.inr (Or.inl rfl)),
       hf (W.η i) (Or.inr (Or.inr (Or.inl rfl))),
@@ -668,36 +805,42 @@ lemma vanish {i : X} (hi : W.Free i) {h : Equiv.Perm α} (hh : h ∈ alternating
 /-- Step 3: there are no free points. -/
 lemma not_free (i : X) : ¬ W.Free i := by
   intro hi
-  have hle : alternatingGroup α ≤ W.orbitKernel i := by
-    refine alternatingGroup_le_of_farCycle (p := p) (fun f j hj => W.far_fixes hi hj f) ?_
-    intro g hg h hh f j hj
-    have e := W.vanish hi hh (f := W.V g (W.V h⁻¹ f) - W.V h⁻¹ f)
-      (fun k hk => by rw [Pi.sub_apply, hg _ k hk, sub_self]) j hj
-    rw [map_sub, Pi.sub_apply, V_mul_inv, sub_eq_zero] at e
-    rw [V_mul, V_mul, e]
-  have hx := hle (kleinX_mem p)
+  have hfar : E.far ∈ W.orbitKernel i := fun f j hj => W.far_fixes E hi hj f
+  have hle : E.even ≤ W.orbitKernel i := by
+    refine E.even_le (alternatingGroup_le_of_farCycle (p := p)
+      (Subgroup.mem_map.mpr ⟨E.far, hfar, E.ι_far⟩) ?_)
+    intro g' hg' h' hh'
+    obtain ⟨g, hg, rfl⟩ := Subgroup.mem_map.mp hg'
+    obtain ⟨h, rfl⟩ := MonoidHom.mem_range.mp (E.le_range hh')
+    have hhg : h * g * h⁻¹ ∈ W.orbitKernel i := by
+      intro f j hj
+      have e := W.vanish E hi (E.mem_even.mpr hh') (f := W.V g (W.V h⁻¹ f) - W.V h⁻¹ f)
+        (fun k hk => by rw [Pi.sub_apply, hg _ k hk, sub_self]) j hj
+      rw [map_sub, Pi.sub_apply, V_mul_inv, sub_eq_zero] at e
+      rw [V_mul, V_mul, e]
+    exact Subgroup.mem_map.mpr ⟨_, hhg, by rw [map_mul, map_mul, map_inv]⟩
+  have hx := hle E.x_mem
   refine hi.hξ (point_ext fun f => ?_)
   have e := hx f i (Or.inl rfl)
   rw [← e]
   exact (W.V_x f i).symm
 
-/-- **The rigidity theorem.** Let the symmetric group of a finite set with at least seven points be
-twisted by a four-group that is regular on four points. In every action of the twisted group on a
-finite set the even permutations act trivially. -/
-theorem eq_one {g : Equiv.Perm α} (hg : g ∈ alternatingGroup α) : W.V g = 1 := by
-  have fixed (i : X) : W.Fixed i := (W.free_or_fixed i).resolve_left (W.not_free i)
-  have hx : W.V (kleinPair p).x = 1 := by
+/-- **The rigidity theorem.** Let `G` be a group of permutations of a finite set with at least seven
+points that contains all even permutations, and twist it by a four-group that is regular on four of
+the points. In every action of the twisted group on a finite set the even permutations act
+trivially. -/
+theorem eq_one {g : G} (hg : g ∈ E.even) : W.V g = 1 := by
+  have fixed (i : X) : W.Fixed i := (W.free_or_fixed E i).resolve_left (W.not_free E i)
+  have hx : W.V K.x = 1 := by
     refine LinearMap.ext fun f => funext fun i => ?_
     rw [V_x, (fixed i).1, Module.End.one_apply]
-  have hm : MeetsConjugates p W.V.ker := by
-    intro g
-    refine Or.inl (MonoidHom.mem_ker.mpr ?_)
-    change W.V (g * (kleinPair p).x * g⁻¹) = 1
+  have hm : E.even ≤ W.V.ker := by
+    refine E.even_le_of_meets fun g => Or.inl (MonoidHom.mem_ker.mpr ?_)
     rw [map_mul, map_mul, hx, mul_one, ← map_mul, mul_inv_cancel, map_one]
-  exact MonoidHom.mem_ker.mp (hm.alternatingGroup_le hg)
+  exact MonoidHom.mem_ker.mp (hm hg)
 
 end TwistedAction
 
-end Symmetric
+end Even
 
 end TwistedSymmetric
