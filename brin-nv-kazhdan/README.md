@@ -4,8 +4,8 @@ M. C. B. Zaremsky's list *Some open problems*, begun in June 2023, asks ([copy o
 2025](https://web.archive.org/web/20251227150449/https://zaremsky.github.io/open_problems.pdf), Section 2, Problem 7): "Do
 the Brin–Thompson groups nV (n ≥ 2) have the Haagerup property? Or Property (T)?" For `2V` the question is also in A.
 Genevois's problem of February 2026 ([Oberwolfach Report 8/2026](https://doi.org/10.4171/OWR/2026/8), Problem 9) and in R.
-Sauer and E. Schesler, [*Higher Brin–Thompson groups are Kazhdan*](https://arxiv.org/abs/2610.09524) (2026), Question 1.3:
-"Does the Brin–Thompson group 2V have property (T)?"
+Sauer and E. Schesler, with an appendix by F. Fournier-Facio, [*Higher Brin–Thompson groups are
+Kazhdan*](https://arxiv.org/abs/2610.09524) (2026), Question 1.3: "Does the Brin–Thompson group 2V have property (T)?"
 
 **All of them have property (T), from `n = 2` on.** So `2V, 3V, 4V, …` are finitely presented simple groups that are not
 sofic, no two of them isomorphic. And the proof gives a criterion for property (T) that applies to any group.
@@ -89,7 +89,7 @@ finds the idea in Farley's paper. The bound under property (T) is one direction 
 ([1998](https://arxiv.org/abs/1302.5789), Theorem 2.1); see also Y. Cornulier ([2013](https://arxiv.org/abs/1302.5982)).
 
 **Generators.** Exchanges generate `nV` by a theorem of Brin (2010). The first step of the proof here, for the baker's map,
-is also the first step of his. One relation is from M. Quick ([2022](https://arxiv.org/abs/1901.04409)). That finitely many
+is also the first step there. One relation is from M. Quick ([2022](https://arxiv.org/abs/1901.04409)). That finitely many
 suffice was known from Quick and, for `2V`, from Sauer and Schesler. That a copy of the group in one half and little more
 generate everything is an argument of Fournier-Facio.
 
@@ -133,10 +133,9 @@ once.
 ## How it was made and checked
 
 AI agents, directed by Sauers, found the proof and wrote the Lean code and this text. The AI systems used are not named
-here. Sauers posed the question on `2V` to them and suggested the use of inexpensive replication. Lean has checked the
-lemmas behind the four theorems, with nothing assumed; the check of the whole package is not finished yet. Every definition
-is tested on examples and counterexamples, and the group is shown to be Brin's by his own definition. AI agents that had no
-part in the proof compared the four statements with the sources and read the part on generators. No human expert has
-reviewed this work.
+here. Sauers posed the question on `2V` to them and suggested the use of inexpensive replication. Lean checks all four
+theorems from its three standard axioms, with nothing else assumed. Every definition is tested on examples and
+counterexamples, and the group is shown to be the one of Brin's definition. AI agents that had no part in the proof compared
+the four statements with the sources and read the part on generators. No human expert has reviewed this work.
 
 Released under the Apache License 2.0; see [`LICENSE`](LICENSE).

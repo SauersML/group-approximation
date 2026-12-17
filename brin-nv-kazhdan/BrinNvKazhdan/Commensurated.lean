@@ -12,9 +12,11 @@ public import BrinNvKazhdan.Defs
 Let a group act on a set `X`, and let `A` be a subset such that every `g` changes `A` in finitely many points only. If the
 group has property (T), then the number of changed points is bounded: `HasPropertyT.exists_ncard_symmDiff_le`.
 
-This is one direction of Theorem 2.1 of G. Robertson and T. Steger, *Negative definite functions and a dynamical
+This is one direction of Theorem 2.1 of G. Robertson and T. Steger, *Negative definite kernels and a dynamical
 characterization of property (T) for countable groups*, Ergodic Theory Dynam. Systems 18 (1998) 247-253, for the counting
-measure. There it comes from the theorem of Delorme and Guichardet; here the unitary representation is written down.
+measure. There it comes from the theorem of Delorme and Guichardet; here the unitary representation is written down. Y.
+Cornulier, *Group actions with commensurated subsets, wallings and cubings* (arXiv:1302.5982), treats the case of the
+counting measure under the name Property FW.
 
 * `HasPropertyT.exists_displacement_le`: in a group with property (T), a vector that is moved little by the Kazhdan set is
   moved little by the whole group, because it is close to an invariant vector;
