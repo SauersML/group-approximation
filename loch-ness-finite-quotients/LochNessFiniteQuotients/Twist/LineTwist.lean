@@ -53,8 +53,9 @@ theorem exists_twist_of_line [SimplyConnectedSpace P] [LocallyPathConnectedSpace
       IsTwistLift p l ε c θ (restrictPunctured T h) k 0 1 := by
   let a : P → Surface := fun x => p x
   have ha : Continuous a := continuous_subtypeVal.comp hp.continuous
+  have hne : IsOpen {x : Surface | x ≠ basePoint} := isOpen_ne
   have hv : IsOpenMap (Subtype.val : {x : Surface // x ≠ basePoint} → Surface) :=
-    isOpen_ne.isOpenMap_subtypeVal
+    hne.isOpenMap_subtypeVal
   have hao : IsOpenMap a := hv.comp hp.isCoveringMap.isOpenMap
   have hF : ∀ x y : P, a x = a y ↔ x ∈ MulAction.orbit F y := fun x y =>
     ⟨fun h => hp.apply_eq_iff_mem_orbit.1 (Subtype.ext h),

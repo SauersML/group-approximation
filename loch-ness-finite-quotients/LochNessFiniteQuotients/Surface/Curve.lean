@@ -37,6 +37,11 @@ theorem continuous_zCoord : Continuous zCoord := continuous_fst.comp continuous_
 
 theorem continuous_wCoord : Continuous wCoord := continuous_snd.comp continuous_subtypeVal
 
+/-- A map to the surface is continuous on a set if its two coordinates are. -/
+theorem continuousOn_surface {α : Type*} [TopologicalSpace α] {f : α → Surface} {s : Set α}
+    (h : ContinuousOn (fun t => (f t).1) s) : ContinuousOn f s := fun t ht =>
+  tendsto_subtype_rng.2 (h t ht)
+
 /-- The point `(0, 0)`. -/
 def basePoint : Surface := ⟨(0, 0), by simp⟩
 
@@ -103,8 +108,7 @@ theorem exists_chart_of_inverse {c : Surface → ℂ} {N : Set Surface} (hc : Co
       open_source := hN
       open_target := hT
       continuousOn_toFun := hc
-      continuousOn_invFun := (IsInducing.subtypeVal.continuousOn_iff (f := k)).2
-        (hg.congr fun v hv => hk v hv) }
+      continuousOn_invFun := continuousOn_surface (hg.congr fun v hv => hk v hv) }
   exact ⟨e, rfl, rfl, fun _ => rfl⟩
 
 /-- Where `w ≠ 0`, the coordinate `z` is a chart. -/
@@ -660,7 +664,7 @@ theorem exists_lift_upper (q : Surface) {u : ℝ → ℂ} (hu : Continuous u) (h
       continuousOn_root.comp hu.continuousOn hi
     have h2 : ContinuousOn (fun t => ε * root (u t)) (Icc 0 1) := continuousOn_const.mul h1
     have h3 : ContinuousOn (fun t => (u t, ε * root (u t))) (Icc 0 1) := hu.continuousOn.prodMk h2
-    exact (IsInducing.subtypeVal.continuousOn_iff (f := f)).2 h3
+    exact continuousOn_surface h3
   · change ε * root (u 0) = wCoord q
     rw [h0, hqε]
 

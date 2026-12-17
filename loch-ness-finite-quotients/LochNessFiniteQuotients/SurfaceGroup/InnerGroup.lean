@@ -36,6 +36,8 @@ open Set
 noncomputable def evenElt (l : List Letter) (h : Even l.length) : surfaceGroup :=
   ⟨wordProd letters l, wordProd_mem h⟩
 
+theorem even_pair (i j : Letter) : Even [i, j].length := ⟨1, rfl⟩
+
 theorem exists_evenElt (γ : surfaceGroup) : ∃ l h, evenElt l h = γ := by
   obtain ⟨l, h1, h2⟩ := (mem_evenGroup_iff (L := letters)).1 γ.2
   exact ⟨l, h1, Subtype.ext h2⟩
@@ -329,7 +331,7 @@ theorem exists_le_innerGroup {T : Set surfaceGroup} (hT : T.Finite) :
 
 /-- The product of the letters `m` and `m + 1`, for `1 ≤ m`. -/
 noncomputable def bridge (m : ℕ) (hm : 1 ≤ m) : surfaceGroup :=
-  evenElt [.turn m (by omega), .turn (m + 1) (by omega)] ⟨1, rfl⟩
+  evenElt [.turn m (by omega), .turn (m + 1) (by omega)] (even_pair _ _)
 
 open Classical in
 /-- A homomorphism that kills the inner group and keeps the bridge. -/
@@ -402,7 +404,7 @@ theorem bridge_conj_not_mem {n m : ℕ} (hm : 1 ≤ m) (h : n < m) (g : surfaceG
 /-! ### The loop around the point -/
 
 /-- The loop around the point `p`: the square of the parabolic letter. -/
-noncomputable def loop : surfaceGroup := evenElt [.par, .par] ⟨1, rfl⟩
+noncomputable def loop : surfaceGroup := evenElt [.par, .par] (even_pair _ _)
 
 theorem loop_mem_innerGroup (n : ℕ) : loop ∈ innerGroup n := by
   refine evenElt_mem fun i hi => ?_
