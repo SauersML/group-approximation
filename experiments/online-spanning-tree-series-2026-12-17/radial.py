@@ -4,7 +4,9 @@ H(x,b) = 1/2 <b, A(x) b>, G = H(x, grad G), so G = 1/2 dist(0,x)^2 for the metri
 Conjugate points need a plane containing the velocity A b with positive curvature.
 Along x' = H_b, b' = -H_x put N = H_bx, S = H_xx, W = A^-1, D = W' + N^T W + W N. Then the curvature form is
     R = S - 1/2 (D' + N^T D + D N) + 1/4 D A D        (quadratic form on vectors dx).
-Here: its largest eigenvalue orthogonal to the velocity, divided by |velocity|^2 (= largest sectional curvature).
+Here: its largest eigenvalue orthogonal to the velocity, h = (largest sectional curvature) * |velocity|^2.
+If b = grad G then |velocity|^2 = 2 G. On the path to x the Jacobi equation is J'' = -R J with t^2 R <= max h, so by
+Hardy's inequality  int |J'|^2 >= int |J|^2 / (4 t^2)  there is no conjugate point as long as h <= 1/4.
 Part 1: self-tests (hyperbolic plane -1, sphere +1).
 Part 2: random states, B_k = k b_k decreasing with  -dlog B/dlog k <= gamma.
 Part 3: states and b on true characteristics, started near x = 0 and followed to total mass 1.
@@ -58,9 +60,8 @@ def largest(mod, x, b):
     F = np.linalg.cholesky(A)
     R = F.T @ R @ F
     u = F.T @ b
-    n2 = u @ u
     Q = np.linalg.svd(u.reshape(1, -1))[2][1:].T
-    R = Q.T @ ((R + R.T) / 2) @ Q / n2
+    R = Q.T @ ((R + R.T) / 2) @ Q
     w = np.linalg.eigvalsh(R)
     return w[-1], 1e-10 * (1 + abs(w).max())
 
@@ -71,13 +72,13 @@ def selftest():
     T = np.zeros((n,) * 4)
     T[n - 1, n - 1] = 2 * I
     x, b = np.array([0.3, 0.2, 0.7]), np.array([0.4, -1.1, 0.6])
-    print("hyperbolic, expected -1:", largest((np.zeros((n, n)), np.zeros((n,) * 3), T), x, b)[0])
+    print("hyperbolic, expected -1:", largest((np.zeros((n, n)), np.zeros((n,) * 3), T), x, b)[0] / (x[2] ** 2 * b @ b))
     T = np.zeros((n,) * 4)
     for a in range(n):
         for c in range(n):
             T[a, c, a, c] -= 1
             T[a, c, c, a] -= 1
-    print("sphere, expected 1:", largest((I, np.zeros((n,) * 3), T), x, b)[0], flush=True)
+    print("sphere, expected 1:", largest((I, np.zeros((n,) * 3), T), x, b)[0] / (b @ b - (b @ x) ** 2), flush=True)
 
 
 def state(K):
@@ -89,7 +90,7 @@ def state(K):
 
 def random_states(K, mod, gamma, n):
     k = np.arange(1, K + 1)
-    best, count = (-np.inf,), 0
+    best, count, over = (-np.inf,), 0, 0
     for _ in range(n):
         y = state(K)
         slope = np.zeros(K)
@@ -101,9 +102,10 @@ def random_states(K, mod, gamma, n):
         B = rng.uniform(0.2, 2) * np.exp(-np.cumsum(slope * np.log(k / np.maximum(k - 1, 1))))
         w, tol = largest(mod, y / k, B / k)
         count += w > tol
+        over += w > 0.25
         if w > best[0]:
             best = (w, y, B)
-    print("K %d slope <= %g: largest %.5g, positive %d of %d" % (K, gamma, best[0], count, n))
+    print("K %d slope <= %g: largest h %.5g, positive %d, above 1/4 %d, of %d" % (K, gamma, best[0], count, over, n))
     if best[0] > 0:
         big = np.nonzero(best[1] > 1e-3)[0]
         print("    y", {int(i + 1): round(float(best[1][i]), 4) for i in big}, "B", np.round(best[2], 3).tolist(), flush=True)
@@ -143,7 +145,7 @@ def characteristics(K, mod, n):
             x = x + h / 6 * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0])
             b = b + h / 6 * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1])
             step += 1
-    print("K %d characteristics: largest %.5g, positive %d of %d states; steepest slope of B %.4g, smallest B %.4g"
+    print("K %d characteristics: largest h %.5g (1/4 allowed), positive %d of %d states; steepest slope of B %.4g, smallest B %.4g"
           % (K, best[0], count, states, slope, low))
     big = np.nonzero(best[1] > 1e-2)[0]
     print("    y", {int(i + 1): round(float(best[1][i]), 4) for i in big}, "B", np.round(best[2], 3).tolist(), flush=True)
