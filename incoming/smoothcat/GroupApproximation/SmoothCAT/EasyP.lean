@@ -254,7 +254,7 @@ theorem isGood_of_fan (h : IsRadial o R c) (κ0 : 0 < κ) (Λ0 : 0 ≤ Λ) (δ0 
     have e : y = x := F.unique b κ0 Λ0 h1 (KA yK) xA r (by rw [hy, ← off x xK, x0])
     exact xK (e ▸ yK)
   -- the pairs of points on one ray are the parameters
-  obtain ⟨G, hG⟩ : ∃ G : Set (Y × Y), G = {p | (p.1 ∈ K ∧ φ' p.1 = 0) ∧ (p.2 ∈ K ∧ φ p.2 = 0) ∧
+  obtain ⟨G, hG⟩ : ∃ G : Set (Y × Y), G = {p : Y × Y | (p.1 ∈ K ∧ φ' p.1 = 0) ∧ (p.2 ∈ K ∧ φ p.2 = 0) ∧
     OnRay y₀ p.1 p.2 ∧ dist y₀ p.2 ≤ dist y₀ p.1} := ⟨_, rfl⟩
   have memG : ∀ x y, (x, y) ∈ G ↔ (x ∈ K ∧ φ' x = 0) ∧ (y ∈ K ∧ φ y = 0) ∧ OnRay y₀ x y ∧
       dist y₀ y ≤ dist y₀ x := fun x y => by
