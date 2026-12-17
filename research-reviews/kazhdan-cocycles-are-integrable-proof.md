@@ -88,6 +88,7 @@ Web searches in ordinary mathematical words, and the pages named here. I found n
 - **Adams and Spatzier, "Kazhdan groups, cocycles and trees", Amer. J. Math. 112 (1990).** As quoted in later papers: over an ergodic probability measure preserving action, a cocycle of a group with (T) into the isometries of a tree, and also of a real tree, is cohomologous to one into a point stabilizer. The second case of Lemma 2 is close to this and should cite it. I did not read the original. The case of infinite measure with an `L^r` condition is not in what I saw.
 - **Ma and Messaci, arXiv:2506.19043.** Extends the method of Adams and Spatzier to median spaces. I saw excerpts only; no statement on integrability appeared in them.
 - **Bader, Furman, Sauer, arXiv:1006.5193.** I saw the first part, through a tool that returned excerpts. Integrability of couplings is a hypothesis there. For Sp(n,1) they need `L^2`, through Fisher and Hitchman (arXiv:math/0511666), and they say that this assumption might be relaxed or removed. The theorem reviewed here is a step in that direction for cocompact lattices, but it reaches `L^2` only if `p_G > 4`, which I have not seen stated for any Sp(n,1). They also quote a theorem of Shalom that lattices in most simple Lie groups are `L^2`-integrable; this concerns the lattices, not arbitrary couplings.
+- **arXiv:2003.05237**, on tautness for complex hyperbolic spaces, was withdrawn by its author because of a problem in a lemma. It should not be cited as a result.
 
 ## 7. Not checked
 
@@ -118,7 +119,7 @@ Same reviewer, 16 December 2026. The text now has the form of two pages. SHA-256
 - The paragraph "A heuristic, not checked" is honest. It claims no result, and it says that nothing in it is proved. I did not verify the heuristic.
 - For free groups, the page that is cited states its theorem for orbit equivalences. Its proof gives the statement on couplings as well, since the Proposition in Section 2 there allows an arbitrary measurable `γ`.
 
-**Sources read for this, in the papers themselves:** Bader, Furman and Sauer, arXiv:1006.5193v2, pages 1 to 18 and 40 to 46; Marrakchi and de la Salle, arXiv:2001.02490v3, pages 1 to 5 and 17 to 22; Fisher and Hitchman, arXiv:math/0511666v3, pages 1 to 6. This replaces what sections 6 and 7 say about how much of the first and the third I had seen, and about the pages on free groups and surface groups.
+**Sources read for this, in the papers themselves:** Bader, Furman and Sauer, arXiv:1006.5193v2, pages 1 to 18 and 40 to 46; Marrakchi and de la Salle, arXiv:2001.02490v3, pages 1 to 5 and 17 to 22; Fisher and Hitchman, arXiv:math/0511666v3, pages 1 to 6; arXiv:2003.05237v2, pages 1 to 5. This replaces what sections 6 and 7 say about how much of the first and the third I had seen, and about the pages on free groups and surface groups.
 
 **Not checked:** the proof of `random-bending-leaves-no-rate`, of which I read only the claim page; the theorem of Gaboriau used for free groups; the proofs of Fisher and Hitchman, which their paper only sketches; the paper of Adams and Spatzier. No human has checked this second reading.
 
@@ -145,7 +146,3 @@ An earlier form of the Remark gave a wrong reason for the missing common bound. 
 **Claim page.** The section with the paragraph "A heuristic, not checked", which section 8 mentions, has been removed, and item 3 of "What it is for" now says only that no proof was found. What section 8 says about that paragraph concerns the earlier form. The rest is unchanged.
 
 No human has checked this third reading.
-
-## Added when the page was put here
-
-One line of this review, on a paper that is not used, was left out. Nothing else was changed.
