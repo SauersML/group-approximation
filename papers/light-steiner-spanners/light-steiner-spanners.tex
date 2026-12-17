@@ -1,0 +1,652 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,tikz}
+\usepackage[font=small,skip=6pt]{caption}
+\usepackage[hidelinks]{hyperref}
+\makeatletter
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{1.4ex \@plus .5ex \@minus .2ex}{-1em}{\normalfont\normalsize\bfseries}}
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2.6ex \@plus -.6ex \@minus -.2ex}{1.4ex \@plus .2ex}{\normalfont\Large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.2ex \@plus -.6ex \@minus -.2ex}{1ex \@plus .2ex}{\normalfont\large\bfseries}}
+\makeatother
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\MST}{MST}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{2em}
+\title{\vspace{-3.5em}Light Steiner spanners in every dimension}
+\author{} % left open
+\date{}
+\begin{document}
+\maketitle
+\vspace{-5em}
+\begin{abstract}\noindent
+For every finite set of points in $\mathbb R^d$, $d\ge3$, we build a network of segments, with junctions allowed
+anywhere, in which every two of the points are joined by a way at most $1+\eps$ times as long as their distance. Its
+total length is at most $C_d\,\eps^{-d/2}$ times the length of a minimum spanning tree. By a lower bound of Bhore and T\'oth
+this is the right order in $\eps$. They had proved the same upper bound in the plane and asked for it in all dimensions.
+\end{abstract}
+{\centering\footnotesize Not peer reviewed. Found, written and read by AI agents; no human expert has reviewed it.
+Not checked in Lean.\par}
+\section{How long must good roads be?}
+
+Finitely many towns $P\subset\mathbb R^d$ are to be joined by roads. The cheapest way with direct links only is a
+minimum spanning tree; let $\MST(P)$ be its length. But on this tree the way between two towns can be very long, even if
+they are close to each other. Suppose that no way may be more than a fraction $\varepsilon$ longer than the straight
+line. Roads may branch and cross anywhere. How much longer than the tree do they have to be?
+
+A \emph{network} on $P$ is a finite union of segments that contains $P$. Its \emph{stretch} is the largest ratio, over
+all pairs of points of $P$, of the shortest way in the network to the distance.
+
+\begin{theorem}\label{thm:main}
+For every $d\ge 3$ there is a constant $C_d$ such that for all $0<\varepsilon\le\frac12$ every finite set
+$P\subset\mathbb R^d$ with at least two points has a network of stretch at most $1+\varepsilon$ and of length at most
+\[
+C_d\,\varepsilon^{-d/2}\,\MST(P).
+\]
+\end{theorem}
+
+The bound depends neither on the number of points nor on the ratio of their distances. For $d=2$ the same was proved by
+Bhore and T\'oth~\cite{BT21plane}. They also proved that the power of $\varepsilon$ is the best possible~\cite{BT21}: for
+every $d\ge2$ and $\varepsilon\le 1/d$ there are sets $P$ for which every such network has length at least
+$c_d\,\varepsilon^{-d/2}\MST(P)$, with $c_d>0$. They asked whether $\varepsilon^{-d/2}$ is always enough
+\cite[Question~1]{BT21plane}, and T\'oth posed the problem again in 2025 \cite[Section~5.13]{Dag25}.
+Theorem~\ref{thm:main} answers this for $d\ge3$.
+
+\paragraph{History.} In computer science a network of small stretch is called a \emph{spanner}, a \emph{Steiner} spanner if
+junctions outside $P$ are allowed, and its length divided by $\MST(P)$ is its \emph{lightness}. Without junctions, Das,
+Heffernan and Narasimhan~\cite{DHN93} for $d=3$, and Das, Narasimhan and Salowe~\cite{DNS95} for all $d$, showed
+(with complete proofs in the book of Narasimhan and Smid~\cite{NS07}) that
+the lightness can be bounded in terms of $\varepsilon$ and $d$ alone. We use this for stretch $2$. Le and Solomon~\cite{LS19} found the right power,
+$\varepsilon^{-d}$ up to a logarithm. With junctions much less is needed. Le and Solomon proved the upper bound
+$\varepsilon^{-(d+1)/2}$ for $d\ge3$, up to logarithms of $1/\varepsilon$~\cite[Theorem~1.7]{LS20}, and in the plane
+$\varepsilon^{-1}$ times the logarithm of the ratio of the largest to the smallest distance~\cite{LS20plane}; Bhore and
+T\'oth removed this last factor. So for $d\ge3$ about a factor $\varepsilon^{-1/2}$ was left between the two bounds
+\cite{BT22,FKT26}.
+
+Two older ideas are used here. The first is the theorem of Jones~\cite{Jon90} for the plane and Okikiolu~\cite{Oki92}
+for all dimensions, which says how much a connected set of given length can bend, over all places and sizes together. Azzam and
+Schul~\cite{AS12} used it to add shortcuts to a set until its stretch is bounded: they build where the set is not flat,
+and also where small bends have added up. We follow their plan, with stretch $1+\varepsilon$ in place of a constant. The
+second is the shallow-light tree with junctions, studied by Elkin and Solomon~\cite{ES15} and by Solomon~\cite{Sol15}, on which
+the planar theorem rests. Our roads begin with similar trees.
+
+\section{The idea}
+
+\paragraph{One place.} Put $\theta=\sqrt\varepsilon$. A road of length $D$ may leave the straight line by about
+$\theta D$, since this makes it longer by about $\theta^2D=\varepsilon D$ only. So all pairs of points whose joining
+segments lie in the same tube of length $D$ and width $\theta D$ can share one road. Tubes point in about
+$K=\theta^{-(d-1)}$ different directions. From its town each traveller reaches the tube on a small tree: the first
+branches are short and may turn sharply, later ones are longer and nearly straight. The costs of these stages form a
+geometric series, so the tubes decide.
+
+\paragraph{All places.} If this were done in every ball of every size $D=2^j$, the cost would grow with the number of
+sizes. But where the points lie almost on a line, one can travel from point to point on roads of smaller size. For the
+places where they do not, the theorem of Jones and Okikiolu pays. This settles everything except the \emph{crowded} balls,
+those in which the tree is much longer than their size $D$. In such a ball a tree of length $\ell$ meets at most about
+$\ell/(\theta D)$ tubes of each direction. A road of length $D$ in each of them costs $\theta^{-d}\ell$ in all, which is what we can
+afford, but only once: the same piece of the tree may lie in crowded balls of $\log(1/\varepsilon)$ different sizes. A
+simple count therefore gives Theorem~\ref{thm:main} with an extra factor $\log(1/\varepsilon)$. Two observations remove it.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[line cap=round,line join=round,font=\footnotesize]
+\definecolor{road}{RGB}{28,92,150}
+\definecolor{tube}{RGB}{214,229,242}
+\begin{scope}
+\foreach \y in {0,1.1,1.65,3.05} \draw[black!35,densely dashed] (0,\y-.17) rectangle (5.6,\y+.17);
+\foreach \y in {.55,2.2} \fill[tube] (0,\y-.17) rectangle (5.6,\y+.17);
+\foreach \y in {.55,2.2} {
+  \draw[road,line width=1.1pt] (1.25,\y)--(4.35,\y);
+  \draw[road,line width=.6pt] (.12,\y+.11)--(.3,\y-.02)--(.65,\y+.03)--(1.25,\y) (.2,\y-.13)--(.3,\y-.02) (.5,\y+.14)--(.65,\y+.03);
+  \draw[road,line width=.6pt] (5.48,\y-.1)--(5.3,\y+.02)--(4.95,\y-.03)--(4.35,\y) (5.42,\y+.13)--(5.3,\y+.02);
+  \foreach \p in {(.12,\y+.11),(.2,\y-.13),(.5,\y+.14),(5.48,\y-.1),(5.42,\y+.13)} \fill \p circle (1.1pt);}
+\foreach \p in {(.2,.05),(.55,-.08),(.35,1.72),(.1,1.57),(.6,1.66),(5.3,1.05),(5.5,1.18),(5.15,3.1),(5.45,3.0)} \fill \p circle (1.1pt);
+\node[road] at (2.8,2.62) {two ends: one road};
+\node[black!60] at (2.8,1.1) {one end only: no road};
+\draw[<->,>=stealth] (0,-.42)--node[below=1pt] {$D$} (5.6,-.42);
+\draw[<->,>=stealth] (5.8,2.03)--node[right=0pt] {$\theta D$} (5.8,2.37);
+\node at (2.8,-1.2) {(a)};
+\end{scope}
+\begin{scope}[shift={(8.75,1.35)}]
+\begin{scope}
+\clip (0,0) circle (1.75);
+\foreach \i in {-5,...,5} \foreach \j in {-5,...,5}
+  \draw[road,line width=1pt,shift={(.35*\i,.35*\j)},rotate={mod(67*\i*\i+41*\j+23*\i*\j+3600,180)}] (-.14,0)--(.14,0);
+\end{scope}
+\draw (0,0) circle (1.75);
+\draw[line width=.9pt] (.35,.35) circle (.4375);
+\coordinate (s1) at (.35,.7875); \coordinate (s2) at (.35,-.0875);
+\node at (0,-2.05) {size $D$};
+\node at (0,-2.55) {(b)};
+\end{scope}
+\begin{scope}[shift={(12.95,1.35)}]
+\begin{scope}
+\clip (0,0) circle (1.75);
+\foreach \i in {-5,...,5} \foreach \j in {-5,...,5}
+  \draw[black!45,line width=.7pt,shift={(.35*\i+.12,.35*\j+.1)},rotate={mod(59*\i+83*\j*\j+31*\i*\j+3600,180)}] (-.14,0)--(.14,0);
+\foreach \i in {-1,0,1} \foreach \j in {-1,0,1}
+  \draw[road,line width=2.2pt,shift={(1.4*\i,1.4*\j)},rotate={mod(67*(\i+1)*(\i+1)+41*(\j+1)+23*(\i+1)*(\j+1)+3600,180)}] (-.56,0)--(.56,0);
+\end{scope}
+\draw[line width=.9pt] (0,0) circle (1.75);
+\coordinate (t1) at (0,1.75); \coordinate (t2) at (0,-1.75);
+\node at (0,-2.05) {size $D'=D/4$, enlarged};
+\node at (0,-2.55) {(c)};
+\end{scope}
+\draw[black!40,line width=.4pt] (s1)--(t1) (s2)--(t2);
+\end{tikzpicture}
+\caption{(a) Tubes of one direction in a crowded ball. A tube needs a road only if it has points at both ends. (b) The
+piece of the tree that pays for a full place, for $d=3$ and seen from the front: strokes of length $\theta D$, spread
+like a surface. (c) The small ball in (b). If it is a full place of its own, it needs the grey strokes, of length
+$\theta D'$. What the large place takes here (blue) has only a quarter of their total length: the fraction $D'/D$, and
+$(D'/D)^{d-2}$ in $\mathbb R^d$.}
+\label{fig:idea}
+\end{figure}
+
+\paragraph{A road needs two ends.} A tube that contains points near one end only needs no road
+(Figure~\ref{fig:idea}a). To use this, give weights to the points of a crowded ball of size $D$, as large as possible
+in total, but such that each ball of radius $r$ between $\theta D$ and $D$ gets at most about $(r/\theta D)^{d-1}$. So the
+weight is spread at least as thinly as on a surface of dimension $d-1$. Let $T$ be the total weight; it is at most about $K$. For each direction the points
+lie in at most about $T$ tubes, so the simple count gives $KT$ roads. But counting pairs of ends shows that at most about
+\[
+T^2=KT\cdot\frac TK
+\]
+tubes, of all directions together, have points at both ends. So all directions are needed only in a \emph{full} place,
+one with $T\approx K$. (The branches of the small trees are counted in the same way, stage by stage.)
+
+\paragraph{A piece of the tree is rarely needed twice.} In a place of size $D$, weight $1$ stands for a piece of the
+tree of length $\theta D$. Take a place of size $D$ and a ball of smaller size $D'$ in it. The large place uses at most
+about
+\[
+\theta D\cdot\Bigl(\frac{D'}{\theta D}\Bigr)^{d-1}=\Bigl(\frac{D'}{D}\Bigr)^{d-2}\cdot\theta D'K
+\]
+of the tree in the small ball. But if the small ball is a full place too, it has a length of at least about $\theta D'K$ to
+pay with (Figure~\ref{fig:idea}b,\,c). For $d\ge3$ the first number is much smaller than the second as soon as $D'$ is much smaller than
+$D$. So let the largest places choose first which pieces of the tree pay for them. All larger places together, if their
+sizes are a large enough constant factor apart, leave at least half of what the small one needs. Hence each piece of the tree pays
+for a bounded number of sizes, and not for $\log(1/\varepsilon)$ of them.
+
+If a place is not full, say $T\approx2^{-u}K$, then it needs fewer roads by the factor $2^{-u}$, while the number of
+sizes for which a piece of the tree pays grows only like $1+u$. The sum over $u$ converges. In the plane $d-2=0$, and
+this argument says nothing.
+
+\paragraph{Who pays in the end.} What remains is to bound the length of the tree inside crowded balls. There a shortest
+network through a fine net of points can be made much shorter if it only has to reach a coarser net: cut out the ball
+and join the loose ends along its boundary. The savings add up to at most a constant times $\MST(P)$.
+
+We quote the theorem of Jones and Okikiolu, the existence of light graphs of stretch $2$ without junctions, the
+covering theorem of Besicovitch, and the fact that finitely many points have a shortest connected set through them,
+which is a finite tree of segments. Everything else is proved below.
+\section{Nets, pairs and thin places}
+
+Fix $d\ge3$ and a finite set $P\subset\mathbb R^d$ with at least two points, and let $M=\MST(P)$. By $C,c>0$ we denote
+constants that depend on $d$ only and may change from line to line. It is enough to find, for $\eps\le\eps_0(d)$, a
+network of length at most $C\eps^{-d/2}M$ and stretch at most $1+C\eps$: then replace $\eps$ by a small multiple of
+itself, and for larger $\eps$ use the network for $\eps_0$. We put $\theta=\sqrt\eps$. We write $|\cdot|$ for distances,
+for lengths and for numbers of elements, and $B(x,r)$ for closed balls.
+
+\paragraph{Nets.} For $j\in\mathbb Z$ let $N_j=P$ if $2^j$ is at most the smallest distance in $P$; otherwise let $N_j$
+be a maximal subset of $N_{j-1}$ whose points have distances at least $2^j$. So the nets $N_j$ decrease in $j$, and
+every point of $P$ is within $2^{j+1}$ of $N_j$. Fix $m$ with $\eps/16<2^{-m}\le\eps/8$.
+
+\paragraph{Pairs and places.} A \emph{pair of class $j$} consists of two points $a,b\in N_{j-m}$ with
+$2^j\le|ab|<2^{j+1}$. A \emph{place of class $j$} is a point of $N_j$ together with the number $j$, where
+$2^j\le\operatorname{diam}P$. Whenever a class $j$ is given, $D=2^j$. We assign to each pair $(a,b)$ of class $j$ a place
+$q(a,b)$ of class $j$ within $2D$ of $a$. So $a,b\in B(q(a,b),4D)$.
+
+\begin{lemma}\label{lem:pairs}
+If a connected network on $P$ joins all pairs of all classes with stretch at most $1+C\eps$, then its stretch is at
+most $1+C'\eps$.
+\end{lemma}
+\begin{proof}
+Let $\psi<\infty$ be the stretch, and let $a,b\in P$ with $2^j\le|ab|<2^{j+1}$. Choose $a',b'\in N_{j+1-m}$ within
+$2^{j+2-m}\le\eps2^{j-1}$ of $a$ and $b$. Then $0<(1-\eps)|ab|\le|a'b'|\le(1+\eps)|ab|<2^{j+2}$, so $(a',b')$ is a pair of class at most
+$j+1$. The way over $a'$ and $b'$ has length at most $\psi\eps|ab|+(1+C\eps)(1+\eps)|ab|$. Hence
+$\psi(1-\eps)\le(1+C\eps)(1+\eps)$.
+\end{proof}
+
+\paragraph{The graph $\Gamma$.} We start from a light graph whose stretch is only bounded.
+
+\begin{theorem}[Das, Heffernan, Narasimhan \cite{DHN93}; Das, Narasimhan, Salowe \cite{DNS95}; see also \cite{LS19,NS07}]
+\label{thm:light}
+There is a graph $\Gamma$ with vertex set $P$ and straight edges, of stretch at most $2$ and length at most $CM$.
+\end{theorem}
+
+These theorems treat stretch $1+\eps'$ for small $\eps'$; we take a fixed small $\eps'$.
+We fix $\Gamma$ and regard it also as a subset of $\mathbb R^d$. For a place $q$ of class $j$ let $\beta(q)$ be the
+smallest $\beta$ such that $\Gamma\cap B(q,20D)$ lies within distance $\beta D$ of a line $L(q)$. So $\beta(q)\le20$.
+
+\begin{theorem}[Jones \cite{Jon90}, Okikiolu \cite{Oki92}]\label{thm:jones}
+$\sum\beta(q)^22^j\le C|\Gamma|\le CM$, where the sum is over all $j$ and all places $q$ of class $j$.
+\end{theorem}
+
+The usual form is $\sum_Q\beta_\Gamma(3Q)^2\operatorname{diam}Q\le C|\Gamma|$ for connected $\Gamma$, with the sum over
+all dyadic cubes \cite[Theorem~1.2]{BM20}; there the distance to the best line is divided by $\operatorname{diam}3Q$. It gives the form above:
+$B(q,20D)\subset3Q$ for a dyadic cube $Q\ni q$ of side between $20D$ and $40D$, so $\beta(q)\le C\beta_\Gamma(3Q)$, and each $Q$ serves
+at most $C$ places.
+
+A place $q$ is \emph{thin} if $\beta(q)<\theta/100$. Then for $x,y,y'\in\Gamma\cap B(q,20D)$ with $|xy|,|xy'|\ge D/100$
+the lines $xy$ and $xy'$ have angle at most $C\theta$ with $L(q)$. So $y$ and $y'$ lie \emph{on the same side} or
+\emph{on opposite sides} of $x$, seen along $L(q)$.
+
+\section{The roads at one place}\label{sec:roads}
+
+For $0\le i\le I$ let $\varphi_i=\theta2^{i/4}$, where $I$ is the smallest index with $\varphi_I\ge1$. So
+$2^{-I}\le\eps^2$. For a class $j$ let
+\[
+h_i=c_12^{-i}D,\qquad s_i=\varphi_ih_i=c_1\theta2^{-3i/4}D,
+\]
+with a small constant $c_1$. Let $V_i$ be a maximal set of unit vectors with mutual angles at least $\varphi_i$.
+So every unit vector has angle at most $\varphi_i$ with some $w\in V_i$, and at most $C(1+\alpha/\varphi_i)^{d-1}$ vectors
+of $V_i$ have angle at most $\alpha$ with a given one. For $w\in V_i$ let $Z_i(w)$ be a lattice with
+steps $s_i$ in $d-1$ directions orthogonal to $w$ and step $h_i$ along $w$, and let $\mathcal T_i(w)$ be the
+tiling of space by the boxes of this lattice.
+
+\paragraph{The route of a pair.} Let $(a,b)$ be a pair of class $j$ and $u=(b-a)/|ab|$. For each $i$ choose $w_i\in V_i$
+with angle at most $\varphi_i$ to $u$. Go from $a$ to a point $z_I\in Z_I(w_I)$, from there to $z_{I-1}\in
+Z_{I-1}(w_{I-1})$, and so on to $z_0$. Here the step to $z_i$ goes between $h_i$ and $2h_i$ forward along $w_i$, and to
+the nearest lattice point across $w_i$. In the same way go backwards from $b$ over $z_I',\dots,z_0'$. Join
+$z_0$ to $z_0'$ by a segment.
+
+\begin{lemma}\label{lem:route}
+The route has length at most $(1+C\eps)|ab|$.
+\end{lemma}
+\begin{proof}
+A path from $a$ to $b$ with segments of lengths $\lambda_n$ and angles $\alpha_n$ to $u$ has length
+$|ab|+\sum\lambda_n(1-\cos\alpha_n)\le|ab|+\frac12\sum\lambda_n\alpha_n^2$. The steps to $z_i$ and $z_i'$ have length at most
+$Ch_i$ and angle at most $C\varphi_i$. Together they contribute at most $\sum_iCh_i\varphi_i^2=\sum_iCc_1\eps
+D2^{-i/2}\le C\eps D$. The point $z_i$ is within $\sum_{n\ge i}Ch_n\le Ch_i$ of $a$, and within $\sum_{n\ge i}Cs_n\le Cs_i$ of
+the line $ab$. The same holds for $z_i'$ and $b$. So for small $c_1$ the last segment has length between $D/2$ and $3D$
+and angle at most $C\theta$ to $u$. It contributes at most $C\eps D$.
+\end{proof}
+
+Let $\mathcal A(q)$ be the union of the routes of all pairs $(a,b)$ with $q(a,b)=q$. Let $X_i(q)$ be the number of
+$(w,\tau)$ with $w\in V_i$ and $\tau\in\mathcal T_i(w)$ such that some pair with place $q$ has $w_i=w$ and an end point in $\tau$.
+If this end point is $a$, then $w$ and $\tau$ leave at most $C$ possibilities for $z_i$, for $w_{i-1}$, and so for
+$z_{i-1}$; for $i=0$ also for $z_0'$, since the segment from $z_0$ to $z_0'$ has length at most $3D$ and angle at most
+$C\theta$ with $w_0$. The first step starts in one of the points of $N_{j-m}\cap B(q,4D)$, has length at most
+$Ch_I\le C\eps^2D$, and $|V_I|\le C$. Therefore
+\begin{equation}\label{eq:cost}
+|\mathcal A(q)|\le C\sum_{i=0}^Ih_iX_i(q)+C\eps^2D\,|N_{j-m}\cap B(q,5D)|.
+\end{equation}
+
+\paragraph{Crowded places.} A place $q$ of class $j$ is \emph{crowded at depth $k$} if
+$2^{j-k}\,|N_{j-k}\cap B(q,5D)|>C_0D$. The constant $C_0=C_0(d)$ is chosen in Lemma~\ref{lem:cut}. For each $i$
+let $k_i$ be the integer with
+\[
+\tfrac14s_i<2^{j-k_i}\le\tfrac12s_i.
+\]
+It does not depend on $j$, and for small $c_1$ it is at least $3$. Every point of $P$ is within $s_i$ of $N_{j-k_i}$.
+
+\begin{lemma}\label{lem:sparse}
+If $q$ is not crowded at depth $k_i$, then $h_iX_i(q)\le CD\bigl(\varphi_i^{-1}+\beta(q)^2\varphi_i^{-d}\bigr)$.
+\end{lemma}
+\begin{proof}
+For each $w$ at most $C|N_{j-k_i}\cap B(q,5D)|\le CD/s_i$ boxes contain points of $P\cap B(q,4D)$. If $(a,b)$ has place $q$, then
+$a$ and $b$ are within $\beta(q)D$ of $L(q)$ and $|ab|\ge D$. So $w_i$ has angle at most $C\beta(q)+\varphi_i$ with
+$L(q)$, and at most $C(1+\beta(q)/\varphi_i)^{d-1}$ vectors $w$ occur. Now $h_i/s_i=\varphi_i^{-1}$, and
+$\beta^{d-1}\le C\beta^2$ because $d\ge3$.
+\end{proof}
+
+For crowded places we shall prove in Section~\ref{sec:crowd}:
+
+\begin{proposition}\label{prop:crowd}
+\textup{(a)} For each $i$, the sum of $h_iX_i(q)$ over all places $q$ of all classes that are crowded at depth $k_i$ is at most
+$C(1+i)\,\varphi_i^{-d}M$.
+
+\textup{(b)} The sum of $\eps^2D\,|N_{j-m}\cap B(q,5D)|$ over all places $q$ of all classes $j$ that are crowded at depth
+$m$ is at most $CM$.
+\end{proposition}
+
+\begin{corollary}\label{cor:cost}
+For every set $\mathcal I$ of places, $\displaystyle\sum_{q\in\mathcal I}|\mathcal A(q)|\le
+C\theta^{-1}\sum_{q\in\mathcal I}2^{j(q)}+C\theta^{-d}M$, where $j(q)$ is the class of $q$.
+\end{corollary}
+\begin{proof}
+Sum \eqref{eq:cost} over $\mathcal I$. If $q$ is not crowded at depth $m$, then the last term in \eqref{eq:cost} is at most $C\eps
+D$. For the other terms use Lemma~\ref{lem:sparse}, Theorem~\ref{thm:jones}, Proposition~\ref{prop:crowd} and
+\[
+\sum_i\varphi_i^{-1}\le C\theta^{-1},\qquad\sum_i(1+i)\varphi_i^{-d}=\theta^{-d}\sum_i(1+i)2^{-id/4}\le
+C\theta^{-d}.\qedhere
+\]
+\end{proof}
+
+\section{Where roads are built}\label{sec:where}
+
+\begin{proposition}\label{prop:where}
+There is a set $\mathcal I$ of places with $\sum_{q\in\mathcal I}2^{j(q)}\le C\theta^{-2}M$ such that the network
+$\Gamma\cup\bigcup_{q\in\mathcal I}\mathcal A(q)$ joins all pairs of all classes with stretch at most $1+C\eps$.
+\end{proposition}
+
+This and Corollary~\ref{cor:cost} prove Theorem~\ref{thm:main}: the network has length at most
+$CM+C\theta^{-3}M+C\theta^{-d}M\le C\eps^{-d/2}M$, and by Lemma~\ref{lem:pairs} its stretch is at most $1+C\eps$.
+
+The rest of this section proves the proposition. We follow the plan of Azzam and Schul \cite[Section~3.2]{AS12}:
+build where $\Gamma$ is not flat, and also each time a sum of $\beta^2$ along the scales has passed a threshold.
+
+\paragraph{Bends.} These are the places that are not thin. By Theorem~\ref{thm:jones}, $\sum2^{j(q)}\le
+C\theta^{-2}M$ over all bends.
+
+\paragraph{Gaps.} A thin place $q$ of class $j$ is a gap if for some pair $(a,b)$ with $q(a,b)=q$ there is no point
+$p\in N_{j-m}\cap B(q,7D)$ whose projection to the line $ab$ is $a+t(b-a)$ with $0.4\le t\le0.6$.
+Take a shortest way from $a$ to $b$ in the graph $\Gamma$. Its length is less than $4D$, so it lies in $B(q,6D)$, and it
+has a point $x$ whose projection to $ab$ is the midpoint. Let $e$ be an edge of this way that contains $x$. If $|e|\le D/10$, then
+an end of $e$ is a point of $P$ within $D/20$ of $x$, and some $p\in N_{j-m}$ is within $D/20+\eps D/4\le|ab|/10$ of
+$x$; so $q$ would not be a gap. Hence $D/10<|e|<4D$. Each edge $e$ is obtained in this way from at most $C$ gaps, so
+$\sum2^{j(q)}$ over all gaps is at most $C$ times the total length of the edges, and so at most $CM$.
+
+\paragraph{Trees of hops.} If $q(a,b)=q$ is neither a bend nor a gap, we fix a point $p=p(a,b)\in N_{j-m}$ as above. As
+$a,b,p\in\Gamma$ are within $\beta(q)D$ of the line $L(q)$, we have $0.4|ab|\le|ap|,|pb|\le0.61|ab|$ and
+\begin{equation}\label{eq:hop}
+|ap|+|pb|\le|ab|+C\beta(q)^2D.
+\end{equation}
+Since the nets decrease, $(a,p)$ and $(p,b)$ are again pairs, of classes at most $j$. For a given set $\mathcal I$ of
+places that contains all bends and gaps, let $\mathcal T(a,b)$ be the binary tree that arises if one starts with the pair $(a,b)$ and
+splits a pair $\nu=(a',b')$ into $(a',p)$ and $(p,b')$, $p=p(a',b')$, as long as $q(\nu)\notin\mathcal I$. The pairs that are not split
+are the \emph{leaves}. Let $Z(a,b)=\sum\beta(q(\nu))^22^{j(\nu)}$, where the sum is over the inner nodes $\nu$ of this
+tree and $j(\nu)$ is the class of $\nu$. We write $|\nu|$ for the distance of the two points of $\nu$.
+
+\paragraph{The rule.} Start with the set $\mathcal I$ of all bends and gaps. Go through all pairs, from the smallest
+class to the largest, and in each class in the order of the lengths. If $Z(a,b)>\eps|ab|$ for the current set $\mathcal I$, we say
+that $q=q(a,b)$ \emph{fails} with $(a,b)$, and we add to $\mathcal I$ all places $\hat q$ of classes $\hat\jmath$ with
+$j\le\hat\jmath\le j+7$ and $|\hat qq|\le2^{10}2^j$. In particular $q$ itself is added, so it fails only once.
+
+\paragraph{Stretch.} Later additions to $\mathcal I$ only turn inner nodes into leaves, so $Z(a,b)$ can only decrease. Hence at the end
+$Z(a,b)\le\eps|ab|$ for all pairs. By \eqref{eq:hop} the leaves of $\mathcal T(a,b)$ form a path from $a$ to $b$ of length at most
+$|ab|+CZ(a,b)\le(1+C\eps)|ab|$, and by Lemma~\ref{lem:route} each leaf has a route in some $\mathcal A(q)$,
+$q\in\mathcal I$, that is longer by a factor of at most $1+C\eps$.
+
+\medskip
+It remains to bound the sum of $2^{j(q)}$ over the places that fail. Consider the tree $\mathcal T(a,b)$ at the moment
+when $q(a,b)$ fails with $(a,b)$. All nodes $\nu$ below the root were treated before, so $Z(\nu)\le\eps|\nu|$. For the
+root, $Z\le\eps(|ap|+|pb|)+\beta^2D\le3\eps|ab|$. So for each node $\nu$ of the tree, any set of nodes that cuts
+the tree below $\nu$ forms a path of length at most $(1+C\eps)|\nu|$ between the two points of $\nu$. In particular:
+\begin{equation}\label{eq:straight}
+\text{all points of the tree below $\nu=(x,y)$ are within $C\theta|\nu|$ of the segment $xy$.}
+\end{equation}
+
+\begin{lemma}\label{lem:same}
+In such a tree at most $C$ inner nodes $\nu$ have the same place $q(\nu)$.
+\end{lemma}
+\begin{proof}
+Let $q'$ be a place of class $j'$ and $D'=2^{j'}$. The nodes with place $q'$ have lengths between $D'$ and $2D'$ and lie in
+$B(q',4D')$. At most two of them are nested, because $0.61^2<\frac12$. So let $\mathcal X$ be a set of at least two of
+them, no two nested. Let $(e,f)$ be their lowest common ancestor and $p$ its splitting point. Then
+$\mathcal X$ has nodes below $\nu_0=(e,p)$ and below $\nu_0'=(p,f)$. Let $\nu_{i+1}=(p_{i+1},p)$ be the half of
+$\nu_i=(p_i,p)$ that contains $p$, and $\nu'_{i+1}=(p,p'_{i+1})$ the half of $\nu_i'=(p,p_i')$ that contains $p$, as
+long as $\nu_i$ and $\nu_i'$ are inner nodes.
+
+Take $\nu\in\mathcal X$ below or equal to $\nu_0$, and $\nu'\in\mathcal X$ below or equal to $\nu_0'$. Let $k$ be the
+largest index such that $\nu$ is below or equal to $\nu_k$, and $l$ the same for $\nu'$ and $\nu_l'$. So
+$\nu_0,\dots,\nu_k$ and $\nu_0',\dots,\nu_l'$ are inner nodes, and their places are thin. By symmetry let
+$|\nu_k|\ge|\nu_l'|$. We claim that $|\nu_k|\le22D'$.
+
+Start with the pair of indices $(0,0)$ and raise by one the index of the longer one of $\nu_i,\nu'_{i'}$, until $i=k$. Then the
+ratio $|\nu_i|/|\nu'_{i'}|$ always stays between $0.4$ and $1/0.4$. The index $i'$ is raised only while
+$|\nu'_{i'}|\ge|\nu_i|>|\nu_k|\ge|\nu_l'|$, so it stays at most $l$. \emph{The points $p_i$ and $p'_{i'}$ are always on opposite sides of
+$p$.} This is true at the start. The points $p,p_i,p'_{i'},p_{i+1},p'_{i'+1}$ all lie in the ball of
+radius $20\cdot2^{j(\nu_i)}$ around the thin place $q(\nu_i)$, and at distance at least $2^{j(\nu_i)}/100$ from $p$. So one can compare
+sides at $p$ along the line $L(q(\nu_i))$. There $p_{i+1}$ is on the same side as $p_i$, since it lies between
+$p_i$ and $p$ up to a small error, and in the same way $p'_{i'+1}$ is on the side of $p'_{i'}$. So the angle at $p$
+between $p_{i+1}$ or $p_i$ and $p'_{i'+1}$ or $p'_{i'}$ is within $C\theta$ of $\pi$, and it does not matter along which of the
+lines $L(q(\nu_i))$ one looks. This proves the statement.
+
+At the end, $p_k$ and $p'_{i'}$ are on opposite sides of $p$. By \eqref{eq:straight} the points of $\nu'$ are within
+$C\theta|\nu_k|$ of the segment $pp'_{i'}$. If $\nu=\nu_k$ let $z=p_k$. Otherwise $\nu$ is below or equal to
+$(p_k,p_{k+1})$, and we let $z$ be a point of $\nu$; it is within $C\theta|\nu_k|$ of the segment $p_kp_{k+1}$. In both cases
+$z$ has distance at least $0.39|\nu_k|$ from $p$, on the side of $p_k$. So its distance from the points of $\nu'$ is at
+least $0.38|\nu_k|$. But all points of $\nu$ and $\nu'$ lie in $B(q',4D')$. So $0.38|\nu_k|\le8D'$, which proves the claim.
+
+Hence for every $\nu\in\mathcal X$ below $\nu_0$ the corresponding $\nu_k$ has length at most $22D'$. The longest of these $\nu_k$
+is above all these $\nu$. They are disjoint parts of a path of length at most $(1+C\eps)22D'$, and each has length at
+least $D'$. So there are at most $22$ of them, and the same holds for $\nu_0'$.
+\end{proof}
+
+\begin{lemma}\label{lem:once}
+Each place $q''$ belongs to an inner node of the tree of at most one failing place.
+\end{lemma}
+\begin{proof}
+By the bound on the lengths of the paths, all points of the tree of a pair of class $j$ are within $2.1\cdot2^j$ of its first
+point. So if $q''$ belongs to an inner node of the tree of a failing place $q$ of class $j$, then
+$|q''q|\le(2+2.1+2)2^j\le7\cdot2^j$. Suppose that this happens for $q_1$ of class $j_1$, and for $q_2$, which fails
+later and has a class $j_2\ge j_1$.
+
+If $j_2\le j_1+7$, then $|q_1q_2|\le7(1+2^7)2^{j_1}<2^{10}2^{j_1}$. So $q_2$ was added to $\mathcal I$ when
+$q_1$ failed, and it cannot fail later.
+
+If $j_2\ge j_1+8$, go down in the tree of $q_2$ from the root to the inner node with place $q''$. The length of
+this node is less than $2\cdot2^{j_1}$. The last node $\nu$ on this way with $|\nu|\ge4\cdot2^{j_1}$ has
+$|\nu|<10\cdot2^{j_1}$, since lengths shrink at most by the factor $0.4$. So its class is $j_1+2$ or $j_1+3$, and
+$|q(\nu)q_1|\le|q(\nu)q''|+|q''q_1|\le(2+1.1)|\nu|+2\cdot2^{j_1}+7\cdot2^{j_1}<2^{10}2^{j_1}$. So $q(\nu)$ was
+added to $\mathcal I$ when $q_1$ failed, and $\nu$ would be a leaf.
+\end{proof}
+
+If $q$ fails with $(a,b)$, then $\eps2^{j(q)}\le\eps|ab|<Z(a,b)$. By Lemmas~\ref{lem:same} and~\ref{lem:once} and
+Theorem~\ref{thm:jones},
+\[
+\sum_{q\text{ fails}}2^{j(q)}\le\eps^{-1}\sum_{q\text{ fails}}Z\le C\eps^{-1}\sum_{q''}\beta(q'')^22^{j(q'')}\le
+C\theta^{-2}M.
+\]
+When $q$ fails, at most $C$ places are added, each with $2^{\hat\jmath}\le2^7\cdot2^{j(q)}$. This proves
+Proposition~\ref{prop:where}.
+
+\section{Crowded places}\label{sec:crowd}
+
+Here we prove Proposition~\ref{prop:crowd}. Its part (a) is the heart of the proof.
+
+\subsection{Crowded parts can be cut out}
+
+Let $S_j$ be the smallest length of a compact connected set that contains $N_j$. It decreases in $j$ and is at most $M$.
+Let $k\ge3$, and let $J$ be a multiple of $k$. The \emph{window} of $J$ consists of the classes $j$ with
+$J-k<j\le J$. Let $G=G_J$ be a compact connected set of length $S_{J-2k}$ that contains $N_{J-2k}$. It is a finite tree of
+segments. Let $\mu$ be the length measure on $G$. If $j$ is in the window, then $N_{j-k}\subset N_{J-2k}\subset G$. If $q$ is a place in the window,
+crowded at depth $k$, then
+\begin{equation}\label{eq:mass}
+\mu\bigl(B(y,\tfrac12\delta)\bigr)\ge\tfrac12\delta\quad\text{for }y\in N_{j-k}\cap B(q,5D),\qquad\delta=2^{j-k},
+\end{equation}
+since $G$ is connected and contains a second point of $N_{j-k}$ (we take $C_0\ge1$). The interiors of these balls are disjoint, and they lie in
+$B(q,6D)$. Let $E_J$ be the union of the sets $G\cap B(q,6D)$ over all places $q$ in the window that are crowded at depth $k$.
+
+\begin{lemma}\label{lem:cut}
+If $C_0$ is large enough, then $\mu(E_J)\le C(S_{J-2k}-S_{J+5})$, and therefore $\sum_J\mu(E_J)\le CM$, where $J$ runs
+through the multiples of $k$. The constants do not depend on $k$.
+\end{lemma}
+\begin{proof}
+The second statement follows from the first: a difference $S_t-S_{t+1}$ occurs only for $t-4\le J\le t+2k$, so for at
+most $5$ multiples $J$ of $k$.
+
+Let $x\in E_J$, with $q$ and $j$ as in the definition of $E_J$, and $g(t)=\mu(B(x,t))$. Then $B(q,6D)\subset B(x,12D)$, so by
+\eqref{eq:mass} $g(12D)\ge C_0D/2$. Let $12D\le t\le13D$. As $26D<2^{J+5}$, the ball $B(x,t)$ contains at most one point
+of $N_{J+5}$. If $G\subset B(x,t)$ for such an $x$ and $t$, then $S_{J+5}=0$, and the first statement is clear. So we assume that $G$ always
+leaves $B(x,t)$. Let $\nu(t)\ge1$ be the number of points of $G$ on the sphere $\partial B(x,t)$. It is finite for
+almost all $t$, and $g(t_2)-g(t_1)\ge\int_{t_1}^{t_2}\nu$. We join these points inside $B(x,t)$: choose on the sphere a
+maximal set of points with distances at least $r=t\,\nu^{-1/(d-1)}$. It has at most $C\nu$ points. Join those with
+distance at most $3r$, and join each of the $\nu$ points to the nearest one of them. Join also the point of $N_{J+5}$ in the ball, if there
+is one, to one of them. The result is a compact connected set $Y_t\subset B(x,t)$ with
+\[
+|Y_t|\le C\nu r+2t\le C_1t\,(1+\nu(t)^{(d-2)/(d-1)}).
+\]
+
+\emph{There is $t=t_x$ between $12D$ and $13D$ with $\nu(t)<\infty$ and $|Y_t|\le g(t)/2$.} If not, put $\gamma(t)=g(t)/(52C_1D)$, so
+$\gamma\ge\Lambda:=C_0/(104C_1)$. For almost all $t$ we get $2\gamma\le1+\nu^{(d-2)/(d-1)}$. If $\Lambda\ge1$, then
+$\nu\ge\gamma^{1+1/(d-2)}$. So $\gamma$ grows at least as fast as the solution of
+$\gamma'=\gamma^{1+1/(d-2)}/(52C_1D)$ that starts with the value $\Lambda$. This solution is infinite after the time
+$52C_1(d-2)\Lambda^{-1/(d-2)}D$, which is less than $D$ if $C_0$ is large. This is a contradiction.
+
+By Besicovitch's covering theorem, $E_J$ is covered by the balls $B(x,t_x)$ of at most $C$ families, each of which consists of
+disjoint balls. One family $F$ satisfies $\sum_{B\in F}\mu(B)\ge c\,\mu(E_J)$. It is finite, because its balls have radii at
+least $12\cdot2^{J-k}$ and centres in $G$. In one ball $B\in F$ after the other we replace $G\cap B$ by the set
+$Y_{t}$ of this ball. The set stays connected, since each of its parts outside the ball reaches the sphere, and $Y_t$ contains all its
+points there. At the end it still contains $N_{J+5}$, and its length has gone down by at least $\frac12\sum_{B\in F}\mu(B)$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:crowd}\textup{(b)}]
+Let $k=m$. For $q$ in the window of $J$, crowded at depth $m$, \eqref{eq:mass} gives
+$2^{j-m}|N_{j-m}\cap B(q,5D)|\le2\mu(B(q,6D))$. Each point lies in at most $C$ of the balls $B(q,6D)$ of one class, and
+the window has $m$ classes. So these numbers have sum at most $Cm\,\mu(E_J)$ in one window, and at most $CmM$ in all. Finally
+$\eps^2D\le16\eps2^{j-m}$ and $\eps m\le C$.
+\end{proof}
+
+\subsection{Two counts}
+
+From now on $i$ is fixed, and we write $\varphi,h,s,k$ for $\varphi_i,h_i,s_i,k_i$. Here $h$ and $s$ belong to the class
+$j$; for a class $j'$ we write $D',h',s'$. ``Crowded'' means crowded at depth $k$, and $\delta=2^{j-k}$, so
+$\frac14s<\delta\le\frac12s$. Note that
+\begin{equation}\label{eq:Ds}
+D/s=2^i/(c_1\varphi),\qquad s=\varphi h\le\varphi D,\qquad\varphi<2^{1/4}.
+\end{equation}
+The number of directions is at most $C\,T_0$ with $T_0=\varphi^{-(d-1)}$.
+
+Let $q$ be a crowded place of class $j$ and $Y=N_{j-k}\cap B(q,5D)$. All end points of pairs with place $q$ are within $s$ of $Y$. For
+$\alpha=0,1,\dots,\alpha_{\max}$ take a grid of half-open cubes of side $2^\alpha s$, each grid refining the next, where
+$\alpha_{\max}$ is the largest integer with $2^{\alpha_{\max}}s\le2h$. The next lemma is a finite form of Frostman's lemma.
+
+\begin{lemma}\label{lem:weights}
+There are weights $p(y)\in[0,1]$, $y\in Y$, and disjoint cubes $R_1,R_2,\dots$ of these grids, with sides $r_1,r_2,\dots$,
+which cover $Y$, such that
+\begin{enumerate}
+\item[\textup{(i)}] $\sum_{y\in R}p(y)\le2^{\alpha(d-1)}$ for every cube $R$ of side $2^\alpha s$, $0\le\alpha\le\alpha_{\max}$;
+\item[\textup{(ii)}] $T(q):=\sum_{y\in Y}p(y)=\sum_n(r_n/s)^{d-1}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Start with weight $1$ on one point of $Y$ in each cube of side $s$ that meets $Y$, and $0$ elsewhere. For $\alpha=1,\dots,\alpha_{\max}$, one
+after the other, and for each cube of side $2^\alpha s$ whose weight is above $2^{\alpha(d-1)}$, multiply all
+weights in the cube by the factor that makes it equal. Weights only go down, so (i) holds at the end. Call a cube
+\emph{full} if its weight is exactly $2^{\alpha(d-1)}$ after step $\alpha$. Cubes of side $s$ that meet $Y$ are full at the start. For $y\in Y$ take
+the largest full cube that contains $y$. No larger cube around it changes the weights later, since it would then be full. So the
+full cube still has the weight $2^{\alpha(d-1)}$ at the end. These largest full cubes are equal or disjoint, and they cover $Y$.
+\end{proof}
+
+\begin{lemma}\label{lem:counts}
+$X_i(q)\le C\,T_0\,T(q)$ and $X_i(q)\le C\,T(q)^2$.
+\end{lemma}
+\begin{proof}
+Each end point of a pair with place $q$ lies in some $3R_n$, the cube with the same centre as $R_n$ and side $3r_n\le6h$.
+
+\emph{First count.} For each of the at most $CT_0$ directions $w$, at most $C(r_n/s)^{d-1}$ boxes of $\mathcal T_i(w)$ meet
+$3R_n$. Sum over $n$.
+
+\emph{Second count.} If $\varphi>1/10$, then $T_0\le C$ and $T\ge1$, and the first count is enough. Let
+$\varphi\le1/10$. We count the $(w,\tau)$ that come from pairs with $a\in3R_n\cap\tau$ and $b\in3R_{n'}$. The count for
+$b\in\tau$ is the same with the roles exchanged. Let $z,z'$ be the centres of $R_n,R_{n'}$ and $v=z'-z$. For small $c_1$
+we have $|zz'|\ge D/2$, and $b-a$ has angle at most $1/10$ to $v$; so $w$ has angle at most $1/5$ to $v$. Let $H$ be the
+hyperplane through $z$ orthogonal to $v$. The line through $a$ in direction $w$ meets $H$ in a point $g$ with
+$|ga|,|gz|\le Cr_n$. Divide $H\cap B(z,Cr_n)$ into at most $C(r_n/s)^{d-1}$ cells of diameter at most $s$, and let
+$g^*$ be a fixed point of the cell of $g$. We show that $g^*$ leaves at most $C(r_{n'}/s)^{d-1}$ possibilities for $w$, and that $g^*$ and $w$ leave
+at most $C$ for $\tau$. Then the number of $(w,\tau)$ is at most $C(r_n/s)^{d-1}(r_{n'}/s)^{d-1}$, and the sum over $n$ and
+$n'$ is $CT^2$.
+
+We have $b-g^*=(b-a)+(a-g)+(g-g^*)$. Here $b-a$ equals $|ab|w$ up to an error of $\varphi|ab|$, $a-g$ is a multiple of $w$ of length at
+most $Ch\le D/10$, and $|g-g^*|\le s\le\varphi D$. So $w$ has angle at most $C\varphi$ to $b-g^*$. This vector has
+angle at most $Cr_{n'}/D$ to $z'-g^*$, which is known. So $w$ is one of at most $C(1+r_{n'}/(\varphi D))^{d-1}\le C(r_{n'}/s)^{d-1}$
+vectors of $V_i$. Finally, $a$ is within $s$ of the line through $g^*$ in direction $w$, and it lies in $3R_n$, whose
+diameter is at most $Ch$. So at most $C$ boxes $\tau$ are possible.
+\end{proof}
+
+Since $h=s/\varphi$, Lemma~\ref{lem:counts} says
+\begin{equation}\label{eq:two}
+h\,X_i(q)\le C\varphi^{-d}\cdot sT(q)\cdot\min\bigl(1,T(q)/T_0\bigr).
+\end{equation}
+We say that $q$ has \emph{type} $u\in\{0,1,2,\dots\}$ if $2^{-u-1}<\min(1,T(q)/T_0)\le2^{-u}$.
+
+\subsection{Each piece of the tree pays for few sizes}
+
+Let $k=k_i$ and consider the window of $J$. For a crowded place $q$ in it let
+\[
+f_q=\sum_{y\in Y}p(y)\,\frac{\delta/2}{\mu(B(y,\delta/2))}\,1_{B(y,\delta/2)},
+\]
+with the interiors of the balls. By \eqref{eq:mass} this is a function on $G$ with $0\le f_q\le1$. It vanishes outside
+$B(q,6D)$, so it lives on $E_J$, and
+\begin{equation}\label{eq:int}
+\textstyle\int f_q\,d\mu=\frac12\delta\,T(q)\in\bigl[\tfrac18sT(q),\tfrac14sT(q)\bigr].
+\end{equation}
+Every point lies in $B(q,6D)$ for at most $C_2$ places $q$ of the same class.
+
+\begin{lemma}\label{lem:pay}
+In each window, $\sum\int f_q\,d\mu\le C(1+i+u)\,\mu(E_J)$, where the sum is over the crowded places $q$ of type $u$.
+\end{lemma}
+\begin{proof}
+Let $F_j=C_2^{-1}\sum f_q$, where the sum is over the crowded places of class $j$ and type $u$. So $0\le F_j\le1$.
+
+\emph{Large places use little near a small one.} Let $q'$ be a crowded place of type $u$ and class $j'$. Let $j>j'$ be in the same window, with $D'\le
+h$. Then $j'\ge j-k+1$, so $D'\ge2\delta>s/2$. Let $q$ be a place of class $j$. If a ball $B(y,\delta/2)$ meets $B(q',6D')$, then
+$y\in B(q',7D')$. There is $\alpha\ge0$ with $D'\le2^\alpha s\le2D'\le2h$, and $B(q',7D')$ meets at most $C$
+cubes of side $2^\alpha s$. So by Lemma~\ref{lem:weights}(i) we have $\int_{B(q',6D')}f_q\,d\mu\le Cs(D'/s)^{d-1}$. Only $C$
+places $q$ of class $j$ matter. By \eqref{eq:Ds} and $s=2^{j-j'}s'$,
+\begin{equation}\label{eq:decay}
+\int_{B(q',6D')}F_j\,d\mu\le C2^{-(d-2)(j-j')}s'\Bigl(\frac{D'}{s'}\Bigr)^{d-1}\le C\,2^{i(d-1)}\,2^{-(d-2)(j-j')}\,s'T_0 .
+\end{equation}
+On the other hand $\int f_{q'}d\mu\ge\frac18s'T(q')\ge2^{-u-4}s'T_0$. As $d\ge3$, the right side of \eqref{eq:decay} is a
+geometric series in $j$. So there is an integer $b\le C(1+i+u)$ such that $j-j'\ge b$ implies $D'\le h$, and
+\begin{equation}\label{eq:half}
+\sum_{j\ge j'+b}\int_{B(q',6D')}F_j\,d\mu\le\frac12\int f_{q'}\,d\mu .
+\end{equation}
+
+\emph{The largest places choose first.} Take the classes of the window in one residue class modulo $b$, and go through them from the largest to the
+smallest. Put $g_j=F_j\bigl(1-\sum g_{j''}\bigr)$, where the sum is over the classes $j''$ already treated. Then $0\le
+g_j\le F_j$, and the sum of all $g_j$ is at most $1$. For a crowded place $q'$ of class $j'$ and type $u$, \eqref{eq:half} gives
+\[
+\int f_{q'}\Bigl(1-\sum_{j''}g_{j''}\Bigr)d\mu\ge\int f_{q'}\,d\mu-\sum_{j''}\int_{B(q',6D')}F_{j''}\,d\mu\ge\frac12\int
+f_{q'}\,d\mu .
+\]
+We sum this over $q'$ and get $\int g_{j'}d\mu\ge(2C_2)^{-1}\sum_{q'}\int f_{q'}d\mu$. Now sum over $j'$: in this residue
+class, $\sum\int f_{q'}d\mu\le2C_2\int\sum_{j'}g_{j'}\,d\mu\le2C_2\,\mu(E_J)$. There are $b$ residue classes.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:crowd}\textup{(a)}]
+By \eqref{eq:two}, \eqref{eq:int} and Lemma~\ref{lem:pay}, the sum of $hX_i(q)$ over the crowded places of one window is at most
+\[
+C\varphi^{-d}\sum_{u\ge0}2^{-u}(1+i+u)\,\mu(E_J)\le C(1+i)\,\varphi^{-d}\mu(E_J).
+\]
+Sum over all windows with Lemma~\ref{lem:cut}.
+\end{proof}
+
+This completes the proof of Theorem~\ref{thm:main}.
+
+\paragraph{Another way to add up.} Instead of letting the largest places choose first, one can use a second moment. For
+one window and one type $u$ let $F=\sum2^{-u}f_q$. For places $q',q$ of classes $j'\le j$ in this sum, the first part of the proof of Lemma~\ref{lem:pay}
+gives
+\[
+\int2^{-u}f_{q'}\cdot2^{-u}f_q\,d\mu\le C\min\bigl(2^{-u},\,2^{i(d-1)-(d-2)(j-j')}\bigr)\int2^{-u}f_{q'}\,d\mu .
+\]
+If $j=j'$ or $D'>h$, the second number is at least a constant, and $f_q\le1$ is enough. Hence $\int F^2\le C2^{-u}(1+i+u)\int F$, and by the inequality of Cauchy and Schwarz $\int F\le C2^{-u}(1+i+u)\mu(E_J)$. The sum over $u$
+is the bound that was needed.
+\begin{thebibliography}{99}\small\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{AS12} J. Azzam and R. Schul, How to take shortcuts in Euclidean space: making a given set into a short
+quasi-convex set, \emph{Proc. London Math. Soc.} 105 (2012), 367--392, arXiv:0912.1356.
+\bibitem{BM20} M. Badger and S. McCurdy, Subsets of rectifiable curves in Banach spaces I: sharp exponents in
+traveling salesman theorems, arXiv:2002.11878 (2020).
+\bibitem{BT21} S. Bhore and C. D. T\'oth, On Euclidean Steiner $(1+\varepsilon)$-spanners, \emph{38th STACS} (2021),
+LIPIcs 187, 13:1--13:16, arXiv:2010.02908.
+\bibitem{BT21plane} S. Bhore and C. D. T\'oth, Light Euclidean Steiner spanners in the plane, \emph{37th SoCG} (2021),
+LIPIcs 189, arXiv:2012.02216.
+\bibitem{BT22} S. Bhore and C. D. T\'oth, Euclidean Steiner spanners: light and sparse, \emph{SIAM J. Discrete Math.} 36
+(2022), 2411--2444, arXiv:2206.09648.
+\bibitem{Dag25} C. D. T\'oth, problem in Section 5.13 of the report on Dagstuhl Seminar 25212,
+\emph{Dagstuhl Reports} 15 (2025), no.~5, 134--157, doi:10.4230/DagRep.15.5.134.
+\bibitem{DHN93} G. Das, P. Heffernan and G. Narasimhan, Optimally sparse spanners in 3-dimensional Euclidean space,
+\emph{9th SoCG} (1993), 53--62.
+\bibitem{DNS95} G. Das, G. Narasimhan and J. S. Salowe, A new way to weigh malnourished Euclidean graphs,
+\emph{6th SODA} (1995), 215--222.
+\bibitem{ES15} M. Elkin and S. Solomon, Steiner shallow-light trees are exponentially lighter than spanning ones,
+\emph{SIAM J. Comput.} 44 (2015), 996--1025.
+\bibitem{FKT26} D. Frost, K. Kokado and C. D. T\'oth, Euclidean Steiner shallow-light trees in higher dimensions,
+arXiv:2605.26633 (2026).
+\bibitem{Jon90} P. W. Jones, Rectifiable sets and the traveling salesman problem, \emph{Invent. Math.} 102 (1990), 1--15.
+\bibitem{LS19} H. Le and S. Solomon, Truly optimal Euclidean spanners, \emph{60th FOCS} (2019), 1078--1100,
+arXiv:1904.12042.
+\bibitem{LS20plane} H. Le and S. Solomon, Light Euclidean spanners with Steiner points, \emph{28th ESA} (2020),
+LIPIcs 173, 67:1--67:22, arXiv:2007.11636.
+\bibitem{LS20} H. Le and S. Solomon, A unified and fine-grained approach for light spanners, arXiv:2008.10582v2
+(November 2020).
+\bibitem{NS07} G. Narasimhan and M. Smid, \emph{Geometric Spanner Networks}, Cambridge University Press, 2007.
+\bibitem{Oki92} K. Okikiolu, Characterization of subsets of rectifiable curves in $\mathbb R^n$, \emph{J. London Math.
+Soc.} (2) 46 (1992), 336--348.
+\bibitem{Sol15} S. Solomon, Euclidean Steiner shallow-light trees, \emph{J. Comput. Geom.} 6 (2015), no. 2, 113--139.
+\end{thebibliography}
+\end{document}
