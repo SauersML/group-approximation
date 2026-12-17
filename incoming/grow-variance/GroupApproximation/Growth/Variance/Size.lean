@@ -45,8 +45,9 @@ theorem hasSum_count (v z : ℝ) : HasSum (fun u : ℤ ↦ if 0 ≤ u ∧ v + 2 
     constructor
     · exact fun h ↦ ⟨h.1, by linarith [h.2]⟩
     · exact fun h ↦ ⟨h.1, by linarith [h.2]⟩
-  have h1 := hasSum_sum_of_ne_finset_zero (f := fun u : ℤ ↦
-    if u ∈ Ico 0 ⌈(z - v) / 2⌉ then (1 : ℝ) else 0) (s := Ico 0 ⌈(z - v) / 2⌉) fun u hu ↦ if_neg hu
+  have h1 : HasSum (fun u : ℤ ↦ if u ∈ Ico 0 ⌈(z - v) / 2⌉ then (1 : ℝ) else 0)
+      (∑ u ∈ Ico 0 ⌈(z - v) / 2⌉, if u ∈ Ico 0 ⌈(z - v) / 2⌉ then (1 : ℝ) else 0) :=
+    hasSum_sum_of_ne_finset_zero fun u hu ↦ if_neg hu
   rw [sum_ite_mem, inter_self, sum_const, Int.card_Ico, sub_zero, nsmul_eq_mul, mul_one] at h1
   rw [e]
   exact h1

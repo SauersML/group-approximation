@@ -87,7 +87,6 @@ theorem exists_radius {S : Finset G} {T : Set H} {c : G → X → H} (hsys : IsS
         μ.real {x | R * lam < wordDist T (o x) (z x)} ≤ ε / (4 * (S.card + 1)) := by
   classical
   obtain ⟨m, hm⟩ : ∃ m : ℝ, m = S.card + 1 := ⟨_, rfl⟩
-  have hcard : (0 : ℝ) ≤ S.card := Nat.cast_nonneg _
   have hm0 : 0 < m := by rw [hm]; positivity
   have hb : 0 < 1 / (12 * m) := by positivity
   have hd0 : 0 < d := by linarith
@@ -111,8 +110,7 @@ theorem exists_radius {S : Finset G} {T : Set H} {c : G → X → H} (hsys : IsS
   intro z o lam ε hz ho hlam hε hεη htail hoτ hzo
   have hRcast : ((2 * (2 ^ i) ^ 2 : ℕ) : ℝ) = 2 * w ^ 2 := by
     rw [hw]
-    push_cast
-    ring
+    simp only [Nat.cast_mul, Nat.cast_pow, Nat.cast_ofNat]
   rw [hRcast, ← hm]
   have hwsq : 0 < w ^ 2 := by positivity
   -- the function
@@ -127,7 +125,8 @@ theorem exists_radius {S : Finset G} {T : Set H} {c : G → X → H} (hsys : IsS
   have hfz : ∀ x, u x ≤ lam / 16 → f x = 0 := fun x hx => by
     refine cut_of_le ?_
     rw [div_le_iff₀ hlam]
-    nlinarith
+    have h1 := mul_le_mul_of_nonneg_right (one_le_pow₀ hw1 : 1 ≤ w ^ 2) hlam.le
+    linarith
   have hDz := measurable_disp_real S T hsys.levels hz
   have hDo := measurable_disp_real S T hsys.levels ho
   have hsm : ∀ s : G, Measurable fun x : X => s • x := fun s => measurable_const_smul s
@@ -174,7 +173,8 @@ theorem exists_radius {S : Finset G} {T : Set H} {c : G → X → H} (hsys : IsS
             rw [← hw] at h1
             have h7 := not_lt.1 h1
             have h8 := not_lt.1 h2
-            nlinarith
+            have h9 := mul_le_mul_of_nonneg_right (h2τ.trans hw1) hlam.le
+            linarith
           rw [div_le_div_iff₀ hwsq hw0]
           nlinarith
         have h5 : (f (s • x) - f x) ^ 2 ≤ 4 / w ^ 2 := by
@@ -237,10 +237,10 @@ theorem exists_radius {S : Finset G} {T : Set H} {c : G → X → H} (hsys : IsS
     calc ∫ x, f x ^ 2 ∂μ ≤ _ := h1
       _ ≤ (K * S.card * (8 * C₀ + 1) / d ^ i + K * S.card * τ₁) * ε + C₀ ^ 2 * ε * ε :=
           add_le_add h2 h3
-      _ ≤ (1 / (12 * m) + 1 / (12 * m)) * ε + 1 / (12 * m) * ε := by gcongr
-      _ = ε / (4 * m) := by
-          field_simp
-          norm_num
+      _ ≤ (1 / (12 * m) + 1 / (12 * m)) * ε + 1 / (12 * m) * ε :=
+          add_le_add (mul_le_mul_of_nonneg_right (add_le_add hi' h5) hε.le)
+            (mul_le_mul_of_nonneg_right h6 hε.le)
+      _ = ε / (4 * m) := by ring
   have h5 : μ.real {x | 2 * w ^ 2 * lam < u x} ≤ ∫ x, f x ^ 2 ∂μ := by
     rw [← integral_above hu]
     have b : IsBdd fun x => f x ^ 2 := by

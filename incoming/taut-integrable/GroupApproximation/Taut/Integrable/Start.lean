@@ -60,30 +60,25 @@ variable {G X H : Type*} [Group G] [MulAction G X] [Group H] [MeasurableSpace X]
   [MeasurableConstSMul G X] [Countable H] {μ : Measure X} [IsProbabilityMeasure μ]
   [SMulInvariantMeasure G X μ] {S : Finset G} {T : Set H} {c : G → X → H} {r : ℝ}
 
-/-- One step. -/
-theorem exists_step (hsys : IsSystem S T c) (hr : 1 ≤ r) {C₀ κ A l M : ℝ} (hC₀ : 0 ≤ C₀)
+/-- The scale `lam` and the number `ε` of the next step satisfy the hypotheses of
+`IsNearlyFixed`. -/
+theorem step_conditions (hsys : IsSystem S T c) (hr : 1 ≤ r) {C₀ κ A l M : ℝ} (hC₀ : 0 ≤ C₀)
     (hA : A = 1 + 2 * ((S.card + 1) * C₀)) (hl : 16 * A ≤ l) (hlκ : l⁻¹ ≤ κ) (hM : 1 ≤ M)
-    (hstep : ∀ (z : X → H) (lam ε : ℝ), HasLevels z → 0 < lam → 0 < ε → ε ≤ κ → lam⁻¹ ≤ κ →
-      ∫ x, min (disp S T c z x / lam) 1 ^ r ∂μ ≤ 2 * ε →
-      (lam ^ r)⁻¹ * μ.real {x | 1 ≤ disp S T c z x} ≤ κ * ε →
-      ∃ o : X → H, HasLevels o ∧ μ.real {x | 1 / 8 * lam < disp S T c o x} ≤ 1 / 8 * ε ∧
-        μ.real {x | lam / 16 < wordDist T (z x) (o x)} ≤ C₀ * ε)
     (k : ℕ) {z : X → H} (hz : HasLevels z)
     (hzk : ∀ j ≤ k, μ.real {x | M * (l ^ 4) ^ j < disp S T c z x} ≤
-      ((1 / 4) ^ j + 2 * ((S.card + 1) * C₀) * ((1 / 4) ^ j - (1 / 4) ^ k)) / l) :
-    ∃ z' : X → H, HasLevels z' ∧
-      (∀ j ≤ k + 1, μ.real {x | M * (l ^ 4) ^ j < disp S T c z' x} ≤
-        ((1 / 4) ^ j + 2 * ((S.card + 1) * C₀) * ((1 / 4) ^ j - (1 / 4) ^ (k + 1))) / l) ∧
-      μ.real {x | z x ≠ z' x} ≤ C₀ / l * (1 / 4) ^ k := by
-  classical
+      ((1 / 4) ^ j + 2 * ((S.card + 1) * C₀) * ((1 / 4) ^ j - (1 / 4) ^ k)) / l) {lam ε : ℝ}
+    (hlam : lam = l ^ 2 * (M * (l ^ 4) ^ k)) (hε : ε = (1 / 4) ^ k / l) :
+    0 < lam ∧ 0 < ε ∧ ε ≤ κ ∧ lam⁻¹ ≤ κ ∧
+      ∫ x, min (disp S T c z x / lam) 1 ^ r ∂μ ≤ 2 * ε ∧
+      (lam ^ r)⁻¹ * μ.real {x | 1 ≤ disp S T c z x} ≤ κ * ε := by
   obtain ⟨m, hm⟩ : ∃ m : ℝ, m = (S.card + 1) * C₀ := ⟨_, rfl⟩
   have hm0 : 0 ≤ m := by rw [hm]; positivity
-  rw [← hm] at hA hzk ⊢
+  rw [← hm] at hA hzk
   have hA1 : 1 ≤ A := by rw [hA]; linarith
   have hl16 : 16 ≤ l := by linarith
   have hl0 : 0 < l := by linarith
   obtain ⟨L, hL⟩ : ∃ L : ℝ, L = l ^ 4 := ⟨_, rfl⟩
-  rw [← hL] at hzk ⊢
+  rw [← hL] at hzk hlam
   have hl2 : (16 : ℝ) ≤ l ^ 2 := by nlinarith
   have hL2 : L = l ^ 2 * l ^ 2 := by rw [hL]; ring
   have hL16 : 16 ≤ L := by rw [hL2]; nlinarith
@@ -93,8 +88,6 @@ theorem exists_step (hsys : IsSystem S T c) (hr : 1 ≤ r) {C₀ κ A l M : ℝ}
   have hLk4 : (1 / 4 : ℝ) ^ k * L ^ k ≥ 1 := by
     rw [← mul_pow]
     exact one_le_pow₀ (by linarith)
-  obtain ⟨ε, hε⟩ : ∃ ε : ℝ, ε = (1 / 4) ^ k / l := ⟨_, rfl⟩
-  obtain ⟨lam, hlam⟩ : ∃ lam : ℝ, lam = l ^ 2 * (M * L ^ k) := ⟨_, rfl⟩
   have hε0 : 0 < ε := by rw [hε]; positivity
   have hM0 : 0 < M := by linarith
   have hlam0 : 0 < lam := by rw [hlam]; positivity
@@ -187,8 +180,39 @@ theorem exists_step (hsys : IsSystem S T c) (hr : 1 ≤ r) {C₀ κ A l M : ℝ}
       _ = lam⁻¹ := mul_one _
       _ ≤ l⁻¹ * ε := hlamε
       _ ≤ κ * ε := mul_le_mul_of_nonneg_right hlκ hε0.le
-  obtain ⟨o, ho, ho1, ho2⟩ := hstep z lam ε hz hlam0 hε0 (hεl.trans hlκ) (hlaminv.trans hlκ)
-    hcond1 hcond2
+  exact ⟨hlam0, hε0, hεl.trans hlκ, hlaminv.trans hlκ, hcond1, hcond2⟩
+
+/-- One step. -/
+theorem exists_step (hsys : IsSystem S T c) (hr : 1 ≤ r) {C₀ κ A l M : ℝ} (hC₀ : 0 ≤ C₀)
+    (hA : A = 1 + 2 * ((S.card + 1) * C₀)) (hl : 16 * A ≤ l) (hlκ : l⁻¹ ≤ κ) (hM : 1 ≤ M)
+    (hstep : ∀ (z : X → H) (lam ε : ℝ), HasLevels z → 0 < lam → 0 < ε → ε ≤ κ → lam⁻¹ ≤ κ →
+      ∫ x, min (disp S T c z x / lam) 1 ^ r ∂μ ≤ 2 * ε →
+      (lam ^ r)⁻¹ * μ.real {x | 1 ≤ disp S T c z x} ≤ κ * ε →
+      ∃ o : X → H, HasLevels o ∧ μ.real {x | 1 / 8 * lam < disp S T c o x} ≤ 1 / 8 * ε ∧
+        μ.real {x | lam / 16 < wordDist T (z x) (o x)} ≤ C₀ * ε)
+    (k : ℕ) {z : X → H} (hz : HasLevels z)
+    (hzk : ∀ j ≤ k, μ.real {x | M * (l ^ 4) ^ j < disp S T c z x} ≤
+      ((1 / 4) ^ j + 2 * ((S.card + 1) * C₀) * ((1 / 4) ^ j - (1 / 4) ^ k)) / l) :
+    ∃ z' : X → H, HasLevels z' ∧
+      (∀ j ≤ k + 1, μ.real {x | M * (l ^ 4) ^ j < disp S T c z' x} ≤
+        ((1 / 4) ^ j + 2 * ((S.card + 1) * C₀) * ((1 / 4) ^ j - (1 / 4) ^ (k + 1))) / l) ∧
+      μ.real {x | z x ≠ z' x} ≤ C₀ / l * (1 / 4) ^ k := by
+  classical
+  obtain ⟨ε, hε⟩ : ∃ ε : ℝ, ε = (1 / 4) ^ k / l := ⟨_, rfl⟩
+  obtain ⟨lam, hlam⟩ : ∃ lam : ℝ, lam = l ^ 2 * (M * (l ^ 4) ^ k) := ⟨_, rfl⟩
+  obtain ⟨hlam0, hε0, hεκ, hlamκ, hcond1, hcond2⟩ :=
+    step_conditions hsys hr hC₀ hA hl hlκ hM k hz hzk hlam hε
+  obtain ⟨o, ho, ho1, ho2⟩ := hstep z lam ε hz hlam0 hε0 hεκ hlamκ hcond1 hcond2
+  obtain ⟨m, hm⟩ : ∃ m : ℝ, m = (S.card + 1) * C₀ := ⟨_, rfl⟩
+  have hm0 : 0 ≤ m := by rw [hm]; positivity
+  rw [← hm] at hA hzk ⊢
+  have hl16 : 16 ≤ l := by linarith
+  have hl0 : 0 < l := by linarith
+  obtain ⟨L, hL⟩ : ∃ L : ℝ, L = l ^ 4 := ⟨_, rfl⟩
+  rw [← hL] at hzk hlam ⊢
+  have hl2 : (1 : ℝ) ≤ l ^ 2 := one_le_pow₀ (by linarith)
+  have hL2 : L = l ^ 2 * l ^ 2 := by rw [hL]; ring
+  have h4k : 0 < (1 / 4 : ℝ) ^ k := by positivity
   -- the new section
   let E : Set X := {x | lam / 16 < wordDist T (z x) (o x)}
   have hE : MeasurableSet E := (hz.map₂ ho fun a b => wordDist T a b).preimage
@@ -227,8 +251,9 @@ theorem exists_step (hsys : IsSystem S T c) (hr : 1 ≤ r) {C₀ κ A l M : ℝ}
           have h5 : M * L ^ (k + 1) = l ^ 2 * (l ^ 2 * (M * L ^ k)) := by
             rw [pow_succ, hL2]
             ring
+          have h6 : lam ≤ l ^ 2 * lam := le_mul_of_one_le_left hlam0.le hl2
           rw [h5, ← hlam]
-          nlinarith
+          linarith
         show 1 / 8 * lam < disp S T c o x
         linarith
       refine (measureReal_mono h1).trans (ho1.trans ?_)
@@ -260,7 +285,7 @@ theorem exists_step (hsys : IsSystem S T c) (hr : 1 ≤ r) {C₀ κ A l M : ℝ}
         _ ≤ _ := by
             refine div_le_div_of_nonneg_right ?_ hl0.le
             rw [pow_succ]
-            nlinarith [mul_nonneg hm0 h4k.le]
+            linarith [mul_nonneg hm0 h4k.le]
   · have h1 : {x | z x ≠ z' x} ⊆ E := by
       intro x hx
       by_contra hxE
@@ -288,7 +313,9 @@ theorem exists_start (hsys : IsSystem S T c) (hr : 1 ≤ r) (hn : IsNearlyFixed 
   have hl0 : 0 < l := by linarith
   -- the first section
   let z₀ : X → H := fun _ => 1
-  have hz₀ : HasLevels z₀ := fun h => MeasurableSet.const _
+  have hz₀ : HasLevels z₀ := fun h => by
+    have h1 : MeasurableSet {_x : X | (1 : H) = h} := MeasurableSet.const _
+    exact h1
   obtain ⟨N, hN⟩ := exists_measureReal_lt_le (μ := μ) (measurable_disp S T hsys.levels hz₀)
     (inv_pos.2 hl0)
   obtain ⟨M, hM⟩ : ∃ M : ℝ, M = N + 1 := ⟨_, rfl⟩

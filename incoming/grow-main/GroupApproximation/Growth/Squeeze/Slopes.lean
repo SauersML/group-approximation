@@ -146,7 +146,7 @@ theorem cornerFront_le (L : ℕ) {σ τ : Fin (2 * L + 1 + 1) → Bool}
     cornerFront L τ ≤ cornerFront L σ := by
   refine Front.le_iff.2 fun x ↦ ?_
   have e : ∀ ρ : Fin (2 * L + 1 + 1) → Bool, cornerFront L ρ x =
-      ∑ j, ((if (j : ℕ) < (site L x : ℕ) then sgn (ρ j) else 0) -
+      ∑ j : Fin (2 * L + 1 + 1), ((if (j : ℕ) < (site L x : ℕ) then sgn (ρ j) else 0) -
         if (j : ℕ) < (site L 0 : ℕ) then sgn (ρ j) else 0) + (x % 2 - clamp L x % 2) := by
     intro ρ
     rw [cornerFront, toFront_apply, ofSteps_val, sum_sub_distrib]
@@ -156,7 +156,7 @@ theorem cornerFront_le (L : ℕ) {σ τ : Fin (2 * L + 1 + 1) → Bool}
   rw [e, e]
   refine add_le_add (sum_le_sum fun j _ ↦ ?_) le_rfl
   rcases h j with h1 | ⟨h1, h2, h3⟩
-  · rw [h1]
+  · exact le_of_eq (by rw [h1])
   · rw [h2, h3, if_pos h1, if_pos h1]
     have e1 : sgn true = 1 := rfl
     have e2 : sgn false = -1 := rfl
@@ -180,13 +180,9 @@ theorem cornerMean_le (ha : stepUp a' ≤ stepUp a) {F : Front → ℝ} (hF : An
     fun σ τ h ↦ hF (cornerFront_le L h)
   by_cases hj : (j : ℕ) < (site L 0 : ℕ)
   · refine Or.inr ⟨hj, ?_⟩
-    change stepUp (Corner.slope a' b (site L 0) j * ((sgn true : ℤ) : ℝ)) ≤
-      stepUp (Corner.slope a b (site L 0) j * ((sgn true : ℤ) : ℝ))
     rw [step_true, step_true, Corner.slope, Corner.slope, if_pos hj, if_pos hj]
     exact ha
   · refine Or.inl (funext fun s ↦ ?_)
-    change stepUp (Corner.slope a' b (site L 0) j * ((sgn s : ℤ) : ℝ)) =
-      stepUp (Corner.slope a b (site L 0) j * ((sgn s : ℤ) : ℝ))
     rw [Corner.slope, Corner.slope, if_neg hj, if_neg hj]
 
 end Corner

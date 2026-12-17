@@ -18,8 +18,9 @@ import GroupApproximation.Growth.Variance.TailStatement
 * From resting to moving ends the error is a constant times `err N T`, which tends to `0` as the box
   grows and the time is fixed.
 
-The way from exact exponential moments and the minimum of two starts to the tail is due to E. Emrah,
-C. Janjigian and T. Seppäläinen, for last passage percolation.
+For last passage percolation the exact exponential moments are due to E. Rains, arXiv:math/0004082,
+and the way from them and from the minimum of two starts to the tail is due to E. Emrah, C. Janjigian
+and T. Seppäläinen, arXiv:2004.04285, Lemma 4.3.
 -/
 
 set_option autoImplicit false
@@ -186,7 +187,7 @@ theorem lower_tail : LowerTail := by
       _ ≤ 5 * A ^ 3 := by linarith
   have habs : ∀ x : ℝ, |x| ≤ A * τ → |x + β| ≤ 2 * (A * τ) ∧ |x - β| ≤ 2 * (A * τ) := by
     intro x hx
-    have h1 := abs_le.1 hx
+    obtain ⟨h1, h2⟩ := abs_le.1 hx
     exact ⟨abs_le.2 ⟨by linarith, by linarith⟩, abs_le.2 ⟨by linarith, by linarith⟩⟩
   have m1 := hexp a (a + β) (by ring) (Or.inl ⟨ha1, (habs a ha1).1⟩)
   have m2 := hexp (b - β) b (by ring) (Or.inr ⟨(habs b hb1).2, hb1⟩)

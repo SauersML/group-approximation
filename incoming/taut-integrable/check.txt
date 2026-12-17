@@ -1,4 +1,4 @@
-# taut-integrable, 2026-12-17T20:28Z: Taut: integrable cocycles of groups with property (T)
+# taut-integrable, 2026-12-17T21:42Z: Taut: integrable cocycles of groups with property (T)
 GroupApproximation.Taut.Integrable.Statement GroupApproximation.Taut.Integrable.IntegrabilityStatement GroupApproximation.Taut.Integrable.FixedStatement GroupApproximation.Taut.Integrable.NearlyFixedStatement
 GroupApproximation.Taut.Integrable.TreeKernel GroupApproximation.Taut.Integrable.exists_posSemidef_kernel
 GroupApproximation.Taut.Integrable.Gap GroupApproximation.Taut.Integrable.exists_gap

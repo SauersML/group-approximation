@@ -255,7 +255,6 @@ theorem smulInvariantMeasure_dom (hX : MeasurableSet X) :
   rw [hrange, ← h2] at h1
   have hs' : MeasurableSet (pt '' s) := hpt.measurableSet_image.2 hs
   have h3 := congrArg (fun ν => ν (pt '' s)) h1
-  simp only at h3
   rw [Measure.map_apply (measurable_move hX a (hasLevels_ret hX a)) hs',
     Measure.map_apply hpt.measurable hs', Set.preimage_image_eq s pt_injective] at h3
   rw [← h3]

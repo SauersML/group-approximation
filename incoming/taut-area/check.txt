@@ -1,4 +1,4 @@
-# taut-area, 2026-12-17T20:04Z: Area formula with multiplicity and with signs for locally Lipschitz maps, also for measurable families
+# taut-area, 2026-12-17T21:42Z: Area formula with multiplicity and with signs for locally Lipschitz maps, also for measurable families
 GroupApproximation.Taut.Area.Null GroupApproximation.Taut.Area.criticalValuesNull
 GroupApproximation.Taut.Area.Count GroupApproximation.Taut.Area.countMeasurable
 GroupApproximation.Taut.Area.Family GroupApproximation.Taut.Area.signedCountMeasurable

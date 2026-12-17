@@ -252,10 +252,9 @@ theorem path_insert {A : Finset ℕ} {k : ℕ} (hk : k ∉ A) (x : ℕ) :
     rcases eq_or_ne x k with rfl | h
     · rw [if_pos (mem_insert_self _ _), if_neg hk, if_neg (lt_irrefl _), if_pos (Nat.lt_add_one _)]
       ring
-    · have e : (x ∈ insert k A) ↔ x ∈ A := by
-        rw [mem_insert]
-        exact or_iff_right h
-      simp only [e]
+    · have e : (if x ∈ insert k A then (1 : ℤ) else -1) = if x ∈ A then 1 else -1 :=
+        if_congr (mem_insert.trans (or_iff_right h)) rfl rfl
+      rw [e]
       split_ifs <;> omega
 
 theorem path_erase {A : Finset ℕ} {k : ℕ} (hk : k ∈ A) (x : ℕ) :

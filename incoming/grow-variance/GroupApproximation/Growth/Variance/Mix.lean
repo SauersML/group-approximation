@@ -1,6 +1,6 @@
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import GroupApproximation.Growth.Rings.Semigroup
+import GroupApproximation.Growth.Rings.Order
 
 /-!
 # Four tools for means over the rings of Poisson clocks
@@ -252,7 +252,8 @@ theorem mild_sq (d : ℝ) : Mild fun u ↦ ((u : ℝ) - d) ^ 2 := by
     have h7 := mul_nonneg (abs_nonneg d) hK'
     have h8 := mul_le_mul_of_nonneg_left h5 (by positivity : 0 ≤ 1 + |d|)
     nlinarith
-  rw [abs_of_nonneg (sq_nonneg _), ← sq_abs]
+  have e : |((u : ℝ) - d) ^ 2| = |(u : ℝ) - d| ^ 2 := abs_pow _ 2
+  refine (le_of_eq e).trans ?_
   have h9 := pow_le_pow_left₀ (abs_nonneg _) h4 2
   rw [mul_pow, ← Real.exp_nat_mul] at h9
   exact_mod_cast h9

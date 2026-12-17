@@ -156,11 +156,11 @@ theorem glue_iff {k : ℕ} {x y : K.Cell} : cut true k x = cut false k y ↔
     have h2 : K.cutX true k x.x false a = K.cutX false k y.x false a :=
       congrFun (congrFun (congrArg Cell.x h) false) a
     simp only [cutX] at h1 h2
-    omega
+    split_ifs at h1 h2 <;> omega
   · intro h
     ext e a
     have := h a
-    cases e <;> simp only [cut, cutX] <;> omega
+    cases e <;> simp only [cut, cutX] <;> split_ifs <;> omega
 
 /-- The composite `x #_k y`. -/
 def comp (k : ℕ) (x y : K.Cell) (h : cut true k x = cut false k y) : K.Cell where
@@ -251,12 +251,12 @@ theorem cut_comp_gt {e : Bool} {n k : ℕ} (x y : K.Cell) (h) (hk : n < k) :
     rw [cut_cut_lt x hk, cut_cut_lt y hk, h]
   refine ⟨h', ?_⟩
   ext i a
-  cases i <;> cases e <;> simp only [cut, cutX, comp, compX] <;> omega
+  cases i <;> cases e <;> simp only [cut, cutX, comp, compX] <;> split_ifs <;> omega
 
 theorem comp_assoc {n : ℕ} (x y z : K.Cell) (h₁ h₂ h₃ h₄) :
     comp n x (comp n y z h₁) h₂ = comp n (comp n x y h₃) z h₄ := by
   ext i a
-  cases i <;> simp only [comp, compX] <;> omega
+  cases i <;> simp only [comp, compX] <;> split_ifs <;> omega
 
 theorem comp_interchange {k n : ℕ} (x y z w : K.Cell) (h₁ h₂ h₃) (hk : k < n) : ∃ h₄ h₅ h₆,
     comp k (comp n x y h₁) (comp n z w h₂) h₃ = comp n (comp k x z h₄) (comp k y w h₅) h₆ := by
@@ -267,25 +267,25 @@ theorem comp_interchange {k n : ℕ} (x y z w : K.Cell) (h₁ h₂ h₃) (hk : k
   have h₄ : cut true k x = cut false k z := glue_iff.2 fun a => by
     have := g₁ a
     have := g₂ a
-    have := g₃ a
-    omega
+    have h3 := g₃ a
+    split_ifs at h3 <;> omega
   have h₅ : cut true k y = cut false k w := glue_iff.2 fun a => by
     have := g₁ a
     have := g₂ a
-    have := g₃ a
-    omega
+    have h3 := g₃ a
+    split_ifs at h3 <;> omega
   have h₆ : cut true n (comp k x z h₄) = cut false n (comp k y w h₅) := glue_iff.2 fun a => by
     have := g₁ a
     have := g₂ a
-    have := g₃ a
+    have h3 := g₃ a
     simp only [comp, compX]
-    omega
+    split_ifs at h3 ⊢ <;> omega
   refine ⟨h₄, h₅, h₆, ?_⟩
   ext i a
   have := g₁ a
   have := g₂ a
-  have := g₃ a
-  cases i <;> simp only [comp, compX] <;> omega
+  have h3 := g₃ a
+  cases i <;> simp only [comp, compX] <;> split_ifs at h3 ⊢ <;> omega
 
 end Cell
 
@@ -316,18 +316,18 @@ def cat : InfCat K.Cell where
   tgt_tgt_ge x h := Cell.cut_cut_ge x h
   src_comp_self n x h := by
     ext i a
-    cases i <;> simp only [Cell.cut, cutX, Cell.comp, compX] <;> omega
+    cases i <;> simp only [Cell.cut, cutX, Cell.comp, compX] <;> split_ifs <;> omega
   comp_tgt_self n x h := by
     ext i a
-    cases i <;> simp only [Cell.cut, cutX, Cell.comp, compX] <;> omega
+    cases i <;> simp only [Cell.cut, cutX, Cell.comp, compX] <;> split_ifs <;> omega
   src_comp n x y h := by
     ext i a
-    cases i <;> simp only [Cell.cut, cutX, Cell.comp, compX] <;> omega
+    cases i <;> simp only [Cell.cut, cutX, Cell.comp, compX] <;> split_ifs <;> omega
   tgt_comp n x y h := by
     have g := Cell.glue_iff.1 h
     ext i a
     have := g a
-    cases i <;> simp only [Cell.cut, cutX, Cell.comp, compX] <;> omega
+    cases i <;> simp only [Cell.cut, cutX, Cell.comp, compX] <;> split_ifs <;> omega
   src_comp_gt x y h hk := Cell.cut_comp_gt x y h hk
   tgt_comp_gt x y h hk := Cell.cut_comp_gt x y h hk
   assoc n x y z h₁ h₂ := by
@@ -335,13 +335,13 @@ def cat : InfCat K.Cell where
       refine Cell.glue_iff.2 fun a => ?_
       have g₂ := Cell.glue_iff.1 h₂ a
       simp only [Cell.comp, compX] at g₂
-      omega
+      split_ifs at g₂ <;> omega
     have h₄ : Cell.cut true n (Cell.comp n x y h₃) = Cell.cut false n z := by
       refine Cell.glue_iff.2 fun a => ?_
       have g₁ := Cell.glue_iff.1 h₁ a
       have g₃ := Cell.glue_iff.1 h₃ a
       simp only [Cell.comp, compX]
-      omega
+      split_ifs <;> omega
     exact ⟨h₃, h₄, Cell.comp_assoc x y z h₁ h₂ h₃ h₄⟩
   assoc' n x y z h₃ h₄ := by
     have h₁ : Cell.cut true n y = Cell.cut false n z := by
@@ -349,12 +349,12 @@ def cat : InfCat K.Cell where
       have g₃ := Cell.glue_iff.1 h₃ a
       have g₄ := Cell.glue_iff.1 h₄ a
       simp only [Cell.comp, compX] at g₄
-      omega
+      split_ifs at g₄ <;> omega
     have h₂ : Cell.cut true n x = Cell.cut false n (Cell.comp n y z h₁) := by
       refine Cell.glue_iff.2 fun a => ?_
       have g₃ := Cell.glue_iff.1 h₃ a
       simp only [Cell.comp, compX]
-      omega
+      split_ifs <;> omega
     exact ⟨h₁, h₂, (Cell.comp_assoc x y z h₁ h₂ h₃ h₄).symm⟩
   interchange x y z w h₁ h₂ h₃ hk := Cell.comp_interchange x y z w h₁ h₂ h₃ hk
 

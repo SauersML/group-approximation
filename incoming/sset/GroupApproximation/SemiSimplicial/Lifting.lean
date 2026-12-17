@@ -36,7 +36,7 @@ theorem lt_or_eq_id {l k : SemiSimplexCategory} (β : l ⟶ k) :
   · exact Or.inl h
   · obtain rfl : l = k := SemiSimplexCategory.ext h
     refine Or.inr ⟨rfl, SemiSimplexCategory.toSimplexCategory.map_injective ?_⟩
-    rw [eqToHom_refl, Functor.map_id]
+    rw [eqToHom_refl, CategoryTheory.Functor.map_id]
     exact SimplexCategory.eq_id_of_mono _
 
 /-- A map of semi-simplicial sets, given on simplices; it is enough to check the faces of smaller
@@ -74,7 +74,9 @@ theorem TrivFib.fill {X Y : SSSet} {p : X ⟶ Y} (hp : TrivFib p) {n : ℕ} (y :
     homMk (B := boundary n)
       (fun k (a : {_α : k ⟶ SemiSimplexCategory.mk n // k.len < n}) => ξ k a.2 a.1)
       (fun k l β _ (a : {_α : k ⟶ SemiSimplexCategory.mk n // k.len < n}) =>
-        (hξ k a.2 a.1 l (lt_of_le_of_lt (len_le β) a.2) β).symm)
+        (congrArg (ξ l (lt_of_le_of_lt (len_le β) a.2))
+          ((toFunctor_map_val (boundarySub n) β.op a).trans (simplex_map β.op a.1))).trans
+          (hξ k a.2 a.1 l (lt_of_le_of_lt (len_le β) a.2) β).symm)
   have sq : CommSq t (boundaryι n) p (yonedaEquiv.symm y) := by
     constructor
     ext ⟨k⟩ a

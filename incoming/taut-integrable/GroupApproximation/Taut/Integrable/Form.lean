@@ -31,11 +31,12 @@ theorem form_single_single (k : G → G → ℝ) (g h : G) (s t : ℝ) :
 
 theorem form_eq_sum (k : G → G → ℝ) {a b : G →₀ ℝ} {F : Finset G} (ha : a.support ⊆ F)
     (hb : b.support ⊆ F) : form k a b = ∑ g ∈ F, ∑ h ∈ F, a g * b h * k g h := by
-  rw [form, Finsupp.linearCombination_apply,
-    Finsupp.sum_of_support_subset a ha _ fun i _ => zero_smul ℝ _, LinearMap.sum_apply]
+  have h1 := Finsupp.sum_of_support_subset a ha
+    (fun g s => s • Finsupp.linearCombination ℝ fun h => k g h) fun g _ => zero_smul ℝ _
+  rw [form, Finsupp.linearCombination_apply, h1, LinearMap.sum_apply]
   refine Finset.sum_congr rfl fun g _ => ?_
-  rw [LinearMap.smul_apply, Finsupp.linearCombination_apply,
-    Finsupp.sum_of_support_subset b hb _ fun i _ => zero_smul ℝ _, smul_eq_mul, Finset.mul_sum]
+  have h2 := Finsupp.sum_of_support_subset b hb (fun h s => s • k g h) fun h _ => zero_smul ℝ _
+  rw [LinearMap.smul_apply, Finsupp.linearCombination_apply, h2, smul_eq_mul, Finset.mul_sum]
   refine Finset.sum_congr rfl fun h _ => ?_
   rw [smul_eq_mul, mul_assoc]
 
@@ -162,12 +163,12 @@ variable {F : Finset G} {k : G → G → ℝ} {e : ℝ}
 
 theorem form_add_add {K : G → G → ℝ} (hK : ∀ g h, K g h = K h g) (a b : G →₀ ℝ) :
     form K (a + b) (a + b) = form K a a + 2 * form K a b + form K b b := by
-  rw [map_add, LinearMap.add_apply, map_add, map_add, form_comm hK b a]
+  rw [map_add (form K) a b, LinearMap.add_apply, map_add, map_add, form_comm hK b a]
   ring
 
 theorem form_sub_sub {K : G → G → ℝ} (hK : ∀ g h, K g h = K h g) (a b : G →₀ ℝ) :
     form K (a - b) (a - b) = form K a a - 2 * form K a b + form K b b := by
-  rw [map_sub, LinearMap.sub_apply, map_sub, map_sub, form_comm hK b a]
+  rw [map_sub (form K) a b, LinearMap.sub_apply, map_sub, map_sub, form_comm hK b a]
   ring
 
 /-- The inequality `|2 B(a, b)| ≤ B(a, a) / t + t B(b, b)` for a positive semidefinite form. -/
@@ -182,7 +183,7 @@ theorem abs_two_mul_form_le {K : G → G → ℝ} (hK : ∀ g h, K g h = K h g)
   rw [form_sub_sub hK] at h2
   have h3 : form K a (t • b) = t * form K a b := by rw [map_smul, smul_eq_mul]
   have h4 : form K (t • b) (t • b) = t * (t * form K b b) := by
-    rw [map_smul, LinearMap.smul_apply, map_smul, smul_eq_mul, smul_eq_mul]
+    rw [map_smul (form K) t b, LinearMap.smul_apply, map_smul, smul_eq_mul, smul_eq_mul]
   rw [h3, h4] at h1 h2
   have h5 : form K a a / t + t * form K b b = (form K a a + t * (t * form K b b)) / t := by
     field_simp

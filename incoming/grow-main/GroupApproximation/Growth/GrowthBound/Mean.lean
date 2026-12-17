@@ -5,15 +5,15 @@ import GroupApproximation.Growth.Variance.Coin
 # The mean over a start with independent steps
 
 The window has the sites `0, ..., 2 * M`, the origin is `M`.  `riseMean M q r R T F` is the mean of
-`F (height at the origin at time T - height at the origin at the start)`.  The steps of the start are
-independent; on the left of the origin a step goes up with probability `q`, on its right with
-probability `r`.
+`F (rise)`, where the rise is the height at the origin at time `T` minus the height there at the
+start.  The steps of the start are independent; on the left of the origin a step goes up with
+probability `q`, on its right with probability `r`.
 
 * `Steady`: what is used of a rule.  Both `frozen` and `opened` have it.
-* `riseMean_mono`, `riseMean_add`, `riseMean_mul_left`, `riseMean_const`: the mean is linear and keeps
-  order.  Only values `F u` with `u ≥ 0` matter, because heights never fall.
-* `riseMean_opened_le`, `riseMean_frozen_le`: moving or resting ends of the window differ by the small
-  number `err M T` of `Close.lean`.
+* `riseMean_mono`, `riseMean_add`, `riseMean_mul_left`, `riseMean_const`: the mean is linear and
+  keeps order.  Only values `F u` with `u ≥ 0` matter, because heights never fall.
+* `riseMean_opened_le`, `riseMean_frozen_le`: moving or resting ends of the window differ by the
+  small number `err M T` of `Close.lean`.
 -/
 
 set_option autoImplicit false
@@ -52,10 +52,11 @@ theorem Mild.add {F G : ℤ → ℝ} (hF : Mild F) (hG : Mild G) : Mild fun u �
   refine ⟨a + a', max b b', by positivity, fun u K hK h1 h2 ↦ ?_⟩
   have hK' : (0 : ℝ) ≤ K := Int.cast_nonneg hK
   have h3 : a * Real.exp (b * K) ≤ a * Real.exp (max b b' * K) :=
-    mul_le_mul_of_nonneg_left (Real.exp_le_exp.2 (mul_le_mul_of_nonneg_right (le_max_left _ _) hK')) ha
+    mul_le_mul_of_nonneg_left
+      (Real.exp_le_exp.2 (mul_le_mul_of_nonneg_right (le_max_left _ _) hK')) ha
   have h4 : a' * Real.exp (b' * K) ≤ a' * Real.exp (max b b' * K) :=
-    mul_le_mul_of_nonneg_left (Real.exp_le_exp.2 (mul_le_mul_of_nonneg_right (le_max_right _ _) hK'))
-      ha'
+    mul_le_mul_of_nonneg_left
+      (Real.exp_le_exp.2 (mul_le_mul_of_nonneg_right (le_max_right _ _) hK')) ha'
   refine (abs_add_le _ _).trans ?_
   rw [add_mul]
   exact add_le_add ((h u K hK h1 h2).trans h3) ((h' u K hK h1 h2).trans h4)
@@ -95,8 +96,8 @@ section Mean
 
 variable {I : Type*} [Fintype I]
 
-/-- The mean of `F (rise of the height at the origin up to time T)` for the rule `R`.  The steps of the
-start are independent, up with probability `q` on the left of the origin and `r` on its right. -/
+/-- The mean of `F (rise of the height at the origin up to time T)` for the rule `R`.  The steps of
+the start are independent, up with probability `q` left of the origin and `r` right of it. -/
 noncomputable def riseMean (M : ℕ) (q r : ℝ) (R : Rings (ℕ → ℤ) I) (T : ℝ) (F : ℤ → ℝ) : ℝ :=
   coin (split M q r) (2 * M) fun A ↦ R.semi T (fun h ↦ F (h M - path A M)) (path A)
 
@@ -145,8 +146,8 @@ theorem riseMean_opened_le (hM : 0 < M) (hl : 0 ≤ l ∧ l ≤ 1) (hl' : 0 ≤ 
   have h1 : riseMean M q r (opened (2 * M) l l') T F ≤ coin (split M q r) (2 * M) fun A ↦
       (frozen (2 * M)).semi T (fun h ↦ G (h M - path A M)) (path A) + c * err M T := by
     refine coin_mono (fun k _ ↦ split_mem hq hr k) fun A _ ↦ ?_
-    refine opened_le_frozen (F := fun u ↦ F (u - path A M)) (G := fun u ↦ G (u - path A M)) hM hl hl'
-      (hF.shift _) (hG.shift _) hc hT (slow_path _ A) fun u v hu hv ↦ ?_
+    refine opened_le_frozen (F := fun u ↦ F (u - path A M)) (G := fun u ↦ G (u - path A M)) hM hl
+      hl' (hF.shift _) (hG.shift _) hc hT (slow_path _ A) fun u v hu hv ↦ ?_
     have h2 := h (u - path A M) (v - path A M) (sub_nonneg.2 hu) (sub_nonneg.2 hv)
     rw [sub_sub_sub_cancel_right] at h2
     exact h2
@@ -163,8 +164,8 @@ theorem riseMean_frozen_le (hM : 0 < M) (hl : 0 ≤ l ∧ l ≤ 1) (hl' : 0 ≤ 
   have h1 : riseMean M q r (frozen (2 * M)) T F ≤ coin (split M q r) (2 * M) fun A ↦
       (opened (2 * M) l l').semi T (fun h ↦ G (h M - path A M)) (path A) + c * err M T := by
     refine coin_mono (fun k _ ↦ split_mem hq hr k) fun A _ ↦ ?_
-    refine frozen_le_opened (F := fun u ↦ F (u - path A M)) (G := fun u ↦ G (u - path A M)) hM hl hl'
-      (hF.shift _) (hG.shift _) hc hT (slow_path _ A) fun u v hu hv ↦ ?_
+    refine frozen_le_opened (F := fun u ↦ F (u - path A M)) (G := fun u ↦ G (u - path A M)) hM hl
+      hl' (hF.shift _) (hG.shift _) hc hT (slow_path _ A) fun u v hu hv ↦ ?_
     have h2 := h (u - path A M) (v - path A M) (sub_nonneg.2 hu) (sub_nonneg.2 hv)
     rw [sub_sub_sub_cancel_right] at h2
     exact h2

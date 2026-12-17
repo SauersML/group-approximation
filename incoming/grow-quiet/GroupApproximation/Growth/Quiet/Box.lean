@@ -79,7 +79,7 @@ theorem sum_support_le (R : Rings Ω (BoxClock N m)) (a b : ℝ) (p q k d : ℝ�
     (hR : R.rate = (boxRule N m a b p q k).rate) (v : Site N) :
     ∑ i, (if v ∈ support N m i then hits R d i else 0) ≤ d * (5 * (p + q) + m * k) := by
   have e : hits R d = hits (boxRule N m a b p q k) d :=
-    funext fun i ↦ congrArg (fun r ↦ Real.toNNReal (d * r i)) hR
+    funext fun i ↦ congrArg (fun r : BoxClock N m → ℝ ↦ Real.toNNReal ((d : ℝ) * r i)) hR
   rw [e]
   -- one site
   have hone : ∀ s : Finset (Inner N), (∀ y ∈ s, y.1 - 1 < v.1 ∧ v.1 ≤ y.1) → s.card ≤ 1 := by
@@ -135,10 +135,12 @@ theorem sum_support_le (R : Rings Ω (BoxClock N m)) (a b : ℝ) (p q k d : ℝ�
           (Finset.univ : Finset (Equiv.Perm (Fin (m + 1))))).card := by
         refine Finset.card_le_card_of_injOn (fun w ↦ (w.1.1, w.2)) (fun w hw ↦ ?_) ?_
         · have h2 : w.1.1 < v.1 ∧ v.1 ≤ w.1.1 + m := mem_support.1 (hs w (Finset.mem_coe.1 hw))
+          have h3 : v.1 - m ≤ w.1.1 := by omega
           exact Finset.mem_coe.2 (Finset.mem_product.2
-            ⟨Finset.mem_Ico.2 ⟨by omega, h2.1⟩, Finset.mem_univ _⟩)
+            ⟨Finset.mem_Ico.2 ⟨h3, h2.1⟩, Finset.mem_univ _⟩)
         · intro w _ w' _ h
-          exact Prod.ext (Subtype.ext (congrArg Prod.fst h)) (congrArg Prod.snd h)
+          have h3 : (w.1.1, w.2) = (w'.1.1, w'.2) := h
+          exact Prod.ext (Subtype.ext (congrArg Prod.fst h3)) (congrArg Prod.snd h3)
       rw [Finset.card_product, Int.card_Ico, Finset.card_univ, Fintype.card_perm,
         Fintype.card_fin] at h1
       refine h1.trans (Nat.mul_le_mul_right _ ?_)

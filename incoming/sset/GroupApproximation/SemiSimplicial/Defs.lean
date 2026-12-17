@@ -51,6 +51,17 @@ theorem len_le {k m : SemiSimplexCategory} (α : k ⟶ m) : k.len ≤ m.len := b
   have h := Fintype.card_le_of_injective _ (vert_strictMono α).injective
   simpa using h
 
+/-- The faces of a simplex of the standard simplex. The morphisms of the semi-simplex category are
+irreducible, so this has to be used by rewriting and not by unfolding. -/
+theorem simplex_map {n : ℕ} {k l : SemiSimplexCategoryᵒᵖ} (f : k ⟶ l)
+    (α : k.unop ⟶ SemiSimplexCategory.mk n) : (simplex n).map f α = f.unop ≫ α :=
+  (ConcreteCategory.congr_hom (yoneda_obj_map (SemiSimplexCategory.mk n) f) α).trans
+    (TypeCat.ofHom_apply _ α)
+
+/-- The faces of a simplex of a subfunctor. -/
+theorem toFunctor_map_val {X : SSSet} (G : Subfunctor X) {k l : SemiSimplexCategoryᵒᵖ} (f : k ⟶ l)
+    (a : G.toFunctor.obj k) : (G.toFunctor.map f a).1 = X.map f a.1 := rfl
+
 /-- The faces of the simplex of dimension below `n`. -/
 def boundarySub (n : ℕ) : Subfunctor (simplex n) where
   obj k := {_α | k.unop.len < n}
@@ -61,10 +72,11 @@ def avoiding (n : ℕ) (J : Set (Fin (n + 1))) : Subfunctor (simplex n) where
   obj k := {α | ∃ i ∈ J, ∀ x, vert (k := k.unop) (m := ⟨n⟩) α x ≠ i}
   map := by
     rintro k l f α ⟨i, hi, h⟩
-    refine ⟨i, hi, fun x => ?_⟩
-    change vert (f.unop ≫ (show k.unop ⟶ ⟨n⟩ from α)) x ≠ i
-    rw [vert_comp]
-    exact h _
+    refine ⟨i, hi, fun x hx => h (vert f.unop x) ?_⟩
+    have e : vert (k := l.unop) (m := ⟨n⟩) (f.unop ≫ α) x =
+        vert (k := l.unop) (m := ⟨n⟩) ((simplex n).map f α) x :=
+      congrArg (fun γ : l.unop ⟶ SemiSimplexCategory.mk n => vert γ x) (simplex_map f α).symm
+    exact ((vert_comp (m := ⟨n⟩) f.unop α x).symm.trans e).trans hx
 
 /-- The boundary of the simplex. -/
 def boundary (n : ℕ) : SSSet := (boundarySub n).toFunctor
@@ -106,8 +118,11 @@ def face (X : SSSet) {n : ℕ} (i : Fin (n + 2)) (x : X.obj (op ⟨n + 1⟩)) : 
 def δ {X : SSSet} {A : Type*} [AddCommGroup A] (n : ℕ) :
     (X.obj (op ⟨n⟩) → A) →+ (X.obj (op ⟨n + 1⟩) → A) where
   toFun c := fun x => ∑ i : Fin (n + 2), (-1 : ℤ) ^ (i : ℕ) • c (X.face i x)
-  map_zero' := by funext x; simp
-  map_add' c c' := by funext x; simp [Finset.sum_add_distrib]
+  map_zero' := funext fun _ => Finset.sum_eq_zero fun _ _ => zsmul_zero _
+  map_add' c c' := funext fun x =>
+    (Finset.sum_congr (s₁ := Finset.univ) rfl fun (i : Fin (n + 2)) _ =>
+      zsmul_add (c (X.face i x)) (c' (X.face i x)) ((-1 : ℤ) ^ (i : ℕ))).trans
+        Finset.sum_add_distrib
 
 theorem δ_apply {X : SSSet} {A : Type*} [AddCommGroup A] (n : ℕ) (c : X.obj (op ⟨n⟩) → A)
     (x : X.obj (op ⟨n + 1⟩)) :

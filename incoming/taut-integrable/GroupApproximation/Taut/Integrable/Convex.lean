@@ -26,8 +26,8 @@ variable {G : Type*}
 
 theorem total_eq_sum {c : G →₀ ℝ} {F : Finset G} (hF : c.support ⊆ F) :
     total c = ∑ g ∈ F, c g := by
-  rw [total, Finsupp.linearCombination_apply,
-    Finsupp.sum_of_support_subset c hF _ fun i _ => zero_smul ℝ _]
+  have h1 := Finsupp.sum_of_support_subset c hF (fun _ s => s • (1 : ℝ)) fun _ _ => zero_smul ℝ _
+  rw [total, Finsupp.linearCombination_apply, h1]
   exact Finset.sum_congr rfl fun g _ => by rw [smul_eq_mul, mul_one]
 
 theorem translated_apply [Group G] (s : G) (c : G →₀ ℝ) (g : G) :

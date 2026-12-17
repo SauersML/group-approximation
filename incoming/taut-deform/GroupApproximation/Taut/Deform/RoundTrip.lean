@@ -56,11 +56,17 @@ theorem contDiff_roundTrip (ha : ∀ ω, Admissible 𝓗 fun b => Φ (ω, b))
 
 theorem measurable_roundTrip (hΦ : Measurable Φ) (ha : ∀ ω, Admissible 𝓗 fun b => Φ (ω, b))
     (hS : Measurable fun p : Ω × E => S p.1 p.2) (s : ℝ) :
-    Measurable fun p : Ω × E => roundTrip 𝓑 Φ S s p.1 p.2 :=
-  (measurable_bar_mix 𝓑 hΦ ha).comp
-    ((measurable_const.prodMk (measurable_snd.prodMk hS)).prodMk measurable_fst)
+    Measurable fun p : Ω × E => roundTrip 𝓑 Φ S s p.1 p.2 := by
+  have h1 : (fun p : Ω × E => roundTrip 𝓑 Φ S s p.1 p.2) =
+      (fun x : (ℝ × E × E) × Ω => 𝓑.bar (mix 𝓗 (fun b => Φ (x.2, b)) x.1)) ∘
+        fun p : Ω × E => ((s, p.2, S p.1 p.2), p.1) :=
+    funext fun _ => rfl
+  have h2 : Measurable fun p : Ω × E => ((s, p.2, S p.1 p.2), p.1) :=
+    (measurable_const.prodMk (measurable_snd.prodMk hS)).prodMk measurable_fst
+  rw [h1]
+  exact (measurable_bar_mix 𝓑 hΦ ha).comp h2
 
-omit [BorelSpace E] [MeasurableSpace Ω] in
+omit [FiniteDimensional ℝ E] [BorelSpace E] [MeasurableSpace Ω] in
 /-- The Jacobian of the deformation is continuous in the time. -/
 theorem continuous_det_roundTrip (ha : ∀ ω, Admissible 𝓗 fun b => Φ (ω, b))
     (hS : ∀ ω, ContDiff ℝ 1 (S ω)) (ω : Ω) (y : E) :

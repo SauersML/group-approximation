@@ -118,6 +118,19 @@ lemma after_drop {N m : ℕ} {a b c k : ℝ} (y : S → ℝ) {ρ : ℝ} (hρ : 0
     (left_spec hρ s).2.2.1 l Ψ (left ρ s) τ v
   rwa [← e] at h
 
+lemma all_at (N m : ℕ) (a b c c' : ℝ) (y : S → ℝ) {ρ : ℝ} (hρ : 0 < ρ) (s τ : ℝ)
+    (Φ : (S → ℝ) → ℝ) (l : List (((S → ℝ) → ℝ) × ℝ)) (Ψ : (S → ℝ) → ℝ) (v : Front) :
+    startWeight N a b y ρ s Φ v *
+        |after N m (a / ρ) (b / ρ) c 0 y ρ (left ρ s) τ l Ψ v -
+          after N m (a / ρ) (b / ρ) c' 0 y ρ (left ρ s) τ l Ψ v| =
+      ρ⁻¹ * Real.exp (cornerRate (a / ρ) (b / ρ) * (s * ρ ^ 3)) *
+        (boxWeight N (a / ρ) (b / ρ) (v.shift (drop ρ s)) *
+          (onFront (place y ρ) ρ s Φ (v.shift (drop ρ s)) *
+            |after N m (a / ρ) (b / ρ) c 0 y ρ s τ l Ψ (v.shift (drop ρ s)) -
+              after N m (a / ρ) (b / ρ) c' 0 y ρ s τ l Ψ (v.shift (drop ρ s))|)) := by
+  rw [after_drop y hρ, after_drop y hρ, startWeight]
+  ring
+
 /-- The factor by which the weights grow, up to a constant. -/
 lemma startWeight_le (N : ℕ) (a b : ℝ) (y : S → ℝ) {ρ s : ℝ} (hρ : 1 ≤ ρ) (hs : 0 ≤ s)
     {Φ : (S → ℝ) → ℝ} (hΦ : ∀ z, 0 ≤ Φ z) (v : Front) :
@@ -173,15 +186,19 @@ lemma exists_reaches [Fintype S] (a b : ℝ) {Φ : (S → ℝ) → ℝ} (hΦ : I
     by_contra hcon
     refine hne (h0 _ fun x ↦ ?_)
     have h5 : (v (place y ρ x) : ℝ) < -((K + 2) * ρ) := not_le.1 fun h6 ↦ hcon ⟨x, h6⟩
-    rw [div_le_iff₀ hρ0]
-    linarith
+    have h6 : ((v (place y ρ x) : ℝ) - left ρ s * ρ ^ 3 / 2) / ρ ≤ -K := by
+      rw [div_le_iff₀ hρ0]
+      linarith
+    exact h6
   · rw [if_neg hba]
     rw [cutAt_of_not_lt hba] at hne
     by_contra hcon
     refine hne (sub_eq_zero.2 (h1 _ fun x ↦ ?_).symm)
     have h5 : (K + 2) * ρ < (v (place y ρ x) : ℝ) := not_le.1 fun h6 ↦ hcon ⟨x, h6⟩
-    rw [le_div_iff₀ hρ0]
-    linarith
+    have h6 : K ≤ ((v (place y ρ x) : ℝ) - left ρ s * ρ ^ 3 / 2) / ρ := by
+      rw [le_div_iff₀ hρ0]
+      linarith
+    exact h6
 
 end Weight
 
@@ -234,7 +251,8 @@ lemma piece_small (H : ExclusionLimit) (hB : BoxesFollow.{0}) (hE : LineExists) 
           onFront (place y (ρ n)) (ρ n) s (cutAt a b Φ) h) := fun n ↦ by
     rw [hp]
     have h1 := (hmass (ρ n) (N n) (ρ1 n) (hNQ n)).1.hasSum
-    exact ((shiftEquiv (drop (ρ n) s)).hasSum_iff.2 h1).mul_left _
+    have h2 := (Equiv.hasSum_iff (shiftEquiv (drop (ρ n) s))).2 h1
+    exact h2.mul_left _
   have pC : ∀ n, ∑' v, p n v ≤ C := fun n ↦ by
     have h1 := (hmass (ρ n) (N n) (ρ1 n) (hNQ n)).2
     have h2 := mul_le_mul_of_nonneg_left h1 (inv_nonneg.2 (ρ0 n).le)
@@ -338,21 +356,23 @@ lemma piece_small (H : ExclusionLimit) (hB : BoxesFollow.{0}) (hE : LineExists) 
       rintro K ⟨A, δ, hδ, rfl⟩
       exact isCompact_controlled A hδ)
     fixed tight
-  refine key.congr fun n ↦ ?_
-  have e1 := (shiftEquiv (drop (ρ n) s)).tsum_eq fun h ↦ boxWeight (N n) (a / ρ n) (b / ρ n) h *
-    (onFront (place y (ρ n)) (ρ n) s (cutAt a b Φ) h *
-      |after (N n) m (a / ρ n) (b / ρ n) c 0 y (ρ n) s τ l Ψ h -
-        after (N n) m (a / ρ n) (b / ρ n) c' 0 y (ρ n) s τ l Ψ h|)
-  rw [← e1, mul_div_right_comm, div_eq_inv_mul, ← tsum_mul_left]
-  refine tsum_congr fun v ↦ ?_
-  rw [hp, hD]
-  change startWeight (N n) a b y (ρ n) s (cutAt a b Φ) v * _ = _ *
-    (boxWeight (N n) (a / ρ n) (b / ρ n) (v.shift (drop (ρ n) s)) *
-      (onFront (place y (ρ n)) (ρ n) s (cutAt a b Φ) (v.shift (drop (ρ n) s)) *
-        |after (N n) m (a / ρ n) (b / ρ n) c 0 y (ρ n) s τ l Ψ (v.shift (drop (ρ n) s)) -
-          after (N n) m (a / ρ n) (b / ρ n) c' 0 y (ρ n) s τ l Ψ (v.shift (drop (ρ n) s))|))
-  rw [after_drop y (ρ0 n), after_drop y (ρ0 n), startWeight]
-  ring
+  have final : ∀ n, ∑' v, p n v * |D n v| =
+      Real.exp (cornerRate (a / ρ n) (b / ρ n) * (s * ρ n ^ 3)) *
+        (∑' h, boxWeight (N n) (a / ρ n) (b / ρ n) h *
+          (onFront (place y (ρ n)) (ρ n) s (cutAt a b Φ) h *
+            |after (N n) m (a / ρ n) (b / ρ n) c 0 y (ρ n) s τ l Ψ h -
+              after (N n) m (a / ρ n) (b / ρ n) c' 0 y (ρ n) s τ l Ψ h|)) / ρ n := by
+    intro n
+    have e1 := (shiftEquiv (drop (ρ n) s)).tsum_eq fun h ↦
+      boxWeight (N n) (a / ρ n) (b / ρ n) h *
+        (onFront (place y (ρ n)) (ρ n) s (cutAt a b Φ) h *
+          |after (N n) m (a / ρ n) (b / ρ n) c 0 y (ρ n) s τ l Ψ h -
+            after (N n) m (a / ρ n) (b / ρ n) c' 0 y (ρ n) s τ l Ψ h|)
+    rw [← e1, mul_div_right_comm, div_eq_inv_mul, ← tsum_mul_left]
+    refine tsum_congr fun v ↦ ?_
+    rw [hp, hD]
+    exact all_at (N n) m a b c c' y (ρ0 n) s τ (cutAt a b Φ) l Ψ v
+  exact key.congr final
 
 end Piece
 

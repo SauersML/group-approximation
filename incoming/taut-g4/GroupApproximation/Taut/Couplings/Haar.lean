@@ -296,7 +296,9 @@ theorem exists_equivariant (hICC : StronglyICC ι) (hμ0 : μ ≠ 0)
     have h5 := Measure.ae_ae_of_ae_prod hg₀
     exact h5
   refine ⟨fun ω => moved Φ (ω, g₀), ?_, fun a b => ?_⟩
-  · exact (measurable_const.mul (hΦ.comp (hmp g₀).measurable)).mul measurable_const
+  · have h5 : Measurable fun ω : Ω => g₀.1⁻¹ * Φ (g₀ • ω) * g₀.2 :=
+      (measurable_const.mul (hΦ.comp (hmp g₀).measurable)).mul measurable_const
+    exact h5
   · filter_upwards [h4, (hmp (a, b)).quasiMeasurePreserving.ae h4] with ω e1 e2
     have hr : MeasurePreserving (fun g : G × G => (g.1 * a, g.2 * b)) (μ.prod μ) (μ.prod μ) :=
       (measurePreserving_mul_right μ a).prod (measurePreserving_mul_right μ b)

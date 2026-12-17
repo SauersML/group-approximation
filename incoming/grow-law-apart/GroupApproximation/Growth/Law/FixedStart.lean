@@ -133,7 +133,7 @@ lemma line_starts (H : ExclusionLimit) {m : ℕ} {c c' : ℝ} (hc : 0 ≤ c) (hc
 
 lemma onFront_unit {Ψ : (S → ℝ) → ℝ} (hΨ : IsSoft Ψ) (site : S → ℤ) (ρ s : ℝ) (h : Front) :
     |onFront site ρ s Ψ h| ≤ 1 := by
-  rw [abs_of_nonneg (hΨ.nonneg _)]
+  rw [abs_of_nonneg (show 0 ≤ onFront site ρ s Ψ h from hΨ.nonneg _)]
   exact hΨ.le_one _
 
 lemma onFront_sites (Ψ : (S → ℝ) → ℝ) (site : S → ℤ) (ρ s : ℝ) {h g : Front}
@@ -183,15 +183,6 @@ lemma times_along (site : S → ℤ) {ρ : ℝ} (hρ : 0 < ρ) {l : List (((S �
     · exact mul_le_mul_of_nonneg_right (le_add_of_nonneg_right h4) hρ3.le
     · obtain ⟨h5, h6⟩ := ih h3 (s + τ) g hg
       exact ⟨h5, h6.trans (mul_le_mul_of_nonneg_right (le_add_of_nonneg_left hτ.le) hρ3.le)⟩
-
-omit [Fintype S] in
-lemma onFronts_length (site : S → ℤ) (ρ : ℝ) (l : List (((S → ℝ) → ℝ) × ℝ)) (s : ℝ) :
-    (onFronts site ρ s l).length = l.length := by
-  induction l generalizing s with
-  | nil => rfl
-  | cons q l ih =>
-    obtain ⟨Φ, τ⟩ := q
-    exact congrArg (· + 1) (ih (s + τ))
 
 /-- The mean of the product of the test functions after the time `s * ρ ^ 3`, in a box. -/
 noncomputable def later (N m : ℕ) (a b c k : ℝ) (y : S → ℝ) (ρ s : ℝ)

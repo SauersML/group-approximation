@@ -70,17 +70,21 @@ theorem ae_setIntegral_eq_zero [MeasurableSpace.CountablyGenerated X]
       (∀ γ : Γ, (fun x => γ • x) ⁻¹' S = S) → ∫ x in S, v x ∂κ b = 0 := by
   have hp : Measurable (orbitMap Γ : X → OrbitSpace Γ X) := measurable_orbitMap
   have hint : ∀ f : Lp ℝ 2 μ, Integrable f μ := fun f => (Lp.memLp f).integrable one_le_two
-  refine Submodule.span_induction (p := fun v _ => ∀ᵐ b ∂μ.map (orbitMap Γ), Integrable v (κ b) ∧
-    ∀ S : Set X, MeasurableSet S → (∀ γ : Γ, (fun x => γ • x) ⁻¹' S = S) →
+  refine Submodule.span_induction (p := fun (v : Lp ℝ 2 μ) _ => ∀ᵐ b ∂μ.map (orbitMap Γ),
+    Integrable v (κ b) ∧ ∀ S : Set X, MeasurableSet S → (∀ γ : Γ, (fun x => γ • x) ⁻¹' S = S) →
       ∫ x in S, v x ∂κ b = 0) ?_ ?_ ?_ ?_ hv
   · rintro _ ⟨γ, f, rfl⟩
     filter_upwards [h.ae hp (Lp.coeFn_sub (Lp.compMeasurePreserving (fun x : X => γ • x) (hμ γ) f) f),
       h.ae hp (Lp.coeFn_compMeasurePreserving f (hμ γ)), h.integrable hp (hint f),
       ae_invariant hμ h] with b h1 h2 h3 h4
-    have e : (Lp.compMeasurePreserving (fun x : X => γ • x) (hμ γ) f - f : Lp ℝ 2 μ) =ᵐ[κ b]
+    have e : ⇑(Lp.compMeasurePreserving (fun x : X => γ • x) (hμ γ) f - f : Lp ℝ 2 μ) =ᵐ[κ b]
         fun x => f (γ • x) - f x := by
       filter_upwards [h1, h2] with x u w
-      exact u.trans (congrArg (fun y : ℝ => y - f x) w)
+      have u' : (Lp.compMeasurePreserving (fun x : X => γ • x) (hμ γ) f - f : Lp ℝ 2 μ) x =
+          (Lp.compMeasurePreserving (fun x : X => γ • x) (hμ γ) f : Lp ℝ 2 μ) x - f x := u
+      have w' : (Lp.compMeasurePreserving (fun x : X => γ • x) (hμ γ) f : Lp ℝ 2 μ) x =
+          f (γ • x) := w
+      rw [u', w']
     have hmp : MeasurePreserving (fun x : X => γ • x) (κ b) (κ b) := ⟨(hμ γ).measurable, h4 γ⟩
     have h5 : Integrable (fun x => f (γ • x)) (κ b) := hmp.integrable_comp_of_integrable h3
     refine ⟨(h5.sub h3).congr e.symm, fun S hS hSi => ?_⟩
@@ -123,30 +127,45 @@ theorem memLp_deviation {A : Set X} (hA : MeasurableSet A) : MemLp (deviation κ
     exact measureReal_le_one
   exact (memLp_indicator_const 2 hA (1 : ℝ) (Or.inr (measure_ne_top μ A))).sub h1
 
+variable (μ κ) in
+omit [Countable Γ] in
+/-- The deviation as an element of `L²(μ)`. -/
+noncomputable def deviationLp {A : Set X} (hA : MeasurableSet A) : Lp ℝ 2 μ :=
+  MemLp.toLp (deviation κ A) (memLp_deviation hA)
+
+omit [Countable Γ] in
+theorem coeFn_deviationLp {A : Set X} (hA : MeasurableSet A) :
+    (deviationLp μ κ hA : X → ℝ) =ᵐ[μ] deviation κ A :=
+  MemLp.coeFn_toLp (memLp_deviation hA)
+
 /-- The deviation is orthogonal to every invariant function. -/
 theorem inner_deviation_eq_zero (h : IsDisintegration μ (orbitMap Γ) κ)
     (hm : ∀ γ : Γ, Measurable fun x : X => γ • x) {A : Set X} (hA : MeasurableSet A)
     {w : Lp ℝ 2 μ} (hw : ∀ γ : Γ, ∀ᵐ x ∂μ, w (γ • x) = w x) :
-    inner ℝ w ((memLp_deviation (μ := μ) (κ := κ) hA).toLp) = 0 := by
+    inner ℝ w (deviationLp μ κ hA) = 0 := by
   have hp : Measurable (orbitMap Γ : X → OrbitSpace Γ X) := measurable_orbitMap
   obtain ⟨g, hg, hgw⟩ := exists_factor hm (Lp.stronglyMeasurable w).measurable hw 0
   let F : OrbitSpace Γ X × X → ℝ := fun z =>
     g z.1 * (A.indicator (fun _ => (1 : ℝ)) z.2 - (κ z.1).real A)
-  have hF : Measurable F := (hg.comp measurable_fst).mul
-    (((measurable_const.indicator hA).comp measurable_snd).sub
-      ((κ.measurable_coe hA).ennreal_toReal.comp measurable_fst))
+  have hF : Measurable F := by
+    have h1 : Measurable fun z : OrbitSpace Γ X × X => g z.1 := hg.comp measurable_fst
+    have h2 : Measurable fun z : OrbitSpace Γ X × X => A.indicator (fun _ => (1 : ℝ)) z.2 :=
+      (measurable_const.indicator hA).comp measurable_snd
+    have h3 : Measurable fun z : OrbitSpace Γ X × X => (κ z.1).real A :=
+      (κ.measurable_coe hA).ennreal_toReal.comp measurable_fst
+    exact h1.mul (h2.sub h3)
   have hpi : Measurable fun x : X => (orbitMap Γ x, x) := hp.prodMk measurable_id
-  have e : (fun x => inner ℝ (w x) ((memLp_deviation (μ := μ) (κ := κ) hA).toLp x)) =ᵐ[μ]
+  have e : (fun x => inner ℝ (w x) (deviationLp μ κ hA x)) =ᵐ[μ]
       fun x => F (orbitMap Γ x, x) := by
-    filter_upwards [hgw, (memLp_deviation (μ := μ) (κ := κ) hA).coeFn_toLp] with x h1 h2
+    filter_upwards [hgw, coeFn_deviationLp (μ := μ) (κ := κ) hA] with x h1 h2
     rw [h2, ← h1, RCLike.inner_apply, conj_trivial]
     exact mul_comm _ _
   have hFi : Integrable F (μ.map (orbitMap Γ) ⊗ₘ κ) := by
     rw [h.eq]
     exact (integrable_map_measure hF.aestronglyMeasurable hpi.aemeasurable).2
-      ((L2.integrable_inner w _).congr e)
-  calc inner ℝ w ((memLp_deviation (μ := μ) (κ := κ) hA).toLp)
-      = ∫ x, inner ℝ (w x) ((memLp_deviation (μ := μ) (κ := κ) hA).toLp x) ∂μ := L2.inner_def _ _
+      ((L2.integrable_inner (𝕜 := ℝ) w (deviationLp μ κ hA)).congr e)
+  calc inner ℝ w (deviationLp μ κ hA)
+      = ∫ x, inner ℝ (w x) (deviationLp μ κ hA x) ∂μ := L2.inner_def _ _
     _ = ∫ x, F (orbitMap Γ x, x) ∂μ := integral_congr_ae e
     _ = ∫ z, F z ∂(μ.map (orbitMap Γ) ⊗ₘ κ) := by
         rw [h.eq]
@@ -155,20 +174,22 @@ theorem inner_deviation_eq_zero (h : IsDisintegration μ (orbitMap Γ) κ)
     _ = 0 := by
         refine integral_eq_zero_of_ae (Filter.Eventually.of_forall fun b => ?_)
         change ∫ x, g b * (A.indicator (fun _ => (1 : ℝ)) x - (κ b).real A) ∂κ b = 0
-        rw [integral_const_mul, integral_sub ((integrable_const (1 : ℝ)).indicator hA)
-          (integrable_const _), integral_indicator_const _ hA, integral_const, probReal_univ,
-          smul_eq_mul, smul_eq_mul, mul_one, one_mul, sub_self, mul_zero]
+        have i1 : Integrable (A.indicator fun _ : X => (1 : ℝ)) (κ b) :=
+          (integrable_const (1 : ℝ)).indicator hA
+        have i2 : Integrable (fun _ : X => (κ b).real A) (κ b) := integrable_const _
+        rw [integral_const_mul, integral_sub i1 i2, integral_indicator_const _ hA, integral_const,
+          probReal_univ, smul_eq_mul, smul_eq_mul, mul_one, one_mul, sub_self, mul_zero]
 
 /-- The deviation is a limit of sums of functions `f ∘ γ - f`, also in the mean. -/
 theorem exists_approx (h : IsDisintegration μ (orbitMap Γ) κ)
     (hμ : ∀ γ : Γ, MeasurePreserving (fun x : X => γ • x) μ μ) {A : Set X} (hA : MeasurableSet A)
     (n : ℕ) : ∃ v ∈ coboundaries hμ,
-      ∫⁻ x, ‖(memLp_deviation (μ := μ) (κ := κ) hA).toLp x - v x‖ₑ ∂μ ≤ (n : ℝ≥0∞)⁻¹ := by
-  let a : Lp ℝ 2 μ := (memLp_deviation (μ := μ) (κ := κ) hA).toLp
+      ∫⁻ x, ‖deviationLp μ κ hA x - v x‖ₑ ∂μ ≤ (n : ℝ≥0∞)⁻¹ := by
+  let a : Lp ℝ 2 μ := deviationLp μ κ hA
   have hcl : a ∈ closure (coboundaries hμ : Set (Lp ℝ 2 μ)) := by
     rw [← Submodule.topologicalClosure_coe, ← Submodule.orthogonal_orthogonal_eq_closure]
-    exact (Submodule.mem_orthogonal _ _).2 fun w hw => inner_deviation_eq_zero h
-      (fun γ => (hμ γ).measurable) hA (invariant_of_mem_orthogonal hμ hw)
+    exact SetLike.mem_coe.2 ((Submodule.mem_orthogonal _ _).2 fun w hw => inner_deviation_eq_zero h
+      (fun γ => (hμ γ).measurable) hA (invariant_of_mem_orthogonal hμ hw))
   let C : ℝ≥0∞ := μ univ ^ (1 / (1 : ℝ≥0∞).toReal - 1 / (2 : ℝ≥0∞).toReal)
   have hC : C ≠ ∞ := by
     refine ENNReal.rpow_ne_top_of_nonneg ?_ (measure_ne_top μ univ)
@@ -190,7 +211,7 @@ theorem exists_approx (h : IsDisintegration μ (orbitMap Γ) κ)
         (Lp.stronglyMeasurable _).aestronglyMeasurable
     _ ≤ r * C := by
         rw [← Lp.enorm_def]
-        exact mul_le_mul_left h3 C
+        gcongr
     _ ≤ (n : ℝ≥0∞)⁻¹ := hrC.le
 
 /-- For almost every fibre, every invariant set is independent of `A`. -/
@@ -201,7 +222,7 @@ theorem ae_independent [MeasurableSpace.CountablyGenerated X]
       (∀ γ : Γ, (fun x => γ • x) ⁻¹' S = S) →
         (κ b).real (A ∩ S) = (κ b).real A * (κ b).real S := by
   have hp : Measurable (orbitMap Γ : X → OrbitSpace Γ X) := measurable_orbitMap
-  let a : Lp ℝ 2 μ := (memLp_deviation (μ := μ) (κ := κ) hA).toLp
+  let a : Lp ℝ 2 μ := deviationLp μ κ hA
   choose v hv hvn using exists_approx h hμ hA
   have hmeas : ∀ n, Measurable fun x => ‖a x - v n x‖ₑ := fun n =>
     ((Lp.stronglyMeasurable a).measurable.sub (Lp.stronglyMeasurable (v n)).measurable).enorm
@@ -215,17 +236,19 @@ theorem ae_independent [MeasurableSpace.CountablyGenerated X]
       exact not_le.2 hn (h2.trans ((h.lintegral_eq hp (hmeas n)).le.trans (hvn n)))
     exact (lintegral_eq_zero_iff (Measurable.iInf fun n => (hmeas n).lintegral_kernel)).1 hI
   filter_upwards [h1, ae_all_iff.2 fun n => ae_setIntegral_eq_zero hμ h (hv n),
-    h.ae hp (memLp_deviation (μ := μ) (κ := κ) hA).coeFn_toLp,
+    h.ae hp (coeFn_deviationLp (μ := μ) (κ := κ) hA),
     h.ae_fibre hp (g := fun b => (κ b).real A) (κ.measurable_coe hA).ennreal_toReal,
     h.integrable hp ((Lp.memLp a).integrable one_le_two)] with b e1 e2 e3 e4 e5 S hS hSi
-  have e6 : a =ᵐ[κ b] fun x => A.indicator (fun _ => (1 : ℝ)) x - (κ b).real A := by
+  have e6 : (a : X → ℝ) =ᵐ[κ b] fun x => A.indicator (fun _ => (1 : ℝ)) x - (κ b).real A := by
     filter_upwards [e3, e4] with x u w
     have w' : (κ (orbitMap Γ x)).real A = (κ b).real A := w
     rw [← w']
     exact u
   have e7 : ∫ x in S, a x ∂κ b = (κ b).real (A ∩ S) - (κ b).real A * (κ b).real S := by
-    rw [integral_congr_ae (ae_restrict_of_ae e6), integral_sub
-      ((integrable_const (1 : ℝ)).indicator hA) (integrable_const _),
+    have i1 : Integrable (A.indicator fun _ : X => (1 : ℝ)) ((κ b).restrict S) :=
+      (integrable_const (1 : ℝ)).indicator hA
+    have i2 : Integrable (fun _ : X => (κ b).real A) ((κ b).restrict S) := integrable_const _
+    rw [integral_congr_ae (ae_restrict_of_ae e6), integral_sub i1 i2,
       integral_indicator_const _ hA, integral_const, measureReal_restrict_apply hA,
       measureReal_restrict_apply_univ, smul_eq_mul, smul_eq_mul, mul_one,
       mul_comm ((κ b).real S)]

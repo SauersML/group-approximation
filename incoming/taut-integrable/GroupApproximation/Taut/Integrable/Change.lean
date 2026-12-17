@@ -46,7 +46,7 @@ theorem disp_le_add_of_close (hT : IsSymmetricGeneratingSet T) {n : ℕ}
   have h3 := wordDist_triangle hT (z' (s • x)) (z (s • x)) (c s x * z' x)
   have h4 := wordDist_triangle hT (z (s • x)) (c s x * z x) (c s x * z' x)
   rw [wordDist_left_invariant] at h4
-  rw [wordDist_comm hT (z' (s • x))] at h3
+  have h5 := wordDist_comm hT (z' (s • x)) (z (s • x))
   omega
 
 end Pointwise
@@ -102,9 +102,9 @@ theorem HasLevels.ite {z z' : X → H} (hz : HasLevels z) (hz' : HasLevels z') {
       (E ∩ {x | z x = h}) ∪ (Eᶜ ∩ {x | z' x = h}) := by
     ext x
     by_cases hx : x ∈ E
-    · simp only [Set.mem_setOf_eq, if_pos hx, Set.mem_union, Set.mem_inter_iff, hx, true_and,
+    · simp only [Set.mem_setOf_eq, ↓reduceIte, Set.mem_union, Set.mem_inter_iff, hx, true_and,
         Set.mem_compl_iff, not_true_eq_false, false_and, or_false]
-    · simp only [Set.mem_setOf_eq, if_neg hx, Set.mem_union, Set.mem_inter_iff, hx, false_and,
+    · simp only [Set.mem_setOf_eq, ↓reduceIte, Set.mem_union, Set.mem_inter_iff, hx, false_and,
         Set.mem_compl_iff, not_false_eq_true, true_and, false_or]
   rw [h1]
   exact (hE.inter (hz h)).union (hE.compl.inter (hz' h))
@@ -118,7 +118,7 @@ theorem exists_measureReal_lt_le {f : X → ℕ} (hf : Measurable f) {η : ℝ} 
     (fun a b hab x hx => lt_of_le_of_lt hab hx) ⟨0, measure_ne_top μ _⟩
   have h2 : ⋂ n : ℕ, {x | n < f x} = ∅ := by
     refine Set.eq_empty_of_forall_notMem fun x hx => ?_
-    exact lt_irrefl _ (Set.mem_iInter.1 hx (f x))
+    exact lt_irrefl (f x) (Set.mem_iInter.1 hx (f x))
   rw [h2, measure_empty] at h1
   have h3 : ∀ᶠ n in atTop, μ {x | n < f x} < ENNReal.ofReal η :=
     h1.eventually_lt_const (ENNReal.ofReal_pos.2 hη)

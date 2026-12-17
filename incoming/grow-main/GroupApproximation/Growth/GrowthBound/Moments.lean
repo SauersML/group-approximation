@@ -4,15 +4,18 @@ import GroupApproximation.Growth.Rings.BoxAdjoint
 /-!
 # Exact exponential moments for a start with independent steps
 
-A step of the start goes up with probability `stepUp a = (1 + tanh a) / 2` on the left of the origin and
-with probability `stepUp b` on its right.  The left end of the window rises at the rate `stepUp (-a)`,
-the right end at the rate `stepUp b`.  Then, with `X` the rise of the height at the origin up to time
-`T`,
+A step of the start goes up with probability `stepUp a = (1 + tanh a) / 2` on the left of the origin
+and with probability `stepUp b` on its right.  The left end of the window rises at the rate
+`stepUp (-a)`, the right end at the rate `stepUp b`.  Then, with `X` the rise of the height at the
+origin up to time `T`,
 
 `E exp ((a - b) * X) = exp ((tanh a - tanh b) / 2 * T)`   (`riseMean_exp`).
 
-By `Exact.lean` the generator multiplies a weighted sum over all starts by a number; here the weights
-of `Exact.lean` are compared with the probabilities of the steps (`exists_weight`).
+By `Exact.lean` the generator multiplies a weighted sum over all starts by a number; here the
+weights of `Exact.lean` are compared with the probabilities of the steps (`exists_weight`).
+
+For last passage percolation the corresponding identity is due to E. Rains, arXiv:math/0004082, and
+E. Emrah, C. Janjigian and T. Seppäläinen, arXiv:2004.04285, Proposition 2.1, gave it a short proof.
 -/
 
 set_option autoImplicit false
@@ -124,7 +127,8 @@ theorem riseMean_exp {M : ℕ} (hM : 0 < M) (a b T : ℝ) :
     rw [hR]
     exact steady_opened hM (stepUp_mem _).1 (stepUp_mem _).1
   -- the weights
-  obtain ⟨K, hK⟩ := exists_weight (M := M) (p := split M (stepUp a) (stepUp b)) (s := a - b) (u := u)
+  obtain ⟨K, hK⟩ := exists_weight (M := M) (p := split M (stepUp a) (stepUp b)) (s := a - b)
+    (u := u)
     (fun k hk ↦ by
       have h1 := stepUp_ratio a
       have h2 : Real.exp (2 * a) * Real.exp (-(2 * (a - b))) = u := by

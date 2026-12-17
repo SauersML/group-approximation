@@ -4,7 +4,7 @@ import GroupApproximation.Growth.Law.CornerStatement
 /-!
 # Functions of finitely many rescaled heights, read on a front
 
-* `isTest_onFront`, `cut_onFront`: a test function of finitely many real numbers gives a test
+* `test_onFront`, `cut_onFront`: a test function of finitely many real numbers gives a test
   function of the front, and `cutAt` gives a function that goes to `0` on the side where the weight
   of a corner grows.
 * `after_shift`: raising the start by `2 * u` is the same as reading all functions earlier by
@@ -102,7 +102,7 @@ lemma chain_unit {I : Type*} [Fintype I] {R : Rings Front I} (hR : R.Nonneg) (si
       ((ih h3 (s + τ)).semi hR (mul_nonneg hτ.le (pow_nonneg hρ 3)))
 
 /-- A test function of real numbers is one of the heights of a front. -/
-lemma isTest_onFront {Ψ : (S → ℝ) → ℝ} (hΨ : IsTest Ψ) :
+lemma test_onFront {Ψ : (S → ℝ) → ℝ} (hΨ : IsTest Ψ) :
     ∃ Q₀ : ℝ, ∀ Q ≥ Q₀, ∀ (site : S → ℤ) (ρ s : ℝ), 0 < ρ →
       Growth.IsTest (Finset.univ.image site) (s * ρ ^ 3 / 2) (Q * ρ) (onFront site ρ s Ψ) := by
   obtain ⟨K, h1, h0⟩ := hΨ.ends
@@ -110,22 +110,26 @@ lemma isTest_onFront {Ψ : (S → ℝ) → ℝ} (hΨ : IsTest Ψ) :
   have hm : ∀ x, site x ∈ Finset.univ.image site :=
     fun x ↦ Finset.mem_image_of_mem site (Finset.mem_univ x)
   have hKQ : K * ρ ≤ Q * ρ := mul_le_mul_of_nonneg_right hQ hρ.le
-  refine ⟨fun h g hg ↦ hΨ.mono fun x ↦ ?_, fun h ↦ hΨ.nonneg _, fun h ↦ hΨ.le_one _,
+  refine ⟨fun h g hhg ↦ hΨ.mono fun x ↦ ?_, fun h ↦ hΨ.nonneg _, fun h ↦ hΨ.le_one _,
     fun h g e ↦ congrArg Ψ (funext fun x ↦ ?_), fun h e ↦ h1 _ fun x ↦ ?_,
     fun h e ↦ h0 _ fun x ↦ ?_⟩
-  · have h2 : ((h (site x) : ℤ) : ℝ) ≤ g (site x) := by
-      exact_mod_cast Front.le_iff.1 hg (site x)
+  · change ((h (site x) : ℝ) - s * ρ ^ 3 / 2) / ρ ≤ ((g (site x) : ℝ) - s * ρ ^ 3 / 2) / ρ
+    have h2 : h (site x) ≤ g (site x) := (show h.1 ≤ g.1 from hhg) (site x)
+    have h3 : (h (site x) : ℝ) ≤ g (site x) := by exact_mod_cast h2
     exact div_le_div_of_nonneg_right (by linarith) hρ.le
-  · rw [e (site x) (hm x)]
-  · rw [le_div_iff₀ hρ]
+  · change ((h (site x) : ℝ) - s * ρ ^ 3 / 2) / ρ = ((g (site x) : ℝ) - s * ρ ^ 3 / 2) / ρ
+    rw [e (site x) (hm x)]
+  · change K ≤ ((h (site x) : ℝ) - s * ρ ^ 3 / 2) / ρ
+    rw [le_div_iff₀ hρ]
     linarith [e (site x) (hm x)]
-  · rw [div_le_iff₀ hρ]
+  · change ((h (site x) : ℝ) - s * ρ ^ 3 / 2) / ρ ≤ -K
+    rw [div_le_iff₀ hρ]
     linarith [e (site x) (hm x)]
 
 lemma cut_onFront [Nonempty S] (hT : TestRises) {a b : ℝ} (hab : a ≠ b) {Ψ : (S → ℝ) → ℝ}
     (hΨ : IsTest Ψ) (site : S → ℤ) {ρ : ℝ} (hρ : 0 < ρ) (s : ℝ) :
     ∃ D, Cut D (a / ρ) (b / ρ) (onFront site ρ s (cutAt a b Ψ)) := by
-  obtain ⟨Q₀, h⟩ := isTest_onFront hΨ
+  obtain ⟨Q₀, h⟩ := test_onFront hΨ
   obtain ⟨D, hD⟩ := hT (Finset.univ.image site) (s * ρ ^ 3 / 2) (Q₀ * ρ)
     (Finset.univ_nonempty.image site)
   have h1 := hD _ (h Q₀ le_rfl site ρ s hρ)
@@ -138,6 +142,15 @@ lemma cut_onFront [Nonempty S] (hT : TestRises) {a b : ℝ} (hab : a ≠ b) {Ψ 
     have e : (fun g ↦ 1 - onFront site ρ s (fun z ↦ 1 - Ψ z) g) = onFront site ρ s Ψ :=
       funext fun g ↦ sub_sub_cancel 1 _
     exact (congrArg (Rising D) e).mpr h1
+
+omit [Fintype S] in
+lemma onFronts_length (site : S → ℤ) (ρ : ℝ) (l : List (((S → ℝ) → ℝ) × ℝ)) (s : ℝ) :
+    (onFronts site ρ s l).length = l.length := by
+  induction l generalizing s with
+  | nil => rfl
+  | cons q l ih =>
+    obtain ⟨Φ, τ⟩ := q
+    exact congrArg (· + 1) (ih (s + τ))
 
 /-! ### Raising the start -/
 
@@ -322,7 +335,7 @@ lemma after_offset {N m : ℕ} {a b c k : ℝ} (hc : 0 ≤ c) (hk : 0 ≤ k) (y 
 
 /-! ### The mass -/
 
-lemma abs_place_le (y : S → ℝ) {ρ : ℝ} (hρ : 1 ≤ ρ) (x : S) :
+lemma place_bound (y : S → ℝ) {ρ : ℝ} (hρ : 1 ≤ ρ) (x : S) :
     |(place y ρ x : ℝ)| ≤ (∑ x, |y x| + 1) * ρ ^ 2 := by
   have h1 : |y x| ≤ ∑ x, |y x| :=
     Finset.single_le_sum (f := fun x ↦ |y x|) (fun x _ ↦ abs_nonneg (y x)) (Finset.mem_univ x)
@@ -354,7 +367,7 @@ lemma mass_cut {a b : ℝ} (hab : a ≠ b) (y : S → ℝ) {Φ : (S → ℝ) →
           onFront (place y ρ) ρ s (cutAt a b Φ) h) ∧
         Real.exp (cornerRate (a / ρ) (b / ρ) * (s * ρ ^ 3)) * ∑' h, boxWeight N (a / ρ) (b / ρ) h *
           onFront (place y ρ) ρ s (cutAt a b Φ) h ≤ C * ρ := by
-  obtain ⟨Q₀, h⟩ := isTest_onFront hΦ
+  obtain ⟨Q₀, h⟩ := test_onFront hΦ
   obtain ⟨Q, hQ⟩ : ∃ Q : ℝ, Q = max (max Q₀ (∑ x, |y x| + 1)) (max 1 (Fintype.card S)) := ⟨_, rfl⟩
   have q1 : Q₀ ≤ Q := by
     rw [hQ]
@@ -377,7 +390,7 @@ lemma mass_cut {a b : ℝ} (hab : a ≠ b) (y : S → ℝ) {Φ : (S → ℝ) →
   have c2 : ∀ x ∈ Finset.univ.image (place y ρ), |(x : ℝ)| ≤ Q * ρ ^ 2 := by
     intro z hz
     obtain ⟨x, -, rfl⟩ := Finset.mem_image.1 hz
-    exact (abs_place_le y hρ x).trans (mul_le_mul_of_nonneg_right q2 (sq_nonneg ρ))
+    exact (place_bound y hρ x).trans (mul_le_mul_of_nonneg_right q2 (sq_nonneg ρ))
   have h1 := hm ρ (s * ρ ^ 3) N (Finset.univ.image (place y ρ)) (onFront (place y ρ) ρ s Φ) hρ
     (by positivity) le_rfl hN c1 c2 (h Q q1 (place y ρ) ρ s hρ0)
   rw [side_onFront a b hρ0] at h1

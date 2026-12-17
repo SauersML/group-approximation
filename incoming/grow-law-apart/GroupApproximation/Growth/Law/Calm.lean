@@ -20,6 +20,13 @@ namespace GroupApproximation.Growth.Walk
 
 /-! ### A window of a walk -/
 
+/-- The indicators of two equivalent conditions are equal. -/
+lemma ite_one_congr {P P' : Prop} {d : Decidable P} {d' : Decidable P'} (h : P ↔ P') :
+    (if P then (1 : ℝ) else 0) = if P' then 1 else 0 := by
+  by_cases p : P
+  · rw [if_pos p, if_pos (h.1 p)]
+  · rw [if_neg p, if_neg fun p' ↦ p (h.2 p')]
+
 /-- The steps `a + 1, ..., a + n` of a walk are a walk. -/
 theorem mean_window (q : ℝ) (N a n : ℕ) (G : List Bool → ℝ) :
     mean q N (fun l ↦ G ((l.drop a).take n)) = mean q (min n (N - a)) G := by
@@ -102,7 +109,7 @@ theorem chance_window {Q q ρ γ : ℝ} (hρ : 0 < ρ) (hq : |q| ≤ Q) (hγ : 0
     rw [hM]
     unfold chance
     refine Eq.trans ?_ (mean_window (q / ρ) N a n fun l ↦ if l ∈ B then 1 else 0)
-    exact mean_congr fun l _ ↦ if_congr (e1 l) rfl rfl
+    exact mean_congr fun l _ ↦ ite_one_congr (e1 l)
   have h1 : chance (q / ρ) M B ≤
       chance (q / ρ) M {l | ∃ x ≤ M, D * ρ ≤ |(rise (l.take x) : ℝ)|} := by
     rw [hB]
@@ -143,7 +150,7 @@ theorem chance_grows {Q q ρ : ℝ} (hρ : 0 < ρ) (hq : |q| ≤ Q) (L : ℝ) (N
     unfold chance
     rw [neg_div]
     exact (Starts.mean_flip (q / ρ) N _).trans
-      (mean_congr fun l _ ↦ if_congr (e1 l) rfl rfl)
+      (mean_congr fun l _ ↦ ite_one_congr (e1 l))
   rw [h3] at h2
   have h4 : chance (q / ρ) N
       {l | ∃ x : ℕ, (Q + 1) * (x : ℕ) / ρ + L * ρ ≤ |(rise (l.take x) : ℝ)|} ≤

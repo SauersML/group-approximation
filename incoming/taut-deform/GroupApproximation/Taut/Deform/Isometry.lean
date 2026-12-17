@@ -128,10 +128,10 @@ theorem natural_surjective (𝓑 : Barycentre 𝓗) {Ψ : B → B} (hΨ : Admiss
   have h1 : IsOpen (Set.range (natural 𝓑 Ψ)) := (isOpenMap_natural 𝓑 hΨ hiso).isOpen_range
   have h2 : IsClosed (Set.range (natural 𝓑 Ψ)) := by
     refine isClosed_of_closure_subset fun w hw => ?_
-    let r := 𝓗.dist (natural 𝓑 Ψ 0) w + 1
+    obtain ⟨r, hr⟩ : ∃ r, 𝓗.dist (natural 𝓑 Ψ 0) w < r := ⟨_, lt_add_one _⟩
     have h3 : IsOpen {v | 𝓗.dist (natural 𝓑 Ψ 0) v < r} :=
       isOpen_lt (𝓗.dist_cont _) continuous_const
-    have h4 : w ∈ {v | 𝓗.dist (natural 𝓑 Ψ 0) v < r} := lt_add_one _
+    have h4 : w ∈ {v | 𝓗.dist (natural 𝓑 Ψ 0) v < r} := hr
     have h5 := h3.inter_closure ⟨h4, hw⟩
     have h6 : IsClosed (natural 𝓑 Ψ '' {z | 𝓗.dist 0 z ≤ r}) :=
       ((𝓗.proper 0 r).image (contDiff_natural 𝓑 hΨ).continuous).isClosed

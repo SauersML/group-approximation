@@ -146,7 +146,7 @@ theorem exists_innerProductSpace {V : Type u} [AddCommGroup V] [Module ℝ V] (p
     exact le_antisymm (by linarith) (by linarith)
   letI : SeminormedAddCommGroup V := p.toAddGroupSeminorm.toSeminormedAddCommGroup
   letI : NormedSpace ℝ V := { norm_smul_le := fun a x => (map_smul_eq_mul p a x).le }
-  letI : InnerProductSpace ℝ (SeparationQuotient V) := InnerProductSpace.ofNorm (by
+  letI : InnerProductSpace ℝ (SeparationQuotient V) := InnerProductSpace.ofNorm ℝ (by
     intro x y
     obtain ⟨x, rfl⟩ := SeparationQuotient.surjective_mk x
     obtain ⟨y, rfl⟩ := SeparationQuotient.surjective_mk y
@@ -167,8 +167,7 @@ theorem IsInvariantSeminorm.exists_bound {N : (G →₀ ℝ) → ℝ} (h : IsInv
   refine Delorme.bounded_of_gaussian_isPositiveDefinite hQ
     (fun g => N (Finsupp.single g 1 - Finsupp.single 1 1) ^ 2) ?_ (fun g => sq_nonneg _)
     fun t ht => ?_
-  · change N (Finsupp.single 1 1 - Finsupp.single 1 1) ^ 2 = 0
-    rw [sub_self, h.zero, zero_pow two_ne_zero]
+  · rw [sub_self, h.zero, zero_pow two_ne_zero]
   · have hker : ∀ a : LinearMap.ker (total : (G →₀ ℝ) →ₗ[ℝ] ℝ), total (a : G →₀ ℝ) = 0 :=
       fun a => LinearMap.mem_ker.1 a.2
     let p : Seminorm ℝ (LinearMap.ker (total : (G →₀ ℝ) →ₗ[ℝ] ℝ)) :=

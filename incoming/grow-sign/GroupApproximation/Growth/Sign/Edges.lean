@@ -201,7 +201,10 @@ theorem up_add_down (y : ℤ) (G : Front → ℝ) (h : Front) :
 theorem flipDiff_mul (y : ℤ) (F G : Front → ℝ) (h : Front) :
     flipDiff y F h * flipDiff y G h = (F (h.flip y) - F h) * (G (h.flip y) - G h) := by
   unfold flipDiff
-  rcases up_down_cases y h with ⟨e1, e2⟩ | ⟨e1, e2⟩ <;> rw [e1, e2] <;> ring
+  rcases up_down_cases y h with ⟨e1, e2⟩ | ⟨e1, e2⟩
+  · rw [e1, e2]
+  · rw [e1, e2]
+    ring
 
 end Front
 

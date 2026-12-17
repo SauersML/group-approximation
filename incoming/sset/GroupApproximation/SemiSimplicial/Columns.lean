@@ -322,9 +322,7 @@ theorem exists_eq_sum_of_total (m : ℕ) (x : ∀ k, (Fin (k + 1) → P) → ZMo
   refine exists_eq_sum (K := K) (fun k t => if k = m + 1 then x k t else 0)
     (fun k t p b => if k + K.dim b = m then u k t p b else 0) (fun t b => ?_)
     (fun k t ht b => ?_) m
-  · change (if K.dim b = 0 then (if 0 = m + 1 then x 0 t else 0) else 0) =
-      ∑ a, K.d b a * (if 0 + K.dim a = m then u 0 t (t 0) a else 0)
-    have hm : ¬ 0 = m + 1 := by omega
+  · have hm : ¬ 0 = m + 1 := by omega
     have e : ∀ a, K.d b a * (if 0 + K.dim a = m then u 0 t (t 0) a else 0) =
         if K.dim b = m + 1 then K.d b a * u 0 t (t 0) a else 0 := fun a =>
       mul_ite_of fun ha => by
@@ -338,10 +336,7 @@ theorem exists_eq_sum_of_total (m : ℕ) (x : ∀ k, (Fin (k + 1) → P) → ZMo
       rw [if_pos hb]
       exact h
     · rw [if_neg hb]
-  · change (if K.dim b = 0 then (if k + 1 = m + 1 then x (k + 1) t else 0) else 0) =
-      ∑ a, K.d b a * (if k + 1 + K.dim a = m then u (k + 1) t (t 0) a else 0) +
-        K.faces (fun t p b => if k + K.dim b = m then u k t p b else 0) t (t 0) b
-    have h01 : t 0 < t 1 := ht (Fin.succ_pos 0)
+  · have h01 : t 0 < t 1 := ht (Fin.succ_pos 0)
     have e₁ : ∀ a, K.d b a * (if k + 1 + K.dim a = m then u (k + 1) t (t 0) a else 0) =
         if k + 1 + K.dim b = m + 1 then K.d b a * u (k + 1) t (t 0) a else 0 := fun a =>
       mul_ite_of fun ha => by

@@ -231,15 +231,14 @@ theorem swap (hC : Cover hK C g θ) {r : K.B → ℕ} (hr : K.IsOrder r) {s k : 
       simp only [Pi.add_apply]
       omega
     rw [hsum] at hA
-    have hd₁ : ∀ c, (Pi.single b 1 + w₁) c ≠ 0 → n + 1 ≤ K.dim c := fun c h0 =>
-      hA.dim_le c fun h1 => h0 (by
-        rw [Pi.add_apply (Pi.single b 1 + w₁)] at h1
-        omega)
-    have hd₂ : ∀ c, (Pi.single a 1 + w₂) c ≠ 0 → n + 1 ≤ K.dim c := fun c h0 =>
-      hA.dim_le c fun h1 => h0 (by
-        rw [Pi.add_apply (Pi.single b 1 + w₁)] at h1
-        omega)
-    have ho : ∀ i j, (Pi.single b 1 + w₁) i ≠ 0 → (Pi.single a 1 + w₂) j ≠ 0 → r i ≤ r j := by
+    have hd : ∀ c, (Pi.single b 1 + w₁ : K.B → ℕ) c + (Pi.single a 1 + w₂ : K.B → ℕ) c ≠ 0 →
+        n + 1 ≤ K.dim c := hA.dim_le
+    have hd₁ : ∀ c, (Pi.single b 1 + w₁ : K.B → ℕ) c ≠ 0 → n + 1 ≤ K.dim c :=
+      fun c h0 => hd c fun h1 => h0 (Nat.eq_zero_of_add_eq_zero_right h1)
+    have hd₂ : ∀ c, (Pi.single a 1 + w₂ : K.B → ℕ) c ≠ 0 → n + 1 ≤ K.dim c :=
+      fun c h0 => hd c fun h1 => h0 (Nat.eq_zero_of_add_eq_zero_left h1)
+    have ho : ∀ i j, (Pi.single b 1 + w₁ : K.B → ℕ) i ≠ 0 →
+        (Pi.single a 1 + w₂ : K.B → ℕ) j ≠ 0 → r i ≤ r j := by
       intro i j hi hj
       have h1 : r i ≤ r b := by
         by_cases h0 : w₁ i = 0

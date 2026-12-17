@@ -185,7 +185,7 @@ theorem exists_flipChain_aux (B : Finset V) (n : ℕ) : ∀ h g : V → ℤ, IsP
       rw [hz'] at h1
       omega
     · have h2 : (z :: l).count y = l.count y := by
-        simp [List.count_cons, Ne.symm hy]
+        simp [Ne.symm hy]
       rw [h2, h1, hne' y hy]
 
 /-- **Chains of flips.** Two ordered paths of the same parity that agree outside a finite set are
@@ -256,7 +256,7 @@ theorem norm_sub_le_sum_sqrt (G : (V → ℤ) → E) (B : Finset V) (C : Finset 
       rw [hf.2]
       exact hh.flip hf.1
     have hoff : ∀ z, z ∉ B → h' z = h z := fun z hz => by
-      rw [hf.2, Function.update_of_ne fun e => hz (e ▸ hyB)]
+      rw [hf.2, Function.update_of_ne fun e : z = y => hz (e ▸ hyB)]
     have h1 := ih hh' (fun z hz => hl z (List.mem_cons_of_mem _ hz))
       fun f hf1 hf2 => hC f hf1 fun z hz => (hf2 z hz).trans (hoff z hz)
     have h2 : ‖G h' - G h‖ ≤ Real.sqrt (∑ f ∈ C, ‖siteDiff y G f‖ ^ 2) := by
@@ -311,7 +311,7 @@ theorem norm_sub_le_sum_between (G : (V → ℤ) → E) {W : Finset V} {o : V �
       rw [hf.2]
       exact hh.flip hf.1
     have hoff : ∀ z, z ∉ W → h' z = o z := fun z hz => by
-      rw [hf.2, Function.update_of_ne fun e => hz (e ▸ hyW)]
+      rw [hf.2, Function.update_of_ne fun e : z = y => hz (e ▸ hyW)]
       exact ho z hz
     have hy2 : h' y = h y + 2 := by rw [hf.2, Function.update_self]
     have hhh' : ∀ z, h z ≤ h' z := (FlipChain.cons hf (.nil h')).le

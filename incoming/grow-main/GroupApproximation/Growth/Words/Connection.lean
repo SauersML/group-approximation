@@ -138,10 +138,10 @@ theorem connection {m : ℕ} {x y y' : V} {a b a' b' : V → ℤ} (hV : Fits V m
     intro z hz
     have h2 : b z = a z := by
       rw [hf.2]
-      exact Function.update_of_ne (fun e => hz (e ▸ hy)) _ _
+      exact Function.update_of_ne (fun e : z = y => hz (e ▸ hy)) _ _
     have h3 : b' z = a' z := by
       rw [hf'.2]
-      exact Function.update_of_ne (fun e => hz (e ▸ hy')) _ _
+      exact Function.update_of_ne (fun e : z = y' => hz (e ▸ hy')) _ _
     rw [h2, h3, ho z hz]
   have hin : ∀ {f g : V → ℤ} {l : List Bool}, l.length = m + 1 →
       HasSteps (runSeq w (seq x f)) 0 l → HasSteps (seq x g) 0 l →

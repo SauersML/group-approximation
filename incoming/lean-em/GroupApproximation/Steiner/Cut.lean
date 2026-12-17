@@ -78,7 +78,7 @@ theorem comb_flat {s : ℕ} {w : K.B → ℕ} (hw : ∀ b, w b ≠ 0 → K.dim b
 
 /-- A multiset that contains `b` is `b` and a rest. -/
 theorem exists_single_add {m : K.B → ℕ} {b : K.B} (hb : m b ≠ 0) :
-    ∃ m', m = Pi.single b 1 + m' := by
+    ∃ m' : K.B → ℕ, m = Pi.single b 1 + m' := by
   refine ⟨fun c => m c - (Pi.single b 1 : K.B → ℕ) c, funext fun c => ?_⟩
   simp only [Pi.add_apply, Pi.single_apply]
   split_ifs with h

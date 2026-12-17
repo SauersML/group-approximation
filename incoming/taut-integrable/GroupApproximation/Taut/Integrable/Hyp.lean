@@ -1,6 +1,7 @@
 import GroupApproximation.Taut.Frame.Two
 import GroupApproximation.Taut.Integrable.Domain
 import GroupApproximation.Taut.Integrable.Statement
+import Mathlib.MeasureTheory.Integral.IntegrableOn
 
 /-!
 # Couplings of hyperbolic groups with property (T) are integrable

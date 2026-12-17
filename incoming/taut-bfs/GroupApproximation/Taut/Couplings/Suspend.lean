@@ -49,7 +49,7 @@ noncomputable def suspend (A B : Type*) {Ω : Type*} [Group A] [Group B] [MulAct
 variable [Countable B] {ν : Measure D}
 
 theorem ae_of_ae_suspend (hm : ∀ g : A × B, Measurable fun ω : Ω => g • ω) {P : Ω → Prop}
-    (h : ∀ᵐ ω ∂suspend A B ν, P ω) : ∀ᵐ x ∂ν, P (x : Ω) := by
+    (h : ∀ᵐ ω ∂suspend A B ν, P ω) : ∀ᵐ (x : D) ∂ν, P (x : Ω) := by
   have h1 := ae_of_ae_map ((hm (1, 1)).comp measurable_subtype_coe).aemeasurable
     (Measure.ae_sum_iff.1 h 1)
   filter_upwards [h1] with x hx
@@ -57,7 +57,7 @@ theorem ae_of_ae_suspend (hm : ∀ g : A × B, Measurable fun ω : Ω => g • �
   rwa [Prod.mk_one_one, one_smul] at h2
 
 theorem ae_suspend (hm : ∀ g : A × B, Measurable fun ω : Ω => g • ω) {P : Ω → Prop}
-    (hP : MeasurableSet {ω | P ω}) (h : ∀ᵐ x ∂ν, ∀ b : B, P (((1 : A), b) • (x : Ω))) :
+    (hP : MeasurableSet {ω | P ω}) (h : ∀ᵐ (x : D) ∂ν, ∀ b : B, P (((1 : A), b) • (x : Ω))) :
     ∀ᵐ ω ∂suspend A B ν, P ω :=
   Measure.ae_sum_iff.2 fun b =>
     (ae_map_iff ((hm (1, b)).comp measurable_subtype_coe).aemeasurable hP).2 (h.mono fun _ hx => hx b)
@@ -136,7 +136,7 @@ theorem isErgodic_suspend (hD : ∀ ω : Ω, ∃! b : B, ((1 : A), b) • ω ∈
   have key : ∀ E' : Set Ω, MeasurableSet E' → (∀ (g : A × B) (ω : Ω), g • ω ∈ E' ↔ ω ∈ E') →
       ν (((↑) : D → Ω) ⁻¹' E') = 0 → suspend A B ν E' = 0 := by
     intro E' hE' hi h0
-    have h1 : ∀ᵐ x ∂ν, (x : Ω) ∉ E' := by
+    have h1 : ∀ᵐ (x : D) ∂ν, (x : Ω) ∉ E' := by
       rw [ae_iff]
       refine measure_mono_null (fun x hx => ?_) h0
       exact not_not.1 hx
@@ -166,8 +166,9 @@ theorem suspend_comap (hD : ∀ ω : Ω, ∃! b : B, ((1 : A), b) • ω ∈ D) 
   rw [measure_eq_tsum_domain (K := B) (fun b => hM (1, b)) hE hDm (Filter.Eventually.of_forall hD),
     suspend, Measure.sum_apply _ hE]
   refine tsum_congr fun b => ?_
-  rw [Measure.map_apply ((hM (1, b)).measurable.comp measurable_subtype_coe) hE,
-    comap_subtype_coe_apply hDm]
+  have hmb : Measurable fun x : D => ((1 : A), b) • (x : Ω) :=
+    (hM (1, b)).measurable.comp measurable_subtype_coe
+  rw [Measure.map_apply hmb hE, comap_subtype_coe_apply hDm]
   congr 1
   ext ω
   constructor
@@ -188,7 +189,7 @@ variable {Γ G Ω : Type*} [Group Γ] [Group G] [MulAction (Γ × Γ) Ω] {D : S
 /-- The equation of an equivariant map, written for its restriction to the domain `D`. -/
 def IsTwisted (ι : Γ →* G) (hD : ∀ ω : Ω, ∃! b : Γ, ((1 : Γ), b) • ω ∈ D) (ν : Measure D)
     (f : D → G) : Prop :=
-  ∀ a : Γ, ∀ᵐ x ∂ν, f (rep hD ((a, (1 : Γ)) • (x : Ω))) =
+  ∀ a : Γ, ∀ᵐ (x : D) ∂ν, f (rep hD ((a, (1 : Γ)) • (x : Ω))) =
     ι a * f x * (ι (toDom hD ((a, (1 : Γ)) • (x : Ω))))⁻¹
 
 variable {ι : Γ →* G} (hD : ∀ ω : Ω, ∃! b : Γ, ((1 : Γ), b) • ω ∈ D) {ν : Measure D}
@@ -232,7 +233,7 @@ variable [MeasurableMul₂ G]
 
 theorem measurable_extend (hm : ∀ g : Γ × Γ, Measurable fun ω : Ω => g • ω) (hDm : MeasurableSet D)
     {f : D → G} (hf : Measurable f) : Measurable (extend ι hD f) :=
-  measurable_comp_toDom hD hm hDm (F := fun q ω => f (rep hD ω) * ι q) fun q =>
+  measurable_comp_toDom hD hm hDm (F := fun q ω => f (rep hD ω) * ι q) fun _ =>
     (hf.comp (measurable_rep hD hm hDm)).mul measurable_const
 
 variable [MeasurableEq G]

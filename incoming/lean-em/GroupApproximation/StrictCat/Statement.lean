@@ -2,6 +2,7 @@ import GroupApproximation.SemiSimplicial.Defs
 import GroupApproximation.StrictCat.Acyclic
 import GroupApproximation.StrictCat.CatMathlib
 import GroupApproximation.StrictCat.EM
+import GroupApproximation.StrictCat.Maps
 import GroupApproximation.StrictCat.Orientals
 import Mathlib.CategoryTheory.Localization.LocalizerMorphism
 
@@ -81,8 +82,9 @@ structure StrictCup where
 
 /-! ## Finite diagrams of pasting shapes -/
 
-/-- A finite poset of acyclic (in particular non-empty) pasting shapes of dimension at most 5, with functors to `E`. The
-functors between the shapes need not be inclusions: they may take a cell to a composite. -/
+/-- A finite poset of acyclic (in particular non-empty) pasting shapes of dimension at most 5, with
+functors to `E`. The functors between the shapes are given by chain maps; they need not be
+inclusions, but may take a cell to a composite. -/
 structure Diagram (E : NUCat.{0}) where
   P : Type
   [fin : Fintype P]
@@ -91,10 +93,10 @@ structure Diagram (E : NUCat.{0}) where
   good : ∀ p, (shape p).Good
   acyclic : ∀ p, (shape p).Acyclic
   low : ∀ p b, (shape p).dim b ≤ 5
-  incl : ∀ {p r : P}, p ≤ r → ((shape p).nu (good p) ⟶ (shape r).nu (good r))
-  incl_comp : ∀ {p r s : P} (h : p ≤ r) (k : r ≤ s), incl h ≫ incl k = incl (h.trans k)
+  incl : ∀ {p r : P}, p ≤ r → DirCx.ChMap (shape p) (shape r)
+  incl_comp : ∀ {p r s : P} (h : p ≤ r) (k : r ≤ s), (incl h).trans (incl k) = incl (h.trans k)
   map : ∀ p, (shape p).nu (good p) ⟶ E
-  incl_map : ∀ {p r : P} (h : p ≤ r), incl h ≫ map r = map p
+  incl_map : ∀ {p r : P} (h : p ≤ r), (incl h).functor (good p) (good r) ≫ map r = map p
 
 attribute [instance] Diagram.fin Diagram.ord
 
@@ -116,9 +118,7 @@ structure Represents (n : ℕ) (z : ∀ p, (D.shape p).B → ZMod 2)
     (if (D.shape (t 0)).dim b = 0 then x (k + 1) t else 0) =
       ∑ a, ((D.shape (t 0)).d b a : ZMod 2) * u (k + 1) t (t 0) a +
       ∑ i : Fin (k + 1), u k (t ∘ i.succ.succAbove) (t 0) b +
-      ∑ a with (D.shape (t 1)).dim a = (D.shape (t 0)).dim b,
-        ((DirCx.Cell.x ((D.incl (ht.monotone (Fin.zero_le 1))).toFun
-          (DirCx.atom (D.good (t 0)) b)) true a : ℕ) : ZMod 2) * u k (t ∘ Fin.succ) (t 1) a
+      ∑ a, ((D.incl (ht.monotone (Fin.zero_le 1))).c b a : ZMod 2) * u k (t ∘ Fin.succ) (t 1) a
 
 /-- The cup product of `x` and `y` is a coboundary on the nerve of the poset. -/
 def CupZero (x y : ∀ k, (Fin (k + 1) → D.P) → ZMod 2) : Prop :=

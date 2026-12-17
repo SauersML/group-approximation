@@ -35,24 +35,30 @@ def coloured (Z : SSSet) : SSSet where
   obj k := Z.obj k × (Fin (k.unop.len + 1) → Bool)
   map f := ↾fun w => (Z.map f w.1, fun x => w.2 (vert f.unop x))
   map_id k := by
-    ext w : 1
+    refine ConcreteCategory.hom_ext _ _
+      fun (w : Z.obj k × (Fin (k.unop.len + 1) → Bool)) => ?_
+    change ((Z.map (𝟙 k) w.1, fun x => w.2 (vert (𝟙 k : k ⟶ k).unop x)) :
+      Z.obj k × (Fin (k.unop.len + 1) → Bool)) = w
     refine Prod.ext (Functor.map_id_apply Z k w.1) (funext fun x => ?_)
-    change w.2 (vert (𝟙 k.unop) x) = w.2 x
-    rw [vert_id]
-  map_comp f g := by
-    ext w : 1
+    exact congrArg w.2 ((congrArg (fun β : k.unop ⟶ k.unop => vert β x)
+      (unop_id (X := k))).trans (vert_id x))
+  map_comp {k l m} f g := by
+    refine ConcreteCategory.hom_ext _ _
+      fun (w : Z.obj k × (Fin (k.unop.len + 1) → Bool)) => ?_
+    change ((Z.map (f ≫ g) w.1, fun x => w.2 (vert (f ≫ g).unop x)) :
+      Z.obj m × (Fin (m.unop.len + 1) → Bool)) =
+        (Z.map g (Z.map f w.1), fun x => w.2 (vert f.unop (vert g.unop x)))
     refine Prod.ext (Functor.map_comp_apply Z f g w.1) (funext fun x => ?_)
-    change w.2 (vert (g.unop ≫ f.unop) x) = w.2 (vert f.unop (vert g.unop x))
-    rw [vert_comp]
+    exact congrArg w.2 ((congrArg (fun β : m.unop ⟶ k.unop => vert β x)
+      (unop_comp (f := f) (g := g))).trans (vert_comp g.unop f.unop x))
 
 /-- The simplices of one colour. -/
 def oneColour (Z : SSSet) : Subfunctor (coloured Z) where
-  obj _ := {w | ∃ b, w.2 = fun _ => b}
+  obj k := {w : Z.obj k × (Fin (k.unop.len + 1) → Bool) | ∃ b, w.2 = fun _ => b}
   map := by
-    rintro k l f w ⟨b, hb⟩
-    refine ⟨b, funext fun x => ?_⟩
-    change w.2 (vert f.unop x) = b
-    rw [hb]
+    rintro k l f (w : Z.obj k × (Fin (k.unop.len + 1) → Bool)) ⟨b, hb⟩
+    change ∃ b' : Bool, (fun x : Fin (l.unop.len + 1) => w.2 (vert f.unop x)) = fun _ => b'
+    exact ⟨b, funext fun x => congrFun hb (vert f.unop x)⟩
 
 /-- **Two lifts of the same map through a trivial fibration can be mixed.** -/
 theorem TrivFib.exists_mix {X Y Z : SSSet} {p : X ⟶ Y} (hp : TrivFib p) (f g : Z ⟶ X)
@@ -90,15 +96,16 @@ theorem TrivFib.exists_mix {X Y Z : SSSet} {p : X ⟶ Y} (hp : TrivFib p) (f g :
     · exact (app_congr h (op k) z).symm
     · rfl
   have := hp.hasLiftingProperty (oneColour Z).ι
-  refine ⟨fun k χ z => sq.lift.app (op k) (z, χ), fun k z => ?_, fun k z => ?_,
-    fun k l β χ z => ?_⟩
+  refine ⟨fun k χ z => sq.lift.app (op k) ((z, χ) : Z.obj (op k) × (Fin (k.len + 1) → Bool)),
+    fun k z => ?_, fun k z => ?_, fun k l β χ z => ?_⟩
   · exact app_congr sq.fac_left (op k)
       (⟨(z, fun _ => true), true, rfl⟩ :
         {w : Z.obj (op k) × (Fin (k.len + 1) → Bool) // ∃ b, w.2 = fun _ => b})
   · exact app_congr sq.fac_left (op k)
       (⟨(z, fun _ => false), false, rfl⟩ :
         {w : Z.obj (op k) × (Fin (k.len + 1) → Bool) // ∃ b, w.2 = fun _ => b})
-  · exact NatTrans.naturality_apply sq.lift β.op (z, χ)
+  · exact NatTrans.naturality_apply sq.lift β.op
+      ((z, χ) : Z.obj (op k) × (Fin (k.len + 1) → Bool))
 
 theorem succAbove_lt_iff {n : ℕ} (i : Fin (n + 1)) (a : Fin n) (j : ℕ) :
     (i.succAbove a).val < j ↔ a.val < cut i j := by

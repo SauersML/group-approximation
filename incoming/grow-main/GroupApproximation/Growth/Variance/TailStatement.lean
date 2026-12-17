@@ -12,7 +12,7 @@ which the two ends of the box rise are those of arbitrary slopes `tanh a'` and `
 
 The proof (`Tail.lean`) takes the start as the minimum of two others whose exponential moments are
 known exactly.  For last passage percolation this way is due to E. Emrah, C. Janjigian and
-T. Seppäläinen.
+T. Seppäläinen, arXiv:2004.04285, Lemma 4.3.
 -/
 
 set_option autoImplicit false

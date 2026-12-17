@@ -77,10 +77,11 @@ theorem measure_ne_le_gapDist (hT : IsSymmetricGeneratingSet T) (hq : 0 < q) {z 
   by_cases hx : x ∈ {x | z x ≠ w x}
   · rw [Set.indicator_of_mem hx, Pi.one_apply, ← ENNReal.ofReal_one]
     refine ENNReal.ofReal_le_ofReal (Real.one_le_rpow ?_ hq.le)
-    have h1 : wordDist T (z x) (w x) ≠ 0 := fun h => hx ((wordDist_eq_zero_iff hT).1 h)
+    have h1 : wordDist T (z x) (w x) ≠ 0 := fun h =>
+      hx ((wordDist_eq_zero_iff hT _ _).1 h)
     exact_mod_cast Nat.one_le_iff_ne_zero.2 h1
   · rw [Set.indicator_of_notMem hx]
-    exact zero_le _
+    exact zero_le
 
 end
 
@@ -130,7 +131,7 @@ theorem exists_limit_section (hsys : IsSystem S T c) (hq0 : 0 < q) (hq1 : q ≤ 
             add_le_add le_rfl (gapDist_triangle hT hq0 hq1 (hz n) (hz (n + m)))
         _ = (cost μ S T c q (z (n + m + 1)) + gapDist μ T q δ (z (n + m)) (z (n + m + 1))) +
               gapDist μ T q δ (z n) (z (n + m)) := by
-            rw [add_comm (gapDist μ T q δ (z n) (z (n + m))), add_assoc]
+            rw [add_comm (gapDist μ T q δ (z n) (z (n + m))), ← add_assoc]
         _ ≤ cost μ S T c q (z (n + m)) + gapDist μ T q δ (z n) (z (n + m)) :=
             add_le_add (hstep (n + m)) le_rfl
         _ ≤ _ := ih
@@ -170,6 +171,7 @@ theorem exists_limit_section (hsys : IsSystem S T c) (hq0 : 0 < q) (hq1 : q ≤ 
         exact hchain m
     _ = cost μ S T c q (z n) := liminf_const _
 
+omit [IsProbabilityMeasure μ] [SMulInvariantMeasure G X μ] in
 theorem cost_ne_top_iff (hsys : IsSystem S T c) {z : X → H} (hz : HasLevels z) :
     cost μ S T c q z ≠ ∞ ↔ Integrable (fun x => (disp S T c z x : ℝ) ^ q) μ := by
   have h0 : 0 ≤ᵐ[μ] fun x => (disp S T c z x : ℝ) ^ q :=

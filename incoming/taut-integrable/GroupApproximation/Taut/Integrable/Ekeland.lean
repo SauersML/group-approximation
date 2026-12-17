@@ -126,7 +126,7 @@ theorem exists_ae_eventually_eq {X H : Type*} [MeasurableSpace X] {μ : Measure 
       | base => rfl
       | succ n hn ih =>
         have h2 := hN n hn
-        simp only [mem_setOf_eq, not_not] at h2
+        simp only [not_not] at h2
         exact h2.symm.trans ih
     have h2 : x ∈ A (z N x) := eventually_atTop.2 ⟨N, h1⟩
     rw [hy h2]

@@ -41,9 +41,10 @@ theorem orientalMap_trans {n m k : ℕ} (f : Fin (n + 1) ↪o Fin (m + 1))
 def orientals : SemiSimplexCategory ⥤ NUCat.{0} where
   obj n := oriental n.len
   map f := orientalMap (SemiSimplexCategory.homEquiv f)
-  map_id n := orientalMap_refl n.len
-  map_comp f g := orientalMap_trans (SemiSimplexCategory.homEquiv f)
-    (SemiSimplexCategory.homEquiv g)
+  map_id n := (congrArg orientalMap (SemiSimplexCategory.homEquiv_id n)).trans
+    (orientalMap_refl n.len)
+  map_comp f g := (congrArg orientalMap (SemiSimplexCategory.homEquiv_comp f g)).trans
+    (orientalMap_trans _ _)
 
 /-- The top arrow of an oriental: the atom of the whole simplex. -/
 def top (n : ℕ) : (oriental n).carrier :=

@@ -162,7 +162,7 @@ theorem exists_isTwisted {Γ G Ω : Type u} [Group Γ] [Countable Γ] [Group G] 
       ((measurable_const.mul hf).mul (measurable_shift hD hm hDm a))
   refine ae_iff.2 (hκ.measure_eq_zero hp hBad.compl ?_)
   filter_upwards [hsol, hκ.ae_fibre hp hgm, hκ.ae hp hgc, hκ.ae hp (hci a)] with b e1 e2 e3 e4
-  have h1 : ∀ᵐ x ∂κ b, L (c (a • x), a • x) =
+  have h1 : ∀ᵐ (x : X) ∂κ b, L (c (a • x), a • x) =
       ι a * L (c x, x) * (ι (toDom hD ((a, (1 : Γ)) • (x : Ω))))⁻¹ := by
     filter_upwards [e1 a, e2, e3, e4] with x u1 u2 u3 u4
     rw [u4, ← u3, u2]

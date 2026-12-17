@@ -192,7 +192,6 @@ theorem coin_split_mono {r x y : ℝ} (hx : 0 ≤ x) (hxy : x ≤ y) (hy : y ≤
     intro hn f hf
     have h1 := ih (by omega) (f := f) fun i hi ↦ hf i (by omega)
     have h2 := ih (by omega) (f := fun A ↦ f (insert n A)) fun i hi A ↦ by
-      change f (insert n A) ≤ f (insert n (insert i A))
       rw [insert_comm]
       exact hf i (by omega) _
     have h3 : coin (split M x r) n f ≤ coin (split M x r) n fun A ↦ f (insert n A) :=

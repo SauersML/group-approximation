@@ -218,7 +218,7 @@ end Read
 
 /-- Rescaled as in `StartsConverge`, the limit has the opposite sign and the place is halved.  This
 is the limit in our units. -/
-def turned (f : C(ℝ, ℝ)) (x : ℝ) : ℝ :=
+noncomputable def turned (f : C(ℝ, ℝ)) (x : ℝ) : ℝ :=
   -f (x / 2)
 
 theorem continuous_turned (f : C(ℝ, ℝ)) : Continuous (turned f) :=

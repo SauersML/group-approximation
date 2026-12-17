@@ -326,8 +326,9 @@ theorem fixedStatement : FixedStatement.{u} := by
       N n (rightMul (c n) (y - Finsupp.single 1 1)) / move S (N n) (c n) <
         L (y - Finsupp.single 1 1) + 1 :=
     (hlim _ t1).eventually_lt_const (lt_add_one _)
-  have ev3 : ∀ᶠ n in (ω : Filter ℕ), L (y - Finsupp.single 1 1) + 1 ≤ (n : ℝ) :=
-    (tendsto_natCast_atTop_atTop.eventually_ge_atTop _).filter_mono hω
+  have hcast : Tendsto (fun n : ℕ => (n : ℝ)) atTop atTop := tendsto_natCast_atTop_atTop
+  have ev3 : ∀ᶠ n : ℕ in (ω : Filter ℕ), L (y - Finsupp.single 1 1) + 1 ≤ (n : ℝ) :=
+    (hcast.eventually_ge_atTop _).filter_mono hω
   obtain ⟨n, h1, h2, h3⟩ := (ev1.and (ev2.and ev3)).exists
   have hz := (hc n).rightMul hy
   have e1 : rightMul (c n) y - c n = rightMul (c n) (y - Finsupp.single 1 1) := by

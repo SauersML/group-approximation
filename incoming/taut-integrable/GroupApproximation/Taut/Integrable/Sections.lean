@@ -140,8 +140,10 @@ theorem orbitDist_one_le_disp (hc : IsStrict c) (hT : IsSymmetricGeneratingSet T
     orbitDist T c z x 1 s ≤ disp S T c z x := by
   have hs' : s⁻¹ ∈ S := hS.inv_mem s hs
   refine le_trans (le_of_eq ?_) (le_disp z hs' x)
-  rw [wordDist_eq_orbitDist hc, orbitDist, wordDist_comm hT, ← orbitDist,
-    ← orbitDist_smul hc z x s⁻¹ 1 s, inv_mul_cancel, mul_one]
+  have h1 := orbitDist_smul (T := T) hc z x s⁻¹ 1 s
+  rw [mul_one, inv_mul_cancel] at h1
+  rw [wordDist_eq_orbitDist hc, ← h1]
+  exact wordDist_comm hT _ _
 
 /-- The displacement of the section `x ↦ (γ x) z`. -/
 theorem wordDist_move (hc : IsStrict c) (z : X → H) (γ : X → G) (s : G) (x : X) :
@@ -206,6 +208,7 @@ section Words
 variable {G X H : Type*} [Group G] [MulAction G X] [Group H] [MeasurableSpace X]
   [MeasurableConstSMul G X] [Countable H] {c : G → X → H} {T : Set H} {S : Finset G}
 
+omit [MeasurableConstSMul G X] in
 theorem measureReal_smul_mem (μ : Measure X) [SMulInvariantMeasure G X μ] (s : G) {A : Set X}
     (hA : MeasurableSet A) : μ.real {x | s • x ∈ A} = μ.real A := by
   rw [measureReal_def, measureReal_def]

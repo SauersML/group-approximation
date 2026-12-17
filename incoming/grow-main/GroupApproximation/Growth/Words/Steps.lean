@@ -1,6 +1,7 @@
 import Mathlib.Data.Bool.Count
 import Mathlib.Data.Int.Cast.Basic
 import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 
 /-!
 # Step lists and single rings on sequences

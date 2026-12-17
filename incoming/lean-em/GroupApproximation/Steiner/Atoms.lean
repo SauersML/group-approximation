@@ -146,9 +146,8 @@ theorem exists_of_bdz_neg {u : K.B → ℕ} {a : K.B} (h : K.bdz (fun c => (u c 
   · have h0 : K.bd false c a = 0 := by
       by_contra h0
       exact hcon ⟨c, hu, h0⟩
-    refine mul_nonneg (Int.natCast_nonneg _) ?_
     rw [d, h0, Nat.cast_zero, sub_zero]
-    exact Int.natCast_nonneg _
+    exact Int.mul_nonneg (Int.natCast_nonneg _) (Int.natCast_nonneg _)
 
 theorem exists_of_bdz_pos {u : K.B → ℕ} {a : K.B} (h : 0 < K.bdz (fun c => (u c : ℤ)) a) :
     ∃ c, u c ≠ 0 ∧ K.bd true c a ≠ 0 := by
@@ -159,9 +158,9 @@ theorem exists_of_bdz_pos {u : K.B → ℕ} {a : K.B} (h : 0 < K.bdz (fun c => (
   · have h0 : K.bd true c a = 0 := by
       by_contra h0
       exact hcon ⟨c, hu, h0⟩
-    refine mul_nonpos_of_nonneg_of_nonpos (Int.natCast_nonneg _) ?_
-    rw [d, h0, Nat.cast_zero, zero_sub]
-    exact neg_nonpos.2 (Int.natCast_nonneg _)
+    rw [d, h0, Nat.cast_zero, zero_sub, mul_neg]
+    exact Int.neg_nonpos_of_nonneg
+      (Int.mul_nonneg (Int.natCast_nonneg _) (Int.natCast_nonneg _))
 
 theorem low_false_lt {r : K.B → ℕ} (hr : K.IsOrder r) {b : K.B} (j : ℕ) {a : K.B}
     (h : K.low b false (j + 1) a ≠ 0) : r a < r b := by

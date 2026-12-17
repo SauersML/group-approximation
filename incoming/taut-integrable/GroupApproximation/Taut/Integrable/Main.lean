@@ -1,7 +1,6 @@
 import GroupApproximation.Kazhdan.KazhdanFiniteGeneration
 import GroupApproximation.Taut.Integrable.Decay
 import GroupApproximation.Taut.Integrable.Gap
-import GroupApproximation.Taut.Integrable.Minimal
 import Mathlib.GroupTheory.Finiteness
 
 /-!
@@ -83,6 +82,7 @@ theorem measurableSet_goodSet {c : G → X → H} (hc : IsCocycle μ c) :
     ((hl g).comp hk).map₂ ((hl k).comp hh) fun a b => a * b
   exact (((hl (g * k)).comp hh).prodMk h2).preimage {p | p.1 = p.2}
 
+omit [Countable H] in
 theorem ae_mem_goodSet {c : G → X → H} (hc : IsCocycle μ c) : ∀ᵐ x ∂μ, x ∈ goodSet c := by
   refine ae_all_iff.2 fun h => ae_all_iff.2 fun g => ae_all_iff.2 fun k => ?_
   exact (measurePreserving_smul h μ).quasiMeasurePreserving.ae (hc.map_mul g k)
@@ -131,6 +131,7 @@ theorem measurable_change (hsys : IsSystem S T c) (hz : HasLevels z) (p : ℝ) (
   have h1 : HasLevels fun x => c g x * z x := (hsys.levels g).map₂ hz fun a b => a * b
   exact (hz.comp (measurable_const_smul g)).measurable₂ h1 fun a b => (wordDist T a b : ℝ) ^ p
 
+omit [IsProbabilityMeasure μ] in
 /-- If the displacement is in `L ^ p`, then every element of the group changes the section by a
 function in `L ^ p`. -/
 theorem integrable_change (hsys : IsSystem S T c) (hz : HasLevels z) (hp : 0 < p)
@@ -181,7 +182,7 @@ end Generators
 theorem integrability_of_nearlyFixed (hnear : NearlyFixedStatement.{u, v, w}) :
     IntegrabilityStatement.{u, v, w} := by
   intro G _ hG
-  obtain ⟨S, hS⟩ := exists_generatingSet (KazhdanFiniteGeneration.fg_of_hasKazhdanPropertyT hG)
+  obtain ⟨S, hS⟩ := exists_generatingSet (KazhdanFiniteGeneration.fg_of_hasKazhdanPropertyT G hG)
   obtain ⟨r, hr, hr'⟩ := hnear G S hS hG
   obtain ⟨K, hK, hgap⟩ := exists_gap.{u, w} hG hS
   refine ⟨1 + (r - 1) / 3, by linarith, ?_⟩

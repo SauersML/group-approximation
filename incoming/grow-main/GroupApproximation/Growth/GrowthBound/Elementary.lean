@@ -9,8 +9,8 @@ import Mathlib.Tactic.Positivity
 * `tanh_le_self`, `sub_cube_le_tanh`: `x - x ^ 3 ≤ tanh x ≤ x` for `x ≥ 0`.
 * `quadratic_le_exp`: `1 + x + x ^ 2 / 4 ≤ exp x` for `x ≥ -2`.
 * `exp_le_one_add`: `exp x ≤ 1 + 2 * x` for `0 ≤ x ≤ 1`.
-* `exp_neg_int_le`: for integers `u, v ≥ 0` the numbers `exp (-(s * u))` and `exp (-(s * v))` differ by
-  at most `(u - v) ^ 2`.
+* `exp_neg_int_le`: for integers `u, v ≥ 0` the numbers `exp (-(s * u))` and `exp (-(s * v))` differ
+  by at most `(u - v) ^ 2`.
 -/
 
 set_option autoImplicit false

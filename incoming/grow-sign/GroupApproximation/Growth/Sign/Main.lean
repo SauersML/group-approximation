@@ -23,34 +23,26 @@ variable {X : Type*}
 theorem hasSum_telescope (f : ℤ → ℝ) (c : ℤ)
     (hf : Summable fun u => f u - if c ≤ u then (1 : ℝ) else 0) :
     HasSum (fun u => f (u + 1) - f u) 1 := by
-  let b : ℤ → ℝ := fun u => if c ≤ u then 1 else 0
-  have h0 : HasSum (fun u => f u - b u) (∑' u, (f u - b u)) := hf.hasSum
-  have h1 : HasSum (fun u => f (u + 1) - b (u + 1)) (∑' u, (f u - b u)) :=
-    (Equiv.addRight (1 : ℤ)).hasSum_iff.2 h0
-  have h2 : HasSum (fun u => b (u + 1) - b u) 1 := by
-    have h3 : b (c - 1 + 1) - b (c - 1) = 1 := by
-      have e1 : b (c - 1 + 1) = 1 := if_pos (by omega)
-      have e2 : b (c - 1) = 0 := if_neg (by omega)
-      rw [e1, e2, sub_zero]
-    have h4 : HasSum (fun u => b (u + 1) - b u) (b (c - 1 + 1) - b (c - 1)) := by
-      refine hasSum_single (c - 1) fun u hu => ?_
-      by_cases h5 : c ≤ u
-      · have e1 : b (u + 1) = 1 := if_pos (by omega)
-        have e2 : b u = 1 := if_pos h5
-        rw [e1, e2, sub_self]
-      · have e1 : b (u + 1) = 0 := if_neg (by omega)
-        have e2 : b u = 0 := if_neg h5
-        rw [e1, e2, sub_self]
-    rw [h3] at h4
-    exact h4
-  have h6 := (h1.sub h0).add h2
+  obtain ⟨b, hb⟩ : ∃ b : ℤ → ℝ, ∀ u, b u = if c ≤ u then (1 : ℝ) else 0 := ⟨_, fun _ => rfl⟩
+  have b1 : ∀ u, c ≤ u → b u = 1 := fun u hu => (hb u).trans (if_pos hu)
+  have b0 : ∀ u, ¬ c ≤ u → b u = 0 := fun u hu => (hb u).trans (if_neg hu)
+  have h0 : Summable fun u => f u - b u := by
+    simp only [hb]
+    exact hf
+  have h1 : HasSum (fun u => f (u + 1) - b (u + 1)) (∑' u, (f u - b u)) := by
+    have h := ((Equiv.addRight (1 : ℤ)).hasSum_iff (f := fun u => f u - b u)).2 h0.hasSum
+    simpa only [Function.comp_def, Equiv.coe_addRight] using h
+  -- the sum for the step function has one term
+  have h2 : HasSum (fun u => b (u + 1) - b u) (b (c - 1 + 1) - b (c - 1)) := by
+    refine hasSum_single (c - 1) fun u hu => ?_
+    by_cases h5 : c ≤ u
+    · rw [b1 (u + 1) (by omega), b1 u h5, sub_self]
+    · rw [b0 (u + 1) (by omega), b0 u h5, sub_self]
+  rw [b1 (c - 1 + 1) (by omega), b0 (c - 1) (by omega), sub_zero] at h2
+  have h6 := (h1.sub h0.hasSum).add h2
   rw [sub_self, zero_add] at h6
-  have e : (fun u => f (u + 1) - f u) =
-      fun u => f (u + 1) - b (u + 1) - (f u - b u) + (b (u + 1) - b u) := by
-    funext u
-    ring
-  rw [e]
-  exact h6
+  refine h6.congr_fun fun u => ?_
+  ring
 
 /-! ### Convergence and Duhamel's formula -/
 

@@ -30,7 +30,7 @@ theorem le_of_one_sub_expBase_pow_le {lam v : ℝ} (hl : 0 < lam) (hv : v ≤ 1 
   have h2 : (1 - v) * ((n : ℝ) / lam + 1) ≤ 1 := by
     have h3 : Real.exp (-(n / lam)) * Real.exp (n / lam) = 1 := by
       rw [← Real.exp_add, neg_add_cancel, Real.exp_zero]
-    rw [← h3]
+    refine le_trans ?_ h3.le
     exact mul_le_mul (by linarith) h1 (by linarith) (Real.exp_pos _).le
   have h4 : (n : ℝ) / lam ≤ 2 * v := by nlinarith
   rwa [div_le_iff₀ hl] at h4
@@ -201,7 +201,7 @@ theorem nearlyFixed_of_fixed (hfixed : FixedStatement.{u}) : NearlyFixedStatemen
       have h5 : (disp S (T : Set H) c (fun x => moved c (z n) (γ x) x) x : ℝ) ≤
           (⌊τ * lam n⌋₊ : ℕ) := Nat.cast_le.2 h2
       linarith
-    calc _ ≤ _ := measureReal_mono h1
+    calc _ ≤ _ := measureReal_mono h1 (measure_ne_top μ _)
       _ ≤ ∑ s ∈ S, μ.real {x | 4 * τ' < 1 - k n (s • x) (γ (s • x)) (s * γ x)} :=
           measureReal_biUnion_finset_le _ _
       _ ≤ ∑ _s ∈ S, 3 * τ' * ε n := Finset.sum_le_sum hγ1

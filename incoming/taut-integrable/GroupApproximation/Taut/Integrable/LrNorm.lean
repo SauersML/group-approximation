@@ -3,6 +3,7 @@ import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
 import Mathlib.MeasureTheory.Group.Integral
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.MeasureTheory.Integral.IntegrableOn
+import Mathlib.MeasureTheory.Order.Group.Lattice
 
 /-!
 # The `L ^ r` seminorm of bounded functions, with a weight
@@ -199,12 +200,17 @@ theorem measureReal_lt_abs_le [IsFiniteMeasure μ] (hr : 0 < r) (hε : 0 < ε) (
 /-- `P ^ r + Q ^ r` against `(2 A + 2 C) ^ r`, for nonnegative numbers. -/
 theorem two_mul_add_rpow_le (hr : 1 ≤ r) {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) :
     (2 * a + 2 * b) ^ r ≤ 2 ^ (2 * r - 1) * (a ^ r + b ^ r) := by
-  have h1 := Real.rpow_arith_mean_le_arith_mean2_rpow 2⁻¹ 2⁻¹ (4 * a) (4 * b) (by norm_num)
-    (by norm_num) (by linarith) (by linarith) (by norm_num) hr
+  have h4a : 4 * a ∈ Set.Ici (0 : ℝ) := Set.mem_Ici.2 (by linarith)
+  have h4b : 4 * b ∈ Set.Ici (0 : ℝ) := Set.mem_Ici.2 (by linarith)
+  have h1 := (convexOn_rpow hr).2 h4a h4b (by norm_num : (0 : ℝ) ≤ 2⁻¹)
+    (by norm_num : (0 : ℝ) ≤ 2⁻¹) (by norm_num)
+  simp only [smul_eq_mul] at h1
   have h2 : (2⁻¹ : ℝ) * (4 * a) + 2⁻¹ * (4 * b) = 2 * a + 2 * b := by ring
   have h3 : (2 : ℝ) ^ (2 * r - 1) = 4 ^ r / 2 := by
-    rw [Real.rpow_sub_one (by norm_num), Real.rpow_mul (by norm_num)]
-    norm_num
+    have h4 : (2 : ℝ) ^ (2 : ℝ) = 4 := by
+      rw [Real.rpow_two]
+      norm_num
+    rw [Real.rpow_sub_one (by norm_num), Real.rpow_mul (by norm_num), h4]
   rw [h2, Real.mul_rpow (by norm_num) ha, Real.mul_rpow (by norm_num) hb] at h1
   rw [h3]
   linarith

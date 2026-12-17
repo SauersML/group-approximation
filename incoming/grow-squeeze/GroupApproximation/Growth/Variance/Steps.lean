@@ -95,7 +95,6 @@ theorem sum_signs_sq (c : Fin n → ℝ) :
       rw [sum_congr rfl e, sum_const, nsmul_eq_mul, card_signs]
     · rw [if_neg h]
       have e := sum_sgn_mul i (fun σ ↦ c i * (c j * (sgn (σ j) : ℝ))) fun σ ↦ by
-        change c i * (c j * (sgn (turn i σ j) : ℝ)) = c i * (c j * (sgn (σ j) : ℝ))
         rw [turn_of_ne (Ne.symm h)]
       rw [← e]
       exact sum_congr rfl fun σ _ ↦ by ring
@@ -159,10 +158,10 @@ variable {L : ℕ} {f g : Front → ℝ}
 theorem flat_mean_eq (L : ℕ) (f : Front → ℝ) : cornerMean (L + 1) 0 0 f =
     (∑ σ : Fin (2 * L + 1 + 1) → Bool, f (cornerFront L σ)) / 2 ^ (2 * L + 1 + 1) := by
   have h : ∀ (σ : Fin (2 * L + 1 + 1) → Bool) (j : Fin (2 * L + 1 + 1)),
-      stepUp (slope 0 0 (site L 0) j * sgn (σ j)) = 1 / 2 := by
+      stepUp (Corner.slope 0 0 (site L 0) j * sgn (σ j)) = 1 / 2 := by
     intro σ j
-    have e : slope 0 0 (site L 0) j = 0 := by
-      unfold slope
+    have e : Corner.slope 0 0 (site L 0) j = 0 := by
+      unfold Corner.slope
       split_ifs <;> rfl
     rw [e, zero_mul, stepUp, Real.exp_zero, Real.cosh_zero, mul_one]
   rw [corner_mean_eq, sum_div]

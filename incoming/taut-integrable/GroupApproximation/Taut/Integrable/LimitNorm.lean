@@ -133,7 +133,7 @@ theorem exists_limit_norm (μ : Measure X) [IsProbabilityMeasure μ] [SMulInvari
     have hta : total (t • a) = 0 := by rw [map_smul, ha, smul_zero]
     have h1 : ∀ n, L n (t • a) = t ^ 2 * L n a := fun n => by
       have h2 : ∀ x, form (k n x) (t • a) (t • a) = t ^ 2 * form (k n x) a a := fun x => by
-        rw [map_smul, LinearMap.smul_apply, map_smul, smul_eq_mul, smul_eq_mul]
+        rw [map_smul (form (k n x)) t a, LinearMap.smul_apply, map_smul, smul_eq_mul, smul_eq_mul]
         ring
       simp only [L, h2]
       rw [lrNorm_const_mul hr0 (hε n), abs_of_nonneg (sq_nonneg t)]

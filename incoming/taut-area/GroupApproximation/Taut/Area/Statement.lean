@@ -20,12 +20,14 @@ number of solutions `y ∈ U` of `Q y = z`, without and with the sign of the Jac
   derivative at every solution of `Q y = z`;
 * `AreaFormula`: `∫_U |Jac Q| f(Q) = ∫ count f` for every `f ≥ 0`;
 * `SignedAreaFormula`: `∫_U Jac Q f(Q) = ∫ signedCount f`, if the left side converges absolutely;
-* the same for a family `Q ω`, measurable in the parameter `ω`: `CountMeasurable`,
-  `SignedCountMeasurable`, `FamilyAEMeasurable`, `FamilyAreaFormula`, `FamilySignedAreaFormula`.
+* the same for a family of maps `Q ω`: `CountMeasurable`, `SignedCountMeasurable`,
+  `FamilyAEMeasurable`, `FamilyAreaFormula`, `FamilySignedAreaFormula`. The first one asks that
+  `Q ω y` is measurable in `ω` for every `y ∈ U`. The other four ask that it is measurable in the
+  pair `(ω, y)`, on all of `Ω × E`.
 
 The space is any finite-dimensional real normed space `E` with a Haar measure `μ`. No dimension is
-excluded. The area formula is due to H. Federer (*Geometric measure theory*, 3.2.3 and 3.2.5). The
-theorem of Rademacher and the formula for injective maps are in Mathlib.
+excluded. The area formula for one map, without signs, is due to H. Federer (*Geometric measure
+theory*, 3.2.3). The theorem of Rademacher and the formula for injective maps are in Mathlib.
 -/
 
 open MeasureTheory
@@ -96,7 +98,7 @@ variable {Ω E : Type*} [MeasurableSpace Ω] [StandardBorelSpace Ω] (P : Measur
   [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] (μ : Measure E)
 
 /-- If `Q ω` is locally Lipschitz only for almost every `ω`, then the numbers of solutions and the
-derivative are measurable almost everywhere. -/
+Jacobian are measurable almost everywhere. -/
 def FamilyAEMeasurable : Prop :=
   ∀ ⦃U : Set E⦄ ⦃Q : Ω → E → E⦄, IsOpen U → Measurable (fun p : Ω × E => Q p.1 p.2) →
     (∀ᵐ ω ∂P, LocallyLipschitzOn U (Q ω)) →

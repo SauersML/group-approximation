@@ -44,7 +44,7 @@ theorem hasSum_semi_index {Ω I U : Type*} [Fintype I] {R : Rings Ω I} (hR : R.
     (hf : ∀ x, HasSum (fun u ↦ f u x) (g x)) (hT : ∀ u, R.Tame (f u)) (hg : R.Tame g) (x : Ω) :
     HasSum (fun u ↦ R.semi t (f u) x) (R.semi t g x) :=
   hasSum_swap (f := fun l u ↦ R.weight t l * f u (R.run x l))
-    (fun l u ↦ mul_nonneg (Rings.weight_nonneg hR ht l) (h0 u _)) (fun l ↦ (hf _).mul_left _)
+    (fun l u ↦ mul_nonneg (Rings.weight_nonneg hR ht l) (h0 u _)) (fun _ ↦ (hf _).mul_left _)
     (hg.summable t x).hasSum fun u ↦ ((hT u).summable t x).hasSum
 
 namespace Front

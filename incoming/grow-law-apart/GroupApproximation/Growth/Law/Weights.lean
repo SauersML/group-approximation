@@ -38,7 +38,9 @@ lemma Tiny.small {g : ℝ → ℕ → Front → ℝ} (hg : Tiny g) : Small fun �
   obtain ⟨N₀, h2⟩ := h1 ρ hρ
   refine ⟨N₀, fun N hN ↦ ?_⟩
   obtain ⟨u, A, hu, hA, h3⟩ := h2 N hN
-  exact (tsum_of_norm_bounded hu h3).trans hA
+  have h4 : ∀ h, ‖g ρ N h‖ ≤ u h := h3
+  have h5 : ‖∑' h, g ρ N h‖ ≤ A := tsum_of_norm_bounded hu h4
+  exact h5.trans hA
 
 lemma Tiny.add {g g' : ℝ → ℕ → Front → ℝ} (hg : Tiny g) (hg' : Tiny g') :
     Tiny fun ρ N h ↦ g ρ N h + g' ρ N h := by
@@ -182,12 +184,6 @@ end Weight
 section Lists
 
 variable {S : Type}
-
-lemma length_onFronts (site : S → ℤ) (ρ : ℝ) (l : List (((S → ℝ) → ℝ) × ℝ)) (s : ℝ) :
-    (onFronts site ρ s l).length = l.length := by
-  induction l generalizing s with
-  | nil => rfl
-  | cons p l ih => exact congrArg Nat.succ (ih (s + p.2))
 
 lemma sum_onFronts (site : S → ℤ) (ρ : ℝ) (l : List (((S → ℝ) → ℝ) × ℝ)) (s : ℝ) :
     ((onFronts site ρ s l).map Prod.snd).sum = (l.map Prod.snd).sum * ρ ^ 3 := by
@@ -346,7 +342,7 @@ lemma cut_tiny (hS : SeveralTimes) (hT : TestRises) (hA : ApartVanishes) {m : �
     have i1 := mul_le_mul_of_nonneg_left b2 (Real.exp_pos (-(r * (σ * ρ ^ 3)))).le
     rwa [← mul_assoc, ← Real.exp_add, neg_add_cancel, Real.exp_zero, one_mul] at i1
   have len : (onFronts (place y ρ) ρ 0 (cutList a b ((χ, τ) :: l))).length ≤ n := by
-    rw [length_onFronts, cutList, List.length_map, hn]
+    rw [onFronts_length, cutList, List.length_map, hn]
   have key := hN₂ N n2 (a / ρ) (b / ρ) _ (onFronts (place y ρ) ρ 0 (cutList a b ((χ, τ) :: l)))
     (atEnd (place y ρ) ρ 0 (cutList a b ((χ, τ) :: l)) (cutAt a b Ψ)) (slope a hρa) (slope b hρb)
     hM len (fun p hp ↦ ⟨(times_onFronts (place y ρ) pos.le hσρ htimes 0 p hp).1,
@@ -439,12 +435,19 @@ lemma sum_differences {Q : Type} (J : List Q) (r u v : Q → ℝ) (c₀ w F : �
     ring
 
 /-- See `WeightsAgree`. -/
-theorem weightsAgree (hS : SeveralTimes) (hT : TestRises) (hA : ApartVanishes) : WeightsAgree := by
+theorem weightsAgree_of_severalTimes (hS : SeveralTimes) (hT : TestRises)
+    (hA : ApartVanishes) : WeightsAgree := by
   rintro m a b c k τ S _ _ y f l Ψ hab hc hk ⟨L, hL⟩ hf hτ hl hΨ ε hε
   obtain ⟨c₀, J, hJ, e⟩ := expand_after a b hΨ hl
-  have h1 := (Tiny.sum fun q hq ↦ (cut_tiny hS hT hA (m := m) hab hc hk y hL hf
-    (add_pos_of_pos_of_nonneg hτ (hJ q hq).wait) (hJ q hq).list (hJ q hq).last).const_mul
-      q.coeff).small
+  have h0 : ∀ q ∈ J, Tiny fun ρ N h ↦ q.coeff * (boxWeight N (a / ρ) (b / ρ) h *
+      (onFront (place y ρ) ρ 0 f h *
+        (after N m (a / ρ) (b / ρ) c k y ρ 0 (τ + q.wait) (cutList a b q.list)
+            (cutAt a b q.last) h -
+          after N m (a / ρ) (b / ρ) c 0 y ρ 0 (τ + q.wait) (cutList a b q.list)
+            (cutAt a b q.last) h))) := fun q hq ↦
+    (cut_tiny hS hT hA hab hc hk y hL hf (add_pos_of_pos_of_nonneg hτ (hJ q hq).wait)
+      (hJ q hq).list (hJ q hq).last).const_mul q.coeff
+  have h1 := (Tiny.sum h0).small
   obtain ⟨ρ₀, h2⟩ := h1 ε hε
   refine ⟨max ρ₀ 0, fun ρ hρ ↦ ?_⟩
   have hρ0 : 0 ≤ ρ := (le_max_right _ _).trans hρ

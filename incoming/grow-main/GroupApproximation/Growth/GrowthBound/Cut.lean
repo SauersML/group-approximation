@@ -3,10 +3,11 @@ import GroupApproximation.Growth.GrowthBound.Mean
 /-!
 # The lower tail: a start is the minimum of two starts
 
-Let `A` and `B` be two starts, seen from the origin.  `glue M A B` has the steps of `A` on the left of
-the origin and those of `B` on its right.  Then `A` lies above the minimum of `glue M A B` and
+Let `A` and `B` be two starts, seen from the origin.  `glue M A B` has the steps of `A` on the left
+of the origin and those of `B` on its right.  Then `A` lies above the minimum of `glue M A B` and
 `glue M B A`: on the left it agrees with the first, on the right with the second.  The rule commutes
-with minima, so the rise from `A` is at least the smaller one of the two other rises (`min_rise_le`).
+with minima, so the rise from `A` is at least the smaller one of the two other rises
+(`min_rise_le`).
 
 If `A` and `B` are independent and have independent steps, so do the two glued starts, and their
 probabilities are mixed (`coin_glue`).  This gives for `s ≥ 0`
@@ -15,7 +16,7 @@ probabilities are mixed (`coin_glue`).  This gives for `s ≥ 0`
 
 for all probabilities (`riseMean_cut`).  The two means on the right are known exactly for the right
 choice of `q'` and `r'`.  For last passage percolation this way to the tail from exact exponential
-moments is due to E. Emrah, C. Janjigian and T. Seppäläinen.
+moments is due to E. Emrah, C. Janjigian and T. Seppäläinen, arXiv:2004.04285, Lemma 4.3.
 -/
 
 set_option autoImplicit false
@@ -110,8 +111,8 @@ theorem coin_comm (p p' : ℕ → ℝ) (m n : ℕ) (K : Finset ℕ → Finset �
           rw [coin_add, coin_mul_left, coin_mul_left]
       _ = coin p' n fun B ↦ coin p (m + 1) fun A ↦ K A B := rfl
 
-/-- The glued start has the probabilities of the first start on the left of the origin and those of the
-second one on its right. -/
+/-- The glued start has the probabilities of the first start on the left of the origin and those of
+the second one on its right. -/
 theorem coin_glue (M : ℕ) (a b a' b' : ℝ) (n : ℕ) (G : Finset ℕ → ℝ) :
     coin (split M a b) n (fun A ↦ coin (split M a' b') n fun B ↦ G (glue M A B)) =
       coin (split M a b') n G := by
@@ -204,8 +205,8 @@ theorem min_rise_le {Φ : (ℕ → ℤ) → ℕ → ℤ} (hΦ : MinPlus Φ) (M :
       rw [path_succ, path_succ]
       simp only [e]
       omega
-  have h3 : ∀ x, min (path (glue M A B) x) (path (glue M B A) x + (path A M - path (glue M B A) M)) ≤
-      path A x := by
+  have h3 : ∀ x, min (path (glue M A B) x)
+      (path (glue M B A) x + (path A M - path (glue M B A) M)) ≤ path A x := by
     intro x
     rcases le_total x M with hx | hx
     · exact (min_le_left _ _).trans (h1 x hx).le

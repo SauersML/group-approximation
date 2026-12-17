@@ -60,7 +60,7 @@ theorem exists_pulled_section [Countable H] (hT : IsSymmetricGeneratingSet T)
     fun x hx => ?_, fun x => disp_le fun s hs => ?_⟩
   · obtain ⟨h1, h2⟩ := hw x
     rw [pull_of_le hlR hx] at h1
-    exact (wordDist_eq_zero_iff hT).1 (by omega)
+    exact (wordDist_eq_zero_iff hT _ _).1 (by omega)
   · obtain ⟨h1, h2⟩ := hw x
     have h3 := sub_pull_le l R (wordDist T (o x) (z x))
     rw [wordDist_comm hT]
@@ -87,7 +87,9 @@ theorem exists_pulled_section [Countable H] (hT : IsSymmetricGeneratingSet T)
           (wordDist T (z (s • x)) (c s x * z x) + wordDist T (o (s • x)) (c s x * o x)) :=
       pull_le_add hlR (by omega)
     have h5 := wordDist_retract_le hT hδ (o := o (s • x)) (o' := c s x * o x) (y := z (s • x))
-      (y' := c s x * z x) (m := w (s • x)) (m' := c s x * w x) h3 h4
+      (y' := c s x * z x) (m := w (s • x)) (m' := c s x * w x)
+      (i := pull l R (wordDist T (o (s • x)) (z (s • x))))
+      (i' := pull l R (wordDist T (o x) (z x))) h3 h4
       (by rw [wordDist_left_invariant]; exact h1)
       (by rw [wordDist_left_invariant, wordDist_left_invariant, wordDist_left_invariant]; exact h2)
       (by omega) (by omega)

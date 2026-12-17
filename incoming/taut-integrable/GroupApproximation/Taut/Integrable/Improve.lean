@@ -95,7 +95,7 @@ omit [MeasurableConstSMul G X] [Countable H] in
 theorem scale_antitone (z : X → H) {j k : ℕ} (h : j ≤ k) :
     scale μ S T c z k ≤ scale μ S T c z j := by
   refine measureReal_mono fun x hx => ?_
-  exact lt_of_le_of_lt (pow_le_pow_right₀ (by norm_num) h) hx
+  exact lt_of_le_of_lt (pow_le_pow_right₀ one_le_two h) hx
 
 /-- At a tame scale the hypotheses of `IsNearlyFixed` hold. -/
 theorem integral_le_of_tame (hsys : IsSystem S T c) (hr : 0 ≤ r) {a κ : ℝ} (ha : 1 ≤ a)
@@ -103,7 +103,7 @@ theorem integral_le_of_tame (hsys : IsSystem S T c) (hr : 0 ≤ r) {a κ : ℝ} 
     (ht : IsTame (scale μ S T c z) a d k)
     (hk : (a / 2 ^ r) ^ k ≤ scale μ S T c z 0 * min κ 1) :
     ((2 ^ k : ℝ) ^ r)⁻¹ ≤ min κ 1 * scale μ S T c z k ∧
-      ∫ x, min (disp S T c z x / 2 ^ k) 1 ^ r ∂μ ≤
+      ∫ x, min ((disp S T c z x : ℝ) / 2 ^ k) 1 ^ r ∂μ ≤
         (2 + 2 ^ r * (1 / (1 - a / 2 ^ r))) * scale μ S T c z k := by
   obtain ⟨b, hb⟩ : ∃ b : ℝ, b = 2 ^ r := ⟨_, rfl⟩
   have ha0 : 0 < a := by linarith
@@ -198,8 +198,7 @@ theorem exists_better (hsys : IsSystem S T c) (hδ : IsFourPointHyperbolic T δ)
     (l := l) (R := R * (8 * l)) (by nlinarith)
   have hRlam : ((R * (8 * l) : ℕ) : ℝ) = R * lam := by
     rw [hlam]
-    push_cast
-    ring
+    simp only [Nat.cast_mul, Nat.cast_ofNat]
   -- the sets
   let u : X → ℝ := fun x => wordDist T (o x) (z x)
   have hu : Measurable u := ho.measurable₂ hz fun a b => (wordDist T a b : ℝ)
@@ -354,7 +353,10 @@ theorem exists_better (hsys : IsSystem S T c) (hδ : IsFourPointHyperbolic T δ)
   · have b1 := (isBdd_ind hV).const_mul (lam ^ q * (1 - 1 / 2 ^ q))
     have b2 := (isBdd_ind hW).const_mul (lam ^ q * (3 * τ) ^ q)
     have b3 := (isBdd_ind hA).const_mul (lam ^ q * (2 * R) ^ q)
-    have h1 := integral_mono (hwi.add (b1.integrable μ)) (hzi.add ((b2.add b3).integrable μ)) hpt
+    have h1 : ∫ x, ((disp S T c w x : ℝ) ^ q + lam ^ q * (1 - 1 / 2 ^ q) * ind V x) ∂μ ≤
+        ∫ x, ((disp S T c z x : ℝ) ^ q + (lam ^ q * (3 * τ) ^ q * ind (spread S U) x +
+          lam ^ q * (2 * R) ^ q * ind A x)) ∂μ :=
+      integral_mono (hwi.add (b1.integrable μ)) (hzi.add ((b2.add b3).integrable μ)) hpt
     rw [integral_add hwi (b1.integrable μ), integral_add hzi ((b2.add b3).integrable μ),
       integral_add (b2.integrable μ) (b3.integrable μ), integral_const_mul, integral_const_mul,
       integral_const_mul, integral_ind hV, integral_ind hW, integral_ind hA] at h1
@@ -437,11 +439,9 @@ theorem exists_not_tame (hsys : IsSystem S T c) (hδ : IsFourPointHyperbolic T �
   have hl1 : 1 ≤ l := by rw [hl]; exact Nat.one_le_two_pow
   have hlam : (2 : ℝ) ^ k = 8 * l := by
     have h1 : k = (k - 3) + 3 := by omega
-    rw [hl]
-    push_cast
-    conv_lhs => rw [h1, pow_add]
-    norm_num
-    ring
+    calc (2 : ℝ) ^ k = 2 ^ ((k - 3) + 3) := by rw [← h1]
+      _ = 8 * 2 ^ (k - 3) := by ring
+      _ = 8 * (l : ℝ) := by rw [hl, Nat.cast_pow, Nat.cast_ofNat]
   have hlam0 : (0 : ℝ) < 2 ^ k := by positivity
   have hk1 : (N₁ : ℝ) ≤ 2 ^ k := le_trans (by exact_mod_cast (by omega : N₁ ≤ k)) (hpow k)
   have hk2 : κ⁻¹ ≤ (2 : ℝ) ^ k :=
@@ -472,7 +472,11 @@ theorem exists_not_tame (hsys : IsSystem S T c) (hδ : IsFourPointHyperbolic T �
   obtain ⟨o, ho, ho1, ho2⟩ := hκ z (2 ^ k) ε hz hlam0 hε0 (hεle.trans (min_le_left _ _))
     (inv_le_of_inv_le₀ hκ0 hk2) h2 h3
   have ho2' : μ.real {x | (2 : ℝ) ^ k / 16 < wordDist T (o x) (z x)} ≤ C₀ * ε := by
-    simp only [fun x => wordDist_comm hsys.gen' (o x) (z x)]
+    have h5 : {x | (2 : ℝ) ^ k / 16 < wordDist T (o x) (z x)} =
+        {x | (2 : ℝ) ^ k / 16 < wordDist T (z x) (o x)} := by
+      ext x
+      rw [Set.mem_setOf_eq, Set.mem_setOf_eq, wordDist_comm hsys.gen']
+    rw [h5]
     exact ho2.trans (mul_le_mul_of_nonneg_right hC₀le hε0.le)
   have hfar := hradius z o (2 ^ k) ε hz ho hlam0 hε0 (hεle.trans (min_le_right _ _))
     (fun i => by

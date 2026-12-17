@@ -1,4 +1,6 @@
 import GroupApproximation.Taut.Integrable.Improve
+import GroupApproximation.Taut.Integrable.Minimal
+import GroupApproximation.Taut.Integrable.Start
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 
 /-!
@@ -129,7 +131,9 @@ theorem tendsto_pow_mul_measureReal {f : X → ℝ} (hf : Measurable f) (hf0 : �
       have h2 := (tendsto_pow_atTop_atTop_of_one_lt (one_lt_two (α := ℝ))).eventually_ge_atTop (f x)
       refine tendsto_const_nhds.congr' (h2.mono fun k hk => ?_)
       have h3 : x ∉ {x | (2 : ℝ) ^ k < f x} := not_lt.2 hk
-      rw [ind_of_notMem h3, mul_zero])
+      have h4 : ((2 : ℝ) ^ q) ^ k * ind {x | (2 : ℝ) ^ k < f x} x = 0 := by
+        rw [ind_of_notMem h3, mul_zero]
+      exact h4.symm)
   simp only [integral_const_mul, integral_ind (hA _), integral_zero] at h1
   exact h1
 

@@ -1,5 +1,7 @@
 import GroupApproximation.Taut.Integrable.Convex
 import GroupApproximation.Taut.Integrable.Sections
+import Mathlib.MeasureTheory.Integral.Bochner.Set
+import Mathlib.MeasureTheory.Order.Group.Lattice
 
 /-!
 # Rounding an almost invariant convex combination to a map

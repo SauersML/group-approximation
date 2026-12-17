@@ -1,6 +1,7 @@
 import GroupApproximation.Taut.Integrable.LrNorm
 import GroupApproximation.Taut.Integrable.Sections
 import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
 
 /-!
@@ -16,6 +17,7 @@ import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
 set_option autoImplicit false
 
 open MeasureTheory
+open GroupApproximation.WordMetric
 open scoped ENNReal
 
 namespace GroupApproximation.Taut.Integrable

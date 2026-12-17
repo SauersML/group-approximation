@@ -258,8 +258,6 @@ def toCh : ChMap K L where
     have hab : i.toFun a = b := Classical.byContradiction fun h' => h (if_neg h')
     rw [← hab, i.dim_eq]
   comm a b := by
-    change ∑ e, ((if i.toFun a = e then 1 else 0 : ℕ) : ℤ) * L.d e b =
-      ∑ e, K.d a e * ((if i.toFun e = b then 1 else 0 : ℕ) : ℤ)
     have h₁ : ∑ e, ((if i.toFun a = e then 1 else 0 : ℕ) : ℤ) * L.d e b = L.d (i.toFun a) b := by
       rw [Finset.sum_eq_single (i.toFun a)]
       · rw [if_pos rfl, Nat.cast_one, one_mul]
@@ -278,14 +276,12 @@ def toCh : ChMap K L where
       refine (Finset.sum_eq_zero fun e _ => ?_).symm
       rw [if_neg fun h => hb ⟨e, h⟩, Nat.cast_zero, mul_zero]
   aug a _ := by
-    change ∑ b, (if i.toFun a = b then 1 else 0) = 1
     rw [Finset.sum_eq_single (i.toFun a)]
     · exact if_pos rfl
     · exact fun e _ he => if_neg fun h => he h.symm
     · exact fun h => absurd (Finset.mem_univ _) h
   pos a := by
     refine ⟨i.toFun a, ?_⟩
-    change (if i.toFun a = i.toFun a then 1 else 0) ≠ 0
     rw [if_pos rfl]
     exact one_ne_zero
 

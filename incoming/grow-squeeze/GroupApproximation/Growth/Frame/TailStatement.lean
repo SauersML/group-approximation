@@ -2,28 +2,15 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import GroupApproximation.Growth.Frame.Statement
 
 /-!
-# Exponential moments of the height at the origin: the statements
+# The lower tail of the height at the origin: the statement
 
-Both bounds for the size of the fluctuations, from above and from below, rest on two facts on the
-height at the site `0` when the front starts from a corner.
-
-* `ExactMoment`: one exponential moment is known exactly, for every rule of the family.  The slopes
-  of the start determine which one.
-* `LowerTail`: if only minima rise, the exponential moments that measure how far the height lies
-  below its mean are bounded on the scale `T ^ (1 / 3)`, for all slopes on the scale
-  `T ^ (-1 / 3)`.  A corner is the minimum of two other corners whose exact moments are known. -/
+`LowerTail`: if only minima rise, the exponential moments that measure how far the height at the
+site `0` lies below its mean are bounded, for exponents and slopes of the order `T ^ (-1 / 3)`.
+The lower bound for the size of the fluctuations rests on it. -/
 
 set_option autoImplicit false
 
 namespace GroupApproximation.Growth
-
-/-- **The exact exponential moment.**  The start is the corner with the slopes `a`, `b` and height
-`0` at the site `0`, and the rates at the two ends of the box belong to these slopes. -/
-def ExactMoment : Prop :=
-  ∀ (N m : ℕ) (a b c k T : ℝ), 0 < N → 0 ≤ c → 0 ≤ k → 0 ≤ T →
-    cornerMean N a b ((grow N m a b c k).semi T fun h : Front ↦
-      Real.exp ((a - b) * ((h 0 : ℤ) : ℝ))) =
-      Real.exp (cornerRate a b * T)
 
 /-- **The lower tail when only minima rise.**  The start is a corner with small slopes, the rule is
 that of equilibrium at slope `0`, also at the two ends of the box.  The size of the box from which

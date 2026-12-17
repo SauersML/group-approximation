@@ -34,7 +34,7 @@ section Corner
 variable {N : ℕ} {l r : List Bool}
 
 /-- The walk on the side of `t`. -/
-def arms (l r : List Bool) (t : ℝ) : List Bool :=
+noncomputable def arms (l r : List Bool) (t : ℝ) : List Bool :=
   if 0 ≤ t then r else l
 
 lemma near_walk (hl : l.length = N) (hr : r.length = N) (u : ℤ) (t : ℝ) :

@@ -130,7 +130,8 @@ theorem exact_moment (hN : 0 < N) (hp : 0 ≤ p) (hq : 0 ≤ q) (hk : 0 ≤ k) (
         ((boxRule (L + 1) m a b p q k).semi t (fun h ↦ Real.exp ((a - b) * ((h 0 : ℤ) : ℝ))) x) :=
       hasSum_semi_index hR ht (fun u y ↦ mul_nonneg (Real.exp_pos _).le (atZero_mem _).1)
         (hasSum_atZero a b)
-        (fun u ↦ Variance.tame_mul_left (tame_of_bounded fun y ↦ abs_atZero_le (y.shift u)) _) hf x
+        (fun u ↦ Variance.tame_mul_left
+          (tame_of_bounded fun y : Front ↦ abs_atZero_le (y.shift u)) _) hf x
     have e : (fun u : ℤ ↦ Real.exp (2 * u * (b - a)) *
         (boxRule (L + 1) m a b p q k).semi t atZero (x.shift u)) =
         fun u : ℤ ↦ (boxRule (L + 1) m a b p q k).semi t

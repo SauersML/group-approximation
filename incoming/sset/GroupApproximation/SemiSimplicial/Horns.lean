@@ -121,7 +121,8 @@ theorem Compat.exists_glue {X : SSSet} {n : ℕ} {J : Set (Fin (n + 2))}
   obtain ⟨α, i, hi, h⟩ := α
   obtain ⟨a, ha⟩ := exists_factor (k := k) α i h
   rw [ht k ⟨α, i, hi, h⟩ i hi a ha, ← map_op_comp]
-  exact ht l _ i hi (β ≫ a) ((Category.assoc _ _ _).trans (congrArg (β ≫ ·) ha))
+  exact ht l _ i hi (β ≫ a) (((Category.assoc _ _ _).trans (congrArg (β ≫ ·) ha)).trans
+    ((toFunctor_map_val (avoiding (n + 1) J) β.op ⟨α, i, hi, h⟩).trans (simplex_map β.op α)).symm)
 
 /-- Horn filling for families of facets. -/
 theorem Kan.fill_horn {X : SSSet} (hX : Kan X) {n : ℕ} (k : Fin (n + 2))

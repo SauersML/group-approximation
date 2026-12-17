@@ -223,7 +223,9 @@ theorem semi_view (hN : 0 < N) {F : ℤ → ℝ} (hF : Mild F) (t : ℝ) (h : Fr
   have h1 : (boxRule N m a b (1 + 0) 0 0).Tame fun y ↦ F (view N y N) := by
     rw [e]
     exact tame_mild hF
-  have h2 := semi_comp (R := boxRule N m a b (1 + 0) 0 0)
+  have h2 : (boxRule N m a b (1 + 0) 0 0).semi t (fun y ↦ F (view N y N)) h =
+      (opened (2 * N) (stepUp (-a)) (stepUp b)).semi t (fun v ↦ F (v N)) (view N h) :=
+    semi_comp (R := boxRule N m a b (1 + 0) 0 0)
     (R' := opened (2 * N) (stepUp (-a)) (stepUp b)) (e := view N) (P := SeesUpTo (2 * N))
     (fun g hg ↦ gen_opened_local (by omega) _ _ hg) (fun g hg x ↦ gen_view hN hg x)
     (g := fun v ↦ F (v N)) (fun v w hv ↦ congrArg F (hv N (by omega))) h1
@@ -258,7 +260,9 @@ theorem run_opened_local (hn : 0 < n) (k : List (Fin (n - 1) ⊕ Bool)) : ∀ h 
     (∀ x ≤ n, h x = g x) → ∀ x ≤ n, (opened n l r).run h k x = (opened n l r).run g k x := by
   induction k with
   | nil => exact fun _ _ hg ↦ hg
-  | cons i k ih => exact fun _ _ hg ↦ ih _ _ (move_opened_local hn i hg)
+  | cons i k ih =>
+    exact fun h g hg ↦ ih ((opened n l r).move i h) ((opened n l r).move i g)
+      (move_opened_local hn i hg)
 
 theorem semi_opened_local (hn : 0 < n) {f : (ℕ → ℤ) → ℝ} (hf : SeesUpTo n f) (t : ℝ)
     {h g : ℕ → ℤ} (hg : ∀ x ≤ n, h x = g x) :
@@ -311,7 +315,9 @@ theorem walk_eq_path {n : ℕ} (σ : Fin (n + 1) → Bool) (i : Fin (n + 2)) :
     ext k
     rw [mem_filter, mem_range, mem_range]
     omega
-  calc walk σ i = ∑ j : Fin (n + 1), f (j : ℕ) := sum_congr rfl fun j _ ↦ e1 j
+  calc walk σ i = ∑ j : Fin (n + 1), f (j : ℕ) := by
+        unfold walk
+        exact sum_congr rfl fun j _ ↦ e1 j
     _ = ∑ k ∈ range (n + 1), f k := Fin.sum_univ_eq_sum_range f (n + 1)
     _ = ∑ k ∈ range (n + 1), if k < (i : ℕ) then (if k ∈ upSet σ then (1 : ℤ) else -1) else 0 := by
         rw [hf]
@@ -337,30 +343,30 @@ theorem stepUp_sgn (c : ℝ) (s : Bool) :
   · have e : ((sgn false : ℤ) : ℝ) = -1 := by
       have e0 : sgn false = -1 := rfl
       rw [e0, Int.cast_neg, Int.cast_one]
-    rw [e, mul_neg, mul_one, stepUp_neg, if_neg Bool.false_ne_true]
+    rw [e, mul_neg, mul_one, stepUp_neg, if_neg (by decide : ¬ false = true)]
   · have e : ((sgn true : ℤ) : ℝ) = 1 := by
       have e0 : sgn true = 1 := rfl
       rw [e0, Int.cast_one]
     rw [e, mul_one, if_pos rfl]
 
 theorem prod_stepUp (a b : ℝ) (σ : Fin (2 * L + 1 + 1) → Bool) :
-    ∏ j : Fin (2 * L + 1 + 1), stepUp (slope a b (site L 0) j * ((sgn (σ j) : ℤ) : ℝ)) =
+    ∏ j : Fin (2 * L + 1 + 1), stepUp (Corner.slope a b (site L 0) j * ((sgn (σ j) : ℤ) : ℝ)) =
       ∏ k ∈ range (2 * L + 1 + 1), if k ∈ upSet σ then split (L + 1) (stepUp a) (stepUp b) k
         else 1 - split (L + 1) (stepUp a) (stepUp b) k := by
   obtain ⟨w, hw⟩ : ∃ w : ℕ → ℝ, w = fun k : ℕ ↦ if k ∈ upSet σ then
       split (L + 1) (stepUp a) (stepUp b) k else 1 - split (L + 1) (stepUp a) (stepUp b) k :=
     ⟨_, rfl⟩
   have h1 : ∀ j : Fin (2 * L + 1 + 1),
-      stepUp (slope a b (site L 0) j * ((sgn (σ j) : ℤ) : ℝ)) = w (j : ℕ) := by
+      stepUp (Corner.slope a b (site L 0) j * ((sgn (σ j) : ℤ) : ℝ)) = w (j : ℕ) := by
     intro j
-    have h2 : stepUp (slope a b (site L 0) j) =
+    have h2 : stepUp (Corner.slope a b (site L 0) j) =
         split (L + 1) (stepUp a) (stepUp b) (j : ℕ) := by
-      unfold slope split
+      unfold Corner.slope split
       rw [site_zero]
       split_ifs <;> rfl
     rw [stepUp_sgn, h2, hw]
     exact if_congr (mem_upSet σ j).symm rfl rfl
-  calc ∏ j : Fin (2 * L + 1 + 1), stepUp (slope a b (site L 0) j * ((sgn (σ j) : ℤ) : ℝ))
+  calc ∏ j : Fin (2 * L + 1 + 1), stepUp (Corner.slope a b (site L 0) j * ((sgn (σ j) : ℤ) : ℝ))
       = ∏ j : Fin (2 * L + 1 + 1), w (j : ℕ) := prod_congr rfl fun j _ ↦ h1 j
     _ = ∏ k ∈ range (2 * L + 1 + 1), w k := Fin.prod_univ_eq_prod_range w (2 * L + 1 + 1)
     _ = _ := by rw [hw]

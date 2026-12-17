@@ -42,7 +42,7 @@ theorem exists_dense_seq (X : Type*) [MeasurableSpace X] [MeasurableSpace.Counta
   obtain ⟨A, hA⟩ := hc.exists_eq_range ⟨∅, generateSetAlgebra.empty⟩
   have hd : ∀ (θ : Measure X) [IsFiniteMeasure θ],
       θ.MeasureDense (generateSetAlgebra (MeasurableSpace.countableGeneratingSet X)) := fun θ _ =>
-    Measure.MeasureDense.of_generateFrom_isSetAlgebra_finite isSetAlgebra_generateSetAlgebra hgen
+    Measure.MeasureDense.of_generateFrom_isSetAlgebra_finite θ isSetAlgebra_generateSetAlgebra hgen
   refine ⟨A, fun i => (hd 0).measurable _ ?_, fun θ hθ E hE ε hε => ?_⟩
   · rw [hA]
     exact mem_range_self i

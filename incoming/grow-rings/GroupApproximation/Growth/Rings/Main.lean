@@ -7,6 +7,10 @@ import GroupApproximation.Growth.Rings.Rising
 `Frame/Statement.lean` states what the growth rules in a box have to do with order and with the
 measure.  Here the three statements are connected with their proofs: `KeepsRising` and `TestRises`
 from `Rising.lean`, `AdjointRule` from `BoxAdjoint.lean`.
+
+The methods are standard: a Markov chain with bounded rates is written as a mixture over the number
+and the labels of the rings of Poisson clocks, and two starts are compared by letting the same
+clocks ring for both.
 -/
 
 set_option autoImplicit false

@@ -56,7 +56,9 @@ theorem tame_linear {C : ℝ} (hC : 0 ≤ C) {f : Front → ℝ} (h : ∀ x, |f 
     have h2 := abs_move_sub_le (a := a) (b := b) (p := p) (q := q) (k := k) i x
     have h3 := (abs_sub_abs_le_abs_sub _ _).trans h2
     have h4 := mul_nonneg (by positivity : (0 : ℝ) ≤ 2 * m + 2) (abs_nonneg (x 0 : ℝ))
-    rw [abs_of_nonneg (by positivity), abs_of_nonneg (by positivity)]
+    have h5 : (0 : ℝ) ≤ 1 + |(((boxRule N m a b p q k).move i x 0 : ℤ) : ℝ)| := by positivity
+    have h6 : (0 : ℝ) ≤ 1 + |(x 0 : ℝ)| := by positivity
+    rw [abs_of_nonneg h5, abs_of_nonneg h6]
     linarith
   refine tame_of_abs_le h1 hC fun x ↦ ?_
   rw [abs_of_nonneg (by positivity : (0 : ℝ) ≤ 1 + |(x 0 : ℝ)|)]
@@ -89,7 +91,7 @@ theorem flat_semi_nonneg (hA : AdjointRule) (hp : 0 ≤ p) (hq : 0 ≤ q) (hk : 
     simp only [hχ]
     split_ifs <;> norm_num
   have s1 : Summable fun h ↦ boxWeight (L + 1) 0 0 h * |χ h| := by
-    refine (summable_congr fun h ↦ ?_).2 (hasSum_cornerMean 0 0 fun _ ↦ 1).summable
+    refine (summable_congr fun h ↦ ?_).2 (hasSum_cornerMean (L := L) 0 0 fun _ ↦ 1).summable
     rw [abs_of_nonneg (hχ1 h).1]
     simp only [hχ]
     split_ifs
@@ -435,9 +437,12 @@ theorem flat_mean_height (hA : AdjointRule) (hp : 0 ≤ p) (hq : 0 ≤ q) (hk : 
       ((boxRule (L + 1) m 0 0 p q k).semi 0 fun h : Front ↦ (h 0 : ℝ)) = 0 := by
     rw [semi_zero hX]
     exact flat_height_mean (by rw [abs_zero]; omega)
-  dsimp only at h2
-  rw [h3, mul_zero, sub_zero] at h2
-  exact sub_eq_zero.1 h2
+  have h4 : cornerMean (L + 1) 0 0
+      ((boxRule (L + 1) m 0 0 p q k).semi t fun h : Front ↦ (h 0 : ℝ)) - (p - q) / 2 * t =
+      cornerMean (L + 1) 0 0
+        ((boxRule (L + 1) m 0 0 p q k).semi 0 fun h : Front ↦ (h 0 : ℝ)) - (p - q) / 2 * 0 := h2
+  rw [h3, mul_zero, sub_zero] at h4
+  exact sub_eq_zero.1 h4
 
 end Shape
 

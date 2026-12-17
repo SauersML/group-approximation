@@ -82,7 +82,8 @@ theorem gen_push {hL : L.Good} {hK : K.Good} {D : NUCat.{0}} (f : L.nu hL ⟶ D)
     obtain ⟨a, rfl⟩ := h
     obtain ⟨a₁, e₁⟩ := i.toCh.push_comp n x y a
     obtain ⟨a₂, e₂⟩ := f.map_comp n x y a
-    exact .comp (n := n) (InfCat.prod_is_iff.2 ⟨⟨a₁, e₁.symm⟩, ⟨a₂, e₂.symm⟩⟩) ih ih'
+    refine .comp (n := n) ?_ ih ih'
+    exact InfCat.prod_is_iff.2 ⟨⟨a₁, e₁.symm⟩, ⟨a₂, e₂.symm⟩⟩
 
 /-- **The freeness.** A functor on `νL` and an arrow whose ends fit are the same as a functor on
 `νK`. -/
@@ -213,11 +214,11 @@ theorem steiner_attach (L K : DirCx) (hL : L.Good) (hK : K.Good) (i : DirCx.Incl
     have ds : L.cat.HasDim m s := by
       refine (NUCat.Hom.hasDim_iff (i.functor hL hK)).1 ?_
       have h1 := (DirCx.nonUnital hK).src_dim m _ _ hdim (Nat.lt_succ_self m)
-      exact hs.symm ▸ h1
+      exact Eq.mpr (congrArg (K.cat.HasDim m) hs) h1
     have dt : L.cat.HasDim m t := by
       refine (NUCat.Hom.hasDim_iff (i.functor hL hK)).1 ?_
       have h1 := (DirCx.nonUnital hK).tgt_dim m _ _ hdim (Nat.lt_succ_self m)
-      exact ht.symm ▸ h1
+      exact Eq.mpr (congrArg (K.cat.HasDim m) ht) h1
     have hpar : (L.nu hL).Parallel m s t := by
       refine ⟨ds, dt, fun k hk => ⟨i.push_injective ?_, i.push_injective ?_⟩⟩
       · refine (i.toCh.push_cut false k s).trans (Eq.trans ?_ (i.toCh.push_cut false k t).symm)
@@ -286,9 +287,11 @@ theorem steiner_once (L K : DirCx) (hL : L.Good) (hK : K.Good) (i : DirCx.Incl L
         have hz1 : ∀ e c, K.dim b < K.dim c → z.x e c = 0 := fun e c hc => hz0 e c (by omega)
         by_cases h4 : z.x true b = 0
         · obtain ⟨z', rfl⟩ := i.exists_push hb z (top z hz1 h4)
-          exact .left j y z' a (ihy hy1 (by omega))
+          exact NUCat.Once.left (i := i.functor hL hK) (x := DirCx.atom hK b) j y z' a
+            (ihy hy1 (by omega))
         · obtain ⟨y', rfl⟩ := i.exists_push hb y (top y hy1 (by omega))
-          exact .right j z y' a (ihz hz1 (by omega))
+          exact NUCat.Once.right (i := i.functor hL hK) (x := DirCx.atom hK b) j z y' a
+            (ihz hz1 (by omega))
       · -- nothing above dimension `j`: all three arrows are the same
         have h3 : K.cat.Is j y z z :=
           InfCat.is_left (a.symm.trans (hp.tgt_ge (by omega)))

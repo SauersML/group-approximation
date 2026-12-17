@@ -1,5 +1,6 @@
 import GroupApproximation.SemiSimplicial.Horns
 import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Algebra.BigOperators.GroupWithZero.Action
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic.Ring
 

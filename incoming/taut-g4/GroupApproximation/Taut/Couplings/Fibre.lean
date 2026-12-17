@@ -48,7 +48,8 @@ include h hp
 
 theorem measurePreserving_snd : MeasurePreserving Prod.snd (μ.map p ⊗ₘ κ) μ :=
   ⟨measurable_snd, by
-    rw [h.eq, Measure.map_map measurable_snd (hp.prodMk measurable_id)]
+    have hg : Measurable fun x : X => (p x, x) := hp.prodMk measurable_id
+    rw [h.eq, Measure.map_map measurable_snd hg]
     exact Measure.map_id⟩
 
 theorem ae {Q : X → Prop} (hQ : ∀ᵐ x ∂μ, Q x) : ∀ᵐ b ∂μ.map p, ∀ᵐ x ∂κ b, Q x :=
@@ -92,9 +93,10 @@ theorem ae_map_eq [MeasurableSpace.CountablyGenerated X] {t : X → X} (ht : Mea
     have e : (Prod.map id t ∘ fun x => (p x, x)) = (fun x => (p x, x)) ∘ t := by
       funext x
       exact Prod.ext (hpt x).symm rfl
+    have hg : Measurable fun x : X => (p x, x) := hp.prodMk measurable_id
     rw [Measure.compProd_map ht.measurable, h.eq,
-      Measure.map_map (measurable_id.prodMap ht.measurable) (hp.prodMk measurable_id), e,
-      ← Measure.map_map (hp.prodMk measurable_id) ht.measurable, ht.map_eq]
+      Measure.map_map (measurable_id.prodMap ht.measurable) hg, e,
+      ← Measure.map_map hg ht.measurable, ht.map_eq]
   filter_upwards [Kernel.ae_eq_of_compProd_eq h1] with b hb
   rwa [Kernel.map_apply _ ht.measurable] at hb
 
