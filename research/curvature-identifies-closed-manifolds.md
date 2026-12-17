@@ -70,7 +70,7 @@ A generic metric has them at every point if the tensors that violate them have c
 
 ## What is left
 
-*Dimension 4.* Is there, on every closed 4-manifold `M`, a metric `g` and an `e > 0` as in Conjecture 1? G3 has 20 equations for 40 unknowns there, so derivatives of the curvature tensor of higher order have to be used. And by the count G2 should fail along a surface in `M`, so near these points a small oscillation of the curvature is not excluded by the linear equations.
+*Dimension 4.* Is there, on every closed 4-manifold `M`, a metric `g` and an `e > 0` as in Conjecture 1? G3 has 20 equations for 40 unknowns there, so derivatives of the curvature tensor of higher order have to be used. And by the count G2 should fail along a surface in `M`, so near these points a small oscillation of the curvature is not excluded by the linear equations. A plan that treats these points by equations of second and third order, with two open inputs, is in `research/artifacts/drafts-1217/neighbourhoods-in-dimension-four-draft.md`; nobody but its author has read it.
 
 ## Attempts
 

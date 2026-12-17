@@ -330,7 +330,7 @@ Compared with the version I had confirmed (984b055f447e).
   invariant, and it lies in the real points of `B^r`. The smooth points of highest dimension of an invariant semialgebraic set form an
   invariant set, so it is a finite union of invariant submanifolds. The preimages in `P` have dimension at most `15 - (6-r) = 9 + r` and
   consist of orbits of dimension 10. So `Z_0` is empty and `Z_r` has dimension at most `r - 1`.
-- **How G3' is used in (a) and (b) of Proposition 7:** right as far as the algebra goes. The regularity of `F` and `h_∞` is not part of this review.
+- **How G3' is used in (a) and (b) of Proposition 7:** right as far as the algebra goes. The regularity of `F` and `h_∞`: see 5 below.
 
 ## 3. The status paragraph
 
@@ -347,6 +347,28 @@ by the reader of the analysis. The first half is true. The second half is for th
 of each factorisation on random vectors. It uses no code of `rank_large.py`, but I had read that program as a referee, so it was not written
 blind; the page should say so if it uses the result. **It has never been run.** Until it has, the sentence "one program" stays.
 
+## 5. Four steps of Section 7 (added later)
+
+Read in the main proof 5d1c22cdd17f, by hand. **All four steps are correct.** I tried to break each of them and found no gap. I did not read the rest of
+the analysis (Sections 2 to 5).
+
+1. **`F` is smooth.** The multipliers exist: with `β_ξ(Z) = β(ξ⊗Z)` and `L = (π_a*π_a + |ξ|^-2 β_ξ*β_ξ)^-1`, which exists by G2, take `m_1 = Lπ_a*` and
+   `m_2 = |ξ|^-2 Lβ_ξ*`, up to a factor `i`. `z = ∂_s u` lies in the tangent space of `A` at `u(x)`, so `Q = π_a∘(projection to this space)`, which is
+   continuous and 0 at `x_0`. From `L^p` to `L^q`: the first term is a contraction on `L^p` and on `L^q` if the support of `χ_1` is small enough for
+   both; the second term lies in both spaces; so the solution in `L^p` is the one in `L^q`. The exponents are 2, 10/3, 10, and then every `q`.
+   Hölder spaces: `Q` is Hölder continuous and `Q(x_0) = 0`, so for a smaller exponent `χ_1Q` is small in the Hölder norm too, and the
+   same argument works. Higher derivatives: the same with difference quotients.
+2. **`h_∞` and `F` are smooth.** The order of the steps is right: `u` Hölder continuous gives the metric in `C^(2,α)`, so `ω_∞` is in `C^(1,α)`, and only
+   then is the Bianchi identity differentiated. The new term with `e_a - ∂_a` has a small Lipschitz coefficient; written as a derivative
+   minus a term of lower order it is again a small operator on `L^p` and on Hölder spaces. The rest has bounded coefficients and gains one
+   derivative. All `∂_s u` have to be treated at the same time, which the text does by allowing `∂u` on the right-hand side.
+3. **`E = 0`, `X = 0` on an open set is impossible.** `Ω_∞ = dω_∞ + ω_∞∧ω_∞ = F*Ω`, and `Ω` is quadratic in `θ`, so `Ω_∞ = 0` and `u = 0` there, but 0 is not in `A`.
+   So no nonempty open set is mapped into `Z_4`, and `f^-1(M - Z_4)` is open and dense.
+4. **One sign.** On the dense set `X = 0` and `E = 1` or `-1`. `E` and `X` are continuous by step 2, so `X = 0` and `E` is 1 or -1 at every point of the ball, and the ball is
+   connected.
+
+Two half-sentences would help a reader of step 1; nothing is wrong without them: the support of `χ_1` is chosen for `p` and `q` together, and for
+`p >= 5` every `q` is reached.
 
 # Report: Review: the curvature tensor identifies closed manifolds in dimension 5. Section 7
 
