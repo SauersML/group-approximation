@@ -1,6 +1,7 @@
-import GroupApproximation.Kazhdan.SL3Certificate
 import GroupApproximation.Manuscript.SimpleKazhdanSofic.Full.A2ThomT.Blocks
 import GroupApproximation.Manuscript.SimpleKazhdanSofic.Full.A2ThomT.RelTLaurent
+import GroupApproximation.Monsters.SL3ElementaryGeneration
+import GroupApproximation.PropertyT.IntegralColumnPlaneClosure
 import GroupApproximation.PropertyT.IntegralColumnPlaneSpectralMassBound
 
 /-!
@@ -18,7 +19,8 @@ It has property (T): `hasKazhdanPropertyT_thomG0_int`. For a similar group of ma
 blocks and over `ℤ[1/p]`, this is Proposition 2.7 of Y. de Cornulier, *Finitely presentable,
 non-Hopfian groups with Kazhdan's Property (T) and infinite outer automorphism group*
 (arXiv:math/0502140v4). The proof here is another one. It assembles what this repository
-has: property (T) of `SL_3(ℤ)` (`SL3Certificate.sl3_hasKazhdanPropertyT`), the transfer from the
+has: property (T) of the elementary groups of rank at least `3` over finitely generated rings, here
+used for `ℤ` only (`hasKazhdanPropertyT_sl3_int`; the group is `SL_3(ℤ)`), the transfer from the
 pair `(ℤ³ ⋊ SL_3(ℤ), ℤ³)` to the kernel of the block map (`hasRelativePropertyT_thomG0_ker`), and
 the spectral measure of an abelian plane.
 
@@ -348,6 +350,45 @@ theorem isRelativeKazhdanPair_int :
   refine (relT_norm_map_mul6_sub_le ρ x _ _ _ _ _ _).trans (hsum.trans ?_)
   norm_num
 
+/-! ### Property (T) of `SL_3(ℤ)` -/
+
+theorem det_eq_one_of_mem_elementaryGroup {u : (Matrix (Fin 3) (Fin 3) ℤ)ˣ}
+    (hu : u ∈ elementaryGroup (Fin 3) ℤ) : (u : Matrix (Fin 3) (Fin 3) ℤ).det = 1 := by
+  have hle : elementaryGroup (Fin 3) ℤ ≤
+      (Units.map (Matrix.detMonoidHom : Matrix (Fin 3) (Fin 3) ℤ →* ℤ)).ker := by
+    rw [elementaryGroup, Subgroup.closure_le]
+    rintro _ ⟨i, j, hij, a, rfl⟩
+    exact MonoidHom.mem_ker.mpr (Units.ext (Matrix.det_transvection_of_ne i j hij a))
+  exact congrArg Units.val (MonoidHom.mem_ker.mp (hle hu))
+
+/-- Products of elementary matrices, as elements of `SL_3(ℤ)`. -/
+def elementaryToSL3 : elementaryGroup (Fin 3) ℤ →* Matrix.SpecialLinearGroup (Fin 3) ℤ where
+  toFun u := ⟨u.1.1, det_eq_one_of_mem_elementaryGroup u.2⟩
+  map_one' := Subtype.ext rfl
+  map_mul' _ _ := Subtype.ext rfl
+
+/-- Integral matrices of determinant `1` are products of elementary matrices. -/
+theorem elementaryToSL3_surjective : Function.Surjective elementaryToSL3 := by
+  refine MonoidHom.range_eq_top.mp (top_le_iff.mp ?_)
+  rw [← SL3ElementaryGeneration.closure_range_elem_eq_top, Subgroup.closure_le]
+  rintro _ ⟨k, rfl⟩
+  have h : ∃ (i j : Fin 3) (_ : i ≠ j),
+      (LiteralP13MatrixModel.elem k : Matrix (Fin 3) (Fin 3) ℤ) = Matrix.transvection i j 1 := by
+    fin_cases k
+    exacts [⟨0, 1, by decide, by decide⟩, ⟨0, 2, by decide, by decide⟩,
+      ⟨1, 0, by decide, by decide⟩, ⟨1, 2, by decide, by decide⟩,
+      ⟨2, 0, by decide, by decide⟩, ⟨2, 1, by decide, by decide⟩]
+  obtain ⟨i, j, hij, h⟩ := h
+  exact ⟨⟨elementaryUnit i j hij 1, elementaryUnit_mem i j hij 1⟩, Subtype.ext h.symm⟩
+
+/-- **Kazhdan's theorem: `SL_3(ℤ)` has property (T).** The proof goes through the theorem of
+M. Ershov and A. Jaikin-Zapirain on elementary groups (Invent. Math. 179 (2010), 303-347). -/
+theorem hasKazhdanPropertyT_sl3_int :
+    HasKazhdanPropertyT.{0, 0} (Matrix.SpecialLinearGroup (Fin 3) ℤ) :=
+  HasKazhdanPropertyT.of_surjective elementaryToSL3 elementaryToSL3_surjective
+    (IntegralColumnPlaneClosure.finitelyGeneratedRingGeneralRankElementaryPropertyT ℤ
+      ((isFinitelyGeneratedRing_iff_finiteType_int ℤ).mpr inferInstance) 3 le_rfl)
+
 /-- **The group of integral matrices with blocks `1, 3, 1` has property (T).** -/
 theorem hasKazhdanPropertyT_thomG0_int : HasKazhdanPropertyT.{0, 0} (thomG0 ℤ) := by
   have hrel : HasRelativePropertyT.{0, 0} (RelTSemi ℤ)
@@ -356,7 +397,7 @@ theorem hasKazhdanPropertyT_thomG0_int : HasKazhdanPropertyT.{0, 0} (thomG0 ℤ)
     exact ⟨Q, ε, hQ⟩
   exact hasKazhdanPropertyT_of_relative_of_surjective (thomBlockHom ℤ) thomBlockHom_surjective
     (hasRelativePropertyT_thomG0_ker (relTActionHom ℤ) (fun _ _ ↦ rfl) hrel)
-    SL3Certificate.sl3_hasKazhdanPropertyT
+    hasKazhdanPropertyT_sl3_int
 
 end
 

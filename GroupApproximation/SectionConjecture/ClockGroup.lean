@@ -22,6 +22,8 @@ to an element `κ ζ` of infinite order in the clock, and only the powers of `z`
 * The measure of Bowen and Burton on `S` is computed in `isSectionMeasure`.
 * The relation on `S` is sofic (`isSoficRelation`): the finite quotients of `P` are finite models
   of it.
+* The discrete group `E/⟨z⟩` acts freely on `S` with the same relation (`orbitRelOn_iff_smul`).
+* The group is unimodular (`isMulRightInvariant_haar`).
 * The group is not sofic if `E` is infinite and has property (T) (`not_isSofic`).
 -/
 
@@ -32,7 +34,7 @@ namespace SectionConjecture
 open MeasureTheory Set Topology Filter
 open scoped Pointwise ENNReal
 
-/-! ### Two facts on Haar measures -/
+/-! ### Three facts on Haar measures -/
 
 section Haar
 
@@ -114,6 +116,34 @@ theorem measure_coset [CompactSpace H] (N : Subgroup H) (hN : IsOpen (N : Set H)
     nsmul_eq_mul] at h3
   rw [h1 v, mul_comm]
   exact h3.symm
+
+/-- A group with a compact open set of central elements is unimodular: left and right translates of
+this set agree. -/
+theorem isMulRightInvariant_haar_of_central [LocallyCompactSpace H] [SecondCountableTopology H]
+    {K : Set H} (hKo : IsOpen K) (hKc : IsCompact K) (hKn : K.Nonempty)
+    (hcen : ∀ k ∈ K, ∀ g, k * g = g * k) : (Measure.haar : Measure H).IsMulRightInvariant := by
+  refine ⟨fun g ↦ ?_⟩
+  obtain ⟨c, hc⟩ : ∃ c : NNReal,
+      Measure.map (· * g) (Measure.haar : Measure H) = c • (Measure.haar : Measure H) :=
+    ⟨_, Measure.isMulLeftInvariant_eq_smul _ _⟩
+  have h2 : (fun x ↦ x * g) ⁻¹' K = (fun x ↦ g * x) ⁻¹' K := by
+    ext x
+    constructor
+    · intro hx
+      have h : x * g = g * x := mul_right_cancel ((hcen _ hx g).trans (mul_assoc g x g).symm)
+      have hx' : x * g ∈ K := hx
+      rwa [h] at hx'
+    · intro hx
+      have h : x * g = g * x := mul_left_cancel ((mul_assoc g x g).symm.trans (hcen _ hx g))
+      change x * g ∈ K
+      rw [h]
+      exact hx
+  have h3 : Measure.map (· * g) (Measure.haar : Measure H) K = Measure.haar K := by
+    rw [Measure.map_apply (measurable_mul_const g) hKo.measurableSet, h2, measure_preimage_mul]
+  rw [hc, Measure.smul_apply, ENNReal.smul_def, smul_eq_mul] at h3
+  have h4 : c = 1 := ENNReal.coe_eq_one.mp
+    ((ENNReal.mul_eq_right (hKo.measure_pos _ hKn).ne' hKc.measure_lt_top.ne).mp h3)
+  rw [hc, h4, one_smul]
 
 end Haar
 
@@ -260,6 +290,14 @@ theorem eq_one_of_smul_eq (g : D.G) (x : P) (h : g • x = x) : g = 1 := by
   rw [he]
   exact (QuotientGroup.eq_one_iff e).mpr h2
 
+/-- An element of the group is determined by its action on `P`. -/
+theorem snd_injective : Function.Injective ((MonoidHom.snd D.Q P).comp D.G.subtype) := by
+  rw [injective_iff_map_eq_one]
+  intro g hg
+  refine D.eq_one_of_smul_eq g 1 ?_
+  rw [smul_def, mul_one]
+  exact hg
+
 /-- The section. -/
 def S : Set P := {x | D.ρ x = 1}
 
@@ -303,6 +341,56 @@ theorem orbitRelOn_iff (x y : D.S) :
     change D.κ (D.ρ (D.j e * (x : P)))⁻¹ * D.j e * (x : P) =
       (D.κ (D.ρ (D.j e * (x : P))))⁻¹ * (D.j e * (x : P))
     rw [map_inv, mul_assoc]
+
+/-- The action of the countable group on the section, up to the clock. -/
+def transHom : E →* Equiv.Perm D.S where
+  toFun e :=
+    { toFun := fun s ↦ D.toS (D.j e * (s : P))
+      invFun := fun s ↦ D.toS (D.j e⁻¹ * (s : P))
+      left_inv := fun s ↦ by
+        change D.toS (D.j e⁻¹ * (D.toS (D.j e * (s : P)) : P)) = s
+        rw [D.toS_j_toS, ← mul_assoc, ← map_mul, inv_mul_cancel, map_one, one_mul, D.toS_coe]
+      right_inv := fun s ↦ by
+        change D.toS (D.j e * (D.toS (D.j e⁻¹ * (s : P)) : P)) = s
+        rw [D.toS_j_toS, ← mul_assoc, ← map_mul, mul_inv_cancel, map_one, one_mul, D.toS_coe] }
+  map_one' := by
+    refine Equiv.ext fun s ↦ ?_
+    change D.toS (D.j 1 * (s : P)) = s
+    rw [map_one, one_mul, D.toS_coe]
+  map_mul' e e' := by
+    refine Equiv.ext fun s ↦ ?_
+    change D.toS (D.j (e * e') * (s : P)) = D.toS (D.j e * (D.toS (D.j e' * (s : P)) : P))
+    rw [D.toS_j_toS, map_mul, mul_assoc]
+
+/-- The central element acts trivially on the section, so that the quotient `E/⟨z⟩` acts. -/
+def quotHom : D.Q →* Equiv.Perm D.S :=
+  QuotientGroup.lift (Subgroup.zpowers D.z) D.transHom fun e he ↦ by
+    obtain ⟨n, rfl⟩ := Subgroup.mem_zpowers_iff.mp he
+    refine MonoidHom.mem_ker.mpr (Equiv.ext fun s ↦ ?_)
+    change D.toS (D.j (D.z ^ n) * (s : P)) = s
+    rw [map_zpow, D.j_z, ← map_zpow, D.toS_κ_mul, D.toS_coe]
+
+instance : MulAction D.Q D.S := MulAction.compHom D.S D.quotHom
+
+theorem mk_smul (e : E) (s : D.S) : (e : D.Q) • s = D.toS (D.j e * (s : P)) := rfl
+
+/-- The action of the discrete quotient on the section is free. -/
+theorem eq_one_of_mk_smul_eq (q : D.Q) (s : D.S) (h : q • s = s) : q = 1 := by
+  obtain ⟨e, rfl⟩ := QuotientGroup.mk_surjective q
+  have h1 : D.toS (D.j e * (s : P)) = s := h
+  have h2 := D.κ_ρ_mul_toS (D.j e * (s : P))
+  rw [h1] at h2
+  exact (QuotientGroup.eq_one_iff e).mpr (D.mem_zpowers e _ (mul_right_cancel h2).symm)
+
+/-- The orbits of the discrete quotient are the classes of the relation on the section. -/
+theorem orbitRelOn_iff_smul (x y : D.S) : orbitRelOn D.G D.S x y ↔ ∃ q : D.Q, q • x = y := by
+  rw [D.orbitRelOn_iff]
+  constructor
+  · rintro ⟨e, he⟩
+    exact ⟨(e : D.Q), he⟩
+  · rintro ⟨q, hq⟩
+    obtain ⟨e, rfl⟩ := QuotientGroup.mk_surjective q
+    exact ⟨e, hq⟩
 
 end Algebra
 
@@ -394,6 +482,14 @@ def trans (e : E) : D.S ≃ₜ D.S where
   continuous_invFun := D.continuous_toS.comp (continuous_const.mul continuous_subtype_val)
 
 theorem trans_apply (e : E) (s : D.S) : D.trans e s = D.toS (D.j e * (s : P)) := rfl
+
+/-- The group with a clock is unimodular. -/
+theorem isMulRightInvariant_haar [MeasurableSpace D.G] [BorelSpace D.G] :
+    (Measure.haar : Measure D.G).IsMulRightInvariant :=
+  isMulRightInvariant_haar_of_central D.isOpen_range_clock D.isCompact_range_clock
+    ⟨1, 1, map_one _⟩ (by
+      rintro _ ⟨a, rfl⟩ g
+      exact D.clock_central a g)
 
 /-- **The group with a clock is not sofic** if `E` is infinite and has property (T). -/
 theorem not_isSofic [Infinite E] (hT : GroupApproximation.HasKazhdanPropertyT.{0, 0} E)
@@ -520,6 +616,15 @@ theorem measurePreserving_trans (e : E) :
   rw [sectionMeasure, Measure.map_smul,
     Measure.map_map (D.trans e).continuous.measurable D.continuous_toS.measurable, h1,
     ← Measure.map_map D.continuous_toS.measurable (measurable_const_mul _), map_mul_left_eq_self]
+
+/-- If `E/⟨z⟩` is residually finite, then the relation on the section is the orbit relation of a
+free action of a residually finite group: the section forgets the central extension. -/
+theorem isFreeOrbitRelation (hQ : Group.ResiduallyFinite D.Q) :
+    IsFreeOrbitRelationOfResiduallyFinite D.sectionMeasure (orbitRelOn D.G D.S) := by
+  refine ⟨D.Q, inferInstance, (QuotientGroup.mk_surjective (s := Subgroup.zpowers D.z)).countable,
+    hQ, inferInstance, D.eq_one_of_mk_smul_eq, fun q ↦ ?_, D.orbitRelOn_iff_smul⟩
+  obtain ⟨e, rfl⟩ := QuotientGroup.mk_surjective q
+  exact D.measurePreserving_trans e
 
 theorem isOpen_model (N : OpenNormalSubgroup P) :
     IsOpen ((N.toSubgroup ⊔ D.κ.range : Subgroup P) : Set P) :=

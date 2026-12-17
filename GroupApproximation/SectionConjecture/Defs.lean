@@ -1,10 +1,13 @@
 import Mathlib.Data.PEquiv
 import Mathlib.Data.Set.Card
+import Mathlib.GroupTheory.ResiduallyFinite
 import Mathlib.MeasureTheory.Constructions.Polish.Basic
 import Mathlib.MeasureTheory.Measure.Haar.Unique
+import Mathlib.NumberTheory.Padics.PadicNumbers
+import Mathlib.Topology.Algebra.Group.Matrix
 
 /-!
-# Bowen and Burton's section conjecture: the definitions and the statement
+# Two questions of Bowen and Burton: the definitions and the statements
 
 Source: L. Bowen and P. Burton, *Locally compact sofic groups*, arXiv:2106.09118v3 (Israel J. Math.
 251 (2022), 239-270). The pages given here are those of the arXiv version.
@@ -26,6 +29,13 @@ The conjecture (Problem 18, page 30), in their words:
 
 `SoficSectionConjecture` below is this sentence. Here "lcsc" is locally compact, second countable
 and Hausdorff.
+
+The other question is Problem 2, page 26: "If `G` is linear and unimodular then is `G` sofic?" The
+paper does not define "linear". Here a group is called linear if it has an injective continuous
+homomorphism to a group `GL_n(K)` over a topological field `K`; the image need not be closed.
+`LinearUnimodularSofic` below is the case `K = ℚ_p`, so a counterexample to it is one for this
+reading. Another reading asks for closed subgroups of one group `GL_n(k)` over a local field `k`;
+nothing is said about it here.
 -/
 
 namespace SectionConjecture
@@ -212,13 +222,13 @@ a map `Θ` from `[[R]]` to the bijections between subsets of `V` which
 
 Bowen and Burton do not print a definition; they refer to G. Elek and G. Lippner, *Sofic equivalence
 relations* (arXiv:0906.3619). The definition here is Definition 2.1 of L. Cordeiro, *An elementary
-approach to sofic equivalence relations* (arXiv:1608.05608v2), who takes it from N. Ozawa, without
-his condition (i), which he calls unnecessary, and with the measure divided by `ν(S)`. His `[[R]]` is
-taken modulo null sets; this makes no difference, because maps which preserve products and the trace
-preserve the distance as well (his Theorem 2.2). By the remark after his Proposition 2.4 the
-definition is equivalent to the one of L. Păunescu, *On sofic actions and equivalence relations*
-(arXiv:1002.0605), who proves that his agrees with the one of Elek and Lippner. None of this is
-proved in Lean here. -/
+approach to sofic equivalence relations* (arXiv:1608.05608v2), which is taken from N. Ozawa there,
+without condition (i), which is called unnecessary there, and with the measure divided by `ν(S)`.
+In that paper `[[R]]` is taken modulo null sets; this makes no difference, because maps which
+preserve products and the trace preserve the distance as well (Theorem 2.2 there). By the remark
+after Proposition 2.4 there, the definition is equivalent to the one of L. Păunescu, *On sofic
+actions and equivalence relations* (arXiv:1002.0605), where it is proved that this one agrees with
+the one of Elek and Lippner. None of this is proved in Lean here. -/
 def IsSoficRelation (ν : Measure S) (R : S → S → Prop) : Prop :=
   ∀ F : Finset (S ≃. S), (∀ φ ∈ F, IsPartialIsomorphism R φ) → ∀ ε : ℝ, 0 < ε →
     ∃ (V : Type) (_ : Finite V) (_ : Nonempty V) (Θ : (S ≃. S) → (V ≃. V)),
@@ -227,9 +237,27 @@ def IsSoficRelation (ν : Measure S) (R : S → S → Prop) : Prop :=
       ∀ φ ∈ F, |({v | Θ φ v = some v}.ncard : ℝ) / Nat.card V -
         (ν {x | φ x = some x}).toReal / (ν univ).toReal| ≤ ε
 
+/-- The relation `R` on `(S, ν)` is the orbit relation of a free action, which preserves `ν`, of a
+countable residually finite group. This is not a notion of Bowen and Burton; it is used to say what
+the section of the example looks like. -/
+def IsFreeOrbitRelationOfResiduallyFinite (ν : Measure S) (R : S → S → Prop) : Prop :=
+  ∃ (Γ : Type) (_ : Group Γ) (_ : Countable Γ) (_ : Group.ResiduallyFinite Γ) (_ : MulAction Γ S),
+    (∀ (γ : Γ) (x : S), γ • x = x → γ = 1) ∧
+    (∀ γ : Γ, MeasurePreserving (fun x : S ↦ γ • x) ν ν) ∧
+    ∀ x y, R x y ↔ ∃ γ : Γ, γ • x = y
+
 end Relations
 
-/-! ### The conjecture -/
+/-! ### The two statements -/
+
+/-- A positive answer to Problem 2 of arXiv:2106.09118v3 for matrices over `ℚ_p`: every unimodular
+locally compact second countable group with an injective continuous homomorphism to a group
+`GL_n(ℚ_p)` is sofic. -/
+def LinearUnimodularSofic (p : ℕ) [Fact p.Prime] : Prop :=
+  ∀ (G : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G]
+    [LocallyCompactSpace G] [SecondCountableTopology G] [MeasurableSpace G] [BorelSpace G],
+    (Measure.haar : Measure G).IsMulRightInvariant →
+    (∃ (n : ℕ) (f : G →* GL (Fin n) ℚ_[p]), Continuous f ∧ Function.Injective f) → IsSofic G
 
 /-- Bowen and Burton's conjecture in Problem 18 of arXiv:2106.09118v3: if a locally compact second
 countable group `G` has an essentially free action on a standard probability space which preserves

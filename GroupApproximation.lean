@@ -6669,6 +6669,7 @@ import GroupApproximation.SectionConjecture.Defs
 import GroupApproximation.SectionConjecture.FiniteModels
 import GroupApproximation.SectionConjecture.LocalModel
 import GroupApproximation.SectionConjecture.Main
+import GroupApproximation.SectionConjecture.MatrixGroup
 import GroupApproximation.SectionConjecture.PropertyT
 import GroupApproximation.SectionConjecture.Sanity
 import GroupApproximation.SectionConjecture.Unroll
