@@ -109,15 +109,20 @@ theorem act_clock_mem_core (hc : ∀ a x, c a * x = x * c a) {U : Set G} (hU : I
     · rw [hk x hx]
       exact h1.2.1
     · rw [hk x hx, hk _ hxy, h1.2.2.2, mul_assoc]
-  · let e : U ≃ₜ U :=
+  · have hcU' : ∀ x ∈ U, (c a)⁻¹ * x ∈ U := fun x hx ↦ by
+      rw [← map_inv, hc]
+      exact hU.mul_mem x hx a⁻¹
+    have hc1 : Continuous fun x : U ↦ c a * (x : G) :=
+      continuous_const.mul continuous_subtype_val
+    have hc2 : Continuous fun x : U ↦ (c a)⁻¹ * (x : G) :=
+      continuous_const.mul continuous_subtype_val
+    let e : U ≃ₜ U :=
       { toFun := fun x ↦ ⟨c a * x, hcU x x.2⟩
-        invFun := fun x ↦ ⟨(c a)⁻¹ * x, by
-          rw [← map_inv, hc]
-          exact hU.mul_mem x x.2 a⁻¹⟩
+        invFun := fun x ↦ ⟨(c a)⁻¹ * x, hcU' x x.2⟩
         left_inv := fun x ↦ Subtype.ext (inv_mul_cancel_left _ _)
         right_inv := fun x ↦ Subtype.ext (mul_inv_cancel_left _ _)
-        continuous_toFun := (continuous_const.mul continuous_subtype_val).subtype_mk _
-        continuous_invFun := (continuous_const.mul continuous_subtype_val).subtype_mk _ }
+        continuous_toFun := hc1.subtype_mk fun x ↦ hcU x x.2
+        continuous_invFun := hc2.subtype_mk fun x ↦ hcU' x x.2 }
     have h1 := hh.isOpenEmbedding.comp e.isOpenEmbedding
     have h2 : (fun g : U ↦ α.act (α.act p (c a)) g) = (fun g : U ↦ α.act p g) ∘ e := by
       funext x
@@ -277,7 +282,7 @@ theorem exists_cocycleModel (α : PartialRightAction G M) {vol : Measure M}
       refine hback _ (hr v.1) _ (hr w.1) _ (hWU hx) _ (hWU hy) ?_ _ ?_ (h1.trans h2.symm)
       · rw [mul_inv_rev, inv_inv, ← map_inv, hc]
         exact hU.mul_mem _ hgU _
-      · rw [mul_inv_rev, inv_inv, ← map_inv, hc b⁻¹, mul_assoc, ← mul_assoc (c a), hc a (ι g),
+      · rw [mul_inv_rev, inv_inv, ← map_inv c, hc b⁻¹, mul_assoc, ← mul_assoc (c a), hc a (ι g),
           mul_assoc, inv_mul_cancel_left, map_mul]
     have hBsub : ⋃ v, B v ⊆ (α.core U)ᶜ := by
       refine iUnion_subset fun v ↦ ?_
@@ -358,7 +363,7 @@ theorem exists_cocycleModel (α : PartialRightAction G M) {vol : Measure M}
       (h4.trans h5.symm)
     · rw [mul_inv_rev, inv_inv, ← map_inv, inv_inv, hc]
       exact hU.mul_mem _ hgU _
-    · rw [mul_inv_rev, inv_inv, ← map_inv, inv_inv, hc (κ g w), mul_assoc,
+    · rw [mul_inv_rev, inv_inv, ← map_inv c, inv_inv, hc (κ g w), mul_assoc,
         ← mul_assoc (c (κ g v)⁻¹), hc (κ g v)⁻¹ (ι g), mul_assoc, inv_mul_cancel_left, map_mul]
   · intro g hg h hh hgh v hv hv' hv''
     have hx := (hTU h hh).2

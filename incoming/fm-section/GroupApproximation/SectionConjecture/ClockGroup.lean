@@ -351,8 +351,9 @@ instance : LocallyCompactSpace D.Q :=
 instance : LocallyCompactSpace D.G :=
   D.isClosed_G.isClosedEmbedding_subtypeVal.locallyCompactSpace
 
-theorem continuous_clock : Continuous D.clock :=
-  (continuous_const.prodMk D.continuous_κ).subtype_mk _
+theorem continuous_clock : Continuous D.clock := by
+  have h : Continuous fun a ↦ ((1 : D.Q), D.κ a) := continuous_const.prodMk D.continuous_κ
+  exact h.subtype_mk fun a ↦ (D.clock a).2
 
 theorem isOpen_range_clock : IsOpen (range D.clock) := by
   have h : range D.clock = (fun g : D.G ↦ (g : D.Q × P).1) ⁻¹' {1} := ext D.mem_range_clock
@@ -368,8 +369,10 @@ instance : ContinuousSMul D.G P := by
 
 theorem isClosed_S : IsClosed D.S := isClosed_singleton.preimage D.continuous_ρ
 
-theorem continuous_toS : Continuous D.toS :=
-  ((D.continuous_κ.comp D.continuous_ρ).inv.mul continuous_id).subtype_mk _
+theorem continuous_toS : Continuous D.toS := by
+  have h : Continuous fun x ↦ (D.κ (D.ρ x))⁻¹ * x :=
+    (D.continuous_κ.comp D.continuous_ρ).inv.mul continuous_id
+  exact h.subtype_mk fun x ↦ (D.toS x).2
 
 /-- The map which an element of `E` induces on the section. -/
 def trans (e : E) : D.S ≃ₜ D.S where
