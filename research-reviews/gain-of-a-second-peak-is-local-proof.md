@@ -6,7 +6,7 @@ AI review, by hand, 17 December 2026, by an agent that had no part in the proofs
 
 Files read, as they are on main (sha256):
 
-- `gain-of-a-second-peak-is-local`: `ff9ad1bc76367073b612d21fdc307294b050173b3819fdd90f3fcdeef0278bba`
+- `gain-of-a-second-peak-is-local`: `b666af3d6ca920fc448789612d89849bee099109e42b2cc6a252e98dbaf53f2b`
 - `gain-of-a-second-peak-is-local-proof`: `ef01062fbd9e4763eba7491fa134508d41c5d9156bb9fa74cbd026622acfe669`
 
 I added one explanation to each file (what a road through the outside costs at its last vertex) and the sentence on this reading, and I put item 6 into the form of these pages from the author's separate text. The rest is the authors' text.
@@ -27,3 +27,5 @@ On the open page `two-peaks-of-a-random-labelling-are-at-linear-distance`: the c
 ## Not checked
 
 Whether these lemmas are known; the test by brute force of item 3; the simulation in attempt 12 of the open page.
+
+Later the same day bur-9-yes read item 6 in its present version, and the status on the claim page says so. Nothing else on that page has changed.

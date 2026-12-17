@@ -10,7 +10,7 @@ AI reviews, by hand, 17 December 2026, by two readers, ref-shy and ref-scribble,
 2. The second version, sha256 `901b39c29fa04b5552bb33c5f50810dddd74af0da3c77e05b7a226353a4362af`, with the changes that the reports asked for. ref-scribble's second look is about this text. So is a second look by ref-shy that is not printed here; it overlooked the gap in point 3, and the final review below corrects it.
 3. The final text, sha256 `a2babe5cfeaaa3e348b4770cb94a9b9bf7bc7024957771fe26c8e86f67964a6c`. ref-shy's final review is about this text. ref-scribble proposed most of its changes but has not read them in place.
 
-The page on main has its own front matter and opening paragraph. From the words "`D(x,r)` is the open disc" on it is the final text, unchanged.
+The page on main has its own front matter and opening paragraph. From the words "`D(x,r)` is the open disc" on it is the final text, unchanged except for one word in (D2), added later (see the note at the end).
 
 **What changed from 2 to 3.** (a) A new condition in (D2): outside the disc of radius `2η` the path does not enter the rectangle `Q` that is used in the proof of Lemma 12(b). It closes a gap: without it, it was not guaranteed that the upper and lower sides of `Q` are free. (b) In the same proof, the reason why the set `σ` is connected and meets both sides (unicoherence of `Q`). (c) The words "in the states A and B" there, and "distance at least .02 from the discs" in Lemma 12(c). (d) The references for (I1), and one sentence on the plane and the sphere at (P2). (e) The opening lines and item 6 of Section 10. An earlier version of this review file said that none of these changes was needed for the proof; for (a) that was wrong.
 
@@ -283,3 +283,7 @@ The proofs inside the cited papers; Whyburn's book; Burdzy's paper beyond its ab
 ## Note added on 17 December 2026, after the verdict
 
 The source remark in change 4 was reworded: its first version repeated a statement about the literature that I had seen in search excerpts only. Local file paths were removed. The verdict and the list of changes are the same. The reading of draft 2 is in second-look.md.
+
+# Note, 17 December 2026, later
+
+While reading a shorter version of the proof, ref-scribble found that one clause of (D2) could be misread: that the four pieces stay out of the rectangle is meant outside the disc of radius `2η` only. Read for the inside of the disc too, it would exclude some of the entrance points `x` that (D3) allows, those at an angle of more than about 26 degrees from the left; the others are enough for the proof. The word "there" was added. The proof is right with both readings, as ref-scribble writes.

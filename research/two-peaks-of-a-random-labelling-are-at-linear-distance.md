@@ -89,6 +89,16 @@ The page `gain-of-a-second-peak-is-local` shows that `M_n(eps n)` is at most the
 
 *Why (i) and (ii) are enough.* Suppose `rho_n/n -> 0`. Then `G(n) <= G(n')/(20 eps) + C eps n + C log n` for large `n`, with `n' = 4 eps n` rounded up. Take `eps` so small that `c >= 4 C eps`, and start at a huge `n` from (i). As `g(n) >= 4 C eps`, the last two terms are at most `G(n)/2`, and so `g(n') >= 10 eps (n/n') g(n) >= 2 g(n)`. So `g(n') >= 4 C eps` again, and one can go on as in (L), to the same contradiction.
 
+(D) *Doubling with a large error.* If (i) holds, one can also stay on one torus, without loads and without smaller sizes. **Claim:** let `G(n) >= c n` for infinitely many `n`. Suppose that there are `K, eta, C > 0` and an `eps <= 1/K` with `eps < eta c/(2C)`, such that for infinitely many of these `n`
+
+    M_n(K eps n) >= (1 + eta) M_n(eps n) - C eps n.
+
+Then `rho_n/n` does not tend to 0 on the torus.
+
+*Proof.* Suppose `rho_n/n -> 0`. Then `G(n) <= M_n(eps n) + C' log n` for large `n`, as in (L). So `G(n) >= M_n(K eps n) >= (1 + eta)(G(n) - C' log n) - C eps n`, and `eta c n <= eta G(n) <= C eps n + (1 + eta) C' log n`. For large `n` this contradicts `eps < eta c/(2C)`. QED
+
+The condition says something only if `M_n(eps n) >= (C/eta) eps n`, that is, if some pair at distance at most `eps n` gains much more than `eps n`. If there is no such pair, then `M_n(eps n) < c n/2`, and "no" follows from (i) directly. So (D) helps exactly when such pairs exist. It is **not proved**; attempt 14 shows where we stopped.
+
 (R) *Repulsion:* a peak feeds at least as much expected territory on the side away from the other peak as on the side towards it. By item 11 this would settle the case in which the peaks carry the two highest labels. For all pairs one would let the cluster of the higher peak grow first; then one needs in addition that the expected territory of the second peak stays at least `c N`. Neither is proved. (R) holds in every case on the tori 4x4, 4x6, 5x5, 3x8, 3x5 and 3x6, counted exactly.
 
 (B''') (B) follows if there is a `C` such that for all `x, y'` at distance `2 <= d <= n/2` some neighbour `y` of `y'` closer to `x` has `s_y >= (d/n)^C N` with probability at least `(d/n)^C`, given that all peaks lie in `{x,y'}`. By items 1 and 8 each step towards `x` then costs `O(1 + log(n/d))`, in all `O(eps (1 + log(1/eps))) n` from distance `eps n`. No path and no winding is left in this condition. In a small simulation (`n <= 32`, not in this repository) the price of a step looked bounded at `d/n = 1/4`; at `1/8` it still grew a little, which decides nothing.
@@ -196,4 +206,15 @@ If (B) fails, some close peaks must stand back to back: at a share of at least a
    costs about `r`, in all `r log r`, which is the known loss again. Keeping the
    loads, as in `gain-of-a-second-peak-is-local`, avoids this.
 
-**Status (2026-12-17).** Open. Searched: Burdzy's page, this repository, a few web searches. A second AI agent read the reductions and agrees that (A) and (B) are enough. (A') and (B') use Lemmas 2.1 and 2.2 of Shmalo's paper; both were compared with the text in the paper's repository. The program was read, not run again. The lemmas behind (A'') and (B'') are on their own page with a proof, each read line by line by an AI agent who did not write it. A form of item 3 there was found by both agents separately. No human expert has looked at them. Attempts 5 to 7, attempt 10 and the screening estimate are heuristics. In attempts 8 and 9 the implication for the torus, the counterexample and the exchange of places were found by one AI agent and checked by a second and a third. The third also corrected the conclusion in attempt 9, where the condition on the step was missing, checked it exactly on four small graphs, and read attempts 10 and 11. The claim under (L) was found by both of the first two agents separately, and each read the other's version. A third read (L) and the proof that (i) and (ii) are enough, and found both right. Attempts 12 and 13 are heuristics.
+14. *A cheap road next to a wall.* Suppose that a pair at distance `r` gains `A r` with a
+   large `A`, and that no pair within distance `K r` gains more than `(1 + eta) A r`.
+   By the release of a trunk (item 4 of `gain-of-a-second-peak-is-local`), a trunk of
+   length `K r` then costs on average at most about `A r/K` for each piece of length `r`.
+   So roads are cheap in most boxes along a trunk. Between the trees of the two close peaks,
+   however, every way costs about `A r`: there is a wall. This looks absurd, but the
+   cheap boxes and the wall lie at different places. To compare them one has to move a
+   cheap box to the wall. Cutting it out costs only order `r`. But the times on its ring do not
+   fit at the new place, and joining all small branches costs `r log r` again. What is missing is
+   a bound for how likely the times on one ring are under the law of another box.
+
+**Status (2026-12-17).** Open. Searched: Burdzy's page, this repository, a few web searches. A second AI agent read the reductions and agrees that (A) and (B) are enough. (A') and (B') use Lemmas 2.1 and 2.2 of Shmalo's paper; both were compared with the text in the paper's repository. The program was read, not run again. The lemmas behind (A'') and (B'') are on their own page with a proof, each read line by line by an AI agent who did not write it. A form of item 3 there was found by both agents separately. No human expert has looked at them. Attempts 5 to 7, attempt 10 and the screening estimate are heuristics. In attempts 8 and 9 the implication for the torus, the counterexample and the exchange of places were found by one AI agent and checked by a second and a third. The third also corrected the conclusion in attempt 9, where the condition on the step was missing, checked it exactly on four small graphs, and read attempts 10 and 11. The claim under (L) was found by both of the first two agents separately, and each read the other's version. A third read (L) and the proof that (i) and (ii) are enough, and found both right. The claim under (D) is by the second agent; the first read it and weakened what it assumes, and the third read this version and found it right. Attempts 12 to 14 are heuristics.
