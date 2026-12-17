@@ -9,7 +9,7 @@ distinct_from:
   left-orderable-groups-with-a-law-are-locally-indicable: that is the theorem on laws, which is used here only when F/R satisfies a law and is neither periodic nor amenable
 ---
 
-*16 December 2026. Written by one AI agent. Two other agents have read the proof line by line and found it correct. The proposition on periodic groups, and the changes that go with it, came from the second of them; the author has checked them.*
+*16 December 2026. Written by one AI agent. Two other agents have read the proof line by line and found it correct. The proof of the proposition on periodic groups came from the second of them; the author has checked it. The proposition itself is a case of a known theorem, see there.*
 
 `F` is a free group of any rank, `R` a normal subgroup, `G = F/R`, and `R' = [R,R]`. The group `F/R'` is torsion-free (Higman). A group is *locally indicable* if every finitely generated subgroup other than 1 maps onto `Z`. A group `P` is *perfect* if `P = [P,P]`.
 
@@ -91,6 +91,8 @@ A question close to this page: V. Bludov, A. Glass, V. Kopytov and N. Medvedev, 
 *`F/R` periodic.* Here we use:
 
 **Proposition.** *Let `P` be a finitely generated group that acts on the line by orientation-preserving homeomorphisms, without a common fixed point. Let `A` be an abelian subgroup such that every `x` in `P` has a power `x^k`, `k >= 1`, in `A`. Then `P` maps onto `Z`.*
+
+This is a case of a known theorem. P. Longobardi, M. Maj and A. H. Rhemtulla, *When is a right orderable group locally indicable?*, Proc. Amer. Math. Soc. 128 (2000), 637-641: a radical-by-periodic group is right-orderable if and only if it is locally indicable. (We know it from its abstract.) If `F/R` is periodic, `F/R'` is abelian by periodic, so their theorem applies to it directly. We give a short proof.
 
 *Proof.* Call `x` in `P` *quiet* if its set of fixed points `Fix(x)` is not bounded above.
 

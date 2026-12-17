@@ -40,7 +40,7 @@ So a non-amenable residually finite group with a law cannot exist without a non-
 - **Simple groups.** G. A. Jones, *Varieties and simple groups*, J. Austral. Math. Soc. 17 (1974): a law holds in only finitely many finite nonabelian simple groups, up to isomorphism.
 - **Orders.** If `F` is free of finite rank and `F/R` is finite and soluble, then `F/[R',R']` with `R' = [R,R]` has a two-sided order: Theorem 1 of [ordered-group-with-a-law-not-virtually-soluble](ordered-group-with-a-law-not-virtually-soluble.md).
 
-*A warning.* A bound for the Fitting height of a finite soluble group in terms of a law would reduce statement 2 further, to finite nilpotent groups. Such a bound was announced (arXiv:2304.04466), but the paper is withdrawn because of a gap. We do not use it.
+*Not used.* A bound for the Fitting height of a finite soluble group in terms of a law would reduce statement 2 further, to finite nilpotent groups. A preprint with such a bound (arXiv:2304.04466) was withdrawn by its authors, so we do not use it.
 
 ## Proof
 
