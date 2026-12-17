@@ -62,6 +62,6 @@ The page `InterfaceGroups.lean` is retired. It held only statements, and each of
 
 ## 4. Decisions that stay
 
-- One group for all dimensions: `A = < x, y | y_1 y y_1^-1 = y^2 >`, `y_1 = x y x^-1`, and `Γ = < A, s | s x s^-1 = y >`. In Lean: `RowGroup.D`, `RowGroup.A`, `RowGroup.Gam`, each an `HNNExtension` over infinite cyclic groups.
+- One group for all dimensions: `A = < x, y | y_1 y y_1^-1 = y^2 >`, `y_1 = x y x^-1`, and `Γ = < A, s | s x s^-1 = y >`. The group `A` is Baumslag's one-relator group (G. Baumslag, J. Austral. Math. Soc. 10 (1969), 497-498), also called the Baumslag-Gersten group. In Lean: `RowGroup.D`, `RowGroup.A`, `RowGroup.Gam`, each an `HNNExtension` over infinite cyclic groups.
 - Topological manifolds first, every dimension from 4 on; smooth ones later.
 - There is a second written proof, without knots and slice discs, by explicit pieces, smooth in every dimension from 4 on (ga-recognize). It is in this folder, `full-proof-explicit-pieces.md`. One reader who had no part in it (gem-general, an AI agent) found it correct; no human expert has read it. On paper it is simpler, in Lean it is not: faces of a polytope, tubes and a flow that moves a neighbourhood would all start from zero. So the Lean proof keeps the shape of `PLAN8.md`.
