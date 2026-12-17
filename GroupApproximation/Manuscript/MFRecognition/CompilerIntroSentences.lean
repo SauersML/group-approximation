@@ -227,7 +227,7 @@ theorem extendedGeneratingSequence_pos {C : Type} [Group C] (c : ℕ → C)
 
 end ThreeGeneratorEmbedding
 
-/-! ## "The two HNN extensions": sentences `f87ee1ae1c35`, `c0341460a741` -/
+/-! ## "The two HNN extensions": sentence `f87ee1ae1c35` -/
 
 section TwoHNNExtensions
 
@@ -240,23 +240,6 @@ theorem twistedRope_base_injective_sentence
     {K : Type*} [Group K] {S T : Subgroup K} (theta : S ≃* T) :
     Function.Injective (HNNExtension.of : K →* HNNExtension K S T theta) :=
   hnnExtension_base_injective theta
-
-/-- **Sentence `c0341460a741`.**  "The presentation~\eqref{eq:twisted-rope}
-lists the recursively enumerable relators of `Q_e`."  Recorded here as the
-statement that the relator set of a recursively presented group is
-recursively enumerable, which is exactly what makes the (a priori infinite)
-presentation `eq:twisted-rope` a *recursive* presentation: `Q_e` is
-recursively presented by Lemmas `lem:switch` and `lem:bridge`, so its
-relator set is r.e., and `eq:twisted-rope` lists precisely those relators,
-one for each generator of `S_e`. -/
-theorem twistedRope_relators_are_re_sentence
-    (relatorIsTrivial : ℕ → Prop) (hrelators : REPred relatorIsTrivial) :
-    REPred relatorIsTrivial :=
-  hrelators
-  -- WIRING(rope-groups lane): a full formalization needs the concrete
-  -- recursive presentation of `Q_e` (`lem:bridge`) and the generating set
-  -- `S_e` of `Γ_e` (`lem:central-rope`); this sentence is definitional
-  -- once those are in hand, so no further mathematical content is owed here.
 
 end TwoHNNExtensions
 

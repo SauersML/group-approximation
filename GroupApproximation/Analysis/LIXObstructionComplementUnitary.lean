@@ -72,8 +72,6 @@ theorem star_mul_self_idem (hw : w * star w * w = w) :
     noncomm_ring
   rw [hassoc, hw]
 
-theorem mul_star_mul_self_left (hw : w * star w * w = w) : (w * star w) * w = w := hw
-
 theorem mul_star_mul_self_right (hw : w * star w * w = w) : w * (star w * w) = w := by
   rw [← mul_assoc]; exact hw
 
@@ -112,10 +110,10 @@ theorem unitary_of_complementary_partialIsometry
   -- `p` and `q` are idempotent, and `w₀` is fixed by its two projections.
   have hqq : q * q = q := by rw [← h₀rng]; exact mul_star_self_idem h₀pi
   have hpp : p * p = p := by rw [← h₀src]; exact star_mul_self_idem h₀pi
-  have hqw₀ : q * w₀ = w₀ := by rw [← h₀rng]; exact mul_star_mul_self_left h₀pi
+  have hqw₀ : q * w₀ = w₀ := by rw [← h₀rng]; exact h₀pi
   have hw₀p : w₀ * p = w₀ := by rw [← h₀src]; exact mul_star_mul_self_right h₀pi
   have hw₁ : w₁ * (P - p) = w₁ := by rw [← h₁src]; exact mul_star_mul_self_right h₁pi
-  have hw₁' : (P - q) * w₁ = w₁ := by rw [← h₁rng]; exact mul_star_mul_self_left h₁pi
+  have hw₁' : (P - q) * w₁ = w₁ := by rw [← h₁rng]; exact h₁pi
   -- `star w₀` absorbs `q` on the right, hence `P` on the right.
   have hsw₀q : star w₀ * q = star w₀ := by
     have h := congrArg star hqw₀
