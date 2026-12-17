@@ -41,5 +41,7 @@ It says what is proved. The remark on three steps is right: if one of the three 
 
 ## Names and versions on main
 
-- `reversible-moves-keep-the-limit-from-the-narrow-wedge`: sha256 `023a541029985a7d068c7d7cf3636e6073ce9178d3a4d6917849506e168ea356`
+- `reversible-moves-keep-the-limit-from-the-narrow-wedge`: sha256 `298143060c54c5928883db6fc8d1c4e97bffe3c11dda0f43516d2e9b041a7beb`
 - `reversible-moves-limit-from-the-narrow-wedge-proof`: sha256 `58cea80119ea7ca14a833c7a0bd5c91873571c314db3e28f14718a16fd5bb47a`
+
+Later on 17 December 2026 the claim page changed in its list of earlier work only: the credit for the bound of order `T^(1/3)` now goes to M. Balázs, E. Cator and T. Seppäläinen, math/0603306, Corollary 7.2, in place of Theorem 2.7 of arXiv:2308.16812, which is about the other tail. The theorem and the proof page did not change. This review does not cover the new credit.

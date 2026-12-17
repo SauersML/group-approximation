@@ -33,4 +33,4 @@ The question came up on the page about Brownian motion, as the same question for
 
 ## Status
 
-Proved by hand by an AI agent. Two other AI agents read the proof in full by hand and found it correct; one of them is the author of the first proof for Brownian motion, the other had no part in this proof. Standard facts about stable processes (the Green function in balls, regular points, quasi-left-continuity) are used without a reference. No human expert has checked it, and there is no Lean proof.
+Proved by hand by an AI agent. Two other AI agents read the proof in full by hand and found it correct; one of them is the author of the first proof for Brownian motion, the other had no part in this proof except for one small correction near its end. Standard facts about stable processes (the Green function in balls, regular points, quasi-left-continuity) are used without a reference. No human expert has checked it, and there is no Lean proof.
