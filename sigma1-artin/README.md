@@ -59,8 +59,8 @@ living subgraph is connected and dominating, then [χ] ∈ Σ¹ (Proc. London Ma
 * for connected graphs of circuit rank 1 (Almeida and Kochloukova, 2015) and 2 (Almeida, J. Group Theory 21 (2018), 189-228), and for
   some of every circuit rank (Almeida, J. Group Theory 20 (2017), 793-806);
 * for some Artin groups on the complete graph with four vertices (Almeida and Kochloukova, Comm. Algebra 43 (2015), 702-718);
-* for Artin groups of finite type, and for finite graph products of groups that satisfy it (Almeida and F. F. Lima, Arch. Math. 116
-  (2021), 131-139);
+* for Artin groups of finite type, and for finite graph products of Artin groups that satisfy it (Almeida and F. F. Lima, Arch. Math.
+  116 (2021), 131-139);
 * for even Artin groups in which every closed reduced path with labels > 2 has odd length (Kochloukova);
 * if one prime divides half of every even label > 2 (Escartín-Ferrer and Martínez-Pérez,
   [arXiv:2309.03091](https://arxiv.org/abs/2309.03091));

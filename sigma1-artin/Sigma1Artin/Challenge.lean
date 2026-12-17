@@ -20,10 +20,12 @@ Verbatim, with the formulas typed in Unicode:
 > that `Liv^χ` is dominating if every dead vertex `v ∈ V(Γ)` is adjacent to some living vertex
 > `w ∈ V(Γ)`, i.e. a vertex `w` such that `χ(w) ≠ 0`.
 >
+> [...]
+>
 > Conjecture 1.1. Let `A_Γ` be an Artin group, then:
 > `Σ¹(A_Γ) = {[χ] ∈ S(A_Γ) | Liv^χ is connected and dominant}`.
 
-The theorem `not_sigma1Conjecture` below says that this is not true for all Artin groups.
+The theorem `not_sigma1Conjecture` below says that this fails for some Artin group.
 
 The theorem `sigma1_ne_conjecturedSigma1` names counterexamples: the complete graph on four vertices
 `v, s, u, w` with the labels `2` for `{v, s}` and `{u, w}`, `2 * q` for `{s, u}`, and `4` for the

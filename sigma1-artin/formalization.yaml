@@ -216,7 +216,9 @@ status:
   scope: >-
     Sigma1Artin/Challenge.lean states that the Σ¹-conjecture for Artin groups is false, and that for every odd q ≥ 3 the
     group named there is a counterexample; Sigma1Artin/Solution.lean proves both, with nothing assumed. The higher
-    invariants Σⁿ are not defined, and nothing is said about which other Artin groups satisfy the conjecture.
+    invariants Σⁿ are not defined, and nothing is said about which other Artin groups satisfy the conjecture. All files were
+    built and checked with Lean 4.37.0 in commit c4ca1166a, run 49953495784 of GitHub Actions; after it only comments and
+    texts were changed.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -252,7 +254,8 @@ review:
   status: agent-reviewed
   notes: >-
     A separate AI agent, who had not written them, compared the definitions and the conjecture with the TeX source of
-    arXiv:2501.08692v3 and with arXiv:2009.14269v1 and found that they agree. Another AI agent, given only the statement on
+    arXiv:2501.08692v3 and with arXiv:2009.14269v1 and found that they agree; the same agent read the Challenge and the
+    statements of the tests. Another AI agent, given only the statement on
     the kernel and its written proof, checked that proof line by line and found no gap. No human expert has reviewed this
     work.
 
@@ -262,19 +265,19 @@ alignment:
     - source: Escartín-Ferrer, arXiv:2501.08692v3, Conjecture 1.1
       lean: Sigma1Artin.not_sigma1Conjecture
       module: Sigma1Artin.Challenge
-      status: proof written, not yet compiled
+      status: proved
       note: >-
         Sigma1Conjecture is the printed equality of sets for all finite labelled graphs; the theorem is its negation.
     - source: Kochloukova, arXiv:2009.14269v1, Section 7, example 1 (p. 13), and its generalisation to odd q
       lean: Sigma1Artin.sigma1_ne_conjecturedSigma1
       module: Sigma1Artin.Challenge
-      status: proof written, not yet compiled
+      status: proved
       note: >-
         The paper gives the group for q = 3 and leaves open whether the kernel of the character is finitely generated. The
         groups for the other odd q are not in the paper.
 
 acknowledgements: >-
-  The example and the question are Dessislava H. Kochloukova's; so are the first part of the answer,
+  The example and the question are Dessislava H. Kochloukova's; so is the first part of the answer,
   for the largest metabelian quotient, where she observed that the obstruction disappears. That it is not enough that the
   halves 2 and 3 have no common divisor is shown by an example of Marcos Escartín-Ferrer and Conchita Martínez-Pérez. The
   conjecture is due to Kisnney Almeida and Dessislava H. Kochloukova and was inspired by results of John Meier, Holger
