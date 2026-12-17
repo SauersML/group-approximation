@@ -3,9 +3,9 @@ import GroupApproximation.Aspherical.ReflectionManifold
 /-!
 # A reflected space is path connected
 
-`Reflected.pathConnectedSpace`: a reflected space is path connected if the space is, and no mirror is
-empty.  Two points over the same point `x` are joined if they differ only at mirrors through `x`; so a
-path can change the sign that belongs to a mirror at a point of this mirror.
+`Reflected.pathConnectedSpace`: a reflected space is path connected if the space is, there are finitely
+many mirrors, and no mirror is empty.  Two points over the same point `x` are joined if they differ only
+at mirrors through `x`; so a path can change the sign that belongs to a mirror at a point of this mirror.
 -/
 
 namespace GroupApproximation.Aspherical
@@ -48,7 +48,7 @@ theorem Reflected.joined_over {x : W} {a b : J → ℝ} (ha : (x, a) ∈ Reflect
     show (1 - (1 : ℝ)) * a j + (1 : ℝ) * b j = b j
     ring
 
-/-- In one of the copies of `W` all points are joined. -/
+/-- In one of the copies of `W` all points are joined, if `W` is path connected. -/
 theorem Reflected.joined_along [PathConnectedSpace W] {a : J → ℝ} (ha : ∀ j, abs (a j) = 1) (x y : W) :
     Joined (⟨(x, a), fun j ↦ Or.inr (ha j)⟩ : Reflected F)
       (⟨(y, a), fun j ↦ Or.inr (ha j)⟩ : Reflected F) := by
@@ -56,7 +56,8 @@ theorem Reflected.joined_along [PathConnectedSpace W] {a : J → ℝ} (ha : ∀ 
     (continuous_id.prodMk continuous_const).subtype_mk _
   exact ⟨(PathConnectedSpace.somePath x y).map h⟩
 
-/-- **The reflected space is path connected** if the space is, and no mirror is empty. -/
+/-- **The reflected space is path connected** if the space is, there are finitely many mirrors, and no
+mirror is empty. -/
 theorem Reflected.pathConnectedSpace [PathConnectedSpace W] [Finite J] (hF : ∀ j, (F j).Nonempty) :
     PathConnectedSpace (Reflected F) := by
   classical

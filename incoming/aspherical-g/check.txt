@@ -1,4 +1,4 @@
-# aspherical-g, 2026-12-17 03:09: A conical neighbourhood of a flat subcomplex, top homology of W reflected and of the space after an exchange, and a finite graph with a row of groups
+# aspherical-g, 2026-12-17 03:17: A conical neighbourhood of a flat subcomplex, top homology of W reflected and of the space after an exchange, and a finite graph with a row of groups
 GroupApproximation.Aspherical.ConeSlide GroupApproximation.Aspherical.Sphere.exists_slide_cone GroupApproximation.Aspherical.Sphere.sectionHomeo
 GroupApproximation.Aspherical.ConeEmbed GroupApproximation.Aspherical.Sphere.exists_conical_nbhd
 GroupApproximation.Aspherical.ReflectedConnected GroupApproximation.Aspherical.Reflected.pathConnectedSpace

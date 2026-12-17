@@ -4,13 +4,15 @@ import GroupApproximation.Aspherical.Conical
 /-!
 # The complex of a flat subgraph has a conical neighbourhood in `W`
 
-Let `V₁` be a set of vertices such that the integers of all edges in `V₁` are zero.  Then the copy of
-the complex of `V₁` lies in `W`, and it is the core of a conical open subset of `W`
-(`Sphere.exists_conical_nbhd`).
+Let `V₁` be a nonempty set of vertices such that the integers of all edges in `V₁` are zero.  Let `φ` be a
+linear function on the space of the fan with opposite values `c y > 0` and `- c y` on the two rays of each
+pair in `V₁`.  Then the copy of the complex of `V₁` lies in `W`, and it is the core of a conical open
+subset of `W` (`Sphere.exists_conical_nbhd`).
 
-The conical space is `S.CoreNbhd V₁ φ`, of `FanCone.lean`.  By `FanChart.lean` it is also an open piece
-of a sphere.  So a neighbourhood of the complex in `W` can be taken out, and something else can be put
-in its place (`Conical.lean`).
+The conical space is `S.CoreNbhd V₁ φ`, of `FanCone.lean`.  By `CoreCircle.lean` it is also an open piece
+of the product of the circle and a sphere, if a second linear function, independent of `φ`, has opposite
+values on these pairs too.  Then a neighbourhood of the complex in `W` can be taken out, and something
+else can be put in its place (`Conical.lean`).
 
 The proof slides twice: from the section of the cone to `Theta` (`ConeSlide.lean`), and from the zero
 set of `φ` in `Theta` to `W` (`WSlide.lean`).
@@ -64,7 +66,9 @@ theorem section_coreMap
 
 variable [Fintype I] {Γ : Type} [Group Γ] (γ : Voltage G Γ) (l : Γ →* Multiplicative ℤ)
 
-/-- **The conical neighbourhood of the complex in `W`.** -/
+/-- **The conical neighbourhood of the complex in `W`.**  The set `V₁` is not empty, the integers of all
+edges in `V₁` are zero, and `φ` has opposite values `c y > 0` and `- c y` on the two rays of each pair in
+`V₁`. -/
 theorem exists_conical_nbhd {c : V → ℝ} (hne : V₁.Nonempty)
     (hl : ∀ y ∈ V₁, ∀ z ∈ V₁, G.Adj y z → γ.zeta l y z = 0)
     (hφ : ∀ y ∈ V₁, 0 < c y ∧ φ (S.w (S.ι (y, true))) = c y ∧ φ (S.w (S.ι (y, false))) = -c y)

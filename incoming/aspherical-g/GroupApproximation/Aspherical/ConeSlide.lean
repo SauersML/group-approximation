@@ -9,7 +9,8 @@ complex of `V₁` every flow line meets `Theta` once: the smallest number `‖om
 It also meets the section `‖corePart x‖ = 3/8` once.  So the lemma on sliding applies again
 (`Sphere.exists_slide_cone`), inside the zero set of a linear function `φ`.
 
-This section is the conical space `S.CoreNbhd V₁ φ`, up to scaling (`Sphere.sectionHomeo`).
+If `φ` has opposite values on the two rays of each pair in `V₁`, then this section is the conical space
+`S.CoreNbhd V₁ φ`, up to scaling (`Sphere.sectionHomeo`).
 -/
 
 namespace GroupApproximation.Aspherical
@@ -376,7 +377,8 @@ theorem sum_corePart_pos {x : S.U → ℝ} (hx : x ∈ S.kerCone φ) (h : ‖S.c
   rw [h2, norm_zero] at h
   norm_num at h
 
-/-- **The conical space is the section `‖corePart x‖ = 3/8` of the cone.** -/
+/-- **The conical space is the section `‖corePart x‖ = 3/8` of the cone**, if `φ` has opposite values on
+the two rays of each pair in `V₁`. -/
 def sectionHomeo (hφ : ∀ y ∈ V₁, φ (S.w (S.ι (y, true))) + φ (S.w (S.ι (y, false))) = 0) :
     S.CoreNbhd V₁ φ ≃ₜ {x : S.U → ℝ | x ∈ S.kerCone φ ∧ ‖S.corePart V₁ x‖ = 3 / 8} where
   toFun x := ⟨(3 / 8 / ‖S.corePart V₁ x.1‖) • x.1,

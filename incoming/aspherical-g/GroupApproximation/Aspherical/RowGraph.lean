@@ -9,7 +9,7 @@ import GroupApproximation.Aspherical.Realized
 (`Voltage.IsSub`).
 
 * `grow_isUniversal`, `grow_isSub`: one step of the tower of `Loops.lean` gives both, for
-  `⟨Γ, t | t * b = a * t⟩` and the subgroup `Γ`.
+  `⟨Γ, t | t * b = a * t⟩` and the subgroup `Γ`, where `a` and `b` have infinite order.
 * `IsRealized.exists_sub`: so if `Γ` is realized by a finite aspherical graph, then the HNN
   extension over infinite cyclic subgroups is realized together with its subgroup `Γ`.
 * `RowA = ⟨x, y | y₁ * y * y₁⁻¹ = y ^ 2⟩` with `y₁ = x * y * x⁻¹`, and
@@ -68,7 +68,8 @@ theorem grow_isSub (h : γ.IsUniversal) : (growVoltage l l' hb ha).IsSub
 
 end Step
 
-/-- **An HNN extension of a realized group is realized, together with the group itself.** -/
+/-- **An HNN extension over infinite cyclic subgroups of a realized group is realized, together with
+the group itself.** -/
 theorem IsRealized.exists_sub {Γ : Type} [Group Γ] (h : IsRealized Γ) {a b : Γ}
     (hb : Function.Injective (zpowersHom Γ b)) (ha : Function.Injective (zpowersHom Γ a)) :
     ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V) (_ : Nonempty V) (G : SimpleGraph V)

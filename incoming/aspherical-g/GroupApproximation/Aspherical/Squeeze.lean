@@ -6,7 +6,8 @@ import GroupApproximation.Aspherical.ReflectedBall
 The mirror of a cell `r` consists of the points of the boundary at which the weight of `r` is the largest
 one.  Let `U r` be the larger open set of the points at which the weight of `r` is nearly the largest one.
 There is a map `q` of the boundary to itself, homotopic to the identity, that takes each `U r` into the
-mirror of `r` (`HalfCube.exists_squeeze`, `Sphere.exists_squeeze`).
+mirror of `r` (`HalfCube.exists_squeeze`, and `Sphere.exists_squeeze` for the ball of a complete fan whose
+graph has at least one vertex).
 
 The map cuts all weights off a little below the largest one and divides them by their sum.  Then all
 weights that were nearly the largest are equal and the largest.  The point moves to the new weights by

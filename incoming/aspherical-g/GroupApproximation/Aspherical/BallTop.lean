@@ -6,8 +6,8 @@ import GroupApproximation.ManifoldDegree.TopReflected
 # The reflected ball has top homology
 
 `Sphere.not_isZero_ballReflected`: let the ball of a complete fan in `ℝ^(k+1)`, `k ≥ 1`, be reflected in
-its mirrors.  The result is a closed connected manifold of dimension `k + 1`, and `H_{k+1}` of it is not
-zero.  Nothing is assumed, and no orientation is defined.
+its mirrors, where the graph of the fan has at least one vertex.  The result is a closed connected manifold
+of dimension `k + 1`, and `H_{k+1}` of it is not zero.  No orientation is defined.
 
 This is `ManifoldDegree.not_isZero_reflected`, applied to the ball and its middle point `0`.  Its
 hypotheses hold for these reasons: the ball is contractible; the ball without `0` can be pushed into the

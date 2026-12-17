@@ -7,7 +7,7 @@ import GroupApproximation.Aspherical.WCorner
 # The ball, reflected in its mirrors, is a closed connected manifold
 
 Let `Ball` be the set of the points `x` of the space of a complete fan in `ℝ^I` with `‖x‖ ≤ 1`.  Its
-mirrors lie in the boundary `‖x‖ = 1`.
+mirrors lie in the boundary `‖x‖ = 1`.  The graph `G` of the fan has at least one vertex.
 
 * `Sphere.cornerAt_Ball`: at every point the ball is a corner of `ℝ^I`, and the walls are its mirrors.
 * `Sphere.compactSpace_ballReflected`, `Sphere.pathConnectedSpace_ballReflected`,

@@ -7,12 +7,19 @@ import GroupApproximation.ManifoldDegree.TopCut
 /-!
 # Top homology is kept by the exchange of a piece that meets no mirror
 
-Let `W` be a space with mirrors, and exchange a conical piece `O` that meets no mirror, by the flip
-(`Conical.lean`, `MirrorExchange.lean`).  Reflect both `W` and the new space in their mirrors.
+Let `W` be a space with finitely many mirrors, the zeros of the functions `m j`.  Let the conical space `O`
+be an open piece of `W` and also an open piece of a space `M`.  Take the core of `O` out of `W`, and glue
+in the complement of the core in `M`, by the flip (`Conical.lean`, `MirrorExchange.lean`).  Reflect both
+`W` and the new space in their mirrors.
 
-`IsConical.not_isZero_exchange`: suppose that `W` is compact and path connected, that no mirror is empty,
-that `W` reflected is a manifold of dimension `k + 1 ≥ 2` with `H_{k+1} ≠ 0`, and that the piece that
-comes in has `H_k = 0`.  Then the new space reflected has `H_{k+1} ≠ 0` too.
+`IsConical.not_isZero_exchange`: suppose that
+* `W` is compact, Hausdorff and path connected, and `M` is Hausdorff;
+* no mirror is empty, and all `m j` are at least some `ε > 0` on `O`, so `O` meets no mirror;
+* the core is not empty, and `O` is not all of `W`;
+* `W` reflected is a manifold of dimension `k + 1 ≥ 2` with `H_{k+1} ≠ 0`;
+* the complement of the core in `M` has `H_k = 0`.
+
+Then the new space reflected has `H_{k+1} ≠ 0` too.
 
 Outside of the core both reflected spaces are the same.  Since the piece meets no mirror, the part over it
 consists of finitely many copies of the piece.  So this is `ManifoldDegree.not_isZero_of_exchange`.
@@ -53,7 +60,10 @@ theorem old_mem_range_new (h : IsConical ρ) (hi : Function.Injective i) (hi' : 
     exact ⟨p.1, h3⟩
 
 /-- **The exchange of a piece that meets no mirror keeps the top homology of the reflected space**, if
-the piece that comes in has no homology one degree lower. -/
+the complement of the core in `M`, which comes in, has no homology one degree lower.  Here `W` is compact,
+Hausdorff and path connected, `M` is Hausdorff, there are finitely many mirrors, and none is empty.  The
+functions of the mirrors are at least `ε > 0` on the piece.  The core is not empty, and the piece is not
+all of `W`. -/
 theorem not_isZero_exchange [CompactSpace W] [T2Space W] [PathConnectedSpace W] [T2Space M] [Finite J]
     (h : IsConical ρ)
     (hi : IsOpenEmbedding i) (hi' : IsOpenEmbedding i') (hm : ∀ j, Continuous (m j))

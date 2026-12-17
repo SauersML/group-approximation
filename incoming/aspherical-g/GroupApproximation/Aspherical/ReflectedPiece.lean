@@ -4,9 +4,11 @@ import GroupApproximation.Aspherical.Thick
 /-!
 # Open pieces of a reflected space
 
-Let `w : W × P → B` be an open embedding, where `W` and `B` have mirrors, and suppose that `w (x, p)`
-lies in a mirror of `B` exactly if `x` lies in the corresponding mirror of `W`.  Then the reflected space
-of `W`, times `P`, is an open piece of the reflected space of `B` (`Reflected.exists_piece`).
+Let `w : W × P → B` be an open embedding, where `W` and `B` have mirrors, finitely many in `B`.  To each
+mirror of `W` belongs one of `B`, and different ones to different ones.  Suppose that `w (x, p)` lies in
+such a mirror of `B` exactly if `x` lies in the mirror of `W`, and that the image of `w` meets no other
+mirror of `B`.  Then the reflected space of `W`, times `P`, is an open piece of the reflected space of `B`
+(`Reflected.exists_piece`).
 
 Two uses.  For a one-point space `P` this compares two spaces with mirrors that share an open piece.
 For `P = ℝ × ℝ` it gives a product neighbourhood of `W` reflected in the ball reflected
@@ -34,7 +36,8 @@ def Reflected.piece (w : W × P → B) (κ : J ↪ J') (h1 : ∀ q j, w q ∈ F'
       exact (a.1.2 j).imp (fun h ↦ ⟨(h1 _ j).2 h.1, e.trans_le h.2⟩) fun h ↦ e.trans h
     · exact Or.inr ((congrArg abs (Function.extend_apply' a.1.1.2 (1 : J' → ℝ) j' hj)).trans abs_one)⟩
 
-/-- **An open piece with matching mirrors gives an open piece of the reflected space.** -/
+/-- **An open piece with matching mirrors gives an open piece of the reflected space**, if `B` has finitely
+many mirrors, and the piece meets only those that belong to mirrors of `W` (`h2`). -/
 theorem Reflected.exists_piece [Finite J'] {w : W × P → B} (hw : IsOpenEmbedding w) (κ : J ↪ J')
     (h1 : ∀ q j, w q ∈ F' (κ j) ↔ q.1 ∈ F j) (h2 : ∀ q j', (∀ j, κ j ≠ j') → w q ∉ F' j') :
     ∃ e : Reflected F × P → Reflected F', IsOpenEmbedding e ∧
