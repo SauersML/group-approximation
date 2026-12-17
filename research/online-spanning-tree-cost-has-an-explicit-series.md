@@ -86,9 +86,10 @@ Let `s_l(U)` be the coefficient of `Π_(u in U) Z_u` for a set `U` of different 
 
   All 20 coefficients are positive. Inside the quarter plane `Im s_l` is harmonic and bounded, it is 0 for
   real `l`, so it is positive there too.
-* **Three to six other pieces.** A search for the smallest value over real sizes with ratios up to 300 found only positive values (ordinary floating point numbers, not a proof).
+* **More than two other pieces: a small search only.** We looked for the smallest value over real sizes with ratios up to 300, in ordinary floating point numbers. All values were positive, but the numbers of random starts were small, each start
+  followed by a limited number of steps: three other pieces 40 starts (up to 400 steps each), four 10 starts (250), five 3 starts (100), six only one start (30). All these runs were finished. For five and six pieces this says very little.
 * **The signs themselves** are now checked further: for all integer `l` and all monomials in the `Z` with `l` plus the total size at most 16 (arithmetic with 704 bits), and also for the variables `x` up to 18, where the statement is stronger. No exception.
-* **A sharper form** without exception so far: `s_l(U) (1 + m/l)^2` increases with `l`, where `m` is the smallest size in `U`. For one piece it is constant.
+* **A sharper form** without exception so far: `s_l(U) (1 + m/l)^2` increases with `l`, where `m` is the smallest size in `U`. For one piece it is constant. (Starts of the search: 30 for two other pieces, 10 for three, 4 for four, with up to 400, 300 and 150 steps.)
 
 **Moments (conjecture).** *On the line of single places `a_d = ∫_0^1 w^(d-2) dμ(w)` with a measure `μ ≥ 0`.* Then `G` would be analytic in `x_1` outside the half line from 1 to infinity, and `c = 2 - ∫ dμ(w)/(1-w)`.
 All Hankel determinants that can be formed from `a_2, ..., a_20` are positive, also for the differences `a_d - a_(d+1)`; the same is true for `Φ` and `s_1`. That the measure ends at 1 is the real content: a kink before `x_1 = 1`
@@ -139,11 +140,11 @@ On the signs, that is on (a):
 
 On the condition for the `Z`, and on the quarter-plane property (the numbering goes on below):
 
-* **Other families of kernels.** `s_l(U)` is not completely monotone in `1/l`: for two other pieces the pole at `l = -(a+b)` has the wrong sign. `(1/l) ∂_l s_l(U)` is not completely monotone in `l`. Kernels `l^2/(l^2 + 2 cos φ · v l + v^2)`
+* **Other families of kernels.** `s_l(U)` is not completely monotone in `1/l`: for two other pieces the pole at `l = -(a+b)` has the wrong sign. `(1/l) ∂_l s_l(U)` is not completely monotone in `l`. `Im s_(iy)/y^3` does not decrease in `y`, already for two other pieces of equal size. Kernels `l^2/(l^2 + 2 cos φ · v l + v^2)`
   with `φ ≤ 60°` instead of 90° are not enough either.
-* **The same property elsewhere.** In the variables `x`, and for `1/(1-s_l)` in place of `s_l`, the quarter plane is too large (it fails at 90° and holds in our tests at 60°).
+* **The same property elsewhere.** In the variables `x`, and for `1/(1-s_l)` in place of `s_l`, the quarter plane is too large (it fails at 90°; at 60° we found no exception with 20 starts for two other pieces and 5 for three).
 * **Bounds for one size at a time.** For the coefficient `Ψ(U)` of `Φ`, as a function of one size `a` in `U`, `1 - a ∂_a log Ψ ≥ 0` fails (minimum about -0.035, -0.07, -0.09 for 3, 4, 5 pieces). So does `l ∂_l log s_l(U) ≤ 2A/(l+A)`, `A` the sum of `U`, by 0.6 percent.
-* **Moments with complex `l`.** Along a ray `Z = tA` the coefficients of `s_l` passed all tests as moments for real `l` (degree 6), but `Im s_(iy)` does not: `y = 4`, sizes 23 and 34 with weights 1/5 and 4/25, degree 6.
+* **Moments with complex `l`.** Along a ray `Z = tA` the coefficients of `s_l` passed the test as moments for real `l` in all of 30 random cases up to degree 4 and 6 cases up to degree 6, but `Im s_(iy)` does not: `y = 4`, sizes 23 and 34 with weights 1/5 and 4/25, degree 6.
 * **A mixture of squares.** `G_1 - G` is not a positive mixture of functions `(x·β)^2/(1 - x·β)`.
 * **Cutting off large sizes.** If mergers beyond a size `K` are forbidden, the signs are lost: for `K = 1` the solution is `2 arcsinh^2(√x)`, with alternating signs. So no proof can go through such finite systems.
 * **Splitting the equation for `Im s_(iy)(U)`** into the part where `l` itself merges and the part where two others merge: neither part is positive alone.
