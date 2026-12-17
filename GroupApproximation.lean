@@ -5940,6 +5940,16 @@ import GroupApproximation.GGT.VanKampen.GreendlingerLeaf.P01CellJunctionValue.Re
 import GroupApproximation.GGT.VanKampen.GreendlingerLeaf.P07LakeExclusion.LakeFillExterior
 import GroupApproximation.GGT.VanKampen.GreendlingerLeaf.P07LakeExclusion.LakeFillWalk
 import GroupApproximation.GGT.VanKampen.GreendlingerLeaf.P10ChordLift.Refinement
+import GroupApproximation.HaglundCat0Group.Action
+import GroupApproximation.HaglundCat0Group.Comparison
+import GroupApproximation.HaglundCat0Group.Defs
+import GroupApproximation.HaglundCat0Group.FixedPoint
+import GroupApproximation.HaglundCat0Group.Group
+import GroupApproximation.HaglundCat0Group.Hull
+import GroupApproximation.HaglundCat0Group.Length
+import GroupApproximation.HaglundCat0Group.ModelTests
+import GroupApproximation.HaglundCat0Group.Simple
+import GroupApproximation.HaglundCat0Group.Solution
 import GroupApproximation.HalfEigenvalue.Cayley
 import GroupApproximation.HalfEigenvalue.Defs
 import GroupApproximation.HalfEigenvalue.Descent
