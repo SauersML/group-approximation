@@ -60,4 +60,12 @@ So `A'` is abelian. QED
 
 So the two kinds of graphs differ as follows. *Two cycles meet:* `U` is not hyperlinear, not sofic and not MF. *No two cycles meet:* `U` is weakly sofic.
 
-**What was known.** The dichotomy "two cycles meet or not" is known to decide the growth of `L`: it is polynomial exactly if no two cycles meet (Alahmadi, Alsulami, Jain, Zelmanov, as quoted in the paper above). We found no earlier statement on finite quotients or on copies in the unit groups (17 December 2026: this repository and two web searches, excerpts only).
+**What was known.** The dichotomy "two cycles meet or not" is known to decide the growth of `L`: it is polynomial exactly if no two cycles meet (Alahmadi, Alsulami, Jain, Zelmanov, as quoted in the paper above).
+
+*Two cycles that meet.* That V embeds in the units of `L_K(1,2)` is due to Birget and, for the Cuntz algebra, to Nekrashevych (2004); Pardo (2011) did it for the Higman-Thompson groups. With Pardo's method Gorazd (2025, arXiv:2504.01363, Lemma 8) embeds the Higman-Thompson group of the unfolding tree of a rooted graph in the unitaries of the rooted Leavitt path algebra. That a vertex on two different cycles is a properly infinite idempotent is Lemma 3.8.11 in the book *Leavitt Path Algebras* of Abrams, Ara and Siles Molina, and Lemma 7.3 of arXiv:0806.4156. For the graphs with one vertex and `d` loops, Zongmin Liu (preprint, 1 August 2026, doi 10.5281/zenodo.21746033) proved that the units are not sofic exactly if `d >= 2`.
+
+*No two cycles that meet.* A part of this case was known in a sharper form. Hai and Khanh (2023, arXiv:2303.10744, Proposition 7.1) determined the units if no cycle has an exit: they are a product of groups `GL_n(K)` and `GL_m(K[x, x^-1])`. They also treat the Toeplitz algebra; we have not read that part. For the Jacobson algebra and `K` of characteristic zero, Bavula (2009, arXiv:0903.3049, Theorem 4.6) determined the units: they are `K^* x GL_oo(K)`. The argument that a unit has index 0 is already there. Hai and Khanh also proved that the units of a unital noncommutative Leavitt path algebra contain a free group of rank 2 if `K` is not algebraic over a finite field. So in this case too the units are in general not amenable.
+
+(These credits come from web versions, excerpts and abstracts, read by AI agents of this project; the papers were not read in full.)
+
+We found no earlier statement on finite quotients or on copies in the unit groups (17 December 2026: this repository and two web searches, excerpts only).
