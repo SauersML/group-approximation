@@ -55,6 +55,14 @@ Then the partners can be chosen so that (V3) holds.
 
 Then `E` has a minimal flow, as a limit of this kind.
 
+*A weaker form is enough.* Mark some boxes in each pattern of `K`, the hub among them; the others are helpers. Points `y` are asked for one after the other, one per level. As above `k, M, sigma` may depend on `y` and on everything before, but not on `e` and `h`. In place of 1 to 3 it is enough that the next patterns can always be chosen so that
+
+- 1'. every box of `P'` visits some box of `P`, and every marked box of `P` is visited by some marked box of `P'`;
+- 2'. after finitely many levels, whatever was asked for on the way, chains of visits lead from every box of the pattern that is then reached to every marked box of `P`;
+- 3'. all circles of some marked box of `P'` pass within `e` of `y`.
+
+So nobody has to visit a helper. (The proof uses neither the hub nor the first half of 1'.)
+
 **Wide visits: only density is left of (V2).** Fix `r_0 < q_0 < q_1 < r_1` and take all `k_n` smaller than `q_0 - r_0` and `r_1 - q_1`. A visit is *wide* if on the arc `r` also takes all values in `[q_0, q_1]`. The *inner ring* of a box is its part `q_0 <= r <= q_1` in the turning part. Let `t_n` be the largest distance between two points of the image under `G_(n-1)` of the turning part of a box of `P_n` that have the same `r` and `f`. Suppose (V0), (V1), (V3) with wide visits, `t_n -> 0`, and
 
 - **(C)** every non-empty open set of `E` meets, for infinitely many `n`, the image under `G_(n-1)` of an inner ring of `P_n`.
@@ -67,4 +75,4 @@ Then all orbits of the limit are dense.
 
 **That such patterns exist is not shown,** on the three-sphere or anywhere else. What stands in the way is on `three-sphere-has-a-minimal-flow`, Attempts 14 to 17. So this is a reduction, not a step towards yes or no by itself.
 
-**Status.** Proved by hand by an AI agent on 17 December 2026. A second one read it step by step, found it right with two conditions made explicit (the scaling in the device, and the order of choices), and wrote these pages. The statement on partners was added later the same day, by the same author and with the same reader. The last four statements were added on the same day, again by the same author and with the same reader, who put the smaller interval `[q_0, q_1]` into the third one. No human expert has read it. No search for earlier work was made; we do not call it new.
+**Status.** Proved by hand by an AI agent on 17 December 2026. A second one read it step by step, found it right with two conditions made explicit (the scaling in the device, and the order of choices), and wrote these pages. The statement on partners was added later the same day, by the same author and with the same reader. The last four statements were added on the same day, again by the same author and with the same reader, who put the smaller interval `[q_0, q_1]` into the third one. The weaker form of the question about finite patterns came last, by the same author and another AI agent; the same reader checked it and made explicit that 2' must hold whatever is asked for on the way. No human expert has read it. No search for earlier work was made; we do not call it new.
