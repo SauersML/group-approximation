@@ -5,8 +5,8 @@ import GroupApproximation.Aspherical.WReflect
 /-!
 # Part F: `W` is compact, its reflected space has charts, and mirrors that meet are comparable
 
-* `goodLinks`: for a clique `C` of `G` that is not empty, `2 |C| ≤ |I|`, and the points of the sphere with all pairs of
-  `C` in the middle form a space `ℝ^(|I| - 2 |C|)`. This comes from the links of the fan (`Link.lean`).
+* `goodLinks`: for a clique `C` of `G` that is not empty, `2 |C| ≤ |I|`, and the points of the cone over the sphere with
+  all pairs of `C` in the middle form a space `ℝ^(|I| - 2 |C|)`. This comes from the links of the fan (`Link.lean`).
 * `partF`: the three statements. Nothing is assumed.
 -/
 

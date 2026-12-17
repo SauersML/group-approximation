@@ -10,9 +10,11 @@ Let `p : E → X` be a covering with the group `C`, and `E` simply connected and
   The lift is unique (`IsFlowLift.eq`), it is an action again (`IsFlowLift.add`), and it commutes with `C` (`IsFlowLift.smul`).
 * `exists_height`: a map `X → circle` lifts to a function `k : E → ℝ`, and `C` changes `k` by a homomorphism `C → ℤ`
   (`exists_char`).
-* Let a flow turn the circle with constant speed. Then the zeros of `k` are a covering of the fibre of `X → circle`, with
-  the kernel of `C → ℤ` as its group (`fib_covering`). It is a deformation retract of `E` (`fib_weakPoint`). The time
-  `-1` of the flow lifts to it, and acts on the group as conjugation by an element of height one (`exists_beta`).
+* Suppose that some element of `C` has height one. Then the zeros of `k` are a covering of the fibre of `X → circle`, with
+  the kernel of `C → ℤ` as its group (`fib_covering`).
+* Now let a flow turn the circle with constant speed. Then `E` retracts to the zeros of `k` along the flow. So they are
+  simply connected and have no homology in positive degrees, if `E` is so (`fib_weakPoint`). The time `-1` of the flow
+  lifts to them, and acts on the group as conjugation by an element of height one (`exists_beta`).
 -/
 
 namespace GroupApproximation.Aspherical

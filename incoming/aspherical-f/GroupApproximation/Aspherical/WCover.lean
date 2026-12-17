@@ -61,7 +61,8 @@ theorem spread_act (a : P) {x x' : P × V₁ → ℝ} (h : ∀ b : P × V₁, x'
     change (a : Γ)⁻¹ * (c.1 : Γ) = b.1
     rw [h2, inv_mul_cancel_left]
 
-/-- If `l` is trivial on `P`, then the integers of the edges in `V₁` are `0`. -/
+/-- If the part on `V₁` has the group `P` (`IsSub`) and `l` is trivial on `P`, then the integers of the edges in `V₁` are
+`0`. -/
 theorem zeta_sub {l : Γ →* Multiplicative ℤ} (hl : ∀ a ∈ P, l a = 1) (h : γ.IsSub P V₁) {y z : V} (hy : y ∈ V₁)
     (hz : z ∈ V₁) (hyz : G.Adj y z) : γ.zeta l y z = 0 := by
   obtain ⟨κ, hκ, -⟩ := h.sub
