@@ -121,7 +121,7 @@ noncomputable def part (e : CertCell) : Part (H.table hD) where
   rk := Arr.rk
   rk_s a _ h := Arr.rk_src a h
   rk_t a _ h := Arr.rk_tgt a h
-  dual a := ofList (Arr.dl e.side a)
+  dual a := (ofList (Arr.dl e.side a) : BarCell → ℤ)
   dual_dim a ha v hv := by
     have h₁ : (a : Arr) ∈ e.arrs := List.mem_toFinset.1 ha
     have h₂ : BarCell.dim v ≠ Arr.dim a := hv
@@ -230,8 +230,9 @@ theorem cellCertificate : CellCertificate := by
         (e.bdl.map fun f => ((c f).map fun a => Arr.mu a v).sum).sum := by
     rw [← sum_ind e.bdl_nodup]
     exact Finset.sum_congr rfl fun f _ => congrArg (ind e.bdl f * ·) (sum_ind (hc f) _)
-  refine ⟨H.table hD, inferInstanceAs (Fintype Arr), certTable H hD, fun e => ind (CertCell.ml e),
-    fun e => ind (CertCell.wl e), ?_⟩
+  refine ⟨H.table hD, inferInstanceAs (Fintype Arr), certTable H hD,
+    fun e => (ind (CertCell.ml e) : Arr → ZMod 2),
+    fun e => (ind (CertCell.wl e) : Arr → ZMod 2), ?_⟩
   constructor
   · exact fun e a h => (CertCell.mem_part H hD).2 (CertCell.ml_mem e a (mem_of_ind h))
   · exact fun e a h => (CertCell.mem_part H hD).2 (CertCell.wl_mem e a (mem_of_ind h))

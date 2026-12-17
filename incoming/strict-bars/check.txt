@@ -1,5 +1,6 @@
-# strict-bars, 2026-12-17T22:16Z: Two crossing bars exist in every strict infinity-category over the category with one group in dimension 3
+# strict-bars, 2026-12-17T22:24Z: Two crossing bars exist in every strict infinity-category over the category with one group in dimension 3
 GroupApproximation.StrictCat.EM Simpson.EM Simpson.EM.value_glue
 GroupApproximation.StrictCat.BarArrows Simpson.Cells.Drawn.val_comp Simpson.Cells.drawn_of_dims
 GroupApproximation.StrictCat.BarTable Simpson.Arr.tab_comp Simpson.Arr.tab_cut
 GroupApproximation.StrictCat.BarsOver Simpson.NUCat.exists_arrow Simpson.exists_bars
+GroupApproximation.StrictCat.BarCellsTenth Simpson.CertCell.reach Simpson.CertCell.dl_eq Simpson.CertCell.wl_bd

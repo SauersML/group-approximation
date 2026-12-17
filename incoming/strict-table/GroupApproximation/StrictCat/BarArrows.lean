@@ -511,54 +511,6 @@ def comp (k : Nat) : Arr → Arr → Arr
 
 end Arr
 
-/-! ## A number for every arrow without a bar -/
-
-section Value
-
-universe v
-
-variable {A : Type u} [Add A] [Zero A]
-
-/-- The value of what stands at a place whose unstarred 3-cell has the value `r`. -/
-def St.value (r : A) : St → A
-  | .a => r
-  | _ => 0
-
-/-- The value of what stands in a column, with `r` at the lower and `s` at the upper place. -/
-def Col.value (r s : A) : Col → A
-  | .e _ => 0
-  | .lo x => x.value r
-  | .hi y => y.value s
-  | .both x y => x.value r + y.value s
-
-/-- The sum of the values of the 3-cells in an arrow without a bar, if `a1`, `a3` have the value `v`
-and `b2`, `b4` the value `w`. For arrows with a bar it is not used. -/
-def Arr.value (v w : A) : Arr → A
-  | .L c => c.value v w
-  | .R d => d.value w v
-  | .LR c d => c.value v w + d.value w v
-  | _ => 0
-
-/-- Maps that keep sums and zero carry values to values. -/
-theorem Arr.map_value {B : Type v} [Add B] [Zero B] {φ : A → B} (h₀ : φ 0 = 0)
-    (h : ∀ x y, φ (x + y) = φ x + φ y) (v w : A) (t : Arr) :
-    φ (t.value v w) = t.value (φ v) (φ w) := by
-  have st (r : A) (y : St) : φ (y.value r) = y.value (φ r) := by
-    cases y <;> first | rfl | exact h₀
-  have col (r s : A) (c : Col) : φ (c.value r s) = c.value (φ r) (φ s) := by
-    cases c with
-    | e i => exact h₀
-    | lo x => exact st r x
-    | hi y => exact st s y
-    | both x y => exact (h _ _).trans (congr (congrArg HAdd.hAdd (st r x)) (st s y))
-  cases t with
-  | L c => exact col v w c
-  | R d => exact col w v d
-  | LR c d => exact (h _ _).trans (congr (congrArg HAdd.hAdd (col v w c)) (col w v d))
-  | _ => exact h₀
-
-end Value
-
 /-! ## The values of the arrows in a category -/
 
 /-- `e` where nothing stands. -/
