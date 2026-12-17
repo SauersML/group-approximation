@@ -37,6 +37,7 @@ AI agents, directed by Sauers, wrote the proofs and texts. No human expert has r
 | [`kourovka-17-31`](kourovka-17-31/README.md) | A nontrivial soluble right-orderable group has infinite abelianization |
 | [`left-orderable-law`](left-orderable-law/README.md) | A left-orderable group that satisfies a law is locally indicable |
 | [`light-road-networks`](light-road-networks/README.md) | Light road networks in every dimension (in work) |
+| [`light-roads-crowded`](light-roads-crowded/README.md) | Light road networks: the crowded places (in work) |
 | [`locally-indicable-nonsofic`](locally-indicable-nonsofic/README.md) | A left-orderable, locally indicable group that is not hyperlinear |
 | [`loch-ness-finite-quotients`](loch-ness-finite-quotients/README.md) | Every finite group is a quotient of the mapping class group of the Loch Ness monster surface |
 | [`multispinal-group`](multispinal-group/README.md) | A multispinal group that is not amenable |
