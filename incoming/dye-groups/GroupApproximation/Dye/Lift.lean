@@ -263,7 +263,10 @@ theorem ae_mem_good (horb : ∀ᵐ x ∂μ, x ∈ sameOrbit σ R) (hT : MeasureP
     refine ae_all_iff.2 fun k ↦ ?_
     have h := (measurePreserving_zpow T hT k).quasiMeasurePreserving.ae hπT
     exact h
-  filter_upwards [h0, hπ.quasiMeasurePreserving.ae horb] with y h1 h2
+  have h0' : ∀ᵐ y ∂ν, π y ∈ sameOrbit σ R := by
+    have h := hπ.quasiMeasurePreserving.ae horb
+    exact h
+  filter_upwards [h0, h0'] with y h1 h2
   refine ⟨fun n ↦ ?_, h2⟩
   induction n with
   | zero =>
@@ -331,7 +334,10 @@ theorem isFreeErgodic_lift [Countable G] [MeasurableEq X] (hσ : IsFreeErgodic �
   have hgood := ae_mem_good horb hT.toMeasurePreserving hπ hπT
   refine ⟨measurePreserving_lift hfree (fun g ↦ (hσ.measurePreserving g).measurable)
     hT.toMeasurePreserving hπ.measurable, fun g hg ↦ ?_, fun s hs hinv ↦ ?_⟩
-  · filter_upwards [hgood, hπ.quasiMeasurePreserving.ae (hσ.free g hg)] with y hy h1 h2
+  · have h0 : ∀ᵐ y ∂ν, σ g (π y) ≠ π y := by
+      have h := hπ.quasiMeasurePreserving.ae (hσ.free g hg)
+      exact h
+    filter_upwards [hgood, h0] with y hy h1 h2
     apply h1
     have h3 := expo_spec hy.2 g
     have h4 := lift_eq hfree hy h3
