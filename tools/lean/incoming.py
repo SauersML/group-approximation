@@ -74,6 +74,7 @@ class Main:
     def __init__(self):
         import names; self.names = importlib.reload(names); names.library, names.imported = (lambda L, I: (lambda: L, lambda: I))(names.library(), names.imported())
         self.have = {l.split("\t")[1]: l.split()[2] for l in git("ls-tree", "-r", M, "--", "incoming/").split("\n") if l}
+        p = D + "/mathlib.txt"; self.mathlib = set(open(p).read().split()) if os.path.exists(p) else None   # the files of our version of Mathlib, one path in a line
         self.paused = lines(texts(["incoming/PAUSED"])[0]); self.dir = tempfile.TemporaryDirectory(); s = self.dir.name + "/s/scripts"; os.makedirs(s)
         for f, b in zip(F := ("check.py", "claim_map.py", "lean_decls.py"), texts(["scripts/" + f for f in F])): open(f"{s}/{f}", "wb").write(b)
         sys.path.insert(0, s); sys.dont_write_bytecode = True
@@ -100,6 +101,9 @@ class Main:
         if not listing:   # only drop lines
             if not gone: raise No(f"none of these files lies in {own}.")
             return {}, gone + [own + "check.txt"] * (not rest and own + "check.txt" in self.have), msg, False, say
+        there = lambda f: f in files or f in self.names.library() or own + f in self.have and own + f not in gone if f.startswith("GroupApproximation/") else self.mathlib is None or not f.startswith("Mathlib/") or f in self.mathlib
+        lost = [f"{k}: {m}" for k, v in files.items() for m in re.findall(r"^(?:public )?(?:meta )?import +([\w.]+)", v.decode("utf-8", "replace"), re.M) if not there(m.replace(".", "/") + ".lean")]
+        if lost: raise No("these imports exist neither in our Mathlib (the version in lean-toolchain and lake-manifest.json) nor in the library nor in the lane:\n  " + "\n  ".join(lost))
         put = {own + k: v for k, v in files.items()}
         if not again and not gone and own + "check.txt" in self.have and texts([own + "check.txt"])[0].decode().partition("\n")[2] == listing and all(self.have.get(k) == h for k, h in blobs(put, G).items()):
             raise Same("nothing has changed since the last push of this lane. If it has to be built again, because the library has changed under it: REPLACE=1.")
