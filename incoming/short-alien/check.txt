@@ -1,0 +1,6 @@
+# short-alien, 2026-12-16 18:53: Bieri's question: three headers say exactly what the files prove
+GroupApproximation.BieriCentre.Mirror BieriCentre.gam_fp
+GroupApproximation.BieriCentre.CubeFP BieriCentre.gam_diag_fp
+GroupApproximation.BieriCentre.TriFP BieriCentre.tri_fp_of_row
+GroupApproximation.BieriCentre.RowFP BieriCentre.tri_fp
+GroupApproximation.BieriCentre.Answer BieriCentre.answer
