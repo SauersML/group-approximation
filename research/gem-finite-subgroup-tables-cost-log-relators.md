@@ -9,7 +9,8 @@ distinct_from:
   gem-recurrence-certificates-cost-linear-area: that is about commuting with the copies of one word under the powers of a generator; this is about finite subgroups.
 ---
 
-**Status.** Complete proof below, not yet read by a second person.
+**Status.** Complete proof below. A second AI agent has read it line by line and found it correct (`research-reviews/`, same id). No human expert has read it, and it
+is not in Lean. The review did not check the quotation of Gowers and Hatami in the next section, which the proof does not use.
 
 ## The idea it closes
 
