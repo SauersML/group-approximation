@@ -62,3 +62,7 @@ The program as it was when this forecast was published:
 * [`slopes.py`](slopes.py), sha256 `0aea450537ce83c0de5982d21652a637f9c69d73c4bee7fcb231c3df150097c9`
 * [`tasks.py`](tasks.py), sha256 `49d516f44035c99a2f48326c20e36305e231e127ed80f0d11702de756ae7001c`
 * [`run.sh`](run.sh), sha256 `0676c6935ffb42dc6e8cacb8efe2629829fbba76e8c693a5b412fbafc041064c`
+
+## Changes after the forecast was published
+* `run.sh` only: the work can be divided into parts, a call goes on where an earlier one stopped, a task that was cut off is done again completely, and the new call `now` does the start from a line first, then the control and the box of 2019. The other three files are unchanged, and so are the maps, their numbers and their random numbers. New sha256 of `run.sh`: `563dd6ab218245c562d7e06badd74cbff575ba5fcff1beaab1f061ebd861cbe5`.
+* Small test before the run, 17 December: no error in the comparison with the definitions. In 2000 maps with `r = 256` for each network no route came nearer than 34 to the border (half-width 101). One map with both networks takes 87 seconds at `r = 16384`, about 2 microseconds for each town.
