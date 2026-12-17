@@ -30,6 +30,6 @@ If nothing is asked of A, the question is empty: n points at pairwise distance m
 
 ## What does see the group
 
-Instead of connected sets one can take walls: sets that cut the group into two deep parts. How few points of a wall does the fullest ball of radius r see, as a function of r? This number depends strongly on the group. It is not a new question: B. Bensaid, A. Genevois and R. Tessera study it as *coarse separation* (arXiv 2401.18025 for wreath products, 2603.17852 for hyperbolic groups, 2603.24706 for right-angled Artin groups; excerpts only).
+Instead of connected sets one can take walls: sets that cut the group into two deep parts. How few points of a wall does the fullest ball of radius r see, as a function of r? This number depends strongly on the group. It is not a new question: O. Bensaid, A. Genevois and R. Tessera study it as *coarse separation* (arXiv 2401.18025 for wreath products, 2603.17852 for hyperbolic groups, 2603.24706 for right-angled Artin groups; excerpts only).
 
 Related work. Part 1 and part 2 are simple, and part 2 is linear programming duality together with two standard coverings; we give the proofs because we found the statements nowhere in this form (three web searches on 2026-12-16, excerpts only).
