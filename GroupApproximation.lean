@@ -5348,6 +5348,7 @@ import GroupApproximation.Analysis.TwistedGroupVonNeumann
 import GroupApproximation.Analysis.WeaklyRegular
 import GroupApproximation.Aspherical.AllDegrees
 import GroupApproximation.Aspherical.BalancedComplex
+import GroupApproximation.Aspherical.Bridge
 import GroupApproximation.Aspherical.Chambers
 import GroupApproximation.Aspherical.CubeExtension
 import GroupApproximation.Aspherical.CubeSimplex
@@ -5363,6 +5364,7 @@ import GroupApproximation.Aspherical.Lifts
 import GroupApproximation.Aspherical.LoopHomology
 import GroupApproximation.Aspherical.NbhdExtensor
 import GroupApproximation.Aspherical.NullToPaths
+import GroupApproximation.Aspherical.PermHomology
 import GroupApproximation.Aspherical.Pieces
 import GroupApproximation.Aspherical.Reflection
 import GroupApproximation.Aspherical.ReflectionManifold
