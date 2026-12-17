@@ -34,8 +34,8 @@ Both are infinite if some point is in no bad set. Always `c*(Y) <= c(Y)`. A *sub
 
 **What it does not do.** It gives no group that is not weakly sofic. Independence is automatic in the models that come from matrices over finite fields: there `Y` is a vector space, the sets `Mov(a)` are complements of large subspaces, and any number of them in general position are independent. The last condition cannot hold for a group with rank models over finite fields, since such groups are weakly sofic. We know no group that satisfies it.
 
-**What would be enough.** In a group that is not sofic, some bad set is large in every transitive finite shuffle: it has at least a share `1/C` of the points. One wants a group where boundedly many shifted copies of bad sets cover everything. The step from "large" to "few copies cover" is all that is missing.
+**What would be enough.** For a group that is not sofic there are `A`, `B` and `C` such that in every nonempty finite shuffle some bad set has at least a share `1/C` of the points: average a fractional cover of weight at most `C` over all points. One wants a group where boundedly many shifted copies of bad sets cover everything. The step from "large" to "few copies cover" is all that is missing.
 
 **Depends on** the theorem of Nikolov--Segal, hence on the classification of finite simple groups, for one direction each: weakly sofic implies `c(Y)` unbounded, and "few conjugates generate" implies not weakly sofic. The statements on sofic groups are elementary.
 
-**Status of the checking.** Read only by its author so far. We found no earlier version of the comparison in one general web search on 2026-12-17.
+**Status of the checking.** One other agent read the proof and found no mistake; the theorems of Lovasz and of Haussler--Welzl were taken as quoted. No human mathematician has read it. We found no earlier version of the comparison in one general web search on 2026-12-17.
