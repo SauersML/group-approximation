@@ -2,10 +2,9 @@
 rg: 2
 id: ising-plus-boundary-mixing-bound-up-to-criticality-proof
 kind: route
-title: "All columns of the interface look alike, by the infrared bound; so there is one sheet without long fingers, and only a thin layer around it is slow"
+title: "All columns of the interface look alike, by the infrared bound; so there is one sheet without long fingers, and one sweep over thin slabs forgets the start"
 target: ising-plus-boundary-mixing-bound-up-to-criticality
-requires:
-  - sos-surfaces-without-a-floor-mix-in-polynomial-time
+requires: []
 ---
 
 Let `d ≥ 3`, `D = d-1`, `β > β_c(d)`. The weight of a configuration is `exp(β Σ σ_uσ_v)`, the sum over pairs of neighbours; `m* > 0` is the mean spin in the plus phase. `c, C > 0` depend on `d`, on `β` and on the number `A` of Theorem 1, and may change. A site is `u = (x,z)` with height `z`. For a box `Λ`, `<.>_Λ^+` has plus outside, and `<.>_Λ^h` has the *flat* boundary condition of level `h`: plus outside at heights `≥ h`, minus outside at heights `< h`.
@@ -78,6 +77,8 @@ after a factor `(2n)^4` for the choice of the blocks.
 
 ## 3. No long fingers
 
+Cutting off long fingers of the random-cluster interface where they are thin is the method of T. Bodineau and D. Ioffe (Ann. Henri Poincaré 5, 2004, section 4), who trace it to the minimal section method of O. Benois, T. Bodineau, P. Buttà and E. Presutti (Markov Process. Related Fields 3, 1997). What differs here is the input, (W), which comes from the infrared bound, and the scale, a power of `log L`.
+
 A *plus box* is a good box whose large cluster is lifted plus. Outside `ν`-probability `e^(-c(log L)^2)`:
 
 (W) above height `Cl_1` no column of boxes has `l` heights in a row that consist of good boxes with the other sign.
@@ -128,31 +129,37 @@ Let `h` be the level, `u` in `Λ` at height at least `h+5w`. Let `Λ'` be `Λ` e
 
 This is Theorem 1 with `5w` in the place of `w`. **From here on `w` is the `w` of Theorem 1.** QED
 
-The theorem also holds, with `w+1`, for all boundary conditions between the levels `h-1` and `h`, and if some sites in the top layer of `Λ` are frozen to plus or some in the bottom layer to minus. *Proof.* Turning an outside site from minus to plus changes `K = ∞, H = 0` into `K = 0, H = ∞`; freezing a site to plus means `H = ∞`; freeing a site that was minus takes `K = ∞` away. By F3 each of these lowers `<σ_u>^+ - <σ_u>`. So this difference is at most the one for a box with level `h`. The mirror image is the same with level `h-1`. QED
-
 ## 6. From the interface to mixing
 
-**Two overlapping parts.** `V_1 ∪ V_2 = Q`, `Q∖V_1` and `Q∖V_2` not adjacent. If, on average over the outside, the law on `Q∖V_2` given `σ` on `Q∖V_1` differs from the one without this condition by at most `κ` in total variation, then
+This is the argument of N. Sugimine (J. Math. Kyoto Univ. 42, 2002, section 2), along the lines of F. Martinelli (1994), a block dynamics on slabs. Sugimine has the input, that a flat interface is not felt far from its level, at low temperature; here it is Theorem 1. The rest does not depend on the temperature. (In this section `n` is the number of slabs and `η` a configuration.)
 
-(2) `E Var(f|Q^c) ≤ 20( E Var(f|V_1^c) + E Var(f|V_2^c) ) + 16κ Osc(f)^2`.
+Let `B = {1..L}^d` and `μ = <.>_B^+`. Take Theorem 1 with `A = d+2`, and `w ≥ log L`. For `1 ≤ i ≤ n = ⌈L/w⌉-1` let `Q_i` be the slab of the sites of `B` with heights in `((i-1)w,(i+1)w]`; `Q_n` ends at height `L`. *To redraw* `Q_i` means to draw the spins in it anew from their law under `μ` given all others. A *sweep* redraws `Q_1, Q_2, ..., Q_n` in this order.
 
-*Proof.* The joint law of the two parts has ratio at least 1/2 to the product of the marginals outside mass `2κ`. For `g_i = E[f|V_i^c]`: `Var(g_1) ≤ 2∫∫(g_1-g_2)^2 ≤ 4E(g_1-g_2)^2 + 4κ Osc(f)^2`, and `E(g_1-g_2)^2 ≤ 2E Var(f|V_1^c) + 2E Var(f|V_2^c)`. QED
+**Lemma 5.** For every start `η` the law after one sweep has distance at most `nL^(-2) ≤ L^(-1)` from `μ` in total variation.
 
-**One equilibrium.** Let `π` be the law in a box `Λ` with level `h` (or one of the boundary conditions at the end of section 5), `V_1 = {|z-h| ≤ 3w}`, `V_2 = {|z-h| ≥ w}`. Given the middle `|z-h| < w`, the parts above and below are independent. The one above is dominated by the law with plus in the middle; its means exceed those of `π` by at most `L^(-A)`, by (1) and Theorem 1, **also next to the walls**. For ordered laws the distance is at most the sum of the differences of the means. So (2) holds with `κ ≤ L^(d+1-A)`.
+*Proof.* We show by induction: after step `i` the law of the spins at heights `≤ iw` has distance at most `iL^(-2)` from that under `μ`, and for `i = n` this holds for all spins. Suppose it holds for `i-1`. (For `i = 1` there is nothing below.) Before step `i` the spins at heights above `iw` are still those of `η`. At the cost of `(i-1)L^(-2)` we may assume that the spins at heights `≤ (i-1)w` have exactly their law under `μ`.
 
-*The part `V_1`.* For every boundary condition, changing the spins in the order of `x_1` gives `Var(f|V_1^c) ≤ exp(CL^(d-2)w) Σ_v E[Var_v f|V_1^c]`.
+If `i = n`, redrawing `Q_n` gives exactly `μ`. Let `i < n`, let `B_i` be the box of the sites of `B` with heights `≤ (i+1)w`, and `κ` the law in `B_i` after the step: below `Q_i` it is that of `μ`, and in `Q_i` it is the law given these spins, `η` above and plus at the sides. Let `μ_i^+` and `μ_i^-` be the equilibria in `B_i` with plus outside at the sides and below, and with plus or minus above. By FKG `μ_i^- ≤ μ ≤ μ_i^+` in `B_i`. So the three laws are ordered in the same way below `Q_i`; and the law in `Q_i` is increasing in the spins below and above it. Hence also `μ_i^- ≤ κ ≤ μ_i^+`.
 
-*The part `V_2`.* Cut each half again and again across the longest side into two parts that overlap in a third, down to side `(log L)^2`. Let `Q` be one of the boxes, side `r`, in the upper half, `v` in `Q∖V_2`, `P` the sites at distance at least `r/4` from `v`. Set `Q∖V_1` to plus and draw `σ` in `Q` anew, given the old outside. The mean of `σ_v` is at most that of `π` given plus on `P`: the old outside near `v` is stochastically smaller than under this law, and more is plus. This is at most `<σ_v>_(Λ∖P)^+`, and so at most `π(σ_v)+L^(-A)` by (1) and Theorem 1. So (2) holds with `κ ≤ L^(d+1-A)`. After `C log L` rounds the factor is `L^(C')`, `C'` independent of `A`. In the last boxes every boundary condition gives `exp((log L)^C)`.
+By Theorem 1, turned upside down, for the box `B_i` with the level at its top face, the means of a spin at height `≤ iw` under `μ_i^+` and `μ_i^-` differ by at most `L^(-d-2)`. In a monotone coupling two ordered laws differ at a site with probability half the difference of the means. So `κ` and `μ`, restricted to the heights `≤ iw`, both have distance at most `L^(-2)/2` from `μ_i^+`, and at most `L^(-2)` from each other. QED
 
-So `π` satisfies the weak Poincaré inequality `Var f ≤ exp(L^(d-2)(log L)^C) Σ_v E Var_v f + L^(-A)Osc(f)^2` for every `A`. For plus or minus outside, any domain made of a box and part of a layer, the second part alone gives it.
+**The block dynamics.** Redraw each `Q_i` at rate 1. With probability `e^(-n)/n!` the redrawings in a unit of time are exactly one sweep. So for any two starts the laws after a unit of time have distance at most `1 - e^(-n)/(2n!)`, and the spectral gap of this dynamics is at least `e^(-n)/(2n!) ≥ e^(-3L)`, since `n log n ≤ L`. That is,
 
-**The chain.** `B = {1..L}^d`, `X` starts from all minus. Compare with `Y` in `W_h = [-L,2L]^D × [h-4L,h+4L)`, level `h` from `2L` down to `-L`. `X ≥ Y` on `B` is kept whatever is done with `Y` outside `B`, since `X` has plus there. Start: minus outside, sites freed one by one. Then lower the level by one, one boundary site at a time; then move the box down by one layer, top sites frozen to plus, bottom sites freed, one at a time. End: plus outside, sites outside `B` frozen to plus one at a time. Consecutive equilibria have densities at most `C`, there are at most `L^(d+1)` stages, and each needs a time `exp(L^(d-2)(log L)^C)` by the inequality above (Lemma 1 of `sos-surfaces-without-a-floor-mix-in-polynomial-time-proof`). Between the three phases `Y` is drawn anew outside `B`, given `σ_B`; the two laws on `B` are ordered or nearly so, with means that differ by `L^(-A)`. The start from all plus is a chain of pure phases. This gives Theorem 2. QED
+(2) `Var_μ(f) ≤ e^(3L) Σ_i E_μ Var(f|Q_i^c)`.
+
+**One slab.** For every boundary condition of `Q_i`
+
+(3) `Var(f|Q_i^c) ≤ exp(CL^(d-2)w) Σ_(v in Q_i) E[Var_v f|Q_i^c]`.
+
+*Proof.* Go from `σ` to `σ'` by changing the spins one by one in the order of `x_1`, and for equal `x_1` in lexicographic order. On the way the configuration is `σ'` on one part of `Q_i` and `σ` on the other, and at most `CL^(d-2)w` pairs of neighbours join the two parts. Let `ζ` be the present configuration and `ζ'` the one with the roles of `σ` and `σ'` exchanged. Then the product of the weights of `ζ` and `ζ'` is at least `exp(-CL^(d-2)w)` times the product of the weights of `σ` and `σ'`, and `ζ`, `ζ'` and the place on the way determine `σ` and `σ'`. The Cauchy-Schwarz inequality over the at most `L^d` changes gives (3). QED
+
+*Proof of Theorem 2.* Each site lies in at most two slabs, and `L ≤ L^(d-2)w`. So by (2) and (3) the spectral gap of the Glauber dynamics in `B` is at least `exp(-CL^(d-2)w)`. The mixing time is at most `CL^d` times its inverse, since each configuration has a probability of at least `e^(-CL^d)`. As `w ≤ (log L)^C`, Theorem 2 follows. QED
 
 ## Remarks
 
-- For large `β` a bound `exp(L^(d-2+o(1)))` is reported in the introduction of https://arxiv.org/abs/1012.1271. What is added here is the range of temperatures.
-- The bound is far from a power of `L`. The factor `L^(d-2)` comes only from `V_1`, where every boundary condition is allowed.
+- For large `β` a bound of the form of Theorem 2 is due to N. Sugimine (2002, Theorem 1.1): the spectral gap on the cube of side `2L` is at least `B exp(-βC L^(d-2)(log L)^2)`. What is added here is the range of temperatures.
+- The bound is far from a power of `L`. The main factor comes from (3), where every boundary condition is allowed. The sweep in (2) costs less, at most `exp(C(L/w) log L)`, but this is not a power of `L` either.
 - Dimension 3 near the critical temperature: the interface is expected to be rough, with fluctuations of order `(log L)^(1/2)`. Theorem 1 does not contradict this. It is about flat boundary conditions and about mean spins; it says nothing about tilted ones or about the size of the fluctuations.
 - The antiperiodic slab and the infrared bound for columns are taken from Jiang and Lang, who prove for `d ≥ 4` that the interface is not rough.
 
-**What we checked.** Written by an AI agent on 2026-12-17. A second AI agent read an earlier version line by line. It found a gap in section 2, where the proof that there is only one sheet used a giant cluster in each layer, and five smaller mistakes. It proposed the way around the gap that is used here, and after a second reading found this version correct. A third AI agent, who had worked on neither version, read section 2 independently, before seeing the other reports, and found it correct; two small corrections of that reader have been made since. No human expert has read the proof, and no step was checked by computer. (F1) and (F2) are taken from [DGR], where we read the statements; the theorems of A. Pisztora and T. Bodineau we know only as quoted there. The infrared bound is used as a known fact.
+**What we checked.** Written by an AI agent on 2026-12-17. A second AI agent read an earlier version line by line. It found a gap in section 2, where the proof that there is only one sheet used a giant cluster in each layer, and five smaller mistakes. It proposed the way around the gap that is used here, and after a second reading found this version correct. A third AI agent, who had worked on neither version, read section 2 independently, before seeing the other reports, and found it correct; two small corrections of that reader have been made since. Section 6 is newer than these readings: it replaces a longer argument, which the second agent had found correct, by the one of Sugimine. It was written by the author; a fourth AI agent read it, given Theorem 1, and found it correct. No human expert has read the proof, and no step was checked by computer. (F1) and (F2) are taken from [DGR], where we read the statements; the theorems of A. Pisztora and T. Bodineau we know only as quoted there. The infrared bound is used as a known fact.
