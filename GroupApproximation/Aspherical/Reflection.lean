@@ -21,7 +21,7 @@ contractible.  Then all homotopy groups of the reflected space in degrees at lea
 no mirror is empty; for an empty mirror the reflected space would fall into two parts.
 
 The proof writes down a covering space.  The reflected space of `Z` for the mirrors `p ⁻¹' F j` is
-covered by a space `Cover S`, glued from pieces `half S c`, one for each element `c` of the
+covered by a space `Cover S`, glued from pieces `halfOf S c`, one for each element `c` of the
 right-angled Coxeter group with one generator for each lift, where two generators commute if and only
 if the lifts meet.  A piece is an open set that is contractible to `Z`.  If the pieces are added in the
 order of the length of `c`, then each new piece meets the union of the earlier ones in a union of open
@@ -201,10 +201,10 @@ variable {Z B J C : Type*} {r : B → J} {E : B → Set Z}
   (S : ChamberSystem r (Meet E) C)
 
 /-- the piece of the covering space that belongs to `c` -/
-def half (c : C) : Set (Reflected (colour r E)) := {m | ∀ j, -1 < S.sign c j * m.1.2 j}
+def halfOf (c : C) : Set (Reflected (colour r E)) := {m | ∀ j, -1 < S.sign c j * m.1.2 j}
 
-theorem isOpen_half [TopologicalSpace Z] [Finite J] (c : C) : IsOpen (half S c) := by
-  have h1 : half S c = ⋂ j, {m : Reflected (colour r E) | -1 < S.sign c j * m.1.2 j} := by
+theorem isOpen_half [TopologicalSpace Z] [Finite J] (c : C) : IsOpen (halfOf S c) := by
+  have h1 : halfOf S c = ⋂ j, {m : Reflected (colour r E) | -1 < S.sign c j * m.1.2 j} := by
     ext m
     exact ⟨fun hm => mem_iInter.2 hm, fun hm => mem_iInter.1 hm⟩
   rw [h1]
@@ -213,8 +213,8 @@ theorem isOpen_half [TopologicalSpace Z] [Finite J] (c : C) : IsOpen (half S c) 
 
 variable {S}
 
-theorem half_of_orbit {c c' : C} {m : Reflected (colour r E)} (hm : m ∈ half S c)
-    (ho : S.Orbit (letters r E m.1) c c') : m ∈ half S c' := by
+theorem half_of_orbit {c c' : C} {m : Reflected (colour r E)} (hm : m ∈ halfOf S c)
+    (ho : S.Orbit (letters r E m.1) c c') : m ∈ halfOf S c' := by
   show ∀ j, -1 < S.sign c' j * m.1.2 j
   intro j
   by_cases hj : |m.1.2 j| < 1
@@ -227,7 +227,7 @@ theorem half_of_orbit {c c' : C} {m : Reflected (colour r E)} (hm : m ∈ half S
 variable (S)
 
 /-- The gluing: `(c, m)` and `(c', m)` are the same point if `c` and `c'` differ by letters of `m`. -/
-def Glue (p q : Σ c : C, half S c) : Prop :=
+def Glue (p q : Σ c : C, halfOf S c) : Prop :=
   p.2.1 = q.2.1 ∧ S.Orbit (letters r E p.2.1.1) p.1 q.1
 
 theorem glue_equivalence : Equivalence (Glue S) where
@@ -236,7 +236,7 @@ theorem glue_equivalence : Equivalence (Glue S) where
   trans {p q s} h h' := ⟨h.1.trans h'.1, h.2.trans (by rw [h.1]; exact h'.2)⟩
 
 /-- the setoid of the gluing -/
-def glueSetoid : Setoid (Σ c : C, half S c) := ⟨Glue S, glue_equivalence S⟩
+def glueSetoid : Setoid (Σ c : C, halfOf S c) := ⟨Glue S, glue_equivalence S⟩
 
 /-- The covering space of the reflected space of `Z`. -/
 def Cover : Type _ := Quotient (glueSetoid S)
@@ -247,11 +247,11 @@ instance [TopologicalSpace Z] : TopologicalSpace (Cover S) :=
 namespace Cover
 
 /-- the point of the covering space given by `c` and `m` -/
-def mk (p : Σ c : C, half S c) : Cover S := Quotient.mk (glueSetoid S) p
+def mk (p : Σ c : C, halfOf S c) : Cover S := Quotient.mk (glueSetoid S) p
 
 variable {S}
 
-theorem mk_eq_iff {p q : Σ c : C, half S c} : mk S p = mk S q ↔ Glue S p q :=
+theorem mk_eq_iff {p q : Σ c : C, halfOf S c} : mk S p = mk S q ↔ Glue S p q :=
   ⟨fun h => Quotient.exact h, fun h => Quotient.sound h⟩
 
 theorem exists_mk (u : Cover S) : ∃ p, mk S p = u := Quotient.exists_rep u
@@ -262,9 +262,9 @@ theorem isQuotientMap_mk [TopologicalSpace Z] : IsQuotientMap (mk S) := isQuotie
 
 /-- the projection to the reflected space of `Z` -/
 def proj : Cover S → Reflected (colour r E) :=
-  Quotient.lift (fun p : Σ c : C, half S c => p.2.1) fun p q (h : Glue S p q) => h.1
+  Quotient.lift (fun p : Σ c : C, halfOf S c => p.2.1) fun p q (h : Glue S p q) => h.1
 
-theorem proj_mk (p : Σ c : C, half S c) : proj S (mk S p) = p.2.1 := rfl
+theorem proj_mk (p : Σ c : C, halfOf S c) : proj S (mk S p) = p.2.1 := rfl
 
 theorem continuous_proj [TopologicalSpace Z] : Continuous (proj S) :=
   (isQuotientMap_mk S).continuous_iff.2 (continuous_sigma fun _ => continuous_subtype_val)
@@ -279,15 +279,15 @@ theorem isOpenMap_mk [TopologicalSpace Z] [Finite J] (h : IsLift r E) : IsOpenMa
   obtain ⟨⟨c, x₀⟩, hO₀, h1⟩ := hm₀
   obtain ⟨h2, h3⟩ := mk_eq_iff.1 h1
   have h2' : x₀.1 = m₀.1 := h2
-  obtain ⟨P, hP, hPO⟩ : ∃ P : Set (half S c), IsOpen P ∧
-      ∀ x, x ∈ P ↔ (⟨c, x⟩ : Σ c : C, half S c) ∈ O :=
+  obtain ⟨P, hP, hPO⟩ : ∃ P : Set (halfOf S c), IsOpen P ∧
+      ∀ x, x ∈ P ↔ (⟨c, x⟩ : Σ c : C, halfOf S c) ∈ O :=
     ⟨_, isOpen_sigma_iff.1 hO c, fun _ => Iff.rfl⟩
-  have h4 : IsOpen ((Subtype.val : half S c → Reflected (colour r E)) '' P) :=
+  have h4 : IsOpen ((Subtype.val : halfOf S c → Reflected (colour r E)) '' P) :=
     (isOpen_half S c).isOpenMap_subtype_val P hP
   have h5 : IsOpen {m : Reflected (colour r E) | letters r E x₀.1.1 ⊆ letters r E m.1} :=
     h.isOpen_letters x₀.1.1
-  have h6 : (Subtype.val : half S c' → Reflected (colour r E)) ⁻¹'
-      ((Subtype.val : half S c → Reflected (colour r E)) '' P ∩
+  have h6 : (Subtype.val : halfOf S c' → Reflected (colour r E)) ⁻¹'
+      ((Subtype.val : halfOf S c → Reflected (colour r E)) '' P ∩
         {m : Reflected (colour r E) | letters r E x₀.1.1 ⊆ letters r E m.1}) ∈ 𝓝 m₀ := by
     refine ((h4.inter h5).preimage continuous_subtype_val).mem_nhds ⟨⟨x₀, (hPO x₀).2 hO₀, h2'⟩, ?_⟩
     show letters r E x₀.1.1 ⊆ letters r E m₀.1.1
@@ -302,7 +302,7 @@ theorem isOpenMap_mk [TopologicalSpace Z] [Finite J] (h : IsLift r E) : IsOpenMa
 variable (S)
 
 /-- the inclusion of a piece -/
-def chart (c : C) (m : half S c) : Cover S := mk S ⟨c, m⟩
+def chart (c : C) (m : halfOf S c) : Cover S := mk S ⟨c, m⟩
 
 variable {S}
 
@@ -380,7 +380,7 @@ theorem isCoveringMap_proj [TopologicalSpace Z] [Finite J] (h : IsLift r E) :
     refine mul_self_pos.2 fun h0 => ?_
     rw [h0, abs_zero] at hj
     exact zero_ne_one hj
-  have hhalf : ∀ m ∈ V, ∀ c, S.sign c = s₀ → m ∈ half S c := by
+  have hhalf : ∀ m ∈ V, ∀ c, S.sign c = s₀ → m ∈ halfOf S c := by
     intro m hm c hc
     show ∀ j, -1 < S.sign c j * m.1.2 j
     intro j
@@ -563,15 +563,15 @@ def collar (c : C) (τ : Finset B) : Set (Cover S) :=
   chart S c '' {m | ∀ b ∈ τ, b ∈ letters r E m.1.1}
 
 theorem collar_empty (c : C) : collar S c ∅ = range (chart S c) := by
-  have h1 : {m : half S c | ∀ b ∈ (∅ : Finset B), b ∈ letters r E m.1.1} = univ :=
+  have h1 : {m : halfOf S c | ∀ b ∈ (∅ : Finset B), b ∈ letters r E m.1.1} = univ :=
     eq_univ_of_forall fun m b hb => absurd hb (Finset.notMem_empty b)
   rw [collar, h1, image_univ]
 
 theorem isOpen_collar [TopologicalSpace Z] [Finite J] (h : IsLift r E) (c : C) (τ : Finset B) :
     IsOpen (collar S c τ) := by
   refine (isOpenEmbedding_chart h c).isOpenMap _ ?_
-  have h1 : {m : half S c | ∀ b ∈ τ, b ∈ letters r E m.1.1} =
-      ⋂ b ∈ τ, {m : half S c | b ∈ letters r E m.1.1} := by
+  have h1 : {m : halfOf S c | ∀ b ∈ τ, b ∈ letters r E m.1.1} =
+      ⋂ b ∈ τ, {m : halfOf S c | b ∈ letters r E m.1.1} := by
     ext m
     exact ⟨fun hm => mem_iInter₂.2 hm, fun hm => mem_iInter₂.1 hm⟩
   rw [h1]
@@ -581,10 +581,10 @@ theorem weaklyContractible_collar [TopologicalSpace Z] [Finite J] (h : IsLift r 
     (τ : Finset B)
     (hτ : ∀ a ∈ τ, ∀ b ∈ τ, a ≠ b → Meet E a b) : WeaklyContractible (collar S c τ) := by
   refine WeaklyContractible.image ?_ (isOpenEmbedding_chart h c).isInducing
-  have he : IsInducing (fun m : half S c => m.1.1) :=
+  have he : IsInducing (fun m : halfOf S c => m.1.1) :=
     IsInducing.subtypeVal.comp IsInducing.subtypeVal
   refine WeaklyContractible.of_image he ?_
-  have h1 : (fun m : half S c => m.1.1) '' {m | ∀ b ∈ τ, b ∈ letters r E m.1.1} =
+  have h1 : (fun m : halfOf S c => m.1.1) '' {m | ∀ b ∈ τ, b ∈ letters r E m.1.1} =
       {p : Z × (J → ℝ) | p ∈ Reflected (colour r E) ∧ (∀ j, -1 < S.sign c j * p.2 j) ∧
         ∀ b ∈ τ, b ∈ letters r E p} := by
     ext p

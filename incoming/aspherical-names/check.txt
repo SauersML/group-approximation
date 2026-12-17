@@ -1,2 +1,0 @@
-# aspherical-names, 2026-12-16: one name in the library is declared twice (GroupApproximation.Aspherical.half, in Glue.lean and in Reflection.lean); here it is halfOf in Reflection.lean, 24 places, no other change
-GroupApproximation.Aspherical.Reflection GroupApproximation.Aspherical.subsingleton_homotopyGroup_reflected GroupApproximation.Aspherical.pathConnectedSpace_reflected
