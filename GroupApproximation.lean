@@ -6576,6 +6576,15 @@ import GroupApproximation.RayGraphs.Model
 import GroupApproximation.RayGraphs.Regions
 import GroupApproximation.RayGraphs.Rigidity
 import GroupApproximation.RayGraphs.Wind
+import GroupApproximation.SectionConjecture.ClockGroup
+import GroupApproximation.SectionConjecture.Contradiction
+import GroupApproximation.SectionConjecture.Defs
+import GroupApproximation.SectionConjecture.FiniteModels
+import GroupApproximation.SectionConjecture.LocalModel
+import GroupApproximation.SectionConjecture.Main
+import GroupApproximation.SectionConjecture.PropertyT
+import GroupApproximation.SectionConjecture.Sanity
+import GroupApproximation.SectionConjecture.Unroll
 import GroupApproximation.Sigma1.Artin
 import GroupApproximation.Sigma1.Basic
 import GroupApproximation.Sigma1.ConjectureFails
