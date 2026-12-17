@@ -48,7 +48,9 @@ sources:
       agents and several short ones, in arXiv, reviews, MathOverflow, the DataCite register, public lists
       of results and the papers that cite the sources below. No earlier answer was found. Hausmann's
       paper of 1987 was not seen, except for its opening page. A search can miss work, and this is not a
-      certification of priority.
+      certification of priority. The public repository SauersML/group-approximation also has a written
+      proof, not formalized, for every dimension from 4 on
+      (research/degree-one-self-maps-need-not-be-equivalences.md on the main branch).
 
   - title: Problems in low-dimensional topology
     authors: [Robion Kirby]
@@ -120,6 +122,18 @@ sources:
       (OpenAI, 23 September 2026), by a short argument that is neither in that paper nor formalized here;
       the README sketches it. In the fourth compared theorem the map moreover is not injective on the fundamental group. The question
       was also asked on MathOverflow in 2018 (question 318743).
+
+  - title: A Counterexample to Kaplansky's Direct-Finiteness Conjecture in Characteristic Two
+    authors: [OpenAI]
+    year: 2026
+    type: paper
+    id: https://github.com/openai/math/tree/main/preprints/A-Counterexample-to-Kaplanskys-Direct-Finiteness-Conjecture-in-Characteristic-Two-September-23-2026
+    location: "23 September 2026, Theorem 1.1"
+    relationship: background
+    note: >-
+      A finitely presented group G, a finite field F of characteristic 2 and u, v in F[G] with uv = 1 and
+      vu not 1. By the short argument in the README this gives a finite complex with a self-map that has a
+      right inverse up to homotopy and is not a homotopy equivalence. Not used in the proof.
 
   - title: A universal finitely presented Kazhdan group isomorphic to its direct square
     authors: [Wei Ji, Jiang Yang]

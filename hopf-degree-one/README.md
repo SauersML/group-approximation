@@ -73,27 +73,25 @@ Also included, for Mathlib's singular homology: homotopy invariance, the Mayer-V
 
 ## What this builds on, and what is added
 
-**On the question.** In dimension at most 3 the answer is yes: the fundamental group is residually finite (J. Hempel, with
-geometrization), so every homomorphism from it onto itself is injective (A. I. Malcev). In dimension 4 it is yes for all groups with
-this last property, and in every dimension for virtually nilpotent groups (Hausmann 1987, quoted by R. J.
-[Daverman 1993](https://numdam.org/item/CM_1993__86_2_159_0/)). For every degree except `1` and `-1`, and every
-dimension from 6 on, Hausmann has self-maps that are not injective on the fundamental group, according to Kirby's list. Hausmann
-([2026](https://arxiv.org/abs/2612.12762), Theorem 4.1) and J. J. Rolland ([2015](https://arxiv.org/abs/1508.03670), Theorem 1.1)
-construct maps of degree one between two closed manifolds from a homomorphism of their groups. Added here: the two manifolds are the
-same.
+**On the question.** In dimension at most 4 the answer is yes if every homomorphism from the fundamental group onto itself is
+injective (Hausmann 1987, quoted by R. J. [Daverman 1993](https://numdam.org/item/CM_1993__86_2_159_0/), Theorem 2.2). In dimension
+at most 3 this is always so: the group is residually finite (J. Hempel, with geometrization; A. I. Malcev). In every dimension the
+answer is yes for virtually nilpotent groups (Hausmann 1987, quoted by Daverman). For every degree except `1` and `-1`, and every
+dimension from 6 on, Hausmann has self-maps that are not injective on the fundamental group, according to Kirby's list. From a
+homomorphism of groups, Hausmann ([2026](https://arxiv.org/abs/2612.12762), Theorem 4.1) constructs maps of nonzero degree and J. J.
+Rolland ([2015](https://arxiv.org/abs/1508.03670), Theorem 1.1) maps of degree one between two closed manifolds. Added here is a
+construction in which the two manifolds are the same, for every complex that dominates itself.
 
 **On complexes that dominate themselves.** D. Kołodziejczyk ([2014](https://arxiv.org/abs/1411.1032)) asked: "Is it true that for
-every polyhedron P, each homotopy domination of P over itself is a homotopy equivalence?" That the answer is no also follows from the
-counterexample to Kaplansky's direct finiteness conjecture (OpenAI, 23 September 2026), by a short argument that is neither in that
-paper nor formalized here. Here the map moreover is not injective on the fundamental group.
+every polyhedron P, each homotopy domination of P over itself is a homotopy equivalence?" That the answer is no also follows from
+OpenAI's [*A Counterexample to Kaplansky's Direct-Finiteness Conjecture in Characteristic Two*](https://github.com/openai/math/tree/main/preprints/A-Counterexample-to-Kaplanskys-Direct-Finiteness-Conjecture-in-Characteristic-Two-September-23-2026)
+(23 September 2026, Theorem 1.1), by a short argument that is neither in that paper nor formalized here. Here the map moreover is not injective on the fundamental group.
 
-Sketch of the short argument: the counterexample gives a finitely presented group `G` and square matrices `u`, `v` over `F₂[G]` with
-`uv = 1` and `vu ≠ 1`. Lift them to `Z/4[G]`; then `uv = 1 + 2x` is a unit, and dividing `v` by it gives `uv = 1` again. Let `K` be a
-finite 2-complex with fundamental group `G`, let `P` be the 3-sphere with a 4-cell attached by degree 2, and let `X` be the wedge of
-`K` with `k` copies of `P`, where `k` is the size of the matrices. Take the maps `X → X` that are the identity on `K` and send each
-copy of `P` into the lifts of these copies in the universal cover of `X`. Up to homotopy they are the matrices over `Z/4[G]`, with
-composition as product. So `u` and `v` give maps `g` and `s` with `g ∘ s` homotopic to the identity. But `u(1 - vu) = 0`, so `g` is
-not injective on `H₃` of the universal cover. Both maps are isomorphisms on the fundamental group.
+Sketch: the paper gives a finitely presented group `G`, a finite field `F` of characteristic 2 and `u`, `v` in `F[G]` with `uv = 1`
+and `vu ≠ 1`. Read them as `k × k` matrices over `F₂[G]`, and lift these to `ℤ/4[G]` so that still `uv = 1`. Let `P` be the 3-sphere
+with a 4-cell attached by degree 2; up to homotopy its self-maps are `ℤ/4`. So the matrices give self-maps of the wedge of `k` copies
+of `P` and a finite 2-complex with group `G`. The map of `u` has the map of `v` as a right inverse, but it is not injective on `H₃` of
+the universal cover.
 
 **On the group.** Wei Ji and Jiang Yang found a finitely presented group with `G ≅ G × G` before us
 ([preprint, 14 December 2026](https://doi.org/10.13140/RG.2.2.26320.14080)); ours is another one. According to a review, R. Hirshon
