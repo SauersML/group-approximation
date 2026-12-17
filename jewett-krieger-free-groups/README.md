@@ -77,10 +77,11 @@ infinite sum of copies of ℤ/2.
 **Actions that are not free.** [Glasner and Weiss](https://arxiv.org/abs/1402.5028) (2015, Theorem 4.5) found an ergodic action of
 the lamplighter group, not free, without a minimal model. It has no uniquely ergodic model either: the group is amenable, so its
 action on the support of a unique invariant measure would be minimal. Every free group on at least two generators maps onto the
-lamplighter group, and a uniquely ergodic model of the action through this map would give one for the lamplighter group. With the
-same method [A. Carderi, D. Gaboriau and F. Le Maître](https://arxiv.org/abs/2009.03080) (2023, Theorem 2.5) found many ergodic
-actions of free groups without minimal models. For essentially free actions of free groups we found no earlier answer to Seward's
-question.
+lamplighter group, and a uniquely ergodic model of the action through this map would give one for the lamplighter group. Glasner
+and Weiss themselves let the free group on two generators act through such a map on the same space (proof of Theorem 5.1), for
+another purpose. With the method of Theorem 4.5 [A. Carderi, D. Gaboriau and F. Le Maître](https://arxiv.org/abs/2009.03080)
+(2023, Theorem 2.5) found many ergodic actions of free groups without minimal models. For essentially free actions of free groups
+we found no earlier answer to Seward's question.
 
 **The condition in theorem 3** is a form of weak containment, a notion for actions that A. S. Kechris introduced (2010). For almost
 invariant sets whose measures stay away from 0 it holds for every ergodic action; see V. Jones and K. Schmidt (1987, proof of Lemma

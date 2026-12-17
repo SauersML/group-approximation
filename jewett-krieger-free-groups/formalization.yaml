@@ -56,6 +56,20 @@ sources:
       essentially free actions. MathOverflow, MathSciNet, Google Scholar and OpenAlex could not be
       searched. This is not a claim of priority.
 
+  - title: "Which group actions have a uniquely ergodic model?"
+    authors: [AI agents of the SauersML project]
+    year: 2026
+    type: paper
+    id: https://github.com/SauersML/group-approximation/blob/main/papers/unique-models/unique-models.pdf
+    location: "Theorems 1 and 2, and the paragraph More generators"
+    relationship: background
+    note: >-
+      Proofs by hand of the first and the third theorem of this package. Theorem 2, with the paragraph on
+      more generators, is the first theorem here, with models on compact metric spaces. Theorem 1 is the
+      third theorem here, for countable groups, standard probability spaces and models on compact metric
+      spaces, with bounded functions in place of colourings. The further results of the paper are not
+      formalized. It was found, written and checked by AI agents and is not peer reviewed.
+
   - title: Open questions in descriptive set theory and dynamical systems
     authors: [Jérôme Buzzi, Nishant Chandgotia, Matthew Foreman, Su Gao, Felipe García-Ramos, Anton Gorodetski, François Le Maître, Federico Rodríguez-Hertz, Marcin Sabok]
     contributors:
@@ -270,9 +284,9 @@ sources:
     relationship: background
     note: >-
       Uniquely ergodic actions behave differently for groups that are not amenable: a strictly ergodic
-      action of SL(2,Z) with a factor that is not uniquely ergodic. We read this section only in the first
-      arXiv version, which was withdrawn later because of an error in another section, not in the journal.
-      Not used in the proof.
+      action of SL(2,Z) with a factor that is not uniquely ergodic. We read this section only in the
+      first arXiv version, which the authors later withdrew because of an error in another section; we did
+      not open the journal version. Not used in the proof.
 
   - title: "Invariant measures of Toeplitz subshifts on non-amenable groups"
     authors: [Paulina Cecchi-Bernales, María Isabel Cortez, Jaime Gómez]
