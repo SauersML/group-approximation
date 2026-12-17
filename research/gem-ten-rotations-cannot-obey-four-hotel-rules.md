@@ -7,7 +7,7 @@ artifacts: [research/artifacts/drafts-1217/gem-ten-rotations-cannot-obey-four-ho
 distinct_from:
   gem-fair-bundles-double-in-the-hotel: "The same fair bundles and the same doubling. There the statement is about a sequence of imitations of a group. Here it is about ten orthogonal matrices and finitely many equations, with one error that does not depend on the dimension, and the central sign flip is replaced by the number -1."
 ---
-**Status.** A written proof exists; nobody but its author has read it. It is in `research/artifacts/drafts-1217/gem-ten-rotations-cannot-obey-four-hotel-rules-draft.md`, about 2.7 pages by its length, and half a page more for the step to groups. Hence no route.
+**Status.** A written proof exists. One reader went through it line by line and found it correct; a second compared it step by step with a longer draft and found no step lost. Both knew versions before it, so a fresh reader is still missing. It is in `research/artifacts/drafts-1217/gem-ten-rotations-cannot-obey-four-hotel-rules-draft.md`, about 2.5 pages by its length, and a third of a page more for the step to groups. Hence no route.
 
 **Statement.** Take ten letters: `S = (f, f', i, z, f_+, f'_+, i_+, z_+)`, `x` and `b`. For `s = f, f', i, z` the letter `s_+` is in `S`; for `s = t_+` with `t` one of these four, `s_+` is the word `i f s f i`. Put `a = f'f`, `s_0 = s_+ a s_+ a^-1`, `s_k = a^k s_0 a^-k` and `z' = f z_0 f`. There is a number `delta > 0` such that for no `d` there are ten orthogonal `d x d` matrices for which these equations hold up to `delta` in the operator norm, for all `s, t` in `S` and all different `j, k` in `0, ..., 999`:
 1. `s_k s_k = 1` and `(s_+ s_k)^2 = 1`;
@@ -26,5 +26,5 @@ distinct_from:
 
 ## Attempts
 - *One page.* Not reached. The hotel and step 2 take most of the length.
-- *Checks so far.* Small programs confirm the four rules on random states of the hotel for the rooms 0 to 2, the averaging inequality, and the repair of almost orthogonal matrices. They do not test steps 2 to 5 as a whole.
+- *Checks so far.* Small programs confirm the four rules on random states of the hotel for the rooms 0, 1, 2, 7, 500 and 999, the lengths of the words (at most 4015 letters), and the averaging inequality. They do not test steps 2 to 5 as a whole.
 - *Errors on average (hyperlinear, sofic).* Not covered. The proof uses that an equation costs at most `2 delta |u|` for all matrices `u` alike, and this holds only in the operator norm.
