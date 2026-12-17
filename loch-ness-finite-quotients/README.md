@@ -34,14 +34,14 @@ this is quoted and not proved here. The first theorem also answers neighbouring 
 - Question 2.8 of the list of 2021, for finite groups: "Does there exist a single mapping class group for which every countable (or
   finite) group is a quotient?" For countable groups this surface is no example (J. Lanier and Vlamis
   [2021](https://arxiv.org/abs/2105.11280), Corollary 1.1).
-- Question 2.7 of that list asks for a finite (or countable) group that is not the quotient of a mapping class group of a surface of
-  infinite genus. There is no finite one.
-- Question 2.3 of that list asks whether every subgroup of finite or countable index comes from the end space or from the
-  abelianization. For this surface the answer is no: it has one end, and the alternating group on five letters is a quotient. For
-  two ends the answer no follows quickly from work of J. Aramayona, Patel and Vlamis ([2017](https://arxiv.org/abs/1711.03132)).
-- For this surface only, two problems in the list of a workshop at the American Institute of Mathematics (2019). Problem 4.35: "Are
-  there any finite non-abelian quotients of PMap(S) or Map(S)?" Yes. Problem 4.45, first question: "Must every homomorphism factor
-  through an abelian subgroup?" No.
+- Question 2.7 of that list asks for a finite (or countable) group that is not the quotient of a (finite-index subgroup of a)
+  mapping class group of a surface of infinite genus. There is no finite one.
+- Question 2.3 of that list asks whether every subgroup of finite or countable index is the pullback of a subgroup of the
+  homeomorphism group of the end space or of the abelianization. For this surface the answer is no: it has one end, and the
+  alternating group on five letters is a quotient. For two ends the answer no follows quickly from work of J. Aramayona, Patel and
+  Vlamis ([2017](https://arxiv.org/abs/1711.03132)).
+- For this surface only, Problem 4.35 in the list of a workshop at the American Institute of Mathematics (2019): "Are there any
+  finite non-abelian quotients of PMap(S) or Map(S)?" Yes.
 
 ## The idea
 
