@@ -6105,6 +6105,11 @@ import GroupApproximation.LochNess.Turn
 import GroupApproximation.LochNess.TwistCount
 import GroupApproximation.LochNess.TwistLift
 import GroupApproximation.LochNess.Winding
+import GroupApproximation.ManifoldDegree.ChartBalls
+import GroupApproximation.ManifoldDegree.CompactSupport
+import GroupApproximation.ManifoldDegree.CoversOnce
+import GroupApproximation.ManifoldDegree.LocalDegree
+import GroupApproximation.ManifoldDegree.TopClass
 import GroupApproximation.Manuscript.SimpleKazhdanSofic.Full.StepanovMatui.MatuiLocal
 import GroupApproximation.Manuscript.NonMFNotes.Full.TorsionFreeGateVK.LetterDisc
 import GroupApproximation.Manuscript.SimpleKazhdanSofic.Full.LVLowKZeroCore.Clearing
