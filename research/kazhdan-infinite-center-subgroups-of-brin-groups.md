@@ -22,5 +22,5 @@ property (T), its center consists of the constant maps, it has no nontrivial fin
 - The case of `2V` (`kazhdan-subgroups-of-2v-have-finite-center`).
 - Whether Deligne's lattices or the Torelli quotients embed in some `nV`. This only removes one possible reason why they might not.
 
-The bound `n_0` is the one in the theorem of Sauer and Schesler, who give no value. By `brin-all-finite-tapes-kazhdan`, every `N >= 3` would do. Status of that result: written proof,
-reviewed by AI agents only; no human expert and no proof assistant has checked it; large `n` is due to Sauer and Schesler (preprint).
+The bound `n_0` is the one in the theorem of Sauer and Schesler, who give no value. By `brin-all-finite-tapes-kazhdan`, every `N >= 3` would do. Status of that result:
+proved in Lean 4 for every `n >= 2`; no human expert has reviewed it; for all large `n` it is a theorem of Sauer and Schesler, preprint.

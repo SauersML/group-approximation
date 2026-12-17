@@ -12,7 +12,7 @@ requires:
 
 A second proof of the target. It uses property (T), and none of the direct collapse arguments for `2V`.
 
-Let `n >= 2` and `G = nV`. `G` has property (T) by `brin-all-finite-tapes-kazhdan` (written proof, reviewed by AI agents only; no human expert and no proof assistant has checked it; large `n` is due to Sauer
+Let `n >= 2` and `G = nV`. `G` has property (T) by `brin-all-finite-tapes-kazhdan` (proved in Lean 4 for every `n >= 2`; no human expert has reviewed it; for all large `n` it is a theorem of Sauer
 and Schesler, preprint). So by `higher-brin-groups-via-branching-pairs` every homomorphism from `G` to the unitary group of a tracial matrix
 ultraproduct, or of a norm corona of matrix algebras, is trivial. A countable hyperlinear group embeds in a group of the first kind, and a countable MF group in one of the second kind. `G` is countable and not
 trivial, so it is neither hyperlinear nor MF. Sofic groups are hyperlinear (`sofic-implies-hyperlinear`), so `G` is not sofic.
