@@ -101,11 +101,12 @@ geometry and zero by algebra.
   [in 1953](https://doi.org/10.2307/2372495), also with Steenrod squares.
 
 We read Problem LIX and the text around it, the passages named above in Blackadar's book and in the papers by Rieffel
-(Question 9), by Elliott, Li and Niu, by Toms and Winter and by Borel and Serre, the first pages of Toms's paper, and the
-introductions of Ravnanger, Rørdam and Toyota and of Freudenthal. The other works were not opened. The Lean files on singular
-homology and cohomology are adapted from [akopjan/HamSandwich](https://github.com/akopjan/HamSandwich) (Apache License 2.0;
-its README names the tools that helped to write it). The formal proof rests on Lean 4 and Mathlib, with the work of all their
-contributors. We claim no approval by anybody cited here.
+(Question 9), by Elliott, Li and Niu, by Toms and Winter, by Borel and Serre and by Blanchard, Rohde and Rørdam, the first
+pages and Section 6 of Toms's paper, and the introductions of Ravnanger, Rørdam and Toyota and of Freudenthal. The other
+works were not opened. The Lean files on singular homology and cohomology are adapted from
+[akopjan/HamSandwich](https://github.com/akopjan/HamSandwich) (Apache License 2.0; its README names the tools that helped to
+write it). The formal proof rests on Lean 4 and Mathlib, with the work of all their contributors. We claim no approval by
+anybody cited here.
 
 ## What can be reused
 

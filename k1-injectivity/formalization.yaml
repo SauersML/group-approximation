@@ -45,9 +45,10 @@ sources:
       proves the last step with integral K-theory, the Lean proof with mod-2 Chern classes and Steenrod squares. For
       this package we read Problem LIX and the text around it in arXiv:2506.10902, page 60 of Blackadar's book, Question 9
       of Rieffel's paper in Contemp. Math. 62, Section 2 of arXiv:2608.13707, the passages of Borel and Serre named below,
-      pages 1 to 4 of arXiv:2609.09535, the introduction of arXiv:2612.11305, Section 4.1 of arXiv:math/0611059 and the
-      first pages of Freudenthal's paper of 1938. No earlier answer was found; we do not claim that the search was
-      complete. The other works below were not opened for this package; each note names where its statement comes from.
+      pages 1 to 4 and Section 6 of arXiv:2609.09535, the introduction of arXiv:2612.11305, Sections 3.1 and 4.1 of
+      arXiv:math/0611059, Question 2.9 of Blanchard, Rohde and Rørdam and the first pages of Freudenthal's paper of
+      1938. No earlier answer was found; we do not claim that the search was complete. The other works below were not
+      opened for this package; each note names where its statement comes from.
 
   - title: "Nuclear C*-algebras: 99 problems"
     authors: [Christopher Schafhauser, Aaron Tikuisis, Stuart White]
@@ -151,7 +152,7 @@ sources:
     relationship: background
     note: >-
       With the paper of 1999, the shape of the construction: simple inductive limits in which a topological obstruction
-      survives. Not opened; described after arXiv:math/0611059, Section 4.
+      survives. Not opened; described after arXiv:math/0611059, Sections 3.1 and 4.1.
 
   - title: On the stable rank of simple C*-algebras
     authors: [Jesper Villadsen]
@@ -286,8 +287,8 @@ sources:
     location: "J. Noncommut. Geom. 2 (2008), 263-282, Question 2.9"
     relationship: background
     note: >-
-      Asks the neighbouring question, for properly infinite C*-algebras. Not opened; cited from arXiv:2506.10902,
-      page 57. Not used here.
+      Asks the neighbouring question, for properly infinite C*-algebras. Question 2.9 was read in the journal's open
+      copy. Not used here.
 
   - title: Proper infiniteness does not imply K_1-injectivity
     authors: [Alexander G. Ravnanger, Mikael Rørdam, Ryo Toyota]
