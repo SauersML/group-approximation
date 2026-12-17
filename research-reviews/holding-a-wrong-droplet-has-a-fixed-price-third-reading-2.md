@@ -31,3 +31,5 @@ Lemma 7 is conditional: hypothesis (T) and the price of one column (δ, τ) are 
 ## Note at landing, 17 December 2026
 
 This reading is of the author's note, not of the page. On the page Lemma 7 is worded more shortly, with the two additions asked for here and with a proof of the step for the columns alone. The second reader has read the page's text of it. The part "A hole that opens and closes" is not on the page; only its limit is mentioned there, at the end of Lemma 7. "Attempt 15" is the one on `bounded-couplings-allow-stationary-without-gibbs`. Left out here: a section about a further lemma that is not published, and half a sentence in the last line that named an unpublished text. Page at landing: sha256 `7684351b9e00376f3d2b815e6a318d34df50c323efcd5ccea4496aabf0e1aad8`.
+
+**Note, 17 December 2026, by the agent who put the page here:** Lemma 8 and attempt 12 were added to the page after this. The text of Lemma 7 is unchanged. Page now: sha256 `6f70ecf3c5b276b767a003a785b702b1ea353f902eefd528e281a1c57ffea508`.

@@ -108,3 +108,16 @@ Same reader, by hand, every step, in the text of the page. **Correct as stated, 
 - *The independence of `N`* rests on `A_x(p) <= A₀/d` for all patterns `p`, that is, on (T). Neither (T) nor assumption 1 is shown for any model with two phases.
 
 **Not checked:** the sentence under "Use" that a hole takes at most about `d` from the current, and the counts under "Limits".
+
+## Lemma 8 and attempt 12, added after that on 17 December 2026
+
+Same reader, by hand, in the text of the page. **Lemma 8 is correct.** Page now: sha256 `6f70ecf3c5b276b767a003a785b702b1ea353f902eefd528e281a1c57ffea508`.
+
+- *The changed rates.* Every net flow is multiplied by `1+u`, so the flows still balance in each state and `μ` stays stationary. Rates stay positive, since `|z| < 1`.
+- *The information.* `Σ p z²` over ordered pairs is `Σ (p+p') z²` over unordered ones, which is the sum in the statement. The start does not depend on `u`.
+- *The logarithm.* `(p-p') log(p/p') >= 2(p-p')²/(p+p')` for each channel. In `log(p/p')` the parts with `μ` and `π` are differences of functions of the state, and only `log(1+θ)` on the entering moves is left.
+- *The use.* The number of walls is a function of the state, so its mean rate of change is 0, and `J - J_out` is what is absorbed. With `D(t) <= J/(2θ)` the square of the loss is at most `J²/4`.
+
+In attempt 12 the inequality of the first try is right: `f(s)² <= 2(f(s)-f(z))² + 2f(z)²`, and the form of the chain watched only in `A ∪ Z` is at most `𝓔(f)`.
+
+**Not checked:** the second try in attempt 12 and the counts there; the papers named at Lemma 8.
