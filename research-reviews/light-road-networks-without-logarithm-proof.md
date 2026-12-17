@@ -173,3 +173,10 @@ factor `ε`: `ε^2 D n = ε · (εD) n ≤ C ε n 2^(j-m)`. So Lemma 2 of [L] gi
 2. Lemma A: say that the new set is connected because each `Y_x` contains `G ∩ ∂B(x,t_x)`.
 
 The verdict holds with or without them.
+
+# Names and versions on main
+
+- `light-road-networks-without-logarithm`: sha256 `11cdc311d4d76d9442479d790be35b9683ec2c2ce1527591b58b790723af321c`
+- `light-road-networks-without-logarithm-proof`: sha256 `f4d22170f910645b31e6b94c2418f142a13bf46ed401a614a66d5d15151497ce`
+
+On 17 December 2026 the claim page got more exact credits (who asked, the upper bound before). The readers did not read these lines. The proof page is the author's text with the wording changes named at the top.

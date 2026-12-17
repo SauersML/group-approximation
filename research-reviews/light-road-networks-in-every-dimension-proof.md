@@ -248,9 +248,9 @@ citation, credit). The new sentences are right. In particular the level `i+1` is
 
 ## Names and versions on main
 
-- `light-road-networks-in-every-dimension`: sha256 `f03d47b5d8877bde39af478fa323f0bbfc4aa6b8932f95c450ba0139eeb65074`
+- `light-road-networks-in-every-dimension`: sha256 `0dc0648c4428fbce8ad350c37d93018248ecdd4bebf086e076d78a4fcdd2a477`
 - `light-road-networks-in-every-dimension-proof`: sha256 `8f9808abaf42bb11cbc68f2e93c33937695d508989babc5c41e9480ff174dfb2`
 
 Later on 17 December 2026 the claim page got more exact sources: who asked first, the version with the earlier upper bound, and a comparison with trees for one root. The theorem, the values in the table and the proof page did not change, and the readers did not read the new lines. The same day the paragraph "Who asked" was changed once more: it quotes the sources in their own words.
 
-On 17 December 2026 both pages got the credit to J. Azzam and R. Schul for the plan of Sections 3 and 4, and the claim page two more sources for the question. No step of the proof changed, and the readers did not read the new lines. These credits got their final wording later the same day.
+On 17 December 2026 both pages got the credit to J. Azzam and R. Schul for the plan of Sections 3 and 4, and the claim page two more sources for the question. No step of the proof changed, and the readers did not read the new lines. These credits got their final wording later the same day. Later the claim page got the sentences that say that the logarithm can go: `light-road-networks-without-logarithm`.
