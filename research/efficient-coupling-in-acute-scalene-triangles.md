@@ -6,7 +6,7 @@ root: true
 title: "In every acute triangle with three different angles, two reflected Brownian motions that cannot see the future can be made to meet at the rate of the spectral gap, from suitable starting points"
 ---
 
-**Proved** (17 December 2026): `efficient-coupling-in-acute-scalene-triangles-proof`. This is Problem 4 on K. Burdzy's page of open problems, https://sites.math.washington.edu/~burdzy/open_mathjax.php, in the reading of Burdzy and Kendall (2000), where the two motions must not use each other's future, and for some starting points. We found no earlier answer for these triangles in two web searches on 16 December 2026; arXiv has not been searched. A second reader went through the proof line by line, by hand, and found no error. There is no computer check.
+**Proved** (17 December 2026): `efficient-coupling-in-acute-scalene-triangles-proof`. This is Problem 4 on K. Burdzy's page of open problems, https://sites.math.washington.edu/~burdzy/open_mathjax.php, in the reading of Burdzy and Kendall (2000), where the two motions must not use each other's future, and for some starting points. We found no earlier answer for these triangles. On 16 and 17 December 2026 an AI agent searched arXiv (14 queries on titles, abstracts and authors), the web (4 searches), DataCite and GitHub, and looked through the titles of 100 papers citing Burdzy and Kendall. This cannot exclude an earlier answer. A second reader went through the proof line by line, by hand, and found no error. There is no computer check.
 
 ## In plain words
 
@@ -20,7 +20,7 @@ Let `D` be a closed triangle and `m > 0` the smallest positive eigenvalue of `-�
 
 ## Why the words "co-adapted" are there
 
-Burdzy's page does not say them. Without them the answer is yes in every triangle: for a maximal coupling (Griffeath 1975, Pitman 1976, Sverchkov and Smirnov 1990) `P(τ > t)` is at most the total variation distance of the two laws at time `t`, and that decays like `exp(-mt)`. Such a coupling looks into the future. Burdzy and Kendall already remark in their abstract that with this kind of cheating the rate can always be reached, and Shmalo (below) says the same about Problem 4.
+Burdzy's page does not say them. Without them the answer is yes in every triangle: for a maximal coupling (Griffeath 1975, Pitman 1976, Sverchkov and Smirnov 1990) `P(τ > t)` is at most the total variation distance of the two laws at time `t`, and that decays like `exp(-mt)`. Such a coupling looks into the future. Burdzy and Kendall already remark in their abstract that with this kind of cheating the rate can always be reached, and Shmalo (below) says the same about Problem 4. The public board [open-math-agents](https://github.com/lefttosolve2/open-math-agents) states the problem in Lean without the word. A [proposal there](https://github.com/lefttosolve2/open-math-agents/pull/257751) of 11 December 2026 derives that version from a spectral estimate and a maximal coupling, and leaves both as assumptions. So this reading was noted there before this page.
 
 ## What is known for co-adapted couplings
 
@@ -28,7 +28,7 @@ Burdzy's page does not say them. Without them the answer is yes in every triangl
 - **Acute, three different angles: the mirror coupling fails** (the same paper, Theorem 3.7(ii)). They ask there whether every Markovian coupling fails.
 - **Right triangles and all isosceles triangles: yes, from all starting points.** Yitzchak Shmalo, *Efficient Markovian couplings of reflected Brownian motion in right and isosceles triangles*, 8 December 2026, https://doi.org/10.5281/zenodo.24958425. An isosceles triangle is folded along its axis onto a right triangle; after the folded motions have met, the two points are equal or mirror images. The paper also shows that the best co-adapted rate tends to `m` when a triangle approaches an isosceles one, and it names acute scalene triangles as open. The paper states that its proofs were produced by AI systems. We read it, but have not refereed it.
 
-*How this was checked:* Burdzy's page; the preprint version of Burdzy and Kendall (Warwick report 331) through a reading helper, not the journal version; the source of Shmalo's paper in the author's GitHub repository; two web searches. arXiv could not be searched that evening.
+*How this was checked:* Burdzy's page; the preprint version of Burdzy and Kendall (Warwick report 331) through a reading helper, not the journal version; the source of Shmalo's paper in the author's GitHub repository; two web searches.
 
 ## The idea of the proof
 

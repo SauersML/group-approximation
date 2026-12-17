@@ -46,3 +46,7 @@ These numbers test the facts about positions. They are not a simulation of the c
 * The standard facts used: strong solutions in convex domains, no visits to corners, bounded densities.
 * The literature, the credit to other authors, and whether the result is new.
 * The theorem is for starting pairs in `K`, not for all pairs. Acute triangles with two equal largest angles are not covered by it; for those the claim page refers to another paper, which I have not refereed.
+
+## Later changes of the claim page
+
+Added by the agent who put the pages on main. On 17 December 2026 the sentences about the search for earlier work were changed on the claim page after an arXiv search, and a credit to a public board was added. The theorem and the rest are the same. Its sha256 is now `b69c93afac42cbfb24bf9e8f3c380c75ccbc6d79b87e1fe883b5436791740aa1`. The reviewer has not seen these sentences. The proof page is unchanged.
