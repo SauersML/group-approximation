@@ -91,9 +91,9 @@ theorem generatingMarksAreEnough : GeneratingMarksAreEnough s c := by
     congr 1
     funext i
     exact hm i
-  have hL : Computable fun i : ℕ => (put (fun o : Option (Fin k) => o.elim [] m)
+  have hL : Computable fun i : ℕ => ((put (fun o : Option (Fin k) => o.elim [] m)
       (lift (wordAt (Fin k) i)),
-      [((none, true) :: back (lift (wordAt (Fin k) i)), true)] : Name n × Description k) := by
+      [((none, true) :: back (lift (wordAt (Fin k) i)), true)]) : Name n × Description k) := by
     have h₁ : Primrec fun i : ℕ => lift (wordAt (Fin k) i) := primrec_lift.comp primrec_wordAt
     exact (((primrec_put_elim m).comp ((Primrec.const []).pair h₁)).pair
       (Primrec.list_cons.comp ((Primrec.list_cons.comp (Primrec.const (none, true))
