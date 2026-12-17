@@ -33,4 +33,4 @@ There are `mu` in `[1, M]` and `C, c > 0`, depending on the rule, `l` and `M`, s
 A. P. Kartun-Giles, M. Barthelemy and C. P. Dettmann ([arXiv:1906.04314](https://arxiv.org/abs/1906.04314)) report exponents `2/5` and `7/10` for the Gabriel graph, the relative neighbourhood graph and the Delaunay triangulation. With walking allowed, at any fixed speed however small, and a greatest road length, such exponents are impossible, because they exceed `1/3` and `2/3`. This does not contradict their numbers, which are for networks without walking.
 
 * The constants depend on `M` and `l`, and nothing is said about how. So one cannot let `M` or `l` go to infinity.
-* There is no lower bound here. A draft in the same repository (`separating.tex`) proposes one of the matching order for the class of item 1. It has no Lean proof, and we have not checked it.
+* There is no lower bound here. A draft in the same repository (`separating.tex`) proposes one of the matching order for the class of item 1, under the extra condition that there is a strictly favourable crossing on one fixed scale. It has no Lean proof, and we have not checked it.
