@@ -1,5 +1,7 @@
 # Draft, not confirmed: a flat Ising interface stays within a power of log L up to the critical temperature, and a bound for mixing
 
+**Replaced.** This draft has a gap in section 2. The proof without the gap, read by two others, one of them for section 2 only, is `ising-plus-boundary-mixing-bound-up-to-criticality-proof`; this text is kept as a record only.
+
 **Not correct as written: a reader found a gap in section 2 (17 December 2026).** A layer with few bad boxes need not have one giant cluster. Sections 3 to 6 use the result of section 2. Written by an AI agent on 2026-12-17. Second version: the first one had errors in sections 3, 4 and 6 (box densities, bad boxes in a column, sites next to the side walls).
 
 Let `d ≥ 3`, `D = d-1`, `β > β_c(d)`. The weight of a configuration is `exp(β Σ σ_uσ_v)`, the sum over pairs of neighbours; `m* > 0` is the mean spin in the plus phase. `c, C > 0` depend on `d` and `β` and may change. A site is `u = (x,z)` with height `z`. For a box `Λ`, `<.>_Λ^+` has plus outside, and `<.>_Λ^h` has the *flat* boundary condition of level `h`: plus outside at heights `≥ h`, minus outside at heights `< h`.
