@@ -18,6 +18,7 @@ Two words. `s(G)` is B. Seward's supremum of the finite Rokhlin entropies of fre
 | Over sofic groups `s(G)` is infinite, so information is respected | known: Bowen, Seward | |
 | A ghost makes `s(G)` finite, with an explicit bound. So groups with `s(G)` infinite have no ghosts | proved here, most of it Seward's argument | `ghosts-bound-the-rokhlin-supremum` |
 | `s(G)` is finite exactly if a pigeonhole principle fails: over the space of proper colourings of `G` a full shift embeds, by one local rule and without any error, in a full shift with fewer letters | proved here | `rokhlin-maximality-is-an-exact-pigeonhole-principle` |
+| Without any measure: the number of letters of a full shift can be read off from the free points of the shift exactly if `s(G)` is infinite. If `s(G)` is finite, one shift with finitely many letters contains every free system with finitely many letters. If `s(G) = 0`, a shift with 16 letters contains every free action, up to sets that no invariant measure sees | proved here, on Seward's theory; for sofic groups the first half is known: Thomas, after Bowen | `entropy-or-one-shift-contains-all` |
 | Shannon's theorem on noisy channels holds over `G` exactly if `s(G)` is infinite. If `s(G)` is finite, every channel with a capacity above `s(G)` carries every independent source | proved here, on Seward's theory | `noisy-channels-over-groups-follow-rokhlin-entropy` |
 | If `ST = 1` and `TS != 1` for matrices over `F[G]`, `F` a finite field, there is a paradox; over `G x (C_2 wr Z)` all nontrivial shifts are isomorphic. Such `G` can be torsion-free and hyperbolic | proved here; the groups are due to OpenAI and to Mghirbi and Douglas | `stable-finiteness-failure-gives-bernoulli-paradox` |
 | The same for every ghost with finite memory, linear or not | proved here | `finite-memory-ghosts-give-bernoulli-paradox` |
@@ -27,6 +28,7 @@ Two words. `s(G)` is B. Seward's supremum of the finite Rokhlin entropies of fre
 | Over free groups, surface groups, right-angled Artin groups and all other RFRS groups the full shift with `n` letters splits into two parts only if `n` is composite | proved here; for `Z^d` known: Meyerovitch | `full-p-shift-over-rfrs-groups-is-direct-prime` |
 | Whether there is a paradox can be seen from the orbits of cheap coins alone; the group law is not needed | proved here | `bernoulli-paradox-is-seen-by-coin-orbit-relations` |
 | `s(G)` infinite passes to subgroups, to groups of finite index above, and to limits of groups | proof here, not yet read by a second reader | `bernoulli-rokhlin-maximality-passes-to-subgroups`, `rokhlin-maximality-closed-under-local-embeddings` |
+| `s(G)` infinite passes to amalgams over amenable subgroups, and to all graphs of groups with amenable edge groups | proved here | `rokhlin-maximality-passes-to-amalgams` |
 | If a subgroup with `s` finite commutes with finite subgroups of unbounded order, then `s = 0` | known for direct products: Seward; in this form a proof here, not yet read by a second reader | `rokhlin-supremum-dichotomy-with-centralized-self-copies` |
 
 ## The chain of properties
