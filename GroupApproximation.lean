@@ -7315,6 +7315,7 @@ import GroupApproximation.Manuscript.NonMF.TWWLanes.TraceKernelInterface.Reducti
 import GroupApproximation.Manuscript.NonMF.TWWLanes.TraceKernelInterface.UltraHomDischarge
 import GroupApproximation.Manuscript.NonMF.TWWLanes.TraceKernelInterface.UpstreamStatements
 import GroupApproximation.Manuscript.NonMF.TWWLanes.TraceKernelLift.Statement
+import GroupApproximation.Percolation.JumpInequality
 
 /-!
 # An unconditional construction of a finitely presented nonsofic group

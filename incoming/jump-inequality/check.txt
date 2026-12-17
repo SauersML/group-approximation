@@ -1,2 +1,0 @@
-# jump-inequality, 2026-12-17 12:03: Percolation: the variance of a function of the open edges, over the logarithm of time, is paid for by its squared jumps
-GroupApproximation.Percolation.JumpInequality GroupApproximation.Percolation.efron_stein GroupApproximation.Percolation.lintegral_variance_le_sum_sq_jumps
