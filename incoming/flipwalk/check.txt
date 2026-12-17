@@ -1,0 +1,9 @@
+# flipwalk, 2026-12-17 10:53: The flip walk on triangulations of a polygon has a relaxation time of at least n^(3/2) log n
+GroupApproximation.FlipWalk.Statement GroupApproximation.FlipWalk.SlowerThanThreeHalves
+GroupApproximation.FlipWalk.Gap GroupApproximation.FlipWalk.gap_mul_variance_le
+GroupApproximation.FlipWalk.Geometry GroupApproximation.FlipWalk.isFlip_iff
+GroupApproximation.FlipWalk.Flips GroupApproximation.FlipWalk.mem_nb_iff GroupApproximation.FlipWalk.card_nb
+GroupApproximation.FlipWalk.Paths GroupApproximation.FlipWalk.series_path_eq GroupApproximation.FlipWalk.sum_energy
+GroupApproximation.FlipWalk.Catalan GroupApproximation.FlipWalk.sum_bin_two
+GroupApproximation.FlipWalk.Estimates GroupApproximation.FlipWalk.sq_le_variance
+GroupApproximation.FlipWalk.Main GroupApproximation.FlipWalk.slowerThanThreeHalves GroupApproximation.FlipWalk.not_atMostThreeHalves GroupApproximation.FlipWalk.walk_row_sum
