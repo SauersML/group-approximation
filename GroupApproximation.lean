@@ -6530,6 +6530,12 @@ import GroupApproximation.NaiveEntropy.Statement
 import GroupApproximation.NaiveEntropy.Topological
 import GroupApproximation.NaiveEntropy.Translate
 import GroupApproximation.NaiveEntropy.Weights
+import GroupApproximation.NearGrowth.Choices
+import GroupApproximation.NearGrowth.Defs
+import GroupApproximation.NearGrowth.Group
+import GroupApproximation.NearGrowth.Growth
+import GroupApproximation.NearGrowth.Main
+import GroupApproximation.NearGrowth.Space
 import GroupApproximation.PerfectOrGuessing.Algebra
 import GroupApproximation.PerfectOrGuessing.Blocks
 import GroupApproximation.PerfectOrGuessing.Compress

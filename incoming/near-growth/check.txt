@@ -1,7 +1,0 @@
-# near-growth, 2026-12-16 20:42: NearGrowth: a near action can grow faster than its group
-GroupApproximation.NearGrowth.Defs
-GroupApproximation.NearGrowth.Choices NearGrowth.IsGrowthFunction.asympLE NearGrowth.exists_isGrowthFunction
-GroupApproximation.NearGrowth.Group NearGrowth.growth_le_exp
-GroupApproximation.NearGrowth.Space NearGrowth.exists_nearAction
-GroupApproximation.NearGrowth.Growth NearGrowth.exists_nearAction_growth
-GroupApproximation.NearGrowth.Main NearGrowth.exists_fast_nearAction NearGrowth.exists_nearAction_not_le_exp_four_fifths NearGrowth.exists_nearAction_faster_than_group NearGrowth.not_nearActionsGrowAtMostLikeGroup NearGrowth.not_question8B1
