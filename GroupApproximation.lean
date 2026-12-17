@@ -7409,6 +7409,13 @@ import GroupApproximation.Meta.AxiomGuard
 import GroupApproximation.Percolation.JumpInequality
 import GroupApproximation.RandomWord.Basic
 import GroupApproximation.RandomWord.EndPoint
+import GroupApproximation.Taut.Boundary.Atoms
+import GroupApproximation.Taut.Boundary.Domain
+import GroupApproximation.Taut.Boundary.Ergodic
+import GroupApproximation.Taut.Boundary.Main
+import GroupApproximation.Taut.Boundary.OneGroup
+import GroupApproximation.Taut.Boundary.Pairs
+import GroupApproximation.Taut.Boundary.Statement
 import GroupApproximation.Taut.Frame.Coupling
 import GroupApproximation.Taut.Frame.Defs
 import GroupApproximation.Treeable.Alternating
