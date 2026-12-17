@@ -1,6 +1,4 @@
 # Lanes that are not built for now, one name in a line. The workflow lean-lanes reads this file.
-# Holds one file that is not in the library, Ising/RearrangeMass.lean:
-ising-shift
 # Paused by their authors:
 orderable-laws
 cheap-shuffles

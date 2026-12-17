@@ -1,11 +1,12 @@
 """Move Lean files from incoming/LANE/ to their places on main after a green check (plain git, hooks on).
-  land_lean.py LANE -m MSG --read-by NAME [--as NAME] [--commit SHA] [--only FILE,FILE] [--lines-read] [--changes-read]    DRY=1 in front checks everything and lands nothing
+  land_lean.py LANE -m MSG --read-by NAME [--as NAME] [--commit SHA] [--only FILE,FILE] [--lines-read] [--changes-read] [--comments-behind]    DRY=1 in front checks everything and lands nothing
 --read-by: who, other than the author, has read the statements. --commit: an earlier green build instead of the newest. --only: some of its files.
 --lines-read: the log lists lines that main's source check looks at, and you have read them.
 --changes-read: the landing changes files that main already has, and you have read the difference.
+--comments-behind: files behind the landed ones may differ from the build in comments only; compared here, and printed. A later build confirms it.
 Rule: every project file behind the landed ones is either landed too or the same on main as in the build, and no landed name is declared elsewhere in the library (names.py)."""
 import fcntl, os, re, subprocess, sys, time
-import incoming, names
+import codediff, incoming, names
 from work import CHECKS, G, LOCK, M, R, TRAILER
 TOOL = {".github/workflows/lean-next.yml", "scripts/lean_lane.txt", "scripts/two_tapes_ci.sh"}
 def git(*x, inp=None, ok=False, cwd=R, raw=False):
@@ -16,7 +17,7 @@ a = sys.argv[1:]
 def opt(n):
     if n not in a: return None
     i = a.index(n); v = a[i + 1]; del a[i:i + 2]; return v
-msg, reader, who, C, only = opt("-m"), opt("--read-by"), opt("--as") or "tt-group", opt("--commit"), opt("--only"); lines_read, changes_read = "--lines-read" in a, "--changes-read" in a; a = [x for x in a if x not in ("--lines-read", "--changes-read")]
+msg, reader, who, C, only = opt("-m"), opt("--read-by"), opt("--as") or "tt-group", opt("--commit"), opt("--only"); lines_read, changes_read, comments_behind = "--lines-read" in a, "--changes-read" in a, "--comments-behind" in a; a = [x for x in a if x not in ("--lines-read", "--changes-read", "--comments-behind")]
 if len(a) != 1 or not msg or not reader: sys.exit(__doc__)
 lane = a[0]; T, L = f"refs/remotes/origin/lean-next/{lane}", f"refs/remotes/origin/lean-next-log/{lane}"
 def stop(*x): sys.exit("not landed: " + " ".join(map(str, x)))
@@ -76,6 +77,10 @@ for i in range(6):
     fetch(G); fetch(None)
     main = tree(M)
     differ = sorted(f for f in [*seen, *SETUP] if f not in files and main.get(f) != mine.get(f))
+    if differ and comments_behind:
+        text = lambda h: content(h).decode()
+        same = [f for f in differ if f in main and f in mine and f not in SETUP and codediff.differs(text(main[f]), text(mine[f])) is None]
+        print("behind them, only comments differ from the build:", *same); differ = [f for f in differ if f not in same]
     if differ: stop("these files behind them are not on main, or differ from the build; land them first or push the lane again:", differ)
     over = [f for f in files if f in main]; base = tree(B)
     moved = [f for f in over if main[f] not in (base.get(f), mine[f])]
