@@ -42,4 +42,4 @@ Proof: `two-phases-on-a-line-are-not-both-almost-fast-proof`.
 
 ## Credit
 
-The plan of the proof and its credits are those of `a-line-has-at-most-one-fast-phase`. What is added here is that the shares of the holes may depend on the scale. The literature has not been searched for this statement.
+The plan of the proof and its credits are those of `a-line-has-at-most-one-fast-phase`. What is added here is that the shares of the holes may depend on the scale. The literature has been searched for the statement with `beta = 0` only; see that page.

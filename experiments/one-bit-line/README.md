@@ -33,4 +33,9 @@ If one of these fails, the page about the law keeps the sentence that the test h
 
 **For the third run** the program judges `gap` by the rule above, and it also reports the widest hole that was full of cells at some time. Forecast, written before that run: with R never more than 2R = 270; with 0 some hole wider than 270 is full for a time. The rule for passing is the same as for the second run; the new forecast is reported, but does not count.
 
+**Third run (17 December 2026, GitHub run 50077281677, seed 100). Passed by the rule above, and the program says so, too.**
+- `validate`: 4 runs, always the same. `random`: 15 runs, 85 islands, 1316 big steps. `search`: 40 runs, 240 islands, 3622 big steps. `foreign`: 15 runs, 595 big steps judged, 22 not judged. No violation in any of them.
+- `gap` with R = 135: 315 holes, all as forecast; longest run 135; no hole wider than 270 was full of cells at any time.
+- `gap` with the mistake 0: longest run 315, and a hole of 472 cells was full for a time. So the new forecast held: with the mistake a block that has lost too much can look whole for a while. At the end no hole wider than 270 was closed, as in the second run.
+
 **Not tested:** the machine inside a pass (one sweep collects, one sweep writes), the recursion theorem, different phases of the small cells, two cells of different classes on exactly the same body, islands together with a foreign block. The constants are much smaller than in the draft. The law of the big cells is a test law that mixes everything it reads, so that a false reading shows up. One small deviation: a repair order is not given at all if the new cell would be farther than R from the permanent cells.

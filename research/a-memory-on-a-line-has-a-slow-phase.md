@@ -11,7 +11,7 @@ title: "OPEN in general, proved for fast forgetting with a bound for long window
 
 **Where the question comes from.** P. Gács asks whether a one-dimensional solution has to be "hierarchical", expects it, and says that first a mathematically formulated conjecture is needed (*Reliable cellular automata with self-organization*, version of 2024, Section 22.2). K. Park wrote in 1996 (thesis, Boston University): "Some form of hierarchical behavior seems necessary", and "It is not even clear, however, how 'hierarchical behavior' should be defined in general." The conjecture is one attempt at such a formulation.
 
-**The test.** In the plane Toom's rule keeps a bit in small noise and has no hierarchy; its phases are believed to be fast. So a proof must use the line.
+**The test.** In the plane Toom's rule keeps a bit in small noise and has no hierarchy, and both its phases are fast (A. de Maere and L. Ponselet, 2012; see `a-line-has-at-most-one-fast-phase`). So the conjecture is false in the plane, and a proof must use the line.
 
 ## What is proved
 
