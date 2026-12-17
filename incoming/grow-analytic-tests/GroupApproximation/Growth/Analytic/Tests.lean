@@ -12,8 +12,11 @@ links the two.
 
 * `chain_eq_later`: the functions in the definition of `J` are the ones in `Rings.later`.
 * `hasSum_diff`: if each test function is a difference of two others, the correlation is a finite
-sum   of values of `J` with signs.  The reference function cancels in the last place.
+  sum of values of `J` with signs.  The reference function cancels in the last place.
 * `tendsto_diff`: so limits of `J` for all choices give the limit of the correlation.
+* `tendsto_of_small_tests`: two rules are given, with the hypotheses of `tendsto_of_small_blend`.
+  If `J` has a limit for their mixtures with small `k`, and this limit does not depend on `k`, then
+  the correlations have a limit for all `k` in `[0, 1]`, and it is the same one.
 -/
 
 set_option autoImplicit false
@@ -318,12 +321,68 @@ theorem hasSum_diff (hadj : IsAdjoint (fun _ ↦ 1) R R' 0) (hR : R.Nonneg) {a :
 
 end OneRule
 
+/-! ### The mixture of two rules -/
+
+section Mixture
+
+variable {Ω I I' K K' : Type*} [Fintype I] [Fintype I'] [Fintype K] [Fintype K']
+
+theorem blend_jump (A : Rings Ω I) (B : Rings Ω K) (k : ℝ) (x y : Ω) :
+    (A.blend B k).jump x y = (1 - k) * A.jump x y + k * B.jump x y := by
+  classical
+  refine (Fintype.sum_sum_type _).trans ?_
+  unfold jump
+  rw [Finset.mul_sum, Finset.mul_sum]
+  refine congrArg₂ (· + ·) (Finset.sum_congr rfl fun i _ ↦ ?_) (Finset.sum_congr rfl fun i _ ↦ ?_)
+  · change (if A.move i x = y then (1 - k) * A.rate i else 0) =
+      (1 - k) * if A.move i x = y then A.rate i else 0
+    rw [mul_ite, mul_zero]
+  · change (if B.move i x = y then k * B.rate i else 0) = k * if B.move i x = y then B.rate i else 0
+    rw [mul_ite, mul_zero]
+
+theorem blend_leave (A : Rings Ω I) (B : Rings Ω K) (k : ℝ) (x : Ω) :
+    (A.blend B k).leave x = (1 - k) * A.leave x + k * B.leave x := by
+  classical
+  refine (Fintype.sum_sum_type _).trans ?_
+  unfold leave
+  rw [Finset.mul_sum, Finset.mul_sum]
+  refine congrArg₂ (· + ·) (Finset.sum_congr rfl fun i _ ↦ ?_) (Finset.sum_congr rfl fun i _ ↦ ?_)
+  · change (if A.move i x = x then 0 else (1 - k) * A.rate i) =
+      (1 - k) * if A.move i x = x then 0 else A.rate i
+    rw [mul_ite, mul_zero]
+  · change (if B.move i x = x then 0 else k * B.rate i) = k * if B.move i x = x then 0 else B.rate i
+    rw [mul_ite, mul_zero]
+
+/-- The adjoint of a mixture is the mixture of the adjoints. -/
+theorem blend_isAdjoint {μ : Ω → ℝ} {A : Rings Ω I} {A' : Rings Ω I'} {B : Rings Ω K}
+    {B' : Rings Ω K'} (hA : IsAdjoint μ A A' 0) (hB : IsAdjoint μ B B' 0) (k : ℝ) :
+    IsAdjoint μ (A.blend B k) (A'.blend B' k) 0 where
+  jump_eq x y h := by
+    rw [blend_jump, blend_jump]
+    linear_combination (1 - k) * hA.jump_eq x y h + k * hB.jump_eq x y h
+  leave_eq x := by
+    rw [blend_leave, blend_leave]
+    linear_combination (1 - k) * hA.leave_eq x + k * hB.leave_eq x
+
+end Mixture
+
+/-! ### Limits -/
+
+/-- A limit in two steps, first in `N` and then in `T`: if `F (T, N)` is close to `b` for late `T`
+and then late `N`, the limits in `N` converge to `b`. -/
+theorem tendsto_of_curry {τ ν : Type*} {lT : Filter τ} {lN : Filter ν} [lN.NeBot] {F : τ × ν → ℝ}
+    {φ : τ → ℝ} {b : ℝ} (hF : Tendsto F (lT.curry lN) (𝓝 b))
+    (hφ : ∀ᶠ T in lT, Tendsto (fun N ↦ F (T, N)) lN (𝓝 (φ T))) : Tendsto φ lT (𝓝 b) := by
+  refine (closed_nhds_basis b).tendsto_right_iff.2 fun s hs ↦ ?_
+  have h := eventually_curry_iff.1 (hF.eventually_mem hs.1)
+  filter_upwards [h, hφ] with T h1 h2
+  exact hs.2.mem_of_tendsto h2 h1
+
 /-- **Limits of `J` give limits of correlations.**  For each `T` and `N` let `L T N` be a list of
 `n` entries `(H, H', t)`, and let `G T N`, `G' T N` be two last functions.  Suppose that for each
-choice of one function from each entry `c T * J` has a limit in `N`, and that these limits converge
-in `T`.  Then the correlation of the differences, if it has limits `φ T` in `N`, converges in `T` to
-the sum of the limits of `J` with signs.  For rules that depend on `k`, but with limits of `J` that
-do not, the limit of the correlation does not depend on `k` either. -/
+choice `w` of one function from each entry `c T * J` is close to `j w`, or to `j' w` with `G'` in
+the place of `G`, for late `T` and then late `N`.  Then the correlation of the differences, if it
+has limits `φ T` in `N`, converges in `T` to the sum of the numbers `j w - j' w` with signs. -/
 theorem tendsto_diff {τ ν : Type*} {lT : Filter τ} {lN : Filter ν} [lN.NeBot] {Ω I I' : ν → Type*}
     [∀ N, Fintype (I N)] [∀ N, Fintype (I' N)] {R : ∀ N, Rings (Ω N) (I N)}
     {R' : ∀ N, Rings (Ω N) (I' N)} (hadj : ∀ N, IsAdjoint (fun _ ↦ 1) (R N) (R' N) 0)
@@ -334,35 +393,129 @@ theorem tendsto_diff {τ ν : Type*} {lT : Filter τ} {lN : Filter ν} [lN.NeBot
     {G G' : τ → ∀ N, Ω N → ℝ} (hG : ∀ T N, Bdd (G T N)) (hG' : ∀ T N, Bdd (G' T N))
     (hGa : ∀ T N, Summable fun x ↦ 1 * (G T N x - a N x))
     (hGa' : ∀ T N, Summable fun x ↦ 1 * (G' T N x - a N x))
-    {c φ : τ → ℝ} {ψ ψ' : List Bool → τ → ℝ} {j j' : List Bool → ℝ}
+    {c φ : τ → ℝ} {j j' : List Bool → ℝ}
     (hφ : ∀ᶠ T in lT, Tendsto (fun N ↦ c T *
       ∑' x, Sign.chain (R N).gen (diff (L T N)) (G T N - G' T N) x) lN (𝓝 (φ T)))
-    (hψ : ∀ w ∈ words n, ∀ᶠ T in lT, Tendsto (fun N ↦ c T *
-      J (fun _ ↦ 1) (a N) (R N).gen (pick w (L T N)) (G T N)) lN (𝓝 (ψ w T)))
-    (hψ' : ∀ w ∈ words n, ∀ᶠ T in lT, Tendsto (fun N ↦ c T *
-      J (fun _ ↦ 1) (a N) (R N).gen (pick w (L T N)) (G' T N)) lN (𝓝 (ψ' w T)))
-    (hj : ∀ w ∈ words n, Tendsto (ψ w) lT (𝓝 (j w)))
-    (hj' : ∀ w ∈ words n, Tendsto (ψ' w) lT (𝓝 (j' w))) :
+    (hj : ∀ w ∈ words n, Tendsto (fun p : τ × ν ↦ c p.1 *
+      J (fun _ ↦ 1) (a p.2) (R p.2).gen (pick w (L p.1 p.2)) (G p.1 p.2)) (lT.curry lN) (𝓝 (j w)))
+    (hj' : ∀ w ∈ words n, Tendsto (fun p : τ × ν ↦ c p.1 *
+      J (fun _ ↦ 1) (a p.2) (R p.2).gen (pick w (L p.1 p.2)) (G' p.1 p.2)) (lT.curry lN)
+        (𝓝 (j' w))) :
     Tendsto φ lT (𝓝 ((words n).map fun w ↦ sign w * (j w - j' w)).sum) := by
-  have h1 : Tendsto (fun T ↦ ((words n).map fun w ↦ sign w * (ψ w T - ψ' w T)).sum) lT
-      (𝓝 ((words n).map fun w ↦ sign w * (j w - j' w)).sum) :=
+  have h1 : Tendsto (fun p : τ × ν ↦ ((words n).map fun w ↦ sign w *
+      (c p.1 * J (fun _ ↦ 1) (a p.2) (R p.2).gen (pick w (L p.1 p.2)) (G p.1 p.2) -
+        c p.1 * J (fun _ ↦ 1) (a p.2) (R p.2).gen (pick w (L p.1 p.2)) (G' p.1 p.2))).sum)
+      (lT.curry lN) (𝓝 ((words n).map fun w ↦ sign w * (j w - j' w)).sum) :=
     tendsto_list_sum (words n) fun w hw ↦ ((hj w hw).sub (hj' w hw)).const_mul (sign w)
-  refine h1.congr' ?_
-  have h2 := (eventually_all_finite (List.finite_toSet (words n))).2 hψ
-  have h3 := (eventually_all_finite (List.finite_toSet (words n))).2 hψ'
-  filter_upwards [hφ, h2, h3] with T hT hT2 hT3
-  refine tendsto_nhds_unique ?_ hT
-  have h4 : Tendsto (fun N ↦ ((words n).map fun w ↦ sign w *
-      (c T * J (fun _ ↦ 1) (a N) (R N).gen (pick w (L T N)) (G T N) -
-        c T * J (fun _ ↦ 1) (a N) (R N).gen (pick w (L T N)) (G' T N))).sum) lN
-      (𝓝 ((words n).map fun w ↦ sign w * (ψ w T - ψ' w T)).sum) :=
-    tendsto_list_sum (words n) fun w hw ↦ ((hT2 w hw).sub (hT3 w hw)).const_mul (sign w)
-  refine h4.congr fun N ↦ ?_
-  have h5 := (hasSum_diff (hadj N) (hR N) (ha N) (hL T N) (hG T N) (hG' T N) (hGa T N)
-    (hGa' T N)).tsum_eq
-  rw [hn T N] at h5
-  rw [h5, ← List.sum_map_mul_left]
-  refine congrArg List.sum (List.map_congr_left fun w _ ↦ ?_)
-  ring
+  have h2 : Tendsto (fun p : τ × ν ↦ c p.1 *
+      ∑' x, Sign.chain (R p.2).gen (diff (L p.1 p.2)) (G p.1 p.2 - G' p.1 p.2) x)
+      (lT.curry lN) (𝓝 ((words n).map fun w ↦ sign w * (j w - j' w)).sum) := by
+    refine h1.congr fun p ↦ ?_
+    obtain ⟨T, N⟩ := p
+    have h3 := (hasSum_diff (hadj N) (hR N) (ha N) (hL T N) (hG T N) (hG' T N) (hGa T N)
+      (hGa' T N)).tsum_eq
+    rw [hn T N] at h3
+    rw [h3, ← List.sum_map_mul_left]
+    refine congrArg List.sum (List.map_congr_left fun w _ ↦ ?_)
+    ring
+  exact tendsto_of_curry h2 hφ
+
+theorem forall_delay {X : Type*} {t : ℝ} (ht : 0 ≤ t) {l : List ((X → ℝ) × ℝ)}
+    (h : ∀ q ∈ l, 0 ≤ q.2 ∧ ∀ x, |q.1 x| ≤ 1) : ∀ p ∈ delay t l, 0 ≤ p.1 ∧ ∀ x, |p.2 x| ≤ 1 := by
+  induction l generalizing t with
+  | nil =>
+    intro p hp
+    rcases List.mem_cons.1 hp with rfl | hp'
+    · exact ⟨ht, fun _ ↦ le_of_eq abs_one⟩
+    · exact absurd hp' List.not_mem_nil
+  | cons q l ih =>
+    have hq := h q List.mem_cons_self
+    intro p hp
+    rcases List.mem_cons.1 hp with rfl | hp'
+    · exact ⟨ht, hq.2⟩
+    · exact ih hq.1 (fun q' hq' ↦ h q' (List.mem_cons_of_mem _ hq')) p hp'
+
+/-- **From tests for small `k` to correlations for all `k`.**  `A N` and `B N` are rules with the
+hypotheses of `tendsto_of_small_blend`.  The test functions at the times are the differences `H -
+H'` and those in the list `L`, the last one is `G - G'`.
+
+* `hφ`: for each `k` in `[0, 1]` the correlation of the mixture has the limit `φ T k` in `N`.
+* `hj`, `hj'`: for each `k` in some interval `[0, k₁]` and each choice `w` of the test functions,
+  `c T * J` is close to `j w`, or `j' w`, for late `T` and then late `N`.  This does not depend on
+  `k`.
+
+Then `φ T k` converges in `T` for all `k` in `[0, 1]`, to the same limit. -/
+theorem tendsto_of_small_tests {τ ν : Type*} {lT : Filter τ} {lN : Filter ν} [lT.NeBot] [lN.NeBot]
+    {Ω I I' K K' : ν → Type*} [∀ N, Fintype (I N)] [∀ N, Fintype (I' N)] [∀ N, Fintype (K N)]
+    [∀ N, Fintype (K' N)] {A : ∀ N, Rings (Ω N) (I N)} {A' : ∀ N, Rings (Ω N) (I' N)}
+    {B : ∀ N, Rings (Ω N) (K N)} {B' : ∀ N, Rings (Ω N) (K' N)}
+    (adjA : ∀ N, IsAdjoint (fun _ ↦ 1) (A N) (A' N) 0)
+    (adjB : ∀ N, IsAdjoint (fun _ ↦ 1) (B N) (B' N) 0) (hA0 : ∀ N, (A N).Nonneg)
+    (hB0 : ∀ N, (B N).Nonneg) {D : ∀ N, (Ω N → ℂ) → ℝ} {ε C M k₁ : ℝ} (hε : 0 < ε) (hC : 0 < C)
+    (hA : ∀ N (G : Ω N → ℂ), (Summable fun x ↦ ‖G x‖ ^ 2) →
+      ε * D N G ≤ 1 / 2 * ∑' p : Ω N × Ω N, (A N).kernel p.1 p.2 * ‖G p.2 - G p.1‖ ^ 2)
+    (hB : ∀ N (G : Ω N → ℂ), (Summable fun x ↦ ‖G x‖ ^ 2) →
+      ε * D N G ≤ 1 / 2 * ∑' p : Ω N × Ω N, (B N).kernel p.1 p.2 * ‖G p.2 - G p.1‖ ^ 2)
+    (hAB : ∀ N (G : Ω N → ℂ), (Summable fun x ↦ ‖G x‖ ^ 2) →
+      ‖∑' x, inner ℂ (G x) (∑ j, ((B N).rate j : ℂ) * (G ((B N).move j x) - G x) -
+        ∑ i, ((A N).rate i : ℂ) * (G ((A N).move i x) - G x))‖ ≤ C * D N G)
+    {a : ∀ N, Ω N → ℝ}
+    (ha : ∀ N k, Summable fun x ↦ 1 * ((A N).blend (B N) k).gen (a N) x)
+    {n : ℕ} {H H' : τ → ∀ N, Ω N → ℝ} {t : τ → ν → ℝ}
+    {L : τ → ∀ N, List ((Ω N → ℝ) × (Ω N → ℝ) × ℝ)} (hn : ∀ T N, (L T N).length = n)
+    (ht : ∀ T N, 0 ≤ t T N)
+    (hL0 : ∀ T N, ∀ p ∈ L T N, 0 ≤ p.2.2 ∧ ∀ x, |p.1 x - p.2.1 x| ≤ 1)
+    (hL : ∀ T N, ∀ p ∈ (H T N, H' T N, t T N) :: L T N,
+      Factor (fun _ ↦ 1) (a N) p.1 ∧ Factor (fun _ ↦ 1) (a N) p.2.1)
+    {G G' : τ → ∀ N, Ω N → ℝ} (hG : ∀ T N, Bdd (G T N)) (hG' : ∀ T N, Bdd (G' T N))
+    (hGa : ∀ T N, Summable fun x ↦ 1 * (G T N x - a N x))
+    (hGa' : ∀ T N, Summable fun x ↦ 1 * (G' T N x - a N x)) {c : τ → ℝ}
+    (hf : ∀ T N, Summable fun x ↦ (H T N - H' T N) x ^ 2)
+    (hg : ∀ T N, Summable fun x ↦ (G T N - G' T N) x ^ 2)
+    (hM : ∀ᶠ T in lT, ∀ᶠ N in lN, |c T| *
+      (√(∑' x, (H T N - H' T N) x ^ 2) * √(∑' x, (G T N - G' T N) x ^ 2)) ≤ M)
+    {φ : τ → ℝ → ℝ}
+    (hφ : ∀ᶠ T in lT, ∀ k ∈ Set.Icc (0 : ℝ) 1, Tendsto (fun N ↦ c T *
+      ∑' x, Sign.chain ((A N).blend (B N) k).gen (diff ((H T N, H' T N, t T N) :: L T N))
+        (G T N - G' T N) x) lN (𝓝 (φ T k)))
+    {j j' : List Bool → ℝ} (hk₁ : 0 < k₁)
+    (hj : ∀ k ∈ Set.Icc (0 : ℝ) k₁, ∀ w ∈ words (n + 1), Tendsto (fun p : τ × ν ↦ c p.1 *
+      J (fun _ ↦ 1) (a p.2) ((A p.2).blend (B p.2) k).gen
+        (pick w ((H p.1 p.2, H' p.1 p.2, t p.1 p.2) :: L p.1 p.2)) (G p.1 p.2))
+        (lT.curry lN) (𝓝 (j w)))
+    (hj' : ∀ k ∈ Set.Icc (0 : ℝ) k₁, ∀ w ∈ words (n + 1), Tendsto (fun p : τ × ν ↦ c p.1 *
+      J (fun _ ↦ 1) (a p.2) ((A p.2).blend (B p.2) k).gen
+        (pick w ((H p.1 p.2, H' p.1 p.2, t p.1 p.2) :: L p.1 p.2)) (G' p.1 p.2))
+        (lT.curry lN) (𝓝 (j' w))) :
+    ∀ k ∈ Set.Icc (0 : ℝ) 1, Tendsto (fun T ↦ φ T k) lT
+      (𝓝 ((words (n + 1)).map fun w ↦ sign w * (j w - j' w)).sum) := by
+  have hT : ∀ T N k, ((A N).blend (B N) k).Tame (G T N - G' T N) := fun T N k ↦ by
+    obtain ⟨M', hM'⟩ := bdd_sub (hG T N) (hG' T N)
+    exact tame_of_bounded hM'
+  have hb : ∀ T N, ∀ q ∈ diff (L T N), Bdd q.1 := fun T N ↦ bdd_diff fun p hp ↦
+    ⟨(hL T N p (List.mem_cons_of_mem _ hp)).1.1, (hL T N p (List.mem_cons_of_mem _ hp)).2.1⟩
+  have hnonneg : ∀ N, ∀ k ∈ Set.Icc (0 : ℝ) 1, ((A N).blend (B N) k).Nonneg := by
+    intro N k hk i
+    rcases i with i | i
+    · exact mul_nonneg (sub_nonneg.2 hk.2) (hA0 N i)
+    · exact mul_nonneg hk.1 (hB0 N i)
+  refine tendsto_of_small_blend adjA adjB hε hC hA hB hAB (K := M) (c := c)
+    (f := fun T N ↦ H T N - H' T N) (g := fun T N ↦ G T N - G' T N)
+    (l := fun T N ↦ delay (t T N) (diff (L T N))) ?_ hf hg hM ?_ (lt_min hk₁ one_pos) ?_
+  · intro T N
+    refine forall_delay (ht T N) fun q hq ↦ ?_
+    obtain ⟨p, hp, rfl⟩ := List.mem_map.1 hq
+    exact hL0 T N p hp
+  · filter_upwards [hφ] with T h1 k hk
+    refine (h1 k hk).congr fun N ↦ congrArg (fun z ↦ c T * z) (tsum_congr fun x ↦ ?_)
+    exact chain_eq_later (hT T N k) (diff (L T N)) (hb T N) (H T N - H' T N) (t T N) x
+  · intro k hk
+    have hk1 : k ∈ Set.Icc (0 : ℝ) 1 := ⟨hk.1, hk.2.trans (min_le_right _ _)⟩
+    have hk2 : k ∈ Set.Icc (0 : ℝ) k₁ := ⟨hk.1, hk.2.trans (min_le_left _ _)⟩
+    exact tendsto_diff (R := fun N ↦ (A N).blend (B N) k) (R' := fun N ↦ (A' N).blend (B' N) k)
+      (L := fun T N ↦ (H T N, H' T N, t T N) :: L T N)
+      (fun N ↦ blend_isAdjoint (adjA N) (adjB N) k) (fun N ↦ hnonneg N k hk1) (fun N ↦ ha N k)
+      (fun T N ↦ congrArg (· + 1) (hn T N)) hL hG hG' hGa hGa'
+      (hφ.mono fun T h1 ↦ h1 k hk1) (hj k hk2) (hj' k hk2)
 
 end GroupApproximation.Growth.Rings
