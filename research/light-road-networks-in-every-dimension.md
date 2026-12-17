@@ -47,7 +47,18 @@ The last point is the only source of the logarithm.
 
 1. **The logarithm** is settled: `C ε^(-d/2)` is enough for every `d ≥ 3`, see `light-road-networks-without-logarithm`. This is Question 1 of Bhore and Tóth in its exact form.
 2. **The constant's dependence on `d`.**
-3. **Few roads and little length at the same time.** Bhore and Tóth conjecture that one network cannot reach both lower bounds, for the number of roads and for the length. We did not count the roads of the network built here.
+3. **Few roads and little length at the same time.**
+
+   *The question.* S. Bhore and C. D. Tóth (*Euclidean Steiner spanners: light and sparse*, SIAM J. Discrete Math. 36, 2022, arXiv:2206.09648, section 10; first in *On Euclidean Steiner (1+ε)-spanners*, STACS 2021, arXiv:2010.02908, section 5): "We conjecture that a Euclidean Steiner (1 + ε)-spanner cannot simultaneously attain both lower bounds (lightness and sparsity) of Theorem 1." The conjecture has no number. The two bounds are `c ε^(-d/2) MST(P)` for the length and `c ε^(-(d-1)/2) n` for the number of edges, `n = |P|`; their Theorem 1 gives one set `P` for which both hold. Edges may cross, and a crossing is not a vertex.
+
+   *What the network of `light-road-networks-without-logarithm` gives, for `d ≥ 3`.* (In the form of the paper that is named there.) It has the right length and at most `C ε^(-(d-1)/2) log(1/ε) n` edges. So it misses the second bound by at most one logarithm. Rough count, by one agent, read by nobody else: at a place of size `D` the roads of stage `i` start in boxes of width `s_i`, in at most `C φ_i^(-(d-1))` directions. A point of `P` belongs to the net of mesh `s_i` for only about `log(D/s_i) ≤ C(log(1/ε) + i)` sizes at which there is still another point nearby. So stage `i` has at most `C φ_i^(-(d-1)) (log(1/ε) + i) n` edges, and the sum over `i` is geometric. (The graph of stretch 2 at the start has to be chosen with at most `C n` edges, which is possible.)
+
+   *Paths.*
+   1. **Remove the logarithm, `d ≥ 3`.** One network would then attain both bounds. Give two points no road if one of them already has a road in almost the same direction to a point at most half as far; the traveller goes there first. Each such hop of length `r` costs only `C ε r`. A full draft along this line exists since 17 December 2026; nobody but its author has read it. First step: an independent reading. What would kill it: hops and small bends together could use up more than `C ε |ab|`; or roads could no longer be shared near their ends once some of them are left out, so that the length grows.
+   2. **The plane.** There the bends alone cost `ε^(-3/2)` in the network above, so it is no help, and Bhore and Tóth say that they do not control the number of points in theirs. First step: count the edges of their network for one direction and one of their histograms, with the count of net points above. What would kill it: a planar set for which every network of length `C ε^(-1) MST(P)` needs many more than `ε^(-1/2) n` edges.
+   3. **Prove the conjecture, at least in the plane.** The known sets for the two lower bounds live at one size only, and there straight roads between all pairs reach both bounds. So a proof needs sets with many sizes at once. First step: put the two parallel grids at `log(1/ε)` sizes on common points, and ask for both bounds. What would kill it: a full grid is no example, since points in the middle can be used for hops; the same may happen for every such set.
+
+   *Search for an earlier answer:* two web searches on 17 December 2026, nothing found. This is not yet a real search.
 
 ## Attempts
 

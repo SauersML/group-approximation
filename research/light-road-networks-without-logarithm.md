@@ -44,6 +44,10 @@ In the plane `d-2 = 0`, and both arguments say nothing; there the theorem is tha
 
 **What it is built on.** The rest is the older proof. Its way of paying for bends, by the numbers `β` and by starting to count again each time their sum has reached a threshold, is that of J. Azzam and R. Schul, *How to take shortcuts in Euclidean space: making a given set into a short quasi-convex set*, Proc. London Math. Soc. 105 (2012), 367–392, [arXiv:0912.1356](https://arxiv.org/abs/0912.1356), section 3.2. The theorem on the numbers `β` is due to P. Jones and K. Okikiolu.
 
+## What is still open
+
+Whether one network can attain the lower bounds for the length and for the number of roads at the same time: see item 3 under "What is still open" on `light-road-networks-in-every-dimension`, with a rough count and three paths.
+
 ## Attempts
 
 * *The opposite direction.* We first looked for sets that force more than `ε^(-d/2)`, above all for `d = 3`, where a rough calculation suggested a factor `log log(1/ε)`: a curve whose bends at the scale `2^(-j)` have size about `j^(-1/2)`, thickened and filled at the end. This is a rough calculation too, but it shows where the idea breaks: the rough calculation counts all tubes of the right position and direction as different. In this example most pairs of points share their tube with many other pairs, about `(D/ρ)^2` of them, where `ρ` is the thickness. So only the scales near `ρ` cost anything. Following this up gave the second proof.
