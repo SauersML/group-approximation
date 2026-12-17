@@ -1,6 +1,7 @@
 import GroupApproximation.SemiSimplicial.Cup
 import GroupApproximation.SemiSimplicial.Lifting
 import GroupApproximation.StrictCat.Cocycle
+import GroupApproximation.StrictCat.Faces
 import GroupApproximation.StrictCat.Orientals
 import Mathlib.Algebra.Ring.Parity
 import Mathlib.Data.Finset.Sort
@@ -81,20 +82,20 @@ theorem card_erase_orderEmb (i : Fin (n + 2)) :
   omega
 
 /-- The face of `e` without its vertex number `i`. -/
-def facet (i : Fin (n + 2)) : (simplex m).B :=
+def facetOf (i : Fin (n + 2)) : (simplex m).B :=
   ⟨e.1.erase (e.1.orderEmbOfFin h i), Finset.card_pos.1 (by
     rw [card_erase_orderEmb]
     exact Nat.succ_pos n)⟩
 
-theorem facet_dim (i : Fin (n + 2)) : (simplex m).dim (facet e h i) = n :=
+theorem facetOf_dim (i : Fin (n + 2)) : (simplex m).dim (facetOf e h i) = n :=
   congrArg (· - 1) (card_erase_orderEmb e h i)
 
 /-- The boundary of a simplex is the alternating sum of its facets. -/
 theorem sum_d_simplex {A : Type} [AddCommGroup A] (g : (simplex m).B → A) :
     ∑ b : {b // (simplex m).dim b = n}, (simplex m).d e b.1 • g b.1 =
-      ∑ i : Fin (n + 2), (-1 : ℤ) ^ (i : ℕ) • g (facet e h i) := by
+      ∑ i : Fin (n + 2), (-1 : ℤ) ^ (i : ℕ) • g (facetOf e h i) := by
   refine (Fintype.sum_of_injective
-    (fun i => (⟨facet e h i, facet_dim e h i⟩ : {b // (simplex m).dim b = n}))
+    (fun i => (⟨facetOf e h i, facetOf_dim e h i⟩ : {b // (simplex m).dim b = n}))
     (fun i j hij => ?_) _ _ (fun b hb => ?_) (fun i => ?_)).symm
   · have h₁ : e.1.erase (e.1.orderEmbOfFin h i) = e.1.erase (e.1.orderEmbOfFin h j) :=
       congrArg (fun b => b.1.1) hij
@@ -118,14 +119,9 @@ theorem sum_d_simplex {A : Type} [AddCommGroup A] (g : (simplex m).B → A) :
       change e.1.erase (e.1.orderEmbOfFin h i) = b.1.1
       rw [hi, ← hub, Finset.erase_insert hu]
     rw [h₁, zero_smul]
-  · exact congrArg (· • g (facet e h i)) (Simplex.sd_erase e.1 h i).symm
+  · exact congrArg (· • g (facetOf e h i)) (Simplex.sd_erase e.1 h i).symm
 
 end Facet
-
-/-- The simplex with all vertices. -/
-def full (n : ℕ) : (simplex n).B := ⟨Finset.univ, Finset.univ_nonempty⟩
-
-theorem card_full (n : ℕ) : (full n).1.card = n + 1 := Finset.card_fin (n + 1)
 
 end DirCx
 
@@ -200,7 +196,7 @@ def cocycleOn (z : X.obj (op ⟨m⟩)) : (DirCx.simplex m).Cocycle A n :=
     refine (DirCx.sum_d_simplex e h (valueAt c z)).trans
       ((Finset.sum_congr rfl fun i _ => ?_).trans k)
     exact congrArg ((-1 : ℤ) ^ (i : ℕ) • ·)
-      ((valueAt_of c z (b := DirCx.facet e h i) (DirCx.card_erase_orderEmb e h i)).trans
+      ((valueAt_of c z (b := DirCx.facetOf e h i) (DirCx.card_erase_orderEmb e h i)).trans
         (congrArg c (face_faceMap e.1 h i (DirCx.card_erase_orderEmb e h i) z).symm))⟩
 
 /-- The functor on the oriental that belongs to a simplex of `X`. -/
@@ -269,7 +265,7 @@ variable (A : Type) [AddCommGroup A] (n : ℕ)
 def fundamental (s : (orientals.op ⋙ yoneda.obj (EM A n)).obj (op ⟨n⟩)) : A :=
   EM.value (C := oriental n) s (top n)
 
-theorem top_eq : top n = DirCx.atom (DirCx.simplex_good n) (DirCx.full n) :=
+theorem top_eq : top n = DirCx.atom (DirCx.simplex_good n) (DirCx.whole n) :=
   (DirCx.atom_simplexOn _ _).symm
 
 theorem orderEmb_univ {k : ℕ} (h : (Finset.univ : Finset (Fin k)).card = k) (i : Fin k) :
@@ -277,13 +273,13 @@ theorem orderEmb_univ {k : ℕ} (h : (Finset.univ : Finset (Fin k)).card = k) (i
   (congrArg (fun e : Fin k ↪o Fin k => e i) (Finset.orderEmbOfFin_unique' h
     (f := RelEmbedding.refl (· ≤ ·)) fun x => Finset.mem_univ x)).symm
 
-theorem map_coface_full (i : Fin (n + 2)) :
-    (DirCx.simplexIncl (SemiSimplexCategory.homEquiv (coface i))).toFun (DirCx.full n) =
-      DirCx.facet (DirCx.full (n + 1)) (DirCx.card_full (n + 1)) i := by
+theorem map_coface_whole (i : Fin (n + 2)) :
+    (DirCx.simplexIncl (SemiSimplexCategory.homEquiv (coface i))).toFun (DirCx.whole n) =
+      DirCx.facetOf (DirCx.whole (n + 1)) (DirCx.card_whole (n + 1)) i := by
   refine Subtype.ext (Finset.ext fun x => ?_)
   change x ∈ Finset.univ.map (SemiSimplexCategory.homEquiv (coface i)).toEmbedding ↔
     x ∈ Finset.univ.erase ((Finset.univ : Finset (Fin (n + 2))).orderEmbOfFin
-      (DirCx.card_full (n + 1)) i)
+      (DirCx.card_whole (n + 1)) i)
   rw [orderEmb_univ]
   constructor
   · intro hx
@@ -298,19 +294,19 @@ theorem map_coface_full (i : Fin (n + 2)) :
 theorem orientalMap_coface_top (i : Fin (n + 2)) :
     (orientalMap (SemiSimplexCategory.homEquiv (coface i))).toFun (top n) =
       DirCx.atom (DirCx.simplex_good (n + 1))
-        (DirCx.facet (DirCx.full (n + 1)) (DirCx.card_full (n + 1)) i) := by
-  rw [top_eq, ← map_coface_full]
+        (DirCx.facetOf (DirCx.whole (n + 1)) (DirCx.card_whole (n + 1)) i) := by
+  rw [top_eq, ← map_coface_whole]
   exact (DirCx.simplexIncl (SemiSimplexCategory.homEquiv (coface i))).functor_atom _ _ _
 
 variable {A n} in
 /-- The alternating sum of the elements of a functor on the facets is zero. -/
 theorem sum_facets (F : oriental (n + 1) ⟶ EM A n) :
     ∑ i : Fin (n + 2), (-1 : ℤ) ^ (i : ℕ) • EM.value F (DirCx.atom (DirCx.simplex_good (n + 1))
-      (DirCx.facet (DirCx.full (n + 1)) (DirCx.card_full (n + 1)) i)) = 0 :=
-  (DirCx.sum_d_simplex (DirCx.full (n + 1)) (DirCx.card_full (n + 1))
+      (DirCx.facetOf (DirCx.whole (n + 1)) (DirCx.card_whole (n + 1)) i)) = 0 :=
+  (DirCx.sum_d_simplex (DirCx.whole (n + 1)) (DirCx.card_whole (n + 1))
     (fun b => EM.value F (DirCx.atom (DirCx.simplex_good (n + 1)) b))).symm.trans
-      (DirCx.onAtoms_cocycle (hK := DirCx.simplex_good (n + 1)) F (DirCx.full (n + 1))
-        (congrArg (· - 1) (DirCx.card_full (n + 1))))
+      (DirCx.onAtoms_cocycle (hK := DirCx.simplex_good (n + 1)) F (DirCx.whole (n + 1))
+        (congrArg (· - 1) (DirCx.card_whole (n + 1))))
 
 /-- **The class of degree `n` is a cocycle.** -/
 theorem δ_fundamental : δ n (fundamental A n) = 0 := by
@@ -325,12 +321,12 @@ variable {A n} {X : SSSet} {c : X.obj (op ⟨n⟩) → A} (hc : δ n c = 0)
 /-- **The class of degree `n`, pulled back along the map of the cocycle `c`, is `c`.** -/
 theorem fundamental_classify (z : X.obj (op ⟨n⟩)) :
     fundamental A n ((classify c hc).app (op ⟨n⟩) z) = c z := by
-  have h₁ : X.map (faceMap (DirCx.full n).1 (DirCx.card_full n)).op z = z := by
-    rw [← eq_faceMap (β := 𝟙 (SemiSimplexCategory.mk n)) (DirCx.card_full n)
+  have h₁ : X.map (faceMap (DirCx.whole n).1 (DirCx.card_whole n)).op z = z := by
+    rw [← eq_faceMap (β := 𝟙 (SemiSimplexCategory.mk n)) (DirCx.card_whole n)
       (fun x => Finset.mem_univ _), map_op_id]
   exact (congrArg (EM.value (classifyAt hc z)) (top_eq n)).trans
-    ((classifyAt_atom hc z (DirCx.full n) (congrArg (· - 1) (DirCx.card_full n))).trans
-      ((valueAt_of c z (DirCx.card_full n)).trans (congrArg c h₁)))
+    ((classifyAt_atom hc z (DirCx.whole n) (congrArg (· - 1) (DirCx.card_whole n))).trans
+      ((valueAt_of c z (DirCx.card_whole n)).trans (congrArg c h₁)))
 
 end Fundamental
 
