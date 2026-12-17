@@ -47,6 +47,8 @@ sources:
       rational functions in characteristic 2 and a shorter argument for two normal subgroups. The same
       Lean proof for Lean 4.32.0 is in the folder GroupApproximation/Kourovka639 there. Literature: on 16
       December 2026 two searches by different AI agents found no earlier answer to the first question.
+      A later search the same day in GitHub, alphaXiv, ResearchGate, DataCite, HAL and preprint sites
+      found none either; MathOverflow, Reddit and code on GitHub could not be searched.
       The edition of the Notebook of December 2026 prints it without a solution or a comment. Searched
       without a hit: zbMATH, the publication list and unpublished notes of G. M. Bergman, and two
       surveys by B. J. Gardner (Kurosh-Amitsur radical theory for groups, 2010; Radical classes closed
@@ -139,7 +141,8 @@ status:
     FirstOrderRadicalClass/Solution.lean proves the theorems from the other modules of the package.
     FirstOrderRadicalClass/ModelTests.lean tries the definitions on known examples and is not part of the
     statement. Not formalized: the last question of Problem 6.39, the example PSL_2(C) of the written
-    proof, and the remark there that the third condition cannot be left out.
+    proof, and the remark there that the third condition cannot be left out. All files were built and
+    checked in commit f90bfddf2, run 49934116554 of GitHub Actions; after it only texts changed.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -183,7 +186,7 @@ review:
   notes: >-
     Separate AI agents read the written proof and found it correct. The AI agent that wrote the
     formal statement from the Notebook had no part in finding the proof, and another AI agent compared
-    the statement with the printed question. No human expert has reviewed this work.
+    all three statements with the printed question and with the text. No human expert has reviewed this work.
 
 alignment:
   namespace: FirstOrderRadicalClass
