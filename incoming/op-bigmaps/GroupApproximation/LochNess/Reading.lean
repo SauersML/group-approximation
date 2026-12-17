@@ -652,9 +652,9 @@ theorem exists_chain {a b : W} (hab : a ≠ b) {Ta Tb : G} (ha : Ta • a = a) (
     rw [hX0, hXk] at h2
     omega
 
-/-- For every `k` there are products `f 0, f 1, ...` of two "twists" and pairwise different levels
-`ℓ i j`, `j < k`, such that on the way from `b` to `f i • b` one meets exactly one element whose
-level is one of the levels `ℓ 0 r, ℓ 1 r, ...`, and this level is `ℓ i r`. -/
+/-- For every odd `k` there are products `f 0, f 1, ...` of two "twists" and pairwise different
+levels `ℓ i j`, `j < k`, such that on the way from `b` to `f i • b` one meets exactly one element
+whose level is one of the levels `ℓ 0 r, ℓ 1 r, ...`, and this level is `ℓ i r`. -/
 theorem exists_levels {a b : W} (hab : a ≠ b) {Ta Tb : G} (ha : Ta • a = a) (hb : Tb • b = b)
     (ua : ∀ R, ∃ m : ℕ, R < P.d a b (Ta ^ m • b)) (ub : ∀ R, ∃ m : ℕ, R < P.d b a (Tb ^ m • a))
     {k : ℕ} (hk : Odd k) : ∃ (f : ℕ → G) (ℓ : ℕ → ℕ → ℕ),
@@ -712,10 +712,11 @@ end ProjSystem
 /-! ### The limit -/
 
 /-- **A limit of words is a homomorphism.** Let a group act on infinitely many strong projection
-systems with base points `o n`. For every `n` let there be pairwise disjoint sets `Λ n r` of levels,
-for `r < n`, and labels `f n r` in a finite group `Q`. Then there is a homomorphism `ρ` to `Q` such
-that `ρ F` is one of the words from `o n` to `F • o n`: it has every property `p` that all these
-words have. It is trivial on the elements that fix almost all `o n`.
+systems with base points `o n`. For every `n` let there be sets `Λ n r` of levels above twice the
+constant of the system, pairwise disjoint for `r < n`, and labels `f n r` in a finite group `Q`.
+Then there is a homomorphism `ρ` to `Q` such that `ρ F` is one of the words from `o n` to
+`F • o n`: it has every property `p` that all these words have. It is trivial on the elements that
+fix almost all `o n`.
 -/
 theorem exists_hom_of_words {G : Type*} [Group G] {W : ℕ → Type*} [∀ n, MulAction G (W n)]
     (P : ∀ n, ProjSystem G (W n)) (o : ∀ n, W n) {Q : Type*} [Group Q] [Finite Q]
