@@ -22,11 +22,13 @@ Both halves together, with `c, b = o(n^d)` and `w = o(n)`, are contained in C.-E
 
 Nothing is assumed about other stationary measures or their number. Part 3 gives no rate.
 
+**Zero or one** (every dimension, no positive probabilities needed, no (D)). Let `mu` be stationary, and for every local event `A` let the mean over starts `x` drawn from `mu` of `|P_t(x,A) - mu(A)|` tend to 0. Let `b_J(t)` be the supremum over all starts of the total variation distance to `mu` on the finite set `J` at time `t`, and `b` the supremum over `J` of its limit. Then `b` is 0 or 1. So for such a measure any bound below 1 that is uniform in the start and in `J` already gives convergence from every start.
+
 **What a memory on a line must contain (no assumption (D)).** Let `d = 1`.
 - *Corollary 1.* Let `mu` be fast and not the only translation invariant stationary measure. Let `0 < delta < g/(6rq)` and `0 <= c' < g/(2r) - 3 delta q`. Then for infinitely many `n` there are a word `A` of length `n` and an event `B` on places at distance `> delta n` from it, on both sides, with `mu(A and B) > exp(c' n) mu(A) mu(B)`.
 - *Corollary 2.* Let `mu` be fast, and suppose the automaton does not forget every start uniformly. If `c', b' >= 0` and `delta > 0` satisfy `c' + b' + 4 delta q < g/(2r)`, then for infinitely many `n` (D+) fails with `c(n) = c'n`, `w(n) = delta n`, or (D-) fails with `b(n) = b'n`, `w(n) = delta n`.
 
-So in a fast phase that has a rival, far surroundings make some long word exponentially more likely, across a gap proportional to its length. See the open claim `a-memory-on-a-line-has-a-slow-phase`.
+So in a fast phase that has a rival, far surroundings make some long word exponentially more likely, across a gap proportional to its length. See the open claim `a-memory-on-a-line-has-a-slow-phase`, and for surroundings on one side only `fast-one-sided-decoupled-phases-on-a-line-are-alone`.
 
 **In words.** In one step on a long interval almost no relative entropy is lost, because only the two ends can feed it. So in almost every block the other measure looks exactly like `mu`, given its surroundings. If surroundings hardly matter for `mu`, the other measure is not much larger than `mu` on any word. Fast forgetting then beats this factor.
 
