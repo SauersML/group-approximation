@@ -1,2 +1,0 @@
-# kourovka-1731, 2026-12-16 20:24: Kourovka 17.31: finite subsets lie in finitely generated subgroups with finite abelianization
-GroupApproximation.Kourovka1731.FiniteAbelianization Kourovka1731.exists_fg_subgroup_finite_abelianization Kourovka1731.catch_conjugates_of_sup
