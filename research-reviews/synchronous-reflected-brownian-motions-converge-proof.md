@@ -83,7 +83,7 @@ Compared with PROOF.md line by line, and the new passages checked:
 
 ## Names and versions on main
 
-- `synchronous-reflected-brownian-motions-converge`: sha256 `724257a23faa8417cb15817f8e61fd63260d99016178af730d0d204b1a2b1f37`
+- `synchronous-reflected-brownian-motions-converge`: sha256 `8cc141e0496a68140890261d3ae65282aa124b7be1b43ec436582fbdef159204`
 - `synchronous-reflected-brownian-motions-converge-proof`: sha256 `87cae3bb20078b3da1c396b173ace7a3d7609bb1a14b65885a7b6277df2d99e2`
 
-The hash of the claim page was renewed on 17 December 2026, after two changes: the search for earlier work, and in the second open item a pointer to a draft on the exact rate. The reviewer has not seen these changes.
+The hash of the claim page was renewed on 17 December 2026, after two changes: the search for earlier work, which the reviewer of this page did not check, and the exact rate, which is now proved on `synchronous-reflected-brownian-motions-exact-rate`. So the second open item is gone, and a sentence under "What more follows" points to the new page. The reviewer has read this second change and confirmed it.

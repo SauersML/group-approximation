@@ -59,13 +59,13 @@ What is added here: the four-arc inequality on every surface, hence domains with
 
 ## What more follows
 
+* **The exact rate.** On the event that the two processes never meet, `(1/t) log|X_t - Y_t|` tends to `-Λ(D)/(2|D|)`, also without the extra conditions of BCJ: see [the exact rate](synchronous-reflected-brownian-motions-exact-rate.md).
 * **Simply connected rooms.** `Λ(D) ≥ 4π`, with equality for the disc. Under the conditions of BCJ the rate is then at least `2π/|D|`.
 * **Outside several obstacles.** Outside `k` disjoint `C^2` obstacles, Theorem 3 on the sphere gives `Λ ≥ 0`. The value `0` occurs for every `k`, with convex obstacles that are ellipses only for `k = 1`, and there the two processes stay apart, by Master's argument. See Part 3 of the proof.
 
 ## What is still open
 
 1. Boundaries less smooth than `C^2`. (Convergence is known for bounded polygonal domains and for lip domains, which lie between the graphs of two Lipschitz functions with constants below 1: K. Burdzy and Z.-Q. Chen, Probab. Theory Related Fields 123 (2002), 553-578.)
-2. The exact rate without the extra conditions of BCJ. A written proof exists; nobody but its author has read it ([draft](artifacts/drafts-1217/synchronous-reflected-brownian-motions-exact-rate-draft.md)). It says: for every bounded `C^2` domain `limsup (1/t) log|X_t - Y_t| ≤ -Λ(D)/(2|D|)`, and this is a limit with equality, if `Λ(D)` is finite and the two processes never meet. If the boundary contains a segment they can meet in finite time, so the limit cannot hold for all starting points.
 
 ## Attempts
 
