@@ -29,7 +29,7 @@ On the other hand each `x_i` is a permutation, so exactly `2k|B|` pairs of a poi
 1997) and of Benjamini, Lyons, Peres and Schramm (Group-invariant percolation on graphs, GAFA 9, 1999). Nothing here is claimed as new; those papers were
 seen in excerpts only.
 
-**Status.** Proof as above, not yet read by a second reviewer. The inequality was also tested on 40000 random examples with at most 14 points, `k = 2, 3`.
+**Status.** Proof as above, read by a second AI agent, who found no gap. No human expert has read it. The inequality was also tested on 40000 random examples with at most 14 points, `k = 2, 3`.
 
 ## Attempts
 
@@ -38,10 +38,10 @@ group with free elements `x_0, x_1` and one relation `r` that is carried down a 
 points where `r` fails. The relation at depth `n` is `r` conjugated by a word of length `n`, and free letters act exactly. So its error is the same at every
 depth, and the hope was: a typical point sees exact relations at all depths, and this contradicts the finiteness of `V`.
 
-**Where it breaks, step 1: an infinite cluster need not be deep.** Let `V = W x Z/H`, let both letters raise the second coordinate by one, and let `B` be the
-points of height `0`. The share of bad points is `1/H`. Every good cluster stays strictly between two bad heights, so it reaches depth less than `H`, that
+**Where it breaks, step 1: an infinite cluster need not be deep.** Let `V = W x Z/H` with `H >= 3`, let both letters raise the second coordinate by one, and let `B`
+be the points of height `0`. Here `B` is just a set of points; it is not claimed to be the set where some relation fails. The share of bad points is `1/H`. Every good cluster stays strictly between two bad heights, so it reaches depth less than `H`, that
 is, less than `1/error`. This is what adding up the errors along one path gives anyway. The cluster is infinite only because the free group has
-infinitely many words of bounded height. A walk that uses only `x_0` and `x_1`, never their inverses, always meets `B` within `H` steps.
+infinitely many words of bounded height. (For `H = 2` every good cluster is a single point; the bound of the statement still holds.) A walk that uses only `x_0` and `x_1`, never their inverses, always meets `B` within `H` steps.
 
 **Where it breaks, step 2: many relations at one point are not many independent ones.** Even a cluster of unbounded depth gives infinitely many exact relations at
 one point `v`. To get infinitely many different points out of commuting moves `s_w`, the relations are also needed at the points `s_w v`, and these can be bad.
