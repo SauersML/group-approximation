@@ -101,6 +101,9 @@ to be sofic. We claim no approval by anybody cited here.
   If the group is locally indicable, then it is a locally indicable group that is not sofic, and it was there before ours. This
   package would then only add an example with a complete proof in Lean. It is not known to us whether the group is hyperlinear, so
   "not hyperlinear" would not follow.
+* *Not settled in print.* The hyperbolic group of H. Sandhu and Thom (17 October 2026) depends on bijections that can be chosen
+  freely. The paper does not discuss local indicability. An argument of ours that is not part of this package says no for almost
+  every choice; special choices are undecided. If some choice gives a locally indicable group, the last remarks hold for it too.
 
 ## What can be reused
 

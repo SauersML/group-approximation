@@ -151,6 +151,18 @@ sources:
       Finitely generated torsion-free groups that are not hyperlinear. They contain infinite groups
       with property (T), so they are not locally indicable. Not used in the proof.
 
+  - title: An example of a non-sofic hyperbolic group
+    authors: [Harjas Sandhu, Andreas Thom]
+    year: 2026
+    type: paper
+    id: https://arxiv.org/abs/2610.24836
+    location: "arXiv version 1, Theorem A"
+    relationship: background
+    note: >-
+      A torsion-free hyperbolic group that is not sofic. The paper does not discuss local
+      indicability; we know no answer in print to whether the group has this property.
+      Not used in the proof.
+
   - title: Non-soficity of OpenAI's torsion-free hyperbolic group
     authors: [Seth Douglas, Nidhal Mghirbi]
     year: 2026
