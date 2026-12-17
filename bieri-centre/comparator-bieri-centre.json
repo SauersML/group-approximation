@@ -1,0 +1,6 @@
+{
+  "challenge_module": "BieriCentre.Challenge",
+  "solution_module": "BieriCentre.Solution",
+  "theorem_names": ["BieriCentre.main_result"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

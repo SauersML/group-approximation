@@ -13,7 +13,7 @@ AI agents, directed by Sauers, wrote the proofs and texts. No human expert has r
 | Folder | Title |
 |---|---|
 | [`belegradek-question-8-2`](belegradek-question-8-2/README.md) | A group in the class of Monod and Shalom that is not acylindrically hyperbolic |
-| [`bieri-centre`](bieri-centre/README.md) | A group of type (FP)_∞ whose centre is not finitely generated (in work) |
+| [`bieri-centre`](bieri-centre/README.md) | A group of type (FP)_∞ whose centre is not finitely generated |
 | [`blt-question-8-6`](blt-question-8-6/README.md) | An amenable LERF group that is not permutation stable |
 | [`brin-2v-kazhdan`](brin-2v-kazhdan/README.md) | The Brin–Thompson group 2V has Kazhdan's property (T) |
 | [`burton-kechris-3-24`](burton-kechris-3-24/README.md) | A co-induced action need not contain the action it comes from |

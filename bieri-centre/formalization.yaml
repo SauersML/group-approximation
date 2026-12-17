@@ -1,0 +1,185 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: >-
+    A group of type (FP)_∞ whose centre is not finitely generated (a question of Bieri, 1980)
+  description: >-
+    R. Bieri asked in 1980 (Math. Z. 170, page 264) whether every group of type
+    (FP)_∞ has a finitely generated centre. The answer is no: for every prime
+    number p there is a group of type (FP)_∞ whose centre is isomorphic to the
+    additive group of the ring ℤ[1/p]. This is a short step from print: H. Abels
+    and K. S. Brown (1987) have such a centre for groups of type F_n, for each n,
+    and with the results of S. Witzel and M. Zaremsky (arXiv:1405.5491,
+    Propositions 5.9 and 8.3, Theorem 7.3) a group of type F_∞ with this centre
+    follows in about ten lines; we found nobody who had said it. New here is a
+    proof, checked by Lean, that quotes none of these theorems. The group consists of the products of an
+    upper triangular matrix over ℤ[1/p], with rows and columns indexed by dyadic
+    points, and an element of Thompson's group F, which permutes the points; one
+    column and one row are held fixed, and the entry where they meet is central.
+    Type (FP)_∞ is proved with two actions on acyclic complexes: lists of vectors
+    in general position, and cubes of subdivisions with cosets of finite
+    triangular groups. No theorem from the literature is assumed. The result says
+    nothing about groups of type F or FP; for type F the question is open (I.
+    Belegradek, arXiv:1208.5220, Question 2.5).
+    AI agents, directed by Sauers, found the argument and wrote the Lean proof and
+    this text; no human expert has reviewed them.
+  authors: [Sauers]
+  responsible_maintainers: [SauersML]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.GR, math.KT]
+  msc2020: [20J05, 20F65, 20F69]
+
+sources:
+  - title: "A group of type (FP)_∞ whose centre is isomorphic to ℤ[1/p]"
+    type: original-proof
+    relationship: other
+    contributors:
+      - name: "AI agents"
+        role: >-
+          Found the argument, wrote the Lean proof and the prose
+    note: >-
+      In https://github.com/SauersML/group-approximation: the answer, for another
+      group and with quoted theorems, in commit afdaae77e (2026-12-16, 14:56 UTC),
+      page research/type-f-infinity-group-with-centre-z-one-over-p.md; the group
+      and the proof formalized here in commit f000354b1 (2026-12-16, 19:35 UTC),
+      page research/finitary-matrix-group-with-centre-z-one-over-p.md. Web search
+      on 2026-12-16 for Bieri's question, for groups of type F_∞ or FP_∞ with an
+      infinitely generated, divisible or quasi-cyclic centre, and for centres of
+      Thompson groups from cloning systems: no earlier answer was found. The
+      16 papers that OpenAlex lists as citing Bieri's were seen by title, two of
+      them searched in the text. MathOverflow could not be searched.
+
+  - title: "A connection between the integral homology and the centre of a rational linear group"
+    authors: [Robert Bieri]
+    year: "1980"
+    type: paper
+    id: "https://doi.org/10.1007/BF01214865"
+    location: "Mathematische Zeitschrift 170 (1980), 263-266; page 264, first comment after Corollary 2"
+    relationship: background
+    note: >-
+      "It would be highly interesting to know whether in fact every group of type
+      (FP)_∞ has finitely generated centre."
+  - title: "Finiteness properties of solvable S-arithmetic groups: an example"
+    authors: [Herbert Abels, Kenneth S. Brown]
+    year: "1987"
+    type: paper
+    location: "J. Pure Appl. Algebra 44 (1987), 77-83"
+    relationship: background
+    note: >-
+      For every n a group of type F_n with centre ℤ[1/p]. Known to us from Theorem
+      7.3 of the paper of Witzel and Zaremsky; not opened, and not used in the proof.
+  - title: "Thompson groups for systems of groups, and their finiteness properties"
+    authors: [Stefan Witzel, Matthew C. B. Zaremsky]
+    year: "2018"
+    type: paper
+    id: "https://arxiv.org/abs/1405.5491"
+    location: "Groups Geom. Dyn. 12 (2018), 289-358; Theorem 7.3, Propositions 5.9 and 8.3"
+    relationship: background
+    note: >-
+      Glues matrix groups along Thompson's group F and shows type F_∞ for some of
+      the results; the answer is a short step from there. Not used in the proof.
+  - title: "Infinite presentability of groups and condensation"
+    authors: [Robert Bieri, Yves Cornulier, Luc Guyot, Ralph Strebel]
+    year: "2014"
+    type: paper
+    id: "https://arxiv.org/abs/1010.0271"
+    location: "J. Inst. Math. Jussieu 13 (2014), 811-848; section on the groups of Abels"
+    relationship: background
+    note: >-
+      Writes out the centre of the groups of Abels. Not used in the proof.
+
+  - title: "Finiteness properties of groups"
+    authors: [Kenneth S. Brown]
+    year: "1987"
+    type: paper
+    location: "J. Pure Appl. Algebra 44 (1987), 45-75"
+    relationship: background
+    note: >-
+      The method to get finiteness properties from an action on a filtered
+      complex. Not opened; the form that is needed is proved here.
+  - title: "A universal group of type F∞"
+    authors: [OpenAI]
+    year: "2026"
+    type: paper
+    id: "https://doi.org/10.83295/tsxu-xdjz"
+    location: "31 October 2026"
+    relationship: background
+    note: >-
+      Near in subject; our search found no word on centres. Not used, not read in
+      full.
+  - title: "Simple F∞ overgroups of groups with decidable word problem"
+    authors: [OpenAI]
+    year: "2026"
+    type: paper
+    id: "https://doi.org/10.83295/wbzp-uy45"
+    location: "31 October 2026"
+    relationship: background
+    note: >-
+      Near in subject; our search found no word on centres. Not used, not read in
+      full.
+
+related_formalizations: []
+
+status:
+  scope: >-
+    The statement: not every group of type (FP)_∞ has a finitely generated
+    centre, and for every prime number p there is one with centre isomorphic to
+    ℤ[1/p]. All of its proof is formalized. Not formalized: anything about the
+    stronger types F_∞, FP and F. The 25 library files of the proof were built with
+    Lean 4.37.0 in commit 519af5940, run 49949097075 of GitHub Actions, without
+    errors. Solution.lean, which puts them together, Challenge.lean and
+    ModelTests.lean have not been built with this version yet; the counts and
+    axioms below are those of the same proof under Lean 4.32.0.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: BieriCentre.main_result
+      file: BieriCentre/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-bieri-centre.json
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      tool_setup: AI agents, directed by the author; Lean compiled on GitHub Actions
+  notes: >-
+    A person asked for solved questions to be formalized and directed the work. AI
+    agents chose this question, found the argument and wrote the Lean proof and all
+    text. The AI systems used are not named here.
+
+fidelity:
+  divergences: >-
+    The group is in the lowest universe `Type`. Nothing is lost: a group of type
+    (FP)_∞ is finitely generated, hence countable. No other difference is known.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    A separate agent compared the statement with the printed page and found no
+    difference except the universe. Six agents read the proof on paper by hand.
+    No human expert has reviewed this work.
+
+alignment:
+  namespace: BieriCentre
+  statements:
+    - source: "Bieri 1980, page 264, first comment after Corollary 2"
+      lean: BieriCentre.main_result
+      module: BieriCentre.Challenge
+      status: "proof written; its library files are compiled, the final theorem is not yet compiled in this package"
+      note: "The first part of the theorem is the negative answer; the second part says which centres occur."
+
+acknowledgements: >-
+  The question and the notion of type (FP)_n: Robert Bieri. The matrix groups:
+  Herbert Abels; their finiteness properties: H. Abels and K. S. Brown; their
+  centres: R. Bieri, Y. Cornulier, L. Guyot and R. Strebel. Matrix groups glued
+  along Richard Thompson's group F: S. Witzel and M. C. B. Zaremsky; central
+  elements in such groups: J. Bashwinger and M. C. B. Zaremsky. The method of
+  filtered complexes: K. S. Brown; complexes of cubes for groups like Thompson's:
+  M. Stein and D. Farley. Schanuel's lemma. Built on Lean 4 and Mathlib, with the
+  work of all their contributors. We claim no approval by anybody cited here.
