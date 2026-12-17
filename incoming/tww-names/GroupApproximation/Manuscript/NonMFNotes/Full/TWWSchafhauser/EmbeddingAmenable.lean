@@ -7,8 +7,9 @@ import GroupApproximation.Analysis.GoldbringHartRoute
 
 Lane TWWSchafhauser-3b (work order WO-TWWCore-3, piece 3b).  The source is
 C. Schafhauser, *A new proof of the Tikuisis--White--Winter theorem*, J. reine
-angew. Math. 759 (2020), §2--3, together with Brown--Ozawa, Ch. 6.  The one
-sentence used there is this: an amenable trace `τ` gives a unital ⋆-homomorphism
+angew. Math. 759 (2020), Proposition 1.3(1) (numbers of arXiv:1701.02180), together
+with Brown--Ozawa, Ch. 6.  The one sentence used there is this:
+an amenable trace `τ` gives a unital ⋆-homomorphism
 `θ : A → Q^ω = ∏_ω M_{k(n)}` with `tr_ω ∘ θ = τ`, and `θ` has a ucp lift
 `A → ℓ∞(M_{k(n)})` given by the model maps.
 
