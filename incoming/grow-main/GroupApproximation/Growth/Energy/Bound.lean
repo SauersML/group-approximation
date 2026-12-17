@@ -142,8 +142,9 @@ theorem abs_le_one_of_mem {a : ℝ} (h : 0 ≤ a ∧ a ≤ 1) : |a| ≤ 1 :=
 /-- States without a weight may be left out. -/
 theorem mass_support (f : Ω → ℝ) :
     mass μ f = ∑' x : Function.support μ, ENNReal.ofReal (μ x * f x) := by
-  refine (tsum_subtype_eq_of_support_subset (f := fun x ↦ ENNReal.ofReal (μ x * f x))
-    fun x hx hμ ↦ hx ?_).symm
+  symm
+  refine tsum_subtype_eq_of_support_subset (s := Function.support μ)
+    (f := fun x ↦ ENNReal.ofReal (μ x * f x)) fun x hx hμ ↦ hx ?_
   show ENNReal.ofReal (μ x * f x) = 0
   rw [hμ, zero_mul, ENNReal.ofReal_zero]
 
@@ -208,7 +209,7 @@ theorem energyBound (hc : (Function.support μ).Countable) (h : GrowsAt R μ lam
     intro s hsT
     have e1 : ∑' x, ENNReal.ofReal (μ x * F x s) =
         ENNReal.ofReal (Real.exp (lam * (T - s))) *
-          mass μ (carre (genOp R) (flow R s g)) := by
+          mass μ ⇑(carre (genOp R) (flow R s g)) := by
       have e0 := mass_semi h (sub_nonneg.2 hsT.2) (Rings.tame_of_bounded fun x ↦
         (carre (genOp R) (flow R s g)).norm_coe_le_norm x) (hcarre (flow R s g))
       rw [semi_eq_flow] at e0
@@ -216,7 +217,7 @@ theorem energyBound (hc : (Function.support μ).Countable) (h : GrowsAt R μ lam
       exact tsum_congr fun x ↦ by rw [hF]
     have e2 := energy_le hf h.nonneg (flow R s g)
     have e3 : (mass μ fun x ↦ ∑ i, R.rate i * (flow R s g (R.move i x) - flow R s g x) ^ 2) =
-        mass μ (carre (genOp R) (flow R s g)) := by
+        mass μ ⇑(carre (genOp R) (flow R s g)) := by
       congr 1
       funext x
       exact (carre_apply R _ x).symm

@@ -110,7 +110,7 @@ theorem encard_le_of_finite {K : Set H} (h : {γ : Γ | ∃ y ∈ K, γ • y �
     {γ : Γ | γ • z ∈ K}.encard ≤ ({γ : Γ | ∃ y ∈ K, γ • y ∈ K}.ncard : ℕ∞) := by
   rcases {γ : Γ | γ • z ∈ K}.eq_empty_or_nonempty with h0 | ⟨γ₀, h0⟩
   · rw [h0, encard_empty]
-    exact zero_le _
+    exact zero_le
   · rw [h.cast_ncard_eq]
     refine encard_le_encard_of_injOn (f := fun γ => γ * γ₀⁻¹) ?_
       fun a _ b _ hab => mul_right_cancel hab

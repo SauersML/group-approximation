@@ -157,12 +157,14 @@ theorem frac_eq (g : hypGroup K n) {x : V K n} (hx : den g x ≠ 0) :
 theorem contDiffAt_frac (g : hypGroup K n) {m : WithTop ℕ∞} {x : V K n} (hx : den g x ≠ 0) :
     ContDiffAt ℝ m (frac g) x := by
   have hd : ContDiff ℝ m (den g) := contDiff_fst.comp (contDiff_affAct g)
-  have h1 : ContDiff ℝ m fun x : V K n => rmulB (affAct g x).2 :=
-    (rmulB (K := K) (n := n)).contDiff.comp (contDiff_snd.comp (contDiff_affAct g))
+  have h1 : ContDiff ℝ m fun x : V K n => (affAct g x).2 := contDiff_snd.comp (contDiff_affAct g)
   have h2 : ContDiff ℝ m fun x : V K n => starCLM (den g x) :=
     (starCLM (K := K)).contDiff.comp hd
+  have h3 : ContDiff ℝ m fun p : V K n × K => rmulB p.1 p.2 :=
+    (rmulB (K := K) (n := n)).isBoundedBilinearMap.contDiff
   have hs : ContDiff ℝ m fun x : V K n => rmulB (affAct g x).2 (starCLM (den g x)) :=
-    h1.clm_apply h2
+    ContDiff.comp (g := fun p : V K n × K => rmulB p.1 p.2)
+      (f := fun x : V K n => ((affAct g x).2, starCLM (den g x))) h3 (h1.prodMk h2)
   have hn : ContDiffAt ℝ m (fun x : V K n => (‖den g x‖ ^ 2)⁻¹) x :=
     (hd.norm_sq ℝ).contDiffAt.inv (pow_ne_zero 2 (norm_ne_zero_iff.2 hx))
   refine (hn.smul hs.contDiffAt).congr_of_eventuallyEq ?_

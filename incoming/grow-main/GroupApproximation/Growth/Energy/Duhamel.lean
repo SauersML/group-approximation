@@ -39,7 +39,7 @@ theorem probe_sum {κ : Type*} (ℓ : Functional E) (f : E) (s : Finset κ) (A :
   map_sum (probe ℓ f) A s
 
 /-- By how much `g ^ 2` grows more than the square of `g` under `exp (t * A)`, for small `t`. -/
-def carre (A : Op E) (g : E) : E :=
+noncomputable def carre (A : Op E) (g : E) : E :=
   A (g * g) - (g * A g + g * A g)
 
 theorem continuous_carre (A : Op E) : Continuous (carre A) := by
@@ -52,7 +52,22 @@ noncomputable def expo (A : Op E) (t : ℝ) : Op E :=
   NormedSpace.exp (t • A)
 
 theorem expo_zero (A : Op E) : expo A 0 = 1 := by
-  simp [expo]
+  have e : (0 : ℝ) • A = 0 := ContinuousLinearMap.ext fun f ↦ zero_smul ℝ (A f)
+  rw [expo, e]
+  exact NormedSpace.exp_zero
+
+theorem smul_pow_apply (A : Op E) (t : ℝ) (n : ℕ) (f : E) :
+    ((t • A) ^ n) f = t ^ n • (A ^ n) f := by
+  induction n with
+  | zero =>
+    have e1 : ((t • A) ^ 0) f = f := congrArg (fun B : Op E ↦ B f) (pow_zero (t • A))
+    have e2 : (A ^ 0) f = f := congrArg (fun B : Op E ↦ B f) (pow_zero A)
+    rw [e1, e2, pow_zero, one_smul]
+  | succ n ih =>
+    have e1 : ((t • A) ^ (n + 1)) f = t • A (((t • A) ^ n) f) :=
+      congrArg (fun B : Op E ↦ B f) (pow_succ' (t • A) n)
+    have e2 : (A ^ (n + 1)) f = A ((A ^ n) f) := congrArg (fun B : Op E ↦ B f) (pow_succ' A n)
+    rw [e1, e2, ih, map_smul, smul_smul, ← pow_succ']
 
 variable [CompleteSpace E]
 
@@ -64,7 +79,8 @@ theorem hasSum_expo (A : Op E) (t : ℝ) (f : E) (ℓ : Functional E) :
   have e : (fun n : ℕ ↦ t ^ n / (n ! : ℝ) * ℓ ((A ^ n) f)) =
       fun n : ℕ ↦ probe ℓ f ((n ! : ℝ)⁻¹ • (t • A) ^ n) := by
     funext n
-    rw [smul_pow, smul_smul, map_smul, smul_eq_mul, probe_apply, div_eq_inv_mul]
+    have e1 : probe ℓ f ((n ! : ℝ)⁻¹ • (t • A) ^ n) = ℓ ((n ! : ℝ)⁻¹ • ((t • A) ^ n) f) := rfl
+    rw [e1, smul_pow_apply, smul_smul, map_smul, smul_eq_mul, div_eq_inv_mul]
   rw [e]
   exact h
 
@@ -133,8 +149,8 @@ theorem duhamel (A : Op E) (T : ℝ) (G : E) (ℓ : Functional E) :
     ℓ.hasFDerivAt.comp_hasDerivAt s (hasDerivAt_square A T G s)
   have h2 := intervalIntegral.integral_eq_sub_of_hasDerivAt (a := 0) (b := T)
     (fun s _ ↦ h1 s) ((continuous_integrand A T G ℓ).intervalIntegrable 0 T)
-  rw [sub_self, sub_zero, expo_zero, ContinuousLinearMap.one_apply,
-    ContinuousLinearMap.one_apply] at h2
+  have h3 : ∀ u : E, (1 : Op E) u = u := fun _ ↦ rfl
+  rw [sub_self, sub_zero, expo_zero, h3, h3] at h2
   exact h2
 
 end GroupApproximation.Growth.Energy

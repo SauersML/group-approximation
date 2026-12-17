@@ -381,7 +381,7 @@ theorem tilt_lower {q B : ℝ} {n : ℕ} {A : Set (List Bool)} (hA : ∀ l ∈ A
   rw [mean_tilt q]
   refine mean_mono fun l _ ↦ ?_
   by_cases hl : l ∈ A
-  · rw [if_pos hl, if_pos hl, mul_one, mul_one]
+  · rw [if_pos hl, mul_one, mul_one]
     have hc : 0 < Real.cosh q ^ n := pow_pos (Real.cosh_pos q) n
     have h1 : Real.cosh q ^ n ≤ Real.exp (n * (q ^ 2 / 2)) := by
       rw [Real.exp_nat_mul]
@@ -401,7 +401,7 @@ theorem tilt_lower {q B : ℝ} {n : ℕ} {A : Set (List Bool)} (hA : ∀ l ∈ A
       _ = Real.exp (-(|q| * B)) := by
           rw [← Real.exp_add, sub_add_cancel]
       _ ≤ Real.exp (q * rise l) := Real.exp_le_exp.2 h2
-  · rw [if_neg hl, if_neg hl, mul_zero, mul_zero]
+  · rw [if_neg hl, mul_zero, mul_zero]
 
 /-- See `Hits`. -/
 theorem hits : Hits := by

@@ -316,7 +316,7 @@ theorem sum_facets (F : oriental (n + 1) ⟶ EM A n) :
 theorem δ_fundamental : δ n (fundamental A n) = 0 := by
   funext s
   rw [δ_apply]
-  exact (Finset.sum_congr rfl fun i _ => congrArg ((-1 : ℤ) ^ (i : ℕ) • ·)
+  exact (Finset.sum_congr rfl fun (i : Fin (n + 2)) _ => congrArg ((-1 : ℤ) ^ (i : ℕ) • ·)
     (congrArg (EM.value (C := oriental (n + 1)) s) (orientalMap_coface_top n i))).trans
       (sum_facets (A := A) (n := n) s)
 

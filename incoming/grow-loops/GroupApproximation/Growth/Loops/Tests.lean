@@ -139,11 +139,9 @@ theorem symmIrreducible_iff (p : ℤ →₀ ℝ) (hp : ∀ v, 0 ≤ p v) :
         have hx' : 0 < p x := lt_of_le_of_ne (hp x) (Ne.symm hx)
         constructor
         · refine Relation.ReflTransGen.single ?_
-          change 0 < p (a + x - a) + p (a - (a + x))
           rw [add_sub_cancel_left]
           exact add_pos_of_pos_of_nonneg hx' (hp _)
         · refine Relation.ReflTransGen.single ?_
-          change 0 < p (a - (a + x)) + p (a + x - a)
           rw [add_sub_cancel_left]
           exact add_pos_of_nonneg_of_pos (hp _) hx'
       | zero =>

@@ -149,7 +149,7 @@ theorem near_lifted (hN : Numbers A M D L H ρ b K) (hS : Side A M D H ρ b K F 
       rw [hκ]
       positivity
     exact abs_le.2 ⟨by linarith, by linarith⟩
-  have h9 := hS.φ_near (x / ρ ^ 2) (by positivity) h7
+  have h9 := hS.φ_near ((x : ℝ) / ρ ^ 2) (by positivity) h7
   refine ⟨?_, h7⟩
   rw [add_div]
   have a1 := abs_le.1 hv

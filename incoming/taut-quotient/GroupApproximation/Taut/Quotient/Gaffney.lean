@@ -13,10 +13,11 @@ proper function `ρ` whose gradient is bounded in the metric (M. Gaffney, Ann. o
 set_option autoImplicit false
 
 open MeasureTheory Set Function Filter
-open Deform (frameDeriv)
 open scoped ENNReal Topology ContDiff
 
 namespace GroupApproximation.Taut.Quotient
+
+open Deform (frameDeriv)
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {L : E → E ≃L[ℝ] E}
@@ -226,6 +227,7 @@ theorem stokes_frames (hL : Continuous fun y => (L y : E →L[ℝ] E))
   let f : E → ℝ := fun y => (fderiv ℝ Q y).det * Stokes.divergence ξ (Q y)
   have e1 : ∀ y, (L y : E →L[ℝ] E).det * ((frameDeriv L Q y).det * exactDensity L ξ (Q y)) = f y := by
     intro y
+    change _ = (fderiv ℝ Q y).det * Stokes.divergence ξ (Q y)
     rw [← mul_assoc, det_mul_det_frameDeriv hp, mul_assoc, exactDensity,
       mul_inv_cancel_left₀ (hp (Q y)).ne']
   have hf : Integrable f μ := by

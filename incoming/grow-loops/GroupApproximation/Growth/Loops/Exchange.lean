@@ -140,11 +140,11 @@ theorem le_rate {q : ℤ →₀ ℝ} (hq : ∀ v, 0 ≤ q v) {h : ZMod N → ℤ
     · have hc : Down h i ∧ Up h (i + (v : ZMod N)) ∧ hop i v h = hop i v h := ⟨hD, hU, rfl⟩
       calc q v = (if Down h i ∧ Up h (i + (v : ZMod N)) ∧ hop i v h = hop i v h then q v else 0) :=
             (if_pos hc).symm
-        _ ≤ _ := single_le_sum (f := fun v' ↦ if Down h i ∧ Up h (i + (v' : ZMod N)) ∧
+        _ ≤ _ := single_le_sum (f := fun v' : ℤ ↦ if Down h i ∧ Up h (i + (v' : ZMod N)) ∧
             hop i v' h = hop i v h then q v' else 0) (fun v' _ ↦ h0 i v') hv
     · rw [Finsupp.notMem_support_iff.1 hv]
       exact h1 i
-  exact h2.trans (single_le_sum (f := fun i' ↦ ∑ v' ∈ q.support,
+  exact h2.trans (single_le_sum (f := fun i' : ZMod N ↦ ∑ v' ∈ q.support,
     if Down h i' ∧ Up h (i' + (v' : ZMod N)) ∧ hop i' v' h = hop i v h then q v' else 0)
     (fun i' _ ↦ h1 i') (mem_univ i))
 

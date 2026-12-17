@@ -1,4 +1,5 @@
 import Mathlib.Data.ENat.BigOperators
+import Mathlib.Order.PiLex
 import GroupApproximation.Ising.Contours
 import GroupApproximation.Ising.Stack
 

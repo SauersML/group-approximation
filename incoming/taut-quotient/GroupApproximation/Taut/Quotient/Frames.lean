@@ -25,10 +25,11 @@ manifolds (Ann. of Math. 60 (1954), 140-145).
 set_option autoImplicit false
 
 open MeasureTheory Set Function Filter
-open Deform (frameDeriv)
-open scoped ENNReal Topology ContDiff
+open scoped ENNReal Topology
 
 namespace GroupApproximation.Taut.Quotient
+
+open Deform (frameDeriv)
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {L : E → E ≃L[ℝ] E}
 
@@ -46,7 +47,7 @@ theorem continuous_det_frame (hL : Continuous fun y => (L y : E →L[ℝ] E)) :
 theorem det_mul_det_frameDeriv (hp : ∀ y, 0 < (L y : E →L[ℝ] E).det) (Q : E → E) (y : E) :
     (L y : E →L[ℝ] E).det * (frameDeriv L Q y).det =
       (fderiv ℝ Q y).det * (L (Q y) : E →L[ℝ] E).det := by
-  rw [det_frameDeriv, mul_comm, mul_assoc, inv_mul_cancel₀ (hp y).ne', mul_one, mul_comm]
+  rw [det_frameDeriv L, mul_comm, mul_assoc, inv_mul_cancel₀ (hp y).ne', mul_one, mul_comm]
 
 variable [MeasurableSpace E]
 
@@ -103,7 +104,8 @@ theorem frameVol_ne_top_of_isCompact (hL : Continuous fun y => (L y : E →L[ℝ
   have h1 : IntegrableOn (fun _ : E => (1 : ℝ)) S (frameVol μ L) := by
     rw [integrableOn_frameVol_iff hL hp]
     exact ((continuous_det_frame hL).mul continuous_const).continuousOn.integrableOn_compact hS
-  exact ((integrableOn_const_iff.1 h1).resolve_left (by simp)).ne
+  have h2 := (integrableOn_const_iff (C := (1 : ℝ)) enorm_ne_top).1 h1
+  exact (h2.resolve_left (by simp)).ne
 
 end Volume
 
@@ -140,15 +142,19 @@ theorem areaFormula_frames (hL : Continuous fun y => (L y : E →L[ℝ] E))
       refine (lintegral_congr_ae ?_).trans lintegral_zero
       filter_upwards [measure_eq_zero_iff_ae_notMem.1 h3] with z hz
       rw [indicator_of_notMem hz, mul_zero]
-    rw [h5, Measure.restrict_univ,
-      lintegral_eq_zero_iff (hd.mul (hi.comp hQ.continuous.measurable))] at h4
+    rw [h5, Measure.restrict_univ] at h4
+    have h6 : ∀ᵐ y ∂μ, ENNReal.ofReal |(fderiv ℝ Q y).det| *
+        S.indicator (fun _ => (1 : ℝ≥0∞)) (Q y) = 0 :=
+      (lintegral_eq_zero_iff (hd.mul (hi.comp hQ.continuous.measurable))).1 h4
+    have h7 : ∀ᵐ y ∂frameVol μ L, ENNReal.ofReal |(fderiv ℝ Q y).det| *
+        S.indicator (fun _ => (1 : ℝ≥0∞)) (Q y) = 0 :=
+      (frameVol_absolutelyContinuous (μ := μ) (L := L)).ae_le h6
     refine (lintegral_congr_ae ?_).trans lintegral_zero
     filter_upwards [ae_restrict_mem (hQ.continuous.measurable hS),
-      ae_restrict_of_ae (frameVol_absolutelyContinuous.ae_le h4)] with y hy h6
-    have h7 : ENNReal.ofReal |(fderiv ℝ Q y).det| * S.indicator (fun _ => (1 : ℝ≥0∞)) (Q y) = 0 := h6
-    rw [indicator_of_mem hy, mul_one, ENNReal.ofReal_eq_zero] at h7
-    have h8 : (fderiv ℝ Q y).det = 0 := abs_eq_zero.1 (le_antisymm h7 (abs_nonneg _))
-    rw [det_frameDeriv, h8, mul_zero, zero_mul, enorm_zero]
+      ae_restrict_of_ae h7] with y hy h9
+    rw [indicator_of_mem (show Q y ∈ S from hy), mul_one, ENNReal.ofReal_eq_zero] at h9
+    have h8 : (fderiv ℝ Q y).det = 0 := abs_eq_zero.1 (le_antisymm h9 (abs_nonneg _))
+    rw [det_frameDeriv L, h8, mul_zero, zero_mul, enorm_zero]
   signed := by
     intro g hg hint
     have h3 : ∀ y, (L y : E →L[ℝ] E).det * ((frameDeriv L Q y).det * g (Q y)) =

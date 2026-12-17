@@ -36,6 +36,30 @@ theorem Mild.shift {F : ℤ → ℝ} (hF : Mild F) (c : ℤ) : Mild fun u ↦ F 
     ring
   rw [e, Real.exp_add, mul_assoc]
 
+theorem mild_const (c : ℝ) : Mild fun _ ↦ c := by
+  refine ⟨|c|, 0, abs_nonneg c, fun u K _ _ _ ↦ ?_⟩
+  rw [zero_mul, Real.exp_zero, mul_one]
+
+theorem Mild.mul_left {F : ℤ → ℝ} (hF : Mild F) (c : ℝ) : Mild fun u ↦ c * F u := by
+  obtain ⟨a, b, ha, h⟩ := hF
+  refine ⟨|c| * a, b, by positivity, fun u K hK h1 h2 ↦ ?_⟩
+  rw [abs_mul, mul_assoc]
+  exact mul_le_mul_of_nonneg_left (h u K hK h1 h2) (abs_nonneg c)
+
+theorem Mild.add {F G : ℤ → ℝ} (hF : Mild F) (hG : Mild G) : Mild fun u ↦ F u + G u := by
+  obtain ⟨a, b, ha, h⟩ := hF
+  obtain ⟨a', b', ha', h'⟩ := hG
+  refine ⟨a + a', max b b', by positivity, fun u K hK h1 h2 ↦ ?_⟩
+  have hK' : (0 : ℝ) ≤ K := Int.cast_nonneg hK
+  have h3 : a * Real.exp (b * K) ≤ a * Real.exp (max b b' * K) :=
+    mul_le_mul_of_nonneg_left (Real.exp_le_exp.2 (mul_le_mul_of_nonneg_right (le_max_left _ _) hK')) ha
+  have h4 : a' * Real.exp (b' * K) ≤ a' * Real.exp (max b b' * K) :=
+    mul_le_mul_of_nonneg_left (Real.exp_le_exp.2 (mul_le_mul_of_nonneg_right (le_max_right _ _) hK'))
+      ha'
+  refine (abs_add_le _ _).trans ?_
+  rw [add_mul]
+  exact add_le_add ((h u K hK h1 h2).trans h3) ((h' u K hK h1 h2).trans h4)
+
 /-- What is used of a rule: no rate is negative, functions of the height at the origin are tame, and
 this height never falls. -/
 structure Steady {I : Type*} (M : ℕ) (R : Rings (ℕ → ℤ) I) : Prop where

@@ -1,6 +1,7 @@
 import GroupApproximation.Taut.Deform.Measurable
 import GroupApproximation.Taut.Frame.Chart
 import GroupApproximation.Taut.Minors.LemmaTwo
+import GroupApproximation.Taut.Model.Volume
 import GroupApproximation.Taut.Simplex.Estimate
 import GroupApproximation.Taut.Simplex.Model
 import GroupApproximation.Taut.Simplex.Return
@@ -18,7 +19,7 @@ are integrable (`exists_integrable_family`).
 set_option autoImplicit false
 
 open MeasureTheory Metric Set
-open scoped ENNReal ContDiff
+open scoped ENNReal
 
 namespace GroupApproximation.Taut.Simplex
 
@@ -117,6 +118,7 @@ theorem differentiable_boost_chart (y : V K n) (g : hypGroup K n) :
   DifferentiableAt.comp (g := frac g) y (differentiableAt_frac g (chart y).norm_lt.le)
     ((contDiff_val_chart (k := 1)).differentiable one_ne_zero y)
 
+open scoped ContDiff in
 /-- In the chart the derivative in the frames is the derivative after two motions. -/
 theorem frameDeriv_chartS {L : V K n → V K n ≃L[ℝ] V K n}
     (hL : ∀ y, (L y : V K n →L[ℝ] V K n) = frame y) (ζ : Γ → Hyp K n) (y : V K n) :
@@ -256,7 +258,8 @@ theorem exists_integrable_family [MeasurableSpace K] [BorelSpace K]
     · obtain ⟨y₀, -, hy₀⟩ := hDc.exists_isMaxOn h
         (f := fun y : V K n => ‖(chart y : V K n)‖)
         (Hyp.continuous_val.comp chart.continuous).norm.continuousOn
-      exact ⟨_, (chart y₀).norm_lt, fun y hy => hy₀ (subset_closure hy)⟩
+      exact ⟨_, (chart y₀).norm_lt, fun y hy =>
+        isMaxOn_iff.1 hy₀ y (subset_closure hy)⟩
   obtain ⟨E, C, hC, hE⟩ := c.minors r hr
   obtain ⟨C₁, hC₁, hw⟩ := exists_logCosh_family_le (K := K) (Ω := Ω) hS₀
   -- the function of `ω` that bounds the minors

@@ -74,6 +74,7 @@ theorem contDiff_val_smul_chart (g : hypGroup K n) :
   ((contDiffOn_frac_ball g).of_le (by simp)).comp_contDiff contDiff_val_chart
     fun z => mem_ball_zero_iff.2 (chart z : Hyp K n).norm_lt
 
+omit [StarRing K] [IsHypScalar K] in
 theorem chart_symm_eq (p : Hyp K n) :
     chart.symm p = (OpenPartialHomeomorph.univUnitBall (E := V K n)).symm (p : V K n) := by
   obtain ⟨v, rfl⟩ := (chart (K := K) (n := n)).surjective p
@@ -229,7 +230,7 @@ theorem det_frameDeriv_smul (hp : ∀ y, 0 < (L y : V K n →L[ℝ] V K n).det)
     {Γ : Subgroup (hypGroup K n)} (hΓ : OrientedInChart Γ (Hyp.val : Hyp K n → V K n)) (g : Γ)
     (y : V K n) : (frameDeriv L (fun y => (g : hypGroup K n) • y) y).det = 1 := by
   have h1 : 0 < (frameDeriv L (fun y => (g : hypGroup K n) • y) y).det := by
-    rw [det_frameDeriv]
+    rw [det_frameDeriv L]
     exact mul_pos (mul_pos (hp _) (det_fderiv_smul_pos hΓ g y)) (inv_pos.2 (hp y))
   rw [← abs_of_pos h1]
   exact abs_det_frameDeriv_smul hL g y

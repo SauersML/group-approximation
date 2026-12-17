@@ -212,10 +212,11 @@ theorem point_injective (N : ℕ) : Function.Injective (point N) := by
   rw [hr, hl]
 
 theorem exists_point {h : Front} (ht : Tidy N h) : ∃ p, point N p = h := by
-  obtain ⟨w, hw⟩ : ∃ w : Fin N → Bool, w = fun i ↦ decide (h ((i : ℕ) + 1) = h (i : ℕ) + 1) :=
+  obtain ⟨w, hw⟩ : ∃ w : Fin N → Bool, w = fun i : Fin N ↦
+      decide (h (((i : ℕ) : ℤ) + 1) = h ((i : ℕ) : ℤ) + 1) :=
     ⟨_, rfl⟩
   obtain ⟨v, hv⟩ : ∃ v : Fin N → Bool,
-      v = fun i ↦ decide (h (-((i : ℕ) : ℤ) - 1) = h (-((i : ℕ) : ℤ)) + 1) := ⟨_, rfl⟩
+      v = fun i : Fin N ↦ decide (h (-((i : ℕ) : ℤ) - 1) = h (-((i : ℕ) : ℤ)) + 1) := ⟨_, rfl⟩
   have h1 : ∀ n : ℕ, h (n : ℤ) = h 0 + path (List.ofFn w) n := by
     intro n
     induction n with

@@ -99,6 +99,7 @@ namespace IsModel
 variable {L : Lines V} {ν : Measure (Boundary V)} {h : ℝ} {e : B ≃ᵐ Boundary V}
   {k : V → L.Motion} {𝓗 : Deform.Space V B}
 
+omit [BorelSpace V] [FiniteDimensional ℝ V] in
 theorem hasFDerivAt_frame (M : IsModel L ν h e k 𝓗) (y : V) :
     HasFDerivAt (fun z => (k y).toFun (toBall z)) (𝓗.L y : V →L[ℝ] V) y := by
   rw [M.L_eq]
@@ -106,6 +107,7 @@ theorem hasFDerivAt_frame (M : IsModel L ν h e k 𝓗) (y : V) :
     ((k y).smooth.contDiffAt (isOpen_ball.mem_nhds (toBall_mem y))).differentiableAt one_ne_zero
   exact (h1.hasFDerivAt.comp y (hasFDerivAt_toBall y)).differentiableAt.hasFDerivAt
 
+omit [BorelSpace V] [FiniteDimensional ℝ V] in
 /-- The derivative of a Busemann function in the chart. -/
 theorem inner_u (M : IsModel L ν h e k 𝓗) (b : B) (y v : V) :
     ⟪𝓗.u b y, 𝓗.L y v⟫ = ⟪L.grad (e b) (toBall y), fderiv ℝ (toBall : V → V) y v⟫ := by
@@ -117,6 +119,7 @@ theorem inner_u (M : IsModel L ν h e k 𝓗) (b : B) (y v : V) :
   rw [h3] at h1
   exact congrArg (fun A : V →L[ℝ] ℝ => A v) (h1.unique h2)
 
+omit [BorelSpace V] [FiniteDimensional ℝ V] in
 /-- The gradient of a Busemann function in the frame. -/
 theorem u_eq (M : IsModel L ν h e k 𝓗) (b : B) (y : V) :
     𝓗.u b y = -((k y).bd (e b) : V) := by
@@ -130,7 +133,7 @@ theorem u_eq (M : IsModel L ν h e k 𝓗) (b : B) (y : V) :
     HasFDerivAt.comp (f := fun z => (k y).toFun (toBall z)) y h2 (M.hasFDerivAt_frame y)
   have h4 : (fun z => L.busemann ((k y).bd (e b)) ((k y).toFun (toBall z))) =
       fun z => 𝓗.β b z + L.busemann ((k y).bd (e b)) ((k y).toFun 0) := funext fun z => by
-    rw [M.β_eq, Lines.busemann_bd (k y) (e b) (toBall_mem z)]
+    rw [M.β_eq, (k y).busemann_bd (e b) (toBall_mem z)]
   rw [h4] at h3
   have h5 := h1.unique ((hasFDerivAt_add_const_iff _).1 h3)
   refine ext_inner_right ℝ fun w => ?_
@@ -145,11 +148,13 @@ theorem u_eq (M : IsModel L ν h e k 𝓗) (b : B) (y : V) :
 noncomputable def push (e : B ≃ᵐ Boundary V) (k : V → L.Motion) (μ : Measure B) (q : V) :
     Measure (Boundary V) := (μ.map e).map (k q).bd
 
+omit [FiniteDimensional ℝ V] in
 theorem isProbabilityMeasure_push (e : B ≃ᵐ Boundary V) (k : V → L.Motion) (μ : Measure B)
     [IsProbabilityMeasure μ] (q : V) : IsProbabilityMeasure (push e k μ q) := by
   haveI := Measure.isProbabilityMeasure_map (μ := μ) e.measurable.aemeasurable
   exact Measure.isProbabilityMeasure_map (k q).bd.measurable.aemeasurable
 
+omit [FiniteDimensional ℝ V] in
 theorem integral_push (e : B ≃ᵐ Boundary V) (k : V → L.Motion) (μ : Measure B) (q : V)
     (f : Boundary V → ℝ) : ∫ ξ, f ξ ∂(push e k μ q) = ∫ b, f ((k q).bd (e b)) ∂μ := by
   rw [← integral_map_equiv e fun ξ => f ((k q).bd ξ)]
@@ -166,13 +171,14 @@ theorem preimage_singleton (e : B ≃ᵐ Boundary V) (ξ : Boundary V) :
   · rintro rfl
     exact e.apply_symm_apply ξ
 
-omit [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] in
+omit [InnerProductSpace ℝ V] [BorelSpace V] [FiniteDimensional ℝ V] in
 theorem smallAtoms_map (e : B ≃ᵐ Boundary V) (μ : Measure B) [IsProbabilityMeasure μ]
     [NullSingletonClass μ] : SmallAtoms (μ.map e) := by
   haveI := Measure.isProbabilityMeasure_map (μ := μ) e.measurable.aemeasurable
   refine SmallAtoms.of_noAtoms (IsProbabilityMeasure.ne_zero _) fun ξ => ?_
   rw [e.map_apply, preimage_singleton, measure_singleton]
 
+omit [FiniteDimensional ℝ V] in
 theorem smallAtoms_push (e : B ≃ᵐ Boundary V) (k : V → L.Motion) (μ : Measure B)
     [IsProbabilityMeasure μ] [NullSingletonClass μ] (q : V) : SmallAtoms (push e k μ q) :=
   (smallAtoms_map e μ).map (k q).bd
@@ -180,8 +186,9 @@ theorem smallAtoms_push (e : B ≃ᵐ Boundary V) (k : V → L.Motion) (μ : Mea
 /-- A map of the boundary, on the unit sphere. -/
 def conj (e : B ≃ᵐ Boundary V) (Ψ : B → B) : Boundary V → Boundary V := e ∘ Ψ ∘ e.symm
 
+omit [FiniteDimensional ℝ V] in
 theorem admissible_conj (M : IsModel L ν h e k 𝓗) {Ψ : B → B} (hΨ : Measurable Ψ)
-    (hΨ' : ∀ y, NullSingletonClass ((𝓗.ν y).map Ψ)) : Admissible ν (conj e Ψ) where
+    (hΨ' : ∀ y, NullSingletonClass ((𝓗.ν y).map Ψ)) : Lines.Admissible ν (conj e Ψ) where
   measurable := e.measurable.comp (hΨ.comp e.symm.measurable)
   noAtoms ξ := by
     have h1 : ν = (𝓗.ν 0).map e := by rw [M.ν_eq, toBall_zero, Lines.visual_zero]
@@ -196,13 +203,14 @@ theorem admissible_conj (M : IsModel L ν h e k 𝓗) {Ψ : B → B} (hΨ : Meas
     rw [h1, e.map_apply, h2, ← Measure.map_apply hΨ h3]
     exact measure_singleton _
 
+omit [BorelSpace V] [FiniteDimensional ℝ V] in
 theorem map_ν (M : IsModel L ν h e k 𝓗) {Ψ : B → B} (hΨ : Measurable Ψ) (y : V) :
     ((𝓗.ν y).map Ψ).map e = (L.visual ν h (toBall y)).map (conj e Ψ) := by
   have h1 : conj e Ψ ∘ e = e ∘ Ψ := by
     funext b
     simp only [conj, Function.comp_apply, e.symm_apply_apply]
-  rw [← M.ν_eq, Measure.map_map e.measurable hΨ,
-    Measure.map_map (e.measurable.comp (hΨ.comp e.symm.measurable)) e.measurable, h1]
+  have h2 : Measurable (conj e Ψ) := e.measurable.comp (hΨ.comp e.symm.measurable)
+  rw [← M.ν_eq, Measure.map_map e.measurable hΨ, Measure.map_map h2 e.measurable, h1]
 
 /-- The parameters of a mixture in the ball. -/
 noncomputable def toMix (p : ℝ × V × V) : ℝ × V × V := (p.1, toBall p.2.1, toBall p.2.2)
@@ -216,6 +224,7 @@ theorem contDiff_toMix : ContDiff ℝ 1 (toMix : ℝ × V × V → ℝ × V × V
   contDiff_fst.prodMk ((contDiff_toBall.comp (contDiff_fst.comp contDiff_snd)).prodMk
     (contDiff_toBall.comp (contDiff_snd.comp contDiff_snd)))
 
+omit [BorelSpace V] [FiniteDimensional ℝ V] in
 theorem map_mix (M : IsModel L ν h e k 𝓗) {Ψ : B → B} (hΨ : Measurable Ψ) (p : ℝ × V × V) :
     (Deform.mix 𝓗 Ψ p).map e = L.mixed ν h (conj e Ψ) (toMix p) := by
   have h1 : L.mixed ν h (conj e Ψ) (toMix p) =
@@ -355,13 +364,15 @@ theorem deriv_cbar_mix (p : ℝ × V × V) (v v' w : V) :
   have t3 : (toMix p).2.2 = toBall p.2.2 := rfl
   have e1 : ∀ b, (conj e Ψ) (e b) = e (Ψ b) := fun b => by
     simp only [conj, Function.comp_apply, e.symm_apply_apply]
+  have u1 : ∀ b, 𝓗.u b (cbar L e (Deform.mix 𝓗 Ψ p)) = -((k (F p)).bd (e b) : V) := fun b =>
+    M.u_eq b (F p)
   rw [t1, t2, t3, ← M.ν_eq, ← M.ν_eq, integral_map_equiv, integral_map_equiv]
   simp only [← integral_const_mul]
   refine congrArg₂ (· + ·) (integral_congr_ae (ae_of_all _ fun b => ?_))
     (integral_congr_ae (ae_of_all _ fun b => ?_))
-  · simp only [M.inner_u b p.2.1 v, M.u_eq b (F p), inner_neg_left]
+  · simp only [M.inner_u b p.2.1 v, u1, inner_neg_left]
     ring
-  · simp only [M.inner_u b p.2.2 v', M.u_eq (Ψ b) (F p), inner_neg_left, e1]
+  · simp only [M.inner_u b p.2.2 v', u1, inner_neg_left, e1]
     ring
 
 /-- The derivative of a natural map in the frames. -/

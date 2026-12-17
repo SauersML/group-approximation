@@ -192,6 +192,7 @@ noncomputable def windowClass (m : ℕ) (x : ℤ) (h : Front) : Finset Front :=
 
 theorem mem_windowClass {m : ℕ} {x : ℤ} {h g : Front} :
     g ∈ windowClass m x h ↔ ∀ z, ¬ (x < z ∧ z ≤ x + m) → g z = h z := by
+  classical
   unfold windowClass
   rw [mem_image]
   constructor
@@ -219,7 +220,8 @@ open Classical in
 /-- Every front of the class comes from the same number of permutations. -/
 theorem card_fiber {m : ℕ} (x : ℤ) (h : Front) (ρ : Equiv.Perm (Fin (m + 1))) :
     #{σ : Equiv.Perm (Fin (m + 1)) | h.redraw x σ = h.redraw x ρ} =
-      #{σ : Equiv.Perm (Fin (m + 1)) | h.redraw x σ = h.redraw x 1} := by
+      #{σ : Equiv.Perm (Fin (m + 1)) |
+        h.redraw x σ = h.redraw x (1 : Equiv.Perm (Fin (m + 1)))} := by
   refine (card_equiv (Equiv.mulRight ρ) fun π ↦ ?_).symm
   rw [mem_filter, mem_filter, redraw_eq_iff, redraw_eq_iff]
   refine and_congr (iff_of_true (mem_univ _) (mem_univ _)) ⟨fun e i ↦ e (ρ i), fun e i ↦ ?_⟩
@@ -233,23 +235,25 @@ theorem windowMean_eq_avg (m : ℕ) (x : ℤ) (F : Front → ℝ) (h : Front) :
     windowMean m x F h = (windowClasses m x).avg F h := by
   classical
   have h1 : ∀ F : Front → ℝ, ∑ σ : Equiv.Perm (Fin (m + 1)), F (h.redraw x σ) =
-      (#{σ : Equiv.Perm (Fin (m + 1)) | h.redraw x σ = h.redraw x 1} : ℝ) *
+      (#{σ : Equiv.Perm (Fin (m + 1)) |
+        h.redraw x σ = h.redraw x (1 : Equiv.Perm (Fin (m + 1)))} : ℝ) *
         ∑ g ∈ windowClass m x h, F g := by
     intro F
     rw [sum_comp F fun σ : Equiv.Perm (Fin (m + 1)) ↦ h.redraw x σ, mul_sum]
     refine sum_congr rfl fun g hg ↦ ?_
     obtain ⟨ρ, -, rfl⟩ := mem_image.1 hg
     rw [nsmul_eq_mul]
-    congr 2
-    exact card_fiber x h ρ
+    exact congrArg (fun n : ℕ ↦ (n : ℝ) * F (h.redraw x ρ)) (card_fiber x h ρ)
   have h2 : (((m + 1)! : ℕ) : ℝ) =
-      (#{σ : Equiv.Perm (Fin (m + 1)) | h.redraw x σ = h.redraw x 1} : ℝ) *
+      (#{σ : Equiv.Perm (Fin (m + 1)) |
+        h.redraw x σ = h.redraw x (1 : Equiv.Perm (Fin (m + 1)))} : ℝ) *
         ((windowClass m x h).card : ℝ) := by
     have h3 := h1 fun _ ↦ 1
     rw [sum_const, sum_const, nsmul_eq_mul, nsmul_eq_mul, mul_one, mul_one, card_univ,
       Fintype.card_perm, Fintype.card_fin] at h3
     exact h3
-  have hc : (#{σ : Equiv.Perm (Fin (m + 1)) | h.redraw x σ = h.redraw x 1} : ℝ) ≠ 0 := by
+  have hc : (#{σ : Equiv.Perm (Fin (m + 1)) |
+      h.redraw x σ = h.redraw x (1 : Equiv.Perm (Fin (m + 1)))} : ℝ) ≠ 0 := by
     refine Nat.cast_ne_zero.2 (card_pos.2 ⟨1, ?_⟩).ne'
     exact mem_filter.2 ⟨mem_univ _, rfl⟩
   have h4 : windowMean m x F h =

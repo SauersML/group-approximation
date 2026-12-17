@@ -305,8 +305,7 @@ theorem IsGroup.one_floor (hr : ∀ m, 1 ≤ m → 1 ≤ r m)
     rw [dist_eq_gap] at hxy
     linarith
 
-/-- What does not change where no wall is, is constant over a group, if it belongs to the walls of
-the other groups. -/
+/-- A function that changes only at a wall `c` of another group is constant over the group. -/
 theorem IsGroup.const (hr : ∀ m, 1 ≤ m → 1 ≤ r m)
     (hB : ∀ b ∈ B, ∀ u v, n b u ≠ 0 → n b v ≠ 0 →
       ReflTransGen (fun x y ↦ Step x y ∧ n b y ≠ 0) u v)

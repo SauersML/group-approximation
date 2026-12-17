@@ -64,7 +64,9 @@ def EigenInequality : Prop :=
 /-- The determinant inequality with its case of equality. Here `N` is the size of the matrices,
 `1 ≤ δ` and `δ + 2 ≤ N`; so `N ≥ 3` for `δ = 1`, `N ≥ 4` for `δ = 2`, and `(δ, N)` may be
 `(4, 4 n)` with `n ≥ 2` or `(8, 16)`. If `det K = 0`, then the quotient is `0` in Lean and the
-statement is trivial; it excludes nothing. -/
+statement is trivial. Nothing is lost by this: `1 - H` and `T(H)` are positive semidefinite, so
+`K v = 0` with `v ≠ 0` gives `H v = v`. As the trace is one, `H` is then the projection onto the
+line of `v`, and `det H = 0` too. -/
 def DetInequality : Prop :=
   ∀ (n : Type u) [Fintype n] [DecidableEq n] (T : Matrix n n ℝ →ₗ[ℝ] Matrix n n ℝ) (δ : ℝ)
     (H : Matrix n n ℝ), Bistochastic T → 1 ≤ δ → δ + 2 ≤ Fintype.card n →
@@ -77,8 +79,12 @@ def DetInequality : Prop :=
 
 /-- The matrix form of the Jacobian bound for natural maps. `D` is the derivative, `h = N + δ - 2`,
 `K D = h C` is the derivative of the equation of the barycentre, `C` is the mean of
-`dβ_(Φ b)(w) dβ_b(v)`, and the hypothesis on `C` is the inequality of Cauchy and Schwarz for that
-mean. If the largest eigenvalue of `H` is below one, that is, if `1 - H` is positive definite, then
+`dβ_(Φ b)(w) dβ_b(v)`, and the hypothesis on `C` combines two facts. By the inequality of
+Cauchy and Schwarz the square of that mean is at most `w · H w` times the mean of `dβ_b(v) ^ 2`; and
+at the source point the mean of `dβ_b(v) ^ 2` is `|v| ^ 2 / N`, because the measure there is
+invariant under the isotropy group, which is transitive on directions.
+
+If the largest eigenvalue of `H` is below one, that is, if `1 - H` is positive definite, then
 `|det D| ≤ 1`, and if `|det D| = 1`, then `D` is orthogonal. -/
 def JacobianBound : Prop :=
   ∀ (n : Type u) [Fintype n] [DecidableEq n] (T : Matrix n n ℝ →ₗ[ℝ] Matrix n n ℝ) (δ : ℝ)

@@ -109,6 +109,7 @@ theorem weight_ofFn (t : ℝ) {n : ℕ} (v : Fin n → I) : R.weight t (List.ofF
     Real.exp (-(t * R.total)) * (t ^ n / (n ! : ℝ)) * ∏ j, R.rate (v j) := by
   simp only [Rings.weight, List.length_ofFn, List.map_ofFn, List.prod_ofFn, Function.comp_apply]
 
+omit [Fintype I] in
 theorem prod_rate_nonneg (hR : R.Nonneg) {n : ℕ} (v : Fin n → I) : 0 ≤ ∏ j, R.rate (v j) :=
   prod_nonneg fun j _ ↦ hR (v j)
 

@@ -151,8 +151,7 @@ theorem left_nonpos (hN : 0 < N) {U V : Front → ℝ} (hU : Sign.Bdd U) (mU : M
       · rw [if_pos hx, if_pos hs, Tidy.left ht hx]
         omega
       · exact le_of_eq (if_neg hx).symm
-    · change ¬ (h.liftLeft (-N) 1) (-N + 1) = (h.liftLeft (-N) 1) (-N) + 1
-      rw [k2, k3]
+    · rw [k2, k3]
       omega
     · rw [Int.cast_one, one_mul] at k5
       exact k5
@@ -168,8 +167,7 @@ theorem left_nonpos (hN : 0 < N) {U V : Front → ℝ} (hU : Sign.Bdd U) (mU : M
       · rw [if_pos hx, if_pos hs', Tidy.left ht hx]
         omega
       · exact le_of_eq (if_neg hx)
-    · change (h.liftLeft (-N) (-1)) (-N + 1) = (h.liftLeft (-N) (-1)) (-N) + 1
-      rw [k2, k3]
+    · rw [k2, k3]
       omega
     · rw [Int.cast_neg, Int.cast_one, neg_mul, one_mul, neg_neg] at k5
       exact k5
@@ -193,8 +191,7 @@ theorem right_nonpos (hN : 0 < N) {U V : Front → ℝ} (hU : Sign.Bdd U) (mU : 
       · rw [if_pos hx, if_pos hs, Tidy.right ht hx]
         omega
       · exact le_of_eq (if_neg hx).symm
-    · change ¬ (h.liftRight N 1) (N - 1) = (h.liftRight N 1) N + 1
-      rw [k2, k3]
+    · rw [k2, k3]
       omega
     · rw [Int.cast_one, one_mul] at k5
       exact k5
@@ -210,8 +207,7 @@ theorem right_nonpos (hN : 0 < N) {U V : Front → ℝ} (hU : Sign.Bdd U) (mU : 
       · rw [if_pos hx, if_pos hs', Tidy.right ht hx]
         omega
       · exact le_of_eq (if_neg hx)
-    · change (h.liftRight N (-1)) (N - 1) = (h.liftRight N (-1)) N + 1
-      rw [k2, k3]
+    · rw [k2, k3]
       omega
     · rw [Int.cast_neg, Int.cast_one, neg_mul, one_mul, neg_neg] at k5
       exact k5

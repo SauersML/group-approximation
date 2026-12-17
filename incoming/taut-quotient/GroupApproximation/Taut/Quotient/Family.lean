@@ -245,7 +245,7 @@ theorem exists_hasDegree_of_action {μ : Measure E} [μ.IsAddHaarMeasure]
   have hfam : EquivariantFamily (H₁ := Through φ E) (H₂ := Through ψ E) G m
       (throughMeasure φ (frameVol μ L)) (throughMeasure ψ (frameVol μ L)) (X ×ˢ Δ) T Q'
       (fun ω y => (frameDeriv L (Q' ω) y).det) (fun ω y => minorNorm k (frameDeriv L (Q' ω) y))
-      (fun ω => Area.signedCount (Q' ω) univ) :=
+      (fun ω => (Area.signedCount (Q' ω) univ : E → ℤ)) :=
     { measurable_map := hQ'
       measurable_jac := hmJ
       measurable_minor := hmM
@@ -270,10 +270,12 @@ theorem exists_hasDegree_of_action {μ : Measure E} [μ.IsAddHaarMeasure]
     rw [Measure.prod_prod]
     exact ENNReal.mul_ne_top hXf (measure_ne_top_of_subset subset_closure
       (frameVol_ne_top_of_isCompact hL hp hΔc))
-  obtain ⟨d, -, hd⟩ := hfam.exists_degree (isFundamentalDomain_through hφ hX hΔ)
-    (isFundamentalDomain_through hψ hX' hΔ) hF₂ (boundedMultiplicity_through hX' fun j => by
+  have hbm : BoundedMultiplicity (H₂ := Through ψ E) G m T.K :=
+    boundedMultiplicity_through (H := E) (K := T.K) hX' fun j => by
       rw [hTK]
-      exact h.finite _ (isCompact_closedBall _ _))
+      exact h.finite _ (isCompact_closedBall _ _)
+  obtain ⟨d, -, hd⟩ := hfam.exists_degree (isFundamentalDomain_through hφ hX hΔ)
+    (isFundamentalDomain_through hψ hX' hΔ) hF₂ hbm
   refine ⟨d, fun q hq hqb hqi => Eq.trans ?_ (hd q hq hqb fun g =>
     (Measure.quasiMeasurePreserving_fst.ae (hqi g)).mono fun x hx => hx x.2)⟩
   refine integral_congr_ae (hQQ'.mono fun p hp => ?_)

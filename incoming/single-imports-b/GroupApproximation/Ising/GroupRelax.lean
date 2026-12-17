@@ -22,10 +22,9 @@ sum over all groups `G` of the family of the squares of the change of `g` when `
   number of groups is bounded by `Groups.card_groups_le`.
 * `sum_containing_le`: the weight of the families that contain some given groups.
 
-If the interface has a step, its law for a given group of the step is of the same form: then only
-the groups that are not close to this one are allowed.
-
-The description of interfaces by walls and groups of walls is due to R. L. Dobrushin (1972).
+The description of interfaces by walls and groups of walls is due to R. L. Dobrushin (1972).  For
+contours of the Ising model, births and deaths are used by R. Fernández, P. A. Ferrari and
+N. L. Garcia, *Loss network representation of Peierls contours*, Ann. Probab. 29 (2001), 902-937.
 -/
 
 set_option autoImplicit false

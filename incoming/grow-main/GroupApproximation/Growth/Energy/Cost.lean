@@ -161,7 +161,7 @@ theorem tsum_exp_le {q : ℝ} (hq : 0 < q) (b : ℝ) :
       refine Real.exp_le_exp.2 ?_
       push_cast
       nlinarith
-    · exact zero_le _
+    · exact zero_le
   have hsum : HasSum (fun j : ℕ ↦ Real.exp (q * b) * r ^ j) (Real.exp (q * b) * (1 - r)⁻¹) :=
     (hasSum_geometric_of_lt_one hr0.le hr2).mul_left _
   have hinv : (1 - r)⁻¹ ≤ 1 + 1 / (2 * q) := by
@@ -203,7 +203,7 @@ theorem tsum_active_le {q : ℝ} (hq : 0 < q) (places : Finset J) (a : ℝ) (b :
     intro c u hc
     rw [hE, if_pos hc]
     exact ENNReal.ofReal_le_ofReal (mul_le_of_le_one_right (Real.exp_pos _).le (hv u).2)
-  have h1 : ∀ u, ENNReal.ofReal (Real.exp (2 * q * u) * v u) ≤
+  have h1 : ∀ u : ℤ, ENNReal.ofReal (Real.exp (2 * q * u) * v u) ≤
       E a u + ∑ j ∈ places, E (b j) u := by
     intro u
     by_cases h2 : 2 * (u : ℝ) ≤ a
@@ -211,12 +211,12 @@ theorem tsum_active_le {q : ℝ} (hq : 0 < q) (places : Finset J) (a : ℝ) (b :
     · by_cases h3 : ∃ j ∈ places, 2 * (u : ℝ) ≤ b j
       · obtain ⟨j, hj, h4⟩ := h3
         have h5 : E (b j) u ≤ ∑ j ∈ places, E (b j) u :=
-          single_le_sum (f := fun j ↦ E (b j) u) (fun _ _ ↦ zero_le _) hj
+          single_le_sum (f := fun j ↦ E (b j) u) (fun _ _ ↦ zero_le) hj
         exact ((hle (b j) u h4).trans h5).trans le_add_self
       · have h4 : v u = 0 := h0 u (not_le.1 h2) fun j hj ↦
           not_le.1 fun h5 ↦ h3 ⟨j, hj, h5⟩
         rw [h4, mul_zero, ENNReal.ofReal_zero]
-        exact zero_le _
+        exact zero_le
   calc _ ≤ ∑' u, (E a u + ∑ j ∈ places, E (b j) u) := ENNReal.tsum_le_tsum h1
     _ = ∑' u, E a u + ∑ j ∈ places, ∑' u, E (b j) u := by
       rw [ENNReal.tsum_add, sum_tsum_comm]
@@ -341,7 +341,7 @@ theorem cost_le (hR : R.Nonneg) (hμ : ∀ x, 0 ≤ μ x) {o : J} (hL : Lifts R 
       ENNReal.ofReal (μ x * R.weight t l * |G (R.run x l) - α x|) := by
     rw [ENNReal.tsum_comm]
     refine tsum_congr fun x ↦ ?_
-    have s1 := ((Rings.tame_of_bounded fun y ↦
+    have s1 := ((Rings.tame_of_bounded (R := R) fun y ↦
       abs_le_one_of_mem (abs_sub_mem (hG y) (hα x))).summable t x).hasSum.mul_left (μ x)
     have e : μ x * R.semi t (fun y ↦ |G y - α x|) x =
         ∑' l : List I, μ x * (R.weight t l * |G (R.run x l) - α x|) := s1.tsum_eq.symm
@@ -391,7 +391,7 @@ theorem costFlat (hR : R.Nonneg) (hμ : ∀ x, 0 ≤ μ x) (hL : Lifts R μ ht u
     rw [tsum_congr h1]
     refine h2.trans (le_of_eq ?_)
     rw [ENNReal.ofReal_one, mul_one, ← ENNReal.ofReal_add (by linarith) (abs_nonneg _),
-      ← ENNReal.ofReal_add (add_nonneg (by linarith) (abs_nonneg _)) (hosc0 y), add_assoc]
+      ← ENNReal.ofReal_add (add_nonneg (by linarith) (abs_nonneg _)) (hosc0 y), ← add_assoc]
   refine (cost_le (o := o) hR hμ hL ht0 hG.bounds (above_mem (ht o) z₀) _ hB).trans (le_of_eq ?_)
   rw [pathMean_eq hR hμ ht0, pathMean_eq hR hμ ht0, ← tsum_starts hR hμ ht0 (ht o) fun _ ↦ 1,
     ← ENNReal.tsum_mul_left, ← ENNReal.tsum_add, ← ENNReal.tsum_add]

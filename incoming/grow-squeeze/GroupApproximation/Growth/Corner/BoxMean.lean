@@ -39,7 +39,7 @@ theorem sgn_injective : Function.Injective sgn := by
   intro s t h
   cases s <;> cases t <;> first | rfl | exact absurd h (by decide)
 
-theorem toFront_injective (L : ℕ) : Function.Injective (toFront L) := fun g g' h ↦
+theorem toFront_injective (L : ℕ) : Function.Injective (toFront L) := fun _ _ h ↦
   (boxEquiv L).symm.injective (Subtype.ext h)
 
 theorem cornerFront_injective (L : ℕ) : Function.Injective (cornerFront L) := by
@@ -111,7 +111,6 @@ theorem corner_mean_eq (L : ℕ) (a b : ℝ) (f : Front → ℝ) : cornerMean (L
     have ht : Tidy (L + 1) h := by
       by_contra ht
       refine hh ?_
-      change (if h 0 = 0 then boxWeight (L + 1) a b h * f h else 0) = 0
       rw [if_pos h0, boxWeight, if_neg ht, zero_mul]
     exact exists_cornerFront L ht h0
   have h1 := (cornerFront_injective L).tsum_eq supp

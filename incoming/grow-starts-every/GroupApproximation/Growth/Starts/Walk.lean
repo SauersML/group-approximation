@@ -94,8 +94,9 @@ theorem ite_le_ite {P P' : Prop} [Decidable P] [Decidable P'] (h : P → P') :
     · exact le_rfl
 
 theorem chance_mono {q : ℝ} {n : ℕ} {A B : Set (List Bool)} (h : ∀ l, l.length = n → l ∈ A → l ∈ B) :
-    chance q n A ≤ chance q n B :=
-  mean_mono fun l hl ↦ ite_le_ite (h l hl)
+    chance q n A ≤ chance q n B := by
+  classical
+  exact mean_mono fun l hl ↦ ite_le_ite (h l hl)
 
 theorem chance_le_one (q : ℝ) (n : ℕ) (A : Set (List Bool)) : chance q n A ≤ 1 := by
   have h : chance q n A ≤ mean q n fun _ ↦ 1 := mean_mono fun l _ ↦ by

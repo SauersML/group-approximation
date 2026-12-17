@@ -101,12 +101,12 @@ theorem exists_hasDegree (hn : 2 ≤ n) {B : Type*} [MeasurableSpace B] (𝓗 : 
     (hX : IsSideDomain (Γ := Γ) m i X) (hX' : IsSideDomain (Γ := Γ) m j X') {D : Set (V K n)}
     (hD : MeasurableSet D) (hDc : IsCompact (closure D)) (hDu : ∀ y, ∃! g : Γ, g • y ∈ D)
     {Q : Ω → V K n → V K n} (hQ : Measurable fun p : Ω × V K n => Q p.1 p.2)
-    (hQL : ∀ᵐ ω ∂m, LocallyLipschitz (Q ω)) (hQe : Equivariant m i j Q)
+    (hQL : ∀ᵐ ω ∂m, LocallyLipschitz (Q ω)) (hQe : Equivariant (Γ := Γ) m i j Q)
     (hint : ∀ k, k = finrank ℝ (V K n) - 1 ∨ k = finrank ℝ (V K n) →
       Integrable (fun p : Ω × V K n => minorNorm k (frameDeriv 𝓗.L (Q p.1) p.2))
         ((m.prod 𝓗.vol).restrict (X ×ˢ D))) :
     ∃ d : ℤ, HasDegree ((m.prod 𝓗.vol).restrict (X ×ˢ D)) ((m.prod 𝓗.vol).restrict (X' ×ˢ D))
-      (Invariant m j) (fun p => (frameDeriv 𝓗.L (Q p.1) p.2).det) Q d := by
+      (Invariant (Γ := Γ) m j) (fun p => (frameDeriv 𝓗.L (Q p.1) p.2).det) Q d := by
   haveI := countable_of_isUniformLattice hΓ
   haveI : SigmaFinite m := hc.sigmaFinite
   haveI : MeasurableConstSMul (Γ × Γ) Ω := hc.measurableConstSMul

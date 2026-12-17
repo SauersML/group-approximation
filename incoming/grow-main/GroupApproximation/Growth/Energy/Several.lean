@@ -28,9 +28,9 @@ theorem semi_nonneg (hR : R.Nonneg) {t : ℝ} (ht : 0 ≤ t) {f : Ω → ℝ} (h
 theorem semi_le_add (hR : R.Nonneg) {t : ℝ} (ht : 0 ≤ t) {f f₁ f₂ : Ω → ℝ} {C C₁ C₂ : ℝ}
     (hf : ∀ x, |f x| ≤ C) (hf₁ : ∀ x, |f₁ x| ≤ C₁) (hf₂ : ∀ x, |f₂ x| ≤ C₂)
     (h : ∀ x, f x ≤ f₁ x + f₂ x) (x : Ω) : R.semi t f x ≤ R.semi t f₁ x + R.semi t f₂ x := by
-  have h0 := ((Rings.tame_of_bounded hf).summable t x).hasSum
-  have h1 := ((Rings.tame_of_bounded hf₁).summable t x).hasSum
-  have h2 := ((Rings.tame_of_bounded hf₂).summable t x).hasSum
+  have h0 := ((Rings.tame_of_bounded (R := R) hf).summable t x).hasSum
+  have h1 := ((Rings.tame_of_bounded (R := R) hf₁).summable t x).hasSum
+  have h2 := ((Rings.tame_of_bounded (R := R) hf₂).summable t x).hasSum
   refine hasSum_le (fun l ↦ ?_) h0 (h1.add h2)
   rw [← mul_add]
   exact mul_le_mul_of_nonneg_left (h _) (Rings.weight_nonneg hR ht l)
@@ -57,9 +57,9 @@ theorem abs_mul_sub_le {u v a : ℝ} (hu : 0 ≤ u ∧ u ≤ 1) (hv : 0 ≤ v �
     · nlinarith [neg_abs_le (u - 1), neg_abs_le (v - 1)]
     · nlinarith [abs_nonneg (u - 1), abs_nonneg (v - 1), hu.2]
 
-theorem sub_sq_le {u a : ℝ} (hu : 0 ≤ u ∧ u ≤ 1) (ha : a = 0 ∨ a = 1) : u - u ^ 2 ≤ |u - a| := by
+theorem sub_sq_le {u a : ℝ} (ha : a = 0 ∨ a = 1) : u - u ^ 2 ≤ |u - a| := by
   rcases ha with rfl | rfl
-  · nlinarith [sq_nonneg u, le_abs_self (u - 0), hu.1]
+  · nlinarith [sq_nonneg u, le_abs_self (u - 0)]
   · nlinarith [sq_nonneg (1 - u), neg_abs_le (u - 1)]
 
 theorem abs_semi_sub_le (hR : R.Nonneg) {t : ℝ} (ht : 0 ≤ t) {f : Ω → ℝ} {a : ℝ}
@@ -143,7 +143,11 @@ theorem costAt_nonneg (hR : R.Nonneg) (G : Ω → ℝ) (a : ℝ) : ∀ (l : List
     0 ≤ s → (∀ e ∈ l, 0 ≤ e.2) → ∀ x, 0 ≤ costAt R a s l G x := by
   intro l
   induction l with
-  | nil => exact fun s hs _ x ↦ semi_nonneg hR hs (fun y ↦ abs_nonneg _) x
+  | nil =>
+    intro s hs _ x
+    have e : costAt R a s [] G x = R.semi s (fun y ↦ |G y - a|) x := rfl
+    rw [e]
+    exact semi_nonneg hR hs (fun y ↦ abs_nonneg _) x
   | cons e l ih =>
     obtain ⟨H, t⟩ := e
     intro s hs hl x
@@ -176,7 +180,7 @@ theorem mass_sub_sq_le (hR : R.Nonneg) {μ α : Ω → ℝ} (hμ : ∀ x, 0 ≤ 
     (hG : ∀ x, 0 ≤ G x ∧ G x ≤ 1) :
     mass μ (fun x ↦ R.semi t G x - R.semi t G x ^ 2) ≤ cost R μ α t G :=
   mass_mono hμ fun x ↦
-    (sub_sq_le (Rings.semi_mem hR ht hG x) (hα x)).trans (abs_semi_sub_le hR ht hG (hα x) x)
+    (sub_sq_le (hα x)).trans (abs_semi_sub_le hR ht hG (hα x) x)
 
 /-- **The bound on one interval between two times.** -/
 theorem energyBoundSeveral {ι : Type*} [Fintype ι] {μ : Ω → ℝ} {lam p q : ℝ}

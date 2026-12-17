@@ -10,9 +10,9 @@ import GroupApproximation.Growth.Variance.Mix
 # Order between two slopes
 
 Let only minima rise, and lower the slope on the left of the origin from `tanh a` to `tanh a'`.
-Then fewer steps go up there, so the start is higher (`cornerMean_le`), and the left end rises faster
-(`semi_left_le`).  Both raise the height at every later time.  So the mean of a decreasing function
-is not larger for the slope `tanh a'` (`slope_le`).
+Then fewer steps go up there, so the start is higher (`cornerMean_le`), and the left end rises
+faster (`semi_left_le`).  Both raise the height at every later time.  So the mean of a decreasing
+function is not larger for the slope `tanh a'` (`slope_le`).
 
 * `stepMean_le`: the mean of a function of independent steps, if some steps go up more often.
 * `semi_faster_le`: two rules with the same moves, of which one has larger rates for some moves that
@@ -209,13 +209,61 @@ noncomputable def faster (R R' : Rings Ω I) : Rings Ω (I ⊕ I) where
   rate := Sum.elim R.rate fun i ↦ R'.rate i - R.rate i
   move := Sum.elim R.move fun i x ↦ if R.rate i < R'.rate i then R.move i x else x
 
-variable {R R' : Rings Ω I} {F : Ω → ℝ} {M : ℝ}
+variable {R R' : Rings Ω I} {F : Ω → ℝ}
 
-theorem semi_slower (hF : ∀ x, |F x| ≤ M) (t : ℝ) (x : Ω) :
+omit [Fintype I] in
+/-- If every move of `S` is a move of `R` or does nothing, then a tame function for `R` is one for
+`S`. -/
+theorem tame_of_moves {J : Type*} {S : Rings Ω J}
+    (h : ∀ j x, S.move j x = x ∨ ∃ i, S.move j x = R.move i x) (hF : R.Tame F) : S.Tame F := by
+  have key : ∀ (l : List J) (x : Ω), ∃ l' : List I, l'.length ≤ l.length ∧
+      S.run x l = R.run x l' := by
+    intro l
+    induction l with
+    | nil => exact fun x ↦ ⟨[], le_rfl, rfl⟩
+    | cons j l ih =>
+      intro x
+      obtain ⟨l', h1, h2⟩ := ih (S.move j x)
+      have e : S.run x (j :: l) = S.run (S.move j x) l := rfl
+      rcases h j x with h3 | ⟨i, h3⟩
+      · refine ⟨l', h1.trans (Nat.le_succ _), ?_⟩
+        rw [e, h2, h3]
+      · refine ⟨i :: l', Nat.succ_le_succ h1, ?_⟩
+        rw [e, h2, h3]
+        rfl
+  intro x
+  obtain ⟨C, B, hC, hB, h1⟩ := hF x
+  refine ⟨C, max B 1, hC, le_max_of_le_left hB, fun l ↦ ?_⟩
+  obtain ⟨l', h2, h3⟩ := key l x
+  rw [h3]
+  refine (h1 l').trans (mul_le_mul_of_nonneg_left ?_ hC)
+  exact (pow_le_pow_left₀ hB (le_max_left B 1) _).trans
+    (pow_le_pow_right₀ (le_max_right B 1) h2)
+
+omit [Fintype I] in
+theorem tame_slower (hF : R.Tame F) : (slower R R').Tame F := by
+  refine tame_of_moves (R := R) (fun j x ↦ ?_) hF
+  rcases j with i | i
+  · exact Or.inr ⟨i, rfl⟩
+  · exact Or.inl rfl
+
+omit [Fintype I] in
+theorem tame_faster (hF : R.Tame F) : (faster R R').Tame F := by
+  refine tame_of_moves (R := R) (fun j x ↦ ?_) hF
+  rcases j with i | i
+  · exact Or.inr ⟨i, rfl⟩
+  · by_cases hi : R.rate i < R'.rate i
+    · exact Or.inr ⟨i, if_pos hi⟩
+    · exact Or.inl (if_neg hi)
+
+omit [Fintype I] in
+theorem tame_of_same (hm : ∀ i x, R'.move i x = R.move i x) (hF : R.Tame F) : R'.Tame F :=
+  tame_of_moves (R := R) (fun i x ↦ Or.inr ⟨i, hm i x⟩) hF
+
+theorem semi_slower (hF : R.Tame F) (t : ℝ) (x : Ω) :
     (slower R R').semi t F x = R.semi t F x := by
   refine Variance.semi_comp (R := slower R R') (R' := R) (e := fun x ↦ x) (P := fun _ ↦ True)
-    (fun _ _ ↦ trivial) (fun g _ x ↦ ?_) (g := F) trivial (tame_of_bounded hF)
-    (tame_of_bounded hF) t x
+    (fun _ _ ↦ trivial) (fun g _ x ↦ ?_) (g := F) trivial (tame_slower hF) hF t x
   rw [gen_apply, gen_apply, Fintype.sum_sum_type]
   have h : ∑ i, (R'.rate i - R.rate i) * (g x - g x) = 0 :=
     sum_eq_zero fun i _ ↦ by rw [sub_self (g x), mul_zero]
@@ -224,10 +272,10 @@ theorem semi_slower (hF : ∀ x, |F x| ≤ M) (t : ℝ) (x : Ω) :
   rw [h, add_zero]
 
 theorem semi_faster (hr : ∀ i, R.rate i ≤ R'.rate i) (hm : ∀ i x, R'.move i x = R.move i x)
-    (hF : ∀ x, |F x| ≤ M) (t : ℝ) (x : Ω) : (faster R R').semi t F x = R'.semi t F x := by
+    (hF : R.Tame F) (t : ℝ) (x : Ω) : (faster R R').semi t F x = R'.semi t F x := by
   refine Variance.semi_comp (R := faster R R') (R' := R') (e := fun x ↦ x) (P := fun _ ↦ True)
-    (fun _ _ ↦ trivial) (fun g _ x ↦ ?_) (g := F) trivial (tame_of_bounded hF)
-    (tame_of_bounded hF) t x
+    (fun _ _ ↦ trivial) (fun g _ x ↦ ?_) (g := F) trivial (tame_faster hF)
+    (tame_of_same hm hF) t x
   rw [gen_apply, gen_apply, Fintype.sum_sum_type, ← sum_add_distrib]
   refine sum_congr rfl fun i _ ↦ ?_
   change R.rate i * (g (R.move i x) - g x) + (R'.rate i - R.rate i) *
@@ -268,14 +316,14 @@ theorem run_slower_le (hP : ∀ i x, P x → P (R.move i x))
 theorem semi_faster_le (hR : R.Nonneg) (hr : ∀ i, R.rate i ≤ R'.rate i)
     (hm : ∀ i x, R'.move i x = R.move i x) (hP : ∀ i x, P x → P (R.move i x))
     (hup : ∀ i, R.rate i < R'.rate i → ∀ x, P x → x ≤ R.move i x)
-    (hmono : ∀ i, Monotone (R.move i)) (hF : ∀ x, |F x| ≤ M) (ha : Antitone F) {t : ℝ}
+    (hmono : ∀ i, Monotone (R.move i)) (hF : R.Tame F) (ha : Antitone F) {t : ℝ}
     (ht : 0 ≤ t) {x : Ω} (hx : P x) : R'.semi t F x ≤ R.semi t F x := by
   have h0 : (faster R R').Nonneg := by
     rintro (i | i)
     · exact hR i
     · exact sub_nonneg.2 (hr i)
-  have h1 : (faster R R').Tame F := tame_of_bounded hF
-  have h2 : (slower R R').Tame F := tame_of_bounded hF
+  have h1 : (faster R R').Tame F := tame_faster hF
+  have h2 : (slower R R').Tame F := tame_slower hF
   rw [← semi_faster hr hm hF, ← semi_slower (R' := R') hF]
   refine hasSum_le (fun l ↦ ?_) (h1.summable t x).hasSum (h2.summable t x).hasSum
   exact mul_le_mul_of_nonneg_left (ha (run_slower_le hP hup hmono l x x hx le_rfl))
@@ -287,7 +335,7 @@ end Faster
 
 section Box
 
-variable {N m L : ℕ} {a a' b p t M : ℝ} {F : Front → ℝ}
+variable {N m L : ℕ} {a a' b p t : ℝ} {F : Front → ℝ}
 
 theorem le_liftLeft {h : Front} (ht : Tidy N h) : h ≤ Front.liftLeft (-N) 1 h := by
   refine Front.le_iff.2 fun x ↦ ?_
@@ -300,7 +348,8 @@ theorem le_liftLeft {h : Front} (ht : Tidy N h) : h ≤ Front.liftLeft (-N) 1 h 
 
 /-- **The rule.**  With a smaller slope on the left of the origin the left end rises faster. -/
 theorem semi_left_le (hN : 0 < N) (hp : 0 ≤ p) (ha : stepUp a' ≤ stepUp a)
-    (hF : ∀ h, |F h| ≤ M) (hd : Antitone F) (ht : 0 ≤ t) {h : Front} (hh : Tidy N h) :
+    (hF : (boxRule N m a b p 0 0).Tame F) (hd : Antitone F) (ht : 0 ≤ t) {h : Front}
+    (hh : Tidy N h) :
     (boxRule N m a' b p 0 0).semi t F h ≤ (boxRule N m a b p 0 0).semi t F h := by
   have ha' : stepUp (-a) ≤ stepUp (-a') := by
     rw [stepUp_neg, stepUp_neg]
@@ -329,22 +378,23 @@ theorem semi_left_le (hN : 0 < N) (hp : 0 ≤ p) (ha : stepUp a' ≤ stepUp a)
     · exact absurd hi (lt_irrefl _)
     · exact absurd hi (lt_irrefl _)
 
-theorem semi_antitone (hp : 0 ≤ p) (hF : ∀ h, |F h| ≤ M) (hd : Antitone F) (ht : 0 ≤ t) :
+theorem semi_antitone (hp : 0 ≤ p) (hF : (boxRule N m a b p 0 0).Tame F) (hd : Antitone F)
+    (ht : 0 ≤ t) :
     Antitone ((boxRule N m a b p 0 0).semi t F) := by
-  have h1 : (boxRule N m a b p 0 0).Tame F := tame_of_bounded hF
   have h2 : Monotone fun h ↦ -1 * F h := fun x y hxy ↦ by
     have h3 := hd hxy
     change -1 * F x ≤ -1 * F y
     linarith
   intro x y hxy
   have h3 := semi_boxRule_mono (a := a) (b := b) hp le_rfl le_rfl ht
-    (Variance.tame_mul_left h1 (-1)) h2 hxy
+    (Variance.tame_mul_left hF (-1)) h2 hxy
   rw [Variance.semi_mul_left, Variance.semi_mul_left] at h3
   linarith
 
 /-- **Order between two slopes on the left.** -/
-theorem slope_le (hp : 0 ≤ p) (ha : stepUp a' ≤ stepUp a) (hF : ∀ h, |F h| ≤ M) (hd : Antitone F)
-    (ht : 0 ≤ t) : cornerMean (L + 1) a' b ((boxRule (L + 1) m a' b p 0 0).semi t F) ≤
+theorem slope_le (hp : 0 ≤ p) (ha : stepUp a' ≤ stepUp a)
+    (hF : (boxRule (L + 1) m a b p 0 0).Tame F) (hd : Antitone F) (ht : 0 ≤ t) :
+    cornerMean (L + 1) a' b ((boxRule (L + 1) m a' b p 0 0).semi t F) ≤
       cornerMean (L + 1) a b ((boxRule (L + 1) m a b p 0 0).semi t F) := by
   refine (corner_mono fun h hh ↦ ?_).trans (cornerMean_le ha (semi_antitone hp hF hd ht))
   exact semi_left_le (by omega) hp ha hF hd ht hh

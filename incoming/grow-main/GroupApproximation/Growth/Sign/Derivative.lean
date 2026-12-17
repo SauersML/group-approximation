@@ -282,8 +282,10 @@ theorem exists_chain {R R' : Op X} {A A' : ι → Op X} (hR : Dual ν R R')
     · exact hM.rep _ _ ((hTr r).rep_exp t (hw1 r).2)
     obtain ⟨w', hw', hw''⟩ := hw2 r
     have hE : HasFDerivAt (fun r : ι → ℝ => NormedSpace.exp (t • (T₀ + D r)))
-        ((duhamelMap t (T₀ + D r)).comp D) r :=
-      (hasFDerivAt_exp_smul t (T₀ + D r)).comp r (D.hasFDerivAt.const_add T₀)
+        ((duhamelMap t (T₀ + D r)).comp D) r := by
+      have h0 : HasFDerivAt (fun r : ι → ℝ => T₀ + D r) D r := D.hasFDerivAt.const_add T₀
+      have h1 := HasFDerivAt.comp r (hasFDerivAt_exp_smul t (T₀ + D r)) h0
+      exact h1
     refine ⟨M.comp ((NormedSpace.exp (t • (T₀ + D r))).comp w' +
       ((duhamelMap t (T₀ + D r)).comp D).flip (w r)),
       M.hasFDerivAt.comp r (hE.clm_apply hw'), fun i => ?_⟩

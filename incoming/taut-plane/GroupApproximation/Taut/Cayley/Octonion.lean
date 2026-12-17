@@ -58,7 +58,7 @@ theorem inner_eq (x y : Octonion) : ⟪x, y⟫ =
 
 /-- Two octonions are equal if their eight real components are. -/
 local macro "octo" : tactic => `(tactic|
-  (refine oext (Quaternion.ext ?_ ?_ ?_ ?_) (Quaternion.ext ?_ ?_ ?_ ?_) <;>
+  (refine oext (Quaternion.ext _ _ ?_ ?_ ?_ ?_) (Quaternion.ext _ _ ?_ ?_ ?_ ?_) <;>
     simp only [mul_fst, mul_snd, conj_fst, conj_snd, inner_eq, RingHom.id_apply,
       WithLp.toLp_fst, WithLp.toLp_snd, WithLp.add_fst, WithLp.add_snd, WithLp.smul_fst,
       WithLp.smul_snd, WithLp.neg_fst, WithLp.neg_snd, WithLp.zero_fst, WithLp.zero_snd,
@@ -343,6 +343,7 @@ theorem isSymmSystem_genMatrix : IsSymmSystem (genMatrix b B) where
     rw [genMatrix, genMatrix, ← LinearMap.toMatrix_mul, ← LinearMap.toMatrix_mul, ← map_add,
       gen_anti b h, map_zero]
 
+omit [DecidableEq ν] in
 theorem coords_dotProduct (v w : Tangent) :
     Det.coords B v ⬝ᵥ Det.coords B w = ⟪v, w⟫ := by
   rw [← B.sum_inner_mul_inner v w]

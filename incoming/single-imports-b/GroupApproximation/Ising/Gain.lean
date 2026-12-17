@@ -9,8 +9,8 @@ import GroupApproximation.Ising.HeightByGroups
   walls have excess together; the same with groups of walls.
 * `heights_around`: over each cell the interface stays within the sum of the excesses of the groups
   around this cell.  So it stays within `gain` everywhere (`inSlab_of_sum`).
-* `exists_around`: if the interface lies over a base without holes, each of its groups is around
-  some cell of the base.
+* `exists_around`: if the interface lies over a base such that from each cell outside a straight
+  line leads to infinity outside the base, each of its groups is around some cell of the base.
 * `noBubble_ground`: the flat ground state has no bubble.
 -/
 
@@ -239,7 +239,8 @@ section Base
 
 variable {Q : Finset (Site k)}
 
-/-- If the interface lies over a base without holes, so does each of its walls. -/
+/-- If the interface lies over the base `Q`, so does each of its walls, provided that from each cell
+outside `Q` a straight line leads to infinity outside `Q`. -/
 theorem walls_outside (hk : 2 ≤ k) {Λ U : Finset (Site (k + 1))} (hU : U ∈ flatInterfaces Λ)
     (hQ : ∀ x ∈ U, (Fin.tail x : Site k) ∈ Q) (hesc : Contours.Escapes (0 : Site k → ZMod 2) Q) :
     ∀ b ∈ wallsOf U, ∀ x, x ∉ Q → b x = Walls.flat 0 := by
@@ -267,7 +268,8 @@ theorem tail_mem (hk : 2 ≤ k) {U : Finset (Site (k + 1))}
   have e : (Fin.cons (y 0) (Fin.tail y) : Site (k + 1)) = y := Fin.cons_self_tail y
   exact columns_iff.1 h₂ ((congrArg (fun x ↦ x ∈ U) e).mpr hy)
 
-/-- Each group is around some cell of the base, if the base has no holes. -/
+/-- Each group is around some cell of the base `Q`, if from each cell outside `Q` a straight line
+leads to infinity outside `Q`. -/
 theorem exists_around (hk : 2 ≤ k) {Λ U : Finset (Site (k + 1))} (hU : U ∈ flatInterfaces Λ)
     (hQ : ∀ x ∈ U, (Fin.tail x : Site k) ∈ Q) (hesc : Contours.Escapes (0 : Site k → ZMod 2) Q)
     {G : Finset (Walls.Cell k → Walls.Col)} (hG : G ∈ groupsOf U) :

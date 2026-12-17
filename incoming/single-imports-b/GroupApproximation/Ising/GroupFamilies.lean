@@ -5,8 +5,10 @@ import GroupApproximation.Ising.InterfacesRelax
 /-!
 # The interfaces with small groups are the families of allowed groups
 
-The base `Q` lies in a box of side `L` and has no holes, and `8 * L * M ≤ H`.  A group is *allowed*
-if it consists of connected walls that are flat outside `Q` and has excess at most `M`.
+The base `Q` lies in a box of side `L`, from each cell outside `Q` a straight line leads to infinity
+outside `Q`, and `8 * L * M ≤ H`.  A set of walls is *allowed* if it is one group by itself, if its
+walls are connected, have no common vertices and are flat outside `Q`, and if its excess is at most
+`M`.
 
 * `isAllowed_of_mem`, `farApart_of_mem`: the groups of an interface in `capped M` are allowed, and
   no two of them are close.

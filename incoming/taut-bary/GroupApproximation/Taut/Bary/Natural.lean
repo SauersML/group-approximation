@@ -176,12 +176,17 @@ theorem naturalMeasurable (hL : L.Homogeneous) (Ω : Type*) [MeasurableSpace Ω]
     have h1 := hΦ.comp hpair
     exact h1 hs
   have hm := (hb.indicator hS).lintegral_prod_right' (ν := ν)
-  refine hm.congr ?_
-  funext p
-  have hΦp : Measurable (Φ p.1) := hΦ.comp (measurable_const.prodMk measurable_id)
-  rw [Measure.map_apply hΦp hs, visual, withDensity_apply _ (hΦp hs),
-    ← lintegral_indicator (hΦp hs)]
-  rfl
+  have he : (fun p : Ω × ball (0 : V) 1 => ((L.visual ν h (p.2 : V)).map (Φ p.1)) s) =
+      fun p => ∫⁻ ξ, {q : (Ω × ball (0 : V) 1) × Boundary V | Φ q.1.1 q.2 ∈ s}.indicator
+        (fun q => ENNReal.ofReal (Real.exp (-h * L.busemann q.2 (q.1.2 : V)))) (p, ξ) ∂ν := by
+    funext p
+    have hΦp : Measurable (Φ p.1) := hΦ.comp (measurable_const.prodMk measurable_id)
+    rw [Measure.map_apply hΦp hs, visual, withDensity_apply _ (hΦp hs),
+      ← lintegral_indicator (hΦp hs)]
+    exact lintegral_congr fun ξ => rfl
+  change Measurable fun p : Ω × ball (0 : V) 1 => ((L.visual ν h (p.2 : V)).map (Φ p.1)) s
+  rw [he]
+  exact hm
 
 /-! ### The derivative -/
 

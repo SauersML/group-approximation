@@ -72,7 +72,8 @@ noncomputable def hypMotions : Motions (hypPairing K n) (hypGroup K n) where
   mapsTo g x hx := mem_ball_zero_iff.2 (norm_frac_lt g (mem_ball_zero_iff.1 hx))
   one_act x _ := frac_one x
   mul_act g h x hx := frac_mul g h (mem_ball_zero_iff.1 hx).le
-  smooth g := (contDiffOn_frac g).mono ball_subset_closedBall
+  smooth g x hx := (contDiffAt_frac g
+    (den_ne_zero g (mem_ball_zero_iff.1 hx).le)).contDiffWithinAt
   coshSq_act g x hx z hz := by
     have h1 := coshSq_hyp (g • Hyp.mk x (mem_ball_zero_iff.1 hx))
       (g • Hyp.mk z (mem_ball_zero_iff.1 hz))
@@ -112,6 +113,6 @@ theorem isCocompactLattice_of_isUniformLattice {Γ : Subgroup (hypGroup K n)}
       (f := fun x : Hyp K n => ‖(x : V K n)‖) Hyp.continuous_val.norm.continuousOn
     refine ⟨‖(x₀ : V K n)‖, x₀.norm_lt, fun x hx => ?_⟩
     obtain ⟨γ, hγ⟩ := h (Hyp.mk x (mem_ball_zero_iff.1 hx))
-    exact ⟨γ, hmax hγ⟩
+    exact ⟨γ, isMaxOn_iff.1 hmax _ hγ⟩
 
 end GroupApproximation.Taut.Simplex

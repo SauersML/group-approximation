@@ -80,7 +80,6 @@ theorem integral_hyp (f : V K n → ℝ) :
     (continuous_real_toNNReal.comp (continuous_ch_pow D)).measurable
   rw [Hyp.volume_def, h1, integral_withDensity_eq_integral_smul hm, ← h2]
   refine setIntegral_congr_fun measurableSet_ball fun x hx => ?_
-  change Real.toNNReal (ch x ^ D) • f x = ch x ^ D * f x
   rw [NNReal.smul_def, Real.coe_toNNReal _ (pow_pos (ch_pos (mem_ball_zero_iff.1 hx)) _).le,
     smul_eq_mul]
 
@@ -362,6 +361,7 @@ theorem visual_ne_zero_of_isOpen (y : Hyp K n) {U : Set (Bdry K n)} (hU : IsOpen
     hU.measurableSet, smul_eq_mul, mul_eq_zero, ENNReal.inv_eq_zero] at h0
   exact h0.elim (measure_ne_top _ _) hpos
 
+open scoped Pointwise in
 /-- The visual measures have no atoms. -/
 theorem noAtoms_visual (hN : 2 ≤ n * Module.finrank ℝ K) (y : Hyp K n) :
     NullSingletonClass (visual y) := by

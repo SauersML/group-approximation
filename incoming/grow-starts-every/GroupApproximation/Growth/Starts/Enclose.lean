@@ -195,7 +195,7 @@ noncomputable def bowl (s : Bool) (D H : ℝ) (b : ℕ) (f : ℝ → ℝ) (t : �
   sgn s * f t + 6 * D + H * max 0 (|t| - b)
 
 theorem side_of (hfA : ∀ x, |f x| ≤ A * (1 + |x|)) (hφM : ∀ x y, |φ x - φ y| ≤ M * |x - y|)
-    (hφ : ∀ t, |t| ≤ b + 2 → |φ t - bowl s D H b f t| ≤ D) (hh : IsNear A D (b + 2) ρ f h)
+    (hφ : ∀ t : ℝ, |t| ≤ b + 2 → |φ t - bowl s D H b f t| ≤ D) (hh : IsNear A D (b + 2) ρ f h)
     (p : Bool) :
     Side A M D H ρ b K (fun t ↦ sgn s * f (sgn p * t)) (fun t ↦ φ (sgn p * t))
       (fun x ↦ sgn s * h (out p x)) (mark p K ρ) where
@@ -238,7 +238,7 @@ theorem abs_out (p : Bool) (n : ℕ) : |out p n| = (n : ℤ) := by
 /-- **If both walks behave, then the corner stands for the start.** -/
 theorem stands_for (hN : Numbers A M D L H ρ b K) (hfA : ∀ x, |f x| ≤ A * (1 + |x|))
     (hφM : ∀ x y, |φ x - φ y| ≤ M * |x - y|)
-    (hφ : ∀ t, |t| ≤ b + 2 → |φ t - bowl s D H b f t| ≤ D) (hh : IsNear A D (b + 2) ρ f h)
+    (hφ : ∀ t : ℝ, |t| ≤ b + 2 → |φ t - bowl s D H b f t| ≤ D) (hh : IsNear A D (b + 2) ρ f h)
     (hd : 12 * D ≤ d) (hB : B ≤ b) (hJ : ∀ p, mark p K ρ ((b + 1) * K) ≤ N) (hl : l.length = N)
     (hr : r.length = N) (hc : core b K φ D (D / ((b + 1 : ℕ) * K)) ρ u l r ≠ 0)
     (hE : ∀ p, Behaves (Ends A L ρ) ρ D (sideCells b K (fun t ↦ φ (sgn p * t)) (mark p K ρ))
@@ -495,7 +495,7 @@ theorem encloses : Encloses := by
     rw [hbad]
     dsimp only
     split_ifs <;> norm_num
-  obtain ⟨t, ht⟩ : ∃ t : ℤ → ℝ, t = fun u ↦ tent ((2 * (u : ℝ) / ρ - φ 0) / D) := ⟨_, rfl⟩
+  obtain ⟨t, ht⟩ : ∃ t : ℤ → ℝ, t = fun u : ℤ ↦ tent ((2 * (u : ℝ) / ρ - φ 0) / D) := ⟨_, rfl⟩
   have ht0 : ∀ u, 0 ≤ t u := fun u ↦ by
     rw [ht]
     exact tent_nonneg _

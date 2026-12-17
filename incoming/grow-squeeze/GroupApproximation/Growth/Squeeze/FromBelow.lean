@@ -1,5 +1,6 @@
 import Mathlib
 import GroupApproximation.Growth.Frame.Statement
+import GroupApproximation.Growth.Frame.TailStatement
 import GroupApproximation.Growth.Squeeze.Moment
 import GroupApproximation.Growth.Squeeze.SizeBound
 import GroupApproximation.Growth.Squeeze.Slopes
@@ -12,13 +13,17 @@ Start with the slope `-tanh θ` on the left of the origin and `0` on its right.
 
 1. By the exact exponential moment the mean of `W = exp (-θ * Z)` is `exp (T * (θ - tanh θ) / 2)`.
    This is at least `exp (1 / 12)`, so it exceeds `1` by a constant (`one_twelfth_le`).
-2. The mean of `W ^ 2` is at most a constant.  This is the hypothesis `TiltedSquare`.
+2. The mean of `W ^ 2` is at most a constant.  This is the hypothesis `LowerTail`.  It is stated for
+   the rates of equilibrium at the ends; here the left end rises faster, and this makes `W` smaller
+   (`semi_left_le`).
 3. So with a probability bounded from below `W` is at least the mean of `1` and `exp (1 / 12)`
    (`split_le`), and then `Z` is at most `-κ * T ^ (1 / 3)`.
 4. In equilibrium the start is lower and the left end rises more slowly (`slope_le`).  So there this
    probability is at least as large.
 
-`tasepFromBelow_of` is the statement `TasepFromBelow` of the frame.
+`tasepFromBelow_of` is the statement `TasepFromBelow` of the frame.  The bound itself is known.  It
+follows from the limit law of P. L. Ferrari and H. Spohn, arXiv:math-ph/0504041, Theorem 1.2, and
+M. Balázs, E. Cator and T. Seppäläinen, arXiv:math/0603306, Theorem 2.1, have it for the variance.
 -/
 
 set_option autoImplicit false
@@ -127,13 +132,6 @@ theorem mean_combination {V F : Front → ℝ} (hV : (boxRule (L + 1) m a b p q 
 
 /-! ### The lower bound -/
 
-/-- **The second exponential moment**, for the start with the slope `-tanh θ` on the left of the
-origin and `0` on its right, `θ = T ^ (-1 / 3)`: it is at most a constant. -/
-def TiltedSquare : Prop :=
-  ∃ K : ℝ, ∀ T : ℝ, 1 ≤ T → ∃ N₀ : ℕ, ∀ N ≥ N₀, ∀ m : ℕ,
-    cornerMean N (-(T ^ (1 / 3 : ℝ))⁻¹) 0 ((grow N m (-(T ^ (1 / 3 : ℝ))⁻¹) 0 0 0).semi T
-      fun h ↦ Real.exp (-(2 * (T ^ (1 / 3 : ℝ))⁻¹) * (((h 0 : ℤ) : ℝ) - T / 2))) ≤ K
-
 /-- The indicator that the height at the origin is at most `z`. -/
 noncomputable def low (z : ℝ) (h : Front) : ℝ :=
   if ((h 0 : ℤ) : ℝ) ≤ z then 1 else 0
@@ -141,6 +139,15 @@ noncomputable def low (z : ℝ) (h : Front) : ℝ :=
 theorem low_mem (z : ℝ) (h : Front) : 0 ≤ low z h ∧ low z h ≤ 1 := by
   unfold low
   split_ifs <;> norm_num
+
+/-- Exponential functions that decrease with the height at the origin. -/
+theorem exp_antitone {c : ℝ} (hc : 0 ≤ c) (d : ℝ) :
+    Antitone fun h : Front ↦ Real.exp (-c * (((h 0 : ℤ) : ℝ) - d)) := by
+  intro x y hxy
+  have h1 : ((x 0 : ℤ) : ℝ) ≤ ((y 0 : ℤ) : ℝ) := by exact_mod_cast Front.le_iff.1 hxy 0
+  have h2 := mul_le_mul_of_nonneg_left h1 hc
+  refine Real.exp_le_exp.2 ?_
+  linarith
 
 theorem abs_low_le (z : ℝ) (h : Front) : |low z h| ≤ 1 := by
   rw [abs_of_nonneg (low_mem z h).1]
@@ -176,10 +183,10 @@ theorem first_moment_le (hp : p = 1) {T θ : ℝ} (hT : 0 ≤ T) (h0 : 0 ≤ θ)
   rw [cornerRate, Real.tanh_neg, Real.tanh_zero, hp]
   ring
 
-/-- **The lower bound for the process in which heights only rise**, from the bound for the second
-exponential moment. -/
-theorem tasepFromBelow_of (hK : TiltedSquare) : TasepFromBelow := by
-  obtain ⟨K₀, hK₀⟩ := hK
+/-- **The lower bound for the process in which heights only rise**, from the bound for the lower
+tail. -/
+theorem tasepFromBelow_of (hT : LowerTail) : TasepFromBelow := by
+  obtain ⟨K₀, hK₀⟩ := hT 2
   obtain ⟨K, hK1, hK0⟩ : ∃ K : ℝ, 1 ≤ K ∧ K₀ ≤ K := ⟨max 1 K₀, le_max_left _ _, le_max_right _ _⟩
   obtain ⟨d, hd⟩ : ∃ d : ℝ, d = Real.exp (1 / 12) - 1 := ⟨_, rfl⟩
   have hd0 : 0 < d := by
@@ -198,6 +205,7 @@ theorem tasepFromBelow_of (hK : TiltedSquare) : TasepFromBelow := by
   refine ⟨N₀ + 1, fun N hN m ↦ ?_⟩
   have hN1 : N₀ + 1 ≤ N := hN
   have h2 := hN₀ N (by omega) m
+  rw [Real.rpow_neg hT0.le] at h2
   obtain ⟨L, rfl⟩ : ∃ L, N = L + 1 := ⟨N - 1, by omega⟩
   -- the unit of height, and its inverse
   have hr1 : 1 ≤ T ^ (1 / 3 : ℝ) := Real.one_le_rpow hT1 (by norm_num)
@@ -218,6 +226,13 @@ theorem tasepFromBelow_of (hK : TiltedSquare) : TasepFromBelow := by
     exact inv_le_one_of_one_le₀ hr1
   have hθ3 : T * θ ^ 3 = 1 := by
     rw [← hr3, ← mul_pow, mul_comm r θ, hθr, one_pow]
+  -- steps up are less frequent for the slope `-tanh θ`
+  have up : stepUp (-θ) ≤ stepUp 0 := by
+    have h6 : 0 ≤ Real.tanh θ := by
+      rw [Real.tanh_eq_sinh_div_cosh]
+      exact div_nonneg (Real.sinh_nonneg_iff.2 hθ0.le) (Real.cosh_pos θ).le
+    rw [stepUp_eq, stepUp_eq, Real.tanh_neg, Real.tanh_zero]
+    linarith
   -- the event that the height is at most `z`
   obtain ⟨z, hz⟩ : ∃ z : ℝ, z = T / 2 - κ * r := ⟨_, rfl⟩
   have tV := tame_exp (N := L + 1) (m := m) (a := -θ) (b := 0) (p := 1 + 0) (q := 0) (k := 0)
@@ -260,8 +275,14 @@ theorem tasepFromBelow_of (hK : TiltedSquare) : TasepFromBelow := by
   obtain ⟨P, hP⟩ : ∃ P : ℝ, P = cornerMean (L + 1) (-θ) 0
     ((boxRule (L + 1) m (-θ) 0 (1 + 0) 0 0).semi T (low z)) := ⟨_, rfl⟩
   have h2' : V ≤ K := by
+    have hθ2 : θ ≤ 2 * θ := by linarith
+    have h3 := h2 (-θ) 0 (2 * θ) (by rwa [abs_neg, abs_of_pos hθ0])
+      (by rw [abs_zero]; positivity) (by positivity) le_rfl
+    have h4 := tame_exp (N := L + 1) (m := m) (a := 0) (b := 0) (p := 1 + 0) (q := 0) (k := 0)
+      (-(2 * θ)) (T / 2)
     rw [hV]
-    exact h2.trans hK0
+    refine (corner_mono fun x hx ↦ ?_).trans (h3.trans hK0)
+    exact semi_left_le (by omega) (by norm_num) up h4 (exp_antitone (by positivity) _) hT0.le hx
   have h3 : Real.exp (1 / 12) ≤ 1 + d / 2 + (d * u / 4 * V + K * v * P) := by
     refine (first_moment_le (m := m) (L := L) (p := 1 + 0) (add_zero 1) hT0.le hθ0.le hθ1
       hθ3).trans ?_
@@ -278,12 +299,7 @@ theorem tasepFromBelow_of (hK : TiltedSquare) : TasepFromBelow := by
   -- the same event in equilibrium
   have h5 : P ≤ cornerMean (L + 1) 0 0 ((boxRule (L + 1) m 0 0 (1 + 0) 0 0).semi T (low z)) := by
     rw [hP]
-    refine slope_le (by norm_num) ?_ (abs_low_le z) (low_antitone z) hT0.le
-    have h6 : 0 ≤ Real.tanh θ := by
-      rw [Real.tanh_eq_sinh_div_cosh]
-      exact div_nonneg (Real.sinh_nonneg_iff.2 hθ0.le) (Real.cosh_pos θ).le
-    rw [stepUp_eq, stepUp_eq, Real.tanh_neg, Real.tanh_zero]
-    linarith
+    exact slope_le (by norm_num) up (tame_of_bounded (abs_low_le z)) (low_antitone z) hT0.le
   -- the size of the fluctuations
   have hκr : 0 ≤ κ * r := (mul_pos hκ hr0).le
   have far : ∀ h : Front, κ * r * low z h ≤ |((h 0 : ℤ) : ℝ) - T / 2| := by

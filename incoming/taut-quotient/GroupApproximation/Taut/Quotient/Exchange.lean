@@ -162,7 +162,8 @@ theorem setIntegral_jac_mul (hF₁ : IsFundamentalDomain G F₁ (m.prod μ₁))
     exact hF₁ν.setIntegral_eq hRF hf's
   have e4 : IntegrableOn (fun x : Ω × H₁ => J x.1 x.2 * q (x.1, Q x.1 x.2)) S₂ (m.prod μ₁) := by
     rw [← e2] at hJq ⊢
-    have h1 : IntegrableOn f' F₁ ν := hJq.congr (ae_restrict_of_ae hf').symm
+    have h0 : f' =ᵐ[ν.restrict F₁] f := ae_restrict_of_ae hf'
+    have h1 : IntegrableOn f' F₁ ν := Integrable.congr hJq h0.symm
     exact ((hF₁ν.integrableOn_iff hRF hf's).1 h1).congr (ae_restrict_of_ae hf')
   -- now everything on `Ω × H₂`, map by map
   let p : Ω × H₂ → ℝ := F.indicator q

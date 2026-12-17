@@ -136,12 +136,9 @@ theorem exists_isGeod [Nontrivial (V K n)] (x y : Hyp K n) : ∃ c, IsGeod c x y
     rw [dist_smul]
   rw [h] at hξ
   refine ⟨fun s => boost x • geo ξ s, ?_, ?_, fun a b => ?_⟩
-  · change boost x • geo ξ 0 = x
-    rw [geo_zero, boost_smul_zero]
-  · change boost x • geo ξ (dist x y) = y
-    rw [hξ, smul_inv_smul]
-  · change dist (boost x • geo ξ a) (boost x • geo ξ b) = |a - b|
-    rw [dist_smul, dist_geo]
+  · rw [geo_zero, boost_smul_zero]
+  · rw [hξ, smul_inv_smul]
+  · rw [dist_smul, dist_geo]
 
 /-- **A cocompact lattice in the group of the hyperbolic form is a hyperbolic group.** -/
 theorem isHyperbolicGroup_of_isUniformLattice (hn : 1 ≤ n) {Γ : Subgroup (hypGroup K n)}

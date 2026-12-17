@@ -134,7 +134,7 @@ theorem pathMean_differences (hN : 0 < N) (hp : 0 ≤ p) (hq : 0 ≤ q) (hk : 0 
   have hL := lifts_boxRule N m 0 0 p q k
   have f0 : ∀ h : Front, 0 ≤ ∑ x ∈ A, |(h x : ℝ) - h 0| := fun h ↦
     sum_nonneg fun x _ ↦ abs_nonneg _
-  have h1 := Energy.exactMoments hg (hL.height 0) hL.weight hL.move
+  have h1 := Energy.exactMoments (h := fun h : Front ↦ h 0) hg (hL.height 0) hL.weight hL.move
     (fun h ↦ ∑ x ∈ A, |(h x : ℝ) - h 0|) f0 (fun h ↦ by
       rw [sub_self, mul_zero, Real.exp_zero, one_mul]
       refine sum_congr rfl fun x _ ↦ ?_
@@ -199,6 +199,7 @@ theorem end_le (hO : CornerMeanOne) (hS : StepsSpread) (hN : 0 < N) (hp : 0 ≤ 
     refine tsum_congr fun h ↦ ?_
     have e1 : (boxRule N m 0 0 p q k).semi T G h - (boxRule N m 0 0 p q k).semi T G h ^ 2 =
         (boxRule N m 0 0 p q k).semi T G h * (1 - (boxRule N m 0 0 p q k).semi T G h) := by ring
+    beta_reduce
     rw [e1, ENNReal.toReal_ofReal
       (mul_nonneg (hμ h) (mul_nonneg (hV h).1 (sub_nonneg.2 (hV h).2)))]
   have h4 : 1 + K + W + ∑ x ∈ A, √|(x : ℝ)| = 1 + K + ∑ x ∈ A, √|(x : ℝ)| + W := by ring
@@ -220,7 +221,7 @@ theorem pathMean_backward (hN : 0 < N) (hp : 0 ≤ p) (hq : 0 ≤ q) (hk : 0 ≤
       (fun x y ↦ |(y 0 : ℝ) - x 0 - (0 - T / 2)|) =
       ENNReal.ofReal (boxSize N (boxRule N m 0 0 p q k) T) := by
   have hL := lifts_boxRule N m 0 0 p q k
-  have h1 := Energy.reversal (boxRule_nonneg hp hq hk) (boxRule_nonneg hq hp hk)
+  have h1 := Energy.reversal (h := fun h : Front ↦ h 0) (boxRule_nonneg hp hq hk) (boxRule_nonneg hq hp hk)
     (Front.boxWeight_nonneg N 0 0) (hL.height 0) hL.weight hL.move
     (isReverse_boxRule hN m 0 0 p q k) (fun x y ↦ |(y 0 : ℝ) - x 0 - T / 2|)
     (fun _ _ ↦ abs_nonneg _) (fun x y ↦ by
@@ -248,7 +249,9 @@ theorem flat_end_values (hO : CornerMeanOne) (hS : StepsSpread) : FlatEndValues 
     intro x hx
     have h1 : x.natAbs ≤ ∑ x ∈ A, x.natAbs :=
       single_le_sum (f := fun x : ℤ ↦ x.natAbs) (fun _ _ ↦ Nat.zero_le _) hx
-    omega
+    have h2 : x.natAbs ≤ N := by omega
+    rw [Int.abs_eq_natAbs]
+    exact_mod_cast h2
   have hB : 0 ≤ boxSize N (grow N m 0 0 c k) T :=
     cornerMean_nonneg (Energy.semi_nonneg (boxRule_nonneg hc' hc hk) hT fun _ ↦ abs_nonneg _)
   rw [one_mul]

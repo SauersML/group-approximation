@@ -449,8 +449,9 @@ theorem groups_of_interface (hk : 2 ≤ k) {a : Cell k → Col} (ha : IsConfig 0
     fun G hG ↦ ⟨hG.isStd (one_le_root hk), fun b hb ↦ h.1 b (hG.subset hb)⟩,
     fun G G' hG hG' hne ↦ hG.farApart (one_le_root hk) hG' hne⟩
 
-/-- **From groups to exactly one interface.**  Every finite set of groups of connected standard
-walls, no two of which are close, is the set of the groups of exactly one connected interface. -/
+/-- **From groups to exactly one interface.**  Take a finite set of groups of connected standard
+walls.  If the walls of each group have no common vertices, and no two of the groups are close, then
+it is the set of the groups of exactly one connected interface. -/
 theorem existsUnique_of_groups (hk : 2 ≤ k) {𝒢 : Finset (Finset (Cell k → Col))}
     (h₁ : ∀ G ∈ 𝒢, IsStd plaqs (root k) G ∧ Separate G ∧ ∀ b ∈ G, IsInterface b)
     (h₂ : ∀ G ∈ 𝒢, ∀ G' ∈ 𝒢, G ≠ G' → FarApart plaqs (root k) G G') :

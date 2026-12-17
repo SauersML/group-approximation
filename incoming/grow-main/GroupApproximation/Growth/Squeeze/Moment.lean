@@ -117,7 +117,8 @@ theorem exact_moment (hN : 0 < N) (hp : 0 ≤ p) (hq : 0 ≤ q) (hk : 0 ≤ k) (
   have hχ : (boxRule (L + 1) m a b p q k).Tame atZero := tame_of_bounded abs_atZero_le
   have hf : (boxRule (L + 1) m a b p q k).Tame fun h ↦
       Real.exp ((a - b) * ((h 0 : ℤ) : ℝ)) := by
-    have h1 := tame_exp (N := L + 1) (m := m) (a := a) (b := b) (p := p) (q := q) (k := k) (a - b) 0
+    have h1 := tame_exp (N := L + 1) (m := m) (a := a) (b := b) (p := p) (q := q) (k := k)
+      (a - b) 0
     simpa only [sub_zero] using h1
   -- one start
   have h5 : ∀ x : Front, HasSum (fun u : ℤ ↦ Real.exp (2 * u * (b - a)) *
@@ -148,7 +149,8 @@ theorem exact_moment (hN : 0 < N) (hp : 0 ≤ p) (hq : 0 ≤ q) (hk : 0 ≤ k) (
     have e : (fun u : ℤ ↦ Real.exp (2 * u * (b - a)) * cornerMean (L + 1) a b fun h ↦
         (boxRule (L + 1) m a b p q k).semi t atZero (h.shift u)) = fun u : ℤ ↦
         ∑ σ : Fin (2 * L + 1 + 1) → Bool,
-          (∏ j : Fin (2 * L + 1 + 1), stepUp (Corner.slope a b (site L 0) j * ((sgn (σ j) : ℤ) : ℝ))) *
+          (∏ j : Fin (2 * L + 1 + 1),
+            stepUp (Corner.slope a b (site L 0) j * ((sgn (σ j) : ℤ) : ℝ))) *
             (Real.exp (2 * u * (b - a)) *
               (boxRule (L + 1) m a b p q k).semi t atZero ((cornerFront L σ).shift u)) := by
       funext u

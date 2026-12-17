@@ -197,8 +197,9 @@ theorem minorNorm_le_of_weights [FiniteDimensional ℝ V] (hL2 : LemmaTwoForDeri
   have hR0 : 0 ≤ R := by linarith
   set m : ℝ := (Fintype.card ι : ℝ) with hmdef
   have hm : 1 ≤ m := by
-    have : 0 < Fintype.card ι := Fintype.card_pos_iff.2 ⟨i₀⟩
-    exact_mod_cast this
+    have h1 : 1 ≤ Fintype.card ι := Fintype.card_pos_iff.2 ⟨i₀⟩
+    rw [hmdef]
+    exact_mod_cast h1
   set t : ℝ := ∑ i, φ i ^ (q + 2) * a i with ht
   set s : ℝ := ∑ i, φ i ^ q * a i with hs
   have hpow : ∀ (n : ℕ) i, 0 ≤ φ i ^ n := fun n i => pow_nonneg (hφ0 i) n

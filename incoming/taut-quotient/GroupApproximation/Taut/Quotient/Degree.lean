@@ -1,4 +1,5 @@
 import GroupApproximation.Taut.Quotient.Exchange
+import Mathlib.MeasureTheory.Group.Integral
 
 /-!
 # The degree of an equivariant family is one integer

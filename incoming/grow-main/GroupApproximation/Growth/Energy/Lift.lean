@@ -226,7 +226,7 @@ theorem tsum_kernel (hR : R.Nonneg) {t : ℝ} (ht : 0 ≤ t) {c : ℝ} (hc : 0 �
       · exact abs_one.le
       · rw [abs_zero]
         exact zero_le_one
-    have s1 := ((Rings.tame_of_bounded b).summable t x).hasSum.mul_left c
+    have s1 := ((Rings.tame_of_bounded (R := R) b).summable t x).hasSum.mul_left c
     have e : c * R.semi t (fun z ↦ if z = y then 1 else 0) x =
         ∑' l : List I, c * (R.weight t l * if R.run x l = y then (1 : ℝ) else 0) :=
       s1.tsum_eq.symm
