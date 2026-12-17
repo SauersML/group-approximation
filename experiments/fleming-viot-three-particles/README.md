@@ -3,7 +3,7 @@
 Programs that belong to attempt 14 on the page `fleming-viot-particles-in-plane-lipschitz-domains`.
 
 Three particles move between two walls. When one hits a wall it is reborn at the place of one of the other two. Is the chance that all particles in the end descend from particle 1 a concave function of the starting point of particle 1?
-If so, three particles move away from the tip of a wedge whose opening is small enough (to first order in the opening). It would say nothing about wider wedges.
+If so, three particles move away from the tip of a wedge whose opening is small enough (to first order in the opening). It would say nothing about wider wedges. `wedge2d.py`, `outward.py` and `lifetimes.py` are about wedges of a fixed opening, up to 360 degrees.
 
 All programs solve exact linear equations for chains with few sites, in floating point unless it says otherwise; `bounds.py` also evaluates integrals on a grid. They are tests, not proofs.
 Coarse chains are misleading here: a related sign looked right up to 12 sites and was wrong from 14 on.
@@ -49,6 +49,18 @@ Run: `python3 families.py 1 60` (needs numpy; the second number is the time in s
 Result for the chains that belong to the wedge (17 December 2026): never, for `N = 3` (up to 27 sites), `N = 4` (up to 13), `N = 5` (up to 9), `N = 6, 7` (up to 5) and `N = 8` (3 sites), for every family of at most `N/2` particles and every state. Larger families follow, since the chances add up to 1 and nothing changes when all particles get older together.
 A first version drew random rates in floating point; for rates as far apart as `1/1000` and `1000` its numbers were useless. The random chains are now calculated in exact fractions.
 
+Result for random birth-death chains that are killed only at state 1 (17 December 2026, signs exact):
+
+| particles | states | chains | chains on which some family gains |
+| --- | --- | --- | --- |
+| 3 | 2 to 5 | 790,556 | 0 |
+| 4 | 2 to 4 | 267,918 | 8 |
+| 5 | 2 or 3 | 145,138 | 1 |
+| 6 | 2 or 3 | 58,674 | 0 |
+
+So for four and more particles the answer "never" is not a property of all such chains, and a proof has to use the rates of the wedge chain. The largest gain for `N = 4`: rates up `6.252` from 1 and `0.002` from 2, down `5.563` from 2 and `0.979` from 3, killing `345.881`; particle 1 at 1, the others at 1, 3, 3. Particle 1 gains there at the rate `0.0020`.
+All nine cases have 3 states and rates drawn between `1/1000` and `1000`; with rates between `1/30` and `30` there was none.
+
 ## `posdef.py`
 
 Exact fractions, three particles. Tests an idea for a proof: is the kernel `K_z(x,y) = 1 - V(x,z) - V(y,z) + w_3(x,y;z)` positive definite in the two rivals?
@@ -66,4 +78,32 @@ a mixed pair is at least as good as the average of the two pairs of twins (`pair
 Run: `python3 anychain.py 90` (no numpy; the number is the time in seconds for each climb).
 
 Known before the first long run: for `N = 4` the first statement is false in general. Take the states 1, 3, 2 in a line, with rates `0.008` between 1 and 3 and `18.572` between 3 and 2, and killing at the rates `0.419`, `446.016`, `0.002` at 1, 2, 3.
-Particle 1 is at 2, the others are at 1, 1, 2. Then particle 1 gains by getting older, at the rate `0.000209`. Here all three states kill. In the chain of a wedge only the end does.
+Particle 1 is at 2, the others are at 1, 1, 2. Then particle 1 gains by getting older, at the rate `0.000209`. Here all three states kill. In the chain of a wedge only the end does; but that alone does not save the statement, see `families.py`.
+
+## `wedge2d.py`
+
+Three particles in a wedge of fixed opening, as a random walk on a grid in `log r` and the angle. If a family of one never gains by getting older, three particles do not run into the tip, for this opening and from every start.
+
+Run: `python3 wedge2d.py` (needs numpy).
+
+Result (17 December 2026), for openings of 18, 45, 90, 135, 180, 270 and 360 degrees and for the interval, on five grids each with up to 220 places: no counterexample. `L_xA` is negative and `D(x;z)` is positive in every state.
+The pair inequality `Q(x,y;z) ≥ 0` holds for the interval only. In every wedge that was tried it fails in some states, also away from the ends of the grid, by up to `0.014`. So it cannot be a step of a proof for wedges.
+
+## `outward.py`
+
+The same grids. Does the chance of a particle to win fall when it is moved outwards? If never, that is already enough. Then the same question for explicit weights that use only the lifetimes of one particle.
+
+Run: `python3 outward.py` (needs numpy).
+
+Result (17 December 2026): it never falls, in any state, for nine openings from 18 to 360 degrees and for the interval. For the explicit weights with `β = 0.8` the mean gain from one death to the next is positive for all pairs away from the ends of the grid, for 30, 45, 60 and 90 degrees on both grids.
+For `β = 0.5` and `β = 1` the coarser grid shows no wrong sign at 30 and 45 degrees, but the finer one does. So the result for `β = 0.8` needs finer grids, too.
+
+## `lifetimes.py`
+
+These finer grids, up to 2,200 places, for the explicit weights only and for openings from 20 to 360 degrees. A linear program looks for the best mixture of five kinds of weights.
+
+Run: `python3 lifetimes.py` (needs numpy and scipy). Not run yet.
+
+## Other programs
+
+`lottery.py`, `positivity.py`, `relform.py` and `supersolution.py` have not been run yet. Their first lines say what they test. `positivity.py` needs sympy and `relform.py` needs mpmath.
