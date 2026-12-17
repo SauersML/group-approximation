@@ -4,13 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import Mathlib.Algebra.Category.ModuleCat.Abelian
-public import Mathlib.Algebra.Category.ModuleCat.Colimits
-public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
-public import Mathlib.AlgebraicTopology.SingularHomology.Basic
-public import Mathlib.Analysis.Convex.SimplicialComplex.Basic
-public import Mathlib.Geometry.Manifold.Instances.Real
-public import Mathlib.Topology.Homotopy.Equiv
+public import Mathlib
 
 /-!
 # Is every self-map of degree one of a closed manifold a homotopy equivalence?
@@ -24,12 +18,16 @@ question whether such a map is injective on the fundamental group around 1931.
 `smoothDegreeOneAnswer` and `not_kirbyProblem526` answer both with no, in every sufficiently large
 dimension.
 
-`exists_selfDomination` answers a second question with no.  D. Kołodziejczyk (*Polyhedra for which
-every homotopy domination over itself is a homotopy equivalence*, arXiv:1411.1032, 2014) asks:
+`exists_selfDomination` is a step of the proof that is of use by itself.  D. Kołodziejczyk
+(*Polyhedra for which every homotopy domination over itself is a homotopy equivalence*,
+arXiv:1411.1032, 2014) asks:
 
 > Is it true that each homotopy domination of a polyhedron over itself is a homotopy equivalence?
 
 That is: if `r, s : X → X` and `r ∘ s` is homotopic to the identity, is `r` a homotopy equivalence?
+That the answer is no also follows from the counterexample to Kaplansky's direct finiteness
+conjecture (OpenAI, 23 September 2026).  Here `r` moreover is not injective on the fundamental
+group.
 
 ## Vocabulary
 
