@@ -1,4 +1,4 @@
-# flipwalk, 2026-12-17 12:59: The walks on triangulations and on cladograms have relaxation times of at least n^(3/2) log n
+# flipwalk, 2026-12-17 13:19: The walks on triangulations and on cladograms have relaxation times of at least n^(3/2) log n
 GroupApproximation.FlipWalk.Shape GroupApproximation.FlipWalk.shape
 GroupApproximation.FlipWalk.Statement GroupApproximation.FlipWalk.SlowerThanThreeHalves
 GroupApproximation.FlipWalk.Gap GroupApproximation.FlipWalk.gap_mul_variance_le

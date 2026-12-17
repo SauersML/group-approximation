@@ -115,7 +115,7 @@ theorem exists_statClose_of_weakIn [Countable G] {ι : Type*} [Countable ι] [Is
   have hQ' : ∀ A ∈ C, |ν.real (Q' A) - μ.real (P A)| ≤ (n + 1) * η := by
     intro A hA
     have h1 := abs_lt.1 (hsingle A hA)
-    have h2 : ν.real (Q' A) ≤ ν.real (Q A) := measureReal_mono fun y hy => hy.1
+    have h2 : ν.real (Q' A) ≤ ν.real (Q A) := measureReal_mono (fun y hy => hy.1) (measure_ne_top ν _)
     have h3 : ν.real (Q A) ≤ ν.real (Q' A) + n * η := by
       have h4 : Q A ⊆ Q' A ∪ ⋃ B ∈ C.erase A, (Q B ∩ Q A) := by
         intro y hy
@@ -123,7 +123,7 @@ theorem exists_statClose_of_weakIn [Countable G] {ι : Type*} [Countable ι] [Is
         · obtain ⟨B, hB, hyB⟩ := Set.mem_iUnion₂.1 h5
           exact Or.inr (Set.mem_iUnion₂.2 ⟨B, hB, hyB, hy⟩)
         · exact Or.inl ⟨hy, h5⟩
-      refine (measureReal_mono (μ := ν) h4).trans ((measureReal_union_le _ _).trans ?_)
+      refine (measureReal_mono h4 (measure_ne_top ν _)).trans ((measureReal_union_le _ _).trans ?_)
       have h5 : ν.real (⋃ B ∈ C.erase A, (Q B ∩ Q A)) ≤ (C.erase A).card * η :=
         real_biUnion_le (C.erase A) (fun B => Q B ∩ Q A) (hinter A hA)
       have h6 : ((C.erase A).card : ℝ) * η ≤ n * η := by
@@ -249,7 +249,7 @@ theorem exists_statClose_of_weakIn [Countable G] {ι : Type*} [Countable ι] [Is
   have h2 : |ν.real {y | q (pattern E y)} - ν.real S| ≤ ν.real Z :=
     (abs_measureReal_sub_le_measureReal_symmDiff
       (meas_pattern_event hν.measurable hEm hq).measurableSet.nullMeasurableSet
-      hSm.nullMeasurableSet).trans (measureReal_mono (μ := ν) h1)
+      hSm.nullMeasurableSet).trans (measureReal_mono h1 (measure_ne_top ν _))
   have h3 : ν.real S = ∑ A ∈ C.filter (fun A => q fun p => p ∈ A), ν.real (Q' A) :=
     measureReal_biUnion_finset (fun A hA B hB hAB =>
       hdisj A (Finset.mem_filter.1 hA).1 B (Finset.mem_filter.1 hB).1 hAB) fun A _ => hQ'm A

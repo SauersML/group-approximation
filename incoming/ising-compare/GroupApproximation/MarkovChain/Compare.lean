@@ -1,15 +1,21 @@
-import Mathlib
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Data.Real.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 
 /-!
 # Comparing two numbers by a family of pairs
 
 Let `M` be a finite family of pairs `(X i, Y i)` with `X i` in a finite set `S` and `Y i` in a
-finite set `S'`, such that no element of `S` or `S'` occurs in more than `k` pairs.  Then two
-numbers `m` and `m'` differ, in mean square over `M`, by at most the deviations of a function `g`
-from `m` on `S` and from `m'` on `S'`, and the differences of `g` along the pairs.  With `m` and
-`m'` the means of `g` on `S` and on `S'` this bounds the difference of the two means.
+finite set `S'`, such that no element of `S` is the first entry, and no element of `S'` the second
+entry, of more than `k` pairs.  Then the difference of two numbers `m` and `m'` is bounded, in mean
+square over `M`, by the deviations of a function `g` from `m` on `S` and from `m'` on `S'`, and by
+the differences of `g` along the pairs.  With `m` and `m'` the means of `g` on `S` and on `S'` this
+bounds the difference of the two means.
 
-* `sum_comp_le_mul_sum`: a sum over preimages is at most `k` times the sum over the set.
+* `sum_comp_le_mul_sum`: a sum of a nonnegative function over preimages is at most `k` times its
+  sum over the set.
 * `card_mul_sq_sub_le`: two numbers compared by a family of pairs.
 -/
 
@@ -21,8 +27,8 @@ namespace FiniteMarkov
 
 variable {Ω ι : Type*} [DecidableEq Ω]
 
-/-- If no element of `S` has more than `k` preimages under `X`, a sum over the preimages is at most
-`k` times the sum over `S`. -/
+/-- If no element of `S` has more than `k` preimages under `X`, then the sum of a nonnegative
+function over the preimages is at most `k` times its sum over `S`. -/
 theorem sum_comp_le_mul_sum {M : Finset ι} {X : ι → Ω} {S : Finset Ω} (hX : ∀ i ∈ M, X i ∈ S)
     {k : ℕ} (hk : ∀ x ∈ S, (M.filter fun i ↦ X i = x).card ≤ k) {φ : Ω → ℝ} (hφ : ∀ x, 0 ≤ φ x) :
     ∑ i ∈ M, φ (X i) ≤ k * ∑ x ∈ S, φ x := by
@@ -34,7 +40,10 @@ theorem sum_comp_le_mul_sum {M : Finset ι} {X : ι → Ω} {S : Finset Ω} (hX 
     _ = ((M.filter fun i ↦ X i = x).card : ℝ) * φ x := by rw [sum_const, nsmul_eq_mul]
     _ ≤ k * φ x := mul_le_mul_of_nonneg_right (Nat.cast_le.2 (hk x hx)) (hφ x)
 
-/-- **Two numbers compared by a family of pairs.** -/
+/-- **Two numbers compared by a family of pairs.**  The number of the pairs times `(m - m') ^ 2` is
+at most `3 * k` times the sum of the squared deviations of `g` from `m` on `S` and from `m'` on
+`S'`, plus `3` times the sum of the squared differences of `g` along the pairs.  Here `k` bounds
+separately how often an element of `S` is a first entry and an element of `S'` a second entry. -/
 theorem card_mul_sq_sub_le {M : Finset ι} {X Y : ι → Ω} {S S' : Finset Ω}
     (hX : ∀ i ∈ M, X i ∈ S) (hY : ∀ i ∈ M, Y i ∈ S') {k : ℕ}
     (hkX : ∀ x ∈ S, (M.filter fun i ↦ X i = x).card ≤ k)

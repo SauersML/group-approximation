@@ -1,4 +1,4 @@
-# ising-spins, 2026-12-17 13:01: Cold Ising model with plus boundary, started from all plus, relaxes in polynomial time
+# ising-spins, 2026-12-17 13:22: Cold Ising model with plus boundary, started from all plus, relaxes in polynomial time
 GroupApproximation.Ising.Spins ColdIsing.Spins.spinsAgree ColdIsing.Spins.weightAgrees ColdIsing.Spins.spinWeight_eq ColdIsing.Spins.gibbs_eq ColdIsing.Spins.glauber_eq ColdIsing.Spins.prob_flipped
 GroupApproximation.Ising.Stages ColdIsing.Stages.evolve_dyn_le ColdIsing.Stages.Run.follow ColdIsing.Stages.warm_insert ColdIsing.Stages.tv_plus_le
 GroupApproximation.Ising.PlusStart ColdIsing.PlusStart.plusStart ColdIsing.PlusStart.t1 ColdIsing.PlusStart.tv_plus_start_le

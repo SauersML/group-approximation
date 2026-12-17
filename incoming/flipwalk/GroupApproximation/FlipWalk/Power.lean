@@ -215,7 +215,7 @@ theorem gap_le_of_variance {R D g : ℝ} {ψ : BinaryTree Unit → ℝ} (h : IsP
   have hp : (0 : ℝ) < 4 ^ (m + 1) := by positivity
   have hQ : (4 : ℝ) ^ (m + 1) * zz (m + 1) = (m + 1).centralBinom := by
     rw [zz]
-    exact mul_div_cancel₀ _ hp.ne'
+    exact mul_div_same_eq _ hp.ne'
   have hz : zz (m + 1) ^ 2 * (2 * (m : ℝ) + 3) ≤ 1 := by
     have h1 := zz_sq_le (m + 1)
     push_cast at h1

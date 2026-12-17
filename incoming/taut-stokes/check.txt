@@ -1,0 +1,2 @@
+# taut-stokes, 2026-12-17 13:19: Stokes' formula for pullbacks under locally Lipschitz maps: the adjugate and the integral of the Jacobian
+GroupApproximation.Taut.Stokes.Jacobian GroupApproximation.Taut.Stokes.jacobianIntegralEq

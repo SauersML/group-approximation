@@ -84,8 +84,13 @@ theorem isWalk_rotation (hn : 2 ≤ n) : IsWalk (rotation n) where
       intro T'
       simp only [he]
       convert rotation_eq T T'
-    have h2 : ∑ T', (if T' = T then 1 - ∑ T'', e T'' else 0) = 1 - ∑ T'', e T'' :=
-      (sum_eq_single T (fun b _ hb => if_neg hb) fun h => absurd (mem_univ T) h).trans (if_pos rfl)
+    have h2 : ∑ T', (if T' = T then 1 - ∑ T'', e T'' else 0) = 1 - ∑ T'', e T'' := by
+      refine (sum_eq_single T ?_ ?_).trans ?_
+      · intro b _ hb
+        exact if_neg hb
+      · intro h
+        exact absurd (mem_univ T) h
+      · exact if_pos rfl
     rw [sum_congr rfl fun T' _ => h1 T', sum_add_distrib, h2]
     ring
 
@@ -200,7 +205,7 @@ theorem rotation_gap_mul_le {m : ℕ} (hm : 1 ≤ m) :
       exact_mod_cast card_pos.2 (clads_nonempty ⟨0, hx⟩)
     refine ⟨(∑ T ∈ clads (univ : Finset (Fin (m + 2))), len (0 : Fin (m + 2)) T) /
       ((clads (univ : Finset (Fin (m + 2)))).card : ℝ), ?_⟩
-    rw [sum_sub_distrib, sum_const, nsmul_eq_mul, mul_div_cancel₀ _ hpos.ne', sub_self]
+    rw [sum_sub_distrib, sum_const, nsmul_eq_mul, mul_div_same_eq _ hpos.ne', sub_self]
   -- the variance from below
   have hvar : K * V ≤
       ∑ T ∈ clads (univ : Finset (Fin (m + 2))), (len (0 : Fin (m + 2)) T - c) ^ 2 := by

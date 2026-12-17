@@ -1171,7 +1171,8 @@ theorem card_bdry_le {V V' : Finset (Site d)} (h : Lower V' V) :
     · rw [hj] at h₄ ⊢
       rw [add_single_same, add_single_same, add_single_same, add_single_same] at h₄
       rw [add_single_same]
-      omega
+      have h₅ : b'.1 b.2 + 1 ≤ b.1 b.2 := by omega
+      exact h₅
     · rw [add_single_ne _ hj, add_single_ne _ hj, add_single_ne _ hj, add_single_ne _ hj] at h₄
       rw [add_single_ne _ hj]
       exact h₄.ge
@@ -1180,7 +1181,7 @@ theorem card_bdry_le {V V' : Finset (Site d)} (h : Lower V' V) :
       (b.1 + (Pi.single b.2 1 : Site d) + (Pi.single b.2 (k b : ℤ) : Site d), b.2))
       (fun b hb ↦ Finset.mem_coe.2 (hk b (Finset.mem_coe.1 hb))) ?_
     intro b hb b' hb' e
-    have h₁ : b.2 = b'.2 := congrArg Prod.snd e
+    have h₁ : b.2 = b'.2 := (Prod.ext_iff.1 e).2
     have h₂ : b.1 + (Pi.single b.2 1 : Site d) + (Pi.single b.2 (k b : ℤ) : Site d) =
         b'.1 + (Pi.single b'.2 1 : Site d) + (Pi.single b'.2 (k b' : ℤ) : Site d) :=
       congrArg Prod.fst e

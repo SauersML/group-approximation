@@ -199,7 +199,7 @@ theorem statClose_of_close [IsFiniteMeasure μ] (hμ : Invariant G μ) (hD : ∀
     rcases Set.mem_symmDiff.1 hx with ⟨h3, h4⟩ | ⟨h3, h4⟩
     · exact h4 (h2.mp h3)
     · exact h4 (h2.mpr h3)
-  refine (measureReal_mono (μ := μ) hsub).trans (real_biUnion_le _ _ fun p hp => ?_)
+  refine (measureReal_mono hsub (measure_ne_top μ _)).trans (real_biUnion_le _ _ fun p hp => ?_)
   exact (hμ.real_smul (q := fun x => ¬ (D x p.2 ↔ D' x p.2)) (hdiff p.2) p.1).le.trans (h p hp)
 
 /-- The statistics of a family on `Y` are those of its preimage in an extension of `Y`. -/

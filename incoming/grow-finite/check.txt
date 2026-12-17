@@ -1,0 +1,4 @@
+# grow-finite, 2026-12-17 13:22: Growth: paths in a window, words of rings, the strong move
+GroupApproximation.Growth.Window.Statement GroupApproximation.Growth.Window.Statement.keepsOrder
+GroupApproximation.Growth.Window.Hop GroupApproximation.Growth.Window.WordBound.separate GroupApproximation.Growth.Window.WordBound.separate'
+GroupApproximation.Growth.Window.Mixture GroupApproximation.Growth.Window.strong_gap

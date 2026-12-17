@@ -1,0 +1,8 @@
+# grow-analytic, 2026-12-17 13:20: Growth: bounded analytic functions of a perturbation, and contractions in a complex neighbourhood
+GroupApproximation.Growth.Analytic.Statement
+GroupApproximation.Growth.Analytic.Vitali GroupApproximation.Growth.Analytic.exists_limit GroupApproximation.Growth.Analytic.tendsto_of_small
+GroupApproximation.Growth.Analytic.Contraction GroupApproximation.Growth.Analytic.norm_exp_smul_le_one GroupApproximation.Growth.Analytic.differentiable_evolve_mix
+GroupApproximation.Growth.Analytic.Strip GroupApproximation.Growth.Analytic.re_inner_mix_nonpos GroupApproximation.Growth.Analytic.tendsto_of_energyBounds
+GroupApproximation.Growth.Analytic.Energy GroupApproximation.Growth.Analytic.Balanced.exists_operator
+GroupApproximation.Growth.Analytic.Chains GroupApproximation.Growth.Analytic.chain_comparison
+GroupApproximation.Growth.Analytic.Main GroupApproximation.Growth.Analytic.vitali GroupApproximation.Growth.Analytic.contracts GroupApproximation.Growth.Analytic.stripIsDomain GroupApproximation.Growth.Analytic.nonpositiveInStrip GroupApproximation.Growth.Analytic.energyOfKernel GroupApproximation.Growth.Analytic.chainComparison GroupApproximation.Growth.Analytic.fromSmallToAll
