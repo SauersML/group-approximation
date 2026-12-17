@@ -22,10 +22,10 @@ project:
     form a proper normal subgroup, and all other elements move everything near the top up or everything
     down. This gives a total preorder that is invariant from both sides, and a finitely generated group with
     such a preorder maps onto the integers. A second theorem says that right-orderable n-Engel groups are
-    locally indicable, for every fixed n, which Herzog, Longobardi and Maj asked in 2009; for n at most 4
-    this was known. The proof uses Mathlib and Lean's three standard axioms only. AI agents, directed by the
-    author, found the argument and wrote the Lean proof and all text, this abstract included. No human
-    expert has reviewed this work.
+    locally indicable, for every fixed n, which Herzog, Longobardi and Maj asked in 2009 and which is
+    equivalent to a question of A. H. Rhemtulla; for n at most 4 this was known. The proof uses Mathlib and
+    Lean's three standard axioms only. AI agents, directed by the author, found the argument and wrote the
+    Lean proof and all text, this abstract included. No human expert has reviewed this work.
   authors: [Sauers]
   responsible_maintainers: [SauersML]
   license: Apache-2.0
@@ -50,16 +50,17 @@ sources:
       is in the folder papers/law-line. The first step is a finite ping-pong lemma of Navas. The plan that a
       law excludes long alternation, and the question whether this is enough, are in the book of Deroin,
       Navas and Rivas below. That one element moves finitely many intervals is known for the line (Bleak,
-      Kassabov and Matucci, see below); our proof is a different one. What we add is to use it with rows of
-      bounded length, and the restriction to one end of the chain. On 16 and 17 December 2026 (UTC) there
-      were four searches by different AI agents: web searches in English and Russian, the papers that cite
-      both papers of Navas and the problem list below (mostly by title or keyword), DataCite with Zenodo,
-      Crossref, public repositories, and the 21st edition of the Kourovka Notebook. We found no earlier
-      answer. MathOverflow, MathSciNet, zbMATH and Google Scholar were not searched, and the book
-      Right-ordered groups by Kopytov and Medvedev (1996) was not opened. A search can miss work, and this
-      is not a certification of priority. The nearest results are Lemma 5.1, Remark 5.4 and Theorem B in the
-      paper of 2014 below, Proposition 4.1.9 in the book of Deroin, Navas and Rivas, the two theorems of
-      Holland below, and the theorems on amenable groups and on groups without free subsemigroups.
+      Kassabov and Matucci, see below); our proof is a different one. What we add is to put the two
+      together: a law already excludes a row of bounded length, so one element for finitely many intervals
+      is enough, and only one end of the chain matters. On 16 and 17 December 2026 (UTC) there were four
+      searches by different AI agents: web searches in English and Russian, the papers that cite both papers
+      of Navas and the problem list below (mostly by title or keyword), DataCite with Zenodo, Crossref,
+      public repositories, and the 21st edition of the Kourovka Notebook. We found no earlier answer.
+      MathOverflow, MathSciNet, zbMATH and Google Scholar were not searched, and the book Right-ordered
+      groups by Kopytov and Medvedev (1996) was not opened. A search can miss work, and this is not a
+      certification of priority. The nearest results are Lemma 5.1, Remark 5.4 and Theorem B in the paper of
+      2014 below, Proposition 4.1.9 in the book of Deroin, Navas and Rivas, the two theorems of Holland
+      below, and the theorems on amenable groups and on groups without free subsemigroups.
 
   - title: On the dynamics of (left) orderable groups
     authors: [Andrés Navas]
@@ -144,7 +145,8 @@ sources:
     note: >-
       A lattice-ordered group that satisfies an identity which fails in some lattice-ordered group is
       normal-valued; hence lattice-ordered groups with a law are locally indicable. A left-orderable group
-      lies in a lattice-ordered group, but its law need not hold there. Known to us from later papers.
+      lies in a lattice-ordered group, but its law need not hold there. Known to us from the abstract and
+      from later papers.
 
   - title: Engel conditions on orderable groups and in combinatorial problems
     authors: [Marcel Herzog, Patrizia Longobardi, Mercede Maj]
@@ -206,6 +208,138 @@ sources:
       Right-ordered groups without nonabelian free subsemigroups have a Conrad order; this covers the laws
       between positive words. Not opened by us.
 
+  - title: "Finitely generated infinite simple groups of homeomorphisms of the real line"
+    authors: [James Hyde, Yash Lodha]
+    year: 2019
+    type: paper
+    id: https://arxiv.org/abs/1807.06478
+    location: >-
+      Invent. Math. (2019)
+    relationship: background
+    note: >-
+      Finitely generated left-orderable groups can be simple. Known to us from excerpts.
+
+  - title: "A note on group rings of certain torsion-free groups"
+    authors: [R. G. Burns, V. W. D. Hale]
+    year: 1972
+    type: paper
+    location: >-
+      Canad. Math. Bull. 15 (1972), 441-445
+    relationship: background
+    note: >-
+      Locally indicable groups are left-orderable. Not opened by us.
+
+  - title: "A minimal, non-solvable group of homeomorphisms"
+    authors: [Collin Bleak]
+    year: 2009
+    type: paper
+    location: >-
+      Groups Geom. Dyn. 3 (2009), 1-37
+    relationship: background
+    note: >-
+      With the next entry: groups of piecewise linear maps of an interval that satisfy a law are soluble, as
+      Navas explains in the paper of 2014, page 4. Not opened by us.
+
+  - title: "On the girth of finitely generated groups"
+    authors: [Azer Akhmedov]
+    year: 2003
+    type: paper
+    location: >-
+      Lemma 2.1; J. Algebra 268 (2003), 198-208
+    relationship: background
+    note: >-
+      See the entry before. Not opened by us.
+
+  - title: "Girth alternative for subgroups of PL_o(I)"
+    authors: [Azer Akhmedov]
+    year: 2025
+    type: paper
+    id: https://arxiv.org/abs/1105.4908
+    location: >-
+      Corollary 1.3; Glasg. Math. J. 67 (2025), 1-10
+    relationship: background
+    note: >-
+      The same conclusion for piecewise linear maps, in another way; on arXiv since 2011. Known to us from
+      excerpts.
+
+  - title: "Group laws and free subgroups in topological groups"
+    authors: [Miklós Abért]
+    year: 2005
+    type: paper
+    id: https://arxiv.org/abs/math/0306364
+    location: >-
+      Theorem 1; Bull. London Math. Soc. 37 (2005)
+    relationship: background
+    note: >-
+      A criterion against laws for groups that act on a space. Known to us from excerpts.
+
+  - title: "Structure and regularity of group actions on one-manifolds"
+    authors: [Sang-hyun Kim, Thomas Koberda]
+    year: 2021
+    type: paper
+    id: https://arxiv.org/abs/2106.15532
+    location: >-
+      Theorem 3.6.25
+    relationship: background
+    note: >-
+      A criterion against laws for groups that act on the line. Known to us from excerpts.
+
+  - title: "On the metabelianity of the canonical quotient groups of orientation-preserving line homeomorphisms"
+    authors: [L. A. Beklaryan]
+    year: 2025
+    type: paper
+    location: >-
+      Sb. Math. 216 (2025), 1495-1527
+    relationship: background
+    note: >-
+      Criteria for groups on the line in terms of free subgroups, under additional hypotheses. Known to us
+      from excerpts.
+
+  - title: "When is a right orderable group locally indicable?"
+    authors: [Patrizia Longobardi, Mercede Maj, Akbar Rhemtulla]
+    year: 2000
+    type: paper
+    id: https://doi.org/10.1090/S0002-9939-99-05534-3
+    location: >-
+      Proc. Amer. Math. Soc. 128 (2000), 637-641
+    relationship: background
+    note: >-
+      Continues the paper of 1995 above. Known to us from its abstract.
+
+  - title: "Orderable groups satisfying an Engel condition"
+    authors: [Y. K. Kim, A. H. Rhemtulla]
+    year: 1993
+    type: paper
+    location: >-
+      Ordered algebraic structures (Conrad Conference 1991), Kluwer (1993), 73-80
+    relationship: background
+    note: >-
+      Engel groups with a lattice order or with an order invariant from both sides are nilpotent. The list
+      of 2009 takes Problem 2.8 from this paper. Known to us from its abstract.
+
+  - title: "Weak maximality condition and polycyclic groups"
+    authors: [Y. K. Kim, A. H. Rhemtulla]
+    year: 1995
+    type: paper
+    id: https://doi.org/10.1090/S0002-9939-1995-1285998-2
+    location: >-
+      Proc. Amer. Math. Soc. 123 (1995), 711-714
+    relationship: background
+    note: >-
+      Locally indicable n-Engel groups are nilpotent, as an excerpt of the paper says. Not used and not
+      opened by us.
+
+  - title: "Partially ordered groups"
+    authors: [A. M. W. Glass]
+    year: 1999
+    type: book
+    location: >-
+      Theorem 6.G; World Scientific (1999)
+    relationship: background
+    note: >-
+      The same for groups with a Conrad order, as cited by Navas and by Deroin, Navas and Rivas. Not used
+      and not opened by us.
+
 related_formalizations:
   - id: https://github.com/google-deepmind/formal-papers
     relationship: independent
@@ -249,7 +383,8 @@ fidelity:
     generated subgroup; the trivial subgroup, which has no homomorphism onto the integers, is left out here,
     as in the slides of 2009 (page 70 of the file). A law is a nontrivial element of a free group of finite
     rank, which is the same as a nonempty reduced word. The group may have any cardinality and live in any
-    universe.
+    universe. The n-Engel condition is stated with the commutator x⁻¹ y⁻¹ x y; with x y x⁻¹ y⁻¹, which Navas
+    uses, it is a law too, so the first theorem covers it, but this is not written in Lean.
 
 review:
   status: agent-reviewed
@@ -269,7 +404,7 @@ alignment:
     - source: M. Herzog, P. Longobardi and M. Maj, slides of 13 August 2009, page 70 of the file
       lean: LeftOrderableLaw.engel_result
       module: LeftOrderableLaw.Challenge
-      status: proof written, not yet compiled
+      status: proved
       note: >-
         The answer to the question is yes, for every fixed k. The slides define the Engel condition by
         repeated commutators; the commutator of x and y is taken here as x⁻¹ y⁻¹ x y.

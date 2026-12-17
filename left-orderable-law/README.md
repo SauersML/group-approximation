@@ -17,6 +17,8 @@ commutative groups.
 
 **Theorem 1.** Every left-orderable group that satisfies a law is locally indicable.
 
+It is enough that every finitely generated subgroup satisfies a law of its own.
+
 A left order by itself gives no homomorphism onto the integers: there are finitely generated left-orderable groups
 that are simple (Hyde and Lodha, 2019). The theorem says that one identity, whatever it is, already excludes this.
 Locally indicable groups are always left-orderable (Burns and Hale, 1972). So among groups with a law the two notions
@@ -28,13 +30,9 @@ Herzog, Longobardi and Maj asked this in 2009
 ([slides](https://mathshistory.st-andrews.ac.uk/Groups/2009/slides/longobardi-maj.pdf), page 70 of the file): "Is
 every RO k-Engel group locally indicable?" It follows from Theorem 1, because for a fixed `k` the `k`-Engel condition
 is a law. For `k ≤ 4` it was known (Longobardi and Maj, 1997), and for lattice-orderable groups for every `k` (N. Ya.
-Medvedev, 1988; page 62 of the file). A. H. Rhemtulla's Problem 2.8 in the [list of Bludov, Glass, Kopytov and
-Medvedev (2009)](https://arxiv.org/abs/0906.2621) asks for a Conrad right order on these groups. By Conrad and
-Brodskii this means the same.
-
-Are these groups even nilpotent? The slides, Problem 2.25 of the list and the book of Deroin, Navas and Rivas ask this
-too. The answer is yes, by Theorem 2 and a known theorem that is not formalized here: `k`-Engel groups with a Conrad
-right order are nilpotent (page 75 of the slides).
+Medvedev, 1988, page 62 of the file; Kim and Rhemtulla, 1993). A. H. Rhemtulla's Problem 2.8 in the [list of Bludov,
+Glass, Kopytov and Medvedev (2009)](https://arxiv.org/abs/0906.2621) asks for a Conrad right order on these groups. By
+Conrad and Brodskii this means the same.
 
 The proof in Lean does not assume any other theorem.
 
@@ -58,9 +56,9 @@ fixed points arbitrarily close to the top.
    not all of `K`, because the finitely many generators have no common fixed point near the top.
 4. **An order from both sides.** An element that is not quiet moves all points near the top up, or all of them down.
    This gives a total preorder on `K` that is invariant under multiplication from both sides.
-5. **The homomorphism.** For a suitable `f` count how many powers of `f` lie below `aⁿ`, and divide by `n`. The limit
-   is a homomorphism to the real numbers. Its image is finitely generated, so it is free abelian, and `K` maps onto
-   the integers.
+5. **The homomorphism.** For a suitable `f` let `m` be the largest exponent with `fᵐ ≤ aⁿ`, and divide `m` by `n`. For
+   growing `n` this has a limit, and the limit is a homomorphism to the real numbers. Its image is finitely generated,
+   so it is free abelian, and `K` maps onto the integers.
 
 A [paper of seven pages](https://github.com/SauersML/group-approximation/tree/main/papers/law-line) tells the same
 proof for actions on the line.
@@ -77,10 +75,13 @@ proof for actions on the line.
   proof of step 2 is a different one and works on every totally ordered set.
 * **The plan** that a law excludes long alternation, and the question whether this is enough, are in the book of
   Deroin, Navas and Rivas ([Groups, Orders, and Dynamics](https://arxiv.org/abs/1408.5805), Proposition 4.1.9 and
-  Question 3.2.20). Our rows are close to their resilient pairs but not the same, and we do not claim an answer to
-  that question.
-* **What we add** is to use step 2 with rows of bounded length, which a law excludes, and to look only at one end of
-  the chain.
+  Question 3.2.20). Our rows are close to their resilient pairs but not the same: a resilient pair prescribes in which
+  direction each element moves, a row does not. We do not claim an answer to that question.
+* **What we add.** Step 2 gives one element for finitely many intervals only. On the circle this is enough, because
+  the circle is compact; near the end of a line there are infinitely many. But a law already excludes a row of finite
+  length, so finitely many are enough again. We look only at one end of the chain, where the elements that are not
+  quiet give an order invariant from both sides. Both tools, the finite ping-pong and the one element, were in print;
+  we found nobody who had put them together.
 * **Classical:** the action of a left-ordered group on a chain, free groups of higher rank in the free group of rank
   two, and step 5 (O. Hölder, P. Conrad; the limit exists by M. Fekete's lemma).
 * **Known cases.** Left-orderable groups are locally indicable if they are amenable (Witte Morris, 2006) or have no
@@ -92,17 +93,12 @@ proof for actions on the line.
   it satisfies a law ([1985](https://doi.org/10.1090/S0002-9947-1985-0776402-7)), and that lattice-ordered groups with
   a law are normal-valued ([1976](https://doi.org/10.1090/S0002-9939-1976-0406902-0)), hence locally indicable. Every
   left-orderable group lies in groups of both kinds, but its law need not hold in them.
-* **Other criteria** against laws or for free subgroups are due to Abért ([2005](https://arxiv.org/abs/math/0306364)),
-  Kim and Koberda ([2021](https://arxiv.org/abs/2106.15532), Theorem 3.6.25) and Beklaryan (2025).
-* **Nilpotence of `k`-Engel groups:** Kim and Rhemtulla (1993) for lattice-ordered groups and for orders invariant
-  from both sides; for locally indicable groups Kim and Rhemtulla (1995) and Glass, *Partially ordered groups*,
-  Theorem 6.G. Navas noted in 2007 that a positive answer for laws gives local nilpotence.
 * **Lean 4 and Mathlib,** with the work of all their contributors.
 
 We opened both papers of Navas, the paper of Bleak, Kassabov and Matucci, the book of Deroin, Navas and Rivas, the
-slides and the problem list. The other works are cited from these texts, from abstracts and from excerpts. The papers
-of Holland and the book of Kopytov and Medvedev, *Right-ordered groups* (1996), were closed to us. We claim no
-approval by anybody cited here.
+slides and the problem list. The other works are cited from these texts, from abstracts and from excerpts.
+`formalization.yaml` has the details and some more criteria against laws. The papers of Holland and the book of
+Kopytov and Medvedev, *Right-ordered groups* (1996), were closed to us. We claim no approval by anybody cited here.
 
 ## Theorems that others can use
 
@@ -123,6 +119,11 @@ is left out, as in the slides of 2009. Linnell's larger question, whether all le
 non-abelian free subgroups are locally indicable, is not answered: such a group need not satisfy a law. Thompson's
 group `F` is an example (Navas, 2014, page 12). The theorems give homomorphisms onto the integers and say nothing
 about solubility.
+
+That right-orderable `k`-Engel groups are even nilpotent, which the slides, Problem 2.25 of the list and the book of
+Deroin, Navas and Rivas ask, follows from Theorem 2 and a known theorem that is not formalized here: `k`-Engel groups
+with a Conrad right order are nilpotent (page 75 of the slides; Kim and Rhemtulla, 1995; Glass, *Partially ordered
+groups*, Theorem 6.G). Navas noted in 2007 that a positive answer for laws has such a consequence.
 
 ## How it was made
 

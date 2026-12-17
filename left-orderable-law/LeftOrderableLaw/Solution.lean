@@ -49,7 +49,7 @@ theorem main_result {G : Type*} [Group G] (hG : LeftOrderable G) (hw : Satisfies
     (hw.subgroup H).hasShortRelations
 
 /-- **Every right-orderable `n`-Engel group is locally indicable.**  This answers a question of
-Herzog, Longobardi and Maj (2009). -/
+Herzog, Longobardi and Maj (2009), which is equivalent to one of Rhemtulla. -/
 theorem engel_result {G : Type*} [Group G] (hG : RightOrderable G) (n : ℕ) (h : IsEngel n G) :
     LocallyIndicable G :=
   main_result hG.leftOrderable h.satisfiesLaw
