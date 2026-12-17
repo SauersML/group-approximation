@@ -69,10 +69,8 @@ theorem cellTail_of_ne {i : Fin (n + 2)} (h : i ≠ 0) : cellTail i = [false, fa
 
 theorem length_cellTail (i : Fin (n + 2)) : (cellTail i).length = 2 := by
   by_cases h : i = 0
-  · rw [h, cellTail_zero]
-    rfl
-  · rw [cellTail_of_ne h]
-    rfl
+  · exact congrArg List.length ((congrArg cellTail h).trans cellTail_zero)
+  · exact congrArg List.length (cellTail_of_ne h)
 
 /-- The address of the cell. -/
 abbrev cell : Address (n + 2) := first [false] ++ cellTail
@@ -83,8 +81,8 @@ theorem halfGen_cell (s : Switch n) :
     ReplacesPrefixes (halfGen s).1 cell cell ∨ ∃ a : Address (n + 2),
       ReplacesPrefixes (halfGen s).1 cell (first [false] ++ a) ∧
         Disjoint (brick cell) (brick (first [false] ++ a)) := by
-  rcases exch_small (c := cellTail) (fun i ↦ (s.2.1 i).trans (length_cellTail i).ge)
-    (fun i ↦ (s.2.2 i).trans (length_cellTail i).ge) with h | ⟨a, h, hd⟩
+  rcases exch_small (p := s.1.1) (a := s.1.2) (c := cellTail)
+    (fun i ↦ (s.2.1 i).trans (length_cellTail i).ge) (fun i ↦ (s.2.2 i).trans (length_cellTail i).ge) with h | ⟨a, h, hd⟩
   · exact Or.inl (h.inside (first [false]))
   · exact Or.inr ⟨a, h.inside (first [false]), (disjoint_append_iff (first [false])).2 hd⟩
 

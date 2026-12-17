@@ -235,10 +235,16 @@ theorem withExtra_mul_self (o : Option (Switch n)) :
 /-- **The generators of one half and the extra exchange generate `nV`.** -/
 theorem exists_wordLE_withExtra (h : brinV (n + 2)) :
     ∃ k, WordLE (withExtra extraSwitch (halfGen (n := n))) k h := by
-  refine exists_wordLE_of_involutions withExtra_mul_self (eq_top_of_exch (exch_mem_of_half (fun h ↦ ?_) ?_)) h
-  · obtain ⟨k, hk⟩ := exists_wordLE_halfGen h
-    exact hk.mem fun s ↦ Subgroup.subset_closure ⟨some s, rfl⟩
-  · exact Subgroup.subset_closure ⟨none, rfl⟩
+  have hgen : ∀ o : Option (Switch n), withExtra extraSwitch halfGen o ∈
+      Subgroup.closure (Set.range (withExtra extraSwitch (halfGen (n := n)))) :=
+    fun o ↦ Subgroup.subset_closure (Set.mem_range_self o)
+  have hhalf : ∀ g : brinV (n + 2), inside (first [false]) g ∈
+      Subgroup.closure (Set.range (withExtra extraSwitch (halfGen (n := n)))) := by
+    intro g
+    obtain ⟨k, hk⟩ := exists_wordLE_halfGen g
+    exact WordLE.mem (fun s ↦ hgen (some s)) hk
+  exact exists_wordLE_of_involutions withExtra_mul_self
+    (eq_top_of_exch (exch_mem_of_half hhalf (hgen none))) h
 
 end
 

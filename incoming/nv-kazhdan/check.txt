@@ -1,4 +1,4 @@
-# nv-kazhdan, 2026-12-16 18:31: nV has (T): second round
+# nv-kazhdan, 2026-12-16 19:04: nV has (T): third round
 GroupApproximation.BrinKazhdan.Local GroupApproximation.BrinKazhdan.exists_local_contraction
 GroupApproximation.BrinKazhdan.Spread GroupApproximation.BrinKazhdan.exists_invariant_near
 GroupApproximation.BrinKazhdan.Brick GroupApproximation.BrinKazhdan.exists_depth
