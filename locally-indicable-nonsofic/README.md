@@ -92,16 +92,15 @@ to be sofic. We claim no approval by anybody cited here.
   ([2610.03424](https://arxiv.org/abs/2610.03424)) contain infinite groups with property (T). Those of N. Mghirbi and S. Douglas
   ([2611.04599](https://arxiv.org/abs/2611.04599)) and of W. Lee and A. Miasnikov ([2612.02155](https://arxiv.org/abs/2612.02155)) have
   a group ring with zero divisors. In those of K. Ersoy ([2610.42140](https://arxiv.org/abs/2610.42140)) all proper subgroups are cyclic.
-* *Open.* This is so for two hyperbolic groups: OpenAI's group that is not residually finite (manuscript of 23 September
-  2026; not sofic by [Douglas and Mghirbi](https://github.com/Apsiape/hyperbolic-group-not-sofic), version 1.0.0 of 7 October 2026),
-  and the group of Theorem A of [Sandhu and Thom](https://arxiv.org/abs/2610.24836) (17 October
-  2026). For OpenAI's group Douglas and Mghirbi call the question open (version 1.2.1, page 14, and Question (3) on page 15). They also
-  show in Section 6.3 that a positive answer would refute a conjecture of A. Jaikin-Zapirain, that every locally indicable group is
-  "Hughes-free embeddable" (stated so by S. P. Fisher, G. Gardam and P. Sánchez-Peralta,
-  [arXiv:2611.34571](https://arxiv.org/abs/2611.34571)). Sandhu and Thom do not discuss the question.
-  If one of the two groups is locally indicable, then it is a locally indicable group that is not sofic, and it was there before
-  ours. This package would then only add an example with a complete proof in Lean. It is not known to us whether these two groups are
-  hyperlinear, so "not hyperlinear" would not follow.
+* *Open.* This is so for OpenAI's torsion-free hyperbolic group that is not residually finite (manuscript of 23 September 2026). It is
+  not sofic, by [Douglas and Mghirbi](https://github.com/Apsiape/hyperbolic-group-not-sofic) (version 1.0.0 of 7 October 2026). We do
+  not know whether it is locally indicable, and Douglas and Mghirbi call the question open (version 1.2.1, page 14, and Question (3) on
+  page 15). They also show in Section 6.3 that a positive answer would refute a conjecture of A. Jaikin-Zapirain, that every locally
+  indicable group is "Hughes-free embeddable" (stated so by S. P. Fisher, G. Gardam and P. Sánchez-Peralta,
+  [arXiv:2611.34571](https://arxiv.org/abs/2611.34571)).
+  If the group is locally indicable, then it is a locally indicable group that is not sofic, and it was there before ours. This
+  package would then only add an example with a complete proof in Lean. It is not known to us whether the group is hyperlinear, so
+  "not hyperlinear" would not follow.
 
 ## What can be reused
 
