@@ -17,7 +17,6 @@ times the difference after any given short word (`strong_gap`).
 set_option autoImplicit false
 
 open Finset Matrix
-open scoped Nat
 
 namespace GroupApproximation.Growth.Window
 
@@ -152,7 +151,7 @@ theorem flipGen_add (m : ℕ) :
 
 /-- The exponential series of a matrix, applied to a vector. -/
 theorem hasSum_exp_mulVec (A : Matrix (Steps m) (Steps m) ℝ) (φ : Steps m → ℝ) (s : Steps m) :
-    HasSum (fun n : ℕ ↦ (n ! : ℝ)⁻¹ * (A ^ n *ᵥ φ) s) ((NormedSpace.exp A *ᵥ φ) s) := by
+    HasSum (fun n : ℕ ↦ (n.factorial : ℝ)⁻¹ * (A ^ n *ᵥ φ) s) ((NormedSpace.exp A *ᵥ φ) s) := by
   letI : NormedRing (Matrix (Steps m) (Steps m) ℝ) := Matrix.linftyOpNormedRing
   letI : NormedAlgebra ℝ (Matrix (Steps m) (Steps m) ℝ) := Matrix.linftyOpNormedAlgebra
   haveI : CompleteSpace (Matrix (Steps m) (Steps m) ℝ) := FiniteDimensional.complete ℝ _
@@ -162,17 +161,17 @@ theorem hasSum_exp_mulVec (A : Matrix (Steps m) (Steps m) ℝ) (φ : Steps m →
       map_smul' := fun c M ↦ by rw [Matrix.smul_mulVec]; rfl }
   have h := (LinearMap.toContinuousLinearMap entry).hasSum
     (NormedSpace.exp_series_hasSum_exp' (𝕂 := ℝ) A)
-  have e : (fun n : ℕ ↦ (n ! : ℝ)⁻¹ * (A ^ n *ᵥ φ) s) =
-      fun n : ℕ ↦ (LinearMap.toContinuousLinearMap entry) ((n ! : ℝ)⁻¹ • A ^ n) := by
+  have e : (fun n : ℕ ↦ (n.factorial : ℝ)⁻¹ * (A ^ n *ᵥ φ) s) =
+      fun n : ℕ ↦ (LinearMap.toContinuousLinearMap entry) ((n.factorial : ℝ)⁻¹ • A ^ n) := by
     funext n
-    change (n ! : ℝ)⁻¹ * (A ^ n *ᵥ φ) s = (((n ! : ℝ)⁻¹ • A ^ n) *ᵥ φ) s
+    change (n.factorial : ℝ)⁻¹ * (A ^ n *ᵥ φ) s = (((n.factorial : ℝ)⁻¹ • A ^ n) *ᵥ φ) s
     rw [Matrix.smul_mulVec]
     rfl
   rw [e]
   exact h
 
 /-- The exponential series of a number. -/
-theorem hasSum_exp_real (c : ℝ) : HasSum (fun n : ℕ ↦ (n ! : ℝ)⁻¹ * c ^ n) (Real.exp c) := by
+theorem hasSum_exp_real (c : ℝ) : HasSum (fun n : ℕ ↦ (n.factorial : ℝ)⁻¹ * c ^ n) (Real.exp c) := by
   rw [Real.exp_eq_exp_ℝ]
   exact NormedSpace.exp_series_hasSum_exp' (𝕂 := ℝ) c
 
@@ -180,8 +179,8 @@ theorem exp_smul_one_mulVec (c : ℝ) (φ : Steps m → ℝ) :
     NormedSpace.exp (c • (1 : Matrix (Steps m) (Steps m) ℝ)) *ᵥ φ = Real.exp c • φ := by
   funext s
   refine (hasSum_exp_mulVec (c • (1 : Matrix (Steps m) (Steps m) ℝ)) φ s).unique ?_
-  have e : (fun n : ℕ ↦ (n ! : ℝ)⁻¹ * ((c • (1 : Matrix (Steps m) (Steps m) ℝ)) ^ n *ᵥ φ) s) =
-      fun n : ℕ ↦ (n ! : ℝ)⁻¹ * c ^ n * φ s := by
+  have e : (fun n : ℕ ↦ (n.factorial : ℝ)⁻¹ * ((c • (1 : Matrix (Steps m) (Steps m) ℝ)) ^ n *ᵥ φ) s) =
+      fun n : ℕ ↦ (n.factorial : ℝ)⁻¹ * c ^ n * φ s := by
     funext n
     rw [smul_pow, one_pow, Matrix.smul_mulVec, Matrix.one_mulVec, Pi.smul_apply, smul_eq_mul,
       mul_assoc]
@@ -191,7 +190,7 @@ theorem exp_smul_one_mulVec (c : ℝ) (φ : Steps m → ℝ) :
 /-- **The strong move is a mixture of words of rings**: the number of rings has the law of Poisson
 with mean `2 m`, and given their number all words are equally likely. -/
 theorem hasSum_strong (φ : Steps m → ℝ) (s : Steps m) :
-    HasSum (fun n : ℕ ↦ Real.exp (-(2 * m)) * ((n ! : ℝ)⁻¹ * rings^[n] φ s))
+    HasSum (fun n : ℕ ↦ Real.exp (-(2 * m)) * ((n.factorial : ℝ)⁻¹ * rings^[n] φ s))
       ((strong m *ᵥ φ) s) := by
   have h1 : flipGen m = (-(2 * m : ℝ)) • (1 : Matrix (Steps m) (Steps m) ℝ) + ringMat m := by
     rw [← flipGen_add, neg_smul]
@@ -202,8 +201,8 @@ theorem hasSum_strong (φ : Steps m → ℝ) (s : Steps m) :
     rw [strong, h1, Matrix.exp_add_of_commute _ _ h2, ← Matrix.mulVec_mulVec, exp_smul_one_mulVec]
   rw [h3, Pi.smul_apply, smul_eq_mul]
   have h4 := hasSum_exp_mulVec (ringMat m) φ s
-  have e : (fun n : ℕ ↦ (n ! : ℝ)⁻¹ * (ringMat m ^ n *ᵥ φ) s) =
-      fun n : ℕ ↦ (n ! : ℝ)⁻¹ * rings^[n] φ s := by
+  have e : (fun n : ℕ ↦ (n.factorial : ℝ)⁻¹ * (ringMat m ^ n *ᵥ φ) s) =
+      fun n : ℕ ↦ (n.factorial : ℝ)⁻¹ * rings^[n] φ s := by
     funext n
     rw [ringMat_pow_mulVec]
   rw [e] at h4
@@ -213,7 +212,7 @@ theorem hasSum_strong (φ : Steps m → ℝ) (s : Steps m) :
 
 /-- The constant that belongs to words of length at most `L`. -/
 noncomputable def gapConst (m L : ℕ) : ℝ :=
-  Real.exp (-(2 * m)) * (L ! : ℝ)⁻¹
+  Real.exp (-(2 * m)) * (L.factorial : ℝ)⁻¹
 
 theorem gapConst_pos (m L : ℕ) : 0 < gapConst m L :=
   mul_pos (Real.exp_pos _) (inv_pos.2 (Nat.cast_pos.2 (Nat.factorial_pos L)))
@@ -231,16 +230,16 @@ short word of rings. -/
 theorem strong_gap {L : ℕ} {a b : ℤ} {s t : Steps m} {φ ψ : Steps m → ℝ} (h : Below a s b t)
     (hd : Dominated a s b t φ ψ) {w : List (Fin m × Bool)} (hw : w.length ≤ L) :
     gapConst m L * (ψ (run w t) - φ (run w s)) ≤ (strong m *ᵥ ψ) t - (strong m *ᵥ φ) s := by
-  have hs : HasSum (fun n : ℕ ↦ Real.exp (-(2 * m)) * ((n ! : ℝ)⁻¹ * rings^[n] ψ t) -
-      Real.exp (-(2 * m)) * ((n ! : ℝ)⁻¹ * rings^[n] φ s))
+  have hs : HasSum (fun n : ℕ ↦ Real.exp (-(2 * m)) * ((n.factorial : ℝ)⁻¹ * rings^[n] ψ t) -
+      Real.exp (-(2 * m)) * ((n.factorial : ℝ)⁻¹ * rings^[n] φ s))
       ((strong m *ᵥ ψ) t - (strong m *ᵥ φ) s) :=
     (hasSum_strong ψ t).sub (hasSum_strong φ s)
-  have hterm : ∀ n : ℕ, Real.exp (-(2 * m)) * ((n ! : ℝ)⁻¹ * rings^[n] ψ t) -
-      Real.exp (-(2 * m)) * ((n ! : ℝ)⁻¹ * rings^[n] φ s) =
-      Real.exp (-(2 * m)) * (n ! : ℝ)⁻¹ * (rings^[n] ψ t - rings^[n] φ s) := fun n ↦ by ring
-  have h0 : ∀ n : ℕ, 0 ≤ Real.exp (-(2 * m)) * (n ! : ℝ)⁻¹ :=
+  have hterm : ∀ n : ℕ, Real.exp (-(2 * m)) * ((n.factorial : ℝ)⁻¹ * rings^[n] ψ t) -
+      Real.exp (-(2 * m)) * ((n.factorial : ℝ)⁻¹ * rings^[n] φ s) =
+      Real.exp (-(2 * m)) * (n.factorial : ℝ)⁻¹ * (rings^[n] ψ t - rings^[n] φ s) := fun n ↦ by ring
+  have h0 : ∀ n : ℕ, 0 ≤ Real.exp (-(2 * m)) * (n.factorial : ℝ)⁻¹ :=
     fun n ↦ mul_nonneg (Real.exp_pos _).le (inv_nonneg.2 (Nat.cast_nonneg _))
-  have h1 : Real.exp (-(2 * m)) * (w.length ! : ℝ)⁻¹ *
+  have h1 : Real.exp (-(2 * m)) * (w.length.factorial : ℝ)⁻¹ *
       (rings^[w.length] ψ t - rings^[w.length] φ s) ≤ (strong m *ᵥ ψ) t - (strong m *ᵥ φ) s :=
     (hterm w.length).symm.trans_le (le_hasSum hs w.length fun n _ ↦
       (mul_nonneg (h0 n) (sub_nonneg.2 (rings_iterate_le n h hd))).trans_eq (hterm n).symm)
@@ -248,7 +247,7 @@ theorem strong_gap {L : ℕ} {a b : ℤ} {s t : Steps m} {φ ψ : Steps m → �
   have h2 := rings_iterate_gap w h hd
   have h3 : 0 ≤ ψ (run w t) - φ (run w s) := by
     refine sub_nonneg.2 (hd _ _ (sameEnds_run w s) (sameEnds_run w t) (below_run h w))
-  have h4 : (L ! : ℝ)⁻¹ ≤ (w.length ! : ℝ)⁻¹ :=
+  have h4 : (L.factorial : ℝ)⁻¹ ≤ (w.length.factorial : ℝ)⁻¹ :=
     inv_anti₀ (Nat.cast_pos.2 (Nat.factorial_pos _)) (Nat.cast_le.2 (Nat.factorial_le hw))
   refine mul_le_mul ?_ h2 h3 (h0 _)
   exact mul_le_mul_of_nonneg_left h4 (Real.exp_pos _).le
@@ -257,8 +256,8 @@ theorem strong_gap {L : ℕ} {a b : ℤ} {s t : Steps m} {φ ψ : Steps m → �
 
 theorem strong_mulVec_const (c : ℝ) (s : Steps m) : (strong m *ᵥ fun _ ↦ c) s = c := by
   refine (hasSum_strong (fun _ ↦ c) s).unique ?_
-  have e : (fun n : ℕ ↦ Real.exp (-(2 * m)) * ((n ! : ℝ)⁻¹ * rings^[n] (fun _ : Steps m ↦ c) s)) =
-      fun n : ℕ ↦ Real.exp (-(2 * m)) * ((n ! : ℝ)⁻¹ * (2 * m : ℝ) ^ n) * c := by
+  have e : (fun n : ℕ ↦ Real.exp (-(2 * m)) * ((n.factorial : ℝ)⁻¹ * rings^[n] (fun _ : Steps m ↦ c) s)) =
+      fun n : ℕ ↦ Real.exp (-(2 * m)) * ((n.factorial : ℝ)⁻¹ * (2 * m : ℝ) ^ n) * c := by
     funext n
     rw [rings_iterate_const]
     ring

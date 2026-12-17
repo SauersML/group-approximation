@@ -318,16 +318,19 @@ theorem eHighArtinHasse_theta_act (act : Q → M → M)
 #audit_axioms GroupApproximation.BooneHigman.Metabelian.Coprimary.eHighArtinHasse_theta_act
 
 /-- The pieces put together, for a commutative subalgebra `B` of an arbitrary finite-dimensional
-algebra `A`.  Because `A` is arbitrary, Lean has no endomorphisms to unfold here. -/
+algebra `A`.  Because `A` is arbitrary, Lean has no endomorphisms to unfold here.  Commutativity
+comes last, so that `θ` and `σ` are stated with the ring structure every subalgebra has. -/
 theorem eHighArtinHasse_pack {A : Type} [Ring A] [Algebra L A] [FiniteDimensional L A]
-    (act : Q → M → M) (B : Subalgebra L A) [IsMulCommutative B]
+    (act : Q → M → M) (B : Subalgebra L A)
     (θ : Multiplicative M →* B) (σ : Q →* (B ≃ₐ[L] B)) (hθ : Function.Injective θ)
     (hσ : ∀ (q : Q) (m : M),
-      θ (Multiplicative.ofAdd (act q m)) = σ q (θ (Multiplicative.ofAdd m))) :
+      θ (Multiplicative.ofAdd (act q m)) = σ q (θ (Multiplicative.ofAdd m)))
+    (hB : IsMulCommutative B) :
     ∃ (B : Type) (_ : CommRing B) (_ : Algebra L B), Module.Finite L B ∧
       ∃ (θ : Multiplicative M →* B) (σ : Q →* (B ≃ₐ[L] B)), Function.Injective θ ∧
         ∀ (q : Q) (m : M),
           θ (Multiplicative.ofAdd (act q m)) = σ q (θ (Multiplicative.ofAdd m)) :=
+  haveI := hB
   ⟨B, inferInstance, Subalgebra.algebra B, inferInstance, θ, σ, hθ, hσ⟩
 
 #audit_axioms GroupApproximation.BooneHigman.Metabelian.Coprimary.eHighArtinHasse_pack
@@ -347,14 +350,13 @@ theorem eHighArtinHasse_exists_units_of_polyFun (act : Q → M → M)
       ∃ (θ : Multiplicative M →* B) (σ : Q →* (B ≃ₐ[L] B)), Function.Injective θ ∧
         ∀ (q : Q) (m : M),
           θ (Multiplicative.ofAdd (act q m)) = σ q (θ (Multiplicative.ofAdd m)) := by
-  haveI : IsMulCommutative (eHighArtinHasse_alg V htrans) :=
-    Algebra.isMulCommutative_adjoin L (by
-      rintro _ ⟨a, rfl⟩ _ ⟨b, rfl⟩
-      rw [← map_mul, ← map_mul, mul_comm a b])
-  exact eHighArtinHasse_pack act (eHighArtinHasse_alg V htrans) (eHighArtinHasse_theta V htrans)
+  refine eHighArtinHasse_pack act (eHighArtinHasse_alg V htrans) (eHighArtinHasse_theta V htrans)
     (eHighArtinHasse_sigma act hadd hmul hone V htrans hact)
     (eHighArtinHasse_theta_injective V htrans hsep)
     (eHighArtinHasse_theta_act act hadd hmul hone V htrans hact)
+    (Algebra.isMulCommutative_adjoin L ?_)
+  rintro _ ⟨a, rfl⟩ _ ⟨b, rfl⟩
+  rw [← map_mul, ← map_mul, mul_comm a b]
 
 #audit_axioms GroupApproximation.BooneHigman.Metabelian.Coprimary.eHighArtinHasse_exists_units_of_polyFun
 

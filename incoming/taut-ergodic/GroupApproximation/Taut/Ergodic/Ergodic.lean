@@ -17,14 +17,16 @@ set_option autoImplicit false
 open Filter MeasureTheory Set
 open scoped ENNReal Topology symmDiff
 
-namespace GroupApproximation.Taut
+namespace GroupApproximation.Taut.Ergodic
 
 /-- If membership in `S` is the same at almost all pairs of points, then `S` is null or has a null
 complement. -/
 theorem null_or_null_compl {Z : Type*} [MeasurableSpace Z] {ρ : Measure Z} [SFinite ρ] {S : Set Z}
     (h : ∀ᵐ z ∂ρ.prod ρ, z.1 ∈ S ↔ z.2 ∈ S) : ρ S = 0 ∨ ρ Sᶜ = 0 := by
+  have h0 : ρ.prod ρ {z : Z × Z | ¬(z.1 ∈ S ↔ z.2 ∈ S)} = 0 :=
+    (ae_iff (p := fun z : Z × Z ↦ (z.1 ∈ S ↔ z.2 ∈ S))).1 h
   have h1 : ρ.prod ρ (S ×ˢ Sᶜ) = 0 :=
-    measure_mono_null (fun z hz hz' ↦ hz.2 (hz'.1 hz.1)) (ae_iff.1 h)
+    measure_mono_null (fun z hz (hz' : z.1 ∈ S ↔ z.2 ∈ S) ↦ hz.2 (hz'.1 hz.1)) h0
   rw [Measure.prod_prod] at h1
   exact mul_eq_zero.1 h1
 
@@ -79,6 +81,7 @@ variable {G B Ω Λ : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup 
   {μ : Measure G} [μ.IsHaarMeasure] [μ.IsMulRightInvariant] {m : Measure Ω} [SFinite m]
   [SMulInvariantMeasure Λ Ω m] {F : Set (G × Ω)}
 
+omit [T2Space B] [SecondCountableTopology B] in
 /-- The main step: membership in `E` depends on neither of the two boundary points. -/
 theorem ae_mem_iff_of_invariant (N : NorthSouth G B) (hF : IsFundamentalDomain Λ F (μ.prod m))
     (hfin : μ.prod m F ≠ ∞) {E : Set (Ω × B × B)} (hE : MeasurableSet E)
@@ -237,4 +240,4 @@ theorem ergodicityStatement : ErgodicityStatement := by
   rw [Measure.prod_prod]
   exact ENNReal.mul_ne_top hDfin hYfin
 
-end GroupApproximation.Taut
+end GroupApproximation.Taut.Ergodic

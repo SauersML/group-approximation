@@ -18,7 +18,6 @@ contains the product of the largest differences of `F` and of `G`.
 set_option autoImplicit false
 
 open Finset Matrix
-open scoped Nat
 
 namespace GroupApproximation.Growth.Window
 
@@ -243,25 +242,25 @@ theorem loss_nonneg {o : Steps m} {F G : Steps m → ℝ} (hF : IncreasingOn o F
 
 /-- The loss of the strong move is a mixture. -/
 theorem hasSum_loss (o : Steps m) (F G : Steps m → ℝ) :
-    HasSum (fun n : ℕ ↦ Real.exp (-(2 * m)) * (n ! : ℝ)⁻¹ * loss o F G n)
+    HasSum (fun n : ℕ ↦ Real.exp (-(2 * m)) * (n.factorial : ℝ)⁻¹ * loss o F G n)
       (∑ s with SameEnds o s, F s * (G s - (strong m *ᵥ G) s)) := by
-  have h1 : ∀ s, HasSum (fun n : ℕ ↦ Real.exp (-(2 * m)) * (n ! : ℝ)⁻¹ *
+  have h1 : ∀ s, HasSum (fun n : ℕ ↦ Real.exp (-(2 * m)) * (n.factorial : ℝ)⁻¹ *
       (F s * ((2 * m : ℝ) ^ n * G s - rings^[n] G s))) (F s * (G s - (strong m *ᵥ G) s)) := by
     intro s
     have h2 := ((hasSum_exp_real (2 * m)).mul_left (Real.exp (-(2 * m)))).mul_right (G s)
     rw [← Real.exp_add, neg_add_cancel, Real.exp_zero, one_mul] at h2
     have h3 := (h2.sub (hasSum_strong G s)).mul_left (F s)
-    have e : (fun n : ℕ ↦ Real.exp (-(2 * m)) * (n ! : ℝ)⁻¹ *
+    have e : (fun n : ℕ ↦ Real.exp (-(2 * m)) * (n.factorial : ℝ)⁻¹ *
         (F s * ((2 * m : ℝ) ^ n * G s - rings^[n] G s))) = fun n : ℕ ↦
-        F s * (Real.exp (-(2 * m)) * ((n ! : ℝ)⁻¹ * (2 * m : ℝ) ^ n) * G s -
-          Real.exp (-(2 * m)) * ((n ! : ℝ)⁻¹ * rings^[n] G s)) := by
+        F s * (Real.exp (-(2 * m)) * ((n.factorial : ℝ)⁻¹ * (2 * m : ℝ) ^ n) * G s -
+          Real.exp (-(2 * m)) * ((n.factorial : ℝ)⁻¹ * rings^[n] G s)) := by
       funext n
       ring
     rw [e]
     exact h3
   have h4 := hasSum_sum fun s (_ : s ∈ univ.filter fun s : Steps m ↦ SameEnds o s) ↦ h1 s
-  have e : (fun n : ℕ ↦ Real.exp (-(2 * m)) * (n ! : ℝ)⁻¹ * loss o F G n) = fun n : ℕ ↦
-      ∑ s with SameEnds o s, Real.exp (-(2 * m)) * (n ! : ℝ)⁻¹ *
+  have e : (fun n : ℕ ↦ Real.exp (-(2 * m)) * (n.factorial : ℝ)⁻¹ * loss o F G n) = fun n : ℕ ↦
+      ∑ s with SameEnds o s, Real.exp (-(2 * m)) * (n.factorial : ℝ)⁻¹ *
         (F s * ((2 * m : ℝ) ^ n * G s - rings^[n] G s)) := by
     funext n
     rw [loss, Finset.mul_sum]
@@ -313,11 +312,11 @@ theorem flips_le_loss {L : ℕ} (hL : WordBound m L) {o : Steps m} {F G : Steps 
       mul_nonneg (by positivity) (loss_nonneg hF hG _)
     rw [loss_succ]
     linarith
-  have h9 : ∀ n : ℕ, 0 ≤ Real.exp (-(2 * m)) * (n ! : ℝ)⁻¹ :=
+  have h9 : ∀ n : ℕ, 0 ≤ Real.exp (-(2 * m)) * (n.factorial : ℝ)⁻¹ :=
     fun n ↦ mul_nonneg (Real.exp_pos _).le (inv_nonneg.2 (Nat.cast_nonneg _))
   refine le_trans ?_ (le_hasSum (hasSum_loss o F G) (u.length + 1) fun n _ ↦
     mul_nonneg (h9 n) (loss_nonneg hF hG n))
-  have h10 : ((L + 1)! : ℝ)⁻¹ ≤ ((u.length + 1)! : ℝ)⁻¹ :=
+  have h10 : ((L + 1).factorial : ℝ)⁻¹ ≤ ((u.length + 1).factorial : ℝ)⁻¹ :=
     inv_anti₀ (Nat.cast_pos.2 (Nat.factorial_pos _))
       (Nat.cast_le.2 (Nat.factorial_le (Nat.succ_le_succ h1)))
   refine mul_le_mul ?_ h6 (mul_nonneg (by norm_num) (mul_nonneg hF0 hG0)) (h9 _)

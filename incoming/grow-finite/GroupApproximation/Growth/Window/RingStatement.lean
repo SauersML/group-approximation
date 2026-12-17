@@ -25,10 +25,16 @@ The constants depend on `m` and `V` only, not on the size of the ring, the times
 
 These are steps towards the Kardar-Parisi-Zhang limit for exclusion processes of finite range with
 drift.  That theorem was stated by J. Quastel and S. Sarkar, *Convergence of exclusion processes and
-the KPZ equation to the KPZ fixed point* (this part was withdrawn in May 2025), and a proof was
-announced by Lingfu Zhang in November 2026.  It is neither stated nor proved here.  For moves at one
-site, that order gives a reversible move a sign is in T. Seppäläinen and S. Sethuraman (2001),
-Lemma 4.3.
+the KPZ equation to the KPZ fixed point* (this part was withdrawn in May 2025).
+
+According to Lingfu Zhang's account in a public project history (`HISTORY.md` in
+`nitromannitol/KPZ-universality-history`, added on 15 December 2026), Zongrui Yang sent a draft on 4
+November that aimed to repair the comparison, a 61-page note is dated 16 November, and Zhang had the
+fixed-time theorem formalized in Lean by 13 December, assuming the convergence of TASEP.  We found none
+of these texts in public, so we could not compare.  The theorem is neither stated nor proved here.
+
+For moves at one site, that order gives a reversible move a sign is in T. Seppäläinen and
+S. Sethuraman (2001), Lemma 4.3.
 -/
 
 set_option autoImplicit false

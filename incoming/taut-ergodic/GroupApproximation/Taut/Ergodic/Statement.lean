@@ -35,7 +35,7 @@ set_option autoImplicit false
 open Filter MeasureTheory ProbabilityTheory Set
 open scoped ENNReal Topology
 
-namespace GroupApproximation.Taut
+namespace GroupApproximation.Taut.Ergodic
 
 /-- Two groups act on `(Ω, m)`.  The space is *ergodic* for both together: an invariant measurable
 set is null or has a null complement. -/
@@ -141,4 +141,4 @@ def NoInvariantProbabilityStatement : Prop :=
     (μ : Measure G) [μ.IsHaarMeasure] (D : Set G) (_ : NorthSouth G B),
     IsFundamentalDomain Γ₁ D μ → μ D ≠ ∞ → Boundary.NoInvariantProbability Γ₁ B
 
-end GroupApproximation.Taut
+end GroupApproximation.Taut.Ergodic

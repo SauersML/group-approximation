@@ -78,7 +78,7 @@ def clocksAt (m : ℕ) : ℕ :=
 
 /-- The clocks of a box that can change the height at `x`.  The clocks at the ends are always among
 them. -/
-def clocksNear (N m : ℕ) (x : ℤ) : Finset (BoxClock N m) :=
+noncomputable def clocksNear (N m : ℕ) (x : ℤ) : Finset (BoxClock N m) :=
   (({y : Inner N | (y : ℤ) = x} : Finset (Inner N)).disjSum
     ({y : Inner N | (y : ℤ) = x} : Finset (Inner N))).disjSum
   ((univ : Finset (Bool ⊕ Bool)).disjSum

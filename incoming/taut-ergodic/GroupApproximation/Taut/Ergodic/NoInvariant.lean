@@ -15,7 +15,7 @@ set_option autoImplicit false
 open Filter MeasureTheory Set
 open scoped ENNReal Topology
 
-namespace GroupApproximation.Taut
+namespace GroupApproximation.Taut.Ergodic
 
 section Whole
 
@@ -23,6 +23,8 @@ variable {G B : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [TopologicalSpace B] [TopologicalSpace.MetrizableSpace B] [MeasurableSpace B] [BorelSpace B]
   [MulAction G B] [ContinuousSMul G B]
 
+omit [IsTopologicalGroup G] [TopologicalSpace.MetrizableSpace B] [MeasurableSpace B]
+  [BorelSpace B] in
 theorem NorthSouth.tendsto_pow_smul (N : NorthSouth G B) {b : B} (hb : b ≠ N.q) :
     Tendsto (fun n : ℕ ↦ N.a ^ n • b) atTop (𝓝 N.p) := by
   obtain ⟨u, -, hup, hu⟩ := N.exists_fix_q b hb
@@ -131,4 +133,4 @@ theorem noInvariantProbabilityStatement : NoInvariantProbabilityStatement := by
   have := measurableConstSMul_of_tower G Γ₁
   exact hD.measure_ne_zero (NeZero.ne μ) h0
 
-end GroupApproximation.Taut
+end GroupApproximation.Taut.Ergodic

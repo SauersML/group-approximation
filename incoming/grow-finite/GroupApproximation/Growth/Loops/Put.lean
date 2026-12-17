@@ -1,6 +1,5 @@
 import GroupApproximation.Growth.Loops.Balance
 import Mathlib.Tactic.Ring
-import Mathlib.Tactic.NormNum
 
 /-!
 # A jump inside a window is an exchange of two steps
@@ -206,7 +205,7 @@ theorem put_step (hh : IsHeight h) (hn : n < N) {x : ZMod N} {s : Fin n → Bool
   rw [e, h2, h1, sum_lt_succ (fun l ↦ if s l then (1 : ℤ) else -1) k, add_assoc]
 
 /-- Outside the window nothing changes. -/
-theorem put_outside [NeZero N] (hn : n < N) {x i : ZMod N} (s : Fin n → Bool) (h : ZMod N → ℤ)
+theorem put_outside [NeZero N] {x i : ZMod N} (s : Fin n → Bool) (h : ZMod N → ℤ)
     (hi : n ≤ (i - x).val) : put x s h (i + 1) = h (i + 1) := by
   have ht : (i - x).val < N := ZMod.val_lt _
   have e : i + 1 = x + (((i - x).val + 1 : ℕ) : ZMod N) := by
@@ -240,7 +239,7 @@ theorem two_dvd_sum_sub (s s' : Fin n → Bool) (t : ℕ) :
   refine dvd_sum fun l _ ↦ ?_
   by_cases h1 : (l : ℕ) < t
   · rw [if_pos h1, if_pos h1]
-    cases s l <;> cases s' l <;> (first | decide | norm_num)
+    cases s l <;> cases s' l <;> decide
   · rw [if_neg h1, if_neg h1, sub_self]
     exact dvd_zero 2
 
@@ -269,7 +268,7 @@ theorem isHeight_put [NeZero N] (hh : IsHeight h) (hn : n < N) {x : ZMod N} {s :
       · rw [hk, if_pos rfl] at h1
         exact Or.inl h1
     · have hi' := not_lt.1 hi
-      rw [put_outside hn s h hi', put_of_ge s h hi']
+      rw [put_outside s h hi', put_of_ge s h hi']
       exact hh.2 i
 
 /-! ### An exchange of two steps is a jump -/

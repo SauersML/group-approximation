@@ -1,4 +1,7 @@
-# ising-torus, 2026-12-17T20:12Z: Ising model on the torus: definitions and statements
+# ising-torus, 2026-12-17T20:16Z: Ising model on the torus: definitions, and a small cube with plus outside
 GroupApproximation.Ising.Torus.Defs ColdIsing.Torus.RandomStart ColdIsing.Torus.HasPlusPhase
-GroupApproximation.MarkovChain.Flux FiniteMarkov.tv_push_conditioned_le FiniteMarkov.flux_le FiniteMarkov.neg_heatBath_apply_self_le
+GroupApproximation.Ising.Torus.Roll ColdIsing.Torus.roll_single ColdIsing.Torus.roll_inj ColdIsing.Torus.card_cube ColdIsing.Torus.sum_cube
+GroupApproximation.Ising.Torus.Weight ColdIsing.Torus.gibbs_eq ColdIsing.Torus.glauber_eq ColdIsing.Torus.rule_weight_le ColdIsing.Torus.reversible_gibbs
+GroupApproximation.Ising.Torus.Cube ColdIsing.Torus.mean_pairs_plusOutside ColdIsing.Torus.evolve_spinAt_le ColdIsing.Torus.evolve_spinAt_le_add
 GroupApproximation.MarkovChain.Shielded FiniteMarkov.mean_mul_sum_le_of_shielded FiniteMarkov.mean_mul_sum_le_add
+GroupApproximation.Ising.Torus.Above ColdIsing.Torus.plusInBox_mul_chance_le

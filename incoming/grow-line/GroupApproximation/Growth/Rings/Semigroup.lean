@@ -176,7 +176,7 @@ theorem hasSum_exp_add {A : Module.End ℝ (Ω → ℝ)} {f : Ω → ℝ} {x : �
     have e1 : ((c • (1 : Module.End ℝ (Ω → ℝ)) + A) ^ n) f x =
         ∑ p ∈ antidiagonal n, (n.choose p.1 : ℝ) * (c ^ p.1 * (A ^ p.2) f x) := by
       let ev : Module.End ℝ (Ω → ℝ) →+ ℝ :=
-        { toFun := fun φ ↦ φ f x
+        { toFun := fun ψ ↦ ψ f x
           map_zero' := rfl
           map_add' := fun _ _ ↦ rfl }
       change ev ((c • (1 : Module.End ℝ (Ω → ℝ)) + A) ^ n) = _
@@ -224,11 +224,11 @@ theorem abs_gen_pow_le {f : Ω → ℝ} {x : Ω} {C B : ℝ} (hB : 0 ≤ B)
   | succ n ih =>
     intro l
     rw [pow_succ', Module.End.mul_apply, gen_apply]
-    obtain ⟨φ, hφ⟩ : ∃ φ, φ = (R.gen ^ n) f := ⟨_, rfl⟩
+    obtain ⟨ψ, hψ⟩ : ∃ ψ, ψ = (R.gen ^ n) f := ⟨_, rfl⟩
     obtain ⟨K, hK⟩ : ∃ K, K = C * (R.absTotal * (B + 1)) ^ n := ⟨_, rfl⟩
-    rw [← hφ, ← hK] at ih
-    rw [← hφ]
-    calc |∑ i, R.rate i * (φ (R.move i (R.run x l)) - φ (R.run x l))|
+    rw [← hψ, ← hK] at ih
+    rw [← hψ]
+    calc |∑ i, R.rate i * (ψ (R.move i (R.run x l)) - ψ (R.run x l))|
         ≤ ∑ i, |R.rate i| * (K * B ^ (l.length + 1) + K * B ^ l.length) := by
           refine (abs_sum_le_sum_abs _ _).trans (sum_le_sum fun i _ ↦ ?_)
           rw [abs_mul]
@@ -335,9 +335,8 @@ theorem semi_add {f : Ω → ℝ} (hf : R.Tame f) (s t : ℝ) :
 /-- **The derivative in the time.** -/
 theorem hasDerivAt_semi {f : Ω → ℝ} (hf : R.Tame f) (t : ℝ) (x : Ω) :
     HasDerivAt (fun s ↦ R.semi s f x) (R.semi t (R.gen f) x) t := by
-  obtain ⟨C, B, hC, hB, h⟩ := hf x
-  have hD : 0 ≤ R.absTotal * (B + 1) := mul_nonneg R.absTotal_nonneg (by positivity)
-  have h1 := hasDerivAt_expSeries hD (abs_gen_pow_le_nil hB h) t
+  obtain ⟨C, B, _, hB, h⟩ := hf x
+  have h1 := hasDerivAt_expSeries (abs_gen_pow_le_nil hB h) t
   have e1 : (fun s : ℝ ↦ ∑' n : ℕ, s ^ n / (n ! : ℝ) * (R.gen ^ n) f x) = fun s ↦ R.semi s f x :=
     funext fun s ↦ (hasSum_semi hf s x).tsum_eq
   have e2 : ∑' n : ℕ, t ^ n / (n ! : ℝ) * (R.gen ^ (n + 1)) f x = R.semi t (R.gen f) x := by

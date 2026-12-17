@@ -1,6 +1,10 @@
 import GroupApproximation.Growth.Sign.Derivative
 import GroupApproximation.Growth.Sign.Interpolate
+import Mathlib.Analysis.Calculus.Deriv.Add
+import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.LinearAlgebra.Pi
 
 /-!
 # Order gives every added reversible move a sign: proofs

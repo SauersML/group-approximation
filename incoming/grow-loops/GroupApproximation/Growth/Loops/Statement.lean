@@ -37,8 +37,12 @@ exchanges are as in J. Quastel and S. Sarkar, *Convergence of exclusion processe
 to the KPZ fixed point*, Lemma 4.1.  Nothing from the literature is assumed.
 
 These statements are the combinatorial part of a proof that such processes have the KPZ fixed point
-as their limit.  That theorem was stated by Quastel and Sarkar (withdrawn in May 2025), and a proof
-was announced by Lingfu Zhang in November 2026.  It is not stated or proved here.
+as their limit.  That theorem is not stated or proved here.  It was stated by Quastel and Sarkar
+(withdrawn in May 2025).  According to Lingfu Zhang's account in a public project history
+(`HISTORY.md` in `nitromannitol/KPZ-universality-history`, added on 15 December 2026), Zongrui Yang
+sent a draft on 4 November that aimed to repair the comparison, a 61-page note is dated 16 November,
+and Zhang had the fixed-time theorem formalized in Lean by 13 December, assuming the convergence of
+TASEP.  We found none of these texts in public, so we could not compare.
 -/
 
 set_option autoImplicit false

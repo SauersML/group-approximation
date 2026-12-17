@@ -54,6 +54,7 @@ theorem jumpMatrix_apply (a b : σ) (s s' : σ → Bool) :
       (if s' = s ∘ Equiv.swap a b then 1 else 0) - (if s' = s then 1 else 0) else 0 :=
   rfl
 
+omit [Fintype σ] in
 theorem comp_swap_comp_swap (a b : σ) (s : σ → Bool) :
     (s ∘ Equiv.swap a b) ∘ Equiv.swap a b = s := by
   funext k

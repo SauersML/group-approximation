@@ -24,7 +24,7 @@ set_option autoImplicit false
 open Filter MeasureTheory Set
 open scoped ENNReal Pointwise Topology symmDiff
 
-namespace GroupApproximation.Taut
+namespace GroupApproximation.Taut.Ergodic
 
 section Tower
 
@@ -36,6 +36,7 @@ variable [TopologicalSpace G] [IsTopologicalGroup G] [SecondCountableTopology G]
   [MeasurableSpace G] [BorelSpace G]
 
 variable (G Λ) in
+omit [SecondCountableTopology G] in
 theorem measurableConstSMul_of_tower : MeasurableConstSMul Λ G where
   measurable_const_smul l := by
     have h : (fun x : G ↦ l • x) = fun x ↦ l • (1 : G) * x := funext (smul_eq_smul_one_mul l)
@@ -44,6 +45,7 @@ theorem measurableConstSMul_of_tower : MeasurableConstSMul Λ G where
     exact measurable_id'.const_mul _
 
 variable (Λ) in
+omit [SecondCountableTopology G] in
 theorem smulInvariantMeasure_of_tower (μ : Measure G) [μ.IsMulLeftInvariant] :
     SMulInvariantMeasure Λ G μ where
   measure_preimage_smul l s _ := by
@@ -89,12 +91,33 @@ variable {G Λ Ω : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [SecondCountableTopology G] [MeasurableSpace G] [BorelSpace G]
   [MeasurableSpace Ω] {μ : Measure G} {m : Measure Ω}
 
+omit [SecondCountableTopology G] in
 theorem measurable_rtr (h : G) : Measurable (rtr h : G × Ω → G × Ω) :=
   (measurable_fst.mul_const h).prodMk measurable_snd
 
+omit [SecondCountableTopology G] in
 theorem measurePreserving_rtr [SFinite μ] [SFinite m] [μ.IsMulRightInvariant] (h : G) :
     MeasurePreserving (rtr h : G × Ω → G × Ω) (μ.prod m) (μ.prod m) :=
   (measurePreserving_mul_right μ h).prod (MeasurePreserving.id m)
+
+/-- For a set of finite measure in `G` right translation is continuous at `1`. -/
+theorem tendsto_measure_mul_right_symmDiff [LocallyCompactSpace G] [T2Space G] [μ.IsHaarMeasure]
+    [μ.IsMulRightInvariant] {T : Set G} (hT : MeasurableSet T) (hfin : μ T ≠ ∞) :
+    Tendsto (fun v : G ↦ μ (((fun g : G ↦ g * v) ⁻¹' T) ∆ T)) (𝓝 1) (𝓝 0) := by
+  let f : G → C(G, G) := fun v ↦ ⟨fun x ↦ x * v, by fun_prop⟩
+  have hf : Continuous f := ContinuousMap.continuous_of_continuous_uncurry f
+    (continuous_snd.mul continuous_fst)
+  have hf1 : f 1 = ContinuousMap.id G := by
+    ext x
+    exact mul_one x
+  have hlim : Tendsto f (𝓝 1) (𝓝 (ContinuousMap.id G)) := hf1 ▸ hf.tendsto 1
+  have hmp : ∀ v : G, MeasurePreserving (f v) μ μ := fun v ↦ measurePreserving_mul_right μ v
+  have hid : MeasurePreserving (ContinuousMap.id G) μ μ := MeasurePreserving.id μ
+  have h := tendsto_measure_symmDiff_preimage_nhds_zero hlim (Eventually.of_forall hmp) hid
+    hT.nullMeasurableSet hfin
+  have h1 : (ContinuousMap.id G : G → G) ⁻¹' T = T := rfl
+  have h2 : ∀ v : G, (f v : G → G) ⁻¹' T = (fun g : G ↦ g * v) ⁻¹' T := fun _ ↦ rfl
+  exact h.congr fun v ↦ by rw [h1, h2]
 
 /-- For a set of finite measure right translation is continuous at `1`. -/
 theorem tendsto_measure_rtr_symmDiff [LocallyCompactSpace G] [T2Space G] [μ.IsHaarMeasure]
@@ -131,19 +154,17 @@ theorem tendsto_measure_rtr_symmDiff [LocallyCompactSpace G] [T2Space G] [μ.IsH
   · rw [lintegral_const_mul _ (measurable_measure_prodMk_right hS)]
     exact ENNReal.mul_ne_top (by simp) hfin'
   · filter_upwards [ae_lt_top (measurable_measure_prodMk_right hS) hfin'] with ω hω
-    let f : G → C(G, G) := fun v ↦ ⟨fun x ↦ x * v, by fun_prop⟩
-    have hf : Continuous f := ContinuousMap.continuous_of_continuous_uncurry f
-      (continuous_snd.mul continuous_fst)
-    have hf1 : f 1 = ContinuousMap.id G := by
-      ext x
-      exact mul_one x
-    have hlim : Tendsto f (𝓝 1) (𝓝 (ContinuousMap.id G)) := hf1 ▸ hf.tendsto 1
-    exact tendsto_measure_symmDiff_preimage_nhds_zero hlim
-      (Eventually.of_forall fun v ↦ measurePreserving_mul_right μ v) (MeasurePreserving.id μ)
-      (hsec ω).nullMeasurableSet hω.ne
+    have he : ∀ v : G, (fun g : G ↦ (g, ω)) ⁻¹' ((rtr v ⁻¹' S) ∆ S) =
+        ((fun g : G ↦ g * v) ⁻¹' ((fun g : G ↦ (g, ω)) ⁻¹' S)) ∆ ((fun g : G ↦ (g, ω)) ⁻¹' S) := by
+      intro v
+      ext g
+      simp only [mem_preimage, mem_symmDiff, rtr]
+    exact (tendsto_measure_mul_right_symmDiff (hsec ω) hω.ne).congr fun v ↦ by rw [he v]
 
 variable [Group Λ] [MulAction Λ G] [IsScalarTower Λ G G] [MulAction Λ Ω]
 
+omit [TopologicalSpace G] [IsTopologicalGroup G] [SecondCountableTopology G] [MeasurableSpace G]
+  [BorelSpace G] [MeasurableSpace Ω] in
 theorem rtr_smul (l : Λ) (h : G) (x : G × Ω) : rtr h (l • x) = l • rtr h x :=
   Prod.ext (smul_mul_assoc l x.1 h) rfl
 
@@ -166,6 +187,7 @@ theorem smulInvariantMeasure_prod [MeasurableConstSMul Λ Ω] [μ.IsMulLeftInvar
 variable [Countable Λ] [MeasurableConstSMul Λ Ω] [SMulInvariantMeasure Λ Ω m] [SFinite m]
   [LocallyCompactSpace G] [T2Space G] [μ.IsHaarMeasure] [μ.IsMulRightInvariant] {F : Set (G × Ω)}
 
+omit [T2Space G] in
 /-- The measure of an invariant set inside a fundamental domain does not change under right
 translation. -/
 theorem measure_rtr_inter (hF : IsFundamentalDomain Λ F (μ.prod m)) {A : Set (G × Ω)}
@@ -280,4 +302,4 @@ theorem isFundamentalDomain_prod {G Ω Γ₁ Γ₂ : Type*} [Group Γ₁] [Group
       refine ⟨⟨x.1, hx.1, ?_⟩, hx'.1⟩
       simp only [Prod.smul_fst, h₁]
 
-end GroupApproximation.Taut
+end GroupApproximation.Taut.Ergodic

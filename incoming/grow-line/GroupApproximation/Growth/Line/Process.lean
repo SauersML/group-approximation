@@ -269,7 +269,7 @@ theorem hasDerivWithinAt_mean (hX : GrowsFrom P m c k h₀ X) {L : List ((Front 
       |mean P X L (lineGen m (1 + c) c k G) r - mean P X L (lineGen m (1 + c) c k G) s| ≤
         D * C * |r - s| := by
     intro s r hs hr
-    have h2 : ∀ x ∈ Ι s r, ‖mean P X L (lineGen m (1 + c) c k (lineGen m (1 + c) c k G)) x‖ ≤
+    have h2 : ∀ x ∈ uIoc s r, ‖mean P X L (lineGen m (1 + c) c k (lineGen m (1 + c) c k G)) x‖ ≤
         D * C := fun x _ ↦ abs_mean_le hX hD hC x
     have h3 := intervalIntegral.norm_integral_le_of_norm_le_const h2
     rw [Real.norm_eq_abs] at h3
@@ -288,7 +288,7 @@ theorem hasDerivWithinAt_mean (hX : GrowsFrom P m c k h₀ X) {L : List ((Front 
       smul_eq_mul, add_sub_add_left_eq_sub]
   have hDC : 0 ≤ D * C := (abs_nonneg _).trans (abs_mean_le hX hD hC 0)
   rw [h4]
-  have h5 : ∀ x ∈ Ι (σ + t) (σ + s), ‖mean P X L (lineGen m (1 + c) c k G) x -
+  have h5 : ∀ x ∈ uIoc (σ + t) (σ + s), ‖mean P X L (lineGen m (1 + c) c k G) x -
       mean P X L (lineGen m (1 + c) c k G) (σ + t)‖ ≤ D * C * |s - t| := by
     intro x hx
     have hx' := uIoc_subset_uIcc hx

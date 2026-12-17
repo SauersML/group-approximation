@@ -1,4 +1,5 @@
-# taut-ergodic, 2026-12-17T19:33Z: Taut, ergodic part: Mautner argument, ergodicity on pairs of boundary points, no invariant measure
-GroupApproximation.Taut.Ergodic.Translate GroupApproximation.Taut.ae_rtr_mem_iff GroupApproximation.Taut.isMulRightInvariant_of_fundamentalDomain
-GroupApproximation.Taut.Ergodic.Ergodic GroupApproximation.Taut.ergodicityStatement
-GroupApproximation.Taut.Ergodic.NoInvariant GroupApproximation.Taut.noInvariantProbabilityStatement
+# taut-ergodic, 2026-12-17T20:16Z: Taut, ergodic part: Mautner argument, ergodicity on pairs of boundary points, no invariant measure
+GroupApproximation.Taut.Ergodic.Translate GroupApproximation.Taut.Ergodic.ae_rtr_mem_iff GroupApproximation.Taut.Ergodic.isMulRightInvariant_of_fundamentalDomain
+GroupApproximation.Taut.Ergodic.Ergodic GroupApproximation.Taut.Ergodic.ergodicityStatement
+GroupApproximation.Taut.Ergodic.NoInvariant GroupApproximation.Taut.Ergodic.noInvariantProbabilityStatement
+GroupApproximation.Taut.Ergodic.Limit GroupApproximation.Taut.Ergodic.exists_limit_kernel GroupApproximation.Taut.Ergodic.ae_map_eq_of_limit

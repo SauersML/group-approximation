@@ -6,7 +6,7 @@ import GroupApproximation.Growth.Sign.Space
 
 Run one rule `R` up to the time `s` and another rule `Q` afterwards.  Moving `s` from `0` to `t` changes
 `flow Q t G` into `flow R t G`, and the rate of change is `flow Q (t - s) (R - Q) (flow R s G)`.  With the
-adjoint `Q'` of `Q` this gives (`hasIntegral_interpolation`)
+adjoint `Q'` of `Q` this gives (`interpolation`)
 
   `∑ ν * (B * (flow R t G - flow Q t G)) = ∫ ∑ ν * (flow Q' (t - s) B * (R - Q) (flow R s G)) ds`
 

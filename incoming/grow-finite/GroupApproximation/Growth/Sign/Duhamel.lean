@@ -1,3 +1,5 @@
+import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Analysis.Calculus.Deriv.Shift
 import Mathlib.Analysis.SpecialFunctions.Exponential
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
@@ -35,11 +37,11 @@ theorem exp_sub_exp (P Q : 𝔸) (t : ℝ) :
       (exp ((t - s) • P) * (P - Q) * exp (s • Q)) s := by
     intro s
     have h1 : HasDerivAt (fun s : ℝ => exp ((t - s) • P)) (-(exp ((t - s) • P) * P)) s :=
-      (hasDerivAt_exp_smul_const P (t - s)).comp_const_sub t s
+      HasDerivAt.comp_const_sub t s (hasDerivAt_exp_smul_const P (t - s))
     have h2 : HasDerivAt (fun s : ℝ => exp (s • Q)) (Q * exp (s • Q)) s :=
       hasDerivAt_exp_smul_const' Q s
     rw [alg]
-    exact (h1.mul h2).neg
+    exact (HasDerivAt.mul h1 h2).neg
   have hc : Continuous fun s : ℝ => exp ((t - s) • P) * (P - Q) * exp (s • Q) :=
     (((continuous_exp_smul P).comp (continuous_const.sub continuous_id)).mul
       continuous_const).mul (continuous_exp_smul Q)
@@ -51,6 +53,7 @@ theorem exp_sub_exp (P Q : 𝔸) (t : ℝ) :
 noncomputable def sandwich (t : ℝ) (P Q : 𝔸) (s : ℝ) : 𝔸 →L[ℝ] 𝔸 :=
   ContinuousLinearMap.mulLeftRight ℝ 𝔸 (exp ((t - s) • P)) (exp (s • Q))
 
+omit [CompleteSpace 𝔸] in
 theorem sandwich_apply (t : ℝ) (P Q H : 𝔸) (s : ℝ) :
     sandwich t P Q s H = exp ((t - s) • P) * H * exp (s • Q) :=
   ContinuousLinearMap.mulLeftRight_apply _ _ _ _ _
@@ -63,8 +66,10 @@ theorem continuous_sandwich (t : ℝ) (Q : 𝔸) :
     (continuous_exp_smul Q).comp continuous_snd
   exact ((ContinuousLinearMap.mulLeftRight ℝ 𝔸).continuous.comp h1).clm_apply h2
 
-theorem continuous_sandwich_right (t : ℝ) (P Q : 𝔸) : Continuous (sandwich t P Q) :=
-  (continuous_sandwich t Q).comp ((continuous_const : Continuous fun _ : ℝ => P).prodMk continuous_id)
+theorem continuous_sandwich_right (t : ℝ) (P Q : 𝔸) : Continuous (sandwich t P Q) := by
+  have h1 : Continuous fun s : ℝ => exp ((t - s) • P) :=
+    (continuous_exp_smul P).comp (continuous_const.sub continuous_id)
+  exact ((ContinuousLinearMap.mulLeftRight ℝ 𝔸).continuous.comp h1).clm_apply (continuous_exp_smul Q)
 
 /-- The derivative of `P ↦ exp (t P)`. -/
 noncomputable def duhamelMap (t : ℝ) (P : 𝔸) : 𝔸 →L[ℝ] 𝔸 :=

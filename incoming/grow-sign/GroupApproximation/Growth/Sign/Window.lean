@@ -69,7 +69,8 @@ theorem upper_lower_le (h g k : Front) :
   rw [lower_apply, upper_apply, upper_apply, upper_apply, lower_apply]
   omega
 
-instance : DistribLattice Front where
+/-- The order is the one of the fronts, site by site; there is no second one. -/
+noncomputable instance : DistribLattice Front where
   __ := (inferInstance : PartialOrder Front)
   sup := upper
   inf := lower

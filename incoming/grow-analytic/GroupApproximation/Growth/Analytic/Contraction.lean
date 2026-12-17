@@ -41,7 +41,8 @@ theorem hasDerivAt_exp_smul_apply (A : H →L[ℂ] H) (x : H) (s : ℝ) :
 /-- An operator with nonpositive real part generates contractions, for one vector. -/
 theorem norm_exp_smul_apply_le {A : H →L[ℂ] H} (hA : ∀ x, (inner ℂ x (A x)).re ≤ 0) {t : ℝ}
     (ht : 0 ≤ t) (x : H) : ‖NormedSpace.exp ((t : ℂ) • A) x‖ ≤ ‖x‖ := by
-  obtain ⟨u, hu⟩ : ∃ u : ℝ → H, u = fun s ↦ NormedSpace.exp ((s : ℂ) • A) x := ⟨_, rfl⟩
+  obtain ⟨u, hu⟩ : ∃ u : ℝ → H, u = fun s : ℝ ↦ NormedSpace.exp ((s : ℂ) • A) x :=
+    ⟨_, rfl⟩
   have hd : ∀ s, HasDerivAt u (A (u s)) s := by
     intro s
     rw [hu]

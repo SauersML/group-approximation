@@ -92,9 +92,10 @@ theorem suslinR2Ind_compRingHom_leftInverse {b c : S} (hbc : b * c = 1) (p : S[X
 theorem suslinR2Ind_mem_of_dilate {ι : Type*} [Fintype ι] [DecidableEq ι] {b c : S}
     (hbc : b * c = 1) (σ : (Matrix ι ι S[X])ˣ)
     (h : elementaryMatrixUnitMap (compRingHom (C b * X)) σ ∈ elementaryGroup ι S[X]) :
-    σ ∈ elementaryGroup ι S[X] :=
-  suslinR2Ind_mem_of_leftInverse (compRingHom (C b * X)) (compRingHom (C c * X))
-    (suslinR2Ind_compRingHom_leftInverse hbc) σ h
+    σ ∈ elementaryGroup ι S[X] := by
+  have key := suslinR2Ind_mem_of_leftInverse (ι := ι) (R := S[X]) _ _
+    (suslinR2Ind_compRingHom_leftInverse hbc)
+  exact key σ h
 
 #audit_axioms GroupApproximation.BooneHigman.Metabelian.Absorption.suslinR2Ind_mem_of_dilate
 

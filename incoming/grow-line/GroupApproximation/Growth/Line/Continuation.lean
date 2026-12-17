@@ -121,9 +121,7 @@ theorem error_le {C a r : ℝ} (hC : 0 ≤ C) (ha : 0 ≤ a) (hr : 0 ≤ r) (har
       C * (a ^ k * ((k.factorial : ℝ) * 2 ^ k)) * (2 * (a * r)) ^ n := by
     have hne := hn.ne'
     rw [pow_add, pow_add, mul_pow, mul_pow]
-    first
-      | (field_simp; done)
-      | (field_simp; ring)
+    field_simp
   have h5 : (2 * (a * r)) ^ n ≤ (1 / 2 : ℝ) ^ n :=
     pow_le_pow_left₀ (mul_nonneg zero_le_two (mul_nonneg ha hr)) (by linarith) n
   refine h3.trans (h4.le.trans (mul_le_mul_of_nonneg_left h5 ?_))
@@ -264,7 +262,7 @@ theorem hasDerivWithinAt_of_quadratic {f : ℝ → ℝ} {d K s : ℝ}
     refine Asymptotics.IsBigO.of_bound K ?_
     filter_upwards [self_mem_nhdsWithin] with t ht
     rw [Real.norm_eq_abs, Real.norm_eq_abs, Real.norm_eq_abs, smul_eq_mul,
-      abs_of_nonneg (pow_nonneg (abs_nonneg _) 2)]
+      abs_of_nonneg (pow_nonneg (abs_nonneg (t - s)) 2)]
     exact h t ht
   exact h1.trans_isLittleO
     ((Asymptotics.isLittleO_pow_sub_sub s one_lt_two).mono nhdsWithin_le_nhds)
