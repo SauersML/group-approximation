@@ -12,7 +12,9 @@ project:
     (17th issue, 2010). The answer is
     no, apart from the trivial group. The first compared theorem says: if a group is nontrivial, soluble
     and right-orderable, then its quotient by the derived subgroup is infinite. New is only the case of
-    groups that are not finitely generated. For finitely generated groups the answer follows from a result
+    groups that are not finitely generated, and not of all of them: for a group with an abelian normal
+    subgroup and finitely generated quotient, so for every metabelian group, the answer follows from a
+    theorem of V. M. Tararin (1994). For finitely generated groups the answer follows from a result
     that V. M. Tararin announced in 1991, and from the theorem of I. M. Chiswell and P. H. Kropholler
     (1993). The proof has two parts.
     The first is the second compared theorem, which mentions no order: if a group G with finite
@@ -196,6 +198,57 @@ sources:
     note: >-
       The case of polycyclic groups. Not opened; cited from Chiswell and Kropholler.
 
+  - title: "Right-ordered groups"
+    authors: ["A. H. Rhemtulla"]
+    year: "1972"
+    type: paper
+    id: "https://doi.org/10.4153/CJM-1972-088-x"
+    location: "Canad. J. Math. 24 (1972), 891-895; page 891 and Theorem 1"
+    relationship: background
+    note: >-
+      A forerunner of the question: "We still do not know whether every finitely generated right-ordered
+      group G has the property that G/G' is infinite". Theorem 1 proves it for nontrivial groups with a
+      nilpotent subgroup of finite index.
+
+  - title: "Some questions of the theory of partially ordered groups"
+    authors: ["N. Ya. Medvedev"]
+    year: "1983"
+    type: paper
+    id: "https://doi.org/10.1007/BF01979678"
+    location: "Algebra i Logika 22:4 (1983), 435-442; English in Algebra and Logic 22, 316-321"
+    relationship: background
+    note: >-
+      Soluble groups of finite rank, as V. M. Tararin writes in his thesis of 1998. Not opened.
+
+  - title: "Right-orderable groups (doctoral thesis, in Russian)"
+    authors: ["V. M. Tararin"]
+    year: "1998"
+    type: other
+    id: "https://www.dissercat.com/content/pravouporyadochivaemye-gruppy"
+    location: "Introduction; section 3.1"
+    relationship: background
+    note: >-
+      Tells the history of the finitely generated case and contains a proof in section 3.1. Only the
+      introduction and the references were read.
+
+  - title: "Left ordered amenable and locally indicable groups"
+    authors: ["P. A. Linnell"]
+    year: "1999"
+    type: paper
+    location: "J. London Math. Soc. (2) 60 (1999), 133-142"
+    relationship: background
+    note: >-
+      The result for finitely generated elementary amenable groups. Only the abstract was read.
+
+  - title: "Groups of order automorphisms of ordered sets"
+    authors: ["P. M. Cohn"]
+    year: "1957"
+    type: paper
+    location: "Mathematika 4 (1957), 41-50"
+    relationship: background
+    note: >-
+      Groups of order-preserving maps. Not opened; cited from Rhemtulla (1972).
+
   - title: "Die Axiome der Quantität und die Lehre vom Mass"
     authors: ["O. Hölder"]
     year: "1901"
@@ -267,7 +320,7 @@ sources:
     note: >-
       Work with locally perfect groups. Not opened; cited from J. Rolland, arXiv:1502.04338.
 
-  - title: "On normal relatively convex subgroups of soluble orderable groups"
+  - title: "Normal relatively convex subgroups of solvable orderable groups"
     authors: ["V. V. Bludov", "V. M. Kopytov", "A. H. Rhemtulla"]
     year: "2009"
     type: paper
@@ -275,7 +328,7 @@ sources:
     relationship: background
     note: >-
       A soluble orderable group whose quotient by the derived subgroup is periodic, the solution of Problem
-      3.5 of the list of 2009. Title translated from the Russian; read in part.
+      3.5 of the list of 2009. Read in part, in the Russian original.
 
   - title: "Right orderable groups that are not locally indicable"
     authors: ["G. M. Bergman"]
@@ -367,7 +420,11 @@ alignment:
         Not a printed question. The general form of the new step, without any order.
 
 acknowledgements: >-
-  The question is due to V. V. Bludov and A. H. Rhemtulla. It is in the list of V. V. Bludov,
+  The question is due to V. V. Bludov and A. H. Rhemtulla. Rhemtulla asked in 1972 whether finitely generated
+  right-ordered groups have infinite abelianization, and proved it for groups with a nilpotent subgroup of
+  finite index. N. Ya. Medvedev treated soluble groups of finite rank in 1983, according to V. M. Tararin's
+  thesis of 1998. P. A. Linnell treated elementary amenable groups in 1999. P. M. Cohn studied groups of
+  order-preserving maps in 1957. The question of 2009 is in the list of V. V. Bludov,
   A. M. W. Glass, V. M. Kopytov and N. Ya. Medvedev and in the Kourovka Notebook, edited by E. I. Khukhro
   and V. D. Mazurov. The case of finitely generated groups follows from a result that V. M. Tararin announced
   in 1991; I. M. Chiswell and P. H. Kropholler published a proof in 1993, after A. H. Rhemtulla for polycyclic

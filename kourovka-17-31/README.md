@@ -11,11 +11,18 @@ Medvedev](https://arxiv.org/abs/0906.2621) (June 2009) and, in these words, Prob
 [*Kourovka Notebook*](https://arxiv.org/abs/1401.0300) (17th issue, 2010). A group is *right-orderable* if it has a total order such
 that `a < b` implies `a c < b c`.
 
+The question has a forerunner. In 1972 A. H. Rhemtulla wrote that it was not known whether every finitely generated right-ordered group
+`G` has infinite `G/G'`, and proved it for nontrivial groups with a nilpotent subgroup of finite index ([*Right-ordered
+groups*](https://doi.org/10.4153/CJM-1972-088-x), Canad. J. Math. 24, 891-895, Theorem 1). For finitely generated groups in general it
+is false, by the examples of G. M. Bergman (1991).
+
 ## The answer
 
 **No, apart from the trivial group: a nontrivial soluble right-orderable group has infinite abelianization.**
 
-New is only the case of groups that are not finitely generated.
+New is only the case of groups that are not finitely generated, and not of all of them: for a group with an abelian normal subgroup and
+finitely generated quotient the answer follows from a theorem of V. M. Tararin (1994). So it was known for metabelian groups: if `G'` is
+abelian and `G/G'` is finite, then `G` is such a group.
 
 Right-orderable groups are the groups that act faithfully on some totally ordered set and preserve the order. In general they can be
 equal to their derived subgroup, as G. M. Bergman showed in 1991. Soluble ones behave better: each nontrivial finitely generated
@@ -70,9 +77,14 @@ Works marked ° were not opened; they are cited from the others.
 * **Finitely generated groups.** V. M. Tararin announced in 1991 that every right-orderable group that is an extension of a radical
   group by a periodic group has a right order with Archimedean jumps ([*On radical right-orderable
   groups*](https://www.mathnet.ru/eng/smj3534), Sibirsk. Mat. Zh. 32:5, an abstract; the full article° was deposited). The finitely
-  generated case follows. I. M. Chiswell and P. H. Kropholler published a proof in 1993 ([*Soluble right orderable groups are locally
-  indicable*](https://doi.org/10.4153/CMB-1993-004-2), Canad. Math. Bull. 36), after A. H. Rhemtulla° for polycyclic groups (1981).
-  D. Witte Morris extended it to [amenable groups](https://arxiv.org/abs/math/0606232) (2006), with an idea of É. Ghys.
+  generated case follows.
+  I. M. Chiswell and P. H. Kropholler published a proof in 1993 ([*Soluble right orderable groups are locally
+  indicable*](https://doi.org/10.4153/CMB-1993-004-2), Canad. Math. Bull. 36). Before them A. H. Rhemtulla° had treated polycyclic
+  groups (1981) and N. Ya. Medvedev° soluble groups of finite rank ([1983](https://doi.org/10.1007/BF01979678)); so writes Tararin in
+  the introduction of his [doctoral thesis](https://www.dissercat.com/content/pravouporyadochivaemye-gruppy) (1998, in Russian). He
+  credits the question for soluble groups to Rhemtulla (1981) and to a problem list in the Notices of the AMS (1982). His own proof is
+  in § 3.1 of the thesis° and, he writes, in the book of Kopytov and Medvedev°. P. A. Linnell° extended the theorem to elementary
+  amenable groups (1999), and D. Witte Morris to [amenable groups](https://arxiv.org/abs/math/0606232) (2006), with an idea of É. Ghys.
 * **Other groups.** Tararin's [*On convex subgroups of right-ordered groups*](https://www.mathnet.ru/eng/smj711) (Sibirsk. Mat.
   Zh. 35:5, 1994), Theorem 3: if a soluble right-orderable group is an extension of an abelian group by a finitely generated group, its
   derived subgroup lies in a proper subgroup that is convex in some right order. So its abelianization is infinite, if the group is
@@ -86,7 +98,8 @@ Works marked ° were not opened; they are cited from the others.
   different proof. Its parts are close to Chiswell and Kropholler and to work of O. Hölder°, J. F. Plante° (explained by [B. Farb and J.
   Franks](https://arxiv.org/abs/math/0102025)), A. S. Sikora°, Ghys, and [J. Brum, N. Matte Bon, C. Rivas and M.
   Triestino](https://arxiv.org/abs/2209.00091).
-* **Right-ordered groups** were studied by P. Conrad° (1959). Bergman's examples are in Pacific J. Math. 147 (1991)°.
+* **Right-ordered groups** were studied by P. M. Cohn° (1957), as groups of order-preserving maps, and first systematically by P.
+  Conrad° (1959), as Rhemtulla writes in 1972. Bergman's examples are in Pacific J. Math. 147 (1991)°.
 * **Lean 4 and Mathlib**, with the work of all their contributors.
 
 We found no earlier answer for groups that are not finitely generated. The book of V. M. Kopytov and N. Ya. Medvedev, *Right-ordered
