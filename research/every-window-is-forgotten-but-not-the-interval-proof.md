@@ -90,3 +90,26 @@ So at time `k`, for every start, `v·x_k = 0` for `v` in `V_k`, and `v·x_k` is 
 *Let `P` be the matrix of a Markov chain with `M >= 2` states. Let 1 be a simple eigenvalue and let all others have modulus at most `exp(-g)`, `g > 0`. Let `n` be a function of the state with values in `0, 1, 2, ...`. Suppose that with probability 1 it falls by 1 in a step if it is positive, and takes a value `>= K` after a step from a state with `n = 0`, where `K >= 1`. Then `K <= log(M)/g`.*
 
 *Proof.* Let `1 <= m <= K`. We show that no state `x` can return to itself after exactly `m` steps. Let `n = n(x)`. If `m <= n`, the clock shows `n-m` after `m` steps, and this is not `n`. If `m > n`, the clock shows a number `k >= K` after `n+1` steps. Up to step `m` it runs for `m-n-1 < K` further steps, so it is not set again before, and at step `m` it shows `k-(m-n-1)`. If this were `n`, then `k = m-1 < K`. So all diagonal elements of `P^m` are 0. But the trace of `P^m` is 1 plus the sum of the `m`-th powers of the `M-1` other eigenvalues. So `1 <= (M-1) exp(-gm)`. Take `m = K`. ∎
+
+## 8. Positive probabilities and independent letters
+
+Every letter has probability at least `p > 0` at every step, and `nu` is the product of laws `q_i`. The rule may depend on place and time, if every step keeps `nu`. `D_J(μ)` is the relative entropy of `μ` with respect to `nu` on the finite set `J` of places, and `J^+` is `J` with all places within distance `r`. The mean of the chance of a letter `b` at `i` under `nu` is `q_i(b)`, so `q_i(b) >= p`.
+
+The lemma is, up to the constants, the entropy bound of I. Marcovici and S. Taati ([arXiv:2605.16904](https://arxiv.org/abs/2605.16904), Proposition 4.6). We give a proof, so that the page can be read alone.
+
+**Lemma.** *If `μ'` is the law one step after `μ`, then `D_J(μ') <= (1-p) D_(J^+)(μ)`.*
+
+*Proof.* Let `φ_i(x,b)` be the chance of the new letter `b` at `i`. As `φ_i >= p >= p q_i`, we have `φ_i = p q_i + (1-p) φ'_i` with another rule `φ'`.
+
+*`φ'` keeps `nu`.* For letters `b_i` at the places of `J`, multiply out:
+
+    (1-p)^{|J|} E_nu prod_{i in J} φ'_i(x,b_i)  =  sum over S in J of  prod_{i not in S} (-p q_i(b_i)) · E_nu prod_{i in S} φ_i(x,b_i)
+                                              =  prod_{i in J} q_i(b_i) · sum over S of (-p)^{|J|-|S|}  =  (1-p)^{|J|} prod_{i in J} q_i(b_i).
+
+*One step.* Put each place of `J` into a random set `S` with chance `1-p`, independently. On `S` use `φ'`, elsewhere take fresh letters with the laws `q_i`. This is the rule `φ`. Let `μ*` be the law one step after `μ` under `φ'`. Relative entropy is convex, and the fresh letters cost nothing. So `D_J(μ') <= E D_S(μ*)`. Number the places of `J`, and let `g_i` be the mean relative entropy of the letter at `i` under `μ*`, given the letters at the places of `J` before `i`, with respect to `q_i`. By the chain rule `D_J(μ*)` is the sum of all `g_i`. If fewer letters are given, the relative entropy with respect to the fixed law `q_i` does not grow, by convexity. So `D_S(μ*)` is at most the sum of `g_i` over `S`, and `E D_S(μ*) <= (1-p) D_J(μ*)`. Since `φ'` takes `nu` to `nu`, data processing gives `D_J(μ*) <= D_(J^+)(μ)`. ∎
+
+*The case in the claim.* For one fixed start `x` we have `D_J = sum_{i in J} log(1/q_i(x_i)) <= |J| log(1/p)`. After `t` steps, on `J = [0,n)`,
+
+    D  :=  D_J(P_t(x, .))  <=  (1-p)^t (n+2rt) log(1/p).
+
+*Marton's inequality.* Choose the letters of both words one after the other. Given the letters so far, the next letter of the first word has its conditional law, the next letter of the second one the law `q_i`. Couple the two so that they differ with the smallest chance. By Pinsker's inequality this chance is at most `(D_i/2)^{1/2}`, with `D_i` the relative entropy of the first law with respect to the second. The mean of the sum of the `D_i` is `D`. So by the Cauchy-Schwarz inequality the mean number of different letters is at most `(nD/2)^{1/2}`. Divide by `n`. ∎
