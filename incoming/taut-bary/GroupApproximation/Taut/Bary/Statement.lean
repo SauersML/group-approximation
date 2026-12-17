@@ -1,4 +1,5 @@
 import GroupApproximation.Taut.Det.Statement
+import GroupApproximation.Taut.Minors.Statement
 import Mathlib.Analysis.Calculus.ContDiff.Defs
 import Mathlib.Analysis.Convex.Function
 import Mathlib.Analysis.InnerProductSpace.LinearMap
@@ -281,6 +282,14 @@ def JacobianBound (L : Lines V) (h : ℝ) : Prop :=
     g.toFun y = 0 → k.toFun (L.natural ν h Φ y) = 0 →
       |(L.naturalDeriv ν h Φ g k).det| ≤ 1 ∧
         (|(L.naturalDeriv ν h Φ g k).det| = 1 → ∀ v, ‖L.naturalDeriv ν h Φ g k v‖ = ‖v‖)
+
+/-- The minors of order at least 3 of the derivative of a natural map are bounded by a constant that
+depends only on `h` and the order. -/
+def MinorBound (L : Lines V) : Prop :=
+  ∀ (ν : Measure (Boundary V)) (h : ℝ) (Φ : Boundary V → Boundary V), L.IsVisual ν h →
+    Admissible ν Φ → ∀ y ∈ ball (0 : V) 1, ∀ g k : L.Motion,
+    g.toFun y = 0 → k.toFun (L.natural ν h Φ y) = 0 → ∀ j : ℕ, 3 ≤ j →
+      minorNorm j (L.naturalDeriv ν h Φ g k) ≤ h ^ j * 2 ^ (j - 1)
 
 end Lines
 

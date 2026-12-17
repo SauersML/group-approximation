@@ -1,2 +1,10 @@
-# taut-bary, 2026-12-17T19:33Z: Barycentres of measures on the boundary of a hyperbolic space: statements, Busemann functions
+# taut-bary, 2026-12-17T19:38Z: Barycentres of measures on the boundary of a hyperbolic space, and natural maps
 GroupApproximation.Taut.Bary.Busemann GroupApproximation.Taut.Bary.Lines.busemann_line GroupApproximation.Taut.Bary.Lines.hasFDerivAt_grad GroupApproximation.Taut.Bary.Lines.continuousOn_hessAt
+GroupApproximation.Taut.Bary.Param GroupApproximation.Taut.Bary.Lines.smoothFamily_busemann GroupApproximation.Taut.Bary.Lines.smoothFamily_grad
+GroupApproximation.Taut.Bary.Energy GroupApproximation.Taut.Bary.Lines.energyProper GroupApproximation.Taut.Bary.Lines.exists_isBar
+GroupApproximation.Taut.Bary.Unique GroupApproximation.Taut.Bary.Lines.barUnique GroupApproximation.Taut.Bary.Lines.barEquivariant GroupApproximation.Taut.Bary.Lines.barCritical GroupApproximation.Taut.Bary.Lines.energyStrictlyConvex
+GroupApproximation.Taut.Bary.Measurable GroupApproximation.Taut.Bary.Lines.barMeasurable
+GroupApproximation.Taut.Bary.Smooth GroupApproximation.Taut.Bary.Lines.barSmooth
+GroupApproximation.Taut.Bary.Natural GroupApproximation.Taut.Bary.Lines.naturalId GroupApproximation.Taut.Bary.Lines.naturalSmooth GroupApproximation.Taut.Bary.Lines.naturalEquivariant GroupApproximation.Taut.Bary.Lines.naturalMeasurable GroupApproximation.Taut.Bary.Lines.naturalDerivative
+GroupApproximation.Taut.Bary.Jacobian GroupApproximation.Taut.Bary.Lines.jacobianBound
+GroupApproximation.Taut.Bary.Minors GroupApproximation.Taut.Bary.Lines.barycentrePair GroupApproximation.Taut.Bary.Lines.minorBound

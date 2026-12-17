@@ -7,8 +7,8 @@ import GroupApproximation.Growth.Rings.Semigroup
 * `hasSum_weight`, `weight_nonneg`: the weights of the rings are the probabilities of a law.
 * `semi_mono`: if every move keeps the order, the semigroup keeps increasing functions.
 * `semi_le_semi`, `semi_mem`: inequalities between functions and bounds are kept.
-* `semi_symm`: a map of the states that is compatible with the moves is compatible with the semigroup.
--/
+* `semi_symm`: a map of the states that is compatible with the moves is compatible with the
+  semigroup. -/
 
 set_option autoImplicit false
 
@@ -85,7 +85,8 @@ theorem tame_const (c : ℝ) : R.Tame fun _ ↦ c :=
 /-- Bounds are kept. -/
 theorem semi_mem (hR : R.Nonneg) {t : ℝ} (ht : 0 ≤ t) {f : Ω → ℝ} {a b : ℝ}
     (h : ∀ x, a ≤ f x ∧ f x ≤ b) (x : Ω) : a ≤ R.semi t f x ∧ R.semi t f x ≤ b := by
-  have hf : R.Tame f := tame_of_bounded (M := max |a| |b|) fun y ↦ abs_le_max_abs_abs (h y).1 (h y).2
+  have hf : R.Tame f := tame_of_bounded (M := max |a| |b|) fun y ↦
+    abs_le_max_abs_abs (h y).1 (h y).2
   constructor
   · have h1 := semi_le_semi hR ht (tame_const a) hf (fun y ↦ (h y).1) x
     rwa [semi_const] at h1
