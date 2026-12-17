@@ -1,4 +1,4 @@
-# aspherical-b, 2026-12-16 21:54: Graphs with group elements on their edges: the transport on the complex of cliques, folds, cylinders, and the theorem that attaching a cylinder gives the HNN extension and keeps the complex aspherical. Independent of the page Interface.lean
+# aspherical-b, 2026-12-16 22:02: Graphs with group elements on their edges: the transport on the complex of cliques, folds, cylinders, and the theorem that attaching a cylinder gives the HNN extension and keeps the complex aspherical. Independent of the page Interface.lean
 GroupApproximation.Aspherical.VoltageTransport GroupApproximation.Aspherical.Voltage.exists_transport GroupApproximation.Aspherical.Voltage.hol_star GroupApproximation.Aspherical.Voltage.hol_segment
 GroupApproximation.Aspherical.Fold GroupApproximation.Aspherical.pushFun_comp GroupApproximation.Aspherical.IsFold.homotopyEquiv
 GroupApproximation.Aspherical.Hang GroupApproximation.Aspherical.Voltage.transport_push GroupApproximation.Aspherical.hang_isFold GroupApproximation.Aspherical.fineOdd_isFold GroupApproximation.Aspherical.fine_isFold
@@ -14,4 +14,3 @@ GroupApproximation.Aspherical.Realized GroupApproximation.Aspherical.isRealized_
 GroupApproximation.Aspherical.Necklace GroupApproximation.Aspherical.IsFold.isAsph GroupApproximation.Aspherical.IsCut.isAsph GroupApproximation.Aspherical.Transport.faithful_of_power GroupApproximation.Aspherical.necklace_spec
 GroupApproximation.Aspherical.LineGraph GroupApproximation.Aspherical.IsLine.push_mul_push GroupApproximation.Aspherical.IsLine.spread_collect GroupApproximation.Aspherical.IsLine.collect_spread GroupApproximation.Aspherical.IsLine.wall
 GroupApproximation.Aspherical.TowerAspherical GroupApproximation.Aspherical.cylinder_isLine GroupApproximation.Aspherical.attach_isAsph GroupApproximation.Aspherical.grow_isAsph
-# once more, 16 December 21:54: the log of the first build was lost

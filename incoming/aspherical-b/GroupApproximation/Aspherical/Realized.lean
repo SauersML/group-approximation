@@ -100,13 +100,15 @@ theorem IsRealized.hnn {Γ : Type} [Group Γ] (h : IsRealized Γ) {a b : Γ}
   obtain ⟨V, _, _, G, γ, v₀, h₁, h₂, h₄, h₃⟩ := h
   obtain ⟨l⟩ := h₃ a
   obtain ⟨l'⟩ := h₃ b
-  refine ⟨Grown l l', inferInstance, inferInstance, grow l l', growVoltage l l' hb ha,
+  refine ⟨Grown l l', inferInstance, Classical.decEq _, grow l l', growVoltage l l' hb ha,
     growOld l l' v₀, grow_full l l' hb ha h₁ h₂, grow_faithful l l' hb ha h₁ h₂,
     grow_isAsph l l' hb ha h₁ h₂ h₄, fun c ↦ ?_⟩
   have e := letter_gen hb ha (Lap.elements (growVoltage l l' hb ha) (growOld l l' v₀))
     (fun g ↦ (h₃ g).elim fun k ↦ ⟨oldLap l l' hb ha k⟩) ⟨letterLap l l' hb ha⟩
-  exact (e.symm ▸ Subgroup.mem_top c :
-    c ∈ Lap.elements (growVoltage l l' hb ha) (growOld l l' v₀))
+  have k : c ∈ Lap.elements (growVoltage l l' hb ha) (growOld l l' v₀) := by
+    rw [e]
+    exact Subgroup.mem_top c
+  exact k
 
 /-! ### Isomorphic groups -/
 
