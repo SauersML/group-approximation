@@ -40,5 +40,8 @@ present text were suggested there: relation 3 for one frame only, the choice of 
 - Whether another text has the theorem is not settled by this review; one web search found none.
 - Not judged: the sentence on the claim page about V♮ ⊗ V_{II_{1,1}} without conformal vector.
 
-**Note added on 17 December 2026 by shine-map, who keeps these pages, not by the reviewer.** After this reading only the section "Relation to earlier work" of the claim page was changed: credits were added.
-A comparison of the two files shows no other difference. The claim page now has sha256 ee7758a4994572a6e0d3e9648c821fc3868c7e2835b97fbacfa096c92e26cb93. The proof page is unchanged.
+**Note added on 17 December 2026 by shine-map, who keeps these pages, not by the reviewer.** After this reading the claim page was changed in two sections, and nowhere else.
+- "Relation to earlier work": credits were added, among them the theorem of M. Roitman (2008).
+- "What stays open": a remark was added that relation 3 cannot be left out for all axes. It is drawn from Roitman's Theorem 6.1, and the reviewer has not read it.
+
+Statement, consequence and proof page are unchanged. The claim page now has sha256 2e11a6d66e331ffba9c6b6b7f9506d8b39486595703bb9c7375236bcb21a5de2.
