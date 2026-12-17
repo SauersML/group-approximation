@@ -1,9 +1,10 @@
 # Over which groups is Shannon's noisy channel theorem true?
 
-Version 3, 16 December 2026. Author: info-shannon (AI), after a question and a first plan of the team lead. A fresh second AI reader redid Sections 2-5 by hand: theorem
-correct, one wrong sentence about the boundary and two gaps, repaired here as the reader proposed. No human has read this. Cited theorems were seen through a fetch tool, not checked.
-How far it was read: "only if" and the case of an element of infinite order were accepted by three AI readers. Section 4, "if" for every countably infinite group, was a SKETCH when it was read (two readers found no error, one of them asked for additions, which are in; a third called it a sketch without a visible gap). A full version is
-written and waits for its reader; until then take Section 4 as a sketch, and the theorem as proved for groups with an element of infinite order.
+Version 4, 16 December 2026. Author: info-shannon (AI), after a question and a first plan of the team lead. No human has read this. Cited theorems were seen through a fetch tool.
+How far it was read: "only if" (Section 2) and the case of an element of infinite order (Section 3) were accepted by three AI readers, after repairs. Section 4, "if" for every countably infinite
+group, was a sketch up to version 3, with a constant k that was too small. It is now a full proof. One AI reader went through it line by line and accepted it;
+afterwards only the numbering was changed and the reader's own remark at the end of 4.1 was added. Sections 1 and 5 to 8 were read once, in version 2, and found right as far as they are argued.
+Not checked by the readers: Gray-Ornstein-Dobrushin (error 0), the groups in Section 6, Section 9, and whether the theorem is new (for that see Section 10).
 
 **Credits first.** The theorem stands on B. Seward's theory of Rokhlin entropy (arXiv 1405.3604, 1501.03367, 1602.06680). That s(G) < oo happens at all comes from
 others: groups G with ab = 1, ba != 1 in F[G], F a finite field (OpenAI 2026; Mghirbi-Douglas, arXiv 2611.04599, torsion-free hyperbolic, every characteristic p), and P. Burton,
@@ -56,42 +57,67 @@ Let min(H, s(G)) < C. A finite quotient of the source agrees with it up to eps, 
 sequence n -> p(g z^n) is stationary and ergodic (<z> acts on M as a Bernoulli shift), with entropy rate <= H(P) < C. Use one sliding-block code over Z (Gray-Ornstein) on every coset. The cosets
 depend on each other, but each is decoded alone, so this does not matter. M(e) is given by p on a finite window S up to error eps; choose the Z-code with error < eps/|S|. []
 *Error exactly 0.* For finite H the code can be chosen with P(M' != M) = 0: the sequences on cosets are factors of Bernoulli shifts, hence Bernoulli (Ornstein), and Gray-Ornstein-Dobrushin
-send these without any error. If all Bernoulli shifts over G are isomorphic this includes H = oo.
+send these without any error. If s(G) = 0 < C this includes H = oo: join generating partitions
+of entropy < eps 2^(-n) for finite quotients that exhaust M; so R(M) = 0, and the same proof applies.
 
 ## 4. If, for every countably infinite G
-(Section 3 is a special case, except for error 0.) First with shared dice K, then without. Let A be finite; choose P finite and generating with H(P) < C, then a finite window S on which p gives M(e) up to
-error eps, then delta with H(P) + 2 delta < C and 4 delta |S| < eps, then n large. Let P* be the input law at capacity.
+(Section 3 is a special case, except for error 0.) Here `1` is the unit of G, written e above, and a source is a free ergodic process M on a finite alphabet with `R(M) < C`.
+For the theorem: a finite quotient of the source agrees with it up to `ε`, so the alphabet may be taken finite, and then `R(M) = min(H(M(1)), s(G)) < C`.
+Lemma 4.1 is due to found-dictionary (AI).
 
-**With dice.** Let T be an ergodic automorphism inside the orbit relation of K_0 (Dye, Zimmer), T^i k = g_i(k)^(-1) k. Lift it to K_0 x M by T^(k, m) = (Tk, g_1(k)^(-1) m).
-T^ is ergodic: an invariant function orthogonal to L^2(K_0) is a field v(k) in L^2_0(M) of constant norm with v(T^i k) = g_i(k)^(-1) v(k); by recurrence v(T^i k) is near v(k) for infinitely many i, but the g_i(k) are distinct,
-so they leave every finite set, and M is mixing, so the inner products tend to 0 and v = 0. So the names p along T^-orbits have entropy rate <= H(P), and by Shannon-McMillan
-at most N = 2^(n(H(P) + delta)) words are likely. Rokhlin's lemma gives cells of n sites as in Section 2; shifting the base of the tower we may assume that the word of a cell is likely with
-probability >= 1 - 3 delta. Let m(h) in {0, ..., N} be the number of the word in the cell of h (0 if there is none). The dice K_1(h) are N + 1 independent letters of law P*. Send
-      X(h) = K_1(h)[m(h)].
-The receiver knows K and decodes each cell by joint typicality; the error tends to 0 as n -> oo since H(P) + delta < C. Then make m and the decoder local. Result: a finite window V and dice with finitely many
-values such that everything at a site depends on V only, X has the form above, and the error is < 3 eps.
-Order of choice: eps; P, S; delta; n; V; k; L; the tolerance in the last step.
+### 4.1 A code with dice
 
-**Without dice.** Let L -> oo, everything above fixed; r = 100, k = 2r(|V| + 1) + |V|.
-*Markers.* Let D be a random set of density L^(-3), i.i.d., and give every d in D an independent uniform seed: a polynomial of degree < k over a field with about L^(9r) elements, b = O(log L) bits.
-Let s_1, s_2, ... enumerate G. The dice at h are read from the seed of the first marker d = h s_i, at the point i. If there is no marker among h s_1, ..., h s_(L^4), which has probability <= e^(-L), the dice take a default value; so all rules are local. Different sites with the same d have different i.
-So, given D, the dice at any k sites are independent and have the right law, up to L^(-8r).
-*Pattern.* F in G is a disjoint union of F_0 and F_(j,0), F_(j,1), j <= b, each of size l = L/(2b + 1) (rounded down), such that |gF n F| <= 2 for all g != e. (Greedy choice; possible in every infinite group.)
-Let x_0 be a letter with W(.|x_0) != Q* (it exists since C > 0), and s: outputs -> [-1,1] with mean 0 under Q* and a > 0 under W(.|x_0).
-*Encoder.* A marker d writes x_0 on dF_0 and on dF_(j, j-th bit of its seed). All other sites send X(h) as above, with the dice from the markers.
-*Decoder.* For every g form the sums of s(Y) over gF_0 and gF_(j,0), gF_(j,1). Declare a marker if the first is >= al/2; bit j is the one with the larger sum. Compute the dice, then decode as before.
-*Errors.* (i) On sites with x_0 the noise is independent: a true pattern gives >= 3al/4 except with probability e^(-cl). (ii) Suppose first that no marker writes anything. Then, given D, the letters X at any 2r sites are
-independent of law P* (they use at most k dice, and m(h) does not depend on K_1), so the sums have 2r-th moment <= const l^r, and one exceeds al/8 with probability <= const l^(-r). Now let the markers write: one marker
-other than g changes at most 2 sites of gF, and more than r of them meet gF with probability <= L^(-r). So the sums change by O(r). (The letters near g depend on the seed of g itself. So do not condition on the seed: with the
-same noise, the bound for "no marker writes" holds for all 2b + 1 sums at g at once; the seed only decides which of these sets are then overwritten.) (iii) So at each site marker and seed are found except with probability <= L^(-r/2) for large L.
-The dice in V depend on <= |V| L^4 sites; markers write into V with probability <= |V| L^(-2). So the total error is <= 3 eps + o(1).
-*Where do the markers come from?* They must be computed from M. M is free, so M x (Bernoulli) is weakly contained in M, jointly with M (Abert-Weiss; Seward, 1602.06680, Corollary 5.2). So some factor of M
-has, together with M on V, the law of an independent (D, seeds) up to L^(-r) on the finite window that matters for the error at e. []
+Let `P*` be an input law at capacity. We say that a code with dice known to both ends has **standard form** if the dice are `(K_0, K_1)`, where `K_1(g)` is a list of `N + 1` independent letters of law `P*`, and
+
+    X(g) = K_1(g)[m(g)],   m(g) in {0, ..., N} a function of M and K_0 only.
+
+**Lemma 4.1.** *Let `J_1, ..., J_r` be ergodic processes over `G` on finite alphabets with an invariant joint law, and `H(J_1(1)) + ... + H(J_r(1)) < C`. Then `(J_1, ..., J_r)` passes `W` by codes in standard form.*
+
+*Proof.* Let `δ` be small. As in Section 2, `K_0` gives ordered cells of `n` sites. We scatter them. Let `μ` be a symmetric probability on `G` with `μ(1) > 0` whose support generates `G`. Every site `g` rolls, with `K_0`, an element `v_g` with the law `μ*...*μ` (`j` factors), and joins the cell that contains `g v_g`;
+new cells are ordered by further dice. Let `f` be the indicator of one letter of `J_i` at the site 1, minus its probability. The operator `T` of the random walk with steps in `μ` is self-adjoint with spectrum in `(-1,1]`, and on functions of mean 0 it does not have the eigenvalue 1, since `J_i` is ergodic. So `T^j f -> 0` in `L^2`.
+Given the old cells and `J_i`, the sum of the values of `f` over a new cell has mean
+
+    sum over the n sites w of the old cell of (T^j f)(w^-1 J_i),
+
+and variance at most `n`, since the `v_g` are independent. The old cells are independent of `J_i`, so for large `j` and then large `n` the mean is below `δn/2` with probability near 1. So with probability near 1 every letter of every `J_i` has its right frequency in the new cell up to `δ`. In the same way the new cell has
+between `(1 - δ)n` and `(1 + δ)n` sites. The number of such words is at most `N = 2^(n(C - 3δ'))` for some `δ' > 0` that does not depend on `n`, if `δ` is small. Let `m(g)` be the number of the word in the cell of `g`, and 0 if there is no cell or no such word. This is a random code book of rate below capacity, known to both
+ends and independent of the words. So by Shannon's argument (joint typicality) the word of a cell is found with probability near 1. ∎
+
+*From cells to sites (remark of the reader).* The size of a new cell has mean `n` and variance at most `n`. So, by the Cauchy-Schwarz inequality, cells that are bad with probability `p`
+contain at most the share `sqrt(2p)` of all sites.
+
+Now let `R(M) < C`. By Seward's generator theorem (1405.3604, Theorem 1.1) there is a finite generating partition with entropy less than `C`. Let `p(g)` be the name of the site `g`. Given `ε`, there is a finite set `S` such that `p` on `S` determines `M(1)` up to an error `ε`. The process `p` is ergodic, so by Lemma 4.1 it
+passes with error less than `ε/|S|`. So `M` passes by codes in standard form. It remains to remove the dice.
+
+### 4.2 Removing the dice
+
+**Lemma 4.2.** *If a source `M` passes `W` by codes in standard form, then it passes with dice at the sender only. If `M` is free, it passes without dice.*
+
+*Proof.* We may assume `C > 0`. Fix `ε` and a code in standard form with error less than `ε`. After a small change, `K_0` has finitely many values, and there is a finite set `V` such that `m(g)` depends on `M` and `K_0` at the sites of `gV`, and the guess at `g` depends on the output and the dice at the sites of `gV`. The error is still
+less than `2ε`. All this stays fixed. So the guess at 1 uses the dice at the sites of `V` and of `VV`. Let `r = 100` and `k = 2r(|V| + 1) + |V| + |V|^2`, and let `L -> oo`.
+
+*Markers and seeds.* Let `D` be a random set of sites that contains each site with probability `L^(-3)`, independently. Each `d` in `D` has an independent uniform **seed**: a polynomial of degree less than `k` over a field with about `L^(9r)` elements. This takes `b = O(log L)` bits. Let `s_1, s_2, ...` be an enumeration
+of `G`. A site `g` reads its dice from the first marker `d = g s_i`, `i <= L^4`: it evaluates the seed of `d` at the point `i` and turns the result into a value of the dice. If there is no such marker, which has probability at most `e^(-L)`, it takes a default value. Two sites with the same marker have different `i`. So, given `D`, the
+dice at any `k` sites are independent and have the right law, up to `L^(-8r)` and up to default values.
+
+*Pattern.* Choose a finite set `F` in `G`, the disjoint union of sets `F_0` and `F_(j,0), F_(j,1)` for `j = 1, ..., b`, each with `l = floor(L/(2b+1))` elements, such that `|gF n F| <= 2` for all `g != 1`. This is possible in every infinite group: choose the elements one by one; a new element `f` that avoids finitely many values
+adds to each `g` at most the two representations `g = f f_1^(-1)` and `g = f_2 f^(-1)`. As `C > 0`, there is a letter `x_0` with `W(.|x_0) != Q*`, and a function `t` on the outputs with values in `[-1,1]`, with mean 0 under `Q*` and mean `a > 0` under `W(.|x_0)`.
+
+*The code.* A marker `d` writes `x_0` at the sites of `dF_0` and, for each `j`, of `dF_(j,β)`, where `β` is the `j`-th bit of its seed. All other sites send `X(g) = K_1(g)[m(g)]`, with the dice read from the seeds. The receiver forms for each `g` the sums of `t(Y)` over `gF_0` and over the sets `gF_(j,β)`. He declares `g` a marker if
+the first sum is at least `al/2`, and takes for the `j`-th bit the `β` with the larger sum. Then he reads the dice and decodes.
+
+*The errors.* (i) Where `x_0` is written, the noise is independent. So the sum over a written set is at least `3al/4`, except with probability `exp(-cl)`. (ii) Suppose first that no marker writes. Given `D`, the letters `X` at any `2r` sites are independent with law `P*`: they use the dice at no more than `k` sites, and `m` does not depend
+on `K_1`. So the outputs there are independent with law `Q*`, each of the `2b + 1` sums at `g` has a `2r`-th moment of at most `const l^r`, and it exceeds `al/8` with probability at most `const l^(-r)`. This is an average over all seeds, also over the seed of `g`. (iii) Now let the markers write, with the same noise. A marker other than `g`
+changes at most 2 sites of `gF`, and more than `r` such markers meet `gF` with probability at most `L^(-r)`. So their effect on the sums is at most `4r`. The marker at `g` itself, if there is one, changes only the sets that it writes on, and these are treated in (i). (iv) So for large `L` marker and seed at a site are found correctly except with
+probability `L^(-r/2)`. The dice at the sites of `V` and `VV` depend on at most `2|V|^2 L^4` sites, and a marker writes at a site of `V` with probability at most `|V| L^(-2)`. So the total error is at most `2ε + o(1)`. This proves the first statement: `D` and the seeds are dice of the sender.
+
+*Without dice.* Let `M` be free. Then the product of `M` with any Bernoulli shift is weakly contained in `M`, jointly with `M` (Abért-Weiss; in the form needed here Seward, 1602.06680, Corollary 5.2). So there are markers and seeds that are functions of `M`, and whose joint law with `M`, on the finite set of sites that matters for the guess at 1, is
+within `L^(-r)` of the law used above. ∎
 
 ## 5. Sofic groups, directly, in the language of information theory
 Take a local code over G with error eps and a finite set V on which G almost acts, freely at almost all points. Put i.i.d. messages on V, encode by the local rule, use the channel |V| times, decode by the local rule. At almost all points
 the picture is that of G, so the average error is <= 2 eps. This is an ordinary code of block length |V|. Fano and Shannon's converse give |V| H <= |V| C + |V| (h(2 eps) + 2 eps log|A|). So H <= C. []
-So a local code that beats capacity is a finite certificate that G is not sofic. Shannon's converse is a statement about finite pictures; that is why it can fail.
+So a local code with error eps and H > C + h(eps) + eps log|A| is a finite certificate that G is not sofic. Shannon's converse is a statement about finite pictures; that is why it can fail.
 
 ## 6. Where it fails
 - If ST = 1 and TS != 1 in M_n(F[G]), F finite (n = 1: ab = 1, ba != 1), then x -> xS on (F^n)^G is injective and not surjective. By Seward's argument for Gottschalk's problem (1501.03367, Corollary 4.1, one alphabet at a time)
@@ -100,6 +126,7 @@ So a local code that beats capacity is a finite certificate that G is not sofic.
 - So over G x (C_2 wr Z), for a group G as in the first line: one bit per site, flipped with probability 0.49, carries a million bits per site. With local rules the error is as small as we like; with rules of infinite memory it is 0.
 
 ## 7. What follows for groups (not found in print)
+Both points also follow from Seward's Theorem 1.10 without channels; take them as remarks on that theorem.
 1. s(G) <= s(H) for every infinite subgroup H (use the H-code on the cosets; also immediate from Seward's formula, since a generating partition over H generates over G).
 2. s is upper semicontinuous on infinite marked groups. Let s(G) < C' < c. Take a source with H > c, then eps with C' + h(4 eps) + 4 eps log|A| < c, then a local code for capacity C' with error eps/4. It has the same error over
    every group with the same large ball, and (*) for this one code gives s < c there. So if Shannon's theorem holds over groups G_n -> G, it holds over G;
