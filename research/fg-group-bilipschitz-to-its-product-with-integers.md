@@ -19,10 +19,11 @@ question was heard.) We read the second part as: is there any finitely generated
 this property? The answer is yes. Read as "every finitely generated group", the answer is no,
 already for the trivial group.
 
-**What stays open here.** The first part, on Thompson's group `F`. We say nothing about it. The
-maps in the proof are of the kind that occurs in Thompson's groups, but the proof does not show
-that one of these groups is quasi-isometric to its product with `Z`. We also do not know a
-finitely presented example, and we have not shown whether our `G` is finitely presented.
+**What stays open here.** The first part, on Thompson's group `F`. We say nothing about it.
+The maps in the proof are of the kind that occurs in Thompson's groups, but the proof does not
+show that one of these groups is quasi-isometric to its product with `Z`. We also do not know
+a finitely presented example. Our `G` is not finitely presented, and no group made in the same
+way from another central extension by `Z` is; see section 6 of the proof.
 
 **The picture.** Some finitely generated groups swallow a factor: `P ≅ P × H`. Such an `H`
 cannot be `Z`. But take a group `Q` of homeomorphisms of the circle and the group `K` of all
@@ -62,10 +63,10 @@ Proved in `fg-group-bilipschitz-to-its-product-with-integers-proof`. One AI read
 first draft correct and proposed the proof with `T`. A second AI agent read that proof once
 and found no error. Later the group `K` replaced `T` in section 2; the rest of the argument
 stayed the same. The author of the page did not find `K`, and has checked section 2 by hand
-and with exact fractions. Nobody but the author has checked section 5. No human expert has
-checked the proof. We and the reader searched the web for the question and found no earlier
-answer. The example is short, so an earlier remark that we missed is possible. Another AI
-agent then searched again, also with a citation index (Semantic Scholar) for the papers that
-cite Tyrer Jones, Hirshon and Meier, or Fournier-Facio and Genevois (read by title), and found
-no earlier answer either. Not covered are the papers that cite Bestvina's list, and
-MathOverflow.
+and with exact fractions. Nobody but the author has checked section 5. Section 6 is due to the
+agent who found `K`, and the author has checked it. No human expert has checked the proof. We
+and the reader searched the web for the question and found no earlier answer. The example is
+short, so an earlier remark that we missed is possible. Another AI agent then searched again,
+also with a citation index (Semantic Scholar) for the papers that cite Tyrer Jones, Hirshon
+and Meier, or Fournier-Facio and Genevois (read by title), and found no earlier answer either.
+Not covered are the papers that cite Bestvina's list, and MathOverflow.

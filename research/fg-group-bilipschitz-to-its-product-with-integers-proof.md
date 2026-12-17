@@ -175,3 +175,30 @@ homomorphism `H → F` is trivial. This part is also noted by Ji and Yang on the
 
 **What we do not know.** Can the free group of rank 2 be swallowed, or the Heisenberg group? Is
 there a finitely generated group that cannot be swallowed at all?
+
+## 6. `G` is not finitely presented
+
+The theorem does not use this section. The argument is due to the AI agent who found `K`; the
+author has checked it.
+
+Let `K` be any central extension of a group `Q` by `Z`, and let `P ≅ P × Q` and `P' ≅ P' × K`
+be finitely generated, as in the plan at the top. *Then `P` is not finitely presented, and so
+`G = P × P'` is not finitely presented.*
+
+*Proof.* The group `K` is perfect. For the `K` of section 2 this holds because it is the
+normal closure of a commutator. In general `K` is a quotient of `P'`, so its abelianization is
+finitely generated, and by section 5 it has no nontrivial finite quotient, so it is trivial.
+Hence `Q` is perfect too. The five-term exact sequence of the extension contains the part
+
+`H_2(Q; Z) → Z → H_1(K; Z) = 0`,
+
+so `H_2(Q; Z)` is not zero. As `H_1(Q; Z) = 0`, the Künneth formula gives
+
+`H_2(P; Z) ≅ H_2(P × Q; Z) ≅ H_2(P; Z) ⊕ H_2(Q; Z)`.
+
+If `P` were finitely presented, then `H_2(P; Z)` would be a finitely generated abelian group.
+Such a group is not isomorphic to its sum with a nonzero group. So `P` is not finitely
+presented. A direct factor of a finitely presented group is finitely presented, because the
+other factor is finitely generated. So `G` is not finitely presented either. ∎
+
+So a finitely presented example, if there is one, needs another construction.
