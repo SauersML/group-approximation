@@ -31,13 +31,7 @@ theorem star_tab (x : ZMod 2) (g : Tri → ZMod 2) (y : ZMod 2) (hx : g .z1 = x)
     x + tA.app .z1 g y + tAi.app .z1 g y + tApi.app .z1 g y = y := by
   subst hx
   simp only [Tab.app, tA, tAi, tApi, Tri.sel_z1, Tri.sel_z2, Tri.sel_z3]
-  first
-    | grind
-    | (generalize g .z1 = a
-       generalize g .z2 = b
-       generalize g .z3 = d
-       revert a b d y
-       decide)
+  grind
 
 /-- `x[c] * a_{n+1} = x[c a_{n+1}]` when `A_{n+1}` is not a flag of `c`. -/
 theorem star_val (n : Fin K) {c : Cls M} (hc : actB M n.succ c) :
@@ -306,7 +300,7 @@ theorem cls_sub {i j : Fin (N + 1)} {n : Fin K} (hc : (i, Minsky.Instr.sub n j) 
     by_cases hk : k = n
     · subst hk
       simp
-    · simp [bump, Function.update_apply, hk]
+    · simp [bump, hk]
 
 theorem cls_zero {i j : Fin (N + 1)} {n : Fin K} (hc : (i, Minsky.Instr.zero n j) ∈ M.prog) :
     Cls.appBig n.succ (xCls M i {0}) = Cls.appBig n.succ (xCls M j {0}) := by
