@@ -21,9 +21,9 @@ project:
     The idea of the proof: put three cards at each of 2^(j+1) places on a circle. An element c of an
     auxiliary group commutes, for each program i that stops, with the exchange of two cards at place
     2^i. So c can be changed by a turn of the three cards at place 2^j exactly if program j does not
-    stop. In that case the auxiliary group has two homomorphisms to the permutations of the cards that
-    agree modulo an abelian normal subgroup, and the stable letter of an HNN extension turns one into
-    the other. This gives a question about homomorphisms from one finitely generated subgroup of the
+    stop. In that case the auxiliary group has two homomorphisms to a group of permutations of the
+    cards that agree modulo an abelian normal subgroup of it, and the stable letter of an HNN extension
+    turns one into the other. This gives a question about homomorphisms from one finitely generated subgroup of the
     product of two free groups. The auxiliary group has to lie in a finitely presented
     group. This is a case of Higman's embedding theorem; the package proves it directly, from
     Mathlib's compiler for stack machines and a tower of HNN extensions. The proof uses Mathlib and
@@ -163,7 +163,9 @@ status:
     ComputableFiniteQuotients/Challenge.lean states the answers to both problems with the definitions
     they need, and ComputableFiniteQuotients/Solution.lean proves them from the other modules of the
     package. The subgroup is shown to exist and is not written down. Not formalized: that no
-    program is right even for finite solvable groups of derived length at most three.
+    program is right even for finite solvable groups of derived length at most three. The Lean files
+    were built and checked in commit 38e71b123, run 49938002263 of GitHub Actions; after it only texts
+    changed.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
