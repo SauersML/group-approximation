@@ -67,9 +67,9 @@ Each page says itself whether somebody other than its author has read the proof.
 - `gem-only-the-perfect-core-can-fail`: a group is weakly sofic exactly if its largest perfect subgroup is. So only perfect groups matter.
 - `gem-dead-part-is-perfect`: what dies in all weakly sofic imitations is a perfect subgroup. A central, abelian or soluble part never dies alone.
 - `gem-empty-hotel-decides-weak-soficity`: for weak soficity the switches, checks and sign of the hotel do no work. Only its eight shuffles of rooms count, and for them the question is open.
-- `gem-empty-hotel-is-uniformly-simple`: more than simple: every element is a product of at most sixteen conjugates of any given nontrivial element and its inverse. Not yet read by a second agent.
+- `gem-empty-hotel-is-uniformly-simple`: more than simple: every element is a product of at most sixteen conjugates of any given nontrivial element and its inverse.
 - `gem-hotel-without-pairing-is-weakly-sofic`: test case: the empty hotel without the move that turns two levels of rooms into one. See the next line.
-- `gem-hotel-without-pairing-is-sofic`: this part of the empty hotel is even sofic, with finite graphs as models. Not yet read by a second agent. If this is right, a proof that the hotel is not weakly sofic must use the pairing.
+- `gem-hotel-without-pairing-is-sofic`: this part of the empty hotel is even sofic, with finite graphs as models. So a proof that the hotel is not weakly sofic must use the pairing.
 - `gem-empty-hotel-is-simple`: these eight shuffles generate a simple group. So the question about them is a question about ranks.
 - `gem-empty-hotel-all-or-nothing`: in these eight shuffles every normal subgroup except `1` contains all programs. So one generator decides.
 - `gem-weakly-sofic-epimorphisms-are-onto`: in weakly sofic groups a subgroup never determines an element outside it. So glueing two copies along a subgroup finds nothing.

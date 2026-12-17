@@ -13,8 +13,9 @@ distinct_from:
 **Why this group.** If the claim is true, the hotel itself lacks all five named properties, with no embedding theorem: route `gem-five-imitations-by-the-hotel-itself`. The hotel is an explicit group, and for it the first three properties are settled.
 
 **What is known.**
-- `Q` is an infinite simple group and contains Thompson's group `V` (`gem-empty-hotel-is-simple`, a written proof without a second reader). Then the claim says that in every rank model all moves of `Q` tend to `1`, and it is equivalent to "`Q` is not weakly sofic", by `fg-simple-weakly-sofic-groups-are-finite-field-linear-sofic`.
+- `Q` is an infinite simple group and contains Thompson's group `V` (`gem-empty-hotel-is-simple`). Every element is even a product of at most 16 conjugates of any given element other than `1` and its inverse (`gem-empty-hotel-is-uniformly-simple`). Then the claim says that in every rank model all moves of `Q` tend to `1`, and it is equivalent to "`Q` is not weakly sofic", by `fg-simple-weakly-sofic-groups-are-finite-field-linear-sofic`.
 - A certificate against `Q` is a finite list of its relations and a number `m`: see part 3 of `gem-empty-hotel-all-or-nothing`.
+- The six shuffles without the pairing `iota` and its copy generate a sofic group (`gem-hotel-without-pairing-is-sofic`), so a proof has to use the pairing.
 - `Q` contains the shrinking subgroup with its mover. This part alone is harmless: `gem-glue-is-free-for-weak-soficity`.
 
 ## Attempts
