@@ -12,7 +12,7 @@ a neighbourhood retract.  Suppose that the infinite cyclic covering `unroll K` i
 has no homology in positive degrees.
 
 * `isZero_homology_compl_of_acyclic`: the infinite cyclic covering of the complement of `K` has no
-  homology in positive degrees, wherever `K` lies.
+  homology in positive degrees, wherever `K` lies.  Nothing is said about degree zero.
 * `compl_circle_of_acyclic`: if two independent linear functionals vanish on `K` and at a point
   outside of `K`, then this covering is also simply connected.
 
