@@ -82,9 +82,9 @@ theorem exists_testSystem (hL : Continuous fun y => (L y : E →L[ℝ] E))
       have h2 := (integrableOn_frameVol_iff hL hp _).1 (hD j)
       have h3 := h2.continuousOn_mul
         ((continuous_det_frame hL).inv₀ fun y => (hp y).ne').continuousOn (isCompact_closedBall _ _)
-      refine (h3.congr (ae_of_all _ fun y => ?_)).mono_set
-        (hr.trans (Metric.closedBall_subset_closedBall hj))
-      exact inv_mul_cancel_left₀ (hp y).ne' (D y)
+      have h6 : IntegrableOn D (Metric.closedBall 0 (j : ℝ)) μ :=
+        h3.congr_fun_ae (ae_of_all _ fun y => inv_mul_cancel_left₀ (hp y).ne' (D y))
+      exact h6.mono_set (hr.trans (Metric.closedBall_subset_closedBall hj))
     have h4 : ∀ ξ ∈ S, ∫ z, D z * Stokes.divergence ξ z ∂μ = 0 := by
       intro ξ hξ
       have h5 := h0 _ ⟨ξ, hξ, rfl⟩

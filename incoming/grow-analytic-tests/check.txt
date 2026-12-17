@@ -1,0 +1,2 @@
+# grow-analytic-tests, 2026-12-17T22:52Z: Growth: from increasing test functions to correlations of square summable ones
+GroupApproximation.Growth.Analytic.Tests GroupApproximation.Growth.Rings.chain_eq_later GroupApproximation.Growth.Rings.chain_diff GroupApproximation.Growth.Rings.hasSum_diff GroupApproximation.Growth.Rings.tendsto_diff
