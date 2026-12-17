@@ -18,8 +18,10 @@ Later on 17 December 2026 the question page changed again, under "Who asked, and
 
 ## Names and versions on main
 
-- `a-radial-pair-potential-has-a-crystal`: sha256 `80f1365ed40d91a7620a9f65b1709df8b2ecf0f7f38ed4ac8f5f2dad93ca1cae`
+- `a-radial-pair-potential-has-a-crystal`: sha256 `18153900de9bd0510085af14161405f7b6e760b250ebc17acc108bac1f53870c`
 
 Later on 17 December 2026 the line on D. Ruelle was made more exact, after the author of the page had read the paper in full.
 
 After that ref-models compared the line with the paper and found it right. At its request one sentence was added, on the assumptions which that paper makes from its section 3 on. The other lines of the page were not part of this comparison.
+
+Later on 17 December 2026 one point with a link to `particles-that-like-mirror-images-form-a-crystal` was added under "Who asked, and what is known". Nothing else changed.
