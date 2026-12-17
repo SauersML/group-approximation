@@ -110,6 +110,20 @@ def papers():
         if l.startswith("=="): news("typeset " + l[3:])
     if p.returncode: print(time.strftime("%T"), "typeset:", p.stderr.strip()[-200:], flush=True)
     return True
+def whole(seen=[0]):
+    """Every fetch of main with --depth cuts its history in this clone, for everybody. Take such cuts out of git's list again, if the commits behind them are here."""
+    f = git("rev-parse", "--path-format=absolute", "--git-common-dir").strip() + "/shallow"; here = {"GIT_NO_LAZY_FETCH": "1"}
+    if not os.path.exists(f) or os.stat(f).st_mtime_ns == seen[0]: return
+    for _ in range(60):
+        cut = set(open(f).read().split()) & set(git("rev-list", M, env=here).split())
+        parents = lambda c: re.findall(r"^parent (\w+)$", git("cat-file", "commit", c).split("\n\n")[0], re.M)
+        good = {c for c in cut if all(git("cat-file", "-e", p, ok=True, env=here).returncode == 0 for p in parents(c))}
+        if not good: break
+        try: h = os.open(f + ".lock", os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o644)   # git's own lock for this list
+        except FileExistsError: return
+        os.write(h, "".join(c + "\n" for c in open(f).read().split() if c not in good).encode()); os.close(h); os.replace(f + ".lock", f)
+        print(time.strftime("%T"), "history of main was cut at", *[c[:9] for c in good], "- repaired", flush=True)
+    seen[0] = os.stat(f).st_mtime_ns
 def serve():
     l = open(D + "/lock", "w")
     try: fcntl.flock(l, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -118,7 +132,7 @@ def serve():
     print(time.strftime("%F %T"), "serving", flush=True)
     while time.time() - idle < 2400 or os.path.exists(D + "/until") and time.time() < float(open(D + "/until").read() or 0):
         if papers(): idle = time.time()
-        git("fetch", "-q", "origin", f"+refs/heads/main:{M}", ok=True)
+        git("fetch", "-q", "origin", f"+refs/heads/main:{M}", ok=True); whole()
         T = {l.split("\t")[1].split("/")[1]: l.split()[2] for l in git("ls-tree", "-d", M, "incoming/", ok=True).stdout.decode().split("\n") if l}
         # The order of the lanes stands in incoming/ORDER on main; every round of the builder reads it again.
         skip = [x for l in git("show", f"{M}:incoming/ORDER", ok=True).stdout.decode().split("\n") if l.startswith("skip ") for x in l.split()[1:]]
