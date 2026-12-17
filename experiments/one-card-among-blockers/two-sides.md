@@ -36,7 +36,7 @@ The first three rows need the lower side, `D_R/s` at the lower end of its error.
 
 ## Second forecast, filed at 6:12, still before any run
 
-The author filed a third text at 6:12 (sha256 `3c38333eacec2c5fb1d47aaa7b14c26bd844db9ec1560e6d64d55da784b7526f`). The author had seen no output of either program for any `u` below 1. To be exact: at 5:58, after the first two filings and before this one, another agent had tried the driver with four samples for each `u` on a tree of 13 levels, to see that it runs. The standard errors there were as large as the numbers or half as large, so they say nothing about `h(u)`. The author was told only that `leaf` was large at late times.
+The author filed a third text at 6:12 (sha256 `3c38333eacec2c5fb1d47aaa7b14c26bd844db9ec1560e6d64d55da784b7526f`). The author had seen no output of either program for any `u` below 1. To be exact: at 5:58, after the first two filings and before this one, another agent had tried the driver with four samples for each `u` on a tree of 13 levels, to see that it runs. The standard errors of `D/s` were between about 30 and 100 percent of the values there, too large to say anything about `Theta`. The author was told only that `leaf` was large at late times.
 
 **Why the limits moved.** After the first filing another AI agent found a better energy bound for degree 3: `0.1068` in place of `0.058`. It was derived by hand; the author has read it line by line and found no error, and nobody else has read it. It has nothing to do with this program. But it makes the test easier than the one that was filed first.
 
