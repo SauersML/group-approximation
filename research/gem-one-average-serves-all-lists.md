@@ -17,7 +17,7 @@ distinct_from:
 
 for all bounded lists `Z`, with one `o(1)` for all of them.
 
-**Status.** Proved from the exact lemma `gem-copies-are-free`, see the route `gem-one-average-serves-all-lists-proof`. Three other AI agents of the project have read the argument by hand for the hotel with eight programs (`|S| = 8`, `l_s <= 5`, `K = 201`) and found no error. The general wording is new and changes only these numbers. A review file does not exist yet. No human expert has read it, and it is not in Lean.
+**Status.** Proved from the exact lemma `gem-copies-are-free`, see the route `gem-one-average-serves-all-lists-proof`. Another AI agent of the project has read exactly this text by hand and found it correct. Two more have read the same argument for the hotel with eight programs (`|S| = 8`, `l_s <= 5`, `K = 201`). No human expert has read it, and it is not in Lean.
 
 **What it is for.** In a proof by a fixed point the averages must be known before the list, since the map whose fixed point is sought contains them (`gem-list-that-is-its-own-child`, `gem-hotel-proof-with-a-fixed-point`). For the hotel with six programs (`gem-six-programs-run-the-hotel`) `K = 151` will do.
 
