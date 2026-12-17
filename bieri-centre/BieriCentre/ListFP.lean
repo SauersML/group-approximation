@@ -74,10 +74,12 @@ lemma bd_emb_zero (z : GoodList Good 0 →₀ ℤ) : bd (emb Good 0 z) = single 
   | zero => rw [map_zero, map_zero, map_zero, single_zero]
   | add x y hx hy => rw [map_add, map_add, hx, hy, map_add, single_add]
   | single x m =>
-    obtain ⟨l, h1, h2⟩ := x
-    obtain ⟨v, rfl⟩ := List.length_eq_one_iff.1 h2
-    rw [emb_single, bd_single, aug_single, bdList, bdList, map_zero, sub_zero, smul_single,
-      smul_eq_mul, mul_one]
+    have key : ∀ l : List V, l.length = 0 + 1 → bd (single l m) = single [] m := by
+      intro l h
+      obtain ⟨v, rfl⟩ := List.length_eq_one_iff.1 h
+      rw [bd_single, bdList, bdList, map_zero, sub_zero, smul_single, smul_eq_mul, mul_one]
+    rw [emb_single, aug_single]
+    exact key x.1 x.2.2
 
 /-- **The criterion.** -/
 theorem GroupFP.of_good_lists (ρ : G →* Equiv.Perm V)

@@ -217,6 +217,7 @@ lemma goodCol_map [Nontrivial R] (hcC : c ∈ C) {g : Amb ι R} (hg : g ∈ Gam 
   | nil => exact fun _ => trivial
   | cons y l ih =>
     rintro ⟨h1, ⟨h2, h3, h4, h5⟩, i, h6, h7, h8⟩
+    rw [List.map_cons]
     refine ⟨ih h1, ⟨?_, ?_, fun x hx hxc => ?_, fun x hx => ?_⟩, b i, ⟨hΩ b hb i h6.1, ?_,
       fun x hx hxc => ?_⟩, ?_, ?_⟩
     · rw [fst_coord hp (hg3 c hcC), h2]
