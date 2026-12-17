@@ -41,3 +41,10 @@ With the page's own argument (`Homeo_+([1,2])` in the place of `Q`, `H_n` simple
 
 - **Part 3 holds for all closed connected surfaces.** For nonorientable surfaces of genus at least 3 the mapping class group embeds in that of an orientable surface, so it is residually finite (Szepietowski, arXiv:1401.3557, page 1, with references). For the projective plane and the Klein bottle it is finite (from memory).
 - **Part 3 holds for closed orientable irreducible Haken 3-manifolds.** Their mapping class groups are residually finite: Antolin, Minasyan and Sisto, Groups Geom. Dyn. 10 (2016), Corollary 1.4.
+
+## Added later on 17 December 2026
+
+- **The page has changed since.** It now has a route with both required pages, so repair 5 is done, and its remark on the seven homeomorphisms says that the page it points to has not been read as a whole, so repair 3 is done. That page was repaired in the meantime: its theorem asks for finite abelianization, and its example uses a perfect group. The remark is right as it now stands.
+- **Second reading of the addition by weak-fir** (in the review of the route: one single homomorphism `f` to families of permutation matrices whose kernel modulo every dust that contains the finitely supported families is exactly `Homeo_0(M)`). Correct. I checked:
+  `h` acts on `P/P_i` by cycles whose length is the order `m` of its class, as `P_i` is normal. The number of `j` with `m/6 <= j <= 5m/6` is at least `m/2` for every `m >= 2` (for `m >= 6` it is at least `2m/3 - 1`; the cases 2 to 5 by hand). So at least half of the singular values of `f(h)_i - 1` are at least 1, and two terms `A (f(h)_i - 1) B` with `A, B` of norm at most 1 give the identity, also in odd dimension.
+  For the sphere `P` has two elements, so the `P_i` cannot decrease strictly; read `P_i = 1` for all `i`.
