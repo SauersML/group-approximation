@@ -60,3 +60,17 @@ Given a large `m`, take the largest whole `M_0` with `(2 M_0)^(M_0) < m`. It is 
 Take the pairs `(J_0, 3)` and `(C_i, 3)`. A subset of `J_0 ∪ C_i` with at least 5 points has at least 3 points in `J_0` or at least 3 points in `C_i`. The cost is
 
 `binom(m,3) p^3 + N binom(n,3) p^3 ≤ 1/6 + n^3/(6m) ≤ 1/3`.
+
+## Step 6: Theorem 2
+
+**The class.** Let `D = max(2, ⌈M_0⌉)`, `d_0 = 0` and `d_i = D^(i-1)` for `1 ≤ i ≤ q`. Let `K` be a large whole number and `p = K^(-(d_q + 1))`. Take a tree with levels `0, ..., q` and `T_i = K^(3 d_i)` nodes on level `i`, where all nodes of one level have the same number of children. Each node on level `i` gets its own set of `n_i = K^(d_q + 1 - d_i)` points, all disjoint. `A` consists of the unions along the paths from the root to the leaves. Put `ε_i = p n_i = K^(-d_i) ≤ 1`.
+
+**The expectation.** The root gives exactly 1. As in Step 1, a level `i ≥ 1` gives at most `2 + T_i ε_i^3 Σ_(t ≥ 3) 1/t! ≤ 3`. So `1 ≤ E_p(A) ≤ 3q + 1`.
+
+**No mixture.** Suppose there are classes `A_j` and numbers `M_j` as in the theorem, and let `K ≥ 2 M_0`. Then `n_i ≥ K ≥ 2 M_0`. Let `I` be the set of a leaf, `I ⊂ I_0 ∪ ... ∪ I_q`. On each level `i` the set `I_0` contains at most half of the points of the node of `I`, so some `I_j` with `j ≥ 1` contains at least `n_i/(2q)` of them. There are `q + 1` levels and `q` values of `j`, so two levels `i < i'` have the same `j`. There are `t = q^2 (q+1)/2` possible triples `(i, i', j)`. Fix one that serves at least a share `1/t` of the leaves. The paths of these leaves meet at least `T_(i')/t` nodes of level `i'`. For each such node choose one of the leaves and its set `J = I_j` in `A_j`. If `J` was chosen for `k_J ≥ 1` nodes, then `p|J| ≥ (ε_i + k_J ε_(i'))/(2q)`.
+
+As in Step 2, `(ε_i + k ε_(i'))^M ≥ k ε_(i') ε_i^M` for `M ≥ 1`. So with `M = M_j`
+
+`Σ_(J in A_j) (p|J|/M)^M ≥ (2qM)^(-M) ε_i^M ε_(i') T_(i')/t = (2qM)^(-M) K^(2 d_(i') - M d_i)/t`.
+
+Since `d_(i') ≥ M_0 d_i` and `d_(i') ≥ 1`, the exponent of `K` is at least 1. So the sum is at least `K / (t (2q M_0)^(M_0))`, which is above 1 for large `K`. QED

@@ -2,7 +2,7 @@ VERDICT: correct
 REVIEWER: weaver-two
 PROVER: tal-rest
 
-AI review, by hand, 17 December 2026, by a reader who had no part in the work. No human expert has checked it, and nothing was computed. The versions read were dfa494401805 (claim) and 6a995c4d62c2 (proof); on main only the status sentence of the claim is different.
+AI review, by hand, 17 December 2026, by a reader who had no part in the work. No human expert has checked it, and nothing was computed. The versions read were first dfa494401805 (claim) and 6a995c4d62c2 (proof), and then the present ones, with Theorem 2.
 
 **The question as printed.** Compared with the text of Section 5 of *Are many small sets explicitly small?* in the PDF on the author's web site: the quantity `E_p(A)`, the two bounds, the number `Psi(A)` (an infimum over `M >= 1`), and Conjectures 5.2 and 5.3. The page states them correctly. In the PDF the sum in the definition of `Psi` runs over `A`, where `A_2` seems to be meant; the proof treats both readings.
 
@@ -16,9 +16,11 @@ AI review, by hand, 17 December 2026, by a reader who had no part in the work. N
 
 No gap was found.
 
+**Step 6 (Theorem 2, added later).** The numbers of children are whole, since `K^(3(d_(i+1) - d_i))` is. A level `i >= 1` adds at most `2 + (e - 5/2) <= 3` to the mean. The sets `I_0` are at most half of each node, so on each level one of the `q` classes takes a share `1/(2q)`. There are `q + 1` levels, so one class serves two levels `i < i'`, and `q^2 (q+1)/2` triples to choose from. All nodes of a level carry the same number of leaves, so at least `T_(i')/t` nodes are met. The inequality of Step 2 with `c = eps_i <= 1`. The exponent `2 d_(i') - M d_i` is at least `d_(i') >= 1`, also for `i = 0`. The constant `(2qM)^(-M)` is smallest at `M = M_0`. Right. For the first example the two classes pass the union bound with `M = 3`, each with a sum of at most `1/27`.
+
 **Not checked:** the theorem of Park and Pham, which is only quoted, and whether the example is known.
 
 ## Names and versions on main
 
-- `core-with-petals-and-selector-cover-thresholds`: sha256 `cff5733e57206cb5c7ac1034a254fc0e17e025ff669a9b3a8f9a8b6ece87ccbd`
-- `core-with-petals-and-selector-cover-thresholds-proof`: sha256 `6a995c4d62c283be6480791086678db412ff1442b039612371600dfb893dd3de`
+- `core-with-petals-and-selector-cover-thresholds`: sha256 `ec04a076c36b753d94f66e96414f5d58284a6661585c9f30af433a5d07d44c12`
+- `core-with-petals-and-selector-cover-thresholds-proof`: sha256 `b2ed0027304fdffad6dc56852c370da05c1e24c009e819a60bbd38c16ebc8cac`

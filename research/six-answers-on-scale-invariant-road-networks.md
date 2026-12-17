@@ -29,7 +29,7 @@ The axioms (a *SIRSN*) and `E(∞,r)`, `p(1)`, `D_1` are explained on the page n
 | 3 | all possible values of `(E D_1, ℓ, p(1))` | open |
 | 4 | least `ℓ` for given `E D_1` | (i) better exponent here, by Aldous's method; the true exponent for SIRSNs is open; (ii) optimal networks: open |
 | 5 | finite traffic | A. Kriebel, October 2026: yes for `β ≤ 3` where the traffic is defined, and with a moment condition for `β > 3`; second proof here for `β ≠ 3`; without moments open for `β > 3` |
-| 6 | four implications between properties | (iv) does not hold, here; (i), (ii), (iii) open |
+| 6 | four implications between properties | (iv) does not hold, here; (i) does not hold, see `finite-road-length-does-not-bound-the-major-roads`; (ii), (iii) open |
 | 7 | one infinite system of major roads? | one or two, see the page named above |
 | 8 | mean of the longest route from a point | not always finite, here; finite for Poisson lines and under moment conditions (Kriebel) |
 | 9 | length of the network on `k` points | not always `ℓk`, here; true if `t^4 P(D_1 > t) → 0` (Kriebel), and for the binary hierarchy and Poisson lines (Shmalo) |
@@ -48,7 +48,7 @@ The axioms (a *SIRSN*) and `E(∞,r)`, `p(1)`, `D_1` are explained on the page n
 
 ## Attempts and limits
 
-* *Question 6 (i)*, whether finite `ℓ` implies finite `p(1)`: the network of two trees cannot decide it, since there `p(1) ≤ 2 + 2√2` for every rule. A mixture of networks with bounded `ℓ` and `E D_1` and unbounded `p(1)` would do it. The binary hierarchy with speeds that hardly depend on the size of the road looks right: a rough count gives `p(1)` of order `1/η` and `ℓ` of order `1/√η` when the speed grows like `(size)^η`. Not proved.
+* *Question 6 (i)*, whether finite `ℓ` implies finite `p(1)`: the network of two trees cannot decide it, since there `p(1) ≤ 2 + 2√2` for every rule. It is answered by a mixture of street grids that are refined by large factors: `ℓ` is finite and `p(1)` is not, see `finite-road-length-does-not-bound-the-major-roads`.
 * *Question 6 (ii)*, whether unique infinite geodesics must merge: we tried a network of two trees with bridges. It broke at small bridges, which let every point change its tree at almost no cost.
 * *Question 5 for `β > 3` without moments*: we expect that some condition is needed, but have no example.
 
