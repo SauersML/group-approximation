@@ -17,7 +17,6 @@ sum over all numbers of rings.
 set_option autoImplicit false
 
 open Finset Function
-open scoped Nat
 
 namespace GroupApproximation.Growth.Exact
 
@@ -171,12 +170,12 @@ theorem once_box (F : Front → ℝ) (h : Front) : (boxRule N m a b p q 0).once 
         (((p * stepUp (-a) * F (h.liftLeft (-N) 1) + q * stepUp a * F (h.liftLeft (-N) (-1))) +
           (p * stepUp b * F (h.liftRight N 1) + q * stepUp (-b) * F (h.liftRight N (-1)))) +
           ∑ w : Place N m × Equiv.Perm (Fin (m + 1)),
-            0 / ((m + 1)! : ℝ) * F (h.redraw w.1 w.2)) := by
+            0 / (Nat.factorial (m + 1) : ℝ) * F (h.redraw w.1 w.2)) := by
     rw [Rings.once_apply, Fintype.sum_sum_type, Fintype.sum_sum_type, Fintype.sum_sum_type,
       Fintype.sum_sum_type, Fintype.sum_bool, Fintype.sum_bool]
     rfl
   have h2 : ∑ w : Place N m × Equiv.Perm (Fin (m + 1)),
-      0 / ((m + 1)! : ℝ) * F (h.redraw w.1 w.2) = 0 :=
+      0 / (Nat.factorial (m + 1) : ℝ) * F (h.redraw w.1 w.2) = 0 :=
     sum_eq_zero fun w _ ↦ by rw [zero_div, zero_mul]
   rw [h1, h2, sum_add_distrib, add_zero]
 
@@ -355,7 +354,7 @@ theorem semi_pair_le {Ω I : Type*} [Fintype I] {R : Rings Ω I} {F : Ω → ℝ
     R.semi t F w + R.semi t F x ≤ R.semi t F y + R.semi t F z := by
   have s := fun v ↦ Rings.hasSum_semi_once hF t v
   refine hasSum_le (fun n ↦ ?_) ((s w).add (s x)) ((s y).add (s z))
-  have p : 0 ≤ Real.exp (-(t * R.total)) * (t ^ n / (n ! : ℝ)) := by positivity
+  have p : 0 ≤ Real.exp (-(t * R.total)) * (t ^ n / (Nat.factorial n : ℝ)) := by positivity
   refine (le_of_eq ?_).trans ((mul_le_mul_of_nonneg_left (h n) p).trans (le_of_eq ?_)) <;> ring
 
 /-- The height at a site moves by a bounded amount with every ring, so a function of it that grows
@@ -427,7 +426,7 @@ theorem boxHill : BoxHill := by
     rw [e1, e2]
     linarith
   have e : Fits N c (-1) (fun (h : Front) s ↦ -h s) fun h ↦ φ (h x) :=
-    ⟨_, inside_site (fun v ↦ -φ (-v)) h1 h2, valley_site (φ := fun v ↦ -φ (-v)) hr x, fun h ↦ by
+    ⟨_, inside_site (fun v ↦ -φ (-v)) h1 h2, valley_site (f := fun v ↦ -φ (-v)) hr x, fun h ↦ by
       change φ (h x) = -1 * -φ (- -h x)
       rw [neg_neg]
       ring⟩

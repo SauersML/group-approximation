@@ -37,9 +37,10 @@ theorem DirCx.finPoly_nu (n : ℕ) : ∀ (K : DirCx) (hK : K.Good), Fintype.card
   | zero => exact fun K hK h => base K hK (Fintype.card_eq_zero_iff.1 (Nat.le_zero.1 h))
   | succ n ih =>
     intro K hK h
-    rcases isEmpty_or_nonempty K.B with hE | ⟨b₀⟩
+    rcases isEmpty_or_nonempty K.B with hE | hN
     · exact base K hK hE
     · -- a basis element of the highest dimension is the last cell
+      obtain ⟨b₀⟩ := hN
       obtain ⟨b, -, hb⟩ :=
         Finset.exists_max_image Finset.univ K.dim ⟨b₀, Finset.mem_univ b₀⟩
       have hS : K.Closed fun a => a ≠ b := by
@@ -51,10 +52,23 @@ theorem DirCx.finPoly_nu (n : ℕ) : ∀ (K : DirCx) (hK : K.Good), Fintype.card
       obtain ⟨σ, hσ⟩ := steiner_attach (K.sub (fun a => a ≠ b) hS) K (DirCx.sub_good hS hK) hK
         (DirCx.subIncl hS) b fun a => DirCx.mem_range_subIncl hS
       refine NUCat.FinPoly.cell _ _ σ _ (ih _ (DirCx.sub_good hS hK) ?_) hσ
-      have h₁ := Fintype.card_subtype_lt (p := fun a : K.B => a ≠ b) (x := b) fun h' => h' rfl
+      have h₁ : Fintype.card (K.sub (fun a => a ≠ b) hS).B < Fintype.card K.B :=
+        Fintype.card_lt_of_injective_of_notMem (DirCx.subIncl hS).toFun (DirCx.subIncl hS).inj
+          (b := b) fun h' => (DirCx.mem_range_subIncl hS).1 h' rfl
       exact Nat.le_of_lt_succ (lt_of_lt_of_le h₁ h)
 
 namespace SSSet
+
+/-- Maps of semi-simplicial sets are compatible with faces. -/
+theorem app_map_apply {X Y : SSSet} (t : X ⟶ Y) {k l : SemiSimplexCategory} (β : l ⟶ k)
+    (x : X.obj (op k)) : t.app (op l) (X.map β.op x) = Y.map β.op (t.app (op k) x) :=
+  NatTrans.naturality_apply t β.op x
+
+/-- The faces of a simplex of the nerve. -/
+theorem nerve_map {C : NUCat.{0}} {k l : SemiSimplexCategory} (β : l ⟶ k)
+    (f : oriental k.len ⟶ C) :
+    ((streetNerve.obj C).map β.op (show (streetNerve.obj C).obj (op k) from f) :
+      oriental l.len ⟶ C) = orientalMap (SemiSimplexCategory.homEquiv β) ≫ f := rfl
 
 /-! ## Maps from a part of the simplex are functors -/
 
@@ -155,7 +169,9 @@ theorem simplexAt_comp {k l : SemiSimplexCategory} (α : k ⟶ SemiSimplexCatego
     Subtype.ext ((toFunctor_map_val G β.op a).trans (simplex_map β.op α)).symm
   have h₁ : t.app (op l) b = t.app (op l) (G.toFunctor.map β.op a) :=
     congrArg (fun x => t.app (op l) x) h₀
-  exact h₁.trans (NatTrans.naturality_apply t β.op a)
+  have h₂ : t.app (op l) (G.toFunctor.map β.op a) =
+      (streetNerve.obj C).map β.op (t.app (op k) a) := app_map_apply t β a
+  exact h₁.trans (h₂.trans (nerve_map β (simplexAt G t α h)))
 
 theorem simplexAt_congr {k : SemiSimplexCategory} {α β : k ⟶ SemiSimplexCategory.mk N}
     (e : α = β) (h : α ∈ G.obj (op k)) (h' : β ∈ G.obj (op k)) :
@@ -175,21 +191,36 @@ theorem simplexAt_atom {k r : SemiSimplexCategory} (α : k ⟶ SemiSimplexCatego
     ((incl β).functor_atom (DirCx.simplex_good r.len) (DirCx.simplex_good k.len)
       (DirCx.whole r.len)).symm
 
+/-- Equal faces of two faces have equal values at the top arrow. -/
+theorem simplexAt_top_congr {k k' r : SemiSimplexCategory} {α : k ⟶ SemiSimplexCategory.mk N}
+    {α' : k' ⟶ SemiSimplexCategory.mk N} (h : α ∈ G.obj (op k)) (h' : α' ∈ G.obj (op k'))
+    {β : r ⟶ k} {β' : r ⟶ k'} (e : β ≫ α = β' ≫ α') :
+    (simplexAt G t (β ≫ α) (mem_comp G h β)).toFun
+        (DirCx.atom (DirCx.simplex_good r.len) (DirCx.whole r.len)) =
+      (simplexAt G t (β' ≫ α') (mem_comp G h' β')).toFun
+        (DirCx.atom (DirCx.simplex_good r.len) (DirCx.whole r.len)) :=
+  congrArg (fun f : oriental r.len ⟶ C => NUCat.Hom.toFun f
+    (DirCx.atom (DirCx.simplex_good r.len) (DirCx.whole r.len)))
+    (simplexAt_congr G t e (mem_comp G h β) (mem_comp G h' β'))
+
 /-- **A map from a part of the simplex to the nerve of `C` is a functor to `C`.** -/
 theorem exists_functor_of_map : ∃ F : (part G).nu (part_good G) ⟶ C,
     ∀ (k : SemiSimplexCategory) (α : k ⟶ SemiSimplexCategory.mk N) (h : α ∈ G.obj (op k)),
       toPartFunctor G α h ≫ F = simplexAt G t α h := by
-  obtain ⟨F, hF⟩ := DirCx.exists_glue (part_good G) (D := C)
+  refine (DirCx.exists_glue (part_good G) (D := C)
     (J := Σ k : SemiSimplexCategory, {α : k ⟶ SemiSimplexCategory.mk N // α ∈ G.obj (op k)})
     (fun j => DirCx.simplex j.1.len) (fun j => DirCx.simplex_good j.1.len)
-    (fun j => toPart G j.2.1 j.2.2) (fun j => simplexAt G t j.2.1 j.2.2) ?_ ?_
-  · exact ⟨F, fun k α h => hF ⟨k, α, h⟩⟩
+    (fun j => toPart G j.2.1 j.2.2) (fun j => simplexAt G t j.2.1 j.2.2) ?_ ?_).elim
+    fun F hF => ⟨F, fun k α h => hF ⟨k, α, h⟩⟩
   · rintro ⟨s, k, α, hα, hs⟩
-    exact ⟨⟨k, α, hα⟩, DirCx.whole k.len, Subtype.ext hs⟩
+    have e : (toPart G α hα).toFun (DirCx.whole k.len) = ⟨s, k, α, hα, hs⟩ := Subtype.ext hs
+    exact ⟨⟨k, α, hα⟩, DirCx.whole k.len, e⟩
   · rintro ⟨k, α, hα⟩ ⟨k', α', hα'⟩ a a' h
-    have h₁ : (incl α).toFun a = (incl α').toFun a' := congrArg Subtype.val h
-    obtain ⟨r, β, hβ⟩ := exists_face a
-    obtain ⟨r', β', hβ'⟩ := exists_face a'
+    have h₀ : (toPart G α hα).toFun a = (toPart G α' hα').toFun a' := h
+    have h₁ : (incl α).toFun a = (incl α').toFun a' :=
+      congrArg (fun x : (part G).B => (partIncl G).toFun x) h₀
+    obtain ⟨r, β, hβ⟩ := exists_face (m := k) a
+    obtain ⟨r', β', hβ'⟩ := exists_face (m := k') a'
     have e : (incl (β ≫ α)).toFun (DirCx.whole r.len) =
         (incl (β' ≫ α')).toFun (DirCx.whole r'.len) :=
       (incl_comp β α _).trans ((congrArg (incl α).toFun hβ).trans (h₁.trans
@@ -199,9 +230,8 @@ theorem exists_functor_of_map : ∃ F : (part G).nu (part_good G) ⟶ C,
         e).trans (card_incl_whole (β' ≫ α')))
     obtain rfl : r = r' := SemiSimplexCategory.ext (Nat.succ.inj e₁)
     have e₂ : β ≫ α = β' ≫ α' := hom_eq_of_incl_whole e
-    exact (simplexAt_atom G t α hα β hβ).trans ((congrArg (fun f : oriental _ ⟶ C =>
-      NUCat.Hom.toFun f (DirCx.atom (DirCx.simplex_good _) (DirCx.whole _)))
-        (simplexAt_congr G t e₂ _ _)).trans (simplexAt_atom G t α' hα' β' hβ').symm)
+    exact (simplexAt_atom G t α hα β hβ).trans ((simplexAt_top_congr G t hα hα' e₂).trans
+      (simplexAt_atom G t α' hα' β' hβ').symm)
 
 variable {t}
 
@@ -307,13 +337,17 @@ theorem atom_opp (e : Bool) :
     (DirCx.atom_simplexOn _ _)).trans ?_
   change Simplex.af e Finset.univ (Finset.univ.erase k) = _
   unfold Simplex.af
-  refine if_congr ⟨fun h => h.2 k ?_, fun h => ⟨Finset.erase_subset _ _, fun w hw => ?_⟩⟩ rfl rfl
-  · exact Finset.mem_sdiff.2 ⟨Finset.mem_univ k, fun h' => (Finset.mem_erase.1 h').1 rfl⟩
-  · have hw' := (Finset.mem_sdiff.1 hw).2
+  by_cases h : Simplex.par (Finset.univ.erase k) k = e
+  · rw [if_pos h]
+    refine if_pos ⟨Finset.erase_subset _ _, fun w hw => ?_⟩
+    have hw' := (Finset.mem_sdiff.1 hw).2
     have hwk : w = k := Classical.byContradiction fun h' =>
       hw' (Finset.mem_erase.2 ⟨h', Finset.mem_univ w⟩)
     rw [hwk]
     exact h
+  · rw [if_neg h]
+    exact if_neg fun h' => h (h'.2 k (Finset.mem_sdiff.2
+      ⟨Finset.mem_univ k, fun h₁ => (Finset.mem_erase.1 h₁).1 rfl⟩))
 
 theorem faces_horn (s : (DirCx.simplex (n + 1)).B) :
     Faces (avoiding (n + 1) {i | i ≠ k}) s ↔ s ≠ DirCx.whole (n + 1) ∧ s ≠ opp k := by

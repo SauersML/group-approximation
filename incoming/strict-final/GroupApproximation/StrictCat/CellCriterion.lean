@@ -274,6 +274,49 @@ theorem wsum_face (h : ∀ f, ∑ e, ξ e * C.bd e f = 0) :
       rw [← Finset.sum_mul, C.bd_bd, zero_mul]
     · exact ih l fun q c => C.bd q a * F a (Tuple.cons a c)
 
+/-- Leaving out the first cell gives zero if the boundaries of the first cells have an even number
+of elements. -/
+theorem wsum_first (h : ∀ c, C.weight ξ k c ≠ 0 → ∑ a, C.bd (c 0) a = 0)
+    (V : (Fin (k + 1) → D.P) → ZMod 2) :
+    C.wsum ξ (k + 1) (fun c => V (C.place ∘ (c ∘ Fin.succ))) = 0 := by
+  refine (C.wsum_head (ξ := ξ) k fun (_ : C.Q) (c : Fin (k + 1) → C.Q) =>
+    V (C.place ∘ c)).trans ?_
+  refine (C.wsum_sum (ξ := ξ) (k := k) Finset.univ fun (a : C.Q) (c : Fin (k + 1) → C.Q) =>
+    C.bd (c 0) a * V (C.place ∘ c)).symm.trans ?_
+  refine C.wsum_eq_zero fun c hc => ?_
+  exact (Finset.sum_mul Finset.univ (C.bd (c 0)) (V (C.place ∘ c))).symm.trans
+    (mul_eq_zero_of_left (h c hc) _)
+
+/-- The faces other than the first, together. -/
+theorem wsum_others (h : ∀ f, ∑ e, ξ e * C.bd e f = 0) (V : (Fin (k + 1) → D.P) → ZMod 2) :
+    C.wsum ξ (k + 1)
+      (fun c => ∑ i : Fin (k + 1), V (C.place ∘ (c ∘ i.succ.succAbove))) = 0 := by
+  have h₁ (i : Fin (k + 1)) :
+      C.wsum ξ (k + 1) (fun c => V (C.place ∘ (c ∘ i.succ.succAbove))) = 0 :=
+    C.wsum_face h i fun (_ : C.Q) (c : Fin (k + 1) → C.Q) => V (C.place ∘ c)
+  exact (C.wsum_sum (ξ := ξ) (k := k + 1) Finset.univ
+    fun (i : Fin (k + 1)) (c : Fin (k + 1 + 1) → C.Q) =>
+      V (C.place ∘ (c ∘ i.succ.succAbove))).trans (Finset.sum_eq_zero fun i _ => h₁ i)
+
+/-- All faces together. -/
+theorem wsum_facets (h : ∀ f, ∑ e, ξ e * C.bd e f = 0)
+    (h' : ∀ c, C.weight ξ k c ≠ 0 → ∑ a, C.bd (c 0) a = 0)
+    (V : (Fin (k + 1) → D.P) → ZMod 2) :
+    C.wsum ξ (k + 1)
+      (fun c => ∑ i : Fin (k + 1 + 1), V ((C.place ∘ c) ∘ i.succAbove)) = 0 := by
+  have h₁ (c : Fin (k + 1 + 1) → C.Q) :
+      ∑ i : Fin (k + 1 + 1), V ((C.place ∘ c) ∘ i.succAbove) = V (C.place ∘ (c ∘ Fin.succ)) +
+        ∑ i : Fin (k + 1), V (C.place ∘ (c ∘ i.succ.succAbove)) := by
+    have h₂ : (C.place ∘ c) ∘ (0 : Fin (k + 1 + 1)).succAbove = C.place ∘ (c ∘ Fin.succ) :=
+      congrArg (fun s : Fin (k + 1) → Fin (k + 1 + 1) => C.place ∘ (c ∘ s)) Fin.succAbove_zero
+    exact (Fin.sum_univ_succ fun i : Fin (k + 1 + 1) =>
+      V ((C.place ∘ c) ∘ i.succAbove)).trans (congrArg (fun v => V v +
+        ∑ i : Fin (k + 1), V (C.place ∘ (c ∘ i.succ.succAbove))) h₂)
+  refine (C.wsum_congr (ξ := ξ) (k := k + 1) fun c _ => h₁ c).trans ?_
+  refine (C.wsum_add (ξ := ξ) (k := k + 1) (fun c => V (C.place ∘ (c ∘ Fin.succ)))
+    fun c => ∑ i : Fin (k + 1), V (C.place ∘ (c ∘ i.succ.succAbove))).trans ?_
+  exact (congrArg₂ (· + ·) (C.wsum_first h' V) (C.wsum_others h V)).trans (add_zero 0)
+
 /-! ## Cutting the chains at one cell -/
 
 theorem wsum_by_head (h : C.Q → ZMod 2) (Y : (Fin (k + 1) → C.Q) → ZMod 2) :
@@ -401,30 +444,39 @@ theorem pair_succ (hN : N = n + 1 + r) (hdeg : ∀ e, ξ e ≠ 0 → C.deg e = N
       (if (D.shape (C.place (c 0))).dim b = 0 then x (k + 1) (C.place ∘ c) else 0)) =
       C.bdryPart ξ u g (k + 1) + C.bdryPart ξ u g k := by
   -- the faces other than the first
+  have f₁ (i : Fin (k + 1)) : C.wsum ξ (k + 1) (fun c => ∑ b, g (c 0) b *
+      u k (C.place ∘ (c ∘ i.succ.succAbove)) (C.place (c 0)) b) = 0 :=
+    C.wsum_face hcl i fun (q : C.Q) (c : Fin (k + 1) → C.Q) =>
+      ∑ b, g q b * u k (C.place ∘ c) (C.place q) b
   have p₁ : C.wsum ξ (k + 1) (fun c => ∑ i : Fin (k + 1), ∑ b, g (c 0) b *
       u k (C.place ∘ (c ∘ i.succ.succAbove)) (C.place (c 0)) b) = 0 :=
-    (C.wsum_sum Finset.univ fun i c => ∑ b, g (c 0) b *
-      u k (C.place ∘ (c ∘ i.succ.succAbove)) (C.place (c 0)) b).trans
-      (Finset.sum_eq_zero fun i _ => C.wsum_face hcl i fun q c =>
-        ∑ b, g q b * u k (C.place ∘ c) (C.place q) b)
+    (C.wsum_sum (ξ := ξ) (k := k + 1) Finset.univ
+      fun (i : Fin (k + 1)) (c : Fin (k + 1 + 1) → C.Q) => ∑ b, g (c 0) b *
+        u k (C.place ∘ (c ∘ i.succ.succAbove)) (C.place (c 0)) b).trans
+      (Finset.sum_eq_zero fun i _ => f₁ i)
   -- the first face
   have p₂ : C.wsum ξ (k + 1) (fun c => ∑ b, g (c 0) b *
       ∑ a, D.inc (C.place (c 0)) (C.place ((c ∘ Fin.succ) 0)) b a *
         u k (C.place ∘ (c ∘ Fin.succ)) (C.place ((c ∘ Fin.succ) 0)) a) =
       C.bdryPart ξ u g k := by
-    refine (C.wsum_head k fun q c => ∑ b, g q b * ∑ a, D.inc (C.place q) (C.place (c 0)) b a *
-      u k (C.place ∘ c) (C.place (c 0)) a).trans ?_
-    refine (C.wsum_sum Finset.univ fun q c => C.bd (c 0) q * ∑ b, g q b *
+    refine (C.wsum_head (ξ := ξ) k fun (q : C.Q) (c : Fin (k + 1) → C.Q) => ∑ b, g q b *
       ∑ a, D.inc (C.place q) (C.place (c 0)) b a *
-        u k (C.place ∘ c) (C.place (c 0)) a).symm.trans ?_
+        u k (C.place ∘ c) (C.place (c 0)) a).trans ?_
+    refine (C.wsum_sum (ξ := ξ) (k := k) Finset.univ
+      fun (q : C.Q) (c : Fin (k + 1) → C.Q) => C.bd (c 0) q * ∑ b, g q b *
+        ∑ a, D.inc (C.place q) (C.place (c 0)) b a *
+          u k (C.place ∘ c) (C.place (c 0)) a).symm.trans ?_
     refine C.wsum_congr fun c hc => ?_
     have hc₂ := (C.weight_chain hdeg k c hc).2
     refine (C.push_pair g (c 0) (u k (C.place ∘ c) (C.place (c 0)))).trans ?_
     refine Finset.sum_congr rfl fun a _ => ?_
     have h₁ := g_bd (c 0) a (by omega) (by omega)
     rw [h₁]
-  refine Eq.trans (C.wsum_congr fun c hc => ?_)
-    ((C.wsum_add₃ (v₁ := C.bdryPart ξ u g (k + 1)) rfl p₁ p₂).trans (by rw [add_zero]))
+  have p₀ : C.wsum ξ (k + 1) (fun c => ∑ a, C.bdry g (c 0) a *
+      u (k + 1) (C.place ∘ c) (C.place (c 0)) a) = C.bdryPart ξ u g (k + 1) := rfl
+  have p₃ := (C.wsum_add₃ p₀ p₁ p₂).trans
+    (congrArg (· + C.bdryPart ξ u g k) (add_zero (C.bdryPart ξ u g (k + 1))))
+  refine Eq.trans (C.wsum_congr fun c hc => ?_) p₃
   obtain ⟨hc₁, hc₂⟩ := C.weight_chain hdeg (k + 1) c hc
   have key (b : (D.shape (C.place (c 0))).B) : g (c 0) b *
       (if (D.shape (C.place (c 0))).dim b = 0 then x (k + 1) (C.place ∘ c) else 0) =
@@ -438,8 +490,15 @@ theorem pair_succ (hN : N = n + 1 + r) (hdeg : ∀ e, ξ e ≠ 0 → C.deg e = N
     · simp only [hb, zero_mul, Finset.sum_const_zero, add_zero]
     · have h₃ := g_dim _ b (by omega) (by omega) hb
       have h₄ : k + 1 + (D.shape (C.place (c 0))).dim b = n + 1 := by omega
-      exact (congrArg (g (c 0) b * ·) (h.succ_inc hc₁ b h₄)).trans
-        (mul_add_sum Finset.univ _ _ _ _)
+      have h₅ : (if (D.shape (C.place (c 0))).dim b = 0 then x (k + 1) (C.place ∘ c) else 0) =
+          ∑ a, ((D.shape (C.place (c 0))).d b a : ZMod 2) *
+            u (k + 1) (C.place ∘ c) (C.place (c 0)) a +
+          ∑ i : Fin (k + 1), u k (C.place ∘ (c ∘ i.succ.succAbove)) (C.place (c 0)) b +
+          ∑ a, D.inc (C.place (c 0)) (C.place ((c ∘ Fin.succ) 0)) b a *
+            u k (C.place ∘ (c ∘ Fin.succ)) (C.place ((c ∘ Fin.succ) 0)) a :=
+        h.succ_inc hc₁ b h₄
+      rw [h₅]
+      exact mul_add_sum Finset.univ _ _ _ _
   refine (Finset.sum_congr rfl fun b _ => key b).trans ?_
   rw [Finset.sum_add_distrib, Finset.sum_add_distrib]
   exact congrArg₂ (· + ·) (congrArg₂ (· + ·)
@@ -512,7 +571,7 @@ theorem pointChain_of_ne {f : C.Q} {b : (D.shape (C.place f)).B} {e : C.Q} (h : 
     (a : (D.shape (C.place e)).B) : C.pointChain f b e a = 0 :=
   if_neg h
 
-theorem push_pointChain {f : C.Q} {b : (D.shape (C.place f)).B} {e : C.Q} (he : 4 ≤ C.deg e)
+theorem push_pointChain {f : C.Q} {b : (D.shape (C.place f)).B} {e : C.Q}
     (a : (D.shape (C.place e)).B) : C.push (C.pointChain f b) e a = 0 := by
   have key (q : C.Q) : C.bd e q * ∑ b', C.pointChain f b q b' *
       D.inc (C.place q) (C.place e) b' a = C.bd e q * C.bd q f *
@@ -567,7 +626,7 @@ theorem below_closed {z : ∀ p, (D.shape p).B → ZMod 2} {y : ∀ k, (Fin (k +
       C.bdry (C.pointChain f b) e a = C.push (C.pointChain f b) e a := by
     intro e a he _
     have h₃ : C.deg e ≠ 3 := by omega
-    rw [C.push_pointChain he]
+    rw [C.push_pointChain]
     exact Finset.sum_eq_zero fun b' _ => by rw [C.pointChain_of_ne h₃, zero_mul]
   have h₁ := C.wsum_represents (n := 2) (r := 3) (N := 6) (g := C.pointChain f b) rfl
     C.ζ_deg C.closed hy g_dim g_bd
@@ -595,24 +654,10 @@ theorem below_closed {z : ∀ p, (D.shape p).B → ZMod 2} {y : ∀ k, (Fin (k +
 /-- A coboundary has the value zero on the cycle of all chains of seven cells. -/
 theorem wsum_coboundary (W : (Fin 6 → D.P) → ZMod 2) :
     C.wsum C.ζ 6 (fun c => ∑ i : Fin 7, W ((C.place ∘ c) ∘ i.succAbove)) = 0 := by
-  have h₁ (c : Fin 7 → C.Q) : ∑ i : Fin 7, W ((C.place ∘ c) ∘ i.succAbove) =
-      W ((C.place ∘ c) ∘ Fin.succ) + ∑ i : Fin 6, W ((C.place ∘ c) ∘ i.succ.succAbove) :=
-    (Fin.sum_univ_succ fun i : Fin 7 => W ((C.place ∘ c) ∘ i.succAbove)).trans
-      (congrArg (fun s : Fin 6 → Fin 7 => W ((C.place ∘ c) ∘ s) +
-        ∑ i : Fin 6, W ((C.place ∘ c) ∘ i.succ.succAbove)) Fin.succAbove_zero)
-  have h₂ : C.wsum C.ζ 6 (fun c => W ((C.place ∘ c) ∘ Fin.succ)) = 0 := by
-    refine (C.wsum_head 5 fun _ c => W (C.place ∘ c)).trans ?_
-    refine (C.wsum_sum Finset.univ fun a c => C.bd (c 0) a * W (C.place ∘ c)).symm.trans ?_
-    refine C.wsum_eq_zero fun c hc => ?_
+  have h (c : Fin (5 + 1) → C.Q) (hc : C.weight C.ζ 5 c ≠ 0) : ∑ a, C.bd (c 0) a = 0 := by
     have hc₂ := (C.weight_chain C.ζ_deg 5 c hc).2
-    have h₃ : C.deg (c 0) = 1 := by omega
-    exact (Finset.sum_mul _ _ _).symm.trans (by rw [C.ends _ h₃, zero_mul])
-  have h₃ : C.wsum C.ζ 6
-      (fun c => ∑ i : Fin 6, W ((C.place ∘ c) ∘ i.succ.succAbove)) = 0 :=
-    (C.wsum_sum Finset.univ fun i c => W ((C.place ∘ c) ∘ i.succ.succAbove)).trans
-      (Finset.sum_eq_zero fun i _ => C.wsum_face C.closed i fun _ c => W (C.place ∘ c))
-  refine (C.wsum_congr fun c _ => h₁ c).trans ((C.wsum_add _ _).trans ?_)
-  exact (congrArg₂ (· + ·) h₂ h₃).trans (add_zero 0)
+    exact C.ends _ (by omega)
+  exact C.wsum_facets (ξ := C.ζ) (k := 5) C.closed h W
 
 end CellCycle
 

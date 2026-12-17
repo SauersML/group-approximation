@@ -17,15 +17,9 @@ grow-rings 2026-12-17T21:42Z
 taut-area 2026-12-17T21:42Z
 grow-quiet 2026-12-17T21:42Z
 grow-words 2026-12-17T21:42Z
-taut-lattice 2026-12-17T21:44Z
-taut-lattice-hyp 2026-12-17T21:44Z
-grow-valley 2026-12-17T21:46Z
 grow-ring 2026-12-17T21:46Z
 grow-valley-box 2026-12-17T21:46Z
 grow-exact 2026-12-17T21:46Z
-taut-axis 2026-12-17T21:46Z
-taut-boundary-hyp 2026-12-17T21:46Z
-sset-transfer 2026-12-17T21:46Z
 taut-sharp 2026-12-17T21:48Z
 zz-limits2 2026-12-17T21:50Z
 taut-main 2026-12-17T21:50Z
@@ -43,9 +37,9 @@ grow-analytic-tests 2026-12-17T22:52Z
 grow-times 2026-12-17T23:27Z
 grow-coins 2026-12-17T23:35Z
 grow-push 2026-12-17T23:39Z
-strict-final 2026-12-17T23:43Z
 grow-kink 2026-12-17T23:47Z
 lean-join 2026-12-17T23:47Z
-strict-table 2026-12-17T23:49Z
 sset 2026-12-17T23:49Z
 lean-em 2026-12-17T23:49Z
+grow-valley 2026-12-17T23:57Z
+strict-final 2026-12-17T23:57Z

@@ -41,6 +41,7 @@ theorem upd_same {f : V → ℤ} {s : V} {v : ℤ} (e : f s = v) : update f s v 
   subst e
   exact update_eq_self s f
 
+omit [CommRing V] in
 theorem upd_pull {x y z : V} (hy : x ≠ y) (hz : x ≠ z) (α β v : ℤ) (h : V → ℤ) :
     update (update (update h y α) z β) x v = update (update (update h x v) y α) z β := by
   rw [upd_comm hz.symm β v (update h y α), upd_comm hy.symm α v h]
@@ -95,6 +96,7 @@ theorem turn_stay {x d : V} (hd : d = 1 ∨ d = -1) {h : V → ℤ} (h1 : h (x -
 
 /-! ### Both directions -/
 
+omit [CommRing V] in
 theorem mixed_symm {y z : V} (hyz : y ≠ z) (h : V → ℤ) (a b : ℤ) (u : (V → ℤ) → ℝ) :
     mixed h y z a b u = mixed h z y b a u := by
   unfold mixed
@@ -632,9 +634,9 @@ theorem staysValley : StaysValley := by
 /-! ### The height -/
 
 /-- A function of the height at one site.  Its increments may shrink, but not too fast. -/
-theorem valley_site {φ : ℤ → ℝ}
-    (hφ : ∀ b, c * (φ b - φ (b - 2)) ≤ (1 + c) * (φ (b + 2) - φ b)) (x : V) :
-    Valley c fun h : V → ℤ ↦ φ (h x) where
+theorem valley_site {f : ℤ → ℝ}
+    (hf : ∀ b, c * (f b - f (b - 2)) ≤ (1 + c) * (f (b + 2) - f b)) (x : V) :
+    Valley c fun h : V → ℤ ↦ f (h x) where
   mixed_nonneg h y z a b h0 _ _ _ _ _ _ := by
     unfold mixed
     by_cases hz : x = z
@@ -657,7 +659,7 @@ theorem valley_site {φ : ℤ → ℝ}
       have e3 : b - 1 + 1 = b := by ring
       have e4 : b - 1 - 1 = b - 2 := by ring
       rw [e1, e2, e3, e4]
-      exact sub_nonneg.2 (hφ b)
+      exact sub_nonneg.2 (hf b)
     · have k : ∀ ζ η ω ω' : ℤ, three h w 1 ζ η ω x = three h w 1 ζ η ω' x := fun ζ η ω ω' ↦ by
         unfold three
         rw [update_of_ne h0, update_of_ne h0]
@@ -666,7 +668,10 @@ theorem valley_site {φ : ℤ → ℝ}
       exact le_of_eq (by ring)
 
 theorem valley_height (x : V) : Valley c fun h : V → ℤ ↦ (h x : ℝ) :=
-  valley_site (φ := fun u ↦ (u : ℝ)) (fun b ↦ by push_cast; linarith) x
+  valley_site (f := fun u ↦ (u : ℝ)) (fun b ↦ by
+    change c * ((b : ℝ) - ((b - 2 : ℤ) : ℝ)) ≤ (1 + c) * (((b + 2 : ℤ) : ℝ) - b)
+    push_cast
+    linarith) x
 
 /-- After `n` rings the height at a site has grown by at most `n` beyond a bound that depends on the
 start. -/
