@@ -62,6 +62,6 @@ Even a clear result is numerical evidence only. A theorem needs a proof of a low
 
 ## Results
 
-None. The run (GitHub run 50060287852) was started on 17 December 2026 at 7:08 and stopped at 8:43, after about a third of the time it was allowed. The reason was not its numbers: degree 3 now has a proof by hand that does not use them, and other calculations were waiting for the machines. The agent who stopped it had not looked at any output.
+None. The run (GitHub run 50060287852) was started on 17 December 2026 at 7:08 and stopped at 8:43, after about a third of the time it was allowed. The reason was not its numbers: degree 3 now has a proof by hand that does not use them, and other calculations were waiting for the machines. Neither the author of the forecasts nor the agent who stopped the run has seen any of its output.
 
 So both forecasts above are untested. The raw lines written up to then are kept with the run until about 31 December 2026. They have not been evaluated, and an unfinished run decides nothing by the rules above.
