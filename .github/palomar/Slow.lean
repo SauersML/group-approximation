@@ -260,7 +260,7 @@ def run (env : Environment) (roots : Array Name) (current : IO.Ref (Option Runni
     if done % lineEvery == 0 then
       say s!"      {done} of {order.size} after {seconds ((← IO.monoMsNow) - t0)}, memory {← memory} MB"
   say s!"{done} declarations in {seconds ((← IO.monoMsNow) - t0)}, memory {← memory} MB. The slowest:"
-  for (ms, n) in (times.qsort fun a b => a.1 > b.1).toList.take 20 do
+  for (ms, n) in ((times.filter fun a => a.1 ≥ 20).qsort fun a b => a.1 > b.1).toList.take 20 do
     say s!"  {seconds ms}  {n}  ({moduleOf n})"
   if bad.isEmpty then
     say "Every declaration was accepted within the limits."
