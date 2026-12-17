@@ -1,4 +1,4 @@
-# borsuk, 2026-12-16 21:38: Borsuk 1967, part A: finite polyhedra are compact ANRs (first build); Borsuk 1967: dimension two, comments corrected
+# borsuk, 2026-12-16 21:59: Borsuk 1967, part A: finite polyhedra are compact ANRs (first build); Borsuk 1967: dimension two, names in Collapse changed
 GroupApproximation.HomotopyDomination.FinitePolyhedron GroupApproximation.HomotopyDomination.isCompactANR_space GroupApproximation.HomotopyDomination.IsCompactANR.of_homeomorph GroupApproximation.HomotopyDomination.not_borsukQuestion_of_polyhedraAnswer
 GroupApproximation.HomotopyDomination.Segments GroupApproximation.HomotopyDomination.exists_frame
 GroupApproximation.HomotopyDomination.Cells GroupApproximation.HomotopyDomination.Frame.nonempty_homotopyEquiv GroupApproximation.HomotopyDomination.Frame.exists_vert

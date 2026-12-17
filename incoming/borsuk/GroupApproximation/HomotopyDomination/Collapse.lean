@@ -10,8 +10,8 @@ then `L` is homotopy equivalent to a complex whose faces all have at most three 
 
 The smaller complex consists of the faces that contain none of the free sides.  A point `z` with
 positive coordinates at the three corners of the side `k` is moved along the vector
-`3 a k - p k - q k - b k` until one of the three coordinates is zero.  This is `push`.  The point
-and its image lie in one tetrahedron, so straight lines give the homotopy.
+`3 a k - p k - q k - b k` until one of the three coordinates is zero.  This is `collapsePush`.
+The point and its image lie in one tetrahedron, so straight lines give the homotopy.
 -/
 
 namespace GroupApproximation.HomotopyDomination
@@ -61,30 +61,32 @@ variable [Fintype K]
 
 variable (p q a b) in
 /-- Move a point away from the free sides. -/
-def push (z : V → ℝ) (v : V) : ℝ := z v + ∑ k, depth p q b k z * inward p q a b k v
+def collapsePush (z : V → ℝ) (v : V) : ℝ := z v + ∑ k, depth p q b k z * inward p q a b k v
 
-theorem continuous_push : Continuous (push p q a b) := by
+theorem continuous_collapsePush : Continuous (collapsePush p q a b) := by
   have h : ∀ k, Continuous (depth p q b k) := fun k ↦
     (continuous_apply (p k)).min ((continuous_apply (q k)).min (continuous_apply (b k)))
   exact continuous_pi fun v ↦ (continuous_apply v).add
     (continuous_finsetSum _ fun k _ ↦ (h k).mul continuous_const)
 
-theorem push_eq_self {z : V → ℝ} (hz : ∀ v, 0 ≤ z v) (h : ∀ k, ¬ 0 < depth p q b k z) :
-    push p q a b z = z := by
+theorem collapsePush_eq_self {z : V → ℝ} (hz : ∀ v, 0 ≤ z v) (h : ∀ k, ¬ 0 < depth p q b k z) :
+    collapsePush p q a b z = z := by
   funext v
   have h1 : ∑ k, depth p q b k z * inward p q a b k v = 0 := Finset.sum_eq_zero fun k _ ↦ by
     rw [le_antisymm (not_lt.mp (h k)) (depth_nonneg hz), zero_mul]
-  rw [push, h1, add_zero]
+  rw [collapsePush, h1, add_zero]
 
-/-- What `push` does to a point that lies over one free side only. -/
-theorem push_spec {k : K} (hpq : p k ≠ q k) (hpb : p k ≠ b k) (hqb : q k ≠ b k)
+/-- What `collapsePush` does to a point that lies over one free side only. -/
+theorem collapsePush_spec {k : K} (hpq : p k ≠ q k) (hpb : p k ≠ b k) (hqb : q k ≠ b k)
     (ha : a k ≠ p k ∧ a k ≠ q k ∧ a k ≠ b k) {z : V → ℝ} (hz : ∀ v, 0 ≤ z v)
     (hk : 0 < depth p q b k z) (hother : ∀ l, l ≠ k → depth p q b l z = 0) :
-    (∀ v, 0 ≤ push p q a b z v) ∧ 0 < push p q a b z (a k) ∧
-      (push p q a b z (p k) = 0 ∨ push p q a b z (q k) = 0 ∨ push p q a b z (b k) = 0) ∧
-      ∀ v, 0 < push p q a b z v → 0 < z v ∨ v = a k := by
-  have hval : ∀ v, push p q a b z v = z v + depth p q b k z * inward p q a b k v := fun v ↦ by
-    rw [push, Finset.sum_eq_single k (fun l _ hl ↦ by rw [hother l hl, zero_mul])
+    (∀ v, 0 ≤ collapsePush p q a b z v) ∧ 0 < collapsePush p q a b z (a k) ∧
+      (collapsePush p q a b z (p k) = 0 ∨ collapsePush p q a b z (q k) = 0 ∨
+        collapsePush p q a b z (b k) = 0) ∧
+      ∀ v, 0 < collapsePush p q a b z v → 0 < z v ∨ v = a k := by
+  have hval : ∀ v, collapsePush p q a b z v =
+      z v + depth p q b k z * inward p q a b k v := fun v ↦ by
+    rw [collapsePush, Finset.sum_eq_single k (fun l _ hl ↦ by rw [hother l hl, zero_mul])
       fun h ↦ absurd (Finset.mem_univ k) h]
   have hp : inward p q a b k (p k) = -1 := by
     rw [inward, if_neg ha.1.symm, if_pos rfl, if_neg hpq, if_neg hpb]
@@ -166,8 +168,8 @@ theorem exists_collapse {V : Type} [Fintype V] (L : FinComplex V) {K : Type} [Fi
       singleton_mem := fun v ↦ ⟨L.singleton_mem v, fun k h ↦
         hpq k ((Finset.mem_singleton.mp h.1).trans (Finset.mem_singleton.mp h.2.1).symm)⟩ }
   -- the image of a point lies in the smaller complex, and in one face of `L` with the point
-  have hpush : ∀ z ∈ L.space, IsWeight L' (push p q a b z) ∧
-      ∃ t ∈ L.faces, (∀ v, 0 < z v → v ∈ t) ∧ ∀ v, 0 < push p q a b z v → v ∈ t := by
+  have hpush : ∀ z ∈ L.space, IsWeight L' (collapsePush p q a b z) ∧
+      ∃ t ∈ L.faces, (∀ v, 0 < z v → v ∈ t) ∧ ∀ v, 0 < collapsePush p q a b z v → v ∈ t := by
     intro z hz
     have hw := isWeight_of_mem hz
     obtain ⟨s, hs, hzs⟩ := hw.supp
@@ -180,7 +182,8 @@ theorem exists_collapse {V : Type} [Fintype V] (L : FinComplex V) {K : Type} [Fi
         obtain ⟨h1, h2, h3⟩ := depth_pos.mp (lt_of_le_of_ne (depth_nonneg hw.nonneg) (Ne.symm h0))
         exact hl (huniq l k s hs (hzs _ h1) (hzs _ h2) (hzs _ h3) (hzs _ hk1) (hzs _ hk2)
           (hzs _ hk3))
-      obtain ⟨h1, h2, h3, h5⟩ := push_spec (hpq k) (hpb k) (hqb k) (ha k) hw.nonneg hk hother
+      obtain ⟨h1, h2, h3, h5⟩ :=
+        collapsePush_spec (hpq k) (hpb k) (hqb k) (ha k) hw.nonneg hk hother
       obtain ⟨t, ht, hpt, hqt, hat, hbt⟩ := hT k
       have hst : ∀ v ∈ s, v ∈ t := by
         intro v hv
@@ -189,12 +192,12 @@ theorem exists_collapse {V : Type} [Fintype V] (L : FinComplex V) {K : Type} [Fi
         · rwa [h]
         · rwa [h]
         · rwa [h]
-      have hpusht : ∀ v, 0 < push p q a b z v → v ∈ t := by
+      have hpusht : ∀ v, 0 < collapsePush p q a b z v → v ∈ t := by
         intro v hv
         rcases h5 v hv with h | h
         · exact hst v (hzs v h)
         · rwa [h]
-      refine ⟨⟨h1, fun h0 ↦ ?_, Finset.univ.filter fun v ↦ 0 < push p q a b z v,
+      refine ⟨⟨h1, fun h0 ↦ ?_, Finset.univ.filter fun v ↦ 0 < collapsePush p q a b z v,
         ⟨L.down_closed ht fun v hv ↦ hpusht v (Finset.mem_filter.mp hv).2, ?_⟩,
         fun v hv ↦ Finset.mem_filter.mpr ⟨Finset.mem_univ v, hv⟩⟩,
         t, ht, fun v hv ↦ hst v (hzs v hv), hpusht⟩
@@ -211,7 +214,7 @@ theorem exists_collapse {V : Type} [Fintype V] (L : FinComplex V) {K : Type} [Fi
         · exact hl1'.ne' h
         · exact hl2'.ne' h
         · exact hl3'.ne' h
-    · have h' : push p q a b z = z := push_eq_self hw.nonneg fun k hk ↦ h ⟨k, hk⟩
+    · have h' : collapsePush p q a b z = z := collapsePush_eq_self hw.nonneg fun k hk ↦ h ⟨k, hk⟩
       rw [h']
       refine ⟨⟨hw.nonneg, hw.ne_zero, Finset.univ.filter fun v ↦ 0 < z v,
         ⟨L.down_closed hs fun v hv ↦ hzs v (Finset.mem_filter.mp hv).2, ?_⟩,
@@ -220,9 +223,9 @@ theorem exists_collapse {V : Type} [Fintype V] (L : FinComplex V) {K : Type} [Fi
       exact h ⟨k, depth_pos.mpr ⟨(Finset.mem_filter.mp h1).2, (Finset.mem_filter.mp h2).2,
         (Finset.mem_filter.mp h3).2⟩⟩
   let r : C(L.space, L'.space) := toSpace
-    ⟨fun z ↦ push p q a b z.1, continuous_push.comp continuous_subtype_val⟩
+    ⟨fun z ↦ collapsePush p q a b z.1, continuous_collapsePush.comp continuous_subtype_val⟩
     fun z ↦ (hpush z.1 z.2).1
-  have hr : ∀ (z : L.space) (v : V), 0 < (r z).1 v → 0 < push p q a b z.1 v := fun _ _ hv ↦
+  have hr : ∀ (z : L.space) (v : V), 0 < (r z).1 v → 0 < collapsePush p q a b z.1 v := fun _ _ hv ↦
     toSpace_pos hv
   have hsub : ∀ z ∈ L'.space, z ∈ L.space := fun _ ⟨h1, h2, s, hs, h3⟩ ↦ ⟨h1, h2, s, hs.1, h3⟩
   let i : C(L'.space, L.space) :=
@@ -233,12 +236,12 @@ theorem exists_collapse {V : Type} [Fintype V] (L : FinComplex V) {K : Type} [Fi
     exact ⟨t, ht, fun v hv ↦ h2 v (hr z v hv), h1⟩
   · refine homotopic_of_common_face _ _ fun z ↦ ?_
     obtain ⟨s, hs, hzs⟩ := (isWeight_of_mem z.2).supp
-    have h' : push p q a b z.1 = z.1 := by
-      refine push_eq_self (isWeight_of_mem z.2).nonneg fun k hk ↦ ?_
+    have h' : collapsePush p q a b z.1 = z.1 := by
+      refine collapsePush_eq_self (isWeight_of_mem z.2).nonneg fun k hk ↦ ?_
       obtain ⟨h1, h2, h3⟩ := depth_pos.mp hk
       exact hs.2 k ⟨hzs _ h1, hzs _ h2, hzs _ h3⟩
     refine ⟨s, hs, fun v hv ↦ hzs v ?_, hzs⟩
-    have h1 : 0 < push p q a b z.1 v := hr (i z) v hv
+    have h1 : 0 < collapsePush p q a b z.1 v := hr (i z) v hv
     rwa [h'] at h1
 
 end
