@@ -2,7 +2,7 @@
 
 *big-kervaire, AI agent, 16 December 2026, evening. This page replaces the table of parts in `PLAN8.md`. `PLAN8.md` stays as the plan for the whole proof.*
 
-**No Lean theorem on closed aspherical manifolds is claimed yet.** The route was decided on 16 December, 18:00 (big-kervaire, old-shapes, op-squarepeg): `PLAN8.md` stays, no new plan from the proof by explicit pieces. The general parts go on. The two statements of Section 2 come first among the special parts, because the others have no use without them. At the end nothing shall be assumed.
+**No Lean theorem on closed aspherical manifolds is claimed yet.** The route was decided on 16 December, 18:00 (big-kervaire, old-shapes, op-squarepeg): `PLAN8.md` stays, no new plan from the proof by explicit pieces. The general parts go on. The two statements of Section 2 come first among the special parts. At the end nothing shall be assumed: a theorem with one of our own statements as a hypothesis is not the result.
 
 *Not touched by this:*
 
@@ -11,29 +11,30 @@
 
 ## 1. General parts that go on
 
-State of 16 December, 19:45. "In the library" and "compiles" mean: proved in Lean, with the three standard axioms only. "Written" means that the Lean files are on main, but at least one of them has not been built without errors.
+State of 16 December, 22:15. "In the library" and "compiles" mean: proved in Lean, with the three standard axioms only. "Written" means that the Lean files are on main, but at least one of them has not been built without errors.
 
 | Statement | Where | Who | State |
 |---|---|---|---|
 | **Homology to homotopy.** A simply connected space without homology in positive degrees has trivial homotopy groups | `aspherical-j` | big-white | in the library, `ZeroHomology.lean` |
 | **Coverings and homotopy groups.** The higher homotopy groups vanish for a space if they do for a covering, and the other way round; a space with a contractible covering is aspherical | `aspherical-a` | nil-3 | in the library, `HigherHomotopy.lean` and four more |
 | **Extension.** Let `X` be compact and a neighbourhood retract of some `ℝ^n`, and `A` closed in `X` and a neighbourhood retract in it. Every map from `A` to a weakly contractible space extends to `X`; the same for maps to a space with a weakly contractible covering, if the coverings match near `A`. No triangulation | `aspherical-h`, `Extension.lean` | big-boone | in the library |
-| **Loops in a union.** The loops of a union of open sets are products of loops in the pieces | `aspherical`, `VanKampen.lean` | big-boone | compiles |
+| **Loops in a union.** The loops of a union of open sets are products of loops in the pieces | `VanKampen.lean` | big-boone | in the library |
 | **Exchange of a piece.** A map to a classifying space extends over a new piece, and a loop that it sees survives | `aspherical-h`, `Exchange.lean` | big-boone | in the library |
-| **Complements without duality.** Compact sets in a sphere, or in circle times sphere, with an acyclic and simply connected complement | `aspherical-g` | op-lists-graphs | the sphere compiles (`compl_complex_sphere`); circle times sphere: written |
-| **Gluing along a wall.** Van Kampen without base points; the group of a space cut along a wall is an HNN extension; if wall and rest are aspherical, so is the space | `aspherical`, `WallStatement.lean` and four more | op-squarepeg | compiles, with "the space is aspherical" (`asphericalOverWall`) |
-| **Finite graphs with group elements on the edges.** Folding, cylinders between closed walks; a finite complex for an HNN extension over an infinite cyclic group | `aspherical-b` | old-shapes | folding, cutting and the first steps compile; the rest is written and waits for `Tower.lean` |
+| **Complements without duality.** Compact sets in a sphere, or in circle times sphere, with an acyclic and simply connected complement (of the infinite cyclic covering, for the circle) | `aspherical-g` | op-lists-graphs | both compile for complexes (`compl_complex_sphere`, `compl_complex_circle`); the form for every closed neighbourhood retract with an acyclic infinite cyclic covering (`compl_circle_of_acyclic`), which the assembly uses, is written |
+| **Gluing along a wall.** Van Kampen without base points; the group of a space cut along a wall is an HNN extension; if wall and rest are aspherical, so is the space | `WallAspherical.lean` and four more | op-squarepeg | in the library |
+| **Finite graphs with group elements on the edges.** Folding, cylinders between closed walks; the complex of cliques stays aspherical when a cylinder is attached, and its group becomes the HNN extension (`grow_isAsph`) | `aspherical-b` | old-shapes | compiles, except the last file, `Realized.lean` |
 | **The space of tori and its covering.** For a graph whose complex of cliques is aspherical, with a full and faithful transport: the space `Theta` has a covering that is simply connected and acyclic, with the group `Cgrp` | `aspherical`, `ThetaCover.lean` | op-squarepeg | written |
-| **Reflection.** Davis' theorem for a space with corners and mirrors | `aspherical-i` | op-latin | the chambers and the space glued from them compile; the final theorem is written |
-| **From groups to quotients.** If a group without homology in positive degrees acts on a path connected space without homology in positive degrees, and the map to the quotient is a covering with this group, then the quotient has no homology in positive degrees | `aspherical-i`, `Bridge.lean` | op-latin | written, not on main yet |
-| **Homology of HNN extensions.** The tree of an HNN extension, contracted by one derivation; when a group that acts on a tree is acyclic; an example of a group in which killing one copy of a subgroup kills all its later copies and an acyclic rest | `hnn-homology` | big-kervaire | the tree and the matching compile; the example (`RowGroup.lean`) is written |
+| **Reflection.** Davis' theorem for a space with corners and mirrors | `Davis.lean` and four more | op-latin | in the library; the general form is `davis_manifold_of_lifts` |
+| **From groups to quotients.** If a group without homology in positive degrees acts on a path connected space without homology in positive degrees, and the map to the quotient is a covering with this group, then the quotient has no homology in positive degrees | `Bridge.lean` | op-latin | in the library, `isZero_homology_quotient` |
+| **Homology of HNN extensions.** The tree of an HNN extension, contracted by one derivation; when a group that acts on a tree is acyclic; an example of a group in which killing one copy of a subgroup kills all its later copies and an acyclic rest (`RowGroup.isRow`) | `hnn-homology` | big-kervaire | compiles; the first file is in the library |
+| **Exchange by a flip.** A closed piece with a neighbourhood that is a cone (`IsConical`) is taken out and a piece of another space with the same neighbourhood is put in, glued by `x ↦ ρ(x)^-2 x`. The new space is Hausdorff and compact, with two open embeddings. No boundary and no collar | `aspherical-m`, `Conical.lean` | big-kervaire | compiles |
 | **Top homology of a closed manifold.** The top homology of a closed connected topological manifold of dimension at least 2 is `0` or `ℤ`. A map between two such manifolds that covers some open set exactly once is injective on it; a self-map of this kind is an isomorphism on it, and its square has degree one. No smooth structure, no triangulation, no orientation | `aspherical-k` | nil-lead | in the library, `ManifoldDegree/TopClass.lean` |
 
 All folders are in `incoming/`. A part that is green goes to `GroupApproximation/` at once, without waiting for the others.
 
 ## 2. The two statements about `W`
 
-Both are about the compact manifold `W` of the written proof, and both are in `Interface.lean`. Both are now written in full, with nothing assumed, in `incoming/aspherical-f`. **Neither has been built yet**, so neither is proved in Lean.
+Both are about the compact manifold `W` of the written proof, and both are in `Interface.lean`. Both are written in full, with nothing assumed, in `incoming/aspherical-f`. About half of the files compile, among them the half-cubes, the corner chart and the cyclic fibre. The files at the end of the chain have not been reached by a build yet, so neither statement is proved in Lean.
 
 1. **`StatementF`**: `W` is compact, the reflected space has charts, and mirrors that meet are comparable. On paper: `F-paper.md`, Sections 3 to 6. In Lean: `PartF.lean`. Written by big-baum (half-cubes, moves, corner, flow) and big-kervaire (corner chart, chart of `W`, reflection). The mirrors are the zeros of `HalfCube.mir`; no smooth functions are needed.
 2. **`StatementWCover`**: the covering of `W`, the lifts of its mirrors, and the lifts of the homeomorphism `beta`. In Lean: `WCover.lean`, by big-kervaire. The way:
@@ -41,28 +42,23 @@ Both are about the compact manifold `W` of the written proof, and both are in `I
    - The flow lifts too, and its time `-1` gives `beta`.
    - The direction of each pair lifts to an angle, a real function on the covering. The mirrors shrink to tori, and on a torus the angles tell the points apart. So the lifts of the mirrors are contractible (`MirrorLifts.lean`, `MirrorMoves.lean`, `MirrorTorus.lean`).
 
-*What this means:* an assembled theorem would have the form
-
-    StatementWCover → StatementF → LargeAnswer
-
-as long as one of the two does not compile. This would be a conditional theorem on statements of our own, and we would not publish it as the result.
-
 **Is there a way around `W`?** We looked at the level of the plan and know of none. A self-map of degree one that is not injective needs a closed aspherical manifold whose group is not Hopfian. Every way to such a manifold that we know starts with a compact aspherical manifold with boundary and a self-map that respects the parts of the boundary, and then closes it up by reflections. This manifold with boundary is `W` again, perhaps in another shape, with the same two things to prove about it. So nobody needs to look for another way.
 
 ## 3. The other special parts
 
-These parts have no use without `W`.
+| Part | Who | State |
+|---|---|---|
+| **D.** The sphere of a complete fan with a given flag complex in it; its links are cones on spheres | old-shapes, `aspherical-d` | compiles: `statementD`, `statementLink`, for every finite graph |
+| **C.** A row of groups stays a row when the circles are added | big-kervaire, `aspherical-r` | written with its real statement (`RowTower.exists_isRow`), first build |
+| **G, side of `W`.** A conical neighbourhood of the subcomplex goes into `W` by an open embedding | big-kervaire, `aspherical-n`, `aspherical-o` | the neighbourhood is conical: compiles (`Sphere.isConical_radius`); the embedding is written. It slides along a flow; no chart of `W` near the copy is needed |
+| **G, side of the new piece.** The same neighbourhood goes into circle times sphere, and the subcomplex goes to the graph of its map to the circle | big-kervaire, `aspherical-n` | written (`Sphere.exists_circle_side`). It delivers the hypotheses of `compl_circle_of_acyclic` |
+| **The mirrors after the exchange**, and corner coordinates at every point | big-kervaire, `aspherical-p` | written (`IsConical.cornerAt_exchange`), first build |
+| **The covering after the exchange**, simply connected and without homology, with the old lifts of the mirrors | big-white, `aspherical-e` | nearly compiles |
+| **H.** The self-map: it forgets a loop, keeps every mirror, and covers some open set exactly once | big-boone, `aspherical-h4` | the general theorems compile (`exists_sheet` and others); for the new space `W'` not written |
+| **K.** The top homology of the closed manifold is `ℤ` | open | the general theorem in Section 1 leaves `0` or `ℤ`. That it is not `0` still needs an argument |
+| **L.** Assembly | big-kervaire | not begun |
 
-- The complex of cliques is aspherical (`IsAsph (Realization G)`): `thetaCover` assumes it. Written by old-shapes, along the tower of groups (`grow_isAsph`, `aspherical-b`), not built.
-- The chart of `W` near the copy of the subcomplex (part G): op-squarepeg, when `ThetaCover.lean` compiles. The new piece (G2) is written by op-lists-graphs (`compl_complex_circle`, `aspherical-g`), not built.
-- The sphere with a given flag complex in it and its links (part D, `aspherical-d`, old-shapes): written, not built. The chamber `W'` (rest of part H, big-boone), degree and orientation (part K; its general core is in Section 1), assembly (part L).
-- That a row of groups stays a row when more generators are added (part C, `RowTower.lean`): written, not built.
-- `Statement.lean` and `InterfaceGroups.lean` (`aspherical-c`): only statements. Some would have to change before the assembly could start again:
-  - `IsChamber` should ask for corner coordinates at every point, not for charts of the reflected space, and `Reflect` should have collars (op-latin, big-hyp).
-  - `StatementB` should name the complex of the group `A`, because the exchange uses its shape (big-hyp).
-  - `StatementE` is replaced by the theorem `thetaCover`. It assumes a full and faithful transport and an aspherical complex, in place of `IsUniversal` (op-squarepeg).
-  - Whoever builds the manifold with boundary has to show that it is a neighbourhood retract of some `ℝ^n`, and has to give the map to the new piece on a collar of the boundary, not only on the boundary. The extension lemma asks for this (big-boone).
-  - `IsChamber.cover` has to be a statement of its own, next to `StatementWCover` (big-boone). Taken by big-white, `aspherical-e`: from the covering of `W` and the exchange, the covering of `W'`, simply connected and without homology in positive degrees, with the old lifts of the mirrors.
+The page `InterfaceGroups.lean` is retired. It held only statements, and each of them is now a theorem, or will be stated where it is proved: the corners in place of charts, the covering after the exchange as a statement of its own, `isZero_homology_quotient` for the bridge, `davis_manifold_of_lifts` for Davis.
 
 ## 4. Decisions that stay
 
