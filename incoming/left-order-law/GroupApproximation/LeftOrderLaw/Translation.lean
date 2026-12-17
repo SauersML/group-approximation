@@ -1,4 +1,7 @@
-import Mathlib
+import Mathlib.Algebra.EuclideanDomain.Int
+import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Analysis.Subadditive
+import Mathlib.LinearAlgebra.FreeModule.PID
 
 /-!
 # A finitely generated group with a two-sided preorder maps onto the integers
