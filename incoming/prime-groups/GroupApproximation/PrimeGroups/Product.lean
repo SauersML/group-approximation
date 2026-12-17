@@ -695,9 +695,9 @@ theorem diag_sub_aw_mem_bounds {s : ℝ} {k : ℕ} {z : Chain R X} (hz : z ∈ c
       List.map_nil, List.length_nil, if_pos rfl, zero_add, sub_self]
   · intro c
     have e₁ : bd (aw crossX c) = aw (dl crossX) c := by
-      have e₂ : crossX.compr₂ bd = dl crossX :=
+      have e₂ : (crossX).compr₂ bd = dl crossX :=
         LinearMap.ext₂ fun a b ↦ by rw [LinearMap.compr₂_apply, bd_cross, dl_apply]
-      have e₃ : bd ∘ₗ aw crossX = aw (crossX.compr₂ bd) :=
+      have e₃ : bd ∘ₗ aw crossX = aw ((crossX).compr₂ bd) :=
         chain_hom_ext fun l ↦ by
           rw [LinearMap.comp_apply, aw_simplex, aw_simplex, awList_compr₂]
       rw [← e₂, ← e₃, LinearMap.comp_apply]
@@ -776,6 +776,7 @@ theorem cross_point_right {s : ℝ} (hs : 0 ≤ s) {k : ℕ} (x₀ : X) {z : Cha
 def defect (h : Chain R X →ₗ[R] Chain R X) : Chain R X →ₗ[R] Chain R X :=
   LinearMap.id - bd ∘ₗ h - h ∘ₗ bd
 
+omit [PseudoMetricSpace X] in
 theorem defect_apply (h : Chain R X →ₗ[R] Chain R X) (c : Chain R X) :
     defect h c = c - bd (h c) - h (bd c) := rfl
 
@@ -891,7 +892,7 @@ theorem cross_defect_mem (H : IsContraction k s t x₀ h) (hk1 : 1 ≤ k) (hs : 
 theorem aw_defect_mem (H : IsContraction k s t x₀ h) (hk1 : 1 ≤ k) (hs : 0 ≤ s) (hst : s ≤ t)
     {z : Chain R X} (hz : z ∈ rips R X s (k + 1)) :
     aw (crossX ∘ₗ defect h) z - cross (defect h z) (simplex [x₀]) ∈ bounds R (X × X) t k := by
-  refine mem_of_rips (f := aw (crossX ∘ₗ defect h) - (crossX.flip (simplex [x₀])) ∘ₗ defect h)
+  refine mem_of_rips (f := aw (crossX ∘ₗ defect h) - ((crossX).flip (simplex [x₀])) ∘ₗ defect h)
     (fun l hl hls ↦ ?_) hz
   have hl0 : l ≠ [] := by
     rintro rfl

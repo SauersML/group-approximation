@@ -244,7 +244,7 @@ theorem dist_update_right_le {ι : Type*} [Fintype ι] [DecidableEq ι] {P : ι 
   rw [dist_self]
   exact max_le le_rfl dist_nonneg
 
-variable {ι : Type*} {κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
+variable {ι : Type w'} {κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
   {P : ι → Type w} [∀ l, PseudoMetricSpace (P l)] {X : κ → Type v} [∀ j, PseudoMetricSpace (X j)]
   {R : Type u} [CommRing R]
 
@@ -256,7 +256,7 @@ theorem exists_coordinate (j : κ) {k : ℕ} (hj : HasAddresses R (X j) k) (hX :
     (hEF : ∀ p, dist (E (F p)) p ≤ N) (hFE : ∀ q, dist (F (E q)) q ≤ N) :
     ∃ (l : ι) (D : ℝ), ∀ p p', p l = p' l → dist (F p j) (F p' j) ≤ D := by
   have hN0 : 0 ≤ N := zero_le_one.trans hN
-  obtain ⟨D, hD⟩ := dichotomy hj hN c
+  obtain ⟨D, hD⟩ := dichotomy.{u, v, w, max w' w} hj hN c
   have hunb : ∀ C : ℝ, ∃ p q, C < dist (F p j) (F q j) := by
     intro C
     obtain ⟨x, y, hxy⟩ := unbounded_of_hasAddresses hj (N + C + N)

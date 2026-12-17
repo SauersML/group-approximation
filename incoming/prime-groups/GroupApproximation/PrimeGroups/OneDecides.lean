@@ -206,12 +206,13 @@ theorem connBy_of_acyclic [Nontrivial R] {k : ℕ} (hk1 : 1 ≤ k) (hk : Coarsel
       rw [List.mem_singleton.1 ha, List.mem_singleton.1 hb, dist_self]
   have hbd : ∀ p : G, bd (simplex [p] : Chain R G) = simplex [] := fun p ↦ by
     rw [bd_cons, bd_nil, map_zero, sub_zero]
-  have hz : simplex [x] - simplex [y] ∈ cycles R G 0 0 := by
+  have hz : (simplex [x] - simplex [y] : Chain R G) ∈ cycles R G 0 0 := by
     refine mem_cycles.2 ⟨Submodule.sub_mem _ (hpt x) (hpt y), ?_⟩
     rw [map_sub, hbd, hbd, sub_self]
   obtain ⟨b, hb, e⟩ := mem_bounds.1 (ht 0 hk1 hz)
   have h0 : χ (bd b) = 0 := by
-    refine eq_of_rips (f := χ ∘ₗ bd) (g := 0) (fun l hl hls ↦ ?_) hb
+    refine eq_of_rips (f := (χ ∘ₗ bd : Chain R G →ₗ[R] R)) (g := (0 : Chain R G →ₗ[R] R))
+      (fun l hl hls ↦ ?_) hb
     obtain ⟨p, q, rfl⟩ := List.length_eq_two.1 hl
     have hpq : dist p q ≤ max t 0 :=
       (hls p List.mem_cons_self q (List.mem_cons_of_mem _ List.mem_cons_self)).trans

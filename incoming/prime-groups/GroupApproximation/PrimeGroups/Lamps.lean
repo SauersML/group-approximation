@@ -55,6 +55,14 @@ theorem ext_lamp {x y : Wreath A Q Q} (h : ∀ r, lamp x r = lamp y r) (h' : x.r
     x = y :=
   SemidirectProduct.ext (Lamp.ext h) h'
 
+/-- The places where one letter changes a lamp have bounded length. -/
+theorem exists_reach (S : Finset (Wreath A Q Q)) (f : Q → ℕ) :
+    ∃ C : ℕ, ∀ g ∈ S, ∀ r, lamp g r ≠ 1 → f r ≤ C := by
+  have hfin : (⋃ g ∈ S, {r | lamp g r ≠ 1}).Finite :=
+    S.finite_toSet.biUnion fun g _ ↦ g.left.2
+  obtain ⟨C, hC⟩ := (hfin.image f).bddAbove
+  exact ⟨C, fun g hg r hr ↦ hC ⟨r, Set.mem_iUnion₂.2 ⟨g, hg, hr⟩, rfl⟩⟩
+
 variable [DecidableEq Q]
 
 /-- Change the lamp at the present position. -/
@@ -63,14 +71,6 @@ def sw (a : A) : Wreath A Q Q := inl (Lamp.single 1 a)
 theorem lamp_sw (a : A) (r : Q) : lamp (sw a : Wreath A Q Q) r = if r = 1 then a else 1 := rfl
 
 theorem right_sw (a : A) : (sw a : Wreath A Q Q).right = 1 := rfl
-
-/-- The places where one letter changes a lamp have bounded length. -/
-theorem exists_reach (S : Finset (Wreath A Q Q)) (f : Q → ℕ) :
-    ∃ C : ℕ, ∀ g ∈ S, ∀ r, lamp g r ≠ 1 → f r ≤ C := by
-  have hfin : (⋃ g ∈ S, {r | lamp g r ≠ 1}).Finite :=
-    S.finite_toSet.biUnion fun g _ ↦ g.left.2
-  obtain ⟨C, hC⟩ := (hfin.image f).bddAbove
-  exact ⟨C, fun g hg r hr ↦ hC ⟨r, Set.mem_iUnion₂.2 ⟨g, hg, hr⟩, rfl⟩⟩
 
 /-- The positions of the letters. -/
 def base (S : Finset (Wreath A Q Q)) : Finset Q := S.image fun g ↦ g.right
@@ -188,15 +188,21 @@ theorem om_triangle (H : Reach N m d) {x y z : Wreath A Q Q} (hxy : d x y) (hxz 
       om N a h m y z - (om N a h m x z - om N a h m x y) = 0 := by
     intro w hw hne
     have h₁ : Cond N a h m x ↔ Cond N a h m y := cond_iff H hw hxy hne
-    unfold om
     by_cases hx : Cond N a h m x
-    · rw [if_pos hx, if_pos hx, if_pos (h₁.1 hx)]
-      ring
-    · rw [if_neg hx, if_neg hx, if_neg fun hy ↦ hx (h₁.2 hy)]
-      ring
+    · have o₁ : om N a h m y z = off h z - off h y := if_pos (h₁.1 hx)
+      have o₂ : om N a h m x z = off h z - off h x := if_pos hx
+      have o₃ : om N a h m x y = off h y - off h x := if_pos hx
+      omega
+    · have o₁ : om N a h m y z = 0 := if_neg fun hy ↦ hx (h₁.2 hy)
+      have o₂ : om N a h m x z = 0 := if_neg hx
+      have o₃ : om N a h m x y = 0 := if_neg hx
+      omega
   by_cases e₁ : off h x = off h y
   · by_cases e₂ : off h x = off h z
-    · rw [om_of_off_eq e₁, om_of_off_eq e₂, om_of_off_eq (e₁.symm.trans e₂), sub_zero, sub_zero]
+    · have o₁ : om N a h m y z = 0 := om_of_off_eq (e₁.symm.trans e₂)
+      have o₂ : om N a h m x z = 0 := om_of_off_eq e₂
+      have o₃ : om N a h m x y = 0 := om_of_off_eq e₁
+      omega
     · exact hcase z hxz e₂
   · exact hcase y hxy e₁
 
@@ -289,8 +295,7 @@ theorem exists_hole [PseudoMetricSpace (Wreath A Q Q)] {s₀ : ℝ} (ha : a ≠ 
     rw [e₇, e₆, e₅, e₄, e₃, e₂, e₁, one_mul]
     exact closed_walk a h
   have r₁ : x₁.right = 1 := by
-    rw [e₁, mul_right, right_sw, mul_one]
-    rfl
+    rw [e₁, one_mul, right_sw]
   have r₂ : x₂.right = h := by rw [e₂, mul_right, r₁, right_inr, one_mul]
   have r₃ : x₃.right = h := by rw [e₃, mul_right, r₂, right_sw, mul_one]
   have r₄ : x₄.right = 1 := by rw [e₄, mul_right, r₃, right_inr, mul_inv_cancel]
@@ -315,11 +320,10 @@ theorem exists_hole [PseudoMetricSpace (Wreath A Q Q)] {s₀ : ℝ} (ha : a ≠ 
     refine om_of_off_eq ?_
     unfold off
     rw [lamp_one, l₁, if_neg hh1]
-  have o₃ : om N a h m x₂ x₃ = -1 := by
+  have o₃ : om N a h m x₂ x₃ = 0 - 1 := by
     have hc : Cond N a h m x₂ := fun r _ ↦ l₂ r
     unfold om off
     rw [if_pos hc, l₂, l₃, if_neg hh1, if_pos (inv_mul_cancel h), one_mul, if_neg ha, if_pos rfl]
-    rfl
   have o₅ : om N a h m x₄ x₅ = 0 := by
     refine om_of_off_eq ?_
     unfold off
@@ -382,6 +386,9 @@ theorem lamplighter_groupHasAddresses [Finite A] [Nontrivial A] [Infinite Q]
     rw [hN]
     exact finite_ball hT n
   obtain ⟨C, hC⟩ := exists_reach S N
+  have hC' : ∀ g ∈ S, ∀ r, lamp g r ≠ 1 → wordNorm (↑(base S) : Set Q) r ≤ C := by
+    rw [← hN]
+    exact hC
   obtain ⟨a, ha⟩ := exists_ne (1 : A)
   -- the scale of the hole
   obtain ⟨n₁, hn₁⟩ := (Set.finite_range fun b : A ↦
@@ -432,9 +439,8 @@ theorem lamplighter_groupHasAddresses [Finite A] [Nontrivial A] [Infinite Q]
         have h₃ := lamp_mul x (x⁻¹ * y) r
         rw [mul_inv_cancel_left, h₂, mul_one] at h₃
         exact hr h₃.symm
-      have h₄ := reach_of_wordNorm hS (by rwa [hN] at hC) _ _ h₁
-      rw [dist_word hS] at hxy
-      have h₅ := Nat.le_floor hxy
+      have h₄ := reach_of_wordNorm hS (C := C) hC' _ _ h₁
+      have h₅ : wordNorm (↑S : Set (Wreath A Q Q)) (x⁻¹ * y) ≤ ⌊s⌋₊ := Nat.le_floor hxy
       rw [hm, hN]
       omega
   obtain ⟨h, hh⟩ := (hNfin (2 * m)).exists_notMem
@@ -455,8 +461,8 @@ theorem lamplighter_groupHasAddresses [Finite A] [Nontrivial A] [Infinite Q]
     rw [← e]
     refine eq_of_rips (f := omega N a h m ∘ₗ bd) (g := 0) (fun l hl hls ↦ ?_) hb
     obtain ⟨x, y, z, rfl⟩ := List.length_eq_three.1 hl
-    rw [LinearMap.comp_apply, LinearMap.zero_apply, bd_cons, bd_pair, map_sub, cone_simplex,
-      cone_simplex, map_sub, map_sub, omega_pair, omega_pair, omega_pair]
+    rw [LinearMap.comp_apply, LinearMap.zero_apply, bd_cons, bd_pair, map_sub, map_sub,
+      cone_simplex, cone_simplex, map_sub, omega_pair, omega_pair, omega_pair]
     exact om_triangle H (hls x (by simp) y (by simp)) (hls x (by simp) z (by simp))
   · change omega N a h m (w : Chain ℤ (Wreath A Q Q)) = 0
     have hw₁ := (Finsupp.mem_supported ℤ _).1 (mem_rips w.2)

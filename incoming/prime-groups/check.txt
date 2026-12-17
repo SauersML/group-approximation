@@ -1,4 +1,4 @@
-# prime-groups, 2026-12-16 21:53: Prime groups: spaces whose holes have addresses satisfy Euclid's lemma, unique factorization and cancellation
+# prime-groups, 2026-12-16 23:10: Prime groups: spaces whose holes have addresses satisfy Euclid's lemma, unique factorization and cancellation
 GroupApproximation.PrimeGroups.Statement GroupApproximation.PrimeGroups.OnePersonDecides GroupApproximation.PrimeGroups.EuclidsLemma GroupApproximation.PrimeGroups.UniqueFactorization GroupApproximation.PrimeGroups.Cancels
 GroupApproximation.PrimeGroups.Chains GroupApproximation.PrimeGroups.bd_bd GroupApproximation.PrimeGroups.bd_simplex_eq_sum GroupApproximation.PrimeGroups.chainMap_mem_bounds GroupApproximation.PrimeGroups.push_sub_push_mem_bounds
 GroupApproximation.PrimeGroups.Product GroupApproximation.PrimeGroups.bd_cross GroupApproximation.PrimeGroups.aw_dl GroupApproximation.PrimeGroups.exists_contraction GroupApproximation.PrimeGroups.diag_mem_bounds

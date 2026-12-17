@@ -52,7 +52,8 @@ theorem coarselyAcyclic_one [PseudoMetricSpace X] {c : ℝ} (hc : 0 ≤ c) (h : 
   obtain rfl : j = 0 := Nat.lt_one_iff.1 hj
   rcases isEmpty_or_nonempty X with hX | ⟨⟨x₀⟩⟩
   · have h0 : z = 0 := by
-      refine eq_of_rips (f := LinearMap.id) (g := 0) (fun l hl _ ↦ ?_) (mem_rips hz)
+      refine eq_of_rips (f := (LinearMap.id : Chain R X →ₗ[R] Chain R X))
+        (g := (0 : Chain R X →ₗ[R] Chain R X)) (fun l hl _ ↦ ?_) (mem_rips hz)
       obtain ⟨x, _⟩ := List.length_eq_one_iff.1 hl
       exact hX.elim x
     rw [h0]
@@ -80,7 +81,8 @@ theorem coarselyAcyclic_one [PseudoMetricSpace X] {c : ℝ} (hc : 0 ≤ c) (h : 
       rw [hP]
       exact hp x
     · have e : bd (P z) = z - cone x₀ (bd z) := by
-        refine eq_of_rips (f := bd ∘ₗ P) (g := LinearMap.id - cone x₀ ∘ₗ bd) (fun l hl _ ↦ ?_)
+        refine eq_of_rips (f := (bd ∘ₗ P : Chain R X →ₗ[R] Chain R X))
+          (g := (LinearMap.id - cone x₀ ∘ₗ bd : Chain R X →ₗ[R] Chain R X)) (fun l hl _ ↦ ?_)
           (mem_rips hz)
         obtain ⟨x, rfl⟩ := List.length_eq_one_iff.1 hl
         rw [LinearMap.comp_apply, LinearMap.sub_apply, LinearMap.comp_apply, LinearMap.id_apply, hP,
