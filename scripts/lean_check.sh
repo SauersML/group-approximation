@@ -7,8 +7,9 @@
 # axioms are printed. The files are laid over this checkout of main, built with the
 # settings of main, and taken away again. Nothing is written to the repository: the
 # logs go to $OUT/NUMBER/LANE.STATE.txt, and $STATE lists the folders that have been built as they
-# are, so each state is built once. The lanes named in $FIRST come first, in
-# that order, then the small ones; those named in $SKIP are left out.
+# are, so each state is built once. incoming/ORDER is read again for every round: the
+# lanes in its lines "first LANE LANE ..." come first, in that order, then the small
+# ones; those in "skip LANE ..." are left out.
 # Warnings are errors, as on main. If a lane fails, its unfinished files are built once
 # more with warnings allowed, only to show what lies behind them; the exit code, the
 # axioms and everything that a landing needs come from the first, strict build.
@@ -19,15 +20,17 @@ mkdir -p "$OUT" "$(dirname "$STATE")"; touch "$STATE"
 clock() { printf '%(%s)T' -1; }
 
 todo() { # LANE TREE of every folder that has not been built in this state
-  local d lane tree rank i
+  local d lane tree rank i first skip
+  first=$(sed -n 's/^first //p' incoming/ORDER 2> /dev/null | tr '\n' ' ')
+  skip=$(sed -n 's/^skip //p' incoming/ORDER 2> /dev/null | tr '\n' ' ')
   for d in incoming/*/; do
     lane=${d#incoming/}; lane=${lane%/}
     [[ $lane =~ ^[a-z0-9-]+$ && -f incoming/$lane/check.txt ]] || continue
-    [[ " ${SKIP:-} " == *" $lane "* ]] && continue
+    [[ " $skip " == *" $lane "* ]] && continue
     tree=$(git rev-parse "HEAD:incoming/$lane") || continue
     grep -qxF "$lane $tree" "$STATE" && continue
     rank=99 i=0
-    for d in ${FIRST:-}; do i=$((i + 1)); [[ $d == "$lane" ]] && rank=$i; done
+    for d in $first; do i=$((i + 1)); [[ $d == "$lane" ]] && rank=$i; done
     echo "$rank $(find "incoming/$lane" -name '*.lean' | grep -c .) $lane $tree"
   done | sort -k1,1n -k2,2n | cut -d' ' -f3-
 }

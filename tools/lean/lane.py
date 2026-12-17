@@ -1,5 +1,5 @@
 """Put the Lean files of a lane on main under incoming/LANE/, where the workflow lean-check builds them on top of main.
-  lane.py push LANE     reads the job  $GA_WORK/tt/jobs/LANE.txt , or every .txt in the folder  $GA_WORK/tt/jobs/LANE/ , pushes once and waits up to 8 minutes for the log
+  lane.py push LANE     reads the job  $GA_WORK/tt/jobs/LANE.txt , or every .txt in the folder  $GA_WORK/tt/jobs/LANE/  and pushes once
   lane.py log LANE      the newest log
 DRY=1 checks everything and pushes nothing. REPLACE=1 replaces files that still wait for their log.
 A job has lines of four kinds; # starts a comment:
@@ -15,13 +15,14 @@ SHARED = {"smoothcat": "fm-djl", "hopf": "fm-hopf", "borsuk": "ga-lists-dyn", "b
 if len(sys.argv) != 3 or sys.argv[1] not in ("push", "log"): sys.exit(__doc__)
 cmd, lane = sys.argv[1:]
 if not re.fullmatch(r"[a-z0-9-]+", lane): sys.exit("a lane is named with small letters, digits and -")
-def oldlog():
-    """The last log from before 16 December, when lanes were branches."""
-    git("fetch", "-q", "--depth", "1", "origin", f"+refs/heads/lean-next-log/{lane}:refs/oldlog/{lane}", ok=True); p = git("show", f"refs/oldlog/{lane}:log.txt", ok=True); return p.stdout.decode("utf-8", "replace") if p.returncode == 0 else ""
 def show(t): print(t[:60000] + ("\n[log cut]" if len(t) > 60000 else ""))
-if cmd == "log": show(incoming.log(lane) or oldlog() or "no log yet"); sys.exit()
+if cmd == "log": show(incoming.log(lane) or "no log yet"); sys.exit()
 who = SHARED.get(lane)
 if who and os.environ.get("PUSHER") != who: sys.exit(f"Nothing was pushed. In the shared lane {lane} only {who} pushes, for everybody (PUSHER={who}).")
+if incoming.hold() and not os.environ.get("BATCH") and not os.environ.get("DRY"):   # the Mac needs rest: all pushes go up together later
+    import json; f = incoming.D + "/held.json"; h = json.load(open(f)) if os.path.exists(f) else {}
+    h[lane] = {k: os.environ[k] for k in ("PUSHER", "REPLACE") if os.environ.get(k)}; json.dump(h, open(f, "w")); t = time.strftime("%H:%M", time.localtime(incoming.hold()))
+    sys.exit(f"Noted, nothing was pushed yet: the Mac is slow for its user, so until {t} nobody pushes. At {t} your job goes up as it lies there then, together with all others in one push. Do not call nx again, just keep the job and its files in order; tt-group does the push and tells you if something in it is refused.")
 jobs = sorted(glob.glob(f"{JOBS}/{lane}/*.txt")) or [p for p in [f"{JOBS}/{lane}.txt"] if os.path.exists(p)]
 if not jobs: sys.exit(f"there is no job {JOBS}/{lane}.txt and none in {JOBS}/{lane}/\n\n{__doc__}")
 files, mods, msgs, drop = {}, {}, [], []; PLACE = r"GroupApproximation(/[A-Za-z0-9_]+)+\.lean"
@@ -39,8 +40,5 @@ for p in jobs:
         else: sys.exit(f"wrong line, or no such local file, in {p}:{n}\n{l}")
 if not mods: sys.exit("the job names no module to build (check ...)")
 if set(drop) & set(files): sys.exit(f"both file and drop: {sorted(set(drop) & set(files))}")
-state = incoming.push(lane, files, "".join(" ".join([m, *t]) + "\n" for m, t in mods.items()), "; ".join(msgs) or lane, drop)
-for _ in range(2):   # a file on this machine is looked at, nothing else
-    time.sleep(240)
-    if incoming.built(lane, state): show(incoming.log(lane)); break
-else: print("no log yet; read it later with: nx", lane, "log")
+incoming.push(lane, files, "".join(" ".join([m, *t]) + "\n" for m, t in mods.items()), "; ".join(msgs) or lane, drop)
+print("read the log with: nx", lane, "log")

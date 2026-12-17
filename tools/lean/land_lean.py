@@ -18,8 +18,7 @@ msg, reader, who, C, only = opt("-m"), opt("--read-by"), opt("--as") or "tt-grou
 if len(a) != 1 or not msg or not reader: sys.exit(__doc__)
 lane = a[0]; T, L = f"refs/remotes/origin/lean-next/{lane}", f"refs/remotes/origin/lean-next-log/{lane}"
 def stop(*x): sys.exit("not landed: " + " ".join(map(str, x)))
-NEW = os.path.exists(f"{CHECKS}/logs/{lane}.txt")   # the lane lies on main in incoming/, its commit was made here by tt/incoming.py
-if not NEW: git("fetch", "-q", "--depth", "1", "origin", f"+refs/heads/lean-next/{lane}:{T}", f"+refs/heads/lean-next-log/{lane}:{L}", cwd=G)   # without --depth the whole history comes along
+if git("rev-parse", "-q", "--verify", L, ok=True, cwd=G).returncode: stop("there is no log of", lane, "yet")   # incoming.py makes the commit and its log here
 git("fetch", "-q", "origin", f"+refs/heads/main:{M}", cwd=G)
 C = git("rev-parse", (C or T) + "^{commit}", cwd=G).strip()
 logs = [git("rev-parse", L, cwd=G).strip()] + git("log", "-g", "--format=%H", L, cwd=G).split()   # the reflog keeps the logs of earlier builds
@@ -34,10 +33,10 @@ if "--- lines that the source check" in log and not lines_read: stop("read these
 B = re.search(r"^parent (\w+)", git("cat-file", "commit", C, cwd=G), re.M)[1]   # not C^: a commit fetched with --depth 1 has no parent for git
 if subprocess.run(["git", "cat-file", "-e", B + "^{tree}"], cwd=G, capture_output=True, env={**os.environ, "GIT_NO_LAZY_FETCH": "1"}).returncode:   # the question alone would fetch it with its history
      git("fetch", "-q", "--depth", "1", "origin", B, cwd=G)
-built = [f for f in git("diff", "--name-only", "--no-renames", B, C, cwd=G).split("\n") if f and f not in TOOL]
+built = [f for f in git("diff", "--name-only", "--no-renames", B, C, cwd=G).split("\n") if f and f not in TOOL and not f.endswith(".md")]
 files = sorted(only.split(",")) if only else sorted(built)
 if not files or [f for f in files if f not in built or not re.fullmatch(r"GroupApproximation(/[A-Za-z0-9_]+)+\.lean", f)]: stop("not files of this build:", files, "it has", built)
-mod = lambda f: f[:-5].replace("/", "."); named = {l.split()[0] for l in git("show", f"{C}:scripts/lean_lane.txt", cwd=G).split("\n") if l.strip()}
+mod = lambda f: f[:-5].replace("/", "."); named = {l.split()[0] for l in git("show", f"{C}:scripts/lean_lane.txt", cwd=G).split("\n") if l.strip() and not l.startswith("#")}
 SETUP = ["lakefile.toml", "lake-manifest.json", "lean-toolchain"]
 def tree(rev): return {l.split("\t")[1]: l.split()[2] for l in git("ls-tree", "-r", rev, "--", "GroupApproximation", *SETUP, cwd=G).split("\n") if l}
 mine = tree(C)
@@ -89,7 +88,8 @@ for i in range(6):
     put["GroupApproximation.lean"] = git("hash-object", "-w", "--stdin", inp="\n".join(lines).encode()).strip()
     lie = {l.split("\t")[1]: l.split()[2] for l in git("ls-tree", "-r", M, "--", f"incoming/{lane}/").split("\n") if l}; own = f"incoming/{lane}/"
     away = [p for p, h in lie.items() if put.get(p[len(own):]) == h]   # what lands leaves incoming/, and the list with the last file
-    if len(away) == len(lie) - 1: away = list(lie)
+    c = own + "check.txt"   # notes may stay, but a list without Lean files would be built again with every change of a note
+    if c in lie and not any(p.endswith(".lean") for p in lie if p not in away): away.append(c)
     git("update-index", "--index-info", inp=("".join(f"0 {'0' * 40}\t{p}\n" for p in away) + "".join(f"100644 {h}\t{d}\n" for d, h in put.items())).encode())
     r = re.search(r"^checked on main (\w+), run (\w+)$", log, re.M)   # a lane can have logs of both builders
     how = f"incoming/{lane} laid over main {r[1]}, run {r[2]} of lean-check" if r else f"commit {C} on lean-next/{lane}"

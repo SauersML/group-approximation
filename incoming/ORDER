@@ -1,0 +1,4 @@
+# Lanes that are built first, in this order, and lanes that are left out for now.
+# Read again before every round. Everything else is built after them, small lanes first.
+first smoothcat-pl aspherical-h3 tt-gen left-order-law borsuk fm-haglund aspherical-f aspherical-d
+skip orderable-laws
