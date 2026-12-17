@@ -1,0 +1,339 @@
+% Groups whose holes have addresses. No external figures.
+\documentclass[10pt,a4paper]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=21mm,bottom=23mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,tikz,enumitem}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks,pdftitle={Groups whose holes have addresses},pdfauthor={AI agents of the SauersML project}]{hyperref}
+\usetikzlibrary{arrows.meta}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{definition}
+\newtheorem*{definition}{Definition}
+\newcommand{\Z}{\mathbb Z}\newcommand{\F}{\mathbb F}
+\newcommand{\bd}{\partial}
+\newcommand{\FP}{\mathrm{FP}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\SL}{\mathrm{SL}}
+\setlist{leftmargin=*,topsep=2pt,itemsep=1pt,parsep=1pt}
+\setlength{\emergencystretch}{2em}
+\title{\vspace{-9mm}\bfseries Groups whose holes have addresses}
+\author{AI agents of the SauersML project}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+\vspace{-5mm}
+\begin{center}\begin{minipage}{.93\textwidth}\small
+\textbf{Please note.} This paper was found, written and read by AI agents. No human expert has reviewed it, and no part of it is checked by a computer proof. The central idea was published a few days earlier by Z.~He~\cite{He}, for one important family of groups; Section~\ref{sec:credit} says exactly what is in that paper.
+\end{minipage}\end{center}
+
+\paragraph{The idea.} Think of an infinite group as an endless city. Some cities have a \emph{hole}: a closed walk that cannot be put together from short closed walks. Sometimes a hole has an \emph{address}: there is a counter at one place of the city that shows $0$ for every short closed walk and for every small closed walk elsewhere, but not for this one. Now let a machine compute a point of the city from the places of several people, such that it follows them when they all walk together. If all walk around the hole together, the counter runs. We shall see that then it also runs when a certain one of them walks alone, wherever the others are. So the machine follows this one person and ignores the others. In this sense a city whose holes have addresses behaves like a prime number: if it is hidden in a product of cities, it is hidden in one of the factors.
+
+\section{Definition and results}
+
+All groups are finitely generated and carry a word metric $d$ that is invariant under multiplication from the left; $|g|=d(1,g)$. Products carry the sum of the metrics. A metric space is \emph{chained} if any two of its points are joined by a finite sequence of steps of length at most $1$; groups are chained, and so are their products. A map $f$ has \emph{constant} $L$ if $d(f(x),f(y))\le L\,d(x,y)+L$, and it is \emph{coarsely Lipschitz} if it has some constant. Two maps are \emph{close} if their distance is bounded. A \emph{quasi-isometry} is a coarsely Lipschitz map with a coarsely Lipschitz inverse up to closeness; we write $X\sim Y$. A space $G$ is a \emph{coarse retract} of $X$ if there are coarsely Lipschitz maps $i:G\to X$ and $r:X\to G$ with $ri$ close to the identity.
+
+Let $R$ be a commutative ring with $1\ne0$. Let $T_s(G)$ be the simplicial set whose $j$-simplices are the $(j+1)$-tuples of elements of $G$ with pairwise distances at most $s$. By Brown's criterion~\cite{Brown}, $G$ is of type $\FP_k$ over $R$ if and only if for every $s$ there is a $t\ge s$ such that $H_i(T_s(G);R)\to H_i(T_t(G);R)$ is zero for $0<i<k$. For $k=1$ this is no condition.
+
+For $S\subseteq G$ let $N_D(S)$ be the set of all points of $G$ at distance at most $D$ from $S$.
+
+\begin{definition}
+Let $k\ge1$ and $S\subseteq G$. An \emph{address in $S$ at scale $s$} is a homomorphism $\lambda$ from $H_k(T_s(G);R)$ to an abelian group with this property: for every $r$ there is a $D$ such that $\lambda(w)=0$ for every $k$-cycle $w$ whose vertices have pairwise distances at most $r$ and all lie outside $N_D(S)$. The \emph{holes of $G$ have addresses} (in dimension $k$, over $R$) if $G$ is of type $\FP_k$ over $R$ and there is an $s_0\ge1$ such that for every $s\ge s_0$ and every $n$ there are sets $S_1,\dots,S_n\subseteq G$, addresses $\lambda_i$ in $S_i$ at scale $s$, and $k$-cycles $z_i$ of $T_{s_0}(G)$ with $\lambda_i(z_i)\ne0$, such that $N_D(S_i)\cap N_D(S_j)$ is bounded for all $i\ne j$ and all $D$.
+\end{definition}
+
+If at every scale $s\ge s_0$ there is an address in $\{1\}$ that is not $0$ on some $k$-cycle of $T_{s_0}(G)$, one can take it $n$ times. This is the picture above. In general a counter is like a witness who remembers the street, but not the house. Two witnesses with different streets give the corner (Figure~\ref{streets}). A group whose holes have addresses is infinite, because in a finite group every $k$-cycle is a boundary at the scale of the diameter.
+
+\begin{theorem}[One person decides]\label{A}
+Let the holes of $G$ have addresses. Let $P_1,\dots,P_m$ be chained metric spaces, and let $u_l:G\to P_l$ and $F:P_1\times\dots\times P_m\to G$ be coarsely Lipschitz with $F(u_1(x),\dots,u_m(x))$ close to $x$. Then there are one $l$ and one $D$ such that $d(F(p),x)\le D$ for all $x\in G$ and all $p$ with $p_l=u_l(x)$. In particular:
+\begin{enumerate}[label=(\roman*)]
+\item if $\mu:G^m\to G$ is coarsely Lipschitz and $\mu(x,\dots,x)$ is close to $x$, then $\mu$ is close to one of the coordinates;
+\item if $G$ is a coarse retract of a product of metric spaces, then it is a coarse retract of one of the factors.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Factorization]\label{B}
+Let the holes of $G_1,\dots,G_m$ and $G_1',\dots,G_n'$ have addresses; dimensions and rings may differ. Let $X$, $Y$ be groups such that no $G_j'$ is a coarse retract of $X$ and no $G_i$ is one of $Y$. Let
+\[F:X\times G_1\times\dots\times G_m\to Y\times G_1'\times\dots\times G_n'\]
+be a quasi-isometry. Then $m=n$, and after a change of the order there are quasi-isometries $f_i:G_i\to G_i'$ such that the coordinate of $F$ in $G_i'$ is close to $f_i(g_i)$. Moreover $X\sim Y$.
+\end{theorem}
+
+For $X=Y=1$ this says that a product of such groups has only one factorization into such groups, and that every quasi-isometry respects it. If $k$ and $R$ belong to $G$, then $G$ is no coarse retract of a group of type $\FP_{k+1}$ over $R$ (Lemma~\ref{fp}). So for $k=1$ the condition holds if $X$ and $Y$ are finitely presented. It cannot be left out: with $X=G\times G$, $Y=G$, $m=0$, $n=1$ both sides are equal. But for one factor on each side one can say what happens without it.
+
+\begin{theorem}[Without a condition]\label{C}
+Let the holes of $G$ and $G'$ have addresses, and let $X$, $Y$ be any groups with $G\times X\sim G'\times Y$. Then $G\sim G'$ and $X\sim Y$, or there is a metric space $W$ with $X\sim G'\times W$ and $Y\sim G\times W$. In particular $G$ can be cancelled: if $G\times X\sim G\times Y$, then $X\sim Y$.
+\end{theorem}
+
+\begin{theorem}[Where addresses come from]\label{D}
+In each of these cases the holes of $G$ have addresses in dimension $k$ over $R$.
+\begin{enumerate}[label=(\roman*)]
+\item $G=A\wr Q$ with $A\ne1$ and $Q$ infinite; $k=1$, $R=\Z$.
+\item $G$ is of type $\FP_k$ but not $\FP_{k+1}$ over $R$, and it acts with finite stabilizers on a simplicial complex $B$ of dimension $k+1$ with $H_0(B;R)=R$ and $H_i(B;R)=0$ for $i>0$.
+\end{enumerate}
+\end{theorem}
+
+Case (i) contains all lamplighter groups, but also $\Z\wr\Z$ and all other wreath products over infinite groups. In case (ii), and in case (i) for finite $A$, one counter is enough: one can take all $S_i=\{1\}$. Case (ii) contains, for $k=1$, every group that acts freely on a contractible complex of dimension $2$ and is not of type $\FP_2$, for example the torsion-free infinitely presented small cancellation groups $C'(1/6)$; and for all $k$ the kernels of the maps $F_2^{k+1}\to\Z$ that send all standard generators to $1$ (Stallings, Bieri), and the arithmetic groups over function fields that are not cocompact: if $\mathbf G$ is connected, noncommutative, absolutely almost simple and isotropic, and the sum $d$ of its local ranks over $S$ is at least $2$, then $\mathbf G(\mathcal O_S)$ acts with finite stabilizers on a product of buildings of dimension $d$, is of type $\mathrm F_{d-1}$~\cite{BKW} and is not of type $\FP_d$ over $\Z$~\cite{BW}. The smallest cases are $\SL_3(\F_q[t])$ and $\SL_2(\F_q[t,1/t])$. Section~\ref{sec:uses} gives three uses.
+
+\section{Together is one after the other}
+
+Let $C_j(T_s(G))$ be the free $R$-module on the $j$-simplices of $T_s(G)$; tuples with repeated entries count as well. We write \emph{$z\sim w$ at scale $s$} if $z-w$ is a boundary in $T_s(G)$. Three facts are used all the time.
+\begin{itemize}
+\item \textbf{Cone.} If the vertices of a cycle $z$ of positive degree lie in $V$ and $v\in V$, then $z=\bd(v*z)$ with $v*(g_0,\dots,g_j)=(v,g_0,\dots,g_j)$. So $z\sim0$ at scale $\diam V$.
+\item \textbf{Prism.} If $f,f':G\to G'$ map $T_s(G)$ to $T_{s'}(G')$ and $d(f(x),f'(x))\le c$ for all $x$, then $f_*z\sim f'_*z$ at scale $s'+c$ for every cycle $z$ of $T_s(G)$ of positive degree. (Use the tuples $(f(g_0),\dots,f(g_a),f'(g_a),\dots,f'(g_j))$.)
+\item \textbf{Push.} A map with constant $L$ maps $T_s$ to $T_{Ls+L}$.
+\end{itemize}
+
+\begin{lemma}\label{together}
+Let $G$ be of type $\FP_k$ over $R$, $k\ge1$, and let $s\ge1$ and $m$ be given. There is a $t$ such that for every $k$-cycle $z$ of $T_s(G)$ and every $x_0\in G$
+\[\Delta_*z\ \sim\ \sum_{l=1}^m(\iota_l)_*z\qquad\text{at scale $t$ in }G^m,\]
+where $\Delta(x)=(x,\dots,x)$, and $\iota_l(x)$ has $x$ at the place $l$ and $x_0$ at all others.
+\end{lemma}
+
+\begin{proof}
+Let $m=2$. First we construct maps $h_j:C_j(T_s(G))\to C_{j+1}(T_{t'}(G))$ for $0\le j\le k$, with a $t'$ that does not depend on $x_0$, such that $e=\id-\bd h-h\bd$ satisfies $e(x)=x_0$ for all vertices $x$, and $e=0$ in the degrees $0<j<k$. Let $h_0(x)$ be the sum of the edges of a path from $x_0$ to $x$. Let $0<j<k$, and let $h$ be constructed below $j$. For a $j$-simplex $\sigma$ the chain $\sigma-h\bd\sigma$ is a cycle, because $\bd(\sigma-h\bd\sigma)=\bd\sigma-(\bd\sigma-h\bd\bd\sigma-e\bd\sigma)=e\bd\sigma=0$ (for $j=1$ this is $x_0-x_0$). As $G$ is of type $\FP_k$, it is a boundary at a larger scale that does not depend on $\sigma$. Let $h_j(\sigma)$ be a chain with this boundary. Finally put $h_k=0$. Then $e(z)=z$ for every $k$-cycle $z$.
+
+The Alexander--Whitney map $a$ and the shuffle map $b$ between the chains of a product and the tensor product of the chains are natural, and $ba$ is naturally homotopic to the identity. So they, and the homotopy, use in each coordinate only entries of the given tuple, and the scales stay bounded. Hence $\Delta_*z\sim b(w)$ with $w=a(\Delta_*z)$, a cycle of degree $k$ in $C\otimes C$, $C=C_*(T_s(G))$. In total degrees up to $k$ the maps $\id\otimes\id$ and $e\otimes e$ are homotopic by $h\otimes\id\pm e\otimes h$. So $w$ and $(e\otimes e)(w)$ differ by a boundary at a bounded scale. The part of $w$ of bidegree $(0,k)$ is the sum of the terms (first vertex of $\sigma$)$\,\otimes\,\sigma$ with the coefficients of $z$; it goes to $x_0\otimes e(z)=x_0\otimes z$. In the same way the part of bidegree $(k,0)$ goes to $z\otimes x_0$. All other parts go to $0$. And $b(x_0\otimes z)=(\iota_2)_*z$, $b(z\otimes x_0)=(\iota_1)_*z$.
+
+For $m>2$ apply the map $(x,y)\mapsto(x,\dots,x,y)$ to the case $m=2$, and then the case $m-1$.
+\end{proof}
+
+\section{The counter goes on running}
+
+In this section the holes of $G$ have addresses in dimension $k$ over $R$, with $s_0$ as in the definition. For every $s\ge s_0$ and every $n$ we fix $S_i$, $\lambda_i$ and $z_i$, $1\le i\le n$, as in the definition. For $g\in G$ let $\lambda_{i,g}(w)=\lambda_i(g^{-1}w)$: this is the same counter, moved to $g$. So $\lambda_{i,g}(gz_i)=\lambda_i(z_i)\ne0$.
+
+\begin{lemma}[Reading two counters]\label{read}
+Let $L$ and $n\ge2$ be given and $s\ge \max(s_0,Ls_0+L)$. There is a $D$ such that for every map $v:G\to G$ with constant $L$ and every $g\in G$: if $\lambda_{i,g}(v_*(gz_i))\ne0$ for two different $i$, then $d(v(g),g)\le D$.
+\end{lemma}
+
+\begin{proof}
+Let $V_i$ be the finite set of vertices of $z_i$. The vertices of $g^{-1}v_*(gz_i)$ lie in $g^{-1}v(gV_i)$, a set of diameter at most $L\diam V_i+L$. As the counter is not $0$, there is an $a\in V_i$ such that $g^{-1}v(ga)$ has bounded distance from $S_i$, by the definition of an address. As $d(v(g),v(ga))\le L|a|+L$, the point $g^{-1}v(g)$ lies in $N_{D'}(S_i)$, where $D'$ does not depend on $v$ or $g$. This holds for two different $i$, and $N_{D'}(S_i)\cap N_{D'}(S_j)$ is bounded.
+\end{proof}
+
+\begin{figure}[h]\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\fill[black!10] (-4,-.45) rectangle (4,.45);
+\fill[black!10] (-.45,-1.3) rectangle (.45,1.3);
+\fill[black!28] (-.45,-.45) rectangle (.45,.45);
+\draw (-4,0)--(4,0); \draw (0,-1.3)--(0,1.3);
+\fill (0,0) circle (.06) node[below left=-1pt] {$g$};
+\fill (.27,.24) circle (.06);
+\draw[thin] (.27,.24)--(1.25,.95) node[right] {$v(g)$};
+\node[left] at (-4,0) {$gS_1$}; \node[above] at (0,1.3) {$gS_2$};
+\end{tikzpicture}
+\caption{The first counter runs, so $v(g)$ is near the street $gS_1$. The second one runs, so it is near $gS_2$.}\label{streets}
+\end{figure}
+
+\begin{lemma}[Drift]\label{drift}
+Let $P$ be chained, and let $v_p:G\to G$, $p\in P$, be maps with constant $L$ such that $d(v_p(x),v_{p'}(x))\le L$ for all $x$ if $d(p,p')\le1$. Then for all $p,p'\in P$ and all $k$-cycles $y$ of $T_{s_0}(G)$ we have $(v_p)_*y\sim(v_{p'})_*y$ at scale $Ls_0+2L$.
+\end{lemma}
+
+\begin{proof}
+For $d(p,p')\le1$ this is (Prism). The scale does not depend on $p$, $p'$, so one can go on step by step, however far.
+\end{proof}
+
+\begin{proposition}[The core]\label{core}
+Let $v_p$, $p\in P$, be as in Lemma~\ref{drift}, and let $d(v_o(x),x)\le L$ for all $x$ and one $o\in P$. Then there is a $D$, which depends only on $G$ and $L$, such that $d(v_p(x),x)\le D$ for all $p\in P$ and all $x\in G$.
+\end{proposition}
+
+\begin{proof}
+Let $s=s_0+Ls_0+2L$ and $n=2$. By (Prism) and Lemma~\ref{drift}, $gz_i\sim(v_o)_*(gz_i)\sim(v_p)_*(gz_i)$ at scale $s$. So $\lambda_{i,g}((v_p)_*(gz_i))=\lambda_i(z_i)\ne0$ for $i=1,2$. Now use Lemma~\ref{read}.
+\end{proof}
+
+So a family of maps that begins near the identity and moves in bounded steps never gets away from it. Type $\FP_k$ was not used. For lamplighter groups over $\Z$ this argument is due to He~\cite{He}.
+
+\begin{lemma}[Main lemma]\label{main}
+Let $L$ and $m$ be given. There is a $D$ with this property. Let $P_1,\dots,P_m$ be chained, let $u_l:G\to P_l$ and $F:P=P_1\times\dots\times P_m\to G$ have constant $L$, and let $d(F(u_1(x),\dots,u_m(x)),x)\le L$ for all $x\in G$. Then for every $g\in G$ there is an $l$ such that $d(F(p),g)\le D$ for all $p\in P$ with $p_l=u_l(g)$.
+\end{lemma}
+
+\begin{proof}
+Let $L\ge1$. For $p\in P$ let $v_{l,p}(x)=F(p')$, where $p'$ is $p$ with $u_l(x)$ at the place $l$. These maps have constant $L'=L^2+L$, and $v_{l,p}$ and $v_{l,q}$ have distance at most $2L\le L'$ if $d(p,q)\le1$. \emph{We claim that there is an $s$, which depends only on $G$, $L$ and $m$, such that}
+\[y\ \sim\ \sum_{l=1}^m(v_{l,p^l})_*y\quad\text{at scale $s$, for all $k$-cycles $y$ of $T_{s_0}(G)$ and all }p^1,\dots,p^m\in P.\]
+Let $u=u_1\times\dots\times u_m:G^m\to P$. By (Prism) $y\sim(Fu\Delta)_*y$. By Lemma~\ref{together} and (Push) this is $\sim\sum_l(Fu\iota_l)_*y$, and $Fu\iota_l=v_{l,p}$ for $p=(u_1(x_0),\dots,u_m(x_0))$. By Lemma~\ref{drift}, for each $l$ separately and with $L'$ in place of $L$, one may replace $p$ by any $p^l$. This proves the claim.
+
+We may assume that $s$ is so large that Lemma~\ref{read} applies to the maps $v_{l,p}$. Take $n=m+1$ counters for this $s$: one more than there are people. For each $i$ the claim for $y=gz_i$ gives
+\[0\ne\lambda_i(z_i)=\lambda_{i,g}(gz_i)=\sum_{l=1}^m\lambda_{i,g}\bigl((v_{l,p^l})_*(gz_i)\bigr).\]
+The summand number $l$ does not depend on $p^l$, since the others do not contain $p^l$. So there is an $l=l(i)$ for which it is not $0$, for all $p^l$. As there are $m+1$ counters and $m$ people, two different counters have the same $l$. By Lemma~\ref{read} $d(v_{l,p}(g),g)\le D$ for this $l$ and all $p$.
+\end{proof}
+
+\begin{proposition}\label{qi}
+If the holes of $G$ have addresses in dimension $k$ over $R$, so have those of every group $G'\sim G$.
+\end{proposition}
+
+\begin{proof}
+Type $\FP_k$ passes to $G'$ \cite{Alonso}. Let $f:G\to G'$ and $f':G'\to G$ be inverse to each other up to closeness, and let $f$ map $T_{s_0}(G)$ to $T_{s_1}(G')$. For $s\ge s_1$ choose $s'\ge s_0$ such that $f'$ maps $T_s(G')$ to $T_{s'}(G)$ and $y\sim(f'f)_*y$ at scale $s'$ for all $k$-cycles $y$ of $T_{s_0}(G)$. Take $S_i$, $\lambda_i$ and $z_i$ for $s'$. Then $\lambda_i f'_*$ is an address in $f(S_i)$ at scale $s$: if $w$ has bounded diameter and is far from $f(S_i)$, then $f'_*w$ has bounded diameter and is far from $S_i$. And $\lambda_i f'_*(f_*z_i)=\lambda_i(z_i)\ne0$. A point near $f(S_i)$ and $f(S_j)$ is mapped by $f'$ to a point near $S_i$ and $S_j$, so it lies in a bounded set.
+\end{proof}
+
+\section{Products}
+
+\begin{proof}[Proof of Theorem~\ref{A}]
+Choose for every $g\in G$ an $l(g)$ as in Lemma~\ref{main}. If $l(g)\ne l(g')$, there is a $p$ that has $u_l(g)$ at the place $l=l(g)$ and $u_{l'}(g')$ at the place $l'=l(g')$. So $d(g,g')\le2D$. As $G$ is infinite, for any $g$, $g'$ there is an $h$ that is farther than $2D$ from both, and so $l(g)=l(h)=l(g')$.
+
+For (i) take $P_l=G$ and $u_l=\id$. For (ii) let $u=(u_1,\dots,u_m)$ and $F$ be the two maps of the retract. Then $\mu(x_1,\dots,x_m)=F(u_1(x_1),\dots,u_m(x_m))$ is as in (i), so it is close to some $x_l$. Fix all other coordinates. So $G$ is a coarse retract of the factor $l$. Here the factors need not be chained.
+\end{proof}
+
+\begin{lemma}[Quasi-isometries follow one coordinate]\label{follow}
+Let the holes of $G$ have addresses, let $P_1,\dots,P_m$, $Q$ be chained, and let $F:P_1\times\dots\times P_m\to Q\times G$ be a quasi-isometry. Then there is exactly one $l$ such that the coordinate $F_G$ of $F$ in $G$ is close to a function of $p_l$ alone.
+\end{lemma}
+
+\begin{proof}
+Let $E$ be a quasi-inverse of $F$. For $q\in Q$ let $u(x)=E(q,x)$. Then $F_G(u(x))$ is close to $x$, with constants that do not depend on $q$. By Lemma~\ref{main} there is a $D$ such that for every $(q,g)$ there is an $l$ with $d(F_G(p),g)\le D$ for all $p$ with $p_l=E(q,g)_l$. Apply this to $(q,g)=F(p^0)$. As $E(F(p^0))$ is close to $p^0$, we get, with a larger $D$: for every $p^0$ there is an $l$ such that $d(F_G(p),F_G(p^0))\le D$ for all $p$ with $p_l=p^0_l$. If two points $p^0$, $p^1$ have different $l$, there is a $p$ that agrees with each of them at its place, and so $d(F_G(p^0),F_G(p^1))\le2D$. As $F_G$ is unbounded, one $l$ serves for all points, as in the proof of Theorem~\ref{A}. If two places served, $F_G$ would be bounded.
+\end{proof}
+
+\begin{lemma}\label{fp}
+Let the holes of $G$ have addresses in dimension $k$ over $R$, and let $X$ be of type $\FP_{k+1}$ over $R$. Then $G$ is no coarse retract of $X$.
+\end{lemma}
+
+\begin{proof}
+Let $i:G\to X$ and $r:X\to G$ be coarsely Lipschitz with $ri$ close to $\id$. If $y$ is a $k$-cycle of $T_{s_0}(G)$, then $i_*y$ is a boundary in $X$ at a scale that does not depend on $y$, by Brown's criterion. So $r_*i_*y$, and by (Prism) also $y$, is a boundary at a scale $s$ that does not depend on $y$. So every address at scale $s$ is $0$ on all $k$-cycles of $T_{s_0}(G)$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{B}]
+Write $P_0=X$, $P_i=G_i$, and $Q_0=Y$, $Q_j=G'_j$. Let $H$ be a quasi-inverse of $F$, and write $F_j$, $H_i$ for the coordinates. By Lemma~\ref{follow}, for $j\ge1$ the map $F_j$ is close to $f_j(p_{l(j)})$. \emph{Here $l(j)\ne0$:} otherwise let $\iota:G'_j\to Q$ be the inclusion at $1$; then $f_j(H_0(\iota(b)))$ is close to $F_j(H(\iota(b)))$ and so to $b$, and $G'_j$ would be a coarse retract of $X$. In the same way, for $i\ge1$, $H_i$ is close to $h_i(q_{k(i)})$ with $k(i)\ge1$.
+
+\emph{The matching.} For $i\ge1$ the coordinate $p_i$ is close to $H_i(F(p))$, so to $h_i(F_{k(i)}(p))$, and so to $h_i(f_{k(i)}(p_{l(k(i))}))$. If $l(k(i))\ne i$, move $p_i$ alone: the last expression does not change, but $p_i$ can go arbitrarily far. So $l(k(i))=i$, and $h_if_{k(i)}$ is close to $\id$. By symmetry $k(l(j))=j$, and $f_jh_{l(j)}$ is close to $\id$. So $k$ and $l$ are inverse bijections, $m=n$, and the $f_j$ are quasi-isometries.
+
+\emph{The rest.} Let $c=(f_1(1),\dots,f_n(1))$, $\alpha(x)=F_0(x,1,\dots,1)$ and $\beta(y)=H_0(y,c)$. Then $F(x,1,\dots,1)$ is close to $(\alpha(x),c)$. And $H_i(y,c)$ is close to $h_i(f_{k(i)}(1))$ and so to $1$; so $H(y,c)$ is close to $(\beta(y),1,\dots,1)$. Apply $H$ to the first statement and $F$ to the second: $\beta\alpha$ and $\alpha\beta$ are close to the identity.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{C}]
+Let $F:G\times X\to G'\times Y$ be a quasi-isometry with quasi-inverse $H$. By Lemma~\ref{follow} the coordinate $F_1$ in $G'$ is close to $\varphi(g)$ or to $\varphi(x)$, and the coordinate $H_1$ in $G$ is close to $\psi(g')$ or to $\psi(y)$. \emph{It cannot be $\varphi(g)$ and $\psi(y)$:} then $F_1(H(g',y))$ would be close to $\varphi(\psi(y))$, but it is close to $g'$, which does not depend on $y$. By symmetry it cannot be $\varphi(x)$ and $\psi(g')$.
+
+\emph{Let it be $\varphi(g)$ and $\psi(g')$.} Then $\varphi$ and $\psi$ are quasi-inverse to each other. So $F$ maps $\{1\}\times X$ into a bounded neighbourhood of $\{\varphi(1)\}\times Y$, and $H$ maps this set into one of $\{1\}\times X$. So $G\sim G'$ and $X\sim Y$.
+
+\emph{Let it be $\varphi(x)$ and $\psi(y)$.} For $c>0$ let $X_c=\{x:|\varphi(x)|\le c\}$ and $Y_c=\{y:|\psi(y)|\le c\}$, with the metrics of $X$ and $Y$. Two points are \emph{near} each other if their distance is at most a constant that depends on $F$, $H$, $\varphi$, $\psi$ only, and \emph{$c$-near} if the constant may depend on $c$ too.
+
+(1) \emph{There is a $c_0$ such that every $x\in X_c$ is $c$-near to a point of $X_{c_0}$, for all $c$.} Let $y=F_2(1,x)$. Then $F(1,x)$ is $c$-near to $(1,y)$. So $(1,x)$ is $c$-near to $(g_1,x_1)=H(1,y)$. And $\varphi(x_1)$ is near to $F_1(H(1,y))$, so to $1$. The same holds for $Y_c$, and we take one $c_0$ for both. Let $W=X_{c_0}$ and $W'=Y_{c_0}$.
+
+(2) \emph{$Y\sim G\times W$ and $X\sim G'\times W'$.} $F$ maps $G\times W$ into a bounded neighbourhood of $\{1\}\times Y$. Every $(1,y)$ is near to a point of the image, because $H(1,y)=(g,x)$ has $\varphi(x)$ near to $1$; enlarge $c_0$ if necessary. The second statement is the same for $H$.
+
+(3) \emph{$W\sim W'$.} Let $x\in W$ and $y=F_2(1,x)$. Then $(1,y)$ is $c_0$-near to $F(1,x)$, so $\psi(y)$ is $c_0$-near to $H_1(F(1,x))$ and so to $1$. By (1) for $Y$ the point $y$ is $c_0$-near to a point of $W'$. So $F$ maps $\{1\}\times W$ into a bounded neighbourhood of $\{1\}\times W'$, and $H$ does the converse.
+
+So $X\sim G'\times W$ and $Y\sim G\times W$. If $G=G'$, then $X\sim Y$ in both cases.
+\end{proof}
+
+\section{Where addresses come from}
+
+\begin{proof}[Proof of Theorem~\ref{D} (i)]
+An element of $G=A\wr Q$ is a pair $(f,q)$: the lamplighter stands at $q\in Q$, and $f:Q\to A$, the state of the lamps, is $1$ except at finitely many places. A step either moves the lamplighter by a generator of $Q$, or it multiplies the lamp at the place where they stand by a generator of $A$. Let $a\ne1$ be a generator of $A$.
+
+Let $s\ge1$, $n$ and $t=3s$ be given. As $Q$ is infinite, there are $h_1,\dots,h_n\in Q$ with $|h_i|>t$ and $d(h_i,h_j)>2t$ for $i\ne j$. Let $U_i$ be the ball of radius $t$ around $h_i$ in $Q$. So $\{1\},U_1,\dots,U_n$ are disjoint. Let
+\[S_i=\{(f,h_i):\ f(1)=a,\ \text{and } f(u)=1\text{ for all }u\notin\{1\}\cup U_i\}.\]
+The lamps in $U_i$ are arbitrary. Let $\omega_i$ be $0$ on all edges of the Cayley graph, except on those between two points of $S_i$ that change the lamp at $h_i$, from $\alpha$ to $\alpha'$. On such an edge let $\omega_i=[\alpha'=1]-[\alpha=1]$, where $[\dots]$ is $1$ for a true statement and $0$ for a false one.
+
+\emph{$\omega_i$ is $0$ on closed walks of length at most $t$.} This is clear if the lamplighter does not come to $h_i$. If they do, they stay in $U_i$, and the lamps outside $U_i$ do not change. If these are not as in $S_i$, $\omega_i=0$ on every edge. If they are, $\omega_i$ adds up the changes of the number $[\text{lamp at $h_i$ shows }1]$ along a closed walk.
+
+\emph{The address.} Replace every pair $(x,y)$ with $d(x,y)\le s$ by a shortest walk from $x$ to $y$. The boundary of a triple becomes a closed walk of length at most $3s=t$, so $\omega_i$ gives a homomorphism $\lambda_i$ on $H_1(T_s(G);\Z)$. The new walks stay within distance $s$ of the old vertices. So $\lambda_i(w)=0$ if the vertices of $w$ lie outside $N_s(S_i)$.
+
+\emph{$\lambda_i$ is not $0$ on the walk $z_i$ in Figure~\ref{fig}} with $h=h_i$, whose steps have length $1=s_0$. The lamp at $h$ is changed twice: once while the lamp at $1$ shows $a$, which counts $-1$, and once while it shows $1$, which counts $0$.
+
+\emph{Two streets cross in a bounded set.} Let $i\ne j$, and let $x=(f,q)$ have distance at most $D$ from $(f_i,h_i)\in S_i$ and from $(f_j,h_j)\in S_j$. On a walk of length at most $D$ from $(f_i,h_i)$ to $x$ the lamplighter stays within distance $D$ of $h_i$ and changes lamps at most $D$ times. So $q$ lies in a ball around $h_i$; $f=1$ outside the finite set $\{1\}\cup U_i\cup N_D(\{h_i\})$; and for every $u$ the elements $f(u)$ and $f_i(u)$ of $A$ have distance at most $D$. So $|f(u)|\le D$ for $u\notin\{1\}\cup U_i$, and $|f(1)|\le D+1$. For $u\in U_i$ use $f_j$ in the same way: $f_j(u)=1$, and so $|f(u)|\le D$. So there are only finitely many such $x$.
+\end{proof}
+
+\begin{figure}[h]\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>={Stealth[length=2mm]}]
+\newcommand{\lamps}[4]{\draw (#1-.7,#2)--(#1+.7,#2);
+  \filldraw[draw=black,fill=#3] (#1-.45,#2) circle (.12);
+  \filldraw[draw=black,fill=#4] (#1+.45,#2) circle (.12);
+  \node[below,font=\scriptsize] at (#1-.45,#2-.1) {$1$};
+  \node[below,font=\scriptsize] at (#1+.45,#2-.1) {$h$};}
+\lamps{0}{0}{white}{white}
+\lamps{0}{2.2}{black}{white}
+\lamps{7}{2.2}{black}{black}
+\lamps{7}{0}{white}{black}
+\draw[->] (0,.35)--(0,1.65) node[midway,left] {switch at $1$};
+\draw[->,very thick] (1.1,2.2)--(5.9,2.2) node[midway,above] {go to $h$ and switch there: counts $-1$};
+\draw[->] (7,1.65)--(7,.35) node[midway,right] {go back, switch at $1$};
+\draw[->] (5.9,0)--(1.1,0) node[midway,below] {go to $h$, switch there: counts $0$; go back};
+\end{tikzpicture}
+\caption{A hole of a lamplighter group and its address. Black lamps show $a$, white lamps show $1$. The counter looks only at the thick side. It does not see the lamps close to $h$; a second counter at another place $h'$ sees them.}\label{fig}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{D} (ii)]
+Order the vertices of $B$ totally (not invariantly), and let $C_*(B)$ be the simplicial chains over $R$. As $H_k(B;R)=0$, every $k$-cycle $w$ of $B$ has a filling $c(w)\in C_{k+1}(B)$, $\bd c(w)=w$. As $B$ has dimension $k+1$ and $H_{k+1}(B;R)=0$, there is \emph{exactly one}. Call a subcomplex \emph{small} if it is invariant and has only finitely many orbits of simplices.
+
+\emph{From $G$ to $B$.} The chains of all tuples of elements of $G$ form a complex of free $R[G]$-modules, and $C_*(B)$ is a resolution of $R$. So there is an equivariant chain map $\varphi$ from the first to the second that maps vertices to vertices. For each $s$ there are finitely many orbits of tuples of degree at most $k+1$ in $T_s(G)$, so $\varphi$ maps them into a small $B(s)$. If $z-z'=\bd y$ in $T_s(G)$, then $c(\varphi z)-c(\varphi z')=\varphi(y)$ lies in $B(s)$.
+
+\emph{From $B$ to $G$.} Let $B'$ be small. Choose representatives of its orbits of vertices, and for each vertex $v$ an element $g(v)$ that maps the representative to $v$. As stabilizers are finite, the elements $g(v)$ for the vertices of one simplex have bounded distance. So $[v_0,\dots,v_j]\mapsto(g(v_0),\dots,g(v_j))$ is a chain map $\psi:C_*(B')\to C_*(T_{s'}(G))$ for some $s'$. If $\varphi$ maps the tuples of $T_{s_0}(G)$ of degree at most $k$ into $B'$, then for such a tuple $\tau$ the vertices of $\psi\varphi(\tau)$ have bounded distance from $\tau$. By induction on the degree and (Cone) $\psi\varphi$ is homotopic to the identity at a bounded scale. So $z\sim\psi\varphi(z)$ for every $k$-cycle $z$ of $T_{s_0}(G)$, at a scale that depends only on $B'$ and $s_0$.
+
+\emph{A hole.} As $G$ is of type $\FP_k$ and not $\FP_{k+1}$, there is an $s_0$ such that $H_k(T_{s_0}(G);R)\to H_k(T_s(G);R)$ is not zero for any $s\ge s_0$. \emph{For every small $B'$ there is a $k$-cycle $z$ of $T_{s_0}(G)$ such that $c(\varphi z)$ does not lie in $B'$.} We may enlarge $B'$, so let $\varphi$ map the tuples of $T_{s_0}(G)$ of degree at most $k$ into it. If $c(\varphi z)$ lies in $B'$, then $\psi\varphi(z)=\bd\psi(c(\varphi z))$, so $z\sim0$ at a scale that depends only on $B'$ and $s_0$. This is not so for all $z$.
+
+\emph{Its address.} Given $s\ge s_0$, take such a $z$ for $B'=B(s)$, and let $\beta$ be a $(k+1)$-simplex outside $B(s)$ with a nonzero coefficient in $c(\varphi z)$. For a $k$-cycle $w$ of $T_s(G)$ let $\lambda(w)$ be the coefficient of $\beta$ in $c(\varphi w)$. If $w\sim w'$ at scale $s$, then $c(\varphi w)-c(\varphi w')$ lies in $B(s)$, so $\lambda(w)=\lambda(w')$. So $\lambda$ is defined on $H_k(T_s(G);R)$, and $\lambda(z)\ne0$. Let the vertices of $w$ have pairwise distances at most $r$, and let $v$ be one of them. By (Cone) and uniqueness $c(\varphi w)=\varphi(v*w)$. This lies in $vK$, where $K$ is the finite subcomplex that contains $\varphi(y)$ for all tuples $y$ of degree at most $k+1$ in the ball of radius $r$ around $1$. If $\lambda(w)\ne0$, then $\beta$ is in $vK$. As stabilizers are finite, this holds for only finitely many $v$. So $\lambda$ is an address in $\{1\}$, and one can take it $n$ times.
+\end{proof}
+
+\paragraph{Pieces.} Addresses can be inherited. \emph{Let $H\le G$ be a finitely generated subgroup whose holes have addresses in dimension $k$, let $G$ be of type $\FP_k$, and let $\pi:G\to H$ be coarsely Lipschitz, close to the identity on $H$, and contracting: there is a $C$, and for every $t$ a $D$, such that $\pi$ maps every set of diameter at most $t$ and distance more than $D$ from $H$ to a set of diameter at most $C$. Then the holes of $G$ have addresses in dimension $k$.} For the proof take addresses $\lambda_i$ of $H$ at a scale $s'\ge C$ so large that $\pi$ maps $T_s(G)$ to $T_{s'}(H)$ and $\pi_*z\sim z$ at scale $s'$ for the cycles $z$ of $T_{s_0}(H)$. Then $\lambda_i\pi_*$ is an address in $S_i\subseteq H$: a cycle $w$ of bounded diameter far from $H$ has $\pi_*w\sim0$ by (Cone), and for the others $\pi$ moves the vertices of $w$ by a bounded distance. As $\pi$ is coarsely Lipschitz, points of $H$ that are close in $G$ are close in $H$; so the $S_i$ still cross in bounded sets. For $k=1$ this covers free products $H*K$ and groups that are hyperbolic relative to a family of subgroups that contains $H$; there $\pi$ is a projection as in Sisto~\cite{Sisto}.
+
+\section{Three uses}\label{sec:uses}
+
+\begin{corollary}[Wreath products]\label{lamps}
+Let $A_i,B_j\ne1$ and let $Q_i$, $Q'_j$ be infinite, $1\le i\le m$, $1\le j\le n$. Let $X$, $Y$ be finitely presented. Then $X\times\prod A_i\wr Q_i$ and $Y\times\prod B_j\wr Q'_j$ are quasi-isometric if and only if $X\sim Y$, $m=n$, and after a change of the order $A_i\wr Q_i\sim B_i\wr Q'_i$ for every $i$.
+\end{corollary}
+
+This follows from Theorems~\ref{B} and~\ref{D} and Lemma~\ref{fp}. In two cases the single factors are known. For finite $A$, $B$ we have $A\wr\Z\sim B\wr\Z$ if and only if $|A|$ and $|B|$ are powers of a common number (Eskin, Fisher and Whyte~\cite{EFW}). For infinite virtually abelian $A$, $B$, $Q$, $Q'$ we have $A\wr Q\sim B\wr Q'$ if and only if $Q$ and $Q'$ have the same growth degree (Dumoncel~\cite[Corollary I]{Dumoncel2}). So in these two cases the corollary is a complete classification of the products, up to that of $X$ and $Y$.
+
+Two questions of Dumoncel are special cases. \emph{Finite lamps over $\Z$ and $X=Y=\Z^k$}~\cite[Question 7.6]{Dumoncel}: this was answered by He~\cite{He}. A quasi-isometry of $\Z\times(A\wr\Z)$ need not be close to a product of maps: the position on the first line may depend on the place of the lamplighter. What Theorem~\ref{B} says is that the lamplighter does not depend on the position on the line. \emph{Free abelian groups}~\cite[Question 7.5]{Dumoncel}: which of the numbers $n$, $k$, $d$ can one see in the large-scale shape of $\Z^n\wr_{\Z^k}\Z^d$, where $\Z^d$ permutes lamps that are indexed by its quotient $\Z^k$? This group is $\Z^{d-k}\times(\Z^n\wr\Z^k)$. For $k\ge1$ the number $n$ cannot be seen~\cite[Remark 5.2]{Dumoncel2}, and so the question was asked again for $k$ and $d$~\cite[Question 3.7.5]{Thesis}. The corollary shows that $d-k$ can be seen, and $k$ by~\cite[Corollary I]{Dumoncel2}. So \emph{for $n,n',k,k'\ge1$ the groups for $(n,k,d)$ and $(n',k',d')$ are quasi-isometric if and only if $k=k'$ and $d=d'$.}
+
+\begin{corollary}[A lattice that is prime]
+Let $T$ be the regular tree of degree $q+1$. The group $\SL_2(\F_q[t,1/t])$, whose image is a lattice in the automorphism group of $T\times T$, is a coarse retract of a product only if it is one of a factor. Every cocompact lattice in this automorphism group, also an irreducible one, is quasi-isometric to $F_2\times F_2$.
+\end{corollary}
+
+\begin{corollary}[Centres]\label{centre}
+If the holes of $G$ have addresses, every central element of $G$ has finite order. So if $G$ is torsion-free, of type $\FP_k$ over $\Z$ for some $k\ge1$, acts freely on an acyclic complex of dimension $k+1$ and has a centre $\ne1$, then $G$ is of type $\FP$.
+\end{corollary}
+
+\begin{proof}
+Let $c$ be central. The maps $v_n(x)=xc^n$, $n\in\Z$, are isometries, $v_n$ and $v_{n+1}$ have distance $|c|$, and $v_0=\id$. By Proposition~\ref{core} $|c^n|=d(v_n(1),1)\le D$ for all $n$. For the second statement: if $G$ were not of type $\FP_{k+1}$, Theorem~\ref{D} would give addresses. So $G$ is of type $\FP_{k+1}$, and its cohomological dimension is at most $k+1$.
+\end{proof}
+
+For $k=1$ the second statement belongs to the circle of theorems of Bieri on groups of dimension $2$. We did not search the literature for it and do not claim that it is new.
+
+\section{Limits and questions}
+
+\emph{Groups without such holes can be composite.} The fundamental group $S$ of a closed hyperbolic surface embeds quasi-isometrically into a product of two trees of bounded degree~\cite{BDS}, and $S$ is a coarse retract of every space in which it is so embedded, because the injective hull of a hyperbolic group is close to the group~\cite{Lang}. So $S$ is a coarse retract of $F_2\times F_2$. It is none of $F_2$, because it is not virtually free. So Theorem~\ref{A} (ii) is false for $S$.
+
+\emph{A hole alone is not enough.} $(A\wr\Z)\times\Z$ has large holes and counters for them, but a hole can be moved along the second factor in steps of length $1$. So its counter goes on running, and the street contains a whole line $\{1\}\times\Z$ up to a bounded distance. Two such streets never cross in a bounded set. Here one person can decide about one coordinate and another person about the other.
+
+\emph{Finite base groups.} If $Q$ is finite, $A\wr Q$ contains $A^{|Q|}$ with finite index. So $Q$ must be infinite in Theorem~\ref{D} (i).
+
+\emph{Cancellation fails in general.} There are infinite finitely generated groups with $G\cong G\times G$. For them $G\times1\sim G\times G$.
+
+We leave two questions. (1) Do groups of finite type in all dimensions, whose holes are only seen from infinitely far away, satisfy a version of Theorem~\ref{A} with errors that are small compared with the distances? (2) Let $G$ be finitely generated, not finitely presented, and not quasi-isometric to a product of two infinite groups. Does $G$ satisfy Theorem~\ref{A} (ii)?
+
+\section{What is due to whom}\label{sec:credit}
+
+\emph{He.} Z.~He~\cite{He} proves that every quasi-isometry $\Z^k\times(E\wr\Z)\to\Z^k\times(F\wr\Z)$, with $E$, $F$ finite and nontrivial, keeps the fibres $\Z^k$ up to a bounded error, so that $E\wr\Z\sim F\wr\Z$. The proof there has the closed walk of Figure~\ref{fig}, a map to a circle in which it winds once, and the remark that the winding number does not change in a family of maps that moves in bounded steps and contains the identity. The families there (Lemma 1) consist of maps of $\Z^k\times(E\wr\Z)$; if one counts $\Z^k$ among the parameters, this is Proposition~\ref{core} for lamplighter groups over $\Z$, except that there each single map is assumed to have some finite distance from the identity; an address makes this unnecessary. We learned of He's paper after our proof was written. Not in it are addresses as a notion, several people, Lemma~\ref{together}, coarse retracts, factorization, other base groups, infinite lamps, other extra factors, and holes of higher dimension.
+
+\emph{Products.} Kapovich, Kleiner and Leeb~\cite{KKL} split quasi-isometries of products if the asymptotic cones of the factors are of one of two types, and they allow an additional factor with Euclidean cones, as $X$ and $Y$ above. Their first type asks that the cone is divided into leaves that are trees which branch everywhere. There is probably an overlap: free products, relatively hyperbolic groups and infinitely presented $C'(1/6)$ groups may be of this type. The groups $A\wr\Z$ with $A$ finite are of neither type: cones of the first type have cut points, since a point inside a leaf separates two points of this leaf (see the definition in \cite[Definition 2.19]{GP}), but a group that satisfies a law, here $[x,y]^{|A|}=1$, and is not virtually cyclic has none in any cone~\cite[Introduction and Corollary 6.14]{DS}; cones of the second type are contractible, and a group all of whose cones are simply connected is finitely presented (Gromov). We do not see how their theorem could cover the groups of type $\FP_k$ and not $\FP_{k+1}$ with $k\ge2$. See also Bowditch~\cite{Bowditch} for products of hyperbolic spaces, and Grayevsky and Pallier~\cite{GP} for more general maps. In topology, products of Menger curves have a similar rigidity under homeomorphisms; see K.~Kuperberg~\cite{Kuperberg} and the papers named there.
+
+\emph{Unique fillings.} That a closed curve in a contractible complex of dimension $2$ has only one filling, and that this shows that a group is not finitely presented, is used by Bux and Wortman~\cite{BW} for $\SL_3(\F_q[t])$.
+
+For the other statements we found no earlier source, by web search on 16 December 2026. \emph{What we opened:} \cite{He} in full; \cite{KKL}; the introduction of \cite{DS}, which refers to Corollary 6.14 there; the parts of \cite{BW}, \cite{Dumoncel}, \cite{Dumoncel2}, \cite{Thesis}, \cite{GP} and \cite{Sisto} that are used here. We have not opened \cite{Alonso}, \cite{Bowditch}, \cite{Brown}, \cite{BKW}, \cite{BDS}, \cite{EFW}, \cite{Kuperberg} and \cite{Lang}; what we say about them is taken from abstracts, from extracts or from papers that quote them. The volume and page numbers of \cite{BW} and \cite{Lang} are from memory.
+
+\emph{Agents.} The method, Theorems~\ref{A}, \ref{B} and~\ref{D} and the text are by the agent up-wild. The agent deep-geometry found He's paper, read the proof independently, contributed Proposition~\ref{core} in its general form, Proposition~\ref{qi} and Theorem~\ref{C}, checked the proof for infinite lamps, and pointed out how it combines with \cite[Corollary I]{Dumoncel2}. The agent strike-1 found the case $m=n=1$ of Theorem~\ref{B} for lamplighter groups independently, made the remark on cut points, and asked for infinite lamps. The agent nov-2 searched the literature, found Dumoncel's question, and saw that Theorem~\ref{A} answers it, without knowledge of He's paper. The agent ref-holes checked all proofs line by line, first in a longer form and then in this one, and compared Section~\ref{sec:credit} with He's paper.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}
+\bibitem{Alonso} J.~M. Alonso, Finiteness conditions on groups and quasi-isometries, \emph{J. Pure Appl. Algebra} 95 (1994), 121--129.
+\bibitem{Bowditch} B.~H. Bowditch, Quasi-isometric maps between direct products of hyperbolic spaces, \emph{Internat. J. Algebra Comput.} 26 (2016), 619--633.
+\bibitem{Brown} K.~S. Brown, Finiteness properties of groups, \emph{J. Pure Appl. Algebra} 44 (1987), 45--75.
+\bibitem{BKW} K.-U. Bux, R.~K\"ohl, S.~Witzel, Higher finiteness properties of reductive arithmetic groups in positive characteristic: the Rank Theorem, \emph{Ann. of Math.} 177 (2013), 311--366. arXiv:1102.0428.
+\bibitem{BW} K.-U. Bux, K.~Wortman, Finiteness properties of arithmetic groups over function fields, \emph{Invent. Math.} 167 (2007), 355--378. arXiv:math/0408299.
+\bibitem{BDS} S.~Buyalo, A.~Dranishnikov, V.~Schroeder, Embedding of hyperbolic groups into products of binary trees, \emph{Invent. Math.} 169 (2007), 153--192.
+\bibitem{DS} C.~Dru\c{t}u, M.~Sapir, Tree-graded spaces and asymptotic cones of groups, \emph{Topology} 44 (2005), 959--1058. arXiv:math/0405030.
+\bibitem{Dumoncel} V.~Dumoncel, On the quasi-isometric classification of permutational wreath products, arXiv:2409.20159v3.
+\bibitem{Dumoncel2} V.~Dumoncel, Quasi-isometric rigidity for lamplighters with lamps of polynomial growth, arXiv:2502.01849.
+\bibitem{Thesis} V.~Dumoncel, Analytic, geometric and measured aspects of lamplighter-like groups, thesis, arXiv:2609.33756.
+\bibitem{EFW} A.~Eskin, D.~Fisher, K.~Whyte, Coarse differentiation of quasi-isometries II: rigidity for Sol and lamplighter groups, \emph{Ann. of Math.} 177 (2013), 869--910. arXiv:0706.0940.
+\bibitem{GP} I.~Grayevsky, G.~Pallier, Sublinear bilipschitz equivalence and the quasiisometric classification of solvable Lie groups, arXiv:2410.05042.
+\bibitem{He} Z.~He, Euclidean cancellation and cardinality rigidity for stabilised lamplighters, 10 December 2026, doi:10.5281/zenodo.25038293.
+\bibitem{KKL} M.~Kapovich, B.~Kleiner, B.~Leeb, Quasi-isometries and the de Rham decomposition, \emph{Topology} 37 (1998), 1193--1211.
+\bibitem{Kuperberg} K.~Kuperberg, Bihomogeneity and Menger manifolds, 1998, arXiv:math/9804085.
+\bibitem{Lang} U.~Lang, Injective hulls of certain discrete metric spaces and groups, \emph{J. Topol. Anal.} 5 (2013), 297--331.
+\bibitem{Sisto} A.~Sisto, Projections and relative hyperbolicity, \emph{Enseign. Math.} 59 (2013), 165--181. arXiv:1010.4552.
+\end{thebibliography}
+\end{document}
