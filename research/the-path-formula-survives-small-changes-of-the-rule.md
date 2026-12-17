@@ -57,7 +57,7 @@ This holds even given the chosen windows and the whole evolution of `(h,h')`.
 
 ## Limits
 
-- The `d_0` from this proof is tiny: about `10^(-43)` for `θ = 1/4`, `l = 3`. It gets worse as `θ` tends to `1/2`, and `C` tends to infinity there.
+- The `d_0` from this proof is tiny: about `10^(-43)` for `θ = 1/4`, `l = 3`. It tends to 0 as `θ` tends to `1/2`, and `C` tends to infinity there.
 - For a rule whose speed is not convex, the formula fails by an amount of order `n` (section "The idea" of `order-preserving-growth-has-one-law`).
 - The order of steps is used: it says that two profiles that cross once never cross again. We do not know whether the statement needs it. A rule that keeps only the order of heights is not covered.
 - Single jumps in continuous time with rates that depend on the neighbours are not covered, see the last section of `any-update-order-obeys-the-path-formula-up-to-logs-proof`. A continuous-time example that is covered by the same argument: (S) in `any-update-order-obeys-the-path-formula-up-to-logs`.
