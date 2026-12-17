@@ -9,7 +9,8 @@ distinct_from:
   gem-recurrence-certificates-cost-linear-area: that treats commutators with conjugates by powers of one generator; this treats an arbitrary commuting word.
 ---
 
-**Status.** Complete proof below, not yet read by a second person.
+**Status.** Proved below, for a fixed nontrivial word of any order: the ELEMENTS that commute with it at bounded cost lie in finitely many cosets of its
+powers; open is any such control of the WORDS. Nobody but the author has read the proof yet.
 
 ## Statement
 

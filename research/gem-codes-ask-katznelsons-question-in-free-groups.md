@@ -8,7 +8,8 @@ distinct_from:
   gem-finite-order-marks-have-bounded-cliques: that bounds the complete subgraphs of the graph used here; this is about its chromatic number.
 ---
 
-**Status.** Complete proofs of 1, 2 and 3 below, not yet read by a second person. The question at the end is open.
+**Status.** Proved below: statements 1, 2 and 3, for conjugacy-difference codes only; open are the question at the end, and whether any group has a mark as
+in 1 or 2. Nobody but the author has read the proofs yet.
 
 ## Setting
 

@@ -9,7 +9,8 @@ distinct_from:
   commuting-conjugate-commutator-area-localizes-conjugators: that needs a commuting pair of infinite order; this uses a product relation and no commutation.
 ---
 
-**Status.** Complete proof below, not yet read by a second person. The only fact quoted: in a sphere with three holes, two embedded arcs
+**Status.** Proved below: bounded cliques for marks of finite order, and the orbit statement for marks of every order; open are bounded cliques for marks of
+infinite order, and whether any group carries a code with a nontrivial mark. Nobody but the author has read the proof yet. The only fact quoted: in a sphere with three holes, two embedded arcs
 that join the same two different boundary circles are isotopic if their ends may slide along these circles.
 
 ## Notation
