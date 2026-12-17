@@ -34,14 +34,13 @@ The proof is in `ising-sweeps-can-be-n-times-slower-than-random-proof`.
 
 - For other models a sweep can lose much more or as much: a factor of order `n^2` for the hard-core model on the complete graph (Roberts and Rosenthal 2015; see Gaitonde and Mossel, arXiv:2410.11136), a factor of order `n` for the hard-core model on `K_(m,m)` with the same order "left, then right" (Guo, Kara and Zhang, arXiv:1705.05154, Example 11). The last paper cites the book's question and says that for the Ising model a comparison "remains elusive". Theorem 1 is the Ising version of their example. Its proof differs, because here the pass is an energy barrier.
 - Guo, Kara and Zhang also prove `t_rel(P_α) <= t_rel(P)` for layered sweeps on bipartite graphs. So for relaxation times the factor `n` of Theorem 1 cannot be exceeded there.
-- Theorem 2 is an application of the censoring inequality of Peres and Winkler (arXiv:1112.0603), who compare odd-even sweeps with random updates in this way.
-- For the complete graph both ways take the same order of time at high temperature.
+- Peres and Winkler (arXiv:1112.0603, Theorem 3.3) already bound the loss from the top state for all monotone systems and every fixed order, also by censoring: with largest degree `Δ`, sweeps need at most of the order of `sqrt(Δ n)` times the updates that random updates need. Theorem 2 has `Δ + 1` in place of `sqrt(Δ n)`. This is better when `Δ` is much smaller than `n`, and the same order when `Δ` is of order `n`. Their Theorems 3.1 and 3.2 go the other way: they bound how much faster odd-even sweeps can be.
 
 We found no earlier answer to part (i) for the Ising model (searches on 17 December 2026). The proofs were written by an AI agent and read line by line by a second one, who found them correct. No human expert has looked at them.
 
 ## Remarks
 
-- The order matters. On the same `K_(m,m)`, taking vertices from the two sides in turn does not have this defect.
+- The order matters. For the hard-core model on `K_(m,m)` Guo, Kara and Zhang mention, with a reference to He et al. (2016), that taking vertices from the two sides in turn does not have this defect. We expect the same for the Ising model and have not proved it.
 - Low temperature is needed for this example: the loss comes from the fact that at the pass every further update of the same side goes back with probability close to 1.
 
 ## Attempts

@@ -11,9 +11,11 @@ To sample from a complicated distribution of `n` variables, one redraws one vari
 
 ## Statement
 
-Let `μ` be a probability distribution on a finite product set `S_1 x ... x S_n`. Let `P_v` redraw the coordinate `v` from its conditional law given the others. Let `P = (1/n) Σ_v P_v` be the chain with random updates and `t_rel(P)` the inverse of its spectral gap. For an order `α` of the coordinates let `P_α` be the chain that redraws all coordinates once in this order. `t_mix = t_mix(1/4)` is in total variation from the worst start.
+Let `μ` be a probability distribution on a finite product set `S_1 x ... x S_n`. Let `P_v` redraw the coordinate `v` from its conditional law given the others. Let `P = (1/n) Σ_v P_v` be the chain with random updates and `t_rel(P)` the inverse of its spectral gap. For an order `α` of the coordinates let `P_α` be the chain that redraws all coordinates once in this order. `t_mix = t_mix(1/4)` is in total variation from the worst start. The time of `P_α` counts whole sweeps, the time of `P` counts single updates.
 
 **Theorem.** `n t_mix(P_α) >= t_rel(P)/20`.
+
+Whole sweeps matter here. With one fair coin placed first and `n - 1` constant coordinates, one single update is enough, while `t_rel(P) = n`.
 
 **Corollary.** `t_mix(P) <= 20 log(4/μ_min) · n t_mix(P_α)`, where `μ_min` is the smallest positive probability of a point (and `P` is irreducible on the support of `μ`).
 
@@ -22,7 +24,7 @@ no-update-order-beats-the-relaxation-time-proof
 
 ## What was known
 
-- Gaitonde and Mossel (arXiv:2410.11136, Theorem 1.2) proved that fast sweeps imply fast random updates, with a polynomial loss: for one good order their bound for `t_mix(P)` has the size `n^6 t_mix(P_α)^4 log(1/μ_min)`, up to logarithms. They call their exponents not optimal. The theorem above replaces this by `n t_mix(P_α) log(1/μ_min)`, which is linear.
+- Gaitonde and Mossel (arXiv:2410.11136v2, Theorem 1.2 and Corollary 3.3) proved that fast sweeps imply fast random updates, with a polynomial loss: for one good order their bound for `t_mix(P)` has the size `n^6 t_mix(P_α)^4 log(1/μ_min)`, up to logarithms. They expect that their exponents are not optimal. The theorem above replaces this by `n t_mix(P_α) log(1/μ_min)`, which is linear.
 - In the other direction they show `t_mix(P_α) <= C n t_mix(P) log(1/μ_min)`, sharp up to the logarithm.
 
 The constant order is right: for a product measure `t_rel(P) = n` and one sweep is enough.
