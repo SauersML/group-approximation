@@ -29,8 +29,7 @@ variable {Ω Ω' I I' : Type*} [Fintype I] [Fintype I']
 
 theorem gen_pow_succ (R : Rings Ω I) (n : ℕ) (f : Ω → ℝ) :
     (R.gen ^ (n + 1)) f = R.gen ((R.gen ^ n) f) := by
-  rw [pow_succ']
-  rfl
+  rw [pow_succ', Module.End.mul_apply]
 
 /-- **Change of states.** -/
 theorem semi_comp {R : Rings Ω I} {R' : Rings Ω' I'} {e : Ω → Ω'} {P : (Ω' → ℝ) → Prop}
@@ -100,6 +99,7 @@ theorem semi_mul_left (R : Rings Ω I) (t c : ℝ) (f : Ω → ℝ) (x : Ω) :
   rw [← tsum_mul_left]
   exact tsum_congr fun l ↦ mul_left_comm _ _ _
 
+omit [Fintype I] in
 theorem tame_add {R : Rings Ω I} {f g : Ω → ℝ} (hf : R.Tame f) (hg : R.Tame g) :
     R.Tame fun y ↦ f y + g y := by
   intro x
@@ -123,6 +123,7 @@ theorem semi_add_fun {R : Rings Ω I} {f g : Ω → ℝ} (hf : R.Tame f)
   rw [e]
   exact h.tsum_eq
 
+omit [Fintype I] in
 theorem tame_mul_left {R : Rings Ω I} {f : Ω → ℝ} (hf : R.Tame f) (c : ℝ) :
     R.Tame fun y ↦ c * f y := by
   intro x

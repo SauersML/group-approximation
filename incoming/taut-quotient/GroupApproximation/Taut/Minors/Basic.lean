@@ -20,9 +20,9 @@ variable {E F G : Type*}
   [NormedAddCommGroup F] [NormedSpace ℝ F]
   [NormedAddCommGroup G] [NormedSpace ℝ G]
 
-theorem minorNorm_nonneg (k : ℕ) (A : E →L[ℝ] F) : 0 ≤ minorNorm k A := by
-  unfold minorNorm
-  exact norm_nonneg _
+theorem minorNorm_nonneg (k : ℕ) (A : E →L[ℝ] F) : 0 ≤ minorNorm k A :=
+  ContinuousLinearMap.opNorm_nonneg (ContinuousAlternatingMap.compContinuousLinearMapCLM A :
+    (F [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] (E [⋀^Fin k]→L[ℝ] ℝ))
 
 /-- The norm of a pulled back form. -/
 theorem norm_pullback_le (k : ℕ) (A : E →L[ℝ] F) (ω : F [⋀^Fin k]→L[ℝ] ℝ) :
@@ -164,8 +164,12 @@ theorem minorNorm_comp_isometry (k : ℕ) (A : F →L[ℝ] G) (e : E ≃ₗᵢ[�
 
 /-- `minorNorm k A` depends continuously on `A`. -/
 theorem continuous_minorNorm (k : ℕ) : Continuous fun A : E →L[ℝ] F => minorNorm k A := by
-  unfold minorNorm
-  exact continuous_norm.comp ContinuousAlternatingMap.continuous_compContinuousLinearMapCLM
+  have h : Continuous fun A : E →L[ℝ] F =>
+      (ContinuousAlternatingMap.compContinuousLinearMapCLM A :
+        (F [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] (E [⋀^Fin k]→L[ℝ] ℝ)) :=
+    ContinuousAlternatingMap.continuous_compContinuousLinearMapCLM
+  have h1 := h.norm
+  exact h1
 
 section Mixed
 

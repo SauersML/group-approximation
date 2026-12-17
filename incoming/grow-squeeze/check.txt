@@ -1,4 +1,4 @@
-# grow-squeeze, 2026-12-17T21:02Z: Random growth: the lower half of the squeeze, the squeeze in equilibrium, the variance for every asymmetry, the limit
+# grow-squeeze, 2026-12-17T21:15Z: Random growth: the lower half of the squeeze, the squeeze in equilibrium, the variance for every asymmetry, the limit
 GroupApproximation.Growth.Squeeze.Limit GroupApproximation.Growth.Squeeze.tendsto_of_squeezedBelow GroupApproximation.Growth.Squeeze.sameSize
 GroupApproximation.Growth.Squeeze.Mass GroupApproximation.Growth.Squeeze.Profile.abs_latticeMass_sub_mass_le GroupApproximation.Growth.Squeeze.Profile.lipschitz_mass
 GroupApproximation.Growth.Squeeze.Moments GroupApproximation.Growth.Squeeze.tendsto_integral_of_lipschitz
@@ -8,3 +8,6 @@ GroupApproximation.Growth.Squeeze.Equilibrium GroupApproximation.Growth.Squeeze.
 GroupApproximation.Growth.Squeeze.SizeBound GroupApproximation.Growth.Squeeze.sizeBound_of
 GroupApproximation.Growth.Squeeze.Shapes GroupApproximation.Growth.Squeeze.line_balance
 GroupApproximation.Growth.Squeeze.Spread GroupApproximation.Growth.Squeeze.comparison_box GroupApproximation.Growth.Squeeze.sizeBound_of_growthBound
+GroupApproximation.Growth.Squeeze.Slopes GroupApproximation.Growth.Squeeze.slope_le
+GroupApproximation.Growth.Squeeze.Moment GroupApproximation.Growth.Squeeze.exact_moment
+GroupApproximation.Growth.Squeeze.FromBelow GroupApproximation.Growth.Squeeze.tasepFromBelow_of

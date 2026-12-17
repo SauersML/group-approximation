@@ -101,24 +101,19 @@ theorem chains_drop (k : ℕ) : ∀ (x : ℤ) (c : ℝ × Bool), ¬ Before c ((�
     refine Finset.sum_congr rfl fun e' _ ↦ ?_
     refine Eq.trans (Finset.sum_congr rfl fun j _ ↦ ?_) (sum_drop e' (fun v ↦ if Before c v then
       ∑ y ∈ L x e', chains D L k y (v, false) ω else 0) (if_neg hc))
-    dsimp only
     by_cases hb : Before c ((drop ω e i e').2 j)
-    · rw [if_pos hb, if_pos hb]
+    · refine (if_pos hb).trans (Eq.trans ?_ (Eq.symm (if_pos hb)))
       exact Finset.sum_congr rfl fun y _ ↦ ih y _ fun h ↦ hc (hb.trans h)
-    · rw [if_neg hb, if_neg hb]
+    · exact (if_neg hb).trans (Eq.symm (if_neg hb))
 
 end Drop
 
 /-! ### The mean number of chains -/
 
-section Mean
-
-variable [DecidableEq E] {ν : E → Measure ℝ} [∀ e, IsFiniteMeasure (ν e)] {w : ℝ → ℝ≥0∞}
-  {δ q : ℝ≥0∞} {n l : ℕ}
-
 open Classical in
 /-- **The mean number of chains decreases geometrically.** -/
-theorem lintegral_chains_le (hw : Measurable w) (hD : ∀ x, (D x).card ≤ n)
+theorem lintegral_chains_le [DecidableEq E] {ν : E → Measure ℝ} [∀ e, IsFiniteMeasure (ν e)]
+    {w : ℝ → ℝ≥0∞} {δ q : ℝ≥0∞} {n l : ℕ} (hw : Measurable w) (hD : ∀ x, (D x).card ≤ n)
     (hL : ∀ x e, (L x e).card ≤ l) (h1 : ∀ t, 0 ≤ t → 1 ≤ w t) (h0 : ∀ e, ∀ᵐ v ∂ν e, 0 ≤ v)
     (hδ : ∀ e t, ∫⁻ v, (if v ≤ t then w v else 0) ∂ν e ≤ δ * w t) (hq : n * (l * δ) ≤ q) (k : ℕ) :
     ∀ (x : ℤ) (c : ℝ × Bool), 0 ≤ c.1 →
@@ -218,7 +213,8 @@ theorem one_le_chains (ω : E → Reading) (k : ℕ) : ∀ (x : ℤ) (c : ℝ ×
       exact (h2 rfl).elim
 
 /-- **Almost surely all chains end.** -/
-theorem ae_exists_chains_eq_zero {x : ℤ} {c : ℝ × Bool}
+theorem ae_exists_chains_eq_zero {ν : E → Measure ℝ} {w : ℝ → ℝ≥0∞} {q : ℝ≥0∞} {x : ℤ}
+    {c : ℝ × Bool}
     (h : ∀ k, ∫⁻ ω, chains D L k x c ω ∂field ν ≤ q ^ k * w c.1) (hq : q < 1) (hc : w c.1 ≠ ∞) :
     ∀ᵐ ω ∂field ν, ∃ k, chains D L k x c ω = 0 := by
   have h1 : Tendsto (fun k : ℕ ↦ q ^ k * w c.1) atTop (𝓝 0) := by
@@ -237,8 +233,6 @@ theorem ae_exists_chains_eq_zero {x : ℤ} {c : ℝ × Bool}
   have h7 : ⨅ k, chains D L k x c ω = 0 := hω
   rw [h7] at h6
   exact one_ne_zero (le_antisymm h6 zero_le)
-
-end Mean
 
 /-! ### What the end of all chains means -/
 
