@@ -1,4 +1,4 @@
-# aspherical-l, 2026-12-16 23:09: The complex of cliques of a finite graph: it is a neighbourhood retract, and its infinite cyclic covering is acyclic if the kernel of the group is
+# aspherical-l, 2026-12-17 00:38: The complex of cliques of a finite graph: it is a neighbourhood retract, and its infinite cyclic covering is acyclic if the kernel of the group is
 GroupApproximation.Aspherical.GaugeAtlas GroupApproximation.Aspherical.GaugeAtlas.isQuotientCoveringMap GroupApproximation.Aspherical.GaugeAtlas.isZero_homology_total
 GroupApproximation.Aspherical.CliqueRetract GroupApproximation.Aspherical.isEuclideanRetract_realization GroupApproximation.Aspherical.isCompact_realization
 GroupApproximation.Aspherical.CliqueCover GroupApproximation.Aspherical.unr_covering GroupApproximation.Aspherical.unr_acyclic GroupApproximation.Aspherical.Voltage.isWeakPoint_total GroupApproximation.Aspherical.Voltage.isEuclideanRetract_overCircle GroupApproximation.Aspherical.Voltage.unroll_acyclic
