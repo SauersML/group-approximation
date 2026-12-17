@@ -18,7 +18,7 @@ distinct_from:
 
 **Third corollary.** Let `G` be as in the corollary and `k` a field whose characteristic is not 2 or 3. Then `kG` contains direct sums of any finite number of nonzero right ideals: its uniform dimension is infinite.
 
-*The two exceptions are needed.* If `G` is an infinite locally finite `p`-group and `k` has characteristic `p`, then any two nonzero right ideals of `kG` meet, so the uniform dimension is 1. For `p = 2` take the group `C_(2^infinity)`, for `p = 3` an infinite direct sum of groups of order 3. These groups are not finitely generated.
+*The two exceptions are needed.* If `G` is an infinite locally finite `p`-group and `k` has characteristic `p`, then any two nonzero right ideals of `kG` meet, so the uniform dimension is 1. For `p = 2` take the group `C_(2^infinity)`, for `p = 3` an infinite direct sum of groups of order 3. These groups are not finitely generated. The proof of this paragraph has not yet been read by a second person.
 
 **What is known.** For 2-groups the corollary is a theorem of Held (1966), see `fpbs-held-infinite-abelian-two-subgroup-input`. The proof here rests on a theorem of Shunkov (1972) on elements of order 2 and on the theorem that every infinite locally finite group has an infinite abelian subgroup (Hall and Kulatilaka; Kargapolov). Three web searches on 16 December 2026 found no statement of the case with orders `2^i 3`. That is weak evidence, and specialists may know it.
 
