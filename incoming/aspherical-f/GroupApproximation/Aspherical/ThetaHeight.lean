@@ -561,8 +561,7 @@ theorem exists_level [DecidableEq V] [Nonempty V] {h : S.Theta → ℂ} {m : V �
       · refine (γ.pt_of_ne fun e ↦ hb ?_).trans (γ.pt_of_ne hb).symm
         have e1 : a * (b.1 : Γ) = a :=
           congrArg (fun c : (⊤ : Subgroup Γ) × (Set.univ : Set V) ↦ (c.1 : Γ)) e
-        have e2 : b.2 = (Voltage.sheet a y).2 :=
-          congrArg (fun c : (⊤ : Subgroup Γ) × (Set.univ : Set V) ↦ c.2) e
+        have e2 : b.2 = (Voltage.sheet a y).2 := (Prod.ext_iff.1 e).2
         exact Prod.ext (Subtype.ext (mul_eq_left.1 e1)) e2
     rw [h1, hχ']
   -- the coboundary
