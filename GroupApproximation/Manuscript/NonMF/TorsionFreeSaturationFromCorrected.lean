@@ -93,7 +93,7 @@ universe u
 
 /-! ## `thm:hull` as the manuscript now prints it
 
-The printed theorem, `non_mf_groups_exist.tex` line 1636, `\label{thm:hull}`:
+The printed theorem, `non_mf_groups_exist.tex`, `\label{thm:hull}`:
 
 > Let `G` be acylindrically hyperbolic, let `N ≤ G` be suitable with respect to
 > `A`, and let `g₁,…,g_m ∈ G`.  Then there is a surjective homomorphism
@@ -109,7 +109,7 @@ followed by the remark that `ker φ` is the normal closure of `m` elements.
 clause the print does not carry, and its docstring quotes a sentence containing
 *"and a finite subset `Ω ⊆ G` be given"* and *"`φ|_Ω` is injective"* that the tex
 does not contain; the same cut shows in `lem:saturation`, whose printed
-statement at line 1650 has no finite set either while `PrintedSaturation` still
+statement has no finite set either while `PrintedSaturation` still
 quantifies over one.  Both older propositions are **strictly stronger than the
 print**, and they are left exactly as they are: `hullSmallCancellationPrinted`
 implies the proposition below, and nothing here weakens a landed statement.
@@ -158,7 +158,7 @@ theorem hullSmallCancellationTorsionFreePrinted_of_oneStep
 > `φ : G → Q` such that `Q` is two-generated, finitely presented, torsion-free,
 > and acylindrically hyperbolic, and `φ(N) = Q`.
 
-`non_mf_groups_exist.tex` line 1650, `\label{lem:saturation}`.  `PrintedSaturation`
+`non_mf_groups_exist.tex`, `\label{lem:saturation}`.  `PrintedSaturation`
 carries a finite set the sentence does not; this is the same lemma without
 it. -/
 def PrintedSaturationNoOmega : Prop :=

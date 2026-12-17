@@ -4,7 +4,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # `G / Rad_MF(G)` is MF: the printed block-sum family
 
-`non_mf_groups_exist.tex`, Section 2 (tex lines 372-379 at 73c867c5b):
+`non_mf_groups_exist.tex`, Section 2:
 
 > For countable `G` the quotient `G/Rad_MF(G)` is again MF, and hence the
 > largest MF quotient of `G`: enumerate its nontrivial elements and separate

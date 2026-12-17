@@ -16,7 +16,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # GHW Theorem 4 in positive characteristic
 
-`non_mf_groups_exist.tex`, the remark after `prop:torsion-defect-ring` (tex lines 1146--1147):
+`non_mf_groups_exist.tex`, the remark after `prop:torsion-defect-ring`:
 
 > Every countable subgroup of `GL_2` over a field has the Haagerup property …
 
@@ -289,7 +289,7 @@ theorem hasHaagerupProperty_closure_of_charP {F : Type} [Field F] (p : ℕ) [Fac
     exact hq
   exact hasHaagerupProperty_of_isIntegral (k := ZMod p) (d := d) (K := ↥K') ρ hρ hint
 
-/-- `non_mf_groups_exist.tex`, tex lines 1146--1147, over a field of prime characteristic. -/
+/-- `non_mf_groups_exist.tex`, over a field of prime characteristic. -/
 def PrintedGHWTheoremFourCharP : Prop :=
   ∀ (F : Type) [Field F] (p : ℕ) [Fact p.Prime] [CharP F p] (Γ : Subgroup (GL (Fin 2) F)),
     Countable Γ → HasHaagerupProperty.{0, 0} Γ

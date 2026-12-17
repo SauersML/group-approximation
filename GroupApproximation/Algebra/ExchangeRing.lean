@@ -5,7 +5,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # Exchange rings, and Ara's theorem that purely infinite simple rings are exchange
 
-`non_mf_groups_exist.tex`, proof of Theorem `thm:headline` (line 1133):
+`non_mf_groups_exist.tex`, proof of Theorem `thm:headline`:
 
 > The ring `R` is purely infinite simple~\cite{AbramsAranda} and therefore an
 > exchange ring~\cite{AraExchange}, so by Preusser's sandwich
@@ -149,7 +149,7 @@ theorem isExchangeRing_of_isPurelyInfiniteSimpleRing
 /-! ### The printed sentence
 
 The clause carried here is the second of the three in the sentence at
-`non_mf_groups_exist.tex` line 1133; the first is
+`non_mf_groups_exist.tex`; the first is
 `AryLeavitt.isPurelyInfiniteSimpleRing` and the third is Preusser's Theorem 3.
 The statement is packaged as a closed `Prop` so that it can be audited: a
 theorem carrying `R` and the pure-infiniteness hypothesis in front of the colon

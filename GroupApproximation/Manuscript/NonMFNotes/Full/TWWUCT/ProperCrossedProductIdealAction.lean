@@ -6,7 +6,7 @@ import GroupApproximation.Manuscript.NonMFNotes.Full.TWWUCT.ProperCrossedProduct
 # The HKT action preserves the ideals of invariant sets
 
 Lane TWWUCT-E (WO-TWWUCT-E), manuscript label `thm:fixed-radical-membership` (UCT input,
-`non_mf_group_notes.tex` L1370--1378).  Higson--Kasparov (Invent. Math. 144 (2001), §9) and
+`non_mf_group_notes.tex`).  Higson--Kasparov (Invent. Math. 144 (2001), §9) and
 Tu (K-Theory 17 (1999), Prop. 10.7) exhaust `A(H) ⋊_r G` by the crossed products `I_{W_n} ⋊_r G`
 of the ideals `I_{W_n} ⊆ A(H)` attached to the invariant open sets `W_n`.  For this they need the
 action `α` of `G` on `A(H)` to preserve each `I_{W_n}`.  This file proves that.

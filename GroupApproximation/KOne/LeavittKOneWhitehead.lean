@@ -9,7 +9,7 @@ import GroupApproximation.Meta.AxiomGuard
 # `E_∞(R)` is a directed union, and stable `K₁` is the unstable Whitehead
 quotient
 
-`non_mf_groups_exist.tex`, `cor:leavitt-mf-quotient` (tex line 1249):
+`non_mf_groups_exist.tex`, `cor:leavitt-mf-quotient`:
 
 > `H/EL_d(R) ≅ K₁(R) ≅ k^×/(k^×)^{d-1}`
 

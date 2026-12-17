@@ -6,7 +6,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # Hull's Theorem 7.1 chain over the least-area Greendlinger leaf alone
 
-The Hull chain behind `thm:hull` (`non_mf_groups_exist.tex` line 1636, `\label{thm:hull}`)
+The Hull chain behind `thm:hull` (`non_mf_groups_exist.tex`, `\label{thm:hull}`)
 is stated over two leaves:
 * the least-area Greendlinger waist `GGT.VanKampen.RelativeGreendlingerQuasiGeodesicLeastAreaStatement`;
 * the embedded bridge `HullSC.RelativeIsoperimetricBridgeQuasiGeodesicEmbeddedStatement`.
@@ -26,7 +26,7 @@ namespace HullSC
 open GroupApproximation.HullGeometry
 open GroupApproximation.Manuscript.NonMF.TorsionFree
 
-/-- **Hull's canonical quotient at every ambient group** (tex line 1636, `\label{thm:hull}`),
+/-- **Hull's canonical quotient at every ambient group** (`\label{thm:hull}`),
 over the least-area Greendlinger leaf alone. -/
 theorem hullCanonicalQuotientStatementGeneral_of_greendlinger
     (hgreendlinger :
@@ -35,8 +35,8 @@ theorem hullCanonicalQuotientStatementGeneral_of_greendlinger
   hullCanonicalQuotientStatementGeneral_of_leastAreaLeaves hgreendlinger
     relativeIsoperimetricBridgeQuasiGeodesicEmbedded_closed
 
-/-- **One step of Hull's Theorem 7.1 at every ambient group** (tex line 1636,
-`\label{thm:hull}`), over the least-area Greendlinger leaf alone. -/
+/-- **One step of Hull's Theorem 7.1 at every ambient group** (`\label{thm:hull}`), over the
+least-area Greendlinger leaf alone. -/
 theorem hullOneStepStatementGeneral_of_greendlinger
     (hgreendlinger :
       GGT.VanKampen.RelativeGreendlingerQuasiGeodesicLeastAreaStatement.{0, 0, 0}) :
@@ -44,8 +44,8 @@ theorem hullOneStepStatementGeneral_of_greendlinger
   hullOneStepStatementGeneral_of_leastAreaLeaves hgreendlinger
     relativeIsoperimetricBridgeQuasiGeodesicEmbedded_closed
 
-/-- **The tower of Hull's Theorem 7.1 at every ambient group** (tex line 1636,
-`\label{thm:hull}`), over the least-area Greendlinger leaf alone. -/
+/-- **The tower of Hull's Theorem 7.1 at every ambient group** (`\label{thm:hull}`), over the
+least-area Greendlinger leaf alone. -/
 theorem hullTowerStatementGeneral_of_greendlinger
     (hgreendlinger :
       GGT.VanKampen.RelativeGreendlingerQuasiGeodesicLeastAreaStatement.{0, 0, 0}) :
@@ -53,8 +53,8 @@ theorem hullTowerStatementGeneral_of_greendlinger
   hullTowerStatementGeneral_of_leastAreaLeaves hgreendlinger
     relativeIsoperimetricBridgeQuasiGeodesicEmbedded_closed
 
-/-- **Hull's Theorem 7.1 in ball form at every ambient group** (tex line 1636,
-`\label{thm:hull}`), over the least-area Greendlinger leaf alone. -/
+/-- **Hull's Theorem 7.1 in ball form at every ambient group** (`\label{thm:hull}`), over the
+least-area Greendlinger leaf alone. -/
 theorem hullBallFormStatementGeneral_of_greendlinger
     (hgreendlinger :
       GGT.VanKampen.RelativeGreendlingerQuasiGeodesicLeastAreaStatement.{0, 0, 0}) :
@@ -62,7 +62,7 @@ theorem hullBallFormStatementGeneral_of_greendlinger
   hullBallFormStatementGeneral_of_leastAreaLeaves hgreendlinger
     relativeIsoperimetricBridgeQuasiGeodesicEmbedded_closed
 
-/-- **Hull's Lemma 4.4 in canonical bounded form**, behind `\label{thm:hull}` (tex line 1636),
+/-- **Hull's Lemma 4.4 in canonical bounded form**, behind `\label{thm:hull}`,
 over the least-area Greendlinger leaf alone, through the least-area spelling waist. -/
 theorem boundedHullLemma44CanonicalQuotientStatement_of_greendlinger
     (hgreendlinger :
@@ -74,8 +74,8 @@ theorem boundedHullLemma44CanonicalQuotientStatement_of_greendlinger
       relativeExteriorArcConversionAtWordRotatedStatement)
     relativeIsoperimetricBridgeQuasiGeodesicEmbedded_closed
 
-/-- **Hull's canonical quotient at a torsion-free ambient group** (tex line 1636,
-`\label{thm:hull}`), over the least-area Greendlinger leaf alone. -/
+/-- **Hull's canonical quotient at a torsion-free ambient group** (`\label{thm:hull}`), over the
+least-area Greendlinger leaf alone. -/
 theorem torsionFreeHullCanonicalQuotientStatement_of_greendlinger
     (hgreendlinger :
       GGT.VanKampen.RelativeGreendlingerQuasiGeodesicLeastAreaStatement.{0, 0, 0}) :
@@ -83,8 +83,8 @@ theorem torsionFreeHullCanonicalQuotientStatement_of_greendlinger
   torsionFreeHullCanonicalQuotientStatement_of_leastAreaLeaves hgreendlinger
     relativeIsoperimetricBridgeQuasiGeodesicEmbedded_closed
 
-/-- **One step of Hull's Theorem 7.1 at a torsion-free ambient group** (tex line 1636,
-`\label{thm:hull}`), over the least-area Greendlinger leaf alone. -/
+/-- **One step of Hull's Theorem 7.1 at a torsion-free ambient group** (`\label{thm:hull}`), over
+the least-area Greendlinger leaf alone. -/
 theorem hullOneStepStatement_of_greendlinger
     (hgreendlinger :
       GGT.VanKampen.RelativeGreendlingerQuasiGeodesicLeastAreaStatement.{0, 0, 0}) :

@@ -4,7 +4,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # The strong-convergence convention is inhabited
 
-`non_mf_groups_exist.tex`, Introduction, tex lines 102-105:
+`non_mf_groups_exist.tex`, Introduction:
 
 > The strong convergence convention of~\cite{GaoEtAl,Schafhauser} also requires
 > the models to reproduce the operator norms of the left regular representation,

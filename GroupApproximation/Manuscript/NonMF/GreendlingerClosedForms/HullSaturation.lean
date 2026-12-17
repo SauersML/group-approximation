@@ -7,12 +7,12 @@ import GroupApproximation.Meta.AxiomGuard
 
 Lane gl-assembly-09.  `non_mf_groups_exist.tex`:
 
-* census line 2122 (1636 in older numberings), `\label{thm:hull}`:
+* `\label{thm:hull}`:
   > Let $G$ be acylindrically hyperbolic, let $N\le G$ be suitable with respect to $A$, and let
   > $g_1,\dots,g_m\in G$.  Then there is a surjective homomorphism $\varphi\colon G\to Q$ such that
   > $Q$ is acylindrically hyperbolic, $\varphi(g_i)\in\varphi(N)$ for all $i$, and every element of
   > finite order in $Q$ is the image of an element of the same order in $G$.
-* census line 2136 (1650 in older numberings), `\label{lem:saturation}`:
+* `\label{lem:saturation}`:
   > Let $G$ be finitely presented, torsion-free, and acylindrically hyperbolic, and let
   > $N\trianglelefteq G$ be nontrivial.  Then there is a surjective homomorphism
   > $\varphi\colon G\to Q$ such that $Q$ is two-generated, finitely presented, torsion-free, and

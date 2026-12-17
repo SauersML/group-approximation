@@ -4,14 +4,14 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # `lem:saturation` and the Fournier-Facio paragraph over the least-area Greendlinger leaf
 
-Lane gl-assembly-06.  `non_mf_groups_exist.tex`, lines 2136–2141:
+Lane gl-assembly-06.  `non_mf_groups_exist.tex`:
 
 > **Lemma (saturation).** Let `G` be finitely presented, torsion-free, and acylindrically
 > hyperbolic, and let `N ⊴ G` be nontrivial.  Then there is a surjective homomorphism
 > `φ : G → Q` such that `Q` is two-generated, finitely presented, torsion-free, and
 > acylindrically hyperbolic, and `φ(N) = Q`.
 
-and lines 2160–2170:
+and the Fournier-Facio paragraph:
 
 > Fournier-Facio constructs a finitely presented torsion-free group `G₀` with property (T), a
 > subgroup `Γ ≤ G₀` with property (T), an element `t ∈ G₀` with `tΓt⁻¹ ≤ Γ`, and a subgroup
@@ -43,7 +43,7 @@ Partial on `hgreendlinger` only.
 
 namespace GroupApproximation.Manuscript.NonMF.GreendlingerClosedSaturation
 
-/-- **`lem:saturation` as printed** (tex line 2136), over the least-area Greendlinger leaf. -/
+/-- **`lem:saturation` as printed**, over the least-area Greendlinger leaf. -/
 theorem manuscriptSentence_saturation_of_greendlinger
     (hgreendlinger :
       GGT.VanKampen.RelativeGreendlingerQuasiGeodesicLeastAreaStatement.{0, 0, 0}) :
@@ -52,7 +52,7 @@ theorem manuscriptSentence_saturation_of_greendlinger
 
 #audit_axioms GroupApproximation.Manuscript.NonMF.GreendlingerClosedSaturation.manuscriptSentence_saturation_of_greendlinger
 
-/-- **`lem:saturation` at Osin's notion** (tex line 2136), over the least-area Greendlinger leaf. -/
+/-- **`lem:saturation` at Osin's notion**, over the least-area Greendlinger leaf. -/
 theorem manuscriptSentence_saturationOsin_of_greendlinger
     (hgreendlinger :
       GGT.VanKampen.RelativeGreendlingerQuasiGeodesicLeastAreaStatement.{0, 0, 0}) :
@@ -61,7 +61,7 @@ theorem manuscriptSentence_saturationOsin_of_greendlinger
 
 #audit_axioms GroupApproximation.Manuscript.NonMF.GreendlingerClosedSaturation.manuscriptSentence_saturationOsin_of_greendlinger
 
-/-- **`lem:saturation` at the limit-set notion** (tex line 2136), over the least-area Greendlinger
+/-- **`lem:saturation` at the limit-set notion**, over the least-area Greendlinger
 leaf. -/
 theorem manuscriptSentence_saturationLimitSet_of_greendlinger
     (hgreendlinger :
@@ -71,7 +71,7 @@ theorem manuscriptSentence_saturationLimitSet_of_greendlinger
 
 #audit_axioms GroupApproximation.Manuscript.NonMF.GreendlingerClosedSaturation.manuscriptSentence_saturationLimitSet_of_greendlinger
 
-/-- **Hull's Corollary 7.4 in the form the Fournier-Facio paragraph uses** (tex line 2165), over
+/-- **Hull's Corollary 7.4 in the form the Fournier-Facio paragraph uses**, over
 the least-area Greendlinger leaf. -/
 theorem manuscriptSentence_hullCommonQuotient_of_greendlinger
     (hgreendlinger :
@@ -81,7 +81,7 @@ theorem manuscriptSentence_hullCommonQuotient_of_greendlinger
 
 #audit_axioms GroupApproximation.Manuscript.NonMF.GreendlingerClosedSaturation.manuscriptSentence_hullCommonQuotient_of_greendlinger
 
-/-- **The small cancellation quotient of the Fournier-Facio construction** (tex line 2165), over
+/-- **The small cancellation quotient of the Fournier-Facio construction**, over
 the least-area Greendlinger leaf. -/
 theorem manuscriptSentence_fournierFacioQuotient_of_greendlinger
     (hgreendlinger :
@@ -91,7 +91,7 @@ theorem manuscriptSentence_fournierFacioQuotient_of_greendlinger
 
 #audit_axioms GroupApproximation.Manuscript.NonMF.GreendlingerClosedSaturation.manuscriptSentence_fournierFacioQuotient_of_greendlinger
 
-/-- **The literature inputs of the Fournier-Facio paragraph** (tex lines 2160–2170), over the
+/-- **The literature inputs of the Fournier-Facio paragraph**, over the
 least-area Greendlinger leaf. -/
 theorem manuscriptSentence_literatureInputs_of_greendlinger
     (hgreendlinger :
@@ -101,7 +101,7 @@ theorem manuscriptSentence_literatureInputs_of_greendlinger
 
 #audit_axioms GroupApproximation.Manuscript.NonMF.GreendlingerClosedSaturation.manuscriptSentence_literatureInputs_of_greendlinger
 
-/-- **The configuration of the Fournier-Facio paragraph** (tex lines 2160–2170), over the
+/-- **The configuration of the Fournier-Facio paragraph**, over the
 least-area Greendlinger leaf. -/
 theorem manuscriptSentence_configuration_of_greendlinger
     (hgreendlinger :
@@ -111,7 +111,7 @@ theorem manuscriptSentence_configuration_of_greendlinger
 
 #audit_axioms GroupApproximation.Manuscript.NonMF.GreendlingerClosedSaturation.manuscriptSentence_configuration_of_greendlinger
 
-/-- **The Fournier-Facio paragraph, as printed** (tex line 2160), over the least-area Greendlinger
+/-- **The Fournier-Facio paragraph, as printed**, over the least-area Greendlinger
 leaf. -/
 theorem manuscriptSentence_fournierFacioParagraph_of_greendlinger
     (hgreendlinger :

@@ -7,8 +7,8 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # `thm:normal-kazhdan` along the printed ultrafilter route
 
-`non_mf_groups_exist.tex`, proof of Theorem `thm:normal-kazhdan` (tex lines
-655-701 at 73c867c5b).  After the corner step, the printed proof reads:
+`non_mf_groups_exist.tex`, proof of Theorem `thm:normal-kazhdan`.  After the corner step, the
+printed proof reads:
 
 > Let `π : C*_max(K) → 𝒬_r` be the homomorphism induced by `Θ̂|_K`.  Since `q`
 > commutes with `Θ(K)`, the map `a ↦ qΘ(a)` is a homomorphism on `C*_max(K)`
@@ -68,7 +68,7 @@ theorem ultrafilterNormalizedTraceCLM_mk (X : ℕ → FiniteModel) [∀ n, Nonem
       = TracialUltraproduct.seqUltratrace X ω a := by
   rw [ultrafilterNormalizedTraceCLM_apply, ultrafilterNormalizedTraceAdd_mk]
 
-/-- **`thm:normal-kazhdan`, proof sentence (tex lines 680-684), at the corona.**
+/-- **`thm:normal-kazhdan`, proof sentence, at the corona.**
 
 > Fix a free ultrafilter `ω` and let `τ` be the limit along `ω` of the
 > normalized traces of the coordinates `M_{r_n}(ℂ)`.  A norm-null sequence has
@@ -342,7 +342,7 @@ def starAlgHomCLM {L : Type} [Group L] {A : Type} [CStarAlgebra A]
     (π : MaximalGroupCStar L →⋆ₐ[ℂ] A) (x : MaximalGroupCStar L) :
     starAlgHomCLM π x = π x := rfl
 
-/-- **`thm:normal-kazhdan`, proof sentence (tex lines 674-678).**
+/-- **`thm:normal-kazhdan`, proof sentence.**
 
 > Let `π : C*_max(K) → 𝒬_r` be the homomorphism induced by `Θ̂|_K`.  Since `q`
 > commutes with `Θ(K)`, the map `a ↦ qΘ(a)` is a homomorphism on `C*_max(K)`
@@ -417,7 +417,7 @@ theorem manuscriptSentence_inducedCornerKazhdanProjectionZero
 
 /-! ## `τ(π(u_k)) = 1` -/
 
-/-- **`thm:normal-kazhdan`, proof sentence (tex lines 684-691).**
+/-- **`thm:normal-kazhdan`, proof sentence.**
 
 > The hypothesis applies to `(W_n)` itself, so
 > `|tr_{r_n}(W_n(k)) − 1| ≤ ‖W_n(k) − I_{r_n}‖₂ → 0` `(k ∈ K)` in the
@@ -451,7 +451,7 @@ theorem manuscriptSentence_ultrafilterTraceOfInducedGeneratorIsOne
 
 /-! ## The trivial character -/
 
-/-- **`thm:normal-kazhdan`, proof sentence (tex lines 692-694).**
+/-- **`thm:normal-kazhdan`, proof sentence.**
 
 > The trivial character `χ` of `K` is the state of `C*_max(K)` with
 > `χ(u_k) = 1` for every `k`, and it has `χ(e_K) = 1`.
@@ -476,7 +476,7 @@ theorem manuscriptSentence_trivialCharacterIsStateWithValues
 
 /-! ## The two states agree -/
 
-/-- **`thm:normal-kazhdan`, proof sentence (tex lines 694-696).**
+/-- **`thm:normal-kazhdan`, proof sentence.**
 
 > The two states `τ∘π` and `χ` agree on every `u_k`, hence by linearity on the
 > dense subalgebra `ℂ[K]`, hence on `C*_max(K)`.
@@ -508,7 +508,7 @@ theorem manuscriptSentence_statesAgreeOnGeneratorsSpanAndAlgebra
 
 /-! ## The contradiction -/
 
-/-- **`thm:normal-kazhdan`, closing display (tex lines 697-700).**
+/-- **`thm:normal-kazhdan`, closing display.**
 
 > So `1 = χ(e_K) = τ(π(e_K)) = τ(0) = 0`, a contradiction. -/
 theorem manuscriptSentence_oneEqualsZeroContradiction

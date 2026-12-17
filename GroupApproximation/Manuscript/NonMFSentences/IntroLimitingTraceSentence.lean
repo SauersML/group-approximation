@@ -5,7 +5,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # The introduction's second step: the limiting trace is the trivial character
 
-`non_mf_groups_exist.tex`, Introduction (tex line 187), the outline of the proof
+`non_mf_groups_exist.tex`, Introduction, the outline of the proof
 of Theorem `thm:compression-criterion`:
 
 > Second, let `K ≤ 𝔇_G(L)` be a normal property-(T) subgroup and let a corona
@@ -39,7 +39,7 @@ open scoped Matrix.Norms.L2Operator
 
 noncomputable section
 
-/-- **Introduction, second step (tex line 187).**
+/-- **Introduction, second step.**
 
 > Its limiting trace is then the trivial character of `K`, which takes the value
 > `1` on that projection (Theorem `thm:normal-kazhdan`).
@@ -78,7 +78,7 @@ theorem manuscriptPrintedIntroLimitingTraceIsTrivialCharacter :
       (ultrafilterNormalizedTraceCLM (fun n ↦ D.cornerModel n) ω hω) hτπ).2.2,
     (manuscriptSentence_trivialCharacterIsStateWithValues KD).2.2.2⟩
 
-/-- **Introduction, second step, the cited theorem (tex line 187).**
+/-- **Introduction, second step, the cited theorem.**
 
 > ... (Theorem `thm:normal-kazhdan`).
 

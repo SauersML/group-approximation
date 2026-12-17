@@ -42,8 +42,8 @@ their Theorem 7.19(e), `FreeNormalClosureOfPower`, and nothing else.
 ## Manuscript status
 
 Infrastructure for `cor:regular-nonmf-algebra` (the sentence *"Dahmani,
-Guirardel, and Osin give simplicity and uniqueness of the trace"*, tex line
-1728); certifies no printed sentence on its own.
+Guirardel, and Osin give simplicity and uniqueness of the trace"*); certifies no printed sentence
+on its own.
 -/
 
 namespace GroupApproximation

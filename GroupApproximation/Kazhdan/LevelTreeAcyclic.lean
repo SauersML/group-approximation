@@ -6,7 +6,7 @@ import GroupApproximation.Meta.AxiomGuard
 # A graph with a unique-parent level function is acyclic
 
 The combinatorial core of the Bruhat--Tits tree step in the rank-two remark after
-`prop:torsion-defect-ring` of `non_mf_groups_exist.tex` (tex lines 1146--1150).
+`prop:torsion-defect-ring` of `non_mf_groups_exist.tex`.
 
 Let `lvl : V → ℕ` be a level function on a simple graph such that adjacent
 vertices have levels differing by exactly one, and every vertex has at most one

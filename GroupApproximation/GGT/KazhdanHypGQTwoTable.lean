@@ -4,7 +4,7 @@ import GroupApproximation.GGT.KazhdanHypGirthEight
 # A published triangle presentation with `GQ(2,2)` link
 
 Kangaslampi--Vdovina, *Cocompact actions on hyperbolic buildings*, arXiv
-`math/0506613`, lines 223--253 of the fetched source `build45.tex`, lists the
+`math/0506613` (source `build45.tex`), lists the
 triangle presentation `T_1` on generators `x_1,...,x_15`.  This module
 transcribes those fifteen ordered triples, with `x_(i+1)` represented by
 `i : Fin 15`, and checks its presentation link.

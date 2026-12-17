@@ -8,7 +8,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # Related work, BDL Proposition 1.5: the corner of a central involution
 
-Census row `9e2046c330c8`, `non_mf_groups_exist.tex` lines 351--353:
+Census row `9e2046c330c8`, `non_mf_groups_exist.tex`, Related work:
 
 > Bachner--Dogon--Lubotzky showed that for groups of Deligne type,
 > operator--Hilbert--Schmidt stability would imply that the group is not

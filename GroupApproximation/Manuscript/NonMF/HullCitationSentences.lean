@@ -12,16 +12,15 @@ import GroupApproximation.Meta.AxiomGuard
 `non_mf_groups_exist.tex` cites M. Hull, *Small cancellation in acylindrically
 hyperbolic groups*, at five places other than Theorem 7.1 itself:
 
-* Theorem 3.12, for the generating set `A` (tex line 1630);
-* Definition 1.4, *suitable* (tex line 1632), which is the definition
+* Theorem 3.12, for the generating set `A`;
+* Definition 1.4, *suitable*, which is the definition
   `TorsionFree.Suitable`, with clause 1 of Hull's definition carried by
   `TorsionFree.HullGeneratingSet`;
-* the proof of Theorem 7.1, for the induction on `m` (tex line 1646), which is the
+* the proof of Theorem 7.1, for the induction on `m`, which is the
   one-step form of Theorem 7.1 and rests on its leaves;
 * Corollary 5.7 with Lemma 5.8, for the pair `h₁, h₂` in the proof of
-  `lem:saturation` (tex line 1662);
-* Corollary 7.4, for the common quotient `G₀` in the Fournier-Facio paragraph
-  (tex line 1682).
+  `lem:saturation`;
+* Corollary 7.4, for the common quotient `G₀` in the Fournier-Facio paragraph.
 
 This module proves Theorem 3.12 (1) ⇔ (4) at the manuscript's notion of acylindrical
 hyperbolicity, Corollary 5.7 as printed, and the sentence of `lem:saturation` that
@@ -43,7 +42,7 @@ open GroupApproximation.Manuscript.NonMF.TorsionFreePrinted
 /-! ## Hull, Theorem 3.12 -/
 
 /-- **"For an acylindrically hyperbolic group `G`, choose the generating set `A`
-provided by Hull [Theorem 3.12]."** (tex lines 1629–1630, `sec:torsion-free`).
+provided by Hull [Theorem 3.12]."** (`sec:torsion-free`).
 
 Acylindrically hyperbolic is Osin's notion, as the manuscript uses it: an acylindrical
 isometric action on a geodesic hyperbolic space that is non-elementary
@@ -54,7 +53,7 @@ def PrintedHullGeneratingSetLimitSet : Prop :=
   ∀ (G : Type) [Group G], GGT.SequentialBoundary.IsAcylindricallyHyperbolicLimitSet G →
     Nonempty (HullGeneratingSet G)
 
-/-- The sentence at tex line 1630, proved: the hard direction of Osin's Theorem 1.1
+/-- The choice of Hull's generating set, proved: the hard direction of Osin's Theorem 1.1
 (`GGT.OsinClassification.isAcylindricallyHyperbolicOsin_of_limitSet`), then Osin's
 notion to Hull's Cayley-graph notion (`GGT.exists_hullGeneratingSet_of_osin`). -/
 theorem printedHullGeneratingSetLimitSet : PrintedHullGeneratingSetLimitSet := by
@@ -128,7 +127,7 @@ theorem printedHullCorollary57 : PrintedHullCorollary57 := by
 
 /-- **"By Hull [Corollary 5.7 and Lemma 5.8], `N` contains two elements `h₁,h₂`
 such that `N₀ = ⟨h₁,h₂⟩` is suitable with respect to a generating set `A' ⊇ A` to
-which Hull's small cancellation theorem again applies."** (tex line 1662, proof of
+which Hull's small cancellation theorem again applies."** (proof of
 `lem:saturation`).
 
 `G` is torsion-free there.  *To which Hull's small cancellation theorem again applies*
@@ -141,7 +140,7 @@ def PrintedSaturationHullPair : Prop :=
         ∃ h₁ ∈ N, ∃ h₂ ∈ N,
           Suitable A'.alphabet (Subgroup.closure ({h₁, h₂} : Set G))
 
-/-- The sentence at tex line 1662, proved with `A' = A`
+/-- The pair `h₁, h₂`, proved with `A' = A`
 (`TorsionFreePrinted.hullSuitablePair_of_torsionFree`).  Two independent loxodromic
 elements of `N` already generate a non-elementary subgroup, and over a torsion-free
 group the finite-normalizer clause of Hull's Definition 1.4 is automatic, so
@@ -155,7 +154,7 @@ theorem printedSaturationHullPair : PrintedSaturationHullPair := by
 /-- **"The group `G₀` is obtained there as a common quotient of two finitely
 generated acylindrically hyperbolic groups by Hull's theorem [Corollary 7.4], which
 allows the quotient to be chosen acylindrically hyperbolic; we take `G₀` to be such a
-quotient."** (tex lines 1681–1684, the Fournier-Facio paragraph).
+quotient."** (the Fournier-Facio paragraph).
 
 `TorsionFreePrinted.HullCommonQuotientPrinted` is Corollary 7.4 at the groups the
 paragraph applies it to: `G₁, G₂` finitely presented, torsion-free and acylindrically

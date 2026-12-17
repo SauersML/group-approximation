@@ -3,8 +3,7 @@ import GroupApproximation.Algebra.PeirceMatrixRing
 /-!
 # The twisted Peirce matrix ring of item (a)
 
-`non_mf_groups_exist.tex`, proof of `thm:mf-quotient-units`, item (a)
-(tex line 1210):
+`non_mf_groups_exist.tex`, proof of `thm:mf-quotient-units`, item (a):
 
 > There are orthogonal idempotents `e_1, …, e_m` with sum `1`, `m ≥ 4`, such
 > that `e_1, …, e_{m-1}` are pairwise equivalent and `e_m` is equivalent to an

@@ -5,8 +5,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # `thm:full-defect-ring`, "All ranks", along the printed signed-permutation route
 
-`non_mf_groups_exist.tex`, the proof of Theorem `thm:full-defect-ring`, tex lines
-999-1001 at origin/main `73c867c5b`:
+`non_mf_groups_exist.tex`, the proof of Theorem `thm:full-defect-ring`:
 
 > \emph{All ranks.}  For `n ≥ 3`, signed permutation matrices conjugate `e₁₂(r)` to
 > `e_{ij}(±r)` for all `i ≠ j`, so the copy of `EL₂(R)` on coordinates `1,2` normally

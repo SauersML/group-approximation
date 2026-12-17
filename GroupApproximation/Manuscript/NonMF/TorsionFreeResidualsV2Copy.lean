@@ -61,7 +61,7 @@ theorem greendlinger_of_residuals :
   relativeGreendlingerQuasiGeodesicLeastArea_of_residualsV2Copy hcount hrcell htwogon hcopy hout
     hkept hcellPinch hfaces hpinch
 
-/-- **`thm:torsion-free`, exactly as printed** (tex line 284), and the abstract's torsion-free
+/-- **`thm:torsion-free`, exactly as printed**, and the abstract's torsion-free
 clause, over the residuals: the top endpoint with the closed bridge, Kotowski–Ollivier and
 Hyde–Lodha group. -/
 theorem manuscriptTorsionFreeTheorem_of_residuals : TorsionFreePrinted.PrintedTorsionFreeTheorem :=
@@ -122,7 +122,7 @@ theorem printedRegularNonMFAlgebraLimitSet_of_residuals :
   TorsionFreeGreendlingerLeaf.printedRegularNonMFAlgebraLimitSet_of_greendlinger
     (greendlinger_of_residuals hcount hrcell htwogon hcopy hout hkept hcellPinch hfaces hpinch)
 
-/-- **`thm:hull`, as printed** (tex line 1636), over the residuals. -/
+/-- **`thm:hull`, as printed**, over the residuals. -/
 theorem printedHullTheorem_of_residuals :
     TorsionFreeSectionSentences.PrintedHullSmallCancellationCurrent.{0} :=
   TorsionFreeGreendlingerLeaf.printedHullTheorem_of_greendlinger

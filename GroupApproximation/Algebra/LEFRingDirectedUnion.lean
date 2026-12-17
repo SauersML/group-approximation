@@ -5,7 +5,7 @@ import Mathlib.Algebra.Ring.Subring.Basic
 /-!
 # Increasing unions of LEF rings
 
-`non_mf_groups_exist.tex`, line 1437 (proof of `lem:chain-core-models`, general `X`):
+`non_mf_groups_exist.tex` (proof of `lem:chain-core-models`, general `X`):
 "Coefficient pullback gives injective unital maps of crossed products, and every locally
 constant function is constant on a sufficiently fine partition.  Thus $R_{Y_*}$ is an
 increasing union of LEF rings and is LEF."
@@ -89,7 +89,7 @@ theorem isLEFRing_of_monotone_ringHom_range {A : Type u} [Ring A] (B : ℕ → T
 
 /-- **An increasing union of LEF rings is LEF**: the ring-theoretic content of
 "Thus $R_{Y_*}$ is an increasing union of LEF rings and is LEF"
-(`non_mf_groups_exist.tex`, line 1437, proof of `lem:chain-core-models`). -/
+(`non_mf_groups_exist.tex`, proof of `lem:chain-core-models`). -/
 theorem isLEFRing_of_monotone_subrings {A : Type u} [Ring A] (B : ℕ → Subring A)
     (hB : Monotone B) (hcover : ∀ a, ∃ m, a ∈ B m) (hLEF : ∀ m, IsLEFRing (B m)) :
     IsLEFRing A := by

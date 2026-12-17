@@ -90,7 +90,7 @@ theorem isAcylindricallyHyperbolic_iff_osin (G : Type) [Group G] :
     IsAcylindricallyHyperbolic G ↔ IsAcylindricallyHyperbolicOsin G :=
   ⟨fun h => @osin_of_isAcylindricallyHyperbolic G _ h, isAcylindricallyHyperbolic_of_osin⟩
 
-/-- **Hull, Theorem 3.12, as the manuscript uses it** (tex line 1629): a group
+/-- **Hull, Theorem 3.12, as the manuscript uses it**: a group
 acylindrically hyperbolic in Osin's sense has a generating set `A` whose Cayley
 graph is hyperbolic, with the translation action acylindrical and
 non-elementary. -/

@@ -7,7 +7,7 @@ import GroupApproximation.Meta.AxiomGuard
 # Related work (Kun--Thom paragraph): a copy of Thompson's group `V` is not LEF
 
 The census row `de554b7cd342` covers the related-work sentence of
-`non_mf_groups_exist.tex`, lines 339--342:
+`non_mf_groups_exist.tex`:
 
 > There, soficity and the rigidity theorems of Kun~\cite{Kun16} and
 > Kun--Thom~\cite{KT19} force the centralizing subgroup to be locally embeddable

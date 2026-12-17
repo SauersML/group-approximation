@@ -4,7 +4,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # Korchagin's reformulation at the printed definition (tex 99–102)
 
-`non_mf_groups_exist.tex`, Introduction (lines 87–102):
+`non_mf_groups_exist.tex`, Introduction:
 
 > A countable group `G` is MF if there are positive integers `d_n` and maps
 > `V_n : G → U(d_n)`, with `V_n(1) = 1`, such that

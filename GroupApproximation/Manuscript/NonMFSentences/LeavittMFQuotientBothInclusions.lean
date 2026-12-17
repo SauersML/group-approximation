@@ -6,8 +6,8 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # `cor:leavitt-mf-quotient`: `[H,H] ≤ EL_d(R)` and `EL_d(R) ≤ [H,H]`
 
-`non_mf_groups_exist.tex`, line 1307, the last sentence of the proof of the corollary
-`\label{cor:leavitt-mf-quotient}` (Leavitt unit groups, tex 1297), census row `f6962254d259`:
+`non_mf_groups_exist.tex`, the last sentence of the proof of the corollary
+`\label{cor:leavitt-mf-quotient}` (Leavitt unit groups), census row `f6962254d259`:
 
 > So `[H,H] ≤ EL_d(R)`, while `EL_d(R) ≤ [H,H]` because every homomorphism from `EL_d(R)`
 > to an MF group is trivial (Theorem `thm:full-defect-ring`).

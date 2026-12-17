@@ -8,7 +8,7 @@ import GroupApproximation.Meta.AxiomGuard
 
 `TheoremC.KotowskiOllivierStatement` is `Hyperbolic.SharpExistence`, the hyperbolic property (T)
 input of the Fournier-Facio paragraph ("Fournier-Facio constructs a finitely presented torsion-free
-group $G_0$ with property~\textup{(T)} ... \cite[\S2]{FFF}", tex line 1675), and the binder `hKO` of
+group $G_0$ with property~\textup{(T)} ... \cite[\S2]{FFF}"), and the binder `hKO` of
 every endpoint of `TorsionFreeLiteratureInputsLeastArea`.  With `GHB(7)` as the witness it reduces
 to three open leaves:
 
@@ -55,7 +55,7 @@ namespace TorsionFreeKOLeaves
 open GroupApproximation.Manuscript.NonMF.TorsionFree
 open GroupApproximation.Manuscript.NonMF.TorsionFreePrinted
 
-/-- **The five literature inputs of the Fournier-Facio paragraph** (tex lines 1675–1685), over the
+/-- **The five literature inputs of the Fournier-Facio paragraph**, over the
 least-area leaves, with the Kotowski–Ollivier input taken from `GHB(7)` over `hzip`, `hfold`,
 `hT6`. -/
 theorem literatureInputs_of_leastAreaKOLeaves
@@ -71,7 +71,7 @@ theorem literatureInputs_of_leastAreaKOLeaves
     (GroupApproximation.KMSGroup.KotowskiOllivierLeaves.kotowskiOllivierStatement_of_leaves hzip
       hfold hT6)
 
-/-- **The Fournier-Facio paragraph** (tex lines 1675–1685), from the least-area leaves, the
+/-- **The Fournier-Facio paragraph**, from the least-area leaves, the
 Kotowski–Ollivier leaves `hzip`, `hfold`, `hT6` of `GHB(7)`, and a finitely presented infinite
 simple torsion-free group. -/
 theorem fournierFacioParagraph_of_leastAreaKOLeaves
@@ -88,7 +88,7 @@ theorem fournierFacioParagraph_of_leastAreaKOLeaves
     (GroupApproximation.KMSGroup.KotowskiOllivierLeaves.kotowskiOllivierStatement_of_leaves hzip
       hfold hT6) hW
 
-/-- **`thm:torsion-free`, exactly as printed** (tex line 284), over the least-area leaves and the
+/-- **`thm:torsion-free`, exactly as printed**, over the least-area leaves and the
 Kotowski–Ollivier leaves `hzip`, `hfold`, `hT6` of `GHB(7)`. -/
 theorem manuscriptTorsionFreeTheorem_of_hullKOLeaves
     (hgreendlinger :
@@ -120,7 +120,7 @@ theorem manuscriptTorsionFreeFullMFRadical_of_hullKOLeaves
     (GroupApproximation.KMSGroup.KotowskiOllivierLeaves.kotowskiOllivierStatement_of_leaves hzip
       hfold hT6) hW
 
-/-- **`cor:regular-nonmf-algebra`, along the printed proof** (tex line 1718), over the same inputs,
+/-- **`cor:regular-nonmf-algebra`, along the printed proof**, over the same inputs,
 Dahmani–Guirardel–Osin's Theorem 2.35 at its source hypothesis and Gerasimova–Osin's Theorem 1.1. -/
 theorem manuscriptRegularNonMFAlgebra_of_hullKOLeaves
     (hgreendlinger :

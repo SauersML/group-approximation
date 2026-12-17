@@ -9,7 +9,7 @@ import GroupApproximation.Meta.AxiomGuard
 # The distance function of the Bruhat--Tits tree of `GL_2` over a valued field
 
 The tree step behind the rank-two remark after `prop:torsion-defect-ring` of
-`non_mf_groups_exist.tex` (tex lines 1146--1150): `GL_2` over a field with a
+`non_mf_groups_exist.tex`: `GL_2` over a field with a
 discrete valuation acts on the Bruhat--Tits tree, and the displacement of the
 standard vertex is computed from the valuations of the matrix entries.
 

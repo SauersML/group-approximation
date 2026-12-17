@@ -27,7 +27,7 @@ is `{v : 0 < B(x, v)}` (`posSide x`, which is `Walls.halfSpace x` by definition)
 
 ## Manuscript status
 
-Infrastructure for the Toeplitz--Jacobson remark (tex line 1146, "every countable subgroup of
+Infrastructure for the Toeplitz--Jacobson remark ("every countable subgroup of
 `GL_2` over a field has the Haagerup property [GHW, Theorem 4]"); certifies no printed sentence
 on its own.
 -/

@@ -51,7 +51,7 @@ theorem greendlinger_of_residualsV7 : RelativeGreendlingerQuasiGeodesicLeastArea
   relativeGreendlingerQuasiGeodesicLeastArea_of_residualsV7 hbudget hvalue hcut hloop hsub
     hspan htwoclean htwoeuler hcount hcellStep hproper hfaces hstep
 
-/-- **`thm:torsion-free`, exactly as printed** (tex line 284), and the abstract's torsion-free
+/-- **`thm:torsion-free`, exactly as printed**, and the abstract's torsion-free
 clause, over the leaf residuals. -/
 theorem manuscriptTorsionFreeTheorem_of_residualsV7 : TorsionFreePrinted.PrintedTorsionFreeTheorem :=
   TorsionFreeLiteratureInputsLeastArea.manuscriptTorsionFreeTheorem_of_hullLeaves
@@ -119,7 +119,7 @@ theorem printedRegularNonMFAlgebraLimitSet_of_residualsV7 :
     (greendlinger_of_residualsV7 hbudget hvalue hcut hloop hsub hspan htwoclean htwoeuler hcount
       hcellStep hproper hfaces hstep)
 
-/-- **`thm:hull`, as printed** (tex line 1636), over the leaf residuals. -/
+/-- **`thm:hull`, as printed**, over the leaf residuals. -/
 theorem printedHullTheorem_of_residualsV7 :
     TorsionFreeSectionSentences.PrintedHullSmallCancellationCurrent.{0} :=
   TorsionFreeGreendlingerLeaf.printedHullTheorem_of_greendlinger

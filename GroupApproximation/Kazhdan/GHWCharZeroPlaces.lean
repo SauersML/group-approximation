@@ -13,7 +13,7 @@ import GroupApproximation.Meta.AxiomGuard
 # The non-archimedean places over `ℚ(t_1, …, t_d)`
 
 A step toward "every countable subgroup of `GL_2` over a field has the Haagerup property"
-(`non_mf_groups_exist.tex`, the remark after `prop:torsion-defect-ring`, tex lines 1146--1147),
+(`non_mf_groups_exist.tex`, the remark after `prop:torsion-defect-ring`),
 in characteristic zero.
 
 * `exists_places_minpoly_coeff_le`: for a valuation `w` of a field `L` with a uniformizer and a

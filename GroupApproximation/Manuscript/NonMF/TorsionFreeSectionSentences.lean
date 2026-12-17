@@ -4,7 +4,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # Sentence carriers for `sec:torsion-free` at the current print
 
-`non_mf_groups_exist.tex`, Section `sec:torsion-free` (tex lines 1621–1737), as
+`non_mf_groups_exist.tex`, Section `sec:torsion-free`, as
 printed since 73c867c5b.  `TorsionFreePrintedSentences` carries the section's
 proof sentences at an earlier print, which quantified over a finite set `Ω`,
 applied `thm:hull` "with the set `Ω`" and `lem:saturation` "to `G₀`, `N`, and
@@ -45,7 +45,7 @@ universe u
 
 /-! ## `thm:hull` -/
 
-/-- **`thm:hull`, exactly as printed** (tex line 1636).
+/-- **`thm:hull`, exactly as printed**.
 
 > Let `G` be acylindrically hyperbolic, let `N ≤ G` be suitable with respect to
 > `A`, and let `g₁,…,g_m ∈ G`.  Then there is a surjective homomorphism
@@ -89,7 +89,7 @@ theorem manuscriptSentence_hullTheoremTorsionFree_of_leaves
       hG A hN g
   exact ⟨H.quotient⟩
 
-/-! ## The paragraph after `thm:hull` (tex lines 1644–1648) -/
+/-! ## The paragraph after `thm:hull` -/
 
 /-- **"Hull's proof treats `m = 1` by passing to `G/⟨⟨r⟩⟩_G` for one element
 `r` …"**
@@ -169,7 +169,7 @@ theorem manuscriptSentence_hullKernelRemark {G : Type} [Group G]
   exact Group.IsFinitelyPresented.of_surjective s.step.q s.step.surjective
     ⟨(T : Set G), T.finite_toSet, hker.symm⟩
 
-/-! ## The proof of `lem:saturation` (tex lines 1658–1673) -/
+/-! ## The proof of `lem:saturation` -/
 
 /-- **"By Hull [Corollary 5.7 and Lemma 5.8], `N` contains two elements
 `h₁,h₂` such that `N₀ = ⟨h₁,h₂⟩` is suitable with respect to a generating set
@@ -221,7 +221,7 @@ theorem manuscriptSentence_saturationApplyHullNoOmega_of_leaves
     hullSmallCancellationTorsionFreePrinted_of_leaves hgreendlinger hbridge
       hG A' hN₀ g⟩
 
-/-! ## The proof of `thm:torsion-free` (tex lines 1696–1716) -/
+/-! ## The proof of `thm:torsion-free` -/
 
 /-- **"By Lemma `lem:saturation` applied to `G₀` and `N`, there is a surjective
 homomorphism `φ : G₀ → Q` with `Q` two-generated, finitely presented,

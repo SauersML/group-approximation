@@ -4,7 +4,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # The cycle condition passes to `π_m(Y_*)`
 
-`non_mf_groups_exist.tex`, lines 1439–1441 (proof of `lem:chain-core-models`, general `X`):
+`non_mf_groups_exist.tex` (proof of `lem:chain-core-models`, general `X`):
 "The sets on its right decrease and satisfy the cycle condition; finite language stabilization
 proves that their intersection does too."
 
@@ -85,8 +85,8 @@ theorem iInter_oneBlock_image_eq (hS : Antitone S) (Y : ∀ m, Set (ℤ → S m)
   obtain ⟨k, rfl⟩ : ∃ k, l = m + k := ⟨l - m, by omega⟩
   exact iInter_subset _ k
 
-/-- **The intersection satisfies the cycle condition** (`non_mf_groups_exist.tex`,
-lines 1439–1441): for a closed family `Y_l` with `ρ_lm(Y_l) ⊆ Y_m`, each with the cycle condition,
+/-- **The intersection satisfies the cycle condition** (`non_mf_groups_exist.tex`): for a closed
+family `Y_l` with `ρ_lm(Y_l) ⊆ Y_m`, each with the cycle condition,
 `⋂_{l ≥ m} ρ_lm(Y_l)` has the cycle condition. -/
 theorem cycleCondition_iInter_oneBlock_image [CompactSpace X] (hS : Antitone S)
     {Y : ∀ m, Set (ℤ → S m)} (hcompat : ∀ {l m : ℕ} (h : m ≤ l), oneBlock (hS h) '' Y l ⊆ Y m)

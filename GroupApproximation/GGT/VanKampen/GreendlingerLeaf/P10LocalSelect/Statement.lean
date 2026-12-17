@@ -8,7 +8,7 @@ import GroupApproximation.Meta.AxiomGuard
 # The local selection of a lobe for the quadrant move (interface)
 
 Osin, arXiv:math/0411039v3, §9, proof of Lemma 9.7(b).  Infrastructure for `thm:hull` in
-`non_mf_groups_exist.tex` (around line 2121); certifies no printed sentence on its own.
+`non_mf_groups_exist.tex`; certifies no printed sentence on its own.
 
 The quadrant move `P10FilterMoveExists.p10FM_QuadrantMoveStatement` has eight proved witness
 lemmas, each for a given list `B ⊆ c` under explicit hypotheses:

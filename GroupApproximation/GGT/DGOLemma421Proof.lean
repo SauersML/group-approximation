@@ -2339,7 +2339,7 @@ the connector `f`, or the reversed `q`-segment.
 Dahmani--Guirardel--Osin settle the first three and keep the fourth: "*`p_{i+a}`
 can not be connected to `e` as otherwise it is connected to `p_i` as well, which
 contradicts the fact that all components of `p` are isolated ... Again by
-(\ref{sctl-2}) and (\ref{lui}), `p_{i+a}` can not be connected to a component of
+[`sctl-2`] and [`lui`], `p_{i+a}` can not be connected to a component of
 `u_2`.  Hence `p_{i+a}` is connected to an `H_μ`-component `q_{j+b}` of `q`*"
 (HE.tex:764). -/
 theorem exists_connected_side_of_deep_minimalityFourGon

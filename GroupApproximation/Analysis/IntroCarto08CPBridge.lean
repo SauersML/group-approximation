@@ -7,7 +7,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # The CP bridge into matrix blocks
 
-`non_mf_groups_exist.tex`, Related work (line 310):
+`non_mf_groups_exist.tex`, Related work:
 
 > Blackadar and Kirchberg introduced the notions of MF and NF algebras [...]
 

@@ -8,13 +8,13 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # The two citation-backed sentences of the headline proof, and the corollary's
 
-`non_mf_groups_exist.tex`, proof of Theorem `thm:headline` (lines 1128--1130):
+`non_mf_groups_exist.tex`, proof of Theorem `thm:headline`:
 
 > The ring `R` is finitely generated, so `H` has property~\textup{(T)}
 > by~\cite[Theorem~1.1]{EJZ}, and hence is finitely
 > generated~\cite[Theorem~1.3.1]{BHV}.
 
-and the proof of Corollary `cor:one-sided-ring-maximal` (lines 1041--1044):
+and the proof of Corollary `cor:one-sided-ring-maximal`:
 
 > Choose `s, t ∈ R` with `ts = 1 ≠ st`, and let `S` be the unital subring they
 > generate.  Let `u` and `L = EL₃(S)` be as in Lemma `lem:ring-compression-cell`

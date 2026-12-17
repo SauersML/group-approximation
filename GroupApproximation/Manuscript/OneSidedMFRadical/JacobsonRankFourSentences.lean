@@ -5,8 +5,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # Why rank four: three coordinates for property `(T)`, one for the compressor
 
-`non_mf_groups_exist.tex`, the remark after `prop:torsion-defect-ring`
-(tex lines 1145--1146 and 1155--1157):
+`non_mf_groups_exist.tex`, the remark after `prop:torsion-defect-ring`:
 
 > The rank four is three plus one. … Three coordinates carry
 > property~(T)~[EJZ, Theorem 1.1], and the fourth makes the compression by `s`

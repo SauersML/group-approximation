@@ -4,7 +4,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # `lem:saturation` along the printed route (`A' ⊇ A`), over the least-area Greendlinger leaf
 
-Lane gl-assembly-06.  `non_mf_groups_exist.tex`, lines 2136–2156:
+Lane gl-assembly-06.  `non_mf_groups_exist.tex`:
 
 > **Lemma (saturation).** Let `G` be finitely presented, torsion-free, and acylindrically
 > hyperbolic, and let `N ⊴ G` be nontrivial. …
@@ -38,7 +38,7 @@ open GroupApproximation.WordMetric
 open GroupApproximation.Manuscript.NonMF.TorsionFree
 
 /-- **"Apply Theorem `thm:hull` to `N₀`, with respect to `A'`, with `g₁,…,g_m` a finite generating
-set of `G`."** (tex line 2144), with the printed binders `G, hG, A, hN`, over the least-area
+set of `G`."**, with the printed binders `G, hG, A, hN`, over the least-area
 Greendlinger leaf. -/
 theorem manuscriptSentence_saturationApplyHullPrintedRoute_of_greendlinger
     (hgreendlinger :
@@ -57,7 +57,7 @@ theorem manuscriptSentence_saturationApplyHullPrintedRoute_of_greendlinger
 
 #audit_axioms GroupApproximation.Manuscript.NonMF.GreendlingerClosedSaturation.manuscriptSentence_saturationApplyHullPrintedRoute_of_greendlinger
 
-/-- **`lem:saturation`** (tex lines 2136–2141) along the printed proof, with the pair taken at
+/-- **`lem:saturation`** along the printed proof, with the pair taken at
 `A' ⊇ A`, over the least-area Greendlinger leaf. -/
 theorem manuscriptSentence_saturationPrintedRoute_of_greendlinger
     (hgreendlinger :

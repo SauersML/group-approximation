@@ -6,8 +6,8 @@ import GroupApproximation.GGT.HullSCLemma51EmbeddedProducer
 /-!
 # The quotient peripheral letter pullback holds
 
-The embedded Lemma 5.1 bridge of Hull's small cancellation theorem (manuscript line 1636,
-`\begin{theorem}[Hull's small cancellation theorem]\label{thm:hull}`) consumes the letter
+The embedded Lemma 5.1 bridge of Hull's small cancellation theorem
+(`\begin{theorem}[Hull's small cancellation theorem]\label{thm:hull}`) consumes the letter
 pullback: the peripheral letters of the quotient in a bounded relative ball are images of bounded
 products of pullback atoms.
 
@@ -54,8 +54,8 @@ theorem cutLiftOutcome (W : Set (List (GGT.RelLetter G Lambda))) (D : GGT.RelGen
   exact hcl.toCutMove.outcome hr1 hr hN hn2
 
 /-- **The quotient peripheral letter pullback**, at the inputs of the embedded Lemma 5.1 bridge of
-Hull's small cancellation theorem (manuscript line 1636,
-`\begin{theorem}[Hull's small cancellation theorem]\label{thm:hull}`).  A word with a non-geodesic
+Hull's small cancellation theorem
+(`\begin{theorem}[Hull's small cancellation theorem]\label{thm:hull}`).  A word with a non-geodesic
 rotation shortcuts; a word with every rotation geodesic has a certificate cut. -/
 theorem quotientPeripheralLetterPullbackStatement_holds :
     QuotientPeripheralLetterPullbackStatement.{u, v, w} := by

@@ -6,8 +6,8 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # The printed `W_{A₅} = A₅^(G_*/Γ_*) ⋊ G_*`
 
-Manuscript `non_mf_group_notes.tex`, `cor:notes-a5-relation` (tex lines 2052--2073), for the
-printed group: `W_K = K^(X) ⋊ G_*` with `X = G_*/Γ_*` (tex lines 1945--1946), `K = A₅`, and
+Manuscript `non_mf_group_notes.tex`, `cor:notes-a5-relation`, for the
+printed group: `W_K = K^(X) ⋊ G_*` with `X = G_*/Γ_*`, `K = A₅`, and
 `r` the lamp `(12)(34)` at the site `tΓ_*`.  `notesA5Relation` states the corollary for the
 repository's model `AlternatingLampLiteral.WA` over the vertical group; this file transports it
 to the literal wreath product over the literal ascending HNN extension `Gstar`.
@@ -77,7 +77,7 @@ theorem gstarCosetEquiv_tSite :
 
 noncomputable instance gstarCosetsDecEq : DecidableEq GstarCosets := Classical.decEq _
 
-/-- **`W_{A₅} = A₅^(X) ⋊ G_*`** with `X = G_*/Γ_*` (tex lines 1945--1946). -/
+/-- **`W_{A₅} = A₅^(X) ⋊ G_*`** with `X = G_*/Γ_*`. -/
 abbrev WStar : Type := Wreath (alternatingGroup (Fin 5)) Gstar GstarCosets
 
 /-- **`r`**: the lamp `(12)(34)` (with `Fin 5` labels, `(0 1)(2 3)`) at the site `tΓ_*`. -/

@@ -9,8 +9,7 @@ import Mathlib.Analysis.InnerProductSpace.StarOrder
 /-!
 # `lem:kazhdan-projection-order`: the faithful representation and the moved projection
 
-`non_mf_groups_exist.tex`, proof of Lemma `lem:kazhdan-projection-order` (tex lines 478–488 at
-68481e4d7):
+`non_mf_groups_exist.tex`, proof of Lemma `lem:kazhdan-projection-order`:
 
 > Fix a faithful nondegenerate representation of `B` on a Hilbert space `𝓗`, and let
 > `Fix π(L)` be the space of vectors fixed by `π(L)`.  Then `P` is the orthogonal projection onto

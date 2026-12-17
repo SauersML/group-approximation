@@ -4,7 +4,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # `lem:saturation` and the two proof steps that use `thm:hull`, over the Greendlinger leaf
 
-`non_mf_groups_exist.tex`, lines 2136–2158:
+`non_mf_groups_exist.tex`:
 
 > **Lemma (saturation)** (`\label{lem:saturation}`).  Let `G` be finitely presented, torsion-free,
 > and acylindrically hyperbolic, and let `N ⊴ G` be nontrivial.  Then there is a surjective
@@ -56,28 +56,28 @@ namespace Manuscript
 namespace NonMF
 namespace TorsionFreeClosed
 
-/-- **`lem:saturation` as printed** (lines 2136–2141), over the Greendlinger leaf. -/
+/-- **`lem:saturation` as printed**, over the Greendlinger leaf. -/
 theorem manuscriptSentence_saturation_of_greendlinger
     (hgreendlinger :
       GGT.VanKampen.RelativeGreendlingerQuasiGeodesicLeastAreaStatement.{0, 0, 0}) :
     TorsionFreePrinted.PrintedSaturationNoOmega.{0} :=
   TorsionFreeGreendlingerLeaf.printedSaturation_of_greendlinger hgreendlinger
 
-/-- **`lem:saturation` at Osin's notion** (lines 2136–2141), over the Greendlinger leaf. -/
+/-- **`lem:saturation` at Osin's notion**, over the Greendlinger leaf. -/
 theorem manuscriptSentence_saturation_osin_of_greendlinger
     (hgreendlinger :
       GGT.VanKampen.RelativeGreendlingerQuasiGeodesicLeastAreaStatement.{0, 0, 0}) :
     TorsionFreeOsinNotion.PrintedSaturationOsin :=
   TorsionFreeGreendlingerLeaf.printedSaturationOsin_of_greendlinger hgreendlinger
 
-/-- **`lem:saturation` at the limit-set notion** (lines 2136–2141), over the Greendlinger leaf. -/
+/-- **`lem:saturation` at the limit-set notion**, over the Greendlinger leaf. -/
 theorem manuscriptSentence_saturation_limitSet_of_greendlinger
     (hgreendlinger :
       GGT.VanKampen.RelativeGreendlingerQuasiGeodesicLeastAreaStatement.{0, 0, 0}) :
     TorsionFreeLimitSetNotion.PrintedSaturationLimitSet :=
   TorsionFreeGreendlingerLeaf.printedSaturationLimitSet_of_greendlinger hgreendlinger
 
-/-- **The pair `h₁, h₂` and `thm:hull` again** (lines 2148–2151, in the proof of
+/-- **The pair `h₁, h₂` and `thm:hull` again** (in the proof of
 `lem:saturation`), over the Greendlinger leaf. -/
 theorem manuscriptSentence_saturationPairAndHullAgain_of_greendlinger
     (hgreendlinger :
@@ -85,7 +85,7 @@ theorem manuscriptSentence_saturationPairAndHullAgain_of_greendlinger
     TorsionFreeSectionSentencesFourLeaves.PrintedSaturationPairAndHullAgain :=
   TorsionFreeGreendlingerLeaf.printedSaturationPairAndHullAgain_of_greendlinger hgreendlinger
 
-/-- **"Apply Theorem `thm:hull` to `N₀`"** (lines 2151–2153, in the proof of `lem:saturation`),
+/-- **"Apply Theorem `thm:hull` to `N₀`"** (in the proof of `lem:saturation`),
 over the Greendlinger leaf. -/
 theorem manuscriptSentence_saturationApplyHull_of_greendlinger
     (hgreendlinger :

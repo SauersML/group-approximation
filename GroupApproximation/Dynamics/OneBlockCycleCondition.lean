@@ -5,7 +5,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # One-block factors, the cycle condition, and the cores `Y_m`
 
-`non_mf_groups_exist.tex`, lines 1430–1439 (proof of `lem:chain-core-models`, general `X`):
+`non_mf_groups_exist.tex` (proof of `lem:chain-core-models`, general `X`):
 "let $Y_m$ be the cores just constructed.  Refinement gives one-block factor maps
 $\rho_{lm}\colon X_l\to X_m$.  Such maps preserve the cycle condition, since cycles map to closed
 walks.  Thus $\rho_{lm}(Y_l)\subseteq Y_m$, and
@@ -94,13 +94,12 @@ theorem itineraryCore_subset [CompactSpace X] (S : DiscreteQuotient X) :
 
 variable {T}
 
-/-- **One-block factor maps preserve the cycle condition** (`non_mf_groups_exist.tex`,
-lines 1432–1433). -/
+/-- **One-block factor maps preserve the cycle condition** (`non_mf_groups_exist.tex`). -/
 theorem cycleCondition_oneBlock_image {S S' : DiscreteQuotient X} (h : S ≤ S') {Z : Set (ℤ → S)}
     (hZ : CycleCondition Z) : CycleCondition (oneBlock h '' Z) :=
   cycleCondition_image_comp (DiscreteQuotient.ofLE h) hZ
 
-/-- `ρ_lm(Y_l) ⊆ Y_m` (`non_mf_groups_exist.tex`, lines 1433–1434): every word of `ρ(y)` is the
+/-- `ρ_lm(Y_l) ⊆ Y_m` (`non_mf_groups_exist.tex`): every word of `ρ(y)` is the
 image of a word of `y`, cyclic edges map to cyclic edges, and `ρ(X_l) = X_m`. -/
 theorem oneBlock_image_itineraryCore_subset {S S' : DiscreteQuotient X} (h : S ≤ S') :
     oneBlock h '' itineraryCore T S ⊆ itineraryCore T S' := by
@@ -123,7 +122,7 @@ theorem mapsTo_zpow_generalCore (S : ℕ → DiscreteQuotient X) (n : ℤ) :
   mapsTo_zpow_inverseLimitCore T (fun m k ↦ mapsTo_shift_itineraryCore T (S m) k) n
 
 /-- **Compactness in the fibers** for the itinerary cores: `π_m(Y_*) = ⋂_{l ≥ m} ρ_lm(Y_l)`
-(`non_mf_groups_exist.tex`, lines 1436–1439). -/
+(`non_mf_groups_exist.tex`). -/
 theorem itinerary_image_generalCore [CompactSpace X] {S : ℕ → DiscreteQuotient X}
     (hS : Antitone S) (m : ℕ) :
     itinerary T (S m) '' generalCore T S =

@@ -7,7 +7,7 @@ import Mathlib.LinearAlgebra.Matrix.Kronecker
 /-!
 # `K₁(k) ≅ k^×` for a field, by the determinant, and the degree of the scalar inclusion
 
-`non_mf_groups_exist.tex`, `cor:leavitt-mf-quotient` (line 1276):
+`non_mf_groups_exist.tex`, `cor:leavitt-mf-quotient`:
 
 > `H/EL_d(R) ≅ K_1(R) ≅ k^×/(k^×)^{d-1}`
 

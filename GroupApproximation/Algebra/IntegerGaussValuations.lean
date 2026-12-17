@@ -15,7 +15,7 @@ import GroupApproximation.Meta.AxiomGuard
 # Valuations of `ℚ(t_1, …, t_d)` from integer polynomials
 
 A step toward "every countable subgroup of `GL_2` over a field has the Haagerup property"
-(`non_mf_groups_exist.tex`, the remark after `prop:torsion-defect-ring`, tex lines 1146--1147),
+(`non_mf_groups_exist.tex`, the remark after `prop:torsion-defect-ring`),
 in characteristic zero.  Let `B = ℤ[t_1, …, t_d]` and let `L` be its fraction field.
 
 * `padicValuation d hp : Valuation L ℤᵐ⁰` extends `G ↦ exp (-m)`, where `m` is the multiplicity of

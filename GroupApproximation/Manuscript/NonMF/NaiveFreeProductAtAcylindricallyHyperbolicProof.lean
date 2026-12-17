@@ -16,7 +16,7 @@ Hull's Cayley graph without a Gromov boundary:
 ## Manuscript status
 
 The geometric half of *"Dahmani, Guirardel, and Osin give simplicity and
-uniqueness of the trace"* (tex line 1728); with the analytic half it closes the
+uniqueness of the trace"*; with the analytic half it closes the
 simplicity and unique-trace clauses of `cor:regular-nonmf-algebra`.
 -/
 

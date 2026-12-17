@@ -5,8 +5,7 @@ import Mathlib.Logic.Denumerable
 /-!
 # The printed `GL_fs(V^n)` and its identification with `⋃_N SL_N(F_2)`
 
-`non_mf_groups_exist.tex`, the remark after `prop:torsion-defect-ring`
-(tex lines 1131--1145):
+`non_mf_groups_exist.tex`, the remark after `prop:torsion-defect-ring`:
 
 > Let `GL_fs(V^n)` be the group of automorphisms `g` of `V^n` such that `g - I`
 > has finite matrix support in this basis … `≅ ⋃_N SL_N(F_2)`.

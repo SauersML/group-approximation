@@ -7,7 +7,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # The Kazhdan projection `e_L ∈ C*_max(L)`
 
-`non_mf_groups_exist.tex`, Section 2 (tex lines 451-454 at 73c867c5b):
+`non_mf_groups_exist.tex`, Section 2:
 
 > For a group `L` with property (T), the Kazhdan projection is the central
 > projection `e_L ∈ C*_max(L)` whose image in every unitary representation of
@@ -62,7 +62,7 @@ theorem kazhdanProjection_central {L : Type u} [Group L] (KD : KazhdanData L)
         using hgen g
   exact congrArg (fun F : MaximalGroupCStar L →L[ℂ] MaximalGroupCStar L ↦ F x) hext
 
-/-- **The printed sentence (tex lines 451-454), every clause.**  For every group
+/-- **The printed sentence, every clause.**  For every group
 `L` with property (T) there is a central star projection `e_L ∈ C*_max(L)` such
 that, for every unitary representation `ρ` of `L` on a Hilbert space `E` and the
 induced `⋆`-homomorphism `f : C*_max(L) → B(E)`, `f(e_L)` is a star projection

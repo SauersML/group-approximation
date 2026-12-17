@@ -6,8 +6,8 @@ import GroupApproximation.Meta.AxiomGuard
 # The kept sub-walk core with pinch segments allowed
 
 Osin, arXiv:math/0411039v3, §9, proof of Lemma 9.7(b): the subdiagram `Γ_1` with
-`∂Γ_1 = s_1 t_1 s_2 t_2`.  Infrastructure for `thm:hull` in `non_mf_groups_exist.tex` (around
-line 2121); certifies no printed sentence on its own.
+`∂Γ_1 = s_1 t_1 s_2 t_2`.  Infrastructure for `thm:hull` in `non_mf_groups_exist.tex`; certifies no
+printed sentence on its own.
 
 **NOT PROVED UNCONDITIONALLY.**  `GL03DKept.gl03dKept_KeptSubwalkCoreStatement` is not proved
 here.  What stays open is planar content, not list combinatorics.  One must pick the kept walk

@@ -8,7 +8,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # The Clifford witness `W` is sofic
 
-`non_mf_groups_exist.tex`, proof of `prop:clifford-locally-rf`, lines 2047--2053:
+`non_mf_groups_exist.tex`, proof of `prop:clifford-locally-rf`:
 
 > Therefore every finitely generated subgroup of $W_0$ is residually finite,
 > hence sofic.  The group $W_0$ is their directed union, and

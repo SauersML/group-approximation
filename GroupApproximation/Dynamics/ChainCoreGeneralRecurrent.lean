@@ -6,7 +6,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # The general core is the chain-recurrent set
 
-`non_mf_groups_exist.tex`, proof of Lemma `lem:chain-core-models` (tex lines 1447–1454):
+`non_mf_groups_exist.tex`, proof of Lemma `lem:chain-core-models`:
 
 > Chain recurrence passes to factors, so $Y\subseteq Y_*$.  Conversely, if $x\in Y_*$, choose
 > $\mathcal P_m$ with mesh below $\varepsilon$.  A sufficiently accurate closed chain at $\pi_m(x)$ makes

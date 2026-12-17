@@ -5,7 +5,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # The paragraph after `thm:hull`, at every acylindrically hyperbolic group
 
-`non_mf_groups_exist.tex`, lines 1644–1648:
+`non_mf_groups_exist.tex`:
 
 > Hull's proof treats `m = 1` by passing to `G/⟨⟨r⟩⟩_G` for one element `r` and
 > the general case by induction on `m`, using his clause (d), that `φ(N)` is

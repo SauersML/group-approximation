@@ -5,7 +5,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # Functoriality of permutational wreath products
 
-Manuscript `non_mf_group_notes.tex`, `cor:notes-a5-relation` (tex lines 2052--2073).  The
+Manuscript `non_mf_group_notes.tex`, `cor:notes-a5-relation`.  The
 printed group `W_{A₅} = A₅^(X) ⋊ G_*` lives over `X = G_*/Γ_*`, while the repository proves its
 properties for the wreath product over the coset space of the isomorphic vertical group.  To
 move the corollary across, one needs that an isomorphism of acting groups together with an

@@ -5,8 +5,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # Property `P_naive` and Powers' averaging at acylindrically hyperbolic groups
 
-`non_mf_groups_exist.tex`, proof of `cor:regular-nonmf-algebra`, tex lines
-1725-1730:
+`non_mf_groups_exist.tex`, proof of `cor:regular-nonmf-algebra`:
 
 > The group $Q$ is countable, torsion-free, and acylindrically
 > hyperbolic, so it contains a non-degenerate hyperbolically embedded

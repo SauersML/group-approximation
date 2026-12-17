@@ -9,7 +9,7 @@ import GroupApproximation.Meta.AxiomGuard
 # The normal closure of `d` in `EL₄(𝒞)` is everything
 
 `non_mf_groups_exist.tex`, proof of Theorem `thm:full-defect-ring`, *The universal
-group*, lines 957--976:
+group*:
 
 > By Lemma~\ref{lem:ring-compression-cell} there are $u,c\in G$ with
 > $uLu^{-1}\le L$, $c\in C_G(L)$, and

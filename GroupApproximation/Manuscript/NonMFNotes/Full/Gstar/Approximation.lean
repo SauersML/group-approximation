@@ -7,7 +7,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # `G_*` is residually finite and MF
 
-Manuscript `non_mf_group_notes.tex`, `cor:notes-a5-relation` (tex lines 2052--2073):
+Manuscript `non_mf_group_notes.tex`, `cor:notes-a5-relation`:
 
 > the quotient `W_{A5}/⟨⟨r⟩⟩ ≅ G_*` is residually finite and MF.
 

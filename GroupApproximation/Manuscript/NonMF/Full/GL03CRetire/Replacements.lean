@@ -7,7 +7,7 @@ import GroupApproximation.Meta.AxiomGuard
 # GL03C retirement, part 2: conditional replacements for the `GL03C/Endpoint` theorems
 
 Osin, arXiv:math/0411039v3, §9, proof of Lemma 9.7(b).  Infrastructure for `thm:hull` in
-`non_mf_groups_exist.tex` (around line 2121); certifies no printed sentence on its own.
+`non_mf_groups_exist.tex`; certifies no printed sentence on its own.
 
 `Full/GL03C/Endpoint.lean` declares four unconditional theorems, all from the FALSE
 `RoseFilterWalkStatement` (`Full.GL03C.glFix01_not_roseFilterWalk`).  Each is replaced here by a

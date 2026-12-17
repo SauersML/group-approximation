@@ -5,8 +5,8 @@ import GroupApproximation.Meta.AxiomGuard
 # The kept sub-walk statement with its generic part removed
 
 Osin, arXiv:math/0411039v3, §9, proof of Lemma 9.7(b): the subdiagram `Γ_1` with
-`∂Γ_1 = s_1 t_1 s_2 t_2`.  Infrastructure for `thm:hull` in `non_mf_groups_exist.tex` (around
-line 2121); certifies no printed sentence on its own.
+`∂Γ_1 = s_1 t_1 s_2 t_2`.  Infrastructure for `thm:hull` in `non_mf_groups_exist.tex`; certifies no
+printed sentence on its own.
 
 **Residual, stated loudly.**  `Full.GL03D.KeptSubwalkStatement` is not proved here.  It is not
 list combinatorics: it asks for a sub-walk of the pocket boundary whose side (a Jordan region of

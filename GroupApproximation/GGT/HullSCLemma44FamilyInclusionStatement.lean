@@ -13,9 +13,9 @@ image of the former.
 Specializing inclusion to equality recovers the earlier family statement, so
 all existing selected-family consumers remain consequences.
 
-The manuscript context is `non_mf_groups_exist.tex` lines 1111--1129: the
-generating set is Hull's (lines 1114--1115), and the printed theorem
-(lines 1122--1129) is stated for one acylindrically hyperbolic group and one
+The manuscript context is `non_mf_groups_exist.tex`: the
+generating set is Hull's, and the printed theorem
+is stated for one acylindrically hyperbolic group and one
 suitable subgroup, with no peripheral family and no hyperbolic embeddedness.
 The two labelled families here belong to the relatively hyperbolic refinement
 used by Osin's Theorem 2.4; the source lemma is Hull's Lemma 4.4, whose
@@ -37,9 +37,9 @@ universe u w
 /-- **Hull Lemma 4.4 with an arbitrary preserved family whose alphabet is
 contained in the filling alphabet.**
 
-Manuscript: `non_mf_groups_exist.tex` lines 1122--1129 for the printed
-theorem, lines 1114--1115 for the alphabet and lines 1147--1149 for the
-selected witnesses.
+Manuscript: `non_mf_groups_exist.tex`, `thm:hull` for the printed
+theorem, the choice of the generating set before it for the alphabet, and the proof of
+`lem:saturation` for the selected witnesses.
 
 Its fourth conjunct asserts a joint hyperbolically embedded family in the
 quotient, while no hypothesis relates `selected` to `original` in the source.
@@ -128,8 +128,8 @@ with an ambient hyperbolically embedded family is Dahmani--Guirardel--Osin
 Proposition 4.35, recorded as unavailable in `RelHypOsin24CombinedFamily`.
 
 Nothing in the manuscript supplies it either: the printed theorem
-(`non_mf_groups_exist.tex` lines 1122--1129) has no peripheral family, and the
-selection sentence (lines 1147--1149) cites Hull's Corollary 5.7 and Lemma 5.8
+(`non_mf_groups_exist.tex`) has no peripheral family, and the
+selection sentence cites Hull's Corollary 5.7 and Lemma 5.8
 for two suitable witnesses only. -/
 def JointAuxiliaryPeripheralEmbedding : Prop :=
   ∀ {G : Type u} [Group G] {A : HullGeneratingSet G} {N : Subgroup G}

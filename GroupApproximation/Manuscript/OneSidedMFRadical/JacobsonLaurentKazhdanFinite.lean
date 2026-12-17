@@ -8,8 +8,7 @@ import GroupApproximation.Algebra.LaurentBinaryHaagerup
 /-!
 # Kazhdan subgroups of `GL_2(F_2[z, z^{-1}])` are finite
 
-`non_mf_groups_exist.tex`, the remark after `prop:torsion-defect-ring`
-(tex lines 1146--1151):
+`non_mf_groups_exist.tex`, the remark after `prop:torsion-defect-ring`:
 
 > Every countable subgroup of `GL_2` over a field has the Haagerup property, and the
 > kernel of `GL_2(J) → GL_2(F_2[z,z^{-1}])` is locally finite, so a Kazhdan subgroup

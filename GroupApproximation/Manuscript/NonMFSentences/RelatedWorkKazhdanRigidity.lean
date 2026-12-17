@@ -7,8 +7,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # Related work: where the rigidity of the compression criterion comes from
 
-`non_mf_groups_exist.tex`, subsection *Related work* (tex lines 343–349 at
-origin/main 68481e4d7), sentence `523f02126056`:
+`non_mf_groups_exist.tex`, subsection *Related work*, sentence `523f02126056`:
 
 > Here the rigidity comes from the Kazhdan projection of `L` in a norm matrix
 > corona, which commutes with the compressor because the corona is stably

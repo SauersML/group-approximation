@@ -7,7 +7,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # The Hilbert--Schmidt null elements form a normal subgroup: the printed displays
 
-`non_mf_groups_exist.tex`, Section 2 (tex lines 404-412 at 73c867c5b):
+`non_mf_groups_exist.tex`, Section 2:
 
 > The elements `g` with `‖V_n(g) − 1‖₂ → 0` form a normal subgroup of `G`,
 > because `‖a‖₂ ≤ ‖a‖`, the Hilbert--Schmidt norm is invariant under adjoints
@@ -321,7 +321,7 @@ theorem mem_printedHSNullSubgroup_iff_mem_hsKernel {G : Type} [Group G]
     g ∈ printedHSNullSubgroup B ↔ g ∈ OneSidedMFRadical.hsKernel B :=
   (OneSidedMFRadical.isHSNull_iff_tendsto B g).symm
 
-/-- **The printed sentence (tex lines 404-412), every clause.** -/
+/-- **The printed sentence, every clause.** -/
 def PrintedHSNullNormalSubgroupRoute : Prop :=
   ∀ (G : Type) [Group G] (B : OpAlmostRepresentation G),
     (∀ (n : ℕ) (A : Matrix (B.model n) (B.model n) ℂ), hsNorm (B.model n) A ≤ ‖A‖) ∧

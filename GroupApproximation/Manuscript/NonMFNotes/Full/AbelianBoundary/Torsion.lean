@@ -11,8 +11,8 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # The abelian boundary: torsion lamps are not MF
 
-Manuscript `non_mf_group_notes.tex`, `thm:notes-abelian-boundary` (tex lines 2076--2160),
-first paragraph of the proof (tex lines 2088--2096):
+Manuscript `non_mf_group_notes.tex`, `thm:notes-abelian-boundary`,
+first paragraph of the proof:
 
 > If `A` has nontrivial torsion, a finite-order one-site lamp has zero-dimensional spectrum in
 > every corona representation.  Theorem `thm:notes-spectral-motion` identifies its image with
@@ -45,7 +45,7 @@ open scoped commutatorElement
 
 noncomputable section
 
-/-- **`A^{(X)} ⋊ G_*`** (tex line 2080): finitely supported `A`-configurations over
+/-- **`A^{(X)} ⋊ G_*`**: finitely supported `A`-configurations over
 `X = G_*/Γ_*`, translated by `G_*`. -/
 abbrev AbelianLamp (A : Type) [AddCommGroup A] : Type :=
   Wreath (Multiplicative A) Gstar GstarCosets
@@ -116,7 +116,7 @@ def stableLamp (a : A) : AbelianLamp A :=
 variable {A}
 
 /-- **A finite-order one-site lamp is a torsion compression witness** for the copy of `Γ_*`
-and the stable letter (tex lines 2088--2090): it has finite order, the compressed copy fixes
+and the stable letter: it has finite order, the compressed copy fixes
 its site, and its `Γ_*`-conjugates are lamps, hence commute. -/
 theorem stableLamp_isTorsionCompressionWitness {a : A} {m : ℕ} (hm : 0 < m)
     (hma : m • a = 0) :
@@ -140,7 +140,7 @@ theorem stableLamp_isTorsionCompressionWitness {a : A} {m : ℕ} (hm : 0 < m)
     exact WreathWitness.commute_conj_siteLamp (ofGamma g₁) (ofGamma g₂) stableSite
       (Multiplicative.ofAdd a)
 
-/-- **The defect is nonidentity** (tex lines 2094--2096): if `γ t Γ_* ≠ t Γ_*` and `a ≠ 0`,
+/-- **The defect is nonidentity**: if `γ t Γ_* ≠ t Γ_*` and `a ≠ 0`,
 then `⁅γ, a_{t Γ_*}⁆ = a_{γ t Γ_*} a_{t Γ_*}⁻¹ ≠ 1`. -/
 theorem commutator_stableLamp_ne_one {a : A} (ha : a ≠ 0) {γ₀ : GammaStar}
     (hγ₀ : ofGamma γ₀ • stableSite ≠ stableSite) :

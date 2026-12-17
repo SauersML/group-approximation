@@ -8,7 +8,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # Introduction: every MF homomorphism of `W` kills `ε`
 
-`non_mf_groups_exist.tex`, tex line 134, census key `9930600167a4`:
+`non_mf_groups_exist.tex`, census key `9930600167a4`:
 
 > Every homomorphism from $W$ to an MF group kills $\varepsilon$
 > (Section~\ref{sec:amenable-nonqd}).
@@ -35,8 +35,8 @@ module applies it at the literal instance and proves each hypothesis there.
   (T) transfers along it by `HasKazhdanPropertyT.of_mulEquiv`.
 * `Γ` is countable, through the same equivalence.
 
-The printed "MF group" is the Introduction's definition for countable groups (tex lines 86–99,
-`IsCDEOperatorMF`).  The named proposition states the sentence for those targets, and also for
+The printed "MF group" is the Introduction's definition for countable groups (`IsCDEOperatorMF`).
+The named proposition states the sentence for those targets, and also for
 every operator-MF group, countable or not.
 -/
 
@@ -173,9 +173,9 @@ theorem gamma_hasKazhdanPropertyT : HasKazhdanPropertyT.{0, 0} AffineSL3Doubling
 theorem gamma_countable : Countable AffineSL3Doubling.Gamma :=
   gammaEquiv.injective.countable
 
-/-! ## tex line 134, `9930600167a4`: MF homomorphisms of `W` kill `ε` -/
+/-! ## `9930600167a4`: MF homomorphisms of `W` kill `ε` -/
 
-/-- **Printed sentence** (tex line 134, census key `9930600167a4`).
+/-- **Printed sentence** (census key `9930600167a4`).
 
 > Every homomorphism from $W$ to an MF group kills $\varepsilon$
 > (Section~\ref{sec:amenable-nonqd}).
@@ -183,7 +183,7 @@ theorem gamma_countable : Countable AffineSL3Doubling.Gamma :=
 `W = PrintedW = Cl(X) ⋊ V` and `ε = inl (sign X)`, literally as in
 `IntroConventionSentences.manuscriptSentence_cliffordWitnessGroup`.  The first clause covers
 every operator-MF target group.  The second covers countable targets that are MF in the printed
-sense of the Introduction (tex lines 86–99, `IsCDEOperatorMF`). -/
+sense of the Introduction (`IsCDEOperatorMF`). -/
 def PrintedWitnessMFHomKillsSign : Prop :=
   (∀ (M : Type v) [Group M], IsOperatorMF M →
     ∀ f : PrintedW →* M, f (SemidirectProduct.inl (CliffordLamp.sign PrintedX)) = 1) ∧

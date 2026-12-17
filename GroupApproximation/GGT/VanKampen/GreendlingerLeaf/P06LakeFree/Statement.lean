@@ -19,7 +19,7 @@ Lane gl-p06-07 of `carto-gl-p06`.  Osin, arXiv:math/0411039v3, §9, proof of Lem
 are a cell pocket face set `K` (`∂K = s_1 t̄_1 s_2 t̄_2`) with `i ≠ j`, letter labels, relator words
 longer than one letter, a noncrossing boundary cycle, lake freeness
 (`P06LakeFree.CellPocketLakeFree`, lane gl-p06-05) and a relator cell in `K.faces`.  Its conclusion
-is copied verbatim from `InnerPocketEnclosedTwoArcStatement` (lines 74–81): an enclosed face set
+is copied verbatim from `InnerPocketEnclosedTwoArcStatement`: an enclosed face set
 turning to its successors, holding a relator cell, whose inverse outside walk reads
 `s_1' Ā_1 s_2' Ā_2` with cells outside, `|s_1'|, |s_2'| ≤ ε` and `A_1` empty or `A_2` nonempty.
 

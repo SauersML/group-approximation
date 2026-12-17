@@ -4,7 +4,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # Coefficient maps of skew monoid algebras
 
-`non_mf_groups_exist.tex`, line 1437 (proof of `lem:chain-core-models`, general `X`):
+`non_mf_groups_exist.tex` (proof of `lem:chain-core-models`, general `X`):
 "Coefficient pullback gives injective unital maps of crossed products, and every locally
 constant function is constant on a sufficiently fine partition."
 

@@ -4,7 +4,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # The embedded Lemma 5.1 bridge, at every universe
 
-Manuscript `non_mf_groups_exist.tex`, line 2121,
+Manuscript `non_mf_groups_exist.tex`,
 `\begin{theorem}[Hull's small cancellation theorem]\label{thm:hull}` (citing Hull, Theorem 7.1):
 "Then there is a surjective homomorphism $\varphi\colon G\to Q$ such that $Q$ is acylindrically
 hyperbolic, ...".

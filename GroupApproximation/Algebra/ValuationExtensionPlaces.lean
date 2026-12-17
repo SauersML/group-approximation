@@ -14,7 +14,7 @@ import GroupApproximation.Meta.AxiomGuard
 # The places of a finite separable extension over a discrete place
 
 A step toward "every countable subgroup of `GL_2` over a field has the Haagerup property"
-(`non_mf_groups_exist.tex`, the remark after `prop:torsion-defect-ring`, tex lines 1146--1147).
+(`non_mf_groups_exist.tex`, the remark after `prop:torsion-defect-ring`).
 
 Let `w : L → ℤᵐ⁰` be a valuation with a uniformizer (`w π = exp (-1)`) and `K / L` a finite
 separable extension.  The valuation ring `O` of `w` is a principal ideal domain, so its integral

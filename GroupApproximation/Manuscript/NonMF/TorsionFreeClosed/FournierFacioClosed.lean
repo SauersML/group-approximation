@@ -5,7 +5,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # Fournier-Facio's `G₀` as Hull's Corollary 7.4 quotient, over the open Greendlinger residuals
 
-`non_mf_groups_exist.tex`, lines 2160–2170:
+`non_mf_groups_exist.tex`:
 
 > Fournier-Facio constructs a finitely presented torsion-free group `G₀` with property (T), a
 > subgroup `Γ ≤ G₀` with property (T), an element `t ∈ G₀` with `tΓt⁻¹ ≤ Γ`, and a subgroup
@@ -50,7 +50,7 @@ namespace Manuscript
 namespace NonMF
 namespace TorsionFreeClosed
 
-/-- **Hull's Corollary 7.4, in the form the Fournier-Facio paragraph uses** (lines 2165–2169), over
+/-- **Hull's Corollary 7.4, in the form the Fournier-Facio paragraph uses**, over
 the two open Greendlinger residuals. -/
 theorem manuscriptSentence_hullCommonQuotient_of_residuals
     (hoff : GGT.VanKampen.GreendlingerLeaf.P07InnerPocket.PocketFourPieceOffStatement.{0, 0, 0})
@@ -61,7 +61,7 @@ theorem manuscriptSentence_hullCommonQuotient_of_residuals
     (GGT.VanKampen.GreendlingerLeaf.relativeGreendlingerQuasiGeodesicLeastArea_of_residuals
       hoff hjunction)
 
-/-- **The small cancellation quotient of the Fournier-Facio construction** (lines 2160–2169), over
+/-- **The small cancellation quotient of the Fournier-Facio construction**, over
 the two open Greendlinger residuals. -/
 theorem manuscriptSentence_fournierFacioQuotient_of_residuals
     (hoff : GGT.VanKampen.GreendlingerLeaf.P07InnerPocket.PocketFourPieceOffStatement.{0, 0, 0})
@@ -72,7 +72,7 @@ theorem manuscriptSentence_fournierFacioQuotient_of_residuals
     (GGT.VanKampen.GreendlingerLeaf.relativeGreendlingerQuasiGeodesicLeastArea_of_residuals
       hoff hjunction)
 
-/-- **The Fournier-Facio paragraph, as printed** (lines 2160–2165), over the two open Greendlinger
+/-- **The Fournier-Facio paragraph, as printed**, over the two open Greendlinger
 residuals. -/
 theorem manuscriptSentence_fournierFacioParagraph_of_residuals
     (hoff : GGT.VanKampen.GreendlingerLeaf.P07InnerPocket.PocketFourPieceOffStatement.{0, 0, 0})
@@ -83,7 +83,7 @@ theorem manuscriptSentence_fournierFacioParagraph_of_residuals
     (GGT.VanKampen.GreendlingerLeaf.relativeGreendlingerQuasiGeodesicLeastArea_of_residuals
       hoff hjunction)
 
-/-- **The configuration of the Fournier-Facio paragraph** (lines 2160–2170): `G₀` taken as an
+/-- **The configuration of the Fournier-Facio paragraph**: `G₀` taken as an
 acylindrically hyperbolic common quotient, over the two open Greendlinger residuals. -/
 theorem theoremC_configuration_of_residuals
     (hoff : GGT.VanKampen.GreendlingerLeaf.P07InnerPocket.PocketFourPieceOffStatement.{0, 0, 0})

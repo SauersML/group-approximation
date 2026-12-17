@@ -5,7 +5,7 @@ import GroupApproximation.Manuscript.NonMFNotes.Full.TWWUCT.ProperCrossedProduct
 # The local algebras `B_L` of a slice and their finite-group actions
 
 Lane TWWUCT-E5 (WO-TWWUCT-E-5), manuscript label `thm:fixed-radical-membership` (UCT input,
-`non_mf_group_notes.tex` L1370--1378).  In the Higson--Kasparov/Tu proof that `A(H) ⋊_r G` lies in
+`non_mf_group_notes.tex`).  In the Higson--Kasparov/Tu proof that `A(H) ⋊_r G` lies in
 the bootstrap class (Tu, K-Theory 17 (1999), §10; Higson--Kasparov, Invent. Math. 144 (2001), §9),
 the exhaustion is broken into local pieces.  Fix a slice `U` at a point `z` with finite stabiliser
 `F = stab z`, and a locally closed `F`-invariant set `L ⊆ U`.  The local piece is the restriction

@@ -7,7 +7,7 @@ import GroupApproximation.Meta.AxiomGuard
 # Hull, Lemma 5.10
 
 M. Hull, *Small cancellation in acylindrically hyperbolic groups*, arXiv:1308.4345, §5.
-`non_mf_groups_exist.tex` cites Hull's Corollary 7.4 (tex line 1682), whose proof begins with
+`non_mf_groups_exist.tex` cites Hull's Corollary 7.4, whose proof begins with
 this lemma.
 
 > **Lemma 5.10.** Let `G ∈ AH`. Then `G/K(G) ∈ AH₀`.

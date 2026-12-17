@@ -10,13 +10,13 @@ import Mathlib.Data.Finsupp.Encodable
 # The binary Laurent ring `F_2[z, z^{-1}]` and its linear groups
 
 The paragraph of `non_mf_groups_exist.tex` following
-`prop:torsion-defect-ring` (lines 1108--1137) computes the MF radical of
+`prop:torsion-defect-ring` computes the MF radical of
 `EL_n(J)` for the Toeplitz--Jacobson algebra `J = F_2<s,t | ts = 1>`.  One
 clause of that computation is entirely about the quotient ring and does not
 mention `J` at all:
 
 > "the quotient `EL_n(F_2[z,z^{-1}])` is residually finite, so MF"
-> (`non_mf_groups_exist.tex` lines 1120--1121)
+> (`non_mf_groups_exist.tex`)
 
 This file proves exactly that clause, for the literal ring
 `F_2[z,z^{-1}] = LaurentPolynomial (ZMod 2)` and at every rank `n`.
@@ -130,7 +130,7 @@ theorem isOperatorMF_binaryLaurentGL (n : ℕ) :
   isOperatorMF_of_residuallyFinite
 
 /-- **The printed clause.**  `EL_n(F_2[z,z^{-1}])` is residually finite, so
-MF (`non_mf_groups_exist.tex` lines 1120--1121, in the paragraph after
+MF (`non_mf_groups_exist.tex`, in the paragraph after
 `prop:torsion-defect-ring`). -/
 theorem manuscriptSentence_laurentElementaryResiduallyFiniteMF :
     ∀ n : ℕ,

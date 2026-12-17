@@ -5,7 +5,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # Residual finiteness of the finite windows `C_Y ⋊ Γ_n`
 
-`non_mf_groups_exist.tex`, proof of `prop:clifford-locally-rf`, lines 2041--2047:
+`non_mf_groups_exist.tex`, proof of `prop:clifford-locally-rf`:
 
 > This semidirect product is residually finite.  Indeed, an element with
 > nontrivial $\Gamma_n$-component survives in a finite quotient of

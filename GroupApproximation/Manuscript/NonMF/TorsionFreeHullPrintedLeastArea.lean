@@ -7,13 +7,13 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # `thm:hull` as printed, over the least-area leaves
 
-`thm:hull` (tex lines 1636–1642) at every acylindrically hyperbolic group, with no
+`thm:hull` at every acylindrically hyperbolic group, with no
 torsion hypothesis, from the two leaves of the Hull chain: the least-area
 Greendlinger waist and the embedded bridge.  It is given both at Hull's
 Cayley-graph notion (`PrintedHullSmallCancellationCurrent`) and at Osin's notion,
 which the manuscript uses (`TorsionFreeOsinNotion.PrintedHullSmallCancellationOsin`).
 
-The paragraph after the theorem (tex lines 1644–1648) over the same leaves
+The paragraph after the theorem over the same leaves
 completes `TorsionFreeHullParagraphGeneral`, in that namespace.
 -/
 

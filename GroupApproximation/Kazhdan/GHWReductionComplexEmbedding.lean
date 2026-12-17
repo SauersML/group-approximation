@@ -24,7 +24,7 @@ The proof: `ℚ(t)` and `ℚ(z)` are both the fraction field of `ℚ[X₁, …, 
 
 ## Manuscript status
 
-Infrastructure for the Toeplitz--Jacobson remark (tex line 1146, "every countable subgroup of
+Infrastructure for the Toeplitz--Jacobson remark ("every countable subgroup of
 `GL_2` over a field has the Haagerup property [GHW, Theorem 4]"); certifies no printed sentence
 on its own.
 -/

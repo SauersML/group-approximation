@@ -5,7 +5,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # The colimit of `k^×` along `d`-th powers, and its `(d-1)`-st power quotient
 
-`non_mf_groups_exist.tex`, `cor:leavitt-mf-quotient` (tex line 1249):
+`non_mf_groups_exist.tex`, `cor:leavitt-mf-quotient`:
 
 > `H/EL_d(R) ≅ K₁(R) ≅ k^×/(k^×)^{d-1}`
 

@@ -9,13 +9,13 @@ import GroupApproximation.Meta.AxiomGuard
 
 `non_mf_groups_exist.tex`, subsection "Corona homomorphisms".
 
-Proof of Lemma `prop:mf-residual-calculus`, lines 377--379:
+Proof of Lemma `prop:mf-residual-calculus`:
 
 > The image of a corona homomorphism is a countable MF group.  Conversely,
 > compose a homomorphism to an MF group with a corona embedding of its image;
 > the resulting corona homomorphism has the same kernel.
 
-Lines 384--386:
+Further on:
 
 > For countable $G$ the quotient
 > $G/\operatorname{Rad}_{\mathrm{MF}}(G)$ is again MF, and hence the largest

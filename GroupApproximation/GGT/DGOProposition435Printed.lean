@@ -11,7 +11,7 @@ keeping the original family beside the auxiliary closures -- is *not* the
 printed one.  The printed direction is the one the *other* half of Lemma 4.4
 needs, and this file states it.
 
-Dahmani--Guirardel--Osin, Proposition 4.35 (`\label{transitive}` at `HE.tex:976`
+Dahmani--Guirardel--Osin, Proposition 4.35 (their label `transitive`, at `HE.tex:976`
 of arXiv `1111.7048`), transcribed:
 
 > Let `G` be a group, `{H_λ}_{λ∈Λ}` a **finite** collection of subgroups of

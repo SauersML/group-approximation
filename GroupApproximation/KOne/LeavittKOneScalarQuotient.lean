@@ -7,7 +7,7 @@ import GroupApproximation.Meta.AxiomGuard
 # The printed answer group `k^×/(k^×)^{d-1}`, and its two printed evaluations
 
 `non_mf_groups_exist.tex`, the two sentences that follow
-`cor:leavitt-mf-quotient` (tex lines 1320--1322):
+`cor:leavitt-mf-quotient`:
 
 > For `d=2` the quotient is trivial for every countable field `k`, so every
 > homomorphism from `L_k(1,2)^×` to an MF group is trivial.
@@ -140,7 +140,7 @@ end FiniteField
 
 /-! ### The printed sentences -/
 
-/-- **Printed sentence, tex line 1322.**
+/-- **Printed sentence.**
 
 > For `k=𝔽_q` the quotient is cyclic of order `gcd(q-1,d-1)`.
 
@@ -161,7 +161,7 @@ theorem manuscriptSentence_leavittScalarQuotientFiniteField :
   exact ⟨isCyclic_quotient_powMonoidHom_range kˣ (d - 1),
     card_units_quotient_pow k (d - 1)⟩
 
-/-- **Printed sentence, tex line 1320, arithmetic clause.**
+/-- **Printed sentence, arithmetic clause.**
 
 > For `d=2` the quotient is trivial for every countable field `k`.
 

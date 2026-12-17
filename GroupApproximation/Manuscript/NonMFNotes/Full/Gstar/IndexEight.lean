@@ -4,8 +4,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # `[Γ_* : tΓ_*t⁻¹] = 8`
 
-Manuscript `non_mf_group_notes.tex`, proof of `thm:notes-abelian-boundary`
-(tex lines 2088--2096):
+Manuscript `non_mf_group_notes.tex`, proof of `thm:notes-abelian-boundary`:
 
 > choose `γ ∈ Γ_*` such that `γ t Γ_* ≠ t Γ_*`; such an element exists because
 > `[Γ_* : t Γ_* t⁻¹] = 8`.
@@ -40,13 +39,13 @@ theorem conjBase_le : conjBase ≤ ofGamma.range := by
   rw [conjBase_eq]
   exact Subgroup.map_le_range ofGamma _
 
-/-- **`[Γ_* : t Γ_* t⁻¹] = 8`** (tex line 2094). -/
+/-- **`[Γ_* : t Γ_* t⁻¹] = 8`**. -/
 theorem index_eight : conjBase.relIndex ofGamma.range = 8 := by
   rw [conjBase_eq, MonoidHom.range_eq_map ofGamma,
     Subgroup.relIndex_map_map_of_injective _ _ ofGamma_injective, Subgroup.relIndex_top_right]
   exact AffineSL3Doubling.alpha_range_index
 
-/-- **Printed consequence (tex lines 2092--2094).**  There is `γ ∈ Γ_*` with
+/-- **Printed consequence.**  There is `γ ∈ Γ_*` with
 `γ t Γ_* ≠ t Γ_*` in `X = G_*/Γ_*`; one may take the translation `γ = (e₁, 1)`. -/
 theorem exists_translate_ne :
     ∃ γ : GammaStar, (QuotientGroup.mk (ofGamma γ * stableLetter) : GstarCosets) ≠

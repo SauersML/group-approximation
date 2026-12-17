@@ -7,8 +7,8 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # The joint torsion-free endpoint at the limit-set notion, over the Greendlinger waist
 
-`non_mf_groups_exist.tex`, `thm:torsion-free` (tex line 297) and
-`cor:regular-nonmf-algebra` (tex line 2204), for the same `Q`, at the limit-set notion
+`non_mf_groups_exist.tex`, `thm:torsion-free` and
+`cor:regular-nonmf-algebra`, for the same `Q`, at the limit-set notion
 `GGT.SequentialBoundary.IsAcylindricallyHyperbolicLimitSet`
 (`TorsionFreeJointNotions.PrintedTorsionFreeTheoremWithRegularAlgebraLimitSet`).
 
@@ -56,7 +56,7 @@ theorem printedTorsionFreeTheoremWithRegularAlgebraLimitSet_of_printedLimitSet
 #audit_axioms GroupApproximation.Manuscript.NonMF.TorsionFreeJointNotions.printedTorsionFreeTheoremWithRegularAlgebraLimitSet_of_printedLimitSet
 
 /-- **`thm:torsion-free` with `cor:regular-nonmf-algebra` for the same `Q`, at the
-limit-set notion, over the least-area Greendlinger waist** (tex lines 297 and 2204). -/
+limit-set notion, over the least-area Greendlinger waist**. -/
 theorem printedTorsionFreeTheoremWithRegularAlgebraLimitSet_of_greendlinger
     (hgreendlinger :
       GGT.VanKampen.RelativeGreendlingerQuasiGeodesicLeastAreaStatement.{0, 0, 0}) :

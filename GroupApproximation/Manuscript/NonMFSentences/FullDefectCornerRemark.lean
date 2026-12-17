@@ -8,7 +8,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # The remark after `thm:full-defect-ring`: the non-MF conclusion passes up from corners
 
-`non_mf_groups_exist.tex`, tex lines 1008-1014 at origin/main `73c867c5b`:
+`non_mf_groups_exist.tex`:
 
 > The non-MF conclusion passes up from corners: if a nonzero idempotent `p ∈ R`
 > is such that the ring `pRp`, with unit `p`, satisfies the hypothesis, then

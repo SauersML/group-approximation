@@ -5,7 +5,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # The group of [OAI] and Fournier-Facio's configuration (Related work)
 
-`non_mf_groups_exist.tex`, section *Related work*, **lines 349--351**
+`non_mf_groups_exist.tex`, section *Related work*
 (census row `b89e90ea6607`):
 
 > The group H is the group of [OAI], and Theorem thm:torsion-free reuses
@@ -14,7 +14,7 @@ import GroupApproximation.Meta.AxiomGuard
 The sentence credits two sources.  What it identifies can be stated, and is
 stated here; the credit itself stays attribution.
 
-* **The group of [OAI].**  Lines 146--154 of the manuscript describe the group
+* **The group of [OAI].**  The introduction of the manuscript describes the group
   used in [OAI, Chapter 3] as the unit group `L_{𝔽₂}(1,2)^×` of the binary
   Leavitt algebra.  In the corpus the headline group is
   `OneSidedMFRadical.RankFourEndpoint.H = EL₄(L_{𝔽₂}(1,2))`, and

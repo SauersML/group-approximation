@@ -6,12 +6,13 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # Hyde–Lodha Lemma 4.6: the dynamics
 
-Hyde–Lodha, Lemma 4.6 (tex 867–869, `\label{FPlem3}`): "For all `Γ` satisfying `Q_n ≤ Γ ≤ Γ_n` and
+Hyde–Lodha, Lemma 4.6 (tex 867–869, their label `FPlem3`): "For all `Γ` satisfying `Q_n ≤ Γ ≤ Γ_n`
+and
 `I = [a, b] ⊂ ℝ` with `|I| ≤ 1`, `Υ_Γ(I)` is of type `F_∞`."  This module proves the dynamical input
 of its proof, `LemmaFourSixDynamicsStatement` (`QTwoLemmaFourSixStatements`), for `Q₂ ≤ Γ₂` in the
 unit frame `0 < a < b < 1` with grid endpoints.
 
-* tex 874: "Using Lemma \ref{FPlem1}, we find `f ∈ Υ_{Q_n}(I)` such that `a·f_+', b·f_-' > 1`."
+* tex 874: "Using Lemma [`FPlem1`], we find `f ∈ Υ_{Q_n}(I)` such that `a·f_+', b·f_-' > 1`."
 * tex 877–878: "Moreover, there exists a closed interval `J ⊂ (0,1) ∩ (a,b)` with endpoints in
   `ℤ[1/η_n]` so that `J·f ⊂ J` and `⋃_{n ∈ ℕ} J·f^{-n} = (a,b)`."
 * tex 888–889: "Let `J_0 = J·f`. We choose `s_i ∈ Υ_{F_{η_n}'}(J) ≤ Υ_Γ(I)` such that
@@ -153,7 +154,7 @@ theorem disjoint_pow_image {t : Equiv.Perm ℚ} {e₁ e₂ c d : ℚ} (ht : t �
 /-! ## The endpoint -/
 
 /-- **Hyde–Lodha Lemma 4.6, the dynamics** (tex 874, 877–878 and 888–889, in the proof of
-`\label{FPlem3}`), for `Q₂ ≤ Γ₂` in the unit frame with grid endpoints. -/
+their `FPlem3`), for `Q₂ ≤ Γ₂` in the unit frame with grid endpoints. -/
 theorem lemmaFourSixDynamics : LemmaFourSixDynamicsStatement := by
   intro a b ha hb h0a hab hb1
   obtain ⟨f, hf, ε, hgl, hgr⟩ := exists_upsilon_qTwo_germs ha hb h0a hab hb1

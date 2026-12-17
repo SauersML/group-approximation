@@ -7,7 +7,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # Equivalent dominated projections in a finite algebra are equal
 
-`non_mf_groups_exist.tex`, proof of Lemma `lem:stable-finite`, lines 454--456:
+`non_mf_groups_exist.tex`, proof of Lemma `lem:stable-finite`:
 
 > Finally, if $p\le q$ are equivalent projections in a finite algebra
 > $B$ and $w$ is a partial isometry with $w^*w=q$ and $ww^*=p$, then

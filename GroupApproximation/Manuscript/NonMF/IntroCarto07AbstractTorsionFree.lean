@@ -5,12 +5,12 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # The torsion-free clause of the abstract, and "The last group has none"
 
-`non_mf_groups_exist.tex`, line 66 (abstract), second half:
+`non_mf_groups_exist.tex` (abstract), second half:
 
 > We also construct ... a finitely presented torsion-free group with property~(T) and no
 > nontrivial homomorphism to an MF group.
 
-`non_mf_groups_exist.tex`, lines 290-292 (Introduction, before `thm:torsion-free`):
+`non_mf_groups_exist.tex` (Introduction, before `thm:torsion-free`):
 
 > Every example above has torsion, and in the lamp construction the obstruction is itself a
 > torsion element.  The last group has none.

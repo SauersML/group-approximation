@@ -7,7 +7,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # Every example above has torsion (tex 292)
 
-`non_mf_groups_exist.tex`, line 292:
+`non_mf_groups_exist.tex`:
 
 > Every example above has torsion, and in the lamp construction the
 > obstruction is itself a torsion element.

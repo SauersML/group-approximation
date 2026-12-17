@@ -8,7 +8,8 @@ Lane TWWUCT-C (work order WO-TWWUCT-C).  The Higson--Kasparov--Trout algebra `A(
 space*, Adv. Math. 135 (1998), §4; Higson--Kasparov, Invent. Math. 144 (2001), §3) carries an
 action of every group acting on `H` by affine isometries.  The action is proper when the
 cocycle is metrically proper, which is the Haagerup property.  `non_mf_group_notes.tex`
-(L1376--1378) needs this for amenable groups, through the UCT for `C⋆_r(G)`.
+(proof of `thm:fixed-radical-membership`) needs this for amenable groups, through the UCT for
+`C⋆_r(G)`.
 
 This file sets up the geometric side.
 

@@ -7,8 +7,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # Finitary linear groups of a module with a basis
 
-`non_mf_groups_exist.tex`, the remark after `prop:torsion-defect-ring`
-(tex lines 1131--1145):
+`non_mf_groups_exist.tex`, the remark after `prop:torsion-defect-ring`:
 
 > Let `GL_fs(V^n)` be the group of automorphisms `g` of `V^n` such that `g - I`
 > has finite matrix support in this basis … `Rad_MF(EL_n(J)) = EL_n(J,JeJ) ≅

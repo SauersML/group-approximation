@@ -9,7 +9,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # Finite lamp windows in the proof that the Clifford witness is locally RF
 
-`non_mf_groups_exist.tex`, proof of `prop:clifford-locally-rf`, lines 2033--2041:
+`non_mf_groups_exist.tex`, proof of `prop:clifford-locally-rf`:
 
 > A finite subset of $W_0$ involves only finitely many lamps $c_x$, and its
 > $T_\alpha$-coordinates lie in one $\Gamma_n$.  Let $Y$ be the union of

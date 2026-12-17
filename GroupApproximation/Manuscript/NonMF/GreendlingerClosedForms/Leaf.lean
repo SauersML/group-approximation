@@ -5,7 +5,7 @@ import GroupApproximation.Meta.AxiomGuard
 # The least-area Greendlinger leaf at `.{0,0,0}` for the alternative printed forms
 
 Lane gl-assembly-09: the alternative printed forms of `sec:torsion-free` of
-`non_mf_groups_exist.tex` (module `TorsionFreeGreendlingerForms`, 17 theorems at lines 51–215),
+`non_mf_groups_exist.tex` (module `TorsionFreeGreendlingerForms`, 17 theorems),
 with the hypothesis `hgreendlinger` removed.
 
 ## Planned route and why it is not available yet

@@ -4,7 +4,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # Introduction: a compressor conjugates a centralizing element (tex 160–164)
 
-`non_mf_groups_exist.tex`, Introduction (lines 160–164):
+`non_mf_groups_exist.tex`, Introduction:
 
 > Call `u ∈ G` a *compressor* of `L ≤ G` when `uLu⁻¹ ≤ L`.  An element `c` of the
 > centralizer `C_G(L)` commutes with `L`, so `ucu⁻¹` commutes with `uLu⁻¹` but need not

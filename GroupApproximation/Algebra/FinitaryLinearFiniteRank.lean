@@ -4,8 +4,7 @@ import Mathlib.Algebra.Polynomial.Eval.SMul
 /-!
 # Finite matrix support is stronger than finite rank
 
-`non_mf_groups_exist.tex`, the remark after `prop:torsion-defect-ring`
-(tex lines 1131--1133):
+`non_mf_groups_exist.tex`, the remark after `prop:torsion-defect-ring`:
 
 > Let `GL_fs(V^n)` be the group of automorphisms `g` of `V^n` such that `g - I`
 > has finite matrix support in this basis, a condition stronger than finite rank

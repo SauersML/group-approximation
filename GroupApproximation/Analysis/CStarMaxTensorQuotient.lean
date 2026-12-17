@@ -8,7 +8,7 @@ import GroupApproximation.Meta.AxiomGuard
 ## Why this module exists
 
 The manuscript's nonnuclearity sentence for `C^*_{\max}(W)`
-(`non_mf_groups_exist.tex`, line 271) needs one permanence property:
+(`non_mf_groups_exist.tex`) needs one permanence property:
 *quotients of nuclear C⋆-algebras are nuclear*.  At the completely positive
 approximation property that is the Choi--Effros theorem and is out of reach;
 at the tensor definition `‖·‖_min = ‖·‖_max` it follows from **maximal

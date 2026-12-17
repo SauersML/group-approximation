@@ -35,7 +35,7 @@ open GroupApproximation.GroupVonNeumann
 
 /-! ## `thm:torsion-free` -/
 
-/-- **`thm:torsion-free`, as printed, at Osin's notion** (tex line 284). -/
+/-- **`thm:torsion-free`, as printed, at Osin's notion**. -/
 def PrintedTorsionFreeTheoremOsin : Prop :=
   ∃ (Q : Type) (_ : Group Q),
     IsTwoGenerated Q ∧ Group.IsFinitelyPresented Q ∧ IsPowerTorsionFree Q ∧
@@ -68,7 +68,7 @@ theorem manuscriptTorsionFreeTheoremOsin_of_leastAreaLeaves
 
 /-! ## `thm:hull` -/
 
-/-- **`thm:hull`, as printed, at Osin's notion** (tex line 1636): for every group
+/-- **`thm:hull`, as printed, at Osin's notion**: for every group
 acylindrically hyperbolic in Osin's sense, Hull's generating set `A`, a suitable
 `N`, and `g₁, …, g_m`, there is a surjection onto a group acylindrically hyperbolic
 in Osin's sense with `φ(gᵢ) ∈ φ(N)`, lifting elements of finite order with their
@@ -115,7 +115,7 @@ theorem manuscriptSentence_hullTheoremTorsionFreeOsin_of_leastAreaLeaves
       H.quotient.acylindricallyHyperbolic,
     H.quotient.mem_map, H.quotient.finiteOrder_lift⟩
 
-/-- **Hull's generating set for the section's groups** (tex line 1629), at Osin's
+/-- **Hull's generating set for the section's groups**, at Osin's
 notion. -/
 theorem manuscriptSentence_hullGeneratingSetOsin (G : Type) [Group G]
     (hG : GGT.IsAcylindricallyHyperbolicOsin G) : Nonempty (HullGeneratingSet G) :=
@@ -123,7 +123,7 @@ theorem manuscriptSentence_hullGeneratingSetOsin (G : Type) [Group G]
 
 /-! ## `lem:saturation` -/
 
-/-- **`lem:saturation`, as printed, at Osin's notion** (tex line 1650). -/
+/-- **`lem:saturation`, as printed, at Osin's notion**. -/
 def PrintedSaturationOsin : Prop :=
   ∀ (G : Type) [Group G] [Group.IsFinitelyPresented G],
     GGT.IsAcylindricallyHyperbolicOsin G → IsPowerTorsionFree G →
@@ -155,7 +155,7 @@ theorem manuscriptSaturationOsin_of_leastAreaLeaves
 
 /-! ## `cor:regular-nonmf-algebra` -/
 
-/-- **`cor:regular-nonmf-algebra`, as printed, at Osin's notion** (tex line 1718);
+/-- **`cor:regular-nonmf-algebra`, as printed, at Osin's notion**;
 the group clause records the properties the printed proof uses, at the printed
 notion of acylindrical hyperbolicity. -/
 def PrintedRegularNonMFAlgebraOsin : Prop :=

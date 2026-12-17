@@ -9,7 +9,7 @@ import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 /-!
 # `cor:leavitt-mf-quotient`: `R ≅ R^d` as right modules, so `R ≅ M_d(R)` and `H ≅ GL_d(R)`
 
-`non_mf_groups_exist.tex`, line 1307, the first sentence of the proof of the corollary
+`non_mf_groups_exist.tex`, the first sentence of the proof of the corollary
 `\label{cor:leavitt-mf-quotient}` (Leavitt unit groups), census row `7916c8696def`:
 
 > The maps `x ↦ (t_1x,…,t_dx)` and `(y_1,…,y_d) ↦ ∑_i s_iy_i` are mutually inverse
@@ -69,7 +69,7 @@ theorem sum_genS_mul_genT :
 
 /-! ## The printed right-module isomorphism `R ≅ R^d` -/
 
-/-- **The printed pair of maps** (`non_mf_groups_exist.tex` line 1307,
+/-- **The printed pair of maps** (`non_mf_groups_exist.tex`,
 `\label{cor:leavitt-mf-quotient}`): `x ↦ (t_1x,…,t_dx)` and `(y_1,…,y_d) ↦ ∑_i s_iy_i` are
 mutually inverse isomorphisms of right `R`-modules between `R` and `R^d`, for
 `R = L_k(1,d)`.  Spelled as a `LinearEquiv` over `Rᵐᵒᵖ`, Mathlib's convention for a right
@@ -181,7 +181,7 @@ theorem unitsEquivGLPrinted_val_eq_unitsEquivGL (h : (AryLeavittAlgebra k d)ˣ) 
 
 /-! ## The printed sentence -/
 
-/-- **The printed sentence**, `non_mf_groups_exist.tex` line 1307, the first sentence of the
+/-- **The printed sentence**, `non_mf_groups_exist.tex`, the first sentence of the
 proof of `\label{cor:leavitt-mf-quotient}`: "The maps `x ↦ (t_1x,…,t_dx)` and
 `(y_1,…,y_d) ↦ ∑_i s_iy_i` are mutually inverse isomorphisms of right `R`-modules between `R`
 and `R^d`, so `R ≅ M_d(R)` and `H ≅ GL_d(R)`", for `R = L_k(1,d)` and `H = R^×`, over every

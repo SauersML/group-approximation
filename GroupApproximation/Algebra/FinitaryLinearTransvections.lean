@@ -3,8 +3,7 @@ import GroupApproximation.Algebra.FinitaryLinearBinaryPower
 /-!
 # Over `F_2` every finitary automorphism is a product of transvections
 
-`non_mf_groups_exist.tex`, the remark after `prop:torsion-defect-ring`
-(tex lines 1134--1136):
+`non_mf_groups_exist.tex`, the remark after `prop:torsion-defect-ring`:
 
 > Over `F_2` every element of `GL_fs(V^n)` is a product of transvections …
 

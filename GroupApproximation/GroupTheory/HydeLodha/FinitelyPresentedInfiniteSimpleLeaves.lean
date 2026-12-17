@@ -4,7 +4,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # `FinitelyPresentedInfiniteSimpleStatement` over its open leaves
 
-The manuscript's Fournier-Facio paragraph (`non_mf_groups_exist.tex`, line 1679) takes "a subgroup
+The manuscript's Fournier-Facio paragraph (`non_mf_groups_exist.tex`) takes "a subgroup
 `J ≤ G_0` isomorphic to a finitely presented infinite simple group".  The consumers in `Manuscript/NonMF`
 take it as `hW : FinitelyPresentedInfiniteSimpleStatement`, witnessed by Hyde–Lodha's `Q₂ = [Γ₂, Γ₂]`.
 

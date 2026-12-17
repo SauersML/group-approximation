@@ -7,13 +7,13 @@ import Mathlib.RingTheory.TwoSidedIdeal.Operations
 # "hence every `e_{ij}(aeb)` by the Steinberg relations and signed permutations"
 
 `non_mf_groups_exist.tex`, Proposition `prop:torsion-defect-ring`, the end of
-its proof (tex lines 1112--1117):
+its proof:
 
 > Then `[z, e_{41}(f_{20})] = e_{41}(f_{10})`, `[e_{24}(t), e_{41}(f_{10})] = e_{21}(e)`
 > are killed, hence every `e_{ij}(aeb)` by the Steinberg relations and signed
 > permutations, hence `EL_n(R,ReR)`.
 
-and its first sentence (tex line 1084):
+and its first sentence:
 
 > If `e = 0`, then `ReR = 0` and `EL_n(R,ReR) = 1`, so assume `e ≠ 0`.
 

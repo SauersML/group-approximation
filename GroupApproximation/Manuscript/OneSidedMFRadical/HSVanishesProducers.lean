@@ -36,7 +36,7 @@ theorem hsVanishes_of_mem_opToHSShadowResidual {G : Type} [Group G]
   rw [HSVanishes, ← isHSNull_iff_tendsto, ← mem_hsKernel_iff]
   exact (mem_opToHSShadowResidual_iff_forall_hsKernel x).1 hx B
 
-/-- **Corollary `cor:defect-hs` (tex line 572), for one element.**
+/-- **Corollary `cor:defect-hs`, for one element.**
 
 > Let `L ≤ G` have property (T) and let `(V_n)` be an operator norm asymptotic
 > representation of `G`.  Then `‖V_n(d) − 1‖₂ → 0` `(d ∈ 𝔇_G(L))`.
@@ -49,7 +49,7 @@ theorem hsVanishes_of_mem_printedDefect {G : Type} [Group G] {L : Subgroup G}
   hsVanishes_of_mem_opToHSShadowResidual B
     (printedDefect_le_opToHSShadowResidual_direct L hL hd)
 
-/-- **Theorem `thm:compression-criterion`, proof, first sentence (tex line 717).**
+/-- **Theorem `thm:compression-criterion`, proof, first sentence.**
 
 > By Corollary `cor:defect-hs`, every operator norm asymptotic representation of
 > `G` satisfies `‖V_n(k) − 1‖₂ → 0` for `k ∈ K ≤ 𝔇_G(L)`.
@@ -68,8 +68,7 @@ theorem manuscriptPrintedCompressionCriterionHSHypothesis :
   intro G _ _ L hL K _ _ hKD B k hk
   exact hsVanishes_of_mem_printedDefect hL B (hKD hk)
 
-/-- **Theorem `thm:compression-criterion`, proof, second sentence, first clause
-(tex line 717).**
+/-- **Theorem `thm:compression-criterion`, proof, second sentence, first clause.**
 
 > By Theorem `thm:normal-kazhdan`, every corona homomorphism is then trivial on
 > `K`, ...

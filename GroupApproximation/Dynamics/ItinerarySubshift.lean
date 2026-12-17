@@ -5,7 +5,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # Itinerary subshifts and one-block factors
 
-`non_mf_groups_exist.tex`, lines 1428–1432 (proof of `lem:chain-core-models`, general `X`):
+`non_mf_groups_exist.tex` (proof of `lem:chain-core-models`, general `X`):
 "For general $X$, choose refining finite clopen partitions $\mathcal P_m$ with mesh tending to
 zero.  Let $\pi_m\colon X\to X_m$ be their itinerary subshifts, and let $Y_m$ be the cores just
 constructed.  Refinement gives one-block factor maps $\rho_{lm}\colon X_l\to X_m$."

@@ -45,7 +45,7 @@ whole group suitable in Hull's sense.
 ## Manuscript status
 
 Infrastructure for `cor:regular-nonmf-algebra` (simplicity, unique trace and
-stable rank one of `C*_r(Q)`, tex lines 1718--1736); certifies no printed
+stable rank one of `C*_r(Q)`); certifies no printed
 sentence on its own.
 -/
 

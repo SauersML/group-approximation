@@ -5,8 +5,8 @@ import GroupApproximation.Meta.AxiomGuard
 # Filtered boundary cycles: the generic half of a kept sub-walk
 
 Osin, arXiv:math/0411039v3, §9, proof of Lemma 9.7(b): the subdiagram `Γ_1` with
-`∂Γ_1 = s_1 t_1 s_2 t_2`.  Infrastructure for `thm:hull` in `non_mf_groups_exist.tex` (around
-line 2121); certifies no printed sentence on its own.
+`∂Γ_1 = s_1 t_1 s_2 t_2`.  Infrastructure for `thm:hull` in `non_mf_groups_exist.tex`; certifies no
+printed sentence on its own.
 
 `Full.GL03D.KeptSubwalkStatement` asks for a choice `q` of darts of a pocket boundary cycle whose
 filter `B = cycle.filter q` is a noncrossing closed walk, with side conditions.  Part of that is

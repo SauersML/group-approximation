@@ -4,7 +4,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # `thm:torsion-free`, the "in particular" clause
 
-`non_mf_groups_exist.tex`, `thm:torsion-free` (tex lines 297–300):
+`non_mf_groups_exist.tex`, `thm:torsion-free`:
 
 > There is a two-generated, finitely presented, torsion-free, acylindrically
 > hyperbolic group `Q` with property (T) such that every homomorphism from `Q`

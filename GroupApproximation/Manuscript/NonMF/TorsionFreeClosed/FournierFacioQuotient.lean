@@ -4,7 +4,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # Fournier-Facio's `G₀` as Hull's Corollary 7.4 common quotient, over the Greendlinger leaf
 
-`non_mf_groups_exist.tex`, lines 2160–2170:
+`non_mf_groups_exist.tex`:
 
 > Fournier-Facio constructs a finitely presented torsion-free group `G₀` with property (T), a
 > subgroup `Γ ≤ G₀` with property (T), an element `t ∈ G₀` with `tΓt⁻¹ ≤ Γ`, and a subgroup
@@ -57,7 +57,7 @@ namespace Manuscript
 namespace NonMF
 namespace TorsionFreeClosed
 
-/-- **Hull's Corollary 7.4, in the form the Fournier-Facio paragraph uses** (lines 2165–2169), over
+/-- **Hull's Corollary 7.4, in the form the Fournier-Facio paragraph uses**, over
 the Greendlinger leaf. -/
 theorem manuscriptSentence_hullCommonQuotient_of_greendlinger
     (hgreendlinger :
@@ -65,7 +65,7 @@ theorem manuscriptSentence_hullCommonQuotient_of_greendlinger
     TheoremC.HullCommonQuotientStatement :=
   TorsionFreeGreendlingerLeaf.hullCommonQuotient_of_greendlinger hgreendlinger
 
-/-- **The small cancellation quotient of the Fournier-Facio construction** (lines 2160–2169), the
+/-- **The small cancellation quotient of the Fournier-Facio construction**, the
 `smallCancellationQuotient` field of `TheoremC.LiteratureInputs`, over the Greendlinger leaf. -/
 theorem manuscriptSentence_fournierFacioQuotient_of_greendlinger
     (hgreendlinger :
@@ -73,14 +73,14 @@ theorem manuscriptSentence_fournierFacioQuotient_of_greendlinger
     TheoremC.FournierFacioQuotientStatement :=
   TorsionFreeGreendlingerLeaf.fournierFacioQuotient_of_greendlinger hgreendlinger
 
-/-- **The Fournier-Facio paragraph, as printed** (lines 2160–2165), over the Greendlinger leaf. -/
+/-- **The Fournier-Facio paragraph, as printed**, over the Greendlinger leaf. -/
 theorem manuscriptSentence_fournierFacioParagraph_of_greendlinger
     (hgreendlinger :
       GGT.VanKampen.RelativeGreendlingerQuasiGeodesicLeastAreaStatement.{0, 0, 0}) :
     TorsionFreePrinted.FournierFacioParagraph :=
   TorsionFreeGreendlingerLeaf.fournierFacioParagraph_of_greendlinger hgreendlinger
 
-/-- **The configuration of the Fournier-Facio paragraph** (lines 2160–2170): `G₀` taken as an
+/-- **The configuration of the Fournier-Facio paragraph**: `G₀` taken as an
 acylindrically hyperbolic common quotient, over the Greendlinger leaf. -/
 theorem theoremC_configuration_of_greendlinger
     (hgreendlinger :

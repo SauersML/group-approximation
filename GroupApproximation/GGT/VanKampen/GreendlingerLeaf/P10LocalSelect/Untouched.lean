@@ -6,7 +6,7 @@ import GroupApproximation.Meta.AxiomGuard
 # An untouched simple lobe off both arcs is a good lobe (step 2, second case)
 
 Osin, arXiv:math/0411039v3, §9, proof of Lemma 9.7(b).  Infrastructure for `thm:hull` in
-`non_mf_groups_exist.tex` (around line 2121); certifies no printed sentence on its own.
+`non_mf_groups_exist.tex`; certifies no printed sentence on its own.
 
 Step 2 of the local selection (`P10LocalSelect.p10LS_SelectionStatement`) chooses a lobe `B` of
 the boundary cycle `c`.  This module handles a simple closed walk `B ⊆ c` that the rest of `c`

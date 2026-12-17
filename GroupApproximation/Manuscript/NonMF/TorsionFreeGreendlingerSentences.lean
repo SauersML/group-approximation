@@ -28,8 +28,8 @@ section HullParagraph
 
 open GroupApproximation.Manuscript.NonMF.TorsionFree
 
-/-- **"Hull's proof treats $m=1$ by passing to $G/\normal{r}_G$ for one element $r$"** (tex line
-1644, the paragraph after `\label{thm:hull}`), at every ambient group, over the least-area
+/-- **"Hull's proof treats $m=1$ by passing to $G/\normal{r}_G$ for one element $r$"** (the
+paragraph after `\label{thm:hull}`), at every ambient group, over the least-area
 Greendlinger leaf alone. -/
 theorem manuscriptSentence_hullOneTargetOneRelatorGeneral_of_greendlinger
     (hgreendlinger :
@@ -43,7 +43,7 @@ theorem manuscriptSentence_hullOneTargetOneRelatorGeneral_of_greendlinger
     hgreendlinger HullSC.relativeIsoperimetricBridgeQuasiGeodesicEmbedded_closed A hN t
 
 /-- **"and the general case by induction on $m$, using his clause~(d), that $\varphi(N)$ is
-again suitable"** (tex line 1644, the paragraph after `\label{thm:hull}`), at every ambient
+again suitable"** (the paragraph after `\label{thm:hull}`), at every ambient
 group, over the least-area Greendlinger leaf alone. -/
 theorem manuscriptSentence_hullInductionOnTargetsGeneral_of_greendlinger
     (hgreendlinger :
@@ -64,8 +64,8 @@ open GroupApproximation.Manuscript.NonMF.TorsionFree
 open GroupApproximation.Manuscript.NonMF.TorsionFreePrinted
 open GroupApproximation.Manuscript.NonMF.HullCorrectedInputs
 
-/-- **`thm:hull` at Osin's notion over a torsion-free ambient group** (tex line 1636,
-`\label{thm:hull}`), over the least-area Greendlinger leaf alone. -/
+/-- **`thm:hull` at Osin's notion over a torsion-free ambient group** (`\label{thm:hull}`), over
+the least-area Greendlinger leaf alone. -/
 theorem manuscriptSentence_hullTheoremTorsionFreeOsin_of_greendlinger
     (hgreendlinger :
       GGT.VanKampen.RelativeGreendlingerQuasiGeodesicLeastAreaStatement.{0, 0, 0}) :
@@ -81,7 +81,7 @@ theorem manuscriptSentence_hullTheoremTorsionFreeOsin_of_greendlinger
 
 /-- **"By Hull [Corollary 5.7 and Lemma 5.8], `N` contains two elements `h₁,h₂` such that
 `N₀ = ⟨h₁,h₂⟩` is suitable with respect to a generating set `A' ⊇ A` to which Hull's small
-cancellation theorem again applies"** (tex line 1662, in the proof of `\label{lem:saturation}`),
+cancellation theorem again applies"** (in the proof of `\label{lem:saturation}`),
 over the least-area Greendlinger leaf alone. -/
 theorem manuscriptSentence_saturationPairAndHullAgain_of_greendlinger
     (hgreendlinger :
@@ -98,7 +98,7 @@ theorem manuscriptSentence_saturationPairAndHullAgain_of_greendlinger
     hgreendlinger HullSC.relativeIsoperimetricBridgeQuasiGeodesicEmbedded_closed hG A hN
 
 /-- **"Apply Theorem `thm:hull` to `N₀`, with respect to `A'`, with `g₁,…,g_m` a finite
-generating set of `G`"** (tex line 1665, in the proof of `\label{lem:saturation}`), with the
+generating set of `G`"** (in the proof of `\label{lem:saturation}`), with the
 kernel datum, over the least-area Greendlinger leaf alone. -/
 theorem manuscriptSentence_saturationApplyHullNoOmega_of_greendlinger
     (hgreendlinger :
@@ -113,7 +113,7 @@ theorem manuscriptSentence_saturationApplyHullNoOmega_of_greendlinger
 
 /-- **"By Lemma `lem:saturation` applied to `G₀` and `N`, there is a surjective homomorphism
 `φ : G₀ → Q` with `Q` two-generated, finitely presented, torsion-free, and acylindrically
-hyperbolic, and `φ(N) = Q`"** (tex line 1698, in the proof of `\label{thm:torsion-free}`), with
+hyperbolic, and `φ(N) = Q`"** (in the proof of `\label{thm:torsion-free}`), with
 no finite set, over the least-area Greendlinger leaf alone. -/
 theorem manuscriptSentence_theoremApplySaturationNoOmega_of_greendlinger
     (hgreendlinger :
@@ -132,9 +132,9 @@ open GroupApproximation.Manuscript.NonMF.TorsionFreePrinted
 
 /-- **"The group $G_0$ is obtained there as a common quotient of two finitely generated
 acylindrically hyperbolic groups by Hull's theorem~\cite[Corollary~7.4]{Hull}, which allows the
-quotient to be chosen acylindrically hyperbolic"** (tex lines 1680-1683, in the Fournier-Facio
-paragraph at line 1675, which precedes the proof of `thm:torsion-free` at line 1696;
-`\label{thm:torsion-free}` is at line 284), over the least-area Greendlinger leaf alone. -/
+quotient to be chosen acylindrically hyperbolic"** (in the Fournier-Facio
+paragraph, which precedes the proof of `\label{thm:torsion-free}`), over the least-area
+Greendlinger leaf alone. -/
 theorem manuscriptSentence_hullCommonQuotient_of_greendlinger
     (hgreendlinger :
       GGT.VanKampen.RelativeGreendlingerQuasiGeodesicLeastAreaStatement.{0, 0, 0}) :

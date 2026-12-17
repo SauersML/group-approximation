@@ -10,9 +10,9 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # Refining clopen partitions with mesh tending to zero
 
-`non_mf_groups_exist.tex`, lines 1428–1429 (proof of `lem:chain-core-models`, general `X`):
+`non_mf_groups_exist.tex` (proof of `lem:chain-core-models`, general `X`):
 "For general $X$, choose refining finite clopen partitions $\mathcal P_m$ with mesh tending to
-zero."  Lines 1443–1444: "every locally constant function is constant on a sufficiently fine
+zero."  Further on: "every locally constant function is constant on a sufficiently fine
 partition."
 
 A finite clopen partition of `X` is a `DiscreteQuotient X`; its atoms are the fibres of `proj`,
@@ -78,7 +78,7 @@ theorem exists_discreteQuotient_mesh_lt [MetricSpace X] [CompactSpace X]
 
 /-- **Refining finite clopen partitions with mesh tending to zero** exist on a compact, totally
 disconnected metric space: "For general $X$, choose refining finite clopen partitions
-$\mathcal P_m$ with mesh tending to zero" (`non_mf_groups_exist.tex`, lines 1428–1429). -/
+$\mathcal P_m$ with mesh tending to zero" (`non_mf_groups_exist.tex`). -/
 theorem exists_refiningClopenPartitions [MetricSpace X] [CompactSpace X]
     [TotallyDisconnectedSpace X] : ∃ S : ℕ → DiscreteQuotient X, IsRefiningClopenPartitions S := by
   choose Q hQ using fun n : ℕ ↦
@@ -90,7 +90,7 @@ theorem exists_refiningClopenPartitions [MetricSpace X] [CompactSpace X]
     exact Finset.inf_le (Finset.self_mem_range_succ n)
 
 /-- **Every locally constant function is constant on a sufficiently fine partition**
-(`non_mf_groups_exist.tex`, lines 1443–1444). -/
+(`non_mf_groups_exist.tex`). -/
 theorem exists_forall_proj_eq_imp_of_locallyConstant [MetricSpace X] [CompactSpace X]
     {S : ℕ → DiscreteQuotient X} (hS : IsRefiningClopenPartitions S) {Y : Type*}
     (f : LocallyConstant X Y) :

@@ -6,8 +6,7 @@ import GroupApproximation.Meta.AxiomGuard
 # The sub-arc region move from a noncrossing kept sub-walk
 
 Osin, arXiv:math/0411039v3, §9, proof of Lemma 9.7(b): the subdiagram `Γ_1` with
-`∂Γ_1 = s_1 t_1 s_2 t_2`.  This is infrastructure for `thm:hull` in `non_mf_groups_exist.tex`
-(around line 2121).
+`∂Γ_1 = s_1 t_1 s_2 t_2`.  This is infrastructure for `thm:hull` in `non_mf_groups_exist.tex`.
 
 `GL06f.RoseRegionMoveSubArcStatement` asks for a colouring `z` of darts.  This module builds `z`
 from a choice `q` of boundary darts to keep.  Suppose the kept list `B = K.boundary.cycle.filter q`

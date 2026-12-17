@@ -6,7 +6,7 @@ import GroupApproximation.Meta.AxiomGuard
 
 `non_mf_groups_exist.tex`, Section `sec:one-sided-inverses`, the printed
 statement of the lemma labelled `lem:ring-compression-cell`
-(`non_mf_groups_exist.tex` around line 862):
+(`non_mf_groups_exist.tex`):
 
 > Let `R` be a unital ring, let `s, t ∈ R` satisfy `t s = 1`, and put
 > `e = 1 - s t`.  In `G = EL₄(R)` let `L = EL₃(R)` occupy coordinates

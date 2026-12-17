@@ -5,8 +5,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # `Rad_MF(EL_n(J)) ≅ ⋃_N SL_N(F_2)` for the presented Toeplitz--Jacobson algebra
 
-`non_mf_groups_exist.tex`, the remark after `prop:torsion-defect-ring` (tex lines 1152--1159 at
-origin/main 61363f1b9):
+`non_mf_groups_exist.tex`, the remark after `prop:torsion-defect-ring`:
 
 > So `EL_n(J,JeJ)` is this kernel; the quotient `EL_n(F_2[z,z^{-1}])` is residually finite, so
 > MF, and `Rad_MF(EL_n(J)) = EL_n(J,JeJ) ≅ ⋃_N SL_N(F_2)` `(n ≥ 4)`, an infinite simple locally

@@ -6,7 +6,7 @@ import GroupApproximation.Meta.AxiomGuard
 # `thm:hull` as printed, at every acylindrically hyperbolic group
 
 `TorsionFreeSectionSentences.PrintedHullSmallCancellationCurrent` is the statement
-of `thm:hull` in `non_mf_groups_exist.tex` (lines 1624-1628): *for an
+of `thm:hull` in `non_mf_groups_exist.tex`: *for an
 acylindrically hyperbolic `G`, Hull's alphabet `A`, a suitable `N` and
 `g₁, …, g_m ∈ G`, there is a surjection `φ : G ↠ Q` onto an acylindrically
 hyperbolic group with `φ(gᵢ) ∈ φ(N)` and every element of finite order of `Q`

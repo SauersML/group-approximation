@@ -5,7 +5,7 @@ import GroupApproximation.Meta.AxiomGuard
 # The kept sub-walk statement from its core, and back
 
 Osin, arXiv:math/0411039v3, §9, proof of Lemma 9.7(b).  Infrastructure for `thm:hull` in
-`non_mf_groups_exist.tex` (around line 2121); certifies no printed sentence on its own.
+`non_mf_groups_exist.tex`; certifies no printed sentence on its own.
 
 * `gl03dKept_keptSubwalk_of_core`: `gl03dKept_KeptSubwalkCoreStatement` gives
   `Full.GL03D.KeptSubwalkStatement`.  The noncrossing walk comes from

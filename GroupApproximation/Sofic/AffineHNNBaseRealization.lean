@@ -5,8 +5,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # The printed matrix realization of the ascending HNN base `V`
 
-`non_mf_groups_exist.tex`, the remark after `prop:max-infinite` (tex lines
-754-772):
+`non_mf_groups_exist.tex`, the remark after `prop:max-infinite`:
 
 > A group can satisfy the hypothesis of Proposition~`prop:max-infinite` and be
 > MF.  The ascending HNN extension `V` of `ℤ³ ⋊ SL₃(ℤ)` along `(v,A) ↦ (2v,A)`,

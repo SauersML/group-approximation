@@ -6,7 +6,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # Hull's Corollaries 7.3 and 7.4 over the five open residuals of the Greendlinger waist
 
-Lane gl-assembly-05, second module.  `non_mf_groups_exist.tex`, lines 2166–2169 (census
+Lane gl-assembly-05, second module.  `non_mf_groups_exist.tex` (census
 `LINE:1682` in the older numbering of `metadata/nm-census-rows/cite-hull.tsv`):
 
 > The group $G_0$ is obtained there as a common quotient of two finitely generated acylindrically
@@ -45,7 +45,8 @@ theorem manuscriptSentence_hullCorollary73_of_openResidualsBelow
 
 #audit_axioms GroupApproximation.Manuscript.NonMF.GreendlingerClosedHull.manuscriptSentence_hullCorollary73_of_openResidualsBelow
 
-/-- **Hull, Corollary 7.4**, verbatim (cited at tex line 2167), over the five open residuals of
+/-- **Hull, Corollary 7.4**, verbatim (cited in the Fournier-Facio paragraph), over the five open
+residuals of
 the Below Greendlinger waist. -/
 theorem manuscriptSentence_hullCorollary74_of_openResidualsBelow
     (hopen :

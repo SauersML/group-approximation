@@ -7,7 +7,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # Corner compressions of a corona homomorphism are approximately unitary
 
-`non_mf_groups_exist.tex`, lines 621–624:
+`non_mf_groups_exist.tex`:
 
 > Restricting a corona homomorphism $\rho$ to a corner requires a
 > correction: a projection $q$ commuting with $\rho(G)$ has lifts $q_n$

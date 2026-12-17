@@ -11,7 +11,7 @@ import GroupApproximation.Meta.AxiomGuard
 # Integer polynomials bounded on a grid
 
 A step toward "every countable subgroup of `GL_2` over a field has the Haagerup property"
-(`non_mf_groups_exist.tex`, tex lines 1146--1147) in characteristic zero.
+(`non_mf_groups_exist.tex`) in characteristic zero.
 
 * (`finite_setOf_totalDegree_le_norm_eval_le`) Let `z_1, …, z_d : ℕ → ℂ` be injective.  For every
   `N` and every bound `C` on the grid `{0, …, N}^d`, only finitely many integer polynomials `P` of

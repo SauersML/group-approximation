@@ -6,7 +6,7 @@ import GroupApproximation.Meta.AxiomGuard
 # GL03C retirement, part 1: the two sub-arc region move statements agree
 
 Osin, arXiv:math/0411039v3, §9, proof of Lemma 9.7(b).  Infrastructure for `thm:hull` in
-`non_mf_groups_exist.tex` (around line 2121); certifies no printed sentence on its own.
+`non_mf_groups_exist.tex`; certifies no printed sentence on its own.
 
 `Full/GL03C/Endpoint.lean` derives its four endpoints from `RoseFilterWalkStatement`, which is
 FALSE (`Full.GL03C.glFix01_not_roseFilterWalk`).  The surviving open residual has two spellings.

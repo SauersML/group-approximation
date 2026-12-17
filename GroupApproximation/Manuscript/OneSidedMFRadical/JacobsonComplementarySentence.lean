@@ -5,7 +5,7 @@ import GroupApproximation.Manuscript.OneSidedMFRadical.JacobsonFiniteMatrices
 # The two results are complementary
 
 `non_mf_groups_exist.tex`, the last sentence of the remark after
-`prop:torsion-defect-ring` (tex lines 1157--1159):
+`prop:torsion-defect-ring`:
 
 > The two results are complementary: fullness gives trivial MF images at every rank
 > `n ≥ 2`, torsion of the defect gives non-MF at rank four with no fullness.

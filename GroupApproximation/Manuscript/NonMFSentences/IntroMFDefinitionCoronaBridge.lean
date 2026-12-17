@@ -5,7 +5,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # The printed MF definition at the corona form `IsOperatorMF` (tex 87–98)
 
-`non_mf_groups_exist.tex`, Introduction (lines 87–98):
+`non_mf_groups_exist.tex`, Introduction:
 
 > A countable group `G` is MF~\cite{CDE} if there are positive integers `d_n` and maps
 > `V_n : G → U(d_n)`, with `V_n(1) = 1`, such that `‖V_n(gh) − V_n(g)V_n(h)‖ → 0` for

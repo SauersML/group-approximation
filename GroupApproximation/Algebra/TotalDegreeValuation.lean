@@ -10,7 +10,7 @@ import GroupApproximation.Meta.AxiomGuard
 # The total-degree valuation of a rational function field
 
 A step toward "every countable subgroup of `GL_2` over a field has the Haagerup property"
-(`non_mf_groups_exist.tex`, the remark after `prop:torsion-defect-ring`, tex lines 1146--1147).
+(`non_mf_groups_exist.tex`, the remark after `prop:torsion-defect-ring`).
 A finitely generated field of characteristic `p` is finite over a rational function field
 `k(t_1, …, t_d)` with `k` finite (Noether normalization), and the place of that field "at infinity"
 is the total degree: `v (f / g) = deg g − deg f`.

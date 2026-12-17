@@ -5,7 +5,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # The abstract sentence at tex 66, both halves
 
-`non_mf_groups_exist.tex`, line 66 (abstract):
+`non_mf_groups_exist.tex` (abstract):
 
 > We also construct a sofic group that is not MF, whose canonical trace on the maximal group
 > $C^*$-algebra is amenable but not quasidiagonal, and a finitely presented torsion-free group

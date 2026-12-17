@@ -5,8 +5,8 @@ import GroupApproximation.Meta.AxiomGuard
 # Pinch segments of a boundary cycle are noncrossing walks
 
 Osin, arXiv:math/0411039v3, §9, proof of Lemma 9.7(b): the subdiagram `Γ_1` with
-`∂Γ_1 = s_1 t_1 s_2 t_2`.  Infrastructure for `thm:hull` in `non_mf_groups_exist.tex` (around
-line 2121); certifies no printed sentence on its own.
+`∂Γ_1 = s_1 t_1 s_2 t_2`.  Infrastructure for `thm:hull` in `non_mf_groups_exist.tex`; certifies no
+printed sentence on its own.
 
 The core statement `GL03DKept.gl03dKept_KeptSubwalkCoreStatement` asks for a filter
 `B = cycle.filter q` of the pocket boundary cycle that is a nonempty closed walk in cycle order

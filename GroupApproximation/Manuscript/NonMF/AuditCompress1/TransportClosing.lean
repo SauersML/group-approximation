@@ -6,7 +6,7 @@ import GroupApproximation.Meta.AxiomGuard
 
 `non_mf_groups_exist.tex`, proof of Theorem `thm:transport`.
 
-Lines 543--549:
+First:
 
 > If $(x_n)\in\mathcal C_2(V,L)$ and $\sup_n\hsnorm{x_n}\le c$, then
 > $\operatorname{Ad}(V_n(\ell))x_n=x_n+o(1)$ in $\hsnorm{\,\cdot\,}$ for
@@ -15,14 +15,14 @@ Lines 543--549:
 >    \le\varepsilon c+\Bigl|\sum_{\ell\in F}a_\ell-1\Bigr|c \le2\varepsilon c, \]
 > and $\varepsilon$ was arbitrary.
 
-Lines 564--567:
+Then:
 
 > Since $uLu^{-1}\le L$, $U\widetilde\sigma(L)U^*\subseteq\widetilde\sigma(L)$,
 > so $U^*PU\le P$ by Lemma~\ref{lem:kazhdan-projection-order}, and $U^*PU=P$
 > by Lemma~\ref{lem:stable-finite}, since the two projections are unitarily
 > equivalent.
 
-Lines 570--580:
+And:
 
 > For $(x_n)\in\mathcal C_2(V,L)$,
 > \[ \hsnorm{P_n\operatorname{Ad}(V_n(u))^{\pm1}x_n

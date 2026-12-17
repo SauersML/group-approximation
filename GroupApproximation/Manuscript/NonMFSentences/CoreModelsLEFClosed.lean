@@ -6,7 +6,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # `R_Y` is LEF, closed
 
-`non_mf_groups_exist.tex`, Lemma `lem:chain-core-models` (tex line 1372): "The set $Y$ is nonempty,
+`non_mf_groups_exist.tex`, Lemma `lem:chain-core-models`: "The set $Y$ is nonempty,
 closed and invariant, and $R_Y$ is LEF."
 
 `coreModelsLEFStatement_of_inputs` (`CoreModelsLEF`) proves `DynamicRankBudget.CoreModelsLEFStatement` along the

@@ -7,11 +7,11 @@ import Mathlib.Analysis.CStarAlgebra.CStarMatrix
 /-!
 # Sentence-level formalization of the proof of `lem:stable-finite`
 
-`non_mf_groups_exist.tex`, Lemma `lem:stable-finite` (tex lines 560-597), is
+`non_mf_groups_exist.tex`, Lemma `lem:stable-finite`, is
 already formalized whole in
 `Manuscript/OneSidedMFRadical/StableFiniteness.lean`
 (`manuscriptNormMatrixCoronaStableFinite`).  This file gives one Lean
-declaration to each printed *proof sentence* (proof at tex lines 581-596),
+declaration to each printed *proof sentence*,
 following the printed dependency order, so that every sentence of the proof
 -- not only its statement -- has a 1:1 Lean counterpart.
 
@@ -25,7 +25,7 @@ assembled generically in `StableFinitenessSentencesCore.lean`, reusing
 file specializes that engine to the corona `A` fixed by the lemma statement,
 one sentence at a time.
 
-Proof-ledger keys (from the sentence census, tex lines 581-588), in printed
+Proof-ledger keys (from the sentence census), in printed
 order:
 
 * `fc6ea69c0036` -- "Write `A` for the displayed corona."

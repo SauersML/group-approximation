@@ -4,7 +4,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # `thm:hull`, its hypotheses, conclusion and proof paragraph, over the Greendlinger leaf
 
-`non_mf_groups_exist.tex`, lines 2122–2134:
+`non_mf_groups_exist.tex`:
 
 > **Theorem (Hull's small cancellation theorem)** (`\label{thm:hull}`).  Let `G` be acylindrically
 > hyperbolic, let `N ≤ G` be suitable with respect to `A`, and let `g₁, …, g_m ∈ G`.  Then there is
@@ -55,37 +55,37 @@ namespace Manuscript
 namespace NonMF
 namespace TorsionFreeClosed
 
-/-- **`thm:hull` as printed**, at Hull's Cayley-graph notion of acylindrical hyperbolicity (lines
-2122–2127), over the Greendlinger leaf. -/
+/-- **`thm:hull` as printed**, at Hull's Cayley-graph notion of acylindrical hyperbolicity, over
+the Greendlinger leaf. -/
 theorem manuscriptSentence_hullTheorem_of_greendlinger
     (hgreendlinger :
       GGT.VanKampen.RelativeGreendlingerQuasiGeodesicLeastAreaStatement.{0, 0, 0}) :
     TorsionFreeSectionSentences.PrintedHullSmallCancellationCurrent.{0} :=
   TorsionFreeGreendlingerLeaf.printedHullTheorem_of_greendlinger hgreendlinger
 
-/-- **`thm:hull` at Osin's notion** (lines 2122–2127), over the Greendlinger leaf. -/
+/-- **`thm:hull` at Osin's notion**, over the Greendlinger leaf. -/
 theorem manuscriptSentence_hullTheorem_osin_of_greendlinger
     (hgreendlinger :
       GGT.VanKampen.RelativeGreendlingerQuasiGeodesicLeastAreaStatement.{0, 0, 0}) :
     TorsionFreeOsinNotion.PrintedHullSmallCancellationOsin :=
   TorsionFreeGreendlingerLeaf.printedHullTheoremOsin_of_greendlinger hgreendlinger
 
-/-- **`thm:hull` at the limit-set notion** (lines 2122–2127), over the Greendlinger leaf. -/
+/-- **`thm:hull` at the limit-set notion**, over the Greendlinger leaf. -/
 theorem manuscriptSentence_hullTheorem_limitSet_of_greendlinger
     (hgreendlinger :
       GGT.VanKampen.RelativeGreendlingerQuasiGeodesicLeastAreaStatement.{0, 0, 0}) :
     TorsionFreeLimitSetNotion.PrintedHullSmallCancellationLimitSet :=
   TorsionFreeGreendlingerLeaf.printedHullTheoremLimitSet_of_greendlinger hgreendlinger
 
-/-- **`thm:hull` at a torsion-free ambient group**, the form the proof of `lem:saturation` applies
-(lines 2122–2127 and 2151), over the Greendlinger leaf. -/
+/-- **`thm:hull` at a torsion-free ambient group**, the form the proof of `lem:saturation` applies,
+over the Greendlinger leaf. -/
 theorem manuscriptSentence_hullTorsionFree_of_greendlinger
     (hgreendlinger :
       GGT.VanKampen.RelativeGreendlingerQuasiGeodesicLeastAreaStatement.{0, 0, 0}) :
     TorsionFreePrinted.HullSmallCancellationTorsionFreePrinted.{0} :=
   TorsionFreeGreendlingerLeaf.hullSmallCancellationTorsionFreePrinted_of_greendlinger hgreendlinger
 
-/-- **The paragraph after `thm:hull`, as printed** (lines 2129–2133): the `m = 1` step, the
+/-- **The paragraph after `thm:hull`, as printed**: the `m = 1` step, the
 induction on `m`, and finite presentability of `Q`, over the Greendlinger leaf. -/
 theorem manuscriptSentence_hullProofParagraph_of_greendlinger
     (hgreendlinger :

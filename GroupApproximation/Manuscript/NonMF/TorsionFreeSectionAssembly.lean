@@ -9,7 +9,7 @@ import GroupApproximation.Meta.AxiomGuard
 
 `TorsionFreeLiteratureInputsLeastArea` and `TorsionFreeLimitSetEndpoints` state
 `cor:regular-nonmf-algebra` over the section's leaves together with the two
-C⋆-algebraic citations of the printed proof (tex lines 1728–1731).  The first of
+C⋆-algebraic citations of the printed proof.  The first of
 them, `TorsionFreePrinted.SimpleUniqueTraceAtHypEmbedded` (Dahmani–Guirardel–Osin,
 Theorem 2.35, at its source hypothesis), is proved:
 `simpleUniqueTraceAtHypEmbedded_of_naiveFreeProduct` on the naive free-product
@@ -34,7 +34,7 @@ naive free-product property. -/
 theorem simpleUniqueTraceAtHypEmbedded_closed : SimpleUniqueTraceAtHypEmbedded :=
   simpleUniqueTraceAtHypEmbedded_of_naiveFreeProduct naiveFreeProductAtAcylindricallyHyperbolic
 
-/-- **`cor:regular-nonmf-algebra`, along the printed proof** (tex line 1718), from
+/-- **`cor:regular-nonmf-algebra`, along the printed proof**, from
 the inputs of `thm:torsion-free` and Gerasimova–Osin's Theorem 1.1. -/
 theorem manuscriptRegularNonMFAlgebra_of_hullLeaves
     (hgreendlinger :

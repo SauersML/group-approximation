@@ -7,13 +7,13 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # The abelian boundary
 
-Manuscript `non_mf_group_notes.tex`, `thm:notes-abelian-boundary` (tex lines 2078--2160):
+Manuscript `non_mf_group_notes.tex`, `thm:notes-abelian-boundary`:
 
 > For every countable abelian group `A`, the group `A^{(X)} ⋊ G_*` is MF if and only if `A` is
 > torsion-free.
 
 The torsion direction is `isAddTorsionFree_of_isOperatorMF` (`Torsion.lean`).  For the
-torsion-free direction (tex lines 2098--2150) we show that every nonidentity element survives
+torsion-free direction we show that every nonidentity element survives
 some corona representation, and then use the corona-residual characterization of MF for
 countable groups:
 
@@ -33,7 +33,7 @@ noncomputable section
 
 variable {A : Type} [AddCommGroup A]
 
-/-- An enumeration of the countable subgroup `Γ_* ≤ G_*` (tex line 2120, `e_0, e_1, …`). -/
+/-- An enumeration of the countable subgroup `Γ_* ≤ G_*` (`e_0, e_1, …`). -/
 theorem exists_enum_gamma :
     ∃ e : ℕ → Gstar, (∀ j, e j ∈ ofGamma.range) ∧ ∀ h ∈ ofGamma.range, ∃ j, e j = h := by
   obtain ⟨f, hf⟩ := exists_surjective_nat ↥(ofGamma.range : Subgroup Gstar)
@@ -41,8 +41,8 @@ theorem exists_enum_gamma :
   obtain ⟨j, hj⟩ := hf ⟨h, hh⟩
   exact ⟨j, congrArg Subtype.val hj⟩
 
-/-- **Every nonidentity element of `A^{(X)} ⋊ G_*` is visible in some corona**
-(tex lines 2134--2150), for torsion-free `A`. -/
+/-- **Every nonidentity element of `A^{(X)} ⋊ G_*` is visible in some corona**, for torsion-free
+`A`. -/
 theorem exists_corona_ne_one [IsAddTorsionFree A] {w : AbelianLamp A} (hw : w ≠ 1) :
     ∃ X : ℕ → FiniteModel, (∀ n, 0 < Fintype.card (X n)) ∧
       ∃ rho : AbelianLamp A →* NormMatrixCoronaUnitary X, rho w ≠ 1 := by
@@ -72,7 +72,7 @@ theorem torsionFree_isOperatorMF [Countable A] [IsAddTorsionFree A] :
   obtain ⟨X, hX, rho, hrho⟩ := exists_corona_ne_one hw1
   exact hrho ((mem_coronaMFResidual_iff.mp hw) X hX rho)
 
-/-- **`thm:notes-abelian-boundary`** (tex lines 2078--2160): for every countable abelian
+/-- **`thm:notes-abelian-boundary`**: for every countable abelian
 group `A`, the group `A^{(X)} ⋊ G_*` is MF if and only if `A` is torsion-free. -/
 theorem notesAbelianBoundary [Countable A] :
     IsOperatorMF (AbelianLamp A) ↔ IsAddTorsionFree A :=

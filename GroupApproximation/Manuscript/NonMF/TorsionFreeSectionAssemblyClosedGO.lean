@@ -6,7 +6,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # `cor:regular-nonmf-algebra` with both C⋆-algebraic inputs discharged
 
-The printed proof of `cor:regular-nonmf-algebra` (tex lines 1724–1736) cites two
+The printed proof of `cor:regular-nonmf-algebra` cites two
 C⋆-algebraic theorems, and both are proved:
 
 * Dahmani–Guirardel–Osin, Theorem 2.35: `TorsionFreePrinted.dgoTheorem235Printed`,
@@ -99,7 +99,7 @@ theorem manuscriptRegularNonMFAlgebraOsin_of_leastAreaLeaves_closedCitations
 
 /-! ## Over the inputs of `thm:torsion-free` alone -/
 
-/-- **`cor:regular-nonmf-algebra`, along the printed proof** (tex line 1718), from
+/-- **`cor:regular-nonmf-algebra`, along the printed proof**, from
 the inputs of `thm:torsion-free` alone. -/
 theorem manuscriptRegularNonMFAlgebra_of_hullLeaves_closedGO
     (hgreendlinger :

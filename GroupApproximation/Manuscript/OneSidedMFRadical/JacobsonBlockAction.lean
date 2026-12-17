@@ -9,8 +9,7 @@ import Mathlib.Tactic.NoncommRing
 /-!
 # `EL_n(J)` acting on `V^n`, and each transvection as a relative root
 
-`non_mf_groups_exist.tex`, the remark after `prop:torsion-defect-ring`
-(tex lines 1131--1138):
+`non_mf_groups_exist.tex`, the remark after `prop:torsion-defect-ring`:
 
 > Over `F_2` every element of `GL_fs(V^n)` is a product of transvections, and each
 > transvection is a relative root `e_{ij}(f_{uv})` or, inside one coordinate, the

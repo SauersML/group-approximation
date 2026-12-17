@@ -4,8 +4,8 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # Functoriality of the vertical group `V(Γ, α)` in the pair `(Γ, α)`
 
-Manuscript `non_mf_group_notes.tex`, subsection "The heightwise abelian quotient"
-(tex lines 1943--1960): the group `G_*` is only determined up to isomorphism by the pair
+Manuscript `non_mf_group_notes.tex`, subsection "The heightwise abelian quotient": the group `G_*`
+is only determined up to isomorphism by the pair
 `(Γ_*, α)`.  The repository realizes the vertical group `V = Telescope ⋊ ℤ` for the matrix model
 `(Γ̄, conjD)`; to identify it with `G_*` one needs that an isomorphism of pairs
 `e : (Γ, α) ≅ (Δ, β)` (i.e. `e ∘ α = β ∘ e`) induces an isomorphism `V(Γ,α) ≃* V(Δ,β)`.

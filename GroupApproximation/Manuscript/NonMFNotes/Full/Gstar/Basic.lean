@@ -5,9 +5,8 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # The group `G_*`: the ascending HNN extension of `Γ_* = ℤ³ ⋊ SL₃(ℤ)`
 
-Manuscript `non_mf_group_notes.tex`, subsection "The heightwise abelian quotient"
-(tex lines 1943--1960), and the standing notation of `cor:notes-a5-relation`
-(tex lines 2052--2073):
+Manuscript `non_mf_group_notes.tex`, subsection "The heightwise abelian quotient", and the standing
+notation of `cor:notes-a5-relation`:
 
 > Let `Γ_* = ℤ³ ⋊ SL₃(ℤ)` and `α(v,A) = (2v,A)`, and let `G_*` be the ascending HNN
 > extension of `Γ_*` along `α`, `X = G_*/Γ_*`.
@@ -31,10 +30,10 @@ namespace GroupApproximation.Full.NN05
 
 noncomputable section
 
-/-- `Γ_* = ℤ³ ⋊ SL₃(ℤ)` (tex line 1944). -/
+/-- `Γ_* = ℤ³ ⋊ SL₃(ℤ)`. -/
 abbrev GammaStar : Type := AffineSL3Doubling.Gamma
 
-/-- The doubling endomorphism `α(v,A) = (2v,A)` of `Γ_*` (tex line 1944). -/
+/-- The doubling endomorphism `α(v,A) = (2v,A)` of `Γ_*`. -/
 abbrev alphaStar : GammaStar →* GammaStar := AffineSL3Doubling.alpha
 
 theorem alphaStar_injective : Function.Injective alphaStar :=
@@ -44,7 +43,7 @@ theorem alphaStar_injective : Function.Injective alphaStar :=
 abbrev doublingIso : (⊤ : Subgroup GammaStar) ≃* alphaStar.range :=
   VerticalAscendingHNN.ascendingIso alphaStar alphaStar_injective
 
-/-- **`G_*`**, the ascending HNN extension of `Γ_*` along `α` (tex lines 1944--1945),
+/-- **`G_*`**, the ascending HNN extension of `Γ_*` along `α`,
 as the literal Mathlib HNN extension with associated subgroups `Γ_*` and `α(Γ_*)`. -/
 abbrev Gstar : Type := HNNExtension GammaStar ⊤ alphaStar.range doublingIso
 
@@ -95,7 +94,7 @@ theorem gstar_hom_ext {f g : Gstar →* H} (hof : f.comp ofGamma = g.comp ofGamm
 
 end Lift
 
-/-- The coset space `X = G_*/Γ_*` (tex line 1945), with the left translation action. -/
+/-- The coset space `X = G_*/Γ_*`, with the left translation action. -/
 abbrev GstarCosets : Type := Gstar ⧸ ofGamma.range
 
 /-- The base point `Γ_* ∈ X`. -/

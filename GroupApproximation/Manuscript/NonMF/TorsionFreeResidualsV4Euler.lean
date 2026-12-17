@@ -43,7 +43,7 @@ theorem greendlinger_of_residualsV4Euler : RelativeGreendlingerQuasiGeodesicLeas
   relativeGreendlingerQuasiGeodesicLeastArea_of_residualsV4Euler hloops hpocket hcases htwogon hcopy
     heuler hcellPinch hfaces hpinch
 
-/-- **`thm:torsion-free`, exactly as printed** (tex line 284), and the abstract's torsion-free
+/-- **`thm:torsion-free`, exactly as printed**, and the abstract's torsion-free
 clause, over the V4 Euler residuals. -/
 theorem manuscriptTorsionFreeTheorem_of_residualsV4Euler : TorsionFreePrinted.PrintedTorsionFreeTheorem :=
   TorsionFreeLiteratureInputsLeastArea.manuscriptTorsionFreeTheorem_of_hullLeaves
@@ -111,7 +111,7 @@ theorem printedRegularNonMFAlgebraLimitSet_of_residualsV4Euler :
     (greendlinger_of_residualsV4Euler hloops hpocket hcases htwogon hcopy heuler hcellPinch hfaces
       hpinch)
 
-/-- **`thm:hull`, as printed** (tex line 1636), over the V4 Euler residuals. -/
+/-- **`thm:hull`, as printed**, over the V4 Euler residuals. -/
 theorem printedHullTheorem_of_residualsV4Euler :
     TorsionFreeSectionSentences.PrintedHullSmallCancellationCurrent.{0} :=
   TorsionFreeGreendlingerLeaf.printedHullTheorem_of_greendlinger

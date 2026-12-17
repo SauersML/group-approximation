@@ -5,8 +5,8 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # `thm:torsion-free` with `cor:regular-nonmf-algebra`, over the Greendlinger leaf
 
-`non_mf_groups_exist.tex`, `thm:torsion-free` (tex lines 295-301) and
-`cor:regular-nonmf-algebra` (tex lines 2203-2207), stated for one and the same
+`non_mf_groups_exist.tex`, `thm:torsion-free` and
+`cor:regular-nonmf-algebra`, stated for one and the same
 group `Q` as `TorsionFreeJoint.PrintedTorsionFreeTheoremWithRegularAlgebra`.
 
 ## Proof route

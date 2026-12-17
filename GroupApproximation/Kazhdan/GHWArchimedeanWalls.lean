@@ -28,7 +28,7 @@ module also supplies `SeparationFinite`, which this module carries as an explici
 
 ## Manuscript status
 
-Infrastructure for the Toeplitz--Jacobson remark (tex line 1146, [GHW, Theorem 4]); certifies no
+Infrastructure for the Toeplitz--Jacobson remark ([GHW, Theorem 4]); certifies no
 printed sentence on its own.
 -/
 

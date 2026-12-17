@@ -22,7 +22,7 @@ orthogonal form at representation universe `0`, which is the form `LatticeRouteI
 
 `TheoremC.KotowskiOllivierStatement` is `Hyperbolic.SharpExistence`, the field `kotowskiOllivier` of
 `TheoremC.LiteratureInputs`: the infinite finitely presented torsion-free hyperbolic group with
-property (T) inside [FFF §2], which the manuscript cites at tex line 1675.
+property (T) inside [FFF §2], which the manuscript cites in `sec:torsion-free`.
 `kotowskiOllivierStatement_of_ghb7ConjHyp` supplies it from `GHB(7)` over `hconj` and `hhyp`.  The
 non-MF manuscript names no `GHB(7)`.
 -/

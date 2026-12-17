@@ -6,7 +6,7 @@ import GroupApproximation.Meta.AxiomGuard
 # The normalized Hilbert--Schmidt norm as a normalized trace
 
 `non_mf_groups_exist.tex`, subsection "Kazhdan transport in normalized
-Hilbert--Schmidt norm", lines 405--409:
+Hilbert--Schmidt norm":
 
 > For $a\in M_d(\C)$ write
 > \[

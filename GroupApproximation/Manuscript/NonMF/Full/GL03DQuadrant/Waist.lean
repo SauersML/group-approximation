@@ -6,7 +6,7 @@ import GroupApproximation.Meta.AxiomGuard
 # The Greendlinger waist with residual 10 read as the quadrant move
 
 Osin, arXiv:math/0411039v3, §9, proof of Lemma 9.7(b).  Infrastructure for `thm:hull` in
-`non_mf_groups_exist.tex` (around line 2121); certifies no printed sentence on its own.
+`non_mf_groups_exist.tex`; certifies no printed sentence on its own.
 
 `Full.GL06.relativeGreendlinger_of_allCells_of_core` consumes residual 10,
 `GL03DKept.gl03dKept_KeptSubwalkCoreStatement`, only through

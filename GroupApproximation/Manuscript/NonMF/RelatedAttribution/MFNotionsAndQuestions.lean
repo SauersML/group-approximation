@@ -12,7 +12,7 @@ import GroupApproximation.Meta.AxiomGuard
 
 `non_mf_groups_exist.tex`, section *Related work*.
 
-**Lines 310--311** (census row `27d456b915c0`):
+**Related work** (census row `27d456b915c0`):
 
 > Blackadar and Kirchberg introduced the notions of MF and NF algebras in a
 > 1994 Oberwolfach abstract [BK94].
@@ -26,7 +26,7 @@ checks that the definitions behave as intended: NF algebras are separable,
 nuclear and MF; `ℂ` and every matrix algebra `M_{m+1}(ℂ)` are MF; and MF
 algebras are stably finite.
 
-**Lines 319--321** (census row `ba77c51e9726`):
+**Related work** (census row `ba77c51e9726`):
 
 > The question without nuclearity, whether every stably finite
 > C*-algebra is MF, is the MF problem, also posed by Blackadar and
@@ -40,7 +40,7 @@ every countable group MF, via the reduced group C*-algebra), and the negative
 answer, reused from `thm:headline`
 (`OneSidedMFRadical.manuscriptNotEverySeparableStablyFiniteCStarAlgebraIsMFRankFour`).
 
-**Lines 325--327** (census row `c8241b12c037`):
+**Related work** (census row `c8241b12c037`):
 
 > Carrión, Dadarlat, and Eckhardt introduced MF groups [CDE], and whether
 > every countable group is MF remained open [Korchagin, BDL].

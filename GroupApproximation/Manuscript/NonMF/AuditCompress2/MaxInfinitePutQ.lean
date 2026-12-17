@@ -6,7 +6,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # `q = uPu^*` and the proper isometry `s` in the proof of `prop:max-infinite`
 
-`non_mf_groups_exist.tex`, lines 759–763, inside the proof of
+`non_mf_groups_exist.tex`, inside the proof of
 `prop:max-infinite`. Here `G` contains a property-(T) subgroup `Γ` and an
 element `t` with `tΓt⁻¹ ⊊ Γ`, `P ∈ C*_max(G)` is the image of the Kazhdan
 projection of `Γ`, and `u` is the canonical unitary of `t`:

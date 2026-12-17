@@ -6,7 +6,7 @@ import GroupApproximation.Meta.AxiomGuard
 # Finite sums of affine actions, trees, and homomorphisms to `ℤ`
 
 The action step of "every countable subgroup of `GL_2` over a field has the Haagerup property"
-(`non_mf_groups_exist.tex`, the remark after `prop:torsion-defect-ring`, tex lines 1146--1147).
+(`non_mf_groups_exist.tex`, the remark after `prop:torsion-defect-ring`).
 A finitely generated subgroup of `GL_2` acts on finitely many Bruhat--Tits trees and has finitely
 many determinant valuations; the sum of the corresponding affine actions is proper when the joint
 displacement is.  This module provides the three ingredients with no literature input.

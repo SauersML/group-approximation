@@ -6,7 +6,7 @@ import GroupApproximation.Meta.AxiomGuard
 # From `ℤᵐ⁰`-valued valuations to additive valuations in `WithTop ℤ`
 
 The Bruhat--Tits tree step of the remark after `prop:torsion-defect-ring` of
-`non_mf_groups_exist.tex` (tex lines 1146--1147) is stated for a field `K` with an additive
+`non_mf_groups_exist.tex` is stated for a field `K` with an additive
 discrete valuation `v : AddValuation K (WithTop ℤ)` and a uniformizer `v π = 1`
 (`Algebra/ValuedMatrixTwo`, `Kazhdan/BruhatTitsTwoTree`).  Mathlib's places of global fields
 (`IsDedekindDomain.HeightOneSpectrum.valuation`, `RatFunc.inftyValuation`) are multiplicative

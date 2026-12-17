@@ -18,7 +18,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # GHW Theorem 4 in characteristic zero
 
-`non_mf_groups_exist.tex`, the remark after `prop:torsion-defect-ring` (tex lines 1146--1147):
+`non_mf_groups_exist.tex`, the remark after `prop:torsion-defect-ring`:
 
 > Every countable subgroup of `GL_2` over a field has the Haagerup property …
 

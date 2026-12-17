@@ -6,7 +6,7 @@ import GroupApproximation.Meta.AxiomGuard
 # Hull's finite radical `K(G)` and the class `AH₀`
 
 M. Hull, *Small cancellation in acylindrically hyperbolic groups*, arXiv:1308.4345, §5.
-`non_mf_groups_exist.tex` cites Hull's Corollary 7.4 (tex line 1682), whose statement uses
+`non_mf_groups_exist.tex` cites Hull's Corollary 7.4, whose statement uses
 the finite radical and the class `AH₀`:
 
 > In [DGO], it is shown that every `G ∈ AH` contains a maximal finite normal subgroup, called

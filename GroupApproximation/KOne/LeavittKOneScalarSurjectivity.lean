@@ -5,7 +5,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # `ScalarSurjective` from the printed Khanh--Thanh decomposition
 
-`non_mf_groups_exist.tex`, proof of `cor:leavitt-mf-quotient` (tex line 1259):
+`non_mf_groups_exist.tex`, proof of `cor:leavitt-mf-quotient`:
 
 > Khanh--Thanh show that `GL_d(R) = EL_d(R) D_d(k)`, where `D_d(k)` is the
 > abelian group of diagonal matrices with entries in `k^×`
@@ -193,7 +193,7 @@ variable (k : Type) [Field k] (d : ℕ)
 
 read as: every invertible `d × d` matrix over `L_k(1,d)` is an elementary
 matrix times a diagonal matrix whose entries are scalars from `k^×`.  This is
-the printed sentence at tex line 1259, in the form the `K₁` identification
+the printed sentence, in the form the `K₁` identification
 consumes. -/
 def PrintedKhanhThanhDiagonalDecomposition : Prop :=
   ∀ M : (Matrix (Fin d) (Fin d) (AryLeavittAlgebra k d))ˣ,

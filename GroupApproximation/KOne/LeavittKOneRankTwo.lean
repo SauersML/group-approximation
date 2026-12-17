@@ -8,8 +8,8 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # `cor:leavitt-mf-quotient`'s `K₁` identification, closed at `d = 2`
 
-`non_mf_groups_exist.tex`, `cor:leavitt-mf-quotient` (tex line 1302) and the
-sentence after it (tex line 1320):
+`non_mf_groups_exist.tex`, `cor:leavitt-mf-quotient` and the
+sentence after it:
 
 > `H/EL_d(R) ≅ K₁(R) ≅ k^×/(k^×)^{d-1}`
 

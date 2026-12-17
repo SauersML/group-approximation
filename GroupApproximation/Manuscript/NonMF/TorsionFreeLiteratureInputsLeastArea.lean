@@ -40,8 +40,8 @@ two fields are closed producers, taken directly rather than through
 
 Kotowski–Kotowski / Ollivier–Wise is the named hypothesis `hKO`.
 
-`fournierFacioParagraph_of_leastAreaLeaves` is the paragraph of tex lines
-1675–1685 from these inputs and a finitely presented infinite simple torsion-free
+`fournierFacioParagraph_of_leastAreaLeaves` is the Fournier-Facio paragraph
+from these inputs and a finitely presented infinite simple torsion-free
 group (`hW`, the Hyde–Lodha slot), through
 `TorsionFreePrinted.fournierFacioParagraph_of_literatureInputs`.  The section's
 endpoints over the least-area leaves then need no paragraph hypothesis.
@@ -108,7 +108,7 @@ theorem literatureInputs_of_leastAreaLeaves
     hullCommonQuotient :=
       HullSC.hullCommonQuotient_of_leastAreaLeaves hgreendlinger hbridge }
 
-/-- **The Fournier-Facio paragraph** (tex lines 1675–1685), from the least-area
+/-- **The Fournier-Facio paragraph**, from the least-area
 leaves, Kotowski–Kotowski / Ollivier–Wise, and a finitely presented infinite simple
 torsion-free group. -/
 theorem fournierFacioParagraph_of_leastAreaLeaves
@@ -120,7 +120,7 @@ theorem fournierFacioParagraph_of_leastAreaLeaves
   fournierFacioParagraph_of_literatureInputs
     (literatureInputs_of_leastAreaLeaves hgreendlinger hbridge hKO) hW
 
-/-- **`thm:torsion-free`, exactly as printed** (tex line 284), over the least-area
+/-- **`thm:torsion-free`, exactly as printed**, over the least-area
 leaves, with the paragraph produced rather than assumed. -/
 theorem manuscriptTorsionFreeTheorem_of_hullLeaves
     (hgreendlinger :

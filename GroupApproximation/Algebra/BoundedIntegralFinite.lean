@@ -9,7 +9,7 @@ import GroupApproximation.Meta.AxiomGuard
 # Elements integral over `k[t_1, …, t_d]` with bounded valuations at infinity
 
 A step toward "every countable subgroup of `GL_2` over a field has the Haagerup property"
-(`non_mf_groups_exist.tex`, the remark after `prop:torsion-defect-ring`, tex lines 1146--1147).
+(`non_mf_groups_exist.tex`, the remark after `prop:torsion-defect-ring`).
 
 Let `k` be a finite field, `B = k[t_1, …, t_d]` with `d ≥ 1`, `L = k(t_1, …, t_d)` and `K / L` a
 finite separable extension.  The places of `K` over the total-degree place of `L`

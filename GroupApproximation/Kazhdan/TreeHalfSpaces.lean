@@ -6,8 +6,8 @@ import Mathlib.Combinatorics.SimpleGraph.Walk.Maps
 # A group with property `(T)` acting on a tree has bounded orbits
 
 The tree step of the Guentner--Higson--Weinberger argument used in
-`non_mf_groups_exist.tex` (the remark after `prop:torsion-defect-ring`,
-tex lines 1146--1150): `GL_2` over a field with a discrete valuation acts on the
+`non_mf_groups_exist.tex` (the remark after `prop:torsion-defect-ring`): `GL_2` over a field with a
+discrete valuation acts on the
 Bruhat--Tits tree, and a Kazhdan subgroup must have bounded orbits there.
 This module proves the tree statement for an arbitrary action of a group by
 graph automorphisms on an arbitrary combinatorial tree.

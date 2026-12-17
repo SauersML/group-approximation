@@ -6,7 +6,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # `C_4(R, I)` is the preimage of the centre of `GL_4(R/I)`
 
-`non_mf_groups_exist.tex`, proof of the binary example (tex lines 1193--1200):
+`non_mf_groups_exist.tex`, proof of the binary example:
 
 > there is an ideal `I` of `R` with `EL_4(R,I) ≤ N ≤ C_4(R,I)`,
 > where `EL_4(R,I)` is the normal closure in `EL_4(R)` of the

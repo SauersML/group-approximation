@@ -4,7 +4,7 @@ import GroupApproximation.Manuscript.NonMFNotes.Full.TWWUCT.HKTAlgebraDef
 # Ideals of the HKT algebra supported on a subset
 
 Lane TWWUCT-E (WO-TWWUCT-E), manuscript label `thm:fixed-radical-membership` (UCT input,
-`non_mf_group_notes.tex` L1370--1378).  Higson--Kasparov (Invent. Math. 144 (2001), §9) and
+`non_mf_group_notes.tex`).  Higson--Kasparov (Invent. Math. 144 (2001), §9) and
 Tu (K-Theory 17 (1999), Prop. 10.7) prove that the proper crossed product `A(H) ⋊_r G` lies in the
 bootstrap class.  They exhaust the proper `G`-space `ℝ × H` by `G`-invariant open sets `W` and use
 the ideals `I_W ⊆ A(H)` of functions vanishing off `W`.  This file defines these ideals.

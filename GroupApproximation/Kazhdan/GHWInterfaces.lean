@@ -6,7 +6,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # The two interfaces of Guentner--Higson--Weinberger's Theorem 4
 
-`non_mf_groups_exist.tex`, the remark after `prop:torsion-defect-ring` (tex line 1146):
+`non_mf_groups_exist.tex`, the remark after `prop:torsion-defect-ring`:
 
 > Every countable subgroup of `GL_2` over a field has the Haagerup property [GHW, Theorem 4] …
 

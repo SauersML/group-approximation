@@ -5,8 +5,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # `thm:hull` over the five open residuals of the Greendlinger waist
 
-Lane gl-assembly-05.  `non_mf_groups_exist.tex`, lines 2121–2126 (census line 2122; line 1636 in
-older numberings), `\label{thm:hull}`:
+Lane gl-assembly-05.  `non_mf_groups_exist.tex`, `\label{thm:hull}`:
 
 > Let $G$ be acylindrically hyperbolic, let $N\le G$ be suitable with respect to $A$, and let
 > $g_1,\dots,g_m\in G$.  Then there is a surjective homomorphism $\varphi\colon G\to Q$ such that
@@ -58,7 +57,7 @@ theorem leastAreaLeaf_of_openResidualsBelow
 
 #audit_axioms GroupApproximation.Manuscript.NonMF.GreendlingerClosedHull.leastAreaLeaf_of_openResidualsBelow
 
-/-- **`thm:hull` as printed, at Hull's Cayley-graph notion** (tex lines 2121–2126), over the five
+/-- **`thm:hull` as printed, at Hull's Cayley-graph notion**, over the five
 open residuals of the Below Greendlinger waist. -/
 theorem manuscriptSentence_hullTheorem_of_openResidualsBelow
     (hopen :
@@ -69,7 +68,7 @@ theorem manuscriptSentence_hullTheorem_of_openResidualsBelow
 
 #audit_axioms GroupApproximation.Manuscript.NonMF.GreendlingerClosedHull.manuscriptSentence_hullTheorem_of_openResidualsBelow
 
-/-- **`thm:hull` at Osin's notion** (tex lines 2121–2126), over the five open residuals of the
+/-- **`thm:hull` at Osin's notion**, over the five open residuals of the
 Below Greendlinger waist. -/
 theorem manuscriptSentence_hullTheoremOsin_of_openResidualsBelow
     (hopen :
@@ -80,7 +79,7 @@ theorem manuscriptSentence_hullTheoremOsin_of_openResidualsBelow
 
 #audit_axioms GroupApproximation.Manuscript.NonMF.GreendlingerClosedHull.manuscriptSentence_hullTheoremOsin_of_openResidualsBelow
 
-/-- **`thm:hull` at the limit-set notion** (tex lines 2121–2126), over the five open residuals of
+/-- **`thm:hull` at the limit-set notion**, over the five open residuals of
 the Below Greendlinger waist. -/
 theorem manuscriptSentence_hullTheoremLimitSet_of_openResidualsBelow
     (hopen :
@@ -91,8 +90,8 @@ theorem manuscriptSentence_hullTheoremLimitSet_of_openResidualsBelow
 
 #audit_axioms GroupApproximation.Manuscript.NonMF.GreendlingerClosedHull.manuscriptSentence_hullTheoremLimitSet_of_openResidualsBelow
 
-/-- **`thm:hull` at a torsion-free ambient group**, the case the proof of `lem:saturation` applies
-(tex lines 2150–2155), over the five open residuals of the Below Greendlinger waist. -/
+/-- **`thm:hull` at a torsion-free ambient group**, the case the proof of `lem:saturation` applies,
+over the five open residuals of the Below Greendlinger waist. -/
 theorem manuscriptSentence_hullSmallCancellationTorsionFree_of_openResidualsBelow
     (hopen :
       GGT.VanKampen.GreendlingerLeaf.AsmWaist.GreendlingerOpenResidualsBelowStatement.{0, 0, 0}) :

@@ -73,7 +73,7 @@ import GroupApproximation.Sofic.OpToHSShadowResidual
 /-!
 # Audit gate: `sec:compression-radical` (One-sided compression)
 
-`non_mf_groups_exist.tex` lines 346–784.
+`non_mf_groups_exist.tex`.
 
 Every census row in this range with status `formalized` or `definition` names Lean
 declarations, and so does every structural or attribution row that carries a mathematical

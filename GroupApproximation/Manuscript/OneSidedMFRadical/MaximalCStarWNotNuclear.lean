@@ -10,7 +10,7 @@ import GroupApproximation.Meta.AxiomGuard
 
 ## The printed sentence
 
-`non_mf_groups_exist.tex`, line 271 (anchor string "is not nuclear, since"):
+`non_mf_groups_exist.tex` (anchor string "is not nuclear, since"):
 
 > here `C^*_{\max}(W)` is not nuclear, since `W` is not amenable.
 

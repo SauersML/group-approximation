@@ -5,7 +5,7 @@ import GroupApproximation.Meta.AxiomGuard
 # `lem:rank-two`, the printed proof sentence by sentence
 
 `non_mf_groups_exist.tex`, Section `sec:one-sided-inverses`, the proof of
-Lemma `lem:rank-two` (tex lines 829-853 at origin/main `73c867c5b`):
+Lemma `lem:rank-two`:
 
 > The matrix `e₁₂(v)e₂₁(b)e₁₂(-v)` has rows `(1+vb, -vbv)` and `(b, 1-bv)`, so
 > for `bv=0` it is `(1+vb 0; b 1)`, and multiplying by `e₂₁(-b)` gives

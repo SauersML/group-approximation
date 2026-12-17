@@ -4,7 +4,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # The least-area Greendlinger leaf at `.{0,0,0}` over the five open residuals
 
-Lane gl-assembly-08 (proof-step sentences of `sec:torsion-free`, tex lines 2129–2182 of
+Lane gl-assembly-08 (proof-step sentences of `sec:torsion-free` of
 `non_mf_groups_exist.tex`) was planned to apply the hypothesis-free leaf
 `GreendlingerLeaf.AsmClose.relativeGreendlingerQuasiGeodesicLeastAreaClosed` (lane gl-assembly-04).
 That theorem is not on disk: the five region endpoints (residuals 01, 04, 06, 07 and 10 of the

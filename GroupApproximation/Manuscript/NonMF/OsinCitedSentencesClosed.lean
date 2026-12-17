@@ -21,7 +21,7 @@ The census rows for the two sentences name two carriers each, one per clause.
 This module states each **whole printed sentence** as one named `Prop` and proves
 it with no hypothesis, so a row can name a single closed endpoint.
 
-## `lem:saturation`, proof, first sentence (tex lines 1659–1662)
+## `lem:saturation`, proof, first sentence
 
 > The subgroup `N` is normal, and it is infinite because `G` is torsion-free and
 > `N ≠ 1`, so it acts non-elementarily on `Cay(G,A)` by Osin [Lemma 7.1]; since
@@ -35,7 +35,7 @@ Theorem 3.12, bundled as `HullGeneratingSet`.  The sentence uses only that `G` i
 torsion-free and that `N` is normal and nontrivial, so the proposition is stated
 at those hypotheses; the lemma's other hypotheses on `G` are not needed.
 
-## `cor:regular-nonmf-algebra`, proof, first sentence (tex lines 1725–1728)
+## `cor:regular-nonmf-algebra`, proof, first sentence
 
 > The group `Q` is countable, torsion-free, and acylindrically hyperbolic, so it
 > contains a non-degenerate hyperbolically embedded subgroup [Osin, Theorem 1.2]

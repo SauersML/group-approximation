@@ -5,7 +5,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # The inverse-limit core `Y_*`
 
-`non_mf_groups_exist.tex`, lines 1433–1439 (proof of `lem:chain-core-models`, general `X`):
+`non_mf_groups_exist.tex` (proof of `lem:chain-core-models`, general `X`):
 "Thus $\rho_{lm}(Y_l)\subseteq Y_m$, and
 \[ Y_* =\bigcap_m\pi_m^{-1}(Y_m),\qquad \pi_m(Y_*)=\bigcap_{l\ge m}\rho_{lm}(Y_l). \]
 The second equality follows from compactness in the fibers."

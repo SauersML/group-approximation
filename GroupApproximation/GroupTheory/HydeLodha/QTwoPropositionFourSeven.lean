@@ -7,7 +7,7 @@ import GroupApproximation.Meta.AxiomGuard
 "For `Γ` so that `Q_n ≤ Γ ≤ Γ_n` and every nonempty finite set `K ⊂ ℤ[1/η_n]`, `Γ_K = Γ_{K+ℤ}` is of
 type `F_∞`."  Here `n = 2` and `ℤ[1/η_2] = ℤ[1/6]`; type `F_∞` is read as finitely presented, which is
 all that the finitely presented infinite simple subgroup `J ≤ G_0` of `non_mf_groups_exist.tex`
-(line 1679) consumes.
+consumes.
 
 * `stabK_eq_stabK_addIntSet`: the printed identity `Γ_K = Γ_{K+ℤ}` for `Γ ≤ Γ₂`, since elements of
   `Γ₂` commute with integer translation;

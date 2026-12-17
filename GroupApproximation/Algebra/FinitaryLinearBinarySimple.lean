@@ -8,8 +8,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # Over `F_2` the finitary linear group is infinite and simple
 
-`non_mf_groups_exist.tex`, the remark after `prop:torsion-defect-ring`
-(tex lines 1141--1145):
+`non_mf_groups_exist.tex`, the remark after `prop:torsion-defect-ring`:
 
 > `Rad_MF(EL_n(J)) = EL_n(J,JeJ) ≅ ⋃_N SL_N(F_2)`, an infinite simple locally
 > finite group.

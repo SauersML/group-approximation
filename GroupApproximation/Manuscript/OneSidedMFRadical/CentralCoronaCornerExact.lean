@@ -4,7 +4,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # `lem:central-corona-corner` at the printed generality
 
-`non_mf_groups_exist.tex`, Lemma `lem:central-corona-corner` (tex lines 627–639 at 68481e4d7):
+`non_mf_groups_exist.tex`, Lemma `lem:central-corona-corner`:
 
 > Let `ρ : G → U(𝒬_d)` be a homomorphism from a countable group, and let `q ∈ 𝒬_d` be a nonzero
 > projection commuting with `ρ(G)`.  Discard the coordinates on which a fixed projection lift of `q`

@@ -12,7 +12,7 @@ import Mathlib.Tactic.NoncommRing
 # The MF radical along embeddings, conjugation and restriction images
 
 `non_mf_groups_exist.tex`, proof of Corollary `cor:dynamic-rank-budget`
-(`\label{cor:dynamic-rank-budget}`, tex lines 1696–1767).  The printed proof ends
+(`\label{cor:dynamic-rank-budget}`).  The printed proof ends
 with four group-theoretic moves and one ring-theoretic move, none of which uses the
 dynamics.  They are proved here once, for arbitrary groups and rings, and the
 printed assembly consumes them.

@@ -4,8 +4,8 @@ import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 /-!
 # Block stabilizers of the finitary linear group are general linear groups
 
-`non_mf_groups_exist.tex`, the remark after `prop:torsion-defect-ring`
-(tex lines 1141--1145), identifies the finitary group with a directed union of
+`non_mf_groups_exist.tex`, the remark after `prop:torsion-defect-ring`, identifies the finitary
+group with a directed union of
 matrix groups, `⋃_N SL_N(F_2)`.  This module supplies the identification of
 each piece: for a finite set `T` of basis indices, the automorphisms supported on
 `T` are exactly the block matrices

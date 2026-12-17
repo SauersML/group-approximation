@@ -15,7 +15,7 @@ full-complementary-idempotent criterion; the declarations below are unchanged.
 
 # `non_mf_groups_exist.tex`, section "The binary Leavitt group": sentence-level closure
 
-`non_mf_groups_exist.tex`, tex lines 1034–1336: the section's opening two
+`non_mf_groups_exist.tex`: the section's opening two
 sentences, the three sentences of "The self-compression" that are not already
 covered elsewhere, the three sentences of the proof of `lem:tau-elementary`,
 one sentence each of the proofs of `prop:leavitt-compression` and
@@ -73,7 +73,7 @@ instance locally, and a `local instance` is not exported to importing
 modules. -/
 local instance sentenceCountableH : Countable H := RankTwelveEndpoint.countable
 
-/-! ## Section intro (tex lines 1036–1039)
+/-! ## Section intro
 
 "The Leavitt relations give `τ∈H` with `τLτ⁻¹≤L` for a copy `L` of `EL₃(R)`
 and a nontrivial `d∈𝔇_H(L)`.  Simplicity of `H` then gives `𝔇_H(L)=H`."
@@ -128,7 +128,7 @@ theorem sentence_leavittGroupIntro_defect_eq_top : printedDefect corner = ⊤ :=
     exact defect_mem_printedDefect_corner
   · exact htop
 
-/-! ## "The self-compression" (tex lines 1091–1112) -/
+/-! ## "The self-compression" -/
 
 /-- **Key `f634e1e898c5`.**  "Finally, `t₀Ψ(A)s₀=A`, so `Ψ` is injective and
 restricts to an injective group homomorphism `GL₃(R)→GL₃(R)`."
@@ -178,7 +178,7 @@ theorem sentence_selfCompression_Y_eq_Xinv :
   ⟨RankTwelve.shift_mul_shiftInv leavittFamily,
     RankTwelve.shiftInv_mul_shift leavittFamily⟩
 
-/-! ## Proof of `lem:tau-elementary` (tex lines 1147–1163) -/
+/-! ## Proof of `lem:tau-elementary` -/
 
 /-- **Key `82228a3601f0`.**  "For `B∈M_6(R)`, the block matrices
 `[I B;0 I]` and `[I 0;B I]` lie in `EL₁₂(R)`: they are the products of the
@@ -251,7 +251,7 @@ theorem sentence_tauElementary_tau_product_of_six :
     flat12Units_elementary_mem 1 0 (by decide) _,
     flat12Units_elementary_mem 0 1 (by decide) _⟩
 
-/-! ## Proof of `prop:defect` (tex lines 1283–1310) -/
+/-! ## Proof of `prop:defect` -/
 
 /-- **Key `652fb23b39a2`.**  "The identity `[e_ij(a),e_jk(b)]=e_ik(ab)` then
 gives `d=e_02(q)`, which is nontrivial because `q≠0`."
@@ -292,7 +292,7 @@ theorem sentence_defectProof_simple_normally_generates :
     exact hmem
   · exact htop
 
-/-! ## Proof of `thm:headline` (tex lines 1310–1332) -/
+/-! ## Proof of `thm:headline` -/
 
 /-- **Key `cfcd74af2c13`.**  "The identities `e_ij(a+b)=e_ij(a)e_ij(b)` and
 `[e_ik(a),e_kj(b)]=e_ij(ab)` show inductively that `Y` generates all
@@ -324,8 +324,8 @@ theorem sentence_headlineProof_H_fg_and_propertyT :
     Group.FG H ∧ HasKazhdanPropertyT.{0, 0} H :=
   ⟨RankTwelveEndpoint.finitelyGenerated, RankTwelveEndpoint.hasKazhdanPropertyT⟩
 
-/-- **Key `fc0a614cc21f`.**  "Proposition~\ref{prop:simple} shows that `H` is
-nontrivial and simple." (`non_mf_groups_exist.tex`, proof of
+/-- **Key `fc0a614cc21f`.**  "Proposition `prop:simple` of the earlier rank-twelve
+presentation shows that `H` is nontrivial and simple." (`non_mf_groups_exist.tex`, proof of
 `thm:headline`.) -/
 theorem sentence_headlineProof_simple_gives_nontrivial_simple :
     Nontrivial H ∧ IsSimpleGroup H :=

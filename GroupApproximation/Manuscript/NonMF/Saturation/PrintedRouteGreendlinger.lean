@@ -9,7 +9,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # `lem:saturation` along the printed route, `A' ⊇ A`
 
-`non_mf_groups_exist.tex`, lines 2136–2156:
+`non_mf_groups_exist.tex`:
 
 > **Lemma (saturation).** Let `G` be finitely presented, torsion-free, and
 > acylindrically hyperbolic, and let `N ⊴ G` be nontrivial. Then there is a
@@ -57,7 +57,7 @@ open GroupApproximation.Manuscript.NonMF.TorsionFree
 
 universe u
 
-/-- **The proof of `lem:saturation` after `thm:hull`** (tex lines 2150–2155),
+/-- **The proof of `lem:saturation` after `thm:hull`**,
 unconditionally. `thm:hull` has been applied to `N₀ = ⟨h₁,h₂⟩ ≤ N` at a finite
 generating family `t` of `G`, and its output with the kernel datum is `H`. Then
 `Q = ⟨q(t)⟩ ≤ q(N₀) ≤ q(N) ≤ Q`, `Q = ⟨q h₁, q h₂⟩`, `Q` is torsion-free by the
@@ -99,7 +99,7 @@ theorem saturationQuotient_of_hullQuotientNG {G : Type u} [Group G]
 #audit_axioms saturationQuotient_of_hullQuotientNG
 
 /-- **"Apply Theorem `thm:hull` to `N₀`, with respect to `A'`, with `g₁,…,g_m` a
-finite generating set of `G`."** (tex line 2144).
+finite generating set of `G`."**.
 
 Over a finitely presented, torsion-free, acylindrically hyperbolic `G` with `N`
 suitable with respect to `A`: the pair sentence (closed) gives `A' ⊇ A` and
@@ -128,7 +128,7 @@ theorem manuscriptSentence_saturationApplyHullPrintedRoute_of_greendlinger
 
 #audit_axioms manuscriptSentence_saturationApplyHullPrintedRoute_of_greendlinger
 
-/-- **`lem:saturation`** (tex lines 2136–2141) along the printed proof, with the
+/-- **`lem:saturation`** along the printed proof, with the
 pair taken at `A' ⊇ A` from Hull's Corollary 5.7 and Lemma 5.8. `N` is suitable
 by Osin's Lemma 7.1 (closed) together with torsion-freeness. **Partial:** the
 proof applies `thm:hull`, which is over the least-area Greendlinger leaf

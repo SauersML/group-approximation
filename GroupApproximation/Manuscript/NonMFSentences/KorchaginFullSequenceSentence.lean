@@ -6,7 +6,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # Korchagin's reformulation, along the full sequence
 
-`non_mf_groups_exist.tex`, the introduction (line 98):
+`non_mf_groups_exist.tex`, the introduction:
 
 > For countable `G`, the second condition may equivalently be required along
 > the full sequence with a constant independent of

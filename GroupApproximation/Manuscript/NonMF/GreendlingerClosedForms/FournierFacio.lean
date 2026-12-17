@@ -6,7 +6,7 @@ import GroupApproximation.Meta.AxiomGuard
 # The Fournier-Facio paragraph forms over the five open residuals
 
 Lane gl-assembly-09.  `non_mf_groups_exist.tex`, the Fournier-Facio paragraph before the proof of
-`\label{thm:torsion-free}` (census line 2160; lines 1675–1685 in older numberings):
+`\label{thm:torsion-free}`:
 
 > Fournier-Facio constructs a finitely presented torsion-free group $G_0$ with property (T), a
 > subgroup $\Gamma\le G_0$ with property (T), an element $t\in G_0$ with $t\Gamma t^{-1}\le\Gamma$,
@@ -20,8 +20,8 @@ remaining hypothesis `hopen` is explained in `GreendlingerClosedForms/Leaf`.
 
 namespace GroupApproximation.Manuscript.NonMF.GreendlingerClosedForms
 
-/-- **Fournier-Facio's Proposition 2.3, the manuscript quotient field** (tex lines 1675–1680,
-`\cite[\S2]{FFF}`), over the five open residuals of the Below Greendlinger waist. -/
+/-- **Fournier-Facio's Proposition 2.3, the manuscript quotient field** (`\cite[\S2]{FFF}`), over
+the five open residuals of the Below Greendlinger waist. -/
 theorem manuscriptSentence_fournierFacioQuotientStatementForm_of_openResidualsBelow
     (hopen :
       GGT.VanKampen.GreendlingerLeaf.AsmWaist.GreendlingerOpenResidualsBelowStatement.{0, 0, 0}) :
@@ -31,7 +31,7 @@ theorem manuscriptSentence_fournierFacioQuotientStatementForm_of_openResidualsBe
 
 #audit_axioms GroupApproximation.Manuscript.NonMF.GreendlingerClosedForms.manuscriptSentence_fournierFacioQuotientStatementForm_of_openResidualsBelow
 
-/-- **Hull's Corollary 7.4, in the form the Fournier-Facio paragraph uses** (tex lines 1680–1683),
+/-- **Hull's Corollary 7.4, in the form the Fournier-Facio paragraph uses**,
 over the five open residuals of the Below Greendlinger waist. -/
 theorem manuscriptSentence_hullCommonQuotientForm_of_openResidualsBelow
     (hopen :
@@ -42,7 +42,7 @@ theorem manuscriptSentence_hullCommonQuotientForm_of_openResidualsBelow
 
 #audit_axioms GroupApproximation.Manuscript.NonMF.GreendlingerClosedForms.manuscriptSentence_hullCommonQuotientForm_of_openResidualsBelow
 
-/-- **The five literature inputs of the Fournier-Facio paragraph** (tex lines 1675–1683), over the
+/-- **The five literature inputs of the Fournier-Facio paragraph**, over the
 five open residuals of the Below Greendlinger waist. -/
 theorem manuscriptSentence_literatureInputsForm_of_openResidualsBelow
     (hopen :
@@ -53,7 +53,7 @@ theorem manuscriptSentence_literatureInputsForm_of_openResidualsBelow
 
 #audit_axioms GroupApproximation.Manuscript.NonMF.GreendlingerClosedForms.manuscriptSentence_literatureInputsForm_of_openResidualsBelow
 
-/-- **The Fournier-Facio paragraph** (tex lines 1675–1685), over the five open residuals of the
+/-- **The Fournier-Facio paragraph**, over the five open residuals of the
 Below Greendlinger waist. -/
 theorem manuscriptSentence_fournierFacioParagraphForm_of_openResidualsBelow
     (hopen :

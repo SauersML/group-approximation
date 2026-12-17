@@ -16,7 +16,7 @@ The standing hypothesis of the section (`sec:chain-core`, tex 1343):
 > Let $X$ be a nonempty compact metrizable zero-dimensional space, and let $T\colon X\to X$ be a
 > homeomorphism.
 
-The endpoints of `Manuscript/NonMF/RankBudget/TowerCorner` (lines 70, 94, 125) carry an extra
+The endpoints of `Manuscript/NonMF/RankBudget/TowerCorner` carry an extra
 hypothesis `hr : 1 ≤ r`, which the tex never prints.  This module restates the three sentences
 with `hr` removed, replacing it by the printed hypothesis `[Nonempty X]` (tex 1343).
 

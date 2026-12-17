@@ -8,8 +8,8 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # Diagonal phase unitaries
 
-Manuscript `non_mf_group_notes.tex`, `thm:notes-abelian-boundary` (tex lines 2078--2160),
-torsion-free half of the proof (tex lines 2098--2150). The proof puts phase unitaries on
+Manuscript `non_mf_group_notes.tex`, `thm:notes-abelian-boundary`,
+torsion-free half of the proof. The proof puts phase unitaries on
 `ℓ²(F_n)`:
 `D_n(a) δ_y = e^{i θ(a) f_n(y)} δ_y` and `Λ_n(g) δ_y = δ_{q_n(g) y}`.
 
@@ -50,7 +50,7 @@ theorem circleDiag_mem (v : Y → ℝ) : circleDiag Y v ∈ Matrix.unitaryGroup 
   rw [Matrix.diagonal_conjTranspose, Matrix.diagonal_mul_diagonal]
   exact (congrArg Matrix.diagonal (funext hentry)).trans Matrix.diagonal_one
 
-/-- The diagonal unitary `δ_y ↦ e^{i v(y)} δ_y` (tex line 2126, `D_n(a)`). -/
+/-- The diagonal unitary `δ_y ↦ e^{i v(y)} δ_y` (`D_n(a)`). -/
 def diagUnitary (v : Y → ℝ) : Matrix.unitaryGroup Y ℂ :=
   ⟨circleDiag Y v, circleDiag_mem Y v⟩
 
@@ -104,7 +104,7 @@ theorem two_le_opLength_diag {v : Y → ℝ} (y₀ : Y) (h : v y₀ = Real.pi) :
   exact le_of_eq (by rw [hval, norm_neg, Complex.norm_two])
 
 /-- Conjugating a diagonal unitary by a permutation unitary translates its phase:
-`Λ(σ) D(v) Λ(σ)* = D(v ∘ σ⁻¹)` (tex lines 2129--2133). -/
+`Λ(σ) D(v) Λ(σ)* = D(v ∘ σ⁻¹)`. -/
 theorem perm_conj_diagUnitary (σ : Equiv.Perm Y) (v : Y → ℝ) :
     permUnitaryHom Y σ * diagUnitary Y v * (permUnitaryHom Y σ)⁻¹ =
       diagUnitary Y (fun y => v (σ⁻¹ y)) := by

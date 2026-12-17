@@ -4,7 +4,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # The canonical trace is determined by its values on the canonical unitaries
 
-`non_mf_groups_exist.tex`, lines 1827--1834:
+`non_mf_groups_exist.tex`:
 
 > For a countable group $G$, let $u_g$ denote the canonical unitary in
 > $C^*_{\max}(G)$.  The canonical trace $\tau_G$ is determined by

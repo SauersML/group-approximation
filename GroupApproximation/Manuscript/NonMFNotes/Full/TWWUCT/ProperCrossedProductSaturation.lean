@@ -5,7 +5,7 @@ import GroupApproximation.Manuscript.NonMFNotes.Full.TWWUCT.HKTAmbientAction
 # Saturations and invariant exhaustions for proper actions
 
 Lane TWWUCT-E (WO-TWWUCT-E), manuscript label `thm:fixed-radical-membership` (UCT input,
-`non_mf_group_notes.tex` L1370--1378).  Tu (K-Theory 17 (1999), §10) and Higson--Kasparov
+`non_mf_group_notes.tex`).  Tu (K-Theory 17 (1999), §10) and Higson--Kasparov
 (Invent. Math. 144 (2001), §9) put the proper crossed product `A(H) ⋊_r G` in the bootstrap class
 by exhausting the proper `G`-space by invariant open sets
 

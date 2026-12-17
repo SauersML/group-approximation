@@ -4,7 +4,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # The intertwining identity, entry by entry
 
-`non_mf_groups_exist.tex`, proof of Lemma `lem:ring-compression-cell`, lines 903--908:
+`non_mf_groups_exist.tex`, proof of Lemma `lem:ring-compression-cell`:
 
 > \[ u\,e_{ij}(a)=e_{ij}(sat)\,u: \]
 > both sides differ from $u$ by one entry, $sa$ in position $(i,j)$, since on the

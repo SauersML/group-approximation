@@ -5,8 +5,7 @@ import GroupApproximation.Manuscript.NonMF.Full.GL03C.PocketListing
 # The rose planarity core from a filtered walk
 
 Osin, arXiv:math/0411039v3, §9, proof of Lemma 9.7(b): the subdiagram `Γ_1` with
-`∂Γ_1 = s_1 t_1 s_2 t_2`.  This is infrastructure for `thm:hull` in `non_mf_groups_exist.tex`
-(around line 2121).
+`∂Γ_1 = s_1 t_1 s_2 t_2`.  This is infrastructure for `thm:hull` in `non_mf_groups_exist.tex`.
 
 * `RoseFilterWalkStatement`: the geometric content of the rose step.  It asks for the extremal
   region `r` of `RoseExtremalJunctionStatement` with the source cell `K.source`, and:

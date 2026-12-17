@@ -11,7 +11,7 @@ import GroupApproximation.Meta.AxiomGuard
 # Hull, Corollary 7.4
 
 M. Hull, *Small cancellation in acylindrically hyperbolic groups*, arXiv:1308.4345, §7.
-`non_mf_groups_exist.tex` cites this corollary at tex line 1682.
+`non_mf_groups_exist.tex` cites this corollary in the Fournier-Facio paragraph.
 
 > **Corollary 7.4.** Let `G₁, G₂ ∈ AH` with `G₁` finitely generated, `G₂` countable.  Then there
 > exists a non-virtually cyclic group `Q` and surjective homomorphisms `αᵢ : Gᵢ → Q` for

@@ -22,7 +22,7 @@ This module composes them.
 ## Manuscript status
 
 The citation *"Dahmani, Guirardel, and Osin give simplicity and uniqueness of the
-trace"* in the proof of `cor:regular-nonmf-algebra` (tex line 1728).
+trace"* in the proof of `cor:regular-nonmf-algebra`.
 -/
 
 namespace GroupApproximation

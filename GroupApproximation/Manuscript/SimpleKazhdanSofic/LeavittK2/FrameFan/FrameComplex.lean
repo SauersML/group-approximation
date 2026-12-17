@@ -9,7 +9,7 @@ import GroupApproximation.Meta.AxiomGuard
 # `X_4(L)` is simply connected, modulo the rank-four frame cone
 
 Lane `sk-leavitt-10`.  Khanh (arXiv:2609.08428v1), tex l.539: "The complex $X_4(R)$ is the
-ordered frame complex used in Proposition~\ref{prop:frame-cone}, with complements forgotten.
+ordered frame complex used in Proposition [`prop:frame-cone`], with complements forgotten.
 According to that proposition, any finite collection of vertices and edges has a common apex
 ... Thus $|X_4(R)|$ is connected and simply connected."  Tex l.360 (`prop:frame-cone`): "For a
 finite family of simplices of $X_r(R)$, each having at most $r-2$ frame vectors, there is a

@@ -6,7 +6,7 @@ import Mathlib.Data.Countable.Defs
 /-!
 # Sentence-level formalization: every f.g. non-MF group is a quotient of a f.p. one
 
-This file formalizes the sentence (tex line 167, key `396318a13c21`) that
+This file formalizes the sentence (key `396318a13c21`) that
 follows Korchagin's direct-limit closure theorem in the discussion of
 `thm:recognition`:
 

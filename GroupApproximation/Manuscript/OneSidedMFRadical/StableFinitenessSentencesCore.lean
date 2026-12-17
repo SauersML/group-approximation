@@ -6,7 +6,7 @@ import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 /-!
 # Shared engine for the `lem:stable-finite` proof-sentence census
 
-`non_mf_groups_exist.tex`, Lemma `lem:stable-finite` (lines 560-597), is
+`non_mf_groups_exist.tex`, Lemma `lem:stable-finite`, is
 formalized as a closed proposition in
 `Manuscript/OneSidedMFRadical/StableFiniteness.lean`
 (`manuscriptNormMatrixCoronaStableFinite`), but by a route that does *not*
@@ -14,7 +14,7 @@ literally follow the printed proof: it reaches finiteness through the
 Neumann-series correction of `Analysis/MatrixCoronaDedekindFinite.lean` and
 the abstract Murray-von-Neumann comparison of
 `Analysis/FiniteCStarMurrayVonNeumann.lean`.  The printed proof of
-`lem:stable-finite` (lines 581-596) is a *different, concrete* argument: lift
+`lem:stable-finite` is a *different, concrete* argument: lift
 `v` to a bounded sequence `(x_n)`, correct each coordinate by the finite-matrix
 polar decomposition `u_n = x_n(x_n^*x_n)^{-1/2}` wherever it is defined, patch
 the finitely many bad coordinates to `1`, and read off `vv^*=1` from

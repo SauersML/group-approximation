@@ -7,7 +7,7 @@ import GroupApproximation.Meta.AxiomGuard
 # The residual finiteness and property (T) sentence for `Γ̄`
 
 `non_mf_groups_exist.tex`, section "Amenable traces and Clifford lamps", right
-after the display `Γ̄ = ℤ³ ⋊ SL₃(ℤ) ≤ GL₄(ℤ)` (lines 1598--1600):
+after the display `Γ̄ = ℤ³ ⋊ SL₃(ℤ) ≤ GL₄(ℤ)`:
 
 > It is residually finite, since reduction modulo a suitable integer
 > separates any two distinct integral matrices, and it has
@@ -62,7 +62,7 @@ theorem manuscriptSentence_reductionModSuitableIntegerSeparates :
   exact intCast_zmod_natAbs_add_one_ne_zero hz
     (by rw [Int.cast_sub]; exact sub_eq_zero.mpr h)
 
-/-- The printed sentence at tex lines 1598--1600: `Γ̄` is residually finite,
+/-- The printed sentence: `Γ̄` is residually finite,
 since reduction modulo a suitable integer separates any two distinct integral
 matrices, and it has property (T). -/
 def PrintedGammaBarResiduallyFiniteAndKazhdan : Prop :=

@@ -7,7 +7,7 @@ import GroupApproximation.Meta.AxiomGuard
 
 This is the analytic half of "property `(T)` implies property FA", in the form
 the Guentner--Higson--Weinberger step of `non_mf_groups_exist.tex` (the remark
-after `prop:torsion-defect-ring`, tex lines 1146--1150) needs for trees:
+after `prop:torsion-defect-ring`) needs for trees:
 a group with property `(T)` acting on a tree has bounded orbits.
 
 A *half-space system* on a `G`-set `X`, indexed by a `G`-set `D`, assigns to

@@ -6,7 +6,7 @@ import GroupApproximation.Kazhdan.TreeHalfSpaces
 # The Bruhat--Tits tree of `GL_2` over a valued field, and Kazhdan subgroups
 
 The tree step of the rank-two remark after `prop:torsion-defect-ring` of
-`non_mf_groups_exist.tex` (tex lines 1146--1150).
+`non_mf_groups_exist.tex`.
 
 For a field `K` with a discrete valuation `v` and uniformizer `π`, the vertices
 are the left cosets `GL_2(K) / S` (`S = K^× GL_2(O)`, the zero set of the

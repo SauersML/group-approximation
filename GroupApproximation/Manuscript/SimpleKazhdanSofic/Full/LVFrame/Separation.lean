@@ -14,7 +14,7 @@ prefix-incomparable remain so. Therefore
 $$(\mu_i e^M f)^*(\mu_j e^M f)=\delta_{ij}. \eqnum[eq:word-separation]$$"
 
 Khanh, tex l.350: "Choose $M$ greater than every word length occurring in the $P_i$ and set
-$x=x_0e^Mf$. Equation~\eqref{eq:word-separation} makes the support of each $P_ie^Mf$ a prefix
+$x=x_0e^Mf$. Equation [`eq:word-separation`] makes the support of each $P_ie^Mf$ a prefix
 antichain. Choose $\eta_i$ in this support. Its coefficient is $1$, so $\eta_i^*a_ix=1$".
 
 ## Route

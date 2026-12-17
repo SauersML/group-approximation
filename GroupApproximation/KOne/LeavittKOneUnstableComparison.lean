@@ -5,7 +5,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # `GL_d(R)/EL_d(R) ≅ K₁(R)`: the first printed isomorphism
 
-`non_mf_groups_exist.tex`, `cor:leavitt-mf-quotient` (tex line 1249):
+`non_mf_groups_exist.tex`, `cor:leavitt-mf-quotient`:
 
 > `H/EL_d(R) ≅ K₁(R) ≅ k^×/(k^×)^{d-1}`
 

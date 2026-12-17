@@ -4,8 +4,8 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # `cor:leavitt-mf-quotient`: `GL_d(R) = EL_d(R)D_d(k)` and `K_1(R) ≅ k^×/(k^×)^{d-1}`
 
-`non_mf_groups_exist.tex`, line 1307, the third sentence of the proof of the corollary
-`\label{cor:leavitt-mf-quotient}` (Leavitt unit groups, tex 1297), census row `4321530b3fec`:
+`non_mf_groups_exist.tex`, the third sentence of the proof of the corollary
+`\label{cor:leavitt-mf-quotient}` (Leavitt unit groups), census row `4321530b3fec`:
 
 > Khanh--Thanh show that `GL_d(R) = EL_d(R)D_d(k)`, where `D_d(k)` is the abelian group of
 > diagonal matrices with entries in `k^×`, which normalizes `EL_d(R)`, and that

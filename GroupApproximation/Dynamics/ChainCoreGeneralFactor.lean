@@ -6,7 +6,7 @@ import Mathlib.Topology.Homeomorph.Lemmas
 /-!
 # The itinerary factors of the general core
 
-`non_mf_groups_exist.tex`, proof of Lemma `lem:chain-core-models` (tex lines 1442–1445):
+`non_mf_groups_exist.tex`, proof of Lemma `lem:chain-core-models`:
 
 > Coefficient pullback gives injective unital maps of crossed products, and every locally constant
 > function is constant on a sufficiently fine partition.  Thus $R_{Y_*}$ is an increasing union of LEF

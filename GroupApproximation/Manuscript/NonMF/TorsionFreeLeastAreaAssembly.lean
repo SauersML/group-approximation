@@ -15,8 +15,7 @@ are:
   Lemma 4.4 at least-area diagrams;
 * `HullSC.RelativeIsoperimetricBridgeQuasiGeodesicEmbeddedStatement` — Osin's
   Lemma 5.1 in the embedded form, proved directly from Osin's (18)–(21);
-* `TorsionFreePrinted.FournierFacioParagraph` — the paragraph of tex lines
-  1675–1685;
+* `TorsionFreePrinted.FournierFacioParagraph` — the Fournier-Facio paragraph;
 * `TorsionFreePrinted.SimpleUniqueTraceAtHypEmbedded` and
   `TorsionFreePrinted.GerasimovaOsinTheorem11Printed` — the two C⋆-algebraic
   inputs of `cor:regular-nonmf-algebra`.
@@ -43,7 +42,7 @@ theorem hullSmallCancellationTorsionFreePrinted_of_leastAreaLeaves
   hullSmallCancellationTorsionFreePrinted_of_oneStep
     (HullSC.hullOneStepStatement_of_leastAreaLeaves hgreendlinger hbridge)
 
-/-- **`lem:saturation` as printed** (tex line 1650), from the same two leaves. -/
+/-- **`lem:saturation` as printed**, from the same two leaves. -/
 theorem printedSaturationNoOmega_of_leastAreaLeaves
     (hgreendlinger :
       GGT.VanKampen.RelativeGreendlingerQuasiGeodesicLeastAreaStatement.{0, 0, 0})
@@ -52,7 +51,7 @@ theorem printedSaturationNoOmega_of_leastAreaLeaves
   manuscriptSaturationNoOmega_of_torsionFreePrinted
     (hullSmallCancellationTorsionFreePrinted_of_leastAreaLeaves hgreendlinger hbridge)
 
-/-- **`thm:torsion-free`, exactly as printed** (tex line 284), from the
+/-- **`thm:torsion-free`, exactly as printed**, from the
 Fournier-Facio paragraph and the two Hull leaves. -/
 theorem manuscriptTorsionFreeTheorem_of_leastAreaLeaves (hFFF : FournierFacioParagraph)
     (hgreendlinger :

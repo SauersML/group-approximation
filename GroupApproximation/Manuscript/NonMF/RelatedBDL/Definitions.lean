@@ -5,7 +5,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # Related work: Bachner--Dogon--Lubotzky, the two notions
 
-Census row `9e2046c330c8`, `non_mf_groups_exist.tex` lines 351--353
+Census row `9e2046c330c8`, `non_mf_groups_exist.tex`
 (Related work):
 
 > Bachner--Dogon--Lubotzky showed that for groups of Deligne type,

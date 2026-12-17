@@ -37,7 +37,7 @@ chosen family.  It is `printedTwistedPeirceMatrixRing` for the ring and
 `printedItemAShape` for the factorization, which are already stated at that
 generality.
 
-## The Steinberg displays (tex lines 1227--1233)
+## The Steinberg displays
 
 > for distinct `i, j ≤ m-1`,
 > `e_{im}(x) = [e_{ij}(1), e_{jm}(x)]`, `e_{mj}(x) = [e_{mi}(x), e_{ij}(1)]`
@@ -70,7 +70,7 @@ matrix units: the printed `e_{ij}(x)` is `1 + x E_{ij}`, and the three
 hypotheses `a² = 0`, `b² = 0`, `ba = 0` are the matrix-unit relations
 `E_{ij}E_{ij} = 0`, `E_{jm}E_{jm} = 0`, `E_{jm}E_{ij} = 0`.
 
-## `diag(v,1,…,1) ∈ EL_n(R)` (tex line 1237)
+## `diag(v,1,…,1) ∈ EL_n(R)`
 
 > By the definition of `K_1`, `diag(v,1,…,1) ∈ EL_n(R)` for some `n ≥ 2`.
 

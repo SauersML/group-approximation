@@ -5,7 +5,7 @@ import GroupApproximation.Meta.AxiomGuard
 # The GL03D endpoint: the sub-arc region move from the kept-walk core
 
 Osin, arXiv:math/0411039v3, §9, proof of Lemma 9.7(b).  Infrastructure for `thm:hull` in
-`non_mf_groups_exist.tex` (around line 2121); certifies no printed sentence on its own.
+`non_mf_groups_exist.tex`; certifies no printed sentence on its own.
 
 **NOT THE UNCONDITIONAL ENDPOINT.**  `Full/GL06/Assembly` cites
 `Full.GL03D.roseRegionMoveSubArc : Full.GL06f.RoseRegionMoveSubArcStatement`.  That name is

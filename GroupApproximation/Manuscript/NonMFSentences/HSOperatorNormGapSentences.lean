@@ -6,7 +6,7 @@ import GroupApproximation.Meta.AxiomGuard
 # Hilbert--Schmidt smallness does not bound the operator norm: the printed `D_d`
 
 `non_mf_groups_exist.tex`, opening of the subsection "From Hilbert--Schmidt to
-operator norm" (tex lines 596-604 at 73c867c5b):
+operator norm":
 
 > Smallness in normalized Hilbert--Schmidt norm does not bound the operator
 > norm: for

@@ -10,8 +10,8 @@ import Mathlib.Data.Finset.Order
 /-!
 # Printed citation sentences on soficity: Elek--Szabó, Kun, Kun--Thom
 
-`non_mf_groups_exist.tex` cites Elek--Szabó [ES, Theorem 1] twice (lines 262 and 1568), and
-Kun [Ku16] and Kun--Thom [KT19] once each (line 328).  This module gives each of these printed
+`non_mf_groups_exist.tex` cites Elek--Szabó [ES, Theorem 1] twice, and
+Kun [Ku16] and Kun--Thom [KT19] once each.  This module gives each of these printed
 sentences a closed carrier at the generality of the printed text: a named `Prop` together with
 its proof.  Every result the sentences use is proved in the repository, with no literature
 input:
@@ -51,7 +51,7 @@ theorem isSofic_of_directedUnion {G : Type*} [Group G] {ι : Type*}
   have hle : H (idx g) ≤ H z := hz (idx g) (Finset.mem_image_of_mem idx hg)
   exact hle (hidx g)
 
-/-! ## `thm:amenable-trace`, introduction (tex lines 260--262) -/
+/-! ## `thm:amenable-trace`, introduction -/
 
 /-- **Printed sentence** (`non_mf_groups_exist.tex:260-262`, after `thm:amenable-trace`).
 
@@ -81,7 +81,7 @@ theorem printedIntroWSoficMechanism : PrintedIntroWSoficMechanism := by
       (SoficByAmenablePermanence.isSofic_int_semidirectProduct shiftAction
         (isSofic_of_locallyResiduallyFinite shiftKernel_isLocallyResiduallyFinite))
 
-/-! ## `prop:clifford-locally-rf`, proof (tex lines 1566--1568) -/
+/-! ## `prop:clifford-locally-rf`, proof -/
 
 /-- Every finite subset of the shift kernel `W₀` lies in a finitely generated subgroup, which is
 residually finite and hence sofic.  So `W₀` is the directed union of its finitely generated
@@ -153,7 +153,7 @@ theorem printedCliffordWDirectedUnionSofic : PrintedCliffordWDirectedUnionSofic 
     exact (isSofic_mulEquiv_iff (ambientEquivShiftKernelForByInt α hα)).mpr
       (SoficByAmenablePermanence.isSofic_int_semidirectProduct (shiftActionFor α hα) hW₀)
 
-/-! ## Related work (tex lines 324--330) -/
+/-! ## Related work -/
 
 /-- **Printed sentence** (`non_mf_groups_exist.tex:327-330`, Related work).
 

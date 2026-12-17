@@ -8,7 +8,7 @@ import GroupApproximation.Meta.AxiomGuard
 # The universal directly finite quotient
 
 `non_mf_groups_exist.tex`, Theorem `thm:core-ring-reflection`
-(`\label{thm:core-ring-reflection}`, tex lines 1518–1523):
+(`\label{thm:core-ring-reflection}`):
 
 > Every unital homomorphism from $R_X$ to a directly finite ring factors
 > uniquely through restriction $R_X\to R_Y$.  This is also the universal
@@ -17,7 +17,7 @@ import GroupApproximation.Meta.AxiomGuard
 > directly finite if and only if it is stably finite, if and only if it
 > is LEF, if and only if every point of $X$ is chain recurrent.
 
-and its proof (tex lines 1527–1530 and 1536–1538):
+and its proof:
 
 > A unital homomorphism to a directly finite ring kills every $d$ in
 > \eqref{eq:clopen-defect-pair}, hence all of $I$ by
@@ -85,8 +85,7 @@ def KillsKernelOfDirectlyFinite.{w, u, v} {R : Type u} {S : Type v} [Ring R] [Ri
     f x = 0 → ψ x = 0
 
 /-- **Interface, owner chain-core (S1): LEF rings are stably finite** (rings in `Type w`).
-The printed "Since $R_Y$ itself is LEF and therefore stably finite" (tex lines
-1529–1530). -/
+The printed "Since $R_Y$ itself is LEF and therefore stably finite". -/
 def LEFStablyFiniteInterface.{w} : Prop :=
   ∀ (B : Type w) [Ring B], IsLEFRing B → IsStablyFiniteRing B
 
@@ -156,7 +155,7 @@ theorem killsKernelOfDirectlyFinite_mapMatrix.{w, u, v} {R : Type u} {S : Type v
 
 /-- **The three universal properties.**
 
-`non_mf_groups_exist.tex` (tex lines 1518–1520 and 1527–1530): "Every unital homomorphism
+`non_mf_groups_exist.tex`: "Every unital homomorphism
 from $R_X$ to a directly finite ring factors uniquely through restriction $R_X\to R_Y$.
 This is also the universal stably finite and LEF ring quotient." -/
 theorem isUniversalQuotients_of_surjective.{w, u, v} {R : Type u} {S : Type v} [Ring R]
@@ -177,7 +176,7 @@ theorem isUniversalQuotients_of_surjective.{w, u, v} {R : Type u} {S : Type v} [
 
 /-- **Amplification.**
 
-`non_mf_groups_exist.tex` (tex lines 1520–1521 and 1536–1537): "The same assertions hold
+`non_mf_groups_exist.tex`: "The same assertions hold
 for $M_m(R_X)\to M_m(R_Y)$ for every $m\ge1$." and "Its quotient $M_m(R_Y)$ is LEF, as
 follows entrywise from finite ring tables." -/
 theorem isUniversalQuotients_mapMatrix.{w, u, v} {R : Type u} {S : Type v} [Ring R] [Ring S]
@@ -193,7 +192,7 @@ theorem isUniversalQuotients_mapMatrix.{w, u, v} {R : Type u} {S : Type v} [Ring
 
 /-- **The equivalences.**
 
-`non_mf_groups_exist.tex` (tex lines 1521–1523 and 1538): "$R_X$ is directly finite if and
+`non_mf_groups_exist.tex`: "$R_X$ is directly finite if and
 only if it is stably finite, if and only if it is LEF, if and only if every point of $X$
 is chain recurrent." and "Finally, $I=0$ exactly when $X=Y$, giving the stated
 equivalences."  Here `I = 0` is injectivity of `f`.  A directly finite `R` makes the

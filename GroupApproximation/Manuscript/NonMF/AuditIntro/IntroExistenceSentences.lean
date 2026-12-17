@@ -14,7 +14,7 @@ import GroupApproximation.Meta.AxiomGuard
 This module covers three sentences from the Introduction of
 `non_mf_groups_exist.tex`.
 
-## The MF radical (census line 122, key `10e027681ba5`)
+## The MF radical (census key `10e027681ba5`)
 
 > Write `Rad_MF(G) = ⋂ {ker f : f : G → M, M an MF group}` for the *MF radical*
 > of `G`.
@@ -33,7 +33,7 @@ countable (`isCDEOperatorMF_iff_isOperatorMF`). Conversely, a homomorphism
 range is countable because `G` is, and it is operator-MF because MF passes to
 subgroups (`FullDefectRankTwo.isOperatorMF_of_injective`).
 
-## Existence of the two kinds of counterexample (census line 126, key `5a7e84235409`)
+## Existence of the two kinds of counterexample (census key `5a7e84235409`)
 
 > We construct groups for which every homomorphism to an MF group is trivial, as
 > well as a sofic group with a nontrivial element killed by every MF
@@ -52,7 +52,7 @@ subgroups (`FullDefectRankTwo.isOperatorMF_of_injective`).
   (`CliffordWitnessDirectDefect.map_sign_eq_one_of_isOperatorMF_target`, at the
   proper self-embedding `conjD` of the property-(T) base `gammaBar`).
 
-## The OpenAI attribution (census line 148, key `374637bc6ac7`)
+## The OpenAI attribution (census key `374637bc6ac7`)
 
 > OpenAI used this group to construct the first nonsofic group [OAI, Chapter 3].
 

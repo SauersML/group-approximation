@@ -59,8 +59,8 @@ variable [Nontrivial (BlockSpace H 2 →L[ℂ] BlockSpace H 2)]
 variable {A : ℕ → Type} [∀ n, CStarAlgebra (A n)] [∀ n, Nontrivial (A n)]
 
 -- The order the doubled models are built over is the SPECTRAL one, not a
--- generic `PartialOrder`: `Analysis/ShulmanFillNormingDoubledData` says at its
--- line 41 that its consumer discharges both binders with
+-- generic `PartialOrder`: `Analysis/ShulmanFillNormingDoubledData` says
+-- that its consumer discharges both binders with
 -- `CStarAlgebra.spectralOrder` and `CStarAlgebra.spectralOrderedRing`, and a
 -- generic binder here synthesizes a different term from the one the imported
 -- lemmas were elaborated with.  Declared the way

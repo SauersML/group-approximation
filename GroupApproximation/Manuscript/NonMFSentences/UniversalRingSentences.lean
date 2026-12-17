@@ -6,8 +6,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # The universal ring `𝒞` in the proof of `thm:full-defect-ring`: the printed reasons
 
-`non_mf_groups_exist.tex`, the proof of Theorem `thm:full-defect-ring`, tex lines
-939-943 at origin/main `73c867c5b`:
+`non_mf_groups_exist.tex`, the proof of Theorem `thm:full-defect-ring`:
 
 > The ring `𝒞` is nonzero, since it maps onto `L_{𝔽₂}(1,2)`, and finitely generated,
 > so both groups have property (T) by [EJZ, Theorem 1.1], and `EL₄(𝒞)` is finitely

@@ -4,7 +4,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # The normal closure of `φ(S)` in the proof of `thm:torsion-free`
 
-`non_mf_groups_exist.tex`, proof of `thm:torsion-free` (tex lines 1705–1709):
+`non_mf_groups_exist.tex`, proof of `thm:torsion-free`:
 
 > The subgroup `𝔇_Q(φ(Γ))` is normal in `Q`, and the normal closure of `φ(S)` is
 > `φ(N) = Q`, so `𝔇_Q(φ(Γ)) = Q`.

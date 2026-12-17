@@ -6,8 +6,8 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # Related work: Kun--Thom rigidity and the Thompson `V` contradiction
 
-The census row `de554b7cd342` covers the related-work sentence of
-`non_mf_groups_exist.tex`, lines 339--342. It follows lines 336--339:
+The census row `de554b7cd342` covers the second of these two
+related-work sentences of `non_mf_groups_exist.tex`. The first is row `213a6657c8ff`:
 
 > Theorem~\ref{thm:compression-criterion} uses the configuration of the nonsofic
 > construction~\cite[Proposition~2.3]{OAI}: a property-(T) subgroup `L`
@@ -17,7 +17,7 @@ The census row `de554b7cd342` covers the related-work sentence of
 > Kun--Thom~\cite{KT19} force the centralizing subgroup to be locally embeddable
 > into finite groups, and a copy of Thompson's group `V` gives the contradiction.
 
-Bibliography (tex lines 2422, 2428, 2459):
+Bibliography:
 * `Kun16`: G. Kun, *On sofic approximations of property (T) groups*,
   arXiv:1606.04471.
 * `KT19`: G. Kun and A. Thom, *Inapproximability of actions and Kazhdan's
@@ -62,7 +62,7 @@ namespace Manuscript
 namespace NonMF
 namespace RelatedKunThom
 
-/-- **Tex lines 339--342.** Closed form of the related-work sentence.
+/-- **Census row `de554b7cd342`.** Closed form of the related-work sentence.
 
 1. *Kun's theorem.* Sofic approximations of infinite property-(T) groups have
    expander decompositions on finite symmetric generating sets.

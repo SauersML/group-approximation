@@ -12,8 +12,8 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # Sentence-level formalization of `non_mf_groups_exist.tex`, `thm:normal-kazhdan`'s `τ`
 
-`non_mf_groups_exist.tex`, the proof of Theorem `thm:normal-kazhdan` (tex
-lines 670-673, as of commit `ed803f4d5`; identified by content, since the
+`non_mf_groups_exist.tex`, the proof of Theorem `thm:normal-kazhdan` (as of commit `ed803f4d5`;
+identified by content, since the
 manuscript's line numbers shift with unrelated edits):
 
 > Fix a free ultrafilter `ω` and let `τ` be the limit along `ω` of the
@@ -60,7 +60,7 @@ open scoped Matrix.Norms.L2Operator
 
 noncomputable section
 
-/-! ## `thm:normal-kazhdan`, proof sentence (tex lines 670-673)
+/-! ## `thm:normal-kazhdan`, proof sentence
 
 "Fix a free ultrafilter `ω` and let `τ` be the limit along `ω` of the
 normalized traces of the coordinates `M_{r_n}(ℂ)`.  A norm-null sequence has
@@ -126,7 +126,7 @@ def UltrafilterNormalizedTraceIsWellDefinedTracialState : Prop :=
           TracialUltraproduct.seqUltratrace X ω (a * b)
             = TracialUltraproduct.seqUltratrace X ω (b * a))
 
-/-- **`thm:normal-kazhdan`, proof sentence, tex lines 670-673, closed.**  The
+/-- **`thm:normal-kazhdan`, proof sentence, closed.**  The
 printed `τ`, exactly as printed: a well defined tracial state on `𝒬_r`. -/
 theorem manuscriptSentence_ultrafilterNormalizedTraceIsWellDefinedTracialState :
     UltrafilterNormalizedTraceIsWellDefinedTracialState := by

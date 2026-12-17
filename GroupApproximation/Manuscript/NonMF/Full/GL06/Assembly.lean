@@ -18,7 +18,7 @@ The relative Greendlinger lemma at least-area diagrams:
 `GGT.VanKampen.RelativeGreendlingerQuasiGeodesicLeastAreaStatement` (module
 `GGT.VanKampen.Estimating.OsinAppendixSections`). Source: Osin, arXiv:math/0411039v3, Lemma 4.4,
 proved through Lemmas 9.4 and 9.7(b). This is the Greendlinger waist of Hull's small cancellation
-theorem, `thm:hull` (non_mf_groups_exist.tex, around line 2121), used by the torsion-free results of
+theorem, `thm:hull` (non_mf_groups_exist.tex), used by the torsion-free results of
 non_mf_groups_exist.tex. On its own it certifies no printed sentence.
 
 **CONDITIONAL, stated loudly.**  The endpoints here take two hypotheses that are **not proved**

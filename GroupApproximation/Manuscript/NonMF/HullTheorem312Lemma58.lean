@@ -20,8 +20,8 @@ import GroupApproximation.Meta.AxiomGuard
 # Hull, Theorem 3.12 and Lemma 5.8, as printed
 
 M. Hull, *Small cancellation in acylindrically hyperbolic groups*, arXiv:1308.4345.
-`non_mf_groups_exist.tex` cites Theorem 3.12 for the generating set `A` (tex line 1629) and
-Lemma 5.8 with Corollary 5.7 in the proof of `lem:saturation` (tex line 1659).
+`non_mf_groups_exist.tex` cites Theorem 3.12 for the generating set `A` and
+Lemma 5.8 with Corollary 5.7 in the proof of `lem:saturation`.
 `Manuscript.NonMF.HullCitationSentences` proves (1) ⇔ (4) of Theorem 3.12 and Corollary 5.7.
 This module proves the whole of Theorem 3.12 and Lemma 5.8, at the generality Hull prints.
 

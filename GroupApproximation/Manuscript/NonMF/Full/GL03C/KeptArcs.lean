@@ -5,7 +5,7 @@ import GroupApproximation.Manuscript.NonMF.Full.GL03C.FourthJunction
 
 Osin, arXiv:math/0411039v3, §9, proof of Lemma 9.7(b): the subdiagram `Γ_1` with
 `∂Γ_1 = s_1 t_1 s_2 t_2`, where `t_1` and `t_2` are subarcs of the old arcs.  This is
-infrastructure for `thm:hull` in `non_mf_groups_exist.tex` (around line 2121).
+infrastructure for `thm:hull` in `non_mf_groups_exist.tex`.
 
 A region move (`GL05b.movePred`) keeps an end block of each arc of a pocket boundary
 (`GL05b.IsEndBlock`).  This module turns the two end blocks into cyclic arcs and assembles the

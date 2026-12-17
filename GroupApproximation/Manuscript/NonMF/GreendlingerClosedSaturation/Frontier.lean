@@ -6,8 +6,9 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # The `lem:saturation` carriers over the four open frontier Statements of the Greendlinger leaf
 
-Lane gl-assembly-06, audit variant.  `Carriers` and `PrintedRoute` state the carriers of tex lines
-2136–2170 over the single leaf `GGT.VanKampen.RelativeGreendlingerQuasiGeodesicLeastAreaStatement`.
+Lane gl-assembly-06, audit variant.  `Carriers` and `PrintedRoute` state the carriers of
+`lem:saturation` and of the Fournier-Facio paragraph over the single leaf
+`GGT.VanKampen.RelativeGreendlingerQuasiGeodesicLeastAreaStatement`.
 Lane gl-assembly-03's tight frontier reduction
 `GreendlingerLeaf.AsmFrontier.relativeGreendlingerQuasiGeodesicLeastArea_of_tightFrontier`
 (`AsmFrontier/Tight`) derives that leaf from four open region-level Statements:

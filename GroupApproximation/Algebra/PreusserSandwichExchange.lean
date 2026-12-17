@@ -9,7 +9,7 @@ import Mathlib.Algebra.Field.ZMod
 /-!
 # Preusser's sandwich theorem, with the printed hypothesis
 
-`non_mf_groups_exist.tex`, proof of Theorem `thm:headline`, lines 1131--1140:
+`non_mf_groups_exist.tex`, proof of Theorem `thm:headline`:
 
 > Let `N` be a normal subgroup of `H`.  The ring `R` is purely infinite
 > simple~\cite{AbramsAranda} and therefore an exchange

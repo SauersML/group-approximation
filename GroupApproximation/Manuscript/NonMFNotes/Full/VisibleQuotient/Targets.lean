@@ -7,7 +7,7 @@ import GroupApproximation.Meta.AxiomGuard
 # `Φ_K` is the universal visible quotient
 
 Manuscript `non_mf_group_notes.tex`, **thm:notes-visible-quotient**, the
-universal form (tex lines 1963--2050).  For a finite group `K`, every
+universal form.  For a finite group `K`, every
 homomorphism from `W_K` into one of the approximation targets of the notes
 factors uniquely through `Φ_K : W_K → P_K`.  The targets are:
 

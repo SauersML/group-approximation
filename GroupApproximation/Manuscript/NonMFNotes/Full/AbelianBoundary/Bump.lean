@@ -11,13 +11,13 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # Slowly varying bump functions on finite quotients
 
-Manuscript `non_mf_group_notes.tex`, `thm:notes-abelian-boundary` (tex lines 2078--2160),
-torsion-free half (tex lines 2098--2150).  The proof uses
+Manuscript `non_mf_group_notes.tex`, `thm:notes-abelian-boundary`,
+torsion-free half.  The proof uses
 `f_n(y) = max {1 - ℓ_n(y)/n, 0}` on `K_n = q_n(Γ_1)`, where `ℓ_n` is word length.  It
 needs two facts:
 
 * `f_n(1) = 1`, and `f_n` vanishes off a ball of radius `n`;
-* `|f_n(u y) - f_n(y)| ≤ |u|/n` (tex lines 2128--2131), so conjugating `D_n(a)` by
+* `|f_n(u y) - f_n(y)| ≤ |u|/n`, so conjugating `D_n(a)` by
   `Λ_n(u)` moves it by at most `|θ(a)| |u| / n`.
 
 Here the subgroup `Γ_1` can be any subgroup `H` of `G` with an enumeration `e : ℕ → H`
@@ -139,7 +139,7 @@ def layer (e : ℕ → G) (n : ℕ) (K : Subgroup G) (k : ℕ) : Set (G ⧸ K) :
 def bumpSum (e : ℕ → G) (n : ℕ) (K : Subgroup G) (y : G ⧸ K) : ℝ :=
   ∑ k ∈ Finset.range (n + 1), ind (layer e n K k) y
 
-/-- The slowly varying bump `f_n` (tex line 2121). -/
+/-- The slowly varying bump `f_n`. -/
 def bump (e : ℕ → G) (n : ℕ) (K : Subgroup G) (y : G ⧸ K) : ℝ :=
   bumpSum e n K y / ((n : ℝ) + 1)
 
@@ -202,7 +202,7 @@ theorem bumpSum_le_smul (e : ℕ → G) {n : ℕ} {K : Subgroup G} {t : G} (ht :
   have h5 := ind_nonneg (layer e n K 0) (t • y)
   linarith
 
-/-- **The Lipschitz estimate** (tex lines 2128--2131): translating by a generator whose
+/-- **The Lipschitz estimate**: translating by a generator whose
 inverse is also a generator moves the bump by at most `1/(n+1)`. -/
 theorem abs_bump_smul_sub_le (e : ℕ → G) {n : ℕ} {K : Subgroup G} {t : G}
     (ht : t ∈ gens e n) (ht' : t⁻¹ ∈ gens e n) (y : G ⧸ K) :

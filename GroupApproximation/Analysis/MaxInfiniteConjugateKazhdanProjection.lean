@@ -6,8 +6,7 @@ import Mathlib.Tactic.NoncommRing
 /-!
 # `uPu*` is the Kazhdan projection of `tΓt⁻¹`
 
-`non_mf_groups_exist.tex`, proof of Proposition `prop:max-infinite` (`\label{prop:max-infinite}`, tex lines 755–759 at
-origin/main 68481e4d7):
+`non_mf_groups_exist.tex`, proof of Proposition `prop:max-infinite` (`\label{prop:max-infinite}`):
 
 > Conjugation by `u` implements the isomorphism `Γ → tΓt⁻¹` on canonical unitaries, so by
 > Lemma `lem:kazhdan-projection-order` applied with `U = u`, `P ≤ uPu*`, where `uPu*` is the image of the Kazhdan
@@ -174,7 +173,7 @@ theorem shift_mul_proj_mul_star_shift (D : StrictKazhdanCompression Γ E) :
   exact unitary_conj_spectralProjection D.isSelfAdjoint_avg D.rate_lt_one D.gap hgap'
     D.shift_star_mul D.shift_mul_star
 
-/-- **The printed clauses of tex lines 755–759, as one closed proposition.**
+/-- **The printed clauses, as one closed proposition.**
 
 For strict Kazhdan compression data (`StrictKazhdanCompression`, the datum that
 `MaximalCStarPrintedHypotheses.exists_strictKazhdanCompression` builds from the printed hypotheses):

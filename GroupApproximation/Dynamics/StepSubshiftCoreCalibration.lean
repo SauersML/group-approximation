@@ -8,18 +8,18 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # Calibration of the symbolic core on the step subshift
 
-`non_mf_groups_exist.tex`, proof of Lemma `lem:chain-core-models` (tex lines 1380–1426).
+`non_mf_groups_exist.tex`, proof of Lemma `lem:chain-core-models`.
 
 This is a model test, not a carrier.  It runs the landed word-graph definitions of the subshift case
 (`WordGraph.IsCyclicEdge`, `WordGraph.CycleCondition`, `ChainCore.coreSubshift`,
 `ChainCore.reachableCylinderUnion`) on the smallest system whose chain-recurrent set is proper: the
 configurations over `Bool` that switch from `false` to `true` at most once.  The shift on this subshift is
-the shift on the two-ended compactification `ℤ ∪ {−∞, +∞}` of tex lines 1769–1772.
+the shift on the two-ended compactification `ℤ ∪ {−∞, +∞}` of the manuscript.
 
 The model settles that the definitions are not vacuous at the boundary where the printed argument acts:
 * the edge `false → true` of the level-1 word graph is not cyclic, so the subshift fails the cycle condition;
 * the symbolic core is exactly the two constant configurations, the fixed points of the shift, as the
-  printed characterization of `Y_0` (tex line 1412) predicts;
+  printed characterization of `Y_0` predicts;
 * the landed defect theorem `shift_mem_diff_of_not_isCyclicEdge` fires on the step configuration, and the
   cylinder union `P` of the vertices reachable from `true` is `{x | x 0 = true}`.
 -/

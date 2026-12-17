@@ -46,7 +46,7 @@ one product of deep detector powers and DGO Lemma 4.21(a) replace all three.
 ## Manuscript status
 
 Infrastructure for `cor:regular-nonmf-algebra` (stable rank one through
-Gerasimova--Osin, tex line 1730); certifies no printed sentence on its own.
+Gerasimova--Osin); certifies no printed sentence on its own.
 The statement-level wrapper is
 `TorsionFreePrinted.gerasimovaOsinLemma42 : GerasimovaOsinLemma42Statement`.
 -/

@@ -10,7 +10,7 @@ lane needs
 
 Dahmani--Guirardel--Osin, *Hyperbolically embedded subgroups and rotating
 families in groups acting on hyperbolic spaces*, Mem. Amer. Math. Soc. 245
-(2017), Proposition 4.35 (`\label{transitive}` in `HE.tex` of the arXiv source
+(2017), Proposition 4.35 (their label `transitive`, in `HE.tex` of the arXiv source
 `1111.7048`), transcribed:
 
 > Let `G` be a group, `{H_λ}_{λ∈Λ}` a **finite** collection of subgroups of

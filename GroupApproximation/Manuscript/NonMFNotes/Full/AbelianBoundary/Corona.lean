@@ -5,13 +5,13 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # The corona homomorphism of a lamp extension
 
-Manuscript `non_mf_group_notes.tex`, `thm:notes-abelian-boundary` (tex lines 2078--2160),
-torsion-free half (tex lines 2098--2150).  We take a sequence `N n` of finite-index
+Manuscript `non_mf_group_notes.tex`, `thm:notes-abelian-boundary`,
+torsion-free half.  We take a sequence `N n` of finite-index
 subgroups of `G` and an enumeration `e : ℕ → G` that covers `H`.  The representations
 `D_n` (`lampRep`) and `Λ_n` (`gRep`) on `ℓ²(G ⧸ N n)` give homomorphisms
 into the cofinite norm-matrix corona.  These are `coronaLamp` and `coronaG`.
 
-They intertwine the lamp action up to null sequences (tex lines 2129--2133):
+They intertwine the lamp action up to null sequences:
 `coronaCompat`.  The universal property of the semidirect product then gives
 `coronaHom : Lamp A (G ⧸ H) ⋊ G →* NormMatrixCoronaUnitary`.
 -/
@@ -32,7 +32,7 @@ theorem quotModels_card_pos (N : ℕ → Subgroup G) [∀ n, (N n).FiniteIndex] 
     0 < Fintype.card (quotModels N n) :=
   quotModel_card_pos (N n)
 
-/-- The lamp representation in the corona, `f ↦ [(D_n(f))_n]` (tex line 2126). -/
+/-- The lamp representation in the corona, `f ↦ [(D_n(f))_n]`. -/
 def coronaLamp (θ : A →+ ℝ) (e : ℕ → G) (N : ℕ → Subgroup G) [∀ n, (N n).FiniteIndex] :
     Lamp (Multiplicative A) (G ⧸ H) →* NormMatrixCoronaUnitary (quotModels N) :=
   (QuotientGroup.mk' (nullCofiniteOpSubgroup (quotModels N))).comp
@@ -44,7 +44,7 @@ theorem coronaLamp_apply (θ : A →+ ℝ) (e : ℕ → G) (N : ℕ → Subgroup
       (QuotientGroup.mk (fun n => lampRep θ e n (N n) f) : NormMatrixCoronaUnitary (quotModels N)) :=
   rfl
 
-/-- The permutation representation in the corona, `g ↦ [(Λ_n(g))_n]` (tex line 2125). -/
+/-- The permutation representation in the corona, `g ↦ [(Λ_n(g))_n]`. -/
 def coronaG (N : ℕ → Subgroup G) [∀ n, (N n).FiniteIndex] :
     G →* NormMatrixCoronaUnitary (quotModels N) :=
   (QuotientGroup.mk' (nullCofiniteOpSubgroup (quotModels N))).comp
@@ -65,7 +65,7 @@ theorem eventually_cofinite_of_ge {p : ℕ → Prop} (m : ℕ) (h : ∀ n, m ≤
   rw [Nat.cofinite_eq_atTop]
   exact Filter.eventually_atTop.mpr ⟨m, h⟩
 
-/-- **Asymptotic equivariance** (tex lines 2129--2133): in the corona, `coronaG` conjugates
+/-- **Asymptotic equivariance**: in the corona, `coronaG` conjugates
 `coronaLamp` exactly as `G` acts on configurations. -/
 theorem coronaCompat (θ : A →+ ℝ) (e : ℕ → G) (N : ℕ → Subgroup G) [∀ n, (N n).FiniteIndex]
     (hsurj : ∀ h ∈ H, ∃ j, e j = h) (g : G) :
@@ -93,7 +93,7 @@ theorem coronaCompat (θ : A →+ ℝ) (e : ℕ → G) (N : ℕ → Subgroup G) 
   exact (opLength_conj_single_le θ e (N n) (le_of_max_le_left hn) hj k).trans_lt
     (div_succ_lt hε hM (le_of_max_le_right hn))
 
-/-- The corona representation of `Lamp A (G ⧸ H) ⋊ G` (tex lines 2125--2133). -/
+/-- The corona representation of `Lamp A (G ⧸ H) ⋊ G`. -/
 def coronaHom (θ : A →+ ℝ) (e : ℕ → G) (N : ℕ → Subgroup G) [∀ n, (N n).FiniteIndex]
     (hsurj : ∀ h ∈ H, ∃ j, e j = h) :
     Wreath (Multiplicative A) G (G ⧸ H) →* NormMatrixCoronaUnitary (quotModels N) :=

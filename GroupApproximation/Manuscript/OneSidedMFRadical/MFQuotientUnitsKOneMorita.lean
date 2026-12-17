@@ -5,7 +5,7 @@ import GroupApproximation.Manuscript.OneSidedMFRadical.MFQuotientCanonicalKOne
 /-!
 # The printed Morita step of `thm:mf-quotient-units`, discharged
 
-`non_mf_groups_exist.tex`, line 1182--1184, the first sentence of the proof of
+`non_mf_groups_exist.tex`, the first sentence of the proof of
 `thm:mf-quotient-units`:
 
 > The ring `M_n(R)` is again countable, purely infinite, and

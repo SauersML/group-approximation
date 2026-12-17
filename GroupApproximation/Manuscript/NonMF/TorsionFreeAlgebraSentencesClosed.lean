@@ -6,8 +6,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # The C⋆-algebraic sentence of `cor:regular-nonmf-algebra`, closed
 
-`non_mf_groups_exist.tex`, proof of `cor:regular-nonmf-algebra` (tex lines
-1728–1731):
+`non_mf_groups_exist.tex`, proof of `cor:regular-nonmf-algebra`:
 
 > Dahmani, Guirardel, and Osin give simplicity and uniqueness of the trace
 > [DGO, Theorem 2.35], and Gerasimova and Osin give density of the invertible

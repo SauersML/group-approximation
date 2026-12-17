@@ -10,7 +10,7 @@ import GroupApproximation.Meta.AxiomGuard
 # Hull, Corollary 7.3
 
 M. Hull, *Small cancellation in acylindrically hyperbolic groups*, arXiv:1308.4345, §7.
-`non_mf_groups_exist.tex` cites Hull's Corollary 7.4 (tex line 1682), and Hull's proof of 7.4
+`non_mf_groups_exist.tex` cites Hull's Corollary 7.4, and Hull's proof of 7.4
 applies this corollary.
 
 > **Corollary 7.3.** Suppose `G ∈ AH` is countable and `S` is suitable with respect to `A`.  Then

@@ -26,13 +26,13 @@ remarks with no separate checkable mathematical content (`297f1fbfa1f5`,
 are not given a Lean declaration; each is noted at its place below.
 
 Covered ranges:
-* abstract (tex lines 78-98): `aea2e8dcb3b4`, `bae33ce50d1a`, `c54ed6a64a49`,
+* abstract: `aea2e8dcb3b4`, `bae33ce50d1a`, `c54ed6a64a49`,
   `3c2b1886156d`, `675d05a8d993`, `31e75269416c`.
-* `sec:prelim`, "MF groups" (tex lines 197-235): `a7c657eb85c7`+`6201111b83a0`,
+* `sec:prelim`, "MF groups": `a7c657eb85c7`+`6201111b83a0`,
   `297f1fbfa1f5` (skipped), `d7be1aaf4514` (skipped), `2a0d28e65002` (skipped),
   `05203f9f8c7f`+`bf4989940236`, `089abd2aa0ca`, `3a88dbf43438`,
   `76bc4eff61a4`, `24a9424a74f6`.
-* `sec:hnn` introduction (tex lines 358-388): `1324ce0327e8` (skipped),
+* `sec:hnn` introduction: `1324ce0327e8` (skipped),
   `47604663f047`, `8fcb4c37d063` (skipped), `a45ab71d52c5` (skipped),
   `2d35e11ad64d`, `b89e22ba5034`, `96784974461f`.
   (`49af36bf9b2e`, the corner-embedding remark, is proved separately in

@@ -4,8 +4,7 @@ import GroupApproximation.Manuscript.OneSidedMFRadical.JacobsonLaurentKazhdanFin
 /-!
 # Kazhdan subgroups of `GL_2(J)` are finite
 
-`non_mf_groups_exist.tex`, the remark after `prop:torsion-defect-ring`
-(tex lines 1146--1151):
+`non_mf_groups_exist.tex`, the remark after `prop:torsion-defect-ring`:
 
 > … and the kernel of `GL_2(J) → GL_2(F_2[z,z^{-1}])` is locally finite, so a Kazhdan
 > subgroup of `GL_2(J)` has finite image in `GL_2(F_2(z))` and a locally finite subgroup

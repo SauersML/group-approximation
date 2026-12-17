@@ -8,7 +8,7 @@ import GroupApproximation.Meta.AxiomGuard
 # `lem:seed` with the bridge and Kotowski--Ollivier inputs closed
 
 Lane gl-assembly-10.  `mf_recognition_complexity.tex`, `\begin{lemma}[the seed]\label{lem:seed}`
-(census row c6172bdc109a, census line 655; the lemma sits at tex line 667 of the current file):
+(census row c6172bdc109a):
 
 > There is a fixed finite presentation $P_-$ whose group $E=G_{P_-}$ is not MF.
 >

@@ -5,8 +5,7 @@ import GroupApproximation.Manuscript.NonMF.Full.GL03C.Listing
 # The kept darts of a pocket boundary as `s₁ t₁⁻¹ s₂ t₂`
 
 Osin, arXiv:math/0411039v3, §9, proof of Lemma 9.7(b): the subdiagram `Γ_1` with
-`∂Γ_1 = s_1 t_1 s_2 t_2`.  This is infrastructure for `thm:hull` in `non_mf_groups_exist.tex`
-(around line 2121).
+`∂Γ_1 = s_1 t_1 s_2 t_2`.  This is infrastructure for `thm:hull` in `non_mf_groups_exist.tex`.
 
 `junction_listing_of_filter` specialises `exists_junction_listing` to a pocket face set
 `K : PocketFaceSet D eps X lo hi`, whose boundary cycle is

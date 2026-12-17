@@ -5,13 +5,12 @@ import Mathlib.LinearAlgebra.Matrix.ConjTranspose
 /-!
 # A proper isometry in `C*_max(G)`, and in every matrix algebra over it
 
-`non_mf_groups_exist.tex`, Proposition `prop:max-infinite` (`\label{prop:max-infinite}`, tex lines 740–749 at
-origin/main 68481e4d7):
+`non_mf_groups_exist.tex`, Proposition `prop:max-infinite` (`\label{prop:max-infinite}`):
 
 > Let `G` be a countable group containing a property-(T) subgroup `Γ` and an element `t` with
 > `t Γ t⁻¹ ⊊ Γ`.  Then `C*_max(G)` contains a proper isometry.
 
-and the step of its proof at tex lines 768–770:
+and this step of its proof:
 
 > so `s` is a proper isometry, and `diag(s,1,…,1)` is one in every matrix algebra over `C*_max(G)`, which is
 > therefore not stably finite.
@@ -68,8 +67,8 @@ theorem diagAmplification_mul_star_ne_one {A : Type v} [Ring A] [StarRing A] {s 
 /-- **`prop:max-infinite`, the proper isometry, as printed.**
 
 For every group `G`, every subgroup `Γ` with property (T) and every `t` with `t Γ t⁻¹ ⊊ Γ`, the maximal group
-`C*`-algebra contains `s` with `s* s = 1` and `s s* ≠ 1` (tex lines 742–743), and for every `n` the matrix
-`diag(s,1,…,1)` in `M_{n+1}(C*_max(G))` has the same two properties (tex lines 768–770). -/
+`C*`-algebra contains `s` with `s* s = 1` and `s s* ≠ 1`, and for every `n` the matrix
+`diag(s,1,…,1)` in `M_{n+1}(C*_max(G))` has the same two properties. -/
 def PrintedMaxInfiniteProperIsometry : Prop :=
   ∀ (G : Type u) [Group G] (Γ : Subgroup G) (t : G),
     HasKazhdanPropertyT.{u, u} ↥Γ →

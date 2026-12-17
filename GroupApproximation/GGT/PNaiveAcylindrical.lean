@@ -34,7 +34,7 @@ definitionally `NaiveFreeProduct.cyclicPairLift f y`.
 ## Manuscript status
 
 Infrastructure for `cor:regular-nonmf-algebra`: the geometric half of simplicity
-and uniqueness of the trace of `C*_r(Q)` (tex line 1728); certifies no printed
+and uniqueness of the trace of `C*_r(Q)`; certifies no printed
 sentence on its own.
 -/
 

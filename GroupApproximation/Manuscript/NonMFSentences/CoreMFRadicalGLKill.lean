@@ -5,8 +5,8 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # `thm:core-mf-radical`: the general linear kill in rank `n ≥ 3`
 
-`non_mf_groups_exist.tex`, Theorem `thm:core-mf-radical` (`\label{thm:core-mf-radical}`,
-tex lines 1609–1623), the general linear line of the radical display,
+`non_mf_groups_exist.tex`, Theorem `thm:core-mf-radical` (`\label{thm:core-mf-radical}`), the
+general linear line of the radical display,
 
 > $\Rad_{\mathrm{MF}}(\GL_n(R_X))=K_n$ $(n\ge3)$,
 

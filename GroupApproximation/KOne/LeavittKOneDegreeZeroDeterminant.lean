@@ -6,7 +6,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # Why the answer is `k^×/(k^×)^{d-1}`: the determinant on the degree-zero part
 
-`non_mf_groups_exist.tex`, `cor:leavitt-mf-quotient` (tex line 1302):
+`non_mf_groups_exist.tex`, `cor:leavitt-mf-quotient`:
 
 > `H/EL_d(R) ≅ K₁(R) ≅ k^×/(k^×)^{d-1}`
 

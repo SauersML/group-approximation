@@ -5,8 +5,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # The printed Korchagin sentence about `W_0`
 
-Manuscript `non_mf_groups_exist.tex`, discussion after `thm:amenable-trace`
-(tex lines 284--286):
+Manuscript `non_mf_groups_exist.tex`, discussion after `thm:amenable-trace`:
 
 > Since $W_0$ is a direct limit of residually finite groups, it is
 > MF~\cite[Corollary~10 and Proposition~13]{Korchagin}.

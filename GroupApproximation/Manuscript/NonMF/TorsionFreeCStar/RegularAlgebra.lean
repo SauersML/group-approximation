@@ -8,7 +8,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # The reduced C⋆-algebra of the torsion-free example
 
-`non_mf_groups_exist.tex`, Introduction (tex lines 303–305), after
+`non_mf_groups_exist.tex`, Introduction, after
 `thm:torsion-free`:
 
 > Section `sec:torsion-free` builds `Q` from Fournier-Facio's torsion-free

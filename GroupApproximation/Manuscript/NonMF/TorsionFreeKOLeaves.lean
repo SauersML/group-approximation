@@ -9,7 +9,7 @@ import GroupApproximation.Meta.AxiomGuard
 and the section's endpoints over open hypotheses.  One of them is
 `hKO : TheoremC.KotowskiOllivierStatement`, which is `Hyperbolic.SharpExistence`: the hyperbolic
 property (T) input behind "Fournier-Facio constructs a finitely presented torsion-free group $G_0$
-with property~\textup{(T)} ... \cite[\S2]{FFF}" (tex line 1675).
+with property~\textup{(T)} ... \cite[\S2]{FFF}".
 
 This module takes `GHB(7)` as the witness, through `KMSGroup.sharpExistence_ghb7_of_fixedCliqueHyp`
 (`Kazhdan/GHBSharpExistenceSystolic`: property (T), the orders of `U₃(7)`, `U₄(7)` and Tits' lemma
@@ -36,7 +36,7 @@ namespace TorsionFreeKOLeaves
 open GroupApproximation.Manuscript.NonMF.TorsionFree
 open GroupApproximation.Manuscript.NonMF.TorsionFreePrinted
 
-/-- **The five literature inputs of the Fournier-Facio paragraph** (tex lines 1675–1685), over the
+/-- **The five literature inputs of the Fournier-Facio paragraph**, over the
 least-area leaves, with the Kotowski–Ollivier input taken from `GHB(7)` over `hT6` and `hhyp`. -/
 theorem literatureInputs_of_leastAreaFixedCliqueHyp
     (hgreendlinger :
@@ -49,7 +49,7 @@ theorem literatureInputs_of_leastAreaFixedCliqueHyp
   TorsionFreeLiteratureInputsLeastArea.literatureInputs_of_leastAreaLeaves hgreendlinger hbridge
     (GroupApproximation.KMSGroup.sharpExistence_ghb7_of_fixedCliqueHyp hT6 hhyp)
 
-/-- **The Fournier-Facio paragraph** (tex lines 1675–1685), from the least-area leaves, the
+/-- **The Fournier-Facio paragraph**, from the least-area leaves, the
 Kotowski–Ollivier leaves `hT6`, `hhyp` of `GHB(7)`, and a finitely presented infinite simple
 torsion-free group. -/
 theorem fournierFacioParagraph_of_leastAreaFixedCliqueHyp
@@ -63,7 +63,7 @@ theorem fournierFacioParagraph_of_leastAreaFixedCliqueHyp
   TorsionFreeLiteratureInputsLeastArea.fournierFacioParagraph_of_leastAreaLeaves hgreendlinger
     hbridge (GroupApproximation.KMSGroup.sharpExistence_ghb7_of_fixedCliqueHyp hT6 hhyp) hW
 
-/-- **`thm:torsion-free`, exactly as printed** (tex line 284), over the least-area leaves and the
+/-- **`thm:torsion-free`, exactly as printed**, over the least-area leaves and the
 Kotowski–Ollivier leaves `hT6`, `hhyp` of `GHB(7)`. -/
 theorem manuscriptTorsionFreeTheorem_of_hullFixedCliqueHyp
     (hgreendlinger :
@@ -90,7 +90,7 @@ theorem manuscriptTorsionFreeFullMFRadical_of_hullFixedCliqueHyp
     hgreendlinger hbridge
     (GroupApproximation.KMSGroup.sharpExistence_ghb7_of_fixedCliqueHyp hT6 hhyp) hW
 
-/-- **`cor:regular-nonmf-algebra`, along the printed proof** (tex line 1718), over the same inputs,
+/-- **`cor:regular-nonmf-algebra`, along the printed proof**, over the same inputs,
 Dahmani–Guirardel–Osin's Theorem 2.35 at its source hypothesis and Gerasimova–Osin's Theorem 1.1. -/
 theorem manuscriptRegularNonMFAlgebra_of_hullFixedCliqueHyp
     (hgreendlinger :

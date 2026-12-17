@@ -5,8 +5,7 @@ import GroupApproximation.Manuscript.OneSidedMFRadical.TorsionComplementaryIdemp
 /-!
 # `Rad_MF(EL_n(J)) = EL_n(J, JeJ) ≅ ⋃_N SL_N(F_2)`
 
-`non_mf_groups_exist.tex`, the remark after `prop:torsion-defect-ring`
-(tex lines 1126--1145):
+`non_mf_groups_exist.tex`, the remark after `prop:torsion-defect-ring`:
 
 > For `J` the inclusion of Proposition `prop:torsion-defect-ring` is an equality. …
 > The kernel of `EL_n(J) → EL_n(F_2[z,z^{-1}])` lies in `GL_fs(V^n)`.  Over `F_2` every

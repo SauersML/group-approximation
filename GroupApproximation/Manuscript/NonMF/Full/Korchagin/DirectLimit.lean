@@ -6,8 +6,8 @@ import Mathlib.Algebra.Colimit.DirectLimit
 /-!
 # Direct limits of residually finite (or MF) groups are MF
 
-Manuscript `non_mf_groups_exist.tex`, discussion after `thm:amenable-trace`
-(tex lines 284--288): "Since `W_0` is a direct limit of residually finite
+Manuscript `non_mf_groups_exist.tex`, discussion after `thm:amenable-trace`: "Since `W_0` is a
+direct limit of residually finite
 groups, it is MF [Korchagin, Corollary 10 and Proposition 13]."
 
 This file proves the two cited facts in the generality of arbitrary directed

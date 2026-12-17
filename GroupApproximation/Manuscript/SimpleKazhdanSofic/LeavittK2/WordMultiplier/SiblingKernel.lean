@@ -11,7 +11,7 @@ $$\ker\eta^*=\bigoplus_{\ell=1}^h s_\ell R, \eqnum[eq:sibling-kernel]$$
 with inverse coordinate maps $(r_\ell)_\ell\mapsto\sum_\ell s_\ell r_\ell$ and
 $z\mapsto(s_\ell^*z)_\ell$. If $y=a_ix$ and $b=\eta_i^*$, then $by=1$, and
 $R\oplus\ker b\rightleftarrows R$, $(t,z)\longmapsto yt+z$ and $u\longmapsto(bu,u-ybu)$
-are mutually inverse. The kernel in~\eqref{eq:sibling-kernel} is nonzero because $h\geq1$ and
+are mutually inverse. The kernel in [`eq:sibling-kernel`] is nonzero because $h\geq1$ and
 $s_\ell^*s_\ell=1$."
 
 ## Route

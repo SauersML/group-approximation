@@ -10,13 +10,13 @@ import GroupApproximation.Meta.AxiomGuard
 # Related work: Eckhardt's generalized wreath products are not MF
 
 The census row `a494a9e94d28` is the related-work sentence of
-`non_mf_groups_exist.tex`, lines 354--356:
+`non_mf_groups_exist.tex`:
 
 > Eckhardt's note~\cite{Eckhardt} gives a short, elementary proof that certain
 > generalized wreath products are not MF\@.
 
 with `\bibitem[Ec]{Eckhardt}` = C. Eckhardt, *Non-MF groups and non-finite full
-group C*-algebras*, preprint 2026, arXiv:2608.28772 (tex lines 2350--2354).
+group C*-algebras*, preprint 2026, arXiv:2608.28772.
 
 ## Which groups
 
@@ -34,7 +34,7 @@ extension acting on its coset space `G/Γ`. In the corpus:
 
 ## Proof route (reused, not reproved)
 
-This is the configuration of tex lines 336--339 (a Kazhdan subgroup `L`
+This is the configuration of census row `213a6657c8ff` (a Kazhdan subgroup `L`
 conjugated into itself by `u`, and an element `c` commuting with `L` whose
 conjugate `u c u⁻¹` does not commute with `L`):
 
@@ -148,7 +148,7 @@ theorem scaleFamily_not_isOperatorMF {m : ℕ} (hm : 2 ≤ m) :
 
 /-! ## The sentence -/
 
-/-- **Tex lines 354--356.** Closed form of the related-work sentence.
+/-- **Census row `a494a9e94d28`.** Closed form of the related-work sentence.
 
 1. For every group `Γ` with textbook property (T) and every injective,
    non-surjective `β : Γ →* Γ`:

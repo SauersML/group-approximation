@@ -19,7 +19,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # `sec:torsion-free`, assembled over its named open leaves
 
-`non_mf_groups_exist.tex`, Section `sec:torsion-free` (tex lines 1621–1737):
+`non_mf_groups_exist.tex`, Section `sec:torsion-free`:
 `thm:hull`, `lem:saturation`, the proof of `thm:torsion-free`, and
 `cor:regular-nonmf-algebra`.
 
@@ -46,8 +46,8 @@ hypotheses instead.
   no producer on main.  The embedded spelling
   `HullSC.RelativeIsoperimetricBridgeQuasiGeodesicEmbeddedStatement` is closed
   (`HullSC.relativeIsoperimetricBridgeQuasiGeodesicEmbedded_closed`).
-* `TorsionFreePrinted.FournierFacioParagraph` — the paragraph of tex lines
-  1675–1685: `G₀`, `Γ`, `t`, `J` with the printed relations, `G₀`
+* `TorsionFreePrinted.FournierFacioParagraph` — the Fournier-Facio paragraph: `G₀`, `Γ`, `t`, `J`
+  with the printed relations, `G₀`
   acylindrically hyperbolic.
 * `TorsionFreePrinted.SimpleUniqueTraceAtHypEmbedded` — Dahmani–Guirardel–Osin,
   Theorem 2.35, `(a) ⇒ (d) ∧ (e)`, at its source hypothesis (a non-degenerate
@@ -167,7 +167,7 @@ theorem hullSmallCancellationTorsionFreePrinted_of_leaves
   hullSmallCancellationTorsionFreePrinted_of_oneStep
     (hullOneStep_of_leaves hgreendlinger hbridge)
 
-/-- **`lem:saturation` as printed** (tex line 1650), from the two Hull leaves;
+/-- **`lem:saturation` as printed**, from the two Hull leaves;
 Osin's Lemma 7.1 and Hull's Corollary 5.7 with Lemma 5.8 are theorems.
 
 Superseded by `printedSaturationNoOmega_of_leastAreaLeaves` in
@@ -182,7 +182,7 @@ theorem printedSaturationNoOmega_of_leaves
 
 /-! ## `thm:torsion-free`, over the leaves -/
 
-/-- **`thm:torsion-free`, exactly as printed** (tex line 284), along the printed
+/-- **`thm:torsion-free`, exactly as printed**, along the printed
 proof, from the Fournier-Facio paragraph and the two Hull leaves.
 
 Superseded by `manuscriptTorsionFreeTheorem_of_leastAreaLeaves` in
@@ -215,7 +215,7 @@ theorem manuscriptTorsionFreeFullMFRadical_of_leaves (hFFF : FournierFacioParagr
 > unitaries.  It has a unique tracial state and stable rank one, and it is
 > stably finite but not MF.
 
-and its proof (tex lines 1724–1736):
+and its proof:
 
 > The group `Q` is countable, torsion-free, and acylindrically hyperbolic, so it
 > contains a non-degenerate hyperbolically embedded subgroup [Osin, Theorem 1.2]

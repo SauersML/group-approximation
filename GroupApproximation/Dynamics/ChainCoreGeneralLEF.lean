@@ -7,7 +7,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # The crossed product of the general core is LEF
 
-`non_mf_groups_exist.tex`, proof of Lemma `lem:chain-core-models` (tex lines 1439–1445):
+`non_mf_groups_exist.tex`, proof of Lemma `lem:chain-core-models`:
 
 > The sets on its right decrease and satisfy the cycle condition; finite language stabilization proves
 > that their intersection does too.  Coefficient pullback gives injective unital maps of crossed

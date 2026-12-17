@@ -6,12 +6,12 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # A sofic group that is not MF (`thm:amenable-trace`, first sentence; abstract, first half)
 
-`non_mf_groups_exist.tex`, line 263:
+`non_mf_groups_exist.tex`:
 
 > There is a sofic group $W=W_0\rtimes\mathbb Z$, with $W_0$ locally residually
 > finite, that is not MF\@.
 
-`non_mf_groups_exist.tex`, line 66 (abstract), first half:
+`non_mf_groups_exist.tex` (abstract), first half:
 
 > We also construct a sofic group that is not MF, whose canonical trace on the maximal group
 > $C^*$-algebra is amenable but not quasidiagonal, ...

@@ -10,7 +10,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # `thm:amenable-trace`, the whole printed paragraph as one theorem (lane nm-intro-06)
 
-`non_mf_groups_exist.tex`, lines 261–292:
+`non_mf_groups_exist.tex`:
 
 > There is a sofic group $W=W_0\rtimes\mathbb Z$, with $W_0$ locally residually
 > finite, that is not MF\@.  The canonical trace on $C^*_{\max}(W_0)$ is

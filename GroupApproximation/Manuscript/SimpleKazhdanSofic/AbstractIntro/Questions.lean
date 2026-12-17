@@ -17,7 +17,8 @@ Census sentences of `sec:questions`, located by text (the section has since been
 > group in Theorem~\ref{thm:general}\textup{(b)} is finitely presented: a finitely presented LEF
 > group is residually finite~\cite{Stepin,VershikGordon}, and an infinite simple group is not.
 >
-> l.742–743: A sofic example for Question~\ref{q:fp} would answer this negatively.  (Current text:
+> l.742–743: A sofic example for Question [`q:fp` of the earlier text] would answer this
+> negatively.  (Current text:
 > "A sofic example would not be LEF, and it would answer Open problem 6.1 of Alekseev and Thom,
 > which asks for finitely presented sofic groups with property (T) that are not residually finite.")
 >

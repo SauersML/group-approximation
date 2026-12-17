@@ -4,8 +4,7 @@ import GroupApproximation.GGT.VanKampen.Estimating.Embedded
 # Listing a filtered pocket boundary as `s₁ t₁⁻¹ s₂ t₂`
 
 Osin, arXiv:math/0411039v3, §9, proof of Lemma 9.7(b): the subdiagram `Γ_1` with
-`∂Γ_1 = s_1 t_1 s_2 t_2`.  This is infrastructure for `thm:hull` in `non_mf_groups_exist.tex`
-(around line 2121).
+`∂Γ_1 = s_1 t_1 s_2 t_2`.  This is infrastructure for `thm:hull` in `non_mf_groups_exist.tex`.
 
 This file proves ingredient (2) of the rose planarity core
 `GreendlingerLeaf.P10RoseExtremalTrim.RoseExtremalJunctionStatement`, in list form.  Suppose a

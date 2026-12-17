@@ -8,7 +8,7 @@ import GroupApproximation.Meta.AxiomGuard
 # The introduction's limiting trace and its footnote
 
 `non_mf_groups_exist.tex`, Introduction, the outline of the proof of
-Theorem `thm:compression-criterion` (tex lines 187-205, census row
+Theorem `thm:compression-criterion` (census row
 `61827aea7807`):
 
 > Second, let `K ≤ 𝔇_G(L)` be a normal property-(T) subgroup and let a corona

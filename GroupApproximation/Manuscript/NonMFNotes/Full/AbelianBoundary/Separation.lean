@@ -10,8 +10,8 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # Separating lamp configurations in the corona
 
-Manuscript `non_mf_group_notes.tex`, `thm:notes-abelian-boundary` (tex lines 2078--2160),
-torsion-free half (tex lines 2134--2150).  Fix a nontrivial configuration
+Manuscript `non_mf_group_notes.tex`, `thm:notes-abelian-boundary`,
+torsion-free half.  Fix a nontrivial configuration
 `b : Lamp A (G ⧸ H)` and a site `x₀` with `b x₀ = a ≠ 0`.
 
 * `A` is torsion-free, so `ℤ a ≅ ℤ`.  `ℝ` is divisible, hence injective as a `ℤ`-module, so
@@ -32,7 +32,7 @@ noncomputable section
 variable {G : Type} [Group G] {H : Subgroup G} {A : Type} [AddCommGroup A]
 
 /-- A nonzero element of a torsion-free abelian group is sent to `π` by some additive
-character to `ℝ` (tex line 2140). -/
+character to `ℝ`. -/
 theorem exists_hom_real_eq_pi [IsAddTorsionFree A] {a : A} (ha : a ≠ 0) :
     ∃ θ : A →+ ℝ, θ a = Real.pi := by
   have hinj : Function.Injective (zmultiplesHom A a) :=
@@ -93,7 +93,7 @@ theorem one_notMem_badSet (e : ℕ → G) (he : ∀ j, e j ∈ H)
     (QuotientGroup.mk_mul_of_mem x.out hcH).trans (QuotientGroup.out_eq' x)
   exact hxne (h3.symm.trans (by rw [← h2, QuotientGroup.out_eq']))
 
-/-- **The phase at the base coset is `π`** (tex lines 2141--2146).  Only the site `x₀`
+/-- **The phase at the base coset is `π`**.  Only the site `x₀`
 contributes there, and it contributes `θ(b x₀) f_n(1) = π`. -/
 theorem phase_eq_pi (θ : A →+ ℝ) (e : ℕ → G) {b : Lamp (Multiplicative A) (G ⧸ H)}
     {x₀ : G ⧸ H} (hθ : θ (Multiplicative.toAdd (b.toFun x₀)) = Real.pi) (n : ℕ)
@@ -123,7 +123,7 @@ theorem phase_eq_pi (θ : A →+ ℝ) (e : ℕ → G) {b : Lamp (Multiplicative 
       bump e n K (x₀.out⁻¹ • (QuotientGroup.mk x₀.out : G ⧸ K)) = Real.pi
   rw [hbase, bump_one, mul_one, hθ]
 
-/-- **Nontriviality in the corona** (tex lines 2146--2150): if every `N n` avoids the bad
+/-- **Nontriviality in the corona**: if every `N n` avoids the bad
 set and `θ(b x₀) = π`, then `‖D_n(b) - 1‖ ≥ 2` for all `n`, so `[D_n(b)] ≠ 1`. -/
 theorem coronaLamp_ne_one (θ : A →+ ℝ) (e : ℕ → G) (N : ℕ → Subgroup G)
     [∀ n, (N n).FiniteIndex] {b : Lamp (Multiplicative A) (G ⧸ H)} {x₀ : G ⧸ H}
@@ -159,7 +159,7 @@ theorem exists_avoiding_family (hG : IsResiduallyFinite G) (e : ℕ → G) (he :
   choose N hN hNS using h
   exact ⟨N, hN, hNS⟩
 
-/-- **Separation of lamp configurations** (tex lines 2134--2150).  Let `G` be residually
+/-- **Separation of lamp configurations**.  Let `G` be residually
 finite, `A` torsion-free, and `e` an enumeration of `H`.  Then every nontrivial configuration
 `b` survives some corona representation of `Lamp A (G ⧸ H) ⋊ G`. -/
 theorem exists_corona_separating [IsAddTorsionFree A] (hG : IsResiduallyFinite G)

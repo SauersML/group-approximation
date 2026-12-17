@@ -4,8 +4,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # `lem:central-corona-corner`: retaining the coordinates and `r_n = rank(q_n)`
 
-`non_mf_groups_exist.tex`, proof of Lemma `lem:central-corona-corner` (tex lines
-630-632 at 73c867c5b):
+`non_mf_groups_exist.tex`, proof of Lemma `lem:central-corona-corner`:
 
 > Lift `q` to projections `q_n ∈ M_{d_n}(ℂ)` by functional calculus.  Since
 > `q ≠ 0`, infinitely many `q_n` are nonzero; retain those coordinates and put
@@ -62,7 +61,7 @@ theorem one_le_rank_of_ne_zero {Y : Type*} [Fintype Y] [DecidableEq Y]
   obtain ⟨i, hi⟩ := cornerPredicate_exists hq hidem hne
   exact Fintype.card_pos_iff.mpr ⟨⟨i, hi⟩⟩
 
-/-- **`lem:central-corona-corner`, proof sentence (tex lines 630-632), every
+/-- **`lem:central-corona-corner`, proof sentence, every
 clause.**  For a projection lift `(q_n)` of a nonzero projection `q` of the norm
 matrix corona `𝒬_d`:
 

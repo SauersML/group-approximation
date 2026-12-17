@@ -13,7 +13,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # A II₁ factor embedding in no norm ultraproduct of matrix algebras
 
-`non_mf_groups_exist.tex`, Related work, lines 327--332 (census row
+`non_mf_groups_exist.tex`, Related work (census row
 `abfcbcb3af2b`):
 
 > The MF problem itself was answered negatively in 2020: the failure of the

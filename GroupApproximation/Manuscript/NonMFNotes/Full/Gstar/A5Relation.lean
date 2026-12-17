@@ -7,7 +7,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # One relation changes the MF property
 
-Manuscript `non_mf_group_notes.tex`, `cor:notes-a5-relation` (tex lines 2052--2073):
+Manuscript `non_mf_group_notes.tex`, `cor:notes-a5-relation`:
 
 > Take `K = A₅` and let `r` be the one-site lamp with value `(12)(34)`.  Then
 > `Rad_MF(W_{A₅}) = A₅^(X) = ⟨⟨r⟩⟩_{W_{A₅}}` and `W_{A₅}/⟨⟨r⟩⟩ ≅ G_*`.

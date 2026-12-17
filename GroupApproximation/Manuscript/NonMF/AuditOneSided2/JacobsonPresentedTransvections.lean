@@ -10,7 +10,7 @@ import GroupApproximation.Meta.AxiomGuard
 
 ## Transvections as relative roots
 
-`non_mf_groups_exist.tex`, lines 1148--1152:
+`non_mf_groups_exist.tex`:
 
 > Over $\F_2$ every element of $\GL_{\mathrm{fs}}(V^n)$ is a product of transvections, and each
 > transvection is a relative root $e_{ij}(f_{uv})$ or, inside one coordinate, the commutator
@@ -37,7 +37,7 @@ Route: transport along `jacobsonEquiv` (`elementaryCoefficientEquiv_elGen`,
 
 ## No compression obstruction at rank two
 
-`non_mf_groups_exist.tex`, lines 1165--1168:
+`non_mf_groups_exist.tex`:
 
 > A finite subgroup $L$ of a group $G$ admits no proper compression, since $uLu^{-1}\le L$
 > forces $uLu^{-1}=L$; then $uC_G(L)u^{-1}=C_G(L)$ and $\mathfrak D_G(L)=1$, so

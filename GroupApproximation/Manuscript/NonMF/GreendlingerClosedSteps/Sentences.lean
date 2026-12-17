@@ -5,10 +5,10 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # Sentence carriers of `sec:torsion-free` over the five open residuals
 
-`non_mf_groups_exist.tex`, Section `sec:torsion-free`, tex lines 2122–2182: the paragraph after
-`thm:hull` (line 2129), the proof of `lem:saturation` (line 2144) and the proof of
-`thm:torsion-free` (line 2182), plus `thm:hull` at Osin's notion over a torsion-free group
-(line 2122) and the Fournier-Facio citation of Hull's Corollary 7.4 (the paragraph after the proof
+`non_mf_groups_exist.tex`, Section `sec:torsion-free`: the paragraph after
+`thm:hull`, the proof of `lem:saturation` and the proof of
+`thm:torsion-free`, plus `thm:hull` at Osin's notion over a torsion-free group
+ and the Fournier-Facio citation of Hull's Corollary 7.4 (the paragraph after the proof
 of `lem:saturation`).
 
 The statements are the seven statements of `TorsionFreeGreendlingerSentences`, unchanged, with
@@ -40,8 +40,8 @@ section HullParagraph
 
 open GroupApproximation.Manuscript.NonMF.TorsionFree
 
-/-- **"Hull's proof treats $m=1$ by passing to $G/\normal{r}_G$ for one element $r$"** (tex line
-2129), at every ambient group, over the five open residuals of the Below Greendlinger waist. -/
+/-- **"Hull's proof treats $m=1$ by passing to $G/\normal{r}_G$ for one element $r$"**, at every
+ambient group, over the five open residuals of the Below Greendlinger waist. -/
 theorem manuscriptSentence_hullOneTargetOneRelatorGeneral_of_openResidualsBelow
     (hopen :
       GGT.VanKampen.GreendlingerLeaf.AsmWaist.GreendlingerOpenResidualsBelowStatement.{0, 0, 0})
@@ -54,7 +54,7 @@ theorem manuscriptSentence_hullOneTargetOneRelatorGeneral_of_openResidualsBelow
     (leastAreaLeaf_of_openResidualsBelow hopen) A hN t
 
 /-- **"and the general case by induction on $m$, using his clause~(d), that $\varphi(N)$ is
-again suitable"** (tex line 2129), at every ambient group, over the five open residuals of the
+again suitable"**, at every ambient group, over the five open residuals of the
 Below Greendlinger waist. -/
 theorem manuscriptSentence_hullInductionOnTargetsGeneral_of_openResidualsBelow
     (hopen :
@@ -75,8 +75,8 @@ open GroupApproximation.Manuscript.NonMF.TorsionFree
 open GroupApproximation.Manuscript.NonMF.TorsionFreePrinted
 open GroupApproximation.Manuscript.NonMF.HullCorrectedInputs
 
-/-- **`thm:hull` at Osin's notion over a torsion-free ambient group** (tex line 2122,
-`\label{thm:hull}`), over the five open residuals of the Below Greendlinger waist. -/
+/-- **`thm:hull` at Osin's notion over a torsion-free ambient group** (`\label{thm:hull}`), over
+the five open residuals of the Below Greendlinger waist. -/
 theorem manuscriptSentence_hullTheoremTorsionFreeOsin_of_openResidualsBelow
     (hopen :
       GGT.VanKampen.GreendlingerLeaf.AsmWaist.GreendlingerOpenResidualsBelowStatement.{0, 0, 0}) :
@@ -92,7 +92,7 @@ theorem manuscriptSentence_hullTheoremTorsionFreeOsin_of_openResidualsBelow
 
 /-- **"By Hull [Corollary 5.7 and Lemma 5.8], `N` contains two elements `h₁,h₂` such that
 `N₀ = ⟨h₁,h₂⟩` is suitable with respect to a generating set `A' ⊇ A` to which Hull's small
-cancellation theorem again applies"** (tex line 2144, in the proof of `\label{lem:saturation}`),
+cancellation theorem again applies"** (in the proof of `\label{lem:saturation}`),
 over the five open residuals of the Below Greendlinger waist. -/
 theorem manuscriptSentence_saturationPairAndHullAgainTorsionFree_of_openResidualsBelow
     (hopen :
@@ -109,7 +109,7 @@ theorem manuscriptSentence_saturationPairAndHullAgainTorsionFree_of_openResidual
     (leastAreaLeaf_of_openResidualsBelow hopen) hG A hN
 
 /-- **"Apply Theorem `thm:hull` to `N₀`, with respect to `A'`, with `g₁,…,g_m` a finite
-generating set of `G`"** (tex line 2144, in the proof of `\label{lem:saturation}`), with the
+generating set of `G`"** (in the proof of `\label{lem:saturation}`), with the
 kernel datum, over the five open residuals of the Below Greendlinger waist. -/
 theorem manuscriptSentence_saturationApplyHullNoOmega_of_openResidualsBelow
     (hopen :
@@ -124,7 +124,7 @@ theorem manuscriptSentence_saturationApplyHullNoOmega_of_openResidualsBelow
 
 /-- **"By Lemma `lem:saturation` applied to `G₀` and `N`, there is a surjective homomorphism
 `φ : G₀ → Q` with `Q` two-generated, finitely presented, torsion-free, and acylindrically
-hyperbolic, and `φ(N) = Q`"** (tex line 2182, in the proof of `\label{thm:torsion-free}`), with
+hyperbolic, and `φ(N) = Q`"** (in the proof of `\label{thm:torsion-free}`), with
 no finite set, over the five open residuals of the Below Greendlinger waist. -/
 theorem manuscriptSentence_theoremApplySaturationNoOmega_of_openResidualsBelow
     (hopen :

@@ -6,8 +6,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # The concrete instance of `prop:clifford-locally-rf` on the literal matrix model
 
-`non_mf_groups_exist.tex`, the concrete instance in Section `sec:amenable-nonqd`
-(tex lines 1589–1610):
+`non_mf_groups_exist.tex`, the concrete instance in Section `sec:amenable-nonqd`:
 
 > For a concrete instance, take
 > `Γ̄ = ℤ³ ⋊ SL₃(ℤ) = { [[A, v], [0, 1]] : A ∈ SL₃(ℤ), v ∈ ℤ³ } ≤ GL₄(ℤ)`.

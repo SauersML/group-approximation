@@ -9,8 +9,8 @@ import GroupApproximation.Meta.AxiomGuard
 # Sentence-level formalization of `non_mf_groups_exist.tex`, `sec:compression-radical`, part A
 
 Section "One-sided compression", the subsections "Corona homomorphisms" and
-the opening of "Kazhdan transport in normalized Hilbert--Schmidt norm" (tex
-lines 348-425 at the current revision): Lemma `prop:mf-residual-calculus`
+the opening of "Kazhdan transport in normalized Hilbert--Schmidt norm": Lemma
+`prop:mf-residual-calculus`
 (statement and proof), the displayed printed definitions of the normalized
 Hilbert--Schmidt norm, of an operator norm asymptotic representation, of the
 Hilbert--Schmidt asymptotic commutant `𝒞₂(V,L)`, of `Ad(V(g))`, and of a
@@ -34,11 +34,11 @@ open OneSidedMFRadical.HilbertSchmidtAdMatrix
 
 noncomputable section
 
-/-! ## `prop:mf-residual-calculus`, proof sentence 1 (tex line 362)
+/-! ## `prop:mf-residual-calculus`, proof sentence 1
 
 "The image of a corona homomorphism is a countable MF group." -/
 
-/-- **Proof sentence, tex line 362.**  The image of a corona homomorphism
+/-- **Proof sentence.**  The image of a corona homomorphism
 from a countable group `G` is countable
 (`OneSidedMFRadical.coronaImage_countable`) and is MF in the
 unitary-sequence-corona reading (`OneSidedMFRadical.coronaImage_isOperatorMF`;
@@ -57,12 +57,12 @@ theorem manuscriptSentence_coronaImageIsCountableMF :
   exact ⟨OneSidedMFRadical.coronaImage_countable G X Theta,
     OneSidedMFRadical.coronaImage_isOperatorMF G X hX Theta⟩
 
-/-! ## `prop:mf-residual-calculus`, proof sentence 2 (tex lines 362-364)
+/-! ## `prop:mf-residual-calculus`, proof sentence 2
 
 "Conversely, compose a homomorphism to an MF group with a corona embedding of
 its image; the resulting corona homomorphism has the same kernel." -/
 
-/-- **Proof sentence, tex lines 362-364.**  `M` is MF, so it embeds into a
+/-- **Proof sentence.**  `M` is MF, so it embeds into a
 norm matrix corona by an injective `rho`; composing `rho` with `f : G →* M`
 gives a corona homomorphism `Theta`, and `Theta.ker = f.ker` because `rho` is
 injective. -/
@@ -91,13 +91,13 @@ theorem manuscriptSentence_composeMFHomWithCoronaEmbeddingSameKernel :
   · intro h
     rw [h, map_one]
 
-/-! ## `prop:mf-residual-calculus`, proof sentence 3 (tex lines 364-367)
+/-! ## `prop:mf-residual-calculus`, proof sentence 3
 
 "If `ι` is an embedding as in the last assertion, then
 `g ↦ ι(π(g)) + 1 - ι(1)` is a corona homomorphism that is injective on `G`;
 the complement term allows `ι` to be nonunital." -/
 
-/-- **Proof sentence, tex lines 364-367.**  `nonUnitalStarAlgHomUnitaryMap`
+/-- **Proof sentence.**  `nonUnitalStarAlgHomUnitaryMap`
 is exactly the printed correction `u ↦ ι(u) + 1 - ι(1)`, and
 `nonUnitalStarAlgHomUnitaryMap_injective` composed with the injectivity of
 `π` gives the printed injectivity on `G`. -/
@@ -120,12 +120,12 @@ theorem manuscriptSentence_nonunitalCoronaHomInjectiveOnG :
   exact ⟨(nonUnitalStarAlgHomUnitaryMap iota).comp pi, fun _ ↦ rfl,
     (nonUnitalStarAlgHomUnitaryMap_injective hiota).comp hpi⟩
 
-/-! ## `prop:mf-residual-calculus`, statement sentence 4 (tex lines 354-357)
+/-! ## `prop:mf-residual-calculus`, statement sentence 4
 
 "In particular, this applies to the canonical group homomorphisms into
 `U(C*_max(G))` and `U(C*_r(G))`." -/
 
-/-- **Statement sentence, tex lines 354-357 (the `C*_max(G)` half).**  The
+/-- **Statement sentence (the `C*_max(G)` half).**  The
 canonical map `G → U(C*_max(G))` is `maximalGroupCStarUnitaryHom`, proved
 injective by `maximalGroupCStarUnitaryHom_injective` (testing equality at the
 concrete left regular coordinate). -/
@@ -142,7 +142,7 @@ theorem manuscriptSentence_appliesToMaximalCanonicalMap :
   exact _root_.GroupApproximation.isCDEOperatorMF_of_faithful_corona_map X hX e he
     (maximalGroupCStarUnitaryHom G) (maximalGroupCStarUnitaryHom_injective G)
 
-/-- **Statement sentence, tex lines 354-357 (the `C*_r(G)` half).**  The
+/-- **Statement sentence (the `C*_r(G)` half).**  The
 canonical map `G → U(C*_r(G))` is `reducedLeftRegularUnitaryHom`, proved
 injective by `reducedLeftRegularUnitaryHom_injective` (evaluating at
 `δ_1 ∈ ℓ²(G)`). -/
@@ -160,7 +160,7 @@ theorem manuscriptSentence_appliesToReducedCanonicalMap :
   exact _root_.GroupApproximation.isCDEOperatorMF_of_faithful_corona_map X hX e he
     (reducedLeftRegularUnitaryHom G) (reducedLeftRegularUnitaryHom_injective G)
 
-/-! ## Definition, tex lines 382-386
+/-! ## Definition
 
 "For `a ∈ M_d(ℂ)` write `‖a‖₂ = tr_d(a^*a)^{1/2}`, `tr_d = (1/d) Tr`." -/
 
@@ -168,7 +168,7 @@ theorem manuscriptSentence_appliesToReducedCanonicalMap :
 -- (`Sofic/LeavittTraceFloor.lean`), already used throughout
 -- `Manuscript/OneSidedMFRadical`; no new declaration is needed here.
 
-/-! ## Definition, tex lines 387-392
+/-! ## Definition
 
 "An operator norm asymptotic representation of a group `G` is a sequence of
 maps `V_n : G → U(d_n)` such that `V_n(1) = 1` and
@@ -180,7 +180,7 @@ maps `V_n : G → U(d_n)` such that `V_n(1) = 1` and
 -- built into the `unitaryGroup` coercion) whose multiplicative defect tends
 -- to `0` in operator norm; no new declaration is needed here.
 
-/-! ## Claim, tex lines 393-401
+/-! ## Claim
 
 "The elements `g` with `‖V_n(g) - 1‖₂ → 0` form a normal subgroup of `G`,
 because `‖a‖₂ ≤ ‖a‖`, the Hilbert--Schmidt norm is invariant under adjoints
@@ -189,7 +189,7 @@ and unitary conjugation, and `‖V_n(g⁻¹) - V_n(g)^*‖ → 0`:
 `‖V_n(g⁻¹)-1‖₂=‖V_n(g)-1‖₂+o(1)`,
 `‖V_n(ghg⁻¹)-1‖₂=‖V_n(h)-1‖₂+o(1)`." -/
 
-/-- **The claim of tex lines 393-401: `K₂(V) = \{g : ‖V_n(g)-1‖₂ → 0\}` is a
+/-- **The claim: `K₂(V) = \{g : ‖V_n(g)-1‖₂ → 0\}` is a
 normal subgroup of `G`.**  This is `OneSidedMFRadical.hsKernel` together with
 the instance `OneSidedMFRadical.hsKernel_normal`; `IsHSNull` is the printed
 membership condition (`OneSidedMFRadical.isHSNull_iff_tendsto` identifies it
@@ -211,7 +211,7 @@ theorem manuscriptSentence_hsNullFormsNormalSubgroup :
   exact ⟨OneSidedMFRadical.hsKernel B, OneSidedMFRadical.hsKernel_normal B,
     fun g ↦ OneSidedMFRadical.mem_hsKernel_iff B g⟩
 
-/-! ## Definition, tex lines 402-410
+/-! ## Definition
 
 "For `L ≤ G`, let `𝒞₂(V,L) = \{(x_n) : sup_n ‖x_n‖₂ < ∞, ‖V_n(ℓ)x_n-x_nV_n(ℓ)‖₂
 → 0 (ℓ ∈ L)\}` be the Hilbert--Schmidt asymptotic commutant of `V(L)`." -/
@@ -221,7 +221,7 @@ theorem manuscriptSentence_hsNullFormsNormalSubgroup :
 -- the sentence-level proof of `thm:transport`; no new declaration is needed
 -- here.
 
-/-! ## Definition/claim, tex lines 411-413
+/-! ## Definition/claim
 
 "Coordinatewise conjugation by `V_n(g)` defines a bijection, denoted
 `Ad(V(g))`, of the Hilbert--Schmidt bounded matrix sequences." -/
@@ -233,7 +233,7 @@ def adSequence {G : Type} [Group G] (B : OpAlmostRepresentation G) (g : G)
     ∀ n, Matrix (B.model n) (B.model n) ℂ :=
   fun n ↦ applyOp (B.model n) (adMatrix (B.model n) (B.map n g)) (x n)
 
-/-- **Tex lines 412-413: `Ad(V(g))` is a bijection of the matrix sequences.**
+/-- **`Ad(V(g))` is a bijection of the matrix sequences.**
 Proved on the full space of matrix sequences (a stronger statement than the
 printed restriction to the Hilbert--Schmidt bounded ones, which follows
 because `Ad(V(g))` and its inverse are `‖·‖₂`-isometries, so both send
@@ -279,7 +279,7 @@ theorem manuscriptSentence_adSequenceBijective : AdSequenceBijective := by
       = x n
     rw [← applyOp_mul, ← adMatrix_mul, hV2 n, adMatrix_one, applyOp_one]
 
-/-! ## Definition, tex lines 414-415
+/-! ## Definition
 
 "A unital `C^*`-algebra is finite if each of its isometries is unitary, and
 stably finite if all matrix algebras over it are finite." -/

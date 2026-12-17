@@ -7,12 +7,12 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # Fullness gives two copies, and the universal ring maps onto them
 
-`non_mf_groups_exist.tex`, proof of Lemma `lem:two-copies`, line 818:
+`non_mf_groups_exist.tex`, proof of Lemma `lem:two-copies`:
 
 > Put $e=1-st$, so that $es=te=0$, and choose $a_j,b_j\in R$, $0\le j<m$, with
 > $\sum_ja_jeb_j=1$.
 
-Proof of Theorem `thm:full-defect-ring`, *Rank two*, lines 980--984:
+Proof of Theorem `thm:full-defect-ring`, *Rank two*:
 
 > Now let $R$ satisfy the hypothesis.  By Lemma~\ref{lem:two-copies} choose
 > $v_0,v_1,w_0,w_1\in R$ with $w_iv_j=\delta_{ij}$.  Then
@@ -23,13 +23,13 @@ The hypothesis is the printed one: `ts = 1` and the two-sided ideal `R(1-st)R`
 is all of `R`.
 
 Proof route.
-* Line 818. `es = 0` and `te = 0` are ring algebra from `ts = 1`. The witnesses
+* `es = 0` and `te = 0` are ring algebra from `ts = 1`. The witnesses
   `a_j, b_j` come from `span_singleton_eq_top_iff_exists_sum`, which turns the
   ideal form `R(1-st)R = R` into finite sums.
-* Line 980, choice. `RankDescent.ofFull` builds the four elements with
+* The choice. `RankDescent.ofFull` builds the four elements with
   `w_i v_j = δ_ij` from the witnesses, and it takes `R(1-st)R = R` in the
   finite-sum form.
-* Line 980, the maps.
+* The maps.
   - `φ` is `UniversalPair.lift` of the chosen family, with its values on the
     generators given by `lift_v` and `lift_w`.
   - The induced map is `elementaryGroupMap φ`, and on roots it is the

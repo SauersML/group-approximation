@@ -5,8 +5,8 @@ import GroupApproximation.PropertyT.FinitelyGeneratedRingPermanence
 /-!
 # Three coordinates carry `(T)`, the fourth compresses, for the presented algebra
 
-`non_mf_groups_exist.tex`, the remark after `prop:torsion-defect-ring`
-(tex lines 1155--1157), about `J = F_2⟨s,t | ts=1⟩` and `G = EL_4(J)`:
+`non_mf_groups_exist.tex`, the remark after `prop:torsion-defect-ring`, about `J = F_2⟨s,t | ts=1⟩`
+and `G = EL_4(J)`:
 
 > Three coordinates carry property (T) [EJZ, Theorem 1.1], and the fourth makes the
 > compression by `s` invertible.

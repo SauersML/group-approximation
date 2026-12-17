@@ -6,7 +6,7 @@ import GroupApproximation.Meta.AxiomGuard
 
 ## The printed sentence
 
-`non_mf_groups_exist.tex` (line 271 at the time of writing; navigate by the
+`non_mf_groups_exist.tex` (navigate by the
 anchor string "is not nuclear, since") says of the sofic non-MF group `W` of
 Theorem `thm:amenable-trace`:
 

@@ -13,8 +13,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # The visible quotient of `W_K`
 
-Manuscript `non_mf_group_notes.tex`, **thm:notes-visible-quotient** (tex lines
-1963--2050).  Let `K` be a finite group and
+Manuscript `non_mf_group_notes.tex`, **thm:notes-visible-quotient**.  Let `K` be a finite group and
 
 * `W_K = K^(X) ⋊ G_*`, with `X = G_*/Γ_*`;
 * `P_K = (K_ab)^(ℤ) ⋊ G_*`, where `G_*` acts on `ℤ` through its height;
@@ -97,7 +96,7 @@ theorem heightSite_surjective : Function.Surjective heightSite := by
   exact ⟨QuotientGroup.mk g, rfl⟩
 
 /-- **Every height fibre of `X` has at least two points.**  Take `γ ∈ Γ_*` with
-`γ t Γ_* ≠ t Γ_*` (tex lines 2092--2094).  Translating it to the site `g Γ_*` gives
+`γ t Γ_* ≠ t Γ_*`.  Translating it to the site `g Γ_*` gives
 a second site of the same height. -/
 theorem exists_ne_heightSite_eq (y : GstarCosets) :
     ∃ y' : GstarCosets, y' ≠ y ∧ heightSite y' = heightSite y := by
@@ -121,7 +120,7 @@ theorem exists_ne_heightSite_eq (y : GstarCosets) :
 
 variable (K : Type) [Group K]
 
-/-- **`W_K = K^(X) ⋊ G_*`** with `X = G_*/Γ_*` (tex lines 1945--1946). -/
+/-- **`W_K = K^(X) ⋊ G_*`** with `X = G_*/Γ_*`. -/
 abbrev WK : Type := Wreath K Gstar GstarCosets
 
 /-- **`P_K = (K_ab)^(ℤ) ⋊ G_*`**, with sites `G_* ⧸ ker h`. -/

@@ -4,8 +4,8 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # Directed unions of residually finite subgroups are MF
 
-Manuscript `non_mf_groups_exist.tex`, discussion after `thm:amenable-trace`
-(tex lines 284--288): "Since `W_0` is a direct limit of residually finite
+Manuscript `non_mf_groups_exist.tex`, discussion after `thm:amenable-trace`: "Since `W_0` is a
+direct limit of residually finite
 groups, it is MF [Korchagin, Corollary 10 and Proposition 13]."
 
 This file proves the *internal* form of that sentence, for a group written as a
@@ -92,7 +92,7 @@ theorem isLEF_of_directedUnion_residuallyFinite (H : ℕ → Subgroup G) (hmono 
   isLEF_of_directed_residuallyFinite H hmono.directed_le
     (forall_exists_mem_of_iSup_eq_top H hmono hcov) hRF
 
-/-- **Korchagin, internal form** (`non_mf_groups_exist.tex`, tex lines 284--288,
+/-- **Korchagin, internal form** (`non_mf_groups_exist.tex`,
 after `thm:amenable-trace`): a countable group that is an increasing union of
 residually finite subgroups is MF. -/
 theorem isOperatorMF_of_directedUnion_residuallyFinite [Countable G]

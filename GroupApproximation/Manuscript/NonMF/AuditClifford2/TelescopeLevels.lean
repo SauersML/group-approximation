@@ -6,7 +6,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # Telescope levels in the proof that the Clifford witness is locally RF
 
-`non_mf_groups_exist.tex`, proof of `prop:clifford-locally-rf`, lines 2025--2029:
+`non_mf_groups_exist.tex`, proof of `prop:clifford-locally-rf`:
 
 > For $n\ge0$, write $\Gamma_n=t^{-n}\Gamma t^n$ for the image of the $n$th
 > copy of $\Gamma$ in $T_\alpha$.  Since $[\Gamma:\alpha(\Gamma)]<\infty$,

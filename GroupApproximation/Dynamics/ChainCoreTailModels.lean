@@ -3,15 +3,15 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # Finite models of the printed identities of `prop:bilateral-three` and of the return tower
 
-`non_mf_groups_exist.tex`, proof of Proposition `prop:bilateral-three` (tex lines 1549–1596), and the
-tower paragraph of the proof of Corollary `cor:dynamic-rank-budget` (tex lines 1721–1733).
+`non_mf_groups_exist.tex`, proof of Proposition `prop:bilateral-three`, and the
+tower paragraph of the proof of Corollary `cor:dynamic-rank-budget`.
 
 These are model tests, not carriers.  A crossed-product element acts on the finitely many points of one
 cyclic orbit, and a `3 × 3` matrix over it is a sparse matrix over `ℤ/p` on three copies of that orbit.
 A finite cycle cannot realize a proper compression `T(P) ⊊ P`, so nothing here proves the proposition;
 the carriers belong to the builder lanes.  What the models settle is the arithmetic of the printed
 displays: the level bookkeeping of `r` and `W`, and the sign of every commutator under the manuscript's
-convention `[g,h] = g h g⁻¹ h⁻¹` (tex line 156).  Characteristic `2` cannot see signs, so the cell is also
+convention `[g,h] = g h g⁻¹ h⁻¹`.  Characteristic `2` cannot see signs, so the cell is also
 checked at `p = 3`, with negative controls that fail at `p = 3` and are blind at `p = 2`.
 -/
 
@@ -39,7 +39,7 @@ def spEqOn (p n : Nat) (A B : SpMat) : Bool :=
 /-- The transpose; it inverts a permutation matrix. -/
 def spTranspose (A : SpMat) : SpMat := A.map fun e => (e.2.1, e.1, e.2.2)
 
-/-- The commutator `[g, h] = g h g⁻¹ h⁻¹` of the manuscript (tex line 156), given the inverses. -/
+/-- The commutator `[g, h] = g h g⁻¹ h⁻¹` of the manuscript, given the inverses. -/
 def spComm (p : Nat) (g h gInv hInv : SpMat) : SpMat := spMul p (spMul p (spMul p g h) gInv) hInv
 
 /-- The `k`-th power of a sparse `n × n` matrix over `ℤ/p`. -/

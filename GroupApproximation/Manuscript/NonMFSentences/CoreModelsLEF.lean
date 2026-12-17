@@ -6,7 +6,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # `R_Y` is LEF
 
-`non_mf_groups_exist.tex`, Lemma `lem:chain-core-models` (tex line 1372): "The set $Y$ is nonempty,
+`non_mf_groups_exist.tex`, Lemma `lem:chain-core-models`: "The set $Y$ is nonempty,
 closed and invariant, and $R_Y$ is LEF."  This module carries the clause "$R_Y$ is LEF" in ct-rank-budget's
 spelling `DynamicRankBudget.CoreModelsLEFStatement`, along the printed general-X route (tex 1428–1454):
 

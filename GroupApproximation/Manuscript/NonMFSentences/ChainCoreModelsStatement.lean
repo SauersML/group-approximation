@@ -5,7 +5,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # The first sentence of the chain-recurrent core lemma
 
-`non_mf_groups_exist.tex`, Lemma `lem:chain-core-models` (tex line 1372):
+`non_mf_groups_exist.tex`, Lemma `lem:chain-core-models`:
 
 > The set $Y$ is nonempty, closed and invariant, and $R_Y$ is LEF.
 

@@ -63,7 +63,7 @@ Cayley-graph notion.
 > such that $Q$ is acylindrically hyperbolic, $\varphi(g_i)\in\varphi(N)$ for all $i$, and
 > every element of finite order in $Q$ is the image of an element of the same order in $G$.
 
-`non_mf_groups_exist.tex` line 1636, `\label{thm:hull}`. -/
+`non_mf_groups_exist.tex`, `\label{thm:hull}`. -/
 theorem printedHullTheorem_of_fourLeaves
     (hgreendlinger :
       GGT.VanKampen.RelativeGreendlingerQuasiGeodesicLeastAreaStatement.{0, 0, 0})
@@ -72,8 +72,7 @@ theorem printedHullTheorem_of_fourLeaves
   TorsionFreeHullPrintedLeastArea.manuscriptSentence_hullTheorem_of_leastAreaLeaves
     hgreendlinger hbridge
 
-/-- **`thm:hull` at Osin's notion of acylindrical hyperbolicity** (line 1636,
-`\label{thm:hull}`). -/
+/-- **`thm:hull` at Osin's notion of acylindrical hyperbolicity** (`\label{thm:hull}`). -/
 theorem printedHullTheoremOsin_of_fourLeaves
     (hgreendlinger :
       GGT.VanKampen.RelativeGreendlingerQuasiGeodesicLeastAreaStatement.{0, 0, 0})
@@ -82,8 +81,7 @@ theorem printedHullTheoremOsin_of_fourLeaves
   TorsionFreeHullPrintedLeastArea.manuscriptSentence_hullTheoremOsin_of_leastAreaLeaves
     hgreendlinger hbridge
 
-/-- **`thm:hull` at the limit-set notion of acylindrical hyperbolicity** (line 1636,
-`\label{thm:hull}`). -/
+/-- **`thm:hull` at the limit-set notion of acylindrical hyperbolicity** (`\label{thm:hull}`). -/
 theorem printedHullTheoremLimitSet_of_fourLeaves
     (hgreendlinger :
       GGT.VanKampen.RelativeGreendlingerQuasiGeodesicLeastAreaStatement.{0, 0, 0})
@@ -93,7 +91,7 @@ theorem printedHullTheoremLimitSet_of_fourLeaves
     hgreendlinger hbridge
 
 /-- **`thm:hull` at a torsion-free ambient group**, the form the proof of
-`lem:saturation` applies (line 1665). -/
+`lem:saturation` applies. -/
 theorem hullSmallCancellationTorsionFreePrinted_of_fourLeaves
     (hgreendlinger :
       GGT.VanKampen.RelativeGreendlingerQuasiGeodesicLeastAreaStatement.{0, 0, 0})
@@ -111,7 +109,7 @@ theorem hullSmallCancellationTorsionFreePrinted_of_fourLeaves
 > $\varphi\colon G\to Q$ such that $Q$ is two-generated, finitely presented, torsion-free,
 > and acylindrically hyperbolic, and $\varphi(N)=Q$.
 
-`non_mf_groups_exist.tex` line 1650, `\label{lem:saturation}`. -/
+`non_mf_groups_exist.tex`, `\label{lem:saturation}`. -/
 theorem printedSaturation_of_fourLeaves
     (hgreendlinger :
       GGT.VanKampen.RelativeGreendlingerQuasiGeodesicLeastAreaStatement.{0, 0, 0})
@@ -119,7 +117,7 @@ theorem printedSaturation_of_fourLeaves
     TorsionFreePrinted.PrintedSaturationNoOmega.{0} :=
   TorsionFreeLeastAreaAssembly.printedSaturationNoOmega_of_leastAreaLeaves hgreendlinger hbridge
 
-/-- **`lem:saturation` at Osin's notion** (line 1650, `\label{lem:saturation}`). -/
+/-- **`lem:saturation` at Osin's notion** (`\label{lem:saturation}`). -/
 theorem printedSaturationOsin_of_fourLeaves
     (hgreendlinger :
       GGT.VanKampen.RelativeGreendlingerQuasiGeodesicLeastAreaStatement.{0, 0, 0})
@@ -127,7 +125,7 @@ theorem printedSaturationOsin_of_fourLeaves
     TorsionFreeOsinNotion.PrintedSaturationOsin :=
   TorsionFreeOsinNotion.manuscriptSaturationOsin_of_leastAreaLeaves hgreendlinger hbridge
 
-/-- **`lem:saturation` at the limit-set notion** (line 1650, `\label{lem:saturation}`).
+/-- **`lem:saturation` at the limit-set notion** (`\label{lem:saturation}`).
 The hard direction of Osin's Theorem 1.1 is a theorem, so only the two Hull walls remain. -/
 theorem printedSaturationLimitSet_of_fourLeaves
     (hgreendlinger :
@@ -146,7 +144,7 @@ theorem printedSaturationLimitSet_of_fourLeaves
 > allows the quotient to be chosen acylindrically hyperbolic; we take $G_0$ to be such a
 > quotient.
 
-`non_mf_groups_exist.tex` line 1680. -/
+`non_mf_groups_exist.tex`. -/
 theorem hullCommonQuotient_of_fourLeaves
     (hgreendlinger :
       GGT.VanKampen.RelativeGreendlingerQuasiGeodesicLeastAreaStatement.{0, 0, 0})
@@ -175,8 +173,7 @@ theorem literatureInputs_of_fourLeaves
     hKO
 
 /-- **The configuration of the Fournier-Facio paragraph**, `TheoremC.Configuration`, with
-its ambient group the acylindrically hyperbolic common quotient of Hull's Corollary 7.4
-(line 1680). -/
+its ambient group the acylindrically hyperbolic common quotient of Hull's Corollary 7.4. -/
 theorem configuration_of_fourLeaves
     (hgreendlinger :
       GGT.VanKampen.RelativeGreendlingerQuasiGeodesicLeastAreaStatement.{0, 0, 0})
@@ -191,7 +188,7 @@ theorem configuration_of_fourLeaves
 > $t\Gamma t^{-1}\le\Gamma$, and a subgroup $J\le G_0$ isomorphic to a finitely presented
 > infinite simple group, such that $[\Gamma,J]=1$ and $tJt^{-1}\le\Gamma$.
 
-`non_mf_groups_exist.tex` line 1675. -/
+`non_mf_groups_exist.tex`. -/
 theorem fournierFacioParagraph_of_fourLeaves
     (hgreendlinger :
       GGT.VanKampen.RelativeGreendlingerQuasiGeodesicLeastAreaStatement.{0, 0, 0})
@@ -210,7 +207,7 @@ theorem fournierFacioParagraph_of_fourLeaves
 > group $Q$ with property (T) such that every homomorphism from $Q$ to an MF group is
 > trivial.  In particular, no nontrivial quotient of $Q$ is MF.
 
-`non_mf_groups_exist.tex` line 284, `\label{thm:torsion-free}`. -/
+`non_mf_groups_exist.tex`, `\label{thm:torsion-free}`. -/
 theorem printedTorsionFreeTheorem_of_fourLeaves
     (hgreendlinger :
       GGT.VanKampen.RelativeGreendlingerQuasiGeodesicLeastAreaStatement.{0, 0, 0})
@@ -221,7 +218,7 @@ theorem printedTorsionFreeTheorem_of_fourLeaves
   TorsionFreeLiteratureInputsLeastArea.manuscriptTorsionFreeTheorem_of_hullLeaves hgreendlinger
     hbridge hKO hW
 
-/-- **`thm:torsion-free` in the radical form** (line 284, `\label{thm:torsion-free}`). -/
+/-- **`thm:torsion-free` in the radical form** (`\label{thm:torsion-free}`). -/
 theorem printedTorsionFreeFullMFRadical_of_fourLeaves
     (hgreendlinger :
       GGT.VanKampen.RelativeGreendlingerQuasiGeodesicLeastAreaStatement.{0, 0, 0})
@@ -232,7 +229,7 @@ theorem printedTorsionFreeFullMFRadical_of_fourLeaves
   TorsionFreeLiteratureInputsLeastArea.manuscriptTorsionFreeFullMFRadical_of_hullLeaves
     hgreendlinger hbridge hKO hW
 
-/-- **`thm:torsion-free` at Osin's notion** (line 284, `\label{thm:torsion-free}`). -/
+/-- **`thm:torsion-free` at Osin's notion** (`\label{thm:torsion-free}`). -/
 theorem printedTorsionFreeTheoremOsin_of_fourLeaves
     (hgreendlinger :
       GGT.VanKampen.RelativeGreendlingerQuasiGeodesicLeastAreaStatement.{0, 0, 0})
@@ -243,7 +240,7 @@ theorem printedTorsionFreeTheoremOsin_of_fourLeaves
   TorsionFreeLiteratureInputsLeastArea.manuscriptTorsionFreeTheoremOsin_of_hullLeaves
     hgreendlinger hbridge hKO hW
 
-/-- **`thm:torsion-free` at the limit-set notion** (line 284, `\label{thm:torsion-free}`). -/
+/-- **`thm:torsion-free` at the limit-set notion** (`\label{thm:torsion-free}`). -/
 theorem printedTorsionFreeTheoremLimitSet_of_fourLeaves
     (hgreendlinger :
       GGT.VanKampen.RelativeGreendlingerQuasiGeodesicLeastAreaStatement.{0, 0, 0})
@@ -262,7 +259,7 @@ theorem printedTorsionFreeTheoremLimitSet_of_fourLeaves
 > unitaries.  It has a unique tracial state and stable rank one, and it is stably finite
 > but not MF.
 
-`non_mf_groups_exist.tex` line 1718, `\label{cor:regular-nonmf-algebra}`. -/
+`non_mf_groups_exist.tex`, `\label{cor:regular-nonmf-algebra}`. -/
 theorem printedRegularNonMFAlgebra_of_fourLeaves
     (hgreendlinger :
       GGT.VanKampen.RelativeGreendlingerQuasiGeodesicLeastAreaStatement.{0, 0, 0})
@@ -273,8 +270,7 @@ theorem printedRegularNonMFAlgebra_of_fourLeaves
   TorsionFreeSectionAssembly.manuscriptRegularNonMFAlgebra_of_hullLeaves_closedGO hgreendlinger
     hbridge hKO hW
 
-/-- **`cor:regular-nonmf-algebra` at Osin's notion** (line 1718,
-`\label{cor:regular-nonmf-algebra}`). -/
+/-- **`cor:regular-nonmf-algebra` at Osin's notion** (`\label{cor:regular-nonmf-algebra}`). -/
 theorem printedRegularNonMFAlgebraOsin_of_fourLeaves
     (hgreendlinger :
       GGT.VanKampen.RelativeGreendlingerQuasiGeodesicLeastAreaStatement.{0, 0, 0})
@@ -285,8 +281,8 @@ theorem printedRegularNonMFAlgebraOsin_of_fourLeaves
   TorsionFreeSectionAssembly.manuscriptRegularNonMFAlgebraOsin_of_hullLeaves_closedGO
     hgreendlinger hbridge hKO hW
 
-/-- **`cor:regular-nonmf-algebra` at the limit-set notion** (line 1718,
-`\label{cor:regular-nonmf-algebra}`). -/
+/-- **`cor:regular-nonmf-algebra` at the limit-set notion** (`\label{cor:regular-nonmf-algebra}`).
+-/
 theorem printedRegularNonMFAlgebraLimitSet_of_fourLeaves
     (hgreendlinger :
       GGT.VanKampen.RelativeGreendlingerQuasiGeodesicLeastAreaStatement.{0, 0, 0})

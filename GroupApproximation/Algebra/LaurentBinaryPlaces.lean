@@ -7,7 +7,7 @@ import Mathlib.RingTheory.HahnSeries.Summable
 # The two places of `F_2[z, z^{-1}]`
 
 The rank-two remark after `prop:torsion-defect-ring` of `non_mf_groups_exist.tex`
-(tex lines 1146--1150) passes from `GL_2(F_2[z,z^{-1}])` to `GL_2` over a field.  The
+ passes from `GL_2(F_2[z,z^{-1}])` to `GL_2` over a field.  The
 Bruhat--Tits argument uses the two places of the Laurent ring, at `z` and at
 `z^{-1}`; this module realizes both inside the field `F_2((z))` of formal Laurent
 series with its `z`-adic valuation `HahnSeries.addVal`:

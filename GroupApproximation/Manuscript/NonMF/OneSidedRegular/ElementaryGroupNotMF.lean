@@ -5,14 +5,14 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # `cor:one-sided-ring-maximal`: `EL_n(R)` is countable, nontrivial, and not MF
 
-`non_mf_groups_exist.tex`, proof of `cor:one-sided-ring-maximal` (line 1072):
+`non_mf_groups_exist.tex`, proof of `cor:one-sided-ring-maximal`:
 
 > If $R\ne0$ satisfies the hypothesis of Theorem~\ref{thm:full-defect-ring},
 > then $G=\EL_n(R)$ is countable and nontrivial, and by
 > Theorem~\ref{thm:full-defect-ring} it is not MF.
 
-The rank is the one of the corollary's statement (line 1050): *for every
-$n\ge2$*.  The hypothesis of `thm:full-defect-ring` (line 930) is: $R$ is a
+The rank is the one of the corollary's statement: *for every
+$n\ge2$*.  The hypothesis of `thm:full-defect-ring` is: $R$ is a
 countable unital ring with $ts=1$ and $R(1-st)R=R$, which is printed in the form
 $1=\sum_j a_j(1-st)b_j$.
 
@@ -39,7 +39,7 @@ namespace OneSidedRegular
 
 open GroupApproximation.Manuscript.OneSidedMFRadical
 
-/-- **`cor:one-sided-ring-maximal`, proof, line 1072.**  For a nonzero countable
+/-- **`cor:one-sided-ring-maximal`, proof.**  For a nonzero countable
 unital ring `R` with `ts = 1` and `∑ₖ aₖ (1 - st) bₖ = 1`, and every `n ≥ 2`,
 the group `G = EL_n(R)` is countable and nontrivial, and it is not MF (in both
 the countable-embedding and the operator-norm sense). -/

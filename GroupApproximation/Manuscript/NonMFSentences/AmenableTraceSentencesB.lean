@@ -7,7 +7,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # Printed sentences of `prop:clifford-self-embedding` and the concrete instance
 
-`non_mf_groups_exist.tex` lines 1387-1550 cover the construction of the affine Clifford witness
+`non_mf_groups_exist.tex` covers here the construction of the affine Clifford witness
 `W`, Proposition `prop:clifford-self-embedding` and its proof, Proposition `prop:clifford-locally-rf`
 and its proof, the concrete instance `Γ̄ = ℤ³ ⋊ SL₃(ℤ)`, and the proof of Theorem
 `thm:amenable-trace`.  Most of these printed sentences already have carriers:

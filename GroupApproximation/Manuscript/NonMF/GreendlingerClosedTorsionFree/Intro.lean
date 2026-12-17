@@ -4,13 +4,13 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # The abstract (tex 66) and "The last group has none" (tex 292) over the Greendlinger leaf
 
-Lane gl-assembly-07.  `non_mf_groups_exist.tex`, line 66 (abstract):
+Lane gl-assembly-07.  `non_mf_groups_exist.tex` (abstract):
 
 > We also construct a sofic group that is not MF, whose canonical trace on the maximal group
 > $C^*$-algebra is amenable but not quasidiagonal, and a finitely presented torsion-free group
 > with property~(T) and no nontrivial homomorphism to an MF group.
 
-and line 292:
+and further on:
 
 > Every example above has torsion, and in the lamp construction the obstruction is itself a
 > torsion element.  The last group has none.

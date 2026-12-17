@@ -6,7 +6,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # "Its reduced C*-algebra is simple ..." (tex 303) for the group of `thm:torsion-free`
 
-Lane gl-assembly-07.  `non_mf_groups_exist.tex`, lines 303–306:
+Lane gl-assembly-07.  `non_mf_groups_exist.tex`:
 
 > Section~\ref{sec:torsion-free} builds $Q$ from Fournier-Facio's torsion-free property-(T)
 > group and Hull's small cancellation theorem.  Its reduced $C^*$-algebra is simple, has a unique

@@ -7,7 +7,7 @@ import GroupApproximation.Meta.AxiomGuard
 # `prop:torsion-defect-ring`, as printed
 
 `non_mf_groups_exist.tex`, Proposition `prop:torsion-defect-ring` (torsion
-complementary idempotents), line 1059:
+complementary idempotents):
 
 > Let `R` be a countable unital ring, let `s,t ∈ R` satisfy `ts = 1`, and
 > suppose that `e = 1-st` has finite additive order.  Then for every `n ≥ 4`,
@@ -18,7 +18,7 @@ complementary idempotents), line 1059:
 
 ## `Rad_MF`
 
-The Introduction (lines 116--120) defines
+The Introduction defines
 `Rad_MF(G) = ⋂ {ker f : f : G → M, M an MF group}`.  That is literally
 `MFQuotientUnits.mfHomKernel`.  `manuscriptCoronaMFResidual` and
 `actualCoronaMFResidual` quantify over corona *representations* instead, a

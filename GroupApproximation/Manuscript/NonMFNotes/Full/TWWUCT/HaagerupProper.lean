@@ -5,7 +5,8 @@ import GroupApproximation.Manuscript.NonMFNotes.Full.TWWUCT.HaagerupCocycle
 
 Lane TWWUCT (work order WO-TWWCore-2), geometric input to Higson--Kasparov
 (Invent. Math. 144 (2001), Thm. 1.1) for the UCT of `C⋆_r(G)` used in
-`non_mf_group_notes.tex` (L1376--1378).  We follow Bekka--Chérix--Valette,
+`non_mf_group_notes.tex` (proof of `thm:fixed-radical-membership`).  We follow
+Bekka--Chérix--Valette,
 *Proper affine isometric actions of amenable groups* (1995).
 
 Given Følner data `(sₖ, Aₙ)` (`FolnerData`), put

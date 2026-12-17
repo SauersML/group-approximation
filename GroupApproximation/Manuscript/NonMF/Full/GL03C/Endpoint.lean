@@ -5,7 +5,7 @@ import GroupApproximation.Manuscript.NonMF.Full.GL03C.FilterWalk
 # The rose endpoints
 
 Osin, arXiv:math/0411039v3, §9, proof of Lemma 9.7(b).  This is infrastructure for `thm:hull` in
-`non_mf_groups_exist.tex` (around line 2121).
+`non_mf_groups_exist.tex`.
 
 From `roseFilterWalk : RoseFilterWalkStatement` (module `Full/GL03C/FilterWalk`):
 

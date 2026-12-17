@@ -5,7 +5,7 @@ import GroupApproximation.Meta.AxiomGuard
 # Good lobes that meet the arcs (interface)
 
 Osin, arXiv:math/0411039v3, §9, proof of Lemma 9.7(b).  Infrastructure for `thm:hull` in
-`non_mf_groups_exist.tex` (around line 2121); certifies no printed sentence on its own.
+`non_mf_groups_exist.tex`; certifies no printed sentence on its own.
 
 The one-sided witness lemmas `P10QuadrantMove.p10QM_move_TT` / `_FT` need both arcs off the lobe
 `B`.  The local selection also picks lobes that meet the arcs in end blocks: the stretch of the

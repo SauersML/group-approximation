@@ -4,8 +4,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # `thm:transport`, the displayed equivalence of the proof
 
-`non_mf_groups_exist.tex`, proof of Theorem `thm:transport` (tex lines 511-515
-at 73c867c5b):
+`non_mf_groups_exist.tex`, proof of Theorem `thm:transport`:
 
 > A Hilbert--Schmidt bounded sequence `(x_n)` lies in `𝒞₂(V,L)` if and only if
 > `‖P_n x_n − x_n‖₂ → 0`.
@@ -32,7 +31,7 @@ open scoped Matrix.Norms.L2Operator
 
 noncomputable section
 
-/-- **`thm:transport`, proof sentence (tex lines 511-515).**
+/-- **`thm:transport`, proof sentence.**
 
 > A Hilbert--Schmidt bounded sequence `(x_n)` lies in `𝒞₂(V,L)` if and only if
 > `‖P_n x_n − x_n‖₂ → 0`.

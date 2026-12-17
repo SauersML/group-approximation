@@ -6,7 +6,7 @@ import GroupApproximation.Meta.AxiomGuard
 # GL03C retirement, part 3: the Piece 10 replacement from the GL03D kept-walk core
 
 Osin, arXiv:math/0411039v3, §9, proof of Lemma 9.7(b).  Infrastructure for `thm:hull` in
-`non_mf_groups_exist.tex` (around line 2121); certifies no printed sentence on its own.
+`non_mf_groups_exist.tex`; certifies no printed sentence on its own.
 
 `Full/GL03D/Endpoint` reduces `GL06f.RoseRegionMoveSubArcStatement` to the single residual
 `GL03DKept.gl03dKept_KeptSubwalkCoreStatement` (`gl03dKept_roseRegionMoveSubArc_of_core`).

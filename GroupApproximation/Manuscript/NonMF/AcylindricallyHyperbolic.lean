@@ -225,7 +225,7 @@ actually builds is constructed directly in the Cayley-graph form above, never
 by first establishing Osin's abstract form and then invoking Theorem 3.12 to
 extract a concrete generating set: the free-group base case
 (`GGT.HyperbolicFreeGroupAH.instIsAcylindricallyHyperbolicFreeGroupFinTwo`) and
-every Hull-quotient closure (`GGT.HullSC`, the instance at line 377 there) are
+every Hull-quotient closure (`GGT.HullSC`, the instance there) are
 both built in Cayley-graph form from the start. So the reduction Theorem 3.12
 supplies in the literature is genuinely unneeded by the Lean development as it
 stands, and `exists_hullGeneratingSet` closes the citation completely for this

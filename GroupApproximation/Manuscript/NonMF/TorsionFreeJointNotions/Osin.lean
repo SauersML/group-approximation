@@ -6,8 +6,8 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # The joint torsion-free endpoint at Osin's notion, over the Greendlinger waist
 
-`non_mf_groups_exist.tex`, `thm:torsion-free` (tex line 297) and
-`cor:regular-nonmf-algebra` (tex line 2204), for the same `Q`, at Osin's notion
+`non_mf_groups_exist.tex`, `thm:torsion-free` and
+`cor:regular-nonmf-algebra`, for the same `Q`, at Osin's notion
 `GGT.IsAcylindricallyHyperbolicOsin`
 (`TorsionFreeJointNotions.PrintedTorsionFreeTheoremWithRegularAlgebraOsin`).
 
@@ -52,7 +52,7 @@ theorem printedTorsionFreeTheoremWithRegularAlgebraOsin_of_printedOsin
 #audit_axioms GroupApproximation.Manuscript.NonMF.TorsionFreeJointNotions.printedTorsionFreeTheoremWithRegularAlgebraOsin_of_printedOsin
 
 /-- **`thm:torsion-free` with `cor:regular-nonmf-algebra` for the same `Q`, at Osin's
-notion, over the least-area Greendlinger waist** (tex lines 297 and 2204). -/
+notion, over the least-area Greendlinger waist**. -/
 theorem printedTorsionFreeTheoremWithRegularAlgebraOsin_of_greendlinger
     (hgreendlinger :
       GGT.VanKampen.RelativeGreendlingerQuasiGeodesicLeastAreaStatement.{0, 0, 0}) :

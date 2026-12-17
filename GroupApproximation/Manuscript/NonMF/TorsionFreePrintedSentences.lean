@@ -325,7 +325,7 @@ theorem manuscriptSentence_theoremHomsTrivial {Q : Type} [Group Q] [Countable Q]
   letI := instM
   exact OneSidedMFRadical.manuscriptFullRadicalKillsMFTargets Q M htop hM f x
 
-/-- **`thm:torsion-free`, printed sentence**, tex lines 1713-1716 (proof of
+/-- **`thm:torsion-free`, printed sentence** (proof of
 `thm:torsion-free`):
 
 > By the last assertion of Theorem~\ref{thm:compression-criterion}, every

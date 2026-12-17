@@ -31,7 +31,7 @@ open GroupApproximation.Manuscript.NonMF.HullCorrectedInputs
 
 /-- **"By Hull [Corollary 5.7 and Lemma 5.8], `N` contains two elements
 `h₁,h₂` such that `N₀ = ⟨h₁,h₂⟩` is suitable with respect to a generating set
-`A' ⊇ A` to which Hull's small cancellation theorem again applies"** (tex line 1662),
+`A' ⊇ A` to which Hull's small cancellation theorem again applies"**,
 over the least-area leaves.  Over a torsion-free ambient group the pair is a theorem
 with `A' = A`; the last clause is `thm:hull` at `A'`. -/
 theorem manuscriptSentence_saturationPairAndHullAgain_of_leastAreaLeaves
@@ -52,7 +52,7 @@ theorem manuscriptSentence_saturationPairAndHullAgain_of_leastAreaLeaves
       hgreendlinger hbridge hG A' hsuit g⟩
 
 /-- **"Apply Theorem `thm:hull` to `N₀`, with respect to `A'`, with
-`g₁,…,g_m` a finite generating set of `G`"** (tex line 1665), over the least-area
+`g₁,…,g_m` a finite generating set of `G`"**, over the least-area
 leaves, with the kernel datum. -/
 theorem manuscriptSentence_saturationApplyHullNoOmega_of_leastAreaLeaves
     (hgreendlinger :
@@ -70,7 +70,7 @@ theorem manuscriptSentence_saturationApplyHullNoOmega_of_leastAreaLeaves
 
 /-- **"By Lemma `lem:saturation` applied to `G₀` and `N`, there is a surjective
 homomorphism `φ : G₀ → Q` with `Q` two-generated, finitely presented,
-torsion-free, and acylindrically hyperbolic, and `φ(N) = Q`"** (tex line 1698),
+torsion-free, and acylindrically hyperbolic, and `φ(N) = Q`"**,
 over the least-area leaves, with no finite set. -/
 theorem manuscriptSentence_theoremApplySaturationNoOmega_of_leastAreaLeaves
     (hgreendlinger :

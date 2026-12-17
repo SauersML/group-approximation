@@ -9,7 +9,7 @@ import Mathlib.Data.ZMod.Basic
 # `cor:dynamic-rank-budget`: unit groups and rank two
 
 `non_mf_groups_exist.tex`, Corollary `cor:dynamic-rank-budget`
-(`\label{cor:dynamic-rank-budget}`, tex lines 1696–1705):
+(`\label{cor:dynamic-rank-budget}`):
 
 > If $T$ has no fixed points, then over any finite field the groups
 > $\GL_n(R_X)$ and $\EL_n(R_X)$, $n\ge2$, are MF if and only if they

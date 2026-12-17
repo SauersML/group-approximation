@@ -5,8 +5,7 @@ import Mathlib.Algebra.RingQuot
 /-!
 # The presented Toeplitz--Jacobson algebra `J = F_2⟨s,t | ts=1⟩`
 
-`non_mf_groups_exist.tex`, the remark after `prop:torsion-defect-ring`
-(tex lines 1122--1131):
+`non_mf_groups_exist.tex`, the remark after `prop:torsion-defect-ring`:
 
 > The Toeplitz--Jacobson algebra `J = F_2⟨s,t | ts=1⟩` has `1-st ≠ 0` of order two, …
 > The algebra `J` acts faithfully on `V = F_2^{(ℕ)}` by the shift, `e = 1-st` is the

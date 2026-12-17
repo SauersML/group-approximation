@@ -4,8 +4,8 @@ import GroupApproximation.Manuscript.OneSidedMFRadical.MFQuotientCanonicalKOne
 /-!
 # `cor:leavitt-mf-quotient`, sentence by sentence
 
-`non_mf_groups_exist.tex`, Corollary `cor:leavitt-mf-quotient` (tex lines
-1247--1254) and its proof (tex lines 1256--1268):
+`non_mf_groups_exist.tex`, Corollary `cor:leavitt-mf-quotient`
+ and its proof:
 
 > Let `k` be a countable field, let `d ≥ 2`, let `R = L_k(1,d)`, and let
 > `H = R^×`.  Then `H ≅ GL_d(R)`, and under this identification

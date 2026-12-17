@@ -4,8 +4,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # Reduction modulo odd integers separates the elements of `V`
 
-`non_mf_groups_exist.tex`, the remark after `prop:max-infinite` (tex lines
-765-783 at 73c867c5b):
+`non_mf_groups_exist.tex`, the remark after `prop:max-infinite`:
 
 > … has the faithful matrix realization
 > `V ≅ { [[2ᵏ A, v], [0,1]] : A ∈ SL₃(ℤ), v ∈ ℤ[1/2]³, k ∈ ℤ }`,

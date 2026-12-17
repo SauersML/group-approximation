@@ -7,8 +7,8 @@ import GroupApproximation.Meta.AxiomGuard
 # A power of Frobenius maps a finite extension into its separable closure
 
 This is step (4) of the proof of the sentence "Every countable subgroup of $\mathrm{GL}_2$ over a
-field has the Haagerup property~\cite[Theorem~4]{GHW}" (`non_mf_groups_exist.tex`, tex lines
-1146--1147). The step is proved here, not cited.
+field has the Haagerup property~\cite[Theorem~4]{GHW}" (`non_mf_groups_exist.tex`). The step is
+proved here, not cited.
 
 Let `K / L` be a finite extension and `p` the exponential characteristic of `L`. The separable
 closure `K' = separableClosure L K` of `L` in `K` is separable over `L`. The extension `K / K'` is

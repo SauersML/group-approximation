@@ -5,7 +5,7 @@ import GroupApproximation.Meta.AxiomGuard
 # Four sentences of the proof of `lem:ring-compression-cell`, over every unital ring
 
 `non_mf_groups_exist.tex`, Section `sec:one-sided-inverses`, Lemma `lem:ring-compression-cell`
-(tex lines 855–869) and its proof (tex lines 871–912):
+ and its proof:
 
 > Let `R` be a unital ring, let `s,t ∈ R` satisfy `ts = 1`, and put `e = 1 - st`.  In
 > `G = EL₄(R)` let `L = EL₃(R)` occupy coordinates `1,2,3`.

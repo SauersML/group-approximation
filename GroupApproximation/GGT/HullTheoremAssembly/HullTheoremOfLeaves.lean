@@ -9,7 +9,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # `thm:hull` and the paragraph after it, from the two least-area leaves
 
-`non_mf_groups_exist.tex`, `thm:hull` (tex line 2122):
+`non_mf_groups_exist.tex`, `thm:hull`:
 
 > Let $G$ be acylindrically hyperbolic, let $N\le G$ be suitable with respect
 > to $A$, and let $g_1,\dots,g_m\in G$.  Then there is a surjective
@@ -17,7 +17,7 @@ import GroupApproximation.Meta.AxiomGuard
 > hyperbolic, $\varphi(g_i)\in\varphi(N)$ for all $i$, and every element of
 > finite order in $Q$ is the image of an element of the same order in $G$.
 
-and the paragraph after it (tex line 2129):
+and the paragraph after it:
 
 > Hull's proof treats $m=1$ by passing to $G/\normal{r}_G$ for one element $r$
 > and the general case by induction on $m$, using his clause (d), that
@@ -69,9 +69,9 @@ namespace HullTheoremAssembly
 
 open GroupApproximation.Manuscript.NonMF.TorsionFree
 
-/-! ## `thm:hull` (tex line 2122) -/
+/-! ## `thm:hull` -/
 
-/-- **`thm:hull`, as printed, from the two least-area leaves** (tex line 2122), at
+/-- **`thm:hull`, as printed, from the two least-area leaves**, at
 Hull's Cayley-graph notion of acylindrical hyperbolicity. -/
 theorem manuscriptSentence_hullTheorem_of_leaves
     (leaf1 :
@@ -91,7 +91,7 @@ theorem manuscriptSentence_hullTheorem_of_leaves
 
 #audit_axioms GroupApproximation.GGT.HullTheoremAssembly.manuscriptSentence_hullTheorem_of_leaves
 
-/-- **`thm:hull`, as printed, from the two least-area leaves** (tex line 2122), at
+/-- **`thm:hull`, as printed, from the two least-area leaves**, at
 Osin's notion of acylindrical hyperbolicity, which the manuscript uses. -/
 theorem manuscriptSentence_hullTheoremOsin_of_leaves
     (leaf1 :
@@ -114,10 +114,10 @@ theorem manuscriptSentence_hullTheoremOsin_of_leaves
 
 #audit_axioms GroupApproximation.GGT.HullTheoremAssembly.manuscriptSentence_hullTheoremOsin_of_leaves
 
-/-! ## The paragraph after `thm:hull` (tex line 2129) -/
+/-! ## The paragraph after `thm:hull` -/
 
 /-- **"Hull's proof treats $m=1$ by passing to $G/\normal{r}_G$ for one element
-$r$"** (tex line 2129), from the two least-area leaves: for one target `t` the
+$r$"**, from the two least-area leaves: for one target `t` the
 quotient of `thm:hull` has kernel the normal closure of a single element `r`, and
 is `G ⧸ ⟨⟨r⟩⟩`.  The generating set `A` already makes `G` acylindrically
 hyperbolic (`HullSC.isAcylindricallyHyperbolic_of_hullGeneratingSet`). -/
@@ -144,7 +144,7 @@ theorem manuscriptSentence_hullOneTargetOneRelator_of_leaves
 
 /-- **"... and the general case by induction on $m$, using his clause (d), that
 $\varphi(N)$ is again suitable, so $\ker\varphi$ is the normal closure of $m$
-elements and $Q$ is finitely presented when $G$ is"** (tex line 2129), from the two
+elements and $Q$ is finitely presented when $G$ is"**, from the two
 least-area leaves.  The quotient carries every clause of `thm:hull`, a Hull
 generating set `B` for `Q` with respect to which `φ(N)` is suitable (clause (d)),
 kernel the normal closure of at most `m` elements, and finite presentation
@@ -180,7 +180,7 @@ theorem manuscriptSentence_hullInductionKernelFinitelyPresented_of_leaves
 `leaf2` is closed by `HullSC.relativeIsoperimetricBridgeQuasiGeodesicEmbedded_closed`,
 so each endpoint holds over the least-area Greendlinger waist alone. -/
 
-/-- **`thm:hull`, as printed** (tex line 2122), over the least-area Greendlinger
+/-- **`thm:hull`, as printed**, over the least-area Greendlinger
 waist alone. -/
 theorem manuscriptSentence_hullTheorem_of_greendlingerLeaf
     (leaf1 :
@@ -195,7 +195,7 @@ theorem manuscriptSentence_hullTheorem_of_greendlingerLeaf
 
 #audit_axioms GroupApproximation.GGT.HullTheoremAssembly.manuscriptSentence_hullTheorem_of_greendlingerLeaf
 
-/-- **`thm:hull`, as printed, at Osin's notion** (tex line 2122), over the
+/-- **`thm:hull`, as printed, at Osin's notion**, over the
 least-area Greendlinger waist alone. -/
 theorem manuscriptSentence_hullTheoremOsin_of_greendlingerLeaf
     (leaf1 :
@@ -212,7 +212,7 @@ theorem manuscriptSentence_hullTheoremOsin_of_greendlingerLeaf
 
 #audit_axioms GroupApproximation.GGT.HullTheoremAssembly.manuscriptSentence_hullTheoremOsin_of_greendlingerLeaf
 
-/-- **The paragraph after `thm:hull`, $m=1$** (tex line 2129), over the least-area
+/-- **The paragraph after `thm:hull`, $m=1$**, over the least-area
 Greendlinger waist alone. -/
 theorem manuscriptSentence_hullOneTargetOneRelator_of_greendlingerLeaf
     (leaf1 :
@@ -229,7 +229,7 @@ theorem manuscriptSentence_hullOneTargetOneRelator_of_greendlingerLeaf
 
 #audit_axioms GroupApproximation.GGT.HullTheoremAssembly.manuscriptSentence_hullOneTargetOneRelator_of_greendlingerLeaf
 
-/-- **The paragraph after `thm:hull`, general $m$** (tex line 2129), over the
+/-- **The paragraph after `thm:hull`, general $m$**, over the
 least-area Greendlinger waist alone. -/
 theorem manuscriptSentence_hullInductionKernelFinitelyPresented_of_greendlingerLeaf
     (leaf1 :

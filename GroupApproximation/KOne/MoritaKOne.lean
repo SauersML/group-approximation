@@ -3,7 +3,7 @@ import GroupApproximation.KOne.AlgebraicKOne
 /-!
 # Morita invariance of `K₁`: `K_1(M_n(R)) ≅ K_1(R)` for every ring and every `n ≥ 1`
 
-`non_mf_groups_exist.tex`, line 1182--1184, the first sentence of the proof of
+`non_mf_groups_exist.tex`, the first sentence of the proof of
 `thm:mf-quotient-units`:
 
 > The ring `M_n(R)` is again countable, purely infinite, and

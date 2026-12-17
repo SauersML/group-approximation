@@ -4,8 +4,7 @@ import Mathlib.Algebra.Polynomial.Basis
 /-!
 # `JeJ` is the ring of finite matrices, and `J/JeJ ≅ F_2[z, z^{-1}]`
 
-`non_mf_groups_exist.tex`, the remark after `prop:torsion-defect-ring`
-(tex lines 1122--1131):
+`non_mf_groups_exist.tex`, the remark after `prop:torsion-defect-ring`:
 
 > The Toeplitz--Jacobson algebra `J = F_2⟨s,t | ts=1⟩` has `1-st ≠ 0` of order two,
 > while `J/J(1-st)J ≅ F_2[z,z^{-1}] ≠ 0`, so `1-st` is not full … The algebra `J`

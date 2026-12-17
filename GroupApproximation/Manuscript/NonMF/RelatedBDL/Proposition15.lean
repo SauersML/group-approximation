@@ -13,7 +13,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # Related work: [BDL, Proposition 1.5]
 
-Census row `9e2046c330c8`, `non_mf_groups_exist.tex` lines 351--353
+Census row `9e2046c330c8`, `non_mf_groups_exist.tex`
 (Related work):
 
 > Bachner--Dogon--Lubotzky showed that for groups of Deligne type,
@@ -107,7 +107,7 @@ theorem unitary_hom_eq_one_of_forall_finite_quotient {Γ : Type} [Group Γ]
   apply hN
   exact (QuotientGroup.eq_one_iff (N := N.toSubgroup) y).mp (by simpa [y] using h)
 
-/-- **[BDL, Proposition 1.5]**, `non_mf_groups_exist.tex` lines 351--353: for a
+/-- **[BDL, Proposition 1.5]**, `non_mf_groups_exist.tex`, Related work: for a
 group of Deligne type, operator--Hilbert--Schmidt stability implies that the
 group is not MF. -/
 theorem manuscriptSentence_deligneTypeOperatorHSStableNotMF (Γ : Type)

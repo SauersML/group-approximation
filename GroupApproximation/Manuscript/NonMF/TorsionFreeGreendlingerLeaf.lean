@@ -39,7 +39,7 @@ namespace TorsionFreeGreendlingerLeaf
 /-! ## `thm:hull` and `lem:saturation` -/
 
 /-- **`thm:hull` as printed, at every acylindrically hyperbolic group**, at Hull's Cayley-graph
-notion (line 1636, `\label{thm:hull}`). -/
+notion (`\label{thm:hull}`). -/
 theorem printedHullTheorem_of_greendlinger
     (hgreendlinger :
       GGT.VanKampen.RelativeGreendlingerQuasiGeodesicLeastAreaStatement.{0, 0, 0}) :
@@ -47,7 +47,7 @@ theorem printedHullTheorem_of_greendlinger
   TorsionFreeFourLeaves.printedHullTheorem_of_fourLeaves hgreendlinger
     HullSC.relativeIsoperimetricBridgeQuasiGeodesicEmbedded_closed
 
-/-- **`thm:hull` at Osin's notion** (line 1636, `\label{thm:hull}`). -/
+/-- **`thm:hull` at Osin's notion** (`\label{thm:hull}`). -/
 theorem printedHullTheoremOsin_of_greendlinger
     (hgreendlinger :
       GGT.VanKampen.RelativeGreendlingerQuasiGeodesicLeastAreaStatement.{0, 0, 0}) :
@@ -55,7 +55,7 @@ theorem printedHullTheoremOsin_of_greendlinger
   TorsionFreeFourLeaves.printedHullTheoremOsin_of_fourLeaves hgreendlinger
     HullSC.relativeIsoperimetricBridgeQuasiGeodesicEmbedded_closed
 
-/-- **`thm:hull` at the limit-set notion** (line 1636, `\label{thm:hull}`). -/
+/-- **`thm:hull` at the limit-set notion** (`\label{thm:hull}`). -/
 theorem printedHullTheoremLimitSet_of_greendlinger
     (hgreendlinger :
       GGT.VanKampen.RelativeGreendlingerQuasiGeodesicLeastAreaStatement.{0, 0, 0}) :
@@ -64,7 +64,7 @@ theorem printedHullTheoremLimitSet_of_greendlinger
     HullSC.relativeIsoperimetricBridgeQuasiGeodesicEmbedded_closed
 
 /-- **`thm:hull` at a torsion-free ambient group**, the form the proof of `lem:saturation`
-applies (line 1665). -/
+applies. -/
 theorem hullSmallCancellationTorsionFreePrinted_of_greendlinger
     (hgreendlinger :
       GGT.VanKampen.RelativeGreendlingerQuasiGeodesicLeastAreaStatement.{0, 0, 0}) :
@@ -72,7 +72,7 @@ theorem hullSmallCancellationTorsionFreePrinted_of_greendlinger
   TorsionFreeFourLeaves.hullSmallCancellationTorsionFreePrinted_of_fourLeaves hgreendlinger
     HullSC.relativeIsoperimetricBridgeQuasiGeodesicEmbedded_closed
 
-/-- **`lem:saturation` as printed** (line 1650, `\label{lem:saturation}`). -/
+/-- **`lem:saturation` as printed** (`\label{lem:saturation}`). -/
 theorem printedSaturation_of_greendlinger
     (hgreendlinger :
       GGT.VanKampen.RelativeGreendlingerQuasiGeodesicLeastAreaStatement.{0, 0, 0}) :
@@ -80,7 +80,7 @@ theorem printedSaturation_of_greendlinger
   TorsionFreeFourLeaves.printedSaturation_of_fourLeaves hgreendlinger
     HullSC.relativeIsoperimetricBridgeQuasiGeodesicEmbedded_closed
 
-/-- **`lem:saturation` at Osin's notion** (line 1650, `\label{lem:saturation}`). -/
+/-- **`lem:saturation` at Osin's notion** (`\label{lem:saturation}`). -/
 theorem printedSaturationOsin_of_greendlinger
     (hgreendlinger :
       GGT.VanKampen.RelativeGreendlingerQuasiGeodesicLeastAreaStatement.{0, 0, 0}) :
@@ -88,7 +88,7 @@ theorem printedSaturationOsin_of_greendlinger
   TorsionFreeFourLeaves.printedSaturationOsin_of_fourLeaves hgreendlinger
     HullSC.relativeIsoperimetricBridgeQuasiGeodesicEmbedded_closed
 
-/-- **`lem:saturation` at the limit-set notion** (line 1650, `\label{lem:saturation}`). -/
+/-- **`lem:saturation` at the limit-set notion** (`\label{lem:saturation}`). -/
 theorem printedSaturationLimitSet_of_greendlinger
     (hgreendlinger :
       GGT.VanKampen.RelativeGreendlingerQuasiGeodesicLeastAreaStatement.{0, 0, 0}) :
@@ -96,9 +96,9 @@ theorem printedSaturationLimitSet_of_greendlinger
   TorsionFreeFourLeaves.printedSaturationLimitSet_of_fourLeaves hgreendlinger
     HullSC.relativeIsoperimetricBridgeQuasiGeodesicEmbedded_closed
 
-/-! ## The Fournier-Facio paragraph (lines 1675–1685) -/
+/-! ## The Fournier-Facio paragraph -/
 
-/-- **Hull's Corollary 7.4, in the form the Fournier-Facio paragraph uses** (line 1680). -/
+/-- **Hull's Corollary 7.4, in the form the Fournier-Facio paragraph uses**. -/
 theorem hullCommonQuotient_of_greendlinger
     (hgreendlinger :
       GGT.VanKampen.RelativeGreendlingerQuasiGeodesicLeastAreaStatement.{0, 0, 0}) :
@@ -124,7 +124,7 @@ theorem literatureInputs_of_greendlinger
     HullSC.relativeIsoperimetricBridgeQuasiGeodesicEmbedded_closed
     KMSGroup.KotowskiOllivierClosed.kotowskiOllivier_closed
 
-/-- **The configuration of the Fournier-Facio paragraph**, `TheoremC.Configuration` (line 1680). -/
+/-- **The configuration of the Fournier-Facio paragraph**, `TheoremC.Configuration`. -/
 theorem configuration_of_greendlinger
     (hgreendlinger :
       GGT.VanKampen.RelativeGreendlingerQuasiGeodesicLeastAreaStatement.{0, 0, 0}) :
@@ -133,7 +133,7 @@ theorem configuration_of_greendlinger
     HullSC.relativeIsoperimetricBridgeQuasiGeodesicEmbedded_closed
     KMSGroup.KotowskiOllivierClosed.kotowskiOllivier_closed
 
-/-- **The Fournier-Facio paragraph, as printed** (line 1675). -/
+/-- **The Fournier-Facio paragraph, as printed**. -/
 theorem fournierFacioParagraph_of_greendlinger
     (hgreendlinger :
       GGT.VanKampen.RelativeGreendlingerQuasiGeodesicLeastAreaStatement.{0, 0, 0}) :
@@ -143,9 +143,9 @@ theorem fournierFacioParagraph_of_greendlinger
     KMSGroup.KotowskiOllivierClosed.kotowskiOllivier_closed
     HydeLodha.finitelyPresentedInfiniteSimple_closed
 
-/-! ## `thm:torsion-free` (line 284) -/
+/-! ## `thm:torsion-free` -/
 
-/-- **`thm:torsion-free`, exactly as printed** (line 284, `\label{thm:torsion-free}`). -/
+/-- **`thm:torsion-free`, exactly as printed** (`\label{thm:torsion-free}`). -/
 theorem printedTorsionFreeTheorem_of_greendlinger
     (hgreendlinger :
       GGT.VanKampen.RelativeGreendlingerQuasiGeodesicLeastAreaStatement.{0, 0, 0}) :
@@ -155,7 +155,7 @@ theorem printedTorsionFreeTheorem_of_greendlinger
     KMSGroup.KotowskiOllivierClosed.kotowskiOllivier_closed
     HydeLodha.finitelyPresentedInfiniteSimple_closed
 
-/-- **`thm:torsion-free` in the radical form** (line 284, `\label{thm:torsion-free}`). -/
+/-- **`thm:torsion-free` in the radical form** (`\label{thm:torsion-free}`). -/
 theorem printedTorsionFreeFullMFRadical_of_greendlinger
     (hgreendlinger :
       GGT.VanKampen.RelativeGreendlingerQuasiGeodesicLeastAreaStatement.{0, 0, 0}) :
@@ -165,7 +165,7 @@ theorem printedTorsionFreeFullMFRadical_of_greendlinger
     KMSGroup.KotowskiOllivierClosed.kotowskiOllivier_closed
     HydeLodha.finitelyPresentedInfiniteSimple_closed
 
-/-- **`thm:torsion-free` at Osin's notion** (line 284, `\label{thm:torsion-free}`). -/
+/-- **`thm:torsion-free` at Osin's notion** (`\label{thm:torsion-free}`). -/
 theorem printedTorsionFreeTheoremOsin_of_greendlinger
     (hgreendlinger :
       GGT.VanKampen.RelativeGreendlingerQuasiGeodesicLeastAreaStatement.{0, 0, 0}) :
@@ -175,7 +175,7 @@ theorem printedTorsionFreeTheoremOsin_of_greendlinger
     KMSGroup.KotowskiOllivierClosed.kotowskiOllivier_closed
     HydeLodha.finitelyPresentedInfiniteSimple_closed
 
-/-- **`thm:torsion-free` at the limit-set notion** (line 284, `\label{thm:torsion-free}`). -/
+/-- **`thm:torsion-free` at the limit-set notion** (`\label{thm:torsion-free}`). -/
 theorem printedTorsionFreeTheoremLimitSet_of_greendlinger
     (hgreendlinger :
       GGT.VanKampen.RelativeGreendlingerQuasiGeodesicLeastAreaStatement.{0, 0, 0}) :
@@ -185,10 +185,10 @@ theorem printedTorsionFreeTheoremLimitSet_of_greendlinger
     KMSGroup.KotowskiOllivierClosed.kotowskiOllivier_closed
     HydeLodha.finitelyPresentedInfiniteSimple_closed
 
-/-! ## `cor:regular-nonmf-algebra` (line 1718) -/
+/-! ## `cor:regular-nonmf-algebra` -/
 
-/-- **`cor:regular-nonmf-algebra`, along the printed proof** (line 1718,
-`\label{cor:regular-nonmf-algebra}`). -/
+/-- **`cor:regular-nonmf-algebra`, along the printed proof** (`\label{cor:regular-nonmf-algebra}`).
+-/
 theorem printedRegularNonMFAlgebra_of_greendlinger
     (hgreendlinger :
       GGT.VanKampen.RelativeGreendlingerQuasiGeodesicLeastAreaStatement.{0, 0, 0}) :
@@ -198,7 +198,7 @@ theorem printedRegularNonMFAlgebra_of_greendlinger
     KMSGroup.KotowskiOllivierClosed.kotowskiOllivier_closed
     HydeLodha.finitelyPresentedInfiniteSimple_closed
 
-/-- **`cor:regular-nonmf-algebra` at Osin's notion** (line 1718). -/
+/-- **`cor:regular-nonmf-algebra` at Osin's notion**. -/
 theorem printedRegularNonMFAlgebraOsin_of_greendlinger
     (hgreendlinger :
       GGT.VanKampen.RelativeGreendlingerQuasiGeodesicLeastAreaStatement.{0, 0, 0}) :
@@ -208,7 +208,7 @@ theorem printedRegularNonMFAlgebraOsin_of_greendlinger
     KMSGroup.KotowskiOllivierClosed.kotowskiOllivier_closed
     HydeLodha.finitelyPresentedInfiniteSimple_closed
 
-/-- **`cor:regular-nonmf-algebra` at the limit-set notion** (line 1718). -/
+/-- **`cor:regular-nonmf-algebra` at the limit-set notion**. -/
 theorem printedRegularNonMFAlgebraLimitSet_of_greendlinger
     (hgreendlinger :
       GGT.VanKampen.RelativeGreendlingerQuasiGeodesicLeastAreaStatement.{0, 0, 0}) :
@@ -218,9 +218,9 @@ theorem printedRegularNonMFAlgebraLimitSet_of_greendlinger
     KMSGroup.KotowskiOllivierClosed.kotowskiOllivier_closed
     HydeLodha.finitelyPresentedInfiniteSimple_closed
 
-/-! ## Proof-step sentences (lines 1644–1701) -/
+/-! ## Proof-step sentences -/
 
-/-- **The paragraph after `thm:hull`, as printed** (lines 1644–1648). -/
+/-- **The paragraph after `thm:hull`, as printed**. -/
 theorem printedHullProofParagraph_of_greendlinger
     (hgreendlinger :
       GGT.VanKampen.RelativeGreendlingerQuasiGeodesicLeastAreaStatement.{0, 0, 0}) :
@@ -228,7 +228,7 @@ theorem printedHullProofParagraph_of_greendlinger
   TorsionFreeSectionSentencesFourLeaves.printedHullProofParagraph_of_fourLeaves hgreendlinger
     HullSC.relativeIsoperimetricBridgeQuasiGeodesicEmbedded_closed
 
-/-- **The pair `h₁, h₂` and `thm:hull` again** (lines 1662–1665, in the proof of
+/-- **The pair `h₁, h₂` and `thm:hull` again** (in the proof of
 `lem:saturation`). -/
 theorem printedSaturationPairAndHullAgain_of_greendlinger
     (hgreendlinger :
@@ -237,7 +237,7 @@ theorem printedSaturationPairAndHullAgain_of_greendlinger
   TorsionFreeSectionSentencesFourLeaves.printedSaturationPairAndHullAgain_of_fourLeaves
     hgreendlinger HullSC.relativeIsoperimetricBridgeQuasiGeodesicEmbedded_closed
 
-/-- **"Apply Theorem `thm:hull` to `N₀`"** (lines 1665–1667, in the proof of
+/-- **"Apply Theorem `thm:hull` to `N₀`"** (in the proof of
 `lem:saturation`). -/
 theorem printedSaturationApplyHull_of_greendlinger
     (hgreendlinger :
@@ -246,7 +246,7 @@ theorem printedSaturationApplyHull_of_greendlinger
   TorsionFreeSectionSentencesFourLeaves.printedSaturationApplyHull_of_fourLeaves hgreendlinger
     HullSC.relativeIsoperimetricBridgeQuasiGeodesicEmbedded_closed
 
-/-- **"By Lemma `lem:saturation` applied to `G₀` and `N`"** (lines 1698–1701, in the proof of
+/-- **"By Lemma `lem:saturation` applied to `G₀` and `N`"** (in the proof of
 `thm:torsion-free`). -/
 theorem printedTheoremApplySaturation_of_greendlinger
     (hgreendlinger :

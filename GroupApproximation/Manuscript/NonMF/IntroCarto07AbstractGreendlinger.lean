@@ -5,13 +5,13 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # tex 66 and tex 292 at the Greendlinger waist
 
-`non_mf_groups_exist.tex`, line 66 (abstract):
+`non_mf_groups_exist.tex` (abstract):
 
 > We also construct a sofic group that is not MF, whose canonical trace on the maximal group
 > $C^*$-algebra is amenable but not quasidiagonal, and a finitely presented torsion-free group
 > with property~(T) and no nontrivial homomorphism to an MF group.
 
-`non_mf_groups_exist.tex`, line 292:
+`non_mf_groups_exist.tex`:
 
 > The last group has none.
 

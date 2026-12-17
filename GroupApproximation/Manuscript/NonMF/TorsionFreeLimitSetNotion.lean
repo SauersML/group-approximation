@@ -19,7 +19,7 @@ and derives each from the landed statements at Hull's Cayley-graph notion:
 * `thm:hull` needs nothing more, since a Hull generating set already makes `G`
   acylindrically hyperbolic (`HullSC.isAcylindricallyHyperbolic_of_hullGeneratingSet`);
 * where it is a **hypothesis** on a group given without a generating set
-  (`lem:saturation`, and the choice of Hull's generating set at tex line 1629),
+  (`lem:saturation`, and the choice of Hull's generating set),
   through the hard direction of Osin's Theorem 1.1, taken as the hypothesis
   `hhard : ∀ G, IsAcylindricallyHyperbolicLimitSet G → IsAcylindricallyHyperbolicOsin G`
   (`GGT.OsinClassification.isAcylindricallyHyperbolicOsin_of_limitSet`, lane
@@ -43,7 +43,7 @@ open GroupApproximation.GroupVonNeumann
 
 /-! ## `thm:torsion-free` -/
 
-/-- **`thm:torsion-free`, as printed, at the limit-set notion** (tex line 284). -/
+/-- **`thm:torsion-free`, as printed, at the limit-set notion**. -/
 def PrintedTorsionFreeTheoremLimitSet : Prop :=
   ∃ (Q : Type) (_ : Group Q),
     IsTwoGenerated Q ∧ Group.IsFinitelyPresented Q ∧ IsPowerTorsionFree Q ∧
@@ -65,8 +65,8 @@ theorem printedTorsionFreeTheoremLimitSet_of_printed (h : PrintedTorsionFreeTheo
 
 /-! ## Hull's generating set and `thm:hull` -/
 
-/-- **"choose the generating set `A` provided by Hull [Theorem 3.12]"** (tex line
-1629), for a group acylindrically hyperbolic at the limit-set notion, through the
+/-- **"choose the generating set `A` provided by Hull [Theorem 3.12]"**, for a group acylindrically
+hyperbolic at the limit-set notion, through the
 hard direction of Osin's Theorem 1.1. -/
 theorem manuscriptSentence_hullGeneratingSetLimitSet
     (hhard : ∀ (G : Type) [Group G],
@@ -76,7 +76,7 @@ theorem manuscriptSentence_hullGeneratingSetLimitSet
     Nonempty (HullGeneratingSet G) :=
   GGT.exists_hullGeneratingSet_of_osin G (hhard G hG)
 
-/-- **`thm:hull`, as printed, at the limit-set notion** (tex lines 1636–1642). -/
+/-- **`thm:hull`, as printed, at the limit-set notion**. -/
 def PrintedHullSmallCancellationLimitSet : Prop :=
   ∀ (G : Type) [Group G], GGT.SequentialBoundary.IsAcylindricallyHyperbolicLimitSet G →
     ∀ (A : HullGeneratingSet G) {N : Subgroup G}, Suitable A.alphabet N →
@@ -103,7 +103,7 @@ theorem printedHullSmallCancellationLimitSet_of_current
 
 /-! ## `lem:saturation` -/
 
-/-- **`lem:saturation`, as printed, at the limit-set notion** (tex line 1650). -/
+/-- **`lem:saturation`, as printed, at the limit-set notion**. -/
 def PrintedSaturationLimitSet : Prop :=
   ∀ (G : Type) [Group G] [Group.IsFinitelyPresented G],
     GGT.SequentialBoundary.IsAcylindricallyHyperbolicLimitSet G → IsPowerTorsionFree G →
@@ -131,8 +131,8 @@ theorem printedSaturationLimitSet_of_noOmega
 
 /-! ## `cor:regular-nonmf-algebra` -/
 
-/-- **`cor:regular-nonmf-algebra`, as printed, at the limit-set notion** (tex line
-1718); the group clause records the properties the printed proof uses. -/
+/-- **`cor:regular-nonmf-algebra`, as printed, at the limit-set notion**; the group clause records
+the properties the printed proof uses. -/
 def PrintedRegularNonMFAlgebraLimitSet : Prop :=
   ∃ (Q : Type) (_ : Group Q),
     Countable Q ∧ IsPowerTorsionFree Q ∧
@@ -172,7 +172,7 @@ open GroupApproximation.Manuscript.NonMF.TorsionFree
 open GroupApproximation.Manuscript.NonMF.TorsionFreePrinted
 open GroupApproximation.Manuscript.NonMF.TorsionFreeLimitSetNotion
 
-/-- **`thm:hull` at the limit-set notion** (tex lines 1636–1642), from the two Hull
+/-- **`thm:hull` at the limit-set notion**, from the two Hull
 leaves. -/
 theorem manuscriptHullTheoremLimitSet_of_leastAreaLeaves
     (hgreendlinger :
@@ -183,7 +183,7 @@ theorem manuscriptHullTheoremLimitSet_of_leastAreaLeaves
     (TorsionFreeHullPrintedLeastArea.manuscriptSentence_hullTheorem_of_leastAreaLeaves
       hgreendlinger hbridge)
 
-/-- **`lem:saturation` at the limit-set notion** (tex line 1650), from the two Hull
+/-- **`lem:saturation` at the limit-set notion**, from the two Hull
 leaves and the hard direction of Osin's Theorem 1.1. -/
 theorem manuscriptSaturationLimitSet_of_leastAreaLeaves
     (hhard : ∀ (G : Type) [Group G],

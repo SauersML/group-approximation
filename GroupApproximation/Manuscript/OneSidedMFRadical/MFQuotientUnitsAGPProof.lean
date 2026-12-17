@@ -3,8 +3,8 @@ import GroupApproximation.Manuscript.OneSidedMFRadical.MFQuotientUnitsKappaProof
 /-!
 # Every Ara--Goodearl--Pardo proposition of `thm:mf-quotient-units`, discharged
 
-`non_mf_groups_exist.tex`, the proof of Theorem `thm:mf-quotient-units`
-(tex lines 1178--1223), names Ara--Goodearl--Pardo four times:
+`non_mf_groups_exist.tex`, the proof of Theorem `thm:mf-quotient-units`, names Ara--Goodearl--Pardo
+four times:
 
 > The ring `M_n(R)` is again countable, purely infinite, and simple
 > \[AGP, Corollary~1.7\] …  Ara, Goodearl, and Pardo show that `κ` is surjective
@@ -52,7 +52,7 @@ The printed sentence is
 > Ara, Goodearl, and Pardo show that `κ` is surjective with kernel `[H,H]`
 > \[AGP, Theorem~2.4\]
 
-(tex line 1182).  `commutator_le_kappa_ker` proves one half of "kernel `[H,H]`"
+.  `commutator_le_kappa_ker` proves one half of "kernel `[H,H]`"
 for every ring, from Whitehead's lemma alone; `AGPUnitKappaResidue` is what is
 left, namely surjectivity of `κ` together with `ker κ ≤ commutator Rˣ`.  Both
 come from `agpUnitKappa`, which proves the citation outright. -/

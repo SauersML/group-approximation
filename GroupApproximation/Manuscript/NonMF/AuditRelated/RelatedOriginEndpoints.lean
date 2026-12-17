@@ -17,7 +17,7 @@ import GroupApproximation.Meta.AxiomGuard
 
 `non_mf_groups_exist.tex`.
 
-**Related work, lines 336--339** (census row `213a6657c8ff`):
+**Related work** (census row `213a6657c8ff`):
 
 > Theorem [compression-criterion] uses the configuration of the nonsofic
 > construction [OAI, Proposition 2.3]: a property-(T) subgroup L conjugated
@@ -29,7 +29,7 @@ occurs (in the rank-twelve group, `L = corner`, `u = tau`, `c = c`; the
 failure of `ucu⁻¹` to commute with `L` is `⁅tau c tau⁻¹, ell⁆ = defect ≠ 1`),
 together with the compression criterion that uses it.
 
-**Origin and authorship, lines 2239--2242** (rows `3113d5d90053`,
+**Origin and authorship** (rows `3113d5d90053`,
 `2b5a42f87cb2`):
 
 > Sol answered with an MF counterexample: every norm-matrix model of the
@@ -49,7 +49,7 @@ together with the compression criterion that uses it.
   proper isometry and is not Dedekind finite, through
   `FullDefectRing.properIsometry_of_strictCompression`.
 
-**Origin and authorship, lines 2244--2246** (row `1778c11e19e3`):
+**Origin and authorship** (row `1778c11e19e3`):
 
 > By August 12 the models had reduced the obstruction to one commutator in a
 > finitely presented group and had proved in Lean that it is not MF.

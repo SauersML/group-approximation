@@ -6,7 +6,7 @@ import GroupApproximation.Meta.AxiomGuard
 # Corners of a directly finite ring, and matrix units
 
 `non_mf_groups_exist.tex`, the proof of Theorem `thm:core-ring-reflection`
-(`\label{thm:core-ring-reflection}`, tex lines 1531–1536):
+(`\label{thm:core-ring-reflection}`):
 
 > For amplification, let $\varphi\colon M_m(R_X)\to A$ be unital with
 > $A$ directly finite, and put $e=\varphi(E_{11})$.  The corner $eAe$
@@ -47,7 +47,7 @@ theorem oneSubAddCornerHom_injective (e : A) (he : IsIdempotentElem e) :
 
 /-- **The corner of a directly finite ring is directly finite.**
 
-`non_mf_groups_exist.tex`, proof of `thm:core-ring-reflection` (tex lines 1532–1533):
+`non_mf_groups_exist.tex`, proof of `thm:core-ring-reflection`:
 
 > The corner $eAe$ is directly finite: extend a one-sided inverse pair by $1-e$ in $A$.
 
@@ -72,7 +72,7 @@ theorem isIdempotentElem_map_single_one {A : Type*} [Ring A] (φ : Matrix n n R 
 
 /-- **The unital map `r ↦ φ(r E_{ii})` into the corner at `φ(E_{ii})`.**
 
-`non_mf_groups_exist.tex`, proof of `thm:core-ring-reflection` (tex lines 1534–1535):
+`non_mf_groups_exist.tex`, proof of `thm:core-ring-reflection`:
 
 > Apply the preceding argument to the unital map
 > $r\mapsto\varphi(rE_{11})$ into this corner.
@@ -100,7 +100,7 @@ def matrixUnitCornerHom {A : Type*} [Ring A] (φ : Matrix n n R →+* A) (i : n)
 
 /-- **Multiplication by the other matrix units shows that `φ` kills `M_m(I)`.**
 
-`non_mf_groups_exist.tex`, proof of `thm:core-ring-reflection` (tex lines 1535–1536):
+`non_mf_groups_exist.tex`, proof of `thm:core-ring-reflection`:
 
 > Multiplication by the other matrix units shows that $\varphi$ kills $M_m(I)$.
 

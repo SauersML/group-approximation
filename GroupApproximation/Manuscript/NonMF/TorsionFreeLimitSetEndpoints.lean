@@ -38,7 +38,7 @@ open GroupApproximation.Manuscript.NonMF.TorsionFree
 open GroupApproximation.Manuscript.NonMF.TorsionFreePrinted
 open GroupApproximation.Manuscript.NonMF.TorsionFreeLimitSetNotion
 
-/-- **`thm:torsion-free` at the limit-set notion** (tex line 284), over the least-area
+/-- **`thm:torsion-free` at the limit-set notion**, over the least-area
 leaves and the inputs of the Fournier-Facio paragraph. -/
 theorem manuscriptTorsionFreeTheoremLimitSet_of_hullLeaves
     (hgreendlinger :
@@ -50,7 +50,7 @@ theorem manuscriptTorsionFreeTheoremLimitSet_of_hullLeaves
     (TorsionFreeLiteratureInputsLeastArea.manuscriptTorsionFreeTheorem_of_hullLeaves
       hgreendlinger hbridge hKO hW)
 
-/-- **`cor:regular-nonmf-algebra` at the limit-set notion** (tex line 1718), over
+/-- **`cor:regular-nonmf-algebra` at the limit-set notion**, over
 the inputs of `thm:torsion-free` and the two C⋆-algebraic inputs. -/
 theorem manuscriptRegularNonMFAlgebraLimitSet_of_hullLeaves
     (hgreendlinger :

@@ -5,7 +5,7 @@ import Mathlib.Algebra.Algebra.Subalgebra.Lattice
 /-!
 # The centre of `L_k(1,d)` is `k`, for every field and every `d ≥ 2`
 
-`non_mf_groups_exist.tex`, proof of Theorem `thm:headline`, line 1146:
+`non_mf_groups_exist.tex`, proof of Theorem `thm:headline`:
 
 > So `λ` lies in `Z(R) = 𝔽₂`~\cite[Corollary~4.3]{ArandaCrow}, and `N = 1`.
 
@@ -311,7 +311,7 @@ end AryLeavitt
 /-! ### The printed sentence -/
 
 /-- **Printed:** "So `λ` lies in `Z(R) = 𝔽₂`~\cite[Corollary 4.3]{ArandaCrow}"
-(`non_mf_groups_exist.tex` line 1146), at the full generality of the cited
+(`non_mf_groups_exist.tex`), at the full generality of the cited
 corollary for the `d`-rose: the centre of `L_k(1,d)` is `k`, for every field
 and every `d ≥ 2`. -/
 def AryLeavittCentreIsBaseField : Prop :=

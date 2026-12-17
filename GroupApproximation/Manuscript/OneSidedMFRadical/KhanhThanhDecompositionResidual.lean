@@ -7,7 +7,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # `GL_d(R) = EL_d(R) D_d(k)`: the printed decomposition, reduced to one leaf
 
-`non_mf_groups_exist.tex`, proof of `cor:leavitt-mf-quotient` (tex lines 1311--1317):
+`non_mf_groups_exist.tex`, proof of `cor:leavitt-mf-quotient`:
 
 > Khanh--Thanh show that `GL_d(R) = EL_d(R)D_d(k)`, where `D_d(k)` is the abelian
 > group of diagonal matrices with entries in `k^×`, which normalizes `EL_d(R)`, and

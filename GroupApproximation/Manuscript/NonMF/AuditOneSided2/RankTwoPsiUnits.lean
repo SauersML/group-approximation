@@ -9,7 +9,7 @@ import GroupApproximation.Meta.AxiomGuard
 
 ## The value of `Ψ` on a root
 
-`non_mf_groups_exist.tex`, lines 994--1002:
+`non_mf_groups_exist.tex`:
 
 > Since $(1-p)S_i=0$ and $T_j(1-p)=0$, we have $\jmath(AB)=\jmath(A)\jmath(B)$ and
 > $\jmath(I)=1$, so $\Psi(A)=\operatorname{diag}(\jmath(A),1)$ defines a homomorphism
@@ -29,7 +29,7 @@ Route: `RankDescent.psi_elementaryRoot` gives the commutator; `RankDescent.gen_v
 
 ## The unit group
 
-`non_mf_groups_exist.tex`, lines 1072--1075:
+`non_mf_groups_exist.tex`:
 
 > Finally, the map $\jmath$ from the proof of Theorem~\ref{thm:full-defect-ring} is
 > injective, since $T_i\jmath(A)S_j=A_{ij}$, and sends $\EL_4(R)$ into $R^\times$; that

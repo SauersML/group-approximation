@@ -5,7 +5,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # `lem:saturation`: the pair `h₁, h₂` along Hull's printed route
 
-`non_mf_groups_exist.tex`, proof of `lem:saturation`, line 2144:
+`non_mf_groups_exist.tex`, proof of `lem:saturation`:
 
 > By Hull [Corollary 5.7 and Lemma 5.8], `N` contains two elements `h₁,h₂` such
 > that `N₀ = ⟨h₁,h₂⟩` is suitable with respect to a generating set `A' ⊇ A` to
@@ -46,7 +46,7 @@ open GroupApproximation.Manuscript.NonMF.TorsionFree
 
 universe u
 
-/-- **Hull, Corollary 5.7**, restated at this lane (tex line 2144). It is the
+/-- **Hull, Corollary 5.7**, restated at this lane. It is the
 closed `HullCitationSentences.printedHullCorollary57`. -/
 theorem manuscriptSentence_hullCorollary57 :
     HullCitationSentences.PrintedHullCorollary57 :=
@@ -54,7 +54,7 @@ theorem manuscriptSentence_hullCorollary57 :
 
 #audit_axioms manuscriptSentence_hullCorollary57
 
-/-- **Hull, Lemma 5.8**, restated at this lane (tex line 2144). It is the closed
+/-- **Hull, Lemma 5.8**, restated at this lane. It is the closed
 `HullTheorem312Lemma58.printedHullLemma58`. -/
 theorem manuscriptSentence_hullLemma58 : HullTheorem312Lemma58.PrintedHullLemma58.{u} :=
   HullTheorem312Lemma58.printedHullLemma58.{u}
@@ -115,7 +115,7 @@ theorem closure_pair_le_of_mem {G : Type u} [Group G] {N : Subgroup G} {a b : G}
 
 /-- **"By Hull [Corollary 5.7 and Lemma 5.8], `N` contains two elements `h₁,h₂`
 such that `N₀ = ⟨h₁,h₂⟩` is suitable with respect to a generating set `A' ⊇ A` to
-which Hull's small cancellation theorem again applies."** (tex line 2144, proof
+which Hull's small cancellation theorem again applies."** (proof
 of `lem:saturation`).
 
 Proved along the printed route (Corollary 5.7, then Lemma 5.8) at every group

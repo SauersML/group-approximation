@@ -7,7 +7,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # The unitary group of a norm ultraproduct of matrix algebras
 
-`non_mf_groups_exist.tex`, Related work, lines 327--332:
+`non_mf_groups_exist.tex`, Related work:
 
 > The MF problem itself was answered negatively in 2020: the failure of the
 > Connes embedding problem [MIPRE] yields a II_1 factor that embeds in no

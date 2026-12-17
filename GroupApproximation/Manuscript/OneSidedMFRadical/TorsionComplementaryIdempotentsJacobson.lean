@@ -6,7 +6,7 @@ import Mathlib.Data.ZMod.Basic
 # The Toeplitz--Jacobson algebra `J = 𝔽₂⟨s,t | ts = 1⟩`
 
 `non_mf_groups_exist.tex`, the remark after Proposition
-`prop:torsion-defect-ring` (tex lines 1108--1115):
+`prop:torsion-defect-ring`:
 
 > The Toeplitz--Jacobson algebra `J = 𝔽₂⟨s,t | ts=1⟩` has `1-st ≠ 0` of order
 > two … Proposition `prop:torsion-defect-ring` shows that `EL_n(J)` is not MF

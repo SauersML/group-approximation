@@ -7,7 +7,7 @@ import GroupApproximation.Meta.AxiomGuard
 # The Lean spelling of DGO Proposition 4.35, printed direction, is false
 
 `RelHyp.DGOProposition435PrintedStatement` in `GGT/DGOProposition435Printed.lean`
-transcribes Dahmani--Guirardel--Osin, Proposition 4.35 (`\label{transitive}` at
+transcribes Dahmani--Guirardel--Osin, Proposition 4.35 (their label `transitive`, at
 `HE.tex:976` of arXiv `1111.7048`). `non_mf_groups_exist.tex` does not cite that
 proposition by number. The conclusion of the Lean statement asks for a `RelGenSet`
 whose base is exactly `X ∪ ⋃_λ Y_λ`.
@@ -32,9 +32,9 @@ The forced base is `{t², t, t⁻¹}`, and it does not contain `t⁻²`.
 
 Three theorems of `GGT/DGOProposition435Printed.lean` take this statement as a
 hypothesis `h435` at universes `.{u, 0, w}`, so they are vacuous and carry nothing:
-`isRelativelyHyperbolic_original_of_jointPreservation` (line 315),
-`isRelativelyHyperbolic_original_of_jointPreservation_of_cyclic` (line 404) and
-`canonicalQuotientFamilyPreservation_of_jointPreservation` (line 561).
+`isRelativelyHyperbolic_original_of_jointPreservation`,
+`isRelativelyHyperbolic_original_of_jointPreservation_of_cyclic` and
+`canonicalQuotientFamilyPreservation_of_jointPreservation`.
 -/
 
 namespace GroupApproximation

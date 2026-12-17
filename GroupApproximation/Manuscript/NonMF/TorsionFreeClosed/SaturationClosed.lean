@@ -5,7 +5,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # `lem:saturation` and its two `thm:hull` proof steps, over the two open Greendlinger residuals
 
-`non_mf_groups_exist.tex`, lines 2134–2158:
+`non_mf_groups_exist.tex`:
 
 > **Lemma (saturation)** (`\label{lem:saturation}`).  Let `G` be finitely presented, torsion-free,
 > and acylindrically hyperbolic, and let `N ⊴ G` be nontrivial.  Then there is a surjective
@@ -51,7 +51,7 @@ namespace Manuscript
 namespace NonMF
 namespace TorsionFreeClosed
 
-/-- **`lem:saturation` as printed** (lines 2134–2140), over the two open Greendlinger residuals. -/
+/-- **`lem:saturation` as printed**, over the two open Greendlinger residuals. -/
 theorem manuscriptSentence_saturation_of_residuals
     (hoff : GGT.VanKampen.GreendlingerLeaf.P07InnerPocket.PocketFourPieceOffStatement.{0, 0, 0})
     (hjunction :
@@ -61,7 +61,7 @@ theorem manuscriptSentence_saturation_of_residuals
     (GGT.VanKampen.GreendlingerLeaf.relativeGreendlingerQuasiGeodesicLeastArea_of_residuals
       hoff hjunction)
 
-/-- **`lem:saturation` at Osin's notion** (lines 2134–2140), over the two open Greendlinger
+/-- **`lem:saturation` at Osin's notion**, over the two open Greendlinger
 residuals. -/
 theorem manuscriptSentence_saturation_osin_of_residuals
     (hoff : GGT.VanKampen.GreendlingerLeaf.P07InnerPocket.PocketFourPieceOffStatement.{0, 0, 0})
@@ -72,7 +72,7 @@ theorem manuscriptSentence_saturation_osin_of_residuals
     (GGT.VanKampen.GreendlingerLeaf.relativeGreendlingerQuasiGeodesicLeastArea_of_residuals
       hoff hjunction)
 
-/-- **`lem:saturation` at the limit-set notion** (lines 2134–2140), over the two open Greendlinger
+/-- **`lem:saturation` at the limit-set notion**, over the two open Greendlinger
 residuals. -/
 theorem manuscriptSentence_saturation_limitSet_of_residuals
     (hoff : GGT.VanKampen.GreendlingerLeaf.P07InnerPocket.PocketFourPieceOffStatement.{0, 0, 0})
@@ -83,7 +83,7 @@ theorem manuscriptSentence_saturation_limitSet_of_residuals
     (GGT.VanKampen.GreendlingerLeaf.relativeGreendlingerQuasiGeodesicLeastArea_of_residuals
       hoff hjunction)
 
-/-- **The pair `h₁, h₂` and `thm:hull` again** (lines 2146–2150, in the proof of
+/-- **The pair `h₁, h₂` and `thm:hull` again** (in the proof of
 `lem:saturation`), over the two open Greendlinger residuals. -/
 theorem manuscriptSentence_saturationPairAndHullAgain_of_residuals
     (hoff : GGT.VanKampen.GreendlingerLeaf.P07InnerPocket.PocketFourPieceOffStatement.{0, 0, 0})
@@ -94,7 +94,7 @@ theorem manuscriptSentence_saturationPairAndHullAgain_of_residuals
     (GGT.VanKampen.GreendlingerLeaf.relativeGreendlingerQuasiGeodesicLeastArea_of_residuals
       hoff hjunction)
 
-/-- **"Apply Theorem `thm:hull` to `N₀`"** (lines 2150–2152, in the proof of `lem:saturation`),
+/-- **"Apply Theorem `thm:hull` to `N₀`"** (in the proof of `lem:saturation`),
 over the two open Greendlinger residuals. -/
 theorem manuscriptSentence_saturationApplyHull_of_residuals
     (hoff : GGT.VanKampen.GreendlingerLeaf.P07InnerPocket.PocketFourPieceOffStatement.{0, 0, 0})
