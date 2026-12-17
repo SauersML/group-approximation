@@ -295,7 +295,7 @@ def ConeOfPoint : Prop :=
   ∀ (n : ℕ) (D : ℝ → ℝ → ℝ → ℝ) (Y L : Type) [MetricSpace Y] [MetricSpace L] [ProperSpace Y] [CompactSpace L],
     IsCurved D Y → IsSpherical L → IsConic n sphLaw L →
     Nonempty (L ≃ₜ sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) →
-    ∀ (y₀ : Y) (R : ℝ) (dir : Y → L), IsConeAt D y₀ R dir → ∀ a b, 0 < a → b < R → ∃ C, 1 ≤ C ∧
+    ∀ (y₀ : Y) (R : ℝ) (dir : Y → L), IsConeAt D y₀ R dir → ∀ a b, 0 < a → b < R → ∃ C : ℝ, 1 ≤ C ∧
       ∀ y, a ≤ dist y₀ y → dist y₀ y ≤ b → ∀ r, 0 < r → r ≤ 1 →
         HasCone n sphLaw (dir y) r → HasCone (n + 1) D y (r / C)
 
