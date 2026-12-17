@@ -35,30 +35,12 @@ gears almost satisfy one solvable law, of any derived length that one likes.
 
 **What it does not give.** It does not decide 1 or 2, and no case of weak soficity follows. It rests on `higman-virtually-solvable-edge-images-collapse`,
 for which we found no review on main. Derived length 1 does not need that page, see `almost-commuting-opposite-higman-generators-force-collapse`.
-For `k = 2`, `m = 1` a short proof by hand is in the attempts.
+For `k = 2`, `m = 1` there is a proof by hand that quotes nothing, `gem-opposite-gears-are-never-almost-metabelian`.
 
 ## Attempts
-- **Derived length 2 by hand** (`k = 2`, `m = 1`; written by its author, not yet read by anybody else). Let `a, b, c, d` satisfy the four relations
-  exactly, let `Q = <a,c>` be metabelian, and suppose that `a` is not `1`.
-  1. *All orders are infinite.* If one of the four had finite order, so would the others, one after another round the ring, and then all four are `1` by
-     Higman's argument with the smallest prime.
-  2. *Scaling.* Let `a_j = c^-j a c^j`. From `c^-1 b c = b^2` we get `b^(-2^j) a_j b^(2^j) = a_j^2`. So for `B = b^(2^k)` and `0 <= j <= k`,
-     `B^-1 a_j B = a_j^(e_j)` with `e_j = 2^(2^(k-j))`.
-  3. *Two conjugates.* Take `k = 1`: `phi(g) = b^-2 g b^2` sends `a` to `a^4` and `a_1` to `a_1^2`. Put `t = a_1 a^-1`, an element of the abelian
-     group `M = Q'`, written additively, and let `alpha`, `gamma` be the maps `g -> a g a^-1`, `g -> c g c^-1` of `M`. Then
-     `phi(t) = a_1^2 a^-4 = s a^-2` with `s = (1 + alpha) t`, and `phi(a t a^-1) = a^4 phi(t) a^-4 = (alpha^4 s) a^-2`. As `t` and `a t a^-1`
-     commute, these two commute. This says `(1 + alpha^2 - alpha^4 - alpha^-2) s = 0`, that is
-     `(alpha^2 - 1)(alpha^4 - 1)(alpha + 1) t = 0`.
-  4. *Both sides.* `t` is `[a,c]` up to a sign and a power of `gamma`, and `[a,c]` generates `M` as a module. So `f(alpha) = 0` on `M` for
-     `f = (X^2 - 1)(X^4 - 1)(X + 1)`. The ring turned by two places gives `f(gamma) = 0`, this time from `d`. As `f` is monic with constant term `1`,
-     `M` is a finitely generated abelian group. The roots of `f` are roots of unity, so `alpha^4` and `gamma^4` are unipotent on `M` modulo torsion.
-     So `Q` is virtually nilpotent.
-  5. *Too many directions.* Let `N` be such that `N`-th powers of `Q` lie in a torsion-free nilpotent subgroup of finite index. By 2, conjugation by `B`
-     maps `<a_0^N, ..., a_k^N>` into itself, and in the rational Lie algebra of this group the logarithms of the `a_j^N` are eigenvectors,
-     not zero, with the different eigenvalues `e_0, ..., e_k`. So `k + 1` is at most the Hirsch length of `Q`, for every `k`. Contradiction.
-
-  So in Higman's group the normal closure of `<a,c>''` is everything, and the proof of the statement goes through for `k = 2`, `m = 1`.
-- **The same by hand for `k >= 3`.** Step 3 uses that `t` and its conjugate commute, which is false there. The page on virtually solvable images uses
+- **Derived length 2 by hand** (`k = 2`, `m = 1`). Done, and now a page of its own: `gem-opposite-gears-are-never-almost-metabelian`. Each half of the ring
+  gives a polynomial equation for conjugation by one of the two gears. So `<a,c>` would be virtually nilpotent, and it has too many eigenvalues for that.
+- **The same by hand for `k >= 3`.** Step 3 of that proof uses that `t` and its conjugate commute, which is false there. The page on virtually solvable images uses
   other invariants. We have no short proof.
 - **To prove 2 above.** No idea that works. The gears `b` and `d` squeeze relations between the `a_j` and between the `c^(a^j)`, but only relations that are
   already there; in the free group `<a,c>` there are none to start with, and errors of an imitation do not provide one for a fixed `eps`.
