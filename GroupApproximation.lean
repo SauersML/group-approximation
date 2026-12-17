@@ -7399,6 +7399,38 @@ import GroupApproximation.RandomWord.Basic
 import GroupApproximation.RandomWord.EndPoint
 import GroupApproximation.Taut.Frame.Coupling
 import GroupApproximation.Taut.Frame.Defs
+import GroupApproximation.Treeable.Alternating
+import GroupApproximation.Treeable.Amalgam
+import GroupApproximation.Treeable.Blocks
+import GroupApproximation.Treeable.Choice
+import GroupApproximation.Treeable.Classes
+import GroupApproximation.Treeable.Compression
+import GroupApproximation.Treeable.Cost
+import GroupApproximation.Treeable.Deploy
+import GroupApproximation.Treeable.Examples
+import GroupApproximation.Treeable.Extension
+import GroupApproximation.Treeable.GoesUp
+import GroupApproximation.Treeable.GoodAction
+import GroupApproximation.Treeable.Graphs
+import GroupApproximation.Treeable.Group
+import GroupApproximation.Treeable.Levels
+import GroupApproximation.Treeable.Limit
+import GroupApproximation.Treeable.Minimal
+import GroupApproximation.Treeable.Nearest
+import GroupApproximation.Treeable.Pull
+import GroupApproximation.Treeable.Relative
+import GroupApproximation.Treeable.Repair
+import GroupApproximation.Treeable.Restrict
+import GroupApproximation.Treeable.Rows
+import GroupApproximation.Treeable.Shift
+import GroupApproximation.Treeable.Skew
+import GroupApproximation.Treeable.Stability
+import GroupApproximation.Treeable.Statement
+import GroupApproximation.Treeable.Statistics
+import GroupApproximation.Treeable.Transfer
+import GroupApproximation.Treeable.Truncate
+import GroupApproximation.Treeable.Weak
+import GroupApproximation.Treeable.Words
 
 /-!
 # An unconditional construction of a finitely presented nonsofic group
