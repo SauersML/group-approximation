@@ -1,4 +1,0 @@
-# loops-det, 2026-12-17 13:00: Random stirring: exterior moments of random swaps and the first moment of the next pin
-GroupApproximation.Stirring.Det.Algebra GroupApproximation.Stirring.SwapLaw.detMean GroupApproximation.Stirring.SwapLaw.exteriorMoments
-GroupApproximation.Stirring.Det.Cycles GroupApproximation.Stirring.det_dil_permMat
-GroupApproximation.Stirring.Det.NextPin GroupApproximation.Stirring.nextPinFormula GroupApproximation.Stirring.SwapLaw.nextPinFormula GroupApproximation.Stirring.law_mul
