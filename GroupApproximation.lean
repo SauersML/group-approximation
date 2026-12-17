@@ -7323,6 +7323,8 @@ import GroupApproximation.Manuscript.NonMF.TWWLanes.TraceKernelInterface.Upstrea
 import GroupApproximation.Manuscript.NonMF.TWWLanes.TraceKernelLift.Statement
 import GroupApproximation.Meta.AxiomGuard
 import GroupApproximation.Percolation.JumpInequality
+import GroupApproximation.RandomWord.Basic
+import GroupApproximation.RandomWord.EndPoint
 
 /-!
 # An unconditional construction of a finitely presented nonsofic group

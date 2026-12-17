@@ -1,3 +1,0 @@
-# ising-words, 2026-12-17 12:31: Random words with a given duration: definitions, and a lower bound for the end point
-GroupApproximation.RandomWord.Basic RandomWord.Alphabet.sum_words RandomWord.Alphabet.sum_append_le RandomWord.Alphabet.mean_of_pos RandomWord.Alphabet.hit_eq_mean
-GroupApproximation.RandomWord.EndPoint RandomWord.Alphabet.hit_even_ge RandomWord.Alphabet.hit_zero_ge RandomWord.Alphabet.tail_abs_le RandomWord.Alphabet.two_sub_le_mean_one RandomWord.Alphabet.mean_abs_displacement_le RandomWord.Alphabet.sum_hit_mul_hit_le RandomWord.Alphabet.prob_mul_hit_even_le_one RandomWord.Alphabet.prob_mul_hit_even_le_neg_one
