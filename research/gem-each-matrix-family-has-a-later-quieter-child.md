@@ -22,12 +22,13 @@ in the Banach space of sequences of forms with finite sum of traces.
 2. `E(X')^2 <= (1/2) E(X)^2 + o(1)`, with one `o(1)` for all families;
 3. if `E(X) -> 0` along the model, then at late terms `sum_{u in X', v in X} sgn(j(u) - j(v)) |(sigma u) v|^2 >= 1/40`.
 
-Status: proof below. Two other readers (AI agents) have read it line by line and found no gap; there is no review file yet, so this page has no route of its own.
+Status: proof below. Several other AI agents have read it line by line and found no gap; one of them wrote the review of the route `gem-each-matrix-family-has-a-later-child-proof`.
+No human expert has read it, and it is not in Lean.
 
 ## Proof
 From the short paper we use: `s sigma p_i = sigma p_i s_i`, moves in different rooms commute, `z_k x_k = c x_k z_k` with `c` sent to `-1`, and
 "copies are free": there are `K`, depending only on `G`, and for each `n` averages `L_1, ..., L_n` of products of moves in `A` with
-`sum_i E_i(L_i Z)^2 <= K E(Z)^2 + o(1)` for all bounded lists `Z`. Let `n >= 10^6` and `n >= 1000 K`, and `h = 1/100`.
+`sum_i E_i(L_i Z)^2 <= K E(Z)^2 + o(1)` for all bounded lists `Z`, finite or countable (the same proof). First `n` is fixed, then the `L_i`, both before the term of the model and before `X`. Let `n >= 10^6` and `n >= 1000 K`, and `h = 1/100`.
 
 **The child.** For `I` in `{1,2}` (four subsets) let `x_I` be the product of the switches `x_{n+a}`, `a` in `I`. Let `w_a` be the matrix of the check
 `z_{n+a}`, and `P_a m = (m + t_a w_a m w_a)/2` with `t_a = -1` if `a` is in `I` and `t_a = 1` if not; `P_I = P_1 P_2`. Given `X`, let
@@ -40,10 +41,10 @@ From the short paper we use: `s sigma p_i = sigma p_i s_i`, moves in different r
 `r_I = P_2 P_1 r` with the signs of `I`. Then `sum_I |r_I|^2 = |r|^2` and `<P_I m, r> = <m, r_I>`. For fixed `I`
 `sum 2^j(v1) |<v1 v2 x_I, r_I>|^2 = sum_{v2} sum_{v1} 2^j(v1) |<v1, r_I x_I v2*>|^2 <= 100 sum_{v2} |r_I x_I v2*|^2 <= 100 |r_I|^2`, and the same with `j(v2)`. As
 `2^j(u) <= 2 (2^j(v1) + 2^j(v2))`, the `u` contribute at most `(1/8) 2 (100+100) sum_I |r_I|^2 = 50 |r|^2`, and so do the `u*`. (Two parents cost 2, one
-generation costs 2, four patterns bring 4.) So `V` is bounded, symmetric and fine, `0 <= D <= 1`, `y` makes `X'` full, and
+generation costs 2, four patterns bring 4.) So `V` is bounded, symmetric and fine, `0 <= D <= 1`, `y` makes `X'` full (for the adjoints `u*` the bounds for `sum u u*` and `sum u* u` change places, and both are at most 1), and
 `(1-h) 100 |r|^2 + |<y,r>|^2 <= 100 |r|^2`. The forms of generation `j` of `C_i` are bilinear in those of generations `< j` of `X`, `D` is linear in the
 forms of `V`, the root is continuous, and the generations `>= J` have weight at most `100 d^2/2^J` in every family (add up "fine" over an orthonormal
-basis). So the map is well defined on forms and continuous.
+basis). This holds for the children too, as they are families. The `L_i` act linearly on matrices, so the forms of `L_i X` depend only on those of `X`. So the map is well defined on forms and continuous.
 
 **X' is quieter.** The move `s_i` commutes with `p_j` (`j != i`), with the two switches and the two checks. So `s` moves `sigma p_i C_i` by at most
 `2 |s_i L_i X - L_i X| + o(1)`, and `E(V)^2 <= (4/n) sum_i E_i(L_i X)^2 + o(1) <= (4K/n) E(X)^2 + o(1)`. If a unitary `w` moves `V` by `e`, then it moves `D` by at
@@ -63,7 +64,7 @@ likely as `a_1, ..., a_k`. Write `a >= b` for `j(a) >= j(b)`.
 - In a row of three let `m` be the probability that the last one is strictly later than both others; for the first one it is `m`, too. The three events
   exclude each other. So `2m + 1/8 <= 1` and `m <= 7/16`.
 - For `u = x_I v1 v2/sqrt 8` the weights add up over `I` to `|v1 v2 v|^2/2`, and `j(u) <= j(v)` only if `v` is strictly later than `v1` and `v2`. This half
-  gives at least `(1-2m)/2 >= 1/16`. For `u = v1 v2 x_I/sqrt 8` add up over `v1`; `|v2 x_I v|^2` is symmetric under `(v2,v) -> (v*,v2*)`, so
+  gives at least `(1-2m)/2 >= 1/16`. For `u = v1 v2 x_I/sqrt 8` we have `j(u) >= 1 + j(v2)` for each `v1`. So we may add up over `v1`; `|v2 x_I v|^2` is symmetric under `(v2,v) -> (v*,v2*)`, so
   `j(u) > j(v)` with probability at least `1/2`. This half gives at least `0`.
 
 Since `sigma` and `p_i` are sent to self-adjoint unitaries, `|(sigma sigma p_i u) v| = |u (p_i v)|`. So the sum in 3, taken over `V` in place of `X'`, is the average over `i`
