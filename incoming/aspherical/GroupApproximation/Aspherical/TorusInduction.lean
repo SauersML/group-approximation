@@ -198,52 +198,69 @@ def wallPt (G : SimpleGraph V) (M : Set V) (y : V) : AtWall (XX G (insert y M)) 
     change (Function.update (fun _ ↦ idle) y (1, -1) y : ℝ × ℂ).2 = -1
     rw [Function.update_self]⟩
 
+/-- The function of the chart at a point where only `y` takes part. -/
+theorem gau_single {f : XX G M} {u : ℂ} {n : ℤ} (hy : f.1 y = (1, u))
+    (hne : ∀ p, p ≠ y → f.1 p = idle) (hn : lower u = n) :
+    γ.gau y (low {y} f.1) f = γ.tor y (Pi.single y n) := by
+  have hb : base (depthPt f) = y := base_eq fun p hp ↦ by
+    rw [hne p hp]
+    rfl
+  have hl : low {y} f.1 = Pi.single y n := by
+    funext p
+    by_cases hp : p = y
+    · rw [hp, low_pos (Finset.mem_singleton_self y), hy, Pi.single_eq_same]
+      exact hn
+    · have hp' : p ∉ ({y} : Finset V) := fun e ↦ hp (Finset.mem_singleton.1 e)
+      rw [low_neg hp', Pi.single_eq_of_ne hp]
+  rw [gau, hb, hl, γ.self, map_one, mul_one]
+
+/-- **Only `y` turns**, from the upper half of the circle to the lower half, and not through `1`: this
+gives `t y`. -/
+theorem ev_single {c : C(I, XX G M)} {k : I → ℂ} (hy : ∀ t, (c t).1 y = (1, k t))
+    (hne : ∀ t p, p ≠ y → (c t).1 p = idle) (hk : ∀ t, k t ≠ 1) (h0 : 0 ≤ (k 0).im)
+    (h1 : (k 1).im < 0) : (γ.torusAtlas M).transport.ev c = γ.t y := by
+  have hchart : ∀ t, c t ∈ chart G M (y, {y}) := by
+    intro t
+    have hpos : 0 < ((c t).1 y).1 := by
+      rw [hy]
+      exact one_pos
+    refine ⟨hpos, fun z ↦ ⟨fun hz ↦ ?_, fun hz ↦ ?_⟩⟩
+    · rw [Finset.mem_singleton.1 hz, hy]
+      exact hk t
+    · rw [hne t z fun e ↦ hz (Finset.mem_singleton.2 e)]
+      exact snd_idle_ne
+  have h : (γ.torusAtlas M).transport.ev c =
+      (γ.gau y (low {y} (c 0).1) (c 0))⁻¹ * γ.gau y (low {y} (c 1).1) (c 1) := γ.ev_chart hchart
+  rw [γ.gau_single (hy 0) (hne 0) (lower_nonneg h0), γ.gau_single (hy 1) (hne 1) (lower_neg h1),
+    Pi.single_zero, γ.tor_zero, inv_one, one_mul, γ.tor_single, γ.tt_self] at h
+  exact h
+
+omit [Fintype V] in
+/-- On the straight path through the wall only `y` turns. -/
+theorem cross_wallPt (M : Set V) (y : V) (t : I) :
+    (((wallXX G M y).cross (wallPt G M y)).toContinuousMap t).1 =
+      Function.update (fun _ ↦ idle) y (1, kap (2 * (t : ℝ) - 1)) := by
+  change Function.update (Function.update (fun _ ↦ idle) y (1, -1)) y
+    ((Function.update (fun _ ↦ idle) y (1, -1) y : ℝ × ℂ).1, kap (2 * (t : ℝ) - 1)) = _
+  rw [Function.update_self]
+  exact Function.update_idem ..
+
 /-- **Crossing the wall of `y`** gives `t y`. -/
 theorem hol_cross_wall (M : Set V) (y : V) :
     (γ.torusT (insert y M)).hol ((wallXX G M y).cross (wallPt G M y)) =
       γ.toPart (insert y M) (γ.t y) := by
-  set c : C(I, XX G (insert y M)) := ((wallXX G M y).cross (wallPt G M y)).toContinuousMap with hc
-  have val : ∀ t : I, (c t).1 =
-      Function.update (fun _ ↦ idle) y (1, kap (2 * (t : ℝ) - 1)) := by
-    intro t
-    change Function.update (Function.update (fun _ ↦ idle) y (1, -1)) y
-      ((Function.update (fun _ ↦ idle) y (1, -1) y : ℝ × ℂ).1, kap (2 * (t : ℝ) - 1)) = _
-    rw [Function.update_self]
-    exact Function.update_idem ..
-  have val_y : ∀ t : I, (c t).1 y = (1, kap (2 * (t : ℝ) - 1)) := fun t ↦ by
-    rw [val, Function.update_self]
-  have val_ne : ∀ (t : I) (p : V), p ≠ y → (c t).1 p = idle := fun t p hp ↦ by
-    rw [val, Function.update_of_ne hp]
-  have hchart : ∀ t, c t ∈ chart G (insert y M) (y, {y}) := by
-    intro t
-    have hpos : 0 < ((c t).1 y).1 := by
-      rw [val_y]
-      exact one_pos
-    refine ⟨hpos, fun z ↦ ⟨fun hz ↦ ?_, fun hz ↦ ?_⟩⟩
-    · rw [Finset.mem_singleton.1 hz, val_y]
-      exact kap_ne_one _
-    · rw [val_ne t z fun e ↦ hz (Finset.mem_singleton.2 e)]
-      exact snd_idle_ne
-  have hg : ∀ (t : I) (n : ℤ), lower (kap (2 * (t : ℝ) - 1)) = n →
-      γ.gau y (low {y} (c t).1) (c t) = γ.tor y (Pi.single y n) := by
-    intro t n hn
-    have hb : base (depthPt (c t)) = y := base_eq fun p hp ↦ by
-      rw [val_ne t p hp]
-      rfl
-    have hl : low {y} (c t).1 = Pi.single y n := by
-      funext p
-      by_cases hp : p = y
-      · rw [hp, low_pos (Finset.mem_singleton_self y), val_y, Pi.single_eq_same]
-        exact hn
-      · have hp' : p ∉ ({y} : Finset V) := fun e ↦ hp (Finset.mem_singleton.1 e)
-        rw [low_neg hp', Pi.single_eq_of_ne hp]
-    rw [gau, hb, hl, γ.self, map_one, mul_one]
-  have g0 := hg 0 0 (lower_nonneg (kap_im_nonneg (by rw [coe_zero_I]; norm_num)))
-  have g1 := hg 1 1 (lower_neg (kap_im_neg (by rw [coe_one_I]; norm_num)))
-  have h1 : (γ.torusAtlas (insert y M)).transport.ev c =
-      (γ.gau y (low {y} (c 0).1) (c 0))⁻¹ * γ.gau y (low {y} (c 1).1) (c 1) := γ.ev_chart hchart
-  rw [g0, g1, Pi.single_zero, γ.tor_zero, inv_one, one_mul, γ.tor_single, γ.tt_self] at h1
-  rw [Transport.hol_eq_ev, ← hc, ev_torusT, h1]
+  have val_y : ∀ t : I, (((wallXX G M y).cross (wallPt G M y)).toContinuousMap t).1 y =
+      (1, kap (2 * (t : ℝ) - 1)) := fun t ↦ by
+    rw [cross_wallPt, Function.update_self]
+  have val_ne : ∀ (t : I) (p : V), p ≠ y →
+      (((wallXX G M y).cross (wallPt G M y)).toContinuousMap t).1 p = idle := fun t p hp ↦ by
+    rw [cross_wallPt, Function.update_of_ne hp]
+  have h0 : 0 ≤ (kap (2 * ((0 : I) : ℝ) - 1)).im :=
+    kap_im_nonneg (by rw [coe_zero_I]; norm_num)
+  have h1 : (kap (2 * ((1 : I) : ℝ) - 1)).im < 0 := kap_im_neg (by rw [coe_one_I]; norm_num)
+  rw [Transport.hol_eq_ev, ev_torusT]
+  exact congrArg (γ.toPart (insert y M)) (γ.ev_single (k := fun t : I ↦ kap (2 * (t : ℝ) - 1))
+    val_y val_ne (fun _ ↦ kap_ne_one _) h0 h1)
 
 /-- The loop in the wall of `y` where a neighbour `z` turns. -/
 def wallLoop {z : V} (hyz : G.Adj y z) (hz : z ∈ M) :

@@ -1,5 +1,5 @@
 import GroupApproximation.Aspherical.Theta
-import GroupApproximation.Aspherical.TorusInduction
+import GroupApproximation.Aspherical.TorusWall
 
 /-!
 # `Theta` deforms to the space of tori

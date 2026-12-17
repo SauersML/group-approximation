@@ -266,6 +266,7 @@ theorem continuous_ofComplex : Continuous fun ξ : Realization G ↦ ofComplex �
 /-- Turn all points of the circle to `1`. -/
 noncomputable def spinAll (t : ℝ) (f : V → ℝ × ℂ) (y : V) : ℝ × ℂ := ((f y).1, spin t (f y).2)
 
+omit [Fintype V] in
 theorem spinAll_mem (t : ℝ) {f : V → ℝ × ℂ} (hf : f ∈ XX G ∅) : spinAll t f ∈ XX G ∅ := by
   refine ⟨hf.1.map (fun y ↦ ⟨(hf.1.1 y).1, (hf.1.1 y).2.1, norm_spin _ _⟩) fun y hy ↦ ?_,
     fun y _ ↦ spin_ne _ _, hf.2.2⟩
@@ -273,6 +274,7 @@ theorem spinAll_mem (t : ℝ) {f : V → ℝ × ℂ} (hf : f ∈ XX G ∅) : spi
   rw [hy]
   exact Prod.ext rfl (spin_self _)
 
+omit [Fintype V] in
 theorem continuous_spinAll :
     Continuous fun q : I × XX G (∅ : Set V) ↦ spinAll (q.1 : ℝ) q.2.1 := by
   refine continuous_pi fun y ↦ ?_
