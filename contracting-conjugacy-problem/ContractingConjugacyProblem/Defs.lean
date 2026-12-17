@@ -4,11 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import Mathlib.Algebra.BigOperators.Group.List.Defs
-public import Mathlib.Algebra.Group.End
-public import Mathlib.Algebra.Group.Subgroup.Lattice
-public import Mathlib.Basic.Finite.Defs
-public import Mathlib.Data.Set.Finite.Defs
+public import Mathlib
 
 /-!
 # The definitions of the statement

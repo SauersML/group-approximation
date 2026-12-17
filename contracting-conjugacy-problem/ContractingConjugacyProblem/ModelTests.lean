@@ -4,12 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
+public import Mathlib
 import ContractingConjugacyProblem.Gates
 import ContractingConjugacyProblem.Solution
 import ContractingConjugacyProblem.Words
-import Mathlib.Data.Set.Finite.Basic
-import Mathlib.Logic.Equiv.Basic
-import Mathlib.Tactic.Common
 
 /-!
 # Tests of the definitions

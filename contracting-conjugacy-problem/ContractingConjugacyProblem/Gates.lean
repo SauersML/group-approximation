@@ -4,12 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
+public import Mathlib
 public import ContractingConjugacyProblem.Defs
-import Mathlib.Algebra.BigOperators.Group.List.Basic
-import Mathlib.Algebra.Group.Subgroup.Finite
-import Mathlib.Basic.Finite.Prod
-import Mathlib.Data.Set.Finite.Basic
-import Mathlib.Tactic.Common
 
 /-!
 # Gates, and a short test for contracting groups

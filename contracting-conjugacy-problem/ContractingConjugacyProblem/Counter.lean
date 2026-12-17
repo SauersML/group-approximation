@@ -4,14 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
+public import Mathlib
 public import ContractingConjugacyProblem.Conway
 public import ContractingConjugacyProblem.Lamps
-public import Mathlib.Basic.Finite.Prod
-public import Mathlib.Data.Fintype.Card
-public import Mathlib.Data.Fintype.EquivFin
-public import Mathlib.Data.Set.Finite.Range
-import Mathlib.Tactic.Common
-import Mathlib.Tactic.Ring
 
 /-!
 # A contracting group with two generators that computes

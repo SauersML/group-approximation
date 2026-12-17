@@ -4,18 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
+public import Mathlib
 public import ContractingConjugacyProblem.Conway
 public import ContractingConjugacyProblem.Programs
-public import Mathlib.Algebra.BigOperators.Finsupp.Basic
-public import Mathlib.Computability.Halting
-public import Mathlib.Data.Set.Finite.Basic
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
-import Mathlib.Computability.Reduce
-import Mathlib.Data.Nat.GCD.BigOperators
-import Mathlib.Data.Nat.PrimeFin
-import Mathlib.NumberTheory.PrimeCounting
-import Mathlib.Tactic.Abel
 
 /-!
 # No algorithm decides whether `next u` halts

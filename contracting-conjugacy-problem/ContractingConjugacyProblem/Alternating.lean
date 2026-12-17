@@ -4,8 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import Mathlib.GroupTheory.SpecificGroups.Alternating
-import Mathlib.Tactic.Common
+public import Mathlib
 
 /-!
 # Even permutations of five points

@@ -4,11 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
+public import Mathlib
 public import ContractingConjugacyProblem.Counter
 public import ContractingConjugacyProblem.Words
-import Mathlib.Computability.Reduce
-import Mathlib.Data.Set.Finite.Lemmas
-import Mathlib.Tactic.Common
 
 /-!
 # The contracting group of a function on residues

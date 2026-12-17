@@ -4,9 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import Mathlib.Data.ZMod.Basic
-public import Mathlib.Logic.Function.Iterate
-public import Mathlib.Logic.Relation
+public import Mathlib
 
 /-!
 # Multiplying by a fraction that depends on the residue

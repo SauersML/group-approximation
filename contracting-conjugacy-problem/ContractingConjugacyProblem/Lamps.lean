@@ -4,13 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
+public import Mathlib
 public import ContractingConjugacyProblem.Alternating
 public import ContractingConjugacyProblem.Gates
-public import Mathlib.Algebra.Group.Action.Defs
-import Mathlib.Data.Nat.Factorial.Basic
-import Mathlib.Data.Set.Finite.List
-import Mathlib.Tactic.Common
-import Mathlib.Tactic.Group
 
 /-!
 # Lamps along a ray
@@ -352,7 +348,7 @@ theorem good_union (hB : ∀ b : B, ∃ p q : B, comm p q = b) {U V : Set (List 
     · rw [flag_neg (show u ∉ U ∩ V from fun h => h1 h.1), flag_neg h1, inv_one, mul_one, one_mul]
       by_cases h2 : u ∈ V
       · rw [flag_pos (show u ∈ U ∪ V from Or.inr h2), flag_pos h2]
-      · rw [flag_neg (show u ∉ U ∪ V from fun h => h.elim h1 h2), flag_neg h2]
+      · rw [flag_neg (show u ∉ U ∪ V from fun h => ((Set.mem_union _ _ _).1 h).elim h1 h2), flag_neg h2]
   rw [h, map_mul, map_mul, map_inv]
   exact H.mul_mem (H.mul_mem (hU b) (hV b)) (H.inv_mem (good_inter hB hU hV b))
 

@@ -4,10 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import Mathlib.Algebra.Group.Finsupp
-public import Mathlib.Computability.Primrec.List
-public import Mathlib.Tactic.DeriveCountable
-import Mathlib.Tactic.Abel
+public import Mathlib
 
 /-!
 # Small programs for primitive recursive functions
@@ -188,7 +185,7 @@ theorem exists_fill {m n : ℕ} {g : Fin n → List.Vector ℕ m → ℕ} (hg : 
     rcases Nat.lt_or_eq_of_le (Nat.le_of_lt_succ hj) with h | h
     · rw [add_at, h2 j h, other _ (show N + j.1 ≠ N + k by omega), Nat.add_zero]
     · obtain rfl : j = ⟨k, hk⟩ := Fin.ext h
-      show (w + single (N + k) _) (N + k) = _
+      show (w + single (N + k) (g ⟨k, hk⟩ (List.Vector.ofFn fun l => v (i l))) : Regs) (N + k) = _
       rw [add_at, h4 _ (Nat.le_refl _), Finsupp.single_eq_same, Nat.zero_add]
 
 /-- The registers `N, ..., N + k - 1` can be emptied. -/

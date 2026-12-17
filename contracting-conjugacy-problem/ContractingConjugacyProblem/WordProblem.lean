@@ -4,16 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
+public import Mathlib
 public import ContractingConjugacyProblem.Gates
 public import ContractingConjugacyProblem.Words
-public import Mathlib.Computability.Primrec.List
-public import Mathlib.Computability.RE
-import Mathlib.Basic.Finite.Prod
-import Mathlib.Data.List.FinRange
-import Mathlib.Data.Set.Finite.Lattice
-import Mathlib.Data.Set.Finite.List
-import Mathlib.Order.Bounds.Basic
-import Mathlib.Tactic.Common
 
 /-!
 # The word problem of a contracting group is solvable

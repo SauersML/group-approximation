@@ -4,8 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
+public import Mathlib
 public import ContractingConjugacyProblem.Defs
-public import Mathlib.Computability.RE
 import ContractingConjugacyProblem.Fractions
 import ContractingConjugacyProblem.Group
 import ContractingConjugacyProblem.WordProblem
