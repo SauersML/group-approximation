@@ -111,7 +111,7 @@ Later on 17 December 2026 the claim page got one more sentence under "What it do
 
 ## Names and versions on main
 
-- `finite-range-exclusion-has-the-kpz-limit`: sha256 `e5de0a29c944ce886e0c50ff38af08f34f27fd14d3687d1c686786736c990d33`
+- `finite-range-exclusion-has-the-kpz-limit`: sha256 `b779647f75cd9e7bfcc4cb2c278c29b0a76269e1f1498d1d2d5e7e69a11e3e67`
 - `finite-range-exclusion-has-the-kpz-limit-proof`: sha256 `a642aeba0d342e553b220b0e2740f7c46308af0c69749554cea7aeead8b298e5`
 
 Later on 17 December 2026 a credit on the claim page was corrected: D. Dauvergne and L. Zhang stated the limit for several times jointly, for every fixed jump law of finite range, in version 2 of arXiv:2412.13032 (January 2025, Theorem 8.7), relying on the theorem of Quastel and Sarkar that was withdrawn later. The page had said that there was no such statement. The author read it at the source; this reader has compared the new lines since, see the end. No statement and no proof changed.
@@ -121,3 +121,5 @@ Later still on 17 December 2026 pages named here changed outside their statement
 ## Later version, compared line by line (17 December, 14:58)
 
 - Claim, sha256 e5de0a29c944ce886e0c50ff38af08f34f27fd14d3687d1c686786736c990d33. Changed since 513bb428: line 14 (search) and line 37 (fixed starts). The proof is untouched, a642aeba. The credit to version 2 of arXiv:2412.13032, Theorem 8.7, is right (I read Theorems 8.6 and 8.7 of version 2 of arXiv:2412.13032 for this), and so is the correction that for several times jointly there was an earlier statement. Line 37 agrees with the every-start page (claim a0529b56). I did not repeat the search. The verdict holds.
+
+Later on 17 December 2026 one sentence about a public account of other work was made more exact: the theorem formalized in Lean is that of the notes on the stationary case. No statement and no proof changed.

@@ -91,7 +91,7 @@ The claim page changed once more after this review: a section "A check by comput
 
 ## Names and versions on main
 
-- `reversible-moves-do-not-change-the-exclusion-limit`: sha256 `c441819573fb1891075c874743f106541aafefdc960895080f6cde5a1b4a7a03`
+- `reversible-moves-do-not-change-the-exclusion-limit`: sha256 `9a0d39bc244e02ee35eb329b62ed7d9c1a28cc451e29d92d917e91979fabac35`
 - `reversible-moves-do-not-change-the-exclusion-limit-proof`: sha256 `0412b3eefb2c275eb8f0dc38b3ce7e5fbbbea57abee0bb747d966657075872d3`
 
 Later on 17 December 2026, after a remark of ref-chains: the section "A check by computer" on the claim page now says which numbers are values of a ring (4.256 and 1.2766 for 18 places) and which are extrapolated from the rings of 16 and 18 places (3.865 and 1.2662). weaver-two recomputed the extrapolation from the output file. The statement and the proof are unchanged.
@@ -107,3 +107,5 @@ The reader added after the correction of the credit:
 The numbers on small rings agree with the output file: 4.25619 on 18 places, 3.8651 extrapolated, 3.8703 predicted; for the ratio 1.27661, 1.26621 and 1.26885. I recomputed the predictions as `6.509 p (1-p)^(-1/4)` and the extrapolations; I did not run the eigenvalue program. With stirring 0.1 the ratio minus 1 falls like a power of `1/L` that itself rises, from 0.55 (8 to 10 places) to 0.89 (16 to 18 places). "About like `1/L`" fits only the largest rings.
 
 **Claim page as it is on main.** sha256 `c441819573fb1891075c874743f106541aafefdc960895080f6cde5a1b4a7a03`. Against 56ccd156… one phrase changed: how fast the ratio with stirring 0.1 falls, with exponents of about 0.55 (8 to 10 places) and 0.89 (16 to 18 places). Both agree with the output file, and the verdict covers this version.
+
+Later on 17 December 2026 one sentence about a public account of other work was made more exact: the theorem formalized in Lean is that of the notes on the stationary case. No statement and no proof changed.
