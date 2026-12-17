@@ -8,7 +8,7 @@ distinct_from:
   gem-empty-hotel-all-or-nothing: that says that in an imitation either everything dies or nothing does; this compares the sizes of any two moves.
 ---
 
-**A written proof exists; nobody but its author has read it.** It is in `research/artifacts/drafts-1217/gem-empty-hotel-is-uniformly-simple-draft.md`, and it uses `gem-empty-hotel-is-simple`, which is also unread.
+**A written proof exists; nobody but its author has read it.** It is in `research/artifacts/drafts-1217/gem-empty-hotel-is-uniformly-simple-draft.md`, and it uses `gem-empty-hotel-is-simple`, which has been read and found correct.
 The word identities in it were tested by a small program on random lamps, for one choice of `beta`. That is a test, not a proof.
 
 ## Statement
@@ -26,6 +26,8 @@ Let `|.|` be a function on `Q` with `|1| = 0`, `|gh| <= |g| + |h|`, `|g^(-1)| = 
 
 - **All or nothing, with a number.** In the limit of a sequence of imitations of `Q` by finite groups with bi-invariant distances, either all moves have length `0`, or any two moves other than `1` have lengths that differ by a factor of at most `16`. For ranks: `rk(q - 1)` is at least `1/16` of the supremum of all `rk(g - 1)`.
 - **In finite groups.** For each pair `g`, `q != 1` there are finitely many relations `r_1, ..., r_k` of `Q` and a number `m`, such that for all values of the eight letters in any group with a bi-invariant distance `|g| <= 16 |q| + m max |r_i|`. The number `16` does not depend on the pair, `m` and the list do.
+- **For choosing models it is no extra condition.** In every weakly sofic group one can pick the distances such that any finite set of elements other than `1` has length exactly `1`: replace a length `L` by `min(1, L/a)`, where `a` is the least length on the set (`gem-uniform-simplicity-does-not-stop-imitation`). So the number `16` does not make models
+  of `Q` harder to find. What it adds concerns *every* imitation, also one that was not chosen well: if a single move other than `1` is small in it, all moves are small.
 - **It does not decide whether `Q` is weakly sofic.** It only says that a model cannot have a small move next to a large one. Thompson's group `V` is also uniformly simple (Gal and Gismatullin), and it is sofic by a preprint (`thompson-v-is-sofic`).
 
 ## Credit

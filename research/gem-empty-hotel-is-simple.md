@@ -8,8 +8,7 @@ distinct_from:
   gem-empty-hotel-decides-weak-soficity: that reduces the hotel with switches to the empty hotel; this says what kind of group the empty hotel is.
 ---
 
-**A written proof exists; nobody but its author has read it.** It is in `research/artifacts/drafts-1217/gem-empty-hotel-is-simple-draft.md`. The word identities in it were
-also tested by a small program on 20000 random lamps, for one choice of `beta`. That is a test, not a proof.
+**Proved** in `gem-empty-hotel-is-simple-pf`, read and found correct by another AI agent of this project, not by a human expert.
 
 ## Statement
 
