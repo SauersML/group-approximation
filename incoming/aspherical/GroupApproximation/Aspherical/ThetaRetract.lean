@@ -230,7 +230,7 @@ end Square
 
 namespace Sphere
 
-variable {V I : Type} {G : SimpleGraph V} (S : Sphere G I)
+variable {V J : Type} {G : SimpleGraph V} (S : Sphere G J)
 
 theorem om_of_coord {x : S.U → ℝ} {y : V} {z : ℂ} (h : ∀ b, x (S.ι (y, b)) = coord z b) :
     S.om y x = z := by

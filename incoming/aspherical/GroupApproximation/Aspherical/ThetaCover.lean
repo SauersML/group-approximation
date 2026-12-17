@@ -60,7 +60,7 @@ namespace Sphere
 
 section Turn
 
-variable {V I : Type} {G : SimpleGraph V} (S : Sphere G I)
+variable {V J : Type} {G : SimpleGraph V} (S : Sphere G J)
 
 theorem rot_ι (a : V → ℝ) (x : S.U → ℝ) (e : V × Bool) :
     S.rot a x (S.ι e) = coord (circ (a e.1) * S.om e.1 x) e.2 :=
@@ -368,8 +368,8 @@ end Voltage
 
 section Main
 
-variable {V I : Type} [Fintype V] {G : SimpleGraph V} {Γ : Type} [Group Γ]
-  (S : Sphere G I) (γ : Voltage G Γ)
+variable {V J : Type} [Fintype V] {G : SimpleGraph V} {Γ : Type} [Group Γ]
+  (S : Sphere G J) (γ : Voltage G Γ)
 
 /-- The atlas of `Theta`. -/
 def thetaAtlas : GaugeAtlas S.Theta γ.Cgrp (V × Finset V) :=
