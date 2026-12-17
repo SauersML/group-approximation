@@ -24,9 +24,9 @@ The UCT is read at a Kasparov theory `T` as `T.SatisfiesUCT`, i.e.
 `KK`-equivalence to a commutative separable algebra (Rosenberg--Schochet), here
 with a unit.  At present `TikuisisWhiteWinterStatement` therefore covers less
 than the printed theorem; see the docstring of `KasparovTheory.SatisfiesUCT`.
-The endpoints are proved at the concrete Kasparov theory `kasparovKK` in
-`Full/TWWCore`.  Nothing here is a hypothesis of any theorem: these are
-definitions only.
+The file `Endpoints` in this folder is a draft of the endpoints at the concrete
+Kasparov theory `kasparovKK`; it needs two theorems that are not in the library
+yet.  Nothing here is a hypothesis of any theorem: these are definitions only.
 
 `stablyFinite_of_mem_answerClass` records that, in the restricted class, the
 stable-finiteness clause is automatic: a faithful tracial state forces it.

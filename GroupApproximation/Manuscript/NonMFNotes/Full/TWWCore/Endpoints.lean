@@ -8,6 +8,11 @@ import GroupApproximation.Manuscript.NonMFNotes.Full.TWWCore.RelatedWorkStatemen
 /-!
 # Tikuisis--White--Winter endpoints at Kasparov's KK
 
+**Draft: this file does not compile, and nothing in it is proved yet.**  It uses
+`Full.TWWSchafhauser.isQuasidiagonalTrace_of_satisfiesUCT` and
+`Full.TWWUCT.satisfiesUCT_reducedObject_of_isAmenable`, two theorems that are not
+in the library.  No file of the library build imports it.
+
 Lane TWWCore (WO-NN03c-2 and WO-NM16-2).
 
 * `isModelled_top_of_isAmenable`: the TWW step of `thm:fixed-radical-membership`
