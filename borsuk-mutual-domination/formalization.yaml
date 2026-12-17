@@ -146,10 +146,10 @@ sources:
       also for compact ANRs, from the construction behind the first compared theorem; this step is not in
       Lean. Ganea's paper was read, Eilenberg's list was not opened.
       The first part of the question, on homology and cohomology groups, is not treated here. C. T. Yang, On
-      Borsuk's problem, Summa Brasil. Math. 3 (1952), 13-20, and E. Sasiada, Negative solution of I.
-      Kaplansky's first test problem for abelian groups and a problem of K. Borsuk concerning cohomology
-      groups, Bull. Acad. Polon. Sci. 9 (1961), 331-334, are about it by their titles and by J. de Groot,
-      Canad. J. Math. 9 (1957), 291-297, p. 292; neither was opened. Not opened either is the thesis of C. E.
+      Borsuk's problem, Summa Brasil. Math. 3 (1952), 13-20, is about it according to J. de Groot, Canad. J.
+      Math. 9 (1957), 291-297, p. 292. E. Sasiada, Negative solution of I. Kaplansky's first test problem for
+      abelian groups and a problem of K. Borsuk concerning cohomology groups, Bull. Acad. Polon. Sci. 9
+      (1961), 331-334, is about it by its title. Neither was opened. Not opened either is the thesis of C. E.
       Robinson (Alabama, 1962), which by an extract has two spaces of different homotopy type that are
       retracts of each other; the extract does not say whether they are compact ANRs.
 
