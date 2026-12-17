@@ -7,7 +7,9 @@ import Mathlib.MeasureTheory.Measure.Haar.Unique
 # Bowen and Burton's section conjecture: the definitions and the statement
 
 Source: L. Bowen and P. Burton, *Locally compact sofic groups*, arXiv:2106.09118v3.
-Everything in this file is a transcription of definitions printed there, on top of Mathlib only.
+The definitions are those printed there, on top of Mathlib only, with two exceptions, which are
+explained at their places: `IsSofic` asks for nonempty spaces, and `IsSoficRelation` is not printed
+in the paper.
 
 The conjecture (Problem 18, page 30), in their words:
 
@@ -209,9 +211,16 @@ a map `Θ` from `[[R]]` to the bijections between subsets of `V` which
 
 Bowen and Burton do not print a definition. They cite G. Elek and G. Lippner, *Sofic equivalence
 relations* (2010), L. Păunescu, *On sofic actions and equivalence relations* (2011), and K. Dykema,
-D. Kerr and M. Pichot, *Sofic dimension for discrete measured groupoids* (2014). The definition here
-states the notion through finite models of the full pseudogroup. We have not compared it word by word
-with the definitions in these three papers. -/
+D. Kerr and M. Pichot, *Sofic dimension for discrete measured groupoids* (2014).
+
+The definition here is closest to Definition 2.1 of the third paper (arXiv:1111.2842v2), which asks
+in addition for products of `n` elements, adjoints and linear maps. The second paper
+(arXiv:1002.0605v5) uses embeddings into ultraproducts of matrix algebras and proves that this
+agrees with the first (arXiv:0906.3619). A relation which is sofic in the sense here is sofic in
+the sense of these papers; this was checked by hand, not in Lean. The reason: in the ultraproduct
+the maps `Θ` become a multiplicative map on `[[R]]` which preserves the trace. Such a map preserves
+inverses, and it extends to a trace-preserving embedding of the von Neumann algebra of the
+relation. -/
 def IsSoficRelation (ν : Measure S) (R : S → S → Prop) : Prop :=
   ∀ F : Finset (S ≃. S), (∀ φ ∈ F, IsPartialIsomorphism R φ) → ∀ ε : ℝ, 0 < ε →
     ∃ (V : Type) (_ : Finite V) (_ : Nonempty V) (Θ : (S ≃. S) → (V ≃. V)),
