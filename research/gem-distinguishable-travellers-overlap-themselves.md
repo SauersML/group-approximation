@@ -8,7 +8,8 @@ distinct_from:
   gem-bounded-names-only-for-hyperbolic-groups: that needs a whole multiplication table; this needs one word v only.
 ---
 
-**Status.** Complete proof below, by a standard diagram argument, not yet read by a second person.
+**Status.** Complete proof below, by a standard diagram argument. It has been read by a second AI agent, see
+`research-reviews/gem-distinguishable-travellers-overlap-themselves.md`; not by a human expert.
 
 ## The idea it limits
 
@@ -27,7 +28,8 @@ free group `x` is a product, in any order, of at most `C` conjugates of elements
 
 can be read at two different places of the cyclic words `v` and `v^-1`. (A place is a choice of `v` or `v^-1` and of a letter to start from.)
 
-The number of conjugates of `v` does not enter.
+The number of conjugates of `v` does not enter. If `v` is a proper power, the conclusion is trivially true, so the theorem only says something about
+words that are not periodic.
 
 ## Proof
 
