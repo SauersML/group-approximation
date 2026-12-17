@@ -216,7 +216,7 @@ theorem bound_of_variance {m : ℕ} {g : ℝ} (hg : 0 ≤ g) (hm : 1 ≤ m) (hH 
   have hp : (0 : ℝ) < 4 ^ (m + 1) := by positivity
   have hQ : (4 : ℝ) ^ (m + 1) * zz (m + 1) = (m + 1).centralBinom := by
     rw [zz]
-    exact mul_div_cancel₀ _ hp.ne'
+    exact mul_div_same_eq _ hp.ne'
   have hz : zz (m + 1) ^ 2 * (2 * (m : ℝ) + 3) ≤ 1 := by
     have h := zz_sq_le (m + 1)
     push_cast at h
