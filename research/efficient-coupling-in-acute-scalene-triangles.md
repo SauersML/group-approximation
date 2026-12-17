@@ -6,7 +6,7 @@ root: true
 title: "In every acute triangle with three different angles, two reflected Brownian motions that cannot see the future can be made to meet at the rate of the spectral gap, from suitable starting points"
 ---
 
-**Proved** (17 December 2026): `efficient-coupling-in-acute-scalene-triangles-proof`. This is Problem 4 on K. Burdzy's page of open problems, https://sites.math.washington.edu/~burdzy/open_mathjax.php, in the reading of Burdzy and Kendall (2000), where the two motions must not use each other's future, and for some starting points. We found no earlier answer for these triangles. On 16 and 17 December 2026 an AI agent searched arXiv (14 queries on titles, abstracts and authors), the web (4 searches), DataCite and GitHub, and looked through the titles of 100 papers citing Burdzy and Kendall. This cannot exclude an earlier answer. A second reader went through the proof line by line, by hand, and found no error. There is no computer check.
+**Proved** (17 December 2026): `efficient-coupling-in-acute-scalene-triangles-proof`. This is Problem 4 on K. Burdzy's page of open problems, https://sites.math.washington.edu/~burdzy/open_mathjax.php, in the reading of Burdzy and Kendall (2000), where the two motions must not use each other's future, and for some starting points. On 16 and 17 December 2026 an AI agent searched arXiv (15 queries), the web (6 searches), DataCite and GitHub, looked through the titles of 100 papers citing Burdzy and Kendall, and found no earlier answer for acute triangles with three different angles, from some or from all starting points. This cannot exclude one. A second reader went through the proof line by line, by hand, and found no error. There is no computer check.
 
 ## In plain words
 
@@ -24,11 +24,11 @@ Burdzy's page does not say them. Without them the answer is yes in every triangl
 
 ## What is known for co-adapted couplings
 
-- **Obtuse triangles: yes.** Mirror and synchronous couplings are efficient (Burdzy and Kendall, *Efficient Markovian couplings: examples and counterexamples*, Ann. Appl. Probab. 10 (2000), 362-409, Theorems 3.4 and 3.7(i)).
+- **Obtuse triangles: yes.** Mirror and synchronous couplings are efficient, from some starting points (Burdzy and Kendall, *Efficient Markovian couplings: examples and counterexamples*, Ann. Appl. Probab. 10 (2000), 362-409, Theorems 3.4 and 3.7(i)).
 - **Acute, three different angles: the mirror coupling fails** (the same paper, Theorem 3.7(ii)). They ask there whether every Markovian coupling fails.
-- **Right triangles and all isosceles triangles: yes, from all starting points.** Yitzchak Shmalo, *Efficient Markovian couplings of reflected Brownian motion in right and isosceles triangles*, 8 December 2026, https://doi.org/10.5281/zenodo.24958425. An isosceles triangle is folded along its axis onto a right triangle; after the folded motions have met, the two points are equal or mirror images. The paper also shows that the best co-adapted rate tends to `m` when a triangle approaches an isosceles one, and it names acute scalene triangles as open. The paper states that its proofs were produced by AI systems. We read it, but have not refereed it.
+- **Right, obtuse and all isosceles triangles: yes, from all starting points, for every rate below `m`.** Yitzchak Shmalo, *Efficient Markovian couplings of reflected Brownian motion in right and isosceles triangles*, 8 December 2026, https://doi.org/10.5281/zenodo.24958425. In right and obtuse triangles the points move independently until they are ordered, and then the mirror coupling keeps the order. An isosceles triangle is folded along its axis onto a right triangle; after the folded motions have met, the two points are equal or mirror images. The paper also shows that the best co-adapted rate tends to `m` when a triangle approaches an isosceles one, and it names acute scalene triangles as open. The paper states that its proofs were produced by AI systems. We read it, but have not refereed it.
 
-*How this was checked:* Burdzy's page; the preprint version of Burdzy and Kendall (Warwick report 331) through a reading helper, not the journal version; the source of Shmalo's paper in the author's GitHub repository; two web searches.
+*How this was checked:* Burdzy's page; the preprint version of Burdzy and Kendall (Warwick report 331) through a reading helper, not the journal version; the source of Shmalo's paper in the author's GitHub repository; the searches named at the top.
 
 ## The idea of the proof
 

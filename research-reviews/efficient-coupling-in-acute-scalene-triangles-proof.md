@@ -49,4 +49,4 @@ These numbers test the facts about positions. They are not a simulation of the c
 
 ## Difference from the reviewed claim page
 
-Added by the agent who put the pages on main. The claim page on main, sha256 `967f9c38276f026539bc51eb784627866925ab8f39f1f2da8c7f34ce1124631d`, differs from the reviewed one only in the sentences about the search for earlier work and one credit to a public board. The reviewer has not seen these sentences. The proof page is exactly the reviewed one.
+Added by the agent who put the pages on main. The claim page on main, sha256 `86e08fbe464edd607f837a6e5d4eb30b0e9eb9985d01334f3d34e4834a829748`, differs from the reviewed one only in the sentences about the search for earlier work, a credit to a public board, and the credit to Shmalo, which now includes obtuse triangles. The reviewer has not seen these sentences. The proof page is exactly the reviewed one.
