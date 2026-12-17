@@ -16,8 +16,8 @@ This module adds the successor form, additively: the first dart met is the next 
 * `ClosedWalkEnclosedSubdiagramSuccStatement` and `EnclosedLeastAreaFilterSuccStatement`: the
   enclosed subdiagram and the singular least-area filter over `EnclosedFaceSetSucc`.
 * `leastArea_of_enclosedLeastAreaFilterSucc`: the least-area clause from the filter.
-* `closedWalkEnclosedSubdiagramSucc_of_statement` and `enclosedLeastAreaFilterSucc_of_statement`:
-  the unsuffixed statements give the successor forms.
+* `closedWalkEnclosedSubdiagramSucc_of_statement`: the unsuffixed subdiagram statement gives the
+  successor form.
 
 ## Manuscript status
 
@@ -100,12 +100,6 @@ theorem closedWalkEnclosedSubdiagramSucc_of_statement
   intro G _ Lambda W Delta faces outerWalk hE
   exact h Delta faces outerWalk hE.toEnclosedFaceSet
 
-/-- The unsuffixed filter gives the successor form. -/
-theorem enclosedLeastAreaFilterSucc_of_statement (h : EnclosedLeastAreaFilterStatement.{u, w, v}) :
-    EnclosedLeastAreaFilterSuccStatement.{u, w, v} := by
-  intro G _ Lambda W Delta hlea faces outerWalk hE m hm
-  exact h Delta hlea faces outerWalk hE.toEnclosedFaceSet hm
-
 end GroupApproximation.GGT.VanKampen
 
 #audit_axioms GroupApproximation.GGT.VanKampen.EnclosedFaceSetSucc
@@ -113,4 +107,3 @@ end GroupApproximation.GGT.VanKampen
 #audit_axioms GroupApproximation.GGT.VanKampen.EnclosedLeastAreaFilterSuccStatement
 #audit_axioms GroupApproximation.GGT.VanKampen.leastArea_of_enclosedLeastAreaFilterSucc
 #audit_axioms GroupApproximation.GGT.VanKampen.closedWalkEnclosedSubdiagramSucc_of_statement
-#audit_axioms GroupApproximation.GGT.VanKampen.enclosedLeastAreaFilterSucc_of_statement
