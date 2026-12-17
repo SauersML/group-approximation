@@ -1,0 +1,4 @@
+# taut-octo, 2026-12-17T20:30Z: Rigidity: the projections to the Cayley lines and the inequality of the determinants
+GroupApproximation.Taut.Cayley.Octonion GroupApproximation.Taut.Cayley.Octo.starProjection_cayleyLine GroupApproximation.Taut.Cayley.Octo.isSymmSystem_genMatrix GroupApproximation.Taut.Cayley.Octo.lineProj_genMatrix
+GroupApproximation.Taut.Cayley.Average GroupApproximation.Taut.Cayley.Octo.opMap_lineAverage GroupApproximation.Taut.Cayley.Octo.cayleyLines
+GroupApproximation.Taut.Cayley.OctoLine GroupApproximation.Taut.Cayley.Octo.finrank_cayleyLine GroupApproximation.Taut.Cayley.Octo.mem_cayleyLine GroupApproximation.Taut.Cayley.Octo.exists_mul_mul_ne

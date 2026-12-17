@@ -38,6 +38,18 @@ theorem mul_tsum_le_of_mass {N : ℕ} {a b e K : ℝ} {f : Front → ℝ} (he : 
   rw [h3, ← ENNReal.ofReal_mul he.le] at h
   exact (ENNReal.ofReal_le_ofReal_iff hK).1 h
 
+/-- The difference of two functions of the class `Rising` is summable over all starts. -/
+theorem summable_abs_sub (hC : Converges) {N : ℕ} {a b D D' : ℝ} (hab : |a - b| ≤ 1 / 2)
+    {X Y : Front → ℝ} (hX : Rising D X) (hY : Rising D' Y) :
+    Summable fun h ↦ boxWeight N a b h * |X h - Y h| := by
+  have hw : ∀ h, 0 ≤ boxWeight N a b h := Corner.boxWeight_nonneg N a b
+  refine Summable.of_nonneg_of_le (fun h ↦ mul_nonneg (hw h) (abs_nonneg _)) (fun h ↦ ?_)
+    ((hC N a b _ _ hab hX).add (hC N a b _ _ hab hY))
+  have h3 := abs_sub_le (X h) (isUp h) (Y h)
+  rw [abs_sub_comm (isUp h) (Y h)] at h3
+  rw [← mul_add]
+  exact mul_le_mul_of_nonneg_left h3 (hw h)
+
 /-- **The squeeze start by start**, from its two halves for one interval of time. -/
 theorem startByStart_of (hK : KeepsRising) (hC : Converges) (hA : AdjointRule) (hF : Falls)
     (hL : LowerSqueeze) : StartByStart := by
@@ -103,13 +115,8 @@ theorem startByStart_of (hK : KeepsRising) (hC : Converges) (hA : AdjointRule) (
     Summable.of_norm ((hC N a b _ _ hab (hX.mul hY)).congr fun h ↦ by
       rw [Real.norm_eq_abs, abs_mul, abs_of_nonneg (hw h)])
   have hd : ∀ {X Y : Front → ℝ}, Rising (max D D₁) X → Rising (max D D₁) Y →
-      Summable fun h ↦ boxWeight N a b h * |X h - Y h| := fun {X Y} hX hY ↦ by
-    refine Summable.of_nonneg_of_le (fun h ↦ mul_nonneg (hw h) (abs_nonneg _)) (fun h ↦ ?_)
-      ((hC N a b _ _ hab hX).add (hC N a b _ _ hab hY))
-    have h3 := abs_sub_le (X h) (isUp h) (Y h)
-    rw [abs_sub_comm (isUp h) (Y h)] at h3
-    rw [← mul_add]
-    exact mul_le_mul_of_nonneg_left h3 (hw h)
+      Summable fun h ↦ boxWeight N a b h * |X h - Y h| := fun hX hY ↦
+    summable_abs_sub hC hab hX hY
   have e : (fun h ↦ boxWeight N a b h * (Ψ h - Φ h) ^ 2) = fun h ↦
       boxWeight N a b h * (Ψ h * Ψ h - isUp h) - boxWeight N a b h * (Ψ h * Φ h - isUp h) -
         boxWeight N a b h * (Φ h * Ψ h - isUp h) + boxWeight N a b h * (Φ h * Φ h - isUp h) :=

@@ -88,6 +88,23 @@ theorem norm_quasiRefl (hc : c ≠ 0) (hv : c + star c = hdot v v) (z : V K n) :
     rw [← hdot_self, ← hdot_self, hdot_quasiRefl hc hv]
   exact (pow_left_inj₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).1 (smul_one_injective h)
 
+theorem quasiRefl_neg (z : V K n) : quasiRefl v c (-z) = -quasiRefl v c z := by
+  rw [quasiRefl, quasiRefl, hdot_neg_right, mul_neg, rmul_neg_right, neg_sub, sub_neg_eq_add,
+    neg_add_eq_sub]
+
+/-- For two different columns of the same norm the numbers are as required. -/
+theorem quasiRefl_data {a b : V K n} (h : ‖a‖ = ‖b‖) (hab : a ≠ b) :
+    hdot (a - b) a ≠ 0 ∧ hdot (a - b) a + star (hdot (a - b) a) = hdot (a - b) (a - b) := by
+  have hbb : hdot b b = hdot a a := by rw [hdot_self, hdot_self, h]
+  have hv : hdot (a - b) a + star (hdot (a - b) a) = hdot (a - b) (a - b) := by
+    rw [star_hdot]
+    simp only [hdot_sub_left, hdot_sub_right, hbb]
+    abel
+  refine ⟨fun hc => ?_, hv⟩
+  rw [hc, star_zero, add_zero, hdot_self] at hv
+  have h1 : ‖a - b‖ ^ 2 = 0 := (smul_eq_zero.1 hv.symm).resolve_right one_ne_zero
+  exact hab (sub_eq_zero.1 (norm_eq_zero.1 ((pow_eq_zero_iff two_ne_zero).1 h1)))
+
 /-- The map gives an isometry of hyperbolic space. -/
 theorem exists_isometryEquiv_quasiRefl (hc : c ≠ 0) (hv : c + star c = hdot v v) :
     ∃ g : Hyp K n ≃ᵢ Hyp K n, ∀ z : Hyp K n, (g z : V K n) = quasiRefl v c z := by
@@ -112,17 +129,7 @@ theorem exists_isometryEquiv_of_norm_eq {a b : Hyp K n} (h : ‖(a : V K n)‖ =
     ∃ g : Hyp K n ≃ᵢ Hyp K n, g 0 = 0 ∧ g a = b := by
   rcases eq_or_ne (a : V K n) b with hab | hab
   · exact ⟨1, rfl, Hyp.ext hab⟩
-  have hbb : hdot (b : V K n) b = hdot (a : V K n) a := by rw [hdot_self, hdot_self, h]
-  have hv : hdot ((a : V K n) - b) a + star (hdot ((a : V K n) - b) a) =
-      hdot ((a : V K n) - b) ((a : V K n) - b) := by
-    rw [star_hdot]
-    simp only [hdot_sub_left, hdot_sub_right, hbb]
-    abel
-  have hc : hdot ((a : V K n) - b) a ≠ 0 := by
-    intro hc
-    rw [hc, star_zero, add_zero, hdot_self] at hv
-    have h1 : ‖(a : V K n) - b‖ ^ 2 = 0 := (smul_eq_zero.1 hv.symm).resolve_right one_ne_zero
-    exact hab (sub_eq_zero.1 (norm_eq_zero.1 ((pow_eq_zero_iff two_ne_zero).1 h1)))
+  obtain ⟨hc, hv⟩ := quasiRefl_data h hab
   obtain ⟨g, hg⟩ := exists_isometryEquiv_quasiRefl hc hv
   exact ⟨g, Hyp.ext ((hg 0).trans (quasiRefl_zero _ _)),
     Hyp.ext ((hg a).trans (quasiRefl_apply_left hc))⟩
