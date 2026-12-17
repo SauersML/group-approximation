@@ -222,7 +222,7 @@ theorem wordEntropy_eq_L {P : Type*} [Fintype P] [DecidableEq P] {S : Finset V} 
   rw [NaiveEntropy.L, h4, h5, h6, wordEntropy, sum_sub_distrib, sum_congr rfl h1, h2, sum_const, nsmul_eq_mul]
   ring
 
-/-- One letter. -/
+/-- The entropy of one letter is at most `log |Q|`; here both sides are multiplied by `|E|`. -/
 theorem wordEntropy_single_le [Fintype Q] (u : V) :
     wordEntropy w E (insert u ∅) ≤ (#E : ℝ) * Real.log (Fintype.card Q : ℝ) := by
   have h : ∀ x z, Same w (insert u ∅) x z ↔ w x u = w z u := fun x z =>
@@ -242,7 +242,8 @@ theorem wordEntropy_single_le [Fintype Q] (u : V) :
   rwa [h4, card_univ] at h6
 
 omit [DecidableEq V] in
-/-- If the words are different, the entropy of the whole word is the logarithm of their number. -/
+/-- If the words are different, the entropy of the whole word is `log |E|`.  Since `wordEntropy` is the entropy times
+`|E|`, the formula has `|E| log |E|`. -/
 theorem wordEntropy_univ [Fintype V] (hw : ∀ z ∈ E, ∀ z' ∈ E, w z = w z' → z = z') :
     wordEntropy w E univ = (#E : ℝ) * Real.log (#E : ℝ) := by
   have h : ∀ z ∈ E, Real.log (#E : ℝ) - Real.log (agree w E univ z : ℝ) = Real.log (#E : ℝ) := by

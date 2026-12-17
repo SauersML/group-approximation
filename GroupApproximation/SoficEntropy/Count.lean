@@ -6,8 +6,9 @@ import Mathlib.Topology.MetricSpace.Pseudo.Pi
 # Counting good models
 
 `log_card_le` bounds the number of words `w z : V → Q`, `z ∈ E`, by the patterns that they show along the sets
-`{σ f v : f ∈ F}`, `v ∈ V`.  Here `σ f` are permutations of `V`, and `F` is finite.  If for every word the distribution of
-the patterns over `v ∈ V` is near `m`, then `log |E|` is at most `|V| / |F|` times the entropy of `m`, up to small errors.
+`{σ f v : f ∈ F}`, `v ∈ V`.  Here `σ f` are permutations of `V`, and `F` is finite.  Suppose that any two of the
+permutations `σ f`, `f ∈ F`, agree at few points only.  If for every word the distribution of the patterns over `v ∈ V` is
+near `m`, then `log |E|` is at most `|V| / |F|` times the entropy of `m`, up to small errors.
 
 The proof is Shearer's inequality for the sets `{σ f v : f ∈ F}`.  Every `u ∈ V` lies in `|F|` of these sets, except if
 `(σ f)⁻¹ u = (σ f')⁻¹ u` for two different `f, f' ∈ F`.
@@ -72,7 +73,8 @@ section Count
 variable {G V Q I : Type*} [DecidableEq G] [Fintype V] [DecidableEq V] [Fintype Q] [DecidableEq Q]
 
 omit [DecidableEq G] in
-/-- The points that lie in fewer than `|F|` of the sets `{σ f v : f ∈ F}`. -/
+/-- If for any two different `f, f' ∈ F` the permutations `σ f`, `σ f'` agree on at most the part `b` of `V`, then at most
+`|F|² b |V|` points lie in fewer than `|F|` of the sets `{σ f v : f ∈ F}`, `v ∈ V`. -/
 theorem card_exceptional_le (F : Finset G) (σ : G → Equiv.Perm V) {b : ℝ} (hb0 : 0 ≤ b)
     (hb : ∀ f ∈ F, ∀ f' ∈ F, f ≠ f' → (#{v | σ f v = σ f' v} : ℝ) ≤ b * Fintype.card V) :
     (#{u ∈ (univ : Finset V) | #{v | u ∈ F.image fun f => σ f v} < #F} : ℝ) ≤ (#F : ℝ) ^ 2 * (b * Fintype.card V) := by
@@ -144,7 +146,8 @@ theorem card_mul_log_card_le (F : Finset G) (σ : G → Equiv.Perm V) (w : I →
   exact h1.trans (add_le_add h4 le_rfl)
 
 /-- **The estimate.**  `E` is a set of different words.  For each of them the distribution of the patterns is within `κ` of
-`m`, and all weights within `κ` of `m` have entropy at most `h`. -/
+`m`, and all weights within `κ` of `m` have entropy at most `h`.  For any two different `f, f' ∈ F` the permutations `σ f`
+and `σ f'` agree on at most the part `b` of `V`.  Then `log |E|` is at most `|V| (h / |F| + |F|² b log |Q|)`. -/
 theorem log_card_le [Nonempty V] {F : Finset G} (hF : F.Nonempty) (σ : G → Equiv.Perm V) (w : I → V → Q) {E : Finset I}
     (hE : E.Nonempty) (hw : ∀ z ∈ E, ∀ z' ∈ E, w z = w z' → z = z') {m : (F → Q) → ℝ} {κ h b : ℝ}
     (hκ : ∀ p : (F → Q) → ℝ, (∀ i, |p i - m i| < κ) → L p ≤ h)
