@@ -13,7 +13,7 @@ distinct_from:
 
 **Statement.** `G` is the semidirect product of a normal subgroup `K` and `Q`. `K` is nilpotent of class 2, and contains `x`, `z`, `z_+` and the sign flip `c`. So `G` is weakly sofic if and only if `Q` is weakly sofic.
 
-**Not decided here.** Whether `Q` is weakly sofic. We do not know this.
+**Not decided here.** Whether `Q` is weakly sofic. We do not know this. By `gem-empty-hotel-is-simple` the group `Q` is simple, and it is finitely generated. So by `fg-simple-weakly-sofic-groups-are-finite-field-linear-sofic` the hotel is weakly sofic if and only if `Q` has rank models over finite fields.
 
 **What it excludes.** In the proof for matrices the contradiction is that `c` must be close to `1`. For finite groups with bi-invariant distances the same conclusion, `c` is close to `1` in all models, is false unless the empty hotel already has no models. A proof that `G` is not weakly sofic must work in `Q`, where there is no switch, no check and
 no sign.

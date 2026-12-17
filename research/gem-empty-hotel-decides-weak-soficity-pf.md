@@ -11,12 +11,16 @@ Let `Lambda` be the set of all lamps. A state is a pair `(S, e)` with `S` a fini
 
     [D, J, a, q] (S, e) = ( q(S) + D,  e a (-1)^|q(S) n J| ),
 
-where `+` is the symmetric difference. We write `0` for the empty set. These maps are permutations of the states, and they form a group: the composition of two of them has the permutation `q q'`, and since `|(A + D') n J|` and `|A n J| + |D' n J|` have the same parity, it is again of this form. The map `[D, J, a, q] -> q` is well defined, because `q` is determined by how the map changes the
+where `+` is the symmetric difference. We write `0` for the empty set. These maps are permutations of the states, and they form a group. The composition (first the right one, then the left one) is
+
+    [D, J, a, q] [D', J', a', q'] = [D + q(D'), J + q(J'), a a' (-1)^|q(D') n J|, q q'],
+
+because `|(A + q(D')) n J|` and `|A n J| + |q(D') n J|` have the same parity for every finite set `A`, and `|q'(S) n J'| = |q q'(S) n q(J')|`. Only parities of finite sets occur, so `J` may be infinite. The map `[D, J, a, q] -> q` is well defined, because `q` is determined by how the map changes the
 number and the places of the lit lamps: `[D, J, a, q]` sends `S` and the empty set to sets that differ by `q(S)`. It is a homomorphism `r` to the permutations of `Lambda`.
 
 **All eleven moves are of this form.** The eight generators of `Q` are `[0, 0, 1, q]`. The switch is `x = [{one lamp}, 0, 1, 1]`. The checks `z` and `z_+` are `[0, J, 1, 1]`, with `J` the set of all lamps in `T`, or in the rooms `k >= 0`. So `G` is a group of such maps.
 
-**The kernel.** Let `K` be the kernel of `r` on `G`. It contains `x`, `z`, `z_+`, and `c = [0, 0, -1, 1]`. For two elements with `q = q' = 1`
+**The kernel.** Let `K` be the kernel of `r` on `G`. It contains `x`, `z`, `z_+`, and `c = [0, 0, -1, 1]`. For two elements with `q = q' = 1` this gives
 
     [D, J, a, 1] [D', J', a', 1] = [D + D', J + J', a a' (-1)^|D' n J|, 1].
 
