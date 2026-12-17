@@ -147,5 +147,5 @@ By one of the readers: `x_+` is not needed. Take `(1-B)^(1/2)` as the pattern wi
 ## Attempts
 
 - **One copying map with price below `sqrt(N)`,** as in `one-mirrored-cheap-copy-excludes-matrix-models`, in place of small ratios. *Where it breaks:* `h` must be small against `delta`, and the calm list needs `l^2/N` small against `h`. Repeating `D` lowers the ratio, but the new rooms are rooms in rooms, and for them (rooms) has to be asked again.
-- **Elements of `S` of other orders.** Part 1 uses `(1-g)^2 = 2(1-g)`. For generators of any order the proof can be repaired if `A` has finite abelianization, and `sigma` need not have order two: `gem-cheap-copies-without-finite-order` (not yet read as a whole by a second reader). For infinite abelianization this is open.
+- **Elements of `S` of other orders.** Part 1 uses `(1-g)^2 = 2(1-g)`. For generators of any order the proof can be repaired if `A` has finite abelianization, and `sigma` need not have order two: `gem-cheap-copies-without-finite-order` (the repair was read by a second agent, the page as a whole not yet). For infinite abelianization this is open.
 - **The operator norm without a sign.** The corner where `a^ b^ - b^ a^` is large need not be kept by the other moves.
