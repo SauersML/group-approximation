@@ -8,7 +8,9 @@ title: A finitely generated residually finite group with the same finite quotien
 
 **Statement.** Let `G` be a finitely generated residually finite group and `n >= 0`. If `G` has the same finite quotients as the free group `F_n`, then `G` is isomorphic to `F_n`.
 
-**Status: open** (checked on 2026-12-15). The latest sources found that call it open are Suciu, https://arxiv.org/abs/2609.38675, version 3 of 2 December 2026, and Jaikin-Zapirain, Souza and Zalesskii, https://arxiv.org/abs/2603.16674, 17 March 2026. No proof and no counterexample was found. Without residual finiteness the statement is false: Baumslag's group `<a,b | u^{-1} a u = a^2, u = b^{-1} a b>` has the finite quotients of `Z`.
+**Status: a proof has been announced** (17 December 2026). Dave Goel, *Remeslennikov's (1976) Conjecture Proved*, Zenodo [25317713](https://doi.org/10.5281/zenodo.25317713), newer version [25340785](https://doi.org/10.5281/zenodo.25340785) of the same day, announces a proof of the whole statement. We have read only the abstract and have not checked it. Nothing on this page uses it, and the rest of the page was written before.
+
+Until then we knew the question as open (checked on 2026-12-15). The latest sources found that call it open are Suciu, https://arxiv.org/abs/2609.38675, version 3 of 2 December 2026, and Jaikin-Zapirain, Souza and Zalesskii, https://arxiv.org/abs/2603.16674, 17 March 2026. In that search no proof and no counterexample was found. Without residual finiteness the statement is false: Baumslag's group `<a,b | u^{-1} a u = a^2, u = b^{-1} a b>` has the finite quotients of `Z`.
 
 **Classes in which the answer is yes.**
 - Limit groups, and hyperbolic graphs of free groups with cyclic edge groups: Wilton, https://arxiv.org/abs/1701.02505. Groups with a finite abelian hierarchy over finitely generated residually free groups: Morales, https://arxiv.org/abs/2211.12390, Corollary D.

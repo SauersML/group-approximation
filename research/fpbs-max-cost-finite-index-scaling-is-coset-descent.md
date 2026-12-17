@@ -34,6 +34,11 @@ with uniform measure on the cosets.
      target `fpbs-bernoulli-cycle-tail-compactness`.
    - VS can fail on its own. It mentions only `C^*` of `Gamma` and of its
      finite-index subgroups.
+   - The first announced answer that we know of to whether the scaling can fail is by Dave Goel,
+     *Hyperbolic Groups Break Abert-Nikolov's (2012) Cost Multiplicativity at Every Index*,
+     Zenodo [25185507](https://doi.org/10.5281/zenodo.25185507), December 2026, newer version
+     [25349046](https://doi.org/10.5281/zenodo.25349046). It claims examples for every index from 2 on.
+     For this we have read only the abstract, and we have not checked the proof.
 4. **Rank gradients.** Suppose VS(Gamma) holds and `Gamma` is residually
    finite. Then every Farber chain has
    `RG = C^*(Gamma) - 1 = rho(Gamma)`, where
