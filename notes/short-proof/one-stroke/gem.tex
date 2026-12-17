@@ -1,6 +1,6 @@
 % 17 December 2026: the worst case and the average in one text.
 \documentclass[11pt]{article}
-\usepackage[margin=.92in]{geometry}
+\usepackage[hmargin=.92in,vmargin=.73in,footskip=22pt]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{amsmath,amssymb,amsthm,tikz}
@@ -259,8 +259,8 @@ Call a list $Z$ \emph{fair} if its form is at most $\abs r^2$: it uses no direct
 \node[anchor=base] at (2,-1.36) {The bed is full.};
 \node[anchor=base] at (7.17,1.45) {room $i$ is quiet};
 \node[anchor=base] at (9.85,1.45) {room $0$};
-\node at (9.85,0.16) {\small lamp off};
-\node at (9.85,-1.2) {\small lamp on};
+\node at (9.85,0.16) {\footnotesize lamp off};
+\node at (9.85,-1.19) {\footnotesize lamp on};
 \node[anchor=base] at (13.8,-1.36) {Twice as many, same bed?};
 \node at (11.1,.38) {$\sigma p_i$};
 \end{tikzpicture}
@@ -399,7 +399,7 @@ This is impossible, and Theorem \ref{cheap} is proved: \emph{a list that is its 
 
 \hd{Back to the hotel.} The hotel has the rooms and copies of Theorem \ref{cheap}, for every $n$, with $p_0,\dots,p_n$ and with the same $s_+$, products of at most five elements of $S$. Suppose that $G$ has a signed model, strong or not. By Theorem \ref{cheap}, $A$ becomes commutative in it. So $e$ and $z_0$ commute in the limit, and $z_1=ez_0e^{-1}$ has nearly the same matrix as $z_0$. But $z_1$ does not notice the switch in room $0$. Hence $c=z_0xz_0x$ has nearly the same matrix as $z_1xz_1x=1$. This contradicts $\hat c=-1$. So $G$ has no signed model, and by Lemma \ref{model} this proves Theorem \ref{main}, for both rulers, and Corollary \ref{price}.\qed
 
-\noindent This proof uses little of the hotel. Lemma \ref{model} needs only that $c$ commutes with all of $G$ and has square $1$. So \emph{in every group $G$ with the conditions of Theorem \ref{cheap}, no imitation sees such a $c$, for either ruler, if $c=z_0xz_0x$ with $z_0\in A$ and $x\in G$, both of square $1$, and $x$ commutes with $ez_0e^{-1}$ for some $e\in A$.}
+\medskip\noindent This proof uses little of the hotel. Lemma \ref{model} needs only that $c$ commutes with all of $G$ and has square $1$. So \emph{in every group $G$ with the conditions of Theorem \ref{cheap}, no imitation sees such a $c$, for either ruler, if $c=z_0xz_0x$ with $z_0\in A$ and $x\in G$, both of square $1$, and $x$ commutes with $ez_0e^{-1}$ for some $e\in A$.}
 
 \hd{A group that was there before.} By Theorem \ref{cheap} no imitation of Brin's simple group $2V$ \cite{Brin} for the ruler $\abs\cdot$ sees anything; this is \href{https://github.com/SauersML/group-approximation/blob/main/research/gem-cheap-copies-look-commutative.md}{written out} in the repository of \cite{Sauers}. For large $n$ its relatives $nV$ were known not to be sofic, hyperlinear or MF \cite{SS}, but this does not settle $2V$. Whether $2V$ is sofic was called open in \cite{Salo}, and we found no earlier answer.
 
@@ -407,8 +407,8 @@ This is impossible, and Theorem \ref{cheap} is proved: \emph{a list that is its 
 
 \footnotesize\raggedright
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
-\bibitem{AB} R. C. Alperin and A. J. Berrick, \emph{Linear representations of binate groups}, J. Pure Appl. Algebra \textbf{94} (1994), 17--23.
 \bibitem{ALT} V. Alekseev, J. Liu and A. Thom, \emph{Spectral gap, internality of relative commutants, and non-hyperlinear groups}, arXiv:2609.37761.
+\bibitem{AB} R. C. Alperin and A. J. Berrick, \emph{Linear representations of binate groups}, J. Pure Appl. Algebra \textbf{94} (1994), 17--23.
 \bibitem{AP} G. Arzhantseva and L. P\u{a}unescu, \emph{Linear sofic groups and algebras}, Trans. AMS \textbf{369} (2017), 2285--2310.
 \bibitem{Brin} M. G. Brin, \emph{Higher dimensional Thompson groups}, Geom. Dedicata \textbf{108} (2004), 163--192.
 \bibitem{Brouwer} L. E. J. Brouwer, \emph{\"Uber Abbildung von Mannigfaltigkeiten}, Math. Ann. \textbf{71} (1911), 97--115.
