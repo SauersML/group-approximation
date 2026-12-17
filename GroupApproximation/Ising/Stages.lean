@@ -10,7 +10,8 @@ the number of pairs of neighbours with unequal spins, at least one of them free.
 
 * `evolve_dyn_le`: **comparison**.  The dynamics of two stages, with different free sites, respect
   the order of the configurations on all of `ℤ^d`, if the frozen spins of the lower one at the free
-  sites of the upper one are minus, and conversely.
+  sites of the upper one are minus, and those of the upper one at the free sites of the lower one
+  are plus.
 * `Run`: a sequence of stages, each a warm start for the next and each with a weak Poincaré
   inequality.  From one stage to the next each spin keeps its value: `move`.
 * `Run.follow`: a process that goes through the stages stays close to their equilibria.
