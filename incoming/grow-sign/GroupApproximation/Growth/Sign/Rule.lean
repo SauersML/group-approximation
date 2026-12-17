@@ -28,8 +28,8 @@ theorem flow_gen {f : Ω → ℝ} (hf : R.Tame f) (t : ℝ) : flow R.gen t f = R
 theorem flow_gen_add (c : ℝ) {f : Ω → ℝ} (hf : R.Tame f) (t : ℝ) :
     flow (R.gen + c • (1 : Op Ω)) t f = fun x => Real.exp (c * t) * R.semi t f x := by
   funext x
-  obtain ⟨C, B, -, hB, h⟩ := hf x
-  have h1 := Rings.hasSum_exp_add (Rings.abs_gen_pow_le_nil hB h) (Rings.hasSum_semi hf t x) c
+  obtain ⟨C, B, -, -, h⟩ := hf x
+  have h1 := Rings.hasSum_exp_add (Rings.abs_gen_pow_le_nil h) (Rings.hasSum_semi hf t x) c
   rw [add_comm]
   exact h1.tsum_eq
 

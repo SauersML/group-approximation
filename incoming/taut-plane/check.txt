@@ -1,3 +1,8 @@
-# taut-plane, 2026-12-17T20:30Z: The Cayley hyperbolic plane: motions from the Siegel domain
+# taut-plane, 2026-12-17T20:49Z: The Cayley hyperbolic plane: motions from the Siegel domain
 GroupApproximation.Taut.Plane.Algebra GroupApproximation.Taut.Plane.Comp.mul_conj_mul GroupApproximation.Taut.Plane.Comp.conj_star
 GroupApproximation.Taut.Plane.Siegel GroupApproximation.Taut.Plane.Comp.ker_cay GroupApproximation.Taut.Plane.Comp.ker_tr GroupApproximation.Taut.Plane.Comp.trInv_trInv
+GroupApproximation.Taut.Plane.Motion GroupApproximation.Taut.Plane.Model.busemann_mot GroupApproximation.Taut.Plane.Model.homogeneous
+GroupApproximation.Taut.Plane.Frame GroupApproximation.Taut.Plane.Model.det_sq_mot GroupApproximation.Taut.Plane.Model.det_fr_pos
+GroupApproximation.Taut.Plane.Visual GroupApproximation.Taut.Plane.Model.map_bd_visual
+GroupApproximation.Taut.Plane.Space GroupApproximation.Taut.Plane.Model.space
+GroupApproximation.Taut.Plane.Cayley GroupApproximation.Taut.Plane.cayleyPlane GroupApproximation.Taut.Plane.cayleyPlane_h GroupApproximation.Taut.Plane.cayleyPlane_dist

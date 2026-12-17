@@ -8,7 +8,6 @@ grow-compare 2026-12-17T19:26Z
 cut-and-glue 2026-12-17T19:27Z
 grow-law-corner 2026-12-17T19:35Z
 taut-fixed 2026-12-17T19:37Z
-ising-torus 2026-12-17T19:40Z
 grow-starts 2026-12-17T19:44Z
 grow-analytic 2026-12-17T20:04Z
 grow-corner 2026-12-17T20:04Z
@@ -60,9 +59,12 @@ sset 2026-12-17T20:41Z
 strict-cat 2026-12-17T20:41Z
 grow-frame 2026-12-17T20:41Z
 ising-t2 2026-12-17T20:43Z
+ising-torus 2026-12-17T20:43Z
 lean-join 2026-12-17T20:43Z
 single-imports-b 2026-12-17T20:43Z
 treeable 2026-12-17T20:43Z
 taut-frame 2026-12-17T20:45Z
 grow-main 2026-12-17T20:45Z
 treeable-end 2026-12-17T20:47Z
+treeable-dimension 2026-12-17T20:49Z
+grow-valley 2026-12-17T20:49Z

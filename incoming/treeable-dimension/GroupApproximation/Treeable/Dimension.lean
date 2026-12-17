@@ -1,5 +1,6 @@
 import GroupApproximation.Treeable.DimensionOne
 import GroupApproximation.Treeable.GraphRealization
+import GroupApproximation.Treeable.TreeableNotStrong
 
 /-!
 # The geometric dimension of an action
@@ -12,24 +13,32 @@ D. Gaboriau asks in *Invariants ℓ² de relations d'équivalence et de groupes*
 
 (Do all free actions of a group produce relations of the same geometric dimension?)
 
-`GeometricDimensionDependsOnTheAction` says no: a finitely presented group has a free action of
-dimension `1` and another one, the Bernoulli shift, of larger dimension.
-`geometricDimensionDependsOnTheAction_of` derives it from `TreeableNotStronglyTreeable`.
+The answer is no (`geometricDimensionDependsOnTheAction`): a finitely presented group has a free
+action of dimension `1` and another one, the Bernoulli shift, of larger dimension.  Nothing is
+assumed.  The group is the one of `treeableNotStronglyTreeable`; the lower bound for the cost of
+its shift is due to OpenAI, *A group without fixed price* (2026).
 
 ## How the definition is read
 
 * Definition 2.6 of the paper: a simplicial complex over the relation is a measurable field of
-  simplicial complexes `Σ_x`, on which the relation acts.  By Lemma 2.8 it can be embedded in the
-  universal one, whose vertices over `x` are the pairs `(y, i)` with `y` in the orbit of `x` and
-  `i ∈ ℕ`.  An invariant subcomplex of the universal one is the same for all `x` in one orbit.  So
-  it is a set of finite sets of pairs `(y, i)`, each over one orbit; this is `OrbitComplex`.
-* Definition 2.7: it is contractible, or of dimension at most `n`, if almost all `Σ_x` are.
+  simplicial complexes `Σ_x`, on which the relation acts.  The action on the vertices is discrete
+  (Definition 2.1): some measurable set of vertices meets each of its orbits in exactly one point.
+* By Lemma 2.8 such a complex can be embedded in the universal one, whose vertices over `x` are the
+  pairs `(y, i)` with `y` in the orbit of `x` and `i ∈ ℕ`.  An invariant subcomplex of the universal
+  one is the same for all `x` in one orbit.  So it is a set of finite sets of pairs `(y, i)`, each
+  over one orbit; this is `OrbitComplex`.  The lemma is not proved here.  It is needed to read the
+  bounds from below ("more than `1`", "not `0`") as statements about all complexes over the
+  relation; the bound "at most `1`" does not need it.
+* Definition 2.7: it is contractible, or of dimension `n`, if almost all `Σ_x` are.  Here `n` bounds
+  all simplices.  The least `n` is the same: larger simplices lie over a null set and can be
+  removed.
 * Definition 3.18: the geometric dimension is the least dimension of a contractible one.
 
 ## What is proved
 
 * `geometricDimensionLE_one_iff`: an action of a countable group has dimension at most `1` exactly
-  if it is treeable.  A graph is contractible exactly if it is a tree (`contractibleSpace_iff`).
+  if it is treeable.  The paper states this on page 119.  A graph is contractible exactly if it is a
+  tree (`contractibleSpace_iff`).
 * `finite_of_geometricDimensionLE_zero`: if a free action has dimension `0`, then the group is
   finite.
 -/
@@ -399,7 +408,8 @@ theorem geometricDimensionLE_one_iff : GeometricDimensionLE a 1 ↔ IsTreeable a
 /-! ### Dimension zero -/
 
 /-- In dimension `0` there is one vertex over almost every orbit, so a measurable set meets almost
-every orbit in one point.  Its translates have the same measure and fill the space. -/
+every orbit in one point.  Its translates have the same measure and fill the space, and they are
+disjoint, because the action is free. -/
 theorem finite_of_geometricDimensionLE_zero [IsProbabilityMeasure μ] (hfree : IsFree a)
     (h : GeometricDimensionLE a 0) : Finite Γ := by
   have hfree' : ∀ᵐ x ∂μ, ∀ g, a.act g x = x → g = 1 := hfree
@@ -486,6 +496,10 @@ theorem geometricDimensionDependsOnTheAction_of (h : TreeableNotStronglyTreeable
       hnot (isTreeable_of_geometricDimensionLE_one h2)
     refine lt_of_lt_of_le ?_ h1
     exact_mod_cast Nat.lt_succ_self 1
+
+/-- **The geometric dimension of a free action depends on the action, not only on the group.** -/
+theorem geometricDimensionDependsOnTheAction : GeometricDimensionDependsOnTheAction :=
+  geometricDimensionDependsOnTheAction_of treeableNotStronglyTreeable
 
 end Corollary
 

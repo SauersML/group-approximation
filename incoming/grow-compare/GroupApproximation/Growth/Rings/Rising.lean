@@ -4,7 +4,7 @@ import GroupApproximation.Growth.Rings.BoxAdjoint
 /-!
 # The class `Rising` is kept, with a constant that does not depend on the box
 
-* `Rings.semi_le_exp_mul`: if `gen f ≤ C * f` for a nonnegative `f`, then `semi t f ≤ exp (C * t) *
+* `Rings.semi_le_exp_mul`: if `gen f ≤ C * f`, then `semi t f ≤ exp (C * t) *
   f`.
 * `gen_expHeight_le`: this holds in the box for `f h = exp (± h 0)`, since only boundedly many
   clocks change the height at the site `0`, and each by a bounded amount.
@@ -68,7 +68,7 @@ theorem semi_affine {f : Ω → ℝ} (hf : R.Tame f) (c d t : ℝ) (x : Ω) :
 
 /-- **Growth.**  If `gen f ≤ C * f`, then `f` grows in the mean at most by the factor `exp (C *
 t)`. -/
-theorem semi_le_exp_mul (hR : R.Nonneg) {f : Ω → ℝ} (hf : R.Tame f) (h0 : ∀ x, 0 ≤ f x) {C : ℝ}
+theorem semi_le_exp_mul (hR : R.Nonneg) {f : Ω → ℝ} (hf : R.Tame f) {C : ℝ}
     (hC : 0 ≤ C) (h : ∀ x, R.gen f x ≤ C * f x) {t : ℝ} (ht : 0 ≤ t) (x : Ω) :
     R.semi t f x ≤ Real.exp (C * t) * f x := by
   have hT : 0 ≤ R.total := sum_nonneg fun i _ ↦ hR i
@@ -353,13 +353,11 @@ theorem Rising.mul {D : ℝ} {F G : Front → ℝ} (hF : Rising D F) (hG : Risin
   nonneg h := mul_nonneg (hF.nonneg h) (hG.nonneg h)
   le_one h := mul_le_one₀ (hF.le_one h) (hG.nonneg h) (hG.le_one h)
   low h := by
-    change F h * G h ≤ _
     have h1 := (hF.weaken (le_abs_self D)).low h
     have h2 : F h * G h ≤ F h := mul_le_of_le_one_right (hF.nonneg h) (hG.le_one h)
     have h3 := mul_nonneg (abs_nonneg D) (Real.exp_pos (h 0)).le
     linarith
   high h := by
-    change 1 - F h * G h ≤ _
     have h1 := (hF.weaken (le_abs_self D)).high h
     have h2 := (hG.weaken (le_abs_self D)).high h
     have h3 : F h * (1 - G h) ≤ 1 - G h :=
@@ -378,7 +376,7 @@ theorem Rising.semi {N m : ℕ} {a b p q k r D t : ℝ} {G : Front → ℝ} (hG 
   have hr : 0 ≤ r := hp.trans hpr
   have grow : ∀ {s : ℤ}, s = 1 ∨ s = -1 → ∀ h, (boxRule N m a b p q k).semi t (expHeight s) h ≤
       Real.exp ((6 + m) * r * Real.exp (2 * m + 2) * t) * expHeight s h := fun hs h ↦
-    Rings.semi_le_exp_mul hR (tame_expHeight hs) (fun g ↦ (expHeight_pos _ g).le) (by positivity)
+    Rings.semi_le_exp_mul hR (tame_expHeight hs) (by positivity)
       (gen_expHeight_le hp hpr hq hqr hk hkr hs) ht h
   have e1 : ∀ h, expHeight 1 h = Real.exp (h 0) := fun h ↦ by rw [expHeight, one_mul]
   have e2 : ∀ h, expHeight (-1) h = Real.exp (-h 0) := fun h ↦ by
@@ -388,7 +386,6 @@ theorem Rising.semi {N m : ℕ} {a b p q k r D t : ℝ} {G : Front → ℝ} (hG 
     fun h ↦ (Rings.semi_mem hR ht (fun g ↦ ⟨hG.nonneg g, hG.le_one g⟩) h).2, fun h ↦ ?_, fun h ↦ ?_⟩
   · have h1 := Rings.semi_le_semi hR ht hT ((tame_expHeight (s := 1) (Or.inl rfl)).affine 0 |D|)
       (fun g ↦ by
-        change G g ≤ 0 + |D| * expHeight 1 g
         rw [e1, zero_add]
         exact hD.low g) h
     rw [Rings.semi_affine (tame_expHeight (s := 1) (Or.inl rfl)), zero_add] at h1
@@ -397,7 +394,6 @@ theorem Rising.semi {N m : ℕ} {a b p q k r D t : ℝ} {G : Front → ℝ} (hG 
     linarith
   · have h1 := Rings.semi_le_semi hR ht
       ((tame_expHeight (s := -1) (Or.inr rfl)).affine 1 (-|D|)) hT (fun g ↦ by
-        change 1 + -|D| * expHeight (-1) g ≤ G g
         have h3 := hD.high g
         rw [e2]
         linarith) h

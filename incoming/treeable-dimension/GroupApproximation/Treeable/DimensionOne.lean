@@ -320,6 +320,7 @@ theorem measurable_adj_spot (hA : MeasurableSet {q : (X × ℕ) × (X × ℕ) | 
 
 variable [StandardBorelSpace X]
 
+omit [StandardBorelSpace X] in
 theorem measurable_hang (hP : Measurable P) : Measurable (hang a e P) :=
   measurable_select (fun k => hP.comp (measurable_spot k)) measurable_spot
     (measurable_id.prodMk measurable_const)

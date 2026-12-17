@@ -31,6 +31,7 @@ variable {V P Y Z : Type*}
 
 /-- The weak topology on a set of points with coordinates `c` and finite supports `S`: a set is open
 if for every finite `s` its trace on the points with support in `s` is open there. -/
+@[reducible]
 def weakTopology (c : P → V → ℝ) (S : P → Finset V) : TopologicalSpace P :=
   ⨆ s : Finset V, TopologicalSpace.coinduced (Subtype.val : {v : P // S v ⊆ s} → P)
     (TopologicalSpace.induced (fun (v : {v : P // S v ⊆ s}) (p : V) => c v.1 p) inferInstance)
@@ -126,27 +127,27 @@ theorem continuous_of_coord {Z : Type*} [TopologicalSpace Z] {u : Z → Realizat
 /-- A map from the realization is continuous if on each closed simplex it is a continuous function
 of one coordinate.  This is all that is needed for graphs. -/
 theorem continuous_of_cells {Y : Type*} [TopologicalSpace Y] {f : Realization F → Y}
-    (h : ∀ σ ∈ F, ∃ (q : V) (ψ : ℝ → Y), Continuous ψ ∧
-      ∀ v : Realization F, v.coord.support ⊆ σ → f v = ψ (v.coord q)) : Continuous f := by
+    (h : ∀ ρ ∈ F, ∃ (q : V) (ψ : ℝ → Y), Continuous ψ ∧
+      ∀ v : Realization F, v.coord.support ⊆ ρ → f v = ψ (v.coord q)) : Continuous f := by
   classical
   refine continuous_from_weak fun s _ hc => ?_
-  have h1 : ∀ σ : Finset V,
-      IsClosed {z : {v : Realization F // v.coord.support ⊆ s} | z.1.coord.support ⊆ σ} := by
-    intro σ
-    have h2 : {z : {v : Realization F // v.coord.support ⊆ s} | z.1.coord.support ⊆ σ}
-        = ⋂ p : {p : V // p ∉ σ}, {z | z.1.coord p.1 = 0} := by
+  have h1 : ∀ ρ : Finset V,
+      IsClosed {z : {v : Realization F // v.coord.support ⊆ s} | z.1.coord.support ⊆ ρ} := by
+    intro ρ
+    have h2 : {z : {v : Realization F // v.coord.support ⊆ s} | z.1.coord.support ⊆ ρ}
+        = ⋂ p : {p : V // p ∉ ρ}, {z | z.1.coord p.1 = 0} := by
       ext z
       simp only [Set.mem_setOf_eq, Set.mem_iInter]
       exact ⟨fun h3 p => by_contra fun h4 => p.2 (h3 (Finsupp.mem_support_iff.2 h4)),
         fun h3 p hp => by_contra fun h4 => Finsupp.mem_support_iff.1 hp (h3 ⟨p, h4⟩)⟩
     rw [h2]
     exact isClosed_iInter fun p => isClosed_eq (hc p.1) continuous_const
-  refine (locallyFinite_of_finite fun σ : {σ : Finset V // σ ∈ s.powerset.filter (· ∈ F)} =>
-    {z : {v : Realization F // v.coord.support ⊆ s} | z.1.coord.support ⊆ σ.1}).continuous
-      ?_ (fun σ => h1 σ.1) fun σ => ?_
+  refine (locallyFinite_of_finite fun ρ : {ρ : Finset V // ρ ∈ s.powerset.filter (· ∈ F)} =>
+    {z : {v : Realization F // v.coord.support ⊆ s} | z.1.coord.support ⊆ ρ.1}).continuous
+      ?_ (fun ρ => h1 ρ.1) fun ρ => ?_
   · exact Set.eq_univ_of_forall fun z => Set.mem_iUnion.2 ⟨⟨z.1.coord.support, Finset.mem_filter.2
       ⟨Finset.mem_powerset.2 z.2, z.1.support_mem⟩⟩, Finset.Subset.refl z.1.coord.support⟩
-  · obtain ⟨q, ψ, h2, h3⟩ := h σ.1 (Finset.mem_filter.1 σ.2).2
+  · obtain ⟨q, ψ, h2, h3⟩ := h ρ.1 (Finset.mem_filter.1 ρ.2).2
     exact (h2.comp (hc q)).continuousOn.congr fun z hz => h3 z.1 hz
 
 /-! ### Points on edges -/
@@ -173,17 +174,17 @@ noncomputable def edge (F : Set (Finset V)) [Nonempty (Realization F)] (a b : V)
   then h.choose else Classical.arbitrary _
 
 theorem coord_edge [Nonempty (Realization F)] (hF : IsComplex F) {a b : V}
-    (hab : ∃ σ ∈ F, a ∈ σ ∧ b ∈ σ) (s : ℝ) :
+    (hab : ∃ ρ ∈ F, a ∈ ρ ∧ b ∈ ρ) (s : ℝ) :
     (edge F a b s).coord = Finsupp.single a (1 - clamp s) + Finsupp.single b (clamp s) := by
   classical
-  obtain ⟨σ, hσ, ha, hb⟩ := hab
+  obtain ⟨ρ, hρ, ha, hb⟩ := hab
   have h1 : ((Finsupp.single a (1 - clamp s) + Finsupp.single b (clamp s) : V →₀ ℝ).sum
       fun _ r => r) = 1 := by
     rw [Finsupp.sum_add_index' (fun _ => rfl) fun _ _ _ => rfl, Finsupp.sum_single_index rfl,
       Finsupp.sum_single_index rfl, sub_add_cancel]
   have h2 : ∃ v : Realization F,
       v.coord = Finsupp.single a (1 - clamp s) + Finsupp.single b (clamp s) := by
-    refine ⟨⟨_, fun p => ?_, h1, hF.mem_of_subset σ hσ _ (fun p hp => ?_) ?_⟩, rfl⟩
+    refine ⟨⟨_, fun p => ?_, h1, hF.mem_of_subset ρ hρ _ (fun p hp => ?_) ?_⟩, rfl⟩
     · rw [Finsupp.add_apply, Finsupp.single_apply, Finsupp.single_apply]
       refine add_nonneg ?_ ?_
       · split_ifs
@@ -208,12 +209,12 @@ theorem coord_edge [Nonempty (Realization F)] (hF : IsComplex F) {a b : V}
   exact h2.choose_spec
 
 theorem coord_edge_apply [DecidableEq V] [Nonempty (Realization F)] (hF : IsComplex F) {a b : V}
-    (hab : ∃ σ ∈ F, a ∈ σ ∧ b ∈ σ) (s : ℝ) (p : V) : (edge F a b s).coord p =
+    (hab : ∃ ρ ∈ F, a ∈ ρ ∧ b ∈ ρ) (s : ℝ) (p : V) : (edge F a b s).coord p =
       (if a = p then 1 - clamp s else 0) + if b = p then clamp s else 0 := by
   rw [coord_edge hF hab, Finsupp.add_apply, Finsupp.single_apply, Finsupp.single_apply]
 
 theorem mem_support_edge [Nonempty (Realization F)] (hF : IsComplex F) {a b : V}
-    (hab : ∃ σ ∈ F, a ∈ σ ∧ b ∈ σ) {s : ℝ} {p : V}
+    (hab : ∃ ρ ∈ F, a ∈ ρ ∧ b ∈ ρ) {s : ℝ} {p : V}
     (hp : p ∈ (edge F a b s).coord.support) : p = a ∨ p = b := by
   classical
   rw [Finsupp.mem_support_iff, coord_edge_apply hF hab] at hp
@@ -225,7 +226,7 @@ theorem mem_support_edge [Nonempty (Realization F)] (hF : IsComplex F) {a b : V}
       exact (hp rfl).elim
 
 theorem continuous_edge [Nonempty (Realization F)] (hF : IsComplex F) {a b : V}
-    (hab : ∃ σ ∈ F, a ∈ σ ∧ b ∈ σ) :
+    (hab : ∃ ρ ∈ F, a ∈ ρ ∧ b ∈ ρ) :
     Continuous (edge F a b) := by
   classical
   refine continuous_of_coord {a, b} (fun s p hp => ?_) fun p => ?_
@@ -240,7 +241,7 @@ theorem continuous_edge [Nonempty (Realization F)] (hF : IsComplex F) {a b : V}
 
 /-- A point supported on `a` and `b` is the point of the edge with these coordinates. -/
 theorem eq_edge [Nonempty (Realization F)] (hF : IsComplex F) {a b : V}
-    (hab : ∃ σ ∈ F, a ∈ σ ∧ b ∈ σ) {v : Realization F} {s : ℝ}
+    (hab : ∃ ρ ∈ F, a ∈ ρ ∧ b ∈ ρ) {v : Realization F} {s : ℝ}
     (h : ∀ x ∈ v.coord.support, x = a ∨ x = b) (hs : clamp s = 1 - v.coord a)
     (hv : a = b → v.coord a = 1) : edge F a b s = v := by
   classical
@@ -268,18 +269,18 @@ noncomputable def vert (F : Set (Finset V)) [Nonempty (Realization F)] (a : V) :
   edge F a a 0
 
 theorem eq_vert [Nonempty (Realization F)] (hF : IsComplex F) {a : V}
-    (ha : ∃ σ ∈ F, a ∈ σ) {v : Realization F}
+    (ha : ∃ ρ ∈ F, a ∈ ρ) {v : Realization F}
     (h : ∀ x ∈ v.coord.support, x = a) : vert F a = v :=
   eq_edge hF (ha.imp fun _ h1 => ⟨h1.1, h1.2, h1.2⟩) (fun x hx => Or.inl (h x hx))
     (by rw [coord_eq_one h, clamp_of_mem le_rfl zero_le_one, sub_self]) fun _ => coord_eq_one h
 
 theorem mem_support_vert [Nonempty (Realization F)] (hF : IsComplex F) {a : V}
-    (ha : ∃ σ ∈ F, a ∈ σ) {p : V}
+    (ha : ∃ ρ ∈ F, a ∈ ρ) {p : V}
     (hp : p ∈ (vert F a).coord.support) : p = a :=
   (mem_support_edge hF (ha.imp fun _ h1 => ⟨h1.1, h1.2, h1.2⟩) hp).elim id id
 
 theorem edge_zero [Nonempty (Realization F)] (hF : IsComplex F) {a b : V}
-    (hab : ∃ σ ∈ F, a ∈ σ ∧ b ∈ σ) :
+    (hab : ∃ ρ ∈ F, a ∈ ρ ∧ b ∈ ρ) :
     edge F a b 0 = vert F a := by
   classical
   refine (eq_vert hF (hab.imp fun _ h => ⟨h.1, h.2.1⟩) fun x hx => ?_).symm
@@ -289,7 +290,7 @@ theorem edge_zero [Nonempty (Realization F)] (hF : IsComplex F) {a b : V}
   exact hx (if_neg fun h2 => h1 h2.symm)
 
 theorem edge_one [Nonempty (Realization F)] (hF : IsComplex F) {a b : V}
-    (hab : ∃ σ ∈ F, a ∈ σ ∧ b ∈ σ) :
+    (hab : ∃ ρ ∈ F, a ∈ ρ ∧ b ∈ ρ) :
     edge F a b 1 = vert F b := by
   classical
   refine (eq_vert hF (hab.imp fun _ h => ⟨h.1, h.2.2⟩) fun x hx => ?_).symm
@@ -300,8 +301,8 @@ theorem edge_one [Nonempty (Realization F)] (hF : IsComplex F) {a b : V}
 
 /-! ### A contractible graph is a tree -/
 
-theorem mem_of_mem_pair {σ : Finset V} (h2 : σ.card ≤ 2) {a b x : V} (ha : a ∈ σ) (hb : b ∈ σ)
-    (hab : a ≠ b) (hx : x ∈ σ) : x = a ∨ x = b := by
+theorem mem_of_mem_pair {ρ : Finset V} (h2 : ρ.card ≤ 2) {a b x : V} (ha : a ∈ ρ) (hb : b ∈ ρ)
+    (hab : a ≠ b) (hx : x ∈ ρ) : x = a ∨ x = b := by
   by_contra h
   rw [not_or] at h
   exact absurd (Finset.two_lt_card.2 ⟨a, ha, b, hb, x, hx, hab, fun h1 => h.1 h1.symm,
@@ -323,7 +324,7 @@ theorem apply_eq_of_contractible {P : Type*} [TopologicalSpace P] [ContractibleS
 
 /-- The graph of a contractible complex is connected. -/
 theorem reachable_of_contractible [ContractibleSpace (Realization F)] (hF : IsComplex F) {a b : V}
-    (ha : ∃ σ ∈ F, a ∈ σ) (hb : ∃ σ ∈ F, b ∈ σ) : (skeleton F).Reachable a b := by
+    (ha : ∃ ρ ∈ F, a ∈ ρ) (hb : ∃ ρ ∈ F, b ∈ ρ) : (skeleton F).Reachable a b := by
   classical
   obtain ⟨v₀, -⟩ := id_nullhomotopic (Realization F)
   haveI : Nonempty (Realization F) := ⟨v₀⟩
@@ -334,8 +335,8 @@ theorem reachable_of_contractible [ContractibleSpace (Realization F)] (hF : IsCo
   have hf' : ∀ v, (¬∃ p ∈ v.coord.support, (skeleton F).Reachable a p) → f v = false :=
     fun v h => decide_eq_false h
   have h1 : Continuous f := by
-    refine continuous_of_cells fun σ hσ => ?_
-    by_cases h : ∃ p ∈ σ, (skeleton F).Reachable a p
+    refine continuous_of_cells fun ρ hρ => ?_
+    by_cases h : ∃ p ∈ ρ, (skeleton F).Reachable a p
     · refine ⟨a, fun _ => true, continuous_const, fun v hv => (hf v).2 ?_⟩
       obtain ⟨p, hp, h2⟩ := h
       obtain ⟨q, hq⟩ := hF.nonempty_of_mem _ v.support_mem
@@ -343,11 +344,11 @@ theorem reachable_of_contractible [ContractibleSpace (Realization F)] (hF : IsCo
       by_cases h3 : p = q
       · rw [← h3]
         exact h2
-      · exact h2.trans (Adj.reachable (skeleton_adj.2 ⟨h3, σ, hσ, hp, hv hq⟩))
+      · exact h2.trans (Adj.reachable (skeleton_adj.2 ⟨h3, ρ, hρ, hp, hv hq⟩))
     · refine ⟨a, fun _ => false, continuous_const, fun v hv => hf' v fun h2 => h ?_⟩
       obtain ⟨p, hp, h3⟩ := h2
       exact ⟨p, hv hp, h3⟩
-  have h2 : ∀ c, (∃ σ ∈ F, c ∈ σ) → (f (vert F c) = true ↔ (skeleton F).Reachable a c) := by
+  have h2 : ∀ c, (∃ ρ ∈ F, c ∈ ρ) → (f (vert F c) = true ↔ (skeleton F).Reachable a c) := by
     intro c hc
     refine (hf _).trans ⟨?_, fun h => ?_⟩
     · rintro ⟨p, hp, h3⟩
@@ -372,7 +373,7 @@ theorem exists_circle_lift {P : Type*} [TopologicalSpace P] [ContractibleSpace P
 
 /-- The graph of a contractible complex has no cycles. -/
 theorem isAcyclic_of_contractible [ContractibleSpace (Realization F)] (hF : IsComplex F)
-    (hcard : ∀ σ ∈ F, σ.card ≤ 2) : (skeleton F).IsAcyclic := by
+    (hcard : ∀ ρ ∈ F, ρ.card ≤ 2) : (skeleton F).IsAcyclic := by
   classical
   obtain ⟨v₀, -⟩ := id_nullhomotopic (Realization F)
   haveI : Nonempty (Realization F) := ⟨v₀⟩
@@ -388,14 +389,14 @@ theorem isAcyclic_of_contractible [ContractibleSpace (Realization F)] (hF : IsCo
       f v = Circle.exp (2 * Real.pi * v.coord q) := fun v h => if_pos h
   have f_neg : ∀ v : Realization F, ¬(p ∈ v.coord.support ∧ q ∈ v.coord.support) → f v = 1 :=
     fun v h => if_neg h
-  have hf : ∀ σ ∈ F, p ∈ σ → q ∈ σ → ∀ v : Realization F, v.coord.support ⊆ σ →
+  have hf : ∀ ρ ∈ F, p ∈ ρ → q ∈ ρ → ∀ v : Realization F, v.coord.support ⊆ ρ →
       f v = Circle.exp (2 * Real.pi * v.coord q) := by
-    intro σ hσ hp hq v hv
+    intro ρ hρ hp hq v hv
     by_cases h1 : q ∈ v.coord.support
     · by_cases h2 : p ∈ v.coord.support
       · exact f_pos v ⟨h2, h1⟩
       · have h3 : v.coord q = 1 := coord_eq_one fun x hx => by
-          rcases mem_of_mem_pair (hcard σ hσ) hp hq hne (hv hx) with h4 | h4
+          rcases mem_of_mem_pair (hcard ρ hρ) hp hq hne (hv hx) with h4 | h4
           · rw [h4] at hx
             exact (h2 hx).elim
           · exact h4
@@ -404,15 +405,15 @@ theorem isAcyclic_of_contractible [ContractibleSpace (Realization F)] (hF : IsCo
     · rw [Finsupp.notMem_support_iff.1 h1, mul_zero, Circle.exp_zero]
       exact f_neg v fun h4 => h1 h4.2
   have hc : Continuous f := by
-    refine continuous_of_cells fun σ hσ => ?_
-    by_cases h1 : p ∈ σ ∧ q ∈ σ
+    refine continuous_of_cells fun ρ hρ => ?_
+    by_cases h1 : p ∈ ρ ∧ q ∈ ρ
     · exact ⟨q, fun y => Circle.exp (2 * Real.pi * y),
-        Circle.exp.continuous.comp (continuous_const.mul continuous_id), hf σ hσ h1.1 h1.2⟩
+        Circle.exp.continuous.comp (continuous_const.mul continuous_id), hf ρ hρ h1.1 h1.2⟩
     · exact ⟨q, fun _ => 1, continuous_const,
         fun v hv => f_neg v fun h2 => h1 ⟨hv h2.1, hv h2.2⟩⟩
   obtain ⟨G, hG'⟩ := exists_circle_lift ⟨f, hc⟩
   have hG : ∀ v, Circle.exp (G v) = f v := hG'
-  have hGe : ∀ a b, (∃ σ ∈ F, a ∈ σ ∧ b ∈ σ) → Continuous fun t : I => G (edge F a b t) :=
+  have hGe : ∀ a b, (∃ ρ ∈ F, a ∈ ρ ∧ b ∈ ρ) → Continuous fun t : I => G (edge F a b t) :=
     fun a b hab => G.continuous.comp ((continuous_edge hF hab).comp continuous_subtype_val)
   -- along the other edges the lift is constant
   have h1 : ∀ a b, ((skeleton F).deleteEdges {s(p, q)}).Adj a b → G (vert F a) = G (vert F b) := by
@@ -442,15 +443,15 @@ theorem isAcyclic_of_contractible [ContractibleSpace (Realization F)] (hF : IsCo
   -- along the edge from `p` to `q` it grows by `2π`
   have h2 : ∀ t : I, f (edge F p q t) = Circle.exp (2 * Real.pi * t) := by
     intro t
-    obtain ⟨σ, hσ, hp, hq⟩ := hpq
-    have h3 : (edge F p q (t : ℝ)).coord.support ⊆ σ := by
+    obtain ⟨ρ, hρ, hp, hq⟩ := hpq
+    have h3 : (edge F p q (t : ℝ)).coord.support ⊆ ρ := by
       intro x hx
-      rcases mem_support_edge hF ⟨σ, hσ, hp, hq⟩ hx with h4 | h4
+      rcases mem_support_edge hF ⟨ρ, hρ, hp, hq⟩ hx with h4 | h4
       · rw [h4]
         exact hp
       · rw [h4]
         exact hq
-    rw [hf σ hσ hp hq _ h3, coord_edge_apply hF ⟨σ, hσ, hp, hq⟩, if_neg hne, if_pos rfl, zero_add,
+    rw [hf ρ hρ hp hq _ h3, coord_edge_apply hF ⟨ρ, hρ, hp, hq⟩, if_neg hne, if_pos rfl, zero_add,
       clamp_of_mem t.2.1 t.2.2]
   have h3 : (fun t : I => G (edge F p q t)) =
       fun t : I => G (edge F p q 0) + 2 * Real.pi * (t : ℝ) := by
@@ -475,11 +476,11 @@ theorem isAcyclic_of_contractible [ContractibleSpace (Realization F)] (hF : IsCo
 /-- A root `r`, for each vertex its parent, which is closer to the root, and the distances to the
 root.  Every simplex consists of a vertex and possibly its parent. -/
 structure IsRooted (F : Set (Finset V)) (r : V) (par : V → V) (d : V → ℕ) : Prop where
-  root : ∃ σ ∈ F, r ∈ σ
+  root : ∃ ρ ∈ F, r ∈ ρ
   depth_root : d r = 0
   par_root : par r = r
-  step : ∀ a, (∃ σ ∈ F, a ∈ σ) → a ≠ r → (∃ σ ∈ F, a ∈ σ ∧ par a ∈ σ) ∧ d (par a) + 1 = d a
-  top : ∀ σ ∈ F, ∃ p ∈ σ, ∀ q ∈ σ, q = p ∨ q = par p
+  step : ∀ a, (∃ ρ ∈ F, a ∈ ρ) → a ≠ r → (∃ ρ ∈ F, a ∈ ρ ∧ par a ∈ ρ) ∧ d (par a) + 1 = d a
+  top : ∀ ρ ∈ F, ∃ p ∈ ρ, ∀ q ∈ ρ, q = p ∨ q = par p
 
 /-- The point at distance `y` from the root on the way from the root to the vertex `p` at distance
 `n`.  For larger `y` it is `p`. -/
@@ -499,7 +500,7 @@ theorem way_of_lt [Nonempty (Realization F)] {n : ℕ} {p : V} {y : ℝ} (h : (n
     way F par (n + 1) p y = edge F p (par p) (n + 1 - y) := if_neg (not_le.2 h)
 
 theorem way_spec [Nonempty (Realization F)] (hF : IsComplex F) (h : IsRooted F r par d) :
-    ∀ (n : ℕ) (p : V), (∃ σ ∈ F, p ∈ σ) → d p = n →
+    ∀ (n : ℕ) (p : V), (∃ ρ ∈ F, p ∈ ρ) → d p = n →
       way F par n p n = vert F p ∧ way F par n p 0 = vert F r ∧ Continuous (way F par n p) := by
   intro n
   induction n with
@@ -546,31 +547,31 @@ theorem way_spec [Nonempty (Realization F)] (hF : IsComplex F) (h : IsRooted F r
 theorem contractibleSpace_of_isRooted [Nonempty (Realization F)] (hF : IsComplex F)
     (h : IsRooted F r par d) : ContractibleSpace (Realization F) := by
   classical
-  have hW : ∀ p, (∃ σ ∈ F, p ∈ σ) → Continuous fun z : ℝ × I =>
+  have hW : ∀ p, (∃ ρ ∈ F, p ∈ ρ) → Continuous fun z : ℝ × I =>
       way F par (d p) p ((1 - (z.2 : ℝ)) * (d p - 1 + z.1)) := fun p hp =>
     (way_spec hF h (d p) p hp rfl).2.2.comp ((continuous_const.sub
       (continuous_subtype_val.comp continuous_snd)).mul (continuous_const.add continuous_fst))
-  let ψ : (p : V) → (∃ σ ∈ F, p ∈ σ) → C(ℝ, C(I, Realization F)) := fun p hp =>
+  let ψ : (p : V) → (∃ ρ ∈ F, p ∈ ρ) → C(ℝ, C(I, Realization F)) := fun p hp =>
     ContinuousMap.curry ⟨_, hW p hp⟩
   have hψ : ∀ p hp y τ, ψ p hp y τ = way F par (d p) p ((1 - (τ : ℝ)) * (d p - 1 + y)) :=
     fun _ _ _ _ => rfl
   choose t ht ht' using fun v : Realization F => h.top _ v.support_mem
-  have hv : ∀ v, ∃ σ ∈ F, t v ∈ σ := fun v => ⟨_, v.support_mem, ht v⟩
+  have hv : ∀ v, ∃ ρ ∈ F, t v ∈ ρ := fun v => ⟨_, v.support_mem, ht v⟩
   let H : Realization F → C(I, Realization F) := fun v => ψ (t v) (hv v) (v.coord (t v))
   have hH : ∀ v τ, H v τ =
       way F par (d (t v)) (t v) ((1 - (τ : ℝ)) * (d (t v) - 1 + v.coord (t v))) := fun _ _ => rfl
   have hc : Continuous H := by
-    refine continuous_of_cells fun σ hσ => ?_
-    obtain ⟨p, hp, hp'⟩ := h.top σ hσ
-    refine ⟨p, ⇑(ψ p ⟨σ, hσ, hp⟩), (ψ p ⟨σ, hσ, hp⟩).continuous, fun v hvσ =>
+    refine continuous_of_cells fun ρ hρ => ?_
+    obtain ⟨p, hp, hp'⟩ := h.top ρ hρ
+    refine ⟨p, ⇑(ψ p ⟨ρ, hρ, hp⟩), (ψ p ⟨ρ, hρ, hp⟩).continuous, fun v hvρ =>
       ContinuousMap.ext fun τ => ?_⟩
     rw [hH, hψ]
-    rcases hp' (t v) (hvσ (ht v)) with h1 | h1
+    rcases hp' (t v) (hvρ (ht v)) with h1 | h1
     · rw [h1]
     by_cases hpr : p = r
     · rw [h1, hpr, h.par_root]
     -- now `v` is the vertex `par p`
-    obtain ⟨h2, h3⟩ := h.step p ⟨σ, hσ, hp⟩ hpr
+    obtain ⟨h2, h3⟩ := h.step p ⟨ρ, hρ, hp⟩ hpr
     have h4 : p ∉ v.coord.support := by
       intro h5
       rcases ht' v p h5 with h6 | h6
@@ -584,7 +585,7 @@ theorem contractibleSpace_of_isRooted [Nonempty (Realization F)] (hF : IsComplex
           rw [← h6] at h8
           omega
     have h5 : v.coord (t v) = 1 := coord_eq_one fun x hx => by
-      rcases hp' x (hvσ hx) with h6 | h6
+      rcases hp' x (hvρ hx) with h6 | h6
       · rw [h6] at hx
         exact (h4 hx).elim
       · exact h6.trans h1.symm
@@ -642,10 +643,10 @@ end Slide
 
 /-- If the root is on the side of `a`, then `a` is the parent of `b`. -/
 theorem par_eq_of_isCut {r : V} {par : V → V} {d : V → ℕ}
-    (hstep : ∀ c, (∃ σ ∈ F, c ∈ σ) → c ≠ r → (skeleton F).Adj c (par c) ∧ d (par c) + 1 = d c)
-    {a b : V} {S : Set V} (hS : IsCut (skeleton F) a b S) (hr : r ∈ S) (hb : ∃ σ ∈ F, b ∈ σ) :
+    (hstep : ∀ c, (∃ ρ ∈ F, c ∈ ρ) → c ≠ r → (skeleton F).Adj c (par c) ∧ d (par c) + 1 = d c)
+    {a b : V} {S : Set V} (hS : IsCut (skeleton F) a b S) (hr : r ∈ S) (hb : ∃ ρ ∈ F, b ∈ ρ) :
     par b = a := by
-  have h1 : ∀ (n : ℕ) (c : V), d c = n → (∃ σ ∈ F, c ∈ σ) → c ∉ S → par b = a := by
+  have h1 : ∀ (n : ℕ) (c : V), d c = n → (∃ ρ ∈ F, c ∈ ρ) → c ∉ S → par b = a := by
     intro n
     induction n with
     | zero =>
@@ -663,14 +664,14 @@ theorem par_eq_of_isCut {r : V} {par : V → V} {d : V → ℕ}
   exact h1 _ b rfl hb hS.right
 
 /-- A tree has a root and parents. -/
-theorem exists_isRooted (hF : IsComplex F) (hcard : ∀ σ ∈ F, σ.card ≤ 2) {r : V}
-    (hr : ∃ σ ∈ F, r ∈ σ) (hconn : ∀ a, (∃ σ ∈ F, a ∈ σ) → (skeleton F).Reachable a r)
+theorem exists_isRooted (hF : IsComplex F) (hcard : ∀ ρ ∈ F, ρ.card ≤ 2) {r : V}
+    (hr : ∃ ρ ∈ F, r ∈ ρ) (hconn : ∀ a, (∃ ρ ∈ F, a ∈ ρ) → (skeleton F).Reachable a r)
     (hac : (skeleton F).IsAcyclic) : ∃ (par : V → V) (d : V → ℕ), IsRooted F r par d := by
   classical
-  have h1 : ∀ a, ∃ b, (a = r → b = r) ∧ ((∃ σ ∈ F, a ∈ σ) → a ≠ r →
+  have h1 : ∀ a, ∃ b, (a = r → b = r) ∧ ((∃ ρ ∈ F, a ∈ ρ) → a ≠ r →
       (skeleton F).Adj a b ∧ (skeleton F).dist b r + 1 = (skeleton F).dist a r) := by
     intro a
-    by_cases h2 : (∃ σ ∈ F, a ∈ σ) ∧ a ≠ r
+    by_cases h2 : (∃ ρ ∈ F, a ∈ ρ) ∧ a ≠ r
     · obtain ⟨p, hp⟩ := (hconn a h2.1).exists_walk_length_eq_dist
       cases p with
       | nil => exact (h2.2 rfl).elim
@@ -685,19 +686,19 @@ theorem exists_isRooted (hF : IsComplex F) (hcard : ∀ σ ∈ F, σ.card ≤ 2)
     · exact ⟨r, fun _ => rfl, fun h3 h4 => (h2 ⟨h3, h4⟩).elim⟩
   choose par hpar hstep using h1
   refine ⟨par, fun a => (skeleton F).dist a r, hr, SimpleGraph.dist_self, hpar r rfl,
-    fun a ha har => ⟨(skeleton_adj.1 (hstep a ha har).1).2, (hstep a ha har).2⟩, fun σ hσ => ?_⟩
-  obtain ⟨a, ha⟩ := hF.nonempty_of_mem σ hσ
-  by_cases h2 : ∃ b ∈ σ, b ≠ a
+    fun a ha har => ⟨(skeleton_adj.1 (hstep a ha har).1).2, (hstep a ha har).2⟩, fun ρ hρ => ?_⟩
+  obtain ⟨a, ha⟩ := hF.nonempty_of_mem ρ hρ
+  by_cases h2 : ∃ b ∈ ρ, b ≠ a
   · obtain ⟨b, hb, hba⟩ := h2
-    have h3 : (skeleton F).Adj a b := skeleton_adj.2 ⟨hba.symm, σ, hσ, ha, hb⟩
+    have h3 : (skeleton F).Adj a b := skeleton_adj.2 ⟨hba.symm, ρ, hρ, ha, hb⟩
     obtain ⟨S, hS⟩ := exists_isCut hac h3
     by_cases h4 : r ∈ S
     · refine ⟨b, hb, fun q hq => ?_⟩
-      rw [par_eq_of_isCut (d := fun a => (skeleton F).dist a r) hstep hS h4 ⟨σ, hσ, hb⟩]
-      exact mem_of_mem_pair (hcard σ hσ) hb ha hba hq
+      rw [par_eq_of_isCut (d := fun a => (skeleton F).dist a r) hstep hS h4 ⟨ρ, hρ, hb⟩]
+      exact mem_of_mem_pair (hcard ρ hρ) hb ha hba hq
     · refine ⟨a, ha, fun q hq => ?_⟩
-      rw [par_eq_of_isCut (d := fun a => (skeleton F).dist a r) hstep hS.symm h4 ⟨σ, hσ, ha⟩]
-      exact mem_of_mem_pair (hcard σ hσ) ha hb hba.symm hq
+      rw [par_eq_of_isCut (d := fun a => (skeleton F).dist a r) hstep hS.symm h4 ⟨ρ, hρ, ha⟩]
+      exact mem_of_mem_pair (hcard ρ hρ) ha hb hba.symm hq
   · exact ⟨a, ha, fun q hq => Or.inl (by_contra fun h3 => h2 ⟨q, hq, h3⟩)⟩
 
 end Realization
@@ -705,17 +706,17 @@ end Realization
 /-- **A graph is contractible exactly if it is a tree.**  Here `F` is a complex whose simplices have
 at most two vertices, and the tree lives on the vertices of `F`. -/
 theorem contractibleSpace_iff {F : Set (Finset V)} (hF : IsComplex F)
-    (hcard : ∀ σ ∈ F, σ.card ≤ 2) : ContractibleSpace (Realization F) ↔ F.Nonempty ∧
-      (∀ a b, (∃ σ ∈ F, a ∈ σ) → (∃ σ ∈ F, b ∈ σ) → (skeleton F).Reachable a b) ∧
+    (hcard : ∀ ρ ∈ F, ρ.card ≤ 2) : ContractibleSpace (Realization F) ↔ F.Nonempty ∧
+      (∀ a b, (∃ ρ ∈ F, a ∈ ρ) → (∃ ρ ∈ F, b ∈ ρ) → (skeleton F).Reachable a b) ∧
         (skeleton F).IsAcyclic := by
   constructor
   · intro h
     obtain ⟨v, -⟩ := id_nullhomotopic (Realization F)
     exact ⟨⟨_, v.support_mem⟩, fun a b ha hb => Realization.reachable_of_contractible hF ha hb,
       Realization.isAcyclic_of_contractible hF hcard⟩
-  · rintro ⟨⟨σ, hσ⟩, h1, h2⟩
+  · rintro ⟨⟨ρ, hρ⟩, h1, h2⟩
     classical
-    obtain ⟨r, hr⟩ := hF.nonempty_of_mem σ hσ
+    obtain ⟨r, hr⟩ := hF.nonempty_of_mem ρ hρ
     have h3 : (Finsupp.single r (1 : ℝ)).support = {r} :=
       Finsupp.support_single_ne_zero r one_ne_zero
     have h4 : ∀ p, 0 ≤ Finsupp.single r (1 : ℝ) p := by
@@ -726,10 +727,10 @@ theorem contractibleSpace_iff {F : Set (Finset V)} (hF : IsComplex F)
       · exact le_rfl
     haveI : Nonempty (Realization F) := ⟨⟨Finsupp.single r 1, h4, Finsupp.sum_single_index rfl, by
       rw [h3]
-      exact hF.mem_of_subset σ hσ _ (Finset.singleton_subset_iff.2 hr)
+      exact hF.mem_of_subset ρ hρ _ (Finset.singleton_subset_iff.2 hr)
         (Finset.singleton_nonempty r)⟩⟩
-    obtain ⟨par, d, h5⟩ := Realization.exists_isRooted hF hcard ⟨σ, hσ, hr⟩
-      (fun a ha => h1 a r ha ⟨σ, hσ, hr⟩) h2
+    obtain ⟨par, d, h5⟩ := Realization.exists_isRooted hF hcard ⟨ρ, hρ, hr⟩
+      (fun a ha => h1 a r ha ⟨ρ, hρ, hr⟩) h2
     exact Realization.contractibleSpace_of_isRooted hF h5
 
 end GroupApproximation.Treeable
