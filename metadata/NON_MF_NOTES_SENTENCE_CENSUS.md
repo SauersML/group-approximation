@@ -9,15 +9,15 @@ This census records source assignments for individual **sentences**, not just nu
 | status | sentences |
 | --- | --- |
 | `ledger` | 528 |
-| `formalized` | 202 |
-| `partial` | 43 |
+| `formalized` | 204 |
+| `partial` | 41 |
 | `definition` | 31 |
 | `structural` | 30 |
 | `attribution` | 12 |
 | `open` | 3 |
 | **total** | **849** |
 
-Completely formalized or definitional: **761/849** (89.6%).
+Completely formalized or definitional: **763/849** (89.9%).
 
 A sentence under a single-row ledger anchor inherits that forced row.  A sentence under a multi-row anchor must name its row or rows explicitly in `metadata/NON_MF_SENTENCE_MAP.tsv`; no text-similarity guess and no whole-anchor fallback is accepted.
 
@@ -38,13 +38,9 @@ A sentence under a single-row ledger anchor inherits that forced row.  A sentenc
 * **`partial`**, line 1356 --- Marked corona extraction and amplification, in one direction, and the diagonal norm-corona construction, in the other, give
   * PROVED: the semantic equivalence by corona extraction and diagonal construction (declaration landed in Full/, pending first green build)
 * **`partial`**, line 1371 --- There is one fixed finitely presented non-MF group $U$ for which membership in $\operatorname{Res}_{\mathrm{MF}}(U)$ is undecidable.
-  * PROVED: for any operator-MF countable right factor A, membership of a right-factor word in the MF residual of E*A is equivalent to triviality in A, and E*A is finitely presented and non-MF when E is.  NOT PROVED: that some such A has undecidable word problem -- Kharlampovich's group is an external input the corpus deliberately does not assert (see the module docstring)
-* **`partial`**, line 1376 --- Let $A$ be Kharlampovich's finitely presented solvable group of derived length three with undecidable word problem \cite{Kharlampovich}.
-  * PROVED: the group G(M) of a Minsky machine (Kharlampovich's construction, in the form of Kharlampovich--Myasnikov--Sapir, p = 2) is solvable; the proof gives derived length at most three (`KMS.isSolvable_of_conj_x_commute`).  Equivalent configurations of M have equal elements in G(M) (`KMS.configElem_eq_of_equiv`).  NOT PROVED: that the derived length is exactly three, and the converse direction, that equal elements come from equivalent configurations, which undecidability of the word problem needs.  For it the model group is defined (`Kharlampovich/Backward`), but not yet that the relators of G(M) act trivially on it
+  * PROVED: the whole theorem from one assumption, `QuasidiagonalMF.AmenableMFInput` (countable amenable groups are MF; Tikuisis--White--Winter).  The solvable group with undecidable word problem is proved, not assumed.  NOT PROVED: that assumption.
 * **`partial`**, line 1376 --- It is amenable, so $\Cred(A)$ is quasidiagonal~\cite{TWW} and embeds in a norm matrix corona, and $A$ is MF\@.
-  * PROVED: G(M) is amenable.  NOT PROVED: quasidiagonality of the reduced C*-algebra of an amenable group (Tikuisis-White-Winter; `TikuisisWhiteWinterCoreInput` is an assumption in the library), and with it that G(M) is MF
-* **`partial`**, line 1393 --- Indeed the forward implication follows by applying $\pi_A$, and the reverse implication is trivial. The inclusion of words in the $A$ factor is computable, so a radical-membership algorithm for $U$ would decide the word problem of $A$.
-  * PROVED: both implications of the displayed equivalence, forward by the retraction and reverse by `simp`.  NOT PROVED: that the inclusion of words in the A factor is computable, and the resulting reduction of A's word problem to radical membership in U
+  * PROVED: G(M) is amenable.  NOT PROVED: that amenable groups are MF, by quasidiagonality of the reduced C*-algebra (Tikuisis--White--Winter; `QuasidiagonalMF.AmenableMFInput` is an assumption in the library).  This is the only step of the theorem that is missing.
 * **`partial`**, line 1966 --- For every finite group $K$, every homomorphism from $W_K$ to a norm matrix corona factors uniquely through $\Phi_K$.
   * PROVED for every finite PERFECT K: precomposition with the wreath projection onto the acting group is a bijection on homomorphisms into genuine norm-matrix coronas, so every corona homomorphism factors uniquely through it.  NOT PROVED for a general finite K, where Phi_K has the heightwise-abelianized target K_ab^(Z) x| G_*, which the corpus does not construct
 * **`partial`**, line 1966 --- Moreover
