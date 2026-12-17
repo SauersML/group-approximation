@@ -6,9 +6,10 @@ import GroupApproximation.Sofic.OperatorMFFreeProductConsequences
 
 The canonical retraction `E * A -> A` detects every nonidentity element of the
 right factor whenever `A` has trivial MF residual.  This is the group-theoretic
-core of the fixed-group radical-membership reduction; the external existence
-of a finitely presented amenable `A` with undecidable word problem is kept in
-Cairn rather than asserted as a Lean axiom.
+core of the fixed-group radical-membership reduction.  A finitely presented
+solvable, hence amenable, `A` with undecidable word problem is Kharlampovich's
+group, in `Manuscript.NonMFNotes.Full.Kharlampovich.WordProblem`; that it is MF is
+not proved in the library.
 -/
 
 namespace GroupApproximation
