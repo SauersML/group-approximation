@@ -64,3 +64,21 @@ Same reader, by hand. **Correct for the model of attempt 11 (one wire, at most o
 - *The change.* The draft had a further term of order `w²` for an entry while a wall sits at the open place. For a general `f` with `∫ f² = 1` this term would be of order `w`, since `f²` can sit on just these states. It is not needed: with `ν` defined for all states these entries are contained in `∫ f² dν`.
 
 **Not checked:** the numbers in attempt 11, old and new; the same bound for many heights; and the inequality called open there.
+
+## Lemma 5, the identity in attempt 11, and the addition to Lemma 3, added after that on 17 December 2026
+
+Same reader, by hand, every step, in the author's text (sha256 beginning `c4b2c4ac`). **All three are correct.** Page now: sha256 `ff6685d0a1ce8d7bc4665223cfdb1d353c59ebc1aedd277a77ec8a5da1d2c8d8`.
+
+**Lemma 5.**
+- *One wire.* The norm of `φ` in `L²(κ)` is `√(c²+σ²)`. In `L²(m̄)` it differs from `|c|` by at most the norm of `φ - c` there, which is at most `σ/√m`, since `m̄ <= κ/m`. As `m <= 1`, the two norms differ by at most `2σ/√m`.
+- *The other wires.* Their law is the same for `e` and `e'`, because only the letter `y` changes and the wires are independent given the letters. So the triangle inequality in `L²` over them keeps the bound.
+- *The sum.* First and third difference: `3 · 4/(mγ)` times the form of wire `y` at `e`, weighted with `π_E(e)`; each pair `(e,y)` once. Middle one: `k_E · min(κ_0,κ_1)` times the law of the other wires is at most `min(π,π') <= k/c₁`.
+- *The use.* `∫_B f² = ∫_B F²` for an event `B` about the letters. With `γ <= 1` and `c₁ = 1` the factor is at most `15/(mγ)`; even `12/(mγ)` would do.
+
+**The identity.** With `N` = the sum of the chances to leave before absorption, plus the number of walls outside, the loss is `∫ f² (-LN) dπ`. Walls that are present contribute 0, an entry gives `-(1-h)` to `LN`, a birth gives `+h`. The first gives the first marginal of `Q`. A birth in `s'` whose wall later leaves is, run backwards, an entry whose wall is absorbed with `s'` just after it, so by reversibility the second gives the second marginal. This needs that the rule which wall goes on as which is the same in both directions; the page says so now. If a pair vanishes inside, both walls count as absorbed, and two entries are counted.
+
+**The addition to Lemma 3** (one letter that turns a whole wire of `M` spins). A flip leads out of `A` only through one of the `M` spins of one wire. If the letter there is wrong, the new state has probability at most `p/(1-p)` relative to `A`; if it is right, the old one has at most `K p/(1-p)`. Summed over `M |D|` spins this is the bound. It uses that the wires at different heights are independent given the letters.
+
+**Price and damage at one place.** The conclusion follows from Lemma 5 for walls that enter while the droplet is there, given the price `λ` of the environment alone and the bound for the gap of one wire. The page says now that only these walls are counted.
+
+**Not checked:** the exact numbers for the gap of one wire, the random tests of Lemma 5 and of the identity, and the remark that the wires of attempts 14 and 15 repair a wrong letter.
