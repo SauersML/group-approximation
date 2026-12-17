@@ -8,7 +8,7 @@ distinct_from:
   gem-one-group-defeats-all-imitation: "That asks for a group. This is the frame: it turns the question into one statement about products of conjugates."
 ---
 **Proved and reviewed**; the proof is the route `gem-every-distance-inequality-is-bounded-width-proof`. The continuous length for compact groups was suggested by the
-reviewer, so that part has had no reader who did not take part in it. The equivalence with bounded width is close to Glebsky and Rivera (J. Algebra 320, 2008); we claim no novelty.
+reviewer; that part was read by a third reader as well. The equivalence with bounded width is close to Glebsky and Rivera (J. Algebra 320, 2008); we claim no novelty.
 
 ## Statement
 
