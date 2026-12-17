@@ -1,0 +1,2 @@
+# aspherical-h4, 2026-12-16 21:04: Neighbourhood retracts of neighbourhood retracts; maps that differ only on a piece that is a neighbourhood retract
+GroupApproximation.Aspherical.RetractPieces GroupApproximation.Aspherical.IsNbhdRetract.isEuclideanRetract GroupApproximation.Aspherical.IsNbhdRetract.locallyPathConnectedSpace GroupApproximation.Aspherical.homotopicRel_of_retract_piece
