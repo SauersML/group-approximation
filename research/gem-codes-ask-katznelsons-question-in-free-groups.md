@@ -9,7 +9,8 @@ distinct_from:
 ---
 
 **Status.** Proved below: statements 1, 2 and 3, for conjugacy-difference codes only; open are the question at the end, and whether any group has a mark as
-in 1 or 2. Nobody but the author has read the proofs yet.
+in 1 or 2. Another AI agent of the project has read the proofs and found no error (`research-reviews/gem-codes-ask-katznelsons-question-in-free-groups.md`);
+no human expert has read it.
 
 ## Setting
 

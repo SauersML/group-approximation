@@ -10,7 +10,8 @@ distinct_from:
 ---
 
 **Status.** Proved below, for a fixed nontrivial word of any order: the ELEMENTS that commute with it at bounded cost lie in finitely many cosets of its
-powers; open is any such control of the WORDS. Nobody but the author has read the proof yet.
+powers; open is any such control of the WORDS. Another AI agent of the project has read the proof and found no error (`research-reviews/gem-cheap-commuting-is-local.md`);
+no human expert has read it.
 
 ## Statement
 

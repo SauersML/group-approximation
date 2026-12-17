@@ -10,7 +10,8 @@ distinct_from:
 ---
 
 **Status.** Proved below: bounded cliques for marks of finite order, and the orbit statement for marks of every order; open are bounded cliques for marks of
-infinite order, and whether any group carries a code with a nontrivial mark. Nobody but the author has read the proof yet. The only fact quoted: in a sphere with three holes, two embedded arcs
+infinite order, and whether any group carries a code with a nontrivial mark. Another AI agent of the project has read the proof and found no error (`research-reviews/gem-finite-order-marks-have-bounded-cliques.md`);
+no human expert has read it. The only fact quoted: in a sphere with three holes, two embedded arcs
 that join the same two different boundary circles are isotopic if their ends may slide along these circles.
 
 ## Notation
@@ -42,8 +43,10 @@ Let `u_1, u_2, u_3` be words, none of them in `N`, and let `b, c` be words with 
    `D_1` to that of `D_2` that reads `b`. (Take a disc with holes and tails; its outer boundary reads the product, which is 1, so the outside can be filled.)
 2. **Threads.** Make `f` transverse to the midpoints of the loops of `Y`, without changing it on the boundary circles. The preimage of the midpoints
    consists of circles and of threads, which join letters on the boundaries of the holes. `f` is constant on each thread.
-3. **The three holes hang together.** Suppose that `D_1`, `D_2`, `D_3` are not all in one connected piece of (holes and threads). Then some closed curve
-   that meets no thread and no circle separates one `D_i` from the other two. `f` of this curve misses all midpoints, so it is trivial in `F`. The side with
+3. **The three holes hang together.** Suppose that two of the holes `D_1`, `D_2`, `D_3` lie in different connected pieces of (holes and threads). Take a thin
+   neighbourhood of the piece of the first one, and the component of its complement that contains the second one. The neighbourhood is connected, so this component is
+   bounded by one closed curve. The curve meets no thread and no circle, and the two holes lie on different sides of it. The third hole lies on one of the two
+   sides, so the curve separates one `D_i` from the other two. `f` of this curve misses all midpoints, so it is trivial in `F`. The side with
    one `D_i` says: a conjugate of `u_i` or its inverse times conjugates of relators is 1. So `u_i` is in `N`, a contradiction.
 4. **A short arc.** So one can walk from the base point of `D_1` to that of `D_2` along threads and along boundary circles of holes, visiting no hole twice.
    This is an embedded arc, up to a small push. Threads cost nothing, and each circle is used less than once. So the arc reads a word `t` of length at most
