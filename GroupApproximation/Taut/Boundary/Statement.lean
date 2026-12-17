@@ -14,13 +14,18 @@ and `ν` is the visual measure of a point; `ν` is only quasi-invariant.
 
 The theorem (`exists_boundaryMap`, in `Main.lean`) says that there is a measurable map
 `Φ : Ω × B → C` with `Φ (g • h • ω, g • b) = h • Φ (ω, b)` almost everywhere, and that for almost
-every `ω` the image of `ν` under `Φ (ω, ·)` has no atoms.  Its hypotheses are the five definitions
-below and a fundamental domain of finite measure for `Γ₁`.
+every `ω` the image of `ν` under `Φ (ω, ·)` has no atoms.  Its hypotheses are `ErgodicOnPairs`,
+`HasEquivariantFamily`, `NoInvariantProbability`, `HasCentre`, `HasGauge`, a fundamental domain of
+finite measure for `Γ₁`, `m ≠ 0`, and that `ν` is quasi-invariant under `Γ₁`.
 
 The result is standard for lattices in simple groups of rank one; the method goes back to
 G. A. Margulis, H. Furstenberg and R. J. Zimmer (*Ergodic theory and semisimple groups*, 1984).
+For couplings of lattices in the real hyperbolic case the map is (3.1) in U. Bader, A. Furman and
+R. Sauer, arXiv:1006.5193, who refer to M. Burger and S. Mozes (1996), Corollary 3.2, and N. Monod
+and Y. Shalom (2004), Proposition 3.3.
 No geometry is used here: the space `H` enters only through a centre of measures (`HasCentre`), and
-the sphere only through a function like `|1 - ⟨x, y⟩|` (`HasGauge`).
+the sphere only through a function like `|1 - ⟨x, y⟩|` (`HasGauge`).  This function takes the place
+of the barycentre of four points and the proper action on `H` in the usual argument.
 -/
 
 set_option autoImplicit false

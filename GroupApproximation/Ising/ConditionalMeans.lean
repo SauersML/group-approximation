@@ -23,6 +23,9 @@ the mean of `f` on the event that the configuration contains `spins η U`.
 
 The length `n` of the contours at which one cuts has nothing to do with the paths.  So a factor that
 comes from the paths does no harm, if `n` is large in comparison with them.
+
+Comparison along paths is a known method for Markov chains; see P. Diaconis and D. Stroock,
+*Geometric bounds for eigenvalues of Markov chains*, Ann. Appl. Probab. 1 (1991), 36-61.
 -/
 
 set_option autoImplicit false

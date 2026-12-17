@@ -144,7 +144,9 @@ theorem state_succ (a : Site D → ℤ → ZMod 2) (h : Site D → ℤ) (x₀ : 
 /-- The surface `t` arises from `s` by moving each site inside its column: the spin of `s` at
 `(v, z)` is that of `t` at `(v, θ v z)`.  Around each vertex all sites are moved by the same amount,
 with two exceptions.  Around a vertex all of whose cells belong to `C` nothing is said.  Around a
-vertex all of whose cells belong to `K` the amounts may differ by one from a common value. -/
+vertex all of whose cells belong to `K` the amounts may differ by one from a common value.  By
+`onto`, each site `(v, y)` is reached by `θ v`, or else `(v, y + 1)` is reached and `t` has the same
+spin at both. -/
 structure Moved (C K : Set (Site D)) (s t : Site D → ℤ → ZMod 2) (θ : Site D → ℤ → ℤ) : Prop where
   bound : ∃ M : ℤ, ∀ v z, |θ v z - z| ≤ M
   onto : ∀ v y, (∃ z, θ v z = y) ∨ t v y = t v (y + 1) ∧ ∃ z, θ v z = y + 1

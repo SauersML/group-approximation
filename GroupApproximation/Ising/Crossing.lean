@@ -465,8 +465,9 @@ theorem exists_long_contour (hd : 2 ≤ d) (k : Fin d) {η : Site d → ZMod 2}
   obtain ⟨b', hb', hbz, _⟩ := exists_side hd k hzW
   exact ⟨bdry W, hW, ⟨b, hb, hbx⟩, z, z', hz, hz', hzz, b', hb', hbz⟩
 
-/-- A path from below to a height above `t` crosses, inside one contour, all heights from `s + 1`
-on, if the interface alone has nothing above `s`. -/
+/-- Let the interface `U` have nothing above `s`.  If a path of equal spins leads from below to a
+height above `t`, then one contour has a plaquette at the height `s + 1` and more than `t - s`
+plaquettes. -/
 theorem exists_contour_up (hd : 2 ≤ d) (k : Fin d) {η : Site d → ZMod 2} {U V : Finset (Site d)}
     {c : ZMod 2} {s t : ℤ} (hst : s ≤ t) (hη : ∀ x : Site d, s < x k → η x ≠ c)
     (hU : ∀ x ∈ U, x k ≤ s) {x : Site d} (hx : t < x k)
@@ -481,7 +482,8 @@ theorem exists_contour_up (hd : 2 ≤ d) (k : Fin d) {η : Site d → ZMod 2} {U
   have h₄ := card_height k (mem_parts.1 hA).2.2.1 hb' hb
   exact ⟨A, hA, ⟨b', hb', by omega⟩, by omega⟩
 
-/-- The same downwards. -/
+/-- The same downwards: one contour has a plaquette at the height `s` and more than `s - t`
+plaquettes. -/
 theorem exists_contour_down (hd : 2 ≤ d) (k : Fin d) {η : Site d → ZMod 2}
     {U V : Finset (Site d)} {c : ZMod 2} {s t : ℤ} (hst : t ≤ s)
     (hη : ∀ x : Site d, x k ≤ s → η x ≠ c) (hU : ∀ x ∈ U, s < x k) {x : Site d} (hx : x k ≤ t)
