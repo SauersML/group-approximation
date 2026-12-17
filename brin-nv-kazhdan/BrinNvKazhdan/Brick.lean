@@ -91,8 +91,7 @@ theorem firsts_fill {M : Fin n → ℕ} {p : Address n} (hp : ∀ i, (p i).lengt
   funext i
   refine List.ext_getElem ?_ fun k h1 h2 ↦ ?_
   · rw [firsts, List.length_ofFn, hp i]
-  · show (List.ofFn fun k : Fin (M i) ↦ fill p u i k)[k]'h1 = (p i)[k]
-    rw [List.getElem_ofFn]
+  · simp only [firsts, List.getElem_ofFn]
     exact prepend_of_lt (p i) (u i) h2
 
 theorem fill_injective (p : Address n) : Function.Injective (fill p) := by

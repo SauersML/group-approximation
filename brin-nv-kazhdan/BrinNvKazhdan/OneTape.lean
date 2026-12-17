@@ -115,7 +115,11 @@ theorem fill_zeros_false (k : ℕ) : fill (zeros k) (constSeq false) = constSeq 
   · exact fill_zeros_of_lt h _
   · exact fill_zeros_of_le h _
 
-theorem prepend_true_zero (x : Tape) : prepend [true] x 0 = true := rfl
+theorem prepend_true_zero (x : Tape) : prepend [true] x 0 = true := by
+  have h : 0 < [true].length := by
+    rw [List.length_singleton]
+    exact Nat.zero_lt_one
+  exact (prepend_of_lt [true] x h).trans rfl
 
 theorem disjoint_zeros_true (m : ℕ) :
     Disjoint (brick (zeros (m + 1))) (brick (one 0 [true] : Address 1)) := by
@@ -131,7 +135,7 @@ def probe (m : ℕ) : brinV 1 := exch (zeros (m + 1)) (one 0 [true])
 theorem probe_constSeq_false (m : ℕ) : (probe m).1 (constSeq false) 0 0 = true := by
   have h : (probe m).1 (fill (zeros (m + 1)) (constSeq false)) = fill (one 0 [true]) (constSeq false) :=
     exch_left (disjoint_zeros_true m) (constSeq false)
-  rw [fill_zeros_false] at h
+  rw [fill_zeros_false (m + 1)] at h
   rw [h, fill_one_self, prepend_true_zero]
 
 theorem probe_fixes {m k : ℕ} (h1 : 0 < k) (h2 : k ≤ m) :
@@ -162,10 +166,10 @@ theorem comp_notMem {m k : ℕ} (h1 : 0 < k) (h2 : k ≤ m) :
     rw [probe_fixes h1 h2]
     exact fill_zeros_of_lt h1 _
   by_cases hl : 0 < (q 0).length
-  · have f0 : fill q (constSeq false) 0 0 = (q 0)[0] := prepend_of_lt (q 0) _ hl
-    have f1 : fill q (constSeq true) 0 0 = (q 0)[0] := prepend_of_lt (q 0) _ hl
+  · have f0 : fill q (constSeq false) 0 0 = (q 0)[0] := prepend_of_lt (q 0) (constSeq false 0) hl
+    have f1 : fill q (constSeq true) 0 0 = (q 0)[0] := prepend_of_lt (q 0) (constSeq true 0) hl
     exact Bool.false_ne_true ((e1.symm.trans f1).trans (f0.symm.trans e0))
-  · have f0 : fill q (constSeq false) 0 0 = false := prepend_of_not_lt (q 0) _ hl
+  · have f0 : fill q (constSeq false) 0 0 = false := prepend_of_not_lt (q 0) (constSeq false 0) hl
     exact Bool.false_ne_true (f0.symm.trans e0)
 
 theorem fill_zeros_ne {i j : ℕ} (h : i < j) : fill (zeros i) ≠ fill (zeros j) := by

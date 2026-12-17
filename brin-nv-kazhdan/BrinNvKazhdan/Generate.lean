@@ -394,7 +394,8 @@ instance : Finite (Switch n) := by
     Set.Finite.pi' fun _ ↦ List.finite_length_le Bool 2
   have h2 : {x : Address (n + 2) × Address (n + 2) |
       (∀ i, (x.1 i).length ≤ 2) ∧ ∀ i, (x.2 i).length ≤ 2}.Finite :=
-    (h.prod h).subset fun x hx ↦ ⟨hx.1, hx.2⟩
+    (h.prod h).subset fun x (hx : (∀ i, (x.1 i).length ≤ 2) ∧ ∀ i, (x.2 i).length ≤ 2) ↦
+      Set.mem_prod.2 ⟨hx.1, hx.2⟩
   exact h2.to_subtype
 
 instance : Fintype (Switch n) := Fintype.ofFinite (Switch n)
