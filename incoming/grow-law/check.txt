@@ -1,0 +1,3 @@
+# grow-law, 2026-12-17 13:15: Growth: from increasing test functions to convergence in law
+GroupApproximation.Growth.Law.Products GroupApproximation.Growth.Law.bumpsFromTests
+GroupApproximation.Growth.Law.Main GroupApproximation.Growth.Law.lawFromBumps GroupApproximation.Growth.Law.lawFromTests
