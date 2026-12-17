@@ -100,9 +100,11 @@ theorem measurable_mix {Φ : Ω × B → B} (hΦ : Measurable Φ) (p : ℝ × E 
       ENNReal.ofReal (Real.cos p.1 ^ 2) * 𝓗.ν p.2.1 A +
         ENNReal.ofReal (Real.sin p.1 ^ 2) * 𝓗.ν p.2.2 (Prod.mk ω ⁻¹' (Φ ⁻¹' A)) := by
     funext ω
-    rw [mix, Measure.add_apply, Measure.smul_apply, Measure.smul_apply, smul_eq_mul, smul_eq_mul,
-      Measure.map_apply (hΦ.comp measurable_prodMk_left) hA]
-    rfl
+    have h2 : Measurable fun b => Φ (ω, b) := hΦ.comp measurable_prodMk_left
+    rw [mix, Measure.add_apply, Measure.smul_apply, Measure.smul_apply, smul_eq_mul, smul_eq_mul]
+    exact congrArg (fun r => ENNReal.ofReal (Real.cos p.1 ^ 2) * 𝓗.ν p.2.1 A +
+      ENNReal.ofReal (Real.sin p.1 ^ 2) * r) (Measure.map_apply h2 hA)
+  change Measurable fun ω => mix 𝓗 (fun b => Φ (ω, b)) p A
   rw [h1]
   exact measurable_const.add ((measurable_measure_prodMk_left (hΦ hA)).const_mul _)
 

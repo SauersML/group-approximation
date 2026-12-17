@@ -39,9 +39,9 @@ theorem norm_ivs_sq (k : W) : ‖ivs k‖ ^ 2 = 4 * (‖k‖ ^ 2)⁻¹ := by
   rcases eq_or_ne k 0 with h | h
   · simp [ivs, h]
   · have h1 : ‖k‖ ≠ 0 := norm_ne_zero_iff.2 h
+    have h2 : (‖k‖ ^ 2)⁻¹ * ‖k‖ ^ 2 = 1 := inv_mul_cancel₀ (pow_ne_zero 2 h1)
     rw [ivs, norm_smul, mul_pow, Real.norm_eq_abs, sq_abs]
-    field_simp
-    norm_num
+    linear_combination (4 * (‖k‖ ^ 2)⁻¹) * h2
 
 theorem ivs_ne_zero {k : W} (h : k ≠ 0) : ivs k ≠ 0 := by
   have h1 : ‖k‖ ≠ 0 := norm_ne_zero_iff.2 h
@@ -52,8 +52,9 @@ theorem ivs_ivs {k : W} (h : k ≠ 0) : ivs (ivs k) = k := by
   have h2 : ivs (ivs k) = (2 * (‖ivs k‖ ^ 2)⁻¹) • ivs k := rfl
   rw [h2, norm_ivs_sq, ivs, smul_smul]
   have h3 : 2 * (4 * (‖k‖ ^ 2)⁻¹)⁻¹ * (2 * (‖k‖ ^ 2)⁻¹) = 1 := by
-    field_simp
-    norm_num
+    have h4 : (‖k‖ ^ 2)⁻¹ * ‖k‖ ^ 2 = 1 := inv_mul_cancel₀ (pow_ne_zero 2 h1)
+    rw [mul_inv, inv_inv]
+    linear_combination h4
   rw [h3, one_smul]
 
 end Inversion
@@ -111,15 +112,14 @@ theorem height_cay {p : W × V} (h : A.one - p.1 ≠ 0) :
   obtain ⟨k, v⟩ := p
   obtain ⟨η, rfl⟩ : ∃ η, k = A.one - η := ⟨A.one - k, (sub_sub_cancel _ _).symm⟩
   simp only [sub_sub_cancel] at h ⊢
-  have h0 : ‖η‖ ≠ 0 := norm_ne_zero_iff.2 h
+  have hi : (‖η‖ ^ 2)⁻¹ * ‖η‖ ^ 2 = 1 := inv_mul_cancel₀ (pow_ne_zero 2 (norm_ne_zero_iff.2 h))
   have e1 : ⟪(A.cay (A.one - η, v)).1, A.one⟫ = 2 * (‖η‖ ^ 2)⁻¹ * ⟪η, A.one⟫ := by
     simp only [cay, sub_sub_cancel, ivs, real_inner_smul_left]
   have e2 : ‖(A.cay (A.one - η, v)).2‖ ^ 2 = (‖η‖ ^ 2)⁻¹ * ‖v‖ ^ 2 := by
     simp only [cay, sub_sub_cancel, norm_smul, A.norm_mul, mul_pow, norm_inv, norm_pow, norm_norm]
-    field_simp
+    linear_combination ((‖η‖ ^ 2)⁻¹ * ‖v‖ ^ 2) * hi
   rw [height, e1, e2, norm_sub_sq_real, A.norm_one, real_inner_comm η A.one]
-  field_simp
-  ring
+  linear_combination (2 * ⟪η, A.one⟫ - ‖v‖ ^ 2) * hi
 
 theorem norm_sq_four {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (a b o s : E) :
     ‖a + b - o - s‖ ^ 2 = ‖a‖ ^ 2 + ‖b‖ ^ 2 + ‖o‖ ^ 2 + ‖s‖ ^ 2 + 2 * ⟪a, b⟫ - 2 * ⟪a, o⟫ -
@@ -184,9 +184,10 @@ theorem ker_cay {p q : W × V} (hp : A.one - p.1 ≠ 0) (hq : A.one - q.1 ≠ 0)
     generalize ‖η‖ ^ 2 = c at h1 ⊢
     generalize ‖θ‖ ^ 2 = d at h2 ⊢
     match_scalars <;> field_simp
+  have hi : (‖η‖ ^ 2 * ‖θ‖ ^ 2)⁻¹ * (‖η‖ ^ 2 * ‖θ‖ ^ 2) = 1 := inv_mul_cancel₀ (mul_ne_zero h1 h2)
   rw [ker, e, norm_smul, mul_pow, key, Real.norm_eq_abs, sq_abs]
-  field_simp
-  norm_num
+  linear_combination (4 * A.ballKer (A.one - θ, u) (A.one - η, v) *
+    ((‖η‖ ^ 2 * ‖θ‖ ^ 2)⁻¹ * (‖η‖ ^ 2 * ‖θ‖ ^ 2) + 1)) * hi
 
 theorem ballKer_comm (p q : W × V) : A.ballKer p q = A.ballKer q p := by
   rw [ballKer, ballKer, form, form, real_inner_comm q.1 p.1, real_inner_comm q.2 p.2,

@@ -117,7 +117,7 @@ theorem abs_jac_eq_one {ρ₁ ρ₂ : Measure (Ω × V)} [IsFiniteMeasure ρ₁]
     simpa using hp
   have h5 : ∫ p, (1 - |J p|) ∂ρ₁ = 0 := by
     rw [integral_sub (integrable_const _) h4]
-    have h6 : ∫ p, |J p| ∂ρ₁ = ρ₁.real Set.univ := le_antisymm a2 (h3 ▸ a1)
+    have h6 : ∫ p, |J p| ∂ρ₁ = ρ₁.real Set.univ := le_antisymm a2 (h3.le.trans a1)
     rw [h6]
     simp
   have h7 : 0 ≤ᵐ[ρ₁] fun p => 1 - |J p| := by

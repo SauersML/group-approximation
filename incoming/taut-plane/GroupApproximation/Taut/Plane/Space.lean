@@ -37,6 +37,9 @@ theorem abs_tanh_le (x : ℝ) : |Real.tanh x| ≤ |x| := by
     (fun t _ => (h1 t).hasDerivWithinAt) (fun t _ => h2 t) (mem_univ (0 : ℝ)) (mem_univ x)
   rwa [Real.tanh_zero, sub_zero, sub_zero, one_mul, Real.norm_eq_abs, Real.norm_eq_abs] at h3
 
+theorem tanh_mul_cosh (x : ℝ) : Real.tanh x * Real.cosh x = Real.sinh x := by
+  rw [Real.tanh_eq_sinh_div_cosh, div_mul_cancel₀ _ (Real.cosh_pos x).ne']
+
 theorem mem_Ioo_of_lt {r : ℝ} (h0 : 0 ≤ r) (h1 : r < 1) : r ∈ Ioo (-1 : ℝ) 1 :=
   ⟨by linarith, h1⟩
 
@@ -105,10 +108,9 @@ theorem cosh_sq_dst (y z : E) : Real.cosh (M.dst y z) ^ 2 *
   have h1 := one_sub_norm_mot (M := M) (norm_pt_lt y) (norm_pt_lt z).le
   have h2 : (1 - Real.tanh (M.dst y z) ^ 2) * Real.cosh (M.dst y z) ^ 2 = 1 := by
     have h3 := Real.cosh_sq_sub_sinh_sq (M.dst y z)
-    have h4 := (Real.cosh_pos (M.dst y z)).ne'
-    rw [Real.tanh_eq_sinh_div_cosh]
-    field_simp
-    exact h3
+    have h4 := tanh_mul_cosh (M.dst y z)
+    linear_combination h3 - (Real.tanh (M.dst y z) * Real.cosh (M.dst y z) +
+      Real.sinh (M.dst y z)) * h4
   rw [← tanh_dst] at h1
   linear_combination M.q (pt y) (pt z) * h2 - Real.cosh (M.dst y z) ^ 2 * h1
 
@@ -197,18 +199,16 @@ theorem norm_mot_tanh (ξ : Bary.Boundary E) (a b : ℝ) :
     ring
   rw [h2, hn, hn, sq_abs, sq_abs] at h1
   generalize ‖M.mot (Real.tanh a • (ξ : E)) (Real.tanh b • (ξ : E))‖ = n at h1 ⊢
-  have ha := (Real.cosh_pos a).ne'
-  have hb := (Real.cosh_pos b).ne'
   have hba := (Real.cosh_pos (b - a)).ne'
   have h3 : n ^ 2 * Real.cosh (b - a) ^ 2 = Real.sinh (b - a) ^ 2 := by
     have e1 : Real.cosh (b - a) =
         Real.cosh a * Real.cosh b * (1 - Real.tanh a * Real.tanh b) := by
-      rw [Real.cosh_sub, Real.tanh_eq_sinh_div_cosh, Real.tanh_eq_sinh_div_cosh]
-      field_simp
+      rw [Real.cosh_sub, ← tanh_mul_cosh a, ← tanh_mul_cosh b]
+      ring
     have e2 : Real.sinh (b - a) =
         Real.cosh a * Real.cosh b * (Real.tanh b - Real.tanh a) := by
-      rw [Real.sinh_sub, Real.tanh_eq_sinh_div_cosh, Real.tanh_eq_sinh_div_cosh]
-      field_simp
+      rw [Real.sinh_sub, ← tanh_mul_cosh a, ← tanh_mul_cosh b]
+      ring
     rw [e1, e2]
     linear_combination -(Real.cosh a * Real.cosh b) ^ 2 * h1
   have h4 : n ^ 2 ≤ Real.tanh (b - a) ^ 2 := by

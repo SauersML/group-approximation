@@ -87,7 +87,7 @@ theorem simple_drop (hω : Simple ω) : Simple (drop ω e i) where
     by_cases h : e' = e
     · subst h
       rw [Function.update_self]
-      exact injective_dropRing i (hω.inj e')
+      exact injective_dropRing _ (hω.inj _)
     · rw [Function.update_of_ne h]
       exact hω.inj e'
   one e' e'' v h h' := hω.one e' e'' v (rung_of_drop h) (rung_of_drop h')
@@ -146,7 +146,7 @@ theorem telescope (hY : IsState mv h₀ Λ Y) {ω : E → Reading} (hω : Simple
       -- both sums as sums over all rings
       have h3 : ∀ f : (e : E) → Fin (ω e).1 → ℝ, ∑ e ∈ Λ, ∑ i : Fin (ω e).1, f e i =
           ∑ p ∈ Λ.sigma fun e ↦ (Finset.univ : Finset (Fin (ω e).1)), f p.1 p.2 := fun f ↦
-        (Finset.sum_sigma _ _ _).symm
+        (Finset.sum_sigma _ _ fun p : Σ e, Fin (ω e).1 ↦ f p.1 p.2).symm
       have h4 : (⟨e, i₀⟩ : Σ e, Fin (ω e).1) ∈
           Λ.sigma fun e ↦ (Finset.univ : Finset (Fin (ω e).1)) :=
         Finset.mem_sigma.2 ⟨h1.mem, Finset.mem_univ _⟩
@@ -204,12 +204,16 @@ theorem site_last (hY : IsState mv h₀ Λ Y) (hω : Simple ω) (hDΛ : D ⊆ Λ
   · exact (h1 e (hDΛ hD.mem) v hD.rung hD.before).elim
   · have h2 : v ≤ v' := h1.le e (hDΛ hD.mem) v hD.rung hD.before
     by_cases h3 : e' ∈ D
-    · obtain rfl : v' = v := le_antisymm (hD.le e' h3 v' h1.rung h1.before) h2
-      obtain rfl := hω.one e' e v' h1.rung hD.rung
-      rw [hY.last c ω hω e' v' h1]
+    · have h4 : v = v' := le_antisymm h2 (hD.le e' h3 v' h1.rung h1.before)
+      have h5 : e' = e := hω.one e' e v' h1.rung (by
+        rw [← h4]
+        exact hD.rung)
+      rw [hY.last c ω hω e' v' h1, h4, h5]
     · have h4 : v < v' := lt_of_le_of_ne h2 fun h ↦ h3 (by
-        subst h
-        rw [hω.one e' e v h1.rung hD.rung]
+        have h5 : e' = e := hω.one e' e v' h1.rung (by
+          rw [← h]
+          exact hD.rung)
+        rw [h5]
         exact hD.mem)
       rw [hY.last c ω hω e' v' h1, hout e' h3 v' h1.rung h1.before]
       exact ih e' h1.mem v' h1.rung h1.before

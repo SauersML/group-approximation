@@ -89,9 +89,11 @@ noncomputable def minorBound (𝓗 : Space E B) (S : Ω → E → E) (k : ℕ) (
 omit [FiniteDimensional ℝ E] [BorelSpace E] in
 theorem integrable_minorBound {ρ : Measure (Ω × E)} {S : Ω → E → E} {k : ℕ}
     (h : ∀ j ≤ k, Integrable (fun p : Ω × E => minorNorm j (frameDeriv 𝓗.L (S p.1) p.2)) ρ) :
-    Integrable (minorBound 𝓗 S k) ρ :=
-  (integrable_finsetSum _ fun j hj =>
-    (h j (by have := Finset.mem_range.1 hj; omega)).const_mul _).const_mul _
+    Integrable (minorBound 𝓗 S k) ρ := by
+  have h1 : ∀ j ∈ Finset.range (k + 1), Integrable (fun p : Ω × E =>
+      (k.choose j : ℝ) * minorNorm j (frameDeriv 𝓗.L (S p.1) p.2)) ρ := fun j hj =>
+    (h j (Nat.le_of_lt_succ (Finset.mem_range.1 hj))).const_mul _
+  exact (integrable_finsetSum _ h1).const_mul _
 
 /-- A family of differentiable maps with bounded minors has integrable minors. -/
 theorem integrable_minorNorm {ρ : Measure (Ω × E)} {Q : Ω → E → E}
@@ -99,7 +101,7 @@ theorem integrable_minorNorm {ρ : Measure (Ω × E)} {Q : Ω → E → E}
     {g : Ω × E → ℝ} (hg : Integrable g ρ)
     (h : ∀ p : Ω × E, minorNorm k (frameDeriv 𝓗.L (Q p.1) p.2) ≤ g p) :
     Integrable (fun p : Ω × E => minorNorm k (frameDeriv 𝓗.L (Q p.1) p.2)) ρ := by
-  refine hg.mono' ((continuous_minorNorm k).measurable.comp (measurable_frameDeriv 𝓗.L_cont hQm
+  refine hg.mono' ((continuous_minorNorm (E := E) (F := E) k).measurable.comp (measurable_frameDeriv 𝓗.L_cont hQm
     fun ω => (hQ ω).differentiable one_ne_zero)).aestronglyMeasurable (ae_of_all _ fun p => ?_)
   rw [Real.norm_of_nonneg (minorNorm_nonneg _ _)]
   exact h p
@@ -198,7 +200,7 @@ theorem natural_degree_ne_zero (hN : 4 ≤ Module.finrank ℝ E) (hΓ : Isometri
     · exact ae_of_all _ fun p => continuous_det_roundTrip 𝓑 ha hSc p.1 p.2
     · refine ae_of_all _ fun p => ?_
       have h1 := minorNorm_roundTrip_le 𝓑 ha hSc s (k := Module.finrank ℝ E) (by omega) p
-      rwa [topMinor E] at h1
+      exact (topMinor E (frameDeriv 𝓗.L (roundTrip 𝓑 Φ S s p.1) p.2)).ge.trans h1
     · refine hself _ (hQm s) (hQc s) (equivariant_roundTrip hΓ ha hΦ hS s) fun k hk => ?_
       exact integrable_minorNorm (hQm s) (hQc s)
         (integrable_minorBound (k := k) fun j hj => hSi j (by omega))
@@ -206,10 +208,12 @@ theorem natural_degree_ne_zero (hN : 4 ≤ Module.finrank ℝ E) (hΓ : Isometri
     · refine ae_of_all _ fun p => ?_
       change (frameDeriv 𝓗.L (roundTrip 𝓑 Φ S 0 p.1) p.2).det = 1
       rw [roundTrip_zero, frameDeriv_id, det_id]
-    · exact ContinuousLinearMap.continuous_det.measurable.comp (measurable_frameDeriv 𝓗.L_cont hFm
-        fun ω => (hFc ω).differentiable one_ne_zero)
+    · exact ContinuousLinearMap.continuous_det.measurable.comp (measurable_frameDeriv
+        (Q := fun ω => natural 𝓑 fun b => Φ (ω, b)) 𝓗.L_cont hFm fun ω =>
+          (hFc ω).differentiable one_ne_zero)
     · exact (𝓑.jac _ (ha p.1).measurable (ha p.1).noAtoms p.2).1
-    · exact invariant_det hΓ hFc (equivariant_natural hΓ ha hΦ)
+    · exact invariant_det (F := fun ω => natural 𝓑 fun b => Φ (ω, b)) hΓ hFc
+        (equivariant_natural hΓ ha hΦ)
     · refine ae_of_all _ fun p => ?_
       have h1 : (frameDeriv 𝓗.L (roundTrip 𝓑 Φ S (Real.pi / 2) p.1) p.2).det =
           (frameDeriv 𝓗.L (natural 𝓑 fun b => Φ (p.1, b)) (S p.1 p.2)).det *

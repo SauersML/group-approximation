@@ -29,8 +29,7 @@ theorem frameDeriv_comp (L : E → E ≃L[ℝ] E) {F S : E → E} {y : E}
   refine ContinuousLinearMap.ext fun v => ?_
   change L (F (S y)) (fderiv ℝ (fun y => F (S y)) y ((L y).symm v)) =
     L (F (S y)) (fderiv ℝ F (S y) ((L (S y)).symm (L (S y) (fderiv ℝ S y ((L y).symm v)))))
-  rw [h1, ContinuousLinearEquiv.symm_apply_apply]
-  rfl
+  rw [h1, ContinuousLinearEquiv.symm_apply_apply, ContinuousLinearMap.comp_apply]
 
 theorem frameDeriv_id (L : E → E ≃L[ℝ] E) (y : E) :
     frameDeriv L (fun y => y) y = ContinuousLinearMap.id ℝ E := by
@@ -114,7 +113,10 @@ theorem bar_mix_smul (hΓ : IsometricAction 𝓗 𝓑 Γ) {Ψ Ψ' : B → B} (h�
   congr 1
   rw [mix, mix, Measure.map_add _ _ (hΓ.measurable_boundary g), Measure.map_smul,
     Measure.map_smul]
-  simp only
+  change ENNReal.ofReal (Real.cos s ^ 2) • 𝓗.ν (g • y) +
+      ENNReal.ofReal (Real.sin s ^ 2) • (𝓗.ν (h • z)).map Ψ' =
+    ENNReal.ofReal (Real.cos s ^ 2) • (𝓗.ν y).map (fun b => g • b) +
+      ENNReal.ofReal (Real.sin s ^ 2) • ((𝓗.ν z).map Ψ).map fun b => g • b
   rw [map_ν_smul hΓ hΨ.measurable hΨ' g h hae z, hΓ.ν_smul]
 
 /-- The natural maps are equivariant. -/
@@ -129,9 +131,9 @@ theorem det_frameDeriv_smul (hΓ : IsometricAction 𝓗 𝓑 Γ) {F F' : E → E
     (hF : Differentiable ℝ F) (hF' : Differentiable ℝ F') (g h : Γ)
     (heq : ∀ z, F' (h • z) = g • F z) (z : E) :
     (frameDeriv 𝓗.L F' (h • z)).det = (frameDeriv 𝓗.L F z).det := by
-  have h1 : frameDeriv 𝓗.L (fun z => F' (h • z)) z = frameDeriv 𝓗.L (fun z => g • F z) z := by
-    congr 1
-    exact funext heq
+  have h1 : (frameDeriv 𝓗.L (fun z => F' (h • z)) z).det =
+      (frameDeriv 𝓗.L (fun z => g • F z) z).det := by
+    rw [show (fun z => F' (h • z)) = fun z => g • F z from funext heq]
   rw [frameDeriv_comp 𝓗.L (S := fun z : E => h • z) (hF' _) (hΓ.differentiable h z),
     frameDeriv_comp 𝓗.L (F := fun z : E => g • z) (hΓ.differentiable g _) (hF z), det_comp,
     det_comp, hΓ.det_eq_one, hΓ.det_eq_one, mul_one, one_mul] at h1

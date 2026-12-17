@@ -156,10 +156,13 @@ theorem integral_peak_mot (hδ : ∀ ξ : Bary.Boundary E,
     (hy : ‖y‖ < 1) (F : E → ℝ) (s : ℝ) :
     ∫ x in ball (0 : E) 1, F (M.mot y x) * Real.exp (-((h + 2 * s) * M.ell y x)) * peak s ‖x‖ =
       ∫ x in ball (0 : E) 1, F x * peak s ‖x‖ := by
-  have h1 := integral_image_eq_integral_abs_det_fderiv_smul (volume : Measure E)
-    measurableSet_ball (fun x hx =>
-      (hasFDerivAt_mot (M := M) hy (mem_ball_zero_iff.1 hx)).hasFDerivWithinAt) (mot_injOn hy)
-    fun x => F x * peak s ‖x‖
+  have h1 : ∫ x in M.mot y '' ball (0 : E) 1, F x * peak s ‖x‖ =
+      ∫ x in ball (0 : E) 1, |(fderiv ℝ (M.mot y) x).det| *
+        (F (M.mot y x) * peak s ‖M.mot y x‖) :=
+    integral_image_eq_integral_abs_det_fderiv_smul (volume : Measure E)
+      measurableSet_ball (fun x hx =>
+        (hasFDerivAt_mot (M := M) hy (mem_ball_zero_iff.1 hx)).hasFDerivWithinAt) (mot_injOn hy)
+      fun x => F x * peak s ‖x‖
   rw [mot_image hy] at h1
   rw [h1]
   refine setIntegral_congr_fun measurableSet_ball fun x hx => ?_

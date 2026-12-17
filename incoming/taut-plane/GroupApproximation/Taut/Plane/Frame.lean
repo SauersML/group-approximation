@@ -166,9 +166,8 @@ theorem form_add (x v : E) : M.form (M.φ x) (M.φ (x + v)) =
       rw [M.lines.symm, M.lines.self, real_inner_comm]
     have h2 : ⟪(ξ : E), (ξ : E)⟫ = 1 := by
       rw [real_inner_self_eq_norm_sq, norm_eq_of_mem_sphere ξ, one_pow]
-    rw [M.form_smul_unit, M.form_smul_unit, map_add, map_smul, M.lines.self, inner_add_left,
-      inner_add_right, inner_add_right, real_inner_smul_left, real_inner_smul_left,
-      real_inner_smul_left, real_inner_smul_right, real_inner_smul_right, h1, h2]
+    rw [M.form_smul_unit, M.form_smul_unit, map_add, map_smul, M.lines.self]
+    simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right, h1, h2]
     ring
 
 theorem form_zero_right (x : E) : M.form (M.φ x) (M.φ 0) = 0 := by
@@ -239,11 +238,13 @@ theorem norm_fderiv_mot (hx : ‖x‖ < 1) (v : E) :
     exact (h.continuousAt.eventually_lt continuousAt_const h').filter_mono nhdsWithin_le_nhds
   filter_upwards [h6, self_mem_nhdsWithin] with t ht ht0
   have ht0' : t ≠ 0 := ht0
+  have hi : (t ^ 2)⁻¹ * t ^ 2 = 1 := inv_mul_cancel₀ (pow_ne_zero 2 ht0')
   have h7 := norm_mot_add (M := M) hx ht.le
   rw [M.form_smul_right, norm_smul, mul_pow, Real.norm_eq_abs, sq_abs] at h7
+  change _ = ‖t⁻¹ • (M.mot x (x + (0 + t) • v) - M.mot x (x + (0 : ℝ) • v))‖ ^ 2 * M.q x (x + t • v)
   rw [zero_add, hx0, mot_self hx, sub_zero, norm_smul, mul_pow, norm_inv, Real.norm_eq_abs, inv_pow,
     sq_abs, mul_assoc, h7]
-  field_simp
+  linear_combination (-(M.form (M.φ x) (M.φ v) + (1 - ‖x‖ ^ 2) * ‖v‖ ^ 2)) * hi
 
 /-! ### The determinant -/
 
@@ -280,7 +281,7 @@ theorem det_sq_self {δ : ℕ} (hδ : ∀ ξ : Bary.Boundary E,
       have h2 := hr v
       generalize ‖fderiv ℝ (M.mot x) x v‖ ^ 2 = d at h2 ⊢
       generalize ⟪M.lines.proj ξ v, v⟫ = c at h2 ⊢
-      generalize ‖x‖ ^ 2 = r at h2 ha1 ⊢
+      generalize ‖x‖ ^ 2 = r at h2 ha1
       have h3 : a ^ 2 * (1 - r) ^ 2 = 1 := by rw [← mul_pow, ha1, one_pow]
       linear_combination a ^ 2 * h2 - d * h3 + (a * ‖v‖ ^ 2 - a * c) * ha1
     have hsym : ∀ v w, ⟪(a • LinearMap.id + (a ^ 2 - a) • (M.lines.proj ξ : E →ₗ[ℝ] E)) v, w⟫ =
@@ -309,8 +310,8 @@ theorem det_sq_self {δ : ℕ} (hδ : ∀ ξ : Bary.Boundary E,
     rw [ha2, hm, Nat.add_sub_cancel_left] at h1
     have h3 : (fderiv ℝ (M.mot x) x).det ^ 2 = (a ^ 2) ^ δ * a ^ m := h1
     rw [h3, hm]
-    calc (a ^ 2) ^ δ * a ^ m * (1 - ‖x‖ ^ 2) ^ (δ + m + δ) =
-        (a * (1 - ‖x‖ ^ 2)) ^ (δ + m + δ) := by ring
+    generalize 1 - ‖x‖ ^ 2 = w at ha1 ⊢
+    calc (a ^ 2) ^ δ * a ^ m * w ^ (δ + m + δ) = (a * w) ^ (δ + m + δ) := by ring
       _ = 1 := by rw [ha1, one_pow]
 
 /-- The determinant of the motions. -/
@@ -422,8 +423,9 @@ theorem det_fr_pos (y : E) : 0 < (M.fr y).det := by
     exact LinearMap.det_id
   by_contra h3
   rw [not_lt] at h3
-  obtain ⟨t, ht⟩ := mem_range_of_exists_le_of_exists_ge (c := (0 : ℝ)) h1
-    ⟨1, by rwa [one_smul]⟩ ⟨0, by rw [h2]; exact zero_le_one⟩
+  have h4 : (M.fr ((1 : ℝ) • y)).det ≤ 0 := by rwa [one_smul]
+  obtain ⟨t, ht⟩ := mem_range_of_exists_le_of_exists_ge (c := (0 : ℝ)) h1 ⟨1, h4⟩
+    ⟨0, zero_le_one.trans_eq h2.symm⟩
   exact det_fr_ne_zero _ ht
 
 variable [FiniteDimensional ℝ E]

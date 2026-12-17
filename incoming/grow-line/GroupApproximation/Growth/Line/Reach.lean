@@ -88,7 +88,7 @@ theorem sum_drop (e' : E) (f : ℝ → ℝ≥0∞) (h : f ((ω e).2 i) = 0) :
   by_cases h1 : e' = e
   · subst h1
     rw [Function.update_self]
-    exact sum_dropRing (ω e') i f h
+    exact sum_dropRing _ _ f h
   · rw [Function.update_of_ne h1]
 
 open Classical in

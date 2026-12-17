@@ -2,6 +2,7 @@ import GroupApproximation.Taut.Deform.Natural
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
+import Mathlib.Analysis.Convex.PathConnected
 
 /-!
 # A natural map that preserves volume is an isometry
@@ -90,7 +91,7 @@ theorem dist_natural_le_dist (𝓑 : Barycentre 𝓗) {Ψ : B → B} (hΨ : Admi
       refine (neg_le_abs _).trans ((abs_real_inner_le_norm _ _).trans ?_)
       rw [𝓗.norm_u, one_mul, norm_L_fderiv_natural 𝓑 hiso]
       exact (hc t (interior_subset ht)).2)
-    0 (Set.left_mem_Icc.2 zero_le_one) 1 (Set.right_mem_Icc.2 zero_le_one) zero_le_one
+    0 ⟨le_rfl, zero_le_one⟩ 1 ⟨zero_le_one, le_rfl⟩ zero_le_one
   simp only [h0, h1] at h2
   linarith
 
@@ -142,6 +143,7 @@ theorem natural_surjective (𝓑 : Barycentre 𝓗) {Ψ : B → B} (hΨ : Admiss
       rw [dist_natural 𝓑 hΨ hiso] at h8
       exact h8.le
     exact Set.image_subset_range _ _ (closure_minimal h7 h6 h5)
+  haveI : PreconnectedSpace E := ⟨(convex_univ : Convex ℝ (Set.univ : Set E)).isPreconnected⟩
   exact Set.range_eq_univ.1 (IsClopen.eq_univ ⟨h2, h1⟩ (Set.range_nonempty _))
 
 /-- **A natural map with Jacobian `±1` everywhere is an isometry of the space onto itself.** -/

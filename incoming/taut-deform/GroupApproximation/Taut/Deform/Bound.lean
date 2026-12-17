@@ -127,8 +127,8 @@ theorem mix_prob {Ψ : B → B} (hΨ : Measurable Ψ) (p : ℝ × E × E) :
     Real.cos_sq_add_sin_sq, ENNReal.ofReal_one]
 
 omit [FiniteDimensional ℝ E] [BorelSpace E] in
-theorem mix_noAtoms {Ψ : B → B} (hΨa : ∀ y, NoAtoms ((𝓗.ν y).map Ψ))
-    (p : ℝ × E × E) : NoAtoms (mix 𝓗 Ψ p) := by
+theorem mix_noAtoms {Ψ : B → B} (hΨa : ∀ y, NullSingletonClass ((𝓗.ν y).map Ψ))
+    (p : ℝ × E × E) : NullSingletonClass (mix 𝓗 Ψ p) := by
   haveI := 𝓗.noAtoms p.2.1
   haveI := hΨa p.2.2
   constructor
@@ -171,10 +171,11 @@ theorem weighted_form_bound {c h A A' X V R : ℝ} (hc0 : 0 ≤ c) (hc1 : c ≤ 
 theorem integral_inner_sq_le (μ : Measure B) [IsProbabilityMeasure μ] {g : B → E}
     (hg : Measurable g) (hg1 : ∀ b, ‖g b‖ ≤ 1) (v : E) :
     ∫ b, ⟪g b, v⟫ ^ 2 ∂μ ≤ ‖v‖ ^ 2 := by
+  have h2 : ∀ b, ⟪g b, v⟫ ^ 2 ≤ ‖v‖ ^ 2 := fun b => by
+    rw [← sq_abs ⟪g b, v⟫]
+    exact pow_le_pow_left₀ (abs_nonneg _) (abs_inner_le (hg1 b) v) 2
   have h1 : ∫ b, ⟪g b, v⟫ ^ 2 ∂μ ≤ ∫ _, ‖v‖ ^ 2 ∂μ :=
-    integral_mono (integrable_inner_sq μ hg hg1 v) (integrable_const _) fun b => by
-      rw [← sq_abs]
-      exact pow_le_pow_left₀ (abs_nonneg _) (abs_inner_le (hg1 b) v) 2
+    integral_mono (integrable_inner_sq μ hg hg1 v) (integrable_const _) h2
   simpa using h1
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
@@ -184,7 +185,7 @@ theorem frameDeriv_apply (L : E → E ≃L[ℝ] E) (Q : E → E)
 omit [FiniteDimensional ℝ E] [BorelSpace E] in
 /-- The derivative of the deformation, by the chain rule. -/
 theorem fderiv_bar_mix (𝓑 : Barycentre 𝓗) {Ψ : B → B} (hΨ : Measurable Ψ)
-    (hΨa : ∀ y, NoAtoms ((𝓗.ν y).map Ψ)) (s : ℝ) (S : E → E) {y : E}
+    (hΨa : ∀ y, NullSingletonClass ((𝓗.ν y).map Ψ)) (s : ℝ) (S : E → E) {y : E}
     (hS : DifferentiableAt ℝ S y) :
     fderiv ℝ (fun y => 𝓑.bar (mix 𝓗 Ψ (s, y, S y))) y =
       (fderiv ℝ (fun p => 𝓑.bar (mix 𝓗 Ψ p)) (s, y, S y)).comp
@@ -201,7 +202,7 @@ theorem fderiv_bar_mix (𝓑 : Barycentre 𝓗) {Ψ : B → B} (hΨ : Measurable
 of `S`, with a constant that does not depend on the time `s`, the point or the map `Ψ`. -/
 theorem minorNorm_frameDeriv_mix_le (𝓑 : Barycentre 𝓗)
     (hDef : DeformationBound E E E) {Ψ : B → B} (hΨ : Measurable Ψ)
-    (hΨa : ∀ y, NoAtoms ((𝓗.ν y).map Ψ)) (s : ℝ) (S : E → E) {y : E}
+    (hΨa : ∀ y, NullSingletonClass ((𝓗.ν y).map Ψ)) (s : ℝ) (S : E → E) {y : E}
     (hS : DifferentiableAt ℝ S y) {k : ℕ} (hk : 3 ≤ k) :
     minorNorm k (frameDeriv 𝓗.L (fun y => 𝓑.bar (mix 𝓗 Ψ (s, y, S y))) y) ≤
       (2 * 𝓗.h) ^ k * 2 ^ (k - 1) *
@@ -221,7 +222,7 @@ theorem minorNorm_frameDeriv_mix_le (𝓑 : Barycentre 𝓗)
       Real.cos s ^ 2 * ∫ b, ⟪𝓗.u b q, w⟫ ^ 2 ∂𝓗.ν y +
         Real.sin s ^ 2 * ∫ b, ⟪𝓗.u (Ψ b) q, w⟫ ^ 2 ∂𝓗.ν (S y) := by
     intro w
-    have h1 := integral_mix 𝓗 hΨ (s, y, S y)
+    have h1 := integral_mix 𝓗 hΨ (s, y, S y) (f := fun b => ⟪𝓗.u b q, w⟫ * ⟪𝓗.u b q, w⟫)
       ((measurable_inner_left m1 w).mul (measurable_inner_left m1 w))
       fun b => abs_inner_mul_le (n1 b q) (n1 b q) w w
     rw [𝓑.H_apply, h1]
@@ -233,7 +234,8 @@ theorem minorNorm_frameDeriv_mix_le (𝓑 : Barycentre 𝓗)
     ((Real.cos s ^ 2 * 𝓗.h) • B₁) _ ((Real.sin s ^ 2 * 𝓗.h) • B₂) (frameDeriv 𝓗.L S y) 𝓗.h
     (𝓑.pair _ q) 𝓗.h_pos.le ?_ ?_ ?_ k hk
   · intro v w
-    rw [ContinuousLinearMap.smul_apply, real_inner_smul_left, hB₁]
+    change ⟪(Real.cos s ^ 2 * 𝓗.h) • B₁ v, w⟫ ^ 2 ≤ _
+    rw [real_inner_smul_left, hB₁]
     refine weighted_form_bound (sq_nonneg _) (Real.cos_sq_le_one s)
       (sq_integral_mul_le (integrable_inner_sq _ m1 (fun b => n1 b q) w)
         (integrable_inner_sq _ (𝓗.u_meas y) (fun b => n1 b y) v)
@@ -242,7 +244,8 @@ theorem minorNorm_frameDeriv_mix_le (𝓑 : Barycentre 𝓗)
     rw [hH w]
     exact le_add_of_nonneg_right (mul_nonneg (sq_nonneg _) (i2 w))
   · intro v w
-    rw [ContinuousLinearMap.smul_apply, real_inner_smul_left, hB₂]
+    change ⟪(Real.sin s ^ 2 * 𝓗.h) • B₂ v, w⟫ ^ 2 ≤ _
+    rw [real_inner_smul_left, hB₂]
     refine weighted_form_bound (sq_nonneg _) (Real.sin_sq_le_one s)
       (sq_integral_mul_le (integrable_inner_sq _ m2 (fun b => n1 (Ψ b) q) w)
         (integrable_inner_sq _ (𝓗.u_meas (S y)) (fun b => n1 b (S y)) v)
@@ -254,13 +257,21 @@ theorem minorNorm_frameDeriv_mix_le (𝓑 : Barycentre 𝓗)
   · refine ContinuousLinearMap.ext fun v => ext_inner_right ℝ fun w => ?_
     have h4 := 𝓑.deriv Ψ hΨ hΨa (s, y, S y) ((𝓗.L y).symm v)
       (fderiv ℝ S y ((𝓗.L y).symm v)) w
-    rw [ContinuousLinearMap.comp_apply, frameDeriv_apply, fderiv_bar_mix 𝓗 𝓑 hΨ hΨa s S hS,
-      ContinuousLinearMap.add_apply,
-      inner_add_left, ContinuousLinearMap.comp_apply, ContinuousLinearMap.smul_apply,
-      ContinuousLinearMap.smul_apply, real_inner_smul_left, real_inner_smul_left, hB₁, hB₂]
-    simp only [← hq] at h4 ⊢
-    rw [ContinuousLinearEquiv.apply_symm_apply] at h4
-    rw [mul_assoc, mul_assoc, frameDeriv_apply]
+    have h5 : frameDeriv 𝓗.L (fun y => 𝓑.bar (mix 𝓗 Ψ (s, y, S y))) y v =
+        𝓗.L q (fderiv ℝ (fun p => 𝓑.bar (mix 𝓗 Ψ p)) (s, y, S y)
+          (0, (𝓗.L y).symm v, fderiv ℝ S y ((𝓗.L y).symm v))) := by
+      rw [frameDeriv_apply, fderiv_bar_mix 𝓗 𝓑 hΨ hΨa s S hS, hq]
+      rfl
+    have h6 : ⟪((Real.cos s ^ 2 * 𝓗.h) • B₁ +
+        ((Real.sin s ^ 2 * 𝓗.h) • B₂).comp (frameDeriv 𝓗.L S y)) v, w⟫ =
+        Real.cos s ^ 2 * 𝓗.h * ∫ b, ⟪𝓗.u b q, w⟫ * ⟪𝓗.u b y, v⟫ ∂𝓗.ν y +
+          Real.sin s ^ 2 * 𝓗.h * ∫ b, ⟪𝓗.u (Ψ b) q, w⟫ *
+            ⟪𝓗.u b (S y), frameDeriv 𝓗.L S y v⟫ ∂𝓗.ν (S y) := by
+      change ⟪(Real.cos s ^ 2 * 𝓗.h) • B₁ v +
+        (Real.sin s ^ 2 * 𝓗.h) • B₂ (frameDeriv 𝓗.L S y v), w⟫ = _
+      rw [inner_add_left, real_inner_smul_left, real_inner_smul_left, hB₁, hB₂]
+    simp only [← hq, ContinuousLinearEquiv.apply_symm_apply] at h4
+    rw [h6, ContinuousLinearMap.comp_apply, h5, mul_assoc, mul_assoc]
     exact h4
 
 end Mix

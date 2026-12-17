@@ -417,7 +417,10 @@ theorem mot_mot {x : E} (hy : ‖y‖ < 1) (hx : ‖x‖ < 1) (hp : ‖p‖ ≤ 
 
 /-- The inverse of `mot y` is `mot (mot y 0)`. -/
 theorem mot_inv_mot (hy : ‖y‖ < 1) (hp : ‖p‖ ≤ 1) : M.mot (M.mot y 0) (M.mot y p) = p := by
-  rw [mot_mot hy (by rw [norm_zero]; exact one_pos) hp, mot_zero_left]
+  have h0 : ‖(0 : E)‖ < 1 := by
+    rw [norm_zero]
+    exact one_pos
+  rw [mot_mot hy h0 hp, mot_zero_left]
 
 theorem norm_mot_zero (hy : ‖y‖ < 1) : ‖M.mot y 0‖ < 1 :=
   norm_mot_lt hy (by rw [norm_zero]; exact one_pos)

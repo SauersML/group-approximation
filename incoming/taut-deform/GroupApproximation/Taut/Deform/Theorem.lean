@@ -41,7 +41,7 @@ theorem vol_ne_zero : 𝓗.vol ≠ 0 := by
   rw [h, Measure.absolutelyContinuous_zero_iff] at h1
   have h2 := isOpen_univ.measure_ne_zero (volume : Measure E) Set.univ_nonempty
   rw [h1] at h2
-  exact h2 rfl
+  exact h2 (by simp)
 
 section Admissible
 
@@ -139,8 +139,9 @@ theorem exists_equivariant_isometries [MeasurableSingletonClass B] (𝓑 : Baryc
     equivariant_natural hΓ (ha i) (hΦe i)
   have hJm : ∀ i, Measurable fun p : Ω × E =>
       (frameDeriv 𝓗.L (natural 𝓑 fun b => Φ' i (p.1, b)) p.2).det := fun i =>
-    ContinuousLinearMap.continuous_det.measurable.comp (measurable_frameDeriv 𝓗.L_cont (hFm i)
-      fun ω => (hFc i ω).differentiable one_ne_zero)
+    ContinuousLinearMap.continuous_det.measurable.comp (measurable_frameDeriv
+      (Q := fun ω => natural 𝓑 fun b => Φ' i (ω, b)) 𝓗.L_cont (hFm i) fun ω =>
+        (hFc i ω).differentiable one_ne_zero)
   -- the measures on the quotients
   have hfin : ∀ i, IsFiniteMeasure ((m.prod 𝓗.vol).restrict (X i ×ˢ D)) := fun i => ⟨by
     rw [Measure.restrict_apply_univ, Measure.prod_prod]
@@ -158,11 +159,18 @@ theorem exists_equivariant_isometries [MeasurableSingletonClass B] (𝓑 : Baryc
       (fun ω => natural 𝓑 fun b => Φ' i (ω, b)) d := by
     intro i
     haveI := hfin i
-    refine lemma4 i (!i) _ (hFm i) (hFc i) (hFe i) fun k hk => ?_
-    exact integrable_minorNorm (hFm i) (hFc i) (integrable_const _)
+    refine lemma4 i (!i) (fun ω => natural 𝓑 fun b => Φ' i (ω, b)) (hFm i) (hFc i) (hFe i) fun k hk => ?_
+    exact integrable_minorNorm (Q := fun ω => natural 𝓑 fun b => Φ' i (ω, b)) (hFm i) (hFc i)
+      (integrable_const _)
       fun p => minorNorm_natural_le 𝓑 (ha i p.1) (by omega) p.2
-  obtain ⟨d, hd⟩ := hdeg true
-  obtain ⟨d', hd'⟩ := hdeg false
+  obtain ⟨d, hd⟩ : ∃ d : ℤ, HasDegree ((m.prod 𝓗.vol).restrict (X true ×ˢ D))
+      ((m.prod 𝓗.vol).restrict (X false ×ˢ D)) (Invariant (Γ := Γ) m false)
+      (fun p => (frameDeriv 𝓗.L (natural 𝓑 fun b => Φ' true (p.1, b)) p.2).det)
+      (fun ω => natural 𝓑 fun b => Φ' true (ω, b)) d := hdeg true
+  obtain ⟨d', hd'⟩ : ∃ d : ℤ, HasDegree ((m.prod 𝓗.vol).restrict (X false ×ˢ D))
+      ((m.prod 𝓗.vol).restrict (X true ×ˢ D)) (Invariant (Γ := Γ) m true)
+      (fun p => (frameDeriv 𝓗.L (natural 𝓑 fun b => Φ' false (p.1, b)) p.2).det)
+      (fun ω => natural 𝓑 fun b => Φ' false (ω, b)) d := hdeg false
   have hd0 : d ≠ 0 := by
     haveI := hfin false
     exact natural_degree_ne_zero hN hΓ (i := false) (j := true) (hne false) (hΦ'm true) (ha true)
@@ -178,14 +186,16 @@ theorem exists_equivariant_isometries [MeasurableSingletonClass B] (𝓑 : Baryc
       |(frameDeriv 𝓗.L (natural 𝓑 fun b => Φ' true (ω, b)) y).det| = 1 := by
     haveI := hfin true
     haveI := hfin false
-    have h1 := (abs_jac_eq_one (fun _ => ae_of_all _ fun _ _ => rfl)
+    have h1 := (abs_jac_eq_one (Inv₁ := Invariant (Γ := Γ) m true)
+      (Inv₂ := Invariant (Γ := Γ) m false) (fun _ => ae_of_all _ fun _ _ => rfl)
       (fun _ => ae_of_all _ fun _ _ => rfl) hd hd' hd0 hd'0 (hJm true).aestronglyMeasurable
       (ae_of_all _ fun p => (𝓑.jac _ (ha true p.1).measurable (ha true p.1).noAtoms p.2).1)
       (ae_of_all _ fun p => (𝓑.jac _ (ha false p.1).measurable (ha false p.1).noAtoms p.2).1)).2
     have h2 := ae_ae_of_ae_restrict hinv hΓ.measurePreserving true (hXm true) (hX true) hDm hD
       (P := fun p : Ω × E =>
         |(frameDeriv 𝓗.L (natural 𝓑 fun b => Φ' true (p.1, b)) p.2).det| = 1) (fun γ => by
-        filter_upwards [invariant_det hΓ (hFc true) (hFe true) γ] with ω hω y h
+        filter_upwards [invariant_det (F := fun ω => natural 𝓑 fun b => Φ' true (ω, b)) hΓ (hFc true)
+          (hFe true) γ] with ω hω y h
         have h3 : (frameDeriv 𝓗.L (natural 𝓑 fun b => Φ' true (γ • ω, b)) (side true γ • y)).det =
             (frameDeriv 𝓗.L (natural 𝓑 fun b => Φ' true (ω, b)) y).det := hω y
         change |(frameDeriv 𝓗.L (natural 𝓑 fun b => Φ' true (ω, b)) y).det| = 1
@@ -207,7 +217,8 @@ theorem exists_equivariant_isometries [MeasurableSingletonClass B] (𝓑 : Baryc
       (measure_toMeasurable _).trans (ae_iff.1 hjac)⟩
   refine ⟨fun ω => if ω ∈ T then id else natural 𝓑 fun b => Φ' true (ω, b), fun y => ?_,
     fun ω => ?_, fun γ => ?_⟩
-  · have h1 : (fun ω => (if ω ∈ T then id else natural 𝓑 fun b => Φ' true (ω, b)) y) =
+  · change Measurable fun ω => (if ω ∈ T then id else natural 𝓑 fun b => Φ' true (ω, b)) y
+    have h1 : (fun ω => (if ω ∈ T then id else natural 𝓑 fun b => Φ' true (ω, b)) y) =
         fun ω => if ω ∈ T then y else natural 𝓑 (fun b => Φ' true (ω, b)) y := by
       funext ω
       split_ifs <;> rfl
