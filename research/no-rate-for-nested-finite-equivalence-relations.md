@@ -48,7 +48,7 @@ The proof is short for one reason: the agreement of two pieces is counted only a
 
 - The question for actions is from T. Delabie, J. Koivisto, F. Le Maître and R. Tessera ([arXiv:2002.00719](https://arxiv.org/abs/2002.00719), Question 1.5). See `no-quantitative-ornstein-weiss-theorem` for this question, for its first answer and for the literature.
 - The pattern of blocks that differ in the length of their runs is due to J. Feldman (1976); see `no-quantitative-dye-theorem`. The step from one extension to actions of all amenable groups is the lifting lemma of `no-quantitative-ornstein-weiss-theorem`; the argument for entropy 0 is from the review.
-- A. M. Vershik (survey [arXiv:1705.06619](https://arxiv.org/abs/1705.06619), Section 6.4) states that standardness of filtrations can be violated along an arbitrary sequence. This is close to Theorem B: it is the case in which the pieces have to agree exactly along a sequence.
+- A. M. Vershik (survey [arXiv:1705.06619](https://arxiv.org/abs/1705.06619), Section 6.4) states that standardness of filtrations can be violated along an arbitrary sequence. This is the case of Theorem B in which the pieces have to agree exactly along a sequence. It does not give Theorem B by itself, since a filtration can be matched with the standard one at a very small rate and still not be standard. Vershik mentions in the same section dyadic filtrations that are not standard but become standard along the even times; these are matched at the rate `n + 1`. More examples of this kind are in G. Ceillier and C. Leuridan, [arXiv:1208.0110](https://arxiv.org/abs/1208.0110).
 
 ## What is not claimed
 
