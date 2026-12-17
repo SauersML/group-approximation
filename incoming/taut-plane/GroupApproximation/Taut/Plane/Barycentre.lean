@@ -14,7 +14,8 @@ norms: the surface measure of the sphere is the measure seen from the centre (`M
 the lines are given by a linear map on symmetric matrices that preserves the trace, the identity and
 positivity (`isLinear_cayleyLines`). So the inequality of G. Besson, G. Courtois and S. Gallot for
 the Jacobian of the natural map holds, and `cayleyBarycentre` has all the properties that the
-deformation uses. For the Cayley plane this inequality is due to Y. Ruan, arXiv:2203.14418.
+deformation uses. For the Cayley plane this inequality is due to Y. Ruan, Math. Z. 306 (2024), Paper
+No. 4, Corollary 4.9 (arXiv:2203.14418).
 -/
 
 open MeasureTheory Metric Set
