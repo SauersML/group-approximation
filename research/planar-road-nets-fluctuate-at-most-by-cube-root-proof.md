@@ -86,7 +86,7 @@ All variables below are replaced by their minimum with `n^4`. What happens off `
 *[slab].* The event now reads: *using only points in the rectangle and only edges of length `<= (log s)^2` with both ends at distance `>= (log s)^2` from its boundary, there is a route from a vertex within `(log s)^C` of the left face centre to one within `(log s)^C` of the right face centre, of cost at most `s - c_1 R(s)`.* For Delaunay also a witness disc of radius `<= (log s)^2/2` is required. These edges are decided inside the rectangle.
 Proof as there: cut off the two end pieces, at a cost `(log s)^C = o(R(s))`.
 
-*[flat].* `E F(0) >= n - C lam^6`, by joining independent strips and (d). The rest as there.
+*[flat].* `E F(0) >= n - C lam^6`, by joining independent strips and (d). The upper tail of `F(0)` comes from that of `T_n`: by [direction] a shortest free route from `0` to `n e_1` stays in the strip except within `(log n)^C` of its ends, so `F(0) <= T_n + (log n)^C` outside an event of probability smaller than every power of `n`. The rest as there.
 
 **A power lower bound without condition (S).** *[polylower] holds: `q(n) >= c n^(1/20)`.* Condition (S) is replaced by `mu > 1`.
 
@@ -162,7 +162,7 @@ without shift. So `E U~ - E U <= C lam^7 E sum_p 1_{E_p(h_0,c)}` up to the error
 *Proof.* As there. Prefixes and tails are polygonal paths in a planar graph; two of them meet only if they have a common vertex, and at common vertices the inequalities for `D` give the distance to the contact. Edges have length `<= lam <= h`. Each source `(0,a)*` is joined to the outside of the strip by the segment to `(0,a)`, which no edge crosses (Lemma 2.2). A tail ends at a vertex `t` at distance `<= lam` from the right face; join it to the face by a horizontal segment. If a prefix crosses this segment, it has a vertex `v` within `2 lam` of `t`, and `D(v) >= D(t) - C lam^6`; so up to an error `<= h` the estimate for a common vertex
 holds. The connection of three disjoint connected sets with two discs and an outer point is the same `K_{3,3}`. QED
 
-## 4. The change near a contact ([growth], Sections 4 to 6)
+## 4. The change near a contact ([growth], Sections 5 to 7)
 
 All inequalities there are used with errors `O(h)`; `h >= lam^8` covers every error of Lemma 2.1. `s` is a record in `[h^100, h^4000]`, `k = ceil(A_* log h)`, `l = ks`, `H = kR(s)`, `w = k w(s)`, and `h = o(H)` by [many]. If `h^6000 >= n`, all contacts are boundary contacts, and only that part of the count is needed.
 
@@ -188,7 +188,7 @@ Iterating, `J(h) <= C h^C` for all `h >= h_0`, with constants that do not depend
 
 By Lemma 3.1 with `J(h_0) <= (log n)^C`: `E(F(a)-F(b))^2 <= (1 + |a-b|)(log n)^(C_9)` for all `a, b`. Indeed move `a` towards `b` by unit steps until the distance is below `lam^10`; there Lemma 2.1(c) bounds the square by `C lam^20`.
 
-Suppose `q(n)/(n^(1/3) (log n)^(C_9))` is unbounded. It attains new maxima at a diverging sequence of `n`, and these `n` are records. Put `Q = q(n)`, `W = (nQ)^(1/2)`. As in [growth], Section 7, with [flat] and costs restricted to two tubes (the edges in a tube are decided in its `lam`-neighbourhood),
+Suppose `q(n)/(n^(1/3) (log n)^(C_9))` is unbounded. It attains new maxima at a diverging sequence of `n`, and these `n` are records. Put `Q = q(n)`, `W = (nQ)^(1/2)`. As in [growth], Section 8, with [flat] and costs restricted to two tubes (the edges in a tube are decided in its `lam`-neighbourhood),
 
     2 Var F(0)/Q^2 <= C (1 + 4HW)(log n)^(C_9)/Q^2 + o_H(1) + o_n(1),
     W (log n)^(C_9)/Q^2 = (q(n)/n^(1/3))^(-3/2) (log n)^(C_9) <= (log n)^(-C_9/2) * o(1).
