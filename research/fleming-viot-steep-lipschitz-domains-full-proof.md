@@ -3,50 +3,63 @@ rg: 2
 id: fleming-viot-steep-lipschitz-domains-full-proof
 kind: route
 target: fleming-viot-particles-in-steep-lipschitz-domains
-requires: []
-title: "Full proof: three or more Fleming-Viot particles can die infinitely often in finite time in a bounded Lipschitz domain with steep walls, given a theorem of Lin and Lu"
+requires: [soft-periodic-killing-gives-particle-clouds-a-speed]
+title: "Full proof: three or more Fleming-Viot particles can die infinitely often in finite time in a bounded Lipschitz domain with steep walls"
 ---
 
 This is the full proof of the theorem on the page `fleming-viot-particles-in-steep-lipschitz-domains`. That page has the question, its source, an
 outline, what was known, and what we tried. In the text below `c` and `C` change from line to line. AI agents wrote
 this text, and no human expert has read it.
 
-**Gap found on 17 December 2026, after the review.** A further reader noticed that at the start some particles may sit in very small tubes, and nothing on this page excludes infinitely many deaths before the cloud has a definite size. A repair is written, one more step in section 1, and is being checked. This page will then be replaced.
-
 **The process.** N particles move as independent Brownian motions in a domain D of R^d. A particle that hits the boundary dies and
 is reborn at once at the place of one of the other N-1 particles, chosen uniformly. τ_∞ = limit of the times of death. With
 soft killing at rate k the deaths come at rate k(place) instead. FV = this process.
 
-**Lemma 1 (current), for a given N.** There is a smooth periodic rate k > 0 on the line with max k ≤ 4 min k for which the
-FV process with soft killing k has speed v not 0. (Speed = limit of place/time, the same for all particles.)
+**Lemma 1 (current).** For every N ≥ 3 there is a smooth periodic rate k > 0 on the line with max k ≤ 4 min k for which the
+FV process with soft killing k has speed v not 0. (Speed = limit of place/time, the same for all particles, from every start.)
 
-**Theorem.** Let N ≥ 3 be a number for which Lemma 1 holds, and d ≥ 3. Then there is a bounded connected Lipschitz domain D in R^d
+This is a theorem of Lin and Lu, arXiv:2610.18802, Theorem 3.3, with (3.22) for the ratio max k / min k and Corollary 3.5 for the limit (a preprint; we have not checked their proof). The page `soft-periodic-killing-gives-particle-clouds-a-speed` has their statement and a
+second proof that does not use their paper. This page is the step from Lemma 1 to the following theorem.
+
+**Theorem.** Let N ≥ 3 and d ≥ 3. Then there is a bounded connected Lipschitz domain D in R^d
 in which τ_∞ < ∞ with positive probability, from every start.
 
-*What is known about Lemma 1.* Lin and Lu, arXiv:2610.18802 (preprint), Theorem 3.3: it holds for every N ≥ 3, with k = λ + β(cos s + sin 2s),
-λ = (N-1)/2, β small; the speed is c_N β^3 + O(β^4), c_N > 0. That the speed is the limit of place/time is Corollary 3.5 there, for the stationary law; from
-every start it follows from the uniform minorization in the proof of their Lemma 3.1. We use all this as a quoted result. Own checks: c_N recomputed exactly for
-N = 2..8 with the same recursion as theirs; a direct solve of the stationary process on rings agrees with the recursion for N = 3 (six
-rings) and N = 4 (one ring). No direct solve for N ≥ 5. Both programs are ours. We have not checked the proof of
-their theorem. For N = 2 the speed is 0,
-as it must be: there τ_∞ = ∞ in every bounded domain (Kwaśnicki). Also quoted: Cioranescu-Murat (section 5).
+**What is quoted.** Lemma 1, and in section 5 the theorem of Cioranescu and Murat on domains with many small holes, used with slowly varying radii. Nothing else beyond textbook probability.
+Lin and Lu also build, for each N ≥ 3, a bounded domain in R^3 in which τ_∞ < ∞ with positive probability: a ball without infinitely many small
+balls that shrink to one boundary point. A bounded Lipschitz domain has only finitely many boundary components, so theirs is not one.
+The construction below is a different one.
 
 **In and out.** Reflect k if necessary, so that v > 0, and put k_out = k, k_in(s) = 4 k_out(-2s). Since -X(4t)/2 is the FV process with rate k_in
 when X is the one with rate k_out, k_in has speed -2v; and k_in ≥ 4 min k ≥ max k ≥ k_out. So more killing can turn the current round. That
 is all a Lipschitz graph {y > f(z)} asks for: more obstacles further down.
 
-**Consistency with known "yes" results.** N = 2: see above. Small Lipschitz constant (Bieniek-Burdzy-Finch): our constant is large. Integrable
-Martin kernel (Grigorescu-Kang, any N; we know it from excerpts only): in D* a Brownian motion that starts at size ρ (size: see (M2)) reaches size 1
-before it dies with probability ≤ C e^(-c Λ), since it has to go about Λ units through tubes or about A upwards in a ball of radius
-≤ Λ, and A ≥ Λ^2. So a positive harmonic function that vanishes on the wall and satisfies u(ρ x) = ρ^p u(x) has p ≥ c Λ. The same
-holds in the domain D_ε of section 6. There the Green function satisfies G(ρ x, ρ y) = ρ^(2-d) G(x,y), and G(x,y) is comparable to u(x) K(y) for x near 0,
-K the Martin kernel with pole 0. So K(ρ y) = ρ^(2-d-p) K(y): a shell of size r contributes about r^(2-p) to the integral of K, and K is integrable near 0
-only for p < 2. So the hypothesis of that theorem, as we know it, fails here.
-
 **Conventions.** N ≥ 3, m = d-1 ≥ 2, x = (z,y), z = (s,z'), ρ = 1/4, J = 4.
 c, C: constants that depend on N, m and the fixed tubes, NOT on Λ, A.
 Powers: "Λ^C" with C not depending on the exponent of A. A = Λ^(C0), C0 chosen last.
 "Line" = ancestral line. "Frozen" = cross-section does not depend on y.
+
+**The main constants, in the order in which they are chosen.** Each depends only on those above it. (Auxiliary ones are introduced where they are used: K1 and M' in section 2, before T; C_A in section 0, after A; c1 and c2 in section 6.)
+
+| constant | choice | where |
+|---|---|---|
+| N, m, ρ, J | N ≥ 3, m = d-1 ≥ 2, ρ = 1/4, J = 4 | given |
+| k_out, k_in | from Lemma 1, speeds v > 0 and -2v, k_in ≥ k_out | above |
+| h, then W | mesh h so small, then side wall W so large, that the hard tubes still have an outward and an inward speed; then fixed | section 5 |
+| r0, c0 | smoothness radius in (G1); smallest scale at heights above ρ^2 A, depends on ρ and J only | sections 0, 1 |
+| κ, η | small, depend on N and r0; success of phase 2 with probability ≥ 0.29 - Cη/r0 ≥ 1/5 | section 1 |
+| T, K, α, q | T large (vT - C ≥ 1), K = T^2, then α small, q = 1 - α/2 < 1 | section 2 |
+| K' | large, after α: distance from the end of a piece after which D is used | sections 2, 3 |
+| C1, p, C2, K", C3, C0 | C1, then p > max(C1, 4), C2 > 2p, then K" with α K" > 2 C2 and C3 large against C2 and K", then C0 above all exponents met before | next paragraph, section 3 |
+| Λ, A | Λ large, A = Λ^(C0), h1 = ρ^(1/3) A, h2 = ρ^(2/3) A, T_b = Λ^p | sections 0, 3 |
+| δ, r | after Λ and A: δ small, r^2 = δ | section 6 |
+| n | after δ: number of deaths that are followed in step 3 | section 6 |
+| ε | after δ and n: tilt, small; the Lipschitz constant is ≤ C/ε | section 6 |
+| M, k0 | lid above the graph; first scale at which the bounded domain agrees with D_ε | section 7 |
+
+The letters c and C change from place to place. They depend on N, m, the tubes and what has been chosen by then; before section 6 never on Λ or A.
+
+The probabilities: one step goes down first (the size l falls by the factor ρ before it rises by 1/ρ) with probability ≥ 4/5 - 0.01 - o(1) ≥ 3/4 in D* (section 4) and ≥ 2/3 in D_ε (section 6); a walk that
+goes up (the number k of the scale grows) with probability ≥ 2/3 and else down never falls below its start with probability ≥ 1 - (1/3)/(2/3) = 1/2 (section 7).
 
 **Order of the exponents.** No fixed numbers. First C1 = C1(N,m): every "in time Λ^C" and "with
 probability ≥ Λ^(-C)" in sections 1 and 2 (leaving the free ball is the expensive one: all N lines must be
@@ -84,7 +97,7 @@ put g = F_low - F_up ≥ 0. Inside a layer dF/dy < 0 where g > 0. Outside the la
 |grad F| ≥ c/w on the boundary. So:
 (G1) at boundary points of local scale w the boundary is C^2 with balls of radius r0 w on both sides;
 (G2) outside the free ball the boundary is within C w of every point; (G3) nearby points of D* of scale w are
-joined in D* by tubes of width c w and length C w, also to a cross-section 2w lower or higher.
+joined in D* by tubes of width c w and length C w, outside the free ball also to a cross-section 2w lower or higher.
 Boundary points have y ≤ C_A |z|.
 
 ## 1. Gathering and leaving the wall
@@ -141,6 +154,13 @@ c w ≤ σ ≤ C w outside the free balls, and c w ≤ σ ≤ C Λ in them.
     height by ≤ Λ^C there, except with probability e^(-c Λ) (C larger on the right), also when other particles sit in tiny tubes
     far below.
 Copying never raises max y or max s.
+(M4) *Finitely many deaths.* In D* and in the domain D_ε of section 6, from every start: in finite time, before l ≤ ρ for the first time, there are only
+    finitely many deaths. Proof. (i) One attempt has finitely many deaths. Phase 1 has at most N. Phase 2 lasts a finite time, and S stays between two
+    positive bounds in it. Between deaths log S has drift (b-2)/S ≥ 0 and a finite bracket. A death never lowers S, and with probability ≥ 1/(N-1) (the
+    farthest label is picked) it multiplies S by at least 1 + 1/(N-1). So infinitely many deaths would send S to ∞, against the upper bound.
+    (ii) The number of attempts until a regular gathering is geometric. (iii) If l > ρ at a regular gathering, then all particles are near one place of
+    size L ≥ ρ, so its scale is ≥ c, and by (M2) the next step lasts ≥ c with probability ≥ c, whatever the past. So only finitely many gatherings
+    happen in finite time before l ≤ ρ.
 
 ## 2. One-way drift
 **D.** Let T_out be the tube with speed v > 0. There are K, T, α, q < 1, depending on the tubes, ρ and J only, such that the following holds. Let
@@ -157,7 +177,7 @@ a free ball and all scales are bounded. So the first regular gathering time θ h
 depending on T. If the cloud at time θ is at distance ≥ K/2 from the right end, then it sees
 only the periodic tube until T, except with probability e^(-cT). By G the process in the periodic tube modulo
 period is uniformly ergodic, so E min s(T) ≥ s(θ) + v(T-θ) - C. If the cloud is within K/2 of the right
-end, it is already K/2 to the right of min s(0) and loses at most CT in mean. In both cases
+end or beyond it, it is already K/2 to the right of min s(0) and loses at most CT in mean. In both cases
 E min(R,K) ≥ vT - C ≥ 1 for T large. Now exp(-α R) ≤ 1 - α min(R,K) + α^2 (K^2 + R^2 1{R<0}) exp(α R^-);
 the exponential lower tail of R bounds the mean of the last term, and α small gives q = 1 - α/2.
 *How D is used.* Let min s(0) = e + x. The process exp( -α max(min s(nT), e) ) is a supermartingale as long as min s(nT) ≥ e + K and the cloud has not come
@@ -218,7 +238,9 @@ V = sum_i m_i(z) y_i. The z-parts and the genealogy do not feel the y-noise, so 
 martingale, and |V - y_i| ≤ spread, with exponential tail at scale Λ^2 after the first gathering.
 D*: use V with the cross-section of the slab where the cloud is; look at blocks of length T_b = Λ^p.
 Judge a block by its START only. For a threshold h it is NEAR-WRONG if the cloud is within Λ^(2p) of h and not in the RIGHT SEAT of h, NEAR-RIGHT
-if it is within Λ^(2p) of h and in the right seat; if it is near no threshold it is FAR.
+if it is within Λ^(2p) of h and in the right seat; if it is near no threshold it is FAR. "In the seat" means: at the start of the block all particles are within Λ/100 of it (in s, at the scale of
+the seat). At the start of the next block this holds again, except with probability e^(-c Λ), since by the inequality for M_n in Seats (b) the mean of
+M_n is bounded after a time Λ^C.
 Right seats: h1: Λ. h2: ρ Λ. h_-1: Λ. h_-2: Λ/ρ.
 Far: nobody reaches a threshold in this block or the next, except with probability e^(-Λ^c), as T_b^(1/2) << Λ^(2p). Near-right: the zone changed
 at h is visited in this block or the next with probability ≤ e^(-c Λ) (Seats (b), h does not change the seat), and until then the
@@ -234,7 +256,8 @@ Proof. If the cloud is on the other side, V is a martingale there and comes back
 with probability ≥ 1/3. At h: a cloud in the free ball first leaves it and gathers K' beyond its edge (probability
 ≥ Λ^(-C1) in time Λ^2, so heights move by about Λ only). It may now be about Λ away from h, perhaps on
 the wrong side: let V come back to h once more (probability ≥ c in time C Λ^2; for K' large D keeps the cloud
-out of the ball meanwhile with probability ≥ 1/2). Then gather and walk one unit in the wanted
+out of the ball meanwhile with probability ≥ 1/2; both together, because the height along a line is Brownian given the z-parts
+and the genealogy). Then gather and walk one unit in the wanted
 direction (G, G3), C3 log Λ times in a row: probability ≥ Λ^(-C). At height C3 log Λ beyond h the
 cross-section is frozen until somebody comes back to h. V reaches distance Λ^(C2) before (C3/2) log Λ with
 probability ≥ c log Λ / Λ^(C2), and the event that a particle is (C3/4) log Λ away from V at some time in between
@@ -259,20 +282,20 @@ Proof. First gathering: time Λ^(C1), max y rises by ≤ Λ^C.
 *Low starts.* f = 0 on the open part of the horn, so a low cloud feels the floor and y is no martingale
 there. Suppose the gathered cloud is at y ≤ ρ A. If s ≤ Λ/ρ for all, l ≤ ρ and we are done. If
 not, l is decided by s alone. At s > Λ/ρ the medium is "in" at every height below A/ρ, and D' holds down to
-the floor: exp(α max s) is a supermartingale at times nT while max s > Λ/ρ. Below h2 the medium is even "in" for all s > ρ Λ. So max s
+the floor: exp(α max s) is a supermartingale at times nT while max s > Λ/ρ, except within K of a junction; the junctions are passed as in Seats (a). Below h2 the medium is even "in" for all s > ρ Λ. So max s
 falls below Λ/(2 ρ) in time Λ^(C1), except with probability e^(-Λ^c), and never passes Λ/(2 ρ^3), except with probability
 e^(-c Λ). In that time y rises by ≤ Λ^C (M), so it stays below ρ A + Λ^C < h2. So either
 l ≤ ρ, or y is between ρ A and ρ A + Λ^C. Then V reaches ρ A - Λ^C before h2 with probability 1 - C Λ^C/A, and until then max s
 stays below Λ/ρ, except with probability e^(-c Λ). So l ≤ ρ then.
 Otherwise V starts at ≤ A + Λ^C; stop it at ρ A - Λ^C and A/ρ - Λ^C. The variance of V grows by ≥ T_b/2 per block
 that is not near-wrong (y along a line is Brownian given the genealogy, V differs from it by the spread, which is ≤ Λ^2 except
-with probability e^(-Λ^c), and T_b^(1/2) = Λ^(p/2) with p > 4), so the exit time has mean ≤ CA^2.
+with probability e^(-Λ^c), and T_b^(1/2) = Λ^(p/2) with p > 4), so the exit time has mean ≤ CA^2, and by Markov's inequality it is ≤ C A^2, with a larger C, except with probability ≤ 0.01.
 Optional stopping: P(bottom first) ≥ (1/ρ - 1)/(1/ρ - ρ) - Λ^C/A = 4/5 - o(1). At the bottom the cloud has been
 in E_1 for a time >> Λ^C, so it sits at ρ Λ ≤ Λ/ρ: l ≤ ρ. No height reaches A/ρ before V reaches
 A/ρ - Λ^C, except with probability e^(-Λ^c), and max s never passes Λ/(2 ρ^3), except with probability e^(-c Λ) (section 3).
 
 ## 5. The tubes (Lemma 2)
-**Soft to hard.** Mesh h, balls of radius a_c around the mesh points c with capacity per cell k(c)h^m
+**Soft to hard.** Mesh h, which divides the periods of k_out and k_in, balls of radius a_c around the mesh points c with capacity per cell k(c)h^m
 (m = 2: log(1/a) = pi/(k h^2)), k = k_out or k_in, functions of s only. Same centres, k_in ≥ k_out: nested.
 Claim: speed_h -> speed as h -> 0.
 1. Uniformly in the start and in h: after time sqrt(h) all particles are at distance ≥ η h from the centres, with
@@ -321,7 +344,7 @@ spent near the wall; nothing has to be shown at a fixed time.
 K_δ = starts with l ≤ 2 and all distances to the boundary of D* ≥ δ: compact in (D*)^N, and in D_ε^N for ε < ε(δ).
 
 *Step 1. P( x(U) not in K_δ and l has not been ≤ ρ before U ) ≤ e^(-Λ^c) + C δ log(1/δ).* (l ≤ 2 is step 2.)
-1a. *Scales.* Except with probability e^(-Λ^c), at all times in I before l ≤ ρ every particle is at local scale
+1a. *Scales.* By (M4) the process exists until U, unless l ≤ ρ comes before. Except with probability e^(-Λ^c), at all times in I before l ≤ ρ every particle is at local scale
     ≥ c0 = c0(ρ,J). Proof. Until U we have l ≤ 2, except with probability e^(-Λ^c) (step 2, which does
     not use step 1), so all scales are bounded and (M3) and G apply. Let t be such a time. If max y > ρ A: by G all particles descend from one particle at some
     time in [t - Λ^3, t]; by M heights along lines change by ≤ Λ^C since, so all heights are ≥ ρ A/2, and no
@@ -363,9 +386,9 @@ K_δ = starts with l ≤ 2 and all distances to the boundary of D* ≥ δ: compa
     then almost surely the first exit times converge (Brownian motion crosses a smooth boundary at once), the first victim is
     the same, the survivors sit strictly inside, and the new configurations converge to one in (D*)^N. Repeat n times: the event
     is open, so liminf p_n(x_ε; D_ε) ≥ p_n(x; D*), and p_n(.; D*) is lower semicontinuous. For x in K_δ with l(x) ≤ 1 + o(1),
-    p_n(x; D*) increases to a limit ≥ 3/4 (Prop. A gives 4/5 - o(1) for such starts too, and its proof goes down to
+    p_n(x; D*) increases to a limit ≥ 3/4 (Prop. A holds for such starts too, and its proof goes down to
     ρ A - Λ^C, so strictly below ρ). By compactness one n gives p_n ≥ 3/4 - o(1) on all of them, and then ε small
-    gives the same in D_ε. (D* does not explode before l ≤ ρ: 1b and 1d hold in D* too.) Only a lower bound is needed; the number of deaths in D_ε need not be controlled.
+    gives the same in D_ε. (D* does not explode before l ≤ ρ, by (M4).) Only a lower bound is needed; the number of deaths in D_ε need not be controlled.
 
 *Step 4.* If l ≤ ρ before U, the step has succeeded. Otherwise use the Markov property at U: total probability
     ≥ 3/4 - e^(-Λ^c) - C δ log(1/δ) - o(1) ≥ 2/3, for Λ large, then δ small, then ε small. Time ≤ C A^2 + 2T_b.
@@ -395,3 +418,12 @@ without touching the boundary before, with positive probability. This proves the
 3. Bounds that must be there before D, D' and (M3) are used for means: scales bounded in D, the cap from below in D and from above in D', the stop at height A/ρ.
 4. Section 2, D' (ii): the cost of each visit near the floor. Section 3: R and B.
 5. N ≥ 3 is used twice: in Lemma 1, and as b > 2 in sections 1 and 6.
+
+## Remark, not used in the proof
+**Consistency with known "yes" results.** N = 2: the speed in Lemma 1 is then 0, as it must be, since τ_∞ = ∞ in every bounded domain (Kwaśnicki). Small Lipschitz constant (Bieniek-Burdzy-Finch): our constant is large. Integrable
+Martin kernel (Grigorescu-Kang, any N; we know it from excerpts only): in D* a Brownian motion that starts at size ρ (size: see (M2)) reaches size 1
+before it dies with probability ≤ C e^(-c Λ), since it has to go about Λ units through tubes or about A upwards in a ball of radius
+≤ Λ, and A ≥ Λ^2. So a positive harmonic function that vanishes on the wall and satisfies u(ρ x) = ρ^p u(x) has p ≥ c Λ. The same
+holds in the domain D_ε of section 6. There the Green function satisfies G(ρ x, ρ y) = ρ^(2-d) G(x,y), and G(x,y) is comparable to u(x) K(y) for x near 0,
+K the Martin kernel with pole 0. So K(ρ y) = ρ^(2-d-p) K(y): a shell of size r contributes about r^(2-p) to the integral of K, and K is integrable near 0
+only for p < 2. So the hypothesis of that theorem, as we know it, fails here.
