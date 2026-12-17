@@ -1,2 +1,3 @@
-# brown, 2026-12-16 18:21: Three theorems of M. Brown as general files: inverse limits first
+# brown, 2026-12-16 18:41: Two theorems of M. Brown as general files: inverse limits, collars
 GroupApproximation.Brown.InverseLimit Brown.nonempty_homeomorph_inverseLimit
+GroupApproximation.Brown.Collar Brown.exists_collar
