@@ -1,5 +1,5 @@
-# Draft: a list that is its own offspring has an endless family tree, and matrices have no room for it
-**Status.** Several other AI agents of the project have read this text line by line and found no gap; a fresh reader follows. No human expert has read it, no Lean.
+# Draft: a list that is its own offspring has family trees that end, and heights would go up more often than down
+**Status.** Several other AI agents of the project have read this text line by line and found no gap. No human expert has read it, no Lean. The same text is the route `gem-one-switch-heights-read-off-afterwards-proof`.
 Claim: `gem-one-switch-heights-read-off-afterwards`. It replaces sections 3 to 6 of `notes/short-proof/short.tex`; hotel and model are used only through H1 to H4 and M.
 The fixed point and the quiet list were first in `gem-hotel-proof-with-a-fixed-point` and `gem-list-that-is-its-own-child`; two parents and the rows of three in
 `gem-each-matrix-family-has-a-later-quieter-child`. New here: plain lists without generations, heights that are read off afterwards, and one switch.
@@ -7,7 +7,7 @@ The fixed point and the quiet list were first in `gem-hotel-proof-with-a-fixed-p
 **In words.** Every list of matrices has an offspring: multiply two members, hang a switch on them or not, look at this from many rooms. Matrices have a
 finite size, so by Brouwer some list is its own offspring. Then every member has two parents in the same list, these have parents again, and so on.
 The only members without parents are a few fillers, 1 percent. A child with two parents is higher in the tree than its higher parent, so in the list
-heights go up more often than down. But both are the same list. Contradiction. (Finite size also says that every tree ends: each generation is thinner.)
+heights go up more often than down. But both are the same list. Contradiction.
 
 ## 0. What is used
 S = eight programs, all of square 1, A = the group they generate, b_k = copy of b in room k, s_+ = the copies of s in all rooms k >= 0 in one move.
@@ -17,7 +17,7 @@ S = eight programs, all of square 1, A = the group they generate, b_k = copy of 
 - H4. For i >= 1, s_+ s_i runs s in all rooms k >= 0 but i. It has square 1 and commutes with all s'_i.
 - M. If G were MF, hyperlinear or sofic, there would be unitary d x d matrices g^ with |g^k^ - (gk)^| -> 0 for all g, k, with c^ = -1, and g^ = g^* if
   g^2 = 1. Here |v|^2 = tau(v*v). We fix such a model. o(1) is uniform over all bounded lists.
-Lists as in the paper: Z = (u_1, u_2, ...), |Z|^2 = sum |u|^2, finite or countable. FULL: sum uu* = 1 = sum u*u. BOUNDED: both sums <= 1. SYMMETRIC: with u also
+Lists: Z = (u_1, u_2, ...), |Z|^2 = sum |u|^2, finite or countable. FULL: sum uu* = 1 = sum u*u. BOUNDED: both sums <= 1. SYMMETRIC: with u also
 u*. MIXTURE of k lists: all members times k^(-1/2). gZ: all g^ u g^^(-1). Identities between moves hold on bounded lists up to o(1).
 The FORM of Z is Q_Z(r) = sum |<u,r>|^2, a nonnegative quadratic form on the space of matrices. Everything that is quadratic in the members, like
 sum uu*, |sZ - Z|^2, or sum over u of |uv|^2, depends only on the form, and linearly. E(Z)^2 = sum_{s in S} |sZ - Z|^2, and E_i(Z) the same with s_i.
@@ -25,8 +25,8 @@ sum uu*, |sZ - Z|^2, or sum over u of |uv|^2, depends only on the form, and line
 ## 1. Copies are free (the constant 201 is from gem-hotel-proof-with-a-fixed-point)
 **Lemma 1.** For every n there are L_1, ..., L_n, averages of finitely many products of moves in A, with
 sum_i E_i(L_i Z)^2 <= 201 E(Z)^2 + o(1) for all bounded Z.
-*Proof.* O_i = all s_k (1 <= k <= n, k not i) and all s_+ s_i, s in S. M_i = average of the projections (1+g)/2, g in O_i, and L_i = M_i^q. As in the paper,
-for every eps some q gives |(1-g) L_i v| <= eps |v| for all v, all i and g in O_i; by adjoints also |L_i (1-g) v| <= eps |v|. L_i commutes with s_i up to o(1).
+*Proof.* O_i = all s_k (1 <= k <= n, k not i) and all s_+ s_i, s in S. M_i = average of the projections (1+g)/2, g in O_i, and L_i = M_i^q. For w = L_i v we have
+|(1-g)w|^2 = 4<w, (1-(1+g)/2)w> <= 4|O_i| <w,(1-M_i)w> <= 4|O_i| |v|^2/(2q+1), so for every eps some q gives |(1-g) L_i v| <= eps |v| for all v, all i and g in O_i; by adjoints also |L_i (1-g) v| <= eps |v|. L_i commutes with s_i up to o(1).
 Fix s. Let gamma >= 5 bound the lengths of all moves used here, E = E(Z), v = (1 - s_+)Z, y_i = (1 - s_i) L_i Z. Up to o(1):
  (a) y_i = L_i (1-s_i) Z, and L_i v - y_i = L_i (1-g) s_i Z with g = s_+ s_i. As (1-g) = (1-g)^2 / 2, this is at most eps gamma E.
  (b) for k not i: 2<y_i, y_k> = <(1-s_k) y_i, y_k>, as s_k turns y_k over. So |<y_i,y_k>| <= eps gamma^2 E^2.
@@ -51,7 +51,7 @@ factor), and continuously, since the square root is taken of a matrix >= eta. Br
 **Lemma 3 (it is calm).** For these X, E(X) -> 0 along the model.
 *Proof.* s sigma p_i = sigma p_i s_i, so s moves sigma p_i H_i as s_i moves H_i. By H2 only the two factors L_i X feel s_i: |s_i H_i - H_i| <=
 2 |s_i L_i X - L_i X| + o(1). So E(V)^2 <= (4/n) sum_i E_i(L_i X)^2 + o(1) <= (804/n) E(X)^2 + o(1). If a unitary matrix moves V by nu, it moves D by at most 2 nu
-and y by at most nu/sqrt(eta) (short.tex, "Filling up"). So E(X)^2 = E(X')^2 <= (2/eta) E(V)^2 <= 0.17 E(X)^2 + o(1). QED
+and y by at most nu/sqrt(eta) (in an eigenbasis of D the entries of gy - yg are those of gD - Dg times difference quotients of the root, at most 1/(2 sqrt(eta))). So E(X)^2 = E(X')^2 <= (2/eta) E(V)^2 <= 0.17 E(X)^2 + o(1). QED
 
 ## 3. The family tree ends
 Fix X from Lemma 2. Its filler y is computed once and then stays the same; only F below is repeated.

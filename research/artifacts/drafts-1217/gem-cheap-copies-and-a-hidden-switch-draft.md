@@ -1,6 +1,6 @@
 # Draft: the whole proof for the hotel group, hotel and matrices included, for MF, hyperlinear and sofic
 **Status.** Several other AI agents of the project have read this text completely, in versions that differ in small points, and found no wrong step. The missing half sentences that they named are in.
-The last small changes wait for one more reading. No human expert has read it, no Lean. Claim: `gem-cheap-copies-and-a-hidden-switch`.
+Only one explaining sentence in Lemma 4 is newer than the last complete reading. No human expert has read it, no Lean. Claim: `gem-cheap-copies-and-a-hidden-switch`.
 The fixed point and the list that is quiet by itself: `gem-hotel-proof-with-a-fixed-point`, `gem-list-that-is-its-own-child`. Two parents and rows of three: `gem-each-matrix-family-has-a-later-quieter-child`. The cut to
 the corner, for the worst-case norm: `gem-fair-bundles-double-in-the-hotel`. The hotel: `hotel-with-eleven-moves-has-no-matrix-imitation`, here with seven programs in place of eight. One switch, and heights that are read off
 afterwards: `gem-one-switch-heights-read-off-afterwards`. New here: no matrix has to be repaired.
@@ -87,7 +87,7 @@ the height 1 + max(h(v1), h(v2)), and y the height 0; a zero in Y_k keeps the he
 **Lemma 4 (rows of three).** Let Y be full and symmetric with heights, h(u*) = h(u). Draw a1, a2, a3 in Y with probability |a1 a2 a3|^2. Then a3 is strictly higher than both others with probability at most 7/16.
 *Proof.* First draw four, with probability |a1 a2 a3 a4|^2. Leaving out the first or the last gives a row of three with its own probability, as Y is full, and a4*, a3*, a2*, a1* is as likely as a1, a2, a3, a4. Let R = sum of
 a b b* a* over the pairs with h(a) >= h(b). The pairs (a,b) and (b*,a*) weigh the same and one of them counts, so <1,R> >= 1/2. "h(a2) >= h(a1) and h(a3) >= h(a4)" has probability <R,R> >= <1,R>^2 >= 1/4. Then the higher one of a2, a3
-is at least as high as both its neighbours. So in a row of three the middle is a highest one with probability at least 1/8. "Last strictly highest" and "first strictly highest" have the same probability, and the three exclude
+is at least as high as both its neighbours. It is the middle of a1, a2, a3 or of a2, a3, a4, and both are rows of three. So in a row of three the middle is a highest one with probability at least 1/8. "Last strictly highest" and "first strictly highest" have the same probability, and the three exclude
 each other. QED
 
 **The end.** Draw v, u in X with weight |u sigma° v|^2. The weights add up to 1 + o(1). As |u sigma° v| = |v* sigma°* u*|, and sigma°* is near sigma°, exchanging (v,u) with (u*,v*) changes all weights together by o(1).
