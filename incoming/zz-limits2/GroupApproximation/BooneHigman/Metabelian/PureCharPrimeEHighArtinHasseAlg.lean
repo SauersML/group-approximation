@@ -280,6 +280,56 @@ def eHighArtinHasse_theta (V : Submodule L (M → L))
 
 #audit_axioms GroupApproximation.BooneHigman.Metabelian.Coprimary.eHighArtinHasse_theta
 
+/-- `θ` is injective if `V` separates the points of `M`. -/
+theorem eHighArtinHasse_theta_injective (V : Submodule L (M → L))
+    (htrans : ∀ m : M, ∀ f ∈ V, (fun x => f (x + m)) ∈ V)
+    (hsep : ∀ m : M, m ≠ 0 → ∃ f ∈ V, f m ≠ f 0) :
+    Function.Injective (eHighArtinHasse_theta V htrans) := by
+  intro a b hab
+  have h1 : eHighArtinHasse_trans V htrans a = eHighArtinHasse_trans V htrans b :=
+    congrArg Subtype.val hab
+  by_contra hne
+  have hne' : Multiplicative.toAdd a - Multiplicative.toAdd b ≠ 0 :=
+    sub_ne_zero.mpr fun h => hne (Multiplicative.toAdd.injective h)
+  obtain ⟨f, hf, hfm⟩ := hsep _ hne'
+  have h2 : f (-Multiplicative.toAdd b + Multiplicative.toAdd a) =
+      f (-Multiplicative.toAdd b + Multiplicative.toAdd b) :=
+    congrArg (fun φ : Module.End L V => ((φ ⟨f, hf⟩ : V) : M → L) (-Multiplicative.toAdd b)) h1
+  rw [neg_add_cancel, neg_add_eq_sub] at h2
+  exact hfm h2
+
+#audit_axioms GroupApproximation.BooneHigman.Metabelian.Coprimary.eHighArtinHasse_theta_injective
+
+/-- `θ` turns the action on `M` into the action on the translation algebra. -/
+theorem eHighArtinHasse_theta_act (act : Q → M → M)
+    (hadd : ∀ q x y, act q (x + y) = act q x + act q y)
+    (hmul : ∀ q r x, act (q * r) x = act q (act r x)) (hone : ∀ x, act 1 x = x)
+    (V : Submodule L (M → L)) (htrans : ∀ m : M, ∀ f ∈ V, (fun x => f (x + m)) ∈ V)
+    (hact : ∀ q : Q, ∀ f ∈ V, (fun x => f (act q x)) ∈ V) (q : Q) (m : M) :
+    eHighArtinHasse_theta V htrans (Multiplicative.ofAdd (act q m)) =
+      eHighArtinHasse_sigma act hadd hmul hone V htrans hact q
+        (eHighArtinHasse_theta V htrans (Multiplicative.ofAdd m)) := by
+  apply Subtype.ext
+  show eHighArtinHasse_trans V htrans (Multiplicative.ofAdd (act q m)) =
+    eHighArtinHasse_conj act hmul hone V hact q
+      (eHighArtinHasse_trans V htrans (Multiplicative.ofAdd m))
+  rw [eHighArtinHasse_conj_trans act hadd hmul hone V htrans hact, toAdd_ofAdd]
+
+#audit_axioms GroupApproximation.BooneHigman.Metabelian.Coprimary.eHighArtinHasse_theta_act
+
+/-- Translations commute, so the translation algebra is a commutative ring. -/
+@[reducible]
+def eHighArtinHasse_commRing (V : Submodule L (M → L))
+    (htrans : ∀ m : M, ∀ f ∈ V, (fun x => f (x + m)) ∈ V) :
+    CommRing (eHighArtinHasse_alg V htrans) :=
+  have hB : IsMulCommutative (eHighArtinHasse_alg V htrans) :=
+    Algebra.isMulCommutative_adjoin L (by
+      rintro _ ⟨a, rfl⟩ _ ⟨b, rfl⟩
+      rw [← map_mul, ← map_mul, mul_comm a b])
+  { (eHighArtinHasse_alg V htrans).toRing with mul_comm := hB.is_comm.comm }
+
+#audit_axioms GroupApproximation.BooneHigman.Metabelian.Coprimary.eHighArtinHasse_commRing
+
 /-- **Finite commutative algebras from invariant function spaces.**  Take a finite-dimensional,
 translation-stable, `act`-stable, point-separating `V ⊆ (M → L)`.  Then `M` embeds
 multiplicatively and `Q`-equivariantly into a finite-dimensional commutative `L`-algebra on
@@ -295,36 +345,12 @@ theorem eHighArtinHasse_exists_units_of_polyFun (act : Q → M → M)
       ∃ (θ : Multiplicative M →* B) (σ : Q →* (B ≃ₐ[L] B)), Function.Injective θ ∧
         ∀ (q : Q) (m : M),
           θ (Multiplicative.ofAdd (act q m)) = σ q (θ (Multiplicative.ofAdd m)) := by
-  have hcomm : ∀ x ∈ Set.range (eHighArtinHasse_trans V htrans),
-      ∀ y ∈ Set.range (eHighArtinHasse_trans V htrans), x * y = y * x := by
-    rintro _ ⟨a, rfl⟩ _ ⟨b, rfl⟩
-    rw [← map_mul, ← map_mul, mul_comm a b]
-  haveI hB : IsMulCommutative (eHighArtinHasse_alg V htrans) :=
-    Algebra.isMulCommutative_adjoin L hcomm
-  letI instB : CommRing (eHighArtinHasse_alg V htrans) :=
-    { (eHighArtinHasse_alg V htrans).toRing with mul_comm := hB.is_comm.comm }
-  refine ⟨eHighArtinHasse_alg V htrans, instB, Subalgebra.algebra (eHighArtinHasse_alg V htrans),
-    inferInstance,
-    eHighArtinHasse_theta V htrans, eHighArtinHasse_sigma act hadd hmul hone V htrans hact,
-    ?_, ?_⟩
-  · intro a b hab
-    have h1 : eHighArtinHasse_trans V htrans a = eHighArtinHasse_trans V htrans b :=
-      congrArg Subtype.val hab
-    by_contra hne
-    have hne' : Multiplicative.toAdd a - Multiplicative.toAdd b ≠ 0 :=
-      sub_ne_zero.mpr fun h => hne (Multiplicative.toAdd.injective h)
-    obtain ⟨f, hf, hfm⟩ := hsep _ hne'
-    have h2 : f (-Multiplicative.toAdd b + Multiplicative.toAdd a) =
-        f (-Multiplicative.toAdd b + Multiplicative.toAdd b) :=
-      congrArg (fun φ : Module.End L V => ((φ ⟨f, hf⟩ : V) : M → L) (-Multiplicative.toAdd b)) h1
-    rw [neg_add_cancel, neg_add_eq_sub] at h2
-    exact hfm h2
-  · intro q m
-    apply Subtype.ext
-    show eHighArtinHasse_trans V htrans (Multiplicative.ofAdd (act q m)) =
-      eHighArtinHasse_conj act hmul hone V hact q
-        (eHighArtinHasse_trans V htrans (Multiplicative.ofAdd m))
-    rw [eHighArtinHasse_conj_trans act hadd hmul hone V htrans hact, toAdd_ofAdd]
+  have hfin : Module.Finite L (eHighArtinHasse_alg V htrans) := inferInstance
+  exact ⟨eHighArtinHasse_alg V htrans, eHighArtinHasse_commRing V htrans,
+    Subalgebra.algebra (eHighArtinHasse_alg V htrans), hfin, eHighArtinHasse_theta V htrans,
+    eHighArtinHasse_sigma act hadd hmul hone V htrans hact,
+    eHighArtinHasse_theta_injective V htrans hsep,
+    eHighArtinHasse_theta_act act hadd hmul hone V htrans hact⟩
 
 #audit_axioms GroupApproximation.BooneHigman.Metabelian.Coprimary.eHighArtinHasse_exists_units_of_polyFun
 

@@ -79,6 +79,14 @@ theorem suslinR2Ind_mem_of_leftInverse {ι R : Type*} [Fintype ι] [DecidableEq 
 
 #audit_axioms GroupApproximation.BooneHigman.Metabelian.Absorption.suslinR2Ind_mem_of_leftInverse
 
+/-- The dilations by `b` and by `c`, with `b c = 1`, as ring maps: one undoes the other. -/
+theorem suslinR2Ind_compRingHom_leftInverse {b c : S} (hbc : b * c = 1) (p : S[X]) :
+    compRingHom (C c * X) (compRingHom (C b * X) p) = p := by
+  rw [coe_compRingHom_apply, coe_compRingHom_apply]
+  exact suslinR2Ind_comp_dilate hbc p
+
+#audit_axioms GroupApproximation.BooneHigman.Metabelian.Absorption.suslinR2Ind_compRingHom_leftInverse
+
 /-- **Undoing a dilation.**  If `b c = 1` and the dilate `σ(b X)` is elementary, then so is
 `σ`. -/
 theorem suslinR2Ind_mem_of_dilate {ι : Type*} [Fintype ι] [DecidableEq ι] {b c : S}
@@ -86,9 +94,7 @@ theorem suslinR2Ind_mem_of_dilate {ι : Type*} [Fintype ι] [DecidableEq ι] {b 
     (h : elementaryMatrixUnitMap (compRingHom (C b * X)) σ ∈ elementaryGroup ι S[X]) :
     σ ∈ elementaryGroup ι S[X] :=
   suslinR2Ind_mem_of_leftInverse (compRingHom (C b * X)) (compRingHom (C c * X))
-    (fun p => by
-      rw [coe_compRingHom_apply, coe_compRingHom_apply]
-      exact suslinR2Ind_comp_dilate hbc p) σ h
+    (suslinR2Ind_compRingHom_leftInverse hbc) σ h
 
 #audit_axioms GroupApproximation.BooneHigman.Metabelian.Absorption.suslinR2Ind_mem_of_dilate
 
