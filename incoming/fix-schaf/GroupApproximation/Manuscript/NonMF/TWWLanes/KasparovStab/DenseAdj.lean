@@ -100,7 +100,8 @@ theorem isApprox_inl (hE : IsCompleteModule E) (x : ℕ → E.carrier)
     exact e.mp h
   · have hd : ((truncate s z, (0 : E.carrier)) : (prod (standardModule ℕ B) E).carrier)
           - ((z, (0 : E.carrier)) : (prod (standardModule ℕ B) E).carrier)
-        = ((truncate s z - z, (0 : E.carrier)) : (prod (standardModule ℕ B) E).carrier) :=
+        = ((@id (standardModule ℕ B).carrier (truncate s z) - z, (0 : E.carrier)) :
+          (prod (standardModule ℕ B) E).carrier) :=
       Prod.ext rfl (sub_self (0 : E.carrier))
     refine ((congrArg (prod (standardModule ℕ B) E).norm hd).trans
       (Adjointable.norm_inl _)).trans_le ?_
