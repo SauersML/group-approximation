@@ -114,7 +114,7 @@ a route in `M_n` between `x, y in M_n`. Then
 **Lemma 6.1.** Let `q` be a cell in `S` with `I(q) <= a`. There is a connected set `Phi = Phi_a(q)` of roads of `M_n` in `B(x_q, 1.55 a)`, of total cost `<= a^5/10`, such that every route in `M_n` from `B(x_q,1.45a)` to the outside of `B(x_q, 1.55a)` meets `Phi`. Every point of `M_n` in `B(x_q, 1.45a)` is joined to `Phi` in `B(x_q,1.55a)` at a cost `<= a^5/10`. If `B(x_q,1.4a)` contains a point of a face, `Phi`
 contains a point of this face. If `w` is changed inside `B(x_q,a)`, then `Phi` and the part of `M_n` outside `B(x_q,1.25 a)` stay as they are.
 
-*Proof.* Replace every piece of `Pi` outside `S` by the segment of the face between its ends. This gives a closed path `Phi` in `M_n`. A piece with ends `z, z'` costs at least `m|z-z'|`, the segment `K|z-z'|`; so the cost of `Phi` is `<= mu K a^4`. A route in `S` from inside to outside meets `Pi ∩ S ⊂ Phi`. A face that has a point inside `Pi` crosses `Pi`. A point of `M_n` inside is on an edge or on a face.
+*Proof.* Replace every piece of `Pi` outside `S` by the segment of the face between its ends. This gives a closed path `Phi` in `M_n`. A piece with ends `z, z'` costs at least `m|z-z'|`, the segment `K|z-z'|`; so the cost of `Phi` is `<= mu K a^4`. A route in `S` from inside to outside meets `Pi ∩ S ⊂ Phi`. A face that has a point inside `Pi` crosses `Pi`. The points of a face inside `Pi` lie on `Phi`: the outermost piece of `Pi` around such a point outside `S` has its ends on both sides of it. A point of `M_n` inside is on an edge or on a face.
 From an edge go to one of its ends, or to `Phi` or to a face, whatever comes first; from a vertex take the route of Lemma 4.1(4) until it meets `Phi` or a face; it has at most `2a^(5/2)` edges of length `<= 3.1a`. On a face go straight to `Pi`. QED
 
 We call the points of `M_n` inside `Pi` the *inside* of `Phi`.
@@ -142,7 +142,7 @@ So for `|c| > K|a-b|` there is only one type.
 
     J(h) = ∫ sum_q P( E_q(h,c) ) dc.
 
-**Lemma 7.1 (erasing).** Let `R >= a_0`. Suppose the points of `w` outside `B(x_q,R)` admit a filling of this disc for which `E_q(R,c)` holds. Then for every filling with `In_R(q)` one of the following holds.
+**Lemma 7.1 (erasing).** Let `R >= a_0`. Suppose the points of `w` outside `B(x_q,R)` admit a filling of this disc for which `E_q(R,c)` holds. Then for every filling with `In_R(q)` one of the following holds, in the map with this second filling.
 1. `E_q(R^7, c)`.
 2. `|c + d(o_a,o_b)| <= R^7` and `|x_q - o_a| <= R^7`, or `|c - d(o_a,o_b)| <= R^7` and `|x_q - o_b| <= R^7`.
 
@@ -198,7 +198,7 @@ Then `q`, and `q + e_2`, lie in `B(x_z, R_z)`, and the new map has a fence `Phi_
 
 Each fence is used at most once. With Lemma 6.1 this gives `U~ - U <= sum of R_z^5 over the charged z`.
 
-**Expectation.** If `R_z = R > 4 a_0`, one of `I(z), I~(z)` is equal to `R/4`. So `O_(R/8)(x_z)` or `In_(R/8)(z)` fails for `w` or for `w~`. These events are decided in `B(x_z,R/2)`. Their probability, given `w` outside `B(x_z,R)`, is `<= C exp(-c R^(1/5))`, for `w~` by (8.1). Moreover `E_z(4I(z),c) ⊂ E_z(R,c)`. By Corollary 7.2
+**Expectation.** For `R_z = 4 a_0` the constant `C` below is enough. If `R_z = R > 4 a_0`, one of `I(z), I~(z)` is equal to `R/4`. So `O_(R/8)(x_z)` or `In_(R/8)(z)` fails for `w` or for `w~`. These events are decided in `B(x_z,R/2)`. Their probability, given `w` outside `B(x_z,R)`, is `<= C exp(-c R^(1/5))`, for `w~` by (8.1). Moreover `E_z(4I(z),c) ⊂ E_z(R,c)`. By Corollary 7.2
 
     ∫_(-M)^M (E U~ - E U) dc <= C sum_R R^5 exp(-c R^(1/5)) (J(R^7) + R^22).
 
@@ -436,7 +436,7 @@ Let `Reg_z` be the event that `N_r(z)` holds and `|T(x,y) - |x-y|| <= delta r` f
 
     E( T_n f_z ) = p_r E[ 1_(O*_z) (T_n^z - T_n) ].                                                              (7.2)
 
-Take all `z` in a grid of spacing `r/10` within `2 n^(9/10)` of the axis, with distance `>= 4r` from `0` and `n e_1`. Outside an event of probability `o(1)`:
+Take all `z` in a grid of spacing `r/10` within `2 n^(9/10)` of the segment from `0` to `n e_1`, with distance `>= 4r` from `0` and `n e_1`. Outside an event of probability `o(1)`:
 
 * `g` stays within `n^(9/10)` of the axis, by Lemma 2.2 with `L = n`, `A_L = R(n)`, since `w(n) <= C n^(0.85)` by Proposition 3.3;
 * its length is `<= Cn`; so it comes inside `Pi_z` for at most `C n/r` of the `z`, and within `r/4` of at least `c n/r` of them;
@@ -568,11 +568,11 @@ Fix a cell `q` with `p = x_q` at distance `> h^10000` from the faces. In each dy
 *Proof.* In `X` place `k` copies of the rectangle of Lemma 6.1 of chapter 2 one after the other along the middle line; this is possible since `W = k w(s) >= B_1 w(s)`. With probability `p_1^k` each of them has a certified route, whatever is outside. If moreover any two points within `4h'` of a common end of two copies are joined at a cost `<= C h'`, we get (2.4), since `k C h' = o(H)`. The new map as a whole has the law of the old one. So the following have small probability, on the average over the old points:
 
 * some of these connections fail, or (2.5), or `O'_a(p)` for one of the `a`: at most `l^C exp(-c h^(1/25))`, by Lemma 6.2 of chapter 1;
-* (2.3) fails: at most `C l^C exp(-c_0 B_2 k)`, by Lemma 4.1 of chapter 2 with `u = B_2/2`, distances `<= 3l`, and local errors.
+* (2.3) fails: at most `C l^C exp(-c_0 B_2 k)`, by Lemma 4.1 of chapter 2 with `B = 3` (distances `<= 3l`), `nu = 1` and `u = B_2/2 >= 1`, and local errors. So `c_0` does not depend on `B_2`.
 
 Let `f_X` be the conditional probability that one of these occurs. `P(f_X > p_1^k/2) <= 4 C l^C exp(-(c_0 B_2 - |log p_1|) k)`. Choose `c_0 B_2 > 2 + |log p_1|`. Since `l <= h^8001`, and there are `<= C l^2` candidates, `A_*` large absorbs the powers of `l`. (2.2) fails with probability `<= l^C exp(-c h^(1/5))`. All these costs are decided within `C l` of `X`, outside an event `N_a^c` of chapter 2 with `a = 2l`; count it as a failure too. For `P` large the distances from `p` are as stated. QED
 
-**Tests in rings.** Let `r_j = 2^j >= h`. Let `N*_j` be the event that `N_a(x)` of chapter 2 holds with `a = c_6 r_j` for all `x` of a net in the ring `r_j <= |x-p| <= 2r_j`; it is decided at distances between `r_j/2` and `4r_j` from `p`, and `P(N*_j fails) <= e^(-c r_j)` for large `h`. For `r_j >= h^5` let
+**Tests in rings.** Let `r_j = 2^j >= h`. Let `N*_j` be the event that `N_a(x)` of chapter 2 holds with `a = c_6 r_j`, `c_6 = 1/(4 C_1)` with the `C_1` that belongs to `N_a` for `B = 3`, for all `x` of a net in the ring `r_j <= |x-p| <= 2r_j`; it is decided at distances between `r_j/2` and `4r_j` from `p`, and `P(N*_j fails) <= e^(-c r_j)` for large `h`. For `r_j >= h^5` let
 
     Z_j = sup | T(x,y) - |x-y| | / ( k R(r_j/k) )   over r_j <= |x-p| <= 2r_j, |x-y| <= c_6 r_j   (x, y points of the plane or of roads),
 
@@ -631,7 +631,7 @@ For given `w, c, i` the times of all `q` with `L_(q,i)(c)` lie in one interval o
 
 *Proof.* Suppose `q(n)/n^(1/3)` is unbounded. It takes new maxima at a sequence `n -> infinity`. As `1/3 > alpha`, these are records for large `n`. Put `Q = q(n) = R(n)`, `W = (nQ)^(1/2)`. Then `W/Q^2 = (q(n)/n^(1/3))^(-3/2) -> 0`.
 
-Let `H` be large and fixed, `b = ceil(6HW)`. For `j = 0, b` let `X_j = (F(j) - n)/Q`. Let `F*(j)` be the smallest cost of a route from `o_j` to the right face which meets only cells `q'` with `B(x_(q'),rho(q')) ⊂ {|x_2 - j| <= 2HW}`, and `Y_j` the value of `(F*(j)-n)/Q`, cut off at `H` and `-H`. `Y_0` and `Y_b` are independent. By Lemma 6.2 of chapter 2, `F*(j) = F(j)` outside an event of probability `<= C e^(-cH^2) + o(1)`, and `E X_j^4 <= C`. So
+Let `H` be large and fixed, `b = ceil(6HW)`. For `j = 0, b` let `X_j = (F(j) - n)/Q`. Let `F*(j)` be the smallest cost of a route from `o_j` to the right face which meets only cells `q'` with `B(x_(q'),rho(q')) ⊂ {|x_2 - j| <= 2HW}`, and `Y_j` the value of `(F*(j)-n)/Q`, cut off at `H` and `-H`. `Y_0` and `Y_b` are independent. By Lemma 6.2 of chapter 2, and since `rho(q') <= HW/2` for all cells on the way outside an event of probability `o(1)` (Lemma 2.1 of chapter 1), `F*(j) = F(j)` outside an event of probability `<= C e^(-cH^2) + o(1)`, and `E X_j^4 <= C`. So
 
     limsup ( E (X_j - Y_j)^2 )^(1/2) <= C/H + C H e^(-cH^2),        so   limsup |Cov(X_0,X_b)| -> 0   for H -> infinity.
 

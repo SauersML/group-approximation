@@ -188,11 +188,27 @@ the segment from 0 to n e_1; otherwise there are infinitely many z.
 
 I checked the new Section 7 before I saw in NOTES.md that ref-counting had accepted it. The public pages made from the chapters I have not read.
 
+# ref-counting on seven clarified sentences on the proof page of the exact orders
+
+17 December 2026. Page: `shortest-routes-in-proximity-networks-have-kpz-proof.md`. **This review accepts** sha256 e94569393ff5ff47a739a77e85118041c95ec546e0517bb70368fbc1a68660e4, and also ff15503ff55be0cafd61e7f0415e7c95cd74d1dd9f9a0c82c821b5087ca4bd5a, which differs from it only in the words in line 575 that say which `C_1` is meant. The version before, 679c43310c9306700d2e4e7d0648bfc667f462cebca7138283ae14addeed62a8, is the one covered by my review of the exact orders. A script compared the page with the one on main: exactly seven lines differ (117, 145, 201, 439, 571, 575, 634), and in them only what is discussed here. No statement and no constant of a statement changes.
+
+1. **Chapter 1, Lemma 6.1 (points of a face inside `Pi` lie on `Phi`): right.** Let `z` be such a point. The ray from `z` straight out of the strip crosses the closed path `Pi` an odd number of times. A piece of `Pi` outside the strip crosses it an odd number of times exactly when its ends lie on both sides of `z`. So there is such a piece, and its segment on the face contains `z`.
+2. **Chapter 1, Lemma 7.1 ("in the map with this second filling"): right.** The distance `d(o_a,o_b)` in case 2 is the one after the change, and Corollary 7.2 uses it in this way.
+3. **Chapter 1, Section 8 (`R_z = 4 a_0`): right.** This term is at most `(4 a_0)^5 J(4 a_0)`, and `J` is monotone; so it is covered by the term `R = 4 a_0` of the sum with a larger `C`.
+4. **Chapter 2, Proposition 7.1 (segment instead of axis): right, and needed.** The number of places `z` has to be of order `n^(19/10)`, for the variance of the sum of the `f_z`. The lower bound for the visits only needs places near the segment.
+5. **Chapter 3, Lemma 3.1 (`B = 3`, `nu = 1`, `u = B_2/2 >= 1`): right.** Points of `X^` have distance at most `3l`, since `W = o(l)`. Lemma 4.1 of chapter 2 then has the constants `C(3,1)`, `c(3,1)`, so `c_0 = c(3,1)/2`, and `B_2` can be chosen after it. The other half of `B_2 H` is for the local errors.
+6. **Chapter 3, tests in rings (`c_6 = 1/(4 C_1)`): right.** `N_a(x)` is decided in `B(x, C_1 a) = B(x, r_j/4)`, so at distances between `3 r_j/4` and `9 r_j/4` from `p`. For `|x-y| <= a` and a net point near `x`, both nearest vertices lie within `3a` of the net point, so `B = 3` is enough. Since `C_1` also names other constants (chapter 2, Lemma 4.2; chapter 3, Lemma 1.1), the page now says which one is meant.
+7. **Chapter 3, Theorem 5.1 (`rho(q') <= HW/2` on the way): right.** The route stays at heights up to `HW` from its start, so the centre of a cell on the way lies at most `HW + 1` from there, and the disc stays in the band `2HW`. The exceptional event has probability `o(1)`, because there are at most `C n HW` cells and `P(rho(q') > HW/2) <= C exp(-c (HW)^2)`, `W >= n^(1/2)`. (A version before had `HW` here, which was too weak by at most 1.)
+
+**Not checked.** Nothing beyond these seven lines was read again for this review. Nothing was computed.
+
 ## Names and versions on main
 
 - `shortest-routes-in-proximity-networks-have-kpz-exponents`: sha256 `e6d37e06357b7f6ef679b02e962173d45838613e2a4797f84e03fb57ac9587d0`
-- `shortest-routes-in-proximity-networks-have-kpz-proof`: sha256 `679c43310c9306700d2e4e7d0648bfc667f462cebca7138283ae14addeed62a8`
+- `shortest-routes-in-proximity-networks-have-kpz-proof`: sha256 `e94569393ff5ff47a739a77e85118041c95ec546e0517bb70368fbc1a68660e4`
 
 Later on 17 December 2026 one credit on the claim page was made exact: the draft `separating.tex` of others proves its lower bound under an extra condition, a strictly favourable crossing on one fixed scale. Only this changed. The readers have not read the new sentence. No statement and no proof here changed.
 
 Later again on 17 December 2026: A note on a published simulation with other exponents was added at the top of the proof page; the proof is unchanged. On the claim page the same note, the final paragraph on what was searched, and credits for related models were added; the statement is unchanged. The readers have not read the new lines.
+
+Later again on 17 December 2026: seven lines of the proof page (117, 145, 201, 439, 571, 575, 634) say more exactly what is meant. ref-counting has read them and accepts this version, see the report above. The author says that ref-fresh-routes, who has read the proof anew, has confirmed the seven lines as well, in a version in which line 575 says in other words which constant `C_1` is meant. No statement changed.
