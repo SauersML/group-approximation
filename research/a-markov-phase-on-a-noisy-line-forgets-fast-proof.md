@@ -1,0 +1,66 @@
+---
+rg: 2
+id: a-markov-phase-on-a-noisy-line-forgets-fast-proof
+kind: route
+title: "Noise erases random blocks, and a Markov chain loses a fixed share of relative entropy when random blocks are erased"
+target: a-markov-phase-on-a-noisy-line-forgets-fast
+requires: []
+---
+
+Setting and notation as in `a-markov-phase-on-a-noisy-line-forgets-fast`. For a law `λ` on a finite set `W` of places and `R` in `W` put
+
+`D^R(λ) = D_W(λ|nu) - D_(W without R)(λ|nu)`.
+
+This is the mean relative entropy of the letters on `R`, given the letters on the rest of `W`. It is at least 0 and grows with `R`, since `D_S(λ|nu)` grows with `S`.
+
+**Blocks.** Let `M = max(m, 2r+1)`. Cut the line into blocks `B_i = [c_(i-1), c_i)` of length `M`.
+
+## 1. One step erases random blocks
+
+**Lemma 1.** *There is `θ > 0`, depending only on `r, p, |𝒜|, M`, with the following property. Let `J` be an interval, and let `W` be a union of consecutive blocks that contains all places within distance `r` of `J`. Let `R` be the union of random blocks of `W`, each taken with probability `θ`, independently. If `λ'` is the law one step after `λ`, then `D_J(λ'|nu) <= D_W(λ|nu) - E D^R(λ)`.*
+
+*Proof.* Let `δ = min(|𝒜|p, 1/2)`. The new letter at each place `j` can be drawn so: with probability `δ` it is a uniform letter ("fresh"), otherwise it is drawn from another law that depends on the letters before at distance at most `r`. Which places are fresh is decided independently of each other and of the state before.
+
+Let `g_i` be the event that all `2r` places in `[c_i - r, c_i + r)` are fresh, and `f_i` the event that all `M-2r >= 1` places in `[c_(i-1)+r, c_i-r)` are fresh. All these events are independent. Call the block `B_i` *erased* if `g_(i-1), f_i, g_i` all occur. Then all letters that could depend on `B_i` are fresh. Let `R_0` be the union of the erased blocks of `W`.
+
+*Comparison with independent blocks.* We claim: given which of the other blocks are erased, `B_i` is erased with probability at least `θ = δ^(3M-2r)`. Fix all the events except `f_(i-1), g_(i-1), f_i, g_i, f_(i+1)`. Suppose that some choice of these five gives a certain pattern of the other blocks. Then the following choice gives the same pattern, and `B_i` is erased: `g_(i-1), f_i, g_i` occur; `f_(i-1)` occurs exactly if `B_(i-1)` is erased in the pattern; the same for `f_(i+1)` and `B_(i+1)`. Indeed, if `B_(i-1)` is erased in the pattern, then `g_(i-2)` occurs. This choice has probability at least `δ^(4r) δ^(3(M-2r))`, since the chance that `f_i` does not occur is at least `1/2 >= δ >= δ^(M-2r)`. This proves the claim. So `R_0` and `R` can be coupled with `R` contained in `R_0`.
+
+*Entropy.* Fix which places are fresh. Then the new letters on `J` arise from the letters on `W` without `R_0` by a fixed kernel, the same for `λ` and for `nu`. Relative entropy is jointly convex in its two arguments, and `nu` is kept by the step. So by data processing
+
+`D_J(λ'|nu) <= E D_(W without R_0)(λ|nu) = D_W(λ|nu) - E D^(R_0)(λ) <= D_W(λ|nu) - E D^R(λ)`. ∎
+
+## 2. The inequality (E)
+
+**(E)** *There is `K >= 1` such that for every finite union `W` of consecutive blocks and every law `λ` on `W`: `θ D_W(λ|nu) <= K E D^R(λ)`, with `R` as in Lemma 1.*
+
+**Lemma 2.** *A Markov measure `nu` of order `m` as in the setting satisfies (E), with `K` depending only on `r, p, |𝒜|, m`.*
+
+*Proof.* Let `y_i` be the word on the block `B_i`. As `M >= m`, the words `y_1, ..., y_k` on `W` form a Markov chain under `nu`. So `nu` on `W` is a spin system on a path with `k` vertices, with one interaction for each edge and one field for each vertex.
+
+*Bounded marginals.* Under `nu` the letters at one time are independent given the state at the time before, and each has probability at least `p`. So given any other letters of `W`, each letter has conditional probability at least `p` for each value, and each word on a block has conditional probability at least `β = p^M`.
+
+*Spectral independence.* Fix some of the words ("a pinning"). The others still form a Markov chain, with transition probabilities at least `β`, by what was just said. So the influence of the word on `B_i` on the word on `B_j`, in total variation, is at most `(1-β)^|i-j|`. The rows of the influence matrix therefore have absolute sums of at most `4/β`, and so its largest eigenvalue is at most `4/β`.
+
+Theorem 1.7 of Blanca, Caputo, Chen, Parisi, Štefankovič and Vigoda says: for a spin system on a graph of maximal degree `Δ` which is `η`-spectrally independent and has marginals bounded below by `β`, there is a constant `K(β, η, Δ)` such that for every probability distribution `α` on the sets `A` of vertices, and every `h >= 0`,
+
+`min_v ( sum of α_A over the A that contain v ) · Ent h <= K · sum of α_A nu[Ent_A h]`.
+
+Take for `α` the law of `R`; every vertex lies in `R` with probability `θ`. Take for `h` the density of `λ` with respect to `nu` on `W`. Then `Ent h = D_W(λ|nu)` and `nu[Ent_A h] = D^A(λ)`. This is (E). ∎
+
+*On the hypotheses of the quoted theorem.* The paper assumes that the matrices of the interactions are symmetric. This can be arranged: give the words on even and on odd blocks different names, forbid the wrong names at each vertex by the field, and extend the matrix of each edge symmetrically. The marginals are then bounded for the allowed names, as the paper's definition asks. All allowed states are connected by changes at single vertices, also under pinnings, as the paper assumes throughout. Each edge may have its own matrix and each vertex its own field there, entries may be 0, and no lower bound for the degree is stated. (An AI agent read this in the version of March 2021.) Its proof speaks at one place of a sufficiently large number of vertices. This is enough here: let `W` be contained in a longer union `W'` of blocks, and continue `λ` from `W` to `W'` with the conditional law of `nu`. Then `D_(W')` of the new law is `D_W(λ|nu)`, and its `D^R` is at most `D^(R ∩ W)(λ)`, since relative entropy on `W'` without `R` is at least that on `W` without `R`. So (E) for `W'` implies (E) for `W`.
+
+## 3. The theorem
+
+By Lemma 1 and (E), `D_J(λ'|nu) <= (1-c) D_W(λ|nu)` with `c = θ/K`. For an interval `J` of length `n` one can take `W` of length at most `n + a` with `a = 2r + 2M`. After `t` steps
+
+`D_J( P_t(x, .)|nu ) <= (1-c)^t max D_W(δ_x|nu)`,
+
+with an interval `W` of length at most `n + at`. For one state `x` we have `D_W(δ_x|nu) = log(1/nu(x_W)) <= |W| q`, since `nu` gives every word on `W` probability at least `p^|W|`. This is the theorem.
+
+*Part 1* is Pinsker's inequality. *Part 3*: a stationary measure is a mean of the laws `P_t(x, .)`, so by part 1 it equals `nu` on every window.
+
+*Part 2.* Let `J` be the union of `k` consecutive blocks; for other intervals enlarge `J`, which costs only a constant factor, since `n >= 1`. Let `λ` be the law of `P_t(x, .)` on `J` and `D` its relative entropy with respect to `nu`. Choose the words `X_1, X_2, ...` of `λ` and `Y_1, Y_2, ...` of `nu` one after the other. Given all words before, `X_i` has its conditional law `λ_i` and `Y_i` the law `N_i(Y_(i-1), .)`, where `N_i` is the transition of `nu`, and `N_1` the law of its first word; couple them so that they differ with the smallest chance. This chance is at most the distance between `λ_i` and `N_i(X_(i-1), .)`, plus `1-β` if `X_(i-1) ≠ Y_(i-1)`. Let `D_i` be the relative entropy of `λ_i` with respect to `N_i(X_(i-1), .)`. By Pinsker's inequality
+
+`Prob(X_i ≠ Y_i) <= E (D_i/2)^(1/2) + (1-β) Prob(X_(i-1) ≠ Y_(i-1))`.
+
+Sum over `i`. Since the mean of the sum of the `D_i` is `D`, the mean number of different words is at most `β^(-1) (kD/2)^(1/2)`. Multiply by `M` and divide by `n`. ∎
