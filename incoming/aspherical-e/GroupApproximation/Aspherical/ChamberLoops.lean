@@ -263,9 +263,10 @@ variable {X Z Z' : Type} [TopologicalSpace X] [TopologicalSpace Z] [TopologicalS
 
 /-- **A transport on `Z'` that is trivial on the loops of `S'` can be carried over to `Z`**: there
 is a transport on `Z` with the same values on `X`, and trivial on the loops of `S`. -/
-theorem exists_carried {G : Type} [Group G] (hj : IsOpenEmbedding j) (hj' : IsOpenEmbedding j')
-    (hS : IsOpen S) (hcov : range j ∪ S = univ) (hL : j ⁻¹' S = j' ⁻¹' S') {T : Transport Z' G}
-    (hT : T.TrivialOn S') : ∃ T₁ : Transport Z G, (∀ (x y : X) (p : Path x y),
+theorem exists_transport_carried {G : Type} [Group G] (hj : IsOpenEmbedding j)
+    (hj' : IsOpenEmbedding j') (hS : IsOpen S) (hcov : range j ∪ S = univ)
+    (hL : j ⁻¹' S = j' ⁻¹' S') {T : Transport Z' G} (hT : T.TrivialOn S') :
+    ∃ T₁ : Transport Z G, (∀ (x y : X) (p : Path x y),
       T₁.hol (p.map hj.continuous) = T.hol (p.map hj'.continuous)) ∧ T₁.TrivialOn S := by
   classical
   obtain ⟨g, hg⟩ := hT.exists_potential
@@ -364,7 +365,7 @@ theorem simplyConnectedSpace_exchange [PathConnectedSpace X] (hj : IsOpenEmbeddi
     ⟨(FundamentalGroup Z' (j' x₀))ᵐᵒᵖ, inferInstance, loopTransport fun z ↦ (hjoin z).somePath,
       loopTransport_faithful _⟩
   have hTS : T.TrivialOn S' := fun z p hp ↦ (T.hol_congr (hnull z p hp)).trans (T.hol_refl z)
-  obtain ⟨T₁, h1, h2⟩ := exists_carried hj hj' hS hcov hL hTS
+  obtain ⟨T₁, h1, h2⟩ := exists_transport_carried hj hj' hS hcov hL hTS
   have h3 := hgen G T₁ h2
   have hTX : T.TrivialOn (range j') := fun z p hp ↦ by
     obtain ⟨e, he⟩ : ∃ e : X ≃ₜ range j', ∀ x, (e x : Z') = j' x :=

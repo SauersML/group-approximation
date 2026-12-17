@@ -21,7 +21,7 @@ without homology in positive degrees, if
 * over the new piece the covering `Pull c'` consists of disjoint copies of a simply connected space
   `B'` without homology in positive degrees,
 * the loops of the old piece generate the kernel of `φ` as a normal subgroup of `N`,
-* the common part is path connected in `E`, and so is its part in `B'`.
+* the common part meets `B` and `B'` in path connected sets.
 
 The space `Pull c` has no homology because it is the quotient of `E` by the kernel of `φ`.  From
 there to `Pull c'` the homology is carried over by `isZero_homology_exchange`, and the loops by
@@ -29,6 +29,7 @@ there to `Pull c'` the homology is carried over by `isZero_homology_exchange`, a
 
 * `IsPiece` says what "disjoint copies of `B`" means, and `isPiece_of_orbits` gives it for a
   covering of a piece with a group `M` that is embedded in `Q`.
+* `IsSheet.isPathConnected_of_cover`: the common part is path connected in `Pull c`.
 * `Pull.transfer`: over the common part the two coverings are the same.
 * `closure_ker_eq_top`: the condition on the kernel of `φ`, in the form that is used.
 -/
@@ -139,6 +140,79 @@ theorem IsSheet.joinedIn_inter (h : IsSheet Q C S)
   have h3 := h1.mono h2
   rwa [inv_smul_smul, inv_smul_smul] at h3
 
+/-- **Along a path, step by step.**  If a property goes over from one end of a path to the other for
+all paths in one of the sets of an open cover, then it does so for all paths. -/
+theorem of_path_of_cover {X ι : Type} [TopologicalSpace X] {U : ι → Set X} (hU : ∀ i, IsOpen (U i))
+    (hcov : ∀ x, ∃ i, x ∈ U i) {T : X → Prop}
+    (hT : ∀ (i : ι) (x y : X), JoinedIn (U i) x y → T x → T y) {a b : X} (γ : Path a b)
+    (ha : T a) : T b := by
+  have key : ∀ r : ℝ, ∀ᶠ r' in 𝓝 r, (T (γ.extend r) ↔ T (γ.extend r')) := by
+    intro r
+    obtain ⟨i, hi⟩ := hcov (γ.extend r)
+    obtain ⟨ε, hε, hb⟩ := Metric.isOpen_iff.1 ((hU i).preimage γ.continuous_extend) r hi
+    refine Filter.eventually_of_mem (Metric.ball_mem_nhds r hε) fun r' hr' ↦ ?_
+    have h1 : JoinedIn (Metric.ball r ε) r r' :=
+      ((convex_ball r ε).isPathConnected ⟨r, Metric.mem_ball_self hε⟩).joinedIn r
+        (Metric.mem_ball_self hε) r' hr'
+    have h2 : JoinedIn (U i) (γ.extend r) (γ.extend r') :=
+      (h1.map γ.continuous_extend).mono (image_subset_iff.2 hb)
+    exact ⟨hT i _ _ h2, hT i _ _ h2.symm⟩
+  have h1 : IsClopen {r : ℝ | T (γ.extend r)} := by
+    refine ⟨?_, ?_⟩
+    · rw [← isOpen_compl_iff, isOpen_iff_mem_nhds]
+      intro r hr
+      refine Filter.mem_of_superset (key r) fun r' h h' ↦ hr ?_
+      have h2 : T (γ.extend r) ↔ T (γ.extend r') := h
+      exact h2.2 h'
+    · rw [isOpen_iff_mem_nhds]
+      intro r hr
+      refine Filter.mem_of_superset (key r) fun r' h ↦ ?_
+      have h2 : T (γ.extend r) ↔ T (γ.extend r') := h
+      exact h2.1 hr
+  have h2 : {r : ℝ | T (γ.extend r)} = univ := h1.eq_univ ⟨0, by
+    change T (γ.extend 0)
+    rwa [γ.extend_zero]⟩
+  have h3 : (1 : ℝ) ∈ {r : ℝ | T (γ.extend r)} := by
+    rw [h2]
+    exact mem_univ 1
+  have h4 : T (γ.extend 1) := h3
+  rwa [γ.extend_one] at h4
+
+/-- **What is left without the piece is path connected**, if the space is so, and if the invariant
+open set `P` meets `C` in a path connected set. -/
+theorem IsSheet.isPathConnected_of_cover [PathConnectedSpace Z] (h : IsSheet Q C S)
+    (hPo : IsOpen P) (hcov : P ∪ S = univ) (hP : ∀ (q : Q) (z : Z), z ∈ P → q • z ∈ P)
+    (hCP : IsPathConnected (C ∩ P)) : IsPathConnected P := by
+  obtain ⟨a, -, ha⟩ := hCP.nonempty
+  refine ⟨a, ha, fun {b} hb ↦ ?_⟩
+  have h1 : JoinedIn P a b ∨ ∃ w, JoinedIn P a w ∧ JoinedIn S w b := by
+    refine of_path_of_cover (U := fun i : Bool ↦ cond i P S)
+      (T := fun z ↦ JoinedIn P a z ∨ ∃ w, JoinedIn P a w ∧ JoinedIn S w z) ?_ ?_ ?_
+      (PathConnectedSpace.somePath a b) (Or.inl (JoinedIn.refl ha))
+    · rintro (_ | _)
+      · exact h.isOpen_total
+      · exact hPo
+    · intro z
+      have hz : z ∈ P ∪ S := by
+        rw [hcov]
+        exact mem_univ z
+      rcases hz with hz | hz
+      · exact ⟨true, hz⟩
+      · exact ⟨false, hz⟩
+    · rintro (_ | _) x y hxy hx
+      · have hxy' : JoinedIn S x y := hxy
+        rcases hx with hx | ⟨w, hw, hwx⟩
+        · exact Or.inr ⟨x, hx, hxy'⟩
+        · exact Or.inr ⟨w, hw, hwx.trans hxy'⟩
+      · have hxy' : JoinedIn P x y := hxy
+        rcases hx with hx | ⟨w, hw, hwx⟩
+        · exact Or.inl (hx.trans hxy')
+        · exact Or.inl ((hw.trans ((h.joinedIn_inter hP hCP hw.target_mem hxy'.source_mem
+            hwx).mono inter_subset_left)).trans hxy')
+  rcases h1 with h1 | ⟨w, hw, hwb⟩
+  · exact h1
+  · exact hw.trans ((h.joinedIn_inter hP hCP hw.target_mem hb hwb).mono inter_subset_left)
+
 end Sheet
 
 /-! ## 2. The covering over a piece -/
@@ -206,74 +280,27 @@ theorem IsPiece.isZero_homology (h : IsPiece c O P Φ)
   obtain ⟨n, rfl⟩ : ∃ n, i = n + 1 := ⟨i - 1, by omega⟩
   exact h.isSheet.isZero_homology (isZero_homology_of_homeomorph h.homeo.symm (hB _ hi))
 
-/-- **A covering of a piece with a group that is embedded in `Q`.**  Let `P : B' → Y` be a map whose
-fibres are the orbits of a group `M`, and which is a local homeomorphism over the open set `O`.  Let
-`Φ : B' → StepFun Q` lie over `c`, compatible with an injective homomorphism `μ : M → Q`.  Then the
-part of `B'` over `O` is a piece. -/
-theorem isPiece_of_orbits {B' M : Type} [TopologicalSpace B'] [Group M] [MulAction M B']
-    {P : B' → Y} (hP : Continuous P) (hO : IsOpen O) (hloc : IsLocalHomeomorphOn P (P ⁻¹' O))
-    (hOP : O ⊆ range P) (hsmul : ∀ (m : M) (b : B'), P (m • b) = P b)
+/-- **A covering of a piece with a group that is embedded in `Q`.**  Let `P : B → Y` be a local
+homeomorphism onto the open set `O` whose fibres are the orbits of a group `M`.  Let
+`Φ : B → StepFun Q` lie over `c`, compatible with an injective homomorphism `μ : M → Q`.  Then `B`
+is a piece. -/
+theorem isPiece_of_orbits {M : Type} [Group M] [MulAction M B] (hP : IsLocalHomeomorph P)
+    (hO : range P = O) (hsmul : ∀ (m : M) (b : B), P (m • b) = P b)
     (horb : ∀ b b', P b = P b' → ∃ m : M, m • b' = b) {μ : M →* Q} (hμ : Function.Injective μ)
-    {Φ : C(B', StepFun Q)} (hΦ : ∀ (m : M) (b : B'), Φ (m • b) = μ m • Φ b)
-    (hc : ∀ b, c (P b) = proj (Φ b)) :
-    IsPiece c O (fun b : P ⁻¹' O ↦ P b) (Φ.comp ⟨Subtype.val, continuous_subtype_val⟩) := by
+    (hΦ : ∀ (m : M) (b : B), Φ (m • b) = μ m • Φ b) (hc : ∀ b, c (P b) = proj (Φ b)) :
+    IsPiece c O P Φ := by
   have hfree := (isQuotientCoveringMap_proj (Q := Q)).isCancelSMul
-  refine ⟨?_, ?_, fun b ↦ hc b, ?_, ?_⟩
-  · exact isLocalHomeomorph_iff_isLocalHomeomorphOn_univ.2 (hloc.comp
-      (hO.preimage hP).isOpenEmbedding_subtypeVal.isLocalHomeomorph.isLocalHomeomorphOn
-      fun b _ ↦ b.2)
-  · ext y
-    constructor
-    · rintro ⟨b, rfl⟩
-      exact b.2
-    · intro hy
-      obtain ⟨b, rfl⟩ := hOP hy
-      exact ⟨⟨b, hy⟩, rfl⟩
-  · intro b b' h1 h2
-    have h2' : Φ b = Φ b' := h2
-    obtain ⟨m, hm⟩ := horb b b' h1
-    have h3 : μ m • Φ b' = (1 : Q) • Φ b' := by rw [← hΦ, hm, h2', one_smul]
+  refine ⟨hP, hO, hc, fun b b' h1 h2 ↦ ?_, fun q b b' h1 h2 b₁ ↦ ?_⟩
+  · obtain ⟨m, hm⟩ := horb b b' h1
+    have h3 : μ m • Φ b' = (1 : Q) • Φ b' := by rw [← hΦ, hm, h2, one_smul]
     have h4 : μ m = 1 := IsCancelSMul.right_cancel _ _ _ h3
     have h5 : m = 1 := hμ (h4.trans (map_one μ).symm)
     rw [h5, one_smul] at hm
-    exact Subtype.ext hm.symm
-  · intro q b b' h1 h2 b₁
-    have h2' : Φ b' = q • Φ b := h2
-    obtain ⟨m, hm⟩ := horb b' b h1
-    have h3 : μ m • Φ b = q • Φ b := by rw [← hΦ, hm, h2']
+    exact hm.symm
+  · obtain ⟨m, hm⟩ := horb b' b h1
+    have h3 : μ m • Φ b = q • Φ b := by rw [← hΦ, hm, h2]
     have h4 : μ m = q := IsCancelSMul.right_cancel _ _ _ h3
-    have h5 : P (m • (b₁ : B')) ∈ O := by
-      rw [hsmul]
-      exact b₁.2
-    refine ⟨⟨m • (b₁ : B'), h5⟩, hsmul m b₁, ?_⟩
-    change Φ (m • (b₁ : B')) = q • Φ b₁
-    rw [hΦ, h4]
-
-/-- The inclusion of `A` in `Y` is a local homeomorphism over the interior points of `A`. -/
-theorem isLocalHomeomorphOn_val {A : Set Y} (hO : IsOpen O) (hOA : O ⊆ A) :
-    IsLocalHomeomorphOn (Subtype.val : A → Y) (Subtype.val ⁻¹' O) := by
-  refine isLocalHomeomorphOn_iff_isOpenEmbedding_restrict.2 fun x hx ↦
-    ⟨Subtype.val ⁻¹' O, (hO.preimage continuous_subtype_val).mem_nhds hx,
-      IsEmbedding.subtypeVal.comp IsEmbedding.subtypeVal, ?_⟩
-  rw [range_restrict, Subtype.image_preimage_coe, inter_eq_right.2 hOA]
-  exact hO
-
-/-- The same for a covering `p' : B' → A` with group `M` of a set `A` that contains `O`. -/
-theorem isPiece_of_covering {B' M : Type} [TopologicalSpace B'] [Group M] [MulAction M B']
-    {A : Set Y} {p' : B' → A} (hp' : IsQuotientCoveringMap p' M) (hO : IsOpen O) (hOA : O ⊆ A)
-    {μ : M →* Q} (hμ : Function.Injective μ) {Φ : C(B', StepFun Q)}
-    (hΦ : ∀ (m : M) (b : B'), Φ (m • b) = μ m • Φ b) (hc : ∀ b, c (p' b) = proj (Φ b)) :
-    IsPiece c O (fun b : (fun b : B' ↦ (p' b : Y)) ⁻¹' O ↦ (p' b : Y))
-      (Φ.comp ⟨Subtype.val, continuous_subtype_val⟩) := by
-  refine isPiece_of_orbits (P := fun b : B' ↦ (p' b : Y))
-    (continuous_subtype_val.comp hp'.isCoveringMap.continuous) hO
-    ((isLocalHomeomorphOn_val hO hOA).comp
-      hp'.isCoveringMap.isLocalHomeomorph.isLocalHomeomorphOn fun b hb ↦ hb)
-    (fun y hy ↦ ?_) (fun m b ↦ congrArg Subtype.val (hp'.map_smul m)) (fun b b' h ↦ ?_) hμ hΦ hc
-  · obtain ⟨b, hb⟩ := hp'.surjective ⟨y, hOA hy⟩
-    exact ⟨b, congrArg Subtype.val hb⟩
-  · obtain ⟨m, hm⟩ := hp'.apply_eq_iff_mem_orbit.1 (Subtype.ext h)
-    exact ⟨m, hm⟩
+    exact ⟨m • b₁, hsmul m b₁, by rw [hΦ, h4]⟩
 
 end Piece
 
@@ -381,10 +408,10 @@ theorem exchange_cover {E W Y N Q B B' : Type} [TopologicalSpace E] [Topological
     -- the common part
     {W₁ W₂ : Set W} {Y₁ Y₂ : Set Y} (hW₁ : IsOpen W₁) (hY₁ : IsOpen Y₁) (hW : W₁ ∪ W₂ = univ)
     (hY : Y₁ ∪ Y₂ = univ) (h : Y₁ ≃ₜ W₁) (hcc : ∀ y : Y₁, c' y = c (h y))
-    (hinter : ∀ y : Y₁, (h y : W) ∈ W₂ ↔ (y : Y) ∈ Y₂) (hconn : IsPathConnected (p ⁻¹' W₁))
+    (hinter : ∀ y : Y₁, (h y : W) ∈ W₂ ↔ (y : Y) ∈ Y₂)
     -- the old piece
     {P : B → W} {Φ : C(B, StepFun Q)} (hP : IsPiece c W₂ P Φ)
-    (hB : ∀ i : ℕ, 0 < i → IsZero (Homology i B)) {R : Set N}
+    (hB : ∀ i : ℕ, 0 < i → IsZero (Homology i B)) (hconn : IsPathConnected (P ⁻¹' W₁)) {R : Set N}
     (hR : φ.ker = Subgroup.normalClosure R)
     (hpath : ∀ r ∈ R, ∃ (e : E) (γ : Path e (r • e)), ∀ t, p (γ t) ∈ W₂)
     -- the new piece
@@ -410,11 +437,15 @@ theorem exchange_cover {E W Y N Q B B' : Type} [TopologicalSpace E] [Topological
       q • z ∈ (Pull.down : Pull c' → Y) ⁻¹' Y₁ := fun _ _ hz ↦ hz
   -- the common part is path connected
   haveI hX : PathConnectedSpace ((Pull.down : Pull c' → Y) ⁻¹' Y₁) := by
-    have h1 : IsPathConnected ((Pull.down : Pull c → W) ⁻¹' W₁) := by
-      have h2 : Pull.lift p F hc '' (Pull.lift p F hc ⁻¹' (Pull.down ⁻¹' W₁)) =
-          Pull.down ⁻¹' W₁ := image_preimage_eq _ hq.surjective
+    haveI : PathConnectedSpace (Pull c) := hq.surjective.pathConnectedSpace hq.continuous
+    have h2 : Pull.lift P Φ hP.over_eq '' (Pull.lift P Φ hP.over_eq ⁻¹' (Pull.down ⁻¹' W₁)) =
+        hP.copy ∩ Pull.down ⁻¹' W₁ := image_preimage_eq_range_inter
+    have h3 : IsPathConnected (hP.copy ∩ (Pull.down : Pull c → W) ⁻¹' W₁) := by
       rw [← h2]
-      exact hconn.image hq.continuous
+      exact hconn.image hP.isOpenEmbedding.continuous
+    have h1 : IsPathConnected ((Pull.down : Pull c → W) ⁻¹' W₁) :=
+      hS.isPathConnected_of_cover (hW₁.preimage Pull.continuous_down)
+        (by rw [← preimage_union, hW, preimage_univ]) (fun _ _ hz ↦ hz) h3
     haveI := isPathConnected_iff_pathConnectedSpace.1 h1
     exact (Pull.transfer h hcc).symm.surjective.pathConnectedSpace
       (Pull.transfer h hcc).symm.continuous
