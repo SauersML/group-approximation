@@ -1,6 +1,0 @@
-# aspherical-d, 2026-12-16 23:34: The page of exact statements between the parts D, F, G of the aspherical degree-one theorem, and part D: a flag sphere with a complete fan that contains the doubled complex as a full subcomplex, and its links
-GroupApproximation.Aspherical.SphereStatement
-GroupApproximation.Aspherical.WSpace
-GroupApproximation.Aspherical.Interface
-GroupApproximation.Aspherical.Fan GroupApproximation.Aspherical.octa_complete GroupApproximation.Aspherical.subdiv_complete GroupApproximation.Aspherical.statementD
-GroupApproximation.Aspherical.Link GroupApproximation.Aspherical.eq_of_toFan GroupApproximation.Aspherical.exists_local_inverse GroupApproximation.Aspherical.statementLink
