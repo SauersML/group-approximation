@@ -84,10 +84,11 @@ variable (V : Type) [Fintype V] (k : ℕ)
 
 /-- The sum over all pairs of the difference of the two coordinates. -/
 def pairForm : ((V × Bool) ⊕ Fin k → ℝ) →ₗ[ℝ] ℝ :=
-  ∑ y, (LinearMap.proj (Sum.inl (y, true)) - LinearMap.proj (Sum.inl (y, false)))
+  ∑ y : V, ((LinearMap.proj (Sum.inl (y, true)) : ((V × Bool) ⊕ Fin k → ℝ) →ₗ[ℝ] ℝ) -
+    (LinearMap.proj (Sum.inl (y, false)) : ((V × Bool) ⊕ Fin k → ℝ) →ₗ[ℝ] ℝ))
 
 theorem pairForm_apply (z : (V × Bool) ⊕ Fin k → ℝ) :
-    pairForm V k z = ∑ y, (z (Sum.inl (y, true)) - z (Sum.inl (y, false))) := by
+    pairForm V k z = ∑ y : V, (z (Sum.inl (y, true)) - z (Sum.inl (y, false))) := by
   unfold pairForm
   rw [LinearMap.sum_apply]
   rfl
@@ -96,21 +97,21 @@ variable {V k} [DecidableEq V]
 
 theorem pairForm_true (y : V) : pairForm V k (Pi.single (Sum.inl (y, true)) 1) = 1 := by
   rw [pairForm_apply, Finset.sum_eq_single y]
-  · simp [Pi.single_apply]
+  · simp
   · intro y' _ h
-    simp [Pi.single_apply, h]
+    simp [h]
   · exact fun h ↦ absurd (Finset.mem_univ y) h
 
 theorem pairForm_false (y : V) : pairForm V k (Pi.single (Sum.inl (y, false)) 1) = -1 := by
   rw [pairForm_apply, Finset.sum_eq_single y]
-  · simp [Pi.single_apply]
+  · simp
   · intro y' _ h
-    simp [Pi.single_apply, h]
+    simp [h]
   · exact fun h ↦ absurd (Finset.mem_univ y) h
 
 theorem pairForm_inr (t : Fin k) : pairForm V k (Pi.single (Sum.inr t) 1) = 0 := by
   rw [pairForm_apply]
-  exact Finset.sum_eq_zero fun y _ ↦ by simp [Pi.single_apply]
+  exact Finset.sum_eq_zero fun y _ ↦ by simp
 
 end PairForm
 

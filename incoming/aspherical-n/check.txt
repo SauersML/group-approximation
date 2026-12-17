@@ -1,4 +1,4 @@
-# aspherical-n, 2026-12-16 23:42: The conical neighbourhood of a full subcomplex is an open piece of a circle times a sphere
+# aspherical-n, 2026-12-17 00:10: The conical neighbourhood of a full subcomplex is an open piece of a circle times a sphere
 GroupApproximation.Aspherical.FanCone GroupApproximation.Aspherical.Sphere.isConical_radius
 GroupApproximation.Aspherical.FanChart GroupApproximation.Aspherical.Sphere.isEmbedding_coreMap GroupApproximation.Aspherical.Sphere.range_coreMap GroupApproximation.Aspherical.Sphere.coreProj_coreMap
 GroupApproximation.Aspherical.Twist GroupApproximation.Aspherical.twist
