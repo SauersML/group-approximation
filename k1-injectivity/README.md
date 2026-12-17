@@ -60,7 +60,8 @@ The first version is of 12 June 2025. The second, of 8 May 2026, still says: "To
 corresponding question for K_1-injectivity is open."
 
 Our [written proof](https://github.com/SauersML/group-approximation/blob/fb38f13adeabc140f2895d100ec588ef44ff6e92/research/artifacts/stw59-simple-ah-k1-counterexample-manuscript-2026-09-05.md)
-has been public in this repository since 2026-09-05 (commit `fb38f13ad`, public by 05:08 UTC). No earlier answer was found; we do not claim that the search was complete.
+has been public in this repository since 2026-09-05 (commit `fb38f13ad`, public by 05:08 UTC). No earlier answer was
+found; we do not claim that the search was complete.
 
 ## The statement
 

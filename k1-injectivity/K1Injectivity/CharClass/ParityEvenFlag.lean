@@ -51,18 +51,22 @@ theorem flagForget_map_injective (p : Bundle X ι) (n : ℕ)
       (TotalH.map (cmap (Bundle.projPi (Bundle.flagRest p n))))) :
     Function.Injective (TotalH.map (cmap (Bundle.flagForget p n))) := by
   have hfe : cmap (Bundle.flagForget p n)
-      = cmap (Bundle.flagSucc p n) ≫ cmap (Bundle.projPi (Bundle.flagRest p n)) := by
+      = cmap (⟨Bundle.flagSucc p n, (Bundle.flagSucc p n).continuous⟩ :
+            C(Bundle.Flag p (n + 1), Bundle.Proj (Bundle.flagRest p n))) ≫
+          cmap (Bundle.projPi (Bundle.flagRest p n)) := by
     apply TopCat.ext
     intro w
     exact (Bundle.flagSucc_over_base p n w).symm
   rw [hfe]
   refine totalH_map_injective_comp _ _ ?_ h
-  exact totalH_map_injective_of_leftInv _ (Bundle.flagSucc p n).symm
+  exact totalH_map_injective_of_leftInv _
+    ⟨(Bundle.flagSucc p n).symm, (Bundle.flagSucc p n).symm.continuous⟩
     (fun b => (Bundle.flagSucc p n).apply_symm_apply b)
 
 theorem flagProj_zero_map_injective (p : Bundle X ι) :
     Function.Injective (TotalH.map (cmap (Bundle.flagProj p 0))) :=
-  totalH_map_injective_of_leftInv _ (Bundle.flagZero p).symm
+  totalH_map_injective_of_leftInv _
+    ⟨(Bundle.flagZero p).symm, (Bundle.flagZero p).symm.continuous⟩
     (fun x => by
       rw [← Bundle.flagZero_eq_flagProj]
       exact (Bundle.flagZero p).apply_symm_apply x)
