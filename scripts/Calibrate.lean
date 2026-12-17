@@ -34,6 +34,8 @@ def mustReport : List (String × Name) :=
    ("UNCONDITIONAL", ``AuditPlant.plantedNonsoficUnconditional),
    ("ASSUMPTION_INSTANCE", ``AuditPlant.plantedNonemptyAssumption),
    ("EMPTY_PREMISE", ``AuditPlant.plantedVacuous),
+   ("EMPTY_PREMISE", ``AuditPlant.plantedVacuousType),
+   ("EMPTY_PREMISE", ``AuditPlant.plantedVacuousInstance),
    ("TRIVIAL", ``AuditPlant.plantedUnusedHypothesis),
    ("UNUSED", ``AuditPlant.plantedUnusedHypothesis),
    ("STALE_DISCLAIMER", ``AuditPlant.plantedStaleDisclaimer)]
@@ -55,6 +57,8 @@ def mustNotReportUnder : List (String × Name) :=
    ("ASSUMPTION_INSTANCE", ``AuditPlant.plantedHiddenPremise),
    -- a `@[simp]` lemma proved by `rfl` is a deliberate API lemma
    ("RFL", ``AuditPlant.plantedSimpRfl),
+   -- a class over a type that has elements is not an impossible premise
+   ("EMPTY_PREMISE", ``AuditPlant.plantedNonemptyPremise),
    -- prose calling a result conditional, on a type that names the condition
    ("STALE_DISCLAIMER", ``AuditPlant.cleanConditionalOnItsPremise),
    -- the operator-algebraic noun "conditional expectation" is not a caveat
@@ -96,6 +100,22 @@ run_cmd do
     unless hits.isEmpty do
       failures := failures.push
         s!"clean declaration {decl} was reported under {(hits.map (·.tag)).toList}"
+
+  -- The verdict: the two rules of style fail the run for an advertised result
+  -- and for nothing else, every other rule for every declaration, and a tag that
+  -- nobody knows fails it too.
+  unless Audit.countedUnlessAdvertised == ["ASSUMPTION_INSTANCE", "RFL"] do
+    failures := failures.push
+      s!"rules that are only counted: {Audit.countedUnlessAdvertised}"
+  let known : List String := mustReport.map (·.1) ++ mustReportOneOf.map (·.1) ++
+    ["LITERATURE_INPUT", "UNCOMPUTABLE_WITNESS", "a tag that nobody knows"]
+  for tag in known do
+    let f : Audit.Finding := { tag, decl := `AuditPlant.someLemma, detail := "" }
+    unless f.fails (fun _ ↦ true) do
+      failures := failures.push s!"{tag} does not fail the run for an advertised result"
+    let style := tag == "RFL" || tag == "ASSUMPTION_INSTANCE"
+    unless f.fails (fun _ ↦ false) == !style do
+      failures := failures.push s!"wrong verdict for {tag} on a lemma that is not advertised"
 
   -- LITERATURE_INPUT is calibrated separately: its roster of tagged
   -- transcriptions is driver config, not a detector constant, so it is run

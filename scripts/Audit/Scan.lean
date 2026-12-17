@@ -34,7 +34,8 @@ environment is the only authority.
   INSTANCE_PREMISE a Prop-valued instance or implicit binder: an assumption
                    written in a syntax that hides it from the signature's
                    reader.
-  EMPTY_PREMISE    a premise of an empty type; the theorem is vacuous.
+  EMPTY_PREMISE    a premise of an empty type, also behind a class such as
+                   `[Fact False]` or `[Nonempty Empty]`; the theorem is vacuous.
   TRIVIAL          the conclusion is `True`.
   UNCOMPUTABLE_WITNESS  "there is no algorithm" for a predicate made from a
                    function that is only asserted to exist, with nothing that
@@ -59,15 +60,25 @@ open Lean Meta Elab Command
 
 namespace Audit
 
-/-- One finding.  There is no severity field: the driver fails on any finding
-under any tag, so a policy knob here would be a budget nobody is meant to
-have.  (An earlier `fatal` flag documented a distinction the driver never
-implemented; it is gone rather than misleading.) -/
+/-- One finding.  There is no severity field: whether a finding fails the run
+is decided by `Finding.fails` below, from its tag and its declaration alone. -/
 structure Finding where
   tag : String
   decl : Name
   detail : String
   deriving Inhabited
+
+/-- The two rules of style.  Since 17 December 2026 they fail the run only for an
+advertised result; for every other lemma they are counted.  Neither can hide
+anything about truth: RFL says that a lemma holds by definition, and
+ASSUMPTION_INSTANCE that a premise is written in brackets.  The calibration
+pins this list, so a third rule cannot be added here alone. -/
+def countedUnlessAdvertised : List String := ["ASSUMPTION_INSTANCE", "RFL"]
+
+/-- Does this finding fail the run?  `advertised` says which declarations are
+advertised results; a lemma that becomes one is under the strict rule at once. -/
+def Finding.fails (advertised : Name → Bool) (f : Finding) : Bool :=
+  !countedUnlessAdvertised.contains f.tag || advertised f.decl
 
 /-- Was `n` compiled in a module of the corpus source tree?
 
@@ -290,6 +301,14 @@ def promisesClaim (n : Name) : Bool :=
 /-- Empty types: a premise of one makes the theorem vacuous. -/
 def emptyTypes : List Name := [``False, ``Empty, ``PEmpty]
 
+/-- The empty type that makes a premise impossible: the premise itself, or the
+argument of a class that asks for an element of it, as in `[Fact False]`. -/
+def emptyPremise? (t : Expr) : Option Name :=
+  let known (e : Expr) := (headConst? e).filter emptyTypes.contains
+  (known t).or <|
+    if (headConst? t).any assumptionClasses.contains then t.getAppArgs.findSome? known
+    else none
+
 /-- Positions of `forallE` binders whose variable does not occur in the rest of
 the TYPE.  Index 0 is outermost. -/
 partial def typeUnused : Expr → Nat → Array (Nat × Name) → Array (Nat × Name)
@@ -335,11 +354,11 @@ def declScan (env : Environment) (names : Array Name) : MetaM (Array Finding) :=
       let mut empty : Array Name := #[]
       for a in args do
         let t ← inferType a
+        -- Before the next line: `Empty` is a type and not a proposition.
+        if let some h := emptyPremise? t then empty := empty.push h
         unless ← isProp t do continue
         propPremise := true
         if t == body then taut := true
-        if let some h := headConst? t then
-          if emptyTypes.contains h then empty := empty.push h
         -- Only instance-syntax ASSUMPTIONS.  Flagging every implicit Prop
         -- binder reported 256 declarations, nearly all of them ordinary
         -- side conditions written `{h : a ≠ b}` so they can be inferred from

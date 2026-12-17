@@ -46,6 +46,13 @@ theorem plantedHiddenPremise {h : (0 : Nat) = 0} : (0 : Nat) = 0 ∧ True :=
 the conclusion says. -/
 theorem plantedVacuous (h : False) : (0 : Nat) = 1 := h.elim
 
+/-- EMPTY_PREMISE: `Empty` is a type and not a proposition. -/
+theorem plantedVacuousType (x : Empty) : (0 : Nat) = 2 := nomatch x
+
+/-- EMPTY_PREMISE: the same behind a class, in instance syntax. -/
+theorem plantedVacuousInstance [h : Nonempty Empty] : (0 : Nat) = 3 :=
+  h.elim fun x => nomatch x
+
 set_option linter.unusedVariables false in
 /-- TRIVIAL + UNUSED: concludes `True`, and its premise occurs in neither the
 rest of the type nor the proof term.
@@ -87,6 +94,11 @@ theorem plantedNonemptyAssumption [Nonempty Nat] : True := trivial
 /-- Must NOT be RFL: a `@[simp]` lemma proved by `rfl` is a deliberate API
 lemma, which is what 96 of the corpus's 96 hits were. -/
 @[simp] theorem plantedSimpRfl : (2 : Nat) + 0 = 2 := rfl
+
+/-- Must NOT be EMPTY_PREMISE: the class asks for an element of a type that has
+one. -/
+theorem plantedNonemptyPremise [h : Nonempty Nat] : ∃ n : Nat, n = n :=
+  h.elim fun n => ⟨n, rfl⟩
 
 /-! ## Clean declarations.  No scan may report any of these. -/
 

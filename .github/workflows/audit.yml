@@ -28,6 +28,7 @@ jobs:
           sparse-checkout: |
             /scripts/
             /metadata/
+            /*.tex
             /lean-toolchain
             /lakefile.toml
             /lake-manifest.json
