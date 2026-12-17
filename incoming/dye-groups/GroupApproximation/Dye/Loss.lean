@@ -174,7 +174,7 @@ theorem Tail.comp (hB : Subgroup.closure (B : Set Δ) = ⊤) (hC : Subgroup.clos
             (((hτ d).comp hF₁).measure_preimage_le _).trans (hK _ hkK b hb)
       _ = (pairs B r : ℝ≥0∞) * 2⁻¹ ^ (n + 1 + pairs B r) := by
           rw [Finset.sum_const, Finset.sum_const, nsmul_eq_mul, nsmul_eq_mul, ← mul_assoc,
-            ← Nat.cast_mul, ← ncard_eq_toFinset_card]
+            ← Nat.cast_mul, ← ncard_eq_toFinset_card _ (finite_ball hB r)]
           rfl
       _ ≤ 2⁻¹ ^ (n + 1) := nat_mul_half_pow_le _ _
   calc _ ≤ (2⁻¹ : ℝ≥0∞) ^ (n + 1) + 2⁻¹ ^ (n + 1) :=
