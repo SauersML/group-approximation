@@ -8,3 +8,4 @@ GroupApproximation.Aspherical.ConicalSphere GroupApproximation.Aspherical.locall
 GroupApproximation.Aspherical.ConicalMirrors GroupApproximation.Aspherical.WeaklyContractible.of_acyclic GroupApproximation.Aspherical.IsConical.weaklyContractible_mirror
 GroupApproximation.Aspherical.CoreLift GroupApproximation.Aspherical.Voltage.continuous_coverWeight GroupApproximation.Aspherical.Voltage.exists_core_covering
 GroupApproximation.Aspherical.CoreData GroupApproximation.Aspherical.Sphere.coreMap_coreProj_eq_smul GroupApproximation.Aspherical.Sphere.exists_core GroupApproximation.Aspherical.Sphere.exists_circle_piece
+# once more, 17 December 03:11: main has a newer comment in Theta.lean
