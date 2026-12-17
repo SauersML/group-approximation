@@ -289,12 +289,15 @@ sources:
     year: 2025
     type: paper
     location: >-
-      Sb. Math. 216 (2025), 1495-1527
+      Theorems 6 and 7; Sb. Math. 216 (2025), 1495-1527
     relationship: background
     note: >-
-      For a group that acts on the line with a nonempty minimal set, a quotient is abelian or contains a free
-      subsemigroup on two generators (Theorem 6), with criteria for it to be metabelian. A law excludes free
-      subgroups but not free subsemigroups. Known to us from the page of the journal.
+      Two results on a canonical quotient of a group that acts on the line, both credited there to earlier
+      papers of Beklaryan. If there is a nonempty minimal set, the quotient is abelian or contains a free
+      subsemigroup with two generators (Theorem 6). If some normal subgroup has an invariant measure, finite
+      on compact sets, and an element that acts freely, then the group has a projectively invariant measure
+      of this kind exactly if the quotient contains no free subgroup with two generators (Theorem 7). We read
+      these two statements on the page of the journal.
 
   - title: "When is a right orderable group locally indicable?"
     authors: [Patrizia Longobardi, Mercede Maj, Akbar Rhemtulla]
