@@ -38,7 +38,7 @@ So `Φ ≥ 0` on `[0,1]`, which is (L). ∎
 
 ## 3. Conclusion
 (S) holds for bonds, series, parallel and the bridge, so by 1 for everything built from them by substitution. If `G + 0x` has no minor `W_4`, its 3-connected components are `K_4`, cycles and multiple bonds (every 3-connected graph on at least 5 points has a minor `W_4`), and `K_4` without one bond, seen from the ends of that bond, is the bridge. So `G` is built in this way, apart from pieces attached at one point.
-**A smallest counterexample therefore has `G + 0x` 3-connected with at least 5 points.** The next case is `W_4` without a spoke or without a rim bond.
+**A smallest counterexample therefore has `G + 0x` 3-connected with at least 5 points.** There is one with exactly 5: `W_4` without a rim bond (`wheel_exact.py`). For `W_4` without a spoke a full grid of strengths shows no violation (`grid.c`).
 
 ## 4. Not done
-No idea yet for `W_4`. 2a uses that there are only four sign patterns, 2d uses one explicit family. In general the star step remains exact: a point with three bonds may be replaced by a triangle with fixed strengths, conditioned on having no frustration. This suggests (S) for signs that are uniform on any subgroup of `{±1}^E` which contains all flips at single points. **That is false**, also for `φ(t) = t²` (`five_bonds.py`; attempt 16 on the page).
+`W_4` without a spoke. For graphs with a wheel only special `φ`, such as `t²`, can hold: 2a uses that there are only four sign patterns. In general the star step remains exact: a point with three bonds may be replaced by a triangle with fixed strengths, conditioned on having no frustration. This suggests (S) for signs that are uniform on any subgroup of `{±1}^E` which contains all flips at single points. **That is false**, also for `φ(t) = t²` (`five_bonds.py`; attempt 16 on the page).
