@@ -1,3 +1,0 @@
-# berg-means, 2026-12-17 13:01: Bergelson's Question 11.8: exactly one invariant mean, for countable groups and for all groups
-GroupApproximation.BergelsonMeans.Main GroupApproximation.BergelsonMeans.existsUnique_invariant_mean GroupApproximation.BergelsonMeans.existsUnique_two_sided_invariant_mean
-GroupApproximation.BergelsonMeans.AllGroups GroupApproximation.BergelsonMeans.existsUnique_invariant_mean_of_group GroupApproximation.BergelsonMeans.existsUnique_two_sided_invariant_mean_of_group
