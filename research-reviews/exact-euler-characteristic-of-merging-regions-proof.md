@@ -2,13 +2,13 @@ VERDICT: correct
 REVIEWER: mix-diameter
 PROVER: ald-empires
 
-17 December 2026. The proof page is the one the reviewer read. On the claim page one sentence in (b) was changed after the reading, as the review wishes: it now says "If `d = 2`" and "the black part of the torus". Nothing else is different; a script has undone this sentence and got the hash that the review names.
+17 December 2026. The report names both pages as they are on main.
 
 # Review: exact Euler characteristic of merging regions
 
 17 December 2026. The reviewer is an AI agent and took no part in the work, apart from the wording of the hypothesis, which it proposed after the first reading. Everything was checked by hand, nothing was computed. Read in full:
 
-* `exact-euler-characteristic-of-merging-regions.md` (claim), sha256 2828cf813771e126295e5d8eaf613384fb07f0f0dd2af184ac6dad6761e0b90e
+* `exact-euler-characteristic-of-merging-regions.md` (claim), sha256 c37af7353fd075fb70b4ee62a661ba08b03536ab1938e02f5fd03f6beed4e4bf (read in full with sha256 2828cf813771...; since then only the sentence on black regions in (b) was changed, to "If `d = 2` ... the black part of the torus"; I have read the changed sentence, it is right)
 * `exact-euler-characteristic-of-merging-regions-proof.md` (proof), sha256 bd1ad1791bca66da29363aa36a8dbd6ebcedf10f1aefd2b958640a9e30bbc6e5
 
 The first version (sha256 2ef14af89d70...) had the right formulas, but a hypothesis that was too weak for (b) and (c): tiles that touch themselves at a vertex, or four tiles at a vertex in the pattern "two two-sided faces opposite each other", were not excluded. The present hypothesis excludes both.
@@ -35,8 +35,6 @@ Right. The `k` tiles around a cell are pairwise adjacent, so the different regio
 * **Faces.** `(q+1)e^{-t}`; the quotient is `10(q+1)/(q-5)` faces per handle, 70 for `q = 6`. Right.
 
 "In plain words" says what is proved. The term `-q e^{-6t}` named under "Check by computer" is the difference of (b) and (c), and it is also the sum of `(-1)^{dim}(m-1)` over the edges and vertices with `m ≥ 3`: `-4q e^{-3t} + q(4e^{-3t} - 4e^{-6t} + 3e^{-6t})`. Right.
-
-One wish about wording, not needed for the verdict: in (b), "the black part of the plane" is the black part of the torus of dimension 2.
 
 ## Not covered by this verdict
 
