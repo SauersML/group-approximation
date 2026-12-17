@@ -6,7 +6,7 @@ title: Divide out the finite part, compare eigenvalues at every scale in the con
 target: gem-every-compact-imitation-is-one-of-two
 requires: [total-collapse-finite-test]
 ---
-**Who has read it.** AI agents of this project only, by hand, no human and no Lean. One read the whole proof, and the proof of `total-collapse-finite-test`, and found no gap; that reader calls it the longest of five proofs read that night and trusts this verdict least. A second recomputed 3b and 3c line by line and found them right. A third checked the inputs and steps 1, 2 and 3a, a fourth (FIN), step 1, 2 => 3, 3 => 1 and the corollaries. After these readings the author added explanations that two of them had asked for: a coordinate with angle 0 in (iii), the case of small `t_1` in Case B, the choice of greedy pairs, the case `M = m` in (i'), the factor `12 C0`, and the integers `c` and `D`. No statement and no bound changed. The readers have not seen the text with these additions.
+**Who has read it.** AI agents of this project only, by hand, no human and no Lean. One read the whole proof, and the proof of `total-collapse-finite-test`, and found no gap; that reader calls it the longest of five proofs read that night and trusts this verdict least. A second recomputed 3b and 3c line by line and found them right. A third checked the inputs and steps 1, 2 and 3a, a fourth (FIN), step 1, 2 => 3, 3 => 1 and the corollaries. After these readings the author added explanations that two of them had asked for: a coordinate with angle 0 in (iii), the case of small `t_1` in Case B, the choice of greedy pairs, the case `M = m` in (i'), the factor `12 C0`, and the integers `c` and `D`. No bound changed. Two more readers then read the whole text with these additions, independently of each other, together with the proof of `total-collapse-finite-test`, and both found it correct. Both also tested the counting steps by machine on random torus elements, without a failure. Their remarks led to small changes of wording: why an element in the SU(2) fact is a block, the word "countable" in Corollary B and the sources for it, one letter, and one line in 2 => 3. Nobody has checked whether the theorem is new.
 
 Words are in letters x_1..x_k. [a,b] = a b a^-1 b^-1. "Compact group" is Hausdorff. An IMITATION of G: compact groups K_n with bi-invariant metrics
 d_n and maps f_n: G -> K_n with d_n(f_n(g)f_n(h), f_n(gh)) -> 0. It KILLS g if d_n(f_n(g),1) -> 0.
@@ -18,11 +18,11 @@ d_n and maps f_n: G -> K_n with d_n(f_n(g)f_n(h), f_n(gh)) -> 0. It KILLS g if d
 3. Every imitation of G by compact groups with bi-invariant metrics kills every element.
 
 **Corollary A.** A finitely generated simple group has a nontrivial compact imitation iff it is hyperlinear or weakly sofic.
-**Corollary B.** If some group is not weakly sofic, then one two-generator simple group S is killed by every compact imitation (all c in S at once).
-*Proof.* Let A be not hyperlinear (`non-hyperlinear-group`), B not weakly sofic. A x B embeds in a two-generator simple S (Schupp). Both properties pass to subgroups, so S has
+**Corollary B.** If some countable group is not weakly sofic, then one two-generator simple group S is killed by every compact imitation (all c in S at once).
+*Proof.* Let A be a countable group that is not hyperlinear, B a countable group that is not weakly sofic. A x B embeds in a two-generator simple S (Schupp). Both properties pass to subgroups, so S has
 neither; its only nontrivial quotient is S. Use 1 => 3.
 
-2 => 3: r(f_n(x)) -> 1 for the finitely many r in R, so f_n(x_i) -> 1 by invariance, so f_n(g) -> 1. 3 => 1: a nontrivial quotient of one of the two kinds
+2 => 3: f_n(1)f_n(1) is close to f_n(1), so f_n(1) -> 1, so f_n(g^-1)f_n(g) -> 1; hence r(f_n(x)) -> 1 for the finitely many r in R, so f_n(x_i) -> 1 by invariance, so f_n(g) -> 1. 3 => 1: a nontrivial quotient of one of the two kinds
 gives an imitation that does not kill everything. The rest is 1 => 2.
 
 ## Inputs
@@ -54,7 +54,7 @@ The tuple z = B^-1 h is central and p_i has exponent vector e_i, so z_i = p_i(z)
 Let Phi be the roots of P. For g in P (conjugate into the torus T) nu(Ad g; t) = #{alpha in Phi: |alpha(g) - 1| > t}. TC for the tuple Ad h:
 nu(h_i;t) <= C0 sum_r nu(r(h); t/C0). (1)   Write |a|* = |e^(ia) - 1|, so |a|* <= |a| <= (pi/2)|a|* for |a| <= pi.
 **SU(2) fact.** D = diag(e^(iw/2), e^(-iw/2)), |w| <= pi. The elements D^-1 g D g^-1, g in SU(2), have all traces between 2 (g = 1) and 2cos w (g = swap), so up to
-conjugation they give all diag(e^(iy), e^(-iy)), |y| <= |w|.
+conjugation they give all diag(e^(iy), e^(-iy)), |y| <= |w|. Such elements are blocks: s^-1 (g s g^-1) = (g s g^-1) * (conjugate of s^-1), as xy = y (y^-1 x y).
 
 **3a. Exceptional groups and rank < 12.** Finitely many P; fix one. Let w = max_{r,alpha} |alpha(r(h)) - 1|, attained at s = r(h) in T and alpha. By (1)
 |beta(h_i) - 1| <= C0 w for all beta. s = (image of D with angle arg alpha(s) in SU(2)_alpha) * (something commuting with SU(2)_alpha), so blocks of s contain
@@ -92,7 +92,7 @@ With (1): M(h_i;2t) <= 24 C0 sum_r M(r(h); t/(2C0)). Put C1 = 24 C0 q. Then t_l(
  (i') nu(s;t) <= 12n M'(s;t/3): if M(s;t/3) = m, all 2n^2 roots are <= 12nm. Otherwise, if z_s = 0, a coordinate outside the first M(s;t/3) pairs has |a_i|* <= t; if z_s = pi add 2n for all short roots.
  (ii') nu(s;t) >= (n/6) M'(s;2t) for t <= 1/2: if z_s = pi then |a_c*|* >= sqrt 2, and a_c* = (a_c* - a_c) + a_c gives a root > t for each c.
  So for t <= 1/2: M'(h_i;2t) <= 72 C0 sum_r M'(r(h); t/(3C0)). Put C1 = 72 C0 q. Let rho(y) be the rotation by y in one plane.
- *The factor 12 C0 below.* Let T be the maximum on the right. If 3 C0 T <= 1/2, use the inequality with t = 3 C0 T; it gives t_l(h_i) <= 6 C0 T. Otherwise 12 C0 T > 2 >= t_l(h_i).
+ *The factor 12 C0 below.* Let m* be the maximum on the right. If 3 C0 m* <= 1/2, use the inequality with t = 3 C0 m*; it gives t_l(h_i) <= 6 C0 m*. Otherwise 12 C0 m* > 2 >= t_l(h_i).
  *Case A: z_s = pi for some s = r(h).* The coordinate c* of s has |a| >= pi/2. In SO(3) on its plane and the fixed line the SU(2) fact with w = a gives rotations by 2y, |y| <= |a|, so all: every
  rho(y) is a block of s. The inequality gives M(h_i;2t) <= C1 (1 + max_r M(r(h); t/(3C0))), so t_l(h_i) <= 12 C0 max_r t_ceil(l/(2C1))(r(h)) for l >= 2C1. In b(y) the
  pairs with j < 4C1 are 8C1 rotations rho; the others are covered by (iv) with D = 4C1 and c = 18 pi C0 rounded up.
@@ -103,4 +103,4 @@ With (1): M(h_i;2t) <= 24 C0 sum_r M(r(h); t/(2C0)). Put C1 = 24 C0 q. Then t_l(
  orthogonal hyperplane: a product of two reflections, so a rho(y). [h',v] is treated as in 3b. QED
 
 ## What is used
-TC (`total-collapse-finite-test`), the structure theorem for compact connected groups, root systems, and for Corollary B Schupp's embedding theorem.
+TC (`total-collapse-finite-test`), the structure theorem for compact connected groups, root systems, and for Corollary B two more facts: Schupp's embedding theorem for countable groups, and that a countable group exists that is not hyperlinear (`non-hyperlinear-group`).

@@ -18,10 +18,10 @@ distinct_from:
 
 **Status.** Proved in `gem-every-compact-imitation-is-one-of-two-proof`, which uses `total-collapse-finite-test`. The proof has been read by AI agents only; the route says who checked what.
 
-**What it gives.**
+**What it gives.** (The readers of the proof did not check this list.)
 
 - *One weakest property.* Being imitated by compact groups with bi-invariant metrics follows from each of: sofic, hyperlinear, MF, weakly sofic, linear sofic over any field (through finite groups, `linear-sofic-implies-weakly-sofic-over-every-field`), and approximation in any unitarily invariant norm. For a finitely generated simple group it is exactly "hyperlinear or weakly sofic".
-- *One group for all rulers.* Take a group that is not hyperlinear and one that is not weakly sofic, and embed their product in a two-generator simple group (`countable-group-embeds-in-two-generator-simple-group`). Both failures pass to the simple group, so by 1 => 3 each of its elements is killed by every imitation. So `gem-one-group-defeats-all-imitation` holds if and only if `non-weakly-sofic-group-exists` holds. No single construction has to do both jobs.
+- *One group for all rulers.* Take a countable group that is not hyperlinear and a countable group that is not weakly sofic, and embed their product in a two-generator simple group (`countable-group-embeds-in-two-generator-simple-group`). Both failures pass to the simple group, so by 1 => 3 each of its elements is killed by every imitation. So `gem-one-group-defeats-all-imitation` holds if and only if `non-weakly-sofic-group-exists` holds. No single construction has to do both jobs.
 - *The unitary part alone.* For a finitely generated simple group, "not hyperlinear" already gives "not MF" and "not sofic". This part is `total-collapse-finite-test`.
 
 **The two properties in 1 are different.** Weakly sofic does not imply hyperlinear (`weakly-sofic-not-hyperlinear`). Whether hyperlinear implies weakly sofic is open (`hyperlinear-non-weakly-sofic-group`).
