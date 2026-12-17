@@ -17,6 +17,8 @@ follows from them:
 * `relator_hotel`: the relations hold in the hotel, for every `n`, and there the word `c` turns the coin (`sign_hotel`);
 * `tenRooms_c_ne_one`: so `c` is not `1` in `TenGroup n`.
 
+So `TenGroup n` maps onto the group that these ten moves of the hotel generate.  We do not claim that the two groups are equal.
+
 The words, where `g * k` means first `k`, then `g`:
 
 * `stepOf`: the step `e = f' f`, from each room to the next one;

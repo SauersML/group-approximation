@@ -18,9 +18,8 @@ support in `U` such that every locally integrable function `D` with `∫ D div �
 *The reason.* The fields are `x ↦ φ_n (y - x) • b_j`, with a sequence of bump functions `φ_n` whose
 supports shrink to `0`, the points `y` of a countable dense set, and a basis `b_j`. The integral of
 `D` against their divergences is, up to the sign, the `j`-th derivative at `y` of the mean of `D`
-with the weight `φ_n`. This mean is a smooth function whose derivative vanishes on a dense set. So it
-is constant on small balls, and for `n → ∞` it converges to `D` almost everywhere.
--/
+with the weight `φ_n`. This mean is a smooth function whose derivative vanishes on a dense set. So
+it is constant on small balls, and for `n → ∞` it converges to `D` almost everywhere. -/
 
 set_option autoImplicit false
 
@@ -35,8 +34,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 /-! ### The test fields -/
 
-/-- The bump function that is `1` on the ball of radius `1 / (n + 1)` and has its support in the ball
-of radius `2 / (n + 1)`. -/
+/-- The bump function that is `1` on the ball of radius `1 / (n + 1)` and has its support in the
+ball of radius `2 / (n + 1)`. -/
 def bump (E : Type*) [NormedAddCommGroup E] (n : ℕ) : ContDiffBump (0 : E) where
   rIn := 1 / ((n : ℝ) + 1)
   rOut := 2 / ((n : ℝ) + 1)
@@ -115,7 +114,7 @@ theorem divergence_test (x : E) :
     (((fderiv ℝ (weight μ n) (y - x)).comp (-ContinuousLinearMap.id ℝ E) : E →L[ℝ] ℝ) :
       E →ₗ[ℝ] ℝ) (Module.finBasis ℝ E j)
   refine Eq.trans h5 ?_
-  rw [ContinuousLinearMap.coe_coe, ContinuousLinearMap.comp_apply, ContinuousLinearMap.neg_apply,
+  rw [ContinuousLinearMap.coe_coe, ContinuousLinearMap.comp_apply, neg_apply,
     ContinuousLinearMap.id_apply, map_neg]
 
 /-! ### Means with the weights -/
@@ -203,7 +202,7 @@ theorem exists_const_on_ball {U : Set E} {D : E → ℝ} (hD : LocallyIntegrable
         · have h2 : fderiv ℝ (weight μ n) (TopologicalSpace.denseSeq E k - t) = 0 :=
             fderiv_of_notMem_tsupport
               (notMem_tsupport_weight μ n _ fun h ↦ ht (hsub h))
-          rw [h2, ContinuousLinearMap.zero_apply, neg_zero, mul_zero, mul_zero, neg_zero]
+          rw [h2, zero_apply, neg_zero, mul_zero, mul_zero, neg_zero]
       rw [integral_neg, htest n k j (hsub.trans hU), neg_zero] at h1
       exact (fderiv_mean_apply hg n _ _).trans h1
     have hclosed : IsClosed {y | fderiv ℝ (mean μ g n) y = 0} :=

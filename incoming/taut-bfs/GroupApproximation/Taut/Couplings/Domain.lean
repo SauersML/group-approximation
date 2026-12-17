@@ -81,7 +81,10 @@ theorem measure_inter_domain_eq (hK : ∀ k : K, MeasurePreserving (fun z : Z =>
     (hW₂ : ∀ᵐ z ∂M, ∃! k : K, k • z ∈ W₂) {S : Set Z} (hS : MeasurableSet S)
     (hSi : ∀ k : K, ∀ᵐ z ∂M, k • z ∈ S ↔ z ∈ S) : M (S ∩ W₁) = M (S ∩ W₂) := by
   have h := lintegral_domain_eq hK h₁ h₂ hW₁ hW₂ (f := S.indicator 1) (measurable_one.indicator hS)
-    fun k => (hSi k).mono fun z hz => by simp only [indicator_apply, hz, Pi.one_apply]
+    fun k => (hSi k).mono fun z hz => by
+      by_cases h : z ∈ S
+      · rw [indicator_of_mem h, indicator_of_mem (hz.2 h), Pi.one_apply, Pi.one_apply]
+      · rw [indicator_of_notMem h, indicator_of_notMem fun h' => h (hz.1 h')]
   rwa [lintegral_indicator_one hS, lintegral_indicator_one hS, Measure.restrict_apply hS,
     Measure.restrict_apply hS] at h
 
@@ -122,7 +125,6 @@ theorem measure_eq_tsum_domain (hK : ∀ k : K, MeasurePreserving (fun z : Z => 
   refine tsum_congr fun k => ?_
   have hk : MeasurableSet ((fun z : Z => k • z) ⁻¹' W₁) := (hK k).measurable h₁
   rw [← Measure.restrict_apply hk, ← lintegral_indicator_one hk]
-  refine lintegral_congr fun z => ?_
-  simp only [indicator_apply, mem_preimage, Pi.one_apply]
+  exact lintegral_congr fun z => rfl
 
 end GroupApproximation.Taut.Couplings

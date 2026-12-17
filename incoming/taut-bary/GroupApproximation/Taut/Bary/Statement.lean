@@ -3,6 +3,7 @@ import GroupApproximation.Taut.Minors.Statement
 import Mathlib.Analysis.Calculus.ContDiff.Defs
 import Mathlib.Analysis.Convex.Function
 import Mathlib.Analysis.InnerProductSpace.LinearMap
+import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.Topology.Algebra.Module.Determinant

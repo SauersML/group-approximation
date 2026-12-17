@@ -81,6 +81,12 @@ theorem le_count_iff {Q : E → E} {U : Set E} (hU : IsOpen U) {z : E} {m : ℕ}
 
 end Balls
 
+/-- The distance of two continuous functions is continuous. -/
+theorem continuousOn_dist {X Y : Type*} [TopologicalSpace X] [PseudoMetricSpace Y] {f g : X → Y}
+    {s : Set X} (hf : ContinuousOn f s) (hg : ContinuousOn g s) :
+    ContinuousOn (fun x => dist (f x) (g x)) s := fun x hx =>
+  Filter.Tendsto.dist (hf x hx) (hg x hx)
+
 section Measurable
 
 variable {Ω E : Type*} [MeasurableSpace Ω] [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -105,7 +111,7 @@ theorem measurableSet_image_compact {K : Set E} {Q : Ω → E → E} (hK : IsCom
     · intro h
       obtain ⟨y₀, hy₀, -⟩ := h 0
       obtain ⟨y, hy, hmin⟩ := hK.exists_isMinOn ⟨y₀, hDK hy₀⟩
-        ((hc ω).dist (continuousOn_const (c := z)))
+        (continuousOn_dist (hc ω) (continuousOn_const (c := z)))
       refine ⟨y, hy, dist_le_zero.1 (le_of_not_gt fun hpos => ?_)⟩
       obtain ⟨n, hn⟩ := exists_nat_one_div_lt hpos
       obtain ⟨y', hy', hlt⟩ := h n
@@ -168,7 +174,8 @@ theorem encard_eq_tsum {X Y : Type*} {C : ℕ → Set X} {Q : X → Y} (hd : Pai
       = ({n | z ∈ Q '' C n}.encard : ℝ≥0∞) := by
         rw [himg, ← image_univ, hφi.encard_image, encard_univ, ENat.card_coe_set_eq]
     _ = ∑' _ : {n | z ∈ Q '' C n}, (1 : ℝ≥0∞) := (ENNReal.tsum_set_one _).symm
-    _ = ∑' n, {n | z ∈ Q '' C n}.indicator (fun _ => (1 : ℝ≥0∞)) n := tsum_subtype _ _
+    _ = ∑' n, {n | z ∈ Q '' C n}.indicator (fun _ => (1 : ℝ≥0∞)) n :=
+        tsum_subtype {n | z ∈ Q '' C n} fun _ => (1 : ℝ≥0∞)
     _ = ∑' n, (Q '' C n).indicator 1 z := tsum_congr fun n => by
         simp only [indicator_apply, mem_setOf_eq, Pi.one_apply]
 

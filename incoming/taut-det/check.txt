@@ -1,4 +1,4 @@
-# taut-det, 2026-12-17T19:33Z: The determinant inequality for barycentres in hyperbolic spaces, for every positive trace preserving unital map
+# taut-det, 2026-12-17T20:12Z: The determinant inequality for barycentres in hyperbolic spaces, for every positive trace preserving unital map
 GroupApproximation.Taut.Det.Statement GroupApproximation.Taut.Det.Bistochastic GroupApproximation.Taut.Det.meanHess GroupApproximation.Taut.Det.DetOfImage GroupApproximation.Taut.Det.EigenInequality GroupApproximation.Taut.Det.DetInequality GroupApproximation.Taut.Det.JacobianBound
 GroupApproximation.Taut.Det.Eigen GroupApproximation.Taut.Det.eigenInequality
 GroupApproximation.Taut.Det.Image GroupApproximation.Taut.Det.detOfImage GroupApproximation.Taut.Det.det_le_of_sub_posSemidef GroupApproximation.Taut.Det.det_le_det

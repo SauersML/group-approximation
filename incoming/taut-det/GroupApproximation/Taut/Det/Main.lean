@@ -111,7 +111,7 @@ theorem meanHess_center {T : Matrix n n ℝ →ₗ[ℝ] Matrix n n ℝ} (hT : Bi
     (hN : N ≠ 0) :
     meanHess δ T ((1 / N) • (1 : Matrix n n ℝ)) = ((N + δ - 2) / N) • (1 : Matrix n n ℝ) := by
   have e : (N + δ - 2) / N = 1 - 1 / N + (δ - 1) * (1 / N) := by field
-  rw [meanHess, map_smul, hT.one, e, add_smul, sub_smul, one_smul, mul_smul]
+  rw [meanHess, map_smul, hT.one, e, add_smul, sub_smul (1 : ℝ) (1 / N), one_smul, mul_smul]
 
 /-- The logarithm of the determinant inequality for a positive definite `H`, in terms of the
 eigenvalues `l_j` of `H`, with the case of equality. -/

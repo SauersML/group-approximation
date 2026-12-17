@@ -1,0 +1,2 @@
+# taut-det-lines, 2026-12-17T20:12Z: The map T of the determinant inequality for the real, complex and quaternionic hyperbolic spaces
+GroupApproximation.Taut.Det.Lines GroupApproximation.Taut.Det.exists_lineMap GroupApproximation.Taut.Det.toMatrix_line

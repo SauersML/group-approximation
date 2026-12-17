@@ -161,7 +161,7 @@ theorem ae_integrableOn_preimage (hF₁ : IsFundamentalDomain G F₁ (m.prod μ�
       calc ∑' g : G, f (g • x) = ∑' g : G, P.indicator (fun _ => ‖W x.1 x.2‖ₑ) g :=
             tsum_congr h5
         _ = ∑' _ : P, ‖W x.1 x.2‖ₑ := (tsum_subtype P fun _ => ‖W x.1 x.2‖ₑ).symm
-        _ = P.encard * ‖W x.1 x.2‖ₑ := ENNReal.tsum_set_const _
+        _ = P.encard * ‖W x.1 x.2‖ₑ := ENNReal.tsum_set_const _ _
         _ ≤ C * ‖W x.1 x.2‖ₑ := mul_le_mul' h8 le_rfl
     have h9 : ∫⁻ x, f x ∂m.prod μ₁ < ∞ := by
       calc ∫⁻ x, f x ∂m.prod μ₁ = ∑' g : G, ∫⁻ x in F₁, f (g • x) ∂m.prod μ₁ :=
@@ -182,9 +182,11 @@ theorem ae_integrableOn_preimage (hF₁ : IsFundamentalDomain G F₁ (m.prod μ�
     refine lt_of_eq_of_lt (lintegral_congr fun y => ?_) hω
     by_cases hy : Q ω y ∈ K j
     · rw [indicator_of_mem (show y ∈ Q ω ⁻¹' K j from hy)]
-      exact (indicator_of_mem (show (ω, y) ∈ S from ⟨hωA, hy⟩) _).symm
+      exact (indicator_of_mem (show (ω, y) ∈ S from ⟨hωA, hy⟩)
+        fun x : Ω × H₁ => ‖W x.1 x.2‖ₑ).symm
     · rw [indicator_of_notMem (show y ∉ Q ω ⁻¹' K j from hy)]
-      exact (indicator_of_notMem (show (ω, y) ∉ S from fun h => hy h.2) _).symm
+      exact (indicator_of_notMem (show (ω, y) ∉ S from fun h => hy h.2)
+        fun x : Ω × H₁ => ‖W x.1 x.2‖ₑ).symm
   filter_upwards [hAc, ae_all_iff.2 fun i => ae_all_iff.2 (key i)] with ω ⟨i, hi⟩ h j
   exact h i j hi
 

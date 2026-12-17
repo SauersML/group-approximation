@@ -88,7 +88,7 @@ end Lattices
 self-coupling of `Γ` are equal almost everywhere. -/
 def UniquenessStatement : Prop :=
   ∀ (Γ G Ω : Type u) [Group Γ] [Countable Γ] [Group G] [MeasurableSpace G] [MeasurableMul₂ G]
-    [MeasurableInv G] [MeasurableSpace.CountablySeparated G] (ι : Γ →* G) [MeasurableSpace Ω]
+    [MeasurableInv G] (ι : Γ →* G) [MeasurableSpace Ω]
     [MulAction (Γ × Γ) Ω] (m : Measure Ω) (Φ Ψ : Ω → G),
     StronglyICC ι → IsCoupling Γ Γ m → IsTautening ι m Φ → IsTautening ι m Ψ → Φ =ᵐ[m] Ψ
 
@@ -99,13 +99,15 @@ def NonergodicStatement : Prop :=
     [MeasurableMul₂ G] [MeasurableInv G] (ι : Γ →* G),
     StronglyICC ι → ErgodicCouplingsTaut ι → CouplingsTaut ι
 
-/-- **Rigidity.** Let `G` be a unimodular locally compact Polish group with Haar measure `μ`. Let `ι` embed `Γ` as a lattice in `G`, let `G` be strongly ICC relative to `ι`, and let
+/-- **Rigidity.** Let `G` be a unimodular locally compact Polish group with Haar measure `μ`. Let
+`ι` embed `Γ` as a lattice in `G`, let `G` be strongly ICC relative to `ι`, and let
 every ergodic self-coupling of `Γ` have an equivariant map to `G`. Then every countable group `Λ`
 that is measure equivalent to any lattice `Γ'` in `G` has a homomorphism to `G` with finite kernel
 whose image is a lattice. -/
 def RigidityStatement : Prop :=
   ∀ (Γ G Λ : Type u) [Group Γ] [Countable Γ] [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
-    [LocallyCompactSpace G] [PolishSpace G] [MeasurableSpace G] [BorelSpace G] (μ : Measure G) [μ.IsHaarMeasure] [μ.IsMulRightInvariant] (ι : Γ →* G),
+    [LocallyCompactSpace G] [PolishSpace G] [MeasurableSpace G] [BorelSpace G] (μ : Measure G)
+    [μ.IsHaarMeasure] [μ.IsMulRightInvariant] (ι : Γ →* G),
     Function.Injective ι → IsLattice μ ι.range → StronglyICC ι → ErgodicCouplingsTaut ι →
     ∀ [Group Λ] [Countable Λ] (Γ' : Subgroup G), IsLattice μ Γ' → MeasureEquivalent Λ Γ' →
       ∃ ρ : Λ →* G, Finite ρ.ker ∧ IsLattice μ ρ.range
@@ -148,7 +150,8 @@ end Haar
 is taut. -/
 def WholeGroupStatement : Prop :=
   ∀ (Γ G : Type u) [Group Γ] [Countable Γ] [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
-    [LocallyCompactSpace G] [PolishSpace G] [MeasurableSpace G] [BorelSpace G] (μ : Measure G) [μ.IsHaarMeasure] [μ.IsMulRightInvariant] (ι : Γ →* G),
+    [LocallyCompactSpace G] [PolishSpace G] [MeasurableSpace G] [BorelSpace G] (μ : Measure G)
+    [μ.IsHaarMeasure] [μ.IsMulRightInvariant] (ι : Γ →* G),
     Function.Injective ι → IsLattice μ ι.range → StronglyICC ι → ErgodicCouplingsTaut ι →
       IsTaut μ
 

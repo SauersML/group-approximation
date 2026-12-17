@@ -103,7 +103,8 @@ theorem minorNorm_succ_le_of_ker {k : ℕ} {A : E₁ →L[ℝ] F} (l : E₁ →�
     intro i
     refine Fin.cases ?_ (fun j => ?_) i
     · exact (h1 _).trans_eq (by rw [hn, mul_one, Fin.cons_zero])
-    · exact (h2 _ (he _ (Fin.succ_ne_zero j))).trans_eq (by rw [hn, mul_one, Fin.cons_succ])
+    · have h4 : ‖A (e j.succ)‖ ≤ b * ‖(e j.succ : E₁)‖ := h2 _ (he _ (Fin.succ_ne_zero j))
+      exact h4.trans_eq (by rw [hn, mul_one, Fin.cons_succ])
   refine (ω.le_opNorm_mul_prod_of_le (m := fun i => A (e i)) h3).trans_eq ?_
   rw [Fin.prod_univ_succ, Fin.cons_zero]
   simp only [Fin.cons_succ, Finset.prod_const, Finset.card_univ, Fintype.card_fin]

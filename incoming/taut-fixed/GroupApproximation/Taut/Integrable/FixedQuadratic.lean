@@ -33,6 +33,7 @@ theorem translate_single (s g : G) (t : ℝ) :
     translate s (Finsupp.single g t) = Finsupp.single (s * g) t := by
   rw [translate, Finsupp.lmapDomain_apply, Finsupp.mapDomain_single]
 
+omit [Group G] in
 theorem total_single (g : G) (t : ℝ) : total (Finsupp.single g t) = t := by
   rw [total, Finsupp.linearCombination_single, smul_eq_mul, mul_one]
 
@@ -64,10 +65,12 @@ theorem translate_apply (s g : G) (a : G →₀ ℝ) : translate s a g = a (s⁻
 theorem total_translate_sub (s : G) (a : G →₀ ℝ) : total (translate s a - a) = 0 := by
   rw [map_sub, total_translate, sub_self]
 
+omit [Group G] in
 theorem IsConvexComb.total_sub {c c' : G →₀ ℝ} (hc : IsConvexComb c) (hc' : IsConvexComb c') :
     total (c - c') = 0 := by
   rw [map_sub, hc.total_eq, hc'.total_eq, sub_self]
 
+omit [Group G] in
 theorem isConvexComb_single (g : G) : IsConvexComb (Finsupp.single g (1 : ℝ)) where
   nonneg x := by
     classical
@@ -84,6 +87,7 @@ theorem IsConvexComb.translate {c : G →₀ ℝ} (hc : IsConvexComb c) (s : G) 
     exact hc.nonneg _
   total_eq := by rw [total_translate, hc.total_eq]
 
+omit [Group G] in
 theorem IsConvexComb.mid {c c' : G →₀ ℝ} (hc : IsConvexComb c) (hc' : IsConvexComb c') :
     IsConvexComb ((1 / 2 : ℝ) • c + (1 / 2 : ℝ) • c') where
   nonneg g := by

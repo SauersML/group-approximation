@@ -74,6 +74,7 @@ section Ergodic
 variable {G : Type u} {X : Type w} [Group G] [MeasurableSpace X] [MulAction G X]
   [MeasurableConstSMul G X] {μ : Measure X}
 
+omit [MeasurableConstSMul G X] in
 /-- An invariant function of an ergodic action is constant. -/
 theorem exists_ae_eq_const_of_invariant [ErgodicSMul G X μ] {f : X → ℝ} (hf : Measurable f)
     (hinv : ∀ g : G, (fun x => f (g • x)) =ᵐ[μ] f) : ∃ κ : ℝ, f =ᵐ[μ] Function.const X κ := by

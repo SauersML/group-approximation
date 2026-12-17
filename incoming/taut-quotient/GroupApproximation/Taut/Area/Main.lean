@@ -21,6 +21,7 @@ section Family
 variable {Ω E : Type*} [MeasurableSpace Ω] [NormedAddCommGroup E] [NormedSpace ℝ E]
   [MeasurableSpace E]
 
+omit [NormedSpace ℝ E] in
 /-- Change a family on a null set of parameters so that all its maps are locally Lipschitz. -/
 theorem exists_locallyLipschitzOn {P : Measure Ω} {U : Set E} {Q : Ω → E → E}
     (hm : Measurable fun p : Ω × E => Q p.1 p.2) (hL : ∀ᵐ ω ∂P, LocallyLipschitzOn U (Q ω)) :
@@ -38,8 +39,8 @@ theorem exists_locallyLipschitzOn {P : Measure Ω} {U : Set E} {Q : Ω → E →
   · filter_upwards [compl_mem_ae_iff.2 ht0] with ω hω
     exact funext fun y => if_neg hω
 
-variable [StandardBorelSpace Ω] [FiniteDimensional ℝ E] [BorelSpace E] (P : Measure Ω) [SFinite P]
-  (μ : Measure E) [μ.IsAddHaarMeasure]
+variable [StandardBorelSpace Ω] [FiniteDimensional ℝ E] [BorelSpace E] (P : Measure Ω)
+  (μ : Measure E)
 
 theorem familyAEMeasurable : FamilyAEMeasurable P μ := by
   intro U Q hU hm hL
@@ -51,13 +52,17 @@ theorem familyAEMeasurable : FamilyAEMeasurable P μ := by
   have h₃ : ∀ᵐ p ∂P.prod (μ.restrict U), p.2 ∈ U :=
     Measure.quasiMeasurePreserving_snd.ae (ae_restrict_mem hU.measurableSet)
   obtain ⟨D, hD, hDQ⟩ := exists_measurable_fderiv hU hm' hc
-  refine ⟨⟨_, countMeasurable Ω E hU (fun y _ => hm'.comp (measurable_id.prodMk measurable_const))
-    hc, h₁.mono fun p hp => ?_⟩, ⟨_, signedCountMeasurable Ω E hU hm' hc, h₁.mono fun p hp => ?_⟩,
-    ⟨_, measurable_det.comp hD, ?_⟩⟩
+  have hy : ∀ y ∈ U, Measurable fun ω => Q' ω y := fun y _ =>
+    hm'.comp (measurable_id.prodMk measurable_const)
+  refine ⟨⟨fun p => count (Q' p.1) U p.2, countMeasurable Ω E hU hy hc, h₁.mono fun p hp => ?_⟩,
+    ⟨fun p => signedCount (Q' p.1) U p.2, signedCountMeasurable Ω E hU hm' hc,
+      h₁.mono fun p hp => ?_⟩, ⟨fun p => (D p).det, measurable_det.comp hD, ?_⟩⟩
   · simp only [hp]
   · simp only [hp]
   · filter_upwards [h₂, h₃] with p hp hpU
-    rw [Function.comp_apply, hDQ p hpU, hp]
+    rw [hDQ p hpU, hp]
+
+variable [SFinite P] [μ.IsAddHaarMeasure]
 
 theorem familyAreaFormula : FamilyAreaFormula P μ := by
   intro U Q hU hm hL f hf

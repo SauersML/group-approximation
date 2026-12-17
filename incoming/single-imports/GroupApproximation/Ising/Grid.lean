@@ -1,9 +1,9 @@
-import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 import Mathlib.Algebra.Group.Pi.Lemmas
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Finsupp.Defs
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Order.Interval.Finset.Defs
+import Mathlib.Data.Int.Interval
+import Mathlib.Data.Pi.Interval
+import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -109,7 +109,7 @@ def Escapes {α : Type*} (η : Site d → α) (U : Finset (Site d)) : Prop :=
     ∀ n : ℕ, x + (Pi.single i (-(n : ℤ)) : Site d) ∉ U ∧
       η (x + (Pi.single i (-(n : ℤ)) : Site d)) = η x
 
-/-- With a constant boundary condition, each box has this property. -/
+/-- With a constant boundary condition, each cube has this property. -/
 theorem escapes_box {α : Type*} (c : α) (a b : ℤ) :
     Escapes (fun _ : Site d ↦ c) (Fintype.piFinset fun _ : Fin d ↦ Finset.Icc a b) := by
   intro x hx

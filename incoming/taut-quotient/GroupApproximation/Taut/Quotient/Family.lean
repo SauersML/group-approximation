@@ -20,7 +20,6 @@ and `N` over the quotient.
 set_option autoImplicit false
 
 open MeasureTheory Set Function Filter Module
-open _root_.Taut
 open scoped ENNReal Topology
 
 namespace GroupApproximation.Taut.Quotient

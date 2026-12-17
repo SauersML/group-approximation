@@ -10,7 +10,7 @@ into two parts that are not empty, some vertex of one part is a neighbour of a v
 * `sum_linked_le`: if `x * (1 + y) ^ Δ ≤ y`, then the sum of `x ^ #A` over the linked sets `A` that
   contain `v`, inside any finite set, is at most `y`.
 * `card_linked_le`: at most `(3 * Δ) ^ n` linked sets with `n` vertices contain `v`.
-* `linked_iff`: linked means connected by paths inside the set.
+* `linked_iff`: if the graph is symmetric, linked means connected by paths inside the set.
 
 For the proof the set is explored vertex by vertex.  Let `U` be a set of *open* vertices.  Decide
 for one of them, `u`, whether it belongs to `A`; if it does, its neighbours become open.  So the
@@ -223,7 +223,7 @@ end Sums
 
 /-! ## Paths -/
 
-/-- **Linked means connected by paths inside the set.** -/
+/-- **In a symmetric graph, linked means connected by paths inside the set.** -/
 theorem linked_iff (hs : ∀ u v, v ∈ nb u → u ∈ nb v) (A : Finset V) : Linked nb A ↔
     ∀ a ∈ A, ∀ b ∈ A, Relation.ReflTransGen (fun u v ↦ v ∈ A ∧ v ∈ nb u) a b := by
   classical

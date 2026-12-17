@@ -12,7 +12,6 @@ In an orthonormal basis the entries of the adjugate of `A` are, up to signs, the
 set_option autoImplicit false
 
 open Module
-open _root_.Taut
 open scoped RealInnerProductSpace Matrix
 
 namespace GroupApproximation.Taut.Quotient

@@ -85,7 +85,7 @@ theorem false_of_metric {H : Type*} [MetricSpace H] [SecondCountableTopology H]
       (ae_of_all _ fun x => ?_) fun l => ?_
     · simpa only [Set.mem_setOf_eq, dist_self] using hn
     · filter_upwards [ae_left (hfeq l), ae_right (hfeq l)] with x h1 h2
-      simp only [Set.mem_setOf_eq, h1, h2, dist_smul]
+      simp only [h1, h2, dist_smul]
   refine false_of_constant hmq hνq hno (vis.comap f hf) (fun l => ?_) ?_
   · filter_upwards [hfeq l] with x hx
     rw [Kernel.comap_apply, Kernel.comap_apply, hx, hvis]
@@ -174,7 +174,7 @@ theorem false_of_two (hκ : HasGauge Λ C) {w : Ω × B → C × C} (hw : Measur
       have h2 : 0 < κ (w x).2 (w x).1 :=
         lt_of_le_of_ne (hκ0 _ _) fun h => hx ((hκd _ _).1 h.symm).symm
       have h3 : κ (w x).1 (w x).1 = 0 := (hκd _ _).2 rfl
-      simp only [Set.mem_setOf_eq, crossNum, crossDen, h3, zero_mul]
+      simp only [crossNum, crossDen, h3, zero_mul]
       positivity
     · obtain ⟨j, hj, hjκ⟩ := hκl l
       filter_upwards [ae_left (hweq l), ae_right (hweq l)] with x h1 h2

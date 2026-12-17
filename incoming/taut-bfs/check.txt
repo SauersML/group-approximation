@@ -1,2 +1,5 @@
-# taut-bfs, 2026-12-17T19:33Z: Couplings of lattices: uniqueness, composition and the homomorphism of a measure equivalent group
-GroupApproximation.Taut.Couplings.Split GroupApproximation.Taut.Couplings.uniquenessStatement GroupApproximation.Taut.Couplings.exists_hom
+# taut-bfs, 2026-12-17T20:12Z: Couplings of lattices: uniqueness, composition, rigidity, ergodic decomposition
+GroupApproximation.Taut.Couplings.Rigidity GroupApproximation.Taut.Couplings.uniquenessStatement GroupApproximation.Taut.Couplings.exists_hom GroupApproximation.Taut.Couplings.isLattice_range GroupApproximation.Taut.Couplings.rigidity_of_couplingsTaut
+GroupApproximation.Taut.Couplings.ICC GroupApproximation.Taut.Couplings.stronglyICC_id_of_dynamics GroupApproximation.Taut.Couplings.stronglyICC_of_isLattice
+GroupApproximation.Taut.Couplings.Choice GroupApproximation.Taut.Couplings.exists_measurable_choice
+GroupApproximation.Taut.Couplings.Ergodic GroupApproximation.Taut.Couplings.ae_invariant GroupApproximation.Taut.Couplings.ae_ergodic

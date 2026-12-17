@@ -7,10 +7,11 @@ import GroupApproximation.Growth.Frame.Defs
 The model is in `Defs.lean`.  This file has the statements that connect the parts of the proof, and
 the squeeze itself.  None of them takes a hypothesis from the literature.
 
-`EquilibriumSqueeze` and `CornerSqueeze`: for the rule with asymmetry `c` and window
-moves at rate `k`, the quantity `J` lies between its values for two exclusion processes (`k = 0`),
-one with the same `c` and one with a larger one, up to an error with an arbitrarily small factor.
-The upper bound has no error.  `SizeOfGrowth` is what follows for the size of the fluctuations.
+`EquilibriumSqueeze` and `CornerSqueeze`: for the rule with asymmetry `c` and window moves at rate
+`k`, the quantity `J` lies between its values for two exclusion processes (`k = 0`), one with the
+same `c` and one with a larger one, up to an error with an arbitrarily small factor. The upper
+bound has no error.  `SizeOfGrowth` and `SizeFromBelow` are what follows for the size of the
+fluctuations.
 
 The proof of the squeeze is one interpolation.  Let `R₀` and `R₁` be two rules.  Run `R₁` up to a
 time and `R₀` afterwards; moving this time from one end to the other changes `J R₁` into `J R₀`
@@ -115,8 +116,7 @@ def Comparison : Prop :=
   ∀ (m : ℕ) (c₀ k₁ ε : ℝ), 0 < c₀ → 0 ≤ k₁ → 0 < ε → ∃ C : ℝ, 0 ≤ C ∧
     ∀ p q : ℝ, c₀ ≤ p → c₀ ≤ q → |p - q| ≤ 1 → ∃ δ : ℝ, 0 < δ ∧ δ ≤ 1 / 2 ∧
       ∀ D e : ℝ, 0 < e → ∃ N₀ : ℕ, ∀ N ≥ N₀, ∀ (a b k : ℝ) (B G : Front → ℝ),
-        |a| ≤ 1 / 4 → |b| ≤ 1 / 4 → 0 ≤ k → k ≤ k₁ → Monotone B → (∀ h, 0 ≤ B h ∧ B h ≤ 1) →
-        Rising D G →
+        |a| ≤ 1 / 4 → |b| ≤ 1 / 4 → 0 ≤ k → k ≤ k₁ → Rising D B → Rising D G →
         let V := (boxRule N m a b p q k).semi δ G
         windowForm N m a b B V ≤ C * flipForm N a b B V +
           ε * (flipForm N a b B B + flipForm N a b G G) + e
@@ -161,14 +161,38 @@ def EquilibriumSqueeze : Prop :=
           ε * (1 + K + ∑ x ∈ A, √|(x : ℝ)| + boxSize N (grow N m 0 0 c' 0) T) ≤
         boxJ N 0 0 (grow N m 0 0 c k) [(F, T)] G
 
-/-- **The size of the fluctuations, for every rule of the family.**  In equilibrium at slope `0`
-the mean of `|h_T(0) - T / 2|` is at least the one of the exclusion process with the same
-asymmetry, minus `4`, and at most a constant times `T ^ (1 / 3)`.  The constant depends on `m`, `c`
-and `k`. -/
+/-- **Order between the rules.**  `J` goes down when the asymmetry `c` or the rate `k` of the
+windows goes up, in every box and at every time.  This is the half of the squeeze that has no
+error. -/
+def Falls : Prop :=
+  ∀ (N m : ℕ) (a b c₀ k₀ c₁ k₁ t D : ℝ) (F G : Front → ℝ), 0 < N → |a| ≤ 1 → |b| ≤ 1 →
+    |a - b| ≤ 1 / 2 → 0 ≤ c₀ → 0 ≤ k₀ → c₀ ≤ c₁ → k₀ ≤ k₁ → 0 ≤ t → Rising D F → Rising D G →
+      boxJ N a b (grow N m a b c₁ k₁) [(F, t)] G ≤ boxJ N a b (grow N m a b c₀ k₀) [(F, t)] G
+
+/-- **The rule in which minima rise and nothing else happens fluctuates least**, up to the constant
+`4`: in equilibrium at slope `0`, in every box, at every time, among all `m`, `c` and `k`. -/
+def LeastSize : Prop :=
+  ∀ (N m : ℕ) (c k T : ℝ), 0 < N → 0 ≤ c → 0 ≤ k → 0 ≤ T →
+    boxSize N (grow N m 0 0 0 0) T - 4 ≤ boxSize N (grow N m 0 0 c k) T
+
+/-- The lower bound for the totally asymmetric exclusion process in equilibrium at density `1/2`. -/
+def TasepFromBelow : Prop :=
+  ∃ κ : ℝ, 0 < κ ∧ ∃ T₀ : ℝ, ∀ T ≥ T₀, ∃ N₀ : ℕ, ∀ N ≥ N₀, ∀ m : ℕ,
+    κ * T ^ (1 / 3 : ℝ) ≤ boxSize N (grow N m 0 0 0 0) T
+
+/-- **The size of the fluctuations from below, for every rule of the family.**  At every large time
+the mean of `|h_T(0) - T / 2|` is at least `κ * T ^ (1 / 3)`.  The constant `κ` and the time `T₀`
+are the same for all `m`, `c` and `k`. -/
+def SizeFromBelow : Prop :=
+  ∃ κ : ℝ, 0 < κ ∧ ∃ T₀ : ℝ, ∀ T ≥ T₀, ∃ N₀ : ℕ, ∀ N ≥ N₀, ∀ (m : ℕ) (c k : ℝ), 0 ≤ c → 0 ≤ k →
+    κ * T ^ (1 / 3 : ℝ) ≤ boxSize N (grow N m 0 0 c k) T
+
+/-- **The size of the fluctuations from above, for every rule of the family.**  In equilibrium at
+slope `0` the mean of `|h_T(0) - T / 2|` is at most a constant times `T ^ (1 / 3)`.  The constant
+depends on `m`, `c` and `k`. -/
 def SizeOfGrowth : Prop :=
   ∀ (m : ℕ) (c k : ℝ), 0 ≤ c → 0 ≤ k → ∃ C : ℝ, ∀ T : ℝ, 1 ≤ T → ∃ N₀ : ℕ, ∀ N ≥ N₀,
-    boxSize N (grow N m 0 0 c 0) T - 4 ≤ boxSize N (grow N m 0 0 c k) T ∧
-      boxSize N (grow N m 0 0 c k) T ≤ C * T ^ (1 / 3 : ℝ)
+    boxSize N (grow N m 0 0 c k) T ≤ C * T ^ (1 / 3 : ℝ)
 
 /-- The functions `F i` at the beginning of the `i`-th of the intervals of time `t i * ρ ^ 3`, and
 `G` at the end, are test functions on the scale `ρ`: each is centred at the mean height at its

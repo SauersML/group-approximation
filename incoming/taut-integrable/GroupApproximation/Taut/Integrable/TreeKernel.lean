@@ -143,7 +143,8 @@ theorem sum_sum_mul_ite_eq_nonneg [Fintype ι] {κ : Type*} [DecidableEq κ] (f 
     rw [Finset.sum_eq_single (f i)]
     · by_cases h : f i = f j
       · rw [if_pos h, if_pos rfl, if_pos h.symm, mul_one]
-      · rw [if_neg h, if_neg fun h' => h h'.symm, mul_zero, mul_zero]
+      · have h2 : ¬ f j = f i := fun h' => h h'.symm
+        rw [if_neg h, if_neg h2, mul_zero, mul_zero]
     · intro k _ hk
       rw [if_neg (Ne.symm hk), zero_mul]
     · intro h
@@ -173,12 +174,14 @@ open Classical in
 noncomputable def ballKernel (ρ : ι → ι → ℕ) (o : ι) (m : ℕ) (i j : ι) : ℝ :=
   if SameBall ρ o m i j then 1 else 0
 
+omit [Fintype ι] in
 theorem ballKernel_nonneg (o : ι) (m : ℕ) (i j : ι) : 0 ≤ ballKernel ρ o m i j := by
   unfold ballKernel
   split_ifs
   · exact zero_le_one
   · exact le_rfl
 
+omit [Fintype ι] in
 theorem ballKernel_comm (o : ι) (m : ℕ) (i j : ι) :
     ballKernel ρ o m i j = ballKernel ρ o m j i := by
   unfold ballKernel
@@ -283,6 +286,8 @@ theorem exists_posSemidef_kernel (h : IsFourPointMetric ρ δ) {t : ℝ} (ht0 : 
     fun a => ?_, fun i j => ⟨?_, ?_⟩⟩
   · have h1 : levelSum ρ o t⁻¹ i j = levelSum ρ o t⁻¹ j i :=
       Finset.sum_congr rfl fun m _ => by rw [ballKernel_comm]
+    show t ^ ρ i o * t ^ ρ j o * (1 + levelSum ρ o t⁻¹ i j) =
+      t ^ ρ j o * t ^ ρ i o * (1 + levelSum ρ o t⁻¹ j i)
     rw [h1, mul_comm (t ^ ρ i o)]
   · let b : ι → ℝ := fun i => a i * t ^ ρ i o
     have h1 : ∀ i j, a i * a j * (t ^ ρ i o * t ^ ρ j o * (1 + levelSum ρ o t⁻¹ i j)) =

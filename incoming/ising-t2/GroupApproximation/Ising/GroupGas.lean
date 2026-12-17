@@ -120,6 +120,14 @@ noncomputable def cutAbs (β : ℝ) (S : Finset (Finset (Bond (D + 1)))) (n : �
   ∑ K ∈ S.powerset.filter (fun K ↦ size K ≤ n ∧ Sees τ K ∧ p K),
     |PolymerGas.cluster Touch (contourWeight β) K|
 
+open scoped Classical in
+/-- The clusters in these sums.  This is stated for any condition `p`, so that it does not matter
+how a condition that is put together from others is decided. -/
+theorem mem_cut {K : Finset (Finset (Bond (D + 1)))} :
+    K ∈ S.powerset.filter (fun K ↦ size K ≤ n ∧ Sees τ K ∧ p K) ↔
+      K ∈ S.powerset ∧ size K ≤ n ∧ Sees τ K ∧ p K :=
+  Finset.mem_filter
+
 theorem abs_cutSum_le : |cutSum β S n τ p| ≤ cutAbs β S n τ p :=
   Finset.abs_sum_le_sum_abs _ _
 
@@ -167,8 +175,9 @@ theorem cutSum_away (hS : ∀ Γ ∈ S, Linked near Γ) (h : Stays Q g S n τ) :
   symm
   refine Finset.sum_subset (fun K hK ↦ ?_) fun K hK hK' ↦ ?_
   · obtain ⟨hKS, hc, hn, hp⟩ := Finset.mem_filter.1 hK
-    exact Finset.mem_filter.2 ⟨hKS, hn, hc.sees, fun ⟨b, hb, hbQ⟩ ↦ hc.away b hb hbQ, hp⟩
-  · obtain ⟨hKS, hn, hsee, hQ, hp⟩ := Finset.mem_filter.1 hK
+    exact (mem_cut (p := fun K ↦ ¬ Over Q K ∧ p K)).2
+      ⟨hKS, hn, hc.sees, fun ⟨b, hb, hbQ⟩ ↦ hc.away b hb hbQ, hp⟩
+  · obtain ⟨hKS, hn, hsee, hQ, hp⟩ := (mem_cut (p := fun K ↦ ¬ Over Q K ∧ p K)).1 hK
     have hKS' := Finset.mem_powerset.1 hKS
     by_contra hne
     have hlink := linked_of_cluster_ne_zero (fun Γ hΓ ↦ hS Γ (hKS' hΓ)) hne

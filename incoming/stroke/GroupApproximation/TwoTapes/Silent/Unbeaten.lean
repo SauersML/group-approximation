@@ -17,7 +17,8 @@ This is the theorem of von Neumann on fair games, in the form of Sion for compac
   `u`, `u*` by `lsymm`, which puts the adjoint of each member beside it;
 * `familySet_convex`, `familySet_compact`, `familySet_nonempty`.
 
-As the generations stop at `M`, the set is compact, and nobody beats the best family even by a little.
+As the generations stop at `M`, for the best family and for all its opponents, the set is compact, and none of them beats the best
+family even by a little.
 -/
 
 set_option autoImplicit false
@@ -210,7 +211,7 @@ theorem familySet_nonempty (g : S → UMat d) {α : ℝ} (hα : 0 ≤ α) (h : �
 
 /-! ### The player whom nobody beats -/
 
-/-- **A player whom nobody beats.**  Some quiet family is beaten by no quiet family. -/
+/-- **A player whom nobody beats.**  Some quiet family is beaten by no quiet family with generations up to the same `M`. -/
 theorem exists_unbeaten_family {d M : ℕ} {S : Type*} [Fintype S] (g : S → UMat d) {α : ℝ} (hα : 0 ≤ α) (h : ℝ) {u : UMat d}
     (hu : u * u = 1) : ∃ (J : Type) (_ : Fintype J) (l : J → Fin (M + 1)) (X : J → Mat d), Family g α h l X ∧
       ∀ {κ : Type} [Fintype κ] (l' : κ → Fin (M + 1)) (Z : κ → Mat d), Family g α h l' Z → duel u l X l' Z ≤ 0 := by

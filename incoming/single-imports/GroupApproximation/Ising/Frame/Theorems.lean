@@ -72,7 +72,7 @@ noncomputable def glauber (b : ℝ) (η : Site d → Bool) (Λ : Finset (Site d)
   heatBath (rule (spinWeight b η Λ))
 
 /-- The box `{1, …, L}^d`. -/
-def cube (d L : ℕ) : Finset (Site d) :=
+noncomputable def cube (d L : ℕ) : Finset (Site d) :=
   Fintype.piFinset fun _ ↦ Finset.Icc 1 (L : ℤ)
 
 /-- **T1.**  In the box with plus outside, started from all plus, the Glauber dynamics is close to
@@ -85,7 +85,7 @@ def PlusStart (d : ℕ) : Prop :=
 
 /-- The sites `x` with `-p ≤ x 0 < q` and all other coordinates in `{1, …, L}`.  The
 coordinate `x 0` is the height. -/
-def tower (d L p q : ℕ) : Finset (Site d) :=
+noncomputable def tower (d L p q : ℕ) : Finset (Site d) :=
   Fintype.piFinset fun i ↦
     if (i : ℕ) = 0 then Finset.Ico (-(p : ℤ)) (q : ℤ) else Finset.Icc 1 (L : ℤ)
 

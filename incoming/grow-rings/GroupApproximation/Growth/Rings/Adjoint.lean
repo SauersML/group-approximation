@@ -52,8 +52,8 @@ theorem abs_ind_le (y z : Ω) : |ind y z| ≤ 1 := by
 theorem tame_ind (R : Rings Ω I) (y : Ω) : R.Tame (ind y) :=
   tame_of_bounded (abs_ind_le y)
 
-theorem hasSum_ind (φ : Ω → ℝ) (z : Ω) : HasSum (fun y ↦ ind y z * φ y) (φ z) := by
-  have h : HasSum (fun y ↦ ind y z * φ y) (ind z z * φ z) :=
+theorem hasSum_ind (ψ : Ω → ℝ) (z : Ω) : HasSum (fun y ↦ ind y z * ψ y) (ψ z) := by
+  have h : HasSum (fun y ↦ ind y z * ψ y) (ind z z * ψ z) :=
     hasSum_single z fun y hy ↦ by rw [ind_of_ne hy.symm, zero_mul]
   rwa [ind_self, one_mul] at h
 
@@ -65,15 +65,15 @@ theorem jump_eq_once (R : Rings Ω I) (x y : Ω) : R.jump x y = R.once (ind y) x
   · rw [if_neg h, ind_of_ne h, mul_zero]
 
 /-- After `n` rings, a function is the sum of its values with the numbers of ways as weights. -/
-theorem hasSum_once_pow (R : Rings Ω I) (φ : Ω → ℝ) (n : ℕ) (x : Ω) :
-    HasSum (fun y ↦ (R.once ^ n) (ind y) x * φ y) ((R.once ^ n) φ x) := by
+theorem hasSum_once_pow (R : Rings Ω I) (ψ : Ω → ℝ) (n : ℕ) (x : Ω) :
+    HasSum (fun y ↦ (R.once ^ n) (ind y) x * ψ y) ((R.once ^ n) ψ x) := by
   have h : HasSum (fun y ↦ ∑ v : Fin n → I, ((List.ofFn v).map R.rate).prod *
-      (ind y (R.run x (List.ofFn v)) * φ y))
-      (∑ v : Fin n → I, ((List.ofFn v).map R.rate).prod * φ (R.run x (List.ofFn v))) :=
-    hasSum_sum fun v _ ↦ (hasSum_ind φ _).mul_left _
-  have e : (R.once ^ n) φ x =
-      ∑ v : Fin n → I, ((List.ofFn v).map R.rate).prod * φ (R.run x (List.ofFn v)) :=
-    (sumLen_run R φ n x).symm
+      (ind y (R.run x (List.ofFn v)) * ψ y))
+      (∑ v : Fin n → I, ((List.ofFn v).map R.rate).prod * ψ (R.run x (List.ofFn v))) :=
+    hasSum_sum fun v _ ↦ (hasSum_ind ψ _).mul_left _
+  have e : (R.once ^ n) ψ x =
+      ∑ v : Fin n → I, ((List.ofFn v).map R.rate).prod * ψ (R.run x (List.ofFn v)) :=
+    (sumLen_run R ψ n x).symm
   rw [e]
   refine h.congr_fun fun y ↦ ?_
   rw [← sumLen_run, sumLen, sum_mul]

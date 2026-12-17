@@ -195,14 +195,14 @@ private theorem lnorm_signed_litter_le {A B : ι → Mat d} (hA : Bdd A) (hB : B
   refine lnorm_lavg_sub_litter_le (hA.lconj w) hA (hB.lconj w) hB h1 h2 fun θ => ?_
   cases θ
   · have e : sign false • ((w * lamp x false * w⁻¹ : UMat d) : Mat d) - (lamp x false : Mat d) = 0 := by
-      rw [conj_lamp_false, sign, if_neg Bool.false_ne_true, one_smul]
+      rw [conj_lamp_false, show Labels.sign false = 1 from if_neg Bool.false_ne_true, one_smul]
       exact sub_self (1 : Mat d)
     show mnorm (sign false • ((w * lamp x false * w⁻¹ : UMat d) : Mat d) - (lamp x false : Mat d)) ≤ ε
     rw [e, mnorm_zero]
     exact (mnorm_nonneg _).trans h3
   · have e : sign true • ((w * lamp x true * w⁻¹ : UMat d) : Mat d) - (lamp x true : Mat d)
         = -(((w * lamp x true * w⁻¹ : UMat d) : Mat d) + (lamp x true : Mat d)) := by
-      rw [sign, if_pos rfl, neg_one_smul]
+      rw [show Labels.sign true = -1 from if_pos rfl, neg_one_smul]
       abel
     show mnorm (sign true • ((w * lamp x true * w⁻¹ : UMat d) : Mat d) - (lamp x true : Mat d)) ≤ ε
     rw [e, mnorm_neg_eq]

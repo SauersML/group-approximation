@@ -504,8 +504,6 @@ theorem avg_eq (b : ℝ) (g : (Λ → Bool) → ℝ) :
   rw [Bubbles.sum_prob, div_one]
   refine (sum_subsets η Λ fun W ↦
     Bubbles.prob b (signs η) Λ W * g (config η Λ W)).trans (sum_congr rfl fun σ _ ↦ ?_)
-  change Bubbles.prob b (signs η) Λ (flipped η Λ σ) * g (config η Λ (flipped η Λ σ)) =
-    gibbs b η Λ σ * g σ
   rw [prob_flipped, config_flipped]
 
 /-- **The variances agree.** -/

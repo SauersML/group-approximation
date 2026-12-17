@@ -20,7 +20,8 @@ every quiet family is beaten by its child.  But matrices of a finite size have a
 * `tenGroup_usual`: the same for the usual definitions.
 
 The numbers are chosen in this order: first the number `C` of the averages, then the bound `α` for quiet families, then the error
-`ε` of the model, and for each size `d` the highest generation.
+`ε` of the model, and for each size `d` the highest generation.  The number `1 / 40` for the noise of one room is small enough; the
+text of the proof has `1 / 30` in its place.
 -/
 
 set_option autoImplicit false

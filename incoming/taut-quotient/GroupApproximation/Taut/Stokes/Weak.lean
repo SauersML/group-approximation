@@ -14,9 +14,8 @@ function `χ`, `∫ χ det(DQ) (div ξ)(Q) = - ∫ dχ (adj(DQ) ξ(Q))`.
 *The reason.* Change `Q` to `Q + ψ w`, where `ψ` is a Lipschitz function with compact support and
 `w` a vector. The determinant changes by `dψ (adj(DQ) w)`, and its integral does not change
 (`jacobianIntegralEq`). So `∫ dψ (adj(DQ) w) = 0`: the columns of the adjugate have divergence `0`
-in the weak sense. Take `ψ = χ ξ_j(Q)` and `w` the `j`-th basis vector, and add over `j`: the product
-rule and `DQ ∘ adj(DQ) = det(DQ)` give the formula.
--/
+in the weak sense. Take `ψ = χ ξ_j(Q)` and `w` the `j`-th basis vector, and add over `j`: the
+product rule and `DQ ∘ adj(DQ) = det(DQ)` give the formula. -/
 
 set_option autoImplicit false
 
@@ -119,7 +118,7 @@ theorem integral_fderiv_adj_eq_zero {C D : ℝ≥0} {Q : E → E} (hQ : Lipschit
   have h4 : ∫ x in tsupport ψ, fderiv ℝ ψ x (adj (fderiv ℝ Q x) w) ∂μ =
       ∫ x, fderiv ℝ ψ x (adj (fderiv ℝ Q x) w) ∂μ := by
     refine setIntegral_eq_integral_of_forall_compl_eq_zero fun x hx ↦ ?_
-    rw [fderiv_of_notMem_tsupport hx, ContinuousLinearMap.zero_apply]
+    rw [fderiv_of_notMem_tsupport hx, zero_apply]
   rw [← h4, h3]
 
 /-! ### The formula on the whole space -/
@@ -172,7 +171,7 @@ theorem stokes_global (hQ : LipschitzWith C Q) (hξ : ContDiff ℝ 1 ξ) (hξs :
     · exact (hχ'.comp continuous_snd).clm_apply
         ((continuous_adj.comp continuous_fst).clm_apply
           (hξ.continuous.comp (hQc.comp continuous_snd)))
-    · simp only [hχ'0 x hx, ContinuousLinearMap.zero_apply]
+    · simp only [hχ'0 x hx, zero_apply]
   refine ⟨hf, hg, ?_⟩
   -- the derivative of `χ ξ_j(Q)`
   have hderiv : ∀ᵐ x ∂μ, ∀ j, fderiv ℝ (fun y ↦ χ y * coord j (ξ (Q y))) x =
@@ -206,7 +205,7 @@ theorem stokes_global (hQ : LipschitzWith C Q) (hξ : ContDiff ℝ 1 ξ) (hξs :
       · exact continuous_const.clm_comp
           ((hξ'.comp (hQc.comp continuous_snd)).clm_comp continuous_fst)
     · simp only [hχ0 x hx, hχ'0 x hx, smul_zero, zero_smul, add_zero,
-        ContinuousLinearMap.zero_apply]
+        zero_apply]
   have hzero : ∀ j, ∫ x, (coord j (ξ (Q x)) • fderiv ℝ χ x +
       χ x • (coord j).comp ((fderiv ℝ ξ (Q x)).comp (fderiv ℝ Q x)))
         (adj (fderiv ℝ Q x) (Module.finBasis ℝ E j)) ∂μ = 0 := by
@@ -237,8 +236,8 @@ end Global
 
 variable (μ) in
 /-- **Stokes' formula with a cut-off function for locally Lipschitz maps between open sets.** Near
-the support of `χ` the map is equal to a Lipschitz map of the whole space, and near the image of this
-support the field is equal to one with compact support. -/
+the support of `χ` the map is equal to a Lipschitz map of the whole space, and near the image of
+this support the field is equal to one with compact support. -/
 theorem weakStokes : WeakStokes μ := by
   intro U V Q ξ χ hU hV hQ hQV hξ hχ hχs hχU
   have hK : IsCompact (tsupport χ) := hχs
@@ -296,8 +295,8 @@ theorem weakStokes : WeakStokes μ := by
       have c : η (Q x) • ξ (Q x) = ξ (Q x) := (hζξ x hx).eq_of_nhds
       simp only [pull]
       rw [← b, c, a]
-    · rw [fderiv_of_notMem_tsupport hx, ContinuousLinearMap.zero_apply,
-        ContinuousLinearMap.zero_apply]
+    · rw [fderiv_of_notMem_tsupport hx, zero_apply,
+        zero_apply]
   rw [hf, hg]
   exact ⟨h1, h2, h3⟩
 

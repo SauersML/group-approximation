@@ -105,7 +105,7 @@ theorem IsTautening.ae_eq {Γ G Ω : Type*} [Group Γ] [Countable Γ] [Group G] 
   exact inv_mul_eq_one.1 hω
 
 theorem uniquenessStatement : UniquenessStatement := by
-  intro Γ G Ω _ _ _ _ _ _ _ ι _ _ m Φ Ψ hICC hm hΦ hΨ
+  intro Γ G Ω _ _ _ _ _ _ ι _ _ m Φ Ψ hICC hm hΦ hΨ
   exact hΦ.ae_eq hICC hm hΨ
 
 end GroupApproximation.Taut.Couplings

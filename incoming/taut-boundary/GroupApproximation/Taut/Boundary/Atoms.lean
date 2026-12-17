@@ -90,7 +90,7 @@ theorem eq_lower_or_upper (κ : Kernel T ℝ) [IsMarkovKernel κ] (t : T) {a : �
     rw [Kernel.map_apply κ hneg, Measure.map_apply hneg measurableSet_Iic]
     congr 1
     ext x
-    exact neg_le
+    exact (neg_le : -x ≤ r ↔ -r ≤ x)
   have h3 : lowerMedian κ t < a :=
     lt_of_le_of_ne (lowerMedian_le κ t (ha.trans (measure_mono
       (Set.singleton_subset_iff.2 (Set.mem_Iic.2 le_rfl))))) (Ne.symm h1)
@@ -101,9 +101,10 @@ theorem eq_lower_or_upper (κ : Kernel T ℝ) [IsMarkovKernel κ] (t : T) {a : �
   obtain ⟨r, hr, hra⟩ := (lowerMedian_lt_iff _ t _).1 h3
   obtain ⟨s, hs, hsa⟩ := (lowerMedian_lt_iff _ t _).1 h4
   rw [hmap] at hs
+  have hd : Disjoint (Set.Iic r) {a} :=
+    Set.disjoint_singleton_right.2 fun h => absurd hra (not_lt.2 (Set.mem_Iic.1 h))
   have h5 : 2⁻¹ < κ t (Set.Iic r ∪ {a}) := by
-    rw [measure_union (Set.disjoint_singleton_right.2 fun h => absurd hra (not_lt.2 h))
-      (measurableSet_singleton a)]
+    rw [measure_union hd (measurableSet_singleton a)]
     calc (2⁻¹ : ℝ≥0∞) < 1 := ENNReal.one_half_lt_one
       _ = 2⁻¹ + 2⁻¹ := ENNReal.inv_two_add_inv_two.symm
       _ ≤ κ t (Set.Iic r) + κ t {a} := add_le_add hr ha

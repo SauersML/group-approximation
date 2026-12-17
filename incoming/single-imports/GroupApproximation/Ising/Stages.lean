@@ -38,6 +38,9 @@ variable {d : ℕ}
 theorem le_plus (c : Bool) : c ≤ true := by
   cases c <;> decide
 
+theorem minus_le (c : Bool) : false ≤ c := by
+  cases c <;> decide
+
 theorem tip_ne (e : Bond d) : tip e ≠ e.1 := by
   intro h
   have h1 : tip e e.2 = e.1 e.2 + 1 := Contours.add_single_same e.1 e.2 1
@@ -301,7 +304,7 @@ theorem update_le_of {s s' : Site d → Bool} (h : s ≤ s') {v : Site d} (hv : 
   intro u
   by_cases hu : u = v
   · rw [hu, Function.update_self, hv]
-    cases c <;> decide
+    exact le_plus c
   · rw [Function.update_of_ne hu]
     exact h u
 
@@ -310,7 +313,7 @@ theorem le_update_of {s s' : Site d → Bool} (h : s ≤ s') {v : Site d} (hv : 
   intro u
   by_cases hu : u = v
   · rw [hu, Function.update_self, hv]
-    cases c <;> decide
+    exact minus_le c
   · rw [Function.update_of_ne hu]
     exact h u
 

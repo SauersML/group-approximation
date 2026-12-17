@@ -82,13 +82,13 @@ theorem shifted_remove (hk : 2 ≤ k) (hF : Groups.Separate F) (hG : G ⊆ F) :
     have hwv : w ∈ (Piece.cell v).verts := fun j ↦ by
       have h₁ := hw j
       have h₂ := abs_le.1 (hv j)
-      change v j ≤ w j ∧ w j ≤ v j + 1
-      omega
+      have h₃ : v j ≤ w j ∧ w j ≤ v j + 1 := by omega
+      exact h₃
     have hwu : w ∈ (Piece.cell u).verts := fun j ↦ by
       have h₁ := hw j
       have h₂ := abs_le.1 (hv j)
-      change u j ≤ w j ∧ w j ≤ u j + 1
-      omega
+      have h₃ : u j ≤ w j ∧ w j ≤ u j + 1 := by omega
+      exact h₃
     have hww : w ∈ (Piece.cell w).verts := fun j ↦ ⟨le_rfl, by omega⟩
     have hwG : w ∉ cells G := notMem_cells hu fun j ↦ by
       have h₁ := hw j
@@ -118,12 +118,15 @@ theorem shifted_remove (hk : 2 ≤ k) (hF : Groups.Separate F) (hG : G ⊆ F) :
         ((x + (Pi.single 0 t : Site (k + 1))) 0) =
           Groups.conf (F \ G) (Fin.tail x) (x 0) := by
       rw [h₂, h₃, h₁]
-      change Groups.conf (F \ G) (Fin.tail x) (x 0 + t - t) = _
-      rw [add_sub_cancel_right]
-    change Columns.spinsOf (Groups.conf F)
-      (x + (Pi.single 0 (height (Groups.conf G u)) : Site (k + 1))) = _
-    rw [← ht]
-    exact congrArg (fun z : ℤ ↦ (z : ZMod 2)) h₄
+      have h₅ : Groups.conf (F \ G) (Fin.tail x) (x 0 + t - t) =
+          Groups.conf (F \ G) (Fin.tail x) (x 0) := by rw [add_sub_cancel_right]
+      exact h₅
+    have h₅ : Columns.spinsOf (Groups.conf F)
+        (x + (Pi.single 0 (height (Groups.conf G u)) : Site (k + 1))) =
+          Columns.spinsOf (Groups.conf (F \ G)) x := by
+      rw [← ht]
+      exact congrArg (fun z : ℤ ↦ (z : ZMod 2)) h₄
+    exact h₅
 
 end Shift
 
@@ -183,7 +186,7 @@ theorem stays_cylinder (hk : 1 ≤ k) {B : Finset (Site k)} {H n : ℕ} {Q : Set
   obtain ⟨w, hw⟩ : ∃ w : Site (k + 1), w = Pi.single 0 t := ⟨_, rfl⟩
   have hw₀ : ∀ y : Site (k + 1), (y + w) 0 = y 0 + t := fun y ↦ by
     rw [hw, Pi.add_apply, Pi.single_eq_same]
-  have hslide : ∀ c ∈ K.biUnion id, slide g c = translate w c := fun c hc ↦ by
+  have hslide : ∀ c ∈ K.biUnion id, slide g c = Compare.translate w c := fun c hc ↦ by
     rw [hw, ht]
     exact h.slide_eq hlink hQ haK hc
   -- the shifted cluster touches `τ`
@@ -191,7 +194,7 @@ theorem stays_cylinder (hk : 1 ≤ k) {B : Finset (Site k)} {H n : ℕ} {Q : Set
     have h₂ := h.bd_eq (hQ a haK) hb
     rw [← ht, ← hw] at h₂
     have h₃ : -R ≤ (b.1 + w) 0 ∧ (b.1 + w) 0 + 1 ≤ R :=
-      hlow (translate w b) (by rw [h₂]; exact hne)
+      hlow (Compare.translate w b) (by rw [h₂]; exact hne)
     rwa [hw₀] at h₃
   have h₂ : ∀ c ∈ K.biUnion id, -(R + n) ≤ c.1 0 + t ∧ c.1 0 + t + 1 ≤ R + n := by
     intro c hc
@@ -202,7 +205,7 @@ theorem stays_cylinder (hk : 1 ≤ k) {B : Finset (Site k)} {H n : ℕ} {Q : Set
   -- one contour of the cluster
   obtain ⟨⟨V, hV, hVΓ⟩, ⟨a₁, ha₁⟩, hlinkΓ⟩ := mem_contours.1 (hKS hΓ)
   have hsub : ∀ c ∈ Γ, c ∈ K.biUnion id := fun c hc ↦ Finset.mem_biUnion.2 ⟨Γ, hΓ, hc⟩
-  have hset : slideSet g Γ = Γ.image (translate w) :=
+  have hset : slideSet g Γ = Γ.image (Compare.translate w) :=
     Finset.image_congr fun c hc ↦ hslide c (hsub c (Finset.mem_coe.1 hc))
   rw [hset]
   refine mem_contours.2 ⟨⟨V.image fun x ↦ x + w, fun y hy ↦ ?_, ?_⟩,
@@ -352,7 +355,7 @@ theorem clusterSum_eq_cutSum (β : ℝ) (Λ : Finset (Site (k + 1))) (n : ℕ)
     clusterSum β Λ n U = cutSum β (contours Λ) n (spins (ground k) U) fun _ ↦ True := by
   unfold clusterSum cutSum
   refine Finset.sum_congr (Finset.ext fun K ↦ ?_) fun _ _ ↦ rfl
-  rw [Finset.mem_filter, Finset.mem_filter]
+  rw [Finset.mem_filter, mem_cut]
   refine and_congr Iff.rfl (and_congr Iff.rfl ?_)
   have h := Compare.not_sees_iff (τ := spins (ground k) U) (K := K)
   constructor

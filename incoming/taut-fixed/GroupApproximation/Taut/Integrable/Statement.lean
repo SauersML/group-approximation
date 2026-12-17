@@ -4,6 +4,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Dynamics.Ergodic.Action.Basic
 import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 import Mathlib.MeasureTheory.Function.L1Space.Integrable
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
 /-!
 # Cocycles of groups with property (T) into hyperbolic groups: the statements
