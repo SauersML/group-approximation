@@ -10,8 +10,13 @@ Let `X` be the union of two closed sets `P` and `Q`, and let `f₀` and `f₁` b
 * `homotopicRel_of_pieces`: if the restrictions to `Q` are homotopic relative to `P ∩ Q`, then `f₀`
   and `f₁` are homotopic relative to `P`.
 * `homotopicRel_of_manifold_piece`: this is so if `Q` is a compact path connected manifold with
-  boundary `P ∩ Q`, the boundary is connected and not empty, there is a surjective covering map from
-  a weakly contractible space to `Z`, and both maps make all loops of `Q` contractible.
+  boundary, `P ∩ Q` is given by the equation `x 0 = 0` in charts of `Q` around its points and is
+  connected and not empty, there is a surjective covering map from a weakly contractible space to
+  `Z`, and both maps make all loops of `Q` contractible.
+
+Mathlib's `boundary` is not used; see `NbhdExtensor.lean`.  By the invariance of the boundary, which
+is not proved here, `P ∩ Q` is one component of the boundary of `Q`.  There may be others, outside
+`P`.
 -/
 
 namespace GroupApproximation.Aspherical
@@ -75,9 +80,10 @@ theorem homotopicRel_of_pieces {X Z : Type*} [TopologicalSpace X] [TopologicalSp
     prop' := fun t x h1 ↦ GP (t, x) h1 }⟩
 
 /-- **Two maps that differ only on a manifold piece.**  Let `X = P ∪ Q`, where `Q` is a compact path
-connected manifold with boundary `P ∩ Q`, and the boundary is connected and contains `x₀`.  Let
-`q` be a surjective covering map from a weakly contractible space to `Z`.  Two maps from `X` to `Z`
-that agree on `P` and make all loops of `Q` at `x₀` contractible are homotopic relative to `P`. -/
+connected manifold with boundary.  Let `P ∩ Q` be connected, contain `x₀`, and be given by the
+equation `x 0 = 0` in charts of `Q` around its points (`hB`).  Let `q` be a surjective covering map
+from a weakly contractible space to `Z`.  Two maps from `X` to `Z` that agree on `P` and make all
+loops of `Q` at `x₀` contractible are homotopic relative to `P`. -/
 theorem homotopicRel_of_manifold_piece {X T Z : Type*} [TopologicalSpace X] [TopologicalSpace T]
     [TopologicalSpace Z] {q : T → Z} (hq : IsCoveringMap q) (hq' : Function.Surjective q)
     (hT : WeaklyContractible (univ : Set T)) {P Q : Set X} (hP : IsClosed P) (hQ : IsClosed Q)

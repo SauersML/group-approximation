@@ -8,7 +8,11 @@ A subset `s` of a space is a *neighbourhood extensor* for `Z` (`IsNbhdExtensor Z
 continuous map from a closed subset of `Z` to `s` extends to a neighbourhood, with values in `s`.
 
 * `IsNbhdExtensor.union`, `IsNbhdExtensor.of_isCompact`: for normal `Z` this is a local property of
-  a compact set `s`.  This is a theorem of O. Hanner, here for finitely many pieces.
+  a compact set `s`.  For absolute neighbourhood retracts among separable metric spaces this is a
+  theorem of O. Hanner (Some theorems on absolute neighborhood retracts, Ark. Mat. 1 (1951),
+  389-408, Theorems 3.2 and 3.3).  He says that T. Yajima had proved it before for compact spaces
+  (Osaka Math. J. 2 (1950), 59-62).  Here `Z` is normal and `s` is compact, so finitely many pieces
+  are enough.
 * `isEuclideanRetract_of_chartedSpace`: a nonempty compact Hausdorff space with charts in a model
   with corners of finite dimension is a neighbourhood retract of some `ℝ^ι`.  In particular this
   holds for compact topological manifolds without boundary, with boundary and with corners.
@@ -52,9 +56,12 @@ theorem IsNbhdExtensor.inter_isOpen {s V : Set Y} (hs : IsNbhdExtensor Z s) (hV 
   rw [hgf hz]
   exact (hfs hz).2
 
-/-- **Two pieces.**  Let `s` be covered by the open sets `V₁` and `V₂`.  Divide `Z` by a function
-`u` into the parts `u ≤ 1/2`, where `f` has values in `V₁`, and `1/2 ≤ u`, where it has values in
-`V₂`.  Extend `f` first near the common part, and then to both sides. -/
+/-- **Two pieces.**  Let `V₁` and `V₂` be open.  If `s ∩ V₁` and `s ∩ V₂` are neighbourhood
+extensors, then so is `s ∩ (V₁ ∪ V₂)`.
+
+Proof: let `f` be a map from a closed set to `s ∩ (V₁ ∪ V₂)`.  Divide `Z` by a function `u` into
+the parts `u ≤ 1/2`, where `f` has values in `V₁`, and `1/2 ≤ u`, where it has values in `V₂`.
+Extend `f` first near the common part, and then to both sides. -/
 theorem IsNbhdExtensor.union [NormalSpace Z] {s V₁ V₂ : Set Y} (h₁ : IsNbhdExtensor Z (s ∩ V₁))
     (h₂ : IsNbhdExtensor Z (s ∩ V₂)) (hV₁ : IsOpen V₁) (hV₂ : IsOpen V₂) :
     IsNbhdExtensor Z (s ∩ (V₁ ∪ V₂)) := by
@@ -192,8 +199,8 @@ theorem IsNbhdExtensor.of_isCompact [NormalSpace Z] {s : Set Y} (hs : IsCompact 
       exact ⟨V, mem_nhdsWithin_of_mem_nhds (hV.mem_nhds hyV), V, hV, Subset.rfl, h'⟩
   rwa [inter_eq_left.2 hV] at h'
 
-/-- A set `t` through which the identity of `t` factors over a space for which Tietze's theorem
-holds. -/
+/-- If the identity of `t` factors through a space `K` for which Tietze's theorem holds, then `t` is
+a neighbourhood extensor. -/
 theorem isNbhdExtensor_of_tietze [NormalSpace Z] {K : Type w} [TopologicalSpace K]
     [TietzeExtension.{u, w} K] {t : Set Y} (a : C(Y, K)) (b : C(K, Y)) (hb : ∀ k, b k ∈ t)
     (hab : ∀ y ∈ t, b (a y) = y) : IsNbhdExtensor Z t := by
