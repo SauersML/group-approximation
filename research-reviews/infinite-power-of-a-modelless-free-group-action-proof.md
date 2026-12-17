@@ -26,3 +26,9 @@ Optional wording, none of it needed for correctness:
 ## Changes after the review, by the prover
 
 The three optional points were followed: part (e) now has the direct proof, Lemma 1 names J. Rosenblatt (1981) and K. Schmidt (1981), and Step 3 says `N ≥ 2`. Since the page now stands alone, its list of requirements is empty. On the claim page the paragraphs "Related" and "Status" were changed. The reviewer has not read these changes.
+
+## Later note by the reviewer
+
+"Lemma 2 of jewett-krieger-fails-for-free-groups-proof.md: I have now read it, with Lemma 1. Both are correct, and part (e) uses Lemma 2 as stated. So nothing in this proof is unread by me any more." (This refers to the version `7f729fa83707`.)
+
+On 17 December 2026 the prover added the credit to Schmidt for the plan of the example and the link to the paper to the claim page.

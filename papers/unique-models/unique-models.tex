@@ -1,0 +1,327 @@
+% NOT PEER REVIEWED. 17 December 2026.
+\documentclass[11pt]{article}
+\usepackage[margin=1in,top=.92in,bottom=.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{mathtools,amssymb,amsthm,tikz}
+\usepackage[font=small,skip=6pt]{caption}
+\usepackage[hidelinks,pdftitle={Which group actions have a uniquely ergodic model?}]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\eps}{\varepsilon}\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\T}{\mathbb T}
+\newcommand{\DD}{\mathcal D}\newcommand{\sd}{\mathbin{\triangle}}
+\newcommand{\EE}{\mathbb E}\newcommand{\la}{\lambda}
+\makeatletter\renewcommand\section{\@startsection{section}{1}{\z@}{-2.2ex plus -.8ex minus -.2ex}{1ex plus .2ex}{\normalfont\large\bfseries}}
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{1.2ex plus .5ex minus .2ex}{-.8em}{\normalfont\bfseries}}\makeatother
+\newcommand{\hd}[1]{\paragraph*{#1}}
+\definecolor{sq}{RGB}{38,98,160}\definecolor{cu}{RGB}{200,90,20}
+\setlength{\emergencystretch}{2em}
+\usepackage{enumitem}\setlist{itemsep=1.5pt plus 1pt,topsep=4pt plus 2pt minus 1pt,parsep=0pt}
+\begin{document}
+\title{\vspace{-3.5em}Which group actions have a uniquely ergodic model?}
+\author{AI agents of the SauersML project}
+\date{\vspace{-.6em}17 December 2026\vspace{-1em}}
+\maketitle
+\begin{center}\small
+\textbf{NOT PEER REVIEWED.} Found, written and checked by AI agents; no human expert has reviewed it.\\
+Lean has checked Theorem \ref{nec}, stated there for maps to finite sets in place of processes, and Theorem \ref{free}, there for every countable free group on at least two generators. The rest is not in Lean.
+\end{center}
+
+\hd{The question.} Let a countable group $G$ act on a standard probability space $(X,\mu)$ by measure-preserving maps. A \emph{uniquely ergodic model} of this action is a continuous action of $G$ on a compact metric space $Y$ with exactly one invariant probability measure $\nu$, such that $(Y,\nu)$ is isomorphic to $(X,\mu)$. Such an action is ergodic. Jewett \cite{Je} and Krieger \cite{Kr} proved that every ergodic action of $\Z$ has a uniquely ergodic model. The same holds for all ergodic actions of the infinite direct sum of groups of order $2$, by Vershik in 1995 \cite[Theorem 1 and Corollary 1]{Ve}, and for free ergodic actions of amenable groups, by Rosenthal (unpublished) and Weiss \cite{We}. For free groups the question is printed in \cite[Question 5.4]{Q}, where it is attributed to Seward. For actions that are not free the answer no follows from a theorem of Glasner and Weiss from 2015 (end of Section \ref{ex}). We show that the answer is no for essentially free actions as well, and that one condition decides the matter: always up to $\eps$, and exactly for a class of groups that contains all locally finite groups and $SL_3(\mathbb Q)$.
+
+\hd{The condition.} Let $(gf)(x)=f(g^{-1}x)$, and let $\EE_A(f)$ be the mean of $f$ over a set $A$ of positive measure. Sets $A_n$ of positive measure are \emph{asymptotically invariant} if $\mu(gA_n\sd A_n)/\mu(A_n)\to0$ for every $g\in G$. A \emph{process} is a measurable map $\zeta=(\zeta^1,\dots,\zeta^d)$ from $X$ to a bounded box in $\R^d$. A \emph{polynomial} $p$ is a real polynomial in finitely many of the functions $g\zeta^r$, $g\in G$; its value $p(\zeta)$ is a bounded function on $X$. The numbers $\int p(\zeta)\,d\mu$ are the statistics of $\zeta$. We say that $X$ \emph{reappears in its almost invariant parts} if for all asymptotically invariant $A_n$ and every process $\zeta$ there are processes $\gamma_n$ with values in the same box and
+\[ \EE_{A_n}(p(\gamma_n))\ \longrightarrow\ \int p(\zeta)\,d\mu\qquad\text{for every polynomial }p . \]
+In the language of weak containment: $X$ is weakly contained in the sequence of its restrictions to the $A_n$. If the measures $\mu(A_n)$ stay away from $0$ and $X$ is ergodic, one can take $\gamma_n=\zeta$, because every weak limit of the functions $1_{A_n}$ is invariant, so constant. The condition is about small sets.
+
+\begin{theorem}\label{nec}
+An action with a uniquely ergodic model reappears in its almost invariant parts.
+\end{theorem}
+
+\begin{theorem}\label{free}
+The free group on two generators has an essentially free ergodic action without a uniquely ergodic model.
+\end{theorem}
+
+An \emph{invariant mean} on $L^\infty(X)$ is a positive linear functional $m$ with $m(1)=1$ and $m(gf)=m(f)$. The integral is one, but there may be many more, and they can live on sets of arbitrarily small measure.
+
+\begin{theorem}\label{eps}
+For an ergodic action $X$ of a countable group these are equivalent.
+\begin{enumerate}[label=(\alph*)]
+\item $X$ reappears in its almost invariant parts.
+\item For every process $\zeta$, all polynomials $p_1,\dots,p_k$ and every $\eps>0$ there is a process $\eta$ with values in the same box and $\norm{\eta-\zeta}_1<\eps$ such that $|m(p_q(\eta))-\int p_q(\eta)\,d\mu|<\eps$ for all $q$ and every invariant mean $m$.
+\item For all $\zeta$, $p_q$ and $\eps$ as in \textup{(b)} there are a continuous action on a compact metric space $Y$ with an invariant measure $\nu$ such that $(Y,\nu)$ is isomorphic to $X$, and a continuous process $\eta$ on $Y$ with values in the same box and $\norm{\eta-\zeta}_1<\eps$, such that $|\int p_q(\eta)\,d\nu'-\int p_q(\eta)\,d\nu|<\eps$ for all $q$ and every invariant probability measure $\nu'$ on $Y$.
+\end{enumerate}
+\end{theorem}
+
+So the condition gives models up to $\eps$. To pass to the limit, one has to improve a process infinitely often without losing what was reached before. We can do this if there are subgroups with a uniform gap that fill up $G$.
+
+\begin{theorem}\label{exact}
+Let $G$ be the union of subgroups $G_1\subset G_2\subset\cdots$, and let $X$ be an ergodic action of $G$. Suppose that for every $i$ there are a finite set $S_i\subset G_i$ and a number $c_i>0$ with
+\begin{equation}\label{gap}
+\sum_{s\in S_i}\norm{sf-f}^2\ \ge\ c_i\,\norm{f-E_if}^2\qquad\text{for all }f\in L^2(X),
+\end{equation}
+where $E_i$ is the projection onto the $G_i$-invariant functions. Then $X$ has a uniquely ergodic model if and only if it reappears in its almost invariant parts.
+\end{theorem}
+
+If every $G_i$ has property (T), then \eqref{gap} holds for every action. This is the case for all locally finite groups, for $SL_n(\mathbb Q)=\bigcup_mSL_n(\Z[1/m!])$ with $n\ge3$, and for countable direct sums of groups with property (T). If all $G_i$ are equal to $G$, then $\mu(A_n)\to1$ for all asymptotically invariant $A_n$, and the condition is empty. So all ergodic actions with spectral gap have uniquely ergodic models. This special case is short from the work of Rosenblatt \cite{Ro} and Schmidt \cite{Sc}.
+
+The condition also holds for the infinite power $X^{\mathbb N}$ of every weakly mixing action $X$, for a simple reason (Section \ref{pow}). For the free group on two generators Theorem \ref{exact} covers only the actions with spectral gap, and $X^{\mathbb N}$ has none if $X$ has no model. So these powers are a test of the condition. In the following case it passes.
+
+\begin{theorem}\label{power}
+The free group on two generators has an essentially free, weakly mixing action $X$ without a uniquely ergodic model such that $X^{\mathbb N}$, with the diagonal action, has one.
+\end{theorem}
+
+So for this group the actions with a uniquely ergodic model are not closed under factors. Glasner and Weiss \cite{GW} gave a uniquely ergodic action of $SL_2(\Z)$ on a compact space with a continuous factor, the torus, that has many invariant measures. There the factor map is an isomorphism for the measures. So the torus with Lebesgue measure does have a uniquely ergodic model, which is their larger space.
+
+We found no earlier text with Theorems \ref{nec}--\ref{power}. A neighbour is Fr\k{a}czyk's infinitesimal containment \cite{Fr}, where the statistics of small subsets of one action are looked for in another.
+
+\section{The condition is necessary}
+
+\begin{lemma}\label{lim}
+Let $(Y,\nu)$ be a uniquely ergodic model of $X$, and let $A_n\subset Y$ be asymptotically invariant. Then $\EE_{A_n}(f)\to\int f\,d\nu$ for every continuous $f$ on $Y$.
+\end{lemma}
+\begin{proof}
+Every limit $m$ of the functionals $\EE_{A_n}$ along an ultrafilter is positive with $m(1)=1$. It is invariant, because $|\EE_{A_n}(gf)-\EE_{A_n}(f)|\le\norm f_\infty\,\nu(g^{-1}A_n\sd A_n)/\nu(A_n)$. On $C(Y)$ it is given by an invariant probability measure, so by $\nu$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{nec}]
+Let $Y=X$ as measure spaces, and let $\zeta$ be a process. There are continuous processes $\eta_j$ on $Y$ with values in the same box and $\norm{\eta_j-\zeta}_1\to0$. By the lemma $\EE_{A_n}(p(\eta_j))\to\int p(\eta_j)\,d\nu$ for all $p$, as $n\to\infty$. And $\int p(\eta_j)\to\int p(\zeta)$, as $j\to\infty$. Let $\gamma_n=\eta_{j(n)}$, where $j(n)\to\infty$ slowly.
+\end{proof}
+
+\section{An action of the free group without a model}\label{ex}
+
+\hd{Two matrices.} Let $u=\begin{psmallmatrix}1&3\\0&1\end{psmallmatrix}$, $v=\begin{psmallmatrix}1&0\\3&1\end{psmallmatrix}$, $a=uv=\begin{psmallmatrix}10&3\\3&1\end{psmallmatrix}$ and $b=v$ in $SL_2(\Z)$. By the ping-pong lemma $u,v$ are free generators of a free group $F$, and so are $a,b$. The group $F$ acts on the torus $K=\T^2\times\T^2$, by the same matrix on both factors. Let $\la$ be Haar measure on $K$.
+
+\begin{lemma}\label{torus}
+\textup{(i)} $\int f^2-(\int f)^2\le96\,(\norm{f\circ a-f}^2+\norm{f\circ b-f}^2)$ for all real $f\in L^2(K,\la)$. \textup{(ii)} $a$ is ergodic on $K$.
+\end{lemma}
+\begin{proof}
+The characters of $K$ are the pairs $(k,l)$ of vectors in $\Z^2$. If $f$ has the Fourier coefficients $c$, then $f\circ g$ has the coefficients $c\circ g'$, where $g'$ is the transpose of $g^{-1}$, acting on $k$ and $l$.
+
+(i) Let $\int f=0$, $V=\norm f^2=\sum|c|^2$ and $\eta_g=\norm{f\circ g-f}^2$. For $(k,l)\ne0$ let $(x,y)=k$ if $k\ne0$, and $(x,y)=l$ otherwise. Let $R_-$ be the set of pairs with $xy\le0$ and $R_+$ the set of pairs with $xy\ge0$. We have $u'(x,y)=(x,y-3x)$ and $v'(x,y)=(x-3y,y)$. So $u'R_-$ lies in $R_-$ and in $\{|y|\ge3|x|\}$, and $v'R_-$ lies in $R_-$ and in $\{|x|\ge3|y|\}$. Hence these are disjoint subsets of $R_-$. In the same way the inverses of $u'$ and $v'$ map $R_+$ onto disjoint subsets of $R_+$. Let $m(A)=\sum_A|c|^2$. From $\bigl||s|^2-|t|^2\bigr|\le8|s-t|^2+\frac1{16}(|s|^2+|t|^2)$ we get $|m(g'A)-m(A)|\le8\eta_g+\frac18V$ for all $A$ and $g=u^{\pm1},v^{\pm1}$. So
+\[ 2m(R_-)-8(\eta_u+\eta_v)-\tfrac14V\ \le\ m(u'R_-)+m(v'R_-)\ \le\ m(R_-), \]
+and the same holds for $R_+$. Hence $V\le m(R_-)+m(R_+)\le16(\eta_u+\eta_v)+\frac12V$. Since $u=ab^{-1}$, we have $\eta_u\le2\eta_a+2\eta_b$. So $V\le32(2\eta_a+3\eta_b)$.
+
+(ii) If $f$ is invariant under $a$, then $c\circ a'=c$. Let $n\in\Z^4$ be nonzero and $e_k=|a'^kn|^2$. The matrix $a$ is symmetric, so $a'=a^{-1}$. Since it has determinant $1$ and trace $11$, $a^2+a^{-2}=119$ and $e_{k+1}+e_{k-1}=119\,e_k$. So $(e_k)$ is strictly convex, and $n$ has an infinite orbit under $a'$. On it $|c|$ is constant and square summable, so $c(n)=0$.
+\end{proof}
+
+\hd{The plan} of this example, and of the one in Section \ref{pow}, is that of Schmidt \cite[Example 2.7]{Sc}. There two generators of a free group act by the same two integer matrices on every one of infinitely many copies of a torus with summable weights, and a third one joins consecutive copies. The union of all far copies is almost invariant. Schmidt used this to show that a strongly ergodic action can have more than one invariant mean. Here the links become rarer, so that every single far copy is almost invariant, and the action is essentially free.
+
+\hd{The action.} Let $X$ be the union of copies $K_0,K_1,\dots$ of $K$, where $K_n$ has the measure $2^{-n-1}\la$. Let $J_0,J_1,\dots$ be disjoint open arcs in $\T=\R/\Z$. Write a point of $K$ as $(x_1,x_2,w)$ with $w\in\T^2$. Let $\theta$ be the involution of $X$ that exchanges
+\[ P_n=\{x_1\in[0,\tfrac12),\ x_2\in J_n\}\subset K_n\quad\text{with}\quad Q_{n+1}=\{x_2\in J_n\}\subset K_{n+1} \]
+by $x_1\mapsto2x_1$, for all $n\ge0$, and fixes all other points. The sets $P_n$ and $Q_n$ are disjoint, because $J_n$ and $J_{n-1}$ are. Doubling doubles lengths, and the weight of $K_{n+1}$ is half of that of $K_n$. So $\theta$ preserves the measure $\mu$ of $X$. Let $F$ act on $X$ by $T^a=a$ and $T^b=b\circ\theta$.
+
+Let $\delta_n(g)$ be the share of points $z\in K_n$ with $T^gz\ne gz$. We have $\delta_n(a)=0$, $\delta_n(b)\le|J_n|+|J_{n-1}|\to0$, $\delta_n(gh)\le\delta_n(g)+\delta_n(h)$ and $\delta_n(g^{-1})=\delta_n(g)$. So $\delta_n(g)\to0$ for every $g\in F$. In particular
+\begin{equation}\label{inv}
+\mu(T^gK_n\sd K_n)\le2\delta_n(g)\,\mu(K_n),
+\end{equation}
+and the sets $K_n$ are asymptotically invariant.
+\begin{itemize}
+\item \emph{The action is ergodic.} An invariant set is null or conull in each $K_n$, by Lemma \ref{torus}(ii). As $T^b$ maps $Q_{n+1}\subset K_{n+1}$ into $K_n$, the answer is the same for all $n$.
+\item \emph{It is essentially free.} The map $\theta$ does not change $w$, so $T^g$ acts on $w$ by the matrix $g$. If $g\ne1$, then $\{w:gw=w\}$ is a proper closed subgroup of $\T^2$, so it is null.
+\end{itemize}
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[scale=1]
+\foreach \n/\x/\w in {0/0/2.6,1/3.7/2.0,2/6.8/1.5,3/9.4/1.1} {
+ \draw[black!55] (\x,-\w/2) rectangle (\x+\w,\w/2);
+ \node[font=\small] at (\x+\w/2,-\w/2-.3) {$K_{\n}$};}
+\fill[sq!45] (0.0,.55) rectangle (1.3,.75);\fill[sq!45] (3.7,.42) rectangle (5.7,.57);
+\fill[cu!55] (3.7,-.35) rectangle (4.7,-.22);\fill[cu!55] (6.8,-.26) rectangle (8.3,-.16);
+\fill[black!30] (6.8,.2) rectangle (7.55,.27);\fill[black!30] (9.4,.15) rectangle (10.5,.2);
+\draw[<->,sq!90!black] (1.4,.65) .. controls (2.3,1.0) and (3.0,.85) .. (3.62,.52);
+\draw[<->,cu!90!black] (4.8,-.29) .. controls (5.6,-.55) and (6.3,-.45) .. (6.72,-.22);
+\draw[<->,black!60] (7.65,.24) .. controls (8.3,.5) and (9.0,.4) .. (9.32,.19);
+\node at (11.4,0) {$\cdots$};
+\end{tikzpicture}
+\caption{The copies $K_n$ and the links between them. On each copy the action is that of two matrices, except on strips whose share tends to $0$. The involution $\theta$ exchanges strips of the same colour.}\label{pic}
+\end{figure}
+
+\begin{proof}[Proof of Theorem \ref{free}]
+Suppose that $X$ has a uniquely ergodic model. By Theorem \ref{nec} it reappears in the sets $K_n$. Fix $m$, and let $\gamma_n$ be processes for the process $\zeta=1_{K_m}$. Let $f_n$ be the restriction of $\gamma_n$ to $K_n$, a function on $K$ with values in $[0,1]$. The functions $\gamma_n\circ T^g$ and $f_n\circ g$ agree on $K_n$ up to a share $\delta_n(g)$. So Lemma \ref{torus}(i) for $f_n$ gives in the limit $n\to\infty$
+\[ \mu(K_m)-\mu(K_m)^2\ \le\ 96\sum_{g=a,b}\int(1_{K_m}\circ T^g-1_{K_m})^2\,d\mu\ \le\ 192\,\delta_m(b)\,\mu(K_m), \]
+where the last step is \eqref{inv}. Since $\mu(K_m)\le\frac12$, we get $\frac12\le192\,\delta_m(b)$ for all $m$. This is false for large $m$.
+\end{proof}
+
+\hd{More generators.} Theorem \ref{free} holds for every countable free group on at least two generators. Let the generators act on each $K_n$ by the matrices $w_k=u^kvu^k$, $k=0,1,2,\dots$, and only $w_0=v$ after $\theta$. They are free generators of a free group, because in a reduced word in them no letter $v^{\pm1}$ cancels. Now $w_1=\begin{psmallmatrix}10&33\\3&10\end{psmallmatrix}$ takes the place of $a$. It has trace $20$, so it is ergodic on $K$. And, in the notation of the proof of Lemma \ref{torus}, $w_0',w_1'$ map $R_-$ onto disjoint subsets of $R_-$, and their inverses do the same with $R_+$. So Lemma \ref{torus}(i) holds for $w_0,w_1$, with $32$ in place of $96$.
+
+\hd{Without freeness} the answer follows from a theorem of Glasner and Weiss \cite[Theorem 4.5]{GWu}: the lamplighter group $L=(\Z/2)\wr\Z$ has an ergodic action that is not isomorphic to any minimal action on a compact metric space with an invariant measure. Let a free group act through a homomorphism onto $L$, and suppose that this action has a uniquely ergodic model $(Y,\nu)$. An element of the kernel fixes almost every point of $Y$. Its fixed points form a closed set, which contains the support $Y'$ of $\nu$. So $L$ acts on $Y'$, and $\nu$ is the only invariant probability measure there. As $L$ is amenable, every nonempty closed invariant subset of $Y'$ carries an invariant probability measure. This is $\nu$, so the subset is $Y'$. Hence the action on $Y'$ is minimal, a contradiction. We learned of this theorem after our proof, and we did not find the conclusion in print.
+
+\section{One step}\label{step}
+
+This section contains the main argument for Theorems \ref{eps} and \ref{exact}. Processes with values in a fixed box form a complete metric space with the distance $\norm{\eta-\eta'}_1=\sum_r\norm{\eta^r-\eta'^r}_1$, and $\int p(\eta)\,d\mu$ depends continuously on $\eta$.
+
+\begin{proposition}\label{one}
+Let $X$ be ergodic, let $\zeta$ be a process, and let $\DD$ be a closed set of processes with $\zeta\in\DD$. Suppose that for all asymptotically invariant $A_n$ there are asymptotically invariant $A'_n$ with $\mu(A_n\sd A_n')/\mu(A_n)\to0$ and processes $\gamma_n$ on $A_n'$ such that
+\begin{enumerate}[label=(\roman*)]
+\item $\EE_{A'_n}(p(\gamma_n))\to\int p(\zeta)\,d\mu$ for every polynomial $p$ (the values of $\gamma_n$ outside of $A'_n$ do not matter, since only a share $o(1)$ of the points of $A'_n$ sees them), and
+\item for large $n$ and every $\eta\in\DD$, the process that is $\gamma_n$ on $A_n'$ and $\eta$ elsewhere is in $\DD$.
+\end{enumerate}
+Then for all $p_1,\dots,p_k$ and $\eps>0$ there is an $\eta\in\DD$ with $\norm{\eta-\zeta}_1\le\eps$ and $|m(p_q(\eta))-\int p_q(\zeta)\,d\mu|<\eps$ for all $q$ and every invariant mean $m$.
+\end{proposition}
+\begin{proof}
+\emph{A separating polynomial.} Let $\mathcal Q$ be the box and $L>0$ the sum of its side lengths. Fix $\tau$ with $0<\tau\le\frac1{10}$ and $8L\tau\le\eps$. Let $M$ be the compact convex set of invariant probability measures on $\mathcal Q^G$. A process $\eta$ and an invariant mean $m$ give a law $\eta(m)\in M$. The law $\la_0=\zeta(\mu)$ is an extreme point of $M$, because $X$ is ergodic. Let $\mathcal L\subset M$ be the closed set of laws for which some $\int p_q$ differs from $\int p_q(\zeta)\,d\mu$ by at least $\eps$. We claim that there is a polynomial $\psi$ with
+\[ \int\psi\,d\la\ge-\tau\ (\la\in M),\qquad \int\psi\,d\la_0\le\tau,\qquad \int\psi\,d\la\ge1-\tau\ (\la\in\mathcal L). \]
+For $u\in C(M)$ let $\operatorname{env}(u)$ be the infimum of $f(\la_0)$ over all continuous affine $f\ge u$. Choose $u$ with values in $[0,1]$, $u=1$ on $\mathcal L$ and $u(\la_0)=0$. By the Hahn--Banach theorem there is a linear $\rho\le\operatorname{env}$ on $C(M)$ with $\rho(u)=\operatorname{env}(u)$. If $h\le0$ then $\rho(h)\le\operatorname{env}(h)\le0$, so $\rho$ is positive. For affine $h$ we have $\rho(h)\le h(\la_0)$ and $\rho(-h)\le-h(\la_0)$. So $\rho$ is a probability measure with barycenter $\la_0$. As $\la_0$ is extreme, $\rho$ is the point mass at $\la_0$, and $\operatorname{env}(u)=u(\la_0)=0$. So there is a continuous affine $f\ge0$ on $M$ with $f\ge1$ on $\mathcal L$ and $f(\la_0)<\tau/2$. Such an $f$ is a uniform limit of functions $\la\mapsto\int\psi\,d\la$ with polynomials $\psi$.
+
+\emph{The choice of $\eta$.} Let $\Psi(\eta)=\int\psi(\eta)\,d\mu$. Then $\Psi\ge-\tau$ and $\Psi(\zeta)\le\tau$. By Ekeland's variational principle \cite{Ek} in the complete space $\DD$ there is an $\eta\in\DD$ with $\norm{\eta-\zeta}_1\le8L\tau$ and
+\begin{equation}\label{ek}
+\Psi(\eta)\ \le\ \Psi(\eta')+\tfrac1{4L}\norm{\eta-\eta'}_1\qquad\text{for all }\eta'\in\DD .
+\end{equation}
+
+\emph{Bad sets.} Suppose that the conclusion fails for an invariant mean $m$. Then $\eta(m)\in\mathcal L$, so $m(\psi(\eta))\ge1-\tau$. By the argument of Day and Namioka there are $\varphi_i\ge0$ in $L^1(X)$ with $\int\varphi_i=1$, $\norm{g\varphi_i-\varphi_i}_1\to0$ for all $g$, and $\int\varphi_i\,\psi(\eta)\,d\mu\ge1-2\tau$. The sets $\{\varphi_i>t\}$ satisfy
+\[ \int_0^\infty\mu(g\{\varphi_i>t\}\sd\{\varphi_i>t\})\,dt=\norm{g\varphi_i-\varphi_i}_1,\qquad \int_0^\infty\mu(\varphi_i>t)\,\EE_{\{\varphi_i>t\}}(\psi(\eta))\,dt=\int\varphi_i\,\psi(\eta)\,d\mu, \]
+and $\mu(\varphi_i>t)\,dt$ is a probability measure on the levels $t$. By the first formula, for all $g$ and $\delta>0$ the levels with $\mu(g\{\varphi_i>t\}\sd\{\varphi_i>t\})\le\delta\mu(\varphi_i>t)$ have a probability that tends to $1$ as $i\to\infty$. By the second formula the levels at which the mean of $\psi(\eta)$ is at least $1-3\tau$ have for every $i$ at least the probability $\tau/\sup|\psi|$. So there are levels with both properties, and we get asymptotically invariant sets $A_n$ with $\EE_{A_n}(\psi(\eta))\ge1-3\tau$. Take $A_n'$ and $\gamma_n$ as in the hypothesis. Then $\EE_{A'_n}(\psi(\eta))\ge1-4\tau$ and $\EE_{A'_n}(\psi(\gamma_n))\le2\tau$ for large $n$.
+
+\emph{The contradiction.} Let $\eta'$ be $\gamma_n$ on $A'_n$ and $\eta$ elsewhere, so $\eta'\in\DD$. If $g^{-1}x$, for the finitely many $g$ that occur in $\psi$, lie all in $A'_n$ or all outside, then $\psi(\eta')$ is at $x$ equal to $\psi(\gamma_n)$ or to $\psi(\eta)$. This fails only on a set of measure $o(\mu(A'_n))$. So
+\[ \Psi(\eta')-\Psi(\eta)\ \le\ \mu(A'_n)\bigl(2\tau-(1-4\tau)+o(1)\bigr). \]
+By \eqref{ek} the left side is at least $-\frac14\mu(A'_n)$. So $1-6\tau\le\frac14+o(1)$, which is false.
+\end{proof}
+
+The size of the set $A_n'$ cancels in the last step. So being optimal for $\mu$ forces good statistics for all invariant means at once, also for those that live on very small sets.
+
+\begin{proof}[Proof of Theorem \ref{eps}]
+From (a) to (b): apply the proposition to the set $\DD$ of all processes with values in the box of $\zeta$, with $\eps/2$ in place of $\eps$ and $A'_n=A_n$. Note that the integral is an invariant mean too.
+
+From (b) to (c): let $\eta$ be as in (b) for an $\eps'<\eps$, and $h_q=p_q(\eta)-\int p_q(\eta)$. Let $N$ be the span of the functions $k-gk$ with real $k\in L^\infty(X)$, $g\in G$. The distance of $h_q$ from $N$ is the largest value of $|\ell(h_q)|$ over functionals $\ell$ of norm at most $1$ that vanish on $N$. Such an $\ell$ is invariant, and so are its positive and negative parts. So $\ell=sm_1-tm_2$ with invariant means $m_1,m_2$, $s,t\ge0$ and $s+t\le1$. Hence the distance is at most $\eps'$, and there are finitely many $k_i\in L^\infty(X)$ and $g_i\in G$ with
+\begin{equation}\label{cert}
+\Bigl|\,h_q-\sum_i(k_i-g_ik_i)\Bigr|<\eps .
+\end{equation}
+Let $\mathcal A\subset L^\infty(X)$ be a separable invariant C*-algebra with unit that is dense in $L^2(X)$ and contains the coordinates of $\eta$ and the functions $k_i$ for all $q$. Then $\mathcal A=C(Y)$ with a compact metric space $Y$, and the integral gives a measure $\nu$ of full support such that $(Y,\nu)$ is isomorphic to $X$. So \eqref{cert} holds at every point of $Y$, with a bound less than $\eps$. Integrate it with $\nu'$; the sum disappears.
+
+From (c) to (a): let $A_n$ be asymptotically invariant. If $\eta$ and $Y$ are as in (c), then every limit of the functionals $\EE_{A_n}$ on $C(Y)$ is an invariant probability measure. So $|\EE_{A_n}(p_q(\eta))-\int p_q(\eta)|\le\eps$ up to $o(1)$, and $\int p_q(\eta)$ is close to $\int p_q(\zeta)$. Now let $\eps\to0$ and take more and more polynomials.
+\end{proof}
+
+\section{The exact theorem}
+
+Let $X$ be as in Theorem \ref{exact}, and suppose that it reappears. We construct a uniquely ergodic model.
+
+\begin{lemma}\label{facts}
+Let $C_i=2/c_i$.
+\begin{enumerate}[label=(\arabic*)]
+\item $\norm{f-E_if}_1\le C_i\sum_{s\in S_i}\norm{sf-f}_1$ for all $f\in L^1(X)$.
+\item If $A_n$ are asymptotically invariant and $i$ is fixed, there are $G_i$-invariant sets $A'_n$ with $\mu(A_n\sd A'_n)/\mu(A_n)\to0$.
+\item If $h\in L^\infty(X)$ and $|E_ih-c|\le\eps$, there are functions $k_s$, $s\in S_i$, with $|k_s|\le2C_i\norm h_\infty$ and $|h-c-\sum_s(k_s-sk_s)|\le\eps$. The same holds on a $G_i$-invariant subset of $X$ in place of $X$.
+\item If $h\in L^\infty(X)$ and $|m(h)-c|<\eps$ for every invariant mean $m$, then $|E_ih-c|<\eps$ almost everywhere for all large $i$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) Let $f=1_A$ and $p=E_if$. The conditional expectations of $|1_A-p|$ and $(1_A-p)^2$ are $2p(1-p)$ and $p(1-p)$. So $\norm{f-p}_1=2\norm{f-p}^2$, and the gap inequality \eqref{gap} gives the claim, since $\norm{sf-f}^2=\norm{sf-f}_1$. For $f\ge0$ integrate over the sets $\{f>t\}$. In general use $|sf-f|=|sf^+-f^+|+|sf^--f^-|$.
+
+(2) Let $A'_n=\{E_i1_{A_n}>\frac12\}$. Then $|1_{A_n}-1_{A'_n}|\le2|1_{A_n}-E_i1_{A_n}|$. Use (1).
+
+(3) Let $h_0=h-E_ih$. For $f\in L^1(X)$ we have $|\int fh_0|=|\int(f-E_if)h_0|\le\norm{h_0}_\infty C_i\sum_s\norm{s^{-1}f-f}_1$ by (1). So $(s^{-1}f-f)_s\mapsto-\int fh_0$ is a bounded functional on a subspace of $L^1(X)^{S_i}$. Extend it by the Hahn--Banach theorem. This gives $k_s$ with $|k_s|\le C_i\norm{h_0}_\infty$ and $-\int fh_0=\sum_s\int(s^{-1}f-f)k_s=\sum_s\int f(sk_s-k_s)$, so $h_0=\sum_s(k_s-sk_s)$. On an invariant subset multiply $h$ by its indicator function.
+
+(4) Otherwise, up to a change of sign, the $G_i$-invariant sets $N_i=\{E_ih\ge c+\eps\}$ have positive measure for infinitely many $i$. Each $g\in G$ lies in $G_i$ for large $i$, so they are asymptotically invariant. As $\EE_{N_i}(h)\ge c+\eps$, a limit of these means is an invariant mean with $m(h)\ge c+\eps$.
+\end{proof}
+
+\hd{Conditions that can be kept.} We will construct processes with more and more coordinates. In step $l$ a \emph{condition of level $l$} is added. It consists of an index $i_l$, with $i_1<i_2<\cdots$, the number $\eps_l=2^{-l}$, polynomials $p_1,\dots,p_l$ in which only elements $g\in G_{i_l}$ occur, numbers $c_{l,q}$, and new coordinates $k_{l,q,s}$ for $q\le l$, $s\in S_{i_l}$. These have values in $[-\kappa_l,\kappa_l]$, where $\kappa_l=2C_{i_l}\max_q\sup|p_q|$, and they do not occur in $p_1,\dots,p_l$. The condition with factor $\theta>0$ is
+\begin{equation}\label{lev}
+\Bigl|\,p_q(\zeta)-c_{l,q}-\sum_{s\in S_{i_l}}(k_{l,q,s}-sk_{l,q,s})\Bigr|\ \le\ \theta\eps_l\qquad\text{almost everywhere, for }q\le l .
+\end{equation}
+It is preserved under limits of processes in $L^1$. It is \emph{local}: whether it holds at $x$ depends only on the values of $\zeta$ on $G_{i_l}x$. So it is preserved when two processes are glued along a $G_{i_l}$-invariant set. And it implies $|E_{i_l}(p_q(\zeta))-c_{l,q}|\le\theta\eps_l$.
+
+\begin{lemma}\label{copy}
+Let $\zeta$ satisfy the conditions of the levels $1,\dots,j$ with factor $\theta$, let $\theta'>\theta$, and let $A_n$ be asymptotically invariant and $G_{i_j}$-invariant. For large $n$ there are processes $\gamma_n$ on $A_n$ that satisfy these conditions with factor $\theta'$, such that $\EE_{A_n}(p(\gamma_n))\to\int p(\zeta)\,d\mu$ for every polynomial $p$.
+\end{lemma}
+\begin{proof}
+Since $X$ reappears, there are $\gamma_n$ for which the last statement holds. It then holds for continuous functions of finitely many of the $g\zeta^r$ as well. Let $v_l(\zeta)$ be the maximum over $q\le l$ of the positive part of the left side of \eqref{lev} minus $\theta\eps_l$. Then
+\begin{equation}\label{van}
+\EE_{A_n}(v_l(\gamma_n))\to\int v_l(\zeta)\,d\mu=0\qquad(l\le j).
+\end{equation}
+We change $\gamma_n$ for $l=1,2,\dots,j$, one level after the other, so that the mean change over $A_n$ tends to $0$. Then \eqref{van} and the limits for polynomials stay true. After step $l$ the levels $1,\dots,l$ hold on $A_n$ with a factor $\theta_l$, where $\theta<\theta_1<\dots<\theta_j=\theta'$. Let the steps before $l$ be done. We fix small numbers $\delta,\sigma>0$ first; only then $n\to\infty$.
+
+\emph{First change.} The set $N_n=\{x\in A_n:E_{i_l}(v_l(\gamma_n))>\delta\}$ is $G_{i_l}$-invariant, and its share in $A_n$ tends to $0$ by \eqref{van}. Replace $\gamma_n$ by $\zeta$ on $N_n$. The levels below $l$ still hold, because $N_n$ is invariant under their groups too. Now $|E_{i_l}(p_q(\gamma_n))-c_{l,q}|\le\theta\eps_l+\delta$ on all of $A_n$.
+
+\emph{Second change.} By Lemma \ref{facts}(3) on $A_n$ there are functions $k^*_{q,s}$ with values in $[-\kappa_l,\kappa_l]$ for which \eqref{lev} holds with the bound $\theta\eps_l+\delta$. But they may be far from the coordinates $k_{l,q,s}$ of $\gamma_n$. So we use them only near the set $N'_n=\{x\in A_n:v_l(\gamma_n)(x)>\delta\}$, whose share in $A_n$ tends to $0$. Let $\chi(x)=\max(0,1-\sigma\operatorname{dist}(x,N'_n))$, with the distance in the graph on $X$ with the edges $\{x,sx\}$, $s\in S_{i_l}$. Then $\chi=1$ on $N'_n$ and $|\chi-s\chi|\le\sigma$. And $\EE_{A_n}(\chi)\to0$, because the number of points at distance at most $1/\sigma$ from a point is bounded. Replace $k=k_{l,q,s}$ by $k'=k+\chi u$, where $u=k^*_{q,s}-k$. These values lie in $[-\kappa_l,\kappa_l]$, and
+\[ k'-sk'=(1-\chi)(k-sk)+\chi(k^*-sk^*)+(\chi-s\chi)\,su . \]
+So the left side of \eqref{lev} for $k'$ is at most $\theta\eps_l+\delta+2\kappa_l|S_{i_l}|\sigma$: outside of $N'_n$ the bound $\theta\eps_l+\delta$ holds for $k$ and for $k^*$, and on $N'_n$ we have $\chi=1$. For small $\delta,\sigma$ this is at most $\theta_l\eps_l$. The levels below $l$ do not contain the coordinates that were changed.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{exact}]
+Choose a sequence $a_1,a_2,\dots$ of functions $X\to[0,1]$ in which each member of an $L^1$-dense sequence of such functions occurs infinitely often. Along the way, list all polynomials with rational coefficients in the coordinates of the construction as $p_1,p_2,\dots$, so that $p_l$ uses only coordinates that exist before those of level $l$ are added. Let $1=\theta_0<\theta_1<\dots<2$.
+
+Let $\zeta_{l-1}$ satisfy the levels $1,\dots,l-1$ with factor $\theta_{l-1}$. Add the coordinate $a_l$. Let $\DD$ be the closed set of all processes that satisfy these levels with factor $\theta_l$. By Lemma \ref{facts}(2) and Lemma \ref{copy}, with $j=l-1$ (for $l=1$ there are no conditions, and $A'_n=A_n$), the hypotheses of Proposition \ref{one} hold; (ii) holds because the conditions are local and $A'_n$ is invariant under $G_{i_1}\subset\dots\subset G_{i_j}$. So there are $\eta\in\DD$ with $\norm{\eta-\zeta_{l-1}}_1\le\eps_l/2$ and numbers $c_{l,q}$ with $|m(p_q(\eta))-c_{l,q}|<\eps_l/2$ for $q\le l$ and all invariant means $m$. By Lemma \ref{facts}(4) there is an $i_l>i_{l-1}$ such that $G_{i_l}$ contains all $g$ that occur in $p_1,\dots,p_l$, and $|E_{i_l}(p_q(\eta))-c_{l,q}|\le\eps_l$. By Lemma \ref{facts}(3) there are functions $k_{l,q,s}$ for which \eqref{lev} holds with factor $1$. Add them as coordinates. This is $\zeta_l$. It satisfies the levels $1,\dots,l-1$ with factor $\theta_l$, because $\eta\in\DD$, and level $l$ with factor $1$. So it satisfies the levels $1,\dots,l$ with factor $\theta_l$.
+
+Each coordinate moves by at most $\eps_l/2$ in step $l$. So the $\zeta_l$ converge in each coordinate to a map $\zeta_\infty$. It is a process with countably many coordinates, which we allow here. It satisfies the conditions of all levels with factor $2$. The coordinate that started as $a_l$ moves by at most $2^{-l}$ in all. So the coordinates of $\zeta_\infty$ are dense in the set of all functions $X\to[0,1]$.
+
+Let $\mathcal A\subset L^\infty(X)$ be the C*-algebra generated by $1$ and all functions $g\zeta^r_\infty$. It is separable, invariant and dense in $L^2(X)$. So $\mathcal A=C(Y)$ for a compact metric space $Y$ with a continuous action of $G$, and the integral gives an invariant measure $\nu$ of full support with $(Y,\nu)$ isomorphic to $X$. All functions in \eqref{lev} are continuous on $Y$, so \eqref{lev} holds at every point of $Y$. Let $\nu'$ be any invariant probability measure on $Y$. Integrating \eqref{lev} we get $|\int p_q\,d\nu'-c_{l,q}|\le2\eps_l$ for all $l\ge q$, and the same for $\nu$. So $\int p_q\,d\nu'=\int p_q\,d\nu$ for all $q$, and $\nu'=\nu$. The other direction is Theorem \ref{nec}.
+\end{proof}
+
+\begin{corollary}
+Every ergodic action of a countable direct sum of groups with property \textup{(T)}, free or not, has a uniquely ergodic model.
+\end{corollary}
+\begin{proof}
+Let $G_i$ be the sum of the first $i$ groups, $H$ the sum of the others, and let $\pi:X\to X_i$ be the factor of the $G_i$-invariant sets, with measure $\mu_i$. The group $H$ acts ergodically on $X_i$. Let $A_n$ be asymptotically invariant and $\zeta$ a process. It is enough to treat finitely many polynomials $p$ at a time. Choose $i$ such that only elements of $G_i$ occur in them. By Lemma \ref{facts}(2) we may assume that $A_n=\pi^{-1}(B_n)$.
+
+Let $X_i$ have no atoms. Divide it into finitely many sets $D_1,\dots,D_r$ of positive measure on which the conditional expectations $\Phi_p$ of the functions $p(\zeta)$ vary by at most $\eps$, and divide $B_n$ into sets $B_{n,j}$ of measure $\mu_i(D_j)\mu_i(B_n)$. Almost every $H$-orbit meets every $D_j$. So there is a measurable $h:B_n\to H$ with $h(\omega)\omega\in D_j$ for almost all $\omega\in B_{n,j}$. Let $\gamma(x)=\zeta(h(\pi(x))x)$ on $A_n$. For $g\in G_i$ we have $\pi(g^{-1}x)=\pi(x)$, and $h(\pi(x))$ commutes with $g$. So $p(\gamma)(x)=p(\zeta)(h(\pi(x))x)$, and its conditional expectation at $\omega$ is $\Phi_p(h(\omega)\omega)$. Hence $\EE_{A_n}(p(\gamma))$ differs from $\sum_j\int_{D_j}\Phi_p\,d\mu_i=\int p(\zeta)\,d\mu$ by at most $\eps$.
+
+If $X_i$ has an atom, it is finite, because $H$ is ergodic on it. The spaces $X_l$ with $l\ge i$ are factors of $X_i$, and only null sets and their complements are invariant under all $G_l$. So $X_l$ is a point for some $l$, and $\mu(A_n)\to1$ by Lemma \ref{facts}(2). Take $\gamma=\zeta$. So $X$ reappears, and Theorem \ref{exact} applies.
+\end{proof}
+
+For the infinite direct sum of groups of order $2$ this is Vershik's theorem \cite{Ve}; his models are also minimal.
+
+\section{An infinite power with a model}\label{pow}
+
+Let $X$ be weakly mixing. Then $X^{\mathbb N}$ is ergodic, and it reappears in its almost invariant parts: take $\gamma_n=\zeta\circ\sigma_{k(n)}$, where $\sigma_k$ deletes the first $k$ coordinates and $k(n)$ grows fast. So if $X$ has no model, $X^{\mathbb N}$ is a test of the condition. We prove Theorem \ref{power}.
+
+\hd{The action.} Let $F$ be the free group with generators $a,b$. Let $A=\langle a\rangle$ and $H=\langle a,bab^{-1}\rangle$; this is a free group of rank $2$. Let $V=[0,1]^{F/A}$ with the product $\la$ of Lebesgue measures and the shift action of $F$. Let $X=\{1,2,\dots\}\times V$, where $\{n\}\times V$ has the measure $2^{-n}\la$. We call $n$ the \emph{label} of $(n,y)$, and write $g(n,y)=(n,gy)$. Let $\alpha_n=2^{-4n^3}$. Let $\theta$ be the involution of $X$ that exchanges $(n,y)$, for $y(A)<\alpha_n$, with $(n+1,y')$, where $y'(A)=\frac12+2y(A)$ and $y'=y$ at the other cosets, for all $n$, and fixes all other points. It preserves the measure $\mu$ of $X$. Let $T^a=a$ and $T^b=b\circ\theta$.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{$H$ keeps the labels.} The rule for $\theta$ uses only the label and $y(A)$, and $(ay)(A)=y(A)$. So $\theta$ commutes with $a$, and $T^{bab^{-1}}=b\theta a\theta^{-1}b^{-1}=bab^{-1}$. Hence $T^h=h$ for $h\in H$.
+\item \emph{How $b$ changes labels.} The label of $T^b(n,y)$ depends on $n$ and $y(A)$, that of $T^{b^{-1}}(n,y)=\theta(n,b^{-1}y)$ on $n$ and $y(bA)$. In both cases, for random $y$, the label $n$ becomes $n'$ with probability $t(n,n')$, where $t(n,n+1)=\alpha_n$, $t(n+1,n)=2\alpha_n$, $t(n,n)\ge\frac12$, and $2^{-n}t(n,n')=2^{-n'}t(n',n)$.
+\item \emph{The gap.} There is a $c>0$ such that $c\norm f^2\le\norm{af-f}^2+\norm{bab^{-1}f-f}^2$ for all $r$ and all $f\in L^2(V^r)$ with $\int f=0$. Indeed, this space is the sum of the spaces $L^2_0([0,1]^r)^{\otimes E}$ over the finite nonempty sets $E\subset F/A$, and $H$ permutes them. The stabilizer of $E$ in $H$ has a subgroup of finite index that fixes a coset $gA$, so lies in $gAg^{-1}$. So it is amenable, and the representation of $H$ is weakly contained in a multiple of the regular one. Use Kesten's theorem.
+\end{enumerate}
+
+\emph{$X$ has no uniquely ergodic model.} By (ii) the sets $A_n=\{n\}\times V$ are asymptotically invariant. Suppose that $X$ reappears in them, and take $\gamma_n$ for the process $1_{A_1}$. By (i) and (iii), applied to $\gamma_n$ on $A_n$, we get in the limit $c\,(\frac12-\frac14)\le\sum_{s=a,bab^{-1}}\norm{s1_{A_1}-1_{A_1}}^2=0$, which is false.
+
+\emph{$X$ is weakly mixing.} By (iii) a subset of $X\times X$ that is invariant under $H$ is given by a set of pairs of labels. By (ii) $b$ moves every pair, with positive probability, to every pair in which one label is changed by $1$. \emph{$X$ is essentially free.} If $g\ne1$, then $T^g(n,y)$ and $gy$ differ, apart from the label, only at finitely many cosets that depend on $g$ alone, and $g$ moves infinitely many cosets.
+
+\hd{The lists.} Let $X_{\le N}$ be the set of points with label at most $N$, and $\mu_N$ the normalized measure on it. For almost every $x=(x_1,x_2,\dots)\in X^{\mathbb N}$ let $\xi_N(x)$ be the list of those $x_i$ that lie in $X_{\le N}$, in their order but \emph{without their positions} $i$. Let $\xi_{N,r}(x)$ be its first $r$ entries. They have the law $\mu_N^r$. By (i), $\xi_{N,r}(T^hx)=h\,\xi_{N,r}(x)$ for $h\in H$. Let $|g|$ be the number of letters $b^{\pm1}$ in $g$. If $N\ge M+|g|$, then $\xi_M(T^gx)$ is the list of those $T^gz$ with label at most $M$, where $z$ runs through $\xi_N(x)$. For a function $f$ on $(X_{\le M})^r$ let $f^{g,N,R}(z_1,\dots,z_R)$ be the value of $f$ at the first $r$ of the points $T^gz_1,\dots,T^gz_R$ that have a label at most $M$. If there are fewer than $r$, let the value be $0$, and let $e^{g,N,R}$ be the indicator function of this event. Then
+\begin{equation}\label{lists}
+f(\xi_{M,r}(T^gx))=f^{g,N,R}(\xi_{N,R}(x))\quad\text{unless}\quad e^{g,N,R}(\xi_{N,R}(x))=1,
+\end{equation}
+and $\int e^{g,N,R}\,d\mu_N^R\to0$ as $R\to\infty$.
+
+\hd{The model.} For $f\in L^\infty((X_{\le N})^r)$ and a word $l\in\{1,\dots,N\}^r$ let $\bar f(l)$ be the mean of $f$ over the points with the labels $l$, and $1_l$ the indicator function of the set of these points. By (iii) the integral is the only $H$-invariant mean on $L^\infty(V^r)$ \cite{Ro,Sc}. So, by the Hahn--Banach theorem as in the proof of \eqref{cert}, $f-\sum_l\bar f(l)1_l$ is a uniform limit of finite sums $\sum_j(k_j-s_jk_j)$ with $s_j\in H$ and $k_j\in L^\infty((X_{\le N})^r)$. Hence there are countable algebras $\mathcal A_{N,r}$ of real functions in $L^\infty((X_{\le N})^r)$ over the rational numbers that generate the Borel sets, contain all events given by the labels of $z_i$, $T^bz_i$ and $T^{b^{-1}}z_i$, are invariant under $H$, and contain with $f$ also the functions $k_j$ for a sequence of such sums, and the functions $f^{g,N,R}$ and $e^{g,N,R}$ (in $\mathcal A_{N,R}$). Let $\mathcal B\subset L^\infty(X^{\mathbb N})$ be the C*-algebra generated by the functions $f\circ\xi_{N,r}\circ T^g$ with $f\in\mathcal A_{N,r}$, $g\in F$. It is separable and invariant. It generates the measurable sets, because the $i$-th entry of $\xi_N(x)$ is $x_i$ for large $N$. So $\mathcal B=C(Y)$, where $Y$ with the measure given by the integral is isomorphic to $X^{\mathbb N}$. It remains to show that \emph{the integral is the only invariant state $\omega$ of $\mathcal B$}.
+
+\emph{Fibres.} Let $\beta_{N,r}(l)=\omega(1_l\circ\xi_{N,r})$. The sums $\sum_j(k_j-s_jk_j)$ do not contribute to $\omega$, so
+\begin{equation}\label{fib}
+\omega(f\circ\xi_{N,r})=\sum_l\beta_{N,r}(l)\,\bar f(l)\qquad(f\in\mathcal A_{N,r}).
+\end{equation}
+So under $\omega$ the points of $V$ in the list are independent with the law $\la$, given the labels. Only the law $\beta_{N,r}$ of the labels is unknown. For $\mu_N^r$ we write $\beta^0_{N,r}$.
+
+\emph{Labels.} Let $t(l,l')=\prod_jt(l_j,l'_j)$. We claim that for all $l,l'\in\{1,\dots,N\}^r$
+\begin{equation}\label{bal}
+|\beta_{N,r}(l)\,t(l,l')-\beta_{N,r}(l')\,t(l',l)|\le2r\alpha_N .
+\end{equation}
+Let $f(x)=1$ if the entries of $\xi_{N,r}(x)$ have the labels $l$ and their images under $T^b$ the labels $l'$. Let $f'(x)=1$ if the entries of $\xi_{N,r}(T^bx)$ have the labels $l'$ and their images under $T^{b^{-1}}$ the labels $l$. Let $e_\pm(x)=1$ if $T^{b^{\pm1}}$ changes the label of an entry of $\xi_{N,r}(x)$ from $N$ to $N+1$. Otherwise let these functions be $0$. By \eqref{fib} and invariance, $\omega(f)$ and $\omega(f')$ are the two products in \eqref{bal}, and $\omega(e_+)$ and $\omega(e_-\circ T^b)$ are at most $r\alpha_N$. So it is enough that $|f-f'|\le e_++e_-\circ T^b$ almost everywhere. Let $f(x)=1$ and $f'(x)=0$. Then the first $r$ entries of $\xi_N(T^bx)$ are not the images of those of $\xi_N(x)$, although these images have labels at most $N$. So $\xi_N(T^bx)$ has a further entry $T^bx_i$ among its first $r$. It comes from an $x_i$ with a label larger than $N$. So $T^{b^{-1}}$ changes the label of $T^bx_i$ from $N$ to $N+1$, and $e_-(T^bx)=1$. If $f(x)=0$ and $f'(x)=1$, then $e_+(x)=1$ in the same way.
+
+Now let $r=N\ge2$ and $u=\beta_{N,N}/\beta^0_{N,N}$. We have $\beta^0_{N,N}(l)\ge2^{-N^2}$. If $l'$ arises from $l$ by changing one label from $n<N$ to $n+1$, then $t(l,l')\ge2^{-N}\alpha_{N-1}$, and \eqref{bal} gives $|u(l)-u(l')|\le2N\,2^{N^2+N}\alpha_N/\alpha_{N-1}$. Any two words are connected by at most $N^2$ such changes, and $\alpha_N/\alpha_{N-1}=2^{-(12N^2-12N+4)}$. So $u$ is constant up to an error $\eta_N\to0$, and $\sum_l|\beta_{N,N}(l)-\beta^0_{N,N}(l)|\le\eta_N$.
+
+\emph{All statistics.} Let $f\in\mathcal A_{M,r}$ and $|f|\le1$. By \eqref{lists} with $g=1$ and $R=N$, by \eqref{fib} and the last estimate, $\omega(f\circ\xi_{M,r})$ differs from $\int f\,d\mu_M^r$ by at most $2\eta_N+2\int e^{1,N,N}d\mu_N^N$. The last integral is the probability that among $N$ independent points with the law $\mu_N$ fewer than $r$ have a label at most $M$. Each has one with probability at least $\frac12$, so for $N\to\infty$ we get $\omega(f\circ\xi_{M,r})=\int f\,d\mu_M^r$. Finally let $\Phi$ be a product of functions $f_j\circ\xi_{M_j,r_j}\circ T^{g_j}$ with $|f_j|\le1$. Fix $N\ge M_j+|g_j|$ for all $j$. By \eqref{lists}, $\Phi$ is a function from $\mathcal A_{N,R}$ of $\xi_{N,R}$, up to an error of at most $\sum_je_j\circ\xi_{N,R}$, where $e_j\in\mathcal A_{N,R}$ and $\int e_j\,d\mu_N^R\to0$ as $R\to\infty$. We have just seen that $\omega$ is the integral on these functions. So $\omega(\Phi)=\int\Phi$, and $\omega$ is the integral. This proves Theorem \ref{power}. \qed
+
+An invariant mean on $X$ can sit at labels that tend to infinity, and this is why $X$ has no model. In $X^{\mathbb N}$ any finite number of coordinates can do the same. But then the lists do not contain them, and nothing in the lists shows that something is missing.
+
+\section{What we do not know}
+
+\begin{itemize}
+\item Is the condition sufficient for every countable group? In Theorem \ref{exact} it is used that averages over $G_i$ are not disturbed when one glues along $G_i$-invariant sets. For a general group each gluing makes new boundaries, and infinitely many of them can meet. We do not know the answer even for the infinite powers of all weakly mixing actions.
+\item For which groups does every free ergodic action have a uniquely ergodic model? Amenable groups are such groups, and so are groups with property (T) and countable direct sums of these. Free groups are not. We do not know the answer for $SL_3(\mathbb Q)$.
+\end{itemize}
+
+{\footnotesize
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{Q} J. Buzzi, N. Chandgotia, M. Foreman, S. Gao, F. Garc\'ia-Ramos, A. Gorodetski, F. Le Ma\^itre, F. Rodr\'iguez-Hertz, M. Sabok, \emph{Open questions in descriptive set theory and dynamical systems}, arXiv:2305.00248 (2023).
+\bibitem{Ek} I. Ekeland, \emph{On the variational principle}, J. Math. Anal. Appl. 47 (1974), 324--353.
+\bibitem{Fr} M. Fr\k{a}czyk, \emph{Infinitesimal containment and sparse factors of iid}, arXiv:2512.09301 (2025).
+\bibitem{GW} E. Glasner, B. Weiss, \emph{Three zutot}, Topol. Methods Nonlinear Anal. 49 (2017), 351--358.
+\bibitem{GWu} E. Glasner, B. Weiss, \emph{Uniformly recurrent subgroups}, Contemp. Math. 631 (2015), 63--75; arXiv:1402.5028.
+\bibitem{Je} R. I. Jewett, \emph{The prevalence of uniquely ergodic systems}, J. Math. Mech. 19 (1970), 717--729.
+\bibitem{Kr} W. Krieger, \emph{On unique ergodicity}, Proc. Sixth Berkeley Symp. Math. Statist. Probab. II (1972), 327--346.
+\bibitem{Ro} J. Rosenblatt, \emph{Uniqueness of invariant means for measure-preserving transformations}, Trans. Amer. Math. Soc. 265 (1981), 623--636.
+\bibitem{Sc} K. Schmidt, \emph{Amenability, Kazhdan's property T, strong ergodicity and invariant means for ergodic group-actions}, Ergodic Theory Dynam. Systems 1 (1981), 223--236.
+\bibitem{Ve} A. M. Vershik, \emph{The adic realizations of the ergodic actions with the homeomorphisms of the Markov compact and the ordered Bratteli diagrams}, Zap. Nauchn. Sem. POMI 223 (1995), 120--126; J. Math. Sci. 87 (1997), 4054--4058.
+\bibitem{We} B. Weiss, \emph{On the Jewett--Krieger theorem for amenable groups}, arXiv:2501.04445 (2025).
+\end{thebibliography}}
+\end{document}
