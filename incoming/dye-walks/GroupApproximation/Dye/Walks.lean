@@ -104,7 +104,7 @@ theorem measurableSet_agreeFrom (m : ℕ) {f g : ℤ_[2] → ℤ_[2]} (hf : Meas
 
 /-- At most `|a|` of the numbers below `n` leave the range if one adds `a`. -/
 theorem card_leave_le (n : ℕ) (a : ℤ) :
-    #{v ∈ range n | ¬ (0 ≤ (v : ℤ) + a ∧ (v : ℤ) + a < n)} ≤ a.natAbs := by
+    #{v ∈ range n | ¬ (0 ≤ ((v : ℕ) : ℤ) + a ∧ ((v : ℕ) : ℤ) + a < n)} ≤ a.natAbs := by
   rcases le_total 0 a with ha | ha
   · refine (card_le_card (t := Ico (n - a.natAbs) n) fun v hv ↦ ?_).trans ?_
     · obtain ⟨h1, h2⟩ := mem_filter.1 hv
@@ -332,10 +332,12 @@ structure Follows (w : Walk h) (T : ℤ_[2] ≃ᵐ ℤ_[2]) : Prop where
 
 theorem Follows.ae_rel_zpow {T : ℤ_[2] ≃ᵐ ℤ_[2]} (hT : w.Follows T) :
     ∀ᵐ z ∂haar, ∀ n : ℤ, w.Rel n z ((T.toEquiv ^ n) z) := by
-  have h1 : ∀ᵐ z ∂haar, ∀ n : ℤ, w.Rel 1 ((T.toEquiv ^ n) z) (T ((T.toEquiv ^ n) z)) :=
-    ae_all_iff.2 fun n ↦
-      (measurePreserving_zpow T hT.measurePreserving n).quasiMeasurePreserving.ae hT.rel
-  filter_upwards [h1] with z hz n
+  have h1 : ∀ n : ℤ, ∀ᵐ z ∂haar, w.Rel 1 ((T.toEquiv ^ n) z) (T ((T.toEquiv ^ n) z)) := by
+    intro n
+    have h2 := (measurePreserving_zpow T hT.measurePreserving n).quasiMeasurePreserving.ae hT.rel
+    filter_upwards [h2] with z hz
+    exact hz
+  filter_upwards [ae_all_iff.2 h1] with z hz n
   have h2 : ∀ n : ℤ, T ((T.toEquiv ^ n) z) = (T.toEquiv ^ (n + 1)) z := fun n ↦ by
     rw [add_comm n 1, zpow_add_apply, zpow_one_apply]
   induction n using Int.induction_on with
@@ -392,7 +394,8 @@ theorem exists_follows (w : Walk h) :
       (∀ᵐ x ∂haar,
         (Set.range fun g ↦ σ g x) = Set.range fun n : ℤ ↦ (odometer.toEquiv ^ n) x) ∧
       ∀ g, ∀ x ∈ {x : ℤ_[2] | ∀ l : ℤ, x + l ∈ t}, w.Rel g.toAdd x (σ g x) := by
-    refine exists_action_of_relation (R := fun (g : Multiplicative ℤ) x y ↦ w.Rel g.toAdd x y) hSm hae
+    refine exists_action_of_relation
+      (R := fun (g : Multiplicative ℤ) x y ↦ w.Rel g.toAdd x y) hSm hae
       (fun x hx l ↦ ?_) (fun x ↦ rel_zero x) (fun g k x y z h2 h3 ↦ ?_) (fun x hx g ↦ ?_)
       (fun x hx g l l' h2 h3 ↦ ?_) (fun x hx l ↦ ?_) (fun g x h2 ↦ ?_)
       (fun g l ↦ measurableSet_rel _ measurable_id
@@ -438,7 +441,7 @@ theorem exists_follows (w : Walk h) :
       | succ n ih =>
         rw [zpow_add_one, Equiv.Perm.coe_mul, Set.preimage_comp, ih, h3]
       | pred n ih =>
-        have h5 : (σ (Multiplicative.ofAdd 1))⁻¹ ⁻¹' s = s := by
+        have h5 : ⇑(σ (Multiplicative.ofAdd 1))⁻¹ ⁻¹' s = s := by
           conv_lhs => rw [← h3]
           rw [← Set.preimage_comp, ← Equiv.Perm.coe_mul, mul_inv_cancel, Equiv.Perm.coe_one,
             Set.preimage_id]
