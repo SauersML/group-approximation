@@ -31,8 +31,9 @@ theorem norm_gradFrame (ξ : Bdry K n) (y : V K n) : ‖gradFrame ξ y‖ = 1 :=
   rw [gradFrame, norm_neg, Bdry.norm_eq]
 
 theorem continuous_gradFrame (ξ : Bdry K n) : Continuous (gradFrame ξ) := by
-  have h : Continuous fun y : V K n => (boost (chart y))⁻¹ • ξ :=
-    ((continuous_boost.comp chart.continuous).inv).smul continuous_const
+  have h1 : Continuous fun y : V K n => boost (chart y) :=
+    (continuous_boost (K := K) (n := n)).comp' (chart (K := K) (n := n)).continuous
+  have h : Continuous fun y : V K n => (boost (chart y))⁻¹ • ξ := h1.inv.smul continuous_const
   exact (Bdry.continuous_val.comp h).neg
 
 theorem continuous_gradFrame_left (y : V K n) :
@@ -47,7 +48,9 @@ theorem hasFDerivAt_buse_chart (ξ : Bdry K n) (y : V K n) :
     rw [boost_inv_smul, Hyp.val_zero]
   have h1 := hasFDerivAt_buseV_zero (((boost (chart y))⁻¹ • ξ : Bdry K n) : V K n)
   rw [← h0] at h1
-  have h2 := (h1.comp y (hasFDerivAt_frame y)).sub_const
+  have h2 := (HasFDerivAt.comp
+    (f := fun z : V K n => (((boost (chart y))⁻¹ • chart z : Hyp K n) : V K n)) y h1
+    (hasFDerivAt_frame y)).sub_const
     (buse ((boost (chart y))⁻¹ • ξ) ((boost (chart y))⁻¹ • (0 : Hyp K n)))
   have h3 : (-innerSL ℝ (((boost (chart y))⁻¹ • ξ : Bdry K n) : V K n) : V K n →L[ℝ] ℝ) =
       innerSL ℝ (gradFrame ξ y) := by
@@ -166,13 +169,15 @@ noncomputable def hypSpace (hn : 2 ≤ n) : Deform.Space (V K n) (Bdry K n) wher
     rw [frameEquiv_apply]
     exact (h t).2
   proper y r := by
-    have h : {z : V K n | dist (chart y : Hyp K n) (chart z) ≤ r} =
-        chart ⁻¹' Metric.closedBall (chart y) r := by
+    have h1 : IsCompact ((chart : V K n → Hyp K n) ⁻¹' Metric.closedBall (chart y) r) :=
+      (Homeomorph.isCompact_preimage chart).2 (isCompact_closedBall _ _)
+    have h2 : (chart : V K n → Hyp K n) ⁻¹' Metric.closedBall (chart y) r =
+        {z : V K n | dist (chart y : Hyp K n) (chart z) ≤ r} := by
       ext z
-      rw [Set.mem_preimage, Metric.mem_closedBall, dist_comm]
-      rfl
-    rw [h, Homeomorph.isCompact_preimage]
-    exact isCompact_closedBall _ _
+      change dist (chart z : Hyp K n) (chart y) ≤ r ↔ dist (chart y : Hyp K n) (chart z) ≤ r
+      rw [dist_comm]
+    rw [h2] at h1
+    exact h1
   dist_cont _ := continuous_const.dist chart.continuous
   dist_self _ := dist_self _
   eq_of_dist _ _ h := chart.injective (dist_eq_zero.1 h)

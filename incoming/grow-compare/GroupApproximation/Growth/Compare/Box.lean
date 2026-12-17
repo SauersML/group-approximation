@@ -229,8 +229,9 @@ theorem isHeights_box (hN : 0 < N) : IsHeights (Near (N := N)) height where
           ⟨hz ⟨z.1 + 1, Finset.mem_Icc.2 (by omega)⟩ (Or.inl rfl),
             hz ⟨z.1 - 1, Finset.mem_Icc.2 (by omega)⟩ (Or.inr rfl)⟩
         refine ⟨⟨h.1.up z.1, h.2.up (by omega)⟩, key _ ?_ fun y hy ↦ ?_⟩
-        · change h.1.up z.1 z.1 = _
-          rw [Front.up_apply, if_pos ⟨h3, rfl⟩]
+        · have h4 : h.1.Valley z.1 ∧ z.1 = z.1 := ⟨h3, rfl⟩
+          change h.1.up z.1 z.1 = _
+          rw [Front.up_apply, if_pos h4]
         · have h4 : ¬ (h.1.Valley z.1 ∧ y.1 = z.1) := fun h5 ↦ hy h5.2
           change h.1.up z.1 y.1 = _
           rw [Front.up_apply, if_neg h4]

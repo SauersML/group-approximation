@@ -9,13 +9,13 @@ import Mathlib.Probability.Kernel.Composition.MapComap
 /-!
 # The action on the boundary is amenable
 
-The proof of `AmenabilityStatement`.  Since `Γ₂` has a fundamental domain in `Ω`, there is a
-measurable equivariant map `ζ : Ω → Z` (`exists_equivariant_map`).  On `Γ₁` there are the
-equivariant weights `w y` of `Taut.Ergodic.Weights`.  For `(ω, b)` in `Ω × B` take a point `y` at
-random on the ray to `b`, up to the time `n + 1`, then `γ` with the weights `w y`, and then the point
-`ζ (γ⁻¹ ω)` of `Z`.  This gives a measurable family of probability measures on `Z` for every `n`.
-An element `g` maps the ray to `b` to a ray that becomes the ray to `g b`, so these families are
-equivariant in the limit `n → ∞`.  A limit exists by compactness (`Taut.Ergodic.Limit`).
+The proof of `AmenabilityStatement`. Since `Γ₂` has a fundamental domain in `Ω`, there is a
+measurable equivariant map `ζ : Ω → Z` (`exists_equivariant_map`). On `Γ₁` there are the
+equivariant weights `w y` of `Taut.Ergodic.Weights`. For `(ω, b)` in `Ω × B` take a point `y` at
+random on the ray to `b`, up to the time `n + 1`, then `γ` with the weights `w y`, and then the
+point `ζ (γ⁻¹ ω)` of `Z`. This gives a measurable family of probability measures on `Z` for every
+`n`. An element `g` maps the ray to `b` to a ray that becomes the ray to `g b`, so these families
+are equivariant in the limit `n → ∞`. A limit exists by compactness (`Taut.Ergodic.Limit`).
 -/
 
 set_option autoImplicit false
