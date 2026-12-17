@@ -48,12 +48,17 @@ theorem sum_mul_one_sub_le_one (s : Finset ℤ) (F : ℤ → ℝ) (h0 : ∀ j �
         · exact fun h ↦ ⟨Or.inr h, hs i h⟩
       have h3 : ∀ j ∈ s, (insert a s).filter (fun i ↦ j < i) = s.filter fun i ↦ j < i := by
         intro j hj
-        rw [Finset.filter_insert, if_neg (not_lt.2 (hs j hj).le)]
-      rw [Finset.prod_insert ha, Finset.sum_insert ha, Finset.sum_insert ha, h2,
-        Finset.sum_congr rfl fun j hj ↦ by rw [h3 j hj]]
-      refine ⟨mul_nonneg (by linarith) g1, by nlinarith, by nlinarith, ?_⟩
+        rw [Finset.filter_insert, ite_eq_right (not_lt.2 (hs j hj).le)]
+      have h5 : ∑ j ∈ s, F j * (1 - ∑ i ∈ insert a s with j < i, F i) =
+          ∑ j ∈ s, F j * (1 - ∑ i ∈ s with j < i, F i) := by
+        refine Finset.sum_congr rfl fun j hj ↦ ?_
+        rw [h3 j hj]
+      have h6 : F a * ∏ j ∈ s, (1 - F j) ≤ F a := mul_le_of_le_one_right ha0 g2
+      have h7 : 0 ≤ F a * ∏ j ∈ s, (1 - F j) := mul_nonneg ha0 g1
+      have h8 : (1 - F a) * ∏ j ∈ s, (1 - F j) = ∏ j ∈ s, (1 - F j) - F a * ∏ j ∈ s, (1 - F j) := by ring
       have h4 := mul_le_mul_of_nonneg_left g3 ha0
-      linarith
+      rw [Finset.prod_insert ha, Finset.sum_insert ha, Finset.sum_insert ha, h2, h5, h8]
+      exact ⟨by linarith, by linarith, by linarith, by linarith⟩
   linarith [key.1, key.2.2.2]
 
 variable {X β : Type*} [MeasurableSpace X]
@@ -113,14 +118,14 @@ theorem sum_integral_le {μ : Measure X} [IsFiniteMeasure μ] (Q : Finset β) (c
               (t := (R.image cl).filter fun i ↦ cl x < i) (g := cl)]
             · refine Finset.sum_congr rfl fun i hi ↦ Finset.sum_congr ?_ fun _ _ ↦ rfl
               ext y
-              rw [Finset.mem_filter, Finset.mem_filter, Finset.mem_filter]
               constructor
-              · rintro ⟨h5, h6⟩
-                refine ⟨⟨h5, ?_⟩, h6⟩
-                rw [h6]
-                exact (Finset.mem_filter.1 hi).2
-              · rintro ⟨⟨h5, _⟩, h6⟩
-                exact ⟨h5, h6⟩
+              · intro h5
+                obtain ⟨h6, h7⟩ := Finset.mem_filter.1 h5
+                have h8 : cl x < cl y := lt_of_lt_of_eq (Finset.mem_filter.1 hi).2 h7.symm
+                exact Finset.mem_filter.2 ⟨Finset.mem_filter.2 ⟨h6, h8⟩, h7⟩
+              · intro h5
+                obtain ⟨h6, h7⟩ := Finset.mem_filter.1 h5
+                exact Finset.mem_filter.2 ⟨(Finset.mem_filter.1 h6).1, h7⟩
             · intro y hy
               obtain ⟨h5, h6⟩ := Finset.mem_filter.1 hy
               exact Finset.mem_filter.2 ⟨Finset.mem_image_of_mem cl h5, h6⟩

@@ -33,7 +33,7 @@ theorem card_le_prod_int {ι : Type*} [Fintype ι] (T : Finset (ι → ℤ)) (lo
   calc (T.card : ℝ) ≤ ((Fintype.piFinset fun i ↦ Finset.Icc ⌊lo i⌋ ⌊hi i⌋).card : ℝ) := by exact_mod_cast h1
     _ = ∏ i, ((Finset.Icc ⌊lo i⌋ ⌊hi i⌋).card : ℝ) := h2
     _ ≤ ∏ i, (hi i - lo i + 2) := by
-        refine Finset.prod_le_prod (fun i _ ↦ Nat.cast_nonneg _) fun i _ ↦ ?_
+        refine Finset.prod_le_prod₀ (fun i _ ↦ Nat.cast_nonneg _) fun i _ ↦ ?_
         have h3 : ⌊lo i⌋ ≤ ⌊hi i⌋ := Int.floor_le_floor (hle i)
         have h4 : ((Finset.Icc ⌊lo i⌋ ⌊hi i⌋).card : ℤ) = ⌊hi i⌋ + 1 - ⌊lo i⌋ := by
           rw [Int.card_Icc, Int.toNat_of_nonneg (by linarith)]
@@ -72,7 +72,7 @@ theorem prod_le_of_special {d : ℕ} (o : Fin d) (g : Fin d → ℝ) (h0 : ∀ i
   classical
   rw [← Finset.mul_prod_erase Finset.univ g (Finset.mem_univ o)]
   have h1 : ∏ i ∈ Finset.univ.erase o, g i ≤ (K * x) ^ (d - 1) := by
-    refine (Finset.prod_le_prod (fun i _ ↦ h0 i) fun i h ↦ hi i (Finset.ne_of_mem_erase h)).trans (le_of_eq ?_)
+    refine (Finset.prod_le_prod₀ (fun i _ ↦ h0 i) fun i h ↦ hi i (Finset.ne_of_mem_erase h)).trans (le_of_eq ?_)
     rw [Finset.prod_const, Finset.card_erase_of_mem (Finset.mem_univ o), Finset.card_univ, Fintype.card_fin]
   have h2 : 0 ≤ ∏ i ∈ Finset.univ.erase o, g i := Finset.prod_nonneg fun i _ ↦ h0 i
   have h3 : d - 1 + 1 = d := Nat.succ_pred_eq_of_pos (Fin.pos o)

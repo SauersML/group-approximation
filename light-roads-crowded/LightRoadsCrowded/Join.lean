@@ -89,7 +89,7 @@ theorem exists_join_aux (x : EuclideanSpace ℝ (Fin d)) {t : ℝ} (ht : 0 < t) 
     · have h1 : μH[1] ({z} : Set (EuclideanSpace ℝ (Fin d))) = 0 := by
         rw [← segment_same ℝ z, hausdorffMeasure_segment, edist_self]
       rw [h1]
-      exact zero_le _
+      exact zero_le
   | succ n ih =>
     intro Z hZ hb
     have hmn : (0 : ℝ) ≤ (min n (packNumber d m) : ℕ) := Nat.cast_nonneg _

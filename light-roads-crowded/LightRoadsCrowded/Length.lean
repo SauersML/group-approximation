@@ -38,12 +38,14 @@ theorem exists_cover (A : Set X) (hA : μH[1] A ≠ ∞) {δ : ℝ≥0∞} (hδ 
   have h2 := h1.trans_lt (ENNReal.lt_add_right hA hδ.ne')
   simp only [iInf_lt_iff] at h2
   obtain ⟨t, h3, h4, h5⟩ := h2
-  refine ⟨t, h3, h4, le_trans (ENNReal.tsum_le_tsum fun n ↦ ?_) h5.le⟩
-  rcases (t n).eq_empty_or_nonempty with h | h
-  · rw [h, ediam_empty]
-    exact zero_le _
-  · rw [ENNReal.rpow_one]
-    exact le_iSup (fun _ : (t n).Nonempty ↦ ediam (t n)) h
+  have h6 : ∀ n, ediam (t n) ≤ ⨆ _ : (t n).Nonempty, ediam (t n) ^ (1 : ℝ) := by
+    intro n
+    rcases (t n).eq_empty_or_nonempty with h | h
+    · rw [h, ediam_empty]
+      exact zero_le
+    · rw [ENNReal.rpow_one]
+      exact le_iSup (fun _ : (t n).Nonempty ↦ ediam (t n)) h
+  exact ⟨t, h3, h4, le_trans (_root_.tsum_le_tsum h6) h5.le⟩
 
 /-- **Length is at least the number of points on each level times the length of the range of levels.** -/
 theorem card_mul_le_length {A : Set X} {ρ : X → ℝ} (hρ : LipschitzWith 1 ρ) {a b : ℝ} {n : ℕ}
@@ -65,14 +67,19 @@ theorem card_mul_le_length {A : Set X} {ρ : X → ℝ} (hρ : LipschitzWith 1 �
     rw [ENNReal.coe_one, one_mul]
   let f : ℕ → ℝ → ℝ≥0∞ := fun k u ↦ ∑' m, (I k m).indicator 1 u
   have hind : ∀ k m, Measurable ((I k m).indicator (1 : ℝ → ℝ≥0∞)) := fun k m ↦ measurable_one.indicator (hI k m)
-  have hf : ∀ k, Measurable (f k) := fun k ↦ Measurable.ennreal_tsum (hind k)
+  have hf : ∀ k, Measurable (f k) := by
+    intro k
+    have h1 : f k = fun u ↦ ⨆ N : ℕ, ∑ m ∈ Finset.range N, (I k m).indicator 1 u :=
+      funext fun u ↦ ENNReal.tsum_eq_iSup_nat
+    rw [h1]
+    exact Measurable.iSup fun N ↦ Finset.measurable_fun_sum (Finset.range N) fun m _ ↦ hind k m
   have hint : ∀ k, ∫⁻ u, f k u ≤ μH[1] A + (k : ℝ≥0∞)⁻¹ := by
     intro k
     calc ∫⁻ u, f k u = ∑' m, ∫⁻ u, (I k m).indicator 1 u := lintegral_tsum fun m ↦ (hind k m).aemeasurable
       _ = ∑' m, volume (I k m) := by
           refine tsum_congr fun m ↦ ?_
           exact lintegral_indicator_one (hI k m)
-      _ ≤ ∑' m, ediam (t k m) := ENNReal.tsum_le_tsum fun m ↦ hvol k m
+      _ ≤ ∑' m, ediam (t k m) := _root_.tsum_le_tsum (hvol k)
       _ ≤ μH[1] A + (k : ℝ≥0∞)⁻¹ := ht3 k
   have hlim : Tendsto (fun k : ℕ ↦ (k : ℝ≥0∞)⁻¹) atTop (𝓝 0) := ENNReal.tendsto_inv_nat_nhds_zero
   -- on each level in the range the functions `f k` are at least `n` from some `k` on

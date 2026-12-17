@@ -164,7 +164,7 @@ theorem integral_mul_placeFun_le (hd : 3 ≤ d) (hW : IsWindow P N k G Q) (hx : 
     linarith
   refine h1.trans ?_
   by_cases hdist : dist x.2 y.2 ≤ 17 * 2 ^ y.1
-  · rw [if_pos hdist]
+  · rw [ite_eq_left hdist]
     -- the level of cubes that are as large as the scale of `x`
     have h2 : S * 2 ^ y.1 ≤ 2 * 2 ^ x.1 := by
       have h3 : S * 2 ^ y.1 ≤ 4 * (2 : ℝ) ^ (-(k : ℤ)) * 2 ^ y.1 := mul_le_mul_of_nonneg_right hS2.le hY.le
@@ -226,7 +226,7 @@ theorem integral_mul_placeFun_le (hd : 3 ≤ d) (hW : IsWindow P N k G Q) (hx : 
       _ = pairWeight d S * (2 ^ x.1) ^ 2 * 2 ^ (-y.1) := by
           rw [mul_inv_cancel₀ hY.ne', mul_one, zpow_neg]
           rfl
-  · rw [if_neg hdist]
+  · rw [ite_eq_right hdist]
     have h2 : (placeNet N k y).filter (fun v ↦ dist v x.2 ≤ 7 * 2 ^ x.1) = ∅ := by
       refine Finset.eq_empty_of_forall_notMem fun v hv ↦ hdist ?_
       obtain ⟨h3, h4⟩ := Finset.mem_filter.1 hv
@@ -269,9 +269,9 @@ theorem sum_type_le (hd : 3 ≤ d) (hW : IsWindow P N k G Q) {φ H S : ℝ}
       intro x hx
       obtain ⟨hxQ, hxj⟩ := Finset.mem_filter.1 hx
       by_cases h2 : dist z x.2 ≤ 17 * 2 ^ j
-      · rw [if_pos h2]
+      · rw [ite_eq_left h2]
         exact placeFun_le_one hW hxQ (hp x hxQ).nonneg (hp x hxQ).le_one z
-      · rw [if_neg h2]
+      · rw [ite_eq_right h2]
         refine le_of_eq (placeFun_eq_zero fun h3 ↦ h2 (h3.2.trans ?_))
         have h4 : (0 : ℝ) < 2 ^ j := zpow_pos (by norm_num) _
         rw [hxj]

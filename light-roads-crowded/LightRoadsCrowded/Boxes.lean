@@ -35,16 +35,16 @@ theorem card_boxes_le (b : OrthonormalBasis (Fin d) ℝ (EuclideanSpace ℝ (Fin
   have hside : ∀ i, 0 < (if i = o then h else s) := by
     intro i
     by_cases hi : i = o
-    · rw [if_pos hi]
+    · rw [ite_eq_left hi]
       exact hh
-    · rw [if_neg hi]
+    · rw [ite_eq_right hi]
       exact hs
   have hAB : ∀ i, 0 ≤ (if i = o then A else B) := by
     intro i
     by_cases hi : i = o
-    · rw [if_pos hi]
+    · rw [ite_eq_left hi]
       exact hA
-    · rw [if_neg hi]
+    · rw [ite_eq_right hi]
       exact hB
   have key : ∀ z ∈ Z, ∀ i,
       ⌊inner ℝ (b i) y₀ / (if i = o then h else s) - (if i = o then A else B)⌋ ≤ z i ∧
@@ -53,9 +53,9 @@ theorem card_boxes_le (b : OrthonormalBasis (Fin d) ℝ (EuclideanSpace ℝ (Fin
     obtain ⟨e, hze, h1, h2⟩ := hZ z hz
     have h3 : |inner ℝ (b i) (e - y₀)| ≤ (if i = o then A else B) * (if i = o then h else s) := by
       by_cases hi : i = o
-      · rw [if_pos hi, if_pos hi, hi]
+      · rw [ite_eq_left hi, ite_eq_left hi, hi]
         exact h1
-      · rw [if_neg hi, if_neg hi]
+      · rw [ite_eq_right hi, ite_eq_right hi]
         exact h2 i hi
     have h4 : inner ℝ (b i) e / (if i = o then h else s) =
         inner ℝ (b i) y₀ / (if i = o then h else s) + inner ℝ (b i) (e - y₀) / (if i = o then h else s) := by
@@ -81,9 +81,9 @@ theorem card_boxes_le (b : OrthonormalBasis (Fin d) ℝ (EuclideanSpace ℝ (Fin
   refine h7.trans (prod_le_of_special o _ (fun i ↦ ?_) hK ?_ fun i hi ↦ ?_)
   · have h8 := hAB i
     linarith
-  · rw [if_pos rfl]
+  · rw [ite_eq_left rfl]
     exact hAK
-  · rw [if_neg hi]
+  · rw [ite_eq_right hi]
     exact hBK
 
 /-- The point in which the line through `e` with direction `w` meets the hyperplane on which the coordinate `a` is the same
@@ -324,17 +324,17 @@ theorem card_pair_boxes_le {V : Finset (EuclideanSpace ℝ (Fin d))} (hV : ∀ w
       obtain ⟨_, g2, g3⟩ := hfoot t ht
       change _ ≤ ⌊(foot a y₀ t.1 (e t) i - y₀ i) / s⌋ ∧ ⌊(foot a y₀ t.1 (e t) i - y₀ i) / s⌋ ≤ _
       by_cases hi : i = a
-      · rw [if_pos hi, if_pos hi, hi, g2, sub_self, zero_div]
+      · rw [ite_eq_left hi, ite_eq_left hi, hi, g2, sub_self, zero_div]
         exact ⟨le_rfl, le_rfl⟩
-      · rw [if_neg hi, if_neg hi, ← neg_div]
+      · rw [ite_eq_right hi, ite_eq_right hi, ← neg_div]
         have g4 := abs_le.1 (g3 i)
         exact ⟨Int.floor_le_floor (div_le_div_of_nonneg_right g4.1 hs0.le),
           Int.floor_le_floor (div_le_div_of_nonneg_right g4.2 hs0.le)⟩
     have hle : ∀ i, (if i = a then (0 : ℝ) else -(9 * d * ρ / s)) ≤ if i = a then 0 else 9 * d * ρ / s := by
       intro i
       by_cases hi : i = a
-      · exact (if_pos hi).le.trans (if_pos hi).ge
-      · rw [if_neg hi, if_neg hi]
+      · exact (ite_eq_left hi).le.trans (ite_eq_left hi).ge
+      · rw [ite_eq_right hi, ite_eq_right hi]
         linarith
     have hprod : ((T.image cell).card : ℝ) ≤ ∏ i, ((if i = a then (0 : ℝ) else 9 * d * ρ / s) -
         (if i = a then (0 : ℝ) else -(9 * d * ρ / s)) + 2) :=
@@ -343,14 +343,14 @@ theorem card_pair_boxes_le {V : Finset (EuclideanSpace ℝ (Fin d))} (hV : ∀ w
         (fun z hz i ↦ (key z hz i).2)
     refine hprod.trans (prod_le_of_special a _ (fun i ↦ ?_) (by positivity) ?_ fun i hi ↦ ?_)
     · by_cases hi : i = a
-      · rw [if_pos hi, if_pos hi]
+      · rw [ite_eq_left hi, ite_eq_left hi]
         norm_num
-      · rw [if_neg hi, if_neg hi]
+      · rw [ite_eq_right hi, ite_eq_right hi]
         linarith
-    · rw [if_pos rfl, if_pos rfl]
+    · rw [ite_eq_left rfl, ite_eq_left rfl]
       have g1 : (0 : ℝ) ≤ 18 * d * (d + 1) := by positivity
       linarith
-    · rw [if_neg hi, if_neg hi]
+    · rw [ite_eq_right hi, ite_eq_right hi]
       linarith
   -- the pairs that belong to one cell
   have hfib : ∀ c ∈ T.image cell, ((T.filter fun t ↦ cell t = c).card : ℝ) ≤

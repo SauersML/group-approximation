@@ -173,8 +173,9 @@ theorem exists_type {T Φ : ℝ} (hT : 0 < T) : ∃ u : ℕ, Φ ≤ 2 ^ (u + 1) 
   rcases Nat.eq_zero_or_pos (Nat.find h1) with h2 | h2
   · exact Or.inl h2
   · right
-    have h3 := not_le.1 (Nat.find_min h1 (Nat.sub_lt h2 one_pos))
-    rw [Nat.sub_add_cancel h2] at h3
+    have h3 : 2 ^ (Nat.find h1 - 1 + 1) * T < Φ := not_le.1 (Nat.find_min h1 (Nat.sub_lt h2 one_pos))
+    have h4 : Nat.find h1 - 1 + 1 = Nat.find h1 := Nat.succ_pred_eq_of_pos h2
+    rw [h4] at h3
     exact h3.le
 
 end LightRoadNetworks

@@ -102,22 +102,22 @@ theorem card_directions_le (S : Finset (EuclideanSpace ℝ (Fin d))) (hS : ∀ w
       if i = o then 0 else ψ / (φ / (10 * d ^ 2)) := by
     intro i
     by_cases hi : i = o
-    · exact (if_pos hi).le.trans (if_pos hi).ge
-    · rw [if_neg hi, if_neg hi]
+    · exact (ite_eq_left hi).le.trans (ite_eq_left hi).ge
+    · rw [ite_eq_right hi, ite_eq_right hi]
       linarith
   have hlo : ∀ w ∈ S, ∀ i, (if i = o then (0 : ℝ) else -(ψ / (φ / (10 * d ^ 2)))) ≤
       if i = o then 0 else (w i - v i) / (φ / (10 * d ^ 2)) := by
     intro w hw i
     by_cases hi : i = o
-    · exact (if_pos hi).le.trans (if_pos hi).ge
-    · rw [if_neg hi, if_neg hi, ← neg_div]
+    · exact (ite_eq_left hi).le.trans (ite_eq_left hi).ge
+    · rw [ite_eq_right hi, ite_eq_right hi, ← neg_div]
       exact div_le_div_of_nonneg_right (abs_le.1 (hv w hw i)).1 hρ.le
   have hhi : ∀ w ∈ S, ∀ i, (if i = o then (0 : ℝ) else (w i - v i) / (φ / (10 * d ^ 2))) ≤
       if i = o then 0 else ψ / (φ / (10 * d ^ 2)) := by
     intro w hw i
     by_cases hi : i = o
-    · exact (if_pos hi).le.trans (if_pos hi).ge
-    · rw [if_neg hi, if_neg hi]
+    · exact (ite_eq_left hi).le.trans (ite_eq_left hi).ge
+    · rw [ite_eq_right hi, ite_eq_right hi]
       exact div_le_div_of_nonneg_right (abs_le.1 (hv w hw i)).2 hρ.le
   have hinj : ∀ w ∈ S, ∀ u ∈ S, (∀ i, ⌊if i = o then (0 : ℝ) else (w i - v i) / (φ / (10 * d ^ 2))⌋ =
       ⌊if i = o then (0 : ℝ) else (u i - v i) / (φ / (10 * d ^ 2))⌋) → w = u := by
@@ -126,7 +126,7 @@ theorem card_directions_le (S : Finset (EuclideanSpace ℝ (Fin d))) (hS : ∀ w
     have h2 : ∀ i, i ≠ o → |w i - u i| ≤ φ / (10 * d ^ 2) := by
       intro i hi
       have h3 := hwu i
-      rw [if_neg hi, if_neg hi] at h3
+      rw [ite_eq_right hi, ite_eq_right hi] at h3
       have h4 := Int.abs_sub_lt_one_of_floor_eq_floor h3
       have h5 : (w i - v i) / (φ / (10 * d ^ 2)) - (u i - v i) / (φ / (10 * d ^ 2)) =
           (w i - u i) / (φ / (10 * d ^ 2)) := by
@@ -152,13 +152,13 @@ theorem card_directions_le (S : Finset (EuclideanSpace ℝ (Fin d))) (hS : ∀ w
   rw [h2]
   refine prod_le_of_special o _ (fun i ↦ ?_) (by norm_num) ?_ fun i hi ↦ ?_
   · by_cases hi : i = o
-    · rw [if_pos hi, if_pos hi]
+    · rw [ite_eq_left hi, ite_eq_left hi]
       norm_num
-    · rw [if_neg hi, if_neg hi]
+    · rw [ite_eq_right hi, ite_eq_right hi]
       linarith
-  · rw [if_pos rfl, if_pos rfl]
+  · rw [ite_eq_left rfl, ite_eq_left rfl]
     norm_num
-  · rw [if_neg hi, if_neg hi]
+  · rw [ite_eq_right hi, ite_eq_right hi]
     linarith
 
 /-- **All directions.** -/
