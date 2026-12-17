@@ -31,6 +31,7 @@ Each page says itself whether somebody other than its author has read the proof.
 - `gem-four-gears-in-large-matrices-collapse`: open: Higman's four relations force large matrices over finite fields to be near `1` in rank. Then some group is not weakly sofic, by the route `gem-four-gears-give-a-non-weakly-sofic-group`.
 - `gem-halting-width-gap`: open: from every program compute a puzzle that is cheap in all finite worlds if the program never stops. Implies this page by the route `gem-all-imitation-from-halting-gap`.
 - `gem-burnside-for-rank-models-over-finite-fields`: open: no infinite finitely generated group of some exponent has rank models over finite fields. Then some group is not weakly sofic, by the route `gem-non-weakly-sofic-from-rank-burnside`.
+- `gem-weak-glue-along-finite-matching-chains`: glueing along a finite subgroup works if that subgroup leaves the sofic radicals of both pieces in the same steps.
 - `gem-weakly-sofic-amalgams-over-finite-groups`: open: is the free product of two weakly sofic groups with a common finite subgroup weakly sofic? If not, we are done.
 - `gem-uniform-simplicity-does-not-stop-imitation`: a wall: a group in which every nontrivial element gives everything by eight conjugates can still be sofic. The example is not finitely generated.
 - `gem-private-conjugation-equations-say-only-width`: a wall: over any group every element is a product of at most four conjugates of any given nontrivial element and its inverse, so equations with private unknowns say nothing new.
