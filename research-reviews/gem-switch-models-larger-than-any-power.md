@@ -27,3 +27,11 @@ never happens. The group is an extension of a commutative group by a solvable on
 - A model with separation `alpha` instead of `1/2` is covered: multiply the distance by `1/(2 alpha)`.
 - `gem-centralizer-seed-forces-metric-growth` has the same inequality at one scale, with a covering number as the conclusion and a second sofic example
   with three generators. The two pages should link to each other.
+
+**Added later: the two parts that were new after the first reading.** Both are correct.
+- *The test group.* `T_U = {u}` and `T_V = {u^2}`, so `K = 2`. The powers of `x` lie in different cosets of the centralizer of `u`, as checked in the review of
+  `gem-centralizer-seed-forces-metric-growth`.
+- *How sharp is it?* If all errors on `F` are `0`, then `A(0)` and `B(0)` have equally many elements while two disjoint translates of `B(0)` lie in `A(0)`, a contradiction. So
+  `N >= 1/eps`. In the example modulo `2l`, `g u^2` and `u g` differ exactly at `2l - 2` and `2l - 1`. At an even place `x^k u` and `u x^k` give `p + 1` and `p + 2k + 1`, at an
+  odd place `p + 2k + 1` and `p + 1`; these differ for `0 < |k| < l`. As the page says, this is about these relations only, not about all of `F`.
+- The last two points under Attempts, which quote other `gem-` pages, were not checked.
