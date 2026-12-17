@@ -1,0 +1,2 @@
+# aspherical-x, 2026-12-16 23:18: From a space with mirrors and a conical neighbourhood to the answer: the assembly
+GroupApproximation.Aspherical.ExchangeAnswer GroupApproximation.Aspherical.isQuotientCoveringMap_of_unroll GroupApproximation.Aspherical.IsConical.exists_loop_outside GroupApproximation.Aspherical.answerIn_of_exchange
