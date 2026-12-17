@@ -10,8 +10,9 @@ The first half of the main theorem of the paper, for the ruler `‖ ‖`.  Nothi
 
 * `flipSign_unseen_worst`: no imitation of the group whose errors are small in the operator norm sees the move `c` that flips the
   sign, although `c ≠ 1`;
-* `paperGroup_not_mf`: so the group is not MF, for the definition of the paper (`Text.MF`) and for the usual one
-  (`IsCDEOperatorMF`, by Carrión, Dadarlat and Eckhardt).
+* `paperGroup_not_mf`: so the group is not MF, for the usual definitions: `Text.MF`, where one imitation sees all elements, and
+  `IsCDEOperatorMF`, by Carrión, Dadarlat and Eckhardt.  The demand of the paper is weaker: each element is seen by some
+  imitation.  That the group fails it too follows at once from `flipSign_unseen_worst`; it is not written down in Lean yet.
 * `price_worst`: one constant and finitely many relations, for ten unitary matrices of any size in place of the ten moves.
 
 They hold for every choice of the bijection `β`, which is given by `e` (see `Words.lean`).
