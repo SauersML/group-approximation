@@ -19,11 +19,27 @@ equivalent:
 1. for every `σ`-unital `B` the natural sequence
    `0 → Ext¹(K_*(A), K_{*+1}(B)) → KK(A,B) → Hom(K_*(A), K_*(B)) → 0`
    is exact --- "`A` satisfies the UCT";
-2. `A` belongs to the bootstrap class `N`;
+2. `A` is `KK`-equivalent to an algebra in the bootstrap class `N`;
 3. **`A` is `KK`-equivalent to a commutative C⋆-algebra.**
 
-Form 3 is taken as the definition here (`SatisfiesUCT`).  Three reasons, in
-order of weight.
+The definition here (`SatisfiesUCT`) is form 3, adapted to algebras with a unit.
+In form 3 the commutative algebra need not have a unit, but every
+`SepCStarAlgebra` has one, and with a unit form 3 is too narrow: for a
+commutative `C ≠ 0` with unit, `ℤ` is a direct summand of `K₀(C)`, so the CAR
+algebra, whose `K₀` is `ℤ[1/2]`, would be left out.  The definition therefore
+asks for less:
+
+3'. **there are a commutative `C` with unit and classes `x ∈ KK(A,C)`,
+    `y ∈ KK(C,A)` with `x · y = 1`**, that is, `A` is a direct summand of `C`
+    in the sense of `KK` (`KKRetract`).
+
+For Kasparov's `KK` this is the same class.  If `A` is `KK`-equivalent to a
+commutative `C₀` without unit, then the unitization of `C₀` is `KK`-equivalent
+to `C₀ ⊕ ℂ`, so `A` is a direct summand of it.  Conversely, the sequence of
+form 1 for `A` is a direct summand of the one for `C`, hence exact.  This is an
+argument on paper; it is not proved in Lean.
+
+Three reasons for this form, in order of weight.
 
 * It is *statable*.  Form 1 quantifies over the graded group `K_*` and over
   `Ext¹`; `K₁` needs the suspension `C₀(ℝ) ⊗ A`, which this development cannot
@@ -32,7 +48,7 @@ order of weight.
 * It is the form the *closure* arguments use.  Everything one proves about the
   UCT class --- that it contains the commutative algebras, that it is closed
   under `KK`-equivalence, under homotopy equivalence, under isomorphism --- is
-  immediate from form 3 and requires an argument from form 1.
+  immediate from form 3' and requires an argument from form 1.
 * It is the form Tikuisis--White--Winter's proof consumes.  The UCT enters
   their argument through the Dadarlat--Eilers stable uniqueness theorem, whose
   hypothesis is membership in the bootstrap class.
@@ -42,17 +58,18 @@ proved here.  It is recorded as `RosenbergSchochetInput` --- with the half of
 form 1 that *is* statable, the surjectivity of the degree-zero comparison map
 `gamma` --- so that a reader can see precisely which implication is being
 taken on trust and in which direction it is used.  No theorem below consumes
-it: the definition is form 3 throughout.
+it: the definition is form 3' throughout.
 
 ## What is proved, unconditionally
 
 * commutative algebras satisfy the UCT;
-* the UCT class is closed under `KK`-equivalence, under mutually inverse
-  `⋆`-homomorphisms, and under homotopy equivalence;
+* the UCT class is closed under direct summands in `KK`, under
+  `KK`-equivalence, under mutually inverse `⋆`-homomorphisms, and under
+  homotopy equivalence;
 * `ℂ` satisfies the UCT;
-* a UCT algebra has the `K`-theory of a commutative algebra
-  (`kZero_of_satisfiesUCT`), which is the concrete `K`-theoretic shadow of
-  the definition.
+* `K₀` of a UCT algebra is a direct summand of `K₀` of a commutative algebra
+  with unit (`kZero_of_satisfiesUCT`), which is the concrete `K`-theoretic
+  shadow of the definition.
 -/
 
 namespace GroupApproximation
@@ -64,36 +81,70 @@ universe u
 
 variable (T : KasparovTheory.{u})
 
-/-! ## The bootstrap class -/
+/-! ## The UCT class -/
 
-/-- **`A` satisfies the universal coefficient theorem** when it is
-`KK`-equivalent to a commutative C⋆-algebra.
+/-- **`A` is a direct summand of `C` in the sense of `KK`**: there are classes
+from `A` to `C` and back whose product is the identity class of `A`. -/
+def KKRetract (A C : SepCStarAlgebra.{u}) : Prop :=
+  ∃ (x : T.Grp A C) (y : T.Grp C A), T.product x y = T.unit A
 
-This is Rosenberg--Schochet's characterization of the bootstrap class `N`,
-taken as the definition; see the module docstring for why.
+/-- **`A` satisfies the universal coefficient theorem** when it is a direct
+summand, in the sense of `KK`, of a commutative C⋆-algebra with unit.
 
-**At present this is narrower than the printed class.**  Every
-`SepCStarAlgebra` has a unit, and the printed commutative algebra need not have
-one.  With Kasparov's `KK`, the CAR algebra satisfies the printed condition and
-not this one.  The repaired definition is in `incoming/uct-retract`. -/
+The printed definition asks that `A` is `KK`-equivalent to a commutative
+C⋆-algebra, possibly without unit; here `A` is a direct summand of a
+commutative algebra with unit instead, and that the two agree for Kasparov's
+`KK` is an argument on paper, not proved in Lean.  See the module docstring for
+this argument, and for the reason why `KK`-equivalence to a commutative algebra
+*with* unit would be too narrow. -/
 def SatisfiesUCT (A : SepCStarAlgebra.{u}) : Prop :=
-  ∃ C : SepCStarAlgebra.{u}, C.IsCommutative ∧ T.KKEquivalent A C
+  ∃ C : SepCStarAlgebra.{u}, C.IsCommutative ∧ T.KKRetract A C
 
 variable {T}
+
+/-- `KK`-equivalent algebras are direct summands of each other. -/
+theorem KKEquivalent.kkRetract {A B : SepCStarAlgebra.{u}}
+    (h : T.KKEquivalent A B) : T.KKRetract A B := by
+  obtain ⟨x, y, hxy, _⟩ := h
+  exact ⟨x, y, hxy⟩
+
+/-- A direct summand of a direct summand is a direct summand. -/
+theorem KKRetract.trans {A B C : SepCStarAlgebra.{u}}
+    (hAB : T.KKRetract A B) (hBC : T.KKRetract B C) : T.KKRetract A C := by
+  obtain ⟨x, y, hxy⟩ := hAB
+  obtain ⟨z, w, hzw⟩ := hBC
+  refine ⟨T.product x z, T.product w y, ?_⟩
+  calc T.product (T.product x z) (T.product w y)
+      = T.product x (T.product z (T.product w y)) :=
+        T.product_assoc x z (T.product w y)
+    _ = T.product x (T.product (T.product z w) y) := by
+        rw [T.product_assoc z w y]
+    _ = T.product x (T.product (T.unit B) y) := by rw [hzw]
+    _ = T.product x y := by rw [T.unit_product y]
+    _ = T.unit A := hxy
+
+/-- An algebra that is `KK`-equivalent to a commutative C⋆-algebra with unit
+satisfies the UCT. -/
+theorem satisfiesUCT_of_kkEquivalent {A C : SepCStarAlgebra.{u}}
+    (hC : C.IsCommutative) (h : T.KKEquivalent A C) : T.SatisfiesUCT A :=
+  ⟨C, hC, KKEquivalent.kkRetract h⟩
 
 /-- **A commutative C⋆-algebra satisfies the UCT.**  It is `KK`-equivalent to
 itself. -/
 theorem satisfiesUCT_of_isCommutative {A : SepCStarAlgebra.{u}}
     (hA : A.IsCommutative) : T.SatisfiesUCT A :=
-  ⟨A, hA, kkEquivalent_refl A⟩
+  satisfiesUCT_of_kkEquivalent hA (kkEquivalent_refl A)
 
-/-- **The UCT class is closed under `KK`-equivalence.**  This is the closure
-property every application uses, and under the definition taken here it is
-exactly the transitivity of `KK`-equivalence. -/
-theorem SatisfiesUCT.of_kkEquivalent {A B : SepCStarAlgebra.{u}}
-    (hA : T.SatisfiesUCT A) (h : T.KKEquivalent A B) : T.SatisfiesUCT B := by
+/-- **The UCT class is closed under direct summands** in the sense of `KK`. -/
+theorem SatisfiesUCT.of_kkRetract {A B : SepCStarAlgebra.{u}}
+    (hA : T.SatisfiesUCT A) (h : T.KKRetract B A) : T.SatisfiesUCT B := by
   obtain ⟨C, hC, hAC⟩ := hA
-  exact ⟨C, hC, KKEquivalent.trans h.symm hAC⟩
+  exact ⟨C, hC, KKRetract.trans h hAC⟩
+
+/-- **The UCT class is closed under `KK`-equivalence.** -/
+theorem SatisfiesUCT.of_kkEquivalent {A B : SepCStarAlgebra.{u}}
+    (hA : T.SatisfiesUCT A) (h : T.KKEquivalent A B) : T.SatisfiesUCT B :=
+  hA.of_kkRetract (KKEquivalent.kkRetract h.symm)
 
 /-- The UCT class is closed under isomorphism. -/
 theorem SatisfiesUCT.of_inverse {A B : SepCStarAlgebra.{u}}
@@ -122,18 +173,21 @@ theorem complexAlgebra_satisfiesUCT {T₀ : KasparovTheory.{0}} :
 
 /-! ## The `K`-theoretic shadow -/
 
-/-- **A UCT algebra has the `K`-theory of a commutative algebra.**
+/-- **`K₀` of a UCT algebra is a direct summand of `K₀` of a commutative
+algebra with unit.**
 
 This is the only consequence of the UCT that the present development can
-compute, and it is proved rather than assumed: `KK`-equivalence transports
-`K₀` (`kZero_addEquiv_of_kkEquivalent`), so the definition of `SatisfiesUCT`
-delivers a commutative model for `K₀` on the nose. -/
+compute, and it is proved rather than assumed: the comparison map `gamma` is
+functorial, so it turns `x · y = 1` into a map `i` into `K₀(C)` with a left
+inverse `p`. -/
 theorem kZero_of_satisfiesUCT {T₀ : KasparovTheory.{0}} (hb : T₀.IsBilinear)
     {A : SepCStarAlgebra.{0}} (hA : T₀.SatisfiesUCT A) :
     ∃ C : SepCStarAlgebra.{0}, C.IsCommutative ∧
-      Nonempty (KZero T₀ A ≃+ KZero T₀ C) := by
-  obtain ⟨C, hC, hAC⟩ := hA
-  exact ⟨C, hC, kZero_addEquiv_of_kkEquivalent hb hAC⟩
+      ∃ (i : KZero T₀ A →+ KZero T₀ C) (p : KZero T₀ C →+ KZero T₀ A),
+        p.comp i = AddMonoidHom.id (KZero T₀ A) := by
+  obtain ⟨C, hC, x, y, hxy⟩ := hA
+  exact ⟨C, hC, gamma hb x, gamma hb y, by
+    rw [← gamma_product hb x y, hxy, gamma_unit hb A]⟩
 
 /-! ## The Rosenberg--Schochet theorem, as a typed input -/
 
@@ -159,8 +213,8 @@ def UCTComparisonSurjective (T₀ : KasparovTheory.{0}) (hb : T₀.IsBilinear)
 Duke Math. J. 55 (1987), Theorem 1.17 and Proposition 5.3: an algebra in the
 bootstrap class satisfies the universal coefficient sequence, and conversely.
 Only the direction used is asserted, and only in the degree that can be
-stated: a UCT algebra --- in the sense of `SatisfiesUCT`, i.e.
-`KK`-equivalent to a commutative one --- has surjective comparison map.
+stated: a UCT algebra --- in the sense of `SatisfiesUCT` --- has surjective
+comparison map.
 
 **What is dropped, and it is deliberate.**  The sequence also asserts that the
 kernel of the comparison map is `Ext¹(K_*(A), K_{*+1}(B))`, and it asserts
@@ -169,7 +223,7 @@ this input is *weaker* than the theorem it names, which is the safe direction:
 a theorem proved from it is proved from less than Rosenberg--Schochet.
 
 **No inhabitant is constructed here, and nothing in this development consumes
-this input** --- `SatisfiesUCT` is defined by `KK`-equivalence throughout, and
+this input** --- `SatisfiesUCT` is defined inside `KK` throughout, and
 the Tikuisis--White--Winter assembly consumes that definition, not this
 sequence.  It is stated so that the reader can see what "the UCT" means in the
 literature the manuscript cites, and check that the definition used here is

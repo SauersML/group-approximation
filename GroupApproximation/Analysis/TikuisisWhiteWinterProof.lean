@@ -19,9 +19,9 @@ no honest definition can be given here."
 
 That is what this file changes.  With `Analysis.KKTheoryKasparov` and
 `Analysis.UniversalCoefficientTheorem` in place the UCT is a **definition** ---
-`KK`-equivalence to a commutative C⋆-algebra, Rosenberg--Schochet's
-characterization of the bootstrap class --- and the theorem can be stated with
-it.  Three things follow, and they are what this file contains.
+Rosenberg--Schochet's characterization of the bootstrap class, adapted to
+algebras with a unit --- and the theorem can be stated with it.
+Three things follow, and they are what this file contains.
 
 1. `TikuisisWhiteWinterTheorem` --- the theorem, stated at the defined UCT and
    at bundled separable algebras, so that separability is carried by the
@@ -225,7 +225,7 @@ without reading the file:
 
 | input | owner | where |
 |---|---|---|
-| `CoronaEmbeddingInput`, **or** `NuclearAmenableTraceInput` + `TikuisisWhiteWinterCoreInput` | Tikuisis--White--Winter 2017 (and Connes--Haagerup) | `Analysis.TikuisisWhiteWinterDerivation`, `Analysis.TikuisisWhiteWinterCore` |
+| `CoronaEmbeddingInput`, **or** `NuclearAmenableTraceInput` + `TikuisisWhiteWinterCoreInput` | Tikuisis--White--Winter 2017 (`NuclearAmenableTraceInput` is due to Connes and Haagerup and is proved in `NonMFNotes.Full.TWWSchafhauser.EmbeddingNuclearInput`) | `Analysis.TikuisisWhiteWinterDerivation`, `Analysis.TikuisisWhiteWinterCore` |
 | `KK.KasparovTheory` | Kasparov 1980--88 | `Analysis.KKTheoryKasparov` |
 | `KK.DadarlatEilersInput` | Dadarlat--Eilers 2002 | `Analysis.DadarlatEilers` |
 | `OrderZero.WinterZachariasInput` | Winter--Zacharias 2009 | `Analysis.KirchbergRordamOrderZeroLift` |

@@ -20,10 +20,11 @@ passages of `non_mf_groups_exist.tex`.
   `BlackadarKirchbergQuasidiagonalQuestion`.  Its restriction to the UCT
   faithful-trace class is `BlackadarKirchbergQuasidiagonalAnswerUCTFaithfulTrace T`.
 
-The UCT is read at a Kasparov theory `T` as `T.SatisfiesUCT`, i.e.
-`KK`-equivalence to a commutative separable algebra (Rosenberg--Schochet), here
-with a unit.  At present `TikuisisWhiteWinterStatement` therefore covers less
-than the printed theorem; see the docstring of `KasparovTheory.SatisfiesUCT`.
+The UCT is read at a Kasparov theory `T` as `T.SatisfiesUCT`: the algebra is a
+direct summand, in the sense of `T`, of a commutative separable algebra with
+unit.  For Kasparov's `KK` this agrees with Rosenberg--Schochet's
+characterization, by an argument on paper that is not proved in Lean; see
+`Analysis.UniversalCoefficientTheorem`.
 The file `Endpoints` in this folder is a draft of the endpoints at the concrete
 Kasparov theory `kasparovKK`; it needs two theorems that are not in the library
 yet.  Nothing here is a hypothesis of any theorem: these are definitions only.

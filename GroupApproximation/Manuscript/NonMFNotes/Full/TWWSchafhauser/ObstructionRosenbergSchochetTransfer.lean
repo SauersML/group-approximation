@@ -2,7 +2,7 @@ import GroupApproximation.Manuscript.NonMFNotes.Full.TWWSchafhauser.ObstructionE
 import GroupApproximation.Analysis.UniversalCoefficientTheorem
 
 /-!
-# Transfer of "the boundary maps detect zero" along `KK`-equivalence
+# Transfer of "the boundary maps detect zero" to direct summands in `KK`
 
 Lane `TWWSch3d3c`, work order `WO-TWWSchafhauser-3d3-3` (Rosenberg–Schochet injectivity half).
 Manuscript: `non_mf_group_notes.tex`, `thm:fixed-radical-membership` (l.1376--1378), through
@@ -12,14 +12,15 @@ Rosenberg and Schochet prove injectivity of `Ext(S, J) → Hom(K_*S, K_{*+1}J)` 
 (J. Rosenberg, C. Schochet, Duke Math. J. 55 (1987), §§1--4; B. Blackadar, *K-theory for
 operator algebras*, 23.1). First they treat commutative `C`. Then they move the statement
 along a `KK`-equivalence `S ∼ C`, because `Ext(-, J) = KK¹(-, J)` is a module over the Kasparov
-product (Blackadar 18.5, 18.7.1). This file does the second step as pure algebra.
+product (Blackadar 18.5, 18.7.1). This file does the second step as pure algebra; it only needs
+that `S` is a direct summand of `C` in the sense of `KK`.
 
 * `ExtKKAction T P J`: a contravariant action of the Kasparov theory `T` on `Ext(-, J)`,
   restricted to objects in a class `P` (for instance, nuclear algebras), unital and compatible
   with the product;
 * `ExtKKAction.PreservesNull Φ Null`: the action preserves a "boundary maps vanish" predicate;
-* `ExtKKAction.detectsZero_of_kkEquivalent`: if `A ∼ C` in `T` and `Null` detects zero on
-  `Ext(C, J)`, it detects zero on `Ext(A, J)`;
+* `ExtKKAction.detectsZero_of_kkRetract`: if `A` is a direct summand of `C` in `T` and `Null`
+  detects zero on `Ext(C, J)`, it detects zero on `Ext(A, J)`;
 * `ExtKKAction.detectsZero_of_satisfiesUCT`: the same for an algebra satisfying the UCT, given
   the commutative case;
 * `ExtKKAction.preservesNull_of_boundaries`: two boundary maps that are natural for the action
@@ -65,13 +66,13 @@ def ExtGroup.DetectsZero (Null : ∀ A : SepCStarAlgebra.{0}, ExtGroup A J → P
     (A : SepCStarAlgebra.{0}) : Prop :=
   ∀ ξ : ExtGroup A J, Null A ξ → ξ = 0
 
-/-- **Transfer along a `KK`-equivalence.** If `A ∼ C` in `T` and `Null` detects zero on
-`Ext(C, J)`, then it detects zero on `Ext(A, J)`. -/
-theorem ExtKKAction.detectsZero_of_kkEquivalent (Φ : ExtKKAction T P J)
+/-- **Transfer to a direct summand.** If `A` is a direct summand of `C` in `T` and `Null` detects
+zero on `Ext(C, J)`, then it detects zero on `Ext(A, J)`. -/
+theorem ExtKKAction.detectsZero_of_kkRetract (Φ : ExtKKAction T P J)
     {Null : ∀ A : SepCStarAlgebra.{0}, ExtGroup A J → Prop} (hnull : Φ.PreservesNull Null)
-    {A C : SepCStarAlgebra.{0}} (hA : P A) (hC : P C) (hAC : T.KKEquivalent A C)
+    {A C : SepCStarAlgebra.{0}} (hA : P A) (hC : P C) (hAC : T.KKRetract A C)
     (hdet : ExtGroup.DetectsZero Null C) : ExtGroup.DetectsZero Null A := by
-  obtain ⟨x, y, hxy, _⟩ := hAC
+  obtain ⟨x, y, hxy⟩ := hAC
   intro ξ hξ
   have hη : Φ.act hC hA y ξ = 0 := hdet (Φ.act hC hA y ξ) (hnull C A hC hA y ξ hξ)
   calc ξ = Φ.act hA hA (T.unit A) ξ := (Φ.act_unit hA ξ).symm
@@ -88,7 +89,7 @@ theorem ExtKKAction.detectsZero_of_satisfiesUCT (Φ : ExtKKAction T P J)
     ExtGroup.DetectsZero Null S := by
   obtain ⟨C, hCcomm, hSC⟩ := hUCT
   obtain ⟨hC, hdet⟩ := hcomm C hCcomm
-  exact Φ.detectsZero_of_kkEquivalent hnull hS hC hSC hdet
+  exact Φ.detectsZero_of_kkRetract hnull hS hC hSC hdet
 
 /-- **Boundary maps natural for the action preserve vanishing.** If `β₀, β₁` intertwine the
 action with additive maps `ω₀, ω₁` on their targets, then "`β₀ ξ = 0` and `β₁ ξ = 0`" is

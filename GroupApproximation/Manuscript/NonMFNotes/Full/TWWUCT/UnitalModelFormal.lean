@@ -93,14 +93,14 @@ theorem kkEquivalent [∀ A B, AddCommGroup (S.Hom A B)] {A B : KK.SepCStarAlgeb
 
 include Φ in
 /-- **A unital algebra `KKn`-equivalent to the unital model of a commutative algebra satisfies
-the UCT**, given a comparison `Φ` (in the form `KasparovTheory.SatisfiesUCT`: `KK`-equivalence
-to a separable commutative C⋆-algebra).  `non_mf_group_notes.tex`, `thm:fixed-radical-membership`
+the UCT** (`KasparovTheory.SatisfiesUCT`), given a comparison `Φ`.  `non_mf_group_notes.tex`, `thm:fixed-radical-membership`
 (UCT input). -/
 theorem satisfiesUCT [∀ A B, AddCommGroup (S.Hom A B)] {A : KK.SepCStarAlgebra.{0}}
     {C : SepNUCStarAlgebra} (hC : C.IsCommutative)
     (h : F.KKnEquivalent (SepNUCStarAlgebra.of A) (SepNUCStarAlgebra.of (unitalModel C))) :
     S.toKasparovTheory.SatisfiesUCT A :=
-  ⟨unitalModel C, unitalModel_isCommutative hC, Φ.kkEquivalent h⟩
+  KK.KasparovTheory.satisfiesUCT_of_kkEquivalent (unitalModel_isCommutative hC)
+    (Φ.kkEquivalent h)
 
 end UnitalComparison
 

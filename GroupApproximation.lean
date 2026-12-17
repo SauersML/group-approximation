@@ -6715,6 +6715,8 @@ import GroupApproximation.Manuscript.NonMFNotes.Full.RCFDecision.Encoding.Primre
 import GroupApproximation.Manuscript.NonMFNotes.Full.Kharlampovich.Solvable.Swap
 import GroupApproximation.Manuscript.NonMFNotes.Full.TWWUCT.BootstrapTwoOfThreeFormal
 import GroupApproximation.Manuscript.NonMF.Full.GL03BPinchOrder.Theta
+import GroupApproximation.Manuscript.NonMF.RelatedTWW.Definitions
+import GroupApproximation.Manuscript.NonMF.RelatedTWW.KasparovDegenerate
 import GroupApproximation.Manuscript.NonMF.TWWLanes.AmenableUltraHom.QuotientHom
 import GroupApproximation.Manuscript.NonMF.TWWLanes.CommutativeAverage.Rational
 import GroupApproximation.Manuscript.NonMF.TWWLanes.ConnesTrick.Diagonalize

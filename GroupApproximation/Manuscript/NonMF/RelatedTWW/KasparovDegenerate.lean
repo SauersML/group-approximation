@@ -82,8 +82,8 @@ theorem trivialKasparovTheory_kkEquivalent (A B : KK.SepCStarAlgebra.{u}) :
 `KK`-equivalent to the commutative algebra `ℂ`. -/
 theorem satisfiesUCT_trivialKasparovTheory (S : KK.SepCStarAlgebra.{0}) :
     KK.KasparovTheory.SatisfiesUCT trivialKasparovTheory.{0} S :=
-  ⟨KK.complexAlgebra, KK.complexAlgebra_isCommutative,
-    trivialKasparovTheory_kkEquivalent S KK.complexAlgebra⟩
+  KK.KasparovTheory.satisfiesUCT_of_kkEquivalent KK.complexAlgebra_isCommutative
+    (trivialKasparovTheory_kkEquivalent S KK.complexAlgebra)
 
 /-! ## The gap at the degenerate model -/
 

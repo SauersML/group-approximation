@@ -37,12 +37,12 @@ This module fixes the vocabulary of the sentence.
   every isometry in every matrix amplification is a unitary.
 * `BlackadarKirchbergQuasidiagonalQuestion` is the printed question.
 * `TikuisisWhiteWinterStatement T` is the recalled theorem of L279--281, with the
-  UCT read as `T.SatisfiesUCT`: `KK`-equivalence to a commutative separable
-  C⋆-algebra in the Kasparov theory `T`. That is Rosenberg--Schochet's
-  characterization of the bootstrap class, except that here the commutative
-  algebra has a unit. So at present the statement covers less than the printed
-  theorem: with Kasparov's `KK` it says nothing about the CAR algebra. The
-  repaired definition is in `incoming/uct-retract`. It is equivalent to the corpus's
+  UCT read as `T.SatisfiesUCT`: in the Kasparov theory `T` the algebra is a
+  direct summand of a commutative separable C⋆-algebra with unit. Once `T` is
+  Kasparov's `KK`, this agrees with Rosenberg--Schochet's characterization of the
+  UCT class, `KK`-equivalence to a commutative C⋆-algebra with or without
+  unit, by an argument on paper that is not proved in Lean (see
+  `Analysis.UniversalCoefficientTheorem`). It is equivalent to the corpus's
   `QuasidiagonalMF.TikuisisWhiteWinterTheorem T` (`tikuisisWhiteWinterStatement_iff`).
 * `BlackadarKirchbergQuasidiagonalAnswerUCTFaithfulTrace T` is the question
   restricted to UCT algebras with a faithful tracial state. That restriction is
@@ -136,9 +136,8 @@ def BlackadarKirchbergQuasidiagonalAnswerUCTFaithfulTrace
 tracial state on a separable nuclear C⋆-algebra satisfying the UCT is
 quasidiagonal.
 
-Separability is carried by `KK.SepCStarAlgebra`. The UCT is `T.SatisfiesUCT`,
-`KK`-equivalence to a commutative algebra in the Kasparov theory `T`; see the
-module docstring. Quasidiagonality of the trace is the corpus's
+Separability is carried by `KK.SepCStarAlgebra`. The UCT is `T.SatisfiesUCT`
+in the Kasparov theory `T`; see the module docstring. Quasidiagonality of the trace is the corpus's
 `Quasidiagonal.IsQuasidiagonalTrace`: unital completely positive, asymptotically
 multiplicative matrix models whose normalized traces converge to `τ`.
 
