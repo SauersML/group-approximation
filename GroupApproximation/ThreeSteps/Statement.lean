@@ -30,6 +30,13 @@ def Reaches (n k : ℕ) (P : Subsemigroup (FreeGroup (Fin n))) : Prop :=
   ∀ g : FreeGroup (Fin n), ∃ f : Fin k → FreeGroup (Fin n),
     (∀ i, f i ∈ P ∨ f i = 1) ∧ alternatingProduct f = g
 
+/-- The property of the question for any group `G`, with exactly `k` factors: there is a finitely
+generated submonoid `P` of `G`, not the whole group, such that every element of `G` is a product
+`f_1 f_2⁻¹ f_3 ⋯` of `k` factors from `P`. -/
+def HasProperty (G : Type*) [Group G] (k : ℕ) : Prop :=
+  ∃ P : Submonoid G, P.FG ∧ P ≠ ⊤ ∧
+    ∀ g : G, ∃ f : Fin k → G, (∀ i, f i ∈ P) ∧ alternatingProduct f = g
+
 /-- Question 2.2.45 for the free group of rank `n`. -/
 def Question (n : ℕ) : Prop :=
   ∃ k : ℕ, 2 < k ∧ ∃ P : Subsemigroup (FreeGroup (Fin n)),

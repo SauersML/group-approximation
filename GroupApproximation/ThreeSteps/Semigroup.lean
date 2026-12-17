@@ -65,12 +65,6 @@ theorem good_mul {b : α} {g h : FreeGroup α} (hg : Good b g) (hh : Good b h) :
 theorem not_good_inv {b : α} {g : FreeGroup α} (hg : Good b g) : ¬Good b g⁻¹ :=
   fun h ↦ not_begins_both h.1 hg.2
 
-theorem not_good_one (b : α) : ¬Good b (1 : FreeGroup α) := by
-  intro h
-  have k := h.1
-  rw [toWord_one] at k
-  exact k
-
 /-! ## Long good elements are products of shorter ones -/
 
 theorem exists_five {β : Type*} {L : List β} (h : 5 ≤ L.length) :
@@ -243,23 +237,7 @@ theorem short_finite [Finite α] (b : α) : (short b).Finite :=
   ((List.finite_length_le (α × Bool) 4).preimage toWord_injective.injOn).subset
     fun _ hg ↦ (mem_short.mp hg).2
 
-/-- The semigroup of all good elements.  It does not contain `1`. -/
-def goodSemigroup (b : α) : Subsemigroup (FreeGroup α) where
-  carrier := {g | Good b g}
-  mul_mem' := fun hg hh ↦ good_mul hg hh
-
-theorem mem_goodSemigroup {b : α} {g : FreeGroup α} : g ∈ goodSemigroup b ↔ Good b g := Iff.rfl
-
-theorem closure_short {a b : α} (hab : a ≠ b) :
-    Subsemigroup.closure (short b) = goodSemigroup b := by
-  apply le_antisymm
-  · exact Subsemigroup.closure_le.mpr fun g hg ↦ mem_goodSemigroup.mpr (mem_short.mp hg).1
-  · intro g hg
-    exact good_mem (H := Subsemigroup.closure (short b)) hab
-      (fun k h1 h2 ↦ Subsemigroup.subset_closure (mem_short.mpr ⟨h1, h2⟩)) _ g
-      (mem_goodSemigroup.mp hg) le_rfl
-
-/-- The same semigroup together with `1`. -/
+/-- The semigroup of all good elements together with `1`. -/
 def goodMonoid (b : α) : Submonoid (FreeGroup α) where
   carrier := {g | g = 1 ∨ Good b g}
   one_mem' := Or.inl rfl
@@ -358,19 +336,5 @@ theorem exists_pointed (α : Type*) [Finite α] [Nontrivial α] :
     exact closure_insert_one hab
   · obtain ⟨p, q, r, hp, hq, hr, e⟩ := exists_three hab g
     exact ⟨p, hP hp, q, hP hq, r, hP hr, e⟩
-
-/-- The same without `1`: a finitely generated semigroup `P` that does not contain `1`, such that
-every element is `p q⁻¹ r` with `p`, `q`, `r` in `P`. -/
-theorem exists_subsemigroup (α : Type*) [Finite α] [Nontrivial α] :
-    ∃ P : Subsemigroup (FreeGroup α),
-      (∃ S : Set (FreeGroup α), S.Finite ∧ Subsemigroup.closure S = P) ∧ (1 : FreeGroup α) ∉ P ∧
-      ∀ g, ∃ p ∈ P, ∃ q ∈ P, ∃ r ∈ P, g = p * q⁻¹ * r := by
-  classical
-  obtain ⟨a, b, hab⟩ := exists_pair_ne α
-  refine ⟨goodSemigroup b, ⟨short b, short_finite b, closure_short hab⟩,
-    fun h ↦ not_good_one b (mem_goodSemigroup.mp h), fun g ↦ ?_⟩
-  obtain ⟨p, q, r, hp, hq, hr, e⟩ := exists_three hab g
-  exact ⟨p, mem_goodSemigroup.mpr hp, q, mem_goodSemigroup.mpr hq, r,
-    mem_goodSemigroup.mpr hr, e⟩
 
 end GroupApproximation.ThreeSteps

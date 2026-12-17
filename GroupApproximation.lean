@@ -6462,6 +6462,7 @@ import GroupApproximation.RayGraphs.Wind
 import GroupApproximation.ThirdParty.HamSandwich.SphereOddDegree.AlgebraicTopology.CoveringTransferSES
 import GroupApproximation.ThirdParty.HamSandwich.SphereOddDegree.RPnCupProductGenerator
 import GroupApproximation.ThreeSteps.Answer
+import GroupApproximation.ThreeSteps.Quotient
 import GroupApproximation.ThreeSteps.Semigroup
 import GroupApproximation.ThreeSteps.Statement
 import GroupApproximation.ThreeSteps.Words
