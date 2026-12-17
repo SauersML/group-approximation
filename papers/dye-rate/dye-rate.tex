@@ -1,8 +1,9 @@
 \documentclass[11pt]{article}
-\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage[a4paper,hmargin=21mm,vmargin=19mm]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
+\usepackage{microtype}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{enumitem}
 \usepackage{tikz}
@@ -27,13 +28,12 @@
 
 \begin{abstract}\noindent
 Any two ergodic measure preserving transformations have the same orbits, after an isomorphism of the spaces (Dye). How far do points have to be moved along the orbits? Let $\ph$ be concave with $\ph(t)/t\to0$, and ask that $\ph$ of the distance is
-integrable in both directions. We show that a transformation $T$ can be matched in this way with one odometer if and only if it can be matched with all of them, and if and only if most long names of $T$ can be cut and rearranged, at a small price, into one
-common word. Any two transformations with this property can be matched with each other. Two questions from the literature can then be answered by looking at names. A Bernoulli shift has the property exactly if $\liminf\ph(t)/\log t=0$; together with a
-theorem of Kerr and Li, entropy is an invariant exactly if $\log t=O(\ph(t))$. And for every unbounded $\ph$ there is a $T$ of entropy $0$ without the property. So no rate is good enough for all pairs, for $\Z$ and for every infinite, finitely generated
-amenable group.
+integrable in both directions. We show that a transformation can be matched in this way with one odometer if and only if it can be matched with all of them, and if and only if most of its long names can be cut and rearranged, at a small price, into one common
+word. Any two such transformations can be matched with each other. The least price of matching two given transformations is always zero or infinite. But cheap steps do not add up: for unbounded $\ph$ there are $T$ and $Q$ such that $T$ can be matched with $Q$, $Q$ with
+every odometer, and $T$ with none. So $L^p$ orbit equivalence is not transitive for $0<p<1$. Together with a theorem of Kerr and Li, entropy is an invariant exactly if $\log t=O(\ph(t))$. No unbounded $\ph$ serves all pairs; the core of this is an example of Vershik from 1970.
 \end{abstract}
 
-\noindent\textbf{Note.} This text and its proofs were found, written and read by AI agents. No human expert has reviewed them. Nothing in them has been checked in Lean.
+\noindent\textbf{Note.} This text and its proofs were found, written and read by AI agents. No human expert has reviewed them. The proofs in this text have not been checked in Lean. Only one consequence is proved there, in another way: no nondecreasing unbounded $\ph$ serves all pairs of transformations (in the repository of \cite{SML}).
 
 \section{Introduction}
 
@@ -58,10 +58,10 @@ $c(x)\,c(Tx)\cdots c(T^{n-1}x)$.
 $T$ is \emph{$\ph$-loosely Kronecker} if for every finite partition $c$ and every $\eps>0$ there are infinitely many $n$ with \emph{one} word $w$ of length $n$ such that $d_\ph(c_n(x),w)<\eps$ for all $x$ outside a set of measure at most $\eps$.
 \end{definition}
 
-An \emph{odometer} is the translation by $1$ on the inverse limit of the groups $\Z/u_k$, where $u_1\mid u_2\mid\cdots$ and $u_k\to\infty$.
+An \emph{odometer} is the translation by $1$ on the inverse limit of the groups $\Z/u_k$, where $u_1\mid u_2\mid\cdots$ and $u_k\to\infty$. The $u_k$ are its \emph{sizes}.
 
 \begin{figure}[ht]\centering
-\begin{tikzpicture}[x=1.12cm,y=1cm]
+\begin{tikzpicture}[x=1.12cm,y=0.85cm]
 \foreach \xa/\xb/\xp/\xq/\col in {0/2/1.5/3.5/blue,2/5/4.5/7.5/red,5/6.5/0/1.5/orange,6.5/9/7.5/10/green!60!black,9/10/3.5/4.5/gray}
  {\fill[\col!12] (\xa,2.4)--(\xb,2.4)--(\xq,1.55)--(\xp,1.55)--cycle;}
 \foreach \xa/\xb/\xp/\xq/\col in {0/1.5/6/7.5/red,1.5/4/7.5/10/green!60!black,4/5.5/0/1.5/orange,5.5/7.5/1.5/3.5/blue,7.5/8.5/3.5/4.5/gray,8.5/10/4.5/6/red}
@@ -79,7 +79,7 @@ An \emph{odometer} is the translation by $1$ on the inverse limit of the groups 
 \caption{Two names and their common word. Each cut costs $1+\ph(\text{jump})$.}
 \end{figure}
 
-\begin{theorem}\label{thm:main}
+\begin{theorem}[Criterion]\label{thm:main}
 Let $\ph\in\Phi$. For an ergodic transformation $T$ the following are equivalent:
 \begin{enumerate}[label=(\arabic*),nosep]
 \item $T$ is \phOE{} to some odometer;
@@ -89,12 +89,27 @@ Let $\ph\in\Phi$. For an ergodic transformation $T$ the following are equivalent
 Any two transformations with these properties are \phOE{} to each other.
 \end{theorem}
 
-The same $\ph$ stands on both sides. By Proposition~\ref{prop:toword} below, ``infinitely many $n$'' in the definition can be replaced by ``all large $n$''. The last sentence of the theorem does not follow from (1), since one cannot expect that the
-relation ``\phOE'' is transitive \cite[Remark~2.6]{CJLT}.
+By Proposition~\ref{prop:toword} below, ``infinitely many $n$'' in the definition can be replaced by ``all large $n$''.
 
 The theorem contains Dye's theorem, which is not used in its proof: \emph{if $\ph(t)=\min(t,1)$, every ergodic $T$ satisfies \textup{(3)}.} Let $a\ge1$. There is a set $Z$ of positive measure with $T^aZ=Z$ on which $T^a$ is ergodic, and almost every $x$ has an
 $s(x)<a$ with $T^{s(x)}x\in Z$. Cut the name of $x$, from the place $s(x)$ on, into words of length $a$. By the ergodic theorem for $T^a$ on $Z$ their frequencies do not depend on $x$ in the limit. So for large $n$ the names of most points can be rearranged into
 one of them by a permutation of these words, up to few wrong letters, and this costs about $4/a$.
+
+If $S$ and $T$ have the same orbits, let $\cost_\ph(S,T)$ be the integral of $1+\ph(|\alpha|)+\ph(|\beta|)$ over the set of all $x$ with $Sx\ne Tx$. The \emph{price} of two transformations is the infimum of this number over all orbit equivalences between them.
+
+\begin{theorem}[Zero or infinite]\label{thm:zero}
+Let $\ph\in\Phi$. The price of any two ergodic transformations is $0$ or $\infty$. More exactly: if $S$ and $T$ have the same orbits and $\ph(|\alpha|)$ and $\ph(|\beta|)$ are integrable, then for every $\eps>0$ there is an isomorphism $f$ of $X$ that maps each orbit
+onto itself, such that $\cost_\ph(f^{-1}Sf,T)<\eps$.
+\end{theorem}
+
+So whoever can pay at all pays next to nothing. But cheap steps do not add up:
+
+\begin{theorem}[Cheap steps do not add up]\label{thm:trans}
+Let $\ph\in\Phi$ be unbounded. There are ergodic transformations $T$ and $Q$ of entropy $0$ such that $T$ and $Q$ are \phOE, $Q$ is \phOE{} to every odometer, and $T$ is \phOE{} to no odometer.
+\end{theorem}
+
+So ``\phOE'' is an equivalence relation for no unbounded $\ph\in\Phi$; for example $L^p$ orbit equivalence is not transitive for $0<p<1$. The last sentence of Theorem~\ref{thm:main} does not follow from~(1) by transitivity. And for such $\ph$ no function on pairs of
+transformations that is finite exactly on the \phOE{} pairs satisfies the triangle inequality, not even up to a constant factor.
 
 \begin{theorem}[Entropy]\label{thm:entropy}
 For $\ph\in\Phi$ the following are equivalent:
@@ -106,29 +121,37 @@ For $\ph\in\Phi$ the following are equivalent:
 If this fails, any two transformations from the following list are \phOE: all Bernoulli shifts, of finite or infinite entropy, all odometers, and all transformations of rank one.
 \end{theorem}
 
-For groups the definitions are the same. Let $T$ and $S$ be free ergodic actions of finitely generated groups $\Gamma$ and $\Lambda$ with the same orbits, $T_gx=S_{\alpha(g,x)}x$ and $S_hx=T_{\beta(h,x)}x$. We ask that $\ph(|\alpha(g,\cdot)|)$ and
-$\ph(|\beta(h,\cdot)|)$ are integrable for all generators $g$ and $h$, where $|\cdot|$ is the word length. Any two free ergodic actions of infinite amenable groups are orbit equivalent, by Ornstein and Weiss \cite{OW}.
+There is no classification either. The proof of this takes several pages and is not given here.
 
-\begin{theorem}[No common rate]\label{thm:norate}
-Let $\ph(t)\to\infty$ for $t\to\infty$.
-\begin{enumerate}[label=(\alph*),nosep]
-\item There is an ergodic transformation of entropy $0$ that is not \phOE{} to any odometer.
-\item Let $G$ be an infinite, finitely generated, amenable group and $S$ a free ergodic action of a finitely generated group. There is a free ergodic action of $G$ that is not \phOE{} to $S$.
-\end{enumerate}
+\begin{theorem}[No classification \cite{SML}]\label{thm:class}
+Let $\ph$ be nondecreasing and unbounded. To each graph on the natural numbers one can assign, in a Borel way, an ergodic transformation of entropy $0$, such that isomorphic graphs have isomorphic transformations, and graphs that are not isomorphic have
+transformations that are not \phOE.
 \end{theorem}
 
-\paragraph{The questions.} T.~Delabie, J.~Koivisto, F.~Le Ma\^\i tre and R.~Tessera \cite[Question~1.12]{DKLT} asked whether one unbounded $\ph$ can serve all pairs of free ergodic actions of a given amenable group; for each single pair there is some
-unbounded $\ph$ \cite[Prop.~4.24]{DKLT}. C.~Correia's thesis \cite[Question~40]{CorT} calls this, for $\Z$, the question of a quantitative Dye theorem. By Theorem~\ref{thm:norate} the answer is no, for all these groups. Theorem~\ref{thm:main} says what is
-true instead. A.~Carderi, M.~Joseph, F.~Le Ma\^\i tre and R.~Tessera \cite[Question~1.5]{CJLT} asked for which unbounded, sublinear, subadditive and nondecreasing $\ph$ entropy is an invariant. Such a $\ph$ is at least half of its least concave majorant, which is in $\Phi$ up to a constant. So
-Theorem~\ref{thm:entropy} answers this: exactly if $\log t=O(\ph(t))$.
+So the set of all pairs that are \phOE{} is not Borel. And there is a family of transformations on which the relation is transitive, but countable structures cannot serve as complete invariants \cite{SML}.
+
+\paragraph{No common rate.} The core of the next statement is an example of A.~M.~Vershik of 1970 \cite{V70}; we know it from \cite[Sections~6.2 and~6.4]{Ver}. The group $\bigoplus_{i\ge0}\Z/2$ acts on its random labellings by zeros and ones, and the orbits of the subgroups
+$\bigoplus_{i<n}\Z/2$ form a sequence of finite equivalence relations that is not isomorphic to the standard one, since a binary tree has too few automorphisms to make two random labellings of its leaves alike. Slowed down, depending on $\ph$, this example too shows that no unbounded $\ph\in\Phi$ serves all pairs \cite{SML};
+a separate paper on this is \cite{Short}. Here the transformation $T$ of Theorem~\ref{thm:trans} is at hand, and we start from it. For free actions of finitely generated groups with the same orbits, $T_gx=S_{\alpha(g,x)}x$ and $S_hx=T_{\beta(h,x)}x$, we ask that $\ph(|\alpha(g,\cdot)|)$ and $\ph(|\beta(h,\cdot)|)$ are integrable for all generators $g$ and $h$, where
+$|\cdot|$ is the word length.
+
+\begin{proposition}\label{prop:norate}
+Let $G$ be an infinite, finitely generated, amenable group, $S$ a free ergodic action of a finitely generated group, and $\ph(t)\to\infty$ for $t\to\infty$. There is a free ergodic action of $G$ that is not \phOE{} to $S$.
+\end{proposition}
+
+The five theorems do not follow from Vershik's example. It shows that certain pairs cannot be matched. Theorem~\ref{thm:main} also has to construct a matching whenever there is a common word. Theorem~\ref{thm:zero} is about all pairs that can be matched.
+Theorem~\ref{thm:trans} needs a third transformation $Q$ that can be matched with both sides. The new half of Theorem~\ref{thm:entropy} is again a construction of matchings. And in Theorem~\ref{thm:class} isomorphic graphs must give isomorphic transformations, so the construction must not see the names of the vertices.
+
+\paragraph{The questions.} T.~Delabie, J.~Koivisto, F.~Le Ma\^\i tre and R.~Tessera \cite[Question~1.12]{DKLT} asked whether one unbounded $\ph$ can serve all pairs of free ergodic actions of a given amenable group; for each single pair some
+unbounded $\ph$ does \cite[Prop.~4.24]{DKLT}. C.~Correia's thesis \cite[Question~40]{CorT} calls this, for $\Z$, the question of a quantitative Dye theorem. By Proposition~\ref{prop:norate} the answer is no. For pairs of groups instead of actions this was known \cite[Cor.~1.7]{DKLT}.
+A.~Carderi, M.~Joseph, F.~Le Ma\^\i tre and R.~Tessera \cite[Remark~2.6]{CJLT} did not expect transitivity for all concave $\ph$, $L^p$ included, but had no counterexample. They asked for which unbounded, sublinear, subadditive and nondecreasing $\ph$ entropy is an
+invariant \cite[Question~1.5]{CJLT}. Such a $\ph$ is at least half of its least concave majorant, which is in $\Phi$ up to a constant. So by Theorem~\ref{thm:entropy} the answer is: exactly if $\log t=O(\ph(t))$.
 
 \paragraph{What was known.} That (a) implies (b) in Theorem~\ref{thm:entropy} is due to D.~Kerr and H.~Li \cite{KL}. In the other direction Correia \cite[Thm.~B]{Cor} found, for many odometers and each entropy, some transformation that reaches all rates
-$\log t/\log\cdots\log t$. For each $\ph\in\Phi$ any two odometers are \phOE{} by P.~Naryshkin and S.~Petrakos \cite{NP}, and any two transformations of rank one by Correia and Petrakos \cite{CP}. The shape of Theorem~\ref{thm:main} is older. If the pieces
-must keep their order, one gets the loosely Kronecker transformations of J.~Feldman, A.~Katok, D.~Ornstein, D.~Rudolph and B.~Weiss \cite{Fel,ORW}, which are those that are evenly Kakutani equivalent to an odometer. Rudolph's restricted orbit equivalence
-\cite{Rud} is a general theory for prices that satisfy the triangle inequality; $d_\ph$ does not come with one. A.~Vershik's theory of filtrations \cite{Ver} treats tiles of tiles in a similar way. The blocks in Section~\ref{sec:norate} are variants of
-Feldman's \cite{Fel}.
-
-We found no earlier answer to the two questions, and no earlier form of Theorem~\ref{thm:main}. We searched the web in December 2026; MathSciNet was not searched.
+$\log t/\log\cdots\log t$. For each $\ph\in\Phi$ any two odometers are \phOE{} by P.~Naryshkin and S.~Petrakos \cite{NP}, and any two transformations of rank one by Correia and Petrakos \cite{CP}. The shape of Theorem~\ref{thm:main} is older: if the pieces
+must keep their order, one gets the loosely Kronecker transformations of J.~Feldman, A.~Katok, D.~Ornstein, D.~Rudolph and B.~Weiss \cite{Fel,Kat,ORW}, those that are evenly Kakutani equivalent to an odometer. Rudolph's restricted orbit equivalence
+\cite{Rud}, which we know only in part, is a general theory for prices with a triangle inequality; it uses limits of conjugates as in Theorem~\ref{thm:zero}. Blocks that repeat the old ones at very different speeds, as in Section~\ref{sec:trans}, go back to
+Feldman \cite{Fel}. We searched the web in December 2026 and found no earlier form of Theorems~\ref{thm:main}, \ref{thm:zero}, \ref{thm:trans} and~\ref{thm:class} and of the new half of Theorem~\ref{thm:entropy}. MathSciNet was not searched.
 
 \section{Three facts}
 
@@ -148,7 +171,7 @@ $u-p(x)$ letters to the end. This is one cut, which costs at most $2\psi(n)/n$, 
 \end{proof}
 
 \begin{lemma}\label{lem:tiles}
-Let $R$ be ergodic, $h\ge1$, $\delta>0$, and let $E$ be a set with $\mu(E)\le\eps$. There are disjoint $R$-\emph{tiles} of length $h$, that is, sets $\{b,Rb,\dots,R^{h-1}b\}$ with \emph{base} $b$, which cover all but measure $\delta$, such that
+Let $R$ be ergodic, $h\ge1$, $\delta,\eps>0$, and let $E$ be a set with $\mu(E)\le\eps$. There are disjoint $R$-\emph{tiles} of length $h$, that is, sets $\{b,Rb,\dots,R^{h-1}b\}$ with \emph{base} $b$, which cover all but measure $\delta$, such that
 the tiles with base in $E$ have together measure at most $\eps$.
 \end{lemma}
 \begin{proof}
@@ -165,24 +188,22 @@ $[0,N)$ with the free places. Each new break involves one of them. So there are 
 
 \section{From an orbit equivalence to a common word}\label{sec:toword}
 
-\begin{proposition}\label{prop:toword}
-Let $T$ be \phOE{} to an odometer, $c$ a finite partition and $\eps>0$. Then for \emph{all} large $n$ there is a word $w$ of length $n$ such that $d_\ph(c_n(x),w)<\eps$ for all $x$ outside a set of measure $\eps$. In particular $T$ is $\ph$-loosely Kronecker.
-\end{proposition}
+\subsection{Cheap conjugates: proof of Theorem~\ref{thm:zero}}
 
-The idea: a large tile of the odometer looks almost the same everywhere. We change the order of its points, so that it follows $T$ as long as possible. The first cocycle pays for the steps of $T$ that are lost, the second one for the new steps.
+Let $S$ and $T$ have the same orbits, $Tx=S^{\alpha(x)}x$, $Sx=T^{\beta(x)}x$, and let $\ph(|\alpha|)$ and $\ph(|\beta|)$ be integrable. The idea: we divide the orbits of $S$ into long intervals and change the order of the points in each of them, so that the new order follows $T$ as
+long as possible. The first cocycle pays for the steps of $T$ that are lost, the second one for the new steps.
 
-Let $S$ be the odometer, on the space of $T$ and with the same orbits, $Tx=S^{\alpha(x)}x$, $Sx=T^{\beta(x)}x$. For $\delta>0$ let $M(\delta)$ be the supremum of $\int_E(\psi(|\alpha|)+\psi(|\beta|))\,d\mu$ over all $E$ with $\mu(E)\le\delta$. Then
-$M(\delta)\to0$ for $\delta\to0$. ``Small'' means as small as we like, if the numbers are chosen well in the order $v$, $u$, $o$, $U$, $n$. For each size $u$ of $S$ the space is divided into $S$-tiles of length $u$, on which the residue $p_u$ modulo $u$ is
-$0,1,\dots,u-1$. We call this residue the \emph{position}.
+For $\delta>0$ let $M(\delta)$ be the supremum of $\int_E(\psi(|\alpha|)+\psi(|\beta|))\,d\mu$ over all $E$ with $\mu(E)\le\delta$. Then $M(\delta)\to0$ for $\delta\to0$. ``Small'' means as small as we like, if the numbers $v$ and $u$ are chosen well, first $v$ and then $u$.
 
 \paragraph{Intervals.} By \eqref{eq:F1} and \eqref{eq:F2} the functions $\min(1,|\alpha|/v)(\psi(|\alpha|)+\ph(2v))$ are bounded by $1+3\ph(|\alpha|)$, and for $v\to\infty$ they tend to $0$. So we can fix $v$ such that their integral is small, and
-$\frac1v\int(\psi(|\beta|)+2\ph(v))\,d\mu$ too. Let $u$ be a much larger size of $S$. Cut each tile of length $u$ before all positions that are congruent to $o$ modulo $v$, where $o\in[0,v)$. This divides the space into $S$-intervals of length at most $v$; let
-$J(y)$ be the one that contains $y$. Put
+$\frac1v\int(\psi(|\beta|)+2\ph(v))\,d\mu$ too. By Rokhlin's lemma all but a very small part of the space, the \emph{rest}, is divided into $S$-tiles of a length $u$ much larger than $v$. If $S$ is an odometer, let $u$ be one of its sizes; then the residue modulo $u$ gives such tiles
+without a rest. Cut the orbits of $S$ at both ends of each tile, on both sides of each point of the rest, and in each tile before all places that are congruent to $o$ modulo $v$, where $o\in[0,v)$. This divides the space into $S$-intervals of length at most $v$; let $J(y)$ be the one
+that contains $y$. Put
 \[
 L=\{y:Ty\notin J(y)\},\qquad \Gamma=\{y:y\text{ is the last point of }J(y)\}.
 \]
-If $Ty$ is in the tile of $y$, then $y\in L$ for at most the share $\min(1,|\alpha(y)|/v)$ of all $o$. The set of the $y$ for which $Ty$ is in another tile has small measure if $u$ is large. For all $y$ but the last points of tiles, $y\in\Gamma$ for at most the
-share $1/v$ of all $o$. So we can fix $u$ and $o$ such that
+If $y$ and $Ty$ are in the same tile, then $y\in L$ for at most the share $\min(1,|\alpha(y)|/v)$ of all $o$. The set of all other $y$ has small measure if $u$ is large and the rest is small. In the same way $y\in\Gamma$ for at most the share $1/v$ of all $o$, for all $y$ outside a set of small
+measure. So we can fix the tiles and $o$ such that
 \[
 \lambda=\int_L(\psi(|\alpha|)+\ph(2v))\,d\mu\qquad\text{and}\qquad \lambda'=\int_\Gamma(\psi(|\beta|)+2\ph(v))\,d\mu
 \]
@@ -190,27 +211,35 @@ are small. In particular $\mu(L)\le\lambda$ is small.
 
 \paragraph{A new order.} In each interval $J$ draw an arrow from $y$ to $Ty$ if both are in $J$. The arrows form disjoint paths that cover $J$, and the ends of the paths are the points of $L\cap J$. If there are $k$ paths, choose $k-1$ pairs $(z,Sz)$ in $J$, the
 \emph{bridges}, which together with the arrows form a tree on $J$. This is possible, since the pairs $(z,Sz)$ connect $J$. Walk once around the tree, using each edge twice. Order the paths by the times at which the walk first meets their starting points, and run
-through each path from start to end. This is the new order of $J$. Let $f$ map the $k$-th point of $J$ in the new order to the $k$-th point of $J$ in the order of $S$, for all $k$ and $J$. The transformation $T^*=f^{-1}Sf$ leads from each point of $J$ to the next
-one in the new order, and from the last one to the first one of the next interval. So $T^*y=Ty$ for all $y\notin L$. Let $d$ and $d^*$ be the distances along the orbits of $T$ and of $T^*$. We claim that
+through each path from start to end. This is the new order of $J$. Let $f$ map the $k$-th point of $J$ in the new order to the $k$-th point of $J$ in the order of $S$, for all $k$ and $J$. The transformation $S'=f^{-1}Sf$ leads from each point of $J$ to the next
+one in the new order, and from the last one to the first one of the next interval. So $S'y=Ty$ for all $y\notin L$. Let $d$ and $d'$ be the distances along the orbits of $T$ and of $S'$. We claim that
 \begin{equation}\label{eq:approx}
-\int_L\psi(d^*(y,Ty))\,d\mu+\int_L\psi(d(y,T^*y))\,d\mu\quad\text{is small.}
+\int_L\psi(d'(y,Ty))\,d\mu+\int_L\psi(d(y,S'y))\,d\mu\quad\text{is small.}
 \end{equation}
+This proves Theorem~\ref{thm:zero}, since $\cost_\ph(S',T)$ is at most this sum.
 
-\emph{First integral.} The number $d^*(y,Ty)$ is the distance of $f(y)$ and $f(Ty)$ along $S$. As $f$ moves points inside the intervals only, it is at most $|\alpha(y)|+2v$. So the integral is at most $\lambda$.
+\emph{First integral.} The number $d'(y,Ty)$ is the distance of $f(y)$ and $f(Ty)$ along $S$. As $f$ moves points inside the intervals only, it is at most $|\alpha(y)|+2v$. So the integral is at most $\lambda$.
 
-\emph{Second integral.} Let $y\in L$. First let $T^*y\in J(y)$. Then $T^*y$ is the start of the next path. We reach it from $y$ if we go back along the path of $y$, and then along the walk until it meets $T^*y$. These parts of the walk are disjoint for different
+\emph{Second integral.} Let $y\in L$. First let $S'y\in J(y)$. Then $S'y$ is the start of the next path. We reach it from $y$ if we go back along the path of $y$, and then along the walk until it meets $S'y$. These parts of the walk are disjoint for different
 $y$. Altogether each arrow is used at most three times and each bridge at most twice. An arrow is one step of $T$, a bridge $(z,Sz)$ is $|\beta(z)|$ steps, and the bridges start in a set of measure at most $\mu(L)$. By \eqref{eq:F1} and concavity (Jensen) the
 integral over these $y$ is at most $\mu(L)+\mu(L)\,\ph(3/\mu(L))+2M(\mu(L))$. Now let $y$ be the last point of $J$ in the new order. We go inside the tree of $J$ to the last point $z$ of $J$ in the order of $S$, then to $Sz$, then inside the tree of the next
-interval. So $\ph(d(y,T^*y))$ is at most $2\ph(v)+\ph(|\beta(z)|)$ plus the values of $\ph(|\beta|)$ at the bridges of the two intervals. The integral is at most $\lambda'+2M(\mu(L))$. As $\ph(t)/t\to0$, all this is small, and \eqref{eq:approx} holds.
+interval. So $\ph(d(y,S'y))$ is at most $2\ph(v)+\ph(|\beta(z)|)$ plus the values of $\ph(|\beta|)$ at the bridges of the two intervals. The integral is at most $\lambda'+2M(\mu(L))$. As $\ph(t)/t\to0$, all this is small. \qed
 
-\paragraph{The common word.} The map $f$ preserves $\mu$, and it maps each tile of length $u$ onto itself, so also each tile of length $U$ for all sizes $U$ that are multiples of $u$. As the positions generate, we can choose $U$ and a function $F$ on $[0,U)$ with
+\subsection{The common word}
+
+\begin{proposition}\label{prop:toword}
+Let $T$ be \phOE{} to an odometer, $c$ a finite partition and $\eps>0$. Then for \emph{all} large $n$ there is a word $w$ of length $n$ such that $d_\ph(c_n(x),w)<\eps$ for all $x$ outside a set of measure $\eps$. In particular $T$ is $\ph$-loosely Kronecker.
+\end{proposition}
+
+Let $S$ be the odometer, on the space of $T$ and with the same orbits, and let $S'$ and $f$ be as above. For each size $U$ of $S$ the space is divided into $S$-tiles of length $U$, on which the residue $p_U$ modulo $U$ is $0,1,\dots,U-1$. We call this residue the \emph{position}.
+
+The map $f$ preserves $\mu$, and it maps each tile of length $u$ onto itself, so also each tile of length $U$ for all sizes $U$ that are multiples of $u$. As the positions generate, we can choose $U$ and a function $F$ on $[0,U)$ with
 $c(f^{-1}(z))=F(p_U(z))$ for all $z$ outside a set of small measure. Let $w$ be the beginning of length $n$ of $FFF\cdots$.
 
 Let $I=\{x,Tx,\dots,T^{n-1}x\}$, and let $V_0,\dots,V_{g-1}$ be the tiles of length $U$ that are contained in $I$, in the order of $S$. Put $\theta(y)=aU+p_U(f(y))$ for $y\in V_a$. The other points of $I$ go to $[gU,n)$ in any order. We read $\theta$ as a bijection of
 $[0,n)$. For $y\in V_a$ the letters $c(y)$ and $w_{\theta(y)}=F(p_U(f(y)))$ agree, unless $f(y)$ is in the exceptional set.
 
-If $y$ and $Ty$ are in tiles $V_a$, then $|\theta(Ty)-\theta(y)|\le d^*(y,Ty)$, since leaving out tiles makes differences smaller. If in addition $y\notin L$, then $Ty=T^*y$, and $y$ is not a break of $\theta$. If $y\in V_a$ and the $S$-tile that follows
-$V_a$ is $V_{a+1}$, then $\theta(T^*y)=\theta(y)+1$. So, apart from the edges, the breaks of $\theta$ and $\theta^{-1}$ belong to points $y\in L$, and their jumps are at most $d^*(y,Ty)$ and $d(y,T^*y)$.
+If $y$ and $Ty$ are in tiles $V_a$, then $|\theta(Ty)-\theta(y)|\le d'(y,Ty)$, since leaving out tiles makes differences smaller. If $y\in V_a$ and the $S$-tile that follows $V_a$ is $V_{a+1}$, then $\theta(S'y)=\theta(y)+1$, since $f(S'y)=Sf(y)$. For $y\notin L$ we have $Ty=S'y$, so $y$ is then not a break of $\theta$. So, apart from the edges, the breaks of $\theta$ and $\theta^{-1}$ belong to points $y\in L$, and their jumps are at most $d'(y,Ty)$ and $d(y,S'y)$. By \eqref{eq:approx} their cost is small in the mean over $x$.
 
 \emph{The edges.} Let $D(y)$ be the diameter, along $T$, of the union of the tile of $y$ and the next one, and let $Y$ be the set of those $y\in I$ for which this union is not contained in $I$. Each of the remaining breaks involves a point of $Y$, and there are at
 most $4|Y|$ of them. The points outside the $V_a$ are in $Y$ too, so they give at most $|Y|$ more wrong letters. Now $D(y)$ is at most the sum of $|\beta|$ over $2U$ points, so $\ph(D)$ is integrable. If $T^ix\in Y$, then $D(T^ix)\ge\min(i+1,n-i)$. So the mean of $|Y|$ over $x$ is at most $2\int\min(D,n)\,d\mu$, and the edges cost in the mean at most
@@ -343,7 +372,7 @@ The blocks are independent and have the same law $\rho$. For large $l$ there is 
 \[
 \int\sum_a|e_x(a)-\rho(a)|\,d\mu(x)\le\sum_{a\in G}\Bigl(\frac{\rho(a)}M\Bigr)^{1/2}+2\delta\le\Bigl(\frac{|G|}M\Bigr)^{1/2}+2\delta\le3\delta
 \]
-for large $l$. So there is a point $x_0$ such that for all $x$ outside a set of measure $(3\delta)^{1/2}$ the blocks of $x$ and of $x_0$ can be paired such that all but the share $(3\delta)^{1/2}$ of the pairs are equal. This is a bijection onto the name of $x_0$ with cost at
+for large $l$. So there is a point $z$ such that for all $x$ outside a set of measure $(3\delta)^{1/2}$ the blocks of $x$ and of $z$ can be paired such that all but the share $(3\delta)^{1/2}$ of the pairs are equal. This is a bijection onto the name of $z$ with cost at
 most $2M\psi(n)/n=2\psi(n)/l$. For large $l$ we have $n\le e^{(\eta+1)l}$. Now let $\ph(t_r)/\log t_r\to0$, $t_r\to\infty$, and $l=\lfloor\log t_r/(\eta+1)\rfloor$. Then $n\le t_r$, and the cost tends to $0$.
 \end{proof}
 
@@ -353,30 +382,60 @@ see \cite[Section~3]{CJLT}. This is (b). Clearly (b) implies (c). If (a) fails, 
 are \phOE, and (c) fails.
 \end{proof}
 
-\section{No common rate: transformations}\label{sec:norate}
+\section{Cheap steps do not add up}\label{sec:trans}
 
-Let $\ph(t)\to\infty$. There is an unbounded $\ph_0\in\Phi$ with $\ph_0\le\ph+C$ for some constant $C$: take a concave, piecewise linear function that grows slowly enough. So we may assume that $\ph\in\Phi$ is unbounded. We prove Theorem~\ref{thm:norate}~(a), with a $T$ that has the
-dyadic odometer as a factor. By Proposition~\ref{prop:toword} we only have to find a partition whose names have no common word, for arbitrarily large $n$.
+We prove Theorem~\ref{thm:trans}. Let $\ph\in\Phi$ be unbounded.
 
-\paragraph{The blocks.} Let $q_i=2^{i+5}$, and let $\F_q$ be the field with $q$ elements. We build $T$ by cutting and stacking without spacers. At stage $i\ge1$ there are $q_i^2$ towers of the same height $H_i$ and the same width, the \emph{types}, numbered by the pairs
-$(a,b)\in\F_{q_i}^2$; $H_1=1$. For the step from $i$ to $j=i+1$ write $q=q_i$. There are $q^3$ polynomials $f$ over $\F_q$ of degree at most $3$ with $f(0)=0$. As $q_j^2=4q^2\le q^3$, we can number the types of stage $j$ by different $f$. The new tower of type $f$ consists of columns
-of the old towers in the order
+\paragraph{The blocks.} Let $q_i=2^{i+5}$, and let $\F_q$ be the field with $q$ elements. We build $T$ and $Q$ by cutting and stacking without spacers. At stage $i\ge1$ there are $q_i^2$ towers of the same height $H_i$ and the same width, the \emph{types}, numbered by the pairs
+$(a,b)\in\F_{q_i}^2$; $H_1=1$. For the step from $i$ to $j=i+1$ write $q=q_i$. There are $q^3$ polynomials $f$ over $\F_q$ of degree at most $3$ with $f(0)=0$. As $q_j^2=4q^2\le q^3$, we can number the types of stage $j$ by different $f$, too. We choose powers of two
+$H_i<R<\rho<\rho'<M$ with $q\rho'\le M$, and $N$. The new towers of type $f$ consist of columns of the old towers in the order
 \[
-B_f=\Bigl(\ \prod_{t\in\F_q}\Bigl(\ \prod_{s\in\F_q}(s,f(s)+t)\Bigr)^{K}\ \Bigr)^{N}.
+\text{for }T:\ \Bigl(\,\prod_{t\in\F_q}\Bigl(\,\prod_{s\in\F_q}(s,f(s)+t)^{R/H_i}\Bigr)^{M/qR}\,\Bigr)^{N}\!,\qquad
+\text{for }Q:\ \Bigl(\,\prod_{t\in\F_q}\Bigl(\,\prod_{s\in\F_q}(s,f(s)+t)^{\rho/H_i}\Bigr)^{M/q\rho}\,\Bigr)^{N}\!.
 \]
-Products and powers mean that columns are put on top of each other. So $B_f$ runs $K$ times through the $q$ old types on the graph of $f$, then $K$ times through those on the graph of $f+1$, and so on. We call the part for one $t$ a \emph{phase}. It has the period $P=qH_i$ and the
-length $M=KP$, and $H_j=NqM$. For each $f$ every old type occurs $NK$ times in $B_f$, so the widths fit. But for $f\ne f'$ the graphs of $f+t$ and $f'+t'$ have at most $3$ common points, since $f-f'$ is not constant.
+Products and powers mean that columns are put on top of each other. The part for one $t$ is a \emph{phase}. It has the length $M$ and contains only the $q$ old types on the graph of $f+t$, each for the share $1/q$ of the time. The phases of $T$ and of $Q$ are the same, in the same order. But in
+a phase of $T$ a type is repeated for the time $R$ only, and in a phase of $Q$ for the longer time $\rho$. We call these repetitions \emph{runs}. For both $H_j=NqM$, and for each $f$ every old type occurs equally often, so the widths fit. For $f\ne f'$ the graphs of $f+t$ and $f'+t'$ have at
+most $3$ common points, since $f-f'$ is not constant.
 
-We write $P_j,M_j$ and choose one after the other an integer $u_j\ge1$ and powers of two $K$ and $N$ with
-\begin{equation}\label{eq:choice}
-\ph(u_j)\ge2^jP_j,\qquad \ph(2^{-j}M_j)\ge2^ju_j,\qquad N\ge4^j.
-\end{equation}
+\paragraph{The numbers.} Given $H_i$, let $R>H_i$ be large, depending on $\ph$, $j$, $q$ and $H_i$. Put $\rho=2^{5j+5}q^4R$. Let $u$ be the least integer with $\ph(u)\ge2^jqR$. Let $\rho'$ be the power of two with $2^{3j+2}qu\le\rho'<2^{3j+3}qu$, let $M$ be the least power of two with $M\ge q\rho'$
+and $\ph(2^{-j}M)\ge2^ju$, and let $N\ge4^j$ be a power of two with $\ph(2H_j)\le2^{-j}H_j$. Since $2^jqR\le\ph(u)$ and $\ph(t)/t\to0$, the quotient $u/R$ is as large as we like if $R$ is large; so $\rho<\rho'$. Then
+\begin{align}
+&\ph(u)\ge2^jqR,\qquad\ph(2^{-j}M)\ge2^ju;\label{eq:far}\\
+&\ph(2q\rho)\le2^{-j}R,\qquad\ph(2q^2\rho')\le2^{-j}\rho,\qquad\ph(2qM)\le2^{1-j}\rho'.\label{eq:near}
+\end{align}
+The first part of \eqref{eq:near} holds for large $R$, since $\ph(2q\rho)\le2^{5j+6}q^5\ph(R)$. For the second one, $\ph(u)\le2^jqR+\ph(1)\le2^{j+1}qR$, so $\ph(2q^2\rho')\le2^{3j+4}q^3\ph(u)\le2^{4j+5}q^4R$. For the third one, $\ph(2^{-j}M)\le2^{j+1}u+q\ph(\rho')$ by the choice of $M$. So
+$\ph(2qM)\le2^{j+1}q\,(2^{j+1}u+q\ph(\rho'))\le2^{-j}\rho'\,(1+2^{2j+1}q^2\ph(\rho')/\rho')$, and the bracket is at most $2$ for large $R$. We write $R_j,\rho_j$ and so on.
 
-A \emph{block of level $i$} is an orbit piece that runs once through a tower of stage $i$. Let $\ell_i(x)$ be the type of the block of level $i$ that contains $x$. \emph{$T$ is ergodic}: for $j>i$ all blocks of level $j$ meet a given level of a tower of stage $i$ equally often. So an
-invariant set is independent of all these levels, and they generate. \emph{$T$ has entropy $0$}: an orbit piece of length $H_j$ has at most $H_jq_j^4$ names with respect to the levels of stage $i$, and $\log(H_jq_j^4)/H_j\to0$. \emph{The dyadic odometer is a factor}: the $H_i$ are
-powers of two, and the height of $x$ in its block of level $i+1$ is congruent modulo $H_i$ to that in its block of level $i$.
+The meaning is this. From $T$ to $Q$ one collects pieces of length $R$ from distances about $\rho$. From $Q$ to an odometer one collects pieces of length $\rho$ from distances about $M$, with a stop in the middle, at $\rho'$. From $T$ to an odometer one would have to do both with pieces of length $R$,
+and this is too expensive.
 
-\paragraph{Two points without a common word.} Let $C=\max(1,\ph(1))$, so $\ph(t)\le Ct$ for $t\ge1$. Suppose that $T$ is \phOE{} to an odometer. Take $\eps=1/16$, a large $i_0$, and $c=\ell_{i_0}$. Let $J>i_0$ be large and $n=\lceil2^{-J}H_J\rceil$. By Proposition~\ref{prop:toword}
+\paragraph{Simple properties.} A \emph{block of level $i$} is an orbit piece that runs once through a tower of stage $i$. Let $\ell_i(x)$ be the type of the block of level $i$ that contains $x$. $T$ and $Q$ are \emph{ergodic}: for $j>i$ all blocks of level $j$ meet a given level of a tower of stage $i$
+equally often. So an invariant set is independent of all these levels, and they generate. They have \emph{entropy $0$}: an orbit piece of length $H_j$ has at most $H_jq_j^4$ names with respect to the levels of stage $i$, and $\log(H_jq_j^4)/H_j\to0$. \emph{The dyadic odometer is a factor}: the
+$H_i$ are powers of two, and the height of $x$ in its block of level $i+1$ is congruent modulo $H_i$ to that in its block of level $i$.
+
+\paragraph{$Q$ is \phOE{} to every odometer.} By Theorem~\ref{thm:main} we have to find common words. For large $i$ a finite partition agrees up to a small measure with a function of $\ell_i(x)$ and of the height of $x$ in its block of level $i$. So it is enough to rearrange blocks of level $j=i+1$
+such that whole blocks of level $i$ are moved and types are kept. Let $w_j$ be the word of length $H_j$
+\[
+w_j=\Bigl(\,\prod_{(a,b)\in\F_q^2}(a,b)^{\rho'/H_i}\Bigr)^{H_j/q^2\rho'} .
+\]
+Take a period of the block of $Q$ of type $f$: $q$ phases, together of length $qM$. Divide each phase into $M/q\rho'$ segments of length $q\rho'$; each of them contains $\rho'/\rho$ runs of each of its types. Send the runs in the $g$-th segments of all $q$ phases to the $g$-th period of $w_j$ at this place: the
+$e$-th run of the type $(a,b)$ goes to the $e$-th piece of length $\rho$ of $(a,b)^{\rho'/H_i}$. This is a bijection, since each type occurs in one phase only. In the block of $Q$ it has breaks at the ends of runs, with jumps at most $2q^2\rho'$, and at the ends of phases, with jumps at most $2qM$. In $w_j$ it
+has breaks after pieces of length $\rho$, with jumps at most $2q\rho$, and after pieces of length $\rho'$, with jumps at most $2qM$. So its cost is at most $2\psi(2q^2\rho')/\rho+2\psi(2qM)/\rho'$, which tends to $0$ by \eqref{eq:near}. The word $w_j$ does not depend on $f$. A long name is a sequence of
+blocks of level $j$, up to its two ends. Send them in order to the places of $w_jw_jw_j\cdots$. Between the blocks this costs at most $2\psi(2H_j)/H_j$ more, and the ends do not matter for large $n$. So $Q$ is $\ph$-loosely Kronecker.
+
+\paragraph{$T$ and $Q$ are \phOE.} Let $f$ be a type of level $j$. In each phase of its block for $T$ divide the periods, of length $qR$, into groups of $\rho/R$ consecutive ones. The $g$-th group has the length of the $g$-th period of the same phase for $Q$. Send the $e$-th run of each type in the group to the
+$e$-th piece of length $R$ of the run of this type in that period. This gives a bijection $\theta_f$ between the old blocks in the two new blocks, which keeps their types. Measured in points, it has breaks only at the ends of pieces of length $R$, on both sides, with jumps at most $2q\rho$. Now define
+bijections of $[0,H_j)$ by $\Theta_1=\mathrm{id}$ and
+\[
+\Theta_{j,f}(kH_i+h)=\theta_f(k)H_i+\Theta_{i,e}(h),\qquad 0\le h<H_i,
+\]
+where $e$ is the type of the $k$-th old block in the block of $T$ of type $f$. Since $\theta_f$ keeps the types, there is one map $\pi$ from the space of $T$ to that of $Q$ that keeps all types $\ell_j$ and acts on the heights in blocks of type $f$ and level $j$ by $\Theta_{j,f}$, for all $j$ and $f$. It is an
+isomorphism, since all towers of a stage have the same measure in both spaces. Almost every $x$ is in one block of level $j$ with $Tx$, for all large $j$. So $\pi$ maps orbits into orbits, and by symmetry onto orbits.
+
+Let $j$ be the first level at which $x$ and $Tx$ are in the same block, $i=j-1$. Then $x$ is the last point of a block of level $i$, the $k$-th one in the block of level $j$, and $Tx$ is in the next one. If $\theta_f$ has no break at $k$, then $\pi(x)$ and $\pi(Tx)$ have distance at most $2H_i$ along $Q$; these $x$
+have measure at most $1/H_i$. If it has one, the distance is at most $2q\rho+H_i\le4q\rho$; these $x$ have measure at most $1/R$. So $\ph$ of the distance has an integral of at most $\sum_{i\ge1}\ph(2H_i)/H_i+\sum_{j\ge2}2\ph(2q\rho_j)/R_j$, which is finite. For the other cocycle use $\theta_f^{-1}$ in the same way.
+
+\paragraph{$T$ is \phOE{} to no odometer.} Let $C=\max(1,\ph(1))$, so $\ph(t)\le Ct$ for $t\ge1$. Suppose that $T$ is \phOE{} to an odometer. Take $\eps=1/16$, a large $i_0$, and $c=\ell_{i_0}$. Let $J>i_0$ be large and $n=\lceil2^{-J}H_J\rceil$. By Proposition~\ref{prop:toword}
 there is a word $w$ of length $n$ with $d_\ph(c_n(x),w)<\eps$ for all $x$ outside a set of measure $\eps$. Take $x$ and $x'$ independent. With positive probability both are not exceptional, the piece $x,\dots,T^{n-1}x$ lies in one block of level $J$, the piece of $x'$ too, and these
 two blocks have different types. Fix such $x$, $x'$, and best bijections $\theta$, $\theta'$ of $[0,n)$ from their names to $w$. For $k\in[0,n)$ and $i_0\le i\le J$ let
 \[
@@ -386,74 +445,72 @@ and let $g_i$ be the share of all $k$ with $a_i(k)=a'_i(k)$. Then $g_J=0$. And $
 \begin{equation}\label{eq:step}
 g_i\le g_j+\frac3{q_i}+30C\cdot2^{-j},\qquad j=i+1,\ i_0\le i<J.
 \end{equation}
-If $i_0$ is large, this gives $g_{i_0}<1/4$, a contradiction. The idea is that short windows of $w$ can only see one phase of $x$ and one phase of $x'$, and these have three old types in common.
+If $i_0$ is large, this gives $g_{i_0}<1/4$, a contradiction. The idea is that a short window of $w$ sees only one phase of $x$ and one phase of $x'$, and these have at most three old types in common.
 
-\paragraph{Proof of \eqref{eq:step}.} Write $q,P,M,u$ for $q_i,P_j,M_j,u_j$. Let $D=2^{-j}M$. By \eqref{eq:choice} $n\ge2^jM$, and if $i_0$ is large, depending on $C$, then $D\ge1$, and $u$ and $P$ are at most $C4^{-j}M$. Cut $[0,n)$ into intervals $Q$ of length $u$, with a random offset; the first and the last one may be shorter.
+\emph{Proof of \eqref{eq:step}.} Write $q=q_i$, $M=M_j$, $u=u_j$, let $P=qR_j$ be the period of the phases of $T$, and $D=2^{-j}M$. As $N\ge4^j$, we have $n\ge2^jM$. If $i_0$ is large, depending on $C$, then by \eqref{eq:far} $D\ge1$, and $u$ and $P$ are at most $C4^{-j}M$. Cut $[0,n)$ into
+intervals $A$ of length $u$, the \emph{windows}, with a random offset; the first and the last one may be shorter.
 
-(i) \emph{Few $Q$ come from far apart.} By \eqref{eq:F1} the diameter $D_Q$ of $\theta^{-1}(Q)$ satisfies $\ph(D_Q)\le\ph(u)$ plus the sum of $\ph(\text{jump})$ over the breaks of $\theta^{-1}$ in $Q$. All these sums are together at most $\eps n$. So the $Q$ with
-$D_Q>D$ cover at most the share $(1+2u/n)\ph(u)/\ph(D)+\eps u/\ph(D)\le2C2^{-j}$.
+(i) \emph{Few windows come from far apart.} By \eqref{eq:F1} the diameter $D_A$ of $\theta^{-1}(A)$ satisfies $\ph(D_A)\le\ph(u)$ plus the sum of $\ph(\text{jump})$ over the breaks of $\theta^{-1}$ in $A$. All these sums are together at most $\eps n$. So the $A$ with
+$D_A>D$ cover at most the share $(1+2u/n)\ph(u)/\ph(D)+\eps u/\ph(D)\le2C2^{-j}$.
 
-(ii) \emph{Most of the others come from one phase.} If $D_Q\le D$ but $\theta^{-1}(Q)$ is not contained in one phase of level $j$ of $x$, then it lies within the distance $D$ of an end of a phase. These points have at most the share $8\cdot2^{-j}$.
+(ii) \emph{Most of the others come from one phase.} If $D_A\le D$ but $\theta^{-1}(A)$ is not contained in one phase of level $j$ of $x$, then it lies within the distance $D$ of an end of a phase. These points have at most the share $8\cdot2^{-j}$.
 
-(iii) \emph{Few points leave their $Q$ soon.} Call $y\in[0,n)$ \emph{leaky} if for some $0\le a<P$ we have $y+a\ge n$, or $\theta(y+a)$ is not in the interval $Q$ that contains $\theta(y)$. For a random offset a break of $\theta$ with jump $r$ leads out of its interval with
-probability at most $\min(1,r/u)\le\ph(r)/\ph(u)$, each other step with probability $1/u\le C/\ph(u)$. So the mean number of leaky points is at most $P(Cn+\eps n)/\ph(u)+P\le3C2^{-j}n$. We fix an offset for which $x$ has at most so many.
+(iii) \emph{Few points leave their window soon.} Call $y\in[0,n)$ \emph{leaky} if for some $0\le a<P$ we have $y+a\ge n$, or $\theta(y+a)$ is not in the window that contains $\theta(y)$. For a random offset a break of $\theta$ with jump $r$ leads out of its window with
+probability at most $\min(1,r/u)\le\ph(r)/\ph(u)$, by \eqref{eq:F2}, each other step with probability $1/u\le C/\ph(u)$. So by \eqref{eq:far} the mean number of leaky points is at most $P(Cn+\eps n)/\ph(u)+P\le3C2^{-j}n$. We fix an offset for which $x$ has at most so many.
 
-Let $Q$ be an interval that is not excluded by (i) and (ii), for $x$ and for $x'$. So $\theta^{-1}(Q)$ is in one phase of $x$, of a block of type $f$ and with the number $t$, and $\theta'^{-1}(Q)$ is in one phase of $x'$, with $f'$ and $t'$. If $f=f'$, then $a_j=a'_j$ on $Q$. If
-$f\ne f'$ and $a_i(k)=a'_i(k)$ for a $k\in Q$, then this type is one of the at most three common points of the graphs of $f+t$ and $f'+t'$. And for each type $e$
-\begin{equation}\label{eq:count}
-\#\{k\in Q:a_i(k)=e\}\le\frac{|Q|}q+\#\{\text{leaky points in }\theta^{-1}(Q)\}.
-\end{equation}
-Indeed, let $O=\theta^{-1}(Q)$ and $0\le a<P$. The number of $y\in O$ with type $e$ is at most the number of $y\in O$ such that $y+a$ is in $O$ and has type $e$, plus the number of $y\in O$ with $y+a\notin O$. Take the mean over $a$. A point $y$ that is not leaky sees one period
+Let $A$ be a window that is not excluded by (i) and (ii), for $x$ and for $x'$. So $\theta^{-1}(A)$ is in one phase of $x$, of a block of type $f$ and with the number $t$, and $\theta'^{-1}(A)$ is in one phase of $x'$, with $f'$ and $t'$. If $f=f'$, then $a_j=a'_j$ on $A$. If
+$f\ne f'$ and $a_i(k)=a'_i(k)$ for a $k\in A$, then this type is one of the at most three common points of the graphs of $f+t$ and $f'+t'$. And for each type $e$
+\[
+\#\{k\in A:a_i(k)=e\}\le\frac{|A|}q+\#\{\text{leaky points in }\theta^{-1}(A)\}.
+\]
+Indeed, let $O=\theta^{-1}(A)$ and $0\le a<P$. The number of $y\in O$ with type $e$ is at most the number of $y\in O$ such that $y+a$ is in $O$ and has type $e$, plus the number of $y\in O$ with $y+a\notin O$. Take the mean over $a$. A point $y$ that is not leaky sees one period
 of the phase, and contributes at most $1/q$; a leaky one contributes at most $1$.
 
-Sum over the three types and all $Q$: $g_i\le g_j+3/q+3\cdot3C2^{-j}+2(2C+8)2^{-j}$. This is \eqref{eq:step}, and Theorem~\ref{thm:norate}~(a) is proved. \qed
+Sum over the three types and all windows: $g_i\le g_j+3/q+3\cdot3C2^{-j}+2(2C+8)2^{-j}$. This is \eqref{eq:step}, and Theorem~\ref{thm:trans} is proved. \qed
 
-\section{No common rate: amenable groups}
+\section{No common rate: proof of Proposition~\ref{prop:norate}}
 
 \begin{lemma}[Loss]\label{lem:loss}
-Let $\Delta$ be a finitely generated group and let $\ph,\chi\in\Phi$ be unbounded. There is an unbounded $\omega\in\Phi$, which depends only on $\ph$, $\chi$ and $\Delta$, such that for all free ergodic actions $T,S,R$ of finitely generated groups $\Gamma,\Delta,\Lambda$: if $T$
-and $S$ are $\ph$-integrably and $S$ and $R$ are $\chi$-integrably orbit equivalent, then $T$ and $R$ are $\omega$-integrably orbit equivalent.
+Let $\Delta$ be a finitely generated group and $\ph,\chi\in\Phi$ unbounded. There is an unbounded $\omega\in\Phi$ such that for all free ergodic actions $T,S,O$ of finitely generated groups, where $S$ is an action of $\Delta$: if $T$ and $S$ are $\ph$-integrably and $S$ and $O$ are
+$\chi$-integrably orbit equivalent, then $T$ and $O$ are $\omega$-integrably orbit equivalent.
 \end{lemma}
 \begin{proof}
-Let $b(r)$ be the number of elements of $\Delta$ of length at most $r$. Choose integers $r_1<r_2<\cdots$ with $\ph(r_k)\ge4^k$ and then $r'_1<r'_2<\cdots$ with $\chi(r'_k)\ge4^kb(r_k)$. We may assume that all actions are on one space and have the same orbits, $T_gx=S_{\alpha(g,x)}x$ and
-$S_hx=R_{\gamma(h,x)}x$. The cocycle from $T$ to $R$ is $\kappa(g,x)=\gamma(\alpha(g,x),x)$. Let $g$ be a generator. If $|\alpha(g,x)|\le r_k$, and $|\gamma(h,S_{h'}x)|\le r'_k$ for all generators $h$ and all $h'$ of length at most $r_k$, then $|\kappa(g,x)|\le r_kr'_k$ by the cocycle
-identity. By Markov's inequality this fails with probability at most $A\,4^{-k}$, where $A$ is the sum of all integrals of $\ph$ and $\chi$ of the cocycles. So the number of all $k$ with $r_kr'_k<|\kappa(g,\cdot)|$ is integrable. For the cocycle from $R$ to $T$ exchange $\ph$ and $\chi$. Take
-for $\omega$ an unbounded function in $\Phi$ below both counting functions, up to a constant.
+We may assume that the actions have the same orbits, $T_gx=S_{\alpha(g,x)}x$ and $S_hx=O_{\gamma(h,x)}x$. Then $\kappa(g,x)=\gamma(\alpha(g,x),x)$ is the cocycle from $T$ to $O$. Let $b(r)$ be the number of elements of $\Delta$ of length at most $r$. Choose integers $r_1<r_2<\cdots$ with
+$\ph(r_k)\ge4^k$ and $r'_1<r'_2<\cdots$ with $\chi(r'_k)\ge4^kb(r_k)$; they depend on $\ph$, $\chi$ and $\Delta$ only. Let $g$ be a generator. If $|\alpha(g,x)|\le r_k$, and $|\gamma(h,S_{h'}x)|\le r'_k$ for all generators $h$ and all $h'$ of length at most $r_k$, then $|\kappa(g,x)|\le r_kr'_k$ by the cocycle identity. By Markov's inequality this
+fails with probability at most $A\,4^{-k}$, where $A$ is the sum of all integrals of $\ph$ and $\chi$ of the cocycles. So the number of all $k$ with $r_kr'_k<|\kappa(g,\cdot)|$ is integrable. For the cocycle from $O$ to $T$ exchange $\ph$ and $\chi$. Take for $\omega$ an unbounded function in $\Phi$ below
+both counting functions, up to a constant.
 \end{proof}
+For couplings of groups, a composition with a loss is \cite[Prop.~2.26]{DKLT}.
 
-\begin{lemma}[Lifting]\label{lem:lift}
-Let $R$ be a transformation, $\sigma$ a free ergodic action of $G$ with the same orbits, $\sigma_gx=R^{c(g,x)}x$, and $\pi$ a factor map from an ergodic $T$ to $R$. Then $\sigma^T_gy=T^{c(g,\pi y)}y$ defines a free ergodic action of $G$ with the same orbits as $T$, and its two
-cocycles with $T$ have the same distributions as those of $\sigma$ with $R$.
-\end{lemma}
-\begin{proof}
-By the cocycle identity this is an action, and $\pi$ is a factor map from $\sigma^T$ to $\sigma$. So it is free. It preserves the measure, since each $\sigma^T_g$ is piecewise a power of $T$. For $y$ let $g$ be the element with $\sigma_g(\pi y)=R(\pi y)$. As $R$ is free, $c(g,\pi y)=1$
-and $\sigma^T_gy=Ty$. So the orbits are those of $T$, and $\sigma^T$ is ergodic. Both cocycles at $y$ are functions of $\pi y$.
-\end{proof}
+\begin{proof}[Proof of Proposition~\ref{prop:norate}]
+We may assume that $\ph\in\Phi$, since some unbounded function in $\Phi$ is at most $\ph+C$ for a constant $C$. Let $O$ be the dyadic odometer. The orbit relation of a free ergodic action of $G$ is that of a single transformation \cite{OW,CFW}. So by Dye's theorem there is a free ergodic action $\sigma$
+of $G$ with the orbits of $O$, $\sigma_gx=O^{c(g,x)}x$. Fix it. As only finitely many functions have to be integrated, $\sigma$ and $O$ are $\chi$-integrably orbit equivalent for some unbounded $\chi\in\Phi$.
 
-This way to lift is known: see \cite[Section~2]{RW} and, for $\Z$, the proof of \cite[Thm.~B]{CP}.
+Now let $T$ be any ergodic transformation with a factor map $\pi$ to $O$. We lift $\sigma$ to $T$, as in \cite[Section~2]{RW} and in the proof of \cite[Thm.~B]{CP}: put $\sigma^T_gy=T^{c(g,\pi y)}y$. By the cocycle identity this is an action of $G$. It preserves the measure, since each $\sigma^T_g$ is
+piecewise a power of $T$, and it is free, since $\sigma$ is a factor. If $\sigma_g(\pi y)=O(\pi y)$, then $c(g,\pi y)=1$ and $\sigma^T_gy=Ty$. So $\sigma^T$ has the orbits of $T$ and is ergodic, and its two cocycles with $T$ have the same distributions as those of $\sigma$ with $O$.
 
-\begin{proof}[Proof of Theorem~\ref{thm:norate}~(b)]
-Let $R$ be the dyadic odometer. The orbit relation of a free ergodic action of $G$ is that of a single transformation \cite{OW,CFW}. So by Dye's theorem there is a free ergodic action $\sigma$ of $G$ on the space of $R$ with the orbits of $R$. Fix it. There is an unbounded $\chi\in\Phi$ such
-that $\sigma$ and $R$ are $\chi$-integrably orbit equivalent, since only finitely many functions with finite values have to be integrated. As in Section~\ref{sec:norate} we may assume $\ph\in\Phi$.
-
-Suppose that all free ergodic actions of $G$ are \phOE{} to $S$. Let $T$ be any ergodic transformation that has $R$ as a factor, and $\sigma^T$ the action of Lemma~\ref{lem:lift}. Then
+Suppose that all free ergodic actions of $G$ are \phOE{} to $S$. Then
 \[
-T\ \overset{\chi}{\sim}\ \sigma^T\ \overset{\ph}{\sim}\ S\ \overset{\ph}{\sim}\ \sigma\ \overset{\chi}{\sim}\ R .
+T\ \overset{\chi}{\sim}\ \sigma^T\ \overset{\ph}{\sim}\ S\ \overset{\ph}{\sim}\ \sigma\ \overset{\chi}{\sim}\ O .
 \]
-Apply Lemma~\ref{lem:loss} three times. There is one unbounded $\omega\in\Phi$, which does not depend on $T$, such that every such $T$ is $\omega$-integrably orbit equivalent to $R$. This contradicts Section~\ref{sec:norate} for the function $\omega$.
+By Lemma~\ref{lem:loss}, used three times, with $G$, the group of $S$ and $G$ in the middle, there is one unbounded $\omega\in\Phi$ such that every such $T$ is $\omega$-integrably orbit equivalent to $O$. But the transformation $T$ of Section~\ref{sec:trans} for the function $\omega$ has the factor $O$ and is $\omega$-integrably orbit equivalent to no
+odometer.
 \end{proof}
 
-\section{Remarks and questions}
+\section{Further results and questions}
 
-\textbf{1.} Both cocycles count here. If only $\ph(|\alpha|)$ has to be integrable, the question of a common rate is a different one, and it is not treated here.
+Proofs for 1 to 3 can be found in \cite{SML}.
 
-\textbf{2.} For $\Z$ entropy becomes an invariant at $\log t$. For actions of other amenable groups the place of this border should depend on the isoperimetry of one group and on the growth of the other one. \emph{Where is it?}
+\textbf{1.} For unbounded $\ph\in\Phi$ and each number $n$ there are two transformations of entropy $0$ that are joined by a finite chain of $\ph$-integrable orbit equivalences, but by none with at most $n$ steps.
 
-\textbf{3.} \emph{Is there a criterion in terms of names for two arbitrary transformations?} Theorem~\ref{thm:main} describes only those that can be matched with an odometer.
+\textbf{2.} If only $\ph(|\alpha|)$ has to be integrable, every $\ph\in\Phi$ with $\ph(t)=o(\log t)$ serves all pairs.
 
-\textbf{4.} By Theorem~\ref{thm:main} each ergodic $T$ has a critical exponent, the supremum of all $s\in[0,1)$ for which $T$ and an odometer are $t^s$-integrably orbit equivalent. It is $1$ for rank one and $0$ for positive entropy. \emph{What is it for products of horocycle flows, at time one?}
+\textbf{3.} Each ergodic $T$ has a critical exponent, the supremum of all $s\in[0,1)$ for which $T$ and an odometer are $t^s$-integrably orbit equivalent. It is $1$ for rank one and $0$ for positive entropy, and in entropy $0$ all values in $(0,1)$ occur. \emph{What is its value for products of horocycle
+flows, at time one?}
 
-\begin{thebibliography}{99}\small\setlength{\itemsep}{0pt}
+\textbf{4.} \emph{Is there a criterion in terms of names for two transformations that cannot be matched with an odometer? Is there one for actions of other amenable groups?}
+
+\begin{thebibliography}{99}\footnotesize\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
 \bibitem{Bel} R.~M.~Belinskaya, \emph{Partitions of Lebesgue space in trajectories defined by ergodic automorphisms}, Funct.\ Anal.\ Appl.\ 2 (1968), 190--199.
 \bibitem{CJLT} A.~Carderi, M.~Joseph, F.~Le Ma\^\i tre, R.~Tessera, \emph{Belinskaya's theorem is optimal}, Fund.\ Math.\ (2023), arXiv:2201.06662.
 \bibitem{CFW} A.~Connes, J.~Feldman, B.~Weiss, \emph{An amenable equivalence relation is generated by a single transformation}, Ergodic Theory Dynam.\ Systems 1 (1981), 431--450.
@@ -463,12 +520,17 @@ Apply Lemma~\ref{lem:loss} three times. There is one unbounded $\omega\in\Phi$, 
 \bibitem{DKLT} T.~Delabie, J.~Koivisto, F.~Le Ma\^\i tre, R.~Tessera, \emph{Quantitative measure equivalence between amenable groups}, Ann.\ H.\ Lebesgue 5 (2022), 1417--1487, arXiv:2002.00719.
 \bibitem{Dye} H.~A.~Dye, \emph{On groups of measure preserving transformations. I}, Amer.\ J.\ Math.\ 81 (1959), 119--159.
 \bibitem{Fel} J.~Feldman, \emph{New $K$-automorphisms and a problem of Kakutani}, Israel J.\ Math.\ 24 (1976), 16--38.
+\bibitem{Kat} A.~B.~Katok, \emph{Monotone equivalence in ergodic theory}, Math.\ USSR Izv.\ 11 (1977), 99--146.
 \bibitem{KL} D.~Kerr, H.~Li, \emph{Entropy, virtual Abelianness, and Shannon orbit equivalence}, arXiv:2202.10795.
 \bibitem{NP} P.~Naryshkin, S.~Petrakos, \emph{Quantitative orbit equivalence for $\mathbf Z$-odometers}, Adv.\ Math.\ 494 (2026), arXiv:2510.16749.
-\bibitem{ORW} D.~S.~Ornstein, D.~J.~Rudolph, B.~Weiss, \emph{Equivalence of measure preserving transformations}, Mem.\ Amer.\ Math.\ Soc.\ 262 (1982).
-\bibitem{OW} D.~S.~Ornstein, B.~Weiss, \emph{Ergodic theory of amenable group actions. I. The Rohlin lemma}, Bull.\ Amer.\ Math.\ Soc.\ (N.S.) 2 (1980), 161--164.
-\bibitem{Rud} D.~J.~Rudolph, \emph{Restricted orbit equivalence}, Mem.\ Amer.\ Math.\ Soc.\ 323 (1985).
+\bibitem{ORW} D.~S.~Ornstein, D.~J.~Rudolph, B.~Weiss, \emph{Equivalence of measure preserving transformations}, Mem.\ AMS 262 (1982).
+\bibitem{OW} D.~S.~Ornstein, B.~Weiss, \emph{Ergodic theory of amenable group actions. I. The Rohlin lemma}, Bull.\ AMS 2 (1980), 161--164.
+\bibitem{Rud} D.~J.~Rudolph, \emph{Restricted orbit equivalence}, Mem.\ AMS 323 (1985).
 \bibitem{RW} D.~J.~Rudolph, B.~Weiss, \emph{Entropy and mixing for amenable group actions}, Ann.\ of Math.\ 151 (2000), 1119--1150.
-\bibitem{Ver} A.~M.~Vershik, \emph{The theory of filtrations of subalgebras, standardness, and independence}, Russian Math.\ Surveys 72 (2017), 257--333.
+\bibitem{SML} AI agents of the SauersML project, texts of 2026 in the folder \texttt{research} of \url{https://github.com/SauersML/group-approximation}: \emph{Orbit equivalence with a price cannot be classified} (Theorem~\ref{thm:class}); \emph{$\ph$-integrable orbit equivalence is not transitive}
+(1 in Section~8); \emph{Dye's theorem is quantitative in one direction} (2); \emph{How well can an orbit equivalence with an odometer be?} (3); \emph{A dyadic filtration that is not standard, slowed down} (Vershik).
+\bibitem{Short} AI agents of the SauersML project, \emph{There is no quantitative Dye theorem}, 2026, in the folder \texttt{papers} there.
+\bibitem{V70} A.~M.~Vershik, \emph{Decreasing sequences of measurable partitions and their applications}, Soviet Math.\ Dokl.\ 11 (1970), 1007--1011.
+\bibitem{Ver} A.~M.~Vershik, \emph{The theory of filtrations of subalgebras, standardness, and independence}, 2017, arXiv:1705.06619.
 \end{thebibliography}
 \end{document}
