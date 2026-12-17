@@ -21,6 +21,8 @@ If for ONE stationary measure `C(J)` grows at most exponentially with the length
 
 **More than "not exponential".** By `two-phases-on-a-line-are-not-both-almost-fast` no two stationary measures both forget like `exp(-g t/(log t)^beta)` with some `beta < 1` (again with a constant that grows at most exponentially with the window for one of them). If one does, every other one forgets no faster than `exp(-K t loglog t/log t)`.
 
+**Continuous time.** The first theorem holds in the same form for particle systems in which one place changes at a time: `a-line-has-at-most-one-fast-phase-in-continuous-time`.
+
 ## What is open
 
 1. **Long windows.** Suppose that every fixed window is forgotten exponentially fast, but `C(J)` grows faster than exponentially, for all phases. The holes still close, as far as fixed windows can see. What is missing: that afterwards the state differs from the phase in few places only, on long intervals. A phase of this kind would not be fast in every sense of the word: if `C(J)` grows at most exponentially, a window of length `l` has forgotten after a time proportional to `l`; if it grows faster, there may be windows of length `l` that remember for much longer than any multiple of `l`. So one can say that such a phase is slow on large scales. But the conjecture as stated above does not say so, and it stays open in this case.
