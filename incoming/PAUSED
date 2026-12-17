@@ -1,23 +1,6 @@
 # Lanes that are not built for now, one name in a line. The workflow lean-lanes reads this file.
-# The files of these are contained in ising-t2, whose log shows the errors of all layers:
-ising-bubbles
-ising-columns
-ising-cylinder
-ising-flat
-ising-frame
-ising-group-gas
-ising-groups
-ising-groups-relax
-ising-mass-form
-ising-path-glue
-ising-pieces
-ising-rearrange
-ising-rearrange-paths
-ising-region
+# Holds one file that is not in the library, Ising/RearrangeMass.lean:
 ising-shift
-ising-tie
-ising-true-law
-ising-walls-count
 # Paused by their authors:
 orderable-laws
 cheap-shuffles

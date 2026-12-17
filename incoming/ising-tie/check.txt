@@ -1,2 +1,0 @@
-# ising-tie, 2026-12-17 13:00: Typical interfaces: closed under the removal of a group, and seldom not typical
-GroupApproximation.Ising.TypicalInterfaces ColdIsing.TypicalInterfaces.IsTypical.mono ColdIsing.TypicalInterfaces.remove_mem ColdIsing.TypicalInterfaces.IsTypical.inSlab ColdIsing.TypicalInterfaces.exists_fewGroups ColdIsing.TypicalInterfaces.isRare ColdIsing.TypicalInterfaces.isTypical_of_setting ColdIsing.TypicalInterfaces.exists_chance_not_typical_le ColdIsing.TypicalInterfaces.exists_typicalInterfaces

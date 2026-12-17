@@ -1,2 +1,0 @@
-# ising-path-glue, 2026-12-17 13:00: Cold Ising model: two families of paths of sets, one after the other
-GroupApproximation.Ising.PathGlue Bubbles.Labelled.glue Bubbles.Labelled.sum_le Bubbles.Labelled.mono Bubbles.joined_first Bubbles.joined_last

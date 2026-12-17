@@ -1,3 +1,0 @@
-# ising-mass-form, 2026-12-17 13:00: Cold Ising model: the law of a flat interface in a long cylinder, by the cluster expansion
-GroupApproximation.Ising.InterfaceWeight ColdIsing.InterfaceWeight.sum_all_clusters_le ColdIsing.InterfaceWeight.log_Z_near ColdIsing.InterfaceWeight.massOf_near
-GroupApproximation.Ising.MassForm ColdIsing.Frame.massForm

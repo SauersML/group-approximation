@@ -1,4 +1,0 @@
-# ising-group-gas, 2026-12-17 13:00: Ising model: groups of walls can be removed and hardly influence each other
-GroupApproximation.Ising.GroupGas ColdIsing.GroupGas.cutSum_away_eq ColdIsing.GroupGas.abs_cutSum_sub_le ColdIsing.GroupGas.abs_cutSum_double_le ColdIsing.GroupGas.cutAbs_over_le ColdIsing.GroupGas.cutAbs_both_le
-GroupApproximation.Ising.GroupCount ColdIsing.GroupGas.load_le_two ColdIsing.GroupGas.card_visible_le ColdIsing.GroupGas.exists_one_group ColdIsing.GroupGas.exists_two_groups
-GroupApproximation.Ising.GroupRemoval ColdIsing.Frame.slabRemoval ColdIsing.Frame.removal ColdIsing.Frame.influence ColdIsing.Frame.groupsRelax_of_two_le ColdIsing.Frame.rareGroups_of_two_le
