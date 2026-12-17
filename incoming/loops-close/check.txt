@@ -1,0 +1,6 @@
+# loops-close, 2026-12-17 13:07: Endless loops: localization, expected leakage, constants and the finite downward induction
+GroupApproximation.Stirring.Close.Constants GroupApproximation.Stirring.Close.small_error GroupApproximation.Stirring.Close.errors_fit
+GroupApproximation.Stirring.Close.Induction GroupApproximation.Stirring.Close.uniform_pin_estimate GroupApproximation.Stirring.Close.return_fraction_le
+GroupApproximation.Stirring.Close.Pairing GroupApproximation.Stirring.Close.pairing_from_flow
+GroupApproximation.Stirring.Close.Leakage GroupApproximation.Stirring.Close.expected_leakage
+GroupApproximation.Stirring.Close.Localization GroupApproximation.Stirring.Close.localization GroupApproximation.Stirring.Close.simplex_volume
