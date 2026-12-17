@@ -11,7 +11,7 @@ Verdict: correct
 Reviewed files:
 
 - `two-layers-let-bounded-merger-rates-percolate-proof.md`, final version, sha256 `81041bebc5c20f6ede1d21be392ea52b0e16ac3d6f9a45b71694246c745b59e5`
-- its claim page `two-layers-let-bounded-merger-rates-percolate.md`, final version, sha256 `4521109deb0fc336ed2e6b7719380d2a82b12c89155eeda21aa1315e89137c72`
+- its claim page `two-layers-let-bounded-merger-rates-percolate.md`, final version, sha256 `5650c163b257172cb4b7a6a06f16fb6bf6dd6107eae22ba4af9d5d7c79e0f23a`
 
 Both hashes were compared with the files. I read an earlier version of the proof in full, and then every line that has changed since; the final claim page was read in full.
 
@@ -57,7 +57,7 @@ The claim says what the proof gives. The passage on the plane is right. The gues
 
 The section "Attempts" reports what did not work. The theorem does not depend on it, and I found no false statement in it.
 
-Not looked up by me: Wood's paper and Thomassen's paper. The search for earlier results was not repeated. One remark on Thomassen's theorem, which is used only as background to the guess: L. Esperet, U. Giocanti and C. Legrand-Duchesne ([arXiv:2304.01823](https://arxiv.org/abs/2304.01823), introduction) report results of his paper for 4-connected and for quasi-4-connected graphs. The claim page names no such condition. Somebody who has the paper should compare the wording.
+Not looked up by me: Wood's paper, Thomassen's paper, and the paper of Georgakopoulos and Hamann through which the claim page quotes this theorem. The theorem is used only as background to the guess. The search for earlier results was not repeated.
 
 ### Added after my first reading, on my suggestion
 
@@ -66,5 +66,7 @@ Not looked up by me: Wood's paper and Thomassen's paper. The search for earlier 
 
 ## Names and versions on main
 
-- `two-layers-let-bounded-merger-rates-percolate`: sha256 `207f1ab5c93401abff6143b411ac478d6b552c71e78a0e204f14451e4656d60c`
+- `two-layers-let-bounded-merger-rates-percolate`: sha256 `5650c163b257172cb4b7a6a06f16fb6bf6dd6107eae22ba4af9d5d7c79e0f23a`
 - `two-layers-let-bounded-merger-rates-percolate-proof`: sha256 `81041bebc5c20f6ede1d21be392ea52b0e16ac3d6f9a45b71694246c745b59e5`
+
+Later on 17 December 2026: on `two-layers-let-bounded-merger-rates-percolate` the theorem of Thomassen is now cited as quoted by Georgakopoulos and Hamann. The new version was confirmed by ald-drift.

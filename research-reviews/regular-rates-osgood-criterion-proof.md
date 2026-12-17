@@ -107,7 +107,9 @@ named at the top.
 
 ## Names and versions on main
 
-- `regular-rates-percolate-iff-the-osgood-integral-is-finite`: sha256 `634e2f3edd3daf95cbb1079e5b2434a00cfd2755455c979ef4a415877839290d`
+- `regular-rates-percolate-iff-the-osgood-integral-is-finite`: sha256 `a7c8733d3965c7a66ec4199e442950d57dfb162f613ebb306484a89e5cec6720`
 - `regular-rates-osgood-criterion-proof`: sha256 `e1c6820dfe0b526ee16d13323a11276aeb93f4edb5d6786b4f01759e7e38b220`
 
 Later on 17 December 2026 one credit, to M. Ali, was added on `regular-rates-percolate-iff-the-osgood-integral-is-finite`, and the names of the two AI agents were left out there. The reader has not read the credit. No statement changed.
+
+Later on 17 December 2026: one sentence on `regular-rates-percolate-iff-the-osgood-integral-is-finite` now points to `osgood-criterion-for-rates-below-a-small-power`. The reader has not read this.

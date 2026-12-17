@@ -19,7 +19,7 @@ with constants `c, C > 0`. Since `L(A,B) ≤ 4 min(|A|,|B|)`, this includes the 
 
 * **(a)** If `I(h) = ∞`, there is no percolation: on the tori `(Z/nZ)^2`, for every `T`, the diameter of the empire of 0 at time `T` is bounded in probability, uniformly in `n`. Only the upper bound for `r` is needed.
 * **(b)** If `I(h) < ∞`, there is percolation. Only the lower bound is needed, and no bound on the growth of `h`; this follows from part (b) of `empires-percolate-iff-the-osgood-integral-is-finite`.
-* **(c)** If `I(h) < ∞`, the upper bound for `r` implies that on tori all empires stay bounded in probability up to some time `t* > 0`, uniformly in `n`.
+* **(c)** If `I(h) < ∞`, the upper bound for `r` implies that on tori the empire of 0 stays bounded in probability up to some time `t* > 0`, uniformly in `n`.
 
 **An example that is not regular.** Let `h = H_i` on `[x_i, x_{i+1})` with `H_i = x_i^η` and `log x_{i+1} = H_i/i`, where `x_1` is so large that the `x_i` increase, and `h = H_1` below `x_1`. Shortly before `x_{i+1}` the value of `h` is `i log x_{i+1}`, and at `x_{i+1}` it jumps up to the power `x_{i+1}^η`. This happens infinitely often. Still `I(h)` is infinite, like the sum of `1/i`, and there is no percolation. The remark on irregular `h` in `regular-rates-osgood-criterion-proof` does not cover this example.
 

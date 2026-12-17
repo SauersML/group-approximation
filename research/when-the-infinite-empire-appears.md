@@ -15,7 +15,7 @@ Merging starts from single cells of the square lattice. `|A|` is the area and `L
 
 * **(a)** If `r(A,B) ≤ f(4 min(|A|,|B|))`, all empires are finite up to the time `c_1 ∫_{c_2}^∞ dx/(x f(x))`, with universal constants `c_1, c_2 > 0`. This covers `r ≤ f(L(A,B))`. It holds in the plane, and on tori uniformly in their size.
 * **(b)** If `r(A,B) ≥ f(L(A,B))` and `I(f) < ∞`, there is an infinite empire at the time `C (1/f(1) + I(f))` with probability at least `1/2`, with a universal constant `C`. If the process is ergodic, the probability is 1.
-* **(c)** If `r(A,B) ≤ h(|A| + |B|)` with a nondecreasing `h` with `h(x^2) ≤ D h(x)`, then on tori, uniformly in their size, all empires stay bounded up to some time `t* > 0` that depends on `h` only. (The proof is written for `h(max(|A|,|B|))`. As in the Corollary of `regular-rates-osgood-criterion-proof`, the condition on `h` gives the step to `|A| + |B|`.)
+* **(c)** If `r(A,B) ≤ h(|A| + |B|)` with a nondecreasing `h` with `h(x^2) ≤ D h(x)`, then on tori, uniformly in their size, the empire of 0 stays bounded in probability up to some time `t* > 0` that depends on `h` only. (The proof is written for `h(max(|A|,|B|))`. As in the Corollary of `regular-rates-osgood-criterion-proof`, the condition on `h` gives the step to `|A| + |B|`.)
 
 We do not construct the process in the plane. The statements hold for every process with these rates.
 

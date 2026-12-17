@@ -22,7 +22,7 @@ Nothing else is assumed about `h`; it may have jumps. Let `I(h) = ∫_1^∞ dx/(
 * **(a)** If `I(h) = ∞`, then `sup_n P_n(diam of the empire of 0 at time T ≥ M) → 0` as `M → ∞`, for every `T`.
 * **(b)** If `I(h) < ∞`, the same holds for every `T < t*`, with some `t* > 0` that depends on `h` only.
 
-**Corollary.** Let `c h(max(1, L(A,B)/4)) ≤ r(A,B) ≤ C h(2|A| + 2|B|)` with constants `c, C > 0`. There is percolation if and only if `I(h) < ∞`, in the sense of [R]. In this case, on tori, all empires stay bounded in probability up to some time `t* > 0`, uniformly in `n`.
+**Corollary.** Let `c h(max(1, L(A,B)/4)) ≤ r(A,B) ≤ C h(2|A| + 2|B|)` with constants `c, C > 0`. There is percolation if and only if `I(h) < ∞`, in the sense of [R]. In this case, on tori, the empire of 0 stays bounded in probability up to some time `t* > 0`, uniformly in `n`.
 
 Since `L(A,B) ≤ 4 min(|A|,|B|)`, this covers `r = h(L(A,B))`, `h(min(|A|,|B|))`, `h(max(|A|,|B|))` and `h(|A| + |B|)`. For an `h` that jumps, `h(L/4)` can be much smaller than `h(L)`, so the factors have to be written.
 

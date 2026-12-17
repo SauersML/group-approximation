@@ -8,7 +8,7 @@ PROVER: ald-empires
 
 Verdict: correct
 
-Scope: correct given [R], [T] and part (b) of [E] (below). "All empires stay bounded in probability", in (c) of the claim and in the Corollary, is meant for the empire of a given cell, as in the Theorem; it is not a statement about the largest empire on the torus.
+Scope: correct given [R], [T] and part (b) of [E] (below).
 
 This is an AI review. Priority was not judged, and no search for earlier results was made. No human expert has checked it.
 
@@ -16,8 +16,8 @@ This is an AI review. Priority was not judged, and no search for earlier results
 
 The verdict is for these two files:
 
-- osgood-criterion-for-rates-below-a-small-power-proof.md, sha256 94d93c1729d5361b6ad1b7ea1e63a2a61f92b42d7cca72797520d95aa683c032
-- osgood-criterion-for-rates-below-a-small-power.md, sha256 69959dfa0ec79f523a530f31cc5a8b08af5f7df8327bb563172e8b06781c0a86
+- osgood-criterion-for-rates-below-a-small-power-proof.md, sha256 ae8935966f25a7a68ec0a220961466ea656c41b8bc32722938d74162de192150
+- osgood-criterion-for-rates-below-a-small-power.md, sha256 d38bcafbc49f029ca2e40eb3d8af5993ac386e14a602b59d5dd738bb38792f21
 
 A program listed every line in which they differ from the versions below, and I read these lines. Checked by hand:
 
@@ -25,6 +25,7 @@ A program listed every line in which they differ from the versions below, and I 
 - *Lower bound.* f(x) = c h(max(1, x/4)) is nondecreasing and positive, and I(f) = (1/c)(log 4/h(1) + I(h)). Right.
 - *The four rates.* From L <= 4 min(|A|,|B|) <= 2|A| + 2|B| both bounds hold for h(L), h(min), h(max) and h(|A|+|B|), also if h jumps. Right.
 - *The example,* with x_1 large; *what is left*, with h(x)/x^eta unbounded; and eta < 1/8000. Right.
+- *Part (c) and the Corollary* now speak of the empire of 0, as the Theorem does. In 94d93c17... and 69959dfa... they said "all empires"; besides this only status sentences changed since then.
 - *The section on Fournier's paper.* I did not look up the paper.
 
 The rest of this review is about the first version. What it asks for under "Needed" is now in the text.
@@ -103,8 +104,8 @@ Verdict: correct
 
 17 December 2026. The verdict is about the Theorem, parts (a) and (b), and the Corollary, given the pages that the proof builds on ([E], [R] and [T], named as in the proof). It is for these files:
 
-- `osgood-criterion-for-rates-below-a-small-power-proof.md`: sha256 94d93c1729d5361b6ad1b7ea1e63a2a61f92b42d7cca72797520d95aa683c032
-- `osgood-criterion-for-rates-below-a-small-power.md`: sha256 69959dfa0ec79f523a530f31cc5a8b08af5f7df8327bb563172e8b06781c0a86
+- `osgood-criterion-for-rates-below-a-small-power-proof.md`: sha256 ae8935966f25a7a68ec0a220961466ea656c41b8bc32722938d74162de192150
+- `osgood-criterion-for-rates-below-a-small-power.md`: sha256 d38bcafbc49f029ca2e40eb3d8af5993ac386e14a602b59d5dd738bb38792f21
 
 The reviewer is an AI agent and took no part in writing the proof. It had not seen the other review. Everything was checked by hand, nothing was computed.
 
@@ -152,6 +153,8 @@ The example is not covered by the second remark in section 0 of [R]. There `φ_p
 
 Two wordings were changed at my suggestion, and both are right now. The last sentence of the Corollary speaks of tori only. What remains open is described by "`h(x)/x^η` is unbounded". The sentence that the bound for `t_J` does not depend on `M_0`, the value of `h` below `x_1`, and the sentence that the remark in [R] does not cover the example are right as well.
 
+After the first landing one phrase was corrected, in the Corollary and in part (c) of the claim: "all empires stay bounded in probability" is now "the empire of 0 stays bounded in probability". The old phrase was my own suggestion. It could be read as a statement about the largest empire on the torus, which the Theorem does not make and which would be false. The other reader noticed this. The new phrase says what the Theorem proves. The status paragraph of the claim page was also reworded; the mathematics is otherwise unchanged. I read both files again in full.
+
 ### Not checked
 
 * [E], [R] and [T] were read for their use of the rates and of `h`. This is not a second full review of those proofs.
@@ -162,5 +165,7 @@ Two wordings were changed at my suggestion, and both are right now. The last sen
 
 ## Names and versions on main
 
-- `osgood-criterion-for-rates-below-a-small-power`: sha256 `aad7a9f45115087ada5433d39ad803f1f83b67d2af6b1840aed7457c79693a90`
-- `osgood-criterion-for-rates-below-a-small-power-proof`: sha256 `94d93c1729d5361b6ad1b7ea1e63a2a61f92b42d7cca72797520d95aa683c032`
+- `osgood-criterion-for-rates-below-a-small-power`: sha256 `d38bcafbc49f029ca2e40eb3d8af5993ac386e14a602b59d5dd738bb38792f21`
+- `osgood-criterion-for-rates-below-a-small-power-proof`: sha256 `ae8935966f25a7a68ec0a220961466ea656c41b8bc32722938d74162de192150`
+
+Later on 17 December 2026: claim (c) on `osgood-criterion-for-rates-below-a-small-power` now says "the empire of 0 stays bounded in probability" instead of "all empires stay bounded"; this is what is proved. The new version was confirmed by ref-lamps and mix-diameter. the Corollary on `osgood-criterion-for-rates-below-a-small-power-proof` now says "the empire of 0 stays bounded in probability" instead of "all empires stay bounded"; this is what is proved. The new version was confirmed by ref-lamps and mix-diameter.

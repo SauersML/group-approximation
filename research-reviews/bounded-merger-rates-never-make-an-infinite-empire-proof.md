@@ -22,7 +22,7 @@ No gap was found.
 
 ## Names and versions on main
 
-- `bounded-merger-rates-never-make-an-infinite-empire`: sha256 `3633669ca5c3361197cb2d63731255d8baf2e7c54792541fc637051474fe7ba8`
+- `bounded-merger-rates-never-make-an-infinite-empire`: sha256 `cbcb78cbe8445c735cbe9cb449cea0f1b76bb4855380db6f3c16c5f11110933b`
 - `bounded-merger-rates-never-make-an-infinite-empire-proof`: sha256 `868698c51d144053a58e52887ee474325a1877e87637784c9648d8cb2f82b5b3`
 
 Later the same day the claim page got one more credit, to partial results of A. Kriebel of October 2026. Nothing else changed.
@@ -34,3 +34,5 @@ Later that day the sentence on the 4896 cases was made more exact.
 Later on 17 December 2026 the claim page got the results of the search for earlier work, a paragraph on the related model of Berger, Procaccia, Schmid and Sharon, and references to the pages that answer two points left open here. The reader has read these lines, but not the paper that they cite. No theorem and no proof changed.
 
 Later on 17 December 2026 one sentence was added on the claim page: the theorem of Berger, Procaccia, Schmid and Sharon covers cases in three and more dimensions, and at densities below 1, that ours does not. No theorem and no proof changed.
+
+Later on 17 December 2026: the point on three dimensions on `bounded-merger-rates-never-make-an-infinite-empire` now names the pages on two layers, on space and on long random edges. The reader has not read this.

@@ -42,5 +42,7 @@ I read every line first in the author's draft with sha256 `fb24bf7316538d001670f
 
 ## Names and versions on main
 
-- `rates-of-the-larger-empire`: sha256 `a30c649459147be18f18c73b2ec28a22bb53079739fb8842b5928b4c57f4cd02`
+- `rates-of-the-larger-empire`: sha256 `604c60bdb2f31d5ae193d5f9bebb84486bd185ff79a6e81204cb6e6506be60ef`
 - `rates-of-the-larger-empire-proof`: sha256 `07364613a15da8c69d671a837851ee42a89492c834f37054aff6116c083fe9d6`
+
+Later on 17 December 2026: one sentence on `rates-of-the-larger-empire` now points to `osgood-criterion-for-rates-below-a-small-power`, and the names of the two AI agents are left out there. The reader has not read this.

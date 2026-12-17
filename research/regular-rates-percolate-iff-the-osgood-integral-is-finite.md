@@ -38,7 +38,7 @@ Some condition on `h` is needed. By part (b) of `rates-of-the-larger-empire` the
 
 ## What is not answered
 
-* Functions `h` with `I(h) = ∞` that are not regular, if the rate depends on the larger empire. Both answers occur.
+* Functions `h` with `I(h) = ∞` that are not regular, if the rate depends on the larger empire. Both answers occur. If `h` stays below a small fixed power, there is no percolation, see `osgood-criterion-for-rates-below-a-small-power`.
 * Rates that are not between `c h(L)` and `C h(|A| + |B|)` for one regular `h`, for example rates that are large for some sizes and tiny for others.
 * The plane itself in (a). The claim holds there for all processes that are limits of processes on tori. A process that is only known to have these rates might have empires that come in from infinity.
 * Three dimensions.

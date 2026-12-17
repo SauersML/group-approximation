@@ -17,9 +17,9 @@ This is an AI review. Priority was not judged, and no search for earlier results
 The verdict is for these two files:
 
 - when-the-infinite-empire-appears-proof.md, sha256 dec1cb52d3606bc2056208ac96cfbefd5c373319862a4c051b000702b553521a
-- when-the-infinite-empire-appears.md, sha256 26a3dd7ec990a8c15c3ee0613295bede8dbc6632311a10c3a67cc8342e1e221a
+- when-the-infinite-empire-appears.md, sha256 369599b4024f082c7da4698e5283ebc8f86e7212ee4b06392ceded2adbff7c43
 
-The claim page has changed once more since the first final version (4cedb2c9...): a section "Related" and the sentence on the search. A program showed that nothing else changed. The statement is the same. I did not look up the papers named there. If the model of Berger, Procaccia, Schmid and Sharon is as described, it is right that part (b) does not apply to it.
+The claim page has changed since the first final version (4cedb2c9...): a section "Related", status sentences, and in part (c) "the empire of 0 stays bounded in probability" instead of "all empires stay bounded". A program showed that nothing else changed. The new wording of (c) is the exact one, and it is what the proof shows. I did not look up the papers named there. If the model of Berger, Procaccia, Schmid and Sharon is as described, it is right that part (b) does not apply to it.
 
 A program listed every line in which they differ from the versions that I had read in full (hashes below), and I read these lines. Two places changed in the proof, both right:
 
@@ -111,5 +111,7 @@ referee. I had no part in finding or writing the proof.
 
 ## Names and versions on main
 
-- `when-the-infinite-empire-appears`: sha256 `cf62c8ae6339c9b7669253e078d70470aaa9df4d60a19287355c9891ceadb7ad`
+- `when-the-infinite-empire-appears`: sha256 `369599b4024f082c7da4698e5283ebc8f86e7212ee4b06392ceded2adbff7c43`
 - `when-the-infinite-empire-appears-proof`: sha256 `dec1cb52d3606bc2056208ac96cfbefd5c373319862a4c051b000702b553521a`
+
+Later on 17 December 2026: claim (c) on `when-the-infinite-empire-appears` now says "the empire of 0 stays bounded in probability" instead of "all empires stay bounded"; this is what is proved. The new version was confirmed by ref-lamps.
