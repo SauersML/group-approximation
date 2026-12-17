@@ -443,7 +443,6 @@ theorem word_triangle (hf : P.Labels Λ f) {x y z : W} (h1 : P.d x y z ∉ Λ)
     List.map_append, List.prod_append, List.prod_append, List.prod_append, eA, eC]
   exact key _ _ _ _ hB
 
-variable {f} in
 end Words
 
 /-- At most 9 levels are exceptional for a triangle, whatever the threshold is. -/
