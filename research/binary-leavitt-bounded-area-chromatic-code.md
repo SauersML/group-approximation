@@ -33,6 +33,8 @@ theorem then gives full MF collapse of `Delta`.
 
 ## Attempts
 
+* **Complete graphs and shift graphs, any words (2026-12-17).** Closed by `gem-bounded-pigeonhole-gives-nothing`, consequence 3: in a finitely presented group no nontrivial mark has bounded-area codes on arbitrarily large complete graphs or shift graphs, whatever the words are. A code can only live on graphs of unbounded chromatic number whose complete subgraphs and shift subgraphs have bounded size, for example graphs without short cycles.
+
 * **Two-transitive lamp addresses.**  Same-site and different-site
   commutators give the desired diagonal/off-diagonal table at the group level,
   but different representatives of one address differ by an arbitrary point

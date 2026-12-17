@@ -70,6 +70,8 @@ localization in `V` without an area bound.
 
 ## Attempts
 
+* **Complete graphs and shift graphs, any words (2026-12-17).** Closed by `gem-bounded-pigeonhole-gives-nothing`, consequence 3: in a finitely presented group no nontrivial mark has bounded-area codes on arbitrarily large complete graphs or shift graphs, whatever the words are. A code can only live on graphs of unbounded chromatic number whose complete subgraphs and shift subgraphs have bounded size, for example graphs without short cycles.
+
 **2026-09-19, swarm-0917-w17-w17-ptm-last1.**  Three approaches were tried.
 
 1. **Mark `z` directly.**  Dead at CCC1: no commutator equals `z^k` for

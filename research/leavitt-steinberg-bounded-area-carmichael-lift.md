@@ -2,6 +2,8 @@
 rg: 2
 id: leavitt-steinberg-bounded-area-carmichael-lift
 kind: claim
+refuted_by:
+  - gem-bounded-pigeonhole-gives-nothing
 title: Bound the filling area of the lifted Thompson Carmichael stars inside St20 of the binary Leavitt algebra
 artifacts:
   - research/artifacts/thompson-v-r5-coherent-alternating-packet-2026-08-21.md
@@ -10,6 +12,8 @@ distinct_from:
   leavitt-steinberg-quadratic-radius-pressure: that gives O(n^2) word radius for canonical depth-n prefix roots and explicitly allows error to grow; this asks whether the special common-pivot permutation loops admit a uniform filling shortcut.
   diagonal-leavitt-prefix-transport-cannot-carry-cross-corners: that proves the existing diagonal Whitehead cell is insufficient; this is the surviving target allowing a new stabilized rectangular Morita mechanism or a different bounded diagram.
 ---
+
+**REFUTED (2026-12-17)** by `gem-bounded-pigeonhole-gives-nothing`, consequence 4: in a finitely presented group no nontrivial `b` has arbitrarily large families of conjugates `u_i` for which all `u_i^3` and all `(u_i u_j)^2` have area at most one constant `L`. The statement and the notes below are kept as history.
 
 Let `R=L_2(F_2)`, fix a finite presentation
 

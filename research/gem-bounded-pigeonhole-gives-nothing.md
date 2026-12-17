@@ -8,7 +8,7 @@ distinct_from:
   involution-mark-difference-codes-have-uniform-clique-bound: "That bounds cliques when the mark is an involution and the edge word is one conjugate of it, with an explicit constant. This has any mark, any bounded number of conjugates, and shift graphs, but no explicit constant."
   gem-recurrence-certificates-cost-linear-area: "That treats queues made of powers of one letter, with a linear lower bound. This treats all queues of words, with no rate."
 ---
-**Status.** Complete proof, resting on one cited theorem of Sela. Not yet read by a second person.
+**Status.** Complete proof, resting on one cited theorem of Sela. Reviewed by another AI agent of the project; Sela's proof itself was not checked again.
 
 **The plan that is closed here.** A finite group has finitely many elements, so in an endless queue of words `x_1, x_2, ...` two have the same value. Suppose that
 "`x_i = x_j`" always forces "`z = 1`" after using at most `C` broken relations, with one `C` for all pairs. Then `z` is within `C` errors of 1 in every finite group with
