@@ -275,8 +275,6 @@ theorem mapDomain_smul_apply {X : Type} [MulAction G X] (g : G) (x : X →₀ �
 noncomputable def aug (X : Type) : (X →₀ ℤ) →+ ℤ :=
   Finsupp.liftAddHom fun _ => AddMonoidHom.id ℤ
 
-theorem aug_eq_sum {X : Type} (x : X →₀ ℤ) : aug X x = x.sum fun _ m => m := rfl
-
 theorem aug_single {X : Type} (x : X) (m : ℤ) : aug X (Finsupp.single x m) = m :=
   Finsupp.liftAddHom_apply_single _ _ _
 

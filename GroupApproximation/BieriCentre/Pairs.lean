@@ -138,11 +138,6 @@ lemma pair_snd {g : Amb ι R} (hg : g ∈ Pres ι R) (f v : ι →₀ R) :
   have h := hg f ((g⁻¹).1 v)
   rwa [fst_inv] at h
 
-lemma pair_fst {g : Amb ι R} (hg : g ∈ Pres ι R) (f v : ι →₀ R) :
-    pair f (g.1 v) = pair ((g⁻¹).2 f) v := by
-  have h := hg ((g⁻¹).2 f) v
-  rwa [snd_inv] at h
-
 /-- The second member of a pair is determined by the first. -/
 lemma pres_ext {g h : Amb ι R} (hg : g ∈ Pres ι R) (hh : h ∈ Pres ι R)
     (h1 : ∀ x, g.1 (e x) = h.1 (e x)) : g = h := by
@@ -382,8 +377,6 @@ def Upper (P : Subgroup Rˣ) : Subgroup (Amb ι R) where
       _ = ((c⁻¹ : Rˣ) : R) := by rw [← h3, one_mul]
 
 variable {P : Subgroup Rˣ}
-
-lemma upper_pres {g : Amb ι R} (hg : g ∈ Upper P) : g ∈ Pres ι R := hg.1
 
 lemma upper_low {g : Amb ι R} (hg : g ∈ Upper P) (x : ι) : Low x (g.1 (e x)) := (hg.2 x).1
 

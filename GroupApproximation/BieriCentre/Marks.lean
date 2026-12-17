@@ -202,18 +202,6 @@ lemma card_splits (L : List ι) : ∀ h, K.Mid h L →
     rw [splits, ih _ h2, K.card_s h1, List.length_cons]
     omega
 
-lemma splits_s (L : List ι) : ∀ h m, K.Mid h L → m ∈ K.M h → m ∉ L →
-    K.splits L (K.s m h) = K.s m (K.splits L h) ∧ m ∈ K.M (K.splits L h) := by
-  induction L with
-  | nil => exact fun h m _ hm _ => ⟨rfl, hm⟩
-  | cons k L ih =>
-    intro h m hL hm hmL
-    obtain ⟨h1, h2, _, h3⟩ := hL.tail
-    have hmk : m ≠ k := fun h => hmL (h ▸ List.mem_cons_self)
-    have h4 := ih (K.s k h) m h3 (K.M_s h k h1 m hm hmk) fun h => hmL (List.mem_cons_of_mem _ h)
-    rw [splits, splits, ← K.comm h m hm k h1 hmk]
-    exact h4
-
 /-- The order of the splits does not matter. -/
 lemma splits_erase (L : List ι) : ∀ h m, K.Mid h L → m ∈ L →
     K.splits (L.erase m) (K.s m h) = K.splits L h := by

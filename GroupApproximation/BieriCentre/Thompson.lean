@@ -448,29 +448,6 @@ lemma Forest.breaks_subset {n N : ℕ} {e : ℚ ≃o ℚ} (he : Forest n N e) (h
     rw [← mul_assoc, breaks_split _ h1 h2]
     exact ih.trans (Finset.subset_insert _ _)
 
-/-- (F6), first part: a midpoint of `h` that is a break point of a refinement is split there. -/
-theorem Forest.split_of_mem {n N : ℕ} {e : ℚ ≃o ℚ} (he : Forest n N e) {h : ℚ ≃o ℚ} {i : ℕ}
-    (h1 : 1 ≤ i) (h2 : i ≤ n) (hm : h ((i : ℚ) - 1 / 2) ∈ breaks N (h * e)) :
-    ∃ e', Forest (n + 1) N e' ∧ e = mu i * e' := by
-  rcases he.head_or h1 h2 with h3 | ⟨j, _, _, _, hj, _, _⟩
-  · exact h3
-  · obtain ⟨k, _, _, hk⟩ := mem_breaks.mp hm
-    rw [RelIso.mul_apply] at hk
-    have h4 : e (k : ℚ) = (i : ℚ) - 1 / 2 := h.injective hk
-    exact absurd (e.injective (h4.trans hj.symm)) (nat_ne_half k j)
-
-/-- (F6), second part: a refinement that splits no interval is trivial. -/
-theorem Forest.trivial_of_disjoint {n N : ℕ} {e : ℚ ≃o ℚ} (he : Forest n N e) {h : ℚ ≃o ℚ}
-    (hd : ∀ x ∈ mids n h, x ∉ breaks N (h * e)) : n = N ∧ e = 1 := by
-  rcases he.le.lt_or_eq with hlt | heq
-  · obtain ⟨i, e', h1, h2, he', rfl⟩ := he.head hlt
-    refine absurd ?_ (hd (h ((i : ℚ) - 1 / 2)) (mem_mids.mpr ⟨i, h1, h2, rfl⟩))
-    rw [← mul_assoc]
-    refine he'.breaks_subset (h * mu i) ?_
-    rw [breaks_split h h1 h2]
-    exact Finset.mem_insert_self _ _
-  · exact ⟨heq, he.eq_one heq.ge⟩
-
 /-- A forest is determined by its values at the ends of its leaves. -/
 theorem Forest.ext_breaks (d : ℕ) : ∀ {m n : ℕ} {e t : ℚ ≃o ℚ}, n = m + d → Forest m n e →
     Forest m n t → (∀ k : ℕ, 1 ≤ k → k < n → e (k : ℚ) = t (k : ℚ)) → e = t := by
