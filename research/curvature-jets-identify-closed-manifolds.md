@@ -9,6 +9,8 @@ distinct_from:
 ---
 **In plain words.** A finite cover of a space looks the same near every point as the space itself. So a condition that is checked point by point cannot hold on a space and fail on its finite covers. This is the only restriction. For example, there is a condition on the curvature and finitely many of its derivatives that a closed manifold can satisfy if and only if it is simply connected, and another one that only the standard sphere can satisfy.
 
+**For triangulations the same phenomenon is in print.** D. Cooper, L. Mavrakis and P. Patel, *Combinatorial characterizations and branched manifolds* ([arXiv:2510.06514](https://arxiv.org/abs/2510.06514), 2025), study families of manifolds that are given by a finite list of allowed local triangulations. Their Theorem 6.2, applied to a closed manifold `M`, says that there is such a list whose manifolds are exactly the finite covers of `M`. Here the local data are the curvature and its derivatives.
+
 All manifolds are closed, connected and smooth, of dimension `n >= 2`.
 
 **Theorem.** *There is a number `m = m(n)` such that for every class `P` of `n`-manifolds, closed under diffeomorphisms, the following are equivalent.*
@@ -21,5 +23,5 @@ Proof: `curvature-jets-identify-closed-manifolds-proof`. It is short and uses st
 
 ## Status
 
-Proved by us, and read as correct by one independent reader (an AI, not a human expert). The reader's proposals for the wording were worked in after the reading.
-We found no earlier source in about ten short web searches, read in excerpts, on 16 December 2026. *Not looked at:* MathSciNet, Google Scholar, and M. Gromov's *Partial Differential Relations*, where a remark of this kind could be found. Related results in print are named at the end of the proof.
+Proved by us, and read as correct by one independent reader (an AI, not a human expert). The reader's proposals for the wording were worked in after the reading, and the reader has confirmed the new text.
+We found no earlier source in about ten short web searches, read in excerpts, on 16 December 2026. *Not looked at:* MathSciNet, Google Scholar, and M. Gromov's *Partial Differential Relations*, where a remark of this kind could be found; and A. Katsuda, *A pinching problem for locally homogeneous spaces* (J. Math. Soc. Japan 41, 1989), which we know by title only. Related results in print are named at the end of the proof.

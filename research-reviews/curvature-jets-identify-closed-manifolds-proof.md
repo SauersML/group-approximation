@@ -43,3 +43,12 @@ Three web searches on 16 December 2026, read in excerpts, found no earlier state
 ## Not checked
 
 The section "The wall" and the open conjectures of the claim page.
+
+## Second reading
+
+The author has worked in the five proposals above. Versions covered by the verdict, with SHA-256:
+
+- `ea1f7ae1ecba4a8a68d27fd3d4137b2c1358e21b659f9486f71d1c55d03d299f`, page name `curvature-jets-identify-closed-manifolds-proof`
+- `b5698cdb04bc87bd5b9f090eec3ec2071b27d50ad1a22a2fbcd730d70f3614d3`, page name `curvature-with-derivatives-identifies-closed-manifolds-proof`
+
+These two differ from each other only in the page name and in the name of the target. I read the list of all differences from the version read first, and the new text once more from beginning to end. All changes are right: (1a), the weights in (1c), injectivity in Lemma 2, Section 4, and the word "guess" in Remark 2. New is Remark 4 with the credits. I agree with what it says about this proof; I have not looked up the three papers it names.

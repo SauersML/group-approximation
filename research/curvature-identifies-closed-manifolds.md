@@ -6,7 +6,9 @@ root: true
 title: "Every closed manifold of dimension at least five carries a metric whose curvature tensor identifies it up to finite covers, so curvature conditions can express exactly the properties that pass to finite covers"
 ---
 
-**OPEN. A question of our own of 16 December 2026; we found no earlier source for it.** A weaker form is proved and was read as correct by one independent reader (an AI): the statement is true if finitely many derivatives of the curvature may be used too, see `curvature-jets-identify-closed-manifolds`. Further partial results have proofs of ours that nobody else has read yet (see "What we can prove"): one derivative is enough from dimension 5 on, and in even dimensions the curvature tensor alone can tell the sphere from every other closed manifold.
+**PROVED for every dimension `n >= 41`:** `curvature-tensor-identifies-closed-manifolds`, read by two independent readers (AIs), one for each half. **For `n` from 9 to 40** it follows as soon as a finite computation of ranks has been done; this has run for 9, 10, 11 and 12, with success, and is not written up yet. **OPEN for `n = 5, 6, 7, 8`.** A question of our own of 16 December 2026; for curvature we found no earlier source. Two weaker statements hold in small dimensions too: with finitely many derivatives of the curvature (`curvature-jets-identify-closed-manifolds`), and for properties of the tangent bundle (`curvature-tensor-and-tangent-bundle`).
+
+**For triangulations the same phenomenon is in print.** D. Cooper, L. Mavrakis and P. Patel, *Combinatorial characterizations and branched manifolds* ([arXiv:2510.06514](https://arxiv.org/abs/2510.06514), 2025), study families of manifolds that are given by a finite list of allowed local triangulations. Their Theorem 6.2, applied to a closed manifold `M`, says that there is such a list whose manifolds are exactly the finite covers of `M`. They do not ask which families that pass to finite covers arise in this way, and curvature does not occur there.
 
 ## In plain words
 
@@ -27,13 +29,13 @@ The converse of Conjecture 2 is clear: a metric can be pulled back to a finite c
 **The two conjectures are equivalent.** *2 implies 1:* take for `P` the finite covers of `M`; `A(g)` is compact in `U`, so a neighbourhood of it lies in `U`. *1 implies 2:* first, 0 is not in `A(g)`. Otherwise every closed `n`-manifold, scaled up until it is almost flat, would be a finite cover of `M`, the sphere and the torus too, and the fundamental group of `M` would be finite and infinite.
 There are only countably many closed manifolds up to diffeomorphism. Take the neighbourhoods given by Conjecture 1 for the members of `P`, with compact closures that avoid 0. Scaling a metric multiplies its curvature by a constant, so we can scale them until they are pairwise disjoint. Let `U` be their union. A connected `N` with curvature in `U` has it in one of them, so `N` is a finite cover of a member of `P`. []
 
-**Small dimensions.** For `n = 2` both are false: if a metric on the sphere has its curvature in `U`, then `U` contains a positive number, and the projective plane has a metric with that constant curvature. For `n = 3` and `n = 4` we make no claim. Dimension 5 is where a count of dimensions begins to leave room (see "The wall").
+**Small dimensions.** For `n = 2` both are false: if a metric on the sphere has its curvature in `U`, then `U` contains a positive number, and the projective plane has a metric with that constant curvature. For `n = 3` and `n = 4` we make no claim. Dimension 5 is where a count of dimensions begins to leave room (see "What is left").
 
 ## Why it would matter
 
 - It would answer in one sentence what pointwise curvature can know about topology. So far there are single theorems: positive curvature on surfaces, positive Ricci curvature in dimension 3 (Hamilton 1982), quarter pinching (Brendle and Schoen 2009).
 - "Simply connected", "is the standard sphere", "has amenable fundamental group", "is aspherical" would each be a curvature condition. None of these looks like something that can be seen at a point.
-- The proof needs a tool that would be useful elsewhere: control of a metric when its curvature is only known to be *close* to given values, with no bound on how fast it changes.
+- The proof for `n >= 41` has a tool that may be useful elsewhere: control of a metric when its curvature is only known to be *close* to given values, with no bound on how fast it changes.
 
 ## What is known
 
@@ -46,41 +48,30 @@ There are only countably many closed manifolds up to diffeomorphism. Take the ne
 
 ## What we can prove
 
-**With derivatives** (read by one independent reader). *Both conjectures hold for every `n >= 2` if the curvature tensor `R` is replaced by the list `(R, ∇R, ..., ∇^m R)` with some `m` that depends on `n` only.* Proof: `curvature-jets-identify-closed-manifolds-proof`. *For `n >= 5` the pair `(R, ∇R)` is enough* (this sentence has not been read by anybody else yet).
+1. **From dimension 41 on both conjectures hold:** `curvature-tensor-identifies-closed-manifolds`.
+2. **With derivatives** both conjectures hold for every `n >= 2`, if `R` is replaced by the list `(R, ∇R, ..., ∇^m R)` with some `m` that depends on `n` only: `curvature-jets-identify-closed-manifolds`. For `n >= 5` the pair `(R, ∇R)` is enough: `curvature-tensor-and-tangent-bundle`.
+3. **The curvature tensor alone, small dimensions:** in even dimensions `n >= 4` it can tell the sphere from every other closed manifold, and orientable manifolds from the others; for `n >= 5` it sees several properties of the tangent bundle: `curvature-tensor-and-tangent-bundle`.
 
-*Idea.* For a generic metric this list, up to rotation, embeds `M` in a manifold `Q`. If the list of `N` is close to that of `M`, project `N` in `Q` to the nearest point of `M`. The last derivative in the list controls the differential of this map, so it is a local diffeomorphism from a closed manifold, hence a finite cover. []
+## What is left
 
-**With the curvature tensor alone**, as in the conjectures (not yet read by anybody else):
+The analysis in the proof for `n >= 41` works in every dimension in which a generic metric has two properties at every point. Write `R` for the curvature tensor and `S` for its derivative; `ξ^2∧H` are the products of a covector squared with a symmetric tensor (Kulkarni–Nomizu).
 
-1. *The sphere.* For every even `n >= 4` there is an open `O(n)`-invariant set `U` in `Curv` such that a closed `n`-manifold has a metric with curvature in `U` if and only if it is diffeomorphic to the standard sphere. Every condition that the round metric satisfies, such as positive or pinched curvature, allows projective space too. In odd dimensions `n >= 5`, `n ≠ 7`, there is still a `U` that `S^n` satisfies and projective space does not.
-2. *Orientation.* For even `n >= 4`, "orientable" is a curvature condition.
-3. *Properties of the tangent bundle.* For `n >= 5` the following are curvature conditions: to have a field of `k`-planes; to have an almost complex structure; for even `n`, to have Euler characteristic 0; for `n` divisible by 4, to be orientable and spin.
+- **G2.** `X·R` is not of the form `ξ^2∧H` for any `X ≠ 0` in `so(n)`. (The same with `S(v)` added, `v ≠ 0`, holds from dimension 5 on.)
+- **G3.** If `E` in `End(R^n)` and a linear map `X : R^n -> so(n)` are such that `v -> S(Ev) - X(v)·R` satisfies the second Bianchi identity, then `E` is a multiple of 1 and `X = 0`.
 
-*Idea.* For a generic metric on `M` the curvature tensor at a point determines the point and, up to sign, the frame. So a closed `N` with nearly the same curvature tensors has a map `f : N -> M` with `TN = L ⊗ f*TM` for some line bundle `L`. For the sphere, choose the generic metric close to the round one; then `N` is the sphere or projective space (Brendle and Schoen), and the second is not orientable. In odd dimensions other than 7 projective space has the wrong tangent bundle (Adams). []
+A generic metric has them at every point if the tensors that violate them have codimension larger than `n`. For `n >= 6` there are many more equations than unknowns. For `n = 5` there are 75 equations for 74 unknowns, so G3 should fail on a 3-dimensional set in every `M^5`.
 
-What is missing for the conjectures is that `f` can be deformed to a covering, **without any derivative of the curvature**.
+**A reduction to finitely many tensors** (ours, read as correct by one independent reader). *The bad tensors form a closed cone that is invariant under all rotations, also complex ones. If its codimension were at most `n`, it would meet every linear space of dimension `n+1`. Take a space spanned by `n+1` tensors of different weights under one circle of rotations. By Borel's fixed point theorem one of these `n+1` tensors would be bad.* So for each dimension it is enough to write down `n+1` tensors and to see that they are good, which is a computation of ranks modulo a prime.
 
-## The wall
+*Dimensions 9 to 40.* The computation has run for 9, 10, 11 and 12 and found enough good tensors. The others are under way.
 
-If only `R` is close, the map `f : N -> M` still exists, but nothing controls its differential. The curvature of `N` could jump back and forth, at finer and finer scales, between values that belong to different points of `M`. Then the map could fold, and `N` could be anything.
-
-At very fine scales such jumps obey a linear law, the linearised Bianchi identity. A single wave in direction `x` changes the curvature by a tensor of the form `(x·x) ∧ H`, with `H` symmetric (Kulkarni–Nomizu product). These tensors form a cone of dimension `(n^2+n-2)/2`. The set `A(g)` has dimension at most `n(n+1)/2`, and `Curv` has dimension `n^2(n^2-1)/12`. From `n = 5` on, two points of a generic `A(g)` should not differ by such a wave.
-But excluding single waves does not exclude all fine mixtures. **To exclude them is the wall.**
-
-## The idea
-
-Products of curvature behave well in the limit. If metrics converge and their curvatures converge only on average, then the average of `R ∧ R` is still the product of the averages: `R ∧ R` is a divergence up to small terms, as in the Gauss–Bonnet theorem. So a fine mixture of values `a` in `A(g)` with average `c` must satisfy
-
-    average of (a - c) ∧ (a - c)  =  0.                                  (*)
-
-- **Small jumps.** Near one value `a` the question is whether some linear function of `t ∧ t` is positive for all `t ≠ 0` tangent to `A(g)`. The products `t ∧ t` lie in a space of dimension 1, 15, 105, 490 for `n = 4, 5, 6, 7`; the quadratic forms on the tangent space have dimension 55, 120, 231, 406. So from `n = 7` on there is room for *every* quadratic form, and for a generic metric small jumps should be impossible. To be proved.
-- **Large jumps** between far apart values of `A(g)` are the open part. One has to choose `g` on a given `M` so that (*), together with the same law for `R ∧ R ∧ R` and so on, leaves only the trivial mixture.
+*Dimensions 5 to 8.* There this cannot work: a tensor with a weight different from 0 has too few components, and a count of the equations of each weight shows that not enough such tensors can be good, whatever their entries are. This says nothing against the statement itself, since tensors with a weight are very special. G2 holds in these dimensions too. For G3 one needs other test tensors, or an argument by the rank of `E`: for `n = 5`, where G3 should fail at some points, it is enough that solutions `(E,X) ≠ 0` with `E` of rank at most `r` have codimension larger than `n - r`.
 
 ## Attempts
 
-1. **"The Weyl part moves faster than the Ricci part."** Contract (*) completely. A mixture is impossible if `|a-a'|^2 - 4|Ric(a)-Ric(a')|^2 + (s(a)-s(a'))^2 > 0` for all different `a, a'` in `A(g)`. This holds for every Einstein metric.
+1. **"The Weyl part moves faster than the Ricci part."** Contract the law (*) of attempt 6 completely. A mixture is impossible if `|a-a'|^2 - 4|Ric(a)-Ric(a')|^2 + (s(a)-s(a'))^2 > 0` for all different `a, a'` in `A(g)`. This holds for every Einstein metric.
    *Where it dies:* we cannot find such a metric on every `M`. Close to a flat torus there seems to be no room for one: in parallel frames the integral of the left side over all pairs of points vanishes to leading order. *What would save it:* a sufficiently generic Einstein metric on every closed manifold of dimension at least 5 (whether Einstein metrics always exist there is itself open), or a weaker substitute.
-   The idea above replaces this single number by all entries of `R ∧ R`.
+   Attempt 6 replaces this single number by all entries of `R ∧ R`.
 2. **"The Ricci part moves faster than the Weyl part."** The opposite inequality would also exclude mixtures.
    *Where it dies:* it would make the curvature tensor a function of its traceless Ricci part. That part has one dimension less than `A(g)` for a generic metric. So this cannot happen.
 
@@ -89,10 +80,21 @@ Products of curvature behave well in the limit. If metrics converge and their cu
 Notation: `Λ` = tensors `x²∧H`; `W`, `Ric0`, `s` = Weyl part, traceless Ricci part, scalar curvature; `c_n = 4(n-3)/(n-2)`.
 
 3. **A folding map with exactly the same tensors.** Every `N` with the same tensors as a generic `(M,g)` has a map `f : N -> M`; it might fold or have degree 0.
-   *Where it dies:* at the second Bianchi identity. It is a linear system for the differential of `f` and the difference of the connections, and for generic `(R, ∇R)`, `n >= 5`, its only solutions are multiples of the identity. If the two sets of tensors are exactly equal, `f` is a covering. A written proof exists and waits for a second reader. *What would save the attempt:* dimension 4, where there are 20 equations for 40 unknowns.
+   *Where it dies:* at the second Bianchi identity. It is a linear system for the differential of `f` and the difference of the connections, and for generic `(R, ∇R)`, `n >= 5`, its only solutions are multiples of the identity. If the two sets of tensors are exactly equal, `f` is a covering. The written proof was read by one other reader. *What would save the attempt:* dimension 4, where there are 20 equations for 40 unknowns.
 4. **Fine mixtures of values in `A(g)`.** Then `N` could be any manifold that carries the average.
-   *Where it dies:* for small jumps, because no tangent space of a generic `A(g)` meets `Λ` outside 0 (count of dimensions done for `n = 5`). Finite mixtures built from single waves fail by a count of parameters, which is not a proof. *What is left:* large jumps.
+   *Where it dies:* for small jumps, because no tangent space of a generic `A(g)` meets `Λ` outside 0 (count of dimensions done for `n = 5`). Finite mixtures built from single waves fail by a count of parameters, which is not a proof. *Large jumps* are excluded for `n >= 41` by the proof above: a smooth metric has a first scale at which its curvature changes by a fixed amount, and at that scale the mixture would be a map from flat space to `M`.
 5. **A manifold on which every metric fails.**
    *Where it dies:* a generic enough Einstein metric identifies its manifold, also among nearly equal sets (sketch). So a counterexample `M` would have no such Einstein metric, and we know of no obstruction to Einstein metrics in dimension at least 5.
 
 **What these attempts say about a proof.** Let `y` be a point of `M` with `|W|² = c_n |Ric0|²`. The tensor at `y`, turned uniformly in all directions, has constant curvature as its average, and this mixture passes every test by quadratic functions. So a proof with quadratic functions needs a metric on `M` with `|W|² ≠ c_n |Ric0|²` everywhere. Whether every closed `M` has a metric with `|W|² > c_n |Ric0|²` everywhere is open to us. There are more quadratic functions than the entries of `R ∧ R`: all products of two curvature forms are weakly continuous, a space of dimension 225 instead of 15 for `n = 5`.
+The proof for `n >= 41` uses no quadratic functions, so this obstacle does not concern it.
+
+### An older plan for a proof
+
+6. **Quadratic laws for all jumps.** Products of curvature behave well in the limit. If metrics converge and their curvatures converge only on average, then the average of `R ∧ R` is still the product of the averages: `R ∧ R` is a divergence up to small terms, as in the Gauss–Bonnet theorem. So a fine mixture of values `a` in `A(g)` with average `c` must satisfy
+
+    average of (a - c) ∧ (a - c)  =  0.                                  (*)
+
+- **Small jumps.** Near one value `a` the question is whether some linear function of `t ∧ t` is positive for all `t ≠ 0` tangent to `A(g)`. The products `t ∧ t` lie in a space of dimension 1, 15, 105, 490 for `n = 4, 5, 6, 7`; the quadratic forms on the tangent space have dimension 55, 120, 231, 406. So from `n = 7` on there is room for *every* quadratic form, and for a generic metric small jumps should be impossible. (We did not prove this; it is no longer needed for `n >= 41`.)
+- **Large jumps** between far apart values of `A(g)` were the open part of this plan. One would have to choose `g` on a given `M` so that (*), together with the same law for `R ∧ R ∧ R` and so on, leaves only the trivial mixture.
+   *Where it stops:* at large jumps, for the reason given just above. For `n >= 41` this plan is no longer needed.
