@@ -1,5 +1,4 @@
-# fm-ness, 2026-12-16 18:15: Loch Ness monster surface: one end and infinite genus; finite quotients of the group of all homeomorphisms up to isotopy; clearer comments
-GroupApproximation.LochNess.Monster GroupApproximation.LochNess.isLochNessMonster_surface
-GroupApproximation.LochNess.Reading GroupApproximation.LochNess.Twist.exists_hom_of_twists
-GroupApproximation.LochNess.HomSurface GroupApproximation.LochNess.exists_hom_of_surface
-GroupApproximation.LochNess.MainCover GroupApproximation.LochNess.mappingClassGroup_exists_index_two GroupApproximation.LochNess.exists_hom_of_involutions GroupApproximation.LochNess.exists_index_two_of_all GroupApproximation.LochNess.mappingClassGroup_exists_index_two_hom GroupApproximation.LochNess.lochNessMonster_finite_quotients
+# fm-ness, 2026-12-16 18:54: Loch Ness monster surface: words with labels, so that the squares of the generators need not be 1
+GroupApproximation.LochNess.Reading GroupApproximation.LochNess.Twist.exists_hom_of_twists GroupApproximation.LochNess.Twist.WeakSystem.Sign.labels
+GroupApproximation.LochNess.CircleFamily GroupApproximation.LochNess.HalfPlane.exists_hom_of_comparison GroupApproximation.LochNess.HalfPlane.exists_hom_of_signs
+GroupApproximation.LochNess.MainCover GroupApproximation.LochNess.lochNessMonster_finite_quotients GroupApproximation.LochNess.exists_hom_of_involutions
