@@ -9,7 +9,7 @@ distinct_from:
   gem-almost-commuting-is-not-near-commuting: "That gives one matrix or shuffle that nearly commutes and is far from everything that commutes. This counts all of them."
 ---
 **In plain words.** A tempting proof counts the shuffles that nearly commute with a list of moves. A hidden switch `x` would double this number, while the number should hardly change when "nearly" is relaxed a little. The second half is
-false: relaxing "nearly" by a factor of 4 doubles the number in every case, because one can stir a small corner of the cards at will.
+false: relaxing "nearly" from `k` wrong cards to `4k` at least doubles the number, as soon as `k >= 8` and one of the moves moves at least `k + 4` cards, because one can stir a small corner of the cards at will.
 
 **Setting.** `s_1, ..., s_r` are shuffles of `N` cards. For a whole number `k >= 0` let `C(k)` be the set of all shuffles `q` such that `q s_i` and `s_i q` disagree on at most `k` cards, for every `i`.
 
