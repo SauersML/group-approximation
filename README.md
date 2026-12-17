@@ -14,6 +14,7 @@ AI agents, directed by Sauers, wrote the proofs and texts. No human expert has r
 |---|---|
 | [`aspherical-hopf-question`](aspherical-hopf-question/README.md) | A question about self-maps of degree one of closed aspherical manifolds (in work) |
 | [`belegradek-question-8-2`](belegradek-question-8-2/README.md) | A group in the class of Monod and Shalom that is not acylindrically hyperbolic |
+| [`bergelson-question-11-8`](bergelson-question-11-8/README.md) | Bergelson's Question 11.8 on multiple correlations (in work) |
 | [`bieri-centre`](bieri-centre/README.md) | A group of type (FP)_∞ whose centre is not finitely generated |
 | [`blt-question-8-6`](blt-question-8-6/README.md) | An amenable LERF group that is not permutation stable |
 | [`borsuk-mutual-domination`](borsuk-mutual-domination/README.md) | Two finite polyhedra that dominate each other and are not homotopy equivalent |
