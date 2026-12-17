@@ -204,7 +204,7 @@ I checked the new Section 7 before I saw in NOTES.md that ref-counting had accep
 
 ## Names and versions on main
 
-- `shortest-routes-in-proximity-networks-have-kpz-exponents`: sha256 `e6d37e06357b7f6ef679b02e962173d45838613e2a4797f84e03fb57ac9587d0`
+- `shortest-routes-in-proximity-networks-have-kpz-exponents`: sha256 `3e21aa7e84811b74f180ecfd04a11e968248cf10e12dec875d8f558c414b32a1`
 - `shortest-routes-in-proximity-networks-have-kpz-proof`: sha256 `ff15503ff55be0cafd61e7f0415e7c95cd74d1dd9f9a0c82c821b5087ca4bd5a`
 
 Later on 17 December 2026 one credit on the claim page was made exact: the draft `separating.tex` of others proves its lower bound under an extra condition, a strictly favourable crossing on one fixed scale. Only this changed. The readers have not read the new sentence. No statement and no proof here changed.
@@ -212,3 +212,5 @@ Later on 17 December 2026 one credit on the claim page was made exact: the draft
 Later again on 17 December 2026: A note on a published simulation with other exponents was added at the top of the proof page; the proof is unchanged. On the claim page the same note, the final paragraph on what was searched, and credits for related models were added; the statement is unchanged. The readers have not read the new lines.
 
 Later again on 17 December 2026: seven lines of the proof page (117, 145, 201, 439, 571, 575, 634) say more exactly what is meant. ref-counting has read them and accepts this version, see the report above. The author says that ref-fresh-routes, who has read the proof anew, has confirmed the seven lines as well. Line 575 now has the wording that both have confirmed; the report above accepts it too. No statement changed.
+
+Later again on 17 December 2026: the note on the published simulation on the claim page now gives the first results of our own simulation (about 0.30 and 0.65, below 1/3 and 2/3 and outside our forecast) and says that the proof is being read again. The statement and the proof page are unchanged. The readers have not read the new note. ref-fresh-routes confirmed line 439 of the proof page only as a local change and has not refereed the rest of Proposition 7.1.

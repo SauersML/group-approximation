@@ -1,0 +1,20 @@
+
+gabriel
+83 distances from 24 to 2435, 200 to 585 runs for each
+   r = 24 to 789: 0.0 per cent of the routes come within 2 of the border; mean skewness of the length -0.088 +- 0.027
+   r = 818 to 1612: 0.0 per cent of the routes come within 2 of the border; mean skewness of the length -0.174 +- 0.026
+   r = 1641 to 2435: 0.0 per cent of the routes come within 2 of the border; mean skewness of the length -0.178 +- 0.023
+one pure power, sd of length: 0.2969 +- 0.0063
+   the same for the smaller half of the distances 0.2951, for the larger half 0.2936
+one pure power, mean largest distance: 0.6478 +- 0.0044
+   the same for the smaller half of the distances 0.6502, for the larger half 0.6367
+
+rng
+83 distances from 24 to 2435, 200 to 585 runs for each
+   r = 24 to 789: 0.0 per cent of the routes come within 2 of the border; mean skewness of the length -0.047 +- 0.027
+   r = 818 to 1612: 0.0 per cent of the routes come within 2 of the border; mean skewness of the length -0.116 +- 0.026
+   r = 1641 to 2435: 0.0 per cent of the routes come within 2 of the border; mean skewness of the length -0.205 +- 0.023
+one pure power, sd of length: 0.2980 +- 0.0064
+   the same for the smaller half of the distances 0.2873, for the larger half 0.3250
+one pure power, mean largest distance: 0.6549 +- 0.0045
+   the same for the smaller half of the distances 0.6354, for the larger half 0.6359

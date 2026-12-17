@@ -1,0 +1,39 @@
+Made after the results were seen. Control only. Model A r^p (1 + b r^(-q)), fitted in the logarithm; relative error of a standard
+deviation 1/sqrt(2n), of a mean the pooled relative deviation / sqrt(n). "Free power" is A r^p. Errors: chi2 grows by 1.
+
+
+control, gabriel, length: 83 distances, 2 free numbers in each line
+   free power                       p = 0.2992 +- 0.0048        chi2  111.3
+   r^(1/3) (1 + b r^(-1/3))   b =   0.850 +- 0.134        chi2  109.5   against free power -1.8
+   r^(1/3) (1 + b r^(-2/3))   b =   2.419 +- 0.373        chi2  110.7   against free power -0.6
+   r^(2/5) (1 + b r^(-1/3))   b =   3.287 +- 0.235        chi2  114.0   against free power +2.7
+   r^(2/5) (1 + b r^(-2/3))   b =   8.337 +- 0.533        chi2  150.8   against free power +39.5
+   free power and r^(-1/3) together  p = 0.328 +- 0.027        chi2  109.5
+   free power and r^(-2/3) together  p = 0.316 +- 0.011        chi2  108.2
+
+control, gabriel, distance: 83 distances, 2 free numbers in each line
+   free power                       p = 0.6400 +- 0.0025        chi2   73.6
+   r^(2/3) (1 + b r^(-1/3))   b =   0.668 +- 0.065        chi2   61.6   against free power -12.1
+   r^(2/3) (1 + b r^(-2/3))   b =   1.949 +- 0.185        chi2   61.1   against free power -12.6
+   r^(7/10) (1 + b r^(-1/3))   b =   1.654 +- 0.084        chi2   60.3   against free power -13.4
+   r^(7/10) (1 + b r^(-2/3))   b =   4.506 +- 0.221        chi2  101.1   against free power +27.5
+   free power and r^(-1/3) together  p = 0.687 +- 0.017        chi2   59.7
+   free power and r^(-2/3) together  p = 0.659 +- 0.006        chi2   59.3
+
+control, rng, length: 83 distances, 2 free numbers in each line
+   free power                       p = 0.2916 +- 0.0048        chi2   72.8
+   r^(1/3) (1 + b r^(-1/3))   b =   1.092 +- 0.143        chi2   67.3   against free power -5.5
+   r^(1/3) (1 + b r^(-2/3))   b =   3.116 +- 0.392        chi2   68.3   against free power -4.6
+   r^(2/5) (1 + b r^(-1/3))   b =   3.697 +- 0.253        chi2   67.9   against free power -4.9
+   r^(2/5) (1 + b r^(-2/3))   b =   9.376 +- 0.559        chi2  102.7   against free power +29.8
+   free power and r^(-1/3) together  p = 0.353 +- 0.046        chi2   66.9
+   free power and r^(-2/3) together  p = 0.317 +- 0.012        chi2   66.3
+
+control, rng, distance: 83 distances, 2 free numbers in each line
+   free power                       p = 0.6412 +- 0.0025        chi2  118.9
+   r^(2/3) (1 + b r^(-1/3))   b =   0.657 +- 0.065        chi2   99.2   against free power -19.7
+   r^(2/3) (1 + b r^(-2/3))   b =   1.994 +- 0.185        chi2   89.1   against free power -29.8
+   r^(7/10) (1 + b r^(-1/3))   b =   1.633 +- 0.084        chi2   90.1   against free power -28.8
+   r^(7/10) (1 + b r^(-2/3))   b =   4.537 +- 0.221        chi2  110.6   against free power -8.3
+   free power and r^(-1/3) together  p = 0.719 +- 0.027        chi2   89.2
+   free power and r^(-2/3) together  p = 0.669 +- 0.006        chi2   88.9

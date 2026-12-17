@@ -66,3 +66,52 @@ The program as it was when this forecast was published:
 ## Changes after the forecast was published
 * `run.sh` only: the work can be divided into parts, a call goes on where an earlier one stopped, a task that was cut off is done again completely, and the new call `now` does the start from a line first, then the control and the box of 2019. The other three files are unchanged, and so are the maps, their numbers and their random numbers. New sha256 of `run.sh`: `563dd6ab218245c562d7e06badd74cbff575ba5fcff1beaab1f061ebd861cbe5`.
 * Small test before the run, 17 December: no error in the comparison with the definitions. In 2000 maps with `r = 256` for each network no route came nearer than 34 to the border (half-width 101). One map with both networks takes 87 seconds at `r = 16384`, about 2 microseconds for each town.
+
+## Results of 17 December: start from a line, control, box of 2019
+Two runs of `run.sh now`. The start from a line is complete (400, 100 and 40 maps). Control and box have 200 to 600 maps for each distance instead of 2000, because the time ran out. The main run and the large box have not been done yet. Tables: [`results/`](results/).
+
+| | forecast | Gabriel graph | relative neighbourhood graph |
+|---|---|---|---|
+| line, `n = 16384`: mean square divided by `b`, factor from `b = 16` to `b = 256` | below 1.15 (2/5 needs 1.49) | 0.52 +- 0.03 | 0.59 +- 0.04 |
+| line: change from `n = 4096` to `n = 16384` at fixed `b` | below 5 per cent | `b = 16`: +4 per cent; `b = 256`: +98 per cent | `b = 16`: 0 per cent; `b = 256`: +41 per cent |
+| control: pure power for the length | 0.36 to 0.41 | 0.297 +- 0.006 | 0.298 +- 0.006 |
+| control: pure power for the largest distance | 0.68 to 0.71 | 0.648 +- 0.004 | 0.655 +- 0.005 |
+| box of 2019: pure power for the length | 0.02 to 0.08 above the control | 0.306 +- 0.006 | 0.309 +- 0.006 |
+| box of 2019: routes within 2 of the border, largest third of the distances | more than 10 per cent | 6.7 per cent | 7.8 per cent |
+
+**What failed.** Only the first line came out as forecast, and it says less than we had thought. The factor 1.49 for 2/5 holds only while `b` is small against `n^(2/3)`, here 645, and `b = 256` is not small: there the quotient falls for 2/5 too. In the range of 2019 the powers are below 1/3 and 2/3, not above.
+
+**2019.** Neither the control nor the box gives about 2/5. So we have no explanation for the result of 2019; the two simulations disagree. A second program, `second.py`, which shares no code with `routes.cpp`, now computes the same quantities, to see whether our values depend on the program.
+
+**One of the signs named above has occurred.** For large `b` the mean square divided by `b` grows with `n` at fixed `b` by more than three standard errors (Gabriel graph: 4, 5 and 8 standard errors at `b = 64, 128, 256`; relative neighbourhood graph: 4 at `b = 256`). As announced, the proof is being read again. The bound itself is not violated: the values stay below the one at `b = 1`. Our explanation, found only after the result: for `b` near `n^(2/3)` the quotient has to fall, so `n` should be compared at fixed `b/n^(2/3)`. The first run is not precise enough for that: from `n = 4096` to `n = 16384` at `b/n^(2/3) = 0.40` the quotient changes by the factor 1.01 +- 0.07 for the Gabriel graph and 0.88 +- 0.06 for the relative neighbourhood graph, where 2/5 and 7/10 would give at least 1.14. That excludes such a growth for the second network only. The second test below is made for this comparison.
+
+**Corrections (after the result).** In the control, 1/3 and 2/3 with a correction factor `1 + b r^(-1/3)` or `1 + b r^(-2/3)` fit at least as well as a pure power with a free exponent, for the largest distance clearly better. With `r^(-2/3)` the value 2/5 for the length is excluded. With `r^(-1/3)` it is not: `r^(2/5) (1 + 3.3 r^(-1/3))` fits the Gabriel graph about as well. Which of the two corrections is right for these networks is not proved.
+
+## Second test, written before its run
+**What.** Start from a line, program `routes.cpp` unchanged, new maps with numbers from 100000 on. `Q(b,n)` is the mean of `(V(y+b) - V(y))^2` divided by `b`. Since `8^(2/3) = 4`, the pairs `(b,n)` and `(4b,8n)` have exactly the same `b/n^(2/3)`. We measure `R = Q(4b,8n) / Q(b,n)` for
+
+* `n = 512 -> 4096`, `b = 16, 32` (1000 and 400 maps),
+* `n = 1024 -> 8192`, `b = 32, 64` (1000 and 200 maps),
+* `n = 2048 -> 16384`, `b = 64, 128` (1000 and 120 maps),
+
+for both networks. The tasks are in `ratio.sh`, the evaluation is `ratio.py`. The results for `n = 1024, 4096, 16384` of the first run are known; the new maps are independent of them.
+
+**What the exponents say.** With 1/3 and 2/3, `R` tends to 1. With 2/5 and 7/10 and no correction, `R` is at least `4^(1/7) = 1.219`, because `Q` falls with `b`.
+
+**Forecast.** Every `R` lies between 0.78 and 1.03, and for the largest pair between 0.85 and 1.03.
+
+**What we will conclude.** Only the largest pair counts, `n = 2048 -> 16384`, with two ratios for each network. "Growth" means: in one of the networks `R` is above 1 by more than three standard errors at both ratios. "1.219 excluded" means: all four ratios are below it by more than three standard errors. `ratio.py` prints the case.
+
+* **A. No growth, 1.219 excluded, no `R` above 1.03.** The data fit 1/3 and 2/3, and a plain 2/5 is excluded.
+* **B. Growth, but 1.219 excluded: between the two.** Neither law without a correction is right at these distances. This counts as a sign against the theorem, not as support for 2/5, and the upper bound is read once more. If `R` falls towards 1 from the first pair to the last, a fading correction is a possible explanation, and we call it no more than that. If it stays or rises, we say that the simulation speaks against the theorem.
+* **C. Growth, and 1.219 not excluded.** The simulation speaks for 2/5 and against the theorem. The page says so until the contradiction is explained.
+* **D. Everything else,** for example an `R` of 1.1 that is within three standard errors of 1. Undecided, and not used as support for 1/3. Then we add maps once, 360 more for `n = 16384` with the next numbers, evaluate all of them together by the same rules, and stop. If the case is D again, the answer is that this test cannot decide.
+
+**What this test cannot see.** If 2/5 came with the slow correction above, `R` would lie between about 0.86 and 0.98 for these `n`, as for 1/3. Only larger distances help against that. For the main run, slope of the standard deviation between 2048 and 16384 (standard error about 0.008), continued from the fits to the control:
+
+| | 1/3 with `r^(-1/3)` | 1/3 with `r^(-2/3)` | 2/5 with `r^(-1/3)` |
+|---|---|---|---|
+| Gabriel graph | 0.318 | 0.328 | 0.348 |
+| relative neighbourhood graph | 0.314 | 0.326 | 0.343 |
+
+So we now expect 0.31 to 0.33 there. In both networks the slope should be larger than in the control. The first forecast for the main run said 0.34 and falling slopes; it stays above as it was written, and by the control it is probably wrong.
