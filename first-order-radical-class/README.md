@@ -61,15 +61,26 @@ perhaps like a different one each time. Condition (c) prevents this, because two
 
 ## What this builds on
 
-* **Radicals of groups** go back to A. G. Kurosh and B. I. Plotkin; B. J. Gardner wrote
-  [their history](https://eudml.org/doc/223343). The definition above is Plotkin's. The first radical classes of groups
-  defined by first-order formulas are Bergman's; we know them only from the words of the problem.
+* **Radicals of groups** go back to A. G. Kurosh and B. I. Plotkin; B. J. Gardner tells
+  [parts of their history](https://eudml.org/doc/223343). The definition above is Plotkin's. The first radical classes of groups
+  defined by first-order formulas are Bergman's; we know them only from the words of the problem. They may have
+  been built in a similar way from finite simple groups; we cannot tell.
 * **Rings.** J. R. Fisher studied [radical classes of rings defined by first-order
   sentences](https://doi.org/10.2140/pjm.1981.97.81), and E. L. Gorbachuk and N. Ya. Komarnitskij, to judge by the title,
   those of [modules and abelian groups](https://doi.org/10.1007/BF01091514). Biregular rings are due to
   [R. Arens and I. Kaplansky](https://doi.org/10.1090/S0002-9947-1948-0025453-6), according to
-  [G. Szeto](https://doi.org/10.4153/CMB-1977-074-3).
-* **Products.** Every radical class defined by first-order sentences is closed under Cartesian products. Fisher proves this
+  [G. Szeto](https://doi.org/10.4153/CMB-1977-074-3). That the von Neumann regular rings are a radical class goes back to
+  B. Brown and N. H. McCoy (1950), according to [B. J. Gardner](https://doi.org/10.2478/auom-2013-0047), p. 118. Every
+  ring also has a largest biregular ideal: [J. W. Fisher and R. L. Snider](https://doi.org/10.2140/pjm.1974.54.135) use
+  this in 1974 (p. 143) as known. So our step from two normal subgroups to their product has a model in ring theory.
+  Condition (c) is not needed there, because a central idempotent of an ideal is central in the whole ring. The biregular
+  rings are not a radical class in the sense of Kurosh and Amitsur, which also asks for closure under extensions
+  ([J. Guo](https://zbmath.org/4097570), 1988, on a problem of F. A. Szász). Plotkin's definition for groups does not ask
+  for it.
+* **Simple groups in first-order logic.** [Y. Cornulier and J. S. Wilson](https://arxiv.org/abs/1911.01976) give one
+  first-order sentence that holds in a finite group exactly when the group is a finite direct product of nonabelian simple
+  groups (Proposition 5.1). Their sentence is a different one, and it is about finite groups only.
+* **Products.** Every radical class defined by first-order sentences is closed under Cartesian products. J. R. Fisher proves this
   for rings, with a theorem of model theory from G. Grätzer's *Universal Algebra*, which goes back, as far as we know, to
   [S. Feferman and R. L. Vaught](https://doi.org/10.4064/fm-47-1-57-103). Here it is proved directly.
 * **Bounded numbers of conjugates** are a known way to make a condition first-order. J. S. Wilson describes with them
@@ -79,8 +90,9 @@ perhaps like a different one each time. Condition (c) prevents this, because two
   nilpotent groups.
 * **Added here:** the three conditions, the proof that they define a radical class, and the example.
 
-We read the problem in the Notebook, Fisher's paper and parts of Gardner's survey. The other works were not opened; they are cited from
-later papers, from abstracts or by title. The formal proof rests on Lean 4 and Mathlib, with the work of all their
+We read the problem in the Notebook, J. R. Fisher's paper, parts of Gardner's two surveys, and the cited places in the papers of J. W.
+Fisher and Snider and of Cornulier and Wilson; of Guo's paper we read the summary in zbMATH. The other works were not opened; they are
+cited from later papers, from abstracts or by title. The formal proof rests on Lean 4 and Mathlib, with the work of all their
 contributors; first-order logic in Mathlib is by Aaron Anderson, Jesse Michael Han and Floris van Doorn. We claim no
 approval by anybody cited here.
 

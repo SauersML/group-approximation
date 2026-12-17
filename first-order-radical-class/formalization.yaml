@@ -23,7 +23,6 @@ project:
     the class of this theorem contains no infinite cyclic group. The formal proof uses Mathlib and
     Lean's three standard axioms only. AI agents, directed by Sauers, found the argument and wrote the
     Lean proof and all text, this abstract included. No human expert has reviewed it.
-  # People only. Never list an AI model, agent or tool in these two fields.
   authors: [Sauers]
   responsible_maintainers: [SauersML]
   license: Apache-2.0
@@ -42,13 +41,15 @@ sources:
           found the argument and wrote the Lean proof, the metadata and all text, directed by Sauers
     note: >-
       Written proof: https://github.com/SauersML/group-approximation, file
-      research/first-order-radical-class-not-locally-finite-proof.md, first committed as 0b6c5b703 on
+      research/first-order-radical-class-not-locally-finite-proof.md on the main branch (also at commit
+      4c04318868d3461f9234c2e0318e598312b55423), first committed as 0b6c5b703 on
       16 December 2026, 14:55 UTC. Its example is PSL_2(C); the formal proof uses SL_2 over a field of
       rational functions in characteristic 2 and a shorter argument for two normal subgroups. The same
       Lean proof for Lean 4.32.0 is in the folder GroupApproximation/Kourovka639 there. Literature: on 16
       December 2026 two searches by different AI agents found no earlier answer to the first question.
       A later search the same day in GitHub, alphaXiv, ResearchGate, DataCite, HAL and preprint sites
       found none either; MathOverflow, Reddit and code on GitHub could not be searched.
+      A last search on the finished text, by another AI agent on the same day, found none.
       The edition of the Notebook of December 2026 prints it without a solution or a comment. Searched
       without a hit: zbMATH, the publication list and unpublished notes of G. M. Bergman, and two
       surveys by B. J. Gardner (Kurosh-Amitsur radical theory for groups, 2010; Radical classes closed
@@ -129,8 +130,53 @@ sources:
     location: "An. St. Univ. Ovidius Constanta 18 (2010), 73-90"
     relationship: background
     note: >-
-      A survey with the history of radicals of groups, from A. G. Kurosh and B. I. Plotkin on. Not
-      used in the formal proof.
+      A survey that tells parts of the history of radicals of groups, from A. G. Kurosh and B. I.
+      Plotkin on. Not used in the formal proof.
+
+  - title: Radical classes closed under products
+    authors: [B. J. Gardner]
+    year: 2013
+    type: paper
+    id: https://doi.org/10.2478/auom-2013-0047
+    location: "Page 118; An. St. Univ. Ovidius Constanta 21 (2013), 103-132"
+    relationship: background
+    note: >-
+      Says that the von Neumann regular rings are a radical class by B. Brown and N. H. McCoy (1950),
+      whose paper we did not open. Not used in the formal proof.
+
+  - title: On the von Neumann regularity of rings with regular prime factor rings
+    authors: [Joe W. Fisher, Robert L. Snider]
+    year: 1974
+    type: paper
+    id: https://doi.org/10.2140/pjm.1974.54.135
+    location: "Page 143; Pacific J. Math. 54 (1974), 135-144"
+    relationship: background
+    note: >-
+      Uses as known that every ring has a largest biregular ideal. This is a model in ring theory for
+      our step from two normal subgroups to their product. Not used in the formal proof.
+
+  - title: On the biregular radical
+    authors: [Jinyun Guo]
+    year: 1988
+    type: paper
+    id: https://zbmath.org/4097570
+    location: "Adv. Math., Beijing 17 (1988), no. 3, 299-302, in Chinese"
+    relationship: background
+    note: >-
+      The biregular rings are not a radical class in the sense of Kurosh and Amitsur, which asks for
+      closure under extensions; on a problem of F. A. Szász. Only the summary in zbMATH was read.
+
+  - title: First-order recognisability in finite and pseudofinite groups
+    authors: [Yves Cornulier, John S. Wilson]
+    year: 2020
+    type: paper
+    id: https://arxiv.org/abs/1911.01976
+    location: "Proposition 5.1; J. Symb. Log. 85 (2020), 852-867"
+    relationship: background
+    note: >-
+      One first-order sentence that holds in a finite group exactly when the group is a finite direct
+      product of nonabelian simple groups. The sentence is a different one, and it is about finite
+      groups only. Not used in the formal proof.
 
 related_formalizations: []
 
@@ -218,7 +264,7 @@ alignment:
 
 acknowledgements: >-
   The question and its notion of a radical class are due to B. I. Plotkin; the theory of radicals of
-  groups was developed by A. G. Kurosh and B. I. Plotkin, and B. J. Gardner wrote its history. The
+  groups was developed by A. G. Kurosh and B. I. Plotkin, and B. J. Gardner tells parts of its history. The
   first radical classes of groups defined by first-order formulas are due to G. M. Bergman. The last
   question of the problem was answered first by Nilradical v2.0.0. For rings J. R. Fisher studied
   radical classes defined by first-order sentences, with a theorem cited from G. Grätzer, and E. L.
@@ -226,6 +272,11 @@ acknowledgements: >-
   such classes are closed under products goes back, as far as we know, to S. Feferman and R. L. Vaught. Similar ideas
   are in work of R. Arens and I. Kaplansky on biregular rings, of J. S. Wilson on a formula for the
   soluble radical, of K. A. Hirsch and B. I. Plotkin on locally nilpotent groups, and of L. Vaserstein
-  and E. Wheland on conjugacy classes of two by two matrices. First-order logic in Mathlib is by Aaron
+  and E. Wheland on conjugacy classes of two by two matrices. That the von Neumann regular rings are a
+  radical class goes back to B. Brown and N. H. McCoy, according to B. J. Gardner. J. W. Fisher and R. L.
+  Snider use that every ring has a largest biregular ideal, and J. Guo showed that the biregular rings
+  are not a radical class in the sense of Kurosh and Amitsur. Y. Cornulier and J. S. Wilson gave one
+  first-order sentence for the finite direct products of nonabelian simple groups among the finite
+  groups. First-order logic in Mathlib is by Aaron
   Anderson, Jesse Michael Han and Floris van Doorn. Built on Lean 4 and Mathlib, with the work of all
   their contributors. The README says which works were opened. We claim no approval by anybody cited here.
