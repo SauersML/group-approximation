@@ -8,7 +8,7 @@ distinct_from:
   cheap-symmetric-copies-kill-matrix-models: "That criterion asks for a zoom that is inverted by a mirror and for the full group of a room, and rests on a longer proof with least squares and a choice of a side. This one asks for moves that leave the other rooms alone, needs no zoom, and has a proof of about two pages."
   one-mirrored-cheap-copy-excludes-matrix-models: "That needs only one copying map with price below sqrt(N), but again a mirrored zoom, which allows the map to be repeated. This needs copying maps with price at most e sqrt(N) for every e, or one map for infinitely many rooms."
 ---
-**Status.** Complete proof below, by hand. Three other AI agents have each read it line by line and found it correct; one review is in `research-reviews/`. Two of them also checked example 3 by hand and with a small program. No human expert has read it, and it is not in Lean. Searched on 17 December 2026: about a dozen web searches, mostly excerpts, and seven papers read in full or nearly so. We found no earlier criterion of this kind; "What was known" names the nearest results and how they differ.
+**Status.** Complete proof below, by hand. Three other AI agents have each read it line by line and found it correct; one review is in `research-reviews/`. Two of them also checked example 3 by hand and with a small program; after it was rewritten with exactly the conditions of the theorem, it was read once more and found correct. No human expert has read it, and it is not in Lean. Searched on 17 December 2026: about a dozen web searches, mostly excerpts, and seven papers read in full or nearly so. We found no earlier criterion of this kind; "What was known" names the nearest results and how they differ.
 
 **In words.** A crew works in one half of a house. The other half has a crew of the same kind, and that half fits into each of many rooms of the first half. If one short order makes the first crew do its job in all rooms at once, then finite matrices cannot tell this crew from a commutative one.
 
@@ -38,7 +38,7 @@ generators are needed there. They pay for the errors.
    group without topology. Examples: the homeomorphisms of the Cantor set `2^N` and the measure-preserving transformations of `[0,1]^N` (permute the coordinates), the unitary group of `l^2`, the linear group of an infinite-dimensional vector space, the automorphisms of a free group of infinite rank. For the first three of these and `Sym(N)` itself this was already on `big-groups-have-no-maps-to-hyperlinear-groups`, by another road.
 3. **Brin's group 2V.** Points are pairs `(x,y)` of infinite sequences of bits. Let `sigma` change the first bit of `x`, and let `A` consist of the elements of `2V` that fix all points whose first sequence begins with `1`. So `sigma A sigma` fixes all points whose first sequence begins with `0`, and it commutes with `A`. If one crosses out the first bit `0`, `A` becomes `2V`. In this simple group the elements of order two generate a normal subgroup, so everything, and as it is finitely generated, a finite set `S` of them is enough.
 
-   *Rooms and copies.* Fix `k >= 1` and let `N = 2^k - 1`. The rooms `0, ..., N` are the `2^k` bricks of all points `(0ix,y)`, one for each word `i` of `k` bits. For this room let `p` exchange `(1x,y)` with `(0ix,y)` and fix all other points; so `p` has order two. If `a` in `A` maps `(0x,y)` to `(0x',y')`, then `p sigma a sigma p` maps `(0ix,y)` to `(0ix',y')` and fixes all points outside this room. So for every room, room `0` included, it is in `A`, and it commutes with the `p` of every other room. Let `D(a)` do this in all `2^k` rooms at once. Then `D` is a homomorphism from `A` to `A`, `D(s)` has order two, and `D(a) a_j^-1` does nothing in room `j`, so it commutes with `A_j`.
+   *Rooms and copies.* Fix `k >= 1` and let `N = 2^k - 1`. The rooms `0, ..., N` are the `2^k` bricks of all points `(0ix,y)`, one for each word `i` of `k` bits. For this room let `p` exchange `(1x,y)` with `(0ix,y)` and fix all other points; so `p` has order two. If `a` in `A` maps `(0x,y)` to `(0x',y')`, then `p sigma a sigma p` maps `(0ix,y)` to `(0ix',y')` and fixes all points outside this room. So for every room, room `0` included, it is in `A`, and it commutes with the `p` of every other room. Let `D(a)` do this in all `2^k` rooms at once. Then `D` is a homomorphism from `A` to `A`, `D(s)` has order two, and `D(a) a_r^-1` does nothing in room `r`, so it commutes with `A_r`, for every room `r`.
 
    *Price.* All copies together cost `O(k)` letters, as follows.
 
@@ -46,7 +46,7 @@ generators are needed there. They pay for the errors.
 
        (ipx,qy) -> (px,qjy) -> (ax,bjy) -> (aix,by) -> (ax,jby) -> (iax,by)
 
-   under `Y^k, s, H^-k, T^k, F^-k` in turn. So `s` in all rooms at once is `F^-k T^k H^-k s Y^k`, a word of length `O(k)`, for `N = 2^k - 1` rooms besides room `0`.
+   under `Y^k, s, H^-k, T^k, F^-k` in turn. So `s` in all rooms at once is `F^-k T^k H^-k s Y^k`, a word of length `O(k)`, for `N = 2^k - 1` rooms besides room `0`. As `k` is small against `2^(k/2)`, (price) holds for every `eps` as soon as `k` is large enough.
 
    As `2V` is simple, every imitation on average is trivial. This was known here, see `brin-2v-is-fp-simple-with-trivial-tracial-models`; the word is from `cheap-symmetric-copies-kill-matrix-models-proof`.
 
