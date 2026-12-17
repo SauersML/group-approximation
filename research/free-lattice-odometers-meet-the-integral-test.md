@@ -52,12 +52,12 @@ Theorem 3 is the integral test: half of all pairs in a box of side `r` in `Z^n` 
 
 ## What was known
 
-- For `d = 1`, Theorem 1 is the theorem of Naryshkin and Petrakos; C. Correia and S. Petrakos ([arXiv:2609.24820](https://arxiv.org/abs/2609.24820)) extend it to all transformations of rank one. At `L^1` it fails: by Belinskaya's theorem orbit equivalences in `L^1` between ergodic transformations come from isomorphisms, up to the sign.
+- For `d = 1`, Theorem 1 is the theorem of Naryshkin and Petrakos; C. Correia and S. Petrakos ([arXiv:2609.24820](https://arxiv.org/abs/2609.24820)) extend it to all transformations of rank one. If both `Z^d`-odometers are products of `d` free `Z`-odometers, Theorem 1 follows at once from theirs, by taking the product of the `d` orbit equivalences. So for `d >= 2` the content of Theorem 1 is the odometers that are not such products. For `d = 1` it fails at `L^1`: by Belinskaya's theorem orbit equivalences in `L^1` between ergodic transformations come from isomorphisms, up to the sign.
 - For `n > m` the exponent `m/n` is due to T. Delabie, J. Koivisto, F. Le Maître and R. Tessera ([arXiv:2002.00719](https://arxiv.org/abs/2002.00719)), who also have orbit equivalences between dyadic odometers for `t^(m/n)/log(t)^(1+ε)` (Theorem 6.12 and Remark 6.13 there). That the exponent itself is not reached is due to Correia ([arXiv:2411.07689](https://arxiv.org/abs/2411.07689)).
 - Theorem 3 for the functions `t^(m/n)` divided by products of iterated logarithms is Jiao's Theorem 1.3, there for all measure equivalences.
-- Pieces that are finite sets in a group, and actions built from them, are known as `(C, F)`-actions (A. del Junco; A. Danilenko).
+- Pieces that are finite sets in a group, and actions built from them, are known as `(C, F)`-actions (A. del Junco; A. Danilenko). A. Danilenko and M. Vieprik ([arXiv:2608.23424](https://arxiv.org/abs/2608.23424)) construct an explicit orbit equivalence between any two rank-one actions of one countable group from such data; we have read only the abstract, which does not speak about integrability.
 
-**What was searched.** Four web searches and the texts of the papers above, on 16 December 2026. We found no earlier answer to the two questions. The reader made four more web searches, and we searched the DataCite records; nothing earlier was found there either. MathSciNet and zbMATH were not searched.
+**What was searched.** Four web searches and the texts of the papers above, on 16 December 2026. We know of no earlier answer to the two questions; Jiao's version of 7 November 2026 lists both as open. A separate literature search (ten web searches and the DataCite records of the authors in this field) found none either; a search in arXiv's own index is still missing. The reader made four more web searches, and we searched the DataCite records; nothing earlier was found there either. MathSciNet and zbMATH were not searched.
 
 ## What is not claimed
 
