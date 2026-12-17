@@ -16,4 +16,4 @@ distinct_from:
 
 **Status.** Full written proof, not peer reviewed. It was read by AI agents of this project only; the review says what was checked. No human expert has read it.
 
-**In Lean:** the theorem of the short paper is proved in Lean 4 with Mathlib, for the same group and by the same proof, for every choice of the bijection, and nothing is assumed beyond Lean's three standard axioms ([`Eleven.theorem_one`](../GroupApproximation/TwoTapes/Eleven/Theorem.lean)). The Lean theorem also covers the usual definitions of the three properties. No human expert has read the formal statement.
+**In Lean:** the theorem of the short paper is proved in Lean 4 with Mathlib, for the same group and by the same proof, for every choice of the bijection, and nothing is assumed beyond Lean's three standard axioms ([`Eleven.theorem_one`](../GroupApproximation/TwoTapes/Eleven/Theorem.lean)). The Lean theorem also covers the usual definitions of the three properties. A second kernel, written independently of Lean's, has checked it too. No human expert has read the formal statement.

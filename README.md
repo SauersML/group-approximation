@@ -40,7 +40,7 @@ step by hand and found the proof correct ([review](research-reviews/hotel-with-e
 a few sentences were [changed after that](research/hotel-with-eleven-moves-has-no-matrix-imitation-proof.md).
 No human expert has checked it.
 **In Lean:** the theorem of the short paper is proved in Lean 4 with Mathlib, for the same group and by the same proof, for every choice of the bijection, and nothing is assumed beyond Lean's three standard axioms ([`Eleven.theorem_one`](GroupApproximation/TwoTapes/Eleven/Theorem.lean)).
-No human expert has read the formal statement.
+A second kernel, written independently of Lean's, has checked it too. No human expert has read the formal statement.
 
 **Background: the longer paper.** [This one](notes/short-proof/lamps.pdf) has 34 pages
 ([source](notes/short-proof/lamps.tex), [exact statement](research/lamp-rooms-group-has-no-matrix-imitation.md)).
@@ -49,7 +49,7 @@ counting dimensions, and ends on page 13. It is not peer reviewed either. Two AI
 and found no wrong step ([reports](notes/short-proof/referee-report-14.md)); the present version 15 has the same mathematics.
 **In Lean:** the theorem of the longer paper is proved in Lean 4 with Mathlib as it is printed, with both proofs, and nothing is
 assumed beyond Lean's three standard axioms ([`theorem_one_as_in_text`](GroupApproximation/TwoTapes/Hotel/TheoremOne.lean)).
-[This page](notes/short-proof/lean.md) compares paper and Lean, statement by statement. No human expert has read the formal statements.
+[This page](notes/short-proof/lean.md) compares paper and Lean, statement by statement. The second kernel has checked this theorem too. No human expert has read the formal statements.
 Also in Lean are two groups of the same kind that are not sofic, not hyperlinear and not MF: one is
 [finitely presented](GroupApproximation/TwoTapes/Lamps/FinitePart.lean), and one has
 [two generators](GroupApproximation/TwoTapes/Lamps/TwoGenerators.lean) ([log](notes/short-proof/lean-cold-build-d822c285e.txt)).
