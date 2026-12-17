@@ -1,11 +1,6 @@
----
-rg: 2
-id: gem-one-sided-inverses-mod-p-and-bounded-width-proof
-kind: route
-title: "Bounded width passes to limits of lengths; if no bound exists, the bad examples together form a weakly sofic group in which no list holds"
-target: gem-one-sided-inverses-mod-p-and-bounded-width
-requires: []
----
+# Draft proof of gem-one-sided-inverses-mod-p-and-bounded-width
+
+**Status.** A written proof; nobody but its author has read this text. A second reader has checked the argument in outline and found no error. It is not a route of the graph.
 
 Notation as on the claim page. `c` stands for the list of all constants `g_i`, `h_j`, and `u(c)` for the value of a word `u`. A *length* on a group is a function `L >= 0` with `L(x) = 0` only for `x = 1`,
 `L(x^-1) = L(x) = L(y x y^-1)` and `L(xy) <= L(x) + L(y)`.

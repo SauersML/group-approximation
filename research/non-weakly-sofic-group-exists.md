@@ -78,7 +78,7 @@ finitely many lists of coincidences.
 - **Missing.** For one such pair, with finitely many relations of `K` added to the rules if one likes, a number `C` such that in every finite group, for all values of the constants, all words of some list that gives `ba = 1` are products of at most `C` conjugates of rules and their
   inverses.
 
-*What is known.* For given rules, such a bound exists exactly if `ba = 1` in every weakly sofic group whose constants satisfy them: `gem-one-sided-inverses-mod-p-and-bounded-width`. For permutations and for ranks in characteristic `p` an imitation of `K` is excluded.
+*What is known.* For given rules, such a bound exists exactly if `ba = 1` in every weakly sofic group whose constants satisfy them: `gem-one-sided-inverses-mod-p-and-bounded-width` (a second reader checked the argument in outline only). For permutations and for ranks in characteristic `p` an imitation of `K` is excluded.
 *Where it is hard:* `PSL_N(q)` with `N` large and `q` prime to `p`. No argument is known there. The bound for all pairs at once is `weakly-sofic-group-algebras-are-stably-finite`. It is open, and
 one explicit weakly sofic group might refute it (`clifford-cover-anti-half-skew-ring-not-directly-finite`, open).
 
