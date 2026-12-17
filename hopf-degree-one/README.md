@@ -6,12 +6,17 @@ name:
 
 > "Given a closed, orientable Mᵐ, is every map f : M → M of degree ±1 a homotopy equivalence?"
 
-Such a map is always onto on the fundamental group. So the list asks first, after J.-C. Hausmann, whether it is injective there.
-Hausmann writes in 1987 that this part "was raised by H. Hopf around 1931", and on 8 December 2026 that "the classical Hopf
-problem remains open".
+Such a map is always onto on the fundamental group. So the list asks two things, after J.-C. Hausmann: (A) is it injective there,
+and (B) if so, is it an isomorphism on homology with coefficients in the group ring? Hausmann writes in 1987 that (A) "was raised by
+H. Hopf around 1931".
 
-**The answer.** No. In every dimension from 10 on there is a closed smooth manifold with a self-map of degree one that forgets a
-part of the fundamental group.
+**The answer.** No, to both. The first answer to the printed question that we know is A. Henriksson's, through (B): the preprints of
+[26 November](https://doi.org/10.5281/zenodo.24571309) and [11 December 2026](https://doi.org/10.5281/zenodo.25106089) have, in every dimension
+from 10 on, self-maps of degree one that are isomorphisms on the fundamental group and not homotopy equivalences. A note written by
+an AI system and submitted by D. M. Hamdy on 6 December 2026 ([aiXiv:2612.02318](https://aixiv.online/abs/2612.02318)) has one in
+dimension 22. Henriksson writes that the example "leaves open the separate question whether a self-map of degree +1 can fail to be
+injective on the fundamental group". This package answers that question, (A): in every dimension from 10 on there is a closed smooth
+manifold with a self-map of degree one that forgets a part of the fundamental group. We found no earlier answer to (A).
 
 **Why it is interesting.** If `M` maps to `N` with degree one, then `M` is at least as complicated as `N`: its fundamental group
 and its homology map onto those of `N`. So the question asks whether a closed manifold can be more complicated than itself. It
@@ -24,9 +29,11 @@ Nothing is assumed: no published theorem stands as a hypothesis.
 1. **`smoothDegreeOneAnswer`.** For every `n ≥ 10` there are a closed connected orientable smooth `n`-manifold `M` and a map
    `f : M → M` that is the identity on `H_n(M; ℤ)` and not injective on the fundamental group. So `f` is not a homotopy
    equivalence.
-2. **`not_kirbyProblem526`.** The question as printed, for topological manifolds and degree `±1`, has the answer no.
-3. **`exists_manifold_of_selfDomination`.** The step from complexes to manifolds, for every example. Let `X` be a finite connected
-   simplicial complex with `v` vertices, and let `r, s : X → X` be maps such that `r ∘ s` is homotopic to the identity. Then in
+2. **`not_kirbyProblem526`.** The question as printed, for topological manifolds and degree `±1`, has the answer no. Henriksson had
+   this answer before us; here it follows from theorem 1.
+3. **`exists_manifold_of_selfDomination`.** The step from complexes to manifolds. It is Henriksson's (26 November 2026,
+   Proposition 3), by the same construction and in more dimensions: from `2d + 2` on, where `d` is the dimension of the complex. Here
+   it is proved in Lean, in this form. Let `X` be a finite connected simplicial complex with `v` vertices, and let `r, s : X → X` be maps such that `r ∘ s` is homotopic to the identity. Then in
    every dimension from `2v + 2` on there is a closed smooth manifold `M` that contains `X` as a retract up to homotopy, with a
    self-map of degree `±1` that is `r` on `X`. Whatever `r` forgets, this map forgets too.
 4. **`exists_selfDomination`.** There are a finite connected simplicial complex `X` and maps `r, s : X → X` such that `r ∘ s` is
@@ -52,6 +59,9 @@ injective. We turn it into a map of closed manifolds in three moves.
 3. **From the domain to a manifold.** Glue two copies of `V` along the boundary. The result `M` is closed. Send the small copy in the
    top half onto the whole top half, and everything else to the bottom half. The top half is covered once, so the degree is `±1`, and
    doing it twice gives degree one. On the bottom half the map still forgets a factor of `G`.
+
+The small copy in one half of a double is in Henriksson's Proposition 3 and in aiXiv:2612.02318, Lemma 6. The latter also makes the
+small copy by a formula in twice the dimension, as in the second move.
 
 ## What others can use
 
@@ -90,19 +100,20 @@ the review [Zbl 0555.57005](https://zbmath.org/0555.57005) he settles degree `±
 Hopf problem. By the condition in the review, the homomorphism from `G ≅ G × G` onto `G` that we use comes from such a map between
 two closed manifolds with the same group. J. J. Rolland ([2015](https://arxiv.org/abs/1508.03670), Theorem 1.1) and Hausmann (2026,
 Theorem 4.1, for nonzero degree) have further constructions. Our closed manifold is the boundary of a thickened complex; Hausmann
-(2026, Theorem 9.1) uses such manifolds for self-maps of other degrees. Added here: the two manifolds are the same, and the degree is
-one. The construction works for every complex that dominates itself.
+(2026, Theorem 9.1) uses such manifolds for self-maps of other degrees. One manifold in place of two, with degree one, is in
+Henriksson's Proposition 3. Added here: a finite complex that dominates itself by a map with a kernel on the fundamental group
+(theorem 4), and with it the answer to (A).
 
 **On complexes that dominate themselves.** D. Kołodziejczyk ([2014](https://arxiv.org/abs/1411.1032)) asked: "Is it true that for
 every polyhedron P, each homotopy domination of P over itself is a homotopy equivalence?" The question is older: Kołodziejczyk's
 article of 2023 (Topology Appl. 339) credits it to a list of problems, probably J. Dydak, A. Kadlof and S. Nowak, *Open problems in
 shape theory*, Warsaw 1981. We have seen only excerpts of the article, and not the list.
 
-That the answer is no also follows from OpenAI's [*A Counterexample to Kaplansky's Direct-Finiteness Conjecture in Characteristic Two*](https://github.com/openai/math/tree/main/preprints/A-Counterexample-to-Kaplanskys-Direct-Finiteness-Conjecture-in-Characteristic-Two-September-23-2026)
-(23 September 2026, Theorem 1.1), by a short argument that is neither in that paper nor formalized here. Here the map moreover is not
-injective on the fundamental group.
+That the answer is no follows from OpenAI's [*A Counterexample to Kaplansky's Direct-Finiteness Conjecture in Characteristic Two*](https://github.com/openai/math/tree/main/preprints/A-Counterexample-to-Kaplanskys-Direct-Finiteness-Conjecture-in-Characteristic-Two-September-23-2026)
+(23 September 2026, Theorem 1.1), by an argument of Henriksson (26 November 2026, Proposition 2), which is not formalized here.
+aiXiv:2612.02318, Proposition 5, has another example. Here the map moreover is not injective on the fundamental group.
 
-Sketch: the paper gives a finitely presented group `G`, a finite field `F` of characteristic 2 and `u`, `v` in `F[G]` with `uv = 1`
+Sketch of Henriksson's argument for the prime 2: the paper of OpenAI gives a finitely presented group `G`, a finite field `F` of characteristic 2 and `u`, `v` in `F[G]` with `uv = 1`
 and `vu ≠ 1`. Read them as `k × k` matrices over `F₂[G]`, and lift these to `ℤ/4[G]` so that still `uv = 1`. Let `P` be the 3-sphere
 with a 4-cell attached by degree 2; up to homotopy its self-maps are `ℤ/4`. So the matrices give self-maps of the wedge of `k` copies
 of `P` and a finite 2-complex with group `G`. The map of `u` has the map of `v` as a right inverse, but it is not injective on `H₃` of
@@ -137,8 +148,8 @@ may be in them.
 
 ## Scope
 
-The answer covers all dimensions from 10 on. The maps fail on the fundamental group; maps that are injective there, the second half
-of Problem 5.26, are not treated. Daverman calls a closed manifold *hopfian* if the answer is yes for it, and in 1993 names as
+The answer covers all dimensions from 10 on. The maps fail on the fundamental group. Maps that are injective there, part (B), are not
+treated; for them see Henriksson and aiXiv:2612.02318. Daverman calls a closed manifold *hopfian* if the answer is yes for it, and in 1993 names as
 unsolved whether it is enough that every homomorphism from the group onto itself is injective. Our group is not of this kind, so this
 is not answered here. Aspherical manifolds, for which C. Neofytidis ([2025](https://arxiv.org/abs/2512.07238)) asks the question, are not treated either.
 

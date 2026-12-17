@@ -8,11 +8,14 @@ project:
   description: >-
     R. Kirby's list of problems in low-dimensional topology (1995) asks, with Hopf's name, whether every
     self-map of degree one or minus one of a closed orientable manifold is a homotopy equivalence.
-    According to J.-C. Hausmann (1987), Hopf raised the part on the fundamental group around 1931. The
-    answer is no. In every dimension from 10 on there are a closed connected orientable smooth
+    According to J.-C. Hausmann (1987), Hopf raised the part on the fundamental group around 1931: is
+    such a map injective there? This package answers that part: no. A. Henriksson answered the printed
+    question before us, by maps that are isomorphisms on the fundamental group (26 November 2026), and
+    left this part open. In every dimension from 10 on there are a closed connected orientable smooth
     manifold M and a map from M to M that is the identity on the top homology group and not injective on
     the fundamental group. The proof assumes no published theorem. A second compared theorem says that
-    the question as printed has the answer no. A third one is the general step: a finite connected
+    the question as printed has the answer no, which was Henriksson's result. A third one is the general
+    step, also due to Henriksson, here with a formal proof: a finite connected
     simplicial complex X with v vertices and a self-map r that has a right inverse up to homotopy sit,
     in every dimension from 2v + 2 on, inside a closed manifold with a self-map of degree one or minus
     one that is r on X. A fourth one gives a finite connected simplicial complex that dominates itself
@@ -46,11 +49,55 @@ sources:
     note: >-
       On 16 December 2026 AI agents searched for an earlier answer: two long searches by different AI
       agents and several short ones, in arXiv, reviews, MathOverflow, the DataCite register, public lists
-      of results and the papers that cite the sources below. Hausmann's
+      of results and the papers that cite the sources below. They missed two preprints by A. Henriksson
+      and the note aiXiv:2612.02318, which were found by a full-text search in the evening and answer the
+      printed question. No earlier answer to part (A), on the fundamental group, was found. Hausmann's
       paper of 1982 was not seen, and of the one of 1987 only the opening page. A search can miss work,
       and this is not a certification of priority. The public repository SauersML/group-approximation also has a written
       proof, not formalized, for every dimension from 4 on
       (research/degree-one-self-maps-need-not-be-equivalences.md on the main branch).
+
+  - title: Degree-one self-maps of closed manifolds from one-sided inverses
+    authors: [Adam Henriksson]
+    year: 2026
+    type: paper
+    id: https://doi.org/10.5281/zenodo.24571309
+    location: "26 November 2026; Theorem 1, Propositions 2 and 3"
+    relationship: background
+    note: >-
+      The first answer to the printed question that we know: for every n from 10 on a closed smooth
+      manifold with a self-map of degree one that is an isomorphism on the fundamental group and not a
+      homotopy equivalence. Proposition 3 is the step from complexes to manifolds of the third compared
+      theorem, by the same construction, for every n from 2d + 2 on, where d is the dimension of the
+      complex. Proposition 2 answers the question of Kołodziejczyk below. Page 1 leaves open "the separate
+      question whether a self-map of degree +1 can fail to be injective on the fundamental group", which
+      is answered here. The preprint says that it is an AI-generated draft and needs independent review.
+      Read by AI agents, who found no gap.
+
+  - title: Degree-one self-maps with a rational kernel on the universal cover
+    authors: [Adam Henriksson]
+    year: 2026
+    type: paper
+    id: https://doi.org/10.5281/zenodo.25106089
+    location: "11 December 2026; Theorems A and B, Section 7"
+    relationship: background
+    note: >-
+      For every n from 10 on, without recent theorems on group rings, a self-map of degree one that is the
+      identity on the fundamental group and has a kernel on the second homotopy group; with such theorems
+      from n = 8 on. The preprint says that it is an AI-generated draft. Not used in the proof.
+
+  - title: A proposed counterexample to Hopf's degree-one self-map problem
+    authors: [an AI system; submitted by D. M. Hamdy]
+    year: 2026
+    type: paper
+    id: https://aixiv.online/abs/2612.02318
+    location: "aiXiv:2612.02318, 6 December 2026; Theorem 1, Section 4 with Lemma 6"
+    relationship: background
+    note: >-
+      One closed manifold of dimension 22 with a self-map of degree one that is the identity on the
+      fundamental group and not a homotopy equivalence. Lemma 6 has the small copy in one half of a
+      double, and Section 4 makes the small copy by the formula that is used here. The note says that it
+      was generated by an AI system and awaits independent review. Not used in the proof.
 
   - title: Problems in low-dimensional topology
     authors: [Robion Kirby]
@@ -118,7 +165,7 @@ sources:
     location: "version 1 (8 December 2026), page 3, Theorem 4.1 and Remark 9.7"
     relationship: background
     note: >-
-      Calls the question open. Theorem 4.1 constructs maps of nonzero degree between two closed manifolds
+      Calls the question open, for both parts; for (B) see Henriksson. Theorem 4.1 constructs maps of nonzero degree between two closed manifolds
       from a homomorphism of their groups. Theorem 9.1 takes the boundary of a thickened complex, as we do,
       and has self-maps; by Remark 9.7 every degree except 1 and -1 occurs. Not used in the proof.
 
@@ -156,9 +203,10 @@ sources:
     relationship: background
     note: >-
       Asks whether every homotopy domination of a polyhedron over itself is a homotopy equivalence. That
-      the answer is no also follows from the counterexample to Kaplansky's direct finiteness conjecture
-      (OpenAI, 23 September 2026), by a short argument that is neither in that paper nor formalized here;
-      the README sketches it. In the fourth compared theorem the map moreover is not injective on the
+      the answer is no follows from the counterexample to Kaplansky's direct finiteness conjecture
+      (OpenAI, 23 September 2026), by an argument of Henriksson (26 November 2026, Proposition 2), which is
+      not formalized here; the README sketches it. The note aiXiv:2612.02318, Proposition 5, has another
+      example. In the fourth compared theorem the map moreover is not injective on the
       fundamental group. The question was also asked on MathOverflow in 2018 (question 318743). It is older:
       the article of 2023 (Topology Appl. 339, 108572) credits it to a Problem (3.15), probably in
       J. Dydak, A. Kadlof, S. Nowak, Open problems in shape theory, Warsaw 1981. Of the article only
@@ -173,7 +221,7 @@ sources:
     relationship: background
     note: >-
       A finitely presented group G, a finite field F of characteristic 2 and u, v in F[G] with uv = 1 and
-      vu not 1. By the short argument in the README this gives a finite complex with a self-map that has a
+      vu not 1. By the argument of Henriksson that the README sketches this gives a finite complex with a self-map that has a
       right inverse up to homotopy and is not a homotopy equivalence. Not used in the proof.
 
   - title: A universal finitely presented Kazhdan group isomorphic to its direct square
@@ -370,7 +418,8 @@ alignment:
       module: DegreeOneSelfMap.Challenge
       status: "proved"
       note: >-
-        KirbyProblem526 is the printed question for closed connected orientable topological manifolds.
+        KirbyProblem526 is the printed question for closed connected orientable topological manifolds. The
+        answer was first given by A. Henriksson (26 November 2026).
     - source: The same problem, part (A)
       lean: DegreeOneSelfMap.smoothDegreeOneAnswer
       module: DegreeOneSelfMap.Challenge
@@ -384,13 +433,15 @@ alignment:
       status: "proved"
       note: >-
         The polyhedron is the space of a finite connected simplicial complex in some Euclidean space.
-        That the answer is no also follows from the counterexample to Kaplansky's direct finiteness
-        conjecture (OpenAI, 23 September 2026), by a short argument that is neither in that paper nor
-        formalized here. Here the map moreover is not injective on the fundamental group.
+        That the answer is no follows from the counterexample to Kaplansky's direct finiteness conjecture
+        (OpenAI, 23 September 2026), by an argument of Henriksson (26 November 2026, Proposition 2), which
+        is not formalized here. Here the map moreover is not injective on the fundamental group.
 
 acknowledgements: >-
   The question is credited to Heinz Hopf, in Robion Kirby's list and by Jean-Claude Hausmann, whose work
-  on such maps shaped the question; he took up the one on homomorphisms after Sylvain Cappell. G. A. Swarup
+  on such maps shaped the question. Adam Henriksson answered the printed question before us and has the step
+  from complexes to manifolds; an AI-written note submitted by D. M. Hamdy also has an answer, and the
+  formula for the small copy. Hausmann took up the one on homomorphisms after Sylvain Cappell. G. A. Swarup
   settled dimension 3 for Hopfian groups, and Paul Olum is credited for maps of degree one being onto on
   the fundamental group. The question on complexes is taken from Danuta Kołodziejczyk; it probably goes
   back to a list by Jerzy Dydak, A. Kadlof and S. Nowak. Wei Ji and Jiang Yang found a finitely presented
