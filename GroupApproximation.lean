@@ -5466,6 +5466,9 @@ import GroupApproximation.FiniteShadows.Statement
 import GroupApproximation.FiniteShadows.Steps
 import GroupApproximation.FiniteShadows.Tables
 import GroupApproximation.FiniteShadows.Tower
+import GroupApproximation.FreeExtension.LocallyFiniteTarget
+import GroupApproximation.FreeExtension.SelfSimilarRing
+import GroupApproximation.FreeExtension.ShiftGroup
 import GroupApproximation.Manuscript.SimpleKazhdanSofic.FiniteModelsForwardOrbit
 import GroupApproximation.Manuscript.SimpleKazhdanSofic.LEFDiagonalCommutators
 import GroupApproximation.GGT.VanKampen.Estimating.OsinPocketCellFirstTurnsLakeModel
@@ -6503,6 +6506,10 @@ import GroupApproximation.TwistedSymmetric.KleinTwist
 import GroupApproximation.TwistedSymmetric.Main
 import GroupApproximation.TwistedSymmetric.Rigidity
 import GroupApproximation.TwoTapes.Active
+import GroupApproximation.TwoTapes.Branching.Criterion
+import GroupApproximation.TwoTapes.Branching.Models
+import GroupApproximation.TwoTapes.Branching.Rooms
+import GroupApproximation.TwoTapes.Branching.Smoothing
 import GroupApproximation.TwoTapes.Bridge
 import GroupApproximation.TwoTapes.Cells
 import GroupApproximation.TwoTapes.Cheap.Copies
