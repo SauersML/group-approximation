@@ -88,6 +88,16 @@ Apply this `k - 1` times to `E_0` in `L^k`. The result is a space `E ≠ 0` in `
 
 *`c_p -> 1`.* Let `ε > 0`, and let `E` be the space of Theorem A for `S` and `ε`. There are finitely many functions in a basis of `E`, each at most `C q^|g|` with a `q < 1`, and there are at most `4 · 3^(n-1)` elements of length `n`. So `E` lies in `l^p` for all `p` with `3 q^p < 1`, and `c_p <= 1 + ε` for these `p`. ∎
 
+## The remark on fast decay
+
+Let `R<<x, y>>` be the ring of formal power series in two variables that do not commute, and let `J` be the homomorphism from the group algebra with `J(a) = 1 + x`, `J(b) = 1 + y`. For `|g| = L` the coefficient of a monomial of degree `n` in `J(g)` is at most `C(L + n - 1, n)` in absolute value, and there are at most `4 · 3^(L-1)` such `g`. So for `|f(g)| <= C q^|g|` with `q < 1/3` the series `J(f) = Σ f(g) J(g)` converges in each coefficient, and `J(af) = (1 + x) J(f)`, `J(bf) = (1 + y) J(f)`.
+
+*`J(f) = 0` implies `f = 0`.* For matrices `A, B` in `U(N)` let `f(A, B) = Σ f(g) g(A, B)`, where `g(A, B)` is the word `g` in `A, B`. Since `3q < 1`, the series still converges absolutely if `A, B` and their inverses have norm at most `1 + δ`, for a small `δ > 0`. So `f(A, B)` is an analytic function in a neighbourhood of `U(N)^2`. Near `(1, 1)` its Taylor series is `J(f)` with `x = A - 1`, `y = B - 1`. So it vanishes near `(1, 1)`, and on all of `U(N)^2`, which is connected. Suppose `f(g_0) ≠ 0`. Choose a ball that contains `g_0` such that the sum of `|f|` outside of it is less than `|f(g_0)|`, and a finite quotient of `F_2` in which the elements of the ball stay different. In its regular representation one matrix coefficient of `f(A, B)` is the sum of `f` over all `g` with the same image as `g_0`, and this is not 0. Contradiction.
+
+*The inequality.* `SD` contains `(a - 1)D` and `(b - 1)D`. `J` maps them injectively onto `x J(D)` and `y J(D)`. A series in the first one has only monomials that begin with `x`, in the second one only monomials that begin with `y`. So their sum is direct, and `dim SD >= 2 dim D`.
+
+*Fixed `q < 1`.* All functions with `|f(g)| <= C q^|g|`, for any `C`, lie in `l^p` if `3 q^p < 1`. So `c(q) >= c_p > 1` for the symmetric set of the Corollary. For `S = {1, a, b}` put `S_1 = {1, a, b, a^-1, b^-1}`. If `dim SD = (1 + ε) dim D`, then `a^-1 D` adds to `D` as many dimensions as `D` adds to `aD`, which is at most `ε dim D`, and the same for `b`. So `dim S_1 D <= (1 + 3ε) dim D`, and `ε >= (c_p - 1)/3`. ∎
+
 ## The remarks on the class of groups in Question 1
 
 Here the functions are in `c_0(Γ, R)`. *Amenable groups.* There is a finite set `A ≠ ∅` with `|SA| <= (1 + ε)|A|`; take all functions that vanish outside `A`. *Subgroups.* Let `Λ` be a subgroup of `Γ`, `S` in `Λ`, and `E` a space of decaying functions on `Γ`. As a `Λ`-space the functions on `Γ` are the product of the functions on the cosets `Λt`. Since `E` is finite-dimensional, it is mapped injectively to finitely many of them. Then Step 6 gives a space on one coset. *Direct products.* Take `E ⊗ E'`, functions `f(g) f'(h)`; the ratio for `S x S'` is at most the product of the two ratios. *Increasing unions.* A finite `S` lies in one of the groups; extend functions by 0.

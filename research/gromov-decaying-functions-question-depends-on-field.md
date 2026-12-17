@@ -5,7 +5,7 @@ kind: claim
 title: "Decaying functions on a non-amenable group: over ultrametric fields finite-dimensional spaces expand linearly, over the real numbers they need not, not even for the free group and exponential decay"
 ---
 
-*16 December 2026. Written by one AI agent. Read by one AI reader. The search for earlier answers is still running, so this is not a claim of priority.*
+*16 December 2026. Written by one AI agent. Read by one AI reader. We found no earlier answer for the real numbers. The answer for ultrametric fields combines known facts. This is not a claim of priority.*
 
 **The questions.** M. Gromov, *Entropy and isoperimetry for linear and non-linear group actions*, Groups, Geometry, and Dynamics 2 (2008), 499-593.
 
@@ -30,6 +30,8 @@ So the action of `F_2` on `c_0(F_2, R)` is not I_∗-linear. The same holds over
 
 The first half is Gromov's theorem on `l^p` (Section 2.2), carried over to this `S`. The second half follows from Theorem A, because a function with exponential decay is in `l^p` for all large `p`.
 
+**Remark (fast decay).** *Let `D` be a finite-dimensional space of real functions on `F_2` with `|f(g)| <= C q^|g|` for all `f` in `D`, where `q < 1/3`. Then `dim SD >= 2 dim D` for `S = {1, a, b}`.* So the functions in Theorem A must decay slowly. Also for each fixed `q < 1` there is a `c(q) > 1` with `dim SD >= c(q) dim D` for all such spaces, because they lie in one `l^p`; and `c(q)` tends to 1 for `q -> 1`, by Theorem A.
+
 ## Why the field matters
 
 Let the letters of `F_2` act on a large space `D` by partial isometries, each defined outside a small corner. If the corners are in general position, every long reduced word loses a part of every vector.
@@ -40,12 +42,14 @@ Let the letters of `F_2` act on a large space `D` by partial isometries, each de
 ## What was known
 
 - Functions with finite support, any field, any non-amenable group: I_∗-linear. G. Elek for groups that contain `F_2` and for characteristic 0, L. Bartholdi ([arXiv:math/0608302](https://arxiv.org/abs/math/0608302)) in general. Gromov gives a proof by random orders (Section 3.6).
+- *Theorem B is short from what is in print.* Good bases and reduction over ultrametric fields are standard (S. Bosch, U. Güntzer and R. Remmert, *Non-Archimedean Analysis*, Section 2.5.1). With Bartholdi's theorem for all fields they give the first bullet. For free groups Gromov notes in Section 10.3 that decaying functions with values in a discrete valuation field embed into a completion of the group algebra, which leads to the same answer. We did not find the answer for all non-amenable groups stated anywhere.
+- That amenability of an algebra does not depend on the base field: B. Greenfeld ([arXiv:2608.08161](https://arxiv.org/abs/2608.08161)), also by reduction modulo a maximal ideal. Every linear action of an amenable group is amenable, as Gromov had claimed: L. Bartholdi ([arXiv:2609.10373](https://arxiv.org/abs/2609.10373)).
 - `l^2` (Elek) and `l^p`, `1 <= p < ∞` (Gromov, Section 2.2): I_∗-linear for all non-amenable groups.
 - Functions with super-exponential decay: Gromov sketches in Section 1.7 how to replace them by functions with finite support. So for `F_2` exponential decay is where the change can happen.
 - Section 6.2 of the same paper has the ultrametric case for free abelian groups, and consequences for groups that contain them. For real and complex functions it has a warning example on `Z^k`: a decaying function that is killed by an element of the group algebra (Fourier transform of a measure on a curved surface; the best rate is credited to T. Tao there). `Z^k` is amenable, so this does not touch the question of Section 1.8.
 - A countable group has a unitary representation with coefficients in `c_0` that is amenable in the sense of Bekka if and only if it has the Haagerup property (P. Jolissaint 2014). The spaces in the proof of Theorem A are almost invariant in the stronger sense of exact dimensions.
 
-*Searched on 16 December 2026:* about ten web searches by two agents, no answer found. Not yet done: going through the papers that cite Gromov's.
+*Searched on 16 December 2026:* about sixteen web searches by three agents, and 56 papers that cite Gromov's, by title and abstract. No answer for the real numbers was found. Not seen: Gromov's later chapter *Algebraisation of combinatorial isoperimetry* (2025), which may comment on the question.
 
 ## Questions
 
