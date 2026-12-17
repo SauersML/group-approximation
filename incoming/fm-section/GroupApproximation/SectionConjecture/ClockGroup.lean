@@ -210,7 +210,7 @@ def incl : E →* D.G where
   map_one' := Subtype.ext (Prod.ext rfl (map_one D.j))
   map_mul' e e' := Subtype.ext (Prod.ext rfl (map_mul D.j e e'))
 
-theorem clock_injective : Function.Injective D.clock := fun a b h ↦
+theorem clock_injective : Function.Injective D.clock := fun _ _ h ↦
   D.κ_injective (congrArg (fun g : D.G ↦ (g : D.Q × P).2) h)
 
 theorem clock_central (a : C) (g : D.G) : D.clock a * g = g * D.clock a := by
@@ -345,7 +345,7 @@ theorem isClosed_G : IsClosed (D.G : Set (D.Q × P)) := by
   exact isClosed_eq (D.continuous_κ.comp (D.continuous_ρ.comp h1)) h1
 
 instance : LocallyCompactSpace D.Q :=
-  ⟨fun x n hn ↦ ⟨{x}, (isOpen_discrete {x}).mem_nhds rfl,
+  ⟨fun x _ hn ↦ ⟨{x}, (isOpen_discrete {x}).mem_nhds rfl,
     singleton_subset_iff.mpr (mem_of_mem_nhds hn), isCompact_singleton⟩⟩
 
 instance : LocallyCompactSpace D.G :=
@@ -367,7 +367,7 @@ instance : ContinuousSMul D.G P := by
   change Continuous fun q : D.G × P ↦ (q.1 : D.Q × P).2 * q.2
   exact (continuous_snd.comp (continuous_subtype_val.comp continuous_fst)).mul continuous_snd
 
-theorem isClosed_S : IsClosed D.S := isClosed_singleton.preimage D.continuous_ρ
+theorem isClosed_S [T2Space C] : IsClosed D.S := isClosed_singleton.preimage D.continuous_ρ
 
 theorem continuous_toS : Continuous D.toS := by
   have h : Continuous fun x ↦ (D.κ (D.ρ x))⁻¹ * x :=
@@ -553,7 +553,11 @@ noncomputable def model (e : ℕ → E) (N : OpenNormalSubgroup P) :
           (QuotientGroup.mk x : P ⧸ (N.toSubgroup ⊔ D.κ.range)) = v
         rw [hmk]
       rw [h1, mul_assoc, measure_coset _ (D.isOpen_model N), mul_one]
-    semiconj := fun n s ↦ hmk (D.j (e n) * (s : P))
+    semiconj := by
+      intro n s
+      change (QuotientGroup.mk (D.toS (D.j (e n) * (s : P)) : P) :
+        P ⧸ (N.toSubgroup ⊔ D.κ.range)) = QuotientGroup.mk (D.j (e n)) * QuotientGroup.mk (s : P)
+      rw [hmk, QuotientGroup.mk_mul]
     injective := fun n ↦ mul_right_injective _ }
 
 theorem model_p_eq_iff (e : ℕ → E) (N : OpenNormalSubgroup P) (s t : D.S) :

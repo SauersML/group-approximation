@@ -95,7 +95,7 @@ def thomMap (f : R →+* R') : thomG0 R →* thomG0 R' where
       rw [hg.row, Matrix.one_apply, Matrix.one_apply]
       split_ifs <;> simp⟩
   map_one' := Subtype.ext (map_one _)
-  map_mul' g h := Subtype.ext (map_mul _ _ _)
+  map_mul' _ _ := Subtype.ext (map_mul _ _ _)
 
 theorem corner_thomMap (f : R →+* R') (g : thomG0 R) : corner (thomMap f g) = f (corner g) := rfl
 
