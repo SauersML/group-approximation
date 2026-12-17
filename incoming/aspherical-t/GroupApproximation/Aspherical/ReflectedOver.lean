@@ -36,7 +36,7 @@ def Reflected.over (hw : IsEmbedding w) {F₀ : J → Set X} (h : ∀ x j, x ∈
   toFun a := ⟨⟨(w a.1.1, a.1.2), fun j ↦ (a.2 j).imp (fun e ↦ ⟨(h _ j).1 e.1, e.2⟩) id⟩,
     mem_range_self _⟩
   invFun z := ⟨(Reflected.back hw z, z.1.1.2), fun j ↦ (z.1.2 j).imp
-    (fun e ↦ ⟨(h _ j).2 (by rw [Reflected.back_spec]; exact e.1), e.2⟩) id⟩
+    (fun e ↦ ⟨(h (Reflected.back hw z) j).2 (by rw [Reflected.back_spec hw z]; exact e.1), e.2⟩) id⟩
   left_inv _ := Subtype.ext (Prod.ext (hw.injective (Reflected.back_spec hw _)) rfl)
   right_inv z := Subtype.ext (Subtype.ext (Prod.ext (Reflected.back_spec hw z) rfl))
   continuous_toFun := (Continuous.subtype_mk ((hw.continuous.comp (continuous_fst.comp
@@ -72,7 +72,7 @@ theorem signOf_decide {y : ℝ} (h : abs y = 1) : signOf (decide (0 < y)) = y :=
 /-- Over a piece without mirrors all numbers are signs. -/
 theorem Reflected.abs_eq_one (hw : IsEmbedding w) (h : ∀ x j, w x ∉ F j)
     (z : {z : Reflected F | z.1.1 ∈ range w}) (j : J) : abs (z.1.1.2 j) = 1 :=
-  (z.1.2 j).resolve_left fun e ↦ h (Reflected.back hw z) j (by rw [Reflected.back_spec]; exact e.1)
+  (z.1.2 j).resolve_left fun e ↦ h (Reflected.back hw z) j (by rw [Reflected.back_spec hw z]; exact e.1)
 
 theorem Reflected.continuous_signs (hw : IsEmbedding w) (h : ∀ x j, w x ∉ F j) (j : J) :
     Continuous fun z : {z : Reflected F | z.1.1 ∈ range w} ↦ decide (0 < z.1.1.2 j) := by
@@ -82,10 +82,17 @@ theorem Reflected.continuous_signs (hw : IsEmbedding w) (h : ∀ x j, w x ∉ F 
       {z | 0 < z.1.1.2 j} := ext fun _ ↦ decide_eq_true_iff
   have e2 : {z : {z : Reflected F | z.1.1 ∈ range w} | 0 < z.1.1.2 j} = {z | 0 ≤ z.1.1.2 j} := by
     ext z
-    refine ⟨fun h1 ↦ le_of_lt h1, fun h1 ↦ lt_of_le_of_ne h1 fun e ↦ ?_⟩
-    have h2 := Reflected.abs_eq_one hw h z j
-    rw [← e, abs_zero] at h2
-    exact zero_ne_one h2
+    constructor
+    · intro h1
+      have h3 : (0 : ℝ) < z.1.1.2 j := h1
+      exact h3.le
+    · intro h1
+      have h3 : (0 : ℝ) ≤ z.1.1.2 j := h1
+      have h4 : (0 : ℝ) < z.1.1.2 j := lt_of_le_of_ne h3 fun e ↦ by
+        have h2 := Reflected.abs_eq_one hw h z j
+        rw [← e, abs_zero] at h2
+        exact zero_ne_one h2
+      exact h4
   refine (continuous_bool_rng true).2 ?_
   rw [e1]
   refine ⟨?_, isOpen_lt continuous_const c⟩
