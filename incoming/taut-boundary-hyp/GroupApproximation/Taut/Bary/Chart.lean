@@ -294,8 +294,7 @@ theorem contDiff_cbar_mix : ContDiff ℝ 1 fun p => cbar L e (Deform.mix 𝓗 Ψ
   have h4 : (fun p => cbar L e (Deform.mix 𝓗 Ψ p)) =
       (ofBall ∘ fun p => L.bar (L.mixed ν h (conj e Ψ) p)) ∘ toMix := by
     funext p
-    rw [cbar, M.map_mix hΨ]
-    rfl
+    exact congrArg (fun μ => ofBall (L.bar μ)) (M.map_mix hΨ p)
   rw [h4]
   exact contDiffOn_univ.1 h3
 

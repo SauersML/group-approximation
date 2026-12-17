@@ -10,6 +10,8 @@ import Mathlib.Logic.Relation
 /-!
 # Exclusion processes of finite range as growth rules: definitions and statements
 
+These are definitions of propositions, not theorems; what is proved is in the files that prove it.
+
 Particles sit on the steps of a height function on the ring `ZMod N`: the step from `i` to `i + 1`
 goes down if it carries a particle, and up if it is empty.  In the exclusion process with the jump
 law `q : ℤ →₀ ℝ` a particle on step `i` jumps to step `i + v` at rate `q v`, if that step is empty.
