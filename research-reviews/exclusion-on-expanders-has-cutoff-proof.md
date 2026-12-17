@@ -124,7 +124,7 @@ Novelty: two short web searches and the text of arXiv:2609.31187 v2 showed no st
 
 ## Names and versions on main
 
-- `exclusion-on-expanders-has-cutoff`: sha256 `4c46024f7ee9072490728ec7ce356d5e1184539f7e74bee929244d2c3665b332`
+- `exclusion-on-expanders-has-cutoff`: sha256 `a55869add8fde7e9e4b6c509e55a94727eebf4039011562da804414f09f3d127`
 - `exclusion-on-expanders-has-cutoff-proof`: sha256 `c98e79674cd04bd725eb9997a5234e4f3eee7493335c9c3e1d6c028cf1b114bb`
 
 The first reviewer read the claim page before its last changes (`a1b98c61c9cf`), which concern the number of readers, what was searched, the description of the paper by Hermon, Kozma and Salez with a quotation, and credits to earlier work. The theorem and the proof are the same.

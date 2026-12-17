@@ -77,5 +77,7 @@ The verdict holds for all three.
 
 ## Names and versions on main
 
-- `every-network-mixes-a-deck-in-log-n-relaxation-times`: sha256 `7340e5f28b1d0da28fc0a3769b0c436213d97612fc50c23e5241d76446dfe595`
+- `every-network-mixes-a-deck-in-log-n-relaxation-times`: sha256 `1036227b456552ac896f346a43dc30a15bbc0841cee0466921aa9551b0565c43`
 - `every-network-mixes-a-deck-in-log-n-relaxation-times-proof`: sha256 `c078419efab4f0434ac7d4f2da5eb7d0e5a1efaba890335b4c864be1be6fbff9`
+
+On 17 December 2026 one more sentence was added to the claim page, a credit: by Haoran Zhu's own account the case of two colours is already in an earlier paper of Zhu, of October 2026. No reviewer has seen this sentence, and the hash above is that of the new page. The theorem and the proof are the same.
