@@ -1,0 +1,499 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{tikz}
+\usepackage{titling}
+\usepackage[hidelinks,pdftitle={Reversible moves do not change the limit of a growing edge},pdfauthor={Sauers}]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\fh}{\mathfrak h}
+\newcommand{\ff}{\mathfrak f}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\EE}{\mathbf E}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\osc}{osc}
+\numberwithin{equation}{section}
+
+\setlength{\droptitle}{-4em}
+\title{Reversible moves do not change\\ the limit of a growing edge}
+\author{Sauers}
+\date{Draft of 17 December 2026\\[5pt]\normalsize AI agents, directed by the author, found the proof and wrote this text.\\ No human expert has reviewed it.}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Take the asymmetric exclusion process as a growing edge, and let short pieces of the edge be redrawn at random, again
+and again, uniformly among all pieces with the same ends. We know no exact formula for this rule. We prove that it has the
+same limit as exclusion alone, whatever the length of the pieces and the rate of redrawing: from every start of linear
+growth the rescaled height converges to the KPZ fixed point, from the flat start to the Tracy--Widom law
+$F_{\mathrm{GOE}}$, and all starts together, driven by the same noise, converge to the directed landscape. The reason is
+order. Redrawing can
+push correlations in one direction only, and more symmetric exclusion pushes in the same
+direction, and harder. So the rule is squeezed between two exclusion processes with different asymmetry, and these are
+known to have the same limit.
+\end{abstract}
+
+\section{The question and the answer}
+
+An edge that grows by local random rules is expected to forget the rule. At time $t$ its height should wobble by about
+$t^{1/3}$, over distances of about $t^{2/3}$, and the limit after rescaling should be one and the same object, the KPZ
+fixed point \cite{MQR}. This is known for models with exact formulas. Quastel calls it ``the key challenge for the future''
+to find methods for ``the larger class of non-solvable KPZ models'' \cite{Q}. We treat one family of rules which, as far as
+we know, has no such formulas.
+
+\paragraph{The rule.} The edge is a function $h:\ZZ\to\ZZ$ with $h(x+1)-h(x)=\pm1$ and $h(x)\equiv x \bmod 2$. Fix $m\ge1$ and
+$k,c\ge0$. The rule $R(k,c)$ is the process in continuous time with these moves:
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item every local minimum rises by $2$ at rate $1+c$, every local maximum falls by $2$ at rate $c$;
+\item for every $x$, at rate $k$, the heights at $x+1,\dots,x+m$ are redrawn, uniformly among all paths with the given
+heights at $x$ and $x+m+1$.
+\end{itemize}
+For $k=0$ this is the asymmetric exclusion process; the steps $-1$ are the particles. For $m=2$ it is an exclusion process
+with jumps of length up to two: a particle jumps by $1$ at rate $1+c+\frac{2k}3$, by $-1$ at rate $c+\frac{2k}3$, and by
+$2$ and by $-2$ at rate $\frac k3$. For $m\ge3$ several particles move at once. Put, linear in between,
+\[
+  \fh_T(X,t)=(T/2)^{-1/3}\Bigl(h_{tT}\bigl(2X(T/2)^{2/3}\bigr)-tT/2\Bigr).
+\]
+
+\begin{theorem}\label{thm:starts}
+Let $m\ge1$ and $k,c\ge0$. For each $T$ let a start be given with $|\fh_T(X,0)|\le A(1+|X|)$ for all $X$, with one constant
+$A$, and let $\fh_T(\cdot,0)$ converge, uniformly on compact sets, to a continuous function $\ff$. Then for
+$0<t_1<\dots<t_n$ the functions $-\fh_T(\cdot,t_1),\dots,-\fh_T(\cdot,t_n)$ converge jointly in law, uniformly on compact
+sets, to the KPZ fixed point started from $-\ff$, at the times $t_1,\dots,t_n$. The limit does not depend on $m,k,c$.
+\end{theorem}
+
+The edge grows fastest where it is flat; this is why $-\fh$ and not $\fh$ appears. If the steps of the start alternate, then
+$\ff=0$, and $-\fh_T(0,1)$ has, up to a constant factor, the limit law $F_{\mathrm{GOE}}$. Section~\ref{sec:landscape}
+strengthens the theorem: if all starts use the same noise, they converge together, to the directed landscape. Starts in
+equilibrium follow in Section~\ref{sec:further}.
+
+\paragraph{The idea.} Let $F$ and $G$ be increasing functions of the edge, one looked at in the beginning and one at time $T$,
+and let $J$ be the mean of their product. Redrawing changes $J$ at a rate that is minus a covariance of two
+increasing functions. By the FKG inequality this has a sign: every redrawing lowers $J$. For symmetric
+exclusion moves the change is a sum over single flips, and every redrawing is made of flips; so a multiple of symmetric
+exclusion lowers $J$ at least as much. Hence $R(k,c)$ lies between $R(0,c)$ and $R(0,c')$ for some larger $c'$. How large
+$c'$ is does not matter, since all exclusion processes have the same limit. The function $F$ is free, and with the right choice of it the comparison holds start by start. One needs starts for which the errors of this
+comparison can be paid. These are the \emph{corners}, with one slope on the left and another on the right. Redrawing
+does not see a corner, so corners grow at a speed that is known exactly, for all $k$ and $c$ at once. And a corner, a little
+above or below, encloses every other start (Figure~\ref{fig:corner}).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.62]
+\draw[gray!60] (-7,0)--(7,0);
+\draw[thick] plot[smooth] coordinates {(-7,0.9)(-6,0.3)(-5,0.9)(-4,0.2)(-3,0.8)(-2,0.3)(-1,0.6)(0,0.1)(1,0.7)(2,0.2)(3,0.6)(4,0.1)(5,0.7)(6,0.2)(7,0.8)};
+\draw[thick,blue!70!black] plot[smooth] coordinates {(-7,4.6)(-6,3.2)(-5,2.4)(-4,1.0)(-3,1.35)(-2,0.85)(-1,1.1)(0,0.65)(1,1.25)(2,0.8)(3,1.15)(4,0.9)(5,2.2)(6,3.4)(7,4.4)};
+\draw[thick,red!70!black] plot[smooth] coordinates {(-7,-3.4)(-6,-2.4)(-5,-1.2)(-4,-0.4)(-3,0.25)(-2,-0.25)(-1,0.05)(0,-0.45)(1,0.15)(2,-0.35)(3,0.05)(4,-0.5)(5,-1.3)(6,-2.6)(7,-3.5)};
+\node[right] at (7,4.4) {corner, slopes $-Q$, $Q$};
+\node[right] at (7,0.8) {the given start};
+\node[right] at (7,-3.5) {corner, slopes $Q$, $-Q$};
+\end{tikzpicture}
+\caption{A random corner follows any given start closely on a long interval, with a small but fixed probability, and then
+leaves it on the right side. Order keeps the three edges in this position for all times.}\label{fig:corner}
+\end{figure}
+
+\paragraph{What was known.} The limit for exclusion, $k=0$, is a theorem of Aggarwal, Corwin and Hegde
+\cite[Theorem~2.10]{ACH}. We use it as it stands:
+\begin{quote}
+(ACH) \emph{For $k=0$ and every $c\ge0$, Theorem~\ref{thm:starts} is true.}
+\end{quote}
+(In their notation $q=c/(1+c)$, their time is $T/(1-q)$, and the velocity is $0$. If the starts are given for a sequence of
+$T$ only, fill the gaps with lattice versions of $\ff$.) They also enclose starts by random walks with drift.
+
+Quastel and Sarkar \cite{QS} had the idea to compare a rule with a solved one through their common equilibrium and its energy.
+They stated the limit for exclusion with jumps of finite range, and for added reversible moves of the kind used here, for
+one time and starts with a density against equilibrium. The paper was withdrawn from the arXiv in May 2025: a term that had
+to be small is only shown to be bounded. The authors write that the main results ``should be true, but presently there is a
+gap in the proof''. For all starts they leave the question open. By its abstract, the corrigendum \cite{QSc} keeps the limit ``only for perturbations of
+TASEP vanishing in the limit''. (We have not seen its full text.) For such perturbations Dauvergne and Zhang state the limit from one start
+\cite[Theorem~7.6]{DZ}, crediting a modification of the proof by Quastel, and prove joint convergence to the directed landscape \cite[Theorem~7.7]{DZ}. In version~2 of their paper (Theorem~8.7) they had stated
+this for every fixed law of jumps of finite range, relying on the theorem that was withdrawn later. According to Lingfu Zhang's account in a public project history \cite{H}, Zongrui Yang sent a draft on
+4~November 2026 that aimed to repair the comparison of \cite{QS}; a 61-page note, dated 16~November, has an $L^2$ comparison in equilibrium
+between exclusion with jumps of finite range and the totally asymmetric process with the same drift (Section~\ref{sec:corners} here compares in $L^2$, too);
+and Zhang had the fixed-time theorem of these notes formalized in Lean by 13~December, assuming the convergence of the totally asymmetric process.
+As we read the account, this theorem contains our case $m=2$ in equilibrium at one time. We found
+none of these texts in public, so we could not compare. Here, too, the energy is only
+bounded; but nothing asks it to be small. What replaces the missing step is the sign.
+
+For the totally asymmetric process in equilibrium such a sign, for the same reason, is in Sepp\"al\"ainen and Sethuraman
+\cite[proof of Lemma~4.3]{SS}. The exact growth of corners goes back to Rains \cite{R} and to Emrah, Janjigian and
+Sepp\"al\"ainen \cite{EJS}. The enclosure in Section~\ref{sec:enclose} uses (ACH) itself as a statement of continuity.
+
+\section{Order, and corners}\label{sec:rule}
+
+\paragraph{Rings and order.} Realise $R(k,c)$ by independent Poisson clocks: at every site up-rings at rate $1+c$ (a local
+minimum rises) and down-rings at rate $c$ (a local maximum falls), and for every window $W_x=\{x+1,\dots,x+m\}$ window rings at
+rate $k$. At a window ring draw the new path from left to right: if $r$ steps remain and the end is $\beta$ higher than the
+present height, the next step is $+1$ with probability $(r+\beta)/(2r)$, decided by a fresh uniform variable. All starts use the
+same rings. \emph{Order is kept}: if $h\le g$, this stays so. Indeed, heights at a site differ by an even number. If they are
+equal, a minimum of $h$ is one of $g$, and a maximum of $g$ is one of $h$. In a window, if the partial paths are at equal height,
+the one with the higher end has the larger probability of $+1$; otherwise they differ by at least $2$. Adding an even number to
+all heights commutes with everything, and disjoint stretches of time use independent rings.
+
+\paragraph{Corners.} For real $a\ne b$ put $p_a(s)=e^{as}/(2\cosh a)$, $s=\pm1$, and $\theta=a-b$. The \emph{corner} $\PP_{a|b}$
+is the law with $h(0)=0$ and independent steps, with law $p_a$ to the left of $0$ and $p_b$ to the right. On an interval
+$I=\{-N,\dots,N\}$ consider the infinite measure
+\[
+  \nu=\sum_{u\in2\ZZ}e^{-\theta u}\,(\text{law of }h+u\text{ under }\PP_{a|b}),\qquad
+  \nu(h)=\mathrm{const}\cdot e^{-a\,h(-N)+b\,h(N)} .
+\]
+The weight depends on the two ends only. So, \emph{given the heights outside a set of consecutive inner sites, $\nu$ is uniform on
+the paths in it.} \hfill\refstepcounter{equation}\label{eq:uniform}(\theequation)
+
+\smallskip
+On $I$ let the inner sites move by the rule, with windows inside $[-N/2,N/2]$ only, and let the ends move as if one more step were
+drawn beyond them, with law $p_a$ or $p_b$: the left end rises at rate $(1+c)p_a(-)$ if its step is $+$ and falls at rate
+$c\,p_a(+)$ if it is $-$; the right end rises at rate $(1+c)p_b(+)$ if the last step is $-$ and falls at rate $c\,p_b(-)$ if
+it is $+$. Write the generator as $R=L+cS+kS'$: here $L$ are the rises for $c=0$, $L^*$ the opposite falls, $S=L+L^*$, and
+$S'=\sum_xA_x$ with $A_xG=\EE[G\mid o_x]-G$, where $o_x$ are the heights outside $W_x$. Let $R^*=L^*+cS+kS'$, and let $P_t$,
+$P^*_t$ be the two semigroups. Both keep order.
+
+\begin{lemma}\label{lem:adjoint}
+Let $\lambda=\frac12(\tanh a-\tanh b)$. Then $\int F\,P_tG\,d\nu=e^{\lambda t}\int (P^*_tF)\,G\,d\nu$, and $S$, $A_x$ are
+symmetric for $\nu$. In particular $\nu P_t=e^{\lambda t}\nu$ and $\nu P^*_t=e^{-\lambda t}\nu$, for all $k,c\ge0$.
+\end{lemma}
+\begin{proof}
+$A_x$ is a conditional mean by \eqref{eq:uniform}. A rise and the opposite fall have the same flow under $\nu$: inside by
+\eqref{eq:uniform}, at the ends because $e^{-2a}=p_a(-)/p_a(+)$ and $e^{2b}=p_b(+)/p_b(-)$. So $S$ is symmetric, and
+$\int F\,LG\,d\nu-\int(L^*F)G\,d\nu$ is the integral of $FG$ times (rate of falls minus rate of rises in $L^*$ and $L$). Let $f$
+and $l$ indicate that the first and the last step is $+$. Maxima and minima alternate, so inside there are $f-l$ more maxima than
+minima. The left end adds $p_a(+)(1-f)-p_a(-)f=p_a(+)-f$, the right end $p_b(-)l-p_b(+)(1-l)=l-p_b(+)$. The sum is
+$p_a(+)-p_b(+)=\lambda$, for every single edge.
+\end{proof}
+
+\begin{lemma}[A corner grows at a known rate, and its shape returns]\label{lem:shape}
+Let $\Phi\ge0$ be bounded, depend on finitely many heights, and satisfy $\Phi(h+2)=\Phi(h)$. Then for the rule on $\ZZ$
+\[
+  \EE_{a|b}\bigl[\Phi(h_t)\,e^{\theta h_t(0)}\bigr]=e^{\lambda t}\,\EE_{a|b}\bigl[\Phi(h_0)\bigr]\qquad\text{for all }t,k,c\ge0.
+\]
+\end{lemma}
+\begin{proof}
+On $I$ integrate $\Phi(h)\one(h(0)=0)$ against both sides of $\nu P_t=e^{\lambda t}\nu$. On the left the copy of the corner that
+starts at height $u$ contributes for $u=-h_t(0)$ only, with weight $e^{-\theta u}=e^{\theta h_t(0)}$. Let $N\to\infty$; the
+number of changes of the height at one place has exponential moments of every order, bounded independently of $N$.
+\end{proof}
+
+\paragraph{Scaling.} From now on $a=a'T^{-1/3}$, $b=b'T^{-1/3}$ with fixed $a'\ne b'$. Constants $C$ may depend on $a',b'$ and on the
+test functions below, but not on $N,T,k,c$. Since $\tanh a=a+O(a^3)$,
+\begin{equation}\label{eq:speed}
+  |\lambda-\theta/2|\le C/T .
+\end{equation}
+At the start $\EE_{a|b}\,e^{\theta h_0(y)}=(\cosh a/\cosh b)^y$. So Lemma~\ref{lem:shape} with $\Phi=1$, also at other places than $0$, and the same for $R^*$ give, for $|y|\le CT^{2/3}$ and $t\le CT$,
+\begin{equation}\label{eq:moment}
+  \EE_{a|b}\,e^{\theta(h_t(y)-t/2)}\le C,\qquad\text{and for }R^*:\quad \EE_{a|b}\,e^{\theta(h_t(y)+t/2)}\le C .
+\end{equation}
+
+\section{Every change of the rule has a sign}\label{sec:sign}
+
+Fix $\theta\ne0$. Let $\one_z$ be the indicator of $h(0)\ge z$ if $\theta>0$, and of $h(0)\le z$ if $\theta<0$. Then $\int\one_z\,d\nu\le CT^{1/3}e^{-\theta z}$; here and below
+$|z|\le CT$ and all times are at most $CT$. All functions $F,G$ of the edge have values in $[0,1]$, and they are increasing if $\theta>0$, decreasing if $\theta<0$. Call such a function
+\emph{centred at $z$} if
+\begin{equation}\label{eq:centred}
+  \int|G-\one_z|\,d\nu\ \le\ C\,T^{1/3}e^{-\theta z}.
+\end{equation}
+The main example is a \emph{test function at $z$}: it depends on the heights at finitely many places $y_i$, $|y_i|\le CT^{2/3}$, it is $1$ if all $h(y_i)-z$ are at least $CT^{1/3}$, and $0$ if
+all are at most $-CT^{1/3}$; for $\theta<0$ exchange $0$ and $1$.
+
+\begin{lemma}\label{lem:centred}
+Test functions at $z$ are centred at $z$. Products of functions centred at $z$ are centred at $z$. If $G$ is centred at $z$, then $P_tG$ is centred at $z-t/2$ and $P^*_tG$ at $z+t/2$, with
+constants that are the same for all rules.
+\end{lemma}
+\begin{proof}
+For real $Y$
+\begin{equation}\label{eq:between}
+  \text{the sum of $e^{-\theta u}$ over the even $u$ between $z$ and $z-Y$ is at most }\ CT^{1/3}e^{-\theta z}(1+e^{\theta Y}).
+\end{equation}
+Raise the corner by $u$. If a test function differs from $\one_z$, then $u$ lies between $z$ and $z-Y$ for some $Y=h(y_i)\pm CT^{1/3}$; use \eqref{eq:between} and \eqref{eq:moment} for
+$t=0$. For products use $|GG'-\one_z|\le|G-\one_z|+|G'-\one_z|$. Next, $\int|P_tG-P_t\one_z|\,d\nu\le\int P_t|G-\one_z|\,d\nu=e^{\lambda t}\int|G-\one_z|\,d\nu$, and by \eqref{eq:speed}
+$e^{\lambda t-\theta z}\le Ce^{-\theta(z-t/2)}$. Finally $\one_z$, looked at after time $t$, differs from $\one_{z-t/2}$ only if $u$ lies between $z-t/2$ and $z-t/2-Y$, $Y=h_t(0)-t/2$; use
+\eqref{eq:between} and \eqref{eq:moment}. For $P^*_t$ the same, as $\nu P^*_t=e^{-\lambda t}\nu$.
+\end{proof}
+
+For an inner site $y$ let $D_yG(h)=G(h\text{ with }y\text{ up})-G(h\text{ with }y\text{ down})$ if $y$ is a local extremum of $h$, and $0$ otherwise. Let $\Cov_x$ be the covariance under the
+uniform law in $W_x$ given $o_x$. By \eqref{eq:uniform}
+\begin{equation}\label{eq:forms}
+  -\int F\,A_xG\,d\nu=\int\Cov_x(F,G)\,d\nu,\qquad
+  -\int F\,SG\,d\nu=\tfrac12\sum_y\int D_yF\,D_yG\,d\nu+(\text{ends}),
+\end{equation}
+where the ends give a term of the same form. All these are nonnegative, since $F$ and $G$ are monotone in the same direction; for $\Cov_x$ this is the FKG inequality, since the paths with given
+ends form a distributive lattice.
+
+Now let $R$ and $R^\circ$ be two rules, $P_t$ and $P^\circ_t$ their semigroups. Follow $R$ until time $t-s$ and $R^\circ$ afterwards, and move $s$ from $0$ to $t$. With $F_u=P^*_uF$ and
+$G_s=P^\circ_sG$, Lemma~\ref{lem:adjoint} gives
+\begin{equation}\label{eq:duhamel}
+  \int F\,(P_t-P^\circ_t)G\,d\nu=\int_0^te^{\lambda(t-s)}\int F_{t-s}\,(R-R^\circ)G_s\,d\nu\,ds .
+\end{equation}
+All integrals converge absolutely, since $F$ and $G$ are integrable. $F_{t-s}$ and $G_s$ are monotone in the same direction again. Write $P^{k,c}_t$ for the semigroup of $R(k,c)$. By \eqref{eq:forms}
+\begin{equation}\label{eq:signs}
+  \int F\,P^{k,c}_tG\,d\nu\ \text{ is nonincreasing in $k$ and in $c$,}
+\end{equation}
+\begin{equation}\label{eq:lower}
+  \int F\,(P^{k,c}_t-P^{0,c'}_t)G\,d\nu\ \ge\ \int_0^te^{\lambda(t-s)}\Bigl[\tfrac{c'-c}2\sum_y\int D_yF_{t-s}D_yG_s\,d\nu-k\sum_x\int\Cov_x(F_{t-s},G_s)\,d\nu\Bigr]ds .
+\end{equation}
+
+\begin{lemma}[Energy]\label{lem:energy}
+Let $F$ be centred at $w$ and $G$ at $w+t/2$. Then
+\[
+  \int_0^te^{\lambda(t-s)}\sum_y\int(D_yG_s)^2\,d\nu\,ds\ \le\ C\,T^{1/3}e^{-\theta w},
+\]
+and the same with $F_{t-s}$ in the place of $G_s$. The constant is the same for all rules.
+\end{lemma}
+\begin{proof}
+Let $\Gamma(G)=R(G^2)-2G\,RG$. As $\int Rf\,d\nu=\lambda\int f\,d\nu$,
+\[
+  \frac{d}{ds}\Bigl[e^{\lambda(t-s)}\int(G_s-G_s^2)\,d\nu\Bigr]=e^{\lambda(t-s)}\int\Gamma(G_s)\,d\nu\ \ge\
+  \tfrac12e^{\lambda(t-s)}\sum_y\int(D_yG_s)^2\,d\nu,
+\]
+because minima rise at rate at least $1$ and carry half of the last sum. So the left side of the lemma is at most $2\int(G_t-G_t^2)\,d\nu\le2\int|G_t-\one_w|\,d\nu$, and $G_t$ is centred at $w$. For
+$F$ use $e^{\lambda u}\int(F_u-F_u^2)\,d\nu$ in the same way: $F_t$ is centred at $w+t/2$, and $e^{\lambda t-\theta(w+t/2)}\le Ce^{-\theta w}$.
+\end{proof}
+
+No bound on the fluctuations of the rule was needed. The next section bounds the second sum in \eqref{eq:lower} by the first.
+
+\section{Flips outweigh redrawings}\label{sec:local}
+
+For the surroundings $o$ of a window $W$ let $E(o)$ be the set of flips in $W$: pairs $e=(h^-,h^+)$ that agree with $o$ outside $W$ and
+differ by a flip at one site of $W$. Put $D_eG=G(h^+)-G(h^-)$.
+
+\begin{lemma}[Every flip leads to every other]\label{lem:connection}
+For $e,e'\in E(o)$ a word of at most $n_1=m^2+4m$ single rings at sites of $W$ takes $h^-$ to $h'^-$ and $h^+$ to $h'^+$.
+\end{lemma}
+\begin{proof}
+The two paths of $e$ have the same steps except at two neighbouring places, where $h^+$ has $(+,-)$ and $h^-$ has $(-,+)$: the
+\emph{pair}. The pair can hop over a common step. Over a $+$ to its right, ring up at the right site, then up at the left site:
+$h^+$ goes ${+}{-}{+}\to{+}{+}{-}\to{+}{+}{-}$, and $h^-$ goes ${-}{+}{+}\to{-}{+}{+}\to{+}{-}{+}$. Over a $-$, ring down at the right
+site, then down at the left site: $h^+$ goes ${+}{-}{-}\to{+}{-}{-}\to{-}{+}{-}$, and $h^-$ goes
+${-}{+}{-}\to{-}{-}{+}\to{-}{-}{+}$. To the left by reflection. Two neighbouring different common steps are exchanged in both
+paths by one ring. So bring the pair to the right end, sort the common steps, and bring the pair to its place.
+\end{proof}
+
+\begin{lemma}[Local comparison]\label{lem:local}
+Fix $k_1$ and $c_0>0$. There is $\delta_0=\delta_0(m)>0$ such that for $k\le k_1$, $c\ge c_0$, $\delta=\delta_0/(1+2c+k_1)$, every $K$, all
+$s\ge\delta$, every window $W_x$ and all $e,e'\in E(o_x)$
+\[
+  |D_{e'}G_s|\le C_K\,|D_eG_s|+r_{e'}(o_x),\qquad
+  \sum_x\int\sum_{e'}r_{e'}(o_x)^2\,d\nu\le\eta_K\sum_y\int(D_yG_{s-\delta})^2\,d\nu,
+\]
+up to a further term in $r$ whose sum over all windows tends to $0$ as $N\to\infty$ for fixed $T$. Here $C_K$ depends on $K,m,k_1,c_0$
+only, and $\eta_K\to0$ as $K\to\infty$, uniformly in everything else. The same holds for $R^*$ and $F$.
+\end{lemma}
+\begin{proof}
+Use the rings in $(0,\delta)$, and let $\Theta h$ be the edge at time $\delta$ from the start $h$. Then $|D_{e'}G_s|=\EE X_{e'}$ with
+$X_{e'}=|G_{s-\delta}(\Theta h'^+)-G_{s-\delta}(\Theta h'^-)|$, since $G$ is monotone.
+
+\emph{The block.} Call a site \emph{quiet} if in $(0,\delta)$ there is no single ring at it and no window ring whose window contains it. A
+site is not quiet with probability at most $\delta(1+2c+mk)\le m\delta_0$. Let $b_\pm$ be the nearest quiet inner sites on both sides
+of $W$, and $B$ the sites strictly between them. The heights at $b_\pm$ do not change, and every ring acts inside $B$ or outside
+$[b_-,b_+]$. Given $B$, the outside rings are Poisson with the original rates and independent of the inside rings; for the inside rings
+the condition is that they touch every site of $B\setminus W$.
+
+\emph{The good part.} Let $n$ be the number of inside rings, and call them \emph{good} if $|B|\le K$ and $n\le K$. Given good rings
+$\omega$ for $e'$, make rings $\omega'$ for $e$: move each inside ring from time $t$ to $\delta/2+t/2$, insert into $(0,\delta/2)$ the word
+of Lemma~\ref{lem:connection} from $e$ to $e'$, and leave the outside rings alone. The block stays the same, and
+$X_e(\omega')=X_{e'}(\omega)$. The map from $\omega$ and the times of insertion to $\omega'$ is injective, compressing costs $2^{-n}$, and
+the insertion of $j\le n_1$ rings has weight at least $(c\delta/2)^j/j!$. As $X_e\ge0$ and $c\delta\ge c_0\delta_0/(1+2c_0+k_1)$, we get
+$\EE X_e\ge C_K^{-1}\EE[X_{e'}\one(\text{good})]$. So the first claim holds with $r_{e'}=\EE[X_{e'}\one(\text{not good})]$.
+
+\emph{The rest.} The further term is the part of $r$ in which $b_-$ or $b_+$ does not exist. Windows lie in $[-N/2,N/2]$, so this has a probability of at most $Ce^{-N/C}$, and it is small by Cauchy--Schwarz
+and the exponential moments of the heights, if $G$ is at most a test function. Otherwise let $g^\pm=\Theta h'^\pm$. Then $g^-\le g^+\le g^-+2$, with equality of $g^\pm$ outside $B$. Among the sites where
+they differ take one, $z$, with $g^-(z)$ smallest. It is a local minimum of $g^-$. Raise it, and go on: so $g^-$ becomes $g^+$ by flips at
+different sites of $B$, and by Cauchy--Schwarz
+\[
+  X_{e'}^2\le|B|\sum_{y\in B}\ \sum_{g\in\mathcal C_B(\Theta^{\mathrm{out}}h)}(D_yG_{s-\delta}(g))^2,
+\]
+where $\Theta^{\mathrm{out}}$ is the outside dynamics and $\mathcal C_B(h)$ is the set of the at most $2^{|B|+1}$ edges that agree with $h$
+outside $B$. For $f\ge0$ we have $\int\EE f(\Theta^{\mathrm{out}}h)\,\nu(dh)\le e^{2\delta}\int f\,d\nu$: the symmetric moves keep $\nu$, and for the
+rises on each of the two outer pieces the density grows at a rate of at most $1$: by the count in the proof of Lemma~\ref{lem:adjoint}, the rates of the falls exceed those of the rises by at most $1$. Since $\nu$ is uniform on
+$\mathcal C_B(h)$, and $r_{e'}^2\le\EE[X_{e'}^2\one(\text{not good})]$, the second claim holds with
+\[
+  \eta_K=C\sup_y\sum_x\EE\bigl[\one(y\in B_x)\,\one(\text{not good})\,|B_x|\,2^{|B_x|}\bigr].
+\]
+Sites at distance at least $m$ lie in no common window, so they are quiet independently. Looking at every $m$-th site,
+$\PP(|B_x|\ge m+mj)\le(j+1)(m\delta_0)^{j-1}$. Take $m\delta_0=4^{-m}$. As $y\in B_x$ forces $|B_x|\ge|x-y|-m$, the sum converges
+uniformly. Each term tends to $0$ as $K\to\infty$, since $|B_x|$ is large only rarely, and the number of rings near a block of bounded
+size is a Poisson variable of bounded mean. For $R^*$ rises and falls are exchanged.
+\end{proof}
+
+\begin{proposition}\label{prop:squeeze}
+Let $k,c\ge0$. For every $K$ there is $c'$ such that for all $1\le t\le CT$, all $F$ centred at $w$ and all $G$ centred at $w+t/2$, each of them at most a test function at the same height,
+\[
+  \int F\,(P^{0,c}_t-P^{k,c}_t)G\,d\nu\ \le\ \int F\,(P^{0,c}_t-P^{0,c'}_t)G\,d\nu+\eta'_K\,T^{1/3}e^{-\theta w}+\eps_N .
+\]
+Here $\eta'_K\to0$ as $K\to\infty$, uniformly in everything else, and $\eps_N\to0$ as $N\to\infty$ for fixed $T$ and $K$.
+\end{proposition}
+\begin{proof}
+If $c=0$, first replace $P^{k,0}_t$ by $P^{k,1}_t$; by \eqref{eq:signs} this makes the left side larger. So let $c>0$. We bound the right side of \eqref{eq:lower} from below. A chain of flips leads from the
+lowest to the highest path in a window, so $\Cov_x(F,G)\le\osc F\cdot\osc G\le\sum_{e,e'}|D_eF|\,|D_{e'}G|$. Take $c_0=c$, $k_1=k$. The constants of Lemma~\ref{lem:local} do not depend on $c'\ge c$. For
+$s\ge\delta$ use it for $G_s$ and the rule $R(0,c')$:
+\[
+  \Cov_x(F_{t-s},G_s)\le C\sum_e|D_eF_{t-s}|\Bigl(C_K\,|D_eG_s|+\sum_{e'}r_{e'}\Bigr).
+\]
+At most $2^{m+1}$ edges share the same $o_x$, with equal weight, and each site lies in $m$ windows. So the first part, summed over $x$ and integrated, is at most $C_K'\sum_y\int D_yF_{t-s}D_yG_s\,d\nu$. The
+second part, integrated over $s$ with the weight, is at most $C\eta_K^{1/2}T^{1/3}e^{-\theta w}+\eps_N$, by Cauchy--Schwarz and Lemma~\ref{lem:energy}. For $s<\delta$ use Lemma~\ref{lem:local} for
+$F_{t-s}$ and the rule $R(k,c)$, with the roles exchanged; both time steps are at most $\frac12$, so there is room for this. Choose $c'=c+2kC_K'$.
+\end{proof}
+
+\section{Corners have the limit of exclusion, start by start}\label{sec:corners}
+
+A \emph{raised corner} $V_T$ is the edge $\PP_{a|b}$ plus an even number $u_T$ with $u_TT^{-1/3}$ convergent. Its rescaled form converges in law, in the norm $\sup_X|f(X)|/(1+|X|)$, to a two-sided
+Brownian motion with a drift on each side; so it is tight in this norm.
+
+\begin{proposition}\label{prop:corners}
+Let $g$ be a bounded function of the rescaled heights at the times $t_1<\dots<t_n$, continuous for uniform convergence on compact sets. For a start $v$ let $\Phi_T(v)$ and $\Psi_T(v)$ be the mean of $g$ for
+the rules $R(k,c)$ and $R(0,c)$. Then $\EE|\Phi_T(V_T)-\Psi_T(V_T)|\to0$ for every raised corner $V_T$.
+\end{proposition}
+
+So the two rules have the same limit not only on average over the corner, but from all but a small share of its realisations. The reason is short. Let $t\ge1$, let $G$ be centred at $w+t/2$ and at most a test function there, let $\rho$ be a test function at $w$,
+and write $\Phi=P^{k,c}_tG$, $\Psi=P^{0,c}_tG$. By \eqref{eq:signs} for $F=\rho\Phi$ we have $\int\rho\Phi(\Psi-\Phi)\,d\nu\ge0$. Hence $\int\rho(\Psi-\Phi)^2d\nu\le\int\rho\Psi(\Psi-\Phi)\,d\nu$, and
+Proposition~\ref{prop:squeeze} for $F=\rho\Psi$ gives
+\begin{equation}\label{eq:startwise}
+  \int\rho\,(\Psi-\Phi)^2\,d\nu\ \le\ \int\rho\,\bigl|P^{0,c}_tG-P^{0,c'}_tG\bigr|\,d\nu+\eta'_KT^{1/3}e^{-\theta w}+\eps_N .
+\end{equation}
+On the right only exclusion processes are left.
+
+\begin{proof}[Proof of Proposition~\ref{prop:corners}]
+In \eqref{eq:startwise} let $N\to\infty$ for fixed $T$; influence travels through chains of rings, and $\rho$ is integrable. So it holds on $\ZZ$, without $\eps_N$, for
+$\nu=\sum_{u\in2\ZZ}e^{-\theta u}(\text{law of }h+u\text{ under }\PP_{a|b})$.
+
+\emph{Test functions.} Let first $g=g_1\cdots g_n$, where $g_i$ is a fixed Lipschitz function of the rescaled heights at time $t_i$ at finitely many places, and a test function at $t_iT/2$ if read as a function of
+the edge. We show
+\begin{equation}\label{eq:l2}
+  \int\rho\,(\Phi_T-\Psi_T)^2\,d\nu=o(T^{1/3})\qquad\text{for every test function }\rho\text{ at }0.
+\end{equation}
+
+\emph{Exclusion.} Let $\Psi^{c'}_T$ be the mean of $g$ for $R(0,c')$. Then $\int\rho\,|\Psi_T-\Psi^{c'}_T|\,d\nu=o(T^{1/3})$. Indeed, corners raised by $u$ with $|u|\ge LT^{1/3}$ contribute at most
+$\zeta_LT^{1/3}$ to $\int\rho\,d\nu$, with $\zeta_L\to0$ as $L\to\infty$. If the rest were not small, there would be raised corners with $\EE|\Psi_T(V_T)-\Psi^{c'}_T(V_T)|\ge\eps$ for a sequence
+$T\to\infty$, and by tightness single starts $v_T$, bounded by one $A(1+|X|)$ and converging uniformly on compact sets, with $|\Psi_T(v_T)-\Psi^{c'}_T(v_T)|\ge\eps/2$. This contradicts (ACH), by which both
+have the same limit.
+
+\emph{One time after the other.} Let $s=t_1T$, and let $\Phi',\Psi'$ be the means of $g_2\cdots g_n$ for a start at time $s$ ($=1$ if $n=1$). Then
+\[
+  \Phi_T-\Psi_T=P^{k,c}_s\bigl(g_1(\Phi'-\Psi')\bigr)+\bigl(P^{k,c}_s-P^{0,c}_s\bigr)(g_1\Psi').
+\]
+The square of the first term has an integral of at most $e^{\lambda s}\int g_1(\Phi'-\Psi')^2d\nu$. By induction, with all heights raised by $s/2$, rounded to an even number, this is $e^{\lambda s-\theta s/2}\,o(T^{1/3})$, so
+$o(T^{1/3})$ by \eqref{eq:speed}. For the second term use \eqref{eq:startwise} with $G=g_1\Psi'$, which is centred at $s/2$ by Lemma~\ref{lem:centred}. If $\Psi''$ is made like $\Psi'$ with $c'$ for $c$, then
+\[
+  P^{0,c}_s(g_1\Psi')-P^{0,c'}_s(g_1\Psi')=\bigl(\Psi_T-\Psi_T^{c'}\bigr)+P^{0,c'}_s\bigl(g_1(\Psi''-\Psi')\bigr),
+\]
+and by the step before both terms are $o(T^{1/3})$ in the sense needed, for fixed $c'$. Let $T\to\infty$, then $K\to\infty$. This proves \eqref{eq:l2}.
+
+\emph{One raised corner.} If the start is raised by $2j$, then $\Phi_T$ and $\Psi_T$ change by at most $C|j|T^{-1/3}$, since the $g_i$ are Lipschitz. So $\EE|\Phi_T(V_T)-\Psi_T(V_T)|$ is, up to $C\eps$, the
+average of $\EE|\Phi_T-\Psi_T|(V_T+2j)$ over $0\le2j\le\eps T^{1/3}$. Take $\rho$ equal to $1$ at these starts, up to probability $\eps$; then \eqref{eq:l2} and Cauchy--Schwarz show that the average is at most
+$C\eps+o(1)$.
+
+\emph{All $g$.} The claim is linear in $g$. Every $C^1$ function $f$ with compact support of finitely many rescaled heights is $\Lambda$ times the difference of $\psi+f/\Lambda$ and $\psi$; for large $\Lambda$ and suitable
+$\psi$ both are functions $g_i$ as above. So the claim holds for products of such $f$, and by approximation for continuous functions with compact support of finitely many heights. For exclusion the heights are tight, so by the
+claim they are tight for $R(k,c)$, and compact support can be dropped. It remains to see that for $R(k,c)$, too, the heights at time $t=t_iT$ are tight for uniform convergence on compact sets. Let $\Omega$ be an event that does
+not change if a constant is added to the height, an increasing union of events that depend on finitely many heights. By Lemma~\ref{lem:shape} and \eqref{eq:speed}, for every $\kappa>0$,
+\begin{equation}\label{eq:shape}
+  \PP(h_t\in\Omega)\ \le\ \frac C\kappa\,\PP(h_0\in\Omega)+\PP\bigl(e^{\theta(h_t(0)-t/2)}<\kappa\bigr),
+\end{equation}
+and the last term is small for small $\kappa$, uniformly for large $T$, since $h_t(0)$ is tight on its scale. So \emph{what is unlikely for the shape of a random walk with a corner is unlikely at time $t$ too, at all places at the
+same time.} Take for $\Omega$ the event that the rescaled height oscillates by more than $\eps$ on some interval of length $\eta$ in $[-M,M]$. For the start it is rare for small $\eta$, by Donsker's theorem.
+\end{proof}
+
+\section{Every start lies between two corners}\label{sec:enclose}
+
+The limit theorem for exclusion speaks of \emph{every} convergent sequence of starts. So it contains a statement of continuity, and this is all we need about the limit.
+
+\begin{proof}[Proof of Theorem~\ref{thm:starts}]
+Let $g$, $\Phi_T$ and $\Psi_T$ be as in Proposition~\ref{prop:corners}, and let $g$ be increasing. Write $\ff_T$ for the given start, in rescaled form. We show
+\begin{equation}\label{eq:same}
+  \Phi_T(\ff_T)-\Psi_T(\ff_T)\to0 .
+\end{equation}
+
+\emph{Continuity.} For $d>0$, $B\ge1$ let $U_T(d,B)$ be the set of starts $v$ with $|v-\ff_T|\le2d$ on $[-B,B]$ and $|v(X)|\le(A+3)(1+|X|)$ everywhere. \emph{For
+every $\eps>0$ there are $d$, $B$, $T_0$ with $|\Psi_T(v)-\Psi_T(\ff_T)|\le\eps$ for all $v\in U_T(d,B)$ and $T\ge T_0$.} Otherwise there are $T_j\to\infty$ and
+$v_j\in U_{T_j}(1/j,j)$ that violate this. But $v_j$ and $\ff_{T_j}$ both converge to $\ff$, with one bound for the growth, so by (ACH) $\Psi_{T_j}$ has the same limit
+along both.
+
+\emph{A corner just above.} Fix $\eps$, and $d<1$, $B\ge A$ as above. Let $V_T$ be the raised corner with rescaled slopes $-Q$ on the left and $Q$ on the right, $Q=A+1$, and rescaled height near $\ff(0)+d$ at $0$. Let
+$\mathcal E_T$ be the event that $V_T\ge\ff_T$ everywhere and $V_T\in U_T(d,B)$. \emph{Its probability is at least some $p>0$ for all large $T$.} To see this, let $\varphi$ be continuous on $[-B-1,B+1]$, equal to
+$\ff+d$ on $[-B,B]$ and to $A(B+2)+1$ at $\pm(B+1)$, and between $\ff+d$ and $A(B+2)+1$ on the rest. For large $T$ the event $\mathcal E_T$ contains the event that
+\[
+  \sup_{|X|\le B+1}|V_T-\varphi|<\frac d2\qquad\text{and}\qquad A<\inf_{|X|\ge B+1}\frac{V_T(X)}{1+|X|}\le\sup_{|X|\ge B+1}\frac{V_T(X)}{1+|X|}<A+3 .
+\]
+These functions $V_T$ form an open set in the norm of Section~\ref{sec:corners}, and the limit of $V_T$ lies in it with positive probability: a Brownian motion with drift follows $\varphi$ closely with positive probability, then it is
+strictly between the two lines, and as $A<Q<A+3$ it stays there with positive probability. (On $B\le|X|\le B+1$ the bound $V_T\le(A+3)(1+|X|)$ holds because $B\ge A$.)
+
+The rings do not depend on $V_T$, and order is kept. So
+\[
+  \Phi_T(\ff_T)\PP(\mathcal E_T)\le\EE\bigl[\one_{\mathcal E_T}\Phi_T(V_T)\bigr]\le\EE\bigl[\one_{\mathcal E_T}\Psi_T(V_T)\bigr]+o(1)\le\bigl(\Psi_T(\ff_T)+\eps\bigr)\PP(\mathcal E_T)+o(1),
+\]
+where the second step is Proposition~\ref{prop:corners}. Divide by $\PP(\mathcal E_T)\ge p$. As $\eps$ was arbitrary, the upper limit of $\Phi_T(\ff_T)-\Psi_T(\ff_T)$ is at most $0$. For the
+other direction turn everything over: the corner has slopes $Q$, $-Q$ and lies just below the given start. This proves \eqref{eq:same}.
+
+\emph{From increasing functions to laws.} Let $I_1,\dots,I_j$ be compact intervals, and let $Z_T$ be the vector of all numbers $\sup_{I_l}\fh_T(\cdot,t_i)$ and
+$\inf_{I_l}\fh_T(\cdot,t_i)$. They are increasing and continuous in the heights. By \eqref{eq:same} and (ACH) the mean of every bounded continuous increasing function of
+$Z_T$ converges to its value for the fixed point; these functions determine the law of a vector, so $Z_T$ converges in law. Points are intervals of length $0$, so
+finitely many heights converge. Cut $[-M,M]$ into short intervals: the largest difference $\sup_{I_l}-\inf_{I_l}$ converges in law to that of the limit, which is
+continuous. So it is small, and this is tightness for uniform convergence.
+\end{proof}
+
+\input{section-landscape}
+
+\section{Equilibrium, and what comes next}\label{sec:further}
+
+\begin{corollary}\label{cor:random}
+Theorem~\ref{thm:starts} holds for random starts that are independent of the rings and converge in law in the norm $\sup|f(X)|/(1+|X|)$, to a limit on the functions for which
+$f(X)/(1+|X|)$ has limits at both ends, jointly with the start. In particular it holds in equilibrium, that is, for independent fair steps, and for starts whose density against equilibrium is
+$\rho(\fh_T(\cdot,0))$ divided by its mean, where $\rho\ge0$ is bounded, continuous for uniform convergence on compact sets, and not almost surely $0$ in the limit.
+\end{corollary}
+\begin{proof}
+Such functions form a separable space. By Skorokhod's theorem let the starts converge almost surely along any sequence, and apply Theorem~\ref{thm:starts} to almost every
+sequence. A density can be put into the mean.
+\end{proof}
+
+For starts with a density and one time this is part of what Quastel and Sarkar stated \cite[Theorem~2.2(1), Example~4.3]{QS}; they allow more general densities.
+
+\begin{corollary}\label{cor:convex}
+Let $\Delta=h_T(y)-h_0(0)$ in equilibrium. For every $T$, $y$ and every convex $\phi$ the mean of $\phi(\Delta)$ is nondecreasing in $k$ and in $c$. In particular, of all these rules the totally asymmetric process fluctuates least.
+\end{corollary}
+\begin{proof}
+For $a=b=0$ the measure $\nu$ gives all edges the same weight, $\lambda=0$, and \eqref{eq:forms} and \eqref{eq:duhamel} hold for increasing $F,G$, if the difference $(P_t-P^\circ_t)G$ is integrable. Take $F=\one(h(0)\ge0)$ and
+$G=\one(h(y)\ge z)$, $z-y$ even. Summing over the height $u$ at $0$, we see that $\int F(P_T-P^\circ_T)G\,d\nu$ is minus the difference of the means of $\#\{u\in2\ZZ:0\le u<z-\Delta\}=\frac12(z-\Delta)^+$. So the mean of
+$(z-\Delta)^+$ is nondecreasing in $k$ and $c$. The mean of $\Delta$ is $T/2$ for all rules, and on the values of $\Delta$ every convex function is a limit of sums of affine functions and positive multiples of such $(z-\Delta)^+$.
+\end{proof}
+
+\paragraph{Other moves.} Only three properties of the redrawing were used: it is reversible for the uniform law given the surroundings, it can be realised by maps that keep order and
+even shifts, and $-\int F\,A_xG\,d\nu\ge0$ for increasing $F,G$. Finite sums of such moves in windows of bounded length work in the same way.
+
+\paragraph{Moves that do not keep order.} Exclusion with a fixed law of jumps of finite range and drift differs from the totally asymmetric process by a move that has no mean flux but in
+general does not keep order. A small amount of it does no harm if it is mixed with a reversible move that keeps order \emph{strictly}, such as the single flips in a window, run for one unit of time. So the squeeze works near one end of a path of rules. Along the rest of the path the
+energy makes the evolution a contraction, up to a known factor, also for slightly complex parameters, and analyticity carries the limit to the other end. The same works for corners. And order is not lost
+altogether: long jumps lose at most a logarithm of it. If jumps by $1$ are allowed, this is in essence a lemma of Dauvergne and Zhang \cite[Lemma~7.9]{DZ}, stated for $p(1)>\frac12$; it is true whenever the jumps generate $\ZZ$. A logarithm cannot be seen on the scale
+$T^{1/3}$. So for all these jump laws the limit holds from every start of linear growth, and for all starts together. The proofs are in a separate text.
+
+\paragraph{What is not covered.} Steep starts, such as the narrow wedge $|x|$: there one side is easy, and an upper bound of the right order for the height at $0$ is missing. Densities other than $\frac12$, for which we expect no new difficulty. And, above all, rules whose equilibrium
+is not known. For these the question of the introduction stays open.
+
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{ACHc} A.~Aggarwal, I.~Corwin, M.~Hegde, \emph{Scaling limit of the colored ASEP and stochastic six-vertex models}, arXiv:2403.01341.
+\bibitem{ACH} A.~Aggarwal, I.~Corwin, M.~Hegde, \emph{KPZ fixed point convergence of the ASEP and stochastic six-vertex models}, arXiv:2412.18117.
+\bibitem{DOV} D.~Dauvergne, J.~Ortmann, B.~Vir\'ag, \emph{The directed landscape}, arXiv:1812.00309.
+\bibitem{DZ} D.~Dauvergne, L.~Zhang, \emph{Characterization of the directed landscape from the KPZ fixed point}, arXiv:2412.13032v3.
+\bibitem{EJS} E.~Emrah, C.~Janjigian, T.~Sepp\"al\"ainen, \emph{Right-tail moderate deviations in the exponential last-passage percolation}, arXiv:2004.04285.
+\bibitem{H} \emph{History of the project}, file \texttt{HISTORY.md} in the repository \texttt{nitromannitol/KPZ-universality-history} on GitHub, section ``Lingfu Zhang's account'', added on 15~December 2026, read on 17~December 2026.
+\bibitem{MQR} K.~Matetski, J.~Quastel, D.~Remenik, \emph{The KPZ fixed point}, Acta Math.\ 227 (2021), 115--203.
+\bibitem{Q} J.~Quastel, \emph{Integrable PDEs for random growth}, in: 9th European Congress of Mathematics, EMS Press, 2026, doi:10.4171/9ECM/43.
+\bibitem{QS} J.~Quastel, S.~Sarkar, \emph{Convergence of exclusion processes and the KPZ equation to the KPZ fixed point}, J.\ Amer.\ Math.\ Soc.\ 36 (2023), 251--289; arXiv:2008.06584v6, withdrawn in version~7.
+\bibitem{QSc} J.~Quastel, S.~Sarkar, corrigendum to \cite{QS}, J.\ Amer.\ Math.\ Soc.\ 39 (2026), 1213--1216.
+\bibitem{R} E.~M.~Rains, \emph{A mean identity for longest increasing subsequence problems}, arXiv:math/0004082.
+\bibitem{SS} T.~Sepp\"al\"ainen, S.~Sethuraman, \emph{Transience of second-class particles and diffusive bounds for additive functionals in one-dimensional asymmetric exclusion processes}, arXiv:math/0108171.
+\end{thebibliography}
+\end{document}
