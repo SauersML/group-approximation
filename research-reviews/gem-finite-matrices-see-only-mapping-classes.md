@@ -48,3 +48,11 @@ With the page's own argument (`Homeo_+([1,2])` in the place of `Q`, `H_n` simple
 - **Second reading of the addition by weak-fir** (in the review of the route: one single homomorphism `f` to families of permutation matrices whose kernel modulo every dust that contains the finitely supported families is exactly `Homeo_0(M)`). Correct. I checked:
   `h` acts on `P/P_i` by cycles whose length is the order `m` of its class, as `P_i` is normal. The number of `j` with `m/6 <= j <= 5m/6` is at least `m/2` for every `m >= 2` (for `m >= 6` it is at least `2m/3 - 1`; the cases 2 to 5 by hand). So at least half of the singular values of `f(h)_i - 1` are at least 1, and two terms `A (f(h)_i - 1) B` with `A, B` of norm at most 1 give the identity, also in odd dimension.
   For the sphere `P` has two elements, so the `P_i` cannot decrease strictly; read `P_i = 1` for all `i`.
+
+## The version with four parts
+
+Read on 17 December 2026: the page with SHA-256 `bed417cbf176...`. **Correct**, all four parts, given the quoted theorems. All five repairs above are in.
+
+- **Part 3, surfaces that are not orientable.** Szepietowski's sentence was read at the source (arXiv version, page 1): the mapping class group of the nonorientable surface of genus `g` with `n` marked points or holes embeds in that of the orientable surface of genus `g - 1` with `2n`, for `g + 2n >= 3`. For `n = 0` this is genus at least 3, as the page says. The finiteness for the projective plane and the Klein bottle has no source on the page, and it says so.
+- **Part 4.** `Homeo_0(M)` is open by Corollary 1.1 of Edwards and Kirby, so `P` is countable. For `q` take the spectral projection of `|y_i|` for the interval from 1 on; then `a = |y_i|^-1 q u*` with `y_i = u|y_i|` has norm at most 1 and `a y_i q = q`. The range of `1 - q` is not larger than that of `q`, so `v` exists. For the finitely many small `i` take `a, q, v` to be `0`; this changes the sum only by a family that is in `J`. The count of singular values is checked above.
+- **Rosendal and Solecki, Corollary 9.** The sentence on the page says what the corollary says; the credit to Megrelishvili is as in their text.
