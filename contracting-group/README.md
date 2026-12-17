@@ -74,18 +74,25 @@ than `ε`. One of the copies is calmer than `H`.
 
 ## What this builds on
 
-**The question** was printed again, in one form or another, by Nekrashevych (2008), by Bartholdi, Kaimanovich and
-Nekrashevych (2008), by Bartholdi and P. V. Silva ([2010](https://arxiv.org/abs/1012.1531)), in Bartholdi's survey
-([2017](https://arxiv.org/abs/1705.04091), Problem 11.4), and by A. Miller and B. Steinberg
-([2026](https://arxiv.org/abs/2409.02359)). Contraction goes back to R. I. Grigorchuk.
+**The question** was in print before the 16th issue. R. I. Grigorchuk, *Solved and unsolved problems around one group* (2005),
+Problem 3.3, asks: "Is every contracting self-similar group amenable?" Grigorchuk and Z. Šunić (*Self-similarity and branching
+in group theory*, 2007, Problem 23) ask it again and attribute it to Nekrashevych, with the book *Self-similar groups* of 2005.
+Bartholdi ([2011](https://arxiv.org/abs/1107.5339)) and Bartholdi and P. V. Silva ([2010](https://arxiv.org/abs/1012.1531))
+report it as a conjecture of Nekrashevych that all contracting groups are amenable. It was printed again by Nekrashevych (2008),
+by Bartholdi, Kaimanovich and Nekrashevych (2008), in Bartholdi's survey ([2017](https://arxiv.org/abs/1705.04091), Problem
+11.4), and by A. Miller and B. Steinberg ([2026](https://arxiv.org/abs/2409.02359)). For iterated monodromy groups of rational
+functions Bartholdi, Grigorchuk and Nekrashevych asked in [2002](https://arxiv.org/abs/math/0202001) (page 31): "Can any be
+non-amenable?" That question stays open. Contraction goes back to Grigorchuk.
 
 **The stronger form.** Matte Bon, Nekrashevych and Zheng ([2026](https://arxiv.org/abs/2607.13776), Corollary D) show that
 finitely generated contracting groups that are self-replicating and regular branch have no metrically proper action on a CAT(0)
 cube complex. This is weaker than the failure of the Haagerup property, and it includes amenable groups, such as the first
-Grigorchuk group.
+Grigorchuk group. A. Żuk asked, as J. Brieussel reports ([2013](https://arxiv.org/abs/1110.5099), page 8), whether J. S.
+Wilson's groups on rooted trees have the Haagerup property when they are not amenable. These groups are relatives of the group
+here. This is the nearest question in print that we know.
 
 **The group.** Groups with one marked letter are due to P. M. Neumann (1986), D. Segal (2001) and Bartholdi
-([2002](https://arxiv.org/abs/math/0210471)), after J. S. Wilson; see Bartholdi and P. de la Harpe
+([2002](https://arxiv.org/abs/math/0210471)), after Wilson; see Bartholdi and P. de la Harpe
 ([2010](https://arxiv.org/abs/0809.0131)). For them Bartholdi has the constants of step 2 and uses commutators as in step 1.
 Several marked letters are due to B. Steinberg and N. Szakács ([2023](https://arxiv.org/abs/2008.04220)), whose
 multispinal groups follow the same rule, with a finite group that acts freely on the letters. That even permutations are
@@ -93,16 +100,22 @@ commutators is a theorem of O. Ore (1951).
 
 **Orthogonal parts.** E. Rozenman, A. Shalev and A. Wigderson
 ([2006](https://theoryofcomputing.org/articles/v002a005/)) use commutators and orthogonal parts in a similar way, to build
-expander graphs from a group on a rooted tree. This is the nearest earlier work that we know.
+expander graphs from a group on a rooted tree. This is the nearest earlier work that we know. Two more neighbours: G. N.
+Arzhantseva, V. S. Guba and M. V. Sapir ([2006](https://arxiv.org/abs/math/0411605)) take `2^n` commuting elements of length
+`O(n)` in Thompson's group `F` and compare them with the geometry of a Hilbert space; this bounds how well `F` embeds there. And
+the proof by OpenAI (2026) that `F` is not amenable, in the forms of S.-H. Kim and Y. Lodha
+([2026](https://arxiv.org/abs/2610.18360)) and K. Juschenko ([2026](https://arxiv.org/abs/2612.04474)), also averages over `D`
+copies in a Hilbert space and wins when `D` exceeds the square of a constant. The argument is another one: it uses an invariant
+mean and a Lipschitz map of the ball without almost fixed points.
 
 **The iteration** is known with a fixed group in place of smaller and smaller copies: D. Fisher and G. A. Margulis
 ([2004](https://arxiv.org/abs/math/0312386)), B. Kleiner ([2007](https://arxiv.org/abs/0710.4593)) and Y. Stalder
-([2010](https://arxiv.org/abs/0803.2592)), after Y. Shalom (2000) and M. Gromov. That a self-similar group can improve an
+([2009](https://arxiv.org/abs/0803.2592)), after Y. Shalom (2000) and M. Gromov. That a self-similar group can improve an
 estimate by passing to its copies is an idea of Bartholdi and B. Virág (2005) and of Kaimanovich (2005), who prove amenability
 with it.
 
 **Amenability.** The proof of E. Følner's theorem (1955) is that of W. A. Deuber, M. Simonovits and V. T. Sós, as given by T.
-Ceccherini-Silberstein, Grigorchuk and de la Harpe ([2016](https://arxiv.org/abs/1603.04212)). The Haagerup property is named
+Ceccherini-Silberstein, Grigorchuk and de la Harpe ([1999](https://arxiv.org/abs/1603.04212)). The Haagerup property is named
 after U. Haagerup; its form with affine actions is Gromov's a-T-menability.
 
 **Added here** are nine generators for all copies at once, the passage to calmer and calmer copies, and so the answer. We did not

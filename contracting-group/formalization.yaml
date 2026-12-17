@@ -28,7 +28,6 @@ project:
     with 82 copies at the price of nine generators, and 9^2 is less than 82. AI
     agents, directed by Sauers, found the argument and wrote the Lean proof and
     this text. No human expert has reviewed this work.
-  # People only. Never list an AI model, agent or tool in these two fields.
   authors: [Sauers]
   responsible_maintainers: [SauersML]
   license: Apache-2.0
@@ -65,9 +64,12 @@ sources:
       and 2022 were not opened; not everything was read in full; nobody was asked.
       The newest paper seen that calls the question open is arXiv:2409.02359v4 of
       2026-12-08. For the stronger form another AI agent searched on 2026-12-16
-      and found no earlier example and no paper that asks for one. Covered: arXiv,
+      and found no earlier example; the nearest question is A. Żuk's, reported in
+      arXiv:1110.5099, page 8. Covered: arXiv,
       zbMATH Open, DataCite, the Palomar registry, the titles of the papers that
-      cite arXiv:0802.2554, and general web searches. The self-similar groups
+      cite arXiv:0802.2554, and general web searches. A last search on the finished text, by another
+      AI agent on the same day, found no earlier answer to either form and the
+      earlier prints of the question that are listed below. The self-similar groups
       without the Haagerup property that were found (arXiv:2312.05427, Theorem 7.5) contain free subgroups, so they
       are not contracting.
 
@@ -84,6 +86,51 @@ sources:
     note: >-
       The problem is quoted in full in the Challenge. Version 52 gives no solution
       of part b). Part a), on free subgroups, was answered by Nekrashevych.
+
+  - title: Solved and unsolved problems around one group
+    authors: [Rostislav I. Grigorchuk]
+    year: "2005"
+    type: paper
+    id: https://doi.org/10.1007/3-7643-7447-0_5
+    location: "Problem 3.3; page 17 of the author's text of 30 August 2005"
+    relationship: background
+    note: >-
+      "Is every contracting self-similar group amenable?" The earliest print of the
+      question that we found. Infinite Groups: Geometric, Combinatorial and Dynamical
+      Aspects, Progress in Mathematics 248, 117-218.
+
+  - title: Self-similarity and branching in group theory
+    authors: [Rostislav Grigorchuk, Zoran Šunić]
+    year: "2007"
+    type: paper
+    id: https://doi.org/10.1017/cbo9780511721212.003
+    location: "Problem 23"
+    relationship: background
+    note: >-
+      Asks the question again and attributes it to Nekrashevych, with the book
+      Self-similar groups of 2005. Groups St Andrews 2005, vol. 1, 36-95.
+
+  - title: Groups defined by automata
+    authors: [Laurent Bartholdi, Pedro V. Silva]
+    year: "2010"
+    type: paper
+    id: https://arxiv.org/abs/1012.1531
+    relationship: background
+    note: >-
+      Reports the conjecture of Nekrashevych that all contracting groups are amenable.
+      So does L. Bartholdi, (Self-)similar groups and the Farrell-Jones conjectures,
+      Groups Geom. Dyn. 7 (2013), 1-11, arXiv:1107.5339.
+
+  - title: From fractal groups to fractal sets
+    authors: [Laurent Bartholdi, Rostislav I. Grigorchuk, Volodymyr V. Nekrashevych]
+    year: "2002"
+    type: paper
+    id: https://arxiv.org/abs/math/0202001
+    location: "Page 31"
+    relationship: background
+    note: >-
+      Asks about iterated monodromy groups of rational functions: "Can any be
+      non-amenable?" This question stays open.
 
   - title: Free subgroups in groups acting on rooted trees
     authors: [Volodymyr Nekrashevych]
@@ -206,6 +253,43 @@ sources:
       orthogonal parts. With that action the group is not contracting, because its
       orbits on the infinite words grow exponentially (our remark).
 
+  - title: Metrics on diagram groups and uniform embeddings in a Hilbert space
+    authors: [Goulnara Arzhantseva, Victor Guba, Mark Sapir]
+    year: "2006"
+    type: paper
+    id: https://arxiv.org/abs/math/0411605
+    location: "Proof of Theorem 1.3"
+    relationship: background
+    note: >-
+      Many commuting elements of small length in Thompson's group F, compared with the
+      geometry of a Hilbert space; this bounds how well F embeds there. Not used in the
+      proof.
+
+  - title: A note on the proof of nonamenability of F
+    authors: [Sang-hyun Kim, Yash Lodha]
+    year: "2026"
+    type: paper
+    id: https://arxiv.org/abs/2610.18360
+    relationship: background
+    note: >-
+      An account of the proof by OpenAI (2026) that Thompson's group F is not amenable;
+      another is by K. Juschenko, arXiv:2612.04474. That proof also averages over many
+      copies in a Hilbert space and wins when their number exceeds the square of a
+      constant. The argument is another one, with an invariant mean and a Lipschitz map
+      of the ball without almost fixed points. Not used in the proof.
+
+  - title: Behaviors of entropy on finitely generated groups
+    authors: [Jérémie Brieussel]
+    year: "2013"
+    type: paper
+    id: https://arxiv.org/abs/1110.5099
+    location: "Page 8"
+    relationship: background
+    note: >-
+      Reports a question of A. Żuk: do J. S. Wilson's groups on rooted trees have the
+      Haagerup property when they are not amenable? It is the nearest question in print
+      to the stronger form that we know. Ann. Probab. 41 (2013), 4116-4161.
+
   - title: A new proof of Gromov's theorem on groups of polynomial growth
     authors: [Bruce Kleiner]
     year: "2007"
@@ -236,7 +320,7 @@ sources:
 
   - title: Amenability and paradoxical decompositions for pseudogroups and for discrete metric spaces
     authors: [Tullio Ceccherini-Silberstein, Rostislav I. Grigorchuk, Pierre de la Harpe]
-    year: "2016"
+    year: "1999"
     type: paper
     id: https://arxiv.org/abs/1603.04212
     location: "Theorem 32 and items 34 to 36, pages 19 to 21"
@@ -244,6 +328,7 @@ sources:
     note: >-
       The proof of Følner's theorem that is used here, with growing finite sets and
       P. Hall's marriage theorem, after W. A. Deuber, M. Simonovits and V. T. Sós.
+      Proc. Steklov Inst. Math. 224 (1999), 57-97; read on arXiv (2016).
       The theorem is in E. Følner, Math. Scand. 3 (1955), 243-254.
 
   - title: A branch group with Kazhdan's property (T)
@@ -256,7 +341,11 @@ sources:
     note: >-
       A draft written with AI on Problem 15.12 of the Notebook, which says that it
       needs independent review. If it is right, its groups are not amenable. As far
-      as we know, it does not say that they are contracting. Not used in the proof.
+      as we know, it does not say that they are contracting, and they cannot be: orbits
+      of a finitely generated contracting group on the infinite words grow polynomially
+      (Nekrashevych, Self-similar groups, 2005, Proposition 2.13.8, as quoted in
+      arXiv:0802.2554, page 8), so a contracting group that is transitive on every
+      level of an infinite tree does not have property (T). Not used in the proof.
 
 related_formalizations: []
 
@@ -364,13 +453,18 @@ alignment:
 acknowledgements: >-
   The question and the theorem that excludes free subgroups are V. V.
   Nekrashevych's, and both definitions of contracting are taken from Nekrashevych's
-  texts. Contraction goes back to R. I. Grigorchuk. L. Bartholdi, V. A. Kaimanovich,
-  P. V. Silva, A. Miller and B. Steinberg printed the question again. Groups of this
+  texts. R. I. Grigorchuk printed the question first, in 2005, and contraction goes
+  back to Grigorchuk. Z. Šunić, L. Bartholdi, V. A. Kaimanovich, P. V. Silva, A.
+  Miller and B. Steinberg printed the question again or reported it. Groups of this
   kind, with one marked letter, are due to J. S. Wilson, L. Bartholdi, P. M. Neumann
   and D. Segal, and, with several marked letters, to B. Steinberg and N. Szakács.
   The commutator trick is known from the first of these and rests on a theorem of O.
   Ore (Proc. Amer. Math. Soc. 2 (1951), 307-314). E. Rozenman, A. Shalev and A.
-  Wigderson split functions into orthogonal parts in a similar way. The iteration is
+  Wigderson split functions into orthogonal parts in a similar way. Near neighbours are the work
+  of G. N. Arzhantseva, V. S. Guba and M. V. Sapir on Thompson's group F, and the proof
+  by OpenAI that F is not amenable, as told by S.-H. Kim and Y. Lodha and by K.
+  Juschenko. A. Żuk asked about the Haagerup property for related groups, as J.
+  Brieussel reports. The iteration is
   known from D. Fisher, G. A. Margulis, B. Kleiner, M. Gromov, Y. Shalom and Y.
   Stalder. That a self-similar group can improve an estimate in its copies is an idea
   of L. Bartholdi, B. Virág and V. A. Kaimanovich. The Haagerup property is due to U.
