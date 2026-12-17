@@ -58,7 +58,7 @@ struct Par {
     }
     int W0() const { return 4 * Q + 8; }  // place of the first block
     void check() const {
-        auto need = [](bool b, const char* t) { printf("  %s  %s\n", b ? "ok  " : shortP ? "not used" : "FAIL", t); if (!b && !shortP) exit(2); };
+        auto need = [this](bool b, const char* t) { printf("  %s  %s\n", b ? "ok  " : shortP ? "not used" : "FAIL", t); if (!b && !shortP) exit(2); };
         printf("constants: s=%d S2=%d D=%d R=%d Q=%d tau=%d N=%d th=%d P=%lld U=%lld\n", s, S2, D, R, Q, tau, N, th, (long long)P, (long long)U);
         need(s >= L, "an island can write a whole copy");
         need(S2 < D, "a false run is shorter than D");
