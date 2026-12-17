@@ -18,8 +18,8 @@ Let `H` be a group with a finite set `X` of letters, `F` the free group on `X`, 
 of places that `w` moves and `Fix(w)` the rest.
 
 **Few bad places.** We say that `H` has *covering models* if for all finite sets `A` in `ker(pi)` and `B` in `F \ ker(pi)` and every `k` there is a finite `F`-set `Y` that is not the union of `k` sets `t Mov(a)`, `t Fix(b)` with `a in A`, `b in B`, `t in T`. Sofic groups have them:
-there `Mov(a)` and `Fix(b)` contain less than one `k`-th of all places. A proof that all weakly sofic groups have them has been written in this project (card PROOF-weak-ash); it is not reviewed, and the argument below does not use it. The covering
-condition and the kind of distance used below are taken from there.
+there `Mov(a)` and `Fix(b)` contain less than one `k`-th of all places. In fact exactly the weakly sofic groups have them: this is `gem-weakly-sofic-groups-closed-under-extensions`, which rests on `every-weakly-sofic-group-is-in-class-s` and so on a deep theorem. The argument below
+does not use it. The covering condition, there called *cover-sofic*, and the kind of distance used below are taken from `gem-weakly-sofic-by-cover-sofic-is-weakly-sofic`; three agents read the proof there and found no mistake, no human has read it.
 
 ## Statement
 
