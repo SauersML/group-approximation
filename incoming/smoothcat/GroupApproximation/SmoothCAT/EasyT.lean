@@ -176,7 +176,9 @@ theorem exists_easy_of_lens [ProperSpace Y] (H : ShapeOfCone k) (IH : Translatio
     refine ((?_ : IsOpen _).inter ?_).inter ?_
     · exact T.cw.norm.isOpen_inter_preimage T.isOpen isOpen_Iio
     · exact (continuous_abs.comp_continuousOn T.ct).isOpen_inter_preimage T.isOpen isOpen_Iio
-    · exact (T.cpr.dist continuousOn_const).isOpen_inter_preimage T.isOpen isOpen_Iio
+    · have k : ContinuousOn (fun x => dist (pr x) (pr z)) U :=
+        (continuous_id.dist continuous_const).comp_continuousOn T.cpr
+      exact k.isOpen_inter_preimage T.isOpen isOpen_Iio
   refine ⟨_, op, ⟨⟨⟨zU, ?_⟩, zU, ?_⟩, zU, ?_⟩, ?_⟩
   · show ‖w z‖ < a / 4
     rw [wz, norm_zero]
