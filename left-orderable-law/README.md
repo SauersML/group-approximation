@@ -81,7 +81,7 @@ proof for actions on the line.
   the circle is compact; near the end of a line there are infinitely many. But a law already excludes a row of finite
   length, so finitely many are enough again. We look only at one end of the chain, where the elements that are not
   quiet give an order invariant from both sides. Both tools, the finite ping-pong and the one element, were in print;
-  we found nobody who had put them together.
+  we found nobody who had put these two together for a law.
 * **Classical:** the action of a left-ordered group on a chain, free groups of higher rank in the free group of rank
   two, and step 5 (O. Hölder, P. Conrad; the limit exists by M. Fekete's lemma).
 * **Known cases.** Left-orderable groups are locally indicable if they are amenable (Witte Morris, 2006) or have no

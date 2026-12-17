@@ -50,8 +50,8 @@ sources:
       is in the folder papers/law-line. The first step is a finite ping-pong lemma of Navas. The plan that a
       law excludes long alternation, and the question whether this is enough, are in the book of Deroin,
       Navas and Rivas below. That one element moves finitely many intervals is known for the line (Bleak,
-      Kassabov and Matucci, see below); our proof is a different one. What we add is to put the two
-      together: a law already excludes a row of bounded length, so one element for finitely many intervals
+      Kassabov and Matucci, see below); our proof is a different one. What we add is to put the two together
+      for a law: a law already excludes a row of bounded length, so one element for finitely many intervals
       is enough, and only one end of the chain matters. On 16 and 17 December 2026 (UTC) there were four
       searches by different AI agents: web searches in English and Russian, the papers that cite both papers
       of Navas and the problem list below (mostly by title or keyword), DataCite with Zenodo, Crossref,
@@ -214,7 +214,7 @@ sources:
     type: paper
     id: https://arxiv.org/abs/1807.06478
     location: >-
-      Invent. Math. (2019)
+      Invent. Math. 218 (2019), 83-112
     relationship: background
     note: >-
       Finitely generated left-orderable groups can be simple. Known to us from excerpts.
@@ -223,6 +223,7 @@ sources:
     authors: [R. G. Burns, V. W. D. Hale]
     year: 1972
     type: paper
+    id: https://doi.org/10.4153/CMB-1972-080-3
     location: >-
       Canad. Math. Bull. 15 (1972), 441-445
     relationship: background
@@ -233,6 +234,7 @@ sources:
     authors: [Collin Bleak]
     year: 2009
     type: paper
+    id: https://doi.org/10.4171/GGD/50
     location: >-
       Groups Geom. Dyn. 3 (2009), 1-37
     relationship: background
@@ -244,6 +246,7 @@ sources:
     authors: [Azer Akhmedov]
     year: 2003
     type: paper
+    id: https://doi.org/10.1016/S0021-8693(03)00375-2
     location: >-
       Lemma 2.1; J. Algebra 268 (2003), 198-208
     relationship: background
@@ -271,15 +274,15 @@ sources:
       Theorem 1; Bull. London Math. Soc. 37 (2005)
     relationship: background
     note: >-
-      A criterion against laws for groups that act on a space. Known to us from excerpts.
+      A criterion against laws for groups that act on a set. Known to us from excerpts.
 
   - title: "Structure and regularity of group actions on one-manifolds"
     authors: [Sang-hyun Kim, Thomas Koberda]
     year: 2021
-    type: paper
+    type: book
     id: https://arxiv.org/abs/2106.15532
     location: >-
-      Theorem 3.6.25
+      Theorem 3.6.25; Springer Monographs in Mathematics
     relationship: background
     note: >-
       A criterion against laws for groups that act on the line. Known to us from excerpts.
@@ -288,6 +291,7 @@ sources:
     authors: [L. A. Beklaryan]
     year: 2025
     type: paper
+    id: https://doi.org/10.4213/sm10119e
     location: >-
       Theorems 6 and 7; Sb. Math. 216 (2025), 1495-1527
     relationship: background
@@ -296,8 +300,8 @@ sources:
       papers of Beklaryan. If there is a nonempty minimal set, the quotient is abelian or contains a free
       subsemigroup with two generators (Theorem 6). If some normal subgroup has an invariant measure, finite
       on compact sets, and an element that acts freely, then the group has a projectively invariant measure
-      of this kind exactly if the quotient contains no free subgroup with two generators (Theorem 7). We read
-      these two statements on the page of the journal.
+      of this kind exactly if the quotient contains no free subgroup with two generators (Theorem 7). We
+      read these two statements on the page of the journal.
 
   - title: "When is a right orderable group locally indicable?"
     authors: [Patrizia Longobardi, Mercede Maj, Akbar Rhemtulla]
@@ -314,11 +318,12 @@ sources:
     authors: [Y. K. Kim, A. H. Rhemtulla]
     year: 1993
     type: paper
+    id: https://doi.org/10.1007/978-94-011-1723-4_5
     location: >-
-      Ordered algebraic structures (Conrad Conference 1991), Kluwer (1993), 73-80
+      Ordered algebraic structures (Conrad Conference 1991), Kluwer (1993), 73-79
     relationship: background
     note: >-
-      Engel groups with a lattice order or with an order invariant from both sides are nilpotent. The list
+      n-Engel groups with a lattice order or with an order invariant from both sides are nilpotent. The list
       of 2009 takes Problem 2.8 from this paper. Known to us from its abstract.
 
   - title: "Weak maximality condition and polycyclic groups"
@@ -337,6 +342,7 @@ sources:
     authors: [A. M. W. Glass]
     year: 1999
     type: book
+    id: https://doi.org/10.1142/3811
     location: >-
       Theorem 6.G; World Scientific (1999)
     relationship: background
