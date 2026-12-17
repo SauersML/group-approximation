@@ -258,9 +258,10 @@ fidelity:
 review:
   status: "agent-reviewed"
   notes: >-
-    On 16 December 2026 a separate AI agent compared the four theorems and all definitions with the printed
-    text of arXiv:2404.10870v2 and of arXiv:2110.00089v1. Its verdict was that they match. It did not check the
-    proof, and it did not see the journal versions. Another AI agent, which had
+    On 16 and 17 December 2026 a separate AI agent compared the four theorems and all definitions with the
+    printed text of arXiv:2404.10870v2 and of arXiv:2110.00089v1. Its verdict was that they match. On 17
+    December it also read the texts of this package, with the same result. It did not check the proof, and it
+    did not see the journal versions. Another AI agent, which had
     not found the proof in the written notes, derived each step of that proof again and found no gap; the proof
     formalized here uses other groups. No human expert has reviewed this work.
 

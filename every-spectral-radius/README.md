@@ -24,7 +24,8 @@ of the number of closed paths, that is, not of the form `|S| ρ(G,S)`? They susp
 ## The answer
 
 **Yes, every number in `(0,1]` is a spectral radius.** Whatever rate of decay one prescribes, there is a group whose random
-walk returns at exactly that rate. That the spectral radii are dense takes a few lines; the point is that none is left out.
+walk returns at exactly that rate. That the spectral radii are dense takes a few lines (steps 5 and 6 below, applied to a
+single value less than 1); the point is that none is left out.
 
 ## The theorem
 
@@ -102,8 +103,8 @@ amenable groups. We claim no approval by anybody cited here.
   `Φ(I ∪ {k}) ≤ Φ(I ∪ (k, ∞))` for all `k ≥ k₀` and `I ⊆ [0, k)`. Then every `r` with `Φ(∅) ≤ r < Φ([k₀, ∞))` is a value of
   `Φ`. This may help with other monotone parameters of groups.
 * **The spectral radius of a free product** (`isGLB_of_isRad_mix`). Consider a walk on `M₁ * M₂` that makes with probability
-  `α_i > 0` a step of a symmetric walk on `M_i`, where `α₁ + α₂ = 1`. Let `U_i` be the series of the walk on `M_i`. Then the
-  spectral radius is the infimum of `max(E₁, E₂)` over all `w₁, w₂ > 0` with finite `U_i(w_i)`, where
+  `α_i > 0` a step of a symmetric walk with finitely many kinds of steps on `M_i`, where `α₁ + α₂ = 1`. Let `U_i` be the series
+  of the walk on `M_i`. Then the spectral radius is the infimum of `max(E₁, E₂)` over all `w₁, w₂ > 0` with finite `U_i(w_i)`, where
   `E₁ = α₁/w₁ + α₂(1 − 1/U₂(w₂))/w₂` and `E₂` is the same with 1 and 2 exchanged.
 * **Constants do not matter** (`form_le`, `bdd_of_form`). Let `T` be the operator of a symmetric walk with finitely many kinds
   of steps on any group, and `q ≥ 0`. If `p_2n ≤ C q²ⁿ` for some `C` and all `n`, then `⟨Tf, f⟩ ≤ q ⟨f, f⟩` for all functions `f`
