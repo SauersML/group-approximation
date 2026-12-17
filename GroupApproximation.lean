@@ -6664,6 +6664,7 @@ import GroupApproximation.NearGrowth.Group
 import GroupApproximation.NearGrowth.Growth
 import GroupApproximation.NearGrowth.Main
 import GroupApproximation.NearGrowth.Space
+import GroupApproximation.NearGrowth.UpperBound
 import GroupApproximation.PerfectOrGuessing.Algebra
 import GroupApproximation.PerfectOrGuessing.Blocks
 import GroupApproximation.PerfectOrGuessing.Compress
