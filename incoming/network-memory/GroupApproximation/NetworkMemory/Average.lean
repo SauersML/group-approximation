@@ -131,8 +131,8 @@ theorem sum_sq_lap_le (ha : IsWeight a D) (h : V → ℝ) :
   rw [mul_sum]
   refine sum_le_sum fun v _ => ?_
   have h1 : lap a h v ^ 2 ≤ (∑ w, a v w) * ∑ w, a v w * (h v - h w) ^ 2 :=
-    sum_sq_le_sum_mul_sum_of_sq_eq_mul univ (fun w _ => ha.nonneg v w)
-      (fun w _ => mul_nonneg (ha.nonneg v w) (sq_nonneg _)) (fun w _ => by ring)
+    sum_sq_le_sum_mul_sum_of_sq_le_mul univ (fun w _ => ha.nonneg v w)
+      (fun w _ => mul_nonneg (ha.nonneg v w) (sq_nonneg _)) (fun w _ => le_of_eq (by ring))
   exact h1.trans (mul_le_mul_of_nonneg_right (ha.sum_le v)
     (sum_nonneg fun w _ => mul_nonneg (ha.nonneg v w) (sq_nonneg _)))
 
@@ -181,9 +181,9 @@ theorem sq_sum_diff_le (ha : IsWeight a D) (h : V → ℝ) :
       ∑ p : V × V, a p.1 p.2 * |h p.1 - h p.2| := by linarith
   have h5 : (∑ p : V × V, a p.1 p.2 * |h p.1 - h p.2|) ^ 2 ≤
       (∑ p : V × V, a p.1 p.2) * ∑ p : V × V, a p.1 p.2 * (h p.1 - h p.2) ^ 2 :=
-    sum_sq_le_sum_mul_sum_of_sq_eq_mul univ (fun p _ => ha.nonneg _ _)
+    sum_sq_le_sum_mul_sum_of_sq_le_mul univ (fun p _ => ha.nonneg _ _)
       (fun p _ => mul_nonneg (ha.nonneg _ _) (sq_nonneg _))
-      (fun p _ => by rw [mul_pow, sq_abs]; ring)
+      (fun p _ => le_of_eq (by rw [mul_pow, sq_abs]; ring))
   have h6 : ∑ v, ∑ w, a v w ≤ Fintype.card V * D := by
     calc ∑ v, ∑ w, a v w ≤ ∑ _v : V, D := sum_le_sum fun v _ => ha.sum_le v
       _ = Fintype.card V * D := by rw [sum_const, card_univ, nsmul_eq_mul]
@@ -234,7 +234,6 @@ theorem iterate_one_sub (a : V → V → ℝ) (D : ℝ) (h : V → ℝ) (k : ℕ
   | zero => rfl
   | succ k ih =>
     funext v
-    change _ = 1 - (avg a D)^[k + 1] h v
     rw [Function.iterate_succ_apply', Function.iterate_succ_apply', ih, IsWeight.avg_one_sub]
 
 theorem avg_congr {a : V → V → ℝ} (D : ℝ) {g g' : V → ℝ} {v : V} (hv : g v = g' v)
@@ -257,42 +256,111 @@ theorem iterate_congr_on {a : V → V → ℝ} (D : ℝ) {g g' : V → ℝ} {A :
     rw [Function.iterate_succ_apply', Function.iterate_succ_apply']
     exact avg_congr D (ih v hv) fun w hw => ih w (hA v hv w hw)
 
-/-- **Long averages shrink small sets.**  Let `0 < ρ ≤ 1 / 2` and `θ = ρ² / 2`.  Let the weights `a` live
-on `U`, which has more than `η |V|` vertices, and suppose that between two parts of `U` with at least
-`θ² η |V| / 16` vertices there is always at least the weight `δ θ² η |V| / 16`.  Let `S` be a subset of
-`U` with at most `θ η |V| / 8` vertices.  If `K > 512 D² / (θ⁵ δ² η)`, then after `K` steps of averaging
-the indicator function of `S` is at least `ρ` at no more than `θ η |V| / 16` vertices. -/
-theorem card_heavy_le [DecidableEq V] {a : V → V → ℝ} {D η δ θ ρ : ℝ} (ha : IsWeight a D)
-    (hη : 0 < η) (hδ : 0 < δ) (hρ : 0 < ρ) (hρ2 : ρ ≤ 1 / 2) (hθ : θ = ρ ^ 2 / 2) {U : Finset V}
-    (hU : η * Fintype.card V < #U) (hout : ∀ v w, v ∉ U → a v w = 0)
-    (hsplit : ∀ T ⊆ U, θ ^ 2 * η / 16 * Fintype.card V ≤ #T →
-      θ ^ 2 * η / 16 * Fintype.card V ≤ #(U \ T) →
-        δ * (θ ^ 2 * η / 16) * Fintype.card V ≤ ∑ v ∈ T, ∑ w ∈ U \ T, a v w)
-    {K : ℕ} (hK : 512 * D ^ 2 / (θ ^ 5 * δ ^ 2 * η) < K) {S : Finset V} (hSU : S ⊆ U)
-    (hS : (#S : ℝ) ≤ θ * η / 8 * Fintype.card V) :
-    (#{v | ρ ≤ (avg a D)^[K] (fun w => if w ∈ S then 1 else 0) v} : ℝ) ≤
-      θ * η / 16 * Fintype.card V := by
-  by_contra hno
-  rw [not_le] at hno
+/-- The size of a level set.  Let `0 ≤ g ≤ 1`, let the sum of `g` be at most `A`, and let the sum of the
+squares be more than `θ A`.  Then for `θ / 4 ≤ t ≤ θ / 2` the set where `g` exceeds `t` has at least
+`θ A / 2` and at most `4 A / θ` elements. -/
+theorem level_card {g : V → ℝ} {θ A t : ℝ} (h0 : ∀ v, 0 ≤ g v) (h1 : ∀ v, g v ≤ 1)
+    (hsum : ∑ v, g v ≤ A) (hlarge : θ * A < ∑ v, g v ^ 2) (hθ : 0 < θ) (ht1 : θ / 4 ≤ t)
+    (ht2 : t ≤ θ / 2) :
+    θ / 2 * A ≤ #{v | t < g v} ∧ θ / 4 * #{v | t < g v} ≤ A := by
+  have ht0 : 0 < t := by linarith
+  have hsum0 : 0 ≤ ∑ v, g v := sum_nonneg fun v _ => h0 v
+  constructor
+  · have h2 : ∑ v, g v ^ 2 ≤ ∑ v, ((if t < g v then (1 : ℝ) else 0) + t * g v) := by
+      refine sum_le_sum fun v _ => ?_
+      have h3 := h0 v
+      have h4 := h1 v
+      by_cases hv : t < g v
+      · rw [if_pos hv]
+        have h5 := mul_nonneg ht0.le h3
+        have h6 := mul_nonneg h3 (sub_nonneg.mpr h4)
+        nlinarith
+      · rw [if_neg hv, zero_add]
+        have h5 := mul_le_mul_of_nonneg_right (not_lt.mp hv) h3
+        nlinarith
+    rw [sum_add_distrib, sum_boole, ← mul_sum] at h2
+    have h3 : t * ∑ v, g v ≤ θ / 2 * A := mul_le_mul ht2 hsum hsum0 (by linarith)
+    linarith
+  · calc θ / 4 * #{v | t < g v} ≤ t * #{v | t < g v} :=
+          mul_le_mul_of_nonneg_right ht1 (Nat.cast_nonneg _)
+      _ = ∑ v ∈ univ.filter (fun v => t < g v), t := by rw [sum_const, nsmul_eq_mul, mul_comm]
+      _ ≤ ∑ v ∈ univ.filter (fun v => t < g v), g v :=
+          sum_le_sum fun v hv => (mem_filter.mp hv).2.le
+      _ ≤ ∑ v, g v := sum_le_sum_of_subset_of_nonneg (subset_univ _) fun v _ _ => h0 v
+      _ ≤ A := hsum
+
+/-- **A level set splits `U`.**  In the situation of `level_card`, with `A = θ η n / 8`, let `g` vanish
+outside `U`, and let `U` have more than `η n` elements.  If between two large parts of `U` there is always
+at least the weight `c`, then the edges on which `g` crosses the level `t` have at least the weight `c`. -/
+theorem le_sum_level [DecidableEq V] {a : V → V → ℝ} (ha : ∀ v w, 0 ≤ a v w) {η θ n c t : ℝ}
+    (hη : 0 < η) (hn : 0 < n) (hθ : 0 < θ) (hθ1 : θ ≤ 1 / 8) {U : Finset V} (hU : η * n < #U)
+    (hsplit : ∀ T ⊆ U, θ ^ 2 * η / 16 * n ≤ #T → θ ^ 2 * η / 16 * n ≤ #(U \ T) →
+      c ≤ ∑ v ∈ T, ∑ w ∈ U \ T, a v w)
+    {g : V → ℝ} (h0 : ∀ v, 0 ≤ g v) (h1 : ∀ v, g v ≤ 1) (hsupp : ∀ v, v ∉ U → g v = 0)
+    (hsum : ∑ v, g v ≤ θ * η / 8 * n) (hlarge : θ * (θ * η / 8 * n) < ∑ v, g v ^ 2)
+    (ht : t ∈ Set.Icc (θ / 4) (θ / 2)) :
+    c ≤ ∑ p : V × V, a p.1 p.2 * (Set.Ico (g p.2) (g p.1)).indicator (1 : ℝ → ℝ) t := by
+  obtain ⟨hlow, hup⟩ := level_card h0 h1 hsum hlarge hθ ht.1 ht.2
+  have ht0 : 0 < t := by linarith [ht.1]
+  obtain ⟨L, hLdef⟩ : ∃ L : Finset V, L = univ.filter fun v => t < g v := ⟨_, rfl⟩
+  have hL : ∀ v, v ∈ L ↔ t < g v := fun v => by
+    rw [hLdef, mem_filter]
+    exact and_iff_right (mem_univ v)
+  rw [← hLdef] at hlow hup
+  have hLU : L ⊆ U := fun v hv => by
+    by_contra hvU
+    have h2 := (hL v).mp hv
+    rw [hsupp v hvU] at h2
+    linarith
+  have hηn : 0 < η * n := mul_pos hη hn
+  have hlow' : θ ^ 2 * η / 16 * n ≤ #L := by
+    have h2 : θ ^ 2 * η / 16 * n = θ / 2 * (θ * η / 8 * n) := by ring
+    rw [h2]
+    exact hlow
+  have hup' : (#L : ℝ) ≤ η * n / 2 := by
+    have h2 : θ / 4 * #L ≤ θ / 4 * (η * n / 2) := by
+      have h3 : θ / 4 * (η * n / 2) = θ * η / 8 * n := by ring
+      rw [h3]
+      exact hup
+    exact le_of_mul_le_mul_left h2 (by linarith)
+  have hrest : θ ^ 2 * η / 16 * n ≤ #(U \ L) := by
+    have h2 : (#(U \ L) : ℝ) + #L = #U := by exact_mod_cast card_sdiff_add_card_eq_card hLU
+    have h3 : θ ^ 2 ≤ 1 := by nlinarith
+    have h4 : θ ^ 2 * (η * n) ≤ 1 * (η * n) := mul_le_mul_of_nonneg_right h3 hηn.le
+    have h5 : θ ^ 2 * η / 16 * n = θ ^ 2 * (η * n) / 16 := by ring
+    rw [h5]
+    linarith
+  refine (hsplit L hLU hlow' hrest).trans ?_
+  rw [← sum_product' L (U \ L) a]
+  have h2 : ∀ p ∈ L ×ˢ (U \ L), a p.1 p.2 =
+      a p.1 p.2 * (Set.Ico (g p.2) (g p.1)).indicator (1 : ℝ → ℝ) t := fun p hp => by
+    obtain ⟨hp1, hp2⟩ := mem_product.mp hp
+    have h3 : t ∈ Set.Ico (g p.2) (g p.1) :=
+      ⟨not_lt.mp fun h4 => (mem_sdiff.mp hp2).2 ((hL _).mpr h4), (hL _).mp hp1⟩
+    rw [Set.indicator_of_mem h3, Pi.one_apply, mul_one]
+  rw [sum_congr rfl h2]
+  exact sum_le_sum_of_subset_of_nonneg (subset_univ _) fun p _ _ =>
+    mul_nonneg (ha _ _) (Set.indicator_nonneg (fun _ _ => zero_le_one) _)
+
+/-- **A step in which almost nothing drops.**  Start with the indicator function of a set `S` of at most
+`A` vertices.  If after `K` steps of averaging the value is at least `ρ` at more than `A / 2` vertices, then
+one of the functions `g` on the way has little energy, although the sum of its squares is large. -/
+theorem exists_flat_average [DecidableEq V] {a : V → V → ℝ} {D A ρ θ : ℝ} (ha : IsWeight a D)
+    (hρ : 0 < ρ) (hθ : θ = ρ ^ 2 / 2) {U S : Finset V} (hSU : S ⊆ U)
+    (hout : ∀ v w, v ∉ U → a v w = 0) {K : ℕ} (hK : 0 < K) (hS : (#S : ℝ) ≤ A)
+    (hheavy : A / 2 < #{v | ρ ≤ (avg a D)^[K] (fun w => if w ∈ S then 1 else 0) v}) :
+    ∃ g : V → ℝ, (∀ v, 0 ≤ g v) ∧ (∀ v, g v ≤ 1) ∧ (∀ v, v ∉ U → g v = 0) ∧ ∑ v, g v ≤ A ∧
+      θ * A < ∑ v, g v ^ 2 ∧ energy a g * K ≤ 4 * D * A := by
   have hD := ha.pos
   have hθ0 : 0 < θ := by rw [hθ]; positivity
-  have hθ1 : θ ≤ 1 / 8 := by rw [hθ]; nlinarith
-  have hcardle : (#{v | ρ ≤ (avg a D)^[K] (fun w => if w ∈ S then 1 else 0) v} : ℝ) ≤
-      Fintype.card V := by exact_mod_cast card_le_univ _
-  obtain ⟨n, hn⟩ : ∃ n : ℝ, n = Fintype.card V := ⟨_, rfl⟩
-  rw [← hn] at hU hsplit hS hno hcardle
-  have hn' : 0 ≤ n := by rw [hn]; exact Nat.cast_nonneg _
-  have hn0 : 0 < n := by
-    refine lt_of_le_of_ne hn' fun h0 => ?_
-    rw [← h0, mul_zero] at hno
-    linarith
-  have hK' : 512 * D ^ 2 < K * (θ ^ 5 * δ ^ 2 * η) := (div_lt_iff₀ (by positivity)).mp hK
-  have hK0 : (0 : ℝ) < K := lt_of_le_of_lt (by positivity) hK
-  have hK0' : 0 < K := by exact_mod_cast hK0
+  have hK0 : (0 : ℝ) < K := by exact_mod_cast hK
   -- the averages
-  let h : ℕ → V → ℝ := fun k => (avg a D)^[k] fun w => if w ∈ S then 1 else 0
-  have hsucc : ∀ k, h (k + 1) = avg a D (h k) := fun k => Function.iterate_succ_apply' _ _ _
-  have hzero : ∀ v, h 0 v = if v ∈ S then 1 else 0 := fun _ => rfl
+  obtain ⟨h, hzero, hsucc, hlast⟩ : ∃ h : ℕ → V → ℝ, (∀ v, h 0 v = if v ∈ S then 1 else 0) ∧
+      (∀ k, h (k + 1) = avg a D (h k)) ∧
+        h K = (avg a D)^[K] fun w => if w ∈ S then 1 else 0 :=
+    ⟨fun k => (avg a D)^[k] fun w => if w ∈ S then 1 else 0, fun _ => rfl,
+      fun k => Function.iterate_succ_apply' _ _ _, rfl⟩
+  rw [← hlast] at hheavy
   have h0 : ∀ k v, 0 ≤ h k v := by
     intro k
     induction k with
@@ -320,23 +388,23 @@ theorem card_heavy_le [DecidableEq V] {a : V → V → ℝ} {D η δ θ ρ : ℝ
       rw [hsucc]
       unfold avg
       rw [hlap, ih v hv, mul_zero, sub_zero]
-  have hstep : ∀ k, ∑ v, h (k + 1) v ^ 2 ≤
-      ∑ v, h k v ^ 2 - (2 * D)⁻¹ / 2 * energy a (h k) := fun k => by
-    rw [hsucc]
-    exact ha.sum_sq_avg_le (h k)
-  have hloss : ∀ k, 0 ≤ (2 * D)⁻¹ / 2 * energy a (h k) := fun k =>
-    mul_nonneg (by have := ha.inv_pos; linarith) (ha.energy_nonneg _)
-  have hanti : Antitone fun k => ∑ v, h k v ^ 2 := antitone_nat_of_succ_le fun k => by
-    have := hstep k
-    have := hloss k
+  have hstep : ∀ k, (2 * D)⁻¹ / 2 * energy a (h k) ≤
+      ∑ v, h k v ^ 2 - ∑ v, h (k + 1) v ^ 2 := fun k => by
+    have h2 := ha.sum_sq_avg_le (h k)
+    rw [← hsucc] at h2
     linarith
-  have hsq0 : ∑ v, h 0 v ^ 2 ≤ #S := by
-    rw [← hsum 0]
+  have hanti : Antitone fun k => ∑ v, h k v ^ 2 := antitone_nat_of_succ_le fun k => by
+    have h2 := hstep k
+    have h3 : 0 ≤ (2 * D)⁻¹ / 2 * energy a (h k) :=
+      mul_nonneg (by have := ha.inv_pos; linarith) (ha.energy_nonneg _)
+    linarith
+  have hsq0 : ∑ v, h 0 v ^ 2 ≤ A := by
+    refine le_trans ?_ ((hsum 0).le.trans hS)
     refine sum_le_sum fun v _ => ?_
-    have := mul_nonneg (h0 0 v) (sub_nonneg.mpr (h1 0 v))
+    have h2 := mul_nonneg (h0 0 v) (sub_nonneg.mpr (h1 0 v))
     nlinarith
   -- after `K` steps the sum of the squares is still large
-  have hlarge : θ * (θ * η / 8 * n) < ∑ v, h K v ^ 2 := by
+  have hlarge : θ * A < ∑ v, h K v ^ 2 := by
     have h2 : ρ ^ 2 * #{v | ρ ≤ h K v} ≤ ∑ v, h K v ^ 2 := by
       calc ρ ^ 2 * #{v | ρ ≤ h K v} = ∑ v ∈ univ.filter (fun v => ρ ≤ h K v), ρ ^ 2 := by
             rw [sum_const, nsmul_eq_mul, mul_comm]
@@ -345,111 +413,87 @@ theorem card_heavy_le [DecidableEq V] {a : V → V → ℝ} {D η δ θ ρ : ℝ
         _ ≤ ∑ v, h K v ^ 2 :=
             sum_le_sum_of_subset_of_nonneg (filter_subset _ _) fun _ _ _ => sq_nonneg _
     have h3 : ρ ^ 2 = 2 * θ := by rw [hθ]; ring
-    have h4 := mul_lt_mul_of_pos_left hno (show 0 < 2 * θ by linarith)
     rw [h3] at h2
-    have h5 : θ * (θ * η / 8 * n) = 2 * θ * (θ * η / 16 * n) := by ring
+    have h4 := mul_lt_mul_of_pos_left hheavy (show 0 < 2 * θ by linarith)
+    have h5 : θ * A = 2 * θ * (A / 2) := by ring
     rw [h5]
     exact h4.trans_le h2
   -- so in one of the steps it hardly drops
-  obtain ⟨k, hk, hdrop⟩ : ∃ k ∈ range K, (2 * D)⁻¹ / 2 * energy a (h k) ≤ θ * η / 8 * n / K := by
-    refine exists_le_of_sum_le (nonempty_range_iff.mpr hK0'.ne') ?_
+  obtain ⟨k, hk, hdrop⟩ : ∃ k ∈ range K, (2 * D)⁻¹ / 2 * energy a (h k) ≤ A / K := by
+    refine exists_le_of_sum_le (nonempty_range_iff.mpr hK.ne') ?_
     calc ∑ k ∈ range K, (2 * D)⁻¹ / 2 * energy a (h k)
-        ≤ ∑ k ∈ range K, (∑ v, h k v ^ 2 - ∑ v, h (k + 1) v ^ 2) :=
-          sum_le_sum fun k _ => by linarith [hstep k]
+        ≤ ∑ k ∈ range K, (∑ v, h k v ^ 2 - ∑ v, h (k + 1) v ^ 2) := sum_le_sum fun k _ => hstep k
       _ = ∑ v, h 0 v ^ 2 - ∑ v, h K v ^ 2 := sum_range_sub' (fun k => ∑ v, h k v ^ 2) K
-      _ ≤ θ * η / 8 * n := by
-          have : 0 ≤ ∑ v, h K v ^ 2 := sum_nonneg fun _ _ => sq_nonneg _
+      _ ≤ A := by
+          have h2 : 0 ≤ ∑ v, h K v ^ 2 := sum_nonneg fun _ _ => sq_nonneg _
           linarith
-      _ = ∑ _k ∈ range K, θ * η / 8 * n / K := by
+      _ = ∑ _k ∈ range K, A / K := by
           rw [sum_const, card_range, nsmul_eq_mul, mul_div_assoc']
           exact (mul_div_cancel_left₀ _ hK0.ne').symm
-  have hEK : energy a (h k) * K ≤ 4 * D * (θ * η / 8 * n) := by
-    have h2 := (le_div_iff₀ hK0).mp hdrop
-    have h3 := mul_le_mul_of_nonneg_left h2 (show 0 ≤ 4 * D by linarith)
-    have h4 : 4 * D * ((2 * D)⁻¹ / 2 * energy a (h k) * K) =
-        2 * ((2 * D)⁻¹ * D) * (energy a (h k) * K) := by ring
-    rw [h4, ha.inv_mul] at h3
+  refine ⟨h k, h0 k, h1 k, hsupp k, (hsum k).le.trans hS,
+    hlarge.trans_le (hanti (mem_range.mp hk).le), ?_⟩
+  have h2 := (le_div_iff₀ hK0).mp hdrop
+  have h3 := mul_le_mul_of_nonneg_left h2 (show 0 ≤ 4 * D by linarith)
+  have h4 : 4 * D * ((2 * D)⁻¹ / 2 * energy a (h k) * K) =
+      2 * ((2 * D)⁻¹ * D) * (energy a (h k) * K) := by ring
+  rw [h4, ha.inv_mul] at h3
+  linarith
+
+/-- **Long averages shrink small sets.**  Let `0 < ρ ≤ 1 / 2` and `θ = ρ² / 2`.  Let the weights `a` live
+on `U`, which has more than `η |V|` vertices, and suppose that between two parts of `U` with at least
+`θ² η |V| / 16` vertices there is always at least the weight `δ θ² η |V| / 16`.  Let `S` be a subset of
+`U` with at most `θ η |V| / 8` vertices.  If `K > 512 D² / (θ⁵ δ² η)`, then after `K` steps of averaging
+the indicator function of `S` is at least `ρ` at no more than `θ η |V| / 16` vertices. -/
+theorem card_heavy_le [DecidableEq V] {a : V → V → ℝ} {D η δ θ ρ : ℝ} (ha : IsWeight a D)
+    (hη : 0 < η) (hδ : 0 < δ) (hρ : 0 < ρ) (hρ2 : ρ ≤ 1 / 2) (hθ : θ = ρ ^ 2 / 2) {U : Finset V}
+    (hU : η * Fintype.card V < #U) (hout : ∀ v w, v ∉ U → a v w = 0)
+    (hsplit : ∀ T ⊆ U, θ ^ 2 * η / 16 * Fintype.card V ≤ #T →
+      θ ^ 2 * η / 16 * Fintype.card V ≤ #(U \ T) →
+        δ * (θ ^ 2 * η / 16) * Fintype.card V ≤ ∑ v ∈ T, ∑ w ∈ U \ T, a v w)
+    {K : ℕ} (hK : 512 * D ^ 2 / (θ ^ 5 * δ ^ 2 * η) < K) {S : Finset V} (hSU : S ⊆ U)
+    (hS : (#S : ℝ) ≤ θ * η / 8 * Fintype.card V) :
+    (#{v | ρ ≤ (avg a D)^[K] (fun w => if w ∈ S then 1 else 0) v} : ℝ) ≤
+      θ * η / 16 * Fintype.card V := by
+  by_contra hno
+  rw [not_le] at hno
+  have hD := ha.pos
+  have hθ0 : 0 < θ := by rw [hθ]; positivity
+  have hθ1 : θ ≤ 1 / 8 := by rw [hθ]; nlinarith
+  have hcardle : (#{v | ρ ≤ (avg a D)^[K] (fun w => if w ∈ S then 1 else 0) v} : ℝ) ≤
+      Fintype.card V := by exact_mod_cast card_le_univ _
+  have hdiff := fun g => ha.sq_sum_diff_le g
+  obtain ⟨n, hn⟩ : ∃ n : ℝ, n = Fintype.card V := ⟨_, rfl⟩
+  rw [← hn] at hU hS hno hcardle
+  simp only [← hn] at hsplit hdiff
+  have hn0 : 0 < n := by
+    by_contra h0
+    have h2 : n = 0 := le_antisymm (not_lt.mp h0) (by rw [hn]; exact Nat.cast_nonneg _)
+    rw [h2] at hno hcardle
     linarith
-  have hlarge' : θ * (θ * η / 8 * n) < ∑ v, h k v ^ 2 :=
-    hlarge.trans_le (hanti (mem_range.mp hk).le)
-  -- each level set of `h k` between `θ / 4` and `θ / 2` splits `U`
+  have hK' : 512 * D ^ 2 < K * (θ ^ 5 * δ ^ 2 * η) := (div_lt_iff₀ (by positivity)).mp hK
+  have hK0 : (0 : ℝ) < K := lt_of_le_of_lt (by positivity) hK
+  have hA : θ * η / 8 * n / 2 = θ * η / 16 * n := by ring
+  obtain ⟨g, h0, h1, hsupp, hsum, hlarge, hflat⟩ := exists_flat_average ha hρ hθ hSU hout
+    (by exact_mod_cast hK0) hS (by rw [hA]; exact hno)
+  -- each level set of `g` between `θ / 4` and `θ / 2` splits `U`
   have hlevel : δ * (θ ^ 2 * η / 16) * n * (θ / 2 - θ / 4) ≤
-      ∑ p : V × V, a p.1 p.2 * max (h k p.1 - h k p.2) 0 := by
-    refine mul_le_sum_of_levels univ (a := fun p : V × V => a p.1 p.2) (lo := fun p => h k p.2)
-      (hi := fun p => h k p.1) (fun p => ha.nonneg _ _) (by linarith) fun t ht => ?_
-    obtain ⟨ht1, ht2⟩ := ht
-    have ht0 : 0 < t := by linarith
-    let L : Finset V := univ.filter fun v => t < h k v
-    have hL : ∀ v, v ∈ L ↔ t < h k v := fun v => by simp only [L, mem_filter, mem_univ, true_and]
-    have hLU : L ⊆ U := fun v hv => by
-      by_contra hvU
-      have h2 := (hL v).mp hv
-      rw [hsupp k v hvU] at h2
-      linarith
-    have hup : t * #L ≤ θ * η / 8 * n := by
-      calc t * #L = ∑ v ∈ L, t := by rw [sum_const, nsmul_eq_mul, mul_comm]
-        _ ≤ ∑ v ∈ L, h k v := sum_le_sum fun v hv => ((hL v).mp hv).le
-        _ ≤ ∑ v, h k v := sum_le_sum_of_subset_of_nonneg (subset_univ _) fun v _ _ => h0 k v
-        _ ≤ θ * η / 8 * n := (hsum k).le.trans hS
-    have hup' : (#L : ℝ) ≤ η * n / 2 := by
-      have h2 : θ / 4 * #L ≤ t * #L := mul_le_mul_of_nonneg_right ht1 (Nat.cast_nonneg _)
-      have h3 : θ / 4 * #L ≤ θ / 4 * (η * n / 2) := by linarith
-      exact le_of_mul_le_mul_left h3 (by linarith)
-    have hlow : θ ^ 2 * η / 16 * n ≤ #L := by
-      have h2 : ∑ v, h k v ^ 2 ≤ ∑ v, ((if v ∈ L then 1 else 0) + t * h k v) := by
-        refine sum_le_sum fun v _ => ?_
-        have h3 := h0 k v
-        have h4 := h1 k v
-        by_cases hv : v ∈ L
-        · rw [if_pos hv]
-          have := mul_nonneg ht0.le h3
-          nlinarith [mul_nonneg h3 (sub_nonneg.mpr h4)]
-        · rw [if_neg hv, zero_add]
-          have h5 : h k v ≤ t := not_lt.mp fun h6 => hv ((hL v).mpr h6)
-          nlinarith [mul_le_mul_of_nonneg_right h5 h3]
-      rw [sum_add_distrib, sum_boole, filter_mem_eq_inter, univ_inter, ← mul_sum, hsum k] at h2
-      have h3 : t * #S ≤ θ / 2 * (θ * η / 8 * n) :=
-        mul_le_mul ht2 hS (Nat.cast_nonneg _) (by linarith)
-      have h4 : θ ^ 2 * η / 16 * n = θ * (θ * η / 8 * n) - θ / 2 * (θ * η / 8 * n) := by ring
-      linarith
-    have hrest : θ ^ 2 * η / 16 * n ≤ #(U \ L) := by
-      have h2 : (#(U \ L) : ℝ) + #L = #U := by exact_mod_cast card_sdiff_add_card_eq_card hLU
-      have h3 : θ ^ 2 * (η * n) ≤ 1 * (η * n) :=
-        mul_le_mul_of_nonneg_right (by nlinarith) (by positivity)
-      have h4 : θ ^ 2 * η / 16 * n = θ ^ 2 * (η * n) / 16 := by ring
-      have h5 : 0 ≤ η * n := by positivity
-      linarith
-    refine (hsplit L hLU hlow hrest).trans ?_
-    have hprod : ∑ v ∈ L, ∑ w ∈ U \ L, a v w = ∑ p ∈ L ×ˢ (U \ L), a p.1 p.2 :=
-      (sum_product' L (U \ L) a).symm
-    rw [hprod]
-    calc ∑ p ∈ L ×ˢ (U \ L), a p.1 p.2
-        = ∑ p ∈ L ×ˢ (U \ L), a p.1 p.2 *
-            (Set.Ico (h k p.2) (h k p.1)).indicator (1 : ℝ → ℝ) t := by
-          refine sum_congr rfl fun p hp => ?_
-          obtain ⟨hp1, hp2⟩ := mem_product.mp hp
-          have h2 : t ∈ Set.Ico (h k p.2) (h k p.1) :=
-            ⟨not_lt.mp fun h3 => (mem_sdiff.mp hp2).2 ((hL _).mpr h3), (hL _).mp hp1⟩
-          rw [Set.indicator_of_mem h2, Pi.one_apply, mul_one]
-      _ ≤ ∑ p : V × V, a p.1 p.2 * (Set.Ico (h k p.2) (h k p.1)).indicator (1 : ℝ → ℝ) t :=
-          sum_le_sum_of_subset_of_nonneg (subset_univ _) fun p _ _ =>
-            mul_nonneg (ha.nonneg _ _) (Set.indicator_nonneg (fun _ _ => by simp) _)
-  -- so the differences are not small, against the choice of `k`
-  have hdiff := ha.sq_sum_diff_le (h k)
-  rw [← hn] at hdiff
+      ∑ p : V × V, a p.1 p.2 * max (g p.1 - g p.2) 0 :=
+    mul_le_sum_of_levels univ (a := fun p : V × V => a p.1 p.2) (lo := fun p => g p.2)
+      (hi := fun p => g p.1) (fun p => ha.nonneg _ _) (by linarith) fun t ht =>
+        le_sum_level ha.nonneg hη hn0 hθ0 hθ1 hU hsplit h0 h1 hsupp hsum hlarge ht
+  -- so the differences are not small, against the choice of `g`
   have hc0 : 0 ≤ δ * (θ ^ 2 * η / 16) * n * (θ / 2) := by positivity
-  have h2 : (δ * (θ ^ 2 * η / 16) * n * (θ / 2)) ^ 2 ≤ n * D * energy a (h k) :=
-    (pow_le_pow_left₀ hc0 (by linarith) 2).trans hdiff
+  have h2 : (δ * (θ ^ 2 * η / 16) * n * (θ / 2)) ^ 2 ≤ n * D * energy a g :=
+    (pow_le_pow_left₀ hc0 (by linarith) 2).trans (hdiff g)
   have h3 := mul_le_mul_of_nonneg_right h2 hK0.le
-  have h4 := mul_le_mul_of_nonneg_left hEK (show 0 ≤ n * D by positivity)
+  have h4 := mul_le_mul_of_nonneg_left hflat (show 0 ≤ n * D by positivity)
   have e1 : (δ * (θ ^ 2 * η / 16) * n * (θ / 2)) ^ 2 * K =
       K * (θ ^ 5 * δ ^ 2 * η) * (θ * η * n ^ 2 / 1024) := by ring
   have e2 : n * D * (4 * D * (θ * η / 8 * n)) = 512 * D ^ 2 * (θ * η * n ^ 2 / 1024) := by ring
+  have e3 : n * D * energy a g * K = n * D * (energy a g * K) := by ring
   have h5 := mul_lt_mul_of_pos_right hK' (show 0 < θ * η * n ^ 2 / 1024 by positivity)
-  rw [e1] at h3
+  rw [e1, e3] at h3
   rw [e2] at h4
-  have e3 : n * D * energy a (h k) * K = n * D * (energy a (h k) * K) := by ring
-  rw [e3] at h3
-  linarith
+  exact absurd (h5.trans_le (h3.trans h4)) (lt_irrefl _)
 
 end GroupApproximation.NetworkMemory

@@ -158,8 +158,8 @@ theorem exists_large_piece [Fintype V] [DecidableEq V] {G : SimpleGraph V} {η �
         obtain ⟨x, hx, y, hyA, hyS, hxy⟩ := hlink (A ∩ S) inter_subset_left hne he
         obtain ⟨hxA, hxS⟩ := mem_inter.mp hx
         have hyU : y ∈ U \ S := mem_sdiff.mpr ⟨hA hyA, fun h => hyS (mem_inter.mpr ⟨hyA, h⟩)⟩
-        exact hAW x hxA (mem_union_right _ (mem_image.mpr
-          ⟨(x, y), mem_edges.mpr ⟨⟨hxS, hyU⟩, hxy⟩, rfl⟩))
+        exact (hAW x hxA (mem_union_right _ (mem_image.mpr
+          ⟨(x, y), mem_edges.mpr ⟨⟨hxS, hyU⟩, hxy⟩, rfl⟩))).elim
   -- applied to all vertices, this cuts the graph
   have hcu : (#(univ : Finset V) : ℝ) = Fintype.card V := by rw [card_univ]
   by_cases hη : (#(univ : Finset V) : ℝ) ≤ η * Fintype.card V

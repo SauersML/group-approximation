@@ -43,6 +43,8 @@ What is not stated here.
   families, where `ε` and the radius do not depend on the graph.
 * If `ε |V| < 1`, the adversary can rewrite nothing and `HoldsBit` is trivial.  So `HeldForEver` says
   something only about graphs with at least `128 / η` vertices.
+* The condition has a known name: for bounded degree, not being cuttable means that the treewidth is at
+  least a fixed share of the number of vertices, up to constants.  That is not proved here.
 * Quantum rules, more than one bit, and infinite networks are left out.
 -/
 
