@@ -31,8 +31,6 @@ noncomputable section
 
 namespace Detect
 
-/-! ## Words -/
-
 section Words
 
 variable {S Q : Type*} [Group Q] (φ : S → Q)

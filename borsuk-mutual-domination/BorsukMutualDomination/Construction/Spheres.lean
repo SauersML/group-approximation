@@ -5,9 +5,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import Mathlib
-public import BorsukMutualDomination.Construction.Domination
 public import BorsukMutualDomination.Construction.Filling
+public import BorsukMutualDomination.Construction.Group
 public import BorsukMutualDomination.Construction.LoopSpace
+public import BorsukMutualDomination.Construction.Relabel
 
 /-!
 # The complex of a product maps onto the complex of a factor with more spheres
@@ -20,7 +21,8 @@ for every `R_k`, a sphere for every commutator, and the same additional spheres.
 * `proj D κ` is this map.  It sends the loops `h_i` and the discs of the `Q_i` to the base point,
   the disc of `R_k` to a sphere, and the disc of a commutator to the filling `commNull` of
   `g 1 g⁻¹ 1⁻¹` followed by a sphere.
-* `productSplits`: the map has a right inverse up to homotopy.
+* `productSplits`: the map has a right inverse up to homotopy.  So the first complex dominates the
+  second one.
 
 For the right inverse every sphere must be the image of a sphere of the first complex.  For the
 sphere of `R_k` one takes the disc of `R_k` and a second filling of the same loop that `proj`
@@ -184,10 +186,13 @@ theorem exists_section : ∃ τ : C(PC (D.relA κ), PC (D.relL κ)),
 
 end ProductData
 
-/-- **The complex of the product maps onto the complex of `A` with more spheres.**  The map has a
-right inverse up to homotopy and sends the loops of the letters `h_i` to the constant loop. -/
-theorem productSplits : ProductSplits := by
-  intro D κ _
+/-- **The complex of the product dominates the complex of `A` with more spheres.**  The map sends
+the loops of the letters `h_i` to the constant loop. -/
+theorem productSplits (D : ProductData) (κ : Type) :
+    ∃ (ρ : C(PC (PC.sph D.L.rel κ), PC (PC.sph D.A.rel ((D.K ⊕ (D.A.S × D.T)) ⊕ κ))))
+      (τ : C(PC (PC.sph D.A.rel ((D.K ⊕ (D.A.S × D.T)) ⊕ κ)), PC (PC.sph D.L.rel κ))),
+      (ρ.comp τ).Homotopic (.id _) ∧ ∀ i : D.T,
+        ((PC.loop (PC.sph D.L.rel κ) (Sum.inr i)).map ρ.continuous).Homotopic (Path.refl _) := by
   obtain ⟨τ, hτ⟩ := D.exists_section κ
   exact ⟨D.proj κ, τ, hτ, fun _ ↦ homotopic_of_apply_eq fun _ ↦ rfl⟩
 

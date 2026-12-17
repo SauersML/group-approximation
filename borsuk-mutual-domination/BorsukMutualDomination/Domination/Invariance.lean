@@ -14,7 +14,7 @@ public import BorsukMutualDomination.Construction.Group
 
 `mulEquiv_of_homotopyEquiv`: if `PC P.rel` and `PC P'.rel` are homotopy equivalent, then the groups
 of `P` and `P'` are isomorphic.  The proof does not compute a fundamental group.  It uses maps to
-the space `Cls Q` of the file `Detect`, which is covered by the contractible space `StepFun Q` with
+the space `Cls Q` of `StepSpace.lean`, which is covered by the contractible space `StepFun Q` with
 group `Q`.
 
 * `Mono F φ f`: the map `F` from the complex of `P` to `Cls Q` takes the loop of each letter `s` to

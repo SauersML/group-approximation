@@ -7,18 +7,20 @@ asked this in 1967, in *Theory of Retracts* (Chapter IX, Problem (12.7)). D. Ko�
 
 > "Is it true that two ANR's homotopy dominating each other have the same homotopy type?"
 
-ANRs, the absolute neighbourhood retracts, are a large class of spaces that contains all finite polyhedra; by a theorem of J. West
-(1975) every compact ANR is homotopy equivalent to one, so for polyhedra the question is the same. Borsuk himself repeats it for
-polyhedra in 1980, with J. Dydak ("remains open", *What is the theory of shape?*, Bull. Austral. Math. Soc. 22, p. 168), and J. Dydak,
-A. Kadlof and S. Nowak state it for a wider class in their problem list of 1981.
+and in almost the same words in 2014 ([arXiv:1411.1032](https://arxiv.org/abs/1411.1032), Problem 4). ANRs, the absolute neighbourhood
+retracts, are a large class of spaces that contains all finite polyhedra; by a theorem of J. West (1975) every compact ANR is homotopy
+equivalent to one, so for polyhedra the question is the same. Borsuk himself repeats it for polyhedra in 1980, with J. Dydak ("remains
+open", *What is the theory of shape?*, Bull. Austral. Math. Soc. 22, p. 168), and J. Dydak, A. Kadlof and S. Nowak state it for a wider
+class in their problem list of 1981.
 
 Next to it stands a question posed by M. Moron, published by J. M. Sanjurjo in *Open Problems in Topology II* (edited by E. Pearl,
-2007) as Problem 1436:
+2007) as Problem 1436. D. Kołodziejczyk gives it in 2018 (p. 51) as
 
 > "Is there a polyhedron P dominating a sequence of polyhedra {P_i} where P_i homotopy dominates P_{i+1}, but P_i and P_{i+1}
 > have different homotopy types, for every i ∈ N?"
 
-**The answers.** No to Borsuk's question, already for finite polyhedra, and yes to Moron's.
+**The answers.** No to Borsuk's question, already for finite polyhedra of dimension two, and yes to Moron's. In dimension one the answer
+to Borsuk's question is yes (arXiv:1411.1032, p. 2), so two is the smallest possible dimension.
 
 **Why it is interesting.** For sets there is the theorem of Cantor and Bernstein: if each of two sets fits into the other, they have
 the same size. Borsuk asks for the same in topology, where "fits into" means "is a retract up to homotopy". It holds for closed
@@ -27,12 +29,16 @@ complemented subspaces.
 
 ## What is proved
 
-Nothing is assumed: no published theorem stands as a hypothesis.
+Nothing is assumed: no published theorem stands as a hypothesis. All polyhedra are finite, connected and of dimension at most two.
 
-1. **`exists_polyhedra_pair`.** There are two finite connected polyhedra that dominate each other and are not homotopy equivalent.
+1. **`exists_polyhedra_pair`.** There are two polyhedra that dominate each other and are not homotopy equivalent.
 2. **`borsukQuestion_no`.** So two compact ANRs that dominate each other need not have the same homotopy type.
-3. **`exists_moron_sequence`.** There are a finite polyhedron `P` and finite polyhedra `Q 0, Q 1, Q 2, …`, all connected, such that `P`
-   dominates every `Q i`, and `Q i` dominates `Q (i+1)`, but the two are not homotopy equivalent, for every `i`.
+3. **`exists_self_domination`.** There are a polyhedron `P` and maps `r, s : P → P` such that `r ∘ s` is homotopic to the identity, but
+   `r` is not injective on the fundamental group. So `r` is not a homotopy equivalence. The map `r` goes from one polyhedron of theorem 1
+   to the other one and back.
+4. **`exists_moron_sequence`.** There are polyhedra `P` and `Q 0, Q 1, Q 2, …` such that `P` dominates every `Q i`, and `Q i` dominates
+   `Q (i+1)`, but the two are not homotopy equivalent, for every `i`. This is a corollary of theorem 1: the two
+   polyhedra take turns.
 
 ## The idea
 
@@ -45,20 +51,32 @@ conjugation and fixes `ℤ`.
    splits off as a direct factor. So `U × G` is a retract of `U`.
 2. **They differ.** If two normal subgroups of `U` commute with each other, one of them is abelian; this follows from reduced words in
    the free product `G ∗ ℤ`. So `U` is not a product of two groups that are not abelian, and `U` is not isomorphic to `U × G`.
-3. **From groups to spaces.** Both groups have finite presentations, and so finite complexes of dimension 2. A retraction of groups gives
-   a domination of complexes once enough spheres are added to the larger one. For both directions at once the numbers of spheres must
-   fit, and here homology enters. `G` is a Steinberg group, and its first two homology groups vanish. So the same numbers of spheres
-   serve both directions.
-4. **From complexes to polyhedra.** The complexes are homotopy equivalent to finite simplicial complexes in `ℝⁿ`, and a finite
-   polyhedron is a compact ANR.
+3. **From groups to spaces.** Both groups have finite presentations, and so finite complexes of dimension two. A retraction of groups
+   gives a domination of complexes once enough spheres are added to the larger one. For both directions at once the numbers of spheres
+   must fit, and here homology enters. `G` is a Steinberg group, and its first two homology groups vanish. So the same numbers of spheres
+   serve both directions. The way from `U × G` to `U` and back forgets the factor `G`; this is the map `r` of theorem 3.
+4. **From complexes to polyhedra.** Each complex is embedded in a normed space, in a union of finitely many convex sets that can be pushed
+   onto it. The corners of these sets are the vertices of a finite simplicial complex, and this complex is collapsed to dimension two.
+
+**How far this is from print.** The way through groups was proposed in 2014, and pairs of groups as in steps 1 and 2 are public since 30
+November 2026. Such a pair alone is not enough: the groups have no finite classifying spaces, and with complexes of dimension two the
+numbers of spheres must agree in both directions. This step from groups to spaces is what we did not find in print. Steps 3 and 4 take
+more than half of the formal proof, about 8,200 of 15,100 lines.
 
 ## What others can use
 
-- **`dominates_killPres`.** Let `A` be a finite presentation, and add letters `h_i` whose relators present a perfect group with trivial
-  second homology. Let the `h_i` commute with finitely many given words. Then the new complex dominates the complex of `A`, once explicit
-  numbers of spheres are added to both.
+- **`retracts_of_mulEquiv_prod`.** If `G ≅ G × H` and both groups are not abelian, then `U(G)` and `U(G) × H` are retracts of each other
+  and not isomorphic. Here `U(G) = (G ∗ ℤ) ⋊ G`, and nothing has to be finitely presented.
+- **`exists_group_iso_square`.** A finitely presented group, not trivial, that is isomorphic to its own square.
+- **`dominates_killPres`.** Let `A` be a finite presentation. Add letters `h_i` whose relators have a special form (`ProductData`),
+  which makes their group perfect with trivial second homology, and let the `h_i` commute with finitely many given words. Then the new
+  complex dominates the complex of `A`, once explicit numbers of
+  spheres are added to both. By `exists_data` every finitely presented perfect group with trivial second homology has relators of this
+  form.
 - **`mulEquiv_of_homotopyEquiv`.** If the complexes of two finite presentations are homotopy equivalent, then the two groups are
   isomorphic. The proof does not compute a fundamental group.
+- **`exists_finComplex_card_le_three`.** The complex of a finite presentation is homotopy equivalent to a finite simplicial complex of
+  dimension at most two.
 - **`isCompactANR_space`.** The space of a finite simplicial complex in a normed space is a compact ANR, by one explicit formula.
 
 ## What this builds on
@@ -71,33 +89,52 @@ conjugation and fixes `ℤ`.
   Left to Solve ([160971](https://github.com/lefttosolve2/open-math-agents/pull/160971)), with two steps taken from published theorems.
   shubhamphal gave another one with a complete Lean proof on 8 December
   ([227438](https://github.com/lefttosolve2/open-math-agents/pull/227438)). M. Ramana had asked for one on MathOverflow in 2017.
-- **When the answer is yes.** For closed manifolds: I. Berstein and T. Ganea (1959). For dimension 2 D. Kołodziejczyk showed in 2016 and
-  2018 that a condition on the fundamental group is enough. Without compactness the answer "no" is due to T. E. Stewart (1958), as
-  reported in arXiv:1410.5465.
+- **Polyhedra that dominate themselves.** Theorem 3 answers a question of D. Kołodziejczyk (arXiv:1411.1032, p. 1): "Is it true that for
+  every polyhedron P, each homotopy domination of P over itself is a homotopy equivalence?" The first answer that we know is not ours. It
+  is due to A. Henriksson ([26 November 2026](https://doi.org/10.5281/zenodo.24571309), Proposition 2 and Section 4): a polyhedron of
+  dimension four, with a map that is an isomorphism on the fundamental group. The method is another one. It uses a group ring that is not directly
+  finite, from N. Mghirbi and S. Douglas ([arXiv:2611.04599](https://arxiv.org/abs/2611.04599)), who build on
+  [OpenAI](https://github.com/openai/math/tree/main/preprints/A-Counterexample-to-Kaplanskys-Direct-Finiteness-Conjecture-in-Characteristic-Two-September-23-2026)
+  (23 September 2026). [aiXiv:2612.02318](https://aixiv.online/abs/2612.02318), Proposition 5, has another example
+  (6 December 2026), of dimension five and without such group rings. Added here: the dimension is two, and the map is not injective on the
+  fundamental group.
+- **When the answer to Borsuk's question is yes.** For closed manifolds: I. Berstein and T. Ganea (1959). In dimension one: a
+  finite connected polyhedron is a wedge of circles up to homotopy, and two free groups of finite rank that map onto each other have the
+  same rank (arXiv:1411.1032, p. 2, names J. Nielsen 1921 and H. Hopf 1931 for the group theory). For
+  polyhedra whose fundamental group is polycyclic-by-finite: D. Kołodziejczyk ([2005](https://doi.org/10.1016/j.topol.2003.09.016)); see
+  also arXiv:1410.5465, Corollary 1.3. In dimension two D. Kołodziejczyk showed in 2016 and 2018 that a condition on the fundamental group
+  is enough.
+- **Outside compact ANRs** the answer "no" was known: T. E. Stewart (1958) has ANRs that are not compact, and Komendarczyk, Kwasik and
+  Rosicki construct compact continua that are not ANRs (arXiv:1410.5465, Theorem 3.5).
+- **A related question of Borsuk,** of 1968, was answered by D. Kołodziejczyk in
+  [1996](https://doi.org/10.4064/fm-151-1-39-46): one polyhedron can dominate infinitely many homotopy types. In our answer to Moron's
+  question there are only two.
 - **The group `G`.** The first finitely presented group `G ≅ G × G ≠ 1` that we know is due to W. Ji and J. Yang (14 December 2026,
   [doi:10.13140/RG.2.2.26320.14080](https://doi.org/10.13140/RG.2.2.26320.14080)). The one used here is another one. Finitely generated
   ones are due to J. M. Tyrer Jones (1974) and D. Meier (1982), and R. Hirshon and D. Meier (1992) called the finitely presented case
   open. The step from a ring isomorphic to its square to such a group appeared before us in I. Chifan, D. Drimbe and A. Ioana
   ([3 December 2026](https://arxiv.org/abs/2612.06551)).
 - **Groups that are proper retracts of themselves.** Both groups of such a pair have this property. D. Kołodziejczyk asked in 2014 for a
-  finitely presented one ([arXiv:1411.1032](https://arxiv.org/abs/1411.1032), Problem 2). bufoproover gave one before us, in a Lean
-  proof of [5 December 2026](https://github.com/lefttosolve2/open-math-agents/pull/195952).
+  finitely presented one (arXiv:1411.1032, Problem 2). bufoproover gave one before us, in a Lean proof of
+  [5 December 2026](https://github.com/lefttosolve2/open-math-agents/pull/195952).
 - **The tools:** free products and reduced words; Hopf's formula for the second homology of a group; Steinberg groups after M. Kervaire
   and R. Steinberg, and their finite presentations after S. Krstić and J. McCool (1999); Tietze's moves between presentations; J. H. C.
-  Whitehead's idea to add spheres until two complexes agree; spaces of step functions, as in S. Hartman and
-  J. Mycielski (1958); and, for finite unions of convex sets, a form of the nerve theorem of
-  K. Borsuk, J. Leray and A. Weil.
-- **What is added here:** the group `U`, the step from groups to spaces without finite classifying spaces, and the formal proof. No
-  earlier answer to either question was found. MathSciNet and Google Scholar were not searched, MathOverflow and zbMATH only in part.
+  Whitehead's ideas to add spheres until two complexes agree and to collapse a complex; spaces of step functions, as in S. Hartman and
+  J. Mycielski (1958); and, for finite unions of convex sets, a form of the nerve theorem of K. Borsuk, J. Leray and A. Weil.
+- **What is added here:** the group `U`, the step from groups to spaces without finite classifying spaces, dimension two, and the formal
+  proof. No earlier answer to Borsuk's or to Moron's question was found. MathSciNet and Google Scholar were not searched, MathOverflow and
+  zbMATH only in part.
 
-Borsuk's book, the lists of 1981 and 2007 and the papers of West, Stewart, Berstein and Ganea, Gowers, Tyrer Jones, Meier (1982), Krstić
-and McCool, and Hartman and Mycielski were not opened; they are cited after papers that quote them. We claim no approval by anybody cited here.
+Borsuk's book, the lists of 1981 and 2007, the papers of West, Stewart, Berstein and Ganea, Gowers, Tyrer Jones, Meier (1982), Krstić
+and McCool, and Hartman and Mycielski, and Kołodziejczyk's of 1996, 2005 and 2016 were not opened; they are cited after abstracts, reviews
+or papers that quote them. We claim no approval by anybody cited here.
 
 ## Scope
 
-The theorem does not say in which dimension the polyhedra live. Theorem 3 follows from theorem 1: two polyhedra take turns, so the
-sequence in the proof has two homotopy types and not infinitely many. Problem 4 of the paper of 2018, on arbitrarily long chains of
-dominations that cannot be reversed, is not answered here.
+That two is the smallest possible dimension is quoted and not proved here. The theorems do not say what the fundamental
+groups of the polyhedra are.
+The sequence in the proof of theorem 4 has two homotopy types and not infinitely many. Problem 4 of the paper of 2018, on arbitrarily long
+chains of dominations that cannot be reversed, is not answered here.
 
 ## How it was made
 

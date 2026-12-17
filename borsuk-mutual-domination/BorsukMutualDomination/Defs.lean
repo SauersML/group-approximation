@@ -55,6 +55,10 @@ structure FinitePolyhedron where
 /-- The space of a finite polyhedron: the union of its simplices. -/
 abbrev FinitePolyhedron.Space (P : FinitePolyhedron) : Type := P.complex.space
 
+/-- The dimension of `P` is at most `d`: every simplex has at most `d + 1` vertices. -/
+def FinitePolyhedron.DimensionAtMost (P : FinitePolyhedron) (d : ℕ) : Prop :=
+  ∀ s ∈ P.complex.faces, s.card ≤ d + 1
+
 -- END SHARED BLOCK
 
 end BorsukMutualDomination

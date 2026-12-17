@@ -6,27 +6,25 @@ module
 
 public import Mathlib
 public import BorsukMutualDomination.Construction.Complex
-public import BorsukMutualDomination.Construction.ConvexUnion
+public import BorsukMutualDomination.Construction.StraightLines
 
 /-!
-# The complex of a finite presentation is a finite simplicial complex up to homotopy
+# The complex of a finite presentation in a normed space
 
-`exists_finComplex_homotopyEquiv`: for finitely many letters and words, `PC rel` is homotopy
-equivalent to a finite simplicial complex.
-
-The complex is embedded in the normed space `(S → ℝ²) × (R → ℝ × ℝ²)`.
+For finitely many letters and words the complex `PC rel` is embedded in the normed space
+`(S → ℝ²) × (R → ℝ × ℝ²)`, inside a union of finitely many convex sets that can be pushed onto it.
+The files in `DimensionTwo` make a finite simplicial complex out of this.
 
 * The loop of the letter `s` goes once around a triangle in the plane of `s` (`triLoop`).
 * A point `v` of the square `[-1, 1]²` of the relator `r` is written `v = m p` with
   `m = max ‖v‖ (1/2)`.  Let `s = 2 m - 1`, and let `x` be the point of the boundary word at `p`.
   Then `v` goes to `join r s x p`, which is `s x` in the first factor and `(1 - s) (1, p)` at the
   place `r` in the second.  So the inner half of the square is a flat disc, and the outer half joins
-  its boundary to the boundary word.
-
-The image lies in a union of finitely many compact convex sets: the edges of the triangles, the flat
-discs, and for each piece of the boundary on which the word is affine the join of that piece with
-the edge that the word runs along.  In such a join the point `x` is free.  The map `retr` pushes the
-union onto the image, along straight lines.
+  its boundary to the boundary word.  This is the embedding `emb rel`.
+* The convex sets are the edges of the triangles (`edge`), parts of the flat discs (`plate`), and
+  for each piece of the boundary of a square on which the word runs along one edge the join of that
+  piece with this edge.  In such a join the point `x` is free.  The map `retr rel` pushes the union
+  onto the image of the complex, along straight lines.
 -/
 
 @[expose] public section
@@ -41,132 +39,6 @@ open scoped unitInterval
 noncomputable section
 
 namespace Triangulate
-
-/-! ## Piecewise affine paths -/
-
-section PiecewiseAffine
-
-variable {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E] {x y z : E}
-
-/-- Finitely many closed intervals cover the unit interval, and the path is affine on each. -/
-def PiecewiseAffine (γ : Path x y) : Prop :=
-  ∃ 𝒞 : Set (Set ℝ), 𝒞.Finite ∧ (∀ C ∈ 𝒞, IsClosed C ∧ C.OrdConnected) ∧
-    (∀ t : I, ∃ C ∈ 𝒞, (t : ℝ) ∈ C) ∧
-    ∀ C ∈ 𝒞, ∃ a b : E, ∀ t : I, (t : ℝ) ∈ C → γ t = (t : ℝ) • a + b
-
-theorem piecewiseAffine_refl (x : E) : PiecewiseAffine (Path.refl x) := by
-  refine ⟨{Set.univ}, Set.finite_singleton _, ?_, fun t ↦ ⟨_, rfl, Set.mem_univ _⟩, ?_⟩
-  · rintro C rfl
-    exact ⟨isClosed_univ, Set.ordConnected_univ⟩
-  · rintro C rfl
-    refine ⟨0, x, fun t _ ↦ ?_⟩
-    have h : (t : ℝ) • (0 : E) + x = x := by rw [smul_zero, zero_add]
-    exact h.symm
-
-theorem PiecewiseAffine.symm {γ : Path x y} (h : PiecewiseAffine γ) : PiecewiseAffine γ.symm := by
-  obtain ⟨𝒞, hfin, hC, hcov, haff⟩ := h
-  have hcont : Continuous fun t : ℝ ↦ 1 - t := by fun_prop
-  have hanti : Antitone fun t : ℝ ↦ 1 - t := fun _ _ h ↦ sub_le_sub_left h 1
-  refine ⟨(fun C ↦ (fun t : ℝ ↦ 1 - t) ⁻¹' C) '' 𝒞, hfin.image _, ?_, fun t ↦ ?_, ?_⟩
-  · rintro _ ⟨C, hCm, rfl⟩
-    exact ⟨(hC C hCm).1.preimage hcont, (hC C hCm).2.preimage_anti hanti⟩
-  · obtain ⟨C, hCm, ht⟩ := hcov (σ t)
-    exact ⟨_, ⟨C, hCm, rfl⟩, ht⟩
-  · rintro _ ⟨C, hCm, rfl⟩
-    obtain ⟨a, b, hab⟩ := haff C hCm
-    refine ⟨-a, a + b, fun t ht ↦ ?_⟩
-    have h1 : γ (σ t) = (1 - (t : ℝ)) • a + b := hab (σ t) ht
-    change γ (σ t) = (t : ℝ) • (-a) + (a + b)
-    rw [h1]
-    module
-
-theorem PiecewiseAffine.trans {γ : Path x y} {γ' : Path y z} (h : PiecewiseAffine γ)
-    (h' : PiecewiseAffine γ') : PiecewiseAffine (γ.trans γ') := by
-  obtain ⟨𝒞, hfin, hC, hcov, haff⟩ := h
-  obtain ⟨𝒞', hfin', hC', hcov', haff'⟩ := h'
-  have hcont : Continuous fun t : ℝ ↦ 2 * t := by fun_prop
-  have hcont' : Continuous fun t : ℝ ↦ 2 * t - 1 := by fun_prop
-  have hmono : Monotone fun t : ℝ ↦ 2 * t := fun s t h ↦
-    (by linarith : 2 * s ≤ 2 * t)
-  have hmono' : Monotone fun t : ℝ ↦ 2 * t - 1 := fun s t h ↦
-    (by linarith : 2 * s - 1 ≤ 2 * t - 1)
-  -- the two halves of the path
-  have hlow : ∀ t : I, (t : ℝ) ≤ 1 / 2 → ∃ s : I, (s : ℝ) = 2 * t ∧ (γ.trans γ') t = γ s := by
-    intro t ht
-    have hs : 2 * (t : ℝ) ∈ Set.Icc (0 : ℝ) 1 := ⟨by linarith [t.2.1], by linarith⟩
-    refine ⟨⟨_, hs⟩, rfl, ?_⟩
-    rw [← Path.extend_extends' (γ.trans γ') t, Path.extend_trans_of_le_half _ _ ht,
-      Path.extend_apply γ hs]
-  have hhigh : ∀ t : I, 1 / 2 ≤ (t : ℝ) →
-      ∃ s : I, (s : ℝ) = 2 * t - 1 ∧ (γ.trans γ') t = γ' s := by
-    intro t ht
-    have hs : 2 * (t : ℝ) - 1 ∈ Set.Icc (0 : ℝ) 1 := ⟨by linarith, by linarith [t.2.2]⟩
-    refine ⟨⟨_, hs⟩, rfl, ?_⟩
-    rw [← Path.extend_extends' (γ.trans γ') t, Path.extend_trans_of_half_le _ _ ht,
-      Path.extend_apply γ' hs]
-  refine ⟨(fun C ↦ Set.Iic (1 / 2) ∩ (fun t : ℝ ↦ 2 * t) ⁻¹' C) '' 𝒞 ∪
-    (fun C ↦ Set.Ici (1 / 2) ∩ (fun t : ℝ ↦ 2 * t - 1) ⁻¹' C) '' 𝒞',
-    (hfin.image _).union (hfin'.image _), ?_, fun t ↦ ?_, ?_⟩
-  · rintro _ (⟨C, hCm, rfl⟩ | ⟨C, hCm, rfl⟩)
-    · exact ⟨isClosed_Iic.inter ((hC C hCm).1.preimage hcont),
-        Set.ordConnected_Iic.inter ((hC C hCm).2.preimage_mono hmono)⟩
-    · exact ⟨isClosed_Ici.inter ((hC' C hCm).1.preimage hcont'),
-        Set.ordConnected_Ici.inter ((hC' C hCm).2.preimage_mono hmono')⟩
-  · rcases le_total (t : ℝ) (1 / 2) with ht | ht
-    · obtain ⟨s, hs, -⟩ := hlow t ht
-      obtain ⟨C, hCm, hsC⟩ := hcov s
-      rw [hs] at hsC
-      exact ⟨_, Or.inl ⟨C, hCm, rfl⟩, ht, hsC⟩
-    · obtain ⟨s, hs, -⟩ := hhigh t ht
-      obtain ⟨C, hCm, hsC⟩ := hcov' s
-      rw [hs] at hsC
-      exact ⟨_, Or.inr ⟨C, hCm, rfl⟩, ht, hsC⟩
-  · rintro _ (⟨C, hCm, rfl⟩ | ⟨C, hCm, rfl⟩)
-    · obtain ⟨a, b, hab⟩ := haff C hCm
-      refine ⟨(2 : ℝ) • a, b, fun t ht ↦ ?_⟩
-      obtain ⟨s, hs, hts⟩ := hlow t ht.1
-      have hsC : (s : ℝ) ∈ C := by
-        rw [hs]
-        exact ht.2
-      rw [hts, hab s hsC, hs]
-      module
-    · obtain ⟨a, b, hab⟩ := haff' C hCm
-      refine ⟨(2 : ℝ) • a, b - a, fun t ht ↦ ?_⟩
-      obtain ⟨s, hs, hts⟩ := hhigh t ht.1
-      have hsC : (s : ℝ) ∈ C := by
-        rw [hs]
-        exact ht.2
-      rw [hts, hab s hsC, hs]
-      module
-
-theorem piecewiseAffine_wordPath {S : Type*} {g : S → Path x x} (hg : ∀ s, PiecewiseAffine (g s))
-    (w : List (S × Bool)) : PiecewiseAffine (wordPath g w) := by
-  induction w with
-  | nil => exact piecewiseAffine_refl x
-  | cons a w ih =>
-    obtain ⟨s, _ | _⟩ := a
-    · exact (hg s).symm.trans ih
-    · exact (hg s).trans ih
-
-/-- The part of a path over a closed interval on which it is affine is compact and convex. -/
-theorem piece_compact_convex {γ : Path x y} {C : Set ℝ} (hC : IsClosed C ∧ C.OrdConnected)
-    {a b : E} (h : ∀ t : I, (t : ℝ) ∈ C → γ t = (t : ℝ) • a + b) :
-    IsCompact (γ '' {t : I | (t : ℝ) ∈ C}) ∧ Convex ℝ (γ '' {t : I | (t : ℝ) ∈ C}) := by
-  constructor
-  · exact (hC.1.preimage continuous_subtypeVal).isCompact.image γ.continuous
-  · rintro _ ⟨s, hs, rfl⟩ _ ⟨t, ht, rfl⟩ α β hα hβ hαβ
-    obtain rfl : β = 1 - α := by linarith
-    have hI : α • (s : ℝ) + (1 - α) • (t : ℝ) ∈ Set.Icc (0 : ℝ) 1 :=
-      convex_Icc (0 : ℝ) 1 s.2 t.2 hα hβ hαβ
-    have hC' : α • (s : ℝ) + (1 - α) • (t : ℝ) ∈ C :=
-      convex_iff_ordConnected.mpr hC.2 hs ht hα hβ hαβ
-    refine ⟨⟨_, hI⟩, hC', ?_⟩
-    rw [h ⟨_, hI⟩ hC', h s hs, h t ht]
-    change (α * (s : ℝ) + (1 - α) * (t : ℝ)) • a + b =
-      α • ((s : ℝ) • a + b) + (1 - α) • ((t : ℝ) • a + b)
-    module
-
-end PiecewiseAffine
 
 /-! ## A triangle for each letter -/
 
@@ -263,50 +135,6 @@ def triLoop (s : S) : Path (0 : S → ℝ × ℝ) 0 where
     exact Pi.single_zero s
 
 theorem triLoop_apply (s : S) (t : I) : triLoop s t = Pi.single s (planeX t, planeY t) := rfl
-
-theorem single_affine (s : S) {t : ℝ} {p a b : ℝ × ℝ} (h : p = t • a + b) :
-    (Pi.single s p : S → ℝ × ℝ) =
-      t • (Pi.single s a : S → ℝ × ℝ) + (Pi.single s b : S → ℝ × ℝ) := by
-  have h1 : (Pi.single s (t • a + b) : S → ℝ × ℝ) =
-      (Pi.single s (t • a) : S → ℝ × ℝ) + (Pi.single s b : S → ℝ × ℝ) :=
-    map_add (LinearMap.single ℝ (fun _ : S ↦ ℝ × ℝ) s) (t • a) b
-  have h2 : (Pi.single s (t • a) : S → ℝ × ℝ) = t • (Pi.single s a : S → ℝ × ℝ) :=
-    map_smul (LinearMap.single ℝ (fun _ : S ↦ ℝ × ℝ) s) t a
-  rw [h, h1, h2]
-
-theorem piecewiseAffine_triLoop (s : S) : PiecewiseAffine (triLoop s) := by
-  refine ⟨{Set.Iic (1 / 2), Set.Icc (1 / 2) (3 / 4), Set.Ici (3 / 4)}, Set.toFinite _, ?_,
-    fun t ↦ ?_, ?_⟩
-  · rintro C (rfl | rfl | rfl)
-    · exact ⟨isClosed_Iic, Set.ordConnected_Iic⟩
-    · exact ⟨isClosed_Icc, Set.ordConnected_Icc⟩
-    · exact ⟨isClosed_Ici, Set.ordConnected_Ici⟩
-  · rcases le_total (t : ℝ) (1 / 2) with h | h
-    · exact ⟨_, Or.inl rfl, h⟩
-    · rcases le_total (t : ℝ) (3 / 4) with h' | h'
-      · exact ⟨_, Or.inr (Or.inl rfl), h, h'⟩
-      · exact ⟨_, Or.inr (Or.inr rfl), h'⟩
-  · rintro C (rfl | rfl | rfl)
-    · refine ⟨(Pi.single s ((1, 0) : ℝ × ℝ) : S → ℝ × ℝ),
-        (Pi.single s ((0, 0) : ℝ × ℝ) : S → ℝ × ℝ), fun t ht ↦
-        (triLoop_apply s t).trans (single_affine s ?_)⟩
-      have h : (t : ℝ) ≤ 1 / 2 := ht
-      rw [planeX_low h, planeY_low h]
-      exact Prod.ext (by change (t : ℝ) = t * 1 + 0; ring) (by change (0 : ℝ) = t * 0 + 0; ring)
-    · refine ⟨(Pi.single s ((-1, 2) : ℝ × ℝ) : S → ℝ × ℝ),
-        (Pi.single s ((1, -1) : ℝ × ℝ) : S → ℝ × ℝ), fun t ht ↦
-        (triLoop_apply s t).trans (single_affine s ?_)⟩
-      have h : 1 / 2 ≤ (t : ℝ) ∧ (t : ℝ) ≤ 3 / 4 := ht
-      rw [planeX_high h.1, planeY_mid h.1 h.2]
-      exact Prod.ext (by change 1 - (t : ℝ) = t * (-1) + 1; ring)
-        (by change 2 * (t : ℝ) - 1 = t * 2 + (-1); ring)
-    · refine ⟨(Pi.single s ((-1, -2) : ℝ × ℝ) : S → ℝ × ℝ),
-        (Pi.single s ((1, 2) : ℝ × ℝ) : S → ℝ × ℝ), fun t ht ↦
-        (triLoop_apply s t).trans (single_affine s ?_)⟩
-      have h : 3 / 4 ≤ (t : ℝ) := ht
-      rw [planeX_high (by linarith), planeY_high h t.2.2]
-      exact Prod.ext (by change 1 - (t : ℝ) = t * (-1) + 1; ring)
-        (by change 2 - 2 * (t : ℝ) = t * (-2) + 2; ring)
 
 /-- The wedge of circles as a union of triangles. -/
 def wedgeEmb : C(Wedge S, S → ℝ × ℝ) := Wedge.out triLoop
@@ -880,114 +708,6 @@ theorem isCompact_convexJoin {T : Type*} [AddCommGroup T] [Module ℝ T] [Topolo
 
 variable {S R : Type}
 
-section Sides
-
-variable [DecidableEq S] (rel : R → List (S × Bool))
-
-/-- A piece `q.1` of the boundary of the square of `r`, and a convex part `q.2` of the wedge that
-contains the boundary word along this piece. -/
-structure IsSide (r : R) (q : Set (ℝ × ℝ) × Set (S → ℝ × ℝ)) : Prop where
-  compact₁ : IsCompact q.1
-  convex₁ : Convex ℝ q.1
-  compact₂ : IsCompact q.2
-  convex₂ : Convex ℝ q.2
-  norm_eq : ∀ p ∈ q.1, ‖p‖ = 1
-  bdry_mem : ∀ p ∈ q.1, bdry rel r p ∈ q.2
-  subset : q.2 ⊆ Set.range (wedgeEmb (S := S))
-
-/-- A piece of the boundary along which the boundary word is zero. -/
-theorem isSide_zero {r : R} {D : Set (ℝ × ℝ)} (h1 : IsCompact D) (h2 : Convex ℝ D)
-    (h3 : ∀ p ∈ D, ‖p‖ = 1) (h4 : ∀ p ∈ D, bdry rel r p = 0) : IsSide rel r (D, {0}) where
-  compact₁ := h1
-  convex₁ := h2
-  compact₂ := isCompact_singleton
-  convex₂ := convex_singleton _
-  norm_eq := h3
-  bdry_mem := h4
-  subset := by
-    rintro _ rfl
-    exact ⟨Wedge.pt S, wedgeEmb_pt⟩
-
-/-- The part over `C` of the side that carries the boundary word. -/
-def side (r : R) (C : Set ℝ) : Set (ℝ × ℝ) × Set (S → ℝ × ℝ) :=
-  (({-1} : Set ℝ) ×ˢ (Set.Icc (-1 : ℝ) 1 ∩ (fun b : ℝ ↦ (b + 1) / 2) ⁻¹' C),
-    wordLoop rel r '' {t : I | (t : ℝ) ∈ C})
-
-theorem isSide_side {r : R} {C : Set ℝ} (hC : IsClosed C ∧ C.OrdConnected) {a b : S → ℝ × ℝ}
-    (hab : ∀ t : I, (t : ℝ) ∈ C → wordLoop rel r t = (t : ℝ) • a + b) :
-    IsSide rel r (side rel r C) := by
-  obtain ⟨hcomp, hconv⟩ := piece_compact_convex hC hab
-  have hcont : Continuous fun b : ℝ ↦ (b + 1) / 2 := by fun_prop
-  have hmono : Monotone fun b : ℝ ↦ (b + 1) / 2 := fun a b h ↦
-    (by linarith : (a + 1) / 2 ≤ (b + 1) / 2)
-  refine ⟨isCompact_singleton.prod (isCompact_Icc.inter_right (hC.1.preimage hcont)),
-    (convex_singleton _).prod (convex_iff_ordConnected.mpr
-      (Set.ordConnected_Icc.inter (hC.2.preimage_mono hmono))), hcomp, hconv, ?_, ?_, ?_⟩
-  · rintro p ⟨ha, hb, -⟩
-    have ha' : p.1 = -1 := ha
-    have h1 : |p.1| = 1 := by rw [ha', abs_neg, abs_one]
-    exact norm_eq_one_of_fst (norm_le_one h1.le (abs_le.mpr hb)) h1
-  · rintro p ⟨ha, hb, hbC⟩
-    have ha' : p.1 = -1 := ha
-    have hb' : -1 ≤ p.2 ∧ p.2 ≤ 1 := hb
-    refine ⟨clamp ((p.2 + 1) / 2), ?_, (bdry_left rel r ha').symm⟩
-    change (clamp ((p.2 + 1) / 2) : ℝ) ∈ C
-    rw [clamp_val (by linarith [hb'.1]) (by linarith [hb'.2])]
-    exact hbC
-  · rintro _ ⟨t, -, rfl⟩
-    exact ⟨wordPath Wedge.loop (rel r) t, wedgeEmb_wordPath (rel r) t⟩
-
-/-- Finitely many such pieces cover the boundary of the square. -/
-theorem exists_sides (r : R) : ∃ 𝒮 : Set (Set (ℝ × ℝ) × Set (S → ℝ × ℝ)), 𝒮.Finite ∧
-    (∀ q ∈ 𝒮, IsSide rel r q) ∧ ∀ p, ‖p‖ = 1 → ∃ q ∈ 𝒮, p ∈ q.1 := by
-  obtain ⟨𝒞, hfin, hC, hcov, haff⟩ := piecewiseAffine_wordPath piecewiseAffine_triLoop (rel r)
-  have hJ : IsCompact (Set.Icc (-1 : ℝ) 1) := isCompact_Icc
-  have hJ' : Convex ℝ (Set.Icc (-1 : ℝ) 1) := convex_Icc _ _
-  refine ⟨{(({1} : Set ℝ) ×ˢ Set.Icc (-1 : ℝ) 1, {0}),
-    (Set.Icc (-1 : ℝ) 1 ×ˢ ({-1} : Set ℝ), {0}),
-    (Set.Icc (-1 : ℝ) 1 ×ˢ ({1} : Set ℝ), {0})} ∪ side rel r '' 𝒞,
-    (Set.toFinite _).union (hfin.image _), ?_, ?_⟩
-  · rintro _ ((rfl | rfl | rfl) | ⟨C, hCm, rfl⟩)
-    · refine isSide_zero rel (isCompact_singleton.prod hJ) ((convex_singleton _).prod hJ') ?_ ?_
-      · rintro p ⟨ha, hb⟩
-        have ha' : p.1 = 1 := ha
-        have h1 : |p.1| = 1 := by rw [ha', abs_one]
-        exact norm_eq_one_of_fst (norm_le_one h1.le (abs_le.mpr hb)) h1
-      · rintro p ⟨ha, -⟩
-        exact bdry_right rel r (v := p) ha
-    · refine isSide_zero rel (hJ.prod isCompact_singleton) (hJ'.prod (convex_singleton _)) ?_ ?_
-      · rintro p ⟨ha, hb⟩
-        have hb' : p.2 = -1 := hb
-        have h1 : |p.2| = 1 := by rw [hb', abs_neg, abs_one]
-        exact norm_eq_one_of_snd (norm_le_one (abs_le.mpr ha) h1.le) h1
-      · rintro p ⟨-, hb⟩
-        exact bdry_bottom rel r (v := p) hb
-    · refine isSide_zero rel (hJ.prod isCompact_singleton) (hJ'.prod (convex_singleton _)) ?_ ?_
-      · rintro p ⟨ha, hb⟩
-        have hb' : p.2 = 1 := hb
-        have h1 : |p.2| = 1 := by rw [hb', abs_one]
-        exact norm_eq_one_of_snd (norm_le_one (abs_le.mpr ha) h1.le) h1
-      · rintro p ⟨-, hb⟩
-        exact bdry_top rel r (v := p) hb
-    · obtain ⟨a, b, hab⟩ := haff C hCm
-      exact isSide_side rel (hC C hCm) hab
-  · intro p hp
-    have ha : -1 ≤ p.1 ∧ p.1 ≤ 1 := abs_le.mp (abs_fst_le hp.le)
-    have hb : -1 ≤ p.2 ∧ p.2 ≤ 1 := abs_le.mp (abs_snd_le hp.le)
-    have hmax : max |p.1| |p.2| = 1 := (Prod.norm_def p).symm.trans hp
-    rcases max_choice |p.1| |p.2| with h | h
-    · rw [h] at hmax
-      rcases eq_or_eq_neg_of_abs_eq hmax with h1 | h1
-      · exact ⟨_, Or.inl (Or.inl rfl), h1, hb⟩
-      · obtain ⟨C, hCm, htC⟩ := hcov ⟨(p.2 + 1) / 2, by linarith [hb.1], by linarith [hb.2]⟩
-        exact ⟨_, Or.inr ⟨C, hCm, rfl⟩, h1, hb, htC⟩
-    · rw [h] at hmax
-      rcases eq_or_eq_neg_of_abs_eq hmax with h1 | h1
-      · exact ⟨_, Or.inl (Or.inr (Or.inr rfl)), ha, h1⟩
-      · exact ⟨_, Or.inl (Or.inr (Or.inl rfl)), ha, h1⟩
-
-end Sides
-
 section Plates
 
 variable [DecidableEq R]
@@ -1032,185 +752,6 @@ end Plates
 end Cells
 
 end Triangulate
-
-/-! ## The result -/
-
-open Triangulate in
-/-- **The complex of a finite presentation is homotopy equivalent to a finite simplicial
-complex.** -/
-theorem exists_finComplex_homotopyEquiv {S R : Type} [Fintype S] [Fintype R]
-    (rel : R → List (S × Bool)) :
-    ∃ (V : Type) (_ : Fintype V) (L : FinComplex V), Nonempty (PC rel ≃ₕ L.space) := by
-  classical
-  choose 𝒞 hfin hC hcov haff using fun s : S ↦ piecewiseAffine_triLoop s
-  choose 𝒮 hSfin hS hScov using fun r : R ↦ exists_sides rel r
-  -- the convex sets: the base point, the edges of the triangles, the flat discs, the joins
-  let edges : Set (Set (Ambient S R)) :=
-    ⋃ s, (fun C ↦ edge R (triLoop s '' {t : I | (t : ℝ) ∈ C})) '' 𝒞 s
-  let discs : Set (Set (Ambient S R)) := Set.range fun r : R ↦ plate S r (Metric.closedBall 0 1)
-  let joins : Set (Set (Ambient S R)) :=
-    ⋃ r, (fun q ↦ convexJoin ℝ (edge R q.2) (plate S r q.1)) '' 𝒮 r
-  let 𝒬 : Set (Set (Ambient S R)) := {q | q = {0} ∨ q ∈ edges ∨ q ∈ discs ∨ q ∈ joins}
-  have hQfin : 𝒬.Finite := (Set.finite_singleton ({0} : Set (Ambient S R))).union
-    ((Set.finite_iUnion fun s ↦ (hfin s).image _).union
-      ((Set.finite_range _).union (Set.finite_iUnion fun r ↦ (hSfin r).image _)))
-  have hzero : ({0} : Set (Ambient S R)) ∈ 𝒬 := Or.inl rfl
-  have hedge : ∀ s, ∀ C ∈ 𝒞 s, edge R (triLoop s '' {t : I | (t : ℝ) ∈ C}) ∈ 𝒬 :=
-    fun s C hCm ↦ Or.inr (Or.inl (Set.mem_iUnion.mpr ⟨s, C, hCm, rfl⟩))
-  have hdisc : ∀ r : R, plate S r (Metric.closedBall 0 1) ∈ 𝒬 :=
-    fun r ↦ Or.inr (Or.inr (Or.inl ⟨r, rfl⟩))
-  have hjoins : ∀ r, ∀ q ∈ 𝒮 r, convexJoin ℝ (edge R q.2) (plate S r q.1) ∈ 𝒬 :=
-    fun r q hqm ↦ Or.inr (Or.inr (Or.inr (Set.mem_iUnion.mpr ⟨r, q, hqm, rfl⟩)))
-  have hcases : ∀ {m : Set (Ambient S R) → Prop}, m {0} →
-      (∀ s, ∀ C ∈ 𝒞 s, m (edge R (triLoop s '' {t : I | (t : ℝ) ∈ C}))) →
-      (∀ r : R, m (plate S r (Metric.closedBall 0 1))) →
-      (∀ r, ∀ q ∈ 𝒮 r, m (convexJoin ℝ (edge R q.2) (plate S r q.1))) → ∀ q ∈ 𝒬, m q := by
-    intro m h1 h2 h3 h4 q hq
-    rcases hq with hq | hq | hq | hq
-    · rw [hq]
-      exact h1
-    · obtain ⟨s, C, hCm, hq'⟩ := Set.mem_iUnion.mp hq
-      rw [← hq']
-      exact h2 s C hCm
-    · obtain ⟨r, hq'⟩ := hq
-      rw [← hq']
-      exact h3 r
-    · obtain ⟨r, q', hqm, hq'⟩ := Set.mem_iUnion.mp hq
-      rw [← hq']
-      exact h4 r q' hqm
-  have hQ : ∀ q ∈ 𝒬, IsCompact q ∧ Convex ℝ q := by
-    refine hcases ⟨isCompact_singleton, convex_singleton _⟩ (fun s C hCm ↦ ?_) (fun r ↦ ?_)
-      fun r q hqm ↦ ?_
-    · obtain ⟨a, b, hab⟩ := haff s C hCm
-      obtain ⟨h1, h2⟩ := piece_compact_convex (hC s C hCm) hab
-      exact ⟨h1.prod isCompact_singleton, h2.prod (convex_singleton _)⟩
-    · exact ⟨isCompact_plate r (isCompact_closedBall 0 1), convex_plate r (convex_closedBall 0 1)⟩
-    · have hq := hS r q hqm
-      exact ⟨isCompact_convexJoin (hq.compact₂.prod isCompact_singleton)
-        (isCompact_plate r hq.compact₁),
-        (hq.convex₂.prod (convex_singleton _)).convexJoin (convex_plate r hq.convex₁)⟩
-  -- the image of the complex lies in the union
-  have hwedge : ∀ w : Wedge S, ∃ q ∈ 𝒬, ((wedgeEmb w, 0) : Ambient S R) ∈ q := by
-    intro w
-    rcases wedge_cases w with rfl | ⟨s, t, rfl, -, -⟩
-    · exact ⟨{0}, hzero, rfl⟩
-    · obtain ⟨C, hCm, htC⟩ := hcov s t
-      exact ⟨_, hedge s C hCm, ⟨t, htC, rfl⟩, rfl⟩
-  have hjoin : ∀ (r : R) (s : ℝ) (p : ℝ × ℝ), 0 ≤ s → s ≤ 1 → Good s p →
-      ∃ q ∈ 𝒬, join r s (bdry rel r p) p ∈ q := by
-    intro r s p h0 h1 hg
-    rcases hg with ⟨hs, hp⟩ | hp
-    · refine ⟨_, hdisc r, ?_⟩
-      rw [hs, join_zero]
-      exact ⟨rfl, (1, p), ⟨rfl, mem_closedBall_zero_iff.mpr hp⟩, rfl⟩
-    · obtain ⟨q, hqm, hpq⟩ := hScov r p hp
-      exact ⟨_, hjoins r q hqm, mem_convexJoin_plate.mpr
-        ⟨s, _, p, h0, h1, (hS r q hqm).bdry_mem p hpq, hpq, rfl⟩⟩
-  have hemb : ∀ P, ∃ q ∈ 𝒬, emb rel P ∈ q := by
-    intro P
-    rcases pc_cases rel P with ⟨w, rfl⟩ | ⟨r, u, t, rfl, hv⟩
-    · rw [emb_skel]
-      exact hwedge w
-    · have h1 := half_le_rad (sq u t)
-      have h2 := rad_le_one hv.le
-      rw [emb_disc, discPt]
-      exact hjoin r (2 * rad (sq u t) - 1) ((rad (sq u t))⁻¹ • sq u t) (by linarith) (by linarith)
-        (good_rad (sq u t))
-  -- a point of a convex set and its image under the retraction lie in one convex set
-  have hrange : ∀ x ∈ Set.range (wedgeEmb (S := S)),
-      ((x, 0) : Ambient S R) ∈ Set.range (emb rel) := by
-    rintro _ ⟨w, rfl⟩
-    exact ⟨PC.skel rel w, emb_skel rel w⟩
-  have hretr : ∀ q ∈ 𝒬, ∀ z ∈ q, retr rel z ∈ q ∧ retr rel z ∈ Set.range (emb rel) := by
-    refine hcases (fun z hz ↦ ?_) (fun s C hCm z hz ↦ ?_) (fun r z hz ↦ ?_) fun r q hqm z hz ↦ ?_
-    · have hz' : z = (0, 0) := hz
-      rw [hz', retr_wedge]
-      exact ⟨rfl, hrange 0 ⟨Wedge.pt S, wedgeEmb_pt⟩⟩
-    · obtain ⟨x, k⟩ := z
-      obtain ⟨⟨t, ht, hx⟩, hk⟩ := hz
-      have hk' : k = 0 := hk
-      have hx' : triLoop s t = x := hx
-      rw [hk', ← hx', retr_wedge]
-      exact ⟨⟨⟨t, ht, rfl⟩, rfl⟩, hrange _ ⟨Wedge.loop s t, wedgeEmb_loop s t⟩⟩
-    · obtain ⟨x, k⟩ := z
-      obtain ⟨hx, ⟨a, p⟩, ⟨ha, hp⟩, hk⟩ := hz
-      have hx' : x = 0 := hx
-      have ha' : a = 1 := ha
-      have hk' : (Pi.single r (a, p) : R → ℝ × (ℝ × ℝ)) = k := hk
-      have hp' : ‖p‖ ≤ 1 := mem_closedBall_zero_iff.mp hp
-      have h1 : retr rel (join r 0 (bdry rel r p) p) = join r 0 (bdry rel r p) p := by
-        rw [retr_join_low rel r (s := 0) (by norm_num), mul_zero]
-      rw [hx', ← hk', ha', ← join_zero r (bdry rel r p) p, h1]
-      refine ⟨?_, join_mem_range rel r le_rfl zero_le_one (Or.inl ⟨rfl, hp'⟩)⟩
-      rw [join_zero]
-      exact ⟨rfl, (1, p), ⟨rfl, hp⟩, rfl⟩
-    · have hq := hS r q hqm
-      obtain ⟨s, x, p, h0, -, hx, hp, hz'⟩ := mem_convexJoin_plate.mp hz
-      have hb := hq.bdry_mem p hp
-      rw [hz']
-      rcases le_total s (1 / 2) with hs | hs
-      · rw [retr_join_low rel r hs]
-        exact ⟨mem_convexJoin_plate.mpr ⟨2 * s, _, p, by linarith, by linarith, hb, hp, rfl⟩,
-          join_mem_range rel r (by linarith) (by linarith) (Or.inr (hq.norm_eq p hp))⟩
-      · obtain ⟨τ, hτ⟩ := retr_join_high rel r hs x p
-        have hy := segment_mem_of_convex hq.convex₂ hx hb τ
-        rw [hτ]
-        exact ⟨mem_convexJoin_plate.mpr ⟨1, _, p, zero_le_one, le_rfl, hy, hp,
-          (join_one r _ p).symm⟩, hrange _ (hq.subset hy)⟩
-  -- from a point of the image the line stays in the image
-  have hstay : ∀ (P : PC rel) (τ : I),
-      (1 - (τ : ℝ)) • emb rel P + (τ : ℝ) • retr rel (emb rel P) ∈ Set.range (emb rel) := by
-    intro P τ
-    have hτ0 : 0 ≤ (τ : ℝ) := τ.2.1
-    have hτ1 : 0 ≤ 1 - (τ : ℝ) := sub_nonneg.mpr τ.2.2
-    rcases pc_cases rel P with ⟨w, rfl⟩ | ⟨r, u, t, rfl, hv⟩
-    · rw [emb_skel, retr_wedge, ← add_smul, sub_add_cancel, one_smul]
-      exact ⟨PC.skel rel w, rfl⟩
-    · have h1 := half_le_rad (sq u t)
-      have h2 := rad_le_one hv.le
-      have hg := good_rad (sq u t)
-      have hs0 : 0 ≤ 2 * rad (sq u t) - 1 := by linarith
-      have hs1 : 2 * rad (sq u t) - 1 ≤ 1 := by linarith
-      rw [emb_disc, discPt]
-      generalize (rad (sq u t))⁻¹ • sq u t = p at hg ⊢
-      generalize 2 * rad (sq u t) - 1 = s at hg hs0 hs1 ⊢
-      rcases le_total s (1 / 2) with hs | hs
-      · rw [retr_join_low rel r hs, join_segment]
-        have h3 : (1 - (τ : ℝ)) * s + τ * (2 * s) = (1 + τ) * s := by ring
-        rw [h3]
-        refine join_mem_range rel r (mul_nonneg (by linarith) hs0) ?_ ?_
-        · calc (1 + (τ : ℝ)) * s ≤ 2 * (1 / 2) :=
-                mul_le_mul (by linarith) hs hs0 (by norm_num)
-            _ = 1 := by norm_num
-        · rcases hg with ⟨h4, hp⟩ | hp
-          · exact Or.inl ⟨by rw [h4, mul_zero], hp⟩
-          · exact Or.inr hp
-      · have hp : ‖p‖ = 1 := by
-          rcases hg with ⟨h4, -⟩ | hp
-          · linarith
-          · exact hp
-        obtain ⟨c, hc⟩ := retr_join_high rel r hs (bdry rel r p) p
-        have h3 : (1 - (c : ℝ)) • bdry rel r p + (c : ℝ) • bdry rel r p = bdry rel r p := by
-          rw [← add_smul, sub_add_cancel, one_smul]
-        rw [hc, h3, ← join_one r (bdry rel r p) p, join_segment]
-        refine join_mem_range rel r ?_ ?_ (Or.inr hp)
-        · exact add_nonneg (mul_nonneg hτ1 hs0) (mul_nonneg hτ0 zero_le_one)
-        · have h4 : (1 - (τ : ℝ)) * s ≤ (1 - (τ : ℝ)) * 1 := mul_le_mul_of_nonneg_left hs1 hτ1
-          linarith
-  obtain ⟨V, hV, L, ⟨e⟩⟩ := exists_finComplex_of_convex hQfin (fun q hq ↦ (hQ q hq).1.isClosed)
-    fun q hq ↦ (hQ q hq).2
-  obtain ⟨e'⟩ := nonempty_homotopyEquiv_of_retract (A := ⋃₀ 𝒬) (emb rel) (emb_injective rel)
-    (fun P ↦ hemb P) (retr rel)
-    (fun z ⟨q, hq, hz⟩ ↦ (hretr q hq z hz).2)
-    (fun z ⟨q, hq, hz⟩ τ ↦
-      ⟨q, hq, segment_mem_of_convex (hQ q hq).2 hz (hretr q hq z hz).1 τ⟩)
-    hstay
-  exact ⟨V, hV, L, ⟨e'.trans e⟩⟩
-
-/-- The same for a finite presentation; this is `Triangulable` of `Domination.lean`. -/
-theorem triangulable (P : PresData) :
-    ∃ (V : Type) (_ : Fintype V) (L : FinComplex V), Nonempty (PC P.rel ≃ₕ L.space) :=
-  exists_finComplex_homotopyEquiv P.rel
 
 end
 

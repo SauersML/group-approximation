@@ -12,12 +12,14 @@ public import BorsukMutualDomination.Domination.SwallowingGroup
 /-!
 # Two finitely presented groups that are retracts of each other and not isomorphic
 
-`exists_retracts_of_each_other`: there are finitely presented groups `G` and `H`, each a retract of
-the other, that are not isomorphic.  This file is only about
-groups; it says nothing about spaces.
+* `retracts_of_mulEquiv_prod`: if `G ≃* G × H` and both groups are not abelian, then `U(G)` and
+  `U(G) × H` are retracts of each other and not isomorphic.
+* `exists_retracts_of_each_other`: there are two finitely presented groups of this kind.
+
+This file is only about groups; it says nothing about spaces.
 
 The proof.  Let `G` be a finitely presented group with an isomorphism `G ≃* G × H`, where `G` and
-`H` are not abelian.  Put `U(G) = (G ∗ ℤ) ⋊ G`, as in the file `Group`.
+`H` are not abelian.  Put `U(G) = (G ∗ ℤ) ⋊ G`, as in `SwallowingGroup.lean`.
 
 * `U(G)` is a retract of `U(G) × H`, by the projection.  And `U(G) × H` is a retract of
   `U(G × H)`, which is isomorphic to `U(G)`.
@@ -226,6 +228,5 @@ theorem exists_retracts_of_each_other :
   have hU : Group.IsFinitelyPresented (U (SteinbergGroup (Fin 5) A)) := U.isFinitelyPresented
   exact ⟨U (SteinbergGroup (Fin 5) A), U (SteinbergGroup (Fin 5) A) × SteinbergGroup (Fin 5) A,
     inferInstance, inferInstance, hU, inferInstance, h₂, h₁, h₃⟩
-
 
 end BorsukMutualDomination.MutualRetracts

@@ -369,25 +369,4 @@ theorem isCompactANR_space {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
       exact (hb x).2
     exact hval
 
-/-- Being a compact ANR is a topological property. -/
-theorem IsCompactANR.of_homeomorph {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
-    (h : IsCompactANR X) (e : X ≃ₜ Y) : IsCompactANR Y := by
-  have := h.compact
-  have := h.metrizable
-  refine ⟨e.compactSpace, e.symm.isEmbedding.metrizableSpace, fun Z _ _ i hi ↦ ?_⟩
-  obtain ⟨W, ρ, hW, hsub, hρ⟩ := h.retract Z (i ∘ e) (hi.comp e.isClosedEmbedding)
-  refine ⟨W, (⟨e, e.continuous⟩ : C(X, Y)).comp ρ, hW, ?_, fun y hy ↦ ?_⟩
-  · rintro _ ⟨y, rfl⟩
-    have h1 : i (e (e.symm y)) ∈ W := hsub (Set.mem_range_self (e.symm y))
-    rw [e.apply_symm_apply] at h1
-    exact h1
-  · have h1 : i (e (e.symm y)) ∈ W := by
-      rw [e.apply_symm_apply]
-      exact hy
-    have h2 : ρ ⟨i (e (e.symm y)), h1⟩ = e.symm y := hρ (e.symm y) h1
-    have h3 : (⟨i (e (e.symm y)), h1⟩ : W) = ⟨i y, hy⟩ :=
-      Subtype.ext (congrArg i (e.apply_symm_apply y))
-    rw [h3] at h2
-    exact (congrArg e h2).trans (e.apply_symm_apply y)
-
 end BorsukMutualDomination

@@ -4,6 +4,7 @@
   "theorem_names": [
     "BorsukMutualDomination.exists_polyhedra_pair",
     "BorsukMutualDomination.borsukQuestion_no",
+    "BorsukMutualDomination.exists_self_domination",
     "BorsukMutualDomination.exists_moron_sequence"
   ],
   "permitted_axioms": [

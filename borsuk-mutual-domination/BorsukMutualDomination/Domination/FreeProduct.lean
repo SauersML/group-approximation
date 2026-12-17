@@ -10,7 +10,7 @@ public import BorsukMutualDomination.Domination.NormalForm
 /-!
 # Two facts on reduced words in a free product
 
-The file `Main` needs them for the group `G ∗ ℤ`.
+`RetractGroups.lean` needs them for the group `G ∗ ℤ`.
 
 * `mem_factor_of_conj`: if `f` conjugates an element `≠ 1` of a factor into the same factor, then
   `f` lies in this factor.

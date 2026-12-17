@@ -11,7 +11,7 @@ public import BorsukMutualDomination.Domination.RetractGroups
 /-!
 # The groups of the two complexes
 
-Let `G` be a group with `G ≃* G × G` and `U(G) = (G ∗ ℤ) ⋊ G`, as in `MutualRetracts.Group`.  The
+Let `G` be a group with `G ≃* G × G` and `U(G) = (G ∗ ℤ) ⋊ G`, as in `SwallowingGroup.lean`.  The
 first step of the construction takes a presentation `A` of `U(G)` to the presentation `L` of the
 product `U(G) × G`, by letters `h_i` that commute with all letters of `A`.  This file is about the
 second step, which adds the letters `h_i` once more.

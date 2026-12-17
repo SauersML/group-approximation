@@ -5,16 +5,15 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import Mathlib
-public import BorsukMutualDomination.Groups.Square
 public import BorsukMutualDomination.Construction.Basic
 public import BorsukMutualDomination.Groups.HopfFormula
-public import BorsukMutualDomination.Groups.Steinberg
 
 /-!
 # The groups for the proof, as finite lists of words
 
-The topology starts from a finitely presented group `G` with `G ≃* G × H`, where `H` is not trivial
-and `H₁(H) = H₂(H) = 0`.  This file turns such groups into words.
+The step from groups to complexes needs a finitely presented group `H` with `H₁(H) = H₂(H) = 0` as
+a list of words, next to a presentation of another group `G`.  This file turns such groups into
+words.
 
 * `ProductData`: a finite presentation `A` of `G`, letters `h_i` and words `Q_i`, `R_k` in them.
   Let `N` be the normal closure of the words `Q_i` and `R_k` in the free group `F` on the letters
@@ -23,19 +22,12 @@ and `H₁(H) = H₂(H) = 0`.  This file turns such groups into words.
 * `ProductData.H` is the presentation `⟨h_i | Q_i, R_k⟩`, and `ProductData.L` is the presentation of
   the product: all letters, all relators and one commutator for each pair of letters.
 * `ProductData.prodEquiv`: the group of `L` is the product of the groups of `A` and `H`.
-* `exists_productData`: there are such data for which the groups of `L` and `A` are isomorphic and
-  some letter `h_i` is not trivial in the group of `L`.
+* `exists_adapted_words`: every finitely presented group that is perfect and superperfect has such
+  words `Q_i` and `R_k`.  By Hopf's formula `N ∩ [F, F] ≤ [F, N]`.
+* `exists_commWord`: an element of `[F, N]` as a product of commutators, written out.
 
-The group is `G = H = St_5(R)`, the finitely presented group with `G ≃* G × G` of the file
-`BorsukMutualDomination.Groups.Square`.  It is perfect by the Steinberg relations.  By the theorem of
-Kervaire and Steinberg every perfect central extension of it is an isomorphism, and by Hopf's
-formula this says `N ∩ [F, F] ≤ [F, N]`.  All of this is proved in this package.
-
-W. Ji and J. Yang had a finitely presented group isomorphic to its own direct square before us: "A
-universal finitely presented Kazhdan group isomorphic to its direct square", preprint, 14 December
-2026, DOI 10.13140/RG.2.2.26320.14080.  Ours was found two days later, without knowledge of their
-paper, for another ring.  Such a group also answers Problem 21.47 of the Kourovka Notebook, which
-asks for a finitely presented group `G` isomorphic to `G × H` for some nontrivial `H`.
+They are used for a Steinberg group that is isomorphic to its own direct square
+(`Groups/Square.lean`).
 -/
 
 @[expose] public section
@@ -44,7 +36,7 @@ set_option autoImplicit false
 
 namespace BorsukMutualDomination.Construction
 
-open BorsukMutualDomination.Superperfect (IsSuperperfect isSuperperfect_steinberg)
+open BorsukMutualDomination.Superperfect (IsSuperperfect)
 open BorsukMutualDomination.HopfFormula (hopfMultiplierTrivial_of_isSuperperfect
   map_commutator_of_surjective)
 
@@ -336,6 +328,29 @@ theorem toProd_ofH (b : D.H.group) : D.toProd (D.ofH b) = (1, b) := by
     PresData.hom_ext fun t ↦ (congrArg D.toProd (D.ofH_letter t)).trans (D.toProd_inr t)
   exact DFunLike.congr_fun h b
 
+/-- If the group of the product is not isomorphic to the group of `A`, then some letter `h_i` is not
+trivial in it. -/
+theorem exists_letter_ne_one (h : IsEmpty (D.A.group ≃* D.L.group)) :
+    ∃ i : D.T, D.L.letter (Sum.inr i) ≠ 1 := by
+  by_contra hcon
+  have h1 : ∀ t : D.T, D.L.letter (Sum.inr t) = 1 := fun t ↦ by
+    by_contra ht
+    exact hcon ⟨t, ht⟩
+  -- otherwise the projection to the group of `A` is an isomorphism
+  let q : D.L.group →* D.A.group := (MonoidHom.fst D.A.group D.H.group).comp D.toProd
+  have h2 : q.comp D.ofA = MonoidHom.id D.A.group :=
+    MonoidHom.ext fun a ↦ congrArg Prod.fst (D.toProd_ofA a)
+  have h3 : D.ofA.comp q = MonoidHom.id D.L.group := by
+    refine PresData.hom_ext ?_
+    rintro (s | t)
+    · change D.ofA (D.toProd (D.L.letter (Sum.inl s))).1 = D.L.letter (Sum.inl s)
+      rw [D.toProd_inl]
+      exact D.ofA_letter s
+    · change D.ofA (D.toProd (D.L.letter (Sum.inr t))).1 = D.L.letter (Sum.inr t)
+      rw [D.toProd_inr, h1 t]
+      exact map_one D.ofA
+  exact h.false (MonoidHom.toMulEquiv D.ofA q h2 h3)
+
 /-- The group of `L` is the product of the groups of `A` and `H`. -/
 def prodEquiv : D.L.group ≃* D.A.group × D.H.group :=
   MonoidHom.toMulEquiv D.toProd (MonoidHom.noncommCoprod D.ofA D.ofH D.commute_ofA_ofH)
@@ -352,9 +367,6 @@ def prodEquiv : D.L.group ≃* D.A.group × D.H.group :=
       refine MonoidHom.ext fun ⟨a, b⟩ ↦ ?_
       change D.toProd (D.ofA a * D.ofH b) = (a, b)
       rw [map_mul, toProd_ofA, toProd_ofH, Prod.mk_mul_mk, mul_one, one_mul])
-
-theorem prodEquiv_inr (t : D.T) : D.prodEquiv (D.L.letter (Sum.inr t)) = (1, D.H.letter t) :=
-  D.toProd_inr t
 
 end ProductData
 
@@ -426,57 +438,5 @@ theorem exists_adapted_words {H : Type} [Group H] (hfp : Group.IsFinitelyPresent
       ⟨Subgroup.mul_mem _ (hTN k) (Subgroup.inv_mem _ (hχN (T k))), ?_⟩)
     have h₁ := Subgroup.inv_mem _ (hχc (T k))
     rwa [mul_inv_rev, inv_inv] at h₁
-
-/-- **The groups for the proof.**  There are a presentation `A` and words `Q_i`, `R_k` as in
-`ProductData` for which the group of `A` is isomorphic to the group of the product presentation `L`,
-and some letter `h_i` is not trivial in this group. -/
-theorem exists_productData :
-    ∃ D : ProductData, Nonempty (D.L.group ≃* D.A.group) ∧
-      ∃ i : D.T, D.L.letter (Sum.inr i) ≠ 1 := by
-  obtain ⟨A₀, _, hA, _, ⟨e⟩⟩ := BorsukMutualDomination.DirectSquare.exists_ring_iso_square
-  obtain ⟨hfp, hnt, ⟨E⟩⟩ := BorsukMutualDomination.DirectSquare.steinberg_iso_square hA e
-  have hp : commutator (SteinbergGroup (Fin 5) A₀) = ⊤ :=
-    (BorsukMutualDomination.SteinbergGroup.fin_isPerfect (by decide)).commutator_eq_top
-  obtain ⟨n, m, φ, Q, R, hφ, hker, hQ, hR⟩ :=
-    exists_adapted_words hfp hp (isSuperperfect_steinberg le_rfl)
-  obtain ⟨P, ⟨eP⟩⟩ := PresData.exists_mulEquiv (SteinbergGroup (Fin 5) A₀)
-  choose pairs hpN hpR using fun k ↦ exists_commWord (hR k)
-  have hN : Subgroup.normalClosure (Set.range fun r : Fin n ⊕ Fin m ↦ FreeGroup.mk
-      (Sum.elim (fun i ↦ (Q i).toWord) (fun k ↦ commWord (pairs k)) r)) = φ.ker := by
-    have h : (fun r : Fin n ⊕ Fin m ↦ FreeGroup.mk
-        (Sum.elim (fun i ↦ (Q i).toWord) (fun k ↦ commWord (pairs k)) r)) = Sum.elim Q R := by
-      funext r
-      rcases r with i | k
-      · exact FreeGroup.mk_toWord
-      · exact hpR k
-    rw [h, hker]
-  let D : ProductData :=
-    { A := P
-      T := Fin n
-      K := Fin m
-      Q := fun i ↦ (Q i).toWord
-      pairs := pairs
-      Q_spec := fun i ↦ by
-        rw [FreeGroup.mk_toWord]
-        exact hQ i
-      pairs_spec := fun k p hp ↦ hN.symm.le (hpN k p hp) }
-  obtain ⟨eH⟩ : Nonempty (D.H.group ≃* SteinbergGroup (Fin 5) A₀) :=
-    ⟨(QuotientGroup.quotientMulEquivOfEq hN).trans
-      (QuotientGroup.quotientKerEquivOfSurjective φ hφ)⟩
-  refine ⟨D, ⟨D.prodEquiv.trans ((MulEquiv.prodCongr eP eH).trans (E.symm.trans eP.symm))⟩, ?_⟩
-  by_contra hcon
-  -- if all letters `h_i` are trivial in the product, then `H` is trivial
-  have h₁ : MonoidHom.id D.H.group = 1 := by
-    refine PresData.hom_ext fun (i : D.T) ↦ ?_
-    have h₂ : D.L.letter (Sum.inr i) = 1 := by
-      by_contra h
-      exact hcon ⟨i, h⟩
-    have h₃ := D.prodEquiv_inr i
-    rw [h₂, map_one] at h₃
-    exact (Prod.mk_eq_one.mp h₃.symm).2
-  obtain ⟨x, y, hxy⟩ := hnt.exists_pair_ne
-  have h₄ : eH.symm x = eH.symm y :=
-    (DFunLike.congr_fun h₁ (eH.symm x)).trans (DFunLike.congr_fun h₁ (eH.symm y)).symm
-  exact hxy (eH.symm.injective h₄)
 
 end BorsukMutualDomination.Construction

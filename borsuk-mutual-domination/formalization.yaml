@@ -7,22 +7,26 @@ project:
     (Borsuk's question of 1967)
   description: >-
     A space X homotopy dominates a space Y if there are maps Y -> X -> Y whose composite is homotopic to
-    the identity. K. Borsuk asked in 1967 (Theory of Retracts, Chapter IX, Problem (12.7), as quoted by
-    D. Kolodziejczyk in 2018): "Is it true that two ANR's homotopy dominating each other have the same
-    homotopy type?" The answer is no: there are two finite connected polyhedra that dominate each other
-    and are not homotopy equivalent. M. Moron asked for a polyhedron that dominates a sequence of
-    polyhedra in which each one dominates the next one and has another homotopy type (published by J. M.
-    Sanjurjo in Open Problems in Topology II, 2007, Problem 1436). The answer yes follows: two such
-    polyhedra, taken in turn, are such a sequence.
-    The proof starts from a finitely presented group G, not trivial, that is isomorphic to its own
-    square, and from the group U = (G * Z) x| G, where the second G acts on the first one by conjugation.
-    U and U x G are retracts of each other and not isomorphic. As the first two homology groups of G
-    vanish, finite complexes for the two groups dominate each other once spheres are added. The way
-    through groups was proposed by R. Komendarczyk, S. Kwasik and W. Rosicki in 2014. Pairs of finitely
-    presented groups that are retracts of each other and not isomorphic were known before, since 30
-    November 2026. No earlier answer for spaces was found. The formal proof uses Mathlib and Lean's three
-    standard axioms only. AI agents, directed by Sauers, found the argument and wrote the Lean proof and
-    all text, this abstract included. No human expert has reviewed this work.
+    the identity. K. Borsuk asked in 1967 (Theory of Retracts, Chapter IX, Problem (12.7), as quoted by D.
+    Kolodziejczyk in 2018): "Is it true that two ANR's homotopy dominating each other have the same
+    homotopy type?" The answer is no: there are two finite connected polyhedra of dimension two that
+    dominate each other and are not homotopy equivalent. In dimension one the answer is yes. M. Moron
+    asked for a polyhedron that dominates a sequence of polyhedra in which each one dominates the next one
+    and has another homotopy type (published by J. M. Sanjurjo in Open Problems in Topology II, 2007,
+    Problem 1436). The answer yes follows: two such polyhedra, taken in turn, are such a sequence. A third
+    result is a polyhedron of dimension two that dominates itself by a map that is not injective on the
+    fundamental group, and so is not a homotopy equivalence. Whether there is a self-domination that is
+    not a homotopy equivalence was asked by D. Kolodziejczyk and answered before us by A. Henriksson (26
+    November 2026), in dimension four and by a map that is an isomorphism on the fundamental group. The
+    proof starts from a finitely presented group G, not trivial, that is isomorphic to its own square, and
+    from the group U = (G * Z) x| G, where the second G acts on the first one by conjugation. U and U x G
+    are retracts of each other and not isomorphic. As the first two homology groups of G vanish, finite
+    complexes for the two groups dominate each other once spheres are added. The way through groups was
+    proposed by R. Komendarczyk, S. Kwasik and W. Rosicki in 2014. Pairs of finitely presented groups that
+    are retracts of each other and not isomorphic were known before, since 30 November 2026. No earlier
+    answer to Borsuk's question for polyhedra or compact ANRs was found. The formal proof uses Mathlib and
+    Lean's three standard axioms only. AI agents, directed by Sauers, found the argument and wrote the
+    Lean proof and all text, this abstract included. No human expert has reviewed this work.
   authors: [Sauers]
   responsible_maintainers: [SauersML]
   license: Apache-2.0
@@ -43,14 +47,13 @@ sources:
       The written proof, of 16 December 2026, is papers/mutual-domination/mutual-domination.pdf in
       https://github.com/SauersML/group-approximation, commit e7efcfe7952. The pair of groups is the same
       there; the step from groups to complexes uses the homology of the kernels, where the formal proof
-      writes the maps down on loops and discs. The written proof says more: the dimension can be 2, and
-      the two fundamental groups are U and U x G. This is not claimed here.
-      The literature search of 16 December 2026 covered arXiv, the papers that cite arXiv:1410.5465,
-      arXiv:1411.1032 and Kolodziejczyk 2018, the public lists of results on Left to Solve and of the
-      registry, DataCite and Zenodo, and general web searches by topic words. No earlier answer to
-      Borsuk's question for compact ANRs or polyhedra and none to Moron's question was found. MathSciNet
-      and Google Scholar were not searched, MathOverflow and zbMATH only in part. A search can miss work, and this is not a
-      certification of priority.
+      writes the maps down on loops and discs. The written proof has further theorems, which are not
+      claimed here. The literature search of 16 December 2026 covered arXiv, the papers that cite
+      arXiv:1410.5465, arXiv:1411.1032 and Kolodziejczyk 2018, the public lists of results on Left to
+      Solve and of the registry, DataCite and Zenodo, and general web searches by topic words. No earlier
+      answer to Borsuk's question for compact ANRs or polyhedra and none to Moron's question was found.
+      MathSciNet and Google Scholar were not searched, MathOverflow and zbMATH only in part. A search can
+      miss work, and this is not a certification of priority.
 
   - title: 2-dimensional polyhedra with finite depth
     authors: [Danuta Kołodziejczyk]
@@ -66,13 +69,14 @@ sources:
         role: problem-proposer
     note: >-
       Problem 2, from K. Borsuk, Theory of Retracts, 1967, Chapter IX, Problem (12.7): "Is it true that
-      two ANR's homotopy dominating each other have the same homotopy type?" Problem 3, posed by
-      M. Moron, published in J. M. Sanjurjo, Problems from the Madrid department of geometry and topology, in:
-      E. Pearl (ed.), Open Problems in Topology II, 2007, pp. 669-673, Problem 1436, p. 672: "Is there a polyhedron P
-      dominating a sequence of polyhedra {P_i} where P_i homotopy dominates P_{i+1}, but P_i and P_{i+1}
-      have different homotopy types, for every i in N?" The paper was read in full; the two books were
-      not opened. Its theorems give the answer yes to Problem 2 in dimension 2 under conditions on the
-      fundamental group.
+      two ANR's homotopy dominating each other have the same homotopy type?" Problem 3, posed by M. Moron,
+      published in J. M. Sanjurjo, Problems from the Madrid department of geometry and topology, in: E.
+      Pearl (ed.), Open Problems in Topology II, 2007, pp. 669-673, Problem 1436, p. 672: "Is there a
+      polyhedron P dominating a sequence of polyhedra {P_i} where P_i homotopy dominates P_{i+1}, but P_i
+      and P_{i+1} have different homotopy types, for every i in N?" The paper was read in full; the two
+      books were not opened. Its theorems give the answer yes to Problem 2 in dimension 2 under conditions
+      on the fundamental group. Problem 2 is printed in almost the same words in arXiv:1411.1032 (2014),
+      Problem 4.
 
   - title: On the Borsuk conjecture concerning homotopy domination
     authors: [R. Komendarczyk, S. Kwasik, W. Rosicki]
@@ -84,7 +88,9 @@ sources:
     note: >-
       Proposes the way through groups: "Find two finitely presented groups G and H, such that G is not
       isomorphic to H which are retracts of each other" (isomorphism sign in the original), and notes that
-      finite classifying spaces of such groups would answer Borsuk's question.
+      finite classifying spaces of such groups would answer Borsuk's question. Corollary 1.3: the answer is
+      yes if the fundamental groups are polycyclic-by-finite. Theorem 3.5: compact continua, not ANRs, that
+      dominate each other and are not homotopy equivalent.
 
   - title: Reduction of MathOverflow question 282667 to two statements on Steinberg groups
     authors: [UlteriorAI]
@@ -133,10 +139,11 @@ sources:
     authors: [T. E. Stewart]
     year: 1958
     type: paper
+    id: https://doi.org/10.1016/s1385-7258(58)50064-x
     location: "Indag. Math. 20 (1958), 460-462"
     relationship: background
     note: >-
-      Spaces that are not compact, dominate each other and are not homotopy equivalent. Not opened; cited
+      ANRs that are not compact, dominate each other and are not homotopy equivalent. Not opened; cited
       after arXiv:1410.5465.
 
   - title: What is the theory of shape?
@@ -177,12 +184,78 @@ sources:
     year: 2014
     type: paper
     id: https://arxiv.org/abs/1411.1032
-    location: "arXiv version 1, Problem 2; printed in Topology Appl. 339 (2023), 108572"
+    location: "arXiv version 1, pp. 1-2, Problems 2 and 4; printed in Topology Appl. 339 (2023), 108572"
     relationship: background
     note: >-
-      Asks for a finitely presented group that is a proper retract of itself. Both groups used here have
-      this property. The arXiv version was read. An article of the same author on dimension 2 (Topology
-      Appl. 207 (2016), 54-61) is known to us from its review.
+      Page 1: "Is it true that for every polyhedron P, each homotopy domination of P over itself is a
+      homotopy equivalence?" The third compared theorem answers this with no; the first answer that we know
+      is Henriksson's, see the next source. The question is probably older: the printed article is said to
+      credit it to a Problem (3.15), which we take to be in the list of Dydak, Kadlof and Nowak of 1981; this
+      was not seen. Page 2: in dimension 1 the answers are yes. Problem 2 asks for a finitely presented group
+      that is a proper retract of itself; both groups used here have this property. Problem 4 is Borsuk's
+      question. The arXiv version was read. An article of the same author on dimension 2 (Topology Appl. 207
+      (2016), 54-61) is known to us from its review.
+
+  - title: Degree-one self-maps of closed manifolds from one-sided inverses
+    authors: [Adam Henriksson]
+    year: 2026
+    type: paper
+    id: https://doi.org/10.5281/zenodo.24571309
+    location: "26 November 2026; Proposition 2 and Section 4"
+    relationship: background
+    note: >-
+      The first answer that we know to the question whether every domination of a polyhedron over itself is
+      a homotopy equivalence. The polyhedron has dimension four, and the map is an isomorphism on the
+      fundamental group; here the dimension is two, and the map is not injective there. The method is
+      another one: matrices over a group ring that is not directly finite act on a wedge of Moore spaces.
+      Section 4 names the question of Kolodziejczyk. The preprint says that it is an AI-generated draft and
+      needs independent review. The note aiXiv:2612.02318 (6 December 2026), Proposition 5, has another
+      example, of dimension five and without such group rings; it answers the same question. Both texts were
+      read. Not used in the proof.
+
+  - title: Kaplansky's conjectures fail for torsion-free hyperbolic groups in positive characteristic
+    authors: [N. Mghirbi, S. Douglas]
+    year: 2026
+    type: paper
+    id: https://arxiv.org/abs/2611.04599
+    location: "arXiv version 1, Theorem C and Appendix C, as cited by Henriksson"
+    relationship: background
+    note: >-
+      The group ring that is not directly finite in Henriksson's example, in characteristic 3. It builds on
+      OpenAI, see the next source. Not used in the proof.
+
+  - title: A Counterexample to Kaplansky's Direct-Finiteness Conjecture in Characteristic Two
+    authors: [OpenAI]
+    year: 2026
+    type: paper
+    id: https://github.com/openai/math/tree/main/preprints/A-Counterexample-to-Kaplanskys-Direct-Finiteness-Conjecture-in-Characteristic-Two-September-23-2026
+    location: "23 September 2026, Theorem 1.1"
+    relationship: background
+    note: >-
+      The first group rings over a field that are not directly finite. Mghirbi and
+      Douglas, and so Henriksson, build on this work. Not used in the proof.
+
+  - title: Homotopy dominations by polyhedra with polycyclic-by-finite fundamental groups
+    authors: [Danuta Kołodziejczyk]
+    year: 2005
+    type: paper
+    id: https://doi.org/10.1016/j.topol.2003.09.016
+    location: "Topology Appl. 153 (2005), 294-302, Theorems 3 and 5"
+    relationship: background
+    note: >-
+      The answers are yes for polyhedra whose fundamental group is polycyclic-by-finite. Not opened; cited
+      after arXiv:1411.1032.
+
+  - title: There exists a polyhedron dominating infinitely many different homotopy types
+    authors: [Danuta Kołodziejczyk]
+    year: 1996
+    type: paper
+    id: https://doi.org/10.4064/fm-151-1-39-46
+    location: "Fund. Math. 151 (1996), 39-46"
+    relationship: background
+    note: >-
+      Answers another question of Borsuk, of 1968. The sequence in our answer to Moron's question has only
+      two homotopy types. Known to us from the abstract.
 
   - title: Lean proof for MathOverflow question 283336
     authors: [bufoproover]
@@ -251,13 +324,16 @@ related_formalizations: []
 
 status:
   scope: >-
-    BorsukMutualDomination/Challenge.lean states three theorems and BorsukMutualDomination/Solution.lean
-    proves them: two finite connected polyhedra that homotopy dominate each other and are not homotopy
-    equivalent, the answer no to Borsuk's question for compact ANRs, and the answer yes to Moron's
-    question. Nothing is assumed. The dimension of the polyhedra is not stated. The Lean code was built with
-    Lean and Mathlib 4.37.0 and checked a second time by Lean's kernel in commit db3250f04, run 49964796907
-    of GitHub Actions; after it only texts changed. The modules in Construction and Groups are shared with
-    the package hopf-degree-one of the same repository.
+    BorsukMutualDomination/Challenge.lean states four theorems and BorsukMutualDomination/Solution.lean
+    proves them: two finite connected polyhedra of dimension at most two that homotopy dominate each other
+    and are not homotopy equivalent; the answer no to Borsuk's question for compact ANRs; a polyhedron of
+    dimension at most two with a homotopy domination over itself that is not injective on the fundamental
+    group, and so not a homotopy equivalence; and the answer yes to Moron's question, again in dimension at
+    most two. The second and the fourth follow from the first.
+    Nothing is assumed. That dimension two is the smallest possible is quoted and not proved.
+    The number of the build of this version is not recorded here yet.
+    Many modules in Construction and Groups are shared with the package hopf-degree-one of the same
+    repository or adapted from it.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -268,6 +344,11 @@ status:
       axioms: [propext, Classical.choice, Quot.sound]
       comparator_config: comparator-borsuk-mutual-domination.json
     - declaration: BorsukMutualDomination.borsukQuestion_no
+      file: BorsukMutualDomination/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-borsuk-mutual-domination.json
+    - declaration: BorsukMutualDomination.exists_self_domination
       file: BorsukMutualDomination/Solution.lean
       sorry_count: 0
       axioms: [propext, Classical.choice, Quot.sound]
@@ -291,17 +372,19 @@ fidelity:
   divergences: >-
     Compact ANRs are spaces in Type, and the neighbourhood retraction is asked for in metrizable spaces in
     Type only; this loses nothing, because a compact metrizable space is a closed subspace of the Hilbert
-    cube. The paper of 2018 assumes that all spaces are connected (p. 50); BorsukQuestion does not assume it,
-    and the polyhedra in the two existence theorems are connected, so both readings are answered. The answer
-    to Moron's question follows from the first theorem, because two polyhedra take turns in the proof. The
-    dimension of the polyhedra is not stated. Problem 4 of the paper, on infinite depth, is not answered.
+    cube. The paper of 2018 assumes that all spaces are connected (p. 50); BorsukQuestion does not assume
+    it, and the polyhedra in the three existence theorems are connected, so both readings are answered.
+    The answer to Moron's question follows from the first theorem: two polyhedra take turns. The dimension
+    is stated as an upper bound: every simplex has at most three vertices. The theorem on self-dominations
+    says more than the question asks: the map is not injective on the fundamental group at some point.
+    Problem 4 of the paper, on infinite depth, is not answered.
 
 review:
   status: agent-reviewed
   notes: >-
-    A separate AI agent compared the statement with pages 50 to 52 of the paper of 2018 and found that the
-    quotations are exact and that the three theorems say what the text claims. No human expert has
-    reviewed this work.
+    A separate AI agent compared an earlier version, with three theorems and without the dimension, with
+    pages 50 to 52 of the paper of 2018 and found that the quotations are exact and that the theorems say
+    what the text claims. No human expert has reviewed this work.
 
 alignment:
   namespace: BorsukMutualDomination
@@ -315,7 +398,17 @@ alignment:
       lean: BorsukMutualDomination.exists_polyhedra_pair
       module: BorsukMutualDomination.Challenge
       status: "proved"
-      note: "Two finite connected polyhedra. This is stronger than the answer for compact ANRs."
+      note: >-
+        Two finite connected polyhedra of dimension at most two. This is stronger than the answer for compact
+        ANRs.
+    - source: "D. Kolodziejczyk, arXiv:1411.1032, first question of the introduction, p. 1"
+      lean: BorsukMutualDomination.exists_self_domination
+      module: BorsukMutualDomination.Challenge
+      status: "proved"
+      note: >-
+        The first answer that we know is due to A. Henriksson (26 November 2026), in dimension four and with an
+        isomorphism on the fundamental group. Here the dimension is at most two, and the map is not injective
+        on the fundamental group.
     - source: "M. Moron, 2007, as quoted in Kolodziejczyk 2018, Problem 3, p. 51"
       lean: BorsukMutualDomination.exists_moron_sequence
       module: BorsukMutualDomination.Challenge
@@ -324,15 +417,17 @@ alignment:
 
 acknowledgements: >-
   K. Borsuk and M. Moron for the questions, and D. Kolodziejczyk for the paper that states them side by
-  side; R. Komendarczyk, S. Kwasik and W. Rosicki for the way through groups; UlteriorAI and shubhamphal for
-  the earlier pairs of groups, and M. Ramana for asking; W. Ji and J. Yang for the first finitely presented
-  group isomorphic to its square that we know, and I. Chifan, D. Drimbe and A. Ioana for the step from a
-  ring to a group; bufoproover for a finitely presented group that is a proper retract of itself; J. Dydak,
-  A. Kadlof and S. Nowak for keeping the question alive, and J. West for compact ANRs; M. Kervaire, R.
-  Steinberg, S. Krstić and J. McCool for Steinberg groups, H. Hopf for the formula for the second homology,
-  H. Tietze for moves between presentations, J. H. C. Whitehead for complexes that agree after adding
-  spheres, S. Hartman and J. Mycielski for spaces of step functions, and K. Borsuk, J. Leray and A. Weil for
-  the nerve theorem; J. M. Tyrer Jones, D. Meier and R. Hirshon for groups isomorphic to their squares; I.
-  Berstein, T. Ganea and T. E. Stewart for the cases known before, and W. T. Gowers for the same question on
-  Banach spaces. Built on Lean 4 and Mathlib, with the work of all their contributors. We claim no approval
-  by anybody cited here.
+  side, for the question on self-dominations and for the cases with the answer yes; A. Henriksson, who
+  answered the question on self-dominations before us, and N. Mghirbi, S. Douglas and OpenAI for the group
+  rings behind that answer; R. Komendarczyk, S. Kwasik and W. Rosicki for the way through groups;
+  UlteriorAI and shubhamphal for the earlier pairs of groups, and M. Ramana for asking; W. Ji and J. Yang
+  for the first finitely presented group isomorphic to its square that we know, and I. Chifan, D. Drimbe
+  and A. Ioana for the step from a ring to a group; bufoproover for a finitely presented group that is a
+  proper retract of itself; J. Dydak, A. Kadlof and S. Nowak for keeping the question alive, and J. West
+  for compact ANRs; M. Kervaire, R. Steinberg, S. Krstić and J. McCool for Steinberg groups, H. Hopf for
+  the formula for the second homology, H. Tietze for moves between presentations, J. H. C. Whitehead for
+  complexes that agree after adding spheres, S. Hartman and J. Mycielski for spaces of step functions, and
+  K. Borsuk, J. Leray and A. Weil for the nerve theorem; J. M. Tyrer Jones, D. Meier and R. Hirshon for
+  groups isomorphic to their squares; I. Berstein, T. Ganea and T. E. Stewart for the cases known before,
+  and W. T. Gowers for the same question on Banach spaces. Built on Lean 4 and Mathlib, with the work of
+  all their contributors. We claim no approval by anybody cited here.

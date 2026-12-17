@@ -5,14 +5,14 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import Mathlib
-public import BorsukMutualDomination.Construction.ConvexUnion
+public import BorsukMutualDomination.Construction.StraightLines
 
 /-!
 # A finite complex as a polyhedron in Euclidean space
 
-`FinComplex.space` realizes a finite simplicial complex in `V → ℝ`, normalized by largest value `1`.
-`FinitePolyhedron` speaks of Mathlib's `Geometry.SimplicialComplex` in `ℝⁿ`.  This file goes from one
-to the other.
+`FinComplex.space` realizes a finite simplicial complex in `V → ℝ`, normalized by largest value
+`1`. `FinitePolyhedron` speaks of Mathlib's `Geometry.SimplicialComplex` in `ℝⁿ`.  This file goes
+from one to the other.
 
 * `geometric L`: the complex in `ℝⁿ`, with `n` the number of vertices, whose vertices are the
   standard basis vectors.
@@ -20,7 +20,6 @@ to the other.
   coordinates vanish outside a face.
 * `homeomorphGeometric`: `L.space` is homeomorphic to it.  One map divides by the sum of the
   coordinates, the other by the largest coordinate.
-* `exists_geometric`: the statement in the form in which it is used.
 -/
 
 @[expose] public section
@@ -289,10 +288,5 @@ noncomputable def homeomorphGeometric : L.space ≃ₜ (geometric L).space where
     exact toGeometric_normalize_coords p.2
   continuous_toFun := (continuous_toGeometric L).subtype_mk _
   continuous_invFun := (continuous_normalize_coords L).subtype_mk _
-
-/-- A finite complex is homeomorphic to a finite polyhedron in some `ℝⁿ`. -/
-theorem exists_geometric : ∃ (n : ℕ) (K : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin n))),
-    K.faces.Finite ∧ Nonempty (L.space ≃ₜ K.space) :=
-  ⟨_, geometric L, finite_faces_geometric L, ⟨homeomorphGeometric L⟩⟩
 
 end BorsukMutualDomination
