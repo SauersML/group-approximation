@@ -129,8 +129,11 @@ def coreHomeo (h : IsConical ρ) (hi' : IsOpenEmbedding i') (hjr : ∀ x, j (r x
 end Core
 
 /-- **The covering of the complement of the core** in `Circle × S` is simply connected and has no
-homology in positive degrees, if the covering of the core is path connected and has no homology in
-positive degrees, and if two independent functionals vanish on the core and at a point outside. -/
+homology in positive degrees, if
+
+* the core is a Euclidean neighbourhood retract (`hret`),
+* the covering of the core is path connected and has no homology in positive degrees,
+* two independent functionals vanish on the core and at a point outside. -/
 theorem acyclic_newCover {O X V : Type} [TopologicalSpace O] [TopologicalSpace X] [MulAction ℝ≥0 O]
     [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] {ρ : O → ℝ≥0}
     {i' : O → Circle × Metric.sphere (0 : V) 1} {j : C(X, O)} {r : C(O, X)} {u : C(X, Circle)}

@@ -52,6 +52,7 @@ variable {O W M J : Type} [TopologicalSpace O] [MulAction ℝ≥0 O] {ρ : O →
   belong to it.
 * The functions `m j` are at least `ε > 0` on `O`.  The map `c'` on the new space agrees with `c`
   outside of `ρ < 1`.
+* `hloc`: near points of the mirror `j` in `W` can be joined by short paths in it.
 * `hfree`: an element of the kernel of `φ` that maps a lift of the mirror `j` to itself is `1`.
 * `hlift`: a lift of the mirror `j` to `E`, cut with the mirrors in `s`, is simply connected and has
   no homology in positive degrees.

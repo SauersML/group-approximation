@@ -808,6 +808,7 @@ theorem isOpenEmbedding_outsideMap [T2Space S] [T2Space W] (h : IsConical ρ)
 
 /-- **The universal covering after the exchange of a conical neighbourhood.**
 
+* `W` and `S` are Hausdorff, and `ℝ × S` is simply connected and locally path connected.
 * `p : E → W` is the universal covering of `W`, with group `N`, and `E` has no homology in positive
   degrees.  The homomorphism `φ : N → Q` is onto, with an acyclic kernel; `F` and `c` belong to it.
 * The conical space `O` is an open part of `W` by `i` and of `Circle × S` by `i'`.  Its core is the

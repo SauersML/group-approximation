@@ -7,10 +7,15 @@ The mirrors of `W` are sets in the common part of `W` and `Y`.  So they are mirr
 This file compares their lifts to the covering `E` of `W` with those to the covering `Pull c'` of
 `Y`.
 
-`exists_mirror_homeo`: every component of a mirror in `Pull c'` is homeomorphic to a component of
-the same mirror in `E`, and the homeomorphism keeps all other mirrors.  So what is known about the
-lifts to `E` holds for those to `Pull c'`.  One condition is needed: an element of the kernel of `φ`
-that maps a component of a mirror in `E` to itself is `1`.
+`exists_mirror_homeo`: let `s` be a finite set of mirrors.  Every component of a mirror in
+`Pull c'`, cut with the mirrors in `s`, is homeomorphic to a component of the same mirror in `E`,
+cut with the same mirrors.  The component in `E` and the homeomorphism may depend on `s`.  So what
+is known about these sets in `E` holds for those in `Pull c'`.  Two conditions are needed:
+
+* near points of the preimage of the mirror in `E` can be joined in it,
+* an element of the kernel of `φ` that maps a component of this preimage to itself is `1`.
+
+Two more statements are used for this.
 
 * `exists_homeo_component`: a component of the preimage of a set `T` under a covering is mapped
   homeomorphically to a component of `T`, if no element of the group but `1` maps it to itself.
@@ -216,9 +221,10 @@ end Covering
 sets `T' j` in `Y`.  They lie in the common part and correspond to each other.
 
 Near points of `p ⁻¹' T j` can be joined in it (`hloc`), and an element of the kernel of `φ` that
-maps a component of it to itself is `1` (`hfree`).  Then the component of a point `x'` of a mirror
-`T' j` in `Pull c'` is homeomorphic to a component of `T j` in `E`, and all other mirrors
-correspond. -/
+maps a component of it to itself is `1` (`hfree`).  Let `s` be a finite set of mirrors.  Then the
+component of a point `x'` of a mirror `T' j` in `Pull c'`, cut with the mirrors in `s`, is
+homeomorphic to a component of `T j` in `E`, cut with the same mirrors.  The component in `E` and
+the homeomorphism may depend on `s`. -/
 theorem exists_mirror_homeo {E W Y N Q J : Type} [TopologicalSpace E] [TopologicalSpace W]
     [TopologicalSpace Y] [Group N] [Group Q] [MulAction N E] {p : E → W} {φ : N →* Q}
     {F : C(E, StepFun Q)} {c : C(W, Cls Q)} {c' : C(Y, Cls Q)} (hp : IsQuotientCoveringMap p N)

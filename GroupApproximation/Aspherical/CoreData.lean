@@ -6,7 +6,9 @@ import GroupApproximation.Aspherical.CoreSplit
 # The core of the exchange
 
 The core is the complex of the cliques in a set `V₁` of vertices, on which the group is `P`.  This
-file gives the data about the core in `IsConical.exchange_cover`.
+file gives data about the core for `IsConical.exchange_cover`.  Two conditions of that theorem on
+the core are not proved here: `hα`, that `φ (α a) = 1` holds exactly if `κ a = 1`, and `hR`, that
+the images of these `a` generate the kernel of `φ` as a normal subgroup.
 
 * `Sphere.coreMap_coreProj_eq_smul`: the retraction of the conical space to the core is the
   multiplication by `0`.
