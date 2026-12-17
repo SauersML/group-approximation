@@ -21,7 +21,7 @@ parameter of this development — it is a definition.**
 | order-zero maps | **proved**: definition, `⋆`-hom case, composition stability, `⋆`-preservation, the supported (`h·π`) picture with complete positivity in full, the cone deformation |
 | Kirchberg–Rørdam corona | **proved**: Kirchberg's `ε`-test in full; countable saturation of `ℓ∞(Mₖ)/c₀`; corona-multiplicativity ⇒ asymptotic multiplicativity |
 | KK-theory | **axiomatized** (`KasparovTheory`), with every downstream consequence proved from the axioms; no inhabitant, and none possible without Hilbert C⋆-modules |
-| the UCT | **defined** (`SatisfiesUCT` = KK-equivalence to a commutative algebra, Rosenberg–Schochet's characterization), with the closure theorems proved |
+| the UCT | **defined** (`SatisfiesUCT` = KK-equivalence to a commutative algebra, Rosenberg–Schochet's characterization, but only to algebras with a unit; so at present the Lean form of the theorem of Tikuisis, White and Winter covers less than the printed one, for example not the CAR algebra; repair in `incoming/uct-retract`), with the closure theorems proved |
 | Dadarlat–Eilers | **statement** typed over `KasparovTheory`; the direct-sum machinery it is stated over is proved |
 | TWW | **derived**, not assumed: `TikuisisWhiteWinterTheorem` is produced from finer inputs in two independent ways, and its last step (corona ⇒ quasidiagonal trace) is proved outright |
 

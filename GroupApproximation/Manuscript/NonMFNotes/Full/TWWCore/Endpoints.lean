@@ -37,7 +37,8 @@ theorem isModelled_top_of_isAmenable {G : Type} [Group G] [Countable G]
 noncomputable def kasparovKK : KK.KasparovTheory.{0} := Full.TWWKK.kasparovKK
 
 /-- **Tikuisis--White--Winter** at Kasparov's `KK` (`non_mf_groups_exist.tex`
-L279--281). -/
+L279--281), for the algebras that satisfy `KasparovTheory.SatisfiesUCT`; its
+docstring says how this compares with the printed UCT. -/
 theorem tikuisisWhiteWinter : TikuisisWhiteWinterStatement kasparovKK :=
   Full.TWWSchafhauser.isQuasidiagonalTrace_of_satisfiesUCT
 

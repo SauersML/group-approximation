@@ -70,7 +70,12 @@ variable (T : KasparovTheory.{u})
 `KK`-equivalent to a commutative C⋆-algebra.
 
 This is Rosenberg--Schochet's characterization of the bootstrap class `N`,
-taken as the definition; see the module docstring for why. -/
+taken as the definition; see the module docstring for why.
+
+**At present this is narrower than the printed class.**  Every
+`SepCStarAlgebra` has a unit, and the printed commutative algebra need not have
+one.  With Kasparov's `KK`, the CAR algebra satisfies the printed condition and
+not this one.  The repaired definition is in `incoming/uct-retract`. -/
 def SatisfiesUCT (A : SepCStarAlgebra.{u}) : Prop :=
   ∃ C : SepCStarAlgebra.{u}, C.IsCommutative ∧ T.KKEquivalent A C
 

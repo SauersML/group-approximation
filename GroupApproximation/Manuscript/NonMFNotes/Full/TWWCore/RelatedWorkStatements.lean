@@ -21,7 +21,9 @@ passages of `non_mf_groups_exist.tex`.
   faithful-trace class is `BlackadarKirchbergQuasidiagonalAnswerUCTFaithfulTrace T`.
 
 The UCT is read at a Kasparov theory `T` as `T.SatisfiesUCT`, i.e.
-`KK`-equivalence to a commutative separable algebra (Rosenberg--Schochet).
+`KK`-equivalence to a commutative separable algebra (Rosenberg--Schochet), here
+with a unit.  At present `TikuisisWhiteWinterStatement` therefore covers less
+than the printed theorem; see the docstring of `KasparovTheory.SatisfiesUCT`.
 The endpoints are proved at the concrete Kasparov theory `kasparovKK` in
 `Full/TWWCore`.  Nothing here is a hypothesis of any theorem: these are
 definitions only.

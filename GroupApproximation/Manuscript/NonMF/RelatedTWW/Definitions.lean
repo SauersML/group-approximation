@@ -39,8 +39,10 @@ This module fixes the vocabulary of the sentence.
 * `TikuisisWhiteWinterStatement T` is the recalled theorem of L279--281, with the
   UCT read as `T.SatisfiesUCT`: `KK`-equivalence to a commutative separable
   C⋆-algebra in the Kasparov theory `T`. That is Rosenberg--Schochet's
-  characterization of the bootstrap class. It is not vacuous: it is exactly the
-  UCT once `T` is Kasparov's `KK`. It is equivalent to the corpus's
+  characterization of the bootstrap class, except that here the commutative
+  algebra has a unit. So at present the statement covers less than the printed
+  theorem: with Kasparov's `KK` it says nothing about the CAR algebra. The
+  repaired definition is in `incoming/uct-retract`. It is equivalent to the corpus's
   `QuasidiagonalMF.TikuisisWhiteWinterTheorem T` (`tikuisisWhiteWinterStatement_iff`).
 * `BlackadarKirchbergQuasidiagonalAnswerUCTFaithfulTrace T` is the question
   restricted to UCT algebras with a faithful tracial state. That restriction is
