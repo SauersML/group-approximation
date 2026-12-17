@@ -417,8 +417,8 @@ review:
     questions and found that it says what they ask; it also compared the other
     two statements with the README and their definitions with the usual ones. A third AI agent
     with no part in the proof followed the general proof in this package step by
-    step on paper and found no gap. No human expert has
-    reviewed this work. By the rule of the Notebook (page 4) a problem with a
+    step on paper and found no gap. Every definition is tested in Lean on examples and
+    counterexamples. No human expert has reviewed this work. By the rule of the Notebook (page 4) a problem with a
     solution by an AI system counts as unsolved until mathematicians have confirmed
     the solution.
 

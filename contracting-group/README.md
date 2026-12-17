@@ -75,21 +75,20 @@ than `ε`. One of the copies is calmer than `H`.
 ## What this builds on
 
 **The question** was in print before the 16th issue. R. I. Grigorchuk, *Solved and unsolved problems around one group*
-([2005](https://doi.org/10.1007/3-7643-7447-0_5)), Problem 3.3, asks: "Is every contracting self-similar group amenable?" Grigorchuk and Z. Šunić (*Self-similarity and branching in
-group theory*, [2007](https://doi.org/10.1017/cbo9780511721212.003), Problem 23) ask it again and attribute it to Nekrashevych, with the book *Self-similar groups* of 2005.
-Bartholdi ([2011](https://arxiv.org/abs/1107.5339)) and Bartholdi and P. V. Silva ([2010](https://arxiv.org/abs/1012.1531))
-report it as a conjecture of Nekrashevych that all contracting groups are amenable. It was printed again by Nekrashevych (2008),
-by Bartholdi, Kaimanovich and Nekrashevych (2008), in Bartholdi's survey ([2017](https://arxiv.org/abs/1705.04091), Problem
-11.4), and by A. Miller and B. Steinberg ([2026](https://arxiv.org/abs/2409.02359)). For iterated monodromy groups of rational
-functions Bartholdi, Grigorchuk and Nekrashevych asked in [2002](https://arxiv.org/abs/math/0202001) (page 31): "Can any be
-non-amenable?" That question stays open. Contraction goes back to Grigorchuk.
+([2005](https://doi.org/10.1007/3-7643-7447-0_5)), Problem 3.3, asks: "Is every contracting self-similar group amenable?"
+Grigorchuk and Z. Šunić (*Self-similarity and branching in group theory*,
+[2007](https://doi.org/10.1017/cbo9780511721212.003), Problem 23) ask it again and attribute it to Nekrashevych, with the
+book *Self-similar groups* of 2005. Bartholdi ([2011](https://arxiv.org/abs/1107.5339)) and Bartholdi and P. V. Silva
+([2010](https://arxiv.org/abs/1012.1531)) report it as a conjecture of Nekrashevych that all contracting groups are
+amenable. The newest print that we know is by A. Miller and B. Steinberg ([2026](https://arxiv.org/abs/2409.02359)).
+Contraction goes back to Grigorchuk.
 
 **The stronger form.** Matte Bon, Nekrashevych and Zheng ([2026](https://arxiv.org/abs/2607.13776), Corollary D) show that
-finitely generated contracting groups that are self-replicating and regular branch have no metrically proper action on a CAT(0)
-cube complex. This is weaker than the failure of the Haagerup property, and it includes amenable groups, such as the first
-Grigorchuk group. A. Żuk asked, as J. Brieussel reports ([2013](https://arxiv.org/abs/1110.5099), page 8), whether J. S.
-Wilson's groups on rooted trees have the Haagerup property when they are not amenable. These groups are relatives of the group
-here. This is the nearest question in print that we know.
+finitely generated contracting groups that are self-replicating and regular branch have no metrically proper action on a
+CAT(0) cube complex. This is weaker than the failure of the Haagerup property. A. Żuk asked, as J. Brieussel reports
+([2013](https://arxiv.org/abs/1110.5099), page 8), whether J. S. Wilson's groups on rooted trees have the Haagerup property
+when they are not amenable. These groups are relatives of the group here. This is the nearest question in print that we
+know.
 
 **The group.** Groups with one marked letter are due to P. M. Neumann (1986), D. Segal (2001) and Bartholdi
 ([2002](https://arxiv.org/abs/math/0210471)), after Wilson; see Bartholdi and P. de la Harpe
@@ -98,15 +97,14 @@ Several marked letters are due to B. Steinberg and N. Szakács ([2023](https://a
 multispinal groups follow the same rule, with a finite group that acts freely on the letters. That even permutations are
 commutators is a theorem of O. Ore (1951).
 
-**Orthogonal parts.** E. Rozenman, A. Shalev and A. Wigderson
-([2006](https://theoryofcomputing.org/articles/v002a005/)) use commutators and orthogonal parts in a similar way, to build
-expander graphs from a group on a rooted tree. This is the nearest earlier work that we know. Two more neighbours: G. N.
-Arzhantseva, V. S. Guba and M. V. Sapir ([2006](https://arxiv.org/abs/math/0411605)) take `2^n` commuting elements of length
-`O(n)` in Thompson's group `F` and compare them with the geometry of a Hilbert space; this bounds how well `F` embeds there. And
-the proof by OpenAI (2026) that `F` is not amenable, in the forms of S.-H. Kim and Y. Lodha
-([2026](https://arxiv.org/abs/2610.18360)) and K. Juschenko ([2026](https://arxiv.org/abs/2612.04474)), also averages over `D`
-copies in a Hilbert space and wins when `D` exceeds the square of a constant. The argument is another one: it uses an invariant
-mean and a Lipschitz map of the ball without almost fixed points.
+**Orthogonal parts.** E. Rozenman, A. Shalev and A. Wigderson ([2006](https://theoryofcomputing.org/articles/v002a005/)) use
+commutators and orthogonal parts in a similar way, to build expander graphs from a group on a rooted tree. This is the
+nearest earlier work that we know. Two more neighbours: G. N. Arzhantseva, V. S. Guba and M. V. Sapir
+([2006](https://arxiv.org/abs/math/0411605)) take `2^n` commuting elements of length `O(n)` in Thompson's group `F` and
+compare them with the geometry of a Hilbert space; this bounds how well `F` embeds there. The proof by OpenAI (2026) that
+`F` is not amenable, in the forms of S.-H. Kim and Y. Lodha ([2026](https://arxiv.org/abs/2610.18360)) and K. Juschenko
+([2026](https://arxiv.org/abs/2612.04474)), also compares a number of copies in a Hilbert space with the square of a
+constant, by another argument.
 
 **The iteration** is known with a fixed group in place of smaller and smaller copies: D. Fisher and G. A. Margulis
 ([2004](https://arxiv.org/abs/math/0312386)), B. Kleiner ([2007](https://arxiv.org/abs/0710.4593)) and Y. Stalder
@@ -114,9 +112,8 @@ mean and a Lipschitz map of the ball without almost fixed points.
 estimate by passing to its copies is an idea of Bartholdi and B. Virág (2005) and of Kaimanovich (2005), who prove amenability
 with it.
 
-**Amenability.** The proof of E. Følner's theorem (1955) is that of W. A. Deuber, M. Simonovits and V. T. Sós, as given by T.
-Ceccherini-Silberstein, Grigorchuk and de la Harpe ([1999](https://arxiv.org/abs/1603.04212)). The Haagerup property is named
-after U. Haagerup; its form with affine actions is Gromov's a-T-menability.
+**Amenability.** The proof of E. Følner's theorem (1955) is that of W. A. Deuber, M. Simonovits and V. T. Sós, as given by
+T. Ceccherini-Silberstein, Grigorchuk and de la Harpe ([1999](https://arxiv.org/abs/1603.04212)).
 
 **Added here** are nine generators for all copies at once, the passage to calmer and calmer copies, and so the answer. We did not
 open the works cited without a link; of the book we read an excerpt. We claim no approval by anybody cited here.
@@ -130,20 +127,20 @@ The third theorem is about any group. Two steps of its proof may be of use alone
   most `Kε` by infinitely many elements.
 * `calm_copy`: let a group act by affine isometries, and let it contain copies of `k` elements of finite order at `N` places,
   where copies at different places commute. Let `ε > 0`. Suppose that each element, run at all places at once, moves the point 0
-  by at most `Rε`, and that `N ≥ 16kR²`. Then at one of the places all `k` copies move a common point `y` by at most `ε/2`. If
-  products of the copies of one element move 0 by at most `Lε`, then `‖y‖ ≤ mLε` for any `m` with `2m + 1 ≥ 16kL²`.
+  by at most `Rε`, and that `N ≥ 16kR²`. Then at one of the places all `k` copies move a common point `y` by at most `ε/2`. The
+  Lean statement also bounds the distance of `y` from 0.
 
 ## Scope
 
-The theorems say nothing about the iterated monodromy groups of rational functions. For a sub-hyperbolic rational function this
-group is amenable if the Julia set is not the whole sphere, by the theorem of Matte Bon, Nekrashevych and Zheng. If it is the
-whole sphere, we know no general answer.
+The theorems say nothing about the iterated monodromy groups of rational functions, for which Bartholdi, Grigorchuk and
+Nekrashevych asked in [2002](https://arxiv.org/abs/math/0202001) (page 31): "Can any be non-amenable?" For a sub-hyperbolic
+function whose Julia set is not the whole sphere the group is amenable, by the theorem of Matte Bon, Nekrashevych and Zheng.
+Beyond that we know no general answer.
 
 ## How it was made and checked
 
-AI agents, directed by Sauers, found the proof and wrote the Lean code and this text. The AI systems used are not named here.
-Lean checks all three theorems from its three standard axioms, with nothing else assumed. Every definition is tested on examples
-and counterexamples. An AI agent that had no part in the proof compared the first statement with the printed questions, and
-the other two with this text and their definitions with the usual ones. No human expert has reviewed this work.
+AI agents, directed by Sauers, found the proof and wrote the Lean code and this text. The AI systems used are not named
+here. Lean checks all three theorems from its three standard axioms, with nothing else assumed. No human expert has reviewed
+this work.
 
 Released under the Apache License 2.0; see [`LICENSE`](LICENSE).
