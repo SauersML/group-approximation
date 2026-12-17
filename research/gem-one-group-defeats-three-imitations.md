@@ -24,6 +24,7 @@ Each page says itself whether somebody other than its author has read the proof.
 - `gem-each-matrix-family-has-a-later-quieter-child`: every family of matrices has a child that is quieter and later. With Brouwer's theorem this is a complete argument, by the route `gem-list-that-is-its-own-child`.
 - `gem-hotel-proof-where-a-child-beats-its-parents`: a second half of the proof without the minimax theorem and without Brouwer: some family is not clearly beaten, and then its child beats it.
 - `gem-hotel-proof-with-a-fixed-point`: the older proof with Brouwer in place of the minimax theorem.
+- `gem-hotel-proof-that-cites-no-theorem`: the whole proof as a dialogue. It cites no theorem.
 - `gem-one-switch-heights-read-off-afterwards`: the same argument with one switch and one check, and with no generations given beforehand.
 - `gem-nearly-unbeaten-hand-without-minimax`: the game of the older proof without the minimax theorem.
 - `gem-all-rotation-invariant-norms-fail-at-once`: all rotation-invariant norms on matrices follow from the average one.
@@ -32,12 +33,18 @@ Each page says itself whether somebody other than its author has read the proof.
 - `gem-rank-one-minus-ab-proof-of-non-soficity`: for shuffles alone: `1 - AB` and `1 - BA` have the same rank.
 - `gem-relator-made-of-relators-has-an-orbit-gap`: for shuffles alone: a criterion through commutators of the mistakes.
 
+**More rulers for the same price.**
+
+- `gem-any-dust-gives-an-average-model`: whatever counts as negligible for matrices, an imitation that sees a central sign gives one with small average errors.
+- `gem-one-group-defeats-rank-over-each-field-too`: one group that is also not linear sofic over any field. A product of groups, one for each reason, and it rests on preprints.
+
 **Parts.**
 
 - `gem-copies-are-free`: the disturbances in different rooms are perpendicular.
 - `gem-last-of-three-is-rarely-the-highest`: in a fair row of three the last one is highest with probability at most 5/12, and this is best possible.
 - `gem-end-of-a-row-of-three-is-rarely-the-highest`: the same bound, with the use of three switches.
 - `gem-three-rooms-draw-lots`: three rooms cannot all lose against the entire hotel on more than 5/6 of the cards.
+- `gem-rooms-of-matrices-draw-lots`: the same for matrices: in the hotel the sizes of the rooms commute, so they can be compared at one place.
 - `gem-three-pieces-cannot-all-have-sizes`: three interchangeable pieces cannot have sizes that respect glueing.
 - `gem-no-staircase-for-matrices`: finitely many unitary matrices that mix well cannot all double one positive matrix, even off a small corner.
 - `gem-bounded-climb-averages-to-zero`: in a finite world a commutator cannot climb on average.
@@ -49,6 +56,7 @@ Each page says itself whether somebody other than its author has read the proof.
 - `gem-hotel-programs-must-be-non-amenable`: the programs and switches cannot generate an amenable group.
 - `gem-one-parent-or-no-labels-is-not-enough`: generations, two parents and four patterns are each needed in the fair comparison.
 - `gem-no-ranking-of-lists-can-replace-the-game`: lists can climb step by step and be back at the start. So no single number can replace the game.
+- `gem-recipes-with-few-numbers-always-settle`: a proof by Brouwer needs a recipe that can drive two lists apart. A recipe that reads off only finitely many numbers has almost unchanged lists in every infinite world.
 - `gem-hotel-with-checks-only-can-be-imitated`: open: with checks only, is there an imitation by matrices?
 - `gem-two-rooms-and-a-switch-are-still-sofic`: two rooms with a switch can be sofic, although no finite quotient sees them.
 

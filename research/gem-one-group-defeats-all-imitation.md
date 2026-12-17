@@ -30,11 +30,13 @@ Each page says itself whether somebody other than its author has read the proof.
 - `gem-four-gears-in-large-matrices-collapse`: open: Higman's four relations force large matrices over finite fields to be near `1` in rank. Then some group is not weakly sofic, by the route `gem-four-gears-give-a-non-weakly-sofic-group`.
 - `gem-halting-width-gap`: open: from every program compute a puzzle that is cheap in all finite worlds if the program never stops. Implies this page by the route `gem-all-imitation-from-halting-gap`.
 - `gem-burnside-for-rank-models-over-finite-fields`: open: no infinite finitely generated group of some exponent has rank models over finite fields. Then some group is not weakly sofic, by the route `gem-non-weakly-sofic-from-rank-burnside`.
+- `gem-fg-group-with-two-classes-is-imitable`: open: is some infinite finitely generated group in which all elements except `1` are conjugate weakly sofic? If not, we are done.
 - `gem-central-quotients-of-weakly-sofic-groups`: open: is a weakly sofic group modulo a central subgroup weakly sofic? A counterexample is a group that is not weakly sofic.
 
 **Theorems about the question.**
 
 - `gem-every-distance-inequality-is-bounded-width`: an inequality that holds for all distances says that one word is a product of boundedly many conjugates of the others. Nothing cleverer exists.
+- `gem-five-imitations-are-one-sentence`: all five properties say in different words that the group sits in a quotient of a product of compact groups. A word with a fixed price excludes exactly this.
 - `gem-movement-at-most-m-times-mistakes`: for each of five rulers, a word dies in all imitations exactly if it moves at most `m` times as much as the rules are broken.
 - `gem-two-laws-of-a-finite-world`: a finite world obeys two laws, fair prices and no infinite crowd. Without either of them everything can be imitated.
 - `gem-weakly-sofic-burnside-is-a-rank-question`: for groups of a fixed exponent, weak soficity is a question about ranks over finite fields.
@@ -58,6 +60,8 @@ Each page says itself whether somebody other than its author has read the proof.
 - `gem-rigid-norms-do-not-stop-imitation`: a group with almost only one length can still be a union of finite groups.
 - `gem-quiet-zone-rules-hold-in-every-group`: the rules for the sizes of fixed sets of subgroups can be satisfied in every group.
 - `gem-glue-is-free-for-weak-soficity`: glueing pieces that fit into one weakly sofic group stays weakly sofic. So a shrinking subgroup with switches is no obstacle.
+- `gem-weakly-sofic-groups-closed-under-extensions`: **the class of weakly sofic groups is closed under extensions.** So if some group is not weakly sofic, then some nontrivial group has no weakly sofic quotient except `1`.
+- `gem-weakly-sofic-by-cover-sofic-is-weakly-sofic`: the step before, elementary: measure bad places by how many shifted copies cover everything, not by their share.
 - `gem-weakly-sofic-by-sofic-is-weakly-sofic`: **an extension with weakly sofic kernel and sofic quotient is weakly sofic.** So a group that is not weakly sofic is never put together from sofic groups in finitely many steps.
 - `gem-abelian-by-sofic-is-weakly-sofic`: an elementary proof that an abelian kernel over a sofic group does no harm.
 - `gem-one-room-hotel-is-weakly-sofic`: one room and one switch are weakly sofic if the other moves form a residually finite group.
@@ -76,6 +80,9 @@ Each page says itself whether somebody other than its author has read the proof.
 
 - `gem-bounded-pigeonhole-gives-nothing`: **no queue of words works, in any group**: if "two guests with the same key" costs a bounded number of rules for all pairs, then `c` is already `1`. It uses a theorem of Sela, `gem-diophantine-sets-are-equational`.
 - `gem-cheap-corridors-are-short`: the same fact, found independently, with consequences for multiplication tables.
+- `gem-codes-ask-katznelsons-question-in-free-groups`: what is left of the pigeonhole road, as one open question about colourings of a free group.
+- `gem-finite-order-marks-have-bounded-cliques`: for a mark of finite order the graph of such a certificate has bounded cliques, with an explicit bound.
+- `gem-cheap-commuting-is-local`: whatever commutes with a fixed word at bounded cost lies near the powers of that word.
 - `gem-recurrence-certificates-cost-linear-area`: "what comes later must come now" costs linearly many rules.
 - `gem-distinguishable-travellers-overlap-themselves`: words that tell two guests apart must overlap themselves in long pieces.
 - `gem-bounded-names-only-for-hyperbolic-groups`: a multiplication table of bounded price exists only in hyperbolic groups.

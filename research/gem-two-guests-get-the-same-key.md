@@ -17,7 +17,7 @@ The vertices are the *guests*.
 
 **What it gives.** Every imitation by compact groups at once, by the routes `gem-fixed-price-from-the-same-key` and `gem-all-imitation-from-a-fixed-price`. No estimate is needed.
 
-**What is excluded.** The simplest case, a queue in which all guests are neighbours of all, is impossible in every group, already for queues of a certain finite length: `gem-bounded-pigeonhole-gives-nothing`, and independently `gem-cheap-corridors-are-short`. The same holds for shift graphs. So the graph must have a large chromatic number for another reason, for example like the graphs without short cycles. Whether any graph is left is a question about free groups only; the first of the two pages states it.
+**What is excluded.** The simplest case, a queue in which all guests are neighbours of all, is impossible in every group, already for queues of a certain finite length: `gem-bounded-pigeonhole-gives-nothing`, and independently `gem-cheap-corridors-are-short`. The same holds for shift graphs. So the graph must have a large chromatic number for another reason, for example like the graphs without short cycles. Whether any graph is left is a question about colourings of a free group: see `gem-codes-ask-katznelsons-question-in-free-groups`.
 
 **Certificates on this graph.** The commutator codes and the conjugacy-difference codes are of this shape. The open claims `binary-leavitt-bounded-area-chromatic-code` and `lifted-thompson-t-bounded-area-chromatic-code` ask for a commutator code in a named group.
 
@@ -28,6 +28,7 @@ This idea was found several times in this search, independently of the pages on 
 - **The group must be bad already.** If the group with the rules `R` has any imitation by compact groups that sees `c`, there is no certificate for `c`. So this group is neither residually finite, nor sofic, nor hyperlinear (`chromatic-codes-kill-marks-in-every-bi-invariant-approximation`, BI5).
 - **Guests that look different.** If the words `w_u^-1 w_v` are long and overlap themselves only in short pieces, they cannot be used at bounded cost: `gem-distinguishable-travellers-overlap-themselves`.
 - **Commuting with later copies.** Impossible at bounded cost for copies under powers of one generator: `gem-recurrence-certificates-cost-linear-area`. For more general copies see `commuting-conjugate-commutator-area-localizes-conjugators`.
+- **`c` of finite order.** The graph has bounded cliques, with an explicit bound, for conjugacy-difference codes: `gem-finite-order-marks-have-bounded-cliques`.
 - **`c` in the centre.** Impossible for conjugacy-difference codes: `central-marks-escape-chromatic-codes`.
 - **All elements as guests, with every triangle of the multiplication table cheap.** Then the group is hyperbolic, and no `c` works: `gem-bounded-names-only-for-hyperbolic-groups`.
 - **What would revive it.** A yes to the question about graphs with few triangles. Or a cost that is bounded for a reason inside the finite group, not by one formula in `F`; that is the more general claim `gem-fixed-price-in-every-compact-group`.
