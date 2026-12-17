@@ -271,8 +271,11 @@ theorem Reaches.mono {T : ℤ → Prop} {W W' : Finset (Site d)}
     (h : ∀ x, spins η W x = c → spins η W' x = c) (hW : Reaches k η c T W) :
     Reaches k η c T W' := by
   obtain ⟨x, hx, y, hy, hyW, hp⟩ := hW
-  exact ⟨x, hx, y, hy, h y hyW,
-    hp.mono fun a b hab ↦ ⟨hab.1, h a hab.2.1, h b hab.2.2⟩⟩
+  refine ⟨x, hx, y, hy, h y hyW, ?_⟩
+  clear hx
+  induction hp with
+  | refl => exact Relation.ReflTransGen.refl
+  | tail _ hab ih => exact ih.tail ⟨hab.1, h _ hab.2.1, h _ hab.2.2⟩
 
 /-- Freezing spins that are not `c` makes paths of spins `c` rarer. -/
 theorem prob_reaches_frozen_le (hβ₀ : 0 ≤ β) (hP : ∀ x ∈ P, η x ≠ c) (T : ℤ → Prop) :

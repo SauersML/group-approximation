@@ -69,8 +69,7 @@ theorem height_bounds (hk : 2 ≤ k) (hF : Separate F) (hi : ∀ b ∈ F, IsInte
     obtain ⟨w, hw, hj⟩ := Heights.exists_jump_above hc h₂
     have h₃ := h₁ w hj
     have h₄ := le_abs_self w
-    have h₅ := abs_nonneg w
-    have h₆ : z + 1 ≤ w := hw
+    have h₅ : z + 1 ≤ w := hw
     constructor <;> linarith
 
 end ColdIsing.Groups

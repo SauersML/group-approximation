@@ -46,7 +46,7 @@ def ground (k : ℕ) (x : Site (k + 1)) : ZMod 2 :=
   if x 0 < 0 then 1 else 0
 
 /-- The sites over `Q` at the heights `-p, …, q - 1`. -/
-def cylinder (Q : Finset (Site k)) (p q : ℕ) : Finset (Site (k + 1)) :=
+noncomputable def cylinder (Q : Finset (Site k)) (p q : ℕ) : Finset (Site (k + 1)) :=
   (Finset.Ico (-(p : ℤ)) (q : ℤ) ×ˢ Q).image fun y ↦ (Fin.cons y.1 y.2 : Site (k + 1))
 
 open scoped Classical in

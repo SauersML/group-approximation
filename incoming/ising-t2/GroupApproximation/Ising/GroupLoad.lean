@@ -262,11 +262,11 @@ end Seen
 section Rows
 
 /-- The cells `(x, y), …, (x, y + r)` of the plane. -/
-def row (x y : ℤ) (r : ℕ) : Finset (Site 2) :=
+noncomputable def row (x y : ℤ) (r : ℕ) : Finset (Site 2) :=
   (Finset.Icc y (y + r)).image fun z ↦ (![x, z] : Site 2)
 
 /-- The parts of rows that begin in the box. -/
-def rows (L r : ℕ) : Finset (Finset (Site 2)) :=
+noncomputable def rows (L r : ℕ) : Finset (Finset (Site 2)) :=
   (Finset.Icc (0 : ℤ) (L + 1) ×ˢ Finset.Icc (0 : ℤ) (L + 1)).image fun p ↦ row p.1 p.2 r
 
 theorem card_row_le (x y : ℤ) (r : ℕ) : (row x y r).card ≤ r + 1 := by

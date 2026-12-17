@@ -97,8 +97,7 @@ theorem gap_le_cross {s u w : ℤ → ZMod 2} (m : ℤ)
 
 theorem gap_slid_up (s : ℤ → ZMod 2) (m z : ℤ) :
     gap (slid s m z) (fun y ↦ s (y - m)) ≤ cross s := by
-  refine gap_le_cross m fun y hy h ↦ hy ?_
-  change slid s m z y = s (y - m)
+  refine gap_le_cross m fun y hy h ↦ hy (?_ : slid s m z y = s (y - m))
   unfold slid
   by_cases hz : y < z
   · rw [if_pos hz, h]
@@ -107,8 +106,7 @@ theorem gap_slid_up (s : ℤ → ZMod 2) (m z : ℤ) :
 
 theorem gap_slid_down (s : ℤ → ZMod 2) (m z : ℤ) :
     gap (slid s m z) (fun y ↦ s (y - (m - 1))) ≤ cross s := by
-  refine gap_le_cross m fun y hy h ↦ hy ?_
-  change slid s m z y = s (y - (m - 1))
+  refine gap_le_cross m fun y hy h ↦ hy (?_ : slid s m z y = s (y - (m - 1)))
   unfold slid
   by_cases hz : y < z
   · rw [if_pos hz]
@@ -118,8 +116,7 @@ theorem gap_slid_down (s : ℤ → ZMod 2) (m z : ℤ) :
 
 theorem gap_step (s : ℤ → ZMod 2) (m : ℤ) :
     gap (fun y ↦ s (y - (m - 1))) (fun y ↦ s (y - m)) ≤ cross s := by
-  refine gap_le_cross m fun y hy h ↦ hy ?_
-  change s (y - (m - 1)) = s (y - m)
+  refine gap_le_cross m fun y hy h ↦ hy (?_ : s (y - (m - 1)) = s (y - m))
   rw [h]
   exact congrArg s (by ring)
 
@@ -163,8 +160,7 @@ theorem cross_slid_le (s : ℤ → ZMod 2) (m z : ℤ) : cross (slid s m z) ≤ 
 
 theorem cross_shift_le (s : ℤ → ZMod 2) (m : ℤ) : cross (fun y ↦ s (y - m)) ≤ cross s := by
   have h₀ : gap (fun y ↦ s (y - m)) (fun y ↦ s (y + 1 - m)) ≤ cross s := by
-    refine gap_le_cross m fun y hy h ↦ hy ?_
-    change s (y - m) = s (y + 1 - m)
+    refine gap_le_cross m fun y hy h ↦ hy (?_ : s (y - m) = s (y + 1 - m))
     rw [h]
     exact congrArg s (by ring)
   exact h₀
@@ -179,8 +175,7 @@ theorem cross_shift (s : ℤ → ZMod 2) (m : ℤ) : cross (fun y ↦ s (y - m))
   exact (congrArg cross e).symm.le.trans h
 
 theorem flat_shift (t m : ℤ) : (fun y ↦ flat t (y - m)) = flat (t + m) := by
-  funext y
-  change flat t (y - m) = flat (t + m) y
+  refine funext fun y ↦ (?_ : flat t (y - m) = flat (t + m) y)
   unfold flat
   by_cases h : y - m < t
   · rw [if_pos h, if_pos (by omega : y < t + m)]
@@ -208,7 +203,8 @@ theorem slid_flat (t m z : ℤ) :
     · rw [if_neg h, if_neg (by omega : ¬ y - m < t), if_neg (by omega : ¬ y < t + (m - 1))]
 
 theorem gap_flat (p q : ℤ) : gap (flat p) (flat q) = ((max p q - min p q).toNat : ℕ) := by
-  have h : {y : ℤ | flat p y ≠ flat q y} = (Finset.Ico (min p q) (max p q) : Finset ℤ) := by
+  have h : {y : ℤ | flat p y ≠ flat q y} =
+      ((Finset.Ico (min p q) (max p q) : Finset ℤ) : Set ℤ) := by
     refine Set.ext fun y ↦ ?_
     rw [Finset.mem_coe, Finset.mem_Ico]
     change flat p y ≠ flat q y ↔ _
@@ -515,20 +511,21 @@ theorem moved_state {C X R R' : Set (Site D)} {s a : Site D → ℤ → ZMod 2} 
     by_cases hv : v ∈ R'
     · exact Or.inr (hdone v hv).2.2
     · exact Or.inl (hwait v hv).1
-  refine ⟨?_, fun v y ↦ ?_, fun u ↦ ?_⟩
+  refine ⟨?_, fun v y ↦ (?_ :
+    (∃ z, (if v = x₀ ∧ z - g v + h v < z₀ then z - g v + h v - 1 else z - g v + h v) = y) ∨
+      state a h x₀ z₀ v y = state a h x₀ z₀ v (y + 1) ∧
+        ∃ z, (if v = x₀ ∧ z - g v + h v < z₀ then z - g v + h v - 1 else z - g v + h v) = y + 1),
+    fun u ↦ ?_⟩
   · obtain ⟨M, hM⟩ := hbound
-    refine ⟨M + 2, fun v z ↦ ?_⟩
+    refine ⟨M + 2, fun v z ↦ (?_ :
+      |(if v = x₀ ∧ z - g v + h v < z₀ then z - g v + h v - 1 else z - g v + h v) - z| ≤ M + 2)⟩
     have h₁ := abs_le.1 (hM v)
     have h₂ := hh v
-    change |(if v = x₀ ∧ z - g v + h v < z₀ then z - g v + h v - 1 else z - g v + h v) - z| ≤ M + 2
     rw [abs_le]
     split_ifs
     · constructor <;> omega
     · constructor <;> omega
-  · change (∃ z, (if v = x₀ ∧ z - g v + h v < z₀ then z - g v + h v - 1 else z - g v + h v) = y) ∨
-      state a h x₀ z₀ v y = state a h x₀ z₀ v (y + 1) ∧
-        ∃ z, (if v = x₀ ∧ z - g v + h v < z₀ then z - g v + h v - 1 else z - g v + h v) = y + 1
-    by_cases h₁ : v = x₀ ∧ y < z₀
+  · by_cases h₁ : v = x₀ ∧ y < z₀
     · by_cases h₂ : y + 1 < z₀
       · refine Or.inl ⟨y + 1 + g v - h v, ?_⟩
         have h₃ : v = x₀ ∧ y + 1 + g v - h v - g v + h v < z₀ := ⟨h₁.1, by omega⟩
@@ -553,11 +550,10 @@ theorem moved_state {C X R R' : Set (Site D)} {s a : Site D → ℤ → ZMod 2} 
       omega
   · rcases hg u with hC | ⟨hX, hconst⟩
     · exact Or.inl hC
-    refine Or.inr ⟨fun v hv z ↦ ?_, ?_⟩
+    refine Or.inr ⟨fun v hv z ↦ (hs v (hX v hv) z).trans (?_ :
+      a v (z - g v) = state a h x₀ z₀ v
+        (if v = x₀ ∧ z - g v + h v < z₀ then z - g v + h v - 1 else z - g v + h v)), ?_⟩
     · -- the same spin
-      rw [hs v (hX v hv) z]
-      change a v (z - g v) = state a h x₀ z₀ v
-        (if v = x₀ ∧ z - g v + h v < z₀ then z - g v + h v - 1 else z - g v + h v)
       by_cases h₁ : v = x₀ ∧ z - g v + h v < z₀
       · have h₀ := h₁.2
         have h₂ : v = x₀ ∧ z - g v + h v - 1 < z₀ := ⟨h₁.1, by omega⟩
@@ -572,17 +568,17 @@ theorem moved_state {C X R R' : Set (Site D)} {s a : Site D → ℤ → ZMod 2} 
     · by_cases hslice : ∃ w, Around u w ∧ w ∈ R ∧ w c = x₀ c
       · -- next to the slice
         obtain ⟨w, hw, hwR, hwc⟩ := hslice
-        refine ⟨γ w - g w, Or.inr ⟨fun v hv ↦ ⟨w, hwR, hwc, fun j ↦ ?_⟩, fun v hv z ↦ ?_⟩⟩
+        refine ⟨γ w - g w, Or.inr ⟨fun v hv ↦ ⟨w, hwR, hwc, fun j ↦ ?_⟩, fun v hv z ↦ (?_ :
+          z + (γ w - g w) - 1 ≤
+              (if v = x₀ ∧ z - g v + h v < z₀ then z - g v + h v - 1 else z - g v + h v) ∧
+            (if v = x₀ ∧ z - g v + h v < z₀ then z - g v + h v - 1 else z - g v + h v) ≤
+              z + (γ w - g w) + 1)⟩⟩
         · have h₁ := hv j
           have h₂ := hw j
           rw [abs_le]
           constructor <;> omega
         · have h₁ := hconst v w hv hw
           have h₂ := (hγ v w h₁).1
-          change z + (γ w - g w) - 1 ≤
-              (if v = x₀ ∧ z - g v + h v < z₀ then z - g v + h v - 1 else z - g v + h v) ∧
-            (if v = x₀ ∧ z - g v + h v < z₀ then z - g v + h v - 1 else z - g v + h v) ≤
-              z + (γ w - g w) + 1
           by_cases h₃ : v = x₀ ∧ z - g v + h v < z₀
           · have h₄ : v ∉ R' := by
               rw [h₃.1]
@@ -616,15 +612,15 @@ theorem moved_state {C X R R' : Set (Site D)} {s a : Site D → ℤ → ZMod 2} 
               · exact hslice ⟨u, hself, h₂.1, h₄⟩
               · exact hslice ⟨v, hv, h₁.2.2 h₂.1, by omega⟩
             · rw [(hwait v hvR).1, (hwait u huR).1, h₁.1]
-        refine ⟨h u - g u, Or.inl fun v hv z ↦ ?_⟩
+        refine ⟨h u - g u, Or.inl fun v hv z ↦ (?_ :
+          (if v = x₀ ∧ z - g v + h v < z₀ then z - g v + h v - 1 else z - g v + h v) =
+            z + (h u - g u))⟩
         have h₁ : ¬ (v = x₀ ∧ z - g v + h v < z₀) := by
           intro h'
           refine hslice ⟨v, hv, ?_, ?_⟩
           · rw [h'.1]
             exact hx₀
           · rw [h'.1]
-        change (if v = x₀ ∧ z - g v + h v < z₀ then z - g v + h v - 1 else z - g v + h v) =
-          z + (h u - g u)
         rw [if_neg h₁, hall v hv, hconst v u hv hself]
         ring
 
@@ -678,7 +674,8 @@ theorem card_touching_eq {Λ : Finset (Site (D + 1))} {Q : Finset (Site D)}
   refine Finset.sum_congr rfl fun p _ ↦ ?_
   have hinj : Function.Injective fun z : ℤ ↦ ((up p.1 z, p.2) : Bond (D + 1)) := by
     intro z z' h
-    have h' : up p.1 z = up p.1 z' := congrArg Prod.fst h
+    have h₀ := congrArg Prod.fst h
+    have h' : up p.1 z = up p.1 z' := h₀
     exact congrFun h' 0
   rw [← hinj.encard_image, ← Set.encard_coe_eq_coe_finsetCard]
   refine congrArg Set.encard (Set.ext fun b ↦ ?_)
@@ -1201,11 +1198,8 @@ theorem exists_lowering (hS : ∀ v, g v ≠ 0 → v ∈ S) {K : ℕ} (hK : ∀ 
       refine ⟨[], fun l hl ↦ absurd hl List.not_mem_nil, Nat.zero_le _, fun a _ ↦ ?_⟩
       change raised a (fun v ↦ max (min (g v) 0) (-((0 : ℕ) : ℤ))) = a
       funext v y
-      have e : max (min (g v) 0) (-((0 : ℕ) : ℤ)) = 0 := by
-        rw [Nat.cast_zero, neg_zero]
-        exact max_eq_right (min_le_right _ _)
-      unfold raised
-      rw [e, sub_zero]
+      have e : y - max (min (g v) 0) (-((0 : ℕ) : ℤ)) = y := by omega
+      exact congrArg (a v) e
     | succ j ih =>
       intro hj
       obtain ⟨L, hL, hlen, hpath⟩ := ih (Nat.le_of_succ_le hj)
@@ -1401,10 +1395,8 @@ theorem conf_outside (hS : ∀ v, g v ≠ 0 → v ∈ S) {K B : ℕ} (hK : ∀ v
     have h₄ : heights (base g l.back l.level) (swept g S l.back l.level) l.cell v = 0 :=
       (heights_of_not fun h ↦ h₂ h.1).trans h₃
     have h₅ : v ≠ l.cell := fun e ↦ h₂ (by rw [e]; exact hl)
-    rw [state_other a _ z₀ h₅]
-    funext y
-    change a v (y - heights (base g l.back l.level) (swept g S l.back l.level) l.cell v) = a v y
-    rw [h₄, sub_zero]
+    rw [state_other a _ z₀ h₅, h₄]
+    exact funext fun y ↦ congrArg (a v) (sub_zero y)
   · intro v y
     have h₁ := base_bounds hK l.back l.level v
     have h₂ := h₁.1

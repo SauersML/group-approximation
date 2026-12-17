@@ -225,6 +225,7 @@ theorem escapes_cylinder (Q : Finset (Site k)) (p q : ℕ) :
       unfold ground
       rw [e, if_neg h₁, if_neg h₂]
 
+open scoped Classical in
 theorem mem_flatInterfaces {U : Finset (Site (k + 1))} :
     U ∈ flatInterfaces D ↔ U ⊆ D ∧ NoBubble (bd (spins (ground k) U)) := by
   unfold flatInterfaces

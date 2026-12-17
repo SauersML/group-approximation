@@ -302,7 +302,7 @@ theorem setting (hk : 2 ≤ m + 1) {Λ₀ D : Finset (Site (m + 1 + 1))}
     have h₁ := (hdata i hi).1
     unfold flatInterfaces at h₁
     rw [stack_columns]
-    exact (Finset.mem_filter.1 h₁).2
+    exact ((@Finset.mem_filter _ _ (_) _ _).1 h₁).2
   · -- outside the region there is the ground state
     have h₁ : x ∉ remove i.1 i.2 := fun h' ↦ hx (hD i hi h')
     rw [stack_columns]
@@ -320,7 +320,7 @@ theorem setting (hk : 2 ≤ m + 1) {Λ₀ D : Finset (Site (m + 1 + 1))}
     rw [← h₁] at h₃ hGV
     exact Sigma.ext (eq_of_remove_eq hk hU hV hGU hGV h₃) (heq_of_eq h₁)
   · obtain ⟨h₁, h₂⟩ := Finset.mem_filter.1 hq
-    obtain ⟨i, hi, e⟩ := Finset.mem_image.1 h₁
+    obtain ⟨i, hi, e⟩ := (@Finset.mem_image _ _ (_) _ _ _).1 h₁
     exact ⟨i, hi, e, h₂⟩
 
 /-- **The paths of step B end at the interface without the group.** -/

@@ -331,8 +331,6 @@ theorem escapes_sdiff (hC : Escapes η C) (hD : Escapes η D) (hPD : ∀ x ∈ P
     obtain ⟨i, h⟩ := hC x hxC
     exact ⟨i, h.imp (fun h n ↦ key _ (h n)) fun h n ↦ key _ (h n)⟩
 
-theorem eq_one_of_ne_zero : ∀ a : ZMod 2, a ≠ 0 → a = 1 := by decide
-
 /-- **From a long cylinder to the true law.**  In `C` the interface seldom goes above the height
 `a₁` or down to `b₁`.  The spins in `C \ D` are frozen, those with the value `0` above `a₃` and
 those with the value `1` at most at `b₃`.  Then in `D` the interface seldom goes above `a₂` or down

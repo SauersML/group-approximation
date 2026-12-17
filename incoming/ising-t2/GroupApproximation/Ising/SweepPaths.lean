@@ -118,7 +118,7 @@ theorem eq_or_eq_symmDiff {U V : Finset (Site (D + 1))} {x : Site (D + 1)}
       exact hne y e
 
 /-- The cells at distance at most `r` from `J`. -/
-def nearby (J : Finset (Site D)) (r : ℤ) : Finset (Site D) :=
+noncomputable def nearby (J : Finset (Site D)) (r : ℤ) : Finset (Site D) :=
   J.biUnion fun w ↦ Fintype.piFinset fun j ↦ Finset.Icc (w j - r) (w j + r)
 
 theorem mem_nearby {J : Finset (Site D)} {r : ℤ} {v : Site D} :
@@ -680,17 +680,17 @@ theorem Setting.exists_labelled (h : Setting η Λ s κ g S C X T a I H B R M N)
         (hsub i (j' + 1)) ?_ (hspins' i hi j' hj' 1 le_rfl)
       rw [hspins i hi 0 (Nat.zero_le _), hfirst i hi]
   · refine hstarts r hr l V _ fun q hq ↦ ?_
-    obtain ⟨h₁, h₂, h₃⟩ := Finset.mem_filter.1 hq
+    obtain ⟨h₁, h₂, h₃⟩ := (@Finset.mem_filter _ _ (_) _ _).1 hq
     obtain ⟨h₄, h₅⟩ := mem_steps.1 h₁
     exact ⟨h₄, h₅, congrArg Prod.fst h₂, congrArg Prod.snd h₂, h₃⟩
   · refine hlabels y _ fun l hl ↦ ?_
-    obtain ⟨q, hq, h₂⟩ := Finset.mem_image.1 hl
+    obtain ⟨q, hq, h₂⟩ := (@Finset.mem_image _ _ (_) _ _ _).1 hl
     obtain ⟨h₁, _, h₃⟩ := Finset.mem_filter.1 hq
     obtain ⟨h₄, h₅⟩ := mem_steps.1 h₁
     exact ⟨q.1, h₄, q.2, h₅, h₂, h₃⟩
   · refine hsets r hr W hW l _ fun U' hU' ↦ ?_
     obtain ⟨q, hq, h₂⟩ := Finset.mem_image.1 hU'
-    obtain ⟨h₁, h₃, h₆⟩ := Finset.mem_filter.1 hq
+    obtain ⟨h₁, h₃, h₆⟩ := (@Finset.mem_filter _ _ (_) _ _).1 hq
     obtain ⟨h₄, h₅⟩ := mem_steps.1 h₁
     exact ⟨q.1, h₄, q.2, h₅, congrArg Prod.fst h₃, congrArg Prod.snd h₃, h₆, h₂⟩
   · rw [hspins i hi 0 (Nat.zero_le _), hfirst i hi]

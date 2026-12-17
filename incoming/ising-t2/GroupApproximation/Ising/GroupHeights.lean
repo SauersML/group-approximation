@@ -60,16 +60,16 @@ theorem flat_outside_of_escapes (hk : 2 ≤ k) (hF : Separate F) {Q : Finset (Ce
     · have h₂ : b y = flat 0 := by
         by_contra hne
         exact hy (hfin.mem_toFinset.2 hne)
-      change b y - flat 0 = 0
-      rw [h₂, sub_self]
+      have h₃ : b y - flat 0 = 0 := by rw [h₂, sub_self]
+      exact h₃
     · have h₂ : b y = b (y + dir i) := by
         by_contra hne
         have h₃ : Piece.face y i ∈ bad b := hne
         have h₄ : conf F y ≠ conf F (y + dir i) :=
           bad_subset_compose P hF.isFamily (Finset.mem_insert_of_mem hb) h₃
         exact h₄ ((h y hy).trans (h (y + dir i) hy').symm)
-      change b y - flat 0 = b (y + dir i) - flat 0
-      rw [h₂]
+      have h₃ : b y - flat 0 = b (y + dir i) - flat 0 := by rw [h₂]
+      exact h₃
   exact sub_eq_zero.1 h₁
 
 /-- The same if the complement of `Q` is connected through common faces. -/
@@ -271,7 +271,6 @@ theorem exists_near_on_line (hk : 2 ≤ k) {b : Cell k → Col} (hb : IsStandard
       have h₂ : (u + (Pi.single i (s * (j : ℤ)) : Cell k) +
           (Pi.single i' (1 * (t : ℤ)) : Cell k)) i = u i + s * (j : ℤ) := by
         rw [Contours.add_single_ne _ hi'.symm, Contours.add_single_same]
-      change y i = u i + s * (j : ℤ)
       rcases hy' with e | e
       · rw [e] at h₂
         exact h₂

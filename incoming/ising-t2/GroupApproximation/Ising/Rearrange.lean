@@ -396,7 +396,6 @@ theorem straighten_eq_shift (P : Facts k) (hb : IsConfig 0 b) {a' : Cell k → C
     (h₂ : ∀ x, ¬ Regular (b x) → a' x = flat T) :
     straighten b a = fun x ↦ shift (height (b x)) (a' x) := by
   funext x
-  change straighten b a x = shift (height (b x)) (a' x)
   by_cases hr : Regular (b x)
   · rw [straighten_of_regular hr]
     exact h₁ x hr

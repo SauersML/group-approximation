@@ -241,7 +241,7 @@ theorem Labelled.glue (h₁ : Labelled β η Λ s K₁ m U₁ v₁ label₁)
     intro r hr l V
     rcases l with l | l
     · refine (Finset.card_le_card fun q hq ↦ ?_).trans ((h₁.starts r hr l V).trans hK₁)
-      obtain ⟨hq₁, hq₂, hq₃⟩ := Finset.mem_filter.1 hq
+      obtain ⟨hq₁, hq₂, hq₃⟩ := (@Finset.mem_filter _ _ (_) _ _).1 hq
       obtain ⟨hs, h' | ⟨t, ht, _⟩⟩ := key q hq₁
       · rw [Ll _ _ h'] at hq₂
         rw [Ul _ hs (q.2 + r) (by omega)] at hq₃
@@ -252,7 +252,7 @@ theorem Labelled.glue (h₁ : Labelled β η Λ s K₁ m U₁ v₁ label₁)
         fun q ↦ label₂ q.1 q.2 = l ∧ U₂ q.1 (q.2 + r) = V).image
           fun p ↦ (⟨p.1, m p.1 + p.2⟩ : (_ : ι) × ℕ)) fun q hq ↦ ?_)
         (Finset.card_image_le.trans (le_trans ?_ hK₂))
-      · obtain ⟨hq₁, hq₂, hq₃⟩ := Finset.mem_filter.1 hq
+      · obtain ⟨hq₁, hq₂, hq₃⟩ := (@Finset.mem_filter _ _ (_) _ _).1 hq
         obtain ⟨hs, h' | ⟨t, ht, ht'⟩⟩ := key q hq₁
         · rw [Ll _ _ h'] at hq₂
           exact absurd hq₂ Sum.inl_ne_inr
@@ -287,7 +287,7 @@ theorem Labelled.glue (h₁ : Labelled β η Λ s K₁ m U₁ v₁ label₁)
       (t := (A₁.image Sum.inl ∪ A₂.image Sum.inr : Finset (Lab₁ ⊕ Lab₂))) fun l hl ↦ ?_)
       ((Finset.card_union_le _ _).trans ((Nat.add_le_add (Finset.card_image_le.trans c₁)
         (Finset.card_image_le.trans c₂)).trans hsum))
-    obtain ⟨q, hq, e⟩ := Finset.mem_image.1 hl
+    obtain ⟨q, hq, e⟩ := (@Finset.mem_image _ _ (_) _ _ _).1 hl
     obtain ⟨hq₁, hq₂, hq₃⟩ := Finset.mem_filter.1 hq
     obtain ⟨hs, h' | ⟨t, ht, ht'⟩⟩ := key q hq₁
     · rw [Ul _ hs (q.2 + 1) h', Ul _ hs q.2 h'.le] at hq₂
@@ -309,7 +309,7 @@ theorem Labelled.glue (h₁ : Labelled β η Λ s K₁ m U₁ v₁ label₁)
     rcases l with l | l
     · refine (Finset.card_le_card fun V hV ↦ ?_).trans ((h₁.sets r hr W hW l).trans hK₁)
       obtain ⟨q, hq, e⟩ := Finset.mem_image.1 hV
-      obtain ⟨hq₁, hq₂, hq₃⟩ := Finset.mem_filter.1 hq
+      obtain ⟨hq₁, hq₂, hq₃⟩ := (@Finset.mem_filter _ _ (_) _ _).1 hq
       obtain ⟨hs, h' | ⟨t, ht, _⟩⟩ := key q hq₁
       · rw [Ll _ _ h'] at hq₂
         rw [Ul _ hs (q.2 + r) (by omega)] at hq₃ e
@@ -319,7 +319,7 @@ theorem Labelled.glue (h₁ : Labelled β η Λ s K₁ m U₁ v₁ label₁)
         exact absurd hq₂ Sum.inr_ne_inl
     · refine (Finset.card_le_card fun V hV ↦ ?_).trans ((h₂.sets r hr W hW l).trans hK₂)
       obtain ⟨q, hq, e⟩ := Finset.mem_image.1 hV
-      obtain ⟨hq₁, hq₂, hq₃⟩ := Finset.mem_filter.1 hq
+      obtain ⟨hq₁, hq₂, hq₃⟩ := (@Finset.mem_filter _ _ (_) _ _).1 hq
       obtain ⟨hs, h' | ⟨t, ht, ht'⟩⟩ := key q hq₁
       · rw [Ll _ _ h'] at hq₂
         exact absurd hq₂ Sum.inl_ne_inr

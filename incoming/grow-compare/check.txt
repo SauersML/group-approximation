@@ -1,0 +1,4 @@
+# grow-compare, 2026-12-17 13:26: Random growth: comparison of flips in a window after a short time
+GroupApproximation.Growth.Compare.GoodPart GroupApproximation.Growth.Compare.goodPart
+GroupApproximation.Growth.Compare.RestBound GroupApproximation.Growth.Compare.restBound
+GroupApproximation.Growth.Compare.OneTime GroupApproximation.Growth.Compare.oneTime

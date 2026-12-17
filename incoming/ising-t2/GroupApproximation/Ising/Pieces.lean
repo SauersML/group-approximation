@@ -130,9 +130,7 @@ theorem notMem_of_no_hor {V : Finset (Site (D + 1))} {u : Site D}
       by_contra hn
       refine h (z + n) (mem_bdry.2 ?_)
       change ind V (up u (z + n)) + ind V (up u (z + n) + (Pi.single 0 1 : Site (D + 1))) ≠ 0
-      have e : z + (n : ℤ) + 1 = z + ((n + 1 : ℕ) : ℤ) := by
-        push_cast
-        ring
+      have e : z + (n : ℤ) + 1 = z + ((n + 1 : ℕ) : ℤ) := by omega
       rw [up_vert, e, ind_of_mem ih, ind_of_notMem hn, add_zero]
       exact one_ne
   obtain ⟨R, _, hR⟩ := exists_bound V
@@ -149,9 +147,7 @@ theorem const_vert {ρ : Site (D + 1) → ZMod 2} {v : Site D} {lo : ℤ} (n : �
   | succ n ih =>
     have h₂ : ρ (up v (lo + n)) + ρ (up v (lo + n) + (Pi.single 0 1 : Site (D + 1))) = 0 :=
       h (lo + n) (by omega) (by omega)
-    have e : lo + (n : ℤ) + 1 = lo + ((n + 1 : ℕ) : ℤ) := by
-      push_cast
-      ring
+    have e : lo + (n : ℤ) + 1 = lo + ((n + 1 : ℕ) : ℤ) := by omega
     rw [up_vert, e] at h₂
     rw [← eq_of_add_eq_zero h₂]
     exact ih fun z hz hz' ↦ h z hz (by omega)
@@ -523,8 +519,9 @@ end Strings
 section Count
 
 /-- The plaquettes close to `p`. -/
-def ball (p : Bond (D + 1)) : Finset (Bond (D + 1)) :=
-  (Fintype.piFinset fun k ↦ Finset.Icc (p.1 k - 4) (p.1 k + 4)) ×ˢ Finset.univ
+noncomputable def ball (p : Bond (D + 1)) : Finset (Bond (D + 1)) :=
+  (Fintype.piFinset fun k ↦ Finset.Icc (p.1 k - 4) (p.1 k + 4)) ×ˢ
+    (Finset.univ : Finset (Fin (D + 1)))
 
 theorem mem_ball {p q : Bond (D + 1)} : q ∈ ball p ↔ Close p q := by
   unfold ball

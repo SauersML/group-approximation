@@ -242,7 +242,7 @@ theorem base_le {p : Piece k} {v : Cell k} (h : v ∈ p.verts) (j : Fin k) :
     exact h'.2 j
 
 /-- The `3 ^ k` cells around `y`. -/
-def block (y : Cell k) : Finset (Cell k) :=
+noncomputable def block (y : Cell k) : Finset (Cell k) :=
   Fintype.piFinset fun j ↦ Finset.Icc (y j - 1) (y j + 1)
 
 theorem card_block (y : Cell k) : (block y).card = 3 ^ k := by

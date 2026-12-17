@@ -544,12 +544,12 @@ theorem exists_moved (hk : 2 ≤ k) {Λ U B : Finset (Site (k + 1))} {G : Finset
       have h₁ : (fun j ↦ u j + 1 : Cell k) ∈ vset (bad (conf G)) := by
         refine ⟨Piece.cell v, hr, fun j ↦ ?_⟩
         have h := hv j
-        change v j ≤ u j + 1 ∧ u j + 1 ≤ v j + 1
-        omega
+        have h' : v j ≤ u j + 1 ∧ u j + 1 ≤ v j + 1 := by omega
+        exact h'
       refine ⟨_, h₁, fun j ↦ ?_⟩
       have h := hw j
-      change w j ≤ u j + 1 ∧ u j + 1 ≤ w j + 1
-      omega
+      have h' : w j ≤ u j + 1 ∧ u j + 1 ≤ w j + 1 := by omega
+      exact h'
     · refine Or.inr ⟨fun v hv z ↦ ?_, 0, Or.inl fun v _ z ↦ (add_zero z).symm⟩
       have h₁ : Stack.up v z ∉ B := fun h ↦ by
         have h₂ : site v z ∈ flips t G := hB h
@@ -761,9 +761,20 @@ theorem card_labels_le (hk : 2 ≤ k) (hT : T ⊆ capped M Λ) (y : Site (k + 1)
   rw [Finset.card_sigma]
   refine (Finset.sum_le_card_nsmul 𝒢 _ ((3 * M) ^ 2 * (3 * M) ^ 2) fun G hG ↦ ?_).trans
     (le_of_eq (smul_eq_mul _ _))
-  change (flips 0 G ×ˢ Finset.range ((3 * M) ^ 2)).card ≤ _
-  rw [Finset.card_product, Finset.card_range]
-  exact Nat.mul_le_mul_right _ (card_flips_le hk (hmem G hG).1 (hmem G hG).2 0)
+  have h : (flips 0 G ×ˢ Finset.range ((3 * M) ^ 2)).card ≤ (3 * M) ^ 2 * (3 * M) ^ 2 := by
+    rw [Finset.card_product, Finset.card_range]
+    exact Nat.mul_le_mul_right _ (card_flips_le hk (hmem G hG).1 (hmem G hG).2 0)
+  exact h
+
+/-- `Finset.mem_filter`, with the decision procedure that occurs in the statement. -/
+private theorem mem_filter_of {α : Type*} {p : α → Prop} {h : DecidablePred p} {s : Finset α}
+    {x : α} : x ∈ Finset.filter p s ↔ x ∈ s ∧ p x :=
+  Finset.mem_filter
+
+/-- `Finset.mem_image`, with the decision procedure that occurs in the statement. -/
+private theorem mem_image_of {α γ : Type*} {h : DecidableEq γ} {f : α → γ} {s : Finset α}
+    {y : γ} : y ∈ Finset.image f s ↔ ∃ x ∈ s, f x = y :=
+  Finset.mem_image
 
 /-- **The paths satisfy the conditions of `Bubbles.Labelled`.**  Let the groups of the interfaces in
 `T` have excess at most `M`, and let these interfaces stay in the slab in which all spins of `D` are
@@ -809,8 +820,8 @@ theorem exists_labelled (hk : 2 ≤ k) : ∃ c : ℝ, 0 ≤ c ∧ ∀ (β : ℝ)
   · -- the label and the state determine the step
     intro r' _ l V
     refine (Finset.card_le_one.2 fun q hq q' hq' ↦ ?_).trans hK₁
-    obtain ⟨-, hl, hV⟩ := Finset.mem_filter.1 hq
-    obtain ⟨-, hl', hV'⟩ := Finset.mem_filter.1 hq'
+    obtain ⟨-, hl, hV⟩ := mem_filter_of.1 hq
+    obtain ⟨-, hl', hV'⟩ := mem_filter_of.1 hq'
     obtain ⟨⟨U, G⟩, j⟩ := q
     obtain ⟨⟨U', G'⟩, j'⟩ := q'
     have e : label ⟨U, G⟩ j = label ⟨U', G'⟩ j' := hl.trans hl'.symm
@@ -837,8 +848,8 @@ theorem exists_labelled (hk : 2 ≤ k) : ∃ c : ℝ, 0 ≤ c ∧ ∀ (β : ℝ)
       exact ⟨hg.isStd (Groups.one_le_root hk), separate_of_mem hk h.1 hGU,
         fun b hb ↦ (Frame.walls_of_interface hk h.1).2.2 b (hg.subset hb), h.2 G hGU, hG₂⟩
     refine (card_labels_le hk hT y h𝒢 _ fun l hl ↦ ?_).trans ((Nat.cast_le (α := ℝ)).1 ?_)
-    · obtain ⟨q, hq, e⟩ := Finset.mem_image.1 hl
-      obtain ⟨hq₁, -, hq₂⟩ := Finset.mem_filter.1 hq
+    · obtain ⟨q, hq, e⟩ := mem_image_of.1 hl
+      obtain ⟨hq₁, -, hq₂⟩ := mem_filter_of.1 hq
       obtain ⟨hq₃, hq₄⟩ := Bubbles.mem_steps.1 hq₁
       exact ⟨q.1, hq₃, q.2, hq₄, hq₂, e⟩
     · rw [Nat.cast_mul, Nat.cast_mul, Nat.cast_pow, Nat.cast_mul, Nat.cast_ofNat]
@@ -847,10 +858,10 @@ theorem exists_labelled (hk : 2 ≤ k) : ∃ c : ℝ, 0 ≤ c ∧ ∀ (β : ℝ)
   · -- a configuration contains at most one state with a given label
     intro r' hr' V _ l
     refine (Finset.card_le_one.2 fun S hS S' hS' ↦ ?_).trans hK₁
-    obtain ⟨q, hq, e⟩ := Finset.mem_image.1 hS
-    obtain ⟨q', hq', e'⟩ := Finset.mem_image.1 hS'
-    obtain ⟨hq₁, hl, hV⟩ := Finset.mem_filter.1 hq
-    obtain ⟨hq₁', hl', hV'⟩ := Finset.mem_filter.1 hq'
+    obtain ⟨q, hq, e⟩ := mem_image_of.1 hS
+    obtain ⟨q', hq', e'⟩ := mem_image_of.1 hS'
+    obtain ⟨hq₁, hl, hV⟩ := mem_filter_of.1 hq
+    obtain ⟨hq₁', hl', hV'⟩ := mem_filter_of.1 hq'
     obtain ⟨⟨U, G⟩, j⟩ := q
     obtain ⟨⟨U', G'⟩, j'⟩ := q'
     obtain ⟨hi, hj⟩ := Bubbles.mem_steps.1 hq₁

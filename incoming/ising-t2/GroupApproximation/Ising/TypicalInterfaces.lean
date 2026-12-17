@@ -78,6 +78,7 @@ noncomputable def typicalInterfaces (C : ℝ) (L : ℕ) (𝒥 : Finset (Finset (
   (capped L Λ).filter fun U ↦
     IsTypical (Real.log L) (C * Real.log L / 8 - 1) (Real.log L) 𝒥 U
 
+open scoped Classical in
 theorem mem_typicalInterfaces {C : ℝ} {𝒥 : Finset (Finset (Walls.Cell k))}
     {Λ : Finset (Site (k + 1))} : U ∈ typicalInterfaces C L 𝒥 Λ ↔
       U ∈ capped L Λ ∧ IsTypical (Real.log L) (C * Real.log L / 8 - 1) (Real.log L) 𝒥 U := by
@@ -211,7 +212,7 @@ theorem weight_nonneg (β : ℝ) (Q : Finset (Site k)) (H : ℕ)
 /-! ## 5. The groups that can stand over the base -/
 
 /-- The box that contains all cells near the walls over a base in the box of side `L`. -/
-def wideBox (k L : ℕ) : Finset (Walls.Cell k) :=
+noncomputable def wideBox (k L : ℕ) : Finset (Walls.Cell k) :=
   Fintype.piFinset fun _ ↦ Finset.Icc 0 ((L : ℤ) + 1)
 
 theorem mem_wideBox {u : Walls.Cell k} :

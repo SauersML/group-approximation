@@ -148,8 +148,12 @@ theorem mem_cylinder {Q : Finset (Site k)} {p q : ℕ} {x : Site (k + 1)} :
   · rintro ⟨y, hy, e⟩
     have h := Finset.mem_product.1 hy
     have h₁ := Finset.mem_Ico.1 h.1
-    have e₁ : x 0 = y.1 := by subst e; rfl
-    have e₂ : Fin.tail x = y.2 := by subst e; rfl
+    have e₁ : x 0 = y.1 := by
+      subst e
+      exact Fin.cons_zero (α := fun _ ↦ ℤ) y.1 y.2
+    have e₂ : Fin.tail x = y.2 := by
+      subst e
+      exact Fin.tail_cons (α := fun _ ↦ ℤ) y.1 y.2
     rw [e₁, e₂]
     exact ⟨h₁.1, h₁.2, h.2⟩
   · intro h
