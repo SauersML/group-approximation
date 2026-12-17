@@ -38,3 +38,5 @@ for `G(0,x)`, and the Poincare inequality gives an upper bound, both in terms of
 - `wall_check.c`: fact 10, near ties along a wall, on three small graphs; spins summed completely, couplings sampled, with standard errors. No violation; for one bond and `t = 1` nearly an equality.
 - `planted.c`, `planted_all.sh`, `planted_check.py`: is the mean of `<s_0 s_x>^2` for fair signs at most that for signs with weight `Zhat`? No violation on 3 to 5 points (search with rounding, with a control), and yes at five exact points of the graph of attempt 5.
 - `temps.py`: the temperatures that the mean over `h` would give for couplings `+-1`.
+- `threshold.c`: from which `n` on is the mean of `<s_0 s_x>^2` with weight `Zhat^n` above the one for fair signs? On 4 points somewhere between 0.25 and 0.5.
+- `convex.c`: the same for all increasing convex functions of `|<s_0 s_x>|` and `n = 1`: no violation on 3 to 5 points, with a control; and the threshold `1 - 2^-k` for `k` double bonds in series.
