@@ -1,0 +1,3 @@
+# zz-limits2, 2026-12-17 02:38: Two proofs outside the hourly build without their raised limits; lands file by file where the build passes
+GroupApproximation.BooneHigman.Metabelian.PureCharPrimeEHighArtinHasseAlg
+GroupApproximation.BooneHigman.Metabelian.SuslinR2IndDilate
