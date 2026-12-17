@@ -38,7 +38,7 @@ Not checked: novelty; the contents of Israel's papers and book; the theorems on 
 4. *The last sentence.* The reason is not that the waves are not integrable: cos(2 pi x) on the line is not integrable either. The reason is that for a potential of |x| with L^1 norm 1 the gain at length l is at best of order l^{-(d-1)/2} (the count in Section 7 of the first text), while the error is the same for all l. So order is found only up to some length. This holds in dimension two as well as in dimension three.
 
 **Sources of the claim page.**
-- *Ruelle*, J. Stat. Phys. 180 (2020), 1002-1009: the quoted words are there, for dimension three and higher and for interactions that need not be rotation invariant, and his definition speaks of the extremal Gibbs states. But later in the paper he restricts to interactions that decrease exponentially and have hard cores. Ours has neither, and the page should say so.
+- *Ruelle*, J. Stat. Phys. 180 (2020), 1002-1009: the quoted words are there, for dimension three and higher and for interactions that need not be rotation invariant, and the definition there speaks of the extremal Gibbs states. But later the paper restricts itself to interactions that decrease exponentially and have hard cores. Ours has neither, and the page should say so.
 - *Richthammer*, Comm. Math. Phys. 274 (2007), 81-122: in the second condition the bounding function must have a finite second moment and must also satisfy the condition on second derivatives itself. "Such a function" says less. The theorem is for Gibbs states with a Ruelle bound, for superstable potentials the tempered ones.
 - *Komatsu*, arXiv:1506.02357 = J. Stat. Mech. (2015) P08020: only the abstract was read. The model obeys the ideal-gas law, so it has no repulsive part. "Which is the attractive part of our potential with l = infinity" would be right.
 - *Israel* (1975) and *Grewe and Klein* (1977): volume and pages exist as given (Grewe and Klein: 1729-1740, two papers). The contents were not read.
@@ -92,3 +92,10 @@ The usual theorems against order on the line need int |x||phi(x)| dx to be finit
 - The exact hypotheses of the theorems against order on the line, which I know only from memory.
 - Section 7 beyond rough exponent counting.
 - No computer calculation was made; the constants were checked by hand.
+
+Later on 17 December 2026 two paragraphs of the claim page, on the question and on the method, were reworded without pronouns for the authors named there. Two pronouns in this review were replaced as well. Their content is the same. The list below names the versions on main.
+
+## Names and versions on main
+
+- `integrable-pair-potentials-can-have-a-crystal`: sha256 `1b634b51a7459e98475f6827a1b72bf043ab659ac0da3cb8c73b6fad2b8ed6c4`
+- `integrable-pair-potentials-can-have-a-crystal-proof`: sha256 `9d7e9eaf88adc9aadede22ac57ae6a2ffc51dfc28e6e9b3712b8d674fc494be3`

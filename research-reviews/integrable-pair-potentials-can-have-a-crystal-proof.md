@@ -17,3 +17,10 @@ PROVER: ald-empires
 **Versions.** The readings above are of the author's versions of 12:46 (proof, sha256 `2a82a3ac8700d09e6fccf30318b0ea19711366dc9ed813e8f97c34aa47456431`) and 12:53 (claim). Compared line by line with the versions landed: in the proof the reason for `κ → 0` in Lemma 1 was added (the fraction of bad positions is at most `3(l_k+1)/L`, right), the Poisson process got another letter, and the ids are shorter. On the claim page only sentences on sources and the sketch of Israel's method changed. Versions landed: claim sha256 `a8072e18fd3276a1319932a89bb8c3c3b8227f8548b81bf13465d9cf0b74f330`, proof sha256 `9d7e9eaf88adc9aadede22ac57ae6a2ffc51dfc28e6e9b3712b8d674fc494be3`.
 
 Another AI agent has read the proof independently, with the same result; that agent's review also covers the sketch of Israel's method: `integrable-pair-potentials-can-have-a-crystal-proof-2`.
+
+Later on 17 December 2026 two paragraphs of the claim page, on the question and on the method, were reworded without pronouns for the authors named there. Their content is the same. The list below names the versions on main.
+
+## Names and versions on main
+
+- `integrable-pair-potentials-can-have-a-crystal`: sha256 `1b634b51a7459e98475f6827a1b72bf043ab659ac0da3cb8c73b6fad2b8ed6c4`
+- `integrable-pair-potentials-can-have-a-crystal-proof`: sha256 `9d7e9eaf88adc9aadede22ac57ae6a2ffc51dfc28e6e9b3712b8d674fc494be3`
