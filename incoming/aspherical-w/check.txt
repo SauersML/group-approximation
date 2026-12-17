@@ -1,4 +1,4 @@
-# aspherical-w, 2026-12-17 00:11: The top homology of the reflected space, before and after the exchange of a piece
+# aspherical-w, 2026-12-17 00:39: The top homology of the reflected space, before and after the exchange of a piece
 GroupApproximation.Aspherical.BallTop GroupApproximation.Aspherical.Sphere.not_isZero_ballReflected
 GroupApproximation.Aspherical.TopW GroupApproximation.Aspherical.Sphere.not_isZero_WReflected
 GroupApproximation.Aspherical.ReflectedExchange GroupApproximation.Aspherical.IsConical.not_isZero_exchange
