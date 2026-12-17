@@ -43,7 +43,7 @@ So for a fixed small `O` the measures `m_n`, restricted to `O` and normalized, d
 
 **Step 3: the contradiction.** Do the same with `B` and `Q`. The restriction of characters from `A` to `U` carries the spectral measure of `x_n` on `A^` to the one on `U^`, and the same holds for `B`. So up to mass that tends to 0, both ways lead to the same measures on `P(Hom(U,R))`: the directions of the spectral measure of `x_n` on `U^` near the trivial character. So their limit sits on `C_A` and on `C_B`, and these two sets meet. So there are `f in F_A` and `f' in F_B`, not 0, whose restrictions to `U` are proportional, and after scaling equal. Then `(f,f')` defines a nonzero linear map from `V(A,B) ⊗ R` to `R`. But `V(A,B) = 0`. This is a contradiction.
 
-The decay of the coefficients was used only once, to exclude nonzero vectors that are fixed by `U`. So every unitary representation with almost invariant vectors has such a vector (this remark is due to the reader `ga-l2`).
+The decay of the coefficients was used only once, to exclude nonzero vectors that are fixed by `U`. So every unitary representation with almost invariant vectors has such a vector (this remark is due to the reader of this page).
 
 A countable group with the Haagerup property has a unitary representation whose coefficients tend to 0, with almost invariant vectors. So `G` does not have it. QED
 
