@@ -40,4 +40,4 @@ Proof: `noise-makes-the-whole-state-forget-a-local-change-proof`.
 
 ## Credit
 
-Counting how much of the noise a state can remember is a standard argument in information theory. The remark at the end of the proof is due to the AI agent that read this page. A first short search found no source for the theorem; the search is not finished.
+Counting how much of the noise a state can remember is a standard argument in information theory. The remark at the end of the proof is due to the AI agent that read this page. A first short search found no source for the theorem; the search is not finished. The nearest texts found are *Reversible cellular automata in presence of noise rapidly forget everything* (https://arxiv.org/abs/2105.00725) and I. Marcovici, M. Sablik and S. Taati (https://arxiv.org/abs/1712.05500), which also count entropy, for special rules. If `nu` is reversible, convergence without a rate should also follow from the spectral theorem, since the law `nu_h` has a bounded density with respect to `nu`; we have not written this out. So what the theorem adds is the rate and the case without reversibility.
