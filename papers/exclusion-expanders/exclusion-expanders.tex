@@ -1,0 +1,322 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in,top=.95in,bottom=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage{enumitem}
+\usepackage[hidelinks,pdftitle={Cutoff for the exclusion process on random regular graphs and transitive expanders},pdfauthor={Sauers}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\trel}{t_{\mathrm{rel}}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{1}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\setlength{\emergencystretch}{2em}
+\setlist{topsep=3pt,itemsep=1pt,parsep=0pt}
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Cutoff for the exclusion process on\\[3pt] random regular graphs and transitive expanders}\\[10pt]
+{\large Sauers}\\[4pt]
+December 2026\\[8pt]
+\begin{minipage}{.86\textwidth}\small
+AI agents, directed by the author, found the proof and wrote this text. No human expert has reviewed it.\\[4pt]
+\textbf{Abstract.} Particles of two colours sit on the vertices of a graph, and neighbours exchange their particles at random times. We show that on every expander of bounded degree with $N$ vertices the colour pattern is mixed, from every start, at time $(\frac12+o(1))\,\trel\log N$, where $\trel$ is the relaxation time of one particle. If each colour has at least $N^{1-o(1)}$ particles, then on transitive expanders and on random regular graphs this matches a lower bound that follows from a theorem of Hermon and Pymar, so the process has cutoff in total variation. We prove this lower bound on all Ramanujan graphs. In the chi-squared distance a cutoff at an unknown time was known from general theory. With $N^\alpha$ equally frequent colours, $\alpha$ small, the cutoff on Ramanujan and random regular graphs is at $\frac{1+\alpha}2\,\trel\log N$. The main step is a lower bound for the energy of $k$ particles that is good enough for all $k\le N^{1-c}$.
+\end{minipage}
+\end{center}
+
+\section{The theorem}
+
+Particles of two colours sit on the vertices of a large expander, and neighbours exchange their particles at random times. When is the colour pattern random? In the chi-squared distance, from the worst start, general theory already gives a cutoff at \emph{some} time $T$: for every $\delta>0$ the distance tends to infinity at time $(1-\delta)T$ and to $0$ at time $(1+\delta)T$. This is a case of a criterion of Chen and Saloff-Coste \cite{CS,CS2}. Here it takes two lines. The spectral gap of the process is the gap $\lambda_2$ of one particle \cite{CLR}, so the square $D(t)$ of the distance satisfies $D(t+s)\le e^{-2\lambda_2s}D(t)$; and the time $T$ with $D(T)=1$ is at least of order $\log N$, so $\lambda_2T\to\infty$. The criterion does not say where $T$ is, and it does not cover the total variation distance. For two frequent colours we find $T$ on transitive expanders and on random regular graphs, and we show that the total variation distance has a cutoff there at the same time.
+
+Let $P$ be an irreducible symmetric stochastic matrix on $N$ places. Each place holds a particle, and each particle has a colour. The particles at $x$ and $y$ change places at rate $P(x,y)$. The number of particles of each colour does not change, and the uniform distribution on the patterns with these numbers is stationary. For two colours this is the symmetric exclusion process. If all colours are different, it is the interchange process of a full deck of cards. A single particle moves with generator $P-1$. Let $0<\lambda_2\le\dots\le\lambda_N$ be the nonzero eigenvalues of $1-P$, and $\trel=1/\lambda_2$.
+
+Fix $p_0,\gamma>0$. We call $P$ an \emph{expander} if its nonzero entries off the diagonal are at least $p_0$ and $\lambda_2\ge\gamma$. The example to have in mind is simple random walk on a $d$-regular graph with a spectral gap, $d$ fixed. We call a sequence of $d$-regular graphs, $d\ge3$ fixed, \emph{close to Ramanujan} if the second largest adjacency eigenvalue is at most $2\sqrt{d-1}+o(1)$; then $P$ is simple random walk. By Friedman's theorem \cite{Fr} random $d$-regular graphs are close to Ramanujan, with probability tending to $1$.
+
+\begin{theorem}\label{main}
+There is a universal constant $\alpha_0>0$, for instance $\alpha_0=\frac1{177}$, with the following properties. Consider expanders $P$ with $N\to\infty$, with $p_0$ and $\gamma$ fixed, and let $0<\delta<1$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Let $0\le\alpha\le\alpha_0$, and let there be at most $N^{\alpha+o(1)}$ colours. At time $\frac{(1+\delta)(1+\alpha)}2\,\trel\log N$ the chi-squared distance of the pattern from uniform tends to $0$, uniformly in the starting pattern and in the numbers of particles of the colours.
+\item Let there be two colours with at least $N^{1-o(1)}$ particles each. Suppose that the symmetries of $P$ act transitively on the places, or that the graphs are close to Ramanujan. Then there are starting patterns for which the total variation distance from uniform at time $\frac{1-\delta}2\,\trel\log N$ tends to $1$.
+\item Let the graphs be close to Ramanujan, let $0\le\alpha\le1$, and let there be $N^{\alpha+o(1)}\ge2$ colours, all equally frequent. Then for all but a vanishing fraction of the starting patterns the total variation distance from uniform at time $\frac{(1-\delta)(1+\alpha)}2\,\trel\log N$ tends to $1$.
+\end{enumerate}
+\end{theorem}
+
+The total variation distance is at most half the chi-squared distance. So in the cases of (b) the exclusion process has cutoff at $\frac12\trel\log N$ in both distances, and on graphs close to Ramanujan the cutoff time grows linearly with the logarithm of the number of colours, for $\alpha\le\alpha_0$. There $\trel=(1+o(1))\frac{d}{d-2\sqrt{d-1}}$. For more colours only the lower half (c) is proved here. The full deck, on graphs close to Ramanujan, is the subject of a later paper~\cite{Full}: there the cutoff is at $\trel\log N$ for every fixed $d\ge3$.
+
+The main point is part (a). Part (b) is, on transitive networks and on random regular graphs, a short step from a theorem of Hermon and Pymar \cite[Theorem 1.4]{HP1}. It says for every network: if an eigenfunction $f$ for $\lambda_2$ is spread out, $\|f\|_1\ge k^{-1/4+\zeta}\|f\|_2$ in the norms of the uniform probability measure on the places, then $k\le N/2$ red particles need, from the worst start, at least about $2\zeta\,\trel\log k$. Here $\zeta$ may be close to $\frac14$. On transitive networks some eigenfunction is spread out, as a Gaussian one shows (Section~\ref{lower}). On random regular graphs all eigenvectors are, with probability tending to $1$ \cite{HY}. We give a direct proof, which covers all graphs close to Ramanujan.
+
+\paragraph{What was known.} For two colours, cutoff at $\frac12\trel\log N$ goes back to Diaconis and Shahshahani \cite{DS} on the complete graph with $N/2$ particles of each colour (the Bernoulli--Laplace model); see \cite{LL} for other numbers. Wilson \cite[Sections 9.1 and 9.3]{Wi} has this time as a lower bound on the hypercube and on grids. Lacoin proved cutoff at this time for the segment and the circle \cite{La1,La2,La3}; from typical starts the circle has no cutoff \cite[Theorem 1.4]{La3}. Hermon, Kozma and Salez \cite{HKS} proved it, for at least $N^{1-o(1)}$ particles of each colour, on all networks where, for every fixed $u>0$, a particle that has walked for the time $u\,\trel$ is at its starting place with probability $O(1/N)$, for instance on tori of fixed dimension and on transitive graphs of bounded degree and polynomial diameter. J. P. Chen \cite{Ch} has the limit profile on tori. On expanders the probability above is much larger. At the end of Section 1.2 of \cite{HKS} the authors write: ``our methods do not cover high-dimensional geometries such as expanders or the Boolean hypercube, and we leave their analysis to future work''. Our plan for the upper bound, to compare the energy of each layer with its dimension, is also theirs \cite[Propositions 4 and 5]{HKS}, and so is the use of a cruder constant for the large layers. On their networks $k$ particles have almost $k$ times the energy of one, as long as $k\le N^{1-c}$ (proof of Proposition 4 there). What expanders need in addition is Proposition~\ref{energy}. On every network Alon \cite[Lemma 5.3]{Al} has the energy bound $k\lambda_2-c_k$, where $c_k$ is the largest total rate inside a set of $k$ places, counted in both directions; for bounded degree $c_k$ is of order $k$. Goenka, Hermon and Schmid \cite{GHS} have cutoff for urn models that correspond to blow-ups of a fixed network, where the degree grows.
+
+On expanders the right order was known. Oliveira \cite{Ol} compared the exclusion process with independent particles and conjectured a sharper form of this comparison. Hermon and Pymar \cite{HP1} obtained $O(\log N\log\log N)$ on expanders. In October 2026 Alon \cite[Theorem 1.10]{Al} and Zhu \cite{Zh1} obtained $O(\trel\log N)$ on every network; Zhu proved the conjecture of Oliveira up to a universal constant. For the full deck Zhu \cite{Zh3} has cutoff in the $L^p$ distances, $1<p<\infty$, at a time that is known up to a constant.
+
+For many colours the formula $\frac{1+\alpha}2\trel\log N$ is known on the complete graph, for all $0\le\alpha\le1$: Scarabotti \cite{Sc} proved cutoff for random transpositions of cards of $N^\alpha$ equally frequent types, and Shen \cite{Sh} found the exact profile. According to its abstract, a preprint of Z. He \cite{He1} has the same formula, with the profile, for star transpositions. For dense networks made of a fixed number of urns, different times for colours and for distinct labels appear in conjectures of Goenka, Hermon and Schmid \cite[Conjectures 1.11--1.13]{GHS}; the abstract of \cite{He2} announces proofs. This paper is about expanders of bounded degree.
+
+For few particles, Hermon and Pymar \cite{HP3} compare up to $N^{1-c}$ labelled particles with independent ones, on transitive graphs of constant degree and up to a constant factor. They have a paper on cutoff for small numbers of particles in preparation \cite{HP2}; \cite{HKS} cites it for $o(\sqrt N)$ particles.
+
+We have not found an earlier proof of (a), nor of (c). AI agents searched the web, arXiv, zbMATH, DataCite and the papers citing the main sources, but not MathSciNet and Google Scholar. Others may have a proof under way.
+
+\paragraph{The idea.} The functions of the pattern split into layers. Layer $k$ consists of the functions that really depend on $k$ particles. Its \emph{energy} is the smallest eigenvalue of the generator (with the sign changed) on it. For two colours the layer has at most $(eN/k)^k$ dimensions. If the energy were $k\lambda_2$, as for $k$ independent particles, the layer would be gone at time $\frac12\trel\log N$, with something to spare: for $k=N^\kappa$ the energy $(1-\kappa)k\lambda_2$ would do. We prove the energy $\frac{2(1-\kappa)}{2-\kappa}\,k\lambda_2$, which is enough (Figure~\ref{fig}). Particles that are alone pay the full gap by Poincar\'e's inequality. Particles with others nearby are treated with a positive test function, made of truncated Green functions. For the remaining $k$, above $N^{1-c}$, a theorem of Zhu, for $k\le N/2$ also of Alon, takes over.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=7.6cm,y=3.7cm,>=stealth]
+\fill[black!10] plot[domain=0:0.86,samples=60] (\x,{2*(1-\x)/(2-\x)}) -- (0.86,0.14) -- (0,1) -- cycle;
+\draw[->] (0,0) -- (1.1,0) node[right] {$\kappa$};
+\draw[->] (0,0) -- (0,1.16) node[above] {energy per particle, in units of $\lambda_2$};
+\draw[very thick] plot[domain=0:1,samples=80] (\x,{2*(1-\x)/(2-\x)});
+\draw[thick,dashed] (0,1) -- (1,0);
+\draw[thick,densely dotted] (0,0.17) -- (1,0.17);
+\node[right] at (0.60,0.70) {proved: $\frac{2(1-\kappa)}{2-\kappa}$};
+\node at (0.27,0.52) {needed: $1-\kappa$};
+\node[right] at (1.0,0.17) {$c_0$};
+\draw (0,1) node[left] {$1$} (0,0) node[below left] {$0$} (1,0) node[below] {$1$};
+\draw[thin] (0.86,0.02) -- (0.86,-0.02) node[below] {$1-c$};
+\end{tikzpicture}
+\caption{Two colours: layer $k=N^\kappa$ at time $\frac12\trel\log N$. For $\kappa\le1-c$ the energy of Proposition~\ref{energy} lies above what the number of dimensions asks for. For larger $\kappa$ the constant $c_0$ of (\ref{zhu}) is enough (drawn too large).}
+\label{fig}
+\end{figure}
+
+\section{Layers}
+
+Let $L=\sum_{x<y}P(x,y)\bigl(1-(x\,y)\bigr)$, where the transposition $(x\,y)$ exchanges the contents of $x$ and $y$. It acts on every representation of the symmetric group $S_N$. For a partition $\beta$ of $N$ let $S^\beta$ be the irreducible representation, $d_\beta$ its dimension, and $k$ the number of boxes below the first row. \emph{Layer $k$} of a representation consists of its parts $S^\beta$ with this $k$, and its energy is the smallest eigenvalue of $L$ on it. The facts about representations that we use are in \cite{Sa}.
+
+Let $V_k$ be the space of functions $f(X)$ of $k$ different places $X=(x_1,\dots,x_k)$. It contains every $S^\beta$ with $k$ boxes below the first row. For a position $i$ let $X^{i\to y}$ be $X$ with $x_i$ replaced by $y$. The sum of $f(X^{i\to y})$ over all $y$ that are not places of the other $k-1$ particles is a function of $k-1$ different places. Such functions contain only partitions with at most $k-1$ boxes below the first row. So for $f$ in layer $k$ of $V_k$
+\begin{equation}\label{sum}
+\sum_{y\notin\{x_j:\,j\ne i\}}f(X^{i\to y})=0\qquad\text{for every $i$ and all places of the other $k-1$ particles.}
+\end{equation}
+Norms are plain sums over $X$. If we drop the terms in which two of the $k$ particles change places, we get
+\begin{equation}\label{form}
+\ip f{Lf}\ \ge\ \frac12\sum_X\sum_{i}\sum_{y\notin X}P(x_i,y)\bigl(f(X)-f(X^{i\to y})\bigr)^2 .
+\end{equation}
+There is a universal constant $0<c_0<1$ with
+\begin{equation}\label{zhu}
+L\ \ge\ c_0\,k\,\lambda_2\qquad\text{on every $S^\beta$ with $k$ boxes below the first row, for all $P$.}
+\end{equation}
+This is a theorem of Zhu \cite[Theorem 1.2]{Zh2}, with $c_0=\frac1{89}$. For two rows it was already in \cite{Zh1}. For $k\le N/2$ it is also due to Alon \cite[Theorem 1.7]{Al}, whose proof gives the better constant $\frac1{6\log3}$. This includes all shapes with two rows, so for two colours either theorem will do. It is equivalent, up to the constant, to a conjecture of Hermon and Salez \cite[Conjecture 2]{HS}, which strengthens the conjecture of Oliveira. That every layer $k\ge1$ has at least the energy $\lambda_2$ is the theorem of Caputo, Liggett and Richthammer \cite{CLR}. We need (\ref{zhu}) only for $k>N^{1-c}$.
+
+\section{The energy of \texorpdfstring{$k$}{k} particles}
+
+\begin{proposition}\label{energy}
+Let $0<c,\eta<1$. There is $N_0=N_0(c,\eta,p_0,\gamma)$ such that for every expander with $N\ge N_0$ and all $1\le k\le N^{1-c}$, with $\kappa=\log k/\log N$,
+\[
+L\ \ge\ k\,\lambda_2\Bigl(\frac{2(1-\kappa)}{2-\kappa}-\eta\Bigr)\qquad\text{on every $S^\beta$ with $k$ boxes below the first row.}
+\]
+\end{proposition}
+
+\noindent\emph{Proof.} Two different places with $P(x,y)>0$ are called neighbours, and $\dist$ is the graph distance. Each place has at most $1/p_0$ neighbours. The trace of $1-P$ is at most $N$, so $\lambda_2\le N/(N-1)\le2$. Let $f$ be in layer $k$ of $V_k$. For a position $i$ we write $B$ for the set of the places of the other $k-1$ particles.
+
+\paragraph{Step 1. Two kinds of particles.} Fix a whole number $R\ge2$. Let $r=\dist(x_i,B)$, infinite if $k=1$. Let $\theta(r)=0$ for $r\le1$, $\theta(r)=\pi/2$ for $r\ge R$, linear in between, and $\varphi_i(X)=\sin\theta(r)$, $\psi_i(X)=\cos\theta(r)$. If particle $i$ moves to a neighbouring place and the others stay, then $r$ changes by at most $1$ and $\theta$ by at most $\pi/(2(R-1))$. For numbers $u,v$ and angles $\theta,\theta'$
+\[
+(u\sin\theta-v\sin\theta')^2+(u\cos\theta-v\cos\theta')^2=(u-v)^2+2uv\bigl(1-\cos(\theta-\theta')\bigr)\le(u-v)^2+\tfrac12(\theta-\theta')^2(u^2+v^2).
+\]
+Hence $\ip f{Lf}\ge E_1+E_2-\frac{\pi^2}{8(R-1)^2}\,k|f|^2$, where $E_1$ and $E_2$ are the right side of (\ref{form}) with $\varphi_if$ and with $\psi_if$ in place of $f$ in the terms for position $i$.
+
+\paragraph{Step 2. Particles that are alone.} Fix $i$ and the places of the other particles. Let $h(x)=\varphi_if$ with particle $i$ at $x\notin B$, and $h=0$ on $B$. If $x\notin B$ has a neighbour in $B$, then $h(x)=0$. So $E_1$ is a sum of full energies $\frac12\sum_{x,y}P(x,y)(h(x)-h(y))^2$, and each of them is at least $\lambda_2\bigl(\sum h^2-\frac1N(\sum h)^2\bigr)$. By (\ref{sum}) the sum of $h$ is minus the sum of $(1-\varphi_i)f$, which has at most $kV$ nonzero terms, where $V$ is the largest number of places in a ball of radius $R$. By the Cauchy--Schwarz inequality
+\[
+E_1\ \ge\ \lambda_2\sum_Xf(X)^2\sum_i\varphi_i(X)^2-\lambda_2\,\frac{kV}N\,k|f|^2 .
+\]
+If $k=1$, then $\psi_1=0$ and we are done. From now on $k\ge2$.
+
+\paragraph{Step 3. The truncated Green function.} Let $\eta_1=\frac12\min(\eta,c)$, $\eps=\frac{\kappa}{2-\kappa}+\eta_1$ and $\lambda=(1-\eps)\lambda_2$. Since $\frac{\kappa}{2-\kappa}\le\kappa\le1-c$, we have $\eta_1\le\eps\le1-\frac c2$. The numbers $\frac{\kappa}{2\eps}$ and $\frac{1-\kappa}{1-\eps}$ satisfy
+\[
+\frac{1-\kappa}{1-\eps}-\frac{\kappa}{2\eps}=\frac{\eps(2-\kappa)-\kappa}{2\eps(1-\eps)}=\frac{\eta_1(2-\kappa)}{2\eps(1-\eps)}>0 .
+\]
+Let $\tau$ be the middle between them and $T=\tau\trel\log N$. Then with $\nu=N^{-\eta_1/4}$
+\begin{equation}\label{nu}
+\frac kN\,e^{\lambda T}\le\nu,\qquad \sqrt k\;e^{-\eps\lambda_2T}\le\nu .
+\end{equation}
+Indeed the exponents of $N$ are $(1-\eps)\tau-(1-\kappa)=-\frac{\eta_1(2-\kappa)}{4\eps}$ and $\frac\kappa2-\eps\tau=-\frac{\eta_1(2-\kappa)}{4(1-\eps)}$. Also $\tau\ge\eta_1$, so $T\to\infty$ with $N$, uniformly in $k$. Let $p_s=e^{s(P-1)}$, let $p_s(x,B)=\sum_{b\in B}p_s(x,b)$, and
+\[
+g(x,b)=\int_0^Te^{\lambda s}\,p_s(x,b)\,ds .
+\]
+We have $p_s(x,B)\le\frac kN+\sqrt k\,e^{-\lambda_2s}$ if $|B|\le k$, and $p_s(x,y)\le\frac1N+e^{-\lambda_2s}$. With (\ref{nu}) this gives for each fixed $u\ge0$ and large $N$:
+\begin{enumerate}[label=(\roman*)]
+\item $e^{\lambda T}p_T(x,B)\le2\nu$, and $\int_{T-u}^Te^{\lambda s}p_s(x,B)\,ds\le e_1:=2u\,e^{2u}\nu$.
+\item $\int_u^Te^{\lambda s}p_s(x,y)\,ds\le e_2:=\frac{2\nu}{c\gamma}+\frac{1}{\eta_1\gamma}e^{-\eta_1\gamma u}$. In particular $g(x,y)\le\frac{2}{\eta_1\gamma}$.
+\item If $\dist(x,b)\le R-1$, then $g(x,b)\ge c_R:=p_0^R/(e\,R!)$. For neighbours $g(x,y)\ge p_0/(2e)$.
+\end{enumerate}
+For (iii) use $p_s\ge e^{-s}\frac{s^j}{j!}P^j$ with $j=\dist(x,b)$ and integrate over $0\le s\le1$.
+
+\paragraph{Step 4. Particles with others nearby.} For a set $B$ of $k-1$ places and \emph{every} place $x$ let $w_B(x)=\sum_{b\in B}g(x,b)$. For $w,w'>0$ we have $(u-v)^2\ge u^2(1-\frac{w'}w)+v^2(1-\frac w{w'})$. When particle $i$ moves, $B$ stays the same. Therefore, with $x=x_i$,
+\begin{equation}\label{E2}
+E_2\ \ge\ \sum_Xf(X)^2\sum_i\psi_i(X)^2\Lambda_i(X),\qquad
+\Lambda_i(X)=\sum_{y\notin X}P(x,y)\Bigl(1-\frac{w_B(y)}{w_B(x)}\Bigr).
+\end{equation}
+Integration by parts gives $((1-P)g(\cdot,b))(x)=\lambda g(x,b)-e^{\lambda T}p_T(x,b)$ for $x\ne b$. So
+\begin{equation}\label{Lam}
+\Lambda_i(X)=\lambda-\frac{e^{\lambda T}p_T(x,B)}{w_B(x)}+\sum_{y\in B}P(x,y)\Bigl(\frac{w_B(y)}{w_B(x)}-1\Bigr).
+\end{equation}
+If $\psi_i(X)\ne0$, then some $b\in B$ has distance at most $R-1$ from $x$, and by (i) and (iii) the second term is at most $2\nu/c_R$.
+
+\paragraph{Step 5. Neighbouring particles.} The last sum in (\ref{Lam}) could be negative. We show that it is not, up to a small error, once the two particles of a neighbouring pair are taken together. Let the places $x=x_i$ and $y=x_j$ be neighbours. Then $\psi_i(X)=\psi_j(X)=1$, and the pair contributes $P(x,y)(\omega_x+\omega_y-2)$ to the sum over the positions in (\ref{E2}), where
+\[
+\omega_x=\frac{g_y+A_y}{m+A_x},\quad \omega_y=\frac{g_x+A_x}{m+A_y},\qquad g_x=g(x,x),\quad g_y=g(y,y),\quad m=g(x,y),
+\]
+and $A_x$, $A_y$ are the sums of $g(x,z)$ and $g(y,z)$ over the places $z$ of the other $k-2$ particles. By the Cauchy--Schwarz inequality $m^2\le g_xg_y$. We claim that, if $e_2\le m/2$,
+\begin{equation}\label{pair}
+\omega_x\omega_y\ \ge\ 1-e_3,\qquad e_3=\frac{2\max(g_x,g_y)\,e_2}{m^2}+\frac{e_1}{m}.
+\end{equation}
+The numerator of $\omega_x\omega_y$ minus its denominator is
+\begin{equation}\label{diff}
+(g_xg_y-m^2)+A_x(g_y-m)+A_y(g_x-m).
+\end{equation}
+If $g_x,g_y\ge m$, for instance on a transitive network, this is not negative. Both cannot be smaller than $m$. So let $g_x<m\le g_y$; the other case is the same with $x$ and $y$ exchanged. Let $\sigma$ be the first time at which the walk from $x$ is at $y$, and $H=\E_x[e^{\lambda\sigma};\sigma\le u]$. By the strong Markov property $g(x,z)\ge H\int_0^{T-u}e^{\lambda s}p_s(y,z)\,ds$ for every $z$. Summing over $z$ and using (i) we get $A_x\ge H(A_y-e_1)$. For $z=y$ the paths with $\sigma\le u$ contribute at most $Hg_y$ to $m$, and on the others the walk is at $y$ only after time $u$; so $m\le Hg_y+e_2$ by (ii). Since $e_2\le m/2$, this gives $H\ge(m-e_2)/g_y>0$ and
+\[
+A_y\ \le\ \frac{g_y}{m-e_2}A_x+e_1\ \le\ \frac{g_y}m\Bigl(1+\frac{2e_2}m\Bigr)A_x+e_1 .
+\]
+As $0<m-g_x\le m$, (\ref{diff}) is at least
+\begin{multline*}
+(g_xg_y-m^2)+A_x\Bigl((g_y-m)-(m-g_x)\frac{g_y}m\Bigr)-\frac{2g_ye_2}mA_x-me_1\\
+=(g_xg_y-m^2)\Bigl(1+\frac{A_x}m\Bigr)-\frac{2g_ye_2}mA_x-me_1 .
+\end{multline*}
+The first term is not negative, and the denominator of $\omega_x\omega_y$ is at least $m(m+A_x)$. This proves (\ref{pair}).
+
+By (ii) and (iii), $g_x$ and $g_y$ are bounded above and $m$ is bounded below by constants that depend on $\eta_1,\gamma,p_0$ only. So $e_3$ is as small as we like, and $e_2\le m/2$, if first $u$ and then $N$ is large, uniformly in $k$ and in the pair. For $e_3\le1$ we get $\omega_x+\omega_y-2\ge2\sqrt{1-e_3}-2\ge-2e_3$. The rows of $P$ have sum $1$, so all pairs in $X$ together cost at most $k\,e_3$.
+
+\paragraph{Step 6. Sum.} Since $\lambda\le\lambda_2$ and $\varphi^2+\psi^2=1$, the steps give
+\[
+\ip f{Lf}\ \ge\ k|f|^2\Bigl((1-\eps)\lambda_2-\lambda_2\frac{kV}N-\frac{2\nu}{c_R}-e_3-\frac{\pi^2}{8(R-1)^2}\Bigr),\qquad 1-\eps=\frac{2(1-\kappa)}{2-\kappa}-\eta_1 .
+\]
+Here $\eta_1\le\eta/2$. Choose first $R$, then $u$, then $N_0$, so that the last four terms are together at most $\gamma\eta/2$. \qed
+
+\section{Upper bound}
+
+Let the pattern have at most $q=N^{\alpha+o(1)}$ colours, and let $\mu$ be the list of the numbers of particles of each colour. The squared chi-squared distance from the start $A$ at time $t$ is a sum of parts $X_k(A,t)$, one for each layer $k\ge1$. If $L\ge\epsilon_k$ on layer $k$, then $X_k(A,t)\le e^{-2\epsilon_kt}X_k(A,0)$. Since $S_N$ acts transitively on the patterns, $X_k(A,0)$ is for every $A$ the dimension of layer $k$. This is the sum of $K_{\beta\mu}d_\beta$ over the partitions $\beta$ with $k$ boxes below the first row, where $K_{\beta\mu}$ is the number of semistandard tableaux of shape $\beta$ and content $\mu$. We have
+\begin{equation}\label{count}
+X_k(A,0)\ \le\ \binom Nk\,q^k\ \le\ \Bigl(\frac{eqN}k\Bigr)^k .
+\end{equation}
+Indeed, let $\beta'$ be the part of $\beta$ below the first row. The first row of a semistandard tableau is determined by the content and the other rows, so $K_{\beta\mu}$ is at most the number $s_{\beta'}$ of semistandard tableaux of shape $\beta'$ with entries up to $q$. Also $d_\beta\le\binom Nkd_{\beta'}$: choose the numbers below the first row, then their order. By the Robinson--Schensted--Knuth correspondence $\sum_{\beta'}s_{\beta'}d_{\beta'}=q^k$.
+
+Let $\alpha_0=c_0/(2-c_0)$, which is $\frac1{177}$ for $c_0=\frac1{89}$, and $0\le\alpha\le\alpha_0$, so that $2\alpha\le(1+\alpha)c_0$. (If one colour has at least $N/2$ particles, then only layers with $k\le N/2$ occur, and Alon's constant allows all $\alpha\le0.08$.) Fix $c$ with $0<c<1$, $\alpha\le c$ and $c+\alpha<(1+\delta)(1+\alpha)c_0$, and let $T_\delta=\frac{(1+\delta)(1+\alpha)}2\trel\log N$.
+
+\emph{Layers $k>N^{1-c}$.} By (\ref{zhu}) and (\ref{count}) $X_k(A,T_\delta)\le\bigl(e\,N^{c+\alpha-(1+\delta)(1+\alpha)c_0+o(1)}\bigr)^k$. The exponent is negative, and the sum over $k$ tends to $0$.
+
+\emph{Layers $k\le N^{1-c}$.} Let $\eta=c\delta/8$. By Proposition~\ref{energy} $X_k(A,T_\delta)\le\bigl(e\,N^{E+o(1)}\bigr)^k$ with
+\[
+E=(1-\kappa+\alpha)-(1+\delta)(1+\alpha)\Bigl(\frac{2(1-\kappa)}{2-\kappa}-\eta\Bigr).
+\]
+Now $\kappa\le1-c\le1-\alpha$, and therefore
+\begin{equation}\label{identity}
+(1+\alpha)\,\frac{2(1-\kappa)}{2-\kappa}-(1-\kappa+\alpha)=\frac{\kappa(1-\kappa-\alpha)}{2-\kappa}\ \ge\ 0 .
+\end{equation}
+So $E\le-\delta\,\frac{2(1-\kappa)}{2-\kappa}+4\eta\le-c\delta+\frac{c\delta}2$, and these layers contribute at most $\sum_k\bigl(e\,N^{-c\delta/2+o(1)}\bigr)^k\to0$. This proves Theorem~\ref{main}(a).
+
+\section{Lower bound for two colours}\label{lower}
+
+Let $M(t)=\sum_{m\ge2}e^{-2\lambda_mt}$. A pattern of two colours is the set of the $a$ red places.
+
+\begin{lemma}\label{one}
+For a pattern $A$ let $\one_A$ be its indicator function, $f=\one_A-\frac aN$ and $Q(A)=\ip f{p_{2t}f}$. The total variation distance from uniform at time $t$, started from $A$, is at least $1-4/Q(A)$.
+\end{lemma}
+
+\begin{proof}
+Let $h=p_tf$, so $\ip hh=Q(A)$ and $\sum h=0$. For a pattern $B$ let $F(B)=\sum_{x\in B}h(x)$. If $B$ is uniform, $F$ has mean $0$ and variance $\frac{a(N-a)}{N(N-1)}Q(A)\le\frac12Q(A)$. If $B$ is the pattern at time $t$, the mean of $F$ is $\ip h{p_t\one_A}=\ip hh=Q(A)$. The events that $x$ is red and that $y$ is red are then not positively correlated \cite{An,Li}; Hermon and Pymar use this in the same way \cite[Section 10]{HP1}. Applying this to the positive and to the negative part of $h$ we get $\Var F\le2\cdot\frac14\sum h^2=\frac12Q(A)$. Now use Chebyshev's inequality on both sides of $Q(A)/2$.
+\end{proof}
+
+Let $t=\frac{1-\delta}2\trel\log N$ and $\varrho=\min(a,N-a)/N\ge N^{-o(1)}$. We need a pattern with $Q(A)\to\infty$.
+
+\paragraph{Transitive networks.} Let $\xi$ be a Gaussian vector in the eigenspace of $\lambda_2$ whose law is invariant under the symmetries, scaled so that each $\xi(x)$ has variance $1$. Then $\E\sum\xi(x)^2=N$ and $\E(\sum|\xi(x)|)^2\ge(\E\sum|\xi(x)|)^2=\frac2\pi N^2$. So there is a vector $\xi\ne0$ in the eigenspace with $(\sum|\xi|)^2\ge\frac{2N}\pi\sum\xi^2$. Its sum is $0$. Let $A$ consist of the $a$ places with the largest values of $\xi$. The sum of $\xi$ over $A$ is at least $\varrho$ times the sum of the positive values, which is $\frac12\sum|\xi|$. Hence
+\[
+Q(A)\ \ge\ e^{-2\lambda_2t}\frac{\ip{\one_A}\xi^2}{\ip\xi\xi}\ \ge\ N^{-(1-\delta)}\,\frac{\varrho^2}4\cdot\frac{2N}\pi=\frac{\varrho^2}{2\pi}N^\delta\ \to\ \infty .
+\]
+
+\paragraph{Graphs close to Ramanujan.} We first show
+\begin{equation}\label{serre}
+M(t)\ \ge\ N^{1-o(1)}\,e^{-2\lambda_2t}\qquad\text{for }t=O(\log N) .
+\end{equation}
+Let $\lambda_*=1-\frac{2\sqrt{d-1}}d>0$. By assumption $\lambda_2\ge\lambda_*-o(1)$. By a theorem of Serre \cite{Se} there is for every $\zeta>0$ a number $c(\zeta,d)>0$ such that every $d$-regular graph has at least $c(\zeta,d)N$ adjacency eigenvalues above $2\sqrt{d-1}-\zeta$. (Compare the trace of $(G+d)^\ell$, $G$ the adjacency matrix and $\ell$ large, with the $d$-regular tree: each diagonal entry is at least as large as on the tree, where its $\ell$-th root tends to $d+2\sqrt{d-1}$.) So $M(t)\ge(c(\zeta,d)N-1)\,e^{-2(\lambda_*+\zeta/d)t}\ge(c(\zeta,d)N-1)\,e^{-2\lambda_2t}\,e^{-2(\zeta/d+o(1))t}$. As $t=O(\log N)$ and $\zeta>0$ is arbitrary, this gives (\ref{serre}).
+
+If $A$ is uniform among the sets of size $a$, then $\ip{\one_A}\phi^2$ has mean $\frac{a(N-a)}{N(N-1)}$ for each unit vector $\phi$ with sum $0$. So some $A$ has $Q(A)\ge\frac{a(N-a)}{N(N-1)}M(t)\ge\frac\varrho2M(t)$. At our time $e^{-2\lambda_2t}=N^{-(1-\delta)}$, and $Q(A)\ge N^{\delta-o(1)}\to\infty$. This proves Theorem~\ref{main}(b).
+
+\section{Lower bound for many colours}
+
+Let $q\ge2$ colours have $n=N/q$ particles each. At the time $t$ of Theorem~\ref{main}(c) we have $e^{-2\lambda_2t}=N^{-(1-\delta)(1+\alpha)}$, and by (\ref{serre})
+\[
+q\,M(t)\ \ge\ N^{\delta(1+\alpha)-o(1)}\to\infty\qquad\text{and}\qquad e^{\lambda_2t}M(t)\ \ge\ N^{1-(1-\delta)(1+\alpha)/2-o(1)}\to\infty .
+\]
+So Theorem~\ref{main}(c) follows from the next statement, which holds on every network.
+
+\begin{proposition}\label{many}
+If $q\,M(t)\to\infty$ and $e^{\lambda_2t}M(t)\to\infty$, then for all but a vanishing fraction of the starting patterns the total variation distance from uniform at time $t$ tends to $1$.
+\end{proposition}
+
+\begin{proof}
+Let $C$ be the start, $C(x)$ the colour at $x$, and $C_s$ the pattern at time $s$. For a colour $j$ let $\one_j$ be the indicator function of its places in $C$, $f_j=\one_j-\frac1q$ and $h_j=p_tf_j$. We use the statistic
+\[
+F=\sum_xh_{C_t(x)}(x),\qquad\text{and}\qquad Q=\sum_j\ip{f_j}{p_{2t}f_j}=\sum_j|h_j|^2 .
+\]
+
+\emph{In equilibrium.} The sums of $h_j(x)$ over $x$ and over $j$ are $0$. So $F$ has mean $0$ and variance $\frac n{N-1}Q\le\frac2qQ$.
+
+\emph{From $C$: mean.} It is $\sum_j\ip{p_t\one_j}{h_j}=Q$.
+
+\emph{From $C$: variance.} Let $u_j^s=p_{2t-s}f_j$. The sum of $u^s_{C_s(x)}(x)$ over $x$ is a martingale for $0\le s\le t$ that ends in $F$. If the particles at $x$ and $x'$ change places, it changes by a sum of two differences, one for each particle. By $(v+w)^2\le2v^2+2w^2$
+\[
+\Var F\ \le\ 2\int_0^t\sum_{x,x'}P(x,x')\sum_j\sum_yp_s(x,y)\one_j(y)\bigl(u_j^s(x')-u_j^s(x)\bigr)^2ds .
+\]
+Average this over all starts $C$. Fix $x,x',y$ and let $r(z)=p_{2t-s}(x',z)-p_{2t-s}(x,z)$; its sum is $0$. Given that $y$ has colour $j$, the other places are exchangeable. The sum of $r(z)f_j(z)$ over $z$ then has mean $r(y)(1-\frac1q)\frac N{N-1}$, at most $|r(y)|$ in absolute value, and variance at most $\frac2q\sum r^2$. So the average of $\sum_j\one_j(y)\bigl(\sum_zr(z)f_j(z)\bigr)^2$ is at most $r(y)^2+\frac2q\sum r^2$. Here $p_s(x,y)\le\frac1N+e^{-\lambda_2s}\le\frac1q+e^{-\lambda_2s}$, and $\sum_{x,x',z}P(x,x')r(z)^2=\sum_{m\ge2}2\lambda_me^{-2\lambda_m(2t-s)}$. Hence the average of $\Var F$ is at most
+\[
+2\int_0^t\Bigl(\frac3q+e^{-\lambda_2s}\Bigr)\sum_{m\ge2}2\lambda_me^{-2\lambda_m(2t-s)}ds\ \le\ \Bigl(\frac6q+4e^{-\lambda_2t}\Bigr)M(t),
+\]
+because $\int_0^te^{-\lambda_2s-2\lambda_m(t-s)}ds\le e^{-\lambda_2t}/(2\lambda_m-\lambda_2)\le e^{-\lambda_2t}/\lambda_m$.
+
+\emph{The size of $Q$.} Let $G=p_{2t}-\frac1N$; its rows have sum $0$ and its trace is $M(t)$. The average of $Q$ over the starts is $(1-\frac1q)\frac N{N-1}M(t)\ge\frac12M(t)$. For the variance we use that random transpositions with rate $\frac1N$ for each pair have spectral gap $1$ \cite{DS0}. If the colours $j$ and $l$ of $x$ and $y$ are exchanged, $Q$ changes by twice the sum over $z\ne x,y$ of $(G(x,z)-G(y,z))(\one_l(z)-\one_j(z))$. Given the colours of $x$ and $y$, the values $\one_l(z)-\one_j(z)$ are exchangeable with sum $0$ and mean square at most $\frac2q$. So the mean square of this sum is at most $\frac4q\sum_z(G(x,z)-G(y,z))^2$, and
+\[
+\Var Q\ \le\ \frac1{2N}\cdot\frac{16}q\sum_{\{x,y\}}\sum_z\bigl(G(x,z)-G(y,z)\bigr)^2=\frac8q\,M(2t)\ \le\ \frac8q\,M(t).
+\]
+Since $qM(t)\to\infty$, Chebyshev's inequality gives $Q\ge\frac14M(t)$ for all but a vanishing fraction of the starts.
+
+\emph{End.} By Chebyshev's inequality on both sides of $Q/2$ the total variation distance is at least $1-4\Var F/Q^2-8/(qQ)$. For all but a vanishing fraction of the starts both terms are small, since $(\frac6q+4e^{-\lambda_2t})/M(t)\to0$.
+\end{proof}
+
+\section{What is left open}
+
+\emph{All expanders.} Part (b) needs a slow function of one particle that a pattern with many particles can feel. If the slowest functions live on few places, the true time may be shorter than $\frac12\trel\log N$.
+
+\emph{More colours, and the full deck.} By (\ref{identity}) the energy of Proposition~\ref{energy} is enough exactly for $\kappa\le1-\alpha$. For $\alpha>\alpha_0$ there are layers that neither it nor (\ref{zhu}) covers. For the full deck, $\alpha=1$, on graphs close to Ramanujan it would be enough to know that every layer $k=N^\kappa$ has at least the energy $(1-\frac\kappa2-o(1))k\lambda_2$. For all $k$ up to a small constant share of $N$ this is proved in \cite{Full}; for the larger layers we do not know it. The cutoff of the full deck is proved there in another way, which asks less of these layers. For numbers of colours between $N^{\alpha_0}$ and $N$ the upper half is open.
+
+{\footnotesize
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}\raggedright
+\bibitem{Al} G. Alon, \emph{Spectral comparison on Specht modules and mixing of the interchange process}, arXiv:2610.22151, 2026.
+\bibitem{An} E. D. Andjel, \emph{A correlation inequality for the symmetric exclusion process}, Ann. Probab. 16 (1988), 717--721.
+\bibitem{CLR} P. Caputo, T. M. Liggett, T. Richthammer, \emph{Proof of Aldous' spectral gap conjecture}, J. Amer. Math. Soc. 23 (2010), 831--851.
+\bibitem{CS} G.-Y. Chen, L. Saloff-Coste, \emph{The cutoff phenomenon for ergodic Markov processes}, Electron. J. Probab. 13 (2008), 26--78.
+\bibitem{CS2} G.-Y. Chen, L. Saloff-Coste, \emph{The $L^2$-cutoff for reversible Markov processes}, J. Funct. Anal. 258 (2010), 2246--2315.
+\bibitem{Ch} J. P. Chen, \emph{Canonical local equilibrium and cutoff profiles for the symmetric exclusion process on discrete tori}, arXiv:2609.10304, 2026.
+\bibitem{DS0} P. Diaconis, M. Shahshahani, \emph{Generating a random permutation with random transpositions}, Z. Wahrsch. Verw. Gebiete 57 (1981), 159--179.
+\bibitem{DS} P. Diaconis, M. Shahshahani, \emph{Time to reach stationarity in the Bernoulli--Laplace diffusion model}, SIAM J. Math. Anal. 18 (1987), 208--218.
+\bibitem{Fr} J. Friedman, \emph{A proof of Alon's second eigenvalue conjecture and related problems}, Mem. Amer. Math. Soc. 195 (2008), no. 910, arXiv:cs/0405020.
+\bibitem{GHS} R. Goenka, J. Hermon, D. Schmid, \emph{Cutoff for generalised Bernoulli--Laplace urn models}, arXiv:2511.10630, 2025.
+\bibitem{He1} Z. He, \emph{Clock-dependent cutoff profiles for repeated-card shuffles}, preprint, 2026, doi:10.5281/zenodo.25210680.
+\bibitem{He2} Z. He, \emph{Microscopic information and cutoff in ordered urns}, preprint, 2026, doi:10.5281/zenodo.25216037.
+\bibitem{HKS} J. Hermon, G. Kozma, J. Salez, \emph{Universality of cutoff for the Exclusion Process}, arXiv:2609.31187v2, 2026.
+\bibitem{HP1} J. Hermon, R. Pymar, \emph{The exclusion process mixes (almost) faster than independent particles}, Ann. Probab. 48 (2020), 3077--3123, arXiv:1808.10846.
+\bibitem{HP2} J. Hermon, R. Pymar, \emph{Cutoff for the interchange process with a small number of particles via direct comparison with independent walks}, in preparation, cited in \cite{HKS}.
+\bibitem{HP3} J. Hermon, R. Pymar, \emph{A direct comparison between the mixing time of the interchange process with ``few'' particles and independent random walks}, arXiv:2105.13486, 2021.
+\bibitem{HS} J. Hermon, J. Salez, \emph{The interchange process on high-dimensional products}, Ann. Appl. Probab. 31 (2021), 84--98, arXiv:1905.02146.
+\bibitem{HY} J. Huang, H.-T. Yau, \emph{Spectrum of random $d$-regular graphs up to the edge}, arXiv:2102.00963, 2021.
+\bibitem{La1} H. Lacoin, \emph{Mixing time and cutoff for the adjacent transposition shuffle and the simple exclusion}, Ann. Probab. 44 (2016), 1426--1487.
+\bibitem{La2} H. Lacoin, \emph{The cutoff profile for the simple exclusion process on the circle}, Ann. Probab. 44 (2016), 3399--3430.
+\bibitem{La3} H. Lacoin, \emph{The simple exclusion process on the circle has a diffusive cutoff window}, Ann. Inst. Henri Poincar\'e Probab. Stat. 53 (2017), 1402--1437, arXiv:1401.7296.
+\bibitem{LL} H. Lacoin, R. Leblond, \emph{Cutoff phenomenon for the simple exclusion process on the complete graph}, ALEA Lat. Am. J. Probab. Math. Stat. 8 (2011), 285--301.
+\bibitem{Li} T. M. Liggett, \emph{Interacting particle systems}, Springer, 1985.
+\bibitem{Ol} R. I. Oliveira, \emph{Mixing of the symmetric exclusion processes in terms of the corresponding single-particle random walk}, Ann. Probab. 41 (2013), 871--913.
+\bibitem{Sa} B. E. Sagan, \emph{The symmetric group}, 2nd edition, Graduate Texts in Mathematics 203, Springer, 2001.
+\bibitem{Full} Sauers, \emph{A full deck of cards mixes abruptly on Ramanujan graphs}, 2026, \url{https://github.com/SauersML/group-approximation}, folder \texttt{papers/full-deck}.
+\bibitem{Sc} F. Scarabotti, \emph{Time to reach stationarity in the Bernoulli--Laplace diffusion model with many urns}, Adv. Appl. Math. 18 (1997), 351--371.
+\bibitem{Se} J.-P. Serre, \emph{R\'epartition asymptotique des valeurs propres de l'op\'erateur de Hecke $T_p$}, J. Amer. Math. Soc. 10 (1997), 75--102.
+\bibitem{Sh} J. Shen, \emph{The cutoff profile for random transpositions on repeated cards in the full range of parameters}, arXiv:2604.23890, 2026.
+\bibitem{Wi} D. B. Wilson, \emph{Mixing times of lozenge tiling and card shuffling Markov chains}, Ann. Appl. Probab. 14 (2004), 274--325, arXiv:math/0102193.
+\bibitem{Zh1} H. Zhu, \emph{Symmetric exclusion versus independent random walks via the Octopus inequality}, 2026, \href{https://haoran-horace-zhu.github.io/papers/symmetric-exclusion-independent-random-walks/}{\texttt{haoran-horace-zhu.github.io}}.
+\bibitem{Zh2} H. Zhu, \emph{Random walks versus the interchange process}, 2026, \href{https://haoran-horace-zhu.github.io/assets/pdf/zhu-random-walks-versus-interchange-process.pdf}{\texttt{haoran-horace-zhu.github.io}}.
+\bibitem{Zh3} H. Zhu, \emph{The interchange process versus independent random walks}, 2026, \href{https://haoran-horace-zhu.github.io/assets/pdf/zhu-interchange-process-versus-independent-random-walks.pdf}{\texttt{haoran-horace-zhu.github.io}}.
+\end{thebibliography}}
+\end{document}

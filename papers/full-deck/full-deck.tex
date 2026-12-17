@@ -1,0 +1,412 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in,top=.8in,bottom=.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}\usetikzlibrary{arrows.meta}
+\usepackage{enumitem}
+\usepackage[hidelinks,pdftitle={A full deck of cards mixes abruptly on Ramanujan graphs},pdfauthor={Sauers}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\trel}{t_{\mathrm{rel}}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\env}{\mathrm{env}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\setlength{\emergencystretch}{2em}
+\setlist{topsep=3pt,itemsep=1pt,parsep=0pt}
+\makeatletter\renewcommand\section{\@startsection{section}{1}{\z@}{-2.2ex plus -.6ex minus -.2ex}{1ex plus .2ex}{\normalfont\large\bfseries}}\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{1.4ex plus .4ex minus .2ex}{-1em}{\normalfont\normalsize\bfseries}}\makeatother
+\begin{document}
+\begin{center}
+{\Large\bfseries A full deck of cards mixes abruptly\\[3pt] on Ramanujan graphs}\\[10pt]
+{\large Sauers}\\[4pt]
+December 2026\\[8pt]
+\begin{minipage}{.87\textwidth}\small
+AI agents, directed by the author, found the proof and wrote this text. No human expert has reviewed it.\\[4pt]
+\textbf{Abstract.} $N$ different cards lie on the vertices of a $d$-regular graph, and neighbours exchange their cards at random times. We show for every fixed $d\ge3$: if the second eigenvalue of the graph is asymptotically as small as it can be, as on random regular graphs, then the order of the whole deck becomes random at one sharp moment, $(1+o(1))\,\trel\log N$, where $\trel$ is the relaxation time of a single card. In the first half of this time each card forgets its place, given the paths of the cards before it. The last cards are too slow for this, and in the second half the spectral gap of the deck pays for what they lack. To see that it can pay, we watch a single exchange.
+\end{minipage}
+\end{center}
+
+\section{The theorem}
+Let each link of a connected $d$-regular graph with $N$ places ring at rate $1/d$; then the cards at its two ends change places. All $N$ cards are different. This is the interchange process. Let $P(x,y)=1/d$ on the links, let $\lambda_2$ be the gap between $1$ and the second largest eigenvalue of~$P$, and $\trel=1/\lambda_2$.
+
+\begin{theorem}\label{main}
+Let $d\ge3$ be fixed and $N\to\infty$. Let all eigenvalues of $P$ except one eigenvalue $1$ be at most $\frac{2\sqrt{d-1}}d+o(1)$. Then for every fixed $0<\delta<1$ the total variation distance of the deck from uniform, which is the same for every start, tends to $1$ at time $(1-\delta)\,\trel\log N$ and to $0$ at time $(1+\delta)\,\trel\log N$.
+\end{theorem}
+
+By Friedman's theorem \cite{Fr} the condition holds for random $d$-regular graphs with probability tending to~$1$. Nothing is asked of the smallest eigenvalue, so the graphs may be bipartite.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[scale=.66,font=\small,place/.style={circle,draw,thick,minimum size=4.6mm,inner sep=0pt},full/.style={place,fill=black!75},>=Stealth]
+ \node[place,fill=white] (p) at (0,1.1) {$p$}; \node[place,fill=white] (c) at (0,-1.1) {$c$};
+ \node[full] (t) at (0,3) {}; \node[place] (a) at (-2.6,.1) {}; \node[full] (b) at (2.6,.1) {};
+ \node[place] (e) at (-1.9,-2.6) {}; \node[full] (f) at (0,-3) {}; \node[place] (g) at (1.9,-2.6) {};
+ \draw[line width=1.6pt] (p)--(c); \draw[thick] (p)--(a) (p)--(b) (c)--(e) (c)--(f) (c)--(g); \draw[thick,red!75!black] (p)--(t);
+ \draw[->,red!75!black,very thick] (.42,2.75)--node[right]{first blocker, time $\sigma$} (.42,1.5);
+ \foreach \n/\x/\y in {t/-.55/3.75,t/.55/3.75,a/-3.4/-.45,a/-3.4/.65,b/3.4/-.45,b/3.4/.65,e/-2.6/-3.2,e/-1.6/-3.45,f/-.45/-3.8,f/.45/-3.8,g/1.6/-3.45,g/2.6/-3.2} \draw[thin,gray] (\n)--(\x,\y);
+ \node[anchor=west] at (4.2,3) {kind 1: up from $p$}; \node[anchor=west] at (4.2,.1) {kind 3: down from $p$}; \node[anchor=west] at (4.2,-2.8) {kind 2: down from $c$};
+\end{tikzpicture}
+\caption{The one ring, for $d=4$. Both ends of the thick link are free, and we wait until a blocker (black) comes to one of them for the first time. If it comes from above, what lay there has just gone up, and this was more likely the card of $p$ than the card of $c$. This one observation gives enough of the speed at which a card gets lost among the others.}\label{fig:ring}
+\end{figure}
+
+\paragraph{What was known.} For a full deck, cutoff was known on the complete graph (Diaconis and Shahshahani \cite{DS0}), on the segment (Lacoin \cite{La1}) and on the cycle (Defant \cite{De}). A single card has cutoff on Ramanujan graphs (Lubetzky and Peres \cite{LP}). On every network the deck is mixed after $O(\trel\log N)$, by the work of Alon \cite{Al} and Zhu \cite{Zh2,Zh3} from autumn 2026; the companion paper \cite{Sa1} has the sharp time for few colours. We found no earlier proof of cutoff for a full deck on expanders of bounded degree. The proof below uses the octopus inequality of Caputo, Liggett and Richthammer \cite{CLR}, a lemma of Lieb \cite{Li}, and Zhu's idea to compare places by the square roots of their joint states with other places.
+
+\paragraph{The plan.} Let $D=d-1$; $\lambda_2$ also stands for $1-2\sqrt D/d$, from which it differs by $o(1)$ (Alon and Boppana). All but $o(N)$ places have a tree around them up to any fixed distance; this follows from a theorem of Abért, Glasner and Virág \cite{AGV}. (A local limit of the graphs is infinite and has no spectrum above $2\sqrt D/d$; as $P$ has no negative entries, this bounds its norm.) \emph{Layer} $k$ consists of the irreducible representations of the symmetric group whose shape has $k$ boxes below the first row, and $v=1-k/N$. Let $-L$ be the generator of the deck.
+
+\emph{First half.} A card that moves among earlier cards, with a share $u$ of the places free of them, spreads with a speed $h(u)$ in the sense of entropy. In the squared norm not more than $2\lambda_2$ is of use. So the last $(1-v)N$ cards lack, in units of $N\log N$,
+\[
+  \theta(v)=\int_v^1\Bigl(1-\frac{\min(h(u),2\lambda_2)}{2\lambda_2}\Bigr)du .
+\]
+\emph{Second half.} In layer $k$ the squared norm falls like $N^{-(1+\delta)L/\lambda_2}$, and we show $L\ge C(v)\lambda_2N-o(N)$. So what has to be proved is
+\begin{equation}\label{cond}
+  C(v)>\theta(v)\qquad(0\le v<1).
+\end{equation}
+The two sides are close. For $d=5$ and $v=0$ we get $0.1927$ and $0.1922$.
+
+\section{The first half: one card after the other}\label{sec:first}
+Let $s=(1+\delta)\frac{\log N}{2\lambda_2}$, cut into windows of length~$b$. Let $S$ be a set of $k=(1-v)N$ cards in a fixed order, and $\env_i$ the paths of the first $i-1$ of them. Given $\env_i$, card $i$ is a walker: rings between it and an earlier card carry it along, and to each neighbouring place without an earlier card it goes at rate $1/d$ by a clock of its own. Let $K_{t,t'}(x,y)$ be its transition law. By Kingman's theorem (see the end of the proof) the speed $h(u)$ of Section~\ref{sec:speed} is seen almost surely in the long run, and by Egorov's theorem uniformly for all $u$ in a set $\mathcal U\subset[0,1]$ whose complement has measure at most~$\eps$. Divide $S$ into classes of $N/m$ consecutive cards; the last one may be smaller. Let $u$ be the share of the places without a card of an earlier class. If there is a $u'\in\mathcal U$ with $|u-u'|\le\frac1m$, then the class gets the rate $\rho=\min(h(u'),2\lambda_2)-2\eps$, or $0$ if this is negative. If there is none, it gets the rate~$0$; such classes contain at most $(\eps+\frac1m)N$ cards. As $h$ does not fall (Lemma~\ref{lem:more}), the sum of $\rho$ over the cards of $S$ is at least $N\int_v^1\min(h,2\lambda_2)\,du$, up to a small multiple of~$N$.
+
+\begin{proposition}\label{prop:first}
+For every $\eps'>0$ there are $c>0$ and an event of probability at least $1-N^{-cN}$ such that for all sets $S$ of cards, of every size $|S|=(1-v)N$: the part of the density of the deck at time $s$ that lives on this event has, projected to the places of the cards of~$S$, a squared norm (with respect to counting measure) of at most $N^{-|S|+\theta(v)N+\eps'N}$.
+\end{proposition}
+\begin{proof}
+Let card $i$ be at $x$ at the start of a window. The window is \emph{bad} for it if (load) $\sum_{j<i}q_j(x)^2/W_j>M_0$, with $q_j,W_j$ as below; or (far) it leaves the ball $B(x,\ell)$; or (untypical) $\rho>0$, and for some whole $0\le j<b$ the chance to go from its place after time $j$ to its place after time $b$ of the window, on paths inside $B(x,\ell)$, is above $e^{-(\rho-\eps)(b-j)+\eps b}$. The constants are chosen in the order $\eps,b,\kappa,M_0,\ell,m,T_0,b_1$, and then $N$ is large. Let $\mathrm{bad}_i$ be the number of bad windows so far, and
+\[
+ q_i(y)=\E\bigl[e^{-\kappa\,\mathrm{bad}_i}\mathbf 1(\text{card $i$ at }y)\mid\env_i\bigr],\qquad W_i=\sum_yq_i(y)^2 .
+\]
+$W_i$ never increases. By Minkowski's inequality, one card after the other, the sum over all $(y_i)$ of $\E\bigl[\prod_iW_i^{-1/2}e^{-\kappa\,\mathrm{bad}_i}\mathbf 1(\text{card $i$ at }y_i)\bigr]^2$ is at most~$1$. So the squared norm in the proposition is at most $e^{2\kappa B}\max\prod W_i$ on an event where $\sum\mathrm{bad}_i\le B$.
+
+\emph{One window.} Let $K^t$ be the part of $K_{0,b}$ on paths that are neither far nor untypical. For $g\ge0$ with sum at most~$1$
+\begin{equation}\label{window}
+ \E|gK^t|^2\le A|g|^2+C_b/N,\qquad A=Cb\,e^{4\eps b-\rho b}.
+\end{equation}
+Indeed, let two copies of the card start from $g$, independent given $\env_i$. The left side is the chance that they end at the same place, neither far nor untypical. Until they meet they use different clocks and rings, so they are two independent walks. Hence they meet first in $[j,j+1)$ with a chance of at most $C(e^{-2\lambda_2(j+1)}|g|^2+1/N)$, and then end together with a chance of at most $e^{-(\rho-\eps)(b-j-1)+\eps b}$. Sum over $j$ and use $\rho\le2\lambda_2$.
+
+\emph{All cards.} Take $\kappa=\lambda_2b+\frac12\log(1+\frac1\eps)$. Then a bad window costs more than the factor $A$, and $e^{2\kappa B}\le N^{C\eps'N}$ if at most a share $\eps'$ of all windows is bad. So $W_i$ is multiplied in one window by at most $a_i=(1+\eps)|g_iK_i^t|^2/W_i+A$, where $g_i$ is $q_i$ on the places without load, so that $\sum_ig_i(x)^2/W_i\le M_0+1$ for every~$x$. As long as $W_i\ge C_b/(AN)$, the mean $m_i$ of $a_i$ given the past lies in $[A,4A]$. Use $\log a_i\le\log m_i+(a_i-m_i)/m_i$. The sum of the last terms over $i$ is a sum over places of bounded terms, each of which depends only on the rings nearby, except where a chain of rings comes from far away in the window, and such places are rare for large~$\ell$. Colour the places so that terms of one colour are independent. By Hoeffding's inequality the sum exceeds $\eps bN$ with a chance of at most $e^{-cN}$, given the past. More than a share $\eps$ of the $n=s/b$ windows are of this kind with a chance of at most $2^ne^{-c\eps nN}\le N^{-c'N}$, which is small also after summing over all $S$. So each card loses $(\rho-5\eps)b$ in $\log W_i$ per window, until $W_i\le C/N$, up to a total error of a small multiple of $N\log N$. (A card that stops early hides little from the sum over all cards: $(a_i-m_i)/m_i\ge-\frac34$, and $\frac34nN$ is small against $N\log N$ for large~$b$.) As $2\lambda_2s=(1+\delta)\log N$ and the classes are short, this gives the bound on $\prod W_i$.
+
+\emph{Few windows are bad.} Since $\sum_x\sum_jq_j(x)^2/W_j\le k$, the load is above $M_0$ at no more than $N/M_0$ places. For the other two cases let the window start at time $t'+b_1$ with $t'\ge b_1$ (the few windows before that do not matter), and for each class let $\eta(x)=1$ if a card of an earlier class is at $x$ at time~$t'$; the share of these places is $1-u$. Do the same once more for all cards of $S$ together. Let $p_r$ be the kernel of one card and $T_0<b_1$. Call $t'$ regular if $\sum_x\bigl(p_{b_1-T_0}\eta(x)-(1-u)\bigr)^2\le m^{-4}N$ for each of these $\eta$. Places filled at one time are negatively correlated. So, given the arrangement at time $t'-b_1$, the mean of this sum is at most $N(e^{-2\lambda_2b_1}+e^{-2\lambda_2(b_1-T_0)})+1$, and by colouring as above $t'$ is irregular with a chance of at most $e^{-cN}$. If $t'$ is regular, follow the contents of a ball $B(x,\ell)$ back from time $t'+b_1$ to~$t'$. After the time $T_0$ they are far apart, and for most $x$ no two of them become neighbours again, because the graph is a tree around most places. From then on they move like independent walks, and each of them finds at time $t'$ an earlier class with the chance $p_{b_1-T_0}\eta$ at its place, which for most $x$ is close to $1-u$, because $t'$ is regular. So for all but $\eps N$ places $x$ the kinds of the contents near $x$ (an earlier class, this class, neither) are nearly independent, with the right densities. All but $CN/m$ cards have no other card of their own class near. Such a card sees what the card on the infinite tree sees among independent blockers of density~$1-u$, or of density $1-u'$, since these differ at a share of at most $\frac1m$ of the places and so seldom in a given ball. There ``far'' has a small chance for large~$\ell$, and ``untypical'' for large~$b$. For $-\log K_{0,t}(Z_0,Z_t)$ is subadditive along the process seen from the card, which is stationary, reversible and, by the theorem of Hewitt and Savage in each branch, ergodic. By Kingman's theorem $-\frac1t\log K_{0,t}(Z_0,Z_t)\to h(u)$ almost surely. By reversibility the same holds for $K_{j,b}(Z_j,Z_b)$ if $b$ is fixed and $b-j$ grows, which is what ``untypical'' asks for all $j$ at once. By Egorov's theorem one $b$ is enough for all $u'\in\mathcal U$. Kernels that count only paths inside a ball are smaller, which helps. The exceptions are local events, so by colouring more than $\eps'N$ of them have a chance of at most $e^{-cN}$, and this is summed over the windows, in finitely many groups that lie far apart, and over the sets $S$ as before.
+\end{proof}
+
+% Sections 3 and 4: the speed of a card among moving blockers, and the one visible ring
+\section{How fast a card spreads among moving blockers}\label{sec:speed}
+
+Take the infinite $d$-regular tree, $D=d-1$, $r=1/d$. A card starts at a place~$o$. Every other place is \emph{free} with chance~$u$ and holds a \emph{blocker} otherwise, independently. Each link rings at rate~$r$, and then the contents of its two ends change places. We see the paths of the blockers, not told apart; call them~$\env$. A ring between two blockers is not seen, and neither is a ring between two free places. Let $K_t$ be the law of the place $Z_t$ of the card given~$\env$, and
+\[
+  H_t(u)=-\E\sum_x K_t(x)\log K_t(x),\qquad h(u)=\lim_{t\to\infty}H_t(u)/t .
+\]
+The limit exists by Kingman's theorem (Section~\ref{sec:first}). From every arrangement of the blockers the card alone is a simple random walk of rate~$1$, because each link at its place takes it along, whatever lies at the other end. This will be used all the time.
+
+\begin{lemma}\label{lem:more}
+$h$ does not fall when $u$ grows.
+\end{lemma}
+\begin{proof}
+Let $u'<u$. Mark all blockers, and at time $0$ also some of the free places other than~$o$, at random, so that the marked places have density $1-u'$. Let $\env'$ be the paths of all marked contents, not told apart; it has the law of $\env$ for~$u'$. Which of them are blockers depends, given $\env'$, only on the choice at time $0$ and on the rings between two marked places, and both are independent of the card. So this knowledge does not change the entropy of $Z_t$, and to forget the other marks can only raise it.
+\end{proof}
+
+Fix an end of the tree. Then each place has one parent, at height $+1$, and $D$ children, at height $-1$. Let $p$ have height~$0$, let $c$ be a child of~$p$, and put $\mathcal H(x)=D^{\mathrm{height}(x)}$. This function is harmonic for the walk. For real $l$ let
+\[
+  A(l)=l+1-e^{-l},\qquad B(l)=l-1+e^{l}.
+\]
+
+\begin{proposition}[A short window]\label{prop:window}
+Let $p$ and $c$ be free at time $0$, and every other place free with chance~$u$. Let $X_p,X_c$ be the places at time~$\tau$ of what lay at $p$ and at $c$. Then for every bounded function $l$ of the paths up to time $\tau$ of the blockers within a fixed distance of~$p$,
+\[
+  h(u)\ \ge\ \frac{uD}{d}\;\E\bigl[A(l)\,\mathcal H(X_p)-B(l)\,\mathcal H(X_c)\bigr].
+\]
+\end{proposition}
+\begin{proof}
+The function $\Phi(a,b)=(a-b)\log(a/b)$ is convex and homogeneous of degree~$1$, and its supporting line at $a/b=e^{l}$ gives $\Phi(a,b)\ge A(l)a-B(l)b$. A visible ring moves the values of $K_t$ and does not change them. On a link between two free places the two values flow together at rate~$r$. So
+\begin{equation}\label{eq:rate}
+  \frac{dH_t}{dt}=\frac1d\;\E\sum_{\{y,x\}\ \text{free}}\Phi\bigl(K_t(y),K_t(x)\bigr).
+\end{equation}
+Let $T=t-\tau$, let $p_T$ be the kernel of the simple random walk, and let $\mathcal G$ be the paths of the blockers during $[T,t]$. The measure ``the card at any place, each with weight~$1$, all others free with chance~$u$'' is reversible. So, for a set $\mathcal A$ of arrangements,
+\[
+  \Pr(Z_T=w,\ \text{blockers at time }T\text{ in }\mathcal A)=p_T(w,o)\,\pi(\mathcal A,\,w\text{ free})/u ,
+\]
+where under $\pi$ every place is free with chance~$u$. Average $K_t$ over everything before time~$T$. By Jensen's inequality the right side of \eqref{eq:rate} does not grow, and what stands there is, up to the factor $1/u$, the mean under $\pi$ of $\Phi(N(y),N(x))$, with $N(x)$ the sum of $p_T(w,o)$ over $w$, weighted with the chance given $\mathcal G$ to come from $w$ to~$x$. Turn time around: under $\pi$ the blockers look the same in both directions, and $N(x)$ becomes $\E[p_T(X_x,o)\mid\env]$, where $X_x$ is the place at time $\tau$ of what lay at $x$. As both ends are free with chance $u^2$,
+\[
+  \frac{dH_t}{dt}\ \ge\ \frac ud\sum_{\{y,x\}}\E^{yx}\bigl[A(l)\,p_T(X_y,o)-B(l)\,p_T(X_x,o)\bigr],
+\]
+where $y$ is the end nearer to $o$, both ends are free at time $0$, and $l$ may be any bounded function of $\env$. Far away from~$o$ choose it as the image of the given $l$ under an isomorphism that takes $y$ to $p$, $x$ to $c$ and the direction of $o$ to the fixed end; near $o$ take $l=0$. There are $dD^{n-1}$ links with $x$ at distance $n$ from~$o$. If $X_y$ has reached height $j$, its distance from $o$ is $n-1-j$, and
+\[
+  \sum_n dD^{n-1}\,p_T(\text{distance }n-1-j)=D^{1+j}\sum_i dD^{i-1}p_T(\text{distance }i)\ \longrightarrow\ D^{1+j}\qquad(T\to\infty),
+\]
+because the walk is somewhere, and each single distance has a chance that tends to~$0$. Paths with many steps within the time $\tau$ contribute little, uniformly in~$T$. So the sum tends to $D\,\E[A(l)\mathcal H(X_p)-B(l)\mathcal H(X_c)]$.
+\end{proof}
+
+With constant $l=\log D$ the proposition gives $h(u)\ge u\,h_1$, where $h_1=\frac{d-2}{d}\log(d-1)$ is the speed without blockers. This is enough for large degrees. For small ones we have to look at the blockers.
+
+\begin{lemma}[From one density to all smaller ones]\label{lem:thin}
+If $\frac{u_1D}{d}F$ is a lower bound for $h(u_1)$ by Proposition~\ref{prop:window}, then $h(u)\ge\frac{uD}{d}F$ for all $0<u\le u_1$.
+\end{lemma}
+\begin{proof}
+At density $1-u$ mark each blocker with chance $(1-u_1)/(1-u)$, and let $l'$ be the given function, applied to the marked blockers. They and the two cards have the law that belongs to~$u_1$, so $F\le\E[A(l')\mathcal H(X_p)-B(l')\mathcal H(X_c)]$. As in Lemma~\ref{lem:more}, $l'$ and the cards are independent given the paths of all blockers. With $a,b$ for the means of $\mathcal H(X_p),\mathcal H(X_c)$ given these paths, and a bound $m$ for $|l'|$, the right side is at most the mean of $\max_{|l|\le m}(A(l)a-B(l)b)$. The best $l$ is $\log(a/b)$, cut off at $\pm m$. If only the blockers within distance $R$ are seen, this is a function as in Proposition~\ref{prop:window}, and for $R\to\infty$ the means converge.
+\end{proof}
+
+\section{One visible ring}\label{sec:ring}
+
+Let $l_0=\log D$ and $q=1-u$. The $2D$ \emph{outer links} join $p$ or $c$ to a third place: one goes up from $p$ (kind~1), $D$ go down from $c$ (kind~2), and $D-1$ go down from $p$ (kind~3), see Figure~\ref{fig:ring}. Let $\sigma$ be the time of the first \emph{visible} ring: an outer link rings and brings a blocker. Before $\sigma$ the places $p$ and $c$ are free.
+
+In Proposition~\ref{prop:window} take $\tau=3$, and $l=l_k(\sigma)$ if $\sigma\le3$ has kind $k$, and $l=l_0$ if $\sigma>3$. Let $x_k^*(s)\,ds$ be the mean of $\mathcal H(\text{card of }p)$ just after $\sigma$, on the event that $\sigma\in ds$ comes from one given link of kind~$k$, and $y_k^*(s)\,ds$ the same for the card of~$c$. As $\mathcal H$ is harmonic, nothing changes after~$\sigma$, and the expectation in the proposition is
+\begin{equation}\label{eq:J}
+  \Bigl(1-\frac1D\Bigr)l_0+\sum_k n_k\int_0^3\bigl[(A(l_k)-A(l_0))\,x_k^*-(B(l_k)-B(l_0))\,y_k^*\bigr]ds,\qquad (n_1,n_2,n_3)=(1,D,D-1).
+\end{equation}
+For $l_k\ge l_0$ this gets smaller if $x_k^*$ is replaced by a lower bound and $y_k^*$ by an upper one; for $l_k\le l_0$ the other way round. For given $x,y$ the best $l$ is $\log(x/y)$. So everything rests on six elementary bounds. Behind them stands one observation.
+
+\paragraph{New contents.} Fix all rings; then all paths are fixed. Call the content that an outer link $\ell$ brings \emph{new} if it has never been at $p$ or~$c$. It then lay at time $0$ in the branch behind~$\ell$. Different rings bring different new contents. So they are free with chance~$u$, independently of each other and of the rings. An old content is free as long as there was no visible ring. Hence, given the rings, a ring at time $s$ is the first visible one with probability
+\begin{equation}\label{eq:new}
+  q\cdot\mathbf 1[\text{its content is new}]\cdot u^{m},\qquad m=\#\{\text{earlier outer rings with new content}\}.
+\end{equation}
+The first ring of a link always brings a new content, whatever goes out at it, also one of the two cards.
+% rest of Section 4: the six bounds
+\paragraph{The weight of a path.} Follow one card up to time~$s$. For an outer link $\ell$ let $T_\ell$ be the time during which the card is not at its inner end; then $\ell$ rings independently of the card, at rate~$r$. Given the path of the card, the number $m_\ell$ of new contents brought by $\ell$ depends only on the rings of $\ell$ and of the branch behind it. So these numbers are independent, and bounds for single links may be multiplied.
+\begin{itemize}
+\item \emph{Links that the card does not use.} The first ring is new, and at most all are. So
+\[
+ e^{-qrT_\ell}\ \le\ \E u^{m_\ell}\ \le\ u+qe^{-rT_\ell}\ \le\ \beta\,e^{-qrT_\ell},\qquad \beta=(u+qe^{-rs})e^{qrs}.
+\]
+\item \emph{The link of the visible ring.} If it has not rung before, its content is new. This has the chance $e^{-rT_\ell}\ge g\,e^{-qrT_\ell}$ with $g=e^{-rus}$. From above the bound of the first line holds.
+\item \emph{A link by which the card leaves, first at time $t$.} One new content has come through it by then. So the factor is at most $u\le u\mu \,e^{-qrT_\ell}$ with $\mu=e^{qrs}$. If the link has not rung before~$t$, the factor is at least $ue^{-qrT}$, where $T$ is the part of $T_\ell$ after~$t$, because later rings may bring more new contents.
+\end{itemize}
+While the card is at $p$ or $c$, only the $D$ outer links at the other place count in $\sum T_\ell$; while it is elsewhere, all $2D$ do. We take out the common factor $\omega=qr\,e^{-2Dqrs}$. What is left is a simple random walk whose weight for staying at $p$ or $c$ without a ring during~$t$ is $e^{-(uD+1)rt}$. As long as it has not been outside, it has the weight
+\[
+  a=\lambda\,\frac{1+z}2\ \text{ at its start},\qquad b=\lambda\,\frac{1-z}2\ \text{ at the other place},\qquad \lambda=e^{-uDrs},\ z=e^{-2rs}.
+\]
+At the visible ring a card at the inner end is carried over the link, and all others stay. So $\mathcal H$ becomes $D,1,\frac1D$ for a card at $p$ and $\frac1D,\frac1{D^2},\frac1D$ for a card at $c$, for the kinds $1,2,3$.
+
+\begin{lemma}[The six bounds]\label{lem:six}
+Let $0<s\le3$, and with $E_j=\int_0^s t^je^{-(uD+1)rt}dt$
+\begin{gather*}
+ E'=r(sE_0-E_1),\quad E''=r(sE_1-E_2),\quad \nu=urg(D-1)\bigl(\tfrac{E_0}D-E'\bigr)_+,\quad I_a=\!\int_0^s\!a,\quad I_b=\!\int_0^s\!b,\\
+ Y=r\bigl(D+\tfrac{D-1}D\bigr),\quad Y'=\tfrac rD,\quad n=r\sqrt D,\quad R=u\mu (\cosh ns-1),\quad R'=u\mu r\bigl(s\cosh ns-\tfrac{\sinh ns}n\bigr),\\
+ O_p=u\mu (YI_a+Y'I_b)+\tfrac{YsR}3+\tfrac{Y'sR'}4,\qquad O_c=u\mu (Y'I_a+YI_b)+\tfrac{Y'sR}3+\tfrac{YsR'}4 .
+\end{gather*}
+Then $x_1^*\ge\omega x_1$, $x_2^*\ge\omega x_2$, $y_3^*\ge\omega y_3$ and $y_1^*\le\omega y_1$, $y_2^*\le\omega y_2$, $x_3^*\le\omega x_3$ with
+\begin{align*}
+ x_1&=D\bigl(\lambda e^{-rs}+g(a-\lambda e^{-rs})\bigr)+\tfrac{gb}D+\nu, & y_1&=\beta^{2D}\bigl(D(b+R')+\tfrac{a+R}D+O_c\bigr),\\
+ x_2&=g\bigl(a+\tfrac b{D^2}\bigr)+urg(DE_0-E')+\nu, & y_2&=\beta^{2D}\bigl(b+R'+\tfrac{a+R}{D^2}+O_c\bigr),\\
+ y_3&=\tfrac{g\lambda}D+urg\bigl(\tfrac{E_0}D-E'\bigr)_++ur^2g^2(DE_1-E''), & x_3&=\beta^{2D}\bigl(\tfrac{\lambda+R+R'}D+O_p\bigr).
+\end{align*}
+\end{lemma}
+\begin{proof}
+\emph{From below.} The terms with $a$, $b$, $\lambda$ belong to a card that has never been outside; a card of $p$ that has not moved at all needs no factor~$g$ for the link above it. To these we add only paths that leave once, at time~$t$, by a link other than that of the visible ring, and are not back at time~$s$. If $w$ is the place outside and $o$ the one left behind, a return has a chance of at most $r(s-t)$, and as $\mathcal H$ is harmonic, the mean of $\mathcal H$ on ``not back'' is at least $\mathcal H(w)-r(s-t)\mathcal H(o)$. For the card of $p$ without a swap of $p$ and $c$ before~$t$ the weight is $ur\,e^{-(uD+1)rt}g$; upwards, which is possible for kind~2, this gives $urg(DE_0-E')$, and by the other links down from $p$ it gives~$\nu$. For the card of $c$ and kind~3 the second term of $y_3$ belongs to the $D$ ways down, and the third to one swap (weight $rt$ and a second factor~$g$) followed by the way up from~$p$.
+
+\emph{From above.} All links together give at most $\beta^{2D}$. The first exit by a link has at most the weight $u\mu r$, each later one at most~$r$, since $u\mu \le e^{-q+qrs}\le1$. Let $Q(t)$ be the weight of being at $p$ or $c$ after having been outside, and $F(t)$ the part of it at the place where the card did not start. A card comes back only at rate $r$ and only from a place next to $p$ or~$c$. The weight there is at most what has gone out, and a swap does not change~$Q$. Without the decay
+\[
+ Q'(t)\le r\int_0^t(u\mu Dr+DrQ),\qquad F'(t)\le r\int_0^t(u\mu Dr\cdot rt'+DrF(t'))\,dt'+rQ(t).
+\]
+The solutions with equality are $u\mu (\cosh nt-1)$ and, for the second line with $t\le\sinh(nt)/n$, $u\mu r(t\cosh nt-\sinh(nt)/n)$. So $Q(s)\le R$ and $F(s)\le R'$. Finally, the mean of $\mathcal H$ over a card that is outside is at most $\mathcal H$ at the place where it went out. All exits from $p$ together carry $rD+r(D-1)/D=Y$, those from $c$ carry $rD/D^2=Y'$. Before the exit the card has the weights $a,b$ or, after a return, $Q,F$. The bounds for these, divided by $t^2$ and $t^3$, do not fall, so their integrals up to $s$ are at most $sR/3$ and $sR'/4$. This gives $O_p$ and~$O_c$.
+\end{proof}
+
+For $x,y>0$ let $G(x,y)=(x-y)\log\frac xy-(l_0+1-\tfrac1D)x+(l_0-1+D)y\ge0$, and let $G_+=G$ for $x\ge Dy$, $G_-=G$ for $x\le Dy$, and $0$ otherwise. This is what is left in \eqref{eq:J} with the best $l_k$.
+
+\begin{theorem}[One visible ring]\label{thm:ring}
+$h(u)\ge\dfrac{uD}d\,J(u)$ with
+\[
+ J(u)=\Bigl(1-\frac1D\Bigr)\log D+\int_0^3\omega\,\bigl(G_+(x_1,y_1)+D\,G_+(x_2,y_2)+(D-1)\,G_-(x_3,y_3)\bigr)ds .
+\]
+\end{theorem}
+
+\section{What the energy of the deck pays}\label{sec:energy}
+\begin{theorem}\label{thm:energy}
+Let $d\ge3$ be fixed. On every layer $L\ge C(v)\lambda_2N-o(N)$, where the error does not depend on $k$, and
+\[
+ C(v)=C_0\,\frac{1-v}{1+\zeta v},\qquad C_0=\frac{\Pi(1-M)}{2\lambda_2(\Lambda+\Pi M\Gamma)},\qquad \zeta=\frac{\Pi\Gamma(1-M)}{\Lambda+\Pi M\Gamma},
+\]
+with the following numbers. Take $0\le t\le1+\lambda_2/2$ with $\kappa_0=t^2/(2\lambda_2)<1$, and
+\[
+ y_1=D^{-1/(D-1)},\ \ G=1-y_1,\ \ \varrho=\tfrac{1-y_1^2}2,\ \ \Pi=1-\kappa_0(1-\varrho),\ \ \Lambda=\tfrac{2+\lambda_2-2t}{2\lambda_2}+2\varrho,\ \ I_n=G^n-\!\int_{y_1}^1\!\!\tfrac{(z-y_1)^n}{z^D}dz .
+\]
+Let $\Pr(n,m_2)=\binom dnI_n\,[z^{m_2}]\bigl(\sum_k\binom Dky_1^{D-k}I_k(\frac{1+z}2)^k\bigr)^{d-n}$, let $m_1$ be a sum of $n$ fair coins, $m=m_1+m_2$, and let $b=b(m_1,m_2)\ge0$ be any numbers. Let $\E_*$ be the sum with the weights $\Pr(n,m_2)$, whose total is $1-\varrho$, and the mean over the coins. With $w=1+\frac nd-\kappa_0$
+\[
+ M=\frac1\Pi\,\E_*\Bigl[w\,\frac{1+b}{1+b(m+1)}\Bigr],\qquad \Gamma=\frac1\Pi\,\E_*\Bigl[w\,b\,\bigl(m_1+\tfrac{2d}Dm_2\bigr)\Bigr].
+\]
+\end{theorem}
+Fix a unit vector $\psi$ in one irreducible representation of layer~$k$ and write $\langle\tau\rangle=\ip\psi{\tau\psi}$. Realise the representation in a tensor product $V^{\otimes N}$ with one factor for each place, where $V$ has even and odd basis vectors and two odd ones that pass each other give a sign. For a set $A$ of places and $x\notin A$ let $f_x=f_x^A$ be the square root of the joint state of $x$ and $A$, read as an operator on $V\otimes V^{\otimes A}$, so that $|f_x|=1$ in the Hilbert--Schmidt norm.
+
+\begin{lemma}[Two witnesses]\label{lem:two}
+For disjoint $A,B$ and $x\ne y$ outside both, $1-\langle\tau_{xy}\rangle\ge\frac14\bigl(|f_x^A-f_y^A|^2+|f_x^B-f_y^B|^2\bigr)$.
+\end{lemma}
+\begin{proof}
+Let $B'$ be everything except $x,y$ and $A$. Read $\psi$ and $\tau_{xy}\psi$ as operators $X,Y$ from $(y,B')$ to $(x,A)$. Then $\langle\tau_{xy}\rangle=\operatorname{tr}X^*Y$, the squares $XX^*,YY^*$ are the states of $(x,A),(y,A)$, and $X^*X,Y^*Y$ are those of $(y,B'),(x,B')$. By the polar decomposition and the Cauchy--Schwarz inequality $\langle\tau_{xy}\rangle^2\le\ip{f_x^{B'}}{f_y^{B'}}\ip{f_x^A}{f_y^A}$. The first factor does not fall when $B'$ is replaced by its part~$B$ \cite{Li}. And $|f_x-f_y|^2=2-2\ip{f_x}{f_y}$.
+\end{proof}
+
+\begin{lemma}[One star]\label{lem:star}
+Let a slot, that is an extra place, hold a fixed unit vector $\xi\in V$ and let $m$ places be in any state. Let $\bar\tau$ be the mean of the exchanges of the slot with these places, $g=1+bm(1-\bar\tau)$ and $\chi=\frac{1+b}{1+b(m+1)}$. Then $\langle g^{-1}\rangle\le \chi$ if $\xi$ is odd, and $\langle g^{-1}\rangle\le \chi+(1-\chi)p$ if $\xi$ is even, where $p$ is the mean over the $m$ places of the chance to hold~$\xi$. The permutations in $g^{-1}$ that fix the slot have total weight at most~$\chi$.
+\end{lemma}
+\begin{proof}
+$g^{-1}=\varphi(\bar\tau)$ is a mean of permutations. If all contents are even and that of the slot occurs once, the weight of ``slot fixed'' is that of a killed walk on a star to be at its start, which is~$\chi$. \emph{Even $\xi$.} Let $q$ be the quadratic polynomial with $q=\varphi$ at $1$ and $q=\varphi$, $q'=\varphi'$ at $-1/m$. Then $\varphi\le q$ on $[-1,1]$, and $\langle\bar\tau\rangle=p$, $\langle\bar\tau^2\rangle\le\frac1m+p\frac{m-1}m$. So $\langle q(\bar\tau)\rangle$ is at most linear in~$p$, with the value $\chi$ at $p=0$ and $1$ at $p=1$. \emph{Odd $\xi$.} The mean over the slot commutes with the permutations of the $m$ places and with all operators that fix $\xi$. So it is a number on each piece in which the places have shape $\kappa$ and the contents other than $\xi$ have shape $\kappa'$, and there it is a quotient of two Capelli determinants,
+\[
+ \tfrac1b\,G_{\kappa'}(z)\prod_{\kappa/\kappa'}\frac{z-\mathrm{cont}}{z-\mathrm{cont}+1},\qquad z=m+\tfrac1b,
+\]
+where the product is over the boxes of $\kappa/\kappa'$ and $\mathrm{cont}$ is the content of a box. (For even $\xi$: $m\bar\tau$ is the content of the box that the slot adds to $\kappa$. So the poles in $z$ are the contents of the boxes allowed by Pieri's rule, with positive residues, and by the Schur complement the zeros are the contents of the boxes of $\kappa'$ that can lie in the slot when it does not hold~$\xi$. For odd $\xi$ exchange rows and columns.) The product is at most~$1$, and $G_{\kappa'}/b$ is the value for a slot with a new content and $m'\le m$ places, which is at most~$\chi$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:energy}]
+\emph{The set.} Each place has a clock, uniform in $[0,1]$, and a fair coin. At the time on its clock it enters the set $\mathcal R$ if no neighbour has entered. On the tree a neighbour of a given place, that place ignored, has entered by time $t$ with chance $G(t)$, $G'=(1-G)^D$; so $1-G(1)=y_1$, the density of $\mathcal R$ is~$\varrho$, and a place outside $\mathcal R$ has $n$ neighbours in it and $m_2$ places of $\mathcal R$ with coin ``heads'' at distance~$2$ with chance $\Pr(n,m_2)$. No link lies inside $\mathcal R$. Let $A,B\subset\mathcal R$ be the places with heads and with tails, and let $K$ be the complement of $\mathcal R$.
+
+\emph{Removing $\mathcal R$.} Let $e$ be the mean of $1-\langle\tau_{xy}\rangle$ over the links, so $\langle L\rangle=eN/2$. By the octopus inequality \cite{CLR} the links at each $z\in\mathcal R$ may be replaced by the pairs of its neighbours, with weight $1/d^2$. All pairs then lie in $K$, and Lemma~\ref{lem:two} gives $\E\,\mathcal E\le eN$, where $\mathcal E$ is the same form with $|f_x-f_y|^2$. Extend $f$ to $z\in\mathcal R$ by the mean $F_z$ over the neighbours. Then $\mathcal E=\ip F{(1-P)F}$, and $H=(1-P)F$ vanishes on $\mathcal R$. Let $c$ be the mean of $F$, $n_x$ the number of neighbours of $x$ in $\mathcal R$, and $Y=\sum_K|f_x-c|^2$. Then $\mathcal E=\ip{F-c}H\le Y^{1/2}|H|$, and as the spectrum of $1-P$ off the constants lies in $[\lambda_2,2]$,
+\[
+ 2t\mathcal E-t^2Y\le|H|^2\le(2+\lambda_2)\mathcal E-2\lambda_2|F-c|^2,\qquad |F-c|^2=\sum_K\bigl(1+\tfrac{n_x}d\bigr)|f_x-c|^2-V,
+\]
+where $\E V\le2\varrho eN+o(N)$, once more by the octopus inequality. So with $w_x=1+\frac{n_x}d-\kappa_0$, whose sum over $K$ is $\Pi N+o(N)$, and the weighted mean $\bar f$ of $f$,
+\begin{equation}\label{lam}
+ \Lambda e\ \ge\ \Pi\,(1-\E|\bar f|^2)-o(1).
+\end{equation}
+
+\emph{The mean is short.} Let the partners of $x\in K$ be the $m$ places of $A$ within distance~$2$, and let $g_x$ be as in Lemma~\ref{lem:star}, for $x$ as slot. By Cauchy--Schwarz, for the mean over $x$ with the weights $w_x$,
+\[
+ |\bar f|^4\le\ip{\bar f}{\,\overline{g^{-1}}\,\bar f}\;\bigl(1+\overline{b\textstyle\sum_z(1-\langle\tau_{xz}\rangle)}\bigr).
+\]
+The last sum costs $1$ per pair at distance $1$ and, by the octopus inequality, at most $\frac{2d}D$ at distance~$2$, in units of $e$; so its mean is at most $\Gamma e+o(1)$. It remains to see that $\ip{\bar f}{\overline{g^{-1}}\bar f}\le(A_v+o(1))|\bar f|^2+o(1)$ with $A_v=M+v(1-M)$. The square is operator convex. So $\bar f^2$ is at most the mean of the states of $(x,A)$, and what a positive operator gives on $\bar f$ is at most its mean in $\psi$, with $x\in K$ in turn as the slot.
+
+\emph{Long rows and columns.} Let every row longer than $\eps N$ have an even basis vector of its own in $V$, then every column longer than $\eps N$ of what is left an odd one, and let the rest of the shape be filled with $N$ further even vectors. Take $\psi$ of highest weight in this order. Let $\mathsf Q$ project the slot to the long vectors, and $\mathsf P=1-\mathsf Q$. Most pairs of stars are disjoint. So the entries of $\mathsf Q\,\overline{g^{-1}}\,\mathsf Q$, which are means of operators on single stars, commute up to $o(1)$, or anticommute if they change the parity; the latter are then $o(1)$ themselves. In the limit the slot sees a matrix of numbers. For a unit combination $\xi$ of the even ones Lemma~\ref{lem:star} gives $M+(1-M)p$, with $p$ the frequency of $\xi$ among the partners. As $\psi$ does not know the clocks and coins, the partners are a fair sample of the places. As $\psi$ has highest weight and no row is longer than $vN$, $p\le v+o(1)$ for every~$\xi$. Odd ones give at most~$M$. So $\mathsf Q\,\overline{g^{-1}}\,\mathsf Q\le A_v+o(1)$ in the state of~$\bar f$.
+
+\emph{The rest.} The permutations that fix the slot commute with $\mathsf P$, and by the last sentence of Lemma~\ref{lem:star} they give at most~$M$. Let $\mathsf O$ be the part that moves the slot. For two disjoint stars a term of $\mathsf O^*\mathsf O$ is $\pi''\tau_{0z'}\tau_{0z}\pi'$, where $0$ is the slot, $z$ and $z'$ lie in the two stars, and $\pi',\pi''$ move places of $A$ only. As $\tau_{0z'}\tau_{0z}=\tau_{zz'}\tau_{0z'}$, we have $\mathsf P\pi''\tau_{0z'}\tau_{0z}\pi'\mathsf P=\pi''\tau_{zz'}(\mathsf P\tau_{0z'}\mathsf P)\pi'$. Now take the mean over the slot $x'\in K$, with weights between $0$ and $\frac CN$. The largest eigenvalue of $\pm\sum_{x'}c_{x'}\mathsf P\tau_{x'z'}\mathsf P$ is convex in the weights, so it is largest if each of them is $0$ or~$\frac CN$. Then the sum is $\frac CN$ times a Jucys--Murphy element of places with rest vectors. Its eigenvalues are contents of boxes in the rest of the shape, at most $\eps N$ in absolute value. So $|\mathsf O\mathsf P\bar f|^2\le C\eps+o(1)$, and the mixed terms are small. Let first $N\to\infty$ and then $\eps\to0$.
+
+So $\E|\bar f|^2\le A_v(1+\Gamma e)+o(1)$, and with \eqref{lam} $e\ge\Pi(1-A_v)/(\Lambda+\Pi A_v\Gamma)-o(1)=2\lambda_2C(v)-o(1)$.
+\end{proof}
+
+For large $d$ simpler sets are enough. Put each place into $A$ with chance $a$, into $B$ with chance $a$, else into none, and let the partners of $x\notin A$ be its neighbours in~$A$. Let $F=f$ outside $A$ and $F=0$ on~$A$. By Lemma~\ref{lem:two}, with the sets chosen on the places other than $x,y$, the mean of $\frac1d\sum|f_x-f_y|^2$ over the links outside $A$ is at most $(1-a)^2eN$. As $|f_x|=1$, this says $\E\ip F{PF}\ge(1-a)^2(1-e)N$, up to $o(N)$. On the other side $\ip F{PF}\le(1-\lambda_2)|F|^2+\lambda_2|\sum F_x|^2/N$, so
+\[
+ e\ \ge\ \lambda_2(1-\E|\bar f|^2)-(1-\lambda_2)\tfrac a{1-a}-o(1).
+\]
+As before $\E|\bar f|^2\le c\,(1+abd\,e)+o(1)$ for constant $b>0$, with $c=\chi+v(1-\chi)$ and $\chi$ the mean of $\frac{1+b}{1+b(m+1)}$ for a binomial $m$ with $d$ trials and chance~$a$. Hence for all $0<a\le\frac12$, $b>0$ on every layer
+\begin{equation}\label{stars}
+ L\ge C(v)\lambda_2N-o(N),\qquad C(v)=\frac{1-c-\frac{1-\lambda_2}{\lambda_2}\frac a{1-a}}{2(1+\lambda_2abd\,c)}.
+\end{equation}
+
+\section{The comparison}\label{sec:numbers}
+\paragraph{Degrees 5 to 64.} Take densities $0=u_0<\dots<u_n$ and $f_i=\frac{D}{2d\lambda_2}\max_{j\ge i}J(u_j)$, with $f_nu_n>1$. By Lemmas~\ref{lem:more} and~\ref{lem:thin} and Theorem~\ref{thm:ring}, $h(u)/(2\lambda_2)\ge\min(1,f_iu)$ on $(u_{i-1},u_i]$, and $h\ge2\lambda_2$ above~$u_n$. Hence, with $u_e=1/f_n$,
+\[
+ \theta(v)\le\theta_0-v+\tfrac12f_1v^2,\qquad\theta_0=\sum_i\int_{u_{i-1}}^{u_i}(1-f_iu)_+\,du,\qquad\theta(v)=0\ \text{ for }v\ge u_e .
+\]
+\begin{lemma}\label{lem:three}
+Let $f(v)=1-\zeta\theta_0-C_0+v(\zeta-\frac{f_1}2)-\frac{f_1\zeta}2v^2$. If $C_0>\theta_0$, $f(0)>0$ and $f(u_e)>0$, then \eqref{cond} holds.
+\end{lemma}
+\begin{proof}
+For $v\le u_e$ we have $(1+\zeta v)(C(v)-\theta(v))\ge C_0-\theta_0+vf(v)$, and $f$ is concave, so it is positive between $0$ and~$u_e$. For larger $v<1$ we have $\theta(v)=0<C(v)$.
+\end{proof}
+So three numbers decide each degree. We take, in Theorem~\ref{thm:energy}, $b=\bigl(\sqrt{m/(x\gamma)}-1\bigr)_+/(m+1)$ with $\gamma=m_1+\frac{2d}Dm_2$. Table~\ref{tab} has the result. It was computed with intervals that are rounded outwards at every step; on small cells of the time $[0,3]$ every function in Lemma~\ref{lem:six} is replaced by its value at one end, since each of them is monotone or a product of monotone ones. The program is public \cite{Prog}.
+
+\begin{table}[t]\centering\small
+\begin{tabular}{r|cc|cc|ccc}
+$d$ & $t$ & $x$ & $\theta_0\le$ & $C_0\ge$ & $C_0-\theta_0\ge$ & $f(0)\ge$ & $f(u_e)\ge$\\\hline
+\rule{0pt}{2.4ex}5 & 0.275 & 0.0207 & 0.19216 & 0.19277 & 0.00062 & 0.720 & 0.206\\
+6 & 0.325 & 0.0235 & 0.18886 & 0.19023 & 0.00138 & 0.703 & 0.211\\
+7 & 0.35 & 0.0235 & 0.18646 & 0.18820 & 0.00175 & 0.683 & 0.216\\
+8 & 0.4 & 0.0207 & 0.18445 & 0.18662 & 0.00218 & 0.653 & 0.218\\
+9 & 0.425 & 0.0207 & 0.18275 & 0.18532 & 0.00257 & 0.638 & 0.221\\
+10 & 0.45 & 0.0183 & 0.18127 & 0.18420 & 0.00294 & 0.610 & 0.222\\
+11 & 0.45 & 0.0183 & 0.17996 & 0.18331 & 0.00336 & 0.597 & 0.224\\
+12 & 0.475 & 0.0183 & 0.17876 & 0.18253 & 0.00377 & 0.587 & 0.227\\
+13 to 19 & 0.525 & 0.0143 & 0.17794 & 0.17909 & 0.00369 & 0.495 & 0.227\\
+20 to 35 & 0.6 & 0.00865 & 0.17204 & 0.17627 & 0.00630 & 0.320 & 0.227\\
+36 to 64 & 0.7 & 0.00525 & 0.16385 & 0.17462 & 0.01201 & 0.112 & 0.228
+\end{tabular}
+\caption{What the last cards lack and what the energy pays. In the last three rows each entry is the worst one in the block.}\label{tab}
+\end{table}
+
+\paragraph{Degrees 3 and 4.} Here one ring is not quite enough, but two copies of the card are.
+\begin{lemma}[Two copies]\label{lem:copies}
+For $0<\rho\le2\lambda_2$ let $R$ be the smaller root of $DR^2-d(1-\frac\rho2)R+1=0$, and $a=2(1-R)$. Then $h(u)\ge\rho$ for $u\ge u(\rho):=\frac\rho a+\frac\rho{d-2}$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:more} let $u=u(\rho)$. Let $V(t)=\E\sum_xK_t(x)^2$, the chance that two copies of the card, independent given $\env$, are together at time~$t$. By Jensen's inequality $H_t=-\E\log K_t(Z_t)\ge-\log V(t)$. So it is enough that $\int e^{\rho't}V(t)\,dt<\infty$ for each $\rho'<\rho$, because then $e^{\rho't}V(t)\to0$ along a sequence of times, and the limit $h$ exists. Two copies at different places are independent walks until they meet, whatever the blockers do. If they are neighbours, the time $\tau$ until then has $\E e^{\rho'\tau}\le R$, by the equation for~$R$. While together they separate at rate $2\varphi$, where $\varphi$ is the share of free places among the $d$ neighbours. Let $G\ge0$ be minus the generator of the blockers seen from the pair, in $L^2$ of the product measure. The kernel ``separate, meet again'' with the weight $e^{\rho'\tau}$ is symmetric there and has row sums of at most $2R\varphi$, so it is at most $2R\varphi$ as a form. Summing over the number of separations, we see that the integral is finite if $G+a\varphi\ge\rho$.
+
+Let $f$ have norm $1$, let $w_z^2$ be the chance that $z$ is free under the measure with density $f^2$, and let $\alpha,\beta$ be the chances that only $z$ and that only $y$ is free. The form of the exchange on a link $yz$ away from the pair is at least $\frac1d(\sqrt\alpha-\sqrt\beta)^2\ge\frac1d(w_y-w_z)^2$. So $\ip f{(G+a\varphi)f}\ge\frac1d\bigl(a\sum_{z\sim o}w_z^2+\sum_{yz}(w_y-w_z)^2\bigr)$ with $w\to\sqrt u$ far away, because $f^2$ is integrable. This is an electrical network. Each of the $d$ branches has conductance $d-2$ from its first place to infinity, so the value is at least $u\,\frac{a(d-2)}{a+d-2}=\rho$.
+\end{proof}
+Let $u_c=u(2\lambda_2)$. Here let $\theta_0$ be the bound $\frac1{2\lambda_2}\int_0^{2\lambda_2}u(\rho)\,d\rho$ for $\theta(0)$ from the lemma. It is $\lambda_2+\frac{5-4\sqrt2+\log2}{9\lambda_2}<0.1278$ for $d=3$ and $\frac{\lambda_2}2+\frac{18-12\sqrt3+3\log3}{32\lambda_2}<0.1863$ for $d=4$. The bound for $\theta(v)$ from the lemma is convex and vanishes at $u_c<0.3097$ and $u_c<0.4510$. So $\theta(v)\le\theta_0(1-\frac v{u_c})$ up to $u_c$, and
+\[
+ (1+\zeta v)\bigl(C(v)-\theta(v)\bigr)\ \ge\ C_0-\theta_0+v\Bigl(\frac{\theta_0}{u_c}-C_0-\zeta\theta_0\Bigr).
+\]
+Theorem~\ref{thm:energy}, with $b$ as above and $(t,x)=(0.1,0.0207)$ and $(0.2,0.0235)$, gives $C_0\ge0.1971$ and $\zeta\le0.10$ for $d=3$, and $C_0\ge0.1955$ and $\zeta\le0.26$ for $d=4$. So $C_0>\theta_0$, the bracket is positive, and \eqref{cond} holds.
+
+\paragraph{Degrees from 65 on.} Here $h(u)\ge uh_1$ with $h_1=\frac{d-2}d\log(d-1)$ is enough. With $u_c=2\lambda_2/h_1$ this gives $\theta(v)=(u_c-v)^2/(2u_c)$ for $v\le u_c$ and $0$ above. We use \eqref{stars} with fixed $a$ and $\beta=abd$. When $d$ grows, $\lambda_2$ grows, and $\chi$, $\kappa=\frac{1-\lambda_2}{\lambda_2}\frac a{1-a}$ and $u_c$ fall. For $\chi$ this holds because the share of heads among $d+1$ coins has, given its value, the same mean when one coin is left out, and $\frac{1+b}{1+b+(\beta/a)y}$ is convex in $y$ and grows with~$b$. For $u_c$ it holds since $\frac{\lambda_2'}{\lambda_2}<\frac{h_1'}{h_1}$ for $d\ge65$. So in a block $d_0\le d\le d_1$ we may take $\chi,\kappa,u_c$ from $d_0$ and $\lambda_2$ in the denominator from~$d_1$. Call the result~$C_*$. It is convex and falls. Its tangent at $0$ is $C_*(0)(1-q_*v)$, and $\theta$ lies below its chords from $0$ to $\frac{u_c}2$ and is at most $\frac{u_c}8$ after that. So \eqref{cond} follows for $v\le u_c$ and the whole block from
+\[
+ C_*(0)>\tfrac{u_c}2,\qquad C_*(0)\bigl(1-\tfrac{q_*u_c}2\bigr)>\tfrac{u_c}8,\qquad C_*(u_c)>\tfrac{u_c}8 .
+\]
+\begin{center}\small
+\begin{tabular}{r|cc|cc|cccc}
+$d$ & $a$ & $\beta$ & $\chi$ & $u_c$ & $C_*(0)$ & $u_c/2$ & $C_*(0)(1-\frac{q_*u_c}2)$ & $C_*(u_c)$\\\hline
+\rule{0pt}{2.4ex}65 to 66 & 0.225 & 4.8 & 0.22432 & 0.37404 & 0.18771 & 0.18702 & 0.09325 & 0.06817\\
+67 to 69 & 0.225 & 4.8 & 0.22280 & 0.37273 & 0.18862 & 0.18637 & 0.09367 & 0.06869\\
+70 to 80 & 0.23 & 5 & 0.21435 & 0.37085 & 0.18889 & 0.18543 & 0.09080 & 0.06764\\
+81 to 232 & 0.23 & 5 & 0.20799 & 0.36462 & 0.18578 & 0.18231 & 0.08663 & 0.06626\\
+from 233 on & 0.24 & 7.25 & 0.13622 & 0.32195 & 0.20535 & 0.16098 & 0.06621 & 0.06721
+\end{tabular}
+\end{center}
+For $u_c\le v<1$ we have $\theta(v)=0$. There Theorem~\ref{thm:energy} is enough, with $t=0$ and any constant $b>0$: then $M<1$, so its $C(v)$ is positive.
+\section{The end of the proof}\label{sec:end}
+\begin{proposition}\label{prop:small}
+For every $\eta>0$ there is $\rho_0>0$ such that for large $N$ we have $L\ge(1-\eta)k\lambda_2$ on all layers $1\le k\le\rho_0N$.
+\end{proposition}
+\begin{proof}
+Let $f(x_1,\dots,x_k)$ be a function of $k$ different places whose sum over the free places of each card is~$0$; layer $k$ occurs in these functions. Drop the exchanges among the $k$ cards. For card $i$ let $B$ be the set of the other $k-1$ places. Split $f^2=\varphi_i^2f^2+\psi_i^2f^2$, where $\psi_i=1$ if $x_i$ is next to $B$, $\psi_i=0$ at distance $\ge j$, with a slope of at most $\pi/(2(j-1))$. This costs at most $\frac{\pi^2}{8(j-1)^2}k|f|^2$. As a function of $x_i$ alone, $\varphi_if$ has a small sum, because $f$ has sum $0$ and $1-\varphi_i$ lives on at most $kV_j$ places ($V_j$ is the size of a ball). So this part pays $\lambda_2|\varphi_if|^2$, up to $\lambda_2\frac{kV_j}N|f|^2$.
+
+\emph{Near other cards.} Let $\lambda=(1-\frac\eta4)\lambda_2$. Let $U(B)$ be the places within a large distance $R$ of $B$, together with all places within $R+1$ of a short cycle (length at most $2\ell$). This is a small share of all places, so the walk killed outside $U(B)$ dies at a rate above~$\lambda$, and its Green function $G_B=\int_0^\infty e^{\lambda s}p_s\,ds$ is finite. Let $w_B=\sum_{b\in B}G_B(\cdot,b)$. Then $(1-P)w_B=\lambda w_B+\mathbf 1_B$ in $U(B)$. From $(g-g')^2\ge g^2(1-\frac{w'}w)+g'^2(1-\frac w{w'})$ we see that a card at $x$ near $B$ pays at least
+\[
+ \lambda+\sum_{y\in B}P(x,y)\Bigl(\frac{w_B(y)}{w_B(x)}-1\Bigr).
+\]
+So only two cards at neighbouring places $x,y$ can do harm. With $Z$ for the places of the others, $\omega=\frac{w_{Z\cup y}(y)}{w_{Z\cup y}(x)}$ and $\omega'=\frac{w_{Z\cup x}(x)}{w_{Z\cup x}(y)}$ they contribute $P(x,y)(\omega+\omega'-2)$, and it is enough that $\omega\omega'\ge1-o(1)$.
+
+Suppose first that both functions belong to the same domain. Let $p,q$ be the weights $\int e^{\lambda s}$ of the first visits from $x$ to $y$ and from $y$ to $x$, let $\alpha$ be the sum over $z\in Z$ of the Green function from $x$ to $z$ of the walk killed at $y$, let $\alpha'$ be the same from $y$, killed at~$x$, and let $g,g'\ge1$ be the Green functions at $y$, killed at $x$, and at $x$, killed at~$y$. Decomposing at the first visits,
+\[
+ \omega\omega'=\frac{(\alpha'+g)+q\alpha}{\alpha+p(\alpha'+g)}\cdot\frac{(\alpha+g')+p\alpha'}{\alpha'+q(\alpha+g')},
+\]
+and numerator minus denominator is $(1-pq)\bigl((\alpha'+g)(\alpha+g')-\alpha\alpha'\bigr)\ge0$. So $\omega\omega'\ge1$.
+
+The two domains differ at most in places $v$ at distance $R$ from $x$, away from~$y$, and in the same with $x$ and $y$ exchanged, and only if there is no short cycle near. The weight of all first visits after at least $n$ steps tends to $0$ for $n\to\infty$, uniformly. So $p$ and $q$ differ by $o(1)$ for large~$R$. A path from $y$ to such a $v$ that avoids $x$ has at least $\ell$ steps. If it goes on from $v$ to~$Z$, cut it at the last visit to $y$ and compare the rest with the straight path from $x$ to $v$, whose weight is at least $d^{-R}$. So if $\ell$ is large, given $R$, the numbers $\alpha,\alpha'$ for the two domains satisfy $\alpha'_2\le(1+o(1))(\alpha'_1+o(1)\alpha_2)$ and $\alpha_1\le(1+o(1))(\alpha_2+o(1)\alpha_1')$. With $p,q\ge\frac1d$ and $pq<1$, the identity above, now with $\alpha_1,\alpha_1'$ in $\omega$ and $\alpha_2,\alpha_2'$ in $\omega'$, says up to factors $1+o(1)$: numerator minus denominator is $(1-pq)\bigl((\alpha_1'+g)(\alpha_2+g')-\alpha_1\alpha_2'\bigr)$, and the denominator is at least $p\alpha_1'\alpha_2'$, $q\alpha_1\alpha_2$ and $pq\,\alpha_1'\alpha_2$. Let $H\to\infty$ so slowly that $H\,o(1)\to0$. If $\alpha_1'$ and $\alpha_2$ differ by at most the factor~$H$, multiply the two inequalities: $\alpha_1\alpha_2'\le(1+o(1))\alpha_1'\alpha_2$. If $\alpha_1'>H\alpha_2$, the second one alone gives $\alpha_1\alpha_2'\le o(1)\alpha_1'\alpha_2'$; if $\alpha_2>H\alpha_1'$, the first one gives $\alpha_1\alpha_2'\le o(1)\alpha_1\alpha_2$. In each case $\omega\omega'\ge1-o(1)$. Now choose $j$, then $R$, then $\ell>R$, then~$\rho_0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{main}]
+\emph{Upper half.} Let $f$ be the density of the deck at time $s$, with respect to the uniform distribution, and let $g$ be its part on the event of Proposition~\ref{prop:first}, for a small $\eps'$. So $f-g$ has mass at most $N^{-cN}$.
+
+\emph{Layers $k\ge\rho_0N$.} For a set $S$ of $k$ cards let $E_Sg$ be the mean over all orders of the other cards. The sum of $E_S$ over all $k$-sets commutes with all permutations, and on a shape with $k$ boxes below the first row it is at least~$1$. So the part of $g$ in layer $k$ has the squared norm
+\[
+ |P_kg|^2\le\sum_S|E_Sg|^2\le N^{\theta(v)N+2\eps'N}
+\]
+by Proposition~\ref{prop:first}, because $E_Sg$ is $N(N-1)\cdots(N-k+1)\le N^k$ times the density with respect to counting measure. In the second half it falls by the factor $e^{-2sL}\le N^{-(1+\delta)C(v)N+o(N)}$. By \eqref{cond} and continuity $C(v)-\theta(v)$ has a positive minimum for $v\le1-\rho_0$ (from degree $65$ on, for $v\le u_c$ and for $u_c\le v\le1-\rho_0$ separately). So these layers disappear if $\eps'$ is small.
+
+\emph{Layers $1\le k\le\rho_0N$.} Let $\rho_0$ belong to an $\eta$ with $(1+\delta)(1-\eta)>1$. At time $0$ layer $k$ has at most the squared norm $(eN^2/k)^k$. So by Proposition~\ref{prop:small} these layers of the deck itself tend to $0$ at time~$2s$. For the part $f-g$ the same computation from time $s$ on gives at most $N^{-cN}e^{N}$. So at time $2s=(1+\delta)\trel\log N$ the part that comes from $g$ is within $o(1)$ of the uniform density in the squared norm, and the rest has mass $o(1)$.
+
+\emph{Lower half.} Since almost all places have trees around them, the distribution of the eigenvalues of $P$ tends to the spectral measure of the tree, whose support ends at $2\sqrt D/d$. So for every $\eps>0$ a positive share $c_\eps$ of the eigenvalues $\lambda_j$ of $1-P$ lies in $[\lambda_2,\lambda_2+\eps]$. Nothing else is used here. Let $t=(1-\delta)\trel\log N$, let $p_r$ be the kernel of one card and $k_r=p_r-\frac1N$, let $X_x(r)$ be the place at time $r$ of the card that starts at $x$, and
+\[
+ T=\sum_xk_t(x,X_x(t)),\qquad Q=\sum_xk_{2t}(x,x)=\sum_{j\ge2}e^{-2\lambda_jt}.
+\]
+For the uniform deck $T$ has mean $0$ and variance $\frac1{N-1}\sum_{x,y}k_t(x,y)^2=\frac Q{N-1}$. For the deck at time $t$ the mean is $\sum_{x,y}p_t(x,y)k_t(x,y)=Q$. To bound the variance, let $f_x=k_{2t-r}(x,\cdot)$ for $0\le r\le t$, and
+\[
+ \Phi(r)=\sum_{x\ne x'}\E f_x(X_x(r))f_{x'}(X_{x'}(r)),\qquad\Psi(r)=\sum_x\E f_x(X_x(r))^2 .
+\]
+If two cards moved independently, $\Phi$ would be constant. The motion of a pair differs from this only when the two are neighbours, at $y$ and $y'$: the ring exchanges them instead of moving one onto the other. This changes the rate of $f_x(y)f_{x'}(y')$ by
+\[
+ -\tfrac1d\bigl(f_x(y)-f_x(y')\bigr)\bigl(f_{x'}(y)-f_{x'}(y')\bigr)\le\tfrac1{2d}\bigl(f_x(y)-f_x(y')\bigr)^2+\tfrac1{2d}\bigl(f_{x'}(y)-f_{x'}(y')\bigr)^2 .
+\]
+Every place holds a card. So the sum over all pairs is at most $\sum_x\E\frac1d\sum_{y'\sim X_x(r)}(f_x(X_x(r))-f_x(y'))^2$, and this is $\Psi'(r)$, because $f_x(X_x(r))$ is a martingale. Hence $\Phi'\le\Psi'$. As $k_{2t}(x,x)\ge0$, we have $\Phi(0)\le Q^2$. So $\E T^2=\Phi(t)+\Psi(t)\le Q^2+2\Psi(t)$, and
+\[
+ \operatorname{Var}T\le2\sum_{x,y}p_t(x,y)k_t(x,y)^2\le2\bigl(\tfrac1N+e^{-\lambda_2t}\bigr)Q\le4N^{-1+\delta}Q,
+\]
+since $|k_t(x,y)|\le(k_t(x,x)k_t(y,y))^{1/2}\le e^{-\lambda_2t}$. But $Q\ge c_\eps Ne^{-2(\lambda_2+\eps)t}\ge N^{-1+3\delta/2}$ for small $\eps$ and large~$N$. So both variances are $o(Q^2)$, and by Chebyshev's inequality $T>Q/2$ holds with probability $1-o(1)$ for the deck at time $t$, and with probability $o(1)$ for the uniform deck.
+\end{proof}
+
+\paragraph{What stays open.} Expanders with a smaller gap. There \eqref{cond} may fail for our bounds, and we do not know whether it fails for the true speed and the true energy. For products of many small graphs, such as the hypercube, the order of the mixing time is in \cite{HS}, and a shorter argument of another kind gives cutoff at $\frac12\trel\log N$~\cite{Prod}.
+\begin{thebibliography}{99}\scriptsize\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{AGV} M. Abért, Y. Glasner, B. Virág, \emph{The measurable Kesten theorem}, Ann. Probab. 44 (2016), 1601--1646, arXiv:1111.2080.
+\bibitem{Al} G. Alon, \emph{Spectral comparison on Specht modules and mixing of the interchange process}, arXiv:2610.22151, 2026.
+\bibitem{CLR} P. Caputo, T. M. Liggett, T. Richthammer, \emph{Proof of Aldous' spectral gap conjecture}, J. Amer. Math. Soc. 23 (2010), 831--851.
+\bibitem{De} C. Defant, \emph{Cutoff for the adjacent transposition shuffle on a cycle}, arXiv:2609.40076, 2026.
+\bibitem{DS0} P. Diaconis, M. Shahshahani, \emph{Generating a random permutation with random transpositions}, Z. Wahrsch. 57 (1981), 159--179.
+\bibitem{Fr} J. Friedman, \emph{A proof of Alon's second eigenvalue conjecture and related problems}, Mem. Amer. Math. Soc. 195 (2008), no. 910.
+\bibitem{HS} J. Hermon, J. Salez, \emph{The interchange process on high-dimensional products}, arXiv:1905.02146, 2021.
+\bibitem{La1} H. Lacoin, \emph{Mixing time and cutoff for the adjacent transposition shuffle and the simple exclusion}, Ann. Probab. 44 (2016), 1426--1487.
+\bibitem{Li} E. H. Lieb, \emph{Convex trace functions and the Wigner--Yanase--Dyson conjecture}, Adv. Math. 11 (1973), 267--288.
+\bibitem{LP} E. Lubetzky, Y. Peres, \emph{Cutoff on all Ramanujan graphs}, Geom. Funct. Anal. 26 (2016), 1190--1216.
+\bibitem{Prog} \emph{Full deck, one ring}: program and table, \url{https://github.com/SauersML/group-approximation}, folder \texttt{experiments/full-deck-one-ring}.
+\bibitem{Prod} \emph{A full deck on products of networks mixes abruptly}: statement and proof, same address.
+\bibitem{Sa1} Sauers, \emph{Cutoff for the exclusion process on random regular graphs and transitive expanders}, 2026.
+\bibitem{Zh2} H. Zhu, \emph{Random walks versus the interchange process}, 2026, \href{https://haoran-horace-zhu.github.io/assets/pdf/zhu-random-walks-versus-interchange-process.pdf}{\texttt{haoran-horace-zhu.github.io}}.
+\bibitem{Zh3} H. Zhu, \emph{The interchange process versus independent random walks}, 2026, \href{https://haoran-horace-zhu.github.io/assets/pdf/zhu-interchange-process-versus-independent-random-walks.pdf}{\texttt{haoran-horace-zhu.github.io}}.
+\end{thebibliography}
+\end{document}

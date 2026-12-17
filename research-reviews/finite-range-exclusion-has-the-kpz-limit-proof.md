@@ -123,3 +123,10 @@ These are statements about people, so I would correct them. The verdict on the p
 * *Proof.* Only the wording of the one-window step changed, and the choice of `k_0` stands before its first use. Right.
 * *Claim.* The three points on the history in Section 7 are corrected. The page now says that the account does not name the author of the note, that Yang's own part is still to be written, and that none of the texts was found in public. This agrees with the account as it was read out to me.
 * *Not checked:* the date on which `HISTORY.md` was added, the new quotation from Quastel and Sarkar on "a fixed time", and the search itself.
+
+Later on 17 December 2026 the claim page got one more sentence under "What it does not say": a pointer to the page on fixed starts. The statement and the proof page are unchanged.
+
+## Names and versions on main
+
+- `finite-range-exclusion-has-the-kpz-limit`: sha256 `45ecd400f5f5a5b164744bdcccbb6fae27a6f314ef8dd6f731d7ecba2be6794d`
+- `finite-range-exclusion-has-the-kpz-limit-proof`: sha256 `a642aeba0d342e553b220b0e2740f7c46308af0c69749554cea7aeead8b298e5`

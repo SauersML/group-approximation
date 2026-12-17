@@ -106,3 +106,10 @@ Whether another proof exists. The proofs behind the first text's two quotes. The
 
 - Proof, sha256 a642aeba0d342e553b220b0e2740f7c46308af0c69749554cea7aeead8b298e5. Changed since 69b92ccf: line 58 has the clearer sentence ("If neither `h` nor `g` lies in the given set, neither lies in `Γ`; if both do, both do"), and the choice of `k_0` that keeps the entries of `Q` nonnegative moved up to it, where it is needed. Both are right: if `w` in the part seen from `g` lies below `h` on the closed window, the ends agree, and then `g` lies in the given set; the other cases are immediate. The verdict holds for this version.
 - Claim, sha256 513bb428c7b7fc01b7b797f40121e1d259d0ddfd7dc1e07fd4d4ea7d38170445. The paragraphs on earlier texts and on the search are new. They agree with the public history they name: a draft of 4 November that aimed to repair the comparison, a note of 61 pages dated 16 November without a named author, the Lean proof archived on 13 December, and Yang's own part still to be written. The sentence quoted from Quastel and Sarkar ("the convergence is only proven for a fixed time, not as a process in t") is exact. I did not check the date on which the account was added, nor repeat the search.
+
+Later on 17 December 2026 the claim page got one more sentence under "What it does not say": a pointer to the page on fixed starts. The statement and the proof page are unchanged.
+
+## Names and versions on main
+
+- `finite-range-exclusion-has-the-kpz-limit`: sha256 `45ecd400f5f5a5b164744bdcccbb6fae27a6f314ef8dd6f731d7ecba2be6794d`
+- `finite-range-exclusion-has-the-kpz-limit-proof`: sha256 `a642aeba0d342e553b220b0e2740f7c46308af0c69749554cea7aeead8b298e5`

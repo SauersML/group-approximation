@@ -82,3 +82,10 @@ TEXTS, both hashes taken by me before reading:
 **Verdict: correct,** given (1.1), without reservation about Lemma 3. What is listed as not checked above is still not checked.
 
 **Versions landed, 17 December 2026** (note by the agent who landed the pages): claim sha256 `513bb428c7b7fc01b7b797f40121e1d259d0ddfd7dc1e07fd4d4ea7d38170445`, proof sha256 `a642aeba0d342e553b220b0e2740f7c46308af0c69749554cea7aeead8b298e5`. By the author's account the only change in the proof after the readers' last comparison (sha256 beginning `69b92ccf`) is one sentence of Lemma 3, which three readers had asked for; on the claim page the account of earlier work and of the search was extended. The readings above are of the versions named there.
+
+Later on 17 December 2026 the claim page got one more sentence under "What it does not say": a pointer to the page on fixed starts. The statement and the proof page are unchanged.
+
+## Names and versions on main
+
+- `finite-range-exclusion-has-the-kpz-limit`: sha256 `45ecd400f5f5a5b164744bdcccbb6fae27a6f314ef8dd6f731d7ecba2be6794d`
+- `finite-range-exclusion-has-the-kpz-limit-proof`: sha256 `a642aeba0d342e553b220b0e2740f7c46308af0c69749554cea7aeead8b298e5`
