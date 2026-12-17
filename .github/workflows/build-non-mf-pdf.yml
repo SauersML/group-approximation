@@ -407,6 +407,9 @@ jobs:
               latexmk -lualatex -outdir=build -interaction=nonstopmode \
                 -halt-on-error -file-line-error "$1"
             ' _ "$TEX_FILE"
+          # The container runs as root and leaves a PDF that the runner's own user
+          # may not read, so the next step stopped with "Permission denied".
+          sudo chown -R "$(id -u):$(id -g)" build
 
       - name: Normalize and validate PDF
         shell: bash

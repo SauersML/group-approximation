@@ -135,6 +135,9 @@ jobs:
             "$TEXLIVE_IMAGE" \
             latexmk -lualatex -outdir=build -interaction=nonstopmode \
               -halt-on-error -file-line-error non_mf_group_notes.tex
+          # The container runs as root and leaves a PDF that the runner's own user
+          # may not read, so the next step stopped with "Permission denied".
+          sudo chown -R "$(id -u):$(id -g)" build
 
       - name: Refuse unresolved references
         if: steps.gate.outputs.build == 'true'
