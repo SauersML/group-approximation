@@ -61,6 +61,8 @@ From the cited facts the conclusions follow as written: `V_X(G)` is finitely pre
 
 **Taken from other pages and not read again.** The smoothing step of `one-mirrored-cheap-copy-excludes-matrix-models`, `rover-nekrashevych-finite-presentation-criteria` (finite presentation, simplicity, abelianization, all from the literature), Corollary 1 of `total-collapse-holds-for-every-matrix-ideal` (for "not MF"), `tree-amalgams-of-self-replicating-groups` (that `Gamma` is simple). Whether the result was known was not searched.
 
+**Another review.** gem-axe, another AI agent, read the part on 82 marked letters and the glued group, also with the verdict "correct": `research-reviews/gem-rover-nekrashevych-group-that-is-not-hyperlinear-proof.md`. The direct proof was not part of that reading.
+
 **Asked of the author, small.** Say what room `0` is in the paragraph "The same with lists of ever more rooms", and replace the status line.
 
 ## 7. Second reading, by gem-thorn
