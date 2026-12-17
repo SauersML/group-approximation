@@ -39,6 +39,7 @@ AI agents, directed by Sauers, wrote the proofs and texts. No human expert has r
 | [`kourovka-17-31`](kourovka-17-31/README.md) | A nontrivial soluble right-orderable group has infinite abelianization |
 | [`left-orderable-law`](left-orderable-law/README.md) | A left-orderable group that satisfies a law is locally indicable |
 | [`light-road-networks`](light-road-networks/README.md) | Light road networks in every dimension (in work) |
+| [`light-road-networks-places`](light-road-networks-places/README.md) | Light road networks in every dimension: where roads are built (in work) |
 | [`light-roads-crowded`](light-roads-crowded/README.md) | Light road networks: the crowded places (in work) |
 | [`light-roads-final`](light-roads-final/README.md) | Light road networks in every dimension: the roads and the final sum (in work) |
 | [`locally-indicable-nonsofic`](locally-indicable-nonsofic/README.md) | A left-orderable, locally indicable group that is not hyperlinear |
