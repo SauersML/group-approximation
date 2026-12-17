@@ -1,4 +1,4 @@
-# grow-words, 2026-12-17 13:29: Words of single flips on paths with steps +1 and -1
+# grow-words, 2026-12-17T19:33Z: Words of single flips on paths with steps +1 and -1
 GroupApproximation.Growth.Words.Statement
 GroupApproximation.Growth.Words.Chains
 GroupApproximation.Growth.Words.Steps

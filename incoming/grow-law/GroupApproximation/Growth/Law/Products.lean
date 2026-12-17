@@ -102,7 +102,7 @@ theorem agree_bumps_of_class [Nonempty J] [Fintype S] {l : Filter Θ} {𝒞 : Se
 theorem bumpsFromTests : BumpsFromTests := by
   intro Θ J S _ _ _ _ l 𝒞 a M M' h𝒞 h
   refine agree_bumps_of_class (fun f hf ↦ ?_) h
-  obtain ⟨c, F₁, F₀, h₁, h₀, e⟩ := exists_tests_of_bump hf
+  obtain ⟨c, F₁, F₀, -, h₁, h₀, e⟩ := exists_tests_of_bump hf
   rcases h𝒞 with h𝒞 | h𝒞
   · exact ⟨c, F₁, F₀, h𝒞 h₁, h𝒞 h₀, e⟩
   · have key : ∀ F : (S → ℝ) → ℝ, F ∈ tests S → (fun z ↦ 1 - F z) ∈ cotests S := by

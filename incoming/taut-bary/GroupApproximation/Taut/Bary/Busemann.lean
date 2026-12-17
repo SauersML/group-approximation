@@ -24,12 +24,15 @@ namespace GroupApproximation.Taut.Bary
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
+omit [InnerProductSpace ℝ V] in
 theorem norm_bd (ξ : Boundary V) : ‖(ξ : V)‖ = 1 := norm_eq_of_mem_sphere ξ
 
+omit [InnerProductSpace ℝ V] in
 theorem one_sub_sq_pos {y : V} (hy : y ∈ ball (0 : V) 1) : 0 < 1 - ‖y‖ ^ 2 := by
   have h := mem_ball_zero_iff.1 hy
   nlinarith [norm_nonneg y]
 
+omit [InnerProductSpace ℝ V] in
 theorem zero_mem_ball : (0 : V) ∈ ball (0 : V) 1 := mem_ball_self one_pos
 
 theorem tanh_smul_mem {v : V} (hv : ‖v‖ = 1) (s : ℝ) : Real.tanh s • v ∈ ball (0 : V) 1 := by
@@ -373,6 +376,7 @@ theorem continuous_gap : Continuous fun p : Boundary V × V => L.gap p.1 p.2 :=
   (continuous_subtype_val.comp continuous_fst).sub
     ((L.continuous_proj.comp continuous_fst).clm_apply continuous_snd)
 
+omit [InnerProductSpace ℝ V] in
 theorem continuousOn_inv_one_sub :
     ContinuousOn (fun p : Boundary V × V => (1 - ‖p.2‖ ^ 2)⁻¹) (univ ×ˢ ball 0 1) := by
   have h : ContinuousOn (fun p : Boundary V × V => 1 - ‖p.2‖ ^ 2) (univ ×ˢ ball 0 1) := by

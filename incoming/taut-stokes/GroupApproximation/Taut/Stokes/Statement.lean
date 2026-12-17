@@ -65,8 +65,8 @@ def JacobianIntegralEq (μ : Measure E) : Prop :=
 
 /-- **Stokes' formula with a cut-off function**, that is, `d (Q^* ξ) = Q^* (dξ)` in the weak sense:
 `∫ χ Q^* (dξ) = - ∫ dχ ∧ Q^* ξ`. Here `Q` is locally Lipschitz on the open set `U` with values in
-the open set `V`, `ξ` is continuously differentiable on `V`, and `χ` has compact support in `U`. Both
-integrals converge absolutely. No bound for `ξ` or its derivative is needed. -/
+the open set `V`, `ξ` is continuously differentiable on `V`, and `χ` has compact support in `U`.
+Both integrals converge absolutely. No bound for `ξ` or its derivative is needed. -/
 def WeakStokes (μ : Measure E) : Prop :=
   ∀ (U V : Set E) (Q ξ : E → E) (χ : E → ℝ), IsOpen U → IsOpen V → LocallyLipschitzOn U Q →
     MapsTo Q U V → ContDiffOn ℝ 1 ξ V → ContDiff ℝ 1 χ → HasCompactSupport χ → tsupport χ ⊆ U →

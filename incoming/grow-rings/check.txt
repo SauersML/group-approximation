@@ -1,3 +1,3 @@
-# grow-rings, 2026-12-17 13:19: Growth: the semigroup of finitely many Poisson clocks, order and symmetries
+# grow-rings, 2026-12-17T19:33Z: Growth: the semigroup of finitely many Poisson clocks, order and symmetries
 GroupApproximation.Growth.Rings.Semigroup GroupApproximation.Growth.Rings.hasSum_semi GroupApproximation.Growth.Rings.semi_add GroupApproximation.Growth.Rings.hasDerivAt_semi GroupApproximation.Growth.Rings.gen_semi
 GroupApproximation.Growth.Rings.Order GroupApproximation.Growth.Rings.hasSum_weight GroupApproximation.Growth.Rings.semi_mono GroupApproximation.Growth.Rings.semi_symm

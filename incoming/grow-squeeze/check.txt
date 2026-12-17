@@ -1,4 +1,4 @@
-# grow-squeeze, 2026-12-17 13:21: Random growth: the squeeze between two exclusion processes and the limit
+# grow-squeeze, 2026-12-17T19:33Z: Random growth: the squeeze between two exclusion processes and the limit
 GroupApproximation.Growth.Squeeze.Path GroupApproximation.Growth.Squeeze.squeezeOnRing GroupApproximation.Growth.Squeeze.falls_of_deriv
 GroupApproximation.Growth.Squeeze.Limit GroupApproximation.Growth.Squeeze.tendsto_of_squeezedBelow GroupApproximation.Growth.Squeeze.sameSize
 GroupApproximation.Growth.Squeeze.Mass GroupApproximation.Growth.Squeeze.Profile.abs_latticeMass_sub_mass_le GroupApproximation.Growth.Squeeze.Profile.lipschitz_mass

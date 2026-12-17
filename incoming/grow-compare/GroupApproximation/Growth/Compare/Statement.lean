@@ -83,11 +83,11 @@ open Classical in
 noncomputable def winSum (ht : Ω → V → ℤ) (W : Finset V) (h : Ω) (φ : Flip ht → ℝ≥0∞) : ℝ≥0∞ :=
   ∑' e : Flip ht, if e.site ∈ W ∧ AgreeOff ht W h e.lo then φ e else 0
 
-/-- The sum over all flips of the product of the increments of `F` and `G`.  If `ν` gives both ends
-of a flip the same weight, this is half the sum over the sites `y` of the integrals of
-`D_y F * D_y G`. -/
-noncomputable def energy (ht : Ω → V → ℤ) (ν : Ω → ℝ≥0∞) (F G : Ω → ℝ) : ℝ≥0∞ :=
-  ∑' e : Flip ht, ν e.lo * (e.jump F * e.jump G)
+/-- The sum over the flips at the sites of `S` of the product of the increments of `F` and `G`.  If
+`ν` gives both ends of a flip the same weight, this is half the sum over the sites `y` in `S` of the
+integrals of `D_y F * D_y G`. -/
+noncomputable def energy (ht : Ω → V → ℤ) (ν : Ω → ℝ≥0∞) (S : Finset V) (F G : Ω → ℝ) : ℝ≥0∞ :=
+  ∑' e : Flip ht, if e.site ∈ S then ν e.lo * (e.jump F * e.jump G) else 0
 
 /-! ### The block and the remainder -/
 
@@ -193,23 +193,23 @@ def GoodPart (adj : V → V → Prop) (ht : Ω → V → ℤ) (R : Rings Ω I) (
         rest adj supp R δ K (fun _ ↦ True) W G e'
 
 /-- **The rest.**  Summed over all windows, the squares of the remainders that belong to admissible
-blocks are at most a small multiple of the energy of `G`. -/
+blocks are at most a small multiple of the energy of `G`.  All admissible blocks lie in `S`. -/
 def RestBound (adj : V → V → Prop) (ht : Ω → V → ℤ) (R : Rings Ω I) (supp : I → Finset V)
-    (adm : Finset V → Prop) (W : ι → Finset V) (ν : Ω → ℝ≥0∞) : Prop :=
-  ∀ (δ C : ℝ) (K M L : ℕ) (N : ℕ → ℝ≥0∞) (η : ℝ≥0∞), 0 ≤ δ → 0 ≤ C →
+    (adm : Finset V → Prop) (W : ι → Finset V) (S : Finset V) (ν : Ω → ℝ≥0∞) : Prop :=
+  ∀ (δ C : ℝ) (K M L : ℕ) (N : ℕ → ℝ≥0∞) (η : ℝ≥0∞), 0 ≤ δ → 0 ≤ C → (∀ B, adm B → B ⊆ S) →
     FewFlips ht W ν M L → BlockMeasure adj ht R supp adm ν N C →
     SmallTail adj R supp adm W δ N K η → ∀ G, UnitMono ht G →
       ∑ x, ∑' h, ν h * winSum ht (W x) h (fun e ↦ rest adj supp R δ K adm (W x) G e ^ 2) ≤
-        M * ENNReal.ofReal (Real.exp (δ * C)) * η * energy ht ν G G
+        M * ENNReal.ofReal (Real.exp (δ * C)) * η * energy ht ν S G G
 
 /-- **One time.**  The product of the sums of the increments of `F` and of `e^(δ R) G` over the
 flips in a window bounds the covariance of the two functions in the window.  Summed over the windows
 it is at most a constant times the energy between the two, up to a small multiple of the energies of
 `F` and of `G`, and up to `ε` for the blocks that are not admissible. -/
 def OneTime (adj : V → V → Prop) (ht : Ω → V → ℤ) (R : Rings Ω I) (supp : I → Finset V)
-    (adm : Finset V → Prop) (W : ι → Finset V) (ν : Ω → ℝ≥0∞) : Prop :=
+    (adm : Finset V → Prop) (W : ι → Finset V) (S : Finset V) (ν : Ω → ℝ≥0∞) : Prop :=
   ∀ (δ q C τ : ℝ) (n₁ K M L : ℕ) (N : ℕ → ℝ≥0∞) (ε : ℝ≥0∞),
-    0 ≤ δ → 0 < q → q ≤ 1 → 0 ≤ C → 0 < τ →
+    0 ≤ δ → 0 < q → q ≤ 1 → 0 ≤ C → 0 < τ → (∀ x, W x ⊆ S) → (∀ B, adm B → B ⊆ S) →
     (∀ x, Connects ht R supp δ q n₁ (W x)) → FewFlips ht W ν M L →
     BlockMeasure adj ht R supp adm ν N C →
     SmallTail adj R supp adm W δ N K (ENNReal.ofReal (τ ^ 2)) →
@@ -218,8 +218,8 @@ def OneTime (adj : V → V → Prop) (ht : Ω → V → ℤ) (R : Rings Ω I) (s
         (fun e ↦ rest adj supp R δ K (fun B ↦ ¬ adm B) (W x) G e) ≤ ε) →
       ∑ x, ∑' h, ν h * (winSum ht (W x) h (fun e ↦ e.jump F) *
           winSum ht (W x) h (fun e ↦ e.jump (R.semi δ G))) ≤
-        M * L * ENNReal.ofReal (((K + n₁ : ℕ) / q) ^ n₁) * energy ht ν F (R.semi δ G) +
-          ENNReal.ofReal τ * M * (L * energy ht ν F F +
-            M * ENNReal.ofReal (Real.exp (δ * C)) * energy ht ν G G) + M * ε
+        M * L * ENNReal.ofReal (((K + n₁ : ℕ) / q) ^ n₁) * energy ht ν S F (R.semi δ G) +
+          ENNReal.ofReal τ * M * (L * energy ht ν S F F +
+            M * ENNReal.ofReal (Real.exp (δ * C)) * energy ht ν S G G) + M * ε
 
 end GroupApproximation.Growth.Compare

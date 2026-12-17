@@ -4,14 +4,18 @@ import GroupApproximation.Growth.Law.Weak
 /-!
 # From increasing test functions to the law
 
-The two main statements: products of smooth functions with compact support, integrated over the
-spread start, determine convergence in law for the start at height `0`, and so do products of
-increasing test functions.
+The main statements: products of increasing test functions determine convergence in law, for a fixed
+start and for the start at height `0` if they are integrated over the spread start.
 -/
 
 set_option autoImplicit false
 
 namespace GroupApproximation.Growth.Law
+
+/-- See `LawOfFixedStart`. -/
+theorem lawOfFixedStart : LawOfFixedStart := by
+  intro Θ J S _ _ _ _ l 𝒞 a P P' Q h𝒞 h hP'
+  exact tendsto_of_agree (bumpsFromTests h𝒞 h) hP'
 
 /-- See `LawFromBumps`. -/
 theorem lawFromBumps : LawFromBumps := by

@@ -144,13 +144,13 @@ lemma isTest_ramp {R : ℝ} (hR : 0 < R) {g : (S → ℝ) → ℝ} (hg : Lipschi
   lipschitz := ramp_lipschitz hR hg
   ends := ⟨R, ramp_eq_one hR h0, ramp_eq_zero hR h0⟩
 
-/-- A smooth function with compact support is a multiple of a difference of two increasing test
+/-- A Lipschitz function with compact support is a multiple of a difference of two increasing test
 functions. -/
-theorem exists_tests_of_bump {f : (S → ℝ) → ℝ} (hf : f ∈ bumps S) :
-    ∃ (c : ℝ) (F₁ F₀ : (S → ℝ) → ℝ), F₁ ∈ tests S ∧ F₀ ∈ tests S ∧
+theorem exists_tests_of_lipschitz {f : (S → ℝ) → ℝ} {L : ℝ≥0} (hL : LipschitzWith L f)
+    (hs : HasCompactSupport f) :
+    ∃ (c : ℝ) (F₁ F₀ : (S → ℝ) → ℝ), 0 < c ∧ F₁ ∈ tests S ∧ F₀ ∈ tests S ∧
       ∀ z, f z = c * (F₁ z - F₀ z) := by
-  obtain ⟨L, hL⟩ := ContDiff.lipschitzWith_of_hasCompactSupport hf.2 hf.1 (by simp)
-  obtain ⟨R₀, hR₀⟩ := (HasCompactSupport.isCompact hf.2).isBounded.subset_closedBall 0
+  obtain ⟨R₀, hR₀⟩ := (HasCompactSupport.isCompact hs).isBounded.subset_closedBall 0
   obtain ⟨R, hR, hRR⟩ : ∃ R : ℝ, 0 < R ∧ R₀ < R :=
     ⟨max R₀ 0 + 1, by linarith [le_max_right R₀ 0], by linarith [le_max_left R₀ 0]⟩
   obtain ⟨M, hM, hLM⟩ : ∃ M : ℝ, 0 < M ∧ (L : ℝ) ≤ M := ⟨L + 1, by positivity, by linarith⟩
@@ -171,7 +171,7 @@ theorem exists_tests_of_bump {f : (S → ℝ) → ℝ} (hf : f ∈ bumps S) :
       _ = dist z z' * M := mul_comm _ _
   have hn : (0 : ℝ) < Fintype.card S := by exact_mod_cast Fintype.card_pos
   refine ⟨2 * R * Fintype.card S * M, ramp R fun z ↦ f z / M, ramp R fun _ ↦ 0,
-    isTest_ramp hR hg fun z hz ↦ by simp only [hf0 z hz, zero_div],
+    by positivity, isTest_ramp hR hg fun z hz ↦ by simp only [hf0 z hz, zero_div],
     isTest_ramp hR (LipschitzWith.const' 0) fun _ _ ↦ rfl, fun z ↦ ?_⟩
   have e : ramp R (fun z ↦ f z / M) z - ramp R (fun _ ↦ 0) z =
       f z / M / (2 * R * Fintype.card S) := by
@@ -179,5 +179,13 @@ theorem exists_tests_of_bump {f : (S → ℝ) → ℝ} (hf : f ∈ bumps S) :
     ring
   rw [e]
   field_simp
+
+/-- A smooth function with compact support is a multiple of a difference of two increasing test
+functions. -/
+theorem exists_tests_of_bump {f : (S → ℝ) → ℝ} (hf : f ∈ bumps S) :
+    ∃ (c : ℝ) (F₁ F₀ : (S → ℝ) → ℝ), 0 < c ∧ F₁ ∈ tests S ∧ F₀ ∈ tests S ∧
+      ∀ z, f z = c * (F₁ z - F₀ z) := by
+  obtain ⟨L, hL⟩ := ContDiff.lipschitzWith_of_hasCompactSupport hf.2 hf.1 (by simp)
+  exact exists_tests_of_lipschitz hL hf.2
 
 end GroupApproximation.Growth.Law

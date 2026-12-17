@@ -1,2 +1,2 @@
-# taut-bary, 2026-12-17 13:17: Barycentres of measures on the boundary of a hyperbolic space: statements, Busemann functions
+# taut-bary, 2026-12-17T19:33Z: Barycentres of measures on the boundary of a hyperbolic space: statements, Busemann functions
 GroupApproximation.Taut.Bary.Busemann GroupApproximation.Taut.Bary.Lines.busemann_line GroupApproximation.Taut.Bary.Lines.hasFDerivAt_grad GroupApproximation.Taut.Bary.Lines.continuousOn_hessAt

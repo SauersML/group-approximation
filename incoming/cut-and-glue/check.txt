@@ -1,4 +1,4 @@
-# cut-and-glue, 2026-12-17 13:27: Aldous's cut-and-glue step on cladograms is the exchange walk with rate 3/(8(n-1))
+# cut-and-glue, 2026-12-17T19:33Z: Aldous's cut-and-glue step on cladograms is the exchange walk with rate 3/(8(n-1))
 GroupApproximation.FlipWalk.LiteralStatement GroupApproximation.FlipWalk.cutAndGlue
 GroupApproximation.FlipWalk.LiteralFork GroupApproximation.FlipWalk.IsCladogram.card_eq GroupApproximation.FlipWalk.Fork.isCladogram_turn
 GroupApproximation.FlipWalk.LiteralMoves GroupApproximation.FlipWalk.exists_fork_glue GroupApproximation.FlipWalk.card_places_le

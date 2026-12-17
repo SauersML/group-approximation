@@ -1,4 +1,4 @@
-# zz-limits, 2026-12-17 13:01: Proofs outside the hourly build without their raised limits; lands file by file where the build passes
+# zz-limits, 2026-12-17T19:33Z: Proofs outside the hourly build without their raised limits; lands file by file where the build passes
 GroupApproximation.BooneHigmanLinear.CharZero.K2Found.Relative GroupApproximation.BooneHigmanLinear.K2Found.polySplitEquiv GroupApproximation.BooneHigmanLinear.K2Found.polyRelSt_eq_normalClosure
 GroupApproximation.CharClass.ChernClassesEvenHomogOf GroupApproximation.CharClass.LHCast.exists_homog_preimage_lhFunOf GroupApproximation.CharClass.LerayHirschDataEvenOf.chern_eq_of_graded
 GroupApproximation.CharClass.CohomologyChartCoverOf GroupApproximation.CharClass.KnCP.mvResUOf_eq_zero_of_mvResVOf_eq_zero GroupApproximation.CharClass.KnCP.exists_of_mvResVOf_eq_zero GroupApproximation.CharClass.KnCP.mvResVOf_surjective_of_flat GroupApproximation.CharClass.KnCP.mvResVOf_surjective_of_lt

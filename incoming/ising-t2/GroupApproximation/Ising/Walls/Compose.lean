@@ -905,7 +905,9 @@ open Compose
 
 variable {k : ℕ}
 
-/-- **From a configuration to a family and back.** -/
+/-- **From a configuration to a family and back.**  The hypothesis `Tame g` says that each
+configuration with the ground state `g` has only finitely many finite walls.  For the flat ground
+state `g = 0` it is `Facts.tame_zero`. -/
 theorem family_of_config (P : Facts k) {g : Cell k → ℤ} (hg : Tame g) {a : Cell k → Col}
     (ha : IsConfig g a) : IsFamily g (rest a) (family a) ∧ compose (rest a) (family a) = a :=
   ⟨isFamily_family P ha (hg a ha), compose_family P ha (hg a ha)⟩
@@ -963,7 +965,9 @@ theorem isWall_compose (P : Facts k) {g : Cell k → ℤ} {b₀ : Cell k → Col
 
 /-- **Configurations are the same as families.**  A configuration with the ground state `g`
 corresponds to a base with the ground state `g`, which has only infinite walls, and a finite set of
-standard walls, all with disjoint sets of vertices. -/
+standard walls, all with disjoint sets of vertices.  The hypothesis `Tame g` says that each
+configuration with the ground state `g` has only finitely many finite walls.  For the flat ground
+state `g = 0` it is `Facts.tame_zero`. -/
 noncomputable def decomposition (P : Facts k) {g : Cell k → ℤ} (hg : Tame g) :
     {a : Cell k → Col // IsConfig g a} ≃
       {q : (Cell k → Col) × Finset (Cell k → Col) // IsFamily g q.1 q.2} where

@@ -1,4 +1,4 @@
-# taut-cayley, 2026-12-17 13:19: Rigidity: the matrices of the Cayley plane
+# taut-cayley, 2026-12-17T19:33Z: Rigidity: the matrices of the Cayley plane
 GroupApproximation.Taut.Cayley.Exist GroupApproximation.Taut.Cayley.nineExist
 GroupApproximation.Taut.Cayley.Map GroupApproximation.Taut.Cayley.cayleyMatrices GroupApproximation.Taut.Cayley.skewMatrices
 GroupApproximation.Taut.Cayley.Mean GroupApproximation.Taut.Cayley.mean_hessian

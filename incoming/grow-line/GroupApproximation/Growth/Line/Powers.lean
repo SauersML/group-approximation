@@ -2,6 +2,8 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
 import Mathlib.Data.Nat.Factorial.BigOperators
 import Mathlib.Logic.Function.Iterate
+import Mathlib.Topology.Algebra.InfiniteSum.Basic
+import Mathlib.Topology.Instances.Real.Lemmas
 import GroupApproximation.Growth.Line.Moves
 
 /-!
@@ -16,7 +18,7 @@ generator satisfies `|A.gen^[k] F| ≤ B * (b * M * (s + c)) ^ k * k!` (`Moves.R
 
 set_option autoImplicit false
 
-namespace GroupApproximation.Growth
+namespace GroupApproximation.Growth.Line
 
 variable {V J E Ω : Type*}
 
@@ -29,12 +31,6 @@ theorem Sees.mono {val : Ω → V → E} {S T : Finset V} {F : Ω → ℝ} (hF :
 theorem Sees.sum {val : Ω → V → E} {S : Finset V} {α : Type*} {s : Finset α} {G : α → Ω → ℝ}
     (hG : ∀ a ∈ s, Sees val S (G a)) : Sees val S fun h ↦ ∑ a ∈ s, G a h :=
   fun g g' e ↦ Finset.sum_congr rfl fun a ha ↦ hG a ha g g' e
-
-theorem IsLocal.nearly {val : Ω → V → E} {F : Ω → ℝ} (hF : IsLocal val F) : NearlyLocal val F := by
-  obtain ⟨⟨S, hS⟩, hB⟩ := hF
-  refine ⟨fun ε hε ↦ ⟨S, fun h h' e ↦ ?_⟩, hB⟩
-  rw [hS h h' e, sub_self, abs_zero]
-  exact hε.le
 
 namespace Moves.Range
 
@@ -74,30 +70,24 @@ theorem look_subset (R : A.Range b c M) {S : Finset V} {j : J} (hj : j ∈ R.tou
 theorem gen_eq (R : A.Range b c M) {S : Finset V} {F : Ω → ℝ} (hF : Sees A.val S F) :
     A.gen F = fun h ↦ ∑ j ∈ R.touch S, A.move j F h := by
   funext h
-  refine finsum_eq_sum_of_support_subset _ fun j hj ↦ ?_
-  by_contra h1
-  exact hj (congrFun (R.move_eq_zero hF h1) h)
+  exact tsum_eq_sum fun j hj ↦ congrFun (R.move_eq_zero hF hj) h
 
 theorem gen_sees (R : A.Range b c M) {S : Finset V} {F : Ω → ℝ} (hF : Sees A.val S F) :
     Sees A.val (R.reach S) (A.gen F) := by
   rw [R.gen_eq hF]
   exact Sees.sum fun j hj ↦ (R.move_sees hF j).mono (R.look_subset hj)
 
-theorem gen_local (R : A.Range b c M) {F : Ω → ℝ} (hF : IsLocal A.val F) :
-    IsLocal A.val (A.gen F) := by
-  obtain ⟨⟨S, hS⟩, B, hB⟩ := hF
-  refine ⟨⟨R.reach S, R.gen_sees hS⟩, (R.touch S).card • (M * B), fun h ↦ ?_⟩
-  rw [R.gen_eq hS]
-  exact (Finset.abs_sum_le_sum_abs _ _).trans
-    (Finset.sum_le_card_nsmul _ _ _ fun j _ ↦ R.bound j F B hB h)
+/-- The sites seen by the powers of the generator. -/
+noncomputable def reaches (R : A.Range b c M) (S : Finset V) (k : ℕ) : Finset V :=
+  R.reach^[k] S
 
-theorem iterate_local (R : A.Range b c M) {F : Ω → ℝ} (hF : IsLocal A.val F) (k : ℕ) :
-    IsLocal A.val (A.gen^[k] F) := by
+theorem iterate_sees (R : A.Range b c M) {S : Finset V} {F : Ω → ℝ} (hF : Sees A.val S F) (k : ℕ) :
+    Sees A.val (R.reaches S k) (A.gen^[k] F) := by
   induction k with
   | zero => exact hF
   | succ k ih =>
-    rw [Function.iterate_succ_apply']
-    exact R.gen_local ih
+    rw [reaches, Function.iterate_succ_apply', Function.iterate_succ_apply']
+    exact R.gen_sees ih
 
 theorem gen_sum (R : A.Range b c M) {S : Finset V} {α : Type*} {s : Finset α} {G : α → Ω → ℝ}
     (hG : ∀ a ∈ s, Sees A.val S (G a)) :
@@ -194,4 +184,4 @@ theorem iterate_le (R : A.Range b c M) {s : ℕ} {S : Finset V} {F : Ω → ℝ}
 
 end Moves.Range
 
-end GroupApproximation.Growth
+end GroupApproximation.Growth.Line

@@ -15,7 +15,8 @@ import Mathlib.Topology.MetricSpace.Contracting
 space that are equal outside `K`. So they have the same image of `K`, and by the change of variables
 `∫_K det (1 + t DQ)` and `∫_K det (1 + t DQ')` are the volume of this image. Now `det DQ` is the
 highest coefficient of the polynomial `det (1 + t DQ)` in `t`, hence a fixed combination of its
-values at finitely many small `t` (`exists_det_eq_sum`). No smoothing and no second derivative is needed.
+values at finitely many small `t` (`exists_det_eq_sum`). No smoothing and no second derivative is
+needed.
 -/
 
 set_option autoImplicit false
@@ -26,6 +27,11 @@ open scoped NNReal ENNReal MeasureTheory Topology
 noncomputable section
 
 namespace GroupApproximation.Taut.Stokes
+
+theorem lipschitzWith_smul_comp {X F : Type*} [PseudoMetricSpace X] [NormedAddCommGroup F]
+    [NormedSpace ℝ F] {C : ℝ≥0} {Q : X → F} (hQ : LipschitzWith C Q) (t : ℝ) :
+    LipschitzWith (‖t‖₊ * C) fun x ↦ t • Q x :=
+  (lipschitzWith_smul t).comp hQ
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
@@ -106,10 +112,6 @@ theorem integrableOn_det {C : ℝ≥0} {Q : E → E} (hQ : LipschitzWith C Q) {K
     (hK : IsCompact K) : IntegrableOn (fun x ↦ (fderiv ℝ Q x).det) K μ :=
   integrableOn_comp_fderiv hQ (G := fun p ↦ p.1.det)
     (ContinuousLinearMap.continuous_det.comp continuous_fst) hK
-
-theorem lipschitzWith_smul_comp {C : ℝ≥0} {Q : E → E} (hQ : LipschitzWith C Q) (t : ℝ) :
-    LipschitzWith (‖t‖₊ * C) fun x ↦ t • Q x :=
-  (lipschitzWith_smul t).comp hQ
 
 /-- **The change of variables near the identity**: the integral of `det (1 + t DQ)` over `K` is the
 volume of the image of `K` under `x ↦ x + t Q x`. -/

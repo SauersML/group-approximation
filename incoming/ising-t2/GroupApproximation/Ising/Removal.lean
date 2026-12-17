@@ -990,10 +990,8 @@ theorem typicalPaths_plane (hrare : RareGroups (1 + 1)) : TypicalPaths (1 + 1) :
     rcases J.eq_empty_or_nonempty with e | hne
     · refine ⟨GroupLoad.row 0 0 r, Finset.mem_image.2 ⟨(0, 0), Finset.mem_product.2
         ⟨Finset.mem_Icc.2 ?_, Finset.mem_Icc.2 ?_⟩, rfl⟩, ?_, GroupLoad.card_row_le 0 0 r⟩
-      · change (0 : ℤ) ≤ 0 ∧ (0 : ℤ) ≤ (L : ℤ) + 1
-        constructor <;> omega
-      · change (0 : ℤ) ≤ 0 ∧ (0 : ℤ) ≤ (L : ℤ) + 1
-        constructor <;> omega
+      · exact ⟨le_rfl, (by omega : (0 : ℤ) ≤ (L : ℤ) + 1)⟩
+      · exact ⟨le_rfl, (by omega : (0 : ℤ) ≤ (L : ℤ) + 1)⟩
       · rw [e]
         exact Finset.empty_subset _
     · refine GroupLoad.exists_row hne h₀ (fun v hv w hw ↦ h₁ v hv w hw 1) fun v hv i ↦ ?_

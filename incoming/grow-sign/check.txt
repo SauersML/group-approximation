@@ -1,2 +1,2 @@
-# grow-sign, 2026-12-17 13:26: Added moves lower the growth quantity: Duhamel's formula and the FKG sign (waiting files)
+# grow-sign, 2026-12-17T19:33Z: Added moves lower the growth quantity: Duhamel's formula and the FKG sign (waiting files)
 GroupApproximation.Growth.Sign.Main GroupApproximation.Growth.Sign.summable GroupApproximation.Growth.Sign.duhamel GroupApproximation.Growth.Sign.windows GroupApproximation.Growth.Sign.sign GroupApproximation.Growth.Sign.antitone GroupApproximation.Growth.Sign.telescope GroupApproximation.Growth.Sign.fkg GroupApproximation.Growth.Sign.interpolation

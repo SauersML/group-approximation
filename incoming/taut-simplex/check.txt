@@ -1,4 +1,4 @@
-# taut-simplex, 2026-12-17 13:31: Rigidity: a map with small minors, the centre of mass of an equivariant family of points
+# taut-simplex, 2026-12-17T19:33Z: Rigidity: a map with small minors, the centre of mass of an equivariant family of points
 GroupApproximation.Taut.Simplex.MinorBound GroupApproximation.Taut.Simplex.minorNorm_le_of_weights
 GroupApproximation.Taut.Simplex.Profile GroupApproximation.Taut.Simplex.Pairing.le_second_profile GroupApproximation.Taut.Simplex.Pairing.strictMono_slope
 GroupApproximation.Taut.Simplex.Energy GroupApproximation.Taut.Simplex.exists_local_solution

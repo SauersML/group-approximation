@@ -1,3 +1,3 @@
-# grow-line, 2026-12-17 13:22: growth on the line: local moves, uniqueness of the evolution, convergence of small systems
+# grow-line, 2026-12-17T19:33Z: growth on the line: local moves, uniqueness of the evolution, convergence of small systems
 GroupApproximation.Growth.Line.Statement GroupApproximation.Growth.Line.RingToLine
 GroupApproximation.Growth.Line.Follow GroupApproximation.Growth.follows_chain GroupApproximation.Growth.evolution_unique GroupApproximation.Growth.tendsto_mean

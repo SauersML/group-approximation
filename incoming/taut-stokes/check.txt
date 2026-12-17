@@ -1,2 +1,5 @@
-# taut-stokes, 2026-12-17 13:19: Stokes' formula for pullbacks under locally Lipschitz maps: the adjugate and the integral of the Jacobian
+# taut-stokes, 2026-12-17T19:33Z: Stokes' formula for pullbacks under locally Lipschitz maps, and functions that annihilate all divergences
 GroupApproximation.Taut.Stokes.Jacobian GroupApproximation.Taut.Stokes.jacobianIntegralEq
+GroupApproximation.Taut.Stokes.Weak GroupApproximation.Taut.Stokes.weakStokes
+GroupApproximation.Taut.Stokes.Constancy GroupApproximation.Taut.Stokes.constancyTest
+GroupApproximation.Taut.Stokes.Pull GroupApproximation.Taut.Stokes.divergence_pull GroupApproximation.Taut.Stokes.pull_comp

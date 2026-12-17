@@ -9,8 +9,7 @@ set_option autoImplicit false
 
 For nine symmetric anticommuting involutions in dimension 16, `P u = (1 + ∑ i, ⟨S i u, u⟩ S i) / 2`
 is a projection of rank 8 that fixes the unit vector `u`, and the linear map `T` with
-`T (u uᵀ) = (P u - u uᵀ) / 7` preserves the identity, the trace and positivity. For one or three
-anticommuting complex structures the same holds for the mean of `J A Jᵀ`.
+`T (u uᵀ) = (P u - u uᵀ) / 7` preserves the identity, the trace and positivity.
 -/
 
 namespace GroupApproximation.Taut.Cayley
@@ -146,131 +145,11 @@ end IsSymmSystem
 
 end Nine
 
-/-! ## The complex and quaternionic spaces -/
-
-section Skew
-
-variable {J : ι → Matrix n n ℝ}
-
-theorem skewMap_apply (J : ι → Matrix n n ℝ) (A : Matrix n n ℝ) :
-    skewMap J A = (1 / Fintype.card ι : ℝ) • ∑ i, J i * A * (J i)ᵀ := rfl
-
-/-- `T (u uᵀ) = (P u - u uᵀ) / (δ - 1)`. -/
-theorem skewMap_vecMulVec (J : ι → Matrix n n ℝ) (u : n → ℝ) :
-    skewMap J (vecMulVec u u) =
-      (1 / Fintype.card ι : ℝ) • (skewProj J u - vecMulVec u u) := by
-  rw [skewMap_apply, skewProj, add_sub_cancel_left]
-  congr 1
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [mul_vecMulVec, vecMulVec_mul, vecMul_transpose]
-
-namespace IsSkewSystem
-
-section
-
-variable (hJ : IsSkewSystem J)
-include hJ
-
-omit [Fintype ι] in
-theorem mul_transpose (i : ι) : J i * (J i)ᵀ = 1 := by
-  rw [hJ.skew, Matrix.mul_neg, hJ.sq, neg_neg]
-
-omit [Fintype ι] in
-theorem transpose_mul_self (i : ι) : (J i)ᵀ * J i = 1 := by
-  rw [hJ.skew, Matrix.neg_mul, hJ.sq, neg_neg]
-
-omit [Fintype ι] in
-theorem length (i : ι) (u : n → ℝ) : (J i *ᵥ u) ⬝ᵥ (J i *ᵥ u) = u ⬝ᵥ u := by
-  rw [dotProduct_mulVec, ← mulVec_transpose, mulVec_mulVec, hJ.transpose_mul_self, one_mulVec]
-
-omit [Fintype ι] in
-theorem orth (i : ι) (u : n → ℝ) : u ⬝ᵥ J i *ᵥ u = 0 := by
-  have h := dotProduct_transpose_mulVec (J i) u
-  rw [hJ.skew, neg_mulVec, dotProduct_neg] at h
-  linarith
-
-omit [Fintype ι] in
-theorem orth_ne {i j : ι} (hij : i ≠ j) (u : n → ℝ) :
-    (J i *ᵥ u) ⬝ᵥ (J j *ᵥ u) = 0 := by
-  have h1 : ∀ k l, (J k *ᵥ u) ⬝ᵥ (J l *ᵥ u) = -(u ⬝ᵥ (J k * J l) *ᵥ u) := by
-    intro k l
-    rw [dotProduct_comm, dotProduct_mulVec, ← mulVec_transpose, hJ.skew, neg_mulVec,
-      mulVec_mulVec, neg_dotProduct, dotProduct_comm]
-  have h2 : u ⬝ᵥ (J i * J j + J j * J i) *ᵥ u = 0 := by
-    rw [hJ.anti i j hij, zero_mulVec, dotProduct_zero]
-  rw [add_mulVec, dotProduct_add] at h2
-  have h3 := h1 i j
-  have h4 := h1 j i
-  rw [dotProduct_comm] at h4
-  linarith
-
-/-- `P u` is a projection of rank `δ` that fixes the unit vector `u`. -/
-theorem isLineProj {u : n → ℝ} (hu : u ⬝ᵥ u = 1) :
-    IsLineProj (skewProj J u) u (Fintype.card ι + 1) := by
-  have hf : skewProj J u *ᵥ u = u := by
-    rw [skewProj, add_mulVec, vecMulVec_mulVec, hu, op_smul_eq_smul, one_smul, sum_mulVec,
-      Finset.sum_eq_zero, add_zero]
-    intro i _
-    rw [vecMulVec_mulVec, op_smul_eq_smul, dotProduct_comm, hJ.orth, zero_smul]
-  have hfi : ∀ i, skewProj J u *ᵥ J i *ᵥ u = J i *ᵥ u := by
-    intro i
-    rw [skewProj, add_mulVec, vecMulVec_mulVec, hJ.orth, op_smul_eq_smul, zero_smul,
-      zero_add, sum_mulVec, Finset.sum_eq_single i]
-    · rw [vecMulVec_mulVec, op_smul_eq_smul, hJ.length, hu, one_smul]
-    · intro j _ hj
-      rw [vecMulVec_mulVec, op_smul_eq_smul, hJ.orth_ne hj, zero_smul]
-    · intro h
-      exact absurd (Finset.mem_univ i) h
-  have hP : skewProj J u * skewProj J u = skewProj J u := by
-    have h : skewProj J u * (vecMulVec u u + ∑ i, vecMulVec (J i *ᵥ u) (J i *ᵥ u)) =
-        vecMulVec u u + ∑ i, vecMulVec (J i *ᵥ u) (J i *ᵥ u) := by
-      rw [Matrix.mul_add, Matrix.mul_sum, mul_vecMulVec, hf]
-      congr 1
-      exact Finset.sum_congr rfl fun i _ => by rw [mul_vecMulVec, hfi]
-    exact h
-  refine ⟨?_, hP, hf, rank_eq_of_trace hP ?_⟩
-  · simp only [skewProj, transpose_add, transpose_sum, transpose_vecMulVec]
-  · rw [skewProj, trace_add, trace_sum, trace_vecMulVec, hu,
-      Finset.sum_congr rfl fun i _ => (trace_vecMulVec _ _).trans
-        ((hJ.length i u).trans hu),
-      Finset.sum_const, Finset.card_univ, nsmul_eq_mul, mul_one, Nat.cast_add,
-      Nat.cast_one, add_comm]
-
-end
-
-/-- The mean of `J A Jᵀ` preserves the identity, the trace and positivity. -/
-theorem bistochastic [Nonempty ι] (hJ : IsSkewSystem J) : Det.Bistochastic (skewMap J) := by
-  have hc : (Fintype.card ι : ℝ) ≠ 0 := Nat.cast_ne_zero.2 Fintype.card_ne_zero
-  refine ⟨posSemidef_of_unit _ fun u hu => ?_, fun A _ => ?_, ?_⟩
-  · have h := hJ.isLineProj hu
-    rw [skewMap_vecMulVec]
-    exact (posSemidef_sub h.symm h.idem hu h.fix).smul (by positivity)
-  · have h : ∀ i, trace (J i * A * (J i)ᵀ) = trace A := fun i => by
-      rw [trace_mul_comm, ← Matrix.mul_assoc, hJ.transpose_mul_self, Matrix.one_mul]
-    rw [skewMap_apply, trace_smul, trace_sum]
-    simp only [h, Finset.sum_const, Finset.card_univ, nsmul_eq_mul, smul_eq_mul]
-    rw [← mul_assoc, one_div_mul_cancel hc, one_mul]
-  · rw [skewMap_apply]
-    simp only [Matrix.mul_one, hJ.mul_transpose, Finset.sum_const, Finset.card_univ]
-    rw [← Nat.cast_smul_eq_nsmul ℝ, smul_smul, one_div_mul_cancel hc, one_smul]
-
-end IsSkewSystem
-
-end Skew
-
 /-! ## The statements -/
 
 theorem cayleyMatrices : CayleyMatrices := fun _ hS =>
   ⟨fun _ hu => ⟨hS.isLineProj (Fintype.card_fin 9) (Fintype.card_fin 16) hu,
     cayleyMap_vecMulVec _ hu⟩,
     hS.bistochastic (Fintype.card_fin 9) (Fintype.card_fin 16)⟩
-
-theorem skewMatrices : SkewMatrices := by
-  intro k N J hk hJ
-  haveI : Nonempty (Fin k) := ⟨⟨0, hk⟩⟩
-  refine ⟨fun u hu => ⟨?_, ?_⟩, hJ.bistochastic⟩
-  · have h := hJ.isLineProj hu
-    rwa [Fintype.card_fin] at h
-  · rw [skewMap_vecMulVec, Fintype.card_fin]
 
 end GroupApproximation.Taut.Cayley

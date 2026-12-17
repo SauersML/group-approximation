@@ -1,4 +1,4 @@
-# grow-analytic, 2026-12-17 13:20: Growth: bounded analytic functions of a perturbation, and contractions in a complex neighbourhood
+# grow-analytic, 2026-12-17T19:33Z: Growth: bounded analytic functions of a perturbation, and contractions in a complex neighbourhood
 GroupApproximation.Growth.Analytic.Statement
 GroupApproximation.Growth.Analytic.Vitali GroupApproximation.Growth.Analytic.exists_limit GroupApproximation.Growth.Analytic.tendsto_of_small
 GroupApproximation.Growth.Analytic.Contraction GroupApproximation.Growth.Analytic.norm_exp_smul_le_one GroupApproximation.Growth.Analytic.differentiable_evolve_mix

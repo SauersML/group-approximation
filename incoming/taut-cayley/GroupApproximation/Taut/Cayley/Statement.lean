@@ -18,8 +18,7 @@ projection
 
 It is quadratic in `u`, and so there is a linear map `T` on matrices with
 `T (u uᵀ) = (P u - u uᵀ) / 7` for all unit vectors `u`. It preserves the identity, the trace and
-positivity. In the complex and quaternionic hyperbolic spaces the same is done by the mean of
-`J A Jᵀ` over the complex structures `J`.
+positivity.
 
 If `H` is the mean of `u uᵀ` for a probability measure on the unit vectors, then
 `(1 - H) + 7 T H` is the mean of `(1 - u uᵀ) + (P u - u uᵀ)`. For the gradient `u` of a Busemann
@@ -45,13 +44,6 @@ structure IsSymmSystem (S : ι → Matrix n n ℝ) : Prop where
   sq : ∀ i, S i * S i = 1
   anti : ∀ i j, i ≠ j → S i * S j + S j * S i = 0
 
-/-- Anticommuting complex structures that are isometries. One of them is the structure of a complex
-space; three of them, with `J 0 * J 1 = J 2`, are the structure of a quaternionic space. -/
-structure IsSkewSystem (J : ι → Matrix n n ℝ) : Prop where
-  skew : ∀ i, (J i)ᵀ = -J i
-  sq : ∀ i, J i * J i = -1
-  anti : ∀ i j, i ≠ j → J i * J j + J j * J i = 0
-
 end Systems
 
 variable [Fintype ι]
@@ -59,19 +51,6 @@ variable [Fintype ι]
 /-- `∑ i, ⟨S i u, u⟩ S i`. -/
 def moment (S : ι → Matrix n n ℝ) (u : n → ℝ) : Matrix n n ℝ :=
   ∑ i, (u ⬝ᵥ S i *ᵥ u) • S i
-
-/-- The projection to the complex or quaternionic line through the unit vector `u`. -/
-def skewProj (J : ι → Matrix n n ℝ) (u : n → ℝ) : Matrix n n ℝ :=
-  vecMulVec u u + ∑ i, vecMulVec (J i *ᵥ u) (J i *ᵥ u)
-
-/-- The map `T` of the complex and quaternionic spaces, the mean of `J A Jᵀ`. -/
-noncomputable def skewMap (J : ι → Matrix n n ℝ) : Matrix n n ℝ →ₗ[ℝ] Matrix n n ℝ where
-  toFun A := (1 / Fintype.card ι : ℝ) • ∑ i, J i * A * (J i)ᵀ
-  map_add' A B := by
-    simp only [Matrix.mul_add, Matrix.add_mul, Finset.sum_add_distrib, _root_.smul_add]
-  map_smul' c A := by
-    simp only [Matrix.mul_smul, Matrix.smul_mul, ← Finset.smul_sum, RingHom.id_apply]
-    rw [smul_comm]
 
 /-- A projection of rank `d` that fixes `u`. -/
 structure IsLineProj (P : Matrix n n ℝ) (u : n → ℝ) (d : ℕ) : Prop where
@@ -112,13 +91,6 @@ def CayleyMatrices : Prop :=
     (∀ u, u ⬝ᵥ u = 1 → IsLineProj (lineProj S u) u 8 ∧
       cayleyMap S (vecMulVec u u) = (1 / 7 : ℝ) • (lineProj S u - vecMulVec u u)) ∧
     Det.Bistochastic (cayleyMap S)
-
-/-- The same for the complex structures: `δ - 1` of them, with `δ = 2` or `4`. -/
-def SkewMatrices : Prop :=
-  ∀ (k N : ℕ) (J : Fin k → Matrix (Fin N) (Fin N) ℝ), 0 < k → IsSkewSystem J →
-    (∀ u, u ⬝ᵥ u = 1 → IsLineProj (skewProj J u) u (k + 1) ∧
-      skewMap J (vecMulVec u u) = (1 / k : ℝ) • (skewProj J u - vecMulVec u u)) ∧
-    Det.Bistochastic (skewMap J)
 
 /-- `T` does not lower the determinant. -/
 def CayleyDeterminant : Prop :=

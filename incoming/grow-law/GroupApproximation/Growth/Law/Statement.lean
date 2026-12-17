@@ -19,11 +19,14 @@ which is known to converge, so no limit has to be computed.
 
 * `BumpsFromTests`: if two families of measures agree in the limit on products of increasing test
   functions, they agree in the limit on products of smooth functions with compact support.
+* `LawOfFixedStart`: if moreover the measures are the laws for a fixed start and one family
+  converges in law, then the other one converges to the same limit.
 * `LawFromBumps`: if this holds for the two measures that come from spreading the start over all
   heights, and one of the two laws converges, then the other one converges to the same limit.
 * `LawFromTests`: both steps together, for increasing or for decreasing test functions.
-* `LatticeSpreads`: the heights of the start run through the even numbers, on a scale that tends to
-  `0`, with a weight; this is a way of spreading the start as it is needed above.
+* `LatticeSpreads`: the heights of the start run through the even numbers, on some scale and with a
+  weight; this is a way of spreading the start as it is needed above.
+* `LawFromLattice`: the result in this case, with sums over the even heights of the start.
 * `LawOfPaths`: from finitely many places to random continuous functions, uniformly on compact sets,
   if for each single time the increments have the same law under both rules.
 * `LawWithDensity`: a bounded continuous density may be put in.
@@ -83,6 +86,17 @@ def BumpsFromTests : Prop :=
     ⦃𝒞 : Set ((S → ℝ) → ℝ)⦄ ⦃a : Θ → (J × S → ℝ) → ℝ⦄ ⦃M M' : Θ → Measure (J × S → ℝ)⦄,
     tests S ⊆ 𝒞 ∨ cotests S ⊆ 𝒞 → Agree l 𝒞 a M M' → Agree l (bumps S) (fun _ _ ↦ 0) M M'
 
+/-- **For a fixed start.**  If two families of laws agree in the limit on products of increasing
+test functions, or of decreasing ones, and one of them converges in law, then the other one
+converges in law to the same limit. -/
+def LawOfFixedStart : Prop :=
+  ∀ ⦃Θ J S : Type⦄ [Fintype J] [Nonempty J] [Fintype S] [Nonempty S] ⦃l : Filter Θ⦄
+    ⦃𝒞 : Set ((S → ℝ) → ℝ)⦄ ⦃a : Θ → (J × S → ℝ) → ℝ⦄
+    ⦃P P' : Θ → ProbabilityMeasure (J × S → ℝ)⦄ ⦃Q : ProbabilityMeasure (J × S → ℝ)⦄,
+    tests S ⊆ 𝒞 ∨ cotests S ⊆ 𝒞 →
+    Agree l 𝒞 a (fun T ↦ (P T : Measure (J × S → ℝ))) (fun T ↦ (P' T : Measure (J × S → ℝ))) →
+    Tendsto P' l (𝓝 Q) → Tendsto P l (𝓝 Q)
+
 /-! ### Spreading the start over all heights -/
 
 /-- The law of all heights if the law `P` of the heights for the start at `0` is moved up or down by
@@ -125,11 +139,35 @@ def LawFromTests : Prop :=
 noncomputable def lattice (ε : ℝ) (w : ℝ → ℝ) : Measure ℝ :=
   Measure.sum fun k : ℤ ↦ ENNReal.ofReal (ε * w (ε * (2 * k))) • Measure.dirac (ε * (2 * k))
 
-/-- The even heights with a continuous positive weight, on a scale that tends to `0`, spread the
-start as it is needed. -/
+/-- The even heights with a continuous positive weight, on any scale, spread the start as it is
+needed. -/
 def LatticeSpreads : Prop :=
   ∀ ⦃Θ : Type⦄ ⦃l : Filter Θ⦄ ⦃ε : Θ → ℝ⦄ ⦃w : ℝ → ℝ⦄, (∀ᶠ T in l, 0 < ε T) →
-    Tendsto ε l (𝓝 0) → Continuous w → (∀ x, 0 < w x) → Spreads l fun T ↦ lattice (ε T) w
+    Continuous w → (∀ x, 0 < w x) → Spreads l fun T ↦ lattice (ε T) w
+
+/-- The sum over all even heights `2 * u` of the start of a product of test functions minus the
+indicator of a start at least `0`, times the scale `ε`.  The numbers `z i` are the rescaled heights
+for the start at height `0`. -/
+noncomputable def latticeSum {J S : Type} [Fintype J] (F : J → (S → ℝ) → ℝ) (ε : ℝ)
+    (z : J × S → ℝ) : ℝ :=
+  ε * ∑' u : ℤ, (several F (fun i ↦ ε * (2 * u) + z i) - if 0 ≤ u then 1 else 0)
+
+/-- **From sums over all even starts to the law.**  Two families of laws of rescaled heights, on the
+scale `ε T`, both for the start at height `0` and with finite first moments.  If the means of the
+sums `latticeSum F` agree in the limit for all increasing test functions, and `P' T` converges in
+law, then `P T` converges in law to the same limit. -/
+def LawFromLattice : Prop :=
+  ∀ ⦃Θ J S : Type⦄ [Fintype J] [Fintype S] ⦃l : Filter Θ⦄ ⦃ε : Θ → ℝ⦄
+    ⦃P P' : Θ → ProbabilityMeasure (J × S → ℝ)⦄ ⦃Q : ProbabilityMeasure (J × S → ℝ)⦄
+    ⦃j₀ : J⦄ ⦃s₀ : S⦄, (∀ᶠ T in l, 0 < ε T) →
+    (∀ᶠ T in l, (∀ᵐ z ∂(P T : Measure (J × S → ℝ)), z (j₀, s₀) = 0) ∧
+      ∀ᵐ z ∂(P' T : Measure (J × S → ℝ)), z (j₀, s₀) = 0) →
+    (∀ᶠ T in l, Integrable (fun z ↦ ‖z‖) (P T : Measure (J × S → ℝ)) ∧
+      Integrable (fun z ↦ ‖z‖) (P' T : Measure (J × S → ℝ))) →
+    (∀ F : J → (S → ℝ) → ℝ, (∀ j, IsTest (F j)) →
+      Tendsto (fun T ↦ ∫ z, latticeSum F (ε T) z ∂(P T : Measure (J × S → ℝ)) -
+        ∫ z, latticeSum F (ε T) z ∂(P' T : Measure (J × S → ℝ))) l (𝓝 0)) →
+    Tendsto P' l (𝓝 Q) → Tendsto P l (𝓝 Q)
 
 /-! ### Random continuous functions, and densities -/
 

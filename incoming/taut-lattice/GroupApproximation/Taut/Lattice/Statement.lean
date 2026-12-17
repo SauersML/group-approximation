@@ -127,21 +127,22 @@ def ExistsUniformLattice : Prop := ∃ Γ : Subgroup (hypGroup K n), IsUniformLa
 
 end Lattice
 
-/-- Compactness for the unitary group of an anisotropic hermitian form over an order. `R` is a
+/-- Compactness for the unitary group of an anisotropic form over an order. `R` is a
 finite-dimensional real algebra with involution, `O` a discrete subring that spans `R` and is
-preserved by the involution, `S` a hermitian matrix over `O` whose form has no zero on the vectors
+preserved by the involution, `S` a matrix over `O` whose form `x* S x` has no zero on the vectors
 over `O` except 0, and `τ` a linear functional for which the real bilinear form `τ (x* S y)` is
 nondegenerate. Then every `g` with `g* S g = S` can be moved into a fixed bounded set by a matrix
-over `O` with the same property. -/
+over `O` with the same property that is congruent to `1` modulo a given number `N`. -/
 def Godement (R ι : Type*) [NormedRing R] [NormedAlgebra ℝ R] [FiniteDimensional ℝ R] [StarRing R]
     [ContinuousStar R] [Fintype ι] [DecidableEq ι] : Prop :=
-  ∀ (O : Subring R) (S : Matrix ι ι R) (τ : R →ₗ[ℝ] ℝ),
+  ∀ (O : Subring R) (S : Matrix ι ι R) (τ : R →ₗ[ℝ] ℝ) (N : ℕ), N ≠ 0 →
     DiscreteTopology O → Submodule.span ℝ (O : Set R) = ⊤ → (∀ a ∈ O, star a ∈ O) →
-    (∀ i j, S i j ∈ O) → Sᴴ = S →
+    (∀ i j, S i j ∈ O) →
     (∀ x : ι → R, (∀ i, x i ∈ O) → star x ⬝ᵥ S *ᵥ x = 0 → x = 0) →
     (∀ y : ι → R, (∀ x : ι → R, τ (star x ⬝ᵥ S *ᵥ y) = 0) → y = 0) →
     ∃ ρ : ℝ, ∀ g : Matrix ι ι R, gᴴ * S * g = S →
       ∃ γ γ' : Matrix ι ι R, (∀ i j, γ i j ∈ O) ∧ (∀ i j, γ' i j ∈ O) ∧ γ * γ' = 1 ∧ γ' * γ = 1 ∧
-        γᴴ * S * γ = S ∧ ∀ i j, ‖(g * γ) i j‖ ≤ ρ
+        γᴴ * S * γ = S ∧ (∀ i j, ∃ a ∈ O, γ i j = (1 : Matrix ι ι R) i j + N • a) ∧
+        ∀ i j, ‖(g * γ) i j‖ ≤ ρ
 
 end GroupApproximation.Taut

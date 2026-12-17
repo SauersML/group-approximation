@@ -1,3 +1,3 @@
-# grow-exact, 2026-12-17 13:23: Growth: one height at a time decides the joint law of two ordered processes
+# grow-exact, 2026-12-17T19:33Z: Growth: one height at a time decides the joint law of two ordered processes
 GroupApproximation.Growth.Exact.Statement
 GroupApproximation.Growth.Exact.OnePoint GroupApproximation.Growth.Exact.onePointBound GroupApproximation.Growth.Exact.onePointDecides GroupApproximation.Growth.Exact.largeRateDecides

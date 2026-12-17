@@ -148,9 +148,10 @@ theorem rest_split (δ : ℝ) (K : ℕ) (W : Finset V) (G : Ω → ℝ) (e : Fli
 omit [Fintype V] in
 /-- Summed over all windows and starts, a sum over the flips in the window counts each flip at most
 `L` times. -/
-theorem sum_classes_le {W : ι → Finset V} {M L : ℕ} (hW : FewFlips ht W ν M L)
-    (φ : Flip ht → ℝ≥0∞) :
-    ∑ x, ∑' h, ν h * winSum ht (W x) h φ ≤ L * ∑' e : Flip ht, ν e.lo * φ e := by
+theorem sum_classes_le {W : ι → Finset V} {M L : ℕ} (hW : FewFlips ht W ν M L) {S : Finset V}
+    (hS : ∀ x, W x ⊆ S) (φ : Flip ht → ℝ≥0∞) :
+    ∑ x, ∑' h, ν h * winSum ht (W x) h φ ≤
+      L * ∑' e : Flip ht, if e.site ∈ S then ν e.lo * φ e else 0 := by
   classical
   have h1 : ∀ x, ∑' h, ν h * winSum ht (W x) h φ = ∑' e : Flip ht, φ e *
       if e.site ∈ W x then ∑' h, (if AgreeOff ht (W x) h e.lo then ν h else 0) else 0 := by
@@ -181,11 +182,18 @@ theorem sum_classes_le {W : ι → Finset V} {M L : ℕ} (hW : FewFlips ht W ν 
         rw [Finset.sum_congr rfl fun x _ ↦ h1 x, ← tsum_fintype, ENNReal.tsum_comm]
         refine tsum_congr fun e ↦ ?_
         rw [ENNReal.tsum_mul_left, tsum_fintype]
-    _ ≤ ∑' e : Flip ht, φ e * (L * ν e.lo) :=
-        ENNReal.tsum_le_tsum fun e ↦ mul_le_mul_right (hW.classes e) _
-    _ = L * ∑' e : Flip ht, ν e.lo * φ e := by
-        rw [← ENNReal.tsum_mul_left]
-        exact tsum_congr fun e ↦ by ring
+    _ ≤ ∑' e : Flip ht, L * if e.site ∈ S then ν e.lo * φ e else 0 := by
+        refine ENNReal.tsum_le_tsum fun e ↦ ?_
+        by_cases he : e.site ∈ S
+        · rw [if_pos he]
+          refine (mul_le_mul_right (hW.classes e) _).trans (le_of_eq ?_)
+          ring
+        · rw [Finset.sum_eq_zero, mul_zero]
+          · exact zero_le
+          · intro x _
+            have h2 : e.site ∉ W x := fun h ↦ he (hS x h)
+            exact if_neg h2
+    _ = L * ∑' e : Flip ht, if e.site ∈ S then ν e.lo * φ e else 0 := ENNReal.tsum_mul_left
 
 omit [Fintype V] in
 theorem jump_le_one {F : Ω → ℝ} (hF : UnitMono ht F) (e : Flip ht) : e.jump F ≤ 1 := by
@@ -194,9 +202,9 @@ theorem jump_le_one {F : Ω → ℝ} (hF : UnitMono ht F) (e : Flip ht) : e.jump
   linarith [hF.le_one e.hi, hF.nonneg e.lo]
 
 /-- **The comparison at one time.** -/
-theorem oneTime (hh : IsHeights adj ht) (hR : IsLocal adj ht R supp) (W : ι → Finset V) :
-    OneTime adj ht R supp adm W ν := by
-  intro δ q C τ n₁ K M L N ε hδ hq hq1 hC hτ hconn hW hν hη F G hF hG hε
+theorem oneTime (hh : IsHeights adj ht) (hR : IsLocal adj ht R supp) (W : ι → Finset V)
+    (S : Finset V) : OneTime adj ht R supp adm W S ν := by
+  intro δ q C τ n₁ K M L N ε hδ hq hq1 hC hτ hWS hS hconn hW hν hη F G hF hG hε
   obtain ⟨t, ht'⟩ : ∃ t, t = ENNReal.ofReal τ := ⟨_, rfl⟩
   have ht0 : t ≠ 0 := by
     rw [ht']
@@ -230,8 +238,8 @@ theorem oneTime (hh : IsHeights adj ht) (hR : IsLocal adj ht R supp) (W : ι →
     simp only [Finset.mul_sum, ← ENNReal.tsum_mul_left, ← Finset.sum_add_distrib,
       ← ENNReal.tsum_add]
     exact Finset.sum_congr rfl fun x _ ↦ tsum_congr fun h ↦ by ring
-  have h3 : ∑ x, ∑' h, ν h * winSum ht (W x) h (fun e ↦ e.jump F ^ 2) ≤ L * energy ht ν F F := by
-    refine (sum_classes_le hW _).trans (le_of_eq ?_)
+  have h3 : ∑ x, ∑' h, ν h * winSum ht (W x) h (fun e ↦ e.jump F ^ 2) ≤ L * energy ht ν S F F := by
+    refine (sum_classes_le hW hWS _).trans (le_of_eq ?_)
     rw [energy]
     simp only [sq]
   rw [← hP, ← hc, ← ht']
@@ -239,16 +247,16 @@ theorem oneTime (hh : IsHeights adj ht) (hR : IsLocal adj ht R supp) (W : ι →
         winSum ht (W x) h (fun e ↦ e.jump P))
       ≤ _ := Finset.sum_le_sum fun x _ ↦ ENNReal.tsum_le_tsum fun h ↦ mul_le_mul_right (h1 x h) _
     _ = _ := h2 _ _ _ _ _ _ _ _
-    _ ≤ M * c * (L * energy ht ν F P) + (t * M * (L * energy ht ν F F) +
-          t⁻¹ * M * (M * ENNReal.ofReal (Real.exp (δ * C)) * (t * t) * energy ht ν G G) +
+    _ ≤ M * c * (L * energy ht ν S F P) + (t * M * (L * energy ht ν S F F) +
+          t⁻¹ * M * (M * ENNReal.ofReal (Real.exp (δ * C)) * (t * t) * energy ht ν S G G) +
           M * ε) := by
-        refine add_le_add (mul_le_mul_right (sum_classes_le hW _) _)
+        refine add_le_add (mul_le_mul_right (sum_classes_le hW hWS _) _)
           (add_le_add (add_le_add (mul_le_mul_right h3 _) (mul_le_mul_right ?_ _))
             (mul_le_mul_right hε _))
         rw [← hτ2]
-        exact restBound hh hR W δ C K M L N _ hδ hC hW hν hη G hG
-    _ = M * L * c * energy ht ν F P + (t * M * (L * energy ht ν F F) +
-          t⁻¹ * t * (t * M * (M * ENNReal.ofReal (Real.exp (δ * C)) * energy ht ν G G)) +
+        exact restBound hh hR W S δ C K M L N _ hδ hC hS hW hν hη G hG
+    _ = M * L * c * energy ht ν S F P + (t * M * (L * energy ht ν S F F) +
+          t⁻¹ * t * (t * M * (M * ENNReal.ofReal (Real.exp (δ * C)) * energy ht ν S G G)) +
           M * ε) := by ring
     _ = _ := by
         rw [ENNReal.inv_mul_cancel ht0 ht1, one_mul]

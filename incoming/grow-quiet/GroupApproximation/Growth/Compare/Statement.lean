@@ -4,16 +4,16 @@ import GroupApproximation.Growth.Rings.Defs
 /-!
 # Local comparison: the model and the statements
 
-A height function grows by the rings of Poisson clocks (`Growth.Rings`).  A *flip* is a pair of height
-functions that differ by `2` at one site.  Two flips in the same window, with the same heights outside
-it, are compared: in a short time `δ` the rings can lead from the first flip to the second, so the
-increment of the later mean of an increasing function over the second flip is at most a constant times
-the increment over the first, plus a remainder that is small in the mean.
+A height function grows by the rings of Poisson clocks (`Growth.Rings`).  A *flip* is a pair of
+height functions that differ by `2` at one site.  Two flips in the same window, with the same
+heights outside it, are compared: in a short time `δ` the rings can lead from the first flip to the
+second, so the increment of the later mean of an increasing function over the second flip is at most
+a constant times the increment over the first, plus a remainder that is small in the mean.
 
 The sites are the points of an arbitrary finite graph; an interval and a ring of sites are the two
-cases that are used.  The measure `ν` on height functions is given by weights.  Only this is asked of
-it: on a block of sites it is uniform up to a factor, given the heights outside, and the moves outside
-the block let its density grow at most at a constant rate.
+cases that are used.  The measure `ν` on height functions is given by weights.  Only this is asked
+of it: on a block of sites it is uniform up to a factor, given the heights outside, and the moves
+outside the block let its density grow at most at a constant rate.
 
 * `block`: the sites that can be reached from the window through sites touched by a ring.  The sites
   next to the block are not touched, so inside and outside do not see each other.
@@ -46,9 +46,9 @@ structure IsHeights (adj : V → V → Prop) (ht : Ω → V → ℤ) : Prop wher
     ∃ g, ht g = Function.update (ht h) z (ht h z + 2)
   shift : ∀ h, ∃ g, ∀ y, ht g y = ht h y + 2
 
-/-- The clock `i` changes heights in the finite set `supp i` only, and the new heights there depend on
-the old ones in `supp i` and at the neighbours of `supp i` only.  The set `supp i` is connected and
-not empty, and the moves keep the order and commute with raising everything by two.  Rates are
+/-- The clock `i` changes heights in the finite set `supp i` only, and the new heights there depend
+on the old ones in `supp i` and at the neighbours of `supp i` only.  The set `supp i` is connected
+and not empty, and the moves keep the order and commute with raising everything by two.  Rates are
 nonnegative. -/
 structure IsLocal (adj : V → V → Prop) (ht : Ω → V → ℤ) (R : Rings Ω I) (supp : I → Finset V) :
     Prop where
@@ -83,10 +83,11 @@ open Classical in
 noncomputable def winSum (ht : Ω → V → ℤ) (W : Finset V) (h : Ω) (φ : Flip ht → ℝ≥0∞) : ℝ≥0∞ :=
   ∑' e : Flip ht, if e.site ∈ W ∧ AgreeOff ht W h e.lo then φ e else 0
 
-/-- The sum over all flips of the product of the increments of `F` and `G`.  If `ν` gives both ends of
-a flip the same weight, this is half the sum over the sites `y` of the integrals of `D_y F * D_y G`. -/
-noncomputable def energy (ht : Ω → V → ℤ) (ν : Ω → ℝ≥0∞) (F G : Ω → ℝ) : ℝ≥0∞ :=
-  ∑' e : Flip ht, ν e.lo * (e.jump F * e.jump G)
+/-- The sum over the flips at the sites of `S` of the product of the increments of `F` and `G`.  If
+`ν` gives both ends of a flip the same weight, this is half the sum over the sites `y` in `S` of the
+integrals of `D_y F * D_y G`. -/
+noncomputable def energy (ht : Ω → V → ℤ) (ν : Ω → ℝ≥0∞) (S : Finset V) (F G : Ω → ℝ) : ℝ≥0∞ :=
+  ∑' e : Flip ht, if e.site ∈ S then ν e.lo * (e.jump F * e.jump G) else 0
 
 /-! ### The block and the remainder -/
 
@@ -130,8 +131,8 @@ noncomputable def rest {ht : Ω → V → ℤ} (adj : V → V → Prop) (supp : 
 
 /-! ### What is asked of the windows and of the measure -/
 
-/-- For two flips in the window `W` with the same surroundings, at most `n₁` rings inside `W`, each of
-a clock with rate at least `q / δ`, lead from the first to the second. -/
+/-- For two flips in the window `W` with the same surroundings, at most `n₁` rings inside `W`, each
+of a clock with rate at least `q / δ`, lead from the first to the second. -/
 def Connects (ht : Ω → V → ℤ) (R : Rings Ω I) (supp : I → Finset V) (δ q : ℝ) (n₁ : ℕ)
     (W : Finset V) : Prop :=
   ∀ e e' : Flip ht, e.site ∈ W → e'.site ∈ W → AgreeOff ht W e.lo e'.lo →
@@ -153,20 +154,21 @@ def Outer (adj : V → V → Prop) (supp : I → Finset V) (B : Finset V) (i : I
   ∀ y ∈ supp i, y ∉ B ∧ ∀ x ∈ B, ¬ adj x y
 
 open Classical in
-/-- For the blocks with the property `adm`: the measure is uniform on the block up to a factor, where
-`N n` stands for the number of ways to fill a block of `n` sites; and the moves outside the block let
-the density grow at most at the rate `C`. -/
+/-- For the blocks with the property `adm`: the measure is uniform on the block up to a factor,
+where `N n` stands for the number of ways to fill a block of `n` sites; and the moves outside the
+block let the density grow at most at the rate `C`. -/
 structure BlockMeasure (adj : V → V → Prop) (ht : Ω → V → ℤ) (R : Rings Ω I) (supp : I → Finset V)
     (adm : Finset V → Prop) (ν : Ω → ℝ≥0∞) (N : ℕ → ℝ≥0∞) (C : ℝ) : Prop where
   uniform : ∀ B, adm B → ∀ φ : Ω → ℝ≥0∞,
     ∑' h, ν h * ∑' g, (if AgreeOff ht B h g then φ g else 0) ≤ N B.card * ∑' g, ν g * φ g
   growth : ∀ B, adm B → ∀ φ : Ω → ℝ≥0∞,
-    ∑' h, ν h * ∑ i, (if Outer adj supp B i then ENNReal.ofReal (R.rate i) * φ (R.move i h) else 0) ≤
+    ∑' h, ν h * ∑ i,
+        (if Outer adj supp B i then ENNReal.ofReal (R.rate i) * φ (R.move i h) else 0) ≤
       ENNReal.ofReal ((∑ i, if Outer adj supp B i then R.rate i else 0) + C) * ∑' h, ν h * φ h
 
 open Classical in
-/-- Long blocks and blocks with many rings are rare: the bound that comes from the tails of the number
-of touched sites and from the Poisson law of the number of rings. -/
+/-- Long blocks and blocks with many rings are rare: the bound that comes from the tails of the
+number of touched sites and from the Poisson law of the number of rings. -/
 def SmallTail (adj : V → V → Prop) (R : Rings Ω I) (supp : I → Finset V) (adm : Finset V → Prop)
     (W : ι → Finset V) (δ : ℝ) (N : ℕ → ℝ≥0∞) (K : ℕ) (η : ℝ≥0∞) : Prop :=
   ∀ y : V, ∑ x, mean R δ (fun l ↦
@@ -191,23 +193,23 @@ def GoodPart (adj : V → V → Prop) (ht : Ω → V → ℤ) (R : Rings Ω I) (
         rest adj supp R δ K (fun _ ↦ True) W G e'
 
 /-- **The rest.**  Summed over all windows, the squares of the remainders that belong to admissible
-blocks are at most a small multiple of the energy of `G`. -/
+blocks are at most a small multiple of the energy of `G`.  All admissible blocks lie in `S`. -/
 def RestBound (adj : V → V → Prop) (ht : Ω → V → ℤ) (R : Rings Ω I) (supp : I → Finset V)
-    (adm : Finset V → Prop) (W : ι → Finset V) (ν : Ω → ℝ≥0∞) : Prop :=
-  ∀ (δ C : ℝ) (K M L : ℕ) (N : ℕ → ℝ≥0∞) (η : ℝ≥0∞), 0 ≤ δ → 0 ≤ C →
+    (adm : Finset V → Prop) (W : ι → Finset V) (S : Finset V) (ν : Ω → ℝ≥0∞) : Prop :=
+  ∀ (δ C : ℝ) (K M L : ℕ) (N : ℕ → ℝ≥0∞) (η : ℝ≥0∞), 0 ≤ δ → 0 ≤ C → (∀ B, adm B → B ⊆ S) →
     FewFlips ht W ν M L → BlockMeasure adj ht R supp adm ν N C →
     SmallTail adj R supp adm W δ N K η → ∀ G, UnitMono ht G →
       ∑ x, ∑' h, ν h * winSum ht (W x) h (fun e ↦ rest adj supp R δ K adm (W x) G e ^ 2) ≤
-        M * ENNReal.ofReal (Real.exp (δ * C)) * η * energy ht ν G G
+        M * ENNReal.ofReal (Real.exp (δ * C)) * η * energy ht ν S G G
 
-/-- **One time.**  The product of the sums of the increments of `F` and of `e^(δ R) G` over the flips
-in a window bounds the covariance of the two functions in the window.  Summed over the windows it is
-at most a constant times the energy between the two, up to a small multiple of the energies of `F` and
-of `G`, and up to `ε` for the blocks that are not admissible. -/
+/-- **One time.**  The product of the sums of the increments of `F` and of `e^(δ R) G` over the
+flips in a window bounds the covariance of the two functions in the window.  Summed over the windows
+it is at most a constant times the energy between the two, up to a small multiple of the energies of
+`F` and of `G`, and up to `ε` for the blocks that are not admissible. -/
 def OneTime (adj : V → V → Prop) (ht : Ω → V → ℤ) (R : Rings Ω I) (supp : I → Finset V)
-    (adm : Finset V → Prop) (W : ι → Finset V) (ν : Ω → ℝ≥0∞) : Prop :=
+    (adm : Finset V → Prop) (W : ι → Finset V) (S : Finset V) (ν : Ω → ℝ≥0∞) : Prop :=
   ∀ (δ q C τ : ℝ) (n₁ K M L : ℕ) (N : ℕ → ℝ≥0∞) (ε : ℝ≥0∞),
-    0 ≤ δ → 0 < q → q ≤ 1 → 0 ≤ C → 0 < τ →
+    0 ≤ δ → 0 < q → q ≤ 1 → 0 ≤ C → 0 < τ → (∀ x, W x ⊆ S) → (∀ B, adm B → B ⊆ S) →
     (∀ x, Connects ht R supp δ q n₁ (W x)) → FewFlips ht W ν M L →
     BlockMeasure adj ht R supp adm ν N C →
     SmallTail adj R supp adm W δ N K (ENNReal.ofReal (τ ^ 2)) →
@@ -216,8 +218,8 @@ def OneTime (adj : V → V → Prop) (ht : Ω → V → ℤ) (R : Rings Ω I) (s
         (fun e ↦ rest adj supp R δ K (fun B ↦ ¬ adm B) (W x) G e) ≤ ε) →
       ∑ x, ∑' h, ν h * (winSum ht (W x) h (fun e ↦ e.jump F) *
           winSum ht (W x) h (fun e ↦ e.jump (R.semi δ G))) ≤
-        M * L * ENNReal.ofReal (((K + n₁ : ℕ) / q) ^ n₁) * energy ht ν F (R.semi δ G) +
-          ENNReal.ofReal τ * M * (L * energy ht ν F F +
-            M * ENNReal.ofReal (Real.exp (δ * C)) * energy ht ν G G) + M * ε
+        M * L * ENNReal.ofReal (((K + n₁ : ℕ) / q) ^ n₁) * energy ht ν S F (R.semi δ G) +
+          ENNReal.ofReal τ * M * (L * energy ht ν S F F +
+            M * ENNReal.ofReal (Real.exp (δ * C)) * energy ht ν S G G) + M * ε
 
 end GroupApproximation.Growth.Compare

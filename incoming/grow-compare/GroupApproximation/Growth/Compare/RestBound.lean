@@ -249,10 +249,26 @@ theorem window_le (hh : IsHeights adj ht) (hR : IsLocal adj ht R supp)
         rfl
 
 /-- **The rest is small in the mean square.** -/
-theorem restBound (hh : IsHeights adj ht) (hR : IsLocal adj ht R supp) (W : ι → Finset V) :
-    RestBound adj ht R supp adm W ν := by
+theorem restBound (hh : IsHeights adj ht) (hR : IsLocal adj ht R supp) (W : ι → Finset V)
+    (S : Finset V) : RestBound adj ht R supp adm W S ν := by
   classical
-  intro δ C K M L N η hδ hC hW hν hη G hG
+  intro δ C K M L N η hδ hC hS hW hν hη G hG
+  have h0 : ∀ e : Flip ht, ν e.lo * e.jump G ^ 2 *
+      ∑ x, mean R δ (fun l ↦ if (adm (block adj supp (W x) l) ∧
+        ¬ Good adj supp K (W x) l) ∧ e.site ∈ block adj supp (W x) l then
+          (block adj supp (W x) l).card * N (block adj supp (W x) l).card else 0) ≤
+      (if e.site ∈ S then ν e.lo * (e.jump G * e.jump G) else 0) * η := by
+    intro e
+    by_cases he : e.site ∈ S
+    · rw [if_pos he, ← sq]
+      exact mul_le_mul_right (hη e.site) _
+    · rw [Finset.sum_eq_zero, mul_zero]
+      · exact zero_le
+      · intro x _
+        refine (ringMean_congr (G := fun _ ↦ 0) fun l ↦ ?_).trans (ringMean_const _ 0)
+        have h1 : ¬ ((adm (block adj supp (W x) l) ∧ ¬ Good adj supp K (W x) l) ∧
+            e.site ∈ block adj supp (W x) l) := fun h ↦ he (hS _ h.1.1 h.2)
+        exact if_neg h1
   calc ∑ x, ∑' h, ν h * winSum ht (W x) h (fun e ↦ rest adj supp R δ K adm (W x) G e ^ 2)
       ≤ ∑ x, (M : ℝ≥0∞) * ENNReal.ofReal (Real.exp (δ * C)) *
           ∑' e : Flip ht, ν e.lo * e.jump G ^ 2 *
@@ -270,12 +286,9 @@ theorem restBound (hh : IsHeights adj ht) (hR : IsLocal adj ht R supp) (W : ι �
         refine tsum_congr fun e ↦ ?_
         rw [ENNReal.tsum_mul_left, tsum_fintype]
     _ ≤ (M : ℝ≥0∞) * ENNReal.ofReal (Real.exp (δ * C)) *
-          ∑' e : Flip ht, ν e.lo * e.jump G ^ 2 * η :=
-        mul_le_mul_right (ENNReal.tsum_le_tsum fun e ↦ mul_le_mul_right (hη e.site) _) _
-    _ = M * ENNReal.ofReal (Real.exp (δ * C)) * η * energy ht ν G G := by
+          ∑' e : Flip ht, (if e.site ∈ S then ν e.lo * (e.jump G * e.jump G) else 0) * η :=
+        mul_le_mul_right (ENNReal.tsum_le_tsum h0) _
+    _ = M * ENNReal.ofReal (Real.exp (δ * C)) * η * energy ht ν S G G := by
         rw [ENNReal.tsum_mul_right, energy, mul_assoc _ η, mul_comm η]
-        congr 2
-        refine tsum_congr fun e ↦ ?_
-        rw [sq]
 
 end GroupApproximation.Growth.Compare

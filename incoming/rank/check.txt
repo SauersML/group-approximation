@@ -1,4 +1,4 @@
-# rank, 2026-12-17 13:18: Fixed price: the rank bound for row systems and random finite models, first draft
+# rank, 2026-12-17T19:33Z: Fixed price: the rank bound for row systems and random finite models, first draft
 GroupApproximation.FixedPrice.Statement
 GroupApproximation.FixedPrice.CycleCount GroupApproximation.FixedPrice.Sph.split GroupApproximation.FixedPrice.Sph.repair GroupApproximation.FixedPrice.Sph.add_edge
 GroupApproximation.FixedPrice.Picture GroupApproximation.FixedPrice.exists_fill

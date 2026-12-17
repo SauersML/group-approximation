@@ -60,8 +60,8 @@ theorem linear_mean (hμ : ∀ᵐ u ∂μ, u ⬝ᵥ u = 1) {H : Matrix n n ℝ}
     (hH : ∀ a b, H a b = ∫ u, u a * u b ∂μ) (L : Matrix n n ℝ →ₗ[ℝ] ℝ) :
     L H = ∫ u, L (vecMulVec u u) ∂μ := by
   classical
-  rw [linear_vecMulVec, linear_eq_sum L H, integral_finsetSum _ fun a _ => integrable_finsetSum _ fun b _ =>
-    (integrable_mul hμ a b).mul_const _]
+  rw [linear_vecMulVec, linear_eq_sum L H, integral_finsetSum _ fun a _ =>
+    integrable_finsetSum _ fun b _ => (integrable_mul hμ a b).mul_const _]
   refine Finset.sum_congr rfl fun a _ => ?_
   rw [integral_finsetSum _ fun b _ => (integrable_mul hμ a b).mul_const _]
   refine Finset.sum_congr rfl fun b _ => ?_

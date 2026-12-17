@@ -13,8 +13,9 @@ of this relation are the *walls* (R. Dobrushin, 1972).
 
 The ground state is given by the heights `g x` of regular columns, and a configuration agrees with
 it at all but finitely many cells.  The case `g = 0` is the flat boundary condition.  With a step
-there is one infinite wall.  Both cases are treated together: a configuration `a` is taken apart
-into
+there is exactly one infinite wall; this is proved on paper only, in section 4 of the text
+"Interfaces and families of standard walls", and no theorem here states it.  Both cases are
+treated together: a configuration `a` is taken apart into
 
 * its *base* `rest a`, a configuration with the same ground state that has only infinite walls, and
 * a standard wall `single a w`, with ground state `0`, for each finite wall `w` of `a`.
@@ -23,8 +24,7 @@ into
 
 * First part: from a configuration to its walls.  It proves `Facts k`.
 * Second part: `compose` is inverse to the decomposition; energy; removing a wall.
-* Third part: `a` is a connected interface if and only if its base and its standard walls are;
-  with a step there is exactly one infinite wall.
+* Third part: `a` is a connected interface if and only if its base and its standard walls are.
 
 The second and the third part use the first one only through a hypothesis `P : Facts k`.
 -/
@@ -231,7 +231,8 @@ def Adjacent (p q : Plaq k) : Prop :=
   (∃ x i z, p ∈ flatEdge x i z ∧ q ∈ flatEdge x i z) ∨
     ∃ x i j z, i ≠ j ∧ p ∈ uprightEdge x i j z ∧ q ∈ uprightEdge x i j z
 
-/-- The plaquettes of `a` are connected. -/
+/-- The plaquettes of `a` are connected.  Plaquettes are joined by common edges here, while others,
+for example Gheissari and Lubetzky, use common vertices. -/
 def IsInterface (a : Cell k → Col) : Prop :=
   ∀ p ∈ surface a, ∀ q ∈ surface a,
     Relation.ReflTransGen (fun p q ↦ p ∈ surface a ∧ q ∈ surface a ∧ Adjacent p q) p q
