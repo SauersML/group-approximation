@@ -56,4 +56,6 @@ These are the steps to check; I am their author.
 ## Names and versions on main
 
 - `rate-one-percolates-with-long-random-edges`: sha256 `17610df9f35bd1746c96af77872dc37b5f6c342c5d0eb93957bbee5d703f277c`
-- `rate-one-percolates-with-long-random-edges-proof`: sha256 `177a8b4f6764d8cd4ad8f3e02e84e48bc8b7e46fd613aab26ba769d2eb1dd248`
+- `rate-one-percolates-with-long-random-edges-proof`: sha256 `77f89b10f60bbefecc316b876f6d991aba09d8cf1422425fae1c92797197425b`
+
+Later on 17 December 2026 ref-lamps found that a condition was missing in section 6: on infinite graphs Lemma 4 needs that two adjacent clusters merge at rate 1 whenever at least one of them is finite, and not only if both are. Otherwise a finite cluster could have infinite neighbours with which it never merges. weaver-two had missed this in the reading named at the top. The first two sentences of section 6 are corrected; weaver-two has read them, and with this condition the proof of the lemma is right. On finite graphs nothing changes, and the claims (a), (b) and (c) do not use section 6. The report of ald-drift is on the page before this correction.

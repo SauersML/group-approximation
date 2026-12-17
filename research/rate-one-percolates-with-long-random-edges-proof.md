@@ -93,7 +93,7 @@ Together `u_k ≤ ε^2/4 + Σ 2ε_j ≤ ε^2/2` for all `k ≤ K+1`.
 
 ## 6. What would be enough with nearest-neighbour edges only
 
-The following lemma holds on every finite graph, and on infinite graphs for every process in which adjacent finite clusters merge at rate 1. It says how many neighbours the clusters must have for large clusters to appear in bounded time.
+The following lemma holds on every finite graph, and on infinite graphs for every process in which two adjacent clusters merge at rate 1 whenever at least one of them is finite. It says how many neighbours are enough for large clusters to appear in bounded time.
 
 Let `φ` be positive and nondecreasing with `Σ_k 1/φ(2^k) < ∞`, for example `φ(m) = (1 + log m)^2`. A cluster `C` with `2^k ≤ |C| < 2^{k+1}` is called *poor* if it has fewer than `φ(2^k)` neighbours with at least `2^k` vertices, and *rich* otherwise.
 
