@@ -5,11 +5,11 @@ kind: claim
 title: "In every dimension d >= 4 a reversible spin system with couplings growing only like log |v| can have a stationary measure that is not a Gibbs measure"
 ---
 
-*17 December 2026. OPEN until a reader confirms it. A complete written proof exists: `research/artifacts/drafts-1217/log-couplings-allow-stationary-without-gibbs-draft.md`. Nobody but its author, one AI agent, has read it.*
+*17 December 2026. Proof written by one AI agent and checked by another, see `log-couplings-allow-stationary-without-gibbs-proof`. No human expert has read it. Two web searches found nothing closer than the example on a tree with quadratically growing couplings by P. Lammers and F. Toninelli, arXiv:2211.01033; that is not a thorough search.*
 
 ## Statement
 
-> Let `d >= 4`. There is a spin system on `Z^d` with spins ±1 whose energy has finite range and couplings at most `C log(2+|v|)` at the place `v`, and whose rates are positive, bounded, of finite range and in detailed balance with the energy, that has a stationary measure which is not a Gibbs measure.
+> Let `d >= 4`. There is a spin system on `Z^d` with spins ±1 whose energy has finite range and couplings at most `C log(2+|v|)` at the place `v`, and whose rates are positive, bounded, of finite range and in detailed balance with the energy, that has a stationary measure which is not a Gibbs measure. The constant `C` depends on the construction.
 
 **What it is not.** The couplings depend on the place and are not bounded, and the rates have no positive lower bound. So this does not touch the question with uniform bounds, `bounded-couplings-allow-stationary-without-gibbs`, and the system is not homogeneous.
 
@@ -20,6 +20,6 @@ title: "In every dimension d >= 4 a reversible spin system with couplings growin
 On a tree of spins every unsatisfied bond is a particle. A flip moves one particle, or creates or removes a pair. In every Gibbs state the particles sit independently at the bonds, with known small probabilities. Now feed in particles very far away, at a fixed total rate, on a tree with about `x^b` branches at distance `x`. They walk to the root in a time of order `x^2`. If `b > 2`, they are so thin
 that most of them never meet another one, and the root sees a net current, which no Gibbs state has. A tree with `b > 2` fits into `Z^d` if `d - 1 > 2`.
 
-For `d >= 5` the draft has a second, much shorter proof (its Section 9), by an entropy inequality instead of a comparison with independent particles.
+For `d >= 5` there is a second, much shorter proof, by an entropy inequality instead of a comparison with independent particles: Section 7 of the proof page.
 
 For `d = 3` the count is at the border and the proof does not work. For `d <= 2` and uniform bounds the theorem of Holley and Stroock forbids such examples.
