@@ -14,6 +14,8 @@ if one of the group elements is moved to the other side.
 
 set_option linter.unusedSectionVars false
 
+noncomputable section
+
 namespace GroupApproximation.MultipleAverages
 
 universe u

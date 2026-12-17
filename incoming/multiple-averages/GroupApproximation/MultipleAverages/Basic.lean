@@ -20,12 +20,18 @@ set_option linter.unusedSectionVars false
 open MeasureTheory Filter Topology
 open scoped InnerProductSpace
 
+noncomputable section
+
 namespace GroupApproximation.MultipleAverages
 
 universe u
 
 lemma le_of_sq_le {x y : ℝ} (hy : 0 ≤ y) (h : x ^ 2 ≤ y ^ 2) : x ≤ y :=
   le_of_not_gt fun hlt => by nlinarith
+
+lemma clm_mul_apply {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] (S T : H →L[ℝ] H)
+    (v : H) : (S * T) v = S (T v) :=
+  rfl
 
 /-! ### States and their Hilbert spaces -/
 
@@ -163,7 +169,7 @@ theorem IsL2.exists_rep [CompleteSpace L] (hι : IsL2 s ι) {G : Type*} [Group G
   refine ⟨{ toFun := fun g => (ι ∘ₗ (V g).toLinearMap).extendOfNorm ι
             map_one' := hι.clm_ext fun a => by rw [hT, map_one]; rfl
             map_mul' := fun g h => hι.clm_ext fun a => by
-              rw [ContinuousLinearMap.mul_apply, hT, hT, hT, map_mul]; rfl }, hT, ?_⟩
+              rw [clm_mul_apply, hT, hT, hT, map_mul]; rfl }, hT, ?_⟩
   intro g v
   refine hι.dense.induction_on v (isClosed_eq ?_ continuous_norm) fun a => ?_
   · exact (ContinuousLinearMap.continuous _).norm
@@ -196,13 +202,15 @@ lemma sq_norm_integral_le {α : Type*} [Countable α] [MeasurableSpace α] [Meas
     integrable_of_bdd ν (C := C ^ 2) fun a => by
       rw [norm_pow, norm_norm]
       exact pow_le_pow_left₀ (norm_nonneg _) (hw a) 2
+  have i4 : Integrable (fun a => 2 * m * ‖w a‖) ν := i1.const_mul (2 * m)
+  have i3 : Integrable (fun a => ‖w a‖ ^ 2 - 2 * m * ‖w a‖) ν := i2.sub i4
   have h0 : 0 ≤ ∫ a, (‖w a‖ - m) ^ 2 ∂ν := integral_nonneg fun _ => sq_nonneg _
   have h1 : ∫ a, (‖w a‖ - m) ^ 2 ∂ν = ∫ a, ‖w a‖ ^ 2 ∂ν - m ^ 2 := by
     have e : (fun a => (‖w a‖ - m) ^ 2) = fun a => (‖w a‖ ^ 2 - 2 * m * ‖w a‖) + m ^ 2 := by
       funext a
       ring
-    rw [e, integral_add (i2.sub (i1.const_mul _)) (integrable_const _),
-      integral_sub i2 (i1.const_mul _), integral_const_mul, ← hm, integral_const]
+    rw [e, integral_add i3 (integrable_const _), integral_sub i2 i4, integral_const_mul, ← hm,
+      integral_const]
     have hu : ν.real Set.univ = 1 := by simp
     rw [hu, one_smul]
     ring
@@ -239,9 +247,9 @@ lemma convTo_const (hν : ∀ N, IsProbabilityMeasure (ν N)) {E : Type*} [Norme
 variable [Countable Γ] [MeasurableSingletonClass Γ]
 
 lemma ConvTo.clm (hν : ∀ N, IsProbabilityMeasure (ν N)) {E E' : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] [CompleteSpace E] [NormedAddCommGroup E'] [NormedSpace ℝ E'] {w : Γ → E}
-    {F : E} (hw : ∃ C, ∀ g, ‖w g‖ ≤ C) (h : ConvTo ν w F) (T : E →L[ℝ] E') :
-    ConvTo ν (fun g => T (w g)) (T F) := by
+    [NormedSpace ℝ E] [CompleteSpace E] [NormedAddCommGroup E'] [NormedSpace ℝ E']
+    [CompleteSpace E'] {w : Γ → E} {F : E} (hw : ∃ C, ∀ g, ‖w g‖ ≤ C) (h : ConvTo ν w F)
+    (T : E →L[ℝ] E') : ConvTo ν (fun g => T (w g)) (T F) := by
   intro ε hε
   obtain ⟨C, hC⟩ := hw
   have hT : 0 < ‖T‖ + 1 := by positivity

@@ -16,6 +16,8 @@ set_option linter.unusedSectionVars false
 open MeasureTheory Filter Topology
 open scoped InnerProductSpace BoundedContinuousFunction
 
+noncomputable section
+
 namespace GroupApproximation.MultipleAverages
 
 universe u

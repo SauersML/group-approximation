@@ -16,6 +16,8 @@ set_option linter.unusedSectionVars false
 open MeasureTheory Filter Topology
 open scoped InnerProductSpace ENNReal
 
+noncomputable section
+
 namespace GroupApproximation.MultipleAverages
 
 universe u
@@ -241,7 +243,7 @@ lemma tendsto_walk_zero (hκ : Subgroup.closure {g | κ {g} ≠ 0} = ⊤) {H : T
       refine integral_congr_ae (ae_of_all _ fun a => ?_)
       change π a (T v) = ∫ b, π (a * b) v ∂κ
       rw [hT, ← (π a).integral_comp_comm (hi κ v)]
-      simp only [map_mul, ContinuousLinearMap.mul_apply]
+      simp only [map_mul, clm_mul_apply]
   have hwalk : ∀ N, birkhoffAverage ℝ T _root_.id (N + 1) ζ = ∫ g, π g ζ ∂walk κ N := by
     intro N
     rw [integral_walk κ (hb ζ)]
@@ -285,12 +287,12 @@ lemma tendsto_walk_zero (hκ : Subgroup.closure {g | κ {g} ≠ 0} = ⊤) {H : T
         mul_mem' := by
           intro a b (ha : π a y = y) (hb' : π b y = y)
           change π (a * b) y = y
-          rw [map_mul, ContinuousLinearMap.mul_apply, hb', ha]
+          rw [map_mul, clm_mul_apply, hb', ha]
         inv_mem' := by
           intro a (ha : π a y = y)
           change π a⁻¹ y = y
           have h3 : π a⁻¹ (π a y) = y := by
-            rw [← ContinuousLinearMap.mul_apply, ← map_mul, inv_mul_cancel, map_one]
+            rw [← clm_mul_apply, ← map_mul, inv_mul_cancel, map_one]
             rfl
           rwa [ha] at h3 }
     have h4 : (⊤ : Subgroup Γ) ≤ St := by
