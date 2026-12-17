@@ -57,12 +57,14 @@ theorem exists_ball_map {g : V → V} (hc : ContinuousOn g (sphere 0 1))
         rw [k0, hv]
         exact k
       exact k1
-    · have k1 : ContinuousOn (fun v : V => ‖v‖⁻¹ • v) {v : V | v ≠ 0} :=
-        (continuous_norm.continuousOn.inv₀ fun v hv => norm_ne_zero_iff.2 hv).smul continuousOn_id
+    · have c0 : ContinuousOn (fun v : V => ‖v‖) {v : V | v ≠ 0} := continuous_norm.continuousOn
+      have c1 : ContinuousOn (fun v : V => ‖v‖⁻¹) {v : V | v ≠ 0} :=
+        c0.inv₀ fun _ hv => norm_ne_zero_iff.2 hv
+      have k1 : ContinuousOn (fun v : V => ‖v‖⁻¹ • v) {v : V | v ≠ 0} := c1.smul continuousOn_id
       have k2 : ContinuousOn (fun v : V => g (‖v‖⁻¹ • v)) {v : V | v ≠ 0} :=
-        hc.comp k1 fun v hv => mem_sphere_zero_iff_norm.2 (norm_inv_smul_self hv)
+        hc.comp k1 fun _ hv => mem_sphere_zero_iff_norm.2 (norm_inv_smul_self hv)
       have k3 : ContinuousOn (fun v : V => ‖v‖ • g (‖v‖⁻¹ • v)) {v : V | v ≠ 0} :=
-        continuous_norm.continuousOn.smul k2
+        c0.smul k2
       exact k3.continuousAt (isOpen_ne.mem_nhds hv)
   exact ⟨fun x => ⟨‖(x : V)‖ • g (‖(x : V)‖⁻¹ • (x : V)),
       mem_closedBall_zero_iff.2 ((n x).le.trans (mem_closedBall_zero_iff.1 x.2))⟩,
@@ -87,9 +89,9 @@ theorem exists_split {L : Type*} [TopologicalSpace L] {L₁ L₂ : Set L}
     (h₁ : ∀ x : L₁, (x : L) ∈ L₂ ↔ ‖(f₁ x : V)‖ = 1)
     (h₂ : ∀ x : L₂, (x : L) ∈ L₁ ↔ ‖(f₂ x : V)‖ = 1) :
     ∃ φ₁ φ₂ : closedBall (0 : V) 1 → L, IsSplit φ₁ φ₂ L₁ L₂ := by
-  have bl : ∀ v : V, ‖v‖ = 1 → v ∈ closedBall (0 : V) 1 := fun v h =>
+  have bl : ∀ v : V, ‖v‖ = 1 → v ∈ closedBall (0 : V) 1 := fun _ h =>
     mem_closedBall_zero_iff.2 h.le
-  have cr : ∀ (v : V) (h : ‖v‖ = 1), ((f₁.symm ⟨v, bl v h⟩ : L₁) : L) ∈ L₂ := fun v h =>
+  have cr : ∀ (v : V) (h : ‖v‖ = 1), ((f₁.symm ⟨v, bl v h⟩ : L₁) : L) ∈ L₂ := fun _ h =>
     (h₁ _).2 (by
       rw [f₁.apply_symm_apply]
       exact h)
@@ -97,7 +99,7 @@ theorem exists_split {L : Type*} [TopologicalSpace L] {L₁ L₂ : Set L}
   obtain ⟨g, hg⟩ : ∃ g : V → V, ∀ v (h : ‖v‖ = 1),
       g v = (f₂ ⟨f₁.symm ⟨v, bl v h⟩, cr v h⟩ : V) :=
     ⟨fun v => if h : ‖v‖ = 1 then (f₂ ⟨f₁.symm ⟨v, bl v h⟩, cr v h⟩ : V) else 0,
-      fun v h => dif_pos h⟩
+      fun _ h => dif_pos h⟩
   have g1 : ∀ v, ‖v‖ = 1 → ‖g v‖ = 1 := fun v h => by
     rw [hg v h]
     exact (h₂ _).1 (f₁.symm ⟨v, bl v h⟩).2
@@ -114,7 +116,8 @@ theorem exists_split {L : Type*} [TopologicalSpace L] {L₁ L₂ : Set L}
     exact continuousOn_iff_continuous_restrict.2 (c3.congr fun v => (hg v (s v)).symm)
   have g3 : ∀ v w, ‖v‖ = 1 → ‖w‖ = 1 → g v = g w → v = w := fun v w hv hw h => by
     rw [hg v hv, hg w hw] at h
-    have k1 := congrArg (Subtype.val : L₂ → L) (f₂.injective (Subtype.ext h))
+    have k0 := congrArg (Subtype.val : L₂ → L) (f₂.injective (Subtype.ext h))
+    have k1 : ((f₁.symm ⟨v, bl v hv⟩ : L₁) : L) = (f₁.symm ⟨w, bl w hw⟩ : L₁) := k0
     have k2 := f₁.symm.injective (Subtype.ext k1)
     exact congrArg (Subtype.val : closedBall (0 : V) 1 → V) k2
   have g4 : ∀ u, ‖u‖ = 1 → ∃ v, ‖v‖ = 1 ∧ g v = u := fun u hu => by
@@ -122,16 +125,16 @@ theorem exists_split {L : Type*} [TopologicalSpace L] {L₁ L₂ : Set L}
       rw [f₂.apply_symm_apply]
       exact hu)
     have o2 : ‖(f₁ ⟨f₂.symm ⟨u, bl u hu⟩, o1⟩ : V)‖ = 1 := (h₁ _).1 (f₂.symm ⟨u, bl u hu⟩).2
-    have o3 : (⟨f₁.symm ⟨(f₁ ⟨f₂.symm ⟨u, bl u hu⟩, o1⟩ : V), bl _ o2⟩, cr _ o2⟩ : L₂) =
-        f₂.symm ⟨u, bl u hu⟩ :=
-      Subtype.ext (congrArg (Subtype.val : L₁ → L)
-        (f₁.symm_apply_apply ⟨f₂.symm ⟨u, bl u hu⟩, o1⟩))
+    have o3 := congrArg (Subtype.val : L₁ → L)
+      (f₁.symm_apply_apply ⟨f₂.symm ⟨u, bl u hu⟩, o1⟩)
+    have o4 : (⟨f₁.symm ⟨(f₁ ⟨f₂.symm ⟨u, bl u hu⟩, o1⟩ : V), bl _ o2⟩, cr _ o2⟩ : L₂) =
+        f₂.symm ⟨u, bl u hu⟩ := Subtype.ext o3
     exact ⟨(f₁ ⟨f₂.symm ⟨u, bl u hu⟩, o1⟩ : V), o2,
-      (hg _ o2).trans ((congrArg (fun t : L₂ => (f₂ t : V)) o3).trans
-        (congrArg (Subtype.val : closedBall (0 : V) 1 → V) (f₂.apply_symm_apply _)))⟩
+      (hg _ o2).trans ((congrArg (fun t : L₂ => (f₂ t : V)) o4).trans
+        (congrArg (Subtype.val : closedBall (0 : V) 1 → V) (f₂.apply_symm_apply ⟨u, bl u hu⟩)))⟩
   -- its extension to the ball
   obtain ⟨G, G1, G2, G3⟩ := exists_ball_map g2 g1
-  have can : ∀ (c : ℝ) (a b : V), c ≠ 0 → c • a = c • b → a = b := fun c a b hc h => by
+  have can : ∀ (c : ℝ) (a b : V), c ≠ 0 → c • a = c • b → a = b := fun _ a _ hc h => by
     rw [← inv_smul_smul₀ hc a, h, inv_smul_smul₀ hc]
   have G4 : Function.Injective G := fun x y h => by
     have e : (G x : V) = G y := congrArg (Subtype.val : closedBall (0 : V) 1 → V) h
@@ -168,8 +171,8 @@ theorem exists_split {L : Type*} [TopologicalSpace L] {L₁ L₂ : Set L}
   exact ⟨fun y => (f₁.symm y : L), fun y => (f₂.symm (G y) : L),
     { cont₁ := continuous_subtype_val.comp f₁.symm.continuous
       cont₂ := continuous_subtype_val.comp (f₂.symm.continuous.comp G1)
-      inj₁ := fun x y h => f₁.symm.injective (Subtype.ext h)
-      inj₂ := fun x y h => G4 (f₂.symm.injective (Subtype.ext h))
+      inj₁ := fun _ _ h => f₁.symm.injective (Subtype.ext h)
+      inj₂ := fun _ _ h => G4 (f₂.symm.injective (Subtype.ext h))
       range₁ := by
         refine Subset.antisymm ?_ fun ω h => ?_
         · rintro _ ⟨y, rfl⟩
@@ -230,8 +233,8 @@ theorem exists_drum_polar {L : Type*} (φ₁ φ₂ : closedBall (0 : V) 1 → L)
   exact ⟨r, fun q => if (q.2 : ℝ) ≤ 0 then φ₁ (y q) else φ₂ (y q), y,
     { r_eq := hr
       y_eq := hy
-      low := fun q h => if_pos h
-      up := fun q h => if_neg (not_le.2 h) }⟩
+      low := fun _ h => if_pos h
+      up := fun _ h => if_neg (not_le.2 h) }⟩
 
 section Polar
 
@@ -247,7 +250,8 @@ theorem IsPolar.mem (hp : IsPolar φ₁ φ₂ r δ y) (q : Drum V) : r q ∈ Icc
   rw [hp.r_eq]
   exact (drum_bounds q).2
 
-theorem IsPolar.smul (hp : IsPolar φ₁ φ₂ r δ y) (h : r q ≠ 0) : r q • (y q : V) = q.1 := by
+theorem IsPolar.smul (hp : IsPolar φ₁ φ₂ r δ y) (h : r q ≠ 0) :
+    r q • (y q : V) = (q.1 : V) := by
   rw [hp.y_eq, smul_inv_smul₀ h]
 
 theorem IsPolar.norm_eq (hp : IsPolar φ₁ φ₂ r δ y) (h : r q ≠ 0) :
@@ -284,9 +288,9 @@ theorem IsPolar.radial (hp : IsPolar φ₁ φ₂ r δ y) (h : ‖(q.1 : V)‖ = 
     linarith
 
 theorem IsPolar.unit (hp : IsPolar φ₁ φ₂ r δ y) (h : ‖(q.1 : V)‖ = 1) :
-    r q = 1 ∧ (y q : V) = q.1 ∧ ‖(y q : V)‖ = 1 := by
+    r q = 1 ∧ (y q : V) = (q.1 : V) ∧ ‖(y q : V)‖ = 1 := by
   have h1 : r q = 1 := hp.one_iff.2 (Or.inr h)
-  have h2 : (y q : V) = q.1 := by rw [hp.y_eq, h1, inv_one, one_smul]
+  have h2 : (y q : V) = (q.1 : V) := by rw [hp.y_eq, h1, inv_one, one_smul]
   exact ⟨h1, h2, by rw [h2, h]⟩
 
 theorem IsPolar.glue₁ (hp : IsPolar φ₁ φ₂ r δ y) (hs : IsSplit φ₁ φ₂ L₁ L₂)
@@ -302,7 +306,7 @@ theorem IsPolar.glue₂ (hp : IsPolar φ₁ φ₂ r δ y) (hs : IsSplit φ₁ φ
 theorem IsPolar.fst (hp : IsPolar φ₁ φ₂ r δ y) (e : r p = r q) (h0 : r p ≠ 0) (h : y p = y q) :
     p.1 = q.1 := by
   have k := hp.smul h0
-  rw [e, h, hp.smul fun k => h0 (e.trans k)] at k
+  rw [e, h, hp.smul (q := q) fun k => h0 (e.trans k)] at k
   exact Subtype.ext k.symm
 
 theorem IsPolar.snd (hp : IsPolar φ₁ φ₂ r δ y) (e : r p = r q) (h : p.1 = q.1) :
@@ -329,7 +333,8 @@ theorem IsPolar.mixed (hp : IsPolar φ₁ φ₂ r δ y) (hs : IsSplit φ₁ φ�
   have k4 := hs.end₂ _ k3
   have k5 : y p = y q := hs.inj₁ (k1.symm.trans (hδ.trans (k2.trans (hs.glue _ k4).symm)))
   have k6 := hp.fst e h0 k5
-  have k7 : ‖(q.1 : V)‖ = r q := by rw [hp.norm_eq fun k => h0 (e.trans k), k4, mul_one]
+  have k7 : ‖(q.1 : V)‖ = r q := by
+    rw [hp.norm_eq (q := q) fun k => h0 (e.trans k), k4, mul_one]
   rcases hp.radial k7 with k8 | k8
   · exact ⟨k6, by
       rw [k6]
@@ -361,24 +366,22 @@ theorem IsPolar.continuous_dir (hp : IsPolar φ₁ φ₂ r δ y) (hs : IsSplit �
   have c5 : Continuous fun q : ({q | r q ≠ 0} : Set (Drum V)) => y q :=
     continuous_induced_rng.2 c4
   have k := Continuous.if_le (hs.cont₁.comp c5) (hs.cont₂.comp c5) c2
-    (continuous_const (y := (0 : ℝ))) fun q hq => by
-      refine hs.glue _ ?_
+    (continuous_const (y := (0 : ℝ))) fun q (hq : ((q : Drum V).2 : ℝ) = 0) => by
+      refine hs.glue (y q) ?_
       have k1 := hp.r_eq q
       rw [hq, abs_zero, zero_mul, add_zero] at k1
       rw [hp.y_eq, norm_smul, norm_inv, Real.norm_of_nonneg (hp.mem q).1, ← k1]
       exact inv_mul_cancel₀ q.2
   refine k.congr fun q => ?_
   by_cases h : ((q : Drum V).2 : ℝ) ≤ 0
-  · rw [if_pos h]
-    exact (hp.low q h).symm
-  · rw [if_neg h]
-    exact (hp.up q (not_le.1 h)).symm
+  · exact (if_pos h).trans (hp.low q h).symm
+  · exact (if_neg h).trans (hp.up q (not_le.1 h)).symm
 
 /-- Each radius and each direction occurs. -/
 theorem IsPolar.exists_point (hp : IsPolar φ₁ φ₂ r δ y) (hs : IsSplit φ₁ φ₂ L₁ L₂)
     (cover : ∀ ω, ω ∈ L₁ ∨ ω ∈ L₂) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) (ω : L) :
     ∃ q, r q = t ∧ (t = 0 ∨ δ q = ω) := by
-  have key : ∀ y₀ : closedBall (0 : V) 1, ∃ s, 0 ≤ s ∧ s ≤ 1 ∧
+  have key : ∀ y₀ : closedBall (0 : V) 1, ∃ s : ℝ, 0 ≤ s ∧ s ≤ 1 ∧
       ‖t • (y₀ : V)‖ + s * (1 - ‖t • (y₀ : V)‖) = t ∧ ‖t • (y₀ : V)‖ ≤ 1 := fun y₀ => by
     have n : ‖t • (y₀ : V)‖ ≤ t := by
       rw [norm_smul, Real.norm_of_nonneg ht.1]
@@ -393,7 +396,7 @@ theorem IsPolar.exists_point (hp : IsPolar φ₁ φ₂ r δ y) (hs : IsSplit φ�
           rw [div_mul_cancel₀ _ h'.ne']
           ring, h.le⟩
   have yq : ∀ (q : Drum V) (y₀ : closedBall (0 : V) 1), (q.1 : V) = t • (y₀ : V) → r q = t →
-      t ≠ 0 → y q = y₀ := fun q y₀ h1 h2 h3 =>
+      t ≠ 0 → y q = y₀ := fun _ _ h1 h2 h3 =>
     Subtype.ext (by rw [hp.y_eq, h1, h2, inv_smul_smul₀ h3])
   rcases cover ω with hω | hω
   · rw [← hs.range₁] at hω
@@ -427,7 +430,8 @@ theorem IsPolar.exists_point (hp : IsPolar φ₁ φ₂ r δ y) (hs : IsSplit φ�
       · have k1 : t * ‖(y₀ : V)‖ = t * 1 := by
           rw [← h, zero_mul, add_zero, norm_smul, Real.norm_of_nonneg ht.1] at s2
           rw [s2, mul_one]
-        rw [hp.glue₂ hs (by rw [k, mul_left_cancel₀ t0 k1]), k]
+        have k2 : ‖(y q : V)‖ = 1 := by rw [k, mul_left_cancel₀ t0 k1]
+        rw [hp.glue₂ hs k2, k]
         exact hy₀
       · rw [hp.up q (by rw [q2]; exact h), k]
         exact hy₀
@@ -458,13 +462,15 @@ theorem exists_lens {L X : Type*} [TopologicalSpace L] [MetricSpace X] {L₁ L�
     rw [h]
     exact dist_le_zero.1 k
   have one : (1 : ℝ) ∈ Icc (0 : ℝ) 1 := ⟨zero_le_one, le_rfl⟩
-  refine ⟨fun q => P (r q) (δ q), ?_, fun x => ⟨?_, ?_⟩, fun p q => ⟨?_, ?_⟩, fun p => ⟨?_, ?_⟩,
+  refine ⟨fun q => P (r q) (δ q), ?_, fun _ => ⟨?_, ?_⟩, fun p q => ⟨?_, ?_⟩, fun p => ⟨?_, ?_⟩,
     fun p => ⟨?_, ?_⟩⟩
   -- the map is continuous
   · refine continuous_iff_continuousAt.2 fun q => ?_
     rcases eq_or_ne (r q) 0 with h1 | h1
     · have k0 : Continuous fun p => C * r p := continuous_const.mul hp.continuous_r
-      have k1 : Tendsto (fun p => C * r p) (𝓝 q) (𝓝 0) := k0.tendsto' q 0 (by rw [h1, mul_zero])
+      have k1 : Tendsto (fun p => C * r p) (𝓝 q) (𝓝 0) := k0.tendsto' q 0 (by
+        change C * r q = 0
+        rw [h1, mul_zero])
       have k2 : Tendsto (fun p => P (r p) (δ p)) (𝓝 q) (𝓝 z) :=
         tendsto_iff_dist_tendsto_zero.2
           (squeeze_zero (fun _ => dist_nonneg) (fun p => h0 _ _ (hp.mem p)) k1)
@@ -499,9 +505,9 @@ theorem exists_lens {L X : Type*} [TopologicalSpace L] [MetricSpace X] {L₁ L�
         le_antisymm ((hp.le q).trans_eq (er.symm.trans h3)) (norm_nonneg _)
       refine ⟨Subtype.ext ((norm_eq_zero.1 n1).trans (norm_eq_zero.1 n2).symm), Or.inl ?_⟩
       rcases hp.radial (n1.trans h3.symm) with k1 | k1
-      · linarith
+      · exact absurd (n1.symm.trans k1) zero_ne_one
       · rcases hp.radial (n2.trans (er.symm.trans h3).symm) with k2 | k2
-        · linarith
+        · exact absurd (n2.symm.trans k2) zero_ne_one
         · exact Subtype.ext (k1.trans k2.symm)
     · have h4 := h2.resolve_left h3
       rcases le_or_gt (p.2 : ℝ) 0 with s | s <;> rcases le_or_gt (q.2 : ℝ) 0 with s' | s'
@@ -511,7 +517,7 @@ theorem exists_lens {L X : Type*} [TopologicalSpace L] [MetricSpace X] {L₁ L�
         rcases hp.snd er e1 with h5 | h5
         · exact Or.inr h5
         · rw [abs_of_nonpos s, abs_of_nonpos s'] at h5
-          exact Or.inl (Subtype.ext (neg_injective h5))
+          exact Or.inl (Subtype.ext (neg_inj.1 h5))
       · exact (hp.mixed hs er h3 h4 s s').imp_right Or.inr
       · obtain ⟨k1, k2⟩ := hp.mixed hs er.symm (fun k => h3 (er.trans k)) h4.symm s' s
         refine ⟨k1.symm, Or.inr ?_⟩
@@ -660,7 +666,7 @@ theorem exists_lens_radius {X : Type*} [TopologicalSpace X] {g h : ℝ → X →
     · rw [k1]
       exact ⟨A3 x, A4 x⟩
     · exact ⟨(gp x a (A x) a0 k1 (A2 x) (A3 x)).le, (hp x a (A x) a0 k1 (A2 x) (A4 x)).le⟩
-  refine ⟨A, ?_, fun x => ⟨pos x, A2 x⟩, lens, fun x a a0 a1 => ?_, fun x a a0 a1 => ?_⟩
+  refine ⟨A, ?_, fun x => ⟨pos x, A2 x⟩, lens, fun x _ a0 a1 => ?_, fun x _ a0 a1 => ?_⟩
   · refine continuous_iff_continuousAt.2 fun x => tendsto_order.2 ⟨fun t ht => ?_, fun t ht => ?_⟩
     · obtain ⟨b, b1, b2⟩ := exists_between (max_lt ht (pos x))
       have b0 : 0 < b := (le_max_right _ _).trans_lt b1
@@ -686,8 +692,9 @@ theorem exists_lens_radius {X : Type*} [TopologicalSpace X] {g h : ℝ → X →
           linarith [((lens w t t0 h1).2 (not_lt.1 hn)).2]
   · exact lens_face (g := fun a => g a x) (h := fun a => h a x) (gc x) (A2 x) (gp x) (hp x) (A3 x)
       (A5 x) (opp x) a0 a1
-  · have k := lens_face (g := fun a => h a x) (h := fun a => g a x) (hc x) (A2 x) (hp x) (gp x)
-      (A4 x) (fun a a1 a2 a3 => A5 x a a1 a3 a2) (by linarith [opp x]) a0 a1
+  · have o : g A₁ x = -h A₁ x := by rw [opp x, neg_neg]
+    have k := lens_face (g := fun a => h a x) (h := fun a => g a x) (hc x) (A2 x) (hp x) (gp x)
+      (A4 x) (fun a a1 a2 a3 => A5 x a a1 a3 a2) o a0 a1
     refine k.trans (and_congr_right fun _ => ?_)
     change h A₁ x ≤ 0 ↔ 0 ≤ g A₁ x
     rw [opp x]
@@ -713,6 +720,7 @@ theorem pos_of_second {f f' f'' : ℝ → ℝ} {A C a b : ℝ} (h1 : ∀ x, HasD
       (fun x _ => (d1 x).continuousAt.continuousWithinAt)
       (fun x _ => (d1 x).hasDerivWithinAt) (fun x _ => (d2 x).hasDerivWithinAt) fun x hx => ?_
     rw [interior_Icc] at hx
+    change f'' x - C * 2 ≤ 0
     linarith [h3 x hx.1 hx.2]
   have b0 : 0 < b := a0.trans ab
   obtain ⟨t, ht⟩ : ∃ t, t = a / b := ⟨_, rfl⟩
@@ -726,10 +734,8 @@ theorem pos_of_second {f f' f'' : ℝ → ℝ} {A C a b : ℝ} (h1 : ∀ x, HasD
   have m0 : (0 : ℝ) ∈ Icc 0 A := ⟨le_rfl, b0.le.trans bA⟩
   have mb : b ∈ Icc 0 A := ⟨b0.le, bA⟩
   have t1' : 0 ≤ 1 - t := (sub_pos.2 t1).le
-  have k : (1 - t) * (f 0 - C * 0 ^ 2) + t * (f b - C * b ^ 2) ≤
-      f ((1 - t) * 0 + t * b) - C * ((1 - t) * 0 + t * b) ^ 2 :=
-    cv.2 m0 mb t1' t0.le (sub_add_cancel 1 t)
-  rw [mul_zero, zero_add, l1] at k
+  have k := cv.2 m0 mb t1' t0.le (sub_add_cancel 1 t)
+  simp only [smul_eq_mul, mul_zero, zero_add, l1] at k
   have p1 := mul_nonneg t0.le hb
   have p2 : C * b ^ 2 ≤ C * A ^ 2 :=
     mul_le_mul_of_nonneg_left (pow_le_pow_left₀ b0.le bA 2) C0
@@ -891,7 +897,7 @@ theorem IsTrig.lens_low (T : IsTrig e S K) (N : IsLensData d b k k' a₁ ε) (hc
     have s4 : 0 ≤ (d - b) * b := mul_nonneg (by linarith) b0.le
     linarith [N.h4]
   refine pos_of_second (f := fun a => lensFun e S K d (d - b) k a c)
-    (T.lens_deriv d (d - b) k c) (T.lens_deriv_two d (d - b) k c) (fun x x0 x1 => ?_)
+    (T.lens_deriv d (d - b) k c) (T.lens_deriv_two d (d - b) k c) (fun _ x0 x1 => ?_)
     (by norm_num : (0 : ℝ) ≤ 7) h0 a0 aa a1 h
   obtain ⟨y1, y2, -, -⟩ := N.height x0.le x1.le
   exact (le_abs_self _).trans (T.lens_bound d0.le (by linarith) x0.le (by linarith) (by linarith)
@@ -922,7 +928,7 @@ theorem IsTrig.lens_upp (T : IsTrig e S K) (N : IsLensData d b k k' a₁ ε) (hc
   have e2 : ∀ x, HasDerivAt (fun a => -(-(-k' * S (d + b + -k' * a)) + K d * S a - S d * K a * c))
       (-(-((-k') ^ 2 * K (d + b + -k' * x)) + K d * K x + e * (S d * S x * c))) x := fun x =>
     (T.lens_deriv_two d (d + b) (-k') c x).neg
-  refine pos_of_second (f := fun a => -lensFun e S K d (d + b) (-k') a c) e1 e2 (fun x x0 x1 => ?_)
+  refine pos_of_second (f := fun a => -lensFun e S K d (d + b) (-k') a c) e1 e2 (fun _ x0 x1 => ?_)
     (by norm_num : (0 : ℝ) ≤ 7) h0 a0 aa a1 h
   obtain ⟨-, -, y1, y2⟩ := N.height x0.le x1.le
   exact (neg_le_abs _).trans (T.lens_bound d0.le (by linarith) x0.le (by linarith) (by linarith)
@@ -985,10 +991,10 @@ theorem IsTrig.lens_cross (T : IsTrig e S K) (N : IsLensData d b k k' a₁ ε) :
   have m8 : 0 < ε * (S d * S a₁) := mul_pos ε0 s0
   have m9 : 0 ≤ K d * S (w / 2) ^ 2 := mul_nonneg (by linarith) (sq_nonneg _)
   have x1 : x < ε * (S d * S a₁) := by linarith
-  have hf : ∀ c, lensFun e S K d (d - b) k a₁ c = x - S d * S a₁ * c := fun c => by
+  have hf : ∀ c, lensFun e S K d (d - b) k a₁ c = x - S d * S a₁ * c := fun _ => by
+    unfold lensFun
     rw [hx]
-    rfl
-  refine ⟨x / (S d * S a₁), div_pos x0 s0, (div_lt_iff₀ s0).2 x1, fun c => ?_, fun c => ?_⟩
+  refine ⟨x / (S d * S a₁), div_pos x0 s0, (div_lt_iff₀ s0).2 x1, fun _ => ?_, fun _ => ?_⟩
   · rw [hf, div_le_iff₀' s0]
     exact sub_nonpos
   · rw [hf, le_div_iff₀' s0]
@@ -1014,12 +1020,12 @@ theorem IsConeAt.exists_points (hc : IsConeAt D z R dir) : ∃ pt : ℝ → L �
       exact ⟨u, fun _ _ => u1, fun _ _ => u2⟩
     · refine ⟨z, fun t0 t1 => ?_, fun t0 t1 => absurd ⟨t0, t1⟩ h⟩
       rcases t0.eq_or_lt with t2 | t2
-      · rw [dist_self, ← t2]
+      · exact (dist_self z).trans t2
       · exact absurd ⟨t2, t1⟩ h
   choose pt h1 h2 using ex
   exact ⟨pt, h1, h2⟩
 
-theorem IsConeAt.dist_points (hc : IsConeAt D z R dir) (M : IsModel e S K D Y)
+theorem IsConeAt.dist_points (hc : IsConeAt D z R dir) (M : HasLaw e S K D Y)
     (h1 : ∀ t ξ, 0 ≤ t → t < R → dist z (pt t ξ) = t)
     (h2 : ∀ t ξ, 0 < t → t < R → dir (pt t ξ) = ξ) {s t : ℝ} {ξ η : L} (s0 : 0 ≤ s) (sR : s < R)
     (t0 : 0 ≤ t) (tR : t < R) (hθ : dist ξ η ≤ Real.pi) :
@@ -1045,7 +1051,7 @@ theorem IsConeAt.dist_points (hc : IsConeAt D z R dir) (M : IsModel e S K D Y)
       exact M.le_angle s0 t0 Ss (fun he => ⟨sR.le.trans (R1 he), tR.le.trans (R1 he)⟩)
         dist_nonneg hθ
 
-theorem IsConeAt.point_eq (hc : IsConeAt D z R dir) (M : IsModel e S K D Y)
+theorem IsConeAt.point_eq (hc : IsConeAt D z R dir) (M : HasLaw e S K D Y)
     (h1 : ∀ t ξ, 0 ≤ t → t < R → dist z (pt t ξ) = t)
     (h2 : ∀ t ξ, 0 < t → t < R → dir (pt t ξ) = ξ) (x0 : 0 < dist z x) (xR : dist z x < R) :
     pt (dist z x) (dir x) = x := by
@@ -1059,7 +1065,7 @@ theorem IsConeAt.point_eq (hc : IsConeAt D z R dir) (M : IsModel e S K D Y)
   exact dist_eq_zero.1 k
 
 /-- The law of cosines, for the distance from `o` of a point at distance `a` from the apex. -/
-theorem IsConeAt.law_iff (hc : IsConeAt D z R dir) (M : IsModel e S K D Y) {d a u : ℝ}
+theorem IsConeAt.law_iff (hc : IsConeAt D z R dir) (M : HasLaw e S K D Y) {d a u : ℝ}
     (hd : dist z o = d) (ha : dist z x = a) (dR : d < R) (aR : a < R) (u0 : 0 ≤ u) (u1 : u ≤ 1) :
     (u ≤ dist o x ↔
       0 ≤ e * K u - e * (K d * K a) - S d * S a * Real.cos (dist (dir o) (dir x))) ∧
@@ -1090,7 +1096,7 @@ theorem IsConeAt.law_iff (hc : IsConeAt D z R dir) (M : IsModel e S K D Y) {d a 
   refine ⟨i1, i2, fun h => ?_, fun h => ?_⟩
   · rw [h] at l
     linarith
-  · exact le_antisymm (i2.2 (by rw [h, neg_zero])) (i1.2 h.ge)
+  · exact le_antisymm (i2.2 (by linarith)) (i1.2 h.ge)
 
 end Cone
 
@@ -1098,7 +1104,7 @@ end Cone
 
 /-- The lens at the apex of a cone, for given numbers. -/
 theorem lens_of_cone {E L : Type} [MetricSpace E] [MetricSpace L] {D : ℝ → ℝ → ℝ → ℝ} {e : ℝ}
-    {S K : ℝ → ℝ} (M : IsModel e S K D E) (hL : IsSpherical L) {z o' : E} {R : ℝ} {dir : E → L}
+    {S K : ℝ → ℝ} (M : HasLaw e S K D E) (hL : IsSpherical L) {z o' : E} {R : ℝ} {dir : E → L}
     (hc : IsConeAt D z R dir) {n : ℕ} {d b k k' a₁ ε : ℝ} (N : IsLensData d b k k' a₁ ε)
     (hd : dist z o' = d) (dR : d < R)
     (disc : ∀ θ, 0 < θ → θ < Real.pi / 2 → Real.cos θ < ε →
@@ -1110,21 +1116,16 @@ theorem lens_of_cone {E L : Type} [MetricSpace E] [MetricSpace L] {D : ℝ → �
           dist (x : L) (dir o') = θ ↔ ‖(f x : EuclideanSpace ℝ (Fin n))‖ = 1) :
     LensIsDisc n z o' k k' b := by
   have T := M.trig
-  have d0 := N.d0
-  have d1 := N.d1
   have b0 := N.b0
-  have hb := N.hb
-  have a0 := N.a0
-  obtain ⟨k'0, kk, kk', ε0, A1, B1⟩ := N.small
-  have k0 := N.k0
-  have aR : a₁ < R := by linarith
+  obtain ⟨k'0, kk, kk', -, A1, B1⟩ := N.small
+  have aR : a₁ < R := by linarith [N.d0]
   have hd' : dist o' z = d := (dist_comm _ _).trans hd
   obtain ⟨pt, h1, h2⟩ := hc.exists_points
   -- the cosine of the angle at the apex
   obtain ⟨C, hC⟩ : ∃ C : L → ℝ, ∀ ω, C ω = Real.cos (dist (dir o') ω) := ⟨_, fun _ => rfl⟩
   have Cc : Continuous C :=
     (Real.continuous_cos.comp (continuous_const.dist continuous_id)).congr fun ω => (hC ω).symm
-  have C1 : ∀ ω, |C ω| ≤ 1 := fun ω => by
+  have C1 : ∀ ω, |C ω| ≤ 1 := fun _ => by
     rw [hC]
     exact Real.abs_cos_le_one _
   -- the conditions for the lens at a point
@@ -1145,9 +1146,9 @@ theorem lens_of_cone {E L : Type} [MetricSpace E] [MetricSpace L] {D : ℝ → �
     rw [← ha] at x1 ⊢
     obtain ⟨y1, y2, y3, y4⟩ := N.height x0 x1
     obtain ⟨i1, -, i3⟩ := hc.law_iff M (o := o') (x := x) (u := d - b + k * a) hd ha.symm dR
-      (x1.trans_lt aR) (by linarith) (by linarith)
+      (x1.trans_lt aR) (by linarith [N.hb]) (by linarith [N.hb, N.d1])
     obtain ⟨-, j2, j3⟩ := hc.law_iff M (o := o') (x := x) (u := d + b + -k' * a) hd ha.symm dR
-      (x1.trans_lt aR) (by linarith) (by linarith)
+      (x1.trans_lt aR) (by linarith [N.hb]) (by linarith [N.hb, N.d1])
     rw [hω, ← hC] at i1 i3 j2 j3
     exact ⟨⟨fun h => i1.1 (by linarith), fun h => by linarith [i1.2 h]⟩,
       ⟨fun h => j2.1 (by linarith), fun h => by linarith [j2.2 h]⟩,
@@ -1157,8 +1158,9 @@ theorem lens_of_cone {E L : Type} [MetricSpace E] [MetricSpace L] {D : ℝ → �
   -- the points close to the apex are in the lens
   have near : ∀ ω, 0 ≤ lensFun e S K d (d - b) k (b / 2) (C ω) ∧
       0 ≤ -lensFun e S K d (d + b) (-k') (b / 2) (C ω) := fun ω => by
-    have x1 := h1 (b / 2) ω (by linarith) (by linarith)
-    have x2 := h2 (b / 2) ω (by linarith) (by linarith)
+    have bR : b / 2 < R := by linarith
+    have x1 := h1 (b / 2) ω (by linarith) bR
+    have x2 := h2 (b / 2) ω (by linarith) bR
     obtain ⟨i1, i2, -, -⟩ := conv (pt (b / 2) ω) ω (by linarith) x2
     have t1 := dist_triangle z (pt (b / 2) ω) o'
     have t2 := dist_triangle o' z (pt (b / 2) ω)
@@ -1194,7 +1196,7 @@ theorem lens_of_cone {E L : Type} [MetricSpace E] [MetricSpace L] {D : ℝ → �
     rw [hθ]
     exact Real.arccos_lt_pi_div_two.2 c0
   have mθ : θ ∈ Icc 0 Real.pi := ⟨θ0.le, by linarith [Real.pi_pos]⟩
-  have mω : ∀ ω, dist ω (dir o') ∈ Icc 0 Real.pi := fun ω => ⟨dist_nonneg, hL.le_pi _ _⟩
+  have mω : ∀ ω, dist ω (dir o') ∈ Icc 0 Real.pi := fun _ => ⟨dist_nonneg, hL.le_pi _ _⟩
   have n1 : ∀ ω, lensFun e S K d (d - b) k a₁ (C ω) ≤ 0 ↔ dist ω (dir o') ≤ θ := fun ω => by
     rw [m1, hC, ← cθ, dist_comm (dir o') ω]
     exact Real.strictAntiOn_cos.le_iff_ge mθ (mω ω)
@@ -1208,9 +1210,9 @@ theorem lens_of_cone {E L : Type} [MetricSpace E] [MetricSpace L] {D : ℝ → �
     (fun x => ⟨fun h => (hf₁ x).1 (le_antisymm x.2 h), fun h => ((hf₁ x).2 h).ge⟩)
     (fun x => ⟨fun h => (hf₂ x).1 (le_antisymm h x.2), fun h => ((hf₂ x).2 h).le⟩)
   -- the points of the cone
-  have t0 : ∀ r ω, r ∈ Icc (0 : ℝ) 1 → 0 ≤ r * A ω := fun r ω hr =>
+  have t0 : ∀ r ω, r ∈ Icc (0 : ℝ) 1 → 0 ≤ r * A ω := fun _ ω hr =>
     mul_nonneg hr.1 (A0 ω).1.le
-  have t1 : ∀ r ω, r ∈ Icc (0 : ℝ) 1 → r * A ω ≤ A ω := fun r ω hr =>
+  have t1 : ∀ r ω, r ∈ Icc (0 : ℝ) 1 → r * A ω ≤ A ω := fun _ ω hr =>
     mul_le_of_le_one_left (A0 ω).1.le hr.2
   have tR : ∀ r ω, r ∈ Icc (0 : ℝ) 1 → r * A ω < R := fun r ω hr =>
     ((t1 r ω hr).trans (A0 ω).2).trans_lt aR
@@ -1227,6 +1229,7 @@ theorem lens_of_cone {E L : Type} [MetricSpace E] [MetricSpace L] {D : ℝ → �
           |p.1 * A p.2 - q.1 * A q.2| + 2 * (S (p.1 * A p.2) * dist p.2 q.2))
           (𝓝[Icc (0 : ℝ) 1 ×ˢ univ] p) (𝓝 0) :=
         (g0.tendsto' p 0 (by
+          change |p.1 * A p.2 - p.1 * A p.2| + 2 * (S (p.1 * A p.2) * dist p.2 p.2) = 0
           rw [sub_self, abs_zero, dist_self, mul_zero, mul_zero, add_zero])).mono_left
           nhdsWithin_le_nhds
       refine tendsto_iff_dist_tendsto_zero.2 (squeeze_zero'
@@ -1235,6 +1238,7 @@ theorem lens_of_cone {E L : Type} [MetricSpace E] [MetricSpace L] {D : ℝ → �
       exact (dist_comm _ _).trans_le (hc.dist_points M h1 h2 (t0 _ p.2 hp.1) (tR _ p.2 hp.1)
         (t0 _ q.2 hq.1) (tR _ q.2 hq.1) (hL.le_pi _ _)))
     (fun r ω hr => by
+      change dist (pt (r * A ω) ω) z ≤ a₁ * r
       rw [dist_comm, dP r ω hr, mul_comm a₁ r]
       exact mul_le_mul_of_nonneg_left (A0 ω).2 hr.1)
     (fun r s ω ξ hr hs' h => by
@@ -1259,7 +1263,7 @@ theorem lens_of_cone {E L : Type} [MetricSpace E] [MetricSpace L] {D : ℝ → �
     constructor
     · rintro ⟨l1, l2⟩
       have x1 : dist z x ≤ a₁ :=
-        le_of_mul_le_mul_left (a := k + k') (by linarith [N.ha]) (by linarith)
+        le_of_mul_le_mul_left (a := k + k') (by linarith [N.ha]) (by linarith [N.k0])
       obtain ⟨i1, i2, -, -⟩ := conv x _ x1 rfl
       exact (A2 (dir x) _ x0 x1).1 ⟨i1.1 l1, i2.1 l2⟩
     · intro l
@@ -1282,7 +1286,7 @@ theorem lens_of_cone {E L : Type} [MetricSpace E] [MetricSpace L] {D : ℝ → �
         constructor <;> linarith
       · have hx2 : dir x = ω := by
           rw [← hx]
-          exact h2 _ ω (by rwa [← hx1]) (tR r ω hr)
+          exact h2 _ ω (x0.trans_eq hx1) (tR r ω hr)
         refine (key x x0).2 ?_
         rw [hx1, hx2]
         exact t1 r ω hr
@@ -1309,11 +1313,11 @@ theorem lens_of_cone {E L : Type} [MetricSpace E] [MetricSpace L] {D : ℝ → �
       rcases h with h | h <;> linarith
     · exact x0
   have back : ∀ x, 0 < dist z x → dist z x = A (dir x) → pt (1 * A (dir x)) (dir x) = x := by
-    intro x x0 h
+    intro _ x0 h
     rw [one_mul, ← h]
     exact hc.point_eq M h1 h2 x0 ((h.trans_le (A0 _).2).trans_lt aR)
   have forth : ∀ x ω, pt (1 * A ω) ω = x → dist z x = A ω ∧ dir x = ω := by
-    intro x ω h
+    intro _ ω h
     have one : (1 : ℝ) ∈ Icc (0 : ℝ) 1 := ⟨zero_le_one, le_rfl⟩
     rw [← h]
     refine ⟨(dP 1 ω one).trans (one_mul _), h2 _ ω ?_ (tR 1 ω one)⟩
@@ -1352,21 +1356,23 @@ theorem lens_of_cone {E L : Type} [MetricSpace E] [MetricSpace L] {D : ℝ → �
 theorem exists_small_cos {Q : Set ℝ} (hQ : Q.Finite) :
     ∃ ε > 0, ε ≤ 1 ∧ ∀ θ, 0 < θ → θ < Real.pi / 2 → Real.cos θ < ε → θ ∉ Q := by
   have fin : (Real.cos '' (Q ∩ Ioo 0 (Real.pi / 2))).Finite := (hQ.inter_of_left _).image _
-  have pos : ∀ θ, 0 < θ → θ < Real.pi / 2 → 0 < Real.cos θ := fun θ h0 h1 =>
+  have pos : ∀ θ, 0 < θ → θ < Real.pi / 2 → 0 < Real.cos θ := fun _ h0 h1 =>
     Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_pos], h1⟩
-  have h0 : (0 : ℝ) ∈ (Real.cos '' (Q ∩ Ioo 0 (Real.pi / 2)))ᶜ := by
+  have h0 : (0 : ℝ) ∉ Real.cos '' (Q ∩ Ioo 0 (Real.pi / 2)) := by
     rintro ⟨θ, ⟨-, h1, h2⟩, h3⟩
     exact (pos θ h1 h2).ne' h3
-  obtain ⟨r, r0, hr⟩ := Metric.mem_nhds_iff.1 (fin.isClosed.isOpen_compl.mem_nhds h0)
+  obtain ⟨r, r0, hr⟩ := Metric.mem_nhds_iff.1 (fin.isClosed.isOpen_compl.mem_nhds (mem_compl h0))
   refine ⟨min r 1, lt_min r0 one_pos, min_le_right _ _, fun θ h1 h2 h3 h4 => ?_⟩
   have k1 : Real.cos θ ∈ ball (0 : ℝ) r := by
     rw [mem_ball_zero_iff, Real.norm_of_nonneg (pos θ h1 h2).le]
     exact h3.trans_le (min_le_left _ _)
-  exact hr k1 (mem_image_of_mem _ ⟨h4, h1, h2⟩)
+  have k2 : Real.cos θ ∉ Real.cos '' (Q ∩ Ioo 0 (Real.pi / 2)) := hr k1
+  exact k2 (mem_image_of_mem _ ⟨h4, h1, h2⟩)
 
-/-- For `k' = q * k` and `b = N * k ^ 2` the numbers are as in `IsLensData`, if `q` is large for `N` and `k` is small. -/
-theorem lens_numbers {d N q k ε : ℝ} (d0 : 0 < d) (d1 : d ≤ 1 / 2) (N0 : 0 < N) (ε0 : 0 < ε)
-    (ε1 : ε ≤ 1) (hq : 224 * N / d + 3 ≤ q) (k0 : 0 < k)
+/-- For `k' = q * k` and `b = N * k ^ 2` the numbers are as in `IsLensData`, if `q` is large for `N` and `k` is
+small. -/
+theorem lens_numbers {d N q k ε : ℝ} (d0 : 0 < d) (d1 : d ≤ 1 / 2) (N0 : 0 < N) (ε1 : ε ≤ 1)
+    (hq : 224 * N / d + 3 ≤ q) (k0 : 0 < k)
     (k1 : k ≤ min (ε / (8 * (1 + q))) (ε * d / (48 * N))) :
     ∃ a₁, IsLensData d (N * k ^ 2) k (q * k) a₁ ε := by
   have h0 : 0 < 224 * N / d := div_pos (by linarith) d0
@@ -1421,8 +1427,8 @@ theorem lensesAreDiscs (n : ℕ) (hB : BallsAreDiscs n) : LensesAreDiscs n := by
   refine ⟨224 * N / d + 3, by linarith, fun q hq => ?_⟩
   have q0 : 0 < 1 + q := by linarith
   refine ⟨min (ε / (8 * (1 + q))) (ε * d / (48 * N)), lt_min (div_pos ε0 (by linarith))
-    (div_pos (mul_pos ε0 d0) (by linarith)), fun k k0 k1 => ?_⟩
-  obtain ⟨a₁, hN⟩ := lens_numbers d0 d1 N0 ε0 ε1 hq k0 k1
+    (div_pos (mul_pos ε0 d0) (by linarith)), fun _ k0 k1 => ?_⟩
+  obtain ⟨a₁, hN⟩ := lens_numbers d0 d1 N0 ε1 hq k0 k1
   exact lens_of_cone M hL hc hN hd.symm dR fun θ t0 t1 t2 => disc θ t0 t1 (hε θ t0 t1 t2)
 
 end SmoothCAT

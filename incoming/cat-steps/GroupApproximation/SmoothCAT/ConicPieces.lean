@@ -8,7 +8,7 @@ The links of the closed manifold of `SmoothMain.lean` are spherical complexes, a
 linearly homeomorphic to `ℝ ^ 4`. This file states the parts that make the manifold and its universal cover conic.
 `ConicManifold.lean` puts them together.
 
-* `PLLinkOfVertex`, `SphereOfPLCone`: piecewise linear topology.
+* `PLLinkOfVertex`, `SphereOfPLCone`: piecewise linear topology, for the proof of `ConicLinks`.
 * `LinksSphericalNearby`: for a small side length all links, and all links of links, are CAT(1).
 * `ConicLinks`: such a spherical complex is conic.
 * `ConicBody`: if the links of the corners are conic, then `body K X` is conic.

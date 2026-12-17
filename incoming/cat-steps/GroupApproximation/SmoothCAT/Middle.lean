@@ -7,7 +7,6 @@ Let `φ1 = min φ (max φ' h1)` and `φ2 = min φ1 (max φ' h2)`, as in `Outer.l
 `{0 ≤ h1, h2 ≤ 0}`. Let it lie between the boundaries of `φ'` and `φ`. Then the boundaries of `φ2` and `φ1` are equal
 outside the lens. In the lens they are the two faces `{h2 = 0}` and `{h1 = 0}`. So a homeomorphism of the two
 faces that fixes the common points gives a homeomorphism of the two boundaries (`isGood_middle`).
-`isGood_of_lens` is the general form, for a lens of any size.
 -/
 
 open Set Metric Filter Topology
@@ -221,84 +220,6 @@ theorem isGood_middle (h : IsRadial o R c) (κ0 : 0 < κ) (Λ0 : 0 ≤ Λ) (ε0 
   obtain ⟨ψ, k1, k2⟩ := exists_homeo_glue hC hP hQ hA hB T
     (fun p hp => fix p (zero_core5 (hL p) ((f1 p).symm.trans hp.1) p.2.1 p.2.2.le))
     (fun q hq => fix' q (zero_core6 (hL q) ((f2 q).symm.trans hq.2) q.2.1.symm.le q.2.2))
-  refine ⟨ψ, fun x s hs => ?_⟩
-  rcases (hA x).1 x.2 with q | q
-  · have q1 : φ1 (x : Y) = 0 := q.1
-    have hx := b1.inside x q1.le
-    have hit : IsHit o c φ1 (x : Y) 0 := ⟨le_rfl, dist_nonneg, by rw [h.zero hx]; exact q1⟩
-    rw [k1 x q, b1.hit_unique h κ0 Λ0 hx hs hit, h.zero hx, dist_self, mul_zero, zero_add]
-    exact ε0
-  · rw [k2 x q]
-    exact err ⟨x, q⟩ s hs
-
-/-- THE MIDDLE STEP, if the lens is not between the boundaries of `φ'` and `φ`. The map `T` is a homeomorphism of
-the parts of the two boundaries that are in the lens. -/
-theorem isGood_of_lens (h : IsRadial o R c) (κ0 : 0 < κ) (Λ0 : 0 ≤ Λ) (ε0 : 0 ≤ ε) {h1 h2 φ1 φ2 : Y → ℝ}
-    (cont1 : Continuous h1) (cont2 : Continuous h2) (e1 : φ1 = cut φ' φ h1) (e2 : φ2 = cut φ' φ1 h2)
-    (b1 : IsBody o R c κ Λ φ1) (b2 : IsBody o R c κ Λ φ2)
-    (T : {x | (0 ≤ h1 x ∧ h2 x ≤ 0) ∧ φ2 x = 0} ≃ₜ {x | (0 ≤ h1 x ∧ h2 x ≤ 0) ∧ φ1 x = 0})
-    (fix : ∀ p : {x | (0 ≤ h1 x ∧ h2 x ≤ 0) ∧ φ2 x = 0}, φ1 (p : Y) = 0 → (T p : Y) = p)
-    (fix' : ∀ q : {x | (0 ≤ h1 x ∧ h2 x ≤ 0) ∧ φ1 x = 0}, φ2 (q : Y) = 0 → (T.symm q : Y) = q)
-    (err : ∀ (p : {x | (0 ≤ h1 x ∧ h2 x ≤ 0) ∧ φ2 x = 0}) (s : ℝ), IsHit o c φ1 (p : Y) s →
-      dist (T p : Y) (c s (p : Y)) ≤ δ * s + ε) : IsGood o c δ ε φ2 φ1 := by
-  have f1 : ∀ x, φ1 x = min (φ x) (max (φ' x) (h1 x)) := fun x => by
-    rw [e1]
-    rfl
-  have f2 : ∀ x, φ2 x = min (φ1 x) (max (φ' x) (h2 x)) := fun x => by
-    rw [e2]
-    rfl
-  have z1 : IsClosed {x | φ1 x = 0} := isClosed_eq b1.continuous continuous_const
-  have z2 : IsClosed {x | φ2 x = 0} := isClosed_eq b2.continuous continuous_const
-  have hL : IsClosed {x | 0 ≤ h1 x ∧ h2 x ≤ 0} :=
-    (isClosed_le continuous_const cont1).inter (isClosed_le cont2 continuous_const)
-  have hC : IsClosed {x | φ1 x = 0 ∧ φ2 x = 0} := z1.inter z2
-  have hP : IsClosed {x | (0 ≤ h1 x ∧ h2 x ≤ 0) ∧ φ2 x = 0} := hL.inter z2
-  have hQ : IsClosed {x | (0 ≤ h1 x ∧ h2 x ≤ 0) ∧ φ1 x = 0} := hL.inter z1
-  have g1 : ∀ x, φ2 x = 0 → φ1 x = 0 ∨ (0 ≤ h1 x ∧ h2 x ≤ 0) := fun x k => by
-    have k' := k
-    rw [f2] at k'
-    have k1 : 0 ≤ φ1 x := k'.symm.le.trans (min_le_left _ _)
-    rcases k1.eq_or_lt with q | q
-    · exact Or.inl q.symm
-    · have k2 : max (φ' x) (h2 x) = 0 := by
-        rcases min_choice (φ1 x) (max (φ' x) (h2 x)) with e | e
-        · exact absurd (e.symm.trans k') q.ne'
-        · exact e.symm.trans k'
-      have k3 : φ' x ≤ 0 := (le_max_left _ _).trans k2.le
-      rw [f1] at q
-      rcases lt_max_iff.1 (lt_min_iff.1 q).2 with r | r
-      · exact absurd r (not_lt.2 k3)
-      · exact Or.inr ⟨r.le, (le_max_right _ _).trans k2.le⟩
-  have g2 : ∀ x, φ1 x = 0 → φ2 x = 0 ∨ (0 ≤ h1 x ∧ h2 x ≤ 0) := fun x k => by
-    have back : 0 ≤ max (φ' x) (h2 x) → φ2 x = 0 := fun q => by
-      rw [f2, k]
-      exact min_eq_left q
-    rcases le_total (h2 x) 0 with q | q
-    · have k' := k
-      rw [f1] at k'
-      rcases le_max_iff.1 (k'.symm.le.trans (min_le_right _ _)) with r | r
-      · exact Or.inl (back (r.trans (le_max_left _ _)))
-      · exact Or.inr ⟨r, q⟩
-    · exact Or.inl (back (q.trans (le_max_right _ _)))
-  have hA : ∀ x, x ∈ Zeros φ2 ↔
-      x ∈ {x | φ1 x = 0 ∧ φ2 x = 0} ∨ x ∈ {x | (0 ≤ h1 x ∧ h2 x ≤ 0) ∧ φ2 x = 0} := fun x => by
-    constructor
-    · intro k
-      have k' : φ2 x = 0 := k
-      exact (g1 x k').elim (fun q => Or.inl ⟨q, k'⟩) fun q => Or.inr ⟨q, k'⟩
-    · rintro (⟨-, q⟩ | ⟨-, q⟩)
-      · exact q
-      · exact q
-  have hB : ∀ x, x ∈ Zeros φ1 ↔
-      x ∈ {x | φ1 x = 0 ∧ φ2 x = 0} ∨ x ∈ {x | (0 ≤ h1 x ∧ h2 x ≤ 0) ∧ φ1 x = 0} := fun x => by
-    constructor
-    · intro k
-      have k' : φ1 x = 0 := k
-      exact (g2 x k').elim (fun q => Or.inl ⟨k', q⟩) fun q => Or.inr ⟨q, k'⟩
-    · rintro (⟨q, -⟩ | ⟨-, q⟩)
-      · exact q
-      · exact q
-  obtain ⟨ψ, k1, k2⟩ := exists_homeo_glue hC hP hQ hA hB T (fun p hp => fix p hp.1) (fun q hq => fix' q hq.2)
   refine ⟨ψ, fun x s hs => ?_⟩
   rcases (hA x).1 x.2 with q | q
   · have q1 : φ1 (x : Y) = 0 := q.1

@@ -4,57 +4,29 @@ import GroupApproximation.SmoothCAT.Suspension
 /-!
 # A cone is a cone around each of its points
 
-`IsConeNear D y ε rad dir` says that near `y` the space has the coordinates of a cone over `L`: the distance `rad`
-from the apex and the direction `dir`. The apex need not exist.
-
-Let `L` be near the direction of `y` a cone over `L'`. Then `Y` is near `y` a cone over the suspension of `L'`
-(`IsModel.isConeAt`). The point `u` has the direction `(α, λ)`, where `α` is the angle at `y` in the triangle of the
-apex, `y` and `u`, and `λ` is the direction in `L'` of the direction of `u`.
+Let `Y` be near `y₀` a cone over `L`, and let `L` be near the direction of `y` a cone over `L'`. Then `Y` is near
+`y` a cone over the suspension of `L'` (`IsModel.isConeAt`). The point `u` has the direction `(α, λ)`, where `α` is
+the angle at `y` in the triangle `y₀, y, u`, and `λ` is the direction in `L'` of the direction of `u`.
 
 The proof is one computation for the hyperbolic and the spherical law. `IsModel` lists what is needed of the
-functions `cosh, sinh` and `cos, sin`. If `t` and `θ` are the coordinates of `u` seen from the apex, then the
+functions `cosh, sinh` and `cos, sin`. If `t` and `θ` are the coordinates of `u` seen from `y₀`, then the
 coordinates seen from `y` come from a linear map that is its own inverse (`IsModel.exists_angle`).
 
-`hasCone_of_isConeNear` is the theorem, by induction on the dimension: the suspension of a conic space is conic by
-the theorem in one dimension less. `hasCone_of_isConeAt` is the case of a cone with an apex; it gives `ConeOfPoint`.
+`coneOfPoint` proves `ConeOfPoint`, by induction on the dimension: the suspension of a conic space is conic by the
+theorem in one dimension less.
 -/
 
 open Set Metric Filter Topology Real
 
 namespace SmoothCAT
 
-/-- Near `y` the space has the coordinates `rad`, `dir` of a cone over `L`. The apex need not exist. -/
-structure IsConeNear {Y L : Type*} [MetricSpace Y] [MetricSpace L] (D : ℝ → ℝ → ℝ → ℝ) (y : Y) (ε : ℝ)
-    (rad : Y → ℝ) (dir : Y → L) : Prop where
-  pos : 0 < ε
-  rad_pos : ∀ u, dist y u < ε → 0 < rad u
-  rad_lt : ∀ u, dist y u < ε → D = sphLaw → rad u < π
-  dist_eq : ∀ u v, dist y u < ε → dist y v < ε → dist u v = D (rad u) (rad v) (dist (dir u) (dir v))
-  point : ∀ ξ t, 0 < t → (D = sphLaw → t < π) → D (rad y) t (dist (dir y) ξ) < ε →
-    ∃ u, dist y u < ε ∧ rad u = t ∧ dir u = ξ
-
 /-! ### The two laws of cosines -/
-
-private theorem abs_sub_le_hypLaw {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (θ : ℝ) : |b - a| ≤ hypLaw a b θ := by
-  refine le_of_cosh_le (abs_nonneg _) (hypLaw_nonneg ha hb θ) ?_
-  rw [cosh_abs, cosh_hypLaw ha hb, cosh_sub]
-  have p := mul_nonneg (mul_nonneg (sinh_nonneg_iff.2 ha) (sinh_nonneg_iff.2 hb))
-    (sub_nonneg.2 (cos_le_one θ))
-  unfold hypCos
-  linarith
-
-private theorem hypLaw_ne_sphLaw : hypLaw ≠ sphLaw := fun e => by
-  have k1 := abs_sub_le_hypLaw (le_refl (0 : ℝ)) (by norm_num : (0 : ℝ) ≤ 5) 0
-  rw [e] at k1
-  linarith [(sphLaw_mem 0 5 0).2, le_abs_self ((5 : ℝ) - 0), pi_le_four]
 
 /-- `D` is a law of cosines with the functions `c` and `s`, for sides in `I`. The curvature is `-ε`. -/
 structure IsModel (D : ℝ → ℝ → ℝ → ℝ) (ε : ℝ) (c s : ℝ → ℝ) (I : Set ℝ) : Prop where
   one : ε ^ 2 = 1
   unit : ∀ t, c t ^ 2 = 1 + ε * s t ^ 2
   zero : s 0 = 0
-  mem : ∀ t, 0 < t → (D = sphLaw → t < π) → t ∈ I
-  lt_pi : ∀ t ∈ I, 0 < s t → D = sphLaw → t < π
   nonneg : ∀ t ∈ I, 0 ≤ t ∧ 0 ≤ s t
   inj : InjOn c I
   small : ∀ t, 0 < t → t ≤ 1 → t ∈ I ∧ 0 < s t
@@ -70,8 +42,6 @@ theorem isModel_hypLaw : IsModel hypLaw 1 cosh sinh (Ici 0) where
     rw [cosh_sq]
     ring
   zero := sinh_zero
-  mem _ t0 _ := t0.le
-  lt_pi _ _ _ e := absurd e hypLaw_ne_sphLaw
   nonneg t ht := ⟨ht, sinh_nonneg_iff.2 ht⟩
   inj _ hx _ hy e := cosh_inj_of_nonneg hx hy e
   small t t0 _ := ⟨t0.le, sinh_pos_iff.2 t0⟩
@@ -82,7 +52,15 @@ theorem isModel_hypLaw : IsModel hypLaw 1 cosh sinh (Ici 0) where
     refine ⟨hypLaw_nonneg ha hb θ, ?_⟩
     rw [cosh_hypLaw ha hb, one_mul]
     rfl
-  near _ ha _ hb θ := abs_sub_le_hypLaw ha hb θ
+  near a ha b hb θ := by
+    replace ha : 0 ≤ a := ha
+    replace hb : 0 ≤ b := hb
+    refine le_of_cosh_le (abs_nonneg _) (hypLaw_nonneg ha hb θ) ?_
+    rw [cosh_abs, cosh_hypLaw ha hb, cosh_sub]
+    have p := mul_nonneg (mul_nonneg (sinh_nonneg_iff.2 ha) (sinh_nonneg_iff.2 hb))
+      (sub_nonneg.2 (cos_le_one θ))
+    unfold hypCos
+    linarith
   lower a ha b hb θ := by
     replace ha : 0 ≤ a := ha
     replace hb : 0 ≤ b := hb
@@ -103,8 +81,6 @@ theorem isModel_sphLaw : IsModel sphLaw (-1) cos sin (Icc 0 π) where
   one := by norm_num
   unit t := by linear_combination sin_sq_add_cos_sq t
   zero := sin_zero
-  mem _ t0 t1 := ⟨t0.le, (t1 rfl).le⟩
-  lt_pi t ht st _ := lt_of_le_of_ne ht.2 fun e => st.ne' (by rw [e, sin_pi])
   nonneg t ht := ⟨ht.1, sin_nonneg_of_nonneg_of_le_pi ht.1 ht.2⟩
   inj := injOn_cos
   small t t0 t1 := ⟨⟨t0.le, by linarith [pi_gt_three]⟩,
@@ -131,12 +107,21 @@ theorem isModel_sphLaw : IsModel sphLaw (-1) cos sin (Icc 0 π) where
     have k := one_sub_sq_div_two_le_cos (x := t)
     linarith [sq_nonneg t]
 
-/-- The functions `c` and `s` for the law `D`, and a bound `R > b` such that `s` is positive between 0 and `R`. -/
-theorem exists_isModel {D : ℝ → ℝ → ℝ → ℝ} (hD : D = hypLaw ∨ D = sphLaw) {b : ℝ} (hb : D = sphLaw → b < π) :
-    ∃ (ε : ℝ) (c s : ℝ → ℝ) (I : Set ℝ) (R : ℝ), IsModel D ε c s I ∧ b < R ∧ ∀ t, 0 < t → t < R → 0 < s t := by
-  rcases hD with rfl | rfl
-  · exact ⟨1, cosh, sinh, Ici 0, b + 1, isModel_hypLaw, lt_add_one b, fun t t0 _ => sinh_pos_iff.2 t0⟩
-  · exact ⟨-1, cos, sin, Icc 0 π, π, isModel_sphLaw, hb rfl, fun t t0 t1 => sin_pos_of_pos_of_lt_pi t0 t1⟩
+/-- A cone in a space with one of the two laws. In the spherical case its radius is at most `π`. -/
+theorem IsCurved.exists_isModel {D : ℝ → ℝ → ℝ → ℝ} {Y L : Type} [MetricSpace Y] [MetricSpace L]
+    [ne : Nonempty L] (hY : IsCurved D Y) {y₀ : Y} {R : ℝ} {dir : Y → L} (h : IsConeAt D y₀ R dir) :
+    ∃ (ε : ℝ) (c s : ℝ → ℝ) (I : Set ℝ), IsModel D ε c s I ∧ (∀ u v : Y, dist u v ∈ I) ∧
+      ∀ t, 0 < t → t < R → 0 < s t := by
+  rcases hY with ⟨rfl, -⟩ | ⟨rfl, hY⟩
+  · exact ⟨1, cosh, sinh, Ici 0, isModel_hypLaw, fun _ _ => dist_nonneg, fun t t0 _ => sinh_pos_iff.2 t0⟩
+  · have hR : R ≤ π := by
+      by_contra hn
+      have k := not_le.1 hn
+      obtain ⟨ξ⟩ := ne
+      obtain ⟨u, u1, -⟩ := h.point ξ ((R + π) / 2) (by linarith [pi_pos]) (by linarith)
+      linarith [hY.le_pi y₀ u]
+    exact ⟨-1, cos, sin, Icc 0 π, isModel_sphLaw, fun u v => ⟨dist_nonneg, hY.le_pi u v⟩,
+      fun t t0 t1 => sin_pos_of_pos_of_lt_pi t0 (t1.trans_le hR)⟩
 
 /-! ### Change of the apex -/
 
@@ -194,39 +179,37 @@ theorem exists_angle (M : IsModel D ε c s I) {a t θ : ℝ} (ha : a ∈ I) (ht 
       ε * s a ^ 2 * (s t * cos θ) ^ 2 + s a ^ 2 * c t ^ 2 + s t ^ 2) * M.one +
     (ε * c t ^ 2 - (s t * cos θ) ^ 2) * M.unit a + ε * M.unit t - s t ^ 2 * sin_sq_add_cos_sq θ
 
-/-- **A cone is a cone around each of its points.** Near `y` the space `Y` has the coordinates `rad`, `dir` of a cone
-over `L`. Near the direction of `y` the space `L` is a cone over `L'`, or a point if `full` is false. Then `Y` is,
-near `y`, a cone over the suspension `S` of `L'`. -/
+/-- **A cone is a cone around each of its points.** Near `y₀` the space `Y` is a cone over `L`. Near the direction
+of `y` the space `L` is a cone over `L'`, or a point if `full` is false. Then `Y` is, near `y`, a cone over the
+suspension `S` of `L'`. -/
 theorem isConeAt (M : IsModel D ε c s I) {Y L L' S : Type} [MetricSpace Y] [MetricSpace L] [MetricSpace L']
-    [MetricSpace S] {y : Y} {η r ρ : ℝ} {rad : Y → ℝ} {dir : Y → L} {δ : L → L'} {full : Prop} {radS : S → ℝ}
-    {dirS : S → L'} (h : IsConeNear D y η rad dir) (hL : ∀ ω ω' : L, dist ω ω' ≤ π)
-    (r1 : r ≤ 1) (hS : IsSuspension full radS dirS)
+    [MetricSpace S] {y₀ y : Y} {R r ρ : ℝ} {dir : Y → L} {δ : L → L'} {full : Prop} {rad : S → ℝ}
+    {dirS : S → L'} (h : IsConeAt D y₀ R dir) (hI : ∀ u v : Y, dist u v ∈ I) (hL : ∀ ω ω' : L, dist ω ω' ≤ π)
+    (r1 : r ≤ 1) (hS : IsSuspension full rad dirS)
     (hf : ∀ ω, dist (dir y) ω < r → dist (dir y) ω ≠ 0 → full)
     (hd : ∀ ω ω', dist (dir y) ω < r → dist (dir y) ω' < r →
       dist ω ω' = sphLaw (dist (dir y) ω) (dist (dir y) ω') (dist (δ ω) (δ ω')))
     (hp : full → ∀ ξ t, 0 < t → t < r → ∃ ω, dist (dir y) ω = t ∧ δ ω = ξ)
-    (ρ0 : 0 < ρ) (ρ1 : ρ ≤ 1) (hρ : ρ ≤ η)
-    (near : ∀ t ∈ I, ∀ θ ∈ Icc (0 : ℝ) π, D (rad y) t θ < ρ → 0 < s t ∧ θ < r) :
+    (ρ0 : 0 < ρ) (ρ1 : ρ ≤ 1) (hR : dist y₀ y + ρ ≤ R)
+    (near : ∀ t ∈ I, ∀ θ ∈ Icc (0 : ℝ) π, D (dist y₀ y) t θ < ρ → 0 < s t ∧ θ < r) :
     ∃ dir' : Y → S, IsConeAt D y ρ dir' := by
-  have mem : ∀ u, dist y u < η → rad u ∈ I := fun u hu => M.mem _ (h.rad_pos u hu) (h.rad_lt u hu)
-  have hy : dist y y < η := by
-    rw [dist_self]
-    exact h.pos
-  have ha : rad y ∈ I := mem y hy
+  have ha : dist y₀ y ∈ I := hI y₀ y
   have ang : ∀ u, dist (dir y) (dir u) ∈ Icc (0 : ℝ) π := fun u => ⟨dist_nonneg, hL _ _⟩
-  have tri : ∀ u, dist y u < ρ → rad u ∈ I ∧ dist y u = D (rad y) (rad u) (dist (dir y) (dir u)) :=
-    fun u hu => ⟨mem u (hu.trans_le hρ), h.dist_eq y u hy (hu.trans_le hρ)⟩
+  have tri : ∀ u, dist y u < ρ → dist y₀ u < R ∧
+      dist y u = D (dist y₀ y) (dist y₀ u) (dist (dir y) (dir u)) := fun u hu => by
+    have k : dist y₀ u < R := by linarith [dist_triangle y₀ y u]
+    exact ⟨k, h.dist_eq y u (by linarith) k⟩
   -- the direction of `u`, seen from `y`
   have ex : ∀ u, ∃ p : S, dist y u < ρ →
-      s (dist y u) * cos (radS p) =
-        s (rad y) * c (rad u) - c (rad y) * (s (rad u) * cos (dist (dir y) (dir u))) ∧
-      s (dist y u) * sin (radS p) = s (rad u) * sin (dist (dir y) (dir u)) ∧
-      (sin (radS p) ≠ 0 → dirS p = δ (dir u)) := fun u => by
+      s (dist y u) * cos (rad p) =
+        s (dist y₀ y) * c (dist y₀ u) - c (dist y₀ y) * (s (dist y₀ u) * cos (dist (dir y) (dir u))) ∧
+      s (dist y u) * sin (rad p) = s (dist y₀ u) * sin (dist (dir y) (dir u)) ∧
+      (sin (rad p) ≠ 0 → dirS p = δ (dir u)) := fun u => by
     by_cases hu : dist y u < ρ
-    · obtain ⟨k1, k2⟩ := tri u hu
-      obtain ⟨α, hα, e1, e2, e3⟩ := M.exists_angle ha k1 (ang u)
+    · obtain ⟨-, k2⟩ := tri u hu
+      obtain ⟨α, hα, e1, e2, e3⟩ := M.exists_angle ha (hI y₀ u) (ang u)
       rw [← k2] at e1 e2
-      obtain ⟨-, k4⟩ := near _ k1 _ (ang u) (k2.symm.trans_lt hu)
+      obtain ⟨-, k4⟩ := near _ (hI y₀ u) _ (ang u) (k2.symm.trans_lt hu)
       obtain ⟨p, p1, p2⟩ := hS.point α hα
         (fun s0 => hf (dir u) k4 fun e => s0 (e3 (by rw [e, sin_zero, mul_zero]))) (δ (dir u))
       refine ⟨p, fun _ => ?_⟩
@@ -239,46 +222,40 @@ theorem isConeAt (M : IsModel D ε c s I) {Y L L' S : Type} [MetricSpace Y] [Met
   · -- the distances
     obtain ⟨u1, u2⟩ := tri u hu
     obtain ⟨v1, v2⟩ := tri v hv
-    obtain ⟨-, u3⟩ := near _ u1 _ (ang u) (u2.symm.trans_lt hu)
-    obtain ⟨-, v3⟩ := near _ v1 _ (ang v) (v2.symm.trans_lt hv)
+    obtain ⟨-, u3⟩ := near _ (hI y₀ u) _ (ang u) (u2.symm.trans_lt hu)
+    obtain ⟨-, v3⟩ := near _ (hI y₀ v) _ (ang v) (v2.symm.trans_lt hv)
     obtain ⟨u4, u5, u6⟩ := hf' u hu
     obtain ⟨v4, v5, v6⟩ := hf' v hv
-    have u7 := (congrArg c u2).trans (M.law _ ha _ u1 _).2
-    have v7 := (congrArg c v2).trans (M.law _ ha _ v1 _).2
-    have duv := h.dist_eq u v (hu.trans_le hρ) (hv.trans_le hρ)
-    have m1 : dist y u ∈ I := by
-      rw [u2]
-      exact (M.law _ ha _ u1 _).1
-    have m2 : dist y v ∈ I := by
-      rw [v2]
-      exact (M.law _ ha _ v1 _).1
-    have m3 : dist u v ∈ I := by
-      rw [duv]
-      exact (M.law _ u1 _ v1 _).1
-    have key : sin (radS (f u)) * sin (radS (f v)) * cos (dist (dirS (f u)) (dirS (f v))) =
-        sin (radS (f u)) * sin (radS (f v)) * cos (dist (δ (dir u)) (δ (dir v))) := by
-      by_cases z : sin (radS (f u)) = 0
+    have u7 := (congrArg c u2).trans (M.law _ ha _ (hI y₀ u) _).2
+    have v7 := (congrArg c v2).trans (M.law _ ha _ (hI y₀ v) _).2
+    have key : sin (rad (f u)) * sin (rad (f v)) * cos (dist (dirS (f u)) (dirS (f v))) =
+        sin (rad (f u)) * sin (rad (f v)) * cos (dist (δ (dir u)) (δ (dir v))) := by
+      by_cases z : sin (rad (f u)) = 0
       · simp only [z, zero_mul]
-      · by_cases z' : sin (radS (f v)) = 0
+      · by_cases z' : sin (rad (f v)) = 0
         · simp only [z', mul_zero, zero_mul]
         · rw [u6 z, v6 z']
-    refine M.inj m3 (M.law _ m1 _ m2 _).1 ?_
-    rw [(M.law _ m1 _ m2 _).2, duv, (M.law _ u1 _ v1 _).2, hd _ _ u3 v3, cos_sphLaw,
-      hS.dist_eq (f u) (f v), cos_sphLaw, u7, v7]
+    refine M.inj (hI u v) (M.law _ (hI y u) _ (hI y v) _).1 ?_
+    rw [(M.law _ (hI y u) _ (hI y v) _).2, h.dist_eq u v u1 v1, (M.law _ (hI y₀ u) _ (hI y₀ v) _).2,
+      hd _ _ u3 v3, cos_sphLaw, hS.dist_eq (f u) (f v), cos_sphLaw, u7, v7]
     exact model_dist (M.unit _) u4 u5 v4 v5 key
   · -- the point at the distance `τ` in the direction `ξ`
     obtain ⟨hτ, sτ⟩ := M.small τ τ0 (τ1.le.trans ρ1)
-    obtain ⟨t, et⟩ : ∃ t, t = D (rad y) τ (radS ξ) := ⟨_, rfl⟩
-    obtain ⟨ht, ct⟩ := M.law _ ha τ hτ (radS ξ)
+    obtain ⟨t, et⟩ : ∃ t, t = D (dist y₀ y) τ (rad ξ) := ⟨_, rfl⟩
+    obtain ⟨ht, ct⟩ := M.law _ ha τ hτ (rad ξ)
     obtain ⟨θ, hθ, e1, e2, e3⟩ := M.exists_angle ha hτ (hS.rad_mem ξ)
     rw [← et] at ht ct e1 e2
-    have dτ : D (rad y) t θ = τ := by
+    have dτ : D (dist y₀ y) t θ = τ := by
       refine M.inj (M.law _ ha t ht θ).1 hτ ?_
       rw [(M.law _ ha t ht θ).2]
-      linear_combination c (rad y) * ct - ε * s (rad y) * e1 + c τ * M.unit (rad y)
+      linear_combination c (dist y₀ y) * ct - ε * s (dist y₀ y) * e1 + c τ * M.unit (dist y₀ y)
     obtain ⟨st, θr⟩ := near t ht θ hθ (dτ.trans_lt τ1)
+    have tR : t < R := by
+      have k := M.near _ ha t ht θ
+      rw [dτ] at k
+      linarith [le_abs_self (t - dist y₀ y)]
     have t0 : 0 < t := lt_of_le_of_ne (M.nonneg t ht).1 fun e => st.ne' (by rw [← e, M.zero])
-    -- the direction seen from the apex
+    -- the direction seen from `y₀`
     obtain ⟨ω, ω1, ω2⟩ : ∃ ω, dist (dir y) ω = θ ∧ (sin θ ≠ 0 → δ ω = dirS ξ) := by
       rcases hθ.1.eq_or_lt with z | z
       · exact ⟨dir y, (dist_self _).trans z, fun k => absurd (by rw [← z, sin_zero]) k⟩
@@ -286,19 +263,17 @@ theorem isConeAt (M : IsModel D ε c s I) {Y L L' S : Type} [MetricSpace Y] [Met
         have k : full := hS.full_of ξ fun e => s1 (e3 (by rw [e, mul_zero]))
         obtain ⟨ω, ω1, ω2⟩ := hp k (dirS ξ) θ z θr
         exact ⟨ω, ω1, fun _ => ω2⟩
-    obtain ⟨u, hu, u1, u2⟩ := h.point ω t t0 (M.lt_pi t ht st) (by
-      rw [ω1, dτ]
-      exact τ1.trans_le hρ)
+    obtain ⟨u, u1, u2⟩ := h.point ω t t0 tR
     have du : dist y u = τ := by
-      rw [h.dist_eq y u hy hu, u1, u2, ω1]
+      rw [h.dist_eq y u (by linarith) (u1.trans_lt tR), u1, u2, ω1]
       exact dτ
     obtain ⟨f1, -, f3⟩ := hf' u (du.trans_lt τ1)
     rw [du, u1, u2, ω1] at f1
-    have c1 : cos (radS (f u)) = cos (radS ξ) := by
+    have c1 : cos (rad (f u)) = cos (rad ξ) := by
       refine mul_left_cancel₀ sτ.ne' ?_
-      linear_combination f1 + s (rad y) * ct - c (rad y) * e1 +
-        s τ * cos (radS ξ) * M.unit (rad y)
-    have r2 : radS (f u) = radS ξ := injOn_cos (hS.rad_mem _) (hS.rad_mem _) c1
+      linear_combination f1 + s (dist y₀ y) * ct - c (dist y₀ y) * e1 +
+        s τ * cos (rad ξ) * M.unit (dist y₀ y)
+    have r2 : rad (f u) = rad ξ := injOn_cos (hS.rad_mem _) (hS.rad_mem _) c1
     refine ⟨u, du, hS.eq_of r2 fun k => ?_⟩
     rw [f3 (by rw [r2]; exact k), u2]
     refine ω2 fun e => k ?_
@@ -306,11 +281,11 @@ theorem isConeAt (M : IsModel D ε c s I) {Y L L' S : Type} [MetricSpace Y] [Met
 
 /-! ### The radius -/
 
-/-- The radius of the new cone. If the distance of `y` from the apex is between two bounds, and the third side
-is less than `r / C`, then the angle is less than `r`. -/
+/-- The radius of the new cone. If the distance `a` of the apexes is between two bounds, and the third side is less
+than `r / C`, then the angle is less than `r`. -/
 theorem exists_near (M : IsModel D ε c s I) {R a b : ℝ} (pos : ∀ t, 0 < t → t < R → 0 < s t) (a0 : 0 < a)
     (bR : b < R) : ∃ C : ℝ, 1 ≤ C ∧ ∀ d ∈ I, a ≤ d → d ≤ b → ∀ r, 0 < r → r ≤ 1 →
-      0 < r / C ∧ r / C ≤ 1 ∧
+      0 < r / C ∧ r / C ≤ 1 ∧ d + r / C ≤ R ∧
         ∀ t ∈ I, ∀ θ ∈ Icc (0 : ℝ) π, D d t θ < r / C → 0 < s t ∧ θ < r := by
   -- a lower bound for the function `s`
   obtain ⟨κ, κ0, hκ⟩ : ∃ κ > 0, ∀ t ∈ Icc (a / 2) ((b + R) / 2), κ ≤ s t := by
@@ -346,7 +321,7 @@ theorem exists_near (M : IsModel D ε c s I) {R a b : ℝ} (pos : ∀ t, 0 < t �
   have b2' : r * a ≤ a := mul_le_of_le_one_left a0.le r1
   have b3' : r * (R - b) ≤ R - b := mul_le_of_le_one_left d0.le r1
   have ρ1 : ρ ≤ 1 := by linarith
-  refine ⟨ρ0, ρ1, fun t ht θ hθ hlt => ?_⟩
+  refine ⟨ρ0, ρ1, by linarith, fun t ht θ hθ hlt => ?_⟩
   have n := M.near d hd t ht θ
   have lo := M.lower d hd t ht θ
   have σ0 := (M.nonneg _ (M.law d hd t ht θ).1).1
@@ -427,46 +402,24 @@ theorem exists_isSuspension_pair {L : Type} [MetricSpace L] {p q : L} (pq : dist
       · exact ⟨q, gq.trans z'.symm, fun k' => absurd k1 k'⟩
       · exact absurd k1 (sin_pos_of_pos_of_lt_pi z z').ne'
 
-/-- A suspension over `L` has, near each point that is not a pole, the coordinates of a cone over `L`. -/
-theorem IsSuspension.isConeNear {S L : Type*} [MetricSpace S] [MetricSpace L] {rad : S → ℝ} {dir : S → L}
-    (h : IsSuspension True rad dir) {z : S} (z0 : 0 < rad z) (z1 : rad z < π) :
-    IsConeNear sphLaw z (min (rad z) (π - rad z)) rad dir := by
-  have key : ∀ u, |rad u - rad z| ≤ dist z u := fun u => by
-    rw [h.dist_eq z u]
-    exact isModel_sphLaw.near _ (h.rad_mem z) _ (h.rad_mem u) _
-  refine ⟨lt_min z0 (sub_pos.2 z1), fun u hu => ?_, fun u hu _ => ?_, fun u v _ _ => h.dist_eq u v,
-    fun ξ t t0 t1 hD => ?_⟩
-  · linarith [(abs_le.1 (key u)).1, hu.trans_le (min_le_left _ _)]
-  · linarith [(abs_le.1 (key u)).2, hu.trans_le (min_le_right _ _)]
-  · obtain ⟨p, p1, p2⟩ := h.point t ⟨t0.le, (t1 rfl).le⟩ (fun _ => trivial) ξ
-    have p3 : dir p = ξ := p2 (sin_pos_of_pos_of_lt_pi t0 (t1 rfl)).ne'
-    refine ⟨p, ?_, p1, p3⟩
-    rw [h.dist_eq z p, p1, p3]
-    exact hD
-
-/-- **The theorem.** Let `Y` have near `y` the coordinates of a cone over `L`. Then a cone chart of `L` at the
-direction of `y` gives a cone chart of `Y` at `y`. Its radius is smaller by a factor that depends only on the two
-bounds for the distance from the apex. -/
-theorem hasCone_of_isConeNear (n : ℕ) : ∀ {D : ℝ → ℝ → ℝ → ℝ}, D = hypLaw ∨ D = sphLaw →
-    ∀ {a b : ℝ}, 0 < a → (D = sphLaw → b < π) → ∃ C : ℝ, 1 ≤ C ∧
-      ∀ {Y L : Type} [MetricSpace Y] [MetricSpace L], CompactSpace L → IsSpherical L → IsConic n sphLaw L →
-        Nonempty (L ≃ₜ sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) →
-        ∀ {y : Y} {ε : ℝ} {rad : Y → ℝ} {dir : Y → L}, IsConeNear D y ε rad dir → a ≤ rad y → rad y ≤ b →
-          ∀ r, 0 < r → r ≤ 1 → HasCone n sphLaw (dir y) r → HasCone (n + 1) D y (min ε (r / C)) := by
+/-- The theorem without the conditions on `Y` that are not needed. -/
+theorem hasCone_of_isConeAt (n : ℕ) : ∀ {D : ℝ → ℝ → ℝ → ℝ} {Y L : Type} [MetricSpace Y] [MetricSpace L],
+    IsCurved D Y → CompactSpace L → IsSpherical L → IsConic n sphLaw L →
+    Nonempty (L ≃ₜ sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) →
+    ∀ {y₀ : Y} {R : ℝ} {dir : Y → L}, IsConeAt D y₀ R dir → ∀ {a b : ℝ}, 0 < a → b < R → ∃ C : ℝ, 1 ≤ C ∧
+      ∀ y, a ≤ dist y₀ y → dist y₀ y ≤ b → ∀ r, 0 < r → r ≤ 1 →
+        HasCone n sphLaw (dir y) r → HasCone (n + 1) D y (r / C) := by
   induction n with
   | zero =>
-    intro D hD a b a0 hb
-    obtain ⟨κ, c, s, I, R, M, bR, pos⟩ := exists_isModel hD hb
+    intro D Y L iY iL hY cL hL hc e y₀ R dir h a b a0 bR
+    haveI := nonempty_of_sphere e
+    obtain ⟨ε, c, s, I, M, hI, pos⟩ := hY.exists_isModel h
     obtain ⟨C, C1, hC⟩ := M.exists_near pos a0 bR
-    refine ⟨C, C1, ?_⟩
-    intro Y L iY iL cL hL hc e y ε rad dir h h1 h2 r r0 r1 _
-    have hy : dist y y < ε := by
-      rw [dist_self]
-      exact h.pos
-    obtain ⟨ρ0, ρ1, near⟩ := hC _ (M.mem _ (h.rad_pos y hy) (h.rad_lt y hy)) h1 h2 r r0 r1
+    refine ⟨C, C1, fun y h1 h2 r r0 r1 _ => ?_⟩
+    obtain ⟨ρ0, ρ1, hR, near⟩ := hC _ (hI y₀ y) h1 h2 r r0 r1
     have hc' := hc
     obtain ⟨p, q, pq, hpq⟩ := hc'
-    obtain ⟨radS, hS⟩ := exists_isSuspension_pair pq hpq
+    obtain ⟨rad, hS⟩ := exists_isSuspension_pair pq hpq
     -- a point close to the direction of `y` is equal to it
     have same : ∀ ω, dist (dir y) ω < r → dir y = ω := fun ω hω => by
       have k : dist (dir y) ω ≠ π := fun k => by linarith [pi_gt_three]
@@ -475,29 +428,24 @@ theorem hasCone_of_isConeNear (n : ℕ) : ∀ {D : ℝ → ℝ → ℝ → ℝ},
       · exact absurd (by rw [e1, e2, pq]) k
       · exact absurd (by rw [e1, e2, dist_comm, pq]) k
       · rw [e1, e2]
-    obtain ⟨dir', h'⟩ := M.isConeAt (δ := fun _ : L => ()) h hL.le_pi r1 hS
+    obtain ⟨dir', h'⟩ := M.isConeAt (δ := fun _ : L => ()) h hI hL.le_pi r1 hS
       (fun ω k k' => k' (dist_eq_zero.2 (same ω k)))
       (fun ω ω' k k' => by rw [← same ω k, ← same ω' k', dist_self, dist_self, sphLaw_self])
-      (fun k => False.elim k) (lt_min h.pos ρ0) ((min_le_right _ _).trans ρ1) (min_le_left _ _)
-      (fun t ht θ hθ k => near t ht θ hθ (k.trans_le (min_le_right _ _)))
+      (fun k => False.elim k) ρ0 ρ1 hR near
     exact ⟨L, iL, dir', cL, hL, hc, e, h'⟩
   | succ m ih =>
-    intro D hD a b a0 hb
-    obtain ⟨κ, c, s, I, R, M, bR, pos⟩ := exists_isModel hD hb
+    intro D Y L iY iL hY _ hL _ e y₀ R dir h a b a0 bR
+    haveI := nonempty_of_sphere e
+    obtain ⟨ε, c, s, I, M, hI, pos⟩ := hY.exists_isModel h
     obtain ⟨C, C1, hC⟩ := M.exists_near pos a0 bR
-    refine ⟨C, C1, ?_⟩
-    intro Y L iY iL _ hL _ _ y ε rad dir h h1 h2 r r0 r1 hr
-    have hy : dist y y < ε := by
-      rw [dist_self]
-      exact h.pos
-    obtain ⟨ρ0, ρ1, near⟩ := hC _ (M.mem _ (h.rad_pos y hy) (h.rad_lt y hy)) h1 h2 r r0 r1
+    refine ⟨C, C1, fun y h1 h2 r r0 r1 hr => ?_⟩
+    obtain ⟨ρ0, ρ1, hR, near⟩ := hC _ (hI y₀ y) h1 h2 r r0 r1
     obtain ⟨L', iL', δ, k1, k2, k3, k4, k5⟩ := hr
     haveI := nonempty_of_sphere k4
-    obtain ⟨S, iS, radS, dirS, hS⟩ := exists_isSuspension L' k2.le_pi
+    obtain ⟨S, iS, rad, dirS, hS⟩ := exists_isSuspension L' k2.le_pi
     have sS := hS.isSpherical k2
-    obtain ⟨dir', h'⟩ := M.isConeAt h hL.le_pi r1 hS (fun _ _ _ => trivial) k5.dist_eq (fun _ => k5.point)
-      (lt_min h.pos ρ0) ((min_le_right _ _).trans ρ1) (min_le_left _ _)
-      (fun t ht θ hθ k => near t ht θ hθ (k.trans_le (min_le_right _ _)))
+    obtain ⟨dir', h'⟩ := M.isConeAt h hI hL.le_pi r1 hS (fun _ _ _ => trivial) k5.dist_eq
+      (fun _ => k5.point) ρ0 ρ1 hR near
     -- the suspension is conic
     have cS : IsConic (m + 1) sphLaw S := by
       intro z
@@ -506,71 +454,14 @@ theorem hasCone_of_isConeNear (n : ℕ) : ∀ {D : ℝ → ℝ → ℝ → ℝ},
       · exact ⟨L', iL', π, dirS, k1, k2, k3, k4, hS.isConeAt_first z0.symm⟩
       rcases z1.eq_or_lt with z1 | z1
       · exact ⟨L', iL', π, dirS, k1, k2, k3, k4, hS.isConeAt_last z1⟩
-      obtain ⟨C', -, hC'⟩ := ih (D := sphLaw) (Or.inr rfl) z0 fun _ => z1
+      obtain ⟨N, hN, -⟩ := hS.point 0 ⟨le_rfl, pi_pos.le⟩ (fun _ => trivial) (dirS z)
+      obtain ⟨C', -, hC'⟩ := ih (Or.inr ⟨rfl, sS⟩) k1 k2 k3 k4 (hS.isConeAt_first hN) z0 z1
       obtain ⟨r', r0', r1', hr'⟩ := k3.exists_hasCone (dirS z)
-      obtain ⟨Λ, iΛ, d, q1, q2, q3, q4, q5⟩ :=
-        hC' k1 k2 k3 k4 (hS.isConeNear z0 z1) le_rfl le_rfl r' r0' r1' hr'
-      exact ⟨Λ, iΛ, _, d, q1, q2, q3, q4, q5⟩
+      have dz := hS.dist_first hN z
+      obtain ⟨Λ, iΛ, d, q1, q2, q3, q4, q5⟩ := hC' z dz.ge dz.le r' r0' r1' hr'
+      exact ⟨Λ, iΛ, r' / C', d, q1, q2, q3, q4, q5⟩
     obtain ⟨e'⟩ := k4
     exact ⟨S, iS, dir', hS.compactSpace, sS, cS, hS.nonempty_homeomorph e', h'⟩
-
-/-! ### Cones with an apex -/
-
-/-- A cone with an apex `y₀` has near `y` the coordinates of a cone. -/
-theorem IsConeAt.isConeNear {D : ℝ → ℝ → ℝ → ℝ} (hD : D = hypLaw ∨ D = sphLaw) {Y L : Type*} [MetricSpace Y]
-    [MetricSpace L] {y₀ y : Y} {R η : ℝ} {dir : Y → L} (h : IsConeAt D y₀ R dir) (hR : D = sphLaw → R ≤ π)
-    (η0 : 0 < η) (h1 : η ≤ dist y₀ y) (h2 : dist y₀ y + η ≤ R) : IsConeNear D y η (dist y₀) dir := by
-  have yR : dist y₀ y < R := by linarith
-  have lt : ∀ u, dist y u < η → dist y₀ u < R := fun u hu => by linarith [dist_triangle y₀ y u]
-  refine ⟨η0, fun u hu => ?_, fun u hu k => (lt u hu).trans_le (hR k),
-    fun u v hu hv => h.dist_eq u v (lt u hu) (lt v hv), fun ξ t t0 t1 ht => ?_⟩
-  · have k := dist_triangle y₀ u y
-    rw [dist_comm u y] at k
-    linarith
-  · obtain ⟨κ, c, s, I, -, M, -, -⟩ := exists_isModel hD fun k => yR.trans_le (hR k)
-    have k := M.near _ (M.mem _ (η0.trans_le h1) fun k => yR.trans_le (hR k)) _ (M.mem t t0 t1)
-      (dist (dir y) ξ)
-    have tR : t < R := by linarith [le_abs_self (t - dist y₀ y)]
-    obtain ⟨u, u1, u2⟩ := h.point ξ t t0 tR
-    refine ⟨u, ?_, u1, u2⟩
-    rw [h.dist_eq y u yR (u1.trans_lt tR), u1, u2]
-    exact ht
-
-/-- The theorem for a cone with an apex. -/
-theorem hasCone_of_isConeAt (n : ℕ) : ∀ {D : ℝ → ℝ → ℝ → ℝ} {Y L : Type} [MetricSpace Y] [MetricSpace L],
-    IsCurved D Y → CompactSpace L → IsSpherical L → IsConic n sphLaw L →
-    Nonempty (L ≃ₜ sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) →
-    ∀ {y₀ : Y} {R : ℝ} {dir : Y → L}, IsConeAt D y₀ R dir → ∀ {a b : ℝ}, 0 < a → b < R → ∃ C : ℝ, 1 ≤ C ∧
-      ∀ y, a ≤ dist y₀ y → dist y₀ y ≤ b → ∀ r, 0 < r → r ≤ 1 →
-        HasCone n sphLaw (dir y) r → HasCone (n + 1) D y (r / C) := by
-  intro D Y L _ _ hY cL hL hc e y₀ R dir h a b a0 bR
-  -- in the spherical case the radius is at most `π`
-  obtain ⟨hD, hR⟩ : (D = hypLaw ∨ D = sphLaw) ∧ (D = sphLaw → R ≤ π) := by
-    rcases hY with ⟨e1, -⟩ | ⟨e1, hY⟩
-    · exact ⟨Or.inl e1, fun e2 => absurd (e1.symm.trans e2) hypLaw_ne_sphLaw⟩
-    · refine ⟨Or.inr e1, fun _ => ?_⟩
-      by_contra hn
-      have k := not_le.1 hn
-      obtain ⟨ξ⟩ := nonempty_of_sphere e
-      obtain ⟨u, u1, -⟩ := h.point ξ ((R + π) / 2) (by linarith [pi_pos]) (by linarith)
-      linarith [hY.le_pi y₀ u]
-  obtain ⟨C, C1, hC⟩ := hasCone_of_isConeNear n hD a0 fun k => bR.trans_le (hR k)
-  obtain ⟨η, hη⟩ : ∃ η, η = min (R - b) a := ⟨_, rfl⟩
-  have η0 : 0 < η := by
-    rw [hη]
-    exact lt_min (sub_pos.2 bR) a0
-  have η1 : η ≤ R - b := hη.trans_le (min_le_left _ _)
-  have η2 : η ≤ a := hη.trans_le (min_le_right _ _)
-  have p0 : 0 < 1 / η := one_div_pos.2 η0
-  have C0 : 0 < C := one_pos.trans_le C1
-  have C2 : 0 < C + 1 / η := add_pos C0 p0
-  refine ⟨C + 1 / η, by linarith, fun y h1 h2 r r0 r1 hr => ?_⟩
-  have near := h.isConeNear hD hR η0 (η2.trans h1) (by linarith)
-  refine (hC cL hL hc e near h1 h2 r r0 r1 hr).mono (div_pos r0 C2) (le_min ?_ ?_)
-  · rw [div_le_iff₀ C2, mul_add, mul_one_div_cancel η0.ne']
-    linarith [mul_pos η0 C0]
-  · rw [div_le_div_iff₀ C2 C0]
-    exact mul_le_mul_of_nonneg_left (by linarith) r0.le
 
 /-- **Part B5.4.** -/
 theorem coneOfPoint : ConeOfPoint := by

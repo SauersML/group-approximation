@@ -1,4 +1,5 @@
 import GroupApproximation.SmoothCAT.ConicPieces
+import GroupApproximation.SmoothCAT.SphericalComplex
 import GroupApproximation.SmoothCAT.SphericalGlobal
 import GroupApproximation.SmoothCAT.SphericalNearby
 

@@ -1,5 +1,6 @@
 import GroupApproximation.SmoothCAT.Across
 import GroupApproximation.SmoothCAT.Flat
+import GroupApproximation.SmoothCAT.Radial
 
 /-!
 # The steps between two spheres

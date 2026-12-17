@@ -7,7 +7,7 @@ import GroupApproximation.SmoothCAT.Middle
 
 Let `y₀` be a point of the segment from `z` to `o`, and let a ball around `y₀` that contains `z` be a cone. Then the
 segments from the points near `z` to `y₀` are rays of the cone, so they do not branch, and they have almost the same
-direction as the segments to `o` (`IsModel.fan`). For a step `φ' ≤ φ` with support near `z` the homeomorphism of the
+direction as the segments to `o` (`HasLaw.fan`). For a step `φ' ≤ φ` with support near `z` the homeomorphism of the
 boundaries moves each point of `{φ' = 0}` on its ray to the point of `{φ = 0}` (`isGood_of_fan`).
 
 `exists_easy_of_fibre`: this holds at a point `z` of a chart if a point of the segment from `z` to `o` has the same
@@ -328,7 +328,7 @@ theorem isGood_of_fan (h : IsRadial o R c) (κ0 : 0 < κ) (Λ0 : 0 ≤ Λ) (δ0 
 /-! ### Cones -/
 
 /-- In a cone the points on one ray from the apex are those with the same direction. -/
-theorem IsConeAt.onRay_iff {e : ℝ} {S K : ℝ → ℝ} {D : ℝ → ℝ → ℝ → ℝ} (M : IsModel e S K D Y) {L : Type*}
+theorem IsConeAt.onRay_iff {e : ℝ} {S K : ℝ → ℝ} {D : ℝ → ℝ → ℝ → ℝ} (M : HasLaw e S K D Y) {L : Type*}
     [MetricSpace L] {ρ : ℝ} {dir : Y → L} (hC : IsConeAt D y₀ ρ dir) (hρ : ρ ≤ 1)
     (hL : ∀ ξ ξ' : L, dist ξ ξ' ≤ Real.pi) (a0 : 0 < dist y₀ a) (a1 : dist y₀ a < ρ) (b0 : 0 < dist y₀ b)
     (b1 : dist y₀ b < ρ) : OnRay y₀ a b ↔ dir a = dir b := by

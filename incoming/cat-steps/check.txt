@@ -1,10 +1,10 @@
-# cat-steps, 2026-12-16 21:47: The sphere at infinity of a conic CAT(-1) space of dimension 4, from one remaining part; the manifold is conic
+# cat-steps, 2026-12-16 21:51: The sphere at infinity of a conic CAT(-1) space of dimension 4, from one remaining part; the manifold is conic
 GroupApproximation.SmoothCAT.Across SmoothCAT.isGood_across
 GroupApproximation.SmoothCAT.Arcs SmoothCAT.arc_surj SmoothCAT.arc_ker SmoothCAT.arc_err SmoothCAT.arcsMeet_of_eq SmoothCAT.arcsMeet_of_end SmoothCAT.continuous_arc
 GroupApproximation.SmoothCAT.BoundaryMain SmoothCAT.conicBoundary_of_easy
 GroupApproximation.SmoothCAT.ChartCone SmoothCAT.chartOfCone
 GroupApproximation.SmoothCAT.Charts SmoothCAT.isMoves_translations
-GroupApproximation.SmoothCAT.ConePoint SmoothCAT.coneOfPoint SmoothCAT.hasCone_of_isConeNear
+GroupApproximation.SmoothCAT.ConePoint SmoothCAT.coneOfPoint
 GroupApproximation.SmoothCAT.ConicCorner SmoothCAT.conicBody
 GroupApproximation.SmoothCAT.ConicCover SmoothCAT.properOfGeodesic SmoothCAT.conicOfCover
 GroupApproximation.SmoothCAT.ConicEnd SmoothCAT.boundaryOfSteps
@@ -23,10 +23,12 @@ GroupApproximation.SmoothCAT.Outer SmoothCAT.isGood_outer
 GroupApproximation.SmoothCAT.PLCone SmoothCAT.PLCone.exists_radial SmoothCAT.PLCone.exists_homogeneous
 GroupApproximation.SmoothCAT.PLLink SmoothCAT.plLinkOfVertex
 GroupApproximation.SmoothCAT.PLSphere SmoothCAT.sphereOfPLCone
+GroupApproximation.SmoothCAT.Radial SmoothCAT.IsCurved.exists_radial
 GroupApproximation.SmoothCAT.Rate SmoothCAT.IsCurved.rate
 GroupApproximation.SmoothCAT.Rim SmoothCAT.rimIsServed
 GroupApproximation.SmoothCAT.Shape SmoothCAT.shapeOfCone_of_halves
 GroupApproximation.SmoothCAT.Shells SmoothCAT.stepsOfDiscs_of_parts
+GroupApproximation.SmoothCAT.SphericalConeTheorem SmoothCAT.IsSpherical.of_cone SmoothCAT.IsSpherical.of_cone_ball
 GroupApproximation.SmoothCAT.SphericalLaw SmoothCAT.isLaw_sphLaw
 GroupApproximation.SmoothCAT.Steps SmoothCAT.isGood_of_chain
 GroupApproximation.SmoothCAT.Suspension SmoothCAT.IsSuspension.nonempty_homeomorph
