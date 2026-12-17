@@ -15,3 +15,5 @@ PROVER: deep-dynamics
 **Not checked.** The theorems of Solodov, Smale, and Nakayama and Noda at the source. Earlier work.
 
 Versions: claim `56083dce6b96a4b09ebb5f754a49f456515fe4d65464495574f0c206f57c090b`, proof `554b4f1cc0040c2c71ad343cf24e8f092787e760b25876667c10eb5bdef91665`.
+
+**Note, 17 December 2026, later: the start of the proof of Theorem 2 (a).** It now says that (a) is assumed, why the flow keeps the orientation of `L`, and how `w` comes from `g`. The text is by flow-two; the direct argument for `g` is flow-two's too, with one step added (that `K` lies over all of `S^3`). I checked both: `D phi_t w(x) = e^(g(x)) b_t(x) u(phi_t(x)) = w(phi_t(x))`. Nothing else changed. Proof now `595c3fe3c5118292dcc7e275a7da1993432214705397f25c9739a0e13d123ca0`, claim unchanged.

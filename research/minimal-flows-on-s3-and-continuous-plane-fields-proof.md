@@ -78,7 +78,9 @@ of Novikov's theorem the foliation has a compact leaf. Its image in `S^3` is com
 
 ## Theorem 2 (a)
 
-Let `N = TS^3/RX` be the normal bundle and `L = E/RX` the invariant line field in it. `S^3` is simply connected, so `L` is oriented. The logarithm of `b_t` is a bounded cocycle over a minimal flow, so by the theorem of Gottschalk and Hedlund `L` has a continuous section `w` without zeros that the flow leaves invariant.
+Suppose there is such an `E` and (a) holds. Let `N = TS^3/RX` be the normal bundle and `L = E/RX` the invariant line field in it. `S^3` is simply connected, so `L` can be oriented; let `u` be its positive unit section. `phi_0` is the identity, so the flow keeps the orientation, and `D phi_t u(x) = b_t(x) u(phi_t(x))` with `b_t > 0`. By (a) `log b_t` is a bounded cocycle over a minimal flow. So by the theorem of Gottschalk and Hedlund there is a continuous function `g` on `S^3` with `log b_t(x) = g(phi_t(x)) - g(x)`, and `w = e^g u` is a continuous section of `L` without zeros that the flow leaves invariant.
+
+*The function `g`, directly for flows.* The flow `(x,r) -> (phi_t(x), r + log b_t(x))` on `S^3 x R` has bounded orbits, so it has a compact minimal set `K`. `K` lies over all of `S^3`, because `phi_t` is minimal. A vertical shift of `K` by an amount other than 0 is again a minimal set. If it met `K`, it would be equal to `K`, and then so would all its multiples, but `K` is bounded. So `K` has exactly one point over each `x`, and it is the graph of a continuous function `g`.
 
 *Proof.*
 0. *Complete strips.* Let W be the lift of w to E orthogonal to X, continuous. Integral curves c of W exist for all s. As w is invariant,
