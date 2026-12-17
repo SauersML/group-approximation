@@ -5,9 +5,13 @@ w_S(state) = chance that in the end all particles descend from the set S.  Quest
   aging(S) = sum over i in S of L_i w_S <= 0 ?
 Here L_i is the generator of particle i, and the value of w_S after a death of i is the mean over the place of rebirth.
 The angle of a particle in a narrow wedge, folded at the middle, is such a chain with u = d (and twice the rate down at the last site, n = 2m-1).
-Linear equations solved directly in floating point.  Random rates are drawn log-uniformly from [1/w, w].  A test, not a proof.
+The wedge chains are solved directly in floating point.  For chains with random rates the rates are exact fractions, drawn log-uniformly from
+[1/w, w], and everything is solved and compared in exact fractions: a sign printed for such a chain is certain for that chain.
+A test of single chains, not a proof for all of them.
 """
 import itertools
+import time
+from fractions import Fraction
 import sys
 import numpy as np
 
@@ -103,20 +107,95 @@ print('   check: 3 sites, w_1(1;1,2) =', w[0, 0, 1], 'expected', 11 / 39)
 for N, ms in ((3, (4, 6, 8, 10, 12, 14)), (4, (3, 4, 5, 6, 7)), (5, (2, 3, 4, 5)), (6, (2, 3)), (7, (2, 3)), (8, (2,))):
     for m in ms:
         report('wedge', N, *wedge(m))
+
+
+def exact(N, u, d):
+    """Largest value of aging(S) / |smallest value|, over all S and all states, in fractions.  States up to exchange: (place of particle 1, sorted others)."""
+    m = len(u)
+    keys = [(x,) + r for x in range(m) for r in itertools.combinations_with_replacement(range(m), N - 1)]
+    pos = {k: i for i, k in enumerate(keys)}
+    key = lambda l, s: pos[(s[l],) + tuple(sorted(s[:l] + s[l + 1:]))]
+    rows = []
+    for k in keys:
+        row = {}
+
+        def add(l, s, v):
+            q = key(l, s)
+            row[q] = row.get(q, 0) + v
+        for i in range(N):
+            x = k[i]
+            add(0, k, -(u[x] + d[x]))
+            if u[x]:
+                add(0, k[:i] + (x + 1,) + k[i + 1:], u[x])
+            if x > 0:
+                add(0, k[:i] + (x - 1,) + k[i + 1:], d[x])
+            elif i > 0:
+                for j in range(N):
+                    if j != i:
+                        add(0, k[:i] + (k[j],) + k[i + 1:], d[0] / (N - 1) * (2 if j == 0 else 1))
+        rows.append(row)
+    rows[0] = {0: Fraction(N), -1: Fraction(1)}            # all particles at site 1: each chance is 1/N; index -1 is the right side
+    piv = {}
+    for r in rows:                                         # elimination, one row after the other
+        while True:
+            c = next((q for q in sorted(r) if q >= 0 and r[q] != 0), None)
+            if c is None:
+                raise ArithmeticError('singular')
+            if c not in piv:
+                f = r[c]
+                piv[c] = {q: v / f for q, v in r.items() if v != 0}
+                break
+            f = r[c]
+            for q, v in piv[c].items():
+                r[q] = r.get(q, 0) - f * v
+    w = [Fraction(0)] * len(keys)
+    for c in sorted(piv, reverse=True):
+        w[c] = piv[c].get(-1, Fraction(0)) - sum(v * w[q] for q, v in piv[c].items() if q > c)
+    val = lambda l, s: w[key(l, s)]
+    worst = None
+    for s in itertools.product(range(m), repeat=N):
+        assert sum(val(l, s) for l in range(N)) == 1
+        for size in range(1, N // 2 + 1):
+            if list(s[:size]) != sorted(s[:size]) or list(s[size:]) != sorted(s[size:]):
+                continue
+            here = sum(val(l, s) for l in range(size))
+            a = Fraction(0)
+            for i in range(size):
+                x = s[i]
+                if u[x]:
+                    b = s[:i] + (x + 1,) + s[i + 1:]
+                    a += u[x] * (sum(val(l, b) for l in range(size)) - here)
+                if x > 0:
+                    b = s[:i] + (x - 1,) + s[i + 1:]
+                    a += d[x] * (sum(val(l, b) for l in range(size)) - here)
+                else:
+                    e = Fraction(0)
+                    for j in range(N):
+                        if j != i:
+                            b = s[:i] + (s[j],) + s[i + 1:]
+                            e += sum(val(l, b) for l in range(size) if j < size or l != i)
+                    a += d[0] * (e / (N - 1) - here)
+            if worst is None or a > worst[0]:
+                worst = (a, size, tuple(q + 1 for q in s))
+    return worst
+
+
+one = exact(3, [Fraction(1), Fraction(0)], [Fraction(1), Fraction(2)])
+print('exact, 3 sites, largest aging:', one[0], 'at', one[2], ' floating point with the same rates:',
+      report('', 3, np.array([1.0, 0.0]), np.array([1.0, 2.0]), False)[0][0][0], flush=True)
 rng = np.random.default_rng(int(sys.argv[1]) if len(sys.argv) > 1 else 1)
-trials = int(sys.argv[2]) if len(sys.argv) > 2 else 200
-for N, m in ((3, 2), (3, 3), (3, 4), (3, 6), (4, 2), (4, 3), (4, 4), (5, 2), (5, 3), (6, 2), (6, 3)):
+seconds = float(sys.argv[2]) if len(sys.argv) > 2 else 60
+for N, m in ((3, 2), (3, 3), (3, 4), (3, 5), (4, 2), (4, 3), (4, 4), (5, 2), (5, 3), (6, 2), (6, 3)):
     for width in (3.0, 30.0, 1000.0):
-        k = trials if m ** N < 300 else trials // 4
-        worst, bad = (-np.inf,), 0
-        for _ in range(k):
-            u, d = width ** rng.uniform(-1, 1, m), width ** rng.uniform(-1, 1, m)
-            u[-1] = 0
-            res, _w = report('', N, u, d, False)
-            for s, r in enumerate(res):
-                rel = r[0] / -r[2]
-                bad += rel > 1e-9
-                if rel > worst[0]:
-                    worst = (rel, s + 1, r[1], np.round(u, 4).tolist(), np.round(d, 4).tolist())
-        print(f'random N={N} m={m} width={width}: {k} chains, wrong sign in {bad}; largest value / |smallest value| {worst[0]:.3e}, family of {worst[1]} at {worst[2]},'
+        start, k, bad, worst = time.time(), 0, 0, None
+        while time.time() - start < seconds:
+            u, d = ([Fraction(max(1, round(1000 * width ** a)), 1000) for a in rng.uniform(-1, 1, m)] for _ in range(2))
+            u[-1] = Fraction(0)
+            a, size, s = exact(N, u, d)
+            k += 1
+            bad += a >= 0
+            rel = float(a / d[0])
+            if worst is None or rel > worst[0]:
+                worst = (rel, size, s, [float(q) for q in u], [float(q) for q in d])
+        print(f'random N={N} m={m} width={width}: {k} chains in exact fractions, wrong sign in {bad}; largest value / d_1 = {worst[0]:.3e}, family of {worst[1]} at {worst[2]},'
               f' up {worst[3]} down {worst[4]}', flush=True)

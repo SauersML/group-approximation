@@ -1,11 +1,11 @@
-# Three Fleming-Viot particles in a narrow wedge
+# Fleming-Viot particles in a narrow wedge
 
-Three programs that belong to attempt 14 on the page `fleming-viot-particles-in-plane-lipschitz-domains`.
+Programs that belong to attempt 14 on the page `fleming-viot-particles-in-plane-lipschitz-domains`.
 
 Three particles move between two walls. When one hits a wall it is reborn at the place of one of the other two. Is the chance that all particles in the end descend from particle 1 a concave function of the starting point of particle 1?
 If so, three particles move away from the tip of a wedge whose opening is small enough (to first order in the opening). It would say nothing about wider wedges.
 
-They work with exact linear equations for a chain of `n` sites, solved by iteration in floating point; `bounds.py` also evaluates integrals on the half-line on a grid. All three are tests, not proofs.
+All programs solve exact linear equations for chains with few sites, in floating point unless it says otherwise. They are tests, not proofs.
 Coarse chains are misleading here: a related sign looked right up to 12 sites and was wrong from 14 on.
 
 ## `concavity.py`
@@ -36,3 +36,15 @@ Result (17 December 2026): this simple condition holds for `n = 3, 5, 9` and fai
 Looks for a better upper bound `phi` in place of a multiple of `D0`, on chains and, from closed formulas, on the half-line. The two conditions that `phi` has to satisfy are written at the top of the program.
 
 Run: `python3 bounds.py 9 15 21 29 41 61 81 121` (needs numpy).
+
+Result (17 December 2026): the best upper bound `phi*` is at most `0.385` times `psi` on the longer chains, so `psi` has the right shape. But `A^- phi* / D0` is `1.03` for `n = 121`, next to the wall, so this way does not give `D ≥ 0` there:
+the lower bound has to grow like `1/x` near the wall as well. Not carried further.
+
+## `families.py`
+
+The same question for any number of particles and for whole families: does the chance of a family to win ever rise when this family alone gets older? For a narrow wedge a "no" is enough, with any number of particles.
+
+Run: `python3 families.py 1 60` (needs numpy; the second number is the time in seconds for each kind of random chain).
+
+Result for the chains that belong to the wedge (17 December 2026): never, for `N = 3` (up to 27 sites), `N = 4` (up to 13), `N = 5` (up to 9), `N = 6, 7` (up to 5) and `N = 8` (3 sites), for every family of at most `N/2` particles and every state. Larger families follow, since the chances add up to 1 and nothing changes when all particles get older together.
+A first version drew random rates in floating point; for rates as far apart as `1/1000` and `1000` its numbers were useless. The random chains are now calculated in exact fractions.
