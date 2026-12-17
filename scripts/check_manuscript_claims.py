@@ -133,6 +133,25 @@ def check_dangling(files: list[Path], labels: set[str]) -> list[str]:
     return problems
 
 
+def companion_only(files: list[Path], labels: set[str],
+                   companions: dict[str, set[str]]) -> dict[str, dict[str, int]]:
+    """References that only a companion paper resolves, per paper and label.
+
+    Reported, never fatal.  This is the price of `--companion-tex`: a file about
+    the main manuscript that names a label of a companion by mistake passes.
+    """
+    found: dict[str, dict[str, int]] = {}
+    for path in files:
+        text = path.read_text(encoding="utf-8", errors="replace")
+        for name in sorted(set(TEX_REF.findall(text)) - labels):
+            for paper, extra in companions.items():
+                if name in extra:
+                    count = found.setdefault(paper, {})
+                    count[name] = count.get(name, 0) + 1
+                    break
+    return found
+
+
 def check_line_citations(files: list[Path]) -> list[str]:
     """Pass 2: locating a manuscript passage by line number."""
     problems = []
@@ -327,6 +346,14 @@ def self_test() -> int:
                 if got != want:
                     failures.append(f"{name}: expected {want}, got {got}")
                 path.unlink()
+
+            path = root / "Companion.lean"
+            path.write_text("/-- `\\ref{lem:live}`, `\\ref{lem:other}` and "
+                            "`\\ref{lem:gone}`. -/\n", encoding="utf-8")
+            only = companion_only([path], labels, {"other.tex": {"lem:other"}})
+            if only != {"other.tex": {"lem:other": 1}}:
+                failures.append(f"companion_only: got {only}")
+            path.unlink()
         finally:
             REPO = saved
 
@@ -336,7 +363,7 @@ def self_test() -> int:
             print(f"  {failure}")
         return 1
     print(f"check-manuscript-claims: self-test passed "
-          f"({len(SELF_TEST_CASES)} cases)")
+          f"({len(SELF_TEST_CASES) + 1} cases)")
     return 0
 
 
@@ -373,6 +400,15 @@ def main() -> int:
         print(f"check-manuscript-claims: {len(files)} modules, "
               f"{len(labels)} labels; no dangling references, "
               "no line-number citations")
+
+    companions = {path.name: tex_labels(path.read_text(encoding="utf-8"))
+                  for path in args.companion_tex}
+    main_labels = tex_labels(args.tex.read_text(encoding="utf-8"))
+    for paper, count in companion_only(files, main_labels, companions).items():
+        print(f"check-manuscript-claims: {len(count)} label(s) resolved only by "
+              f"{paper} (files citing each):")
+        for name, number in sorted(count.items()):
+            print(f"  {name}: {number}")
 
     if args.quotes:
         backticked = check_backtick_labels(files, labels)
