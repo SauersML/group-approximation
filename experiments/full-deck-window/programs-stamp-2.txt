@@ -1,0 +1,4 @@
+finished 2026-12-17T08:43:11-0600, before the parameter run; they only print and compare, the programs of programs-stamp.txt are unchanged
+6834f38659a34d609286a1285765f6560ba5ca42ee8a77ea9f09897e7105b782  cert_energy.c
+f741d93281c35ec49e651861df6f1a74e4ea1f0df411421466ebbbf0db9dac40  energy.sh
+55e941a2a2744c1a47b4d790d30e41b8f74eda186e6508bcc83b556d66fcf051  check_result.py

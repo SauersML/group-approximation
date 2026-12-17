@@ -4,6 +4,9 @@ A deck of `N` different cards lies on a large network with `d` links at every pl
 random moments. On networks that are as well connected as possible the whole deck should become random at one sharp moment. For `d = 5` to `64` our
 proof needs one inequality for each `d` between two explicit functions. The program here checks it with bounds that hold in spite of rounding.
 
+**What counts.** No degree from 5 to 64 counts as passed before a second program, written by somebody who has not seen this one, agrees
+(`addition-2.md`). The second program does not exist yet. Until then a pass here means: one program, not confirmed.
+
 The other degrees need no such run. All proofs are by AI agents; no human expert has read them. State of 17 December 2026, 8:30:
 
 * `d = 3`: proof by hand, on main (`a-full-deck-on-cubic-graphs-mixes-abruptly`), read by AI agents who had no part in it.
@@ -14,16 +17,22 @@ The other degrees need no such run. All proofs are by AI agents; no human expert
 ## Files
 
 * `what-the-run-has-to-show.md`: the inequality, what a pass proves and what not, and when the run counts as failed. Fixed before the run.
+* `addition-1.md`: makes this rule stricter, because of rounding: every printed margin has to be at least `0.00001`. Also fixed before the parameters.
+  The program itself only asks for a margin above 0; `check_result.py` applies the stricter rule to its output.
+* `addition-2.md`: also stricter, also before the parameters: the energy side has to be calculated by two programs at every degree. `cert_energy.c` and
+  `energy.sh` print the bounds of the first program for this comparison. They use `cert_run.c` unchanged.
 * `how-the-bound-works.md`: why the number computed by `cert_window.h` is a lower bound.
+  Another AI agent has since read this text and `cert_window.h` line by line and found both right. (The text itself still says "not yet read"; it was
+  not touched, because its hash is in the stamp.) `cert_run.c` has not been read by anybody else yet.
 * `cert_window.h`: the card among the blockers. `cert_run.c`: the energy and the comparison. `cert_try.c`: seven known cases.
-* `what-the-run-has-to-show-stamp.txt`, `programs-stamp.txt`: time and hash of the rule and of the programs, both before the parameter run.
+* The files with `stamp` in the name: time and hash of the rule, of the two additions and of the programs, all before the parameter run.
 * `run.sh test | param | run`. The parameters are looked for in floating point and fixed in `parameters.txt`. The run that counts only reads them.
 
 ## Forecast, written before the parameters were looked for
 
 * `test`: the seven certified values are 1.238, 1.532, 1.370, 1.217, 1.419, 1.269, 1.302, each below its simulated value. Degree 16 passes with
-  the smallest margin 0.0064, at `v = 0`. (This degree was run six times before, to measure the time and after
-  repairs of the program, two of them before the rule was filed. So it is no blind test. No other degree was run with this program.)
+  the smallest margin 0.0064, at `v = 0`. (This degree was run seven times before the run that counts, to measure the time, after
+  repairs of the program and to test `check_result.py`; two of these were before the rule was filed. So it is no blind test. No other degree was run with this program.)
 * `run`: all 60 degrees pass. The smallest margin of each degree lies between 0.004 and 0.015, and it is at `v = 0` or close to it. The thinnest
   degrees are between 12 and 25. Older programs without certified errors gave margins from 0.0057 (`d = 16`) to 0.0128 (`d = 69`).
 * Time: about 5 seconds for the parameters and 2 seconds for the run per degree, on one core. So ten minutes for `param`, five for `run`.
