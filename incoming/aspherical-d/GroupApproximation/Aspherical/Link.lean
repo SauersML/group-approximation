@@ -31,8 +31,8 @@ def pv (e : C × Bool) : S.U := S.ι (e.1.1, e.2)
 
 theorem pv_injective : Function.Injective (pv S C) := by
   intro e e' h
-  have h' := S.ι.injective h
-  exact Prod.ext (Subtype.ext (congrArg Prod.fst h')) (congrArg Prod.snd h')
+  obtain ⟨h1, h2⟩ := Prod.mk.inj (S.ι.injective h)
+  exact Prod.ext (Subtype.ext h1) h2
 
 /-- The function on the vertices with given values at the pairs, and `0` elsewhere. -/
 def pairs (a : C × Bool → ℝ) (v : S.U) : ℝ := ∑ e, if pv S C e = v then a e else 0
@@ -137,8 +137,10 @@ theorem eq_of_toFan (hC : G.IsClique (C : Set V)) {x x' : S.U → ℝ}
     rcases le_total (a e) 0 with h0 | h0
     · rw [max_eq_left (neg_nonneg.2 h0), max_eq_right h0, add_neg_cancel]
     · rw [max_eq_right (neg_nonpos.2 h0), max_eq_left h0, add_zero]
-  have e2 : (x + pairs S C fun e ↦ max (-a e) 0) = x' + pairs S C fun e ↦ max (a e) 0 :=
-    congrArg Subtype.val (@hf.injective ⟨_, hn⟩ ⟨_, hp⟩ e1)
+  have e2 : (x + pairs S C fun e ↦ max (-a e) 0) = x' + pairs S C fun e ↦ max (a e) 0 := by
+    have h3 : (⟨_, hn⟩ : CliqueCone S.H) = ⟨_, hp⟩ := hf.injective e1
+    have h4 := congrArg Subtype.val h3
+    exact h4
   have ha : ∀ e, a e = 0 := by
     intro e
     have h3 := congrFun e2 (pv S C e)
@@ -228,12 +230,13 @@ theorem exists_local_inverse (hC : G.IsClique (C : Set V)) {m : ℕ}
     (show IsHomeomorph fun x : CliqueCone S.H ↦ ∑ v, x.1 v • S.w v from S.fan)
   have hr' : ∀ z, S.toFan (inv z).1 = z := hr
   have h1 : pairs S C (fun _ ↦ 1) ∈ CliqueCone S.H := by
-    have h := add_pairs_mem hC zero_mem_link (a := fun _ ↦ 1) fun _ ↦ zero_le_one
+    have h := add_pairs_mem (S := S) hC zero_mem_link (a := fun _ ↦ 1) fun _ ↦ zero_le_one
     rwa [zero_add] at h
   obtain ⟨u, hu⟩ : ∃ u, u = S.toFan (pairs S C fun _ ↦ 1) := ⟨_, rfl⟩
   have hinvu : (inv u).1 = pairs S C fun _ ↦ 1 := by
     rw [hu]
-    exact congrArg Subtype.val (hl ⟨_, h1⟩)
+    have h2 := congrArg Subtype.val (hl ⟨_, h1⟩)
+    exact h2
   have hπs : ∀ a : C × Bool → ℝ, π (S.toFan (pairs S C a)) = 0 := by
     intro a
     rw [toFan_pairs, map_sum]
@@ -254,13 +257,17 @@ theorem exists_local_inverse (hC : G.IsClique (C : Set V)) {m : ℕ}
   have hs0 : 0 < s := hs0
   have hPs : Continuous fun z : EuclideanSpace ℝ (Fin m) ↦ (inv (s • σ z + u)).1 :=
     hP.comp (continuous_const.prodMk continuous_id)
-  refine ⟨fun z ↦ s⁻¹ • ((inv (s • σ z + u)).1 +
-    pairs S C fun e ↦ -(inv (s • σ z + u)).1 (pv S C e)), ?_, hs.mono fun z hz ↦ ⟨?_, ?_⟩⟩
-  · refine continuous_const.smul (hPs.add (continuous_pi fun v ↦ ?_))
+  have hQ : Continuous fun z : EuclideanSpace ℝ (Fin m) ↦
+      pairs S C fun e ↦ -(inv (s • σ z + u)).1 (pv S C e) := by
+    refine continuous_pi fun v ↦ ?_
+    unfold pairs
     refine continuous_finsetSum _ fun e _ ↦ ?_
     split_ifs
     · exact ((continuous_apply (pv S C e)).comp hPs).neg
     · exact continuous_const
+  refine ⟨fun z ↦ s⁻¹ • ((inv (s • σ z + u)).1 +
+    pairs S C fun e ↦ -(inv (s • σ z + u)).1 (pv S C e)), ?_, hs.mono fun z hz ↦ ⟨?_, ?_⟩⟩
+  · exact (hPs.add hQ).const_smul s⁻¹
   · exact sub_pairs_mem (inv _).2 hz (inv_nonneg.2 hs0.le)
   · have hπu : π u = 0 := by
       rw [hu]
@@ -275,7 +282,7 @@ theorem statementLink : StatementLink := by
   intro V I _ G S C hC
   have hb : LinearIndependent ℝ fun e ↦ S.w (pv S C e) := by
     refine Fintype.linearIndependent_iff.2 fun a ha ↦ ?_
-    refine (eq_of_toFan hC zero_mem_link zero_mem_link (a := a) ?_).2
+    refine (eq_of_toFan (S := S) hC zero_mem_link zero_mem_link (a := a) ?_).2
     rw [ha, add_zero]
   have hm : Fintype.card I - 2 * C.card = Fintype.card I - Fintype.card (C × Bool) := by
     rw [Fintype.card_prod, Fintype.card_coe, Fintype.card_bool, mul_comm]

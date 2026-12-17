@@ -384,6 +384,7 @@ def bad (G : SimpleGraph V) {U : Type} (H : SimpleGraph U) (ι : V × Bool ↪ U
     Finset ((V × Bool) × (V × Bool)) :=
   Finset.univ.filter fun e ↦ H.Adj (ι e.1) (ι e.2) ∧ ¬ (e.1.1 = e.2.1 ∨ G.Adj e.1.1 e.2.1)
 
+open Classical in
 theorem mem_bad {U : Type} {H : SimpleGraph U} {ι : V × Bool ↪ U}
     {e : (V × Bool) × (V × Bool)} :
     e ∈ bad G H ι ↔ H.Adj (ι e.1) (ι e.2) ∧ ¬ (e.1.1 = e.2.1 ∨ G.Adj e.1.1 e.2.1) := by
@@ -448,8 +449,8 @@ theorem statementD : StatementD := by
     ?_ ?_ octa_complete le_rfl
   · exact fun a b hab _ ↦ octa_adj.2 fun h ↦ hab (Sum.inl.inj h)
   · intro a
-    change Pi.single (Sum.inl a) (if true = true then (1 : ℝ) else -1) = Pi.single (Sum.inl a) 1
-    rw [if_pos rfl]
+    have h : (if true = true then (1 : ℝ) else -1) = 1 := if_pos rfl
+    exact congrArg (Pi.single (M := fun _ : (V × Bool) ⊕ Fin k ↦ ℝ) (Sum.inl a)) h
 
 end
 
