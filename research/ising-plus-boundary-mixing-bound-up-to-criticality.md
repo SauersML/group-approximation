@@ -1,0 +1,36 @@
+---
+rg: 2
+id: ising-plus-boundary-mixing-bound-up-to-criticality
+kind: claim
+root: true
+title: "In dimension d >= 3 with all-plus boundary, Glauber dynamics for the Ising model in a box of side L mixes in time exp(L^(d-2) (log L)^C) at every temperature below the critical one (open, with a draft of a proof)"
+distinct_from:
+  ising-plus-boundary-mixes-fast-in-higher-dimensions: "That is the whole question, a time polynomial in L. The bound here is far weaker."
+  cold-ising-mixes-fast-in-every-dimension: "That is a polynomial bound at low temperature. Here the bound is weaker, and the temperature is any one below the critical one."
+---
+
+**OPEN.** **A written proof exists; nobody but its author has read it.** The draft is `research/artifacts/drafts-1217/ising-plus-boundary-mixing-bound-up-to-criticality-draft.md`. It was written by an AI agent. Until a reader has confirmed it, nothing on this page counts as proved.
+
+**In plain words.** Below the critical temperature a block of minus spins inside a sea of plus spins should disappear in a time that is a power of its side length. This page does not claim that. It claims a first step at every such temperature: the time is at most exponential in a power of `L` that is smaller by one than the surface of the block, up to logarithms.
+
+## Statement
+
+**To be proved.** Let `d ≥ 3` and `β > β_c(d)`. There is a constant `C`, depending on `d` and `β`, with the following two properties for all large `L`.
+
+1. **The interface.** In every box with sides at most `10L`, let the outside be plus from some level on upwards and minus below it. Then at height more than `(log L)^C` above this level the mean of each spin is as with plus everywhere outside, up to a negative power of `L`, and the mirror image holds below. The power is arbitrary; `C` depends on it.
+2. **Mixing.** In the box with side `L` and all spins outside equal to plus, let each spin be drawn anew at rate one from its conditional law given its neighbours. Then the mixing time is at most `exp(L^(d-2) (log L)^C)`.
+
+## The idea
+
+- **The interface looks the same above every point.** In a slab, periodic to the sides and with a change of sign from top to bottom, the columns are coupled like vector spins. The infrared bound of J. Fröhlich, B. Simon and T. Spencer says that any two columns look alike on pieces of length `(log L)^3`. This holds at every temperature. The slab and the use of this bound for columns are due to J. Jiang and S. Lang (https://arxiv.org/abs/2611.27805), who prove with it that in dimension 4 and higher a flat interface does not become rough.
+- **One sheet, no long fingers.** Coarse graining in the random-cluster model shows that the interface crosses the slab once and not three times. A long finger can be cut off where it is thin.
+- **From the slab to a box.** Correlation inequalities compare a box, also next to its walls, with the slab above a floor.
+- **Mixing.** The interface is driven through the box as in `cold-ising-mixes-fast-in-every-dimension`. Only a layer of thickness `(log L)^C` around it is slow, and there the trivial bound gives `exp(L^(d-2) (log L)^C)`.
+
+## Compared with earlier theorems
+
+- **Low temperature.** For large `β` a bound `exp(L^(d-2+o(1)))` is reported in the introduction of https://arxiv.org/abs/1012.1271 (E. Lubetzky, F. Martinelli, A. Sly, F. Toninelli). There the claim here is no real progress. For dimension 3 a polynomial bound is proved in `cold-ising-plus-boundary-mixes-fast-in-dimension-3`.
+- **Between the low-temperature range and the critical temperature** we found only the trivial bound, exponential in `L^(d-1)`, for plus boundary and the worst start.
+- **The interface at low temperature.** R. Dobrushin (1972) proved that it is rigid. W. Zhou (https://arxiv.org/abs/1901.05787) proves for boxes in any direction that it stays within a distance of order `(log L)^2` of a set defined by paths of plus and minus spins.
+
+**Status.** The draft was written by an AI agent on 2026-12-17, and nobody else has read it. It uses results of H. Duminil-Copin, S. Goswami and A. Raoufi (https://arxiv.org/abs/1808.00439), of A. Pisztora (1996) and of T. Bodineau (2005); the last two we know only as quoted in the first. The search of 2026-12-17 showed no earlier proof of either statement: arXiv's own search (15 queries on interfaces, surface tension, roughening, infrared bounds and mixing with plus boundary). We read the titles, and the abstracts of the closest papers. Not searched for these two statements: MathSciNet, zbMATH, theses and the web at large.
