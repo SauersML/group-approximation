@@ -145,10 +145,12 @@ theorem isWeakEq_discrete_iff {S T : Type u} (f : S → T) :
     intro s s' e
     exact (hl s).symm.trans ((congrArg (fun t => b.app (op ⦋0⦌) t) e).trans (hl s'))
   · intro t
-    have e := (h.hom_discrete (ULift.{u} Prop)).2 (discreteMap fun _ => ⟨True⟩)
-      (discreteMap fun t => ⟨∃ s, f s = t⟩)
-      (SSet.hom_ext fun _ => ConcreteCategory.hom_ext _ _ fun s =>
-        congrArg ULift.up (propext ⟨fun _ => ⟨s, rfl⟩, fun _ => trivial⟩))
+    have h1 : ∀ s : S, (⟨True⟩ : ULift.{u} Prop) = ⟨∃ s', f s' = f s⟩ := fun s =>
+      congrArg ULift.up (propext ⟨fun _ => ⟨s, rfl⟩, fun _ => trivial⟩)
+    have h2 : discreteMap f ≫ discreteMap (fun _ : T => (⟨True⟩ : ULift.{u} Prop)) =
+        discreteMap f ≫ discreteMap (fun t : T => (⟨∃ s, f s = t⟩ : ULift.{u} Prop)) :=
+      SSet.hom_ext fun _ => ConcreteCategory.hom_ext _ _ fun s => h1 s
+    have e := (h.hom_discrete (ULift.{u} Prop)).2 _ _ h2
     have e' : (⟨True⟩ : ULift.{u} Prop) = ⟨∃ s, f s = t⟩ :=
       ConcreteCategory.congr_hom (congr_app e (op ⦋0⦌)) t
     exact (congrArg ULift.down e').mp trivial
@@ -249,22 +251,26 @@ def ofMonoid (n : ℕ) : SymMonInfCat.{u} n where
       refine (e _ i c).trans ?_
       exact congrArg (entry z i) (Subsingleton.elim (0 : Fin 1) c)
   segal m K i k := isWeakEq_of_bijective _ fun L => by
+    have e1 := monoidPresheaf_line (A := A) m K i (SimplexCategory.δ (Fin.last (k + 1))).op L
+    have e2 := monoidPresheaf_line (A := A) m K i (SimplexCategory.mkOfSucc (Fin.last k)).op L
+    have e3 := monoidPresheaf_line (A := A) m K i
+      (SimplexCategory.const ⦋0⦌ ⦋k⦌ (Fin.last k)).op L
+    have e4 := monoidPresheaf_line (A := A) m K i (SimplexCategory.const ⦋0⦌ ⦋1⦌ 0).op L
     constructor
     · intro x y h
       have h' := congrArg (fun z => z.1.1) h
-      exact (monoidPresheaf_line m K i _ L x).symm.trans (h'.trans (monoidPresheaf_line m K i _ L y))
+      exact (e1 x).symm.trans (h'.trans (e1 y))
     · rintro ⟨⟨a, b⟩, h⟩
-      have h' : a = b := (monoidPresheaf_line m K i _ L a).symm.trans
-        (h.trans (monoidPresheaf_line m K i _ L b))
-      refine ⟨a, Subtype.ext (Prod.ext (monoidPresheaf_line m K i _ L a) ?_)⟩
-      exact (monoidPresheaf_line m K i _ L a).trans h'
+      have h' : a = b := (e3 a).symm.trans (h.trans (e4 b))
+      exact ⟨a, Subtype.ext (Prod.ext (e1 a) ((e2 a).trans h'))⟩
   complete m K i _ := isWeakEq_of_bijective _ fun L => by
+    have e := monoidPresheaf_line (A := A) m K i (SimplexCategory.const ⦋3⦌ ⦋0⦌ 0).op L
     constructor
     · intro x y h
       have h' := congrArg (fun z => z.1) h
-      exact (monoidPresheaf_line m K i _ L x).symm.trans (h'.trans (monoidPresheaf_line m K i _ L y))
+      exact (e x).symm.trans (h'.trans (e y))
     · rintro ⟨t, ht⟩
-      exact ⟨t, Subtype.ext (monoidPresheaf_line m K i _ L t)⟩
+      exact ⟨t, Subtype.ext (e t)⟩
   globular _ _ _ _ _ _ _ := isWeakEq_of_bijective _ fun _ =>
     bijective_of_eq_self _ fun x => sumMap_some x
 
