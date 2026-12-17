@@ -9,7 +9,7 @@ distinct_from:
 
 **Setting.** `X` generates a free circle action of period `P` on a three-manifold with quotient a surface `B`. `t` is a 1-form with `t(X) = 1`, `|dt| <= L` and `|X| <= 2`. Every unit vector of `B` has at every point above it a lift `e` with `t(e) = 0` and `|e| <= C`. The form `t` need not be invariant.
 
-**Theorem A.** If the manifold is `S^3` and `B` is the round sphere of area 1, then `P <= L C^2 exp(c L C)` with a universal constant `c`.
+**Theorem A.** If the manifold is `S^3` and `B` is the round sphere of area 1, then `P <= L C^2 exp(c L C)` with a universal constant `c`. The value `c = 2` will do.
 
 **Theorem B.** Let `B` be any surface, and suppose that the flow for the time `T'` preserves `t`. Let `D` be a region of `B` that is star-shaped about a centre, with radius at most `d` and area `a`. Let `c` be a closed curve over `D` with `t(c') = 1` that projects once around the edge of `D`, whose length is `q`, and that is contractible over `D`. Then its duration `y` satisfies
 

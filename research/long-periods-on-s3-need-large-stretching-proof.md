@@ -17,7 +17,7 @@ Let `s` be the section over `B` minus the south pole that is horizontal along al
 
 So `|k_f'| <= L C^2 |d/df| + 2LC |k_f|`, and `k_f = 0` at the north pole. Hence the integral of `|k_f|` over the circle at distance `r` is at most `L C^2 exp(2LCr)` times the area inside.
 
-Near the south pole the bundle is trivial, `t = dz + A` with `A` bounded and `z` of period `P`. The section winds once around the fibre there, because the Euler number is 1 or -1. So the integral of `k` over a small circle around the south pole is `P` or `-P`, up to an error that goes to 0 with the circle. The area inside is at most 1, and `r` is at most half the length of a great circle, a universal number. This is Theorem A. QED
+Near the south pole the bundle is trivial, `t = dz + A` with `A` bounded and `z` of period `P`. The section winds once around the fibre there, because the Euler number is 1 or -1. So the integral of `k` over a small circle around the south pole is `P` or `-P`, up to an error that goes to 0 with the circle. The area inside is at most 1, and `r` is at most half the length of a great circle, which is `π^(1/2)/2 < 1`. So `P <= L C^2 exp(2LC)`. This is Theorem A. QED
 
 ## Theorem B
 

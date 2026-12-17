@@ -18,6 +18,8 @@ distinct_from:
 - A. K. Vijayakumar, *The Gottschalk Conjecture*, arXiv:1109.5245 (2011, 66 pages, one version, not withdrawn) claims that there is none: a minimal flow would have a transverse foliation, and Novikov's theorem gives it a compact leaf. *We read only the abstract and did not check the proof.*
 - Later papers still call the question open: J. Fish and H. Hofer, arXiv:1812.06554 (2018), who exclude minimal flows on compact regular energy levels in R^4, and arXiv:1912.12858 (2019). *(Excerpts only.)* We found no source from 2024 to 2026 that settles it.
 - Flows without closed orbits exist on the three-sphere (K. Kuperberg), but her examples have a minimal set that is not the whole sphere.
+- H. Seifert (1950): a flow that is `C^0`-close to the Hopf flow has a closed orbit. So a minimal flow has to be far from the Hopf flow. *(Search result only.)*
+- A. Fathi and M. Herman (1977): `S^3 x S^3` has a smooth minimal flow. *(Search result only.)*
 - Other closed three-manifolds have minimal flows, for example nilmanifolds, and the unit tangent bundles of closed hyperbolic surfaces (the horocycle flow).
 
 Searched on 17 December 2026: six web searches, read in excerpts. Not searched: zbMATH, MathSciNet.
@@ -26,7 +28,7 @@ Searched on 17 December 2026: six web searches, read in excerpts. Not searched: 
 
 - `hopf-conjugates-with-all-fibres-long`: a circle fibration of the three-sphere can be deformed so that all fibres become as long as one likes.
 - `long-periods-on-s3-need-large-stretching`: this is impossible with bounded geometry. On other manifolds it is possible, and there it leads to horocycle flows.
-- `minimal-flow-on-s3-has-no-invariant-plane-field`: a minimal flow on the three-sphere of class C^1 leaves no C^1 plane field that contains it invariant. So it cannot look like a horocycle flow or a nilflow.
+- `minimal-flow-on-s3-has-no-invariant-plane-field`: a smooth minimal flow on the three-sphere leaves no smooth plane field invariant. If the plane field contains the flow, class C^1 is enough. So it cannot look like a horocycle flow or a nilflow.
 - `hopf-conjugates-with-dense-pieces-of-fixed-length`: one step with fibres as long as one likes in which every orbit piece of one fixed length is dense up to `e`.
 - `minimal-nilflows-are-not-limits-of-circle-fibrations`: on the circle bundles over the torus, minimal nilflows are not limits of circle fibrations.
 
