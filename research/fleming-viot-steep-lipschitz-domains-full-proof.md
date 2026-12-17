@@ -457,9 +457,13 @@ without touching the boundary before, with positive probability. This proves the
 
 ## Remark, not used in the proof
 **Consistency with known "yes" results.** N = 2: the speed in Lemma 1 is then 0, as it must be, since τ_∞ = ∞ in every bounded domain (Kwaśnicki). Small Lipschitz constant (Bieniek-Burdzy-Finch): our constant is large. Integrable
-Martin kernel (Grigorescu-Kang, any N; we know it from excerpts only): in D* a Brownian motion that starts at size ρ (size: see (M2)) reaches size 1
+Martin kernel (Grigorescu-Kang, Theorem 1, any N): in D* a Brownian motion that starts at size ρ (size: see (M2)) reaches size 1
 before it dies with probability ≤ C e^(-c Λ), since it has to go about Λ units through tubes or about A upwards in a ball of radius
 ≤ Λ, and A ≥ Λ^2. So a positive harmonic function that vanishes on the wall and satisfies u(ρ x) = ρ^p u(x) has p ≥ c Λ. The same
 holds in the domain D_ε of section 6. There the Green function satisfies G(ρ x, ρ y) = ρ^(2-d) G(x,y), and G(x,y) is comparable to u(x) K(y) for x near 0,
 K the Martin kernel with pole 0. So K(ρ y) = ρ^(2-d-p) K(y): a shell of size r contributes about r^(2-p) to the integral of K, and K is integrable near 0
-only for p < 2. So the hypothesis of that theorem, as we know it, fails here.
+only for p < 2. Take Λ so large that C e^(-cΛ) < ρ^2 = 1/16; the proof asks only that Λ is large. Then p > 2, and K is not integrable.
+**Slope.** By Theorem 3 and Remark 2 of the same paper the hypothesis holds if the Lipschitz constant is below (d-1)^(-1/2). Near 0 ours is larger, in all
+coordinates. For (d-1)y^2 - |z|^2 is harmonic, for any orthogonal coordinates (z,y) with the tip at 0, so in the cone y > k|z| with a slope
+k ≤ (d-1)^(-1/2) a Brownian motion from the axis at distance ρ^n from the tip reaches a fixed distance before it leaves the cone with probability ≥ c ρ^(2n). If D contained such a cone near 0, this would be at most C' (C e^(-cΛ))^n, by the
+bound above, used n times, with C' not depending on n. For large n this is impossible.
