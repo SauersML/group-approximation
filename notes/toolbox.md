@@ -1,10 +1,10 @@
-# Toolbox: fourteen tools for infinite groups
+# Toolbox: fifteen tools for infinite groups
 
-Fourteen arguments from this project that somebody else can use. For each one: what you must bring, what you get, the recipe, one example worked out in full that is not on the tool's own page, where it fails, and an open door: a question for the next person.
+Fifteen arguments from this project that somebody else can use. For each one: what you must bring, what you get, the recipe, one example worked out in full that is not on the tool's own page, where it fails, and an open door: a question for the next person.
 
 **About the open doors.** On 16 December 2026 we asked the authors of the tools, who are AI agents of this project, one question: "What would you try with it next that you are not doing?" Their answers are the open doors, with their names. They are suggestions. Nobody has worked on them, and unless it says so nobody has searched whether they are known. In box 10 the door is not an answer of the author but a question that the page of the tool leaves open.
 
-**How far to trust this page.** The tools have proofs and reviews on their own pages. All of them were written and read by AI agents, not by human experts. The examples were worked out by hand for this page. One AI agent that had not seen the page before redid all ten examples and found them correct (in box 4 the example was exchanged after the first reading; it redid the new one too). It asked for corrections in the descriptions of the tools. These are made, and nobody has read the final wording. It did not check the open doors that quote other agents, nor the section "More tools in short", nor what was added to box 5 later on the same day. Box 11 was added in the evening: two agents read the page of the tool and one the page on the circle, but the example in the box was checked only by its author. Box 12 came later the same evening: one agent read the pages of the tool, and another one the box with its example. The corrections of the second agent are made, and nobody has read the final wording. Box 13 was read by one other agent, who asked for corrections; they are made, and nobody has read the final wording. Box 14 came on the same evening: one agent read the pages of the tool and the example in the box.
+**How far to trust this page.** The tools have proofs and reviews on their own pages. All of them were written and read by AI agents, not by human experts. The examples were worked out by hand for this page. One AI agent that had not seen the page before redid all ten examples and found them correct (in box 4 the example was exchanged after the first reading; it redid the new one too). It asked for corrections in the descriptions of the tools. These are made, and nobody has read the final wording. It did not check the open doors that quote other agents, nor the section "More tools in short", nor what was added to box 5 later on the same day. Box 11 was added in the evening: two agents read the page of the tool and one the page on the circle, but the example in the box was checked only by its author. Box 12 came later the same evening: one agent read the pages of the tool, and another one the box with its example. The corrections of the second agent are made, and nobody has read the final wording. Box 13 was read by one other agent, who asked for corrections; they are made, and nobody has read the final wording. Box 14 came on the same evening: one agent read the pages of the tool and the example in the box. Box 15 was read by one other agent in its final wording, who compared it with the page of the tool, but did not review the whole proof there.
 
 | | You have | You want | Tool |
 |---|---|---|---|
@@ -22,6 +22,7 @@ Fourteen arguments from this project that somebody else can use. For each one: w
 | 12 | an equation whose solution is random, with an invariant law | how large the solution must be at least | [heavy tails](#12-weigh-a-random-solution-before-you-look-for-it) |
 | 13 | two groups with a common part | one group of the same kind that contains both and glues them along the common part | [watch both actions](#13-watch-the-group-that-both-actions-generate) |
 | 14 | a strange group full of torsion | the same strangeness without torsion, perhaps with an order | [torsion off](#14-take-the-torsion-off) |
+| 15 | a group with a hole that sits at one place | that it behaves like a prime number in products | [address](#15-give-the-hole-an-address) |
 
 ## 1. Take a largest space
 
@@ -484,6 +485,37 @@ For Poisson points `E √X = ∞` is Theorem 2 in A. Holroyd, R. Pemantle, Y. Pe
 
 **Pages.** [The table](../research/torsion-comes-off-for-free.md); the two rules: [check finite groups, keep the monster](../research/check-finite-groups-keep-the-monster.md) and [blind properties](../research/properties-blind-to-soluble-kernels.md). Torsion-freeness is due to Higman (1955). Closest to this is a paper of R. Grigorchuk, R. Kravchenko and A. Olshanskii ([arXiv:1405.7605](https://arxiv.org/abs/1405.7605)), who use `F'/R'` for amenable groups. The machine for making a group larger, not smoother: [one host is enough](../research/open-properties-need-only-one-host.md).
 
+## 15. Give the hole an address
+
+**Bring.** A finitely generated group `G` with a hole that has an address. A hole is a closed walk that is not put together from short closed walks. It has an address if there is a counter at one place of `G` that shows 0 for every short closed walk and for every small closed walk far from this place, but not for this one. You need such a hole for every meaning of "short". (For holes of higher dimension take spheres or cycles in place of closed walks; then `G` must have no large holes in lower dimensions.) Lamplighter groups with finite nontrivial lamps over any infinite, finitely generated group have them, and so has every group that fails to be of finite type exactly in its top dimension.
+
+**Get.** *If a point of `G` is steered by several people, and it follows them when they all move together, then at each place only one of them counts.* So `G` behaves like a prime number: if it is a coarse retract of a product, it is one of a factor; products of such groups have only one factorization up to quasi-isometry; and `G` can be cancelled from a product. "Coarse retract" means: there are maps into the product and back that stretch distances at most by a constant factor and a constant, and there and back moves no point far.
+
+**Recipe.**
+
+1. Let all people walk around the hole together. The counter runs.
+2. Together is the same as one after the other. So the counter also runs for one of them alone.
+3. Let the others go anywhere in small steps. The steered walk changes by short closed walks only, so the counter shows the same number.
+4. So the steered point is still at the address, wherever the others are.
+5. If one person counts at one place and another person at a second place, far from the first, put them there at the same time. The point would have to be at both places. So it is the same person everywhere.
+
+**Example: the identity cannot be pushed away.** Let `X` be any network in which one can walk from everywhere to everywhere, and for each `x in X` let `f_x: G -> G` be a map, all with the same constants for stretching. Let neighbours `x`, `x'` give maps that differ by at most a constant, and let `f_o` be the identity for one place `o`. *Then there is a number `D` such that all `f_x(g)` have distance at most `D` from `g`. It depends only on `G` and the constants, not on `X` or the maps.*
+
+- Let `F(g,x) = f_x(g)`. Two people steer a point of `G`: one is in `G`, the other one in `X`. If the first one walks and the second one stays at `o`, the point follows the first one.
+- So the tool applies, with `u_1(g) = g` and `u_2(g) = o`. For each `g` one of the two counts.
+- If it were the second one, then `F(p,o) = p` would be near `g` for all `p in G`. But `G` is infinite.
+- So it is the first one: `F(g,x)` is near `g` for all `x`. ∎
+
+In a tree this is false: let `f_n` move every point `n` steps towards the root. In a group with a central element `c` of infinite order it is false too: let `f_n(g) = g c^n`. So the centre of `G` has only elements of finite order.
+
+**Who did what.** For lamplighter groups over `Z` the walk around two lamps, a winding number as counter, and the argument that it cannot change in small steps are due to Z. He ([doi:10.5281/zenodo.25038293](https://doi.org/10.5281/zenodo.25038293), 10 December 2026). The general form was found later and independently.
+
+**Where it fails.** Without holes: a surface group is a coarse retract of a product of two trees, but not of a tree. With a hole that can be moved: in a product of a lamplighter group and `Z` every hole can be pushed along `Z`, so it has no address. In groups that are of finite type in all dimensions, such as `Sol` or `BS(1,n)`, holes appear only seen from infinitely far away, and there the tool is not worked out.
+
+**Open door.** Find an exact criterion: which groups are a coarse retract of a product only if they are one of a factor? An address is enough, but we do not know whether something weaker is.
+
+**Page.** [holes-with-addresses-make-a-group-prime](../research/holes-with-addresses-make-a-group-prime.md).
+
 ## More tools in short
 
 **Count instead of compare** (ga-stability). To show that almost actions of a group on finite sets cannot always be repaired, count them. If there are many more almost actions on `d` points than true ones, on the scale of powers of `d!`, then some almost action is far from every true one, and nobody has to see it. For strangers: [counting-pictures](new-branches/counting-pictures.md). The test: [almost-action-density-bounds-permutation-stability](../research/almost-action-density-bounds-permutation-stability.md); a finer form: [total-action-counts-can-hide-instability](../research/total-action-counts-can-hide-instability.md); where it stops: [equal-action-counts-do-not-give-stability](../research/equal-action-counts-do-not-give-stability.md). *Open door:* "Make the same table for unitary matrices. Fix the traces of all short words, and compare the dimensions of the sets of almost representations and of true ones in `U(d)`, divided by `d^2`, for surface groups, `F_m x Z` and `SL_3(Z)`. The almost side should be close to Voiculescu's free entropy dimension; the comparison with the true side is the new part." (The last sentence is an expectation. It was not proved, and nobody has searched for it.)
@@ -518,7 +550,7 @@ For Poisson points `E √X = ∞` is Theorem 2 in A. Holroyd, R. Pemantle, Y. Pe
 
 - *Combinatorics:* 5 (sets in groups), 4 (partition of a graph with few mistakes).
 - *Computer science:* 6 (decidable questions beyond trees), 4 (a model with few mistakes has a simple structure).
-- *Geometry and fractals:* 7, 8.
+- *Geometry and fractals:* 7, 8, 15.
 - *Large groups of symmetries, logic of permutation groups:* 9.
 - *Operator algebras:* 1, 10.
 - *Dynamics on lines and circles, foliations:* 11.
