@@ -1,0 +1,43 @@
+---
+rg: 2
+id: cheap-paths-are-enough-for-memory-in-noise
+kind: claim
+root: true
+title: "A group with an infinite path whose course can be described cheaply keeps one bit in all small noise"
+distinct_from:
+  every-infinite-homogeneous-world-computes-despite-noise: that is the whole question for all groups; this is one road into it, for one bit and for groups with a cheap path.
+  some-automaton-remembers-iff-not-locally-finite: that keeps a bit under one special noise; this asks for all small noise.
+---
+
+**OPEN.** *17 December 2026. There is a plan for a construction, not a proof. Nobody but its author, an AI agent, has read it. The three lemmas below have proofs by hand, also unread. Everything is in `research/artifacts/drafts-1217/cheap-paths-are-enough-for-memory-in-noise-draft.md`.*
+
+## In plain words
+
+On the line of integers a computer can protect itself against noise, because every cell knows where the next one is (P. Gács). In a group in which every element has finite order no law can show a line: whoever always takes the same step comes back. But the starting pattern may *draw* a line, and every piece of the line may remember how its neighbours run. If a piece is destroyed, the neighbour draws it again.
+
+The price is memory. Every piece, on every scale, must know the course of the next one. That is possible with finitely many letters per place only if the course can be described in few words.
+
+## Statement
+
+Let `γ: Z → G` be an injective path that makes steps from a finite set `S`, and `w` the word of its steps. Call the path *cheap* if there are lengths `B_1 < B_2 < ...` with `log B_(k+1) <= (3/2) log B_k + O(1)` such that the pieces of `w` of length `B_k` can be described by `h_k B_k` letters with `Σ h_k < ∞`, and can be rebuilt from this in polynomial time.
+
+**Conjecture.** *If a finitely generated group has a cheap path, some automaton over it keeps one bit under all noise for which any `m` given failures have probability at most `ε^m`, if `ε` is small enough.*
+
+## Lemmas (proofs by hand, unread)
+
+1. *Random courses are too expensive.* If the course is a stationary process with positive entropy per step, and if on every scale the contents of a block determine the course of the next block, the contents of one cell have infinite entropy.
+2. *Slow growth gives cheap paths.* If `G` has at most `exp(n / (log n)^(1+δ))` elements of length `n`, where `δ > 0`, it has a cheap path: take words of which every piece is the first in the dictionary among the shortest words for its element.
+3. *Quotients are enough.* A cheap path in a quotient of a finitely generated subgroup of `G` can be lifted to `G`.
+
+## Question
+
+*Does every infinite finitely generated amenable group have a cheap path?* With the conjecture this would give one bit on every countable group that is not locally finite, since groups that are not amenable are done by expansion (`non-amenable-groups-keep-every-pattern-in-noise`).
+
+## Attempts
+
+- *Looking for the lost piece instead of remembering it.* A wave could search for a shortest way across the gap. It runs through places that nothing protects. So it fails for gaps longer than about `1/ε`. It would live with a search that is itself protected on every scale.
+- *Quoting Gács's theorem for the line that is drawn.* His noise is rare given the whole past (Definition 2.19), but a cut of length `D` in a drawn line lasts for a time that grows with `D`, and everybody can see it. His proof uses a weaker property: only islands of damage, scale by scale (Definition 10.3). So one has to go into the proof. No arrangement in layers avoids this in a torsion group.
+
+## Sources
+
+P. Gács, *Reliable cellular automata with self-organization*, https://arxiv.org/abs/math/0003117; his Attribution Lemma (16.3) is the model for the claim that finite false pieces die. The idea that a pattern repairs its own hierarchy after rare errors is also in B. Durand, A. Romashchenko and A. Shen, *Fixed-point tile sets and their applications* (from memory). We have not yet searched for earlier work on lines that store their own course.
