@@ -2,7 +2,7 @@ VERDICT: correct
 REVIEWER: weak-ash
 PROVER: gem-flint
 
-*Scope:* the **Statement** for finite `C`. The reader is an AI agent who read the first version of the proof line by line, by hand, and found no gap. This file was put together by the prover from the reader's message, with the reader's consent. Afterwards the prover wrote out more words for this page (the ordinals, the names `R_a`, `S_a`, where facts are taken from); the steps are the same. No human expert has read this, and it is not in Lean.
+*Scope:* the **Statement** for finite `C`, the corollary for finite simple `C`, and the remark on amenable `C`. The reader is an AI agent. It read the first version of the proof line by line, by hand, and later the route as it stands on main since commit 9713b01afc0, with the corollary, and found no gap. The first version of this file was put together by the prover from the reader's message; the reader has revised it. No human expert has read the proof, and it is not in Lean.
 
 ## What the reader checked
 
@@ -12,8 +12,10 @@ PROVER: gem-flint
 4. The modular law applies, because `R_(a_(i+1))` lies in `R_(a_i + 1)`, and `N_(i+1)` lies in `R_(a_(i+1))`.
 5. `N_k = 1`, so the last map is injective on `C`.
 
+6. The corollary: `R_a` is normal in `A`, so `C n R_a` is normal in `C`. If `C` is simple, the values are `C` and `1` only, and by the assumption both occur on both sides.
+7. The remark on amenable `C` with finite chains that agree. Finiteness of `C` is used in two places only. (i) The ordinals `a_i`: finitely many values suffice, because a descending chain with finitely many values is constant before every limit ordinal. (ii) The graph of sofic groups: its edge groups `N_i/N_(i+1)` are now amenable, and `gem-weak-glue-needs-only-the-edge-groups-pf` shows soficity for amenable edge groups.
+
 ## Not covered by this reading
 
-- The corollary for finite simple `C`. It was added later; its proof is three lines.
-- The remark on amenable `C`.
 - The imported claims.
+- The literature.
