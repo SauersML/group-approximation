@@ -30,7 +30,10 @@ claim is the 3-manifold case of that alternative.
   claim from `fpbs-normal-subgroup-bounded-cost-fixed-price-one`, using
   virtual fibering, the fixed price `2g-1` of surface groups, and
   finite-index transfer (`fpbs-fibered-3-manifold-cost-inputs`). **Where it
-  waits:** the extension statement is open. Theorem A
+  dies:** the extension statement is false, even for free normal subgroups of finite
+  rank (`openai-group-without-fixed-price-is-free-by-cyclic`, 17 December 2026).
+  So a proof has to use more about the surface group than that it is finitely
+  generated and has fixed price. Theorem A
   (`fpbs-quotient-split-actions-have-cost-one`) gives cost one only for
   actions with a free finite-cost factor of `Z`, and the Bernoulli shift has
   none (`fpbs-quotient-split-not-bernoulli-contained`).

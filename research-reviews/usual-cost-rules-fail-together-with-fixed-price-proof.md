@@ -73,3 +73,5 @@ One AI agent that had not written the pages read them on 16 December 2026. It re
 # Note of the author
 
 All repairs asked for under "Errors and gaps" and "Pages in P/new" were made after this report. The reader has not seen the repaired text.
+
+On 17 December 2026 the first item under "What stays open" on the claim page was changed: the case of a finitely generated `N` is now decided by `openai-group-without-fixed-price-is-free-by-cyclic`. The reader has not read this. No statement and no proof changed.

@@ -44,8 +44,8 @@ at least `1 + η`, and `X x Z/M`, where `Γ` moves `Z/M` through `χ`, has cost 
 `fpbs-normal-subgroup-bounded-cost-fixed-price-one` and `fpbs-bounded-cost-outer-cyclic-extension-price-one` (6).
 
 **What stays open.**
-- *Item 6 for finitely generated `N`.* Our `N` is not finitely generated. So it stays open whether a finitely generated infinite normal subgroup of infinite index forces fixed price
-  one. The groups of closed hyperbolic 3-manifolds are of this kind, up to finite index. (Gaboriau's theorem, that *some* free action then has cost one, is not touched.)
+- *Item 6 for the groups of closed surfaces.* Our `N` is not finitely generated. That it can also be free of rank 199, for another map of `Γ` to `Z`, is shown in `openai-group-without-fixed-price-is-free-by-cyclic` (added on 17 December 2026). For the group of a closed surface as `N` the question
+  stays open. The groups of closed hyperbolic 3-manifolds are of this kind, up to finite index. (Gaboriau's theorem, that *some* free action then has cost one, is not touched.)
 - *Item 3 for weak equivalence classes in place of measures on `L^Γ`:* `fpbs-bernoulli-weak-class-cost-lsc`.
 - *Item 5 for other malnormal pairs*, for example `<a, b a b^-2>` in the free group on `a, b`.
 - *Items 1 and 2 for groups with property (T).* `Γ` maps onto `Z`, so it does not have this property.

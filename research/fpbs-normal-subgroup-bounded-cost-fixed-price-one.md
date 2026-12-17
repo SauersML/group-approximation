@@ -5,6 +5,7 @@ kind: claim
 title: An infinite normal subgroup of infinite index with uniformly bounded action cost forces fixed price one
 refuted_by:
   - usual-cost-rules-fail-together-with-fixed-price
+  - openai-group-without-fixed-price-is-free-by-cyclic
 distinct_from:
   fpbs-factor-invariance-equals-fixed-price: that is the general equivalence between fixed price and cost invariance under free factor maps for a fixed group; this is a specific sufficient structural condition, an infinite normal subgroup of infinite index whose free actions have bounded cost, asserted to give fixed price one.
   fpbs-burnside-upper-cost-one: that is the numerical assertion c_n=1 for large odd Burnside groups; this is a general statement about group extensions, which would imply that assertion through the route fpbs-burnside-upper-cost-one-via-normal-closure but is not implied by it.
@@ -12,7 +13,7 @@ artifacts:
   - research/artifacts/fpbs/docs/normal-subgroup-fixed-price.md
 ---
 
-**REFUTED (2026-12-16)** by `usual-cost-rules-fail-together-with-fixed-price`, item 6: the kernel of a map of the rank-100 amalgam to `Z` has cost at most 100 in every free action, and the group does not have fixed price one. That kernel is not finitely generated. *For finitely generated `N` the statement stays open.* The main input is the theorem of OpenAI, *A group without fixed price*, 5 October 2026, not refereed (`fpbs-rank-100-amalgam-has-no-fixed-price`). The text below was written while this was open.
+**REFUTED (2026-12-16)** by `usual-cost-rules-fail-together-with-fixed-price`, item 6: the kernel of a map of the rank-100 amalgam to `Z` has cost at most 100 in every free action, and the group does not have fixed price one. That kernel is not finitely generated. **Since 17 December 2026 also refuted for finitely generated `N`**, by `openai-group-without-fixed-price-is-free-by-cyclic`: another map of the same group to `Z` has a free kernel of rank 199. A preprint of D. Goel of 13 December 2026 (https://doi.org/10.5281/zenodo.25185506, Theorem A) states the same with hyperbolic groups `F_r ⋊ Z`; we have not checked its proof and do not need it here. *For the group of a closed surface as `N` the statement stays open, and with it the case of closed hyperbolic 3-manifolds.* The main input is the theorem of OpenAI, *A group without fixed price*, 5 October 2026, not refereed (`fpbs-rank-100-amalgam-has-no-fixed-price`). The text below was written while this was open.
 
 **Statement (false).** Let `N` be an infinite normal subgroup of a countable group `Gamma`
 with `Gamma/N` infinite. Suppose there is `K < infinity` such that every

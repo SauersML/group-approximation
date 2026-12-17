@@ -14,6 +14,8 @@ artifacts:
   - research/artifacts/fpbs-normal-bounded-cost-quotient-trichotomy-2026-09-16.md
 ---
 
+**CLOSED (2026-12-17).** The target and the first premise, `fpbs-bounded-cost-outer-cyclic-extension-price-one`, are both false (`usual-cost-rules-fail-together-with-fixed-price`, `openai-group-without-fixed-price-is-free-by-cyclic`). The derivation itself stays valid, and cases (b) and (c) are open questions of their own. The text below was written before.
+
 Written derivation. It is Proposition R in Section 3 of the linked artifact.
 
 **Setup.**

@@ -12,7 +12,7 @@ artifacts:
   - research/artifacts/fpbs-normal-bounded-cost-quotient-trichotomy-2026-09-16.md
 ---
 
-**Status (2026-12-16): open.** The general statement of which this is a case, `fpbs-normal-subgroup-bounded-cost-fixed-price-one`, is now refuted, with quotient `Z` and a normal subgroup that is not finitely generated. That does not decide this case.
+**Status (2026-12-16): open.** The general statement of which this is a case, `fpbs-normal-subgroup-bounded-cost-fixed-price-one`, is now refuted, with quotient `Z`; the normal subgroup can even be free of finite rank (`openai-group-without-fixed-price-is-free-by-cyclic`). That does not decide this case.
 
 **OPEN.** Let `N` be an infinite normal subgroup of a countable group
 `Gamma`. Suppose every essentially free p.m.p. action of `N` has cost at most

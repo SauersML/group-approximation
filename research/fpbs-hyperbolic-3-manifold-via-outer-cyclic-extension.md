@@ -12,6 +12,8 @@ artifacts:
   - research/artifacts/fpbs-normal-bounded-cost-quotient-trichotomy-2026-09-16.md
 ---
 
+**CLOSED (2026-12-17).** The premise `fpbs-bounded-cost-outer-cyclic-extension-price-one` is false, also for free `N` of finite rank (`openai-group-without-fixed-price-is-free-by-cyclic`). The argument needs it only when `N` is the group of a closed surface. That case is open; for the monodromies that occur here it says, up to finite index, the same as the target. The text below was written before.
+
 Written derivation. It is Section 4 of the linked artifact.
 
 1. **Fibered cover.** Let `M` be a closed hyperbolic 3-manifold, and
@@ -38,7 +40,7 @@ Written derivation. It is Section 4 of the linked artifact.
 **Comparison.** This premise set is weaker than that of
 `fpbs-hyperbolic-3-manifold-fixed-price-via-normal-subgroup`, which needs the
 full `fpbs-normal-subgroup-bounded-cost-fixed-price-one`. Here only the
-cyclic-quotient case is open.
+cyclic-quotient case is used.
 
 This is dependency bookkeeping for a written deduction, not a formal
 verification.

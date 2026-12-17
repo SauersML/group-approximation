@@ -9,6 +9,8 @@ requires:
   - fpbs-fibered-3-manifold-cost-inputs
 ---
 
+**CLOSED (2026-12-17).** The premise `fpbs-normal-subgroup-bounded-cost-fixed-price-one` is false, also for free `N` of finite rank (`openai-group-without-fixed-price-is-free-by-cyclic`). The argument needs it only when `N` is the group of a closed surface. That case is open; for the monodromies that occur here it says, up to finite index, the same as the target. The text below was written before.
+
 Written derivation.
 1. Let `M` be a closed hyperbolic 3-manifold. By virtual fibering, a finite
    cover `M'` fibers over the circle with a closed fiber `S` of genus `g >= 2`.
