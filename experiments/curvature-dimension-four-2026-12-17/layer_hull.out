@@ -1,0 +1,5 @@
+seed 0 |G(0)| 3.3e-09 rank G 14 tangent 8 singular gap 4.1e-01/5.2e-09 left null 29 forms 15 min|tr(rho Q)| 9.37e-11 certificate lambda_min -2.22e-01 rank rho 8
+seed 1 |G(0)| 4.3e-10 rank G 14 tangent 8 singular gap 3.1e-01/6.3e-10 left null 29 forms 15 min|tr(rho Q)| 1.08e-03 certificate lambda_min 1.04e-03 rank rho 4
+seed 2 |G(0)| 2.1e-10 rank G 14 tangent 8 singular gap 2.3e-01/3.7e-10 left null 29 forms 15 min|tr(rho Q)| 9.89e-11 certificate lambda_min -3.69e-02 rank rho 6
+seed 3 |G(0)| 1.8e-10 rank G 14 tangent 8 singular gap 4.1e-01/3.2e-10 left null 29 forms 15 min|tr(rho Q)| 9.91e-11 certificate lambda_min -3.67e-02 rank rho 7
+seed 4 |G(0)| 8.5e-10 rank G 14 tangent 8 singular gap 8.6e-01/1.1e-09 left null 29 forms 15 min|tr(rho Q)| 7.25e-03 certificate lambda_min 7.25e-03 rank rho 4

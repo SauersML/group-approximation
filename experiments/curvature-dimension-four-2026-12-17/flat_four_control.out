@@ -1,0 +1,32 @@
+form=mod5 weights=(1,) seed=a k=4 p=251 tensors=35ce3f672e130cdd rows=560 columns=360 single ranks=[360]
+form=mod5 weights=(1,) seed=a k=4 p=251 class=0 rows=112 columns=72 onto seconds=0.0
+form=mod5 weights=(1,) seed=a k=4 p=251 class=1 rows=112 columns=72 onto seconds=0.0
+form=mod5 weights=(1,) seed=a k=4 p=251 class=2 rows=112 columns=72 onto seconds=0.0
+form=mod5 weights=(1,) seed=a k=4 p=251 class=3 rows=112 columns=72 onto seconds=0.0
+form=mod5 weights=(1,) seed=a k=4 p=251 class=4 rows=112 columns=72 onto seconds=0.0
+form=mod5 weights=(1,) seed=a k=4 p=251: 5 of 5 classes onto, COMPLETE
+form=mod5 weights=(1, 2) seed=a k=14 p=251 tensors=fa460dbaa1acc1c7 rows=560 columns=360 single ranks=[360, 360]
+form=mod5 weights=(1, 2) seed=a k=14 p=251 class=0 rows=1680 columns=1152 NOT onto seconds=0.1
+form=mod5 weights=(1, 2) seed=a k=14 p=251 class=1 rows=1680 columns=1152 NOT onto seconds=0.1
+form=mod5 weights=(1, 2) seed=a k=14 p=251 class=2 rows=1680 columns=1152 NOT onto seconds=0.1
+form=mod5 weights=(1, 2) seed=a k=14 p=251 class=3 rows=1680 columns=1152 NOT onto seconds=0.1
+form=mod5 weights=(1, 2) seed=a k=14 p=251 class=4 rows=1680 columns=1152 NOT onto seconds=0.1
+form=mod5 weights=(1, 2) seed=a k=14 p=251: 0 of 5 classes onto
+form=mod5 weights=(1, 2) seed=a k=24 p=251 tensors=fa460dbaa1acc1c7 rows=560 columns=360 single ranks=[360, 360]
+form=mod5 weights=(1, 2) seed=a k=24 p=251 class=0 rows=2800 columns=1872 NOT onto seconds=0.3
+form=mod5 weights=(1, 2) seed=a k=24 p=251 class=1 rows=2800 columns=1872 NOT onto seconds=0.3
+form=mod5 weights=(1, 2) seed=a k=24 p=251 class=2 rows=2800 columns=1872 NOT onto seconds=0.3
+form=mod5 weights=(1, 2) seed=a k=24 p=251 class=3 rows=2800 columns=1872 NOT onto seconds=0.3
+form=mod5 weights=(1, 2) seed=a k=24 p=251 class=4 rows=2800 columns=1872 NOT onto seconds=0.3
+form=mod5 weights=(1, 2) seed=a k=24 p=251: 0 of 5 classes onto
+form=mod5 weights=(1, 2) seed=a k=40 p=251 tensors=fa460dbaa1acc1c7 rows=560 columns=360 single ranks=[360, 360]
+form=mod5 weights=(1, 2) seed=a k=40 p=251 class=0 rows=4592 columns=3024 NOT onto seconds=0.8
+form=mod5 weights=(1, 2) seed=a k=40 p=251 class=1 rows=4592 columns=3024 NOT onto seconds=0.8
+form=mod5 weights=(1, 2) seed=a k=40 p=251 class=2 rows=4592 columns=3024 NOT onto seconds=0.8
+form=mod5 weights=(1, 2) seed=a k=40 p=251 class=3 rows=4592 columns=3024 NOT onto seconds=1.2
+form=mod5 weights=(1, 2) seed=a k=40 p=251 class=4 rows=4592 columns=3024 NOT onto seconds=1.0
+form=mod5 weights=(1, 2) seed=a k=40 p=251: 0 of 5 classes onto
+form=mod2 weights=(0, 1) seed=a k=24 p=251 tensors=75c58cd5bf233d68 rows=560 columns=360 single ranks=[360, 360]
+form=mod2 weights=(0, 1) seed=a k=24 p=251 class=0 rows=7000 columns=4680 NOT onto seconds=2.6
+form=mod2 weights=(0, 1) seed=a k=24 p=251 class=1 rows=7000 columns=4680 NOT onto seconds=2.2
+form=mod2 weights=(0, 1) seed=a k=24 p=251: 0 of 2 classes onto

@@ -1,0 +1,38 @@
+p=5 seed=1 samples=3500 p^-3,-4,-5 times samples: [28.0, 5.6, 1.1]
+  p=5     3493 dim V=4
+  p=5     3489 sigma kernel=0
+  p=5     3442 quadratic kernel=0
+  p=5       58 BAD all
+  p=5       40 BAD V=4 sigma=0 quad=1 rank=1 stabilizer=0 waves=0,0
+  p=5        4 dim V=5
+  p=5        4 BAD V=4 sigma=0 quad=1 rank=4 stabilizer=0 waves=0,0
+  p=5        3 dim V=6
+  p=5        2 BAD V=6 sigma=2 quad=13 rank=-1 stabilizer=0 waves=2,1
+  p=5        2 BAD V=5 sigma=0 quad=5 rank=-1 stabilizer=0 waves=0,0
+  p=5        2 BAD V=4 sigma=2 quad=8 rank=-1 stabilizer=0 waves=0,0
+  p=5        2 BAD V=4 sigma=2 quad=8 rank=-1 stabilizer=0 waves=2,1
+  p=5        1 BAD V=4 sigma=2 quad=8 rank=-1 stabilizer=0 waves=1,1
+  p=5        1 BAD V=6 sigma=2 quad=13 rank=-1 stabilizer=0 waves=1,1
+  p=5        1 BAD V=5 sigma=1 quad=4 rank=-1 stabilizer=0 waves=1,1
+  p=5        1 BAD V=4 sigma=1 quad=1 rank=1 stabilizer=0 waves=1,1
+  p=5        1 BAD V=5 sigma=1 quad=11 rank=-1 stabilizer=0 waves=1,1
+  p=5        1 BAD V=4 sigma=0 quad=2 rank=-1 stabilizer=0 waves=0,0
+p=7 seed=1 samples=3500 p^-3,-4,-5 times samples: [10.2, 1.5, 0.2]
+  p=7     3500 dim V=4
+  p=7     3499 sigma kernel=0
+  p=7     3491 quadratic kernel=0
+  p=7        9 BAD all
+  p=7        6 BAD V=4 sigma=0 quad=1 rank=1 stabilizer=0 waves=0,0
+  p=7        2 BAD V=4 sigma=0 quad=1 rank=4 stabilizer=0 waves=0,0
+  p=7        1 BAD V=4 sigma=2 quad=8 rank=-1 stabilizer=0 waves=0,0
+p=11 seed=1 samples=3500 p^-3,-4,-5 times samples: [2.6, 0.2, 0.0]
+  p=11     3497 dim V=4
+  p=11     3496 sigma kernel=0
+  p=11     3496 quadratic kernel=0
+  p=11        4 BAD all
+  p=11        2 dim V=5
+  p=11        1 dim V=6
+  p=11        1 BAD V=6 sigma=2 quad=13 rank=-1 stabilizer=0 waves=2,1
+  p=11        1 BAD V=5 sigma=2 quad=10 rank=-1 stabilizer=0 waves=2,1
+  p=11        1 BAD V=4 sigma=2 quad=8 rank=-1 stabilizer=0 waves=0,0
+  p=11        1 BAD V=5 sigma=3 quad=12 rank=-1 stabilizer=0 waves=3,1

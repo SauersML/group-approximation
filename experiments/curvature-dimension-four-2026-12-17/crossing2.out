@@ -1,0 +1,6 @@
+eps=0.1 L=100 m=(1.0,0.3) rank 28 miss 9.6e-14 | grid 16: plus 4096 minus 0 least 3.40e-04 | grid 40: plus 64000 minus 0 least 3.40e-04
+eps=0.1 L=1000 m=(1.0,0.3) rank 28 miss 1.0e-12 | grid 16: plus 4096 minus 0 least 1.86e-04 | grid 40: plus 64000 minus 0 least 1.86e-04
+eps=0.05 L=300 m=(1.0,-0.5) rank 28 miss 3.0e-13 | grid 16: plus 4096 minus 0 least 1.46e-04 | grid 40: plus 64000 minus 0 least 1.46e-04
+eps=0.0 L=300 m=(1.0,0.3) rank 28 miss 3.0e-13 | grid 16: plus 4096 minus 0 least 1.79e-04 | grid 40: plus 64000 minus 0 least 1.79e-04
+eps=0.1 L=0 m=(1.0,0.3) rank 28 miss 6.1e-15 | grid 16: plus 1559 minus 2536 least 0.00e+00 | grid 40: plus 24172 minus 39824 least 0.00e+00
+eps=0.1 L=-100 m=(1.0,0.3) rank 28 miss 9.6e-14 | grid 16: plus 3584 minus 512 least 2.13e-06 | grid 40: plus 59074 minus 4926 least 2.37e-07

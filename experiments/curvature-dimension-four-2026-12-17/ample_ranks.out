@@ -1,0 +1,39 @@
+dim C 20
+dim K1 60 restricted 54
+trial 0 E1 11 E1+E2 15 E1 cap E2 7
+ S on three vectors mod E1 (24) 24
+ S on three vectors mod E1 cap E2 (34) 34
+ S main stratum (30) 30
+ S, xi1 = 0 on V2 (28) 28
+ S, both special (26) 26
+ S, one and two vectors (26) 26
+ R with XR in E1: dimension 11 (11), kernel for such R 1 (1)
+ random R: mod E1 0 (0), mod E1+E2 1 (1)
+ so.Y (at least 7) 16
+ one X of a factor on Y (5) 5  two (at least 6) 10
+ one X of a factor on Y (5) 5  two (at least 6) 10
+trial 1 E1 11 E1+E2 15 E1 cap E2 7
+ S on three vectors mod E1 (24) 24
+ S on three vectors mod E1 cap E2 (34) 34
+ S main stratum (30) 30
+ S, xi1 = 0 on V2 (28) 28
+ S, both special (26) 26
+ S, one and two vectors (26) 26
+ R with XR in E1: dimension 11 (11), kernel for such R 1 (1)
+ random R: mod E1 0 (0), mod E1+E2 1 (1)
+ so.Y (at least 7) 16
+ one X of a factor on Y (5) 5  two (at least 6) 10
+ one X of a factor on Y (5) 5  two (at least 6) 10
+trial 2 E1 11 E1+E2 15 E1 cap E2 7
+ S on three vectors mod E1 (24) 24
+ S on three vectors mod E1 cap E2 (34) 34
+ S main stratum (30) 30
+ S, xi1 = 0 on V2 (28) 28
+ S, both special (26) 26
+ S, one and two vectors (26) 26
+ R with XR in E1: dimension 11 (11), kernel for such R 1 (1)
+ random R: mod E1 0 (0), mod E1+E2 1 (1)
+ so.Y (at least 7) 16
+ one X of a factor on Y (5) 5  two (at least 6) 10
+ one X of a factor on Y (5) 5  two (at least 6) 10
+COMPLETE

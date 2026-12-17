@@ -1,0 +1,266 @@
+form=mod5 weights=(0, 0) seed=a k=4 p=251 tensors=1a9980e48d48aaa1 rows=560 columns=360 single ranks=[304, 304]
+form=mod5 weights=(0, 0) seed=a k=4 p=251: a single tensor is bad, stop
+form=mod5 weights=(0, 0) seed=a k=12 p=251 tensors=1a9980e48d48aaa1 rows=560 columns=360 single ranks=[304, 304]
+form=mod5 weights=(0, 0) seed=a k=12 p=251: a single tensor is bad, stop
+form=mod5 weights=(0, 1) seed=a k=4 p=251 tensors=f8a25cd4d535bca6 rows=560 columns=360 single ranks=[304, 360]
+form=mod5 weights=(0, 1) seed=a k=4 p=251: a single tensor is bad, stop
+form=mod5 weights=(0, 1) seed=a k=12 p=251 tensors=f8a25cd4d535bca6 rows=560 columns=360 single ranks=[304, 360]
+form=mod5 weights=(0, 1) seed=a k=12 p=251: a single tensor is bad, stop
+form=mod5 weights=(0, 2) seed=a k=4 p=251 tensors=cd6d013ce196cba9 rows=560 columns=360 single ranks=[304, 360]
+form=mod5 weights=(0, 2) seed=a k=4 p=251: a single tensor is bad, stop
+form=mod5 weights=(0, 2) seed=a k=12 p=251 tensors=cd6d013ce196cba9 rows=560 columns=360 single ranks=[304, 360]
+form=mod5 weights=(0, 2) seed=a k=12 p=251: a single tensor is bad, stop
+form=mod5 weights=(0, 3) seed=a k=4 p=251 tensors=9b9cbd517b847775 rows=560 columns=360 single ranks=[304, 360]
+form=mod5 weights=(0, 3) seed=a k=4 p=251: a single tensor is bad, stop
+form=mod5 weights=(0, 3) seed=a k=12 p=251 tensors=9b9cbd517b847775 rows=560 columns=360 single ranks=[304, 360]
+form=mod5 weights=(0, 3) seed=a k=12 p=251: a single tensor is bad, stop
+form=mod5 weights=(0, 4) seed=a k=4 p=251 tensors=2bfbf9c796d93f41 rows=560 columns=360 single ranks=[304, 360]
+form=mod5 weights=(0, 4) seed=a k=4 p=251: a single tensor is bad, stop
+form=mod5 weights=(0, 4) seed=a k=12 p=251 tensors=2bfbf9c796d93f41 rows=560 columns=360 single ranks=[304, 360]
+form=mod5 weights=(0, 4) seed=a k=12 p=251: a single tensor is bad, stop
+form=mod5 weights=(1, 1) seed=a k=4 p=251 tensors=5352cd522f06d6ae rows=560 columns=360 single ranks=[360, 360]
+form=mod5 weights=(1, 1) seed=a k=4 p=251 class=0 rows=560 columns=432 NOT onto seconds=0.0
+form=mod5 weights=(1, 1) seed=a k=4 p=251 class=1 rows=560 columns=432 NOT onto seconds=0.0
+form=mod5 weights=(1, 1) seed=a k=4 p=251 class=2 rows=560 columns=432 NOT onto seconds=0.0
+form=mod5 weights=(1, 1) seed=a k=4 p=251 class=3 rows=560 columns=432 NOT onto seconds=0.0
+form=mod5 weights=(1, 1) seed=a k=4 p=251 class=4 rows=560 columns=432 NOT onto seconds=0.0
+form=mod5 weights=(1, 1) seed=a k=4 p=251: 0 of 5 classes onto
+form=mod5 weights=(1, 1) seed=a k=12 p=251 tensors=5352cd522f06d6ae rows=560 columns=360 single ranks=[360, 360]
+form=mod5 weights=(1, 1) seed=a k=12 p=251 class=0 rows=1456 columns=1008 NOT onto seconds=0.1
+form=mod5 weights=(1, 1) seed=a k=12 p=251 class=1 rows=1456 columns=1008 NOT onto seconds=0.1
+form=mod5 weights=(1, 1) seed=a k=12 p=251 class=2 rows=1456 columns=1008 NOT onto seconds=0.1
+form=mod5 weights=(1, 1) seed=a k=12 p=251 class=3 rows=1456 columns=1008 NOT onto seconds=0.1
+form=mod5 weights=(1, 1) seed=a k=12 p=251 class=4 rows=1456 columns=1008 NOT onto seconds=0.1
+form=mod5 weights=(1, 1) seed=a k=12 p=251: 0 of 5 classes onto
+form=mod5 weights=(1, 2) seed=a k=4 p=251 tensors=fa460dbaa1acc1c7 rows=560 columns=360 single ranks=[360, 360]
+form=mod5 weights=(1, 2) seed=a k=4 p=251 class=0 rows=560 columns=432 NOT onto seconds=0.0
+form=mod5 weights=(1, 2) seed=a k=4 p=251 class=1 rows=560 columns=432 NOT onto seconds=0.0
+form=mod5 weights=(1, 2) seed=a k=4 p=251 class=2 rows=560 columns=432 NOT onto seconds=0.0
+form=mod5 weights=(1, 2) seed=a k=4 p=251 class=3 rows=560 columns=432 NOT onto seconds=0.0
+form=mod5 weights=(1, 2) seed=a k=4 p=251 class=4 rows=560 columns=432 NOT onto seconds=0.0
+form=mod5 weights=(1, 2) seed=a k=4 p=251: 0 of 5 classes onto
+form=mod5 weights=(1, 2) seed=a k=12 p=251 tensors=fa460dbaa1acc1c7 rows=560 columns=360 single ranks=[360, 360]
+form=mod5 weights=(1, 2) seed=a k=12 p=251 class=0 rows=1456 columns=1008 NOT onto seconds=0.1
+form=mod5 weights=(1, 2) seed=a k=12 p=251 class=1 rows=1456 columns=1008 NOT onto seconds=0.1
+form=mod5 weights=(1, 2) seed=a k=12 p=251 class=2 rows=1456 columns=1008 NOT onto seconds=0.1
+form=mod5 weights=(1, 2) seed=a k=12 p=251 class=3 rows=1456 columns=1008 NOT onto seconds=0.1
+form=mod5 weights=(1, 2) seed=a k=12 p=251 class=4 rows=1456 columns=1008 NOT onto seconds=0.1
+form=mod5 weights=(1, 2) seed=a k=12 p=251: 0 of 5 classes onto
+form=mod5 weights=(1, 3) seed=a k=4 p=251 tensors=7cfb1af6173a9f03 rows=560 columns=360 single ranks=[360, 360]
+form=mod5 weights=(1, 3) seed=a k=4 p=251 class=0 rows=560 columns=432 NOT onto seconds=0.0
+form=mod5 weights=(1, 3) seed=a k=4 p=251 class=1 rows=560 columns=432 NOT onto seconds=0.0
+form=mod5 weights=(1, 3) seed=a k=4 p=251 class=2 rows=560 columns=432 NOT onto seconds=0.0
+form=mod5 weights=(1, 3) seed=a k=4 p=251 class=3 rows=560 columns=432 NOT onto seconds=0.0
+form=mod5 weights=(1, 3) seed=a k=4 p=251 class=4 rows=560 columns=432 NOT onto seconds=0.0
+form=mod5 weights=(1, 3) seed=a k=4 p=251: 0 of 5 classes onto
+form=mod5 weights=(1, 3) seed=a k=12 p=251 tensors=7cfb1af6173a9f03 rows=560 columns=360 single ranks=[360, 360]
+form=mod5 weights=(1, 3) seed=a k=12 p=251 class=0 rows=1456 columns=1008 NOT onto seconds=0.1
+form=mod5 weights=(1, 3) seed=a k=12 p=251 class=1 rows=1456 columns=1008 NOT onto seconds=0.1
+form=mod5 weights=(1, 3) seed=a k=12 p=251 class=2 rows=1456 columns=1008 NOT onto seconds=0.1
+form=mod5 weights=(1, 3) seed=a k=12 p=251 class=3 rows=1456 columns=1008 NOT onto seconds=0.1
+form=mod5 weights=(1, 3) seed=a k=12 p=251 class=4 rows=1456 columns=1008 NOT onto seconds=0.1
+form=mod5 weights=(1, 3) seed=a k=12 p=251: 0 of 5 classes onto
+form=mod5 weights=(1, 4) seed=a k=4 p=251 tensors=b826f18c9efc9c18 rows=560 columns=360 single ranks=[360, 360]
+form=mod5 weights=(1, 4) seed=a k=4 p=251 class=0 rows=560 columns=432 NOT onto seconds=0.0
+form=mod5 weights=(1, 4) seed=a k=4 p=251 class=1 rows=560 columns=432 NOT onto seconds=0.0
+form=mod5 weights=(1, 4) seed=a k=4 p=251 class=2 rows=560 columns=432 NOT onto seconds=0.0
+form=mod5 weights=(1, 4) seed=a k=4 p=251 class=3 rows=560 columns=432 NOT onto seconds=0.0
+form=mod5 weights=(1, 4) seed=a k=4 p=251 class=4 rows=560 columns=432 NOT onto seconds=0.0
+form=mod5 weights=(1, 4) seed=a k=4 p=251: 0 of 5 classes onto
+form=mod5 weights=(1, 4) seed=a k=12 p=251 tensors=b826f18c9efc9c18 rows=560 columns=360 single ranks=[360, 360]
+form=mod5 weights=(1, 4) seed=a k=12 p=251 class=0 rows=1456 columns=1008 NOT onto seconds=0.1
+form=mod5 weights=(1, 4) seed=a k=12 p=251 class=1 rows=1456 columns=1008 NOT onto seconds=0.1
+form=mod5 weights=(1, 4) seed=a k=12 p=251 class=2 rows=1456 columns=1008 NOT onto seconds=0.1
+form=mod5 weights=(1, 4) seed=a k=12 p=251 class=3 rows=1456 columns=1008 NOT onto seconds=0.1
+form=mod5 weights=(1, 4) seed=a k=12 p=251 class=4 rows=1456 columns=1008 NOT onto seconds=0.1
+form=mod5 weights=(1, 4) seed=a k=12 p=251: 0 of 5 classes onto
+form=mod5 weights=(2, 2) seed=a k=4 p=251 tensors=8ef291481cf1e6aa rows=560 columns=360 single ranks=[360, 360]
+form=mod5 weights=(2, 2) seed=a k=4 p=251 class=0 rows=560 columns=432 NOT onto seconds=0.0
+form=mod5 weights=(2, 2) seed=a k=4 p=251 class=1 rows=560 columns=432 NOT onto seconds=0.0
+form=mod5 weights=(2, 2) seed=a k=4 p=251 class=2 rows=560 columns=432 NOT onto seconds=0.0
+form=mod5 weights=(2, 2) seed=a k=4 p=251 class=3 rows=560 columns=432 NOT onto seconds=0.0
+form=mod5 weights=(2, 2) seed=a k=4 p=251 class=4 rows=560 columns=432 NOT onto seconds=0.0
+form=mod5 weights=(2, 2) seed=a k=4 p=251: 0 of 5 classes onto
+form=mod5 weights=(2, 2) seed=a k=12 p=251 tensors=8ef291481cf1e6aa rows=560 columns=360 single ranks=[360, 360]
+form=mod5 weights=(2, 2) seed=a k=12 p=251 class=0 rows=1456 columns=1008 NOT onto seconds=0.1
+form=mod5 weights=(2, 2) seed=a k=12 p=251 class=1 rows=1456 columns=1008 NOT onto seconds=0.1
+form=mod5 weights=(2, 2) seed=a k=12 p=251 class=2 rows=1456 columns=1008 NOT onto seconds=0.1
+form=mod5 weights=(2, 2) seed=a k=12 p=251 class=3 rows=1456 columns=1008 NOT onto seconds=0.1
+form=mod5 weights=(2, 2) seed=a k=12 p=251 class=4 rows=1456 columns=1008 NOT onto seconds=0.1
+form=mod5 weights=(2, 2) seed=a k=12 p=251: 0 of 5 classes onto
+form=mod5 weights=(2, 3) seed=a k=4 p=251 tensors=906c40cecacd62f5 rows=560 columns=360 single ranks=[360, 360]
+form=mod5 weights=(2, 3) seed=a k=4 p=251 class=0 rows=560 columns=432 NOT onto seconds=0.0
+form=mod5 weights=(2, 3) seed=a k=4 p=251 class=1 rows=560 columns=432 NOT onto seconds=0.0
+form=mod5 weights=(2, 3) seed=a k=4 p=251 class=2 rows=560 columns=432 NOT onto seconds=0.0
+form=mod5 weights=(2, 3) seed=a k=4 p=251 class=3 rows=560 columns=432 NOT onto seconds=0.0
+form=mod5 weights=(2, 3) seed=a k=4 p=251 class=4 rows=560 columns=432 NOT onto seconds=0.0
+form=mod5 weights=(2, 3) seed=a k=4 p=251: 0 of 5 classes onto
+form=mod5 weights=(2, 3) seed=a k=12 p=251 tensors=906c40cecacd62f5 rows=560 columns=360 single ranks=[360, 360]
+form=mod5 weights=(2, 3) seed=a k=12 p=251 class=0 rows=1456 columns=1008 NOT onto seconds=0.1
+form=mod5 weights=(2, 3) seed=a k=12 p=251 class=1 rows=1456 columns=1008 NOT onto seconds=0.1
+form=mod5 weights=(2, 3) seed=a k=12 p=251 class=2 rows=1456 columns=1008 NOT onto seconds=0.1
+form=mod5 weights=(2, 3) seed=a k=12 p=251 class=3 rows=1456 columns=1008 NOT onto seconds=0.1
+form=mod5 weights=(2, 3) seed=a k=12 p=251 class=4 rows=1456 columns=1008 NOT onto seconds=0.1
+form=mod5 weights=(2, 3) seed=a k=12 p=251: 0 of 5 classes onto
+form=mod5 weights=(2, 4) seed=a k=4 p=251 tensors=d468699ff216f5b7 rows=560 columns=360 single ranks=[360, 360]
+form=mod5 weights=(2, 4) seed=a k=4 p=251 class=0 rows=560 columns=432 NOT onto seconds=0.0
+form=mod5 weights=(2, 4) seed=a k=4 p=251 class=1 rows=560 columns=432 NOT onto seconds=0.0
+form=mod5 weights=(2, 4) seed=a k=4 p=251 class=2 rows=560 columns=432 NOT onto seconds=0.0
+form=mod5 weights=(2, 4) seed=a k=4 p=251 class=3 rows=560 columns=432 NOT onto seconds=0.0
+form=mod5 weights=(2, 4) seed=a k=4 p=251 class=4 rows=560 columns=432 NOT onto seconds=0.0
+form=mod5 weights=(2, 4) seed=a k=4 p=251: 0 of 5 classes onto
+form=mod5 weights=(2, 4) seed=a k=12 p=251 tensors=d468699ff216f5b7 rows=560 columns=360 single ranks=[360, 360]
+form=mod5 weights=(2, 4) seed=a k=12 p=251 class=0 rows=1456 columns=1008 NOT onto seconds=0.1
+form=mod5 weights=(2, 4) seed=a k=12 p=251 class=1 rows=1456 columns=1008 NOT onto seconds=0.1
+form=mod5 weights=(2, 4) seed=a k=12 p=251 class=2 rows=1456 columns=1008 NOT onto seconds=0.1
+form=mod5 weights=(2, 4) seed=a k=12 p=251 class=3 rows=1456 columns=1008 NOT onto seconds=0.1
+form=mod5 weights=(2, 4) seed=a k=12 p=251 class=4 rows=1456 columns=1008 NOT onto seconds=0.1
+form=mod5 weights=(2, 4) seed=a k=12 p=251: 0 of 5 classes onto
+form=mod5 weights=(3, 3) seed=a k=4 p=251 tensors=ea857c33dedbb7ca rows=560 columns=360 single ranks=[360, 360]
+form=mod5 weights=(3, 3) seed=a k=4 p=251 class=0 rows=560 columns=432 NOT onto seconds=0.0
+form=mod5 weights=(3, 3) seed=a k=4 p=251 class=1 rows=560 columns=432 NOT onto seconds=0.0
+form=mod5 weights=(3, 3) seed=a k=4 p=251 class=2 rows=560 columns=432 NOT onto seconds=0.0
+form=mod5 weights=(3, 3) seed=a k=4 p=251 class=3 rows=560 columns=432 NOT onto seconds=0.0
+form=mod5 weights=(3, 3) seed=a k=4 p=251 class=4 rows=560 columns=432 NOT onto seconds=0.0
+form=mod5 weights=(3, 3) seed=a k=4 p=251: 0 of 5 classes onto
+form=mod5 weights=(3, 3) seed=a k=12 p=251 tensors=ea857c33dedbb7ca rows=560 columns=360 single ranks=[360, 360]
+form=mod5 weights=(3, 3) seed=a k=12 p=251 class=0 rows=1456 columns=1008 NOT onto seconds=0.1
+form=mod5 weights=(3, 3) seed=a k=12 p=251 class=1 rows=1456 columns=1008 NOT onto seconds=0.1
+form=mod5 weights=(3, 3) seed=a k=12 p=251 class=2 rows=1456 columns=1008 NOT onto seconds=0.1
+form=mod5 weights=(3, 3) seed=a k=12 p=251 class=3 rows=1456 columns=1008 NOT onto seconds=0.1
+form=mod5 weights=(3, 3) seed=a k=12 p=251 class=4 rows=1456 columns=1008 NOT onto seconds=0.1
+form=mod5 weights=(3, 3) seed=a k=12 p=251: 0 of 5 classes onto
+form=mod5 weights=(3, 4) seed=a k=4 p=251 tensors=ef1a787524f097a4 rows=560 columns=360 single ranks=[360, 360]
+form=mod5 weights=(3, 4) seed=a k=4 p=251 class=0 rows=560 columns=432 NOT onto seconds=0.0
+form=mod5 weights=(3, 4) seed=a k=4 p=251 class=1 rows=560 columns=432 NOT onto seconds=0.0
+form=mod5 weights=(3, 4) seed=a k=4 p=251 class=2 rows=560 columns=432 NOT onto seconds=0.0
+form=mod5 weights=(3, 4) seed=a k=4 p=251 class=3 rows=560 columns=432 NOT onto seconds=0.0
+form=mod5 weights=(3, 4) seed=a k=4 p=251 class=4 rows=560 columns=432 NOT onto seconds=0.0
+form=mod5 weights=(3, 4) seed=a k=4 p=251: 0 of 5 classes onto
+form=mod5 weights=(3, 4) seed=a k=12 p=251 tensors=ef1a787524f097a4 rows=560 columns=360 single ranks=[360, 360]
+form=mod5 weights=(3, 4) seed=a k=12 p=251 class=0 rows=1456 columns=1008 NOT onto seconds=0.1
+form=mod5 weights=(3, 4) seed=a k=12 p=251 class=1 rows=1456 columns=1008 NOT onto seconds=0.1
+form=mod5 weights=(3, 4) seed=a k=12 p=251 class=2 rows=1456 columns=1008 NOT onto seconds=0.1
+form=mod5 weights=(3, 4) seed=a k=12 p=251 class=3 rows=1456 columns=1008 NOT onto seconds=0.1
+form=mod5 weights=(3, 4) seed=a k=12 p=251 class=4 rows=1456 columns=1008 NOT onto seconds=0.1
+form=mod5 weights=(3, 4) seed=a k=12 p=251: 0 of 5 classes onto
+form=mod5 weights=(4, 4) seed=a k=4 p=251 tensors=dee78969be935335 rows=560 columns=360 single ranks=[360, 360]
+form=mod5 weights=(4, 4) seed=a k=4 p=251 class=0 rows=560 columns=432 NOT onto seconds=0.0
+form=mod5 weights=(4, 4) seed=a k=4 p=251 class=1 rows=560 columns=432 NOT onto seconds=0.0
+form=mod5 weights=(4, 4) seed=a k=4 p=251 class=2 rows=560 columns=432 NOT onto seconds=0.0
+form=mod5 weights=(4, 4) seed=a k=4 p=251 class=3 rows=560 columns=432 NOT onto seconds=0.0
+form=mod5 weights=(4, 4) seed=a k=4 p=251 class=4 rows=560 columns=432 NOT onto seconds=0.0
+form=mod5 weights=(4, 4) seed=a k=4 p=251: 0 of 5 classes onto
+form=mod5 weights=(4, 4) seed=a k=12 p=251 tensors=dee78969be935335 rows=560 columns=360 single ranks=[360, 360]
+form=mod5 weights=(4, 4) seed=a k=12 p=251 class=0 rows=1456 columns=1008 NOT onto seconds=0.1
+form=mod5 weights=(4, 4) seed=a k=12 p=251 class=1 rows=1456 columns=1008 NOT onto seconds=0.1
+form=mod5 weights=(4, 4) seed=a k=12 p=251 class=2 rows=1456 columns=1008 NOT onto seconds=0.1
+form=mod5 weights=(4, 4) seed=a k=12 p=251 class=3 rows=1456 columns=1008 NOT onto seconds=0.1
+form=mod5 weights=(4, 4) seed=a k=12 p=251 class=4 rows=1456 columns=1008 NOT onto seconds=0.1
+form=mod5 weights=(4, 4) seed=a k=12 p=251: 0 of 5 classes onto
+form=mod4 weights=(0, 0) seed=a k=4 p=251 tensors=728a4ffb36fae05d rows=560 columns=360 single ranks=[340, 340]
+form=mod4 weights=(0, 0) seed=a k=4 p=251: a single tensor is bad, stop
+form=mod4 weights=(0, 0) seed=a k=12 p=251 tensors=728a4ffb36fae05d rows=560 columns=360 single ranks=[340, 340]
+form=mod4 weights=(0, 0) seed=a k=12 p=251: a single tensor is bad, stop
+form=mod4 weights=(0, 1) seed=a k=4 p=251 tensors=8ee86f94df403836 rows=560 columns=360 single ranks=[340, 304]
+form=mod4 weights=(0, 1) seed=a k=4 p=251: a single tensor is bad, stop
+form=mod4 weights=(0, 1) seed=a k=12 p=251 tensors=8ee86f94df403836 rows=560 columns=360 single ranks=[340, 304]
+form=mod4 weights=(0, 1) seed=a k=12 p=251: a single tensor is bad, stop
+form=mod4 weights=(0, 2) seed=a k=4 p=251 tensors=de3e8b8a3bde0fed rows=560 columns=360 single ranks=[340, 343]
+form=mod4 weights=(0, 2) seed=a k=4 p=251: a single tensor is bad, stop
+form=mod4 weights=(0, 2) seed=a k=12 p=251 tensors=de3e8b8a3bde0fed rows=560 columns=360 single ranks=[340, 343]
+form=mod4 weights=(0, 2) seed=a k=12 p=251: a single tensor is bad, stop
+form=mod4 weights=(0, 3) seed=a k=4 p=251 tensors=ddfbf075a08149d5 rows=560 columns=360 single ranks=[340, 304]
+form=mod4 weights=(0, 3) seed=a k=4 p=251: a single tensor is bad, stop
+form=mod4 weights=(0, 3) seed=a k=12 p=251 tensors=ddfbf075a08149d5 rows=560 columns=360 single ranks=[340, 304]
+form=mod4 weights=(0, 3) seed=a k=12 p=251: a single tensor is bad, stop
+form=mod4 weights=(1, 1) seed=a k=4 p=251 tensors=0ae465285e915c3d rows=476 columns=360 single ranks=[304, 304]
+form=mod4 weights=(1, 1) seed=a k=4 p=251: a single tensor is bad, stop
+form=mod4 weights=(1, 1) seed=a k=12 p=251 tensors=0ae465285e915c3d rows=476 columns=360 single ranks=[304, 304]
+form=mod4 weights=(1, 1) seed=a k=12 p=251: a single tensor is bad, stop
+form=mod4 weights=(1, 2) seed=a k=4 p=251 tensors=34d659a010dac7f2 rows=560 columns=360 single ranks=[304, 343]
+form=mod4 weights=(1, 2) seed=a k=4 p=251: a single tensor is bad, stop
+form=mod4 weights=(1, 2) seed=a k=12 p=251 tensors=34d659a010dac7f2 rows=560 columns=360 single ranks=[304, 343]
+form=mod4 weights=(1, 2) seed=a k=12 p=251: a single tensor is bad, stop
+form=mod4 weights=(1, 3) seed=a k=4 p=251 tensors=aae0c6aa1c6b4cb3 rows=560 columns=360 single ranks=[304, 304]
+form=mod4 weights=(1, 3) seed=a k=4 p=251: a single tensor is bad, stop
+form=mod4 weights=(1, 3) seed=a k=12 p=251 tensors=aae0c6aa1c6b4cb3 rows=560 columns=360 single ranks=[304, 304]
+form=mod4 weights=(1, 3) seed=a k=12 p=251: a single tensor is bad, stop
+form=mod4 weights=(2, 2) seed=a k=4 p=251 tensors=9566d522a01e91c7 rows=560 columns=360 single ranks=[343, 343]
+form=mod4 weights=(2, 2) seed=a k=4 p=251: a single tensor is bad, stop
+form=mod4 weights=(2, 2) seed=a k=12 p=251 tensors=9566d522a01e91c7 rows=560 columns=360 single ranks=[343, 343]
+form=mod4 weights=(2, 2) seed=a k=12 p=251: a single tensor is bad, stop
+form=mod4 weights=(2, 3) seed=a k=4 p=251 tensors=7339d5ff9c2ea29b rows=560 columns=360 single ranks=[343, 304]
+form=mod4 weights=(2, 3) seed=a k=4 p=251: a single tensor is bad, stop
+form=mod4 weights=(2, 3) seed=a k=12 p=251 tensors=7339d5ff9c2ea29b rows=560 columns=360 single ranks=[343, 304]
+form=mod4 weights=(2, 3) seed=a k=12 p=251: a single tensor is bad, stop
+form=mod4 weights=(3, 3) seed=a k=4 p=251 tensors=5d98fa62421f97e7 rows=476 columns=360 single ranks=[304, 304]
+form=mod4 weights=(3, 3) seed=a k=4 p=251: a single tensor is bad, stop
+form=mod4 weights=(3, 3) seed=a k=12 p=251 tensors=5d98fa62421f97e7 rows=476 columns=360 single ranks=[304, 304]
+form=mod4 weights=(3, 3) seed=a k=12 p=251: a single tensor is bad, stop
+form=mod3 weights=(0, 0) seed=a k=4 p=251 tensors=fe28eb35e8f7263a rows=560 columns=360 single ranks=[340, 340]
+form=mod3 weights=(0, 0) seed=a k=4 p=251: a single tensor is bad, stop
+form=mod3 weights=(0, 0) seed=a k=12 p=251 tensors=fe28eb35e8f7263a rows=560 columns=360 single ranks=[340, 340]
+form=mod3 weights=(0, 0) seed=a k=12 p=251: a single tensor is bad, stop
+form=mod3 weights=(0, 1) seed=a k=4 p=251 tensors=f9d1632e60de668e rows=560 columns=360 single ranks=[340, 360]
+form=mod3 weights=(0, 1) seed=a k=4 p=251: a single tensor is bad, stop
+form=mod3 weights=(0, 1) seed=a k=12 p=251 tensors=f9d1632e60de668e rows=560 columns=360 single ranks=[340, 360]
+form=mod3 weights=(0, 1) seed=a k=12 p=251: a single tensor is bad, stop
+form=mod3 weights=(0, 2) seed=a k=4 p=251 tensors=a0155813dad88cd5 rows=560 columns=360 single ranks=[340, 360]
+form=mod3 weights=(0, 2) seed=a k=4 p=251: a single tensor is bad, stop
+form=mod3 weights=(0, 2) seed=a k=12 p=251 tensors=a0155813dad88cd5 rows=560 columns=360 single ranks=[340, 360]
+form=mod3 weights=(0, 2) seed=a k=12 p=251: a single tensor is bad, stop
+form=mod3 weights=(1, 1) seed=a k=4 p=251 tensors=51bfff4dae2fba4c rows=560 columns=360 single ranks=[360, 360]
+form=mod3 weights=(1, 1) seed=a k=4 p=251 class=0 rows=935 columns=720 NOT onto seconds=0.0
+form=mod3 weights=(1, 1) seed=a k=4 p=251 class=1 rows=930 columns=720 NOT onto seconds=0.0
+form=mod3 weights=(1, 1) seed=a k=4 p=251 class=2 rows=935 columns=720 NOT onto seconds=0.0
+form=mod3 weights=(1, 1) seed=a k=4 p=251: 0 of 3 classes onto
+form=mod3 weights=(1, 1) seed=a k=12 p=251 tensors=51bfff4dae2fba4c rows=560 columns=360 single ranks=[360, 360]
+form=mod3 weights=(1, 1) seed=a k=12 p=251 class=0 rows=2418 columns=1680 NOT onto seconds=0.3
+form=mod3 weights=(1, 1) seed=a k=12 p=251 class=1 rows=2431 columns=1680 NOT onto seconds=0.3
+form=mod3 weights=(1, 1) seed=a k=12 p=251 class=2 rows=2431 columns=1680 NOT onto seconds=0.3
+form=mod3 weights=(1, 1) seed=a k=12 p=251: 0 of 3 classes onto
+form=mod3 weights=(1, 2) seed=a k=4 p=251 tensors=43001d30cdd51218 rows=560 columns=360 single ranks=[360, 360]
+form=mod3 weights=(1, 2) seed=a k=4 p=251 class=0 rows=934 columns=720 NOT onto seconds=0.0
+form=mod3 weights=(1, 2) seed=a k=4 p=251 class=1 rows=933 columns=720 NOT onto seconds=0.0
+form=mod3 weights=(1, 2) seed=a k=4 p=251 class=2 rows=933 columns=720 NOT onto seconds=0.0
+form=mod3 weights=(1, 2) seed=a k=4 p=251: 0 of 3 classes onto
+form=mod3 weights=(1, 2) seed=a k=12 p=251 tensors=43001d30cdd51218 rows=560 columns=360 single ranks=[360, 360]
+form=mod3 weights=(1, 2) seed=a k=12 p=251 class=0 rows=2426 columns=1680 NOT onto seconds=0.3
+form=mod3 weights=(1, 2) seed=a k=12 p=251 class=1 rows=2427 columns=1680 NOT onto seconds=0.3
+form=mod3 weights=(1, 2) seed=a k=12 p=251 class=2 rows=2427 columns=1680 NOT onto seconds=0.3
+form=mod3 weights=(1, 2) seed=a k=12 p=251: 0 of 3 classes onto
+form=mod3 weights=(2, 2) seed=a k=4 p=251 tensors=4861f406d309b6c8 rows=560 columns=360 single ranks=[360, 360]
+form=mod3 weights=(2, 2) seed=a k=4 p=251 class=0 rows=935 columns=720 NOT onto seconds=0.0
+form=mod3 weights=(2, 2) seed=a k=4 p=251 class=1 rows=935 columns=720 NOT onto seconds=0.0
+form=mod3 weights=(2, 2) seed=a k=4 p=251 class=2 rows=930 columns=720 NOT onto seconds=0.0
+form=mod3 weights=(2, 2) seed=a k=4 p=251: 0 of 3 classes onto
+form=mod3 weights=(2, 2) seed=a k=12 p=251 tensors=4861f406d309b6c8 rows=560 columns=360 single ranks=[360, 360]
+form=mod3 weights=(2, 2) seed=a k=12 p=251 class=0 rows=2418 columns=1680 NOT onto seconds=0.3
+form=mod3 weights=(2, 2) seed=a k=12 p=251 class=1 rows=2431 columns=1680 NOT onto seconds=0.3
+form=mod3 weights=(2, 2) seed=a k=12 p=251 class=2 rows=2431 columns=1680 NOT onto seconds=0.3
+form=mod3 weights=(2, 2) seed=a k=12 p=251: 0 of 3 classes onto
+form=mod2 weights=(0, 0) seed=a k=4 p=251 tensors=73d8eb2d406e3266 rows=560 columns=360 single ranks=[360, 360]
+form=mod2 weights=(0, 0) seed=a k=4 p=251 class=0 rows=1400 columns=1104 NOT onto seconds=0.1
+form=mod2 weights=(0, 0) seed=a k=4 p=251 class=1 rows=1400 columns=1056 NOT onto seconds=0.1
+form=mod2 weights=(0, 0) seed=a k=4 p=251: 0 of 2 classes onto
+form=mod2 weights=(0, 0) seed=a k=12 p=251 tensors=73d8eb2d406e3266 rows=560 columns=360 single ranks=[360, 360]
+form=mod2 weights=(0, 0) seed=a k=12 p=251 class=0 rows=3640 columns=2576 NOT onto seconds=0.7
+form=mod2 weights=(0, 0) seed=a k=12 p=251 class=1 rows=3640 columns=2464 NOT onto seconds=0.6
+form=mod2 weights=(0, 0) seed=a k=12 p=251: 0 of 2 classes onto
+form=mod2 weights=(0, 1) seed=a k=4 p=251 tensors=75c58cd5bf233d68 rows=560 columns=360 single ranks=[360, 360]
+form=mod2 weights=(0, 1) seed=a k=4 p=251 class=0 rows=1400 columns=1080 NOT onto seconds=0.1
+form=mod2 weights=(0, 1) seed=a k=4 p=251 class=1 rows=1400 columns=1080 NOT onto seconds=0.1
+form=mod2 weights=(0, 1) seed=a k=4 p=251: 0 of 2 classes onto
+form=mod2 weights=(0, 1) seed=a k=12 p=251 tensors=75c58cd5bf233d68 rows=560 columns=360 single ranks=[360, 360]
+form=mod2 weights=(0, 1) seed=a k=12 p=251 class=0 rows=3640 columns=2520 NOT onto seconds=0.6
+form=mod2 weights=(0, 1) seed=a k=12 p=251 class=1 rows=3640 columns=2520 NOT onto seconds=0.6
+form=mod2 weights=(0, 1) seed=a k=12 p=251: 0 of 2 classes onto
+form=mod2 weights=(1, 1) seed=a k=4 p=251 tensors=de4621933c68affa rows=560 columns=360 single ranks=[360, 360]
+form=mod2 weights=(1, 1) seed=a k=4 p=251 class=0 rows=1400 columns=1056 NOT onto seconds=0.1
+form=mod2 weights=(1, 1) seed=a k=4 p=251 class=1 rows=1400 columns=1104 NOT onto seconds=0.1
+form=mod2 weights=(1, 1) seed=a k=4 p=251: 0 of 2 classes onto
+form=mod2 weights=(1, 1) seed=a k=12 p=251 tensors=de4621933c68affa rows=560 columns=360 single ranks=[360, 360]
+form=mod2 weights=(1, 1) seed=a k=12 p=251 class=0 rows=3640 columns=2464 NOT onto seconds=0.6
+form=mod2 weights=(1, 1) seed=a k=12 p=251 class=1 rows=3640 columns=2576 NOT onto seconds=0.6
+form=mod2 weights=(1, 1) seed=a k=12 p=251: 0 of 2 classes onto

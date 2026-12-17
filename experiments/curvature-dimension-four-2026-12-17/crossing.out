@@ -1,0 +1,11 @@
+crossing.py 1
+dim C 20 C_+ 12 C_- 8 K_1 60 K_1 in C_+ 28
+any S one sign on the grid: 0 of 300 median minority share 0.431
+S in C_+ one sign on the grid: 0 of 300 median minority share 0.421
+one fixed R, S in C_+: one sign 0 of 300
+
+crossing.py 2
+dim C 20 C_+ 12 C_- 8 K_1 60 K_1 in C_+ 28
+any S one sign on the grid: 0 of 300 median minority share 0.424
+S in C_+ one sign on the grid: 0 of 300 median minority share 0.418
+one fixed R, S in C_+: one sign 0 of 300
