@@ -29,6 +29,17 @@ This is Conjecture 3.3 in Lück and Schick, [arXiv:2612.09636v1](https://arxiv.o
 - Searched on 16 December 2026: the titles of OpenAI's manuscripts, title lists of 2026 from the DataCite registry (arXiv, Zenodo, ResearchGate), two web searches. No settlement found.
 - Searched again in the evening of the same day: four web searches, seen as excerpts, and once more the titles of OpenAI's manuscripts. Neither a proof nor a counterexample was found. Tian and Yu, [arXiv:2605.12930](https://arxiv.org/abs/2605.12930), prove a strong form under an embedding condition, so not for all groups; we know it from an excerpt only. arXiv's own search was not used.
 
+## The strong form, and what it would give
+
+Write `C*(G)` for the full group C*-algebra, the completion of `L^1(G)` in the greatest C*-norm. **Strong form** (SNC 2 in Rosenberg's paper): the assembly map `K_*(BG) → K_*(C*(G))` is injective after tensoring with `Q`. The survey of Lück and Schick knows no counterexample to it (their Conjecture 3.6). Into the reduced algebra the same statement is false (`assembly-map-of-a-torsion-free-group-not-injective`), so an argument for all groups that works equally for the reduced algebra proves too much.
+
+Both consequences are in J. Rosenberg, *C*-algebras, positive scalar curvature, and the Novikov conjecture*, Publ. Math. IHES 58 (1983), 197--212.
+
+- **Higher signatures** (p. 202, credited there to Kasparov, with work of Mishchenko). If the strong form holds for a finitely presented group `G`, then so does the Novikov conjecture for `G`.
+- **Scalar curvature** (Theorem 3.5 and p. 201). If the strong form holds for all groups, no closed aspherical manifold has a metric of positive scalar curvature. For one oriented manifold it is enough to know it for the fundamental group itself, also when the manifold is not spin. If the manifold is not orientable, it is needed for the subgroup of index 2 that belongs to the orientation cover.
+
+**The reduced form for manifold groups.** Where the reduced map is rationally injective, so is the full one, because the reduced map factors through it. The known counterexample is finitely generated; its authors do not claim finite presentation. Fundamental groups of closed aspherical manifolds are finitely presented and have a finite classifying space. One web search on 16 December 2026 (excerpts only) showed no failure of the reduced form for such a group.
+
 ## What we add
 
 It is a statement about one group: `one-fp-group-tests-the-novikov-conjecture`.
