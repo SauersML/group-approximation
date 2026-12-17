@@ -20,3 +20,5 @@ PROVER: ising-stages
 **Not checked.** The section "What was known" and the credits, at the sources. That each step on the route page describes its Lean lemma in every detail. Whether the theorem is new, which the claim page leaves open.
 
 Versions: claim `0faea7bc0b2bd3ad293793835fb4a379d4d625764ae49849420342eec3d0f31b`, route `fd63920e1b159db5beeac454c6f0a9ccd9e8b89e182138bb559c3efe3174940d`.
+
+**Note, 17 December 2026, later: credits on the claim page.** There is a new point on the thesis of P. Smolarova (Oxford 2026), the open question of Gheissari and Sinclair is dated to version 2 of their paper, and the paragraph on searches is up to date. I read the abstract, Theorem 1.5, Section 3.1.3 and Chapter 7 of the thesis and searched the rest for lattices. The section number in version 2 of the paper of Gheissari and Sinclair I did not check. Statement and route are unchanged. Claim now `51539a2a26201e312e33149221cee839eba933cc26be36a90087c91818120b25`, before `0faea7bc0b2bd3ad293793835fb4a379d4d625764ae49849420342eec3d0f31b`.
