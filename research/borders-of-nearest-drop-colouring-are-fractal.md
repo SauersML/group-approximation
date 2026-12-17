@@ -2,7 +2,7 @@
 rg: 2
 id: borders-of-nearest-drop-colouring-are-fractal
 kind: claim
-title: "Reported: when every new raindrop takes the colour of the nearest earlier drop, the final borders have dimension strictly between d-1 and d (theorem of Basdevant, Blanc, Curien and Singh, 2023; asked by David Aldous)"
+title: "When every new raindrop takes the colour of the nearest earlier drop, the final borders have dimension strictly between d-1 and d (theorem of Basdevant, Blanc, Curien and Singh, 2023; asked by David Aldous)"
 ---
 
 **In plain words.** Put one red and one blue dot on a square. Then let drops fall at random places, one after the other, for ever. Every drop takes the colour of the nearest drop that is already there. In the end the square is divided into a red and a blue country. How rough is the border? The answer: rougher than any ordinary curve, but it does not fill any area. Its fractal dimension is strictly larger than 1 and strictly smaller than 2.
