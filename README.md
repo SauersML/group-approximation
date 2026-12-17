@@ -53,6 +53,7 @@
 - **Does a co-induced action weakly contain the action it comes from?** (Kechris, 2012) [Not always](research/relative-rokhlin-lemma-fails-for-co-induced-actions.md). [[Lean](palomar-packages/burton-kechris-3-24)]
 - **Does positive naive entropy force finite stabilizers?** (Bowen, 2017) [Yes](research/positive-naive-entropy-forces-finite-stabilizers.md). [[Lean](palomar-packages/naive-entropy)]
 - **Is there one group that measurably contains all others?** (S. Thomas, 2026) [No](research/no-group-measurably-contains-every-fg-group.md).
+- **Does one integrability rate serve all pairs of free ergodic actions of an amenable group?** (Delabie, Koivisto, Le Maître and Tessera, 2020) [No, for every infinite finitely generated amenable group](research/no-quantitative-ornstein-weiss-theorem.md).
 - **Is a free action treeable if it weakly contains a free treeable action?** (Burton and Kechris, 2016) [Yes](research/treeability-goes-up-under-weak-containment.md). [[Lean](GroupApproximation/Treeable/GoesUp.lean)]
 
 **Shapes and spaces**
@@ -355,7 +356,7 @@ To build the library: `lake exe cache get`, then `lake build GroupApproximation`
 
 ## More
 
-- [Short paper](notes/short-proof/one-stroke/hotel.pdf): a group that is not sofic, not hyperlinear and not MF; [finitely presented version in Lean](GroupApproximation/TwoTapes/Silent/TenLetters.lean)
+- [Short paper](notes/short-proof/one-stroke/hotel.pdf): a group that is not sofic, not hyperlinear and not MF; [in Lean](GroupApproximation/TwoTapes/Silent/Hotel.lean), also [finitely presented](GroupApproximation/TwoTapes/Silent/TenLetters.lean)
 - [Overview in plain words](notes/ga-overview.md), and [a reading order from zero](notes/learn-from-zero.md)
 - [What others proved in 2026](notes/theorems-of-2026.md)
 - [Research graph](research/): claims, proofs and failed attempts, kept with [Cairn](https://github.com/SauersML/Cairn)
