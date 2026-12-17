@@ -18,8 +18,8 @@ Let `c : Y → Cls Q` be a map, and let `Pull c` be the covering of `Y` that bel
   the map extends to `W`, and it is covered by a map from `E` to `Pull c` that is compatible with
   `φ`.
 * `exists_push_homotopy`: if every point outside of the open set `P` can be pushed into `P` by a
-  homotopy near this point, then so can the whole space, and a closed subset of `P` stays where it
-  is.
+  homotopy near this point, then so can the whole space, and a given closed set that
+  lies in `P` stays where it is.
 * `mem_closure_of_push`: a point that can be pushed into `P` in this way lies in the closure of `P`.
 * `exists_pushed`: apply such a homotopy to a map, on a closed part of its domain only.
 -/
@@ -160,8 +160,8 @@ theorem exists_collapse {W Y E N Q : Type} [TopologicalSpace W] [TopologicalSpac
 point `x` outside of `P` and every neighbourhood `A` of `x` there is a homotopy that begins with the
 identity, that does not move the points outside of `A`, that moves points only to points of `P`, and
 at whose end a neighbourhood of `x` is in `P`.  Then there is a homotopy that begins with the
-identity, that does not move the points of a given closed subset `C` of `P`, and at whose end the
-whole space is in `P`. -/
+identity, that does not move the points of a given closed set `C` that lies in `P`, and at whose end
+the whole space is in `P`. -/
 theorem exists_push_homotopy {Y : Type*} [TopologicalSpace Y] [CompactSpace Y] {P C : Set Y}
     (hP : IsOpen P) (hC : IsClosed C) (hCP : C ⊆ P)
     (h : ∀ x ∉ P, ∀ A ∈ 𝓝 x, ∃ H : C(I × Y, Y), (∀ y, H (0, y) = y) ∧

@@ -11,18 +11,19 @@ and `M` without the core, glued along `O` without the core by the flip `x ↦ ρ
 Let `c : W → Cls Q` be the map that belongs to a covering `p : E → W` with group `N` and to a
 homomorphism `φ : N → Q`.  Let `s : L → M` be a covering with group `G`.
 
-* `exists_lift_deformation`: a deformation of a subset `S` of `X` lifts to every covering of `X`
-  with a group, and the lift commutes with the group.
+* `exists_lift_deformation`: a deformation of a subset `S` in `X` lifts to every covering of `X`
+  with a group, and the lift commutes with the group.  Here a deformation of `S` in `X` is a
+  homotopy of maps from `S` to `X` that begins with the inclusion.  The points of `S` may leave `S`.
 * `isPathConnected_preimage_of_deformation`: if the preimage of `S` in the covering is path
-  connected, and `S` can be deformed into `S₁ ⊆ S`, inside `S₁` for the points of `S₁`, then the
-  preimage of `S₁` is path connected.
+  connected, and `S` can be deformed in `X` into `S₁ ⊆ S`, inside `S₁` for the points of `S₁`, then
+  the preimage of `S₁` is path connected.
 * `IsConical.isPathConnected_preimage_far`, `IsConical.isPathConnected_preimage_near`: two examples.
   They compare the complement of the core with the complement of `ρ ≤ 1`, and `O` without the core
   with the part `0 < ρ < 1`.
 * `IsConical.exists_classifying_exchange`: there is a map `c' : Y → Cls Q` that agrees with `c`
   outside of `ρ < 1`, if the preimage of `O` in `L` is path connected and all loops of this preimage
-  go to `1` in `Q`.  Over both pieces the map comes with a lift to `StepFun Q`, compatible with a
-  homomorphism `μ : G → Q`.
+  go to `1` in `Q`.  The old map `c` on `O`, and `c'` on `M` without the core, lift over `L` to
+  `StepFun Q`, both compatible with the same homomorphism `μ : G → Q`.
 
 No covering of `O` has to be given: it is the preimage of `O` in `L`.  The flip is homotopic to the
 identity, so it lifts to this preimage.
@@ -42,8 +43,9 @@ section Lift
 variable {E X N : Type*} [TopologicalSpace E] [TopologicalSpace X] [Group N] [MulAction N E]
   {p : E → X} {S S₁ : Set X}
 
-/-- **A deformation of a subset lifts to a covering with a group**, and the lift commutes with the
-group. -/
+/-- **A deformation of a subset `S` in `X` lifts to a covering of `X` with a group**, and the lift
+commutes with the group.  The deformation begins with the inclusion of `S`, and the points of `S`
+may leave `S`. -/
 theorem exists_lift_deformation (hp : IsQuotientCoveringMap p N) (H : C(I × S, X))
     (h0 : ∀ x : S, H (0, x) = x) :
     ∃ K : C(I × ↥(p ⁻¹' S), E), (∀ e, K (0, e) = e) ∧
@@ -77,8 +79,8 @@ theorem exists_lift_deformation (hp : IsQuotientCoveringMap p N) (H : C(I × S, 
   exact congrFun h3 t
 
 /-- Let `p` be a covering with a group, and let `S` be a set with a path connected preimage.
-Suppose that `S` can be deformed into the subset `S₁`, and that the points of `S₁` stay in `S₁`
-during the deformation.  Then the preimage of `S₁` is path connected. -/
+Suppose that `S` can be deformed in `X` into the subset `S₁` of `S`, and that the points of `S₁`
+stay in `S₁` during the deformation.  Then the preimage of `S₁` is path connected. -/
 theorem isPathConnected_preimage_of_deformation (hp : IsQuotientCoveringMap p N)
     (H : C(I × S, X)) (h0 : ∀ x : S, H (0, x) = x) (hS : S₁ ⊆ S) (h1 : ∀ x, H (1, x) ∈ S₁)
     (h2 : ∀ t (x : S), (x : X) ∈ S₁ → H (t, x) ∈ S₁) (hc : IsPathConnected (p ⁻¹' S)) :
@@ -361,9 +363,10 @@ end Connected
 
 /-! ## 3. The classifying map -/
 
-/-- **The classifying map after the exchange.**  Let `p : E → W` be a covering with group `N`, and
-`c : W → Cls Q` the map that belongs to `φ : N → Q`.  Let `s : L → M` be a covering of the compact
-Hausdorff space `M` with group `G`, such that the preimage of `i' O` in `L` is path connected.
+/-- **The classifying map after the exchange.**  Let `p : E → W` be a covering of the Hausdorff
+space `W` with group `N`, and `c : W → Cls Q` the map that belongs to `φ : N → Q`.  Let `s : L → M`
+be a covering of the compact Hausdorff space `M` with group `G`, such that `L` is locally path
+connected and the preimage of `i' O` in `L` is path connected.
 Suppose that `φ n = 1` whenever a loop of `O` lifts to a loop of `L` and to a path of `E` from `e₀`
 to `n • e₀`.  Then there are a homomorphism `μ : G → Q` and a map `c'` from the exchange to `Cls Q`
 such that

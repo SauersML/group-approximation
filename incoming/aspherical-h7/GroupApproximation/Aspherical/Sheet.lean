@@ -6,9 +6,10 @@ import GroupApproximation.Aspherical.SelfMap
 
 A map `g`, given on a closed part `A` of a space `Y`, is extended over the other part `B` by a
 null-homotopy, as in `SelfMap.lean`.  The null-homotopy may sweep over all of `Y`.  Then there may
-be no open set over which the extension is a homeomorphism, even if `g` is injective.  To avoid
-this, compose the null-homotopy with a map `c` that fixes its first values, those of `u` below, and
-has all its values in a smaller open set `P`.  In the application `P` is `Y` without its mirrors.
+be no nonempty open set over which the extension is a homeomorphism, even if `g` is injective.  To
+avoid this, compose the null-homotopy with a map `c` that fixes its first values, those of `u`
+below, and has all its values in a smaller open set `P`.  So `u` must have its values in `P`
+already.  In the application `P` is `Y` without its mirrors.
 
 * `exists_pushOff`: such a map `c` exists if there are local ones at the points outside `P`.
 * `exists_extension_of_loops`: the extension, with values in the image of `c` on `B`.
@@ -28,7 +29,7 @@ variable {Y : Type*} [TopologicalSpace Y]
 /-- **Pushing a compact space into an open subset `P`.**  Suppose that for every point `x` outside
 `P` and every neighbourhood `N` of `x` there is a map that is the identity outside `N`, that moves
 points only to points of `P`, and that sends a neighbourhood of `x` to `P`.  Then there is a map
-from `Y` to `P` that is the identity on a given closed subset `C` of `P`. -/
+from `Y` to `P` that is the identity on a given closed subset `C` of `Y` that lies in `P`. -/
 theorem exists_pushOff [CompactSpace Y] {P C : Set Y} (hP : IsOpen P) (hC : IsClosed C)
     (hCP : C ⊆ P) (h : ∀ x ∉ P, ∀ N ∈ 𝓝 x, ∃ c : C(Y, Y), (∀ y ∉ N, c y = y) ∧
       (∀ y, c y = y ∨ c y ∈ P) ∧ ∀ᶠ y in 𝓝 x, c y ∈ P) :
@@ -79,12 +80,13 @@ theorem exists_pushOff [CompactSpace Y] {P C : Set Y} (hP : IsOpen P) (hC : IsCl
 
 end PushOff
 
-/-- **Extension of a map over the piece `B`.**  Let `Y = A ∪ B` be normal, and let `g : Y → Z` be
-given on `A`.  Near `A ∩ B` the piece `B` is mapped by `i` to `V`, and on `A ∩ B` the map `g` is
-`u ∘ i`.  Here `V` is compact, path connected, locally path connected and a neighbourhood retract of
-some `ℝ^ι`.  Suppose that `u` makes all loops of `V` at `v₀` contractible, that there is a
-surjective covering map from a weakly contractible space to `Z`, and that `c` fixes the values of
-`u`.  Then `g` extends from `A` to `Y`, with values in the image of `c` on `B`. -/
+/-- **Extension of a map over the piece `B`.**  Let `Y = A ∪ B` be normal, with `A` and `B` closed,
+and let `g : Y → Z` be continuous on `A`.  Let `u : V → Z` be a map, where `V` is compact, path
+connected, locally path connected and a neighbourhood retract of some `ℝ^ι`.  Near `A ∩ B` the piece
+`B` is mapped by `i` to `V`, and on `A ∩ B` the map `g` is `u ∘ i`.  Suppose that `u` makes all
+loops of `V` at `v₀` contractible, that there is a surjective covering map from a weakly
+contractible space to `Z`, and that `c` fixes the values of `u`.  Then `g` extends from `A` to `Y`,
+with values in the image of `c` on `B`. -/
 theorem exists_extension_of_loops {Y V T Z : Type*} [TopologicalSpace Y] [NormalSpace Y]
     [TopologicalSpace V] [CompactSpace V] [PathConnectedSpace V] [LocallyPathConnectedSpace V]
     [TopologicalSpace T] [TopologicalSpace Z] {A B O : Set Y} (hA : IsClosed A) (hB : IsClosed B)
