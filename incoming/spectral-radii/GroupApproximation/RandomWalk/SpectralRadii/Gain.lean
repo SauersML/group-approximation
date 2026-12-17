@@ -260,7 +260,7 @@ theorem GG_le {θ ϑ q : ℝ} (hθ : 0 ≤ θ) (h0 : 0 < ϑ) (h1 : ϑ ≤ 1) (hq
       have h4 : lw LF (65 * θ) s = pw (65 * θ / 65) s := lw_eq_pw bl _ _ hz s
       rw [h4, mul_div_cancel_left₀ _ (by norm_num : (65 : ℝ) ≠ 0)]
     rw [h3]
-    rfl
+    exact if_congr Iff.rfl rfl rfl
   have h5 : Summable fun n : ℕ => ϑ ^ x.norm * q ^ n :=
     (summable_geometric_of_lt_one hq0 hq).mul_left _
   rw [h2, ← tsum_geometric_of_lt_one hq0 hq, ← tsum_mul_left,

@@ -207,8 +207,8 @@ theorem spectralRadius_eq_limsup (s : ι → G) : spectralRadius s =
   rw [cogrowth_eq, Real.mul_rpow (pow_nonneg hc.le n) ((uni s).prob_nonneg n 1), one_div (n : ℝ),
     Real.pow_rpow_inv_natCast hc.le hn.ne', ← mul_assoc, one_div_mul_cancel hc.ne', one_mul]
 
-/-- **The spectral radius is the radius of the walk.** -/
-theorem spectralRadius_eq {s : ι → G} {L : Law G} (hL : L.Symm)
+/-- **The spectral radius is the radius of the walk.** The walk may live on another group. -/
+theorem spectralRadius_eq {P : Type*} [Group P] {s : ι → G} {L : Law P} (hL : L.Symm)
     (h : ∀ n, (uni s).prob n 1 = L.prob n 1) {r : ℝ} (hr : IsRad L r) : spectralRadius s = r := by
   rw [spectralRadius_eq_limsup, ← hr.limsup_eq hL]
   exact limsup_congr (Eventually.of_forall fun n => by rw [h])
@@ -358,7 +358,9 @@ theorem marks_fst (hK : K.Symm) {N : ℕ} (hN : 0 < N) (hm : ∀ s, K.w s = m s 
     intro F
     rw [Fintype.sum_sigma, mul_sum]
     refine sum_congr rfl fun s _ => ?_
-    rw [sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul, hm]
+    have h9 : ∑ y : Fin (m s), 1 / (2 * N : ℝ) * F (⟨s, y⟩ : Rep K m).1 =
+        ∑ _y : Fin (m s), 1 / (2 * N : ℝ) * F s := rfl
+    rw [h9, sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul, hm]
     ring
   have h5 : ∑ s, K.w s * f (K.g s * x) = K.T f x := by
     obtain ⟨e, he⟩ := hK
@@ -379,12 +381,73 @@ theorem marks_fst (hK : K.Symm) {N : ℕ} (hN : 0 < N) (hm : ∀ s, K.w s = m s 
 
 end Construction
 
+section Closure
+
+variable {P : Type} [Group P] {ι : Type} [Fintype ι] [Nonempty ι] {x : ι → P}
+
+/-- A finite set in a group `G` and a list in a larger group `P` with the same members have the same
+radius. -/
+theorem spectralRadius_finset {G : Type} [Group G] {φ : G →* P} (hφ : Function.Injective φ)
+    {S : Finset G} (e : ι ≃ S) (he : ∀ i, φ (e i) = x i) (hs : (uni x).Symm) {r : ℝ}
+    (hr : IsRad (uni x) r) : spectralRadius (fun y : S => (y : G)) = r := by
+  have hne : Nonempty S := Nonempty.map e inferInstance
+  refine spectralRadius_eq hs (fun n => ?_) hr
+  have h1 := prob_eq_of_equiv (L := uni x) (K := (uni fun y : S => (y : G)).map φ) e
+    (fun _ => by
+      show 1 / (Fintype.card S : ℝ) = 1 / (Fintype.card ι : ℝ)
+      rw [Fintype.card_congr e]) he n
+  rw [h1, prob_map_injective _ hφ]
+
+/-- A symmetric list without repetition and without `1` is a set of generators of a group. -/
+theorem exists_finset_of_injective (hx : Function.Injective x) (h1 : ∀ i, x i ≠ 1)
+    (hτ : ∃ τ : Equiv.Perm ι, ∀ i, x (τ i) = (x i)⁻¹) {r : ℝ} (hr : IsRad (uni x) r) :
+    ∃ (G : Type) (_ : Group G) (S : Finset G),
+      (1 : G) ∉ S ∧ (∀ y ∈ S, y⁻¹ ∈ S) ∧ Subgroup.closure (S : Set G) = ⊤ ∧
+        spectralRadius (fun y : S => (y : G)) = r := by
+  classical
+  have hmem : ∀ i, x i ∈ Subgroup.closure (Set.range x) := fun i =>
+    Subgroup.subset_closure ⟨i, rfl⟩
+  obtain ⟨g, hg⟩ : ∃ g : ι → Subgroup.closure (Set.range x), ∀ i, (g i : P) = x i :=
+    ⟨fun i => ⟨x i, hmem i⟩, fun _ => rfl⟩
+  have hginj : Function.Injective g := fun i j h => hx (by rw [← hg, ← hg, h])
+  have hS : ∀ y, y ∈ univ.image g ↔ ∃ i, g i = y := fun y => by
+    rw [mem_image]
+    exact ⟨fun ⟨i, _, h⟩ => ⟨i, h⟩, fun ⟨i, h⟩ => ⟨i, mem_univ i, h⟩⟩
+  refine ⟨Subgroup.closure (Set.range x), inferInstance, univ.image g, ?_, ?_, ?_, ?_⟩
+  · intro h
+    obtain ⟨i, hi⟩ := (hS _).1 h
+    exact h1 i (by rw [← hg, hi]; rfl)
+  · intro y hy
+    obtain ⟨i, rfl⟩ := (hS _).1 hy
+    obtain ⟨τ, hτ⟩ := hτ
+    refine (hS _).2 ⟨τ i, Subtype.ext ?_⟩
+    rw [hg, hτ, ← hg]
+    rfl
+  · have h2 : ((univ.image g : Finset (Subgroup.closure (Set.range x))) :
+        Set (Subgroup.closure (Set.range x))) =
+        ((↑) : Subgroup.closure (Set.range x) → P) ⁻¹' Set.range x := by
+      ext y
+      rw [mem_coe, hS, Set.mem_preimage]
+      exact ⟨fun ⟨i, hi⟩ => ⟨i, by rw [← hg, hi]⟩, fun ⟨i, hi⟩ => ⟨i, Subtype.ext (by rw [hg, hi])⟩⟩
+    rw [h2]
+    exact Subgroup.closure_closure_coe_preimage
+  · obtain ⟨e, he⟩ : ∃ e : ι ≃ (univ.image g : Finset (Subgroup.closure (Set.range x))),
+        ∀ i, ((e i : (univ.image g : Finset (Subgroup.closure (Set.range x)))) :
+          Subgroup.closure (Set.range x)) = g i :=
+      ⟨Equiv.ofBijective (fun i => ⟨g i, (hS _).2 ⟨i, rfl⟩⟩)
+        ⟨fun i j h => hginj (congrArg Subtype.val h), fun ⟨y, hy⟩ => by
+          obtain ⟨i, hi⟩ := (hS _).1 hy
+          exact ⟨i, Subtype.ext hi⟩⟩, fun _ => rfl⟩
+    exact spectralRadius_finset (Subgroup.subtype_injective (Subgroup.closure (Set.range x))) e
+      (fun i => by rw [he]; exact hg i) (uni_symm hτ) hr
+
+end Closure
+
 /-- **From a symmetric walk with rational weights to a finite set of generators.** -/
 theorem exists_finset {H : Type} [Group H] {K : Law H} (hK : K.Symm) (hq : Ratl K) {r : ℝ}
     (hr : IsRad K r) : ∃ (G : Type) (_ : Group G) (S : Finset G),
       (1 : G) ∉ S ∧ (∀ x ∈ S, x⁻¹ ∈ S) ∧ Subgroup.closure (S : Set G) = ⊤ ∧
         spectralRadius (fun x : S => (x : G)) = r := by
-  classical
   obtain ⟨N, hN, m, hm⟩ := exists_denominator hq
   -- there is at least one step
   have hne : Nonempty (Rep K m × Bool) := by
@@ -400,49 +463,10 @@ theorem exists_finset {H : Type} [Group H] {K : Law H} (hK : K.Symm) (hq : Ratl 
       rw [hm, h5, Nat.cast_zero, zero_div] at h6
       exact lt_irrefl 0 h6
     exact ⟨(⟨s, ⟨0, h4⟩⟩, true)⟩
-  have hsymm : (uni (marks K m)).Symm :=
-    uni_symm ⟨Equiv.prodCongr (Equiv.refl _) ⟨Bool.not, Bool.not, Bool.not_not, Bool.not_not⟩,
+  have hτ : ∃ τ : Equiv.Perm (Rep K m × Bool), ∀ p, marks K m (τ p) = (marks K m p)⁻¹ :=
+    ⟨Equiv.prodCongr (Equiv.refl _) ⟨Bool.not, Bool.not, Bool.not_not, Bool.not_not⟩,
       fun p => marks_not p.1 p.2⟩
-  have hW : IsRad (uni (marks K m)) r :=
-    isRad_of_fst hK hsymm (fun n => by rw [marks_fst hK hN hm]) hr
-  -- the group generated by the steps
-  obtain ⟨A, hA⟩ : ∃ A : Set (H × Tag K m), A = Set.range (marks K m) := ⟨_, rfl⟩
-  have hmem : ∀ p, marks K m p ∈ Subgroup.closure A := fun p =>
-    Subgroup.subset_closure (by rw [hA]; exact ⟨p, rfl⟩)
-  let g : Rep K m × Bool → Subgroup.closure A := fun p => ⟨marks K m p, hmem p⟩
-  have hginj : Function.Injective g := fun p p' h => marks_injective (congrArg Subtype.val h)
-  have hS : ∀ x, x ∈ univ.image g ↔ ∃ p, g p = x := fun x => by simp
-  refine ⟨Subgroup.closure A, inferInstance, univ.image g, ?_, ?_, ?_, ?_⟩
-  · intro h
-    obtain ⟨p, hp⟩ := (hS _).1 h
-    exact marks_ne_one p (congrArg Subtype.val hp)
-  · intro x hx
-    obtain ⟨p, rfl⟩ := (hS _).1 hx
-    exact (hS _).2 ⟨(p.1, !p.2), Subtype.ext (marks_not p.1 p.2)⟩
-  · have h1 : ((univ.image g : Finset (Subgroup.closure A)) : Set (Subgroup.closure A)) =
-        ((↑) : Subgroup.closure A → H × Tag K m) ⁻¹' A := by
-      ext x
-      rw [mem_coe, hS, Set.mem_preimage, hA]
-      exact ⟨fun ⟨p, hp⟩ => ⟨p, congrArg Subtype.val hp⟩, fun ⟨p, hp⟩ => ⟨p, Subtype.ext hp⟩⟩
-    rw [h1]
-    exact Subgroup.closure_closure_coe_preimage
-  · obtain ⟨p0⟩ := hne
-    have : Nonempty (univ.image g) := ⟨⟨g p0, (hS _).2 ⟨p0, rfl⟩⟩⟩
-    have : Nonempty (Rep K m × Bool) := ⟨p0⟩
-    refine spectralRadius_eq hsymm (fun n => ?_) hW
-    let e : Rep K m × Bool ≃ (univ.image g : Finset (Subgroup.closure A)) :=
-      Equiv.ofBijective (fun p => ⟨g p, (hS _).2 ⟨p, rfl⟩⟩)
-        ⟨fun p p' h => hginj (congrArg Subtype.val h), fun ⟨x, hx⟩ => by
-          obtain ⟨p, hp⟩ := (hS _).1 hx
-          exact ⟨p, Subtype.ext hp⟩⟩
-    rw [← prob_map_injective _ (Subgroup.subtype_injective (Subgroup.closure A))]
-    have h2 := prob_eq_of_equiv (L := uni (marks K m))
-      (K := (uni fun x : (univ.image g : Finset (Subgroup.closure A)) =>
-        (x : Subgroup.closure A)).map (Subgroup.closure A).subtype) e
-      (fun _ => by
-        show 1 / (Fintype.card (univ.image g : Finset (Subgroup.closure A)) : ℝ) =
-          1 / (Fintype.card (Rep K m × Bool) : ℝ)
-        rw [Fintype.card_congr e]) (fun _ => rfl) n
-    rw [h2]
+  exact exists_finset_of_injective marks_injective marks_ne_one hτ
+    (isRad_of_fst hK (uni_symm hτ) (fun n => by rw [marks_fst hK hN hm]) hr)
 
 end SpectralRadii
