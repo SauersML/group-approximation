@@ -36,13 +36,16 @@ sources:
         role: >-
           found the argument and wrote the Lean proof, the metadata and all text, directed by Sauers
     note: >-
-      Written proof: https://github.com/SauersML/group-approximation, file
-      research/free-group-p-pinverse-p-fg-semigroup-proof.md. In rank three and higher it uses another
+      Written proof:
+      https://github.com/SauersML/group-approximation/blob/4155b3e6490248e25d1a83cae786ee956e2b1d7b/research/free-group-p-pinverse-p-fg-semigroup-proof.md
+      (also on the main branch). In rank three and higher it uses another
       semigroup than the formal proof. The same Lean proof for Lean 4.32.0 is in the folder
       GroupApproximation/ThreeSteps there. The repository also has a written proof for all
       non-elementary hyperbolic groups, which is not formalized:
-      research/hyperbolic-groups-p-pinverse-p-fg-semigroup-proof.md. Literature: on 16 December 2026 two searches by different AI
-      agents found no earlier answer; zbMATH, arXiv and the DataCite registry were searched, MathSciNet
+      https://github.com/SauersML/group-approximation/blob/4155b3e6490248e25d1a83cae786ee956e2b1d7b/research/hyperbolic-groups-p-pinverse-p-fg-semigroup-proof.md
+      Literature: on 16 December 2026 two searches by different AI agents found no earlier answer. A third,
+      on the finished text, found the paper of Macedońska and Potyka below on the number of factors, and no
+      earlier answer either; zbMATH, arXiv and the DataCite registry were searched, MathSciNet
       was not. OpenAlex, OpenCitations and Crossref together list five works that cite Kielak's paper: the
       book with the question, A. Navas (arXiv:1712.06462), S. Hermiller and Z. Šunić (arXiv:1609.06288), A.
       Colacito and G. Metcalfe (arXiv:1809.02574), and J. Alonso, Y. Antolín, J. Brum and C. Rivas
@@ -89,7 +92,18 @@ sources:
       (arXiv:1309.6070), also counts pairs of the same sign. Here only the first and the last pair of
       a word count. Not used in the proof.
 
-  - title: Multifraction reduction I
+  - title: On S-length of groups
+    authors: [Olga Macedońska, Aleksandra Potyka]
+    year: 2008
+    type: paper
+    id: https://journals.us.edu.pl/index.php/AMSIL/article/view/14052
+    location: "Ann. Math. Sil. 22 (2008), 59-67, Examples 1 and 3, Theorems 2 and 4"
+    relationship: background
+    note: >-
+      The number of alternating factors from a generating semigroup and its inverse, suggested by J. Krempa
+      in 1998. Semigroups with as few generators as the group only. Not used in the proof.
+
+  - title: "Multifraction reduction I: The 3-Ore case and Artin-Tits groups of type FC"
     authors: [Patrick Dehornoy]
     year: 2017
     type: paper
@@ -100,7 +114,12 @@ sources:
       the number of factors that an element needs. It does not treat this question. Not used in the
       proof.
 
-related_formalizations: []
+related_formalizations:
+  - id: https://arxiv.org/abs/2608.31103
+    relationship: independent
+    note: >-
+      Hang Lu Su, Finitely generated positive cones in F_n x Z, with a Lean proof
+      (PALOMAR-2026-10-12-000004): a near question, on left orders. Not used here.
 
 status:
   scope: >-
@@ -180,7 +199,8 @@ alignment:
 acknowledgements: >-
   The question is due to Bertrand Deroin, Andrés Navas and Cristóbal Rivas. It continues a theorem of
   Dawid Kielak, which answers a question of Andrés Navas. Patrick Dehornoy studied products of the same
-  kind over a monoid. The study of semigroups of positive elements
+  kind over a monoid. J. Krempa, Olga Macedońska and Aleksandra Potyka studied the number of factors
+  before. The study of semigroups of positive elements
   in free groups, from which the question comes, owes much to S. H. McCleary, Andrés Navas and
   Cristóbal Rivas. Zoran Šunić used pairs of neighbouring letters in a similar way. Reduced words are
   used as in Mathlib's files on free groups by Kenny Lau. Built on Lean 4 and Mathlib, with the work

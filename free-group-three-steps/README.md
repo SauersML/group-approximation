@@ -15,8 +15,9 @@ and three do not.
 
 The question comes from left orders on groups. The positive elements of a left order form a semigroup `P`, and every
 element of the group is a fraction of two elements of `P ∪ {1}`. By Kielak's theorem no left order on a free group of
-finite rank at least two has a finitely generated `P`. The result here shows that Kielak's theorem is special to two
-factors.
+finite rank at least two has a finitely generated `P`. The result here shows that for free groups Kielak's theorem is
+special to two factors. For the free product of ℤ/2 = ⟨a⟩ and ℤ/3 = ⟨b⟩, which also has infinitely many ends, this can be seen
+from a formula of Macedońska and Potyka: a = (ab)(ab²)⁻¹(ab).
 
 ## The theorem
 
@@ -67,8 +68,16 @@ a down pair. `P` consists of `1` and the good elements.
 * **The question** is due to Deroin, Navas and Rivas. It begins where Kielak's theorem ends, which holds for all finitely
   generated groups with infinitely many ends and answers a question of Navas. That a left order on a free group has no
   finitely generated `P` goes back, according to Kielak and Šunić, to S. H. McCleary, Navas and Rivas.
+* **The number of factors** was studied before the question was asked. J. Krempa suggested it in 1998 under the name
+  *S-length*, and O. Macedońska and A. Potyka studied it in
+  [On S-length of groups](https://journals.us.edu.pl/index.php/AMSIL/article/view/14052) (Ann. Math. Sil. 22 (2008), 59–67).
+  They ask which numbers occur, and they give a group for which exactly three factors are needed, the wreath product of ℤ/2
+  with ℤ (Theorem 2). Their semigroups have only as many generators as the group needs. For such semigroups in a free group no
+  number of factors is enough (Example 3), and three is impossible in every relatively free group (Theorem 4). The semigroup
+  `P` here has more generators, so there is no contradiction.
 * **Products of this kind** with factors from a monoid are studied by P. Dehornoy,
-  [Multifraction reduction I](https://arxiv.org/abs/1606.08991). He does not treat this question.
+  [Multifraction reduction I: The 3-Ore case and Artin-Tits groups of type
+  FC](https://arxiv.org/abs/1606.08991). He does not treat this question.
 * **Pairs of neighbouring letters.** Z. Šunić decides by counting such pairs
   [whether a reduced word is positive](https://arxiv.org/abs/1304.0837) in certain left orders. Here only the first and the
   last pair count, and `P` does not come from a left order.
@@ -76,7 +85,7 @@ a down pair. `P` consists of `1` and the good elements.
   proof works with ends too. The proof above does not mention them.
 * **Added here:** the semigroup, the proof that three factors are enough, and the step from a quotient to the group.
 
-We read the book around the question, Kielak's and Dehornoy's papers and the one by Šunić. The works of McCleary, Navas
+We read the book around the question, Kielak's and Dehornoy's papers, the one by Šunić, and the paper by Macedońska and Potyka. The works of McCleary, Navas
 and Rivas on orders of free groups were not opened. The formal proof rests on Lean 4 and Mathlib, with the work of all
 their contributors; reduced words in Mathlib are by Kenny Lau. We claim no approval by anybody cited here.
 
