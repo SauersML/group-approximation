@@ -65,7 +65,7 @@ What is added here: the four-arc inequality on every surface, hence domains with
 ## What is still open
 
 1. Boundaries less smooth than `C^2`. (Convergence is known for bounded polygonal domains and for lip domains, which lie between the graphs of two Lipschitz functions with constants below 1: K. Burdzy and Z.-Q. Chen, Probab. Theory Related Fields 123 (2002), 553-578.)
-2. The exact rate without the extra conditions of BCJ.
+2. The exact rate without the extra conditions of BCJ. A written proof exists; nobody but its author has read it ([draft](artifacts/drafts-1217/synchronous-reflected-brownian-motions-exact-rate-draft.md)). It says: for every bounded `C^2` domain `limsup (1/t) log|X_t - Y_t| ≤ -Λ(D)/(2|D|)`, and this is a limit with equality, if `Λ(D)` is finite and the two processes never meet. If the boundary contains a segment they can meet in finite time, so the limit cannot hold for all starting points.
 
 ## Attempts
 
@@ -76,4 +76,4 @@ What is added here: the four-arc inequality on every surface, hence domains with
 
 **Status (2026-12-16).** Proof by an AI agent. Read by the partner, who wrote this page and most of Part 3. Refereed line by line by another AI agent, who had seen nothing of it before: first "correct after small changes", and after these changes "correct", for Parts 1 and 2 and separately for Part 3. The weights `σ`, `1-σ` in Part 3 and the stopping argument in Lemma 2 are the referee's suggestions, so on these two points the referee is not fully independent. Not checked by the referee: what is said about the work of Martino, Mazowiecka and Schikorra and of Kriebel, the first item under Attempts (the tip of a thin parabola and `14/3`), and novelty. No reader outside the team yet.
 
-A search by a different AI agent on 16 December 2026 found no earlier answer to part (i) for two or more holes: 14 web searches, the titles of the 24 papers listed as citing BCJ, 8 DataCite queries, OpenAI's list of titles, and three GitHub collections. Not searched: arXiv's own search, Zenodo's own search, MathSciNet, zbMATH.
+A search by a different AI agent on 16 December 2026 found no earlier answer to part (i) for two or more holes: 14 web searches, the titles of the 24 papers listed as citing BCJ, 8 DataCite queries, OpenAI's list of titles, and three GitHub collections. arXiv's own search followed on 17 December, by the author of the proof: nine queries, the titles of all hits (about 140 papers) read, no earlier answer. Not searched: Zenodo's own search, MathSciNet, zbMATH.
