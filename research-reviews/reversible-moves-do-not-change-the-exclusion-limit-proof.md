@@ -84,3 +84,5 @@ All changed lines are right, and nothing in the argument has changed.
 - My wording point 3 (Proposition 4.1 of Aggarwal, Corwin and Hegde) was left out. The proof does not need it.
 
 **Claim page, history only.** The claim page now has sha256 `07100a1c740db2ab1c98681b9fcb41f41cc76fc70e51ac11432ec846a40005d0`; the proof is unchanged. Only the history changed, not the statement, so the verdict covers it. The dates agree with the public account in `HISTORY.md`. But that account does not say who wrote the 61-page note, and it names AI models only for checking the draft and for the Lean text. I have not looked up Lemma 4.3 of Seppäläinen and Sethuraman.
+
+**Claim page, corrected history.** The claim page now has sha256 `2985da3afc75065e874530e10afd20375cb67bca45bce31a0005ac3f93ee3acc`; the proof is unchanged, and so is the statement. The point above on the note and on AI models is corrected. The verdict covers this version.

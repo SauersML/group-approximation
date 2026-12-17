@@ -7,8 +7,7 @@ distinct_from:
   quaternionic-lattices-have-fixed-points-on-l-r-beyond-four: "That is about measure preserving actions, with values in Hilbert fields, for r up to 4.4. This is about all isometric actions on L^p, with the full range of the same method, and includes F_4(-20)."
 ---
 
-**Status, 2026-12-17.** OPEN CLAIM with a written proof, in `research/artifacts/drafts-1217/sp-n-1-and-f4-have-fixed-points-on-explicit-l-p-draft.md`; it builds on Part B of `research/artifacts/drafts-1217/quaternionic-lattices-have-fixed-points-on-l-r-beyond-four-draft.md`. AI proof, read in full by one AI agent, who found it correct; the Bochner formula it rests on was read in full by two. No human has read it. We found no
-explicit lower bound above 2 in print. That search is not finished (MathSciNet, zbMATH and Google Scholar were not searched), and until it is nothing here is called new.
+**Status, 2026-12-17. PROVED (AI proof, no human has read it),** given the quoted theorems of Marrakchi and de la Salle. Proof: `sp-n-1-and-f4-have-fixed-points-on-explicit-l-p-proof`; it builds on Part B, the proof of `quaternionic-lattices-have-fixed-points-on-l-r-beyond-four`. One AI agent read it in full and found it correct; the Bochner formula it rests on was read in full by two. We found no explicit bound above 2 in print. Searched on 17 December 2026: web, arXiv, DataCite with Zenodo, GitHub, Semantic Scholar (papers citing the main sources), HAL, Crossref, Numdam. Not searched: OpenAlex, MathOverflow, MathSciNet, zbMATH, Google Scholar.
 
 ## Statement
 Let r*(n) = 2 + 2 [ (4n-1)(n+1) + (2n+1) sqrt((n+1)(5n+1)) ] / (n+2)^2 for n >= 2, and r*(F) = (26 + 4 sqrt 33)/3.
@@ -44,7 +43,8 @@ unbounded action on L^p can be turned into an unbounded one of this kind on L^q 
 ## Credit and nearest results
 - The upper bounds 4n+2 and 22: Pansu. The question: Bader, Furman, Gelander, Monod, who also give fixed points for exponents near 2, by an argument of Fisher and Margulis.
 - Step 2 of the proof, the notation p_G and the passage between G and its lattices: Marrakchi and de la Salle, arXiv:2001.02490.
-- The Bochner formula for p-harmonic forms, with the Ricci term instead of a parallel tensor: Uhlenbeck, Acta Math. 138 (1977), Theorem 1.10, and Stern, arXiv:2403.19481, Proposition 3.1. [Known to us from a search, not read in full.]
-- Nearest explicit range in print: Dat, Dung, Luo, arXiv:2507.07513, Theorem 1.5, on scalar L^p harmonic 1-forms on quaternionic Kaehler manifolds. It is not a statement about fixed points. [Same remark.]
+- The integrated formula with a parallel tensor `Q`, `<Q,R> = 0`, for 1-forms with unitary coefficients on these spaces is known for exponent 2 and gives property (T): Pansu, Bull. Soc. Math. France 126 (1998), 107-139, section 5, Proposition 3 and Lemma 4; before that Corlette, and Mok-Siu-Yeung (after Calabi, Vesentini and Borel). What this page adds is the weight `|B|^(r-2)`.
+- The Bochner formula for p-harmonic forms, with the Ricci term instead of a parallel tensor: Uhlenbeck, Acta Math. 138 (1977), Theorem 1.10, and Stern, arXiv:2403.19481, Proposition 3.1.
+- Nearest explicit range in print: Dat, Dung, Luo, arXiv:2507.07513, Theorem 1.5, on scalar L^p harmonic 1-forms on quaternionic Kaehler manifolds. It is not a statement about fixed points.
 - Actions that preserve a finite measure, all p: Lavy and Olivier; Czuron and Kalantar.
-- A weaker explicit range seems to be a short step from what is in print, with the Ricci term, Kato's inequality and Kostant's spectral gap. This is our own estimate and has not been checked.
+- A weaker explicit range follows from printed facts in a few lines (Ricci term, Kato's inequality, Kostant's spectral gap): about 2.75, 3.58, 4.12 for `Sp(n,1)`, n = 2, 3, 4, and 9.63 for `F_4(-20)`. This is our own deduction, and nobody has checked it. All of it is below `r*`.

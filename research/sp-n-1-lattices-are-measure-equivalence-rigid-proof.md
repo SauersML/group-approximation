@@ -11,7 +11,7 @@ requires:
 
 `N` is quaternionic hyperbolic space with `-4 <= K <= -1`, `d = 4n`, and `Ghat = PSp(n,1)` its isometry group. Fix one torsion-free cocompact lattice
 `Gamma_0` in `Ghat`. Part B, the fixed points (FP_r) for `2 <= r <= 4.4`, is `quaternionic-lattices-have-fixed-points-on-l-r-beyond-four`; the tensor `Q` and the numbers `L1`, `L2` of Part C are defined
-in the draft of its proof, `research/artifacts/drafts-1217/quaternionic-lattices-have-fixed-points-on-l-r-beyond-four-draft.md`, in B.2.
+in its proof, `quaternionic-fixed-points-on-l-r-beyond-four-proof`, in B.2.
 
 ## Reduction (Bader-Furman-Sauer, arXiv:1006.5193)
 Theorem 2.1 there: if Ghat is taut, every countable Lambda ME to Ghat is an extension of a closed subgroup of finite

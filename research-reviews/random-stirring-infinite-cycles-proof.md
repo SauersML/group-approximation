@@ -18,3 +18,5 @@ The inequality itself has its own page and reviews: `first-returns-of-random-swa
 Versions landed: claim `56aaddeec0ad9d74a00ce28614ed4c1425fbdb9a74a46d82a0c79e4f9c007e60`, proof `42fed1421da564c1009ffdc07bc0dc61075427782d6e526ed200da84012c1ab7`. The readings are of slightly earlier wordings; the later changes were read by stir-two and nm-knots.
 
 **Later change, 17 December 2026.** On the claim page `random-stirring-has-infinite-cycles-from-dimension-three` one line on earlier work was corrected: what the sources say, and which of them were opened. Statement and proof are the same. New version of the claim page: sha256 `ce96c7db0447912f3bf2cbe7087a42af8253d5f8b1f7f14c5c9bfd4646f9f515`. The readings above are of earlier versions.
+
+**Later change, 17 December 2026.** In attempt 8 of the claim page a link to the page on fixed cycles was added, nothing else. New version of the claim page: sha256 `ab900cab9e7447d86304c2c92baaa17af1a200d24e90dd47f4d7aafd4765e8e2`. The readings above are of earlier versions.

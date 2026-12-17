@@ -52,4 +52,4 @@ On `Z^d` let every edge between nearest neighbours carry an independent Poisson 
 5. **Between weight zero and weight two.** For one closing wire the difference of the two sides is quadratic in `1 − θ` and has the right sign at both ends. *Dead:* the middle follows only if the leading coefficient has the right sign, and in general it does not.
 6. **More marks near `T`.** *Dead:* the sum over the additional closed marks is not small when marks follow each other on one line.
 7. **One line among its own past,** without marks. *Dead in `d = 3` and `4`:* it meets its own past infinitely often there. This is where the earlier method stops.
-8. **Fixed cycles first,** then the mean over them. The inequality for fixed cycles has an elementary proof; the mean of a product is not the product of the means, and this gap was not closed on that road.
+8. **Fixed cycles first,** then the mean over them. The inequality for fixed cycles has an elementary proof (`pin-test-for-fixed-exposed-cycles`); the mean of a product is not the product of the means, and this gap was not closed on that road.

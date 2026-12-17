@@ -48,4 +48,4 @@ A coupling of a lattice with itself gives boundary maps in both directions, and 
 
 Whether integrability can be removed for `SO(n,1)`, `n >= 3`, and `SU(n,1)`, `n >= 2`. Those lattices do not have property (T), which gives the integrability here.
 
-**A second proof for Sp(n,1).** For lattices in `Sp(n,1)`, `n >= 2`, there is a second road, `sp-n-1-lattices-are-measure-equivalence-rigid`: fixed points on `L^r` beyond `r = 4`, then harmonic maps. It is still open, because it rests on `quaternionic-lattices-have-fixed-points-on-l-r-beyond-four`. It shares `kazhdan-cocycles-are-integrable` and the reduction of Bader, Furman and Sauer with the proof here.
+**A second proof for Sp(n,1).** For lattices in `Sp(n,1)`, `n >= 2`, there is a second road, `sp-n-1-lattices-are-measure-equivalence-rigid`: fixed points on `L^r` beyond `r = 4`, then harmonic maps. It rests on `quaternionic-lattices-have-fixed-points-on-l-r-beyond-four`, which is proved on its own page. It shares `kazhdan-cocycles-are-integrable` and the reduction of Bader, Furman and Sauer with the proof here.

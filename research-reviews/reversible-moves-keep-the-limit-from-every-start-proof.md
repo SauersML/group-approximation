@@ -84,3 +84,5 @@ All changed lines are right. My five wording points are in.
 - *One small wording:* "with `r`, `s` as before" in the part from below should say that `r` and `s` also avoid the countable sets of this second event.
 
 **Claim page, history only.** The claim page now has sha256 `e216e760b832b12f83d474bb662efe19563e6391b570214077be1b9ccdebc0d2`; the proof is unchanged. Only the history changed, not the statement, so the verdict covers it. The dates agree with the public account in `HISTORY.md`. But that account does not say who wrote the 61-page note, so "Zhang's note" says more than it does. I have not looked up Lemma 4.3 of Seppäläinen and Sethuraman.
+
+**Claim page, corrected history.** The claim page now has sha256 `f206ea39c39142281825a871fe1e1cf042d70dd261f736c44a5335594e3b1661`; the proof is unchanged, and so is the statement. The point above on the note is corrected. The verdict covers this version. One half sentence is still a little too strong: "By the account they concern equilibrium starts at one time". The account says this of the later work and of the Lean theorem. For the draft of 4 November it does not say which starts are meant.

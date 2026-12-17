@@ -59,3 +59,7 @@ The proofs of ACH and DL; whether the result is new; the history on the claim pa
 - Proof, sha256 429ddd2e6cfcaf472432b158f4653f57c9dc3a90e2d67c4a321844347ae94cc5. Changed since 7da72ad1: lines 157, 167, 171, 183 to 197, 205, 209. My six points are in. The event is now written with two free numbers r and s, so that its boundary has probability 0 for all but countably many of them. Recalculated: the start lies at least 1/4 from the line of slope A+s, and Q > A+s, so the probability p_0 stays bounded below (with (1 - e^(-(1-s)/4))^2 in place of the number in point 9 above); on the event the corner start is still on the right side of the given one. Right. The verdict holds for this version.
 - Claim, sha256 6db6732333edda8ca1868722d4bd987d0c4ff9a0f9139814e9df5453b47961c5. Changed since f144f06b: line 29 only (separable part). Right.
 - Claim, sha256 e216e760b832b12f83d474bb662efe19563e6391b570214077be1b9ccdebc0d2 (17 December, 13:10). Changed since 6db67323: history only (lines 40 and 42); the proof is untouched, 429ddd2e. The verdict holds.
+
+## Later version of the claim, read on 17 December 2026, 13:28
+
+- Claim, sha256 f206ea39c39142281825a871fe1e1cf042d70dd261f736c44a5335594e3b1661; the proof is unchanged (429ddd2e). Only the status line, the credit to earlier texts and the section on the search changed. The credit agrees with the public history it names. I did not repeat the search. The verdict holds.
