@@ -216,7 +216,7 @@ noncomputable def depthPt : C(XX G M, Realization G) where
     Set.toFinite _, by
       rw [finsum_eq_sum_of_fintype, ← Finset.sum_div, div_self (sum_depth_pos f).ne']⟩
   continuous_toFun := Continuous.subtype_mk (continuous_pi fun y ↦
-    (continuous_depth y).div (continuous_finset_sum _ fun z _ ↦ continuous_depth z)
+    (continuous_depth y).div (continuous_finsetSum _ fun z _ ↦ continuous_depth z)
       fun f ↦ (sum_depth_pos f).ne') _
 
 theorem depthPt_apply (f : XX G M) (y : V) :
