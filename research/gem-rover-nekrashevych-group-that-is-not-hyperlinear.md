@@ -40,9 +40,9 @@ Fix two different letters `r, r'`. For `g` in `G` let `[g]` be the element of `V
 - *For every number `n` there are `n + 1` rooms:* take `L` with `|X|^L > n`, and `q_y = p_y sigma` for the words `y` of length `L`. For `y != z` and `g = q_y^-1 q_z` we get `g^-1 A g = sigma p_z [G_y] p_z sigma = sigma [G_y] sigma`, where `[G_y]` is the group of all `[g_y]`. This lies in `sigma A sigma`.
 
 ## Proof, for three or more marked letters
-We apply `calming-average-excludes-matrix-models` to `V_X(G)`, with the mirror `sigma` and the group `A`. Its hypotheses (1) and (2) are the last section. For (3) we need an element that the mirror inverts, and an average.
+We apply `calming-average-excludes-matrix-models` to `V_X(G)`, with the mirror `sigma` and the group `A`. Its hypotheses (1) and (2) are shown in the section above, "Mirror and rooms". For (3) we need an element that the mirror inverts, and an average.
 
-*The zoom.* Let `y` be a letter and `u = sigma p_y`. Then `sigma u sigma = p_y sigma = u^-1`, and `u^-1 [g] u = p_y sigma [g] sigma p_y = [g_y]`. So
+*The zoom.* Let `y` be a letter and `u = sigma p_y`. (In this section `u` is always this element and not a word.) Then `sigma u sigma = p_y sigma = u^-1`, and `u^-1 [g] u = p_y sigma [g] sigma p_y = [g_y]`. So
 
     (*)    [g] u = u [g_y]      for all g in G,
 
