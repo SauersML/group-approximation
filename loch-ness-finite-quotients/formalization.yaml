@@ -54,7 +54,7 @@ sources:
     year: 2021
     type: other
     id: https://www.patelp.com/uploads/2/5/7/9/25792573/inftypeproblems.pdf
-    location: "Question 2.4, page 3 (version of 22 October 2021)"
+    location: "Question 2.4, page 3 (read on 17 December 2026)"
     relationship: background
     note: >-
       "Does the mapping class group of the Loch Ness monster surface have any proper finite-index
@@ -365,9 +365,11 @@ fidelity:
     charts, infinite genus as the existence of arbitrarily many disjoint simple closed curves that together
     do not separate the surface, and one end by compact sets with connected complement. The mapping class
     group consists of the homeomorphisms that preserve the orientation, modulo isotopy. Preserving the
-    orientation is stated by winding numbers of small closed curves. The printed question does not say
-    whether classes that reverse the orientation belong to the group; the second compared theorem covers
-    both readings. Only the first sentence of the printed question is treated.
+    orientation is stated by winding numbers of small closed curves. The list of 2021 does not say
+    whether classes that reverse the orientation belong to the group, and the K3 list takes only those that
+    preserve it (Chapter 2, page 84); the second compared theorem covers both readings. The K3 list speaks
+    of diffeomorphisms, the package of homeomorphisms; that both give the same group for a surface is
+    standard, and it is not proved here. Only the first sentence of Question 2.4 is treated.
 
 review:
   status: agent-reviewed
