@@ -72,4 +72,4 @@ no priority is claimed for the answers. We know no text that says so.
   arXiv:1410.2626, Theorem 7.2(ii)), and `Gamma` is not. So `Gamma` is not stable once it is known to be sofic.
 
 What this page adds is an elementary proof with explicit pairs `(A_r, B_r)`. A complete Lean proof is on the
-branch `palomar/unstable-rigid` of this repository.
+folder `palomar-packages/older/unstable-rigid` of this repository.

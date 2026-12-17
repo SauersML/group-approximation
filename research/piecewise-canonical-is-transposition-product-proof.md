@@ -15,7 +15,7 @@ remainder theorem, the cocycle identity for canonical maps, and a count of split
   canonical on every class of one modulus `L`. This is the definition of the target after refining the first partition to
   the classes mod a common multiple of its moduli, since the restriction of a canonical map to a smaller class is canonical.
 - `ct_le_pc` (`PC.lean`): the easy inclusion.
-- **Axioms.** The modules were ported to a package of their own (branch `palomar/kourovka-17-59`,
+- **Axioms.** The modules were ported to a package of their own (folder `palomar-packages/older/kourovka-17-59`,
   commit 6c523fc3, Lean and Mathlib v4.37.0). GitHub Actions built it without errors and printed
   the axioms of `kourovka_17_59` and `kohl_factorization_conjecture`: both depend on
   `[propext, Classical.choice, Quot.sound]`, so there is no `sorry` (https://github.com/SauersML/group-approximation/actions/runs/49733431839).

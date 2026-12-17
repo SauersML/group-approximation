@@ -15,7 +15,7 @@ groupoid nor the theorems of Li and Matui are used.
 
 **Lean.** `GroupApproximation.Kourovka1759.kourovka_17_59` (`GroupApproximation/Kourovka1759/Main.lean`) is the whole target,
 with no hypotheses: `CT(Z)` equals the set of residue-class-wise affine `g` with `0 <= n` iff `0 <= g n` for all `n`.
-- **Axioms.** The modules were ported to a package of their own (branch `palomar/kourovka-17-59`,
+- **Axioms.** The modules were ported to a package of their own (folder `palomar-packages/older/kourovka-17-59`,
   commit 6c523fc3, Lean and Mathlib v4.37.0). GitHub Actions built it without errors and printed
   the axioms of `kourovka_17_59` and `kohl_factorization_conjecture`: both depend on
   `[propext, Classical.choice, Quot.sound]`, so there is no `sorry` (https://github.com/SauersML/group-approximation/actions/runs/49733431839).

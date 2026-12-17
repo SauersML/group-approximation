@@ -48,4 +48,4 @@ so the sum of the `D_ij` over `i < j` is `T^2 - T + (m-1)q T`. QED
 
 ## Lean
 
-Proved in Lean on the branch `palomar/stw-x1`, as part of a stand-alone package (run 49740348459; axioms `propext`, `Classical.choice`, `Quot.sound`).
+Proved in Lean in the folder `palomar-packages/older/stw-x1`, as part of a stand-alone package (run 49740348459; axioms `propext`, `Classical.choice`, `Quot.sound`).

@@ -8,7 +8,7 @@ artifacts:
   - GroupApproximation/TwoTapes/RowColumn.lean
 ---
 
-**Status (2026-12-16).** Proved in Lean 4, for `n = 2` only. Both parts compile without `sorry` in the package on branch `palomar/brin-2v-kazhdan`, commit `754ea567e` ([build](https://github.com/SauersML/group-approximation/actions/runs/49733511591)). No human expert has read it.
+**Status (2026-12-16).** Proved in Lean 4, for `n = 2` only. Both parts compile without `sorry` in the package in the folder `palomar-packages/brin-2v-kazhdan`, commit `754ea567e` ([build](https://github.com/SauersML/group-approximation/actions/runs/49733511591)). No human expert has read it.
 
 **Statement.** For finite binary words `p, q` let `[p, q]` be the rectangle of all points `(pu, qv)` of the square. The *swap* of two disjoint rectangles exchanges `(pu, qv)` and `(au, bv)` and fixes everything else; its square is 1.
 1. The swaps of `[p, q]` and `[a, b]` with all four words of length at most 3, and `q = b` or `p = a`, generate `2V`. This is a finite set.

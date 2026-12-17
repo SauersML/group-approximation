@@ -72,4 +72,4 @@ ten lines. So no priority is claimed for the answer. We know no text that contai
   elements `1 - t^(-1) x_1 t`, with `t` in the support of `b`, then `b v` lies in `(1 - x_1) K[F]`.
 
 `F` is not amenable (OpenAI, preprint of 23 September 2026), so the question no longer bears on amenability.
-A complete Lean proof is on the branch `palomar/guba-thompson` of this repository.
+A complete Lean proof is in the folder `palomar-packages/older/guba-thompson` of this repository.
