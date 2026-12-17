@@ -1,7 +1,5 @@
 /-
 The link between `Cat.lean` (which uses no library) and Mathlib's category theory.
-Written against the sources of Mathlib v4.32.0. NOT COMPILED YET: no Mathlib build on this machine.
-Adjust the first import to the place where `Cat.lean` lands.
 -/
 import GroupApproximation.StrictCat.Cat
 import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs

@@ -941,9 +941,3 @@ theorem point_not_fibrant : ¬ Fibrant point := fun h => by
 end NUCat
 
 end Simpson
-
-#print axioms Simpson.NUCat.fibrant_pb
-#print axioms Simpson.NUCat.TrivFib.surjective
-#print axioms Simpson.NUCat.FinPoly.lift
-#print axioms Simpson.NUCat.one_fibrant
-#print axioms Simpson.NUCat.point_not_fibrant
