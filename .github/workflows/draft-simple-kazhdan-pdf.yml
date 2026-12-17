@@ -80,6 +80,10 @@ jobs:
             "$TEXLIVE_IMAGE" \
             latexmk -pdf -outdir=build -interaction=nonstopmode \
               -halt-on-error -file-line-error "$TEX_FILE"
+          # Ubuntu 26.04 confines qpdf (/etc/apparmor.d/qpdf): it opens only the
+          # user's own files, and only names ending in .pdf, .qdf, .json, .in, .out.
+          # The container runs as root, so its files get the runner's user here.
+          sudo chown -R "$(id -u):$(id -g)" build
 
       - name: Refuse unresolved references
         if: steps.gate.outputs.build == 'true'
@@ -97,8 +101,8 @@ jobs:
         if: steps.gate.outputs.build == 'true'
         run: |
           qpdf --linearize --object-streams=disable --force-version=2.0 \
-            --deterministic-id "build/${TEX_FILE%.tex}.pdf" "${PDF_FILE}.tmp"
-          mv -- "${PDF_FILE}.tmp" "$PDF_FILE"
+            --deterministic-id "build/${TEX_FILE%.tex}.pdf" build/normalized.pdf
+          mv -- build/normalized.pdf "$PDF_FILE"
           qpdf --check "$PDF_FILE"
 
       - name: Commit and push the simple Kazhdan PDF

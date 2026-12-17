@@ -78,8 +78,7 @@ jobs:
               latexmk -lualatex -outdir=build -interaction=nonstopmode \
                 -halt-on-error -file-line-error "$1"
             ' _ "$TEX_FILE"
-          # The container runs as root and leaves a PDF that the runner's own user
-          # may not read, so the next step stopped with "Permission denied".
+          # The container runs as root; its files get the runner's user here.
           sudo chown -R "$(id -u):$(id -g)" build
           test -s "build/${PDF_FILE}"
 
