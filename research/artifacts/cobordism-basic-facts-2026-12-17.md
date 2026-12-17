@@ -15,7 +15,7 @@ The facts are standard, and we claim nothing new. The adjoints by folding are th
 4. **Morphisms.** For parallel (j-1)-morphisms x, y the space of j-morphisms x → y is the homotopy fibre of the level (1,...,1,0,...,0) with j ones over the boundary. Completion does not change it (Lemma K in part B), and every object of the completion is
    equivalent to one from PBord (reduction draft, (E1), [Q]). So existence statements may be proved in PBord.
 5. **Adjoint** = adjoint in the homotopy 2-category. Unit, counit and two equalities between homotopy classes are enough (reduction draft, (E4), [Q]).
-6. **Input (b0).** PBord_n^{(X,ζ)} is an n-fold Segal object with the Γ-structure of a symmetric monoidal one. This is a theorem of Calaque and Scheimbauer; for a proof that covers all structures used here see `bordism-levels-form-an-n-fold-segal-space`.
+6. **Input (b0).** PBord_n^{(X,ζ)} is an n-fold Segal object with the Γ-structure of a symmetric monoidal one. This is stated by Calaque and Scheimbauer; for a proof that covers all structures used here see `bordism-levels-form-an-n-fold-segal-space`.
 
 ## 2. The statements
 **(b1) Duals and adjoints.** Let ζ have rank n over X. In Bord_n^{(X,ζ)} every object has a dual, and for 1 ≤ j < n every j-morphism has a left and a right adjoint.
