@@ -7,13 +7,18 @@ distinct_from:
   linear-sofic-group-algebra-is-stably-finite: that is the general theorem for linear sofic groups, by citation; this is a half-page proof for shuffles with every error written out.
   direct-finiteness-fails-in-every-positive-char: that supplies the groups; this is what they do to shuffles.
 ---
-The statement is known (Elek and Szabó, J. Algebra 280, 2004). This page records a very short proof, not reviewed, and where its idea stops.
+The statement is known (Elek and Szabó, J. Algebra 280, 2004). This page records a very short proof and where its idea stops. A second reader checked
+the proof and found one missing line, the passage to `k`-tuples, which is now included.
 
 **Statement.** Let `F` be a field and let `a, b` in `F[G]` satisfy `ab = 1` and `ba != 1`. Then `G` is not sofic.
 
 **Proof.** Let `S`, `T`, `U` be the supports of `a`, `b` and `c = 1 - ba`. Suppose `g -> g^` maps `G` to shuffles of `N` cards so that, for every
 pair of moves used below, `(gh)^` and `g^ h^` differ on at most `eN` cards, `1^` differs from the identity on at most `eN` cards, and `g^`, `h^`
 agree on at most `eN` cards for `g != h`. Extend linearly to matrices over `F` and put `A = a^`, `B = b^`.
+
+*Why the last condition may be assumed.* Often soficity is defined by asking only that `g^`, `h^` agree on a share of at most `1 - q` of the cards, with
+a fixed `q > 0`. Then let the shuffles act on `k`-tuples of cards. They agree on a share of at most `(1 - q)^k` of the tuples, and the other two errors
+grow from `e` to at most `ke`. Fix `k` first and then `e`.
 
 1. `AB` and the identity agree on all cards except at most `(|S||T| + 1)eN`. So `rank(1 - AB) <= (|S||T| + 1)eN`.
 2. `rank(1 - AB) = rank(1 - BA)`. Indeed `v -> Bv` maps `ker(1 - AB)` into `ker(1 - BA)`, and `w -> Aw` maps back, and the two maps are inverse to
