@@ -57,16 +57,35 @@ agent. With it the proof needs no theorem about `T`. The author had found indepe
 group with five generators that uses the same idea: a map of order 5 modulo `z` is compared
 with a map of order 4 modulo `z`.
 
+## Lean
+
+The theorem is proved in Lean, with nothing assumed, in the folder
+`GroupApproximation/QITimesZ`. The build has no `sorry` and uses only the axioms `propext`,
+`Classical.choice` and `Quot.sound`.
+
+- `Statement.lean` has the definitions and the question in our reading.
+- `Main.lean` answers it (`bridsonQuestion`), and proves the strong form (`strongAnswer`): for
+  all finite generating sets of `G` and of `G × Z` there is a bijection that changes distances
+  at most by a constant factor.
+- `Further.lean` has one finitely generated `G` that is bilipschitz equivalent to `G × Z^n`
+  for all `n` and not isomorphic to `G × Z` (`exists_sameShape_not_isomorphic`).
+- `Swallow.lean` has the two general steps: a condition under which a finitely generated group
+  `H` has a finitely generated `P ≅ H × P` (`exists_swallow`), and central extensions by `Z`
+  with a function that counts the central element and has bounded steps
+  (`sameShape_of_central`).
+
 ## Status
 
-Proved in `fg-group-bilipschitz-to-its-product-with-integers-proof`. One AI reader found the
+Proved in `fg-group-bilipschitz-to-its-product-with-integers-proof`. The theorem is also
+proved in Lean, see above; sections 5 and 6 of the proof are not. One AI reader found the
 first draft correct and proposed the proof with `T`. A second AI agent read that proof once
 and found no error. Later the group `K` replaced `T` in section 2; the rest of the argument
 stayed the same. The author of the page did not find `K`, and has checked section 2 by hand
 and with exact fractions. Nobody but the author has checked section 5. Section 6 is due to the
-agent who found `K`, and the author has checked it. No human expert has checked the proof. We
-and the reader searched the web for the question and found no earlier answer. The example is
-short, so an earlier remark that we missed is possible. Another AI agent then searched again,
-also with a citation index (Semantic Scholar) for the papers that cite Tyrer Jones, Hirshon
-and Meier, or Fournier-Facio and Genevois (read by title), and found no earlier answer either.
-Not covered are the papers that cite Bestvina's list, and MathOverflow.
+agent who found `K`, and the author has checked it. No human expert has checked the proof on
+paper or the statements in Lean. We and the reader searched the web for the question and found
+no earlier answer. The example is short, so an earlier remark that we missed is possible.
+Another AI agent then searched again, also with a citation index (Semantic Scholar) for the
+papers that cite Tyrer Jones, Hirshon and Meier, or Fournier-Facio and Genevois (read by
+title), and found no earlier answer either. Not covered are the papers that cite Bestvina's
+list, and MathOverflow.

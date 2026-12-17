@@ -5,6 +5,7 @@ kind: route
 title: One group swallows a group of circle maps, another one swallows its lift to the line
 target: fg-group-bilipschitz-to-its-product-with-integers
 requires: []
+artifacts: [GroupApproximation/QITimesZ/Statement.lean, GroupApproximation/QITimesZ/Main.lean, GroupApproximation/QITimesZ/Further.lean]
 ---
 
 The plan. We take an explicit group `K` of homeomorphisms of the line with two generators. It
