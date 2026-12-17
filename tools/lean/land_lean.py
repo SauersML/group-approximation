@@ -3,8 +3,9 @@
 --read-by: who, other than the author, has read the statements. --commit: an earlier green build instead of the newest. --only: some of its files.
 --lines-read: the log lists lines that main's source check looks at, and you have read them.
 --changes-read: the landing changes files that main already has, and you have read the difference.
-Rule: every project file behind the landed ones is either landed too or the same on main as in the build."""
+Rule: every project file behind the landed ones is either landed too or the same on main as in the build, and no landed name is declared elsewhere in the library (names.py)."""
 import fcntl, os, re, subprocess, sys, time
+import names
 from work import CHECKS, G, LOCK, M, R, TRAILER
 TOOL = {".github/workflows/lean-next.yml", "scripts/lean_lane.txt", "scripts/two_tapes_ci.sh"}
 def git(*x, inp=None, ok=False, cwd=R, raw=False):
@@ -74,6 +75,8 @@ for i in range(6):
     if change and not changes_read:
         d = git("diff", "--no-color", "--no-ext-diff", M, C, "--", *change, cwd=G)
         stop("main has these files already, and this landing changes them:", change, "\nRead the difference first, above all the lines that go away: if the lane only has an older copy, take the file out with `drop` and build again. Then use --changes-read.\n" + d[:20000] + ("\n[cut]" if len(d) > 20000 else ""))
+    two = names.clashes({f: content(mine[f]).decode("utf-8", "replace") for f in files})
+    if two: stop("these names are declared in another file of the library too, so GroupApproximation.lean could not import both; rename them and build again:\n" + "\n".join(f"  {n}: {f} and {g}" for n, f, g in two))
     lines = git("show", f"{M}:GroupApproximation.lean").split("\n"); new = []
     for f in files:
         l = "import " + mod(f)

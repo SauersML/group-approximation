@@ -9,7 +9,7 @@ A job has lines of four kinds; # starts a comment:
   drop  GroupApproximation/X/Y.lean                    a file that should leave incoming/LANE/
 main is public: no sorry, no axiom, no raised limit, no `set_option warningAsError false`; the push is refused otherwise."""
 import glob, os, re, sys, time
-import incoming
+import incoming, names
 from work import G, JOBS, M, git
 SHARED = {"smoothcat": "fm-djl", "hopf": "fm-hopf", "borsuk": "ga-lists-dyn", "brown": "fm-djl"}   # lanes of several authors: only this one pushes, for everybody (PUSHER=NAME)
 if len(sys.argv) != 3 or sys.argv[1] not in ("push", "log"): sys.exit(__doc__)
@@ -40,5 +40,7 @@ for p in jobs:
         else: sys.exit(f"wrong line, or no such local file, in {p}:{n}\n{l}")
 if not mods: sys.exit("the job names no module to build (check ...)")
 if set(drop) & set(files): sys.exit(f"both file and drop: {sorted(set(drop) & set(files))}")
+two = names.clashes({f: v.decode("utf-8", "replace") for f, v in files.items() if f.endswith(".lean")})
+if two: print("Warning, this cannot land as it is: these names are declared in another file of the library too.\n" + "\n".join(f"  {n}: {f} and {g}" for n, f, g in two))
 incoming.push(lane, files, "".join(" ".join([m, *t]) + "\n" for m, t in mods.items()), "; ".join(msgs) or lane, drop)
 print("read the log with: nx", lane, "log")
