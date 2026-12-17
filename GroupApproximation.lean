@@ -5348,12 +5348,17 @@ import GroupApproximation.Analysis.TwistedGroupVonNeumann
 import GroupApproximation.Analysis.WeaklyRegular
 import GroupApproximation.Aspherical.AllDegrees
 import GroupApproximation.Aspherical.CubeExtension
+import GroupApproximation.Aspherical.CubeSimplex
 import GroupApproximation.Aspherical.Exchange
 import GroupApproximation.Aspherical.Extension
 import GroupApproximation.Aspherical.HigherHomotopy
+import GroupApproximation.Aspherical.HomotopyAddition
 import GroupApproximation.Aspherical.SelfMap
+import GroupApproximation.Aspherical.SimplexDeform
+import GroupApproximation.Aspherical.SingularSimplex
 import GroupApproximation.Aspherical.WeakContractible
 import GroupApproximation.Aspherical.WeakOfHomotopy
+import GroupApproximation.Aspherical.ZeroHomology
 import GroupApproximation.BieriCentre.Answer
 import GroupApproximation.BieriCentre.AwayRing
 import GroupApproximation.BieriCentre.Cliques
