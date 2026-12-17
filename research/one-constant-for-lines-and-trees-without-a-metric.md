@@ -41,7 +41,7 @@ All of this for measures with countable support; the pages named here also treat
 
 - *The ruler theorem for ordered sets* (Theorem 2). An example that preserves no distance: a perfect left-orderable group on the line.
 - *The theorem on trees with distances,* with another constant. There an orbit with two points gives a fixed point.
-- *New cases:* groups of homeomorphisms of dendrites and of `R`-trees. For example: **if `K` satisfies (1) and acts on an `R`-tree by homeomorphisms such that every orbit has at least three points, no finite set `F`, not empty, has `|sF △ F| < c|F|` for all `s`.** For amenable `K` it follows that every action on an `R`-tree by homeomorphisms has an orbit with at most two points.
+- *More cases:* groups of homeomorphisms of dendrites and of `R`-trees. For example: **if `K` satisfies (1) and acts on an `R`-tree by homeomorphisms such that every orbit has at least three points, no finite set `F`, not empty, has `|sF △ F| < c|F|` for all `s`.** For amenable `K` it follows that every action on an `R`-tree by homeomorphisms has an orbit with at most two points. This last consequence seems to follow from the literature too, see below.
 
 ## Where it stops
 
@@ -51,10 +51,13 @@ All of this for measures with countable support; the pages named here also treat
 
 ## What was known
 
-- Amenable groups on ordered sets and on the line: D. Witte Morris. The case of dendrites: amenable groups of homeomorphisms of a dendrite fix a point or preserve a pair of points (E. Shi and others; B. Duchesne and N. Monod study actions on dendrites in general). Quoted from memory.
+- **Amenable groups, one action at a time.** On ordered sets and on the line: D. Witte Morris (quoted from memory). On dendrons, which need not be metrizable: A. Malyutin, *Groups acting on dendrons*, Zap. Nauchn. Sem. POMI 415 (2013), 62-74, in English J. Math. Sci. 212 (2016), 558-565: a group of homeomorphisms fixes a point, or preserves a pair of points, or contains a free subgroup. On dendrites: E. Shi, and B. Duchesne and N. Monod, [arXiv:1609.00303](https://arxiv.org/abs/1609.00303). The consequence for amenable groups on `R`-trees seems to follow from Malyutin and Witte Morris: compactify the subtree spanned by an orbit; if the invariant points are ends, a subgroup of index at most 2 acts on a line or on the germs at an end and keeps the order, so it acts trivially there or maps onto `Z`. This is a sketch that we have not worked out.
+- Neighbours: B. Bowditch and J. Crisp, *Archimedean actions on median pretrees*, pass from betweenness to `R`-trees. E. Fioravanti, [arXiv:1708.01215](https://arxiv.org/abs/1708.01215), has the Tits alternative for median spaces of finite rank.
 - The sources on the two pages that are contained here.
 
-*Nobody has searched yet* for the theorem in this form.
+Except for Witte Morris, these papers are known to us from abstracts and excerpts only.
+
+*Searched on 16 December 2026* by one agent, with about twenty web searches for this page and the page on cube complexes. We found no earlier source for one constant that serves all actions. **Novelty is not settled:** the arXiv lists of the last months, MathSciNet, MathOverflow and theses were not covered.
 
 ## Questions
 
