@@ -7,6 +7,8 @@ target: every-network-mixes-a-deck-in-log-n-relaxation-times
 requires: []
 ---
 
+The theorem is due to Haoran Zhu ([Random walks versus the interchange process](https://haoran-horace-zhu.github.io/assets/pdf/zhu-random-walks-versus-interchange-process.pdf), November 2026), whose earlier and shorter proof uses the same main idea. This proof was written without having seen it.
+
 **Notation.** `L_w = sum_{i<j} w(i,j)(1 - τ_ij)`; `Δ` is the generator of one card with gap `γ`, and `H = exp(-tΔ)`. `S^λ` is the irreducible representation for the partition `λ`, `k = N - λ_1`. On `S^λ` the operator `sum_{i<j} τ_ij` is the number `content(λ)`, and `(1/N) sum_{i<j} (1 - τ_ij)` is a number between `k/2` and `k`. So it is enough to show `L_w >= γk/2200` on every `S^λ`.
 
 **Facts used.**
@@ -24,7 +26,7 @@ Let `δ = 1/212` and `t = log(1/δ)/γ`. Then `H` has entries `>= 0` and row sum
 
 ## Short first row: `k > N/2`
 
-Realize `S^λ` inside `(C^n)^{⊗N}`, where `τ_ij` exchanges the tensor factors `i` and `j`. Let `ψ` be a unit vector in it, and
+Realize `S^λ` inside `(C^n)^{⊗N}`, with `n` at least the number of rows of `λ`, where `τ_ij` exchanges the tensor factors `i` and `j`. Let `ψ` be a unit vector in it, and
 
     T_ij = <ψ, τ_ij ψ>,   U_ij = 1 - T_ij in [0,2],   <ψ, L_H ψ> = (1/2) sum_{i≠j} H(i,j) U_ij = ηN.
 

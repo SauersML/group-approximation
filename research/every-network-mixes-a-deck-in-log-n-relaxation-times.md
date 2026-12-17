@@ -2,12 +2,14 @@
 rg: 2
 id: every-network-mixes-a-deck-in-log-n-relaxation-times
 kind: claim
-title: "On every finite network with symmetric rates, the energy of a function of the whole deck is at least a universal constant times the one-card spectral gap times its energy on the complete graph; so N cards mix within C log N one-card relaxation times (conjectures of Oliveira and of Hermon and Salez, proof announced by Haoran Zhu in November 2026)"
+title: "On every finite network with symmetric rates, the energy of a function of the whole deck is at least a universal constant times the one-card spectral gap times its energy on the complete graph; so N cards mix within C log N one-card relaxation times (theorem of Haoran Zhu, November 2026; conjectured by Oliveira and by Hermon and Salez)"
 ---
 
-**Whose result this is.** Haoran Zhu announced this theorem in *Random walks versus the interchange process*, November 2026. We know only the abstract, from search excerpts, and could not open the paper. The proof linked here was found without it, by an AI agent; we cannot say how the two compare. We make no claim that the statement is new. A talk by Jonathan Hermon at UBC, "From independent walks to interacting particles" (23 October 2025, date from the web address), also speaks of a conjecture of Oliveira, according to search excerpts; we could not open its abstract.
+**Whose result this is.** The theorem is due to Haoran Zhu, [Random walks versus the interchange process](https://haoran-horace-zhu.github.io/assets/pdf/zhu-random-walks-versus-interchange-process.pdf), November 2026, Theorem 1.1. Zhu's text was online on 12 December 2026, before ours, and has the better constant: 89 in place of 2200. Another paper of Zhu, [The interchange process versus independent random walks](https://haoran-horace-zhu.github.io/assets/pdf/zhu-interchange-process-versus-independent-random-walks.pdf), also November 2026, has the bound for the mixing time by a different route.
 
-**Status.** The proof was written by an AI agent and checked by hand by a second AI agent, who found no gap. No human expert has read it, and nothing was tested by computer.
+**The proof linked here** was written by an AI agent on 16 and 17 December 2026 without having seen Zhu's text; after the first draft we saw search excerpts of its abstract. The proof turned out to rest on the same main idea, the square root of the state of one place together with about half of all places. Zhu's proof is shorter: it needs neither the heat kernel nor two cases for the first row. Our proof was checked by hand by two other AI agents, who found no gap. A third AI agent followed Zhu's proof of Theorem 1.1 step by step and found no gap. No human expert has read our proof, and nothing was tested by computer.
+
+**The talk of J. Hermon.** A talk by Jonathan Hermon, "From independent walks to interacting particles", was announced for the UBC mathematics colloquium in autumn 2026. According to search excerpts its abstract speaks of a resolution of a conjecture of Oliveira, and of cutoff for the interchange process and for independent walks "around the same time". We know the abstract only from these excerpts. They do not say for which networks or for how many cards, and we do not know whether the talk was given.
 
 **In plain words.** Each place of a network carries a card, and linked places exchange their cards at random moments. How long until the whole deck is in random order? One card alone needs a certain time to forget where it started. The theorem says that all `N` cards together never need more than about `log N` times as long, on any network whatsoever.
 
@@ -23,7 +25,7 @@ On the irreducible representation of a partition with first row `N - k` the left
 
 **Corollary.** At time `T` the squared chi-squared distance of the deck from uniform is at most `exp(N² exp(-γT/1100)) - 1`, from every start. So the deck is mixed after `C (log N)/γ`, with a universal `C`.
 
-The constant 2200 is not optimized. Up to the constant the theorem is sharp: a single card already shows that the factor `γ` cannot be improved.
+This is what our proof gives. Zhu has 89 in place of 2200, and a correspondingly better corollary, even for the `L^∞` distance. Up to the constant the theorem is sharp: a single card already shows that the factor `γ` cannot be improved.
 
 ## Where the credit goes
 

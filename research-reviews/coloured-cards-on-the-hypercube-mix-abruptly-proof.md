@@ -37,5 +37,5 @@ Hermon, Kozma and Salez, arXiv:2609.31187v2, Proposition 3 and Corollaries 3 and
 
 ## Names and versions on main
 
-- `coloured-cards-on-the-hypercube-mix-abruptly`: sha256 `92c35a460ff45a0035fe0ec29d66d63bb97bdb0196bcf6fee01c1d6fd0510eba`
+- `coloured-cards-on-the-hypercube-mix-abruptly`: sha256 `0ca9310d9d285a4140bed665d4701f3ef5ef0e58dfde8b095901947efa082869`
 - `coloured-cards-on-the-hypercube-mix-abruptly-proof`: sha256 `882dd6160b9aca4fd2593d0e7933508e1af6c95804909296efb53ac3cb6b9e57`

@@ -55,7 +55,5 @@ J. Hermon, G. Kozma, J. Salez, arXiv:2609.31187v2: condition (R) is their (iii),
 
 ## Names and versions on main
 
-The claim page got more credits after both readings; the theorems are the same.
-
-- `whole-decks-on-roomy-networks-mix-abruptly`: sha256 `9d71caa25902902b2fec7427abe3e75d5f6497d70ec603117ae336aa569d4c9b`
+- `whole-decks-on-roomy-networks-mix-abruptly`: sha256 `565b0283dfda9cf666ecf8719d0312a3470ed719cc133903bd64cbc518dea93f`
 - `whole-decks-on-roomy-networks-mix-abruptly-proof`: sha256 `545776747a61ee6bfd25bcd193e2ca4e585715a63a25d279a3e34c991382f943`

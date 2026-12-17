@@ -42,7 +42,7 @@ By fact 3 the value of a group with `m` factors is at most 1 if `t* >= 2C m log 
 
 Let `u = min(δ/4, 1/8)`, `t = u/g`, `Q = H_t`. An eigenvalue of `Q` other than 1 belongs to a set of `j >= 1` factors and a nonzero eigenvalue of `Δ_i` for each of them; it is at most `e^{-uj}`. There are at most `(nℓ)^j` of them for given `j`, and at most `N` altogether.
 
-*Weight inside a set.* For a set `B` of `k` places `sum_{i,j in B} Q(i,j) <= k (k/N)^θ` with `θ = tanh(α_0 u/g)`. Indeed the left side is `N |H_{t/2} 1_B|_2² <= N |1_B|_p² = N (k/N)^{2/p}` with `p = 1 + exp(-2αt)`, and `2/p - 1 = tanh(αt) >= θ`.
+*Weight inside a set.* For a set `B` of `k` places `sum_{i,j in B} Q(i,j) <= k (k/N)^θ` with `θ = tanh(α_0 u/g)`, where `g <= ℓ`. Indeed the left side is `N |H_{t/2} 1_B|_2² <= N |1_B|_p² = N (k/N)^{2/p}` with `p = 1 + exp(-2αt)`, and `2/p - 1 = tanh(αt) >= θ`.
 
 *Comparison with independent cards.* Let `V` be the space of functions of `k` different places whose sum over each single place is zero. It contains each `S^λ` with `λ_1 = N - k` at least `f_λ` times, where `f_λ` counts the standard tableaux of `λ` without its first row; and `d_λ <= binom(N,k) f_λ`. Extended by zero, `V` lies in the `k`-th tensor power of the mean-zero functions on the places. There let `L_ind` be the generator of `k` independent walks with kernel `Q`. For `f` in `V` the energies differ only for pairs of occupied places: the independent walks pay `f(x)² sum_{a != b} Q(x_a,x_b)` for them, the exchange pays at least 0. So for `k <= κN`
 
@@ -69,4 +69,4 @@ Let `G_i` be a factor with gap `g`, and `h` an eigenfunction of `Δ_i` for `g` w
 
 ## Remark: tori of every side
 
-For tori `(Z/ℓ)^n` where `ℓ` grows too, the same steps should work if fact 2 holds in the form `(1/N) sum (1 - τ_ij) <= C t_rel L_G` with one constant for all of them. Haoran Zhu announced this for all graphs in November 2026 (*Random walks versus the interchange process*; we know only the abstract), and a proof is in `every-network-mixes-a-deck-in-log-n-relaxation-times-proof`. The case of growing `ℓ` is not written out.
+For tori `(Z/ℓ)^n` where `ℓ` grows too, the same steps should work if fact 2 holds in the form `(1/N) sum (1 - τ_ij) <= C t_rel L_G` with one constant for all of them. Haoran Zhu proved this for all networks ([Random walks versus the interchange process](https://haoran-horace-zhu.github.io/assets/pdf/zhu-random-walks-versus-interchange-process.pdf), November 2026, Theorem 1.1); see also `every-network-mixes-a-deck-in-log-n-relaxation-times`. The case of growing `ℓ` is in `decks-mix-abruptly-when-one-card-spreads-early`.
