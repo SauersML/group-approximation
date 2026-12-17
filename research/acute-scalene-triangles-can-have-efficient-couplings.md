@@ -5,7 +5,7 @@ kind: claim
 title: "In the triangle with angles 50, 60 and 70 degrees, and in an open set of acute triangles around it, two reflected Brownian motions can be made to meet at the exact rate of the spectral gap without looking into the future"
 ---
 
-**Proved** (17 December 2026): `acute-scalene-triangles-can-have-efficient-couplings-proof`. A second reader went through the proof line by line, by hand, and asked for small changes, which are made. There is no computer check. It bears on the open question `efficient-coupling-in-acute-scalene-triangles` (K. Burdzy's Problem 4, after Burdzy and Kendall 2000) and answers it with yes for these triangles, not for all acute ones.
+**Proved** (17 December 2026): `acute-scalene-triangles-can-have-efficient-couplings-proof`. A second reader went through the proof line by line, by hand, and asked for small changes, which are made. There is no computer check. It bears on K. Burdzy's Problem 4, after Burdzy and Kendall 2000. A later proof covers all acute triangles with three different angles, without the conditions below: `efficient-coupling-in-acute-scalene-triangles`. This page is a special case of it, with a proof of its own.
 
 ## In plain words
 
@@ -26,7 +26,7 @@ The four conditions are strict, so they hold on an open set of angles. For `α =
 
 ## What it does not say
 
-- It is not an answer for every acute triangle. If the two *largest* angles are nearly equal, (W1) or (W2) fails, and whether a coupling of this quality exists there is open. If the two *smallest* angles are equal or nearly equal, the conditions can hold, for example for 55, 55 and 70 degrees. For isosceles triangles this is not needed: there Shmalo's theorem gives efficient couplings from all starting points (8 December 2026, https://doi.org/10.5281/zenodo.24958425).
+- It is not an answer for every acute triangle. If the two *largest* angles are nearly equal, (W1) or (W2) fails. These triangles are covered by `efficient-coupling-in-acute-scalene-triangles`. If the two *smallest* angles are equal or nearly equal, the conditions can hold, for example for 55, 55 and 70 degrees. For isosceles triangles this is not needed: there Shmalo's theorem gives efficient couplings from all starting points (8 December 2026, https://doi.org/10.5281/zenodo.24958425).
 - The coupling is co-adapted, but its rule remembers which of four modes it is in, so the pair alone is not claimed to be a Markov process.
 - The bound is shown for starting pairs in an explicit set, not for all pairs.
 

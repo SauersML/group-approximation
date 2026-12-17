@@ -1,6 +1,8 @@
 # Efficient coupling in acute triangles with three different angles: draft of a proof
 
-**A written proof exists; nobody but its authors has read it.** It is a draft of 17 December 2026 for the open claim `efficient-coupling-in-acute-scalene-triangles`.
+**Replaced on 2026-12-17.** The proof is the page `efficient-coupling-in-acute-scalene-triangles-proof`; a second AI agent has read it line by line and found it correct. It has one passage more than this draft, at the end of section 7. This draft is kept only as a record.
+
+It was the draft for the page `efficient-coupling-in-acute-scalene-triangles`.
 
 **Theorem.** Let `D` be an acute triangle with one angle strictly larger than the two others, and `m` the smallest positive eigenvalue of `-Δ/2` on `D` with Neumann boundary conditions. There is an explicit closed set `K` of pairs, containing pairs of different points, such that for every start in `K` there is a co-adapted coupling of two reflected Brownian motions with `P(τ > t) ≤ C exp(-mt)` for all `t ≥ 0`.
 

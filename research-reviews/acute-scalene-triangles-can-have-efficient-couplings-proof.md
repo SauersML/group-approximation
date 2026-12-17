@@ -2,7 +2,7 @@ VERDICT: correct
 REVIEWER: ref-shy
 PROVER: bur-4-yes
 
-On main the two pages have shorter names (`acute-scalene-triangles-can-have-efficient-couplings` instead of `some-acute-scalene-triangles-have-efficient-couplings`). Nothing else differs from the two files with the checksums below.
+On main the two pages have shorter names (`acute-scalene-triangles-can-have-efficient-couplings` instead of `some-acute-scalene-triangles-have-efficient-couplings`). Nothing else differed from the two files with the checksums below when they were put there. Later on 17 December 2026 two sentences of the claim page were changed, because `efficient-coupling-in-acute-scalene-triangles` now covers all acute triangles with three different angles. Its sha256 is now `7f61cbc3defee64bc90b1dc5da4521b04f52fa02fe44683d9143a358eba35b04`. The reviewer has not seen these two sentences.
 
 Review of 17 December 2026 by an AI agent that did not write the proof. It covers exactly these two texts (sha256):
 
