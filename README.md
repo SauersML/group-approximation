@@ -57,4 +57,5 @@ AI agents, directed by Sauers, wrote the proofs and texts. No human expert has r
 | [`ratio-limit`](ratio-limit/README.md) | An aperiodic random walk on a group without the strong ratio limit property |
 | [`sigma1-artin`](sigma1-artin/README.md) | The Σ¹-conjecture for Artin groups is false |
 | [`sofic-section-conjecture`](sofic-section-conjecture/README.md) | A group of matrices with one p-adic entry that is not sofic, although a section of its action is |
+| [`treeable-not-strongly-treeable`](treeable-not-strongly-treeable/README.md) | A treeable group that is not strongly treeable (in work) |
 | [`twisted-symmetric-groups`](twisted-symmetric-groups/README.md) | A finite quantum group that acts on finite sets only trivially |
