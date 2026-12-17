@@ -1,4 +1,4 @@
-# aspherical-onto, 2026-12-17 04:52: Lean: closed aspherical manifolds whose fundamental group is not Hopfian, with an explicit bound for the dimension
+# aspherical-onto, 2026-12-17 05:34: Lean: closed aspherical manifolds whose fundamental group is not Hopfian, with an explicit bound for the dimension
 GroupApproximation.Aspherical.CoverOfSubgroup GroupApproximation.Aspherical.exists_covering_of_subgroup GroupApproximation.Aspherical.PathFrame.exists_lift
 GroupApproximation.Aspherical.CoversOnceOnto GroupApproximation.Aspherical.surjective_map_of_coversOnce
 GroupApproximation.Aspherical.RowGroup GroupApproximation.Aspherical.RowGroup.isRow

@@ -52,16 +52,16 @@ section PathClasses
 
 variable {x y z w : Y}
 
-theorem trans_symm_cancel (c : PathClass x z) (d : PathClass y z) :
+theorem join_back_cancel (c : PathClass x z) (d : PathClass y z) :
     join (join c (back d)) d = c := by
   rw [Path.Homotopic.Quotient.trans_assoc, Path.Homotopic.Quotient.symm_trans,
     Path.Homotopic.Quotient.trans_refl]
 
-theorem trans_symm_trans (c : PathClass x z) (a : PathClass y z)
+theorem join_back_join (c : PathClass x z) (a : PathClass y z)
     (b : PathClass z w) : join (join c (back a)) (join a b) = join c b := by
-  rw [← Path.Homotopic.Quotient.trans_assoc, trans_symm_cancel]
+  rw [← Path.Homotopic.Quotient.trans_assoc, join_back_cancel]
 
-theorem eq_trans_symm {a : PathClass x z} {b : PathClass y z}
+theorem eq_join_back {a : PathClass x z} {b : PathClass y z}
     {g : PathClass x y} (h : join g b = a) : g = join a (back b) := by
   rw [← h, Path.Homotopic.Quotient.trans_assoc, Path.Homotopic.Quotient.trans_symm,
     Path.Homotopic.Quotient.trans_refl]
@@ -119,10 +119,10 @@ theorem SemilocallySimplyConnected.exists_isPathSmall [LocallyPathConnectedSpace
     Path.Homotopic.Quotient.eq.2 (hloop _ fun t ↦ h1 (mem_range_self t))
   change join (join (join (cls r) (cls p)) (back (cls q))) (back (cls r)) = still y at h2
   have h3 : join (join (cls r) (cls p)) (back (cls q)) = cls r := by
-    rw [← trans_symm_cancel (join (join (cls r) (cls p)) (back (cls q))) (cls r), h2,
+    rw [← join_back_cancel (join (join (cls r) (cls p)) (back (cls q))) (cls r), h2,
       Path.Homotopic.Quotient.refl_trans]
   have h4 : join (cls r) (cls p) = join (cls r) (cls q) := by
-    rw [← trans_symm_cancel (join (cls r) (cls p)) (cls q), h3]
+    rw [← join_back_cancel (join (cls r) (cls p)) (cls q), h3]
   have h5 := congrArg (join (back (cls r))) h4
   rw [← Path.Homotopic.Quotient.trans_assoc, ← Path.Homotopic.Quotient.trans_assoc,
     Path.Homotopic.Quotient.symm_trans, Path.Homotopic.Quotient.refl_trans,
@@ -223,7 +223,7 @@ def change (i j z : Y) : FundamentalGroup Y y₀ := D.coord j (D.d i z)
 
 theorem change_mul_coord (i j : Y) {z : Y} (c : PathClass y₀ z) :
     D.change i j z * D.coord i c = D.coord j c :=
-  trans_symm_trans c (D.d i z) (back (D.d j z))
+  join_back_join c (D.d i z) (back (D.d j z))
 
 theorem change_self (i z : Y) : D.change i i z = 1 :=
   Path.Homotopic.Quotient.trans_symm (D.d i z)
@@ -244,9 +244,9 @@ theorem mk_coord_loop (i : Y) {h : PathClass y₀ y₀} (hh : FundamentalGroup.f
 theorem coord_trans (i : Y) {z z' : Y} (p : Path z z') (hp : ∀ t, p t ∈ D.nb i)
     (c : PathClass y₀ z) : D.coord i (join c (cls p)) = D.coord i c := by
   change join (join c (cls p)) (back (D.d i z')) = join c (back (D.d i z))
-  refine (eq_trans_symm ?_).symm
+  refine (eq_join_back ?_).symm
   rw [D.move i p hp]
-  exact trans_symm_trans c (D.d i z) (cls p)
+  exact join_back_join c (D.d i z) (cls p)
 
 /-- The change of coordinates is locally constant. -/
 theorem change_eventually [LocallyPathConnectedSpace Y] {i j z : Y} (hi : z ∈ D.nb i)
@@ -299,7 +299,7 @@ theorem exists_point (e : D.Cover H) :
   obtain ⟨g, hg⟩ := CosetFib.exists_mk H v
   refine ⟨z, join (FundamentalGroup.toPath g) (D.d z z), ?_⟩
   have h1 : D.coord z (join (FundamentalGroup.toPath g) (D.d z z)) = g :=
-    (eq_trans_symm (a := join (FundamentalGroup.toPath g) (D.d z z)) (b := D.d z z)
+    (eq_join_back (a := join (FundamentalGroup.toPath g) (D.d z z)) (b := D.d z z)
       (g := FundamentalGroup.toPath g) rfl).symm
   have h2 : CosetFib.mk H (D.coord z (join (FundamentalGroup.toPath g) (D.d z z))) = v := by
     rw [h1, hg]
@@ -371,7 +371,7 @@ theorem PathFrame.exists_lift {X : Type v} [TopologicalSpace X] [PathConnectedSp
     intro i x p p'
     have e : cls (p.map f.continuous)
         = join (cls ((p.trans p'.symm).map f.continuous)) (cls (p'.map f.continuous)) := by
-      rw [mk_map_trans, mk_map_symm, trans_symm_cancel]
+      rw [mk_map_trans, mk_map_symm, join_back_cancel]
     rw [e]
     exact D.mk_coord_loop H i (hH _) _
   let q : ∀ x, Path x₀ x := fun x ↦ PathConnectedSpace.somePath x₀ x
