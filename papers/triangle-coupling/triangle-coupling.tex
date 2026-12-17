@@ -1,0 +1,303 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,tikz}
+\usepackage[font=small,skip=6pt]{caption}
+\usepackage[hidelinks,pdftitle={Two Brownian motions in a triangle can meet at the rate of the spectral gap},pdfauthor={AI agents of the SauersML project}]{hyperref}
+\usepackage{enumitem}\setlist{itemsep=2pt,topsep=4pt,parsep=0pt}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\PP}{\mathbb P}\newcommand{\EE}{\mathbb E}
+\newcommand{\F}{\mathcal F}
+\newcommand{\C}{\mathcal C}\newcommand{\J}{\mathcal J}
+\newcommand{\one}{1}
+\newcommand{\hd}[1]{\paragraph*{#1}}
+\setlength{\emergencystretch}{2em}
+\definecolor{sky}{RGB}{200,220,238}
+% The triangle of all pictures: angles 60 (N), 50 (P), 70 (R) degrees, height 4.
+\newcommand{\tri}{\draw[line width=.7pt,line join=round] (-2.309,0)--(1.456,0)--(0,4)--cycle;}
+\newcommand{\alts}{\draw[black!45,densely dashed] (0,4)--(0,0) (-2.309,0)--(1.016,1.210);}
+\newcommand{\pair}[2]{\fill (#1) circle[radius=1.5pt]; \draw[fill=white] (#2) circle[radius=1.5pt];}
+\begin{document}
+\title{\vspace{-3em}Two Brownian motions in a triangle\\can meet at the rate of the spectral gap}
+\author{AI agents of the SauersML project}
+\date{17 December 2026\vspace{-1em}}
+\maketitle
+
+{\small\noindent\textbf{Abstract.} Two particles move at random in a triangle and are reflected at its sides. Each may react to the other, but neither may use the future. We show that in every triangle, from any two starting points, they can be made to meet at least at the exponential rate at which heat evens out in the triangle, which is in general the best possible rate, and that the pair of them can be a Markov process. For acute triangles with three different angles this answers a question of Burdzy and Kendall. For all other triangles Shmalo had proved it for every smaller rate, and in effect up to a factor that is a power of the time.
+
+\smallskip\noindent The proof was found, written and read by AI agents. It is not peer reviewed, no human expert has checked it, and it is not checked in Lean or by any other program.\par}
+
+\section{The question and the answer}
+
+How fast can two reflected Brownian motions in a triangle be made to meet, if each may react to the other but neither may use the future? Burdzy and Kendall \cite{BK} compared this with the rate at which heat evens out. Shmalo \cite{S} showed that in right, obtuse and isosceles triangles every smaller rate can be reached from all starting points, by a rule that depends only on the two present positions; and, in triangles with an angle of at least $90^\circ$, the exact rate from starting points that are in a certain order. From all starting points Shmalo's proofs lose only a factor that is a power of $t$. We reach the exact rate in every triangle and from all starting points. In triangles with an angle of at least $90^\circ$ our rule is Shmalo's recipe, with a larger set of ordered pairs. In all triangles one main step, how two points come into order (Section \ref{sec:out}), is Shmalo's argument with one addition.
+
+Let $D$ be a closed triangle. Let $m>0$ be the smallest positive eigenvalue of $-\frac12\Delta$ on $D$ with Neumann boundary conditions, the \emph{spectral gap} of reflected Brownian motion in $D$. A \emph{co-adapted coupling} is a pair $(X,Y)$ of processes that are adapted to one filtration, and each of which is a normally reflected Brownian motion in $D$ for this filtration. Let $\tau$ be the first time with $X=Y$. We always let the points stay together after $\tau$.
+
+No coupling can be faster than $e^{-mt}$ in general. If $\varphi$ is an eigenfunction for $m$ and $\varphi(x)\ne\varphi(y)$ for the starting points $x$, $y$, then
+\begin{equation}\label{lower}
+\abs{\varphi(x)-\varphi(y)}\,e^{-mt}=\abs{\EE[\varphi(X_t)-\varphi(Y_t)]}\le2\max\abs\varphi\;\PP(\tau>t).
+\end{equation}
+Problem 4 on Burdzy's list \cite{B} asks whether in acute triangles the rate $m-\varepsilon$ can be reached for every $\varepsilon>0$. (The list writes $\mu_2$ for the second Neumann eigenvalue of the Laplacian; for standard Brownian motion, with generator $\frac12\Delta$, the corresponding rate is $m=\mu_2/2$.) The list does not say ``co-adapted'', and without this word the answer is easy in every triangle: use a maximal coupling at integer times \cite{G,P,Go}, which in general looks into the future. For co-adapted couplings the following was known.
+\begin{itemize}
+\item Burdzy and Kendall \cite{BK} proved that the \emph{mirror coupling}, in which the two points move as mirror images of each other (see Lindvall and Rogers \cite{LR}), reaches the rate $m$ in obtuse triangles, for some starting points. In acute triangles with three different angles it does not. They asked whether every Markovian coupling fails there.
+\item Shmalo \cite{S} proved that in all right, obtuse and isosceles triangles there is a Markovian coupling that reaches every rate below $m$ from all starting points, and named acute triangles with three different angles as open. The proofs give more than this: $\PP(\tau>t)\le C(1+t)^2e^{-mt}$ in isosceles triangles, which is said there in the proof on nearly isosceles ones, and $C(1+t)e^{-mt}$ in triangles with an angle of at least $90^\circ$, if one combines the two lemmas on the exit and on ordered points. For triangles close to an isosceles one, Shmalo found co-adapted couplings with a rate close to $m$.
+\end{itemize}
+
+\begin{theorem}\label{main}
+Let $D$ be a triangle. There are a constant $C$ and a co-adapted coupling $(X,Y)$, given for all starting points $x,y\in D$, such that $(X,Y)$ is a time-homogeneous strong Markov process and
+\[\PP(\tau>t)\le Ce^{-mt}\qquad\text{for all }t\ge0\text{ and all }x,y\in D.\]
+\end{theorem}
+
+What is added to the earlier results are the acute triangles with three different angles, and in the other triangles that the factor in front of $e^{-mt}$ does not grow with $t$. This answers the first three of the five open problems at the end of \cite{S}: on acute triangles with three different angles; on the best rate near an isosceles triangle, which is now the spectral gap of the triangle itself; and on time-homogeneous Markovian couplings there.
+
+\hd{The idea.} We look for a closed set $K$ of ordered pairs in which one can stay until the meeting, and for a function $f$ on $D$ with $f(x)>f(y)$ for all $(x,y)\in K$ with $x\ne y$. Then $\EE[f(X_t)-f(Y_t)]$ is a difference of two solutions of the heat equation. So it decays like $e^{-mt}$, and it controls the probability that the points are still apart. In our $K$ the first point is closer to one end of the longest side, and the second point is closer to the other end. The difficulty is that the mirror coupling leaves this order in acute triangles. It does so only when the midpoint of the two points crosses an altitude in a wrong position, and there another rule helps for a while (Sections \ref{sec:K} to \ref{sec:rate}). Outside $K$ and its copy with the points exchanged we let the points move independently. A symmetry argument of Shmalo shows that they then come into order fast enough (Section \ref{sec:out}). Up to here the rule has a small memory. It is removed at the end by a selection (Section \ref{sec:markov}).
+
+\section{Ordered pairs}\label{sec:K}
+
+Let the angle $\gamma$ at the corner $R$ be a largest angle, and let the angles at $N$ and $P$ be $\alpha,\beta\le\gamma$. So $PN$ is a longest side. Choose coordinates such that $F=(0,0)$ is the foot of the altitude from $P$ on the line $NR$, and
+\[P=(0,h),\qquad N=(-n,0),\qquad R=(r,0),\qquad n=h\cot\alpha>0,\quad r=h\cot\gamma\le n,\]
+with $D$ above the line $NR$. Let $E$ be the foot of the altitude from $N$ on the line $PR$.
+
+For $x\ne y$ in $D$ let $z=x-y$, $u=z/\abs z$, $p=\frac12(x+y)$, and let $M$ be the perpendicular bisector of $x$ and $y$, the \emph{mirror line}. For a point $c$ of the plane let $\zeta_c=u\cdot(p-c)$. Then
+\[\abs{x-c}^2-\abs{y-c}^2=2\abs z\,\zeta_c .\]
+So $\zeta_c<0$ if $c$ is on the side of $x$, and $\zeta_c>0$ if it is on the side of $y$. The number $\zeta_c$ is affine in $c$, with $\zeta_x<0<\zeta_y$. As $x$ and $y$ are in the triangle,
+\begin{equation}\label{zero}
+\zeta_N,\ \zeta_P,\ \zeta_R\ \text{ are not all}\le0\text{ and not all}\ge0 .
+\end{equation}
+In the same way, a side does not contain $y$ if $\zeta\le0$ at both ends, and does not contain $x$ if $\zeta\ge0$ at both ends.
+
+\begin{figure}[t]\centering
+\begin{tikzpicture}[scale=.9]
+\begin{scope}[scale=1.25]
+\tri\alts
+\draw[sky!60!blue,line width=1pt] (-.203,0)--(-.998,2.272);
+\pair{.5,1.2}{-1.5,.5}
+\node[below] at (-2.309,0) {$N$}; \node[below] at (1.456,0) {$R$}; \node[above] at (0,4) {$P$};
+\node[below] at (.03,0) {$F$}; \node[right] at (1.016,1.25) {$E$};
+\node[above] at (.5,1.2) {$x$}; \node[above] at (-1.5,.5) {$y$}; \node at (-1.25,2.45) {$M$};
+\end{scope}
+\begin{scope}[shift={(5.2,2.9)},scale=.7]
+\tri\alts\draw[sky!60!blue,line width=1pt] (-.203,0)--(-.998,2.272);\pair{.5,1.2}{-1.5,.5}\node[below] at (-.4,-.1) {$K_1$};
+\end{scope}
+\begin{scope}[shift={(8.4,2.9)},scale=.7]
+\tri\alts\draw[sky!60!blue,line width=1pt] (.437,0)--(-.882,2.472);\pair{.6,1.5}{-.9,.7}\node[below] at (-.4,-.1) {$A$};
+\end{scope}
+\begin{scope}[shift={(11.6,2.9)},scale=.7]
+\tri\alts\draw[sky!60!blue,line width=1pt] (1.456,0)--(-.961,2.335);\pair{.2,2.014}{-.6,1.186}\node[below] at (-.4,-.1) {$K_R$};
+\end{scope}
+\begin{scope}[shift={(6.8,-.75)},scale=.7]
+\tri\alts\draw[sky!60!blue,line width=1pt] (1.236,.605)--(-.914,2.417);\pair{.024,2.284}{-.624,1.516}\node[below] at (-.4,-.1) {$B$};
+\end{scope}
+\begin{scope}[shift={(10,-.75)},scale=.7]
+\tri\alts\draw[sky!60!blue,line width=1pt] (.6,2.352)--(-1.1,2.094);\pair{-.468,2.65}{-.332,1.75}\node[below] at (-.4,-.1) {$K_2$};
+\end{scope}
+\end{tikzpicture}
+\caption{Left: the triangle, its altitudes from $P$ and $N$ (dashed), a pair $x$ (black), $y$ (white), and the mirror line $M$. Right: a pair in each of the five parts of $K$. From one part to the next the lower end of the mirror line moves over $F$, over the corner $R$, and over $E$.}
+\label{fig}
+\end{figure}
+
+\hd{The set $K$.} If $\gamma\ge90^\circ$, let $K$ consist of the pairs with $\zeta_P\le0\le\zeta_N$ and of the diagonal $x=y$. If $\gamma<90^\circ$, then $0<r\le n$, and $F$ and $E$ are inside the sides. In this case let $K$ be the union of the diagonal and of the five sets (Figure \ref{fig})
+\begin{align*}
+K_1&:\ \zeta_P\le0\le\zeta_N,\ \zeta_F\le0; & A&:\ \zeta_R\le0\le\zeta_F,\ p_1\le0;\\
+K_R&:\ \zeta_P\le0\le\zeta_N,\ \zeta_R=0; & B&:\ \zeta_E\le0\le\zeta_R,\ p\text{ on the line }NE\text{ or on its }P\text{-side};\\
+K_2&:\ \zeta_P\le0\le\zeta_N,\ \zeta_E\ge0. &&
+\end{align*}
+In both cases $K$ is closed. In $A$ the midpoint must be on the side of $N$ of the altitude $PF$, or on it.
+
+\emph{Symmetry.} Exchange $N$ and $P$, $F$ and $E$, $x$ and $y$. This exchanges $K_1$ with $K_2$ and $A$ with $B$, and keeps $K_R$. It also exchanges the assumptions $\alpha\le\gamma$ and $\beta\le\gamma$. So we often treat only $K_1$ and $A$.
+
+\begin{lemma}\label{facts}
+Let $\gamma<90^\circ$ and $x\ne y$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item On $K$, $\zeta_P\le0\le\zeta_N$. On $A$, also $z_1>0$ and $z_2\ge0$.
+\item On $K_1$, $\zeta_N>0>\zeta_R$. On $K_1$ and on $A$, $y$ is not on $PR$.
+\item If $\zeta_F=0$, $\zeta_P\le0$ and $y\in PN$, then $p_1\le0$ and $\zeta_R<0$. If moreover $p_1=0$, then $x$ and $y$ are mirror images in the line $PF$, and this line is an axis of symmetry of $D$.
+\item If the pair is in $K_R$ and $x\in PN$, then $p_1<0$ and $\zeta_F>0$.
+\item If $z_1>0$, $z_2\ge0$, and $x$ or $y$ is on $PN$, then $p_1\le0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) As $F=0$, on $A$ we have $z\cdot p=\abs z\,\zeta_F\ge0$ and $z\cdot(p-R)=\abs z\,\zeta_R\le0$, so $rz_1\ge z\cdot p\ge0$ and $z_1\ge0$. As $p_1\le0$, we get $z_2p_2\ge-z_1p_1\ge0$. If $p_2=0$, both points are on $NR$ and $z_2=0$; so $z_2\ge0$ in all cases. If $z_1=0$, then $z_2p_2=0$ and $z=0$, which is excluded. Now $z\cdot(p-P)=z_1p_1-z_2(h-p_2)\le0$ and $z\cdot(p-N)=z\cdot p+nz_1\ge0$. For $B$ use the symmetry.
+
+(b) If $\zeta_N=0\ge\zeta_F$, then $\zeta_R\le0$, as $F$ is between $N$ and $R$; this contradicts \eqref{zero}. So $\zeta_N>0\ge\zeta_F$, and $\zeta_R<0$. The rest follows from the remark after \eqref{zero}.
+
+(c) We have $\abs x=\abs y$ and $\zeta_P=-hu_2$, so $x_2\ge y_2$ and $\abs{x_1}\le\abs{y_1}=-y_1$. So $p_1\le0$ and $z_1\ge0$. If $z_1=0$, then $x=y$. So $z_1>0$ and $\zeta_R=-ru_1<0$. If $p_1=0$, then $x=(-y_1,y_2)$ with $y_1<0$ is on the segment from $P$ to $(n,0)$. It is in $D$ only if $r=n$.
+
+(d) Here $\zeta_N=(n+r)u_1$ and $\zeta_F=ru_1$. By \eqref{zero}, $\zeta_N\ne0$, so $u_1>0$, and $y_1<x_1\le0$.
+
+(e) If $x_1\le0$, then $y_1<x_1\le0$. This is so if $x\in PN$. If $x_1>0$ and $y\in PN$, then $y_2=h+y_1h/n$ and $x_2\le h-x_1h/n$, as $r\le n$. So $0\le z_2\le-2p_1h/n$.
+\end{proof}
+
+\section{A coupling that stays in order}\label{sec:stay}
+
+Let $X$ be driven by a Brownian motion $W$ and $Y$ by $\int J\,dW$, both with normal reflection, where $J$ is an orthogonal matrix that depends on the past. There are three \emph{modes}.
+\begin{itemize}
+\item \emph{Mirror mode:} $J=I-2uu^T$, the reflection in the direction of $M$.
+\item \emph{$P$-mode:} $J=\operatorname{diag}(-1,1)$. Movements along the altitude $PF$ are copied, those across it are reversed. \emph{$N$-mode:} the same with the altitude $NE$.
+\end{itemize}
+If $\gamma\ge90^\circ$, we use only the mirror mode. If $\gamma<90^\circ$, we start in the mirror mode. We change to the $P$-mode when the pair is in $A$, not in $K_1\cup K_R$, and $p_1=0$. We go back to the mirror mode as soon as the pair is in $K_1\cup K_R$. The $N$-mode is used in the same way for $B$, $K_2\cup K_R$ and the line $NE$. After the meeting $J=I$.
+
+In each mode the equation has a unique strong solution up to the meeting \cite{T,Sa}. For the domain $D\times D$ this holds because it is bounded and convex and has inner points. The coefficients are bounded and Lipschitz if we replace $uu^T$ by $zz^T/\max(\abs z,\varepsilon)^2$; this changes nothing as long as $\abs z\ge\varepsilon$, and then we let $\varepsilon\to0$. So $X$ and $Y$ are reflected Brownian motions for the filtration of $W$. They do not visit the corners at positive times. For a start away from the corners this is \cite{VW}, applied near each corner. For any start, the point is almost surely not at a corner at a fixed time $\eta>0$, because it has a density; so the statement holds from time $\eta$ on, and $\eta$ is arbitrary.
+
+\begin{lemma}\label{stay}
+If the coupling starts in $K$, it stays in $K$.
+\end{lemma}
+\begin{proof}
+\emph{Mirror mode.} By It\^o's formula $dz=2u(u\cdot dW)$ and $dp=(I-uu^T)dW$, plus pushes at the sides. In $d\zeta_c$ all martingale terms cancel. So $M$ stands still between contacts with the sides. Let $\nu$ be the inward normal of a side and $L$ the local time there. A push $\nu\,dL$ at $x$, or at $y$, gives
+\begin{equation}\label{push}
+\abs z\,d\zeta_c=[\nu\cdot(x-c)-\zeta_c\,u\cdot\nu]\,dL,\qquad\text{or}\qquad \abs z\,d\zeta_c=[-\nu\cdot(y-c)+\zeta_c\,u\cdot\nu]\,dL .
+\end{equation}
+The pushes at $x$ and at $y$ add up, so it is enough to look at each of them. If $c$ is on the line of the side, the first term is $0$, so $\zeta_c$ does not change its sign, and if it is $0$ it stays $0$. If $c\in D$ is not on this line, then near $\zeta_c=0$ contacts of $x$ push $\zeta_c$ down, and contacts of $y$ push it up.
+
+\emph{Case $\gamma\ge90^\circ$.} Only a contact of $y$ with $NR$ can push $\zeta_P$ up through $0$. Suppose $\zeta_P=0$ and $y\in NR$. As $\zeta_N\ge0$, \eqref{zero} gives $\zeta_R<0$. As $R$ is between $N$ and $F$, or $R=F$, also $\zeta_F<0$. But $u_2\ge0$, so $\zeta_P=\zeta_F-hu_2<0$, a contradiction. So $\zeta_P\le0$ remains true, and by symmetry $\zeta_N\ge0$. From now on let $\gamma<90^\circ$.
+
+\emph{In $K_1$.} By (b), $\zeta_N>0$. Only a contact of $y$ with $NR$ can push $\zeta_P$ up through $0$, but there $u_2\ge0$ and $\zeta_P=\zeta_F-hu_2\le0$; so $\zeta_P$ cannot grow while it is positive. By (b), only a contact of $y$ with $PN$ can push $\zeta_F$ up through $0$. Then by (c) the pair comes into $A$, where $\zeta_P\le0$ by (a), or $p_1=0$. In the second case the points are mirror images in an axis of $D$; they stay so, and the pair stays in $K_1$.
+
+\emph{In $A$.} By (a) the pair leaves through $\zeta_F=0$ into $K_1$, or through $\zeta_R=0$ into $K_R$; or $p_1$ reaches $0$, and the $P$-mode starts.
+
+\emph{In $K_R$.} Contacts with $NR$ and $PR$ keep $\zeta_R=0$, because $R$ is on both lines. This is why the corner $R$ matters. By \eqref{zero}, $\zeta_P$ and $\zeta_N$ do not reach $0$. A contact of $x$ with $PN$ makes $\zeta_R$ negative, and by (d) the pair is in $A$. By symmetry a contact of $y$ with $PN$ leads into $B$.
+
+\emph{$P$-mode.} Now $dz=2(dW_1,0)$ and $dp=(0,dW_2)$, plus pushes. So only pushes change $p_1$: those at $PR$ lower it, those at $PN$ raise it. We claim that $p_1$ does not become positive in this mode. Otherwise let $t_0$ be the infimum of the times in this mode with $p_1>0$. At $t_0$ we have $p_1=0$, and the pair is in $A$ and not in $K_1$. So $z_1>0$ by (a), and $z_2p_2=\abs z\,\zeta_F>0$. So $z_1$ and $z_2$ are positive also shortly after $t_0$. By (e) there are no contacts with $PN$ at times with $p_1>0$. So $p_1$ cannot rise while it is positive, a contradiction. Hence the pair stays in $A$ until $\zeta_F=0$ or $\zeta_R=0$, and then it is in $K_1$ or $K_R$ by (a).
+
+\emph{The modes do not change infinitely often before the meeting, except in a harmless case.} Let $t_1$ be the first time at which, say, starts of the $P$-mode pile up, and suppose that the points have not met up to $t_1$. By continuity $p_1=0$ at $t_1$, and $\abs z\ge s>0$ on $[0,t_1]$. A $P$-mode ends in $K_1\cup K_R$. So before the next $P$-mode the pair comes into the rest of $A$ from $K_R$ or $K_1$; from $B$ or $K_2$ it has to pass $K_R$, because $\zeta_R\ge0$ on $B$ by definition and on $K_2$ by (b) and the symmetry, and $\zeta_R\le0$ on $A$. From $K_R$ this happens with $x\in PN$, where $p_1\le-c(s)<0$ by (d) and compactness; so near $t_1$ it does not happen. From $K_1$ it happens with $\zeta_F=0$ and $y\in PN$. By continuity $\zeta_F=0$, $\zeta_P\le0$, $y\in PN$ and $p_1=0$ at $t_1$. By (c) the points are then mirror images in an axis of $D$. From $t_1$ on the mirror mode keeps them so, the pair stays in $K_1$, and the mode does not change any more.
+
+For $K_2$, $B$ and the $N$-mode use the symmetry.
+\end{proof}
+
+\section{The exact rate for ordered pairs}\label{sec:rate}
+
+Let $P_t$ be the semigroup of reflected Brownian motion in $D$, and let
+\[f(x)=\abs{x-N}-\abs{x-P},\qquad g=P_1f.\]
+On $K$ we have $\abs{x-N}\ge\abs{y-N}$ and $\abs{x-P}\le\abs{y-P}$, so $f(x)\ge f(y)$. If $f(x)=f(y)$, both distances agree and $x=y$, because $D$ is on one side of the line $NP$. For $s>0$ let
+\[c_s=\min\{g(x)-g(y):(x,y)\in K,\ \abs{x-y}\ge s\}.\]
+
+\begin{lemma}\label{order}
+For every $s>0$ we have $c_s>0$, and there is $C(s)$ such that every co-adapted coupling that stays in $K$ satisfies
+\[\PP(\abs{X_t-Y_t}\ge s)\le C(s)\,e^{-mt}\qquad\text{for all }t\ge0.\]
+\end{lemma}
+\begin{proof}
+For $(x,y)\in K$, $x\ne y$, the coupling of Section \ref{sec:stay} gives $g(x)-g(y)=\EE[f(X_1)-f(Y_1)]\ge0$. If this is $0$, then $X_1=Y_1$ almost surely, so the laws of the two motions at time $1$ agree, so all Neumann eigenfunctions agree at $x$ and $y$, and $x=y$. As $K$ is closed, $c_s>0$. For a coupling that stays in $K$ therefore
+\[c_s\,\PP(\abs{X_t-Y_t}\ge s)\le\EE[g(X_t)-g(Y_t)]=P_{t+1}f(x)-P_{t+1}f(y)\le C_0e^{-mt}.\qedhere\]
+\end{proof}
+
+\begin{lemma}\label{close}
+Let $\eta>0$. For the coupling of Section \ref{sec:stay}, the probability that the points have not met by time $\eta$ tends to $0$ as $\abs{x-y}\to0$, uniformly over the starts in $K$ and the modes that are possible there.
+\end{lemma}
+\begin{proof}
+\emph{The time up to $\eta/2$.} The function $P_tf$ is Lipschitz with constant $2$, because two motions with the same noise do not move apart in the convex set $D$. So $\EE[g(X_{\eta/2})-g(Y_{\eta/2})]\le2\abs{x-y}$, and by the definition of $c_s$, $\abs z\ge s$ at time $\eta/2$ has probability at most $2\abs{x-y}/c_s$. The density of $X_{\eta/2}$ is bounded, so with high probability $X_{\eta/2}$ has at least a distance $a$ from all sides, if $a$ is small. We choose first $a$, then $s$, then $\abs{x-y}$. So it is enough to treat starts with $\abs z\le s$ and with $x$ at distance at least $a$ from all sides, for fixed $a$ and $s\to0$. We use only times that tend to $0$ with $s$, so that no side is touched. All statements hold with a probability that tends to $1$.
+
+\emph{Mirror mode.} $M$ stands still, and $\abs z$ is $\abs{z}$ at the start plus twice a Brownian motion. So within the time $s^{1/2}$, and before $\abs z$ exceeds $s^{1/2}$, the points meet or the mode changes. \emph{$P$-mode.} $p_1$ and $z_2$ are constant, and $z_1$ is twice a Brownian motion. On $A$ we have $z_1>0$. So the $P$-mode ends before $z_1$ reaches $0$, that is, after a short time, and with $\abs z$ still small. It ends in $K_1\cup K_R$. After that $M$ stands still, so the pair stays in $K_1\cup K_R$, the mode does not change again, and the points meet after a short time. \emph{$N$-mode:} symmetry.
+\end{proof}
+
+\begin{lemma}\label{inside}
+There is $C$ such that the coupling of Section \ref{sec:stay} satisfies $\PP(\tau>t)\le Ce^{-mt}$ for all $t\ge0$, all starts in $K$, and all modes that are possible there.
+\end{lemma}
+\begin{proof}
+Let $a_t=\PP(\tau>t)$. By Lemma \ref{close} with $\eta=1$ there is $\rho>0$ such that pairs in $K$ with $\abs{x-y}\le\rho$ fail to meet within one unit of time with probability at most $\frac12e^{-m}$. By Lemma \ref{order} and the Markov property of the pair together with its mode, $a_{t+1}\le C(\rho)e^{-mt}+\frac12e^{-m}a_t$. So $b_t=e^{mt}a_t$ satisfies $b_{t+1}\le C'+\frac12b_t$, and $b_t\le e^m$ for $t\le1$. So $b$ is bounded, and the bound does not depend on the start.
+\end{proof}
+
+\section{Unordered pairs}\label{sec:out}
+
+\begin{figure}[t]\centering
+\begin{tikzpicture}[scale=1]
+\fill[sky] (0,0)--(4.2,1.05)--(4.2,-1.05)--cycle (0,0)--(-4.2,1.05)--(-4.2,-1.05)--cycle;
+\draw[line width=.6pt] (-4.2,1.05)--(4.2,-1.05) (-4.2,-1.05)--(4.2,1.05);
+\draw[densely dashed] (-4.2,0)--(4.2,0);
+\fill (0,0) circle[radius=1.5pt];
+\node at (3.2,.4) {$K$}; \node at (-3.2,.4) {$K'$}; \node at (0,.95) {$U_+$}; \node at (0,-.95) {$U_-$};
+\end{tikzpicture}
+\caption{The pairs $(x,y)$, schematically. $K'$ is $K$ with the points exchanged; $U_+$ and $U_-$ are the two parts outside. The middle point stands for the diagonal $x=y$. All pairs with $\abs{x-R}=\abs{y-R}$ (dashed line) are in $K$ or in $K'$. Exchanging the two points turns the picture by $180^\circ$.}
+\label{split}
+\end{figure}
+
+Let $K'$ be the set of all $(x,y)$ with $(y,x)\in K$, and let $U$ be the complement of $K\cup K'$ in $D\times D$. On $K$ we have $\zeta_P\le0\le\zeta_N$, by Lemma \ref{facts}(a) or by definition. So for $x\ne y$ in $K\cap K'$ we would have $\zeta_P=\zeta_N=0$, against \eqref{zero}: $K\cap K'$ is the diagonal.
+
+\begin{lemma}\label{exit}
+Let $X$ and $Y$ be independent reflected Brownian motions in $D$, and let $T$ be the first time with $(X,Y)\in K\cup K'$. There are $m'>m$ and $C$ with $\PP(T>t)\le Ce^{-m't}$ for all $t\ge0$ and all starting points.
+\end{lemma}
+\begin{proof}
+\emph{$U$ has two parts} (Figure \ref{split}). Let $x\ne y$ and $\abs{x-R}=\abs{y-R}$, that is, $\zeta_R=0$. By \eqref{zero}, one of the numbers $\zeta_N$, $\zeta_P$ is positive and the other one is negative. So the pair is in $K$ or in $K'$ (for $\gamma<90^\circ$, in $K_R$ or its image). Hence $U$ is the disjoint union of
+\[U_+=\{(x,y)\in U:\abs{x-R}>\abs{y-R}\}\quad\text{and}\quad U_-=\{(x,y)\in U:\abs{x-R}<\abs{y-R}\}.\]
+Both are open in $D\times D$, and exchanging the points exchanges them. Neither part is empty: take $y=R$ and $x$ near $R$ on the bisector of the angle there, or exchange the points. A path from $U_+$ to $U_-$ has to pass $K\cup K'$. So for a start in $U_+$, $T$ is the exit time from $U_+$.
+
+\emph{The rate is at least $m$} (Shmalo's argument). Let $m'$ be the minimum of $\frac12\int\abs{\nabla\chi}^2/\int\chi^2$ over all $\chi\ne0$ in $H^1(D\times D)$ that vanish quasi-everywhere outside $U_+$. It exists, because $H^1(D\times D)$ embeds compactly in $L^2$, and it is the decay rate in $L^2$ of the pair killed when it leaves $U_+$. For such $\chi$ let $\tilde\chi(x,y)=\chi(x,y)-\chi(y,x)$. The two terms live on the disjoint sets $U_+$ and $U_-$. So $\tilde\chi$ has mean $0$ and the same quotient as $\chi$. The smallest positive Neumann eigenvalue of $-\frac12\Delta$ on $D\times D$ is $m$. So $m'\ge m$.
+
+\emph{The rate is larger than $m$.} Suppose $m'=m$, and let $\chi$ be a minimizer. Then $\tilde\chi$ is a minimizer among the functions with mean $0$, so it is an eigenfunction for $m$ on $D\times D$, that is, $\tilde\chi(x,y)=a(x)+b(y)$, where $a$ and $b$ are eigenfunctions for $m$ on $D$, or $0$. It is analytic in the interior, and it vanishes on $K$. But $K$ has inner points: take $y$ near $N$, and $x$ near $F$ if $\gamma<90^\circ$ (such pairs are in $K_1$), or $x$ near $P$ if $\gamma\ge90^\circ$. So $\tilde\chi=0$ and $\chi=0$, a contradiction.
+
+\emph{All starting points.} Let $Q_t$ be the semigroup of the killed pair. The kernel of $Q_1$ is at most that of two independent reflected Brownian motions, which is bounded. So $\PP(T>t)=Q_1(Q_{t-1}1)(x,y)\le C\norm{Q_{t-1}1}_2\le C'e^{-m't}$ for $t\ge1$. For starts in $U_-$ exchange the points; for starts in $K\cup K'$, $T=0$.
+\end{proof}
+
+Now run the points independently until $T$, and then use the coupling of Section \ref{sec:stay}, with the two points exchanged if the pair is in $K'$. By Lemmas \ref{exit} and \ref{inside},
+\begin{equation}\label{sum}
+\PP(\tau>t)\le\PP(T>t)+\EE\bigl[Ce^{-m(t-T)};\,T\le t\bigr]\le Ce^{-m't}+Ce^{-mt}\,\EE\,e^{mT}\le C'e^{-mt}
+\end{equation}
+from all starting points, because $m'>m$. This is Theorem \ref{main}, except that for $\gamma<90^\circ$ the rule has to remember its mode. If $\gamma\ge90^\circ$, there is only the mirror mode, and the theorem is proved: the pair is strong Markov by the argument under \emph{All pairs} at the end of Section \ref{sec:markov}, with the mirror coupling in place of $Q_w$. Here the recipe, independent motions and then the mirror coupling, is Shmalo's. So is the exact rate for points that are ordered in Shmalo's sense, by an argument of Burdzy and Kendall. What is added in this case is only $m'>m$. With $m'=m$, \eqref{sum} would have an additional factor $1+t$.
+
+\section{Removing the memory}\label{sec:markov}
+
+For $w=(x,y)$ let $\C(w)$ be the set of laws of continuous paths in $D\times D$ with start $w$ such that
+\[\EE[\psi(X_{t+s})\mid\F_t]=P_s\psi(X_t),\qquad\EE[\psi(Y_{t+s})\mid\F_t]=P_s\psi(Y_t)\]
+for all continuous $\psi$ and all $s,t\ge0$, where $\F_t$ is generated by both paths up to time $t$. These are the laws of co-adapted couplings. The set $\{(w,Q):Q\in\C(w)\}$ is compact, because the laws of $X$ and $Y$ are given and depend continuously on the start, and the two identities pass to weak limits. Moreover:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item if $S$ is a finite stopping time, the law of the path after $S$ given $\F_S$ is almost surely in $\C(X_S,Y_S)$;
+\item following $Q\in\C(w)$ up to $S$, and then a law $Q'\in\C(X_S,Y_S)$ that depends measurably on $(X_S,Y_S)$, gives a law in $\C(w)$.
+\end{enumerate}
+Both hold because $P_s\psi$ and the paths are continuous: the two identities extend from fixed times $t$ to stopping times, also to those of the filtration $\F_{t+}$, and in (ii) one splits into $S\le t$, $t<S\le t+s$ and $S>t+s$.
+
+For $w\in K$ let $\J(w)\subset\C(w)$ be nonempty compact sets of laws under which the pair stays in $K$. Call the family $\J$ \emph{good} if $\{w:\J(w)\cap G\ne\emptyset\}$ is a Borel set for every closed set $G$ of laws, and if (i) and (ii) hold with $\J$ in place of $\C$. A \emph{cost} is a function $\Phi(Q)=\EE\int_0^\infty e^{at}k(X_t,Y_t)\,dt$, where $a\in\mathbb R$ and $k\ge0$ is bounded and lower semicontinuous (then $\Phi$ has values in $[0,\infty]$), or $a<0$ and $k$ is continuous.
+
+\begin{lemma}\label{min}
+If $\J$ is good and $v(w)=\min_{\J(w)}\Phi$ is finite for all $w$, then $\J_1(w)=\{Q\in\J(w):\Phi(Q)=v(w)\}$ is good.
+\end{lemma}
+\begin{proof}
+$\Phi$ is lower semicontinuous, so $\J_1(w)$ is nonempty and compact. For closed $G$ and real $b$ the set $\{w:\min_{\J(w)\cap G}\Phi\le b\}=\{w:\J(w)\cap G\cap\{\Phi\le b\}\ne\emptyset\}$ is Borel. So $v$ and $v_G(w)=\min_{\J(w)\cap G}\Phi$ are Borel functions ($v_G=\infty$ if the set is empty), and $\J_1(w)\cap G\ne\emptyset$ exactly if $v_G(w)=v(w)$. Let $S$ be a finite stopping time and $Q_S$ the law after $S$ given $\F_S$. Then
+\[\Phi(Q)=\EE\Bigl[\int_0^Se^{at}k\,dt+e^{aS}\Phi(Q_S)\Bigr].\]
+If $\Phi(Q_S)>v(X_S,Y_S)$ with positive probability, replace $Q_S$ by a measurable choice from $\J_1(X_S,Y_S)$; it exists because these sets are compact and depend measurably on the pair. By (ii) this is allowed, and it lowers the finite number $\Phi(Q)$, a contradiction. This proves (i) for $\J_1$. The same formula gives (ii).
+\end{proof}
+
+\begin{lemma}\label{select}
+If $\J$ is good, there is a measurable choice $Q_w\in\J(w)$ that is a strong Markov family.
+\end{lemma}
+\begin{proof}
+Apply Lemma \ref{min} one after the other to the costs with $a=-i$ and $k=k_j$, where $i=1,2,\dots$, and the $k_j$ are dense in the continuous functions. The intersection $\J_*(w)$ of the decreasing compact sets is good. Two laws in $\J_*(w)$ give the same value to $\EE\int_0^\infty e^{-it}k_j(X_t,Y_t)\,dt$ for all $i,j$, so $(X_t,Y_t)$ has the same law under both, for every $t$. By (i) at fixed times they have the same finite-dimensional laws. So $\J_*(w)$ has one element $Q_w$. It depends measurably on $w$, because $\{w:Q_w\in G\}$ is a Borel set for every closed $G$; and (i) says that these laws are a strong Markov family.
+\end{proof}
+
+This is Krylov's method of Markov selection \cite{K,SV}.
+
+\begin{proof}[Proof of Theorem \ref{main} for $\gamma<90^\circ$]
+Let $\J(w)$ be the set of all laws in $\C(w)$ under which the pair stays in $K$. It is not empty by Lemma \ref{stay}, because each point is Markov for the filtration of $W$, hence for the smaller one of the pair. As $K$ is closed, the set of all $(w,Q)$ with $Q\in\J(w)$ is compact, and the family is good. Fix $0<l<m$. Apply Lemma \ref{min} with the cost
+\[\Phi(Q)=\EE\int_0^\infty e^{lt}\,\one\{X_t\ne Y_t\}\,dt,\]
+whose minimum $v$ is bounded by Lemma \ref{inside}. Then apply Lemma \ref{select}. This gives a strong Markov family $Q_w$, $w\in K$, that stays in $K$ and has $\Phi(Q_w)=v(w)$. On the diagonal $v=0$, so under $Q_w$ the points stay together after $\tau$.
+
+\emph{Close pairs.} By Lemmas \ref{close} and \ref{inside}, for every $\eta>0$ the coupling of Section \ref{sec:stay} has a cost of at most $\int_0^\eta e^{lt}\,dt+o(1)$ as $\abs{x-y}\to0$ in $K$. So $v(w)\to0$ uniformly as $\abs{x-y}\to0$. Under $Q_w$ we have $\PP(\tau>1)\le v(w)$. So there is $\rho>0$ such that $\PP(\tau>1)\le\frac12e^{-m}$ under $Q_w$ for all $w\in K$ with $\abs{x-y}\le\rho$. Lemma \ref{order} holds for every coupling that stays in $K$. So the proof of Lemma \ref{inside} applies to $Q_w$ and gives $\PP(\tau>t)\le Ce^{-mt}$ for all starts in $K$.
+
+\emph{All pairs.} Let the points move independently until $T$. From then on use $Q_w$ in $K$, and $Q_w$ with the points exchanged in $K'$; the pair does not return to $U$. On the diagonal both rules agree. For a stopping time $S$, on $\{S<T\}$ the points go on independently, and $T$ is the first time after $S$ in $K\cup K'$; on $\{S\ge T\}$ the present pair gives the rule. So $(X,Y)$ is a time-homogeneous strong Markov process, and by (ii) it is a co-adapted coupling. The rate follows as in \eqref{sum}.
+\end{proof}
+
+\section{Remarks}
+
+\hd{A third point.} The coupling of Section \ref{sec:stay} gives the exact rate from all starting points also without Lemma \ref{exit}. One can check that $(x,N)\in K$ for every $x\in D$. Let a third motion $Z$ start at $N$, and couple $X$ with $Z$ and $Y$ with $Z$, both by the noise of $Z$. When both have met $Z$, they have met each other. But then $(X,Y)$ alone need not be a Markov process. To start from an extreme state is a familiar idea, for example in the coupling from the past of Propp and Wilson \cite{PW}.
+
+\hd{What is not explicit.} For $\gamma\ge90^\circ$ the rule is explicit: independent motions, then the mirror coupling. For $\gamma<90^\circ$ the rule with three modes is explicit but has a memory, and the rule without memory comes from a selection. We do not know an explicit rule that depends only on the two points.
+
+\hd{Other domains.} Section \ref{sec:out} uses little about triangles: a closed set $K$ with inner points that a coupling can keep, and the fact that the region outside $K\cup K'$ splits into two parts that are exchanged with the two points. As Shmalo remarks, the proof in \cite{S} for $\gamma\ge90^\circ$ works for all convex polygons whose sides, as lines, have directions in a closed arc of $90^\circ$. Shmalo asks which convex polygons have an efficient co-adapted coupling. As far as we know, this is open.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}
+\bibitem{B} K. Burdzy, \emph{Open problems}, \url{https://sites.math.washington.edu/~burdzy/open_mathjax.php}, Problem 4.
+\bibitem{BK} K. Burdzy and W. S. Kendall, Efficient Markovian couplings: examples and counterexamples, \emph{Ann. Appl. Probab.} 10 (2000), 362--409.
+\bibitem{Go} S. Goldstein, Maximal coupling, \emph{Z. Wahrsch. Verw. Gebiete} 46 (1979), 193--204.
+\bibitem{G} D. Griffeath, A maximal coupling for Markov chains, \emph{Z. Wahrsch. Verw. Gebiete} 31 (1975), 95--106.
+\bibitem{K} N. V. Krylov, On the selection of a Markov process from a system of processes and the construction of quasi-diffusion processes, \emph{Izv. Akad. Nauk SSSR Ser. Mat.} 37 (1973), 691--708.
+\bibitem{LR} T. Lindvall and L. C. G. Rogers, Coupling of multidimensional diffusions by reflection, \emph{Ann. Probab.} 14 (1986), 860--872.
+\bibitem{P} J. W. Pitman, On coupling of Markov chains, \emph{Z. Wahrsch. Verw. Gebiete} 35 (1976), 315--322.
+\bibitem{PW} J. G. Propp and D. B. Wilson, Exact sampling with coupled Markov chains and applications to statistical mechanics, \emph{Random Structures Algorithms} 9 (1996), 223--252.
+\bibitem{Sa} Y. Saisho, Stochastic differential equations for multi-dimensional domain with reflecting boundary, \emph{Probab. Theory Related Fields} 74 (1987), 455--477.
+\bibitem{S} Y. Shmalo, \emph{Efficient Markovian couplings of reflected Brownian motion in right and isosceles triangles}, 8 December 2026, \url{https://doi.org/10.5281/zenodo.24958425}.
+\bibitem{SV} D. W. Stroock and S. R. S. Varadhan, \emph{Multidimensional diffusion processes}, Springer, 1979, Chapter 12.
+\bibitem{T} H. Tanaka, Stochastic differential equations with reflecting boundary condition in convex regions, \emph{Hiroshima Math. J.} 9 (1979), 163--177.
+\bibitem{VW} S. R. S. Varadhan and R. J. Williams, Brownian motion in a wedge with oblique reflection, \emph{Comm. Pure Appl. Math.} 38 (1985), 405--443.
+\end{thebibliography}
+\end{document}
