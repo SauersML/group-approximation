@@ -4,6 +4,7 @@
   "theorem_names": [
     "DegreeOneSelfMap.smoothDegreeOneAnswer",
     "DegreeOneSelfMap.not_kirbyProblem526",
+    "DegreeOneSelfMap.exists_manifold_of_selfDomination",
     "DegreeOneSelfMap.exists_selfDomination"
   ],
   "permitted_axioms": [

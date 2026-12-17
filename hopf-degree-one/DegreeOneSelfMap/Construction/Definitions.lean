@@ -7,38 +7,17 @@ module
 public import Mathlib
 
 /-!
-# A self-map of degree one that is not a homotopy equivalence: the statement
+# The definitions of the statement
 
-Problem 5.26 of Kirby's list (R. Kirby, *Problems in low-dimensional topology*, 1995), credited
-there to Hopf: "Given a closed, orientable `M^m`, is every map `f : M → M` of degree `±1` a homotopy
-equivalence?"  According to J.-C. Hausmann (*Geometric Hopfian and non-Hopfian situations*, 1987),
-Hopf raised the question of injectivity on the fundamental group around 1931.
+These are the definitions of the Challenge.  They are repeated here because no file may import the
+Challenge.
 
-`SmoothDegreeOneAnswer` says that in every sufficiently large dimension there are a smooth closed
-manifold and a self-map of degree one that is not even injective on the fundamental group.  This
-file only states it.  The proof is put together in the file `Main`, and `DegreeOneSelfMap.Solution`
-draws the consequences for the printed question.
-
-The definitions are the ones of the Challenge, repeated here because the Challenge may be imported
-by no other file.
-
-What the words mean here.
-
-* *Closed manifold*: compact, Hausdorff, and locally homeomorphic to `ℝᵐ`; no boundary.  We add
-  *connected*, which the printed question does not say.
-* *Orientable*: the singular homology group `H_m(M; ℤ)` is isomorphic to `ℤ`.  For closed connected
+* *Closed manifold*: compact, Hausdorff, and locally homeomorphic to `ℝⁿ`; no boundary.  We add
+  *connected*.
+* *Orientable*: the singular homology group `H_n(M; ℤ)` is isomorphic to `ℤ`.  For closed connected
   manifolds this is equivalent to the usual definition.
-* *Degree one*: `f` induces the identity on `H_m(M; ℤ)`.  *Degree `±1`*: it induces an isomorphism.
+* *Degree one*: `f` induces the identity on `H_n(M; ℤ)`.
 * *Homotopy equivalence*: Mathlib's `ContinuousMap.HomotopyEquiv`.
-
-What is not stated here.
-
-* The number `N` is not computed.  In dimensions 0, 1 and 2 every such map is a homotopy
-  equivalence, so `N` cannot be 0.  From dimension four on the answer is also no, but that has only
-  a written proof, which is not part of this package.
-* Kirby's list splits the problem, after Hausmann: (A) is `f` injective on the fundamental group;
-  (B) if so, is `f` an isomorphism on `H_*(M; ℤ[π₁(M)])`.  The maps here fail (A), the half that
-  Hausmann credits to Hopf.  Nothing is said about (B).
 -/
 
 @[expose] public section
@@ -48,7 +27,6 @@ set_option autoImplicit false
 namespace DegreeOneSelfMap.Construction
 
 open CategoryTheory
-open scoped Manifold ContDiff
 
 /-- Singular homology in degree `n` with integer coefficients. -/
 noncomputable abbrev Homology (n : ℕ) (X : Type) [TopologicalSpace X] : ModuleCat.{0} ℤ :=
@@ -76,15 +54,5 @@ def HasDegreeOne (n : ℕ) {M : Type} [TopologicalSpace M] (f : C(M, M)) : Prop 
 /-- `f` is a homotopy equivalence. -/
 def IsHomotopyEquivalence {M : Type} [TopologicalSpace M] (f : C(M, M)) : Prop :=
   ∃ e : ContinuousMap.HomotopyEquiv M M, e.toFun = f
-
-/-- In every sufficiently large dimension there is a closed connected orientable smooth manifold
-with a self-map of degree one that is not injective on the fundamental group, and so is not a
-homotopy equivalence. -/
-def SmoothDegreeOneAnswer : Prop :=
-  ∃ N : ℕ, ∀ n : ℕ, N ≤ n → ∃ (M : Type) (_ : TopologicalSpace M) (f : C(M, M)),
-    IsClosedOrientableManifold n M ∧
-      (∃ _ : ChartedSpace (EuclideanSpace ℝ (Fin n)) M, IsManifold (𝓡 n) ∞ M) ∧
-        HasDegreeOne n f ∧ (∃ x : M, ¬ Function.Injective (FundamentalGroup.map f x)) ∧
-          ¬ IsHomotopyEquivalence f
 
 end DegreeOneSelfMap.Construction

@@ -5,8 +5,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import Mathlib
-public import DegreeOneSelfMap.Construction.Assembly
+public import DegreeOneSelfMap.Construction.Transport
 public import DegreeOneSelfMap.Construction.Group
+public import DegreeOneSelfMap.Construction.Loops
 public import DegreeOneSelfMap.Construction.Relabel
 
 /-!
@@ -14,7 +15,7 @@ public import DegreeOneSelfMap.Construction.Relabel
 
 `SelfDominationExists` follows from four statements on complexes of presentations, each proved in a
 file of its own, and from the groups of `exists_productData`.  They are propositions here, so that
-this file shows that the parts fit before they are finished.
+one sees how the parts fit together.  The file `DominationParts` puts the proofs in.
 -/
 
 @[expose] public section
@@ -55,8 +56,10 @@ def LetterDetected : Prop :=
 
 /-! ## The complex from the four statements -/
 
-theorem selfDominationExists_of_parts (h1 : ProductSplits) (h2 : TietzeEquivalence)
-    (h3 : Triangulable) (h4 : LetterDetected) : SelfDominationExists := by
+/-- The complex of some finite presentation dominates itself by a map that kills a loop. -/
+theorem exists_presData_selfDomination (h1 : ProductSplits) (h2 : TietzeEquivalence)
+    (h4 : LetterDetected) : ∃ (P : PresData) (r s : C(PC P.rel, PC P.rel)),
+      (r.comp s).Homotopic (.id (PC P.rel)) ∧ KillsLoop r := by
   obtain ⟨D, hD, i, hi⟩ := exists_productData
   obtain ⟨ρ, σ, hρσ, hρ⟩ := h1 D (D.A.R ⊕ D.L.S)
   obtain ⟨E⟩ := h2 D.L D.A hD
@@ -84,15 +87,19 @@ theorem selfDominationExists_of_parts (h1 : ProductSplits) (h2 : TietzeEquivalen
         (G.invFun.comp ((ContinuousMap.id _).comp G.toFun)) :=
       (Homotopic.refl G.invFun).comp (hρσ.comp (Homotopic.refl G.toFun))
     exact h5.trans G.left_inv
-  -- the same for a simplicial complex
-  obtain ⟨V, _, L, ⟨e⟩⟩ := h3 (D.L.withSpheres (D.A.R ⊕ D.L.S))
-  have hconn : ConnectedSpace L.space := connectedSpace_of_homotopyEquiv e
-    (inferInstanceAs (ConnectedSpace (PC (PC.sph D.L.rel (D.A.R ⊕ D.L.S)))))
+  exact ⟨D.L.withSpheres (D.A.R ⊕ D.L.S), G.invFun.comp ρ, σ.comp G.toFun, hrs,
+    hkill.comp_left G.invFun⟩
+
+theorem selfDominationExists_of_parts (h1 : ProductSplits) (h2 : TietzeEquivalence)
+    (h3 : Triangulable) (h4 : LetterDetected) : SelfDominationExists := by
+  obtain ⟨P, r₀, s₀, hrs, hkill⟩ := exists_presData_selfDomination h1 h2 h4
+  obtain ⟨V, _, L, ⟨e⟩⟩ := h3 P
+  have hconn : ConnectedSpace L.space := connectedSpace_of_homotopyEquiv e inferInstance
   have hV : Nonempty V := by
     obtain ⟨x⟩ := hconn.toNonempty
     obtain ⟨v, -⟩ := x.2.2.1
     exact ⟨v⟩
-  obtain ⟨r, s, h6, h7⟩ := exists_transport e _ _ hrs (hkill.comp_left G.invFun)
+  obtain ⟨r, s, h6, h7⟩ := exists_transport e _ _ hrs hkill
   exact ⟨V, inferInstance, hV, L, r, s, hconn, h6, h7⟩
 
 end DegreeOneSelfMap.Construction

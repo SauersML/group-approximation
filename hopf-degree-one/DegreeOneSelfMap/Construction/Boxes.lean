@@ -21,8 +21,8 @@ This is the case of Hatcher, *Algebraic Topology*, Lemma 3.27, that is needed fo
 the number of sets.  The induction runs over all finite unions, connected or not, because the
 intersection of a connected union with one more set need not be connected.
 
-Also `isZero_homology_biUnion_open`: a union of `N` open convex sets has no homology in the positive
-degrees from `N` on.
+Also `isZero_homology_compl_iUnion`: the complement of a finite union of compact convex sets,
+connected or not, has no homology from degree `k + 1` on.
 -/
 
 @[expose] public section
@@ -206,44 +206,7 @@ theorem isIso_setIncl_compl_convex (i : ℕ) {C : Set E} (hC : Convex ℝ C)
       map_zero_left := fun _ => rfl
       map_one_left := fun y => Subtype.ext (radial_one x ρ (y : E)) }
 
-/-! ## 3. Unions of open convex sets -/
-
-/-- **A union of `N` open convex sets has no homology in degrees `i ≥ N`, `i ≥ 1`.** -/
-theorem isZero_homology_biUnion_open {ι : Type} (s : Finset ι) :
-    ∀ U : ι → Set E, (∀ j ∈ s, IsOpen (U j)) → (∀ j ∈ s, Convex ℝ (U j)) →
-      ∀ i, s.card ≤ i → 1 ≤ i → IsZero (Homology i ↥(⋃ j ∈ s, U j)) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty =>
-    intro U _ _ i _ hi
-    exact isZero_homology_congr (by simp) (isZero_homology_of_convex (convex_empty (𝕜 := ℝ)) hi)
-  | insert a s ha ih =>
-    intro U hU hV i hs hi
-    have hUa := hU a (Finset.mem_insert_self a s)
-    have hVa := hV a (Finset.mem_insert_self a s)
-    have hUs : ∀ j ∈ s, IsOpen (U j) := fun j hj => hU j (Finset.mem_insert_of_mem hj)
-    have hVs : ∀ j ∈ s, Convex ℝ (U j) := fun j hj => hV j (Finset.mem_insert_of_mem hj)
-    rw [Finset.card_insert_of_notMem ha] at hs
-    refine isZero_homology_congr (Finset.set_biUnion_insert a s U).symm ?_
-    rcases s.eq_empty_or_nonempty with rfl | hne
-    · refine isZero_homology_congr ?_ (isZero_homology_of_convex hVa hi)
-      simp
-    · have hpos : 1 ≤ s.card := Finset.card_pos.2 hne
-      obtain ⟨m, rfl⟩ : ∃ m, i = m + 1 := ⟨i - 1, by omega⟩
-      refine isZero_homology_union m hUa (isOpen_biUnion hUs)
-        (isZero_homology_of_convex hVa hi) (ih U hUs hVs (m + 1) (by omega) hi) ?_
-      refine isZero_homology_congr (Set.inter_iUnion₂ (U a) fun j _ => U j).symm ?_
-      exact ih (fun j => U a ∩ U j) (fun j hj => hUa.inter (hUs j hj))
-        (fun j hj => hVa.inter (hVs j hj)) m (by omega) (by omega)
-
-/-- The same for a family indexed by a finite type. -/
-theorem isZero_homology_iUnion_open {ι : Type} [Fintype ι] {U : ι → Set E}
-    (hU : ∀ j, IsOpen (U j)) (hV : ∀ j, Convex ℝ (U j)) {i : ℕ} (hι : Fintype.card ι ≤ i)
-    (hi : 1 ≤ i) : IsZero (Homology i ↥(⋃ j, U j)) :=
-  isZero_homology_congr (by simp) (isZero_homology_biUnion_open Finset.univ U (fun j _ => hU j)
-    (fun j _ => hV j) i hι hi)
-
-/-! ## 4. Complements of finite unions of compact convex sets -/
+/-! ## 3. Complements of finite unions of compact convex sets -/
 
 /-- What the induction proves about the open set `B = X ∖ A`: no homology from degree `k + 1` on,
 and a class of degree `k` is zero if it is zero in `X ∖ {x}` for every `x ∉ B`. -/
@@ -328,6 +291,12 @@ theorem detectedByPoints_compl_iUnion (hk : 1 ≤ k) (hE : Module.finrank ℝ E 
   cases nonempty_fintype ι
   exact detectedByPoints_congr (by simp)
     (detectedByPoints_compl_biUnion hk hE Finset.univ C (fun j _ => hC j) (fun j _ => hV j))
+
+/-- `H_i(E ∖ A) = 0` for `i ≥ dim E`. -/
+theorem isZero_homology_compl_iUnion (hk : 1 ≤ k) (hE : Module.finrank ℝ E = k + 1)
+    (hC : ∀ j, IsCompact (C j)) (hV : ∀ j, Convex ℝ (C j)) {i : ℕ} (hi : k + 1 ≤ i) :
+    IsZero (Homology i ↥((⋃ j, C j)ᶜ)) :=
+  (detectedByPoints_compl_iUnion hk hE hC hV).1 i hi
 
 /-- In a connected union, a class of degree `k` that vanishes at one point is zero. -/
 theorem eq_zero_of_eq_zero_at_point (hk : 1 ≤ k) (hE : Module.finrank ℝ E = k + 1)

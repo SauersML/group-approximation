@@ -6,6 +6,7 @@ module
 
 public import Mathlib
 public import DegreeOneSelfMap.Construction.Basic
+public import DegreeOneSelfMap.Construction.Retract
 
 /-!
 # The self-map of the double
@@ -13,7 +14,7 @@ public import DegreeOneSelfMap.Construction.Basic
 Let `D` be a compact domain in `ℝ^ι` and `r, s` self-maps of it with `r ∘ s` homotopic to the
 identity.  Let `Q` be the product of `D` with a cube of dimension `|ι| + |κ|`.  Then the double of
 `Q` has a self-map `f` that takes a part of the open top homeomorphically onto the open top, lets
-nothing else land there, and does on the bottom what `r` does (`exists_selfMap`).
+nothing else land there, and does on the bottom what `r` does (`exists_selfMap_restrictsTo`).
 
 * `exists_doubleMap`: such an `f` exists if a homeomorphism `J` of the whole space puts the domain
   into its own interior and has a left inverse `R` up to homotopy.
@@ -467,12 +468,10 @@ def shear (S : C(ι → ℝ, ι → ℝ)) (a b : ℝ) (ha : a ≠ 0) (hb : b ≠
     · exact continuous_const.mul (continuous_apply _)
 
 /-- The double of the product of `D` with a large cube has a self-map that covers the open top once
-and kills a loop, as soon as `D` has self-maps `r, s` with `r ∘ s` homotopic to the identity and `r`
-kills a loop. -/
-theorem exists_selfMap (D : Domain ι) (Q : Domain (ι ⊕ (ι ⊕ κ))) (hQ : D.IsCube Q)
-    (r s : C(D.carrier, D.carrier)) (hrs : (r.comp s).Homotopic (.id D.carrier))
-    (hr : KillsLoop r) :
-    ∃ f : C(Q.double, Q.double), KillsLoop f ∧ Q.CoversTopOnce f := by
+and is `r` on `D`, as soon as `D` has self-maps `r, s` with `r ∘ s` homotopic to the identity. -/
+theorem exists_selfMap_restrictsTo (D : Domain ι) (Q : Domain (ι ⊕ (ι ⊕ κ))) (hQ : D.IsCube Q)
+    (r s : C(D.carrier, D.carrier)) (hrs : (r.comp s).Homotopic (.id D.carrier)) :
+    ∃ f : C(Q.double, Q.double), RestrictsTo f r ∧ Q.CoversTopOnce f := by
   have hc := Q.c_pos
   have hthick : IsClosed D.thick := isClosed_le D.H.continuous continuous_const
   -- extend the section to the whole space, with values in the interior near the domain
@@ -572,16 +571,16 @@ theorem exists_selfMap (D : Domain ι) (Q : Domain (ι ⊕ (ι ⊕ κ))) (hQ : D
       (Homotopic.refl hQ.zero).comp (hrs.comp (.refl hQ.proj))
     exact (h1.trans h2).trans hQ.zero_comp_proj
   obtain ⟨f, hf1, hf2⟩ := Q.exists_doubleMap J hJ R hRJ
-  refine ⟨f, ?_, hf2⟩
+  -- on the bottom half `f` is `r`, and folding takes the bottom half back to the domain
   have h0 : (hQ.proj.comp Q.fold).comp (Q.bottom.comp hQ.zero) = .id D.carrier :=
     ContinuousMap.ext fun _ ↦ rfl
-  refine KillsLoop.of_retract (i := Q.bottom.comp hQ.zero) (k := hQ.proj.comp Q.fold) (R := r)
-    (Eq.subst (motive := fun F : C(D.carrier, D.carrier) ↦ F.Homotopic (.id D.carrier)) h0.symm
-      (Homotopic.refl _)) ?_ hr
   have h1 : f.comp (Q.bottom.comp hQ.zero) = (Q.bottom.comp hQ.zero).comp r :=
     congrArg (fun F : C(Q.carrier, Q.double) ↦ F.comp hQ.zero) hf1
-  exact Eq.subst (motive := fun F ↦ (f.comp (Q.bottom.comp hQ.zero)).Homotopic F) h1
-    (Homotopic.refl _)
+  refine ⟨f, ⟨Q.bottom.comp hQ.zero, hQ.proj.comp Q.fold, ?_, ?_⟩, hf2⟩
+  · exact Eq.subst (motive := fun F : C(D.carrier, D.carrier) ↦ F.Homotopic (.id D.carrier))
+      h0.symm (Homotopic.refl _)
+  · exact Eq.subst (motive := fun F ↦ (f.comp (Q.bottom.comp hQ.zero)).Homotopic F) h1
+      (Homotopic.refl _)
 
 end Domain
 

@@ -78,8 +78,7 @@ example (M : Type) [TopologicalSpace M] : IsHomotopyEquivalence (ContinuousMap.i
 
 /-- Some map is not a homotopy equivalence: the one of the main theorem. -/
 example : ∃ (M : Type) (_ : TopologicalSpace M) (f : C(M, M)), ¬ IsHomotopyEquivalence f := by
-  obtain ⟨N, hN⟩ := smoothDegreeOneAnswer
-  obtain ⟨M, t, f, -, -, -, -, he⟩ := hN N le_rfl
+  obtain ⟨M, t, f, -, -, -, -, he⟩ := smoothDegreeOneAnswer 10 le_rfl
   exact ⟨M, t, f, he⟩
 
 end DegreeOneSelfMap

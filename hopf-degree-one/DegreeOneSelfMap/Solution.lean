@@ -4,27 +4,32 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
+public import DegreeOneSelfMap.Construction.DimensionTen
+public import DegreeOneSelfMap.Construction.FiniteComplex
 public import DegreeOneSelfMap.Construction.SelfDomination
 
 /-!
 # The answers to Problem 5.26 of Kirby's list and to Kołodziejczyk's question
 
-This file proves the three theorems of the Challenge.  The shared block repeats the definitions of
+This file proves the four theorems of the Challenge.  The shared block repeats the definitions of
 the Challenge byte for byte, because no file may import the Challenge.
 
-`smoothDegreeOneAnswer` is `Construction.smoothDegreeOneAnswer`, written with these definitions.
 The parts of the proof are, in the order in which they are used:
 
-* `Group`, `CommutingSphere`, `Domination`, `Tietze`, `Triangulate`: a finite complex that dominates
-  itself by a map that kills a loop;
-* `Domain`: a compact domain in Euclidean space with the same homotopy type;
+* `Group`, `CommutingSphere`, `Spheres`, `Tietze`, `Detect`, `Domination`: the complex of a finite
+  presentation that dominates itself by a map that kills a loop;
+* `Triangulate`, `Cells`, `PiecesOfComplex`, `BoxPicture`, `ConvexMaps`: the complex of a finite
+  presentation is, up to homotopy, a finite union of boxes in `ℝ⁵`;
+* `BoxFunction`, `BoxDomain`: such a union is, up to homotopy, a compact domain;
 * `SelfMap`: a self-map of the double of a thicker domain, which covers an open set once;
-* `Double`, `Boxes`, `Degree`: the double is a closed manifold, and the square of the map has degree
-  one;
-* `Smooth`: the double is a smooth manifold.
+* `Double`, `Smooth`: the double is a closed manifold, and a smooth one;
+* `Boxes`, `BoxHomology`, `Degree`, `CubeDegree`: its top homology is `ℤ`, and the square of the map
+  has degree one;
+* `General`, `DimensionTen`: the parts are put together.
 
-`exists_selfDomination` is the first of these steps, carried over to a simplicial complex in `ℝᵈ` by
-`Realization`.
+`exists_manifold_of_selfDomination` is the general theorem of `General`, carried over by
+`FiniteComplex` to the simplicial complexes of Mathlib.  `exists_selfDomination` is the first of the
+steps above, carried over to a simplicial complex in `ℝᵈ` by `Triangulate` and `Realization`.
 -/
 
 @[expose] public section
@@ -69,30 +74,49 @@ def KirbyProblem526 : Prop :=
 
 -- END SHARED BLOCK
 
-/-- In every sufficiently large dimension `n` there are a closed connected orientable smooth
-manifold `M` and a map `f : M → M` of degree one that is not injective on the fundamental group, and
-so is not a homotopy equivalence. -/
-theorem smoothDegreeOneAnswer :
-    ∃ N : ℕ, ∀ n : ℕ, N ≤ n → ∃ (M : Type) (_ : TopologicalSpace M) (f : C(M, M)),
+/-- In every dimension `n ≥ 10` there are a closed connected orientable smooth manifold `M` and a
+map `f : M → M` of degree one that is not injective on the fundamental group, and so is not a
+homotopy equivalence. -/
+theorem smoothDegreeOneAnswer (n : ℕ) (hn : 10 ≤ n) :
+    ∃ (M : Type) (_ : TopologicalSpace M) (f : C(M, M)),
       IsClosedOrientableManifold n M ∧
         (∃ _ : ChartedSpace (EuclideanSpace ℝ (Fin n)) M, IsManifold (𝓡 n) ∞ M) ∧
           homologyMap n f = 𝟙 (Homology n M) ∧
             (∃ x : M, ¬ Function.Injective (FundamentalGroup.map f x)) ∧
               ¬ IsHomotopyEquivalence f := by
-  obtain ⟨N, hN⟩ := Construction.smoothDegreeOneAnswer
-  refine ⟨N, fun n hn ↦ ?_⟩
-  obtain ⟨M, t, f, hM, hs, hf, hx, he⟩ := hN n hn
+  obtain ⟨M, t, f, hM, hs, hf, hx, he⟩ :=
+    Construction.exists_degreeOne_not_homotopyEquivalence hn
   exact ⟨M, t, f, ⟨hM.compact, hM.hausdorff, hM.connected, hM.charts, hM.orientable⟩, hs, hf, hx,
     he⟩
 
 /-- The answer to Problem 5.26 of Kirby's list is no. -/
 theorem not_kirbyProblem526 : ¬ KirbyProblem526 := by
-  obtain ⟨N, hN⟩ := smoothDegreeOneAnswer
-  obtain ⟨M, t, f, hM, -, hf, -, he⟩ := hN N le_rfl
+  obtain ⟨M, t, f, hM, -, hf, -, he⟩ := smoothDegreeOneAnswer 10 le_rfl
   intro q
-  refine he (q N M hM f ?_)
+  refine he (q 10 M hM f ?_)
   rw [hf]
   infer_instance
+
+/-- Let `X` be a finite connected simplicial complex with `v` vertices, and let `r, s : X → X` be
+maps such that `r ∘ s` is homotopic to the identity.  Then in every dimension `n ≥ 2 v + 2` there
+are a closed connected orientable smooth manifold `M` and a map `f : M → M` of degree `±1`, whose
+square has degree one, such that `M` contains `X` as a retract up to homotopy (`p ∘ i` is homotopic
+to the identity of `X`) and `f` is `r` on `X` (`f ∘ i` is homotopic to `i ∘ r`). -/
+theorem exists_manifold_of_selfDomination {d : ℕ}
+    (X : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin d))) (hfin : X.faces.Finite)
+    (hconn : ConnectedSpace X.space) (r s : C(X.space, X.space))
+    (hrs : (r.comp s).Homotopic (ContinuousMap.id X.space))
+    (n : ℕ) (hn : 2 * X.vertices.ncard + 2 ≤ n) :
+    ∃ (M : Type) (_ : TopologicalSpace M) (f : C(M, M)) (i : C(X.space, M)) (p : C(M, X.space)),
+      IsClosedOrientableManifold n M ∧
+        (∃ _ : ChartedSpace (EuclideanSpace ℝ (Fin n)) M, IsManifold (𝓡 n) ∞ M) ∧
+          IsIso (homologyMap n f) ∧ homologyMap n (f.comp f) = 𝟙 (Homology n M) ∧
+            (p.comp i).Homotopic (ContinuousMap.id X.space) ∧
+              (f.comp i).Homotopic (i.comp r) := by
+  obtain ⟨M, t, f, hM, hs, hiso, hdeg, i, p, hp, hi⟩ :=
+    Construction.exists_manifold_of_finiteComplex X hfin hconn r s hrs hn
+  exact ⟨M, t, f, i, p, ⟨hM.compact, hM.hausdorff, hM.connected, hM.charts, hM.orientable⟩, hs,
+    hiso, hdeg, hp, hi⟩
 
 /-- There are a finite connected simplicial complex `X` and maps `r, s : X → X` such that `r ∘ s` is
 homotopic to the identity, but `r` is not injective on the fundamental group, and so is not a

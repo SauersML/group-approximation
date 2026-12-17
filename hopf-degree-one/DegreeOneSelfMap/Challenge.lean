@@ -15,8 +15,14 @@ R. Kirby (ed.), *Problems in low-dimensional topology* (1995), Problem 5.26, cre
 
 According to J.-C. Hausmann (*Geometric Hopfian and non-Hopfian situations*, 1987), Hopf raised the
 question whether such a map is injective on the fundamental group around 1931.
-`smoothDegreeOneAnswer` and `not_kirbyProblem526` answer both with no, in every sufficiently large
-dimension.
+`smoothDegreeOneAnswer` and `not_kirbyProblem526` answer both with no, in every dimension from 10
+on.
+
+`exists_manifold_of_selfDomination` is the step from complexes to manifolds, for every finite
+connected simplicial complex `X`.  If `r, s : X → X` and `r ∘ s` is homotopic to the identity, then
+`r` sits inside a self-map `f` of degree `±1` of a closed manifold, in every dimension from
+`2 v + 2` on, where `v` is the number of vertices of `X`.  So if `r` is not a homotopy equivalence,
+neither is `f`; and if `r` is not injective on the fundamental group, neither is `f`.
 
 `exists_selfDomination` is a step of the proof that is of use by itself.  D. Kołodziejczyk
 (*Polyhedra for which every homotopy domination over itself is a homotopy equivalence*,
@@ -26,7 +32,8 @@ arXiv:1411.1032, 2014) asks:
 
 That is: if `r, s : X → X` and `r ∘ s` is homotopic to the identity, is `r` a homotopy equivalence?
 That the answer is no also follows from the counterexample to Kaplansky's direct finiteness
-conjecture (OpenAI, 23 September 2026).  Here `r` moreover is not injective on the fundamental
+conjecture (OpenAI, 23 September 2026), by a short argument that is neither in that paper nor
+formalized here; `README.md` sketches it.  Here `r` moreover is not injective on the fundamental
 group.
 
 ## Vocabulary
@@ -46,13 +53,13 @@ complexes are Mathlib's.
 * We add *connected*, which the printed question on manifolds does not say.  It does not say
   topological or smooth either: `KirbyProblem526` is about topological manifolds, and
   `smoothDegreeOneAnswer` gives smooth ones.
-* `N` is not computed.  In dimensions 0, 1 and 2 every such map is a homotopy equivalence, so `N`
-  cannot be 0 (well known, not proved here).
+* The number 10 comes from the construction.  Nothing is said about smaller dimensions.  In
+  dimensions 0, 1 and 2 every such map is a homotopy equivalence (well known, not proved here).
 * Kirby's list splits the problem, after Hausmann: (A) is `f` injective on the fundamental group;
   (B) if so, is `f` an isomorphism on `H_*(M; ℤ[π₁(M)])`.  The maps here fail (A).  Nothing is said
   about (B).
-* The dimension of the simplicial complex is not stated.  So nothing is said about dimension 2, the
-  case that the paper is mostly about.
+* The dimension of the simplicial complex in `exists_selfDomination` is not stated.  So nothing is
+  said about complexes of dimension 2, the case that the paper is mostly about.
 * The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
 * No human expert has reviewed this work; see `README.md` and `formalization.yaml`.
 -/
@@ -99,11 +106,11 @@ def KirbyProblem526 : Prop :=
 
 -- END SHARED BLOCK
 
-/-- In every sufficiently large dimension `n` there are a closed connected orientable smooth
-manifold `M` and a map `f : M → M` of degree one that is not injective on the fundamental group, and
-so is not a homotopy equivalence. -/
-theorem smoothDegreeOneAnswer :
-    ∃ N : ℕ, ∀ n : ℕ, N ≤ n → ∃ (M : Type) (_ : TopologicalSpace M) (f : C(M, M)),
+/-- In every dimension `n ≥ 10` there are a closed connected orientable smooth manifold `M` and a
+map `f : M → M` of degree one that is not injective on the fundamental group, and so is not a
+homotopy equivalence. -/
+theorem smoothDegreeOneAnswer (n : ℕ) (hn : 10 ≤ n) :
+    ∃ (M : Type) (_ : TopologicalSpace M) (f : C(M, M)),
       IsClosedOrientableManifold n M ∧
         (∃ _ : ChartedSpace (EuclideanSpace ℝ (Fin n)) M, IsManifold (𝓡 n) ∞ M) ∧
           homologyMap n f = 𝟙 (Homology n M) ∧
@@ -113,6 +120,24 @@ theorem smoothDegreeOneAnswer :
 
 /-- The answer to Problem 5.26 of Kirby's list is no. -/
 theorem not_kirbyProblem526 : ¬ KirbyProblem526 := by
+  sorry
+
+/-- Let `X` be a finite connected simplicial complex with `v` vertices, and let `r, s : X → X` be
+maps such that `r ∘ s` is homotopic to the identity.  Then in every dimension `n ≥ 2 v + 2` there
+are a closed connected orientable smooth manifold `M` and a map `f : M → M` of degree `±1`, whose
+square has degree one, such that `M` contains `X` as a retract up to homotopy (`p ∘ i` is homotopic
+to the identity of `X`) and `f` is `r` on `X` (`f ∘ i` is homotopic to `i ∘ r`). -/
+theorem exists_manifold_of_selfDomination {d : ℕ}
+    (X : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin d))) (hfin : X.faces.Finite)
+    (hconn : ConnectedSpace X.space) (r s : C(X.space, X.space))
+    (hrs : (r.comp s).Homotopic (ContinuousMap.id X.space))
+    (n : ℕ) (hn : 2 * X.vertices.ncard + 2 ≤ n) :
+    ∃ (M : Type) (_ : TopologicalSpace M) (f : C(M, M)) (i : C(X.space, M)) (p : C(M, X.space)),
+      IsClosedOrientableManifold n M ∧
+        (∃ _ : ChartedSpace (EuclideanSpace ℝ (Fin n)) M, IsManifold (𝓡 n) ∞ M) ∧
+          IsIso (homologyMap n f) ∧ homologyMap n (f.comp f) = 𝟙 (Homology n M) ∧
+            (p.comp i).Homotopic (ContinuousMap.id X.space) ∧
+              (f.comp i).Homotopic (i.comp r) := by
   sorry
 
 /-- There are a finite connected simplicial complex `X` and maps `r, s : X → X` such that `r ∘ s` is

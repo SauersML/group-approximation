@@ -7,7 +7,7 @@ module
 public import Mathlib
 
 /-!
-# Shared definitions for the proof of `SmoothDegreeOneAnswer`
+# Shared definitions of the proof
 
 * `KillsLoop f`: some loop that is not nullhomotopic becomes nullhomotopic under `f`.  This takes
   the place of "not injective on the fundamental group": it needs no base point and does not change

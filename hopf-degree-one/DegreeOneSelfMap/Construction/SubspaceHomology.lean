@@ -112,11 +112,6 @@ theorem setIncl_setIncl (i : ℕ) {S T R : Set X} (h : S ⊆ T) (h' : T ⊆ R) (
     (setIncl i h').hom ((setIncl i h).hom x) = (setIncl i (h.trans h')).hom x :=
   congrArg (fun m => m.hom x) (setIncl_comp i h h')
 
-theorem isZero_homology_congr {i : ℕ} {S T : Set X} (h : S = T) (hS : IsZero (Homology i S)) :
-    IsZero (Homology i T) := by
-  subst h
-  exact hS
-
 /-- If the restriction `S → T` of `f` has a homotopy inverse, `setMap` is an isomorphism. -/
 theorem isIso_setMap (i : ℕ) (f : C(X, Y)) {S : Set X} {T : Set Y} (h : Set.MapsTo f S T)
     (g : C(T, S)) (h₁ : (g.comp (restrictMap f h)).Homotopic (ContinuousMap.id S))
@@ -752,18 +747,6 @@ theorem mvδ_natural (i : ℕ) (f : C(X, Y)) (hU : IsOpen U) (hV : IsOpen V) (hU
   rw [e₁, mvδ_spec, e₂, e₃, mvδ_spec]
 
 /-! ## 7. Consequences -/
-
-theorem isZero_homology_union (i : ℕ) (hU : IsOpen U) (hV : IsOpen V)
-    (h₁ : IsZero (Homology (i + 1) U)) (h₂ : IsZero (Homology (i + 1) V))
-    (h₀ : IsZero (Homology i ↥(U ∩ V))) : IsZero (Homology (i + 1) ↥(U ∪ V)) := by
-  have := ModuleCat.subsingleton_of_isZero h₁
-  have := ModuleCat.subsingleton_of_isZero h₂
-  have := ModuleCat.subsingleton_of_isZero h₀
-  have h : ∀ a : Homology (i + 1) ↥(U ∪ V), a = 0 := fun a => by
-    obtain ⟨u, v, rfl⟩ := exists_of_mvδ_eq_zero i hU hV a (Subsingleton.elim _ _)
-    rw [Subsingleton.elim u 0, Subsingleton.elim v 0, map_zero, map_zero, add_zero]
-  have : Subsingleton (Homology (i + 1) ↥(U ∪ V)) := ⟨fun a b => (h a).trans (h b).symm⟩
-  exact ModuleCat.isZero_of_subsingleton _
 
 /-- If `H_{i+1}(U ∪ V) = 0`, a class of `U ∩ V` that dies in `U` and in `V` is `0`. -/
 theorem eq_zero_of_setIncl_eq_zero (i : ℕ) (hU : IsOpen U) (hV : IsOpen V)

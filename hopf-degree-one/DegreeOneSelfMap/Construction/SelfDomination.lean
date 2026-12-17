@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import Mathlib
-public import DegreeOneSelfMap.Construction.Main
+public import DegreeOneSelfMap.Construction.DominationParts
 public import DegreeOneSelfMap.Construction.Realization
 
 /-!

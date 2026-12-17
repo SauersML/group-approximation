@@ -18,8 +18,8 @@ A disc in a space `Y` with base point `y` is treated as a path in the space of l
 disc with boundary word `w` is a path from `wordPath g w` to the constant loop.  So calculations
 with discs are calculations in the fundamental groupoid of `Path y y`.
 
-* `PC.out`: loops `g s` and discs `d r` in `Y` give a map `PC rel → Y`.  By `PC.eq_out` every map
-  arises in this way, and `PC.comp_out` computes compositions.
+* `PC.out`: loops `g s` and discs `d r` in `Y` give a map `PC rel → Y`, and `PC.comp_out` computes
+  compositions.
 * `PC.homotopic_out`: paths from `g s` to `g' s` in the space of loops, compatible with the discs up
   to homotopy, give a homotopy between the two maps.
 * `PC.homotopic_out_of_discs`: the case where the loops stay fixed.

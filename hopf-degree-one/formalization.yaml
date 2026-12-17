@@ -9,21 +9,23 @@ project:
     R. Kirby's list of problems in low-dimensional topology (1995) asks, with Hopf's name, whether every
     self-map of degree one or minus one of a closed orientable manifold is a homotopy equivalence.
     According to J.-C. Hausmann (1987), Hopf raised the part on the fundamental group around 1931. The
-    answer is no. In every sufficiently large dimension there are a closed connected orientable smooth
+    answer is no. In every dimension from 10 on there are a closed connected orientable smooth
     manifold M and a map from M to M that is the identity on the top homology group and not injective on
     the fundamental group. The proof assumes no published theorem. A second compared theorem says that
-    the question as printed has the answer no. A third one gives a finite connected simplicial complex
-    that dominates itself by a map that is not injective on the fundamental group; whether this can
-    happen was listed as open by D. Kołodziejczyk (2014). Idea: there is a nontrivial finitely presented
-    group G isomorphic to G x G. The projection of G x G to a factor is realized by a self-map with a
+    the question as printed has the answer no. A third one is the general step: a finite connected
+    simplicial complex X with v vertices and a self-map r that has a right inverse up to homotopy sit,
+    in every dimension from 2v + 2 on, inside a closed manifold with a self-map of degree one or minus
+    one that is r on X. A fourth one gives a finite connected simplicial complex that dominates itself
+    by a map that is not injective on the fundamental group. Idea: there is a nontrivial finitely
+    presented group G isomorphic to G x G. The projection of G x G to a factor is realized by a self-map with a
     right inverse up to homotopy, first of a finite complex, then of a compact domain in a Euclidean
     space. Two copies of the domain are glued along the boundary; the self-map of the resulting closed
-    manifold covers the first copy once and forgets a factor of G on the second. The dimension from which
-    the theorem holds is not computed. Nothing is said about maps that are injective on the fundamental
+    manifold covers the first copy once and forgets a factor of G on the second. The number 10 is twice
+    5: the complex of a finite presentation is homotopy equivalent to a domain in five-dimensional space.
+    Nothing is said about maps that are injective on the fundamental
     group. The formal proof uses Mathlib and Lean's three standard axioms only. AI agents, directed by
     Sauers, found the argument and wrote the Lean proof and all text, this abstract included. No human
     expert has reviewed this work.
-  # People only. Never list an AI model, agent or tool in these two fields.
   authors: [Sauers]
   responsible_maintainers: [SauersML]
   license: Apache-2.0
@@ -113,8 +115,11 @@ sources:
     id: https://arxiv.org/abs/1411.1032
     relationship: background
     note: >-
-      Lists the question answered by the third compared theorem among "natural but still open problems".
-      It was also asked on MathOverflow in 2018 (question 318743).
+      Asks whether every homotopy domination of a polyhedron over itself is a homotopy equivalence. That
+      the answer is no also follows from the counterexample to Kaplansky's direct finiteness conjecture
+      (OpenAI, 23 September 2026), by a short argument that is neither in that paper nor formalized here;
+      the README sketches it. In the fourth compared theorem the map moreover is not injective on the fundamental group. The question
+      was also asked on MathOverflow in 2018 (question 318743).
 
   - title: A universal finitely presented Kazhdan group isomorphic to its direct square
     authors: [Wei Ji, Jiang Yang]
@@ -180,9 +185,9 @@ related_formalizations:
 
 status:
   scope: >-
-    DegreeOneSelfMap/Challenge.lean states three theorems, and DegreeOneSelfMap/Solution.lean proves them
-    from the other modules of the package. The number N of the first theorem is shown to exist and is not
-    computed. Not formalized: anything about maps that are injective on the fundamental group. This
+    DegreeOneSelfMap/Challenge.lean states four theorems, and DegreeOneSelfMap/Solution.lean proves them
+    from the other modules of the package. Not formalized: anything about maps that are injective on the fundamental
+    group, and anything about dimensions below 10. This
     arrangement of the files has not been built yet.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -194,6 +199,11 @@ status:
       axioms: [propext, Classical.choice, Quot.sound]
       comparator_config: comparator-degree-one-self-map.json
     - declaration: DegreeOneSelfMap.not_kirbyProblem526
+      file: DegreeOneSelfMap/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-degree-one-self-map.json
+    - declaration: DegreeOneSelfMap.exists_manifold_of_selfDomination
       file: DegreeOneSelfMap/Solution.lean
       sorry_count: 0
       axioms: [propext, Classical.choice, Quot.sound]
@@ -243,7 +253,7 @@ alignment:
       module: DegreeOneSelfMap.Challenge
       status: "proved"
       note: >-
-        Smooth manifolds in every sufficiently large dimension, and a map of degree one that is not
+        Smooth manifolds in every dimension from 10 on, and a map of degree one that is not
         injective on the fundamental group.
     - source: D. Kołodziejczyk, arXiv:1411.1032, first question of the introduction
       lean: DegreeOneSelfMap.exists_selfDomination
@@ -251,6 +261,9 @@ alignment:
       status: "proved"
       note: >-
         The polyhedron is the space of a finite connected simplicial complex in some Euclidean space.
+        That the answer is no also follows from the counterexample to Kaplansky's direct finiteness
+        conjecture (OpenAI, 23 September 2026), by a short argument that is neither in that paper nor
+        formalized here. Here the map moreover is not injective on the fundamental group.
 
 acknowledgements: >-
   The question is credited to Heinz Hopf, in Robion Kirby's list and by Jean-Claude Hausmann, whose work

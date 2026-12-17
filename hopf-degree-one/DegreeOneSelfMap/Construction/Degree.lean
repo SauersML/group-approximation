@@ -11,20 +11,24 @@ public import DegreeOneSelfMap.Construction.Boxes
 /-!
 # The top homology of the double, and maps that cover the open top once
 
-Let `D` be a compact connected domain in `ℝ^(k+1)` that is a union of at most `k` boxes, `k ≥ 1`,
-and let `M` be its double, a closed manifold of dimension `k + 1`.
+Let `D` be a compact connected domain in `ℝ^(k+1)`, `k ≥ 1`, and let `M` be its double, a closed
+manifold of dimension `k + 1`.  Suppose that close to `D`, from inside and from outside, there are
+sets without homology from some degree `d ≤ k` on (`Domain.AcyclicFrom`).
 
-* `Domain.homology_double`: `H_(k+1)(M; ℤ) ≅ ℤ`.
-* `Domain.isIso_of_coversTopOnce`: if `f : M → M` takes a part of the open top homeomorphically onto
-  the open top, and nothing else lands there, then `f` is an isomorphism on `H_(k+1)(M; ℤ)`.
-* `Domain.hasDegreeOne_comp_self`: then `f ∘ f` has degree one.
+* `Domain.AcyclicFrom.homology_double`: `H_(k+1)(M; ℤ) ≅ ℤ`.
+* `Domain.AcyclicFrom.isIso_of_coversTopOnce`: if `f : M → M` takes a part of the open top
+  homeomorphically onto the open top, and nothing else lands there, then `f` is an isomorphism on
+  `H_(k+1)(M; ℤ)`.
+* `Domain.AcyclicFrom.hasDegreeOne_comp_self`: then `f ∘ f` has degree one.
 
 No relative homology is used.  For a point `y` of the open top `V` the boundary map of
 Mayer-Vietoris for `M = (M ∖ {y}) ∪ V` is an isomorphism `H_(k+1)(M) → H_k(V ∖ {y})`
 (`isIso_mvδ_point`).  It commutes with `f`, and `f` is a homeomorphism near the one preimage of `y`
 (`isIso_of_onePreimage`).  That `V`, and `M` without a large closed part of `V`, have no homology in
-degrees `k` and `k + 1` follows by pushing them along the field `D.dir` into a union of at most `k`
-open convex sets (`Domain.isZero_openTop`, `Domain.isZero_compl_topCore`).
+degrees `k` and `k + 1` follows by pushing them along the field `D.dir` into the sets without
+homology (`Domain.AcyclicFrom.isZero_openTop`, `Domain.AcyclicFrom.isZero_compl_topCore`).
+
+`CubeDegree` finds such sets for the product of a domain with a cube.
 -/
 
 @[expose] public section
@@ -425,53 +429,38 @@ theorem isConnected_le {a : ℝ} (ha : 0 < a) (hac : a ≤ D.c) (hD : _root_.IsC
   rw [← h]
   exact hD.image _ (Continuous.continuousOn (by fun_prop))
 
-/-- `{H ≤ a}` lies in a union of `num` open convex sets inside `{H < a'}`, for `a < a'`. -/
-theorem exists_open_boxes {a a' : ℝ} (ha : |a| ≤ D.c) (haa : a < a') :
-    ∃ U : Fin D.num → Set (ι → ℝ), (∀ j, IsOpen (U j)) ∧ (∀ j, Convex ℝ (U j)) ∧
-      (∀ x, D.H x ≤ a → x ∈ ⋃ j, U j) ∧ ∀ x ∈ ⋃ j, U j, D.H x < a' := by
-  obtain ⟨l, u, hlu⟩ := D.boxes a ha
-  have hopen : IsOpen {x | D.H x < a'} := isOpen_lt D.H.continuous continuous_const
-  have h₁ : ∀ j, ∃ δ, 0 < δ ∧ Metric.thickening δ (Set.Icc (l j) (u j)) ⊆ {x | D.H x < a'} := by
-    intro j
-    refine isCompact_Icc.exists_thickening_subset_open hopen fun x hx ↦ ?_
-    have h₂ : x ∈ {x | D.H x ≤ a} := by
-      rw [hlu]
-      exact Set.mem_iUnion.2 ⟨j, hx⟩
-    exact lt_of_le_of_lt h₂ haa
-  choose δ hδ hsub using h₁
-  refine ⟨fun j ↦ Metric.thickening (δ j) (Set.Icc (l j) (u j)), fun j ↦ Metric.isOpen_thickening,
-    fun j ↦ (convex_Icc _ _).thickening _, fun x hx ↦ ?_, fun x hx ↦ ?_⟩
-  · have h₂ : x ∈ {x | D.H x ≤ a} := hx
-    rw [hlu] at h₂
-    obtain ⟨j, hj⟩ := Set.mem_iUnion.1 h₂
-    exact Set.mem_iUnion.2 ⟨j, Metric.self_subset_thickening (hδ j) _ hj⟩
-  · obtain ⟨j, hj⟩ := Set.mem_iUnion.1 hx
-    exact hsub j hj
+/-- Close to `D`, from inside and from outside, there are sets without homology in the positive
+degrees from `d` on: one between `{H ≤ -c}` and `{H < 0}`, and one between `{H ≤ 0}` and
+`{H < c}`. -/
+structure AcyclicFrom (D : Domain ι) (d : ℕ) : Prop where
+  inner : ∃ O : Set (ι → ℝ), (∀ x, D.H x ≤ -D.c → x ∈ O) ∧ (∀ x ∈ O, D.H x < 0) ∧
+    ∀ i, d ≤ i → 1 ≤ i → IsZero (Homology i O)
+  outer : ∃ O : Set (ι → ℝ), (∀ x, D.H x ≤ 0 → x ∈ O) ∧ (∀ x ∈ O, D.H x < D.c) ∧
+    ∀ i, d ≤ i → 1 ≤ i → IsZero (Homology i O)
 
-/-- The open top has no homology from degree `num` on. -/
-theorem isZero_openTop {i : ℕ} (hi : D.num ≤ i) (hi₁ : 1 ≤ i) :
-    IsZero (Homology i D.openTop) := by
+/-- The open top has no homology from degree `d` on. -/
+theorem AcyclicFrom.isZero_openTop {D : Domain ι} {d : ℕ} (hH : D.AcyclicFrom d) {i : ℕ}
+    (hi : d ≤ i) (hi₁ : 1 ≤ i) : IsZero (Homology i D.openTop) := by
   have hc := D.c_pos
-  obtain ⟨U, hUo, hUc, hU₁, hU₂⟩ := D.exists_open_boxes (a := -D.c) (a' := 0)
-    (by rw [abs_neg, abs_of_pos hc]) (by linarith)
+  obtain ⟨O, hO₁, hO₂, hO⟩ := hH.inner
   have key : ∀ (s : unitInterval) (p : D.openTop),
       D.H (p.1.1.1 + (-((s : ℝ) * max (D.H p.1.1.1 + D.c) 0)) • D.dir p.1.1.1) < 0 := fun s p ↦ by
     have hp : D.H p.1.1.1 < 0 := p.2.1
     rw [D.H_push hc le_rfl s.2.1 s.2.2 hp.le]
     linarith [mul_nonneg s.2.1 (le_max_right (D.H p.1.1.1 + D.c) 0)]
   have key₁ : ∀ p : D.openTop,
-      p.1.1.1 + (-((1 : ℝ) * max (D.H p.1.1.1 + D.c) 0)) • D.dir p.1.1.1 ∈ ⋃ j, U j := fun p ↦ by
+      p.1.1.1 + (-((1 : ℝ) * max (D.H p.1.1.1 + D.c) 0)) • D.dir p.1.1.1 ∈ O := fun p ↦ by
     have hp : D.H p.1.1.1 < 0 := p.2.1
-    refine hU₁ _ ?_
+    refine hO₁ _ ?_
     rw [D.H_push hc le_rfl zero_le_one le_rfl hp.le]
     linarith [le_max_left (D.H p.1.1.1 + D.c) 0]
-  let r : C(D.openTop, (⋃ j, U j : Set (ι → ℝ))) :=
+  let r : C(D.openTop, O) :=
     ⟨fun p ↦ ⟨_, key₁ p⟩, Continuous.subtype_mk (by fun_prop) key₁⟩
-  let s : C((⋃ j, U j : Set (ι → ℝ)), D.openTop) :=
-    ⟨fun x ↦ ⟨⟨(x.1, 1), D.top_mem (hU₂ x.1 x.2).le⟩, hU₂ x.1 x.2, rfl⟩,
+  let s : C(O, D.openTop) :=
+    ⟨fun x ↦ ⟨⟨(x.1, 1), D.top_mem (hO₂ x.1 x.2).le⟩, hO₂ x.1 x.2, rfl⟩,
       Continuous.subtype_mk (Continuous.subtype_mk (by fun_prop) _) _⟩
   refine isZero_of_factor r s (ContinuousMap.Homotopic.symm ⟨?_⟩)
-    (isZero_homology_iUnion_open hUo hUc (by rwa [Fintype.card_fin]) hi₁)
+    (hO i hi hi₁)
   exact
     { toFun := fun q ↦ ⟨⟨(_, 1), D.top_mem (key q.1 q.2).le⟩, key q.1 q.2, rfl⟩
       continuous_toFun := Continuous.subtype_mk (Continuous.subtype_mk (by fun_prop) _) _
@@ -503,13 +492,12 @@ theorem outward {a s : ℝ} (hac : a ≤ D.c) (hs : 0 ≤ s) (hs₁ : s ≤ 1) {
   · refine Or.inr ⟨?_, Or.inr h₂⟩
     rw [h₂, add_neg_cancel, zero_div, zero_mul, mul_zero, neg_zero, zero_smul, add_zero]
 
-/-- The double without `topCore a` has no homology from degree `num` on: it shrinks to the
-bottom. -/
-theorem isZero_compl_topCore {a : ℝ} (ha : 0 < a) (hac : a ≤ D.c) {i : ℕ} (hi : D.num ≤ i)
-    (hi₁ : 1 ≤ i) : IsZero (Homology i ↥(D.topCore a)ᶜ) := by
+/-- The double without `topCore a` has no homology from degree `d` on: it shrinks to the bottom. -/
+theorem AcyclicFrom.isZero_compl_topCore {D : Domain ι} {d : ℕ} (hH : D.AcyclicFrom d) {a : ℝ}
+    (ha : 0 < a) (hac : a ≤ D.c) {i : ℕ} (hi : d ≤ i) (hi₁ : 1 ≤ i) :
+    IsZero (Homology i ↥(D.topCore a)ᶜ) := by
   have hc := D.c_pos
-  obtain ⟨U, hUo, hUc, hU₁, hU₂⟩ := D.exists_open_boxes (a := 0) (a' := D.c)
-    (by rw [abs_zero]; exact hc.le) hc
+  obtain ⟨O, hO₁, hO₂, hO⟩ := hH.outer
   -- the outward push
   let ρ : ℝ → D.double → ι → ℝ := fun s p ↦
     p.1.1 + (-(s * ((1 + p.1.2) / 2 * D.H p.1.1))) • D.dir p.1.1
@@ -573,17 +561,17 @@ theorem isZero_compl_topCore {a : ℝ} (ha : 0 < a) (hac : a ≤ D.c) {i : ℕ} 
       · rw [h, neg_add_cancel, mul_zero, sub_zero] at hp₂
         linarith
   -- the way through the boxes
-  have hpr : ∀ x ∈ ⋃ j, U j, D.H (x + (-max (D.H x) 0) • D.dir x) ≤ 0 := fun x hx ↦ by
-    have hx₁ := hU₂ x hx
+  have hpr : ∀ x ∈ O, D.H (x + (-max (D.H x) 0) • D.dir x) ≤ 0 := fun x hx ↦ by
+    have hx₁ := hO₂ x hx
     rcases le_total (D.H x) 0 with h | h
     · rw [max_eq_right h, neg_zero, zero_smul, add_zero]
       exact h
     · rw [max_eq_left h, D.H_add_dir x (-D.H x) (abs_le.2 ⟨by linarith, hx₁.le⟩)
         (by rw [add_neg_cancel, abs_zero]; exact hc.le), add_neg_cancel]
-  let r : C(↥(D.topCore a)ᶜ, (⋃ j, U j : Set (ι → ℝ))) :=
-    ⟨fun p ↦ ⟨ρ 1 p, hU₁ _ (hle₁ p)⟩,
+  let r : C(↥(D.topCore a)ᶜ, O) :=
+    ⟨fun p ↦ ⟨ρ 1 p, hO₁ _ (hle₁ p)⟩,
       Continuous.subtype_mk (hρ.comp (continuous_const.prodMk continuous_subtypeVal)) _⟩
-  let s : C((⋃ j, U j : Set (ι → ℝ)), ↥(D.topCore a)ᶜ) :=
+  let s : C(O, ↥(D.topCore a)ᶜ) :=
     ⟨fun x ↦ ⟨⟨(x.1 + (-max (D.H x.1) 0) • D.dir x.1, -1), D.bottom_mem (hpr x.1 x.2)⟩,
         fun hx ↦ by
           have h : (-1 : ℝ) = 1 := hx.2
@@ -614,18 +602,25 @@ theorem isZero_compl_topCore {a : ℝ} (ha : 0 < a) (hac : a ≤ D.c) {i : ℕ} 
         show p.1.1.2 - 1 * (p.1.1.2 + 1) = -1
         ring))) }⟩
   exact isZero_of_factor r s (H₁.trans H₂).symm
-    (isZero_homology_iUnion_open hUo hUc (by rwa [Fintype.card_fin]) hi₁)
+    (hO i hi hi₁)
 
 /-! ### The main results -/
 
-section Main
+section General
 
-variable {D} {k : ℕ} (hι : Fintype.card ι = k + 1) (hk : 1 ≤ k) (hnum : D.num ≤ k)
-  (hD : _root_.IsConnected D.carrier)
+variable {D} {k d : ℕ} (hH : D.AcyclicFrom d) (hι : Fintype.card ι = k + 1) (hk : 1 ≤ k)
+  (hd : d ≤ k) (hD : _root_.IsConnected D.carrier)
 
-include hι hk hnum hD in
+include hD in
+theorem openTop_nonempty : D.openTop.Nonempty := by
+  have hc := D.c_pos
+  obtain ⟨x, hx⟩ := (D.isConnected_le hc le_rfl hD).nonempty
+  have hx' : D.H x ≤ -D.c := hx
+  exact ⟨⟨(x, 1), D.top_mem (by linarith)⟩, show D.H x < 0 by linarith, rfl⟩
+
+include hH hι hk hd hD in
 /-- The boundary map at every point of the open top is an isomorphism. -/
-theorem isIso_mvδ_double {y : D.double} (hy : y ∈ D.openTop) :
+theorem AcyclicFrom.isIso_mvδ_double {y : D.double} (hy : y ∈ D.openTop) :
     IsIso (mvδ k (isOpen_compl_singleton (x := y)) D.isOpen_openTop) := by
   have hE : Module.finrank ℝ (ι → ℝ) = k + 1 := (Module.finrank_fintype_fun_eq_card ℝ).trans hι
   have hy₁ : D.H y.1.1 < 0 := hy.1
@@ -644,45 +639,38 @@ theorem isIso_mvδ_double {y : D.double} (hy : y ∈ D.openTop) :
     exact D.isConnected_le ha hac hD
   exact isIso_mvδ_point D.isOpen_openTop (D.isClosed_topCore a) D.isOpenEmbedding_proj
     (D.topCore_subset ha) hB (isClosed_iUnion_of_finite fun j ↦ isClosed_Icc) hk
-    (D.isZero_openTop hnum hk) (D.isZero_openTop (by omega) (by omega))
-    (D.isZero_compl_topCore ha hac hnum hk) (D.isZero_compl_topCore ha hac (by omega) (by omega))
+    (hH.isZero_openTop hd hk) (hH.isZero_openTop (by omega) (by omega))
+    (hH.isZero_compl_topCore ha hac hd hk) (hH.isZero_compl_topCore ha hac (by omega) (by omega))
     hya (compl_subset_compl_singleton hmem)
     (isIso_setIncl_compl_iUnion hk hE (fun j ↦ isCompact_Icc) (fun j ↦ convex_Icc _ _)
       hconn.isPreconnected hmem)
 
-include hD in
-theorem openTop_nonempty : D.openTop.Nonempty := by
-  have hc := D.c_pos
-  obtain ⟨x, hx⟩ := (D.isConnected_le hc le_rfl hD).nonempty
-  have hx' : D.H x ≤ -D.c := hx
-  exact ⟨⟨(x, 1), D.top_mem (by linarith)⟩, show D.H x < 0 by linarith, rfl⟩
-
-include hι hk hnum hD in
+include hH hι hk hd hD in
 /-- **The double is orientable**: `H_(k+1)(M; ℤ) ≅ ℤ`. -/
-theorem homology_double : Nonempty (Homology (k + 1) D.double ≅ ModuleCat.of ℤ ℤ) := by
+theorem AcyclicFrom.homology_double : Nonempty (Homology (k + 1) D.double ≅ ModuleCat.of ℤ ℤ) := by
   have hE : Module.finrank ℝ (ι → ℝ) = k + 1 := (Module.finrank_fintype_fun_eq_card ℝ).trans hι
   obtain ⟨y, hy⟩ := openTop_nonempty hD
   exact nonempty_iso_of_mvδ D.isOpen_openTop D.isOpenEmbedding_proj hE hk
-    (D.isZero_openTop hnum hk) hy (isIso_mvδ_double hι hk hnum hD hy)
+    (hH.isZero_openTop hd hk) hy (hH.isIso_mvδ_double hι hk hd hD hy)
 
-include hι hk hnum hD in
+include hH hι hk hd hD in
 /-- **A map that covers the open top once has degree `±1`**: it is an isomorphism on
 `H_(k+1)(M; ℤ)`. -/
-theorem isIso_of_coversTopOnce {f : C(D.double, D.double)} (hf : D.CoversTopOnce f) :
+theorem AcyclicFrom.isIso_of_coversTopOnce {f : C(D.double, D.double)} (hf : D.CoversTopOnce f) :
     IsIso (homologyMap (k + 1) f) := by
   obtain ⟨hsub, g, hfg, hgf⟩ := hf
-  exact isIso_of_onePreimage D.isOpen_openTop D.isOpenEmbedding_proj hk (D.isZero_openTop hnum hk)
-    (fun _ hy ↦ isIso_mvδ_double hι hk hnum hD hy) f hsub g hfg hgf (openTop_nonempty hD)
+  exact isIso_of_onePreimage D.isOpen_openTop D.isOpenEmbedding_proj hk (hH.isZero_openTop hd hk)
+    (fun _ hy ↦ hH.isIso_mvδ_double hι hk hd hD hy) f hsub g hfg hgf (openTop_nonempty hD)
 
-include hι hk hnum hD in
+include hH hι hk hd hD in
 /-- The square of such a map has degree one. -/
-theorem hasDegreeOne_comp_self {f : C(D.double, D.double)} (hf : D.CoversTopOnce f) :
+theorem AcyclicFrom.hasDegreeOne_comp_self {f : C(D.double, D.double)} (hf : D.CoversTopOnce f) :
     HasDegreeOne (k + 1) (f.comp f) := by
-  obtain ⟨e⟩ := homology_double hι hk hnum hD
+  obtain ⟨e⟩ := hH.homology_double hι hk hd hD
   exact (homologyMap_comp (k + 1) f f).trans
-    (comp_self_of_iso e _ (isIso_of_coversTopOnce hι hk hnum hD hf))
+    (comp_self_of_iso e _ (hH.isIso_of_coversTopOnce hι hk hd hD hf))
 
-end Main
+end General
 
 end Domain
 
