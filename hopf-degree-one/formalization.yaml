@@ -142,8 +142,8 @@ sources:
     location: "Math. Ann. 297 (1993), 171-189"
     relationship: background
     note: >-
-      Part (A) has the answer yes in dimension 3, for every degree except 0, for geometric 3-manifolds not
-      covered by the 3-sphere. Not opened; known through the review Zbl 0793.57008 and arXiv:2512.07238,
+      Part (A) has the answer yes in dimension 3, for every degree except 0, for closed orientable
+      3-manifolds not covered by the 3-sphere. Not opened; known through the review Zbl 0793.57008 and arXiv:2512.07238,
       Theorem 1.2. Not used in the proof.
 
   - title: Surfaces of infinite-type are non-Hopfian
@@ -151,7 +151,7 @@ sources:
     year: 2023
     type: paper
     id: https://doi.org/10.5802/crmath.504
-    location: "C. R. Math. 361 (2023), 1349-1356, Theorem 1 (arXiv:2210.03395)"
+    location: "C. R. Math. 361 (2023), 1349-1356, main theorem (arXiv:2210.03395)"
     relationship: background
     note: >-
       Every orientable surface whose fundamental group is not finitely generated has a proper self-map of
@@ -513,7 +513,7 @@ acknowledgements: >-
   from complexes to manifolds; an AI-written note submitted by D. M. Hamdy also has an answer, and the
   formula for the small copy. Hausmann took up the one on homomorphisms after Sylvain Cappell. G. A. Swarup
   settled dimension 3 for Hopfian groups, Shicheng Wang and Christoforos Neofytidis proved injectivity for
-  geometric manifolds of dimension 3 and 4, and Sumanta Das and Siddhartha Gadgil have the maps on surfaces
+  manifolds of dimension 3 and geometric manifolds of dimension 4, and Sumanta Das and Siddhartha Gadgil have the maps on surfaces
   that are not compact. Paul Olum is credited for maps of degree one being onto on the fundamental group.
   R. Komendarczyk, S. Kwasik and W. Rosicki passed from groups with finite classifying spaces to finite
   complexes. The question on complexes is taken from Danuta Kołodziejczyk; it probably goes

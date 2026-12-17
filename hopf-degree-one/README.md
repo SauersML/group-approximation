@@ -12,7 +12,7 @@ ring.
 
 **The answer to (A).** No. In every dimension from 10 on there is a closed smooth manifold with a self-map of degree one that forgets
 a part of the fundamental group. We found no earlier answer to (A). For surfaces that are not compact the corresponding answer was
-known: S. Das and S. Gadgil ([2023](https://doi.org/10.5802/crmath.504), Theorem 1) show that every orientable surface whose
+known: S. Das and S. Gadgil ([2023](https://doi.org/10.5802/crmath.504), main theorem) show that every orientable surface whose
 fundamental group is not finitely generated has a proper self-map of degree one that is not injective on the fundamental group.
 
 **The printed question was answered before us.** The first answer that we know is A. Henriksson's, through (B): the preprints of
@@ -80,10 +80,10 @@ formula for it in twice the dimension.
 homotopy equivalence in dimension at most 4 (G. A. Swarup 1973 in dimension 3, Hausmann 1987, both quoted by R. J. [Daverman
 1993](https://numdam.org/item/CM_1993__86_2_159_0/)), but in general not from dimension 10 on, by Henriksson's Theorem 1. In
 dimension at most 3 the group always has this property (J. Hempel, A. I. Malcev). S. Wang
-([1993](https://eudml.org/doc/165125)) proved that self-maps of every degree except 0 are injective on the fundamental group of a
-geometric 3-manifold that is not covered by the 3-sphere; by geometrization this is every closed orientable 3-manifold not covered
-by the 3-sphere. C. Neofytidis ([2025](https://arxiv.org/abs/2512.07238), Theorem 1.3) has the same for Thurston's geometric
-4-manifolds and their connected sums, with a list of exceptions. For degrees other than `1` and `-1` Hausmann has self-maps, from
+([1993](https://eudml.org/doc/165125), quoted by C. Neofytidis [2025](https://arxiv.org/abs/2512.07238), Theorem 1.2) proved that
+self-maps of every degree except 0 are injective on the fundamental group of a closed orientable 3-manifold that is not covered by
+the 3-sphere. Neofytidis (Theorem 1.3) has the same for Thurston's geometric 4-manifolds and their connected sums, with a list of
+exceptions. For degrees other than `1` and `-1` Hausmann has self-maps, from
 dimension 6 on, that are not injective on the fundamental group.
 
 **Two different manifolds.** Which homomorphisms come from maps of degree one between two closed manifolds was studied by Hausmann
