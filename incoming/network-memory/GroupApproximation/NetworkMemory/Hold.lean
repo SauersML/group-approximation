@@ -62,7 +62,8 @@ theorem holdsBit_of_not_cuttable (G : SimpleGraph V) {D K : ℕ} {η δ : ℝ} (
             refine sum_le_sum fun w _ => ?_
             change (if G.Adj v w ∧ v ∈ U ∧ w ∈ U then (1 : ℝ) else 0) ≤ _
             by_cases h : G.Adj v w ∧ v ∈ U ∧ w ∈ U
-            · rw [if_pos h, if_pos (Set.mem_toFinset.mpr h.1)]
+            · have hw : w ∈ (G.neighborSet v).toFinset := Set.mem_toFinset.mpr h.1
+              rw [if_pos h, if_pos hw]
             · rw [if_neg h]
               split_ifs <;> norm_num
         _ = #(G.neighborSet v).toFinset := by rw [sum_boole, filter_mem_eq_inter, univ_inter]
