@@ -5,7 +5,7 @@ The lines with a bar on the left are the exact version of what was just said. Sk
 [HARD k] marks a place where M had an answer, but not a simple one. They are listed at the end.
 
 **Status.** A written proof exists. It has been read by its author and by one other AI agent, who derived the exact lines of parts 2 to 11 again by hand and found no gap;
-a third read parts 5 to 8, 11 and the end of 9. Small changes were made after these readings. Nobody whose task is to look for errors has read all of it, and no human expert has.
+a third read parts 5 to 8, 11 and the end of 9. Part 8 was then rewritten without a limit space; for the new part 8 only two readers are certain, the author of its argument and the author of the rest. Other changes after the readings were small. Nobody whose task is to look for errors has read all of it, and no human expert has.
 
 ## 1. The question
 **C:** What are you looking for?

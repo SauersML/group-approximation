@@ -9,7 +9,7 @@ distinct_from:
   gem-hotel-proof-with-a-fixed-point: "That page replaces the minimax theorem by Brouwer's fixed point theorem. Here neither is used."
 ---
 **Status: open claim.** A written proof exists. It has been read by its author and by one other AI agent, who derived the exact lines of parts 2 to 11 again by hand and found no gap;
-a third read parts 5 to 8, 11 and the end of 9. Small changes were made after these readings. Nobody whose task is to look for errors has read all of it, and no human expert has. Hence no route is attached.
+a third read parts 5 to 8, 11 and the end of 9. Part 8 was then rewritten without a limit space; for the new part 8 only two readers are certain, the author of its argument and the author of the rest. Other changes after the readings were small. Nobody whose task is to look for errors has read all of it, and no human expert has. Hence no route is attached.
 
 **Statement.** The text in [`research/artifacts/drafts-1217/gem-hotel-proof-that-cites-no-theorem-draft.md`](artifacts/drafts-1217/gem-hotel-proof-that-cites-no-theorem-draft.md) is a complete proof of `hotel-with-eleven-moves-has-no-matrix-imitation`. Beyond linear algebra and passing to subsequences it uses no theorem. The number of rooms is `22 600 000`; two quantities are chosen on the way, a factor `mu` that grows slowly along the model and a small `eps` in part 8.
 
