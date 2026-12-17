@@ -21,7 +21,8 @@ None of the 2026 papers is refereed, as far as we saw. Several say that the proo
 
 More nonsofic groups: finitely presented and torsion-free, Fournier-Facio, [2608.02025](https://arxiv.org/abs/2608.02025); wreath products and doubles, Kun-Thom,
 [2608.06222](https://arxiv.org/abs/2608.06222); Tarski monsters, Ersoy, [2610.42140](https://arxiv.org/abs/2610.42140) (uses Sandhu-Thom); a quotient of a
-matrix group over a division ring, Elek, 16 December 2026, [2612.26236](https://arxiv.org/abs/2612.26236) (uses Kun-Thom).
+matrix group over a division ring, Elek, 16 December 2026, [2612.26236](https://arxiv.org/abs/2612.26236) (uses Kun-Thom); Deligne's central extension of
+Sp(2g, Z), g >= 5, Thom, 15 December 2026, [2612.24298](https://arxiv.org/abs/2612.24298), Corollary C.
 
 **How they hang together.** Sofic => linear sofic => weakly sofic (Arzhantseva-Paunescu, [1212.6780](https://arxiv.org/abs/1212.6780), Theorem 1.3; over every field:
 Alekseev-Bradford, 2601.18742, Remark 3.26), and sofic => hyperlinear. So a group that is not weakly sofic is neither sofic nor linear sofic over any field. We found no theorem that it is then not hyperlinear or not MF. That
@@ -35,11 +36,18 @@ costs nothing: all these properties pass to subgroups, so the direct product of 
   Rev. Mat. Iberoam. 39 (2023), 1097-1104, [doi](https://doi.org/10.4171/RMI/1368), Theorem 1.1). **Sofic quotient: Glebsky asks it as a question** in his concluding remarks, "is it possible
   to combine somehow the techniques [...] to prove that sofic-by-weakly-sofic extensions are weakly sofic?" (he names the quotient before the kernel). We found no published answer. Our pages
   `gem-weakly-sofic-by-sofic-is-weakly-sofic` and `gem-weakly-sofic-groups-closed-under-extensions` claim it, and more, with proofs that no human has read.
+  Known cases with sofic quotient: restricted wreath products (Hayes-Sale, [1608.02610](https://arxiv.org/abs/1608.02610), Theorem 3(iv)) and semidirect products with a sofic action (Alekseev-Bradford,
+  [2601.18742](https://arxiv.org/abs/2601.18742), Corollary 5.2).
 - **Weakly sofic, not sofic:** the Kun-Thom wreath product, by Glebsky's theorem (Fournier-Facio, Remark 1.4). So what kills soficity need not kill weak soficity.
 - **Equations** (Glebsky 2023, Lemma 1.2). K is weakly sofic iff every system of equations solvable in all finite groups is solvable over K, iff K lies in a quotient of a
   direct product of finite groups.
 - **Simple groups** (Nikolov-Schneider-Thom, [1703.06092](https://arxiv.org/abs/1703.06092), Theorem 4). "Any non-trivial finitely generated Fin-approximable group has a non-trivial
   PSL-approximable quotient"; Fin-approximable means weakly sofic. Theorem 1: with finite SOLVABLE groups only, no nontrivial finitely generated perfect group can be imitated.
+- **One finite list of relators.** Gismatullin, [Oberwolfach Report 47/2014](https://ems.press/content/serial-article-files/46537), p. 2660, Theorem 4: a finitely generated non-abelian simple group F_m/H is not
+  weakly sofic iff there are h_1, ..., h_n in H such that [F_m, F_m] is the profinite closure of the product of the sets [F_m, h_r].
+- **Compact instead of finite groups:** *weakly hyperlinear* groups, introduced by Gismatullin; in print in Arzhantseva-Cherix, [2008.12954](https://arxiv.org/abs/2008.12954), Definition 22. His preprint "On weak sofic
+  and weak hyperlinear groups" was not to be found. Open in print: is every hyperlinear group weakly sofic (Glebsky, [1506.06940](https://arxiv.org/abs/1506.06940), Open Question 23); is every group a "sub-quotient of a
+  compact group" (Thom, [1712.01052](https://arxiv.org/abs/1712.01052), Question 1.9). Our page `gem-every-compact-imitation-is-one-of-two` is about this class.
 - **Free products** of weakly sofic groups: Conjecture 6.16 of Alekseev-Bradford, [2601.18742](https://arxiv.org/abs/2601.18742) (January 2026), which "appears to be open". Our page
   `every-weakly-sofic-group-is-in-class-s` claims it; cite the conjecture there.
 - **False friends.** [2410.20249](https://arxiv.org/abs/2410.20249): F_2 is not weakly sofic *with its word norm*. 1703.06092, Theorem 6: connected Lie groups *as topological groups*.
@@ -70,5 +78,5 @@ method for OpenAI's hyperbolic group ([note, November 2026](https://github.com/A
 
 ## What was not checked
 The statements come from the sources themselves, mostly read by AI helpers that restated the longer ones; we did not check the proofs and ran no Lean. Not opened: 1901.03963. Not readable for us: Liu's manuscript and the MathOverflow questions 513866 and 513885. Read only in part: OpenAI's
-chapter (pp. 78-82), Mghirbi-Douglas, the text of 14 December (pp. 1-2), Holt-Rees (through later papers that cite it). arXiv's own listing has not been searched yet, so a paper of the last days could be missing. On credit for the August proof, see Thom's
+chapter (pp. 78-82), Mghirbi-Douglas, the text of 14 December (pp. 1-2), Holt-Rees. arXiv's own search was used on 17 December; not searchable for us: MathSciNet, Google Scholar, Zenodo's own search. On credit for the August proof, see Thom's
 [post of 11 September 2026](https://terrytao.wordpress.com/2026/09/11/on-the-existence-of-non-sofic-groups/): it says that his joint work with Kun "played a decisive role" in Proposition 2.3.
