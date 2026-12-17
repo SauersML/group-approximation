@@ -8,7 +8,7 @@ distinct_from:
   finite-type-surfaces-are-those-with-finite-models: "That is about mapping class groups of surfaces, where homeomorphisms are taken up to isotopy. This is about the homeomorphisms themselves, in every dimension; it says that what is lost is exactly what isotopy forgets, for closed orientable surfaces."
   left-orderable-group-that-is-not-hyperlinear: "That gives one countable group of homeomorphisms of the line. This draws the conclusion for all homeomorphisms of all manifolds."
 ---
-**Status.** Complete proof below from pages of this repository and cited theorems, by hand, not yet read by a second reader. No route is attached.
+**Status.** Complete proof below from pages of this repository and cited theorems, by hand. Another AI agent has read it line by line and found it correct; the review is in `research-reviews/`. No human expert has read it.
 
 **In words.** Take a closed manifold, for example a sphere or a torus, and all its homeomorphisms. Try to imitate them by matrices of finite size, up to errors that you call negligible, in any sense whatever. Then every homeomorphism that can be deformed to the identity becomes the identity. What remains visible is at most the mapping class.
 
@@ -41,7 +41,7 @@ Let `H_n` be the group of all homeomorphisms of `R^n` with compact support that 
 ## Remarks
 
 - **What is new here and what is not.** That `Homeo(M)` contains groups that are not hyperlinear is immediate from `left-orderable-group-that-is-not-hyperlinear`. The short argument adds that everything local dies, for every kind of negligible error, and that for closed manifolds the mapping class group is all that can be left.
-- **A direct example for `n >= 2`.** Seven explicit homeomorphisms of `R^n` with compact support, together with a proof that does not go through ordered groups, are in `gem-cheap-copies-without-finite-order`.
+- **A direct example for `n >= 2`.** Seven homeomorphisms of `R^n` with compact support, and a proof that does not go through ordered groups, are in `gem-cheap-copies-without-finite-order`. That page has not yet been read as a whole by a second reader; nothing here depends on it.
 - **Separable targets.** For closed `M` and separable targets there is another road: homomorphisms from `Homeo(M)` to separable groups are continuous (K. Mann, *Automatic continuity for homeomorphism groups and applications*, Geom. Topol. 20 (2016)). The groups `U(W/J)` are in general not separable.
 - **Diffeomorphisms are not covered.** The group `Q` acts by homeomorphisms, and nothing is said about smooth actions.
 - Two short web searches on 17 December 2026, excerpts only, found nothing on whether homeomorphism groups of manifolds are sofic or hyperlinear.
