@@ -6,7 +6,9 @@ title: "Languages of the alternating group A_4, and of every abelian-by-elementa
 distinct_from:
   generalized-star-height-is-at-most-one: "That is the question for all regular languages. This is the case of a class of finite solvable groups."
 ---
-**PROVED** by `abelian-by-elementary-abelian-star-height-one-proof`. We found no earlier proof (searched on
+**Status.** Proof written and read by AI agents; the independent reading of the final text is still under way.
+
+Proof: `abelian-by-elementary-abelian-star-height-one-proof`. We found no earlier proof (searched on
 17 December 2026: web search, arXiv, DataCite, GitHub, OpenAI's list, hexagonmath; Zenodo's own search was not available).
 Whether the theorem is new is not settled. A second search on the same day, by another agent, found no earlier proof for odd `p`, for `A_4`, or for
 all metabelian or all solvable groups. Not seen by us: J. M. Robson, *More languages of generalised star height 1*, Theoret. Comput. Sci. 106 (1992),
