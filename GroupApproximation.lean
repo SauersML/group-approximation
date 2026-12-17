@@ -5365,12 +5365,16 @@ import GroupApproximation.Aspherical.Davis
 import GroupApproximation.Aspherical.DoubleCone
 import GroupApproximation.Aspherical.Exchange
 import GroupApproximation.Aspherical.Extension
+import GroupApproximation.Aspherical.FreeAction
 import GroupApproximation.Aspherical.Glue
+import GroupApproximation.Aspherical.HNNTree
 import GroupApproximation.Aspherical.HigherHomotopy
 import GroupApproximation.Aspherical.HomotopyAddition
 import GroupApproximation.Aspherical.Inclusions
 import GroupApproximation.Aspherical.Lifts
 import GroupApproximation.Aspherical.LoopHomology
+import GroupApproximation.Aspherical.Match
+import GroupApproximation.Aspherical.MatchHNN
 import GroupApproximation.Aspherical.NbhdExtensor
 import GroupApproximation.Aspherical.NullToPaths
 import GroupApproximation.Aspherical.PermHomology
@@ -5378,6 +5382,9 @@ import GroupApproximation.Aspherical.Pieces
 import GroupApproximation.Aspherical.Reflection
 import GroupApproximation.Aspherical.ReflectionManifold
 import GroupApproximation.Aspherical.RelHomotopy
+import GroupApproximation.Aspherical.RowDef
+import GroupApproximation.Aspherical.RowGroup
+import GroupApproximation.Aspherical.RowStep
 import GroupApproximation.Aspherical.SelfMap
 import GroupApproximation.Aspherical.Shear
 import GroupApproximation.Aspherical.SimplexDeform
