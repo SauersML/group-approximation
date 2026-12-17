@@ -1,6 +1,7 @@
 import GroupApproximation.Sigma1.Defs
 import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.Data.Set.Finite.Lattice
+import Mathlib.GroupTheory.Abelianization.Defs
 import Mathlib.GroupTheory.Finiteness
 import Mathlib.Tactic.Linarith
 
@@ -18,10 +19,11 @@ import Mathlib.Tactic.Linarith
   character lies in `Σ¹`. Let `q : G →* A` be a homomorphism to a commutative group whose kernel is
   finitely generated. Then every character of `G` that is trivial on the kernel of `q` lies in
   `Σ¹(G)`.
+* `inSigma1_of_surjective`: `Σ¹` passes to quotients.
 * `characterClass_mem_Sigma1_of_ker_fg`: in particular, if the kernel of a nonzero character `χ` is
   finitely generated, then `[χ]` and `[-χ]` lie in `Σ¹(G)`.
 
-## The proof of the last two
+## The proof of the statements on kernels
 
 Take generators `X` of `G` and `S` of the kernel of `q`. A product of letters of `X` and their
 inverses, all with `0 ≤ χ`, gives a path that never goes down. Every `g` has such products `P` and
@@ -361,6 +363,31 @@ theorem inSigma1_iff_exists_level (hχ : χ ≠ 1) (hY : Y.Finite) (hgen : Subgr
     obtain ⟨p, hp⟩ := hd 1 g (value_one χ).ge hg
     exact joined_of_walk p hp
 
+/-! ### Quotients -/
+
+/-- If the pullback of `χ` along a surjective homomorphism lies in `Σ¹`, then so does `χ`. -/
+theorem inSigma1_of_surjective {G H : Type*} [Group G] [Group H] (p : G →* H)
+    (hp : Function.Surjective p) (χ : H →* Multiplicative ℝ) (h : InSigma1 (χ.comp p)) :
+    InSigma1 χ := by
+  obtain ⟨X, hfin, hgen, hcon⟩ := h
+  refine ⟨p '' X, hfin.image p, ?_, ?_⟩
+  · rw [← MonoidHom.map_closure, hgen]
+    exact Subgroup.map_top_of_surjective p hp
+  · rw [connected_iff] at hcon ⊢
+    have key : ∀ g, Joined X (χ.comp p) 0 1 g → Joined (p '' X) χ 0 1 (p g) := by
+      intro g hj
+      induction hj with
+      | refl => exact joined_of_eq (map_one p).symm
+      | tail _ hs ih =>
+        obtain ⟨h1, h2, x, hx, h3⟩ := hs
+        refine ih.tail ⟨h1, h2, p x, Set.mem_image_of_mem p hx, ?_⟩
+        rcases h3 with h3 | h3
+        · exact Or.inl (by rw [← h3, map_mul])
+        · exact Or.inr (by rw [h3, map_mul])
+    intro k hk
+    obtain ⟨g, rfl⟩ := hp k
+    exact key g (hcon g hk)
+
 /-! ### Kernels that are finitely generated -/
 
 /-- Multiplication by `P` is a path that never goes below its start. -/
@@ -468,5 +495,20 @@ theorem characterClass_mem_Sigma1_of_ker_fg (hG : Group.FG G) (χ : G →* Multi
   refine ⟨inSigma1_of_ker_fg hG χ hker χ le_rfl, inSigma1_of_ker_fg hG χ hker χ⁻¹ fun g hg => ?_⟩
   rw [← value_eq_zero_iff] at hg ⊢
   rw [value_inv_character, hg, neg_zero]
+
+/-- If any two elements of a finitely generated group commute, then all its characters lie
+in `Σ¹`. -/
+theorem inSigma1_of_commute {G : Type*} [Group G] (hG : Group.FG G)
+    (hcomm : ∀ g h : G, g * h = h * g) (χ : G →* Multiplicative ℝ) : InSigma1 χ := by
+  have hbot : (Abelianization.of : G →* Abelianization G).ker = ⊥ := by
+    rw [Abelianization.ker_of, eq_bot_iff, commutator_def, Subgroup.commutator_le]
+    intro g _ h _
+    rw [Subgroup.mem_bot, commutatorElement_eq_one_iff_mul_comm]
+    exact hcomm g h
+  refine inSigma1_of_ker_fg hG Abelianization.of ?_ χ ?_
+  · rw [hbot]
+    exact Subgroup.FG.bot
+  · rw [hbot]
+    exact bot_le
 
 end Sigma1Artin

@@ -1,6 +1,7 @@
 import GroupApproximation.Sigma1.Basic
 import Mathlib.Data.Int.Cast.Lemmas
 import Mathlib.GroupTheory.FreeGroup.Basic
+import Mathlib.Logic.Function.Basic
 
 /-!
 # Tests of the definition of `Σ¹`
@@ -115,13 +116,12 @@ noncomputable def jump (i : α) (g : FreeGroup α) : ℤ :=
   if i = a ∧ g = c then 1 else 0
 
 theorem jump_self : jump a c a c = 1 := by
-  unfold jump
-  exact if_pos ⟨rfl, rfl⟩
+  simp [jump]
 
 variable {a c} in
 theorem jump_eq_zero {i : α} {g : FreeGroup α} (h : ¬ (i = a ∧ g = c)) : jump a c i g = 0 := by
-  unfold jump
-  exact if_neg h
+  rw [jump, ite_eq_right_iff]
+  exact fun h' => absurd h' h
 
 /-- Follow the edge with the letter `i`, and add up the jumps in the second coordinate. -/
 noncomputable def shift (i : α) : Equiv.Perm (FreeGroup α × ℤ) where
@@ -239,12 +239,9 @@ theorem not_inSigma1_freeGroup [Finite α] [Nontrivial α] (χ : FreeGroup α �
   obtain ⟨β, hβa, hβb⟩ : ∃ β : FreeGroup α →* Multiplicative ℤ,
       β (FreeGroup.of a) = 1 ∧ β (FreeGroup.of b) ≠ 1 := by
     classical
-    let f : α → Multiplicative ℤ := fun i => if i = b then Multiplicative.ofAdd 1 else 1
-    have hfa : f a = 1 := if_neg hb.symm
-    have hfb : f b = Multiplicative.ofAdd 1 := if_pos rfl
-    refine ⟨FreeGroup.lift f, ?_, ?_⟩
-    · rw [FreeGroup.lift_apply_of, hfa]
-    · rw [FreeGroup.lift_apply_of, hfb]
+    refine ⟨FreeGroup.lift (Function.update 1 b (Multiplicative.ofAdd 1)), ?_, ?_⟩
+    · rw [FreeGroup.lift_apply_of, Function.update_of_ne hb.symm, Pi.one_apply]
+    · rw [FreeGroup.lift_apply_of, Function.update_self]
       intro h
       have h1 := congrArg Multiplicative.toAdd h
       have h2 : (1 : ℤ) = 0 := h1

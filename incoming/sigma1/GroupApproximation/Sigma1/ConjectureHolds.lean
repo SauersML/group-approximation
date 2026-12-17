@@ -1,6 +1,5 @@
 import GroupApproximation.Sigma1.Artin
 import GroupApproximation.Sigma1.Tests
-import Mathlib.GroupTheory.Abelianization.Defs
 import Mathlib.GroupTheory.Subgroup.Centralizer
 
 /-!
@@ -13,50 +12,10 @@ These are tests of the statement of the conjecture: it is not false for a trivia
 * `sigma1_eq_of_edgeless`: a graph with at least two vertices and no edges. The Artin group is free,
   and both sides are empty.
 
-The second one uses that `Σ¹` passes to quotients (`inSigma1_of_surjective`).
+The second one uses that `Σ¹` passes to quotients, `inSigma1_of_surjective`.
 -/
 
 namespace Sigma1Artin
-
-/-! ### Two general facts -/
-
-/-- If the pullback of `χ` along a surjective homomorphism lies in `Σ¹`, then so does `χ`. -/
-theorem inSigma1_of_surjective {G H : Type*} [Group G] [Group H] (p : G →* H)
-    (hp : Function.Surjective p) (χ : H →* Multiplicative ℝ) (h : InSigma1 (χ.comp p)) :
-    InSigma1 χ := by
-  obtain ⟨X, hfin, hgen, hcon⟩ := h
-  refine ⟨p '' X, hfin.image p, ?_, ?_⟩
-  · rw [← MonoidHom.map_closure, hgen]
-    exact Subgroup.map_top_of_surjective p hp
-  · rw [connected_iff] at hcon ⊢
-    have key : ∀ g, Joined X (χ.comp p) 0 1 g → Joined (p '' X) χ 0 1 (p g) := by
-      intro g hj
-      induction hj with
-      | refl => exact joined_of_eq (map_one p).symm
-      | tail _ hs ih =>
-        obtain ⟨h1, h2, x, hx, h3⟩ := hs
-        refine ih.tail ⟨h1, h2, p x, Set.mem_image_of_mem p hx, ?_⟩
-        rcases h3 with h3 | h3
-        · exact Or.inl (by rw [← h3, map_mul])
-        · exact Or.inr (by rw [h3, map_mul])
-    intro k hk
-    obtain ⟨g, rfl⟩ := hp k
-    exact key g (hcon g hk)
-
-/-- If any two elements of a finitely generated group commute, then all its characters lie
-in `Σ¹`. -/
-theorem inSigma1_of_commute {G : Type*} [Group G] (hG : Group.FG G)
-    (hcomm : ∀ g h : G, g * h = h * g) (χ : G →* Multiplicative ℝ) : InSigma1 χ := by
-  have hbot : (Abelianization.of : G →* Abelianization G).ker = ⊥ := by
-    rw [Abelianization.ker_of, eq_bot_iff, commutator_def, Subgroup.commutator_le]
-    intro g _ h _
-    rw [Subgroup.mem_bot, commutatorElement_eq_one_iff_mul_comm]
-    exact hcomm g h
-  refine inSigma1_of_ker_fg hG Abelianization.of ?_ χ ?_
-  · rw [hbot]
-    exact Subgroup.FG.bot
-  · rw [hbot]
-    exact bot_le
 
 namespace LabelledGraph
 

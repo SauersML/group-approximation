@@ -8,8 +8,9 @@ import Mathlib.GroupTheory.PresentedGroup
 /-!
 # The invariant `Σ¹` of a group and the `Σ¹`-conjecture for Artin groups
 
-This file has only definitions. It ends with the `Σ¹`-conjecture as a proposition,
-`Sigma1Artin.Sigma1Conjecture`. The proof that it is false is in
+This file has the definitions, the `Σ¹`-conjecture as a proposition, `Sigma1Artin.Sigma1Conjecture`,
+and the labelled graphs of the counterexamples, `Sigma1Artin.exampleGraph`. The proof that the
+conjecture is false is in
 `GroupApproximation.Sigma1.ConjectureFails`.
 
 ## Sources
@@ -168,5 +169,45 @@ finite graph `Γ` with labels, `Σ¹(A_Γ)` is the set of all classes `[χ]` for
 subgraph of `χ` is connected and dominating. -/
 def Sigma1Conjecture : Prop :=
   ∀ (V : Type) [Finite V] (Γ : LabelledGraph V), Sigma1 Γ.ArtinGroup = Γ.conjecturedSigma1
+
+/-! ### The example
+
+For `q = 3` this is the graph of example 1 in Section 7 of Kochloukova's paper. -/
+
+/-- The four vertices of the example. -/
+inductive Vertex
+  | v
+  | s
+  | u
+  | w
+
+/-- The labels of the example: `2` for `{v, s}` and `{u, w}`, `2 * q` for `{s, u}`, and `4` for
+`{u, v}`, `{v, w}` and `{w, s}`. (The values for two equal vertices are never used.) -/
+def exampleLabel (q : ℕ) : Vertex → Vertex → ℕ
+  | .v, .s => 2
+  | .s, .v => 2
+  | .u, .w => 2
+  | .w, .u => 2
+  | .s, .u => 2 * q
+  | .u, .s => 2 * q
+  | _, _ => 4
+
+theorem exampleLabel_comm (q : ℕ) (x y : Vertex) : exampleLabel q x y = exampleLabel q y x := by
+  cases x <;> cases y <;> rfl
+
+theorem two_le_exampleLabel {q : ℕ} (hq : 3 ≤ q) (x y : Vertex) : 2 ≤ exampleLabel q x y := by
+  have h : 2 ≤ 2 * q := Nat.le_mul_of_pos_right 2 (Nat.lt_of_lt_of_le (Nat.succ_pos 2) hq)
+  have h2 : 2 ≤ 2 := Nat.le_refl 2
+  have h4 : 2 ≤ 4 := Nat.le_add_left 2 2
+  cases x <;> cases y <;> first | exact h | exact h2 | exact h4
+
+/-- The complete graph on the four vertices with the labels of the example. -/
+def exampleGraph (q : ℕ) (hq : 3 ≤ q) : LabelledGraph Vertex where
+  graph := ⊤
+  label := Sym2.lift ⟨exampleLabel q, exampleLabel_comm q⟩
+  two_le_label := by
+    intro e _
+    induction e using Sym2.ind with
+    | _ x y => exact two_le_exampleLabel hq x y
 
 end Sigma1Artin

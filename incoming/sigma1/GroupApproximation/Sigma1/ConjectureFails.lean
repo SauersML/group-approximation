@@ -26,41 +26,7 @@ namespace Sigma1Artin
 
 /-! ### The example -/
 
-/-- The four vertices of the example. -/
-inductive Vertex
-  | v
-  | s
-  | u
-  | w
-  deriving DecidableEq, Fintype
-
-/-- The labels of the example. (The values for two equal vertices are never used.) -/
-def exampleLabel (q : ℕ) : Vertex → Vertex → ℕ
-  | .v, .s => 2
-  | .s, .v => 2
-  | .u, .w => 2
-  | .w, .u => 2
-  | .s, .u => 2 * q
-  | .u, .s => 2 * q
-  | _, _ => 4
-
-theorem exampleLabel_comm (q : ℕ) (x y : Vertex) : exampleLabel q x y = exampleLabel q y x := by
-  cases x <;> cases y <;> rfl
-
-theorem two_le_exampleLabel {q : ℕ} (hq : 3 ≤ q) (x y : Vertex) : 2 ≤ exampleLabel q x y := by
-  have h : 2 ≤ 2 * q := by omega
-  have h2 : 2 ≤ 2 := le_rfl
-  have h4 : 2 ≤ 4 := by decide
-  cases x <;> cases y <;> first | exact h | exact h2 | exact h4
-
-/-- The complete graph on the four vertices with the labels of the example. -/
-def exampleGraph (q : ℕ) (hq : 3 ≤ q) : LabelledGraph Vertex where
-  graph := ⊤
-  label := Sym2.lift ⟨exampleLabel q, exampleLabel_comm q⟩
-  two_le_label := by
-    intro e _
-    induction e using Sym2.ind with
-    | _ x y => exact two_le_exampleLabel hq x y
+deriving instance DecidableEq, Fintype for Vertex
 
 /-- The values of the character of the example: `1` on `v` and `s`, and `-1` on `u` and `w`. -/
 noncomputable def weight : Vertex → ℝ
