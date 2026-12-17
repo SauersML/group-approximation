@@ -1,0 +1,14 @@
+{
+  "challenge_module": "LochNessFiniteQuotients.Challenge",
+  "solution_module": "LochNessFiniteQuotients.Solution",
+  "theorem_names": [
+    "LochNessFiniteQuotients.lochNessMonster_finite_quotients",
+    "LochNessFiniteQuotients.exists_hom_of_involutions",
+    "LochNessFiniteQuotients.mappingClassGroup_exists_index_two_hom"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
