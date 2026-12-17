@@ -82,7 +82,8 @@ for prefix in "" LIX SurjunctiveNonsofic Pestov91 TypeA2 GubaThompson GKPCommuti
     fi
     if ! lake env lean "$driver" > "$out.raw" 2> "$out.err"; then
       echo "::error::[palomar] $driver failed to run"
-      sed -n '1,20p' "$out.err"
+      # Lean prints its errors on stdout, so stderr alone hides the reason.
+      cat "$out.err" "$out.raw" | sed -n '1,20p'
       pair_ok=0
       status=1
       continue
@@ -126,6 +127,16 @@ for prefix in LIXStrong; do
   label="$prefix"
   pair_ok=1
 
+  # The pending libraries are deliberately not default targets (see
+  # lakefile.toml), so `lake build` has not compiled them and the drivers below
+  # could not import them.  A failure here is an error, not a skip.
+  if ! lake build "Palomar${prefix}Challenge" "Palomar${prefix}Solution" > "$work/$label.build" 2>&1; then
+    echo "::error::[palomar] the pending pair $label does not build"
+    grep -A 12 'error' "$work/$label.build" | sed -n '1,60p'
+    status=1
+    continue
+  fi
+
   for side in Challenge Solution; do
     driver="scripts/Palomar${prefix}${side}Type.lean"
     out="$work/$label.$side"
@@ -137,7 +148,8 @@ for prefix in LIXStrong; do
     fi
     if ! lake env lean "$driver" > "$out.raw" 2> "$out.err"; then
       echo "::error::[palomar] $driver failed to run"
-      sed -n '1,20p' "$out.err"
+      # Lean prints its errors on stdout, so stderr alone hides the reason.
+      cat "$out.err" "$out.raw" | sed -n '1,20p'
       pair_ok=0
       status=1
       continue
