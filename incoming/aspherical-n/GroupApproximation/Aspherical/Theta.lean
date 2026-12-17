@@ -5,13 +5,14 @@ import GroupApproximation.HopfDegreeOne.Statement
 # The space `Theta`
 
 A sphere is given by a complete fan whose complex of cliques contains the doubled complex of a graph
-`G`: two vertices for each vertex `y` of `G`.  This file has the definitions only; the theorem is
-`thetaCover` in `ThetaCover.lean`.
+`G`: two vertices for each vertex `y` of `G`.  This file has the definitions only.  That the
+covering exists is to be proved in `ThetaCover.lean`, from `Voltage.IsUniversal` for a nonempty
+graph.
 
 * For each `y` the two coordinates are one complex number `om y`.  It is `1` if both are `0`.
 * `Theta` is the part of the ball where all `‖om y‖ ≥ 1/4`, with equality for some `y`.
-* The circles act on it by multiplication on `om y` (`rot`), and it contains a copy of the complex
-  of cliques of `G` (`lam`).
+* The circle of `y` turns `om y` (`rot`); this stays in `Theta` where `‖om y‖ ≤ 1/2`.  And `Theta`
+  contains a copy of the complex of cliques of `G` (`lam`).
 * `IsThetaCover`: a covering of `Theta` with the group `Cgrp` that is simply connected and has no
   homology in positive degrees.  In it one turn of the circle of `y` lifts to a conjugate of `t y`,
   and it contains the covering complex of `G`.

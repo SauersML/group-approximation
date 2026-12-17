@@ -225,6 +225,7 @@ theorem exists_conical_circle [Fintype I] (hne : V₁.Nonempty)
     have h3 : A (S.toFan (S.coreMap hφ ξ).1) = 0 := h2
     exact S.toFan_ne_zero V₁ φ _ (A.map_eq_zero_iff.1 h3)
   haveI : Nonempty V₁ := hne.to_subtype
+  letI : Fintype V₁ := (Set.toFinite V₁).fintype
   obtain ⟨ξ₀⟩ : Nonempty (Realization (G.induce V₁)) := nonempty_realization _
   have x₀ : S.CoreNbhd V₁ φ := S.coreMap hφ ξ₀
   have s₀ : Metric.sphere (0 : E) 1 := ⟨_, normalized_mem (d0 ξ₀)⟩
