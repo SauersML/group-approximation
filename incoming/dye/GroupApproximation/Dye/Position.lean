@@ -86,7 +86,7 @@ theorem base_add_of_pos_eq_zero {n : ℕ} (x : ℤ_[2]) {w : ℤ_[2]} (hw : pos 
 
 /-- A small tile lies in the large tile that contains one of its points. -/
 theorem exists_base_add {m n : ℕ} (h : m ≤ n) (x : ℤ_[2]) {q : ℕ} (hq : q < 2 ^ m) :
-    ∃ q' < 2 ^ n, base m x + q = base n x + q' := by
+    ∃ q' < 2 ^ n, base m x + q = base n x + (q' : ℕ) := by
   refine ⟨pos n (base m x + q), pos_lt _ _, ?_⟩
   have h1 : base n (base m x + q) = base n x := by
     obtain ⟨c, hc⟩ : ∃ c, pos n x = 2 ^ m * c + pos m x :=
@@ -176,12 +176,11 @@ theorem card_filter_div_eq {r i l : ℕ} (hl : l < 2 ^ i) :
     rw [mul_add, mul_one, ← pow_add] at h1
     rw [mem_filter, mem_range, mem_Ico, Nat.div_eq_iff hp, mul_comm l]
     omega
-  rw [h, Nat.card_Ico]
-  omega
+  rw [h, Nat.card_Ico, Nat.add_sub_cancel_left]
 
 /-- Along one full period every value of the window occurs equally often. -/
 theorem card_filter_win_eq {r i l : ℕ} (hl : l < 2 ^ i) (x : ℤ_[2]) :
-    #{q ∈ range (2 ^ (r + i)) | win r i (x + q) = l} = 2 ^ r := by
+    #{q ∈ range (2 ^ (r + i)) | win r i (x + (q : ℕ)) = l} = 2 ^ r := by
   have h1 : ∀ q : ℕ, win r i (x + q) = (pos (r + i) x + q) % 2 ^ (r + i) / 2 ^ r := fun q ↦ by
     unfold win
     rw [pos_add_natCast]
