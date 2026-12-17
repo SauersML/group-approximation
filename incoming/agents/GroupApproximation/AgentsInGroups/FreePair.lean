@@ -47,8 +47,7 @@ theorem injective_lift_of_ping_pong {p q : Γ} {A B : Set α} (hA : A.Nonempty) 
   refine Function.Injective.comp ?_ (MulEquiv.injective freeGroupEquivCoprodI)
   refine Monoid.CoprodI.lift_injective_of_ping_pong (H := fun _ : Fin 2 => FreeGroup Unit)
     (fun i => FreeGroup.lift fun _ => ![p, q] i) (Or.inr ⟨0, ?_⟩) ![A, B] ?_ ?_ ?_
-  · change (3 : Cardinal) ≤ Cardinal.mk (FreeGroup Unit)
-    rw [freeGroupUnitEquivInt.cardinal_eq, Cardinal.mk_denumerable]
+  · rw [freeGroupUnitEquivInt.cardinal_eq, Cardinal.mk_denumerable]
     exact Cardinal.natCast_le_aleph0
   · exact Fin.forall_fin_two.2 ⟨hA, hB⟩
   · intro i j hij
@@ -235,7 +234,8 @@ theorem exists_core (m : ℕ) : ∀ w : FreeGroup (Fin 2), w.toWord.length ≤ m
             · refine Or.inr ⟨e + i, j, u, ?_, h₁, h₂⟩
               rw [hwT', hu, ← he, zpow_add]
               simp only [mul_assoc]
-          · exact Or.inr ⟨0, 0, w, by simp, ⟨b', T ++ [(1, b)], h⟩, ⟨b, (1, b') :: T, h⟩⟩
+          · exact Or.inr ⟨0, 0, w, by simp, ⟨b', T ++ [(1, b)], by rw [h, List.cons_append]⟩,
+              ⟨b, (1, b') :: T, h⟩⟩
 
 /-- In the free group on `a`, `b`, the element `a` and an element that is not a power of `a` are
 free generators of the subgroup that they generate. -/

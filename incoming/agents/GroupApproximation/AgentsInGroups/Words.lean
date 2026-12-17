@@ -37,7 +37,7 @@ theorem back_cons (l : α × Bool) (w : Word α) : back (l :: w) = back w ++ [(l
   | nil => simp [back]
   | cons l w ih =>
     obtain ⟨a, b⟩ := l
-    rw [back_cons, value_append, ih, value_cons, mul_inv_rev]
+    rw [back_cons, value_append, ih, value_cons f (a, b) w, mul_inv_rev]
     cases b <;> simp
 
 /-- Put the word `σ a` for each letter `a` of the word `w`. -/

@@ -31,11 +31,17 @@ The four statements are `SelfKnowledge`, `OneMarkIsNotEnough` with `GeneratingMa
 
 **What the page says and this file does not state.**
 
-* That an agent can have its own text. In general form this is `exists_agent` in the file `Runs`: for
-  every partial computable `P` with two arguments, the text of an agent and a list of answers, there
-  is an agent `e` whose next move after the answers `h` is `P e h`.
+* That an agent can have its own text. In general form this is `exists_agent` in the file `Runs`:
+  for every partial computable `P` with two arguments, the text of an agent and a list of answers,
+  there is an agent `e` whose next move after the answers `h` is `P e h`.
 * That an agent can go to another place, `u(c, g)`. A question about the new place is a question
   about `g`, so this gives nothing more; `yes_after_walk` in the file `Tests` says so.
+* That every place in `H`, the group that the marks generate, is recognisable, and that a
+  recognisable place has no mirror. These are `recognisable_of_mem` and
+  `Recognisable.not_hasMirror` in the file `Tests`.
+* That `p` has no mirror if and only if no isomorphism `<H, p> → <H, p'>` fixes the marks and takes
+  `p` to a place `p' ≠ p`. This is not proved in these files. For isomorphisms of the whole group
+  with itself, `hasMirror_of_mulEquiv` in the file `Mirrors` gives one direction.
 * The examples with Thompson's groups `V` and `F`.
 -/
 
