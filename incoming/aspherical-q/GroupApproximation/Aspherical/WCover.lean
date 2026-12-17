@@ -205,11 +205,23 @@ end Cover
 
 /-! ## 4. The covering of `W` -/
 
+/-- `beta`: a homeomorphism of `W` that keeps every mirror and the complement of every mirror.  For
+each `t` with `χ t = 1` it lifts to a homeomorphism of the covering that acts on the group as
+conjugation by `t`. -/
+def HasBeta {Γ : Type} [Group Γ] (γ : Voltage G Γ) (l : Γ →* Multiplicative ℤ)
+    (χ : γ.Cgrp →* Multiplicative ℤ) {E : Type} [TopologicalSpace E] [MulAction χ.ker E]
+    (p : E → S.W γ l) : Prop :=
+  ∃ β : S.W γ l ≃ₜ S.W γ l,
+    (∀ (r : S.Mirror γ l) (x : S.W γ l), S.mir r.1 x = 0 ↔ S.mir r.1 (β x) = 0) ∧
+      ∀ (t : γ.Cgrp) (_ : χ t = Multiplicative.ofAdd 1), ∃ β' : E ≃ₜ E, (∀ x, p (β' x) = β (p x)) ∧
+        ∀ (n n' : χ.ker) (x : E), (n' : γ.Cgrp) = t * n * t⁻¹ → β' (n • x) = n' • β' x
+
 /-- **The covering of `W`, with the lifts of its mirrors, the copies of parts of the complex, and the lifts of `beta`.** -/
 theorem exists_W_cover [DecidableEq V] {Γ : Type} [Group Γ] {γ : Voltage G Γ} {l : Γ →* Multiplicative ℤ}
     {χ : γ.Cgrp →* Multiplicative ℤ} (hf : γ.transport.Full) (hχ : γ.IsChi l χ) {E : Type} [TopologicalSpace E]
     [MulAction γ.Cgrp E] {p : E → S.Theta} (hE : IsThetaCover S γ p) :
-    ∃ (E' : Type) (_ : TopologicalSpace E') (_ : MulAction χ.ker E') (p' : E' → S.W γ l), IsWCover S γ l χ p' := by
+    ∃ (E' : Type) (_ : TopologicalSpace E') (_ : MulAction χ.ker E') (p' : E' → S.W γ l),
+      IsWCover S γ l χ p' ∧ S.HasBeta γ l χ p' := by
   obtain ⟨k, χ₀, hk, hkh, hkc₀, hG, hT, q, hq, hqa, hqv⟩ := S.exists_level γ l (S.circ_phase γ l) hf hE
   have hχχ : χ₀ = χ := γ.hom_ext (fun a ↦ (hG a).trans (hχ.onG a).symm) fun y ↦ (hT y).trans (hχ.onT y).symm
   have hkc : ∀ c e, k (c • e) = k e + (Multiplicative.toAdd (χ c) : ℤ) := fun c e ↦ by rw [hkc₀, hχχ]
@@ -217,7 +229,26 @@ theorem exists_W_cover [DecidableEq V] {Γ : Type} [Group Γ] {γ : Voltage G Γ
   obtain ⟨Φ, hΦ⟩ := exists_lift cov S.actsOn_flow
   have hs : ∀ s e, k (Φ s e) = k e + s := height_flow hk hkh hΦ (S.phase_flowT γ l)
   letI := fibAction hkc
-  refine ⟨Fib k, instTopologicalSpaceSubtype, fibAction hkc, S.coverW hkh, ?_⟩
+  have hb : S.HasBeta γ l χ (S.coverW hkh) := by
+    obtain ⟨β, hβ⟩ := exists_base_beta S.actsOn_flow (S.phase_flowT γ l)
+    refine ⟨(S.fibreHomeo γ l).symm.trans (β.trans (S.fibreHomeo γ l)), fun r x ↦ ?_, fun t ht ↦ ?_⟩
+    · have h0 : ∀ z : {x : S.Theta // S.phase γ l x = 1},
+          S.mir r.1 z.1.1 = 0 ↔ S.mir r.1 (β z).1.1 = 0 := fun z ↦ by
+        rw [hβ]
+        refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
+        · rw [S.mir_flowT h]
+          exact h
+        · have h1 := S.mir_flowT h 1 r.1
+          have h2 : S.flowT 1 (S.flowT (-1) z.1) = z.1 := by
+            rw [S.actsOn_flow.add 1 (-1) z.1 (Set.mem_univ _), add_neg_cancel,
+              S.actsOn_flow.zero z.1 (Set.mem_univ _)]
+          rw [h2] at h1
+          exact h1.trans h
+      exact h0 ((S.fibreHomeo γ l).symm x)
+    · obtain ⟨β', h1, h2⟩ := exists_beta hE.covering hkc S.actsOn_flow hΦ hs ht
+      refine ⟨β', fun x ↦ Subtype.ext ?_, h2⟩
+      exact (congrArg Subtype.val (h1 x)).trans (congrArg Subtype.val (hβ (fibProj hkh x))).symm
+  refine ⟨Fib k, instTopologicalSpaceSubtype, fibAction hkc, S.coverW hkh, ?_, hb⟩
   refine { covering := ?_, point := ?_, lifts := ?_, comparable := ?_, stab := ?_, base := ?_, beta := ?_ }
   · exact (fib_covering hE.covering hk hkh hkc ⟨γ.t (Classical.arbitrary V), hχ.onT _⟩).homeomorph_comp
       (S.fibreHomeo γ l)
@@ -303,23 +334,16 @@ theorem exists_W_cover [DecidableEq V] {Γ : Type} [Group Γ] {γ : Voltage G Γ
       exact h1
     refine ⟨⟨fun ξ ↦ ⟨Q ξ, hQ0 ξ⟩, hQ.subtype_mk _⟩, hQp, fun a ξ ξ' h ↦ Subtype.ext ?_⟩
     exact hqa a _ _ fun b ↦ Voltage.spread_act a h b
-  · obtain ⟨β, hβ⟩ := exists_base_beta S.actsOn_flow (S.phase_flowT γ l)
-    refine ⟨(S.fibreHomeo γ l).symm.trans (β.trans (S.fibreHomeo γ l)), fun r x hx ↦ ?_, fun t ht ↦ ?_⟩
-    · have h1 : S.mir r.1 ((S.fibreHomeo γ l).symm x).1.1 = 0 := hx
-      have h2 : S.mir r.1 (β ((S.fibreHomeo γ l).symm x)).1.1 = 0 := by
-        rw [hβ, S.mir_flowT h1]
-        exact h1
-      exact h2
-    · obtain ⟨β', h1, h2⟩ := exists_beta hE.covering hkc S.actsOn_flow hΦ hs ht
-      refine ⟨β', fun x ↦ Subtype.ext ?_, h2⟩
-      exact (congrArg Subtype.val (h1 x)).trans (congrArg Subtype.val (hβ (fibProj hkh x))).symm
+  · obtain ⟨β, h1, h2⟩ := hb
+    exact ⟨β, fun r x ↦ (h1 r x).1, h2⟩
 
 end Sphere
 
 /-- **The covering of `W` has all properties that the construction needs.** -/
 theorem statementWCover : StatementWCover := by
   intro V _ _ _ G J Γ _ _ S γ l χ hu hχ E _ _ p hE
-  exact S.exists_W_cover hu.full hχ hE
+  obtain ⟨E', i₁, i₂, p', h, -⟩ := S.exists_W_cover hu.full hχ hE
+  exact ⟨E', i₁, i₂, p', h⟩
 
 end
 
