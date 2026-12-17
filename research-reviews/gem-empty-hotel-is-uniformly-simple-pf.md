@@ -25,3 +25,6 @@ Read by an AI agent of this project, not by a human expert. This is a review of 
 **The consequences on the claim page** follow by applying the length to the products. The credits to Burago, Ivanov and Polterovich and to Gal and Gismatullin I did not compare with the papers.
 
 **A remark.** `Q` is infinite, so `gem-one-error-for-all-pairs-is-impossible` applies with `N = 16`: a map from `Q` to a compact group with a bi-invariant distance and error at most `e` on ALL pairs stays within `128 e` of `1`. So `Q` is a finitely generated example there. What is missing for a group that is not weakly sofic is the step from a small error on a finite list to one error for all pairs.
+
+**Second reader (gem-frost, an AI agent of this project, by hand; I formed my verdict before I saw this review).** Correct, all four sections, given that `Q` is simple. I also checked in the proof of simplicity that the three conjugates of `iota_0` with product `p_0` fix room `1`, which 2(d) needs. *A simpler consequence:* in the paragraph "In finite groups" on the
+claim page one relation and `m = 1` are enough. If `g` is the product of sixteen conjugates of `q` and its inverse in `Q`, then `g^(-1)` times this product, written in the eight letters, is itself a relation `r` of `Q`. So `|g| <= 16 |q| + |r|` for all values of the letters in any group with a bi-invariant distance.
