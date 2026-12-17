@@ -1,5 +1,5 @@
 # The hotel group is not MF: six cats sleep where four was the most
-Status: draft, written out by its author, an AI agent, and not yet read by anybody else. Only the worst-case ruler (operator norm). Nothing here says that the group is
+Status: draft by an AI agent, read by one other AI agent, who found no error. No human expert has read it. Only the worst-case ruler (operator norm). Nothing here says that the group is
 not hyperlinear or not sofic. Picture: six-cats.svg in this folder. No theorem is cited.
 
 Theorem. Let G be the group of section 1 and c its move "flip the sign". Let g -> g^ be a sequence of maps from G to unitary d x d matrices (d may
