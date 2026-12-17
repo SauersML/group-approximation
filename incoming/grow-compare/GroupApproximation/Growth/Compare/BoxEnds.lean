@@ -100,12 +100,12 @@ theorem rest_end_le (hN : 0 < N) (hm : 0 < m) {a b p q k δ : ℝ} (hp : 0 ≤ p
         exact h.1 (inside_block hN hm x l fun v hv ↦
           ⟨fun h3 ↦ h2 ⟨v, hv, Or.inl h3⟩, fun h3 ↦ h2 ⟨v, hv, Or.inr h3⟩⟩)
       exact (gap_le_one hG e l).trans (Quiet.ind_pos h1).ge
-    · exact bot_le
+    · exact zero_le
   · rw [jump_semi (isLocal_box hN hm a b hp hq hk) hδ hG e, rest, mean, mean]
     refine Quiet.ringMean_mono fun l ↦ ?_
     split_ifs
     · exact le_rfl
-    · exact bot_le
+    · exact zero_le
 
 /-! ### The weight of all fronts, with a factor that decays in the height -/
 
@@ -114,7 +114,7 @@ theorem summable_exp_half : Summable fun u : ℤ ↦ Real.exp (-(|(u : ℝ)| / 2
     Real.summable_exp_nat_mul_iff.2 (by norm_num)
   have h2 : ∀ n : ℕ, Real.exp (-(|((n : ℕ) : ℝ)| / 2)) = Real.exp ((n : ℝ) * (-(1 / 2))) := by
     intro n
-    rw [abs_of_nonneg (Nat.cast_nonneg n)]
+    rw [abs_of_nonneg (Nat.cast_nonneg n : (0 : ℝ) ≤ n)]
     congr 1
     ring
   refine Summable.of_nat_of_neg ?_ ?_
@@ -181,9 +181,7 @@ theorem tsum_weight_exp_le (hC : CornerMeanOne) (hN : 0 < N) {a b : ℝ} (hab : 
     have e2 : (h 0 : ℝ) = 2 * u := by
       have e := h3 h
       rw [← hu] at e
-      rw [e]
-      push_cast
-      ring
+      rw [e, Int.cast_mul, Int.cast_ofNat]
     have e3 : (2 * u * (b - a) : ℝ) + -(3 / 4 * |(2 * u : ℝ)|) ≤ -(|(u : ℝ)| / 2) := by
       have k1 : (2 * u * (b - a) : ℝ) ≤ |(2 * u : ℝ)| * |b - a| := by
         rw [← abs_mul]
@@ -246,7 +244,7 @@ theorem sum_flips_le (hC : CornerMeanOne) (hN : 0 < N) {a b : ℝ} (hab : |a - b
         refine ENNReal.tsum_le_tsum fun e ↦ ?_
         split_ifs
         · exact mul_le_mul' le_rfl (hφ e)
-        · exact bot_le
+        · exact zero_le
     _ ≤ ∑' z : Site N × TidyFront N, mass a b z.2 *
           ENNReal.ofReal (c * Real.exp (-(3 / 4 * |(z.2.1 0 : ℝ)|))) :=
         ENNReal.tsum_comp_le_tsum_of_injective (flip_injective (isHeights_box hN))
@@ -258,8 +256,8 @@ theorem sum_flips_le (hC : CornerMeanOne) (hN : 0 < N) {a b : ℝ} (hab : |a - b
           ENNReal.ofReal (c * Real.exp (-(3 / 4 * |(h.1 0 : ℝ)|))))
     _ = ((2 * N + 1 : ℕ) : ℝ≥0∞) * (ENNReal.ofReal c * ∑' h : TidyFront N,
           ENNReal.ofReal (boxWeight N a b h.1 * Real.exp (-(3 / 4 * |(h.1 0 : ℝ)|)))) := by
-        rw [tsum_fintype, Finset.sum_const, hcard, nsmul_eq_mul, ← ENNReal.tsum_mul_left]
-        exact congrArg _ (tsum_congr h1)
+        rw [tsum_fintype, Finset.sum_const, hcard, nsmul_eq_mul]
+        exact congrArg _ ((tsum_congr h1).trans ENNReal.tsum_mul_left)
     _ ≤ ((2 * N + 1 : ℕ) : ℝ≥0∞) * (ENNReal.ofReal c *
           ∑' u : ℤ, ENNReal.ofReal (Real.exp (-(|(u : ℝ)| / 2)))) := by
         refine mul_le_mul' le_rfl (mul_le_mul' le_rfl (le_trans ?_ (tsum_weight_exp_le hC hN hab)))
@@ -337,7 +335,7 @@ theorem min_le_decay {D : ℝ} {V : Front → ℝ} (hV : Rising D V) (n : ℕ)
         ring
       rw [h6]
       exact pow_le_pow_left₀ (by norm_num) h5 n
-    calc (((2 * (1 / 16) ^ n : ℝ≥0)) : ℝ) = 2 * (1 / 16) ^ n := by push_cast; ring
+    calc (((2 * (1 / 16) ^ n : ℝ≥0)) : ℝ) = 2 * (1 / 16) ^ n := by simp
       _ ≤ 2 * Real.exp (-((n : ℝ) / 4) + -(3 / 4 * z)) := by linarith
       _ ≤ (2 + |D| * Real.exp 2) * Real.exp (-((n : ℝ) / 4) + -(3 / 4 * z)) :=
           mul_le_mul_of_nonneg_right (by linarith) hE.le
@@ -363,7 +361,7 @@ theorem exists_size (Q e : ℝ) (hQ : 0 ≤ Q) (he : 0 < e) : ∃ N₀ : ℕ, �
     exact_mod_cast h3
   rw [← hn]
   refine le_trans (mul_le_mul_of_nonneg_left
-    (mul_le_mul_of_nonneg_left h2 (Real.exp_pos _).le) hQ) (le_of_eq_of_le ?_ h1.le)
+    (mul_le_mul_of_nonneg_left h2 (Real.exp_pos _).le) hQ) ((le_of_eq ?_).trans h1.le)
   ring
 
 /-- **Blocks that reach an end of the box contribute little**, uniformly in the slopes and the
@@ -424,7 +422,7 @@ theorem ends_small (hC : CornerMeanOne) (hm : 0 < m) (D e : ℝ) (he : 0 < e) :
           ENNReal.ofReal_mul (mul_nonneg hc0 (Nat.cast_nonneg _)), ENNReal.ofReal_mul hc0,
           ENNReal.ofReal_natCast, ENNReal.ofReal_natCast, ENNReal.ofReal_toReal hT0]
     _ ≤ ENNReal.ofReal e := by
-        refine ENNReal.ofReal_le_ofReal (le_of_eq_of_le ?_ (hN₀ N hle))
+        refine ENNReal.ofReal_le_ofReal ((le_of_eq ?_).trans (hN₀ N hle))
         rw [hc]
         ring
 

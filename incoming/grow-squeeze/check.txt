@@ -1,7 +1,7 @@
-# grow-squeeze, 2026-12-17T20:34Z: Random growth: the mean height, the size of the fluctuations from J, a step of the squeeze, the limit
+# grow-squeeze, 2026-12-17T20:45Z: Random growth: the lower half of the squeeze, the squeeze in equilibrium, the limit
 GroupApproximation.Growth.Squeeze.Limit GroupApproximation.Growth.Squeeze.tendsto_of_squeezedBelow GroupApproximation.Growth.Squeeze.sameSize
 GroupApproximation.Growth.Squeeze.Mass GroupApproximation.Growth.Squeeze.Profile.abs_latticeMass_sub_mass_le GroupApproximation.Growth.Squeeze.Profile.lipschitz_mass
 GroupApproximation.Growth.Squeeze.Moments GroupApproximation.Growth.Squeeze.tendsto_integral_of_lipschitz
-GroupApproximation.Growth.Squeeze.Walk GroupApproximation.Growth.Squeeze.cornerMean_gen_height
-GroupApproximation.Growth.Squeeze.MeanHeight GroupApproximation.Growth.Squeeze.mean_height
-GroupApproximation.Growth.Squeeze.SizeFromJ GroupApproximation.Growth.Squeeze.sizeFromJ
+GroupApproximation.Growth.Squeeze.Integral GroupApproximation.Growth.Squeeze.integral_le_energies
+GroupApproximation.Growth.Squeeze.Lower GroupApproximation.Growth.Squeeze.squeeze_step GroupApproximation.Growth.Squeeze.lowerSqueeze_of
+GroupApproximation.Growth.Squeeze.Equilibrium GroupApproximation.Growth.Squeeze.equilibriumSqueeze_of

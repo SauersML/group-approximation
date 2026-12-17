@@ -9,7 +9,6 @@ cut-and-glue 2026-12-17T19:27Z
 grow-law-corner 2026-12-17T19:35Z
 taut-fixed 2026-12-17T19:37Z
 ising-torus 2026-12-17T19:40Z
-sentence-records 2026-12-17T19:40Z
 grow-starts 2026-12-17T19:44Z
 grow-analytic 2026-12-17T20:04Z
 grow-corner 2026-12-17T20:04Z
@@ -57,7 +56,6 @@ taut-plane 2026-12-17T20:30Z
 single-imports 2026-12-17T20:33Z
 steiner 2026-12-17T20:33Z
 taut-theorem 2026-12-17T20:33Z
-treeable-imports 2026-12-17T20:39Z
 stroke 2026-12-17T20:41Z
 sset 2026-12-17T20:41Z
 strict-cat 2026-12-17T20:41Z
@@ -65,3 +63,5 @@ grow-frame 2026-12-17T20:41Z
 lean-join 2026-12-17T20:43Z
 single-imports-b 2026-12-17T20:43Z
 treeable 2026-12-17T20:43Z
+taut-frame 2026-12-17T20:45Z
+grow-main 2026-12-17T20:45Z

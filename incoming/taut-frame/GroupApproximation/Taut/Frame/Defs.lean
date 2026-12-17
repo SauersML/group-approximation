@@ -93,7 +93,8 @@ def IsGivenByIsometries (H : Type*) [PseudoEMetricSpace H] [MeasurableSpace H] [
 
 end Couplings
 
-/-- The countable groups `A` and `B` are *measure equivalent*: they have a coupling. -/
+/-- The groups `A` and `B` are *measure equivalent*: they have a coupling. The notion is meant for
+countable groups; the definition does not ask for it, the theorems do. -/
 def MeasureEquivalent (A B : Type u) [Group A] [Group B] : Prop :=
   ∃ (Ω : Type u) (_ : MeasurableSpace Ω) (_ : StandardBorelSpace Ω) (_ : MulAction (A × B) Ω)
     (m : Measure Ω), IsCoupling A B m

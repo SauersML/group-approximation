@@ -219,7 +219,7 @@ theorem comparison_of_corner (hC : CornerMeanOne) : Comparison := by
   obtain ⟨M, hM⟩ : ∃ M : ℝ, M = ((m * 2 ^ m : ℕ) : ℝ) := ⟨_, rfl⟩
   have hM0 : 0 < M := by
     rw [hM]
-    exact Nat.cast_pos.2 (Nat.mul_pos hm (Nat.pow_pos two_pos))
+    exact Nat.cast_pos.2 (Nat.mul_pos hm (pow_pos two_pos m))
   have hMM : 0 < 6 * (M * M) := mul_pos (by norm_num) (mul_pos hM0 hM0)
   obtain ⟨τ, hτdef⟩ : ∃ τ : ℝ, τ = ε / (6 * (M * M)) := ⟨_, rfl⟩
   have hτ : 0 < τ := by
@@ -227,7 +227,8 @@ theorem comparison_of_corner (hC : CornerMeanOne) : Comparison := by
     exact div_pos hε hMM
   have hτε : 6 * τ * (M * M) = ε := by
     rw [hτdef]
-    field_simp
+    calc 6 * (ε / (6 * (M * M))) * (M * M) = ε / (6 * (M * M)) * (6 * (M * M)) := by ring
+      _ = ε := div_mul_cancel₀ _ hMM.ne'
   obtain ⟨η, hη, htail⟩ := Quiet.smallTail_box.{0} m hm 1
   obtain ⟨K, hK⟩ := ((tendsto_order.1 hη).2 (Real.toNNReal (τ ^ 2))
     (Real.toNNReal_pos.2 (pow_pos hτ 2))).exists
@@ -259,7 +260,7 @@ theorem comparison_of_corner (hC : CornerMeanOne) : Comparison := by
   -- the short time depends on the rates
   have hp0 : 0 ≤ p := hc₀.le.trans hp
   have hq0 : 0 ≤ q := hc₀.le.trans hq
-  have hpq' := abs_le.1 hpq
+  obtain ⟨hpq1, hpq2⟩ := abs_le.1 hpq
   obtain ⟨δ, hδ⟩ : ∃ δ : ℝ, δ = κ / (5 * (p + q) + w + 1) := ⟨_, rfl⟩
   have hd1 : 1 ≤ 5 * (p + q) + w + 1 := by linarith
   have hd0 : 0 < 5 * (p + q) + w + 1 := by linarith
@@ -282,8 +283,8 @@ theorem comparison_of_corner (hC : CornerMeanOne) : Comparison := by
   obtain ⟨N₀, hN₀⟩ := ends_small hC hm D' (e / (2 * M)) he'
   refine ⟨N₀ + 1, fun N hN a b k B G ha hb hk hkk hB hG ↦ ?_⟩
   have hN0 : 0 < N := by omega
-  have ha' := abs_le.1 ha
-  have hb' := abs_le.1 hb
+  obtain ⟨ha1, ha2⟩ := abs_le.1 ha
+  obtain ⟨hb1, hb2⟩ := abs_le.1 hb
   have hab : |a - b| ≤ 1 / 2 := abs_le.2 ⟨by linarith, by linarith⟩
   have hmk : (m : ℝ) * k ≤ w := by
     rw [hw]

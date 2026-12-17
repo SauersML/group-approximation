@@ -1,0 +1,3 @@
+# grow-main, 2026-12-17T20:45Z: Random growth: reversible moves and the size of a growing front, all pieces together
+GroupApproximation.Growth.Frame.Main GroupApproximation.Growth.falls GroupApproximation.Growth.comparison GroupApproximation.Growth.lower_squeeze GroupApproximation.Growth.equilibrium_squeeze GroupApproximation.Growth.start_by_start GroupApproximation.Growth.several_times GroupApproximation.Growth.least_size
+GroupApproximation.Growth.Frame.Size GroupApproximation.Growth.sizeOfGrowth_of

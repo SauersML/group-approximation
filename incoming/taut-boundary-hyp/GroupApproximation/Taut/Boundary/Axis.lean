@@ -347,7 +347,7 @@ theorem tendsto_conj_uni (hP : form P P = 0) (hv : form P v = 0) (hσ : star σ 
     exact conj_uni hP hv hσ (g ^ k) (pow_mulVec g hgP k) h2
   have h3 := ((continuous_uni hP hv hσ).tendsto 0).comp
     (tendsto_pow_atTop_nhds_zero_of_abs_lt_one ht)
-  rw [uni_zero] at h3
+  simp only [Function.comp_def, uni_zero] at h3
   exact h3.congr fun k => (h1 k).symm
 
 /-- For a point `b` different from `ξ` there is an element that fixes `ξ`, takes the antipode of `ξ`
@@ -582,9 +582,10 @@ theorem tendsto_dist_geo (g : hypGroup K n) (b : Bdry K n) :
   have h1 : Tendsto (fun t : ℝ => Real.exp (-t) / 2 *
       (Real.exp (-(t + Real.log ‖den g (b : V K n)‖)) / 2)) atTop (𝓝 0) := by
     have h2 := Real.tendsto_exp_neg_atTop_nhds_zero.div_const 2
-    have h3 := (Real.tendsto_exp_neg_atTop_nhds_zero.comp (tendsto_atTop_add_const_right atTop
-      (Real.log ‖den g (b : V K n)‖) tendsto_id)).div_const 2
-    have h4 := h2.mul h3
+    have h3 := Real.tendsto_exp_neg_atTop_nhds_zero.comp (tendsto_atTop_add_const_right atTop
+      (Real.log ‖den g (b : V K n)‖) tendsto_id)
+    simp only [Function.comp_def, id_eq] at h3
+    have h4 := h2.mul (h3.div_const 2)
     rw [zero_div, mul_zero] at h4
     exact h4
   have h5 : Tendsto (fun t : ℝ =>
@@ -601,7 +602,8 @@ theorem tendsto_dist_geo (g : hypGroup K n) (b : Bdry K n) :
     tendsto_nhdsWithin_iff.2 ⟨h5, Eventually.of_forall fun t => one_le_coshD _ _⟩
   have h8 := (Real.continuousOn_arcosh 1 (Set.mem_Ici.2 le_rfl)).tendsto.comp h7
   rw [(Real.arcosh_eq_zero_iff le_rfl).2 rfl] at h8
-  exact h8
+  refine h8.congr fun t => ?_
+  rw [Function.comp_apply, Hyp.dist_eq, hdist]
 
 theorem continuous_geo : Continuous fun x : Bdry K n × ℝ => geo x.1 x.2 := by
   have h1 : Continuous Real.tanh := by
@@ -609,8 +611,9 @@ theorem continuous_geo : Continuous fun x : Bdry K n × ℝ => geo x.1 x.2 := by
       funext Real.tanh_eq_sinh_div_cosh
     rw [h2]
     exact Real.continuous_sinh.div Real.continuous_cosh fun x => (Real.cosh_pos x).ne'
-  rw [Hyp.isOpenEmbedding_val.isInducing.continuous_iff]
-  exact (h1.comp continuous_snd).smul (Bdry.continuous_val.comp continuous_fst)
+  refine Hyp.isOpenEmbedding_val.isInducing.continuous_iff.2 ?_
+  change Continuous fun x : Bdry K n × ℝ => Real.tanh x.2 • (x.1 : V K n)
+  exact (h1.comp' continuous_snd).smul (Bdry.continuous_val.comp' continuous_fst)
 
 /-- The rays from the centre to the points at infinity, for a subgroup. -/
 noncomputable def rays (Γ : Subgroup (hypGroup K n)) : Ergodic.Rays Γ (Hyp K n) (Bdry K n) where

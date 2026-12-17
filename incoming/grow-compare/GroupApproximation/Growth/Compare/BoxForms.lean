@@ -24,7 +24,7 @@ theorem ofReal_tsum_le {α : Type*} {f : α → ℝ} (h0 : ∀ x, 0 ≤ f x) :
   by_cases h : Summable f
   · exact (ENNReal.ofReal_tsum_of_nonneg h0 h).le
   · rw [tsum_eq_zero_of_not_summable h, ENNReal.ofReal_zero]
-    exact bot_le
+    exact zero_le
 
 /-- An increasing function of the front, on the fronts of the box. -/
 theorem unitMono_box {F : Front → ℝ} (h1 : Monotone F) (h2 : ∀ h, 0 ≤ F h) (h3 : ∀ h, F h ≤ 1) :
