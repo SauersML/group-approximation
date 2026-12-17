@@ -433,8 +433,8 @@ cyclic covering of the core has no homology in positive degrees.  That of its co
 simply connected and has none either.
 
 *The mirrors* are the zeros of `m q`, for `q` in the finite ordered set `J`, which is not empty.  They are
-not empty, they are the walls of corner coordinates of `ℝ^(k+1)`, and they do not meet `O`.  Mirrors that meet are comparable.  A lift of a mirror,
-cut with smaller mirrors, is simply connected and has no homology in positive degrees.  An element of the
+not empty, they are the walls of corner coordinates of `ℝ^(k+1)`, and they do not meet `O`.
+Mirrors that meet are comparable.  A lift of a mirror, cut with smaller mirrors, is simply connected and has no homology in positive degrees.  An element of the
 kernel of `φ` that maps a lift of a mirror to itself is `1`.  The reflected space has top homology.
 
 *The homeomorphism* `β` of `W` keeps the mirrors, and `β (O)` does not meet them.  It lifts to `b : E → E`,

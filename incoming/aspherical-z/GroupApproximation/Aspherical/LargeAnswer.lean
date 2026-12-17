@@ -34,7 +34,7 @@ noncomputable section
 /-- The copy of the complex in `W` meets no mirror. -/
 theorem Sphere.mir_lam_pos {V I : Type} [Fintype V] [Nonempty V] {G : SimpleGraph V} (S : Sphere G I)
     {f : V → ℝ} (h0 : ∀ y, 0 ≤ f y) (hf : f ≠ 0) (r : HalfCube.Cell S.U) : 0 < S.mir r (S.lam f) := by
-  have h1 : ‖S.lam f‖ = 3 / 8 := S.norm_lam h0 hf
+  have h1 : ‖S.lam f‖ = 3 / 8 := Sphere.norm_lam (S := S) h0 hf
   have h2 : ‖S.lam f‖ ≤ 1 := by
     rw [h1]
     norm_num
