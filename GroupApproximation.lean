@@ -5346,6 +5346,10 @@ import GroupApproximation.Manuscript.SimpleKazhdanSofic.CylinderTables
 import GroupApproximation.Manuscript.SimpleKazhdanSofic.KazhdanQuotientExpanders
 import GroupApproximation.Analysis.TwistedGroupVonNeumann
 import GroupApproximation.Analysis.WeaklyRegular
+import GroupApproximation.Aspherical.Exchange
+import GroupApproximation.Aspherical.Extension
+import GroupApproximation.Aspherical.SelfMap
+import GroupApproximation.Aspherical.WeakContractible
 import GroupApproximation.BieriCentre.Answer
 import GroupApproximation.BieriCentre.AwayRing
 import GroupApproximation.BieriCentre.Cliques
