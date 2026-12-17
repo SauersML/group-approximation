@@ -191,7 +191,7 @@ theorem around_group (hk : 2 ≤ k) (hG : Separate G) (u : Site k) :
     have hconst : ∀ v, Stack.Around u v → Groups.conf G v = Groups.conf G u := by
       intro v hv
       refine compose_congr P hG.isFamily fun b hb ↦ ?_
-      rcases Finset.mem_insert.1 hb with e | hb
+      rcases (@Finset.mem_insert _ (_) _ _ _).1 hb with e | hb
       · rw [e]
       · refine const_around (f := b) (fun x i hx hx' ↦ ?_) hv
         by_contra hne

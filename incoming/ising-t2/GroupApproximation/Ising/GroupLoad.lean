@@ -303,10 +303,8 @@ section Bound
 
 variable {k : ℕ} {U : Finset (Site (k + 1))} {G : Finset (Cell k → Col)}
 
-theorem nearCells_eq (G : Finset (Cell k → Col)) : nearCells G = cellsNear G := by
-  ext v
-  unfold nearCells cellsNear
-  rw [Finset.mem_biUnion, Finset.mem_biUnion]
+theorem nearCells_eq (G : Finset (Cell k → Col)) : nearCells G = cellsNear G :=
+  rfl
 
 theorem seenBound_nonneg (k : ℕ) : 0 ≤ seenBound k := by
   have h := (TypicalInterfaces.nearBound_spec k).1

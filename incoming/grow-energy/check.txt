@@ -1,6 +1,7 @@
-# grow-energy, 2026-12-17T19:42Z: Growth: the energy of a growing surface is paid for by the end value
+# grow-energy, 2026-12-17T20:20Z: Growth: the energy of a growing surface is paid for by the end value
 GroupApproximation.Growth.Energy.Statement GroupApproximation.Growth.Energy.EnergyBound
-GroupApproximation.Growth.Energy.Operator GroupApproximation.Growth.Energy.semi_eq_flow GroupApproximation.Growth.Energy.flow_const
+GroupApproximation.Growth.Energy.Duhamel GroupApproximation.Growth.Energy.duhamel
+GroupApproximation.Growth.Energy.Operator GroupApproximation.Growth.Energy.semi_eq_flow
 GroupApproximation.Growth.Energy.Weights GroupApproximation.Growth.Energy.tsum_weight
 GroupApproximation.Growth.Energy.Bound GroupApproximation.Growth.Energy.energyBound
 GroupApproximation.Growth.Energy.Several GroupApproximation.Growth.Energy.energyBoundSeveral
@@ -8,3 +9,5 @@ GroupApproximation.Growth.Energy.Lift GroupApproximation.Growth.Energy.exactMome
 GroupApproximation.Growth.Energy.Cost GroupApproximation.Growth.Energy.costFlat GroupApproximation.Growth.Energy.costTilted
 GroupApproximation.Growth.Energy.BoxRule GroupApproximation.Growth.hasFlips_boxRule GroupApproximation.Growth.growsAt_boxRule GroupApproximation.Growth.lifts_boxRule
 GroupApproximation.Growth.Energy.BoxEnergy GroupApproximation.Growth.energy_bound
+GroupApproximation.Growth.Energy.BoxStatement GroupApproximation.Growth.StepsSpread
+GroupApproximation.Growth.Energy.BoxEnd GroupApproximation.Growth.flat_end_values

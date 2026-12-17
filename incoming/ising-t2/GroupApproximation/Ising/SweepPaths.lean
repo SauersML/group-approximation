@@ -623,7 +623,8 @@ theorem Setting.exists_labelled (h : Setting η Λ s κ g S C X T a I H B R M N)
             (h₁ _ (hb y hy)).trans (h₂ _ (hb y hy)).symm
           rw [hs, hs']
           exact congrFun (conf_congr (g l.1) (S l.1) l.2 (e r) h₄) (y 0)
-        rw [← hback U₁, ← hback U₂, e₁, e₂, bd_spins, bd_spins] at h₃
+        rw [← hback U₁, ← hback U₂, e₁, e₂, bd_spins (spins η W) V,
+          bd_spins (spins η W) V'] at h₃
         have h₄ : ind (bdry V) b = ind (bdry V') b := add_left_cancel h₃
         rw [ind_of_mem hbV] at h₄
         exact ind_ne_zero.1 (by rw [← h₄]; exact one_ne_zero)
@@ -660,7 +661,8 @@ theorem Setting.exists_labelled (h : Setting η Λ s κ g S C X T a I H B R M N)
     · rw [h₁, h₂]
       obtain ⟨v, z, e₁⟩ := exists_up y
       rw [e₁] at hy ⊢
-      exact conf_site (a i) (lab i j) fun h' ↦ hy (by rw [h'.1, h'.2])
+      exact conf_site (a i) (lab i j) fun h' ↦
+        hy ((up_tail _).symm.trans (congrArg₂ up h'.1 h'.2))
     · by_contra hcon
       have h₄ := hgood i hi j hj
       have h₅ := h₄.low

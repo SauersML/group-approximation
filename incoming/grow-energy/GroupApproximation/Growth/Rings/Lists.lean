@@ -182,7 +182,7 @@ theorem hasSum_double (hD : 0 ≤ D) (hg : ∀ n, |g n| ≤ C * D ^ n) (s t : �
   exact hs.hasSum
 
 /-- An exponential series is differentiated by shifting its coefficients. -/
-theorem hasDerivAt_expSeries (hD : 0 ≤ D) (hg : ∀ n, |g n| ≤ C * D ^ n) (t : ℝ) :
+theorem hasDerivAt_expSeries (hg : ∀ n, |g n| ≤ C * D ^ n) (t : ℝ) :
     HasDerivAt (fun s : ℝ ↦ ∑' n : ℕ, s ^ n / (n ! : ℝ) * g n)
       (∑' n : ℕ, t ^ n / (n ! : ℝ) * g (n + 1)) t := by
   obtain ⟨T, hT⟩ : ∃ T : ℝ, T = |t| + 1 := ⟨_, rfl⟩

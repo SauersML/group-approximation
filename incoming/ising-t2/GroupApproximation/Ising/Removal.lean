@@ -19,6 +19,9 @@ lowered to the height zero (`Ising/SweepPaths`), one slice of the base after the
 * `exists_card_keys_le`: how many groups, standing on how many floors, change a given cell.
 * `spins_rearranged`: the second part of the path begins where the first one ends.
 * `shifted_path`, `loss_le`: what is needed for the loss of probability in the first part.
+* `Small`: what the paths need to know of the interfaces; `small_typical`: typical ones have it.
+* `exists_first`, `exists_second`, `labelledPaths_of_parts`: the two parts of the path, and both
+  together.
 * `exists_paths`: **the paths, with a number `K` that is a power of `L`**, over a base of any
   dimension.  A hypothesis says that each slice of a group lies in one of the sets for which the
   interfaces are typical.
@@ -62,7 +65,7 @@ theorem bounds_of_ne (hk : 2 ≤ k) (hG : Separate G) (hi : ∀ b ∈ G, IsInter
     intro w hw
     rw [he]
     exact (Heights.abs_jump_compose_le P (one_le_two.trans hk) hG.isFamily hi hw).trans
-      (Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _) fun b hb _ ↦
+      (Finset.sum_le_sum_of_subset_of_nonneg (@Finset.filter_subset _ _ (_) _) fun b hb _ ↦
         Heights.excess_nonneg (hG.1 b hb).config)
   rw [← he]
   rcases lt_or_ge z 0 with h₀ | h₀
@@ -501,8 +504,390 @@ section Main
 
 variable {m : ℕ}
 
+/-- At most `N` pairs of a group and a floor change a given cell, if the group has excess at most
+`x` and the height of the floor is at most `B`. -/
+def FewKeys (k : ℕ) (x : ℝ) (B N : ℕ) : Prop :=
+  ∀ (u : Cell k) (A : Finset (Finset (Cell k → Col) × ℤ)), (∀ q ∈ A, IsStd plaqs (root k) q.1 ∧
+    (∀ b ∈ q.1, IsStandard b ∧ IsInterface b) ∧ GroupAround q.1 u ∧
+      (groupExcess q.1 : ℝ) ≤ x ∧ -(B : ℤ) ≤ q.2 ∧ q.2 ≤ B) → A.card ≤ N
+
+/-- **What the paths need to know of the interfaces in `T`.**  They are typical, and their groups
+are small: `l` is the scale, `M` bounds the excess of a group and `r` its diameter, and `a * l`
+bounds what is seen from it.  The numbers `B` and `n` leave room in the region `D` of height `R`. -/
+structure Small (a ρ R l : ℝ) (L H₀ r M B n : ℕ) (Q : Finset (Site (m + 1)))
+    (D : Finset (Site (m + 1 + 1))) (𝒥 : Finset (Finset (Cell (m + 1))))
+    (T : Finset (Finset (Site (m + 1 + 1)))) : Prop where
+  region : IsRegion Q H₀ R D
+  high : R ≤ H₀
+  low : ρ ≤ B
+  room : (B : ℝ) + 3 * M + n + 6 ≤ R
+  flat : ∀ U ∈ T, U ∈ flatInterfaces (cylinder Q H₀ H₀)
+  typical : ∀ U ∈ T, IsTypical l ρ l 𝒥 U
+  remove_mem : ∀ U ∈ T, ∀ G ∈ groupsOf U, remove U G ∈ T
+  allowed : ∀ U ∈ T, ∀ G ∈ groupsOf U, IsAllowed Q L G
+  excess_le : ∀ U ∈ T, ∀ G ∈ groupsOf U, groupExcess G ≤ (M : ℤ)
+  diam : ∀ U ∈ T, ∀ G ∈ groupsOf U, ∀ v ∈ covered G, ∀ w ∈ covered G, ∀ i,
+    v i - w i ≤ (r : ℤ)
+  seen_le : ∀ U ∈ T, ∀ G ∈ groupsOf U, ∀ I : Finset (Cell (m + 1)), I.card ≤ r + 1 →
+    seenBound (m + 1) * ((nearCells G).card + l) + seenBound (m + 1) * (I.card + l) ≤ a * l
+  /-- Each slice of a group lies in one of the sets in `𝒥`. -/
+  rows : ∀ J ⊆ Q, (∀ v ∈ J, ∀ w ∈ J, v 0 = w 0) →
+    (∀ v ∈ J, ∀ w ∈ J, ∀ i, v i - w i ≤ (r : ℤ)) → ∃ I ∈ 𝒥, J ⊆ I ∧ I.card ≤ r + 1
+
+section Small
+
+variable {a ρ R l β : ℝ} {L H₀ r M B n : ℕ} {Q : Finset (Site (m + 1))}
+  {D : Finset (Site (m + 1 + 1))} {𝒥 : Finset (Finset (Cell (m + 1)))}
+  {T : Finset (Finset (Site (m + 1 + 1)))} {U : Finset (Site (m + 1 + 1))}
+  {G : Finset (Cell (m + 1) → Col)}
+
+theorem Small.slab_le (h : Small a ρ R l L H₀ r M B n Q D 𝒥 T) : ρ ≤ R := by
+  linarith [h.low, h.room, Nat.cast_nonneg (α := ℝ) M, Nat.cast_nonneg (α := ℝ) n]
+
+theorem Small.inSlab (hk : 2 ≤ m + 1) (h : Small a ρ R l L H₀ r M B n Q D 𝒥 T) (hU : U ∈ T) :
+    InSlab ρ U :=
+  TypicalInterfaces.IsTypical.inSlab hk (h.flat U hU) (h.typical U hU)
+
+theorem Small.inside (hk : 2 ≤ m + 1) (h : Small a ρ R l L H₀ r M B n Q D 𝒥 T) (hU : U ∈ T) :
+    U ⊆ D :=
+  RearrangePaths.subset_region ((Frame.mem_flatInterfaces hk).1 (h.flat U hU)).1 (h.inSlab hk hU)
+    h.region h.slab_le
+
+theorem Small.subset_capped (h : Small a ρ R l L H₀ r M B n Q D 𝒥 T) :
+    T ⊆ capped M (cylinder Q H₀ H₀) := fun U hU ↦
+  RearrangePaths.mem_capped.2 ⟨h.flat U hU, h.excess_le U hU⟩
+
+theorem Small.standard (h : Small a ρ R l L H₀ r M B n Q D 𝒥 T) (hU : U ∈ T)
+    (hG : G ∈ groupsOf U) : ∀ b ∈ G, IsStandard b ∧ IsInterface b := fun b hb ↦
+  ⟨(h.allowed U hU G hG).separate.1 b hb, (h.allowed U hU G hG).connected b hb⟩
+
+/-- Each slice of a group lies in one of the sets in `𝒥`. -/
+theorem Small.exists_slice (hk : 2 ≤ m + 1) (h : Small a ρ R l L H₀ r M B n Q D 𝒥 T) (hU : U ∈ T)
+    (hG : G ∈ groupsOf U) (l' : Slide.Label m) :
+    ∃ I ∈ 𝒥, Slide.slice (rise G) (covered G) l' ⊆ I ∧ I.card ≤ r + 1 := by
+  have hsub : Slide.slice (rise G) (covered G) l' ⊆ covered G :=
+    (Finset.filter_subset _ _).trans (Slide.swept_subset l'.back l'.level)
+  exact h.rows _ (hsub.trans (covered_subset hk (h.allowed U hU G hG)))
+    (fun v hv w hw ↦ (Finset.mem_filter.1 hv).2.trans (Finset.mem_filter.1 hw).2.symm)
+    fun v hv w hw ↦ h.diam U hU G hG v (hsub hv) w (hsub hw)
+
+/-- The loss of an interface near a group and near a set `J`. -/
+theorem Small.loss_bound (hk : 2 ≤ m + 1) (h : Small a ρ R l L H₀ r M B n Q D 𝒥 T) (hl : 1 ≤ l)
+    (hn : l ≤ n) (hβ₄ : 4 ≤ β)
+    (hβ : 4 * (16 * (((m + 1 : ℕ) : ℝ) + 1) ^ 2 + ((m + 1 : ℕ) : ℝ) + 2) ≤ β)
+    (hD : (D.card : ℝ) ≤ Real.exp ((((m + 1 : ℕ) : ℝ) + 2) * l)) (hU : U ∈ T)
+    (hG : G ∈ groupsOf U) {J I : Finset (Cell (m + 1))} (hI : I ∈ 𝒥) (hJI : J ⊆ I)
+    (hIc : I.card ≤ r + 1) :
+    loss β (SweepPaths.nearby (nearCells G ∪ J) 1) n (visible D (spins (ground (m + 1)) U)) ≤
+      (3 ^ (m + 1) * Real.exp 1 * a + 1) * l := by
+  have h₁ := loss_le hk hβ₄ (h.flat U hU) hG (h.typical U hU) hI hJI D n
+  have h₂ := far_term_le (k := m + 1) (β := β) hl hn hD
+    (PathLoss.card_visible_le_card D (spins (ground (m + 1)) U)) hβ
+  have h₃ : (0 : ℝ) ≤ 3 ^ (m + 1) * Real.exp 1 := by positivity
+  have h₄ := mul_le_mul_of_nonneg_left (h.seen_le U hU G hG I hIc) h₃
+  have h₅ : (3 ^ (m + 1) * Real.exp 1 * a + 1) * l =
+      3 ^ (m + 1) * Real.exp 1 * (a * l) + l := by ring
+  rw [h₅]
+  linarith
+
+/-- The groups of the interfaces in `T` satisfy what is needed to lower them. -/
+theorem Small.setting (hk : 2 ≤ m + 1) (h : Small a ρ R l L H₀ r M B n Q D 𝒥 T) {M' N : ℕ}
+    (hM' : FewKeys (m + 1) l B M') (hN : Real.exp 3 * (a * l) ≤ N) :
+    SweepPaths.Setting (ground (m + 1)) D (T.sigma groupsOf) key (fun q ↦ rise q.1)
+      (fun q ↦ covered q.1) (fun q ↦ nearCells q.1) (fun q ↦ irregular q.1) (fun q ↦ q.2)
+      (fun i ↦ signs (columns (remove i.1 i.2))) (fun i ↦ signs (columns i.1)) M B
+      ((2 * r + 1) ^ (m + 1)) M' N := by
+  refine GroupSetting.setting hk (Λ₀ := cylinder Q H₀ H₀) (D := D) (𝒯 := T)
+    (fun U hU ↦ h.flat U hU) (H := M) (B := B) (R := (2 * r + 1) ^ (m + 1)) (M := M') (N := N)
+    (fun i hi ↦ ?_) (fun i hi v ↦ ?_) (fun i hi ↦ ?_) (fun i hi ↦ ?_) (fun i hi x hx hxG ↦ ?_)
+    (fun u A hA ↦ ?_) (fun i hi l' _ Q' hQ' ↦ ?_)
+  · obtain ⟨hU, hG⟩ := Finset.mem_sigma.1 hi
+    exact h.inside hk (h.remove_mem i.1 hU i.2 hG)
+  · obtain ⟨hU, hG⟩ := Finset.mem_sigma.1 hi
+    have ha := h.allowed i.1 hU i.2 hG
+    exact (abs_rise_le hk ha.separate ha.connected v).trans (h.excess_le i.1 hU i.2 hG)
+  · obtain ⟨hU, hG⟩ := Finset.mem_sigma.1 hi
+    exact card_le_of_diam (h.diam i.1 hU i.2 hG)
+  · obtain ⟨hU, hG⟩ := Finset.mem_sigma.1 hi
+    exact window_of_inSlab (h.inSlab hk (h.remove_mem i.1 hU i.2 hG)) h.low
+  · obtain ⟨hU, hG⟩ := Finset.mem_sigma.1 hi
+    by_contra hcon
+    refine hx (mem_region h.region h.high (covered_subset hk (h.allowed i.1 hU i.2 hG) hxG)
+      (N := (B : ℤ) + M + 1) (abs_le.2 (by constructor <;> omega)) ?_)
+    push_cast
+    linarith [h.room, Nat.cast_nonneg (α := ℝ) M, Nat.cast_nonneg (α := ℝ) n]
+  · refine hM' u A fun q hq ↦ ?_
+    obtain ⟨i, hi, e, hu⟩ := hA q hq
+    obtain ⟨hU, hG⟩ := Finset.mem_sigma.1 hi
+    have ha := h.allowed i.1 hU i.2 hG
+    rw [← e] at hu ⊢
+    exact ⟨ha.std, h.standard hU hG, Groups.groupAround_of_ne hk ha.separate
+      ((GroupSetting.mem_covered hk ha.separate).1 hu), (h.typical i.1 hU).excess_le i.2 hG,
+      floorOf_bounds hk (h.flat i.1 hU) hG
+        (window_of_inSlab (h.inSlab hk (h.remove_mem i.1 hU i.2 hG)) h.low)⟩
+  · obtain ⟨hU, hG⟩ := Finset.mem_sigma.1 hi
+    obtain ⟨I, hI, hJI, hIc⟩ := h.exists_slice hk hU hG l'
+    rw [columns_remove hk (h.flat i.1 hU) i.2]
+    refine GroupLoad.area_near_le hk (walls_of_interface hk (h.flat i.1 hU)).1 hG
+      (over_le hk (h.flat i.1 hU) hG) (h.typical i.1 hU) hI hJI ?_ hQ'
+    exact (mul_le_mul_of_nonneg_left (h.seen_le i.1 hU i.2 hG I hIc) (Real.exp_pos 3).le).trans hN
+
+end Small
+
+/-- **The first part of the paths: probability and loss.** -/
+theorem exists_first (hk : 2 ≤ m + 1) : ∃ c : ℝ, 0 < c ∧
+    ∀ {a ρ R l β : ℝ} {L H₀ r M B n : ℕ} {Q : Finset (Site (m + 1))}
+      {D : Finset (Site (m + 1 + 1))} {𝒥 : Finset (Finset (Cell (m + 1)))}
+      {T : Finset (Finset (Site (m + 1 + 1)))}, Small a ρ R l L H₀ r M B n Q D 𝒥 T →
+      (M : ℝ) ≤ l → 1 ≤ l → l ≤ n → 4 ≤ β → 64 * ((m + 1 + 1 : ℕ) : ℝ) ≤ β →
+      4 * (16 * (((m + 1 : ℕ) : ℝ) + 1) ^ 2 + ((m + 1 : ℕ) : ℝ) + 2) ≤ β →
+      (D.card : ℝ) ≤ Real.exp ((((m + 1 : ℕ) : ℝ) + 2) * l) →
+      ∀ U ∈ T, ∀ G ∈ groupsOf U, ∀ J I : Finset (Cell (m + 1)), I ∈ 𝒥 → J ⊆ I → I.card ≤ r + 1 →
+        ∀ j ≤ RearrangePaths.steps ⟨U, G⟩,
+          massOf β (ground (m + 1)) D U ≤
+              Real.exp (c * β * ((6 + (3 ^ (m + 1) * Real.exp 1 * a + 1)) * l)) *
+                massOf β (ground (m + 1)) D (RearrangePaths.path ⟨U, G⟩ j) ∧
+            loss β (SweepPaths.nearby (nearCells G ∪ J) 1) n
+                (visible D (spins (ground (m + 1)) (RearrangePaths.path ⟨U, G⟩ j))) ≤
+              c * ((6 + (3 ^ (m + 1) * Real.exp 1 * a + 1)) * l) := by
+  obtain ⟨c, hc, hmass⟩ := PathMass.exists_massOf_and_loss_le (k := m + 1) (by omega)
+  refine ⟨c, hc, ?_⟩
+  intro a ρ R l β L H₀ r M B n Q D 𝒥 T h hMl hl hn hβ₄ hβ₁ hβ₂ hD U hU G hG J I hI hJI hIc j hj
+  have h₀ := h.loss_bound hk hl hn hβ₄ hβ₂ hD hU hG hI hJI hIc
+  obtain ⟨A, hA⟩ : ∃ A : ℝ, A = 3 ^ (m + 1) * Real.exp 1 * a + 1 := ⟨_, rfl⟩
+  rw [← hA] at h₀ ⊢
+  have hflat := h.flat U hU
+  have hslab := h.inSlab hk hU
+  have hWD : RearrangePaths.path ⟨U, G⟩ j ⊆ D :=
+    Bubbles.symmDiff_subset (h.inside hk hU) ((Rearrange.beginning_subset hj).trans
+      (RearrangePaths.flips_subset hk hflat hG hslab h.region h.slab_le))
+  have hcost : cost (ground (m + 1)) D (RearrangePaths.path ⟨U, G⟩ j) ≤
+      cost (ground (m + 1)) D U + 6 * M := by
+    have h₁ := RearrangePaths.cost_path_le hk hflat hG D hj
+    have h₂ := h.excess_le U hU G hG
+    omega
+  have hroom : (B : ℝ) + ((0 : ℕ) : ℝ) + n + 5 ≤ R := by
+    rw [Nat.cast_zero]
+    linarith [h.room, Nat.cast_nonneg (α := ℝ) M]
+  obtain ⟨h₁, h₂⟩ := hmass (B := Q) (Q := SweepPaths.nearby (nearCells G ∪ J) 1) (s := B)
+    (T := 0) (n := n) (m := 6 * M) (g := 0) hβ₁ h.region h.high (h.inside hk hU) hWD
+    (shifted_path hk hflat hG hj J)
+    (fun v ↦ le_of_eq (by rw [Pi.zero_apply, abs_zero, Nat.cast_zero]))
+    (abs_le_of_inSlab hslab h.low) (abs_le_of_inSlab (inSlab_path hk hflat hG hslab hj) h.low)
+    hroom hcost
+  have h₃ : ((6 * M : ℕ) : ℝ) + loss β (SweepPaths.nearby (nearCells G ∪ J) 1) n
+      (visible D (spins (ground (m + 1)) U)) ≤ (6 + A) * l := by
+    push_cast
+    linarith
+  exact ⟨h₁.trans (mul_le_mul_of_nonneg_right (Real.exp_le_exp.2
+    (mul_le_mul_of_nonneg_left h₃ (mul_nonneg hc.le (by linarith)))) (Bubbles.massOf_pos _).le),
+    h₂.trans (mul_le_mul_of_nonneg_left h₃ hc.le)⟩
+
+/-- **The second part of the paths: the groups are lowered.** -/
+theorem exists_second (hk : 2 ≤ m + 1) : ∃ c : ℝ, 0 < c ∧
+    ∀ {a ρ R l β E : ℝ} {L H₀ r M B n M' N K : ℕ} {Q : Finset (Site (m + 1))}
+      {D : Finset (Site (m + 1 + 1))} {𝒥 : Finset (Finset (Cell (m + 1)))}
+      {T : Finset (Finset (Site (m + 1 + 1)))}, Small a ρ R l L H₀ r M B n Q D 𝒥 T →
+      FewKeys (m + 1) l B M' → Real.exp 3 * (a * l) ≤ N → 64 * ((m + 1 + 1 : ℕ) : ℝ) ≤ β →
+      (∀ U ∈ T, ∀ G ∈ groupsOf U, ∀ J I : Finset (Cell (m + 1)), I ∈ 𝒥 → J ⊆ I →
+        I.card ≤ r + 1 → loss β (SweepPaths.nearby (nearCells G ∪ J) 1) n
+          (visible D (spins (ground (m + 1))
+            (RearrangePaths.path ⟨U, G⟩ (RearrangePaths.steps ⟨U, G⟩)))) ≤ E) →
+      Real.exp (c * β * (2 * ((m : ℝ) + 1) * N + E)) ≤ K →
+      2 * M * ((2 * r + 1) ^ (m + 1) * (2 * (B + M + 1))) ≤ K → M' * (2 * M) ≤ K →
+      (2 ^ (Pieces.degree (m + 1) + 1)) ^ ((2 * (m + 1) + 1) * N) ≤ K →
+      ∃ (len : Pairs (m + 1) → ℕ) (V : Pairs (m + 1) → ℕ → Finset (Site (m + 1 + 1)))
+        (x : Pairs (m + 1) → ℕ → Site (m + 1 + 1))
+        (label : Pairs (m + 1) → ℕ → (Finset (Cell (m + 1) → Col) × ℤ) × Slide.Label m),
+        Labelled β (ground (m + 1)) D (T.sigma groupsOf) K len V x label ∧
+          ∀ i ∈ T.sigma groupsOf, spins (ground (m + 1)) (V i 0) =
+              stack (raised (signs (columns (remove i.1 i.2))) (rise i.2)) ∧
+            spins (ground (m + 1)) (V i (len i)) = stack (signs (columns (remove i.1 i.2))) := by
+  obtain ⟨c, hc, hmass⟩ := SweepMass.exists_mass_le.{0, 0} m
+  refine ⟨c, hc, ?_⟩
+  intro a ρ R l β E L H₀ r M B n M' N K Q D 𝒥 T h hM' hN hβ hE hK₀ hK₁ hK₂ hK₃
+  have hset := h.setting hk hM' hN
+  have hmB := hmass hset (E := E) (P := (↑Q : Set (Site (m + 1)))) (n := n) (K := K) hβ
+    h.region.escapes
+    (fun x hx ↦ Finset.mem_coe.2 (Frame.mem_cylinder.1 (h.region.inside hx)).2)
+    (fun x hx hxN ↦ mem_region h.region h.high (Finset.mem_coe.1 hx) hxN (by
+      push_cast
+      linarith [h.room]))
+    (fun i hi l' _ W₀ _ h₀ ↦ by
+      obtain ⟨hU, hG⟩ := Finset.mem_sigma.1 hi
+      obtain ⟨I, hI, hJI, hIc⟩ := h.exists_slice hk hU hG l'
+      have e : W₀ = RearrangePaths.path ⟨i.1, i.2⟩ (RearrangePaths.steps ⟨i.1, i.2⟩) :=
+        GroupSetting.spins_injective (h₀.trans (spins_rearranged hk (h.flat i.1 hU) hG).symm)
+      rw [e]
+      exact hE i.1 hU i.2 hG _ I hI hJI hIc)
+    hK₀
+  obtain ⟨len, V, x, label, hlab, hends⟩ := hset.exists_labelled hmB hK₁ hK₂ hK₃
+  exact ⟨len, V, x, label, hlab, hends⟩
+
+/-- **Both parts together.** -/
+theorem labelledPaths_of_parts (hk : 2 ≤ m + 1) {β : ℝ} {Λ D : Finset (Site (m + 1 + 1))}
+    {T : Finset (Finset (Site (m + 1 + 1)))} {K₁ K₂ : ℕ} {Lab : Type} {len : Pairs (m + 1) → ℕ}
+    {V : Pairs (m + 1) → ℕ → Finset (Site (m + 1 + 1))}
+    {x : Pairs (m + 1) → ℕ → Site (m + 1 + 1)} {label : Pairs (m + 1) → ℕ → Lab}
+    (hflat : ∀ U ∈ T, U ∈ flatInterfaces Λ)
+    (hA : Labelled β (ground (m + 1)) D (T.sigma groupsOf) K₁ RearrangePaths.steps
+      RearrangePaths.path RearrangePaths.flipped RearrangePaths.label)
+    (hB : Labelled β (ground (m + 1)) D (T.sigma groupsOf) K₂ len V x label)
+    (hends : ∀ i ∈ T.sigma groupsOf, spins (ground (m + 1)) (V i 0) =
+        stack (raised (signs (columns (remove i.1 i.2))) (rise i.2)) ∧
+      spins (ground (m + 1)) (V i (len i)) = stack (signs (columns (remove i.1 i.2)))) :
+    LabelledPaths β D T ((K₁ + 1) * (K₂ + 1)) (fun i ↦ RearrangePaths.steps i + len i)
+      (joined RearrangePaths.steps RearrangePaths.path V)
+      (joined RearrangePaths.steps RearrangePaths.flipped x)
+      (joined RearrangePaths.steps (fun i j ↦
+        (Sum.inl (RearrangePaths.label i j) : (Finset (Cell (m + 1) → Col) × ℤ × ℕ) ⊕ Lab))
+        fun i j ↦ Sum.inr (label i j)) := by
+  have hjoin : ∀ i ∈ T.sigma groupsOf,
+      RearrangePaths.path i (RearrangePaths.steps i) = V i 0 := by
+    intro i hi
+    obtain ⟨hU, hG⟩ := Finset.mem_sigma.1 hi
+    exact GroupSetting.spins_injective
+      ((spins_rearranged hk (hflat i.1 hU) hG).trans (hends i hi).1.symm)
+  have hglue := hA.glue hB hjoin
+  exact
+    { first := fun i hi ↦ (Bubbles.joined_first (hjoin i hi)).trans (RearrangePaths.path_zero i)
+      last := fun i hi ↦ (Bubbles.joined_last (m := RearrangePaths.steps)
+        (x := RearrangePaths.path) (y := V) (i := i) len).trans
+          (GroupSetting.eq_remove (hends i hi).2)
+      short := hglue.short
+      inside := hglue.inside
+      step := hglue.step
+      mass := hglue.mass
+      starts := hglue.starts
+      labels := hglue.labels
+      sets := hglue.sets }
+
+/-- **Typical interfaces have small groups.** -/
+theorem small_typical (hk : 2 ≤ m + 1) {c C l R : ℝ} {L H₀ r M B n : ℕ}
+    {Q : Finset (Site (m + 1))} {D : Finset (Site (m + 1 + 1))}
+    {𝒥 : Finset (Finset (Cell (m + 1)))} (hc : 0 ≤ c)
+    (hbox : ∀ G : Finset (Cell (m + 1) → Col), IsStd plaqs (root (m + 1)) G →
+      (∀ b ∈ G, IsStandard b ∧ IsInterface b) → ∀ x y, GroupAround G x → GroupAround G y →
+        dist x y ≤ c * ((∑ b ∈ G, Walls.excess b : ℤ) : ℝ))
+    (hl : l = Real.log L) (hl₁ : 1 ≤ l) (hM : M = ⌊l⌋₊) (hS : Sizes (m + 1) L H₀ L Q)
+    (hD : IsRegion Q H₀ R D) (hR : R ≤ H₀) (hB : C * l / 8 - 1 ≤ B)
+    (hroom : (B : ℝ) + 3 * M + n + 6 ≤ R) (hr₁ : c * l ≤ r) (hr₂ : (r : ℝ) ≤ (c + 1) * l)
+    (hrows : ∀ J ⊆ Q, (∀ v ∈ J, ∀ w ∈ J, v 0 = w 0) →
+      (∀ v ∈ J, ∀ w ∈ J, ∀ i, v i - w i ≤ (r : ℤ)) → ∃ I ∈ 𝒥, J ⊆ I ∧ I.card ≤ r + 1) :
+    Small (seenBound (m + 1) * (3 / 2 * 3 ^ (m + 1) + 1) + seenBound (m + 1) * (c + 3))
+      (C * l / 8 - 1) R l L H₀ r M B n Q D 𝒥 (typicalInterfaces C L 𝒥 (cylinder Q H₀ H₀)) := by
+  have hl₀ : 0 ≤ l := by linarith
+  obtain ⟨T, hT⟩ : ∃ T, T = typicalInterfaces C L 𝒥 (cylinder Q H₀ H₀) := ⟨_, rfl⟩
+  rw [← hT]
+  have htyp : ∀ U ∈ T, U ∈ capped L (cylinder Q H₀ H₀) ∧ IsTypical l (C * l / 8 - 1) l 𝒥 U := by
+    intro U hU
+    rw [hT] at hU
+    rw [hl]
+    exact mem_typicalInterfaces.1 hU
+  have hallow : ∀ U ∈ T, ∀ G ∈ groupsOf U, IsAllowed Q L G := fun U hU G hG ↦
+    isAllowed_of_mem hk hS (htyp U hU).1 hG
+  have hexc : ∀ U ∈ T, ∀ G ∈ groupsOf U, (groupExcess G : ℝ) ≤ l := fun U hU G hG ↦
+    (htyp U hU).2.excess_le G hG
+  have hstd : ∀ U ∈ T, ∀ G ∈ groupsOf U, ∀ b ∈ G, IsStandard b ∧ IsInterface b :=
+    fun U hU G hG b hb ↦ ⟨(hallow U hU G hG).separate.1 b hb, (hallow U hU G hG).connected b hb⟩
+  refine
+    { region := hD
+      high := hR
+      low := hB
+      room := hroom
+      flat := fun U hU ↦ flat_of_mem_capped (htyp U hU).1
+      typical := fun U hU ↦ (htyp U hU).2
+      remove_mem := fun U hU G hG ↦ ?_
+      allowed := hallow
+      excess_le := fun U hU G hG ↦ ?_
+      diam := fun U hU G hG v hv w hw i ↦ ?_
+      seen_le := fun U hU G hG I hI ↦ ?_
+      rows := hrows }
+  · rw [hT] at hU ⊢
+    exact TypicalInterfaces.remove_mem hk hS hU hG
+  · have h : groupExcess G ≤ ⌊l⌋ := Int.le_floor.2 (hexc U hU G hG)
+    rwa [← Int.natCast_floor_eq_floor hl₀, ← hM] at h
+  · have ha := hallow U hU G hG
+    have h₁ := Groups.groupAround_of_ne hk ha.separate
+      ((GroupSetting.mem_covered hk ha.separate).1 hv)
+    have h₂ := Groups.groupAround_of_ne hk ha.separate
+      ((GroupSetting.mem_covered hk ha.separate).1 hw)
+    have h₃ : dist v w ≤ c * (groupExcess G : ℝ) := hbox G ha.std (hstd U hU G hG) v w h₁ h₂
+    have h₄ : c * (groupExcess G : ℝ) ≤ c * l := mul_le_mul_of_nonneg_left (hexc U hU G hG) hc
+    have h₅ := (dist_le_pi_dist v w i).trans ((h₃.trans h₄).trans hr₁)
+    rw [Int.dist_eq] at h₅
+    have h₆ : ((v i : ℤ) : ℝ) - ((w i : ℤ) : ℝ) ≤ (r : ℝ) := (le_abs_self _).trans h₅
+    exact_mod_cast h₆
+  · obtain ⟨σ, hσ⟩ : ∃ σ, σ = seenBound (m + 1) := ⟨_, rfl⟩
+    have hσ₀ : 0 ≤ σ := by
+      rw [hσ]
+      exact GroupLoad.seenBound_nonneg (m + 1)
+    obtain ⟨a₁, ha₁⟩ : ∃ a₁ : ℝ, a₁ = 3 / 2 * 3 ^ (m + 1) := ⟨_, rfl⟩
+    have ha₁₀ : 0 ≤ a₁ := by
+      rw [ha₁]
+      positivity
+    have h₀ : ((nearCells G).card : ℝ) ≤ a₁ * l := by
+      refine (card_nearCells_le fun b hb ↦ (hstd U hU G hG b hb).1.config).trans ?_
+      rw [← ha₁]
+      exact mul_le_mul_of_nonneg_left (hexc U hU G hG) ha₁₀
+    have h₁ : (I.card : ℝ) ≤ r + 1 := by exact_mod_cast hI
+    have h₂ : ((nearCells G).card : ℝ) + l ≤ (a₁ + 1) * l := by linarith
+    have h₃ : (I.card : ℝ) + l ≤ (c + 3) * l := by linarith
+    have h₄ : (σ * (a₁ + 1) + σ * (c + 3)) * l = σ * ((a₁ + 1) * l) + σ * ((c + 3) * l) := by
+      ring
+    rw [← hσ, ← ha₁, h₄]
+    exact add_le_add (mul_le_mul_of_nonneg_left h₂ hσ₀) (mul_le_mul_of_nonneg_left h₃ hσ₀)
+
+/-- The numbers that belong to the scale `l`. -/
+theorem exists_numbers {C l a : ℝ} (hl : 1 ≤ l) (hC : 100 ≤ C) (ha : 0 ≤ a) : ∃ B n N : ℕ,
+    C * l / 8 - 1 ≤ B ∧ (B : ℝ) ≤ C * l / 8 + 1 ∧ l ≤ n ∧
+      (B : ℝ) + 3 * ⌊l⌋₊ + n + 6 ≤ C * l / 2 ∧ Real.exp 3 * (a * l) ≤ N ∧
+        (N : ℝ) ≤ (Real.exp 3 * a + 1) * l := by
+  have hl₀ : 0 ≤ l := by linarith
+  have hCl : 100 * l ≤ C * l := mul_le_mul_of_nonneg_right hC hl₀
+  have h₁ := Nat.le_ceil (C * l / 8)
+  have h₂ := Nat.ceil_lt_add_one (a := C * l / 8) (by linarith)
+  have h₃ := Nat.le_ceil l
+  have h₄ := Nat.ceil_lt_add_one hl₀
+  have h₅ := Nat.floor_le hl₀
+  have h₆ := Nat.ceil_lt_add_one (a := Real.exp 3 * (a * l))
+    (mul_nonneg (Real.exp_pos 3).le (mul_nonneg ha hl₀))
+  have h₇ : (Real.exp 3 * a + 1) * l = Real.exp 3 * (a * l) + l := by ring
+  refine ⟨⌈C * l / 8⌉₊, ⌈l⌉₊, ⌈Real.exp 3 * (a * l)⌉₊, ?_, h₂.le, h₃, ?_, Nat.le_ceil _, ?_⟩
+  · linarith
+  · linarith
+  · rw [h₇]
+    linarith
+
+/-- The number `K` of the paths is a power of `L`. -/
+theorem product_le {L K₁ K₂ : ℕ} {b₁ b₂ g β l y : ℝ} (hL : (0 : ℝ) < L) (hl : l = Real.log L)
+    (hy : y = β * l) (hy₁ : 1 ≤ y) (hb₁ : 0 ≤ b₁) (hb₂ : 0 ≤ b₂) (hg : 0 ≤ g)
+    (hK₁ : K₁ = ⌈Real.exp (b₁ * y)⌉₊) (hK₂ : K₂ = ⌈Real.exp (b₂ * y)⌉₊) :
+    (((K₁ + 1) * (K₂ + 1) : ℕ) : ℝ) ≤ (L : ℝ) ^ ((b₁ + b₂ + g + 100) * β) := by
+  have hy₀ : 0 ≤ y := by linarith
+  have h₁ : (K₁ : ℝ) + 1 ≤ Real.exp (b₁ * y + 2) := by
+    rw [hK₁]
+    exact ceil_exp_le (mul_nonneg hb₁ hy₀)
+  have h₂ : (K₂ : ℝ) + 1 ≤ Real.exp (b₂ * y + 2) := by
+    rw [hK₂]
+    exact ceil_exp_le (mul_nonneg hb₂ hy₀)
+  have h₃ : (L : ℝ) ^ ((b₁ + b₂ + g + 100) * β) = Real.exp ((b₁ + b₂ + g + 100) * y) := by
+    rw [Real.rpow_def_of_pos hL, ← hl, hy]
+    exact congrArg Real.exp (by ring)
+  have h₄ : b₁ * y + 2 + (b₂ * y + 2) ≤ (b₁ + b₂ + g + 100) * y := by
+    have h₅ : 0 ≤ g * y := mul_nonneg hg hy₀
+    have h₆ : (b₁ + b₂ + g + 100) * y = b₁ * y + b₂ * y + g * y + 100 * y := by ring
+    rw [h₆]
+    linarith
+  rw [h₃]
+  push_cast
+  calc ((K₁ : ℝ) + 1) * ((K₂ : ℝ) + 1) ≤ Real.exp (b₁ * y + 2) * Real.exp (b₂ * y + 2) :=
+        mul_le_mul h₁ h₂ (by positivity) (Real.exp_pos _).le
+    _ = Real.exp (b₁ * y + 2 + (b₂ * y + 2)) := (Real.exp_add _ _).symm
+    _ ≤ Real.exp ((b₁ + b₂ + g + 100) * y) := Real.exp_le_exp.2 h₄
+
 /-- **The paths that remove the groups of typical interfaces.**  The base lies in the box of side
-`L`.  The hypothesis `hrows` says that a set of cells of diameter at most `r` with the same first
+`L`.  The hypothesis on `𝒥` says that a set of cells of diameter at most `r` with the same first
 coordinate is contained in a set of `𝒥`, which has at most `r + 1` members. -/
 theorem exists_paths (hk : 2 ≤ m + 1) : ∃ c₁ c : ℝ, 0 ≤ c₁ ∧ 1 ≤ c ∧
     ∀ (C β : ℝ) (L H₀ r : ℕ) (Q : Finset (Site (m + 1))) (D : Finset (Site (m + 1 + 1)))
@@ -519,30 +904,20 @@ theorem exists_paths (hk : 2 ≤ m + 1) : ∃ c₁ c : ℝ, 0 ≤ c₁ ∧ 1 ≤
   obtain ⟨c₁, hc₁, hbox⟩ := Groups.exists_box hk
   obtain ⟨c₂, hc₂, hkeys⟩ := exists_card_keys_le hk
   obtain ⟨cA, hcA, hstepA⟩ := RearrangePaths.exists_labelled hk
-  obtain ⟨cM, hcM, hmass⟩ := PathMass.exists_massOf_and_loss_le (k := m + 1) (by omega)
-  obtain ⟨cS, hcS, hmassB⟩ := SweepMass.exists_mass_le.{0, 0} m
+  obtain ⟨cM, hcM, hfirst⟩ := exists_first hk
+  obtain ⟨cS, hcS, hsecond⟩ := exists_second hk
   -- the constants
-  obtain ⟨σ, hσ⟩ : ∃ σ, σ = seenBound (m + 1) := ⟨_, rfl⟩
-  have hσ₀ : 0 ≤ σ := by
-    rw [hσ]
-    exact GroupLoad.seenBound_nonneg (m + 1)
-  obtain ⟨a₁, ha₁⟩ : ∃ a₁ : ℝ, a₁ = 3 / 2 * 3 ^ (m + 1) := ⟨_, rfl⟩
-  have ha₁₀ : 0 ≤ a₁ := by
-    rw [ha₁]
-    positivity
-  obtain ⟨a₃, ha₃⟩ : ∃ a₃ : ℝ, a₃ = σ * (a₁ + 1) + σ * (c₁ + 3) := ⟨_, rfl⟩
+  obtain ⟨a₃, ha₃⟩ : ∃ a₃ : ℝ, a₃ = seenBound (m + 1) * (3 / 2 * 3 ^ (m + 1) + 1) +
+      seenBound (m + 1) * (c₁ + 3) := ⟨_, rfl⟩
   have ha₃₀ : 0 ≤ a₃ := by
+    have h := GroupLoad.seenBound_nonneg (m + 1)
     rw [ha₃]
-    positivity
+    exact add_nonneg (mul_nonneg h (by positivity)) (mul_nonneg h (by linarith))
   obtain ⟨a₄, ha₄⟩ : ∃ a₄ : ℝ, a₄ = Real.exp 3 * a₃ + 1 := ⟨_, rfl⟩
   have ha₄₀ : 0 ≤ a₄ := by
     rw [ha₄]
     positivity
-  obtain ⟨a₅, ha₅⟩ : ∃ a₅ : ℝ, a₅ = 3 ^ (m + 1) * Real.exp 1 * a₃ + 1 := ⟨_, rfl⟩
-  have ha₅₀ : 0 ≤ a₅ := by
-    rw [ha₅]
-    positivity
-  obtain ⟨a₆, ha₆⟩ : ∃ a₆ : ℝ, a₆ = cM * (6 + a₅) := ⟨_, rfl⟩
+  obtain ⟨a₆, ha₆⟩ : ∃ a₆ : ℝ, a₆ = cM * (6 + (3 ^ (m + 1) * Real.exp 1 * a₃ + 1)) := ⟨_, rfl⟩
   have ha₆₀ : 0 ≤ a₆ := by
     rw [ha₆]
     positivity
@@ -565,9 +940,6 @@ theorem exists_paths (hk : 2 ≤ m + 1) : ∃ c₁ c : ℝ, 0 ≤ c₁ ∧ 1 ≤
     rw [he₄]
     positivity
   obtain ⟨b₂, hb₂⟩ : ∃ b₂ : ℝ, b₂ = e₁ + e₂ + (c₂ + 4) + e₄ := ⟨_, rfl⟩
-  have hb₂₀ : 0 ≤ b₂ := by
-    rw [hb₂]
-    positivity
   obtain ⟨g₁, hg₁⟩ : ∃ g₁ : ℝ, g₁ = 64 * ((m + 1 + 1 : ℕ) : ℝ) := ⟨_, rfl⟩
   have hg₁₀ : 0 ≤ g₁ := by
     rw [hg₁]
@@ -577,7 +949,8 @@ theorem exists_paths (hk : 2 ≤ m + 1) : ∃ c₁ c : ℝ, 0 ≤ c₁ ∧ 1 ≤
   have hg₂₀ : 0 ≤ g₂ := by
     rw [hg₂]
     positivity
-  refine ⟨c₁, b₁ + b₂ + g₁ + g₂ + 100, hc₁, by linarith, ?_⟩
+  have hb₂₀ : 0 ≤ b₂ := by linarith
+  refine ⟨c₁, b₁ + b₂ + (g₁ + g₂) + 100, hc₁, by linarith, ?_⟩
   intro C β L H₀ r Q D 𝒥 hC hβ hL hCL hS hD hDcard hr₁ hr₂ hrows
   -- the scale
   obtain ⟨l, hl⟩ : ∃ l, l = Real.log L := ⟨_, rfl⟩
@@ -594,15 +967,14 @@ theorem exists_paths (hk : 2 ≤ m + 1) : ∃ c₁ c : ℝ, 0 ≤ c₁ ∧ 1 ≤
     exact Real.log_le_self hL₀.le
   rw [← hl] at hD hr₁ hr₂
   have hC₁₀₀ : 100 ≤ C := by linarith
-  have hβ₁ : 1 ≤ β := by linarith
   have hβ₀ : 0 ≤ β := by linarith
   obtain ⟨y, hy⟩ : ∃ y, y = β * l := ⟨_, rfl⟩
   have hly : l ≤ y := by
     rw [hy]
-    exact le_mul_of_one_le_left hl₀ hβ₁
+    exact le_mul_of_one_le_left hl₀ (by linarith)
   have hy₁ : 1 ≤ y := hl₁.trans hly
   have hy₀ : 0 ≤ y := by linarith
-  have hCl : 100 * l ≤ C * l := mul_le_mul_of_nonneg_right hC₁₀₀ hl₀
+  have hCl : 0 ≤ C * l := mul_nonneg (by linarith) hl₀
   have hCy : (100 + C) * l ≤ y := by
     rw [hy]
     exact mul_le_mul_of_nonneg_right (by linarith) hl₀
@@ -612,178 +984,55 @@ theorem exists_paths (hk : 2 ≤ m + 1) : ∃ c₁ c : ℝ, 0 ≤ c₁ ∧ 1 ≤
       rw [← sq]
       exact pow_le_pow_right₀ (by linarith) hk
     have h₃ : (L : ℝ) ^ (m + 1) ≤ H₀ := by exact_mod_cast hS.long
-    have h₄ : 0 ≤ C * l := mul_nonneg (by linarith) hl₀
     linarith
-  -- the numbers
-  obtain ⟨M, hM⟩ : ∃ M : ℕ, M = ⌊l⌋₊ := ⟨_, rfl⟩
-  have hMl : (M : ℝ) ≤ l := by
-    rw [hM]
-    exact Nat.floor_le hl₀
-  obtain ⟨ρ, hρ⟩ : ∃ ρ : ℝ, ρ = C * l / 8 - 1 := ⟨_, rfl⟩
-  obtain ⟨B, hB⟩ : ∃ B : ℕ, B = ⌈C * l / 8⌉₊ := ⟨_, rfl⟩
-  have hB₁ : C * l / 8 ≤ B := by
-    rw [hB]
-    exact Nat.le_ceil _
-  have hB₂ : (B : ℝ) ≤ C * l / 8 + 1 := by
-    rw [hB]
-    exact (Nat.ceil_lt_add_one (by linarith)).le
-  have hρB : ρ ≤ B := by linarith
-  have hρR : ρ ≤ C * l / 2 := by linarith
-  obtain ⟨n, hn⟩ : ∃ n : ℕ, n = ⌈l⌉₊ := ⟨_, rfl⟩
-  have hn₁ : l ≤ n := by
-    rw [hn]
-    exact Nat.le_ceil _
-  have hn₂ : (n : ℝ) ≤ l + 1 := by
-    rw [hn]
-    exact (Nat.ceil_lt_add_one hl₀).le
-  have hroom : (B : ℝ) + 3 * M + n + 6 ≤ C * l / 2 := by linarith
-  obtain ⟨N, hN⟩ : ∃ N : ℕ, N = ⌈Real.exp 3 * (a₃ * l)⌉₊ := ⟨_, rfl⟩
-  have hN₁ : Real.exp 3 * (a₃ * l) ≤ N := by
-    rw [hN]
-    exact Nat.le_ceil _
-  have hN₂ : (N : ℝ) ≤ a₄ * l := by
-    have h := (Nat.ceil_lt_add_one (a := Real.exp 3 * (a₃ * l)) (by positivity)).le
-    rw [← hN] at h
-    have h' : a₄ * l = Real.exp 3 * (a₃ * l) + l := by
-      rw [ha₄]
-      ring
+  have hβ₄ : 4 ≤ β := by linarith
+  have hβ₁ : 64 * ((m + 1 + 1 : ℕ) : ℝ) ≤ β := by
+    rw [← hg₁]
     linarith
-  obtain ⟨M', hM'⟩ : ∃ M' : ℕ, M' = ⌊Real.exp (c₂ * l) * (2 * B + 1)⌋₊ := ⟨_, rfl⟩
-  have hM'₁ : (M' : ℝ) ≤ Real.exp (c₂ * l) * (2 * B + 1) := by
-    rw [hM']
-    exact Nat.floor_le (by positivity)
-  -- the typical interfaces
-  obtain ⟨T, hT⟩ : ∃ T, T = typicalInterfaces C L 𝒥 (cylinder Q H₀ H₀) := ⟨_, rfl⟩
-  rw [← hT]
-  have htyp : ∀ U ∈ T, U ∈ capped L (cylinder Q H₀ H₀) ∧ IsTypical l ρ l 𝒥 U := by
-    intro U hU
-    rw [hT] at hU
-    rw [hρ, hl]
-    exact mem_typicalInterfaces.1 hU
-  have hflat : ∀ U ∈ T, U ∈ flatInterfaces (cylinder Q H₀ H₀) := fun U hU ↦
-    flat_of_mem_capped (htyp U hU).1
-  have hrem : ∀ U ∈ T, ∀ G ∈ groupsOf U, remove U G ∈ T := by
-    intro U hU G hG
-    rw [hT] at hU ⊢
-    exact TypicalInterfaces.remove_mem hk hS hU hG
-  have hslab : ∀ U ∈ T, InSlab ρ U := fun U hU ↦
-    TypicalInterfaces.IsTypical.inSlab hk (hflat U hU) (htyp U hU).2
-  have hallow : ∀ U ∈ T, ∀ G ∈ groupsOf U, IsAllowed Q L G := fun U hU G hG ↦
-    isAllowed_of_mem hk hS (htyp U hU).1 hG
-  have hexc : ∀ U ∈ T, ∀ G ∈ groupsOf U, groupExcess G ≤ (M : ℤ) := by
-    intro U hU G hG
-    have h : groupExcess G ≤ ⌊l⌋ := Int.le_floor.2 ((htyp U hU).2.excess_le G hG)
-    rwa [← Int.natCast_floor_eq_floor hl₀, ← hM] at h
-  have hexc' : ∀ U ∈ T, ∀ G ∈ groupsOf U, (groupExcess G : ℝ) ≤ l := fun U hU G hG ↦
-    (htyp U hU).2.excess_le G hG
-  have hcapM : T ⊆ capped M (cylinder Q H₀ H₀) := fun U hU ↦
-    RearrangePaths.mem_capped.2 ⟨hflat U hU, hexc U hU⟩
-  have hUD : ∀ U ∈ T, U ⊆ D := fun U hU ↦
-    RearrangePaths.subset_region ((Frame.mem_flatInterfaces hk).1 (hflat U hU)).1 (hslab U hU) hD
-      hρR
-  -- the cells of a group
-  have hstd : ∀ U ∈ T, ∀ G ∈ groupsOf U, ∀ b ∈ G, IsStandard b ∧ IsInterface b :=
-    fun U hU G hG b hb ↦ ⟨(hallow U hU G hG).separate.1 b hb, (hallow U hU G hG).connected b hb⟩
-  have hdiam : ∀ U ∈ T, ∀ G ∈ groupsOf U, ∀ v ∈ covered G, ∀ w ∈ covered G, ∀ i,
-      v i - w i ≤ (r : ℤ) := by
-    intro U hU G hG v hv w hw i
-    have ha := hallow U hU G hG
-    have h₁ := Groups.groupAround_of_ne hk ha.separate
-      ((GroupSetting.mem_covered hk ha.separate).1 hv)
-    have h₂ := Groups.groupAround_of_ne hk ha.separate
-      ((GroupSetting.mem_covered hk ha.separate).1 hw)
-    have h₃ : dist v w ≤ c₁ * (groupExcess G : ℝ) := hbox G ha.std (hstd U hU G hG) v w h₁ h₂
-    have h₄ : c₁ * (groupExcess G : ℝ) ≤ c₁ * l :=
-      mul_le_mul_of_nonneg_left (hexc' U hU G hG) hc₁
-    have h₅ := (dist_le_pi_dist v w i).trans ((h₃.trans h₄).trans hr₁)
-    rw [Int.dist_eq] at h₅
-    have h₆ : ((v i : ℤ) : ℝ) - ((w i : ℤ) : ℝ) ≤ (r : ℝ) := (le_abs_self _).trans h₅
-    exact_mod_cast h₆
-  have hnear : ∀ U ∈ T, ∀ G ∈ groupsOf U, ((nearCells G).card : ℝ) ≤ a₁ * l := by
-    intro U hU G hG
-    refine (card_nearCells_le fun b hb ↦ (hstd U hU G hG b hb).1.config).trans ?_
-    rw [← ha₁]
-    exact mul_le_mul_of_nonneg_left (hexc' U hU G hG) ha₁₀
-  have hseen : ∀ U ∈ T, ∀ G ∈ groupsOf U, ∀ I : Finset (Cell (m + 1)), I.card ≤ r + 1 →
-      seenBound (m + 1) * ((nearCells G).card + l) + seenBound (m + 1) * (I.card + l) ≤
-        a₃ * l := by
-    intro U hU G hG I hI
-    have h₁ : (I.card : ℝ) ≤ r + 1 := by exact_mod_cast hI
-    have h₂ : ((nearCells G).card : ℝ) + l ≤ (a₁ + 1) * l := by linarith [hnear U hU G hG]
-    have h₃ : (I.card : ℝ) + l ≤ (c₁ + 3) * l := by linarith
-    have h₄ : a₃ * l = σ * ((a₁ + 1) * l) + σ * ((c₁ + 3) * l) := by
-      rw [ha₃]
-      ring
-    rw [← hσ, h₄]
-    exact add_le_add (mul_le_mul_of_nonneg_left h₂ hσ₀) (mul_le_mul_of_nonneg_left h₃ hσ₀)
-  -- the loss of an interface
+  have hβ₂ : 4 * (16 * (((m + 1 : ℕ) : ℝ) + 1) ^ 2 + ((m + 1 : ℕ) : ℝ) + 2) ≤ β := by
+    rw [← hg₂]
+    linarith
   have hDexp : (D.card : ℝ) ≤ Real.exp ((((m + 1 : ℕ) : ℝ) + 2) * l) := by
     have h₁ : (D.card : ℝ) ≤ (L : ℝ) ^ (m + 1 + 2) := by exact_mod_cast hDcard
     refine h₁.trans (le_of_eq ?_)
     rw [← hexp, ← Real.exp_nat_mul]
     exact congrArg Real.exp (by push_cast; ring)
-  have hloss : ∀ U ∈ T, ∀ G ∈ groupsOf U, ∀ J I : Finset (Cell (m + 1)), I ∈ 𝒥 → J ⊆ I →
-      I.card ≤ r + 1 → loss β (SweepPaths.nearby (nearCells G ∪ J) 1) n
-        (visible D (spins (ground (m + 1)) U)) ≤ a₅ * l := by
-    intro U hU G hG J I hI hJI hIc
-    have h₁ := loss_le hk (by linarith) (hflat U hU) hG (htyp U hU).2 hI hJI D n
-    have h₂ := far_term_le (k := m + 1) (β := β) hl₁ hn₁ hDexp
-      (PathLoss.card_visible_le_card D (spins (ground (m + 1)) U)) (by linarith)
-    have h₃ : (0 : ℝ) ≤ 3 ^ (m + 1) * Real.exp 1 := by positivity
-    have h₄ := mul_le_mul_of_nonneg_left (hseen U hU G hG I hIc) h₃
-    have h₅ : a₅ * l = 3 ^ (m + 1) * Real.exp 1 * (a₃ * l) + l := by
-      rw [ha₅]
-      ring
-    linarith
-  -- the first part of the path: probability and loss
-  have hfirst : ∀ U ∈ T, ∀ G ∈ groupsOf U, ∀ J I : Finset (Cell (m + 1)), I ∈ 𝒥 → J ⊆ I →
-      I.card ≤ r + 1 → ∀ j ≤ RearrangePaths.steps ⟨U, G⟩,
-        massOf β (ground (m + 1)) D U ≤ Real.exp (a₆ * y) *
-            massOf β (ground (m + 1)) D (RearrangePaths.path ⟨U, G⟩ j) ∧
-          loss β (SweepPaths.nearby (nearCells G ∪ J) 1) n
-            (visible D (spins (ground (m + 1)) (RearrangePaths.path ⟨U, G⟩ j))) ≤ a₆ * l := by
-    intro U hU G hG J I hI hJI hIc j hj
-    have hWD : RearrangePaths.path ⟨U, G⟩ j ⊆ D :=
-      Bubbles.symmDiff_subset (hUD U hU) ((Rearrange.beginning_subset hj).trans
-        (RearrangePaths.flips_subset hk (hflat U hU) hG (hslab U hU) hD hρR))
-    have hcost : cost (ground (m + 1)) D (RearrangePaths.path ⟨U, G⟩ j) ≤
-        cost (ground (m + 1)) D U + 6 * M := by
-      have h₁ := RearrangePaths.cost_path_le hk (hflat U hU) hG D hj
-      have h₂ := hexc U hU G hG
-      omega
-    obtain ⟨h₁, h₂⟩ := hmass (B := Q) (Q := SweepPaths.nearby (nearCells G ∪ J) 1) (s := B)
-      (T := 0) (n := n) (m := 6 * M) (g := 0) (by linarith) hD hRH (hUD U hU) hWD
-      (shifted_path hk (hflat U hU) hG hj J)
-      (fun v ↦ le_of_eq (by rw [Pi.zero_apply, abs_zero, Nat.cast_zero]))
-      (abs_le_of_inSlab (hslab U hU) hρB)
-      (abs_le_of_inSlab (inSlab_path hk (hflat U hU) hG (hslab U hU) hj) hρB)
-      (by
-        rw [Nat.cast_zero]
-        linarith [Nat.cast_nonneg (α := ℝ) M])
-      hcost
-    have h₃ : ((6 * M : ℕ) : ℝ) + loss β (SweepPaths.nearby (nearCells G ∪ J) 1) n
-        (visible D (spins (ground (m + 1)) U)) ≤ (6 + a₅) * l := by
-      have h₄ := hloss U hU G hG J I hI hJI hIc
-      push_cast
-      linarith
-    have h₅ : a₆ * l = cM * ((6 + a₅) * l) := by
-      rw [ha₆]
-      ring
-    have h₆ : a₆ * y = cM * β * ((6 + a₅) * l) := by
-      rw [ha₆, hy]
-      ring
-    refine ⟨h₁.trans (mul_le_mul_of_nonneg_right (Real.exp_le_exp.2 ?_)
-      (Bubbles.massOf_pos _).le), h₂.trans ?_⟩
-    · rw [h₆]
-      exact mul_le_mul_of_nonneg_left h₃ (mul_nonneg hcM.le hβ₀)
-    · rw [h₅]
-      exact mul_le_mul_of_nonneg_left h₃ hcM.le
-  -- the first part of the path: labels
+  -- the numbers
+  obtain ⟨B, n, N, hB₁, hB₂, hn, hroom, hN₁, hN₂⟩ := exists_numbers hl₁ hC₁₀₀ ha₃₀
+  obtain ⟨M, hM⟩ : ∃ M : ℕ, M = ⌊l⌋₊ := ⟨_, rfl⟩
+  have hMl : (M : ℝ) ≤ l := by
+    rw [hM]
+    exact Nat.floor_le hl₀
+  rw [← hM] at hroom
+  rw [← ha₄] at hN₂
+  obtain ⟨M', hM'⟩ : ∃ M' : ℕ, M' = ⌊Real.exp (c₂ * l) * (2 * B + 1)⌋₊ := ⟨_, rfl⟩
+  have hM'₁ : (M' : ℝ) ≤ Real.exp (c₂ * l) * (2 * B + 1) := by
+    rw [hM']
+    exact Nat.floor_le (by positivity)
+  have hfew : FewKeys (m + 1) l B M' := by
+    intro u A hA
+    rw [hM']
+    exact Nat.le_floor (hkeys l B u A hA)
+  -- the interfaces
+  have hsmall := small_typical hk hc₁ hbox hl hl₁ hM hS hD hRH hB₁ hroom hr₁ hr₂ hrows
+  rw [← ha₃] at hsmall
+  obtain ⟨T, hT⟩ : ∃ T, T = typicalInterfaces C L 𝒥 (cylinder Q H₀ H₀) := ⟨_, rfl⟩
+  rw [← hT] at hsmall ⊢
+  -- the first part of the paths
+  have hF := hfirst hsmall hMl hl₁ hn hβ₄ hβ₁ hβ₂ hDexp
+  have h₅ : cM * ((6 + (3 ^ (m + 1) * Real.exp 1 * a₃ + 1)) * l) = a₆ * l := by
+    rw [ha₆]
+    ring
+  have h₆ : cM * β * ((6 + (3 ^ (m + 1) * Real.exp 1 * a₃ + 1)) * l) = a₆ * y := by
+    rw [ha₆, hy]
+    ring
+  rw [h₅, h₆] at hF
   obtain ⟨K₁, hK₁⟩ : ∃ K₁ : ℕ, K₁ = ⌈Real.exp (b₁ * y)⌉₊ := ⟨_, rfl⟩
   have hK₁' : Real.exp (b₁ * y) ≤ K₁ := by
     rw [hK₁]
     exact Nat.le_ceil _
-  have hA := hstepA β Q H₀ M K₁ ρ (C * l / 2) D T hcapM hslab hD hρR
+  have hA := hstepA β Q H₀ M K₁ (C * l / 8 - 1) (C * l / 2) D T hsmall.subset_capped
+    (fun U hU ↦ hsmall.inSlab hk hU) hD hsmall.slab_le
     (by
       refine (Real.exp_le_exp.2 ?_).trans hK₁'
       have h₁ : cA * ((M : ℝ) + 1) ≤ cA * (2 * y) :=
@@ -799,69 +1048,15 @@ theorem exists_paths (hk : 2 ≤ m + 1) : ∃ c₁ c : ℝ, 0 ≤ c₁ ∧ 1 ≤
       obtain ⟨I, hI, hJI, hIc⟩ := hrows ∅ (Finset.empty_subset Q)
         (fun v hv ↦ absurd hv (Finset.notMem_empty v))
         (fun v hv ↦ absurd hv (Finset.notMem_empty v))
-      refine (hfirst i.1 hU i.2 hG ∅ I hI hJI hIc j hj).1.trans
+      refine (hF i.1 hU i.2 hG ∅ I hI hJI hIc j hj).1.trans
         (mul_le_mul_of_nonneg_right (le_trans (Real.exp_le_exp.2 ?_) hK₁')
           (Bubbles.massOf_pos _).le)
       refine mul_le_mul_of_nonneg_right ?_ hy₀
       linarith)
-  -- the rows of the slices
-  have hslice : ∀ i ∈ T.sigma groupsOf, ∀ l' : Slide.Label m,
-      ∃ I ∈ 𝒥, Slide.slice (rise i.2) (covered i.2) l' ⊆ I ∧ I.card ≤ r + 1 := by
-    intro i hi l'
-    obtain ⟨hU, hG⟩ := Finset.mem_sigma.1 hi
-    have hsub : Slide.slice (rise i.2) (covered i.2) l' ⊆ covered i.2 :=
-      (Finset.filter_subset _ _).trans (Slide.swept_subset l'.back l'.level)
-    exact hrows _ (hsub.trans (covered_subset hk (hallow i.1 hU i.2 hG)))
-      (fun v hv w hw ↦ (Finset.mem_filter.1 hv).2.trans (Finset.mem_filter.1 hw).2.symm)
-      fun v hv w hw ↦ hdiam i.1 hU i.2 hG v (hsub hv) w (hsub hw)
-  -- the second part of the path: the setting
-  have hset := GroupSetting.setting hk (Λ₀ := cylinder Q H₀ H₀) (D := D) (𝒯 := T)
-    (fun U hU ↦ hflat U hU) (H := M) (B := B) (R := (2 * r + 1) ^ (m + 1)) (M := M') (N := N)
-    (fun i hi ↦ by
-      obtain ⟨hU, hG⟩ := Finset.mem_sigma.1 hi
-      exact hUD _ (hrem i.1 hU i.2 hG))
-    (fun i hi v ↦ by
-      obtain ⟨hU, hG⟩ := Finset.mem_sigma.1 hi
-      have ha := hallow i.1 hU i.2 hG
-      exact (abs_rise_le hk ha.separate ha.connected v).trans (hexc i.1 hU i.2 hG))
-    (fun i hi ↦ by
-      obtain ⟨hU, hG⟩ := Finset.mem_sigma.1 hi
-      exact card_le_of_diam (hdiam i.1 hU i.2 hG))
-    (fun i hi ↦ by
-      obtain ⟨hU, hG⟩ := Finset.mem_sigma.1 hi
-      exact window_of_inSlab (hslab _ (hrem i.1 hU i.2 hG)) hρB)
-    (fun i hi x hx hxG ↦ by
-      obtain ⟨hU, hG⟩ := Finset.mem_sigma.1 hi
-      by_contra hcon
-      refine hx (mem_region hD hRH (covered_subset hk (hallow i.1 hU i.2 hG) hxG)
-        (N := (B : ℤ) + M + 1) (abs_le.2 (by constructor <;> omega)) ?_)
-      push_cast
-      linarith [Nat.cast_nonneg (α := ℝ) M, Nat.cast_nonneg (α := ℝ) n])
-    (fun u A hA' ↦ by
-      rw [hM']
-      refine Nat.le_floor (hkeys l B u A fun q' hq' ↦ ?_)
-      obtain ⟨i, hi, e, hu⟩ := hA' q' hq'
-      obtain ⟨hU, hG⟩ := Finset.mem_sigma.1 hi
-      have ha := hallow i.1 hU i.2 hG
-      rw [← e] at hu ⊢
-      exact ⟨ha.std, hstd i.1 hU i.2 hG, Groups.groupAround_of_ne hk ha.separate
-        ((GroupSetting.mem_covered hk ha.separate).1 hu), hexc' i.1 hU i.2 hG,
-        floorOf_bounds hk (hflat i.1 hU) hG
-          (window_of_inSlab (hslab _ (hrem i.1 hU i.2 hG)) hρB)⟩)
-    (fun i hi l' _ Q' hQ' ↦ by
-      obtain ⟨hU, hG⟩ := Finset.mem_sigma.1 hi
-      obtain ⟨I, hI, hJI, hIc⟩ := hslice i hi l'
-      rw [columns_remove hk (hflat i.1 hU) i.2]
-      refine GroupLoad.area_near_le hk (walls_of_interface hk (hflat i.1 hU)).1 hG
-        (over_le hk (hflat i.1 hU) hG) (htyp i.1 hU).2 hI hJI ?_ hQ'
-      exact (mul_le_mul_of_nonneg_left (hseen i.1 hU i.2 hG I hIc) (Real.exp_pos 3).le).trans hN₁)
-  -- the second part of the path: labels
+  -- the second part of the paths
   obtain ⟨K₂, hK₂⟩ : ∃ K₂ : ℕ, K₂ = ⌈Real.exp (b₂ * y)⌉₊ := ⟨_, rfl⟩
-  have hK₂' : Real.exp (b₂ * y) ≤ K₂ := by
-    rw [hK₂]
-    exact Nat.le_ceil _
   have hparts : e₁ * y ≤ b₂ * y ∧ e₂ * y ≤ b₂ * y ∧ (c₂ + 4) * y ≤ b₂ * y ∧ e₄ * y ≤ b₂ * y := by
-    refine ⟨?_, ?_, ?_, ?_⟩ <;> refine mul_le_mul_of_nonneg_right ?_ hy₀ <;> rw [hb₂] <;> linarith
+    refine ⟨?_, ?_, ?_, ?_⟩ <;> refine mul_le_mul_of_nonneg_right ?_ hy₀ <;> linarith
   have hnum := numbers_le (k := m + 1) (H := M) (r := r) (B := B) (N := N) (M := M') (p := p)
     (q := q) (y := y) (c := c₁ + 1) (a := a₄) (e := c₂) hy₁ (by linarith)
     (hr₂.trans (mul_le_mul_of_nonneg_left hly (by linarith)))
@@ -869,32 +1064,18 @@ theorem exists_paths (hk : 2 ≤ m + 1) : ∃ c₁ c : ℝ, 0 ≤ c₁ ∧ 1 ≤
     (hM'₁.trans (mul_le_mul_of_nonneg_right
       (Real.exp_le_exp.2 (mul_le_mul_of_nonneg_left hly hc₂)) (by positivity)))
   rw [← he₂, ← he₄] at hnum
-  have hmB := hmassB hset (β := β) (E := a₆ * l) (P := (↑Q : Set (Site (m + 1)))) (n := n)
-    (K := K₂) (by linarith) hD.escapes
-    (fun x hx ↦ Finset.mem_coe.2 (Frame.mem_cylinder.1 (hD.inside hx)).2)
-    (fun x hx hxN ↦ mem_region hD hRH (Finset.mem_coe.1 hx) hxN (by
-      push_cast
-      linarith))
-    (fun i hi l' _ W₀ _ h₀ ↦ by
-      obtain ⟨hU, hG⟩ := Finset.mem_sigma.1 hi
-      obtain ⟨I, hI, hJI, hIc⟩ := hslice i hi l'
-      have e : W₀ = RearrangePaths.path ⟨i.1, i.2⟩ (RearrangePaths.steps ⟨i.1, i.2⟩) :=
-        GroupSetting.spins_injective (h₀.trans (spins_rearranged hk (hflat i.1 hU) hG).symm)
-      rw [e]
-      exact (hfirst i.1 hU i.2 hG _ I hI hJI hIc _ le_rfl).2)
+  obtain ⟨len, V, x, label, hlab, hends⟩ := hsecond (E := a₆ * l) (K := K₂) hsmall hfew hN₁ hβ₁
+    (fun U hU G hG J I hI hJI hIc ↦ (hF U hU G hG J I hI hJI hIc _ le_rfl).2)
     (by
-      refine (Real.exp_le_exp.2 ?_).trans hK₂'
-      refine le_trans ?_ hparts.1
-      have h₁ : 2 * ((m : ℝ) + 1) * N + a₆ * l ≤ (2 * ((m : ℝ) + 1) * a₄ + a₆) * l := by
-        have h₂ : 2 * ((m : ℝ) + 1) * N ≤ 2 * ((m : ℝ) + 1) * (a₄ * l) :=
-          mul_le_mul_of_nonneg_left hN₂ (by positivity)
-        linarith
-      have h₃ : e₁ * y = cS * β * ((2 * ((m : ℝ) + 1) * a₄ + a₆) * l) := by
+      rw [hK₂]
+      refine (Real.exp_le_exp.2 (le_trans ?_ hparts.1)).trans (Nat.le_ceil _)
+      have h₁ : 2 * ((m : ℝ) + 1) * N ≤ 2 * ((m : ℝ) + 1) * (a₄ * l) :=
+        mul_le_mul_of_nonneg_left hN₂ (by positivity)
+      have h₂ : e₁ * y = cS * β * (2 * ((m : ℝ) + 1) * (a₄ * l) + a₆ * l) := by
         rw [he₁, hy]
         ring
-      rw [h₃]
-      exact mul_le_mul_of_nonneg_left h₁ (mul_nonneg hcS.le hβ₀))
-  obtain ⟨len, V, x, label, hlab, hends⟩ := hset.exists_labelled hmB
+      rw [h₂]
+      exact mul_le_mul_of_nonneg_left (add_le_add h₁ le_rfl) (mul_nonneg hcS.le hβ₀))
     (by
       rw [hK₂]
       exact le_ceil_exp hnum.1 hparts.2.1)
@@ -904,53 +1085,9 @@ theorem exists_paths (hk : 2 ≤ m + 1) : ∃ c₁ c : ℝ, 0 ≤ c₁ ∧ 1 ≤
     (by
       rw [hK₂, ← hp, ← hq]
       exact le_ceil_exp hnum.2.2 hparts.2.2.2)
-  -- both parts together
-  have hjoin : ∀ i ∈ T.sigma groupsOf, RearrangePaths.path i (RearrangePaths.steps i) = V i 0 := by
-    intro i hi
-    obtain ⟨hU, hG⟩ := Finset.mem_sigma.1 hi
-    exact GroupSetting.spins_injective
-      ((spins_rearranged hk (hflat i.1 hU) hG).trans (hends i hi).1.symm)
-  have hglue := hA.glue hlab hjoin
-  refine ⟨(K₁ + 1) * (K₂ + 1), (Finset (Cell (m + 1) → Col) × ℤ × ℕ) ⊕
-      ((Finset (Cell (m + 1) → Col) × ℤ) × Slide.Label m),
-    fun i ↦ RearrangePaths.steps i + len i, joined RearrangePaths.steps RearrangePaths.path V,
-    joined RearrangePaths.steps RearrangePaths.flipped x,
-    joined RearrangePaths.steps (fun i j ↦ Sum.inl (RearrangePaths.label i j))
-      fun i j ↦ Sum.inr (label i j), ?_, ?_⟩
-  · have h₁ : (K₁ : ℝ) + 1 ≤ Real.exp (b₁ * y + 2) := by
-      rw [hK₁]
-      exact ceil_exp_le (mul_nonneg hb₁₀ hy₀)
-    have h₂ : (K₂ : ℝ) + 1 ≤ Real.exp (b₂ * y + 2) := by
-      rw [hK₂]
-      exact ceil_exp_le (mul_nonneg hb₂₀ hy₀)
-    have h₃ : (L : ℝ) ^ ((b₁ + b₂ + g₁ + g₂ + 100) * β) =
-        Real.exp ((b₁ + b₂ + g₁ + g₂ + 100) * y) := by
-      rw [Real.rpow_def_of_pos hL₀, ← hl, hy]
-      exact congrArg Real.exp (by ring)
-    rw [h₃]
-    push_cast
-    calc ((K₁ : ℝ) + 1) * ((K₂ : ℝ) + 1) ≤ Real.exp (b₁ * y + 2) * Real.exp (b₂ * y + 2) :=
-          mul_le_mul h₁ h₂ (by positivity) (Real.exp_pos _).le
-      _ = Real.exp (b₁ * y + 2 + (b₂ * y + 2)) := (Real.exp_add _ _).symm
-      _ ≤ Real.exp ((b₁ + b₂ + g₁ + g₂ + 100) * y) := by
-          refine Real.exp_le_exp.2 ?_
-          have h₄ : 0 ≤ (g₁ + g₂) * y := mul_nonneg (by linarith) hy₀
-          have h₅ : (b₁ + b₂ + g₁ + g₂ + 100) * y =
-              b₁ * y + b₂ * y + (g₁ + g₂) * y + 100 * y := by ring
-          rw [h₅]
-          linarith
-  · exact
-      { first := fun i hi ↦ (Bubbles.joined_first (hjoin i hi)).trans (RearrangePaths.path_zero i)
-        last := fun i hi ↦ (Bubbles.joined_last (m := RearrangePaths.steps)
-          (x := RearrangePaths.path) (y := V) (i := i) len).trans
-            (GroupSetting.eq_remove (hends i hi).2)
-        short := hglue.short
-        inside := hglue.inside
-        step := hglue.step
-        mass := hglue.mass
-        starts := hglue.starts
-        labels := hglue.labels
-        sets := hglue.sets }
+  exact ⟨(K₁ + 1) * (K₂ + 1), _, _, _, _, _,
+    product_le hL₀ hl hy hy₁ hb₁₀ hb₂₀ (add_nonneg hg₁₀ hg₂₀) hK₁ hK₂,
+    labelledPaths_of_parts hk hsmall.flat hA hlab hends⟩
 
 /-- The theorem `typicalPaths_of_rareGroups`, with the dimension of the base written `1 + 1`. -/
 theorem typicalPaths_plane (hrare : RareGroups (1 + 1)) : TypicalPaths (1 + 1) := by

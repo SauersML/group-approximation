@@ -26,7 +26,7 @@ theorem cutoffOfUniform (Γ H E : Type*) [Group Γ] [TopologicalSpace H] [T2Spac
     [FiniteDimensional ℝ E] : CutoffOfUniform Γ H E := by
   intro φ h hφ hsm
   choose a ha haφ using hsm
-  haveI : LocallyCompactSpace E := FiniteDimensional.locallyCompact_of_finiteDimensional ℝ E
+  haveI : ProperSpace E := FiniteDimensional.proper_real E
   obtain ⟨K, hK, hcov⟩ := h.cocompact
   obtain ⟨V, hVo, hKV, hVφ, hVc⟩ := exists_open_between_and_isCompact_closure
     (hK.image hφ.continuous) hφ.isOpen_range (Set.image_subset_range φ K)

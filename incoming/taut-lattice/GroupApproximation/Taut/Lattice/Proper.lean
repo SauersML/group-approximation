@@ -47,14 +47,14 @@ theorem mulVec_single_apply (A : Matrix (Fin (n + 1)) (Fin (n + 1)) K) (i j : Fi
 variable [StarRing K]
 
 theorem form_single_zero_left (Y : Fin (n + 1) → K) : form (Pi.single 0 1) Y = Y 0 := by
-  simp [form, single_zero_succ]
+  simp [form]
 
 theorem form_single_zero_right (X : Fin (n + 1) → K) : form X (Pi.single 0 1) = star (X 0) := by
-  simp [form, single_zero_succ]
+  simp [form]
 
 theorem form_single_succ_right (X : Fin (n + 1) → K) (j : Fin n) :
     form X (Pi.single j.succ 1) = -star (X j.succ) := by
-  simp [form, single_succ_zero, single_succ_succ]
+  simp [form, single_succ_succ]
 
 theorem den_zero_eq (g : hypGroup K n) : den g (0 : V K n) = g.1.1 0 0 := by
   rw [den, lift_val_zero, mulVec_single_apply]
@@ -163,8 +163,9 @@ theorem isClosed_setOf_mem_hypGroup :
     (continuous_apply i).comp (Units.continuous_val.matrix_mulVec continuous_const)
   unfold form
   exact ((continuous_star.comp (hm X 0)).mul (hm Y 0)).sub
-    (continuous_finset_sum _ fun i _ => (continuous_star.comp (hm X i.succ)).mul (hm Y i.succ))
+    (continuous_finsetSum _ fun i _ => (continuous_star.comp (hm X i.succ)).mul (hm Y i.succ))
 
+omit [InnerProductSpace ℝ K] [IsHypScalar K] in
 theorem continuous_entry (i j : Fin (n + 1)) : Continuous fun g : hypGroup K n => g.1.1 i j :=
   (Units.continuous_val.comp continuous_subtype_val).matrix_elem i j
 
@@ -236,8 +237,10 @@ theorem uniformActionOfLattice (K : Type*) [NormedDivisionRing K] [StarRing K]
         | zero => rw [pow_zero, one_smul]
         | succ k ih => rw [pow_succ, mul_smul, hgy, ih]
       exact hk k
-    have ho : IsOfFinOrder (g : hypGroup K n) :=
-      (Subgroup.isOfFinOrder_coe).2 (finite_powers.1 hp)
+    have ho : IsOfFinOrder (g : hypGroup K n) := by
+      obtain ⟨m, hm, hgm⟩ := isOfFinOrder_iff_pow_eq_one.1 (finite_powers.1 hp)
+      exact isOfFinOrder_iff_pow_eq_one.2
+        ⟨m, hm, by rw [← Subgroup.coe_pow, hgm, Subgroup.coe_one]⟩
     exact Subtype.ext (hΓ.torsionFree g.1 g.2 ho)
   · obtain ⟨C, hC, hcov⟩ := hΓ.cocompact
     refine ⟨C, hC, fun y => ?_⟩

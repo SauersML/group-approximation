@@ -187,8 +187,10 @@ theorem hasSteps_act_true {s : ℕ → ℤ} {u v : List Bool} {p q : Bool}
   have hne : ∀ i, i ≠ u.length + 1 → act (u.length, true) s i = s i := fun i hi =>
     act_of_ne (u.length, true) s hi
   have hval : act (u.length, true) s (u.length + 1) = s u.length + step q := by
+    have et : step true = 1 := rfl
+    have ef : step false = -1 := rfl
     rw [act_true]
-    cases p <;> cases q <;> simp only [step] at h1 h2 ⊢
+    cases p <;> cases q
     · split_ifs <;> omega
     · split_ifs <;> omega
     · exact absurd ⟨rfl, rfl⟩ hpq
@@ -208,8 +210,10 @@ theorem hasSteps_act_false {s : ℕ → ℤ} {u v : List Bool} {p q : Bool}
   have hne : ∀ i, i ≠ u.length + 1 → act (u.length, false) s i = s i := fun i hi =>
     act_of_ne (u.length, false) s hi
   have hval : act (u.length, false) s (u.length + 1) = s u.length + step q := by
+    have et : step true = 1 := rfl
+    have ef : step false = -1 := rfl
     rw [act_false]
-    cases p <;> cases q <;> simp only [step] at h1 h2 ⊢
+    cases p <;> cases q
     · split_ifs <;> omega
     · exact absurd ⟨rfl, rfl⟩ hpq
     · split_ifs <;> omega

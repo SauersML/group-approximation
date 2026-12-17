@@ -317,17 +317,17 @@ theorem tsum_starts (hR : R.Nonneg) (hμ : ∀ x, 0 ≤ μ x) {t : ℝ} (ht0 : 0
   refine tsum_congr fun x ↦ ?_
   by_cases hx : h x = 0 ∨ h x = 1
   · simp only [if_pos hx]
-    have h1 := (hasSum_weight hR ht0 x).mul_left (μ x)
+    have h1 := (R.hasSum_weight t).mul_left (μ x)
     rw [mul_one] at h1
     rw [ENNReal.tsum_mul_right, ← ENNReal.ofReal_tsum_of_nonneg
-      (fun l ↦ mul_nonneg (hμ x) (weight_nonneg hR ht0 l)) h1.summable, h1.tsum_eq]
+      (fun l ↦ mul_nonneg (hμ x) (Rings.weight_nonneg hR ht0 l)) h1.summable, h1.tsum_eq]
   · simp only [if_neg hx, tsum_zero]
 
 theorem pathMean_eq (hR : R.Nonneg) (hμ : ∀ x, 0 ≤ μ x) {t : ℝ} (ht0 : 0 ≤ t) (h : Ω → ℤ)
     (φ : Ω → Ω → ℝ) : pathMean R μ h t φ = ∑' l : List I, ∑' x, if h x = 0 ∨ h x = 1 then
       ENNReal.ofReal (μ x * R.weight t l) * ENNReal.ofReal (φ x (R.run x l)) else 0 := by
   refine tsum_congr fun l ↦ tsum_congr fun x ↦ ?_
-  rw [ENNReal.ofReal_mul (mul_nonneg (hμ x) (weight_nonneg hR ht0 l))]
+  rw [ENNReal.ofReal_mul (mul_nonneg (hμ x) (Rings.weight_nonneg hR ht0 l))]
 
 /-- The cost is a sum over the starts, the rings and the lifts. -/
 theorem cost_le (hR : R.Nonneg) (hμ : ∀ x, 0 ≤ μ x) {o : J} (hL : Lifts R μ ht up θ) {t : ℝ}
@@ -341,12 +341,12 @@ theorem cost_le (hR : R.Nonneg) (hμ : ∀ x, 0 ≤ μ x) {o : J} (hL : Lifts R 
       ENNReal.ofReal (μ x * R.weight t l * |G (R.run x l) - α x|) := by
     rw [ENNReal.tsum_comm]
     refine tsum_congr fun x ↦ ?_
-    have s1 := (summable_semi hR ht0
-      (fun y ↦ abs_le_one_of_mem (abs_sub_mem (hG y) (hα x))) x).hasSum.mul_left (μ x)
+    have s1 := ((Rings.tame_of_bounded fun y ↦
+      abs_le_one_of_mem (abs_sub_mem (hG y) (hα x))).summable t x).hasSum.mul_left (μ x)
     have e : μ x * R.semi t (fun y ↦ |G y - α x|) x =
         ∑' l : List I, μ x * (R.weight t l * |G (R.run x l) - α x|) := s1.tsum_eq.symm
     rw [e, ENNReal.ofReal_tsum_of_nonneg (fun l ↦ mul_nonneg (hμ x)
-      (mul_nonneg (weight_nonneg hR ht0 l) (abs_nonneg _))) s1.summable]
+      (mul_nonneg (Rings.weight_nonneg hR ht0 l) (abs_nonneg _))) s1.summable]
     exact tsum_congr fun l ↦ by rw [mul_assoc]
   rw [h1]
   refine ENNReal.tsum_le_tsum fun l ↦ ?_
@@ -360,7 +360,7 @@ theorem cost_le (hR : R.Nonneg) (hμ : ∀ x, 0 ≤ μ x) {o : J} (hL : Lifts R 
         ENNReal.ofReal (μ x * R.weight t l) * ENNReal.ofReal (Real.exp (-(2 * θ) * u) *
           |G ((up ^ u) (R.run x l)) - α ((up ^ u) x)|) := by
       intro u
-      rw [← ENNReal.ofReal_mul (mul_nonneg (hμ x) (weight_nonneg hR ht0 l)),
+      rw [← ENNReal.ofReal_mul (mul_nonneg (hμ x) (Rings.weight_nonneg hR ht0 l)),
         factor_zpow hL.weight u x, run_zpow hL.move u l x]
       congr 1
       ring

@@ -92,10 +92,13 @@ theorem below_act {m : ℕ} {s t : ℕ → ℤ} (h : Below m s t) {r : ℕ × Bo
 theorem below_runSeq {m : ℕ} (w : List (ℕ × Bool)) : (∀ r ∈ w, r.1 < m) → ∀ {s t : ℕ → ℤ},
     Below m s t → Below m (runSeq w s) (runSeq w t) := by
   induction w with
-  | nil => exact fun _ _ _ h => h
+  | nil =>
+    intro _ s t h
+    exact h
   | cons r w ih =>
     intro hw s t h
-    exact ih (fun q hq => hw q (List.mem_cons_of_mem _ hq)) (below_act h (hw r (by simp)))
+    have h1 := ih (fun q hq => hw q (List.mem_cons_of_mem _ hq)) (below_act h (hw r (by simp)))
+    exact h1
 
 /-! ### Auxiliary facts -/
 

@@ -1,5 +1,4 @@
-# taut-bfs, 2026-12-17T20:12Z: Couplings of lattices: uniqueness, composition, rigidity, ergodic decomposition
-GroupApproximation.Taut.Couplings.Rigidity GroupApproximation.Taut.Couplings.uniquenessStatement GroupApproximation.Taut.Couplings.exists_hom GroupApproximation.Taut.Couplings.isLattice_range GroupApproximation.Taut.Couplings.rigidity_of_couplingsTaut
+# taut-bfs, 2026-12-17T20:20Z: Couplings of lattices: uniqueness, couplings that aren't ergodic, rigidity, whole group
+GroupApproximation.Taut.Couplings.Haar GroupApproximation.Taut.Couplings.uniquenessStatement GroupApproximation.Taut.Couplings.nonergodicStatement GroupApproximation.Taut.Couplings.rigidityStatement GroupApproximation.Taut.Couplings.wholeGroupStatement
 GroupApproximation.Taut.Couplings.ICC GroupApproximation.Taut.Couplings.stronglyICC_id_of_dynamics GroupApproximation.Taut.Couplings.stronglyICC_of_isLattice
-GroupApproximation.Taut.Couplings.Choice GroupApproximation.Taut.Couplings.exists_measurable_choice
-GroupApproximation.Taut.Couplings.Ergodic GroupApproximation.Taut.Couplings.ae_invariant GroupApproximation.Taut.Couplings.ae_ergodic
+GroupApproximation.Taut.Couplings.Displace GroupApproximation.Taut.Couplings.stronglyICC_id_of_displacement

@@ -72,6 +72,7 @@ theorem flips_subset (x : V) (m : ℕ) (o : V → ℤ) :
   rintro ⟨a, b⟩ ⟨ha, hao, y, hy, hf⟩
   obtain ⟨k, hk, e⟩ := mem_window.1 hy
   refine ⟨(k, a), ⟨Finset.mem_coe.2 (Finset.mem_range.2 hk), ha, hao⟩, ?_⟩
+  change (a, Function.update a (x + ((k + 1 : ℕ) : V)) (a (x + ((k + 1 : ℕ) : V)) + 2)) = (a, b)
   rw [← e]
   exact Prod.ext rfl hf.2.symm
 

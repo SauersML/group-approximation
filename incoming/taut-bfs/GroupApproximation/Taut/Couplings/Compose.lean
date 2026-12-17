@@ -85,7 +85,8 @@ theorem StrictCoupling.comp {A B C : Type*} [Group A] [Group B] [Group C] [Count
           rw [e]
           exact h2')
         rw [hc', hb'])
-  refine ⟨D, inferInstance, hDm.standardBorel, quotAct hD, (m₁.prod m₂).comap ((↑) : D → Ω₁ × Ω₂),
+  letI actD : MulAction (A × C) D := quotAct hD
+  refine ⟨D, inferInstance, hDm.standardBorel, actD, (m₁.prod m₂).comap ((↑) : D → Ω₁ × Ω₂),
     rep hD, ⟨?_, ?_, ?_, ?_, ?_⟩, ?_, hq⟩
   · exact fun g => measurable_quotAct hD (fun g => (hM g).measurable) hDm g
   · exact fun g => map_quotAct hD hM hDm g

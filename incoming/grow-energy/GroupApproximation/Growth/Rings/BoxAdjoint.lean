@@ -203,7 +203,7 @@ theorem liftLeft_of_tidy {N : ℕ} (hN : 0 < N) {s : ℤ} {h g : Front} (ht : Ti
   refine ⟨tidy_iff.2 ⟨fun x hx ↦ ?_, fun x hx ↦ ?_⟩, hs, g3, g4, ext_iff'.2 fun x ↦ ?_⟩
   · rw [g1 x hx, g3]
   · rw [g2 x (by omega), g4, t2 x hx]
-  · rw [liftLeft_apply, if_pos (by omega)]
+  · rw [liftLeft_apply, if_pos (show g (-N + 1) = g (-N) + -s by omega)]
     split_ifs with hx
     · rw [g3, t1 x hx]
       ring
@@ -233,7 +233,7 @@ theorem liftRight_of_tidy {N : ℕ} (hN : 0 < N) {s : ℤ} {h g : Front} (ht : T
   refine ⟨tidy_iff.2 ⟨fun x hx ↦ ?_, fun x hx ↦ ?_⟩, hs, g3, g4, ext_iff'.2 fun x ↦ ?_⟩
   · rw [g2 x (by omega), g4, t1 x hx]
   · rw [g1 x hx, g3]
-  · rw [liftRight_apply, if_pos (by omega)]
+  · rw [liftRight_apply, if_pos (show g (N - 1) = g N + -s by omega)]
     split_ifs with hx
     · rw [g3, t2 x hx]
       ring
@@ -246,7 +246,7 @@ theorem left_balance {N : ℕ} (hN : 0 < N) (a b r : ℝ) {h g : Front} (hne : h
       boxWeight N a b g * if liftLeft (-N) (-1) g = h then r * stepUp a else 0 := by
   by_cases h1 : Tidy N h ∧ liftLeft (-N) 1 h = g
   · obtain ⟨ht, h1⟩ := h1
-    obtain ⟨t1, t2, t3, t4, t5⟩ := liftLeft_of_tidy hN ht h1 hne
+    obtain ⟨t1, _, t3, t4, t5⟩ := liftLeft_of_tidy hN ht h1 hne
     rw [if_pos h1, if_pos t5, boxWeight_of_tidy ht, boxWeight_of_tidy t1, stepUp_neg_eq, t3, t4]
     have e : Real.exp (b * h N - a * ((h (-N) + 2 * 1 : ℤ) : ℝ)) =
         Real.exp (b * h N - a * h (-N)) * Real.exp (-(2 * a)) := by
@@ -258,7 +258,7 @@ theorem left_balance {N : ℕ} (hN : 0 < N) (a b r : ℝ) {h g : Front} (hne : h
     ring
   · have h2 : ¬ (Tidy N g ∧ liftLeft (-N) (-1) g = h) := by
       rintro ⟨ht, h2⟩
-      obtain ⟨t1, t2, t3, t4, t5⟩ := liftLeft_of_tidy hN ht h2 hne.symm
+      obtain ⟨t1, _, _, _, t5⟩ := liftLeft_of_tidy hN ht h2 hne.symm
       rw [neg_neg] at t5
       exact h1 ⟨t1, t5⟩
     have e1 : boxWeight N a b h * (if liftLeft (-N) 1 h = g then r * stepUp (-a) else 0) = 0 := by
@@ -278,7 +278,7 @@ theorem right_balance {N : ℕ} (hN : 0 < N) (a b r : ℝ) {h g : Front} (hne : 
       boxWeight N a b g * if liftRight N (-1) g = h then r * stepUp (-b) else 0 := by
   by_cases h1 : Tidy N h ∧ liftRight N 1 h = g
   · obtain ⟨ht, h1⟩ := h1
-    obtain ⟨t1, t2, t3, t4, t5⟩ := liftRight_of_tidy hN ht h1 hne
+    obtain ⟨t1, _, t3, t4, t5⟩ := liftRight_of_tidy hN ht h1 hne
     rw [if_pos h1, if_pos t5, boxWeight_of_tidy ht, boxWeight_of_tidy t1, stepUp_neg_eq, t3, t4]
     have e : Real.exp (b * h N - a * h (-N)) =
         Real.exp (b * ((h N + 2 * 1 : ℤ) : ℝ) - a * h (-N)) * Real.exp (-(2 * b)) := by
@@ -290,7 +290,7 @@ theorem right_balance {N : ℕ} (hN : 0 < N) (a b r : ℝ) {h g : Front} (hne : 
     ring
   · have h2 : ¬ (Tidy N g ∧ liftRight N (-1) g = h) := by
       rintro ⟨ht, h2⟩
-      obtain ⟨t1, t2, t3, t4, t5⟩ := liftRight_of_tidy hN ht h2 hne.symm
+      obtain ⟨t1, _, _, _, t5⟩ := liftRight_of_tidy hN ht h2 hne.symm
       rw [neg_neg] at t5
       exact h1 ⟨t1, t5⟩
     have e1 : boxWeight N a b h * (if liftRight N 1 h = g then r * stepUp b else 0) = 0 := by
@@ -361,7 +361,11 @@ theorem sum_peak_sub_valley {N : ℕ} (hN : 0 < N) (h : Front) :
     ∑ y : Inner N, (if h.Peak y then (1 : ℝ) else 0) -
         ∑ y : Inner N, (if h.Valley y then 1 else 0) =
       (if h (-N + 1) = h (-N) + 1 then 1 else 0) - if h (N - 1) = h N + 1 then 0 else 1 := by
-  have h1 := sum_telescope (fun y ↦ if h (y + 1) = h y + 1 then 1 else 0) N hN
+  have h1 : ∑ y ∈ Ioo (-(N : ℤ)) N, ((if h (y - 1 + 1) = h (y - 1) + 1 then (1 : ℝ) else 0) -
+        if h (y + 1) = h y + 1 then 1 else 0) =
+      (if h (-N + 1) = h (-N) + 1 then 1 else 0) -
+        if h ((N : ℤ) - 1 + 1) = h (N - 1) + 1 then 1 else 0 :=
+    sum_telescope (fun y ↦ if h (y + 1) = h y + 1 then 1 else 0) N hN
   have h2 : ∀ y : ℤ, (if h.Peak y then (1 : ℝ) else 0) - (if h.Valley y then 1 else 0) =
       (if h (y - 1 + 1) = h (y - 1) + 1 then 1 else 0) - if h (y + 1) = h y + 1 then 1 else 0 := by
     intro y
@@ -370,11 +374,10 @@ theorem sum_peak_sub_valley {N : ℕ} (hN : 0 < N) (h : Front) :
     rw [sub_add_cancel]
     unfold Peak Valley
     split_ifs <;> first | omega | norm_num
-  rw [← sum_sub_distrib, sum_congr rfl fun (y : Inner N) _ ↦ h2 y,
-    sum_coe_sort (Ioo (-(N : ℤ)) N) fun y : ℤ ↦
-      ((if h (y - 1 + 1) = h (y - 1) + 1 then (1 : ℝ) else 0) -
-        if h (y + 1) = h y + 1 then 1 else 0),
-    h1]
+  rw [← sum_sub_distrib, sum_congr rfl fun (y : Inner N) _ ↦ h2 y]
+  refine (sum_coe_sort (Ioo (-(N : ℤ)) N) fun y : ℤ ↦
+    ((if h (y - 1 + 1) = h (y - 1) + 1 then (1 : ℝ) else 0) -
+      if h (y + 1) = h y + 1 then 1 else 0)).trans (h1.trans ?_)
   congr 1
   have s := h.step ((N : ℤ) - 1)
   rw [sub_add_cancel] at s ⊢
@@ -518,13 +521,10 @@ theorem isAdjoint_boxRule (hN : 0 < N) (m : ℕ) (a b p q k : ℝ) :
   leave_eq h := by
     by_cases ht : Tidy N h
     · have h1 := Front.sum_peak_sub_valley hN h
-      rw [leave_boxRule ht, leave_boxRule ht, cornerRate_eq, stepUp_neg, stepUp_neg]
+      rw [leave_boxRule (p := q) (q := p) ht, leave_boxRule (p := p) (q := q) ht, cornerRate_eq,
+        stepUp_neg, stepUp_neg]
       congr 1
-      split_ifs at h1 ⊢ with e1 e2 e2
-      · linear_combination (q - p) * h1
-      · linear_combination (q - p) * h1
-      · linear_combination (q - p) * h1
-      · linear_combination (q - p) * h1
+      split_ifs at h1 ⊢ <;> linear_combination (p - q) * h1
     · rw [Front.boxWeight_of_not_tidy ht, zero_mul, zero_mul]
 
 /-- **The adjoint semigroup in the box.**  This is the statement `AdjointRule`. -/

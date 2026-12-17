@@ -98,7 +98,6 @@ theorem IsTautening.ae_eq {Γ G Ω : Type*} [Group Γ] [Countable Γ] [Group G] 
       rw [a, b, map_one]
       group
     · filter_upwards [hΦ.equivariant 1 h, hΨ.equivariant 1 h] with ω a b
-      change (Φ (((1 : Γ), h) • ω))⁻¹ * Ψ (((1 : Γ), h) • ω) = ι h * ((Φ ω)⁻¹ * Ψ ω) * (ι h)⁻¹
       rw [a, b, map_one]
       group
   filter_upwards [h] with ω hω

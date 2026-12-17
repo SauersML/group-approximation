@@ -23,11 +23,13 @@ theorem connectionStatement : ConnectionStatement V :=
 theorem chainStatement : ChainStatement V :=
   fun _ _ _ hh hg hle hpar hB => exists_flipChain hh hg hle hpar hB
 
-theorem energyStatement : EnergyStatement V :=
-  fun _ _ G _ _ _ _ hh hg hle hle2 hpar hB hC => norm_sub_sq_le G hh hg hle hle2 hpar hB hC
+theorem energyStatement : EnergyStatement V := by
+  intro E _ G B C h g hh hg hle hle2 hpar hB hC
+  exact norm_sub_sq_le G hh hg hle hle2 hpar hB hC
 
-theorem oscStatement : OscStatement V :=
-  fun _ _ G _ _ _ _ _ hF hh hg hpar hho hgo => norm_sub_le_sum_flips G hF hh hg hpar hho hgo
+theorem oscStatement : OscStatement V := by
+  intro E _ G W o F h g hF hh hg hpar hho hgo
+  exact norm_sub_le_sum_flips G hF hh hg hpar hho hgo
 
 theorem countStatement : CountStatement V :=
   fun _ _ o hV => ⟨pathClass_finite hV o, pathClass_ncard_le hV o, flips_finite hV o,

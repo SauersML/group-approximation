@@ -119,7 +119,7 @@ theorem measurable_comp_toDom {β : Type*} [MeasurableSpace β]
 
 theorem measurable_rep (hm : ∀ g : L × Q, Measurable fun z : Z => g • z)
     (hDm : MeasurableSet D) : Measurable (rep hD) :=
-  (measurable_comp_toDom hD hm hDm (F := fun q z => ((1 : L), q) • z) fun q => hm _).subtype_mk
+  (measurable_comp_toDom hD hm hDm (F := fun q z => ((1 : L), q) • z) fun _ => hm _).subtype_mk
 
 theorem measurable_quotAct (hm : ∀ g : L × Q, Measurable fun z : Z => g • z)
     (hDm : MeasurableSet D) (l : L) :

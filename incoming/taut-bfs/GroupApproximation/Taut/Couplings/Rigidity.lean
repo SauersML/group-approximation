@@ -22,6 +22,18 @@ namespace GroupApproximation.Taut.Couplings
 
 universe u
 
+/-- In a unimodular group the inverse of a set of finite measure has finite measure. -/
+theorem measure_inv_ne_top {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    [LocallyCompactSpace G] [SecondCountableTopology G] [MeasurableSpace G] [BorelSpace G]
+    {μ : Measure G} [μ.IsHaarMeasure] [μ.IsMulRightInvariant] {D : Set G} (hD : μ D ≠ ∞) :
+    μ D⁻¹ ≠ ∞ := by
+  haveI : IsFiniteMeasureOnCompacts μ.inv := ⟨fun C hC => by
+    rw [Measure.inv_apply]
+    exact hC.inv.measure_lt_top⟩
+  have h1 := Measure.isMulLeftInvariant_eq_smul μ.inv μ
+  rw [← Measure.inv_apply, h1, Measure.smul_apply, ENNReal.smul_def, smul_eq_mul]
+  exact ENNReal.mul_ne_top ENNReal.coe_ne_top hD
+
 /-- Two lattices `A` and `B` in `G` have the coupling `G`, where `(a, b)` acts by
 `g ↦ a * g * b⁻¹`. -/
 theorem exists_strictCoupling_of_lattices {A B G : Type*} [Group A] [Countable A] [Group B]
@@ -46,15 +58,9 @@ theorem exists_strictCoupling_of_lattices {A B G : Type*} [Group A] [Countable A
   have hmp : ∀ k : A × B, MeasurePreserving (fun g : G => k • g) μ μ := fun k =>
     (measurePreserving_mul_right μ (j k.2)⁻¹).comp (measurePreserving_mul_left μ (ι k.1))
   refine ⟨act, D⁻¹, X, fun k => (hmp k).measurable, fun k => (hmp k).map_eq, fun h0 => ?_,
-    hDm.inv, ?_, fun g => ?_, hXm, hXfin, fun g => ?_⟩
+    hDm.inv, measure_inv_ne_top hDfin, fun g => ?_, hXm, hXfin, fun g => ?_⟩
   · have h1 : μ univ ≠ 0 := (isOpen_univ.measure_pos μ univ_nonempty).ne'
     exact h1 (by rw [h0]; simp)
-  · haveI : IsFiniteMeasureOnCompacts μ.inv := ⟨fun C hC => by
-      rw [Measure.inv_apply]
-      exact hC.inv.measure_lt_top⟩
-    have h1 := Measure.isMulLeftInvariant_eq_smul μ.inv μ
-    rw [← Measure.inv_apply, h1, Measure.smul_apply, ENNReal.smul_def, smul_eq_mul]
-    exact ENNReal.mul_ne_top ENNReal.coe_ne_top hDfin
   · have e : ∀ a : A, (ι a * g * (j 1)⁻¹)⁻¹ = g⁻¹ * (ι a)⁻¹ := fun a => by
       rw [map_one, inv_one, mul_one, mul_inv_rev]
     obtain ⟨a, ha, hu⟩ := hD g⁻¹

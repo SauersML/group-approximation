@@ -91,6 +91,7 @@ theorem cocycle_of_equivariant {Γ Λ G Ω : Type*} [Group Γ] [Countable Γ] [G
     · change (_, (_, (c, (1 : Λ)) • ((1 : Γ), k.2) • z.2.2)) =
         (_, (_, ((1 : Γ), k.2) • (c, (1 : Λ)) • z.2.2))
       rw [smul_smul, smul_smul, Prod.mk_mul_mk, Prod.mk_mul_mk, one_mul, mul_one, one_mul, mul_one]
+      rfl
     · filter_upwards [q₃.ae (hFe k.1.1 1 k.2), q₁.ae (hFe k.1.1 k.1.2 k.2),
         q₂.ae (hFe k.1.2 1 k.2)] with z a b c
       have a' : F ((k.1.1, k.2) • z.2.1, ((1 : Γ), k.2) • z.2.2) =
@@ -132,7 +133,6 @@ theorem exists_hom {Γ G Ω : Type u} {Λ : Type*} [Group Γ] [Countable Γ] [Gr
       F ((a, l) • p.1, (c, l) • p.2) = ι a * F p * (ι c)⁻¹ := by
     refine ⟨fun p => Φ (r p), hΦ.measurable.comp hrq.measurable, fun a c l => ?_⟩
     filter_upwards [hrq.ae (hΦ.equivariant a c)] with p hp
-    change Φ (r ((a, l) • p.1, (c, l) • p.2)) = _
     rw [hr]
     exact hp
   have hone : ∀ ω : Ω, ((1 : Γ), (1 : Λ)) • ω = ω := fun ω => one_smul (Γ × Λ) ω

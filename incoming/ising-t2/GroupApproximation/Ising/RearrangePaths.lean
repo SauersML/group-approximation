@@ -709,63 +709,6 @@ theorem mem_capped {U : Finset (Site (k + 1))} : U ∈ capped M Λ ↔
   unfold capped
   exact Finset.mem_filter
 
-/-- The number of the labels that belong to the steps in which the site `y` changes. -/
-theorem card_labels_le (hk : 2 ≤ k) (hT : T ⊆ capped M Λ) (y : Site (k + 1))
-    {𝒢 : Finset (Finset (Cell k → Col))}
-    (h𝒢 : 𝒢 = (T.biUnion groupsOf).filter fun G ↦ (Fin.tail y : Cell k) ∈ near (bad (conf G)))
-    (L : Finset (Finset (Cell k → Col) × ℤ × ℕ))
-    (hL : ∀ l ∈ L, ∃ i ∈ T.sigma groupsOf, ∃ j < steps i, flipped i j = y ∧ label i j = l) :
-    L.card ≤ 𝒢.card * ((3 * M) ^ 2 * (3 * M) ^ 2) := by
-  have P : Facts k := facts_of_two_le hk
-  have hmem : ∀ G ∈ 𝒢, Separate G ∧ groupExcess G ≤ M := by
-    intro G hG
-    rw [h𝒢] at hG
-    obtain ⟨U, hU, hGU⟩ := Finset.mem_biUnion.1 (Finset.mem_filter.1 hG).1
-    have h := mem_capped.1 (hT hU)
-    exact ⟨separate_of_mem hk h.1 hGU, h.2 G hGU⟩
-  have h₁ : L.card ≤ (𝒢.sigma fun G ↦ flips 0 G ×ˢ Finset.range ((3 * M) ^ 2)).card := by
-    refine Finset.card_le_card_of_injOn
-      (fun l ↦ ⟨l.1, (site (Fin.tail y) (y 0 - l.2.1), l.2.2)⟩) (fun l hl ↦ ?_)
-      fun l _ l' _ e ↦ ?_
-    · obtain ⟨⟨U, G⟩, hi, j, hj, hy, e⟩ := hL l (Finset.mem_coe.1 hl)
-      have hi' := Finset.mem_sigma.1 hi
-      have hUT : U ∈ T := hi'.1
-      have hGU : G ∈ groupsOf U := hi'.2
-      have hc := mem_capped.1 (hT hUT)
-      have hs := separate_of_mem hk hc.1 hGU
-      have h₂ : flipped ⟨U, G⟩ j ∈ flips (floorOf U G) G := flipped_mem hj
-      have e₁ : site (Fin.tail y) (y 0) = y := Fin.cons_self_tail y
-      rw [hy, ← e₁] at h₂
-      have h₃ := irregular_of_mem_flips P hs h₂
-      have h₄ : G ∈ 𝒢 := by
-        rw [h𝒢]
-        exact Finset.mem_filter.2 ⟨Finset.mem_biUnion.2 ⟨U, hUT, hGU⟩,
-          near_of_irregular P (b := conf G) (x := Fin.tail y) h₃⟩
-      have h₅ : j < (3 * M) ^ 2 :=
-        lt_of_lt_of_le hj (card_flips_le hk hs (hc.2 G hGU) (floorOf U G))
-      have h₆ : (⟨G, (site (Fin.tail y) (y 0 - floorOf U G), j)⟩ :
-          (_ : Finset (Cell k → Col)) × (Site (k + 1) × ℕ)) ∈
-            𝒢.sigma fun G ↦ flips 0 G ×ˢ Finset.range ((3 * M) ^ 2) :=
-        Finset.mem_sigma.2 ⟨h₄, Finset.mem_product.2
-          ⟨(mem_flips_iff P hs).1 h₂, Finset.mem_range.2 h₅⟩⟩
-      rw [← e]
-      exact Finset.mem_coe.2 h₆
-    · have e₁ : l.1 = l'.1 := congrArg
-        (fun q : (_ : Finset (Cell k → Col)) × (Site (k + 1) × ℕ) ↦ q.1) e
-      have e₂ : y 0 - l.2.1 = y 0 - l'.2.1 := congrArg
-        (fun q : (_ : Finset (Cell k → Col)) × (Site (k + 1) × ℕ) ↦ q.2.1 0) e
-      have e₃ : l.2.2 = l'.2.2 := congrArg
-        (fun q : (_ : Finset (Cell k → Col)) × (Site (k + 1) × ℕ) ↦ q.2.2) e
-      exact Prod.ext e₁ (Prod.ext (by omega) e₃)
-  refine h₁.trans ?_
-  rw [Finset.card_sigma]
-  refine (Finset.sum_le_card_nsmul 𝒢 _ ((3 * M) ^ 2 * (3 * M) ^ 2) fun G hG ↦ ?_).trans
-    (le_of_eq (smul_eq_mul _ _))
-  have h : (flips 0 G ×ˢ Finset.range ((3 * M) ^ 2)).card ≤ (3 * M) ^ 2 * (3 * M) ^ 2 := by
-    rw [Finset.card_product, Finset.card_range]
-    exact Nat.mul_le_mul_right _ (card_flips_le hk (hmem G hG).1 (hmem G hG).2 0)
-  exact h
-
 /-- `Finset.mem_filter`, with the decision procedure that occurs in the statement. -/
 private theorem mem_filter_of {α : Type*} {p : α → Prop} {h : DecidablePred p} {s : Finset α}
     {x : α} : x ∈ Finset.filter p s ↔ x ∈ s ∧ p x :=
@@ -775,6 +718,90 @@ private theorem mem_filter_of {α : Type*} {p : α → Prop} {h : DecidablePred 
 private theorem mem_image_of {α γ : Type*} {h : DecidableEq γ} {f : α → γ} {s : Finset α}
     {y : γ} : y ∈ Finset.image f s ↔ ∃ x ∈ s, f x = y :=
   Finset.mem_image
+
+private theorem site_height (x : Cell k) (z : ℤ) : site x z 0 = z :=
+  Fin.cons_zero (α := fun _ ↦ ℤ) z x
+
+/-- What is known of the label of a step in which the site `y` changes. -/
+private theorem label_facts (hk : 2 ≤ k) (hT : T ⊆ capped M Λ) {i : Pairs k}
+    (hi : i ∈ T.sigma groupsOf) {j : ℕ} (hj : j < steps i) {y : Site (k + 1)}
+    (hy : flipped i j = y) :
+    (i.1 ∈ T ∧ i.2 ∈ groupsOf i.1) ∧ (Fin.tail y : Cell k) ∈ near (bad (conf i.2)) ∧
+      site (Fin.tail y) (y 0 - floorOf i.1 i.2) ∈ flips 0 i.2 ∧ j < (3 * M) ^ 2 := by
+  have P : Facts k := facts_of_two_le hk
+  obtain ⟨hU, hG⟩ := Finset.mem_sigma.1 hi
+  have hc := mem_capped.1 (hT hU)
+  have hs : Separate i.2 := separate_of_mem hk hc.1 hG
+  have h₁ : y ∈ flips (floorOf i.1 i.2) i.2 := by
+    rw [← hy]
+    exact flipped_mem hj
+  have e : site (Fin.tail y) (y 0) = y := Fin.cons_self_tail y
+  have h₂ : site (Fin.tail y) (y 0) ∈ flips (floorOf i.1 i.2) i.2 := by
+    rw [e]
+    exact h₁
+  have h₃ : j < (flips (floorOf i.1 i.2) i.2).card := hj
+  exact ⟨⟨hU, hG⟩, near_of_irregular P (b := conf i.2) (x := Fin.tail y)
+    (irregular_of_mem_flips P hs h₂), (mem_flips_iff P hs).1 h₂,
+    lt_of_lt_of_le h₃ (card_flips_le hk hs (hc.2 _ hG) _)⟩
+
+/-- The number of the labels with a given group. -/
+private theorem card_labels_of_group_le (y : Site (k + 1)) (G : Finset (Cell k → Col)) {N n : ℕ}
+    (hN : (flips 0 G).card ≤ N) (L : Finset (Finset (Cell k → Col) × ℤ × ℕ))
+    (hL : ∀ l ∈ L, l.1 = G ∧ site (Fin.tail y) (y 0 - l.2.1) ∈ flips 0 G ∧ l.2.2 < n) :
+    L.card ≤ N * n := by
+  have h₁ : L.card ≤ (flips 0 G ×ˢ Finset.range n).card := by
+    refine Finset.card_le_card_of_injOn
+      (fun l ↦ (site (Fin.tail y) (y 0 - l.2.1), l.2.2)) (fun l hl ↦ ?_)
+      fun l hl l' hl' e ↦ ?_
+    · obtain ⟨-, h₂, h₃⟩ := hL l (Finset.mem_coe.1 hl)
+      have h₄ : (site (Fin.tail y) (y 0 - l.2.1), l.2.2) ∈ flips 0 G ×ˢ Finset.range n :=
+        Finset.mem_product.2 ⟨h₂, Finset.mem_range.2 h₃⟩
+      exact Finset.mem_coe.2 h₄
+    · have e₀ : l.1 = l'.1 :=
+        (hL l (Finset.mem_coe.1 hl)).1.trans (hL l' (Finset.mem_coe.1 hl')).1.symm
+      obtain ⟨e₁, e₂⟩ := Prod.mk.inj e
+      have e₃ : site (Fin.tail y) (y 0 - l.2.1) 0 = site (Fin.tail y) (y 0 - l'.2.1) 0 :=
+        congrFun e₁ 0
+      rw [site_height, site_height] at e₃
+      have e₄ : l.2.1 = l'.2.1 := by omega
+      exact Prod.ext e₀ (Prod.ext e₄ e₂)
+  refine h₁.trans ?_
+  rw [Finset.card_product, Finset.card_range]
+  exact Nat.mul_le_mul_right n hN
+
+/-- The number of the labels that belong to the steps in which the site `y` changes. -/
+theorem card_labels_le (hk : 2 ≤ k) (hT : T ⊆ capped M Λ) (y : Site (k + 1))
+    {𝒢 : Finset (Finset (Cell k → Col))}
+    (h𝒢 : 𝒢 = (T.biUnion groupsOf).filter fun G ↦ (Fin.tail y : Cell k) ∈ near (bad (conf G)))
+    (L : Finset (Finset (Cell k → Col) × ℤ × ℕ))
+    (hL : ∀ l ∈ L, ∃ i ∈ T.sigma groupsOf, ∃ j < steps i, flipped i j = y ∧ label i j = l) :
+    L.card ≤ 𝒢.card * ((3 * M) ^ 2 * (3 * M) ^ 2) := by
+  have hmem : ∀ G ∈ 𝒢, (flips 0 G).card ≤ (3 * M) ^ 2 := by
+    intro G hG
+    rw [h𝒢] at hG
+    obtain ⟨U, hU, hGU⟩ := Finset.mem_biUnion.1 (Finset.mem_filter.1 hG).1
+    have h := mem_capped.1 (hT hU)
+    exact card_flips_le hk (separate_of_mem hk h.1 hGU) (h.2 G hGU) 0
+  have hfacts : ∀ l ∈ L, l.1 ∈ 𝒢 ∧ site (Fin.tail y) (y 0 - l.2.1) ∈ flips 0 l.1 ∧
+      l.2.2 < (3 * M) ^ 2 := by
+    intro l hl
+    obtain ⟨i, hi, j, hj, hy, e⟩ := hL l hl
+    obtain ⟨⟨hU, hG⟩, h₁, h₂, h₃⟩ := label_facts hk hT hi hj hy
+    have h₄ : i.2 ∈ 𝒢 := by
+      rw [h𝒢]
+      exact Finset.mem_filter.2 ⟨Finset.mem_biUnion.2 ⟨i.1, hU, hG⟩, h₁⟩
+    have e' : l = (i.2, floorOf i.1 i.2, j) := e.symm
+    rw [e']
+    exact ⟨h₄, h₂, h₃⟩
+  refine (Finset.card_le_mul_card_image_of_maps_to (f := Prod.fst) (s := L) (t := 𝒢)
+    (fun l hl ↦ (hfacts l hl).1) ((3 * M) ^ 2 * (3 * M) ^ 2) fun G hG ↦ ?_).trans
+      (le_of_eq (Nat.mul_comm _ _))
+  refine card_labels_of_group_le y G (hmem G hG) _ fun l hl ↦ ?_
+  obtain ⟨hl₁, hl₂⟩ := mem_filter_of.1 hl
+  obtain ⟨-, h₂, h₃⟩ := hfacts l hl₁
+  have e : l.1 = G := hl₂
+  rw [e] at h₂
+  exact ⟨e, h₂, h₃⟩
 
 /-- **The paths satisfy the conditions of `Bubbles.Labelled`.**  Let the groups of the interfaces in
 `T` have excess at most `M`, and let these interfaces stay in the slab in which all spins of `D` are

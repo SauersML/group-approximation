@@ -13,6 +13,7 @@ its inverse is the one for `-x`, and it takes the centre to `x`.
 -/
 
 set_option autoImplicit false
+set_option linter.unusedSectionVars false
 
 open scoped RealInnerProductSpace Matrix
 
@@ -75,9 +76,9 @@ theorem boostMat_mulVec (x : V K n) (X : Fin (n + 1) → K) :
   funext i
   rw [Matrix.mulVec, dotProduct, Fin.sum_univ_succ]
   refine Fin.cases ?_ (fun i => ?_) i
-  · simp [boostMat, boostCol_zero, hdot, Finset.smul_sum, smul_add]
+  · simp [boostMat, boostCol_zero, hdot, Finset.smul_sum, smul_add, smul_mul_assoc]
   · simp [boostMat, boostCol, hdot, add_mul, mul_add, Finset.sum_add_distrib, Finset.smul_sum,
-      Finset.mul_sum, mul_assoc]
+      Finset.mul_sum, mul_assoc, smul_mul_assoc, mul_smul_comm]
     abel
 
 theorem hdot_tl_boostCol {x : V K n} (hx : ‖x‖ < 1) (X : Fin (n + 1) → K) :
@@ -87,7 +88,8 @@ theorem hdot_tl_boostCol {x : V K n} (hx : ‖x‖ < 1) (X : Fin (n + 1) → K) 
   have hs' : 1 + ch x ≠ 0 := by positivity
   rw [tl_boostCol, hdot_add_right, hdot_rmul_right, hdot_self, norm_sq_eq_ch hx, smul_mul_assoc,
     one_mul]
-  match_scalars <;> field_simp <;> ring
+  match_scalars <;> field_simp
+  ring
 
 theorem boostCol_neg_boostCol {x : V K n} (hx : ‖x‖ < 1) (X : Fin (n + 1) → K) :
     boostCol (-x) (boostCol x X) = X := by

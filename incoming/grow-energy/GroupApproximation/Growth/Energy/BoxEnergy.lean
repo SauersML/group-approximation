@@ -98,7 +98,7 @@ theorem flipForm_bound (hN : 0 < N) (hp : 0 ≤ p) (hq : 0 ≤ q) (hk : 0 ≤ k)
       ∑' h, boxWeight N a b h * (R.semi t G h * (1 - R.semi t G h)) := ⟨_, rfl⟩
   have hφ' : φ = fun s ↦
       Real.exp (lam * (t - s)) * flipForm N a b (R.semi s G) (R.semi s G) := funext hφ
-  have hV := Energy.semi_mem hg.rates ht hG
+  have hV := Rings.semi_mem hg.rates ht hG
   have hW1 : ∀ h, 0 ≤ boxWeight N a b h * (R.semi t G h * (1 - R.semi t G h)) := fun h ↦
     mul_nonneg (hg.nonneg h) (mul_nonneg (hV h).1 (sub_nonneg.2 (hV h).2))
   have hW0 : 0 ≤ 2 * W := by

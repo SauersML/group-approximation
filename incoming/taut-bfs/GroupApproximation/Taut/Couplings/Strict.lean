@@ -161,8 +161,8 @@ theorem exists_strict [Countable A] [Countable B] (h : IsCoupling A B m) :
         refine ⟨g⁻¹ • x, ?_, hω.symm⟩
         rw [mem_preimage, smul_inv_smul]
         exact hx
-    rw [Measure.map_apply (hms g) hE, happ, happ, himg,
-      (hmp g).measure_preimage (MeasurableSet.subtype_image hS hE).nullMeasurableSet]
+    rw [Measure.map_apply (hms g) hE, happ, happ, himg]
+    exact (hmp g).measure_preimage (MeasurableSet.subtype_image hS hE).nullMeasurableSet
   · refine Measure.measure_univ_eq_zero.1 (le_antisymm ?_ zero_le)
     have h1 : m (S : Set Ω) = 0 := by
       have h2 := happ univ

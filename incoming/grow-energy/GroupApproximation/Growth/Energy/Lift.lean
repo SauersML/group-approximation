@@ -191,7 +191,7 @@ theorem tsum_end (hμ : ∀ x, 0 ≤ μ x) (hR : R.Nonneg) (hh : ∀ x, h (up x)
   refine Eq.trans e (tsum_congr fun x ↦ ?_)
   by_cases hx : h (R.run x l) = 0 ∨ h (R.run x l) = 1
   · simp only [if_pos hx]
-    exact ENNReal.ofReal_mul (mul_nonneg (hμ x) (weight_nonneg hR ht l))
+    exact ENNReal.ofReal_mul (mul_nonneg (hμ x) (Rings.weight_nonneg hR ht l))
   · simp only [if_neg hx, mul_zero]
 
 /-- **Exact moments.** -/
@@ -226,13 +226,13 @@ theorem tsum_kernel (hR : R.Nonneg) {t : ℝ} (ht : 0 ≤ t) {c : ℝ} (hc : 0 �
       · exact abs_one.le
       · rw [abs_zero]
         exact zero_le_one
-    have s1 := (summable_semi hR ht b x).hasSum.mul_left c
+    have s1 := ((Rings.tame_of_bounded b).summable t x).hasSum.mul_left c
     have e : c * R.semi t (fun z ↦ if z = y then 1 else 0) x =
         ∑' l : List I, c * (R.weight t l * if R.run x l = y then (1 : ℝ) else 0) :=
       s1.tsum_eq.symm
     have n1 : ∀ l : List I, 0 ≤ c * (R.weight t l * if R.run x l = y then (1 : ℝ) else 0) := by
       intro l
-      refine mul_nonneg hc (mul_nonneg (weight_nonneg hR ht l) ?_)
+      refine mul_nonneg hc (mul_nonneg (Rings.weight_nonneg hR ht l) ?_)
       split_ifs
       · exact zero_le_one
       · exact le_rfl
@@ -279,7 +279,7 @@ theorem reversal {I' : Type*} [Fintype I'] {R' : Rings Ω I'} (hR : R.Nonneg) (h
       rw [hA]
       by_cases hy : h y = 0 ∨ h y = 1
       · rw [if_pos hy, if_pos hy]
-        exact ENNReal.ofReal_mul (mul_nonneg (hμ y) (weight_nonneg hR' ht l))
+        exact ENNReal.ofReal_mul (mul_nonneg (hμ y) (Rings.weight_nonneg hR' ht l))
       · rw [if_neg hy, if_neg hy, mul_zero]
     rw [e, ENNReal.tsum_comm]
     refine tsum_congr fun y ↦ (tsum_kernel hR' ht (hμ y) y fun x ↦ A x y).trans ?_

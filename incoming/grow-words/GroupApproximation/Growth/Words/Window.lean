@@ -161,8 +161,9 @@ theorem seq_runWord {x : V} {m : ℕ} (hV : Fits V m) (w : List (ℕ × Bool)) :
   | nil => exact fun _ _ _ h => h
   | cons r w ih =>
     intro hw f s h
-    exact ih (fun q hq => hw q (List.mem_cons_of_mem _ hq)) _ _
+    have h1 := ih (fun q hq => hw q (List.mem_cons_of_mem _ hq)) _ _
       (seq_singleRing hV (hw r (by simp)) h)
+    exact h1
 
 theorem embedWord_mem {x : V} {m : ℕ} {w : List (ℕ × Bool)} (hw : ∀ r ∈ w, r.1 < m) :
     ∀ r ∈ embedWord x w, r.1 ∈ window x m := by

@@ -13,6 +13,7 @@ balls are compact.
 -/
 
 set_option autoImplicit false
+set_option linter.unusedSectionVars false
 
 open scoped RealInnerProductSpace
 
@@ -159,7 +160,8 @@ theorem isOpen_iff_hdist (s : Set (Hyp K n)) :
     refine isOpen_iff_mem_nhds.2 fun x hx => ?_
     obtain ⟨ε, hε, hs⟩ := h x hx
     have hc : Continuous fun y : Hyp K n => hdist x y :=
-      continuous_hdist.comp (continuous_const.prodMk continuous_id)
+      (continuous_hdist (K := K) (n := n)).comp (f := fun y => (x, y))
+        (continuous_const.prodMk continuous_id)
     have ho : {y | hdist x y < ε} ∈ nhds x :=
       (isOpen_lt hc continuous_const).mem_nhds (by simpa [hdist_self] using hε)
     exact Filter.mem_of_superset ho fun y hy => hs y hy

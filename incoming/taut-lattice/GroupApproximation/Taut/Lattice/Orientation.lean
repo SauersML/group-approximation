@@ -1,5 +1,5 @@
 import GroupApproximation.Taut.Lattice.Statement
-import Mathlib.Analysis.Calculus.ContDiff.WithLp
+import GroupApproximation.Taut.Model.Action
 import Mathlib.Analysis.Calculus.FDeriv.Comp
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.RingTheory.Complex
@@ -45,28 +45,6 @@ section Maps
 variable {K : Type*} [NormedDivisionRing K] [StarRing K] [InnerProductSpace ℝ K] [IsHypScalar K]
   {n : ℕ}
 
-/-- The inverse in terms of operations that are visibly smooth. -/
-theorem inv_eq_smul_star (a : K) : a⁻¹ = (‖a‖ ^ 2)⁻¹ • star a := by
-  rcases eq_or_ne a 0 with rfl | ha
-  · simp
-  · refine inv_eq_of_mul_eq_one_left ?_
-    have h : ‖a‖ ^ 2 ≠ 0 := pow_ne_zero 2 (norm_ne_zero_iff.2 ha)
-    rw [smul_mul_assoc, IsHypScalar.star_mul_self_eq, smul_smul, inv_mul_cancel₀ h, one_smul]
-
-/-- The involution as a real linear map. -/
-noncomputable def starMap (K : Type*) [NormedDivisionRing K] [StarRing K] [InnerProductSpace ℝ K]
-    [IsHypScalar K] : K →ₗ[ℝ] K where
-  toFun := star
-  map_add' := star_add
-  map_smul' r a := by rw [star_smul, star_trivial, RingHom.id_apply]
-
-theorem isBoundedBilinearMap_mulK : IsBoundedBilinearMap ℝ fun p : K × K => p.1 * p.2 where
-  add_left x₁ x₂ y := add_mul x₁ x₂ y
-  smul_left c x y := smul_mul_assoc c x y
-  add_right x y₁ y₂ := mul_add x y₁ y₂
-  smul_right c x y := mul_smul_comm c x y
-  bound := ⟨1, one_pos, fun x y => by rw [norm_mul, one_mul]⟩
-
 /-- Multiplication of a column by a scalar from the right, as a real linear map. -/
 noncomputable def rmulMap (c : K) : V K n →ₗ[ℝ] V K n where
   toFun v := rmul v c
@@ -75,7 +53,7 @@ noncomputable def rmulMap (c : K) : V K n →ₗ[ℝ] V K n where
     simp [add_mul]
   map_smul' r v := by
     ext i
-    simp
+    simp [smul_mul_assoc]
 
 /-- Multiplication of a column by a scalar from the left, as a real linear map. -/
 noncomputable def lmulMap (c : K) : V K n →ₗ[ℝ] V K n where
@@ -85,13 +63,13 @@ noncomputable def lmulMap (c : K) : V K n →ₗ[ℝ] V K n where
     simp [mul_add]
   map_smul' r v := by
     ext i
-    simp
+    simp [mul_smul_comm]
 
 /-- The `i`-th row of a matrix without its first entry, applied to a column of length `n`. -/
 noncomputable def rowMap (A : Matrix (Fin (n + 1)) (Fin (n + 1)) K) (i : Fin (n + 1)) : V K n →ₗ[ℝ] K where
   toFun v := ∑ j : Fin n, A i j.succ * v j
   map_add' v w := by simp [mul_add, Finset.sum_add_distrib]
-  map_smul' r v := by simp [Finset.smul_sum]
+  map_smul' r v := by simp [Finset.smul_sum, mul_smul_comm]
 
 theorem rowMap_apply (A : Matrix (Fin (n + 1)) (Fin (n + 1)) K) (i : Fin (n + 1)) (v : V K n) :
     rowMap A i v = ∑ j : Fin n, A i j.succ * v j := rfl
@@ -101,40 +79,13 @@ theorem mulVec_lift_apply (A : Matrix (Fin (n + 1)) (Fin (n + 1)) K) (y : V K n)
   rw [Matrix.mulVec, dotProduct, Fin.sum_univ_succ, lift_zero, mul_one, rowMap_apply]
   rfl
 
-theorem contDiff_mulVec_lift (A : Matrix (Fin (n + 1)) (Fin (n + 1)) K) (i : Fin (n + 1)) :
-    ContDiff ℝ ∞ fun y : V K n => (A *ᵥ lift y) i := by
-  have h : (fun y : V K n => (A *ᵥ lift y) i) =
-      fun y => A i 0 + LinearMap.toContinuousLinearMap (rowMap A i) y := by
-    funext y
-    rw [mulVec_lift_apply]
-    rfl
-  rw [h]
-  exact contDiff_const.add (ContinuousLinearMap.contDiff _)
+theorem continuous_den_right (g : hypGroup K n) : Continuous fun y : V K n => den g y :=
+  continuous_den_uncurry.comp (continuous_const.prodMk continuous_id)
 
-theorem continuous_den (g : hypGroup K n) : Continuous fun y : V K n => den g y :=
-  (contDiff_mulVec_lift g.1.1 0).continuous
-
-theorem contDiffOn_inv_den (g : hypGroup K n) :
-    ContDiffOn ℝ ∞ (fun y : V K n => (den g y)⁻¹) (Metric.ball 0 1) := by
-  have hd : ContDiff ℝ ∞ fun y : V K n => den g y := contDiff_mulVec_lift g.1.1 0
-  have h : (fun y : V K n => (den g y)⁻¹) = fun y =>
-      (‖den g y‖ ^ 2)⁻¹ • LinearMap.toContinuousLinearMap (starMap K) (den g y) := by
-    funext y
-    rw [inv_eq_smul_star]
-    rfl
-  rw [h]
-  refine ContDiffOn.smul (ContDiffOn.inv hd.norm_sq_real.contDiffOn ?_)
-    ((ContinuousLinearMap.contDiff _).comp hd).contDiffOn
-  intro y hy
-  exact pow_ne_zero 2 (norm_ne_zero_iff.2 (den_ne_zero g (mem_ball_zero_iff.1 hy).le))
-
-/-- The group acts by smooth maps of the ball. -/
-theorem contDiffOn_frac (g : hypGroup K n) :
-    ContDiffOn ℝ ∞ (fun y : V K n => frac g y) (Metric.ball 0 1) := by
-  rw [contDiffOn_piLp]
-  intro i
-  exact isBoundedBilinearMap_mulK.contDiff.comp_contDiffOn
-    ((contDiff_mulVec_lift g.1.1 i.succ).contDiffOn.prodMk (contDiffOn_inv_den g))
+/-- The group acts by smooth maps of the open ball. -/
+theorem contDiffOn_frac_ball (g : hypGroup K n) :
+    ContDiffOn ℝ ∞ (fun y : V K n => frac g y) (Metric.ball 0 1) :=
+  (contDiffOn_frac_closedBall g).mono Metric.ball_subset_closedBall
 
 /-- The first factor of the derivative of `frac g` at `x`. -/
 noncomputable def dfracLeft (g : hypGroup K n) (F : V K n) : V K n →ₗ[ℝ] V K n where
@@ -191,7 +142,7 @@ theorem hasFDerivAt_frac (g : hypGroup K n) {x : V K n} (hx : ‖x‖ < 1) :
         ‖LinearMap.toContinuousLinearMap (dfracLeft g (frac g x))‖ * ‖v‖ := h
     nlinarith [norm_nonneg v]
   have hcont : ContinuousAt (fun y : V K n => (den g y)⁻¹) x :=
-    (continuous_den g).continuousAt.inv₀ (den_ne_zero g hx.le)
+    (continuous_den_right g).continuousAt.inv₀ (den_ne_zero g hx.le)
   have h1 : ∀ᶠ y in 𝓝 x, dist (den g y)⁻¹ (den g x)⁻¹ < c / C :=
     Metric.tendsto_nhds.1 hcont (c / C) (div_pos hc hC0)
   have h2 : ∀ᶠ y : V K n in 𝓝 x, ‖y‖ < 1 := continuous_norm.continuousAt.eventually_lt_const hx
@@ -253,12 +204,13 @@ theorem det_dfrac_pos {c : K} (hc : c * c = -1) (g : hypGroup K n) {x : V K n} (
   refine lt_of_le_of_ne h1 fun h0 => ?_
   have h2 : ((dfrac g⁻¹ (frac g x) : V K n →L[ℝ] V K n) : V K n →ₗ[ℝ] V K n) ∘ₗ
       (dfrac g x : V K n →ₗ[ℝ] V K n) = LinearMap.id := by
-    rw [← ContinuousLinearMap.coe_comp, dfrac_inv_comp g hx]
-    rfl
+    exact LinearMap.ext fun v =>
+      congrArg (fun A : V K n →L[ℝ] V K n => A v) (dfrac_inv_comp g hx)
   have h3 := congrArg LinearMap.det h2
   rw [LinearMap.det_comp, ← h0, mul_zero, LinearMap.det_id] at h3
   exact zero_ne_one h3
 
+omit [StarRing K] [InnerProductSpace ℝ K] [IsHypScalar K] in
 theorem range_hypVal : Set.range (Hyp.val : Hyp K n → V K n) = Metric.ball 0 1 :=
   Subtype.range_val
 
@@ -267,13 +219,13 @@ theorem smoothAction (K : Type*) [NormedDivisionRing K] [StarRing K] [InnerProdu
   intro g
   refine ⟨fun y => frac g y, ?_, fun y => (Hyp.val_smul g y).symm⟩
   rw [range_hypVal]
-  exact contDiffOn_frac g
+  exact contDiffOn_frac_ball g
 
 theorem orientedAction_of_sq {c : K} (hc : c * c = -1) : OrientedAction K n := by
   intro g
   refine ⟨fun y => frac g y, ?_, fun y => (Hyp.val_smul g y).symm, fun y => ?_⟩
   · rw [range_hypVal]
-    exact contDiffOn_frac g
+    exact contDiffOn_frac_ball g
   · rw [(hasFDerivAt_frac g y.norm_lt).fderiv]
     exact det_dfrac_pos hc g y.norm_lt
 
@@ -284,6 +236,6 @@ theorem orientedAction_complex (n : ℕ) : OrientedAction ℂ n :=
 
 theorem orientedAction_quaternion (n : ℕ) : OrientedAction (Quaternion ℝ) n := by
   refine orientedAction_of_sq (c := (⟨0, 1, 0, 0⟩ : Quaternion ℝ)) ?_
-  ext <;> simp
+  ext <;> simp <;> rfl
 
 end GroupApproximation.Taut

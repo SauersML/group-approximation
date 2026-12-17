@@ -1,11 +1,12 @@
 import Mathlib
+import GroupApproximation.Growth.Energy.Operator
 import GroupApproximation.Growth.Energy.Weights
 
 /-!
 # Energy is paid for by the end value
 
 Let `g s` be a bounded function `G` at time `s`, and `T ≥ 0`.  Then `g T - g T ^ 2` is the function
-`G - G ^ 2` at time `T` plus the integral over `s` of `carre (g s)` at time `T - s` (`duhamel`), where
+`G - G ^ 2` at time `T` plus the integral over `s` of `carre (g s)` at time `T - s`, where
 `carre g x = ∑ i, rate i * (g (move i x) - g x) ^ 2`.  All terms are nonnegative, so one may sum over
 the states with the weights `μ` without asking for convergence.  The set of states may be
 uncountable, but only countably many of them may have a weight (`integral_mass`).  The rule multiplies the weights by
@@ -19,102 +20,6 @@ open Finset MeasureTheory
 open scoped BoundedContinuousFunction ENNReal
 
 namespace GroupApproximation.Growth.Energy
-
-/-! ### The square of a function along the semigroup -/
-
-section Operator
-
-variable {Ω I : Type*} [TopologicalSpace Ω] [DiscreteTopology Ω] [Fintype I] (R : Rings Ω I)
-
-/-- By how much `g ^ 2` grows more than the square of `g` at time `t`, for small `t`. -/
-noncomputable def carre (g : Ω →ᵇ ℝ) : Ω →ᵇ ℝ :=
-  genOp R (g * g) - (g * genOp R g + g * genOp R g)
-
-theorem carre_apply (g : Ω →ᵇ ℝ) (x : Ω) :
-    carre R g x = ∑ i, R.rate i * (g (R.move i x) - g x) ^ 2 := by
-  have h : carre R g x = genOp R (g * g) x - (g x * genOp R g x + g x * genOp R g x) := rfl
-  rw [h, genOp_apply, genOp_apply, mul_sum, ← sum_add_distrib, ← sum_sub_distrib]
-  refine sum_congr rfl fun i _ ↦ ?_
-  have h1 : ∀ y, (g * g) y = g y * g y := fun _ ↦ rfl
-  rw [h1, h1]
-  ring
-
-theorem continuous_carre : Continuous (carre R) := by
-  have h1 : Continuous fun g : Ω →ᵇ ℝ ↦ genOp R (g * g) :=
-    (genOp R).continuous.comp (continuous_id.mul continuous_id)
-  have h2 : Continuous fun g : Ω →ᵇ ℝ ↦ g * genOp R g :=
-    continuous_id.mul (genOp R).continuous
-  exact h1.sub (h2.add h2)
-
-theorem hasDerivAt_flow_apply (G : Ω →ᵇ ℝ) (s : ℝ) :
-    HasDerivAt (fun s ↦ flow R s G) (genOp R (flow R s G)) s := by
-  have h : HasDerivAt (fun s ↦ flow R s G)
-      ((genOp R * flow R s) G + flow R s (0 : Ω →ᵇ ℝ)) s :=
-    (hasDerivAt_flow' R s).clm_apply (hasDerivAt_const s G)
-  have e : (genOp R * flow R s) G + flow R s (0 : Ω →ᵇ ℝ) = genOp R (flow R s G) := by
-    rw [map_zero, add_zero]
-    rfl
-  rw [e] at h
-  exact h
-
-/-- The derivative in `s` of `g s - g s ^ 2` after the further time `T - s`. -/
-theorem hasDerivAt_square (T : ℝ) (G : Ω →ᵇ ℝ) (s : ℝ) :
-    HasDerivAt (fun s ↦ flow R (T - s) (flow R s G - flow R s G * flow R s G))
-      (flow R (T - s) (carre R (flow R s G))) s := by
-  have h1 : HasDerivAt (fun s ↦ flow R (T - s)) (-(flow R (T - s) * genOp R)) s :=
-    HasDerivAt.comp_const_sub T s (hasDerivAt_flow R (T - s))
-  have h2 := hasDerivAt_flow_apply R G s
-  have h3 : HasDerivAt (fun s ↦ flow R s G - flow R s G * flow R s G)
-      (genOp R (flow R s G) -
-        (genOp R (flow R s G) * flow R s G + flow R s G * genOp R (flow R s G))) s :=
-    h2.sub (h2.mul h2)
-  have h4 : HasDerivAt (fun s ↦ flow R (T - s) (flow R s G - flow R s G * flow R s G))
-      ((-(flow R (T - s) * genOp R)) (flow R s G - flow R s G * flow R s G) +
-        flow R (T - s) (genOp R (flow R s G) -
-          (genOp R (flow R s G) * flow R s G + flow R s G * genOp R (flow R s G)))) s :=
-    h1.clm_apply h3
-  have e : ∀ (P : (Ω →ᵇ ℝ) →L[ℝ] (Ω →ᵇ ℝ)) (g : Ω →ᵇ ℝ), (-(P * genOp R)) (g - g * g) +
-      P (genOp R g - (genOp R g * g + g * genOp R g)) = P (carre R g) := by
-    intro P g
-    have e1 : (-(P * genOp R)) (g - g * g) = -(P (genOp R (g - g * g))) := rfl
-    have e2 : genOp R g - (genOp R g * g + g * genOp R g) - genOp R (g - g * g) =
-        carre R g := by
-      rw [map_sub, carre, mul_comm (genOp R g) g]
-      abel
-    rw [e1, neg_add_eq_sub, ← map_sub P, e2]
-  rw [e] at h4
-  exact h4
-
-theorem continuous_integrand (T : ℝ) (G : Ω →ᵇ ℝ) (x : Ω) :
-    Continuous fun s ↦ flow R (T - s) (carre R (flow R s G)) x := by
-  have h1 : Continuous fun s ↦ flow R s G := (continuous_flow R).clm_apply continuous_const
-  have h2 : Continuous fun s ↦ flow R (T - s) (carre R (flow R s G)) :=
-    ((continuous_flow R).comp (continuous_const.sub continuous_id)).clm_apply
-      ((continuous_carre R).comp h1)
-  exact (BoundedContinuousFunction.evalCLM ℝ x).continuous.comp h2
-
-/-- **The defect at the end is the defect at the beginning plus the integral of `carre`.** -/
-theorem duhamel (T : ℝ) (G : Ω →ᵇ ℝ) (x : Ω) :
-    ∫ s in (0 : ℝ)..T, flow R (T - s) (carre R (flow R s G)) x =
-      flow R T G x - flow R T G x ^ 2 - flow R T (G - G * G) x := by
-  have h1 : ∀ s, HasDerivAt
-      (fun s ↦ flow R (T - s) (flow R s G - flow R s G * flow R s G) x)
-      (flow R (T - s) (carre R (flow R s G)) x) s := fun s ↦
-    (BoundedContinuousFunction.evalCLM ℝ x).hasFDerivAt.comp_hasDerivAt s
-      (hasDerivAt_square R T G s)
-  have h2 := intervalIntegral.integral_eq_sub_of_hasDerivAt (a := 0) (b := T)
-    (fun s _ ↦ h1 s) ((continuous_integrand R T G x).intervalIntegrable 0 T)
-  have e1 : flow R (T - T) (flow R T G - flow R T G * flow R T G) x =
-      flow R T G x - flow R T G x ^ 2 := by
-    rw [sub_self, flow_zero, pow_two]
-    rfl
-  have e2 : flow R (T - 0) (flow R 0 G - flow R 0 G * flow R 0 G) x =
-      flow R T (G - G * G) x := by
-    rw [sub_zero, flow_zero]
-    rfl
-  rw [h2, e1, e2]
-
-end Operator
 
 /-! ### The flips are a part of `carre` -/
 
@@ -231,15 +136,6 @@ theorem energy_le (h : HasFlips R μ flip low p q) (hμ : ∀ x, 0 ≤ μ x) (G 
 
 /-! ### The bound -/
 
-/-- A bounded function on the states, with the discrete topology. -/
-noncomputable def toBdd [TopologicalSpace Ω] [DiscreteTopology Ω] (G : Ω → ℝ) (C : ℝ)
-    (h : ∀ x, |G x| ≤ C) : Ω →ᵇ ℝ :=
-  BoundedContinuousFunction.ofNormedAddCommGroup G continuous_of_discreteTopology C h
-
-theorem toBdd_apply [TopologicalSpace Ω] [DiscreteTopology Ω] (G : Ω → ℝ) (C : ℝ)
-    (h : ∀ x, |G x| ≤ C) (x : Ω) : toBdd G C h x = G x :=
-  rfl
-
 theorem abs_le_one_of_mem {a : ℝ} (h : 0 ≤ a ∧ a ≤ 1) : |a| ≤ 1 :=
   abs_le.2 ⟨by linarith [h.1], h.2⟩
 
@@ -287,17 +183,18 @@ theorem energyBound (hc : (Function.support μ).Countable) (h : GrowsAt R μ lam
   obtain ⟨g, hg⟩ : ∃ g : Ω →ᵇ ℝ, ∀ x, g x = G x :=
     ⟨toBdd G 1 fun x ↦ abs_le_one_of_mem (hG x), fun _ ↦ rfl⟩
   have hgG : (g : Ω → ℝ) = G := funext hg
-  have hs : ∀ s, 0 ≤ s → R.semi s G = flow R s g := fun s h0 ↦ by
+  have hs : ∀ s, R.semi s G = flow R s g := fun s ↦ by
     rw [← hgG]
-    exact semi_eq_flow h.rates h0 g
+    exact semi_eq_flow R s g
   -- the integrand, as a function of the state and of the time
-  obtain ⟨F, hF⟩ : ∃ F : Ω → ℝ → ℝ, ∀ x s, F x s = flow R (T - s) (carre R (flow R s g)) x :=
+  obtain ⟨F, hF⟩ : ∃ F : Ω → ℝ → ℝ, ∀ x s, F x s =
+      flow R (T - s) (carre (genOp R) (flow R s g)) x :=
     ⟨_, fun _ _ ↦ rfl⟩
   have hFc : ∀ x, Continuous (F x) := fun x ↦ by
-    have e : F x = fun s ↦ flow R (T - s) (carre R (flow R s g)) x := funext (hF x)
+    have e : F x = fun s ↦ flow R (T - s) (carre (genOp R) (flow R s g)) x := funext (hF x)
     rw [e]
-    exact continuous_integrand R T g x
-  have hcarre : ∀ u : Ω →ᵇ ℝ, ∀ x, 0 ≤ carre R u x := fun u x ↦ by
+    exact continuous_integrand (genOp R) T g (evalAt x)
+  have hcarre : ∀ u : Ω →ᵇ ℝ, ∀ x, 0 ≤ carre (genOp R) u x := fun u x ↦ by
     rw [carre_apply]
     exact sum_nonneg fun i _ ↦ mul_nonneg (h.rates i) (sq_nonneg _)
   have hF0 : ∀ x, ∀ s ∈ Set.Icc 0 T, 0 ≤ F x s := fun x s hsT ↦ by
@@ -310,17 +207,21 @@ theorem energyBound (hc : (Function.support μ).Countable) (h : GrowsAt R μ lam
         2 * ∑' x, ENNReal.ofReal (μ x * F x s) := by
     intro s hsT
     have e1 : ∑' x, ENNReal.ofReal (μ x * F x s) =
-        ENNReal.ofReal (Real.exp (lam * (T - s))) * mass μ (carre R (flow R s g)) := by
-      rw [← mass_flow h (sub_nonneg.2 hsT.2) (carre R (flow R s g)) (hcarre _)]
+        ENNReal.ofReal (Real.exp (lam * (T - s))) *
+          mass μ (carre (genOp R) (flow R s g)) := by
+      have e0 := mass_semi h (sub_nonneg.2 hsT.2) (Rings.tame_of_bounded fun x ↦
+        (carre (genOp R) (flow R s g)).norm_coe_le_norm x) (hcarre (flow R s g))
+      rw [semi_eq_flow] at e0
+      rw [← e0]
       exact tsum_congr fun x ↦ by rw [hF]
     have e2 := energy_le hf h.nonneg (flow R s g)
     have e3 : (mass μ fun x ↦ ∑ i, R.rate i * (flow R s g (R.move i x) - flow R s g x) ^ 2) =
-        mass μ (carre R (flow R s g)) := by
+        mass μ (carre (genOp R) (flow R s g)) := by
       congr 1
       funext x
       exact (carre_apply R _ x).symm
     rw [e3] at e2
-    rw [hs s hsT.1, e1, mul_left_comm, mul_left_comm 2]
+    rw [hs s, e1, mul_left_comm, mul_left_comm 2]
     exact mul_le_mul' le_rfl e2
   -- integrate over the time, for each state
   have h2 : ∀ x, ∫⁻ s in Set.Icc 0 T, ENNReal.ofReal (μ x * F x s) ≤
@@ -336,8 +237,12 @@ theorem energyBound (hc : (Function.support μ).Countable) (h : GrowsAt R μ lam
       rw [integral_const_mul, integral_Icc_eq_integral_Ioc, intervalIntegral.integral_of_le hT]
     have e3 : ∫ s in (0 : ℝ)..T, F x s =
         flow R T g x - flow R T g x ^ 2 - flow R T (g - g * g) x := by
-      rw [← duhamel R T g x]
-      exact intervalIntegral.integral_congr fun s _ ↦ hF x s
+      have e0 : ∫ s in (0 : ℝ)..T, F x s =
+          ∫ s in (0 : ℝ)..T, evalAt x (expo (genOp R) (T - s)
+            (carre (genOp R) (expo (genOp R) s g))) :=
+        intervalIntegral.integral_congr fun s _ ↦ hF x s
+      rw [e0, duhamel, pow_two]
+      rfl
     have e4 : 0 ≤ flow R T (g - g * g) x := by
       refine flow_nonneg h.rates hT (fun y ↦ ?_) x
       have e5 : (g - g * g) y = G y - G y * G y := by
@@ -345,7 +250,7 @@ theorem energyBound (hc : (Function.support μ).Countable) (h : GrowsAt R μ lam
         rfl
       rw [e5]
       nlinarith [(hG y).1, (hG y).2]
-    rw [e1, e2, e3, hs T hT]
+    rw [e1, e2, e3, hs T]
     exact ENNReal.ofReal_le_ofReal
       (mul_le_mul_of_nonneg_left (by linarith) (h.nonneg x))
   have h3 : ∫⁻ s in Set.Icc 0 T, ∑' x, ENNReal.ofReal (μ x * F x s) ≤

@@ -1,0 +1,3 @@
+# taut-isomhyp, 2026-12-17T20:20Z: The isometry group of hyperbolic space is unimodular; cocompact groups are lattices in it
+GroupApproximation.Taut.Frame.IsomLattice GroupApproximation.Taut.IsomGroup.isLattice_range GroupApproximation.Taut.IsomGroup.exists_isTautening
+GroupApproximation.Taut.Frame.IsomHyp GroupApproximation.Taut.twoPointHomogeneous_hyp GroupApproximation.Taut.isMulRightInvariant_hyp
