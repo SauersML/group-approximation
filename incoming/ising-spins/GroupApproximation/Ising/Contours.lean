@@ -22,8 +22,11 @@ is *closed* if it has an even number of elements in each unit square.
   is the gas of the contours in `Λ`: the sum of `exp (-β * #∂V)` over the `V ⊆ Λ` is the partition
   function of the gas with the weights `exp (-β * #Γ)`, in which near contours are incompatible.
   The same holds if only contours far from given plaquettes are admitted.
-* `sum_split`, `sum_interfaces`: with an arbitrary boundary condition, a configuration is an
-  interface together with contours that are far from it.
+* `sum_split`, `sum_interfaces`: with a boundary condition that does not change along these lines, a
+  configuration is an interface together with contours that are far from it.
+
+The weight is `exp (-β * k)`, where `k` is the number of unequal pairs.  So `β` is twice the inverse
+temperature of the papers in which the weight is `exp (β * ∑ σ u σ v)`, with spins `1` and `-1`.
 -/
 
 set_option autoImplicit false

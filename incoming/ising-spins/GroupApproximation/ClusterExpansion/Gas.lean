@@ -12,7 +12,8 @@ Clusters are finite *sets* of polymers.  The weight `cluster K` is the Möbius i
 
 * `expansion`: if the weights are small, then `Z S > 0`, and the sum of `|cluster K| * θ K` over the
   `K ⊆ S` that contain `p` is at most twice the weight of `p`, with the factor `exp (a p) * θ {p}`.
-* `cluster_eq_zero`: `cluster K = 0` if `K` splits into two parts that are compatible.
+* `cluster_eq_zero`: `cluster K = 0` if `K` splits into two parts that are compatible, and `Z` is
+  positive for all subsets of `K`.
 * `sum_wt_le`, `Z_le`: two simple bounds for weights that are not negative.
 
 The proof uses neither trees nor multisets.  For a function `F` of finite sets let `nrm θ S F` be
@@ -734,7 +735,7 @@ theorem Z_union (hs : ∀ p q, inc p q → inc q p) (A B : Finset P) (hd : Disjo
       ring
 
 /-- **Clusters are connected**: the weight is zero if the set splits into two parts that are not
-empty and compatible with each other. -/
+empty and compatible with each other, and `Z` is positive for all its subsets. -/
 theorem cluster_eq_zero (hs : ∀ p q, inc p q → inc q p) {A B : Finset P} (hA : A.Nonempty)
     (hB : B.Nonempty) (hd : Disjoint A B) (h : ∀ p ∈ A, ∀ q ∈ B, ¬ inc p q)
     (hZ : ∀ X ⊆ A ∪ B, 0 < Z inc w X) : cluster inc w (A ∪ B) = 0 := by
