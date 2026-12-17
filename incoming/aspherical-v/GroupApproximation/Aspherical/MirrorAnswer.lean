@@ -7,9 +7,9 @@ import GroupApproximation.ManifoldDegree.TopClass
 /-!
 # From a space with mirrors and a self-map to a closed aspherical manifold
 
-Let `W` be a compact space with corners, and let the mirrors `F j` be its walls.  Let `f` be a self-map of
-`W` that maps every mirror into itself, that forgets a loop, and that is a homeomorphism over some nonempty
-open set `U` that meets no mirror.  Then `f` gives a self-map of the reflected space.
+Let `W` be a compact Hausdorff space with corners, of dimension `n ≥ 2`, and let the mirrors `F j` be its
+walls.  There are finitely many of them.  Let `f` be a self-map of `W` that maps every mirror into itself,
+that forgets a loop, and that is a homeomorphism over some nonempty open set `U` that meets no mirror.  Then `f` gives a self-map of the reflected space.
 
 * `Reflected.existsUnique_map`: over the points of `U` with all signs positive it is one to one.
 * `Reflected.killsLoop_map`: it forgets a loop, because `W` is a retract of the reflected space.
@@ -80,6 +80,7 @@ end Map
 /-- **A space with mirrors and a self-map gives a closed aspherical manifold with a self-map of degree one
 that is not injective on the fundamental group.**
 
+`W` is compact and Hausdorff, there are finitely many mirrors `F j`, and `n ≥ 2`.
 * `hF`, `hcorner`: the mirrors are closed, and they are the walls of corner coordinates of `ℝ^n`.
 * `hp`, `hZ`, `hne`, `hord`, `hlift`: the hypotheses of Davis' theorem (`davis_manifold`).
 * `htop`: the top homology of the reflected space is not zero.

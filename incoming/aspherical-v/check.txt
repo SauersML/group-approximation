@@ -1,2 +1,2 @@
-# aspherical-v, 2026-12-17 01:25: A space with mirrors and a self-map gives a closed aspherical manifold with a self-map of degree one
+# aspherical-v, 2026-12-17 02:02: A space with mirrors and a self-map gives a closed aspherical manifold with a self-map of degree one
 GroupApproximation.Aspherical.MirrorAnswer GroupApproximation.Aspherical.Reflected.existsUnique_map GroupApproximation.Aspherical.Reflected.killsLoop_map GroupApproximation.Aspherical.answerIn_of_mirrors
