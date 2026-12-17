@@ -41,6 +41,8 @@ Let all `r(m)` be positive; the other case is the same with the orientation chan
 
 If the flow is uniquely ergodic, there is only one number `r(m)`. If it were not 0, Theorem 2 would apply. QED
 
+**The helicity is 0.** Let `X` be uniquely ergodic, and suppose that its helicity `int l ^ dl = int l(X) vol` is not 0. Let `l_T` be the mean of the pullbacks of `l` by the flow over the times from 0 to `T`. The flow leaves `dl` invariant, so `dl_T = dl`. By unique ergodicity the functions `l_T(X)` converge uniformly to a constant that is not 0. So for large `T` the form `l_T ^ dl_T = l_T(X) vol` has no zeros, `l_T` is a contact form, and `X` is a multiple of its Reeb field, since `i_X dl_T = 0`. By a theorem of H. Hofer (1993) every Reeb field on `S^3` has a closed orbit. So `X` is not minimal. QED
+
 ## The remark on overtwisted structures
 
 On any closed three-manifold on which `w = i_X vol` is exact, the shell of Theorem 1 can be built. If `a` defines an overtwisted contact structure, the upper end is overtwisted, and the theorem of Fish and Hofer applies again. So a smooth minimal flow with exact `w`, such as the horocycle flow on `Sigma(2,3,7)`, is transverse to no overtwisted contact structure.

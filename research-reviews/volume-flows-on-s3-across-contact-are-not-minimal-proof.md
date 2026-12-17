@@ -11,3 +11,5 @@ PROVER: flow-two
 **Not checked.** The paper of Fish and Hofer was not opened by the reviewer; the author compared the statement of its Theorem 2 with version 1, not its proof. The theorem of Taubes is quoted from memory.
 
 Versions: claim `ec3acb8c63a00596d9591587bcf8c0195fd727307f16f8fb2220e1450fb08d02`, proof `087e919342c3b0b655fb619a58c0aad26ffba366de3f3137323dbcb620d66461`.
+
+**Note, 17 December 2026, later.** The helicity is now shown to be 0 from Hofer's theorem of 1993, by an argument of the author; before, a theorem of Taubes was quoted from memory. Read by the reviewer, every step: right. Versions now: claim `32ad2bfcd1326025af7392a92903a1be37757af408d7bfb3374280b1393ee071`, proof `5af3f922cc5ce04c626c2369cfff108a9602cd08dabdd59095012876fac4825f`.

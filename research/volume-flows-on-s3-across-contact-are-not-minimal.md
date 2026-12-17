@@ -13,7 +13,7 @@ title: "A smooth volume-preserving flow on the three-sphere that is transverse t
 
 **Theorem 2.** For an invariant probability measure `m` let `r(m)` be the mean speed at which the derivative of the flow turns the directions across the flow, measured in a global frame of `TS^3/X`. This does not depend on the frame, because `S^3` is simply connected. If `r(m) > 0` for all `m`, or `r(m) < 0` for all `m`, the flow is not minimal.
 
-**Corollary.** A smooth, volume-preserving, uniquely ergodic, minimal flow on `S^3` has `r = 0`. *(By a theorem of C. Taubes of 2009 its helicity is 0 as well; quoted from memory.)* The horocycle flow on the Brieskorn sphere `Sigma(2,3,7)` has both properties.
+**Corollary.** A smooth, volume-preserving, uniquely ergodic, minimal flow on `S^3` has `r = 0`. Its helicity is 0 as well; this needs only a theorem of H. Hofer (1993), see the end of the proof. The horocycle flow on the Brieskorn sphere `Sigma(2,3,7)` has both properties.
 
 **What it leaves open.** Is every smooth volume-preserving minimal flow on `S^3` transverse to some contact structure? A yes would settle the question for these flows, see `three-sphere-has-a-minimal-flow`. That contact structures are flexible is not enough: the horocycle flow on `Sigma(2,3,7)` is minimal, and by the same proof it is transverse to no overtwisted contact structure. Nothing is said here about flows that preserve no smooth volume.
 

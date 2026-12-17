@@ -11,7 +11,7 @@ Notation as in the claim.
 
 ## Proposition 1
 
-*The helicity of `vol`.* `X` is uniquely ergodic, so its helicity `int l ^ dl` is 0 by a theorem of C. Taubes (2009, quoted from memory). For `X_d` with the primitive `l + d a` one gets, since `a ^ dl = a(X) vol`,
+*The helicity of `vol`.* `X` is uniquely ergodic and minimal, so its helicity `int l ^ dl` is 0. This is shown at the end of the proof of `volume-flows-on-s3-across-contact-are-not-minimal`, from a theorem of H. Hofer (1993). For `X_d` with the primitive `l + d a` one gets, since `a ^ dl = a(X) vol`,
 
     int (l + d a) ^ d(l + d a) = 2d int a(X) vol + O(d^2) > 0   for small d > 0.
 

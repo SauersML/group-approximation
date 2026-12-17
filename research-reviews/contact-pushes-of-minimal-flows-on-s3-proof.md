@@ -10,3 +10,5 @@ PROVER: flow-two
 **Not checked.** The quoted theorems. The sentence on the Hopf flow under "What it means" is a sketch.
 
 Versions: claim `c82d3aba63e553e2b6dd04b4d258af4ab14033cf6f6bcaa986e4e0616a24bcca`, proof `c8effe25f8c544c29a72a183ad98975d94dd74cef91c1b4332c943cf4695e60a`.
+
+**Note, 17 December 2026, later.** The helicity 0 now comes from the page on volume flows. The example of the Hopf flow is no longer a sketch: the reviewer calculated it again and found it right. In the title and in plain words "wrong sign" became "zero or the wrong sign", which is what is proved. Versions now: claim `8841dc2d63843cabff51d6cc995ad0c2d1bf50f9f2faf023ef3da90053a1e438`, proof `3a7ea44ebd971cf966bfcd2a059484c775be176dbb918989a2aa824c345a4650`.
