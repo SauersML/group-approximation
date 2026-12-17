@@ -36,7 +36,15 @@ Route: `commensurated-hyperbolic-subgroups-break-howson-proof`.
 - J. Delgado, M. Linton, J. Lopez de Gamiz Zearra, M. Roy and P. Weil (arXiv:2512.12635) decide the property for graphs of locally quasiconvex hyperbolic groups with virtually cyclic edge groups; here the edge groups are large.
 - Single groups in use 2 may fail to be Howson for an easier reason, namely if they contain `F₂ × Z`. We did not check this for the simple groups of Burger and Mozes.
 
-**What was searched.** Two AI agents searched separately on 16 December 2026: the web (together about 27 searches, mostly excerpts), arXiv, the papers that cite the nearest ones, the problem lists of a Banff workshop (2019) and of ICERM (2022), the list of OpenAI's preprints and this repository. MathOverflow, MathSciNet, zbMATH and Google Scholar were not covered. The papers of Burns and Brunner and of Kapovich and Short were not opened; we know them from the papers that quote them. N. Brody's dissertation *Groups Acting on Products of Trees* (Berkeley, 2022) could not be opened, so we have not read it. By search excerpts it relates the Howson property of `SO₃(Q)` to a conjecture there; we cannot say more until somebody has read it. An earlier statement is therefore possible.
+**What was searched.** Two AI agents searched separately on 16 December 2026: the web (together about 27 searches, mostly excerpts), arXiv, the papers that cite the nearest ones, the problem lists of a Banff workshop (2019) and of ICERM (2022), the list of OpenAI's preprints and this repository. MathOverflow, MathSciNet, zbMATH and Google Scholar were not covered. The papers of Burns and Brunner and of Kapovich and Short were not opened; we know them from the papers that quote them. In N. Brody's dissertation *Groups Acting on Products of Trees* (Berkeley, 2022) the Howson property occurs in one remark, on page 56; see the next section.
+
+## Rational rotations
+
+N. Brody (dissertation, page 55, Conjecture 1) conjectures that every finitely generated subgroup of `SO₃(Q)` is abelian, or discrete in `SO₃(Q_p)` for some prime `p`, or conjugate to a subgroup of finite index in `SO₃(A)` for a subring `A` of `Q`. On page 56 Brody remarks that this would follow if `SO₃(Q)` had the Howson property.
+
+By Theorem 3 it does not have it. Let `p` and `q` be different odd primes, `G = SO₃(Z[1/pq])` and `H = SO₃(Z[1/p])`. `H` acts properly and cocompactly on the `(p+1)`-regular tree of `SO₃(Q_p)`, so it is virtually free and not virtually cyclic. It is the intersection of `G` with the compact open subgroup `SO₃(Z_q)` of `SO₃(Q_q)`, so it is commensurated in `G`. The group `SO₃(Z[1/q])` contains an element of infinite order. No positive power of it lies in `H`, since `SO₃(Z[1/q]) ∩ H = SO₃(Z)` is finite.
+
+The conjecture itself is not touched. The two finitely generated subgroups whose intersection is not finitely generated are `H` and a free group of rank 2 from the ping-pong of Theorem 3. Here the ping-pong takes place on the boundary of the tree of `SO₃(Q_p)`, so the free group is discrete in `SO₃(Q_p)`, and so is `H`. The conjecture allows such groups.
 
 ## Where the method stops
 
