@@ -5574,6 +5574,15 @@ import GroupApproximation.CoRecursive.Lamps
 import GroupApproximation.CoRecursive.Machine
 import GroupApproximation.CoRecursive.Main
 import GroupApproximation.CoRecursive.Statement
+import GroupApproximation.Cobordism.Bord
+import GroupApproximation.Cobordism.CheckBord
+import GroupApproximation.Cobordism.CheckDualizable
+import GroupApproximation.Cobordism.CheckInfCat
+import GroupApproximation.Cobordism.CheckNerve
+import GroupApproximation.Cobordism.Dualizable
+import GroupApproximation.Cobordism.Index
+import GroupApproximation.Cobordism.InfCat
+import GroupApproximation.Cobordism.Statement
 import GroupApproximation.Contracting.Answer
 import GroupApproximation.Contracting.Average
 import GroupApproximation.Contracting.Calm
