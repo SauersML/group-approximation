@@ -307,7 +307,7 @@
 
 | Area | Folders | Contents |
 | --- | --- | --- |
-| Finite models of groups | [`Sofic`](GroupApproximation/Sofic), [`KunThom`](GroupApproximation/KunThom), [`Kun`](GroupApproximation/Kun), [`Criterion`](GroupApproximation/Criterion), [`Stability`](GroupApproximation/Stability), [`SurjunctiveNonsofic`](GroupApproximation/SurjunctiveNonsofic) | Sofic, hyperlinear and MF groups, what keeps these properties, groups without them, stability |
+| Finite models of groups | [`Sofic`](GroupApproximation/Sofic), [`KunThom`](GroupApproximation/KunThom), [`Kun`](GroupApproximation/Kun), [`Criterion`](GroupApproximation/Criterion), [`Stability`](GroupApproximation/Stability), [`SurjunctiveNonsofic`](GroupApproximation/SurjunctiveNonsofic), [`TwoTapes/Silent`](GroupApproximation/TwoTapes/Silent) | Sofic, hyperlinear and MF groups, what keeps these properties, groups without them, stability |
 | Property (T) | [`Kazhdan`](GroupApproximation/Kazhdan), [`PropertyT`](GroupApproximation/PropertyT), [`PropertyTT`](GroupApproximation/PropertyTT), [`Pestov91`](GroupApproximation/Pestov91) | Fixed points, spectral criteria, a simple sofic group with (T) |
 | Thompson's and Brin's groups | [`TwoTapes`](GroupApproximation/TwoTapes), [`BrinKazhdan`](GroupApproximation/BrinKazhdan), [`ThompsonOre`](GroupApproximation/ThompsonOre), [`ClassTransposition`](GroupApproximation/ClassTransposition) | 2V has no finite models, nV and property (T), equations in the group ring of F, Kohl's groups |
 | Embedding theorems | [`Higman`](GroupApproximation/Higman), [`BooneHigman`](GroupApproximation/BooneHigman), [`BooneHigmanLinear`](GroupApproximation/BooneHigmanLinear), [`Steinberg`](GroupApproximation/Steinberg) | Higman's embedding theorem, the Boone–Higman conjecture for linear and metabelian groups |
@@ -323,7 +323,7 @@ To build the library: `lake exe cache get`, then `lake build GroupApproximation`
 
 ## More
 
-- [Short paper](notes/short-proof/one-stroke/hotel.pdf): a group that is not sofic, not hyperlinear and not MF
+- [Short paper](notes/short-proof/one-stroke/hotel.pdf): a group that is not sofic, not hyperlinear and not MF; [finitely presented version in Lean](GroupApproximation/TwoTapes/Silent/TenLetters.lean)
 - [Overview in plain words](notes/ga-overview.md), and [a reading order from zero](notes/learn-from-zero.md)
 - [What others proved in 2026](notes/theorems-of-2026.md)
 - [Research graph](research/): claims, proofs and failed attempts, kept with [Cairn](https://github.com/SauersML/Cairn)
