@@ -176,7 +176,7 @@ The verdict holds with or without them.
 
 # Names and versions on main
 
-- `light-road-networks-without-logarithm`: sha256 `1a9838f4d3b2407bcb370cf4d80b35acab155ea46aa5213ea3da1c6c5894cc64`
+- `light-road-networks-without-logarithm`: sha256 `1491e5fbe724831eff5f1dc3a0488cfa8d68e000d51a9c439b41bbec1689768b`
 - `light-road-networks-without-logarithm-proof`: sha256 `f4d22170f910645b31e6b94c2418f142a13bf46ed401a614a66d5d15151497ce`
 
 On 17 December 2026 the claim page got more exact credits (who asked, the upper bound before). The readers did not read these lines. The proof page is the author's text with the wording changes named at the top.
@@ -190,3 +190,5 @@ Later on 17 December 2026 `light-road-networks-without-logarithm` got credits to
 Later on 17 December 2026: the claim page has more credits to older work and points to the open question on few roads and little length. The reader has not read this. No statement and no step of a proof changed.
 
 Later on 17 December 2026 the item on few roads and little length at the same time was changed: for `d ≥ 3` it is settled by `light-and-sparse-steiner-spanners`. The reader has not read this. No statement and no step of the proof changed.
+
+Later on 17 December 2026 the status on the claim page was changed: the theorem is now also proved in Lean. The statement did not change, and this review is about the written proof only.
