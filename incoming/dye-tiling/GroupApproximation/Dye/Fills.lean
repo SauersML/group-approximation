@@ -231,9 +231,9 @@ theorem Tiling.restrict {𝓣 : Finset (Finset G)} {S : Finset G} {Q : Finset (F
     (h : Tiling 𝓣 S Q) (P : Finset G) (c : G) :
     ∃ R, Tiling 𝓣 P R ∧ ∀ T, numTiles Q T ≤ numTiles R T + #(tile S c \ P) := by
   have hinj : Function.Injective fun p : Finset G × G ↦ (p.1, p.2 * c) := by
-    intro p q h1
-    have h2 : p.1 = q.1 := congrArg Prod.fst h1
-    have h3 : p.2 * c = q.2 * c := congrArg Prod.snd h1
+    intro p q h
+    have h1 : (p.1, p.2 * c) = (q.1, q.2 * c) := h
+    obtain ⟨h2, h3⟩ := Prod.mk.inj h1
     exact Prod.ext h2 (mul_right_cancel h3)
   have hback : ∀ (p : Finset G × G) (g : G), g ∈ tile p.1 (p.2 * c) → g * c⁻¹ ∈ tile p.1 p.2 := by
     intro p g hg
@@ -489,6 +489,7 @@ theorem Tiling.exists_copies {𝓣 : Finset (Finset G)} {F : Finset G} {R : Fins
   · have h4 := hR.disjoint (hfR p).1 (hfR q).1 (hf.ne hpq)
     rwa [h3 p, h3 q] at h4
 
+omit [Group G] in
 open Classical in
 /-- The tiles of a set of pairs, as a family. -/
 theorem exists_family (A : Finset (Finset G × G)) :
