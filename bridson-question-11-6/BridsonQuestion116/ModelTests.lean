@@ -175,8 +175,9 @@ theorem not_isSwallowable_int : ¬ IsSwallowable (Multiplicative ℤ) := by
 /-- The group of maps of the line in the proof is swallowable, and it is not trivial. -/
 theorem isSwallowable_and_nontrivial : IsSwallowable lineGroup ∧ Nontrivial lineGroup := by
   refine ⟨isSwallowable_lineGroup, ⟨turnK, 1, fun h ↦ ?_⟩⟩
-  have h1 : Line.turn 0 = 0 := congrArg (fun k : lineGroup ↦ (k : ℝ ≃o ℝ) 0) h
-  rw [Line.turn_apply, zero_add] at h1
+  have h1 : (turnK : ℝ ≃o ℝ) 0 = ((1 : lineGroup) : ℝ ≃o ℝ) 0 :=
+    congrArg (fun k : lineGroup ↦ (k : ℝ ≃o ℝ) 0) h
+  rw [coe_turnK, Subgroup.coe_one, RelIso.one_apply, Line.turn_apply, zero_add] at h1
   exact one_ne_zero h1
 
 end BridsonQuestion116.ModelTests

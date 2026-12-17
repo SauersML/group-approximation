@@ -235,8 +235,23 @@ theorem turn_inv_apply (x : ℝ) : turn⁻¹ x = x - 1 := by
   apply turn.injective
   rw [RelIso.apply_inv_self, turn_apply, sub_add_cancel]
 
-theorem push_eq (n : ℤ) (h0 : 0 ≤ y) (h4 : y ≤ 4) : push (4 * n + y) = 4 * n + T 0 y :=
-  pushFun_eq n h0 h4
+theorem turn_pow_apply (n : ℕ) (x : ℝ) : (turn ^ n) x = x + n := by
+  induction n generalizing x with
+  | zero => rw [pow_zero, RelIso.one_apply, Nat.cast_zero, add_zero]
+  | succ n ih =>
+    rw [pow_succ, RelIso.mul_apply, ih, turn_apply]
+    push_cast
+    ring
+
+theorem turn_four_apply (x : ℝ) : (turn ^ 4) x = x + 4 := by
+  rw [turn_pow_apply]
+  norm_num
+
+theorem push_apply (x : ℝ) : push x = pushFun x :=
+  congrFun (StrictMono.coe_orderIsoOfSurjective pushFun strictMono_pushFun surjective_pushFun) x
+
+theorem push_eq (n : ℤ) (h0 : 0 ≤ y) (h4 : y ≤ 4) : push (4 * n + y) = 4 * n + T 0 y := by
+  rw [push_apply, pushFun_eq n h0 h4]
 
 /-- The map `push`, moved by `i`. -/
 theorem push_shift (n : ℤ) (hi : 0 ≤ i) (hi' : i ≤ 2) (h0 : 0 ≤ y) (h4 : y ≤ 4) :
@@ -258,14 +273,21 @@ noncomputable def push₁ : ℝ ≃o ℝ := turn * push * turn⁻¹
 /-- The map `push`, moved by two. -/
 noncomputable def push₂ : ℝ ≃o ℝ := turn * push₁ * turn⁻¹
 
+/-! The values of products are found by rewriting. If the kernel had to find them by unfolding, it would
+compare the maps themselves. -/
+
+theorem push₁_apply (x : ℝ) : push₁ x = turn (push (turn⁻¹ x)) := by
+  rw [push₁, RelIso.mul_apply, RelIso.mul_apply]
+
+theorem push₂_apply (x : ℝ) : push₂ x = turn (push₁ (turn⁻¹ x)) := by
+  rw [push₂, RelIso.mul_apply, RelIso.mul_apply]
+
 theorem push₁_eq (n : ℤ) (h0 : 0 ≤ y) (h4 : y ≤ 4) : push₁ (4 * n + y) = 4 * n + T 1 y := by
-  change turn (push (turn⁻¹ (4 * n + y))) = _
-  rw [turn_inv_apply, turn_apply]
+  rw [push₁_apply, turn_inv_apply, turn_apply]
   exact push_shift n (by norm_num) (by norm_num) h0 h4
 
 theorem push₂_eq (n : ℤ) (h0 : 0 ≤ y) (h4 : y ≤ 4) : push₂ (4 * n + y) = 4 * n + T 2 y := by
-  change turn (turn (push (turn⁻¹ (turn⁻¹ (4 * n + y))))) = _
-  rw [turn_inv_apply, turn_inv_apply, turn_apply, turn_apply,
+  rw [push₂_apply, push₁_apply, turn_inv_apply, turn_inv_apply, turn_apply, turn_apply,
     ← push_shift n (by norm_num) le_rfl h0 h4]
   have e : 4 * (n : ℝ) + y - 1 - 1 = 4 * n + y - 2 := by ring
   rw [e]
@@ -277,7 +299,7 @@ theorem push₂_eq (n : ℤ) (h0 : 0 ≤ y) (h4 : y ≤ 4) : push₂ (4 * n + y)
 theorem push_relation : push₂ * push₁ * push = push₁ * push₂ * push * push₁ := by
   refine RelIso.ext fun x ↦ ?_
   obtain ⟨n, y, h0, h4, rfl⟩ := exists_rep x
-  change push₂ (push₁ (push (4 * n + y))) = push₁ (push₂ (push (push₁ (4 * n + y))))
+  rw [RelIso.mul_apply, RelIso.mul_apply, RelIso.mul_apply, RelIso.mul_apply, RelIso.mul_apply]
   have p0 : ∀ {u : ℝ}, 0 ≤ u → 0 ≤ T 0 u := fun h ↦ h.trans le_T
   have p1 : ∀ {u : ℝ}, 0 ≤ u → 0 ≤ T 1 u := fun h ↦ h.trans le_T
   have p2 : ∀ {u : ℝ}, 0 ≤ u → 0 ≤ T 2 u := fun h ↦ h.trans le_T
@@ -377,23 +399,28 @@ theorem five_steps (x : ℝ) :
       step_first n (by linarith) (by linarith) (by ring)
     rw [s1, s2, s3, s4, s5]
 
+theorem pow_five_apply (a : ℝ ≃o ℝ) (x : ℝ) : (a ^ 5) x = a (a (a (a (a x)))) := by
+  rw [pow_succ, pow_succ, pow_succ, pow_succ, pow_one, RelIso.mul_apply, RelIso.mul_apply,
+    RelIso.mul_apply, RelIso.mul_apply]
+
 /-- **Second fact.** -/
 theorem turn_relation : (push * turn⁻¹) ^ 5 * turn ^ 4 = 1 := by
-  have h4 : ∀ x : ℝ, (turn ^ 4 : ℝ ≃o ℝ) x = x + 4 := fun x ↦ by
-    simp only [pow_succ, pow_zero, one_mul, RelIso.mul_apply, turn_apply]
-    ring
-  have h5 : ∀ x : ℝ, ((push * turn⁻¹) ^ 5 : ℝ ≃o ℝ) x = x - 4 := fun x ↦ by
-    simp only [pow_succ, pow_zero, one_mul, RelIso.mul_apply]
-    exact five_steps x
   refine RelIso.ext fun x ↦ ?_
-  rw [RelIso.mul_apply, h4, h5, RelIso.one_apply]
-  ring
+  rw [RelIso.mul_apply, turn_four_apply, pow_five_apply, RelIso.mul_apply, RelIso.mul_apply,
+    RelIso.mul_apply, RelIso.mul_apply, RelIso.mul_apply, five_steps, add_sub_cancel_right,
+    RelIso.one_apply]
 
 /-- The inverse of `squeeze`. -/
 noncomputable def stretch : ℝ ≃o ℝ := push₁ * push * push * (turn⁻¹ * push * turn)
 
 /-- A map that carries `[4n-1, 4n+2]` to `[4n-1, 4n]`. -/
 noncomputable def squeeze : ℝ ≃o ℝ := stretch⁻¹
+
+theorem stretch_apply (x : ℝ) : stretch x = push₁ (push (push (turn⁻¹ (push (turn x))))) := by
+  rw [stretch, RelIso.mul_apply, RelIso.mul_apply, RelIso.mul_apply, RelIso.mul_apply, RelIso.mul_apply]
+
+theorem squeeze_stretch (x : ℝ) : squeeze (stretch x) = x := by
+  rw [squeeze, RelIso.inv_apply_self]
 
 theorem stretch_left (n : ℤ) : stretch (4 * n - 1) = 4 * n - 1 := by
   have a1 : push (4 * n) = 4 * n := by
@@ -411,8 +438,7 @@ theorem stretch_left (n : ℤ) : stretch (4 * n - 1) = 4 * n - 1 := by
     push_cast at h
     have e : 4 * ((n : ℝ) - 1) + 3 = 4 * n - 1 := by ring
     rwa [e] at h
-  change push₁ (push (push (turn⁻¹ (push (turn (4 * n - 1)))))) = 4 * n - 1
-  rw [turn_apply, sub_add_cancel, a1, turn_inv_apply, a2, a2, a3]
+  rw [stretch_apply, turn_apply, sub_add_cancel, a1, turn_inv_apply, a2, a2, a3]
 
 theorem stretch_right (n : ℤ) : stretch (4 * n) = 4 * n + 2 := by
   have a1 : push (4 * n + 1) = 4 * n + 3 / 2 := by
@@ -425,8 +451,7 @@ theorem stretch_right (n : ℤ) : stretch (4 * n) = 4 * n + 2 := by
     rw [push₁_eq n (by norm_num) (by norm_num),
       T_first (w := 2) (by norm_num) (by norm_num) (by norm_num)]
   have e : 4 * (n : ℝ) + 3 / 2 - 1 = 4 * n + 1 / 2 := by ring
-  change push₁ (push (push (turn⁻¹ (push (turn (4 * n)))))) = 4 * n + 2
-  rw [turn_apply, a1, turn_inv_apply, e, a2, a1, a3]
+  rw [stretch_apply, turn_apply, a1, turn_inv_apply, e, a2, a1, a3]
 
 theorem squeeze_mem (n : ℤ) {x : ℝ} (h0 : 4 * n - 1 ≤ x) (h2 : x ≤ 4 * n + 2) :
     4 * n - 1 ≤ squeeze x ∧ squeeze x ≤ 4 * n := by
@@ -434,12 +459,12 @@ theorem squeeze_mem (n : ℤ) {x : ℝ} (h0 : 4 * n - 1 ≤ x) (h2 : x ≤ 4 * n
   · have h := squeeze.monotone h0
     have e : squeeze (4 * n - 1) = 4 * n - 1 := by
       conv_lhs => rw [← stretch_left n]
-      exact RelIso.inv_apply_self stretch _
+      exact squeeze_stretch _
     rwa [e] at h
   · have h := squeeze.monotone h2
     have e : squeeze (4 * n + 2) = 4 * n := by
       rw [← stretch_right n]
-      exact RelIso.inv_apply_self stretch _
+      exact squeeze_stretch _
     rwa [e] at h
 
 theorem squeeze_pow_mem (n : ℤ) {x : ℝ} (h0 : 4 * n - 1 ≤ x) (h2 : x ≤ 4 * n + 2) (i : ℕ) :
@@ -450,13 +475,13 @@ theorem squeeze_pow_mem (n : ℤ) {x : ℝ} (h0 : 4 * n - 1 ≤ x) (h2 : x ≤ 4
     exact squeeze_mem n h0 h2
   | succ i ih =>
     have h3 : (squeeze ^ (i + 1)) x ≤ 4 * n + 2 := by linarith [ih.2]
-    rw [pow_succ']
+    rw [pow_succ', RelIso.mul_apply]
     exact squeeze_mem n ih.1 h3
 
 /-- Two maps commute if every point is fixed by one of them. -/
 theorem commute_of_disjoint {a b : ℝ ≃o ℝ} (h : ∀ x, a x = x ∨ b x = x) : Commute a b := by
-  refine RelIso.ext fun x ↦ ?_
-  change a (b x) = b (a x)
+  refine (RelIso.ext fun x ↦ ?_ : a * b = b * a)
+  rw [RelIso.mul_apply, RelIso.mul_apply]
   rcases h x with hx | hx
   · rw [hx]
     rcases h (b x) with h1 | h1
@@ -485,10 +510,9 @@ theorem commute_squeeze (i : ℕ) (hi : 1 ≤ i) :
     have e : 4 * ((n : ℝ) - 1) + (x - 4 * n + 4) = x := by ring
     rwa [e] at hp
   · right
-    change (squeeze ^ (j + 1)) (push ((squeeze ^ (j + 1))⁻¹ x)) = x
     have hp : push ((squeeze ^ (j + 1))⁻¹ x) = (squeeze ^ (j + 1))⁻¹ x := by
       rw [hy, push_eq n h0 h4.le, T_right (by linarith)]
-    rw [hp, RelIso.apply_inv_self]
+    rw [RelIso.mul_apply, RelIso.mul_apply, hp, RelIso.apply_inv_self]
 
 /-! ## The period -/
 
@@ -502,22 +526,9 @@ theorem push_add_four (x : ℝ) : push (x + 4) = push x + 4 := by
   push_cast
   ring
 
-theorem turn_pow_apply (n : ℕ) (x : ℝ) : (turn ^ n) x = x + n := by
-  induction n generalizing x with
-  | zero => rw [pow_zero, RelIso.one_apply, Nat.cast_zero, add_zero]
-  | succ n ih =>
-    rw [pow_succ, RelIso.mul_apply, ih, turn_apply]
-    push_cast
-    ring
-
-theorem turn_four_apply (x : ℝ) : (turn ^ 4) x = x + 4 := by
-  rw [turn_pow_apply]
-  norm_num
-
 theorem commute_push_turn_four : Commute push (turn ^ 4) := by
-  refine RelIso.ext fun x ↦ ?_
-  change push ((turn ^ 4) x) = (turn ^ 4) (push x)
-  rw [turn_four_apply, turn_four_apply, push_add_four]
+  refine (RelIso.ext fun x ↦ ?_ : push * turn ^ 4 = turn ^ 4 * push)
+  rw [RelIso.mul_apply, RelIso.mul_apply, turn_four_apply, turn_four_apply, push_add_four]
 
 theorem turn_four_zpow_apply (m : ℤ) (x : ℝ) : ((turn ^ 4) ^ m) x = x + 4 * m := by
   induction m using Int.induction_on generalizing x with
