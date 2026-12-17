@@ -60,7 +60,6 @@ conjugation and fixes `ℤ`.
 - **`mulEquiv_of_homotopyEquiv`.** If the complexes of two finite presentations are homotopy equivalent, then the two groups are
   isomorphic. The proof does not compute a fundamental group.
 - **`isCompactANR_space`.** The space of a finite simplicial complex in a normed space is a compact ANR, by one explicit formula.
-- **`MutualRetracts.exists_retracts_of_each_other`.** Two finitely presented groups that are retracts of each other and not isomorphic.
 
 ## What this builds on
 
@@ -83,13 +82,16 @@ conjugation and fixes `ℤ`.
 - **Groups that are proper retracts of themselves.** Both groups of such a pair have this property. D. Kołodziejczyk asked in 2014 for a
   finitely presented one ([arXiv:1411.1032](https://arxiv.org/abs/1411.1032), Problem 2). bufoproover gave one before us, in a Lean
   proof of [5 December 2026](https://github.com/lefttosolve2/open-math-agents/pull/195952).
-- **The tools:** free products and reduced words, Hopf's formula for the second homology of a group, Steinberg groups after M. Kervaire
-  and R. Steinberg, Tietze's moves between presentations, and J. H. C. Whitehead's idea to add spheres until two complexes agree.
+- **The tools:** free products and reduced words; Hopf's formula for the second homology of a group; Steinberg groups after M. Kervaire
+  and R. Steinberg, and their finite presentations after S. Krstić and J. McCool (1999); Tietze's moves between presentations; J. H. C.
+  Whitehead's idea to add spheres until two complexes agree; spaces of step functions, as in S. Hartman and
+  J. Mycielski (1958); and, for finite unions of convex sets, a form of the nerve theorem of
+  K. Borsuk, J. Leray and A. Weil.
 - **What is added here:** the group `U`, the step from groups to spaces without finite classifying spaces, and the formal proof. No
-  earlier answer to either question was found. MathOverflow, MathSciNet and Google Scholar were not searched.
+  earlier answer to either question was found. MathSciNet and Google Scholar were not searched, MathOverflow and zbMATH only in part.
 
-Borsuk's book, the lists of 1981 and 2007 and the papers of West, Stewart, Berstein and Ganea, Gowers, Tyrer Jones and Meier (1982) were
-not opened; they are cited after papers that quote them. We claim no approval by anybody cited here.
+Borsuk's book, the lists of 1981 and 2007 and the papers of West, Stewart, Berstein and Ganea, Gowers, Tyrer Jones, Meier (1982), Krstić
+and McCool, and Hartman and Mycielski were not opened; they are cited after papers that quote them. We claim no approval by anybody cited here.
 
 ## Scope
 

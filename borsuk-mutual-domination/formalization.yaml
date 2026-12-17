@@ -40,11 +40,16 @@ sources:
         role: >-
           found the argument and wrote the Lean proof, the metadata and all text, directed by Sauers
     note: >-
+      The written proof, of 16 December 2026, is papers/mutual-domination/mutual-domination.pdf in
+      https://github.com/SauersML/group-approximation, commit e7efcfe7952. The pair of groups is the same
+      there; the step from groups to complexes uses the homology of the kernels, where the formal proof
+      writes the maps down on loops and discs. The written proof says more: the dimension can be 2, and
+      the two fundamental groups are U and U x G. This is not claimed here.
       The literature search of 16 December 2026 covered arXiv, the papers that cite arXiv:1410.5465,
       arXiv:1411.1032 and Kolodziejczyk 2018, the public lists of results on Left to Solve and of the
       registry, DataCite and Zenodo, and general web searches by topic words. No earlier answer to
-      Borsuk's question for compact ANRs or polyhedra and none to Moron's question was found. MathOverflow,
-      MathSciNet and Google Scholar were not searched. A search can miss work, and this is not a
+      Borsuk's question for compact ANRs or polyhedra and none to Moron's question was found. MathSciNet
+      and Google Scholar were not searched, MathOverflow and zbMATH only in part. A search can miss work, and this is not a
       certification of priority.
 
   - title: 2-dimensional polyhedra with finite depth
@@ -167,6 +172,81 @@ sources:
       A finitely generated ring isomorphic to its square, and a group of elementary matrices over it. The
       passage from a ring to a group is the same as here. Finite presentation is not discussed there.
 
+  - title: Polyhedra for which every homotopy domination over itself is a homotopy equivalence
+    authors: [Danuta Kołodziejczyk]
+    year: 2014
+    type: paper
+    id: https://arxiv.org/abs/1411.1032
+    location: "arXiv version 1, Problem 2; printed in Topology Appl. 339 (2023), 108572"
+    relationship: background
+    note: >-
+      Asks for a finitely presented group that is a proper retract of itself. Both groups used here have
+      this property. The arXiv version was read. An article of the same author on dimension 2 (Topology
+      Appl. 207 (2016), 54-61) is known to us from its review.
+
+  - title: Lean proof for MathOverflow question 283336
+    authors: [bufoproover]
+    year: 2026
+    type: website
+    id: https://github.com/lefttosolve2/open-math-agents/pull/195952
+    location: "Left to Solve, 5 December 2026"
+    relationship: background
+    note: >-
+      A finitely presented group that is a proper retract of itself, before us. Nothing in this package is
+      taken from it.
+
+  - title: A solution to the Schroeder-Bernstein problem for Banach spaces
+    authors: [W. T. Gowers]
+    year: 1996
+    type: paper
+    id: https://doi.org/10.1112/blms/28.3.297
+    location: "Bull. London Math. Soc. 28 (1996), 297-304"
+    relationship: background
+    note: >-
+      The same question in another category: two Banach spaces that are not isomorphic, each a complemented
+      subspace of the other. Not opened; cited after later papers.
+
+  - title: Direct products and the Hopf property
+    authors: [J. M. Tyrer Jones]
+    year: 1974
+    type: paper
+    location: "J. Austral. Math. Soc. 17 (1974), 174-196"
+    relationship: background
+    note: >-
+      Finitely generated groups isomorphic to their own square; another one is due to D. Meier, Non-Hopfian
+      groups, J. London Math. Soc. (2) 26 (1982), 265-270. Known to us through quotations; not used in the
+      proof.
+
+  - title: Groups with a quotient that contains the original group as a direct factor
+    authors: [Ron Hirshon, David Meier]
+    year: 1992
+    type: paper
+    id: https://doi.org/10.1017/S0004972700030422
+    location: "Bull. Austral. Math. Soc. 45 (1992), 513-520, p. 513"
+    relationship: background
+    note: >-
+      Calls it open whether a finitely presented group, not trivial, can be isomorphic to its own square.
+
+  - title: "Presenting GL_n(k<T>)"
+    authors: [Sava Krstić, James McCool]
+    year: 1999
+    type: paper
+    location: "J. Pure Appl. Algebra 141 (1999), 175-183"
+    relationship: background
+    note: >-
+      Finite presentations of Steinberg groups over finitely presented rings. Known to us through
+      quotations; the package proves what it needs.
+
+  - title: On the imbedding of topological groups into connected topological groups
+    authors: [Stanisław Hartman, Jan Mycielski]
+    year: 1958
+    type: paper
+    location: "Colloq. Math. 5 (1958), 167-169"
+    relationship: background
+    note: >-
+      Spaces of step functions with values in a group. The package uses such a space, with all functions
+      on an interval, to detect the group of a complex. Not opened.
+
 related_formalizations: []
 
 status:
@@ -174,7 +254,10 @@ status:
     BorsukMutualDomination/Challenge.lean states three theorems and BorsukMutualDomination/Solution.lean
     proves them: two finite connected polyhedra that homotopy dominate each other and are not homotopy
     equivalent, the answer no to Borsuk's question for compact ANRs, and the answer yes to Moron's
-    question. Nothing is assumed. The dimension of the polyhedra is not stated.
+    question. Nothing is assumed. The dimension of the polyhedra is not stated. The Lean code was built with
+    Lean and Mathlib 4.37.0 and checked a second time by Lean's kernel in commit db3250f04, run 49964796907
+    of GitHub Actions; after it only texts changed. The modules in Construction and Groups are shared with
+    the package hopf-degree-one of the same repository.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -226,25 +309,30 @@ alignment:
     - source: "K. Borsuk, 1967, as quoted in Kolodziejczyk 2018, Problem 2, p. 51"
       lean: BorsukMutualDomination.borsukQuestion_no
       module: BorsukMutualDomination.Challenge
-      status: "proof written, not yet compiled"
+      status: "proved"
       note: "The printed question is the definition BorsukQuestion; the theorem says that its answer is no."
     - source: "The same question for finite polyhedra"
       lean: BorsukMutualDomination.exists_polyhedra_pair
       module: BorsukMutualDomination.Challenge
-      status: "proof written, not yet compiled"
+      status: "proved"
       note: "Two finite connected polyhedra. This is stronger than the answer for compact ANRs."
     - source: "M. Moron, 2007, as quoted in Kolodziejczyk 2018, Problem 3, p. 51"
       lean: BorsukMutualDomination.exists_moron_sequence
       module: BorsukMutualDomination.Challenge
-      status: "proof written, not yet compiled"
+      status: "proved"
       note: "The sequence is indexed by the natural numbers from 0 on."
 
 acknowledgements: >-
-  K. Borsuk and M. Moron for the questions, and D. Kolodziejczyk for the paper that states them side by side;
-  R. Komendarczyk, S. Kwasik and W. Rosicki for the way through groups; UlteriorAI and shubhamphal for
-  the earlier pairs of groups, and M. Ramana for asking; W. Ji and J. Yang for the first group isomorphic to its
-  square, and I. Chifan, D. Drimbe and A. Ioana for the step from a ring to a group; bufoproover for a finitely
-  presented group that is a proper retract of itself; J. Dydak, A. Kadlof and S. Nowak for keeping the question
-  alive, and J. West for compact ANRs; M. Kervaire and R. Steinberg for Steinberg groups, H. Hopf for the formula for the second homology,
-  and J. H. C. Whitehead for complexes that agree after adding spheres. Built on Lean 4 and Mathlib, with
-  the work of all their contributors. We claim no approval by anybody cited here.
+  K. Borsuk and M. Moron for the questions, and D. Kolodziejczyk for the paper that states them side by
+  side; R. Komendarczyk, S. Kwasik and W. Rosicki for the way through groups; UlteriorAI and shubhamphal for
+  the earlier pairs of groups, and M. Ramana for asking; W. Ji and J. Yang for the first finitely presented
+  group isomorphic to its square that we know, and I. Chifan, D. Drimbe and A. Ioana for the step from a
+  ring to a group; bufoproover for a finitely presented group that is a proper retract of itself; J. Dydak,
+  A. Kadlof and S. Nowak for keeping the question alive, and J. West for compact ANRs; M. Kervaire, R.
+  Steinberg, S. Krstić and J. McCool for Steinberg groups, H. Hopf for the formula for the second homology,
+  H. Tietze for moves between presentations, J. H. C. Whitehead for complexes that agree after adding
+  spheres, S. Hartman and J. Mycielski for spaces of step functions, and K. Borsuk, J. Leray and A. Weil for
+  the nerve theorem; J. M. Tyrer Jones, D. Meier and R. Hirshon for groups isomorphic to their squares; I.
+  Berstein, T. Ganea and T. E. Stewart for the cases known before, and W. T. Gowers for the same question on
+  Banach spaces. Built on Lean 4 and Mathlib, with the work of all their contributors. We claim no approval
+  by anybody cited here.
