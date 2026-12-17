@@ -5361,6 +5361,8 @@ import GroupApproximation.Aspherical.Bridge
 import GroupApproximation.Aspherical.Chambers
 import GroupApproximation.Aspherical.CircleComplement
 import GroupApproximation.Aspherical.CircleDeformation
+import GroupApproximation.Aspherical.Conical
+import GroupApproximation.Aspherical.ConicalDef
 import GroupApproximation.Aspherical.CubeExtension
 import GroupApproximation.Aspherical.CubeSimplex
 import GroupApproximation.Aspherical.Cylinder
@@ -5371,6 +5373,7 @@ import GroupApproximation.Aspherical.Exchange
 import GroupApproximation.Aspherical.Extension
 import GroupApproximation.Aspherical.FreeAction
 import GroupApproximation.Aspherical.Glue
+import GroupApproximation.Aspherical.GlueOpen
 import GroupApproximation.Aspherical.HNNTree
 import GroupApproximation.Aspherical.HigherHomotopy
 import GroupApproximation.Aspherical.HomotopyAddition
@@ -5397,6 +5400,7 @@ import GroupApproximation.Aspherical.SimplexDeform
 import GroupApproximation.Aspherical.SingularChains
 import GroupApproximation.Aspherical.SingularSimplex
 import GroupApproximation.Aspherical.Slices
+import GroupApproximation.Aspherical.Slide
 import GroupApproximation.Aspherical.SphereComplement
 import GroupApproximation.Aspherical.Splitting
 import GroupApproximation.Aspherical.Statement
