@@ -127,12 +127,14 @@ theorem awayFromMinusOne_of_unseen [Countable G] (hc : c * c = 1) (hcen : ∀ g,
     exact (h1 n g h6 k h7).trans h5
   obtain ⟨n, hn⟩ := (Text.le_of_tendsto_zero (h _ hmod) (half_pos one_pos)).exists
   have h4 : mnorm (((M n).2 c : Mat (M n).1) - 1) ≤ 1 / 2 := hn
-  have h5 := mnorm_sub_le (1 : Mat (M n).1) ((M n).2 c : Mat (M n).1) (-1)
-  rw [sub_neg_eq_add, sub_neg_eq_add, mnorm_sub_rev 1 ((M n).2 c : Mat (M n).1)] at h5
+  have h5 : mnorm (1 + 1 : Mat (M n).1) ≤ mnorm (((M n).2 c : Mat (M n).1) - 1) + mnorm (((M n).2 c : Mat (M n).1) + 1) := by
+    have h := mnorm_sub_le (1 : Mat (M n).1) ((M n).2 c : Mat (M n).1) (-1)
+    rw [sub_neg_eq_add, sub_neg_eq_add, mnorm_sub_rev 1 ((M n).2 c : Mat (M n).1)] at h
+    exact h
   have h6 : mnorm (1 + 1 : Mat (M n).1) ^ 2 = 4 := by
     have h7 : ((M n).1 : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (h2 n)
     rw [mnorm_sq, msq_eq_fsq, fsq_double, fsq_one, mul_div_assoc, div_self h7, mul_one]
-  have h7 : mnorm (1 + 1 : Mat (M n).1) ≤ 3 / 2 := by linarith [h3 n]
+  have h7 : mnorm (1 + 1 : Mat (M n).1) ≤ 3 / 2 := (h5.trans (add_le_add h4 (h3 n))).trans (by norm_num)
   have h8 := pow_le_pow_left₀ (mnorm_nonneg _) h7 2
   rw [h6] at h8
   norm_num at h8
