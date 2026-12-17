@@ -31,9 +31,11 @@ needed for one-way weights and open for symmetric ones.
 
 ## Names and versions on main
 
-- `networks-are-below-or-above-an-epidemic-threshold`: sha256 `561b6a06720d05c188d3873ff8e18c0c6918932099e116b0ea6f43ec9d0d67a2`
+- `networks-are-below-or-above-an-epidemic-threshold`: sha256 `ae3090df90da21af2f7b66c85e9044298b1ffac51bb5769f1ba426b9b600e3a6`
 - `networks-are-below-or-above-an-epidemic-threshold-proof`: sha256 `ad20e8f84d4b5bf7f38246a3a935a1a9c62a5e455624cc69c0152c5ccf27ddc0`
 
 Later the same day the claim page got one more credit, to partial results of A. Kriebel of October 2026. Nothing else changed.
 
 On 17 December 2026 the credit to A. Kriebel was made exact, a further source of the conjecture was added, and one sentence on related work got more exact ("the shape of the networks"). The theorems and the proof page did not change, and the reader did not read the new lines.
+
+Later on 17 December 2026 the claim page got a new sentence on the searches for earlier results, the authors of arXiv 2505.22471, and a pointer to `epidemics-without-fast-spreaders-have-a-sharp-threshold`, an open claim with an unread draft. The reader has not read this. No statement changed.

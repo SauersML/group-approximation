@@ -9,7 +9,7 @@ title: "Selector processes over classes of sets: Talagrand's core with petals, a
 
 **The question** is in M. Talagrand, *Are many small sets explicitly small?*, STOC 2010, pages 13–36, Conjectures 5.2 and 5.3: https://michel.talagrand.net/prizes/small.pdf (DOI 10.1145/1806689.1806693). By the account in the book it is already in the paper of 2006, named below.
 
-**Status of Theorem 2.** AI proof, AI review, 17 December 2026. No human expert has checked it. We found no earlier source for it; a search of arXiv is still to come.
+**Status of Theorem 2.** AI proof, AI review, 17 December 2026. No human expert has checked it. We found no earlier source for it. The search covered Talagrand's book, the titles of the papers that cite those of 2006 and 2010, and arXiv by subject and by author (17 December 2026, titles and some abstracts).
 
 ## The question
 

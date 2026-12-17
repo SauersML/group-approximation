@@ -78,7 +78,7 @@ For bond percolation and for SIR epidemics the need for subsequences was pointed
 
 (T) says that "infection from outside is slow" is meant in comparison with recovery. For one-way weights our Theorem 1 needs it. Let a steady source, a complete block of `√n` vertices with critical value 1, infect one vertex `c` at a rate of order 1, and let `μ_c = 1`. Let `c` infect each of `n/2` leaves at rate `θL`, where the leaves have recovery rate `L = L_n -> ∞` and infect nobody. Then for every `θ > 1` vertex `c` is infected at a given time with a probability strictly between 0 and 1. The leaves follow at once: a positive share of them is infected if `c` has been infected for a short time, almost none otherwise. A further complete block of `n/3` vertices with critical value 2 makes the hypotheses true at `θ = 1/2` and `θ = 3`, and the conclusion fails on `(1,2)`.
 
-**Open.** For symmetric weights, as Aldous has them, we do not know whether (T) can be dropped.
+**Open.** For symmetric weights, as Aldous has them, we do not know whether (T) can be dropped. A partial answer, not yet read by anybody but its author, is in `epidemics-without-fast-spreaders-have-a-sharp-threshold`.
 
 ## The question
 
@@ -89,10 +89,10 @@ For epidemics in which people become immune (SIR) there is a similar question of
 ## What is known
 
 - D. Aldous, *The incipient giant component in bond percolation on general finite weighted graphs*, Electron. Commun. Probab. 21 (2016): the same kind of result for bond percolation, that is, for infection without recovery (SI). *The SI and SIR epidemics on general networks*, Probab. Math. Statist. 37 (2017): the translation to epidemics. According to it the method does not extend to recovery.
-- [arXiv 2505.22471](https://arxiv.org/abs/2505.22471), *Phase transitions for contact processes on sparse random graphs via metastability and local limits*: for sparse graphs that converge locally to an extremal limit, bounds between the density on the finite graphs and survival on the limit. There the limit is assumed, and the threshold is identified. Here nothing is assumed about the shape of the networks, and the threshold is only shown to exist.
+- B. Jahnel, L. Lüchtrath and C. Mönch, [arXiv 2505.22471](https://arxiv.org/abs/2505.22471), *Phase transitions for contact processes on sparse random graphs via metastability and local limits*: for sparse graphs that converge locally to an extremal limit, bounds between the density on the finite graphs and survival on the limit. There the limit is assumed, and the threshold is identified. Here nothing is assumed about the shape of the networks, and the threshold is only shown to exist.
 - The anonymous paper of 12 December 2026 on SIR epidemics (see `sir-epidemics-can-lack-a-sharp-threshold`) does not treat epidemics with reinfection.
 - A. Kriebel, 5 October 2026, [pull request 706](https://github.com/AlecKriebel/Math/pull/706) (not refereed): on complete graphs with weights `a/N` and equal recovery rates `μ` the infected share tends to `max(0, 1 - μ/(θa))`, if `ε_N -> 0` and `log(1/ε_N) = o(N)`; an exact formula by duality for the probability that a given set is healthy; connected networks whose threshold differs from the one of the linearized model; and an abstract monotone family (not an epidemic) without a sharp threshold, which shows that monotonicity alone is not enough. The general conjecture is left open there. We read the statements and did not check the proofs line by line.
-- We found no earlier answer to the conjecture. This was a search of six queries on the web on 16 and 17 December 2026, without a search on arXiv and without lists of citing papers.
+- We found no earlier answer to the conjecture. We searched the web with six queries on 16 and 17 December 2026, and titles and abstracts on arXiv with 19 queries on 17 December 2026. Lists of citing papers were not searched.
 
 ## What the theorem does not say
 

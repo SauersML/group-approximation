@@ -8,7 +8,7 @@ title: "Status, December 2026: of the conjectures in Talagrand's 'Are many small
 
 **A status page, not a theorem of ours.** It goes through every conjecture and problem of Michel Talagrand, *Are many small sets explicitly small?*, STOC 2010, pages 13–36: https://michel.talagrand.net/prizes/small.pdf (DOI 10.1145/1806689.1806693). The numbers are those of this file; the ACM version numbers some items of section 7 differently. It has no route on purpose.
 
-Talagrand's own list of 2026, *The Status of my favorite problems*, https://michel.talagrand.net/Korea2b.pdf, covers several of them. "Read" below means that we read the statement in the source. We checked no proof of others. "No answer found" means just that: web searches and the titles of OpenAI's papers, on 16 December 2026, and no systematic search of arXiv.
+Talagrand's own list of 2026, *The Status of my favorite problems*, https://michel.talagrand.net/Korea2b.pdf, covers several of them. "Read" below means that we read the statement in the source. We checked no proof of others. "No answer found" means just that. We searched the web, the titles of OpenAI's papers, Talagrand's book of 2021, and arXiv by subject and by author (16 and 17 December 2026, mostly titles and abstracts).
 
 ## Words
 
@@ -23,14 +23,14 @@ Talagrand's own list of 2026, *The Status of my favorite problems*, https://mich
 | 5.2, 5.3 | Is a mixture of two simple bounds the only reason for a small `E sup_J card(J ∩ X)`? | **No** | Talagrand, *Upper and Lower Bounds for Stochastic Processes*, 2nd edition, Springer 2021, Exercise 13.4.3 with solution, [text](https://michel.talagrand.net/ULBSPRINGER.pdf). The example, and a small addition of ours: `core-with-petals-and-selector-cover-thresholds`. If several covering sets with their own thresholds may share a member, the answer is yes: Theorem 13.4.4 there, from the paper of 2006. |
 | 5.4 | Bernoulli conjecture | **Yes** | Bednorz and Latała, *On the boundedness of Bernoulli processes*, Annals of Math. 180 (2014), 1167–1203, [arXiv:1305.4292](https://arxiv.org/abs/1305.4292) |
 | 5.7, 6.4, 6.8 | Selector processes: is the event of a very large supremum `p`-small? | **Yes** | Park and Pham, [arXiv:2204.10309](https://arxiv.org/abs/2204.10309), Annals of Math. 199 (2024), 1293–1321. Sharp form: Pham, [arXiv:2412.03540](https://arxiv.org/abs/2412.03540) (read) |
-| 6.3 | Does weakly `p`-small imply `(p/L)`-small? | **Yes** | OpenAI, 23 September 2026: `expectation-thresholds-are-equivalent`. Earlier, with losses: Pham, [arXiv:2412.03540](https://arxiv.org/abs/2412.03540); Park, [arXiv:2609.14681](https://arxiv.org/abs/2609.14681) |
+| 6.3 | Does weakly `p`-small imply `(p/L)`-small? | **Yes** | OpenAI, 23 September 2026: `expectation-thresholds-are-equivalent`. Earlier, with losses: Pham, [arXiv:2412.03540](https://arxiv.org/abs/2412.03540); Park, [arXiv:2609.14681](https://arxiv.org/abs/2609.14681). For families of VC dimension at most `d`, with a loss of order `log(d+1)`: Shangguan, [arXiv:2609.30263](https://arxiv.org/abs/2609.30263) (abstract read) |
 | 7.1 | Discrete convexity: are the sets that `q` members of a likely family do not cover `p`-small? | **Yes** | OpenAI, 23 September 2026, with `q = 2^75`; their list names a Lean proof: `talagrand-discrete-convexity-conjecture-holds`. (arXiv:2511.17336 has been withdrawn by its authors.) With two members the uncovered sets are `(p/L)`-small: this follows from 7.2 and 6.3 together. |
 | 7.2 | The same, weakly `p`-small | **Yes**, with two members | Chen Li, [arXiv:2609.08967](https://arxiv.org/abs/2609.08967) (September 2026), for families of measure above `(1-p)/(2-p)` |
 | 7.3, 7.9, 7.12 | Does `μ_p` dominate `T_α ν` for `p`-spread `ν` and one fixed `α`? | **Yes** | Fang and Wang, [arXiv:2609.18458](https://arxiv.org/abs/2609.18458) (read), with the method of Chen Li's paper: `μ_p` dominates `T_α ν` for `δ`-spread `ν` when `αδ(1-p) ≤ p(1-α)` |
 | 8.1 | Kahn–Kalai conjecture | **Yes** | Park and Pham, J. Amer. Math. Soc. 37 (2024), 235–243 |
 | 8.2, 8.3 | Fractional Kahn–Kalai; spread families | **Yes** | Frankston, Kahn, Narayanan, Park, Annals of Math. 194 (2021), 475–495 |
 | 8.4 | Precise form of 8.3: how much of some member is covered at density `p ≥ δ`? | **Yes** | It follows from Pham's Theorem 1.4; the few lines are below |
-| **8.5** | Domination with `α` close to 1 | **No answer found** | See below |
+| **8.5** | Domination with `α` close to 1 | **Open**, as far as we know | See below |
 | 9.1 | Multiplicative form of 7.9 | **Yes** | Park and Talagrand, [arXiv:2609.33644](https://arxiv.org/abs/2609.33644) (read); by their account the proof was found by GPT-6 |
 | 9, remark | 9.1 in the range of 8.5 | **No answer found** | Stronger than 8.5 |
 | **10.2** | One polynomial bound for all increasing families; implies 8.5 | **No answer found** | |
@@ -46,6 +46,8 @@ Talagrand's own list of 2026, *The Status of my favorite problems*, https://mich
 The family `B` is not `δ`-small: from a cover by sets `I` with `Σ δ^|I| ≤ 1/2` we would get `1 ≤ Σ ν(J contains I) ≤ 1/2`. Pham's Theorem 1.4 has a universal constant `C`. With the weights `1/m` on the points of each member it says: for whole `s ≥ 1`, at density `Csδ`, with probability at least `1 - 2^(-s-1)`, some member has at least `(1 - 2^(-s)) m` of its points in `X`. Take `s = floor(p/(Cδ))`. If `s ≥ 1`, the expectation is at least `m (1 - 2·2^(-s)) ≥ m (1 - 4·2^(-p/(Cδ)))`. If `s = 0`, the claimed bound is negative as soon as `L ≥ max(C, 3)`. So 8.4 holds with `L = max(4, 2C)`.
 
 ## What is left: Conjecture 8.5
+
+**Conjecture 8.5 is open, as far as we know.** We have neither a proof with some constant `L` nor an example against every `L`. What we tried is listed under Attempts. Nobody here is working on it now (17 December 2026).
 
 There should be a universal `L` such that for `0 < p < 1/2`, every `δ > 0` and every `δ`-spread `ν`,
 
