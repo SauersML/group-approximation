@@ -162,14 +162,16 @@ homomorphism `G → A` that is trivial on `N_n` is trivial on `N_{n+1}`. Take `f
 on `N_n`. As `α` is surjective, `α^n(N_{n+1}) = ker α`, and `β(ker α) = H` because `θ` is surjective.
 So `f(H) = 1`. ∎
 
-So a group `H` with `G ≅ G × H` has no nontrivial linear representation and no nontrivial
-finite quotient. The group `Z` has both, and still a space can swallow it.
+So if `G` is finitely generated and `G ≅ G × H`, then `H` has no nontrivial linear
+representation and no nontrivial finite quotient. The group `Z` has both, and still a space
+can swallow it.
 
 For finite quotients this is elementary. Let `F` be a finite group. As `θ` is surjective, `f ↦
-f θ` is an injective map from `Hom(G × H, F)` to the finite set `Hom(G, F)`. So `Hom(G × H,
-F)` is not larger than `Hom(G, F)`, and every homomorphism `H → F` is trivial. This part is
-also on the first page of Ji and Yang, *A universal finitely presented Kazhdan group
-isomorphic to its direct square* (14 December 2026, doi 10.13140/RG.2.2.26320.14080).
+f θ` is an injective map from `Hom(G × H, F)` to `Hom(G, F)`, and this set is finite because
+`G` is finitely generated. So `Hom(G × H, F)` is not larger than `Hom(G, F)`, and every
+homomorphism `H → F` is trivial. This part is also noted by Ji and Yang on the first page of
+*A universal finitely presented Kazhdan group isomorphic to its direct square* (14 December
+2026, doi 10.13140/RG.2.2.26320.14080).
 
 **What we do not know.** Can the free group of rank 2 be swallowed, or the Heisenberg group? Is
 there a finitely generated group that cannot be swallowed at all?
