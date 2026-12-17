@@ -397,7 +397,8 @@ theorem exists_degenerate {i : ℕ} (hi : i ≤ m + 1) {σ : C(Simp (m + 1), X)}
 
 /-- The class of a simplex that is constant on the boundary, in additive notation. -/
 noncomputable def cls (s : {σ : C(Simp n, X) // Good n x₀ σ}) :
-    Additive (HomotopyGroup.Pi n X x₀) := Additive.ofMul ⟦loopOf s.1 s.2⟧
+    Additive (HomotopyGroup.Pi n X x₀) :=
+  Additive.ofMul (α := HomotopyGroup.Pi n X x₀) ⟦loopOf s.1 s.2⟧
 
 /-- The simplices `x 0, …, x (n + 1)` are the faces of one simplex. -/
 abbrev IsFaces (x : ℕ → {σ : C(Simp n, X) // Good n x₀ σ}) : Prop :=
@@ -417,7 +418,7 @@ theorem homotopy_addition {W : C(Simp (m + 3), X)} (hW : Good (m + 2) x₀ W) :
   have key : alt cls (m + 1 + 3) x = 0 := by
     refine alt_eq_zero (m := m + 1) (e := e) (R := IsFaces) ?_ ?_ ?_ ?_ ?_ hR
     · have h : loopOf e.1 e.2 = GenLoop.const := GenLoop.ext _ _ fun _ ↦ rfl
-      exact congrArg (fun f ↦ Additive.ofMul (⟦f⟧ : HomotopyGroup.Pi (m + 2) X x₀)) h
+      exact congrArg (fun f ↦ Additive.ofMul (α := HomotopyGroup.Pi (m + 2) X x₀) ⟦f⟧) h
     · intro k y hk
       obtain ⟨W', h1, h2⟩ := exists_good_horn (m := m + 1) (x₀ := x₀) ⟨k, by omega⟩
         (fun j ↦ (y j).1) (fun j _ ↦ (y j).2)
