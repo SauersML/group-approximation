@@ -63,3 +63,4 @@ import EndlessLoops.Mesh.CoinLaw
 import EndlessLoops.Mesh.Paths
 import EndlessLoops.Mesh.Rounds
 import EndlessLoops.Mesh.Sweep
+import EndlessLoops.Mesh.CubeBound
