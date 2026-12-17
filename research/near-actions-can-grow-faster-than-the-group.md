@@ -34,6 +34,8 @@ For actions this is clear, and for groups of exponential growth too. For virtual
 
 **Part 1 and the paper.** That subexponential growth passes to near Schreier graphs is a statement of the paper (section 8.B); part 1 has a short proof of it, with the exponential rate. The question is the same in v1 and in the newer copy of 1 May 2019 on the author's page, https://www.normalesup.org/~cornulier/near.pdf.
 
+We could not reconcile this theorem with the second sentence of Proposition 8.B.2 of the same paper; we may be reading a definition differently, and only AI agents have compared the two.
+
 **What is known.** Near a node the graph looks like a known Schreier graph of the group, with four infinite arms that meet in one place: Vorobets, https://arxiv.org/abs/1112.4574v1; Bartholdi, Nekrashevych and Zheng, https://arxiv.org/abs/2205.01792v1, section 4.1, where it is used for upper bounds on growth. The growth of the group: Grigorchuk (1984); Bartholdi; Muchnik and Pak; the best exponent, about 0.7674, with a proof that it is best, Erschler and Zheng. We found no earlier answer to the question (two web searches on 2026-12-16, topic words: near actions, near Schreier graphs, growth, Grigorchuk group, graph of germs, four ends, finitary permutations; excerpts only). No claim of priority.
 
 **Trust.** That Grigorchuk's group has growth at most `exp(C n^beta)` with `beta < 1` (for the corollaries, and for the remark that the condition on `h` cannot be weakened).
