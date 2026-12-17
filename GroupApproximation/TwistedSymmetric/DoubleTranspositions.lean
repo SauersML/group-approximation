@@ -364,24 +364,6 @@ lemma MeetsConjugates.allFrom {p : Fin 7 ↪ α} {S : Subgroup (Perm α)} (hS : 
   · rwa [← h]
   · exact hS.cyc_step ⟨ab, ac, hat, bc, hbt, h⟩ hc
 
-omit [DecidableEq α] in
-/-- Seven points contain one that is different from two given ones. -/
-lemma exists_third (p : Fin 7 ↪ α) (a b : α) : ∃ t, a ≠ t ∧ b ≠ t := by
-  by_contra h
-  have h' (t : α) (ha : a ≠ t) : b = t := by
-    by_contra hb
-    exact h ⟨t, ha, hb⟩
-  have h01 : p 0 ≠ p 1 := p.injective.ne (by decide)
-  have h02 : p 0 ≠ p 2 := p.injective.ne (by decide)
-  have h12 : p 1 ≠ p 2 := p.injective.ne (by decide)
-  by_cases h0 : a = p 0
-  · subst h0
-    exact h12 ((h' (p 1) h01).symm.trans (h' (p 2) h02))
-  · by_cases h1 : a = p 1
-    · subst h1
-      exact h02 ((h' (p 0) h0).symm.trans (h' (p 2) h12))
-    · exact h01 ((h' (p 0) h0).symm.trans (h' (p 1) h1))
-
 lemma AllFrom.symm {S : Subgroup (Perm α)} {a b : α} (h : AllFrom S a b) : AllFrom S b a := by
   refine ⟨h.1.symm, fun t hbt hat => ?_⟩
   rw [cyc_flip h.1 hat hbt, ← cyc_inv]

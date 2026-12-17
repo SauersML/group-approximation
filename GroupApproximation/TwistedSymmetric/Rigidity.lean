@@ -200,9 +200,6 @@ def stab (L : (X → ℂ) →ₗ[ℂ] ℂ) : Subgroup G where
     exact e.symm
 
 omit [Fintype X] [DecidableEq X] in
-lemma mem_stab {L : (X → ℂ) →ₗ[ℂ] ℂ} {g : G} : g ∈ W.stab L ↔ ∀ u, L (W.V g u) = L u := Iff.rfl
-
-omit [Fintype X] [DecidableEq X] in
 lemma conj_mem_stab {L : (X → ℂ) →ₗ[ℂ] ℂ} {g s : G}
     (h : ∀ u, L (W.V g (W.V s u)) = L (W.V g u)) : g * s * g⁻¹ ∈ W.stab L := by
   intro u

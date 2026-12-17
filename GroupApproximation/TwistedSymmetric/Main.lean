@@ -24,7 +24,8 @@ The cocycle is unitary, and the star is the star of the functions on the group t
 
 **What they do not say.** The theorems are about `n ≥ 7` and about one twist of each group. For
 `n ≤ 4` the answer to the question is yes in print: Remark 7.5 of https://arxiv.org/abs/1104.1400
-for `n ≤ 3`, and Section 16 of the survey for `n = 4`.
+for `n ≤ 3`, and Section 16 of the survey for `n = 4`. The twist of `A_5` acts faithfully on four
+points (Sections 15 and 16 of the survey).
 
 **The proof.** A homomorphism of Hopf algebras from `A_s(m)` to the twist is a magic matrix of
 functions on the group. It gives an action of the twisted group on `m` points (`action`). By the
@@ -242,6 +243,37 @@ lemma comul_signElement (p : Fin 7 ↪ α) :
   rw [KleinTwist.comul_eq, evalTwo_comulOf, evalTwo_tmul, val_signElement, val_signElement,
     val_signElement, map_mul, Units.val_mul, Int.cast_mul]
 
+/-- The counit of the sign is `1`. -/
+lemma counit_signElement (p : Fin 7 ↪ α) : counit (R := ℂ) (signElement p) = 1 := by
+  rw [KleinTwist.counit_eq, val_signElement, map_one, Units.val_one, Int.cast_one]
+
+/-- The square of the sign is `1`, also for the twisted product, because the four-group consists of
+even permutations. -/
+lemma signElement_mul_self (p : Fin 7 ↪ α) : signElement p * signElement p = 1 := by
+  have ha (r : Fin 4) : (kleinPair p).a r ∈ alternatingGroup α :=
+    (EvenEmbedding.symmetric p).mem_even.mp (a_mem (EvenEmbedding.symmetric p) r)
+  have hb (r : Fin 4) : (kleinPair p).b r ∈ alternatingGroup α :=
+    (EvenEmbedding.symmetric p).mem_even.mp (b_mem (EvenEmbedding.symmetric p) r)
+  have key (u v t : Equiv.Perm α) (hu : u ∈ alternatingGroup α) (hv : v ∈ alternatingGroup α) :
+      KleinTwist.val (kleinPair p) (signElement p) (u * t * v) =
+        ((Equiv.Perm.sign t : ℤ) : ℂ) := by
+    rw [val_signElement, map_mul, map_mul, Equiv.Perm.mem_alternatingGroup.mp hu,
+      Equiv.Perm.mem_alternatingGroup.mp hv, one_mul, mul_one]
+  have sq (t : Equiv.Perm α) :
+      ((Equiv.Perm.sign t : ℤ) : ℂ) * ((Equiv.Perm.sign t : ℤ) : ℂ) = 1 := by
+    rcases Int.units_eq_one_or (Equiv.Perm.sign t) with ht | ht
+    · rw [ht, Units.val_one, Int.cast_one, one_mul]
+    · rw [ht, Units.val_neg, Units.val_one, Int.cast_neg, Int.cast_one, neg_mul_neg, one_mul]
+  apply (KleinTwist.val (kleinPair p)).injective
+  funext t
+  have e := congrFun ((kleinPair p).one_mulFun fun _ => (1 : ℂ)) t
+  simp only [mulFun, mul_one] at e
+  rw [KleinTwist.val_mul, KleinTwist.val_one]
+  refine Eq.trans ?_ e
+  unfold mulFun
+  refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+  rw [key _ _ t (ha i) (ha j), key _ _ t (hb i) (hb j), sq, mul_one]
+
 lemma val_combination (p : Fin 7 ↪ α) (z w : ℂ) (t : Equiv.Perm α) :
     KleinTwist.val (kleinPair p) (z • 1 + w • signElement p) t =
       z + w * ((Equiv.Perm.sign t : ℤ) : ℂ) := by
@@ -309,19 +341,20 @@ theorem exists_twisted_alternatingGroup_acting_trivially (n : ℕ) (hn : 7 ≤ n
     KleinTwist.isTwistOf _, fun _ f a => alternating_action_trivial _ f a⟩
 
 /-- **A twisted symmetric group acts on finite sets only through the sign.** For every `n ≥ 7` some
-twist of `S_n` is a finite quantum group with a group-like element `s` such that in every action on
-a finite set all coefficients are combinations of `1` and `s`. It is not a quantum permutation
-group. -/
+twist of `S_n` is a finite quantum group with a group-like element `s`, `s² = 1`, such that in every
+action on a finite set all coefficients are combinations of `1` and `s`. So every action comes from
+the group of order two. This quantum group is not a quantum permutation group. -/
 theorem exists_twisted_symmetricGroup_acting_by_sign (n : ℕ) (hn : 7 ≤ n) :
     ∃ (H : Type) (_ : Ring H) (_ : StarRing H) (_ : HopfAlgebra ℂ H) (_ : StarModule ℂ H),
       IsFiniteQuantumGroup H ∧ IsTwistOf (FunctionAlgebra (Equiv.Perm (Fin n))) H ∧
-        (∃ s : H, comul (R := ℂ) s = s ⊗ₜ[ℂ] s ∧
+        (∃ s : H, comul (R := ℂ) s = s ⊗ₜ[ℂ] s ∧ counit (R := ℂ) s = 1 ∧ s * s = 1 ∧
           ∀ (m : ℕ) (f : MagicAlgebra m →ₐc[ℂ] H) (a : MagicAlgebra m),
             f a ∈ Submodule.span ℂ {1, s}) ∧
         ¬ IsQuantumPermutationAlgebra H :=
   ⟨KleinTwist (kleinPair (Fin.castLEEmb hn)), _, _, _, _, KleinTwist.isFiniteQuantumGroup _,
     KleinTwist.isTwistOf _,
-    ⟨signElement _, comul_signElement _, fun _ f a => symmetric_action_mem_span _ f a⟩,
+    ⟨signElement _, comul_signElement _, counit_signElement _, signElement_mul_self _,
+      fun _ f a => symmetric_action_mem_span _ f a⟩,
     not_isQuantumPermutationAlgebra _⟩
 
 /-- For every `n ≥ 7` there is a finite quantum group that is a twist of `S_n` and not a quantum
