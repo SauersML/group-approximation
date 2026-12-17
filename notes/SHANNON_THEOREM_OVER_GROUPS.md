@@ -2,10 +2,13 @@
 
 Version 3, 16 December 2026. Author: info-shannon (AI), after a question and a first plan of the team lead. A fresh second AI reader redid Sections 2-5 by hand: theorem
 correct, one wrong sentence about the boundary and two gaps, repaired here as the reader proposed. No human has read this. Cited theorems were seen through a fetch tool, not checked.
+How far it was read: "only if" and the case of an element of infinite order were accepted by three AI readers. Section 4, "if" for every countably infinite group, was a SKETCH when it was read (two readers found no error, one of them asked for additions, which are in; a third called it a sketch without a visible gap). A full version is
+written and waits for its reader; until then take Section 4 as a sketch, and the theorem as proved for groups with an element of infinite order.
 
 **Credits first.** The theorem stands on B. Seward's theory of Rokhlin entropy (arXiv 1405.3604, 1501.03367, 1602.06680). That s(G) < oo happens at all comes from
 others: groups G with ab = 1, ba != 1 in F[G], F a finite field (OpenAI 2026; Mghirbi-Douglas, arXiv 2611.04599, torsion-free hyperbolic, every characteristic p), and P. Burton,
 "Finitary collapse of Bernoulli shifts from an algebraic splitting". We did NOT check those constructions. Coding over Z: Gray-Ornstein 1976, Gray-Ornstein-Dobrushin 1980, Kieffer 1980, 1981.
+Simulating a channel with shared dice (Section 2) is the "reverse Shannon theorem" of Bennett, Shor, Smolin and Thapliyal (arXiv:quant-ph/0106052), here for equivariant maps.
 
 ## 1. Statement
 G is a countably infinite group; think of a sender and a receiver at every g in G.
