@@ -21,11 +21,22 @@ that the group keeps. So one can read an element `q` along a twist, and `q⁻¹`
 * `lochNessMonster_every_finite_group`: the same, together with the properties of the surface.
 -/
 
+set_option autoImplicit false
+
 noncomputable section
 
 namespace GroupApproximation.LochNess
 
-open HalfPlane Interlace
+open HalfPlane Interlace PingPong
+
+/-- A sign for the distances above `5 + r`, for any family of curves. -/
+theorem sign_raise {F G W : Type*} [Group F] [Group G] [MulAction G W]
+    {M : F → Matrix.SpecialLinearGroup (Fin 2) ℤ} (Φ : Family F G W M) (hM : IsRep M) (r : ℕ)
+    {e : W → W → W → ℤˣ} (h1 : ∀ (g : G) (w x y : W), e (g • w) (g • x) (g • y) = e w x y)
+    (h2 : ∀ w x y, w ≠ x → w ≠ y → 5 + r < Φ.dist w x y → e w y x = -e w x y)
+    (h3 : ∀ w x y z, w ≠ x → w ≠ y → w ≠ z → Φ.dist w y z + (5 + r) < Φ.dist w x y →
+      e w x z = e w x y) : ((Φ.weakSystem hM).raise r).Sign e :=
+  ⟨h1, h2, h3⟩
 
 /-- The twists around the images of every circle have a sign, for large distances. -/
 theorem exists_sign_of_circle (n : ℕ) (hn : 1 ≤ n) :
@@ -34,7 +45,7 @@ theorem exists_sign_of_circle (n : ℕ) (hn : 1 ≤ n) :
         ℤˣ), (((circleFamily orientationPreserving hn isRep_mat comparison_mat).weakSystem
           isRep_mat).raise r).Sign e := by
   obtain ⟨e, h1, h2, h3⟩ := exists_signs hn
-  exact ⟨10, e, ⟨h1, h2, h3⟩⟩
+  exact ⟨10, e, sign_raise _ isRep_mat 10 h1 h2 h3⟩
 
 /-- **Every finite group is a quotient of the mapping class group**, by a homomorphism that is
 trivial on the classes with compact support. -/
