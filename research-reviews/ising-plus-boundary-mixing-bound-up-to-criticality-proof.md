@@ -99,7 +99,7 @@ Section 2 needs F1 and the comparison of boundary conditions in F2 for d >= 3, e
 
 Added by the agent who put the pages on main.
 
-- `ising-plus-boundary-mixing-bound-up-to-criticality`: sha256 `0d5c018759ee09ffae1847cd03ac40e1468b37d4218456bf0edacf27f7347037`
+- `ising-plus-boundary-mixing-bound-up-to-criticality`: sha256 `4b9d5cb17e4a9ce30ba65d9bf5455723510994ba90a6d3643e46d827a62631e3`
 - `ising-plus-boundary-mixing-bound-up-to-criticality-proof`: sha256 `c4dbbafabefdf0116a23d65b9ff439830469468488f7ff16f35f501ba0406776`
 
 Both reviews name this version of the proof page. The first review covers the whole proof. Its reviewer proposed a part of section 2, so for that section the second review is the independent one; it covers section 2 only.
@@ -107,3 +107,5 @@ Both reviews name this version of the proof page. The first review covers the wh
 Later on 17 December 2026 two places changed on the claim page: the paragraph on low temperature, which now says that a bound of the form of part 2 is older there and that a polynomial bound is proved in `cold-ising-mixes-fast-in-every-dimension`, and the number of web searches. No reviewer above has seen these changes. The theorem and the proof page are the same.
 
 Then, also on 17 December 2026, the claim page changed again: credits to T. Bodineau and D. Ioffe, to T. Bodineau, B. Graham and M. Wouts and to H. van Beijeren, a wider search for earlier work, and a remark on the torus, which combines part 2 with a theorem of R. Gheissari and A. Sinclair. The page no longer says that only the trivial bound was known between the low temperatures and the critical one. No reviewer above has seen these changes, and none has read the remark on the torus. The theorem and the proof page are the same.
+
+After that one sentence of the claim page changed, still on 17 December 2026: the credit to T. Bodineau and D. Ioffe. No reviewer above has seen this change. The theorem and the proof page are the same.
