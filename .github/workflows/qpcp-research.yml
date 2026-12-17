@@ -14,6 +14,11 @@ on:
       - '.github/workflows/qpcp-research.yml'
   workflow_dispatch:
 
+# Only the newest state of a branch is worth a machine.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 

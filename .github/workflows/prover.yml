@@ -764,24 +764,7 @@ jobs:
       - name: Kernel audit [outcome masked -- read the verdict]
         id: kernel-audit
         continue-on-error: true
-        # If the machine runs out of memory, the whole log of the job is lost with
-        # it.  So the memory is watched, and the audit ends before that happens.
-        run: |
-          export LEAN_PATH="$(lake env printenv LEAN_PATH)"
-          stdbuf -oL lean scripts/Audit.lean &
-          audit=$!
-          (while sleep 60; do
-             left=$(awk '/MemAvailable/ { print int($2 / 1024) }' /proc/meminfo)
-             echo "$(date +%T) memory left: $left MB"
-             if [ "$left" -lt 500 ]; then
-               echo "::error::the kernel audit needs more memory than this machine has"
-               kill "$audit"
-             fi
-           done) &
-          watch=$! code=0
-          wait "$audit" || code=$?
-          kill "$watch" || true
-          exit "$code"
+        run: bash scripts/kernel_audit.sh
 
       # The name-level claim map says each mapped declaration exists; this
       # step pins what each one *states*.  It regenerates the elaborated

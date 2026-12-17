@@ -317,10 +317,15 @@ def deliberate (n : Name) : Bool := n.toString.startsWith "_"
 
 def declScan (env : Environment) (names : Array Name) : MetaM (Array Finding) := do
   let mut out := #[]
-  let mut byType : Std.HashMap String Name := {}
+  let mut byType : Std.HashMap Expr (Array Name) := {}
+  let mut seen := 0
   for n in names do
     let some ci := env.find? n | continue
     unless (match ci with | .thmInfo _ => true | _ => false) do continue
+    -- What `inferType` remembers of one theorem is of little use for the next one,
+    -- and for the whole library it does not fit into the memory of the machine.
+    seen := seen + 1
+    if seen % 256 == 0 then resetCache
 
     -- TAUTOLOGY / UNCONDITIONAL / INSTANCE_PREMISE / EMPTY_PREMISE / TRIVIAL
     let shape ← forallTelescope ci.type fun args body ↦ do
@@ -393,13 +398,20 @@ unproved; the statement carries no Prop premise to be conditional on" }
 proof term: {(dead.map Prod.snd).toList}" }
 
     -- DUPLICATE
-    let key := toString ci.type
-    if let some other := byType[key]? then
+    -- Two statements are the same if they are the same as text.  The text is only
+    -- written out for theorems whose types agree up to the names of variables: it
+    -- repeats every shared part of a type, and kept for all theorems it filled the
+    -- memory of the machine.
+    let alike := byType.getD ci.type #[]
+    let twin := if alike.isEmpty then none else
+      let text := toString ci.type
+      alike.find? fun o ↦ (env.find? o).any fun c ↦ toString c.type == text
+    if let some other := twin then
       out := out.push
         { tag := "DUPLICATE", decl := n,
           detail := s!"same proposition already proved as {other}" }
     else
-      byType := byType.insert key n
+      byType := byType.insert ci.type (alike.push n)
 
     -- RFL
     -- Both spellings.  `rfl` is its own constant (`theorem rfl := Eq.refl a`),

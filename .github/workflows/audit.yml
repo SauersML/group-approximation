@@ -1,0 +1,81 @@
+# Runs scripts that read the compiled library, by default the kernel audit, on the library
+# as the last full build left it. So a change to such a script is tried in a quarter of an
+# hour and not in a whole build of the library. It decides nothing: the full build in
+# prover.yml runs the same scripts and gives the verdict. Started by hand.
+name: Audit of the last compiled library
+
+on:
+  workflow_dispatch:
+    inputs:
+      scripts:
+        description: Names of scripts in scripts/, without .lean, separated by blanks
+        required: false
+        default: Audit
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          ref: main
+          persist-credentials: false
+          sparse-checkout: |
+            /scripts/
+            /metadata/
+            /lean-toolchain
+            /lakefile.toml
+            /lake-manifest.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        id: elan
+        with:
+          path: ~/.elan
+          key: ${{ runner.os }}-elan-${{ hashFiles('lean-toolchain') }}
+      - if: steps.elan.outputs.cache-hit != 'true'
+        run: curl https://raw.githubusercontent.com/leanprover/elan/464c9d28395000a2a0128e07081e4956d50eced2/elan-init.sh -sSf | sh -s -- -y
+      - run: echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        id: deps
+        with:
+          path: .lake/packages
+          key: ${{ runner.os }}-lake-deps-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}
+      - if: steps.deps.outputs.cache-hit != 'true'
+        run: lake exe cache get
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: .lake/build
+          key: ${{ runner.os }}-nonsofic-build-none
+          restore-keys: ${{ runner.os }}-nonsofic-build-
+      - name: Build the detectors and prove that they can fire
+        run: |
+          lake build Audit
+          lake env lean scripts/Calibrate.lean
+      - name: Run the scripts
+        env:
+          SCRIPTS: ${{ inputs.scripts }}
+        run: |
+          set -euo pipefail
+          [[ $SCRIPTS =~ ^[A-Za-z0-9\ ]+$ ]]
+          read -ra scripts <<< "$SCRIPTS"
+          mkdir -p "$RUNNER_TEMP/out"; failed=0
+          for s in "${scripts[@]}"; do
+            start=$SECONDS; code=0
+            bash scripts/kernel_audit.sh "scripts/$s.lean" 2>&1 | tee "$RUNNER_TEMP/out/$s.txt" || code=$?
+            echo "== $s: exit $code after $((SECONDS - start)) seconds"
+            ((code == 0)) || failed=1
+          done
+          git diff --stat
+          git diff > "$RUNNER_TEMP/out/written.diff"
+          exit "$failed"
+      - uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08 # v4
+        if: always()
+        with:
+          name: audit
+          path: ${{ runner.temp }}/out
+          retention-days: 14
