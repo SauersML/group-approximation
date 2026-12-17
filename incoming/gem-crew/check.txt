@@ -1,0 +1,2 @@
+# gem-crew, 2026-12-17 02:05: Cheap copies look commutative: a list that is its own child, and its family tree
+GroupApproximation.TwoTapes.Crew.Rows GroupApproximation.TwoTapes.Crew.last_latest_le GroupApproximation.TwoTapes.Crew.half_le_first GroupApproximation.TwoTapes.Crew.half_le_middle
