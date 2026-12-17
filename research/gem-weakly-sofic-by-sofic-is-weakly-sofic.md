@@ -1,0 +1,31 @@
+---
+rg: 2
+id: gem-weakly-sofic-by-sofic-is-weakly-sofic
+kind: claim
+title: An extension of a sofic group by a weakly sofic kernel is weakly sofic
+distinct_from:
+  closure-weakly-sofic-class-permanence: that has an arbitrary weakly sofic kernel and a residually finite or amenable quotient; this has an arbitrary weakly sofic kernel and any sofic quotient.
+  residually-solvable-by-weakly-sofic-is-weakly-sofic: that has an arbitrary weakly sofic quotient and a restricted kernel; this has an arbitrary weakly sofic kernel and a sofic quotient.
+  gem-abelian-by-sofic-is-weakly-sofic: that is the case of an abelian kernel, where it is enough to count the edges of a walk; here the whole walk is recorded in a finite group.
+---
+
+**Statement.** Let `K` be a normal subgroup of a group `E`. If `K` is weakly sofic and `E/K` is sofic, then `E` is weakly sofic. The extension need not split.
+
+**Consequences.**
+
+1. If a group has a finite series `1 = K_0 <= K_1 <= ... <= K_n = E`, each `K_i` normal in `K_(i+1)`, with all factors `K_(i+1)/K_i` sofic, then `E` is weakly sofic. (Induction on `i`: `K_(i+1)` has the weakly sofic kernel `K_i` and a sofic quotient.)
+2. If `N` is weakly sofic and `Q` is sofic, then the restricted and the unrestricted wreath products of `N` by `Q`, and all semidirect products `N x| Q`, are weakly sofic, for every action.
+3. A group that is not weakly sofic is never put together from sofic groups by finitely many extensions.
+
+**Not decided here.** Kernel and quotient both only weakly sofic. The proof needs finite models of the quotient in which a short element fixes most points. For another ruler it can move all of them, and then lamps from a finite perfect group collapse: see the attempts on
+`residually-solvable-by-weakly-sofic-is-weakly-sofic`.
+
+**Literature.** Glebsky, Rev. Mat. Iberoam. 39 (2023), 1097--1104, proves the case of a residually finite quotient (Theorem 1.1) and asks in Section 7: "is it possible to combine somehow the techniques of the present paper and those from [9] to prove that sofic-by-weakly-sofic extensions are weakly sofic?" In that paper the quotient is named first, so this is
+the statement above. The case of an amenable quotient is Holt--Rees, arXiv:1601.01836. Restricted wreath products with a sofic acting group are Hayes--Sale, arXiv:1608.02610. Alekseev--Bradford, arXiv:2601.18742, Corollary 5.2, treat semidirect products under the condition that the action is a sofic action in their sense; we read that paper only up to Section 6.4.
+We found no earlier answer to the question in two web searches on 2026-12-17. The papers that cite Glebsky (2023) were not searched one by one, nor was MathSciNet.
+
+**Status of the checking.** Read only by its author so far.
+
+**Compare soficity.** For soficity the statement is false, already for abelian kernels and residually finite quotients: `kun-thom-nonsofic-wreath`, given a preprint.
+
+**The picture.** As in `gem-abelian-by-sofic-is-weakly-sofic`, walk on a finite graph that looks like the Cayley graph of `E/K` around most points. Now do not only count the edges, but write down the walk itself, as a product in a finite group with one generator for every edge. To see what happens near one point, erase all edges that are far from it.
