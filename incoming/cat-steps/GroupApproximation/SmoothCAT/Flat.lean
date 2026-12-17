@@ -140,7 +140,7 @@ theorem isFlatAt_of_serves {m m' : ℕ} {D : ℝ → ℝ → ℝ → ℝ} {Y : T
       {q : sphere o r | dist (q : Y) (x : Y) < ε / (2 * C) ∧ (q : Y) ∈ U} := ⟨_, rfl⟩
   have Wo : IsOpen W := by
     rw [hW]
-    exact ((isOpen_ball (x := (x : Y)) (r := ε / (2 * C))).preimage continuous_subtype_val).inter
+    exact ((isOpen_ball (x := (x : Y)) (ε := ε / (2 * C))).preimage continuous_subtype_val).inter
       (h.isOpen.preimage continuous_subtype_val)
   have mW : ∀ q : sphere o r, q ∈ W → dist (q : Y) (x : Y) < ε / (2 * C) ∧ (q : Y) ∈ U := fun q hq => by
     rw [hW] at hq

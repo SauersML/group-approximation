@@ -23,15 +23,15 @@ namespace SmoothCAT
 /-! ### Homeomorphisms from parameters -/
 
 /-- If two continuous maps on a compact space identify the same points, then their images are homeomorphic. -/
-theorem exists_homeo_of_param {P Y : Type*} [TopologicalSpace P] [CompactSpace P] [TopologicalSpace Y] [T2Space Y]
-    {α β : P → Y} (hα : Continuous α) (hβ : Continuous β) (ker : ∀ p q, α p = α q ↔ β p = β q) :
-    ∃ T : range α ≃ₜ range β, ∀ p, (T ⟨α p, mem_range_self p⟩ : Y) = β p := by
+theorem exists_homeo_of_param {P Y Z : Type*} [TopologicalSpace P] [CompactSpace P] [TopologicalSpace Y] [T2Space Y]
+    [TopologicalSpace Z] [T2Space Z] {α : P → Y} {β : P → Z} (hα : Continuous α) (hβ : Continuous β) (ker : ∀ p q, α p = α q ↔ β p = β q) :
+    ∃ T : range α ≃ₜ range β, ∀ p, (T ⟨α p, mem_range_self p⟩ : Z) = β p := by
   have qα : IsQuotientMap (rangeFactorization α) :=
     IsQuotientMap.of_surjective_continuous rangeFactorization_surjective hα.rangeFactorization
   have qβ : IsQuotientMap (rangeFactorization β) :=
     IsQuotientMap.of_surjective_continuous rangeFactorization_surjective hβ.rangeFactorization
   have ex1 : ∀ x : range α, ∃ p, α p = (x : Y) := fun x => x.2
-  have ex2 : ∀ y : range β, ∃ p, β p = (y : Y) := fun y => y.2
+  have ex2 : ∀ y : range β, ∃ p, β p = (y : Z) := fun y => y.2
   choose f hf using ex1
   choose g hg using ex2
   have e1 : ∀ p, β (f ⟨α p, mem_range_self p⟩) = β p := fun p => (ker _ _).1 (hf _)

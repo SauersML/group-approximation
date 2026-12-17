@@ -56,10 +56,12 @@ theorem LensIsDisc.exists_isLens {n : ℕ} {Ω : Type} [MetricSpace Ω] {z' o' :
     rw [hW]
     exact sub_le_self 1 (norm_nonneg _)
   have cW : Continuous W := by
-    have e : W = fun x => 1 - ‖(x : EuclideanSpace ℝ (Fin n))‖ := funext hW
+    have e : W = fun x : closedBall (0 : EuclideanSpace ℝ (Fin n)) 1 => 1 - ‖(x : EuclideanSpace ℝ (Fin n))‖ :=
+      funext hW
     rw [e]
     exact continuous_const.sub continuous_subtype_val.norm
-  have rim : ∀ x, ‖(x : EuclideanSpace ℝ (Fin n))‖ = 1 ↔ W x = 0 := fun _ => by
+  have rim : ∀ x : closedBall (0 : EuclideanSpace ℝ (Fin n)) 1, ‖(x : EuclideanSpace ℝ (Fin n))‖ = 1 ↔ W x = 0 := by
+    intro x
     rw [hW, sub_eq_zero]
     exact eq_comm
   obtain ⟨G, hG⟩ : ∃ G : closedBall (0 : EuclideanSpace ℝ (Fin n)) 1 × Icc (-1 : ℝ) 1 →
@@ -84,7 +86,7 @@ theorem LensIsDisc.exists_isLens {n : ℕ} {Ω : Type} [MetricSpace Ω] {z' o' :
       · exact ⟨rfl, by rw [e2]⟩
       · exact ⟨rfl, by rw [(rim x).1 e2, zero_mul, zero_mul]⟩
   obtain ⟨T, hT⟩ := exists_homeo_of_param cG cF ker
-  have frac : ∀ x η, |η| ≤ W x → ∃ s : Icc (-1 : ℝ) 1, W x * (s : ℝ) = η := fun x η hη => by
+  have frac : ∀ x (η : ℝ), |η| ≤ W x → ∃ s : Icc (-1 : ℝ) 1, W x * (s : ℝ) = η := fun x η hη => by
     rcases (W0 x).eq_or_lt with w | w
     · refine ⟨⟨0, by norm_num, by norm_num⟩, ?_⟩
       rw [← w] at hη
@@ -98,13 +100,13 @@ theorem LensIsDisc.exists_isLens {n : ℕ} {Ω : Type} [MetricSpace Ω] {z' o' :
         linarith only [k.2]
       · show W x * (η / W x) = η
         rw [mul_comm, div_mul_cancel₀ η w.ne']
-  have dom : ∀ x η, |η| ≤ W x → (x, η) ∈ range G := fun x η hη => by
+  have dom : ∀ x (η : ℝ), |η| ≤ W x → (x, η) ∈ range G := fun x η hη => by
     obtain ⟨s, hs⟩ := frac x η hη
     exact ⟨(x, s), by rw [hG, hs]⟩
   obtain ⟨J, hJ⟩ : ∃ J : closedBall (0 : EuclideanSpace ℝ (Fin n)) 1 → ℝ → Ω,
       ∀ q : range G, J q.1.1 q.1.2 = (T q : Ω) :=
     ⟨fun x η => if h : (x, η) ∈ range G then (T ⟨(x, η), h⟩ : Ω) else z', fun q => dif_pos q.2⟩
-  have JF : ∀ x s, J x (W x * (s : ℝ)) = F (x, s) := fun x s => by
+  have JF : ∀ x (s : Icc (-1 : ℝ) 1), J x (W x * (s : ℝ)) = F (x, s) := fun x s => by
     have k : J (G (x, s)).1 (G (x, s)).2 = F (x, s) := (hJ ⟨G (x, s), mem_range_self _⟩).trans (hT (x, s))
     rwa [hG] at k
   have mem : ∀ x (s : Icc (-1 : ℝ) 1), |W x * (s : ℝ)| ≤ W x := fun x s => by
@@ -359,7 +361,9 @@ theorem IsTube.isCompact_baseSet (T : IsTube U w τ pr E Ψ z' a L B) (qa : q �
       ((isClosed_le c' continuous_const).inter (isClosed_le continuous_const c)))
     · exact ((T.cw.mono T.sub).norm).preimage_isClosed_of_isClosed cB isClosed_Iic
     · exact (continuous_abs.comp_continuousOn (T.ct.mono T.sub)).preimage_isClosed_of_isClosed cB isClosed_Iic
-    · exact ((T.cpr.mono T.sub).dist continuousOn_const).preimage_isClosed_of_isClosed cB isClosed_Iic
+    · have k : ContinuousOn (fun x => dist (pr x) z') B :=
+        (continuous_id.dist continuous_const).comp_continuousOn (T.cpr.mono T.sub)
+      exact k.preimage_isClosed_of_isClosed cB isClosed_Iic
   have a0 := T.pos
   have e : {x | x ∈ U ∧ ‖w x‖ ≤ a / 2 ∧ |τ x| ≤ a / 2 ∧ dist (pr x) z' ≤ q ∧ φ' x ≤ 0 ∧ 0 ≤ φ x} =
       ((B ∩ (fun x => ‖w x‖) ⁻¹' Iic (a / 2)) ∩ (B ∩ (fun x => |τ x|) ⁻¹' Iic (a / 2))) ∩
@@ -789,7 +793,7 @@ theorem IsLensStep.fix (e0 : 0 < e) (hp : p ∈ A) (t0 : 0 ≤ t) (t1 : t ≤ 1)
         · rw [arcOpp_arcOpp, arcOpp_arcOpp]
           exact k1
         · rcases k with k | k
-          · exact Or.inr (by rw [← k, neg_neg])
+          · exact Or.inr (neg_eq_iff_eq_neg.1 k)
           · exact Or.inl (neg_injective k)
       exact g.symm.eq
 
