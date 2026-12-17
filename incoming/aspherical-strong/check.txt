@@ -1,0 +1,2 @@
+# aspherical-strong, 2026-12-17 06:20: Lean: a self-map of degree one of a closed aspherical manifold that is not homotopic to a covering (Neofytidis, 2017)
+GroupApproximation.Aspherical.CoveringAnswer GroupApproximation.Aspherical.injective_map_of_homotopic_isCoveringMap GroupApproximation.Aspherical.not_strongHopfQuestion
