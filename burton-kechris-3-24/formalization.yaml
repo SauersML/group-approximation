@@ -54,7 +54,9 @@ sources:
       09:55 UTC (commit 2def3c610). The example of this package is Section 5 of that file (commit
       2843ada47, 16 December 2026, 12:40 UTC). The Lean proof for Lean 4.32.0 is in the same
       repository, folder GroupApproximation/CoInduction (first version: commit 00b98d18d, 16 December
-      2026, 12:54 UTC; the general theorem and the free group were added later on that day). On 16 December 2026 two searches were made by different AI agents. The first
+      2026, 12:54 UTC; the general theorem and the free group were added later on that day). The written
+      proof also has two things that are not formalized: a counterexample that is essentially free and
+      ergodic, for instance with Delta = F_2 x Z, and the case of free groups F of finite rank. On 16 December 2026 two searches were made by different AI agents. The first
       covered the web, the arXiv lists for "weak containment" together with "co-induced",
       "co-induction" and "measure-preserving", and the papers that cite the survey of
       Burton and Kechris (30), the paper of Bowen and Tucker-Drob (11) and Kechris's article of 2012
@@ -136,6 +138,56 @@ sources:
       Weak containment of actions was introduced here, as Bowen and Tucker-Drob write in
       arXiv:1105.0648v3, page 2. The book itself was not opened. Not used in the proof.
 
+  - title: Orbit equivalence, coinduced actions and free products
+    authors: [Lewis Bowen]
+    year: 2010
+    type: paper
+    id: https://arxiv.org/abs/0906.4573
+    location: "arXiv version 3 (17 March 2010), Section 1.1; printed in Groups Geom. Dyn. 5 (2011)"
+    relationship: background
+    note: >-
+      Names the earlier works in which co-induced actions appear: W. Lück (2000), D. Gaboriau (2005),
+      A. I. Danilenko (2006), A. H. Dooley, V. Ya. Golodets, D. J. Rudolph and S. D. Sinel'shchikov
+      (2008), and A. Ioana (Orbit inequivalent actions for groups containing a copy of F_2). I. Epstein
+      (arXiv:0707.4215, Section 2) gives the article of Dooley, Golodets, Rudolph and Sinel'shchikov as
+      the first source. These works were not opened. Not used in the proof.
+
+  - title: Amenable actions and almost invariant sets
+    authors: [Alexander S. Kechris, Todor Tsankov]
+    year: 2008
+    type: paper
+    id: https://doi.org/10.1090/S0002-9939-07-09116-2
+    location: "Proc. Amer. Math. Soc. 136 (2008), 687-697"
+    relationship: background
+    note: >-
+      The amenability in the question is necessary, already for the trivial action: Bowen and
+      Tucker-Drob (arXiv:1105.0648v3, page 3) derive this from a theorem of this article on
+      generalized Bernoulli shifts. Not opened. Not used in the proof.
+
+  - title: "Ergodic theory of amenable group actions. I: The Rohlin lemma"
+    authors: [Donald S. Ornstein, Benjamin Weiss]
+    year: 1980
+    type: paper
+    id: https://doi.org/10.1090/S0273-0979-1980-14702-3
+    location: "Bull. Amer. Math. Soc. (N.S.) 2 (1980), 161-164"
+    relationship: background
+    note: >-
+      The Rokhlin lemma for amenable groups, which gives the answer yes if Gamma is trivial; named
+      after Bowen and Tucker-Drob (arXiv:1105.0648v3, page 2). Not opened. Not used in the proof.
+
+  - title: Weak containment rigidity for distal actions
+    authors: [Adrian Ioana, Robin Tucker-Drob]
+    year: 2016
+    type: paper
+    id: https://arxiv.org/abs/1507.05357
+    location: "Adv. Math. 302 (2016), 309-322"
+    relationship: background
+    note: >-
+      Shows that a distal action that is weakly contained in a strongly ergodic action is a factor of
+      it. Step 2 and the steps after it have a similar aim: to turn an approximate imitation into an
+      exact algebraic object. The action of this package is not distal, so the theorem does not
+      apply to it. Not used in the proof.
+
   - title: Bounded generation and Kazhdan's property (T)
     authors: [Yehuda Shalom]
     year: 1999
@@ -162,7 +214,7 @@ sources:
     year: 2005
     type: paper
     id: https://arxiv.org/abs/math/0502237
-    location: "arXiv version 1, pages 11-16, Theorem 2.2 and Lemmas 2.5 and 2.7"
+    location: "arXiv version 1, pages 11-16, Theorem 2.2 and Lemmas 2.5 and 2.7; printed in Invent. Math. 170 (2007), 297-326"
     relationship: background
     note: >-
       Extends Shalom's argument to noncommutative polynomial rings. As in step 3 of the proof, the
@@ -197,9 +249,8 @@ related_formalizations: []
 
 status:
   scope: >-
-    The first version, without the general theorem, was compiled with Lean and Mathlib 4.37.0 on 16
-    December 2026 (GitHub Actions run 49859684072, commit 63e4528c5dcf2fad0816f55da4000092696479a1).
-    The present version has not been compiled yet.
+    Compiled with Lean and Mathlib 4.37.0 on 16 December 2026 (GitHub Actions run 49952926078, commit
+    be24030d93dcc353ad6be72710e56a73a9316f6c). Only texts have changed since.
     BurtonKechris324/Challenge.lean states that the printed statement is false and that there are
     counterexamples F x 1 in F x Z for all countable groups F that map onto SL_3(F_2[t]), and for the
     free group of countable rank.
@@ -244,8 +295,8 @@ review:
     small repairs; two others read it line by line. One AI agent read the formal definitions of the
     first version without the article, and another one compared the formal statement with page 20 of
     the article; both found no mistake. The statement of the present version was read by an AI
-    agent that did not write it, in the wording of the repository and without a build; it found that
-    the statement says all that the printed question asks. No human expert has reviewed this work.
+    agent that did not write it, in the file Challenge.lean of this package; it found that the
+    statement says all that the printed question asks. No human expert has reviewed this work.
 
 alignment:
   namespace: BurtonKechris324
@@ -253,14 +304,16 @@ alignment:
     - source: Burton and Kechris, arXiv:1611.07921v5, page 20, Problem 3.24 (Kechris 2012, Problem A.4)
       lean: BurtonKechris324.problem_3_24
       module: BurtonKechris324.Challenge
-      status: "not compiled yet in this version"
+      status: "compiled with Lean and Mathlib 4.37.0"
       note: >-
         The theorem gives the full answer no to the question as printed, and also the answer no for
         normal subgroups of infinite index, among them a free group.
 
 acknowledgements: >-
   The question and the notion of weak containment are A. S. Kechris's; the statement follows the
-  survey of P. Burton and A. S. Kechris. The special cases proved by Kechris, by extending
+  survey of P. Burton and A. S. Kechris. Co-induced actions were used before by W. Lück, D. Gaboriau,
+  A. I. Danilenko, A. H. Dooley, V. Ya. Golodets, D. J. Rudolph, S. D. Sinel'shchikov and A. Ioana, as
+  L. Bowen writes. The Rokhlin lemma for amenable groups is due to D. Ornstein and B. Weiss. The special cases proved by Kechris, by extending
   arguments of Kechris and T. Tsankov, and by L. Bowen and R. Tucker-Drob, who use a theorem of
   M. Abért and B. Weiss, are the background of this work. Step 1 uses the form of the co-induced
   action that Kechris gives. Step 3 uses the same idea as an argument of M. Burger, which Y. Shalom

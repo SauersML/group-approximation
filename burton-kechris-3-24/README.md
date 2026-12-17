@@ -1,4 +1,4 @@
-# A co-induced action need not contain the action it comes from
+# A co-induced action need not weakly contain the action it comes from
 
 Let a countable group Δ act on a probability space X, and let Γ be a subgroup. Forget all of Δ except Γ, and then build an action
 of Δ again, with one copy of X for each coset of Γ. This is the *co-induced action*, on the product space X^(Δ/Γ). Does it still know
@@ -13,8 +13,9 @@ here). The sign ≼ means *weakly contained*: finitely many measurable sets, tog
 elements, can be imitated in the other space with an arbitrarily small error.
 
 **The answer is no,** even if Γ is normal and Δ/Γ is the group of integers, and even if Γ is a free group. For Γ = 1 it is yes, by the
-Rokhlin lemma for amenable groups. A yes for all Γ would have been, in the words of L. Bowen and R. Tucker-Drob, "a relative version of
-the Rohlin lemma".
+Rokhlin lemma for amenable groups (D. Ornstein and B. Weiss, 1980). A yes for all Γ would have been, in the words of L. Bowen and
+R. Tucker-Drob, "a relative version of the Rohlin lemma". The assumption that Δ acts amenably on Δ/Γ is necessary, already for the
+trivial action (Kechris and T. Tsankov, 2008).
 
 ## The theorem
 
@@ -29,10 +30,10 @@ the Rohlin lemma".
 
 ## The proof
 
-The idea: a character with the values 1 and −1 is the same thing as a set. So an action by automorphisms on a compact group in which
-every element has order two can be tested with sets alone, and an imitation of three characters χ_u, χ_v, χ_(u+v), whose product is 1,
-has Fourier coefficients. The matrices push these coefficients onto three lines, the relation then leaves room for only one large
-coefficient, and the group ℤ has to fix its index. But an index is a function with finite support on ℤ.
+The idea: a character with the values 1 and −1 is the same thing as a set, so weak containment, which speaks of sets, can be tested on
+characters. Take three characters χ_u, χ_v, χ_(u+v), whose product is 1, and look at the Fourier coefficients of their imitations. The
+matrices push these coefficients onto three lines. The relation then leaves room for only one large coefficient, and the group ℤ has to
+fix its index. But an index is a function with finite support on ℤ, and ℤ fixes only 0.
 
 Let R = 𝔽₂[t] and A = R³, and let Δ = SL₃(R) × ℤ act on A by matrices, with ℤ acting trivially. X is the compact group of all additive
 maps x : A → ℤ/2, and χ_v(x) = (−1)^x(v).
@@ -55,6 +56,10 @@ maps x : A → ℤ/2, and χ_v(x) = (−1)^x(v).
 
 ## What this builds on
 
+Weak containment of actions was introduced by Kechris (2010). Co-induced actions are older:
+[L. Bowen](https://arxiv.org/abs/0906.4573) names W. Lück (2000), D. Gaboriau (2005), A. I. Danilenko (2006), A. H. Dooley,
+V. Ya. Golodets, D. J. Rudolph and S. D. Sinel'shchikov (2008), and A. Ioana.
+
 Kechris names the trivial action and some shifts as cases in which the answer is yes. Bowen and Tucker-Drob,
 [*On a co-induction question of Kechris*](https://arxiv.org/abs/1105.0648) (2011), proved it for all Gaussian actions (Theorem 1.3) and,
 for normal Γ of infinite index with amenable quotient, for ergodic actions that are not strongly ergodic and for actions that are
@@ -66,8 +71,9 @@ and Tucker-Drob, or their Remark 3 for finite index, gives what is needed there.
 counterexamples.
 
 Step 3 follows an idea of M. Burger (1991; not opened), which
-[Y. Shalom](https://doi.org/10.1007/BF02698832) (1999) carried over to polynomial rings. Step 4 is close to the Fourier proof of the
-linearity test by [M. Bellare, D. Coppersmith, J. Håstad, M. Kiwi and M. Sudan](https://doi.org/10.1109/18.556674) (1996). Kechris's
+[Y. Shalom](https://doi.org/10.1007/BF02698832) (1999) carried over to polynomial rings;
+[M. Kassabov](https://arxiv.org/abs/math/0502237) (2005) defines the regions by comparing degrees, as here. Step 4 is close to the
+Fourier proof of the linearity test of M. Blum, M. Luby and R. Rubinfeld (1993) by [M. Bellare, D. Coppersmith, J. Håstad, M. Kiwi and M. Sudan](https://doi.org/10.1109/18.556674) (1996). Kechris's
 article was read in the author's copy, not in the journal. We claim no approval by anybody cited here.
 
 ## What can be used elsewhere
