@@ -36,5 +36,5 @@ C. Correia and S. Petrakos ([arXiv:2609.24820](https://arxiv.org/abs/2609.24820)
 ## What is not claimed
 
 - `T` depends on `φ`.
-- The proof uses the integrability of both cocycles. Whether one of them is enough is open for us.
+- The proof uses the integrability of both cocycles. With one of them alone the statement is false for every `φ(t) = o(log t)`, see `one-way-dye-theorem`; for faster `φ` this is open for us.
 - Nothing is said about odometers of other groups. For a countable family of odometers of one residually finite amenable group the same `T` could be built; this is not written.

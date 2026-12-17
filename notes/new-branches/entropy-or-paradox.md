@@ -18,11 +18,14 @@ Two words. `s(G)` is B. Seward's supremum of the finite Rokhlin entropies of fre
 | Over sofic groups `s(G)` is infinite, so information is respected | known: Bowen, Seward | |
 | A ghost makes `s(G)` finite, with an explicit bound. So groups with `s(G)` infinite have no ghosts | proved here, most of it Seward's argument | `ghosts-bound-the-rokhlin-supremum` |
 | `s(G)` is finite exactly if a pigeonhole principle fails: over the space of proper colourings of `G` a full shift embeds, by one local rule and without any error, in a full shift with fewer letters | proved here | `rokhlin-maximality-is-an-exact-pigeonhole-principle` |
+| Shannon's theorem on noisy channels holds over `G` exactly if `s(G)` is infinite. If `s(G)` is finite, every channel with a capacity above `s(G)` carries every independent source | proved here, on Seward's theory | `noisy-channels-over-groups-follow-rokhlin-entropy` |
 | If `ST = 1` and `TS != 1` for matrices over `F[G]`, `F` a finite field, there is a paradox; over `G x (C_2 wr Z)` all nontrivial shifts are isomorphic. Such `G` can be torsion-free and hyperbolic | proved here; the groups are due to OpenAI and to Mghirbi and Douglas | `stable-finiteness-failure-gives-bernoulli-paradox` |
 | The same for every ghost with finite memory, linear or not | proved here | `finite-memory-ghosts-give-bernoulli-paradox` |
 | A group with two generators and finitely many relations has `s = 0`: every free ergodic action can be described at no cost | proved here | `tester-host-has-zero-rokhlin-entropy` |
 | For every prime `p` there is a torsion-free hyperbolic group over which even the full shift with `p` letters splits into two parts | proved here | `full-p-shift-over-hyperbolic-group-not-direct-prime` |
 | Over a free group it does not: a direct factor of a full shift has as many periodic points as a full shift | proved here | `direct-factors-of-full-shifts-over-free-groups` |
+| Over free groups, surface groups, right-angled Artin groups and all other RFRS groups the full shift with `n` letters splits into two parts only if `n` is composite | proved here; for `Z^d` known: Meyerovitch | `full-p-shift-over-rfrs-groups-is-direct-prime` |
+| Whether there is a paradox can be seen from the orbits of cheap coins alone; the group law is not needed | proved here | `bernoulli-paradox-is-seen-by-coin-orbit-relations` |
 | `s(G)` infinite passes to subgroups, to groups of finite index above, and to limits of groups | proof here, not yet read by a second reader | `bernoulli-rokhlin-maximality-passes-to-subgroups`, `rokhlin-maximality-closed-under-local-embeddings` |
 | If a subgroup with `s` finite commutes with finite subgroups of unbounded order, then `s = 0` | known for direct products: Seward; in this form a proof here, not yet read by a second reader | `rokhlin-supremum-dichotomy-with-centralized-self-copies` |
 
@@ -40,5 +43,20 @@ and `s(G)` infinite also implies that `G` is surjunctive: a cellular automaton o
 2. If there are no ghosts, is `s(G)` infinite? Does a pigeonhole failure give a ghost?
 3. Are the 2-shift and the 3-shift isomorphic over a torsion-free hyperbolic group with `ST = 1 != TS`?
 4. Is there a group with `s(G)` infinite that is not sofic? A candidate: `kun-thom-wreath-bernoulli-rokhlin-maximal`.
+
+## Roads that failed
+
+*Failed* means: the idea does not do what was hoped, and we say why. *Known before* means: others had it, or it follows from what they proved. *Open* means: nobody here knows. *Stopped unfinished* means: the work ended before there was an answer, so nothing follows from it in either direction. None of these entries is a partial result.
+
+| road | what became of it |
+|---|---|
+| Make an approximate isomorphism of two shifts exact, as Ornstein does over the integers | **Failed.** Above `s(G)` all shifts approximate each other (`rokhlin-entropy-is-the-bernoulli-approximation-threshold`), but over a group that is not amenable a spectral gap keeps the exact ones at a distance (`spectral-gap-refutes-exactification-on-nonamenable-groups`). To live, it would need a repair that does not move the partition a little everywhere |
+| Use only the rules for products of actions | **Failed.** There is a commutative monoid that obeys all rules in use and in which the paradox begins at height 1 (`a-ghost-makes-all-bernoulli-shifts-isomorphic`). A proof has to use the dynamics |
+| Reach small heights with tiles in place of finite subgroups | **Failed.** The tiling is not mixing, so it cannot be absorbed afterwards. A relative statement is left (`bernoulli-entropy-or-paradox`, item 5) |
+| Reach small heights by rescaling orbits | **Open, a sketch.** It needs small copies inside the orbit relation, and for many groups theorems of Gaboriau and Popa exclude them (`a-ghost-makes-all-bernoulli-shifts-isomorphic`) |
+| Compress on finite patches and send the boundary uncoded | **Failed.** Shannon's theorem for finite sets makes the boundary as expensive as the gain. By hand, not read by a second reader |
+| For groups without finite models: replace the number of colourings of a finite model by the entropy of a random colouring of the group | **Failed.** That entropy can be 0 (`tester-host-has-zero-rokhlin-entropy`), and over some groups the random colouring does not even remember the number of colours (`burton-group-has-all-bernoulli-shifts-isomorphic`). To live, a count would have to use more than the action up to isomorphism |
+| From "no ghosts" to "`s(G)` infinite" | **Stopped unfinished.** Nothing follows in either direction |
+| Is `s(G)` always 0 or infinity? | **Stopped unfinished** on 16 December; open since Seward asked it |
 
 This page is changed when something new is proved.

@@ -66,4 +66,4 @@ Correlation of large tiles is thus what `φ`-integrable orbit equivalence sees h
 - `T` depends on `φ` and on `S`. For a fixed pair there is always some `φ`.
 - This page is about `Z` only. For all infinite finitely generated amenable groups, and for every second action instead of an odometer, see `no-quantitative-ornstein-weiss-theorem`.
 - Nothing is said about functions `φ` that are unbounded but do not tend to infinity.
-- If only one of the two cocycles has to be `φ`-integrable, the proof says nothing.
+- If only one of the two cocycles has to be `φ`-integrable, the proof says nothing. For this case see `one-way-dye-theorem`.

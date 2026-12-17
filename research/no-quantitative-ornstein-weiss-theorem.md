@@ -10,9 +10,9 @@ distinct_from:
 
 **Status, 2026-12-16.** Proved in `no-quantitative-ornstein-weiss-theorem-proof`. Statement and proof were written by an AI agent and read by two others, independently of each other. No human expert has checked them. The search for earlier work is not finished.
 
-**In one sentence.** By the theorem of Ornstein and Weiss any two free ergodic actions of an infinite amenable group have the same orbits after an isomorphism of the spaces; but there is no bound, however weak, on how far points must be moved along the orbits that holds for all pairs, for no such group and for no fixed first action.
+**In one sentence.** By the theorem of Ornstein and Weiss any two free ergodic actions of an infinite amenable group have the same orbits after an isomorphism of the spaces; but there is no bound, however weak, on how far points must be moved along the orbits that holds for all pairs. This is so for every such group, and also if one of the two actions is given.
 
-**Whose question this is.** T. Delabie, J. Koivisto, F. Le Maître and R. Tessera, *Quantitative measure equivalence between amenable groups*, Ann. H. Lebesgue 5 (2022), [arXiv:2002.00719](https://arxiv.org/abs/2002.00719), Question 1.5 of the arXiv text: *"Let Γ be an amenable finitely generated group. Does there exist a single unbounded increasing function φ such that any two free measure-preserving ergodic actions of Γ are φ orbit equivalent?"* We read this as a condition on both cocycles, as in Section 4.6 of the same paper, "Can there be a quantitative version of the Ornstein-Weiss theorem?". For `Γ = Z` it is also Question 40 in the thesis of C. Correia (Université Paris Cité, 2025). The pattern of the blocks in the construction is due to J. Feldman (1976); see `no-quantitative-dye-theorem`.
+**Whose question this is.** T. Delabie, J. Koivisto, F. Le Maître and R. Tessera, *Quantitative measure equivalence between amenable groups*, Ann. H. Lebesgue 5 (2022), [arXiv:2002.00719](https://arxiv.org/abs/2002.00719), Question 1.5 of the arXiv text, Question 1.12 in the journal: *"Let Γ be an amenable finitely generated group. Does there exist a single unbounded increasing function φ such that any two free measure-preserving ergodic actions of Γ are φ orbit equivalent?"* We read this as a condition on both cocycles, as in Section 4.6 of the same paper, "Can there be a quantitative version of the Ornstein-Weiss theorem?". An unbounded increasing `φ` tends to infinity, so Theorem A answers this question in full. For `Γ = Z` it is also Question 40 in the thesis of C. Correia (Université Paris Cité, 2025); there `φ` is only asked to be unbounded, and we prove it for `φ(t) -> ∞`. The pattern of the blocks in the construction is due to J. Feldman (1976); see `no-quantitative-dye-theorem`.
 
 ## Statement
 
@@ -49,15 +49,16 @@ in which the rates are the same for all `T`. By the loss lemma one rate would se
 
 - D. Ornstein and B. Weiss (1980), with A. Connes, J. Feldman and B. Weiss (1981), after H. Dye (1959) for `Z`: any two free ergodic actions of infinite amenable groups are orbit equivalent. For each single pair there is some unbounded `φ` that works (Proposition 4.24 in 2002.00719).
 - Corollary 5 in 2002.00719 is about pairs of *groups*: for every amenable `Λ` and every increasing unbounded `φ` there is an amenable group without a `φ`-integrable measure equivalence coupling to `Λ`. There the groups change; here the group is fixed.
-- Proposition 2.26 in 2002.00719 is a composition rule for couplings of groups, with `φ∘ψ` for concave functions. There the two spaces are independent of each other; in the loss lemma both cocycles live on one space.
+- *The loss lemma* is close to Proposition 2.26 in 2002.00719, a composition rule for couplings of groups, with `φ∘ψ` for concave functions. There the two spaces are independent of each other; in the loss lemma both cocycles live on one space. The plan, to compose with one fixed coupling and to contradict a theorem about `Z`, is also that of their Corollary 5.
+- *The lifting lemma* for `Z` is in C. Correia and S. Petrakos, [arXiv:2609.24820](https://arxiv.org/abs/2609.24820), proof of Theorem B in Section 4.
 - For `Z` and `φ(t) >= c log(1+t)` a `φ`-integrable orbit equivalence preserves the entropy (D. Kerr and H. Li, [arXiv:2202.10795](https://arxiv.org/abs/2202.10795); see A. Carderi, M. Joseph, F. Le Maître and R. Tessera, [arXiv:2201.06662](https://arxiv.org/abs/2201.06662)). So the content is in slower functions, and in entropy 0.
 - In the other direction, for every sublinear `φ` any two transformations of rank one are `φ`-integrably orbit equivalent (C. Correia and S. Petrakos, [arXiv:2609.24820](https://arxiv.org/abs/2609.24820); for odometers P. Naryshkin and S. Petrakos, [arXiv:2510.16749](https://arxiv.org/abs/2510.16749)).
 - D. Rudolph and B. Weiss ([arXiv:math/0005304](https://arxiv.org/abs/math/0005304)) lift an action in the same way in their Section 2, for direct products.
 
-**What was searched so far.** For the case of `Z` and for the question itself: ten web searches and the DataCite records, on 16 December 2026. We found no earlier answer. MathSciNet and zbMATH were not searched.
+**What was searched so far.** The web, DataCite's records of arXiv papers, and zbMATH Open, on 16 December 2026. We found no earlier answer. MathSciNet and arXiv's own listing were not searched.
 
 ## What is not claimed
 
 - Nothing is said about functions that are unbounded but do not tend to infinity, or about groups that are not finitely generated.
-- If only one of the two cocycles has to be `φ`-integrable, the proof says nothing.
+- If only one of the two cocycles has to be `φ`-integrable, the proof says nothing. For `Z` a rate exists in this case, exactly below the logarithm: `one-way-dye-theorem`.
 - For one fixed pair of actions there is always some `φ`.
