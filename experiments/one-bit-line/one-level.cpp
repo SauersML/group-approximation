@@ -48,10 +48,11 @@ struct Par {
     int s, S2, D, R, Q, E, tau, N, th, cp = 20;  // E = Q/8, tau stands for 5000, N for 100, th for 75
     i64 P, U, G0;
     static const int L = 2;  // letters of one copy
+    int birthD = 0;  // distance to the permanent cells that a newborn cell shows; the law says R, 0 is a known mistake
     int shortP = 0;  // 0: every inequality holds. Otherwise P = shortP * Q, only for runs WITHOUT islands or for comparing two programs
     explicit Par(int s_ = 3, int N_ = 24, int sp = 0) : s(s_), N(N_), shortP(sp) {
         S2 = s + 4; D = 2 * S2; R = 3 * S2 + 3; E = 2 * R + S2 + L + 1; Q = 8 * E;
-        tau = 8 * 3 * S2; th = 3 * N / 4;
+        tau = 8 * 3 * S2; th = 3 * N / 4; birthD = R;
         P = sp ? (i64)sp * Q : 6LL * Q * Q; while (P % 20) P += 4LL * Q;
         U = 59LL * N * P; G0 = 12LL * N * P;
     }
@@ -118,7 +119,7 @@ struct MSig {  // the head or signal of the present pass
 struct GSig { i64 t = -1; uint8_t seen[7]; bool order = false; };  // a growing sweep
 struct Cell {
     bool alive = false; int addr = 0; i64 start = 0; int beta = 0, kind = PERM;
-    int cL = 0, cR = 0, dL = 1, dR = 1; i64 low = -1, lastSw = 0; int noOrd = 0;
+    int cL = 0, cR = 0, d = 0; i64 low = -1, lastSw = 0; int noOrd = 0;
     i64 num = -1; bool broken = false, gOk = false, pG = false, pL = false; int tG = 0, tL = 0;
     Let lt[NL]; Let pr[NL]; Tally ty[NL]; MSig m; GSig g[2];
 };
@@ -366,7 +367,7 @@ struct World {
         if (k.low >= 0) best = min(best, k.low + 3 * A.D);
         if (isExt(a)) best = min(best, k.lastSw + (i64)A.tau * A.Q);
         if (isBlk(a) && k.cL + k.cR + (k.kind == PERM) >= A.D) {
-            i64 from = max(t1, hold[x]); int di = k.kind == PERM ? 0 : min(k.dL, k.dR);
+            i64 from = max(t1, hold[x]); int di = k.kind == PERM ? 0 : k.d;
             if (di + 1 <= A.R) {
                 if (a < A.Q - 1 && !rd2(x, 1)) best = min(best, from + md(0 - (from - k.start), 20));
                 if (a > 0 && !rd2(x, -1)) best = min(best, from + md(10 - (from - k.start), 20));
@@ -383,11 +384,11 @@ struct World {
         if (!(blk || ext) || (blk && o.kind == EXT) || (ext && o.kind != EXT) || age < 0 || age >= A.U) return false;
         const Cell *l = rd(x, -1), *r = rd(x, 1); bool sl = l && l->addr == a - 1, sr = r && r->addr == a + 1;
         auto cnt = [&](const Cell* p, bool same, bool left) { if (!same || (blk && !isBlk(p->addr))) return 0; return min(A.D, (left ? p->cL : p->cR) + (p->kind != PROV)); };
-        auto dis = [&](const Cell* p, bool same, bool left) { if (!same || !isBlk(p->addr)) return A.R + 1; return p->kind == PERM ? 1 : min(A.R + 1, (left ? p->dL : p->dR) + 1); };
-        n.cL = cnt(l, sl, true); n.cR = cnt(r, sr, false); n.dL = dis(l, sl, true); n.dR = dis(r, sr, false);
+        auto dis = [&](const Cell* p, bool same) { return !same || !isBlk(p->addr) ? A.R + 1 : min(A.R + 1, (p->kind == PERM ? 0 : p->d) + 1); };
+        n.cL = cnt(l, sl, true); n.cR = cnt(r, sr, false); n.d = o.kind == PROV ? min(dis(l, sl), dis(r, sr)) : 0;
         // (D)
         if (n.cL + n.cR + (o.kind != PROV) < A.D) { if (n.low < 0) n.low = T; if (T - n.low >= 3 * A.D) return false; } else n.low = -1;
-        if (o.kind == PROV && min(n.dL, n.dR) > A.R) return false;
+        if (o.kind == PROV && n.d > A.R) return false;
         // (L) and the change of period
         if (age == A.U - 1) {
             if (o.tL < A.th) return false;
@@ -456,7 +457,7 @@ struct World {
         if (ext && (n.noOrd >= 10 || T + 1 - n.lastSw > (i64)A.tau * Q)) return false;
         // (F)
         if (blk && n.cL + n.cR + (n.kind == PERM) >= A.D && T >= hold[x]) {
-            int di = n.kind == PERM ? 0 : min(n.dL, n.dR);
+            int di = n.kind == PERM ? 0 : n.d;
             if (di + 1 <= A.R) { if (a < Q - 1 && !r && age % 20 == 0) order(x, o, a + 1, PROV, true); if (a > 0 && !l && age % 20 == 10) order(x, o, a - 1, PROV, true); }
         }
         return true;
@@ -464,7 +465,7 @@ struct World {
     vector<int> wake2;
     void order(int x, const Cell& o, int a, int kind, bool f) {
         Ord q; q.x = x; q.y = x + 2 * (a - o.addr); if (!in(q.y)) return; q.f = f; q.key = key(o, x);
-        Cell& n = q.n; n.alive = true; n.addr = a; n.start = o.start; n.beta = o.beta; n.kind = kind; n.lastSw = T + 1; ords.push_back(q);
+        Cell& n = q.n; n.alive = true; n.addr = a; n.start = o.start; n.beta = o.beta; n.kind = kind; n.d = kind == PROV ? A.birthD : 0; n.lastSw = T + 1; ords.push_back(q);
     }
 
     // ------------------------------------------------------------ one step of the world
@@ -506,7 +507,7 @@ struct World {
             steps += bx.size();
             for (size_t i = 0; i < bx.size(); i++) {
                 int x = bx[i]; if (!bd[i]) { unset(x, T + 1); continue; }
-                Cell &o = c[x], &n = buf[i]; bool ch = o.cL != n.cL || o.cR != n.cR || o.dL != n.dL || o.dR != n.dR || o.kind != n.kind || o.start != n.start;
+                Cell &o = c[x], &n = buf[i]; bool ch = o.cL != n.cL || o.cR != n.cR || o.d != n.d || o.kind != n.kind || o.start != n.start;
                 o = n; if (ch) { wake(x - 2, T + 1); wake(x + 2, T + 1); wake(x, T + 1); }
             }
             for (auto& q : ords) {
@@ -516,7 +517,7 @@ struct World {
                 if (!birth && q.f && foe) { back[q.x] = min(back[q.x] * 2, 1 << 14); i64 h = 20 * (1 + rng.below(back[q.x])); hold[q.x] = T + h; until = T + h; }
                 stamp(y, q.key, until);
                 if (foe) for (int d = -1; d <= 1; d++) if (c[y + d].alive) trouble(y + d, T + 1, until + A.cp);
-                if (birth) { if (foe) back[q.x] = 1; put(y, q.n, T + 1); meet(y, T + 1); }
+                if (birth) { if (foe) back[q.x] = 1; put(y, q.n, T + 1); if (q.f) measure(y); meet(y, T + 1); }
             }
             for (int x : wake2) wake(x, T + 1);
             for (int x : bx) if (c[x].alive) resched(x);
@@ -524,6 +525,11 @@ struct World {
         }
     }
     i64 done = -1;
+    int longest = 0;
+    void measure(int y) {
+        int best = 1 << 20; for (int e : {-1, 1}) { int x = y, a = c[y].addr; for (int q = 1; q < A.Q; q++) { const Cell &k = c[x], &m = c[x + 2 * e]; if (!m.alive || m.start != k.start || m.beta != k.beta || m.addr != a + e || !isBlk(m.addr)) break; x += 2 * e; a += e; if (m.kind == PERM) { best = min(best, q); break; } } }
+        if (best < 1 << 20) longest = max(longest, best);
+    }
 };
 
 // ---------------------------------------------------------------- what an island writes
@@ -550,7 +556,7 @@ void World::write(int x, const Isl& i, Rng& r) {
         case 3: if (k.alive) {
             if (k.m.t == T) { MSig& m = k.m; m.ok = r.p(0.8); m.pg = r.p(0.7); m.pl = r.p(0.7); for (int y = 0; y < NL; y++) { Word f = falseWord(q, y, k.beta); m.x = f; m.mj[y] = f; m.have[y] = r.p(0.8); for (int e = 0; e < 7; e++) { m.w[y][e][0] = f[0]; m.w[y][e][1] = f[1]; m.seen[y][e] = A.L; } } }
             for (int d = 0; d < 2; d++) if (k.g[d].t == T) { k.g[d].order = !k.g[d].order; for (int e = 0; e < 7; e++) k.g[d].seen[e] = k.g[d].order ? A.L : 0; } } break;
-        case 4: if (k.alive) { k.low = T - r.below(3 * A.D); k.noOrd = 9; k.lastSw = T - (i64)A.tau * A.Q + 1 + r.below(A.Q); k.broken = r.p(0.5); if (isBlk(k.addr)) k.kind = r.p(0.5) ? PERM : PROV; k.cL = (int)r.below(A.D + 1); k.cR = (int)r.below(A.D + 1); k.dL = (int)r.below(A.R + 2); k.dR = (int)r.below(A.R + 2); } break;
+        case 4: if (k.alive) { k.low = T - r.below(3 * A.D); k.noOrd = 9; k.lastSw = T - (i64)A.tau * A.Q + 1 + r.below(A.Q); k.broken = r.p(0.5); if (isBlk(k.addr)) k.kind = r.p(0.5) ? PERM : PROV; k.cL = (int)r.below(A.D + 1); k.cR = (int)r.below(A.D + 1); k.d = (int)r.below(A.R + 2); } break;
         case 5: fresh(lat - 2 * A.Q, st0, 0); break;
         case 6: fresh(lat + 2 * A.Q, st0, 0); break;
         case 7: fresh(lat, st0, 0); break;
@@ -560,7 +566,7 @@ void World::write(int x, const Isl& i, Rng& r) {
 }
 
 // ---------------------------------------------------------------- A0-A3 for the big cells
-struct Report { int judged = 0, births = 0, deaths = 0, disp = 0, bad = 0, minLeft = 1 << 20, living = 0; vector<string> text; u64 digest = 0; };
+struct Report { int longest = 0, judged = 0, births = 0, deaths = 0, disp = 0, bad = 0, minLeft = 1 << 20, living = 0; vector<string> text; u64 digest = 0; };
 static Report judge(const World& w, i64 warm) {
     Report R; vector<const Rec*> L; map<RK, const Rec*> M;
     for (auto& p : w.recs) { const Rec& r = p.second; if (r.v4 && r.fin > 0) { L.push_back(&r); M[p.first] = &r; } R.digest = mix(R.digest ^ (u64)r.org * 31 ^ (u64)r.start ^ (u64)r.fin * 1009 ^ (r.v4 ? r.v[1] : 7) ^ (r.o4 ? r.o[1] + r.o[0] : 9)); }
@@ -635,16 +641,39 @@ static Report play(const Config& cf, int blocks, bool skip, u64* steps = nullptr
     for (int b = 0; b < blocks; b++) { if (cf.scen == 1 && b > 0 && r.p(0.35)) continue; w.block(w.W0 + 2LL * A.Q * b, 0, 0, pack(T_WORD, 0, 100 + b, 10, mix(cf.seed * 100 + b)), 0); }
     if (cf.scen == 3) { i64 org = w.W0 + A.Q + r.below(2LL * A.Q * (blocks - 2)); i64 t = A.U + r.below(A.U); int be = r.p(0.3); w.inserts.push_back(make_tuple(org, t, be, pack(T_WORD, be, 500, 20 + r.below(2), r.next()))); w.ev.push({t, 3, 0, 0}); }
     if (cf.scen == 4) { warm = 3 * A.U; int n = 30 + (int)r.below(200); for (int q = 0; q < n; q++) { int x = w.W0 + (int)r.below(2LL * A.Q * blocks), len = (int)r.below(3 * A.D); Isl i{0, x, 1, r.next()}; w.T = 0; Rng z(i.seed); for (int e = 0; e < len; e++) w.write(x + 2 * e, i, z); } for (int x = 2; x < w.X - 2; x++) if (w.c[x].alive && w.c[x + 1].alive) w.unset(x + 1, 0); }
-    w.run(); if (steps) *steps = w.steps; return judge(w, warm);
+    w.run(); if (steps) *steps = w.steps; Report R = judge(w, warm); R.longest = w.longest; return R;
+}
+// A single block with one hole of g cells, no island. By the law the hole closes exactly if g <= 2R, and no provisional
+// cell is farther than R from the permanent ones. With the starting value 0 this must fail, or the test is blind.
+static int gapTest(u64 seed, double secs) {
+    auto t0 = chrono::steady_clock::now(); int wrong[2] = {0, 0}, far[2] = {0, 0}, widest[2] = {0, 0}, runs = 0; Rng r(seed);
+    printf("FORECAST: starting value R: hole of g cells closes exactly if g <= 2R = %d, longest run R = %d. Starting value 0: holes wider than 2R close, runs of about 2R\n", 2 * A.R, A.R);
+    for (int g = 1; g <= 6 * A.R && chrono::duration<double>(chrono::steady_clock::now() - t0).count() < secs; g++) for (int rep = 0; rep < 3; rep++) {
+        int a = 2 * A.D + (int)r.below(A.Q - g - 4 * A.D); runs++;
+        for (int z = 0; z < 2; z++) {
+            A.birthD = z ? 0 : A.R; World w(1, 1, seed + g, true); w.Tend = 60LL * A.Q; w.block(w.W0, 0, 0, pack(T_WORD, 0, 100, 10, 1), 0);
+            for (int e = a; e < a + g; e++) w.unset(w.W0 + 2 * e, 0);
+            for (auto& q : w.st) q = World::St{{-INF, -INF}, {0, 0}};
+            w.lastDisp = -INF; w.run(); int n = 0; for (int e = 0; e < A.Q; e++) n += w.c[w.W0 + 2 * e].alive; bool closed = n == A.Q;
+            wrong[z] += closed != (g <= 2 * A.R); far[z] = max(far[z], w.longest); if (closed) widest[z] = max(widest[z], g);
+        }
+    }
+    A.birthD = A.R;
+    for (int z = 0; z < 2; z++) printf("starting value %s: %d holes, wrong outcomes %d, longest run %d, widest closed hole %d\n", z ? "0" : "R", runs, wrong[z], far[z], widest[z]);
+    bool good = wrong[0] == 0 && far[0] == A.R, sees = wrong[1] > 0 && far[1] > A.R;
+    printf("SUMMARY gap: the law with R %s; the mistake 0 %s, violations %d\n", good ? "behaves as forecast" : "DOES NOT behave as forecast", sees ? "is seen" : "IS NOT SEEN: the test is blind", (good ? 0 : 1) + (sees ? 0 : 1));
+    return good && sees ? 0 : 1;
 }
 
 int main(int argc, char** argv) {
     string mode = argc > 1 ? argv[1] : "random"; u64 seed = argc > 2 ? strtoull(argv[2], 0, 10) : 1; double secs = argc > 3 ? atof(argv[3]) : 60; int s = argc > 4 ? atoi(argv[4]) : 3; int blocks = argc > 5 ? atoi(argv[5]) : 7;
     A = mode == "validate" ? Par(s, 8, 80) : mode == "foreign" ? Par(s, 24, 100) : Par(s, 24); A.check(); auto t0 = chrono::steady_clock::now(); auto el = [&] { return chrono::duration<double>(chrono::steady_clock::now() - t0).count(); };
     printf("mode %s seed %llu blocks %d\nFORECAST (written before the first run): no violation of A0-A3 and at most 3 lost passes per stage\n", mode.c_str(), (unsigned long long)seed, blocks); fflush(stdout);
-    i64 runs = 0, judged = 0, births = 0, deaths = 0, disp = 0, bad = 0, shown = 0, isl = 0; int minLeft = 1 << 20; u64 total = 0; i64 per[5] = {0}, badper[5] = {0};
+    if (argc > 6 && string(argv[6]) == "0") { A.birthD = 0; printf("STARTING VALUE 0 ON PURPOSE\n"); }
+    if (mode == "gap") return gapTest(seed, secs);
+    int longest = 0; i64 runs = 0, judged = 0, births = 0, deaths = 0, disp = 0, bad = 0, shown = 0, isl = 0; int minLeft = 1 << 20; u64 total = 0; i64 per[5] = {0}, badper[5] = {0};
     auto count = [&](const Config& c, const Report& r) {
-        runs++; per[c.scen]++; judged += r.judged; births += r.births; deaths += r.deaths; disp += r.disp; bad += r.bad; badper[c.scen] += r.bad > 0; isl += (i64)c.isl.size(); minLeft = min(minLeft, r.minLeft);
+        runs++; per[c.scen]++; judged += r.judged; births += r.births; deaths += r.deaths; disp += r.disp; bad += r.bad; badper[c.scen] += r.bad > 0; isl += (i64)c.isl.size(); minLeft = min(minLeft, r.minLeft); longest = max(longest, r.longest);
         if (r.bad && shown < 30) { shown++; printf("VIOLATION seed %llu scenario \"%s\" islands %zu\n", (unsigned long long)c.seed, SC[c.scen], c.isl.size()); for (size_t i = 0; i < r.text.size() && i < 6; i++) printf("   %s\n", r.text[i].c_str()); for (auto& i : c.isl) printf("   island pattern %d at period %.6f place %.4f blocks, seed %llu\n", i.pat, (double)i.t0 / (double)A.U, (double)(i.x0 - A.W0()) / (2.0 * A.Q), (unsigned long long)i.seed); fflush(stdout); }
     };
     if (mode == "validate") {  // the fast way and the slow way must give the same history
@@ -658,6 +687,7 @@ int main(int argc, char** argv) {
                 Report x = play(c, blocks, true); count(c, x); if (x.bad || x.minLeft <= b.minLeft) { if (x.minLeft < b.minLeft) stale = 0; else stale++; best = c; b = x; } else stale++; } }
     } else while (el() < secs) { Config c = randomConfig(seed++, blocks, mode == "foreign"); u64 st; Report r = play(c, blocks, true, &st); total += st; count(c, r); if (runs <= 3) { printf("run %lld: scenario %d, %llu cell steps, %d living big cells, %.1f s\n", (long long)runs, c.scen, (unsigned long long)st, r.living, el()); fflush(stdout); } }
     printf("SUMMARY %s: runs %lld, islands %lld, big steps judged %lld (disputed %lld), births %lld, lawful deaths %lld, fewest finished passes of %d in an undisputed big cell: %d, violations %lld\n", mode.c_str(), (long long)runs, (long long)isl, (long long)judged, (long long)disp, (long long)births, (long long)deaths, A.N, minLeft == 1 << 20 ? -1 : minLeft, (long long)bad);
+    printf("  longest run of provisional cells: %d (R = %d, with an island at most about 2R + S2 = %d)\n", longest, A.R, 2 * A.R + A.S2);
     for (int i = 0; i < 5; i++) printf("  %-20s runs %lld, with violations %lld\n", SC[i], (long long)per[i], (long long)badper[i]);
     return bad ? 1 : 0;
 }
