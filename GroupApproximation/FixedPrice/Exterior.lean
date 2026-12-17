@@ -11,9 +11,10 @@ starts at `g`.  `Lam x S g w` lists the edges of this path whose letter is not i
 
 For the group `RowGroup c` of a row system, the list `Lam` of a word depends, modulo the lists of the rows, only
 on the value of the word (`transfer`).  Together with the Greendlinger lemma this gives `exists_shortcut`:
-if the rows outside `S` are good and have at least 91 columns outside `S`, then a word for a generator `j ∉ S`
-is either trivial outside `S`, or it has a long part, with at least 88 letters outside `S`, whose value is
-also the value of a word with at most 12 letters.
+if the rows outside `S` are good and have at least 91 columns outside `S`, then for a word for a generator
+`j ∉ S` whose list `Lam` is reduced, either its only edge outside `S` is the edge from `1` with the letter `j`,
+or it has a part with at least 88 letters, the first and the last of them outside `S`, whose value is also the
+value of a word with at most 12 letters.
 -/
 
 set_option autoImplicit false

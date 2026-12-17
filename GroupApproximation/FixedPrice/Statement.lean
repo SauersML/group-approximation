@@ -98,9 +98,9 @@ def RankBound : Prop :=
     ∀ S : Finset (RowGroup c), Subgroup.closure (S : Set (RowGroup c)) = ⊤ →
       α * Nat.card V / 100 < S.card
 
-/-- What the page on treeable groups needs from the two results, before Grushko's theorem: a bound for each
-family by itself.  The page then adds up the ranks of a free product, and that is Grushko's theorem.  The
-number `η` comes first, and does not depend on the basis or on the number of families. -/
+/-- A bound for each family by itself.  The number `η` comes first, and does not depend on the basis or on the
+number of families.  The theorem on treeable groups needs the bound for all families together; this is
+`models_union_rank` in `RandomModels.lean`, and it is proved without Grushko's theorem. -/
 def ModelsOfLargeRank : Prop :=
   ∃ η : ℝ, 0 < η ∧ ∀ (β κ : Type) [Finite β] [Finite κ] (u : κ → Fin 99 ↪ β),
     ∃ (n : ℕ → ℕ) (σ : ∀ j, β → Equiv.Perm (Fin (n j))),
