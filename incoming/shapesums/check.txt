@@ -1,4 +1,4 @@
-# shapesums, 2026-12-17 12:59: Sums over cladograms as sums over plane trees, for functions of the unordered tree
+# shapesums, 2026-12-17 13:25: Sums over cladograms as sums over plane trees, for functions of the unordered tree
 GroupApproximation.FlipWalk.ShapeBasic GroupApproximation.FlipWalk.shape_low GroupApproximation.FlipWalk.psi_shape_join GroupApproximation.FlipWalk.shape_mem_trees
 GroupApproximation.FlipWalk.ShapeExchange GroupApproximation.FlipWalk.sum_exchanges_split GroupApproximation.FlipWalk.TwoSplits.sum_gone
 GroupApproximation.FlipWalk.ShapeSums GroupApproximation.FlipWalk.sum_shape GroupApproximation.FlipWalk.sum_exchange_shape

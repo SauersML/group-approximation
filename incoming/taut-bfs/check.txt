@@ -1,0 +1,2 @@
+# taut-bfs, 2026-12-17 13:25: Couplings of lattices: uniqueness, composition and the homomorphism of a measure equivalent group
+GroupApproximation.Taut.Couplings.Split GroupApproximation.Taut.Couplings.uniquenessStatement GroupApproximation.Taut.Couplings.exists_hom

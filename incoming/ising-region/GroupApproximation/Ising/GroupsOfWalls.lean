@@ -403,13 +403,13 @@ theorem exists_floor (hk : 2 ≤ k) (hF : Separate F) (hG : IsGroup plaqs (root 
     have hvx : v ∈ (Piece.cell x).verts := fun j ↦ by
       have h₇ := hg j
       have h₈ := hv j
-      change x j ≤ v j ∧ v j ≤ x j + 1
-      omega
+      have h₉ : x j ≤ v j ∧ v j ≤ x j + 1 := by omega
+      exact h₉
     have hvy : v ∈ (Piece.cell y).verts := fun j ↦ by
       have h₇ := hg j
       have h₈ := hv j
-      change y j ≤ v j ∧ v j ≤ y j + 1
-      omega
+      have h₉ : y j ≤ v j ∧ v j ≤ y j + 1 := by omega
+      exact h₉
     have hvv : v ∈ (Piece.cell v).verts := fun j ↦ ⟨le_rfl, by omega⟩
     have hd : dist v y ≤ 1 := by
       have h : gap v y ≤ 1 := gap_le_iff.2 fun j ↦ by

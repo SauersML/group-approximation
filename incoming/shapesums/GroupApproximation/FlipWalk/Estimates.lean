@@ -30,10 +30,13 @@ theorem catalan_pos (M : ℕ) : (0 : ℝ) < catalan M := by
   rw [← h1] at h2
   exact pos_of_mul_pos_right h2 (by positivity)
 
+theorem mul_div_same_eq {b : ℝ} (a : ℝ) (h : b ≠ 0) : b * (a / b) = a :=
+  mul_div_cancel₀ a h
+
 theorem sum_sub_treeMean (Φ : BinaryTree Unit → ℕ → ℝ) (M h : ℕ) :
     ∑ t ∈ trees M, (Φ t h - treeMean Φ M h) = 0 := by
   rw [sum_sub_distrib, sum_const, BinaryTree.treesOfNumNodesEq_card_eq_catalan, nsmul_eq_mul,
-    treeMean, mul_div_cancel₀ _ (catalan_pos M).ne', sub_self]
+    treeMean, mul_div_same_eq _ (catalan_pos M).ne', sub_self]
 
 theorem catalan_succ_le (n : ℕ) : (catalan (n + 1) : ℝ) ≤ 4 * catalan n := by
   have h1 := catalan_rec n
@@ -49,9 +52,9 @@ theorem covariance_ge (ψ : BinaryTree Unit → ℝ) (hψ : ∀ t, 0 ≤ ψ t) (
     ∑ ij ∈ antidiagonal m, (∑ t ∈ trees ij.1, ψ t) * 4 ^ ij.2 * ((m : ℝ) - 13 * ij.1 - 38) ≤
       ∑ t ∈ trees (m + 1), ∑ h ∈ range (m + 1 + 1),
         path ψ t h * (bin 2 t h - treeMean (bin 2) (m + 1) h) := by
-  set c₀ : ℝ := catalan (m + 1) with hc₀
-  set c₁ : ℝ := catalan (m + 1 + 1) with hc₁
-  set c₂ : ℝ := catalan (m + 1 + 2) with hc₂
+  set c₀ : ℝ := (catalan (m + 1) : ℝ) with hc₀
+  set c₁ : ℝ := (catalan (m + 1 + 1) : ℝ) with hc₁
+  set c₂ : ℝ := (catalan (m + 1 + 2) : ℝ) with hc₂
   have p0 : 0 < c₀ := catalan_pos _
   have p1 : 0 < c₁ := catalan_pos _
   have b1 : c₁ ≤ 4 * c₀ := catalan_succ_le _

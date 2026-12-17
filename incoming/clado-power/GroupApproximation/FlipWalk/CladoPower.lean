@@ -421,7 +421,7 @@ theorem rotation_gap_mul_le_path (hψ : SwapInvariant ψ) {m : ℕ} (hm : 1 ≤ 
       exact_mod_cast card_pos.2 (clads_nonempty ⟨0, hx⟩)
     refine ⟨(∑ T ∈ clads (univ : Finset (Fin (m + 2))), lenOf ψ (0 : Fin (m + 2)) T) /
       ((clads (univ : Finset (Fin (m + 2)))).card : ℝ), ?_⟩
-    rw [sum_sub_distrib, sum_const, nsmul_eq_mul, mul_div_cancel₀ _ hpos.ne', sub_self]
+    rw [sum_sub_distrib, sum_const, nsmul_eq_mul, mul_div_same_eq _ hpos.ne', sub_self]
   -- the variance from below
   have hvar : K * V ≤
       ∑ T ∈ clads (univ : Finset (Fin (m + 2))), (lenOf ψ (0 : Fin (m + 2)) T - c) ^ 2 := by

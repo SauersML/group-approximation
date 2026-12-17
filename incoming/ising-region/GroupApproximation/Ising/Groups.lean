@@ -421,7 +421,7 @@ theorem Step.gap_le {x y : Cell k} (h : Step x y) : gap x y ≤ 1 := by
     omega
 
 /-- The cells at distance at most `p` from `u`. -/
-def cube (u : Cell k) (p : ℕ) : Finset (Cell k) :=
+noncomputable def cube (u : Cell k) (p : ℕ) : Finset (Cell k) :=
   Finset.Icc (fun i ↦ u i - (p : ℤ)) fun i ↦ u i + (p : ℤ)
 
 theorem mem_cube {u y : Cell k} {p : ℕ} : y ∈ cube u p ↔ gap u y ≤ p := by
@@ -435,11 +435,11 @@ theorem mem_cube {u y : Cell k} {p : ℕ} : y ∈ cube u p ↔ gap u y ≤ p := 
   · intro h
     refine ⟨fun i ↦ ?_, fun i ↦ ?_⟩
     · have h₁ := h i
-      change u i - (p : ℤ) ≤ y i
-      omega
+      have h₂ : u i - (p : ℤ) ≤ y i := by omega
+      exact h₂
     · have h₁ := h i
-      change y i ≤ u i + (p : ℤ)
-      omega
+      have h₂ : y i ≤ u i + (p : ℤ) := by omega
+      exact h₂
 
 theorem card_cube (u : Cell k) (p : ℕ) : (cube u p).card = (2 * p + 1) ^ k := by
   have h : ∀ i : Fin k, (Finset.Icc (u i - (p : ℤ)) (u i + (p : ℤ))).card = 2 * p + 1 := by
@@ -471,11 +471,11 @@ theorem exists_common {u u' : Cell k} {a b : ℝ} (h : dist u u' ≤ a + b) :
   rw [← hp, ← hq]
   refine ⟨fun i ↦ max (u i - (p : ℤ)) (min (u i + (p : ℤ)) (u' i)), gap_le_iff.2 fun i ↦ ?_,
     gap_le_iff.2 fun i ↦ ?_⟩
-  · change (u i - max (u i - (p : ℤ)) (min (u i + (p : ℤ)) (u' i))).natAbs ≤ p
-    omega
+  · have h₄ : (u i - max (u i - (p : ℤ)) (min (u i + (p : ℤ)) (u' i))).natAbs ≤ p := by omega
+    exact h₄
   · have h₄ := h₃ i
-    change (u' i - max (u i - (p : ℤ)) (min (u i + (p : ℤ)) (u' i))).natAbs ≤ q
-    omega
+    have h₅ : (u' i - max (u i - (p : ℤ)) (min (u i + (p : ℤ)) (u' i))).natAbs ≤ q := by omega
+    exact h₅
 
 variable {S : ι → Finset (Cell k)}
 
@@ -642,6 +642,7 @@ theorem sum_exp_neg_le (T : Finset ℕ) (hT : ∀ m ∈ T, 1 ≤ m) :
 theorem sum_linked_le_one (x : Cell k) (𝒟 : Finset (Finset (Cell k)))
     (h : ∀ D ∈ 𝒟, x ∈ D ∧ LinkedSets.Linked (fun u ↦ cube u 1) D) :
     ∑ D ∈ 𝒟, ((3 * 3 ^ k : ℝ)⁻¹) ^ D.card ≤ 1 := by
+  classical
   obtain ⟨Δ, hΔ⟩ : ∃ Δ : ℕ, Δ = 3 ^ k := ⟨_, rfl⟩
   have e : (3 : ℝ) ^ k = Δ := by rw [hΔ, Nat.cast_pow, Nat.cast_ofNat]
   have hpos : 1 ≤ Δ := by
@@ -726,10 +727,11 @@ theorem card_inside_le (h₀ : 0 ≤ c₀) (hsize₁ : ∀ b, P b → 1 ≤ size
           have h : (if y ∈ S b then w b else 0) ≤ ∑ y ∈ D, (if y ∈ S b then w b else 0) :=
             Finset.single_le_sum (f := fun y ↦ if y ∈ S b then w b else 0)
               (fun z _ ↦ by
-                change 0 ≤ if z ∈ S b then w b else 0
-                split_ifs
-                · exact hw₀ b
-                · exact le_rfl) ((hQ' b hb).2 hy)
+                have h₀ : 0 ≤ if z ∈ S b then w b else 0 := by
+                  split_ifs
+                  · exact hw₀ b
+                  · exact le_rfl
+                exact h₀) ((hQ' b hb).2 hy)
           rwa [if_pos hy] at h
       _ = ∑ y ∈ D, ∑ b ∈ Q, (if y ∈ S b then w b else 0) := Finset.sum_comm
       _ ≤ ∑ _y ∈ D, (1 : ℝ) := by

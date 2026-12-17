@@ -256,6 +256,7 @@ at most the number of elements of `N`. -/
 theorem sum_meeting_le (N : Finset (Bond d))
     {S : Finset (Finset (Bond d))} (hS : ∀ Γ ∈ S, Γ ∈ contours Λ) (hN : ∀ Γ ∈ S, ∃ b ∈ N, b ∈ Γ) :
     ∑ Γ ∈ S, Real.exp (-(8 * (d : ℝ))) ^ Γ.card ≤ N.card := by
+  classical
   have hx : 0 ≤ Real.exp (-(8 * (d : ℝ))) := (Real.exp_pos _).le
   have hite : ∀ (Γ : Finset (Bond d)) (b : Bond d),
       0 ≤ if b ∈ Γ then Real.exp (-(8 * (d : ℝ))) ^ Γ.card else 0 := by

@@ -1,0 +1,6 @@
+# taut-integrable, 2026-12-17 13:26: Taut: first pieces for integrable cocycles of groups with property (T)
+GroupApproximation.Taut.Integrable.Statement GroupApproximation.Taut.Integrable.IntegrabilityStatement GroupApproximation.Taut.Integrable.FixedStatement GroupApproximation.Taut.Integrable.NearlyFixedStatement
+GroupApproximation.Taut.Integrable.TreeKernel GroupApproximation.Taut.Integrable.exists_posSemidef_kernel
+GroupApproximation.Taut.Integrable.Gap GroupApproximation.Taut.Integrable.exists_gap
+GroupApproximation.Taut.Integrable.Retract GroupApproximation.Taut.Integrable.wordDist_retract_le GroupApproximation.Taut.Integrable.exists_pointAt
+GroupApproximation.Taut.Integrable.Ekeland GroupApproximation.Taut.Integrable.exists_no_better GroupApproximation.Taut.Integrable.exists_ae_eventually_eq
