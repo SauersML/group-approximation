@@ -211,9 +211,15 @@ theorem TailEquivalent.trans (hA : Subgroup.closure (A : Set Γ) = ⊤)
   obtain ⟨F₁, G₁, hF₁, hG₁, hGF₁, hFG₁, h1, h1'⟩ := h₁
   obtain ⟨F₂, G₂, hF₂, hG₂, hGF₂, hFG₂, h2, h2'⟩ := h₂
   refine ⟨F₂ ∘ F₁, G₁ ∘ G₂, hF₂.comp hF₁, hG₁.comp hG₂, ?_, ?_, ?_, ?_⟩
-  · filter_upwards [hF₁.quasiMeasurePreserving.ae hGF₂, hGF₁] with x h3 h4
+  · have h0 : ∀ᵐ x ∂μ, G₂ (F₂ (F₁ x)) = F₁ x := by
+      have h := hF₁.quasiMeasurePreserving.ae hGF₂
+      exact h
+    filter_upwards [h0, hGF₁] with x h3 h4
     rw [Function.comp_apply, Function.comp_apply, h3, h4]
-  · filter_upwards [hG₂.quasiMeasurePreserving.ae hFG₁, hFG₂] with x h3 h4
+  · have h0 : ∀ᵐ z ∂κ, F₁ (G₁ (G₂ z)) = G₂ z := by
+      have h := hG₂.quasiMeasurePreserving.ae hFG₁
+      exact h
+    filter_upwards [h0, hFG₂] with x h3 h4
     rw [Function.comp_apply, Function.comp_apply, h3, h4]
   · exact (Tail.comp hB hC hF₁ hτ h1 h2).mono fun n ↦ Nat.le_add_right _ _
   · exact (Tail.comp hB hA hG₂ hτ h2' h1').mono fun n ↦ Nat.le_add_left _ _

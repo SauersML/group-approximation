@@ -72,12 +72,14 @@ theorem integrablyOrbitEquivalent_of_tail {X Y : Type} [MeasurableSpace X] [Meas
       refine (h1 _ hone).mono fun n hn ↦ (measure_mono fun x hx ↦ ?_).trans hn
       intro d hd
       exact lt_of_lt_of_le (hx d.toAdd hd) (natAbs_le_len d))
+  have hTF : ∀ᵐ x ∂μ, F (G (T (F x))) = T (F x) := by
+    have h := (hT.comp hF).quasiMeasurePreserving.ae hFG
+    exact h
   obtain ⟨α, hα, hαi⟩ := exists_exponent (μ := μ) (w := w)
     (fun x d ↦ T (F x) = F ((S.toEquiv ^ d) x)) (by
       refine (h2 _ hone).mono fun n hn ↦
         (measure_mono_ae ?_).trans ((hF.measure_preimage_le _).trans hn)
-      filter_upwards [hGF, hF.quasiMeasurePreserving.ae (hT.quasiMeasurePreserving.ae hFG)]
-        with x h3 h4 hx
+      filter_upwards [hGF, hTF] with x h3 h4 hx
       intro d hd
       have h5 : G (T (F x)) = (S.toEquiv ^ d.toAdd) (G (F x)) := hd
       rw [h3] at h5
