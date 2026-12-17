@@ -2,7 +2,9 @@ import GroupApproximation.Aspherical.RowStep
 import GroupApproximation.Aspherical.Interface
 
 /-!
-# A row stays a row in `Cgrp`
+# A row stays a row in `Cgrp`, for a countable group and a finite graph
+
+Let `Γ` be countable, and let the graph be finite (`exists_isRow`).
 
 `Cgrp` has one generator `t y` for each vertex `y` of the graph.  We add them one at a time.  Let
 `Part Φ` be `Cgrp` with `t y = 1` for all `y` outside of `Φ`.  Then `Part ∅ = Γ`, and for `y ∉ Φ` the
@@ -408,7 +410,7 @@ theorem exists_count [DecidableEq V] : ∃ e, γ.IsCount e := by
   · exact Monoid.Coprod.lift_apply_inl f₁ f₂ a
   · exact (Monoid.Coprod.lift_apply_inr f₁ f₂ _).trans FreeGroup.lift_apply_of
 
-/-- **A row `Γ, l, A` stays a row in `Cgrp`**, for a map `χ` that is `l` on `Γ` and one on every
+/-- **A row `Γ, l, A` stays a row in `Cgrp`**, if `Γ` is countable and the graph is finite, for a map `χ` that is `l` on `Γ` and one on every
 generator `t y`.  The group `Γ` embeds in `Cgrp`, and what dies when the commutators of `A` are killed
 is not seen by the count `e` of the `t y`. -/
 theorem exists_isRow [Finite V] [DecidableEq V] [Countable Γ] (hA : IsRow l A) :

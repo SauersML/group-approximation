@@ -107,7 +107,35 @@ theorem exists_equiv_hnn_neg (e : Γ ≃* H) (hb : Function.Injective (zpowersHo
   · rw [← h1, ← h2, MulEquiv.symm_apply_apply, MulEquiv.symm_apply_apply]
     exact (letter_rel_one hb ha).inv_symm_left
 
+/-- One floor of the tower: an isomorphism of the groups below that takes the two elements to the two
+elements gives one of the extensions. -/
+theorem exists_floor (hb : Function.Injective (zpowersHom Γ b)) (ha : Function.Injective (zpowersHom Γ a))
+    {c d : H} (hc : RowGroup.Inf c) (hd : RowGroup.Inf d) (h : ∃ e : Γ ≃* H, e a = d ∧ e b = c) :
+    ∃ (E : Letter hb ha ≃* RowGroup.Hnn hc hd) (e : Γ ≃* H),
+      ∀ g, E (HNNExtension.of g) = HNNExtension.of (e g) := by
+  obtain ⟨e, h1, h2⟩ := h
+  obtain ⟨E, h3, -⟩ := exists_equiv_hnn_pos e hb ha hc hd h2 h1
+  exact ⟨E, e, h3⟩
+
 end Letter
+
+/-- Isomorphic pairs of groups: if one of them is a row, then so is the other. -/
+theorem isRow_of_equiv {P Q R S : Type} [Group P] [Group Q] [Group R] [Group S] (E : P ≃* Q) (e : R ≃* S)
+    {i : R →* P} {j : S →* Q} (h : ∀ a, E (i a) = j (e a)) {l : Q →* Multiplicative ℤ}
+    (hr : IsRow l j.range) : IsRow (l.comp E.toMonoidHom) i.range := by
+  have hA : j.range.map E.symm.toMonoidHom = i.range := by
+    ext g
+    constructor
+    · rintro ⟨_, ⟨a, rfl⟩, rfl⟩
+      refine ⟨e.symm a, ?_⟩
+      change i (e.symm a) = E.symm (j a)
+      rw [MulEquiv.eq_symm_apply, h, MulEquiv.apply_symm_apply]
+    · rintro ⟨a, rfl⟩
+      refine ⟨j (e a), ⟨e a, rfl⟩, ?_⟩
+      change E.symm (j (e a)) = i a
+      rw [MulEquiv.symm_apply_eq, h]
+  rw [← hA]
+  exact RowStep.isRow_map E.symm (fun g ↦ congrArg l (MulEquiv.apply_symm_apply E g)) hr
 
 /-- `RowB` is `⟨u, z | z u z⁻¹ = u²⟩`. -/
 theorem exists_rowB : ∃ E : RowB ≃* RowGroup.D, E rowY = RowGroup.u ∧ E HNNExtension.t = RowGroup.z := by
@@ -127,13 +155,8 @@ theorem exists_rowA : ∃ E : RowA ≃* RowGroup.A,
 
 /-- `RowG` is the group `Gam` of `RowGroup.lean`, and the subgroup `RowA` is `rA`. -/
 theorem exists_rowG : ∃ (E : RowG ≃* RowGroup.Gam) (e : RowA ≃* RowGroup.A),
-    ∀ a, E (HNNExtension.of a) = RowGroup.inA (e a) := by
-  obtain ⟨e, h1, h2⟩ := exists_rowA
-  obtain ⟨E, h3, -⟩ := exists_equiv_hnn_pos e
-    (zpowers_t rowY_order (zpowers_t (zpowers_int one_ne_zero) (zpowers_int two_ne_zero)))
-    (zpowers_of (ι := (HNNExtension.of : RowB →* RowA)) (HNNExtension.of_injective _) rowY_order)
-    RowGroup.inf_x RowGroup.inf_y h2 h1
-  exact ⟨E, e, h3⟩
+    ∀ a, E (HNNExtension.of a) = RowGroup.inA (e a) :=
+  exists_floor (Γ := RowA) (H := RowGroup.A) _ _ RowGroup.inf_x RowGroup.inf_y exists_rowA
 
 /-- **Part B: a finite aspherical complex and a full aspherical subcomplex whose groups form a
 row.** -/
@@ -142,21 +165,9 @@ theorem exists_rowGraph_isRow : ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq 
     (A : Subgroup Γ) (V₁ : Set V), γ.IsUniversal ∧ γ.IsSub A V₁ ∧ IsRow l A := by
   obtain ⟨V, i₁, i₂, i₃, G, γ, V₁, hu, hs⟩ := exists_rowGraph
   obtain ⟨E, e, h⟩ := exists_rowG
-  have hA : RowGroup.rA.map E.symm.toMonoidHom = (HNNExtension.of : RowA →* RowG).range := by
-    ext g
-    constructor
-    · rintro ⟨_, ⟨a, rfl⟩, rfl⟩
-      refine ⟨e.symm a, ?_⟩
-      change (HNNExtension.of (e.symm a) : RowG) = E.symm (RowGroup.inA a)
-      rw [MulEquiv.eq_symm_apply, h, MulEquiv.apply_symm_apply]
-    · rintro ⟨a, rfl⟩
-      refine ⟨RowGroup.inA (e a), ⟨e a, rfl⟩, ?_⟩
-      change E.symm (RowGroup.inA (e a)) = (HNNExtension.of a : RowG)
-      rw [MulEquiv.symm_apply_eq, h]
-  refine ⟨V, i₁, i₂, i₃, G, RowG, inferInstance, Countable.of_equiv _ E.symm.toEquiv, γ, RowGroup.l.comp E.toMonoidHom, _, V₁, hu, hs, ?_⟩
-  rw [← hA]
-  exact RowStep.isRow_map E.symm (fun g ↦ congrArg RowGroup.l (MulEquiv.apply_symm_apply E g))
-    RowGroup.isRow
+  haveI : Countable RowGroup.Gam := RowGroup.countable_hnn _ _
+  exact ⟨V, i₁, i₂, i₃, G, RowG, inferInstance, Countable.of_equiv _ E.symm.toEquiv, γ,
+    RowGroup.l.comp E.toMonoidHom, _, V₁, hu, hs, isRow_of_equiv E e h RowGroup.isRow⟩
 
 end
 

@@ -110,7 +110,9 @@ theorem not_isZero_exchange [CompactSpace W] [T2Space W] [PathConnectedSpace W] 
     hAB hA hB' hT (hold.isOpen_range.preimage c') (hnew.isOpen_range.preimage c') hAB'
     (e₁.symm.trans e₂) (fun x ↦ ?_) ?_
   · obtain ⟨a, rfl⟩ := e₁.surjective x
-    have h1 : (e₁.symm.trans e₂) (e₁ a) = e₂ a := congrArg e₂ (e₁.symm_apply_apply a)
+    have h1 : e₂ (e₁.symm (e₁ a)) = e₂ a := congrArg e₂ (e₁.symm_apply_apply a)
+    change (e₁ a).1.1.1 ∈ range i ↔
+      (e₂ (e₁.symm (e₁ a))).1.1.1 ∈ range (h.new hi.injective hi'.injective)
     rw [h1]
     exact h.old_mem_range_new hi.injective hi'.injective a.1.1
   · haveI := isIso_homologyMap_of_homeomorph k e₃.symm

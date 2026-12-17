@@ -5,6 +5,8 @@ import GroupApproximation.Aspherical.WCover
 /-!
 # `W` reaches the boundary of the ball
 
+Let `I` have more than two elements, so that the space `ℝ^I` of the fan has dimension at least 3.
+
 * `Sphere.exists_adj_pair`: next to the pair of every vertex `y` there is another vertex of the
   complex, because the cone on the link of the pair is a Euclidean space of positive dimension.
 * `Sphere.exists_boundary_Theta`: `Theta` has a point in the boundary of the ball.

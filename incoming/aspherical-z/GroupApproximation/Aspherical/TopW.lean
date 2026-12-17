@@ -46,6 +46,7 @@ theorem compactSpace_WReflected : CompactSpace (Reflected (S.wall γ l)) := by
 
 theorem hasBalls_WReflected [Fintype I] :
     HasBalls (EuclideanSpace ℝ (Fin S.dim)) (Reflected (S.wall γ l)) := by
+  haveI : Finite (S.Mirror γ l) := S.finite_mirror γ l
   obtain ⟨hc⟩ : Nonempty (ChartedSpace (EuclideanSpace ℝ (Fin S.dim)) (Reflected (S.wall γ l))) :=
     nonempty_chartedSpace_reflected (S.cornerAt_W γ l)
   haveI := hc
@@ -54,6 +55,7 @@ theorem hasBalls_WReflected [Fintype I] :
 /-- **`W` reflected has top homology.** -/
 theorem not_isZero_WReflected [Fintype I] [PathConnectedSpace (S.W γ l)] {k : ℕ} (hk : 2 ≤ k)
     (hI : Fintype.card I = k + 2) : ¬ IsZero (Homology k (Reflected (S.wall γ l))) := by
+  haveI : Finite (S.Mirror γ l) := S.finite_mirror γ l
   haveI := S.compactSpace_WReflected γ l
   haveI : PathConnectedSpace (Reflected (S.wall γ l)) :=
     Reflected.pathConnectedSpace (S.wall_nonempty γ l)

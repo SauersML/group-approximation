@@ -18,7 +18,8 @@ self-map, and the top homology of the reflected space.
   element other than `1`.  This is the loop that the self-map forgets.
 * `exists_lift_on_core`, `IsConical.exists_lift_of_core`: if a self-map of the covering of `W` shifts the
   group of the core to elements that go to `1`, then the classifying map lifts over the image of `O`.
-* `answerIn_of_exchange`: the result.  All its hypotheses are about `W`, the core and its two embeddings.
+* `answerIn_of_exchange`: the result.  All its hypotheses are about `W` with its covering, its mirrors and
+  its homeomorphism `β`, about the core and its two embeddings, and about `Circle × S`.
 -/
 
 namespace GroupApproximation.Aspherical
@@ -203,6 +204,9 @@ end IsConical
 
 /-- **A space with mirrors and a conical neighbourhood gives the answer in dimension `k + 1`.**
 
+*The spaces.*  `k ≥ 2`.  `W`, `S` and `X` are compact and Hausdorff, `ℝ × S` is simply connected and locally
+path connected, and `Circle × S` has charts in `ℝ^(k+1)`.
+
 *The covering of `W`.*  `p : E → W` is the universal covering, with group `N`, and `E` has no homology in
 positive degrees.  The homomorphism `φ : N → Q` is onto, with an acyclic kernel.
 
@@ -215,7 +219,8 @@ those with `κ a = 1`, and their images generate the kernel of `φ` as a normal 
 cyclic covering of the core has no homology in positive degrees.  That of its complement in `Circle × S` is
 simply connected and has none either.
 
-*The mirrors* are the zeros of `m q`, for `q` in `J`.  They are not empty, they are the walls of corner
+*The mirrors* are the zeros of `m q`, for `q` in the finite ordered set `J`, which is not empty.  They are
+not empty, they are the walls of corner
 coordinates of `ℝ^(k+1)`, and they do not meet `O`.  Mirrors that meet are comparable.  A lift of a mirror,
 cut with smaller mirrors, is simply connected and has no homology in positive degrees.  An element of the
 kernel of `φ` that maps a lift of a mirror to itself is `1`.  The reflected space has top homology.
