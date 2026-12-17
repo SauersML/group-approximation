@@ -12,7 +12,7 @@ public import DegreeOneSelfMap.Construction.DominationParts
 public import DegreeOneSelfMap.Construction.PiecesOfComplex
 
 /-!
-# Problem 5.26 of Kirby's list in every dimension from ten on
+# Self-maps of degree one that are not injective on the fundamental group, from dimension ten on
 
 For every `n ≥ 10` there are a closed connected orientable smooth `n`-manifold `M` and a map
 `f : M → M` of degree one that is not injective on the fundamental group, and so is not a homotopy

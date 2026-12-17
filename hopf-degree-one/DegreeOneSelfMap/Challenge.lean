@@ -7,7 +7,7 @@ module
 public import Mathlib
 
 /-!
-# Is every self-map of degree one of a closed manifold a homotopy equivalence?
+# Is every self-map of degree one of a closed manifold injective on the fundamental group?
 
 R. Kirby (ed.), *Problems in low-dimensional topology* (1995), Problem 5.26, credited there to Hopf:
 
@@ -15,14 +15,20 @@ R. Kirby (ed.), *Problems in low-dimensional topology* (1995), Problem 5.26, cre
 
 According to J.-C. Hausmann (*Geometric Hopfian and non-Hopfian situations*, 1987), Hopf raised the
 question whether such a map is injective on the fundamental group around 1931.
-`smoothDegreeOneAnswer` and `not_kirbyProblem526` answer both with no, in every dimension from 10
-on.
+`smoothDegreeOneAnswer` answers this part with no, in every dimension from 10 on.
+
+The printed question was answered before us, with no, by A. Henriksson (*Degree-one self-maps of
+closed manifolds from one-sided inverses*, 26 November 2026, doi 10.5281/zenodo.24571309), with maps
+that are isomorphisms on the fundamental group.  `not_kirbyProblem526` states this answer; here it
+follows from `smoothDegreeOneAnswer`.
 
 `exists_manifold_of_selfDomination` is the step from complexes to manifolds, for every finite
-connected simplicial complex `X`.  If `r, s : X → X` and `r ∘ s` is homotopic to the identity, then
-`r` sits inside a self-map `f` of degree `±1` of a closed manifold, in every dimension from
-`2 v + 2` on, where `v` is the number of vertices of `X`.  So if `r` is not a homotopy equivalence,
-neither is `f`; and if `r` is not injective on the fundamental group, neither is `f`.
+connected simplicial complex `X`.  It is Henriksson's Proposition 3, there in every dimension from
+`2 d + 2` on, where `d` is the dimension of `X`.  If `r, s : X → X` and `r ∘ s` is homotopic to the
+identity, then `r` sits inside a self-map `f` of degree `±1` of a closed manifold, here in every
+dimension from `2 v + 2` on, where `v` is the number of vertices of `X`.  So if `r` is not a
+homotopy equivalence, neither is `f`; and if `r` is not injective on the fundamental group, neither
+is `f`.
 
 `exists_selfDomination` is a step of the proof that is of use by itself.  D. Kołodziejczyk
 (*Polyhedra for which every homotopy domination over itself is a homotopy equivalence*,
@@ -31,10 +37,9 @@ arXiv:1411.1032, 2014) asks:
 > Is it true that each homotopy domination of a polyhedron over itself is a homotopy equivalence?
 
 That is: if `r, s : X → X` and `r ∘ s` is homotopic to the identity, is `r` a homotopy equivalence?
-That the answer is no also follows from the counterexample to Kaplansky's direct finiteness
-conjecture (OpenAI, 23 September 2026), by a short argument that is neither in that paper nor
-formalized here; `README.md` sketches it.  Here `r` moreover is not injective on the fundamental
-group.
+That the answer is no follows from the counterexample to Kaplansky's direct finiteness conjecture
+(OpenAI, 23 September 2026), by an argument of Henriksson (Proposition 2) that is not formalized
+here.  Here `r` moreover is not injective on the fundamental group.
 
 ## Vocabulary
 
@@ -56,8 +61,8 @@ complexes are Mathlib's.
 * The number 10 comes from the construction.  Nothing is said about smaller dimensions.  In
   dimensions 0, 1 and 2 every such map is a homotopy equivalence (well known, not proved here).
 * Kirby's list splits the problem, after Hausmann: (A) is `f` injective on the fundamental group;
-  (B) if so, is `f` an isomorphism on `H_*(M; ℤ[π₁(M)])`.  The maps here fail (A).  Nothing is said
-  about (B).
+  (B) if so, is `f` an isomorphism on `H_*(M; ℤ[π₁(M)])`.  The maps here fail (A).  For (B) see
+  Henriksson.
 * The dimension of the simplicial complex in `exists_selfDomination` is not stated.  So nothing is
   said about complexes of dimension 2, the case that the paper is mostly about.
 * The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
@@ -118,7 +123,8 @@ theorem smoothDegreeOneAnswer (n : ℕ) (hn : 10 ≤ n) :
               ¬ IsHomotopyEquivalence f := by
   sorry
 
-/-- The answer to Problem 5.26 of Kirby's list is no. -/
+/-- The answer to Problem 5.26 of Kirby's list, as printed, is no.  This was answered first by
+A. Henriksson (26 November 2026). -/
 theorem not_kirbyProblem526 : ¬ KirbyProblem526 := by
   sorry
 
@@ -126,7 +132,8 @@ theorem not_kirbyProblem526 : ¬ KirbyProblem526 := by
 maps such that `r ∘ s` is homotopic to the identity.  Then in every dimension `n ≥ 2 v + 2` there
 are a closed connected orientable smooth manifold `M` and a map `f : M → M` of degree `±1`, whose
 square has degree one, such that `M` contains `X` as a retract up to homotopy (`p ∘ i` is homotopic
-to the identity of `X`) and `f` is `r` on `X` (`f ∘ i` is homotopic to `i ∘ r`). -/
+to the identity of `X`) and `f` is `r` on `X` (`f ∘ i` is homotopic to `i ∘ r`).  This is
+Proposition 3 of A. Henriksson (26 November 2026), with a larger bound on the dimension. -/
 theorem exists_manifold_of_selfDomination {d : ℕ}
     (X : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin d))) (hfin : X.faces.Finite)
     (hconn : ConnectedSpace X.space) (r s : C(X.space, X.space))

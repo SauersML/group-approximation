@@ -9,7 +9,7 @@ public import DegreeOneSelfMap.Construction.FiniteComplex
 public import DegreeOneSelfMap.Construction.SelfDomination
 
 /-!
-# The answers to Problem 5.26 of Kirby's list and to Kołodziejczyk's question
+# Self-maps of degree one that are not injective on the fundamental group
 
 This file proves the four theorems of the Challenge.  The shared block repeats the definitions of
 the Challenge byte for byte, because no file may import the Challenge.
@@ -89,7 +89,8 @@ theorem smoothDegreeOneAnswer (n : ℕ) (hn : 10 ≤ n) :
   exact ⟨M, t, f, ⟨hM.compact, hM.hausdorff, hM.connected, hM.charts, hM.orientable⟩, hs, hf, hx,
     he⟩
 
-/-- The answer to Problem 5.26 of Kirby's list is no. -/
+/-- The answer to Problem 5.26 of Kirby's list, as printed, is no.  This was answered first by
+A. Henriksson (26 November 2026). -/
 theorem not_kirbyProblem526 : ¬ KirbyProblem526 := by
   obtain ⟨M, t, f, hM, -, hf, -, he⟩ := smoothDegreeOneAnswer 10 le_rfl
   intro q
@@ -101,7 +102,8 @@ theorem not_kirbyProblem526 : ¬ KirbyProblem526 := by
 maps such that `r ∘ s` is homotopic to the identity.  Then in every dimension `n ≥ 2 v + 2` there
 are a closed connected orientable smooth manifold `M` and a map `f : M → M` of degree `±1`, whose
 square has degree one, such that `M` contains `X` as a retract up to homotopy (`p ∘ i` is homotopic
-to the identity of `X`) and `f` is `r` on `X` (`f ∘ i` is homotopic to `i ∘ r`). -/
+to the identity of `X`) and `f` is `r` on `X` (`f ∘ i` is homotopic to `i ∘ r`).  This is
+Proposition 3 of A. Henriksson (26 November 2026), with a larger bound on the dimension. -/
 theorem exists_manifold_of_selfDomination {d : ℕ}
     (X : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin d))) (hfin : X.faces.Finite)
     (hconn : ConnectedSpace X.space) (r s : C(X.space, X.space))
