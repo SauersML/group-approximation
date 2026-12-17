@@ -132,7 +132,7 @@ theorem exists_tower [∀ n, CompactSpace (X n)] {f : ∀ n, X (n + 1) → X n}
 
 /-- For `n ≤ m`, the image of `(H m)⁻¹ x` in `X n` under the maps `f`; for `m ≤ n` the point `(H n)⁻¹ x`. -/
 noncomputable def approx (f : ∀ n, X (n + 1) → X n) (H : ∀ n, X n ≃ₜ X 0) (m n : ℕ) (x : X 0) : X n :=
-  if h : m ≤ n then (H n).symm x else f n (approx f H m (n + 1) x)
+  if _ : m ≤ n then (H n).symm x else f n (approx f H m (n + 1) x)
 termination_by m - n
 decreasing_by omega
 
