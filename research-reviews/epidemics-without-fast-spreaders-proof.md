@@ -99,7 +99,7 @@ Novelty: I did not search. Inequalities of the type "variance <= largest influen
 
 ## Names and versions on main
 
-- `epidemics-without-fast-spreaders-have-a-sharp-threshold`: sha256 `4b4e998a51d3f7c1d5cf98581a6a864847f1268f829197f4ac66591d43276f8f`
+- `epidemics-without-fast-spreaders-have-a-sharp-threshold`: sha256 `d96786bd8df259e07528f450471539eeaf9df4a924d1a1b7c1767e7b64f0f4e5`
 - `epidemics-without-fast-spreaders-proof`: sha256 `882e41c80b9675f2cdaa023d050dcefb222482d968829570d6617f601d7fb378`
 
 Later on 17 December 2026 the item "Third plan" under the attempts on the claim page got a link to a second draft, which nobody but its author has read, and says what is still missing. The readers have not read these lines. No statement changed.
@@ -111,3 +111,5 @@ Later on 17 December 2026 the third plan under the attempts on `epidemics-withou
 # Version on main, 17 December 2026, later
 
 After a search for earlier work the claim page `epidemics-without-fast-spreaders-have-a-sharp-threshold` was changed: only the status, the remarks and what is said about other work. The statements and the proof page are the same. Its sha256 is now `d96786bd8df259e07528f450471539eeaf9df4a924d1a1b7c1767e7b64f0f4e5`; before it was `4b4e998a51d3f7c1d5cf98581a6a864847f1268f829197f4ac66591d43276f8f`. The readings above are of earlier versions.
+
+The list of versions above now has this hash. Nothing else changed.

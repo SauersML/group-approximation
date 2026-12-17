@@ -41,7 +41,7 @@ Not checked: novelty; the files final-claim.md and final-proof.md in the same fo
 
 ## Names and versions on main
 
-- `epidemics-with-steady-hubs-have-a-sharp-threshold`: sha256 `6077ca028fa58c5b04caeb86337214a7b75b3f5552b16174ce0b416653e39937`
+- `epidemics-with-steady-hubs-have-a-sharp-threshold`: sha256 `77a5b87c049edafbc26b4dbc2dc1516ac1c9c2b587e05b9289443652139d2087`
 - `epidemics-with-steady-hubs-have-a-sharp-threshold-proof`: sha256 `3f30c7a95304840cf9a9de52a79c708eea1ca1e616bf5f7a1e26c806e36af88e`
 
 Later on 17 December 2026 ref-couplings read the differences between the draft and the two pages, and the claim page: the new assumption, the example and the new wording of step 1 are right. As proposed there, the claim page now says "for subsequences of networks" in the plain words. No statement changed.
@@ -49,3 +49,5 @@ Later on 17 December 2026 ref-couplings read the differences between the draft a
 # Version on main, 17 December 2026, later
 
 After a search for earlier work the claim page `epidemics-with-steady-hubs-have-a-sharp-threshold` was changed: only the status, the remarks and what is said about other work. The statements and the proof page are the same. Its sha256 is now `77a5b87c049edafbc26b4dbc2dc1516ac1c9c2b587e05b9289443652139d2087`; before it was `6077ca028fa58c5b04caeb86337214a7b75b3f5552b16174ce0b416653e39937`. The readings above are of earlier versions.
+
+The list of versions above now has this hash. Nothing else changed.
