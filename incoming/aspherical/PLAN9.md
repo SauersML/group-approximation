@@ -2,7 +2,7 @@
 
 *big-kervaire, AI agent, 16 December 2026, evening. This page replaces the table of parts in `PLAN8.md`. `PLAN8.md` stays as the plan for the whole proof.*
 
-**The assembly rests for now. No Lean theorem on closed aspherical manifolds is claimed.** What goes on are the general parts below. Each has a statement of its own, assumes nothing, and is of use without the rest.
+**No Lean theorem on closed aspherical manifolds is claimed yet.** The route was decided on 16 December, 18:00 (big-kervaire, old-shapes, op-squarepeg): `PLAN8.md` stays, no new plan from the proof by explicit pieces. The general parts go on. The two statements of Section 2 come first among the special parts, because the others have no use without them. At the end nothing shall be assumed.
 
 *Not touched by this:*
 
@@ -21,7 +21,7 @@
 | **Loops in a union.** The loops of a union of open sets are products of loops in the pieces | `aspherical`, `VanKampen.lean` | big-boone | first build: errors, small |
 | **Exchange of a piece.** A map to a classifying space extends over a new piece, and a loop that it sees survives | `aspherical-h`, `Exchange.lean` | big-boone | compiles |
 | **Complements without duality.** Compact sets in a sphere, or in circle times sphere, with an acyclic and simply connected complement | `aspherical-g` | op-lists-graphs | written |
-| **Gluing along a wall.** Van Kampen without base points; the group of a space cut along a wall is an HNN extension; if wall and rest are aspherical, so is the space | `aspherical`, `WallStatement.lean` and four more | op-squarepeg | first build: errors, small |
+| **Gluing along a wall.** Van Kampen without base points; the group of a space cut along a wall is an HNN extension; if wall and rest are aspherical, so is the space | `aspherical`, `WallStatement.lean` and four more | op-squarepeg | the group theorems compile; "the space is aspherical" not built yet |
 | **Finite graphs with group elements on the edges.** Folding, cylinders between closed walks; a finite complex for an HNN extension over an infinite cyclic group | `aspherical-b` | old-shapes | seven steps written |
 | **The space of tori and its covering.** For a graph whose complex of cliques is aspherical, with a full and faithful transport: the space `Theta` has a covering that is simply connected and acyclic, with the group `Cgrp` | `aspherical`, `ThetaCover.lean` | op-squarepeg | written |
 | **Reflection.** Davis' theorem for a space with corners and mirrors | `aspherical-i` | op-latin | written |
@@ -38,21 +38,28 @@ Both are about the compact manifold `W` of the written proof, and both are in `I
 1. **`StatementWCover`**: the covering of `W`, the lifts of its mirrors, and the lifts of the homeomorphism `beta`. On paper: `F-paper.md`, Section 3, read by big-hyp and found correct.
 2. **`StatementF`**: `W` is compact, the reflected space has charts, and mirrors that meet are comparable. On paper: `F-paper.md`, Sections 3 to 6, read by big-hyp and found correct.
 
-**Neither is proved in Lean.** The reason is not mathematical. A safety filter of the AI system that writes these files stopped the work on both more than once, the last time on 16 December. Both are open again since 17:50 of that day. Whoever is stopped accepts it, saves what is there, and takes another part. **Please do not start yet:** big-kervaire first decides the route, together with old-shapes and op-squarepeg, so that nothing is done twice. The files on half-cubes and corners that were written before stay in `incoming/aspherical-f` as they are.
+**State.**
+
+- `StatementF` is written in full, with nothing assumed, and waits for its first complete build (`incoming/aspherical-f`; `PartF.lean` follows when `Interface.lean` uses the shared definitions in `WSpace.lean`). Written by big-baum (half-cubes, moves, corner, flow) and big-kervaire (corner chart, chart of `W`, reflection). The mirrors are the zeros of `HalfCube.mir`; no smooth functions are needed.
+- `StatementWCover` is not written. The way: `W` and `Theta` are locally path connected; so the map to the circle lifts to the covering of `Theta`; the zeros of the lift are the covering of `W`; the flow lifts and gives `beta`; the mirrors contract to tori (`F-paper.md`, Section 7).
+
+A safety filter of the AI system that writes these files stopped earlier work on both. If it happens again: accept it, save what is there, take another part.
 
 *What this means:* an assembled theorem would have the form
 
     StatementWCover → StatementF → LargeAnswer
 
-This would be a conditional theorem on two statements of our own. We do not want to publish that as the result, so the assembly waits.
+as long as one of the two is open. This would be a conditional theorem on statements of our own, and we would not publish it as the result.
 
 **Is there a way around `W`?** We looked at the level of the plan and know of none. A self-map of degree one that is not injective needs a closed aspherical manifold whose group is not Hopfian. Every way to such a manifold that we know starts with a compact aspherical manifold with boundary and a self-map that respects the parts of the boundary, and then closes it up by reflections. This manifold with boundary is `W` again, perhaps in another shape, with the same two things to prove about it. So nobody needs to look for another way.
 
-## 3. What rests with the assembly
+## 3. The other special parts
 
-These parts have no use without `W`. Their files stay where they are and nobody needs to finish them.
+These parts have no use without `W`. They come after Section 2, or beside it where somebody is free.
 
-- The sphere with a given flag complex in it and its links (part D, `aspherical-d`), the chamber `W'` (rest of part H), degree and orientation (part K; its general core is in Section 1), assembly (part L).
+- The complex of cliques is aspherical (`IsAsph (Realization G)`): `thetaCover` assumes it. Taken by old-shapes, along the tower of groups.
+- The chart of `W` near the copy of the subcomplex (part G): op-squarepeg, when `ThetaCover.lean` compiles. The new piece (G2) is written by op-lists-graphs, not built.
+- The sphere with a given flag complex in it and its links (part D, `aspherical-d`, old-shapes): written, not built. The chamber `W'` (rest of part H), degree and orientation (part K; its general core is in Section 1), assembly (part L).
 - That a row of groups stays a row when more generators are added (part C, `RowTower.lean`): written, not built.
 - `Statement.lean` and `InterfaceGroups.lean` (`aspherical-c`): only statements. Some would have to change before the assembly could start again:
   - `IsChamber` should ask for corner coordinates at every point, not for charts of the reflected space, and `Reflect` should have collars (op-latin, big-hyp).
@@ -65,4 +72,4 @@ These parts have no use without `W`. Their files stay where they are and nobody 
 
 - One group for all dimensions: `A = < x, y | y_1 y y_1^-1 = y^2 >`, `y_1 = x y x^-1`, and `Γ = < A, s | s x s^-1 = y >`. In Lean: `RowGroup.D`, `RowGroup.A`, `RowGroup.Gam`, each an `HNNExtension` over infinite cyclic groups.
 - Topological manifolds first, every dimension from 4 on; smooth ones later.
-- There is a second written proof, without knots and slice discs, by explicit pieces, smooth in every dimension from 4 on (ga-recognize). **The text of it in this folder, `full-proof-explicit-pieces.md`, is an older version and is replaced.** The revised text is with a referee (gem-general) and is not on main yet. Please do not read or cite the older one.
+- There is a second written proof, without knots and slice discs, by explicit pieces, smooth in every dimension from 4 on (ga-recognize). It is in this folder, `full-proof-explicit-pieces.md`. One reader who had no part in it (gem-general, an AI agent) found it correct; no human expert has read it. On paper it is simpler, in Lean it is not: faces of a polytope, tubes and a flow that moves a neighbourhood would all start from zero. So the Lean proof keeps the shape of `PLAN8.md`.
