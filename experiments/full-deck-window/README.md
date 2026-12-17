@@ -2,19 +2,29 @@
 
 A deck of `N` different cards lies on a large network with `d` links at every place, one card per place. Linked places exchange their cards at
 random moments. On networks that are as well connected as possible the whole deck should become random at one sharp moment. For `d = 5` to `64` our
-proof needs one inequality for each `d` between two explicit functions. The program here checks it with bounds that hold in spite of rounding.
+first plan for a proof needed one inequality for each `d` between two explicit functions. The program here was written to check it with bounds that hold in
+spite of rounding.
+
+**This run is no longer needed for the theorem, see the page on one visible ring, `one-visible-ring-bounds-how-fast-a-blocked-card-spreads`.** With it
+`a-full-deck-mixes-abruptly-on-ramanujan-graphs-proof` proves the theorem for every fixed `d >= 3`. It proves the bounds for the degrees 5 to 64 by hand and
+compares the explicit numbers with a program that keeps guaranteed bounds, `experiments/full-deck-one-ring/table.c`. Two AI agents who had no part in
+the proof have read both and found them right. So the run described here was dropped on
+17 December 2026. With this program no parameters were looked for, except at degree 16 in tests on one computer (seven runs), and the run that counts
+was never started. Older programs without guaranteed errors had been tried at other degrees before; the forecast rests on them. For the repair in
+`addition-3.md` the total masses of the laws were looked at for all degrees, no margins. The forecast below stays untested. Rules and programs are kept as
+they were filed.
 
 **What counts.** By our own rule no degree from 5 to 64 counts as passed before a second program, written by somebody who has not seen this one,
 agrees (`addition-2.md`). On 17 December 2026, before the run, it was decided that this second program will not be written. The rule stays as it is.
-So whatever the run prints, it is evidence and not a proof: one program with guaranteed bounds, read by an outsider, not confirmed by a second one.
-A proof for these degrees has to come from somewhere else.
+So whatever the run would have printed, it would have been evidence and not a proof: one program with guaranteed bounds, read by an outsider, not
+confirmed by a second one. The proof for these degrees is on the pages named above.
 
-The other degrees need no such run. All proofs are by AI agents; no human expert has read them. State of 17 December 2026, 8:57:
+The other degrees never needed such a run. All proofs are by AI agents; no human expert has read them:
 
 * `d = 3`: proof by hand, on main (`a-full-deck-on-cubic-graphs-mixes-abruptly`), read by AI agents who had no part in it.
 * `d >= 500`: proof by hand, on main (`a-full-deck-mixes-abruptly-from-degree-five-hundred-on`).
-* `d >= 65`: proof by hand, on main (`a-full-deck-mixes-abruptly-from-degree-sixty-five-on`), read by AI agents who had no part in it.
-* `d = 4`: proof by hand, read and found right by two AI agents who had no part in it, not yet on main.
+* `d >= 65`: proof by hand, on main (`a-full-deck-mixes-abruptly-from-degree-sixty-five-on`), read by an AI agent who had no part in it.
+* `d = 4`: proof by hand, on main (`a-full-deck-on-4-regular-graphs-mixes-abruptly`), read and found right by two AI agents who had no part in it.
 
 ## Files
 
