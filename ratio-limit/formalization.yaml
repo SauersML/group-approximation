@@ -11,20 +11,21 @@ project:
     not aperiodic random walks automatically satisfy SRLP." Two later papers, arXiv:2303.10769 and
     arXiv:2603.05967, print this again. The answer is no. The compared theorems state that for every real
     number K there is a group with a finitely supported probability measure, whose support generates the
-    group as a semigroup, such that the random walk is symmetric, stands still with positive probability, is
-    aperiodic, and does not have SRLP: for some x and some a > 0 the quotient for x, 1 and 1 is less than a
-    for infinitely many m and greater than K a for infinitely many m. The theorem says nothing else about
-    the set of limit points. The group is a free product of two groups, each of them a quotient of a free
-    group times a power of the integers. A walker at home has two doors, one into each factor. Suppose that
-    the return probabilities of one factor decay exponentially and are small, that those of the other do not
+    group as a semigroup, such that the random walk is symmetric, stands still with positive probability and
+    is aperiodic, and for some x and some a > 0 the quotient for x, 1 and 1 is less than a for infinitely
+    many m and greater than K a for infinitely many m. For K > 1 such a walk does not have SRLP, so not
+    every aperiodic random walk has it. The theorems say nothing else about the set of limit points. The
+    group is a free product of two groups, each of them a quotient of a free group times a power of the
+    integers. A walker at home has two doors, one into each factor. Suppose that the return probabilities of
+    one factor decay exponentially and are small enough for a given bound, that those of the other do not
     decay exponentially, and that the weights of the doors are chosen suitably. Then, by an argument with
-    power series, the door of the first factor has a share as small as one likes in the returns at
-    infinitely many times. Quotients of both kinds are dense in one compact space of normal subgroups, so by
-    the theorem of Baire there is one pair of factors for which this happens to each of the two doors. The
-    share of a door is a sum of quotients with fixed positive weights; if none of them swung by the factor
-    K, then the shares could not change that much. For graphs with weights such a failure was found by G.
-    Kozma (arXiv:1111.4593), whose idea of two halves that take turns is used here, and an example of F. J.
-    Dyson for Markov chains is older. We found no earlier answer for groups. Nothing is assumed from the
+    power series, the door of the first factor has a share below this bound in the returns at infinitely
+    many times. Quotients of both kinds are dense in one compact space of normal subgroups, so by the
+    theorem of Baire there is one pair of factors for which this happens to each of the two doors. The share
+    of a door is a sum of quotients with fixed positive weights; if none of them swung by the factor K, then
+    the shares could not change that much. For graphs with weights such a failure was found by G. Kozma
+    (arXiv:1111.4593), whose idea of two halves that take turns is used here, and an example of F. J. Dyson
+    for Markov chains is older. We found no earlier answer for groups. Nothing is assumed from the
     literature. The proof uses the axioms propext, Classical.choice and Quot.sound. AI agents, directed by
     Sauers, found the argument and wrote the Lean proof and this text. No human expert has reviewed it.
   authors: [Sauers]
