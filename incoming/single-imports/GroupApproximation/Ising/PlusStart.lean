@@ -36,11 +36,17 @@ and each stage has a weak Poincaré inequality.  Their proof of that inequality 
 squares with sides of order `log L` by their cut-width, which is no longer of order `log L` for
 `d ≥ 3`.  Here the inequality comes from the contours instead, and this needs large `b`.
 
+For `d = 2`, low temperature and the start from all plus, F. Martinelli and F. L. Toninelli,
+arXiv:0905.3040, Corollary 1.9, have convergence already after the time `exp (c * (log L) ^ ε)`, for
+every `ε > 0`.
+
 R. Gheissari and A. Sinclair, *Low-temperature Ising dynamics with random initializations*, Ann.
 Appl. Probab. 33 (2023), arXiv:2106.11296v4, study this start on the torus with `N` sites, for the
 dynamics restricted to the plus phase, at all temperatures below the critical one.  They prove the
 bound `N ^ (1 + o(1))` for `d = 2` and `N ^ O((log N) ^ (d - 1))` for `d ≥ 3`; at low temperature
-they have `exp (C * (log N) ^ (d - 2) * log log N)` for `d ≥ 3` (Remark 3.6).
+they have `exp (C * (log N) ^ (d - 2) * log log N)` for `d ≥ 3` (Remark 3.6).  The first version of
+their paper (Theorem 1.5) stated a stronger bound than the one here for the box with plus outside,
+started from all plus, for `d ≥ 3` at low temperature; it is not in the later versions.
 
 Other algorithms are known that sample this model in polynomial time at low temperature, for
 instance the one of T. Helmuth, W. Perkins and G. Regts, *Algorithmic Pirogov-Sinai theory*,
