@@ -6626,6 +6626,7 @@ import GroupApproximation.RandomWalk.RatioLimit.Lattice
 import GroupApproximation.RandomWalk.RatioLimit.Main
 import GroupApproximation.RandomWalk.RatioLimit.PingPong
 import GroupApproximation.RandomWalk.RatioLimit.Quad
+import GroupApproximation.RandomWalk.RatioLimit.Swing
 import GroupApproximation.RandomWalk.RatioLimit.TwoDoors
 import GroupApproximation.RandomWalk.RatioLimit.Walk
 import GroupApproximation.RayGraphs.Defs

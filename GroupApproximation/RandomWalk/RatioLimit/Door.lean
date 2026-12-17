@@ -26,7 +26,7 @@ Only partial sums `f_M(z) = ∑_{n ≤ M} f n * z ^ n` are used.
 * If the partial sums of `P` are bounded at `z > 0`, then `α i * z * U_i(z) ≤ 1` for the factor whose
   series diverges beyond `1`. The balance of the weights then gives the same for the other factor
   (`TwoDoors.bounds`). So the set `Z` of these `z` is bounded and contains its supremum `R`.
-* If the door of the other factor is used in at least a third of all cases from some time on, then
+* If the door of the other factor is used in at least three tenths of all cases from some time on, then
   the partial sums of `P` are bounded at some `x > R` too, because the series of the other factor
   grows with slope at most `1 / 4` near `1` (`TwoDoors.extend`). This is a contradiction.
 -/
@@ -419,13 +419,13 @@ theorem TwoDoors.bounds (D : TwoDoors p α B u H) (i : Bool) (hsum : ∀ j, Summ
   have h8 := mul_lt_mul_of_pos_left h (by linarith : (0 : ℝ) < ∑' k, B (!i) k)
   linarith
 
-/-- If door `j` is used in at least a third of all cases from time `N` on, and the series of the
+/-- If door `j` is used in at least three tenths of all cases from time `N` on, and the series of the
 factor `j` has a small derivative near `1`, then the return series converges beyond `R`. -/
 theorem TwoDoors.extend (D : TwoDoors p α B u H) (j : Bool) {R c σ : ℝ} {N : ℕ} (hR : 0 < R)
     (hc : ∀ M, partialEval p M R ≤ c) (hy : ∀ M, α j * R * partialEval (u j) M R ≤ 1)
     (hσ : 0 < σ) (hs : Summable fun k : ℕ => (k : ℝ) * B j k * (1 + σ) ^ k)
     (hs' : ∑' k : ℕ, (k : ℝ) * B j k * (1 + σ) ^ k ≤ 1 / 4)
-    (hN : ∀ n, N ≤ n → 1 / 3 * p (n + 1) ≤ α j * H j 1 n) :
+    (hN : ∀ n, N ≤ n → 3 / 10 * p (n + 1) ≤ α j * H j 1 n) :
     ∃ x, R < x ∧ ∃ c, ∀ M, partialEval p M x ≤ c := by
   have hu := D.u_nonneg j
   have hα := D.α_pos j
@@ -498,8 +498,8 @@ theorem TwoDoors.extend (D : TwoDoors p α B u H) (j : Bool) {R c σ : ℝ} {N :
       obtain ⟨a1, a2⟩ := D.H_le j hR.le hx.le M M le_rfl 1
       obtain ⟨_, c2⟩ := pair_mul hR.le (sub_nonneg.2 hx.le) (partialEval_nonneg hH M hR.le)
         (partialEval_sub_nonneg hH M hR.le hx.le) le_rfl le_rfl a1 a2
-      have s1 : ∑ n ∈ range (M + 1), 3 * (α j * H j 1 n * (x ^ (n + 1) - R ^ (n + 1))) =
-          3 * (α j * (x * partialEval (H j 1) M x - R * partialEval (H j 1) M R)) := by
+      have s1 : ∑ n ∈ range (M + 1), 10 / 3 * (α j * H j 1 n * (x ^ (n + 1) - R ^ (n + 1))) =
+          10 / 3 * (α j * (x * partialEval (H j 1) M x - R * partialEval (H j 1) M R)) := by
         unfold partialEval
         rw [mul_sum, mul_sum, ← sum_sub_distrib, mul_sum, mul_sum]
         exact sum_congr rfl fun n _ => by ring
@@ -542,7 +542,7 @@ theorem TwoDoors.extend (D : TwoDoors p α B u H) (j : Bool) {R c σ : ℝ} {N :
       -- the comparison of the return series with this part
       have s6 : ∑ n ∈ range (M + 1), p (n + 1) * (x ^ (n + 1) - R ^ (n + 1)) ≤
           ∑ n ∈ range N, p (n + 1) * (x ^ (n + 1) - R ^ (n + 1)) +
-            ∑ n ∈ range (M + 1), 3 * (α j * H j 1 n * (x ^ (n + 1) - R ^ (n + 1))) := by
+            ∑ n ∈ range (M + 1), 10 / 3 * (α j * H j 1 n * (x ^ (n + 1) - R ^ (n + 1))) := by
         refine sum_range_le_add (fun n => mul_nonneg (D.p_nonneg _) (hw _))
           (fun n => mul_nonneg (by norm_num) (mul_nonneg (mul_nonneg hα.le (hH n)) (hw _)))
           (fun n hn => ?_) (M + 1)
@@ -558,15 +558,15 @@ theorem TwoDoors.extend (D : TwoDoors p α B u H) (j : Bool) {R c σ : ℝ} {N :
 
 /-- If the return series of the factor `i` diverges beyond `1`, the one of the other factor does not
 and has a small derivative there, and the weights are proportional to the values of the two series at
-`1`, then at infinitely many times the door of the other factor is used in less than a third of the
-cases. -/
+`1`, then at infinitely many times the door of the other factor is used in less than three tenths
+of the cases. -/
 theorem TwoDoors.exists_lt {p : ℕ → ℝ} {α : Bool → ℝ} {B u : Bool → ℕ → ℝ} {H : Bool → ℕ → ℕ → ℝ}
     (D : TwoDoors p α B u H) (i : Bool) (hsum : ∀ j, Summable (B j))
     (hbal : α i * ∑' k, B (!i) k = α (!i) * ∑' k, B i k)
     (hA : ∀ y : ℝ, 1 < y → ¬ Summable fun k => B i k * y ^ k)
     (hB : ∃ σ : ℝ, 0 < σ ∧ Summable (fun k : ℕ => (k : ℝ) * B (!i) k * (1 + σ) ^ k) ∧
       ∑' k : ℕ, (k : ℝ) * B (!i) k * (1 + σ) ^ k ≤ 1 / 4)
-    (N : ℕ) : ∃ n, N ≤ n ∧ α (!i) * H (!i) 1 n < 1 / 3 * p (n + 1) := by
+    (N : ℕ) : ∃ n, N ≤ n ∧ α (!i) * H (!i) 1 n < 3 / 10 * p (n + 1) := by
   obtain ⟨σ, hσ, hs, hs'⟩ := hB
   by_contra! hcon
   obtain ⟨Z, hZ⟩ : ∃ Z : Set ℝ, ∀ z, z ∈ Z ↔ 0 ≤ z ∧ ∃ c, ∀ M, partialEval p M z ≤ c :=

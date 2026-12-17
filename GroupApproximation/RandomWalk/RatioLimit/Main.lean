@@ -2,6 +2,7 @@ import GroupApproximation.RandomWalk.RatioLimit.Continuity
 import GroupApproximation.RandomWalk.RatioLimit.Door
 import GroupApproximation.RandomWalk.RatioLimit.Family
 import GroupApproximation.RandomWalk.RatioLimit.Lattice
+import GroupApproximation.RandomWalk.RatioLimit.Swing
 import Mathlib.Analysis.Normed.Group.FunctionSeries
 import Mathlib.Topology.Baire.Lemmas
 import Mathlib.Topology.Baire.LocallyCompactRegular
@@ -12,9 +13,12 @@ import Mathlib.Topology.Baire.LocallyCompactRegular
 Each pair of normal subgroups `N false`, `N true` of the free group `F` gives a walk on the free product
 of the two groups `F / N i × ℤ^6`. In the closure of the nice subgroups both the nice subgroups and the
 subgroups with small return probabilities are dense. So by Baire's theorem there is a pair for which
-each of the two doors is, at infinitely many times, used in less than a third of all returns. If the
-strong ratio limit property held, then the shares of the two doors would converge, to two numbers of sum
-one which are both at most a third.
+each of the two doors is, at infinitely many times, used in less than three tenths of all returns.
+
+The share of a door is a sum of finitely many quotients `p n x / p n 1` with positive weights. If no
+quotient would swing by the factor 2, then each one would stay between two numbers `l x` and
+`7 / 3 * l x` from some time on, and so would the two sums. But the first sum is infinitely often less
+than `3 / 7` of the second one, and also the other way round, which is impossible.
 -/
 
 open Filter Topology
@@ -306,7 +310,7 @@ theorem doors (y : Bool → Nml) : TwoDoors (fun n => (W y).prob n 1) (wt y)
 /-- The pairs for which the door `!i` is used seldom at some time after `N`. -/
 def Low (i : Bool) (N : ℕ) : Set (Bool → Sp) :=
   {y | ∃ n, N ≤ n ∧ wt (fun j => (y j).1) (!i) * HW (fun j => (y j).1) (!i) 1 n <
-    1 / 3 * (W fun j => (y j).1).prob (n + 1) 1}
+    3 / 10 * (W fun j => (y j).1).prob (n + 1) 1}
 
 theorem continuous_coord (j : Bool) : Continuous fun y : Bool → Sp => (y j).1 :=
   continuous_subtype_val.comp (continuous_apply j)
@@ -321,7 +325,7 @@ theorem isOpen_low (i : Bool) (N : ℕ) : IsOpen (Low i N) := by
     fun i k => (continuous_fac k).comp (continuous_coord i)
   have h : Low i N = ⋃ n, ⋃ _ : N ≤ n, {y : Bool → Sp |
       wt (fun j => (y j).1) (!i) * HW (fun j => (y j).1) (!i) 1 n <
-        1 / 3 * (W fun j => (y j).1).prob (n + 1) 1} := by
+        3 / 10 * (W fun j => (y j).1).prob (n + 1) 1} := by
     ext y
     simp only [Low, Set.mem_setOf_eq, Set.mem_iUnion, exists_prop]
   rw [h]
@@ -350,7 +354,7 @@ theorem dense_low (i : Bool) (N : ℕ) : Dense (Low i N) := by
 
 /-- There is a pair for which each of the two doors is used seldom at infinitely many times. -/
 theorem exists_pair : ∃ y : Bool → Nml, ∀ i N, ∃ n, N ≤ n ∧
-    wt y i * HW y i 1 n < 1 / 3 * (W y).prob (n + 1) 1 := by
+    wt y i * HW y i 1 n < 3 / 10 * (W y).prob (n + 1) 1 := by
   have h := dense_iInter_of_isOpen (f := fun q : Bool × ℕ => Low q.1 q.2)
     (fun _ => isOpen_low _ _) fun _ => dense_low _ _
   obtain ⟨y, hy⟩ := h.nonempty
@@ -362,62 +366,79 @@ theorem exists_pair : ∃ y : Bool → Nml, ∀ i N, ∃ n, N ≤ n ∧
 
 /-! ### The end -/
 
-/-- If the quotients of the walk converge, then so does the share of each door. -/
-theorem FreeProduct.exists_tendsto_H {M : Bool → Type*} [∀ i, Group (M i)] (L : ∀ i, Law (M i))
-    (α : Bool → ℝ) (hα : ∀ i, 0 < α i) (hs : α false + α true = 1)
-    (h : ∀ x, ∃ l, Tendsto (fun n => (FreeProduct.mix L α hα hs).prob n x /
-      (FreeProduct.mix L α hα hs).prob n 1) atTop (𝓝 l)) (i : Bool) :
-    ∃ l, Tendsto (fun n => FreeProduct.H L α hα hs i 1 n / (FreeProduct.mix L α hα hs).prob n 1)
-      atTop (𝓝 l) := by
-  choose lim hlim using h
-  refine ⟨∑ s, (L i).w s * lim (Monoid.CoprodI.of ((L i).g s))⁻¹, ?_⟩
-  have h1 : ∀ n, FreeProduct.H L α hα hs i 1 n / (FreeProduct.mix L α hα hs).prob n 1 =
-      ∑ s, (L i).w s * ((FreeProduct.mix L α hα hs).prob n (Monoid.CoprodI.of ((L i).g s))⁻¹ /
-        (FreeProduct.mix L α hα hs).prob n 1) := by
-    intro n
-    rw [FreeProduct.H_one, Finset.sum_div]
-    exact Finset.sum_congr rfl fun s _ => mul_div_assoc _ _ _
-  simp only [h1]
-  exact tendsto_finsetSum _ fun _ _ => tendsto_const_nhds.mul (hlim _)
-
-theorem not_srlp (y : Bool → Nml) (hF : (W y).Full) (hy : ∀ i N, ∃ n, N ≤ n ∧
-    wt y i * HW y i 1 n < 1 / 3 * (W y).prob (n + 1) 1) :
-    ¬ StrongRatioLimitProperty ((W y).prob 1) := by
-  intro h
+/-- **Some quotient swings by the factor 2**, if each door is used seldom at infinitely many times. -/
+theorem exists_swings (y : Bool → Nml) (hF : (W y).Full) (hS : (W y).Symm) (hy : ∀ i N, ∃ n, N ≤ n ∧
+    wt y i * HW y i 1 n < 3 / 10 * (W y).prob (n + 1) 1) :
+    ∃ x, Swings fun n => (W y).prob n x / (W y).prob n 1 := by
+  by_contra! hno
   obtain ⟨s, hs⟩ := hF.one
   have hpos : ∀ n, 0 < (W y).prob n 1 := fun n => (W y).prob_one_pos hs n
-  have hlim : ∀ x, ∃ l, Tendsto (fun n => (W y).prob n x / (W y).prob n 1) atTop (𝓝 l) := by
-    intro x
-    obtain ⟨l, hl⟩ := h 1 x x
-    refine ⟨l, hl.congr fun n => ?_⟩
-    rw [Law.stepProb_eq, Law.stepProb_eq, inv_one, one_mul, inv_mul_cancel]
-  have hH : ∀ i, ∃ l, Tendsto (fun n => wt y i * HW y i 1 n / (W y).prob n 1) atTop (𝓝 l) := by
+  -- the bounds for the quotients that belong to the steps
+  let st (i : Bool) (s : (fac (y i)).ι) : (W y).ι := (⟨i, s⟩ : Σ i, (fac (y i)).ι)
+  have h1 : ∀ (i : Bool) (s : (fac (y i)).ι), ∃ l, 0 < l ∧ ∀ᶠ n in atTop,
+      l ≤ (W y).prob n ((W y).g (st i s))⁻¹ / (W y).prob n 1 ∧
+        (W y).prob n ((W y).g (st i s))⁻¹ / (W y).prob n 1 ≤ 7 / 3 * l :=
+    fun i s => hS.exists_bounds hpos (st i s) (hno _)
+  choose l _ hl using h1
+  -- the bounds for the two doors
+  obtain ⟨A, hA⟩ : ∃ A : Bool → ℝ, ∀ i, A i = ∑ s, (fac (y i)).w s * l i s := ⟨_, fun _ => rfl⟩
+  have h2 : ∀ i, ∀ᶠ n in atTop, A i ≤ HW y i 1 n / (W y).prob n 1 ∧
+      HW y i 1 n / (W y).prob n 1 ≤ 7 / 3 * A i := by
     intro i
-    obtain ⟨l, hl⟩ := FreeProduct.exists_tendsto_H (fun i => fac (y i)) (wt y) (wt_pos y) (wt_sum y)
-      hlim i
-    exact ⟨wt y i * l, (hl.const_mul (wt y i)).congr fun _ => (mul_div_assoc _ _ _).symm⟩
-  choose l hl using hH
-  have hq : Tendsto (fun n => (W y).prob (n + 1) 1 / (W y).prob n 1) atTop
-      (𝓝 (l false + l true)) := by
-    refine ((hl false).add (hl true)).congr fun n => ?_
-    have h2 : (W y).prob (n + 1) 1 = wt y false * HW y false 1 n + wt y true * HW y true 1 n :=
-      (doors y).p_succ n
-    rw [← add_div, h2]
-  have hw : (W y).w s ≤ l false + l true :=
-    ge_of_tendsto' hq fun n => (le_div_iff₀ (hpos n)).2 ((W y).prob_succ_ge hs n 1)
-  have hthird : ∀ i, l i ≤ 1 / 3 * (l false + l true) := by
+    filter_upwards [eventually_all.2 (hl i)] with n hn
+    have h3 : HW y i 1 n = ∑ s, (fac (y i)).w s * (W y).prob n ((W y).g (st i s))⁻¹ :=
+      FreeProduct.H_one _ _ _ _ i n
+    rw [h3, Finset.sum_div, hA, Finset.mul_sum]
+    refine ⟨Finset.sum_le_sum fun s _ => ?_, Finset.sum_le_sum fun s _ => ?_⟩
+    · rw [mul_div_assoc]
+      exact mul_le_mul_of_nonneg_left (hn s).1 ((fac (y i)).w_pos s).le
+    · rw [mul_div_assoc, mul_left_comm]
+      exact mul_le_mul_of_nonneg_left (hn s).2 ((fac (y i)).w_pos s).le
+  -- each door has the smaller bound
+  have h4 : ∀ i, wt y i * A i < wt y (!i) * A (!i) := by
     intro i
-    refine le_of_tendsto_of_tendsto_of_frequently (hl i) (hq.const_mul (1 / 3)) ?_
-    refine frequently_atTop.2 fun N => ?_
-    obtain ⟨n, hn, h1⟩ := hy i N
-    refine ⟨n, hn, ?_⟩
-    show wt y i * HW y i 1 n / (W y).prob n 1 ≤ 1 / 3 * ((W y).prob (n + 1) 1 / (W y).prob n 1)
-    rw [← mul_div_assoc]
-    exact div_le_div_of_nonneg_right h1.le (hpos n).le
-  have h1 := hthird false
-  have h2 := hthird true
-  have h3 := (W y).w_pos s
-  linarith
+    obtain ⟨N, hN⟩ := eventually_atTop.1 ((h2 i).and (h2 (!i)))
+    obtain ⟨n, hn, h5⟩ := hy i N
+    obtain ⟨⟨h6, -⟩, -, h7⟩ := hN n hn
+    have h8 : (W y).prob (n + 1) 1 = wt y i * HW y i 1 n + wt y (!i) * HW y (!i) 1 n := by
+      have h9 : (W y).prob (n + 1) 1 = wt y false * HW y false 1 n + wt y true * HW y true 1 n :=
+        (doors y).p_succ n
+      cases i
+      · exact h9
+      · exact h9.trans (add_comm _ _)
+    rw [le_div_iff₀ (hpos n)] at h6
+    rw [div_le_iff₀ (hpos n)] at h7
+    have h10 := mul_le_mul_of_nonneg_left h6 (wt_pos y i).le
+    have h11 := mul_le_mul_of_nonneg_left h7 (wt_pos y (!i)).le
+    rw [h8] at h5
+    refine lt_of_mul_lt_mul_right ?_ (hpos n).le
+    linarith
+  exact lt_asymm (h4 false) (h4 true)
+
+/-- **The quotients of an aperiodic random walk can swing by the factor 2 for ever.** There is a
+group with a symmetric, lazy, aperiodic random walk with finitely many kinds of steps, and there are an
+element `x` and a number `a > 0`, such that `P^m_{x,1} / P^m_{1,1}` is less than `a` for infinitely many
+`m` and greater than `2 * a` for infinitely many `m`. -/
+theorem exists_swinging_quotient :
+    ∃ (G : Type) (_ : Group G) (μ : G → ℝ),
+      IsStepLaw μ ∧ (∀ g, μ g⁻¹ = μ g) ∧ 0 < μ 1 ∧ IsAperiodic μ ∧
+        ∃ (x : G) (a : ℝ), 0 < a ∧
+          (∃ᶠ m in atTop, stepProb μ m x 1 / stepProb μ m 1 1 < a) ∧
+          (∃ᶠ m in atTop, 2 * a < stepProb μ m x 1 / stepProb μ m 1 1) := by
+  obtain ⟨y, hy⟩ := exists_pair
+  have hF : (W y).Full := FreeProduct.mix_full _ _ fun i => fac_full (y i)
+  have hS : (W y).Symm := FreeProduct.mix_symm _ _ fun i => fac_symm (y i)
+  obtain ⟨s, hs⟩ := hF.one
+  obtain ⟨x, a, ha, h1, h2⟩ := exists_swings y hF hS hy
+  have h3 : ∀ m, stepProb ((W y).prob 1) m x⁻¹ 1 / stepProb ((W y).prob 1) m 1 1 =
+      (W y).prob m x / (W y).prob m 1 := fun m => by
+    rw [Law.stepProb_eq, Law.stepProb_eq, inv_inv, mul_one, inv_one, one_mul]
+  refine ⟨Fp y, inferInstance, (W y).prob 1, hF.isStepLaw, hS.prob_one_inv,
+    (W y).prob_one_pos hs 1, hF.isAperiodic, x⁻¹, a, ha, ?_, ?_⟩
+  · simp only [h3]
+    exact h1
+  · simp only [h3]
+    exact h2
 
 /-- **Aperiodic random walks need not satisfy SRLP.** There is a group with a symmetric, lazy,
 aperiodic random walk with finitely many kinds of steps that does not have the strong ratio limit
@@ -426,12 +447,13 @@ theorem exists_not_strongRatioLimitProperty :
     ∃ (G : Type) (_ : Group G) (μ : G → ℝ),
       IsStepLaw μ ∧ (∀ g, μ g⁻¹ = μ g) ∧ 0 < μ 1 ∧ IsAperiodic μ ∧
         ¬ StrongRatioLimitProperty μ := by
-  obtain ⟨y, hy⟩ := exists_pair
-  have hF : (W y).Full := FreeProduct.mix_full _ _ fun i => fac_full (y i)
-  have hS : (W y).Symm := FreeProduct.mix_symm _ _ fun i => fac_symm (y i)
-  obtain ⟨s, hs⟩ := hF.one
-  exact ⟨Fp y, inferInstance, (W y).prob 1, hF.isStepLaw, hS.prob_one_inv,
-    (W y).prob_one_pos hs 1, hF.isAperiodic, not_srlp y hF hy⟩
+  obtain ⟨G, _, μ, h₁, h₂, h₃, h₄, x, a, ha, h₅, h₆⟩ := exists_swinging_quotient
+  refine ⟨G, inferInstance, μ, h₁, h₂, h₃, h₄, fun h => ?_⟩
+  obtain ⟨L, hL⟩ := h x 1 1
+  have h₇ : L ≤ a := le_of_tendsto_of_frequently hL (h₅.mono fun _ h => h.le)
+  have h₈ : L ∈ Set.Ici (2 * a) :=
+    isClosed_Ici.mem_of_frequently_of_tendsto (h₆.mono fun _ h => Set.mem_Ici.2 h.le) hL
+  linarith [Set.mem_Ici.1 h₈]
 
 /-- The answer to the question in the form in which it was asked. -/
 theorem not_forall_aperiodic_strongRatioLimitProperty :
