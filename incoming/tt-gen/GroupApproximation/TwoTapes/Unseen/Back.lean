@@ -8,9 +8,7 @@ import GroupApproximation.TwoTapes.Unseen.Ten
 The hotel has the rooms and copies of the theorem "Cheap copies look commutative", for every number of rooms, and each `s_+` is a
 product of at most five elements of `S`.  A product `e` of the two mirrors `f` and `f'` carries room `0` to the next room, and the
 check `e z₀ e⁻¹` of the next room does not notice the switch in room `0`.  So the hotel is a special case of
-`unseen_of_cheapCopies`: no imitation sees `c`, for either ruler.
-
-The theorem "Cheap copies look commutative" is an argument here, `H`.  It is proved in other files.
+`unseen`: no imitation sees `c`, for either ruler.
 -/
 
 open Filter Topology
@@ -46,14 +44,14 @@ theorem exists_rooms {ε : ℝ} (hε : 0 < ε) :
   rw [mul_comm]
   exact_mod_cast h3
 
-/-- **No imitation of the hotel sees `c`,** for either ruler, if cheap copies look commutative. -/
-theorem cg_unseen (H : CheapCopies) :
+/-- **No imitation of the hotel sees `c`,** for either ruler. -/
+theorem cg_unseen :
     (∀ φ : Text.Seq (hotelGroup L e), φ.IsOpModel →
         Tendsto (fun n => ‖(φ.map n (cg L e) : Mat (φ.d n)) - 1‖) atTop (𝓝 0)) ∧
       ∀ φ : Text.Seq (hotelGroup L e), φ.IsModel →
         Tendsto (fun n => mnorm ((φ.map n (cg L e) : Mat (φ.d n)) - 1)) atTop (𝓝 0) := by
   obtain ⟨g, hg, h⟩ := exists_carry L e
-  exact unseen_of_cheapCopies H (rules L e).s_sq (rules L e).σ_sq (mirror_comm L e) (fun ε hε => exists_rooms L e hε)
+  exact unseen (rules L e).s_sq (rules L e).σ_sq (mirror_comm L e) (fun ε hε => exists_rooms L e hε)
     (rules L e).c_comm (rules L e).c_sq (rules L e).c_eq (rules L e).z₀_mem (rules L e).z₀_sq (rules L e).x_sq hg h
 
 end GroupApproximation.TwoTapes.Unseen

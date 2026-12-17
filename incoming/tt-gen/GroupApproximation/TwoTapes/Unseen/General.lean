@@ -1,3 +1,4 @@
+import GroupApproximation.TwoTapes.Crew.Cheap
 import GroupApproximation.TwoTapes.Unseen.Linear
 import GroupApproximation.TwoTapes.Unseen.Statement
 
@@ -11,10 +12,10 @@ with `e z e⁻¹` for some `e` in `A`.  Then no imitation of `G` sees `c`, for e
 
 * `tendsto_of_comm`: in the limit `e` and `z` commute, so `z` and `e z e⁻¹` have nearly the same matrix.  But `e z e⁻¹` commutes
   with `x`, and `z x = c x z`.  So the matrix of `c` is nearly `1`.  This is the case of the average norm;
-* `unseen_of_cheapCopies`: both cases.  By the first one, `c` stays away from `-1` in every good enough model for the average
+* `unseen`: both cases.  By the first one, `c` stays away from `-1` in every good enough model for the average
   norm, and so in every good enough model for the operator norm.
 
-The theorem "Cheap copies look commutative" is an argument here, `H`.  It is proved in other files.
+The theorem "Cheap copies look commutative" is `TwoTapes.Crew.cheapCopies`.
 -/
 
 open Filter Topology
@@ -74,7 +75,7 @@ theorem tendsto_of_comm {φ : Text.Seq G} (hφ : φ.IsModel) {e z z' x c : G} (h
   linarith
 
 /-- **A move that nobody sees,** in every group with cheap copies, for either ruler. -/
-theorem unseen_of_cheapCopies (H : CheapCopies) {S : Type} [Fintype S] [Countable G] {s : S → G} {σ : G}
+theorem unseen {S : Type} [Fintype S] [Countable G] {s : S → G} {σ : G}
     (hs : ∀ t, s t * s t = 1) (hσ : σ * σ = 1)
     (hA : ∀ a ∈ Subgroup.closure (Set.range s), ∀ b ∈ Subgroup.closure (Set.range s), Commute a (σ * b * σ))
     (hrooms : ∀ ε : ℝ, 0 < ε → ∃ n l : ℕ, 1 ≤ n ∧ (l : ℝ) ≤ ε * √n ∧ Nonempty (Rooms s σ n l))
@@ -89,7 +90,7 @@ theorem unseen_of_cheapCopies (H : CheapCopies) {S : Type} [Fintype S] [Countabl
     rw [hcz]
     simp only [mul_assoc, h4, hz2, mul_one]
   have h5 : ∀ φ : Text.Seq G, φ.IsModel → Tendsto (fun n => mnorm ((φ.map n c : Mat (φ.d n)) - 1)) atTop (𝓝 0) :=
-    fun φ hφ => tendsto_of_comm hφ h1 hxe.eq.symm h3 (H S G s σ hs hσ hA hrooms φ hφ e he z hz)
+    fun φ hφ => tendsto_of_comm hφ h1 hxe.eq.symm h3 (TwoTapes.Crew.cheapCopies S G s σ hs hσ hA hrooms φ hφ e he z hz)
   exact ⟨fun φ hφ => tendsto_of_awayOp (awayFromMinusOne_of_unseen hc2 (fun g => (hc g).eq) h5).awayOp hφ, h5⟩
 
 end GroupApproximation.TwoTapes.Unseen
