@@ -7,7 +7,7 @@ A list, begun on 16 December 2026. These are questions that we expect not to ans
 | question | state | page |
 |---|---|---|
 | Is there a property of the group itself that holds exactly for the sofic groups? | two attempts failed, and it is written down where; one half stopped unfinished | `soficity-can-be-seen-in-the-group-itself` |
-| What are all amenable groups made of? | in work | `a-table-of-building-blocks-for-amenable-groups` |
+| What are all amenable groups made of? | open. One road is closed: with Day's four operations no countable list is enough | `a-table-of-building-blocks-for-amenable-groups`, `no-countable-list-generates-all-amenable-groups` |
 | If orbits look ordered to every measure, are they ordered at every point? (B. Weiss) | in work; so far a reformulation only | `measure-hyperfinite-relations-are-hyperfinite` |
 | Can every infinite homogeneous world host a computer that works although all its parts fail at random? | in work; if the written parts are right, only the amenable groups in which every element has finite order are left. These parts have no second reader yet | `every-infinite-homogeneous-world-computes-despite-noise` |
 | Do all actions of a group with property (T) have the same price, one? | three roads written down, none walked | `fpbs-kazhdan-groups-have-fixed-price-one` |

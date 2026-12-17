@@ -18,4 +18,5 @@ In the space of marked groups the amenable groups are a simple set: for each `n`
 
 ## Attempts
 
-- 16 December 2026: in work. Nothing is claimed.
+- **Day's four operations and countable lists: no** (16 December 2026). No countable list of countable amenable groups gives all of them by subgroups, quotients, extensions and directed unions: `no-countable-list-generates-all-amenable-groups`. Some lists with uncountably many entries are ruled out too: those whose entries carry a certificate, from a countable set, that finitely many words in the generators refute if it is false (Theorem 4 there).
+- **Still open.** Other operations. And whether the simple amenable groups are such a list.
