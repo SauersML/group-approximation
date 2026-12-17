@@ -132,6 +132,4 @@ Lean checks all three theorems from its three standard axioms, with nothing else
 and counterexamples. An AI agent that had no part in the proof compared the first statement with the printed questions, and
 the definitions in the second with the usual ones. No human expert has reviewed this work.
 
-*This form of the Lean proof has not been compiled yet. Until this line is gone, the sentence on Lean above is not yet true.*
-
 Released under the Apache License 2.0; see [`LICENSE`](LICENSE).
