@@ -27,6 +27,7 @@ Each page says itself whether somebody other than its author has read the proof.
 - `gem-every-compact-imitation-is-one-of-two`: **the theorem that ties all rulers together**: a finitely generated group with any nontrivial imitation by compact groups has a nontrivial quotient that is hyperlinear or weakly sofic. Through the route `gem-all-imitations-die-when-two-do` only finite groups are left.
 - `gem-fixed-price-in-every-compact-group`: open: one number `k` such that `c` is always a product of `k` broken rules. The same question without errors and distances.
 - `gem-two-guests-get-the-same-key`: open, and mostly closed: infinitely many guests, finitely many keys. Implies the last one. Impossible if all guests are neighbours of each other.
+- `gem-empty-hotel-has-no-rank-models`: open: the same for the eight shuffles of the hotel. If they have no rank models over finite fields, the hotel itself lacks all five properties, by the route `gem-five-imitations-by-the-hotel-itself`.
 - `gem-four-gears-in-large-matrices-collapse`: open: Higman's four relations force large matrices over finite fields to be near `1` in rank. Then some group is not weakly sofic, by the route `gem-four-gears-give-a-non-weakly-sofic-group`.
 - `gem-halting-width-gap`: open: from every program compute a puzzle that is cheap in all finite worlds if the program never stops. Implies this page by the route `gem-all-imitation-from-halting-gap`.
 - `gem-burnside-for-rank-models-over-finite-fields`: open: no infinite finitely generated group of some exponent has rank models over finite fields. Then some group is not weakly sofic, by the route `gem-non-weakly-sofic-from-rank-burnside`.
@@ -38,6 +39,7 @@ Each page says itself whether somebody other than its author has read the proof.
 
 - `gem-every-distance-inequality-is-bounded-width`: an inequality that holds for all distances says that one word is a product of boundedly many conjugates of the others. Nothing cleverer exists.
 - `gem-five-imitations-are-one-sentence`: all five properties say in different words that the group sits in a quotient of a product of compact groups. A word with a fixed price excludes exactly this.
+- `gem-one-definition-and-the-usual-five`: one short definition covers the usual ones of all five properties.
 - `gem-movement-at-most-m-times-mistakes`: for each of five rulers, a word dies in all imitations exactly if it moves at most `m` times as much as the rules are broken.
 - `gem-two-laws-of-a-finite-world`: a finite world obeys two laws, fair prices and no infinite crowd. Without either of them everything can be imitated.
 - `gem-weakly-sofic-burnside-is-a-rank-question`: for groups of a fixed exponent, weak soficity is a question about ranks over finite fields.
@@ -58,6 +60,7 @@ Each page says itself whether somebody other than its author has read the proof.
 - `gem-only-the-perfect-core-can-fail`: a group is weakly sofic exactly if its largest perfect subgroup is. So only perfect groups matter.
 - `gem-dead-part-is-perfect`: what dies in all weakly sofic imitations is a perfect subgroup. A central, abelian or soluble part never dies alone.
 - `gem-empty-hotel-decides-weak-soficity`: for weak soficity the switches, checks and sign of the hotel do no work. Only its eight shuffles of rooms count, and for them the question is open.
+- `gem-empty-hotel-is-simple`: these eight shuffles generate a simple group. So the question about them is a question about ranks.
 - `gem-empty-hotel-all-or-nothing`: in these eight shuffles every normal subgroup except `1` contains all programs. So one generator decides.
 - `gem-weakly-sofic-epimorphisms-are-onto`: in weakly sofic groups a subgroup never determines an element outside it. So glueing two copies along a subgroup finds nothing.
 - `gem-rigid-norms-do-not-stop-imitation`: a group with almost only one length can still be a union of finite groups.
