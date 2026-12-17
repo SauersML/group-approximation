@@ -21,7 +21,7 @@ the answer yes. In a LERF group every subgroup is such a limit, so the converse 
 approximation of all subgroups, one at a time, does not make a group stable. A. Levit and A. Lubotzky
 [proved](https://arxiv.org/abs/1909.11842) that wreath products of two finitely generated abelian groups,
 which are LERF, are P-stable. T. Zheng [proved it](https://arxiv.org/abs/1901.04428) for the Grigorchuk
-group, about which Becker, Lubotzky and Thom had asked as well, and H. Ishikura
+group, which is LERF too and about which Becker, Lubotzky and Thom had asked as well, and H. Ishikura
 [for free metabelian groups](https://arxiv.org/abs/2301.07586), which are LERF by a theorem of
 R. C. Alperin. The group here becomes one of the wreath products when its centre is divided out. So a central
 extension can destroy stability and keep LERF.
@@ -59,11 +59,11 @@ A central element `g` is hidden behind another element `e`. Almost actions can f
 * **Stability in permutations** begins with L. Glebsky and L. M. Rivera, *Almost solutions of equations in
   permutations* (Taiwanese J. Math. 13, 2009), and G. Arzhantseva and L. Paunescu, *Almost commuting
   permutations are near commuting permutations* (J. Funct. Anal. 269, 2015). They show that a sofic
-  P-stable group is residually finite; step 2 has the same pattern. That an element can be a product of few
-  conjugates of `e` in every finite quotient without lying in the normal closure of `e` is the kind of
-  obstruction that Glebsky and Rivera study for free groups (*Sofic groups and profinite topology on free
-  groups*, J. Algebra 320, 2008, Theorem 4.3). Becker, Lubotzky and Thom extended it
-  to almost normal subgroups and applied it to groups of H. Abels. C. Eckhardt
+  P-stable group is residually finite; step 2 has the same pattern. Becker, Lubotzky and Thom extended it
+  to almost normal subgroups and applied it to groups of H. Abels. That an
+  element can be a product of few conjugates of `e` in every finite quotient without lying in the normal
+  closure of `e` is the kind of obstruction that Glebsky and Rivera study for free groups (*Sofic groups and
+  profinite topology on free groups*, J. Algebra 320, 2008, Theorem 4.3). C. Eckhardt
   ([2025](https://arxiv.org/abs/2501.07791)) and C. Eckhardt and T. Shulman
   ([2022](https://arxiv.org/abs/2207.01089)) have related examples for matrices.
 * **The group.** The nearest known groups are central extensions of a lamplighter group in which two lamps
