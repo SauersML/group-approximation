@@ -1,0 +1,2 @@
+# single-imports, 2026-12-17 13:16: Trial of single Mathlib imports, lane single-imports
+GroupApproximation.Ising.PlusStart
