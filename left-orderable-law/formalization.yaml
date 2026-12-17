@@ -292,8 +292,9 @@ sources:
       Sb. Math. 216 (2025), 1495-1527
     relationship: background
     note: >-
-      Criteria for groups on the line in terms of free subgroups, under additional hypotheses. Known to us
-      from excerpts.
+      For a group that acts on the line with a nonempty minimal set, a quotient is abelian or contains a free
+      subsemigroup on two generators (Theorem 6), with criteria for it to be metabelian. A law excludes free
+      subgroups but not free subsemigroups. Known to us from the page of the journal.
 
   - title: "When is a right orderable group locally indicable?"
     authors: [Patrizia Longobardi, Mercede Maj, Akbar Rhemtulla]
