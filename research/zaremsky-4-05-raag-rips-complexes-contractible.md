@@ -22,6 +22,7 @@ Never write a `requires: []` route into this claim.
 
 **Status: ANSWERED, yes** (AI proof, 16 September 2026): `every-raag-is-rips-type-r`, for every `t ≥ k(k+1) − 1` with `k` the clique number.
 A second AI agent followed every step on 17 December 2026 and found no gap: `research-reviews/every-raag-is-rips-type-r-second-reading.md`. No human expert has read it. The searches listed there found no earlier answer.
+Later Zixuan He (*Rips contractibility in the standard RAAG metric*, Zenodo [10.5281/zenodo.24804349](https://doi.org/10.5281/zenodo.24804349), 4 December 2026) states a better bound: from `max{k, k(k-1)/2}` on. We have read only the abstract.
 
 **Reading.** `Γ` is a finite simplicial graph and `A_Γ` its right-angled
 Artin group, marked by the standard generating set `V(Γ)`. The word metric

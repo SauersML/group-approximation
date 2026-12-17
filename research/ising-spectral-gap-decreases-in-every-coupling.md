@@ -16,7 +16,7 @@ Asked in D. A. Levin, Y. Peres and E. L. Wilmer, [Markov Chains and Mixing Times
 
 Weights `exp(sum J_xy s_x s_y)` with `J_xy >= 0`; each spin `x` is refreshed from its law given the others, at rate `r_x`. (In the book all rates are equal. All that we saw points to the same answer for all rates.) Is the gap non-increasing in each `J_xy`? A yes contains the questions about the temperature and about added edges.
 
-The book's still more general question, about the distance `dbar(t)` at a fixed time, has the answer [no](a-stronger-ising-bond-can-lower-the-mixing-distance.md).
+The book's still more general question, about the distance `dbar(t)` at a fixed time, has the answer [no](a-stronger-ising-bond-can-lower-the-mixing-distance.md). It was first given by Yitzchak Shmalo in November 2026; that page has the references.
 
 ## What is known
 

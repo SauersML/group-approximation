@@ -18,5 +18,7 @@ PROVER: mix-monotone
 
 ## Names and versions on main
 
-- `a-stronger-ising-bond-can-lower-the-mixing-distance`: sha256 `063b8460093e6b4ad14ddd9efa6870a74b257f79f46d19e19801ee0848f81f61`
+- `a-stronger-ising-bond-can-lower-the-mixing-distance`: sha256 `f94575bbe9567e5c8f72fc240c942b725dec64367b2a7eba83a29384c343031c`
 - `a-stronger-ising-bond-can-lower-the-mixing-distance-proof`: sha256 `3e1b8656f9369d1f80d846ff6603ca28582770dac448857994994bf19363e423`
+
+Later on 17 December 2026 the claim page got a credit: Yitzchak Shmalo answered the same question before, in November 2026, on the same path (read as an abstract only). The statement and the proof did not change. This review did not judge priority.

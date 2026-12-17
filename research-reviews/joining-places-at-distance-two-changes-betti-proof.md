@@ -70,7 +70,7 @@ So the number can move in both directions. This also gives a second and better-k
 
 **A2. "The number is safe exactly where one can count fairly between places."** "Exactly" is not proved, and it contradicts open problem 3. It is false if the number is 0: for the Diestel–Leader graphs both forests agree (P. Tang), so the number is 0 before and after. Write "wherever". In "Why it works" the words "it does so exactly if" have the same problem.
 
-**A3. Credit for item 2.** "In essence part of this theory" is too weak. The item is known. D. Gaboriau says in the cited paper that his number of a unimodular transitive graph can be read as the first `L²` Betti number of any closed transitive group of automorphisms. H. D. Petersen, *L²-Betti numbers of locally compact groups*, arXiv:1104.3294, Theorem 5.22, proves this. Both graphs have the same group and the same stabilizers, so item 2 follows. The formula `2β + 2` for unimodular graphs is stated in R. Lyons, Y. Peres and O. Schramm, *Minimal spanning forests*, arXiv:math/0412263, in the proof of Corollary 3.24. Cite these and say "known; we give a short direct proof".
+**A3. Credit for item 2.** "In essence part of this theory" is too weak. The item is known. D. Gaboriau says in the cited paper that the number there of a unimodular transitive graph can be read as the first `L²` Betti number of any closed transitive group of automorphisms. H. D. Petersen, *L²-Betti numbers of locally compact groups*, arXiv:1104.3294, Theorem 5.22, proves this. Both graphs have the same group and the same stabilizers, so item 2 follows. The formula `2β + 2` for unimodular graphs is stated in R. Lyons, Y. Peres and O. Schramm, *Minimal spanning forests*, arXiv:math/0412263, in the proof of Corollary 3.24. Cite these and say "known; we give a short direct proof".
 
 **A4. "Connected" in section 3.** The page assumes that `K` is connected, but "Other sizes" uses the formula for children that are not joined. Connectedness is not needed. Delete it, and say "all eigenvectors except the constant one" instead of "`λ ≠ 0`".
 
@@ -84,7 +84,7 @@ So the number can move in both directions. This also gives a second and better-k
 4. Item 2: say that the group is closed in the group of all permutations of the vertices (first report).
 5. Item 3: "by any transitive group" should be "by an arbitrary transitive group".
 6. "Whether the number is zero does not change": the reason is hard to read. Say that the wired forest has expected degree 2 on every infinite transitive graph. So the number is 0 exactly if both forests agree, that is, if there are no harmonic functions with finite energy except constants. By Soardi this is the same for `X` and `X²`.
-7. A. Thom's result is stated for generating sets with repetitions. He also reports that the dependence was known before for some groups. Add this.
+7. A. Thom's result is stated for generating sets with repetitions. The paper also reports that the dependence was known before for some groups. Add this.
 8. The second program leaves out the rim edges on the lowest level, so its pieces are not the induced ones of the proof (first report). The limit is the same. Say so in the program.
 9. `P` and `F` are each used for two things. Rename one of each (first report).
 10. In the picture the fourth rim edge of each small wheel runs close to the hub and looks like a spoke (first report).
@@ -129,3 +129,10 @@ The prover changed both pages. The numbered points A1 to A5 and B1 to B10 above 
 **How independent this is.** The example in item 4 came from me. The proof and the program on the page were written by the prover, and I checked them. So two parties have checked item 4, but no reader who had no part in it.
 
 I found no error in the changed pages.
+
+**Later on 17 December 2026.** An earlier answer was found after this review: Alec Kriebel, October 2026, with the grandparent graph (read as an abstract only). So the example in item 4 is not the first of its kind, and the sentence "I found none" under "Earlier answers" is out of date. The claim page now names that work, and its title is about the graph where the number goes up. The mathematics on both pages did not change. Two pronouns in this review were replaced. The list below names the versions on main.
+
+## Names and versions on main
+
+- `joining-places-at-distance-two-changes-betti`: sha256 `3534ea8df58f5260065ad70d45be200f367411b9efa38a2866c83ac504614c29`
+- `joining-places-at-distance-two-changes-betti-proof`: sha256 `fb671c8be7c80f7dcd57ecd359da4d591d29701d73a5e3e20f2499b118576ca2`

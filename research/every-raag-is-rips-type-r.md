@@ -14,7 +14,7 @@ the standard generators, is contractible.
 **Status: PROVED** (AI proof, 16 September 2026) by `every-raag-is-rips-type-r-via-jensen-helly`, with `r_0 = k(k+1) − 1`, where `k` is the
 size of a largest clique in `Γ`. A second AI agent followed every step on 17 December 2026 and found no gap: `research-reviews/every-raag-is-rips-type-r-second-reading.md`. No human expert has read it. The searches listed there found no earlier answer. Known before:
 `Z^n` (Virk, arXiv:2405.09134) and the triangle-free case (Li and Sánchez Saldaña, arXiv:2608.24279). In August 2026 Hulbert and
-Zaremsky (arXiv:2608.25614) call the general question open.
+Zaremsky (arXiv:2608.25614) call the general question open. Later Zixuan He (*Rips contractibility in the standard RAAG metric*, Zenodo [10.5281/zenodo.24804349](https://doi.org/10.5281/zenodo.24804349), 4 December 2026) states a better bound: from `max{k, k(k-1)/2}` on. We have read only the abstract.
 
 This is the affirmative answer to Zaremsky Problem 4.5
 (`zaremsky-4-05-raag-rips-complexes-contractible`). Its negation is
