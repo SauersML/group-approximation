@@ -128,8 +128,10 @@ noncomputable def lev (x : X) : ℕ := sInf {l | ∀ l' ≥ l, ¬ O.act K r q l'
 variable {O K r q}
 
 theorem not_act_of_lev_le {x : X} (h : O.good K r q x) {l : ℕ} (hl : O.lev K r q x ≤ l) :
-    ¬ O.act K r q l x :=
-  Nat.sInf_mem (s := {l | ∀ l' ≥ l, ¬ O.act K r q l' x}) h l hl
+    ¬ O.act K r q l x := by
+  have h1 : ∀ l' ≥ O.lev K r q x, ¬ O.act K r q l' x :=
+    Nat.sInf_mem (s := {l | ∀ l' ≥ l, ¬ O.act K r q l' x}) h
+  exact h1 l hl
 
 theorem act_of_lev_eq_succ {x : X} (h : O.good K r q x) {l : ℕ} (hl : O.lev K r q x = l + 1) :
     O.act K r q l x := by
@@ -254,17 +256,18 @@ noncomputable def Odometer.levelData {β : Type*} {g : FreeGroup β} {X : Type*}
   len l := 2 ^ (K * l)
   idx := O.idx K r q
   pick := O.pick K r q
-  idx_lt x := O.res_lt _ _
+  idx_lt _ := O.res_lt _ _
   inside x i h0 h1 := by
     have h1' : (O.res (K * O.lev K r q x) x : ℤ) + i < 2 ^ (K * O.lev K r q x) := by
-      exact_mod_cast h1
+      have h3 : (O.res (K * O.lev K r q x) x : ℤ) + i < ((2 ^ (K * O.lev K r q x) : ℕ) : ℤ) := h1
+      rwa [Nat.cast_pow, Nat.cast_ofNat] at h3
     have h2 : O.lev K r q (g ^ i • x) = O.lev K r q x :=
       Odometer.lev_eq_of_same (hgood _) (hgood _) ⟨i, rfl, h0, h1'⟩
     refine ⟨?_, h2⟩
     show (O.res (K * O.lev K r q (g ^ i • x)) (g ^ i • x) : ℤ) = _
     rw [h2]
     exact O.res_smul_of_mem h0 h1'
-  next x hx := Odometer.idx_next hgood hx
+  next _ hx := Odometer.idx_next hgood hx
   le_pick y hy := (Odometer.choosable_pick (hgood y) hy).1
   pick_lt y hy := (Odometer.choosable_pick (hgood y) hy).2.1
   pick_good y hy p hp hpg := by
@@ -293,14 +296,14 @@ theorem measurable_dep_nat {f : ℕ → X → ℕ} {n : X → ℕ} (hf : ∀ i, 
 
 theorem measurable_sInf_nat {P : ℕ → X → Prop} (hP : ∀ i, Measurable (P i)) :
     Measurable fun x => sInf {i | P i x} := by
-  classical
   refine measurable_to_countable' fun c => ?_
   have h : (fun x => sInf {i | P i x}) ⁻¹' {c} =
       {x | (P c x ∧ ∀ i : ℕ, i < c → ¬ P i x) ∨ (c = 0 ∧ ∀ i, ¬ P i x)} := by
     ext x
     rw [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_setOf_eq]
     constructor
-    · intro hc
+    · intro hc'
+      have hc : sInf {i | P i x} = c := hc'
       by_cases hne : {i | P i x}.Nonempty
       · refine Or.inl ⟨?_, fun i hi hP' => ?_⟩
         · have := Nat.sInf_mem hne
@@ -321,8 +324,10 @@ theorem measurable_sInf_nat {P : ℕ → X → Prop} (hP : ∀ i, Measurable (P 
       · have : {i | P i x} = ∅ := Set.eq_empty_iff_forall_notMem.2 h2
         rw [this, Nat.sInf_empty]
   rw [h]
-  exact measurableSet_setOf.2 (((hP c).and (Measurable.forall fun i =>
-    measurable_const.imp (hP i).not)).or (measurable_const.and (Measurable.forall fun i => (hP i).not)))
+  have h1 : Measurable fun x => ∀ i : ℕ, i < c → ¬ P i x :=
+    Measurable.forall fun i => measurable_const.imp (hP i).not
+  have h2 : Measurable fun x => ∀ i : ℕ, ¬ P i x := Measurable.forall fun i => (hP i).not
+  exact measurableSet_setOf.2 (((hP c).and h1).or (measurable_const.and h2))
 
 namespace Odometer
 
@@ -332,7 +337,7 @@ variable {Γ : Type*} [Group Γ] {g : Γ} [MulAction Γ X] {O : Odometer g X}
 include hres
 
 theorem measurable_mark (K l : ℕ) : Measurable (O.mark K l) :=
-  measurableSet_setOf.1 (hres (K * l + l) (MeasurableSet.of_discrete (s := {u | u < 2 ^ (K * l)})))
+  measurableSet_setOf.1 (hres (K * l + l) (MeasurableSet.of_discrete (s := {u : ℕ | u < 2 ^ (K * l)})))
 
 include hact
 
@@ -342,24 +347,31 @@ theorem measurable_shift {P : X → Prop} (hP : Measurable P) (m : ℕ) (i : ℤ
 
 variable (K r : ℕ) {d : ℕ} (q : Fin d → Γ)
 
-theorem measurable_cand (l : ℕ) : Measurable (O.cand K r q l) :=
-  Measurable.forall fun j => measurableSet_setOf.1 (((hres (K * (l + 1) + (l + 1))).comp (hact (q j)))
-    (MeasurableSet.of_discrete (s := {u | u ∈ middle K r l})))
+theorem measurable_cand (l : ℕ) : Measurable (O.cand K r q l) := by
+  show Measurable fun x => ∀ j : Fin d, O.res (K * (l + 1) + (l + 1)) (q j • x) ∈ middle K r l
+  exact Measurable.forall fun j => measurableSet_setOf.1
+    (((hres (K * (l + 1) + (l + 1))).comp (hact (q j)))
+      (MeasurableSet.of_discrete (s := {u : ℕ | u ∈ middle K r l})))
 
-theorem measurable_bad (l : ℕ) : Measurable (O.bad K r q l) :=
-  Measurable.forall fun i => measurable_const.imp (measurable_const.imp
+theorem measurable_bad (l : ℕ) : Measurable (O.bad K r q l) := by
+  show Measurable fun x => ∀ i : ℕ, r ≤ i → i + r < 2 ^ (K * l) →
+    ¬ O.cand K r q l (g ^ ((i : ℤ) - (O.res (K * l) x : ℤ)) • x)
+  exact Measurable.forall fun i => measurable_const.imp (measurable_const.imp
     (measurable_shift hres hact (measurable_cand hres hact K r q l) (K * l) i).not)
 
-theorem measurable_act (l : ℕ) : Measurable (O.act K r q l) :=
-  (measurable_mark hres K (l + 1)).or (Measurable.exists fun i => measurable_const.and
+theorem measurable_act (l : ℕ) : Measurable (O.act K r q l) := by
+  show Measurable fun x => O.mark K (l + 1) x ∨ ∃ i : ℕ, i < 2 ^ (K * (l + 1)) ∧
+    O.bad K r q l (g ^ ((i : ℤ) - (O.res (K * (l + 1)) x : ℤ)) • x)
+  exact (measurable_mark hres K (l + 1)).or (Measurable.exists fun i => measurable_const.and
     (measurable_shift hres hact (measurable_bad hres hact K r q l) (K * (l + 1)) i))
 
-theorem measurable_good : Measurable (O.good K r q) :=
-  Measurable.exists fun _ => Measurable.forall fun l' => measurable_const.imp
+theorem measurable_good : Measurable (O.good K r q) := by
+  show Measurable fun x => ∃ l, ∀ l' ≥ l, ¬ O.act K r q l' x
+  exact Measurable.exists fun _ => Measurable.forall fun l' => measurable_const.imp
     (measurable_act hres hact K r q l').not
 
 theorem measurable_lev : Measurable (O.lev K r q) :=
-  measurable_sInf_nat fun _ => Measurable.forall fun l' => measurable_const.imp
+  measurable_sInf_nat (P := fun l x => ∀ l' ≥ l, ¬ O.act K r q l' x) fun _ => Measurable.forall fun l' => measurable_const.imp
     (measurable_act hres hact K r q l').not
 
 theorem measurable_idx : Measurable (O.idx K r q) :=
@@ -367,8 +379,8 @@ theorem measurable_idx : Measurable (O.idx K r q) :=
     (measurable_lev hres hact K r q)
 
 theorem measurable_pick : Measurable (O.pick K r q) :=
-  measurable_sInf_nat fun i => measurable_dep
-    (P := fun l x => r ≤ i ∧ i + r < 2 ^ (K * l) ∧ O.cand K r q l (g ^ i • x))
+  measurable_sInf_nat (P := fun i x => O.choosable K r q i x) fun i => measurable_dep
+    (n := O.lev K r q) (P := fun l x => r ≤ i ∧ i + r < 2 ^ (K * l) ∧ O.cand K r q l (g ^ i • x))
     (fun l => measurable_const.and (measurable_const.and
       ((measurable_cand hres hact K r q l).comp (hact _)))) (measurable_lev hres hact K r q)
 

@@ -113,7 +113,6 @@ theorem sup_pull (hS : S ≤ MulAction.orbitRel Γ X)
     | refl y =>
       intro a b h1 h2
       rw [smul_cancel_of_free hfree (h1.symm.trans h2)]
-      exact Setoid.refl' _ b
     | symm y z _ ih => exact fun a b h1 h2 => Setoid.symm' _ (ih b a h2 h1)
     | trans y z w h1 _ ih1 ih2 =>
       intro a b e1 e2

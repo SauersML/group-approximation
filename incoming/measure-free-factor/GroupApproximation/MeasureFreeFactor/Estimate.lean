@@ -25,12 +25,12 @@ variable {Γ : Type*} [Group Γ] {g : Γ} {X : Type*} [MulAction Γ X] [Measurab
 
 theorem real_mark (hU : O.IsUniform μ) (K l : ℕ) : μ.real {x | O.mark K l x} = (1 / 2 : ℝ) ^ l := by
   have h := hU Unit Unit (fun _ _ => 1) (fun _ _ _ _ _ => ⟨rfl, rfl⟩) (K * l + l)
-    (Fintype.piFinset fun _ => Fintype.piFinset fun _ => Finset.range (2 ^ (K * l))) (by
+    (Fintype.piFinset fun _ : Unit => Fintype.piFinset fun _ : Unit => Finset.range (2 ^ (K * l))) (by
       intro h hh i j
       have h1 := Finset.mem_range.1 (Fintype.mem_piFinset.1 (Fintype.mem_piFinset.1 hh i) j)
       exact h1.trans_le (Nat.pow_le_pow_right two_pos (Nat.le_add_right _ _)))
   have hset : {x | O.mark K l x} = {x | (fun (_ _ : Unit) => O.res (K * l + l) ((1 : Γ) • x)) ∈
-      Fintype.piFinset fun _ => Fintype.piFinset fun _ => Finset.range (2 ^ (K * l))} := by
+      Fintype.piFinset fun _ : Unit => Fintype.piFinset fun _ : Unit => Finset.range (2 ^ (K * l))} := by
     ext x
     rw [Set.mem_setOf_eq, Set.mem_setOf_eq, Fintype.mem_piFinset]
     constructor
@@ -57,7 +57,7 @@ theorem real_fail (hU : O.IsUniform μ) {N d : ℕ} (z : Fin N → Fin d → Γ)
   have h := hU (Fin N) (Fin d) z hz m
     (Fintype.piFinset fun _ : Fin N => (Fintype.piFinset fun _ : Fin d => Finset.range (2 ^ m)) \
       Fintype.piFinset fun _ : Fin d => U)
-    (fun h hh i j => Finset.mem_range.1 (Fintype.mem_piFinset.1
+    (fun _ hh i j => Finset.mem_range.1 (Fintype.mem_piFinset.1
       (Finset.mem_sdiff.1 (Fintype.mem_piFinset.1 hh i)).1 j))
   have hset : {x | ∀ i, ∃ j, O.res m (z i j • x) ∉ U} = {x | (fun i j => O.res m (z i j • x)) ∈
       Fintype.piFinset fun _ : Fin N => (Fintype.piFinset fun _ : Fin d => Finset.range (2 ^ m)) \
@@ -92,7 +92,8 @@ theorem real_bad_le (hU : O.IsUniform μ) (K r : ℕ) {d : ℕ} (q : Fin d → �
         middle K r l} := by
     intro x hx
     refine Set.mem_iUnion₂.2 ⟨O.res (K * l) x, Finset.mem_range.2 (O.res_lt _ _), fun t => ?_⟩
-    have h := hx (r + k₀ * t) (Nat.le_add_right _ _) (hN t t.2)
+    have hx' : O.bad K r q l x := hx
+    have h := hx' (r + k₀ * t) (Nat.le_add_right _ _) (hN t t.2)
     simp only [cand, not_forall] at h
     obtain ⟨j, hj⟩ := h
     exact ⟨j, by rw [mul_smul]; exact hj⟩
@@ -104,17 +105,17 @@ theorem real_bad_le (hU : O.IsUniform μ) (K r : ℕ) {d : ℕ} (q : Fin d → �
     refine real_fail hU (fun (t : Fin N) (j : Fin d) => q j * g ^ (((r + k₀ * t : ℕ) : ℤ) - (ρ : ℤ)))
       ?_ _ _ ?_
     · intro t j t' j' h
-      have h1 : q j * g ^ (((r + k₀ * t : ℕ) : ℤ) - (ρ : ℤ)) *
-          (q j' * g ^ (((r + k₀ * t' : ℕ) : ℤ) - (ρ : ℤ)))⁻¹ =
-          q j * g ^ ((k₀ : ℤ) * ((t : ℕ) - (t' : ℕ) : ℤ)) * (q j')⁻¹ := by
-        have h2 : (k₀ : ℤ) * ((t : ℕ) - (t' : ℕ) : ℤ) =
-            (((r + k₀ * t : ℕ) : ℤ) - (ρ : ℤ)) - (((r + k₀ * t' : ℕ) : ℤ) - (ρ : ℤ)) := by
-          push_cast
-          ring
-        rw [h2, zpow_sub, mul_inv_rev, mul_assoc, mul_assoc, mul_assoc]
+      have h1 : ∀ A B : ℤ, q j * g ^ A * (q j' * g ^ B)⁻¹ = q j * g ^ (A - B) * (q j')⁻¹ := by
+        intro A B
+        rw [zpow_sub, mul_inv_rev]
+        simp only [mul_assoc]
+      have h2 : (((r + k₀ * t : ℕ) : ℤ) - (ρ : ℤ)) - (((r + k₀ * t' : ℕ) : ℤ) - (ρ : ℤ)) =
+          (k₀ : ℤ) * (((t : ℕ) : ℤ) - ((t' : ℕ) : ℤ)) := by
+        push_cast
+        ring
       have h' : q j * g ^ (((r + k₀ * t : ℕ) : ℤ) - (ρ : ℤ)) *
           (q j' * g ^ (((r + k₀ * t' : ℕ) : ℤ) - (ρ : ℤ)))⁻¹ ∈ Subgroup.zpowers g := h
-      rw [h1] at h'
+      rw [h1, h2] at h'
       obtain ⟨h3, h4⟩ := hsep j j' _ (dvd_mul_right _ _) h'
       have h5 : ((t : ℕ) : ℤ) - ((t' : ℕ) : ℤ) = 0 :=
         (mul_eq_zero.1 h4).resolve_left (by exact_mod_cast hk₀.ne')
@@ -123,10 +124,10 @@ theorem real_bad_le (hU : O.IsUniform μ) (K r : ℕ) {d : ℕ} (q : Fin d → �
       have h1 := (Finset.mem_Ico.1 hu).2
       have h2 : 2 ^ (K * (l + 1)) ≤ 2 ^ (K * (l + 1) + (l + 1)) :=
         Nat.pow_le_pow_right two_pos (Nat.le_add_right _ _)
-      omega
+      exact (h1.trans_le (Nat.sub_le _ _)).trans_le h2
   calc μ.real {x | O.bad K r q l x} ≤ _ := measureReal_mono hsub (measure_ne_top _ _)
     _ ≤ _ := measureReal_biUnion_finset_le _ _
-    _ = _ := by
+    _ = 2 ^ (K * l) * (1 - (((middle K r l).card : ℝ) / 2 ^ (K * (l + 1) + (l + 1))) ^ d) ^ N := by
       rw [Finset.sum_congr rfl hone, Finset.sum_const, Finset.card_range, nsmul_eq_mul, Nat.cast_pow,
         Nat.cast_ofNat]
 
@@ -178,10 +179,10 @@ theorem exists_real_bad_le (hU : O.IsUniform μ) (r : ℕ) {d : ℕ} (q : Fin d 
     have h1 : (A : ℝ) ≤ 2 * ((middle (d + 2) r l).card : ℝ) := by exact_mod_cast hcard
     have h2 : (0 : ℝ) < 2 ^ (l + 1) := by positivity
     have h3 : (2 : ℝ) ^ (l + 2) = 2 ^ (l + 1) * 2 := pow_succ _ _
-    rw [hM, one_div_pow, div_le_div_iff₀ (by positivity) (by positivity), h3]
+    rw [hM, one_div_pow, div_le_div_iff₀ (pow_pos two_pos _) (mul_pos hA0 h2), h3]
     nlinarith [mul_le_mul_of_nonneg_right h1 h2.le]
   have hp1 : ((middle (d + 2) r l).card : ℝ) / 2 ^ ((d + 2) * (l + 1) + (l + 1)) ≤ 1 := by
-    rw [hM, div_le_one (by positivity)]
+    rw [hM, div_le_one (mul_pos hA0 (pow_pos two_pos _))]
     have h1 : ((middle (d + 2) r l).card : ℝ) ≤ A := by exact_mod_cast hcard'
     have h2 : (1 : ℝ) ≤ 2 ^ (l + 1) := one_le_pow₀ (by norm_num)
     exact h1.trans (le_mul_of_one_le_right hA0.le h2)
@@ -225,7 +226,7 @@ theorem exp_bound {c : ℝ} (hc : 0 < c) (K l : ℕ) :
   have hB1 : 1 ≤ B := by rw [hB]; exact one_le_pow₀ (by norm_num)
   have hBT : B ^ 2 = T ^ K := by
     have h4 : (4 : ℝ) = 2 ^ 2 := by norm_num
-    have h5 : K * l * 2 = 2 * l * K := by ring
+    have h5 : K * l * 2 = 2 * (l * K) := by ring
     rw [hB, hT, h4, ← pow_mul, ← pow_mul, ← pow_mul, h5]
   have hB3 : B ^ 3 ≤ T ^ (2 * K) := by
     calc B ^ 3 ≤ B ^ 4 := pow_le_pow_right₀ hB1 (by norm_num)
@@ -235,8 +236,8 @@ theorem exp_bound {c : ℝ} (hc : 0 < c) (K l : ℕ) :
   have hcT : 0 < c * T := mul_pos hc hT0
   have hexp : Real.exp (-(c * T)) ≤ ((2 * K + 1).factorial : ℝ) / (c * T) ^ (2 * K + 1) := by
     have h := (div_le_iff₀ hF).1 (Real.pow_div_factorial_le_exp hcT.le (2 * K + 1))
-    rw [Real.exp_neg, ← one_div, div_le_div_iff₀ (Real.exp_pos _) (by positivity), one_mul, mul_comm]
-    exact h
+    rw [Real.exp_neg, ← one_div, div_le_div_iff₀ (Real.exp_pos _) (by positivity), one_mul]
+    exact h.trans_eq (mul_comm _ _)
   have hA : (2 : ℝ) ^ (K * (l + 1)) = 2 ^ K * B := by
     rw [hB, Nat.mul_add, Nat.mul_one, pow_add]
     exact mul_comm _ _
@@ -247,8 +248,13 @@ theorem exp_bound {c : ℝ} (hc : 0 < c) (K l : ℕ) :
       refine mul_le_mul_of_nonneg_left ?_ (by positivity)
       exact mul_le_mul hB3 hexp (Real.exp_pos _).le (by positivity)
     _ = (2 ^ K) ^ 2 * ((2 * K + 1).factorial : ℝ) / c ^ (2 * K + 1) * (1 / 4) ^ l := by
-      rw [one_div_pow, ← hT, mul_pow, pow_succ T (2 * K)]
-      field_simp
+      have hP : T ^ (2 * K) ≠ 0 := (pow_pos hT0 _).ne'
+      have h6 : (c * T) ^ (2 * K + 1) = T ^ (2 * K) * (c ^ (2 * K + 1) * T) := by ring
+      have h7 : T ^ (2 * K) * (((2 * K + 1).factorial : ℝ) / (T ^ (2 * K) * (c ^ (2 * K + 1) * T))) =
+          ((2 * K + 1).factorial : ℝ) / (c ^ (2 * K + 1) * T) := by
+        rw [← mul_div_assoc, mul_div_mul_left _ _ hP]
+      rw [h6, h7, one_div_pow, ← hT]
+      ring
 
 /-- **Almost every point has a level.** -/
 theorem ae_good (hU : O.IsUniform μ) (hres : ∀ m, Measurable (O.res m))
@@ -277,16 +283,20 @@ theorem ae_good (hU : O.IsUniform μ) (hres : ∀ m, Measurable (O.res m))
           (fun x : X => g ^ ((i : ℤ) - (ρ : ℤ)) • x) ⁻¹' {x | O.bad (d + 2) r q l x}) ≤
         2 ^ ((d + 2) * (l + 1)) * μ.real {x | O.bad (d + 2) r q l x} := by
       intro i _
+      have h4 : ∀ ρ ∈ Finset.range (2 ^ ((d + 2) * (l + 1))),
+          μ.real ((fun x : X => g ^ ((i : ℤ) - (ρ : ℤ)) • x) ⁻¹' {x | O.bad (d + 2) r q l x}) =
+            μ.real {x | O.bad (d + 2) r q l x} := fun ρ _ =>
+        (hpres (g ^ ((i : ℤ) - (ρ : ℤ)))).measureReal_preimage hm
       refine (measureReal_biUnion_finset_le _ _).trans (le_of_eq ?_)
-      rw [Finset.sum_congr rfl fun ρ _ => (hpres (g ^ ((i : ℤ) - (ρ : ℤ)))).measureReal_preimage hm,
-        Finset.sum_const, Finset.card_range, nsmul_eq_mul, Nat.cast_pow, Nat.cast_ofNat]
+      rw [Finset.sum_congr rfl h4, Finset.sum_const, Finset.card_range, nsmul_eq_mul, Nat.cast_pow, Nat.cast_ofNat]
     have h3 : μ.real (⋃ i ∈ Finset.range (2 ^ ((d + 2) * (l + 1))),
         ⋃ ρ ∈ Finset.range (2 ^ ((d + 2) * (l + 1))),
           (fun x : X => g ^ ((i : ℤ) - (ρ : ℤ)) • x) ⁻¹' {x | O.bad (d + 2) r q l x}) ≤
         2 ^ ((d + 2) * (l + 1)) * (2 ^ ((d + 2) * (l + 1)) * μ.real {x | O.bad (d + 2) r q l x}) := by
       refine (measureReal_biUnion_finset_le _ _).trans ((Finset.sum_le_sum h2).trans (le_of_eq ?_))
       rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul, Nat.cast_pow, Nat.cast_ofNat]
-    refine (measureReal_mono hsub (measure_ne_top _ _)).trans ((measureReal_union_le _ _).trans (add_le_add ?_ ?_))
+    refine (measureReal_mono hsub (measure_ne_top _ _)).trans
+      ((measureReal_union_le _ _).trans (add_le_add ?_ ?_))
     · exact (real_mark hU (d + 2) (l + 1)).le
     · refine h3.trans (le_trans ?_ ((exp_bound hc (d + 2) l).trans (le_of_eq (by rw [hC]))))
       exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (hbad l hl) (by positivity))
@@ -298,12 +308,14 @@ theorem ae_good (hU : O.IsUniform μ) (hres : ∀ m, Measurable (O.res m))
       (((summable_nat_add_iff l₁).2
         (summable_geometric_of_lt_one (r := (1 / 4 : ℝ)) (by norm_num) (by norm_num))).mul_left C)
     refine ne_top_of_le_ne_top h1.tsum_ofReal_ne_top (ENNReal.tsum_le_tsum fun l => ?_)
-    rw [← ofReal_measureReal (measure_ne_top _ _)]
+    rw [← ofReal_measureReal (measure_ne_top μ {x | O.act (d + 2) r q (l + l₁) x})]
     exact ENNReal.ofReal_le_ofReal (hact (l + l₁) (Nat.le_add_left _ _))
   filter_upwards [ae_eventually_notMem hsum] with x hx
   obtain ⟨a, ha⟩ := Filter.eventually_atTop.1 hx
   refine ⟨a + l₁, fun l' hl' hact' => ha (l' - l₁) (by omega) ?_⟩
-  rw [Set.mem_setOf_eq, Nat.sub_add_cancel (by omega)]
+  have h1 : l' - l₁ + l₁ = l' := by omega
+  show O.act (d + 2) r q (l' - l₁ + l₁) x
+  rw [h1]
   exact hact'
 
 end Odometer

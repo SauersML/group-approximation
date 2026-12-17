@@ -33,7 +33,7 @@ theorem exists_separated {Γ : Type*} [Group Γ] {g : Γ}
   classical
   let C : Finset (RightCosets g) := (Q.filter fun p => p ∉ Subgroup.zpowers g).image (coset g)
   let q : Fin C.card → Γ := fun i => (C.equivFin.symm i : RightCosets g).out
-  have hq : ∀ i, coset g (q i) = C.equivFin.symm i := fun i => coset_out g _
+  have hq : ∀ i, coset g (q i) = C.equivFin.symm i := fun _ => coset_out g _
   have hq' : ∀ i, q i ∉ Subgroup.zpowers g := by
     intro i hi
     obtain ⟨p, hp, hpe⟩ := Finset.mem_image.1 (C.equivFin.symm i).2
@@ -57,8 +57,8 @@ theorem exists_separated {Γ : Type*} [Group Γ] {g : Γ}
         group
       rw [h2] at h1
       by_contra hne
-      exact hq' i (hmal _ (n - m) (fun h0 => hne (by rw [sub_eq_zero.1 h0])) h1)
-    · exact ⟨0, fun n hn => absurd ⟨n, hn⟩ h⟩
+      exact hq' i (hmal _ (n - m) (fun h0 => hne (congrArg Int.natAbs (sub_eq_zero.1 h0)).le) h1)
+    · exact ⟨0, fun n hn => (h ⟨n, hn⟩).elim⟩
   choose b hb using hb
   refine ⟨C.card, q, Q.sup fun p => (exponent g p).natAbs,
     (Finset.univ.sup fun p : Fin C.card × Fin C.card => b p.1 p.2) + 1, Nat.succ_pos _, ?_, ?_⟩
@@ -69,14 +69,17 @@ theorem exists_separated {Γ : Type*} [Group Γ] {g : Γ}
     have h0 : n = 0 := by
       refine Int.eq_zero_of_abs_lt_dvd hn ?_
       rw [Int.abs_eq_natAbs]
-      exact_mod_cast Nat.lt_succ_of_le (h2.trans h1)
+      have h3 := Nat.lt_add_one_iff.2 (h2.trans h1)
+      exact_mod_cast h3
     rw [h0, zpow_zero, mul_one] at h
     exact ⟨(hinj j i h).symm, h0⟩
   · intro p hp hpg
-    have hmem : coset g p ∈ C := Finset.mem_image_of_mem _ (Finset.mem_filter.2 ⟨hp, hpg⟩)
+    have hmem : coset g p ∈ C := Finset.mem_image_of_mem (coset g) (Finset.mem_filter.2 ⟨hp, hpg⟩)
     refine ⟨C.equivFin ⟨coset g p, hmem⟩, exponent g p, ?_, ?_⟩
-    · rw [Int.abs_eq_natAbs]
-      exact_mod_cast Finset.le_sup (f := fun p => (exponent g p).natAbs) hp
+    · have h1 : (exponent g p).natAbs ≤ Q.sup fun p => (exponent g p).natAbs :=
+        Finset.le_sup (f := fun p => (exponent g p).natAbs) hp
+      rw [Int.abs_eq_natAbs]
+      exact_mod_cast h1
     · show p = g ^ exponent g p * (C.equivFin.symm (C.equivFin ⟨coset g p, hmem⟩) : RightCosets g).out
       rw [Equiv.symm_apply_apply, exponent_spec]
 
@@ -116,6 +119,8 @@ theorem link_symm : ∀ (n : ℕ) (x y : X), D.link s₀ a n x y → ∃ m, D.li
     rintro x y ⟨s, ⟨h1, h2⟩ | ⟨h1, h2⟩⟩
     · obtain ⟨m, hm⟩ := ih _ _ h2
       refine D.link_trans s₀ a m _ _ _ hm ⟨1, s, Or.inr ?_⟩
+      show (s, (FreeGroup.of s)⁻¹ • FreeGroup.of s • x) ∉ D.removed s₀ a ∧
+        D.link s₀ a 0 ((FreeGroup.of s)⁻¹ • FreeGroup.of s • x) x
       rw [inv_smul_smul]
       exact ⟨h1, rfl⟩
     · obtain ⟨m, hm⟩ := ih _ _ h2
@@ -141,8 +146,8 @@ theorem keptRel_iff {x y : X} : D.keptRel s₀ a x y ↔ ∃ n, D.link s₀ a n 
     induction n generalizing x with
     | zero =>
       have h : x = y := hn
-      rw [h]
-      exact Setoid.refl' _ y
+      subst h
+      exact Setoid.refl' _ x
     | succ n ih =>
       obtain ⟨s, ⟨h1, h2⟩ | ⟨h1, h2⟩⟩ := hn
       · exact Setoid.trans' _ (D.keptRel_smul s₀ a h1) (ih h2)
@@ -156,11 +161,12 @@ theorem mem_removed_iff {s : β} {x : X} : (s, x) ∈ D.removed s₀ a ↔ s = s
   · rintro ⟨y, hy, he⟩
     have h1 : s = s₀ := congrArg Prod.fst he
     have h2 : x = a • g ^ D.pick y • y := congrArg Prod.snd he
-    have h3 : (a * g ^ D.pick y)⁻¹ • x = y := by rw [h2, ← mul_smul, inv_smul_smul]
+    have h3 : (a * g ^ D.pick y)⁻¹ • x = y := by
+      rw [h2, smul_smul a (g ^ D.pick y) y, inv_smul_smul]
     exact ⟨h1, D.pick y, by rw [h3]; exact hy, by rw [h3]⟩
   · rintro ⟨rfl, n, h1, h2⟩
     refine ⟨(a * g ^ n)⁻¹ • x, h1, ?_⟩
-    rw [edge, h2, ← mul_smul, smul_inv_smul]
+    rw [edge, h2, smul_smul a (g ^ n), smul_inv_smul]
 
 variable [Countable β] [MeasurableSpace X] [MeasurableEq X]
 
@@ -172,10 +178,12 @@ theorem measurableSet_complement (hact : ∀ γ : FreeGroup β, Measurable fun x
     have h1 : (fun x : X => (s, x) ∈ D.removed s₀ a) = fun x => s = s₀ ∧ ∃ n : ℕ,
         D.idx ((a * g ^ n)⁻¹ • x) = 0 ∧ D.pick ((a * g ^ n)⁻¹ • x) = n :=
       funext fun x => propext (D.mem_removed_iff s₀ a)
+    have h2 : ∀ n : ℕ, Measurable fun x : X => D.idx ((a * g ^ n)⁻¹ • x) = 0 := fun n =>
+      measurableSet_setOf.1 ((hidx.comp (hact (a * g ^ n)⁻¹)) (measurableSet_singleton 0))
+    have h3 : ∀ n : ℕ, Measurable fun x : X => D.pick ((a * g ^ n)⁻¹ • x) = n := fun n =>
+      measurableSet_setOf.1 ((hpick.comp (hact (a * g ^ n)⁻¹)) (measurableSet_singleton n))
     rw [h1]
-    exact measurable_const.and (Measurable.exists fun n =>
-      (measurableSet_setOf.1 ((hidx.comp (hact _)) (measurableSet_singleton 0))).and
-        (measurableSet_setOf.1 ((hpick.comp (hact _)) (measurableSet_singleton n))))
+    exact measurable_const.and (Measurable.exists fun n => (h2 n).and (h3 n))
   have heq : Measurable fun z : X × X => z.1 = z.2 :=
     measurableSet_setOf.1 (measurableSet_eq_fun measurable_fst measurable_snd)
   have hlink : ∀ n : ℕ, Measurable fun z : X × X => D.link s₀ a n z.1 z.2 := by
@@ -183,11 +191,17 @@ theorem measurableSet_complement (hact : ∀ γ : FreeGroup β, Measurable fun x
     induction n with
     | zero => exact heq
     | succ n ih =>
-      refine Measurable.exists fun s => Measurable.or ?_ ?_
-      · exact ((hrem s).comp measurable_fst).not.and
-          (ih.comp (((hact (FreeGroup.of s)).comp measurable_fst).prodMk measurable_snd))
-      · exact ((hrem s).comp ((hact (FreeGroup.of s)⁻¹).comp measurable_fst)).not.and
-          (ih.comp (((hact (FreeGroup.of s)⁻¹).comp measurable_fst).prodMk measurable_snd))
+      have hmove : ∀ γ : FreeGroup β, Measurable fun z : X × X => (γ • z.1, z.2) := fun γ =>
+        ((hact γ).comp measurable_fst).prodMk measurable_snd
+      have hrem1 : ∀ s : β, Measurable fun z : X × X => (s, z.1) ∈ D.removed s₀ a := fun s =>
+        (hrem s).comp measurable_fst
+      have hrem2 : ∀ s : β, Measurable fun z : X × X => (s, (FreeGroup.of s)⁻¹ • z.1) ∈ D.removed s₀ a :=
+        fun s => (hrem1 s).comp (hmove (FreeGroup.of s)⁻¹)
+      show Measurable fun z : X × X => ∃ s : β,
+        ((s, z.1) ∉ D.removed s₀ a ∧ D.link s₀ a n (FreeGroup.of s • z.1) z.2) ∨
+          ((s, (FreeGroup.of s)⁻¹ • z.1) ∉ D.removed s₀ a ∧ D.link s₀ a n ((FreeGroup.of s)⁻¹ • z.1) z.2)
+      exact Measurable.exists fun s => ((hrem1 s).not.and (ih.comp (hmove (FreeGroup.of s)))).or
+        ((hrem2 s).not.and (ih.comp (hmove (FreeGroup.of s)⁻¹)))
   have hkept : Measurable fun z : X × X => D.keptRel s₀ a z.1 z.2 := by
     have h1 : (fun z : X × X => D.keptRel s₀ a z.1 z.2) = fun z => ∃ n, D.link s₀ a n z.1 z.2 :=
       funext fun z => propext (D.keptRel_iff s₀ a)
@@ -238,10 +252,10 @@ theorem isMeasureFreeFactor_of_conull {Γ : Type u} [Group Γ] {Λ : Subgroup Γ
         · show γ⁻¹ • (y : X) = x
           rw [hyx', inv_smul_smul]
     rw [h1, (hpres γ).measure_preimage (hemb.measurableSet_image.2 hs).nullMeasurableSet]
-  · exact le_sup_right.trans hsup.le
-  · refine Filter.Eventually.of_forall fun x y => ?_
+  · exact (le_sup_right : S ≤ MulAction.orbitRel Λ X₀ ⊔ S).trans hsup.le
+  · refine Filter.Eventually.of_forall fun _ _ => ?_
     rw [hsup]
-  · exact Filter.Eventually.of_forall fun x p hp c h0 hc hR =>
+  · exact Filter.Eventually.of_forall fun _ _ hp c h0 hc hR =>
       exists_eq_succ_of_disjoint hdis hp c (hc.trans h0.symm) hR
 
 /-! ## The theorem for `FreeGroup β` -/
@@ -278,39 +292,48 @@ theorem isMeasureFreeFactor_freeGroup {β : Type u} [Countable β] {g : FreeGrou
       have h1 : a * g ^ m = a * g ^ n := congrArg Prod.snd h
       have h2 := hg (m - n) (by rw [zpow_sub, mul_left_cancel h1, mul_inv_cancel])
       omega
-    have hfin := Set.Finite.preimage hinj.injOn c.support.finite_toSet
+    have hfin : ((fun n : ℤ => (s₀, a * g ^ n)) ⁻¹' (c.support : Set (β × FreeGroup β))).Finite :=
+      Set.Finite.preimage hinj.injOn c.support.finite_toSet
     refine ⟨hfin.toFinset.sup Int.natAbs, fun n hn => ?_⟩
     rw [← hc] at hn
-    exact Finset.le_sup (f := Int.natAbs) (hfin.mem_toFinset.2 (Finsupp.mem_support_iff.2 hn))
+    have hn' : (s₀, a * g ^ n) ∈ c.support := Finsupp.mem_support_iff.2 hn
+    exact Finset.le_sup (f := Int.natAbs) (hfin.mem_toFinset.2 hn')
   -- the cosets
-  obtain ⟨d, q, r₀, k₀, hk₀, hsep, hcov⟩ := exists_separated
-    (fun p k hk h => mem_zpowers_of_conj hg1 hroot hk h) Q
+  obtain ⟨d, q, r₀, k₀, hk₀, hsep, hcov⟩ := exists_separated (g := g)
+    (fun _ _ hk h => mem_zpowers_of_conj hg1 hroot hk h) Q
   obtain ⟨r, hr⟩ : ∃ r, r = max r₀ r₁ := ⟨_, rfl⟩
   have hsmall : ∀ n : ℤ, chain ℚ g (1 : FreeGroup β) (s₀, a * g ^ n) ≠ 0 → |n| ≤ r := by
     intro n hn
-    rw [Int.abs_eq_natAbs, hr]
-    exact_mod_cast (hr₁ n hn).trans (le_max_right _ _)
+    have h1 : n.natAbs ≤ r := by
+      rw [hr]
+      exact (hr₁ n hn).trans (le_max_right _ _)
+    rw [Int.abs_eq_natAbs]
+    exact_mod_cast h1
   have hcov' : ∀ p ∈ (Q : Set (FreeGroup β)), p ∉ Subgroup.zpowers g →
       ∃ (j : Fin d) (n : ℤ), |n| ≤ r ∧ p = g ^ n * q j := by
     intro p hp hpg
     obtain ⟨j, n, h1, h2⟩ := hcov p (Finset.mem_coe.1 hp) hpg
-    refine ⟨j, n, h1.trans ?_, h2⟩
-    rw [hr]
-    exact_mod_cast le_max_left r₀ r₁
+    have h3 : r₀ ≤ r := by
+      rw [hr]
+      exact le_max_left _ _
+    exact ⟨j, n, h1.trans (by exact_mod_cast h3), h2⟩
   -- the space
   obtain ⟨X, _, _, μ, _, _, O, hpres, hres, hU⟩ := exists_odometer (FreeGroup β) g hg
   have hact : ∀ γ : FreeGroup β, Measurable fun x : X => γ • x := fun γ => (hpres γ).measurable
-  have hgood := O.ae_good hU hres hpres r q hk₀ hsep
+  have hgood := Odometer.ae_good hU hres hpres r q hk₀ hsep
   have hfree := O.ae_free hU
   let X₀ : SubMulAction (FreeGroup β) X :=
     { carrier := {x | ∀ γ : FreeGroup β, O.good (d + 2) r q (γ • x) ∧
         ∀ δ : FreeGroup β, δ • γ • x = γ • x → δ = 1}
       smul_mem' := by
         intro c x hx γ
-        rw [smul_smul]
-        exact hx (γ * c) }
+        have hx' : ∀ γ : FreeGroup β, O.good (d + 2) r q (γ • x) ∧
+            ∀ δ : FreeGroup β, δ • γ • x = γ • x → δ = 1 := hx
+        have h := hx' (γ * c)
+        rw [← smul_smul γ c x] at h
+        exact h }
   have hX₀ : ∀ x, x ∈ X₀ ↔ ∀ γ : FreeGroup β, O.good (d + 2) r q (γ • x) ∧
-      ∀ δ : FreeGroup β, δ • γ • x = γ • x → δ = 1 := fun x => Iff.rfl
+      ∀ δ : FreeGroup β, δ • γ • x = γ • x → δ = 1 := fun _ => Iff.rfl
   have hm : MeasurableSet (X₀ : Set X) := by
     have h1 : (X₀ : Set X) = {x | ∀ γ : FreeGroup β, O.good (d + 2) r q (γ • x) ∧
         ∀ δ : FreeGroup β, δ • γ • x = γ • x → δ = 1} := rfl
@@ -340,8 +363,9 @@ theorem isMeasureFreeFactor_freeGroup {β : Type u} [Countable β] {g : FreeGrou
   haveI : StandardBorelSpace X₀ := hm.standardBorel
   let D : LevelData g (Q : Set (FreeGroup β)) r X₀ := (O.restrict X₀).levelData hcov' hgood₀
   exact isMeasureFreeFactor_of_conull hpres X₀ hm hfull hfree₀ (D.complement s₀ a)
-    (D.measurableSet_complement s₀ a hact₀ (Odometer.measurable_idx hres₀ hact₀ (d + 2) r q)
-      (Odometer.measurable_pick hres₀ hact₀ (d + 2) r q))
+    (D.measurableSet_complement s₀ a hact₀
+      (Odometer.measurable_idx (O := O.restrict X₀) hres₀ hact₀ (d + 2) r q)
+      (Odometer.measurable_pick (O := O.restrict X₀) hres₀ hact₀ (d + 2) r q))
     (D.sup_complement (k := ℚ) s₀ a hfree₀ hsmall hg hQ hκ)
     (D.disjoint_complement (k := ℚ) s₀ a hfree₀ hsmall hg hQ hκ)
 
@@ -350,7 +374,7 @@ theorem isMeasureFreeFactor_freeGroup {β : Type u} [Countable β] {g : FreeGrou
 theorem IsMeasureFreeFactor.of_equiv {Γ Γ' : Type u} [Group Γ] [Group Γ'] (e : Γ ≃* Γ') {Λ : Subgroup Γ}
     (h : IsMeasureFreeFactor (Λ.map e.toMonoidHom)) : IsMeasureFreeFactor Λ := by
   obtain ⟨X, _, _, μ, _, _, hpres, hfree, S, hSm, hSle, hprod⟩ := h
-  letI : MulAction Γ X := MulAction.compHom X e.toMonoidHom
+  letI act : MulAction Γ X := MulAction.compHom X e.toMonoidHom
   have hsmul : ∀ (γ : Γ) (x : X), γ • x = e γ • x := fun _ _ => rfl
   have h1 : MulAction.orbitRel Γ X = MulAction.orbitRel Γ' X := by
     refine Setoid.ext fun x y => ?_
@@ -367,11 +391,17 @@ theorem IsMeasureFreeFactor.of_equiv {Γ Γ' : Type u} [Group Γ] [Group Γ'] (e
       MulAction.mem_orbit_iff]
     constructor
     · rintro ⟨⟨γ, hγ⟩, hx⟩
-      exact ⟨⟨e γ, Subgroup.mem_map_of_mem _ hγ⟩, hx⟩
+      exact ⟨⟨e γ, Subgroup.mem_map_of_mem e.toMonoidHom hγ⟩, hx⟩
     · rintro ⟨⟨_, γ, hγ, rfl⟩, hx⟩
       exact ⟨⟨γ, hγ⟩, hx⟩
-  refine ⟨X, inferInstance, inferInstance, μ, inferInstance, inferInstance, fun γ => hpres (e γ), ?_, S,
-    hSm, by rw [h1]; exact hSle, by rw [h1, h2]; exact hprod⟩
+  have hSle' : S ≤ MulAction.orbitRel Γ X := by
+    rw [h1]
+    exact hSle
+  have hprod' : IsFreeProduct μ (MulAction.orbitRel Γ X) (MulAction.orbitRel Λ X) S := by
+    rw [h1, h2]
+    exact hprod
+  refine ⟨X, inferInstance, inferInstance, μ, inferInstance, act, fun γ => hpres (e γ), ?_, S,
+    hSm, hSle', hprod'⟩
   filter_upwards [hfree] with x hx γ hγ
   exact (map_eq_one_iff e e.injective).1 (hx (e γ) hγ)
 
@@ -421,7 +451,7 @@ theorem isMeasureFreeFactor_of_subsingleton {Γ : Type u} [Group Γ] [Subsinglet
   · refine Filter.Eventually.of_forall fun x y => ?_
     rw [Subsingleton.elim y x]
     exact ⟨fun _ => Setoid.refl' _ x, fun _ => Setoid.refl' _ x⟩
-  · exact Filter.Eventually.of_forall fun x p hp c _ _ _ => ⟨0, by omega, Subsingleton.elim _ _⟩
+  · exact Filter.Eventually.of_forall fun _ _ hp _ _ _ _ => ⟨0, Nat.mul_pos Nat.two_pos hp, Subsingleton.elim _ _⟩
 
 /-- **The question of Bridson, Tweedale and Wilton: each maximal cyclic subgroup of a free group of finite
 rank is a measure free factor.** -/
@@ -438,13 +468,16 @@ theorem bridsonTweedaleWilton : BridsonTweedaleWiltonQuestion := by
   have hmax : ∀ h : F, g ∈ Subgroup.zpowers h → h ∈ Subgroup.zpowers g := by
     intro h hgh
     have h1 : IsCyclic (Subgroup.zpowers h) := inferInstance
-    exact hC.le_of_ge h1 ((Subgroup.zpowers_le).2 hgh) (Subgroup.mem_zpowers h)
+    have h2 : Subgroup.zpowers g ≤ Subgroup.zpowers h := Subgroup.zpowers_le.2 hgh
+    have h3 : Subgroup.zpowers h ≤ Subgroup.zpowers g := hC.2 h1 h2
+    exact h3 (Subgroup.mem_zpowers h)
   by_cases hg : g = 1
-  · haveI : Subsingleton F := by
-      refine subsingleton_of_forall_eq 1 fun h => ?_
+  · have h0 : ∀ h : F, h = 1 := by
+      intro h
       have h1 := hmax h (by rw [hg]; exact one_mem _)
       rw [hg, Subgroup.zpowers_one_eq_bot] at h1
       exact Subgroup.mem_bot.1 h1
+    haveI : Subsingleton F := ⟨fun x y => (h0 x).trans (h0 y).symm⟩
     exact isMeasureFreeFactor_of_subsingleton _
   · refine isMeasureFreeFactor_zpowers hg fun h k hk => ?_
     obtain ⟨n, hn⟩ := Subgroup.mem_zpowers_iff.1

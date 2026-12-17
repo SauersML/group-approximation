@@ -316,13 +316,14 @@ theorem mapDomain_start_eq {ξ : X →₀ k} (hξ : ξ ∈ diffSpan k (D.complem
       LinearMap.ker (lmapDomain k k D.start - LinearMap.id) := by
     refine Submodule.span_le.2 ?_
     rintro v ⟨x, y, hxy, rfl⟩
-    show (lmapDomain k k D.start - LinearMap.id) (single x 1 - single y 1) = 0
+    show (lmapDomain k k D.start - LinearMap.id : (X →₀ k) →ₗ[k] (X →₀ k))
+      (single x 1 - single y 1) = 0
     rw [LinearMap.sub_apply, map_sub, lmapDomain_apply, lmapDomain_apply, mapDomain_single,
       mapDomain_single, LinearMap.id_apply]
     rcases (D.complement_iff s₀ a).1 hxy with rfl | ⟨hx, hy, _⟩
     · simp
     · rw [D.start_eq_self hx, D.start_eq_self hy, sub_self]
-  have h : (lmapDomain k k D.start - LinearMap.id) ξ = 0 := hle hξ
+  have h : (lmapDomain k k D.start - LinearMap.id : (X →₀ k) →ₗ[k] (X →₀ k)) ξ = 0 := hle hξ
   rw [LinearMap.sub_apply, LinearMap.id_apply, sub_eq_zero] at h
   exact h
 
