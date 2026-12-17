@@ -1,0 +1,217 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: >-
+    The Jewett-Krieger theorem fails for free groups (answers Question 5.4, by Seward, of Open questions
+    in descriptive set theory and dynamical systems)
+  description: >-
+    The theorem of R. Jewett and W. Krieger says that every ergodic measure-preserving transformation is
+    isomorphic to a uniquely ergodic homeomorphism of a compact metrizable space. B. Seward asked in 2023
+    (arXiv:2305.00248, Question 5.4) whether actions of free groups have such models too. The answer is
+    no. The main theorem gives an ergodic and essentially free measure-preserving action of the free group
+    on two generators on a standard probability space that has no uniquely ergodic topological model. A
+    second, much shorter theorem answers the question as printed for every free group on at least two
+    generators, by an action on the circle that is not essentially free. The third theorem is the reason,
+    and it holds for all groups: an action with a uniquely ergodic model reappears, up to small errors,
+    inside all its asymptotically invariant sets, even if the measures of these sets tend to zero. Idea of
+    the proof: averages of continuous functions over such sets converge to the integral. In the free
+    example the space consists of infinitely many copies of a torus, joined by small links, and two
+    integer matrices act with a spectral gap; far copies are almost invariant, but by the gap they contain
+    no almost invariant part that could imitate a single copy. We found no earlier answer. The theorems
+    use only the axioms propext, Classical.choice and Quot.sound. AI agents, directed by Sauers, found the
+    argument and wrote the Lean proof and all text, this abstract included. No human expert has reviewed
+    this work.
+  authors: [Sauers]
+  responsible_maintainers: [SauersML]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.DS, math.GR]
+  msc2020: ["37A15", "37B05", "37A05", "20E05"]
+
+sources:
+  - title: The Jewett-Krieger theorem fails for free groups
+    type: original-proof
+    relationship: other
+    contributors:
+      - name: AI agents
+        role: >-
+          found the argument, wrote the Lean proof, the metadata and all text, under the author's
+          direction
+    note: >-
+      The written proof is in the public repository SauersML/group-approximation, page
+      research/jewett-krieger-fails-for-free-groups.md. The Lean proof was first written there, in the
+      folder GroupApproximation/JewettKrieger, and adapted here; the example on the circle was extended
+      from two generators to all free groups on at least two generators. The page contains further
+      statements that are not formalized. AI agents searched for an earlier answer on 16 December 2026, by
+      web searches, in arXiv, in the DataCite register with Zenodo, in GitHub issues, in the Palomar registry
+      and in three papers that cite the problem list, and found none. MathOverflow, MathSciNet,
+      zbMATH and Google Scholar were not searched. This is not a claim of priority.
+
+  - title: Open questions in descriptive set theory and dynamical systems
+    authors: [Jérôme Buzzi, Nishant Chandgotia, Matthew Foreman, Su Gao, Felipe García-Ramos, Anton Gorodetski, François Le Maître, Federico Rodríguez-Hertz, Marcin Sabok]
+    contributors:
+      - name: Brandon Seward
+        role: problem-proposer
+    year: 2023
+    type: paper
+    id: https://arxiv.org/abs/2305.00248
+    location: "arXiv version 1 (29 April 2023), Section 5.2, page 12, Question 5.4 (Seward)"
+    relationship: background
+    note: >-
+      "Do we have uniquely ergodic topological models for every measure-preserving group action of a free
+      group?" The text before it says: "A finer construction (the Jewett-Krieger theorem) allows you to
+      realize measure-preserving transformations with uniquely ergodic topological dynamical systems."
+
+  - title: The prevalence of uniquely ergodic systems
+    authors: [Robert I. Jewett]
+    year: 1970
+    type: paper
+    location: "J. Math. Mech. 19 (1970), 717-729"
+    relationship: background
+    note: >-
+      The positive answer for weakly mixing transformations. Not opened, and not used in the proof.
+
+  - title: On unique ergodicity
+    authors: [Wolfgang Krieger]
+    year: 1972
+    type: paper
+    location: "Proceedings of the Sixth Berkeley Symposium on Mathematical Statistics and Probability, vol. II (1972), 327-346"
+    relationship: background
+    note: >-
+      The positive answer for all ergodic transformations. Not opened, and not used in the proof.
+
+  - title: On the Jewett-Krieger theorem for amenable groups
+    authors: [Benjamin Weiss]
+    year: 2025
+    type: paper
+    id: https://arxiv.org/abs/2501.04445
+    relationship: background
+    note: >-
+      Uniquely ergodic models for free ergodic actions of amenable groups; the result is also credited to
+      A. Rosenthal (unpublished). Not used in the proof.
+
+  - title: >-
+      Adic realizations of ergodic actions by homeomorphisms of Markov compacta and ordered Bratteli
+      diagrams
+    authors: [Anatoly M. Vershik]
+    year: 1995
+    type: paper
+    id: https://doi.org/10.1007/BF02355799
+    location: "Zap. Nauchn. Sem. POMI 223 (1995), 120-126, Corollary 1, page 121; J. Math. Sci. 87 (1997), 4054-4058"
+    relationship: background
+    note: >-
+      Strictly ergodic, minimal models for the infinite sum of groups of order two. Not used in the proof.
+
+  - title: Asymptotically invariant sequences and approximate finiteness
+    authors: [Vaughan F. R. Jones, Klaus Schmidt]
+    year: 1987
+    type: paper
+    id: https://doi.org/10.2307/2374553
+    location: "Amer. J. Math. 109 (1987), 91-114, proof of Lemma 2.3"
+    relationship: background
+    note: >-
+      For almost invariant sets whose measures stay away from zero, the whole action is seen inside the
+      sets. The third theorem is about sets whose measures may tend to zero. Not used in the proof.
+
+  - title: Bernoulli actions are weakly contained in any free action
+    authors: [Miklós Abért, Benjamin Weiss]
+    year: 2013
+    type: paper
+    id: https://arxiv.org/abs/1103.1063
+    location: "Lemma 11"
+    relationship: background
+    note: The same for weak containment. Not used in the proof.
+
+  - title: The space of stable weak equivalence classes of measure-preserving actions
+    authors: [Lewis Bowen, Robin Tucker-Drob]
+    year: 2017
+    type: paper
+    id: https://arxiv.org/abs/1705.03528
+    location: "Lemma 3.2 and Theorem 3.1"
+    relationship: background
+    note: The same for weak containment, in a more general form. Not used in the proof.
+
+related_formalizations: []
+
+status:
+  scope: >-
+    JewettKriegerFreeGroups/Challenge.lean states three theorems: the essentially free action of the free
+    group on two generators without a uniquely ergodic model, the action on the circle for every free group
+    on at least two generators, and the necessary condition for all groups.
+    JewettKriegerFreeGroups/Defs.lean repeats the definitions for the proof files, and
+    JewettKriegerFreeGroups/Solution.lean proves the theorems from the other modules. Not formalized: the
+    theorem of Jewett and Krieger itself, and essentially free examples for other free groups.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: JewettKriegerFreeGroups.exists_free_ergodic_action_without_model
+      file: JewettKriegerFreeGroups/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-jewett-krieger-free-groups.json
+    - declaration: JewettKriegerFreeGroups.exists_circle_action_without_model
+      file: JewettKriegerFreeGroups/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-jewett-krieger-free-groups.json
+    - declaration: JewettKriegerFreeGroups.reappears_of_hasUniquelyErgodicCompactModel
+      file: JewettKriegerFreeGroups/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-jewett-krieger-free-groups.json
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      tool_setup: AI agents, directed by the author; Lean compiled on GitHub Actions
+  notes: >-
+    AI agents found the argument and wrote the Lean development, the metadata and all text. The author
+    directed the work. The AI systems used are not named here.
+
+fidelity:
+  divergences: >-
+    The question does not mention ergodicity. An action with a uniquely ergodic model is ergodic, so only
+    ergodic actions can have one, and both examples are ergodic. The question does not ask for free
+    actions; the example on the circle is not essentially free, and the essentially free example is for
+    two generators only. The question says nothing about the space of the model: the theorems exclude
+    compact metrizable spaces with Borel probability measures and compact Hausdorff spaces with regular
+    Borel probability measures. An isomorphism is given by measurable point maps in both directions,
+    defined up to null sets; for compact spaces that are not metrizable this is narrower than an
+    isomorphism of measure algebras. For the free group on one generator the answer is yes, by the theorem
+    of Jewett and Krieger; this is not formalized.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    The written proof was read by one AI agent other than its author, and an AI agent compared the
+    statement of an earlier Lean form with the question. No human expert has reviewed this work.
+
+alignment:
+  namespace: JewettKriegerFreeGroups
+  statements:
+    - source: B. Seward, arXiv:2305.00248v1, Question 5.4, page 12
+      lean: JewettKriegerFreeGroups.exists_free_ergodic_action_without_model
+      module: JewettKriegerFreeGroups.Challenge
+      status: "proof written; not yet compiled in this package"
+      note: >-
+        Answers the question with no, for the free group on two generators, by an essentially free action.
+    - source: B. Seward, arXiv:2305.00248v1, Question 5.4, page 12
+      lean: JewettKriegerFreeGroups.exists_circle_action_without_model
+      module: JewettKriegerFreeGroups.Challenge
+      status: "proof written; not yet compiled in this package"
+      note: >-
+        Answers the question with no, for every free group on at least two generators, by an action that
+        is not essentially free.
+
+acknowledgements: >-
+  The question is Brandon Seward's. The theorem for single transformations is due to Robert Jewett and
+  Wolfgang Krieger; for amenable groups there are results of A. Rosenthal, Benjamin Weiss and Anatoly
+  Vershik. Weak containment of actions was introduced by Alexander Kechris; that large almost invariant
+  sets see the whole action goes back to Vaughan Jones and Klaus Schmidt and is in works of Miklós Abért,
+  Benjamin Weiss, Lewis Bowen and Robin Tucker-Drob. The spectral gap and its use follow Joseph
+  Rosenblatt, Klaus Schmidt, Marc Burger and Yehuda Shalom. Built on Lean 4 and Mathlib, with the work of
+  all their contributors. We claim no approval by anybody cited here.
