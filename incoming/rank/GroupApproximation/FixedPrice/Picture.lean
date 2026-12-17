@@ -462,13 +462,13 @@ theorem IsPic.contract {a b : D} {u v : List D} {rest : List (List D)}
 
 /-- A separate vertex with the word `x x⁻¹` can be added. -/
 theorem IsPic.add_edge (h : IsPic lab σ α vs) (x : A × Bool) :
-    IsPic (Sum.elim lab fun b => (x.1, b)) (Perm.sumCongr σ boolNot) (Perm.sumCongr α boolNot)
+    IsPic (Sum.elim lab fun b => (x.1, b)) (Perm.sumCongr σ Equiv.boolNot) (Perm.sumCongr α Equiv.boolNot)
       ([Sum.inr x.2, Sum.inr (!x.2)] :: vs.map (List.map Sum.inl)) := by
   classical
   have hf : (vs.map (List.map (Sum.inl : D → D ⊕ Bool))).flatten = vs.flatten.map Sum.inl :=
     List.map_flatten.symm
   have hrun : ∀ (l : List D) (y z : D), Run σ y l z →
-      Run (Perm.sumCongr σ boolNot) (Sum.inl y) (l.map Sum.inl) (Sum.inl z) := by
+      Run (Perm.sumCongr σ Equiv.boolNot) (Sum.inl y) (l.map Sum.inl) (Sum.inl z) := by
     intro l
     induction l with
     | nil => intro y z h1; exact congrArg Sum.inl h1
@@ -619,8 +619,8 @@ theorem Fill.insert (x : A × Bool) {t : List (A × Bool)} {ws : List (List (A �
       · exact h1.cyc r (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ hr))
     · rw [List.map_cons, hrest]
       rfl
-  · have h2 : IsPic (Sum.elim lab fun b => (x.1, b)) (Perm.sumCongr σ boolNot)
-        (Perm.sumCongr α boolNot) (([Sum.inr x.2] ++ [Sum.inr (!x.2)]) ::
+  · have h2 : IsPic (Sum.elim lab fun b => (x.1, b)) (Perm.sumCongr σ Equiv.boolNot)
+        (Perm.sumCongr α Equiv.boolNot) (([Sum.inr x.2] ++ [Sum.inr (!x.2)]) ::
           (s₂.map Sum.inl ++ [Sum.inl q]) :: rest.map (List.map Sum.inl)) := by
       have h3 : (s₂ ++ [q]).map (Sum.inl : D → D ⊕ Bool) = s₂.map Sum.inl ++ [Sum.inl q] := by
         rw [List.map_append, List.map_cons, List.map_nil]

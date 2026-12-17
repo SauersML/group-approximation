@@ -1,5 +1,5 @@
 import GroupApproximation.FixedPrice.Statement
-import Mathlib.Combinatorics.Choose.Bounds
+import Mathlib.Data.Nat.Choose.Bounds
 import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Data.Fintype.Perm
 import Mathlib.Tactic
@@ -37,6 +37,7 @@ theorem mem_into {T C : Finset V} {π : Perm V} : π ∈ into T C ↔ ∀ v ∈ 
   rw [into, Finset.mem_filter]
   exact and_iff_right (Finset.mem_univ π)
 
+omit [Fintype V] [DecidableEq V] in
 theorem mem_map_perm {T : Finset V} {π : Perm V} {y : V} :
     y ∈ T.map π.toEmbedding ↔ ∃ v ∈ T, π v = y :=
   Finset.mem_map

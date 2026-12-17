@@ -649,14 +649,14 @@ theorem Least.cut (M : Least x b P E) {d : (ℕ × V × ℕ) × Bool} {A l : Lis
     | nil => exact fun y hy => absurd hy List.not_mem_nil
     | cons d' A =>
       intro y hy h2
-      have hd' : d'.1 ≠ d.1 := h1 d' List.mem_cons_self
+      have hd' : d'.1 ≠ d.1 := h1 d' (List.mem_append_left _ List.mem_cons_self)
       rcases List.mem_cons.1 hy with hy | hy
       · rw [hy] at h2
         rcases hT.2.1 d hd (h2.symm.trans hT.1) with h3 | h3
         · exact rv_ne d h3.symm
         · exact hd' (congrArg Prod.fst h3).symm
       · exact Thin.avoid hd A d' hT.2.2 hd'.symm (fun a ha =>
-          h1 a (List.mem_cons_of_mem _ (List.mem_append_left _ ha))) y hy h2
+          h1 a (List.mem_append_left _ (List.mem_cons_of_mem _ ha))) y hy h2
   have hAP : ∀ y ∈ A, dst y ∈ P := fun y hy =>
     M.ok.dst_mem (IsPath.mem_edges _ _ _ hp y (List.mem_append_left _ hy))
   have hqP : q ∈ P := by
@@ -791,10 +791,11 @@ def branch (E : Finset (ℕ × V × ℕ)) : Finset ((ℕ × V × ℕ) × Bool) :
 
 theorem Least.card_branch (M : Least x b P E) (hE : E.Nonempty) : (branch E).card ≤ 6 * b := by
   have h1 : (darts E).card = ∑ u ∈ P, deg E u :=
-    Finset.card_eq_sum_card_fiberwise fun d hd => M.ok.dst_mem (mem_darts.1 hd)
+    Finset.card_eq_sum_card_fiberwise (f := dst) fun _ hd =>
+      M.ok.dst_mem (mem_darts.1 (Finset.mem_coe.1 hd))
   have h2 : (branch E).card = ∑ u ∈ P, ((branch E).filter fun d => dst d = u).card :=
-    Finset.card_eq_sum_card_fiberwise fun d hd =>
-      M.ok.dst_mem (mem_darts.1 (Finset.mem_filter.1 hd).1)
+    Finset.card_eq_sum_card_fiberwise (f := dst) fun _ hd =>
+      M.ok.dst_mem (mem_darts.1 (Finset.mem_filter.1 (Finset.mem_coe.1 hd)).1)
   have h3 : ∀ u ∈ P, ((branch E).filter fun d => dst d = u).card + 6 ≤ 3 * deg E u := by
     intro u hu
     have h4 := M.two_le_deg hE hu
