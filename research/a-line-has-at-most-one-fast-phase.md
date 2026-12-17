@@ -43,12 +43,14 @@ Proof: `a-line-has-at-most-one-fast-phase-proof`.
 - A fast phase with a slow rival is not excluded. All we know is that islands of the fast phase are cheap in the slow one.
 - The constant in (Fb) may grow at most exponentially with the length of `J`. If both phases forget every fixed window exponentially fast, but with a constant that grows faster than that, nothing is proved here.
 - It does not say what makes a phase slow, nor that this is hierarchical. All that is shown is that the forgetting in part 2 is not exponential. Islands of `nu` of all sizes `n`, each of which dies in a time proportional to `n`, are enough for that, if their probability is not exponentially small in `n`.
-- No rate is given for "large `n`" in part 1.
+- No rate is given here for "large `n`" in part 1. For part 2 there is one in `a-rate-for-rivals-of-a-fast-phase`: next to a fast phase every other one forgets no faster than `exp(-K t^a)` with an explicit `a < 1`.
 
 ## Relation to the other pages
 
 - `a-fast-decoupled-state-on-a-line-is-alone` and `fast-one-sided-decoupled-phases-on-a-line-are-alone` exclude rivals under extra assumptions on decoupling in space. For two phases that are both fast in the sense of (Fb) this page needs no such assumption. The first of those pages also excludes slow rivals; this one does not.
 - `fast-phases-on-a-line-are-far-apart-in-entropy` shows that `D_I(nu|mu)` is at least of order `n` on suitable intervals of length `n`, if `mu` is fast in the weaker sense and `nu` is another stationary measure. By part 1 it is `o(n)` if `nu` is fast in the sense of (Fb). So there is no such pair.
+- `two-phases-on-a-line-are-not-both-almost-fast` extends the theorem to rates `exp(-g t/(log t)^beta)` with `beta < 1`, and `a-line-has-at-most-one-fast-phase-in-continuous-time` to systems without a common clock.
+- `a-rival-of-a-fast-phase-cannot-repair` separates the proof into the repair of holes, which needs no speed, and the speed.
 
 ## Credit
 
