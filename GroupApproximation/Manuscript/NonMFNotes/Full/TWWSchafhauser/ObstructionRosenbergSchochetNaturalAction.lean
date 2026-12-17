@@ -2,6 +2,10 @@ import GroupApproximation.Manuscript.NonMFNotes.Full.TWWSchafhauser.ObstructionR
 import GroupApproximation.Manuscript.NonMFNotes.Full.TWWSchafhauser.ObstructionRosenbergSchochetActionAssembly
 
 /-!
+**Draft of 18 September, does not build:** the draft
+`ObstructionRosenbergSchochetNatural` that it imports lacks a file.
+Only other drafts import it; no file of the library depends on it.
+
 # The Cuntz-picture action preserves vanishing boundary maps
 
 Lane `TWWSch3d3-3B`, work order `WO-TWWSchafhauser-3d3-3B`. Manuscript: `non_mf_group_notes.tex`,

@@ -2,6 +2,11 @@ import GroupApproximation.Manuscript.NonMFNotes.Full.TWWSchafhauser.ObstructionR
 import GroupApproximation.Manuscript.NonMFNotes.Full.TWWSchafhauser.ObstructionExtBoundaryDescendExt
 
 /-!
+**Draft of 18 September, does not build:** the draft `ObstructionRosenbergSchochet` and the file
+`ObstructionExtBoundaryDescendExt` (`ExtGroup.boundaryZero_extClass`, `boundaryOne_extClass`) are
+missing.
+No file of the library depends on it.
+
 # The UCT kills the obstruction class
 
 Lane `TWWSch3d3-3D`, work order `WO-TWWSchafhauser-3d3-3D` (Target 2, originally

@@ -6,6 +6,11 @@ import GroupApproximation.Manuscript.NonMFNotes.Full.TWWSchafhauser.KTheoryNonUn
 -- import <WO-3d3-3B-S2: KZeroN.map_qalgPi_surjective, KOneN.map_qalgPi_surjective>
 
 /-!
+**Draft of 18 September, does not build:** the draft
+`ObstructionRosenbergSchochetNaturalAction` and the file
+`KTheoryNonUnitalStab` (the maps on K-theory of `qA → A` and of the corner) are missing.
+No file of the library depends on it.
+
 # The Kasparov-product action preserves the vanishing of both boundary maps
 
 Part of `thm:fixed-radical-membership` (non_mf_group_notes.tex l.1376--1378): the

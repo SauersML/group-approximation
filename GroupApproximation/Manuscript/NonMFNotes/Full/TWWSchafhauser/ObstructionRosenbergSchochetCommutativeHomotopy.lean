@@ -2,6 +2,11 @@ import GroupApproximation.Manuscript.NonMFNotes.Full.TWWSchafhauser.ObstructionR
 import GroupApproximation.Manuscript.NonMFNotes.Full.TWWSchafhauser.ObstructionRosenbergSchochetCommutativeHomotopyCore
 
 /-!
+**Draft of 18 September, does not build:** its two files `…HomotopyCore`
+(`ExtGroup.mk_eq_of_isEssNormContinuousPath`, a theorem of Kasparov) and `…HomotopyEssNorm`
+(`BusbyCycle.exists_compact_opNorm_sub_le`) are missing.
+No file of the library depends on it.
+
 # Homotopy invariance of `Ext(-, J)` for nuclear sources
 
 Lane `TWWSch3d3-3C1`, work order `WO-TWWSch3d3-3C` §3C1. Manuscript: `non_mf_group_notes.tex`,

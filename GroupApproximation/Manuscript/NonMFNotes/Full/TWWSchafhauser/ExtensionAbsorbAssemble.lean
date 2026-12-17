@@ -4,6 +4,11 @@ import GroupApproximation.Manuscript.NonMFNotes.Full.TWWSchafhauser.ExtensionAbs
 import GroupApproximation.Manuscript.NonMFNotes.Full.TWWSchafhauser.ExtensionAbsorbCompactSq
 
 /-!
+**Draft of 18 September, does not build:** the files `ExtensionAbsorbAmplify`
+(`exists_isBusbyAmplification_stdBdd`) and `ExtensionAbsorbCompactSq`
+(`compactEq_zero_of_star_mul_self`) are missing.
+No file of the library depends on it.
+
 # Absorption into the corona from compression domination
 
 Lane `TWWSch3c2C3`, work order `WO-TWWSch-3c2-C3`, assembly part. Sources: G. A. Elliott and

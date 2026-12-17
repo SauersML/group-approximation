@@ -5,6 +5,11 @@ import GroupApproximation.Manuscript.NonMFNotes.Full.TWWSchafhauser.ObstructionR
 import GroupApproximation.Manuscript.NonMFNotes.Full.CommNuclear.Unital
 
 /-!
+**Draft of 18 September, does not build:** the draft
+`ObstructionRosenbergSchochetNatural` and the file
+`ObstructionRosenbergSchochetCommutative` (`ExtGroup.detectsZero_of_isCommutative`) are missing.
+Only other drafts import it; no file of the library depends on it.
+
 # Rosenberg–Schochet injectivity: the boundary maps detect zero in `Ext(S, J)`
 
 Lane `TWWSch3d3-3D`, work order `WO-TWWSchafhauser-3d3-3D` (final assembly of
