@@ -33,7 +33,11 @@ The same reader checked the changed parts, including the new proof about free pr
 3. That subrelations of sofic relations are sofic was used but not listed.
 4. The concentric cycles in Lemma 2 must stay away from the outer cycle of their wall, and the attachments inside and outside are not strictly alternate; what is needed, and true, is that two neighbouring attachments of the inside part have one of the outside part between them.
 
-At the time of this report the reader had not seen the text after these four corrections. A second reader has read the whole text with them: `research-reviews/unimodular-graphs-that-exclude-a-minor-are-limits-proof.md`.
+## Third reading, of the four corrections
+
+The same reader then checked these four corrections. They are right, except for one sentence in the proof of (Q2): it counted the changes between the two kinds of generators, but what counts is the number of balls through which a path runs. The conclusion was not affected. The sentence has been replaced by a wording that the reader checked. With it the reader accepts the text: proof page, sha256 `369bcab929c0efc4394b4bd0760c590dac245c09c379aa9d47a66e504427fa16`.
+
+A second reader has read the whole text: `research-reviews/unimodular-graphs-that-exclude-a-minor-are-limits-proof.md`.
 
 ## Sources opened by the reader
 

@@ -52,12 +52,13 @@ All of this for measures with countable support; the pages named here also treat
 ## What was known
 
 - **Amenable groups, one action at a time.** On ordered sets and on the line: D. Witte Morris (quoted from memory). On dendrons, which need not be metrizable: A. Malyutin, *Groups acting on dendrons*, Zap. Nauchn. Sem. POMI 415 (2013), 62-74, in English J. Math. Sci. 212 (2016), 558-565: a group of homeomorphisms fixes a point, or preserves a pair of points, or contains a free subgroup. On dendrites: E. Shi, and B. Duchesne and N. Monod, [arXiv:1609.00303](https://arxiv.org/abs/1609.00303). The consequence for amenable groups on `R`-trees seems to follow from Malyutin and Witte Morris: compactify the subtree spanned by an orbit; if the invariant points are ends, a subgroup of index at most 2 acts on a line or on the germs at an end and keeps the order, so it acts trivially there or maps onto `Z`. This is a sketch that we have not worked out.
+- A neighbour on hyperbolic spaces: K. Fujiwara and R. Tanaka, [arXiv:2610.19787](https://arxiv.org/abs/2610.19787) (October 2026, introduction read), bound the drift of random walks from below by a constant times the joint displacement, uniformly over many actions. They need discreteness or weak acylindricity. The comparison is on `one-gap-for-all-trees-and-hyperbolic-spaces`.
 - Neighbours: B. Bowditch and J. Crisp, *Archimedean actions on median pretrees*, pass from betweenness to `R`-trees. E. Fioravanti, [arXiv:1708.01215](https://arxiv.org/abs/1708.01215), has the Tits alternative for median spaces of finite rank.
 - The sources on the two pages that are contained here.
 
 Except for Witte Morris, these papers are known to us from abstracts and excerpts only.
 
-*Searched on 16 December 2026* by one agent, with about twenty web searches for this page and the page on cube complexes. We found no earlier source for one constant that serves all actions. **Novelty is not settled:** the arXiv lists of the last months, MathSciNet, MathOverflow and theses were not covered.
+*Searched on 16 December 2026* by one agent, with about twenty web searches for this page and the page on cube complexes. We found no earlier source for one constant that serves all actions. **Novelty is not settled:** MathSciNet, MathOverflow and theses were not covered. On 17 December 2026 arXiv's own search was used as well: joint displacement, uniform exponential growth with trees, invariant means on trees and on cube complexes, and the papers since 2025 of six authors, mostly by title. It showed no earlier source.
 
 ## Questions
 

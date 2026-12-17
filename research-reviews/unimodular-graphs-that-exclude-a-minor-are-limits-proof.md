@@ -8,13 +8,13 @@ AI review, by hand, 17 December 2026, by an agent that had no part in the proof.
 
 Files read, as they are on main (sha256):
 
-- `unimodular-graphs-that-exclude-a-minor-are-limits`: `bf6fe6d52321339b7d9d0b41d07b51940bddeb66aa5a68f736c5189124101ac2`. In its status I added the sentences on this reading; the rest is the author's text.
-- `unimodular-graphs-that-exclude-a-minor-are-limits-proof`: `6829096b673a78ae6d8b5a5cdde72cd02374e1bc896fa642770bbe3c2d70f749`
+- `unimodular-graphs-that-exclude-a-minor-are-limits`: `13e150e7106757b7a88f4b430759573d2ca431f1eece17effebd3a5413a4f6d1`. The sentences on the two readings are mine; the rest is the author's text.
+- `unimodular-graphs-that-exclude-a-minor-are-limits-proof`: `369bcab929c0efc4394b4bd0760c590dac245c09c379aa9d47a66e504427fa16`
 
 ## The four corrections
 
 - **(Q1), subrelations.** Add generators of the subrelation to those of the relation, use that soficity does not depend on the generators, and forget the others. Right, and it is what restrictions and Lemma 1 need.
-- **(Q2), one more partition.** After `k` changes between the two kinds of generators the point of the last change still has its `P_(r+1-k)`-label. A word of length `r` has at most `r - 1` changes, so its last point still has a `P_1`-label, and this tells which generators fix it.
+- **(Q2), one more partition.** A path of length at most `r` runs through `k <= r` balls, each for one kind of generator. The centre has a `P_(r+1)`-label, and each ball costs one step, so the end still has a `P_(r+1-k)`-label, at least a `P_1`-label, and this tells which generators fix it. **What I missed:** the text that I read first counted the changes between the two kinds instead of the balls. That is wrong for the end of the path: with no change at all its label is known only for `P_r`. The conclusion is the same. The first reader found it, and I have checked the new wording.
 - **(Q2), labels and gluing.** Labels from clopen sets approximate the partition. The random bijection makes only boundedly many unforced short cycles on average, because every label has positive measure.
 - **Lemma 2, "Constants".** Between two neighbouring attachments of the inside part of a concentric cycle there is one of the outside part. I proved it by induction over the rings: a brick of the next ring shares two or three branch vertices with the cycle before, so at least one of its other vertices, between its two inward edges, has its third edge outward. Hence there are attachments `a_1, b_1, a_2, b_2` in this order, and in every plane drawing the two parts are on different sides.
 

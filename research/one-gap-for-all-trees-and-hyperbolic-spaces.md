@@ -70,7 +70,7 @@ For `n = 1` this is Theorem 1. For cube complexes of dimension `n` the answer is
 - That actions on hyperbolic spaces with growing displacement converge to an action on an `R`-tree: M. Bestvina, F. Paulin. Some constant in Theorem 1, without a value, seems to follow from a limit argument with an invariant mean and the list "point, end or line". Nobody has written this out.
 - The formula for the bottom of the spectrum and the limit set in use 2 is due to D. Sullivan; that the bottom is 0 for tame covers that are not geometrically finite is due to R. Canary.
 
-*Searched on 16 December 2026* by two agents: about thirteen web searches, read mostly in excerpts, and recent arXiv lists for some authors. We found neither theorem and no bound for all embedded surfaces. **Novelty is not settled.** The lists for Breuillard, Fujiwara, Delzant, Bestvina, Paulin and some others could not be searched, and the papers of Adams-Ballmann, Culler-Morgan, Sullivan, Bonahon and Canary are quoted from memory.
+*Searched on 16 December 2026* by two agents: about thirteen web searches, read mostly in excerpts, and recent arXiv lists for some authors. We found neither theorem and no bound for all embedded surfaces. **Novelty is not settled.** On 17 December 2026 the papers since 2025 of Breuillard, Fujiwara and Delzant were looked through in arXiv's own search, mostly by title. The lists for Bestvina, Paulin and some others were not searched, and the papers of Adams-Ballmann, Culler-Morgan, Sullivan, Bonahon and Canary are quoted from memory.
 
 ## Questions
 
