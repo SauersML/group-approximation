@@ -21,10 +21,10 @@ open scoped Manifold ContDiff Topology UpperHalfPlane
 
 namespace SmoothCAT
 
-/-- What is proved without any hypothesis: there is a closed smooth manifold `M` of dimension `n` with a locally
-CAT(-1) metric, whose universal cover is a complete CAT(-1) space, and the fundamental group of `M` forbids
-nonpositive curvature. Compared with `HasGroupExample`, one thing is missing: that the boundary at infinity is a
-sphere. -/
+/-- Proved for `n = 4` without any hypothesis (`smoothExample`): there is a closed smooth manifold `M` of
+dimension `n` with a locally CAT(-1) metric, whose universal cover is a complete CAT(-1) space, and the
+fundamental group of `M` forbids nonpositive curvature. Compared with `HasGroupExample`, one thing is missing:
+that the boundary at infinity is a sphere. -/
 def HasSmoothExample (n : ℕ) : Prop :=
   ∃ (M : Type) (_ : MetricSpace M) (_ : ChartedSpace (EuclideanSpace ℝ (Fin n)) M)
     (_ : IsManifold (𝓡 n) ∞ M),

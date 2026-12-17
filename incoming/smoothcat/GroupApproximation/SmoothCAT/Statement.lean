@@ -10,9 +10,11 @@ Riemannian smoothings*, Duke Math. J. 161 (2012), 1-28, arXiv:1002.4235, end wit
 > `∂^∞ M̃` is homeomorphic to `S^{n-1}`, but which do not support any Riemannian metric of
 > nonpositive sectional curvature?
 
-This file only STATES the question. Nothing here is a proof, and the answer (yes, for closed
-manifolds of every dimension `n ≥ 4`, by a written proof in this repository, research page
-`smooth-cat-minus-one-n-manifolds-not-riemannian`) is not formalized.
+This file only STATES the question. The answer is yes for closed manifolds of every dimension
+`n ≥ 4`, by a written proof in this repository (research page
+`smooth-cat-minus-one-n-manifolds-not-riemannian`). In Lean, dimension 4 is proved from two
+published theorems as hypotheses (`mainTheorem` in `Main.lean`); the other dimensions are not
+formalized.
 
 All notions are defined in full from Mathlib:
 

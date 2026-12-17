@@ -45,10 +45,10 @@ theorem HasGroupExample.hasExample {n : ℕ} (h : HasGroupExample n) : HasExampl
   obtain ⟨p⟩ : Nonempty M := inferInstance
   exact k5 n M hM p p (MonoidHom.id _) Function.injective_id
 
-/-- What is proved without any hypothesis: there is a closed piecewise linear manifold `M` of dimension `n`
-with a locally CAT(-1) metric, whose universal cover is a complete CAT(-1) space, and the fundamental group of
-`M` forbids nonpositive curvature. Compared with `HasGroupExample`, two things are missing: a smooth structure
-on `M`, and that the boundary at infinity is a sphere. -/
+/-- Proved for `n = 4` without any hypothesis (`plGroupTheorem`): there is a closed piecewise linear manifold
+`M` of dimension `n` with a locally CAT(-1) metric, whose universal cover is a complete CAT(-1) space, and the
+fundamental group of `M` forbids nonpositive curvature. Compared with `HasGroupExample`, two things are missing:
+a smooth structure on `M`, and that the boundary at infinity is a sphere. -/
 def HasPLGroupExample (n : ℕ) : Prop :=
   ∃ (M : Type) (_ : MetricSpace M), HasPLStructure n M ∧
     CompactSpace M ∧ ConnectedSpace M ∧ IsLocallyCATMinusOne M ∧

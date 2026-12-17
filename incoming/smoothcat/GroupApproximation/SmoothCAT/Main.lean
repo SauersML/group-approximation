@@ -20,7 +20,8 @@ import GroupApproximation.SmoothCAT.Thickening
 `plGroupTheorem : HasPLGroupExample 4` has no hypotheses. `groupTheorem : GroupTheorem` follows from it and has
 two published theorems as hypotheses: closed PL 4-manifolds are smoothable, and the theorem of Lytchak, Nagano
 and Stadler on CAT(0) 4-manifolds. The statements are in `GroupStatement.lean`. Everything else is proved in
-this folder. `mainTheorem` is the printed question.
+this folder. `mainTheorem` is the answer yes to the printed question in dimension 4, from the two published
+theorems.
 -/
 
 open scoped Manifold ContDiff Topology UpperHalfPlane
@@ -65,7 +66,8 @@ theorem groupTheorem : GroupTheorem := by
   exact ⟨P, mP, cs, im, c1, c2, c4,
     ⟨X, mX, cov, x, hcov, hcat, hB X (catMinusOneIsCATZero X hcat) x⟩, hf⟩
 
-/-- The printed question of Davis, Januszkiewicz and Lafont, in dimension 4. -/
+/-- The answer yes to the printed question of Davis, Januszkiewicz and Lafont in dimension 4, from the two
+published theorems. -/
 theorem mainTheorem : MainTheorem := fun hA hB => (groupTheorem hA hB).hasExample
 
 end SmoothCAT
