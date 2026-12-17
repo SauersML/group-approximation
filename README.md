@@ -44,6 +44,7 @@
 
 **Rigidity and dynamics**
 
+- **Is every mixing action of R^n, n ≥ 2, mixing of all orders?** (Ryzhikov, 1992 for R²; 2024 for R^n) [Yes](research/mixing-actions-of-rn-are-mixing-of-all-orders.md).
 - **Is a lattice of rank one known by its orbits alone?** (Zimmer, 1980) Yes for [Sp(n,1), n ≥ 2, and F₄(-20)](research/quaternionic-lattices-are-measure-equivalence-rigid.md); also for [SO(2k,1) and SU(k,1), k ≥ 3](research/even-rank-one-lattices-are-measure-equivalence-rigid.md).
 - **Is every treeable group strongly treeable?** (Gaboriau, 2000) [No](research/treeable-group-that-is-not-strongly-treeable.md). [[Lean](GroupApproximation/Treeable/TreeableNotStrong.lean)]
 - **Do all free actions of a group have the same geometric dimension?** (Gaboriau, 2002) [No](research/torsion-free-hyperbolic-treeable-not-strongly-treeable.md). [[Lean](GroupApproximation/Treeable/Dimension.lean)]
