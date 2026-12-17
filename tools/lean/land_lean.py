@@ -22,7 +22,14 @@ lane = a[0]; T, L = f"refs/remotes/origin/lean-next/{lane}", f"refs/remotes/orig
 def stop(*x): sys.exit("not landed: " + " ".join(map(str, x)))
 incoming.frame(lane)   # the newest log and its state, as local commits
 if git("rev-parse", "-q", "--verify", L, ok=True, cwd=G).returncode: stop("there is no log of", lane, "yet")   # incoming.py makes the commit and its log here
-git("fetch", "-q", "origin", f"+refs/heads/main:{M}", cwd=G)
+def fetch(cwd):
+    """The newest main; another program may fetch into the same clone at the same moment, then git refuses one of the two."""
+    for i in range(6):
+        p = git("fetch", "-q", "origin", f"+refs/heads/main:{M}", ok=True, **({"cwd": cwd} if cwd else {}))
+        if p.returncode == 0: return
+        time.sleep(2 + i)
+    sys.exit("git fetch failed: " + p.stderr.decode()[-400:])
+fetch(G)
 C = git("rev-parse", (C or T) + "^{commit}", cwd=G).strip()
 logs = [git("rev-parse", L, cwd=G).strip()] + git("log", "-g", "--format=%H", L, cwd=G).split()   # the reflog keeps the logs of earlier builds
 log = next((t for t in (git("show", f"{h}:log.txt", cwd=G) for h in dict.fromkeys(logs)) if t.startswith(f"sha {C}\n")), None)
@@ -66,7 +73,7 @@ while todo:
     seen.add(f); todo += [m.decode().replace(".", "/") + ".lean" for m in re.findall(rb"^(?:public )?import (GroupApproximation[\w.]*)", content(mine[f]), re.M)]
 DRY = bool(os.environ.get("DRY")); lock = open(LOCK, "w"); fcntl.flock(lock, fcntl.LOCK_EX)
 for i in range(6):
-    git("fetch", "-q", "origin", f"+refs/heads/main:{M}", cwd=G); git("fetch", "-q", "origin", f"+refs/heads/main:{M}")
+    fetch(G); fetch(None)
     main = tree(M)
     differ = sorted(f for f in [*seen, *SETUP] if f not in files and main.get(f) != mine.get(f))
     if differ: stop("these files behind them are not on main, or differ from the build; land them first or push the lane again:", differ)
