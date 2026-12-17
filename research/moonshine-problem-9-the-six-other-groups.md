@@ -14,7 +14,11 @@ title: "PARTLY OPEN: moonshine for the six sporadic groups outside the monster (
 
 R. E. Borcherds, [*Problems in moonshine*](https://math.berkeley.edu/~reb/papers/iccm/iccm.pdf), Problem 9 (written about 2000): is there anything like moonshine for the six sporadic groups not involved in the monster, the Janko groups `J1`, `J3`, `J4`, the O'Nan group `O'N`, the Lyons group `Ly` and the Rudvalis group `Ru`? And do all finite simple groups act naturally on vertex algebras? Conway and Norton had asked about these groups already in 1979.
 
-**Why the second question needs care.** A bare action is cheap: a finite group is a group of permutations, and permutations act on a tensor power of any vertex algebra. The word "naturally" carries the question. Possible precise forms: the group is the *full* automorphism group of a holomorphic vertex operator algebra; or it acts on one of central charge 24; or the fixed points contain nothing but the Virasoro algebra up to a given weight.
+**Why the second question needs care.** A bare action is cheap: a finite group is a group of permutations, and permutations act on a tensor power of any vertex algebra. The word "naturally" carries the question. Three precise forms, in our wording ("holomorphic" means strongly rational with only one irreducible module):
+
+* **Form A.** *Is every finite group the full automorphism group of a holomorphic vertex operator algebra `V` with `V_1 = 0`?* (For the six groups in particular.) Then every element has a trace function with modular properties.
+* **Form B.** *Which of the six groups act non-trivially on a holomorphic vertex operator algebra of central charge 24 with `V_1 = 0`?* If `V♮` is the only one, as conjectured, the answer is none. Without the condition `V_1 = 0` there is a cheap example that comes from a Lie group: `3.J3` has a representation of dimension 18, and through it `J3` acts on the vertex algebra of the Niemeier lattice with roots `A17 E7`, because the centre of order 3 acts trivially there.
+* **Form C.** *Is there a holomorphic vertex operator algebra `V` with `V_1 = 0` and central charge greater than 24, with a non-trivial action of one of the six groups `G`, such that the fixed points `V^G` contain nothing but the Virasoro algebra up to weight 4?* This excludes permutation tricks. A. Matsuo, [arXiv:math/0007169](https://arxiv.org/abs/math/0007169), calls this condition class `S^4` and proves trace formulas under it.
 
 ## What is known
 
@@ -27,4 +31,4 @@ R. E. Borcherds, [*Problems in moonshine*](https://math.berkeley.edu/~reb/papers
 
 ## Attempts
 
-Work on the form "full automorphism group of a holomorphic vertex operator algebra" is in progress. There is no result yet.
+Work on Forms A and B is in progress. There is no reviewed result yet.
