@@ -55,7 +55,9 @@ groups and quantum permutation groups*, arXiv:1104.1400 (2011).
 
 * The theorems are about `n ≥ 7` and, for each `n`, about one twist of `A_n` and
   one twist of `S_n`. For `n ≤ 4` the answer to the question is yes, by [BBN],
-  Remark 7.5, and [BBC], Section 16. The cases `n = 5, 6` are not treated here.
+  Remark 7.5, and [BBC], Section 16. The twist of `A_5` acts faithfully on four
+  points ([BBC], Sections 15 and 16). The twists of `S_5`, `A_6` and `S_6` are not
+  treated here.
 * The question does not say how the star of `C(G)` is related to the twist. Here
   `H` is any finite quantum group whose Hopf algebra is a twist of `C(S_n)`. In
   the proof the star is the star of `C(S_n)` twisted by a unitary cocycle.
@@ -223,14 +225,14 @@ theorem twisted_alternatingGroup_acts_trivially (n : ℕ) (hn : 7 ≤ n) :
 
 /-- **A twisted symmetric group acts on finite sets only through the sign.** For every
 `n ≥ 7` there is a finite quantum group that is a twist of the symmetric group `S_n`
-and has a group-like element `s` such that the coefficients of every action on a
-finite set are combinations of `1` and `s`. So the even permutations act trivially,
-and every action comes from the group `S_n / A_n` of order two. In particular this
-quantum group is not a quantum permutation group. -/
+and has a group-like element `s` with `s² = 1` such that the coefficients of every
+action on a finite set are combinations of `1` and `s`. So the even permutations act
+trivially, and every action comes from the group `S_n / A_n` of order two. In
+particular this quantum group is not a quantum permutation group. -/
 theorem twisted_symmetricGroup_acts_through_sign (n : ℕ) (hn : 7 ≤ n) :
     ∃ (H : Type) (_ : Ring H) (_ : StarRing H) (_ : HopfAlgebra ℂ H) (_ : StarModule ℂ H),
       IsFiniteQuantumGroup H ∧ IsTwistOfGroup (Equiv.Perm (Fin n)) H ∧
-        (∃ s : H, comul (R := ℂ) s = s ⊗ₜ[ℂ] s ∧
+        (∃ s : H, comul (R := ℂ) s = s ⊗ₜ[ℂ] s ∧ counit (R := ℂ) s = 1 ∧ s * s = 1 ∧
           ∀ (m : ℕ) (u : Fin m → Fin m → H), IsAction u →
             ∀ i j, u i j ∈ Submodule.span ℂ {1, s}) ∧
         ¬ IsQuantumPermutationAlgebra H := by

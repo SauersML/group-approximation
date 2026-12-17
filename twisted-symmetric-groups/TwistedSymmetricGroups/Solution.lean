@@ -235,6 +235,37 @@ lemma comul_signElement (p : Fin 7 ↪ α) :
   rw [KleinTwist.comul_eq, evalTwo_comulOf, evalTwo_tmul, val_signElement, val_signElement,
     val_signElement, map_mul, Units.val_mul, Int.cast_mul]
 
+/-- The counit of the sign is `1`. -/
+lemma counit_signElement (p : Fin 7 ↪ α) : counit (R := ℂ) (signElement p) = 1 := by
+  rw [KleinTwist.counit_eq, val_signElement, map_one, Units.val_one, Int.cast_one]
+
+/-- The square of the sign is `1`, also for the twisted product, because the four-group consists of
+even permutations. -/
+lemma signElement_mul_self (p : Fin 7 ↪ α) : signElement p * signElement p = 1 := by
+  have ha (r : Fin 4) : (kleinPair p).a r ∈ alternatingGroup α :=
+    (EvenEmbedding.symmetric p).mem_even.mp (a_mem (EvenEmbedding.symmetric p) r)
+  have hb (r : Fin 4) : (kleinPair p).b r ∈ alternatingGroup α :=
+    (EvenEmbedding.symmetric p).mem_even.mp (b_mem (EvenEmbedding.symmetric p) r)
+  have key (u v t : Equiv.Perm α) (hu : u ∈ alternatingGroup α) (hv : v ∈ alternatingGroup α) :
+      KleinTwist.val (kleinPair p) (signElement p) (u * t * v) =
+        ((Equiv.Perm.sign t : ℤ) : ℂ) := by
+    rw [val_signElement, map_mul, map_mul, Equiv.Perm.mem_alternatingGroup.mp hu,
+      Equiv.Perm.mem_alternatingGroup.mp hv, one_mul, mul_one]
+  have sq (t : Equiv.Perm α) :
+      ((Equiv.Perm.sign t : ℤ) : ℂ) * ((Equiv.Perm.sign t : ℤ) : ℂ) = 1 := by
+    rcases Int.units_eq_one_or (Equiv.Perm.sign t) with ht | ht
+    · rw [ht, Units.val_one, Int.cast_one, one_mul]
+    · rw [ht, Units.val_neg, Units.val_one, Int.cast_neg, Int.cast_one, neg_mul_neg, one_mul]
+  apply (KleinTwist.val (kleinPair p)).injective
+  funext t
+  have e := congrFun ((kleinPair p).one_mulFun fun _ => (1 : ℂ)) t
+  simp only [mulFun, mul_one] at e
+  rw [KleinTwist.val_mul, KleinTwist.val_one]
+  refine Eq.trans ?_ e
+  unfold mulFun
+  refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+  rw [key _ _ t (ha i) (ha j), key _ _ t (hb i) (hb j), sq, mul_one]
+
 lemma val_combination (p : Fin 7 ↪ α) (z w : ℂ) (t : Equiv.Perm α) :
     KleinTwist.val (kleinPair p) (z • 1 + w • signElement p) t =
       z + w * ((Equiv.Perm.sign t : ℤ) : ℂ) := by
@@ -305,22 +336,23 @@ theorem twisted_alternatingGroup_acts_trivially (n : ℕ) (hn : 7 ≤ n) :
 
 /-- **A twisted symmetric group acts on finite sets only through the sign.** For every
 `n ≥ 7` there is a finite quantum group that is a twist of the symmetric group `S_n`
-and has a group-like element `s` such that the coefficients of every action on a
-finite set are combinations of `1` and `s`. So the even permutations act trivially,
-and every action comes from the group `S_n / A_n` of order two. In particular this
-quantum group is not a quantum permutation group. -/
+and has a group-like element `s` with `s² = 1` such that the coefficients of every
+action on a finite set are combinations of `1` and `s`. So the even permutations act
+trivially, and every action comes from the group `S_n / A_n` of order two. In
+particular this quantum group is not a quantum permutation group. -/
 theorem twisted_symmetricGroup_acts_through_sign (n : ℕ) (hn : 7 ≤ n) :
     ∃ (H : Type) (_ : Ring H) (_ : StarRing H) (_ : HopfAlgebra ℂ H) (_ : StarModule ℂ H),
       IsFiniteQuantumGroup H ∧ IsTwistOfGroup (Equiv.Perm (Fin n)) H ∧
-        (∃ s : H, comul (R := ℂ) s = s ⊗ₜ[ℂ] s ∧
+        (∃ s : H, comul (R := ℂ) s = s ⊗ₜ[ℂ] s ∧ counit (R := ℂ) s = 1 ∧ s * s = 1 ∧
           ∀ (m : ℕ) (u : Fin m → Fin m → H), IsAction u →
             ∀ i j, u i j ∈ Submodule.span ℂ {1, s}) ∧
         ¬ IsQuantumPermutationAlgebra H :=
   ⟨KleinTwist (kleinPair (Fin.castLEEmb hn)), _, _, _, _, KleinTwist.isFiniteQuantumGroup _,
     isTwistOfGroup _,
-    ⟨signElement _, comul_signElement _, fun _ _ hu i j => mem_span_sign _ _ fun g hg =>
-      entry_invariant (EvenEmbedding.symmetric _) (.ofIsAction hu) i j g
-        ((EvenEmbedding.symmetric _).mem_even.mpr hg)⟩,
+    ⟨signElement _, comul_signElement _, counit_signElement _, signElement_mul_self _,
+      fun _ _ hu i j => mem_span_sign _ _ fun g hg =>
+        entry_invariant (EvenEmbedding.symmetric _) (.ofIsAction hu) i j g
+          ((EvenEmbedding.symmetric _).mem_even.mpr hg)⟩,
     not_isQuantumPermutationAlgebra _⟩
 
 /-- The answer to question (2) in Section 15 of Banica, Bichon and Collins (2006)
