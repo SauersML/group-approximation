@@ -63,8 +63,12 @@ def restrictHomeo {A : Set X} {B : Set Y} (e : A ≃ₜ B) {A' : Set X} {B' : Se
   invFun b := ⟨e.symm ⟨b, hB b.2⟩, (h (e.symm ⟨b, hB b.2⟩)).2 (by
     rw [e.apply_symm_apply]
     exact b.2)⟩
-  left_inv a := Subtype.ext (congrArg Subtype.val (e.symm_apply_apply ⟨a, hA a.2⟩))
-  right_inv b := Subtype.ext (congrArg Subtype.val (e.apply_symm_apply ⟨b, hB b.2⟩))
+  left_inv a := by
+    have h1 := congrArg Subtype.val (e.symm_apply_apply ⟨a, hA a.2⟩)
+    exact Subtype.ext h1
+  right_inv b := by
+    have h1 := congrArg Subtype.val (e.apply_symm_apply ⟨b, hB b.2⟩)
+    exact Subtype.ext h1
   continuous_toFun := (continuous_subtype_val.comp (e.continuous.comp
     (continuous_subtype_val.subtype_mk fun a ↦ hA a.2))).subtype_mk _
   continuous_invFun := (continuous_subtype_val.comp (e.symm.continuous.comp
@@ -79,6 +83,7 @@ section Covering
 variable {E Z K : Type} [TopologicalSpace E] [TopologicalSpace Z] [Group K] [MulAction K E]
   {q : E → Z} {T : Set Z}
 
+omit [TopologicalSpace Z] in
 /-- If near points of the preimage of `T` can be joined in it, then a component contains all points
 of the preimage that are near to one of its points. -/
 theorem eventually_mem_component
@@ -100,7 +105,8 @@ theorem image_component (hq : IsQuotientCoveringMap q K)
   · refine (isPreconnected_connectedComponentIn.image q
       hq.continuous.continuousOn).subset_connectedComponentIn (mem_image_of_mem q hxD) ?_
     rintro _ ⟨y, hy, rfl⟩
-    exact connectedComponentIn_subset _ _ hy
+    have h0 : y ∈ q ⁻¹' T := connectedComponentIn_subset _ _ hy
+    exact h0
   -- near a point of the image all points of `T` are in the image
   have h1 : ∀ z ∈ q '' connectedComponentIn (q ⁻¹' T) x, ∀ᶠ z' in 𝓝 z, z' ∈ T →
       z' ∈ q '' connectedComponentIn (q ⁻¹' T) x := by
@@ -126,9 +132,10 @@ theorem image_component (hq : IsQuotientCoveringMap q K)
         (continuous_const_smul k).continuousOn).subset_connectedComponentIn
           ⟨y', hy' hT, hk'⟩ ?_
       rintro _ ⟨w, hw, rfl⟩
-      have h5 : q w ∈ T := connectedComponentIn_subset _ _ hw
+      have h5 : w ∈ q ⁻¹' T := connectedComponentIn_subset _ _ hw
       change q (k • w) ∈ T
-      rwa [hq.map_smul]
+      rw [hq.map_smul]
+      exact h5
     rw [← connectedComponentIn_eq hy''] at h4
     exact hzn ⟨k • y, h4 ⟨y, hyD, rfl⟩, hq.map_smul k⟩
   -- so the image is open and closed in the component

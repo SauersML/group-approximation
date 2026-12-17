@@ -94,6 +94,7 @@ theorem continuous_coverWeight : Continuous κ.coverWeight := by
 /-- **The action of `P`** moves the weights. -/
 theorem coverWeight_smul (a b : P) (y : V₁) (e : κ.cliqueAtlas.Total) :
     κ.coverWeight (a • e) (a * b, y) = κ.coverWeight e (b, y) := by
+  classical
   have h1 : a * b = (e.val * a⁻¹)⁻¹ * κ.g (base e.pt) y ↔ b = e.val⁻¹ * κ.g (base e.pt) y := by
     rw [mul_inv_rev, inv_inv, mul_assoc, mul_right_inj]
   unfold coverWeight

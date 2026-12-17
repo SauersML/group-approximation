@@ -97,7 +97,8 @@ theorem isPathConnected_inter {X : Type} [TopologicalSpace X] [SimplyConnectedSp
     congrArg (fun R : Transport V ℤˣ ↦ R.hol (within γ' hγ')) hTV
   have h3 : (g a)⁻¹ * g b = (1 : ℤˣ)⁻¹ * 1 :=
     h1.symm.trans ((T.hol_congr (SimplyConnectedSpace.paths_homotopic _ _)).trans h2)
-  have h4 : g a = -1 := (hg a).trans (if_pos (JoinedIn.refl ⟨haU, haV⟩))
+  have h0 : JoinedIn (U ∩ V) a a := JoinedIn.refl ⟨haU, haV⟩
+  have h4 : g a = -1 := (hg a).trans (if_pos h0)
   have h5 : g b = 1 := (hg b).trans (if_neg hab)
   rw [h4, h5] at h3
   exact absurd h3 (by decide)
@@ -195,7 +196,6 @@ theorem eq_one_of_lift {E W N Q V : Type} [TopologicalSpace E] [TopologicalSpace
       (funext fun t ↦ (h1 t).trans (proj_smul q _).symm) 0 hq.symm
   have h3 : F (Γ 1) = F (Γ 0) := by
     refine (congrFun h2 1).trans (Eq.trans ?_ (congrFun h2 0).symm)
-    change q • G (γ 1) = q • G (γ 0)
     rw [γ.target, γ.source]
   rw [Γ.target, Γ.source, hF] at h3
   exact IsCancelSMul.right_cancel _ _ (F e₀) (h3.trans (one_smul Q (F e₀)).symm)
@@ -307,7 +307,8 @@ def coverHomeo (h : IsConical ρ) (hi' : IsOpenEmbedding i')
       (add_sub_cancel_right v.1.1 (δ v.1.2))) h1)
   right_inv z := by
     refine Subtype.ext (Prod.ext (sub_add_cancel z.1.1 (δ (below hi' z))) ?_)
-    exact congrArg Prod.snd (apply_below hi' z)
+    have h1 := congrArg Prod.snd (apply_below hi' z)
+    exact h1
   continuous_toFun := (((continuous_fst.comp continuous_subtype_val).add (δ.continuous.comp
     (continuous_snd.comp continuous_subtype_val))).prodMk (continuous_snd.comp
       (hi'.continuous.comp (continuous_snd.comp continuous_subtype_val)))).subtype_mk _
@@ -398,8 +399,9 @@ theorem pathConnectedSpace_thin [T2Space S] [SimplyConnectedSpace (ℝ × S)] (h
   refine ⟨⟨(h.coverHomeo hi' hδ v₀).1, (h.coverHomeo hi' hδ v₀).2, h4⟩, ?_⟩
   have h5 : (v ⟨(h.coverHomeo hi' hδ v₀).1, (h.coverHomeo hi' hδ v₀).2, h4⟩).1 = (w.1.1, y) :=
     (congrArg Subtype.val ((hvz _).trans ((h.coverHomeo hi' hδ).symm_apply_apply v₀))).trans hv₀
-  exact Subtype.ext (Prod.ext (congrArg Prod.fst h5)
-    ((congrArg (fun z : ℝ × O ↦ shrink ρ 1 z.2) h5).trans hy))
+  have h6 := congrArg Prod.fst h5
+  have h7 := (congrArg (fun z : ℝ × O ↦ shrink ρ 1 z.2) h5).trans hy
+  exact Subtype.ext (Prod.ext h6 h7)
 
 /-- The common part in the covering of `O`, on the side of `W`: the flip is applied. -/
 def far (h : IsConical ρ) (hi' : Continuous i') (w : h.Thin hi') : h.Cover hi' :=
@@ -470,7 +472,8 @@ theorem exists_near (h : IsConical ρ) (hi' : IsOpenEmbedding i')
     ∃ w, h.near hi' hδ w = b := by
   refine ⟨⟨(b.1.1 - δ x, x), h.exp_sub_shift hi'.continuous hδ (congrArg Prod.fst hx), hx0, hx1⟩,
     Subtype.ext (Prod.ext (sub_add_cancel b.1.1 (δ x)) ?_)⟩
-  exact congrArg Prod.snd hx
+  have h1 := congrArg Prod.snd hx
+  exact h1
 
 /-! ## 6. The covering of `O` and that of the core -/
 
@@ -769,7 +772,9 @@ theorem isPiece_new [T2Space S] [T2Space W] (h : IsConical ρ) (hi : IsOpenEmbed
     (h.range_newPoint hi.injective hi'.injective) (h.newPoint_smul hi.injective hi'.injective)
     (fun b b' e ↦ ?_) hμ' hΦ' hc'
   have h1 := congrArg Subtype.val ((h.isOpenEmbedding_new hi hi').injective e)
-  exact exists_smul_eq b b' (congrArg Prod.fst h1) (congrArg Prod.snd h1)
+  have h2 := congrArg Prod.fst h1
+  have h3 := congrArg Prod.snd h1
+  exact exists_smul_eq b b' h2 h3
 
 end Pieces
 
@@ -874,8 +879,12 @@ theorem exchange_cover {E N Q X L A : Type} [TopologicalSpace E] [TopologicalSpa
     · by_cases ha : a.1 ∈ i '' {x | ρ x ≤ 1}
       · obtain ⟨x, -, hx⟩ := ha
         have hx0 : ρ x ≠ 0 := fun h0 ↦ a.2 ⟨x, h0, hx⟩
-        exact Or.inr ⟨rimMap hi'.injective (h.flip ⟨x, hx0⟩),
-          ((Glued.left_eq_right _ _).2 ⟨⟨x, hx0⟩, Subtype.ext hx, rfl⟩).symm⟩
+        have h1 : rimMap hi.injective (⟨x, hx0⟩ : Rim ρ) = a := Subtype.ext hx
+        have h2 : h.old hi.injective hi'.injective (rimMap hi.injective ⟨x, hx0⟩) =
+            h.new hi.injective hi'.injective (rimMap hi'.injective (h.flip ⟨x, hx0⟩)) :=
+          Glued.left_glue _ _ (⟨x, hx0⟩ : Rim ρ)
+        rw [h1] at h2
+        exact Or.inr ⟨_, h2.symm⟩
       · exact Or.inl ⟨⟨a.1, ha⟩, rfl⟩
     · exact Or.inr (mem_range_self b)
   · rintro ⟨_, w, rfl⟩

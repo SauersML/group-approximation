@@ -118,8 +118,8 @@ def coreHomeo (h : IsConical ρ) (hi' : IsOpenEmbedding i') (hjr : ∀ x, j (r x
     exact (congrArg r h1).trans (hrj y.1.2)
   right_inv z := by
     refine Subtype.ext (Prod.ext rfl ?_)
-    exact (congrArg (fun x ↦ (i' x).2) (h.core_eq hjr (rho_coreBelow hi' z))).trans
-      (congrArg Prod.snd (apply_coreBelow hi' z))
+    have h1 := congrArg Prod.snd (apply_coreBelow hi' z)
+    exact (congrArg (fun x ↦ (i' x).2) (h.core_eq hjr (rho_coreBelow hi' z))).trans h1
   continuous_toFun := ((continuous_fst.comp continuous_subtype_val).prodMk (continuous_snd.comp
     (hi'.continuous.comp (j.continuous.comp
       (continuous_snd.comp continuous_subtype_val))))).subtype_mk _
@@ -149,7 +149,8 @@ theorem acyclic_newCover {O X V : Type} [TopologicalSpace O] [TopologicalSpace X
   have hK : ∀ q ∈ i' '' {x | ρ x = 0}, ∃ ξ, i' (j ξ) = q := by
     rintro _ ⟨x, hx, rfl⟩
     exact ⟨r x, congrArg i' (h.core_eq hjr hx)⟩
-  refine compl_circle_of_acyclic (h.isCompact_core.image hi'.continuous).isClosed hret
+  refine compl_circle_of_acyclic (K := i' '' {x | ρ x = 0})
+    (h.isCompact_core.image hi'.continuous).isClosed hret
     (isPathConnected_iff_pathConnectedSpace.2 (e.surjective.pathConnectedSpace e.continuous))
     (fun i hi ↦ isZero_homology_of_homeomorph e.symm (hX i hi)) f g a b hfa hfb hga hgb
     (fun q hq ↦ ?_) (fun q hq ↦ ?_) hyf hyg hy
