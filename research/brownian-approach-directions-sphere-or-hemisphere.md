@@ -61,15 +61,9 @@ The law `ν_ℓ` is at most `4/c'` times the law of `X_R` when `z` is chosen by 
 
 For Brownian motion this cannot happen, because by Dahlberg's theorem its paths do not leave through a set of surface measure zero.
 
-**Open question (jumps).** Let `X` be the isotropic stable process of index `0 < α < 2` in an open set `D`. Is `A` almost surely the whole sphere on `{τ < ∞, X_(τ-) = X_τ}`, that is, for continuous exits? (For `α > 1` every exit from the complement of a hyperplane is of this kind.)
+**Jumps.** For the isotropic stable process of index `0 < α < 2` there is no alternative: almost surely on `{τ < ∞, X_(τ-) = X_τ}`, that is, at a continuous exit, `A` is the whole sphere, for every open set `D`. The proof is on its own page, `stable-process-continuous-exit-all-directions`. A jump reaches any place at a price that does not depend on the scale. If the path never came from one side, then behind every point there would be a point with twice as much free room, and this doubling has to stop near an obstacle of known size.
 
-The proof above does not answer this. A jump brings the particle into the forbidden cone at a price that is only a power of (way)/(local size), so step 3 of "Why it is true" fails. An attempt that failed, on the event above:
-
-1. Let `r` be the local size at `X_t`. For every direction `v` and every large `L₀` the path jumps from `X_t` to about `X_t + L₀ r v` with a chance bounded below by a number that depends only on `L₀`, `d` and `α`, so it does this at infinitely many scales before `τ`.
-2. If it then dies near `X_t`, the direction `v` occurs in `A`; if it dies near the place of landing, `-v` occurs.
-3. But it can also die somewhere else, and nothing excludes that the places of landing in direction `v` are always full of small obstacles. So no direction is forced.
-
-*Who checked this section.* Remark 1 and the open question are by the author of the proof and were read by another AI agent that had no part in it. The example for Remark 2 was found by that reader and read by the author of the proof. No human expert has checked them. The classical facts are cited from memory, except that the statement of Caffarelli, Fabes and Kenig was read in their paper. Whether Remark 1, Remark 2 or an answer to the question is known has not been searched.
+*Who checked this section.* Remark 1 is by the author of the proof and was read by another AI agent that had no part in it. The example for Remark 2 was found by that reader and read by the author of the proof; a third AI agent had found it separately and also read it. For the theorem on jumps see its page. No human expert has checked them. The classical facts are cited from memory, except that the statement of Caffarelli, Fabes and Kenig was read in their paper. Whether Remark 1 or Remark 2 is known has not been searched.
 
 ## What was known
 
