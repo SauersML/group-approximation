@@ -11,7 +11,7 @@ requires:
   - total-collapse-holds-for-every-matrix-ideal
   - brin-2v-maps-trivially-to-almost-tree-automorphisms
 ---
-The complete proof is on the page `gem-rover-nekrashevych-group-that-is-not-hyperlinear`, in the sections "First proof" (mirror and rooms only), "Third proof" and "The rest of the theorem", the latter without the sentences on `Gamma`:
+The complete proof is on the page `gem-rover-nekrashevych-group-that-is-not-hyperlinear`, in the sections "Facts about `G` that are used", "Mirror and rooms", "Proof, for three or more marked letters" and "The rest of the theorem":
 
 1. `A` is the copy of `G` that works behind the letter `r`. The mirror carries it to the letter `r'`. The exchanges `p_y` give a room behind `r y` for each word `y` of a fixed length.
 2. `u = sigma p_y` is inverted by the mirror, and `u^-1 [g] u = [g_y]`. The averaging lemma for three marked letters, followed by `u`, halves the movement of every vector after finitely many rounds.
