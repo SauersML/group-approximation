@@ -1,2 +1,0 @@
-# aspherical-i2, 2026-12-16 20:45: Singular chains as formal sums, built on the library's own files
-GroupApproximation.Aspherical.SingularChains GroupApproximation.Aspherical.isZero_homology_iff GroupApproximation.Aspherical.exists_bdry_of_total_eq_zero

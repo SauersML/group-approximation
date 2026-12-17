@@ -5363,6 +5363,7 @@ import GroupApproximation.Aspherical.ReflectionManifold
 import GroupApproximation.Aspherical.RelHomotopy
 import GroupApproximation.Aspherical.SelfMap
 import GroupApproximation.Aspherical.SimplexDeform
+import GroupApproximation.Aspherical.SingularChains
 import GroupApproximation.Aspherical.SingularSimplex
 import GroupApproximation.Aspherical.WeakContractible
 import GroupApproximation.Aspherical.WeakOfHomotopy
