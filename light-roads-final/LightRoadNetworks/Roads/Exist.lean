@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import LightRoadNetworks.Nets
-
+public import LightRoadNetworks.Report
 /-!
 # Nets, finite sets of directions, and bases
 
@@ -21,7 +21,7 @@ open Metric Set
 
 namespace LightRoadNetworks
 
-/-- A finite set has a subset with mutual distances at least `r` that comes closer than `r` to every point. -/
+#report in /-- A finite set has a subset with mutual distances at least `r` that comes closer than `r` to every point. -/
 theorem exists_sep_subset {X : Type*} [MetricSpace X] (S : Finset X) {r : ℝ} (hr : 0 < r) :
     ∃ N ⊆ S, Sep N r ∧ ∀ x ∈ S, ∃ y ∈ N, dist x y < r := by
   classical
@@ -48,7 +48,7 @@ theorem exists_sep_subset {X : Type*} [MetricSpace X] (S : Finset X) {r : ℝ} (
   rw [Finset.card_insert_of_notMem hxN] at h6
   exact absurd h6 (Nat.not_succ_le_self _)
 
-/-- Different points of a finite set have a distance of at least some power of two. -/
+#report in /-- Different points of a finite set have a distance of at least some power of two. -/
 theorem exists_zpow_le_dist {X : Type*} [MetricSpace X] (P : Finset X) : ∃ j₀ : ℤ, Sep P ((2 : ℝ) ^ j₀) := by
   classical
   rcases P.offDiag.eq_empty_or_nonempty with h | h
@@ -63,7 +63,7 @@ theorem exists_zpow_le_dist {X : Type*} [MetricSpace X] (P : Finset X) : ∃ j�
 
 variable {d : ℕ}
 
-/-- **Every finite set has a decreasing sequence of nets.** -/
+#report in /-- **Every finite set has a decreasing sequence of nets.** -/
 theorem exists_isNet (P : Finset (EuclideanSpace ℝ (Fin d))) :
     ∃ N : ℤ → Finset (EuclideanSpace ℝ (Fin d)), IsNet P N := by
   classical
@@ -131,7 +131,7 @@ theorem exists_isNet (P : Finset (EuclideanSpace ℝ (Fin d))) :
       · rw [dist_self]
         positivity
 
-/-- **A finite set of directions.** -/
+#report in /-- **A finite set of directions.** -/
 theorem exists_directions (d : ℕ) {φ : ℝ} (hφ : 0 < φ) : ∃ V : Finset (EuclideanSpace ℝ (Fin d)),
     (∀ w ∈ V, ‖w‖ = 1) ∧ Sep V φ ∧ ∀ u : EuclideanSpace ℝ (Fin d), ‖u‖ = 1 → ∃ w ∈ V, ‖w - u‖ ≤ φ := by
   classical
@@ -170,7 +170,7 @@ theorem exists_directions (d : ℕ) {φ : ℝ} (hφ : 0 < φ) : ∃ V : Finset (
   rw [h3] at h4
   exact absurd h4 (Nat.not_succ_le_self C)
 
-/-- **Bases that contain a given unit vector.** -/
+#report in /-- **Bases that contain a given unit vector.** -/
 theorem exists_frames (o : Fin d) :
     ∃ frame : EuclideanSpace ℝ (Fin d) → OrthonormalBasis (Fin d) ℝ (EuclideanSpace ℝ (Fin d)),
       ∀ w, ‖w‖ = 1 → frame w o = w := by

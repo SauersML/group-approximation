@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import LightRoadNetworks.Roads.Boxes
-
+public import LightRoadNetworks.Report
 /-!
 # How many boxes of the next stage belong to one box
 
@@ -21,7 +21,7 @@ namespace LightRoadNetworks
 
 variable {d : ℕ}
 
-/-- Pairs of a direction and a box: finitely many directions, and for each of them the box is near a given one. -/
+#report in /-- Pairs of a direction and a box: finitely many directions, and for each of them the box is near a given one. -/
 theorem card_dirs_index_le (T : Finset (EuclideanSpace ℝ (Fin d) × (Fin d → ℤ))) (W : Finset (EuclideanSpace ℝ (Fin d)))
     (hW : ∀ t ∈ T, t.1 ∈ W) (n₀ : EuclideanSpace ℝ (Fin d) → Fin d → ℤ) {K : ℝ} (hK : 0 ≤ K)
     (hT : ∀ t ∈ T, ∀ i, |(t.2 i : ℝ) - n₀ t.1 i| ≤ K) : (T.card : ℝ) ≤ W.card * (2 * K + 2) ^ d := by
@@ -52,7 +52,7 @@ variable {α : Type*} [DecidableEq (EuclideanSpace ℝ (Fin d) × (Fin d → ℤ
 
 include hframe
 
-/-- **From one stage to the next.** The points `y p` lie in one box of length `h / 2` that belongs to the direction `w' p`, and
+#report in /-- **From one stage to the next.** The points `y p` lie in one box of length `h / 2` that belongs to the direction `w' p`, and
 `w' p` is the same for all `p`. The directions `w' p` and `w p` are both close to `u p`. -/
 theorem card_stage_le {C₁ : ℕ} (hC₁ : ∀ r : ℝ, 0 < r → ∀ (x : EuclideanSpace ℝ (Fin d))
       (S : Finset (EuclideanSpace ℝ (Fin d))), (∀ y ∈ S, dist y x ≤ 3 * r) → Sep S r → S.card ≤ C₁)
@@ -138,7 +138,7 @@ theorem card_stage_le {C₁ : ℕ} (hC₁ : ∀ r : ℝ, 0 < r → ∀ (x : Eucl
         linarith)
   exact h2.trans (mul_le_mul_of_nonneg_right h1 (by positivity))
 
-/-- **From one end of a road to the other.** The points `a p` lie in one box that belongs to the direction `w p`, which is the
+#report in /-- **From one end of a road to the other.** The points `a p` lie in one box that belongs to the direction `w p`, which is the
 same for all `p` and is close to the direction from `a p` to `b p`. The length of the box is `c * D`, and `dist (a p) (b p)` is
 between `D` and `2 * D`. -/
 theorem card_middle_le {c D φ : ℝ} (hc : 0 < c) (hD : 0 < D) (hφ : 0 < φ) (hφ1 : φ ≤ 1) (T : Finset α)

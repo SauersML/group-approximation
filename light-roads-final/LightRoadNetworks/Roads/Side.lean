@@ -6,7 +6,7 @@ module
 
 public import LightRoadNetworks.Roads.Stages
 public import LightRoadNetworks.Roads.Fibres
-
+public import LightRoadNetworks.Report
 /-!
 # The segments at one end of the roads
 
@@ -27,7 +27,7 @@ section Counting
 
 variable {α β γ δ : Type*} [DecidableEq β] [DecidableEq γ] [DecidableEq δ]
 
-/-- The number of values of `F (g₁ p) (g₂ p)`, if for each value of `g₁` there are at most `M` values of `g₂`. -/
+#report in /-- The number of values of `F (g₁ p) (g₂ p)`, if for each value of `g₁` there are at most `M` values of `g₂`. -/
 theorem card_image_pair_le (T : Finset α) (g₁ : α → β) (g₂ : α → γ) (F : β → γ → δ) {M : ℝ}
     (h : ∀ t, (((T.filter fun p ↦ g₁ p = t).image g₂).card : ℝ) ≤ M) :
     ((T.image fun p ↦ F (g₁ p) (g₂ p)).card : ℝ) ≤ (T.image g₁).card * M := by
@@ -56,13 +56,13 @@ theorem card_image_pair_le (T : Finset α) (g₁ : α → β) (g₂ : α → γ)
   rw [h1]
   exact_mod_cast Finset.card_image_le
 
-theorem sum_union_le_sum_add (S T : Finset β) (f : β → ℝ) (hf : ∀ e, 0 ≤ f e) :
+#report in theorem sum_union_le_sum_add (S T : Finset β) (f : β → ℝ) (hf : ∀ e, 0 ≤ f e) :
     ∑ e ∈ S ∪ T, f e ≤ ∑ e ∈ S, f e + ∑ e ∈ T, f e := by
   have h1 := Finset.sum_union_inter (s₁ := S) (s₂ := T) (f := f)
   have h2 : 0 ≤ ∑ e ∈ S ∩ T, f e := Finset.sum_nonneg fun e _ ↦ hf e
   linarith
 
-theorem sum_biUnion_range_le (n : ℕ) (S : ℕ → Finset β) (f : β → ℝ) (hf : ∀ e, 0 ≤ f e) :
+#report in theorem sum_biUnion_range_le (n : ℕ) (S : ℕ → Finset β) (f : β → ℝ) (hf : ∀ e, 0 ≤ f e) :
     ∑ e ∈ (Finset.range n).biUnion S, f e ≤ ∑ i ∈ Finset.range n, ∑ e ∈ S i, f e := by
   induction n with
   | zero => rw [Finset.range_zero, Finset.biUnion_empty, Finset.sum_empty, Finset.sum_empty]
@@ -70,7 +70,7 @@ theorem sum_biUnion_range_le (n : ℕ) (S : ℕ → Finset β) (f : β → ℝ) 
     rw [Finset.range_add_one, Finset.biUnion_insert, Finset.sum_insert Finset.notMem_range_self]
     exact (sum_union_le_sum_add _ _ f hf).trans (by linarith)
 
-theorem sum_image_le_mul (T : Finset α) (F : α → β) (f : β → ℝ) {L n : ℝ} (hL : 0 ≤ L) (h : ∀ p ∈ T, f (F p) ≤ L)
+#report in theorem sum_image_le_mul (T : Finset α) (F : α → β) (f : β → ℝ) {L n : ℝ} (hL : 0 ≤ L) (h : ∀ p ∈ T, f (F p) ≤ L)
     (hn : ((T.image F).card : ℝ) ≤ n) : ∑ e ∈ T.image F, f e ≤ n * L := by
   refine (Finset.sum_le_card_nsmul _ _ L fun e he ↦ ?_).trans ?_
   · obtain ⟨p, hp, rfl⟩ := Finset.mem_image.1 he
@@ -87,7 +87,7 @@ noncomputable def boxPoint (frame : EuclideanSpace ℝ (Fin d) → OrthonormalBa
     (o : Fin d) (κ h s : ℝ) (t : EuclideanSpace ℝ (Fin d) × (Fin d → ℤ)) : EuclideanSpace ℝ (Fin d) :=
   corner (frame t.1) o h s t.2 + (κ * h) • t.1
 
-/-- Where this point lies, seen from the point `y` in the box. -/
+#report in /-- Where this point lies, seen from the point `y` in the box. -/
 theorem boxPoint_spec (frame : EuclideanSpace ℝ (Fin d) → OrthonormalBasis (Fin d) ℝ (EuclideanSpace ℝ (Fin d)))
     (o : Fin d) (hframe : ∀ w, ‖w‖ = 1 → frame w o = w) {σ κ h φ : ℝ} (hσ : (σ = 1 ∧ κ = 4) ∨ (σ = -1 ∧ κ = -3))
     (hh : 0 < h) (hφ : 0 < φ) {w u y : EuclideanSpace ℝ (Fin d)} (hw : ‖w‖ = 1) (hwu : ‖w - u‖ ≤ φ) :
@@ -123,7 +123,7 @@ theorem boxPoint_spec (frame : EuclideanSpace ℝ (Fin d) → OrthonormalBasis (
     rw [h8]
     linarith
 
-/-- Two points `y + t • v + g` and `y + t' • v + g'` with a unit vector `v`. -/
+#report in /-- Two points `y + t • v + g` and `y + t' • v + g'` with a unit vector `v`. -/
 theorem dist_le_of_eq {v y z z' g g' : EuclideanSpace ℝ (Fin d)} (hv : ‖v‖ = 1) {t t' : ℝ} (ht : 0 ≤ t) (ht' : 0 ≤ t')
     (hz : z = y + t • v + g) (hz' : z' = y + t' • v + g') : dist z z' ≤ t + t' + (‖g‖ + ‖g'‖) := by
   have h1 : z - z' = (t • v + g) - (t' • v + g') := by
@@ -139,7 +139,7 @@ theorem dist_le_of_eq {v y z z' g g' : EuclideanSpace ℝ (Fin d)} (hv : ‖v‖
   rw [h2 t' ht'] at h4
   exact (norm_sub_le _ _).trans (by linarith)
 
-/-- **The segments at one end of the roads.** -/
+#report in /-- **The segments at one end of the roads.** -/
 theorem exists_side (o : Fin d) : ∃ C : ℝ, 0 ≤ C ∧ ∀ (θ H : ℝ) (I : ℕ), 0 < θ → 0 < H → θ * (5 / 4) ^ I ≤ 1 →
     4 / 5 ≤ θ * (5 / 4) ^ I → ∀ V : ℕ → Finset (EuclideanSpace ℝ (Fin d)), (∀ i ≤ I, ∀ w ∈ V i, ‖w‖ = 1) →
     (∀ i ≤ I, Sep (V i) (θ * (5 / 4) ^ i)) →

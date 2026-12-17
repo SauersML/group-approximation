@@ -41,7 +41,7 @@ AI agents, directed by Sauers, wrote the proofs and texts. No human expert has r
 | [`light-road-networks`](light-road-networks/README.md) | Light road networks in every dimension (in work) |
 | [`light-road-networks-places`](light-road-networks-places/README.md) | Light road networks in every dimension: where roads are built (in work) |
 | [`light-roads-crowded`](light-roads-crowded/README.md) | Light road networks: the crowded places (in work) |
-| [`light-roads-final`](light-roads-final/README.md) | Light road networks in every dimension: the roads and the final sum (in work) |
+| [`light-roads-final`](light-roads-final/README.md) | Light road networks in every dimension (in work) |
 | [`locally-indicable-nonsofic`](locally-indicable-nonsofic/README.md) | A left-orderable, locally indicable group that is not hyperlinear |
 | [`loch-ness-finite-quotients`](loch-ness-finite-quotients/README.md) | Every finite group is a quotient of the mapping class group of the Loch Ness monster surface |
 | [`mixing-diameter`](mixing-diameter/README.md) | Mixing can take longer than the square of the diameter |

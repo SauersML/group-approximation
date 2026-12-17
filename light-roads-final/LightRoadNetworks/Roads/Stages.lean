@@ -6,7 +6,7 @@ module
 
 public import LightRoadNetworks.Roads.Route
 public import LightRoadNetworks.Roads.Tree
-
+public import LightRoadNetworks.Report
 /-!
 # A way from a point to a long road, in stages
 
@@ -35,14 +35,14 @@ section HasWay
 
 variable {S S' : Finset (Sym2 (EuclideanSpace ℝ (Fin d)))} {a b c : EuclideanSpace ℝ (Fin d)} {l l' : ℝ}
 
-theorem HasWay.le (h : HasWay S a b l) (hl : l ≤ l') : HasWay S a b l' := by
+#report in theorem HasWay.le (h : HasWay S a b l) (hl : l ≤ l') : HasWay S a b l' := by
   obtain ⟨w, hw⟩ := h
   exact ⟨w, hw.trans hl⟩
 
-theorem HasWay.refl (S : Finset (Sym2 (EuclideanSpace ℝ (Fin d)))) (a : EuclideanSpace ℝ (Fin d)) : HasWay S a a 0 :=
+#report in theorem HasWay.refl (S : Finset (Sym2 (EuclideanSpace ℝ (Fin d)))) (a : EuclideanSpace ℝ (Fin d)) : HasWay S a a 0 :=
   ⟨Walk.nil, by simp⟩
 
-theorem HasWay.edge (h : s(a, b) ∈ S) : HasWay S a b (dist a b) := by
+#report in theorem HasWay.edge (h : s(a, b) ∈ S) : HasWay S a b (dist a b) := by
   by_cases hab : a = b
   · subst hab
     rw [dist_self]
@@ -50,20 +50,20 @@ theorem HasWay.edge (h : s(a, b) ∈ S) : HasWay S a b (dist a b) := by
   · refine ⟨Walk.cons ((fromEdgeSet_adj _).2 ⟨Finset.mem_coe.2 h, hab⟩) Walk.nil, ?_⟩
     rw [Walk.edges_cons, Walk.edges_nil, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero, edgeLength_mk]
 
-theorem HasWay.trans (h : HasWay S a b l) (h' : HasWay S b c l') : HasWay S a c (l + l') := by
+#report in theorem HasWay.trans (h : HasWay S a b l) (h' : HasWay S b c l') : HasWay S a c (l + l') := by
   obtain ⟨w, hw⟩ := h
   obtain ⟨w', hw'⟩ := h'
   refine ⟨w.append w', ?_⟩
   rw [Walk.edges_append, List.map_append, List.sum_append]
   exact add_le_add hw hw'
 
-theorem HasWay.symm (h : HasWay S a b l) : HasWay S b a l := by
+#report in theorem HasWay.symm (h : HasWay S a b l) : HasWay S b a l := by
   obtain ⟨w, hw⟩ := h
   refine ⟨w.reverse, ?_⟩
   rw [Walk.edges_reverse, List.map_reverse, List.sum_reverse]
   exact hw
 
-theorem HasWay.mono (h : HasWay S a b l) (hS : S ⊆ S') : HasWay S' a b l := by
+#report in theorem HasWay.mono (h : HasWay S a b l) (hS : S ⊆ S') : HasWay S' a b l := by
   obtain ⟨w, hw⟩ := h
   refine ⟨w.mapLe (fromEdgeSet_mono (Finset.coe_subset.2 hS)), ?_⟩
   rw [Walk.edges_mapLe_eq_edges]
@@ -71,7 +71,7 @@ theorem HasWay.mono (h : HasWay S a b l) (hS : S ⊆ S') : HasWay S' a b l := by
 
 end HasWay
 
-/-- **The way in stages.** -/
+#report in /-- **The way in stages.** -/
 theorem hasWay_chain (S : Finset (Sym2 (EuclideanSpace ℝ (Fin d)))) {a u : EuclideanSpace ℝ (Fin d)} (hu : ‖u‖ = 1)
     {θ H K : ℝ} (hθ : 0 < θ) (hH : 0 < H) (hK : 0 ≤ K) (I : ℕ) (hI : θ * (5 / 4) ^ I ≤ 1)
     (Z : ℕ → EuclideanSpace ℝ (Fin d))

@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import LightRoadNetworks.Roads.Total
-
+public import LightRoadNetworks.Report
 /-!
 # The theorem on light networks, from its three parts
 
@@ -17,7 +17,7 @@ The network for the number `ε` is the one of `exists_network` for a fixed multi
 
 namespace LightRoadNetworks
 
-/-- **The last step.** The theorem on light networks follows from the theorem of Jones and Okikiolu, the count at crowded places
+#report in /-- **The last step.** The theorem on light networks follows from the theorem of Jones and Okikiolu, the count at crowded places
 and the choice of the places for roads. -/
 theorem finalStep : FinalStep := by
   classical

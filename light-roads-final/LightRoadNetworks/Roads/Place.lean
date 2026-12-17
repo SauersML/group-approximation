@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import LightRoadNetworks.Roads.Side
-
+public import LightRoadNetworks.Report
 /-!
 # The roads at one place
 
@@ -21,7 +21,7 @@ namespace LightRoadNetworks
 
 variable {d : ℕ}
 
-/-- There are finitely many road boxes. -/
+#report in /-- There are finitely many road boxes. -/
 theorem roadBoxes_finite (P V : Finset (EuclideanSpace ℝ (Fin d)))
     (frame : EuclideanSpace ℝ (Fin d) → OrthonormalBasis (Fin d) ℝ (EuclideanSpace ℝ (Fin d))) (o : Fin d)
     (φ h s D : ℝ) (q : EuclideanSpace ℝ (Fin d)) : (roadBoxes P V frame o φ h s D q).Finite := by
@@ -33,7 +33,7 @@ theorem roadBoxes_finite (P V : Finset (EuclideanSpace ℝ (Fin d)))
   · exact Finset.mem_coe.2 (Finset.mem_image.2 ⟨(w, a), Finset.mem_product.2 ⟨hw', ha⟩, Prod.ext rfl h.symm⟩)
   · exact Finset.mem_coe.2 (Finset.mem_image.2 ⟨(w, b), Finset.mem_product.2 ⟨hw', hb⟩, Prod.ext rfl h.symm⟩)
 
-theorem card_image_le_roadBoxes {α : Type*} [DecidableEq (EuclideanSpace ℝ (Fin d) × (Fin d → ℤ))]
+#report in theorem card_image_le_roadBoxes {α : Type*} [DecidableEq (EuclideanSpace ℝ (Fin d) × (Fin d → ℤ))]
     (P V : Finset (EuclideanSpace ℝ (Fin d)))
     (frame : EuclideanSpace ℝ (Fin d) → OrthonormalBasis (Fin d) ℝ (EuclideanSpace ℝ (Fin d))) (o : Fin d)
     (φ h s D : ℝ) (q : EuclideanSpace ℝ (Fin d)) (T : Finset α) (f : α → EuclideanSpace ℝ (Fin d) × (Fin d → ℤ))
@@ -46,7 +46,7 @@ theorem card_image_le_roadBoxes {α : Type*} [DecidableEq (EuclideanSpace ℝ (F
     exact hf p hp
   exact_mod_cast h1
 
-/-- The boxes of the last stage are short: `2 ^ (-I)` is at most `2 * θ ^ 2`. -/
+#report in /-- The boxes of the last stage are short: `2 ^ (-I)` is at most `2 * θ ^ 2`. -/
 theorem half_pow_le {θ : ℝ} {I : ℕ} (hθ : 0 < θ) (hI : θ * (5 / 4) ^ I ≤ 1) (hI' : 4 / 5 ≤ θ * (5 / 4) ^ I) :
     (1 / 2 : ℝ) ^ I ≤ 2 * θ ^ 2 := by
   have h1 : (0 : ℝ) < (4 / 5) ^ I := by positivity
@@ -70,7 +70,7 @@ theorem half_pow_le {θ : ℝ} {I : ℕ} (hθ : 0 < θ) (hI : θ * (5 / 4) ^ I �
   have h12 : 0 ≤ θ ^ 2 := sq_nonneg θ
   linarith
 
-/-- **The roads at one place.** -/
+#report in /-- **The roads at one place.** -/
 theorem exists_place_network (o : Fin d) {c : ℝ} (hc : 0 < c) (hc1 : c ≤ 1 / 16) : ∃ C : ℝ, 0 ≤ C ∧
     ∀ (θ D : ℝ) (I : ℕ), 0 < θ → 0 < D → θ * (5 / 4) ^ I ≤ 1 → 4 / 5 ≤ θ * (5 / 4) ^ I →
     ∀ V : ℕ → Finset (EuclideanSpace ℝ (Fin d)), (∀ i ≤ I, ∀ w ∈ V i, ‖w‖ = 1) →

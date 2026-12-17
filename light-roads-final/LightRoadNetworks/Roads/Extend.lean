@@ -6,7 +6,7 @@ module
 
 public import LightRoadNetworks.Places.Statement
 public import LightRoadNetworks.Roads.Stages
-
+public import LightRoadNetworks.Report
 /-!
 # From pairs of net points to all pairs
 
@@ -23,14 +23,14 @@ namespace LightRoadNetworks
 
 variable {d : ℕ} {P : Finset (EuclideanSpace ℝ (Fin d))} {N : ℤ → Finset (EuclideanSpace ℝ (Fin d))}
 
-/-- The class of a pair is determined by its distance. -/
+#report in /-- The class of a pair is determined by its distance. -/
 theorem IsPair.class_eq {m j j' : ℤ} {a b : EuclideanSpace ℝ (Fin d)} (h : IsPair N m j a b) (h' : IsPair N m j' a b) :
     j = j' := by
   have h1 := (zpow_lt_zpow_iff_right₀ (one_lt_two : (1 : ℝ) < 2)).1 (h.le_dist.trans_lt h'.dist_lt)
   have h2 := (zpow_lt_zpow_iff_right₀ (one_lt_two : (1 : ℝ) < 2)).1 (h'.le_dist.trans_lt h.dist_lt)
   exact le_antisymm (Int.lt_add_one_iff.1 h1) (Int.lt_add_one_iff.1 h2)
 
-/-- **A place for each pair.** -/
+#report in /-- **A place for each pair.** -/
 theorem exists_place (hN : IsNet P N) (m : ℤ) :
     ∃ q : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d),
       ∀ j x y, IsPair N m j x y → q x y ∈ N j ∧ dist x (q x y) ≤ 2 * 2 ^ j := by
@@ -48,7 +48,7 @@ theorem exists_place (hN : IsNet P N) (m : ℤ) :
   choose q hq using key
   exact ⟨q, fun j x y h ↦ hq x y j h⟩
 
-/-- **A chain of hops is a way.** -/
+#report in /-- **A chain of hops is a way.** -/
 theorem HopRoute.hasWay {m : ℤ} {q : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d)}
     {I : Finset (ℤ × EuclideanSpace ℝ (Fin d))} {S : Finset (Sym2 (EuclideanSpace ℝ (Fin d)))} {c : ℝ}
     (hS : ∀ j a b, IsPair N m j a b → (j, q a b) ∈ I → HasWay S a b (c * dist a b)) {a b : EuclideanSpace ℝ (Fin d)}
@@ -59,7 +59,7 @@ theorem HopRoute.hasWay {m : ℤ} {q : EuclideanSpace ℝ (Fin d) → EuclideanS
     rw [mul_add]
     exact ih.trans ih'
 
-/-- **From pairs of net points to all pairs.** -/
+#report in /-- **From pairs of net points to all pairs.** -/
 theorem hasWay_of_pairs (hN : IsNet P N) {S : Finset (Sym2 (EuclideanSpace ℝ (Fin d)))} {ε C : ℝ} {m : ℤ} (hε : 0 < ε)
     (hε1 : ε ≤ 1 / 2) (hC : 0 ≤ C) (hm : (2 : ℝ) ^ (-m) ≤ ε / 8)
     (hS : ∀ j a b, IsPair N m j a b → HasWay S a b ((1 + C * ε) * dist a b)) {a b : EuclideanSpace ℝ (Fin d)} (ha : a ∈ P)

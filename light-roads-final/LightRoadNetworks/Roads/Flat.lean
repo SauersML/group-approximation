@@ -6,7 +6,7 @@ module
 
 public import LightRoadNetworks.Roads.Place
 public import LightRoadNetworks.Crowded.Directions
-
+public import LightRoadNetworks.Report
 /-!
 # Places that are not crowded
 
@@ -23,7 +23,7 @@ namespace LightRoadNetworks
 
 variable {d : ℕ}
 
-/-- A unit vector has a coordinate that is not small. -/
+#report in /-- A unit vector has a coordinate that is not small. -/
 theorem exists_large_coord {w : EuclideanSpace ℝ (Fin d)} (hw : ‖w‖ = 1) : ∃ i, 1 / (8 * d) ≤ |w i| := by
   by_contra hcon
   have h1 : ∀ i, |w i| ≤ 1 / (8 * d) := fun i ↦ (not_le.1 fun h ↦ hcon ⟨i, h⟩).le
@@ -42,7 +42,7 @@ theorem exists_large_coord {w : EuclideanSpace ℝ (Fin d)} (hw : ‖w‖ = 1) :
       rw [h5, div_self hd, one_mul]
   linarith
 
-/-- **Directions near a given vector.** -/
+#report in /-- **Directions near a given vector.** -/
 theorem card_near_le (V : Finset (EuclideanSpace ℝ (Fin d))) (hV : ∀ w ∈ V, ‖w‖ = 1) {φ : ℝ} (hφ : 0 < φ)
     (hsep : Sep V φ) (v : EuclideanSpace ℝ (Fin d)) {ψ : ℝ} (hψ : 0 ≤ ψ) :
     ((V.filter fun w ↦ dist w v ≤ ψ).card : ℝ) ≤ 2 * d * (2 ^ d * (10 * d ^ 2 * ψ / φ + 1) ^ (d - 1)) := by
@@ -84,7 +84,7 @@ theorem card_near_le (V : Finset (EuclideanSpace ℝ (Fin d))) (hV : ∀ w ∈ V
   push_cast
   ring
 
-/-- **Two far points near a line.** The direction from one to the other is near one of the two directions of the line. -/
+#report in /-- **Two far points near a line.** The direction from one to the other is near one of the two directions of the line. -/
 theorem direction_near {p v a b : EuclideanSpace ℝ (Fin d)} (hv : ‖v‖ = 1) {t t' r D : ℝ} (hD : 0 < D)
     (ha : dist a (p + t • v) ≤ r * D) (hb : dist b (p + t' • v) ≤ r * D) (hab : D ≤ dist a b) :
     dist ((dist a b)⁻¹ • (b - a)) v ≤ 4 * r ∨ dist ((dist a b)⁻¹ • (b - a)) (-v) ≤ 4 * r := by
@@ -139,16 +139,16 @@ section Beta
 
 variable (Γ : Set (EuclideanSpace ℝ (Fin d))) (q : EuclideanSpace ℝ (Fin d))
 
-theorem beta_nonneg' (r D : ℝ) : 0 ≤ beta Γ q r D := Real.sInf_nonneg fun _ hb ↦ hb.1
+#report in theorem beta_nonneg' (r D : ℝ) : 0 ≤ beta Γ q r D := Real.sInf_nonneg fun _ hb ↦ hb.1
 
-/-- The number `beta` is at most the radius of the ball, in units of the scale. -/
+#report in /-- The number `beta` is at most the radius of the ball, in units of the scale. -/
 theorem beta_le (o : Fin d) {A D : ℝ} (hA : 0 ≤ A) : beta Γ q (A * D) D ≤ A := by
   refine csInf_le ⟨0, fun _ hb ↦ hb.1⟩ ⟨hA, q, EuclideanSpace.single o 1, ?_, fun x hx ↦ ⟨0, ?_⟩⟩
   · rw [PiLp.norm_single, norm_one]
   · rw [zero_smul, add_zero]
     exact mem_closedBall.1 hx.2
 
-/-- There is a line that is almost as good as `beta` says. -/
+#report in /-- There is a line that is almost as good as `beta` says. -/
 theorem exists_line (o : Fin d) {A D b : ℝ} (hA : 0 ≤ A) (hb : beta Γ q (A * D) D < b) :
     ∃ p v : EuclideanSpace ℝ (Fin d), ‖v‖ = 1 ∧ ∃ r, 0 ≤ r ∧ r < b ∧
       ∀ x ∈ Γ ∩ closedBall q (A * D), ∃ t : ℝ, dist x (p + t • v) ≤ r * D := by
@@ -161,7 +161,7 @@ theorem exists_line (o : Fin d) {A D b : ℝ} (hA : 0 ≤ A) (hb : beta Γ q (A 
 
 end Beta
 
-/-- The inequality between the number of directions and the square of `beta`, for `d = m + 3`. -/
+#report in /-- The inequality between the number of directions and the square of `beta`, for `d = m + 3`. -/
 theorem directions_le_sq (m : ℕ) {φ β : ℝ} (hφ : 0 < φ) (hβ : 0 ≤ β) (hβ1 : β ≤ 1000) :
     φ⁻¹ * (1 + β / φ) ^ (m + 2) ≤ 2 ^ (m + 2) * 1000 ^ m * (φ⁻¹ + β ^ 2 * (φ ^ (m + 3))⁻¹) := by
   have h0 : (0 : ℝ) < 2 ^ (m + 2) := by positivity
@@ -189,7 +189,7 @@ theorem directions_le_sq (m : ℕ) {φ β : ℝ} (hφ : 0 < φ) (hβ : 0 ≤ β)
           ring
       _ ≤ 2 ^ (m + 2) * 1000 ^ m * (φ⁻¹ + β ^ 2 * (φ ^ (m + 3))⁻¹) := by gcongr
 
-/-- **Places that are not crowded.** -/
+#report in /-- **Places that are not crowded.** -/
 theorem exists_flat_bound (hd : 3 ≤ d) (o : Fin d) {C₀ : ℝ} (hC₀ : 0 < C₀) : ∃ C : ℝ, 0 ≤ C ∧
     ∀ (P : Finset (EuclideanSpace ℝ (Fin d))) (N : ℤ → Finset (EuclideanSpace ℝ (Fin d))), IsNet P N →
     ∀ Γ : Set (EuclideanSpace ℝ (Fin d)), (P : Set (EuclideanSpace ℝ (Fin d))) ⊆ Γ →

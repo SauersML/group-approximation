@@ -9,7 +9,7 @@ public import LightRoadNetworks.Roads.Flat
 public import LightRoadNetworks.Roads.Exist
 public import LightRoadNetworks.Roads.Extend
 public import LightRoadNetworks.Roads.Sums
-
+public import LightRoadNetworks.Report
 /-!
 # The network and its length
 
@@ -24,7 +24,7 @@ open Metric Set MeasureTheory
 
 namespace LightRoadNetworks
 
-theorem sum_biUnion_le' {α β : Type*} [DecidableEq α] [DecidableEq β] (I : Finset α) (S : α → Finset β) (f : β → ℝ)
+#report in theorem sum_biUnion_le' {α β : Type*} [DecidableEq α] [DecidableEq β] (I : Finset α) (S : α → Finset β) (f : β → ℝ)
     (hf : ∀ e, 0 ≤ f e) : ∑ e ∈ I.biUnion S, f e ≤ ∑ x ∈ I, ∑ e ∈ S x, f e := by
   induction I using Finset.induction_on with
   | empty => rw [Finset.biUnion_empty, Finset.sum_empty, Finset.sum_empty]
@@ -32,7 +32,7 @@ theorem sum_biUnion_le' {α β : Type*} [DecidableEq α] [DecidableEq β] (I : F
     rw [Finset.biUnion_insert, Finset.sum_insert ha]
     exact (sum_union_le_sum_add _ _ f hf).trans (by linarith)
 
-/-- The depth that belongs to a width `v`. -/
+#report in /-- The depth that belongs to a width `v`. -/
 theorem exists_depth {v : ℝ} (hv : 0 < v) (hv1 : v ≤ 1) :
     ∃ k : ℕ, 2 * (2 : ℝ) ^ (-(k : ℤ)) ≤ v ∧ v < 4 * (2 : ℝ) ^ (-(k : ℤ)) := by
   obtain ⟨z, h1, h2⟩ := exists_mem_Ico_zpow hv (one_lt_two : (1 : ℝ) < 2)
@@ -54,7 +54,7 @@ theorem exists_depth {v : ℝ} (hv : 0 < v) (hv1 : v ≤ 1) :
   rw [h4] at h2
   exact ⟨h1, h2⟩
 
-/-- The fineness of the nets. -/
+#report in /-- The fineness of the nets. -/
 theorem exists_fine {θ : ℝ} (hθ : 0 < θ) (hθ1 : θ ≤ 1) :
     ∃ m : ℕ, (2 : ℝ) ^ m * θ ^ 2 ≤ 16 ∧ (2 : ℝ) ^ (-(m : ℤ)) ≤ θ ^ 2 / 8 := by
   have hθ2 : 0 < θ ^ 2 := by positivity
@@ -71,7 +71,7 @@ theorem exists_fine {θ : ℝ} (hθ : 0 < θ) (hθ1 : θ ≤ 1) :
     rw [zpow_neg, zpow_natCast, inv_le_iff_one_le_mul₀ h3]
     linarith
 
-/-- The number of stages. -/
+#report in /-- The number of stages. -/
 theorem exists_stages {θ : ℝ} (hθ : 0 < θ) (hθ1 : θ ≤ 1) :
     ∃ I : ℕ, θ * (5 / 4) ^ I ≤ 1 ∧ 4 / 5 ≤ θ * (5 / 4) ^ I := by
   obtain ⟨n, h1, h2⟩ := exists_nat_pow_near (show 1 ≤ 1 / θ by
@@ -81,7 +81,7 @@ theorem exists_stages {θ : ℝ} (hθ : 0 < θ) (hθ1 : θ ≤ 1) :
   rw [div_lt_iff₀ hθ, pow_succ] at h2
   exact ⟨n, by linarith, by linarith⟩
 
-/-- **The network and its length**, for small `ε = θ ^ 2`. -/
+#report in /-- **The network and its length**, for small `ε = θ ^ 2`. -/
 theorem exists_network {d : ℕ} (hd : 3 ≤ d) (hJ : JonesOkikiolu) (hA : CrowdedPlaces) (hB : PlacesForRoads) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∃ C : ℝ, 0 ≤ C ∧ ∀ P : Finset (EuclideanSpace ℝ (Fin d)), P.Nontrivial →
       ∀ θ : ℝ, 0 < θ → θ ^ 2 ≤ ε₀ → ∃ S : Finset (Sym2 (EuclideanSpace ℝ (Fin d))),

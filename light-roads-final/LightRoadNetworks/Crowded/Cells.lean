@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import Mathlib
-
+public import LightRoadNetworks.Report
 /-!
 # Counting with integer parts
 
@@ -20,7 +20,7 @@ open Metric Set
 
 namespace LightRoadNetworks
 
-/-- Counting vectors of integers in a box. -/
+#report in /-- Counting vectors of integers in a box. -/
 theorem card_le_prod_int {ι : Type*} [Fintype ι] (T : Finset (ι → ℤ)) (lo hi : ι → ℝ) (hle : ∀ i, lo i ≤ hi i)
     (hlo : ∀ z ∈ T, ∀ i, ⌊lo i⌋ ≤ z i) (hhi : ∀ z ∈ T, ∀ i, z i ≤ ⌊hi i⌋) :
     (T.card : ℝ) ≤ ∏ i, (hi i - lo i + 2) := by
@@ -43,7 +43,7 @@ theorem card_le_prod_int {ι : Type*} [Fintype ι] (T : Finset (ι → ℤ)) (lo
         rw [h5]
         linarith
 
-/-- Counting with integer parts. -/
+#report in /-- Counting with integer parts. -/
 theorem card_le_prod_of_floor {α ι : Type*} [Fintype ι] (S : Finset α) (f : α → ι → ℝ) (lo hi : ι → ℝ)
     (hle : ∀ i, lo i ≤ hi i) (hlo : ∀ a ∈ S, ∀ i, lo i ≤ f a i) (hhi : ∀ a ∈ S, ∀ i, f a i ≤ hi i)
     (hinj : ∀ a ∈ S, ∀ b ∈ S, (∀ i, ⌊f a i⌋ = ⌊f b i⌋) → a = b) :
@@ -57,7 +57,7 @@ theorem card_le_prod_of_floor {α ι : Type*} [Fintype ι] (S : Finset α) (f : 
   · obtain ⟨a, ha, rfl⟩ := Finset.mem_image.1 hz
     exact Int.floor_le_floor (hhi a ha i)
 
-/-- Counting along a map: at most `M` members over each value. -/
+#report in /-- Counting along a map: at most `M` members over each value. -/
 theorem card_le_card_image_mul {α β : Type*} [DecidableEq β] (S : Finset α) (f : α → β) {M : ℝ}
     (h : ∀ b ∈ S.image f, ((S.filter fun a ↦ f a = b).card : ℝ) ≤ M) : (S.card : ℝ) ≤ (S.image f).card * M := by
   have h1 : (S.card : ℝ) = ∑ b ∈ S.image f, ((S.filter fun a ↦ f a = b).card : ℝ) := by
@@ -66,7 +66,7 @@ theorem card_le_card_image_mul {α β : Type*} [DecidableEq β] (S : Finset α) 
   refine (Finset.sum_le_card_nsmul _ _ _ h).trans (le_of_eq ?_)
   rw [nsmul_eq_mul]
 
-/-- A product over `Fin d` in which one factor is at most `K` and all others are at most `K * x`. -/
+#report in /-- A product over `Fin d` in which one factor is at most `K` and all others are at most `K * x`. -/
 theorem prod_le_of_special {d : ℕ} (o : Fin d) (g : Fin d → ℝ) (h0 : ∀ i, 0 ≤ g i) {K x : ℝ} (hK : 0 ≤ K)
     (ho : g o ≤ K) (hi : ∀ i, i ≠ o → g i ≤ K * x) : ∏ i, g i ≤ K ^ d * x ^ (d - 1) := by
   classical
@@ -84,7 +84,7 @@ theorem prod_le_of_special {d : ℕ} (o : Fin d) (g : Fin d → ℝ) (h0 : ∀ i
 
 variable {d : ℕ}
 
-/-- The distance of two points is at most the sum of the distances of their coordinates. -/
+#report in /-- The distance of two points is at most the sum of the distances of their coordinates. -/
 theorem dist_le_sum_coord (x y : EuclideanSpace ℝ (Fin d)) : dist x y ≤ ∑ i, |x i - y i| := by
   rw [EuclideanSpace.dist_eq]
   refine Real.sqrt_le_iff.2 ⟨Finset.sum_nonneg fun i _ ↦ abs_nonneg _, ?_⟩
@@ -92,13 +92,13 @@ theorem dist_le_sum_coord (x y : EuclideanSpace ℝ (Fin d)) : dist x y ≤ ∑ 
     (fun i _ ↦ abs_nonneg _)
   simpa only [Real.dist_eq] using h
 
-/-- A difference of coordinates is at most the distance. -/
+#report in /-- A difference of coordinates is at most the distance. -/
 theorem abs_coord_sub_le (x y : EuclideanSpace ℝ (Fin d)) (i : Fin d) : |x i - y i| ≤ dist x y := by
   have h := PiLp.norm_apply_le (x - y) i
   rw [dist_eq_norm]
   simpa only [PiLp.sub_apply, Real.norm_eq_abs] using h
 
-/-- **Packing.** Points in a ball of radius `R` with mutual distances at least `r`. -/
+#report in /-- **Packing.** Points in a ball of radius `R` with mutual distances at least `r`. -/
 theorem card_le_of_separated (S : Finset (EuclideanSpace ℝ (Fin d))) (x : EuclideanSpace ℝ (Fin d)) {r R : ℝ}
     (hr : 0 < r) (hR : 0 ≤ R) (hS : ∀ y ∈ S, dist y x ≤ R) (hsep : ∀ y ∈ S, ∀ z ∈ S, y ≠ z → r ≤ dist y z) :
     (S.card : ℝ) ≤ (2 * R * (d + 1) / r + 2) ^ d := by

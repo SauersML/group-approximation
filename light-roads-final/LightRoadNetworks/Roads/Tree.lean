@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import LightRoadNetworks.Roads.FinalStatement
-
+public import LightRoadNetworks.Report
 /-!
 # A shortest connected graph on a finite set of points
 
@@ -24,13 +24,13 @@ section Graph
 
 variable {V : Type*} {G H : SimpleGraph V}
 
-/-- If the ends of each edge of `G` are joined in `H`, then points that are joined in `G` are joined in `H`. -/
+#report in /-- If the ends of each edge of `G` are joined in `H`, then points that are joined in `G` are joined in `H`. -/
 theorem reachable_of_adj (h : ∀ x y, G.Adj x y → H.Reachable x y) {x y : V} (p : G.Walk x y) : H.Reachable x y := by
   induction p with
   | nil => exact Reachable.refl _
   | cons e p ih => exact (h _ _ e).trans ih
 
-/-- Without the edge from `a` to `b`, each point is still joined to `a` or to `b`. -/
+#report in /-- Without the edge from `a` to `b`, each point is still joined to `a` or to `b`. -/
 theorem reachable_or {a b : V} (hH : ∀ x y, G.Adj x y → s(x, y) ≠ s(a, b) → H.Reachable x y) {v t : V}
     (p : G.Walk v t) (ht : H.Reachable t a ∨ H.Reachable t b) : H.Reachable v a ∨ H.Reachable v b := by
   induction p with
@@ -46,7 +46,7 @@ theorem reachable_or {a b : V} (hH : ∀ x y, G.Adj x y → s(x, y) ≠ s(a, b) 
 
 variable [DecidableEq V]
 
-/-- Replace the edge from `a` to `b` by the edge from `v` to `b`, if `v` is still joined to `a`. -/
+#report in /-- Replace the edge from `a` to `b` by the edge from `v` to `b`, if `v` is still joined to `a`. -/
 theorem exists_shorter_graph_aux (W : Sym2 V → ℝ) (hW : ∀ e, 0 ≤ W e) (S : Finset (Sym2 V))
     (hS : (fromEdgeSet (S : Set (Sym2 V))).Connected) {a b v : V} (hab : s(a, b) ∈ S) (h : W s(v, b) < W s(a, b))
     (hv : (fromEdgeSet ((S.erase s(a, b) : Finset (Sym2 V)) : Set (Sym2 V))).Reachable v a) :
@@ -83,7 +83,7 @@ theorem exists_shorter_graph_aux (W : Sym2 V → ℝ) (hW : ∀ e, 0 ≤ W e) (S
       · rw [Finset.sum_insert hm]
     linarith
 
-/-- An edge that is strictly the longest side of a triangle can be replaced so that the total length gets smaller. -/
+#report in /-- An edge that is strictly the longest side of a triangle can be replaced so that the total length gets smaller. -/
 theorem exists_shorter_graph (W : Sym2 V → ℝ) (hW : ∀ e, 0 ≤ W e) (S : Finset (Sym2 V))
     (hS : (fromEdgeSet (S : Set (Sym2 V))).Connected) {a b v : V} (hab : s(a, b) ∈ S) (h1 : W s(a, v) < W s(a, b))
     (h2 : W s(v, b) < W s(a, b)) :
@@ -109,15 +109,15 @@ end Graph
 
 variable {d : ℕ}
 
-theorem edgeLength_mk (a b : EuclideanSpace ℝ (Fin d)) : edgeLength s(a, b) = dist a b := rfl
+#report in theorem edgeLength_mk (a b : EuclideanSpace ℝ (Fin d)) : edgeLength s(a, b) = dist a b := rfl
 
-theorem edgeLength_nonneg (e : Sym2 (EuclideanSpace ℝ (Fin d))) : 0 ≤ edgeLength e := by
+#report in theorem edgeLength_nonneg (e : Sym2 (EuclideanSpace ℝ (Fin d))) : 0 ≤ edgeLength e := by
   induction e with
   | _ a b =>
     rw [edgeLength_mk]
     exact dist_nonneg
 
-/-- **A shortest connected graph on `P`**, as a list of segments. -/
+#report in /-- **A shortest connected graph on `P`**, as a list of segments. -/
 theorem exists_segments (P : Finset (EuclideanSpace ℝ (Fin d))) (hP : P.Nontrivial) :
     ∃ (n : ℕ) (a b : Fin n → EuclideanSpace ℝ (Fin d)), (∀ i, a i ∈ P) ∧ (∀ i, b i ∈ P) ∧
       (P : Set (EuclideanSpace ℝ (Fin d))) ⊆ ⋃ i, segment ℝ (a i) (b i) ∧

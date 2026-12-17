@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import Mathlib
-
+public import LightRoadNetworks.Report
 /-!
 # The sums over all places
 
@@ -21,7 +21,7 @@ computations with real numbers.
 
 namespace LightRoadNetworks
 
-/-- Three inequalities between powers, for `φ = θ * (5 / 4) ^ i`. -/
+#report in /-- Three inequalities between powers, for `φ = θ * (5 / 4) ^ i`. -/
 theorem stage_powers {d : ℕ} (hd : 3 ≤ d) {θ : ℝ} (hθ : 0 < θ) (hθ1 : θ ≤ 1) (i : ℕ) :
     (θ * (5 / 4) ^ i)⁻¹ * (θ ^ 2)⁻¹ ≤ (4 / 5) ^ i * (θ ^ d)⁻¹ ∧
       ((θ * (5 / 4) ^ i) ^ d)⁻¹ ≤ (4 / 5) ^ i * (θ ^ d)⁻¹ ∧
@@ -65,7 +65,7 @@ theorem stage_powers {d : ℕ} (hd : 3 ≤ d) {θ : ℝ} (hθ : 0 < θ) (hθ1 : 
     have h4 := mul_le_mul_of_nonneg_right h2 hT.le
     linarith
 
-/-- The geometric series with quotient `4 / 5`. -/
+#report in /-- The geometric series with quotient `4 / 5`. -/
 theorem sum_pow_le (n : ℕ) : ∑ i ∈ Finset.range n, (4 / 5 : ℝ) ^ i ≤ 5 := by
   have h : ∑ i ∈ Finset.range n, (4 / 5 : ℝ) ^ i = 5 - 5 * (4 / 5) ^ n := by
     induction n with
@@ -81,7 +81,7 @@ theorem sum_pow_le (n : ℕ) : ∑ i ∈ Finset.range n, (4 / 5 : ℝ) ^ i ≤ 5
 
 variable {α : Type*} (I : Finset α) (cr : α → Prop) [DecidablePred cr] (g D : α → ℝ)
 
-/-- **One stage at all places.** -/
+#report in /-- **One stage at all places.** -/
 theorem stage_sum_le {d : ℕ} (hd : 3 ≤ d) {θ : ℝ} (hθ : 0 < θ) (hθ1 : θ ≤ 1) (i : ℕ) (β : α → ℝ) {M CA CF CB CJ : ℝ}
     (hM : 0 ≤ M) (hCA : 0 ≤ CA) (hCF : 0 ≤ CF) (hCB : 0 ≤ CB) (hCJ : 0 ≤ CJ) (hD : ∀ x, 0 ≤ D x)
     (h1 : ∑ x ∈ I with cr x, g x ≤ CA * (1 + i) * ((θ * (5 / 4) ^ i) ^ d)⁻¹ * M)
@@ -127,7 +127,7 @@ theorem stage_sum_le {d : ℕ} (hd : 3 ≤ d) {θ : ℝ} (hθ : 0 < θ) (hθ1 : 
   rw [h10]
   linarith
 
-/-- **The segments that begin at the net points.** Here `n x` is the number of net points near `x`, and `E x` is their
+#report in /-- **The segments that begin at the net points.** Here `n x` is the number of net points near `x`, and `E x` is their
 distance, so that `D x = 2 ^ m * E x`. -/
 theorem last_sum_le {d : ℕ} (hd : 3 ≤ d) {θ : ℝ} (hθ : 0 < θ) (hθ1 : θ ≤ 1) (m : ℕ) (hm : 2 ^ m * θ ^ 2 ≤ 16)
     (n E : α → ℝ) {M CA C₀ CB c z : ℝ} (hM : 0 ≤ M) (hCA : 0 ≤ CA) (hC₀ : 0 ≤ C₀) (hc : 0 ≤ c) (hz : z ≤ 2 * θ ^ 2)

@@ -6,7 +6,7 @@ module
 
 public import Mathlib
 public import LightRoadNetworks.Crowded.Cells
-
+public import LightRoadNetworks.Report
 /-!
 # Counting directions
 
@@ -22,18 +22,18 @@ namespace LightRoadNetworks
 
 variable {d : ℕ}
 
-theorem sum_sq_of_norm_eq_one {w : EuclideanSpace ℝ (Fin d)} (hw : ‖w‖ = 1) : ∑ i, w i ^ 2 = 1 := by
+#report in theorem sum_sq_of_norm_eq_one {w : EuclideanSpace ℝ (Fin d)} (hw : ‖w‖ = 1) : ∑ i, w i ^ 2 = 1 := by
   have h := EuclideanSpace.norm_sq_eq w
   rw [hw, one_pow] at h
   rw [h]
   refine Finset.sum_congr rfl fun i _ ↦ ?_
   rw [Real.norm_eq_abs, sq_abs]
 
-theorem abs_coord_le_one {w : EuclideanSpace ℝ (Fin d)} (hw : ‖w‖ = 1) (i : Fin d) : |w i| ≤ 1 := by
+#report in theorem abs_coord_le_one {w : EuclideanSpace ℝ (Fin d)} (hw : ‖w‖ = 1) (i : Fin d) : |w i| ≤ 1 := by
   have h := PiLp.norm_apply_le w i
   rwa [hw, Real.norm_eq_abs] at h
 
-/-- If two unit vectors are close in all coordinates but one, and in that one both are away from `0` on the same side, then
+#report in /-- If two unit vectors are close in all coordinates but one, and in that one both are away from `0` on the same side, then
 they are close. -/
 theorem dist_le_of_coord {w v : EuclideanSpace ℝ (Fin d)} (hw : ‖w‖ = 1) (hv : ‖v‖ = 1) (o : Fin d) {τ ρ : ℝ}
     (hτ : |τ| = 1) (hw' : 1 / (8 * d) ≤ τ * w o) (hv' : 1 / (8 * d) ≤ τ * v o) (hρ : 0 ≤ ρ)
@@ -89,7 +89,7 @@ theorem dist_le_of_coord {w v : EuclideanSpace ℝ (Fin d)} (hw : ‖w‖ = 1) (
         exact mul_le_mul_of_nonneg_right hcard hρ
     _ ≤ 9 * d ^ 2 * ρ := by nlinarith [mul_nonneg hd0.le hρ]
 
-/-- **Directions near a given one.** -/
+#report in /-- **Directions near a given one.** -/
 theorem card_directions_le (S : Finset (EuclideanSpace ℝ (Fin d))) (hS : ∀ w ∈ S, ‖w‖ = 1) {φ : ℝ} (hφ : 0 < φ)
     (hsep : ∀ v ∈ S, ∀ w ∈ S, v ≠ w → φ ≤ dist v w) (o : Fin d) {τ : ℝ} (hτ : |τ| = 1)
     (hpos : ∀ w ∈ S, 1 / (8 * d) ≤ τ * w o) (v : EuclideanSpace ℝ (Fin d)) {ψ : ℝ} (hψ : 0 ≤ ψ)
@@ -161,7 +161,7 @@ theorem card_directions_le (S : Finset (EuclideanSpace ℝ (Fin d))) (hS : ∀ w
   · rw [ite_eq_right hi, ite_eq_right hi]
     linarith
 
-/-- **All directions.** -/
+#report in /-- **All directions.** -/
 theorem card_all_directions_le (hd : 1 ≤ d) (V : Finset (EuclideanSpace ℝ (Fin d))) (hV : ∀ w ∈ V, ‖w‖ = 1) {φ : ℝ}
     (hφ : 0 < φ) (hφ2 : φ < 2) (hsep : ∀ v ∈ V, ∀ w ∈ V, v ≠ w → φ ≤ dist v w) :
     (V.card : ℝ) ≤ 2 * d * 2 ^ d * (10 * d ^ 2 + 2) ^ (d - 1) * (φ⁻¹) ^ (d - 1) := by
