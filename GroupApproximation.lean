@@ -6482,6 +6482,10 @@ import GroupApproximation.RayGraphs.Model
 import GroupApproximation.RayGraphs.Regions
 import GroupApproximation.RayGraphs.Rigidity
 import GroupApproximation.RayGraphs.Wind
+import GroupApproximation.SoficEntropy.Count
+import GroupApproximation.SoficEntropy.Defs
+import GroupApproximation.SoficEntropy.Main
+import GroupApproximation.SoficEntropy.Shearer
 import GroupApproximation.ThirdParty.HamSandwich.SphereOddDegree.AlgebraicTopology.CoveringTransferSES
 import GroupApproximation.ThirdParty.HamSandwich.SphereOddDegree.RPnCupProductGenerator
 import GroupApproximation.ThreeSteps.Answer

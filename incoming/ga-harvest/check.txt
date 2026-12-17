@@ -1,2 +1,0 @@
-# ga-harvest, 2026-12-16 18:45: Sofic entropy is at most naive entropy: Shearer's inequality, counting good models, the theorem
-GroupApproximation.SoficEntropy.Main SoficEntropy.soficEntropy_le_naiveEntropy SoficEntropy.measure_finite_stabilizers_pos SoficEntropy.ae_finite_stabilizers SoficEntropy.exists_measurableEmbedding_itinerary
