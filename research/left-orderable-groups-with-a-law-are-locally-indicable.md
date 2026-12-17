@@ -64,54 +64,66 @@ Route: `left-orderable-with-law-locally-indicable-proof` (to be added when a sec
 
 ## Proof
 
-All maps preserve the orientation. Maps are written on the left, `gh` means first `h`, then `g`. `Fix(g)` is the set of fixed points of `g` in `R`, a closed set. `Fix(J)` is the set of common fixed points of a group `J`. "Unbounded" means unbounded above. For an interval `G` whose ends are fixed by `g` and which contains no fixed point of `g`: either `g(t) > t` in all of `G` or `g(t) < t` in all of `G`, and so for every compact `V` in `G` and every neighbourhood of the two ends, `g^n(V)` lies in this neighbourhood if `|n|` is large.
+All maps preserve the orientation. Maps are written on the left, `gh` means first `h`, then `g`. `Fix(g)` is the set of fixed points of `g` in `R`, and `Fix(J)` is the set of common fixed points of a group `J`. Both are closed. "Unbounded" means unbounded above. The proof uses only the order of the line and that bounded sets have a supremum.
 
-A *word* is a reduced word in two letters `a, b`. It is enough to treat words of the form
+### Step 1. Pushing
 
-    w = a^(e_k) b^(f_k) ... a^(e_1) b^(f_1),   k >= 1, all exponents different from 0.      (1)
+**Lemma 1.** *Let `f` have no fixed point in the interval `[a, b]`. Then for all integers `k` with `|k|` large enough, `f^k([a, b])` lies to the right of `b` or to the left of `a`.*
 
-Indeed every nontrivial word is conjugate to a word (1) that is not longer, or to `a^e` or `b^e` with `e != 0`; and a power `g^e` is 1 only if `g = 1`, because `R` has no homeomorphisms of finite order other than 1.
+*Proof.* Suppose `f(a) > a` (otherwise take `f^-1`). The points `f^n(a)`, `n = 0, 1, 2, ...`, increase. If they all were at most `b`, their supremum would be a fixed point of `f` in `[a, b]`. So `f^n(a) > b` for large `n`. If `f(b) < b`, then `f^n(a) <= f^n(b) <= b` for all `n`, which is false; so `f(b) > b`. In the same way the points `f^-n(b)` decrease and are finally smaller than `a`. QED
 
-### Step 1. A long row is enough (finite ping-pong)
+### Step 2. One element for many intervals
 
-**Lemma 1.** *Let `y, h` be homeomorphisms of `R`, let `L = 2k`, and let `s_0 < s_1 < ... < s_(2L)` be points such that `y` fixes `s_m` for even `m`, `h` fixes `s_m` for odd `m`, and `y` and `h` have no common fixed point in `[s_0, s_(2L)]`. Then for every word (1) with `2k = L` there is a number `N_0` with `w(y^N, h^N) != 1` for all `N >= N_0`.*
+**Lemma 2.** *Let a group `J` act on `R`, and let `I_1, ..., I_s` be compact intervals that contain no common fixed point of `J`. Then there is one `j` in `J` such that `j(I_i)` and `I_i` are disjoint for all `i`.*
+
+*Proof.* By induction on `s`. For `s = 0` there is nothing to show. Let `s >= 1` and `I_s = [u, v]`.
+
+- There is an `f` in `J` with `f(u) > v`. Otherwise the supremum of the orbit of `u` is a common fixed point in `[u, v]`.
+- For `i < s` let `I_i'` be the smallest interval that contains `I_i` and `f(I_i)`. It contains no common fixed point `t` of `J`: such a `t` is not in `I_i`; if it is to the left of `I_i`, then `t = f(t)` is also to the left of `f(I_i)`, and the same on the right. By induction there is a `g` in `J` such that `g(I_i')` and `I_i'` are disjoint for all `i < s`.
+- *Claim: `gf` or `f^-1 g` does it.* For `i < s` both do: `gf(I_i)` is in `g(I_i')`, so it is disjoint from `I_i`; and `g(I_i)` is disjoint from `f(I_i)`, so `f^-1 g(I_i)` is disjoint from `I_i`. Suppose that both fail for `[u, v]`. Then `gf([u, v])` meets `[u, v]`, so `gf(u) <= v`. And `g([u, v])` meets `f([u, v])`, so `f(u) <= g(v)`. Together
+
+      gf(u) <= v < f(u) <= g(v),
+
+  so `f(u) < v`. This contradicts `f(u) > v`. QED
+
+### Step 3. A ladder
+
+A *ladder* of length `M` for two homeomorphisms `y, z` consists of points
+
+    a_1 < s_1 < a_2 < s_2 < ... < a_M < s_M < a_(M+1)
+
+such that, with `V_i = [a_i, a_(i+1)]`,
+
+- for even `i`: `y` fixes `s_i`, and `z` has no fixed point in `V_i`;
+- for odd `i`: `z` fixes `s_i`, and `y` has no fixed point in `V_i`.
+
+Call `z` the *mover* of `V_i` for even `i`, and `y` for odd `i`. The mover of `V_i` fixes `s_(i-1)` and `s_(i+1)`.
+
+**Lemma 3.** *If `y, z` have a ladder of length `M >= 2L + 3`, then there is an `N` such that no nontrivial reduced word of length at most `L` in `y^N` and `z^N` is trivial.*
 
 *Proof.*
 
-- *Blocks.* Let `Y` and `Z` be the sets of fixed points of `y` and of `h` in `[s_0, s_(2L)]`. They are compact and disjoint, so they have positive distance. Collect the points of `Y` and `Z` into blocks: two points of the same set are in one block if there is no point of the other set between them. There are finitely many blocks `W_0 < W_1 < ... < W_r`, each compact, alternately in `Y` and in `Z`. `W_0` contains `s_0`, so `W_m` is in `Y` for even `m` and in `Z` for odd `m`. The points `s_0, ..., s_(2L)` lie in different blocks, so `r >= 2L`.
-- *Gaps.* Let `I_m = [min W_m, max W_m]`. For `0 < m < r` let `G_m` be the open interval from `max W_(m-1)` to `min W_(m+1)`. It contains `I_m`. For even `m` the ends of `G_m` are fixed by `h`, and `h` has no fixed point in `G_m`, because all points of `Y` and `Z` in `G_m` belong to `W_m`. For odd `m` the same holds with `y`.
-- *Neighbourhoods.* Choose compact intervals `V_m` that contain `I_m` in their interior, pairwise disjoint, with `V_m` contained in `G_m` for `0 < m < r`. If `m` is even, `0 < m < r`, and `|n|` is large, then `h^n(V_m)` lies in `V_(m-1)` or in `V_(m+1)`. It also lies in `G_m`, so it does not meet `I_(m-1)` and `I_(m+1)`. For odd `m` the same holds with `y`.
-- *The walk.* Let `N` be so large that this is true for all these `m` and all `n = N e_i`, `n = N f_i`. Take a point `t` in `W_L`. This is a subset of `Y`, since `L` is even. Apply the `L` syllables of `w(y^N, h^N)` one after the other, beginning with `h^(N f_1)`. After `i` syllables the point is in some `V_m` with `L - i <= m <= L + i`, and `m` has the parity of `i`. So for `i < L` we have `0 < m < r`, and the next syllable can be applied as described.
-- *The end.* After the last syllable, a power of `y`, the point `p` is in some `V_m` with `m` even, but not in `I_m`. If `m != L`, then `p` is not in `V_L`, so `p != t`. If `m = L`, then `p` is not in `I_L`, so `p != t`. Hence `w(y^N, h^N) != 1`. QED
+- *One step.* By Lemma 1 there is an `N >= 1` such that for all `i` and all `k != 0` the mover `f` of `V_i` satisfies: `f^(Nk)(V_i)` is to the right of `a_(i+1)` or to the left of `a_i`. In the first case it is also to the left of `s_(i+1)`, because `f` fixes this point (if `i < M`). So `f^(Nk)(V_i)` is in `V_(i+1)`. In the second case it is in `V_(i-1)` (if `i > 1`).
+- *The walk.* Write the word as a product of `l` powers `f_l^(N k_l) ... f_1^(N k_1)` with all `k_i != 0`, alternately of `y` and `z`, where `1 <= l <= L`. Choose `m` in `{L + 1, L + 2}` such that `f_1` is the mover of `V_m`. Start at `t = s_m`. After `i` factors the point is in some `V_r` with `|r - m| <= i` and `r - m - i` even. So the next factor is the mover of this `V_r`, and all indices stay between 1 and `M`.
+- *The end.* Let `q` in `V_r` be the point before the last factor `f_l`, and `p` the point after it, in `V_(r+1)` or `V_(r-1)`. We show `p != s_m`. The points `s_m` and `V_i` with `i != m` have nothing in common. If `r - m` is even, then `r + 1` and `r - 1` are not `m`, so `p != s_m`. If `r - m` is odd, then `f_l`, the mover of `V_r`, is not the mover of `V_m`, so it fixes `s_m`. If `p = s_m`, then `q = s_m`. But `q` is in `V_r`, and `r != m`. So the word moves `t`. QED
 
-### Step 2. One element for many gaps
+### Step 4. Quiet elements have common fixed points
 
-**Lemma 2.** *Let a group `J` act on `R`. Let `U_1, ..., U_s` be open intervals, each mapped to itself by `J` and without a common fixed point of `J`, and let `I_i` be a compact interval in `U_i`. Then there is one `j` in `J` such that `j(I_i)` and `I_i` are disjoint for all `i`.*
+Let now `K` be as in the theorem, and suppose that 2. is false: there is an `L` such that for all `a, b` in `K` some nontrivial reduced word of length at most `L` is trivial. Call `g` in `K` *quiet* if `Fix(g)` is unbounded.
 
-*Proof.* By induction on `s`. For `s = 0` there is nothing to show. Let `s >= 1`.
+**Lemma 4.** *Finitely many quiet elements always have an unbounded set of common fixed points.*
 
-- *Three places in the last interval.* The supremum of an orbit in `U_s` is the upper end of `U_s`: otherwise it would be a common fixed point. So there are `f_1, f_2` in `J` such that, with `f_0 = 1`, the interval `f_0(I_s)` lies to the left of `f_1(I_s)`, and this one to the left of `f_2(I_s)`, and the three are disjoint.
-- *The other intervals.* For `i < s` let `I_i'` be the smallest interval that contains `f_0(I_i)`, `f_1(I_i)` and `f_2(I_i)`. It is compact and lies in `U_i`. By induction there is a `g` in `J` such that `g(I_i')` and `I_i'` are disjoint for all `i < s`.
-- *Six candidates.* Let `j = f_l^-1 g f_k` with `k` in `{0, 1}` and `l` in `{0, 1, 2}`. For `i < s`, `j(I_i)` and `I_i` are disjoint, because `g f_k(I_i)` is in `g(I_i')` and `f_l(I_i)` is in `I_i'`.
-- *One of them is good for `I_s`.* Suppose not. Then for `k = 0` and for `k = 1` the interval `g f_k(I_s)` meets all three intervals `f_0(I_s)`, `f_1(I_s)`, `f_2(I_s)`. So it contains the one in the middle, `f_1(I_s)`. Hence `g f_0(I_s)` and `g f_1(I_s)` have common points. But `f_0(I_s)` and `f_1(I_s)` are disjoint. Contradiction. QED
+*Proof.* By induction on their number; for one element this is the definition. Let `J` be generated by finitely many quiet elements, let `A = Fix(J)` be unbounded, let `z` be quiet, and `B = Fix(z)`. Suppose that `A` and `B` have no common point to the right of some `T`.
 
-### Step 3. Quiet elements have common fixed points
+- *Next points.* Let `s > T` be in `A`. Let `b` be the smallest point of `B` to the right of `s`; it exists because `B` is closed and unbounded and does not contain `s`. Let `c` be the largest point of `A` with `c <= b`. Then `s <= c < b`. Choose `a` with `c < a < b`. So there is no point of `B` between `s` and `b`, and no point of `A` in `[a, b]`. The same can be done with `A` and `B` exchanged.
+- *The row.* Begin with a point `s_0 > T` in `A` and go on for ever, alternately. This gives `s_0 < a_1 < s_1 < a_2 < s_2 < ...` with `s_i` in `A` for even `i` and in `B` for odd `i`. For odd `i`, `V_i = [a_i, a_(i+1)]` contains no point of `A`: none in `[a_i, s_i]`, and none between `s_i` and `s_(i+1)`. For even `i >= 2` it contains no point of `B`, for the same reason.
+- *One element in place of `J`.* Let `M = 2L + 3`. By Lemma 2 there is one `y` in `J` such that `y(V_i)` and `V_i` are disjoint for all odd `i <= M`. So `y` has no fixed point in these `V_i`. And `y` fixes all points of `A`, so all `s_i` with `i` even.
+- So `y, z` have a ladder of length `M`. By Lemma 3 there are elements `y^N, z^N` of `K` for which no nontrivial reduced word of length at most `L` is trivial. This contradicts the choice of `L`. QED
 
-Let now `K` be as in the theorem, and suppose that 2. is false: there is an `L_0` such that for all `a, b` in `K` some nontrivial word of length at most `L_0` is trivial. Call `g` in `K` *quiet* if `Fix(g)` is unbounded.
-
-**Lemma 3.** *Finitely many quiet elements always have an unbounded set of common fixed points.*
-
-*Proof.* By induction on their number; for one element this is the definition. Let `J` be generated by finitely many quiet elements, let `Fix(J)` be unbounded, and let `z` be quiet. Suppose that `Fix(J)` and `Fix(z)` have no common point above `T`.
-
-- Both sets are unbounded. So with an even number `L >= L_0` there are points `T < s_0 < s_1 < ... < s_(2L)` with `s_m` in `Fix(J)` for even `m` and in `Fix(z)` for odd `m`. Form the blocks `W_0 < ... < W_r` of the two sets in `[s_0, s_(2L)]` as in Lemma 1. `W_0` and `W_r` are in `Fix(J)`, so `r` is even.
-- For odd `m`, the interval `G_m` from `max W_(m-1)` to `min W_(m+1)` has its ends in `Fix(J)` and contains no point of `Fix(J)`. By Lemma 2 there is one `j` in `J` such that `j(I_m)` and `I_m` are disjoint for all odd `m`.
-- So `j` has no fixed point in any `I_m` with `m` odd. All fixed points of `z` in `[s_0, s_(2L)]` are in these `I_m`. Hence `j` and `z` have no common fixed point in `[s_0, s_(2L)]`. And `j` fixes `s_m` for even `m`, because `j` is in `J`.
-- Lemma 1 for `y = j`, `h = z` says: every word (1) of length at most `L_0`, so with at most `L` syllables, is different from 1 at `(j^N, z^N)` for large `N` (for a word with `2k < L` use a shorter part of the row). There are finitely many such words, so one `N` serves all of them. Also `j^N` and `z^N` have no nontrivial power equal to 1, since `j` and `z` are not 1. So no nontrivial word of length at most `L_0` is trivial at `(j^N, z^N)`. This contradicts the choice of `L_0`. QED
-
-### Step 4. The order at the right end
+### Step 5. The order at the right end
 
 - *The quiet elements form a normal subgroup `K_0`.* Two quiet elements have an unbounded set of common fixed points, and their product fixes it. Inverses and conjugates of quiet elements are quiet.
-- *`K_0 != K`.* Otherwise the finitely many generators of `K` have a common fixed point by Lemma 3. This is excluded.
+- *`K_0 != K`.* Otherwise the finitely many generators of `K` have a common fixed point by Lemma 4. This is excluded.
 - *`K/K_0` has a two-sided order.* If `g` is not quiet, then `g(t) - t` has a constant sign for all large `t`. Let `P` be the set of those with sign `+`. Then `K` is the disjoint union of `P`, `P^-1` and `K_0`; `PP` is in `P`; and `gPg^-1 = P` for all `g` in `K`. If `g` is in `P` and `n` in `K_0`, then `gn` is not in `K_0`, and at the fixed points `t` of `n` we have `gn(t) = g(t) > t` for large `t`; so `gn` is in `P`. Therefore `P` defines a total order on `K/K_0` that is invariant from both sides.
 - *A finitely generated group `Q != 1` with a two-sided order maps onto `Z`.* The convex subgroups form a chain. As `Q` is finitely generated, the union of all convex subgroups other than `Q` is not `Q`; so it is the largest one, `C`. Conjugation preserves the order, so `C` is normal. `Q/C` is ordered and has only the two trivial convex subgroups, so by Hölder's theorem it embeds in the additive group of the real numbers. It is finitely generated and not 1, so it is `Z^d` with `d >= 1`.
 
