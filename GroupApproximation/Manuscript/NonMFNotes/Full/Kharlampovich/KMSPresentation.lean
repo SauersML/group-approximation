@@ -15,7 +15,7 @@ complex residually finite groups* (arXiv:1204.6506), Sec. 4.1 "The construction"
 This file holds only definitions: the generators, the relator families G1--G8,
 the group `KhGroup M`, and the configuration words
 `x_{q_i A_0} * a_1^{(m_1)} * ⋯ * a_K^{(m_K)} * A_1 * ⋯ * A_K`
-of KMS Theorem `tmm`(b).
+of KMS Theorem 4.3(b).
 
 Indexing.
 * `x j S` is the letter `x_u` for `u = q_j ∏_{i ∈ S} A_i`, with `S ⊆ {0, …, K}`.
@@ -207,7 +207,7 @@ abbrev KhGroup (M : Minsky.Machine K N) : Type := PresentedGroup (relators M)
 /-! ## Configuration words -/
 
 /-- The word `x_{q_i A_0} * a_1^{(m_1)} * ⋯ * a_K^{(m_K)} * A_1 * ⋯ * A_K` of a
-configuration `(i; m_1, …, m_K)` (KMS Theorem `tmm`(b), with all `α_i = 1`). -/
+configuration `(i; m_1, …, m_K)` (KMS Theorem 4.3(b), with all `α_i = 1`). -/
 def configWord (c : Minsky.Cfg K N) : FreeGroup (KhGen K N) :=
   List.foldl (fun (h : FreeGroup (KhGen K N)) (n : Fin K) ↦ khComm h (gA n.succ))
     (List.foldl (fun (h : FreeGroup (KhGen K N)) (n : Fin K) ↦

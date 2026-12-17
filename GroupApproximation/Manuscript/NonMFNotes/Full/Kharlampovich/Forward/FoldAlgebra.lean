@@ -6,7 +6,7 @@ import Mathlib.Data.List.FinRange
 # Folding lists of operations that commute on an invariant set
 
 Combinatorial input for the forward direction of Kharlampovich--Myasnikov--Sapir
-(arXiv:1204.6506) Theorem `tmm`(b), used for `thm:fixed-radical-membership` of
+(arXiv:1204.6506) Theorem 4.3(b), used for `thm:fixed-radical-membership` of
 `non_mf_group_notes.tex`.  A configuration word
 `x_{q_i A_0} * a_1^{(m_1)} * ⋯ * a_K^{(m_K)} * A_1 * ⋯ * A_K` is a left fold of operations
 over `List.finRange K`.  One machine step changes one operation of the fold, and on the

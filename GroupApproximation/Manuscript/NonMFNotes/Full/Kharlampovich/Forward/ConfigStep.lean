@@ -4,7 +4,7 @@ import GroupApproximation.Manuscript.NonMFNotes.Full.Kharlampovich.Forward.Confi
 # One machine step preserves the configuration element (relative form)
 
 Input for `thm:fixed-radical-membership` of `non_mf_group_notes.tex`, forward direction of
-Kharlampovich--Myasnikov--Sapir (arXiv:1204.6506) Theorem `tmm`(b), equation `(e000)`.
+Kharlampovich--Myasnikov--Sapir (arXiv:1204.6506) Theorem 4.3(b).
 
 Let `T` be a normal subgroup of `G(M)` whose elements commute pairwise and which contains
 the letters `x_{q_j A_0}`.  Then `c ⊢ d` implies `configElem M c = configElem M d`

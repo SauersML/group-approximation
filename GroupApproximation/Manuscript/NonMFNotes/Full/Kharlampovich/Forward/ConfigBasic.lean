@@ -6,7 +6,7 @@ import GroupApproximation.Manuscript.NonMFNotes.Full.Kharlampovich.Forward.FoldA
 # Configuration elements as folds of operations in `G(M)`
 
 Input for `thm:fixed-radical-membership` of `non_mf_group_notes.tex`, forward direction of
-Kharlampovich--Myasnikov--Sapir (arXiv:1204.6506) Theorem `tmm`(b), equation `(e000)`.
+Kharlampovich--Myasnikov--Sapir (arXiv:1204.6506) Theorem 4.3(b).
 
 In `G(M)` the configuration word of `(i; m_1, …, m_K)` is the fold
 `((x_{q_i A_0} * a_1^{(m_1)}) ⋯ * a_K^{(m_K)}) * A_1 ⋯ * A_K` (`configElem_eq`).  We also

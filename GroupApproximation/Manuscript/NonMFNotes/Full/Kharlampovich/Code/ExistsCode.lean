@@ -15,7 +15,7 @@ Since the defining relators of `G(M)` form a finite set (`KMS.relators_finite`),
 letter numbering `KMS.genEquiv K N` turns `G(M)` into a group presented by a code. The
 word `KMS.configCode K N s (α, β)` codes
 `(configuration word of (s; α, β, 0, …, 0)) * (configuration word of (0; 0, …, 0))⁻¹`
-(KMS Theorem `tmm`(b)). It depends computably on `(α, β)`, and it is trivial in the
+(KMS Theorem 4.3(b)). It depends computably on `(α, β)`, and it is trivial in the
 coded group exactly when the two configuration elements of `G(M)` are equal.
 -/
 

@@ -7,7 +7,7 @@ import Mathlib.Tactic.ReduceModChar
 /-!
 # Local operators on functions of the KMS model
 
-Input for the "if" direction of KMS Theorem `tmm`(b) (`l654`, `l789` of
+Input for the direction from the group to the machine of KMS Theorem 4.3(b) (`l654`, `l789` of
 Kharlampovich--Myasnikov--Sapir, arXiv:1204.6506, Sec. 4.1), used in
 `thm:fixed-radical-membership` of `non_mf_group_notes.tex`.
 

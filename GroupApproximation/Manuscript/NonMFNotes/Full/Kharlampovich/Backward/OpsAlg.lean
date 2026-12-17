@@ -4,7 +4,7 @@ import GroupApproximation.Manuscript.NonMFNotes.Full.Kharlampovich.Backward.Ops
 /-!
 # Linear algebra of the local operators
 
-Input for the "if" direction of KMS Theorem `tmm`(b) (`l789` of
+Input for the direction from the group to the machine of KMS Theorem 4.3(b) (`l789` of
 Kharlampovich--Myasnikov--Sapir, arXiv:1204.6506, Sec. 4.1), used in
 `thm:fixed-radical-membership` of `non_mf_group_notes.tex`.
 

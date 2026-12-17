@@ -11,7 +11,7 @@ form of the coding step for the Kharlampovich group `KMS.KhGroup M`.
 
 For the letter numbering `genEquiv K N`, we build the coded word
 `rawConfig K N gl st` of the configuration word
-`x_{q_st A_0} * a_1^{(m_1)} * ⋯ * a_K^{(m_K)} * A_1 * ⋯ * A_K` (KMS Theorem `tmm`(b)).
+`x_{q_st A_0} * a_1^{(m_1)} * ⋯ * a_K^{(m_K)} * A_1 * ⋯ * A_K` (KMS Theorem 4.3(b)).
 We show that reading it back in `FreeGroup (KhGen K N)` gives `KMS.configWord`, and that
 the coded word of the input configuration `(s; α, β, 0, …, 0)` depends primitive
 recursively on `(α, β)`.

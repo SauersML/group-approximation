@@ -7,7 +7,7 @@ import GroupApproximation.Manuscript.NonMFNotes.Full.Kharlampovich.KMSPresentati
 
 Input for `thm:fixed-radical-membership` of `non_mf_group_notes.tex` (Kharlampovich's
 finitely presented solvable group with undecidable word problem), forward direction of
-Kharlampovich--Myasnikov--Sapir (arXiv:1204.6506) Theorem `tmm`(b), equation `(e000)`.
+Kharlampovich--Myasnikov--Sapir (arXiv:1204.6506) Theorem 4.3(b).
 
 Let `T` be a normal subgroup of a group `G` whose elements commute pairwise.  On `T` the
 operations
