@@ -36,7 +36,7 @@ So `mu` is not fast. It is not even fast in the weaker sense used on other pages
 
 Proof: `a-line-has-at-most-one-fast-phase-proof`.
 
-**Where the line is used.** In three places. First, a hole of length `w` has `w` letters and is closed in a time of order `w`; so what is unknown in it can be outweighed by forgetting. In the plane a hole of width `w` has `w^2` letters. Second, an island of `n` letters can still be seen after a time of order `n`. In the plane one can only say this for a time of the order of its width. Third, a block of length `kappa T` has `exp(O(T))` words, few enough for forgetting in a time `T`; in the plane it has `exp(O(T^2))`. So there is no conflict with what is believed about Toom's rule.
+**Where the line is used.** In three places. First, a hole of length `w` has `w` letters and is closed in a time of order `w`; so what is unknown in it can be outweighed by forgetting. In the plane a hole of width `w` has `w^2` letters. Second, an island of `n` letters can still be seen after a time of order `n`. In the plane one can only say this for a time of the order of its width. Third, a block of length `cT` with a small constant `c` has `exp(O(cT))` words, few enough for forgetting in a time `T`; in the plane a block of side `cT` has `exp(O(T^2))`. So there is no conflict with what is believed about Toom's rule.
 
 ## What it does not say
 

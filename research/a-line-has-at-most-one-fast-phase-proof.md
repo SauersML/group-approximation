@@ -102,7 +102,7 @@ After the last round the state has the law `nu` on the whole interval `V_0`. The
 
 So `mu(E) >= (eps/2) exp(-eps n/2) >= exp(-eps n)` for large `n`. How large `n` has to be depends on `eps` and the constants of `nu` and the rule only.
 
-**The relative entropy.** Fix the extra randomness in Lemma 1. The logarithm of the density there is at most `(2r+1)q F`. So the relative entropy of the path just before the changes with respect to the free process with the start `mu` is at most `(2r+1)q` times the mean of `F`. By convexity this stays true if we average over the extra randomness. In the construction the state on `I` at the end is a part of the path and has the law `nu`. So `D_I(nu|mu) <= (2r+1)q · 2 eta n = eps^2 n/4 <= eps n`. This completes part 1. []
+**The relative entropy.** Fix the extra randomness in Lemma 1. The logarithm of the density there is at most `(2r+1)q F`. So the relative entropy of the path just before the changes with respect to the free process with the start `mu` is at most `(2r+1)q` times the mean of `F`. By convexity this stays true if we average over the extra randomness. At the end the free process has the law `mu` on `I`. In the construction the state on `I` at the end is a part of the path and has the law `nu`. And relative entropy does not grow if one looks at a part of the path only. So `D_I(nu|mu) <= (2r+1)q · 2 eta n = eps^2 n/4 <= eps n`. This completes part 1. []
 
 ## 6. Proof of part 2
 

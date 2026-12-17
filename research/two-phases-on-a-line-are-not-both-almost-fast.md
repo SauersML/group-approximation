@@ -36,6 +36,7 @@ Proof: `two-phases-on-a-line-are-not-both-almost-fast-proof`.
 
 - It does not exclude a `beta`-fast phase with a slower rival, nor two phases that forget like `exp(-t/log t)`, or like `exp(-t^a)` with `a < 1`.
 - We do not know whether `beta = 1` is a real limit. The proof stops there: the shares of the holes still have an infinite sum, but it grows too slowly to beat the rate that part 2 has to contradict.
+- *How far this is from the known automaton.* We found no statement in print about how fast the phases of P. Gács' automaton forget. What is in print is how its blocks grow (*Reliable cellular automata with self-organization*, version of 2024, https://arxiv.org/abs/math/0003117v2, formulas (11.18) and (21.26)): a block of level `k` has about `n = R^(k(k+1)/2)` places, and its period is longer than `n` by a factor of about `R^k (k!)^2`, that is `exp(c (log n)^(1/2) loglog n)`. This is more than every power of `log n` and less than every power of `n`. It is a statement about periods and not about forgetting. If the periods set the pace of forgetting there, which we have not shown, there is a wide gap between that automaton and the rates excluded here. (Read by us in that paper: Section 6, the parameters in Section 11, the end of the proof about computation in Section 21, and Section 22.2.)
 - The constant in (Fs) may grow at most exponentially with the length of `J`, as before.
 - For `beta = 0` the page `a-rate-for-rivals-of-a-fast-phase` gives a better rate.
 
