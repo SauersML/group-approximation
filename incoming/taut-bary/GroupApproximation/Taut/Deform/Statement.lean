@@ -12,7 +12,7 @@ import Mathlib.Topology.Algebra.Module.Determinant
 
 Hyperbolic space over `ℝ`, `ℂ` or the quaternions is read in one chart, all of a Euclidean space `E`. This file
 lists what the last part of the proof uses of the space and of the barycentre. Nothing here is
-assumed of the literature: every field is proved for the explicit model in another file. The
+assumed of the literature: every field is to be proved for the explicit model in another file. The
 mathematics of this part: the natural maps are due to G. Besson, G. Courtois and
 S. Gallot, their use for cocycles to A. Savini.
 
@@ -128,7 +128,8 @@ structure Barycentre (𝓗 : Space E B) where
       (|(frameDeriv 𝓗.L (fun y => bar ((𝓗.ν y).map Ψ)) y).det| = 1 →
         ∀ v, ‖frameDeriv 𝓗.L (fun y => bar ((𝓗.ν y).map Ψ)) y v‖ = ‖v‖)
 
-/-- The group acts on the space and its boundary, by isometries that preserve the orientation. -/
+/-- What is used of an action by isometries that preserve the orientation, on the space and its
+boundary. -/
 structure IsometricAction [FiniteDimensional ℝ E] [BorelSpace E] (𝓗 : Space E B)
     (𝓑 : Barycentre 𝓗) (Γ : Type*) [Group Γ] [MulAction Γ E] [MulAction Γ B] :
     Prop where
@@ -141,7 +142,8 @@ structure IsometricAction [FiniteDimensional ℝ E] [BorelSpace E] (𝓗 : Space
     𝓑.bar (μ.map fun b => g • b) = g • 𝓑.bar μ
 
 /-- A map `Q` of `(Ω × V, ρ₁)` to `(Ω × V, ρ₂)` over `Ω`, with signed Jacobian `J`, has degree `d`:
-the formula of Lemma 4, for all bounded measurable functions in the class `Inv`. -/
+the formula of Lemma 4, for all bounded measurable functions in the class `Inv`. That `J` is
+integrable is not part of the definition: whoever uses it needs that separately. -/
 def HasDegree {Ω V : Type*} [MeasurableSpace Ω] [MeasurableSpace V] (ρ₁ ρ₂ : Measure (Ω × V))
     (Inv : (Ω × V → ℝ) → Prop) (J : Ω × V → ℝ) (Q : Ω → V → V) (d : ℤ) : Prop :=
   ∀ q : Ω × V → ℝ, Measurable q → (∃ C, ∀ p, |q p| ≤ C) → Inv q →

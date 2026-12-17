@@ -10,11 +10,14 @@ import GroupApproximation.Taut.Model.Metric
 the quaternions; its real dimension is `N = n * finrank ℝ K`. `hypGroup K n` is the group `O(n,1)`,
 `U(n,1)` or `Sp(n,1)`, which acts on it. `Γ` is a torsion-free cocompact lattice in this group.
 
+`TheoremOne` and `TheoremTwo` are definitions of propositions, not theorems; neither is proved
+here yet.
+
 * `TheoremOne`: let `N ≥ 4`. Every integrable ergodic coupling of `Γ` with itself is given by
   isometries of the hyperbolic space. No theorem of the literature is a hypothesis.
-* `TheoremTwo`: for the quaternions and `n ≥ 2` the coupling need not be integrable, if `Γ` has
-  Kazhdan's property (T). Every lattice in `Sp(n,1)`, `n ≥ 2`, has this property by a theorem of
-  B. Kostant. It is a hypothesis here and is not proved.
+* `TheoremTwo`: for the quaternions and `n ≥ 2` the coupling still has to be ergodic, but it need not
+  be integrable, if `Γ` has Kazhdan's property (T). Every lattice in `Sp(n,1)`, `n ≥ 2`, has this
+  property by a theorem of B. Kostant. It is a hypothesis here and is not proved.
 
 For real hyperbolic spaces `TheoremOne` is due to U. Bader, A. Furman and R. Sauer
 (arXiv:1006.5193, Theorem B), who also have `N = 3`.

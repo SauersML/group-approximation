@@ -6,12 +6,13 @@ set_option autoImplicit false
 /-!
 # Groups that act on a hyperbolic space
 
-Let `X` be a geodesic space with Gromov's four-point condition, and let a group act on it by
-isometries such that the orbit of a point `o` is within distance `R` of every point of `X`, and only
-finitely many elements move `o` by at most `r`, for every `r`. Then the group is hyperbolic
-(`isHyperbolicGroup_of_action`). This is a case of a theorem of V. A. Efremovich, A. S. Schwarz and
-J. Milnor together with M. Gromov's theorem that hyperbolicity does not change under
-quasi-isometries.
+Let `X` be a space with Gromov's four-point condition in which any two points lie on a geodesic
+line `ℝ → X`, as in the hyperbolic spaces. (Geodesic segments would be enough; this isn't stated
+here.) Let a group act on it by isometries such that the orbit of a point `o` is within distance
+`R` of every point of `X`, and only finitely many elements move `o` by at most `r`, for every `r`.
+Then the group is hyperbolic (`isHyperbolicGroup_of_action`). This is a case of a theorem of V. A.
+Efremovich, A. S. Schwarz and J. Milnor together with M. Gromov's theorem that hyperbolicity does
+not change under quasi-isometries.
 
 The proof goes through B. Bowditch's criterion: for two elements `x` and `y` of the group take
 elements whose orbit points are close to the geodesic from `x o` to `y o`. These paths form thin
@@ -28,7 +29,8 @@ section Space
 
 variable {X : Type v} [PseudoMetricSpace X]
 
-/-- `c` is a geodesic from `x` to `y`, with unit speed. -/
+/-- `c` is a geodesic line `ℝ → X` with unit speed that is at `x` at time 0 and at `y` at time
+`dist x y`. -/
 structure IsGeod (c : ℝ → X) (x y : X) : Prop where
   start : c 0 = x
   finish : c (dist x y) = y
@@ -145,9 +147,9 @@ theorem exists_group_path {o : X} {R : ℝ} (hR : ∀ y : X, ∃ g : Γ, dist (g
       exact hR0
     · exact hq i
 
-/-- **A group that acts on a hyperbolic geodesic space by isometries, with an orbit that is close to
-every point and with finitely many elements that move a point by a bounded distance, is
-hyperbolic.** -/
+/-- **A group is hyperbolic if it acts by isometries on a space with the four-point condition in
+which any two points lie on a geodesic line, such that one orbit comes within a fixed distance of
+every point and only finitely many elements move its base point by a bounded distance.** -/
 theorem isHyperbolicGroup_of_action (hiso : ∀ (g : Γ) (x y : X), dist (g • x) (g • y) = dist x y)
     {o : X} (hfin : ∀ r : ℝ, {g : Γ | dist (g • o) o ≤ r}.Finite) {R : ℝ}
     (hR : ∀ y : X, ∃ g : Γ, dist (g • o) y ≤ R) (hgeo : ∀ x y : X, ∃ c, IsGeod c x y) {δ : ℝ}

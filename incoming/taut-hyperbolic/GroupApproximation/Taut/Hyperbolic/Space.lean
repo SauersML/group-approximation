@@ -6,14 +6,15 @@ set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
 /-!
-# Cocompact lattices are hyperbolic groups
+# Torsion-free cocompact lattices are hyperbolic groups
 
 The hyperbolic spaces over the real numbers, the complex numbers and the quaternions have Gromov's
 four-point condition (`fourPoint_hyp`). For points of the ball put `N(x,y) = ‖1 - hdot x y‖`. Then
 `N(x,z) ≤ 6 max (N(x,y)) (N(y,z))`, and `cosh d(x,z) = N(x,z) cosh d(0,x) cosh d(0,z)`; this is the
 condition for four points of which one is the centre, and the group moves every point to the centre.
-With `isHyperbolicGroup_of_action` it follows that a cocompact lattice is a hyperbolic group
-(`isHyperbolicGroup_of_isUniformLattice`).
+With `isHyperbolicGroup_of_action` it follows that a torsion-free cocompact lattice is a
+hyperbolic group (`isHyperbolicGroup_of_isUniformLattice`). That the lattice has no torsion is part
+of `IsUniformLattice`; the proof doesn't need it.
 -/
 
 open scoped RealInnerProductSpace
@@ -140,7 +141,8 @@ theorem exists_isGeod [Nontrivial (V K n)] (x y : Hyp K n) : ∃ c, IsGeod c x y
   · rw [hξ, smul_inv_smul]
   · rw [dist_smul, dist_geo]
 
-/-- **A cocompact lattice in the group of the hyperbolic form is a hyperbolic group.** -/
+/-- **A torsion-free cocompact lattice in the group of the hyperbolic form is a hyperbolic
+group.** -/
 theorem isHyperbolicGroup_of_isUniformLattice (hn : 1 ≤ n) {Γ : Subgroup (hypGroup K n)}
     (hΓ : IsUniformLattice Γ) : Hyperbolic.IsHyperbolicGroup Γ := by
   haveI : Nontrivial (V K n) := by
