@@ -1,0 +1,3 @@
+# cat-steps, 2026-12-16 20:25: Bodies in a space with radial segments: the sum of the errors of a chain of steps, and the division of a step
+GroupApproximation.SmoothCAT.Steps SmoothCAT.isGood_of_chain
+GroupApproximation.SmoothCAT.Divide SmoothCAT.isGood_of_easy
