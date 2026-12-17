@@ -1,8 +1,10 @@
 # The Brin–Thompson group 2V has Kazhdan's property (T)
 
 In 2026 R. Sauer and E. Schesler asked ([*Higher Brin–Thompson groups are Kazhdan*](https://arxiv.org/abs/2610.09524),
-Question 1.3): "Does the Brin–Thompson group 2V have property (T)?" A. Genevois had asked the same earlier that year, in
-[Oberwolfach Report 8/2026](https://doi.org/10.4171/OWR/2026/8), Problem 9.
+Question 1.3): "Does the Brin–Thompson group 2V have property (T)?" The question is older. M. C. B. Zaremsky's list *Some
+open problems*, begun in June 2023, asks it for all `nV` with `n ≥ 2` ([copy of October
+2025](https://web.archive.org/web/20251227150449/https://zaremsky.github.io/open_problems.pdf), Section 2, Problem 7), and A.
+Genevois asked it for `2V` in February 2026 ([Oberwolfach Report 8/2026](https://doi.org/10.4171/OWR/2026/8), Problem 9).
 
 **It does.** So `2V` is a finitely presented simple group that is not sofic. And the proof gives a criterion for property (T)
 that applies to any group.
@@ -20,8 +22,9 @@ numbers `n` of sequences, without a bound for `n`.
 
 * `2V` is not hyperlinear, in particular not sofic (F. Fournier-Facio, Corollary A.5 in the paper of Sauer and Schesler, by a
   theorem of [V. Alekseev, J. Liu and A. Thom](https://arxiv.org/abs/2609.37761)), and `3V` is not MF (Theorem A.10 there).
-* `2V` does not have the Haagerup property. O. Tanner asked this in 2024 ([thesis](https://theses.gla.ac.uk/84586/), Question
-  4.5.3).
+* `2V` does not have the Haagerup property. H. Matui asked this in [2016](https://arxiv.org/abs/1602.00383) (page 23) for a
+  larger family of groups that contains all `nV`, Zaremsky in his list for all `nV`, and O. Tanner in 2024 for `2V`
+  ([thesis](https://theses.gla.ac.uk/84586/), Question 4.5.3).
 * All actions of `2V` on median graphs have bounded orbits ([I. Chatterji, C. Druţu and F.
   Haglund](https://arxiv.org/abs/0704.3749), Theorem 1.2). This is the other half of Genevois's question. Sauer and Schesler
   announce it for all `n ≥ 2`, by a result of N. Matte Bon, V. Nekrashevych and T. Zheng.
@@ -65,9 +68,10 @@ copy moves `v` by almost nothing.
 
 ## What this builds on
 
-**The question** is also in M. C. B. Zaremsky's list [*Some open
-problems*](https://web.archive.org/web/20261130033414/https://zaremsky.github.io/open_problems.pdf) (Problem 7) and in a
-paper of Fournier-Facio, X. Wu and Zaremsky ([2026](https://arxiv.org/abs/2603.24687), page 31). Sauer and Schesler have a
+**The question.** The earliest print that we found is Zaremsky's list. By its own words it was made on 15 June 2023 and later
+problems carry a date; Problem 7 carries none. It asks for all `n ≥ 2`; the Lean theorem answers it for `n = 2`. The question
+is also in a paper of Fournier-Facio, X. Wu and Zaremsky ([2026](https://arxiv.org/abs/2603.24687), page 31). Sauer and
+Schesler have a
 criterion of another kind: in a sequence of groups with more and more coordinates, all groups from some point on have
 property (T). Its proof, by a limit of affine actions, is not used here. That `V` has the Haagerup property is due to D. S.
 Farley ([2003](https://doi.org/10.1155/S107379280321014X)), and again to B. Hughes ([2008](https://arxiv.org/abs/0804.0610)).
@@ -82,17 +86,23 @@ Schesler. That a copy of the group in one half and little more generate everythi
 same device for one element gives words of length at most `2n + 1` with about `2^n` pieces. J. Belk and C. Bleak
 ([2014](https://arxiv.org/abs/1405.0982)) use the two sequences as the tape of a Turing machine. Many commuting elements for
 the price of a few serve property (T) in work of M. Kassabov ([2003](https://arxiv.org/abs/math/0311487)) and of Sauer and
-Schesler.
+Schesler. G. N. Arzhantseva, V. S. Guba and M. V. Sapir ([2006](https://arxiv.org/abs/math/0411605)) take `2^n` commuting
+elements of length `O(n)` in Thompson's group `F` and compare them with the geometry of a Hilbert space; this bounds how well
+`F` embeds there.
 
 **Estimates.** Similar, not the same: commuting generators in work of M. Kaluba, D. Kielak and P. W. Nowak
 ([2021](https://arxiv.org/abs/1812.03456)) and M. Nitsche ([2026](https://arxiv.org/abs/2312.13917)), where the rank of the
 group grows; displacements that become orthogonal in a limit (Nitsche; Sauer and Schesler); nearly orthogonal subspaces (J.
 Dymara and T. Januszkiewicz, 2002; M. Ershov and A. Jaikin-Zapirain, [2010](https://arxiv.org/abs/0809.4095); Kassabov,
-[2009](https://arxiv.org/abs/0911.1983)).
+[2009](https://arxiv.org/abs/0911.1983)). E. Rozenman, A. Shalev and A. Wigderson
+([2006](https://theoryofcomputing.org/articles/v002a005/)) use orthogonal parts to build expander graphs from a group on a
+rooted tree. The proof by OpenAI (2026) that `F` is not amenable, in the forms of S.-H. Kim and Y. Lodha
+([2026](https://arxiv.org/abs/2610.18360)) and K. Juschenko ([2026](https://arxiv.org/abs/2612.04474)), compares a number of
+copies in a Hilbert space with the square of a constant, by another argument.
 
 **The limit.** Halving a displacement again and again is a known way to an invariant vector: D. Fisher and G. A. Margulis
 ([2004](https://arxiv.org/abs/math/0312386)), B. Kleiner ([2007](https://arxiv.org/abs/0710.4593)), Y. Stalder
-([2010](https://arxiv.org/abs/0803.2592)), after Y. Shalom (2000) and N. J. Korevaar and R. M. Schoen (1997).
+([2009](https://arxiv.org/abs/0803.2592)), after Y. Shalom (2000) and N. J. Korevaar and R. M. Schoen (1997).
 
 **Added here** are the criterion, cheap copies for every element of `2V`, the spreading family, and so the answer. The papers
 of Kazhdan, Farley, Dymara–Januszkiewicz and Shalom were not opened. We claim no approval by anybody cited here.
