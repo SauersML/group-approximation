@@ -8,6 +8,8 @@ requires:
   - tree-stable-properties-survive-higman-embedding
 ---
 
+**Credit.** The gluing of `G * F_2` and `F_2` to a simple group with two generators is a theorem of D. Meier, Proc. Amer. Math. Soc. 93 (1985), 387-392. The proof below was found without his paper, which we have not seen.
+
 **Idea.** Take two finitely generated groups `A` and `B`, each with enough free room. We build isomorphic free subgroups `C_A < A` and `C_B < B` as unions of finitely generated ones, and glue along them. A word `w = a_1 b_1 ... a_n b_n` moves an element of the edge group step by step: conjugate by `b_n`, translate from `B` to `A`, conjugate by `a_n`, translate back, and so on. All translations that are needed here are still free to choose. So we can arrange that `w c w^-1 c^-1` is conjugate to any wanted element. Camm (1953) made simple groups by gluing two free groups along subgroups of infinite rank; the proof here is in the same spirit, with a given group inside one factor. The theorem with its parts 1 to 3, and the properties torsion-free and `cd <= n`, are proved here with standard facts. The bound for `asdim` uses a theorem of Dranishnikov. The page in `requires` is used only for the other properties in Section 4.
 
 ## 0. The setting
