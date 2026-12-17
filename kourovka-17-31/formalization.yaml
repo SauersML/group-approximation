@@ -10,16 +10,17 @@ project:
     quotient by the derived subgroup?" This is Problem 2.32 of the list of Bludov, Glass, Kopytov and
     Medvedev (arXiv:0906.2621, June 2009) and, in these words, Problem 17.31 of the Kourovka Notebook
     (17th issue, 2010). The answer is
-    no, apart from the trivial group. The compared theorem says: if a group is nontrivial, soluble and
-    right-orderable, then its quotient by the derived subgroup is infinite. New is only the case of
+    no, apart from the trivial group. The first compared theorem says: if a group is nontrivial, soluble
+    and right-orderable, then its quotient by the derived subgroup is infinite. New is only the case of
     groups that are not finitely generated. For finitely generated groups the answer follows from a result
     that V. M. Tararin announced in 1991, and from the theorem of I. M. Chiswell and P. H. Kropholler
     (1993). The proof has two parts.
-    First, a nontrivial soluble group with finite abelianization has a nontrivial finitely generated
-    subgroup without nonzero additive maps to the real numbers; the key step shows that finitely many
-    conjugates of a set of normal generators catch the matching conjugates of any finite set. Second,
-    a nontrivial finitely generated soluble right-orderable group has such a map; this known
-    part is proved here from the definitions. No theorem from the
+    The first is the second compared theorem, which mentions no order: if a nontrivial group with finite
+    abelianization has a soluble normal subgroup with finitely generated quotient, then it has a
+    nontrivial finitely generated subgroup with finite abelianization. Its key step shows that finitely
+    many conjugates of a set of normal generators catch the matching conjugates of any finite set. The
+    second part is known: a nontrivial finitely generated soluble right-orderable group has a nonzero
+    additive map to the real numbers. It is proved here from the definitions. No theorem from the
     literature is assumed. The proof uses the axioms propext, Classical.choice and Quot.sound. AI
     agents, directed by Sauers, found the argument and wrote the Lean proof and this text. No human
     expert has reviewed it.
@@ -49,7 +50,8 @@ sources:
       Chiswell and Kropholler, by title and a few of them by text; and parts of the Russian text of
       Bludov, Kopytov and Rhemtulla (Algebra i Logika 48:3 (2009), 291-308). No earlier answer was
       found. A second, separate search on the same day, also in zbMATH, MathOverflow and the papers that
-      cite the list of 2009, by title, found none either. MathSciNet was not searched. The two papers of
+      cite the list of 2009, by title, found none either. For the second compared theorem, five web searches
+      on the same day, seen only as excerpts, showed no earlier statement. MathSciNet was not searched. The two papers of
       V. M. Tararin listed below were read in the Russian original, the one of 1991 as an abstract. Not
       opened: the full article behind that abstract, deposited at VINITI (No. 134-B 91); the book of
       Kopytov and Medvedev on right-ordered groups (1996); Longobardi and Maj, On some classes of
@@ -249,8 +251,10 @@ related_formalizations: []
 
 status:
   scope: >-
-    Kourovka1731/Challenge.lean states, and Kourovka1731/Solution.lean proves, that a nontrivial soluble
-    right-orderable group has infinite quotient by its derived subgroup. Everything that the proof needs
+    Kourovka1731/Challenge.lean states, and Kourovka1731/Solution.lean proves, two theorems. A nontrivial
+    soluble right-orderable group has infinite quotient by its derived subgroup. A nontrivial group with
+    finite abelianization that has a soluble normal subgroup with finitely generated quotient has a
+    nontrivial finitely generated subgroup with finite abelianization. Everything that the proof needs
     beyond Mathlib is proved in Kourovka1731/Conjugates.lean and Kourovka1731/Preorder.lean. The examples
     that show that the hypotheses are needed are not formalized, except for the trivial group in
     Kourovka1731/ModelTests.lean.
@@ -259,6 +263,11 @@ status:
   axioms: [propext, Classical.choice, Quot.sound]
   main_results:
     - declaration: Kourovka1731.kourovka_17_31
+      file: Kourovka1731/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-kourovka-17-31.json
+    - declaration: Kourovka1731.exists_fg_subgroup_finite_abelianization
       file: Kourovka1731/Solution.lean
       sorry_count: 0
       axioms: [propext, Classical.choice, Quot.sound]
@@ -278,22 +287,24 @@ fidelity:
   divergences: >-
     The printed question does not exclude the trivial group, whose quotient by the derived subgroup is
     finite; the theorem has the hypothesis Nontrivial G. The theorem says that the quotient is infinite,
-    not that the group has an infinite cyclic quotient.
+    not that the group has an infinite cyclic quotient. The second compared theorem is not a printed
+    question; it is the general form of the new step of the proof.
 
 review:
   status: agent-reviewed
   notes: >-
     A fresh agent, who saw only Kourovka1731/Challenge.lean and the texts of the two problem lists,
     compared the statement with the printed question and found that they match. Its three proposed
-    additions to the comments were made afterwards. Four agents had read the written proof on which the
-    Lean proof is based and found no error in its final form; no single one of them read all sections in
-    that form. One of these four also read the complete Lean proof line by line before it first compiled and
-    found no mathematical error. Another agent compared the statement with the TeX source of the
-    Kourovka Notebook and found that they match. On 16 December 2026 GitHub Actions built commit
-    7d871e77f80b73f2616152b79b6678aa11a6e820 without errors (run 49905814725); Lean's kernel then
-    accepted the proofs of all four modules besides the Challenge once more, without checking Mathlib
-    again. The build was made when the package had a branch of its own. It has been moved into this
-    folder since, and no Lean file was changed. No human expert has reviewed this work.
+    additions to the comments were made afterwards. This was before the second theorem was added. Four
+    agents had read the written proof on which the Lean proof is based, with K = G in the first part, and
+    found no error in its final form; no single one of them read all sections in that form. One of these
+    four also read the complete Lean proof of that version line by line before it first compiled and found
+    no mathematical error. A further agent proposed the second theorem in its present form and followed its
+    proof on paper. Another agent compared the statement with the TeX source of the
+    Kourovka Notebook and found that they match. On 16 December 2026 GitHub Actions built an earlier
+    version with the first theorem only, commit 7d871e77f80b73f2616152b79b6678aa11a6e820, without errors
+    (run 49905814725). The second theorem was added after that build, and the first is now derived from
+    it. No human expert has reviewed this work.
 
 alignment:
   namespace: Kourovka1731
@@ -304,6 +315,12 @@ alignment:
       status: proved
       note: >-
         The theorem is the negative answer to the question, for nontrivial groups.
+    - source: "This package, README.md, second theorem"
+      lean: Kourovka1731.exists_fg_subgroup_finite_abelianization
+      module: Kourovka1731.Challenge
+      status: proved
+      note: >-
+        Not a printed question. The general form of the new step, without any order.
 
 acknowledgements: >-
   The question is due to V. V. Bludov and A. H. Rhemtulla. It is in the list of V. V. Bludov,

@@ -19,7 +19,9 @@ Let `H` be a finitely generated group with a total left-invariant preorder that 
 suppose that some term of the derived series of `H` is trivial for the preorder. Then there is a
 nonzero additive map from `H` to the real numbers (`hasHom_of_preorder`).
 
-For right-orderable soluble groups this is a theorem of Chiswell and Kropholler. The proof here
+This is a special case of Theorem 3.1 of Y. Antolín and C. Rivas, arXiv:1802.05217. For
+right-orderable soluble groups it is older: V. M. Tararin announced a result in 1991 from which it
+follows, and I. M. Chiswell and P. H. Kropholler published a proof in 1993. The proof here
 starts from the definitions. It is an induction on the number of the term. With `A` the last term
 that may be nontrivial, there are three cases.
 
@@ -39,26 +41,26 @@ namespace Kourovka1731
 
 open scoped commutatorElement
 
-/-- The derived series, written out. -/
-def der (G : Type*) [Group G] : ℕ → Subgroup G
-  | 0 => ⊤
-  | n + 1 => ⁅der G n, der G n⁆
+/-- The derived series of a subgroup `K`, written out as subgroups of the whole group. It starts
+with `K` itself. -/
+def der {G : Type*} [Group G] (K : Subgroup G) : ℕ → Subgroup G
+  | 0 => K
+  | n + 1 => ⁅der K n, der K n⁆
 
-theorem der_normal (G : Type*) [Group G] (n : ℕ) : (der G n).Normal := by
+theorem der_normal {G : Type*} [Group G] (K : Subgroup G) [hK : K.Normal] (n : ℕ) :
+    (der K n).Normal := by
   induction n with
-  | zero =>
-    change (⊤ : Subgroup G).Normal
-    infer_instance
+  | zero => exact hK
   | succ n ih =>
-    haveI := ih
-    change (⁅der G n, der G n⁆ : Subgroup G).Normal
+    have := ih
+    change (⁅der K n, der K n⁆ : Subgroup G).Normal
     infer_instance
 
 theorem der_cases (G : Type*) [Group G] (n : ℕ) :
-    der G n = ⊤ ∨ ∃ L : Subgroup G, der G n = ⁅L, L⁆ := by
+    der (⊤ : Subgroup G) n = ⊤ ∨ ∃ L : Subgroup G, der (⊤ : Subgroup G) n = ⁅L, L⁆ := by
   cases n with
   | zero => exact Or.inl rfl
-  | succ n => exact Or.inr ⟨der G n, rfl⟩
+  | succ n => exact Or.inr ⟨der ⊤ n, rfl⟩
 
 variable {H : Type*} [Group H]
 
@@ -320,13 +322,13 @@ theorem iv_chain {b c : H} (hb : b ∈ A) (hcA : c ∈ A) (y : H) :
           rw [mul_inv_cancel_left] at h6
           exact P.inv_le (P.trans _ _ _ h6 (hc _ hb _ hcA y))
         · have h5 := h3 1
-          rwa [zpow_one] at h5 ⊢
+          rw [zpow_one] at h5 ⊢ <;> assumption
       · have h3 : ∀ n : ℤ, le (c * y) (b ^ n * y) := by
           intro n
           exact (P.total _ _).resolve_right (fun h4 => h1 ⟨n, h4⟩)
         refine ⟨1, -1, ?_, ?_⟩
         · have h5 := h3 1
-          rwa [zpow_one] at h5 ⊢
+          rw [zpow_one] at h5 ⊢ <;> assumption
         · have h5 := h3 (-1)
           rw [zpow_neg_one] at h5 ⊢
           have h6 := P.mul b _ _ h5
@@ -388,8 +390,8 @@ theorem exists_ultrafilter {A : Subgroup H} (hc : Commutes le A)
       apply Filter.principal_mono.2
       rintro x ⟨hx1, hx2⟩
       exact ⟨hx1, fun z hz => hx2 z (h z hz)⟩
-  haveI : Nonempty A := ⟨1⟩
-  haveI hne : (⨅ b, f b).NeBot := by
+  have : Nonempty A := ⟨1⟩
+  have hne : (⨅ b, f b).NeBot := by
     refine Filter.iInf_neBot_of_directed' hd (fun b => ?_)
     exact Filter.principal_neBot_iff.2 ⟨b, b.2, fun z hz => hz⟩
   refine ⟨Ultrafilter.of (⨅ b, f b), fun z => ?_⟩
@@ -939,12 +941,12 @@ theorem triv_zpow {a : H} (h : Triv le a) (n : ℤ) : Triv le (a ^ n) := by
   · rw [hk, zpow_neg, zpow_natCast]
     exact P.triv_inv (P.triv_pow h k)
 
-theorem commutes_of_triv {d : ℕ} (htr : ∀ k ∈ der H (d + 1), Triv le k) :
-    Commutes le (der H d) := by
+theorem commutes_of_triv {d : ℕ} (htr : ∀ k ∈ der (⊤ : Subgroup H) (d + 1), Triv le k) :
+    Commutes le (der (⊤ : Subgroup H) d) := by
   intro b hb c hc y
-  have hk : ⁅b⁻¹, c⁻¹⁆ ∈ der H (d + 1) :=
-    Subgroup.commutator_mem_commutator ((der H d).inv_mem hb) ((der H d).inv_mem hc)
-  have hk' := (der_normal H (d + 1)).conj_mem _ hk y⁻¹
+  have hk : ⁅b⁻¹, c⁻¹⁆ ∈ der (⊤ : Subgroup H) (d + 1) :=
+    Subgroup.commutator_mem_commutator (Subgroup.inv_mem _ hb) (Subgroup.inv_mem _ hc)
+  have hk' := (der_normal (⊤ : Subgroup H) (d + 1)).conj_mem _ hk y⁻¹
   have h1 := P.mul c _ _ (P.mul b _ _ (P.mul y _ _ (htr _ hk').1))
   have e : c * (b * (y * (y⁻¹ * ⁅b⁻¹, c⁻¹⁆ * y⁻¹⁻¹))) = b * (c * y) := by
     rw [commutatorElement_def]
@@ -953,24 +955,24 @@ theorem commutes_of_triv {d : ℕ} (htr : ∀ k ∈ der H (d + 1), Triv le k) :
 
 end LeftPreorder
 
-/-- **Theorem B.** A finitely generated group with a nontrivial total left-invariant preorder, for
+/-- A finitely generated group with a nontrivial total left-invariant preorder, for
 which some term of the derived series is trivial, has a nonzero additive map to the reals. -/
 theorem hasHom_of_preorder {S : Set H} (hS : S.Finite) (hcl : Subgroup.closure S = ⊤) (d : ℕ) :
-    ∀ le : H → H → Prop, LeftPreorder le → (∃ h, ¬ Triv le h) → (∀ k ∈ der H d, Triv le k) →
-      HasHom H := by
+    ∀ le : H → H → Prop, LeftPreorder le → (∃ h, ¬ Triv le h) →
+      (∀ k ∈ der (⊤ : Subgroup H) d, Triv le k) → HasHom H := by
   induction d with
   | zero =>
     rintro le _ ⟨h, hh⟩ htr
     exact absurd (htr h (Subgroup.mem_top h)) hh
   | succ d ih =>
     intro le P hnt htr
-    have hA : (der H d).Normal := der_normal H d
-    have hc : Commutes le (der H d) := P.commutes_of_triv htr
-    by_cases h1 : ∃ h, ¬ Triv (fun g h : H => ∃ a ∈ der H d, le g (a * h)) h
+    have hA : (der (⊤ : Subgroup H) d).Normal := der_normal (⊤ : Subgroup H) d
+    have hc : Commutes le (der (⊤ : Subgroup H) d) := P.commutes_of_triv htr
+    by_cases h1 : ∃ h, ¬ Triv (fun g h : H => ∃ a ∈ der (⊤ : Subgroup H) d, le g (a * h)) h
     · exact ih _ (P.step_one hA) h1 (fun k hk => LeftPreorder.step_one_triv P hk)
-    have hall : ∀ h, Triv (fun g h : H => ∃ a ∈ der H d, le g (a * h)) h :=
+    have hall : ∀ h, Triv (fun g h : H => ∃ a ∈ der (⊤ : Subgroup H) d, le g (a * h)) h :=
       fun h => Classical.byContradiction (fun h' => h1 ⟨h, h'⟩)
-    have hub : ∀ z, ∃ b ∈ der H d, Iv le b 1 z := by
+    have hub : ∀ z, ∃ b ∈ der (⊤ : Subgroup H) d, Iv le b 1 z := by
       intro z
       rcases P.total 1 z with hz | hz
       · obtain ⟨a, ha, h2⟩ := (hall z).1
@@ -978,16 +980,16 @@ theorem hasHom_of_preorder {S : Set H} (hS : S.Finite) (hcl : Subgroup.closure S
       · obtain ⟨a, ha, h2⟩ := (hall z).2
         exact ⟨a, ha, -1, 0, by rw [zpow_neg_one]; exact P.inv_le h2,
           by rw [zpow_zero, mul_one]; exact hz⟩
-    by_cases h2 : ∃ c ∈ der H d, ∀ z, Iv le c 1 z
+    by_cases h2 : ∃ c ∈ der (⊤ : Subgroup H) d, ∀ z, Iv le c 1 z
     swap
     · obtain ⟨U, hU⟩ := P.exists_ultrafilter hc hub
       exact ih _ (P.step_two hA hc hU) (P.step_two_nontrivial hU hS hcl h2)
         (fun k hk => P.step_two_triv hc hU hk)
     obtain ⟨c, hcA, hcI⟩ := h2
-    obtain ⟨a, ha, hpos, hI⟩ : ∃ a ∈ der H d, le 1 a ∧ ∀ z, Iv le a 1 z := by
+    obtain ⟨a, ha, hpos, hI⟩ : ∃ a ∈ der (⊤ : Subgroup H) d, le 1 a ∧ ∀ z, Iv le a 1 z := by
       rcases P.total 1 c with h3 | h3
       · exact ⟨c, hcA, h3, hcI⟩
-      · refine ⟨c⁻¹, (der H d).inv_mem hcA, ?_, fun z => ?_⟩
+      · refine ⟨c⁻¹, (der (⊤ : Subgroup H) d).inv_mem hcA, ?_, fun z => ?_⟩
         · have h4 := P.mul c⁻¹ _ _ h3
           rwa [inv_mul_cancel, mul_one] at h4
         · obtain ⟨m, n, h4, h5⟩ := hcI z

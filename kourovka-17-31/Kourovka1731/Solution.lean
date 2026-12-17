@@ -4,18 +4,20 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
+public import Mathlib.GroupTheory.Finiteness
 public import Mathlib.GroupTheory.Solvable
 public import Kourovka1731.Conjugates
 
 /-!
-# Kourovka Notebook, Problem 17.31: the proof
+# Kourovka Notebook, Problem 17.31: the proofs
 
-The statement is the one of `Kourovka1731/Challenge.lean`. The two parts of the proof are in
+The two statements are those of `Kourovka1731/Challenge.lean`. The two parts of the proof are in
 `Kourovka1731/Conjugates.lean` and `Kourovka1731/Preorder.lean`.
 
 Suppose that `G` is nontrivial, soluble and right-orderable, and that `G` has finite abelianization.
-By the first part some finitely generated nontrivial subgroup of `G` has no nonzero additive map to
-the real numbers. This subgroup is soluble and right-orderable, so by the second part it has one.
+By the general theorem, with `K = G`, some nontrivial finitely generated subgroup of `G` has finite
+abelianization, so it has no nonzero additive map to the real numbers. But this subgroup is soluble
+and right-orderable, so by the second part it has one.
 -/
 
 @[expose] public section
@@ -69,30 +71,30 @@ theorem leftPreorder_of_lt {G : Type*} [Group G] {lt : G → G → Prop}
       rw [mul_inv_rev, mul_inv_rev]
       exact hmul _ _ _ h
 
-/-- The derived series of a subgroup lies in the derived series of the group. -/
-theorem coe_mem_der {G : Type*} [Group G] (K : Subgroup G) (n : ℕ) :
-    ∀ k ∈ der K n, (k : G) ∈ der G n := by
-  induction n with
-  | zero => exact fun k _ => Subgroup.mem_top (k : G)
-  | succ n ih =>
-    have h : der K (n + 1) ≤ (der G (n + 1)).comap K.subtype := by
-      change (⁅der K n, der K n⁆ : Subgroup K) ≤ _
-      rw [Subgroup.commutator_le]
-      intro a ha b hb
-      have e : ((⁅a, b⁆ : K) : G) = ⁅(a : G), (b : G)⁆ := rfl
-      rw [Subgroup.mem_comap]
-      change ((⁅a, b⁆ : K) : G) ∈ ⁅der G n, der G n⁆
-      rw [e]
-      exact Subgroup.commutator_mem_commutator (ih a ha) (ih b hb)
-    exact fun _ hk => h hk
+/-- Some term of the derived series of a soluble subgroup is trivial. -/
+theorem exists_der_eq_bot {G : Type*} [Group G] (K : Subgroup G) [hK : Group.IsSolvable K] :
+    ∃ n : ℕ, der K n = ⊥ := by
+  have h : ∀ n : ℕ, der K n = (Subgroup.derivedSeries K n).map K.subtype := by
+    intro n
+    induction n with
+    | zero =>
+      change K = (Subgroup.derivedSeries K 0).map K.subtype
+      rw [Subgroup.derivedSeries_zero, ← MonoidHom.range_eq_map, Subgroup.range_subtype]
+    | succ n ih =>
+      change ⁅der K n, der K n⁆ = (Subgroup.derivedSeries K (n + 1)).map K.subtype
+      rw [Subgroup.derivedSeries_succ, Subgroup.map_commutator, ← ih]
+  obtain ⟨n, hn⟩ := hK.solvable
+  exact ⟨n, by rw [h n, hn, Subgroup.map_bot]⟩
 
-theorem der_eq_derivedSeries (G : Type*) [Group G] (n : ℕ) :
-    der G n = Subgroup.derivedSeries G n := by
-  induction n with
-  | zero => rfl
-  | succ n ih =>
-    change ⁅der G n, der G n⁆ = ⁅Subgroup.derivedSeries G n, Subgroup.derivedSeries G n⁆
-    rw [ih]
+/-- **The general form of the first half of the proof.** Let `G` be a nontrivial group with finite
+abelianization, and let `K` be a soluble normal subgroup of `G` such that `G ⧸ K` is finitely
+generated. Then `G` has a nontrivial finitely generated subgroup with finite abelianization. -/
+theorem exists_fg_subgroup_finite_abelianization {G : Type*} [Group G] (nontrivial : Nontrivial G)
+    (K : Subgroup G) [K.Normal] (soluble : Group.IsSolvable K) (fg : Group.FG (G ⧸ K))
+    (finite : Finite (G ⧸ commutator G)) :
+    ∃ H : Subgroup G, H.FG ∧ H ≠ ⊥ ∧ Finite (H ⧸ commutator H) := by
+  obtain ⟨n, hn⟩ := exists_der_eq_bot K
+  exact exists_fg_of_der K hn fg finite
 
 /-- **Kourovka Notebook, Problem 17.31.** A nontrivial soluble right-orderable group has infinite
 quotient by its derived subgroup. So the answer to the printed question is no. -/
@@ -101,46 +103,30 @@ theorem kourovka_17_31 {G : Type*} [Group G] (nontrivial : Nontrivial G)
     Infinite (G ⧸ commutator G) := by
   by_contra hinf
   have hfin : Finite (G ⧸ commutator G) := not_infinite_iff_finite.1 hinf
-  have hder : der G 1 = commutator G := rfl
-  obtain ⟨n, hn⟩ := soluble.solvable
-  rw [← der_eq_derivedSeries] at hn
+  have hsub : Subsingleton (G ⧸ (⊤ : Subgroup G)) := QuotientGroup.subsingleton_quotient_top
+  have hfg : Group.FG (G ⧸ (⊤ : Subgroup G)) := Group.fg_iff_monoid_fg.2 Monoid.fg_of_finite
+  obtain ⟨H, hH, hne, hab⟩ :=
+    exists_fg_subgroup_finite_abelianization nontrivial (⊤ : Subgroup G) inferInstance hfg hfin
+  obtain ⟨S, hcl, hS⟩ := Group.fg_iff.1 ((Group.fg_iff_subgroup_fg H).2 hH)
+  obtain ⟨n, hn⟩ := exists_der_eq_bot (⊤ : Subgroup H)
   obtain ⟨lt, irrefl, trans, total, mul⟩ := orderable
-  obtain ⟨S, hS, ⟨s, hs, hs1⟩, hno⟩ := exists_finite_no_hom hn (by rw [hder]; exact hfin)
-  -- the finitely generated subgroup and its left order
-  have hP := leftPreorder_of_lt trans total mul (Subgroup.closure S)
-  have triv : ∀ k : Subgroup.closure S,
-      Triv (fun a b : Subgroup.closure S => a = b ∨ lt (a : G)⁻¹ (b : G)⁻¹) k → k = 1 := by
+  -- the left order on the finitely generated subgroup
+  have hP := leftPreorder_of_lt trans total mul H
+  have triv : ∀ k : H, Triv (fun a b : H => a = b ∨ lt (a : G)⁻¹ (b : G)⁻¹) k → k = 1 := by
     rintro k ⟨h1 | h1, h2⟩
     · exact h1
     · rcases h2 with h2 | h2
       · exact h2.symm
       · exact absurd (trans _ _ _ h1 h2) (irrefl _)
-  have hnt : ∃ k : Subgroup.closure S,
-      ¬ Triv (fun a b : Subgroup.closure S => a = b ∨ lt (a : G)⁻¹ (b : G)⁻¹) k := by
-    refine ⟨⟨s, Subgroup.subset_closure hs⟩, fun h => hs1 ?_⟩
-    exact congrArg Subtype.val (triv _ h)
-  have hder1 : ∀ k ∈ der (Subgroup.closure S) n,
-      Triv (fun a b : Subgroup.closure S => a = b ∨ lt (a : G)⁻¹ (b : G)⁻¹) k := by
+  have hnt : ∃ k : H, ¬ Triv (fun a b : H => a = b ∨ lt (a : G)⁻¹ (b : G)⁻¹) k := by
+    have hH1 : Nontrivial H := (Subgroup.nontrivial_iff_ne_bot H).2 hne
+    obtain ⟨k, hk⟩ := exists_ne (1 : H)
+    exact ⟨k, fun h => hk (triv k h)⟩
+  have hder : ∀ k ∈ der (⊤ : Subgroup H) n,
+      Triv (fun a b : H => a = b ∨ lt (a : G)⁻¹ (b : G)⁻¹) k := by
     intro k hk
-    have h1 := coe_mem_der _ n k hk
-    rw [hn, Subgroup.mem_bot] at h1
-    have h2 : k = 1 := Subtype.ext h1
-    exact ⟨Or.inl h2, Or.inl h2.symm⟩
-  have hfg : (((↑) : Subgroup.closure S → G) ⁻¹' S).Finite :=
-    hS.preimage Subtype.val_injective.injOn
-  obtain ⟨φ, hφ, k, hk⟩ :=
-    hasHom_of_preorder hfg Subgroup.closure_closure_coe_preimage n _ hP hnt hder1
-  -- the additive map, extended by zero to all of `G`
-  have hext : ∀ x : Subgroup.closure S,
-      Function.extend (Subtype.val : Subgroup.closure S → G) φ 0 (x : G) = φ x :=
-    fun x => Subtype.val_injective.extend_apply φ 0 x
-  have h0 := hno (Function.extend (Subtype.val : Subgroup.closure S → G) φ 0)
-    (fun b hb c hc => by
-      have h1 := hext ((⟨b, hb⟩ : Subgroup.closure S) * (⟨c, hc⟩ : Subgroup.closure S))
-      have h2 := hext ⟨b, hb⟩
-      have h3 := hext ⟨c, hc⟩
-      rw [hφ, ← h2, ← h3] at h1
-      exact h1) k k.2
-  exact hk ((hext k).symm.trans h0)
+    rw [hn, Subgroup.mem_bot] at hk
+    exact ⟨Or.inl hk, Or.inl hk.symm⟩
+  exact not_hasHom hab (hasHom_of_preorder hS hcl n _ hP hnt hder)
 
 end Kourovka1731
