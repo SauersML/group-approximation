@@ -1,5 +1,7 @@
 % One group that is not sofic, not hyperlinear and not MF. Complete and self-contained, except for Brouwer's fixed point theorem.
-% Draft of 17 December 2026, written by an AI agent, not read by anybody else when it was landed, not compiled.
+% Draft of 17 December 2026, written by an AI agent, not compiled. Another AI agent of the project read every line by hand: correct.
+% After that reading three places were made more explicit, as this reader had asked: the choice of late terms in "copies are free", the bounded list with
+% the form Q_t, and "Y is nearly full". No human expert has read it, and it is not in Lean.
 % Sources inside the project: the hotel and "rows of four" are from ../short.tex. The child, the fixed point and two parents: gem-list-that-is-its-own-child.
 % One switch, and heights that are read off afterwards: gem-one-switch-heights-read-off-afterwards. Copies are free, exact form: gem-copies-are-free.
 % From own-child.tex: matrices that are only contractions, one fixed number q, and the short estimate for the matrix y.
@@ -79,7 +81,7 @@ There is a number $q$ such that $\sum_{i=1}^nE_i(M_i^qZ)^2\le201\,E(Z)^2+o(1)$ f
 \end{lemma}
 \begin{proof}
 Suppose not. Then for each $q$ there is an $a_q>0$ such that at infinitely many terms of the model some bounded $Z$ violates this with $a_q$ in place of $o(1)$. As $s_i\in A$, $E_i(M_i^qZ)\le E_i(Z)+o(1)\le\gamma E(Z)+o(1)$ with $\gamma$ independent of $Z$ and $q$. So for these $Z$, $E(Z)$ stays above a positive number that depends on $q$. For $q=1,2,\dots$ we choose such a $Z$ at a term that is so late that
-all errors that we meet below are small even when they are divided by $E(Z)^2$. Let $b(g)=(gZ-Z)/E(Z)$ for $g\in A$. Then
+the errors that we meet below tend to $0$ as $q$ grows, for each fixed choice of moves, even when they are divided by $E(Z)^2$. Let $b(g)=(gZ-Z)/E(Z)$ for $g\in A$. Then
 \[ \abs{b(s)}\le1\ (s\in S),\qquad b(gh)=b(g)+g\,b(h)+o(1)\qquad(q\to\infty). \]
 So $\abs{b(g)}$ is bounded for each $g$, and on a subsequence all $\ip{b(g),b(h)}$ converge. The limits are the inner products of vectors $b(g)$ that span a Hilbert space. $A$ acts on it by unitary maps, $g\,b(h)=b(gh)-b(g)$. \emph{There are no errors in it.}
 
@@ -131,7 +133,7 @@ $Q_t\to Q$.
 \begin{proof}
 We show $Q(r)-Q_t(r)\le(1-\eta)^t\abs r^2$ for all $r$. For $t=0$ this is Cauchy--Schwarz, as $\abs X=1$. Now let it be true for $t$, let $N=(1-\eta)^t$, and let $B$ be a list with the form $Q-Q_t$. The bound $N\abs r^2$ for the form of a list survives moves, mixtures and averages. We have $F(Q,Q)-F(Q_t,Q_t)=F(Q-Q_t,Q)+F(Q_t,Q-Q_t)$. In the first term, $v_1$ comes from $B$, and $v_2$ from the bounded list $X$. For the members $P_-(v_1v_2x)$ let $r_-=P_-^*r$. We add up over $v_1$ first and get
 \[ \sum\abs{\ip{P_-(v_1v_2x),r}}^2=\sum\abs{\ip{v_1,\,r_-xv_2^*}}^2\le N\sum_{v_2}\abs{r_-xv_2^*}^2\le N\abs{r_-}^2 . \]
-The other members are treated in the same way, with $r_+=P_+^*r$ for those with $P_+$. With the weights $\frac12,\frac14,\frac14$ the first term is at most $\frac N2(\abs{r_+}^2+\abs{r_-}^2)$, and this is at most $\frac N2\abs r^2$ by the parallelogram law. So is the second term. \emph{Two parents cost a factor $2$, and the lamp brings it back.} Hence $Q-Q_{t+1}\le(1-\eta)N\abs r^2$.
+The other members are treated in the same way, with $r_+=P_+^*r$ for those with $P_+$. With the weights $\frac12,\frac14,\frac14$ the first term is at most $\frac N2(\abs{r_+}^2+\abs{r_-}^2)$, and this is at most $\frac N2\abs r^2$ by the parallelogram law. So is the second term, where $v_1$ comes from a list with the form $Q_t\le Q$, which is bounded, too. \emph{Two parents cost a factor $2$, and the lamp brings it back.} Hence $Q-Q_{t+1}\le(1-\eta)N\abs r^2$.
 \end{proof}
 \noindent So $Q$ is the sum of the forms $Q_{t+1}-Q_t$, $t=0,1,2,\dots$ We replace $X$ by a list with the same form: for each $t$ take a list with the form $Q_{t+1}-Q_t$ that contains with $u$ also $u^*$, and say that its members have \emph{height} $t$. In $X'$ let $y$ have height $0$, and let a member with parents $v_1,v_2$ have the height $1+\max(h(v_1),h(v_2))$. The members of $X$ of height less than $t$ have the form $Q_t$. So the members of $X'$ of height at most $t$ have the form $a+(1-\eta)F(Q_t,Q_t)=Q_{t+1}$, as in $X$. \emph{So $X$ and $X'$ have the same form at every height.}
 
@@ -142,7 +144,7 @@ For lists $U,W$ with heights let $\Phi(U,W)=\sum_{u\in U}\sum_{v\in W}\sgn(h(u)-
 $\Phi(H,Y)\ge\frac3{32}-o(1)$.
 \end{lemma}
 \begin{proof}
-All of this is up to $o(1)$. $Y$ is full, so the numbers $\abs{a_1a_2\cdots a_k}^2$ are the probabilities of a random row of $k$ members of $Y$. If we leave out the first or the last member, we get a random row again. With $a$ also $a^*$ is in $Y$, with the same height, so the row read backwards, $a_k^*,\dots,a_1^*$, is as likely as the row.
+All of this is up to $o(1)$. $Y$ is nearly full: $1-\sum uu^*$ and $1-\sum u^*u$ are nonnegative matrices, and the averages of their diagonal entries are $o(1)$, since $\hat p_j^*\hat p_j\to1$ and $\hat p_j\hat p_j^*\to1$. In sums over rows of a fixed length this costs only $o(1)$, as $\sum m^*m\le1$ for bounded lists. So the numbers $\abs{a_1a_2\cdots a_k}^2$ are the probabilities of a random row of $k$ members of $Y$. If we leave out the first or the last member, we get a random row again. With $a$ also $a^*$ is in $Y$, with the same height, so the row read backwards, $a_k^*,\dots,a_1^*$, is as likely as the row.
 
 \emph{Rows of two and four.} In a row of two, $h(a_1)\ge h(a_2)$ has probability at least $\frac12$, by reading backwards. So $R=\sum abb^*a^*$ over all $a,b\in Y$ with $h(a)\ge h(b)$ satisfies $\ip{1,R}\ge\frac12$. In a row of four, $h(a_2)\ge h(a_1)$ and $h(a_3)\ge h(a_4)$ has the probability
 \[ \sum\tfrac1d\tr\big(a_2^*a_1^*a_1a_2\cdot a_3a_4a_4^*a_3^*\big)=\tfrac1d\tr(R\cdot R)=\abs R^2\ge\ip{1,R}^2\ge\tfrac14 . \]
