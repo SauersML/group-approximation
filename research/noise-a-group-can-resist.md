@@ -30,7 +30,7 @@ In the last row it is the same to ask for all noise driven by weakly mixing acti
 So nothing depends on how exactly "remembers" is defined, and a group that resists one of these kinds of noise at all resists it at density `1/128`. In the last row density has to be measured on each ergodic part: with average density, noise can reset one invariant part after the other, over every group.
 
 **Independent noise is a different question.** Some automaton with positive rates has two invariant measures exactly if `G` is not locally finite, see `some-automaton-remembers-iff-not-locally-finite`. That concerns one suitable noise for each group. For one rule against *all* small noise that is independent in space and time we know: no rule if `G` is locally finite; some rule if `G` is not amenable (first
-row) or has an element of infinite order (Gács). For amenable torsion groups that are not locally finite, such as Grigorchuk's, this is open.
+row), has an element of infinite order (Gács), or has a subgroup that maps onto a product of two infinite finitely generated groups, as Grigorchuk's group does (`two-infinite-directions-protect-any-automaton`, `product-quotients-are-enough-for-reliable-computation`). For the other amenable torsion groups that are not locally finite this is open.
 
 **Finite quotients.** For finite connected Cayley graphs of bounded degree and size tending to infinity, with the adversary of `networks-hold-bits-for-ever-or-lose-one-at-once`: for some `ε, r` all graphs of the sequence hold a bit for more than `5/ε` steps exactly if they form an expander family, and then they hold it for ever.
 
