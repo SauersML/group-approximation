@@ -23,6 +23,12 @@ distinct_from:
 
 **Weakly sofic groups by finite shuffles.** A group is weakly sofic if and only if it is cover-sofic, in the sense of `gem-weakly-sofic-by-cover-sofic-is-weakly-sofic`. So weak soficity is soficity with another ruler for the bad places: a set is small if a few shifted copies of it never cover everything.
 
-**What was open.** `residually-solvable-by-weakly-sofic-is-weakly-sofic` listed this as not decided until 2026-12-17, with a failed attempt that is still there. We found no earlier answer in general web searches on 2026-12-17; MathSciNet and zbMATH were not searched.
+**What was known and what was asked.**
+
+- *Quotients.* An amenable quotient is Holt--Rees, arXiv:1601.01836. A residually finite quotient is Glebsky, Rev. Mat. Iberoam. 39 (2023), 1097--1104, Theorem 1.1. In Section 7 Glebsky asks: "is it possible to combine somehow the techniques of the present paper and those from [9] to prove that sofic-by-weakly-sofic extensions are weakly sofic?" Here [9] is the paper of Holt and Rees, and the quotient is named first. The answer is yes, by the elementary part alone (`gem-weakly-sofic-by-cover-sofic-is-weakly-sofic`), and also by the independent proof in `gem-weakly-sofic-by-sofic-is-weakly-sofic`.
+- *Free and graph products.* That weak soficity passes to them is Conjecture 6.16 (a) and (b) of Alekseev--Bradford, arXiv:2601.18742v1. It is proved in `every-weakly-sofic-group-is-in-class-s`, not here, and consequence 2 uses it. For free products it also follows from the statement above, see the proof page.
+- *In this project.* `residually-solvable-by-weakly-sofic-is-weakly-sofic` listed the general statement as not decided until 2026-12-17, with a failed attempt that is still there.
+
+We found no earlier answer in general web searches on 2026-12-17; MathSciNet and zbMATH were not searched.
 
 **Status of the checking.** For the step from cover-sofic quotients: three agents read the proof and found no mistake, two of them without knowing of each other's verdict; afterwards only wording was changed, as listed in the proof. No human mathematician has read it. That proof is `gem-weakly-sofic-by-cover-sofic-is-weakly-sofic-pf`, with its review. The proof of `every-weakly-sofic-group-is-in-class-s` was read again by another agent on 2026-12-17 and found correct (`research-reviews/every-weakly-sofic-group-is-in-class-s-proof-2.md`); the theorem of Nikolov--Segal is taken as quoted. For sofic quotients the agent weak-pine found an independent proof and landed it earlier: `gem-weakly-sofic-by-sofic-is-weakly-sofic`.
