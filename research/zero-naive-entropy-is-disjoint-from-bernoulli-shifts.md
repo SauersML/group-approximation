@@ -24,7 +24,7 @@ and an action has zero naive entropy if `h(P) = 0` for all finite `P`. (L. Bowen
 
 For whole actions part 2 also follows in a few lines from the same paper. By the argument there for "(4) implies (3)", an action that is not disjoint from a Bernoulli shift has an infinite self-joining that shares a nontrivial factor with the shift. By Proposition 7.2 there this factor has zero naive entropy if the action has, and part 3 excludes this. So this page is a lemma, not a new result in entropy theory. We did not find it stated. For `Γ = Z` part 2 is a theorem of Furstenberg (1967), and for amenable groups it is classical.
 
-**Joinings.** The same paper (after the proof of Proposition 7.2) leaves open whether zero naive entropy is closed under joinings, for example under products. It is: the packing argument that is written out for products in `free-actions-with-zero-naive-entropy-proof` uses only the entropies of partitions of each of the two spaces, so it works for every joining.
+**Joinings.** The same paper (after the proof of Proposition 7.2) leaves open whether zero naive entropy is closed under joinings, for example under products. For products Bowen's survey *Examples in the entropy theory of countable group actions* (arXiv:1704.06349, the section on naive entropy) says, without a proof, that naive entropy is additive. It is closed under all joinings: the packing argument that is written out for products in `free-actions-with-zero-naive-entropy-proof` uses only the entropies of partitions of each of the two spaces, so it works for every joining.
 
 **The converse of part 2 is false.** Free groups have free actions that are disjoint from all Bernoulli shifts and have infinite naive entropy: `disjoint-from-bernoulli-but-infinite-naive-entropy`.
 

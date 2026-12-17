@@ -8,7 +8,7 @@ requires:
   - multiple-averages-converge-for-every-countable-group
 ---
 
-Sections 1 to 6 follow Q. Chu and P. Zorin-Kranich (arXiv:1309.6095). Amenability is replaced by the mean of Theorem C of `multiple-averages-converge-for-every-countable-group`. Section 7 makes the result uniform.
+Sections 1 to 6 follow Q. Chu and P. Zorin-Kranich (arXiv:1309.6095). Amenability is replaced by the mean of Theorem C of `multiple-averages-converge-for-every-countable-group`. Section 7 makes the result uniform. Section 8 shows that the exponent 4 cannot be improved.
 
 ## 0. Conventions
 
@@ -20,9 +20,15 @@ In Sections 1 to 6 `Γ` is countable and `X` is a standard probability space.
 
 `I_1`, `I_2`, `I_12` are the σ-algebras of invariant sets of `T_1`, `T_2`, `T_12`. Each of the actions maps each of `I_1` and `I_2` to itself, because `T_1` and `T_2` commute. Let `K_12` be the closed span in `L²(X)` of all finite-dimensional `T_12`-invariant subspaces. If `E` is one of them, with orthonormal basis `b_1, ..., b_d`, then `q = Σ|b_j|²` is `T_12`-invariant, so the functions `1_{q <= C} b`, `b ∈ E`, form again such a subspace, now of bounded functions. Products of bounded functions of this kind are of this kind. So `K_12 = L²` of a σ-algebra, which we also call `K_12`, and the bounded functions in finite-dimensional invariant subspaces are dense in it.
 
-**The mean.** Let `C(Γ)` be the uniform closure of the algebra of all correlations, as in Theorem C. It contains the coefficients `<π(g)v, w>` of all unitary representations of `Γ`, and it is closed under products, translations and inversion. Let `m` be its invariant mean. We use:
+**The mean.** Let `C(Γ)` be the uniform closure of the algebra of all correlations, as in Theorem C. It is closed under products, translations and inversion. It contains the coefficients `<π(g)v, w>` of the following unitary representations `π`:
 
-- (M1) `m` is linear, positive and invariant under translations from both sides; the mean of `<π(g)v, w>` is `<Pv, w>`, where `P` is the projection onto the invariant vectors.
+- the representations `T_1`, `T_2`, `T_12` on `L²(X)`: for bounded `v`, `w` these are correlations, and the others are uniform limits of these;
+- all representations `ρ` of finite dimension. We may take `ρ` irreducible, of dimension `d`. Let `K` be the closure of `ρ(Γ)`, a compact group on which `Γ` acts by left multiplication and preserves the Haar measure, and let `e` be a unit vector. By Schur's orthogonality relations `<ρ(g)v, w> = d ∫_K <ke, w> <v, ρ(g)^{-1}ke> dk`, and this is a correlation;
+- the tensor products of these, whose coefficients are uniform limits of sums of products.
+
+Let `m` be the invariant mean on `C(Γ)`. We use:
+
+- (M1) `m` is linear, positive and invariant under translations from both sides; for the representations `π` just named the mean of `<π(g)v, w>` is `<Pv, w>`, where `P` is the projection onto the invariant vectors.
 - (M2) If `φ ∈ C(Γ)` is real and `m(φ) > 0`, there is a finitely supported probability measure `ν` on `Γ` with `Σ_g ν(g)φ(hg) > 0` for **all** `h ∈ Γ`. This holds because the averages along a random walk tend to `m(φ)` uniformly in `h`; since `φ` is bounded, one can cut the measure off to a finite set.
 
 Let `AP ⊂ C(Γ)` be the uniform closure of the set of coefficients of finite-dimensional unitary representations. It is an algebra, closed under `φ -> max(φ, 0)` for real `φ`. If `φ ∈ AP`, `φ >= 0` and `φ(1) > 0`, then `m(φ) > 0`: `φ` comes from a continuous function on a compact group in which the image of `Γ` is dense, so finitely many translates of `φ` have a sum that is at least `φ(1)/2` everywhere.
@@ -142,3 +148,31 @@ Suppose that for some `ε > 0` there is no constant. Then for each `n` there are
 *(d) The end.* `N` is `L^∞(Y)` for a standard probability space `Y`, and the two commuting actions of the countable group `Δ` on `N` come from measure-preserving actions on `Y`. By (c) this is an ergodic pair. By the Proposition there is a finite `F ⊂ Δ` such that for every `h ∈ Δ` some `g ∈ F` has `c(hg) > α^4 - ε`. This contradicts (c). So there is a constant `K(ε)`. ∎
 
 The theorem is the case `f = 1_A`.
+
+## 8. The exponent 4 is best possible
+
+For a set `W ⊂ [n]³`, `[n] = {1, ..., n}`, of density `δ = |W|/n³` let
+
+    t(W) = E[ 1_W(y, z, w) · 1_W(y', z, w') · 1_W(y, z', w') ],
+
+where `y, y', z, z', w, w'` are independent and uniform in `[n]`. This is the *triforce density*. J. Fox, A. Sah, M. Sawhney, D. Stoner and Y. Zhao (arXiv:1903.04863) prove that its minimum for given `δ` is `δ^{4-o(1)}` for `δ -> 0`. So for each `ℓ < 4` there are an `n` and a nonempty set `W ⊂ [n]³` with `t(W) < δ^ℓ`. Fix `ℓ`, `W` and an `ε > 0` with `t(W) < δ^ℓ - ε`.
+
+**Infinite groups.** *For every infinite group `Γ` there are commuting, jointly ergodic actions and a set `A` with `μ(A) = δ` such that `μ(A ∩ T_1^gA ∩ T_1^gT_2^gA) = t(W)` for all `g ≠ 1`.* So `μ(A)^ℓ - ε` is exceeded at most for `g = 1`, and no finite number of translates of `{1}` covers `Γ`.
+
+Take the example of Theorem B.1 of Chu and Zorin-Kranich. Let `Y = [n]^Γ` with the uniform product measure, `(L^gy)(h) = y(g^{-1}h)`, `(R^gy)(h) = y(hg)`, and `X = Y³` with
+
+    T_1 = R × 1 × R,        T_2 = L × R × 1,        A = {(y, z, w) : (y(1), z(1), w(1)) ∈ W}.
+
+The two actions commute, because `L` and `R` do. An infinite group moves each finite set of coordinates away from itself, so a function in `L²(X)` fixed by `T_1` depends only on `z`, and if it is fixed by `T_2` as well, it is constant. Finally `T_12 = LR × R × R`, and `L^{g^{-1}}R^{g^{-1}}` does not change `y(1)`. So a point `(y, z, w)` is in `A ∩ T_1^gA ∩ T_12^gA` if the three triples
+
+    (y(1), z(1), w(1)),    (y(g^{-1}), z(1), w(g^{-1})),    (y(1), z(g^{-1}), w(g^{-1}))
+
+are in `W`. For `g ≠ 1` this has the probability `t(W)`.
+
+**Finite groups.** *For every `η > 0` and every finite group `G` with sufficiently many elements there is a set `B ⊂ G × G` whose density differs from `δ` by at most `η`, such that for each `g ≠ 1` there are at most `(t(W) + η)|G|²` pairs `(x, y)` with `(x, y), (gx, y), (gx, gy) ∈ B`.* For small `η` this is less than `(β^ℓ - ε/2)|G|²`, where `β` is the density of `B`. So here, too, only `g = 1` can be good.
+
+This is the random set of M. Mandache (arXiv:1804.03972), with `a^{-1}b` as third coordinate. Choose `X_a, Y_b, Z_c`, for `a, b, c ∈ G`, independent and uniform in `[n]`, and let `(a, b) ∈ B` if `(X_a, Y_b, Z_{a^{-1}b}) ∈ W`. Then `|B|` has the expectation `δ|G|²`. The three pairs belong to the triples
+
+    (X_x, Y_y, Z_{x^{-1}y}),    (X_{gx}, Y_y, Z_{x^{-1}g^{-1}y}),    (X_{gx}, Y_{gy}, Z_{x^{-1}y}).
+
+The first two share `Y_y`, the last two share `X_{gx}`, the first and the third share `Z_{x^{-1}y}`, and for `g ≠ 1` the other three variables are different from these and from each other. So all three triples are in `W` with probability `t(W)`, and the expected number of pairs `(x, y)` is `t(W)|G|²`. Each of the `3|G|` variables changes this number by at most `2|G|`, and `|B|` by at most `|G|`. By McDiarmid's inequality the probability that the number for a given `g` exceeds its expectation by more than `η|G|²` is at most `exp(-η²|G|/6)`. The sum of these bounds over all `g` tends to 0 for `|G| -> ∞`, and the same inequality controls `|B|`. ∎
