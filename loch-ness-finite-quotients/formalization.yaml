@@ -272,12 +272,14 @@ sources:
     year: 2023
     type: paper
     id: https://arxiv.org/abs/2306.02599
-    location: "Theorem A and its proof; New York J. Math. 30 (2024), 979-997"
+    location: "Theorem A and its proof; Corollary 1.1; New York J. Math. 30 (2024), 979-997"
     relationship: background
     note: >-
       Decides for which surfaces every homomorphism of the pure mapping class group to a separable group is
       continuous. For surfaces with infinitely many ends of infinite genus this group has a homomorphism to a
-      group with two elements that is not continuous, from Rosendal's example. Not used in the proof.
+      group with two elements that is not continuous, from Rosendal's example. Corollary 1.1: for disks with
+      handles, among them the Loch Ness monsters with a boundary of lines, the closure of the classes with
+      compact support has no proper subgroup of finite index. Not used in the proof.
 
   - title: Three perfect mapping class groups
     authors: [Nicholas G. Vlamis]
@@ -325,7 +327,14 @@ sources:
       For closed surfaces: every finite group is a quotient of a subgroup of finite index. Not used in the
       proof.
 
-related_formalizations: []
+related_formalizations:
+  - id: https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/ProjectionComplex/Reconstruction.lean
+    relationship: independent
+    note: >-
+      Theorem 4.1 of Bestvina, Bromberg, Fujiwara and Sisto, that the projection axioms imply the strong
+      ones, with consequences for the projection graph; in that repository since 4 December 2026, so before
+      Twist.WeakSystem.toStrong of this package. The package has another proof, and no code from there is
+      used.
 
 status:
   scope: >-
