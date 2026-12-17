@@ -72,11 +72,11 @@ lemma single_mem_cube (d n : ℕ) : (Pi.single 0 1 : Fin (d+1) → ℤ) ∈ cube
 def originSlot (d n : ℕ) : Slot d n := (⟨0, zero_mem_cube d n⟩, ())
 
 instance edgeCount_neZero (d n : ℕ) : NeZero (edgeCount d n) := by
-  refine ⟨Fintype.card_ne_zero (h := ⟨⟨(originSlot d n,
-    (⟨Pi.single 0 1, single_mem_cube d n⟩, ())), ?_⟩⟩)⟩
-  refine ⟨0, Or.inl ?_, fun k hk => ?_⟩
-  · simp [originSlot]
-  · simp [originSlot, Pi.single_eq_of_ne hk]
+  have hstep : Geometry.Step (0 : Fin (d+1) → ℤ) (Pi.single 0 1) :=
+    ⟨0, Or.inl (by simp), fun k hk => by simp [Pi.single_eq_of_ne hk]⟩
+  haveI : Nonempty (DirEdge d n) :=
+    ⟨⟨(originSlot d n, (⟨Pi.single 0 1, single_mem_cube d n⟩, ())), hstep⟩⟩
+  exact ⟨Fintype.card_ne_zero⟩
 
 /-- A numbering of the directed edges. -/
 def edgeAt (d n : ℕ) : Fin (edgeCount d n) ≃ DirEdge d n := (Fintype.equivFin (DirEdge d n)).symm

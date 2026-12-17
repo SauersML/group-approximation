@@ -68,7 +68,7 @@ theorem walk_snd (N : ℕ) (σ : Fin (N+1) → Equiv.Perm V) (u : Fin (N+1)) (E 
   induction i with
   | zero =>
     intro _
-    rw [if_pos (Nat.zero_le i₀), pow_zero, Equiv.Perm.one_apply]
+    rw [ite_eq_left (Nat.zero_le i₀), pow_zero, Equiv.Perm.one_apply]
   | succ i ih =>
     intro hi
     have hw : ((finRotate (N+1) ^ i) u).val = u.val + i := by
@@ -80,11 +80,11 @@ theorem walk_snd (N : ℕ) (σ : Fin (N+1) → Equiv.Perm V) (u : Fin (N+1)) (E 
       rw [pow_succ', Equiv.Perm.mul_apply, wiring_eq, walk_fst]
     rw [hs, ih (by omega)]
     rcases lt_trichotomy i i₀ with hlt | heq | hgt
-    · rw [if_pos (show i ≤ i₀ by omega), if_pos (show i + 1 ≤ i₀ by omega)]
+    · rw [ite_eq_left (show i ≤ i₀ by omega), ite_eq_left (show i + 1 ≤ i₀ by omega)]
       exact h0 i (by omega) (by omega) _ hw x
-    · rw [if_pos (show i ≤ i₀ by omega), if_neg (show ¬ i + 1 ≤ i₀ by omega)]
+    · rw [ite_eq_left (show i ≤ i₀ by omega), ite_eq_right (show ¬ i + 1 ≤ i₀ by omega)]
       exact h1 (by omega) _ (by rw [hw, heq])
-    · rw [if_neg (show ¬ i ≤ i₀ by omega), if_neg (show ¬ i + 1 ≤ i₀ by omega)]
+    · rw [ite_eq_right (show ¬ i ≤ i₀ by omega), ite_eq_right (show ¬ i + 1 ≤ i₀ by omega)]
       exact h0 i (by omega) (by omega) _ hw y
 
 end Walk
@@ -109,14 +109,14 @@ theorem exists_meshStep (d n k : ℕ) (c : Tick d n k → Bool) :
     have key : ∀ π : Equiv.Perm (Slot d n),
         (if c t = true then π else (1 : Equiv.Perm (Slot d n))) x = x := by
       intro π
-      rw [if_neg (by simp [ht]), Equiv.Perm.one_apply]
+      rw [ite_eq_right (by simp [ht]), Equiv.Perm.one_apply]
     exact key _
   · intro inst t ht x
     have key : ∀ (i : DecidableEq (Slot d n)) (π : Equiv.Perm (Slot d n)),
         (if c t = true then @Equiv.swap _ i (startAt d n t.val) (endAt d n t.val) else π) x =
           @Equiv.swap _ inst (startAt d n t.val) (endAt d n t.val) x := by
       intro i π
-      rewrite [if_pos ht]
+      rewrite [ite_eq_left ht]
       exact swap_apply_congr_inst _ _ _ _ _
     exact key _ _
 
@@ -189,9 +189,9 @@ theorem roundOnTheMesh (d : ℕ) : RoundOnTheMesh d := by
           exact hy)
       refine ⟨fun i hi => ?_, Prod.ext hfst ?_⟩
       · by_cases h : i ≤ t₀.val % edgeCount d n
-        · exact Or.inl ((hs i hi).trans (if_pos h))
-        · exact Or.inr ((hs i hi).trans (if_neg h))
-      · exact (hs _ le_rfl).trans (if_neg (Nat.not_le.mpr hi₀))
+        · exact Or.inl ((hs i hi).trans (ite_eq_left h))
+        · exact Or.inr ((hs i hi).trans (ite_eq_right h))
+      · exact (hs _ le_rfl).trans (ite_eq_right (Nat.not_le.mpr hi₀))
     exact key _ (h1 _ t₀ hct₀ x)
 
 end EndlessLoops

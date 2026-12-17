@@ -9,8 +9,8 @@ follows the swap rule: when an edge at its site rings, it goes to the other end 
 point (`IsPathOn.eq_of_left` there). So it suffices to write down a line with the right start:
 
 * if no edge at the starting point rings, the constant line (`isPathOn_const`);
-* if one edge at the starting point rings once, and nothing else rings at its two ends, the line that
-  changes its end at this time (`isPathOn_step`).
+* if one edge at the starting point rings once, and nothing else rings at its two ends, the line
+  that changes its end at this time (`isPathOn_step`).
 
 A line without jumps is constant (`path_eq_of_no_jump`): it is a line for the configuration without
 any ring. Hence a line meets only finitely many sites in a finite time (`path_finite_image`): its
@@ -33,7 +33,7 @@ theorem isPathOn_const {a b : ℝ} {x : Fin d → ℤ} (h : ∀ t ∈ Set.Ioc a 
     fun t ht z hz => ?_⟩
   · refine Set.finite_empty.subset ?_
     rintro t ⟨ht, z, hz, hne⟩
-    exact hne (hz.unique ht.1 (hx t))
+    exact absurd (hz.unique ht.1 (hx t)) hne
   · rw [hz.unique ht.1 (hx t)]
     exact swapRule_self (h t ht)
 
@@ -118,15 +118,15 @@ theorem path_finite_image {a b : ℝ} {f : ℝ → Fin d → ℤ} (hf : IsPathOn
   refine (hfin.image f).subset ?_
   rintro _ ⟨t, ht, rfl⟩
   -- the last jump up to the time `t`, or the start
-  obtain ⟨c, hc, hmax⟩ := Set.exists_max_image (insert a J ∩ Set.Iic t) id
-    (hfin.subset Set.inter_subset_left) ⟨a, Set.mem_insert _ _, ht.1⟩
-  have hac : a ≤ c := hmax a ⟨Set.mem_insert _ _, ht.1⟩
+  have hfin' : (insert a J ∩ Set.Iic t).Finite := hfin.subset Set.inter_subset_left
+  obtain ⟨c, hc, hmax⟩ := hfin'.isCompact.exists_isGreatest ⟨a, Set.mem_insert _ _, ht.1⟩
+  have hac : a ≤ c := hmax ⟨Set.mem_insert _ _, ht.1⟩
   refine ⟨c, hc.1, (path_eq_of_no_jump hf hac hc.2 ht.2 fun u hu z hz => ?_).symm⟩
   by_contra hne
   have huJ : u ∈ J := by
     rw [hJ]
     exact ⟨⟨hac.trans_lt hu.1, hu.2.trans ht.2⟩, z, hz, hne⟩
-  have huc : u ≤ c := hmax u ⟨Set.mem_insert_of_mem _ huJ, hu.2⟩
+  have huc : u ≤ c := hmax ⟨Set.mem_insert_of_mem _ huJ, hu.2⟩
   exact absurd huc (not_le.mpr hu.1)
 
 /-- **One line during a round.** Without a ring at its site it stays. With exactly one ring near it,
