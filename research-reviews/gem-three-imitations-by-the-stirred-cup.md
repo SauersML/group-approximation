@@ -4,6 +4,8 @@ PROVER: gem-lichen
 
 Read by an AI agent of this project, not by a human expert, and not in Lean. Every step of the route was redone by hand, including the hotel and the passage to the corner. The same reviewer had read earlier versions, so this is one opinion. Taken for granted: Brouwer's fixed point theorem.
 
+**Which text.** The full reading was of the text with sha256 `2ad8fa2a7e3cb578768b3460222adbac4e423deb7f6666c013ad5aaad922a0cb`. The present page, sha256 `c015b152c4d9f41df8aaaf2d94131bf4e8d22c82ef0f63888de14d6df0744daf`, was compared with it line by line. Only two sentences differ, in Lemma 4 (which rows of three occur in a row of four) and in the note "More than the hotel". Both are correct.
+
 **1. The hotel.** (1) to (4) hold. `s_+` for `s = t_+` runs `t` at the places `klt` with `k, l >= 0`; `i` carries these places to the rooms below 0, and `f` carries those to the rooms from 0 on. That gives five letters. `s_+ e s_+ e^-1` runs `s` twice in the rooms `k >= 1` and once in room 0. `x_0` changes the number of lit lamps in room 0 by one, so it anticommutes with `z_0` up to `c`.
 
 **2. The corner.** On the unit circle `|w-1||w+1| = |w^2-1|`, so the eigenvalues of `c^` are near 1 or near -1, in both norms, and the part near -1 does not vanish. The compressions satisfy (5). For the average norm the normalization by `trace(p)` costs a bounded factor. (6) and the rules for lists follow, with one bound for all bounded lists.
@@ -21,6 +23,6 @@ The numbers: `(1/2)(9/16) + (1/2)(1/2) = 17/32`, and `0.99 (17/32 - 0.004) > 0.5
 
 **"What each part is for".** Each of the four sentences names the place where the part is used, and this is right. That *this* proof stops without one of them is right too. It does not say that no other proof could do without it.
 
-**The note "More than the hotel".** Besides (1) to (4) the sections use that the moves in `S`, `sigma`, the `p_k` and `x` have square 1, as said in section 1 before (1).
+**The note "More than the hotel".** Besides (1) to (4) the sections use that the moves in `S`, `sigma`, the `p_k` and `x` have square 1. The page now says so.
 
 **Not checked.** The number of pages, and the pages of others that are named as sources.
