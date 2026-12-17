@@ -254,6 +254,8 @@ jobs:
           python3 scripts/check_manuscript_claims.py \
             --tex "$TEX_FILE" \
             --companion-tex non_mf_group_notes.tex \
+            --companion-tex simple_kazhdan_sofic_group.tex \
+            --companion-tex mf_recognition_complexity.tex \
             --strict
 
       # The manifest reads numbered environments, so a claim asserted in a

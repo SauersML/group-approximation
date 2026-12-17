@@ -97,6 +97,8 @@ jobs:
           python3 scripts/check_manuscript_claims.py \
             --tex "$TEX_FILE" \
             --companion-tex non_mf_groups_exist.tex \
+            --companion-tex simple_kazhdan_sofic_group.tex \
+            --companion-tex mf_recognition_complexity.tex \
             --strict
           python3 scripts/check_non_mf_proof_ledger.py \
             --tex "$TEX_FILE" \
