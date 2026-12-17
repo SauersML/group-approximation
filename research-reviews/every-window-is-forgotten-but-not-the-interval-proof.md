@@ -16,6 +16,4 @@ One AI agent has read the claim and the proof by hand, line by line (sha256 of t
 
 **Not checked.** The literature; the page says that no separate search for the example has been made. The statements about other papers are the author's.
 
-**A wish, not an error.** In point 2 of Theorem 2 the claim could say that the information is meant for a start with independent uniform letters; the proof says it.
-
 **Weakest point.** The page says so itself: both rules have transitions of probability 0, and the second one changes with time. So the case that matters for noisy automata is not decided.
