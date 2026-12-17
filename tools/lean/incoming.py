@@ -12,6 +12,7 @@ from pathlib import Path
 from work import CHECKS as D, G, HERE, JOBS, LOCK, M, R, REPO, SET, TRAILER, git
 MOST = 8   # machines at once; all repositories of the account share twenty
 class No(Exception): """A lane that cannot go to main, with the reason."""
+class Same(No): """Nothing in the lane has changed: its log is there or will come."""
 
 def tree(lane): p = git("rev-parse", f"{M}:incoming/{lane}", ok=True); return p.stdout.decode().strip() if p.returncode == 0 else ""
 def log(lane): p = f"{D}/logs/{lane}.txt"; return open(p).read() if os.path.exists(p) else ""
@@ -94,7 +95,7 @@ class Main:
             return {}, gone + [own + "check.txt"] * (not rest and own + "check.txt" in self.have), msg, False, say
         put = {own + k: v for k, v in files.items()}
         if not again and not gone and own + "check.txt" in self.have and texts([own + "check.txt"])[0].decode().partition("\n")[2] == listing and all(self.have.get(k) == h for k, h in blobs(put, G).items()):
-            raise No("nothing has changed since the last push of this lane. If it has to be built again, because the library has changed under it: REPLACE=1.")
+            raise Same("nothing has changed since the last push of this lane. If it has to be built again, because the library has changed under it: REPLACE=1.")
         put[own + "check.txt"] = f"# {lane}, {time.strftime('%Y-%m-%dT%H:%MZ', time.gmtime())}: {msg}\n{listing}".encode()   # the machines read this time
         return put, gone, msg, True, say
 
@@ -135,6 +136,7 @@ def flush():
         if why: held(lambda h: h.update({lane: why}), "refused"); news(f"incoming/{lane} was not pushed: {why[:300]}")
     for l, e in noted.items():
         try: lanes[l] = main.ready(l, e.get("REPLACE"))
+        except Same: done(l); print(time.strftime("%T"), l, "has not changed", flush=True)
         except (No, OSError, UnicodeDecodeError) as x: done(l, str(x))
     parts = [lanes] if lanes else []
     while parts:
