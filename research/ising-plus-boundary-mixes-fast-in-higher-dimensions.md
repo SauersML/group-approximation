@@ -1,0 +1,40 @@
+---
+rg: 2
+id: ising-plus-boundary-mixes-fast-in-higher-dimensions
+kind: claim
+root: true
+title: "In dimension 3 and higher, with all-plus boundary, Glauber dynamics for the Ising model in a box of side L mixes in a time polynomial in L at every temperature (open; a question of Levin, Peres and Wilmer for the plane)"
+distinct_from:
+  ising-plus-boundary-mixes-in-polynomial-time: "That is dimension 2, a theorem of Ganguly and Gheissari with older results. This page is about dimension 3 and higher, which is open at low temperature."
+  sos-surfaces-without-a-floor-mix-in-polynomial-time: "That is a theorem about a model of the interface alone, without bubbles and overhangs, in the case of a surface over a square."
+---
+
+**OPEN.** This is the question of D. Levin, Y. Peres and E. Wilmer, *Markov Chains and Mixing Times* (second edition 2017, Chapter 26, Question 1), with "square grid" replaced by a box in dimension `d ≥ 3`. The book mentions these dimensions only for the known upper bounds.
+
+## Statement
+
+Let `d ≥ 3` and `β > 0`. Consider the Ising model in `{1..L}^d` at inverse temperature `β` with all spins outside equal to plus, and the dynamics in which each spin is drawn anew from its conditional law at rate one. Is there a constant `C = C(d,β)` such that the mixing time is at most `L^C` for all `L ≥ 2`?
+
+## Who asked
+
+- Lifshitz (1962) predicted that a droplet of minus shrinks like a surface moving by its mean curvature, in a time of order `L^2`. Huse and Fisher (Phys. Rev. B 35, 1987) are cited for the consequences for the dynamics.
+- That the mixing time is polynomial in `L` in every fixed dimension and at any temperature is stated as a belief by Lubetzky, Martinelli, Sly and Toninelli (https://arxiv.org/abs/1012.1271, section 1.3). Caputo and the same authors call it a long-standing conjecture (https://arxiv.org/abs/1205.6884, section 1.3). They name no person for this form. R. Gheissari and A. Sly (https://arxiv.org/abs/2605.08052, section 1.2, May 2026) call it a long-standing open problem in `Z^d`.
+
+## What is known
+
+- **High temperature:** below the critical `β` the mixing time is of order `log L`; the needed decay of correlations up to the critical point is due to J. Ding, J. Song and R. Sun (2022). We cite this from memory and have not checked it.
+- **Low temperature:** for large `β` the best bound that we found reported is `exp(L^(d-2+o(1)))` (in the introduction of https://arxiv.org/abs/1012.1271; the book refers to N. Sugimine, 2002).
+- **Zero temperature:** in dimension 3, `L^(2+o(1))` (reported in https://arxiv.org/abs/1205.6884).
+- **Dimension 2:** solved, see `ising-plus-boundary-mixes-in-polynomial-time`.
+
+## Attempts
+
+**1. Lower the interface by one level, one boundary site at a time (2026-12-17, dimension 3, large `β`; a draft that is not confirmed).** From the worst start, all minus, compare with a box that is a little higher and deeper and has plus above a level `h` on its sides and minus below. Lower `h` by one, one side column at a time. Each stage starts from an equilibrium with a bounded density with respect to the next, so only a weak Poincaré inequality is needed, for an interface with a single step, never a bound for bad starts. For the surface model without bubbles and overhangs (solid-on-solid, no floor) this is carried out in `sos-surfaces-without-a-floor-mix-in-polynomial-time`; a second AI agent has read that proof and found it correct. For the Ising model in dimension 3 we have a draft along the lines below. It is being checked and corrected and has not been confirmed, so this page counts the question as open in dimension 3 too.
+
+*What has to be added for the Ising model.*
+
+- The interface is a surface with walls, and walls shift what they enclose. The gas of contours has to be replaced by Dobrushin's groups of walls, with a gap that is uniform also near tall thin pillars.
+- Shifting a plate of the interface by one level meets bubbles along the whole plate, about `(log L)^2` of its sites. One cannot ask that there are none, since this costs more than any power of `L`. The draft shifts the plate site by site and compares conditional means after each site.
+- The floor must be kept away: near a wall the interface is pushed off, and then the time is exponential in `L`. A distance of order `log L` is enough. In the last stage the interface leaves the box downwards.
+
+*Where the method cannot reach.* It is a low-temperature method. Between the critical temperature and the range of the expansions, in particular where the interface in dimension 3 may be rough, it says nothing.
