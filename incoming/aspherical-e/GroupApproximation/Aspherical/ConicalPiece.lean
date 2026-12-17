@@ -913,11 +913,13 @@ theorem exchange_cover {E N Q X L A : Type} [TopologicalSpace E] [TopologicalSpa
       ext v
       constructor
       · intro hv
-        exact not_le.1 fun h0 ↦ hv ⟨v.1.2, h0, rfl⟩
+        have h0 : 1 < ρ v.1.2 := not_le.1 fun h3 ↦ hv ⟨v.1.2, h3, rfl⟩
+        exact h0
       · rintro hv ⟨x, hx, hxv⟩
         have hv' : 1 < ρ v.1.2 := hv
         have hx' : ρ x ≤ 1 := hx
-        rw [hi.injective hxv] at hx'
+        have hxv' : i x = i v.1.2 := hxv
+        rw [hi.injective hxv'] at hx'
         exact absurd hv' (not_lt.2 hx')
     have h2 := isPathConnected_range (h.continuous_far hi'.continuous)
     rw [← h1] at h2
@@ -948,12 +950,15 @@ theorem exchange_cover {E N Q X L A : Type} [TopologicalSpace E] [TopologicalSpa
           exact inv_lt_one_of_one_lt₀ h4)
       · rintro ⟨w, rfl⟩
         have h2 := h.one_lt_rho_flip (h.rim hi'.continuous w) (h.thin_spec hi'.continuous w).2.2
-        refine ⟨⟨i (h.flip (h.rim hi'.continuous w)).1, ?_⟩,
-          (h.newPoint_near hi.injective hi' hδ w).symm⟩
-        rintro ⟨x, hx, hxw⟩
-        have hx' : ρ x ≤ 1 := hx
-        rw [hi.injective hxw] at hx'
-        exact absurd h2 (not_lt.2 hx')
+        have h3 : i (h.flip (h.rim hi'.continuous w)).1 ∈ outside i ρ := by
+          rintro ⟨x, hx, hxw⟩
+          have hx' : ρ x ≤ 1 := hx
+          rw [hi.injective hxw] at hx'
+          exact absurd h2 (not_lt.2 hx')
+        have h4 : h.outsideMap hi.injective hi'.injective ⟨_, h3⟩ =
+            h.newPoint hi.injective hi'.injective (h.near hi' hδ w) :=
+          (h.newPoint_near hi.injective hi' hδ w).symm
+        exact ⟨_, h4⟩
     have h2 := isPathConnected_range (h.continuous_near hi' hδ)
     rw [← h1] at h2
     exact h2
