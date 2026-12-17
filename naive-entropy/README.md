@@ -19,10 +19,10 @@ objects. Naive entropy is defined by one formula for every countable group, and 
 The difficulty is that the stabilizer changes from point to point, while one finite set of group elements has to serve
 all points.
 
-The theorem also separates two entropies. For free actions Rokhlin entropy is at most the naive entropy of a generating
-partition (B. Seward, [arXiv:1602.06680](https://arxiv.org/abs/1602.06680), Theorem 1.5). With infinite stabilizers naive
-entropy is always 0, but Rokhlin entropy can be positive: Bowen's survey gives an action of ℤ² of this kind on page 59 and
-credits it to an anonymous reviewer.
+Rokhlin entropy behaves differently. For free actions of infinite groups Rokhlin entropy is at most the naive entropy of a
+generating partition (B. Seward, [arXiv:1602.06680](https://arxiv.org/abs/1602.06680), Theorem 1.5). The two entropies can
+differ here: Bowen's survey gives an action of ℤ² with infinite stabilizers and positive Rokhlin entropy on page 59, credited
+to an anonymous reviewer, while by the theorem naive entropy is always 0.
 
 ## The theorems
 
@@ -33,7 +33,7 @@ naive entropy of the action is the supremum over all countable measurable partit
 1. `naiveEntropy_eq_zero_of_infinite_stabilizers`. Let a countable group act on a standard probability space and preserve
    the measure. If the stabilizer of almost every point is infinite, the naive entropy of the action is 0.
 2. `finite_stabilizers_of_naiveEntropy_pos`. If an ergodic action of a countable group has positive naive entropy, the
-   stabilizer of almost every point is finite. This is Bowen's question.
+   stabilizer of almost every point is finite. This is Bowen's question for measure naive entropy.
 3. `not_topologicalVersion`. The same is false for topological naive entropy, by a shift with a fixed point; a stronger
    example follows from C. Liu, [arXiv:2607.20735v2](https://arxiv.org/abs/2607.20735v2), Theorem 1.4.
 
@@ -75,6 +75,9 @@ element would be below `h`. This is impossible. So `E` has little entropy wherev
 Added here: the theorem for naive entropy and all countable groups, and step 3, which has no counterpart in Meyerovitch's
 proof. We found no earlier answer for measure naive entropy.
 
+We did not open the papers of Weiss and Neumann or the journal version of Bowen's survey. We claim no approval by anybody
+cited here.
+
 ## What can be reused
 
 * `exists_almost_invariant`. Let `K` be a finite set of elements with finitely many conjugates, in a group with infinitely
@@ -89,7 +92,10 @@ proof. We found no earlier answer for measure naive entropy.
 
 ## Scope
 
-The theorem says nothing about actions with finite stabilizers, in particular about free actions.
+The theorem says nothing about actions with finite stabilizers, in particular about free actions. The example for
+topological naive entropy uses a measure on a single point; the case of a measure with full support is not treated.
 
-AI agents, directed by Sauers, found and formalized the proof and wrote this text. No human expert has checked it. Released
-under the [Apache License 2.0](LICENSE).
+The proof assumes nothing beyond the three standard axioms of Lean: `propext`, `Classical.choice` and `Quot.sound`.
+
+AI agents, directed by Sauers, found and formalized the proof and wrote this text. The AI systems used are not named here.
+No human expert has checked it. Released under the [Apache License 2.0](LICENSE).

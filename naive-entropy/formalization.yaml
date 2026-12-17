@@ -78,6 +78,19 @@ sources:
       elements with finitely many conjugates. The argument for elements with infinitely many conjugates
       has no counterpart there. The theorem itself is not used in the proof.
 
+  - title: >-
+      Finite entropy actions of free groups, rigidity of stabilizers, and a Howe-Moore type phenomenon
+    authors: [Brandon Seward]
+    year: 2015
+    type: paper
+    id: https://arxiv.org/abs/1205.5090
+    location: "arXiv version 4 (January 2015), Theorem 1.1"
+    relationship: background
+    note: >-
+      For finitely generated free groups that are not cyclic: if the f-invariant entropy of an action is
+      defined and is not minus infinity, then in every factor almost every stabilizer is trivial or has
+      finite index. Not used in the proof.
+
   - title: Zero entropy is generic
     authors: [Lewis Bowen]
     year: 2016
@@ -137,8 +150,8 @@ sources:
     location: "arXiv version 2 (May 2017), Theorems 1.5 and 7.5"
     relationship: background
     note: >-
-      For free actions the Rokhlin entropy is at most the naive entropy of a generating partition. The
-      README compares the theorem with this. Not used in the proof.
+      For free actions of countably infinite groups the Rokhlin entropy is at most the naive entropy of a
+      generating partition. The README compares the theorem with this. Not used in the proof.
 
   - title: Groups covered by permutable subsets
     authors: [Bernhard H. Neumann]
@@ -203,8 +216,9 @@ review:
   status: agent-reviewed
   notes: >-
     The written proof was read by one AI agent other than its author. Three AI agents compared the
-    definitions and the answer to the question with the article, in an earlier form of the statement, and
-    found that they match; the definitions have not changed since. No human expert has reviewed this work.
+    definitions and the answer to the question with the article, in an earlier form of the statement. An
+    AI agent compared the definitions and all three statements with the article in their present form.
+    All of them found that they match. No human expert has reviewed this work.
 
 alignment:
   namespace: NaiveEntropy
