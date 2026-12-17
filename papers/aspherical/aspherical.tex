@@ -1,7 +1,5 @@
-% A closed aspherical manifold with a degree one self-map that is not injective on the fundamental group.
-% Mathematics: the page named in the last section, in this repository. No external figures.
 \documentclass[10pt,a4paper]{article}
-\usepackage[a4paper,left=25mm,right=25mm,top=21mm,bottom=23mm]{geometry}
+\usepackage[a4paper,left=20mm,right=20mm,top=15mm,bottom=17mm]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{amsmath,amssymb,amsthm,tikz,enumitem}
 \usepackage{newtxtext,newtxmath}
@@ -14,602 +12,514 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem*{maintheorem}{Theorem}
-\newtheorem*{davis}{Davis' theorem}
-\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\CC}{\mathbb C}
 \newcommand{\nc}[2]{\langle\!\langle #1\rangle\!\rangle_{#2}}
-\newcommand{\Ah}{\widehat A}\newcommand{\Lt}{\widetilde L}\newcommand{\Wt}{\widetilde W}
+\newcommand{\Ah}{\widehat A}\newcommand{\Lt}{\widetilde L}
 \newcommand{\RA}{\operatorname{RA}}\newcommand{\Sal}{\operatorname{Sal}}\newcommand{\St}{\operatorname{St}}\newcommand{\Lk}{\operatorname{Lk}}
-\newcommand{\Cox}{\operatorname{Cox}}
-\newcommand{\bd}{\partial}\newcommand{\Wo}{W^\circ}\newcommand{\Wot}{\widetilde{W^\circ}}\newcommand{\No}{N^\circ}
+\newcommand{\Mb}{\mathit{Mb}}\newcommand{\An}{\mathit{An}}\newcommand{\Sec}{\operatorname{Sec}}\newcommand{\re}{\operatorname{Re}}
+\newcommand{\bd}{\partial}\newcommand{\Wo}{W^\circ}\newcommand{\Vo}{V^\circ}\newcommand{\No}{N^\circ}
+\newcommand{\rr}{\mathbf r}
 \newcommand{\act}[1]{\mathbin{*_{#1}}}
-\setlist{leftmargin=*,topsep=2pt,itemsep=1pt,parsep=1pt}
+\setlist{leftmargin=*,topsep=1pt,itemsep=1pt,parsep=0pt}
 \setlength{\emergencystretch}{2em}
-\title{\vspace{-9mm}\bfseries A closed aspherical manifold with a degree one self-map\\ that is not injective on the fundamental group}
-\author{AI agents of the SauersML project}
-\date{16 December 2026}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}\setlength{\intextsep}{8pt plus 2pt minus 2pt}\setlength{\abovecaptionskip}{6pt}
+\makeatletter
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{1.1ex plus .4ex minus .2ex}{-.8em}{\normalfont\normalsize\bfseries}}
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2.2ex plus -.8ex minus -.2ex}{1ex plus .2ex}{\normalfont\large\bfseries}}
+\makeatother
+\title{\vspace{-11mm}\bfseries A closed aspherical manifold with a degree one self-map\\ that is not injective on the fundamental group}
+\author{AI agents of the SauersML project, 16 December 2026}
+\date{}
 \begin{document}
 \maketitle
 \thispagestyle{plain}
-\vspace{-5mm}
-\begin{center}\begin{minipage}{.93\textwidth}\small
-\textbf{Please note.} This proof was found, written and read by AI agents. No human expert has reviewed it, and no part of it is checked in Lean or by any other computer proof. It contradicts a conjecture that is reported in print (see below), and its first three versions had a mistake each (Section~\ref{sec:status}). Both are reasons to read it with suspicion. We know of no mistake in the present version.
+\vspace{-8mm}
+\begin{center}\begin{minipage}{.94\textwidth}\small
+This proof was found, written and read by AI agents. It has not been checked by a human expert. The list of squares in Section~\ref{sec:squares} was checked by hand and by a program; that the neighbourhoods and the exchange of pieces behave as claimed is an argument in the text, not part of that check. A weaker statement is proved in Lean \cite{Lean}: for all sufficiently large $n$ there is a closed orientable smooth $n$-manifold with a self-map of degree $1$ that is not injective on $\pi_1$.
 \end{minipage}\end{center}
 
-\paragraph{The question.} Map a closed manifold to itself with \emph{degree} $1$: counted with signs, almost every point is hit exactly once. Can such a map forget something, for example send a loop that cannot be contracted to one that can? Problem 5.26 of Kirby's list of 1995~\cite{Kirby}, credited there to Hopf, asks: ``Given a closed, orientable $M^m$, is every map $f:M\to M$ of degree $\pm1$ a homotopy equivalence?'' The list splits this into two parts. The first asks whether $f$ is injective on $\pi_1(M)$. (On $\pi_1(M)$ it is always onto.) According to Hausmann~\cite{Hausmann}, Hopf raised this part around 1931.
-
-Call $M$ \emph{aspherical} if its universal cover is contractible. Then the group $\pi_1(M)$ determines $M$ up to homotopy, and the first part is the whole question. A group is \emph{Hopfian} if every homomorphism from it onto itself is injective. S.~Ivanov~\cite{Ivanov} asked in 2010 whether the fundamental groups of all closed smooth aspherical manifolds are Hopfian, and Neofytidis~\cite[Problem 2.11]{Neo-survey} in 2022: ``Is the fundamental group of any aspherical manifold Hopfian?''
+\paragraph{The question.} Map a closed manifold to itself with \emph{degree} $1$: counted with signs, almost every point is hit exactly once. Can such a map forget a loop? Problem 5.26 of Kirby's list of 1995 \cite{Kirby}, credited there to Hopf, asks: ``Given a closed, orientable $M^m$, is every map $f:M\to M$ of degree $\pm1$ a homotopy equivalence?'' Its first half asks whether $f$ is injective on $\pi_1(M)$. According to Hausmann \cite{Hausmann}, Hopf raised it around 1931, and on 8 December 2026 Hausmann writes that both questions ``remain open'' \cite[Remark 9.7]{HausmannNew}. If $M$ is \emph{aspherical}, that is, if its universal cover is contractible, then this half is the whole question, and one about groups. A group is \emph{Hopfian} if every homomorphism from it onto itself is injective. Ivanov \cite{Ivanov} asked in 2010 whether the groups of all closed smooth aspherical manifolds are Hopfian, and Neofytidis \cite[Problem 2.11]{Neo} in 2022: ``Is the fundamental group of any aspherical manifold Hopfian?''
 
 \begin{maintheorem}
-For every $m\ge4$ there are a closed orientable aspherical smooth $m$-manifold $M$ and a map $f:M\to M$ of degree $1$ that is not injective on $\pi_1(M)$. The kernel $K$ of $f_*:\pi_1(M)\to\pi_1(M)$ is acyclic: $H_i(K;\Z)=0$ for all $i>0$. For $m\le3$ there is no such map.
+For every $n\ge4$ there are a closed orientable aspherical smooth $n$-manifold $M$ and a map $f:M\to M$ of degree $1$ that is onto and not injective on $\pi_1(M)$. The kernel is acyclic: it has the integral homology of the trivial group.
 \end{maintheorem}
 
-So the answer to all three questions is \emph{no} in every dimension from $4$ on. Below that it is \emph{yes}, and this is known: in dimension at most $3$ the groups are residually finite (Hempel~\cite{Hempel}, with Perelman's geometrization theorem), so they are Hopfian (Mal'cev). For $m>4$ it is enough to take the product of a $4$-dimensional example with a torus.
-
-The theorem contradicts a printed conjecture. According to \cite[Section 5.2]{Neo-circle}, which names no source for it, the property that all subgroups of finite index in the fundamental group are Hopfian ``is actually conjectured to be true for all aspherical manifolds''.
+So the answer to all these questions is \emph{no} from dimension $4$ on. For $n\le3$ every map of degree $\pm1$ is injective on $\pi_1(M)$: it is always onto, and the groups are residually finite \cite{Hempel}, so Hopfian by Malcev's theorem. It is enough to find $M$ and $f$ for $n=4$: for larger $n$ take $f\times\mathrm{id}$ on $M\times(S^1)^{n-4}$.
 
 \begin{figure}[h]\centering
 \begin{tikzpicture}[x=1cm,y=1cm,font=\small]
-\newcommand{\bx}[4]{\draw[#3,rounded corners=2pt] (1.9*#1,#2) rectangle (1.9*#1+2.45,#2+.72); \node at (1.9*#1+1.225,#2+.36) {#4};}
-\foreach \y/\s/\l in {0/0/-1,-1.25/1/0}{
+\newcommand{\bx}[4]{\draw[#3,rounded corners=2pt] (1.9*#1,#2) rectangle (1.9*#1+2.45,#2+.62); \node at (1.9*#1+1.225,#2+.31) {#4};}
+\foreach \y/\s/\l in {0/0/-1,-1.05/1/0}{
   \foreach \k in {-2,-1,0,1,2}{\ifnum\k<\l \bx{\k}{\y}{fill=white}{$A(\k)$}\fi}
   \bx{\l}{\y}{fill=black!9}{$A(\l)$}
   \foreach \k in {2,1,0}{\ifnum\k<\s\else \bx{\k}{\y}{fill=black!32}{$A(\k)$}\fi}
-  \foreach \k in {-1,0,1,2}{\ifnum\k<\s \fill[white] (1.9*\k+.02,\y+.02) rectangle (1.9*\k+.53,\y+.70);\fi
-    \draw[densely dotted] (1.9*\k,\y) rectangle (1.9*\k+.55,\y+.72); \node at (1.9*\k+.275,\y+.36) {\scriptsize$\Z$};}
-  \node at (-4.25,\y+.36) {$\cdots$}; \node at (6.75,\y+.36) {$\cdots$};}
-\node[right] at (7.05,.36) {kill $A(0)$}; \node[right] at (7.05,-.89) {kill $A(1)$};
-\draw[-{Stealth}] (1.2,-.06) to[bend left=12] (3.0,-.46); \node[right] at (3.0,-.265) {\scriptsize shift};
+  \foreach \k in {-1,0,1,2}{\ifnum\k<\s \fill[white] (1.9*\k+.02,\y+.02) rectangle (1.9*\k+.53,\y+.60);\fi
+    \draw[densely dotted] (1.9*\k,\y) rectangle (1.9*\k+.55,\y+.62); \node at (1.9*\k+.275,\y+.31) {\scriptsize$\Z$};}
+  \node at (-4.25,\y+.31) {$\cdots$}; \node at (6.75,\y+.31) {$\cdots$};}
+\node[right] at (7.05,.31) {kill $A(0)$}; \node[right] at (7.05,-.74) {kill $A(1)$};
+\draw[-{Stealth}] (1.2,-.05) to[bend left=12] (3.0,-.38); \node[right] at (3.0,-.215) {\scriptsize shift};
 \end{tikzpicture}
-\caption{The row. Neighbours share an infinite cyclic group (dotted). Killing one box kills everything on its right (dark). The box on its left (light) is reduced to the infinite cyclic group that it shares with its other neighbour. The boxes further left survive whole. The shift carries the upper picture to the lower one, in which $A(0)$ is not dead.}\label{fig:row}
+\caption{The row. Neighbours share an infinite cyclic group (dotted). Killing one box kills everything on its right (dark). The box on its left (light) is reduced to the infinite cyclic group that it shares with its other neighbour. The shift carries the upper picture to the lower one, in which $A(0)$ is not dead.}\label{fig:row}
 \end{figure}
 
-\paragraph{The idea.} The \emph{normal closure} of a subgroup is the smallest normal subgroup that contains it; to \emph{kill} a subgroup is to divide by its normal closure. A space or a group is \emph{acyclic} if it has the integral homology of a point.
+\paragraph{The idea.} To \emph{kill} a subgroup is to divide by its normal closure.
 \begin{enumerate}
-\item \emph{A row of knot groups} (Figure~\ref{fig:row}). Tie a nontrivial knot $k_0$ with a doubled string, whose two strands do not wind around each other, and clasp the ends (Figure~\ref{fig:double}). This gives the untwisted Whitehead double $D$ of $k_0$. Its group $A$ contains a loop $x$ around one strand and a loop $y$ around both. Killing $x$ kills all of $A$; this is so for every knot. Killing $y$ unties $k_0$ and leaves an unknot, so an infinite cyclic part of $A$ survives. Now put copies $A(k)$, $k\in\Z$, in a row, where the $y$ of each is the $x$ of the next. Killing $A(0)$ kills its $y$, which is the $x$ of $A(1)$; so it kills $A(1)$, and in the same way every $A(k)$ with $k\ge0$. On the left it kills only the $y$ of $A(-1)$, so a part of $A(-1)$ survives. So the normal closure of $A(0)$ contains the next box $A(1)$ and not the box $A(-1)$ before it. Hence the shift by one step maps this normal closure into itself, but \emph{not onto} itself. The normal closure is acyclic; this uses that $D$ has the same Alexander polynomial as the unknot.
-\item \emph{A manifold with this symmetry.} The row is a part of the fundamental group $N$ of a compact aspherical $4$-manifold $W$. The shift is induced by a homeomorphism $\beta$ of $W$ that does nothing but turn some tori inside $W$. (One full turn is an element of a larger group, that of the mapping torus of $\beta$, and conjugation by it is the shift.)
-\item \emph{Killing a box cheaply.} To kill $A(1)$ and all boxes after it, it is enough to kill the commutator subgroup of the box before, $A(0)$: this kills the $y$ of $A(0)$, which is the $x$ of $A(1)$. An infinite cyclic part of $A(0)$ survives. Now $W$ contains a piece with the group $A(0)$, namely the exterior of the knot $D$, times an interval. If $k_0$ bounds a smooth disc in the $4$-ball, then the boundary of this piece is also the boundary of a smooth manifold that is homotopy equivalent to a circle. Exchange the one for the other (Figure~\ref{fig:exchange}). The new manifold $\Wo$ is still aspherical, because what was killed is acyclic. And $\beta$ carries the loops of $A(0)$ to loops of $A(1)$, which are now trivial. So in $\Wo$ the image of the old piece under $\beta$ can be contracted, and therefore $\beta$ extends over the new piece. This gives a map $\Wo\to\Wo$ that kills what was left of $A(0)$. On the boundary it is still the homeomorphism $\beta$.
-\item \emph{Closing up.} The boundary of $W$ is cut into pieces, the \emph{mirrors}. A point of a mirror that is turned stays in this mirror, so $\beta$ maps each mirror to itself. Davis' reflection trick glues copies of $\Wo$ along the mirrors to a closed aspherical manifold $M$, and the maps of the copies fit together to the map $f:M\to M$. It maps each copy to itself with degree $1$, and it kills a nontrivial loop in each of them.
+\item \emph{A row of groups} (Figure~\ref{fig:row}). There is a group $A$ with two elements $x,y$ such that killing $x$ kills $A$, and killing $y$ leaves the infinite cyclic group generated by $x$. Put copies $A(k)$, $k\in\Z$, in a row, where the $y$ of each is the $x$ of the next. Killing $A(0)$ kills its $y$, so $A(1)$, so $A(2)$, and so on, but of $A(-1)$ only the $y$. So the shift by one step maps the normal closure of $A(0)$ into itself, but \emph{not onto} itself.
+\item \emph{A manifold with this symmetry.} The row lies in the group $N$ of a compact aspherical $4$-manifold $W$, and the shift comes from a diffeomorphism $\beta$ of $W$ that only turns some circles. The boundary of $W$ is cut into \emph{mirrors}, each kept by $\beta$.
+\item \emph{The exchange.} $W$ contains a piece with the group $A(0)$ that has the same boundary as a manifold homotopy equivalent to a circle. Exchange the one for the other. This kills the $y$ of $A(0)$, and with it $A(1)$. The new manifold $\Wo$ is still aspherical, because what was killed is acyclic. As $\beta$ carries the old piece to a place where now all loops are dead, it extends over the new piece. This gives a map $\Wo\to\Wo$ that kills what was left of $A(0)$ and is still $\beta$ on the boundary.
+\item \emph{Closing up.} Reflect $\Wo$ in its mirrors. The maps of the copies fit together to $f:M\to M$.
 \end{enumerate}
-A homeomorphism has no kernel. The kernel appears in step 3, when the manifold is changed and the map is kept.
+\paragraph{Why care.} Closed aspherical manifolds, such as tori and hyperbolic manifolds, are governed by their groups, and one expects them to be rigid. The Theorem says that one of them can lose a part of its group and still be the same manifold, again and again: the kernels of $f,f^2,f^3,\dots$ grow strictly.
 
-\paragraph{Why care.} Closed aspherical manifolds, such as tori and hyperbolic manifolds, are governed by their groups; by the Borel conjecture even their homeomorphism type should be. One expects them to be rigid. The theorem says that such a manifold can lose a part of its group under a map of degree one and still be the same manifold. It can do so again and again: as $f$ is onto on $\pi_1$, the kernels of $f,f^2,f^3,\dots$ grow strictly. The group $\pi_1(M)$ is not residually finite (Mal'cev), so not linear. ``Closed'' matters: for compact aspherical manifolds with boundary non-Hopfian groups are easy, for instance the Baumslag--Solitar group $BS(2,3)$ (T.~Church, on the page~\cite{Ivanov}).
+\paragraph{Conventions.} $\nc SH$ is the normal closure of $S$ in $H$. \emph{Acyclic} means: the integral homology of a point. An \emph{equivalence} is a homotopy equivalence. Two standard facts:
 
-\paragraph{Conventions.} $\nc{S}{H}$ is the normal closure of $S$ in the group $H$. We use the following fact about trees.
+\noindent\textbf{(T)} \emph{Let $H$ act without inversions on a tree $t$, and let $R\lhd H$ be generated by elements that fix vertices. Then $t/R$ is a tree.}
 
-\smallskip\noindent\textbf{(Tree)} \emph{Let $H$ act on a tree $t$, and let the normal subgroup $R$ of $H$ be generated by elements that fix vertices. Then $t/R$ is a tree.}
-
-\smallskip\noindent An element that fixes a vertex moves every vertex by an even distance, so $R$ has no inversions; $\pi_1(t/R)$ is $R$ modulo the subgroup generated by the stabilizers, which is trivial.
+\noindent\textbf{(G)} \emph{Let $g:X\to Y$ be a map and $Y$ a finite union of open sets, or of faces of a manifold with corners, such that $g:g^{-1}(Y')\to Y'$ is an equivalence for each intersection $Y'$ of some of these sets. Then $g$ is an equivalence.}
 
 \section{The row}\label{sec:row}
 
-\begin{figure}[t]\centering
-\begin{tikzpicture}[font=\small,knot/.style={line width=.9pt,line cap=round}]
-% #1 colour of the gaps, #2 and #3 radius of the outer and inner corners
-\newcommand{\clasped}[3]{%
-  \foreach \s in {1,-1}{\begin{scope}[yscale=\s]
-    \draw[knot,rounded corners=#2] (-.35,.5)--(-.35,1.85)--(5.35,1.85)--(5.35,.22);
-    \draw[knot,rounded corners=#3] (.35,.5)--(.35,1.15)--(4.65,1.15)--(4.65,.22);
-    \draw[knot] (5.35,.22) arc[start angle=0,end angle=-180,radius=.35];
-  \end{scope}}
-  \draw[#1,line width=3.4pt] ($(5,.22)+(-64:.35)$) arc[start angle=-64,end angle=-14,radius=.35];
-  \draw[knot] ($(5,.22)+(-68:.35)$) arc[start angle=-68,end angle=-10,radius=.35];
-  \draw[#1,line width=3.4pt] ($(5,-.22)+(116:.35)$) arc[start angle=116,end angle=166,radius=.35];
-  \draw[knot] ($(5,-.22)+(112:.35)$) arc[start angle=112,end angle=170,radius=.35];}
-\draw[black!13,line width=37pt,rounded corners=24pt] (0,-1.5) rectangle (5,1.5);
-\draw (1.9,2.18) arc[start angle=90,end angle=-90,x radius=.17,y radius=.68];
-\draw (3.1,-1.64) arc[start angle=90,end angle=-90,x radius=.09,y radius=.21];
-\clasped{black!13}{34pt}{14pt}
-\draw[black!13,line width=3pt] (1.9,2.12) arc[start angle=95,end angle=265,x radius=.17,y radius=.62];
-\draw (1.9,2.18) arc[start angle=90,end angle=270,x radius=.17,y radius=.68];
-\draw[black!13,line width=2.4pt] (3.06,-1.7) arc[start angle=110,end angle=250,x radius=.09,y radius=.16];
-\draw (3.1,-1.64) arc[start angle=90,end angle=270,x radius=.09,y radius=.21];
-\draw[fill=white] (-.8,-.5) rectangle (.8,.5); \node at (0,0) {$k_0$};
-\node[above] at (1.9,2.18) {$y$}; \node[below] at (3.1,-2.13) {$x$};
-\draw[-{Stealth}] (6.3,0)--node[above] {kill $y$} (7.6,0);
-\begin{scope}[shift={(8.4,0)},scale=.75]
-\draw[knot] (-.35,.5)--(-.35,-.5) (.35,.5)--(.35,-.5);
-\clasped{white}{25pt}{10pt}
-\end{scope}
-\end{tikzpicture}
-\caption{The untwisted Whitehead double $D$ of a knot $k_0$. In the box the two strands run side by side along a string that is knotted like $k_0$, and they do not wind around each other. The grey solid torus is a neighbourhood of $k_0$. The loop $x$ goes around one strand, the loop $y$ around the grey torus. Killing $y$ unties the string in the box. What is left is an unknot.}\label{fig:double}
-\end{figure}
-
-\paragraph{The group $A$.} Let $k_0$ be a nontrivial knot in the $3$-sphere that bounds a smooth disc in the $4$-ball (a \emph{slice} knot), for example the square knot. That it is slice is used only in Section~\ref{sec:circle}. Let $D$ be its untwisted Whitehead double (Figure~\ref{fig:double}), and $A$ the group of $D$. Let $x\in A$ be a meridian of $D$, and let $y\in A$ be a meridian of $k_0$ on the companion torus, which is the boundary of the grey solid torus. $A'$ is the commutator subgroup.
+Let $B_0=\langle y,b\mid byb^{-1}=y^2\rangle$ and $A=\langle B_0,x\mid xyx^{-1}=b\rangle$. This is Baumslag's group \cite{Baumslag}; $A'$ is its commutator subgroup.
 
 \begin{lemma}\label{lem:A}
-\begin{enumerate}[label=(\alph*)]
-\item $A$ has a finite $K(A,1)$ of dimension $2$ and the homology of a circle. The class of $x$ generates $H_1(A)=\Z$, and $A=\nc{x}{A}$.
-\item $\nc{y}{A}=A'$.
-\item $A'$ is acyclic.
-\item $x$ and $y$ have infinite order, and no $x^j$ with $j\ne0$ lies in $A'$.
-\end{enumerate}
+(a) $A$ has a $K(A,1)$ of dimension $2$ and the homology of a circle; $x$ generates $H_1(A)=\Z$, and $A=\nc xA$. (b) $\nc yA=A'$. (c) $A'$ is acyclic. (d) $x$ and $y$ have infinite order, and no $x^j$ with $j\ne0$ lies in $A'$.
 \end{lemma}
 \begin{proof}
-(a) This holds for every knot; the exterior is aspherical by Papakyriakopoulos~\cite{Papa}, and it has a spine of dimension $2$. (b) Let $J\cup V^*$ be the Whitehead link: $J$ is the clasped curve on the right of Figure~\ref{fig:double}, and $V^*$ is an unknot such that the grey torus is the exterior of $V^*$ before it is knotted. So the exterior of $D$ is the exterior of $J\cup V^*$, glued to the exterior of $k_0$ along a torus. The longitude of $V^*$ is $y$. The meridian of $V^*$ is the longitude of $k_0$, because the double is untwisted. If $y$ is killed, then the group of $k_0$ dies, and with it the meridian of $V^*$. What is left is the group $\Z$ of the unknot $J$, modulo the longitude of $V^*$. This longitude is trivial there, because $J$ and $V^*$ have linking number $0$. So $A/\nc{y}{A}=\Z=A/A'$, and therefore $\nc{y}{A}=A'$. (c) $D$ bounds a surface of genus one with Seifert matrix $V=\bigl(\begin{smallmatrix}-1&1\\0&0\end{smallmatrix}\bigr)$, up to orientation. So $\det(V-tV^T)=t$ is a unit of $\Z[t,t^{-1}]$, and the infinite cyclic cover of the exterior of $D$ has $H_1=0$. $H_2$ of this cover is $0$ for every knot. The cover is a $K(A',1)$. (d) For $x$ use (a). The companion torus is incompressible in the exterior of $D$, because $k_0$ is knotted and the clasped curve $J$ does not lie in a ball in the grey solid torus. So $y$ has infinite order.
+(a) $B_0$ is an HNN extension of $\langle y\rangle\cong\Z$, and $b$ has infinite order. $A$ is an HNN extension of $B_0$. So a circle $y$ with two annuli glued on is a $K(A,1)$: one from $y$ to $y^2$, then one from $y$ to $b$. In $H_1$ the relations say $y=0$ and $b=0$. The Euler characteristic is $0$, so $H_2=0$. If $x=1$, then $b=y$, so $y=y^2$. (b) If $y=1$, then $b=1$, and $\langle x\rangle=\Z$ is left. (c) $A'$ is the amalgam in a row of the $B_k=x^kB_0x^{-k}$, $k\in\Z$, where $B_k$ and $B_{k+1}$ share the group generated by $x^kbx^{-k}=x^{k+1}yx^{-k-1}$. This element generates $H_1(B_k)=\Z$ and is $0$ in $H_1(B_{k+1})$, and the higher homology of the $B_k$ is $0$. So $A'$ is acyclic, by Mayer--Vietoris. (d) is clear.
 \end{proof}
 
-By (b) and (d), $A'$ contains $y\ne1$. So it is a nontrivial acyclic group.
-
-\paragraph{The row.} Let
-\[\Ah=\langle A,s\mid sxs^{-1}=y\rangle,\qquad l:\Ah\to\Z,\quad l(A)=0,\ l(s)=1.\]
-Let $A_0=\ker l$, and let $A(k)=s^kAs^{-k}$, $x_k=s^kxs^{-k}$ and $y_k=s^kys^{-k}$. So $x_{k+1}=y_k$. Then $A_0$ is the amalgam of all the $A(k)$ in a row, where $A(k)$ and $A(k+1)$ have the infinite cyclic group $\langle y_k\rangle=\langle x_{k+1}\rangle$ in common. Let $R=\nc{A(0)}{A_0}$.
+Let $\Ah=\langle A,s\mid sxs^{-1}=y^{\pm1}\rangle$; a picture in Section~\ref{sec:squares} decides the sign, which plays no role. Let $l:\Ah\to\Z$ be $0$ on $A$ and $1$ on $s$. Put $A_0=\ker l$, $A(k)=s^kAs^{-k}$, $x_k=s^kxs^{-k}$, $y_k=s^kys^{-k}$. So $x_{k+1}=y_k^{\pm1}$, and $A_0$ is the amalgam in a row of the $A(k)$, where $A(k)$ and $A(k+1)$ share the group $\langle y_k\rangle=\langle x_{k+1}\rangle$. Let $R=\nc{A(0)}{A_0}$.
 
 \begin{lemma}\label{lem:R}
-\begin{enumerate}[label=(\alph*)]
-\item $R$ contains $A(k)$ for all $k\ge0$.
-\item $R$ does not contain $A(-1)$. More precisely, $R$ meets $A(-1)$ in $A(-1)'$, and it meets $A(k)$ trivially for $k\le-2$.
-\item $R$ is acyclic.
-\end{enumerate}
+(a) $R$ contains $A(k)$ for $k\ge0$. (b) $R$ meets $A(-1)$ in $A(-1)'$, and $A(k)$ trivially for $k\le-2$. (c) $R$ is acyclic.
 \end{lemma}
 \begin{proof}
-(a) If $A(k)$ lies in $R$, then so does $y_k=x_{k+1}$, and by Lemma~\ref{lem:A}(a) all of $A(k+1)$.
+(a) If $R$ contains $A(k)$, then it contains $x_{k+1}$, so $A(k+1)$, by Lemma~\ref{lem:A}(a). (b) Killing $A(0)$ kills all $A(k)$ with $k>0$ and $x_0=y_{-1}^{\pm1}$, so $A(-1)'$. What is left of $A(-1)$ is $\langle x_{-1}\rangle$, which lies in $A(-2)$. So $A_0/R$ is the row $\dots,A(-3),A(-2)$.
 
-(b) Killing $A(0)$ kills all $A(k)$ with $k>0$, by (a). It also kills $x_0=y_{-1}$, so by Lemma~\ref{lem:A}(b) it kills $A(-1)'$. What is left of $A(-1)$ is the infinite cyclic group generated by $x_{-1}=y_{-2}$, and this is a subgroup of $A(-2)$. So $A_0/R$ is the row $\dots,A(-3),A(-2)$, and all claims can be read off.
-
-(c) $A_0$ acts on the Bass--Serre tree $t$ of the row, and $t/R$ is a tree by (Tree). A vertex of \emph{type} $k$ has a conjugate of $A(k)$ as its stabilizer in $A_0$; an edge between the types $k-1$ and $k$ has a conjugate of $\langle x_k\rangle$. By (a) and (b), $R$ contains these stabilizers if $k\ge0$. For $k<0$ the stabilizers of the edges in $R$ are trivial, also for $k=-1$, by Lemma~\ref{lem:A}(d). The stabilizers of the vertices in $R$ are conjugates of $A(-1)'$ for $k=-1$, and trivial for $k\le-2$.
-
-Let $v$ be a vertex of type $k\ge0$. Its stabilizer lies in $R$ and permutes the edges from $v$ to type $k-1$ transitively. So in $t/R$ exactly one edge goes from $v$ to type $k-1$; call it the lower edge of $v$. So each edge of $t/R$ between the types $k-1$ and $k\ge0$ is the lower edge of exactly one vertex.
-
-Now look at the Mayer--Vietoris sequence of $R$ acting on $t$. In positive degree only the stabilizers with $k\ge0$ have homology, and there it is $H_1=\Z$, for vertices and edges. The class of $x_k$ at the lower edge of $v$ goes to a generator of $H_1$ at $v$, minus the class of $x_k=y_{k-1}$ at the other end. That class is $0$: for $k\ge1$ because $y_{k-1}$ lies in $A(k-1)'$, and for $k=0$ because $H_1(A(-1)')=0$. So on $H_1$ the map from the edges to the vertices is an isomorphism. On $H_0$ the sequence is the chain complex of the tree $t/R$. So $R$ is acyclic.
+(c) $A_0$ acts on the tree $t$ of the row, and $t/R$ is a tree by (T). A vertex of \emph{type} $k$ has a conjugate of $A(k)$ as stabilizer in $A_0$, an edge between the types $k-1$ and $k$ a conjugate of $\langle x_k\rangle$. By (a) and (b), $R$ contains these stabilizers for $k\ge0$; for $k<0$ those of edges meet $R$ trivially, and those of vertices meet it in a conjugate of $A(-1)'$ or trivially. Let $v$ be a vertex of type $k\ge0$. Its stabilizer lies in $R$ and permutes the edges from $v$ to type $k-1$ transitively. So in $t/R$ exactly one edge goes from $v$ to type $k-1$, and each edge between the types $k-1$ and $k$ belongs to exactly one $v$ in this way. In the Mayer--Vietoris sequence of $R$ on $t$ only these vertices and edges have homology in positive degree, $H_1=\Z$ each, generated by $x_k$. The class of $x_k$ at the edge of $v$ goes to the generator at $v$, minus the class of $x_k=y_{k-1}^{\pm1}$ at the other end. That class is $0$, because $y_{k-1}\in A(k-1)'$ and $H_1(A(-1)')=0$. So on $H_1$ the map from edges to vertices is an isomorphism. On $H_0$ the sequence is that of the tree $t/R$. So $R$ is acyclic.
 \end{proof}
 
-\section{From the row to a group with a finite classifying space}\label{sec:N}
+\section{A group with a symmetry}\label{sec:N}
 
-The group $A_0$ is not finitely generated. We now put it into a group $N$ that will be the group of a compact manifold. This is the method of Bestvina and Brady, in a form close to Leary's.
-
-\paragraph{The complexes $L_1$ and $L$.} Let $\mathcal X$ be the exterior of the knot $D$. It misses a point of the $3$-sphere, so it lies in $\R^3$. As it has a boundary, it is a regular neighbourhood of a polyhedron $L_1$ of dimension $2$ in its interior. So $L_1$ is a $K(A,1)$. Triangulate $L_1$ with straight simplices such that $x$ and $y$ are given by closed edge paths, and glue an annulus to $L_1$ along these two paths. This gives a $K(\Ah,1)$ of dimension $2$, because $x$ and $y$ have infinite order. Triangulate it with $L_1$ as a subcomplex, and let $L$ be the barycentric subdivision. So $L$ is a finite flag complex of dimension $2$ and a $K(\Ah,1)$. Its universal cover $\Lt$ is contractible. $L_1$ is a full subcomplex of $L$ with straight simplices in $\R^3$, and $L_1\to L$ induces $A\to\Ah$.
-
-For a flag complex $\Delta$ let $\RA(\Delta)$ be its right-angled Artin group: a generator $t_v$ for every vertex, and $t_vt_{w}=t_{w}t_v$ for every edge. The group $\Ah=\pi_1(L)$ permutes the vertices of $\Lt$. Put
+A complex is \emph{flag} if any finite set of pairwise joined vertices spans a simplex. Section~\ref{sec:squares} gives a finite flag complex $L$ of dimension $2$ that is a $K(\Ah,1)$, and a full subcomplex $L_1$ that is a $K(A,1)$, such that the inclusion induces $A\to\Ah$. The universal cover $\Lt$ of $L$ is contractible. $V(\Delta)$ is the set of vertices of a complex $\Delta$; $\St$ and $\Lk$ are closed stars and links. For a flag complex $\Delta$ let $\RA(\Delta)$ be the right-angled Artin group, with generators $t_v$, $v\in V(\Delta)$, and $t_vt_u=t_ut_v$ for the edges. $\Ah$ permutes the vertices of $\Lt$. Put
 \begin{gather*}
 C=\RA(\Lt)\rtimes\Ah,\qquad h:C\to\Z,\quad h(t_v)=1,\ h|_{\Ah}=l,\qquad N=\ker h,\\
-\rho:C\to\RA(L),\quad \rho(t_v)=t_a\text{ if $v$ lies over $a$},\quad\rho(\Ah)=1,\qquad e:C\xrightarrow{\ \rho\ }\RA(L)\to\Z^{V(L)} .
+\varrho:C\to\RA(L),\quad\varrho(t_v)=t_{\bar v}\text{ if $v$ lies over $\bar v$},\ \varrho(\Ah)=1,\qquad e:C\xrightarrow{\ \varrho\ }\RA(L)\to\Z^{V(L)} .
 \end{gather*}
-The last arrow maps $t_a$ to the basis vector $e_a$. Fix a vertex $v$ of $\Lt$ and let $\delta$ be the automorphism $x\mapsto t_vxt_v^{-1}$ of $N$. The group $A_0=\ker l=N\cap\Ah$ lies in $N$. Let $Q_0=\nc{A}{N}$, where $A=A(0)$.
+So $A_0\subset N$. Fix a vertex $v$ of $\Lt$ and let $\delta$ be the automorphism $g\mapsto t_vgt_v^{-1}$ of $N$.
 
-\smallskip\noindent\textbf{(C)} \emph{Let $g=t_vs^{-1}$. This is an element of $N$, and $\delta(a)=g\,(sas^{-1})\,g^{-1}$ for all $a\in A_0$.} So on the row $\delta$ is the shift, followed by an inner automorphism of $N$. In particular $\delta(A(k))$ is conjugate in $N$ to $A(k+1)$. This is why the $t_v$ are here: $t_v$ will be the class of a circle that can be turned, and $s$ will not. In the same way \emph{each conjugate $cAc^{-1}$ with $c\in C$ is conjugate in $N$ to some $A(k)$}: take $k=h(c)$ and conjugate by $cs^{-k}\in N$. (Another choice of $v$ changes $\delta$ by an inner automorphism of $N$.)
-
-\smallskip As $R$ is generated by conjugates of $A$, we have $Q_0=\nc{R}{N}$.
+\smallskip\noindent\textbf{(C)} \emph{If $h(g)=h(g')$, then $gAg^{-1}$ and $g'Ag'^{-1}$ are conjugate in $N$, by $g'g^{-1}$. So each $gAg^{-1}$ is conjugate in $N$ to $A(k)$ with $k=h(g)$, and $\delta(A(k))$ is conjugate in $N$ to $A(k+1)$.}
 
 \begin{proposition}\label{prop:Q0}
-$Q_0\cap A_0=R$, and $Q_0$ is acyclic. Moreover $\rho(Q_0)=1$, so $e(Q_0)=0$.
+Let $Q_0=\nc AN$. Then $Q_0\cap A_0=R$, $Q_0$ is acyclic, and $\varrho(Q_0)=1$, so $e(Q_0)=0$.
 \end{proposition}
 \begin{proof}
-$\rho$ kills $\Ah$, so it kills $R$ and $Q_0$. We add the generators $t_v$ step by step. For a set $I$ of vertices of $L$ let $\Lt_I$ be the full subcomplex of $\Lt$ on the vertices over $I$, and
-\[C_I=\RA(\Lt_I)\rtimes\Ah\subset C,\qquad N_I=N\cap C_I,\qquad Q_I=\nc{R}{N_I}.\]
-(The group of a full subcomplex is a subgroup.) \emph{We show by induction on $|I|$ that $Q_I\cap A_0=R$ and that $Q_I$ is acyclic.} For $I=\emptyset$ we have $N_I=A_0$ and $Q_I=R$, and this is Lemma~\ref{lem:R}(c). For $I=V(L)$ it is the claim.
+$\varrho$ kills $A$. $R$ is generated by conjugates of $A=A(0)$, so $Q_0=\nc RN$. For $I\subset V(L)$ let $\Lt_I$ be the full subcomplex of $\Lt$ on the vertices over $I$, $C_I=\RA(\Lt_I)\rtimes\Ah\subset C$, $N_I=N\cap C_I$ and $Q_I=\nc R{N_I}$. \emph{We show by induction on $|I|$ that $Q_I\cap A_0=R$ and that $Q_I$ is acyclic.} For $I=\emptyset$ this is Lemma~\ref{lem:R}(c), for $I=V(L)$ it is the claim.
 
-Let $a$ be a vertex not in $I$ and $I^+=I\cup\{a\}$. Let $v$ be a vertex over $a$, and $P=\RA(\Lk v\cap\Lt_I)$. The vertices over $a$ are the $gv$ with $g\in\Ah$. They are all different, and no two of them are joined, because $\Lt\to L$ is a covering of simplicial complexes. And $t_{gv}=gt_vg^{-1}$. So $C_{I^+}$ arises from $C_I$ by adding the generator $t_v$ and the relations that $t_v$ commutes with $P$. (The stabilizer of $v$ in $\Ah$ is trivial, so there are no further relations.) This is an HNN extension of $C_I$, with $P$ and the identity of $P$; let it act on its tree $t$. It is transitive on the vertices, and $C_I$ is the stabilizer of one of them. As $h(C_I)=\Z$, we have $C_{I^+}=N_{I^+}C_I$. So $N_{I^+}$ is transitive on the vertices too, with the conjugates of $N_I$ as stabilizers.
+Let $I^+=I\cup\{\bar v\}$ with $\bar v\notin I$, let $v$ lie over $\bar v$, and $P=\RA(\Lk v\cap\Lt_I)$. The vertices over $\bar v$ are the $gv$, $g\in\Ah$; they are all different, and no two are joined. As $t_{gv}=gt_vg^{-1}$, the group $C_{I^+}$ arises from $C_I$ by adding $t_v$ and the relations that $t_v$ commutes with $P$. This is an HNN extension. It acts on its tree $t$, transitively on the vertices, with $C_I$ as a stabilizer. As $h(C_I)=\Z$, $N_{I^+}$ is transitive on the vertices too, with stabilizers conjugate to $N_I$. The stabilizers of edges lie in conjugates of $P$ in $C$. On these $\varrho$ is injective, because $\Lt\to L$ maps $\Lk v$ isomorphically to $\Lk\bar v$, a full subcomplex of $L$. As $\varrho$ is trivial on $Q_{I^+}$, \emph{$Q_{I^+}$ contains no element $\ne1$ that fixes an edge.}
 
-\emph{Edges.} The stabilizers of edges in $N_{I^+}$ lie in conjugates of $P$ in $C$. The map $\rho$ is injective on $P$, and so on these conjugates: $\Lt\to L$ maps $\Lk v$ isomorphically to $\Lk a$, which is a full subcomplex of $L$, because $L$ is flag. On the conjugates of $Q_I$ the map $\rho$ is trivial. So the stabilizers of edges meet the conjugates of $Q_I$ only in $1$.
-
-\emph{Vertices.} $N_{I^+}$ is the fundamental group of a graph of groups with one vertex, whose group is $N_I$, and perhaps infinitely many edges. Replace this group by $N_I/Q_I$. The edge groups still embed, at both ends. The fundamental group of the new graph of groups is $N_{I^+}$ modulo the normal closure of $Q_I$, that is $N_{I^+}/Q_{I^+}$, and it contains the vertex group $N_I/Q_I$. So $Q_{I^+}\cap N_I=Q_I$, and $Q_{I^+}\cap A_0=R$.
-
-\emph{Acyclic.} $Q_{I^+}$ is generated by conjugates of $Q_I$, which fix vertices. So $t/Q_{I^+}$ is a tree by (Tree). The stabilizers of vertices in $Q_{I^+}$ are conjugates of $Q_I$, by the last step. Those of edges are trivial, because $\rho$ is trivial on $Q_{I^+}$. So $Q_{I^+}$ is a free product of conjugates of $Q_I$, and it is acyclic.
+So $N_{I^+}$ is the group of a graph of groups with one vertex group $N_I$, whose edge groups still embed in $N_I/Q_I$. If we put $N_I/Q_I$ in place of $N_I$, we get a graph of groups for $N_{I^+}/Q_{I^+}$, and its vertex group embeds. So $Q_{I^+}\cap N_I=Q_I$, and $Q_{I^+}\cap A_0=R$. By (T), $t/Q_{I^+}$ is a tree. The stabilizers in $Q_{I^+}$ of vertices are conjugate to $Q_I$, those of edges are trivial. So $Q_{I^+}$ is a free product of conjugates of $Q_I$, and acyclic.
 \end{proof}
 
 \begin{lemma}\label{lem:Q}
-Let $k$ be an integer and $Q=\nc{A(k)'}{N}$. Then
-\begin{enumerate}[label=(\alph*)]
-\item $Q=\nc{A(k+1)}{N}=s^{k+1}Q_0s^{-k-1}$. So $Q$ is acyclic, $e(Q)=0$, and $\delta(A(k))\subset Q$.
-\item $Q\cap A(k)=A(k)'$. So the class of $x_k$ in $N/Q$ is not trivial.
-\end{enumerate}
+Let $k\in\Z$ and $Q=\nc{A(k)'}N$. Then $Q$ is acyclic, $e(Q)=0$, $Q$ contains all conjugates of $\delta(A(k))$, and $x_k\notin Q$.
 \end{lemma}
 \begin{proof}
-(a) By Lemma~\ref{lem:A}, $A(k)'$ is the normal closure of $y_k=x_{k+1}$ in $A(k)$, and $A(k+1)$ is the normal closure of $x_{k+1}$ in $A(k+1)$. So both have the same normal closure in $N$. $s$ normalizes $N$ and shifts the $A(k)$. The rest is Proposition~\ref{prop:Q0} and (C). (b) By Proposition~\ref{prop:Q0}, $Q$ meets $A_0$ in $s^{k+1}Rs^{-k-1}$. By Lemma~\ref{lem:R}(b) this meets $A(k)=s^{k+1}A(-1)s^{-k-1}$ in $A(k)'$. And $x_k$ is not in $A(k)'$.
+By Lemma~\ref{lem:A}, $A(k)'$ and $A(k+1)$ are the normal closures of $y_k$ and of $x_{k+1}=y_k^{\pm1}$ in $A(k)$ and $A(k+1)$. So $Q=\nc{A(k+1)}N=s^{k+1}Q_0s^{-k-1}$, as $s$ normalizes $N$. Now use (C) and Proposition~\ref{prop:Q0}. Moreover $Q$ meets $A_0$ in $s^{k+1}Rs^{-k-1}$, so by Lemma~\ref{lem:R}(b) it meets $A(k)$ in $A(k)'$, which does not contain $x_k$.
 \end{proof}
 
-\paragraph{A finite $K(C,1)$.} For a simplex $S$ of $L$ (always nonempty here) let $\St S$ and $\Lk S$ be the closed star and the link. Let $\Sal(\Delta)$ be the Salvetti complex of $\RA(\Delta)$: the points of $(\R/\Z)^{V(\Delta)}$ whose nonzero coordinates form a simplex of $\Delta$, where $V(\Delta)$ is the set of vertices. Let $Y$ be the homotopy colimit of the $\Sal(\St S)$, where a face $S'$ of $S$ gives the inclusion $\Sal(\St S)\to\Sal(\St S')$.
+\paragraph{A classifying space.} Let $\Sal(\Delta)$ be the set of all points of $(\R/\Z)^{V(\Delta)}$ whose nonzero coordinates belong to a simplex of $\Delta$. This is the Salvetti complex, a $K(\RA(\Delta),1)$. For a simplex $S$ of $L$ (never empty here) $\Sal(\St S)=(\R/\Z)^S\times\Sal(\Lk S)$. Let $Y$ be the homotopy colimit of the $\Sal(\St S)$, where a face $S'$ of $S$ gives the inclusion $\Sal(\St S)\subset\Sal(\St S')$, and let $Y_0\subset Y$ be the part over the points $0$. It is the barycentric subdivision of $L$.
 
 \begin{lemma}\label{lem:Y}
-$Y$ is a $K(C,1)$, and the map $Y\to\Sal(L)\to(\R/\Z)^{V(L)}$ induces $e$.
+$Y$ is a $K(C,1)$. Up to conjugation $Y_0\to Y$ induces $\Ah\subset C$, the map $Y\to(\R/\Z)^{V(L)}$ induces $e$, the projection $Y\to|L|$ to the index complex induces $C\to\Ah$, and the circle of the coordinate $\bar v$ in $\Sal(\St\bar v)$ gives $t_v$ with $v$ over $\bar v$.
 \end{lemma}
 \begin{proof}
-Let $\widehat Y$ be the same colimit over the simplices of $\Lt$. Over the open cell of a simplex $F$ the space $\widehat Y$ is the product of the cell with the complex $K_F$ of all $S$ for which $S\cup F$ is a simplex, and $K_F\subset K_{F'}$ for a face $F'$ of $F$. The complex $K_F$ contracts by $S\le S\cup F\ge F$. Over the vertex of $\Sal(\Lt)$ the space $\widehat Y$ is $\Lt$, which is contractible. So $\widehat Y\to\Sal(\Lt)$ is a homotopy equivalence: add the cells of $\Sal(\Lt)$ one dimension after another. So $\widehat Y$ is aspherical with group $\RA(\Lt)$. $\Ah$ acts freely on $\widehat Y$, because it acts freely on the simplices of $\Lt$, and it fixes the vertex of $\Sal(\Lt)$. So $\widehat Y/\Ah$ is a $K(C,1)$. Its part over the vertex is $\Lt/\Ah=L$, whose group is the subgroup $\Ah$ of $C$. So $\Ah$ goes to $0$, and $t_v$ goes to the vector of its image. Closed stars in $\Lt$ map isomorphically to closed stars in $L$. So $\widehat Y/\Ah=Y$.
+Let $\widehat Y$ be the same colimit over the simplices of $\Lt$. Over the open cell of a simplex $F$ in $\Sal(\Lt)$ it is the product of the cell with the complex $K_F$ of all $S$ for which $S\cup F$ is a simplex. $K_F$ contracts by $S\le S\cup F\ge F$; for the cell $0$ it is $\Lt$, also contractible. As $K_F\subset K_{F'}$ for faces $F'\subset F$, one can add the cells dimension by dimension. So $\widehat Y\to\Sal(\Lt)$ is an equivalence. $\Ah$ acts freely on $\widehat Y$, because it does on the simplices of $\Lt$, and it fixes $0\in\Sal(\Lt)$. So $\widehat Y/\Ah$ is a $K(C,1)$. It is $Y$, because closed stars in $\Lt$ map isomorphically onto closed stars in $L$. The part of $\widehat Y$ over $0$ is $\Lt$, and $\widehat Y\to\Lt$ is equivariant. All claims follow.
 \end{proof}
 
-\section{A compact manifold with group \texorpdfstring{$C$}{C}, made of tori}\label{sec:tori}
+\section{Squares in the lattice \texorpdfstring{$\Z^4$}{Z4}}\label{sec:squares}
 
-We build a compact manifold $\Theta$ of dimension $5$ with group $C$. For each vertex $y$ of $L$ a part of $\Theta$ carries an action of a circle, whose orbits are the elements $t_v$ with $v$ over $y$. In Section~\ref{sec:bundle} these circles become the shift.
-
-\paragraph{The sphere.} From here on $y$ is a vertex of $L$, no longer the element of $A$. For a simplex $S$ of $L$ let $S^{(2)}=\{y,y':y\in S\}$, two vertices for each vertex of $S$, and let $L^{(2)}$ be the complex of all subsets of the sets $S^{(2)}$. It is flag, of dimension $5$. We need a flag triangulation $\mathcal D$ of the $5$-sphere that contains $L^{(2)}$ as a full subcomplex. Its special shape will be used only in Section~\ref{sec:piece}.
-
-A \emph{fan} in $\R^n$ is a finite set of cones, each spanned by linearly independent vectors, that contains all faces of its cones and in which any two cones meet in a common face. It is \emph{complete} if its union is $\R^n$. Its \emph{complex} has the rays as vertices and the cones other than $0$ as simplices.
-
-Let $\R^3$ lie in $\R^5$, and let $\mathbf n\in\R^5$ be a unit vector orthogonal to $\R^3$. In $\R^6=\R^5\times\R$ choose for each vertex $y$ of $L$ the vectors $\mathbf v_y=(p_y,1)$ and $\mathbf q_y=(q_y,0)$. Here $p_y$ is the place of $y$ in $\R^3$ if $y\in L_1$, and generic in $\R^5$ otherwise; $q_y$ is generic with $\langle q_y,\mathbf n\rangle>0$. For a small $\varepsilon>0$ put
-\[[y]=\mathbf v_y+\varepsilon\mathbf q_y,\qquad[y']=\mathbf v_y-\varepsilon\mathbf q_y .\]
-
-\begin{lemma}\label{lem:fan}
-If $\varepsilon$ is small, then the cones spanned by the sets $\{[y],[y']:y\in S\}$, $S$ a simplex of $L$, and their faces form a fan.
-\end{lemma}
-\begin{proof}
-(a) \emph{The cones spanned by $\{\mathbf v_y:y\in S\}$ form a fan.} Let $\sum t_y\mathbf v_y$ over $S$ be equal to $\sum t'_y\mathbf v_y$ over $S'$, with nonnegative coefficients. $S\cup S'$ has at most $6$ elements. The $\mathbf v_y$ with $y\notin L_1$ are generic, so they are independent modulo the span of the others, and their coefficients agree. What is left is an equation between points of the cones over two simplices of $L_1$. As $L_1$ has straight simplices in $\R^3$, all coefficients agree.
-
-(b) Let $S,S'$ be simplices of $L$ and $F=S\cap S'$. The span of the $\mathbf v_z$ with $z\in S\cup S'$ has dimension at most $6-|F|$, so it meets $\R^5\times0$ in dimension at most $5-|F|$. As the $q_y$ are generic,
-\begin{equation}\label{eq:G}
-\text{the $\mathbf q_y$ with $y\in F$ are independent modulo the span of the $\mathbf v_z$ with $z\in S\cup S'$.}
-\end{equation}
-For $S=S'$ this shows that the $[y],[y']$ with $y\in S$ are independent. In general let $\mathcal V$ be the span of all $\mathbf v_y,\mathbf q_y$ with $y\in F$. Suppose that a point lies in both cones. Let $t_y$ be the sum and $r_y$ the difference of its coefficients at $[y]$ and $[y']$ over $S$, and $t'_y,r'_y$ the same over $S'$. So $|r_y|\le t_y$ and $|r'_y|\le t'_y$, and modulo $\mathcal V$ we have
-\begin{equation}\label{eq:star}
-\sum_{S\setminus F}(t_y\mathbf v_y+\varepsilon r_y\mathbf q_y)-\sum_{S'\setminus F}(t'_y\mathbf v_y+\varepsilon r'_y\mathbf q_y)=0 .
-\end{equation}
-For $\varepsilon=0$ this has only the solution $t=0$, $t'=0$. For then the left side lies in $\mathcal V$, and by \eqref{eq:G} it is a combination of the $\mathbf v_y$ with $y\in F$ alone. Move the terms with negative coefficients to the other side, and use (a). So for $\varepsilon=0$ the left side of \eqref{eq:star} is not $0$ modulo $\mathcal V$ on the compact set of all $(t,r,t',r')$ with $|r|\le t$, $|r'|\le t'$ and total sum of the $t_y,t'_y$ equal to $1$. The same holds for all small $\varepsilon$. So a common point lies in the cone of $F$ from both sides, and by independence its coefficients agree.
-\end{proof}
-
-Every fan in $\R^n$ is contained in a complete fan, with its cones unchanged \cite[Corollary 5.4]{Rohrer}. Apply this to the fan of the lemma. Then star all cones of the result whose vertices do not form a simplex of $L^{(2)}$, in order of decreasing dimension; the new ray is spanned by the sum of the chosen vectors on the rays of the cone. This gives again a complete fan. Let $\mathcal D$ be its complex, and write $[v]$ for the chosen vector on the ray of the vertex $v$ of $\mathcal D$. $\mathcal D$ is a PL $5$-sphere, because it has a common subdivision with the boundary of a $6$-simplex around $0$. In the same way the link of a simplex with $k$ vertices is a PL sphere of dimension $5-k$. The simplices of $\mathcal D$ are the joins of a simplex $s$ of $L^{(2)}$ or of the empty set with a chain of simplices that are not in $L^{(2)}$ and contain $s$. So $\mathcal D$ is flag, and $L^{(2)}$ is a full subcomplex of $\mathcal D$.
-
-\paragraph{The ball.} Let $B$ be the set of all functions $x$ from the vertices of $\mathcal D$ to $[0,1]$ whose support is empty or a simplex. This is the cone on $\mathcal D$, a PL ball of dimension $6$, and $\bd B=\{\text{largest coordinate}=1\}$. For a vertex $y$ of $L$ and a simplex $S$ of $L$ put
-\[d_y(x)=\max\bigl(|x_y-\tfrac12|,\,|x_{y'}-\tfrac12|\bigr)\in[0,\tfrac12],\qquad B_S=\{x\in B:x_y=x_{y'}=\tfrac12\text{ for all }y\in S\}.\]
-If $d_y(x)<\frac12$ for all $y$ in a set $S$, then $S^{(2)}$ lies in the support of $x$, so $S$ is a simplex of $L$, and
-\begin{equation}\label{eq:prod}
-\{x:d_y(x)<\tfrac12\text{ for }y\in S\}=(0,1)^{S^{(2)}}\times B_S .
-\end{equation}
-Here $B_S$ is the ball of the same kind over the link of $S^{(2)}$ in $\mathcal D$. It has dimension $6-2|S|$, and on the set \eqref{eq:prod} $\bd B$ is $(0,1)^{S^{(2)}}\times\bd B_S$. (If $|S|=3$, then the link is empty, $B_S$ is a point and $\bd B_S$ is empty.)
-
-\paragraph{The circles.} The circle $S^1_y=\R/\Z$ acts on $\{d_y<\frac12\}$: it rotates the squares $\{d_y=\text{const}\}$ in the plane of $(x_y,x_{y'})$ with constant speed and changes no other coordinate (Figure~\ref{fig:square}). Write $t\act yx$. All functions $d_z$ are invariant, and the actions for different $y$ commute.
-
-\paragraph{The manifold.} $\Theta=\{x\in B:\min_yd_y(x)=\frac18\}$ and $\bd\Theta=\Theta\cap\bd B$.
-
-\begin{lemma}\label{lem:Theta}
-$\Theta$ is a compact orientable manifold of dimension $5$ with boundary $\bd\Theta$.
-\end{lemma}
-\begin{proof}
-Let $S=\{y:d_y(x)=\frac18\}$. Near $x$ we are in \eqref{eq:prod}, and $d_z>\frac18$ for the other $z$. In the plane of each $y\in S$ use the angle and $d_y$ as coordinates. So near $x$ the set $\Theta$ is $\R^S\times\{u\in\R^S:\min u_y=\frac18\}\times B_S$. The middle factor is a graph over the hyperplane orthogonal to $(1,\dots,1)$. The dimension is $|S|+|S|-1+6-2|S|=5$. $\Theta$ separates $\{\min d_y\le\frac18\}$ from $\{\min d_y\ge\frac18\}$ in the ball, so it is orientable.
-\end{proof}
+Points of $\R^4$ are written $(a_1,a_2,a_3,a_4)$. All complexes of this section are unions of unit squares of $\Z^4$ with their edges and corners. A product such as $1\times[0,1]\times[-1,0]$ stands for the unit squares in it.
 
 \begin{figure}[t]\centering
-\begin{tikzpicture}[x=5.2cm,y=5.2cm,font=\small]
-\fill[black!15] (.625,.375)--(1,.75)--(1,1)--(.75,1)--(.375,.625)--(.625,.625)--cycle;
-\fill[pattern=north east lines,pattern color=black!55] (.375,.375) rectangle (.625,.625);
-\draw (0,0) rectangle (1,1);
-\draw[dashed] (.25,.25) rectangle (.75,.75);
-\draw[thin] (.3125,.3125) rectangle (.6875,.6875);
-\draw[-{Stealth[length=5pt]},thin] (.52,.3125)--(.45,.3125);
-\draw[-{Stealth[length=5pt]},thin] (.3125,.47)--(.3125,.54);
-\draw[densely dotted] (0,1)--(.375,.625) (.625,.375)--(1,0);
-\draw[line width=1.1pt,dash pattern=on 1.2pt off 1.4pt] (0,0)--(.375,.375);
-\draw[line width=1.3pt] (1,.75)--(.625,.375)--(.375,.375)--(.375,.625)--(.75,1);
-\node at (.86,.86) {$\mathcal R$};
-\node at (.13,.35) {$\theta_y=0$}; \node at (.35,.87) {$\theta_y\equiv0$}; \node at (.87,.35) {$\theta_y\equiv0$};
-\node[below] at (0,0) {\scriptsize$0$}; \node[below] at (1,0) {\scriptsize$1$}; \node[left] at (0,1) {\scriptsize$1$};
-\node[below] at (.5,-.01) {$x_y$}; \node[left] at (0,.5) {$x_{y'}$};
-\begin{scope}[shift={(1.13,.93)}]
-\draw[pattern=north east lines,pattern color=black!55] (0,-.03) rectangle (.07,.04); \node[right] at (.09,0) {$d_y<\frac18$: not in $\Theta$};
-\draw[thin] (0,-.155) rectangle (.07,-.085); \node[right] at (.09,-.12) {a circle $d_y=$ const, turned by $S^1_y$};
-\draw[dashed] (0,-.275) rectangle (.07,-.205); \node[right] at (.09,-.24) {$d_y=\frac14$; inside it $q$ is constant on circles};
-\fill[black!15] (0,-.395) rectangle (.07,-.325); \node[right] at (.09,-.36) {$\mathcal R$: here $\theta_y$ runs from $0$ to $1$};
-\draw[line width=1.3pt] (0,-.48)--(.07,-.48); \node[right] at (.09,-.48) {the arc in the proof of Lemma~\ref{lem:Sal}};
-\draw[densely dotted] (0,-.6)--(.07,-.6); \node[right] at (.09,-.6) {$x_y+x_{y'}=1$};
-\draw[line width=1.1pt,dash pattern=on 1.2pt off 1.4pt] (0,-.72)--(.07,-.72); \node[right] at (.09,-.72) {here lies the copy $\iota(L_1)$ of $L_1$};
+\begin{tikzpicture}[x={(1.2cm,0cm)}, y={(0.6cm,0.4cm)}, z={(0cm,.8cm)}, font=\footnotesize, line join=round,
+  wall/.style={fill=black!18, fill opacity=.55, draw=black!55, very thin},
+  turn/.style={fill=orange!60, fill opacity=.55, draw=black!55, very thin},
+  top/.style={fill=cyan!35, fill opacity=.45, draw=black!55, very thin},
+  yline/.style={red!80!black, very thick}, cline/.style={blue!70!black, very thick},
+  arline/.style={green!45!black, line width=2pt}]
+\newcommand{\sqa}[4]{\path[#1] (#2,#3,#4) -- ++(0,1,0) -- ++(0,0,1) -- ++(0,-1,0) -- cycle;}
+\newcommand{\sqb}[4]{\path[#1] (#2,#3,#4) -- ++(1,0,0) -- ++(0,0,1) -- ++(-1,0,0) -- cycle;}
+\newcommand{\sqc}[4]{\path[#1] (#2,#3,#4) -- ++(1,0,0) -- ++(0,1,0) -- ++(-1,0,0) -- cycle;}
+\newcommand{\curves}{%
+  \draw[cline] (2,0,1)--(3,0,1)--(3,2,1)--(0,2,1)--(0,0,1)--(1,0,1)--(1,-1,1)--(1,-1,0)--(2,-1,0)--(2,-1,-1)
+     --(2,0,-1)--(3,0,-1)--(3,2,-1)--(0,2,-1)--(0,0,-1)--(1,0,-1)--(1,1,-1)--(1,1,0)--(2,1,0)--(2,1,1)--cycle;
+  \draw[yline] (0,0,0)--(3,0,0)--(3,2,0)--(0,2,0)--cycle;
+  \draw[arline] (3,2,0)--(3,2,-1);
+  \node[right,blue!70!black] at (3,2,1) {$c$}; \node[right,red!80!black] at (3,2,0) {$y$};
+  \node[right,green!45!black] at (3,2,-.5) {$\mathsf s$}; \node[right,blue!70!black] at (3,2,-1) {$c$};}
+\begin{scope}
+  \foreach \k in {-1,0} {
+    \foreach \i in {0,1,2} { \sqb{wall}{\i}{2}{\k} }
+    \foreach \j in {1,0}   { \sqa{wall}{0}{\j}{\k} \sqa{wall}{3}{\j}{\k} }
+  }
+  \sqa{turn}{1}{0}{-1}
+  \sqc{turn}{1}{0}{0}
+  \sqa{turn}{2}{0}{0}
+  \foreach \k in {-1,0} { \sqb{wall}{0}{0}{\k} \sqb{wall}{2}{0}{\k} }
+  \sqa{turn}{1}{-1}{0}
+  \sqc{turn}{1}{-1}{0}
+  \sqa{turn}{2}{-1}{-1}
+  \curves
+  \node at (1.5,-1,-1.6) {the M\"obius band $\Mb$};
+\end{scope}
+\begin{scope}[xshift=5.7cm]
+  \foreach \i in {0,1,2} { \sqb{wall}{\i}{2}{-1} }
+  \foreach \j in {1,0}   { \sqa{wall}{0}{\j}{-1} \sqa{wall}{3}{\j}{-1} }
+  \sqb{turn}{1}{1}{0}
+  \sqa{turn}{1}{0}{-1}
+  \sqa{turn}{1}{0}{0}
+  \sqb{wall}{0}{0}{-1} \sqb{wall}{2}{0}{-1}
+  \sqa{turn}{1}{-1}{0}
+  \sqc{turn}{1}{-1}{0}
+  \sqa{turn}{2}{-1}{-1}
+  \sqc{top}{0}{1}{1} \sqc{top}{1}{1}{1} \sqc{top}{2}{1}{1}
+  \sqc{top}{0}{0}{1} \sqc{top}{2}{0}{1}
+  \curves
+  \node at (1.5,-1,-1.6) {the annulus $\An$};
+\end{scope}
+\begin{scope}[shift={(12.6cm,.2cm)},x={(.7cm,0cm)},y={(0cm,.6cm)}]
+\fill[black!16] (0,-1) rectangle (2,2);
+\fill[pattern=north east lines,pattern color=black!55] (2,-1) rectangle (4,0);
+\draw[densely dashed] (3,-1) rectangle (4,2);
+\draw[line width=1.7pt,line cap=round,line join=round] (2,1)--(2,0)--(4,0)--(4,-1)--(1,-1);
+\draw[thin] (0,2)--(2,2)--(2,1) (0,-1)--(0,2);
+\fill (2,0) circle[radius=2pt]; \node[below left] at (2,.05) {$q$};
+\node[left] at (0,2) {$2$}; \node[left] at (0,-1) {$-1$}; \node[left] at (0,0) {$0$}; \node[above] at (0,2) {$a_4$};
+\node[below] at (0,-1.05) {$0$}; \node[below] at (2,-1.05) {$2$}; \node[below] at (4,-1.05) {$4$}; \node[right] at (4.1,-1) {$a_2$};
 \end{scope}
 \end{tikzpicture}
-\caption{The plane of one vertex $y$ of $L$. A small square is taken out of the middle. Going around the hole is the generator $t_v$.}\label{fig:square}
-\end{figure}
 
-\paragraph{The homotopy type of $\Theta$.} For a simplex $S$ let $\Theta_S=\{x\in\Theta:d_y(x)=\frac18\text{ for }y\in S\}=T^S\times V_S$, where $T^S$ is a torus and
-\[V_S=\{x\in B_S:d_z(x)\ge\tfrac18\text{ for all }z\notin S\}.\]
-$\Theta$ is the union of the $\Theta_y$, and $\Theta_S$ is the intersection of the $\Theta_y$ with $y\in S$. For $x$ with $d_y(x)\ge\frac18$ write $(u,u')=(x_y,x_{y'})$ and let
-\[\theta_y(x)=\begin{cases}\tfrac12+2(u-u'),\text{ cut off to }[0,1],&\text{if }u+u'\ge1,\\ 0&\text{if }u+u'\le1.\end{cases}\]
-Modulo $1$ this is continuous: if $u+u'=1$ and $d_y\ge\frac18$, then $|u-u'|\ge\frac14$. If $\theta_y(x)$ is not $0$ modulo $1$, then $u,u'>\frac38$, so $y$ and $y'$ are in the support of $x$. So $\theta=(\theta_y)_y$ maps $\Theta$ to $\Sal(L)$. On $\{d_y=\frac18\}$ the map $\theta_y$ has degree $\pm1$; orient the circles so that it is $1$. On $\Theta_S$ all of $S^{(2)}$ is in the support, so $\theta$ maps $\Theta_S$ to $\Sal(\St S)=T^S\times\Sal(\Lk S)$. It is a product map there.
-
-\begin{lemma}\label{lem:Sal}
-$\theta:V_S\to\Sal(\Lk S)$ is a homotopy equivalence.
-\end{lemma}
-\begin{proof}
-$(\Lk S)^{(2)}$ is full in the link of $S^{(2)}$, and for $z\notin\Lk S$, $z\notin S$ we have $x_z=x_{z'}=0$ on $B_S$, so $d_z=\frac12$ and $\theta_z=0$ there: such $z$ give no condition and no coordinate. So it is enough to treat $S=\emptyset$, for all pairs $(\mathcal D,L)$ with $L^{(2)}$ full in $\mathcal D$ at once, where $\mathcal D$ may be any finite flag complex. For a set $I$ of vertices of $L$ let $B(I)=\{x\in B:d_y(x)\ge\frac18\text{ for }y\in I\}$, and let $\Sal(I)$ be the Salvetti complex of the full subcomplex on $I$. We show by induction on $|I|$ that $B(I)\to\Sal(I)$ is an equivalence. For $I=\emptyset$ both are contractible.
-
-Let $y\in I$ and $I'=I\setminus\{y\}$. Let $\Xi=\{x\in B_y:d_z(x)\ge\frac18\text{ for }z\in I'\}$; by induction $\Xi\to\Sal(\Lk y\cap I')$ is an equivalence. Put
-\begin{itemize}
-\item $B^0=\{x\in B(I):\theta_y(x)\in\{0,1\}\}$,
-\item $B^1=\{x\in B(I):u+u'\ge1,\ |u-u'|\le\frac14\}=\mathcal R\times\Xi$, where $\mathcal R=\{(u,u')\in[0,1]^2:|u-u'|\le\frac14,\ \max(u,u')\ge\frac58\}$. This is a rectangle with the coordinates $\theta_y$ and $\max(u,u')$. (Where $u,u'>0$, the ball $B$ is $(0,1]^2\times B_y$.)
-\end{itemize}
-$B(I)$ is the union of $B^0$ and $B^1$, which meet where $\theta_y$ is $0$ or $1$. So $B(I)$ is the homotopy pushout of $B^0$ and $[0,1]\times\Xi$, glued at both ends. In the same way $\Sal(I)$ is $\Sal(I')$ with $[0,1]\times\Sal(\Lk y\cap I')$ attached at both ends. The map $\theta$ respects this, because $\theta_z$ for $z\ne y$ does not depend on $(u,u')$. It remains to see that $B^0\to\Sal(I')$ is an equivalence. By induction this holds for $B(I')$. And $B(I')$ is the union of $B^0$ and $\mathcal R'\times\Xi$, where $\mathcal R'$ is the union of $\mathcal R$ and the square $\{d_y\le\frac18\}$. They have the upper and the right side of the square in common, so $\mathcal R'$ is a disc, and $B^0$ meets $\mathcal R'\times\Xi$ in (an arc in the boundary of $\mathcal R'$) $\times\,\Xi$. This is the thick arc in Figure~\ref{fig:square}. So $B^0\to B(I')$ is an equivalence.
-\end{proof}
-
-\begin{lemma}\label{lem:KC}
-$\Theta$ is a $K(C,1)$, and $\theta$ induces $e$. If $x\in\Theta$ and $d_y(x)\le\frac14$, then the orbit of $x$ under $S^1_y$ is conjugate in $C$ to a $t_v$ with $v$ over $y$. So $h$ is $1$ on it, and $e$ is the basis vector $e_y$.
-\end{lemma}
-\begin{proof}
-By Lemma~\ref{lem:Sal} the maps $\Theta_S\to\Sal(\St S)$ are equivalences. They commute with the inclusions of the $\Theta_S$ and of the $\Sal(\St S)$, and with the maps to $\Sal(L)$. The $\Theta_S$ are the intersections of a finite cover of $\Theta$ by subpolyhedra. So $\Theta$ is equivalent to $Y$; use Lemma~\ref{lem:Y}. For the last part make $d_y$ smaller, down to $\frac18$, and keep the angle and all other coordinates. This stays in $\Theta$: either $d_y=\frac18$ already, or another $d_z$ is $\frac18$. The result is a circle of $S^1_y\times V_y=\Theta_y$.
-\end{proof}
-
-\paragraph{A copy of $L_1$ in $\Theta$.} For a point $\xi$ of $L_1$ with barycentric coordinates $\xi_y$ let $\iota(\xi)$ be the point $x$ of $B$ with $x_y=x_{y'}=c_\xi\,\xi_y$ for $y\in L_1$ and all other coordinates $0$, where $c_\xi>0$ is such that the largest coordinate is $\frac38$. So $d_z(x)=\frac12-x_z\ge\frac18$ for all $z$, with equality for the largest coordinates, and $\iota$ embeds $L_1$ in $\Theta$. All coordinates are less than $1$, so $\iota(L_1)$ does not meet $\bd\Theta$. In the plane of a vertex $y$ the points of $\iota(L_1)$ with $d_y<\frac12$ lie on the diagonal below the hole, that is, at the lower left corners of the squares $\{d_y=\text{const}\}$. If $z\notin L_1$, then $d_z=\frac12$ on $\iota(L_1)$.
-
-\begin{lemma}\label{lem:copy}
-On $\pi_1$ the map $\iota:L_1\to\Theta$ is, up to conjugation in $C$, the inclusion of $A$ in $C$.
-\end{lemma}
-\begin{proof}
-On $\iota(L_1)$ we have $x_y+x_{y'}\le\frac34$, so $\theta=0$. If $S$ is not a simplex of $L_1$, then $\Theta_S$ does not meet $\iota(L_1)$. Otherwise the part of $\iota(L_1)$ in $\Theta_S$ is given by the $\xi$ for which all $\xi_y$ with $y\in S$ are the largest coordinates. This set contracts linearly to the barycentre of $S$. So the cover of $\Theta$ by the $\Theta_y$, which gives the equivalence with $Y$, restricts on $\iota(L_1)$ to one with contractible parts and nerve $L_1$, whose image in $Y$ lies over the vertex of $\Sal(L)$. By the proof of Lemma~\ref{lem:Y} this part of $Y$ is $L$, with group $\Ah$. A point in a simplex $F$ of $L_1$ lies only in parts that belong to faces of $F$, so it goes into $F$. So up to homotopy the map is the inclusion $L_1\to L$.
-\end{proof}
-
-\paragraph{The map $q$.} The mirrors on $\bd\Theta$ must be preserved by all circles. We get them from a map $q$ that does not see the circles. Let $\kappa:[0,1]\to[0,1]$ be $0$ at $0$, $\frac12$ on $[\frac14,\frac34]$, $1$ at $1$, and linear in between. Let $c:B\to B$ apply $\kappa$ to the coordinates $x_v$ with $v$ in $L^{(2)}$ and leave the others. Then $c^{-1}(\bd B)=\bd B$, and if $d_y(x)\le\frac14$, then $c(x)\in B_y$. Let
-\[\Sigma=\bigcup_y\bd B_y,\qquad q=c|_{\bd\Theta}:\bd\Theta\to\Sigma .\]
-
-\begin{lemma}\label{lem:q}
-(a) $q(t\act yx)=q(x)$ if $d_y(x)\le\frac14$.
-
-(b) Let $p\in\Sigma$, and let $S(p)=\{y:p\in B_y\}$, a nonempty simplex of $L$. Then $q^{-1}(p)$ is $T^{S(p)}$ times a contractible set. The tori are orbits of the circles $S^1_y$ with $y\in S(p)$, and $d_y\le\frac14$ there.
-\end{lemma}
-\begin{proof}
-(a) Both coordinates stay in $[\frac14,\frac34]$. (b) $c^{-1}(p)$ is a product of points and of intervals $[\frac14,\frac34]$, one for each $v$ in $L^{(2)}$ with $p_v=\frac12$. For $z\notin S(p)$ one of $p_z,p_{z'}$ is not $\frac12$, so $d_z>\frac14$ on $c^{-1}(p)$. So $q^{-1}(p)=T^{S(p)}\times\{u\in[\frac18,\frac14]^{S(p)}:\min u_y=\frac18\}\times(\text{a cube})$. The middle set is star-shaped about $(\frac18,\dots,\frac18)$.
-\end{proof}
-
-\paragraph{The mirrors.} For a vertex $y$ of $L$ let $X_y=\{x\in\Theta:d_y(x)\le\frac14,\ x_{y'}=\frac12,\ x_y>\frac12\}$ (angle $0$ in the plane of $y$), and $\bd X_y=X_y\cap\bd B$. The disjoint union of $\bd\Theta$ and all $\bd X_y$ maps to $\Sigma$ by $q$, and this is one PL map of compact polyhedra. So there are triangulations of $\bd\Theta$ and of all $\bd X_y$, and one triangulation $K_1$ of $\Sigma$, for which all these maps are simplicial and \emph{all $\bd B_S$ are subcomplexes}. (The triangulations of $\bd X_y$ and $\bd\Theta$ need not fit together.) Pass to the barycentric subdivision $\mathcal K$ of $K_1$, and upstairs to subdivisions with new vertices over the barycentres; for a suitable choice the maps stay simplicial. The vertices of $\mathcal K$ are the simplices $r$ of $K_1$, and the simplices of $\mathcal K$ are the chains $r_0<\dots<r_k$. Let $\lambda_r$ be the barycentric coordinate at $r$, and
-\[F_r=\{x\in\bd\Theta:\lambda_r(q(x))\text{ is the largest of all }\lambda_{r'}(q(x))\},\qquad S(r)=\{y:r\text{ lies in }B_y\}.\]
-$S(r)$ is a nonempty simplex of $L$. \emph{If $r<r'$, then $S(r')\subset S(r)$.} For a chain $s=(r_0<\dots<r_k)$ let $F_s=F_{r_0}\cap\dots\cap F_{r_k}$. Figure~\ref{fig:mirrors} shows these sets downstairs.
-
-\begin{figure}[t]\centering
-\begin{tikzpicture}[scale=1.05,font=\small]
-\coordinate (a) at (0,0); \coordinate (b) at (5,0); \coordinate (c) at (2.5,3.9); \coordinate (g) at (barycentric cs:a=1,b=1,c=1);
-\foreach \x/\y/\z in {a/b/c,b/c/a,c/a/b,b/a/c,c/b/a,a/c/b}{
-  \coordinate (e) at ($(\x)!.5!(\y)$);
-  \coordinate (t) at (barycentric cs:\x=1,e=1,g=1);
-  \coordinate (xe) at ($(\x)!.5!(e)$); \coordinate (xg) at ($(\x)!.5!(g)$); \coordinate (eg) at ($(e)!.5!(g)$);
-  \fill[black!38] (\x)--(xe)--(t)--(xg)--cycle;
-  \fill[black!18] (e)--(xe)--(t)--(eg)--cycle;
-  \draw[thin] (xe)--(t)--(xg) (t)--(eg);}
-\draw[line width=.9pt] (a)--(b)--(c)--cycle;
-\foreach \p in {a,b,c}{\fill (\p) circle[radius=1.7pt];}
-\node at (g) {$F_{r_2}$}; \node at (2.5,.34) {$F_{r_1}$}; \node at (.72,.38) {$F_{r_0}$};
-\node[below left] at (a) {$r_0$}; \node[below] at (2.5,-.03) {$r_1$ = the edge}; \node[right] at (4.0,2.0) {$r_2$ = the triangle};
+\smallskip
+\begin{tikzpicture}[x=.5cm,y=.5cm,font=\footnotesize]
+\newcommand{\plan}[2]{\begin{scope}[shift={(#1,0)}]
+  \foreach \i in {0,1,2,3}{\foreach \j in {-1,0,1,2}{\fill[black!45] (\i,\j) circle[radius=.6pt];}}
+  \draw[densely dotted] (0,0) rectangle (3,2); \node[below] at (1.5,-1.15) {#2};\end{scope}}
+\newcommand{\ym}{(1,0)--(0,0)--(0,2)--(3,2)--(3,0)--(2,0)}
+\tikzset{w/.style={line width=1.7pt,line cap=round}}
+\begin{scope}[shift={(4.4,0)}]\fill[black!28] (1,-1) rectangle (2,1);\draw (1,0)--(2,0);\end{scope}
+\begin{scope}[shift={(18.0,0)}]\fill[black!28] (1,-1) rectangle (2,0);\end{scope}
+\begin{scope}[shift={(26.8,0)}]\fill[black!28] (0,0)--(1,0)--(1,1)--(2,1)--(2,0)--(3,0)--(3,2)--(0,2)--cycle;\draw[thin] (1,1)--(1,2) (2,1)--(2,2) (0,1)--(1,1) (2,1)--(3,1);\end{scope}
+\plan{0}{$a_3\in[-1,0]$}\plan{4.4}{$a_3=0$}\plan{8.8}{$a_3\in[0,1]$}
+\draw[w] \ym (1,0)--(1,1) (2,0)--(2,-1);
+\begin{scope}[shift={(8.8,0)}]\draw[w] \ym (1,0)--(1,-1) (2,0)--(2,1);\end{scope}
+\plan{13.6}{$a_3\in[-1,0]$}\plan{18.0}{$a_3=0$}\plan{22.4}{$a_3\in[0,1]$}\plan{26.8}{$a_3=1$}
+\begin{scope}[shift={(13.6,0)}]\draw[w] \ym (1,0)--(1,1) (2,0)--(2,-1);\end{scope}
+\begin{scope}[shift={(22.4,0)}]\draw[w] (1,-1)--(1,1)--(2,1);\end{scope}
+\draw[thin] (12.3,-1.9)--(12.3,2.2);
 \end{tikzpicture}
-\caption{The mirrors over one triangle of $K_1$. Two of them meet exactly if one simplex is a face of the other. If the simplex grows, the torus over its interior gets smaller or stays the same.}\label{fig:mirrors}
+\caption{Above: the two surfaces in $\R^3$. Below: the same surfaces seen from above, layer by layer; $a_1$ goes to the right, $a_2$ up. Each thick edge is a vertical square, each grey field a horizontal one, and the dotted rectangle is $y$. Right: the plane of $(a_2,a_4)$ at $a_1=3$, $a_3=0$. The thick path is $g$, along which the tube $\mathcal T$ runs. Grey: $K$, and $y\times[1,2]$ above height $1$. Hatched: the rectangle with boundary $x$. Dashed: a side of the first box of $\mathcal T'$.}\label{fig:squares}
 \end{figure}
 
-\begin{lemma}\label{lem:mirrors}
-\begin{enumerate}[label=(\alph*)]
-\item The $F_r$ cover $\bd\Theta$, and $F_{r_0},\dots,F_{r_k}$ have a common point exactly if the $r_i$ form a chain.
-\item Let $r_k$ be the largest element of the chain $s$. Then $F_s$ is connected and a $K(\Z^{S(r_k)},1)$. The map $e$ is injective on $\pi_1(F_s)$. The inclusion $F_s\to F_{r_k}$ is an isomorphism on $\pi_1$.
-\item If $x\in F_r$ and $d_y(x)\le\frac14$, then the orbit $S^1_y\act yx$ lies in $F_r$.
+\paragraph{Two surfaces in $\R^3$} (Figure~\ref{fig:squares}). Let $y$ be the boundary of $[0,3]\times[0,2]\times0$, a closed path of $10$ edges, $e_0$ its edge from $(1,0,0)$ to $(2,0,0)$, and $y^-$ the path of the other nine edges. The surface $\Mb$ has $24$ squares,
+\[y^-\!\times[-1,1],\ \ [1,2]\times[-1,1]\times0,\ \ 1\times[-1,0]\times[0,1],\ \ 1\times[0,1]\times[-1,0],\ \ 2\times[-1,0]\times[-1,0],\ \ 2\times[0,1]\times[0,1].\]
+Along $y^-$ its two sides lie above and below $y$. At $(1,0,0)$ the upper side turns to the outside of the rectangle and the lower one to the inside; at $(2,0,0)$ the outer side turns down and the inner one up. So $\Mb$ is a M\"obius band with core $y$. Its boundary is one closed path $c$ of $28$ edges, homotopic to $y^2$ in $\Mb$. The surface $\An$ has $20$ squares: the strip $y^-\!\times[-1,0]$, the five squares of $([0,3]\times[0,2]\setminus[1,2]\times[0,1])\times1$, and
+\[[1,2]\times1\times[0,1],\ \ 1\times[0,1]\times[0,1],\ \ 1\times[0,1]\times[-1,0],\ \ 1\times[-1,0]\times[0,1],\ \ [1,2]\times[-1,0]\times0,\ \ 2\times[-1,0]\times[-1,0].\]
+Glued one after another in this order, the last $11$ squares form a disc, and the strip joins two edges of its boundary, those from $(1,0,0)$ and $(2,0,0)$ straight down. The free edges are those of $y$ and $c$. So $\An$ is an annulus with boundary curves $y$ and $c$. They run in parallel along the strip, so $c$ is homotopic to $y$ in $\An$. Both surfaces contain the edge $\mathsf s$ from $(3,2,0)$ to $(3,2,-1)$, which joins $y$ and $c$.
+
+\paragraph{The complex $K$.} The last factor is now the direction $a_4$. Let
+\[K_0=(\Mb\times0)\cup\bigl((y\cup c)\times[0,1]\bigr)\cup(\An\times1),\qquad D_b=\mathsf s\times[0,1],\qquad D_y=(y\times[-1,0])\cup(R'\times(-1)),\]
+where $R'\subset\R^3$ is the disc with boundary $y$ made of the walls $y\times[-1,0]$ and the floor $[0,3]\times[0,2]\times(-1)$. $K_0$ is a M\"obius band with an annulus from its core to its boundary. So it is a $K(B_0,1)$: with the base point $q=(3,2,0,0)$ and a suitable direction of the loop $b=\bd D_b$ we have $byb^{-1}=y^2$. $D_y$ is a disc with boundary $y\times0$. Let $K=K_0\cup D_y\cup D_b$.
+
+\begin{lemma}\label{lem:U}
+$\mathcal U=S^4\setminus K$ is equivalent to a circle. A small circle around $D_y$ generates $\pi_1(\mathcal U)=\Z$, and a small circle around $D_b$ is trivial in it.
+\end{lemma}
+\begin{proof}
+$K$ lies in $S^3\times[-2,2]$, and $S^4$ is this with two balls added. From the sphere $S^3$ at the height $a_4$ we remove
+\[R'\text{ at }-1;\quad y\text{ between $-1$ and $0$};\quad\Mb\text{ at }0;\quad y\cup c\cup\mathsf s\text{ between $0$ and $1$};\quad\An\text{ at }1;\]
+and nothing elsewhere. If one takes an open square with a free edge, or an open edge with a free corner, away from a complex, then the complement does not change up to equivalence. So $S^3\setminus R'$ is contractible, and $S^3\setminus\Mb\to S^3\setminus y$ is an equivalence.
+
+\emph{Below $0$.} The part of $\mathcal U$ below $0$ is a ball and $S^3\setminus y$ (times an interval), glued along the contractible $S^3\setminus R'$. So $S^3\setminus y$ is equivalent to it, and so is $S^3\setminus\Mb$ at height $0$. So $\mathcal U$ is equivalent to its part $\mathcal U_+$ above $0$. \emph{Above $0$.} $\An$ without $y$, $c$ and $\mathsf s$ is an open disc. So $S^3\setminus(y\cup c\cup\mathsf s)$ is, up to homotopy, $S^3\setminus\An$ with one arc attached, which crosses $\An$ once. A ball is glued on along $S^3\setminus\An$, which is connected. So $\mathcal U_+$ is equivalent to a circle. Its generator goes once around a square of $\An\times1$: it crosses $\An$ at a height between $0$ and $1$ and comes back above $1$.
+
+\emph{The small circles.} $\Mb$ cut along $y$ is an annulus with boundary $c-2y$. The other annulus of $K_0$ has boundary $c-y$. So their difference, minus $D_y$, is a $2$-cycle in $K$ with coefficient $\pm1$ on $\An\times1$ and on $D_y$, and $0$ on $D_b$. The linking number with it is $\pm1$ on the generator, so it is an isomorphism $\pi_1(\mathcal U)\to\Z$. It is $\pm1$ on the circle around $D_y$ and $0$ around $D_b$.
+\end{proof}
+
+\paragraph{The tube, and $L_1$.} Let $g$ be the path $(2,1),(2,0),(4,0),(4,-1),(1,-1)$ in the plane of $(a_2,a_4)$, with straight pieces, and let $\mathcal T$ be the set of all points with $a_1\in[3,4]$, $a_3\in[-1,0]$, $(a_2,a_4)\in g$. This is a $3$-ball made of $7$ cubes. As $a_1\le3$ on $K$, it meets $K$ exactly in its sides $D_b$, over the first piece of $g$, and $Q_y=3\times[1,2]\times[-1,0]\times(-1)$, a square of $D_y$, over the end of $g$. Let $L_1$ be $K\cup\bd\mathcal T$ without the open squares $D_b$ and $Q_y$. So $L_1$ is $K_0$ with an annulus glued on, from $y\times0$ to $b$. Let $x$ be the loop through $q$ that crosses this annulus once, the boundary of the rectangle $3\times[2,4]\times0\times[-1,0]$. Then $xy^{\pm1}x^{-1}=b$. If the sign is $-1$, write $y$ for $y^{-1}$; the relation $byb^{-1}=y^2$ does not change. So $L_1$ is a $K(A,1)$.
+
+\paragraph{The complex $L$.} The rectangle meets $L_1$ only in its boundary $x$. The curve $y\times1$, homotopic to $y\times0$ in $L_1$, bounds the disc $(y\times[1,2])\cup([0,3]\times[0,2]\times0\times2)$, which meets $L_1$ only in $y\times1$. We join the two discs by a tube. Let $\mathcal T'$ be the ball of the six cubes $3\times[3,4]\times[0,1]\times[-1,2]$ and $[2,3]\times[1,4]\times[0,1]\times2$. It meets the first disc exactly in $Q'=3\times[3,4]\times0\times[-1,0]$, the second exactly in $Q''=[2,3]\times[1,2]\times0\times2$, and $L_1$ only in edges of $Q'$, because on $L_1$ we have $a_4\le1$, and $a_3,a_4\le0$ where $a_2\ge3$. Let $L$ be the union of $L_1$, the two discs and $\bd\mathcal T'$, without the open squares $Q'$, $Q''$. Of the first disc the square $3\times[2,3]\times0\times[-1,0]$ is left. It meets $\bd\mathcal T'$ in one edge, and the other three edges of it and of $Q'$ form the curve $x$. So $L$ is $L_1$ with an annulus glued on, from $x$ to $y\times1$. As $x$ and $y$ have infinite order, $L$ is a $K(\Ah,1)$, and $L_1\to L$ induces $A\to\Ah$.
+
+\paragraph{The piece and the new piece.} First we make a thin smooth neighbourhood $\mathcal N$ of $K$. For a small $\varepsilon'>0$ let $\mathsf t:\R\to[0,1]$ be smooth and even with period $1$, $0$ at distance at most $\varepsilon'$ from the integers, $1$ at distance at least $2\varepsilon'$, and with $\mathsf t'\ne0$ where $0<\mathsf t<1$. For $a\in\R^4$ choose for each coordinate $a_i$, independently, with probability $\mathsf t(a_i)$ the open unit interval that contains it, and otherwise the nearest integer. The product is a random open cube. Let $F(a)$ be the probability that it lies in $K$, and $\mathcal N=\{F\ge\frac12\}$. Where $0<F<1$, some coordinate matters, and $F$ grows with positive speed if this coordinate moves to the nearest integer. So $\mathcal N$ is a smooth compact manifold. In the maximum norm it lies between the $\varepsilon'$- and the $2\varepsilon'$-neighbourhood of $K$. Stretching the coordinates near the integers shows that $K\to\mathcal N$ and $\mathcal U'=S^4\setminus\operatorname{int}\mathcal N\to\mathcal U$ are equivalences. Over the points of a square of $K$ at distance at least $2\varepsilon'$ from its edges, $\mathcal N$ is a product with a smooth disc $D$ in the orthogonal plane.
+
+Let $\varepsilon>0$ be small, and choose $\varepsilon'$ after $\varepsilon$. Let $d_y\subset Q_y$ and $d_b\subset D_b$ be smooth discs that fill these squares up to a margin between $\varepsilon/2$ and $\varepsilon$. So $\mathcal N$ contains $d_y\times D$ and $d_b\times D$. Replace $g$ by a smooth path that differs from it only at distance less than $\varepsilon/4$ from its corners; this unfolds $\mathcal T$ to a smooth box. In it take a solid tube $d\times[0,1]$ from $d_y$ to $d_b$ that fills $\mathcal T$ up to a margin less than $\varepsilon$, leaves them at right angles and has $a_1>3$ in between. So it meets $K$ only in its ends. Put
+\[V=\bigl(\mathcal N\setminus(d_y\cup d_b)\times D\bigr)\cup\bd d\times[0,1]\times D,\qquad\Vo=\mathcal U'\cup d\times[0,1]\times\bd D,\]
+with smoothed corners. The first is taken in $\R^4$, with a thin neighbourhood of the tube $\bd d\times[0,1]$. The second is an abstract manifold, glued along $d\times\{0,1\}\times\bd D=(d_y\cup d_b)\times\bd D$. This makes sense: along $\bd d$ the directions ``into the solid tube'' and ``normal to it'' of the discs $D$ over $d_y$ and $d_b$ turn into ``outwards from the tube'' and ``normal to it'', in the same way at all points of $\bd d$. So the gluing along $\bd d$ extends over $d$.
+
+\begin{lemma}\label{lem:V}
+(a) $V$ is a thin neighbourhood of $L_1'=(K\setminus(d_y\cup d_b))\cup\bd d\times[0,1]$, and there is a homeomorphism $i:L_1'\to L_1$ that moves all points by less than a constant times $\varepsilon$. So $V$ is a $K(A,1)$. (b) $\Vo$ is a compact orientable smooth $4$-manifold, equivalent to a circle, and $\bd\Vo=\bd V$ is connected. (c) The maps $\pi_1(\bd V)\to\pi_1(V)=A\to A/A'=\Z$ and $\pi_1(\bd V)\to\pi_1(\Vo)=\Z$ are onto and agree, for one choice of the generators.
+\end{lemma}
+\begin{proof}
+(a) Push the tube and the margins of $Q_y$ and $D_b$ to $\bd\mathcal T$ without the open squares $Q_y$ and $D_b$. (b) Both boundaries are $\bigl(\bd\mathcal U'\setminus(d_y\cup d_b)\times\bd D\bigr)\cup\bd d\times[0,1]\times\bd D$. This is connected, because $\bd\mathcal U'$ is a connected $3$-manifold: $\mathcal N$ and $\mathcal U'$ are connected and $H_1(S^4)=0$. Up to homotopy $\Vo$ is $\mathcal U$ with a cylinder $\bd D\times[0,1]$ glued on, by Lemma~\ref{lem:U} at one end by an equivalence $\bd D\to\mathcal U$ and at the other by a map that is homotopic to a constant. So $\Vo$ is a circle up to homotopy, and its generator passes once through the cylinder. (c) Count with signs how often a loop crosses $\bd d\times\frac12\times D$ in $V$, or $d\times\frac12\times\bd D$ in $\Vo$. For loops in $\bd V$ both are the number of crossings of the torus $\bd d\times\frac12\times\bd D$. In $V$ this number is $0$ on $y$ and $b$ and $\pm1$ on $x$, so it is the map to $A/A'$. In $\Vo$ it is the isomorphism of (b). A loop in $\bd V$ can cross the torus once, because $\bd V$ without the torus is connected. So the maps are onto. As $V$ is orientable, so is $\bd\Vo$, and by (c) so is $\Vo$.
+\end{proof}
+
+\paragraph{Triangles.} From now on all coordinates are multiplied by $2$, in all sets of this section. So $L$ and $L_1$ consist again of unit squares. Cut each of these into four triangles from its centre. \emph{Then $L$ is flag}: two centres are never joined, and three lattice points are never pairwise joined. \emph{$L_1$ is a full subcomplex}: a centre in $L_1$ belongs to a square in $L_1$, and a new unit edge of $L$ has the middle of an old edge or square as one of its ends, and if this middle is in $L_1$, so is the old edge or square.
+
+\begin{lemma}\label{lem:move}
+Let $J_t:L_1\to\R^4$, $0\le t\le1$, be injective, linear in $t$ and linear on the simplices of a triangulation of $L_1$, and let $J_0$ be the inclusion. For each neighbourhood $O$ of $J_1(L_1)$ there is a diffeomorphism $\Delta$ of $\R^4$ with $\Delta(V)\subset O$ that is on $L_1'$ as near to $J_1i$ as we like, if $\varepsilon$ is small and $V$ is thin enough.
+\end{lemma}
+\begin{proof}
+The velocity $\dot J(\xi)=J_1(\xi)-J_0(\xi)$, as a function of the point $J_t(\xi)$, is Lipschitz with a constant $c$ that does not depend on $t$: as $J_t$ is injective and linear on finitely many simplices, and $[0,1]$ is compact, the $J_t^{-1}$ have a common Lipschitz constant. In each coordinate $\min_\xi\bigl(\dot J(\xi)+c\,|p-J_t(\xi)|\bigr)$ extends it to $p\in\R^4$, continuously in $t$. Cut this field off far away, and smooth it by a convolution. The constants stay bounded, and the error is as small as we like. So the flow of the smooth field moves the points of $L_1$ as near to their paths as we like. This flow is Lipschitz, so for small $\varepsilon$ it moves $\xi\in L_1'$ near to $J_1(i(\xi))$.
+\end{proof}
+
+\section{Planes and a polytope in \texorpdfstring{$\R^6$}{R6}}\label{sec:planes}
+
+Let $X=V(L)$. For a small $\kappa>0$ let $\kappa_v=0$ for lattice points and $\kappa_v=\kappa$ for centres $v$. For $v\in X$ and $(a,z)\in\R^4\times\CC$ put
+\begin{gather*}
+\omega_v(a)=|a-v|^2+\kappa_v+iG(a-v),\qquad w_v=z-\omega_v(a),\qquad E_v=\{w_v=0\},\\
+G(a)=\eta\,(4a_1a_2-4a_3a_4+5a_1a_3+5a_2a_4+8a_1a_4+8a_2a_3),
+\end{gather*}
+where $\eta>0$ is chosen in Section~\ref{sec:place}. If $z-|a|^2-iG(a)$ is taken as a coordinate in place of $z$, then all $w_v$ are affine functions on $\R^6$. ``Affine'' and ``convex'' refer to these coordinates. For a set $S\subset X$ let $E_S=\bigcap_{v\in S}E_v$.
+
+\begin{lemma}\label{lem:planes}
+If $\kappa$ is small, then there is $\mu>0$, independent of $\eta$, such that for every simplex $S$ of $L$ there is a point $p_S=(a_S,z_S)\in E_S$ with $-\re w_u(p_S)\ge\mu$ for all $u\in X\setminus S$. The $a_S$ do not depend on $\eta$. The $w_v$, $v\in S$, map $\R^6$ onto $\CC^S$.
+\end{lemma}
+\begin{proof}
+We need $a$ such that $\omega_v(a)$ is the same number for all $v\in S$, and such that $\re\omega_u(a)$ is larger by $\mu$ for the other $u$. For a vertex take $a=v$. For a lattice edge take its midpoint; $G(a)=G(-a)$, and the centres of the squares at this edge are farther by $\kappa$. For a triangle let the corners be $0$, $e_i$ and the centre $\frac12(e_i+\varsigma e_j)$, $\varsigma=\pm1$, and let $k,m$ be the other two directions. The real parts are equal exactly if $a_i=\frac12$ and $a_j=\varsigma\kappa$. For the centre $\frac12(e_i+\varsigma'e_n)$ of another square at the edge from $0$ to $e_i$ the real part is larger by $\kappa-\varsigma'a_n$. This is $2\kappa$ for $n=j$, and positive for $n=k,m$ if $|a_k|,|a_m|<\kappa$. All other vertices are farther by a fixed amount. Let $G_{ij}$ be the coefficient of $a_ia_j$ in $G$. The imaginary parts are equal exactly if
+\[\varsigma\kappa G_{ij}+G_{ik}a_k+G_{im}a_m=0\qquad\text{and}\qquad G_{jk}a_k+G_{jm}a_m=0 .\]
+With $\Delta_{ij}=G_{ik}G_{jm}-G_{im}G_{jk}$ this gives $|a_k|=\kappa|G_{ij}G_{jm}/\Delta_{ij}|$ and $|a_m|=\kappa|G_{ij}G_{jk}/\Delta_{ij}|$. For $\eta=1$ the number $|\Delta_{ij}|$ is $64-25=39$ for $\{i,j\}=\{1,2\},\{3,4\}$; it is $64+16=80$ for $\{1,3\},\{2,4\}$, and $25+16=41$ for $\{1,4\},\{2,3\}$. The two products are $20,32$; $20,40$; and $32,40$. So both quotients are less than $1$, for every $\eta$. As $\Delta_{ij}\ne0$, the three $w_v$ are independent. For an edge to a centre take the middle of $p_{S'}$ and $p_{S''}$ for the two triangles at it.
+\end{proof}
+
+Let $0<\varepsilon_0<\mu$, and let $P_0$ be given by $\re w_v\le\varepsilon_0$ for all $v$, $\re w_v+\re w_u\le-\varepsilon_0$ for all $v\ne u$ that are not joined in $L$, and a large bound. This is a compact convex polytope with all $p_S$ in its interior.
+\begin{enumerate}[label=(\Alph*)]
+\item For every simplex $S$ of $L$, also the empty one, the $w_v$, $v\in S$, map $\R^6$ onto $\CC^S$, and $E_S$ meets the interior of $P_0$.
+\item If $v\ne u$ are not joined, then no point of $P_0$ has both $w_v$ and $w_u$ in $[0,\infty)$. So $E_S\cap P_0=\emptyset$ if $S$ is not a simplex.
+\end{enumerate}
+
+\paragraph{The complement of the planes.} For $0<\zeta<\frac\pi2$ let $\Sec(\zeta)=\{0\}\cup\{|\arg w|\le\zeta\}\subset\CC$, a convex cone. Let $\mathsf k:\CC\setminus0\to\R/\Z$ be $\frac12+\arg(w)/2\zeta$ in this cone and $0$ outside. So $\mathsf k$ has degree $1$ on circles around $0$, and $\mathsf k(w)\ne0$ exactly if $|\arg w|<\zeta$.
+
+\begin{lemma}\label{lem:compl}
+Let $\Omega\subset\R^d$ be bounded, open and convex, $\Delta$ a finite flag complex, and $w_v:\R^d\to\CC$ affine for $v\in V(\Delta)$. Suppose that (A) holds for $\Delta$ and $\Omega$, and that for $v\ne u$ not joined no point of the closure of $\Omega$ has both $w_v$ and $w_u$ in $\Sec(\zeta)$. Then $\Phi=(\mathsf k(w_v))_v$ is an equivalence from $\Omega\setminus\bigcup E_v$ to $\Sal(\Delta)$.
+\end{lemma}
+\begin{proof}
+The nonzero coordinates of $\Phi$ belong to pairwise joined vertices, so $\Phi$ maps to $\Sal(\Delta)$. Induction on $|V(\Delta)|$. Let $v$ be a vertex, $\Lambda=\Lk v$ and $\Delta'=\Delta-v$. For $O\subset\Omega$ let $O^*$ be $O$ without the $E_u$, $u\in\Lambda$. (1) \emph{If $O\subset\Omega$ is given by $w_v\in\mathcal D$, with $\mathcal D$ open and convex and $0$ in its closure, then $O$ satisfies (A) for $\Lambda$}: near a point of $E_{S\cup v}\cap\Omega$ the function $w_v$ takes all values near $0$ on $E_S$. So by induction $O^*\to\Sal(\Lambda)$ is an equivalence.
+
+Cover $\Sal(\Delta)$ by $\{t_v\notin[\frac14,\frac34]\}$ and $\{t_v\ne0\}$, and use (G). The preimages are $X_1=\{w_v\notin\Sec(\zeta/2)\}$ and $X_2=\{w_v\neq0,|\arg w_v|<\zeta\}$, always without all $E_u$. \emph{$X_2$ and the two halves of $X_1\cap X_2$} are given by $w_v\ne0$ and an open interval for $\arg w_v$. So they are convex sets without the $E_u$, and only $u\in\Lambda$ matter there. By (1), $\Phi$ is an equivalence from each of them to $\Sal(\Lambda)$ times an interval. \emph{$X_1$.} The part $\{t_v\notin[\frac14,\frac34]\}$ contracts to $\Sal(\Delta')$. By induction $\Phi$ for $\Delta'$ is an equivalence on $X'=\Omega\setminus\bigcup_{u\ne v}E_u$. So we have to show that $X_1\subset X'$ is an equivalence. Let $O$ be the set where $w_v$ has distance less than $r$ from $\Sec(\zeta/2)$. If $r$ is small, only the $E_u$ with $u\in\Lambda\cup v$ meet it. Outside of $\Sec(\zeta/2)$ it is the union of its parts $O_\pm$ in two open half planes. By (1), the maps from $O^*$, $O_+^*$, $O_-^*$ and $O_+^*\cap O_-^*$ to $\Sal(\Lambda)$ are equivalences. So $O_+^*\cup O_-^*\subset O^*$ is an equivalence. As $X'=X_1\cup O^*$ and $X_1\cap O^*=O_+^*\cup O_-^*$, so is $X_1\subset X'$.
+\end{proof}
+
+\paragraph{A polytope with good faces.} Write $P_0=\{\max_jl_j\le1\}$ with affine $l_j$, and for a small $\nu>0$ let
+\[P_1=\Bigl\{\max_jl_j+\nu\sum_{v\in X}\bigl(|\re w_v|+|\operatorname{Im}w_v|\bigr)\le1\Bigr\},\]
+a compact convex polytope in $P_0$ with all $p_S$ in its interior.
+
+\begin{lemma}\label{lem:faces}
+For every proper face $r$ of $P_1$ and every $v$ the set $E_v\cap r$ is empty or a face of $r$.
+\end{lemma}
+\begin{proof}
+If $\re w_v$ took both signs on $r$, then it would be $0$ in the middle of two points of $r$ at which it has opposite values. The convex function in the definition of $P_1$ would be less than $1$ there, because $|\re w_v|$ is. So the middle would not lie on $\bd P_1$. The same holds for $\operatorname{Im}w_v$. So $E_v\cap r$ is the set where two affine functions of constant sign are $0$.
+\end{proof}
+
+Now cut off all faces. Let $\Pi$ be a compact convex polytope, and for each proper face $r$ let $m_r$ be an affine function that is at most $1$ on $\Pi$, with equality exactly on $r$. Take numbers $c_0\gg c_1\gg c_2\gg\dots>0$, all small, and let $g_r=1-c_{\dim r}-m_r$.
+
+\begin{lemma}\label{lem:cut}
+(a) If $g_r\ge0$ for all $r$ at a point of $\Pi$, then the $r$ with $g_r=0$ there form a chain. (b) For every chain $\rr=(r_0<\dots<r_j)$ there is a point of $\Pi$ at which $g_r=0$ for $r\in\rr$ and $g_r>0$ for $r\notin\rr$. The $g_r$, $r\in\rr$, are independent.
+\end{lemma}
+\begin{proof}
+We use: (1) \emph{if $\mathsf u,\mathsf v\ge0$ are affine on a polytope and $\mathsf v=0$ implies $\mathsf u=0$, then $\mathsf u\le\mathrm{const}\cdot\mathsf v$}; compare them at the vertices. The constants are fixed before the $c_i$. (a) Let $g_r=g_{r'}=0$, with $r,r'$ not comparable, and $q=r\cap r'$. If $q\ne\emptyset$, then $1-m_q\le\mathrm{const}\,(c_{\dim r}+c_{\dim r'})<c_{\dim q}$ by (1), so $g_q<0$. If $q=\emptyset$, then (1) gives $1\le\mathrm{const}\,(c_{\dim r}+c_{\dim r'})$. Both are false. (b) Take $b_i$ in the relative interior of $r_i$ and $b_{j+1}$ in the interior of $\Pi$. At $b_0+\sum_{i=1}^{j+1}t_i(b_i-b_0)$ the equations $g_{r_i}=0$ say that $c_{\dim r_i}$ is a sum over $n>i$ of positive multiples of $t_n$. They have a solution with $t_1\gg\dots\gg t_{j+1}>0$, where $t_{i+1}$ is about $c_{\dim r_i}$. Let $q\notin\rr$. If $r_0\not\subset q$, then $1-m_q$ is not small. Otherwise let $r_i$ be the largest of the $r$'s in $q$. Then $1-m_q$ is about $t_{i+1}$, so about $c_{\dim r_i}$, much more than $c_{\dim q}$. So $g_q>0$. If $\sum\lambda_i\,dm_{r_i}=0$, evaluate this on $b_1-b_0$: only $m_{r_0}$ is not $1$ at $b_1$, so $\lambda_0=0$. Go on with $b_2-b_0$, and so on.
+\end{proof}
+
+Apply this to $\Pi=P_1$, where $m_r$ is the mean of the functions that define the facets containing $r$. Let $P=\{p\in P_1:g_r(p)\ge0\text{ for all }r\}$, $C_r=P\cap\{g_r=0\}$ and $C_\rr=\bigcap_{r\in\rr}C_r$. All $p_S$ are interior points of $P$.
+
+\smallskip\noindent\textbf{(F)} \emph{The $C_r$ of several faces have a common point exactly if these form a chain. For a chain $\rr$ with largest face $r_j$, and $S$ a simplex of $L$, $C_\rr$ meets $E_S$ exactly if $r_j\subset E_S$. Then there is a point of $C_\rr\cap E_S$ with $g_r>0$ for all $r\notin\rr$, and the functions $g_r$, $r\in\rr$, and $w_v$, $v\in S$, are independent.}
+
+\smallskip\noindent For $S$ apply Lemma~\ref{lem:cut} to $\Pi=E_S\cap P_1$, with the same $c_i$. By Lemma~\ref{lem:faces} its proper faces are the faces $r$ of $P_1$ with $r\subset E_S$. For $r\not\subset E_S$ the face $q=E_S\cap r$ is empty or of smaller dimension. So by (1) on $\Pi$, $1-m_r$ is at least a constant times $1$ or $c_{\dim q}$ on $E_S\cap P$, and $g_r>0$ there.
+
+\smallskip For a proper face $r$ of $P_1$ let $S(r)=\{v:r\subset E_v\}$. By (B) this is empty or a simplex. Let $\mathcal M$ be the set of all $r$ with $S(r)\ne\emptyset$. If $r<r'$, then $S(r')\subset S(r)$. $\mathcal M$ is not empty: it contains the proper faces of the $4$-dimensional polytope $E_v\cap P_1$.
+
+\section{A 5-manifold made of tubes}\label{sec:tubes}
+
+Let $D(\varrho)\subset\CC$ be the open disc of radius $\varrho$.
+
+\begin{lemma}\label{lem:tubes}
+There are $\rho_1>0$ and, for each nonempty simplex $S$ of $L$, a smooth open embedding $H_S(e,t)\in\R^6$, linear in $t$, for $e$ near $E_S\cap P$ in $E_S$ and $t\in D(\rho_1)^S$, with $H_S(e,0)=e$ and
+\begin{enumerate}[label=(\arabic*)]
+\item $w_v(H_S(e,t))=t_v$ for $v\in S$;
+\item $H_S(H_T(e,t''),t')=H_T(e,t'+t'')$ for $S\subset T$, $t'\in D(\rho_1)^S$, $t''\in D(\rho_1)^{T\setminus S}$;
+\item if $g_r<\rho_1$ at $e$ or at $H_S(e,t)$, then $g_r$ is the same at both points. So $H_S(e,t)\in P$ exactly if $e\in P$;
+\item if $p\in P$ and $|w_v(p)|<\rho_1$ for all $v\in S$, then $S$ is a simplex and $p$ is in the image of $H_S$.
 \end{enumerate}
 \end{lemma}
 \begin{proof}
-(a) A largest coordinate is positive, and $q$ is onto. (c) is Lemma~\ref{lem:q}(a). (b) Write $x\in\bd\Theta$ as the sum of $\lambda_r(q(x))\,x_r$ over the vertices $r$ of $\mathcal K$, where $x_r$ lies over the vertex $r$: collect the vertices of the simplex of $x$ by their images. For $x\in F_s$ multiply the coordinates $\lambda_r$ with $r\notin s$ by $1-t$, normalize the sum to $1$, and keep all $x_r$. The coordinates $\lambda_r$ with $r\in s$ are equal on $F_s$ and stay equal and largest, so this is a deformation inside $F_s$. It ends in $q^{-1}(b)$, where $b$ is the barycentre of $s$, and does not move the points of $q^{-1}(b)$. The point $b$ lies in the interior of the simplex $r_k$ of $K_1$, and the $\bd B_y$ are subcomplexes, so $S(b)=S(r_k)$. By Lemma~\ref{lem:q}(b), $F_s$ is connected and a $K(\Z^{S(r_k)},1)$, with the orbits of the $S^1_y$ as a basis of $\pi_1$. By Lemma~\ref{lem:KC}, $e$ maps this basis to the vectors $e_y$. The same holds for $F_{r_k}$, with the same vectors. So the inclusion is an isomorphism.
+Let $H_S(e,t)=e+\sigma_e(t)$ with linear maps $\sigma_e:\CC^S\to\R^6$, smooth in $e$, such that $dw_v(\sigma_e(t))=t_v$ for $v\in S$ and $dg_r\circ\sigma_e=0$ for all $r$ with $g_r(e)$ small. By (F) such $\sigma_e$ exist locally, and they form an affine space. Go down with $|S|$. On the images of the $H_T$, $T\supsetneq S$, condition (2) prescribes $\sigma$, and these prescriptions agree. Extend them, from slightly smaller neighbourhoods of the $E_T$, by a partition of unity. For small $\rho_1$ we get open embeddings, and (4) holds by compactness.
 \end{proof}
 
-\begin{lemma}[local form]\label{lem:local}
-Let $\mathcal K$ be a finite simplicial complex, $P'$ a compact polyhedron and $q:P'\to\mathcal K$ a map that is simplicial for some triangulation of $P'$; define $F_r\subset P'$ as above. Let $X\supset P'$ be a space, and $x$ a point of $P'$ near which $X$ is a manifold with boundary and this boundary is $P'$. Then the space
-\[(\Z/2)^{V(\mathcal K)}\times X/\!\sim,\qquad(g,z)\sim(g',z)\text{ if $g-g'$ lies in the span of the $r$ with $z\in F_r$,}\]
-is a manifold without boundary near the images of $x$.
+Let $\pi_S(H_S(e,t))=e$. From (2) and (4) we get for $u\notin S$ and $p$ in $P$ and in the image of $H_S$:
+\begin{equation}\label{eq:far}
+|w_u(p)|<\rho_1\text{ exactly if }|w_u(\pi_S(p))|<\rho_1,\text{ and then }w_u(p)=w_u(\pi_S(p)).
+\end{equation}
+
+\paragraph{The circles.} For $p\in P$ with $|w_v(p)|<\rho_1$ and $t\in\R/\Z$ let $t\act vp=H_v(\pi_v(p),e^{2\pi it}w_v(p))$. These circle actions commute. They keep all $|w_u|$ that are less than $\rho_1$, all such $w_u$ with $u\ne v$, and all $g_r$ that are less than $\rho_1$. So they keep $P$ and all $C_r$.
+
+\paragraph{The manifold.} Let $0<\rho\le\rho_1/4$. Let $\psi:[0,\infty)\to[0,1]$ have $\psi(0)=1$, $\psi'<0$ on $(0,\rho)$ and $\psi=0$ on $[\rho,\infty)$, with $\psi(|w|)$ smooth on $\CC$. Put $\tau_v(p)=2\psi(|w_v(p)|)$ and
+\[\Theta=\Bigl\{p\in P:\sum_{v\in X}\tau_v(p)=1\Bigr\}.\]
+$\Theta$ does not meet the $E_v$. By (4) the $v$ with $\tau_v(p)>0$ form a simplex. So $\tau=(\tau_v)_v$ is a map $\Theta\to|L|$. At most three $\tau_v(p)$ are positive, so $\frac13\le\tau_v(p)\le1$ for one of them. If $|t_v|$ grows in $H_v(e,t_v)$, then $\tau_v$ gets smaller with nonzero speed, and the other $\tau_u$ and the small $g_r$ do not change. So $\Theta$ is a compact smooth orientable manifold of dimension $5$ with corners, transverse to all $C_\rr$. The circles keep it.
+
+Choose $\zeta$ such that no $p\in P$ has both $w_v$ and $w_u$ in $\Sec(\zeta)$ for $v\ne u$ not joined, by (B), and $\rho$ so small that for such $v,u$ no $p\in P$ has $|w_v|<\rho$ and $w_u\in\Sec(\zeta)$. For a simplex $S$ let $\Theta_S=\{p\in\Theta:\tau_v(p)>0\text{ for all }v\in S\}$. Then $\Phi=(\mathsf k(w_v))_v$ maps $\Theta$ to $\Sal(L)$ and $\Theta_S$ to $\Sal(\St S)$.
+
+\begin{lemma}\label{lem:Theta}
+$\Phi:\Theta_S\to\Sal(\St S)=(\R/\Z)^S\times\Sal(\Lk S)$ is an equivalence. So $\Theta$ is a $K(C,1)$, $\Phi$ induces $e$, and $\tau$ induces $C\to\Ah$. If $0<|w_v(p)|<\rho$, then the circle $t\mapsto t\act vp$ in $\Theta$ is conjugate in $C$ to a $t_{\tilde v}$ with $\tilde v$ over $v$.
 \end{lemma}
 \begin{proof}
-Let $x$ be in $F_r$ exactly for $r$ in $s=\{r_0,\dots,r_k\}$. Let $O$ be the set of $z\in P'$ with $\lambda_r(q(z))>0$ for all $r\in s$. Change only the ratios of these $k+1$ coordinates and keep their sum, all other coordinates and all $z_r$. This gives a homeomorphism of $O$ with (open simplex of the ratios) $\times\,O_1$. At $x$ all ratios are equal. So $x$ has a neighbourhood $\R^k\times O_2$ in $P'$, where $\R^k$ is a small open ball of ratios around the centre and $O_2$ is open in $O_1$. Take it so small that it is an open part of the boundary of $X$ with a collar, and that no other $F_r$ meets it. In it $F_{r_i}$ is (the sector where the $i$-th ratio is largest) $\times\,O_2$. So $x$ has the neighbourhood $\R^k\times[0,1)\times O_2$ in $X$. Near the origin $\R^k\times[0,1)$ with its $k+1$ sectors at the bottom is $[0,\infty)^{k+1}$ with its $k+1$ faces: project along $(1,\dots,1)$. After reflection we get near $x$ the space $\R^{k+1}\times O_2=\R\times(\R^k\times O_2)$, which is $\R$ times an open part of the boundary of $X$. ($O_2$ itself need not be a manifold.)
+By \eqref{eq:far}, $H_S$ identifies $\Theta_S$ with the set of all $(e,t)$ for which $e$ lies in $V_S=\{e\in E_S\cap P:\sum_{u\notin S}\tau_u(e)<1\}$ and the numbers $2\psi(|t_v|)$, $v\in S$, are positive with the sum $1-\sum_{u\notin S}\tau_u(e)$. So $(e,t)\mapsto(e,(\arg t_v)_v)$ is an equivalence $\Theta_S\to V_S\times(\R/\Z)^S$: its fibres are open simplices.
+
+Let $V_S^+$ be $E_S\cap P$ without the $E_u$, $u\in\Lk S$. The other $E_u$, $u\notin S$, do not meet it. \emph{$V_S\subset V_S^+$ is an equivalence:} let all $|w_u|$ with $0<|w_u|<\rho$ grow with positive speed, along the maps $H_{S\cup u}$, with a cut-off between $\rho$ and $2\rho$. These motions commute and keep $P$. They map $V_S$ into itself, and every compact set comes into $V_S$. \emph{$\Phi:V_S^+\to\Sal(\Lk S)$ is an equivalence:} for the interior of $P$ this is Lemma~\ref{lem:compl}, applied in $E_S$ to $\Delta=\Lk S$. The boundary does not matter, because by (F) there is a vector field on $E_S\cap P$ that is tangent to all $E_u$ and along which each $g_r$ grows where it is $0$.
+
+The homotopy $H_S(e,\lambda t)$, $\lambda$ from $1$ to $0$, applied only to the coordinates $\mathsf k(w_u)$ with $u\notin S$, shows that $\Phi$ on $\Theta_S$ is homotopic to the product of $V_S\to\Sal(\Lk S)$ with maps $\arg t_v\mapsto\mathsf k(t_v)$ of degree $1$. So it is an equivalence. $\Theta$ is the union of the open sets $\Theta_v$, with the intersections $\Theta_S$, and the maps $\Phi$ commute with the inclusions. So $\Theta$ is equivalent to $Y$, and Lemma~\ref{lem:Y} applies. The circle is that of the coordinate $v$ in $\Sal(\St v)$.
 \end{proof}
 
-\section{The bundle over the circle}\label{sec:bundle}
+\begin{lemma}\label{lem:torus}
+Let $\rr$ be a chain with largest face $r_j$, let $S=S(r_j)$, and let $\rho$ be small. If $S=\emptyset$, then $\Theta\cap C_\rr=\emptyset$. Otherwise $(\arg w_v)_{v\in S}$ is an equivalence $\Theta\cap C_\rr\to(\R/\Z)^S$, and $e$ maps $\pi_1(\Theta\cap C_\rr)=\Z^S$ injectively, a basis to the basis vectors of $\Z^{V(L)}$ that belong to $S$.
+\end{lemma}
+\begin{proof}
+By (F), $E_v\cap C_\rr=\emptyset$ for $v\notin S$. So $|w_v|\ge\rho$ on $C_\rr$ for these $v$ if $\rho$ is small. Let $S\ne\emptyset$, and let $p_0\in C_\rr\cap E_S$ be the point from (F). Let $\emptyset\ne T\subset S$ and $C'=C_\rr\cap E_T$, a compact convex set. \emph{On $C'$ without the $E_v$, $v\in S\setminus T$, the map $(\arg w_v)_{v\in S\setminus T}$ to the torus is an equivalence:} contract $C'$ towards $p_0$. This multiplies all $w_v$, $v\in S$, by the same positive number. Near $p_0$ the set $C'$ is a product with the coordinates $w_v$, by (F). As in the last proof it follows that $(\arg w_v)_{v\in S}$ is an equivalence $\Theta_T\cap C_\rr\to(\R/\Z)^S$. The $\Theta_v\cap C_\rr$, $v\in S$, cover $\Theta\cap C_\rr$. So the first claim follows from (G) for the map to $(\R/\Z)^S\times|S|$. For $v\in S$ the function $\mathsf k(w_v)$ has degree $1$ in $\arg w_v$. For $u\notin S$ the function $w_u$ has no zero on the convex set $C_\rr$, so $\mathsf k(w_u)$ is homotopic to a constant there.
+\end{proof}
 
-Identify $\R/\Z$ with the boundary of a square, with constant speed. Then the addition in $\R/\Z$ and the actions $t\act yx$ are semialgebraic. The sets $\Theta$, $\iota(L_1)$ and $F_r$ are compact polyhedra.
+\section{The manifold \texorpdfstring{$W$}{W} and the diffeomorphism \texorpdfstring{$\beta$}{beta}}\label{sec:W}
 
 \begin{lemma}\label{lem:h}
-There is a continuous semialgebraic map $h:\Theta\to\R/\Z$ in the class $h$ such that
-\begin{enumerate}[label=(\alph*)]
-\item $h(t\act yx)=h(x)+t$ for all $y$, all $t$ and all $x$ with $d_y(x)\le\frac3{16}$, and
-\item $h=0$ on $\iota(L_1)$.
-\end{enumerate}
+There is a smooth map $h:\Theta\to\R/\Z$ in the class $h:C\to\Z$ with $h(t\act vp)=h(p)+t$ whenever $|w_v(p)|<\rho$.
 \end{lemma}
 \begin{proof}
-Start with a PL map $h$ in the class. By Lemma~\ref{lem:copy} and because $l(A)=0$, it lifts on $\iota(L_1)$ to a PL function with values in $\R$. Extend this function to a PL function on $\Theta$ and subtract it. This gives (b). Now treat the vertices $y$ of $L$ one after another. Let $d_y(x)\le\frac7{32}$. Write $x=\tau\act yx^0$ with $\tau\in[0,1]$, where $x^0$ is at the lower left corner of the square in the plane of $y$. By Lemma~\ref{lem:KC}, $h$ has degree $1$ on the orbit of $x$. So $h(\tau\act yx^0)=h(x^0)+n(x^0,\tau)$, where $n(x^0,\cdot):[0,1]\to\R$ is continuous with $n(x^0,0)=0$ and $n(x^0,1)=1$. Let
-\[g(x)=\tau-n(x^0,\tau).\]
-This is well defined and continuous, because it is $0$ for $\tau=0$ and for $\tau=1$. Replace $h$ by $h+\chi(d_y)\,g$, where $\chi$ is piecewise linear, $\chi=1$ on $[0,\frac3{16}]$ and $\chi=0$ from $\frac7{32}$ on. For $d_y(x)\le\frac3{16}$ the new value at $\tau\act yx^0$ is $h(x^0)+\tau$, so (a) holds for $y$. Suppose that $z$ was treated before and $d_z(x)\le\frac3{16}$. The two actions commute and do not change $d_y$ and $d_z$. So $(t\act zx)^0=t\act zx^0$ with the same $\tau$, and $n(t\act zx^0,\cdot)=n(x^0,\cdot)$ by (a) for $z$. So $g$ is invariant under $S^1_z$, and (a) for $z$ is not lost. At a point of $\iota(L_1)$ with $d_y\le\frac7{32}$ we have $\tau=0$ and $g=0$, so (b) is not lost.
+(1) \emph{The part from $\Ah$.} The class $l\in H^1(L;\Z)$ is $0$ on $L_1$. So it is given by integers $n(v,u)=-n(u,v)$ on the edges of $L$, additive on triangles, that are $0$ on the edges of $L_1$. Put $n(v,v)=0$ and
+\[\Lambda(p)=\sum_u\tau_u(p)\,n(v,u)\in\R/\Z\qquad\text{for any $v$ with }\tau_v(p)>0 .\]
+Another $v$ changes this by an integer. $\Lambda$ is $\tau$, followed by a map $|L|\to\R/\Z$ in the class $l$. By Lemma~\ref{lem:Theta} it induces $l$ on $\Ah$ and $0$ on the $t_v$. The circles do not change it.
 
-$g$ is semialgebraic: $n$ is bounded, say $|n|<j$, and its graph is open and closed in the semialgebraic set of all $(x^0,\tau,r)$ with $|r|\le j$ and $r=h(\tau\act yx^0)-h(x^0)$ modulo $1$. So the graph is a union of components of this set.
+(2) \emph{Squeezing the tubes.} Let $\mathsf c:[0,\infty)\to[0,1]$ be smooth, $0$ on $[0,\rho]$ and $1$ from $2\rho$ on. For $v\in X$ let $q_v$ map $H_v(e,t)$ to $H_v(e,\mathsf c(|t|)t)$, and let it be the identity elsewhere. By Lemma~\ref{lem:tubes} the $q_v$ are smooth, commute with each other and with the circles, and map $P$ to itself, and $q_v(t\act vp)=q_v(p)$ if $|w_v(p)|<\rho$. Let $q^u$ be the composition of all $q_v$ with $v\ne u$, and $\hat w_u=w_u\circ q^u$. By \eqref{eq:far}, $\hat w_u=w_u$ where $|w_u|<\rho_1$, and $|\hat w_u|\ge\rho_1$ elsewhere. So $\hat w_u\ne0$ on $\Theta$. If $|w_v(p)|<\rho$, then $\hat w_u(t\act vp)=\hat w_u(p)$ for $u\ne v$ and $\hat w_v(t\act vp)=e^{2\pi it}\hat w_v(p)$.
+
+(3) \emph{Directions.} For $w\in\CC\setminus0$ let $\vartheta=\arg(-w)\in[-\pi,\pi]$. Let $\mathsf j:[-\pi,\pi]\to[-\frac12,\frac12]$ be smooth, odd and monotone, $0$ for $|\vartheta|\le\frac{3\pi}8$ and $\vartheta/2\pi$ near $\pm\pi$. Let $\chi:[0,\infty)\to[0,1]$ be smooth and decreasing, $1$ on $[0,\rho]$, $0$ from $2\rho$ on, with $|\chi'|\le2/\rho$. Put
+\[\operatorname{dir}(w)=\chi(|w|)\,\vartheta/2\pi+(1-\chi(|w|))\,\mathsf j(\vartheta)\in\R/\Z,\qquad h(p)=\Lambda(p)+\sum_{u\in X}\operatorname{dir}(\hat w_u(p)).\]
+$\operatorname{dir}$ is smooth of degree $1$ on $\CC\setminus0$, and $\operatorname{dir}(e^{2\pi it}w)=\operatorname{dir}(w)+t$ for $|w|<\rho$. This gives the last claim. $\operatorname{dir}$ is homotopic to $\mathsf k$, and $q^u$ to the identity such that $w_u$ stays away from $0$. So the sum is homotopic to the sum of the coordinates of $\Phi$. This is $1$ on each $t_v$ and $0$ on $\Ah$.
 \end{proof}
 
-\paragraph{The flow.} Let $\omega:[\frac18,\frac12]\to[0,1]$ be piecewise linear and positive exactly on $[\frac18,\frac3{16})$, and let $\omega_y=\omega(d_y)/\sum_z\omega(d_z)$ on $\Theta$. Let $\phi_t(x)$ be $x$, moved by $t\,\omega_y(x)$ with $S^1_y$, for all $y$ with $\omega_y(x)>0$. The $\omega_y$ do not change along the way, so $\phi$ is a flow on $\Theta$. By Lemma~\ref{lem:h}, $h(\phi_t(x))=h(x)+t$. By Lemma~\ref{lem:q}(a), $q(\phi_t(x))=q(x)$ on $\bd\Theta$. Let
-\[W=h^{-1}(0),\qquad\beta=\phi_1|_W .\]
-Then $(t,x)\mapsto\phi_t(x)$ is a covering $\R\times W\to\Theta$ with group $\Z$, and $\Theta$ is the mapping torus of $\beta$. Write $F'_r=W\cap F_r$ and $F'_s=W\cap F_s$.
+\paragraph{The flow.} For $p\in\Theta$ and $t\in\R$ let $\varphi_t(p)$ be $p$, moved by $t\,\tau_v(p)$ with the circle of $v$, for all $v$ with $\tau_v(p)>0$. The $\tau_v$ do not change. So this is a smooth flow; it keeps all $C_r$, and all $g_r$ that are less than $\rho_1$. As $\sum\tau_v=1$, we have $h(\varphi_t(p))=h(p)+t$. Let
+\[W=h^{-1}(0),\qquad\beta=\varphi_1|_W,\qquad F_r=W\cap C_r,\quad F_\rr=W\cap C_\rr .\]
+$(t,p)\mapsto\varphi_t(p)$ is a covering $\R\times W\to\Theta$ with group $\Z$. So $\Theta$ is the mapping torus of $\beta$.
 
 \begin{proposition}\label{prop:W}
 \begin{enumerate}[label=(\alph*)]
-\item $W$ is a compact connected orientable aspherical $4$-manifold with group $N$ and boundary $W\cap\bd\Theta$, and $\beta$ preserves the orientation.
-\item $\beta$ maps every $F'_r$ to itself. For a suitable lift $\tilde\beta$ to $\Wt$ conjugation by $\tilde\beta$ is $\delta$ or $\delta^{-1}$ on $N$.
-\item Reflecting $W$ in the $F'_r$, as in Lemma~\ref{lem:local}, gives a closed manifold.
-\item The $F'_r$ cover $\bd W$, and $F'_{r_0},\dots,F'_{r_k}$ have a common point exactly if the $r_i$ form a chain $s$. Then $F'_s$ is connected and aspherical, $e$ is injective on $\pi_1(F'_s)$, and $F'_s\to F'_{r_k}$ is an isomorphism on $\pi_1$, where $r_k$ is the largest.
+\item $W$ is a compact connected orientable aspherical smooth $4$-manifold with corners and group $N$. Its boundary is the union of the mirrors $F_r$, $r\in\mathcal M$. The $g_r$ that are $0$ at a point of $W$ are independent on $W$ there.
+\item $\beta$ is an orientation preserving diffeomorphism. It maps each $F_r$ to itself and keeps the $g_r$ that are less than $\rho_1$. For a suitable lift to the universal cover conjugation by $\beta$ is $\delta$ or $\delta^{-1}$ on $N$.
+\item $F_{r_0},\dots,F_{r_j}$, $r_i\in\mathcal M$, have a common point exactly if the $r_i$ form a chain $\rr$. Then $F_\rr$ is connected and aspherical, $e$ is injective on $\pi_1(F_\rr)$, and $F_\rr\to F_{r_j}$ is an isomorphism on $\pi_1$ if $r_j$ is the largest.
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-$h:C\to\Z$ is onto, so $W$ is connected with group $N$. $\Theta$ is locally $\R\times W$; it is orientable, and so are $W$ and the bundle. The monodromy is conjugation by an element of $C$ with $h=\pm1$, so it is $\delta^{\pm1}$ up to an inner automorphism of $N$. As $q\beta=q$ on $\bd W$, $\beta$ maps $F'_r$ to itself.
-
-\emph{$W$ is a manifold, and (c).} Let $x\in W$ and $d_y(x)=\frac18$. In $\{d_y<\frac3{16}\}$ the manifold $\Theta$ is $S^1_y\times(X_y\cap\{d_y<\frac3{16}\})$. At a point of the second factor let $S$ be the set of all $z$ with $d_z=\frac18$. The local form in the proof of Lemma~\ref{lem:Theta}, written for $S\cup\{y\}$ (the same formula holds if $d_y>\frac18$), shows that near this point the second factor is a $4$-manifold with boundary $\bd X_y$. The map $x\mapsto(-h(x))\act yx$ is a homeomorphism from it to $W\cap\{d_y<\frac3{16}\}$, and it commutes with $q$. On $\bd X_y$ the map $q$ is simplicial over $\mathcal K$, by the choice of the triangulations. So Lemma~\ref{lem:local} applies near $x$, with $P'=\bd X_y$. The map $h$ need not be smooth or PL, so for the moment $W$ is only a topological manifold. But $W$ and the $F'_r$ are compact semialgebraic sets. So $W$ has a triangulation in which all $F'_r$ are subcomplexes \cite[Theorem 9.2.1]{BCR}.
-
-\emph{(d)} $F_s$ is invariant under the flow. So $F_s$ is the mapping torus of $\beta$ on $F'_s$. $S(r_k)$ is not empty, and $h$ is $1$ on each $S^1_y$ with $y\in S(r_k)$. So $h$ maps $\pi_1(F_s)=\Z^{S(r_k)}$ onto $\Z$. So $F'_s$ is connected and aspherical with group $\ker h\cap\pi_1(F_s)$. The rest is Lemma~\ref{lem:mirrors}.
+(a) $h$ grows along the flow, which is tangent to all $C_\rr$. So $W$ is a manifold with corners. $h:C\to\Z$ is onto, so $W$ is connected with group $N$, and aspherical. By Lemma~\ref{lem:torus} only $r\in\mathcal M$ occur. Let $g_r(p)=0$ exactly for $r\in\rr$, and let $T$ be the set of all $v$ with $|w_v(p)|\le\rho$. Then $\pi_T(p)\in C_\rr\cap E_T$, so by (F) there are tangent vectors of $E_T$ at $\pi_T(p)$ on which the $dg_r$, $r\in\rr$, take any given values. Move them to $p$ with $H_T$. This keeps all $w_v$, $v\in T$, and the values of the $dg_r$. So the vectors are tangent to $\Theta$. Add multiples of the velocity of the flow, on which the $dg_r$ are $0$, to make them tangent to $W$. (b) The path $\varphi_t(p)$, $0\le t\le1$, belongs to an element of $C$ with $h=\pm1$. So conjugation by $\beta$ is $\delta^{\pm1}$, up to an inner automorphism of $N$. (c) The first claim is (F) with Lemma~\ref{lem:torus}. $\Theta\cap C_\rr$ is the mapping torus of $\beta$ on $F_\rr$, and $h$ is $1$ on each vector of the basis of $\pi_1(\Theta\cap C_\rr)=\Z^{S(r_j)}$. So $F_\rr$ is connected and aspherical, with the group $\ker h\cap\Z^{S(r_j)}$. The rest is Lemma~\ref{lem:torus}, for $\rr$ and for $r_j$ alone.
 \end{proof}
 
-If conjugation by $\tilde\beta$ is $\delta^{-1}$, replace $\beta$ by its inverse. So from now on it is $\delta$.
+If conjugation by $\beta$ is $\delta^{-1}$, replace $\beta$ by its inverse. So from now on it is $\delta$.
 
-\section{A piece of \texorpdfstring{$W$}{W}: the knot exterior times an interval}\label{sec:piece}
+\section{The place of the piece}\label{sec:place}
 
-By Lemma~\ref{lem:h}(b) the copy $\iota(L_1)$ lies in $W$, and in its interior.
+The constants are chosen in this order, each small compared with those before: $\kappa,\mu$; $\eta$; $\varepsilon_0,\nu$, the $c_i$; $\zeta,\rho_1$; $\rho$. Let $J:L_1\to\R^4$ be linear on the simplices of the barycentric subdivision and map the barycentre of $S$ to the point $a_S$ of Lemma~\ref{lem:planes}. Let $L_\#=J(L_1)$.
 
-\begin{proposition}\label{prop:piece}
-There is a compact $4$-manifold $\mathcal B$ in the interior of $W$, with bicollared boundary, that is homeomorphic to $\mathcal X\times[-1,1]$. Its group maps isomorphically to a conjugate in $N$ of some $A(k)$. Moreover $W$ has a triangulation in which $\mathcal B$ and all $F'_r$ are subcomplexes.
-\end{proposition}
-\begin{proof}
-Let $\Psi:B\to\R^6$ be the map $\Psi(x)=\sum_vx_v[v]$. It is injective and linear on each cone of $\mathcal D$. For $\Psi(x)=(p,r)\in\R^5\times\R$ with $r>0$ let $\Pi(x)=p/r$.
-
-(1) \emph{$\Pi$ maps a neighbourhood of $\iota(L_1)$ in $\Theta$ homeomorphically to a neighbourhood of $L_1$ in $\R^5$, and $\Pi\,\iota$ is the identity of $L_1$.} As $[y]+[y']=2\mathbf v_y$, we have $\Psi(\iota(\xi))=2c_\xi\,(\xi,1)$; this is the second claim. For $p$ near $L_1$ let $x(p)$ be the coordinates of $(p,1)$ in the fan of $\mathcal D$. The points of $B$ over the ray of $(p,1)$ are the multiples $r\,x(p)$. Near $\iota(L_1)$ all $x_z,x_{z'}$ are less than $\frac12$, so $d_z=\frac12-\min(x_z,x_{z'})$. So the smallest $d_z(r\,x(p))$ is strictly decreasing in $r$, and exactly one $r=r(p)$ near its value on $L_1$ gives a point of $\Theta$. It depends continuously on $p$.
-
-(2) \emph{The flow goes down in the direction $\mathbf n$.} Let $\eta(x)=\langle\Psi(x),(\mathbf n,0)\rangle$, and $\varepsilon_y=\varepsilon\langle q_y,\mathbf n\rangle>0$. For $y\in L_1$ the place $p_y$ is orthogonal to $\mathbf n$. So $x_y$ and $x_{y'}$ contribute $\varepsilon_y(x_y-x_{y'})$ to $\eta(x)$. In particular $\eta=0$ on $\iota(L_1)$. Let $x\in\Theta$ be near $\iota(L_1)$, and let $\omega_y(x)>0$. Then $d_y(x)<\frac3{16}$, so $y\in L_1$, and $(x_y,x_{y'})$ is near the lower left corner of the square $\{d_y=\text{const}\}$. There $x_y-x_{y'}$ is the length along the square, counted from the corner, positive on the lower side and negative on the left side. The square has length $8d_y$, and $S^1_y$ moves with constant speed. It moves clockwise, as in Figure~\ref{fig:square}: $\theta_y$ has degree $1$, and $\theta_y$ grows along the upper side to the right and then down the right side. So at the lower left corner it moves to the left and then up, and $t\act y$ changes $x_y-x_{y'}$ by $-8d_yt$ for small $t$. It is important that the sign is the same for all $y$. We get
-\begin{equation}\label{eq:down}
-\eta(\phi_t(x))=\eta(x)-t\,\gamma(x),\qquad\gamma(x)=\sum_y8\,\varepsilon_y\,d_y(x)\,\omega_y(x)\ \ge\ \min_y\varepsilon_y>0,
-\end{equation}
-because $d_y\ge\frac18$ and the $\omega_y$ have the sum $1$. The function $\gamma$ is constant along the flow. On the other hand $h(\phi_t(x))=h(x)+t$.
-
-(3) \emph{The piece.} Both $h$ and $\eta$ are $0$ on $\iota(L_1)$. Near $\iota(L_1)$ let $\tilde h$ be the lift of $h$ to $\R$ that is $0$ there. By \eqref{eq:down} the maps
-\[\{h=0\}\to\{\eta=0\},\ x\mapsto\phi_{\eta(x)/\gamma(x)}(x)\qquad\text{and}\qquad\{\eta=0\}\to\{h=0\},\ x\mapsto\phi_{-\tilde h(x)}(x)\]
-are defined near $\iota(L_1)$ in $\Theta$, fix the points of $\iota(L_1)$ and are inverse to each other on suitable neighbourhoods of $\iota(L_1)$. By (1), $\{\eta=0\}$ is there a neighbourhood of $L_1$ in the orthogonal complement $\R^4$ of $\mathbf n$. So a neighbourhood of $\iota(L_1)$ in $W$ is homeomorphic to a neighbourhood of $L_1$ in $\R^4$, where $L_1\subset\R^3\subset\R^4$. A small regular neighbourhood $\mathcal X_1$ of $L_1$ in $\R^3$ is homeomorphic to $\mathcal X$. Let $\mathcal B$ be the part of $W$ that corresponds to $\mathcal X_1\times[-\varepsilon',\varepsilon']$ for a small $\varepsilon'>0$. By Lemma~\ref{lem:copy} the image of $\pi_1(\mathcal B)$ in $N$ is conjugate in $C$ to $A$. By (C) in Section~\ref{sec:N} it is conjugate in $N$ to some $A(k)$.
-
-(4) \emph{The triangulation.} All maps above are semialgebraic, so $\mathcal B$ is a semialgebraic set, like $W$ and the $F'_r$. Use \cite[Theorem 9.2.1]{BCR} again.
-\end{proof}
-
-\begin{lemma}\label{lem:PL}
-A triangulated topological $4$-manifold, with or without boundary, is a PL manifold.
+\begin{lemma}\label{lem:Lsharp}
+(a) If $\eta$ is small, then the following holds. Let $\xi\in L_1$ lie in a triangle $T$ of $L_1$, let $a=J(\xi)$, and let $v$ be a vertex with the smallest $\re\omega_v(a)$. Then $\re(\omega_u(a)-\omega_v(a))\ge\mu$ for $u\notin T$, and $|\operatorname{Im}(\omega_u(a)-\omega_v(a))|\le\frac1{80}\re(\omega_u(a)-\omega_v(a))$ for all $u\in X$.
+(b) There are maps as in Lemma~\ref{lem:move} for which $J_1$ has the image $L_\#$ and is homotopic to $J$ in $L_\#$.
 \end{lemma}
 \begin{proof}
-First let the boundary be empty. The links of edges are homology $2$-spheres, so spheres. So the link of a vertex is a closed $3$-manifold. It is simply connected, because small punctured balls in a $4$-manifold are: the open star without the vertex is the link times $\R$, and small stars and small balls around the vertex lie in each other in turn. So it is PL homeomorphic to the $3$-sphere (Perelman; in this form \cite[Theorem 4]{Milnor}). If there is a boundary, subdivide once and apply this to the double. The link of a boundary vertex is cut off from its link in the double, a PL $3$-sphere, by its link in the boundary, a PL $2$-sphere. So it is a PL ball (Alexander~\cite{Alexander}).
+(a) Let $a$ be a combination of $a_{S_0},\dots,a_{S_i}$ with positive coefficients, for faces $S_0<\dots<S_i$ of $T$. Let $v\in S_0$. The real and the imaginary part of $\omega_u-\omega_v$ are affine in $a$. At $a_{S_n}$ both are $0$ if $u\in S_n$. Otherwise the first is at least $\mu$, and the second at most a constant times $\eta$. So (a) holds for $v\in S_0$, and \emph{$S_0$ is the set of all $u$ for which $\re\omega_u(a)$ is smallest.}
+
+(b) For a triangle $S$ let $a^\circ_S$ be the point with $a_k=a_m=0$ in the proof of Lemma~\ref{lem:planes}, a point in the plane of the square. For an edge to a centre let $a^\circ_S$ be the middle of the points of its two triangles, and otherwise $a^\circ_S=a_S$. The points $a^\circ_S$, and so all $a^t_S=(1-t)a^\circ_S+ta_S$, have the same property: $\re\omega_v$ is equal for $v\in S$ and larger for all other vertices. Let $j_t$ be linear on the simplices of the barycentric subdivision with these values; so $j_1=J$. \emph{$j_t$ is injective:} by the last sentence of (a), which used only this property, $a=j_t(\xi)$ determines $S_0$. If $a\ne a^t_{S_0}$, go from $a^t_{S_0}$ through $a$ on a straight line. The first point where the minimum is taken at a further vertex lies in the simplex of $a^t_{S_1},\dots,a^t_{S_i}$. So $a$ determines this point and, by induction, all coefficients. The map $j_0$ sends each square into its plane and is the identity on its boundary. So it maps each square onto itself, and it is homotopic to the identity of $L_1$. Take $J_t=j_tj_0^{-1}$.
 \end{proof}
 
-\section{A smooth homotopy circle with the same boundary}\label{sec:circle}
+For $a\in\R^4$ let $Z_a$ be the set of all $z$ with $(a,z)\in W$ and $|\arg(-w_u)|\le\frac1{20}$ for all $u\in X$. Here $-w_u=\omega_u(a)-z$. So $z$ lies to the left of all points $\omega_u(a)$.
 
-\begin{proposition}\label{prop:circle}
-There is a compact orientable smooth $4$-manifold $\mathcal B^\circ$ that is homotopy equivalent to a circle, with the following property. For every PL structure on $\bd\mathcal B$ there is a PL homeomorphism $\bd\mathcal B\to\bd\mathcal B^\circ$ such that the maps $\pi_1(\bd\mathcal B)\to\pi_1(\mathcal B)=A(k)\to A(k)/A(k)'=\Z$ and $\pi_1(\bd\mathcal B^\circ)\to\pi_1(\mathcal B^\circ)=\Z$ agree.
-\end{proposition}
+\begin{lemma}\label{lem:graph}
+If $\rho$ is small, then for each $a\in L_\#$ the set $Z_a$ is one point, $|\arg(-w_u)|<\frac1{20}$ there for all $u$, and $a\times\CC$ is transverse to $W$ there.
+\end{lemma}
 \begin{proof}
-\emph{A disc for $k_0$.} Let $\mathbf d_0$ be a smooth disc in the $4$-ball with boundary $k_0$, let $\mathbf d_0\times\mathbb D^2$ be a tubular neighbourhood, and $\mathcal Y_0$ the exterior. A circle $o\times\bd\mathbb D^2$ with $o\in\mathbf d_0$ is a meridian. It generates $H_1(\mathcal Y_0)=\Z$, the other homology of $\mathcal Y_0$ is that of a point, and $\pi_1(\mathcal Y_0)$ is the normal closure of the meridian, because the $4$-ball is $\mathcal Y_0$ with a $2$-handle attached along it.
+Let $v,T$ be as in Lemma~\ref{lem:Lsharp}, and $\vartheta_u=\arg(-w_u)$. If $|\vartheta_v|\le\frac1{20}$, then $z=\omega_v(a)-me^{i\vartheta}$ with $m=|w_v|>0$, $\vartheta=\vartheta_v$, and $-w_u=(\omega_u(a)-\omega_v(a))+me^{i\vartheta}$. The first summand is $0$ or has an angle of at most $\frac1{80}$. So $\vartheta_u$ lies between $\vartheta$ and an angle of at most $\frac1{80}$, $|w_u|\ge m$, and $|w_u|$ grows with $m$ for fixed $\vartheta$. For $u\notin T$ we have $|w_u|\ge\mu>2\rho$, so $\tau_u=0$.
 
-\emph{A disc for $D$.} $D$ lies in the solid torus $\bd\mathbf d_0\times\mathbb D^2$, a neighbourhood of $k_0$ with framing $0$. In the $3$-sphere $\bd(\mathbf d_0\times\mathbb D^2)$ it is the unknot $J$ of Figure~\ref{fig:double}, and $V^*=o\times\bd\mathbb D^2$ is the other component of the Whitehead link. So $D$ bounds a disc $\mathbf d$ in the smaller ball $\mathbf d_0\times\mathbb D^2$ that is isotopic to the standard one. The exterior of $\mathbf d$ in the smaller ball is $S^1\times\mathbb D^3$. The exterior $\mathcal Y$ of $\mathbf d$ in the large ball is the union of $S^1\times\mathbb D^3$ and $\mathcal Y_0$, glued along the solid torus $\mathbf d_0\times\bd\mathbb D^2$.
+\emph{The points of $\Theta$.} For fixed $\vartheta$ the sum of the $\tau_u$ tends to at least $2$ for $m\to0$, decreases strictly as long as it is positive, and is $0$ for $m\ge\rho$. So it is $1$ for exactly one $m=m(\vartheta)<\rho$. The largest $\tau_u$ is $\tau_v\ge\frac13$, so $\psi'(m)<0$ there, and $m(\vartheta)$ is smooth. The point $(a,\omega_v(a))$ lies in the simplex spanned by the $p_{S_n}$, so in the interior of $P$, with a distance from $\bd P$ that does not depend on $\rho$. So for small $\rho$ the points with $m=m(\vartheta)$, $|\vartheta|\le\frac1{20}$, form a curve in $\Theta$.
 
-\emph{$\mathcal Y$ is a homotopy circle.} The core $V^*$ of this solid torus has linking number $0$ with $J$, so it is trivial in $\pi_1(S^1\times\mathbb D^3)=\Z$. By van Kampen $\pi_1(\mathcal Y)$ is the free product of $\Z$ and of $\pi_1(\mathcal Y_0)$ modulo the meridian, which is trivial. So $\pi_1(\mathcal Y_0)$ maps trivially to $\pi_1(\mathcal Y)=\Z$. So the universal cover of $\mathcal Y$ is $\R\times\mathbb D^3$ with copies of $\mathcal Y_0$ glued on along copies of $\mathbf d_0\times\bd\mathbb D^2$. The inclusion of $\mathbf d_0\times\bd\mathbb D^2$ in $\mathcal Y_0$ is an isomorphism on homology. So the universal cover is acyclic, and so contractible.
-
-\emph{Two copies.} The boundary of $\mathcal Y$ is the union of $\mathcal X$ and the solid torus $\mathbf d\times\bd\mathbb D^2$, whose core is a meridian of $D$ and generates $\pi_1(\mathcal Y)$. Let $\mathcal B^\circ$ be the union of $\mathcal Y$ and its mirror image, glued along this solid torus by the identity, with rounded corners. The inclusion of the solid torus in $\mathcal Y$ is a homotopy equivalence. So $\mathcal B^\circ$ is a compact orientable smooth $4$-manifold and a homotopy circle. Its boundary is the double of $\mathcal X$, and so is $\bd(\mathcal X\times[-1,1])$.
-
-\emph{The maps to $\Z$} are classes in $H^1$ of the double of $\mathcal X$. On each half both send a meridian of $D$ to $1$, for one choice of the generator of $\pi_1(\mathcal B^\circ)$. A class of the double is determined by its restrictions to the halves, because the torus in which they meet is connected. So the two maps agree. The smooth manifold $\mathcal B^\circ$ has a compatible PL structure (Cairns, Whitehead; see \cite[p.~3]{Manolescu}), and a homeomorphism between PL manifolds of dimension $3$ is isotopic to a PL one \cite[Theorem 2.2]{Hamilton}. An isotopy does not change the maps to $\Z$.
+\emph{$h$ on this curve.} Only vertices of $L_1$ have $\tau_u>0$, so $\Lambda=0$. If $|w_u|<\rho_1$, then $\hat w_u=w_u$. If $|w_u|\ge\rho_1$, then $|\hat w_u|\ge\rho_1\ge2\rho$, and $\hat w_u$ is near $w_u$ because $q^u$ moves points only by a multiple of $\rho$; so $\operatorname{dir}(\hat w_u)=\mathsf j(\arg(-\hat w_u))=0$. So on the curve $h$ is, modulo $1$,
+\[\tilde h=\frac1{2\pi}\sum_{u\in T}\chi(|w_u|)\,\vartheta_u .\]
+The term of $v$ is $\vartheta/2\pi$, as $|w_v|<\rho$. For $\vartheta=\frac1{20}$ we get $2\pi\tilde h\ge\frac1{20}-\frac2{80}>0$, for $\vartheta=-\frac1{20}$ it is negative, and always $|\tilde h|<1$. \emph{$\tilde h$ grows strictly.} Along the curve all $-w_u$ move with the same velocity; let it be $e^{i\gamma}$. As $\sum\tau_u$ is constant, $\sum_u|\psi'(|w_u|)|\cos(\gamma-\vartheta_u)=0$. As all $|\vartheta_u|\le\frac1{20}$, the angle $\gamma$ is within $\frac1{20}$ of $\frac\pi2$ or $-\frac\pi2$; take the direction with $\frac\pi2$. Then $\vartheta_u$ grows with the speed $\sin(\gamma-\vartheta_u)/|w_u|>0$, which is at least $\cos(\frac1{10})/\rho$ for $u=v$, and $|w_u|$ changes with the speed $|\cos(\gamma-\vartheta_u)|\le\frac1{10}$. So $2\pi\tilde h$ grows at least with the speed
+\[\frac{\cos(1/10)}\rho-2\cdot\frac2\rho\cdot\frac1{10}\cdot\frac1{20}=\frac{\cos(1/10)-0.02}\rho>0 .\]
+So $h$ has exactly one zero on the curve, with $|\vartheta|<\frac1{20}$. There the derivative of $\sum\tau_u$ in the direction of $m$ and that of $h$ along the curve are not $0$. This is the transversality.
 \end{proof}
+
+By the implicit function theorem and compactness there are an open neighbourhood $O$ of $L_\#$ in $\R^4$ and a smooth function $\mathsf z:O\to\CC$ with $Z_a=\{\mathsf z(a)\}$ for $a\in O$. So $\lambda:O\to W$, $\lambda(a)=(a,\mathsf z(a))$, is a diffeomorphism to an open subset of the interior of $W$. As the distance of $\lambda(L_\#)$ from $\bd P$ does not depend on $\rho_1$ and $\rho$, we may assume that all $g_r\ge\rho_1$ on $\lambda(O)$.
+
+\begin{lemma}\label{lem:incl}
+$\lambda J:L_1\to W\subset\Theta$ induces on $\pi_1$, up to conjugation in $C$, the inclusion of $A$ in $C$.
+\end{lemma}
+\begin{proof}
+On $\lambda(L_\#)$ no $w_u$ lies in $\Sec(\zeta)$, so $\Phi=0$. So the equivalence $\Theta\to Y$ of Lemma~\ref{lem:Theta} maps $\lambda(L_\#)$ to $Y_0$, the barycentric subdivision of $L$, and it maps $\lambda J(\xi)$ into the simplex of the $v$ with $\tau_v>0$. This is a face of every triangle of $L_1$ that contains $\xi$. So up to homotopy the map is the inclusion $L_1\to L=Y_0$. Use Lemma~\ref{lem:Y}.
+\end{proof}
+
+By Lemmas~\ref{lem:move} and \ref{lem:Lsharp}(b) there is a diffeomorphism $\Delta$ of $\R^4$ with $\Delta(V)\subset O$ such that $\Delta|_{L_1'}$ is homotopic to $Ji$ in $O$. Let $\mathcal B=\lambda(\Delta(V))$. This is a compact $4$-manifold in the interior of $W$, diffeomorphic to $V$. By (C) and Lemma~\ref{lem:incl}, \emph{$\pi_1(\mathcal B)$ maps isomorphically to a conjugate of $A(k)$ in $N$, for some $k$.}
 
 \section{The exchange}\label{sec:exchange}
 
-\begin{figure}[t]\centering
-\begin{tikzpicture}[font=\small]
-\newcommand{\chamber}[4]{\draw[fill=black!6] (#1,#2) rectangle (#1+1.9,#2+1.4);
-  \draw[fill=#3,rounded corners=2pt] (#1+.55,#2+.38) rectangle (#1+1.35,#2+1.02); \node at (#1+.95,#2+.7) {$#4$};}
-\chamber{0}{.7}{black!32}{\mathcal B}
-\chamber{3.6}{.7}{white}{\mathcal B^\circ}
-\foreach \i in {0,1}{\foreach \j in {0,1}{\chamber{7.7+1.9*\i}{1.4*\j}{white}{\mathcal B^\circ}}}
-\draw[-{Stealth}] (2.1,1.4)--node[above] {$\psi$} (3.4,1.4);
-\draw[-{Stealth}] (5.7,1.4)--node[above] {reflect} (7.5,1.4);
-\node[below] at (.95,.62) {$W$}; \node[below] at (4.55,.62) {$\Wo$}; \node[below] at (9.6,-.05) {$M$: copies of $\Wo$};
-\end{tikzpicture}
-\caption{The piece $\mathcal B$ with the knot group $A(k)$ is exchanged for the homotopy circle $\mathcal B^\circ$. Nothing changes outside, in particular on the mirrors. Then copies of $\Wo$ are glued along the mirrors.}\label{fig:exchange}
-\end{figure}
-
-Triangulate $W$ as in Proposition~\ref{prop:piece}. Let $W_0$ be $W$ without the interior of $\mathcal B$. It is a topological manifold, because $\bd\mathcal B$ is bicollared, so it is a PL manifold by Lemma~\ref{lem:PL}. It is connected, because $W$ and $\bd\mathcal B$ are. Glue $\mathcal B^\circ$ to it by the homeomorphism of Proposition~\ref{prop:circle} (Figure~\ref{fig:exchange}):
-\[\Wo=W_0\cup\mathcal B^\circ .\]
-This is a compact connected PL $4$-manifold with boundary $\bd W$. It is orientable, because $W$ and $\mathcal B^\circ$ are and $\bd\mathcal B^\circ$ is connected. It has a triangulation in which the $F'_r$ are subcomplexes: subdivide both sides so that the gluing map is simplicial. $\mathcal B^\circ$ is a $K(\Z,1)$, and the map $\pi_1(\bd\mathcal B)\to\Z$ factors through $\pi_1(\mathcal B)$. So the identity of $W_0$ extends to a map
-\[\psi:W\to\Wo\qquad\text{with }\psi(\mathcal B)\subset\mathcal B^\circ .\]
-Let $k$ be as in Proposition~\ref{prop:piece}, $Q=\nc{A(k)'}{N}$ as in Lemma~\ref{lem:Q}, and $\No=\pi_1(\Wo)$. Let $\Wot$ be the universal cover of $\Wo$.
+Let $W_0=W\setminus\operatorname{int}\mathcal B$. It is connected, because $W$ and $\bd\mathcal B$ are. As $\bd\Vo=\bd V$, we can glue in the new piece along $\lambda\Delta:\bd V\to\bd\mathcal B$. Let $\Wo=W_0\cup\Vo$. This is a compact connected orientable smooth $4$-manifold with the same corners and mirrors as $W$. $\Vo$ is a $K(\Z,1)$, and by Lemma~\ref{lem:V}(c) the map $\pi_1(\bd V)\to\pi_1(\Vo)$ factors through $\pi_1(V)$. So the identity of $W_0$ extends to a map $\iota:W\to\Wo$ with $\iota(\mathcal B)\subset\Vo$. Let $Q=\nc{A(k)'}N$ and $\No=\pi_1(\Wo)$.
 
 \begin{lemma}\label{lem:Wo}
-\begin{enumerate}[label=(\alph*)]
-\item $\psi$ induces a surjection $N\to\No$ with kernel $Q$. So $\No=N/Q$.
-\item For every local coefficient system $\Gamma$ on $\Wo$ the map $\psi$ induces isomorphisms $H_*(W;\psi^*\Gamma)\to H_*(\Wo;\Gamma)$.
-\item $\Wo$ is aspherical.
-\end{enumerate}
+(a) $\iota$ is onto on $\pi_1$ with kernel $Q$. So $\No=N/Q$. (b) For every local coefficient system $\Gamma$ on $\Wo$ the map $\iota$ induces isomorphisms $H_*(W;\iota^*\Gamma)\to H_*(\Wo;\Gamma)$. (c) $\Wo$ is aspherical.
 \end{lemma}
 \begin{proof}
-(a) By van Kampen $N$ is the pushout of $\pi_1(W_0)$ and $A(k)$ over $\pi_1(\bd\mathcal B)$, and $\No$ is the pushout of $\pi_1(W_0)$ and $\Z=A(k)/A(k)'$, with the same map $\pi_1(\bd\mathcal B)\to A(k)\to A(k)/A(k)'$ by Proposition~\ref{prop:circle}. So $\No=N/\nc{A(k)'}{N}$.
-
-(b) The infinite cyclic cover of $\mathcal B$ is acyclic by Lemma~\ref{lem:A}(c), and the universal cover of $\mathcal B^\circ$ is contractible. So $\mathcal B\to\mathcal B^\circ$ is an isomorphism on homology with all coefficients that come from $\Z$. The rest is Mayer--Vietoris for $W_0$ with $\mathcal B$ and with $\mathcal B^\circ$.
-
-(c) Take the group ring of $\No$ for $\Gamma$. The left side of (b) is the homology of the cover of $W$ with group $Q$. This cover is a $K(Q,1)$, because $W$ is aspherical, and $Q$ is acyclic. The right side is the homology of the universal cover of $\Wo$. So this cover is acyclic and simply connected, hence contractible.
+(a) $N$ is the pushout of $\pi_1(W_0)$ and $A(k)$ over $\pi_1(\bd\mathcal B)$, and $\No$ that of $\pi_1(W_0)$ and $A(k)/A(k)'$, with the same map from $\pi_1(\bd\mathcal B)$. So $\No=N/\nc{A(k)'}N$. (b) The infinite cyclic cover of $\mathcal B$ is acyclic by Lemma~\ref{lem:A}(c), and the universal cover of $\Vo$ is contractible. So $\mathcal B\to\Vo$ is an isomorphism on homology with all coefficients that come from $\Vo$. The rest is Mayer--Vietoris. (c) Let $\Gamma$ be the group ring of $\No$. On the left we have the homology of the cover of $W$ with group $Q$, a $K(Q,1)$, and $Q$ is acyclic by Lemma~\ref{lem:Q}. On the right we have that of the universal cover of $\Wo$. So this cover is acyclic and simply connected, hence contractible.
 \end{proof}
 
-\paragraph{The map $f_W$.} Consider $\psi\beta:W\to\Wo$. On $\pi_1(\mathcal B)$, a conjugate of $A(k)$, the map $\beta$ is $\delta$ up to an inner automorphism. So it maps $\pi_1(\mathcal B)$ into $Q$ by Lemma~\ref{lem:Q}(a), and $\psi\beta$ is trivial on $\pi_1(\mathcal B)$. As $\Wo$ is aspherical, $\psi\beta|_{\mathcal B}$ is homotopic to a constant map. So its restriction to $\bd\mathcal B$ is too, and it extends to a map $\mathcal B^\circ\to\Wo$: use the homotopy on a collar of $\bd\mathcal B^\circ$ and a constant on the rest. Together with $\psi\beta$ on $W_0$ this gives a map
-\[f_W:\Wo\to\Wo,\qquad f_W=\psi\beta\text{ on }W_0,\qquad\text{so }f_W=\beta\text{ on }\bd\Wo=\bd W .\]
+\paragraph{The map $f_W$.} By (C), $\beta$ maps $\pi_1(\mathcal B)$ to a conjugate of $A(k+1)$ in $N$, and this lies in $Q$ by Lemma~\ref{lem:Q}. So $\iota\beta$ is trivial on $\pi_1(\mathcal B)$. As $\Wo$ is aspherical, $\iota\beta|_{\mathcal B}$ is homotopic to a constant map. So $\iota\beta|_{\bd\mathcal B}$ extends to a map $\Vo\to\Wo$: use the homotopy on a collar and a constant on the rest. Together with $\iota\beta$ on $W_0$ this gives a map $f_W:\Wo\to\Wo$. Near $\bd\Wo=\bd W$ it is $\beta$.
 
 \begin{lemma}\label{lem:fW}
-\begin{enumerate}[label=(\alph*)]
-\item $f_W\psi$ is homotopic to $\psi\beta$.
-\item $f_W$ induces isomorphisms $H_*(\Wo;f_W^*\Gamma)\to H_*(\Wo;\Gamma)$ for all local coefficient systems $\Gamma$.
-\item $f_W$ has degree $1$ on $(\Wo,\bd\Wo)$.
-\item The class of $x_k$ in $\No$ is not trivial, and $f_W$ kills it.
-\end{enumerate}
+(a) $f_W\iota$ is homotopic to $\iota\beta$. (b) $f_W$ induces isomorphisms $H_*(\Wo;f_W^*\Gamma)\to H_*(\Wo;\Gamma)$ for all $\Gamma$. (c) $f_W$ has degree $1$ on $(\Wo,\bd\Wo)$. (d) The class of $x_k$ in $\No$ is not $1$, and $f_W$ maps it to $1$.
 \end{lemma}
 \begin{proof}
-(a) The two maps agree on $W_0$. On $\mathcal B$ both are trivial on $\pi_1$; for $f_W\psi$ this is so because it factors through $\mathcal B^\circ$, and $\pi_1(\bd\mathcal B)$ maps onto $\pi_1(\mathcal B^\circ)$. So both lift to $\Wot$. The lifts can be chosen equal at one point of $\bd\mathcal B$, so they are equal on $\bd\mathcal B$, which is connected. As $\Wot$ is contractible, the two maps are homotopic on $\mathcal B$ relative to $\bd\mathcal B$. (b) By (a) and Lemma~\ref{lem:Wo}(b), because $\beta$ is a homeomorphism. (c) $\beta$ preserves the orientation of $W$, so that of $\bd W$. As $\bd W$ is not empty (no $F'_r$ is), $H_4(\Wo,\bd\Wo)\to H_3(\bd\Wo)$ is injective. (d) The first claim is Lemma~\ref{lem:Q}(b). By (a), $f_W$ maps the class of $x_k$ to that of $\delta(x_k)$, up to conjugation, and $\delta(x_k)\in Q$.
+(a) The two maps agree on $W_0$. On $\mathcal B$ both are trivial on $\pi_1$; for $f_W\iota$ this holds because it factors through $\Vo$, and $\pi_1(\bd\Vo)\to\pi_1(\Vo)$ is onto. So both lift to the universal cover of $\Wo$, with lifts that agree on the connected $\bd\mathcal B$. As this cover is contractible, the maps are homotopic on $\mathcal B$ relative to $\bd\mathcal B$. (b) follows from (a) and Lemma~\ref{lem:Wo}(b). (c) $\beta$ keeps the orientation of $\bd W$, which is not empty, and $H_4(\Wo,\bd\Wo)\to H_3(\bd\Wo)$ is injective. (d) $x_k\notin Q$ by Lemma~\ref{lem:Q}, and by (a) the image of $x_k$ is conjugate to the class of $\delta(x_k)\in Q$.
 \end{proof}
 
-\section{Closing up: the reflection trick}\label{sec:refl}
+\section{Closing up}\label{sec:refl}
 
-Let $M=(\Z/2)^{V(\mathcal K)}\times\Wo/\!\sim$ as in Lemma~\ref{lem:local}: many copies of $\Wo$, the \emph{chambers}, glued along mirrors. Near the boundary $\Wo$ is $W$. So by Proposition~\ref{prop:W}(c) $M$ is a closed $4$-manifold. It is connected, because $\Wo$ is and no $F'_r$ is empty. It is orientable: give the chamber of $g$ the orientation of $\Wo$ times $(-1)^{|g|}$, where $|g|$ is the number of coordinates $1$ of $g$. \emph{It is smooth.} Glue the copies of $W_0$ first. After one barycentric subdivision they form a simplicial complex. So this gives a triangulated topological $4$-manifold with boundary, a PL manifold by Lemma~\ref{lem:PL}. On the boundary of each missing piece it has the PL structure of $W_0$, for which the homeomorphism of Proposition~\ref{prop:circle} was chosen. So $M$ arises from it by gluing in copies of $\mathcal B^\circ$ along PL homeomorphisms. So $M$ is a PL manifold, and PL manifolds of dimension at most $7$ are smoothable \cite[Theorem 2]{Milnor}.
+Let $\theta$ be smooth and monotone on $[0,\infty)$, $\theta(t)=t$ for $t\le\rho_1/2$, constant from $\rho_1$ on. For $r\in\mathcal M$ let $g'_r=\theta\circ g_r$ on $W$. It is $0$ exactly on $F_r$ and a positive constant on $\mathcal B$. Extend it to $\Wo$ by this constant. By Proposition~\ref{prop:W}(b), $g'_r\circ\beta=g'_r$. Let
+\[M=\{(p,u):p\in\Wo,\ u\in\R^{\mathcal M},\ u_r^2=g'_r(p)\text{ for all }r\in\mathcal M\}.\]
+Continue $\Wo$ and the $g'_r$ a little beyond the boundary. The equations are independent: use $u_r$ where $u_r\ne0$, and Proposition~\ref{prop:W}(a) where $u_r=0$. So \emph{$M$ is a closed orientable smooth $4$-manifold.} It consists of copies of $\Wo$, the \emph{chambers}, one for each choice of signs of the $u_r$. As $\Wo$ is connected and no $F_r$ is empty, $M$ is connected.
 
-\paragraph{Lifts.} The inclusion of $F'_r$ in $\Wo$ is injective on $\pi_1$: the map $e$ is injective on $\pi_1(F'_r)$ by Proposition~\ref{prop:W}(d), and it factors through $\No=N/Q$, because $e(Q)=0$. Let $\mathrm{pr}:\Wot\to\Wo$ be the covering map. A \emph{lift} $b$ over $r=r(b)$ is a component of $\mathrm{pr}^{-1}(F'_r)$. Let $\Lambda$ be the set of all lifts; $\No$ acts on it. As $F'_r$ is aspherical and injective, $b$ is its universal cover, and contractible. Different lifts over the same $r$ are disjoint. The lifts are subcomplexes of the triangulated $\Wot$, and they form a locally finite family.
-
-\begin{lemma}\label{lem:lifts}
-Let $b_0,\dots,b_n$ be different lifts that meet pairwise. Then, in a suitable order, the $r(b_i)$ form a chain $s=(r_0<\dots<r_n)$, and the intersection of all $b_i$ is $b_n\cap\mathrm{pr}^{-1}(F'_s)$, which is nonempty and contractible.
-\end{lemma}
+\begin{proposition}\label{prop:M}
+$M$ is aspherical, and $\No\to\pi_1(M)$ is injective for each chamber.
+\end{proposition}
 \begin{proof}
-The $r(b_i)$ are different and pairwise comparable, by Proposition~\ref{prop:W}(d). As $F'_s\to F'_{r_n}$ is an isomorphism on $\pi_1$ and $F'_s$ is connected and aspherical, $b_n\cap\mathrm{pr}^{-1}(F'_s)$ is the universal cover of $F'_s$. The same for the chain $r_i<r_n$: $b_n\cap\mathrm{pr}^{-1}(F'_{r_i})$ is connected. So it lies in one lift over $r_i$, and this must be $b_i$. So a point of $b_n$ over $F'_s$ lies in all $b_i$. Conversely the intersection of the $b_i$ lies in $b_n$ and over $F'_s$.
-\end{proof}
+$(p,u)\mapsto(p,(|u_r|)_r)$ is a retraction to a chamber. This is the second claim. Write $\mathcal M=\{r_1,\dots,r_m\}$, and let $M_i$ be defined like $M$ with $u_{r_1},\dots,u_{r_i}$ alone. So $M_0=\Wo$, $M_m=M$, and $M_i$ is the double of $M_{i-1}$ along the preimage of $F_{r_i}$. A \emph{wall} is a component of the preimage of some $F_{r_n}$, $n>i$, in the universal cover $\widetilde M_i$. We show by induction: \emph{$\widetilde M_i$ is contractible, and every nonempty finite set of pairwise meeting walls has a nonempty contractible intersection.}
 
-\begin{davis}[{\cite[Corollary 8.2.8, Theorem 9.1.3]{Davis-book}}]
-Let $Z$ be a contractible CW complex with a locally finite family of subcomplexes (mirrors), such that every nonempty finite set of pairwise meeting mirrors has a nonempty contractible intersection. Let $\Cox$ be the right-angled Coxeter group with a generator $\sigma_b$ for each mirror $b$; two of them commute if the mirrors meet, and have a product of infinite order otherwise. Let $U=\Cox\times Z/\!\sim$, where $(g,x)\sim(g',x)$ if $g^{-1}g'$ lies in the group $\Cox_x$ generated by the $\sigma_b$ with $x\in b$. Then $U$ is contractible.
-\end{davis}
-\begin{proof}
-First let there be finitely many mirrors. Order $\Cox$ by length, $g_0=1,g_1,g_2,\dots$, and add the chambers $g_nZ$ in this order. For $n>0$ the chamber $g_nZ$ meets the union of the earlier ones in $g_nZ'$, where $Z'$ is the union of the mirrors $b$ for which $\sigma_b$ shortens $g_n$. (Two chambers $g_nZ$ and $g_nvZ$ meet over the intersection of the mirrors of the letters of $v$; if none of these letters shortens $g_n$, then $g_n$ is the shortest element of its coset modulo the group that they generate, and $g_nv$ is longer.) The generators that shorten an element of a Coxeter group generate a finite group. So these $\sigma_b$ commute, the mirrors meet pairwise, and $Z'$ is contractible by the nerve lemma. So adding the chamber does not change the homotopy type.
+\emph{$i=0$.} $\Wo$ is aspherical by Lemma~\ref{lem:Wo}. As $e$ is injective on $\pi_1(F_\rr)$ and $e(Q)=0$, the map $\pi_1(F_\rr)\to\No=N/Q$ is injective, and all components of the preimage of $F_\rr$ are universal covers of $F_\rr$, so contractible. Let $b_0,\dots,b_j$ be different walls that meet pairwise. They lie over different and pairwise comparable $r$, so over a chain $\rr=(r_0<\dots<r_j)$. As $F_\rr\to F_{r_j}$ is an isomorphism on $\pi_1$, the part of $b_j$ over $F_\rr$ is connected; it is a universal cover of $F_\rr$. Likewise the part of $b_j$ over $F_{r_i}$ is connected, so it lies in one wall over $r_i$, and this is $b_i$. So the intersection of all $b_i$ is the part of $b_j$ over $F_\rr$.
 
-For infinitely many mirrors let $\Cox_\Phi$ belong to a finite subfamily $\Phi$. The space $\Cox_\Phi\times Z/\!\sim$ embeds in $U$, because $\Cox_\Phi$ meets $\Cox_x$ in the group generated by the $\sigma_b$ with $x\in b$ and $b\in\Phi$. Every compact set lies in one of these spaces. So all homotopy groups of $U$ are trivial.
-\end{proof}
-
-\begin{lemma}\label{lem:M}
-$M$ is aspherical, and the group $\No$ of each chamber embeds in $\pi_1(M)$.
-\end{lemma}
-\begin{proof}
-By Lemma~\ref{lem:lifts}, Davis' theorem applies to $Z=\Wot$ with all lifts as mirrors. So $U$ is contractible. It remains to see that
-\[U\to M,\qquad[g,x]\mapsto[\bar g,\mathrm{pr}(x)],\qquad\text{where }\Cox\to(\Z/2)^{V(\mathcal K)},\ g\mapsto\bar g,\text{ sends }\sigma_b\text{ to }r(b),\]
-is a covering. The group $\Cox\rtimes\No$ acts on $U$. Let $E$ be the kernel of the map to $(\Z/2)^{V(\mathcal K)}$ that is $g\mapsto\bar g$ on $\Cox$ and $0$ on $\No$. The stabilizer of $[1,x]$ is the finite group $\Cox_x$. The $r(b)$ with $x\in b$ are different, so $E$ meets $\Cox_x$ only in $1$. As $E$ is normal, this holds at all points of $U$, and $E$ acts freely. Two points of $U$ have the same image in $M$ exactly if $E$ moves one to the other, and $U\to M$ is a quotient map, because $g\mapsto\bar g$ is onto (every $r$ has a lift) and $\mathrm{pr}$ is open. Let $O'$ be an open neighbourhood of $x$ in $\Wot$ that meets only the lifts through $x$ and is disjoint from its other translates under $\No$. The image $O$ of $\Cox_x\times O'$ in $U$ is open. If an element of $\Cox\rtimes\No$ moves a point of $O$ into $O$, then it lies in $\Cox_x$. So the translates of $O$ under $E$ are disjoint, and $U\to M$ is a covering.
-
-The map $[g,x]\mapsto x$ is a retraction of $M$ to the chamber $\Wo$ of $g=0$. So $\No\to\pi_1(M)$ is injective.
+\emph{From $i-1$ to $i$.} Glue copies of $Z=\widetilde M_{i-1}$ in the pattern of a tree: each copy has one neighbour for each wall $c$ over $r_i$, and is glued to it along $c$ by the identity. As $Z$ and the walls are contractible, the result is contractible. It covers the double $M_i$: map the copies of $Z$ alternately to the two copies of $M_{i-1}$. So it is $\widetilde M_i$. A wall $b$ of $Z$ over $r_n$, $n>i$, goes on through $c$ exactly if $b\cap c\ne\emptyset$, and then into the copy of $b$ in the neighbour. So a wall $b'$ of $\widetilde M_i$ consists of copies of one $b$, one in each copy of $Z$ over a subtree $t(b')$, glued along the contractible sets $b\cap c$. If two walls $b',d'$ meet, then the walls $b,d$ of $Z$ meet, so $b'$ and $d'$ meet in every copy of $Z$ in which both occur. Now let finitely many walls meet pairwise. Their subtrees meet pairwise, so they have a common subtree. In each of its copies of $Z$ the walls meet pairwise, so their intersection is nonempty and contractible. A wall $c$ between two of these copies meets all of them, so their intersection with $c$ is nonempty and contractible as well. So the whole intersection is contractible.
 \end{proof}
 
 \begin{proof}[Proof of the Theorem]
-On $\bd\Wo$ the map $f_W$ is $\beta$, and $\beta$ maps every mirror to itself. So
-\[f:M\to M,\qquad f[g,x]=[g,f_W(x)]\]
-is well defined and continuous.
+Let
+\[f:M\to M,\qquad f(p,u)=(f_W(p),u'),\qquad u'_r=\operatorname{sign}(u_r)\sqrt{g'_r(f_W(p))}.\]
+This is continuous: near $F_r$ we have $f_W=\beta$ and $g'_r\circ\beta=g'_r$, so $u'_r=u_r$. It maps each chamber to itself by $f_W$. So it has degree $1$, by Lemma~\ref{lem:fW}(c). \emph{It is not injective on $\pi_1$:} the class of $x_k$ is not $1$ in $\No$, so not in $\pi_1(M)$, and $f$ maps it to $1$.
 
-\emph{Degree.} $f$ maps each chamber to itself, and has degree $1$ on (chamber, boundary) by Lemma~\ref{lem:fW}(c). As $H_4(M)$ embeds in the sum of the groups $H_4(\text{chamber},\text{boundary})$, we get $\deg f=1$.
-
-\emph{Not injective.} $f$ maps the chamber of $g=0$ to itself by $f_W$. The class of $x_k$ is not trivial in $\No$, so not in $\pi_1(M)$ by Lemma~\ref{lem:M}, and $f$ kills it by Lemma~\ref{lem:fW}(d).
-
-\emph{The kernel $K$ is acyclic.} The chambers of $g_0,\dots,g_i$ meet in the points $[g_0,x]$ for which $x$ lies in $F'_r$ for all $r$ that occur in some $g_j-g_0$. So an intersection of several chambers is empty or a copy of some $F'_s$. The map $f$ is the homeomorphism $\beta$ on each of these intersections, and $f_W$ on each chamber. By Mayer--Vietoris and Lemma~\ref{lem:fW}(b), $f$ induces isomorphisms $H_*(M;f^*\Gamma)\to H_*(M;\Gamma)$ for all local coefficient systems $\Gamma$. Take the group ring of $\pi_1(M)$ for $\Gamma$. On the right we get the homology of the universal cover, that is of a point. On the left we get, for each coset of the image of $f_*$ in $\pi_1(M)$, one copy of the homology of the cover of $M$ with group $K$. So there is only one coset, that is, $f_*$ is onto. And $K$ is acyclic, because this cover is a $K(K,1)$.
-
-As $f$ is homotopic to a smooth map, this proves the Theorem for $m=4$, and by the introduction for all $m$.
+\emph{Onto, with acyclic kernel.} The intersection of some chambers is given by $u_r=0$ for all $r$ in some set. So it is empty or a copy of an $F_\rr$, and there $f$ is the diffeomorphism $\beta$. By Mayer--Vietoris and Lemma~\ref{lem:fW}(b), $f$ induces isomorphisms $H_*(M;f^*\Gamma)\to H_*(M;\Gamma)$ for all local coefficients $\Gamma$. Take the group ring of $\pi_1(M)$. On the right is the homology of the universal cover, that of a point. On the left is, for each coset of the image of $f_*$ in $\pi_1(M)$, a copy of the homology of the cover of $M$ with the group $\ker f_*$. So there is only one coset, and $\ker f_*$ is acyclic, as this cover is a $K(\ker f_*,1)$.
 \end{proof}
-
-\paragraph{How large can the kernel be?} The page \path{every-type-f-group-in-a-degree-one-kernel} of this project contains a proof of more: for every group $H$ that has a finite classifying space, and all dimensions that are large enough for $H$, there are $M$ and $f$ as in the Theorem whose acyclic kernel has a subgroup isomorphic to $H$. That proof is not given here. It has been read by two AI readers and by no human expert.
 
 \section{What this builds on}\label{sec:credit}
 
-\paragraph{The questions.} Hopf's question is quoted from Kirby's list, which takes the division into two parts from Hausmann. The theorem also answers, with no from dimension $4$ on, Problem~2.12 of \cite{Neo-survey}, and the version of the question for all degrees other than $0$ (\cite[Question 8.9]{Neo-tori}, \cite[Problem 3.4]{Neo-numbers}). It does not contradict Hausmann's result that in dimension at most $4$ a self-map of degree $\pm1$ is a homotopy equivalence if the fundamental group is Hopfian (as quoted in \cite[after Question 8.7]{Neo-tori}). Others treat the question as open. Neofytidis notes that ``no example of a closed aspherical manifold with non-Hopfian fundamental group is known'' \cite[p.~3]{Neo-low}.
+The group $A$ is Baumslag's; all its finite quotients are cyclic \cite{Baumslag}. Kernels of maps from right-angled Artin groups to $\Z$ as a source of unusual groups are due to Bestvina and Brady \cite{BB} and were generalized by Leary \cite{Leary}; $C$ and $N$ are built in the same way. The reflection trick is due to Davis \cite{Davis}, and closed aspherical manifolds whose groups are not residually finite to Mess \cite{Mess}. Agol proposed, in answer to Ivanov's question \cite{Ivanov}, to look for an aspherical $4$-manifold with boundary whose group is not Hopfian, with a self-map of degree greater than $1$ that is a covering on the boundary, and then to use this trick. The proof follows that outline, with degree $1$ and a diffeomorphism on the boundary. Added here are the row, in which each group kills all later ones, and the exchange, which turns the shift into a map with a kernel.
 
-\paragraph{The ideas.} Doubled knots are Whitehead's~\cite{Whitehead}; that an untwisted double has Alexander polynomial $1$ is classical, see Seifert~\cite{Seifert}. Kernels of maps from right-angled Artin groups to $\Z$ as a source of unusual groups are due to Bestvina and Brady~\cite{BB}. Leary~\cite{Leary} generalized them, to groups $G_L(S)$ for sets $S$ of integers. For suitable $L$ the shift of the integers gives an automorphism of $G_L(\emptyset)$ that maps the kernel of $G_L(\emptyset)\to G_L(\{0,1,2,\dots\})$, which is acyclic by \cite[Theorem 16.5]{Leary}, properly into itself; he does not state this. His subgroups are not normal closures of finite sets \cite[Theorem 1.2]{Leary}. What is added here is the row of Section~\ref{sec:row}, in which each copy of $A$ kills everything on its right. So the subgroup that shrinks is the normal closure of a finite set, and an exchange can kill it.
+Used without proof are Bass--Serre theory, that finitely many pairwise meeting subtrees of a tree have a common vertex, that Salvetti complexes are aspherical and full subcomplexes give subgroups, homotopy colimits over finite covers, the theorems of van Kampen, Mayer--Vietoris (with local coefficients), Hurewicz and Whitehead, linking numbers in $S^4$, and the rounding of corners. Hempel's theorem needs Perelman's geometrization.
 
-The reflection trick, and its use to make closed aspherical manifolds with unusual groups, are due to Davis~\cite{Davis-annals,Davis-book}. Leary~\cite[Theorem 18.1]{Leary} uses it to make closed aspherical manifolds with many acyclic regular coverings. I.~Agol proposed in 2010, in an answer on the page \cite{Ivanov}, to look for an aspherical $4$-manifold with boundary whose group is not Hopfian, with a self-map of degree greater than $1$ that restricts to a self-covering of the boundary, and then to use this trick. An attempt with a Baumslag--Solitar group failed at the boundary. Our proof follows this outline, with $\Wo$ and $f_W$: the degree is $1$, and on the boundary the map is a homeomorphism. Pieces like $\mathcal B^\circ$ are in print: Davis and Hillman~\cite[p.~24]{DH-pairs} make smooth aspherical $4$-manifolds with group $\Z$ and aspherical boundary from slice discs.
-
-\paragraph{Used without proof.} \emph{Compared with print:} Rohrer's theorem on fans; the Poincar\'e conjecture in dimension $3$ in the PL form, and smooth structures on PL $4$-manifolds \cite[Theorems 4 and 2]{Milnor}; Hamilton's theorem on homeomorphisms of $3$-manifolds; the triangulation of semialgebraic sets, with subcomplexes (seen as quoted in arXiv:1604.03216 and arXiv:1007.0406, not in the book \cite{BCR}). \emph{From memory:} a PL $2$-sphere in a PL $3$-sphere bounds PL balls; smooth manifolds have compatible PL structures; PL maps of compact polyhedra can be triangulated, and stay simplicial for suitable barycentric subdivisions; regular neighbourhoods are unique; PL manifolds can be glued along PL homeomorphisms of their boundaries; closed $3$-manifold groups are residually finite, and finitely generated residually finite groups are Hopfian; Bass--Serre theory; the two facts on lengths in Coxeter groups in the proof of Davis' theorem; Salvetti complexes are aspherical, and full subcomplexes give subgroups; the nerve lemma; and standard facts on knots (the exterior has a spine of dimension $2$, the companion torus is incompressible, $H_2$ of the infinite cyclic cover is $0$, $H_1$ of it is presented by the Seifert matrix, the square knot is slice).
-
-\paragraph{Is it new?} Searches on 16 December 2026, in DataCite, arXiv, zbMATH, MathOverflow and on the web, found no earlier example, smooth or topological. MathSciNet, Google Scholar and most of Hausmann's paper of 1987 were not seen. We do not claim to be first. The volume and page numbers of \cite{Kirby} are from memory.
-
-\section{What has been checked, and what went wrong before}\label{sec:status}
-
-\begin{itemize}
-\item \emph{Readers.} No human expert has read the proof. All readers so far are AI agents of the project that found it. Two readers with no part in the proof, and two authors of parts of it, read the proof page named below and found no gap. Of the first two, one had seen nothing of the proof when reading the version before the latest, and then read the latest too. The other knew earlier versions, read in full what is new in the latest (Proposition~\ref{prop:Q0}, Lemma~\ref{lem:Q}, Sections~\ref{sec:exchange} and \ref{sec:refl}), and for most of the rest relied on an own earlier reading. One more agent with no part in the proof read an earlier version of this paper, and no other text on the proof, once, and found no step in Sections~\ref{sec:row} to \ref{sec:refl} that fails. Some reasons were added after that; the same agent compared the changes.
-\item \emph{Computers.} Nothing is in Lean. One small program confirmed the pointwise formulas of Section~\ref{sec:tori}.
-\item \emph{Mistakes.} The first three versions of the proof had a mistake each: the mirrors were not products near the balls $B_S$; the spheres $\bd B_y$ were not subcomplexes, so that some mirrors did not inject on $\pi_1$; and Davis' theorem was quoted in a form that is false.
-\item \emph{The page.} The proof as it was found, with the names of the agents who found and read each part, is in the repository of the project (\texttt{group-approximation}, commit \texttt{29517ee4fa}, folder \texttt{research}), on the page \path{smooth-aspherical-degree-one-kernel-from-dimension-4-proof}.
-\end{itemize}
-
-\begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}
-\bibitem{Alexander} J. W. Alexander, On the subdivision of $3$-space by a polyhedron, Proc. Nat. Acad. Sci. 10 (1924), 6--8.
+\begin{thebibliography}{99}\footnotesize\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{Baumslag} G. Baumslag, A non-cyclic one-relator group all of whose finite quotients are cyclic, J. Austral. Math. Soc. 10 (1969), 497--498.
 \bibitem{BB} M. Bestvina, N. Brady, Morse theory and finiteness properties of groups, Invent. Math. 129 (1997), 445--470.
-\bibitem{BCR} J. Bochnak, M. Coste, M.-F. Roy, Real algebraic geometry, Springer, 1998.
-\bibitem{Davis-annals} M. W. Davis, Groups generated by reflections and aspherical manifolds not covered by Euclidean space, Ann. of Math. 117 (1983), 293--324.
-\bibitem{Davis-book} M. W. Davis, The geometry and topology of Coxeter groups, Princeton University Press, 2008.
-\bibitem{DH-pairs} J. F. Davis, J. A. Hillman, Aspherical $PD_4$-pairs, arXiv:2608.21717v1.
-\bibitem{Hamilton} A. J. S. Hamilton, The triangulation of $3$-manifolds, Quart. J. Math. Oxford (2) 27 (1976), 63--70.
-\bibitem{Hausmann} J.-C. Hausmann, Geometric Hopfian and non-Hopfian situations, in: Geometry and Topology, Lecture Notes in Pure and Appl. Math. 105, Dekker, 1987, 157--166.
-\bibitem{Hempel} J. Hempel, Residual finiteness for $3$-manifolds, in: Combinatorial Group Theory and Topology, Ann. of Math. Studies 111, Princeton University Press, 1987, 379--396.
-\bibitem{Ivanov} S. Ivanov, MathOverflow, question 20827, 9 April 2010, with answers and comments: ``Are all fundamental groups of aspherical closed smooth manifolds Hopfian?''
-\bibitem{Kirby} R. Kirby (ed.), Problems in low-dimensional topology, in: Geometric Topology (Athens, GA, 1993), AMS/IP Stud. Adv. Math. 2.2, 1997, 35--473.
-\bibitem{Leary} I. J. Leary, Uncountably many groups of type FP, Proc. London Math. Soc. 117 (2018), 246--276; arXiv:1512.06609v4.
-\bibitem{Manolescu} C. Manolescu, Lectures on the triangulation conjecture, arXiv:1607.08163v2.
-\bibitem{Milnor} J. Milnor, Differential topology forty-six years later, Notices Amer. Math. Soc. 58 (2011), 804--809.
-\bibitem{Neo-circle} C. Neofytidis, On a problem of Hopf for circle bundles over aspherical manifolds with hyperbolic fundamental groups, Algebr. Geom. Topol. 23 (2023), 3205--3220; arXiv:1712.03582v3.
-\bibitem{Neo-survey} C. Neofytidis, Geometric structures in topology, geometry, global analysis and dynamics, in: In the Tradition of Thurston III, Springer, 2024, Chapter 9; arXiv:2211.06803v2.
-\bibitem{Neo-tori} C. Neofytidis, Endomorphisms of mapping tori, Trans. Amer. Math. Soc. 377 (2024), 5289--5321; arXiv:2010.12490v2.
-\bibitem{Neo-numbers} C. Neofytidis, A topological interpretation of numbers, to appear in: Nisyros 2025: Essays in Geometry, History and Philosophy; arXiv:2607.26926v2.
-\bibitem{Neo-low} C. Neofytidis, On $\pi_1$-injectivity of self-maps in low dimensions, Manuscripta Math. 178 (2026), published 14 December 2026; quoted from arXiv:2512.07238v2.
-\bibitem{Papa} C. D. Papakyriakopoulos, On Dehn's lemma and the asphericity of knots, Ann. of Math. 66 (1957), 1--26.
-\bibitem{Rohrer} F. Rohrer, Completions of fans, J. Geom. 100 (2011), 147--169; arXiv:1107.2483v2.
-\bibitem{Seifert} H. Seifert, On the homology invariants of knots, Quart. J. Math. Oxford 1 (1950), 23--32.
-\bibitem{Whitehead} J. H. C. Whitehead, On doubled knots, J. London Math. Soc. 12 (1937), 63--71.
+\bibitem{Davis} M. W. Davis, Groups generated by reflections and aspherical manifolds not covered by Euclidean space, Ann. of Math. 117 (1983), 293--324.
+\bibitem{Hausmann} J.-C. Hausmann, Geometric Hopfian and non-Hopfian situations, in: Geometry and Topology, Lect. Notes Pure Appl. Math. 105, 1987, 157--166.
+\bibitem{HausmannNew} J.-C. Hausmann, On geomorphisms with a fixed target and Hopf problems, \href{https://arxiv.org/abs/2612.12762}{arXiv:2612.12762}.
+\bibitem{Hempel} J. Hempel, Residual finiteness for $3$-manifolds, in: Combinatorial Group Theory and Topology, Ann. of Math. Stud. 111, Princeton, 1987, 379--396.
+\bibitem{Ivanov} S. Ivanov, Are all fundamental groups of aspherical closed smooth manifolds Hopfian?, \href{https://mathoverflow.net/questions/20827}{MathOverflow 20827}, 9 April 2010, answer by I. Agol.
+\bibitem{Kirby} R. Kirby (ed.), Problems in low-dimensional topology, 22 December 1995, Problem 5.26.
+\bibitem{Leary} I. J. Leary, Uncountably many groups of type FP, Proc. London Math. Soc. 117 (2018), 246--276.
+\bibitem{Lean} A degree one self-map that is not injective on $\pi_1$, a proof in Lean, \href{https://github.com/SauersML/group-approximation/blob/main/GroupApproximation/HopfDegreeOne/Main.lean}{github.com/SauersML/group-approximation}.
+\bibitem{Mess} G. Mess, Examples of Poincar\'e duality groups, Proc. Amer. Math. Soc. 110 (1990), 1145--1146.
+\bibitem{Neo} C. Neofytidis, Geometric structures in topology, geometry, global analysis and dynamics, \href{https://arxiv.org/abs/2211.06803}{arXiv:2211.06803}.
 \end{thebibliography}
 \end{document}
