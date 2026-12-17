@@ -7,7 +7,7 @@ module
 public import CyclicMeasureFreeFactors.Main
 
 /-!
-# Proof of the two theorems
+# Proof of the two theorems of `CyclicMeasureFreeFactors/Challenge.lean`
 
 Let `g ≠ 1` be an element of a countable free group.
 
