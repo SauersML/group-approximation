@@ -98,3 +98,9 @@ Nothing below is refereed. "Contractible" means equivalent to a point in Henry's
   them. For two cells one must carry the arrow between the two lifts of `t(x1)` across `x2`. If the diagram of `t(x1)` is not contractible, that arrow
   need not be made of arrows over the single cells of `t(x1)`, and it does not pass through `x2`. It would live with this: *two lifts of a composite
   that are joined by an arrow are joined by one that can be moved across each further cell.*
+- **Resolve one composition at a time: breaks** (17 December 2026). View `K(A,2)` as one object whose arrows form the strict semigroup `H = K(A,1)`, and
+  resolve only the composition `#_0`, by cubes: glue cells `I^{k-1} @ H^k`, where `@` is the Gray product. The faces exist strictly, because
+  `I @ (X x Y)` maps to `(I @ X) x (I @ Y)` through the two projections. But `H^k` is not free. If it is used as it is, the gluing does not compute the homotopy
+  colimit. If it is replaced by free `Q(H^k)`, contracting the resolution needs a map `Q(H) x Q(H) -> Q(H x H)`, and only the opposite one exists.
+  Nothing in the construction uses that units are weak, and with strict units the result would be false, so it cannot work as it stands. It
+  would live if weak units give such a map up to coherent homotopy, that is, if the Gray product and the cartesian product agree in `M`.

@@ -2,13 +2,12 @@
 rg: 2
 id: simpson-iff-colimits-universal
 kind: claim
-root: true
 title: "Simpson's conjecture for spaces holds if and only if colimits of non-unital strict infinity-categories are universal"
 ---
 
-**OPEN until the repaired text has been read again.** One reader found the written proof correct, with five omissions and one inaccurate sentence.
-The repairs are in the text, `research/artifacts/drafts-1217/simpson-iff-colimits-universal-draft.md`, and marked there.
-We have not searched whether this equivalence is known.
+**Proved, granted the theorems of S. Henry that it quotes,** in `simpson-iff-colimits-universal-proof`. Written by an AI agent. A second one read the proof twice
+and found it correct after repairs; a third one read the final text and found it correct. No human expert has checked it. The conjecture itself stays open.
+Two web searches on 17 December 2026 found no source for this equivalence; that is not a full search, and we do not claim that it is new.
 
 **Statement.** Let `M` be the homotopy theory of polygraphs without units in S. Henry's weak model structure (arXiv:1807.02627). The general Simpson
 conjecture for spaces, his Conjecture 6.4.1, holds if and only if colimits in `M` are universal: pulling back along a map `C -> D` in `M`
