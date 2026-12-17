@@ -50,7 +50,7 @@ this into a map of closed manifolds in three moves.
 
 1. **From the group to a complex.** A finite presentation of `G` gives a finite complex `X` with fundamental group `G`. After adding
    spheres to `X`, the homomorphism comes from a map `r : X → X` that has a right inverse `s` up to homotopy. For this the first two
-   homology groups of `G` must vanish; they do, because `G` is a Steinberg group.
+   homology groups of the forgotten factor must vanish; they do, because `G` is a Steinberg group.
 2. **From the complex to a domain.** `X` is, up to homotopy, a compact domain in `ℝ⁵`. Let `V` be its product with a cube of
    dimension 5 or more. Now there is room: a small copy of `V`, embedded along `s`, fits into `V`, and a map `V → V` blows this copy
    up to all of `V` and does elsewhere what `r` does. Twice five is ten.
@@ -87,7 +87,10 @@ construction. One manifold in place of two is in Henriksson's Proposition 3.
 and a homomorphism onto itself with a right inverse and a kernel, then a closed manifold of dimension 6 with this group has a
 self-map of degree one with a kernel on the fundamental group. The preprint leaves open whether such a group exists, and we know
 none. A nontrivial group `G ≅ G × G` has no finite aspherical presentation, so the corollary does not apply to it, and a finite
-complex has to be found in another way; this is theorem 4. Added here: this complex, and with it the answer to (A).
+complex has to be found in another way; this is theorem 4. Added here: this complex, and with it the answer to (A). The argument
+for theorem 4 works for every finitely presented group `G ≅ G × H` with `H ≠ 1`; in Lean it is carried out for one such group. So
+the group of Ji and Yang (below) gives (A) as well. The step from such a group to a finite complex is what we did not find in
+print.
 
 **Complexes that dominate themselves.** D. Kołodziejczyk ([2014](https://arxiv.org/abs/1411.1032)) asked: "Is it true that for
 every polyhedron P, each homotopy domination of P over itself is a homotopy equivalence?" That the answer is no follows from

@@ -256,7 +256,11 @@ sources:
     note: >-
       Preprint of 14 December 2026. It has a finitely presented group isomorphic to its own square before
       us. The group used here is another one, found two days later without knowledge of this paper. Both
-      proofs use Steinberg groups of a ring isomorphic to its square.
+      proofs use Steinberg groups of a ring isomorphic to its square. The argument for the fourth compared
+      theorem works for every finitely presented group G isomorphic to G x H with H not trivial, because
+      then H is finitely presented and its first two homology groups vanish, by Künneth's formula. So the
+      group of Ji and Yang gives part (A) as well. In Lean the argument is carried out for the group used
+      here only.
 
   - title: Property (T) groups with arbitrarily long direct product decompositions
     authors: [Ionuţ Chifan, Daniel Drimbe, Adrian Ioana]
