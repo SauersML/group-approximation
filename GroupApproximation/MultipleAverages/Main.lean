@@ -5,23 +5,26 @@ import GroupApproximation.MultipleAverages.Step
 # Multiple ergodic averages converge for every countable group
 
 Let `Γ` be a countable group and `T 0, ..., T (k - 1)` commuting measure-preserving actions of `Γ`
-on a probability space `(X, μ)`. Write `(T^g f)(x) = f (g⁻¹ x)`, and for bounded measurable
+on a probability space `(X, μ)`. Write `(T^g f)(x) = f (g⁻¹ x)`, and for bounded measurable real
 functions `f 0, ..., f (k - 1)` let
 
   `u g = T₀^g (f 0) · T₀^g T₁^g (f 1) · ⋯ · T₀^g ⋯ T_{k-1}^g (f (k - 1))`.
 
 `multiple_averages_converge`: there is a function `F ∈ L²(X, μ)` such that, for every probability
-measure `κ` on `Γ` whose support generates `Γ` as a group, the mean of `u (h g)` over the first
-`N + 1` positions `g` of the random walk with steps of law `κ` converges to `F` in `L²(X, μ)`,
-uniformly in `h ∈ Γ`. There is always such a `κ` (`exists_generating_measure`).
+measure `κ` on `Γ` whose support generates `Γ` as a group, the average over `m = 0, ..., N` of the
+expected value of `u (h g₁ g₂ ⋯ g_m)`, where `g₁, g₂, ...` are independent with law `κ`, converges
+to `F` in `L²(X, μ)` for `N → ∞`, uniformly in `h ∈ Γ`. There is always such a `κ`
+(`exists_generating_measure`). Nothing is said here about averages along a single path of the walk.
 
-There is no assumption on `Γ`, except that it is countable. For amenable groups and averages over
-Følner sequences the theorem is due to P. Zorin-Kranich (arXiv:1111.7292, Theorem 1.1). T. Austin
-gave a second proof, together with recurrence (arXiv:1309.4315). For two actions it is due to
+There is no assumption on `Γ`, except that it is countable. `Γ` and `X` lie in the same universe;
+this is no restriction, since `Γ` is countable. For amenable groups and averages over Følner
+sequences the theorem is due to P. Zorin-Kranich (arXiv:1111.7292, Theorem 1.1(2)). T. Austin gave
+a second proof, together with recurrence (arXiv:1309.4315). For two actions it is due to
 V. Bergelson, R. McCutcheon and Q. Zhang (1997).
 
-These authors write `f (g x)` where we write `f (g⁻¹ x)`. The averages in their form are the case
-`h = 1` of the theorem for the law of the inverses of the steps, and the limit `F` is the same.
+These authors write `f (g x)` where we write `f (g⁻¹ x)`. The averages of their products along a
+random walk are the case `h = 1` of the theorem for the law of the inverses of the steps, and the
+limit `F` is the same.
 -/
 
 set_option linter.unusedSectionVars false
@@ -343,10 +346,11 @@ lemma norm_sub_sq_L2 (v F : Lp ℝ 2 μ) {V : X → ℝ} (hV : (v : X → ℝ) =
 
 /-- **Multiple ergodic averages converge for every countable group.** Let `T 0, T 1, ...` be
 commuting measure-preserving actions of a countable group `Γ` on a probability space, `k` a natural
-number, and `f 0, f 1, ...` bounded measurable functions. There is an `F` in `L²` such that for
-every probability measure `κ` on `Γ` whose support generates `Γ` as a group, the means of
-`∏ j < k, T₀^(h g) ⋯ T_j^(h g) (f j)` over the first `N + 1` positions `g` of the random walk with
-steps of law `κ` converge to `F` in `L²` for `N → ∞`, uniformly in `h ∈ Γ`. -/
+number, and `f 0, f 1, ...` bounded measurable real functions. There is an `F` in `L²` such that
+for every probability measure `κ` on `Γ` whose support generates `Γ` as a group, the averages over
+`m = 0, ..., N` of the expected value of `∏ j < k, T₀^(h g) ⋯ T_j^(h g) (f j)` for
+`g = g₁ g₂ ⋯ g_m`, where `g₁, g₂, ...` are independent with law `κ`, converge to `F` in `L²` for
+`N → ∞`, uniformly in `h ∈ Γ`. -/
 theorem multiple_averages_converge {T : ℕ → Γ → X → X} (hT : CommutingActions μ T) (k : ℕ)
     (f : ℕ → X → ℝ) (hf : ∀ j, Measurable (f j)) (hb : ∀ j, ∃ C, ∀ x, |f j x| ≤ C) :
     ∃ F : X → ℝ, MemLp F 2 μ ∧

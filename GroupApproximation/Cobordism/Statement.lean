@@ -13,6 +13,10 @@ monoidal functors `Bord n → C` onto the space of fully dualizable objects of `
 The space of symmetric monoidal functors is `mapSpace`. That is part (b) of Lurie's Remark 2.4.7. Part (a), that all
 morphisms between such functors are invertible, is not in the statement.
 
+That `Bord n` is an (∞,n)-category is not shown in these files. The statement does not need it: maps from any presheaf
+into the injectively fibrant presheaf `C.X` compute the derived mapping space, and `C.X` satisfies the conditions of an
+(∞,n)-category, so completing `Bord n` would not change that space.
+
 Nothing here is a claim that it is proved.
 -/
 

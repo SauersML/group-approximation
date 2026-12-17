@@ -19,8 +19,9 @@ such that over a cut point of the direction `i` the map from `M` to the coordina
 submersion.
 
 Only the part between the first and the last cut point matters up to homotopy. This version is equivalent to
-the one with intervals: Calaque and Scheimbauer state it, and `CUTPOINTS.md` in the folder of this development has
-a proof on paper. It is not a theorem in these files.
+the one with intervals: Calaque and Scheimbauer state it, and there is a proof on paper in
+`research/artifacts/cobordism-cut-points-and-intervals-2026-12-17.md`.
+It is not a theorem in these files.
 -/
 
 set_option autoImplicit false

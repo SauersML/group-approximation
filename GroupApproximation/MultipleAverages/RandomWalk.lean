@@ -26,7 +26,8 @@ section Walk
 
 variable {Γ : Type u} [Group Γ] [Countable Γ] [MeasurableSpace Γ] [MeasurableSingletonClass Γ]
 
-/-- The law of the random walk with steps of law `κ` after `m` steps from `1`. -/
+/-- The law of the random walk with steps of law `κ` after `m` steps from `1`: the law of
+`g₁ g₂ ⋯ g_m`, where `g₁, g₂, ...` are independent with law `κ`. Each new step is on the right. -/
 noncomputable def step (κ : Measure Γ) : ℕ → Measure Γ
   | 0 => Measure.dirac 1
   | m + 1 => (step κ m).mconv κ
