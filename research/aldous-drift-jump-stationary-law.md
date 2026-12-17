@@ -6,7 +6,7 @@ root: true
 title: "Reported: the stationary law of Aldous's drift-jump particle process is given by finite determinants of Bessel functions (Kriebel, from older results; Shmalo; We-Solve issue 902; He)"
 ---
 
-**ANSWERED BY OTHERS, not by us.** Asked by David Aldous, posted on a public list of open problems in February 2018: https://www.stat.berkeley.edu/~aldous/Research/OP/left_Hamm.html. The earliest full answer we found is by Alec Kriebel, 1 October 2026, who also concludes that the formula follows from older results. The next one is by Yitzchak Shmalo, *The stationary law of the leftmost particles in Aldous's drift-jump process*, dated 16 October 2026. This page reports them and two later texts, and adds a short check. It has no route on purpose: we know of no review by an outside expert.
+**ANSWERED BY OTHERS, not by us.** Asked by David Aldous, posted on a public list of open problems in February 2018: https://www.stat.berkeley.edu/~aldous/Research/OP/left_Hamm.html. The earliest full answer we found is by Alec Kriebel, 1 October 2026. Kriebel also shows, on 15 October, that it follows from older results, and that one of them, from 2001, gives formula (1) below. The next one is by Yitzchak Shmalo, *The stationary law of the leftmost particles in Aldous's drift-jump process*, dated 16 October 2026. This page reports them and two later texts, and adds a short check. It has no route on purpose: we know of no review by an outside expert.
 
 ## The question
 
@@ -34,9 +34,11 @@ The first cases are `p_1 = e^(-x_1)` and `p_2 = e^(-x_2) (G_1 - G_2)(x_2 - x_1)`
 
 - **D. Aldous and P. Diaconis**, unpublished notes of 1993, section 4.1, on Aldous's page: https://www.stat.berkeley.edu/~aldous/Research/OP/patience.pdf. They have the description by a Poisson process and the pile labels (their (42)), the balance equation (their (43)), and the case `k = 2`. They write that it seems impossible to extract useful information from (43).
 - **I. Gessel** (1990): the determinant for one particle.
-- **A. Kriebel**, 1 October 2026, [pull request 246](https://github.com/AlecKriebel/Math/pull/246) (AI-assisted, not refereed; we read only its summary): a proof of the joint stationary law and a program with exact numbers. By its own account all of the mathematics was there before: the description by Aldous and Diaconis, together with the joint laws of A. Borodin and G. Olshanski (2004) and of M. Nica (2014/15), gives the formula, and a finite determinant of Levikson, Rolski and Weiss (2001) covers every event with several thresholds. We have not opened these three papers.
+- **B. Levikson, T. Rolski and G. Weiss**, [Layering of the Poisson process in the quadrant](https://www.math.uni.wroc.pl/~pms/files/21.2/Article/21.2.11.pdf), Probab. Math. Statist. 21 (2001), Theorem 2.5: for finitely many particles of Hammersley's process with given starting places, the probability that the last one has not yet jumped is a determinant of modified Bessel functions. In the parts we read they do not speak of the drift-jump process.
+- **A. Borodin and G. Olshanski**, [arXiv:math-ph/0402064](https://arxiv.org/abs/math-ph/0402064) (2004), and **M. Nica**, [arXiv:1404.4015](https://arxiv.org/abs/1404.4015) (2014), Theorem 3.2: the joint law of the growing shape at several times. By the steps 1 and 2 below, Nica's theorem contains the law asked for; for Borodin and Olshanski we rely on Kriebel's account.
+- **A. Kriebel**, [pull request 246](https://github.com/AlecKriebel/Math/pull/246) (made with AI tools, not refereed). On 1 October 2026: a proof that the stationary law is unique, and every joint tail, for any places and any thresholds, as a series with positive terms, a sum over growing shapes, with a program for exact bounds. On 15 October 2026: an account of the older results above, with the conclusion that they already contain the answer. There the theorem of 2001 is turned into `P(X_1 > x_1, ..., X_k > x_k) = e^(-x_k) det[ l_(i-j)(x_k - x_(k-j)) ]`, `i, j = 1, ..., k-1`, with `l_a(z) = Σ_p z^p / (p! (p-a)!)`. Since `l_a = G_(-a)`, this is (1) with the rows and the columns in reverse order.
 - **Y. Shmalo**: paper dated 16 October 2026, https://github.com/yspennstate/drift-jump-leftmost-particles, on Zenodo since 9 November 2026 (DOI 10.5281/zenodo.24069910). The paper proves uniqueness, convergence from every start, and `X_i = Γ_(τ_i)`. Here `Γ_1 < Γ_2 < ...` is a Poisson process of rate 1, and, independently, `τ_i` is the first `n` for which `n` uniform random numbers have an increasing subsequence of length `i`. Every joint tail is `e^(-T)` times one determinant of Bessel functions, of size at most `k(k-1)`, where `T` is the largest threshold. The means `E(X_i - X_(i-1))` are the constants `c(i)` of Aldous and Diaconis; so `E X_2 = e`. By its own declaration the theorem on determinants and its proof were found by an AI agent (Codex, OpenAI) and checked by other AI agents, under the author's direction.
-- **W. Nilsson**, issue 902 of We-Solve, 1 December 2026, https://github.com/We-Solve/research/issues/902: formula (1), with one determinant of size `k-1`, and two proofs. The text says that AI agents (GPT-6.2 Astra, OpenAI) did the mathematics. The density is given there as a difference of two terms, which is (2) expanded along its last column.
+- **W. Nilsson**, issue 902 of We-Solve, 1 December 2026, https://github.com/We-Solve/research/issues/902: formula (1) again, with two proofs. The text says that AI agents (GPT-6.2 Astra, OpenAI) did the mathematics. The density is given there as a difference of two terms, which is (2) expanded along its last column.
 - **Zixuan He**, 7 December 2026 (DOI 10.5281/zenodo.24914361): the densities as a series with positive terms and an error bound. The case `k = 2` in the abstract agrees with (2). The same author, 12 December 2026 (DOI 10.5281/zenodo.25126170): the sequence `X_1, X_2, X_3, ...` is not a Markov chain. Aldous and Diaconis had suspected this in 1993.
 
 ## Why it is true
@@ -53,7 +55,7 @@ The density must satisfy, with `x_(k+1) = ∞`,
 
 `x_k p_k + k p_k + Σ_i x_i ∂_i p_k = Σ_i ∫ p_k(..., x_i', ...) dx_i'`, where `x_i'` runs from `x_i` to `x_(i+1)`. **(3)**
 
-(In the notes of 1993 the second term is `p_k` without the factor `k`. That is right only for `k = 1`.)
+(The notes of 1993 print the second term as `p_k`. We use it with the factor `k`; for `k = 1` the two agree.)
 
 Formula (2) solves (3) for every `k`. We use two rules, both read off from the series: `G_m' = G_(m+1)` and `z G_m' = G_(m-1) - m G_m`.
 
@@ -69,7 +71,9 @@ This check does not replace the proof above: that `p_k >= 0`, and that it is the
 
 ## What we read, and what we did not
 
-One AI agent, on 16 December 2026, read the source file of Shmalo's paper and issue 902 through, without going through every line of the proofs. It had found (1) and (2) by the road above before it saw these texts; that gives no claim to priority. Nobody else has read the check above. Zenodo refused our requests that evening, so the two texts by He are known to us only by their abstracts at DataCite. Three web searches found no earlier answer and no word from Aldous on any of the texts.
+One AI agent, on 16 December 2026, read the source file of Shmalo's paper and issue 902 through, without going through every line of the proofs. It had found (1) and (2) by the road above before it saw these texts; that gives no claim to priority. Nobody else has read the check above. Zenodo refused our requests that evening, so the two texts by He are known to us only by their abstracts at DataCite. Three web searches that evening showed neither Kriebel's text nor the older papers, and no word from Aldous on any of the texts.
+
+On 17 December 2026 the same agent read Kriebel's proof and account of the older results, and found no gap; it checked by hand the step from the theorem of 2001 to (1). Of the older papers it read Nica's Theorem 3.2, and the paper of 2001 only in part, in a scan whose formulas are hard to read. It has not opened the paper of Borodin and Olshanski.
 
 ## Questions nearby
 
@@ -81,3 +85,4 @@ We did not look up whether these are settled.
 ## Attempts
 
 - 16 December 2026: closed after the literature check. The work beyond it is formula (2) in one determinant and the check of (3).
+- 17 December 2026: another agent found Kriebel's text, which our searches had missed; the credit for (1) was corrected.
