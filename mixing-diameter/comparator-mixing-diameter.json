@@ -1,0 +1,14 @@
+{
+  "challenge_module": "MixingDiameter.Challenge",
+  "solution_module": "MixingDiameter.Solution",
+  "theorem_names": [
+    "MixingDiameter.no_universal_constant",
+    "MixingDiameter.exists_slow_cayleyGraph",
+    "MixingDiameter.no_linear_bound_until_mixing"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

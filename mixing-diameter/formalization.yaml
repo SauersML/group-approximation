@@ -1,0 +1,350 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: >-
+    Mixing can take longer than the square of the diameter (answers Question 8 in Chapter 26 of Markov
+    Chains and Mixing Times, second edition, by Levin and Peres, with contributions by Wilmer)
+  description: >-
+    Levin, Peres and Wilmer ask in the second edition of their book (2017, Chapter 26, Question 8) whether
+    the mixing time of the lazy simple random walk on a finite transitive graph with degree Delta is at
+    most c Delta diam^2, with one constant c for all such graphs. For bounded degree this was stated as a
+    conjecture in slides of Peres in 2009; Breuillard and Tointon (2016) call it not known for Cayley
+    graphs. The answer is no, already for Cayley graphs of degree 4. The first theorem says that there is
+    no such constant. The second theorem is quantitative: there is a constant c > 0 such that for every
+    threshold strictly between 0 and 1 there are Cayley graphs of degree 4, with arbitrarily large
+    diameter D, whose mixing time in total variation is at least c D^2 log D. The third theorem is a
+    consequence: the mean squared distance from the starting point has no linear lower bound until the
+    mixing time, a possibility mentioned by Lee and Peres (2013). Idea of the proof: at each place of a
+    ring there is a lamp whose state is a permutation of three points. One generator multiplies the lamp
+    at the walker's place by a transposition, another one multiplies the lamp at the opposite place by a
+    second transposition. A lamp becomes random only if both act on it in turn many times, and for each
+    change the walker has to cross half of the ring. It takes about log D such trips, of about D^2 steps
+    each, until all lamps together look random, but only a few rounds to set them on purpose. The groups
+    are lamp groups of Brieussel (2015), who placed the two kinds of lamp generators far apart; Brieussel
+    and Zheng developed this device, and Z. He used it on a ring for another question. We found no earlier
+    answer. The theorems use only the axioms propext, Classical.choice and Quot.sound. AI agents, directed
+    by Sauers, found the argument and wrote the Lean proof and all text, this abstract included. No human
+    expert has reviewed this work.
+  authors: [Sauers]
+  responsible_maintainers: [SauersML]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.PR, math.CO, math.GR]
+  msc2020: ["60J10", "60B15", "05C81", "20E22"]
+
+sources:
+  - title: Mixing can take longer than the square of the diameter
+    type: original-proof
+    relationship: other
+    contributors:
+      - name: AI agents
+        role: >-
+          found the argument, wrote the Lean proof, the metadata and all text, under the author's
+          direction
+    note: >-
+      The written proof is in the public repository SauersML/group-approximation, page
+      research/mixing-on-transitive-graphs-can-exceed-diameter-squared.md. The page contains further
+      statements that are not formalized. Two AI agents searched for an earlier answer on 16 and 17
+      December 2026, by web searches and in arXiv by title, and found none for the total variation
+      distance. The problem list of the AIM workshop of 2016 on Markov chain mixing times does not contain
+      the question. The list of the problem session of 24 February 2016 at the Simons Institute contains it
+      as Open Question 1.2, see below. The list of the AIM workshop of 2004 was not found; MathSciNet,
+      zbMATH and the search of Zenodo were not used. This is not a claim of priority.
+
+  - title: Markov Chains and Mixing Times
+    authors: [David A. Levin, Yuval Peres]
+    contributors:
+      - name: Elizabeth L. Wilmer
+        role: contributor to the book
+    year: 2017
+    type: book
+    id: https://pages.uoregon.edu/dlevin/MARKOV/
+    location: "Second edition, American Mathematical Society, Chapter 26, Question 8, page 361"
+    relationship: background
+    note: >-
+      "For lazy simple random walk on a transitive graph G with vertex degree Δ, does there exist a
+      universal constant c such that the mixing time is at most c · Δ · diam²(G)?" The definitions are
+      those of Chapters 1 and 4. Theorem 13.26 gives a bound of this form for the relaxation time; Peres
+      credits such a bound to L. Babai (Local expansion of vertex-transitive graphs and random generation
+      in finite groups, STOC 1991, 164-174, not opened by us). Walks with lamps and lower bounds by test
+      functions are in the book, too.
+
+  - title: Mixing time and diameter in random graphs
+    authors: [Yuval Peres]
+    year: 2009
+    type: other
+    id: http://helper.ipam.ucla.edu/publications/CMAWS1/CMAWS1_8297.pdf
+    location: "Slides of a talk, 5 October 2009, Institute for Pure and Applied Mathematics"
+    relationship: background
+    note: >-
+      "In bounded degree transitive graphs, Tmix is known to be at most O(diam)^3 and conjectured to be at
+      most O(diam)^2."
+
+  - title: "Topics in Markov chains: mixing and escape rate"
+    authors: [Júlia Komjáthy, Yuval Peres]
+    year: 2015
+    type: paper
+    id: https://arxiv.org/abs/1506.04850
+    location: "After Corollary 5.3"
+    relationship: background
+    note: Calls the bound for the mixing time an open problem.
+
+  - title: "Open Problem Session, Workshop on Approximate Counting, Markov Chains and Phase Transitions"
+    authors: [Yuval Peres]
+    year: 2016
+    type: other
+    id: https://simons.berkeley.edu/sites/default/files/docs/4458/openproblems.pdf
+    location: "Section 1, Open Question 1.2; Simons Institute, 24 February 2016, written down by A. Blanca, S. Cannon and Y. Zhang"
+    relationship: background
+    note: >-
+      The question again, for every threshold and with a constant that may depend on it, and the bound for
+      the relaxation time, credited to L. Babai (Theorem 1.3).
+
+  - title: "About the speed of random walks on solvable groups"
+    authors: [Jérémie Brieussel]
+    year: 2015
+    type: paper
+    id: https://arxiv.org/abs/1505.03294
+    location: "Introduction, Section 2.2 and proof of Lemma 3.1"
+    relationship: background
+    note: >-
+      The origin of the groups and of the device. The graph with 4q places is the Cayley graph of the
+      group called Γ(2q, 3, 4q) there. The paper is about the speed of walks on infinite groups and also
+      counts how often the walker changes between the two lamp generators. The proof here is written out
+      completely.
+
+  - title: Speed of random walks, isoperimetry and compression of finitely generated groups
+    authors: [Jérémie Brieussel, Tianyi Zheng]
+    year: 2015
+    type: paper
+    id: https://arxiv.org/abs/1510.08040
+    location: "Sections 2 and 3"
+    relationship: background
+    note: >-
+      Develops the device of the paper before for many other lamp groups, and counts the excursions of the
+      walker between the two places (Section 3). Published in Ann. of Math. (2) 193 (2021), 1-105. The
+      proof here is written out completely.
+
+  - title: Mixing-time slowdown from bounded additions to Cayley generating sets
+    authors: [Zixuan He]
+    year: 2026
+    type: paper
+    id: https://doi.org/10.5281/zenodo.25193140
+    location: "14 December 2026"
+    relationship: background
+    note: >-
+      Uses the same device on a ring, with half of the lamp generators on the opposite side and with
+      matrices as lamps, to answer Questions 1.1 and 1.2 of Hermon and Kozma. Only the abstract was read; it
+      does not mention the diameter. Not used in the proof.
+
+  - title: Sensitivity of mixing times of Cayley graphs
+    authors: [Jonathan Hermon, Gady Kozma]
+    year: 2024
+    type: paper
+    id: https://arxiv.org/abs/2008.07517
+    location: "Canad. J. Math. 76 (2024), 1400-1431"
+    relationship: background
+    note: >-
+      The source of the questions that He answers. Question 1.2 is a question of Itai Benjamini (Section
+      1.1), asked there for bounded degree. Not used in the proof.
+
+  - title: Moderate growth and random walk on finite groups
+    authors: [Persi Diaconis, Laurent Saloff-Coste]
+    year: 1994
+    type: paper
+    id: https://doi.org/10.1007/BF01898359
+    location: "Geom. Funct. Anal. 4 (1994), 1-36"
+    relationship: background
+    note: >-
+      The bound by the square of the diameter for groups of moderate growth, with a constant that depends
+      on the growth. Not opened, and not used in the proof.
+
+  - title: Random Walks on Vertex-Transitive Graphs with Moderate Growth
+    authors: [David Guo]
+    year: 2026
+    type: paper
+    id: https://arxiv.org/abs/2611.41534
+    relationship: background
+    note: >-
+      The same for transitive graphs. It was announced by R. Tessera and M. Tointon (arXiv:1908.06044,
+      Remark 2.9), and for bounded degree it is Proposition 2.14 of N. Berestycki, J. Hermon and L. Teyssier
+      (arXiv:2202.02255v4). Not used in the proof.
+
+  - title: Nilprogressions and groups with moderate growth
+    authors: [Emmanuel Breuillard, Matthew Tointon]
+    year: 2016
+    type: paper
+    id: https://arxiv.org/abs/1506.00886
+    location: "Adv. Math. 289 (2016), 1008-1055, Sections 1 and 6"
+    relationship: background
+    note: >-
+      Section 6 says that it is not known whether the total variation mixing time of Cayley graphs is
+      always at most of the order of the square of the diameter, with a constant that may depend on the
+      number of generators. The second theorem answers this for the lazy walk. The order of the third
+      power is always enough, and the usual ring with lamps needs it in the uniform norm; for this the
+      authors refer to Häggström and Jonasson and to Peres and Revelle. Not used in the proof.
+
+  - title: Rates of convergence for lamplighter processes
+    authors: [Olle Häggström, Johan Jonasson]
+    year: 1997
+    type: paper
+    id: https://doi.org/10.1016/S0304-4149(97)00007-0
+    location: "Stochastic Process. Appl. 67 (1997), 227-249"
+    relationship: background
+    note: >-
+      The usual ring with n lamps mixes in total variation in the order n^2, as cited by Salez, Tikhomirov
+      and Youssef. Not opened, and not used in the proof.
+
+  - title: Mixing times for random walks on finite lamplighter groups
+    authors: [Yuval Peres, David Revelle]
+    year: 2004
+    type: paper
+    id: https://arxiv.org/abs/math/0404190
+    location: "Electron. J. Probab. 9 (2004), 825-845"
+    relationship: background
+    note: >-
+      The same, as cited by Salez, Tikhomirov and Youssef. Only the abstract was read. Not used in the
+      proof.
+
+  - title: "Mixing and relaxation time for random walk on wreath product graphs"
+    authors: [Júlia Komjáthy, Yuval Peres]
+    year: 2013
+    type: paper
+    id: https://arxiv.org/abs/1208.5930
+    location: "Theorem 1.4; Electron. J. Probab. 18 (2013), no. 71"
+    relationship: background
+    note: >-
+      Bounds for the mixing time with general lamps. For a fixed lamp on the usual ring with n places they
+      give the order n^2. Not used in the proof.
+
+  - title: A Tight Bound for the Lamplighter Problem
+    authors: [Murali K. Ganapathy, Prasad Tetali]
+    year: 2006
+    type: paper
+    id: https://arxiv.org/abs/math/0610345
+    relationship: background
+    note: >-
+      In relative entropy the usual ring with n lamps needs the order n^2 log n, as cited by Salez,
+      Tikhomirov and Youssef. Only the abstract was read. Not used in the proof.
+
+  - title: Upgrading MLSI to LSI for reversible Markov chains
+    authors: [Justin Salez, Konstantin Tikhomirov, Pierre Youssef]
+    year: 2022
+    type: paper
+    id: https://arxiv.org/abs/2212.06028
+    location: "Section 1.3"
+    relationship: background
+    note: >-
+      Gives the orders for the usual ring with n lamps, with their sources: n^2 in total variation, n^2
+      log n in relative entropy. Not used in the proof.
+
+  - title: Harmonic maps on amenable groups and a diffusive lower bound for random walks
+    authors: [James R. Lee, Yuval Peres]
+    year: 2013
+    type: paper
+    id: https://arxiv.org/abs/0911.0274
+    location: "Corollary 2.2, Remark 2.4 and Conjecture 2.5; Ann. Probab. 41 (2013), 3392-3419"
+    relationship: background
+    note: >-
+      A linear lower bound for the mean squared distance until the relaxation time, and in Remark 2.4:
+      "One might conjecture that E[dist(X_0,X_t)^2] continues to have a linear lower bound until the
+      mixing time." The third theorem says that this is not so. It does not touch Conjecture 2.5, about
+      times up to a small multiple of the square of the diameter. Not used in the proof.
+
+related_formalizations: []
+
+status:
+  scope: >-
+    MixingDiameter/Challenge.lean states three theorems: there is no universal constant as in the
+    question; there is a constant c > 0 such that for every threshold between 0 and 1 there are Cayley
+    graphs of degree 4 with arbitrarily large diameter D whose mixing time is at least c D^2 log D; and
+    the mean squared distance has no linear lower bound until the mixing time. MixingDiameter/Defs.lean
+    repeats the definitions for the proof files, and MixingDiameter/Solution.lean proves the theorems from
+    the other modules. Nothing is stated about upper bounds for mixing times.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: MixingDiameter.no_universal_constant
+      file: MixingDiameter/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-mixing-diameter.json
+    - declaration: MixingDiameter.exists_slow_cayleyGraph
+      file: MixingDiameter/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-mixing-diameter.json
+    - declaration: MixingDiameter.no_linear_bound_until_mixing
+      file: MixingDiameter/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-mixing-diameter.json
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      tool_setup: AI agents, directed by the author; Lean compiled on GitHub Actions
+  notes: >-
+    AI agents found the argument and wrote the Lean development, the metadata and all text. The author
+    directed the work. The AI systems used are not named here.
+
+fidelity:
+  divergences: >-
+    The question does not say at this place that the graphs are finite and connected; the diameter and the
+    convergence to the stationary distribution need it. The graphs have at least two vertices, because the
+    simple random walk is not defined on a single vertex without edges. Graphs are simple graphs, without
+    loops and multiple edges. The mixing time is taken in total variation with the threshold 1/4, as in
+    the book; the second theorem holds for every threshold strictly between 0 and 1. The remark of Lee
+    and Peres is about random walks with a transitive group of automorphisms and does not say which form of
+    a linear bound is meant, nor in which distance the mixing time is taken; the third theorem takes the
+    lazy walk, the form c t / Delta of their Conjecture 2.5 and the mixing time in total variation.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    The written proof was read by one AI agent other than its author. An AI agent that had no part in the
+    proof compared the definitions and the three statements with their sources. It did not
+    check the proof. No human expert has reviewed this work.
+
+alignment:
+  namespace: MixingDiameter
+  statements:
+    - source: D. A. Levin and Y. Peres, with E. L. Wilmer, second edition, Chapter 26, Question 8, page 361
+      lean: MixingDiameter.no_universal_constant
+      module: MixingDiameter.Challenge
+      status: "proof written, not yet compiled"
+      note: Answers the question with no.
+    - source: D. A. Levin and Y. Peres, with E. L. Wilmer, second edition, Chapter 26, Question 8, page 361
+      lean: MixingDiameter.exists_slow_cayleyGraph
+      module: MixingDiameter.Challenge
+      status: "proof written, not yet compiled"
+      note: >-
+        A stronger form of the negative answer, with Cayley graphs of degree 4, a rate, and one constant for all
+        thresholds between 0 and 1.
+    - source: J. R. Lee and Y. Peres, arXiv:0911.0274v8, Remark 2.4
+      lean: MixingDiameter.no_linear_bound_until_mixing
+      module: MixingDiameter.Challenge
+      status: "proof written, not yet compiled"
+      note: >-
+        Says that the possibility mentioned in the remark does not hold, in the form c t / Delta and for the
+        lazy walk, also if the times are restricted to a small multiple of the mixing time.
+
+acknowledgements: >-
+  The question is from the book of David Levin and Yuval Peres, with contributions by Elizabeth Wilmer;
+  for bounded degree the bound is stated as a conjecture in slides of Yuval Peres. It is also discussed by
+  Júlia Komjáthy and Yuval Peres and by Emmanuel Breuillard and Matthew Tointon. The third theorem is
+  about a remark of James Lee and Yuval Peres. The groups, and the device of two lamp generators that act
+  far apart, come from Jérémie Brieussel; Jérémie Brieussel and Tianyi Zheng developed it, and Zixuan He
+  used it on a ring before us, for a question of Itai Benjamini, Jonathan Hermon and Gady Kozma. The
+  positive results for moderate growth are due to Persi Diaconis and Laurent Saloff-Coste, and for
+  transitive graphs to Romain Tessera, Matthew Tointon, Nathanaël Berestycki, Jonathan Hermon, Lucas
+  Teyssier and David Guo; the bound for the relaxation time is credited to László Babai. The usual ring
+  with general lamps was studied by Júlia Komjáthy and Yuval Peres. The examples in other distances are
+  due to Olle Häggström, Johan Jonasson, Yuval Peres, David Revelle, Murali Ganapathy and Prasad Tetali;
+  we know them from Emmanuel Breuillard, Matthew Tointon, Justin Salez, Konstantin Tikhomirov and Pierre
+  Youssef. Built on Lean 4 and Mathlib, with the work of all their contributors. We claim no approval by
+  anybody cited here.
