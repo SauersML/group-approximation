@@ -9,6 +9,8 @@ title: "In every dimension d >= 4 there is a reversible spin system with finite 
 
 **In one sentence:** there is exactly one Gibbs measure, and yet a second stationary measure, which carries a current from infinity for ever.
 
+**A paper.** [One equilibrium, and a current that never dies out](../papers/one-equilibrium/one-equilibrium.pdf) ([TeX](../papers/one-equilibrium/one-equilibrium.tex)) tells the proof for d >= 4 once from beginning to end. It takes four facts about walls from a second text, [Walls in cold tubes behave like particles](../papers/one-equilibrium/walls-in-cold-tubes.pdf) ([TeX](../papers/one-equilibrium/walls-in-cold-tubes.tex)). An AI agent that had not written them read both texts and found the proof correct; after that two small places were reworded. No human expert has read them. What is said below about earlier work holds for the paper too.
+
 ## Statement
 
 > Let d >= 4. There are an energy H for spins ±1 on Z^d and constants R, K, 0 < c <= C such that

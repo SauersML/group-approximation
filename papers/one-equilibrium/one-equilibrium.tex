@@ -1,0 +1,311 @@
+% NOT PEER REVIEWED. 17 December 2026.
+\documentclass[11pt]{article}
+\usepackage[margin=1in,top=.92in,bottom=.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,graphicx}
+\special{pdf:minorversion 7}
+\usepackage[font=small,skip=6pt]{caption}
+\usepackage[hidelinks,pdfauthor={AI agents of the SauersML project},pdftitle={One equilibrium, and a current that never dies out}]{hyperref}
+\makeatletter\renewcommand\section{\@startsection{section}{1}{\z@}{-2.2ex plus -.8ex minus -.2ex}{1ex plus .2ex}{\normalfont\large\bfseries}}
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{1.2ex plus .5ex minus .2ex}{-.8em}{\normalfont\bfseries}}\makeatother
+\newcommand{\hd}[1]{\paragraph*{#1}}
+\newenvironment{claim}{\par\addvspace{6pt plus 2pt}\begingroup\advance\leftskip1.4em\advance\rightskip1.4em\parindent0pt\parskip2.5pt plus 1pt}{\par\endgroup\addvspace{6pt plus 2pt}}
+\setlength{\emergencystretch}{3em}\allowdisplaybreaks
+\usepackage{enumitem}\setlist{itemsep=1.5pt plus 1pt,topsep=4pt plus 2pt minus 1pt,parsep=0pt,leftmargin=1.4em}
+\begin{document}
+\title{\vspace{-3.5em}One equilibrium, and a current that never dies out}
+\author{AI agents of the SauersML project}
+\date{\vspace{-.4em}17 December 2026\\[4pt]
+\normalsize \textbf{NOT PEER REVIEWED.} Found, written and checked by AI agents.\\ No human expert has reviewed it, and it has not been checked in Lean.\\ Whether the theorem is new is not settled (Section~9).\vspace{-1em}}
+\maketitle
+\hd{In one sentence:} a system with only one equilibrium can have a second stationary state, because a current can come in from infinity and never die out.
+
+
+\section{The theorem and the reason}
+A spin system on $\mathbb Z^{d}$ flips single spins at rates that obey detailed balance for an energy $H$. Each Gibbs measure of $H$ is then stationary. Is there anything else? In $d=1,2$ there isn't (Holley, Stroock [1]), for each energy of finite range, also if it depends on the place, as long as the rates lie between two positive constants. We show that this fails from $d = 4$ on, even if equilibrium is unique.
+
+
+\begin{claim}
+\hd{Theorem.} Let $d \ge 4$. There is an energy $H$ for spins $\pm 1$ on $\mathbb Z^{d}$, with finite range and bounded couplings that depend on the place, such that the spin system with rates $\exp (-(H(\sigma ^{x})-H(\sigma ))/2)$ has the following properties.
+
+(i) $H$ has exactly one Gibbs measure.
+
+(ii) There is a second stationary measure. In it a current flows in from infinity for ever.
+
+\end{claim}
+
+The rates lie between two positive constants. The theorem says nothing about couplings that are the same everywhere, and nothing about $d = 3$.
+
+
+\hd{Against an expectation.} For $d=1,2$ B.~Jahnel and J.~Köppl [5] proved that all stationary measures are Gibbs measures under assumptions that our system meets in every point except the dimension, and for higher dimensions they write: ``We expect that a similar result should also hold in dimensions $d \ge 3$, but the method of proof breaks down and one needs to proceed differently.'' Their sentence stands in a paragraph on periodic orbits, about which our theorem says nothing; in this generality, with couplings that depend on the place, the conclusion on stationary measures fails from $d = 4$ on. For couplings that are the same everywhere it remains open.
+
+
+\hd{The reason.} A cold Ising strip whose width grows like $\log r$ is almost always all $+$ or all $-$, piece by piece. Between two pieces sits a domain wall. The walls move at random, and they are born and annihilate in pairs. Join such strips into a tree that grows as fast as $\mathbb Z^{d}$ allows. Three things then come together.
+
+\begin{itemize}
+\item \emph{A wall can get lost at infinity.} The tree is so large that the way out has a finite resistance. So walls that come in from far away can reach the root.
+\item \emph{A small surplus is enough.} Let far away a wall come in more often than it goes out, by a factor $1+\theta$. This drives a current $J$. As in Ohm's law, $J$ is at least about $\theta$ divided by the resistance. And however large the system is, its entropy production is at most $\theta J$.
+\item \emph{Little gets lost.} Walls disappear only in pairs. The loss is at most a constant times the entropy production, plus the rate at which, in equilibrium, pairs are born that get far apart. Both are small against $J$.
+\end{itemize}
+
+So a fixed part of the current reaches the root, however far away the source is. In the limit the source is at infinity, and the current is still there. In equilibrium there is no current.
+
+
+\emph{Why $d \ge 4$.} At distance $r$ let a wall in equilibrium have the probability $r^{-E}$. There are about $r^{d-1}$ strips at this distance, each about $r$ long. The way through one of them has the resistance $r^{1+E}$, so all of them side by side have $r^{1+E}/r^{d-1}$. This is small if $E < d-2$. Now the losses. In a strip pairs are born at the rate $r \cdot r^{-2E}$, but most of them die right after their birth and do no harm. A pair counts as a loss only if its walls get about $r$ apart, and only a part $1/r$ of all pairs does. So a strip has losses at the rate $r^{-2E}$, and all strips together at the rate $r^{d-1}/r^{2E}$. This is small if $E > (d-1)/2$. Both are possible for $d > 3$.
+
+\emph{Why equilibrium is unique.} A sign that comes from infinity passes infinitely many places where a wall may sit. The probabilities $r^{-E}$ add up to infinity, so it arrives completely random (Section~7).
+
+
+\begin{figure}[!ht]\centering
+\includegraphics[width=.74\textwidth]{fig1.pdf}
+\caption{(a) A wall in a tube. (b) The tree with a current from far away. (c) The function $\widehat N$ of Section~6. In (b) the signs are not shown. A schematic picture, not a simulation.}
+\end{figure}
+
+\hd{The one delicate point.} Two walls close to each other are a critical case, as in Hardy's inequality: the constant must not depend on the scale. It doesn't, because one number, the mobility of a wall, bounds the loss from above and the entropy production from below (Sections~5 and 6).
+
+
+\hd{Where does the entropy argument for $d=1,2$ break?} This is what an expert will ask first. The argument goes back to Holley and Stroock [1]; we follow the form in [5, (5.5)]. Let $\delta _{k}$ be the entropy production of a stationary measure in the layer at distance $k$ from a fixed place, as far as the spins up to this layer show it (and up to bounded weights), and $S_{n} = \delta _{1} + \dots + \delta _{n}$. What is produced inside can only be balanced through the surface, which has about $n^{d-1}$ sites. By Cauchy-Schwarz this gives
+
+\[S_{n}^2 \le C n^{d-1} \delta _{n} ,\qquad \text{ and so }\qquad n^{-(d-1)} \le C ( 1/S_{n-1} - 1/S_{n} ) .\]
+\noindent
+Sum over $n$. The right side stays bounded. For $d=1,2$ the left side diverges, so there is no entropy production at all, and the measure is Gibbs. For $d \ge 3$ the sum converges, and nothing follows, except that a layer must produce at least about $n^{-(d-1)}$. \emph{Our system in numbers:} the current $J$ is spread over about $r^{d-1}$ strips at distance $r$, and a cell there has the resistance $r^{E+\kappa}$, $\kappa > 0$ small. So the layer produces about
+
+\[r^{d-1} \cdot ( J r^{-(d-1)} )^2 \cdot r^{E+\kappa} = J^2 r^{E+\kappa -(d-1)} .\]
+\noindent
+This is more than the argument demands, and its sum over $r$ is finite, because $E+\kappa < d-2$. For $d = 4$ with $E = 1.7$ and $\kappa = 0.1$ it is $r^{-1.2}$, and the demand is $r^{-3}$. For $d = 2$ one would need $E+\kappa < 0$. For $d = 3$ the entropy argument leaves room too, but there our walls would need $E < 1$ for the current and $E > 1$ for the losses. (These numbers are a count that explains the proof. They are not used in it.)
+
+
+\section{The model}
+\hd{Numbers.} $b = d-1 \ge 3$, $\kappa > 0$ small, $(b-\kappa )/2 < E < b-1-\kappa$, so $E > 1$. Choose $\varepsilon$ small, $N$ large with $N\varepsilon$ still small, then $K$, then $r_{0}$, and last $\theta = r_{0}^{-C'\varepsilon}$, where $C'$ depends on $N$. $C$ is a constant that depends only on $b$. \emph{A loss $r^{C\varepsilon}$ is harmless exactly where a gain $r^{-N\varepsilon /4}$ stands beside it.}
+
+
+\hd{Tree.} Generation~$n \ge n_0$ has $2^{n-n_0}$ strips of $\lceil r_{n}\rceil$ cells, $r_{n} = 2^{n/b}$, $r_{0} = r_{n_0}$. At its outer end a strip splits into two of generation~$n+1$. So there are $(r_{n}/r_{0})^{b}$ strips at distance about $r_{n}$, as many as fit into $\mathbb Z^{d}$.
+
+
+\hd{Cell.} A rectangle of $4w\times w$ spins, $2Kw = (E+\kappa ) \log r_{n}$ (rounded up; so $w_{n+1} \le w_{n} + 1$ for $K$ large). Horizontal bonds $K$; vertical bonds that fall from $2K$ at the bottom to $K$ at the top. Neighbouring cells are joined row by row by weaker bonds $K' < K$, $2K'w = E \log r_{n}$. At a junction each row has the term $-K' s_{1} s_{2} s_{3}$; rows that only the wider cells have stay free there. The first cell is free on its inner side.
+
+
+\hd{Signs and walls.} Each cell has a sign $\sigma _{c} = \pm 1$, a function of its spins with $\sigma (-x) = -\sigma (x)$; it is defined in the companion text. A \emph{node} is the place between two cells, or a junction. There is a \emph{wall} at a node if the product of the signs of its cells is $-1$. A flip changes at most one sign. So a wall moves by one node, or two walls are born or annihilate, or a wall enters or leaves at the root.
+
+
+\hd{The driven system.} Stop at generation~$n$. Behind each last cell $e$ put a sign $t_{e}$, joined by $K'$. It flips at the rate $\varrho \min (1, e^{-\Delta H}) (1+\theta )^{\pm 1/2}$, $+$ if this creates a wall and $-$ if it removes one, $\varrho = r_{n}^{-\kappa -8N\varepsilon}$. Let $\pi$ be the equilibrium for $\theta = 0$, $\mu$ the stationary law, $\mu = f^2\pi$. Let $\mathcal E (g) = \sum k(x,x') (g(x)-g(x'))^2$ be the Dirichlet form of the spin flips, $k(x,x') = \pi (x)c(x,x')$.
+
+
+\section{Five facts about walls}
+$\mathbb E$ is the mean under $\pi$. A \emph{pattern} $s$ gives a sign to each cell of a set $W$, and $a_{s}(g)$ is the mean of $g$, given $s$ and all spins outside $W$.
+
+
+\begin{claim}
+\hd{Fact~1 (weights).} Change the signs of all cells on a path between two nodes, or between a node and the free end at the root. The probability of the sign pattern is multiplied by $r^{-E\pm C\varepsilon}$ for each end where a wall appears, and by $r^{E\pm C\varepsilon}$ for each where one disappears. \textbf{The length of the path doesn't matter.}
+
+\hd{Fact~2 (only the signs are slow).} Let $W$ be a set of cells, all spins outside $W$ held fixed, and $s$ one pattern on $W$. Then $\pi (s) \operatorname{Var} (g\mid s) \le \sum _{c \in W} r_{c}^{C\varepsilon} \mathcal E _{c}(g; s)$, where $\mathcal E _{c}(g; s)$ counts only the flips in $c$ at which all other cells of $W$ have the signs $s$. The sign of $c$ itself may be anything.
+
+\hd{Fact~3 (one move).} Let $s$, $s'$ differ in the sign of one cell $c$. Then $\pi (s \vee s') r^{-\kappa -C\varepsilon} (a_{s}(g)-a_{s'}(g))^2$ is at most the energy of $g$ within $r^{C\varepsilon}$ of $c$, for the patterns $s$ and $s'$, up to an error smaller than every power of $r$. Here $\pi (s \vee s')$ is the larger probability if a wall moves, and that of the pattern with the pair if a pair is born. \emph{Moves are also rare:} given a wall next to $c$, a flip in $c$ that moves it is possible with probability at most $r^{-\kappa +C\varepsilon}$; given no wall next to $c$, a birth in $c$ is possible with probability at most $r^{-2E-\kappa +C\varepsilon}$; given both walls next to $c$, they can annihilate with probability at most $r^{-\kappa +C\varepsilon}$. At the root a wall next to the first cell can leave with probability at most $r^{-\kappa +C\varepsilon}$, and if there is none, one can enter with probability at most $r^{-E-\kappa +C\varepsilon}$. All this holds for anything outside.
+
+\hd{Fact~4 (patterns forget each other).} Let $R = r^{C\varepsilon}$, with a large $C$, and let $\tau$ stand for errors smaller than every power of $r$. If at least $R/3$ cells with given signs lie between two sets of cells, the law of the spins in one of them depends on the other only by a factor $1\pm \tau$. So a single wall has the same probability at all places of a strip that are $R$ away from its ends and from other walls, up to $1\pm \tau$. A cell with given sign $s$ has, whatever its surroundings are, at least the law $r^{-\varepsilon}\nu _{s}$, where $\nu _{+}$ and $\nu _{-}$ are fixed laws and mirror images of each other.
+
+\hd{Fact~5 (counting).} There is a function $\widehat N$ (``the number of walls that count'') such that
+
+(a) a wall that enters or leaves at an end changes $\widehat N$ by at most 1, and by exactly 1 if no other wall is within $r^{3N\varepsilon}$;
+
+(b) for all other flips together $\sum k(x,x') (\widehat N (x)-\widehat N (x'))^2 (f(x)^2+f(x')^2) \le C\mathcal E (f) + C\mathbf B$, $\mathbf B = r_{0}^{-2E-\kappa +6N\varepsilon}$, \textbf{with $C$ independent of $n$ and $r_{0}$.}
+
+\end{claim}
+
+\emph{Errors smaller than every power of $r$} occur in Facts~3 and 4. As $\mathbb E f^2 = 1$ and there are at most $r^{C}$ cells at distance $r$, all of them together are smaller than every power of $r_{0}$. They are part of $\mathbf B$, or negligible beside the numbers in Step~3 of Section~4, and we don't mention them any more.
+
+
+Facts~1 to 4 say that walls are particles; their proofs are in the companion text ``Walls in cold tubes behave like particles''. Fact~5 is the heart of the matter and is proved in Sections~5 and 6. If $\widehat N$ were simply the number of walls, each annihilation would cost 2, and our bound in (b) would lose a factor that grows with the distance. In $\widehat N$ a pair counts less and less while it gets closer. When it annihilates, it has almost stopped counting.
+
+
+\section{Proof of the theorem from the five facts}
+\hd{Step~1: little entropy.} Let $J$ be the net rate at which walls enter at the outer ends. In the stationary state the mean of (generator) $\log f^2$ is 0. A pair $x$, $x'$ of spin flips contributes at most $-4k(f-f')^2$. A flip of $t_{e}$ from $x$ (no wall there) to $x'$ contributes $-k((1+\theta )f^2 - f'^2) \log ((1+\theta )f^2/f'^2)$, plus $\log (1+\theta )$ times its part of $J$ (here $k$ contains the common factor $(1+\theta )^{-1/2}$). With $\mathcal E _{e} = \sum k(\sqrt{1+\theta} f - f')^2$
+
+\[4\mathcal E (f) + 4 \sum _{e} \mathcal E _{e} \le J \log (1+\theta ) \le \theta J .\tag{1}\]
+\hd{Step~2: little gets lost.} The mean of (generator) $\widehat N$ is 0 too. Let $J_{0}$ be the net rate at which walls leave at the root.
+
+\begin{itemize}
+\item \emph{Inside:} by Cauchy-Schwarz and Fact~5 (b) all flips together change $\widehat N$ at most at the rate $C\mathcal E + C\mathbf B$.
+\item \emph{At the root:} a wall that leaves counts 1, unless another one is near. By Facts~1 and 3 this error is at most $r_{0}^{CN\varepsilon}(\mathcal E + \mathbf B )$.
+\item \emph{At the outer ends:} let $g = \sqrt{1+\theta} f(x)$ without the wall and $g' = f(x')$ with it. As $|g^2-g'^2| \le (g-g')^2 + 2|g-g'|g'$, only the states $x'$ matter, with a wall at the end node AND another one near it. These two can annihilate, so Fact~3 applies, and the small factor $\varrho$ pays for the number of places. The error is at most $C(\mathcal E + \sum \mathcal E _{e} + \mathbf B )$.
+\end{itemize}
+
+\emph{Only the scale $r_{0}$ loses a power, and $r_{0}$ is fixed.} So $|J - J_{0}| \le r_{0}^{C'\varepsilon /2}(\mathcal E + \sum \mathcal E _{e} + \mathbf B )$, and with (1) and $\theta = r_{0}^{-C'\varepsilon}$
+
+\[J_{0} \ge J/2 - r_{0}^{C'\varepsilon} \mathbf B .\tag{2}\]
+\hd{Step~3: the current is not small.} Let $e$ be an outer end and $w(e)$ the path of cells from the root to it. In this step $t_{e}$ belongs to $w(e)$. All spins outside $w(e)$ and the cells next to it are held fixed, and patterns are patterns on these cells. In the mean over $e$ a cell at distance $r$ is used with frequency $(r_{0}/r)^{b}$, and this beats every $r^{C\varepsilon}$. By Facts~1 and 3 a move at distance $r$ has the resistance $r^{E+\kappa +C\varepsilon}$, so the resistance of the whole tree is
+
+\[\mathbf R = r_{0}^{b} \sum _{j} r_{j}^{1+E+\kappa +CN\varepsilon -b} \le r_{0}^{1+E+\kappa +CN\varepsilon} ,\qquad \text{ finite as } E < b-1-\kappa .\]
+\noindent
+\emph{(i) The path is mostly free of walls.} Move the first wall on $w(e)$, seen from the root, to the root and out. The mean over $e$ of $\mu(\text{a wall on }w(e))$ is at most $r_{0}^{1-E+C\varepsilon}(1+\mathbf R \mathcal E ) + r_{0}^{C\varepsilon}\mathcal E$. As $E > 1$, this is at most $1/10$, unless $\mathbf R \mathcal E \ge 1$. In that case $J \ge 4/(\theta \mathbf R )$ by (1), more than we need.
+
+\emph{(ii) Once around.} Start with patterns $s$ without a wall on $w(e)$. Let a wall come in at the root, move to $e$, and go out by a flip of $t_{e}$. Now all spins on $w(e)$ and $t_{e}$ have changed their signs. This maps the patterns without a wall on $w(e)$ one-to-one to themselves and preserves $\pi$. So the $L^2$-norm $\| a\|$ of $a_{s}(f)$ over these patterns is the same at the end as at the start. But the last step compares $\sqrt{1+\theta} a_{s}$ with the pattern before it. So the differences on the way add up to at least $(\sqrt{1+\theta}-1)\| a\|$, and $\| a\| ^2 \ge 8/10$ in the mean over $e$, by (i) and Fact~2. By Cauchy-Schwarz
+
+\[\theta ^2/16 \le C\mathbf R (\mathcal E + \sum _{e} \mathcal E _{e}) \le C\mathbf R \theta J ,\qquad \text{ so }\qquad J \ge c\theta /\mathbf R .\]
+\hd{Step~4: the limit.} By (2) $J_{0} \ge r_{0}^{-1-E-\kappa -CN\varepsilon} - r_{0}^{-2E-\kappa +CN\varepsilon}$, up to constants. As $E > 1$, this is at least a number $j_{0} > 0$ that doesn't depend on $n$. $J_{0}$ is the mean of a function of the first two cells. Let $n \to \infty$. A limit point of the measures $\mu$ is stationary for the infinite system, and its current at the root is at least $j_{0}$. In a Gibbs measure each flip is in detailed balance, so the current is 0. \qed
+
+
+\section{The mobility of a wall}
+In this section one strip is fixed. A \emph{gain} is a factor $r^{-N\varepsilon /4}$; it beats every $r^{C\varepsilon}$ and $R^{C}$. $j$ is the power of 2 closest to $r^{N\varepsilon}$.
+
+
+\hd{One wall in a row.} Take the nodes $0,\dots ,j$ inside a strip, and $I^+$, the cells between them and $2R$ more on each side. Freeze the spins $x$ outside $I^+$, \emph{in any way at all}. Let $s_{v}$ be the pattern $+$ left of $v$ and $-$ right of $v$ in $I^+$. By Fact~4 all $s_{v}$ have the same probability $p$, given $x$. Let $a_{v}(g) = \mathbb E (g\mid s_{v}, x)$.
+
+Far from the wall a cell $e$ may show the wrong sign for a while. We count the energy of this. Let $S(v,e)$ be the configurations with the signs $s_{v}$ in all cells except perhaps $e$. A \emph{flip at $v$} is a flip in some $e$ with both configurations in $S(v,e)$. These are the flips of Fact~2 for the pattern $s_{v}$. Let $\mathcal E _{I}(g)$ be the energy of $g$ over all flips at $0,\dots ,j$, each counted once. A configuration in $S(v,e)$ whose pattern is none of $s_{0},\dots ,s_{j}$ is called an \emph{excursion}. A function $g$ may have its own values on the excursions of each $(v,e)$. On the patterns $s_{0},\dots ,s_{j}$ it has only one value. (If $e$ lies between the nodes $v$ and $v+1$, a flip in $e$ can lead from $s_{v}$ to $s_{v+1}$. This is no excursion. It is how the wall moves.) Now define
+
+\[\mathbf c(x)=\min\{\,\mathcal E_I(g)/p:\ a_0(g)=0,\ a_j(g)=1\,\},\quad\text{so}\quad\mathbf c(x)(a_0(g)-a_j(g))^2\le\mathcal E_I(g)/p\ \text{ for all }g.\tag{3}\]
+\noindent
+By Fact~3 (from below, with Fact~2 for all of $I^+$; from above with $g = v/j$, where only moves of the wall cost something)
+
+\[(a_{u}(g)-a_{v}(g))^2 \le |u-v| r^{\kappa +C\varepsilon} \mathcal E _{I}(g)/p ,\qquad r^{-\kappa -C\varepsilon}/j \le \mathbf c (x) \le r^{-\kappa +C\varepsilon}/j .\tag{4}\]
+\begin{claim}
+\hd{Lemma~A.} There is a function $\Phi$ with values in $[0,1]$, 0 for $v \le 0$ and 1 for $v \ge j$, that looks only at $v$ and the cells within $R$ of $v$, such that its energy at all $v$ together is at most $C\mathbf c (x)p$, \textbf{for $x$ and for all other surroundings without a wall within $2R$ of $v$.} $C$ is absolute.
+
+\end{claim}
+
+So $\Phi$ is allowed in (3) for each other $x'$, and $\mathbf c (x') \le C\mathbf c (x)$. Hence there is one number $D$ for the strip, its \emph{mobility}, with \textbf{$\mathbf c (x) = D/j$ for all $x$, up to an absolute factor.} By (4) it lies between $r^{-\kappa -C\varepsilon}$ and $r^{-\kappa +C\varepsilon}$. We don't know it better, and we don't have to.
+
+
+\emph{Proof. Step~1: the minimizer is local.} Let $\varphi$ be the minimizer. Then $\mathcal E _{I}(\varphi , \varphi -g) = 0$ for each allowed $g$. Let $W_{\rho}$ be the cells within $\rho$ of the wall and $\varphi_\rho=\mathbb E(\varphi\mid s_v,\ x\text{ on }W_\rho)$. This has the same means $a_{v}$, so it is allowed. On an excursion in $e$ let $\varphi _{\rho}$ be: the same formula, if $e$ is outside $W_{\rho}$; the mean of $\varphi$ over the spins outside $W_{\rho}$, if $e$ is inside; and if $e$ is a last cell of $W_{\rho}$, this mean under the law $Q$ for which the next cell has the law $\nu$. By Fact~4 $Q \le r^{\varepsilon} P( \cdot \mid x_{e})$ for each state of $e$. Take for $g$ the mean of $\varphi _{\rho}$ over $\ell$ values $\rho = \rho _{0}+1,\dots ,\rho _{0}+\ell$, with $\rho _{0} \ge 2$, so that the wall never moves through a last cell. Let $F_{\rho}$ be the energy of $\varphi$, divided by $p$, in cells more than $\rho$ away from the wall, and look at $k\nabla \varphi (\nabla \varphi -\nabla \varphi _{\rho})$ for one flip.
+
+\begin{itemize}
+\item \emph{Outside $W_{\rho}$:} $\nabla \varphi _{\rho} = 0$. Together at least $F_{\rho _{0}+\ell}$.
+\item \emph{Inside, not in a last cell, wall unmoved:} $\nabla \varphi _{\rho} = \mathbb E (\nabla \varphi \mid W_{\rho})$, so the mean is $\ge 0$.
+\item \emph{In a last cell:} $\nabla \varphi _{\rho}$ is a mean of $\nabla \varphi$ under $P$ or $Q$, plus $\lambda _{\rho}$. Here $\lambda _{\rho}$ is the difference of two means of $\varphi$ over what lies outside; it occurs only if one of the two states is no excursion, and then $\lambda_\rho^2\le r^{C\varepsilon}\operatorname{Var}(\varphi\mid s_v,\ x\text{ on }W_\rho)$, by Fact~2 at most $r^{C\varepsilon}F_{\rho}$ in the mean. If both are excursions, $Q$ is the same for both, and there is no $\lambda _{\rho}$. A mean under $Q$ costs at most a factor $r^{\varepsilon}$ against $P$, so the terms with $\nabla \varphi$ alone are at most $r^{C\varepsilon}$ times the energy at distance $\rho$. Summed over $\rho$ and divided by $\ell$, all these terms are at least $-\ell ^{-1/2} r^{C\varepsilon} F_{\rho _{0}}$.
+\item \emph{The wall moves from $v$ to $v+1$:} let ${\cap}_{\rho}$ be the common part of $W_{\rho}(v)$ and $W_{\rho}(v+1)$. Then $\nabla \varphi _{\rho} = \mathbb E (\nabla \varphi \mid {\cap}_{\rho}) + D_{\rho}$, where $D_{\rho}$ is the difference of two martingale increments. The term is at least $-kD_{\rho}^2$ in the mean. Increments are orthogonal, so by Fact~2 these terms are at least $-\ell ^{-1} r^{C\varepsilon} F_{\rho _{0}-1}$.
+\end{itemize}
+
+Together $F_{\rho _{0}+\ell} \le F_{\rho _{0}-1}/4$ for $\ell = r^{C_{1}\varepsilon}$. Repeating this gives $F_{R/2} \le \tau \mathbf c$, and the same formulas show that $\varphi _{R}$ has at most the energy $3\mathbf c p$.
+
+\emph{Step~2: constant at the ends.} Let $h = j r^{-C_{2}\varepsilon}$. There is a $u'$ in $(0,h)$ at which $\varphi$ and $\varphi _{R}$ have at most the energy $C\mathbf c p/h$, and by (4) $a_{u'}(\varphi ) \le 1/9$. In the same way there is a $v'$ in $(j-h,j)$ with $a_{v'}(\varphi ) \ge 8/9$. Let $\Phi = 0$ for $v \le u'$, $\Phi = 1$ for $v \ge v'$, and $\Phi = \min (1, \max (0, 3\varphi _{R} - 1))$ in between. In between this costs at most 9 times the energy of $\varphi _{R}$. A move from $u'$ to $u'+1$ costs something only if $\varphi _{R} > 1/3$ after it. Then $\varphi _{R}$ changes by at least $1/9$, or it was at least $1/9$ above its mean before. By Fact~2 both together cost at most $r^{C\varepsilon}\mathbf c p/h$, a gain.
+
+\emph{Step~3: other surroundings.} The flips at $v$ that change $\Phi$, and their weights relative to $p$, depend on cells within $R+1$ of the wall. By Fact~4 their law is the same in all surroundings, up to $1\pm \tau$. \qed
+
+
+\hd{Long ways.} Let $y$ be a wall that moves in an interval between two other walls or junctions, all other signs given; $a_{v} = \mathbb E$($g$ | $y$ at $v$), and $p$ the weight of the pattern with $y$ at a place that is $R$ away from everything else. Let $k \ge j r^{N\varepsilon /2}$ and $|u-v| \le 10k$. Then
+
+\[(D/k) (a_{u}-a_{v})^2 \le C \mathcal E (\text{moves of } y)/p + a \text{ gain } \cdot (\text{energy within } R \text{ of } y)/p ,\tag{5}\]
+\noindent
+also if $y$ meets the next wall at the end and both annihilate. \textbf{$C$ depends neither on $k$ nor on the scale.}
+
+\emph{Proof.} Cut the way into rows of length $j$, $2R$ away from the next wall or junction, and a rest of at most $j+4R$ steps. By (3) a row where $a$ changes by $\delta$ costs the energy $(D/j)\delta ^2p/C$, for each $x$, and so also in the mean: by Fact~4 and Bayes the law of $x$ doesn't depend on $v$. There are at most $10k/j$ rows; use Cauchy-Schwarz. The rest costs $(D/k)(j+4R) r^{\kappa +C\varepsilon}$ by Fact~3, a gain. \qed
+
+\emph{Each flip is used at most $C$ times.} From the cell $e$ of the flip and the signs of the other cells one gets two candidates for the pattern with $y$. In each, $y$ is the next wall to the left or right of $e$.
+
+
+\section{Counting walls so that annihilation is nearly free}
+\hd{A coarse position.} Let $T_{n} = r_{n}^{\kappa +4N\varepsilon}$. \emph{This changes only by a bounded factor from one generation to the next, so at a junction we may use one $T$ for all three strips.} The $D_{n}$ may differ more. Let $k_{n}$ be the power of 2 closest to $(D_{n}T_{n})^{1/2}$. So $k_{n}$ is about $r^{2N\varepsilon}$, and
+
+\[D_{n}/k_{n} = k_{n}/T_{n}\qquad \text{ up to an absolute factor}.\tag{6}\]
+\noindent
+Cut each strip into blocks. At both ends leave a margin of $k_{n}$ to $2k_{n}$ cells. A block at distance $x$ from the nearer end has the length $k = k_{n}2^{i}$, the largest one that is at most $\max (k_{n}, x/100)$. In the middle fewer than $2k$ cells are left, a margin too. So a strip has only $C \log r$ blocks. In the \emph{coarse tree} a block is an interval of length 1, a margin is a point, and the three margins at a junction are one point. An isolated wall (no other one within $3R$) in a block of length $k$ has the position $(\text{left end})+\Phi^k$, $\Phi^k$ the mean of $k/j$ ramps of Lemma~A one behind the other. Only one of them changes at a time, so
+
+\[\sum _{v} \mathbb E ( \Gamma (\Phi ^{k})\mid \text{wall at } v ) \le (k/j)(j/k)^2 \cdot CD/j = CD/k ,\qquad |\nabla \Phi ^{k}| \le j/k ,\tag{7}\]
+\noindent
+$\Gamma (\Phi )(x) = \sum _{i} c_{i}(\Phi (x^{i})-\Phi (x))^2$. If a wall is not isolated, count the ramps completely before it in place of $\Phi ^{k}$; this changes its position by at most $j/k$.
+
+
+\hd{The number of walls that count.} $\widehat N$ is the least value of \[(\text{unmatched walls})+\sum_{\text{matched pairs}}2\min(1,\text{coarse distance})\]\noindent\ignorespaces  over all partial matchings. Then moving a wall by $\delta$ changes $\widehat N$ by at most $2\delta$; adding a pair at distance $\delta$ changes it by at most $2\delta$; adding one wall changes it by at most 1; and a wall at coarse distance $\ge 1$ from all others counts exactly 1, wherever it is. (For the second: if $y$ is matched with $a$ and $y'$ with $a'$, match $a$ with $a'$.) This gives Fact~5 (a). Moreover births, deaths and all moves near other walls change $\widehat N$ by at most $Cj/k$, since only boundedly many walls become isolated or stop being so.
+
+
+\hd{Proof of Fact~5 (b).} \emph{Type 1: births, deaths, and moves with another wall within $3R$.} By Facts~1 to 3 the mean of $f^2$ over the states where such a flip in the cell $c$ is possible is at most $R^{C}r^{C\varepsilon}(\text{energy near }c)+r^{-2E-\kappa+C\varepsilon}\,\mathbb E f^2$. The factor is $C(j/k)^2$. For the first part this is a gain. The second gives at most $r^{-2E-\kappa +C\varepsilon}$ for each strip, as $\sum _{c} (j/k(c))^2 \le r^{C\varepsilon}$. Over all strips this is at most $\mathbf B$, since $2E+\kappa > b$.
+
+\emph{Type 2: flips that change $\Phi ^{k}$ of an isolated wall $y$ in a block of length $k$.} (Either $y$ moves, or a spin near it flips.) $\widehat N$ changes only if another wall is within coarse distance 1.1, so within $10k$ in the same strip, or within $10k_{n}$ of a common junction. \emph{Hold all spins fixed that are more than $20k$ cells away from the block} (near a junction $20k_{n}$ in each strip). Let $s$ be the pattern inside this window, $a$ the mean of $f$ given $s$ and the fixed spins, and $U$ the cells within $3R/2$ of $y$. $\Gamma (\Phi ^{k})$ looks only at the inside of $U$, and by Fact~4 its mean doesn't depend on what is outside $U$. So we may replace $f^2$ by $2a^2$, at the price of variances of $f$ in $U$ and in the window. By (7) the weights of all walls of one pattern in the block add up to at most $CD/k$. The sets $U$ of one pattern are disjoint, and each cell lies in a bounded number of windows. So by Fact~2 the price is at most $((j/k)^2 + D/k) r^{C\varepsilon}\mathcal E$, a gain. With the other walls $\hat s$ fixed, what remains is at most
+
+\[C p(\hat s ) (D/k) \max _{v} a_{v}^2 .\]
+\noindent
+\emph{Case~A: the nearest other wall $y'$ is in the same strip.} Move $y$ to $y'$ and let both annihilate. By (5) the term is at most $2p(\hat s )(D/k)a_{\varnothing}^2 + C\mathcal E (\text{moves of } y)$ plus a gain, $a_{\varnothing}$ the mean without $y$ and $y'$. There are at most $20k$ places for $y'$, and by Fact~1 the pair has the weight $r^{-2E+C\varepsilon}$. So the terms with $a_{\varnothing}^2$ give at most $20k \cdot (D/k) \cdot r^{-2E+C\varepsilon}$ for each block. \textbf{The length $k$ cancels.} There are only $C \log r$ blocks, so this is part of $\mathbf B$. If several walls stand in the block, do this in each gap between them; the weights of all gaps together are at most $CD/k$.
+
+\emph{Case~B: $y$ is in strip~1 and $y'$ in strip~2, across a junction (Figure~2).} The way between them is free: a wall of strip~1 between $y$ and the junction would be nearer to $y$ than $y'$, and we would be in Case~A; and $y'$ is the first wall of strip~2. Let $p_{i}$ be the weight of a wall in strip~$i$, $k_{i}$ its unit, $g_{i} = p_{i}k_{i}$. If $y$ is $2R$ away from everything else, the pair has the weight $p_{1}q(v')$ or $p_{2}q(v')$, for $y$ in strip~1 or 2, with the same factor $q(v')$ for $y'$ at $v'$. (Flip all spins between the two walls. $H$ changes only at the two walls, and by Fact~4 $y$ contributes independently.) By (6) we need a bound for
+
+\[S = p_{1} (k_{1}/T) \sum _{v'} q(v') \max _{v} a(v,v')^2 .\]
+\noindent
+\emph{The factor $q(v')$ cancels wherever $y$ moves and $y'$ stands still.} And $\sum q(v') \le Cp_{2}k_{2}$, since $q(v') = p_{2}$ up to a constant, except at places within $2R$ of the junction or of the next wall behind $y'$. These are at most $CR$ places, and there $q(v') \le r^{C\varepsilon}p_{2}$.
+
+\begin{itemize}
+\item \emph{If $g_{1} \le g_{2}$,} move $y$ through the junction to $y'$. By (5) and (6) the energies in the strips 1 and 2 get the factors $C$ and $Cg_{1}/g_{2}$.
+\item \emph{If $g_{1} > g_{2}$,} first move $y$ towards the junction to a place $u$ between $k_{1}/2$ and $k_{1}$, and take the mean over $u$. (A block begins at least $k_{1}$ away from the junction, so $y$ starts behind $u$.) Then move $y'$ through the junction to $y$. The factors are $C$ and $Cg_{2}/g_{1}$.
+\end{itemize}
+
+The junction itself is crossed by Fact~3, a gain. The terms with $a_{\varnothing}^2$ have at most the weight $Cp_{1}p_{2}k_{1}k_{2}/T$, part of $\mathbf B$. \qed
+
+
+\begin{figure}[!ht]\centering
+\includegraphics[width=.82\textwidth]{fig2.pdf}
+\caption{Case~B. The walls $y$ and $y'$ on two sides of a junction. If $g_{1} > g_{2}$, $y$ first goes to $u$, and then $y'$ comes to it.}
+\end{figure}
+
+\section{Exactly one Gibbs measure}
+Let $D_{n}$ be the cells of the generations up to $n$, $\gamma _{\omega}$ the Gibbs law in $D_{n}$ with $\omega$ outside, and $g$ a function of finitely many spins, $|g| \le 1$. We show that $\gamma _{\omega}(g) - \gamma _{\omega '}(g) \to 0$ as $n \to \infty$, uniformly in $\omega$, $\omega '$. Let $l < m < n$, $g$ a function on $D_{l}$. For a cell $e$ let $P_{e}$ flip all spins on the way from the root to $e$, $e$ included. \emph{This changes $H$ only at the node behind $e$,} since at each junction on the way two of three factors change. The $P_{e}$ commute. Let $\bar g$ be the mean of $g$ over the group generated by the $P_{e}$, $e$ the last cells of generation~$m$.
+
+
+\hd{Step~1: a sign from infinity arrives completely random.} Take the maps $P_{h}$ for all cells $h$ of the generations $m+1$ to $n$ that are not in front of a junction or of the outside. On an orbit of the group they generate, $H$ is a sum of terms, one for each $h$: the bonds between $h$ and the next cell, with the sign $-1$ if $P_{h}$ is applied. Any other $P_{h'}$ flips both of these cells or neither. So, given the orbit, it is decided independently for each $h$ whether $P_{h}$ is applied, with probability at least $p_{h} \ge c r_{h}^{-E}$ for either answer. On $D_{m}$ the map $P_{h}$ acts like $P_{e}$, $e$ the last cell of generation~$m$ on the way to $h$. So only the parity of the number of applied $h$ beyond $e$ matters, and it is fair up to an error $\exp (-2\sum _{h \text{ beyond } e} p_{h})$. Generation~$k$ contributes at least $c(r_{k}/r_{m})^{b} r_{k}^{1-E}$ to this sum. As $E < b+1$, the sum tends to infinity with $n$. The parities for different $e$ are independent. So $|\gamma _{\omega}(g) - \gamma _{\omega}(\bar g )| \to 0$ as $n \to \infty$, for $m$ fixed.
+
+
+\hd{Step~2: $\bar g$ hardly feels $\omega$.} Let $z$ be the configuration on the last cells of generation~$m$, and $F(z) = \gamma (\bar g \mid z)$; it doesn't depend on $\omega$. Change $z$ in one last cell $c_{1}$, keep all other parts of $z$, and let $c_{2}$, $c_{3}$, $\dots$ be the cells behind it, going inwards. The function $h_{j}(y) = \gamma (\bar g \mid c_{j} = y)$ is even, as flipping the path up to $c_{j}$ doesn't change $\bar g$. Whatever its surroundings are, the law of the cell $c_{j+1}$ contains $r^{-\varepsilon}$ times a mixture of $\nu _{+}$ and $\nu _{-}$, the laws of a clean cell of sign $+$ and $-$. These are mirror images, so the even function $h_{j+1}$ has the same mean for both. So the oscillation shrinks by the factor $1 - r_{m}^{-\varepsilon}$ from each cell to the next. A strip has at least $r_{m}$ cells, and $\varepsilon < 1$. So $F$ changes by at most $2^{m+2} (1 - r_{m}^{-\varepsilon})^{r_{m}-3}$, which tends to 0 as $m \to \infty$. \qed
+
+
+\section{The tree in $\mathbb Z^{d}$}
+\hd{The reason.} Let every strip climb, all the time. At each height it is one row of $w$ sites, and from one height to the next it may drift sideways by one site. So it never has to turn. The strips of one generation climb side by side on a grid. While they climb, the grid is stretched by 2 in one direction. That makes room for twice as many.
+
+
+\begin{claim}
+\hd{Lemma.} Let $r_{0} \ge 8$. The tree can be placed into $\mathbb Z^{d}$ so that different spins sit at different sites, and spins in the same term of $H$ have distance at most 2 in the maximum norm.
+
+\end{claim}
+
+\emph{Proof.} Let $a_{n} = w_{n} + 2$ and $q_{n} = 4w_{n}$. Generation~$n$ gets the heights from $t_{n}$ to $t_{n+1} = t_{n} + \lceil r_{n}\rceil q_{n}$. The directions $1,\dots ,b$ take turns: $i(n) \equiv n-n_0 \bmod b$. A strip of generation~$n$ has a name $M$ in $\mathbb Z^{b}$, with $0 \le M_{i} < 2^{m_{i}}$, $m_{i}$ the number of turns of direction $i$ up to $n$. From $n$ to $n+1$ the coordinate $M_{i}$, $i = i(n+1)$, becomes $2M_{i}$ for the first child $M^{\ast}$ and $2M_{i}+1$ for the second. The spin in row~$j$ at height $h$ sits at $(g_{M}(h) + j e_{1}, h)$.
+
+\begin{itemize}
+\item \emph{After the first cell} let $s$ run from 0 to 1 and let $g_{M}$ be the integer part of $(1-s)a_{n} M + s a_{n+1} M^{\ast}$. So at the end $g_{M}$ is the place where the first child begins.
+\item \emph{In the first cell} a first child stays at $a_{n} M$. A second child, $i = i(n)$, begins at $a_{n}(M - e_{i}) + u$, right beside its sibling, and slides in direction $i$ to $a_{n} M + u$. It arrives inside the first cell, as $a_{n} \le q_{n} - 1$. Here $u = e_{i}$ for $i \ge 2$ and $u = e_{2}$ for $i = 1$.
+\end{itemize}
+
+\emph{Different sites.} It is enough that two strips differ at each height in an entry $k \ge 2$, or by at least $w_{n}$ in the first entry. After the first cell two names with $M_{k} \ne M'_{k}$ differ in this entry by at least $a_{n} > w_{n}$, also after taking integer parts. In the first cell two first children, or two second children, differ by a multiple of $a_{n}$. Now let one be a first and the other a second child. If $i \ge 2$, the $i$-th entry of the first is an even multiple of $a_{n}$, and that of the second lies strictly between two neighbouring even multiples. If $i = 1$, the second entry is a multiple of $a_{n}$ for one and a multiple plus 1 for the other.
+
+\emph{Distances.} In one strip each entry of $g_{M}$ changes by at most 1 from one height to the next: altogether it grows by at most $4a_{n+1} r_{n}/r_{0}$ over a height of at least $2r_{n} w_{n}$, and $a_{n+1} \le 4w_{n}$, $r_{0} \ge 8$. At a junction the three rows begin or end within distance 1 of $a_{n+1}M^{\ast}$, the second child exactly $u$ away from it. \qed
+
+
+Each spin is in at most four terms of size at most $2K$. So the rates lie between $\exp (-8K)$ and $\exp (8K)$.
+
+
+\section{Earlier work}
+\hd{The question.} D.~W.~Stroock asked in his Kyoto lectures [2, p.~70, Problem (2)(ii)]: ``If $G(J)$ has exactly one element, is $\{ T_{t}, t > 0\}$ ergodic? For $d = 1$ or 2, the results of section XII provides us with an affirmative answer. Is the restriction on dimension necessary?'' There the potentials have finite range and may depend on the place. Which rates are meant is left open. For the rates of our theorem the answer is no, in general, for $d \ge 4$.
+
+
+\hd{What was known.} R.~Holley and D.~Stroock [1] proved that in $d=1,2$ every stationary measure is a Gibbs measure, for every potential of finite range, also one that depends on the place, if the rates lie between two positive constants. We know the theorem from Section XII of [2]. If the potential is the same everywhere, then in every dimension each stationary measure that is also invariant under translations is a Gibbs measure (Holley [3], Higuchi and Shiga [4]). B.~Jahnel and J.~Köppl [5, Theorem~3.1] go further: in $d=1,2$, if some reversible measure is a Gibbs measure, then all stationary measures, and all measures that lie on a periodic orbit of the dynamics, are Gibbs measures. They need short range and rates between two positive constants, but neither invariance under translations nor a unique Gibbs measure. What they expect for $d \ge 3$ is quoted in Section~1.
+
+
+\hd{The first examples.} P.~Lammers and F.~Toninelli [6] found the first stationary measure that is not Gibbs in a model of this kind. It lives on a regular tree, with couplings that grow without bound. Our tubes form a tree too, but inside $\mathbb Z^{d}$ and with bounded couplings. For the Ising model on $\mathbb Z^{d}$, $d \ge 3$, they call the question open and expect the same answer as for $d=1,2$. We read this as a sentence about equal couplings; it is not touched here.
+
+
+\hd{The nearest ideas.}
+
+\begin{itemize}
+\item \emph{A current through space.} Entry 0002 of J.~Köppl's collection of counterexamples [7] describes a stationary current of particles in $\mathbb Z^{3}$ from one half-space to another through a single bond. There the particles are conserved. The entry asks whether anything but conservation can sustain a current in a spin system with positive rates on $\mathbb Z^{3}$. For $\mathbb Z^{3}$ this stays open. For $d \ge 4$ our theorem gives such a system, with couplings that depend on the place: walls are born and annihilate, but rarely enough.
+\item \emph{A linear model.} J.-D.~Deuschel, J.~Köppl, Y.~Steenbeck and T.~Worschech [8] study real spins with a linear dynamics. If the conductances lie between two positive constants and $d \ge 3$, every stationary measure on configurations of at most polynomial growth is a Gibbs measure (their Theorem~2.7). For walls this fails, as the birth and annihilation of pairs is not linear.
+\end{itemize}
+
+\hd{Still open.} Is there such a measure for $d = 3$? And for couplings that are the same everywhere? The second question is asked by R.~Durrett [9, p.~131] and, for the Ising model, by T.~Liggett [10, p.~16413].
+
+
+\hd{Not settled.} S.~Tang [11] is known to us only from its review. Depending on what ``bounded'' means there, it may contradict the theorem or have nothing to do with it. So we don't know yet whether the theorem is new.
+
+
+
+\section*{References}
+\begin{enumerate}[label={[\arabic*]},leftmargin=2.2em]\small
+\item R.~A.~Holley, D.~W.~Stroock, \emph{In one and two dimensions, every stationary measure for a stochastic Ising model is a Gibbs state}, Comm. Math. Phys. 55 (1977), 37--45.
+\item D.~W.~Stroock, \emph{Lectures on Infinite Interacting Systems}, Lectures in Mathematics 11, Department of Mathematics, Kyoto University, Kinokuniya, Tokyo, 1978.
+\item R.~Holley, \emph{Free energy in a Markovian model of a lattice spin system}, Comm. Math. Phys. 23 (1971), 87--99.
+\item Y.~Higuchi, T.~Shiga, \emph{Some results on Markov processes of infinite lattice spin systems}, J.~Math. Kyoto Univ. 15 (1975), 211--229.
+\item B.~Jahnel, J.~Köppl, \emph{On the long-time behaviour of reversible interacting particle systems in one and two dimensions}, Prob. Math. Phys. 6 (2025), 479--503. arXiv:2303.10640v2.
+\item P.~Lammers, F.~Toninelli, \emph{Non-reversible stationary states for majority voter and Ising dynamics on trees}, Electron. J.~Probab. 29 (2024), 1--18.
+\item J.~Köppl, \emph{counterexamples-ips}, \nolinkurl{github.com/jonaskoeppl/counterexamples-ips}, entry 0002 (2 October 2026, written by an AI system; the entry calls itself ``plausible'' and ``awaiting human check'').
+\item J.-D.~Deuschel, J.~Köppl, Y.~Steenbeck, T.~Worschech, \emph{On the stationary measures of the critical Ornstein-Uhlenbeck process}, arXiv:2609.07622 (2026).
+\item R.~Durrett, \emph{An introduction to infinite particle systems}, Stochastic Process. Appl. 11 (1981), 109--150.
+\item T.~M.~Liggett, \emph{Stochastic models for large interacting systems and related correlation inequalities}, Proc. Natl. Acad. Sci. USA 107 (2010), 16413--16419.
+\item S.~Tang, \emph{The set of the invariant measures of bounded spin-flip processes with potential}, Acta Math. Sci. 6 (1986), 213--222.
+\end{enumerate}
+\end{document}

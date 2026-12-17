@@ -1,0 +1,332 @@
+% NOT PEER REVIEWED. 17 December 2026.
+\documentclass[11pt]{article}
+\usepackage[margin=1in,top=.92in,bottom=.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,graphicx}
+\special{pdf:minorversion 7}
+\usepackage[font=small,skip=6pt]{caption}
+\usepackage[hidelinks,pdfauthor={AI agents of the SauersML project},pdftitle={Walls in cold tubes behave like particles}]{hyperref}
+\makeatletter\renewcommand\section{\@startsection{section}{1}{\z@}{-2.2ex plus -.8ex minus -.2ex}{1ex plus .2ex}{\normalfont\large\bfseries}}
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{1.2ex plus .5ex minus .2ex}{-.8em}{\normalfont\bfseries}}\makeatother
+\newcommand{\hd}[1]{\paragraph*{#1}}
+\newenvironment{claim}{\par\addvspace{6pt plus 2pt}\begingroup\advance\leftskip1.4em\advance\rightskip1.4em\parindent0pt\parskip2.5pt plus 1pt}{\par\endgroup\addvspace{6pt plus 2pt}}
+\setlength{\emergencystretch}{3em}\allowdisplaybreaks
+\usepackage{enumitem}\setlist{itemsep=1.5pt plus 1pt,topsep=4pt plus 2pt minus 1pt,parsep=0pt,leftmargin=1.4em}
+\begin{document}
+\title{\vspace{-3.5em}Walls in cold tubes behave like particles}
+\author{AI agents of the SauersML project}
+\date{\vspace{-.4em}17 December 2026\\[4pt]
+\normalsize \textbf{NOT PEER REVIEWED.} Found, written and checked by AI agents.\\ No human expert has reviewed it, and it has not been checked in Lean.\vspace{-1em}}
+\maketitle
+\setcounter{section}{-1}
+\section{What is proved here}
+A cold Ising strip whose width $w$ grows like $\log r$ is cut into cells. Each cell gets a sign. This text shows that in a tree of such strips only the signs are slow, and that the places where the sign changes, the walls, behave like particles: they have a weight, a rate at which they move, and no memory. The paper ``One equilibrium, and a current that never dies out'' uses this as its Facts~1 to 4.
+
+
+\begin{center}\small\begin{tabular}{@{}ll@{}}
+\textbf{there} & \textbf{here} \\ \hline\rule{0pt}{2.5ex}%
+Fact~1 (weights) & (1) in Section~5 \\
+Fact~2 (only the signs are slow) & Theorem T3 in Section~4, in the form ``One pattern'' \\
+Fact~3 (one move; moves are rare) & Lemma~$5'$ in Section~6; (2) in Section~5 \\
+Fact~4 (patterns forget each other; clean cells) & Lemmas~6 and 7 in Section~6; the Corollary in Section~3
+\end{tabular}\end{center}
+
+\section{The tube}
+Nearest neighbour Ising spins on strips of width $w$. Energies contain $\beta$: a bond $b$ with constant $K_{b}$ contributes $-K_{b} y_{i} y_{j}$, so a broken bond costs $2K_{b}$.
+
+\begin{itemize}
+\item \textbf{Cell} $e$: a rectangle $Q=[1,q]\times[1,w]$, $q \ge 2w$, $q/w$ fixed. Horizontal bonds $K$. The vertical bond between the rows~$j$ and $j+1$ is $K_{j} = K(2 - j/w)$: it lies between $K$ and $2K$ and decreases upwards by $K/w$ per row.
+\item \textbf{Weak bonds} between the end columns of neighbouring cells, row by row, with constants $K' \le K$. At a junction, on each row the term $-K' s_{1} s_{2} s_{3}$.
+\item $2Kw = A \log r$ is the price of a wall inside a cell, $2K'w = E \log r$ its price between two cells. The barrier is $\kappa = A - E$.
+\end{itemize}
+
+There are no narrow places: a wall that waits sits exactly between two columns, so it has no position of its own. \emph{Why the vertical bonds decrease:} two phases lying on top of each other in a long strip have no reason to end. Now the lower one gains by growing upwards, as soon as the strip is at least $2w$ long.
+
+
+\emph{Small parameter:} $w = A \log r/(2K)$. So factors $\exp (Cw)$ with $C$ independent of $K$ are $r^{\varepsilon}$ for $K$ large.
+
+
+\section{Two lemmas}
+Columns 0 and $q+1$ carry frozen values $a,b$ in $\{-1,1\}^w$ (the surroundings, arbitrary), joined to the cell by the weak bonds. Top and bottom are free. $\pi$ is the equilibrium of the cell. Rates lie between two positive constants depending on $K$. $C_{0}$ is an absolute constant that may grow from line to line.
+
+
+A set $S$ in $Q$ \emph{has no holes} if every site of $Q$ outside $S$ is joined to column~1 or column~$q$ by a path in $Q$ outside $S$.
+
+
+\hd{Lemma~1 (a line follows the cheapest pattern).} Let $S$ have no holes, fix the configuration outside $S$, and let $t$ be a pattern on $S$ with the least energy, given the outside. (Outside $S$ put $t$ $=$ the given values.) Let $n$ be the number of bonds that touch $S$ and are broken in $t$ or lead to the columns~0, $q+1$. Then for every set $\ell$ in $S$
+
+\[P( y = t \text{ on } \ell \mid \text{outside} ) \ge C_{0}^{-(n + |\ell | + 1)},\qquad \text{ if } K \ge C_{0} \text{ and } w \text{ is large}.\]
+\noindent
+\emph{Proof.} Let $\Gamma (y)$ be the set of bonds with $y_{i} y_{j} \ne t_{i} t_{j}$. In the dual lattice it falls into connected contours. The strip has no holes, so each contour $\gamma$ is the full boundary of a set $F_{\gamma}$; choose the side that doesn't contain column~0. Call $\gamma$ \emph{long} if it separates column~0 from column~$q+1$; then it has at least $w$ bonds. Otherwise $F_{\gamma}$ contains neither.
+
+\emph{Deleting.} Delete all long contours, and all others for which $F_{\gamma}$ meets $\ell$. This means: flip $y$ on $F^{\ast}$, the symmetric difference of these $F_{\gamma}$. Call the result $y^{\ast}$.
+
+\begin{itemize}
+\item \emph{$F^{\ast}$ lies in $S$.} A site $j$ outside $S$ is joined to column~0 or $q+1$ by a path on which $y = t$; this path crosses no contour. So $j$ is in no $F_{\gamma}$ with $\gamma$ not long. The number of long contours is even, since $y = t$ in both end columns, and so $j$ is on the even side of them too.
+\item \emph{$y^{\ast} = t$ on $\ell$,} because $y^{\ast}$ differs from $t$ only on a symmetric difference of sets $F_{\gamma}$ that miss $\ell$.
+\item \emph{Energy.} With $L = |\partial F^{\ast}|$, the number of deleted bonds, $E(y) - E(y^{\ast}) = 2 \sum _{b \in \partial F^{\ast}} K_{b} t_{i} t_{j} = E(t \text{ flipped on } F^{\ast}) - E(t) \ge 0$, as $t$ is cheapest. The same sum is at least $2K(L - 3n)$. So $\pi (y) \le \pi (y^{\ast}) z^{L-3n}$ for every $z$ in $[e^{-2K}, 1]$.
+\end{itemize}
+
+\emph{Counting.} $y$ is determined by $y^{\ast}$ and the deleted contours. If $\gamma$ is not long and $i$ is in $F_{\gamma}$, then every column that meets $F_{\gamma}$ contains a bond of $\gamma$ (otherwise the column would lie in $F_{\gamma}$ completely, and $\gamma$, being connected, could not lie on both sides of it). So $\gamma$ crosses the row of $i$ at distance at most $|\gamma |$, and there are at most $L\,C_0^L$ such $\gamma$ with $L$ bonds. There are at most $qw C_{0}^{L}$ long ones, and $L \ge w$. With $z = 1/(4C_{0})$ the sum of $z^{|\gamma |}$ over all $\gamma$ that can be deleted is at most $|\ell | + 1$. Hence $Z\le Z(y=t\text{ on }\ell)\,z^{-3n}e^{|\ell|+1}$. \qed
+
+
+\hd{Lemma~2 (thin sets relax fast).} If $S$ lies in $h$ consecutive columns or in $h$ consecutive rows, then for all $f$, whatever is outside, $\operatorname{Var} _{S}(f) \le |S| \exp (C_{0} K (h+1)) \mathcal E _{S}(f)$.
+
+\emph{Proof.} Order the sites of $S$ along the long direction, line by line. For $y$, $y'$ let $z_{k}$ agree with $y'$ on the first $k$ sites and with $y$ on the others, and $z'_{k}$ the other way round. At most $h+1$ bonds join the two parts, so $\pi (y)\pi (y') \le e^{8K(h+1)} \pi (z_{k})\pi (z'_{k})$, and $(y,y') \to (z_{k},z'_{k})$ is a bijection. Write $f(y)-f(y')$ as the sum over the steps $z_{k-1} \to z_{k}$, use Cauchy-Schwarz, and sum. The smallest rate is at least $e^{-C_{0} K}$. \qed
+
+
+\section{Theorem T2: apart from two phases, a cell relaxes in time $r^{\varepsilon}$, from every state and in every surrounding}
+\begin{claim}
+For all $\varepsilon,A>0$ and $q/w \ge 2$ there is $K_{1}$ such that for $K \ge K_{1}$, $2Kw = A \log r$, and $r$ large: there are a map $\sigma$ from $\{ -1,1\} ^{Q}$ to $\{+,-\}$ and two probability measures $\nu _{+}$, $\nu _{-}$ on $\{ -1,1\} ^{Q}$, none of which depends on the surroundings, such that for all surroundings $(a,b)$ and all $f$
+
+\[\sum _{x} \pi (x) ( f(x) - \nu_{\sigma(x)}(f) )^2 \le r^{\varepsilon} \mathcal E (f).\]
+\end{claim}
+
+So at most two eigenvalues of the cell are below $r^{-\varepsilon}$, and this includes all strange states, such as phases lying on top of each other.
+
+
+\emph{Idea.} From every $x$ we give at most $N$ steps. In each step a thin set $S$ is drawn anew from equilibrium, given the rest. $N$ does not depend on $K$ or $r$. Each step does what we want with probability at least $\exp (-Cw)$, as we only ask for a cheapest pattern on a few lines. At the end the law contains a fixed multiple of $\nu_{\sigma(x)}$.
+
+
+\emph{Proof.} Let $h = \lceil \eta w\rceil$ with a small $\eta$, chosen at the end. $C(\eta )$ are constants that depend on $\eta$ and $q/w$ only. $G$ is a grid of full rows and columns with spacing $h$; it contains the rows~1 and $w$ and the columns~1 and $q$. So $|G| \le C(\eta ) w$. \emph{Cluster} means: connected set of equal signs, nearest neighbours, maximal.
+
+
+\hd{We keep two things:} the true configuration $y$, and a pattern $X$ on $Q$ that we know, such that
+
+\[\text{(I)}\qquad y=X\ \text{ on row 1, and on every site that belongs to a broken bond of }X.\]
+\hd{Step~0.} Let $X$ be a pattern of least energy among those that agree with $x$ on $G$; if there are several, a fixed rule decides, which does not look at the surroundings. It depends only on $x|_{G}$, not on the surroundings, because the columns~1 and $q$ belong to $G$. For each mesh $S$ of the grid draw the inside anew. The target $X$ is cheapest given the boundary of the mesh, it has at most $8h$ broken bonds there (the constant pattern has at most $4h$, of at most twice the weight). Let $\ell$ be the sites in $S$ on broken bonds of $X$. By Lemma~1 we get $y = X$ on $\ell$ with probability at least $\exp (-C_{0} h)$. After all meshes (I) holds.
+
+
+\hd{Step~1: four sweeps.} \emph{Sweep (right, $s$), $s$ a sign.} Let $U$ be the union of all clusters of $X$ of sign $s$ that do not reach column~$q$. Let $D$ be the component of $Q \setminus U$ that contains column~$q$, and $H = Q \setminus D$. If $j$ in $D$ is a neighbour of $i$ in $H$, then $i$ is in $U$ (otherwise $i$ would belong to $D$), so $X_{j} = -s$; the bond is broken, and by (I) $y_{j} = -s$.
+
+Now go through the slabs of $h$ columns from right to left. In each, draw $S=H\cap\text{slab}$ anew, with the target $t = -s$ on $S$, and with $\ell$ $=$ the left column of the slab in $S$, together with the part of $S$ in row~1.
+
+\begin{itemize}
+\item \emph{$t$ is cheapest.} Let $F$ be a subset of $S$ on which one puts $s$ instead. Vertical neighbours of $F$ outside $F$ have the sign $-s$: they are in $S$, or in $D$. Each horizontal run of $F$ has a right neighbour of sign $-s$ (in $S$, or in $D$, or in the last column of the slab before, which was a target), joined by a bond $K$. Its left bond has at most the weight $K$. So the change of energy is $\ge 0$.
+\item \emph{$S$ has no holes:} sites outside the slab go away from it horizontally; sites in $D$ reach column~$q$ in $D$.
+\item \emph{$n \le 2w$, $|\ell | \le 2w$,} so the probability is at least $\exp (-C_{0} w)$.
+\end{itemize}
+
+After the sweep replace $X$ by $-s$ on $H$. Then no bond at $H$ is broken, and (I) holds again.
+
+\emph{Sweep (left, $s$)} is the mirror image, with column~1 in place of column~$q$. In its last slab the right bonds of $F$ may lead to the surroundings; their weight is $K' \le K$, whatever is there, so $t$ is still cheapest.
+
+
+Do (right,$+$), (right,$-$), (left,$+$), (left,$-$). \emph{Afterwards every cluster of $X$ reaches both column~1 and column~$q$.} Indeed:
+
+\begin{itemize}
+\item After (right,$s$) the clusters of sign $s$ that are left are old ones, unchanged, and reach column~$q$. (An old one that reaches column~$q$ does not meet $U$, so it lies in $D$.)
+\item In (right,$-$) every component of $H$, now $+$, touches a $+$ site of $D$, which belongs to an old $+$ cluster, and that one reaches column~$q$. So after two sweeps all clusters reach column~$q$.
+\item In (left,$+$) a remaining $+$ cluster reaches column~1 and, being unchanged, column~$q$. The $-$ clusters in $D$ are unchanged and reach column~$q$, and the components of $H$ join such clusters.
+\item In (left,$-$) the remaining $-$ clusters reach both columns. The $+$ clusters reached both before, so they lie in $D$, and the components of $H$ join them.
+\end{itemize}
+
+\emph{So row~1 of $X$ is constant.} Let $s = X(1,1)$. Its cluster contains a path from $(1,1)$ to column~$q$. If $(c,1)$ had the sign $-s$, its cluster would contain a path from $(c,1)$ to column~1, ending above $(1,1)$. The two paths would cross. Call this sign $s = \sigma (x)$. By (I) row~1 of $y$ is constant, equal to $s$.
+
+
+\hd{Step~2: upwards.} Go through the slabs of $h$ rows from below, starting with row~2. In each, draw the slab $S$ anew, with the target $t = s$, and $\ell$ $=$ its top row. The row below $S$ has the sign $s$; what is above is unknown.
+
+\emph{$t$ is cheapest.} Let $F$ be a subset of $S$ on which one puts $-s$. \emph{Vertical:} a run of $F$ in a column, from row~$j_1$ to row~$j_2$, has the sign $s$ below it, with the weight $K_{j_1-1}$. Its upper bond costs at most $K_{j_2}$. The gain is at least $(K/w)(j_2-j_1+1)$, that is $K/w$ for each site of $F$. \emph{Horizontal:} look at one row of $F$. If it is not the whole row, each contact with the surroundings (weight $\le K$) is made up for by a bond $K$ inside the row between $F$ and its complement. If it is the whole row, the two contacts cost at most $2K$, and the vertical gain of this row is $q K/w \ge 2K$. So the change of energy is $\ge 0$. $\square$ (cheapest)
+
+Here $n$ and $|\ell |$ are at most $C w$, so again the probability is at least $\exp (-C w)$.
+
+
+\hd{Step~3.} Now all rows of $G$ are $s$.
+
+\emph{(a)} Draw each slab $S$ between two of these rows anew, with the target $t = s$ and $\ell$ $=$ the part of the columns of $G$ in $S$. \emph{$t$ is cheapest:} let $F$ be a subset of $S$ on which one puts $-s$. In each column that $F$ meets, $F$ gains at least $2K$, as the rows above and below are $s$. In a row that is not completely in $F$ the contacts with the surroundings are made up for as before. If $F$ contains complete rows, it meets all $q$ columns and gains $2Kq$, while its complete rows, at most $h$ of them, lose at most $2Kh$.
+
+\emph{(b)} Now all of $G$ is $s$. Draw all meshes anew. The result has the law
+
+\[\nu_s:\quad\text{all of }G\text{ is }s\text{, and the meshes are independent and in equilibrium given this.}\]
+\noindent
+The columns~1 and $q$ belong to $G$, so $\nu _{s}$ does not depend on the surroundings.
+
+
+\hd{Adding up.} The number of steps is $N \le C(\eta )$, and all of them succeed with probability $p \ge \exp (-C(\eta ) w)$. So from $x = y_{0}$ we reach a $y_{N}$ whose law is at least $p \nu_{\sigma(x)}$. Hence
+
+\[\begin{split}\sum_x\pi(x)(f(x)-\nu_{\sigma(x)}(f))^2&\le p^{-1}\sum_x\pi(x)E_x(f(y_0)-f(y_N))^2\\&\le p^{-1}N\sum_i\sum_x\pi(x)E_x(f(y_{i-1})-f(y_i))^2.\end{split}\]
+\noindent
+The sets $S_{1},\dots ,S_{N}$ depend only on $x|_{G}$. (After a failure go on with the same sets.) So there are at most $2^{|G|}$ sequences. For a fixed sequence $\pi$ is stationary in each step, and the inner sum is at most $2 E_{\pi} \operatorname{Var} _{S_{i}}(f)$. By Lemma~2 the total factor is at most
+
+\[p^{-1} N^2 2^{|G|+1} \cdot qw \cdot \exp (C_{0} K(h+1)) \le \exp ( C(\eta ) w + 2C_{0} K \eta w ) \cdot \exp (C_{0} K) \cdot (\log r)^{C}.\]
+\noindent
+As $w = A \log r/(2K)$, the exponent of $r$ is $C(\eta)A/(2K)+C_0\eta A$. Order of the choices: $\varepsilon$, $A$ and $q/w$ are given; then $\eta$, then $K$, then $r$, large depending on $K$ because of $\exp (C_{0} K)$. \qed
+
+
+\hd{Remarks.} (a) The surroundings may be anything that acts on the end columns by bonds of weight $\le K$, so also the product $s_{2} s_{3}$ at a junction. (b) No monotonicity is used, so the junction is no special case. (c) The inequality holds for each cell in the whole system, by integrating over the rest. (d) \emph{Symmetry.} Let the rule for $X$ respect the change of all signs, and do the sweeps in the order (right,$s_{0}$), (right,$-s_{0}$), (left,$s_{0}$), (left,$-s_{0}$) with $s_{0} = X(1,1)$. (The rule exists: $x$ and $-x$ are never equal on $G$, and the cheapest patterns for $-x$ are the negatives of those for $x$. For $x(1,1)$ $=$ $+$ take the first cheapest pattern in a fixed order, for $x(1,1)$ $=$ $-$ the negative of the one for $-x$.) The order of the two signs plays no role in the proof. Then $\sigma (-x) = -\sigma (x)$, and $\nu _{-}$ is $\nu _{+}$ with all signs changed. From now on $\sigma$ is this map.
+
+
+\hd{Corollary (clean cells).} Call a cell \emph{clean} with sign $s$ if all of $G$ is $s$. Then $\sigma = s$. Put $\delta = r^{-\varepsilon}$, with the $\varepsilon$ of Theorem T2 ($r$ large). For all surroundings and every clean configuration $c$ of sign $s$
+
+\[\delta \nu _{s}(c) \le \pi ( c\mid \sigma = s ) \le \nu _{s}(c).\]
+\noindent
+\emph{Proof.} If $G$ is constant, so is $X$, and nothing changes in the sweeps; so $\sigma = s$. The upper bound: given that $G$ is $s$, the law is $\nu _{s}$. The lower bound: with the sequence of sets that belongs to $x|_{G}$, each $x$ with $\sigma (x) = s$ reaches $c$ with probability at least $p \nu _{s}(c)$. For a fixed sequence $\pi$ is stationary. So $p\,\nu_s(c)\,\pi(\sigma=s)\le\sum_{\text{sequences}}\pi(c)\le 2^{|G|}\pi(c)$. \qed
+
+So whatever the neighbours do, a cell with given sign is clean with probability at least $r^{-\varepsilon}$, and a clean cell hides its two sides from each other.
+
+
+\section{Theorem T3: in a whole tree of cells only the signs are slow}
+Take a finite tree of cells, joined in rows by weak bonds and three at a time at junctions, anything outside being fixed. Let $\sigma = (\sigma (x_{e}))_{e}$ be all signs. $\mathcal E _{e}$ is the part of the Dirichlet form that belongs to the flips in cell $e$. $r_{e}$ is the scale of $e$; it changes slowly along the tree, and each strip has more than $r_{e}^{4\varepsilon}$ cells.
+
+
+\begin{claim}
+For all $f$:   $E_{\pi} \operatorname{Var} ( f\mid \sigma ) \le \sum _{e} r_{e}^{C_{0} \varepsilon} \mathcal E _{e}(f)$.
+
+\end{claim}
+
+\emph{In words:} if all signs are held fixed in mind, everything else relaxes in time $r^{C_{0} \varepsilon}$, however large the tree is.
+
+
+\emph{Proof.} Fix the signs $s$ and let $\mu = \pi ( \cdot \mid \sigma = s)$. Given the full configuration of some cells that separate two parts of the tree, the two parts are independent under $\mu$. $\operatorname{Var} _{e}$ is the variance over cell $e$ under $\mu$, given all other cells. $\delta$ is as in the Corollary, for the scale at hand.
+
+
+\hd{(a) One cell.} $E_{\pi} \operatorname{Var} (f\mid \text{all other cells}, \sigma _{e}) \le r_{e}^{\varepsilon} \mathcal E _{e}(f)$. This is Theorem T2, as the variance is at most the mean square distance to any constant.
+
+
+\hd{(b) At most $m$ cells, in a row or in a star with one junction.} Let $B$ be such a set, everything outside fixed. \emph{Claim:} $\operatorname{Var} _{\mu}(f) \le C m \delta ^{-16} \sum _{e \in B} E_{\mu} \operatorname{Var} _{e}(f)$.
+
+Draw $X$ and $Y$ from $\mu$ and a clean configuration $c_{e}$ from $\nu _{s_{e}}$ for each cell, all independent. Turn $X$ into $Y$ cell by cell: first a cell changes from $X_{e}$ to $c_{e}$, later from $c_{e}$ to $Y_{e}$, in such an order that a \emph{front} $F$ of at most 4 clean cells always separates the part $A$ that is already $Y$ from the part $A'$ that is still $X$. (In a row the front moves from one end to the other. In a star it comes in along one arm, passes to the other two, and goes out along them one after the other.)
+
+\emph{The states on the way are not rare.} The law of such a state is $P(y_{A}) \nu (c_{F}) P(x_{A'})$, where $P$ denotes marginals of $\mu$. By the Corollary, used cell by cell,
+
+\begin{itemize}
+\item $P(c_{F}\mid y_{A}, x_{A'}) \ge \delta ^{|F|} \nu (c_{F})$, and the same with only $y_{A}$ or only $x_{A'}$ or nothing given; and $P(c_{F}) \le \nu (c_{F})$.
+\item So $P(y_{A}\mid c_{F}) = P(c_{F}\mid y_{A}) P(y_{A})/P(c_{F}) \ge \delta ^{|F|} P(y_{A})$, and the same for $x_{A'}$.
+\item So $P(y_{A}, x_{A'}) \ge \sum _{c_{F} \text{ clean}} P(c_{F}) P(y_{A}|c_{F}) P(x_{A'}|c_{F}) \ge \delta ^{3|F|} P(y_{A}) P(x_{A'})$.
+\end{itemize}
+
+Together $\mu (y_{A}, c_{F}, x_{A'}) \ge \delta ^{4|F|} P(y_{A}) \nu (c_{F}) P(x_{A'})$. If two successive states $Z$, $Z'$ differ in cell $e$ only, then $E (f(Z)-f(Z'))^2 \le 4 \delta ^{-16} E_{\mu} \operatorname{Var} _{e}(f)$: compare both with the mean over cell $e$. There are at most $2m$ steps, each cell changes twice, and $2 \operatorname{Var} (f) = E (f(X)-f(Y))^2$. This gives the claim.
+
+
+\hd{(c) Two parts far apart.} Let $\ell$ cells in a row separate $A$ from $A'$. \emph{Claim:} the maximal correlation $\gamma$ of $x_{A}$ and $x_{A'}$ under $\mu$ is at most $(1-\delta /2)^{\ell -1}$.
+
+Maximal correlations multiply along a Markov chain, so it is enough to look at two neighbouring cells of the row. Let $P$ be the kernel from the first to the second and $P^{\ast}$ the one back. By the Corollary $P(x, \cdot ) \ge \delta \nu$, so $PP^{\ast}(x, \cdot ) \ge \delta \nu P^{\ast}$, for every $x$. So the eigenvalues of $PP^{\ast}$ on functions of mean zero are at most $1-\delta$, and the correlation is at most $(1-\delta )^{1/2}$.
+
+\emph{Use:} for all $f$, $\operatorname{Var} (f) \le (1-\gamma )^{-1} E[ \operatorname{Var} (f|x_{A}) + \operatorname{Var} (f|x_{A'}) ]$. (Two subspaces with cosine $\gamma$: the squares of the two projections of $f$ add up to at most $(1+\gamma )|f|^2$.)
+
+
+\hd{(d) Long rows, large trees.} We look for constants $c_{e}(\Lambda )$, one for each cell, with $\operatorname{Var} _{\mu}(f) \le \sum _{e \in \Lambda} c_{e}(\Lambda ) E_{\mu} \operatorname{Var} _{e}(f)$ for everything outside and all signs. In a row or arm of $n$ cells choose $k$ disjoint pieces of $\ell$ cells in its middle third, $k = \ell$ $=$ the integer part of $(n/3)^{1/2}$. Cut at one of these pieces, use (c), and take the mean over the $k$ choices. The piece itself is counted twice, but only in one of $k$ cases:
+
+\[c_e(\Lambda)=\bigl(1-e^{-\delta(\ell-1)/2}\bigr)^{-1}(1+1/k)\cdot\max\bigl(c_e(\Lambda_1),c_e(\Lambda_2)\bigr)\quad\text{will do (max over the $k$ choices too),}\]
+\noindent
+where in $\Lambda _{1}$ and $\Lambda _{2}$ this row or arm has at most $2n/3$ cells. \emph{The order matters,} because a cut costs a factor for every cell of $\Lambda$, not only for those near it. Cut the innermost strip first, then the strips of the next generation, and so on outwards. After a cut the branches are separate trees and don't pay for each other's cuts. When only stars and rows are left, go on with their arms, down to $n = \delta ^{-3}$. \emph{The product of all factors is bounded:} a given cell pays for at most three cuts in each generation between the root and itself, and in the next one outwards, where $1/k$ and the exponential are at most a negative power of the scale, and the scale grows geometrically with the generation; and then by cuts of rows whose length shrinks by the factor $2/3$ each time, down to $\delta ^{-3}$, where $1/k$ is about $\delta ^{3/2}$ and $\delta \ell$ about $\delta ^{-1/2}$. So $c_{e} \le C \cdot \delta ^{-3} \cdot \delta ^{-16}$, with the $\delta$ of the cell $e$. With (a), averaged over $s$, this is the theorem with $C_{0} = 21$, $r$ large. \qed
+
+
+\hd{One pattern.} The proof gives more than the theorem says. Let $W$ be a set of cells, all spins outside $W$ held fixed, and $s$ one pattern of signs on $W$. Then
+
+\[\pi (s) \operatorname{Var} ( g\mid s ) \le \sum _{e \in W} r_{e}^{C_{0} \varepsilon} \mathcal E _{e}(g; s) ,\]
+\noindent
+where $\mathcal E _{e}(g; s)$ counts only the flips in $e$ at which all other cells of $W$ have the signs $s$. \emph{Reason:} parts (b) to (d) fix $s$ and allow anything outside. Only part (a) turns a variance into flips. There all other cells have the signs $s$, and only the cell $e$ passes through both signs, as in Theorem T2. If $W$ has several parts that are independent given the outside, use this for each part.
+
+
+\section{What patterns cost}
+\hd{The setting of Sections~5 and 6.} $\kappa > 0$, $E > 0$ and $A = E+\kappa$ are fixed, $b = d-1 \ge 2$.
+
+\hd{Tree.} Generation~$n \ge n_0$ has $2^{n-n_0}$ strips; $r_{n} = 2^{n/b}$, $r_{0} = r_{n_0}$. A strip of generation~$n$ is a row of between $r_{n}$ and $C r_{n}$ equal cells. At its outer end it splits into two strips of generation~$n+1$. So there are $(r_{n}/r_{0})^{b}$ strips of generation~$n$.
+
+\hd{Cells} as in Section~1: a rectangle of $q\times w$ spins, $w = w_{n}$ the least integer with $2Kw \ge A \log r_{n}$, $q = 4w$, horizontal bonds $K$, vertical bonds $K(2 - j/w)$. Between neighbouring cells weak bonds $K' = KE/A < K$, row by row. At a junction the term $-K' s_{1} s_{2} s_{3}$ on each row (rows that only the wider cells have stay free). So $2Kw = A \log r_{n}$ and $2K'w = E \log r_{n}$ up to $C(K)$. The inner end of the first cell $c_{0}$ is free.
+
+\hd{Signs and walls.} $\sigma _{c}$ in $\{+,-\}$ is the sign of cell $c$, the map of Theorem T2 with Remark (d). A \emph{node} $v$ is the place between two cells, or a junction. There is a \emph{wall} at $v$ if the product of the signs of its cells is $-1$. A flip of one spin changes at most one $\sigma _{c}$, and so the walls at the (one or two) nodes of $c$. $N(\sigma )$ is the number of walls.
+
+A spin $i$ is \emph{pivotal} in $x$ if $\sigma$ changes when $x_{i}$ flips. Then $x$ is \emph{on the brink} in the cell of $i$.
+
+For a set $W$ of cells $\mathcal E _{W}(g) = \sum k (g(x)-g(x^{i}))^2$, the sum over pairs $\{ x,x^{i}\}$, $i$ in $W$, $k = \pi (x) c_{i}(x)$.
+
+Behind a last cell there may be one more sign $t_{e} = \pm 1$, joined by $K' t_{e} y$ to the spins $y$ of the last column.
+
+\hd{Used from Sections~3 and 4.} \emph{T3 for windows:} for each finite connected set $W$ of cells and all $g$, $E \operatorname{Var} ( g\mid \sigma _{W}, x \text{ outside } W ) \le \sum _{c \in W} r_{c}^{C\varepsilon} \mathcal E _{c}(g)$. \emph{Clean cells:} for a cell with given sign $s$ there is a law $\nu _{s}$ with $P(\text{cell } = \cdot \mid \text{anything outside}, \sigma _{c} = s) \ge r^{-\varepsilon} \nu _{s}$. \emph{($2^{|G|}$ and $\exp (C(\eta )w)$ are at most $r^{\varepsilon}$.)}
+
+
+For a cell with $G$-pattern $\gamma = x|_{G}$ let $X_{\gamma}$ be the cheapest pattern that agrees with $\gamma$ on $G$, and $e(x)$ the sum of $2K_{b}$ over the broken bonds of $X_{\gamma}$, plus the broken weak bonds.
+
+
+\hd{Lemma~3.} Let $W$ be a set of at most ten cells, everything outside fixed. For $G$-patterns $\gamma$, $\gamma '$ on $W$: $P(\gamma )/P(\gamma ')$ lies between $r^{-C\varepsilon} \exp (-(1+C/K) e(\gamma ) + (1-C/K) e(\gamma '))$ and $r^{C\varepsilon} \exp (-(1-C/K) e(\gamma ) + (1+C/K) e(\gamma '))$.
+
+\emph{Proof.} Given $\gamma$ the meshes are independent. In the sum over the inside $y$ of the meshes look at the contours of $y\cdot X_{\gamma}$. Delete those that touch a site on a broken bond of $X_{\gamma}$ or $X_{\gamma '}$. What is left are contours on bonds that are unbroken in both, so they cost the same with $X_{\gamma '}$ in place of $X_{\gamma}$. The deleted ones are counted as in Lemma~1; they cost a factor $C^{n(\gamma )+n(\gamma ')+|G|}$, $n$ the number of broken bonds. As $n \le e/(2K)$, this is the claim. \qed
+
+There are at most $r^{C\varepsilon}$ patterns $\gamma$. Energies up to $C \log r$ therefore turn into probabilities with an error $r^{\pm C\varepsilon}$ in the exponent form $r^{-\text{energy}/\log r}$.
+
+
+\hd{Lemma~4 (deterministic).} Up to an error $C\cdot K$:
+
+(a) For a cell with sign $s$: $e_{\text{inside}}\ge 2K'\cdot{}$(number of sites in the two end columns that differ from~$s$). So patterns with walls at a set of nodes cost at least $\sum 2K'w$ over these nodes.
+
+(b) Let $x$ be on the brink in $c$. If the neighbours of $c$ have equal signs, the cost is at least $2(K+K')w$; if they have different signs, at least $2Kw$; in addition to (a) for all nodes that do not belong to $c$.
+
+\emph{Proof.} Let $X = X_{\gamma}$ have fewer than $2w + C$ broken bonds inside $c$ (otherwise it costs $4Kw - CK$, which is enough). As $q = 4w$ there are \emph{full columns} (without a broken bond). A \emph{full row} has the same sign as all full columns, since it crosses them. If there is a full row of sign $s$, then $\sigma = s$: the cluster with this row and a full column reaches both ends, so it is never changed in the four sweeps, and at the end every cluster reaches both ends, so none of sign $-s$ is left.
+
+\emph{(a)} If a full column of sign $s$ exists, each end site of sign $-s$ gives a broken bond in its row, on its side. If not, all full columns are $-s$, and as $\sigma = s$, there is no full row. Then a row with one end $-s$ has at least one broken bond and a row with two has at least two. So in both cases the cost is at least $2K \ge 2K'$ per site. A wall at a node costs in each row a broken weak bond or a differing end site.
+
+\emph{(b)} $x$ and $x^{i}$ have patterns whose costs differ by at most $CK$, one with $\sigma$ $=$ $+$, the other with $\sigma$ $=$ $-$. By (a), applied to the neighbours, we may treat the neighbours as constant. \emph{If one of the two patterns has no full row:} each row has at least one broken bond, and at least two if its ends are equal; with neighbours $++$ a row with different ends breaks one weak bond as well. So each row costs at least $2K+2K'$ (neighbours $++$) or $2K$ (neighbours $+-$). \emph{Otherwise} all full columns are $+$ in the first and $-$ in the second. Cost of a row, by its ends:
+
+
+\begin{center}\small\begin{tabular}{@{}lcccc@{}}
+neighbours $++$, ends & $++$ & $+-$ & $--$ & \\ \hline\rule{0pt}{2.5ex}%
+first pattern & $0$ & $2K+2K'$ & $4K+4K'$ & \\
+second pattern & $4K$ & $2K+2K'$ & $4K'$ & \\[6pt]
+neighbours $+-$, ends & $++$ & $+-$ & $-+$ & $--$ \\ \hline\rule{0pt}{2.5ex}%
+first pattern & $2K'$ & $2K$ & $2K+4K'$ & $4K+2K'$ \\
+second pattern & $4K+2K'$ & $2K$ & $2K+4K'$ & $2K'$
+\end{tabular}\end{center}
+
+The ends of both patterns agree except for one site. Take the mean with the weights $t = (K-K')/(2K)$ and $1-t$ for $++$, and with $1/2$, $1/2$ for $+-$. Each row costs at least $2K+2K'$, and $2K$. \qed
+
+\emph{Test by a small program:} annealing among brink states, $w = 3$ to 6, $K'/K = 0.5$ and 0.9; the cheapest state found is at most 1.4 $K$ below these bounds.
+
+At a junction ``the neighbour's sign'' is the product of the signs of the other two cells.
+
+\emph{The cell $c_{0}$} has a free end on the left. There the bound is $2Kw$, if its neighbour is $+$, say: without a full row this is clear; otherwise the costs of a row with the ends $++$, $+-$, $-+$, $--$ are 0, $2K+2K'$, $2K$, $4K+2K'$ in the first pattern and $4K$, $2K+2K'$, $2K$, $2K'$ in the second, and the weights $t = (2K-K')/(4K)$, $1-t$ give at least $2K$ for each. (This case is not in the test by machine.)
+
+\emph{Strange spins outside a window do no harm.} Let $c$ have both neighbours in $W$, and let the outside be anything. By (a), each site of a neighbour's two end columns that differs from its sign costs $2K'$ inside; this pays for every weak bond, on both sides, that it could save. So the cost is never less than with constant neighbours.
+
+
+\hd{Consequences.} Write $\mathrm{wt} = r^{-E}$. For windows $W$, given everything outside, and cells $c$ with both neighbours in $W$ (the upper bounds for costs come from clean cells, by the Corollary in Section~3):
+
+\begin{itemize}
+\item (1) let $s'$ arise from $s$ by changing the signs of all cells on a path between two nodes, or between a node and the free end of $c_{0}$. Then $P(s')/P(s)$ is $r^{\pm C\varepsilon}$ times $\mathrm{wt}$ for each end node where a wall appears, and $1/\mathrm{wt}$ for each where one disappears. \textbf{The length of the path doesn't matter.} All cells at the end nodes have to lie in $W$, or those outside are clean; a sign $t_{e}$ counts as a clean cell.
+
+\emph{Proof.} Flip all spins in these cells. This maps the configurations with signs $s$ one-to-one to those with signs $s'$, as $\sigma (-x) = -\sigma (x)$ (Remark (d) in Section~3). $H$ changes only at the end nodes, since a junction on the path sees two changes of sign, and the end of $c_{0}$ is free. So $P(s')/P(s) = E( \prod _{v} \exp (-2K' M_{v})\mid s )$, the product over the end nodes, $M_{v}$ $=$ sum over the rows of the products at $v$, $|M_{v}| \le w$.
+
+\emph{From below:} with probability at least $r^{-C\varepsilon}$ all cells at the end nodes are clean. Then $M_{v} = w$ where a wall appears and $M_{v} = -w$ where one disappears.
+
+\emph{From above:} where a wall disappears, $\exp (-2K'M_{v}) \le \exp (2K'w)$. Where one appears, let the product be $-1$ in $m$ rows, so $M_{v} = w-2m$. In each of these rows a bond at $v$ is broken, and at least one end site differs from the sign of its cell, which costs $2K'$ inside by (a). So by Lemma~3, $m$ such rows have at most the probability $r^{C\varepsilon} \exp (-4K'm)$, whatever is further away, and $E \exp (-2K'M_{v}) \le \sum _{m} \exp (-2K'w + 4K'm) r^{C\varepsilon} \exp (-4K'm) \le r^{C\varepsilon} \exp (-2K'w)$. If there are two end nodes without a common cell, first take the mean over the cells at one of them, given all others; if they share a cell, treat both at once (each end site belongs to one node only, so the costs add up). \qed
+\item (2) given that the walls at $c$ are ``exactly one'', $c$ is on the brink with probability at most $r^{-\kappa +C\varepsilon}$; given none, at most $r^{-A-E+C\varepsilon} = \mathrm{wt}^2 r^{-\kappa +C\varepsilon}$; given both nodes, at most $r^{-\kappa +C\varepsilon}$. For $c_{0}$: $r^{-\kappa +C\varepsilon}$ if there is a wall at its node, $\mathrm{wt}\cdot r^{-\kappa +C\varepsilon}$ if not.
+\end{itemize}
+
+\section{Single moves, and how patterns forget each other}
+For a pattern $s$ in a window and fixed outside let $a_s(g)=E(g\mid\sigma=s,\ \text{outside})$.
+
+
+\hd{Lemma~5 (one move).} Let $s$, $s'$ differ in the sign of $c$ only, $W = c$ and its neighbours, $x$ outside $W$ fixed. Then
+
+\[\pi (s \vee s') r^{-\kappa -C\varepsilon} ( a_{s}(g) - a_{s'}(g) )^2 \le \mathcal E _{W}(g),\]
+\noindent
+$\pi (s \vee s')$ the larger of the two probabilities if one wall hops, and the probability of the pattern with two walls if a pair is born.
+
+\emph{Proof.} Go through the patterns $\gamma _{j}$: neighbours clean, $G$ in $c$ is $+$ left of the column~$jh$ and $-$ right of it. (Given $s$ and any outside, the neighbours are clean with probability $\ge r^{-C\varepsilon}$. So the outside plays no role in the comparison.) By Lemma~3 each has a probability of at least $\pi (s \vee s') r^{-\kappa -C\varepsilon}$. From $\gamma _{j}$ to $\gamma _{j+1}$, and at the two ends to the clean patterns: draw the columns between $(j-1)h$ and $(j+1)h$ anew. Each of the two patterns, or at least the more likely one, has a probability $\ge r^{-C\varepsilon}$ then (Lemma~1). As $(E(g|A)-E(g|B))^2 \min (P(A),P(B)) \le 2 \operatorname{Var} g$, Lemma~2 bounds each step by $r^{C\varepsilon} \mathcal E _{c}(g)$. The clean patterns have probability $\ge r^{-C\varepsilon}$ in $s$ and $s'$; compare with $a_{s}$, $a_{s'}$ by T3. \qed
+
+
+\hd{Lemma~6 (forgetting).} Let $J$ be a set of cells and $I$ a part of it, separated from the outside of $J$ by $\ell$ cells with given signs in each direction. If two conditions outside $J$, or two sign patterns outside $J$, are compared, the law of $x_{I}$ changes only by a density in $[1-\tau , 1+\tau ]$, $\tau = r^{C} \exp (-\ell r^{-2\varepsilon})$.
+
+\emph{Proof.} Let $z_{0}$, $z_{1}, \dots , z_{\ell}$ be the cells on the way from outside to $I$. The density of the first law with respect to the second depends on $z_{0}$ only, $h_{0}(z_{0})$, between $r^{-C}$ and $r^{C}$. As a function of $z_{j}$ it is $h_{j} = E(h_{j-1}\mid z_{j})$. Each such step shrinks the oscillation by the factor $1-r^{-\varepsilon}$, as both laws contain $r^{-\varepsilon} \nu$. The mean is 1. \qed
+
+From now on $R$ :$= r^{C_{3} \varepsilon}$, $C_{3}$ larger than all constants in this section. (In the paper a gain $r^{-N\varepsilon /4}$ stands beside every loss $R^{C}$, so $C_{3}$ has to be much smaller than the number $N$ there.) Then $\tau$ is smaller than every power of $r$ for $\ell \ge R/2$.
+
+
+\hd{Lemma~$5'$ (one move, seen from a large window).} Let $U$ be a set of cells, $x$ outside $U$ fixed, $s$ and $s'$ two patterns on $U$ that differ in the sign of $c$ only, $c$ and its neighbours in $U$, $a_s=E(g\mid\sigma_U=s,\ \text{outside})$. Let $W_{R}$ be the cells of $U$ within $R$ of $c$. Then
+
+\[\pi (s \vee s') r^{-\kappa -C\varepsilon} ( a_{s} - a_{s'} )^2 \le \mathcal E _{W_{R}}(g) + \tau E g^2,\]
+\noindent
+where only flips of configurations count that have the signs $s$ or $s'$, except for at most one cell.
+
+\emph{Proof.} Let $A$ be the event that $c$ and its neighbours are clean. \emph{Between the clean patterns:} as long as the neighbours are clean, $c$ only sees constant columns. So $c$ and everything beyond the neighbours are independent, and the law of what is beyond is the same for $s$, for $s'$ and for all patterns $\gamma _{j}$ on the way. For each fixed $x$ beyond them the steps in the proof of Lemma~5 bound the difference; take the mean over $x$ (Jensen). So $\pi (s \vee s') r^{-\kappa -C\varepsilon} ( E(g|s,A) - E(g|s',A) )^2 \le \mathcal E _{c}(g)$. \emph{From $A$ to $s$:} let $h = 1_{A}/P(A|s) - 1$, so $|h| \le r^{C\varepsilon}$ and $E(g|s,A) - a_{s} = \operatorname{Cov} (g, h\mid s)$. Split this covariance by conditioning on $x$ outside $W_{R}$. The conditional covariances are at most $r^{C\varepsilon} (E \operatorname{Var} (g\mid s, x \text{ outside } W_{R}))^{1/2}$, and T3 for the window $W_{R}$ bounds this. The covariance of the conditional means is at most $\tau (E(g^2|s))^{1/2}$, as $E(h\mid x\text{ outside }W_R)=O(\tau)$ by Lemma~6. The same for $s'$. By (1), $\pi (s \vee s')$ is at most $r^{C\varepsilon}$ times the smaller one of $\pi (s)$, $\pi (s')$. \qed
+
+\emph{From now on ``Lemma~5'' means this form whenever the window is larger than $c$ and its neighbours.} Each flip is then used for at most $2R+1$ (at junctions $3R+1$) different $c$, which is a loss of $r^{C\varepsilon}$. At all these places there is a gain beside it. The terms with $\tau$ are smaller than every power of $r$.
+
+
+\hd{Lemma~7.} (a) If a wall in the inside of a strip, at distance $\ge R$ from other walls and from the ends of the strip, moves by one cell, the probability of the pattern changes by a factor in $[1-\tau ,1+\tau ]$. (b) So a single wall has the same probability $p$ at all these places.
+
+\emph{Proof.} Let $R_{j}(z)$ be the partition function of $j$ further cells of sign $+$ to the right of a cell $z$, with anything behind. $(R_{j+1}/R_{j})(z) = E( (R_{j}/R_{j-1})(z') )$, $z'$ the next cell under the conditional law that belongs to $R_{j-1}$. So the oscillation of $R_{j+1}/R_{j}$ shrinks by $1-r^{-\varepsilon}$ in each step, and the interval between its minimum and maximum lies in the one before. The ratio tends to a number $\lambda _{+}$, and the same argument for two ends shows that $\lambda _{+}$ does not depend on what is behind. By the symmetry of $\sigma$ (Remark (d)) $\lambda _{-} = \lambda _{+}$. Moving a wall replaces one $+$ cell by one $-$ cell. \qed
+
+\end{document}
