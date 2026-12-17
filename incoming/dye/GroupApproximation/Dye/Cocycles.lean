@@ -83,7 +83,7 @@ theorem tail_bound {φ : ℝ≥0 → ℝ≥0} {γ : ℤ_[2] → ℤ} (hγ : Meas
     have hC0 : C ≠ 0 := hC.ne'
     have h3 : (1 : ℝ≥0) ≤ ((t : ℝ≥0) + 1) / C := (one_le_div hC).2 ht
     have h4 := h ((γ x).natAbs * (((t : ℝ≥0) + 1) / C))
-      ((Nat.cast_le.2 hx).trans (le_mul_of_one_le_right (zero_le _) h3))
+      ((Nat.cast_le.2 hx).trans (le_mul_of_one_le_right (by positivity) h3))
     have h5 : ((γ x).natAbs : ℝ≥0) * (((t : ℝ≥0) + 1) / C) / ((t : ℝ≥0) + 1) =
         (γ x).natAbs / C := by field_simp
     rw [h5] at h4
