@@ -101,14 +101,16 @@ theorem sg_sg (c : Chain R X) : sg (sg c) = c := by
   exact LinearMap.congr_fun h c
 
 theorem sg_cone (x : X) (c : Chain R X) : sg (cone x c) = -cone x (sg c) := by
-  have h : (sg ∘ₗ cone x : Chain R X →ₗ[R] Chain R X) = -(cone x ∘ₗ sg) :=
+  have h : (sg ∘ₗ cone x : Chain R X →ₗ[R] Chain R X)
+      = -(cone x ∘ₗ sg : Chain R X →ₗ[R] Chain R X) :=
     chain_hom_ext fun l ↦ by
       rw [LinearMap.comp_apply, LinearMap.neg_apply, LinearMap.comp_apply, cone_simplex, sg_simplex,
         sg_simplex, map_smul, cone_simplex, List.length_cons, pow_succ, mul_neg, mul_one, neg_smul]
   exact LinearMap.congr_fun h c
 
 theorem sg_bd (c : Chain R X) : sg (bd c) = -bd (sg c) := by
-  have h : (sg ∘ₗ bd : Chain R X →ₗ[R] Chain R X) = -(bd ∘ₗ sg) := chain_hom_ext fun l ↦ by
+  have h : (sg ∘ₗ bd : Chain R X →ₗ[R] Chain R X)
+      = -(bd ∘ₗ sg : Chain R X →ₗ[R] Chain R X) := chain_hom_ext fun l ↦ by
     rw [LinearMap.comp_apply, LinearMap.neg_apply, LinearMap.comp_apply]
     induction l with
     | nil => rw [bd_nil, map_zero, sg_simplex, map_smul, bd_nil, smul_zero, neg_zero]
@@ -349,7 +351,8 @@ theorem cross_simplex_mem {A : Set X} {B : Set Y} (n : ℕ) : ∀ (l : List X) (
       have hl' : (x :: l) ∈ within (l.length + 1) A := ⟨rfl, hl⟩
       have hm' : (y :: m) ∈ within (m.length + 1) B := ⟨rfl, hm⟩
       rw [cross_cons]
-      refine cone_mem ⟨hl x List.mem_cons_self, hm y List.mem_cons_self⟩ (Submodule.add_mem _ ?_ ?_)
+      have hxy : (x, y) ∈ A ×ˢ B := ⟨hl x List.mem_cons_self, hm y List.mem_cons_self⟩
+      refine cone_mem hxy (Submodule.add_mem _ ?_ ?_)
       · refine bilin_mem (fun l' h₁ m' h₂ ↦ ih l' m' ?_ h₁.2 h₂.2) (bd_simplex_mem _ _ hl')
           (simplex_mem hm')
         rw [h₁.1, h₂.1]
@@ -451,7 +454,7 @@ theorem awList_dl (l : List X) : ∀ β : Chain R X →ₗ[R] Chain R X →ₗ[R
   | nil =>
     intro β
     rw [awList, bd_nil, map_zero, sg_simplex, List.length_nil, zero_add, pow_one, neg_smul,
-      one_smul, map_neg, LinearMap.neg_apply, zero_add, add_neg_cancel]
+      one_smul, map_neg, LinearMap.neg_apply, add_neg_cancel]
   | cons x l ih =>
     intro β
     have e₁ : bd (simplex [x] : Chain R X) = simplex [] := by
@@ -498,6 +501,16 @@ theorem awList_mem {U : Submodule R N} (l : List X) :
         · rw [h']
           exact List.mem_cons_self
         · exact List.mem_cons_of_mem x (ha y h')
+
+theorem awList_congr (l : List X) {β β' : Chain R X →ₗ[R] Chain R X →ₗ[R] N}
+    (h : ∀ a b : List X, (∀ x ∈ a, x ∈ l) → (∀ x ∈ b, x ∈ l) →
+      β (simplex a) (simplex b) = β' (simplex a) (simplex b)) : awList l β = awList l β' := by
+  have h' : awList l (β - β') ∈ (⊥ : Submodule R N) :=
+    awList_mem l (β - β') fun a b _ ha hb ↦ by
+      rw [LinearMap.sub_apply, LinearMap.sub_apply, h a b ha hb, sub_self]
+      exact Submodule.zero_mem _
+  rw [Submodule.mem_bot, awList_sub] at h'
+  exact sub_eq_zero.1 h'
 
 /-- If only the full front part counts, then the sum has one term. -/
 theorem awList_eq_last (l : List X) (hl : l ≠ []) :
@@ -666,10 +679,14 @@ section Diagonal
 
 variable {R : Type u} [CommRing R] {X : Type v} [PseudoMetricSpace X]
 
+/-- The cross product on `X × X`. -/
+local notation "crossX" => (cross : Chain R X →ₗ[R] Chain R X →ₗ[R] Chain R (X × X))
+
 /-- The diagonal is homologous to the sum over all cuts. -/
 theorem diag_sub_aw_mem_bounds {s : ℝ} {k : ℕ} {z : Chain R X} (hz : z ∈ cycles R X s k) :
     push (fun x ↦ (x, x)) z - aw cross z ∈ bounds R (X × X) s k := by
-  have h := chainMap_mem_bounds (D := push (fun x : X ↦ (x, x)) - (aw cross + emp))
+  have h := chainMap_mem_bounds
+    (D := (push (fun x : X ↦ (x, x)) - (aw crossX + emp) : Chain R X →ₗ[R] Chain R (X × X)))
     (S := fun A ↦ A ×ˢ A) (s := s) (t := s) ?_ ?_ (fun A B h ↦ Set.prod_mono h h) (fun x ↦ (x, x))
     (fun A x hx ↦ ⟨hx, hx⟩) ?_ (fun A hA ↦ dist_prod_le hA hA) hz
   · rwa [LinearMap.sub_apply, LinearMap.add_apply,
@@ -677,10 +694,10 @@ theorem diag_sub_aw_mem_bounds {s : ℝ} {k : ℕ} {z : Chain R X} (hz : z ∈ c
   · rw [LinearMap.sub_apply, LinearMap.add_apply, push_simplex, aw_simplex, awList, emp_simplex,
       List.map_nil, List.length_nil, if_pos rfl, zero_add, sub_self]
   · intro c
-    have e₁ : bd (aw cross c) = aw (dl cross) c := by
-      have e₂ : (cross : Chain R X →ₗ[R] Chain R X →ₗ[R] Chain R (X × X)).compr₂ bd = dl cross :=
+    have e₁ : bd (aw crossX c) = aw (dl crossX) c := by
+      have e₂ : crossX.compr₂ bd = dl crossX :=
         LinearMap.ext₂ fun a b ↦ by rw [LinearMap.compr₂_apply, bd_cross, dl_apply]
-      have e₃ : bd ∘ₗ aw cross = aw ((cross : Chain R X →ₗ[R] Chain R X →ₗ[R] _).compr₂ bd) :=
+      have e₃ : bd ∘ₗ aw crossX = aw (crossX.compr₂ bd) :=
         chain_hom_ext fun l ↦ by
           rw [LinearMap.comp_apply, aw_simplex, aw_simplex, awList_compr₂]
       rw [← e₂, ← e₃, LinearMap.comp_apply]
@@ -690,7 +707,7 @@ theorem diag_sub_aw_mem_bounds {s : ℝ} {k : ℕ} {z : Chain R X} (hz : z ∈ c
   · intro l
     rw [LinearMap.sub_apply, LinearMap.add_apply, push_simplex, aw_simplex, emp_simplex]
     refine Submodule.sub_mem _ (simplex_mem ⟨List.length_map _, fun p hp ↦ ?_⟩)
-      (Submodule.add_mem _ (awList_mem l cross fun a b hab ha hb ↦
+      (Submodule.add_mem _ (awList_mem l crossX fun a b hab ha hb ↦
         cross_simplex_mem _ a b hab ha hb) ?_)
     · obtain ⟨x, hx, rfl⟩ := List.mem_map.1 hp
       exact ⟨hx, hx⟩
@@ -753,98 +770,153 @@ theorem cross_point_right {s : ℝ} (hs : 0 ≤ s) {k : ℕ} (x₀ : X) {z : Cha
     rw [Set.mem_singleton_iff.1 hx, Set.mem_singleton_iff.1 hy, dist_self]
     exact hs
 
+/-! ### The sum over all cuts -/
+
+/-- What is missing for `h` to be a contraction. -/
+def defect (h : Chain R X →ₗ[R] Chain R X) : Chain R X →ₗ[R] Chain R X :=
+  LinearMap.id - bd ∘ₗ h - h ∘ₗ bd
+
+theorem defect_apply (h : Chain R X →ₗ[R] Chain R X) (c : Chain R X) :
+    defect h c = c - bd (h c) - h (bd c) := rfl
+
+namespace IsContraction
+
+variable {k : ℕ} {s t : ℝ} {x₀ : X} {h : Chain R X →ₗ[R] Chain R X}
+
+theorem sg_comm (H : IsContraction k s t x₀ h) {a : List X} (ha : Small s a) :
+    sg (h (simplex a)) = -h (sg (simplex a)) := by
+  by_cases hak : a.length ≤ k
+  · rw [sg_of_len (rips_le_len t _ (H.mem a ha hak)), sg_simplex, map_smul, pow_succ, mul_neg,
+      mul_one, neg_smul]
+  · rw [sg_simplex, map_smul, H.zero a (not_le.1 hak), map_zero, smul_zero, neg_zero]
+
+theorem defect_eq_zero (H : IsContraction k s t x₀ h) {a : List X} (ha : Small s a)
+    (hak : a.length ≤ k) : defect h (simplex a) = 0 := by
+  rw [defect_apply, H.bd_eq a ha hak]
+  abel
+
+theorem defect_top (H : IsContraction k s t x₀ h) {l : List X} (hl : l.length = k + 1) :
+    defect h (simplex l) = simplex l - h (bd (simplex l)) := by
+  rw [defect_apply, H.zero l (by omega), map_zero, sub_zero]
+
+theorem defect_mem (H : IsContraction k s t x₀ h) (hst : s ≤ t) {l : List X}
+    (hl : l.length = k + 1) (hls : Small s l) : defect h (simplex l) ∈ rips R X t (k + 1) := by
+  have hlr : (simplex l : Chain R X) ∈ rips R X s (k + 1) := simplex_mem_rips hl hls
+  rw [H.defect_top hl]
+  exact Submodule.sub_mem _ (rips_mono hst _ hlr) (H.map_mem_rips le_rfl (bd_mem_rips hlr))
+
+theorem bd_defect (H : IsContraction k s t x₀ h) {l : List X} (hl : l.length = k + 1)
+    (hls : Small s l) : bd (defect h (simplex l)) = 0 := by
+  have hlr : (simplex l : Chain R X) ∈ rips R X s (k + 1) := simplex_mem_rips hl hls
+  rw [H.defect_top hl, map_sub, H.bd_map le_rfl (bd_mem_rips hlr), bd_bd, map_zero, sub_zero,
+    sub_self]
+
+theorem defect_cycle (H : IsContraction k s t x₀ h) {z : Chain R X} (hz : z ∈ cycles R X s k) :
+    defect h z = z := by
+  rw [defect_apply, bd_eq_zero hz,
+    H.map_eq_zero (Nat.lt_succ_self k) (rips_le_len s _ (mem_rips hz)), map_zero, map_zero,
+    sub_zero, sub_zero]
+
+/-- The path from `y` to `x₀`. -/
+theorem bd_path (H : IsContraction k s t x₀ h) (hk1 : 1 ≤ k) {y : X} (hy : Small s [y]) :
+    bd (h (simplex [y])) = simplex [y] - simplex [x₀] := by
+  rw [H.bd_eq [y] hy hk1, bd_cons, bd_nil, map_zero, sub_zero, H.nil]
+
+end IsContraction
+
+variable {k : ℕ} {s t : ℝ} {x₀ : X} {h : Chain R X →ₗ[R] Chain R X}
+
+/-- The cross product, up to a boundary. -/
+theorem cross_split (a b : Chain R X) (hsg : sg (h a) = -h (sg a)) :
+    crossX a b = bd (cross (h a) b) + (cross (h (bd a)) b + cross (h (sg a)) (bd b))
+      + cross (defect h a) b := by
+  rw [bd_cross, hsg, map_neg, LinearMap.neg_apply, defect_apply, map_sub, map_sub,
+    LinearMap.sub_apply, LinearMap.sub_apply]
+  abel
+
+theorem awList_split (H : IsContraction k s t x₀ h) {l : List X} (hls : Small s l) :
+    awList l crossX = bd (awList l (crossX ∘ₗ h)) + awList l (dl (crossX ∘ₗ h))
+      + awList l (crossX ∘ₗ defect h) := by
+  rw [← awList_compr₂, ← awList_add, ← awList_add]
+  refine awList_congr l fun a b ha _ ↦ ?_
+  exact cross_split (simplex a) (simplex b)
+    (H.sg_comm fun x hx y hy ↦ hls x (ha x hx) y (ha y hy))
+
+theorem aw_split (H : IsContraction k s t x₀ h) {n : ℕ} {z : Chain R X} (hz : z ∈ rips R X s n) :
+    aw crossX z = bd (aw (crossX ∘ₗ h) z) + aw (dl (crossX ∘ₗ h)) z
+      + aw (crossX ∘ₗ defect h) z := by
+  refine eq_of_rips (f := aw crossX)
+    (g := bd ∘ₗ aw (crossX ∘ₗ h) + aw (dl (crossX ∘ₗ h)) + aw (crossX ∘ₗ defect h))
+    (fun l _ hls ↦ ?_) hz
+  rw [LinearMap.add_apply, LinearMap.add_apply, LinearMap.comp_apply, aw_simplex, aw_simplex,
+    aw_simplex, aw_simplex]
+  exact awList_split H hls
+
+theorem aw_dl_eq (H : IsContraction k s t x₀ h) {z : Chain R X} (hz : z ∈ cycles R X s k) :
+    aw (dl (crossX ∘ₗ h)) z = cross (simplex [x₀]) z := by
+  rw [aw_dl, bd_eq_zero hz, map_zero, zero_add, LinearMap.comp_apply, LinearMap.comp_apply, H.nil,
+    H.map_eq_zero (Nat.lt_succ_self k) (sg_mem (rips_le_len s _ (mem_rips hz))), map_zero,
+    LinearMap.zero_apply, add_zero]
+
+theorem aw_comp_mem (H : IsContraction k s t x₀ h) (hst : s ≤ t) {z : Chain R X}
+    (hz : z ∈ rips R X s (k + 1)) : aw (crossX ∘ₗ h) z ∈ rips R (X × X) t (k + 2) := by
+  refine mem_of_rips (fun l hl hls ↦ ?_) hz
+  rw [aw_simplex]
+  refine awList_mem l _ fun a b hab ha hb ↦ ?_
+  rw [LinearMap.comp_apply]
+  by_cases hak : a.length ≤ k
+  · exact cross_mem_rips (i := a.length + 1) (j := b.length) (by omega)
+      (H.mem a (fun x hx y hy ↦ hls x (ha x hx) y (ha y hy)) hak)
+      (simplex_mem_rips rfl fun x hx y hy ↦ (hls x (hb x hx) y (hb y hy)).trans hst)
+  · rw [H.zero a (not_le.1 hak), map_zero, LinearMap.zero_apply]
+    exact Submodule.zero_mem _
+
+/-- The last point can be moved to `x₀`. -/
+theorem cross_defect_mem (H : IsContraction k s t x₀ h) (hk1 : 1 ≤ k) (hs : 0 ≤ s) (hst : s ≤ t)
+    {l : List X} (hl : l.length = k + 1) (hls : Small s l) (y : X) :
+    crossX (defect h (simplex l)) (simplex [y]) - cross (defect h (simplex l)) (simplex [x₀])
+      ∈ bounds R (X × X) t k := by
+  have hy : Small s [y] := fun x hx x' hx' ↦ by
+    rw [List.mem_singleton.1 hx, List.mem_singleton.1 hx', dist_self]
+    exact hs
+  have hd := H.defect_mem hst hl hls
+  have hb : bd (sg (defect h (simplex l))) = 0 := by
+    rw [← neg_eq_zero, ← sg_bd, H.bd_defect hl hls, map_zero]
+  refine mem_bounds.2 ⟨cross (sg (defect h (simplex l))) (h (simplex [y])), ?_, ?_⟩
+  · refine cross_mem_rips (i := k + 1) (j := 2) (by omega) ?_ (H.mem [y] hy hk1)
+    rw [sg_of_len (rips_le_len t _ hd)]
+    exact Submodule.smul_mem _ _ hd
+  · rw [bd_cross, hb, map_zero, LinearMap.zero_apply, zero_add, sg_sg, H.bd_path hk1 hy, map_sub]
+
+theorem aw_defect_mem (H : IsContraction k s t x₀ h) (hk1 : 1 ≤ k) (hs : 0 ≤ s) (hst : s ≤ t)
+    {z : Chain R X} (hz : z ∈ rips R X s (k + 1)) :
+    aw (crossX ∘ₗ defect h) z - cross (defect h z) (simplex [x₀]) ∈ bounds R (X × X) t k := by
+  refine mem_of_rips (f := aw (crossX ∘ₗ defect h) - (crossX.flip (simplex [x₀])) ∘ₗ defect h)
+    (fun l hl hls ↦ ?_) hz
+  have hl0 : l ≠ [] := by
+    rintro rfl
+    exact Nat.succ_ne_zero k hl.symm
+  obtain ⟨y, _, hy⟩ := awList_eq_last l hl0 (crossX ∘ₗ defect h) fun a ha ha' ↦ by
+    rw [LinearMap.comp_apply, H.defect_eq_zero (fun x hx y hy ↦ hls x (ha' x hx) y (ha' y hy))
+      (by omega), map_zero]
+  rw [LinearMap.sub_apply, aw_simplex, LinearMap.comp_apply, LinearMap.flip_apply, hy,
+    LinearMap.comp_apply]
+  exact cross_defect_mem H hk1 hs hst hl hls y
+
 /-- The sum over all cuts is homologous to the sum of the two cross products with a point. -/
-theorem aw_sub_cross_mem_bounds {k : ℕ} (hk1 : 1 ≤ k) {s t : ℝ} (hs : 0 ≤ s) (hst : s ≤ t) {x₀ : X}
-    {h : Chain R X →ₗ[R] Chain R X} (H : IsContraction k s t x₀ h) {z : Chain R X}
-    (hz : z ∈ cycles R X s k) :
-    aw cross z - cross (simplex [x₀]) z - cross z (simplex [x₀]) ∈ bounds R (X × X) t k := by
-  -- what is missing for `h` to be a contraction
-  let e : Chain R X →ₗ[R] Chain R X := LinearMap.id - bd ∘ₗ h - h ∘ₗ bd
-  have he : ∀ c, e c = c - bd (h c) - h (bd c) := fun _ ↦ rfl
-  let γ : Chain R X →ₗ[R] Chain R X →ₗ[R] Chain R (X × X) := cross ∘ₗ h
-  have hγ : ∀ a b, γ a b = cross (h a) b := fun _ _ ↦ rfl
-  have hzr := mem_rips hz
-  have he0 : ∀ a : List X, Small s a → a.length ≤ k → e (simplex a) = 0 := by
-    intro a ha hak
-    rw [he, H.bd_eq a ha hak]
+theorem aw_sub_cross_mem_bounds (H : IsContraction k s t x₀ h) (hk1 : 1 ≤ k) (hs : 0 ≤ s)
+    (hst : s ≤ t) {z : Chain R X} (hz : z ∈ cycles R X s k) :
+    aw crossX z - cross (simplex [x₀]) z - cross z (simplex [x₀]) ∈ bounds R (X × X) t k := by
+  have h₁ : bd (aw (crossX ∘ₗ h) z) ∈ bounds R (X × X) t k :=
+    mem_bounds.2 ⟨_, aw_comp_mem H hst (mem_rips hz), rfl⟩
+  have h₂ := aw_defect_mem H hk1 hs hst (mem_rips hz)
+  rw [H.defect_cycle hz] at h₂
+  have h₃ : aw crossX z - cross (simplex [x₀]) z - cross z (simplex [x₀])
+      = bd (aw (crossX ∘ₗ h) z) + (aw (crossX ∘ₗ defect h) z - cross z (simplex [x₀])) := by
+    rw [aw_split H (mem_rips hz), aw_dl_eq H hz]
     abel
-  have hsg : ∀ a : List X, Small s a → sg (h (simplex a)) = -h (sg (simplex a)) := by
-    intro a ha
-    by_cases hak : a.length ≤ k
-    · rw [sg_of_len (rips_le_len t _ (H.mem a ha hak)), sg_simplex, map_smul, pow_succ, mul_neg,
-        mul_one, neg_smul]
-    · rw [sg_simplex, map_smul, H.zero a (not_le.1 hak), map_zero, smul_zero, neg_zero]
-  -- the cross product, up to a boundary
-  have h₁ : aw cross z = bd (aw γ z) + aw (dl γ) z + aw (cross ∘ₗ e) z := by
-    refine eq_of_rips (f := aw cross) (g := bd ∘ₗ aw γ + aw (dl γ) + aw (cross ∘ₗ e))
-      (fun l _ hls ↦ ?_) hzr
-    rw [LinearMap.add_apply, LinearMap.add_apply, LinearMap.comp_apply, aw_simplex, aw_simplex,
-      aw_simplex, aw_simplex, ← awList_compr₂, ← awList_add, ← awList_add, ← sub_eq_zero,
-      ← awList_sub, ← Submodule.mem_bot R]
-    refine awList_mem l _ fun a b _ ha _ ↦ ?_
-    have has : Small s a := fun x hx y hy ↦ hls x (ha x hx) y (ha y hy)
-    rw [Submodule.mem_bot, LinearMap.sub_apply, LinearMap.sub_apply, LinearMap.add_apply,
-      LinearMap.add_apply, LinearMap.add_apply, LinearMap.add_apply, LinearMap.compr₂_apply,
-      dl_apply, hγ, hγ, hγ, LinearMap.comp_apply, he, bd_cross, hsg a has, map_neg,
-      LinearMap.neg_apply, map_sub, map_sub, LinearMap.sub_apply, LinearMap.sub_apply]
-    abel
-  have h₂ : aw (dl γ) z = cross (simplex [x₀]) z := by
-    rw [aw_dl, bd_eq_zero hz, map_zero, zero_add, hγ, hγ, H.nil,
-      H.map_eq_zero (Nat.lt_succ_self k) (sg_mem (rips_le_len s _ hzr)), map_zero,
-      LinearMap.zero_apply, add_zero]
-  have h₃ : bd (aw γ z) ∈ bounds R (X × X) t k := by
-    refine mem_bounds.2 ⟨aw γ z, mem_of_rips (fun l hl hls ↦ ?_) hzr, rfl⟩
-    rw [aw_simplex]
-    refine awList_mem l _ fun a b hab ha hb ↦ ?_
-    rw [hγ]
-    by_cases hak : a.length ≤ k
-    · refine cross_mem_rips (i := a.length + 1) (j := b.length) (by omega)
-        (H.mem a (fun x hx y hy ↦ hls x (ha x hx) y (ha y hy)) hak)
-        (simplex_mem_rips rfl fun x hx y hy ↦ (hls x (hb x hx) y (hb y hy)).trans hst)
-    · rw [H.zero a (not_le.1 hak), map_zero, LinearMap.zero_apply]
-      exact Submodule.zero_mem _
-  have h₄ : aw (cross ∘ₗ e) z - cross (e z) (simplex [x₀]) ∈ bounds R (X × X) t k := by
-    refine mem_of_rips (f := aw (cross ∘ₗ e) - (cross.flip (simplex [x₀])) ∘ₗ e)
-      (fun l hl hls ↦ ?_) hzr
-    rw [LinearMap.sub_apply, aw_simplex, LinearMap.comp_apply, LinearMap.flip_apply]
-    have hl0 : l ≠ [] := by
-      rintro rfl
-      exact Nat.succ_ne_zero k hl.symm
-    obtain ⟨y, _, hy⟩ := awList_eq_last l hl0 (cross ∘ₗ e) fun a ha ha' ↦ by
-      rw [LinearMap.comp_apply, he0 a (fun x hx y hy ↦ hls x (ha' x hx) y (ha' y hy)) (by omega),
-        map_zero]
-    rw [hy, LinearMap.comp_apply]
-    -- the path from `y` to `x₀`
-    have hys : Small s [y] := fun x hx x' hx' ↦ by
-      rw [List.mem_singleton.1 hx, List.mem_singleton.1 hx', dist_self]
-      exact hs
-    have hp : bd (h (simplex [y])) = simplex [y] - simplex [x₀] := by
-      rw [H.bd_eq [y] hys hk1, bd_cons, bd_nil, map_zero, sub_zero, H.nil]
-    have hlr : (simplex l : Chain R X) ∈ rips R X s (k + 1) := simplex_mem_rips hl hls
-    have hel : e (simplex l) = simplex l - h (bd (simplex l)) := by
-      rw [he, H.zero l (by omega), map_zero, sub_zero]
-    have her : e (simplex l) ∈ rips R X t (k + 1) := by
-      rw [hel]
-      exact Submodule.sub_mem _ (rips_mono hst _ hlr) (H.map_mem_rips le_rfl (bd_mem_rips hlr))
-    have heb : bd (e (simplex l)) = 0 := by
-      rw [hel, map_sub, H.bd_map le_rfl (bd_mem_rips hlr), bd_bd, map_zero, sub_zero, sub_self]
-    have hes : bd (sg (e (simplex l))) = 0 := by
-      rw [← neg_eq_zero, ← sg_bd, heb, map_zero]
-    refine mem_bounds.2 ⟨cross (sg (e (simplex l))) (h (simplex [y])), ?_, ?_⟩
-    · refine cross_mem_rips (i := k + 1) (j := 2) (by omega) ?_ (H.mem [y] hys hk1)
-      rw [sg_of_len (rips_le_len t _ her)]
-      exact Submodule.smul_mem _ _ her
-    · rw [bd_cross, hes, map_zero, LinearMap.zero_apply, zero_add, sg_sg, hp, map_sub]
-  have h₅ : e z = z := by
-    rw [he, bd_eq_zero hz, H.map_eq_zero (Nat.lt_succ_self k) (rips_le_len s _ hzr), map_zero,
-      map_zero, sub_zero, sub_zero]
-  rw [h₅] at h₄
-  have h₆ : aw cross z - cross (simplex [x₀]) z - cross z (simplex [x₀])
-      = bd (aw γ z) + (aw (cross ∘ₗ e) z - cross z (simplex [x₀])) := by
-    rw [h₁, h₂]
-    abel
-  rw [h₆]
-  exact Submodule.add_mem _ h₃ h₄
+  rw [h₃]
+  exact Submodule.add_mem _ h₁ h₂
 
 /-- **The diagonal is the sum of the two axes**, for cycles of dimension `k` in a space where the
 cycles of smaller dimension can be filled.  The scale `t` depends neither on the cycle nor on the
@@ -866,7 +938,7 @@ theorem diag_mem_bounds {k : ℕ} (hk1 : 1 ≤ k) (hk : CoarselyAcyclic R X k) (
     abel
   rw [e]
   exact Submodule.add_mem _ (Submodule.add_mem _ (Submodule.add_mem _
-    (bounds_mono hst k (diag_sub_aw_mem_bounds hz')) (aw_sub_cross_mem_bounds hk1 hs hst H hz'))
+    (bounds_mono hst k (diag_sub_aw_mem_bounds hz')) (aw_sub_cross_mem_bounds H hk1 hs hst hz'))
     (bounds_mono hst k (cross_point_left hs x₀ hz')))
     (bounds_mono hst k (cross_point_right hs x₀ hz'))
 
