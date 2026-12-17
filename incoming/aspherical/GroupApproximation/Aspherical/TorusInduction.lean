@@ -3,8 +3,8 @@ import GroupApproximation.Aspherical.TorusAtlas
 /-!
 # The space of tori is aspherical, with group `Cgrp`
 
-`torus_main`: let the transport of a voltage graph be full and faithful, and the complex of cliques
-aspherical.  Then the same is true for the space `XX G univ` of tori and the transport of its atlas,
+`torus_main`: let the transport of a finite voltage graph be full and faithful, and the complex of
+cliques aspherical.  Then the same is true for the space `XX G univ` of tori and the transport of its atlas,
 with values in `Cgrp`.
 
 The proof adds one vertex after the other to `M`.  For `M = ∅` the space deforms to the complex

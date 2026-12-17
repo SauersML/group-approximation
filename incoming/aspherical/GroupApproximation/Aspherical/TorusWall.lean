@@ -7,9 +7,10 @@ import GroupApproximation.Aspherical.VoltageTransport
 `XX G M` is the space of tori with some depth `1`, in which `-1` occurs only at the vertices of `M`.
 
 * `wallShape_XX`: the wall of `y` in `XX G M` deforms to the space `QQ` of the neighbours of `y`.
-  So it is aspherical, and connected by paths.
+  So it is connected by paths, and aspherical if the graph is finite.
 * `restHomeo_XX`: what is left of `XX G (insert y M)` without the wall of `y` is `XX G M`.
-* `depthRetract`: `XX G ∅` deforms to the complex of cliques of `G`.
+* `depthRetract`: if the graph is finite, `XX G ∅` deforms to the complex of cliques of `G`.  The
+  depths are divided by their sum, which can be infinite for an infinite graph.
 -/
 
 namespace GroupApproximation.Aspherical

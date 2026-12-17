@@ -4,8 +4,8 @@ import GroupApproximation.Aspherical.TorusInduction
 /-!
 # The covering of `Theta`
 
-`thetaCover`: let the transport of a voltage graph be full and faithful, and the complex of cliques
-aspherical.  Then `Theta` has a covering with the group `Cgrp` that is simply connected and has no
+`thetaCover`: let the transport of a finite, nonempty voltage graph be full and faithful, and the
+complex of cliques aspherical.  Then `Theta` has a covering with the group `Cgrp` that is simply connected and has no
 homology in positive degrees.  In it a turn of the circle of `y` lifts to a conjugate of `t y`, and
 it contains the covering complex of the graph.
 

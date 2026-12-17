@@ -15,8 +15,8 @@ below the vertices that are not idle form a clique.
 circle of `y` counterclockwise.  `wallRetract`: this wall is, up to deformation, a space `QQ` for the
 vertices joined to `y`.
 
-`isAsph_QQ`: **the spaces `QQ` are aspherical.**  This is the theorem that the complex of a
-right-angled Artin group is aspherical.  The proof is an induction with the wall lemma.  Loops
+`isAsph_QQ`: **for a finite graph the spaces `QQ` are aspherical.**  This is the theorem that the
+complex of a right-angled Artin group is aspherical.  The proof is an induction with the wall lemma.  Loops
 inject because one can forget coordinates.  No group and no normal form occurs.
 -/
 
@@ -168,7 +168,8 @@ def Coord (p : ℝ × ℂ) : Prop := 0 ≤ p.1 ∧ p.1 ≤ 1 ∧ ‖p.2‖ = 1
 
 theorem coord_idle : Coord idle := ⟨le_rfl, zero_le_one, norm_one⟩
 
-/-- The vertices that are not idle form a clique. -/
+/-- Every vertex has a depth in `[0, 1]` and a point of the unit circle, and the vertices that are
+not idle form a clique. -/
 def IsTorus (f : V → ℝ × ℂ) : Prop :=
   (∀ y, Coord (f y)) ∧ ∀ y z, y ≠ z → ¬ G.Adj y z → f y = idle ∨ f z = idle
 

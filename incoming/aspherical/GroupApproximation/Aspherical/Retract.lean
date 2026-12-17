@@ -9,8 +9,8 @@ import GroupApproximation.Aspherical.WallAspherical
 * `isAsph_of_subsingleton`: a point is aspherical.
 * `Wall.full`: if the transport off the wall is full, and its values together with the element of one
   crossing generate the group, then the transport on the whole space is full.
-* `Wall.injectiveOnLoops_incl`: if the group of the complement is contained in the group of the whole
-  space, then the loops of the complement inject.
+* `Wall.injectiveOnLoops_incl`: if the transport off the wall is faithful, and its group is contained
+  in the group of the whole space, then the loops of the complement inject.
 -/
 
 namespace GroupApproximation.Aspherical
