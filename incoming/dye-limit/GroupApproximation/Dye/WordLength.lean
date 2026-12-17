@@ -72,7 +72,7 @@ theorem finite_ball (hA : Subgroup.closure (A : Set Γ) = ⊤) (r : ℕ) :
 theorem countable_of_closure (hA : Subgroup.closure (A : Set Γ) = ⊤) : Countable Γ := by
   rw [← Set.countable_univ_iff]
   refine (Set.countable_iUnion fun r : ℕ ↦ (finite_ball hA r).countable).mono fun g _ ↦ ?_
-  exact Set.mem_iUnion.2 ⟨len A g, le_rfl⟩
+  exact Set.mem_iUnion.2 ⟨len A g, le_refl (len A g)⟩
 
 /-- The generator of `ℤ`. -/
 def one : Finset (Multiplicative ℤ) := {Multiplicative.ofAdd 1}
