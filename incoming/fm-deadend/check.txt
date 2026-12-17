@@ -1,8 +1,0 @@
-# fm-deadend, 2026-12-16 15:16: Retreat depth in Cayley graphs
-GroupApproximation.DeepDeadEnds.WordLength DeadEnds.not_inInfiniteComponent DeadEnds.inInfiniteComponent_retreatDepth
-GroupApproximation.DeepDeadEnds.Words DeadEnds.gp_inv_pt_le DeadEnds.gp_pt_pt_lt
-GroupApproximation.DeepDeadEnds.Config DeadEnds.exists_conf
-GroupApproximation.DeepDeadEnds.Metric DeadEnds.exists_far_bound DeadEnds.IsGauge.balance
-GroupApproximation.DeepDeadEnds.Lamps DeadEnds.fg_lampGroup DeadEnds.exists_track
-GroupApproximation.DeepDeadEnds.Staircase DeadEnds.exists_retreatDepth_eq_half DeadEnds.retreat_ratio_can_be_near_half
-GroupApproximation.DeepDeadEnds.Main DeadEnds.exists_trapped DeadEnds.some_group_never_has_bounded_retreat_depth

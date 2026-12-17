@@ -5405,6 +5405,15 @@ import GroupApproximation.Contracting.SpectralGap
 import GroupApproximation.Contracting.Statement
 import GroupApproximation.Contracting.Tree
 import GroupApproximation.Contracting.Words
+import GroupApproximation.DeepDeadEnds.Config
+import GroupApproximation.DeepDeadEnds.Defs
+import GroupApproximation.DeepDeadEnds.Lamps
+import GroupApproximation.DeepDeadEnds.Main
+import GroupApproximation.DeepDeadEnds.Metric
+import GroupApproximation.DeepDeadEnds.Staircase
+import GroupApproximation.DeepDeadEnds.Tree
+import GroupApproximation.DeepDeadEnds.WordLength
+import GroupApproximation.DeepDeadEnds.Words
 import GroupApproximation.DirectSquare.Letters
 import GroupApproximation.DirectSquare.Main
 import GroupApproximation.DirectSquare.Model
