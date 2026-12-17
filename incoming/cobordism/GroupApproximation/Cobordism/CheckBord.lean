@@ -177,6 +177,7 @@ lemma smoothAt {p : Pt 1 l} (hp : C.On p) : SmoothAt C.col C.frame 1 p := by
     · rw [C.frame_eq ((C.col_ne_none_iff q).1 h)]
       refine Prod.ext (funext fun r => ?_) rfl
       obtain rfl : r = 0 := Subsingleton.elim _ _
+      change (if ((0 : Fin 1) : ℕ) = 0 then C.α q.2.2.1 else 0) = C.α q.2.2.1
       exact if_pos rfl
   · rcases C.regular _ _ _ hs hp.2 with h | h
     · refine ⟨(fun _ => y 0 * (2 * C.P p.2.2.1 * p.1 0 + C.Q p.2.2.1)⁻¹, fun _ => 0), ?_⟩
@@ -213,9 +214,11 @@ def toCell : Cell 1 m (fun _ => k) l where
   cut_mono _ s := C.cut_mono s.1
   cut_smooth _ j := ⟨C.cut j, C.hcut j, fun _ => rfl⟩
   proper K hK := by
-    have hc : Continuous fun y : (Fin 1 → ℝ) × AffSimplex l => C.bd (y.1 0) y.2.1 :=
-      C.hbd.comp (((continuous_apply 0).comp continuous_fst).prodMk
-        (continuous_subtype_val.comp continuous_snd))
+    have hg : Continuous fun y : (Fin 1 → ℝ) × AffSimplex l => (y.1 0, y.2.1) :=
+      ((continuous_apply 0).comp continuous_fst).prodMk (continuous_subtype_val.comp continuous_snd)
+    have hc : Continuous fun y : (Fin 1 → ℝ) × AffSimplex l => C.bd (y.1 0) y.2.1 := by
+      have h := C.hbd.comp hg
+      exact h
     obtain ⟨ρ, hρ⟩ := hK.exists_bound_of_continuousOn hc.continuousOn
     have hbox : IsCompact ((Set.univ.pi fun _ : ℕ => Set.Icc (-ρ) ρ) ×ˢ K) :=
       (isCompact_univ_pi fun _ => isCompact_Icc).prod hK
@@ -360,9 +363,7 @@ def par : Curve 1 1 0 where
     have h' : (i.val : ℝ) ≤ j.val := Nat.cast_le.2 (Fin.le_def.1 h)
     change 2 * (i.val : ℝ) - 1 ≤ 2 * (j.val : ℝ) - 1
     linarith
-  tangent _ v _ _ _ := by
-    change (2 * 1 * v + 0) * 1 + 1 * (-2 * v + 0) = 0
-    ring
+  tangent _ _ _ _ _ := by ring
   regular _ _ _ _ _ := Or.inr one_ne_zero
   nonzero _ _ _ _ _ := Or.inl one_ne_zero
   bounded _ v x _ h := by
@@ -415,9 +416,7 @@ def leave : Curve 1 0 1 where
   hcut _ := contDiff_const
   hbd := continuous_const.add (continuous_abs.comp continuous_fst)
   cut_mono _ := monotone_const
-  tangent s v _ _ _ := by
-    change (2 * ((1 - s 1) * (1 - s 1)) * v + 0) * 1 + (1 - s 1) * (1 - s 1) * (-2 * v + 0) = 0
-    ring
+  tangent _ _ _ _ _ := by ring
   regular _ _ _ _ h := Or.inr (leave_aux h).1
   nonzero _ _ _ _ _ := Or.inl one_ne_zero
   bounded _ v x _ h := by
@@ -460,21 +459,17 @@ def bend : Curve 1 0 1 where
   hbd := continuous_const.add (((continuous_abs.comp (continuous_const.sub continuous_time)).mul
     (continuous_abs.comp continuous_fst)).add (continuous_abs.comp continuous_time))
   cut_mono _ := monotone_const
-  tangent s v _ _ _ := by
-    change (2 * 1 * v + 0) * (1 - s 1) + (1 - s 1) * (-2 * v + 0) = 0
-    ring
-  regular _ v _ _ h := by
+  tangent _ _ _ _ _ := by ring
+  regular _ _ _ _ h := by
     rcases bend_aux h with ht | hv
     · exact Or.inr ht
     · left
-      change 2 * 1 * v + 0 ≠ 0
       intro h0
       exact hv (by linarith)
-  nonzero _ v _ _ h := by
+  nonzero _ _ _ _ h := by
     rcases bend_aux h with ht | hv
     · exact Or.inl ht
     · right
-      change -2 * v + 0 ≠ 0
       intro h0
       exact hv (by linarith)
   bounded s v x _ h := by
@@ -518,24 +513,19 @@ def two : Curve 2 0 0 where
   hcut _ := contDiff_const
   hbd := continuous_const
   cut_mono _ := monotone_const
-  tangent _ v _ _ _ := by
-    change (2 * 1 * v + 0) * 0 + 0 * (-2 * v + 0) = 0
-    ring
-  regular _ v _ _ h := by
+  tangent _ _ _ _ _ := by ring
+  regular _ _ _ _ h := by
     left
-    change 2 * 1 * v + 0 ≠ 0
     intro h0
     exact two_aux h (by linarith)
-  nonzero _ v _ _ h := by
+  nonzero _ _ _ _ h := by
     right
-    change -2 * v + 0 ≠ 0
     intro h0
     exact two_aux h (by linarith)
   bounded _ v x _ h := by
     have h' : 1 * (v * v) + 0 * v + 0 * x + -1 = 0 := h
     exact abs_le_of_mul_self_le (by linarith)
-  lab_const _ v _ _ h := by
-    change ∀ᶠ v' in 𝓝 v, (if 0 < v' then (0 : Fin 2) else 1) = if 0 < v then 0 else 1
+  lab_const _ _ _ _ h := by
     rcases lt_or_gt_of_ne (two_aux h) with hv | hv
     · filter_upwards [Iio_mem_nhds hv] with v' hv'
       have h1 : v' < 0 := hv'
@@ -570,17 +560,13 @@ def slide : Curve 1 0 1 where
   hcut _ := contDiff_time.sub contDiff_const
   hbd := continuous_abs.comp (continuous_const.sub continuous_time)
   cut_mono _ := monotone_const
-  tangent s v _ _ _ := by
-    change (2 * 0 * v + 1) * 0 + 0 * (0 * v + (1 + (1 - s 1) * (1 - s 1))) = 0
-    ring
-  regular _ v _ _ _ := by
+  tangent _ _ _ _ _ := by ring
+  regular _ _ _ _ _ := by
     left
-    change 2 * 0 * v + 1 ≠ 0
     intro h0
     linarith
-  nonzero s v _ _ _ := by
+  nonzero s _ _ _ _ := by
     right
-    change 0 * v + (1 + (1 - s 1) * (1 - s 1)) ≠ 0
     intro h0
     linarith [mul_self_nonneg (1 - s 1)]
   bounded s v x _ h := by
