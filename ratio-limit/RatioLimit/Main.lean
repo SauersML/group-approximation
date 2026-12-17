@@ -24,15 +24,17 @@ import Mathlib.Tactic.Set
 /-!
 # Aperiodic random walks need not have the strong ratio limit property
 
-Each pair of normal subgroups `N false`, `N true` of the free group `F` gives a walk on the free product
-of the two groups `F / N i × ℤ^6`. In the closure of the nice subgroups both the nice subgroups and the
-subgroups with small return probabilities are dense. So by Baire's theorem there is a pair for which
-each of the two doors is, at infinitely many times, used in less than three tenths of all returns.
+Each pair of normal subgroups `N false`, `N true` of the free group `F` gives a walk on the free
+product of the two groups `F / N i × Z`, where `Z` is a power of `ℤ`. In the closure of the nice
+subgroups both the nice subgroups and the subgroups with small return probabilities are dense. So
+by Baire's theorem there is a pair for which each of the two doors has, at infinitely many times,
+a share of less than `θ` in all returns. Here `θ > 0` is as small as one likes, if `Z` is large.
 
 The share of a door is a sum of finitely many quotients `p n x / p n 1` with positive weights. If no
-quotient would swing by the factor 2, then each one would stay between two numbers `l x` and
-`7 / 3 * l x` from some time on, and so would the two sums. But the first sum is infinitely often less
-than `3 / 7` of the second one, and also the other way round, which is impossible.
+quotient would swing by the factor `K`, then each one would stay between two numbers `l x` and
+`c * l x` with `c = 7 / 6 * K` from some time on, and so would the two sums. For `θ = 1 / (1 + c)`
+the first sum is infinitely often less than the second one divided by `c`, and also the other way
+round, which is impossible.
 -/
 
 @[expose] public section
@@ -122,18 +124,22 @@ theorem tendsto_nml {κ : Type*} {l : Filter κ} {N : κ → Nml} {N₀ : Nml}
 
 /-! ### The factors -/
 
-/-- The walk on `F / N × ℤ^6`. -/
-noncomputable def fac (N : Nml) : Law ((F ⧸ N.1) × Z6) :=
-  (law₀.lazy.map (QuotientGroup.mk' N.1)).prod lat
+section Pairs
 
-theorem fac_prob (N : Nml) (k : ℕ) : (fac N).prob k 1 =
-    (law₀.lazy.map (QuotientGroup.mk' N.1)).prob k 1 * lat.prob k 1 := prob_prod_one _ _ _
+variable {θ : ℝ} (E : Slow θ)
+
+/-- The walk on `F / N × Z`. -/
+noncomputable def fac (N : Nml) : Law ((F ⧸ N.1) × E.Z) :=
+  (law₀.lazy.map (QuotientGroup.mk' N.1)).prod E.law
+
+theorem fac_prob (N : Nml) (k : ℕ) : (fac E N).prob k 1 =
+    (law₀.lazy.map (QuotientGroup.mk' N.1)).prob k 1 * E.law.prob k 1 := prob_prod_one _ _ _
 
 theorem mk_eq_one {N : Nml} {w : F} : QuotientGroup.mk' N.1 w = 1 ↔ w ∈ N.1 :=
   QuotientGroup.eq_one_iff w
 
-theorem fac_prob' (N : Nml) (k : ℕ) : (fac N).prob k 1 =
-    law₀.lazy.ex k (fun w => cond (chi N w) 1 0) * lat.prob k 1 := by
+theorem fac_prob' (N : Nml) (k : ℕ) : (fac E N).prob k 1 =
+    law₀.lazy.ex k (fun w => cond (chi N w) 1 0) * E.law.prob k 1 := by
   have h : (fun w => dirac (QuotientGroup.mk' N.1 w)) = fun w => cond (chi N w) (1 : ℝ) 0 := by
     funext w
     by_cases hw : w ∈ N.1
@@ -141,34 +147,34 @@ theorem fac_prob' (N : Nml) (k : ℕ) : (fac N).prob k 1 =
     · have h1 : chi N w = false := by
         rw [← Bool.not_eq_true, chi_eq_true]; exact hw
       rw [dirac_of_ne fun h2 => hw (mk_eq_one.1 h2), h1]; rfl
-  rw [fac_prob, Law.prob_map, h]
+  rw [fac_prob E, Law.prob_map, h]
 
-theorem fac_nonneg (N : Nml) (k : ℕ) : 0 ≤ (fac N).prob k 1 := (fac N).prob_nonneg k 1
+theorem fac_nonneg (N : Nml) (k : ℕ) : 0 ≤ (fac E N).prob k 1 := (fac E N).prob_nonneg k 1
 
-theorem fac_le (N : Nml) (k : ℕ) : (fac N).prob k 1 ≤ lat.prob k 1 := by
-  rw [fac_prob]
-  exact mul_le_of_le_one_left (lat.prob_nonneg k 1) (Law.prob_le_one _ k 1)
+theorem fac_le (N : Nml) (k : ℕ) : (fac E N).prob k 1 ≤ E.law.prob k 1 := by
+  rw [fac_prob E]
+  exact mul_le_of_le_one_left (E.law.prob_nonneg k 1) (Law.prob_le_one _ k 1)
 
-theorem fac_summable (N : Nml) : Summable fun k => (fac N).prob k 1 :=
-  Summable.of_nonneg_of_le (fac_nonneg N) (fac_le N) lat_summable'
+theorem fac_summable (N : Nml) : Summable fun k => (fac E N).prob k 1 :=
+  Summable.of_nonneg_of_le (fac_nonneg E N) (fac_le E N) E.summable'
 
-theorem continuous_fac (k : ℕ) : Continuous fun N => (fac N).prob k 1 := by
-  simp only [fac_prob']
+theorem continuous_fac (k : ℕ) : Continuous fun N => (fac E N).prob k 1 := by
+  simp only [fac_prob' E]
   refine Continuous.mul ?_ continuous_const
   refine (Law.continuous_ex _ k).comp (continuous_pi fun w => ?_)
   have h : Continuous fun b : Bool => cond b (1 : ℝ) 0 := continuous_of_discreteTopology
   exact h.comp (continuous_chi w)
 
 /-- The expected number of returns. -/
-noncomputable def gr (N : Nml) : ℝ := ∑' k, (fac N).prob k 1
+noncomputable def gr (N : Nml) : ℝ := ∑' k, (fac E N).prob k 1
 
-theorem gr_pos (N : Nml) : 0 < gr N :=
-  (fac_summable N).tsum_pos (fac_nonneg N) 0 (by rw [Law.prob_zero, dirac_one]; exact one_pos)
+theorem gr_pos (N : Nml) : 0 < gr E N :=
+  (fac_summable E N).tsum_pos (fac_nonneg E N) 0 (by rw [Law.prob_zero, dirac_one]; exact one_pos)
 
-theorem continuous_gr : Continuous gr := by
-  refine continuous_tsum continuous_fac lat_summable' fun k N => ?_
-  rw [Real.norm_of_nonneg (fac_nonneg N k)]
-  exact fac_le N k
+theorem continuous_gr : Continuous (gr E) := by
+  refine continuous_tsum (continuous_fac E) E.summable' fun k N => ?_
+  rw [Real.norm_of_nonneg (fac_nonneg E N k)]
+  exact fac_le E N k
 
 theorem law₀_lazy_full : law₀.lazy.Full := by
   refine ⟨⟨none, rfl⟩, ?_⟩
@@ -180,14 +186,14 @@ theorem law₀_lazy_full : law₀.lazy.Full := by
     Submonoid.subset_closure ⟨some (i, false), rfl⟩
   exact FreeGroup.induction_on x (one_mem _) h1 (fun i _ => h2 i) fun _ _ h h' => mul_mem h h'
 
-theorem fac_full (N : Nml) : (fac N).Full :=
-  (law₀_lazy_full.map (QuotientGroup.mk'_surjective N.1)).prod lat_full
+theorem fac_full (N : Nml) : (fac E N).Full :=
+  (law₀_lazy_full.map (QuotientGroup.mk'_surjective N.1)).prod E.full
 
-theorem fac_symm (N : Nml) : (fac N).Symm := (law₀_symm.lazy.map _).prod lat_symm
+theorem fac_symm (N : Nml) : (fac E N).Symm := (law₀_symm.lazy.map _).prod E.symm
 
 /-- For a nice subgroup the return series diverges beyond `1`. -/
 theorem nice_not_summable {N : Nml} (hN : Nice N.1) {z : ℝ} (hz : 1 < z) :
-    ¬ Summable fun k => (fac N).prob k 1 * z ^ k := by
+    ¬ Summable fun k => (fac E N).prob k 1 * z ^ k := by
   intro hs
   have hz0 : 0 < z := by linarith
   set q : ℝ := (1 + 1 / z) / 2 with hq
@@ -202,37 +208,41 @@ theorem nice_not_summable {N : Nml} (hN : Nice N.1) {z : ℝ} (hz : 1 < z) :
   obtain ⟨C, hC, hC'⟩ := hN.le_prob hq0.le hq1
   have t1 : Tendsto (fun j : ℕ => 2 ^ (j + 1)) atTop atTop :=
     (tendsto_pow_atTop_atTop_of_one_lt (by norm_num : (1 : ℕ) < 2)).comp (tendsto_add_atTop_nat 1)
-  have t2 := (hs.tendsto_atTop_zero.mul (tendsto_pow_const_div_const_pow_of_one_lt 6 hqz)).comp t1
+  have t2 := (hs.tendsto_atTop_zero.mul (tendsto_pow_const_div_const_pow_of_one_lt E.d hqz)).comp t1
   rw [mul_zero] at t2
-  have h0 : 0 < C / 64 := by positivity
-  suffices h9 : C / 64 ≤ 0 by linarith
+  have h0 : 0 < C / 2 ^ E.d := by positivity
+  suffices h9 : C / 2 ^ E.d ≤ 0 by linarith
   refine ge_of_tendsto' t2 fun j => ?_
-  show C / 64 ≤ (fac N).prob (2 ^ (j + 1)) 1 * z ^ 2 ^ (j + 1) *
-    (((2 ^ (j + 1) : ℕ) : ℝ) ^ 6 / (q * z) ^ 2 ^ (j + 1))
+  show C / 2 ^ E.d ≤ (fac E N).prob (2 ^ (j + 1)) 1 * z ^ 2 ^ (j + 1) *
+    (((2 ^ (j + 1) : ℕ) : ℝ) ^ E.d / (q * z) ^ 2 ^ (j + 1))
   have h1 := hC' j
   have hn : 0 < 2 ^ (j + 1) := by positivity
-  have h2 := lat_ge hn
+  have h2 := E.ge _ hn
   generalize 2 ^ (j + 1) = n at h1 h2 hn ⊢
   have hn' : (0 : ℝ) < n := by exact_mod_cast hn
-  have e1 : (1 / (2 * (n : ℝ))) ^ 6 * (n : ℝ) ^ 6 = 1 / 64 := by
+  have e1 : (1 / (2 * (n : ℝ))) ^ E.d * (n : ℝ) ^ E.d = 1 / 2 ^ E.d := by
     rw [← mul_pow]
     have h : 1 / (2 * (n : ℝ)) * n = 1 / 2 := by field_simp
-    rw [h]; norm_num
+    rw [h, one_div_pow]
   have e2 : q ^ n * z ^ n / (q * z) ^ n = 1 := by
     rw [← mul_pow]; exact div_self (by positivity)
-  have h3 : C * q ^ n * (1 / (2 * (n : ℝ))) ^ 6 ≤ (fac N).prob n 1 := by
-    rw [fac_prob]
+  have h3 : C * q ^ n * (1 / (2 * (n : ℝ))) ^ E.d ≤ (fac E N).prob n 1 := by
+    rw [fac_prob E]
     exact mul_le_mul h1 h2 (by positivity) (Law.prob_nonneg _ n 1)
-  calc C / 64 = C * (q ^ n * z ^ n / (q * z) ^ n) * ((1 / (2 * (n : ℝ))) ^ 6 * (n : ℝ) ^ 6) := by
-        rw [e1, e2]; ring
-    _ = C * q ^ n * (1 / (2 * (n : ℝ))) ^ 6 * z ^ n * ((n : ℝ) ^ 6 / (q * z) ^ n) := by ring
+  calc C / 2 ^ E.d
+      = C * (q ^ n * z ^ n / (q * z) ^ n) * ((1 / (2 * (n : ℝ))) ^ E.d * (n : ℝ) ^ E.d) := by
+        rw [e1, e2, mul_one, mul_one_div]
+    _ = C * q ^ n * (1 / (2 * (n : ℝ))) ^ E.d * z ^ n * ((n : ℝ) ^ E.d / (q * z) ^ n) := by
+        generalize (1 / (2 * (n : ℝ))) ^ E.d = u
+        generalize (n : ℝ) ^ E.d = v
+        ring
     _ ≤ _ := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right h3 (by positivity))
         (by positivity)
 
 /-- For a subgroup of the kernel of some `phi k` the return series is small a little beyond `1`. -/
 theorem small_bound {N : Nml} {k : ℕ} (h : N.1 ≤ (phi k).ker) :
-    ∃ σ : ℝ, 0 < σ ∧ Summable (fun j : ℕ => (j : ℝ) * (fac N).prob j 1 * (1 + σ) ^ j) ∧
-      ∑' j : ℕ, (j : ℝ) * (fac N).prob j 1 * (1 + σ) ^ j ≤ 1 / 4 := by
+    ∃ σ : ℝ, 0 < σ ∧ Summable (fun j : ℕ => (j : ℝ) * (fac E N).prob j 1 * (1 + σ) ^ j) ∧
+      ∑' j : ℕ, (j : ℝ) * (fac E N).prob j 1 * (1 + σ) ^ j ≤ 5 / 6 * θ := by
   obtain ⟨ρ, h0, h1, hρ⟩ := prob_phi_le k
   have hle : ∀ n, (law₀.lazy.map (QuotientGroup.mk' N.1)).prob n 1 ≤ ρ ^ n := by
     intro n
@@ -252,21 +262,21 @@ theorem small_bound {N : Nml} {k : ℕ} (h : N.1 ≤ (phi k).ker) :
     rw [hs, ← mul_div_assoc, div_le_one hρ1]; linarith
   have hs0 : 0 ≤ 1 + (1 - ρ) / (1 + ρ) := by linarith
   generalize 1 + (1 - ρ) / (1 + ρ) = s at hb hs0 ⊢
-  have hnn : ∀ j : ℕ, 0 ≤ (j : ℝ) * (fac N).prob j 1 * s ^ j := fun j =>
-    mul_nonneg (mul_nonneg (Nat.cast_nonneg j) (fac_nonneg N j)) (pow_nonneg hs0 j)
-  have hterm : ∀ j : ℕ, (j : ℝ) * (fac N).prob j 1 * s ^ j ≤ (j : ℝ) * lat.prob j 1 := by
+  have hnn : ∀ j : ℕ, 0 ≤ (j : ℝ) * (fac E N).prob j 1 * s ^ j := fun j =>
+    mul_nonneg (mul_nonneg (Nat.cast_nonneg j) (fac_nonneg E N j)) (pow_nonneg hs0 j)
+  have hterm : ∀ j : ℕ, (j : ℝ) * (fac E N).prob j 1 * s ^ j ≤ (j : ℝ) * E.law.prob j 1 := by
     intro j
     have h5 : (law₀.lazy.map (QuotientGroup.mk' N.1)).prob j 1 * s ^ j ≤ 1 :=
       calc _ ≤ ρ ^ j * s ^ j := mul_le_mul_of_nonneg_right (hle j) (pow_nonneg hs0 j)
         _ = (ρ * s) ^ j := (mul_pow _ _ _).symm
         _ ≤ 1 := pow_le_one₀ (mul_nonneg h0 hs0) hb
-    rw [fac_prob]
+    rw [fac_prob E]
     generalize (law₀.lazy.map (QuotientGroup.mk' N.1)).prob j 1 = a at h5
-    calc (j : ℝ) * (a * lat.prob j 1) * s ^ j = (j : ℝ) * lat.prob j 1 * (a * s ^ j) := by ring
-      _ ≤ (j : ℝ) * lat.prob j 1 * 1 := mul_le_mul_of_nonneg_left h5 (lat_term_nonneg j)
+    calc (j : ℝ) * (a * E.law.prob j 1) * s ^ j = (j : ℝ) * E.law.prob j 1 * (a * s ^ j) := by ring
+      _ ≤ (j : ℝ) * E.law.prob j 1 * 1 := mul_le_mul_of_nonneg_left h5 (E.term_nonneg j)
       _ = _ := mul_one _
-  have hsum := Summable.of_nonneg_of_le hnn hterm lat_summable
-  exact ⟨hsum, (hsum.tsum_le_tsum hterm lat_summable).trans lat_tsum_le⟩
+  have hsum := Summable.of_nonneg_of_le hnn hterm E.summable
+  exact ⟨hsum, (hsum.tsum_le_tsum hterm E.summable).trans E.tsum_le⟩
 
 /-! ### The closure of the nice subgroups -/
 
@@ -301,57 +311,58 @@ theorem dense_small : Dense {x : Sp | ∃ k, x.1.1 ≤ (phi k).ker} := by
 /-! ### The walk that belongs to a pair -/
 
 /-- The weights of the two factors: proportional to the expected numbers of returns. -/
-noncomputable def wt (y : Bool → Nml) (i : Bool) : ℝ := gr (y i) / (gr (y false) + gr (y true))
+noncomputable def wt (y : Bool → Nml) (i : Bool) : ℝ :=
+  gr E (y i) / (gr E (y false) + gr E (y true))
 
-theorem wt_pos (y : Bool → Nml) (i : Bool) : 0 < wt y i :=
-  div_pos (gr_pos _) (add_pos (gr_pos _) (gr_pos _))
+theorem wt_pos (y : Bool → Nml) (i : Bool) : 0 < wt E y i :=
+  div_pos (gr_pos E _) (add_pos (gr_pos E _) (gr_pos E _))
 
-theorem wt_sum (y : Bool → Nml) : wt y false + wt y true = 1 := by
+theorem wt_sum (y : Bool → Nml) : wt E y false + wt E y true = 1 := by
   rw [wt, wt, ← add_div]
-  exact div_self (add_pos (gr_pos _) (gr_pos _)).ne'
+  exact div_self (add_pos (gr_pos E _) (gr_pos E _)).ne'
 
 /-- The free product. -/
-abbrev Fp (y : Bool → Nml) : Type := Monoid.CoprodI fun i => (F ⧸ (y i).1) × Z6
+abbrev Fp (y : Bool → Nml) : Type := Monoid.CoprodI fun i => (F ⧸ (y i).1) × E.Z
 
 /-- The walk on the free product. -/
-noncomputable def W (y : Bool → Nml) : Law (Fp y) :=
-  FreeProduct.mix (fun i => fac (y i)) (wt y) (wt_pos y) (wt_sum y)
+noncomputable def W (y : Bool → Nml) : Law (Fp E y) :=
+  FreeProduct.mix (fun i => fac E (y i)) (wt E y) (wt_pos E y) (wt_sum E y)
 
 /-- The number `H` of `TwoDoors` for the walk on the free product. -/
 noncomputable def HW (y : Bool → Nml) : Bool → ℕ → ℕ → ℝ :=
-  FreeProduct.H (fun i => fac (y i)) (wt y) (wt_pos y) (wt_sum y)
+  FreeProduct.H (fun i => fac E (y i)) (wt E y) (wt_pos E y) (wt_sum E y)
 
-theorem doors (y : Bool → Nml) : TwoDoors (fun n => (W y).prob n 1) (wt y)
-    (fun i k => (fac (y i)).prob k 1)
-    (fun i n => FreeProduct.V (fun i => fac (y i)) (wt y) i n 1) (HW y) :=
+theorem doors (y : Bool → Nml) : TwoDoors (fun n => (W E y).prob n 1) (wt E y)
+    (fun i k => (fac E (y i)).prob k 1)
+    (fun i n => FreeProduct.V (fun i => fac E (y i)) (wt E y) i n 1) (HW E y) :=
   FreeProduct.twoDoors _ _ _ _
 
 /-- The pairs for which the door `!i` is used seldom at some time after `N`. -/
 def Low (i : Bool) (N : ℕ) : Set (Bool → Sp) :=
-  {y | ∃ n, N ≤ n ∧ wt (fun j => (y j).1) (!i) * HW (fun j => (y j).1) (!i) 1 n <
-    3 / 10 * (W fun j => (y j).1).prob (n + 1) 1}
+  {y | ∃ n, N ≤ n ∧ wt E (fun j => (y j).1) (!i) * HW E (fun j => (y j).1) (!i) 1 n <
+    θ * (W E fun j => (y j).1).prob (n + 1) 1}
 
 theorem continuous_coord (j : Bool) : Continuous fun y : Bool → Sp => (y j).1 :=
   continuous_subtypeVal.comp (continuous_apply j)
 
-theorem continuous_wt (i : Bool) : Continuous fun y : Bool → Sp => wt (fun j => (y j).1) i := by
-  have h : ∀ j, Continuous fun y : Bool → Sp => gr (y j).1 := fun j =>
-    continuous_gr.comp (continuous_coord j)
-  exact (h i).div ((h false).add (h true)) fun _ => (add_pos (gr_pos _) (gr_pos _)).ne'
+theorem continuous_wt (i : Bool) : Continuous fun y : Bool → Sp => wt E (fun j => (y j).1) i := by
+  have h : ∀ j, Continuous fun y : Bool → Sp => gr E (y j).1 := fun j =>
+    (continuous_gr E).comp (continuous_coord j)
+  exact (h i).div ((h false).add (h true)) fun _ => (add_pos (gr_pos E _) (gr_pos E _)).ne'
 
-theorem isOpen_low (i : Bool) (N : ℕ) : IsOpen (Low i N) := by
-  have hc := TwoDoors.continuous (X := Bool → Sp) (fun y => doors fun j => (y j).1) continuous_wt
-    fun i k => (continuous_fac k).comp (continuous_coord i)
-  have h : Low i N = ⋃ n, ⋃ _ : N ≤ n, {y : Bool → Sp |
-      wt (fun j => (y j).1) (!i) * HW (fun j => (y j).1) (!i) 1 n <
-        3 / 10 * (W fun j => (y j).1).prob (n + 1) 1} := by
+theorem isOpen_low (i : Bool) (N : ℕ) : IsOpen (Low E i N) := by
+  have hc := TwoDoors.continuous (X := Bool → Sp) (fun y => doors E fun j => (y j).1)
+    (continuous_wt E) fun i k => (continuous_fac E k).comp (continuous_coord i)
+  have h : Low E i N = ⋃ n, ⋃ _ : N ≤ n, {y : Bool → Sp |
+      wt E (fun j => (y j).1) (!i) * HW E (fun j => (y j).1) (!i) 1 n <
+        θ * (W E fun j => (y j).1).prob (n + 1) 1} := by
     ext y
     simp only [Low, Set.mem_ofPred_eq, Set.mem_iUnion, exists_prop]
   rw [h]
   exact isOpen_iUnion fun n => isOpen_iUnion fun _ =>
-    isOpen_lt ((continuous_wt _).mul ((hc n).2.2 _ 1)) (continuous_const.mul (hc (n + 1)).1)
+    isOpen_lt ((continuous_wt E _).mul ((hc n).2.2 _ 1)) (continuous_const.mul (hc (n + 1)).1)
 
-theorem dense_low (i : Bool) (N : ℕ) : Dense (Low i N) := by
+theorem dense_low (i : Bool) (N : ℕ) : Dense (Low E i N) := by
   have h : Dense (Set.univ.pi fun j => if j = i then {x : Sp | Nice x.1.1}
       else {x : Sp | ∃ k, x.1.1 ≤ (phi k).ker}) := by
     refine dense_pi _ fun j _ => ?_
@@ -366,70 +377,81 @@ theorem dense_low (i : Bool) (N : ℕ) : Dense (Low i N) := by
     have h2 := hy (!i) (Set.mem_univ _)
     simpa using h2
   obtain ⟨k, hk⟩ := h3
-  refine (doors fun j => (y j).1).exists_lt i (fun j => fac_summable _) ?_
-    (fun z hz => nice_not_summable h1 hz) (small_bound hk) N
-  show wt (fun j => (y j).1) i * gr (y (!i)).1 = wt (fun j => (y j).1) (!i) * gr (y i).1
+  refine (doors E fun j => (y j).1).exists_lt E.pos i (fun j => fac_summable E _) ?_
+    (fun z hz => nice_not_summable E h1 hz) (small_bound E hk) N
+  show wt E (fun j => (y j).1) i * gr E (y (!i)).1 = wt E (fun j => (y j).1) (!i) * gr E (y i).1
   unfold wt; ring
 
 /-- There is a pair for which each of the two doors is used seldom at infinitely many times. -/
 theorem exists_pair : ∃ y : Bool → Nml, ∀ i N, ∃ n, N ≤ n ∧
-    wt y i * HW y i 1 n < 3 / 10 * (W y).prob (n + 1) 1 := by
-  have h := dense_iInter_of_isOpen (f := fun q : Bool × ℕ => Low q.1 q.2)
-    (fun _ => isOpen_low _ _) fun _ => dense_low _ _
+    wt E y i * HW E y i 1 n < θ * (W E y).prob (n + 1) 1 := by
+  have h := dense_iInter_of_isOpen (f := fun q : Bool × ℕ => Low E q.1 q.2)
+    (fun _ => isOpen_low E _ _) fun _ => dense_low E _ _
   obtain ⟨y, hy⟩ := h.nonempty
   refine ⟨fun j => (y j).1, fun i N => ?_⟩
-  have h1 : y ∈ Low (!i) N := Set.mem_iInter.1 hy (!i, N)
+  have h1 : y ∈ Low E (!i) N := Set.mem_iInter.1 hy (!i, N)
   obtain ⟨n, hn, h2⟩ := h1
   rw [Bool.not_not] at h2
   exact ⟨n, hn, h2⟩
 
+end Pairs
+
 /-! ### The end -/
 
-/-- **Some quotient swings by the factor 2**, if each door is used seldom at infinitely many times. -/
-theorem exists_swings (y : Bool → Nml) (hF : (W y).Full) (hS : (W y).Symm) (hy : ∀ i N, ∃ n, N ≤ n ∧
-    wt y i * HW y i 1 n < 3 / 10 * (W y).prob (n + 1) 1) :
-    ∃ x, Swings fun n => (W y).prob n x / (W y).prob n 1 := by
+/-- **Some quotient swings by the factor `K`**, if each door is used seldom at infinitely many
+times. -/
+theorem exists_swings {K : ℝ} (hK : 0 < K) (E : Slow (1 + 7 / 6 * K)⁻¹) (y : Bool → Nml)
+    (hF : (W E y).Full) (hS : (W E y).Symm) (hy : ∀ i N, ∃ n, N ≤ n ∧
+      wt E y i * HW E y i 1 n < (1 + 7 / 6 * K)⁻¹ * (W E y).prob (n + 1) 1) :
+    ∃ x, Swings K fun n => (W E y).prob n x / (W E y).prob n 1 := by
   by_contra! hno
   obtain ⟨s, hs⟩ := hF.one
-  have hpos : ∀ n, 0 < (W y).prob n 1 := fun n => (W y).prob_one_pos hs n
+  have hpos : ∀ n, 0 < (W E y).prob n 1 := fun n => (W E y).prob_one_pos hs n
   -- the bounds for the quotients that belong to the steps
-  let st (i : Bool) (s : (fac (y i)).ι) : (W y).ι := (⟨i, s⟩ : Σ i, (fac (y i)).ι)
-  have h1 : ∀ (i : Bool) (s : (fac (y i)).ι), ∃ l, 0 < l ∧ ∀ᶠ n in atTop,
-      l ≤ (W y).prob n ((W y).g (st i s))⁻¹ / (W y).prob n 1 ∧
-        (W y).prob n ((W y).g (st i s))⁻¹ / (W y).prob n 1 ≤ 7 / 3 * l :=
-    fun i s => hS.exists_bounds hpos (st i s) (hno _)
+  let st (i : Bool) (s : (fac E (y i)).ι) : (W E y).ι := (⟨i, s⟩ : Σ i, (fac E (y i)).ι)
+  have h1 : ∀ (i : Bool) (s : (fac E (y i)).ι), ∃ l, 0 < l ∧ ∀ᶠ n in atTop,
+      l ≤ (W E y).prob n ((W E y).g (st i s))⁻¹ / (W E y).prob n 1 ∧
+        (W E y).prob n ((W E y).g (st i s))⁻¹ / (W E y).prob n 1 ≤ 7 / 6 * K * l :=
+    fun i s => hS.exists_bounds hK hpos (st i s) (hno _)
   choose l _ hl using h1
   -- the bounds for the two doors
-  obtain ⟨A, hA⟩ : ∃ A : Bool → ℝ, ∀ i, A i = ∑ s, (fac (y i)).w s * l i s := ⟨_, fun _ => rfl⟩
-  have h2 : ∀ i, ∀ᶠ n in atTop, A i ≤ HW y i 1 n / (W y).prob n 1 ∧
-      HW y i 1 n / (W y).prob n 1 ≤ 7 / 3 * A i := by
+  obtain ⟨A, hA⟩ : ∃ A : Bool → ℝ, ∀ i, A i = ∑ s, (fac E (y i)).w s * l i s := ⟨_, fun _ => rfl⟩
+  have h2 : ∀ i, ∀ᶠ n in atTop, A i ≤ HW E y i 1 n / (W E y).prob n 1 ∧
+      HW E y i 1 n / (W E y).prob n 1 ≤ 7 / 6 * K * A i := by
     intro i
     filter_upwards [eventually_all.2 (hl i)] with n hn
-    have h3 : HW y i 1 n = ∑ s, (fac (y i)).w s * (W y).prob n ((W y).g (st i s))⁻¹ :=
+    have h3 : HW E y i 1 n = ∑ s, (fac E (y i)).w s * (W E y).prob n ((W E y).g (st i s))⁻¹ :=
       FreeProduct.H_one _ _ _ _ i n
     rw [h3, Finset.sum_div, hA, Finset.mul_sum]
     refine ⟨Finset.sum_le_sum fun s _ => ?_, Finset.sum_le_sum fun s _ => ?_⟩
     · rw [mul_div_assoc]
-      exact mul_le_mul_of_nonneg_left (hn s).1 ((fac (y i)).w_pos s).le
+      exact mul_le_mul_of_nonneg_left (hn s).1 ((fac E (y i)).w_pos s).le
     · rw [mul_div_assoc, mul_left_comm]
-      exact mul_le_mul_of_nonneg_left (hn s).2 ((fac (y i)).w_pos s).le
+      exact mul_le_mul_of_nonneg_left (hn s).2 ((fac E (y i)).w_pos s).le
   -- each door has the smaller bound
-  have h4 : ∀ i, wt y i * A i < wt y (!i) * A (!i) := by
+  have hc : 0 < 7 / 6 * K := by linarith
+  have hc1 : 0 < 1 + 7 / 6 * K := by linarith
+  have h4 : ∀ i, wt E y i * A i < wt E y (!i) * A (!i) := by
     intro i
     obtain ⟨N, hN⟩ := eventually_atTop.1 ((h2 i).and (h2 (!i)))
     obtain ⟨n, hn, h5⟩ := hy i N
     obtain ⟨⟨h6, -⟩, -, h7⟩ := hN n hn
-    have h8 : (W y).prob (n + 1) 1 = wt y i * HW y i 1 n + wt y (!i) * HW y (!i) 1 n := by
-      have h9 : (W y).prob (n + 1) 1 = wt y false * HW y false 1 n + wt y true * HW y true 1 n :=
-        (doors y).p_succ n
+    have h8 : (W E y).prob (n + 1) 1 = wt E y i * HW E y i 1 n + wt E y (!i) * HW E y (!i) 1 n := by
+      have h9 : (W E y).prob (n + 1) 1 =
+          wt E y false * HW E y false 1 n + wt E y true * HW E y true 1 n :=
+        (doors E y).p_succ n
       cases i
       · exact h9
       · exact h9.trans (add_comm _ _)
     rw [le_div_iff₀ (hpos n)] at h6
     rw [div_le_iff₀ (hpos n)] at h7
-    have h10 := mul_le_mul_of_nonneg_left h6 (wt_pos y i).le
-    have h11 := mul_le_mul_of_nonneg_left h7 (wt_pos y (!i)).le
+    have h10 := mul_le_mul_of_nonneg_left h6 (wt_pos E y i).le
+    have h11 := mul_le_mul_of_nonneg_left h7 (wt_pos E y (!i)).le
     rw [h8] at h5
+    have h12 := mul_lt_mul_of_pos_left h5 hc1
+    rw [mul_inv_cancel_left₀ hc1.ne'] at h12
+    have h13 := mul_le_mul_of_nonneg_left h10 hc.le
+    refine lt_of_mul_lt_mul_left ?_ hc.le
     refine lt_of_mul_lt_mul_right ?_ (hpos n).le
     linarith
   exact lt_asymm (h4 false) (h4 true)

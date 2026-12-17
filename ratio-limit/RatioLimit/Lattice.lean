@@ -15,11 +15,12 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.FieldSimp
 
 /-!
-# A walk on `ℤ^6`
+# Walks on powers of `ℤ`
 
 The lazy walk on `ℤ` with steps `1, 0, 0, -1` (each with weight a quarter) is at the place `x` after
-`n` steps with probability `(2n).choose (n + x) / 4^n`. Six independent copies return with probability
-`c n = (centralBinom n / 4^n)^6`, and `1 / (2n)^6 ≤ c n ≤ 1 / (2n+1)^3`.
+`n` steps with probability `(2n).choose (n + x) / 4^n`. So `d` independent copies return with
+probability `c n = (centralBinom n / 4^n)^d`. This is at least `1 / (2n)^d`, and for large `d` the
+sum of all `n * c n` is as small as one likes (`exists_slow`).
 -/
 
 @[expose] public section
@@ -124,8 +125,6 @@ theorem lat₁_prob_one (n : ℕ) : lat₁.prob n 1 = ret n := by
   rw [h, ret, Nat.centralBinom_eq_two_mul_choose, bin, add_zero, ite_eq_left (Int.natCast_nonneg n),
     Int.toNat_natCast]
 
-theorem ret_nonneg (n : ℕ) : 0 ≤ ret n := by unfold ret; positivity
-
 theorem ret_succ (n : ℕ) : ret (n + 1) * (2 * n + 2) = ret n * (2 * n + 1) := by
   have h : ((n : ℝ) + 1) * ((n + 1).centralBinom : ℝ) = 2 * (2 * n + 1) * (n.centralBinom : ℝ) := by
     exact_mod_cast Nat.succ_mul_centralBinom_succ n
@@ -157,48 +156,40 @@ theorem ret_ge {n : ℕ} (hn : 0 < n) : 1 / (2 * n) ≤ ret n := by
   rw [ret, div_le_div_iff₀ (by positivity) (by positivity)]
   linarith
 
-/-- The group `ℤ^6`. -/
-abbrev Z6 := ((Multiplicative ℤ × Multiplicative ℤ) × Multiplicative ℤ) ×
-  ((Multiplicative ℤ × Multiplicative ℤ) × Multiplicative ℤ)
-
-/-- Six independent copies of the walk on the integers. -/
-noncomputable def lat : Law Z6 := ((lat₁.prod lat₁).prod lat₁).prod ((lat₁.prod lat₁).prod lat₁)
-
 theorem prob_prod_one {G H : Type*} [Group G] [Group H] (L : Law G) (K : Law H) (n : ℕ) :
     (L.prod K).prob n 1 = L.prob n 1 * K.prob n 1 := L.prob_prod K n 1 1
 
-theorem lat_prob (n : ℕ) : lat.prob n 1 = ret n ^ 6 := by
-  rw [lat, prob_prod_one, prob_prod_one, prob_prod_one, lat₁_prob_one]; ring
+/-- For each `m`, the independent walks on `m + 1` copies of `ℤ` together are back at time `n` with
+probability `ret n ^ (m + 1)`. -/
+theorem exists_lat (m : ℕ) : ∃ (Z : Type) (_ : Group Z) (L : Law Z), L.Symm ∧ L.Full ∧
+    ∀ n, L.prob n 1 = ret n ^ (m + 1) := by
+  induction m with
+  | zero =>
+    exact ⟨Multiplicative ℤ, _, lat₁, lat₁_symm, lat₁_full, fun n => by
+      rw [lat₁_prob_one, zero_add, pow_one]⟩
+  | succ m ih =>
+    obtain ⟨Z, _, L, h1, h2, h3⟩ := ih
+    exact ⟨Z × Multiplicative ℤ, _, L.prod lat₁, h1.prod lat₁_symm, h2.prod lat₁_full, fun n => by
+      rw [prob_prod_one, h3, lat₁_prob_one, pow_succ (ret n) (m + 1)]⟩
 
-theorem lat_symm : lat.Symm :=
-  ((lat₁_symm.prod lat₁_symm).prod lat₁_symm).prod ((lat₁_symm.prod lat₁_symm).prod lat₁_symm)
-
-theorem lat_full : lat.Full :=
-  ((lat₁_full.prod lat₁_full).prod lat₁_full).prod ((lat₁_full.prod lat₁_full).prod lat₁_full)
-
-theorem lat_ge {n : ℕ} (hn : 0 < n) : (1 / (2 * n)) ^ 6 ≤ lat.prob n 1 := by
-  rw [lat_prob]
-  exact pow_le_pow_left₀ (by positivity) (ret_ge hn) 6
-
-theorem lat_le (n : ℕ) : lat.prob n 1 * (2 * n + 1) ^ 3 ≤ 1 := by
-  rw [lat_prob]
+theorem ret_pow_le (n : ℕ) : ret n ^ 6 * (2 * n + 1) ^ 3 ≤ 1 := by
   have h1 : ret n ^ 6 * (2 * n + 1) ^ 3 = (ret n ^ 2 * (2 * n + 1)) ^ 3 := by ring
   rw [h1]
   exact pow_le_one₀ (mul_nonneg (sq_nonneg _) (by positivity)) (ret_sq_le n)
 
-theorem lat_sum_le (n : ℕ) :
-    ∑ k ∈ range (n + 1), (k : ℝ) * lat.prob k 1 ≤ 1 / 4 - 1 / (4 * (2 * n + 1)) := by
+theorem ret_sum_le (n : ℕ) :
+    ∑ k ∈ range (n + 1), (k : ℝ) * ret k ^ 6 ≤ 1 / 4 - 1 / (4 * (2 * n + 1)) := by
   induction n with
   | zero => simp
   | succ n ih =>
     rw [sum_range_succ]
-    have h1 := lat_le (n + 1)
+    have h1 := ret_pow_le (n + 1)
     push_cast at h1 ⊢
     have h2 : (0 : ℝ) < 2 * n + 1 := by positivity
     have h3 : (0 : ℝ) < 2 * (n + 1) + 1 := by positivity
-    have h4 : lat.prob (n + 1) 1 ≤ 1 / (2 * (n + 1) + 1) ^ 3 := by
+    have h4 : ret (n + 1) ^ 6 ≤ 1 / (2 * (n + 1) + 1) ^ 3 := by
       rw [le_div_iff₀ (by positivity)]; exact h1
-    have h5 : ((n : ℝ) + 1) * lat.prob (n + 1) 1 ≤ (n + 1) * (1 / (2 * (n + 1) + 1) ^ 3) :=
+    have h5 : ((n : ℝ) + 1) * ret (n + 1) ^ 6 ≤ (n + 1) * (1 / (2 * (n + 1) + 1) ^ 3) :=
       mul_le_mul_of_nonneg_left h4 (by positivity)
     have h6 : ((n : ℝ) + 1) * (1 / (2 * (n + 1) + 1) ^ 3) ≤
         1 / (4 * (2 * n + 1)) - 1 / (4 * (2 * (n + 1) + 1)) := by
@@ -214,26 +205,87 @@ theorem lat_sum_le (n : ℕ) :
         _ = 1 * (2 * (n + 1) + 1) ^ 3 := by ring
     linarith
 
-theorem lat_term_nonneg (k : ℕ) : 0 ≤ (k : ℝ) * lat.prob k 1 :=
-  mul_nonneg (Nat.cast_nonneg k) (lat.prob_nonneg k 1)
+theorem ret_term_nonneg (k : ℕ) : 0 ≤ (k : ℝ) * ret k ^ 6 :=
+  mul_nonneg (Nat.cast_nonneg k) (by positivity)
 
-theorem lat_sum_le' (n : ℕ) : ∑ k ∈ range n, (k : ℝ) * lat.prob k 1 ≤ 1 / 4 := by
+theorem ret_sum_le' (n : ℕ) : ∑ k ∈ range n, (k : ℝ) * ret k ^ 6 ≤ 1 / 4 := by
   refine (sum_le_sum_of_subset_of_nonneg (range_mono (Nat.le_succ n))
-    fun k _ _ => lat_term_nonneg k).trans ((lat_sum_le n).trans ?_)
+    fun k _ _ => ret_term_nonneg k).trans ((ret_sum_le n).trans ?_)
   have h : (0 : ℝ) ≤ 1 / (4 * (2 * n + 1)) := by positivity
   linarith
 
-theorem lat_summable : Summable fun k : ℕ => (k : ℝ) * lat.prob k 1 :=
-  summable_of_sum_range_le lat_term_nonneg lat_sum_le'
+theorem ret_summable : Summable fun k : ℕ => (k : ℝ) * ret k ^ 6 :=
+  summable_of_sum_range_le ret_term_nonneg ret_sum_le'
 
-theorem lat_tsum_le : ∑' k : ℕ, (k : ℝ) * lat.prob k 1 ≤ 1 / 4 :=
-  Real.tsum_le_of_sum_range_le lat_term_nonneg lat_sum_le'
+theorem ret_tsum_le : ∑' k : ℕ, (k : ℝ) * ret k ^ 6 ≤ 1 / 4 :=
+  Real.tsum_le_of_sum_range_le ret_term_nonneg ret_sum_le'
 
-theorem lat_summable' : Summable fun k : ℕ => lat.prob k 1 := by
+/-- A group with a symmetric lazy walk whose return probabilities are small, the sum of `k` times
+the one at time `k` being at most `5 / 6 * θ`, but do not decay exponentially. -/
+structure Slow (θ : ℝ) where
+  /-- the group -/
+  Z : Type
+  [grp : Group Z]
+  /-- the walk -/
+  law : Law Z
+  /-- the exponent in the lower bound -/
+  d : ℕ
+  pos : 0 < θ
+  symm : law.Symm
+  full : law.Full
+  ge : ∀ n : ℕ, 0 < n → (1 / (2 * (n : ℝ))) ^ d ≤ law.prob n 1
+  summable : Summable fun k : ℕ => (k : ℝ) * law.prob k 1
+  tsum_le : ∑' k : ℕ, (k : ℝ) * law.prob k 1 ≤ 5 / 6 * θ
+
+attribute [instance] Slow.grp
+
+/-- Many independent walks on `ℤ` are such a walk, for each `θ > 0`. -/
+theorem exists_slow {θ : ℝ} (hθ : 0 < θ) : Nonempty (Slow θ) := by
+  obtain ⟨m, hm⟩ := exists_pow_lt_of_lt_one hθ (by norm_num : (1 / 3 : ℝ) < 1)
+  obtain ⟨Z, _, L, h1, h2, h3⟩ := exists_lat (2 * m + 5)
+  have h4 : ∀ k : ℕ, (k : ℝ) * L.prob k 1 ≤ (1 / 3 : ℝ) ^ m * ((k : ℝ) * ret k ^ 6) := by
+    intro k
+    have e : (k : ℝ) * ret k ^ (2 * m + 5 + 1) = (ret k ^ 2) ^ m * ((k : ℝ) * ret k ^ 6) := by
+      rw [← pow_mul (ret k) 2 m]; ring
+    rw [h3, e]
+    rcases Nat.eq_zero_or_pos k with h | hk
+    · simp [h]
+    · have h5 := ret_sq_le k
+      have h6 : (1 : ℝ) ≤ k := by exact_mod_cast hk
+      have h7 : ret k ^ 2 ≤ 1 / 3 := by
+        nlinarith [mul_nonneg (sq_nonneg (ret k)) (sub_nonneg.2 h6)]
+      exact mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (sq_nonneg _) h7 m) (ret_term_nonneg k)
+  have h8 : ∀ k : ℕ, 0 ≤ (k : ℝ) * L.prob k 1 := fun k =>
+    mul_nonneg (Nat.cast_nonneg k) (L.prob_nonneg k 1)
+  have h9 := ret_summable.mul_left ((1 / 3 : ℝ) ^ m)
+  have h10 := Summable.of_nonneg_of_le h8 h4 h9
+  have h11 : ∀ n : ℕ, 0 < n → (1 / (2 * (n : ℝ))) ^ (2 * m + 5 + 1) ≤ L.prob n 1 := by
+    intro n hn
+    rw [h3]
+    exact pow_le_pow_left₀ (by positivity) (ret_ge hn) _
+  have h12 : ∑' k : ℕ, (k : ℝ) * L.prob k 1 ≤ 5 / 6 * θ :=
+    calc ∑' k : ℕ, (k : ℝ) * L.prob k 1 ≤ ∑' k : ℕ, (1 / 3 : ℝ) ^ m * ((k : ℝ) * ret k ^ 6) :=
+          h10.tsum_le_tsum h4 h9
+      _ = (1 / 3 : ℝ) ^ m * ∑' k : ℕ, (k : ℝ) * ret k ^ 6 := tsum_mul_left
+      _ ≤ (1 / 3 : ℝ) ^ m * (1 / 4) := mul_le_mul_of_nonneg_left ret_tsum_le (by positivity)
+      _ ≤ 5 / 6 * θ := by linarith
+  exact ⟨{ Z := Z, law := L, d := 2 * m + 5 + 1, pos := hθ, symm := h1, full := h2, ge := h11,
+           summable := h10, tsum_le := h12 }⟩
+
+namespace Slow
+
+variable {θ : ℝ} (E : Slow θ)
+
+theorem term_nonneg (k : ℕ) : 0 ≤ (k : ℝ) * E.law.prob k 1 :=
+  mul_nonneg (Nat.cast_nonneg k) (E.law.prob_nonneg k 1)
+
+theorem summable' : Summable fun k : ℕ => E.law.prob k 1 := by
   refine (summable_nat_add_iff 1).1 ?_
-  refine Summable.of_nonneg_of_le (fun k => lat.prob_nonneg _ 1) (fun k => ?_)
-    ((summable_nat_add_iff 1).2 lat_summable)
+  refine Summable.of_nonneg_of_le (fun k => E.law.prob_nonneg _ 1) (fun k => ?_)
+    ((summable_nat_add_iff 1).2 E.summable)
   have h : (1 : ℝ) ≤ ((k + 1 : ℕ) : ℝ) := by push_cast; linarith [Nat.cast_nonneg (α := ℝ) k]
-  exact le_mul_of_one_le_left (lat.prob_nonneg _ 1) h
+  exact le_mul_of_one_le_left (E.law.prob_nonneg _ 1) h
+
+end Slow
 
 end RatioLimit
