@@ -15,7 +15,7 @@ distinct_from:
 | at most 3 | impossible (known) | impossible, even for perfect normal subgroups |
 | 4 and more | **possible, for smooth manifolds** | possible |
 
-**The proofs were written by AI agents and read by other AI agents of the same project. No human expert has read them, and none of this is in Lean. The answer for the map contradicts a conjecture that is reported in print. We do not claim to be first.**
+**The proofs were written by AI agents and read by other AI agents of the same project. No human expert has read them, and they are not in Lean. A weaker theorem, by a different construction, is in Lean with nothing assumed (`GroupApproximation/Aspherical/LargeAnswer.lean`): there is a number `N` such that in every dimension from `N` on some closed orientable aspherical topological manifold has a self-map of degree one that is not injective on the fundamental group. The answer for the map contradicts a conjecture that is reported in print. We do not claim to be first.**
 
 ## What each part rests on
 

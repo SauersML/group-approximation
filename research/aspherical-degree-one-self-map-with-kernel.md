@@ -10,7 +10,7 @@ distinct_from:
 
 Take a closed space whose universal cover can be shrunk to a point, and map it to itself so that, counted with signs, almost every point is hit once. Can the map forget a part of the fundamental group? This page says yes.
 
-**The proof was written by AI agents and read by other AI agents of the same project. No human expert has read it. It is not in Lean. The first three versions had an error each (see below). The version of the morning of 16 December had `m >= 14`; this one has `m >= 5`. We found no earlier answer, but our search has gaps, and we do not claim to be first.**
+**The proof was written by AI agents and read by other AI agents of the same project. No human expert has read it. It is not in Lean. A weaker theorem, by a different construction, is in Lean with nothing assumed (`GroupApproximation/Aspherical/LargeAnswer.lean`): there is a number `N` such that in every dimension from `N` on some closed orientable aspherical topological manifold has a self-map of degree one that is not injective on the fundamental group. The first three versions had an error each (see below). The version of the morning of 16 December had `m >= 14`; this one has `m >= 5`. We found no earlier answer, but our search has gaps, and we do not claim to be first.**
 
 **Theorem.** For every `m >= 5` there are a closed orientable aspherical smooth `m`-manifold `M` and a map `f: M -> M` of degree 1 that is onto on `pi_1(M)` and not injective. Its kernel `K` is acyclic: `H_i(K; Z) = 0` for all `i > 0`.
 
