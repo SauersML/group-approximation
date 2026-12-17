@@ -96,8 +96,10 @@ For τ ≤ 0 it is (M, a, b), over W it is constant, and for τ ≥ 1 it is the 
 Together with the criterion, sections 2 to 4 prove the Theorem.
 
 ## 5. Variants
-1. *Bounded manifolds.* If in I one asks in addition that M is bounded in ℝ^N over compact sets of parameters, the proof stays the same: the restriction of an element of J to its box is bounded, since M is proper over the closed box; and the points of e_σ^*M have the same coordinates v as
-   points of M. So this condition does not change the homotopy type either.
+1. *Bounded manifolds.* Let I_b ⊂ I be the part where M is also bounded in the direction of ℝ^N. This can be read for each parameter alone, over compact sets of parameters, or uniformly over all parameters; the argument is the same for each reading.
+   For σ in [0,1] let g_σ(v) = v / sqrt(1 + σ|v|^2). It is a diffeomorphism of ℝ^N onto an open subset, smooth in σ too, g_0 is the identity, |g_σ(v)| ≤ |v| and |g_1(v)| < 1. Apply g_σ to the coordinate v of the points of M. The image is again proper over B,
+   hence closed in ℝ^N × B; the functions p_i do not change, and the framing and the parts are carried along. So g_1 maps I to I_b, and g_σ with σ = θ(τ) is a homotopy from the identity to g_1, on I and on I_b.
+   All this commutes with the structure maps and with ℝ^N ⊂ ℝ^(N+1). So I_b → I is a levelwise homotopy equivalence.
 2. *Which intervals.* Nothing is used about the position of b_j and a_{j+1}; the intervals may overlap or be disjoint. If the definition asks for more, the convexity in section 3 has to be checked again.
 3. *The point.* The standard point (M = {0} × ℝ^n, all t = 0) lifts to T with the intervals [-1, 1], and its image in I is the standard point over the box (-1,1)^n.
 
@@ -105,8 +107,8 @@ Together with the criterion, sections 2 to 4 prove the Theorem.
 **I(X) and Calaque-Scheimbauer** (arXiv:1509.08906v2; Definition 5.1 for points, Definition 9.10 with Example 9.3 for framed l-simplices).
 - *Parameters:* the extended simplex |Δ^l|_e, which is the affine simplex used here. No comparison with closed simplices is needed.
 - *Intervals* (sections 4.2 and 4.3, Definition 4.8): smooth a_j < b_j with a_{j-1} ≤ a_j and b_{j-1} ≤ b_j, nothing about b_j and a_{j+1}; the intervals are read as [a_j, b_j] cut with the open box (Definition 4.10). The same as in I(X).
-- *Manifold:* closed in V × box, proper over the box, submersive over the simplex, and the condition on p_{i,...,n} over the intervals of the direction i. The same as in I(X). The multi-simplicial maps restrict M to the smaller box (Definition 5.15).
-- *Bounded:* they also ask that M is bounded. Over the whole extended simplex this has to be read over compact sets of parameters. By section 5.1 it makes no difference.
+- *Manifold:* closed in V × box, proper over the box, submersive over the simplex, and p_{i,...,n} together with the parameter is submersive over the intervals of the direction i. As M is submersive over the simplex, this says that p_{i,...,n} is surjective on the vertical tangent space, as in I(X). The multi-simplicial maps restrict M to the smaller box (Definition 5.15).
+- *Bounded:* they also ask that M is bounded. For l > 0 this can only mean the direction of V, since the extended simplex is not bounded. By section 5.1 it makes no difference, however it is read. They say the same about leaving the condition out (section 6.2.1).
 - *Parts* (Definition 7.1): disjoint M_1, ..., M_m, each of them an element for the same intervals. Each part is then closed, so all are open and closed in the union.
 - *Framing:* an isomorphism of the vertical tangent bundle with a trivial bundle; here it is taken to be smooth.
 - *Not treated:* Definition 5.6, for bordisms without framing, also asks that M is trivial outside the closed simplex. Definition 9.10, for bordisms with a framing, does not ask this.
