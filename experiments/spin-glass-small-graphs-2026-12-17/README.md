@@ -24,3 +24,5 @@ for `G(0,x)`, and the Poincare inequality gives an upper bound, both in terms of
 - `check_attempts.py`: the examples of attempts 7 and 9 and the lemma on weights `Zhat^n`, `n >= 2`, with fractions.
 - `exact6.py N STATE SECONDS`: as `exact_pm.py`, fast enough for 6 points, only graphs that do not split; goes on where it stopped. `exact6_control.py N`: with the glass side 2 % larger every graph must fail, and does.
   `N = 3, 4, 5`: 2, 8, 48 graphs, no violation. `N = 6`: not run yet.
+- `two-cycles.md`: proof of the flip inequality for graphs with at most two independent cycles. `two_cycles_check.py`: each of its steps with fractions at 3,000 random points, and the walk form against all six edges on 4 points.
+- `walk.c`, `walk_all.sh`: the walk form on `(Z/2)^r` with all possible steps, `r <= 4`, search with rounding: no violation.
