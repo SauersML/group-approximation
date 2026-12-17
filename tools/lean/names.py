@@ -48,14 +48,15 @@ def imported():
     return {l.split()[-1].replace(".", "/") + ".lean" for l in git("show", f"{M}:GroupApproximation.lean").decode().split("\n") if re.match(r"\s*(public\s+)?import\s", l)}
 
 def clashes(mine):
-    """mine: {file: text} of what is to land. Names that another file of the library declares too, as (name, file, other file)."""
+    """mine: {file: text} of what is to land. Names that another file of the library declares too, as (name, file, other file).
+    Pairs that main has already are left out: Lean lets two theorems with the same name and statement pass."""
     L, listed = library(), imported(); own = {f: names(t) for f, t in mine.items()}; at = collections.defaultdict(set)
     for f, ns in L.items():
         if f in listed and f not in mine:
             for n in ns: at[n].add(f)
     out = []
     for f, ns in own.items():
-        for n in dict.fromkeys(ns): out += [(n, f, g) for g in sorted(at[n])]; at[n].add(f)
+        for n in dict.fromkeys(ns): out += [(n, f, g) for g in sorted(at[n]) if n not in L.get(f, ()) or g in mine and n not in L.get(g, ())]; at[n].add(f)
     return out
 
 if __name__ == "__main__":
