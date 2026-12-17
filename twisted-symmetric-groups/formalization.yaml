@@ -180,6 +180,30 @@ sources:
       Section 3 was read. The classification of module categories by subgroups
       with a 2-cocycle; it can also be used to study the actions of a twist.
 
+  - title: "The Representation Theory of Co-triangular Semisimple Hopf Algebras"
+    authors: ["Pavel Etingof", "Shlomo Gelaki"]
+    year: "1998"
+    type: paper
+    id: "https://arxiv.org/abs/math/9812118"
+    location: "Sections 1 to 3"
+    relationship: background
+    note: >-
+      Sections 1 to 3 were read, with the statement of the main theorem but not
+      its proof. The algebra of functions of a twisted finite group is a sum over
+      double cosets, and its irreducible representations are described.
+
+  - title: "Quantum automorphisms of twisted group algebras and free hypergeometric laws"
+    authors: ["Teodor Banica", "Julien Bichon", "Stephen Curran"]
+    year: "2010"
+    type: paper
+    id: "https://arxiv.org/abs/1002.3146"
+    location: "Theorem 1.3"
+    relationship: background
+    note: >-
+      Section 1 was read up to Theorem 1.3 and its proof. The quantum automorphism
+      groups of a group algebra and of the same algebra twisted by a 2-cocycle are
+      2-cocycle twists of each other.
+
   - title: "On the maximality conjecture for quantum permutation groups"
     authors: ["Teodor Banica"]
     year: "2026"
