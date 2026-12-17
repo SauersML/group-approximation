@@ -6764,6 +6764,14 @@ import GroupApproximation.MeasureFreeFactor.Main
 import GroupApproximation.MeasureFreeFactor.Malnormal
 import GroupApproximation.MeasureFreeFactor.Odometer
 import GroupApproximation.MeasureFreeFactor.Statement
+import GroupApproximation.MixingDiameter.Cayley
+import GroupApproximation.MixingDiameter.Lamps
+import GroupApproximation.MixingDiameter.Main
+import GroupApproximation.MixingDiameter.Product
+import GroupApproximation.MixingDiameter.Rounds
+import GroupApproximation.MixingDiameter.Statement
+import GroupApproximation.MixingDiameter.Trips
+import GroupApproximation.MixingDiameter.Walk
 import GroupApproximation.MonodShalom.Acylindrical
 import GroupApproximation.MonodShalom.Comparison
 import GroupApproximation.MonodShalom.Extension
