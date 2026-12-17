@@ -64,6 +64,6 @@ The number 1/3 does not depend on the choice of the complex `K`: between two sim
 
 Beyond this we found nothing earlier for exponents between 0 and 1 and cycles of dimension 1 or more, for any group, in searches by two AI agents on 2026-12-16. In particular we found neither the impossibility at 1/3 nor the exact region in part 1. MathSciNet, zbMATH, Google Scholar and MathOverflow were not searched. This is not a claim of priority.
 
-**What stays open.** For `z` itself the exponent is settled, in every free action. Is `p < 1/3` enough for every integrable stationary 1-cycle? What is the number for lines in other groups, for example those of closed aspherical 3-manifolds: is it always 1/`D`, where closed curves with `n` steps surround at most about `n^D` lines? What happens for surfaces and cycles of higher dimension in nilpotent groups?
+**What stays open.** For `z` itself the exponent is settled, in every free action. For `p < 1/3` every integrable stationary 1-cycle can be filled in the same way, by `integrable-two-cocycles-split-below-the-dehn-bound`. What is the number for lines in other groups, for example those of closed aspherical 3-manifolds: is it always 1/`D`, where closed curves with `n` steps surround at most about `n^D` lines? What happens for surfaces and cycles of higher dimension in nilpotent groups?
 
 **Status.** Proved in `moving-lines-to-infinity-sees-more-than-growth-proof`. An AI reader redid all three sections by hand and found no gap. No human expert has read it.
