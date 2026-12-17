@@ -1,2 +1,8 @@
-# Only for the older builder, a run of which still goes on: it builds none of these, the workflow lean-lanes does.
-skip asph-slice aspherical-a aspherical berg-countable blt-8-6 cat-steps cheap-scales cheap-shuffles clado-power cut-and-glue flipwalk fm-bele fm-bieri fm-haglund fm-ness hopf-spare hopf ising-bubbles ising-columns ising-compare ising-contours ising-cylinder ising-flat ising-frame ising-group-gas ising-groups-relax ising-groups ising-mass-form ising-path-glue ising-pieces ising-rearrange-paths ising-rearrange ising-region ising-shift ising-spins ising-t2 ising-tie ising-true-law ising-typical ising-walls-count ising-walls kharl-tww loops-hull markov-chain nil-3 op-walks plotkin rank shapesums smoothcat stroke taut-model treeable-dimension treeable-end treeable tt-gen zz-dilate zz-limits zz-limits2
+# Which lanes are built first, one name or pattern in a line. All others come after them. Read again for every build.
+ising-spins
+ising-t2
+stroke
+audit-*
+loops-*
+taut-*
+grow-*

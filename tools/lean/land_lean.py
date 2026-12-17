@@ -5,7 +5,7 @@
 --changes-read: the landing changes files that main already has, and you have read the difference.
 Rule: every project file behind the landed ones is either landed too or the same on main as in the build, and no landed name is declared elsewhere in the library (names.py)."""
 import fcntl, os, re, subprocess, sys, time
-import names
+import incoming, names
 from work import CHECKS, G, LOCK, M, R, TRAILER
 TOOL = {".github/workflows/lean-next.yml", "scripts/lean_lane.txt", "scripts/two_tapes_ci.sh"}
 def git(*x, inp=None, ok=False, cwd=R, raw=False):
@@ -20,6 +20,7 @@ msg, reader, who, C, only = opt("-m"), opt("--read-by"), opt("--as") or "tt-grou
 if len(a) != 1 or not msg or not reader: sys.exit(__doc__)
 lane = a[0]; T, L = f"refs/remotes/origin/lean-next/{lane}", f"refs/remotes/origin/lean-next-log/{lane}"
 def stop(*x): sys.exit("not landed: " + " ".join(map(str, x)))
+incoming.frame(lane)   # the newest log and its state, as local commits
 if git("rev-parse", "-q", "--verify", L, ok=True, cwd=G).returncode: stop("there is no log of", lane, "yet")   # incoming.py makes the commit and its log here
 git("fetch", "-q", "origin", f"+refs/heads/main:{M}", cwd=G)
 C = git("rev-parse", (C or T) + "^{commit}", cwd=G).strip()

@@ -1,84 +1,148 @@
 """Lean checks from main, without branches: the part behind lane.py.
-  incoming.py serve       one background process for all lanes: fetches logs and PDFs, starts what a push could not start; ends after 40 idle minutes
-  incoming.py wait LANE   sleeps until the log for the files of LANE on main is there, prints it and ends (no loop)
+  incoming.py serve       one background process for all lanes; ends after 40 idle minutes. Every two minutes it
+                            puts all noted lanes on main under incoming/LANE/, in one commit [skip ci],
+                            fetches the new logs and PDFs,
+                            and sees to it that up to MOST machines of the workflow lean-lanes work on what waits.
+  incoming.py wait LANE   sleeps until the log for the newest files of LANE is there, or a refusal, prints it and ends (no loop)
   incoming.py news        the same for everything new of all lanes
-A push puts files on main under incoming/LANE/ in one commit [skip ci] and starts the workflow lean-lanes, which gives every lane a machine of its own.
-It never takes a file away unless the job names it with `drop`. While a state waits for its log, the next push is refused (REPLACE=1 if the waiting one is wrong)."""
-import fcntl, importlib.util, io, json, os, re, subprocess, sys, tempfile, time, zipfile
+Nobody else pushes lanes, so many authors at the same time cost no more git than one.
+A push never takes a file away unless the job names it with `drop`. A newer push takes the place of one that has not been built yet."""
+import fcntl, fnmatch, importlib.util, io, json, os, re, shlex, subprocess, sys, tempfile, time, zipfile
 from pathlib import Path
-from work import CHECKS as D, G, HERE, LOCK, M, R, REPO, SET, TRAILER, git, registry
+from work import CHECKS as D, G, HERE, JOBS, LOCK, M, R, REPO, SET, TRAILER, git
+MOST = 8   # machines at once; all repositories of the account share twenty
+class No(Exception): """A lane that cannot go to main, with the reason."""
+
 def tree(lane): p = git("rev-parse", f"{M}:incoming/{lane}", ok=True); return p.stdout.decode().strip() if p.returncode == 0 else ""
 def log(lane): p = f"{D}/logs/{lane}.txt"; return open(p).read() if os.path.exists(p) else ""
+def built(lane, t): return f"\nfolder incoming/{lane}, state {t}\n" in log(lane)
+def texts(paths, cwd=G):
+    """The files of main with these paths, read by one git process; "" for one that is not there."""
+    raw, i, out = git("cat-file", "--batch", inp="".join(f"{M}:{p}\n" for p in paths).encode(), ok=True, cwd=cwd).stdout, 0, []
+    for _ in paths:
+        j = raw.index(b"\n", i); head = raw[i:j]; i = j + 1
+        if head.endswith(b" missing"): out.append(b""); continue
+        n = int(head.split()[2]); out.append(raw[i:i + n]); i += n + 1
+    return out
+def lines(b): return [l for l in b.decode().split("\n") if l and l[0] != "#"]
 def hold():
-    """checks/hold holds a time (seconds). Before it nothing is pushed; the pushes are collected and go up together."""
+    """checks/hold holds a time (seconds). Before it nothing is pushed."""
     p = D + "/hold"; t = float(open(p).read().split()[0]) if os.path.exists(p) else 0; return t if t > time.time() else 0
-def held(change=None):
-    """The noted lanes. change(table) alters them, under a lock: many call nx at the same moment."""
-    p = D + "/held.json"; load = lambda: json.load(open(p)) if os.path.exists(p) else {}
+def held(change=None, name="held"):
+    """The noted lanes, or with name="refused" the refusals. change(table) alters them, under a lock: many call nx at the same moment."""
+    p = f"{D}/{name}.json"; load = lambda: json.load(open(p)) if os.path.exists(p) else {}
     if change is None: return load()
     with open(D + "/held.lock", "w") as l:
         fcntl.flock(l, fcntl.LOCK_EX); h = load(); change(h)
         with open(p + ".new", "w") as f: json.dump(h, f)
         os.replace(p + ".new", p)
     return h
+def note(lane):
+    held(lambda h: h.pop(lane, None), "refused"); held(lambda h: h.update({lane: {"at": time.time(), **({"REPLACE": "1"} if os.environ.get("REPLACE") else {})}})); serve_soon()
+
+def job(lane):
+    """(files, list of the modules to build, message, files to take out) from the job of the lane; only local files are read."""
+    ps = sorted(str(p) for p in Path(f"{JOBS}/{lane}").glob("*.txt")) or [p for p in [f"{JOBS}/{lane}.txt"] if os.path.exists(p)]
+    if not ps: raise No(f"there is no job {JOBS}/{lane}.txt and none in {JOBS}/{lane}/")
+    files, mods, msgs, drop = {}, {}, [], []; PLACE = r"GroupApproximation(/[A-Za-z0-9_]+)+\.lean"
+    for p in ps:
+        for n, l in enumerate(open(p), 1):
+            k, _, v = l.strip().partition(" "); v = v.strip(); x = v.replace(",", " ").split()
+            if not k or k.startswith("#"): continue
+            if k == "msg": msgs.append(v.replace("[skip ci]", ""))
+            elif k == "file" and len(x) == 2 and re.fullmatch(PLACE, x[1]) and os.path.isfile(x[0]):
+                b = open(x[0], "rb").read()
+                if files.get(x[1], b) != b: raise No(f"{x[1]} is given twice, with different texts ({p}:{n})")
+                files[x[1]] = b
+            elif k == "check" and x and re.fullmatch(r"GroupApproximation(\.[A-Za-z0-9_]+)*", x[0]): mods.setdefault(x[0], []); mods[x[0]] += [t for t in x[1:] if t not in mods[x[0]]]
+            elif k == "drop" and len(x) == 1 and re.fullmatch(PLACE, x[0]): drop.append(x[0])
+            else: raise No(f"wrong line, or no such local file, in {p}:{n}\n{l}")
+    if not mods and (files or not drop): raise No("the job names no module to build (check ...)")
+    if set(drop) & set(files): raise No(f"both file and drop: {sorted(set(drop) & set(files))}")
+    return files, "".join(" ".join([m, *t]) + "\n" for m, t in mods.items()), "; ".join(msgs) or lane, drop
+
+class Main:
+    """What the checks need of main, read once for all lanes of a push."""
+    def __init__(self):
+        import names; self.names = importlib.reload(names); names.library, names.imported = (lambda L, I: (lambda: L, lambda: I))(names.library(), names.imported())
+        self.have = {l.split("\t")[1]: l.split()[2] for l in git("ls-tree", "-r", M, "--", "incoming/").split("\n") if l}
+        self.paused = lines(texts(["incoming/PAUSED"])[0]); self.dir = tempfile.TemporaryDirectory(); s = self.dir.name + "/s/scripts"; os.makedirs(s)
+        for f, b in zip(F := ("check.py", "claim_map.py", "lean_decls.py"), texts(["scripts/" + f for f in F])): open(f"{s}/{f}", "wb").write(b)
+        sys.path.insert(0, s); sys.dont_write_bytecode = True
+        sp = importlib.util.spec_from_file_location("check", s + "/check.py"); self.check = importlib.util.module_from_spec(sp); sys.modules["check"] = self.check; sp.loader.exec_module(self.check); sys.path.remove(s)
+    def scan(self, files):
+        """Main's own source scan, on these files alone: what it would find on main is refused here."""
+        out = []
+        class F:
+            def add(self, tag, text): out.append(f"{tag}: {text}")
+        with tempfile.TemporaryDirectory() as d:
+            for k, v in files.items(): p = Path(d + "/" + k); p.parent.mkdir(parents=True, exist_ok=True); p.write_bytes(v)
+            self.check.check_forbidden(Path(d), F()); self.check.check_fabricated_citations(Path(d), F())
+        return out
+    def ready(self, lane, again):
+        """(files to put on main, files to take away, message, has it something to build, remarks) for the lane."""
+        if lane in self.paused: raise No(f"{lane} pauses, see incoming/PAUSED on main." + (" Its files are part of ising-t2: after a repair push that lane (nx ising-t2), its log shows the errors of all layers." if lane.startswith("ising-") else ""))
+        files, listing, msg, drop = job(lane); own = f"incoming/{lane}/"; say = []
+        two = self.names.clashes({f: v.decode("utf-8", "replace") for f, v in files.items()})
+        if two: say.append("Warning, this cannot land as it is: these names are declared in another file of the library too.\n" + "\n".join(f"  {n}: {f} and {g}" for n, f, g in two))
+        bad = self.scan({own + k: v for k, v in files.items()})
+        if bad: raise No("main's source scan refuses these lines, in incoming/ too (no sorry, no axiom, no raised limit):\n  " + "\n  ".join(bad[:40]) + "\nReplace a stand-in by a proof or by a named hypothesis of the theorem.")
+        gone = [own + f for f in drop if own + f in self.have]; rest = [f for f in self.have if f.startswith(own) and f.endswith(".lean") and f[len(own):] not in files and f not in gone]
+        if rest: say.append(" ".join([f"these files lie in {own} too and stay there:", *[f.split("GroupApproximation/")[-1] for f in rest]]))
+        if not listing:   # only drop lines
+            if not gone: raise No(f"none of these files lies in {own}.")
+            return {}, gone + [own + "check.txt"] * (not rest and own + "check.txt" in self.have), msg, False, say
+        put = {own + k: v for k, v in files.items()}
+        if not again and not gone and own + "check.txt" in self.have and texts([own + "check.txt"])[0].decode().partition("\n")[2] == listing and all(self.have.get(k) == h for k, h in blobs(put, G).items()):
+            raise No("nothing has changed since the last push of this lane. If it has to be built again, because the library has changed under it: REPLACE=1.")
+        put[own + "check.txt"] = f"# {lane}, {time.strftime('%Y-%m-%dT%H:%MZ', time.gmtime())}: {msg}\n{listing}".encode()   # the machines read this time
+        return put, gone, msg, True, say
+
 def blobs(files, cwd):
     """The ids of many texts, with one git process."""
     with tempfile.TemporaryDirectory() as d:
         ps = [f"{d}/{i}" for i in range(len(files))]
         for p, v in zip(ps, files.values()): open(p, "wb").write(v)
         return dict(zip(files, git("hash-object", "-w", "--no-filters", "--stdin-paths", inp="".join(p + "\n" for p in ps).encode(), cwd=cwd).split()))
-def built(lane, t): return f"\nfolder incoming/{lane}, state {t}\n" in log(lane)
 
-def scan(files):
-    """Main's own source scan, on these files alone: what it would find on main is refused here."""
-    with tempfile.TemporaryDirectory() as d:
-        os.makedirs(d + "/s/scripts"); os.makedirs(d + "/t")
-        for f in ("check.py", "claim_map.py", "lean_decls.py"): open(f"{d}/s/scripts/{f}", "wb").write(git("show", f"{M}:scripts/{f}", ok=True).stdout)
-        for k, v in files.items(): p = Path(d + "/t/" + k); p.parent.mkdir(parents=True, exist_ok=True); p.write_bytes(v)
-        sys.path.insert(0, d + "/s/scripts"); sys.dont_write_bytecode = True
-        sp = importlib.util.spec_from_file_location("check", d + "/s/scripts/check.py"); m = importlib.util.module_from_spec(sp); sys.modules["check"] = m; sp.loader.exec_module(m)
-        out = []
-        class F:
-            def add(self, tag, text): out.append(f"{tag}: {text}")
-        m.check_forbidden(Path(d + "/t"), F()); m.check_fabricated_citations(Path(d + "/t"), F()); return out
+def commit(lanes):
+    """One commit and one push for {lane: (put, gone, msg, new, remarks)}. Returns the commit, or what git or a hook says against it."""
+    ids = blobs({k: v for x in lanes.values() for k, v in x[0].items()}, R)
+    what = [f"incoming/{l}, {'not built yet' if x[3] else 'files taken out'}: {x[2]}" for l, x in lanes.items()]; head = what[0] if len(what) == 1 else "incoming: " + ", ".join(lanes)
+    text = f"{head} [skip ci]\n\n" + ("" if len(what) == 1 else "\n".join(what) + "\n\n") + "".join(f"Agent: {l}\n" for l in lanes) + TRAILER
+    with open(LOCK, "w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        for i in range(6):
+            git("fetch", "-q", "origin", f"+refs/heads/main:{M}", cwd=R); git("update-ref", "--no-deref", "HEAD", M, cwd=R); git("read-tree", M, cwd=R)
+            have = set(git("ls-tree", "-r", "--name-only", M, "--", "incoming/", cwd=R).split("\n"))
+            git("update-index", "--index-info", cwd=R, inp=("".join(f"0 {'0' * 40}\t{f}\n" for x in lanes.values() for f in x[1] if f in have) + "".join(f"100644 {h}\t{k}\n" for k, h in ids.items())).encode())
+            p = git("-c", "rerere.enabled=false", "-c", "gc.auto=0", "-c", "maintenance.auto=false", "commit", "-q", "-m", text, ok=True, cwd=R)
+            if p.returncode: return None, (p.stdout + p.stderr).decode()[-800:]
+            p = git("push", "-q", "origin", "HEAD:refs/heads/main", ok=True, cwd=R)
+            if p.returncode == 0: return git("rev-parse", "HEAD", cwd=R), ""
+            if b"BLOCKED" in p.stderr: break
+            time.sleep(2 + i)
+    return None, p.stderr.decode()[-800:]
 
-def push(lane, files, listing, msg, drop=()):
-    git("fetch", "-q", "origin", f"+refs/heads/main:{M}"); now = tree(lane)
-    if listing and now and not built(lane, now) and not os.environ.get("REPLACE"):
-        serve_soon(); sys.exit(f"Nothing was pushed: the files of {lane} that lie on main have no log yet. If the waiting ones are wrong, use REPLACE=1.")
-    bad = scan({f"incoming/{lane}/{k}": v for k, v in files.items()})
-    if bad: sys.exit("Nothing was pushed. main's source scan refuses these lines, in incoming/ too (no sorry, no axiom, no raised limit):\n  " + "\n  ".join(bad[:40]) + "\nReplace a stand-in by a proof or by a named hypothesis of the theorem.")
-    put = {f"incoming/{lane}/{k}": v for k, v in files.items()}; stamp = time.strftime("%Y-%m-%d %H:%M")
-    put[f"incoming/{lane}/check.txt"] = f"# {lane}, {stamp}: {msg}\n{listing}".encode()
-    gone = [f"incoming/{lane}/{f}" for f in drop]; rest = [f for f in git("ls-tree", "-r", "--name-only", M, "--", f"incoming/{lane}/").split("\n") if f.endswith(".lean") and f not in put and f not in gone]
-    if not listing:   # only drop lines
-        put = {}; gone += [f"incoming/{lane}/check.txt"] * (not rest)
-        if not set(gone) & set(git("ls-tree", "-r", "--name-only", M, "--", f"incoming/{lane}/").split("\n")): sys.exit(f"Nothing was pushed: none of these files lies in incoming/{lane}/.")
-    if rest: print(f"these files lie in incoming/{lane}/ too and stay there:", *[f.split("GroupApproximation/")[-1] for f in rest])
-    if os.environ.get("DRY"): print(f"dry run, nothing pushed: {len(files)} files would go to incoming/{lane}/, {len(gone)} would leave it"); sys.exit()
-    if os.environ.get("BATCH"):   # collected: pushheld.py puts all lanes into one commit
-        import pickle; pickle.dump((lane, put, gone, msg), open(os.environ["BATCH"], "wb")); print("ready:", lane, len(files), "files"); sys.exit()
-    ids = blobs(put, R) if put else {}
-    lock = open(LOCK, "w"); fcntl.flock(lock, fcntl.LOCK_EX)
-    for i in range(6):
-        git("fetch", "-q", "origin", f"+refs/heads/main:{M}", cwd=R); git("update-ref", "--no-deref", "HEAD", M, cwd=R); git("read-tree", M, cwd=R)
-        old = [f for f in gone if git("cat-file", "-e", f"{M}:{f}", ok=True, cwd=R).returncode == 0]
-        git("update-index", "--index-info", cwd=R, inp=("".join(f"0 {'0' * 40}\t{f}\n" for f in old) + "".join(f"100644 {h}\t{k}\n" for k, h in ids.items())).encode())
-        git("-c", "rerere.enabled=false", "-c", "gc.auto=0", "-c", "maintenance.auto=false", "commit", "-q", "-m", f"incoming/{lane}, {'not built yet' if listing else 'files taken out'}: {msg} [skip ci]\n\nAgent: {lane}\n{TRAILER}", cwd=R)
-        p = git("push", "-q", "origin", "HEAD:refs/heads/main", ok=True, cwd=R)
-        if p.returncode == 0: break
-        if b"BLOCKED" in p.stderr or i == 5: sys.exit("push failed: " + p.stderr.decode()[-800:])
-        time.sleep(2 + i)
-    sha = git("rev-parse", "HEAD", cwd=R); fcntl.flock(lock, fcntl.LOCK_UN); git("fetch", "-q", "origin", f"+refs/heads/main:{M}"); t = tree(lane)
-    if not listing: print(f"pushed {sha} - taken out of incoming/{lane}/: {len(old)} files"); return t
-    print(f"pushed {sha} - {len(files)} files are on main in incoming/{lane}/ (state {t[:9]})", flush=True)
-    start([lane]); return t
-
-def start(lanes):
-    """A machine for each of these lanes, all at the same time. If GitHub refuses, the background process tries again later."""
-    ok = not os.path.exists(D + "/noround") and gh("workflow", "run", "lean-lanes.yml", *REPO, "-f", "lanes=" + json.dumps(lanes)) is not None
-    if ok: open(D + "/started", "a").write("".join(f"{int(time.time())} {l} {tree(l)}\n" for l in lanes))
-    print(f"{len(lanes)} builds started" if ok else "not started yet, the background process does it", flush=True); serve_soon(); return ok
+def flush():
+    """Everything that was noted goes to main."""
+    noted = held()
+    if not noted or hold(): return
+    if os.environ.get("GA_TURN"): subprocess.run(shlex.split(os.environ["GA_TURN"]), capture_output=True, timeout=900)   # on a machine where only one git shall work at a time
+    git("fetch", "-q", "origin", f"+refs/heads/main:{M}"); main, lanes = Main(), {}
+    def done(lane, why=None):
+        held(lambda h: h.pop(lane, None) if h.get(lane) == noted[lane] else None)   # unless it was noted again meanwhile
+        if why: held(lambda h: h.update({lane: why}), "refused"); news(f"incoming/{lane} was not pushed: {why[:300]}")
+    for l, e in noted.items():
+        try: lanes[l] = main.ready(l, e.get("REPLACE"))
+        except (No, OSError, UnicodeDecodeError) as x: done(l, str(x))
+    parts = [lanes] if lanes else []
+    while parts:
+        part = parts.pop(0); sha, why = commit(part)
+        if sha: print(time.strftime("%T"), "pushed", sha, *part, flush=True); [done(l) for l in part]; [print(l, *x[4], sep="\n  ", flush=True) for l, x in part.items() if x[4]]
+        elif len(part) > 1 and "BLOCKED" in why: parts = [{l: x} for l, x in part.items()] + parts   # a hook refuses one of them: each alone
+        elif "BLOCKED" in why or "commit" in why: [done(l, why) for l in part]
+        else: print(time.strftime("%T"), "push failed, next time again:", why, flush=True)
 
 def serve_soon():
     """Start the background process if none runs."""
@@ -93,20 +157,57 @@ def gh(*a):
     if p.returncode: print(time.strftime("%T"), "gh failed:", p.stderr.strip()[-200:], flush=True)
     return p.stdout if p.returncode == 0 else None
 
-def take(lane, text, run):
-    """A fetched log. The state it belongs to becomes a local commit, main plus these files at their places, so that the tools for reading and landing work as before."""
+def logs(seen, T):
+    """New logs: artifacts of the repository with names like lane-LANE-STATE (from the builder before: logs-N)."""
+    fresh = []
+    for page in range(1, 6):
+        a = gh("api", f"repos/{REPO[1]}/actions/artifacts?per_page=100&page={page}")
+        new = [x for x in json.loads(a or '{"artifacts": []}')["artifacts"] if re.match(r"lane-|logs-\d", x["name"]) and f"artifact{x['id']}" not in seen and not x["expired"]]; fresh += new
+        if not new: break
+    for x in sorted(fresh, key=lambda x: x["created_at"]):   # the oldest first, so that the newest log of a lane stays
+        b = subprocess.run(["gh", "api", f"repos/{REPO[1]}/actions/artifacts/{x['id']}/zip"], capture_output=True)
+        if b.returncode: continue   # next time
+        with zipfile.ZipFile(io.BytesIO(b.stdout)) as z:
+            for f in sorted(z.namelist()):
+                if f.endswith(".txt"): take(f.split("/")[-1].split(".")[0], z.read(f).decode("utf-8", "replace"), x["workflow_run"]["id"], T)
+        k = f"artifact{x['id']}"; seen.add(k); open(D + "/runs", "a").write(k + "\n")
+    return bool(fresh)
+
+def take(lane, text, run, T):
     B, t = text.split("\n", 1)[0][4:], re.search(rf"\nfolder incoming/{lane}, state (\w+)\n", text)[1]
+    text = text.replace(f", state {t}\n", f", state {t}\nchecked on main {B}, run {run}\n", 1); os.makedirs(D + "/built", exist_ok=True); open(f"{D}/built/{lane}-{t[:9]}.txt", "w").write(text)
+    if t != T.get(lane) and built(lane, T.get(lane)): return   # an older state that took longer
+    open(f"{D}/logs/{lane}.new", "w").write(text); os.replace(f"{D}/logs/{lane}.new", f"{D}/logs/{lane}.txt")
+    news(f"incoming/{lane}: " + " ".join(text.split("\n")[1:4]) + ("" if t == T.get(lane) else "  (a newer state is on main)"))
+
+def frame(lane):
+    """For a landing: the state of the newest log becomes a local commit, main as it was plus these files at their places, and the log is kept beside it."""
+    text = log(lane); m = re.search(rf"\nfolder incoming/{lane}, state (\w+)\nchecked on main (\w+), run ", text)
+    if not m or not text.startswith(f"sha {m[2]}\n"): return   # no log, or done already
+    t, B = m[1], m[2]
     if git("cat-file", "-e", B + "^{commit}", ok=True, env={"GIT_NO_LAZY_FETCH": "1"}).returncode: git("fetch", "-q", "origin", f"+refs/heads/main:{M}")   # never one commit of main with --depth: that cuts its history here
-    if git("rev-parse", f"{B}:incoming/{lane}") != t: print("state does not match", lane); return
+    if git("rev-parse", f"{B}:incoming/{lane}") != t: sys.exit(f"the log of {lane} does not belong to incoming/{lane} in {B}")
     ls = [l.split("\t") for l in git("ls-tree", "-r", B, "--", f"incoming/{lane}/").split("\n")]; n = len(f"incoming/{lane}/")
     e = {"GIT_INDEX_FILE": D + "/index"}; git("read-tree", B, env=e); when = git("log", "-1", "--format=%cI", B)
     git("update-index", "--index-info", env=e, inp="".join(f"100644 {m.split()[2]}\t{'scripts/lean_lane.txt' if p[n:] == 'check.txt' else p[n:]}\n" for m, p in ls).encode())
     d = {"GIT_AUTHOR_DATE": when, "GIT_COMMITTER_DATE": when}
-    C = git("commit-tree", git("write-tree", env=e), "-p", B, "-m", f"incoming/{lane} laid over main {B[:9]}", env=d)
-    text = f"sha {C}\n" + text.split("\n", 1)[1].replace(f", state {t}\n", f", state {t}\nchecked on main {B}, run {run}\n", 1)
+    C = git("commit-tree", git("write-tree", env=e), "-p", B, "-m", f"incoming/{lane} laid over main {B[:9]}", env=d); text = f"sha {C}\n" + text.split("\n", 1)[1]
     h = git("hash-object", "-w", "--stdin", inp=text.encode()); L = git("commit-tree", git("mktree", inp=f"100644 blob {h}\tlog.txt\n".encode()), "-m", f"log for {C}")
     git("update-ref", f"refs/remotes/origin/lean-next/{lane}", C); git("update-ref", "--create-reflog", f"refs/remotes/origin/lean-next-log/{lane}", L)
-    open(f"{D}/logs/{lane}.new", "w").write(text); os.replace(f"{D}/logs/{lane}.new", f"{D}/logs/{lane}.txt"); os.makedirs(D + "/built", exist_ok=True); open(f"{D}/built/{lane}-{C[:9]}.txt", "w").write(text); news(f"incoming/{lane}: " + " ".join(text.split("\n")[1:4])); wake(f"{D}/bells/{lane}")
+    open(f"{D}/logs/{lane}.new", "w").write(text); os.replace(f"{D}/logs/{lane}.new", f"{D}/logs/{lane}.txt")
+
+def machines(want, first):
+    """Machines for what waits. One that has finished its lane goes on with others by itself, so only what is missing up to MOST is started."""
+    if os.path.exists(D + "/noround") or not (o := gh("run", "list", *REPO, "--workflow", "lean-lanes.yml", "--limit", "30", "--json", "databaseId,status")): return
+    busy = []
+    for r in json.loads(o):
+        if r["status"] == "completed": continue
+        j = gh("api", f"repos/{REPO[1]}/actions/runs/{r['databaseId']}/jobs?per_page=100", "-q", '.jobs[]|select(.status!="completed")|.name')
+        if j is None: return
+        busy += j.split() or ["?"]
+    rank = lambda x: next((i for i, p in enumerate(first) if fnmatch.fnmatch(x, p)), len(first)); n = min(MOST, len(want)) - len(busy)
+    go = [x for x in sorted(want, key=rank) if x not in busy][:max(n, 0)]
+    if go and gh("workflow", "run", "lean-lanes.yml", *REPO, "-f", "lanes=" + json.dumps(go)) is not None: print(time.strftime("%T"), "machines started for", *go, "| there were", *busy, flush=True)
 
 def news(line):
     open(D + "/news.txt", "a").write(time.strftime("%H:%M ") + line + "\n"); print(time.strftime("%T"), "news:", line, flush=True)
@@ -153,31 +254,27 @@ def serve():
     l = open(D + "/lock", "w")
     try: fcntl.flock(l, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except BlockingIOError: return
-    os.nice(19); seen = set(open(D + "/runs").read().split()) if os.path.exists(D + "/runs") else set(); idle = time.time()
+    os.nice(5); seen = set(open(D + "/runs").read().split()) if os.path.exists(D + "/runs") else set(); idle = time.time(); paper = 0
     print(time.strftime("%F %T"), "serving", flush=True)
     while time.time() - idle < 2400 or os.path.exists(D + "/until") and time.time() < float(open(D + "/until").read() or 0):
-        if papers(): idle = time.time()
-        git("fetch", "-q", "origin", f"+refs/heads/main:{M}", ok=True); whole()
-        T = {l.split("\t")[1].split("/")[1]: l.split()[2] for l in git("ls-tree", "-d", M, "incoming/", ok=True).stdout.decode().split("\n") if l}
-        skip = git("show", f"{M}:incoming/PAUSED", ok=True).stdout.decode().split("\n"); fresh = []
-        for page in range(1, 6):   # the newest artifacts of the repository: logs of lanes are named lane-LANE-STATE (one builder for all: logs-N)
-            a = gh("api", f"repos/{REPO[1]}/actions/artifacts?per_page=100&page={page}")
-            new = [x for x in json.loads(a or '{"artifacts": []}')["artifacts"] if re.match(r"lane-|logs-\d", x["name"]) and f"artifact{x['id']}" not in seen and not x["expired"]]; fresh += new
-            if not new: break
-        for x in sorted(fresh, key=lambda x: x["created_at"]):   # the oldest first, so that the newest log of a lane stays
-            b = subprocess.run(["gh", "api", f"repos/{REPO[1]}/actions/artifacts/{x['id']}/zip"], capture_output=True)
-            if b.returncode: continue   # next time
-            with zipfile.ZipFile(io.BytesIO(b.stdout)) as z:
-                for f in sorted(z.namelist()):
-                    if f.endswith(".txt"): take(f.split("/")[-1].split(".")[0], z.read(f).decode("utf-8", "replace"), x["workflow_run"]["id"])
-            k = f"artifact{x['id']}"; seen.add(k); open(D + "/runs", "a").write(k + "\n"); idle = time.time()
-        want = [x for x in T if x not in skip and not built(x, T[x]) and git("cat-file", "-e", f"{M}:incoming/{x}/check.txt", ok=True).returncode == 0]
-        if want: idle = time.time()
-        # What nobody has started, or what brought no log in three hours.
-        S = {tuple(l.split()[1:]): float(l.split()[0]) for l in open(D + "/started")} if os.path.exists(D + "/started") else {}
-        late = [x for x in want if S.get((x, T[x]), 0) < time.time() - 10800]
-        if late and not hold(): start(late)
-        ring(); time.sleep(300)
+        begin = time.time()
+        try:
+            if held(): idle = time.time()
+            flush()
+            if time.time() - paper > 280:
+                paper = time.time()
+                if papers(): idle = time.time()
+            git("fetch", "-q", "origin", f"+refs/heads/main:{M}", ok=True); whole()
+            T = {l.split("\t")[1].split("/")[1]: l.split()[2] for l in git("ls-tree", M, "incoming/").split("\n") if l.split()[1:2] == ["tree"]}
+            if logs(seen, T): idle = time.time()
+            off, first, *listed = texts(["incoming/PAUSED", "incoming/ORDER"] + [f"incoming/{x}/check.txt" for x in T])
+            want = [x for x, c in zip(T, listed) if c and x not in lines(off) and not built(x, T[x])]
+            if want: idle = time.time(); machines(want, lines(first))
+            no, noted = held(name="refused"), held()
+            for x in os.listdir(D + "/bells") if os.path.isdir(D + "/bells") else []:
+                if x not in noted and (x in no or x in T and built(x, T[x])): wake(f"{D}/bells/{x}")
+        except (SystemExit, Exception) as x: print(time.strftime("%T"), "round broken off:", type(x).__name__, x, flush=True)   # the next one tries again
+        ring(); time.sleep(max(10, 120 - (time.time() - begin)))
 
 def listen():
     """Sleep on the named pipe until something is unread."""
@@ -187,12 +284,15 @@ def listen():
     new = open(f).readlines(); print("".join(new[old:]), end=""); open(s, "w").write(str(len(new)))
 
 def wait(lane):
-    """Sleep on the lane's own named pipe until the log for its files on main is there."""
+    """Sleep on the lane's own named pipe until its newest files have a log, or were refused."""
     os.makedirs(D + "/bells", exist_ok=True); bell = f"{D}/bells/{lane}"
     if not os.path.exists(bell): os.mkfifo(bell)
     serve_soon()
-    while not (tree(lane) and built(lane, tree(lane))): open(bell).read()
-    print(log(lane)[:60000])
+    while True:
+        if lane not in held():
+            if why := held(name="refused").get(lane): sys.exit(f"{lane} was not pushed: {why}")
+            if (t := tree(lane)) and built(lane, t): print(log(lane)[:60000]); return
+        open(bell).read()
 
 if __name__ == "__main__":
     a = sys.argv[1:]

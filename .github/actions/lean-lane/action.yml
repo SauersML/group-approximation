@@ -1,0 +1,72 @@
+name: Next lane
+description: Builds one lane of incoming/ that waits, and keeps its log as an artifact, which can be fetched while the run goes on. Does nothing if none waits.
+inputs:
+  lane:
+    description: The lane to build. Without it, or if it has a log already, any lane that waits.
+    required: false
+runs:
+  using: composite
+  steps:
+    - id: next
+      if: env.DONE != 'yes'
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        LANE: ${{ inputs.lane }}
+      run: bash scripts/lean_next.sh "$LANE"
+    # Tells the other machines that this lane is taken.
+    - uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08 # v4
+      if: steps.next.outputs.lane
+      with:
+        name: claim-${{ steps.next.outputs.state }}
+        path: ${{ runner.temp }}/claim.txt
+        overwrite: true
+        retention-days: 1
+    # Lean and Mathlib, once for each machine.
+    - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+      if: steps.next.outputs.lane && env.READY != 'yes'
+      id: elan
+      with:
+        path: ~/.elan
+        key: ${{ runner.os }}-elan-${{ hashFiles('lean-toolchain') }}
+    - if: steps.next.outputs.lane && env.READY != 'yes' && steps.elan.outputs.cache-hit != 'true'
+      shell: bash
+      run: curl https://raw.githubusercontent.com/leanprover/elan/464c9d28395000a2a0128e07081e4956d50eced2/elan-init.sh -sSf | sh -s -- -y
+    - if: steps.next.outputs.lane && env.READY != 'yes'
+      shell: bash
+      run: echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+    - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+      if: steps.next.outputs.lane && env.READY != 'yes'
+      id: deps
+      with:
+        path: .lake/packages
+        key: ${{ runner.os }}-lake-deps-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}
+    - if: steps.next.outputs.lane && env.READY != 'yes' && steps.deps.outputs.cache-hit != 'true'
+      shell: bash
+      run: lake exe cache get
+    # Our own library, once and only for a lane that imports a module of it.
+    - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+      if: steps.next.outputs.library && env.LIBRARY != 'yes'
+      with:
+        path: .lake/build
+        key: ${{ runner.os }}-nonsofic-build-none
+        restore-keys: ${{ runner.os }}-nonsofic-build-
+    # A red lane is a result and no failure of the run; exit code and errors stand in the log.
+    - if: steps.next.outputs.lane
+      shell: bash
+      env:
+        LANE: ${{ steps.next.outputs.lane }}
+        LIB: ${{ steps.next.outputs.library }}
+        OUT: ${{ runner.temp }}/log/${{ steps.next.outputs.state }}
+        DEEP: 3600
+      run: |
+        echo "READY=yes" >> "$GITHUB_ENV"; if [[ $LIB ]]; then echo "LIBRARY=yes" >> "$GITHUB_ENV"; fi
+        bash scripts/lean_check.sh "$LANE" | tee -a "$GITHUB_STEP_SUMMARY"
+    - uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08 # v4
+      if: steps.next.outputs.lane
+      with:
+        name: lane-${{ steps.next.outputs.state }}
+        path: ${{ runner.temp }}/log/${{ steps.next.outputs.state }}
+        if-no-files-found: error
+        overwrite: true
+        retention-days: 14

@@ -142,6 +142,11 @@ build() { # LANE TREE SECONDS
     if ((code)); then echo "--- modules that failed"; sed -nE 's/^✖ \[[0-9/]+\] [A-Za-z]+ ([^ :]+).*/\1/p' "$tmp/full.log" | sort -u; fi
   } > "$log"
   echo "== $lane: $(sed -n 2,4p "$log" | tr '\n' ' ')"
+  # Back to main for the next lane: changed files are restored, new ones are moved out of the tree.
+  git checkout -q -- GroupApproximation GroupApproximation.lean
+  for f in "${files[@]}"; do
+    git ls-files --error-unmatch "$f" > /dev/null 2>&1 || { mkdir -p "$tmp/done/$(dirname "$f")"; mv "$f" "$tmp/done/$f"; }
+  done
 }
 
 build "$1" "$(git rev-parse "HEAD:incoming/$1")" "$LIMIT"
