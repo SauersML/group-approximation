@@ -119,9 +119,13 @@ section Spheres
 
 variable {Y : Type} [TopologicalSpace Y] {y : Y}
 
+/-- The loops at `y`, as points of the space of free loops. -/
+def fibreAt (y : Y) : C(Path y y, PathsOver (ContinuousMap.id Y) (ContinuousMap.id Y)) :=
+  fibre (a := ContinuousMap.id Y) (b := ContinuousMap.id Y) y
+
 /-- The constant loop, as a point of the space of free loops. -/
 def constAt (y : Y) : PathsOver (ContinuousMap.id Y) (ContinuousMap.id Y) :=
-  ⟨(y, ContinuousMap.const I y), rfl, rfl⟩
+  fibreAt y (Path.refl y)
 
 /-- A loop at the loop `p` in the space of loops, read as a loop in the space of free loops. -/
 def transpose {p : Path y y} (κ : Path p p) : Path (constAt y) (constAt y) where
@@ -149,30 +153,51 @@ theorem loopClass_transpose_mem (e : Path (Path.refl y) (Path.refl y)) :
     loopClass (transpose e) ∈ nullLoops (constAt y) :=
   loopClass_mem_nullLoops.2 (homotopic_of_apply_eq fun _ => rfl)
 
+theorem continuous_flip (q : Path (Path.refl y) (Path.refl y)) :
+    Continuous fun x : I × I => q x.2 x.1 :=
+  (continuous_uncurry_path q.continuous).comp continuous_swap
+
+/-- One line of the square of a sphere, read in the other direction. -/
+def flipLine (q : Path (Path.refl y) (Path.refl y)) (u : I) : Path y y where
+  toFun t := q t u
+  continuous_toFun := (continuous_flip q).comp (continuous_const.prodMk continuous_id)
+  source' := congrArg (fun p : Path y y => p u) q.source
+  target' := congrArg (fun p : Path y y => p u) q.target
+
+theorem continuous_flipLine (q : Path (Path.refl y) (Path.refl y)) : Continuous (flipLine q) :=
+  Path.continuous_uncurry_iff.mp (continuous_flip q)
+
+/-- The square of a sphere, read in the other direction. -/
+def flipSphere (q : Path (Path.refl y) (Path.refl y)) : Path (Path.refl y) (Path.refl y) where
+  toFun := flipLine q
+  continuous_toFun := continuous_flipLine q
+  source' := Path.ext (funext fun t => (q t).source)
+  target' := Path.ext (funext fun t => (q t).target)
+
+theorem homotopic_transpose_flip (q : Path (Path.refl y) (Path.refl y)) :
+    (q.map (fibreAt y).continuous).Homotopic (transpose (flipSphere q)) := by
+  refine homotopic_of_apply_eq fun t => PathsOver.ext ?_ fun u => ?_
+  · exact (rfl : y = y)
+  · exact (rfl : q t u = q t u)
+
+/-- A loop at the constant loop, with contractible image in `Y`, is homotopic to a loop of loops
+at `y`. -/
+theorem exists_loop_at (L : Path (constAt y) (constAt y))
+    (h : (L.map (proj (ContinuousMap.id Y) (ContinuousMap.id Y)).continuous).Homotopic
+      (Path.refl (proj (ContinuousMap.id Y) (ContinuousMap.id Y) (constAt y)))) :
+    ∃ q : Path (Path.refl y) (Path.refl y), L.Homotopic (q.map (fibreAt y).continuous) :=
+  exists_loop_of_null (a := ContinuousMap.id Y) (b := ContinuousMap.id Y) (β := y)
+    (p := Path.refl y) L h
+
 /-- Every element of this subgroup is the class of a sphere. -/
 theorem exists_sphere_of_mem
     {v : (FundamentalGroup (PathsOver (ContinuousMap.id Y) (ContinuousMap.id Y)) (constAt y))ᵐᵒᵖ}
     (hv : v ∈ nullLoops (constAt y)) :
     ∃ e : Path (Path.refl y) (Path.refl y), loopClass (transpose e) = v := by
   obtain ⟨L, rfl⟩ := LoopSpace.exists_loopClass v
-  obtain ⟨q, hq⟩ : ∃ q : Path (Path.refl y) (Path.refl y), L.Homotopic (q.map
-      (fibre (a := ContinuousMap.id Y) (b := ContinuousMap.id Y) y).continuous) :=
-    exists_loop_of_null L (loopClass_mem_nullLoops.1 hv)
-  have hc : Continuous fun x : I × I => q x.2 x.1 :=
-    (continuous_uncurry_path q.continuous).comp continuous_swap
-  let e : Path (Path.refl y) (Path.refl y) :=
-    { toFun := fun u =>
-        { toFun := fun t => q t u
-          continuous_toFun := hc.comp (continuous_const.prodMk continuous_id)
-          source' := congrArg (fun p : Path y y => p u) q.source
-          target' := congrArg (fun p : Path y y => p u) q.target }
-      continuous_toFun := Path.continuous_uncurry_iff.mp hc
-      source' := Path.ext (funext fun t => (q t).source)
-      target' := Path.ext (funext fun t => (q t).target) }
-  have h : (q.map (fibre (a := ContinuousMap.id Y) (b := ContinuousMap.id Y)
-      y).continuous).Homotopic (transpose e) :=
-    homotopic_of_apply_eq fun _ => PathsOver.ext rfl fun _ => rfl
-  exact ⟨e, (loopClass_eq_of_homotopic (hq.trans h)).symm⟩
+  obtain ⟨q, hq⟩ := exists_loop_at L (loopClass_mem_nullLoops.1 hv)
+  exact ⟨flipSphere q,
+    (loopClass_eq_of_homotopic (hq.trans (homotopic_transpose_flip q))).symm⟩
 
 /-- Let the word `w` in the spheres `e s` have the class of the sphere `E`.  Then there is a disc
 `D` for `w` such that the motion of the word, followed by `D`, is `D` followed by `E`. -/
@@ -346,7 +371,7 @@ theorem around_eq {s t : I} (h : around s = around t) :
 /-- A loop is a map from the circle. -/
 theorem exists_circle_map {Y : Type} [TopologicalSpace Y] {y : Y} (ℓ : Path y y) :
     ∃ G : C(Circle, Y), ∀ t, G (around t) = ℓ t := by
-  have hq : IsQuotientMap around := Topology.IsClosedMap.isQuotientMap
+  have hq : IsQuotientMap around := IsClosedMap.isQuotientMap
     around.continuous.isClosedMap around.continuous around_surjective
   have h : ∀ s t, around s = around t → ℓ.toContinuousMap s = ℓ.toContinuousMap t := by
     intro s t hst

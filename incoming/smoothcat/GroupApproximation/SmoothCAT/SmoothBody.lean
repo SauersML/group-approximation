@@ -42,7 +42,7 @@ theorem HasSmoothStructure.of_homeomorph {n : ℕ} {P Q : Type*} [TopologicalSpa
         ⟨chartAt (EuclideanSpace ℝ (Fin n)) (g x), chart_mem_atlas (EuclideanSpace ℝ (Fin n)) (g x), rfl⟩ }
   refine ⟨cs, isManifold_of_contDiffOn (𝓡 n) ∞ P ?_⟩
   rintro _ _ ⟨c, hc, rfl⟩ ⟨c', hc', rfl⟩
-  have k : ContDiffOn ℝ ∞ (𝓡 n ∘ (c.symm ≫ₕ c') ∘ (𝓡 n).symm)
+  have k : ContDiffOn ℝ ∞ ((𝓡 n) ∘ (c.symm ≫ₕ c') ∘ (𝓡 n).symm)
       ((𝓡 n).symm ⁻¹' (c.symm ≫ₕ c').source ∩ range (𝓡 n)) :=
     (mem_groupoid_of_pregroupoid.1 ((contDiffGroupoid ∞ (𝓡 n)).compatible hc hc')).1
   refine ContDiffOn.congr (k.mono fun z hz => ⟨?_, hz.2⟩) fun z _ => ?_

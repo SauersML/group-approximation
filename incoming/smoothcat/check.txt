@@ -1,4 +1,4 @@
-# smoothcat, 2026-12-16 18:54: SmoothCAT: a fan in dimension 6 gives a smooth structure on the closed 4-manifold (PART A4); SmoothCAT: all parts, a theorem without hypotheses; SmoothCAT: M2, the metric on complexes of spherical simplices; SmoothCAT: the link condition (M3) and CAT(1) for all nearby Gram matrices (M6); SmoothCAT: special subdivision of a complex of dimension 3, first build; SmoothCAT: a closed Riemannian manifold is a geodesic space; the universal cover is a Hadamard space (PART 10 from its halves); SmoothCAT: links after the subdivision, the body, the thickening; SmoothCAT: the theorem of Cartan and Hadamard (PART 4); SmoothCAT: small balls of a manifold of nonpositive curvature are Hadamard spaces (PART 10A)
+# smoothcat, 2026-12-16 19:40: SmoothCAT: a fan in dimension 6 gives a smooth structure on the closed 4-manifold (PART A4); SmoothCAT: all parts, a theorem without hypotheses; SmoothCAT: M2, the metric on complexes of spherical simplices; SmoothCAT: the link condition (M3) and CAT(1) for all nearby Gram matrices (M6); SmoothCAT: special subdivision of a complex of dimension 3, first build; SmoothCAT: a closed Riemannian manifold is a geodesic space; the universal cover is a Hadamard space (PART 10 from its halves); SmoothCAT: links after the subdivision, the body, the thickening; SmoothCAT: the theorem of Cartan and Hadamard (PART 4); SmoothCAT: small balls of a manifold of nonpositive curvature are Hadamard spaces (PART 10A)
 GroupApproximation.SmoothCAT.SmoothBody SmoothCAT.IsFan.nonempty_homeomorph SmoothCAT.bodyOfFan
 GroupApproximation.SmoothCAT.Statement SmoothCAT.question_of_fullAnswer
 GroupApproximation.SmoothCAT.Assumed SmoothCAT.question_of_mainTheorem
@@ -8,7 +8,7 @@ GroupApproximation.SmoothCAT.FixedPoint SmoothCAT.TriangleSystem.exists_fixedPoi
 GroupApproximation.SmoothCAT.AffineLines SmoothCAT.AffineLines.gap
 GroupApproximation.SmoothCAT.RiemannianTangent SmoothCAT.hasEuclideanTangent
 GroupApproximation.SmoothCAT.ExplicitComplex SmoothCAT.ExplicitComplex.exists_potential SmoothCAT.ExplicitComplex.not_exists_potential
-GroupApproximation.SmoothCAT.Parts SmoothCAT.mainTheorem_of_parts SmoothCAT.construction_of_parts
+GroupApproximation.SmoothCAT.Parts SmoothCAT.construction_of_parts
 GroupApproximation.SmoothCAT.Comparison SmoothCAT.catMinusOneIsCATZero SmoothCAT.isCAT_iff
 GroupApproximation.SmoothCAT.ExplicitLinks SmoothCAT.explicitGirth SmoothCAT.explicitConnected
 GroupApproximation.SmoothCAT.Coverings SmoothCAT.exists_cocycle SmoothCAT.exists_potential_of_lift
@@ -26,6 +26,7 @@ GroupApproximation.SmoothCAT.Boost SmoothCAT.boostMap_near SmoothCAT.boostMap_in
 GroupApproximation.SmoothCAT.BodyLink SmoothCAT.bodyLinkCondition
 GroupApproximation.SmoothCAT.GroupStatement SmoothCAT.HasGroupExample.hasExample
 GroupApproximation.SmoothCAT.Main SmoothCAT.plGroupTheorem SmoothCAT.groupTheorem SmoothCAT.mainTheorem
+GroupApproximation.SmoothCAT.SmoothMain SmoothCAT.smoothExample SmoothCAT.smoothGroupTheorem
 GroupApproximation.SmoothCAT.SphericalComplex SmoothCAT.linkMetricExists
 GroupApproximation.SmoothCAT.SphereTriangles SmoothCAT.susp_tri SmoothCAT.susp_split SmoothCAT.susp_pole SmoothCAT.arccos_sq_mul_le
 GroupApproximation.SmoothCAT.GramForm SmoothCAT.IsGram.exists_good SmoothCAT.Good.coord_le SmoothCAT.Good.exists_coord

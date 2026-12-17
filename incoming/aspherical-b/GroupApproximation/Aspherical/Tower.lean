@@ -288,10 +288,10 @@ theorem attach_spec {a b : Γ} (hf : ∀ i, Close G (f i) (f (i + 1)))
   obtain ⟨_, v₀, hl, hr, p, hp, hp'⟩ := exists_wall_loop γ hf hg hc
     fun u hu u' hu' ↦ (attachSeam γ hf hg hd ea eb hb ha).adj_sides hu hu'
   have full : (γ.pull (cylBack_simplicial hf hg)).transport.Full := by
-    rw [pull_cylBack]
+    rw [pull_cylBack γ hf hg]
     exact fine_full _ (inl_step hg) (fine_full γ hf h)
   have faithful : (γ.pull (cylBack_simplicial hf hg)).transport.Faithful := by
-    rw [pull_cylBack]
+    rw [pull_cylBack γ hf hg]
     exact fine_faithful _ (inl_step hg) (fine_full γ hf h) (fine_faithful γ hf h h')
   have old : ∀ u v, (cylOpen G f g).Adj u v → (attachVoltage γ hf hg hd ea eb hb ha).g u v =
       (HNNExtension.of : Γ →* Letter hb ha) ((γ.pull (cylBack_simplicial hf hg)).g u v) :=

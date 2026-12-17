@@ -324,9 +324,13 @@ theorem exists_loopVert {a : (S → ℝ × ℝ) × (S → ℝ × ℝ)} (ha : a �
     obtain ⟨v, hv, hvf⟩ := isGraph_loop.exists_vertex (hne a ha hx) hx
     exact ⟨v, hv, fun f hf hxf ↦ hvf f (hne f hf hxf) hxf⟩
 
-theorem finite_planeEdges : planeEdges.Finite := Set.toFinite _
+theorem finite_planeEdges : planeEdges.Finite := by
+  unfold planeEdges
+  exact Set.toFinite _
 
-theorem finite_planeVerts : planeVerts.Finite := Set.toFinite _
+theorem finite_planeVerts : planeVerts.Finite := by
+  unfold planeVerts
+  exact Set.toFinite _
 
 theorem finite_loopEdges [Finite S] : (loopEdges S).Finite := by
   refine (Set.finite_iUnion fun s : S ↦ finite_planeEdges.image
@@ -434,6 +438,7 @@ theorem IsGrid.symm {γ : Path x y} {B : Set ℝ} (h : IsGrid γ B) :
     · change 1 - (t : ℝ) ≤ 1 - c
       linarith
 
+omit [DecidableEq S] in
 theorem trans_low (γ : Path x y) (γ' : Path y z) (t : I) (ht : (t : ℝ) ≤ 1 / 2) :
     ∃ s : I, (s : ℝ) = 2 * t ∧ (γ.trans γ') t = γ s := by
   have hs : 2 * (t : ℝ) ∈ Set.Icc (0 : ℝ) 1 := ⟨by linarith [t.2.1], by linarith⟩
@@ -441,6 +446,7 @@ theorem trans_low (γ : Path x y) (γ' : Path y z) (t : I) (ht : (t : ℝ) ≤ 1
   rw [← Path.extend_extends' (γ.trans γ') t, Path.extend_trans_of_le_half _ _ ht,
     Path.extend_apply γ hs]
 
+omit [DecidableEq S] in
 theorem trans_high (γ : Path x y) (γ' : Path y z) (t : I) (ht : 1 / 2 ≤ (t : ℝ)) :
     ∃ s : I, (s : ℝ) = 2 * t - 1 ∧ (γ.trans γ') t = γ' s := by
   have hs : 2 * (t : ℝ) - 1 ∈ Set.Icc (0 : ℝ) 1 := ⟨by linarith, by linarith [t.2.2]⟩

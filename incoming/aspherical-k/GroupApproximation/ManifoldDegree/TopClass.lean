@@ -12,10 +12,12 @@ Hausdorff space with charts in `ℝⁿ`.  It need not be smooth, and no orientat
   set in `N` such that every point of `U` has exactly one preimage. Then `f` is injective on
   `H_n( ; ℤ)`.
 * `isIso_of_coversOnce`, `hasDegreeOne_comp_self`: if moreover `N = M`, then `f` is an isomorphism
-  on `H_n(M; ℤ)`, and `f ∘ f` is the identity on it. So `f` has degree `1` or `-1` if `M` is
-  orientable.
+  on `H_n(M; ℤ)`, and `f ∘ f` is the identity on it.
 
-The first statement is Hatcher, *Algebraic Topology*, Theorem 3.26 (b), (c), for integer
+If `M` is orientable, the last item means that `f` has degree `1` or `-1`; this is said here in
+words only. If `H_n(M; ℤ) = 0`, it says nothing.
+
+The first statement is Hatcher, *Algebraic Topology*, Theorem 3.26 (a), (b), for integer
 coefficients.
 
 Over `U` the map `f` has a continuous inverse, because `M` is compact and `N` is Hausdorff
@@ -66,7 +68,8 @@ theorem injective_of_coversOnce [T2Space N] [ChartedSpace (EuclideanSpace ℝ (F
 
 include hn in
 /-- **The square of a self-map has degree one, if all points of some nonempty open set have exactly
-one preimage.** -/
+one preimage.**  Here `HasDegreeOne` means that the map is the identity on `H_n(M; ℤ)`, so the
+statement is empty if this group is zero. -/
 theorem hasDegreeOne_comp_self {f : C(M, M)} {U : Set M} (hU : IsOpen U) (hne : U.Nonempty)
     (hf : ∀ y ∈ U, ∃! x, f x = y) : HasDegreeOne n (f.comp f) := by
   obtain ⟨k, rfl⟩ : ∃ k, n = k + 1 := ⟨n - 1, by omega⟩

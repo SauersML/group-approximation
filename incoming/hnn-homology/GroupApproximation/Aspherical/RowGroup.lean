@@ -221,14 +221,16 @@ theorem ker_chiA_le {R : Subgroup A} [R.Normal] (hy : y ∈ R) : chiA.ker ≤ R 
   have h : q = (zpowersHom (A ⧸ R) (q x)).comp chiA := by
     refine HNNExtension.hom_ext (MonoidHom.ext fun d ↦ ?_) ?_
     · have h1 : q (inD d) = 1 := DFunLike.congr_fun hD d
-      have h2 : zpowersHom (A ⧸ R) (q x) (chiA (inD d)) = 1 := by rw [chiA_inD, map_one]
+      have h2 : zpowersHom (A ⧸ R) (q x) (chiA (inD d)) = 1 :=
+        (congrArg (zpowersHom (A ⧸ R) (q x)) (chiA_inD d)).trans (map_one (zpowersHom (A ⧸ R) (q x)))
       exact h1.trans h2.symm
     · have h1 : chiA HNNExtension.t = one'⁻¹ := hnnLift_t ..
-      have h2 : zpowersHom (A ⧸ R) (q x) one' = q x := zpow_one _
+      have h2 : zpowersHom (A ⧸ R) (q x) one' = q x := (zpowersHom_apply (q x) one').trans (zpow_one (q x))
       change q HNNExtension.t = zpowersHom (A ⧸ R) (q x) (chiA HNNExtension.t)
       rw [h1, map_inv, h2, ← map_inv, x, inv_inv]
   intro a ha
-  rw [← hq, h, MonoidHom.comp_apply, MonoidHom.mem_ker.1 ha, map_one]
+  rw [← hq, h, MonoidHom.comp_apply, MonoidHom.mem_ker.1 ha]
+  exact map_one (zpowersHom (A ⧸ R) (q x))
 
 /-- The kernel of `A → ℤ` is perfect. -/
 theorem commutator_ker_chiA : ⁅chiA.ker, chiA.ker⁆ = chiA.ker := by
@@ -295,11 +297,11 @@ section Action
 theorem countable_hnn {G : Type} [Group G] [Countable G] {a b : G} (ha : Inf a) (hb : Inf b) :
     Countable (Hnn ha hb) := by
   haveI : Countable (Monoid.Coprod G (Multiplicative ℤ)) := by
-    have : Function.Surjective (Monoid.Coprod.mk : FreeMonoid (G ⊕ Multiplicative ℤ) →* _) :=
+    have hsurj : Function.Surjective (Monoid.Coprod.mk : FreeMonoid (G ⊕ Multiplicative ℤ) →* _) :=
       Monoid.Coprod.mk_surjective
     haveI : Countable (FreeMonoid (G ⊕ Multiplicative ℤ)) :=
       inferInstanceAs (Countable (List (G ⊕ Multiplicative ℤ)))
-    exact this.countable
+    exact hsurj.countable
   exact (Con.mk'_surjective
     (c := HNNExtension.con G (zpowers a) (zpowers b) (cycIso ha hb))).countable
 
@@ -356,8 +358,8 @@ def actA : A →* Equiv.Perm Om where
       left_inv := fun w ↦ by simp
       right_inv := fun w ↦ by simp }
   map_one' := Equiv.ext fun w ↦ by
-    change ((w.1, (rho w.1 1 * w.2.1, w.2.2)) : Om) = w
-    rw [map_one, one_mul]
+    have h : rho w.1 1 * w.2.1 = w.2.1 := by rw [MonoidHom.map_one (rho w.1), one_mul]
+    exact Prod.ext rfl (Prod.ext h rfl)
   map_mul' a b := Equiv.ext fun w ↦ by
     change ((w.1, (rho w.1 (a * b) * w.2.1, w.2.2)) : Om) =
       (w.1, (rho w.1 a * (rho w.1 b * w.2.1), w.2.2))
@@ -380,7 +382,6 @@ theorem down_x (k : ℤ) (w : A × ℕ) :
       · rw [← h0, rho_zero, chiA_y, toAdd_one, zpow_zero]
       · exact rho_pos h0 y
     rw [down, if_pos h, rho_pos h, h1, one_mul, one_mul]
-    rfl
 
 /-- The letter `s` lowers the level by one. -/
 def actS : Equiv.Perm Om where
@@ -485,46 +486,58 @@ theorem dead_induction {R : Subgroup Gam} (h1 : ∀ a, chiA a = 1 → inA a ∈ 
     exact h1 a (MonoidHom.mem_ker.1 ha)
   exact h3 hm
 
-/-- The next copy of `A` dies: first for `s` itself. -/
-theorem s_conj_mem_dead (a : A) : s * inA a * s⁻¹ ∈ dead := by
-  -- the elements of `A` whose conjugate dies form a normal subgroup that contains `x`
-  let R : Subgroup A := dead.comap ((MulAut.conj s).toMonoidHom.comp inA)
-  have hR : ∀ a, a ∈ R ↔ s * inA a * s⁻¹ ∈ dead := fun a ↦ Iff.rfl
-  haveI : R.Normal := ⟨fun a ha b ↦ by
-    rw [hR] at ha ⊢
-    have h := conj_mem_dead ha (n := s * inA b * s⁻¹) (by
-      rw [map_mul, map_mul, map_inv, l_inA, mul_one, mul_inv_cancel])
-    have e : s * inA b * s⁻¹ * (s * inA a * s⁻¹) * (s * inA b * s⁻¹)⁻¹ =
-        s * inA (b * a * b⁻¹) * s⁻¹ := by
-      rw [map_mul, map_mul, map_inv]
-      group
-    rwa [e] at h⟩
-  have hx : x ∈ R := by
-    rw [hR, s_x]
-    exact inA_mem_dead chiA_y
-  -- modulo `x` the relations say `z = u` and `u = 1`
+theorem conj_conj {G : Type} [Group G] (s b a : G) :
+    s * b * s⁻¹ * (s * a * s⁻¹) * (s * b * s⁻¹)⁻¹ = s * (b * a * b⁻¹) * s⁻¹ := by group
+
+theorem comm_form {G : Type} [Group G] (x y : G) : x * y * x⁻¹ * y⁻¹ = x * (y * x⁻¹ * y⁻¹) := by group
+
+/-- A normal subgroup of `A` that contains `x` contains `y`: modulo `x` the relations say `z = u` and `u = 1`. -/
+theorem y_mem_of_x {R : Subgroup A} [hR : R.Normal] (hx : x ∈ R) : y ∈ R := by
   have hz : inD z * y⁻¹ ∈ R := by
-    have h1 : inD z * y⁻¹ = x * (y * x⁻¹ * y⁻¹) := by rw [← x_y]; group
+    have h1 : inD z * y⁻¹ = x * (y * x⁻¹ * y⁻¹) := (congrArg (· * y⁻¹) x_y.symm).trans (comm_form x y)
     rw [h1]
-    exact mul_mem hx ((inferInstance : R.Normal).conj_mem _ (inv_mem hx) y)
-  have hy : y ∈ R := by
-    let q : A →* A ⧸ R := QuotientGroup.mk' R
-    have hq : ∀ a, q a = 1 ↔ a ∈ R := fun a ↦ QuotientGroup.eq_one_iff a
-    have h1 : q (inD z) = q y := by
-      have := (hq _).2 hz
-      rwa [map_mul, map_inv, mul_inv_eq_one] at this
-    have h2 : inD z * y * (inD z)⁻¹ = y * y := by
-      rw [y, ← map_mul, ← map_inv, ← map_mul, z_u, map_mul]
-    have h3 := congrArg (⇑q) h2
-    rw [map_mul, map_mul, map_mul, map_inv, h1, mul_inv_cancel_right] at h3
-    exact (hq y).1 (mul_eq_left.1 h3.symm)
-  -- so everything of `A` is in `R`: the kernel of `A → ℤ` by `y`, and the rest by `x`
-  rw [← hR]
-  have h4 : a * x ^ (-Multiplicative.toAdd (chiA a)) ∈ R := ker_chiA_le hy (by
+    exact mul_mem hx (hR.conj_mem _ (inv_mem hx) y)
+  let q : A →* A ⧸ R := QuotientGroup.mk' R
+  have hq : ∀ a, q a = 1 ↔ a ∈ R := fun a ↦ QuotientGroup.eq_one_iff a
+  have h1 : q (inD z) = q y := by
+    have := (hq _).2 hz
+    rwa [map_mul, map_inv, mul_inv_eq_one] at this
+  have h2 : z * u = u * u * z := mul_inv_eq_iff_eq_mul.1 z_u
+  have h3 : inD z * y = y * y * inD z := (inD.map_mul z u).symm.trans ((congrArg inD h2).trans
+    ((inD.map_mul (u * u) z).trans (congrArg (· * inD z) (inD.map_mul u u))))
+  have h4 : q (inD z) * q y = q y * q y * q (inD z) := (q.map_mul (inD z) y).symm.trans ((congrArg q h3).trans
+    ((q.map_mul (y * y) (inD z)).trans (congrArg (· * q (inD z)) (q.map_mul y y))))
+  rw [h1] at h4
+  exact (hq y).1 (mul_eq_left.1 h4.symm)
+
+/-- A normal subgroup of `A` that contains `x` is everything: it contains the kernel of `A → ℤ` because of `y`, and
+the rest because of `x`. -/
+theorem mem_of_x {R : Subgroup A} [R.Normal] (hx : x ∈ R) (a : A) : a ∈ R := by
+  have h4 : a * x ^ (-Multiplicative.toAdd (chiA a)) ∈ R := ker_chiA_le (y_mem_of_x hx) (by
     rw [MonoidHom.mem_ker, map_mul, map_zpow, chiA_x, ← ofAdd_zsmul, smul_eq_mul, mul_one, ofAdd_neg,
       ofAdd_toAdd, mul_inv_cancel])
   have h5 := mul_mem h4 (zpow_mem hx (Multiplicative.toAdd (chiA a)))
   rwa [mul_assoc, ← zpow_add, neg_add_cancel, zpow_zero, mul_one] at h5
+
+/-- The elements of `A` whose conjugate by `s` dies. -/
+def dies : Subgroup A := dead.comap ((MulAut.conj s).toMonoidHom.comp inA)
+
+theorem mem_dies (a : A) : a ∈ dies ↔ s * inA a * s⁻¹ ∈ dead := Iff.rfl
+
+theorem normal_dies : dies.Normal := ⟨fun a ha b ↦ by
+  have h := conj_mem_dead ((mem_dies a).1 ha) (n := s * inA b * s⁻¹) (by
+    rw [map_mul, map_mul, map_inv, l_inA, mul_one, mul_inv_cancel])
+  have e : inA (b * a * b⁻¹) = inA b * inA a * (inA b)⁻¹ := by rw [map_mul, map_mul, map_inv]
+  rw [conj_conj s (inA b) (inA a), ← e] at h
+  exact (mem_dies _).2 h⟩
+
+/-- The next copy of `A` dies: first for `s` itself. -/
+theorem s_conj_mem_dead (a : A) : s * inA a * s⁻¹ ∈ dead := by
+  haveI := normal_dies
+  have hx : x ∈ dies := (mem_dies x).2 (by
+    rw [s_x]
+    exact inA_mem_dead chiA_y)
+  exact (mem_dies a).1 (mem_of_x hx a)
 
 /-- `s` carries dead elements to dead elements. -/
 theorem s_dead {d : Gam} (hd : d ∈ dead) : s * d * s⁻¹ ∈ dead := by
@@ -533,8 +546,7 @@ theorem s_dead {d : Gam} (hd : d ∈ dead) : s * d * s⁻¹ ∈ dead := by
     have he' : s * e * s⁻¹ ∈ dead := he
     have h1 := conj_mem_dead he' (n := s * n * s⁻¹) (by
       rw [map_mul, map_mul, map_inv, hn, mul_one, mul_inv_cancel])
-    have e1 : s * n * s⁻¹ * (s * e * s⁻¹) * (s * n * s⁻¹)⁻¹ = s * (n * e * n⁻¹) * s⁻¹ := by group
-    rw [e1] at h1
+    rw [conj_conj s n e] at h1
     exact h1
   exact h hd
 
@@ -568,8 +580,7 @@ theorem dead_fixes {d : Gam} (hd : d ∈ dead) (w : A × ℕ) : act d (0, w) = (
       inv_mem' := fun {a} ha w ↦ by rw [map_inv, Equiv.Perm.inv_eq_iff_eq, ha w] }
   have h : dead ≤ R := by
     refine dead_induction (fun a ha w ↦ ?_) fun n e hn he w ↦ ?_
-    · change act (inA a) (0, w) = (0, w)
-      rw [act_inA, actA_apply]
+    · rw [act_inA, actA_apply]
       change ((0, (rho 0 a * w.1, w.2)) : Om) = (0, w)
       rw [rho_zero, ha, toAdd_one, zpow_zero, one_mul]
     · have h0 : (act n⁻¹ (0, w)).1 = 0 := by

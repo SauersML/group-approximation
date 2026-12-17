@@ -17,11 +17,11 @@ open Set
 variable {X : Type*} [TopologicalSpace X] [T2Space X] [ChartedSpace ℂ X] [PathConnectedSpace X]
 
 /-- **The criterion for a surface.** `Γ` is a group of homeomorphisms that contains everything
-isotopic to the identity, and `N` is a group of homeomorphisms that contains the infinite products of
-twists, for example the orientation-preserving ones. The input is, for every `n`, a set `W n` with
-projections on which the stabilizer of `p` acts, with two elements and two twists. The homomorphism
-is trivial on the elements with compact support, and every element of `Q` is the value at an element
-of `N`. -/
+isotopic to the identity, and `N` is a group of homeomorphisms that contains the infinite products
+of twists, for example the orientation-preserving ones. The input is, for every `n`, a set `W n`
+with projections on which the stabilizer of `p` acts, with two elements and two twists, and labels
+for generators `s i` of `Q`. The homomorphism is trivial on the elements with compact support, and
+every element of `Q` is the value at an element of `N`. -/
 theorem exists_hom_of_surface {Γ : Subgroup (X ≃ₜ X)} (hΓ : isotopic ∅ ≤ Γ) (p : X)
     {W : ℕ → Type*} [∀ n, MulAction (fixing Γ p) (W n)]
     (P : ∀ n, Twist.WeakSystem (fixing Γ p) (W n)) (a b : ∀ n, W n) (hab : ∀ n, a n ≠ b n)

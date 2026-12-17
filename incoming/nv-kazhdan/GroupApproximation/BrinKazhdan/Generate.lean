@@ -16,13 +16,19 @@ the copying identity, `deep 1 s` is `s` multiplied by copies of `shift`. If thes
 (`mem_of_deep_one`). For `shift` itself the identity is `deep 1 shift = shift * σ`, where `σ` is the exchange of the
 first two letters of tape `0`.
 
+This is a theorem of M. G. Brin: *On the baker's map and the simplicity of the higher dimensional Thompson groups nV*,
+Publ. Mat. 54 (2010) 433-439 (arXiv:0904.2624, Theorem 1). There too the baker's map, which is `shift`, is written as
+a product of exchanges. The proof here is a different one and quotes nothing.
+
 No partition of the cube into bricks is compared with another one, so nothing special happens for three and more
 tapes, where partitions need not come from repeated halving.
 
 **The short exchanges suffice** (`exch_mem_of_short`): those whose words have at most two letters. On a tape where the
 addresses begin with different pairs of letters, a short exchange on that tape alone makes the longer word shorter and
 leaves the other length as it is. A third brick, apart from both addresses on every tape, reduces the general case to
-this one.
+this one. That finitely many exchanges suffice, with words of at most three letters, can also be read off from the
+presentation of M. Quick, *Permutation-based presentations for Brin's higher-dimensional Thompson groups nV*
+(arXiv:1901.04409, Section 3).
 -/
 
 set_option autoImplicit false

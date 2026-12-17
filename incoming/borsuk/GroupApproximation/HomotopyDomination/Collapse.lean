@@ -22,15 +22,10 @@ noncomputable section
 
 section Push
 
-variable {V K : Type} [DecidableEq V] (p q a b : K → V)
+variable {V K : Type} (p q a b : K → V)
 
 /-- The smallest coordinate at the corners of the free side `k`. -/
 def depth (k : K) (z : V → ℝ) : ℝ := min (z (p k)) (min (z (q k)) (z (b k)))
-
-/-- The vector `3 a k - p k - q k - b k`. -/
-def inward (k : K) (v : V) : ℝ :=
-  (if v = a k then 3 else 0) - (if v = p k then 1 else 0) - (if v = q k then 1 else 0) -
-    (if v = b k then 1 else 0)
 
 variable {p q a b}
 
@@ -53,6 +48,14 @@ theorem depth_eq (k : K) (z : V → ℝ) :
   · rcases min_choice (z (q k)) (z (b k)) with h' | h'
     · exact Or.inr (Or.inl (h.trans h'))
     · exact Or.inr (Or.inr (h.trans h'))
+
+variable [DecidableEq V]
+
+variable (p q a b) in
+/-- The vector `3 a k - p k - q k - b k`. -/
+def inward (k : K) (v : V) : ℝ :=
+  (if v = a k then 3 else 0) - (if v = p k then 1 else 0) - (if v = q k then 1 else 0) -
+    (if v = b k then 1 else 0)
 
 variable [Fintype K]
 
@@ -223,7 +226,7 @@ theorem exists_collapse {V : Type} [Fintype V] (L : FinComplex V) {K : Type} [Fi
     toSpace_pos hv
   have hsub : ∀ z ∈ L'.space, z ∈ L.space := fun _ ⟨h1, h2, s, hs, h3⟩ ↦ ⟨h1, h2, s, hs.1, h3⟩
   let i : C(L'.space, L.space) :=
-    ⟨fun z ↦ ⟨z.1, hsub z.1 z.2⟩, continuous_subtype_val.subtype_mk _⟩
+    ⟨fun z ↦ ⟨z.1, hsub z.1 z.2⟩, continuous_subtype_val.subtype_mk fun z ↦ hsub z.1 z.2⟩
   refine ⟨L', fun s hs ↦ (h4 s hs.1).resolve_right fun ⟨k, hk⟩ ↦ hs.2 k hk, ⟨⟨r, i, ?_, ?_⟩⟩⟩
   · refine homotopic_of_common_face _ _ fun z ↦ ?_
     obtain ⟨t, ht, h1, h2⟩ := (hpush z.1 z.2).2

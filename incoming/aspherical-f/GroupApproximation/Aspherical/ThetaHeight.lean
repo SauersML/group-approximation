@@ -4,11 +4,12 @@ import GroupApproximation.Aspherical.ThetaLocal
 /-!
 # The height on the covering of `Theta`
 
-`phase` is the map from `Theta` to the circle, whose fibre over `1` is `W`. This file lifts it to the covering `E` of
-`Theta` (`exists_level`): there is a function `k : E → ℝ` with `exp (2 π i k) = phase`, the group changes `k` by the
-homomorphism `χ`, and `k` is `l a` at the vertex `y` in the sheet `a` of the covering complex.
+`phase` is the map from `Theta` to the circle, whose fibre over `1` is `W`, and `dir y` is the direction of the pair of
+`y`. This file lifts such maps `h` to the covering `E` of `Theta` (`exists_level`): there is a function `k : E → ℝ` with
+`exp (2 π i k) = h`, the group changes `k` by a homomorphism `χ` that is known on the generators, and `k` is `l a` at the
+vertex `y` in the sheet `a` of the covering complex.
 
-That the group changes `k` by `χ` and by nothing else is checked on generators. For the generator of a circle this is
+The homomorphism is computed on the generators. For the generator of a circle this is
 the turn of that circle. For the elements of `Γ` go along the edges of the complex: the difference is a homomorphism
 that is a coboundary on the edges, and because the transport is full it vanishes (`coboundary`).
 -/
@@ -436,14 +437,75 @@ theorem phase_sub {x : S.Theta} {u : V → ℝ} (hx : x.1 = S.lam u) (h0 : ∀ w
     · rw [hl y (hin y h1) w (hin w h2) (S.adj_of_near x.2 h1 h2 hyw), Int.cast_zero, mul_zero]
   rw [S.phase_eq γ l x h1, S.hAt_of_pos γ l hr, hs, turn_zero]
 
-/-! ## 5. The height -/
+/-! ## 5. Functions from `Theta` to the circle, and their heights -/
 
-/-- **The height on the covering of `Theta`.** -/
-theorem exists_level [DecidableEq V] [Nonempty V] {χ : γ.Cgrp →* Multiplicative ℤ} (hf : γ.transport.Full)
-    (hG : ∀ a, χ (γ.ofG a) = l a) (hT : ∀ y, χ (γ.t y) = Multiplicative.ofAdd 1) {E : Type} [TopologicalSpace E]
-    [MulAction γ.Cgrp E] {p : E → S.Theta} (hE : IsThetaCover S γ p) :
-    ∃ k : E → ℝ, Continuous k ∧ (∀ e, turn (k e) = S.phase γ l (p e)) ∧
-      (∀ c e, k (c • e) = k e + (Multiplicative.toAdd (χ c) : ℤ)) ∧
+/-- What is needed of a function `h` from `Theta` to the circle: `h` turns `m y` times with the circle of `y`, and on the
+copy of the complex it is `1` at the vertices and turns `l (g y z)` times along the edge from `y` to `z`. -/
+structure Circ (h : S.Theta → ℂ) (m : V → ℤ) : Prop where
+  cont : Continuous h
+  norm : ∀ x, ‖h x‖ = 1
+  rot : ∀ (x x' : S.Theta) (a : V → ℝ), x'.1 = S.rot a x.1 → h x' = turn (∑ y, a y * m y) * h x
+  vert : ∀ (x : S.Theta) (u : V → ℝ) (y : V), x.1 = S.lam u → (∀ w, 0 ≤ u w) → (∀ w, w ≠ y → u w = 0) →
+    0 < u y → h x = 1
+  edge : ∀ (x : S.Theta) (u : V → ℝ) (y z : V), x.1 = S.lam u → G.Adj y z → (∀ w, 0 ≤ u w) →
+    (∀ w, w ≠ y → w ≠ z → u w = 0) → (0 < u y ∨ 0 < u z) → h x = turn (S.nwt z x.1 * γ.zeta l y z)
+
+theorem circ_phase : S.Circ γ l (S.phase γ l) fun _ ↦ 1 where
+  cont := S.continuous_phase γ l
+  norm := S.norm_phase γ l
+  rot x x' a h := by
+    rw [S.phase_rot γ l h]
+    simp only [Int.cast_one, mul_one]
+  vert x u y hx h0 hne hpos := by
+    refine S.phase_sub γ l hx h0 (V₁ := {y}) (fun w hw ↦ not_not.1 fun h ↦ hw (hne w h)) fun a ha b hb hab ↦ ?_
+    exact absurd ((show a = y from ha).trans (show b = y from hb).symm) hab.ne
+  edge _ _ _ _ hx hyz h0 hne hpos := S.phase_edge γ l hx hyz h0 hne hpos
+
+/-- The direction of the pair of `y`. -/
+def dir (y : V) (x : S.Theta) : ℂ := S.om y x.1 / (‖S.om y x.1‖ : ℂ)
+
+omit [Fintype V] in
+theorem dir_of_pos {y : V} {x : S.Theta} (h : ∃ r : ℝ, 0 < r ∧ S.om y x.1 = r) : S.dir y x = 1 := by
+  obtain ⟨r, hr, e⟩ := h
+  rw [dir, e, Complex.norm_real, Real.norm_of_nonneg hr.le, div_self (Complex.ofReal_ne_zero.2 hr.ne')]
+
+omit [Fintype V] in
+theorem dir_rot {y : V} {x x' : S.Theta} {a : V → ℝ} (h : x'.1 = S.rot a x.1) :
+    S.dir y x' = turn (a y) * S.dir y x := by
+  rw [dir, h, S.norm_om_rot, S.om_rot_apply, mul_div_assoc]
+  rfl
+
+theorem circ_dir [DecidableEq V] (y₀ : V) : S.Circ γ 1 (S.dir y₀) (Pi.single y₀ 1) where
+  cont := ((S.om_continuous y₀).comp continuous_subtype_val).div (Complex.continuous_ofReal.comp
+    ((S.om_continuous y₀).comp continuous_subtype_val).norm) fun x ↦
+      Complex.ofReal_ne_zero.2 (S.norm_om_pos y₀ x).ne'
+  norm x := by
+    rw [dir, norm_div, Complex.norm_real, norm_norm]
+    exact div_self (S.norm_om_pos y₀ x).ne'
+  rot x x' a h := by
+    have h1 : ∑ y, a y * ((Pi.single y₀ 1 : V → ℤ) y : ℝ) = a y₀ := by
+      rw [Fintype.sum_eq_single y₀ fun w hw ↦ by rw [Pi.single_eq_of_ne hw, Int.cast_zero, mul_zero],
+        Pi.single_eq_same, Int.cast_one, mul_one]
+    rw [h1]
+    exact S.dir_rot h
+  vert x u y hx h0 _ _ := S.dir_of_pos (by
+    rw [hx]
+    exact S.om_lam_pos h0 y₀)
+  edge x u y z hx _ h0 _ _ := by
+    have h1 : γ.zeta 1 y z = 0 := rfl
+    rw [h1, Int.cast_zero, mul_zero, turn_zero]
+    refine S.dir_of_pos ?_
+    rw [hx]
+    exact S.om_lam_pos h0 y₀
+
+/-- **The height of a function to the circle, on the covering of `Theta`.** It is a function to the real line, the group
+changes it by the numbers `m` and `l`, and it is `l a` at the vertices in the sheet `a`. -/
+theorem exists_level [DecidableEq V] [Nonempty V] {h : S.Theta → ℂ} {m : V → ℤ} (hh : S.Circ γ l h m)
+    (hf : γ.transport.Full) {E : Type} [TopologicalSpace E] [MulAction γ.Cgrp E] {p : E → S.Theta}
+    (hE : IsThetaCover S γ p) :
+    ∃ (k : E → ℝ) (χ : γ.Cgrp →* Multiplicative ℤ), Continuous k ∧ (∀ e, turn (k e) = h (p e)) ∧
+      (∀ c e, k (c • e) = k e + (Multiplicative.toAdd (χ c) : ℤ)) ∧ (∀ a, χ (γ.ofG a) = l a) ∧
+      (∀ y, χ (γ.t y) = Multiplicative.ofAdd (m y)) ∧
       ∃ q : C(Realization (γ.cover ⊤ Set.univ), E), (∀ ξ, (p (q ξ) : S.U → ℝ) = S.lam (Voltage.push ξ.1)) ∧
         (∀ (a : Γ) (ξ ξ' : Realization (γ.cover ⊤ Set.univ)),
           (∀ b : (⊤ : Subgroup Γ) × (Set.univ : Set V),
@@ -453,23 +515,19 @@ theorem exists_level [DecidableEq V] [Nonempty V] {χ : γ.Cgrp →* Multiplicat
   haveI := hE.point.simplyConnected
   haveI := S.locallyPathConnected_Theta
   haveI := locallyPathConnected_of_cover cov
-  obtain ⟨k, hk, hkh⟩ : ∃ k : E → ℝ, Continuous k ∧ ∀ e, turn (k e) = S.phase γ l (p e) :=
-    exists_height ((S.continuous_phase γ l).comp cov.continuous) fun e ↦ S.norm_phase γ l (p e)
-  obtain ⟨χ', hχ'⟩ := exists_char (h := S.phase γ l) hE.covering hk hkh
+  obtain ⟨k, hk, hkh⟩ : ∃ k : E → ℝ, Continuous k ∧ ∀ e, turn (k e) = h (p e) :=
+    exists_height (hh.cont.comp cov.continuous) fun e ↦ hh.norm (p e)
+  obtain ⟨χ', hχ'⟩ := exists_char (h := h) hE.covering hk hkh
   obtain ⟨q, hq, hqa⟩ := hE.base
   have hom : ∀ a y z, z ≠ y → S.om z (p (q (γ.pt a y))).1 = 1 := fun a y z hz ↦ by
     rw [hq]
     exact S.om_lam_zero (γ.push_pt_of_ne a hz)
-  have htop : ∀ a y, ‖S.om y (p (q (γ.pt a y))).1‖ ≤ 1 / 2 := fun a y ↦ by
-    rw [hq, S.norm_om_lam_top ((γ.push_pt_self a y).trans (γ.norm_push_pt a y).symm)
-      (by rw [γ.push_pt_self]; exact one_pos)]
-    norm_num
   -- along an edge
   have hedge : ∀ y z, G.Adj y z → k (q (γ.pt (γ.g y z) z)) = k (q (γ.pt 1 y)) + γ.zeta l y z := by
     intro y z hyz
-    have hph : ∀ s : unitInterval, S.phase γ l (p (q (γ.edgePath hyz s))) =
+    have hph : ∀ s : unitInterval, h (p (q (γ.edgePath hyz s))) =
         turn (S.nwt z (p (q (γ.edgePath hyz s))).1 * γ.zeta l y z) := fun s ↦
-      S.phase_edge γ l (hq _) hyz (γ.push_edge_nonneg hyz s) (fun w ↦ γ.push_edge_of_ne hyz s) (by
+      hh.edge _ _ y z (hq _) hyz (γ.push_edge_nonneg hyz s) (fun w ↦ γ.push_edge_of_ne hyz s) (by
         rw [γ.push_edge_left, γ.push_edge_right]
         rcases le_total (s : ℝ) (1 / 2) with h | h
         · exact Or.inl (by linarith)
@@ -541,39 +599,37 @@ theorem exists_level [DecidableEq V] [Nonempty V] {χ : γ.Cgrp →* Multiplicat
     have h2 : (0 : ℝ) = k (q (γ.pt 1 y)) - k (q (γ.pt 1 y₀)) := congrArg Multiplicative.toAdd h1
     linarith
   -- the circles
-  have hcirc : ∀ y, χ' (γ.t y) = Multiplicative.ofAdd 1 := fun y ↦ by
+  have htop : ∀ a y, ‖S.om y (p (q (γ.pt a y))).1‖ ≤ 1 / 2 := fun a y ↦ by
+    rw [hq, S.norm_om_lam_top ((γ.push_pt_self a y).trans (γ.norm_push_pt a y).symm)
+      (by rw [γ.push_pt_self]; exact one_pos)]
+    norm_num
+  have hcirc : ∀ y, χ' (γ.t y) = Multiplicative.ofAdd (m y) := fun y ↦ by
     obtain ⟨c, Q, hQ0, hQ, hQ1⟩ := hE.turn (q (γ.pt 1 y)) y (htop 1 y)
-    have h1 : ∀ s : ℝ, turn (k (Q s) - k (Q 0) - s) = 1 := fun s ↦ by
-      have h2 : S.phase γ l (p (Q s)) = turn (∑ w, (Pi.single y s : V → ℝ) w) *
-          S.phase γ l (p (q (γ.pt 1 y))) :=
-        S.phase_rot γ l (hQ s)
-      rw [Finset.sum_pi_single' y s Finset.univ, if_pos (Finset.mem_univ y), ← hkh, ← hkh, ← turn_add] at h2
+    have h1 : ∀ s : ℝ, turn (k (Q s) - k (Q 0) - s * m y) = 1 := fun s ↦ by
+      have h2 := hh.rot _ _ _ (hQ s)
+      have h3 : ∑ w, (Pi.single y s : V → ℝ) w * (m w : ℝ) = s * m y := by
+        rw [Fintype.sum_eq_single y fun w hw ↦ by rw [Pi.single_eq_of_ne hw, zero_mul], Pi.single_eq_same]
+      rw [h3, ← hkh, ← hkh, ← turn_add] at h2
       obtain ⟨n, hn⟩ := turn_eq_turn h2
       refine turn_eq_one_iff.2 ⟨n, ?_⟩
       rw [← hn, hQ0]
       ring
-    have h3 : k (Q 1) - k (Q 0) - 1 = k (Q 0) - k (Q 0) - 0 := eq_of_turn_eq_one
-      (((hk.comp Q.continuous).sub continuous_const).sub continuous_id) h1 1 0
+    have h3 : k (Q 1) - k (Q 0) - 1 * m y = k (Q 0) - k (Q 0) - 0 * m y := eq_of_turn_eq_one
+      (((hk.comp Q.continuous).sub continuous_const).sub (continuous_id.mul continuous_const)) h1 1 0
     have h4 : χ' (c * γ.t y * c⁻¹) = χ' (γ.t y) := by
       rw [map_mul, map_mul, map_inv, mul_comm (χ' c), mul_inv_cancel_right]
     rw [hQ1, hQ0, hχ', h4] at h3
-    have h5 : ((Multiplicative.toAdd (χ' (γ.t y)) : ℤ) : ℝ) = 1 := by linarith
-    have h6 : (Multiplicative.toAdd (χ' (γ.t y)) : ℤ) = 1 := by exact_mod_cast h5
+    have h5 : ((Multiplicative.toAdd (χ' (γ.t y)) : ℤ) : ℝ) = m y := by linarith
+    have h6 : (Multiplicative.toAdd (χ' (γ.t y)) : ℤ) = m y := by exact_mod_cast h5
     exact Multiplicative.toAdd.injective h6
-  have hχ : χ' = χ := γ.hom_ext (fun a ↦ (hΓ a).trans (hG a).symm) fun y ↦ (hcirc y).trans (hT y).symm
-  subst hχ
   -- normalize
   have hint : turn (k (q (γ.pt 1 y₀))) = 1 := by
-    have h1 : ∀ w, ∃ r : ℝ, 0 < r ∧ S.om w (p (q (γ.pt 1 y₀))).1 = r := fun w ↦ by
-      rw [hq]
-      exact S.om_lam_pos (γ.push_pt_nonneg 1 y₀) w
-    have h2 : ∑ w, S.nwt w (p (q (γ.pt 1 y₀))).1 * (γ.zeta l y₀ w : ℝ) = 0 := Finset.sum_eq_zero fun w _ ↦ by
-      by_cases hw : w = y₀
-      · rw [hw, γ.zeta_self, Int.cast_zero, mul_zero]
-      · rw [S.nwt_eq_zero (hom 1 y₀ w hw), zero_mul]
-    rw [hkh, S.phase_eq γ l _ (htop 1 y₀), S.hAt_of_pos γ l h1, h2, turn_zero]
-  refine ⟨fun e ↦ k e - k (q (γ.pt 1 y₀)), hk.sub continuous_const, fun e ↦ ?_, fun c e ↦ ?_, q, hq, hqa,
-    fun a y ↦ ?_⟩
+    rw [hkh]
+    exact hh.vert _ _ y₀ (hq _) (γ.push_pt_nonneg 1 y₀) (fun w hw ↦ γ.push_pt_of_ne 1 hw) (by
+      rw [γ.push_pt_self]
+      exact one_pos)
+  refine ⟨fun e ↦ k e - k (q (γ.pt 1 y₀)), χ', hk.sub continuous_const, fun e ↦ ?_, fun c e ↦ ?_, hΓ, hcirc, q, hq,
+    hqa, fun a y ↦ ?_⟩
   · have h1 := turn_add (k e - k (q (γ.pt 1 y₀))) (k (q (γ.pt 1 y₀)))
     rw [sub_add_cancel, hint, mul_one] at h1
     exact h1.symm.trans (hkh e)

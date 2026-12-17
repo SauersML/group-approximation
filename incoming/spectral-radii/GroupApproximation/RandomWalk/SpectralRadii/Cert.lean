@@ -237,7 +237,7 @@ theorem cert (L : ∀ i, Law (M i)) {w : Bool → ℝ} (hw : ∀ i, 0 < w i)
         _ ≤ lam * fw φ (wd x) := mul_le_mul_of_nonneg_right (hl i) hF
 
 /-- The points `w i` of `converse` give equality in `cert`. -/
-theorem weight_identity {a b w v X Y t : ℝ} (hw : 0 < w) (hv : 0 < v) (hX : 0 < X) (hY : 0 < Y)
+theorem weight_identity {a b w v X Y t : ℝ} (hw : 0 < w) (hv : 0 < v) (hY : 0 < Y)
     (ht : 0 < t) (h1 : w * X = a * t) (h2 : v * Y = b * t) :
     a / w + b * ((1 - 1 / Y) / v) = (X + Y - 1) / t := by
   have e1 : a / w = X / t := by rw [div_eq_div_iff hw.ne' ht.ne']; linarith
@@ -265,10 +265,8 @@ theorem converse_weights (L : ∀ i, Law (M i)) {z : ℝ} (hz : 0 < z)
   have hP0 : (gf (L false) (w false) + gf (L true) (w true) - 1) /
       (z * gf (mix L α hα hs) z) = 1 / z := by
     rw [← h4, div_eq_div_iff ht0.ne' hz.ne']; ring
-  have i1 := weight_identity (hw0 false) (hw0 true) (one_pos.trans_le (hY false))
-    (one_pos.trans_le (hY true)) ht0 (h3 false) (h3 true)
-  have i2 := weight_identity (hw0 true) (hw0 false) (one_pos.trans_le (hY true))
-    (one_pos.trans_le (hY false)) ht0 (h3 true) (h3 false)
+  have i1 := weight_identity (hw0 false) (hw0 true) (one_pos.trans_le (hY true)) ht0 (h3 false) (h3 true)
+  have i2 := weight_identity (hw0 true) (hw0 false) (one_pos.trans_le (hY false)) ht0 (h3 true) (h3 false)
   rw [add_comm (gf (L true) (w true))] at i2
   rw [hP0] at i1 i2
   exact ⟨w, h1, h2, hY, by rw [h3, h4], i1, i2⟩

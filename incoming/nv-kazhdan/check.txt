@@ -1,4 +1,4 @@
-# nv-kazhdan, 2026-12-16 19:04: nV has (T): third round
+# nv-kazhdan, 2026-12-16 19:40: nV has (T): credits, no change of proofs
 GroupApproximation.BrinKazhdan.Local GroupApproximation.BrinKazhdan.exists_local_contraction
 GroupApproximation.BrinKazhdan.Spread GroupApproximation.BrinKazhdan.exists_invariant_near
 GroupApproximation.BrinKazhdan.Brick GroupApproximation.BrinKazhdan.exists_depth

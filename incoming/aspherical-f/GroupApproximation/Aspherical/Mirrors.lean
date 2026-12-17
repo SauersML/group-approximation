@@ -127,6 +127,7 @@ theorem stretch_apply {x : G → ℝ} (h : 9 / 10 ≤ ‖x‖) (v : G) : stretch
   unfold stretch st
   rw [max_eq_left h]
 
+omit [Fintype G] in
 theorem unstretch_apply (ρ : ℝ) (c : G → ℝ) (v : G) : unstretch ρ c v = un ρ (c v) := rfl
 
 theorem continuous_stretch : Continuous fun x : G → ℝ => stretch x := by
@@ -138,6 +139,7 @@ theorem continuous_stretch : Continuous fun x : G → ℝ => stretch x := by
   have h2 : (9 / 10 : ℝ) ≤ max ‖x‖ (9 / 10) := le_max_right _ _
   exact (by linarith : (0 : ℝ) < 5 * (max ‖x‖ (9 / 10) - 4 / 5)).ne'
 
+omit [Fintype G] in
 theorem continuous_unstretch : Continuous fun p : ℝ × (G → ℝ) => unstretch p.1 p.2 := by
   refine continuous_pi fun v => ?_
   show Continuous fun p : ℝ × (G → ℝ) => min (p.2 v) (4 / 5) + max 0 (p.2 v - 4 / 5) * (5 * (p.1 - 4 / 5))
@@ -163,6 +165,7 @@ theorem stretch_one [Nonempty G] {x : G → ℝ} (h0 : ∀ v, 0 ≤ x v) (h : 9 
 theorem stretch_low {x : G → ℝ} (h : 9 / 10 ≤ ‖x‖) {v : G} (hv : x v ≤ 4 / 5) : stretch x v = x v := by
   rw [stretch_apply h, st_low hv]
 
+omit [Fintype G] in
 theorem unstretch_nonneg {c : G → ℝ} (hc : InCube c) {ρ : ℝ} (hρ : 9 / 10 ≤ ρ) (v : G) : 0 ≤ unstretch ρ c v :=
   (un_range hρ (hc v).1 (hc v).2).1
 
@@ -180,6 +183,7 @@ theorem stretch_unstretch {c : G → ℝ} (hc : InCube c) (h1 : ∃ v, c v = 1) 
 
 /-! ## The weights and the mirror functions -/
 
+omit [Fintype G] in
 theorem continuous_sc : Continuous fun x : G → ℝ => sc x :=
   continuous_pi fun v => continuous_scale.comp (continuous_apply v)
 

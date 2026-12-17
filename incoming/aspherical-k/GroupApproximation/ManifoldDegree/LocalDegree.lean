@@ -16,12 +16,12 @@ No relative homology and no orientation is used.
   targets.
 * `eq_zero_of_loc_eq_zero`: if the local class of `a` is zero at one point, then `a = 0`.
 
-The second statement is Hatcher, *Algebraic Topology*, Theorem 3.26 (b) and Lemma 3.27, in another
-form.  If the local class is zero at one point, then by the first statement at all points.  So every
-point has a compact neighbourhood `C` in a ball such that `a` comes from `M ∖ C`.  Finitely many `C`
-cover `M`, and by Mayer-Vietoris `a` comes from the complement of their union, which is empty.  Each
-step uses that `H_{k+1}(M ∖ D) → H_{k+1}(M)` is injective for a compact `D` inside a ball, because
-an open subset of `E` has no homology in degree `k + 1` if its complement is compact.
+The second statement is contained in Hatcher, *Algebraic Topology*, Theorem 3.26 (a) and (b), in
+another form. If the local class is zero at one point, then by the first statement at all points.
+So every point has a compact neighbourhood `C` in a ball such that `a` comes from `M ∖ C`. Finitely
+many `C` cover `M`, and by Mayer-Vietoris `a` comes from the complement of their union, which is
+empty. Each step uses that `H_{k+1}(M ∖ D) → H_{k+1}(M)` is injective for a compact `D` inside a
+ball, because an open subset of `E` has no homology in degree `k + 1` if its complement is compact.
 
 No human expert has reviewed this.
 -/

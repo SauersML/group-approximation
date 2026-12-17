@@ -37,7 +37,7 @@ theorem ev_const (T : Transport X G) (x : X) : T.ev (ContinuousMap.const I x) = 
 /-- Another choice of coordinates: values at the two ends are multiplied in. -/
 def gauge (T : Transport X G) (g : X → G) : Transport X G where
   hol {x y} p := g x * T.hol p * (g y)⁻¹
-  hol_trans {x y z} p q := by
+  hol_trans _ _ := by
     rw [T.hol_trans]
     group
   hol_congr {x y _ _} h := congrArg (fun a ↦ g x * a * (g y)⁻¹) (T.hol_congr h)
@@ -553,7 +553,8 @@ theorem homotopic_refl_of_conj {x y : X} (u : Path y x) (p : Path x x)
 
 /-- The transport with values in the loops at `b` that belongs to the choice of a path from `b` to
 every point. -/
-noncomputable def loopTransport {b : X} (k : ∀ x, Path b x) : Transport X (FundamentalGroup X b)ᵐᵒᵖ where
+noncomputable def loopTransport {b : X} (k : ∀ x, Path b x) :
+    Transport X (FundamentalGroup X b)ᵐᵒᵖ where
   hol {x y} p := MulOpposite.op (FundamentalGroup.fromPath
     (((Path.Homotopic.Quotient.mk (k x)).trans (Path.Homotopic.Quotient.mk p)).trans
       (Path.Homotopic.Quotient.mk (k y)).symm))

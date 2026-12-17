@@ -71,8 +71,8 @@ theorem exists_finComplex_card_le_three {S R : Type} [Fintype S] [Fintype R]
     have h2' : (join r 0 0 f.2 : Ambient S R) ∈ c := hsc _ h2
     have h3' : (((F.lab r f).2, 0) : Ambient S R) ∈ c := hsc _ h3
     rcases hc with ⟨d, -, rfl⟩ | ⟨r', g, -, rfl⟩ | ⟨r', g, hg, rfl⟩
-    · exact absurd h1' (Frame.join_notMem_edge zero_lt_one)
-    · exact absurd h3' Frame.flat_notMem_plate
+    · exact absurd h1' (join_notMem_edge zero_lt_one)
+    · exact absurd h3' flat_notMem_plate
     · obtain ⟨hr, h4⟩ := Frame.join_mem_joint zero_lt_one h1'
       obtain ⟨-, h5⟩ := Frame.join_mem_joint zero_lt_one h2'
       subst hr
@@ -129,7 +129,7 @@ theorem exists_finComplex_card_le_three {S R : Type} [Fintype S] [Fintype R]
         Finset.mem_insert.mpr (h'.imp_right Finset.mem_singleton.mpr))
     obtain ⟨c, hc, hsc⟩ := (hL s).mp hs
     rcases hc with ⟨d, hd, rfl⟩ | ⟨r, f, hf, rfl⟩ | ⟨r, f, hf, rfl⟩
-    · exact Or.inl (hcard _ _ _ fun v hv ↦
+    · exact Or.inl (hcard (d.1, 0) (d.2, 0) (d.2, 0) fun v hv ↦
         (Frame.vert_edge hd v.2 (hsc v hv)).imp_right Or.inl)
     · exact Or.inl (hcard _ _ _ fun v hv ↦ Frame.vert_plate hf v.2 (hsc v hv))
     · rcases F.lab_mem r f hf with hl | hl
@@ -138,29 +138,32 @@ theorem exists_finComplex_card_le_three {S R : Type} [Fintype S] [Fintype R]
         rw [hl] at h
         exact h.imp_right fun h' ↦ h'.imp_right fun h'' ↦ h''.elim id id
       · let k : T := ⟨⟨r, f⟩, hf, hl⟩
-        have hv4 := fun v hv ↦ Frame.vert_joint hf (Subtype.prop v) (hsc v hv)
+        have hv4 := fun (v : F.verts) (hv : v ∈ s) ↦ Frame.vert_joint hf v.2 (hsc v hv)
         by_cases h1 : p k ∈ s
         · by_cases h2 : q k ∈ s
           · by_cases h3 : b k ∈ s
             · exact Or.inr ⟨k, h1, h2, h3⟩
-            · refine Or.inl (hcard _ _ _ fun v hv ↦ ?_)
+            · refine Or.inl (hcard (join r 0 0 f.1) (join r 0 0 f.2) ((F.lab r f).1, 0)
+                fun v hv ↦ ?_)
               rcases hv4 v hv with h | h | h | h
               · exact Or.inl h
               · exact Or.inr (Or.inl h)
               · exact Or.inr (Or.inr h)
               · have hvb : v = b k := Subtype.ext h
-                exact absurd (hvb ▸ hv) h3
-          · refine Or.inl (hcard _ _ _ fun v hv ↦ ?_)
+                exact (h3 (hvb ▸ hv)).elim
+          · refine Or.inl (hcard (join r 0 0 f.1) ((F.lab r f).1, 0) ((F.lab r f).2, 0)
+              fun v hv ↦ ?_)
             rcases hv4 v hv with h | h | h | h
             · exact Or.inl h
             · have hvq : v = q k := Subtype.ext h
-              exact absurd (hvq ▸ hv) h2
+              exact (h2 (hvq ▸ hv)).elim
             · exact Or.inr (Or.inl h)
             · exact Or.inr (Or.inr h)
-        · refine Or.inl (hcard _ _ _ fun v hv ↦ ?_)
+        · refine Or.inl (hcard (join r 0 0 f.2) ((F.lab r f).1, 0) ((F.lab r f).2, 0)
+            fun v hv ↦ ?_)
           rcases hv4 v hv with h | h | h | h
           · have hvp : v = p k := Subtype.ext h
-            exact absurd (hvp ▸ hv) h1
+            exact (h1 (hvp ▸ hv)).elim
           · exact Or.inl h
           · exact Or.inr (Or.inl h)
           · exact Or.inr (Or.inr h)

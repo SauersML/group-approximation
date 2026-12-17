@@ -85,6 +85,14 @@ theorem mem_edge {Q : Set (S → ℝ × ℝ)} {z : Ambient S R} : z ∈ edge R Q
   · rintro ⟨x, hx, rfl⟩
     exact ⟨hx, rfl⟩
 
+theorem flat_mem_edge {a : (S → ℝ × ℝ) × (S → ℝ × ℝ)} {x : S → ℝ × ℝ} :
+    ((x, 0) : Ambient S R) ∈ edge R (segment ℝ a.1 a.2) ↔ x ∈ segment ℝ a.1 a.2 := by
+  rw [mem_edge]
+  constructor
+  · rintro ⟨y, hy, h⟩
+    rwa [show x = y from congrArg Prod.fst h]
+  · exact fun h ↦ ⟨x, h, rfl⟩
+
 variable [DecidableEq R]
 
 theorem mem_plate {r : R} {D : Set (ℝ × ℝ)} {z : Ambient S R} :
@@ -134,6 +142,27 @@ theorem join_eq_flat {r : R} {s : ℝ} {x y : S → ℝ × ℝ} {p : ℝ × ℝ}
 theorem join_zero_eq (r : R) (x y : S → ℝ × ℝ) (p : ℝ × ℝ) : join r 0 x p = join r 0 y p := by
   rw [join_zero, join_zero]
 
+theorem flat_notMem_plate {r : R} {D : Set (ℝ × ℝ)} {x : S → ℝ × ℝ} :
+    ((x, 0) : Ambient S R) ∉ plate S r D := by
+  rw [mem_plate]
+  rintro ⟨p, -, h⟩
+  exact zero_ne_one (join_eq_flat h.symm).1
+
+theorem join_notMem_edge {r : R} {Q : Set (S → ℝ × ℝ)} {s : ℝ} (hs : s < 1) {x : S → ℝ × ℝ}
+    {p : ℝ × ℝ} : join r s x p ∉ edge R Q := by
+  rw [mem_edge]
+  rintro ⟨y, -, h⟩
+  exact hs.ne (join_eq_flat h).1
+
+theorem join_mem_plate {r r' : R} {D : Set (ℝ × ℝ)} {s : ℝ} (hs : s < 1) {x : S → ℝ × ℝ}
+    {p : ℝ × ℝ} (h : join r s x p ∈ plate S r' D) : r = r' ∧ s = 0 ∧ p ∈ D := by
+  obtain ⟨p', hp', h'⟩ := mem_plate.mp h
+  obtain ⟨h1, h2, h3⟩ := join_inj h' hs
+  exact ⟨h1, h2, by rwa [h3]⟩
+
+theorem disc_mem_plate {r : R} {D : Set (ℝ × ℝ)} {p : ℝ × ℝ} (hp : p ∈ D) :
+    (join r 0 0 p : Ambient S R) ∈ plate S r D := mem_plate.mpr ⟨p, hp, rfl⟩
+
 end Points
 
 /-! ## The cells -/
@@ -163,20 +192,6 @@ theorem mem_joint {r : R} {f : (ℝ × ℝ) × (ℝ × ℝ)} {z : Ambient S R} :
 
 /-! ### Which corners lie in which cells -/
 
-theorem flat_mem_edge {a : (S → ℝ × ℝ) × (S → ℝ × ℝ)} {x : S → ℝ × ℝ} :
-    ((x, 0) : Ambient S R) ∈ edge R (segment ℝ a.1 a.2) ↔ x ∈ segment ℝ a.1 a.2 := by
-  rw [mem_edge]
-  constructor
-  · rintro ⟨y, hy, h⟩
-    rwa [show x = y from congrArg Prod.fst h]
-  · exact fun h ↦ ⟨x, h, rfl⟩
-
-theorem flat_notMem_plate {r : R} {D : Set (ℝ × ℝ)} {x : S → ℝ × ℝ} :
-    ((x, 0) : Ambient S R) ∉ plate S r D := by
-  rw [mem_plate]
-  rintro ⟨p, -, h⟩
-  exact zero_ne_one (join_eq_flat h.symm).1
-
 theorem flat_mem_joint {r : R} {f : (ℝ × ℝ) × (ℝ × ℝ)} {x : S → ℝ × ℝ} :
     ((x, 0) : Ambient S R) ∈ F.joint r f ↔ x ∈ segment ℝ (F.lab r f).1 (F.lab r f).2 := by
   rw [mem_joint]
@@ -186,26 +201,11 @@ theorem flat_mem_joint {r : R} {f : (ℝ × ℝ) × (ℝ × ℝ)} {x : S → ℝ
   · exact fun h ↦ ⟨1, x, f.1, zero_le_one, le_rfl, h, left_mem_segment ℝ _ _,
       (join_one r x f.1).symm⟩
 
-theorem join_notMem_edge {r : R} {Q : Set (S → ℝ × ℝ)} {s : ℝ} (hs : s < 1) {x : S → ℝ × ℝ}
-    {p : ℝ × ℝ} : join r s x p ∉ edge R Q := by
-  rw [mem_edge]
-  rintro ⟨y, -, h⟩
-  exact hs.ne (join_eq_flat h).1
-
-theorem join_mem_plate {r r' : R} {D : Set (ℝ × ℝ)} {s : ℝ} (hs : s < 1) {x : S → ℝ × ℝ}
-    {p : ℝ × ℝ} (h : join r s x p ∈ plate S r' D) : r = r' ∧ s = 0 ∧ p ∈ D := by
-  obtain ⟨p', hp', h'⟩ := mem_plate.mp h
-  obtain ⟨h1, h2, h3⟩ := join_inj h' hs
-  exact ⟨h1, h2, by rwa [h3]⟩
-
 theorem join_mem_joint {r r' : R} {f : (ℝ × ℝ) × (ℝ × ℝ)} {s : ℝ} (hs : s < 1) {x : S → ℝ × ℝ}
     {p : ℝ × ℝ} (h : join r s x p ∈ F.joint r' f) : r = r' ∧ p ∈ segment ℝ f.1 f.2 := by
   obtain ⟨s', x', p', -, -, -, hp', h'⟩ := mem_joint.mp h
   obtain ⟨h1, -, h3⟩ := join_inj h' hs
   exact ⟨h1, by rwa [h3]⟩
-
-theorem disc_mem_plate {r : R} {D : Set (ℝ × ℝ)} {p : ℝ × ℝ} (hp : p ∈ D) :
-    (join r 0 0 p : Ambient S R) ∈ plate S r D := mem_plate.mpr ⟨p, hp, rfl⟩
 
 theorem disc_mem_joint {r : R} {f : (ℝ × ℝ) × (ℝ × ℝ)} {p : ℝ × ℝ} (hp : p ∈ segment ℝ f.1 f.2) :
     (join r 0 0 p : Ambient S R) ∈ F.joint r f :=

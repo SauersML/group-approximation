@@ -239,11 +239,22 @@ instance : Countable (thomG0 ℤ) := by
   infer_instance
 
 instance : PolishSpace (thomG0 Zhat) := by
-  haveI : PolishSpace (Matrix (Fin 5) (Fin 5) Zhat) :=
-    inferInstanceAs (PolishSpace (Fin 5 → Fin 5 → Zhat))
-  haveI : PolishSpace (Matrix.SpecialLinearGroup (Fin 5) Zhat) :=
-    (Matrix.SpecialLinearGroup.isClosedEmbedding_val (n := Fin 5) (R := Zhat)).polishSpace
-  exact (isClosed_thomG0 Zhat).isClosedEmbedding_subtypeVal.polishSpace
+  haveI : ∀ n : ℕ, TopologicalSpace.IsCompletelyMetrizableSpace (ZMod (n + 1)) :=
+    fun _ ↦ TopologicalSpace.IsCompletelyMetrizableSpace.discrete
+  haveI : TopologicalSpace.IsCompletelyMetrizableSpace Zhat :=
+    TopologicalSpace.IsCompletelyMetrizableSpace.pi_countable
+  haveI : TopologicalSpace.IsCompletelyMetrizableSpace (Fin 5 → Zhat) :=
+    TopologicalSpace.IsCompletelyMetrizableSpace.pi_countable
+  haveI : TopologicalSpace.IsCompletelyMetrizableSpace (Matrix (Fin 5) (Fin 5) Zhat) :=
+    TopologicalSpace.IsCompletelyMetrizableSpace.pi_countable (X := fun _ : Fin 5 ↦ Fin 5 → Zhat)
+  haveI : TopologicalSpace.IsCompletelyMetrizableSpace
+      (Matrix.SpecialLinearGroup (Fin 5) Zhat) :=
+    (Matrix.SpecialLinearGroup.isClosedEmbedding_val (n := Fin 5)
+      (R := Zhat)).IsCompletelyMetrizableSpace
+  haveI : TopologicalSpace.IsCompletelyMetrizableSpace (thomG0 Zhat) :=
+    (isClosed_thomG0 Zhat).isClosedEmbedding_subtypeVal.IsCompletelyMetrizableSpace
+  haveI : SecondCountableTopology (thomG0 Zhat) := inferInstance
+  infer_instance
 
 /-- **The section conjecture of Bowen and Burton is false.** There are a locally compact second
 countable group `G`, a free action of `G` on a standard probability space which preserves the

@@ -55,9 +55,7 @@ theorem fits_answers_iff (D : Description k) (t : ℕ) :
     by_cases hd : encode q < t
     · rw [answers_getElem? c g hd, question_encode, Option.some_inj]
       cases b <;> simp [hd]
-    · have : (answers c g t)[encode q]? = none :=
-        List.getElem?_eq_none (by simpa using hd)
-      simp [this, hd]
+    · simp [hd]
   rw [fits_iff]
   simp only [key]
   exact ⟨fun h => ⟨fun d hd => (h d hd).1, fun d hd => (h d hd).2⟩,
@@ -79,12 +77,19 @@ end Fits
 /-- Writing down the values of a computable function at `0, ..., t - 1` is computable. -/
 theorem computable_tabulate {α β : Type} [Primcodable α] [Primcodable β] {f : α → ℕ → β}
     (hf : Computable₂ f) : Computable₂ fun a t => (List.range t).map (f a) := by
+  have h₁ : Computable fun x : (α × ℕ) × (ℕ × List β) => x.2.2 :=
+    Computable.snd.comp Computable.snd
+  have h₂ : Computable fun x : (α × ℕ) × (ℕ × List β) => f x.1.1 x.2.1 :=
+    hf.comp (Computable.fst.comp Computable.fst) (Computable.fst.comp Computable.snd)
+  have h₃ : Computable fun x : (α × ℕ) × (ℕ × List β) => [f x.1.1 x.2.1] :=
+    Computable.list_cons.comp h₂ (Computable.const [])
+  have h₄ : Computable fun x : (α × ℕ) × (ℕ × List β) => x.2.2 ++ [f x.1.1 x.2.1] :=
+    Computable.list_append.comp h₁ h₃
+  have h₅ : Computable₂ fun (p : α × ℕ) (x : ℕ × List β) => x.2 ++ [f p.1 x.1] := h₄
   have h : Computable fun p : α × ℕ =>
       Nat.rec (motive := fun _ => List β) [] (fun i l => l ++ [f p.1 i]) p.2 :=
-    Computable.nat_rec (h := fun p x => x.2 ++ [f p.1 x.1]) Computable.snd (Computable.const [])
-      (Computable.list_append.comp (Computable.snd.comp Computable.snd)
-        (Computable.list_cons.comp (hf.comp (Computable.fst.comp Computable.fst)
-          (Computable.fst.comp Computable.snd)) (Computable.const []))).to₂
+    Computable.nat_rec (h := fun (p : α × ℕ) (x : ℕ × List β) => x.2 ++ [f p.1 x.1])
+      Computable.snd (Computable.const []) h₅
   refine h.of_eq fun p => ?_
   obtain ⟨a, t⟩ := p
   induction t with
@@ -159,7 +164,6 @@ theorem exists_computable_answers (hs : Generates s) (hm : HasMap s) (c : Fin k 
     ha.comp Computable.fst (primrec_wordAt.to_comp.comp Computable.snd)
   refine ⟨_, computable_tabulate h, fun v t => ?_⟩
   refine List.map_congr_left fun i _ => ?_
-  change a v (question k i) = decide (Yes c (value s v) (question k i))
   rw [Bool.eq_iff_iff, has, decide_eq_true_eq]
 
 theorem canBeRight_of_not_hasMirror (hs : Generates s) (hm : HasMap s) (h : ¬ HasMirror c p) :
@@ -272,7 +276,7 @@ theorem FindsItself.hasList (hs : Generates s) (hm : HasMap s) (h : FindsItself 
   refine ⟨fun i => (wordAt (Fin n) i, D (wordAt (Fin n) i)),
     primrec_wordAt.to_comp.pair (hDc.comp primrec_wordAt.to_comp), fun g => ?_, fun i g => hDs _ g⟩
   obtain ⟨v, rfl⟩ := hs g
-  exact ⟨encode v, by rw [wordAt_encode]⟩
+  exact ⟨encode v, congrArg (value s) (wordAt_encode v)⟩
 
 /-- (c) gives (a): go through the list and stop at the first description that is true. The time `t`
 is the code of a pair `(i, j)`; at this time the description with the number `i` is looked at. -/
@@ -352,8 +356,7 @@ theorem namesItselfInTheLimit (hs : Generates s) (hm : HasMap s) (h : ∀ p, ¬ 
     patient_ends (t₀ := t₀) he (fun _ => rfl) fun t ht => ?_⟩
   obtain ⟨h₃, h₄⟩ := ht₀ t ht
   refine congrArg (wordAt (Fin n)) ((Nat.find_eq_iff _).2 ⟨Or.inl ?_, fun i hi => ?_⟩)
-  · change answers c g t = f (wordAt (Fin n) (Nat.find hg)) (answers c g t).length
-    rw [hfs, length_answers, Nat.find_spec hg]
+  · rw [hfs, length_answers, Nat.find_spec hg]
   · rintro (h₅ | h₅)
     · rw [hfs, length_answers] at h₅
       exact h₃ i (Finset.mem_range.2 hi) h₅

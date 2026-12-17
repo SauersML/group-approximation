@@ -82,7 +82,8 @@ theorem halfGen_cell (s : Switch n) :
       ReplacesPrefixes (halfGen s).1 cell (first [false] ++ a) ∧
         Disjoint (brick cell) (brick (first [false] ++ a)) := by
   rcases exch_small (p := s.1.1) (a := s.1.2) (c := cellTail)
-    (fun i ↦ (s.2.1 i).trans (length_cellTail i).ge) (fun i ↦ (s.2.2 i).trans (length_cellTail i).ge) with h | ⟨a, h, hd⟩
+    (fun i ↦ (s.2.1 i).trans (length_cellTail i).ge)
+    (fun i ↦ (s.2.2 i).trans (length_cellTail i).ge) with h | ⟨a, h, hd⟩
   · exact Or.inl (h.inside (first [false]))
   · exact Or.inr ⟨a, h.inside (first [false]), (disjoint_append_iff (first [false])).2 hd⟩
 

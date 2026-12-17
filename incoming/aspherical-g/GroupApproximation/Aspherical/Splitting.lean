@@ -13,10 +13,12 @@ A compact space `K` is *split* (`IsSplit K`) if it is homeomorphic to `B₁ ∩ 
 So `E ∖ K` has the homology of the complement of a point.  Nothing is asked of the way in which `K`
 lies in `E`, there is no triangulation, and no duality is used.
 
-A space that is split is acyclic, by Mayer-Vietoris.  Conversely an acyclic finite complex `K` is
-split: take the two cones over `K`, their union is a simply connected acyclic complex.  Other spaces
-can be split too, for example the infinite cyclic covering of certain finite complexes, with its two
-ends added as points.
+A split space is acyclic in Čech cohomology.  For finite complexes this is the usual meaning, but a
+split space need not be path connected: the graph of `sin (1 / |x|)` together with the segment
+`{0} × [-1, 1]` is split.  Conversely a nonempty acyclic finite complex `K` is split: take the two
+cones over `K`, their union is a simply connected acyclic complex.  Other spaces can be split too,
+for example the infinite cyclic covering of certain finite complexes, with its two ends added as
+points.
 
 The proof.  `B₁` and `B₂` are moved into `E × W` such that `B₁ ∩ B₂` becomes `K × {0}`.  Put
 `F = E × W`, and let `b = (a, 0)`.  By `Shear.lean` the complements of `B₁ × {b}`, `B₂ × {b}` and

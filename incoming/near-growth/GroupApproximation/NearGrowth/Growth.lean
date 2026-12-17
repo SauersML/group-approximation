@@ -69,8 +69,7 @@ theorem within_sigma (hν : ∀ j, 1 ≤ ν j) (s : Letter) (p : Space ν) :
   · refine .of_adj ((SimpleGraph.fromRel_adj _ _ _).2 ⟨h, Or.inl ⟨gen s, ⟨s, rfl⟩, ?_, ?_⟩⟩)
     · rw [lift_gen]
       exact Set.mem_univ _
-    · rw [lift_gen]
-      rfl
+    · exact congrArg (fun f : CofiniteBijection (Space ν) ↦ f p) (lift_gen hν s)
 
 /-! ## Inside a tile -/
 
@@ -118,10 +117,10 @@ theorem within_ends (n : ℕ) : ∀ z : ℕ → Bool, (∀ i, i < n + 1 → z i 
       rw [act_a_apply, cut]
       by_cases hi : i = 0
       · subst hi
-        rw [if_pos rfl, if_pos rfl, h0]
-        rfl
+        rw [if_pos rfl, if_pos rfl, h0, Bool.not_true]
       · rw [if_neg hi, if_neg (by omega)]
-    exact (TileStep.within ⟨.a, Or.inl rfl, e⟩).mono (by norm_num)
+    have h1 : Within (tile (0 + 1)) 1 z (cut (0 + 1) z) := TileStep.within ⟨.a, Or.inl rfl, e⟩
+    exact h1.mono (by norm_num)
   | succ n ih =>
     intro z hz
     have hle : tile (n + 1) ≤ tile (n + 1 + 1) := tile_mono (Nat.le_succ _)
@@ -141,9 +140,9 @@ theorem within_ends (n : ℕ) : ∀ z : ℕ → Bool, (∀ i, i < n + 1 → z i 
       rw [act_of_firstZero n s _ hs hfz, cut, cut, cut]
       by_cases hi : i = n + 1
       · have h3 : z i = true := hz i (by omega)
-        rw [if_pos ⟨hi, hsk⟩, if_neg (by omega), if_neg (by omega), if_pos (by omega), h3]
-        rfl
-      · rw [if_neg fun h ↦ hi h.1]
+        rw [if_pos ⟨hi, hsk⟩, if_neg (by omega), if_neg (by omega), if_pos (by omega), h3,
+          Bool.not_true]
+      · rw [if_neg fun h : i = n + 1 ∧ n % 3 ≠ (kind s : ℕ) ↦ hi h.1]
         by_cases hi' : i + 1 = n + 1
         · rw [if_pos hi', if_pos hi']
         · rw [if_neg hi', if_neg hi', if_neg (by omega)]

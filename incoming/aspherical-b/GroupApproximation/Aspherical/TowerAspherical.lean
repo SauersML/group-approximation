@@ -281,7 +281,7 @@ theorem attach_isAsph (γ : Voltage G Γ) {a b : Γ} (hn : 2 ≤ n)
   have hs : ∀ u ∈ cSide, ∀ u' ∈ mSide, (cylinder G f g).Adj u u' ↔ seamRel u u' :=
     fun _ hu _ hu' ↦ s.adj_sides hu hu'
   have faithful : (γ.pull (cylBack_simplicial hf hg)).transport.Faithful := by
-    rw [pull_cylBack]
+    rw [pull_cylBack γ hf hg]
     exact fine_faithful _ (inl_step hg) (fine_full γ hf h) (fine_faithful γ hf h h')
   have old : ∀ u v, (cylOpen G f g).Adj u v → (attachVoltage γ hf hg hd ea eb hb ha).g u v =
       (HNNExtension.of : Γ →* Letter hb ha) ((γ.pull (cylBack_simplicial hf hg)).g u v) :=

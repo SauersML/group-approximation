@@ -43,6 +43,10 @@ theorem IsWeight.normalize_mem {y : V → ℝ} (hy : IsWeight L y) : ‖y‖⁻�
   obtain ⟨s, hs, h⟩ := hy.supp
   exact normalize_mem_space hs hy.nonneg hy.ne_zero h
 
+theorem sum_pos_of_weight {y : V → ℝ} (h0 : ∀ v, 0 ≤ y v) (hy : y ≠ 0) : 0 < ∑ v, y v := by
+  obtain ⟨v, hv⟩ := Function.ne_iff.mp hy
+  exact Finset.sum_pos' (fun v _ ↦ h0 v) ⟨v, Finset.mem_univ v, lt_of_le_of_ne (h0 v) (Ne.symm hv)⟩
+
 variable {X : Type*} [TopologicalSpace X]
 
 /-- The map to the complex that divides the weights by the largest one. -/
@@ -168,10 +172,6 @@ variable [NormedSpace ℝ T] [Fintype W]
 /-- The centre of mass of the corners. -/
 def cornerCenter (y : W → ℝ) : T := Finset.univ.centerMass y Subtype.val
 
-theorem sum_pos_of_weight {y : W → ℝ} (h0 : ∀ v, 0 ≤ y v) (hy : y ≠ 0) : 0 < ∑ v, y v := by
-  obtain ⟨v, hv⟩ := Function.ne_iff.mp hy
-  exact Finset.sum_pos' (fun v _ ↦ h0 v) ⟨v, Finset.mem_univ v, lt_of_le_of_ne (h0 v) (Ne.symm hv)⟩
-
 theorem cornerCenter_mem {q : Set T} (hx : Convex ℝ q) {y : W → ℝ} (h0 : ∀ v, 0 ≤ y v)
     (hy : y ≠ 0) (h : ∀ v, 0 < y v → (v : T) ∈ q) : cornerCenter y ∈ q := by
   classical
@@ -231,13 +231,15 @@ theorem exists_homotopyEquiv_nerve {T : Type} [NormedAddCommGroup T] [NormedSpac
     intro y hy
     obtain ⟨s, ⟨q, hq, hsq⟩, hys⟩ := (isWeight_of_mem hy).supp
     exact ⟨q, hq, fun v hv ↦ hsq v (hys v hv)⟩
+  have hmem : ∀ y : (nerve hWQ).space, cornerCenter y.1 ∈ ⋃₀ 𝒬 := by
+    intro y
+    obtain ⟨q, hq, h⟩ := hsupp y.1 y.2
+    exact ⟨q, hq, hcenter y.1 y.2 q hq h⟩
   let ψ : C((nerve hWQ).space, (⋃₀ 𝒬 : Set T)) :=
-    ⟨fun y ↦ ⟨cornerCenter y.1, by
-      obtain ⟨q, hq, h⟩ := hsupp y.1 y.2
-      exact ⟨q, hq, hcenter y.1 y.2 q hq h⟩⟩,
+    ⟨fun y ↦ ⟨cornerCenter y.1, hmem y⟩,
       (continuous_cornerCenter continuous_subtype_val fun y ↦
         (sum_pos_of_weight (isWeight_of_mem y.2).nonneg
-          (isWeight_of_mem y.2).ne_zero).ne').subtype_mk _⟩
+          (isWeight_of_mem y.2).ne_zero).ne').subtype_mk hmem⟩
   refine ⟨⟨φ, ψ, ?_, ?_⟩⟩
   · refine homotopic_of_segment _ _ fun x τ ↦ ?_
     obtain ⟨q, hq, hxq⟩ := x.2

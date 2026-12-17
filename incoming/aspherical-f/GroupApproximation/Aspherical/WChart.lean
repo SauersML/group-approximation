@@ -653,6 +653,7 @@ theorem back_forth (h₀ : y₀ ∈ C) {x : S.U → ℝ} (hx : x ∈ S.W γ l) (
     rw [S.put_of_ne _ _ hv, S.put_of_ne _ _ hv]
     exact S.flat_other C _ x fun ⟨y, _, b, h⟩ => hv _ h
 
+omit [Fintype V] in
 theorem forth_mem (h₀ : y₀ ∈ C) {x : S.U → ℝ} (hx : x ∈ S.Theta) (hm : x ∈ S.Mid C) :
     S.forth C y₀ x ∈ S.Model C y₀ := by
   have h1 : S.flat C (1 / 2) x ∈ S.Core C :=

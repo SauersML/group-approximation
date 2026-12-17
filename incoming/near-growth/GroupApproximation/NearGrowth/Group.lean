@@ -19,6 +19,7 @@ Main result: `growth_le_exp`.
 -/
 
 open Filter
+open Finset.HasAntidiagonal (antidiagonal mem_antidiagonal)
 
 namespace NearGrowth
 
@@ -320,7 +321,7 @@ theorem IsDecomp.eq {g g' : Equiv.Perm (ℕ → Bool)}
   rwa [hx] at h1
 
 theorem exists_decomp {n : ℕ} {g : Equiv.Perm (ℕ → Bool)} (hg : g ∈ ball n) :
-    ∃ t, IsDecomp g t ∧ ∃ p ∈ Finset.antidiagonal ((5 * n + 35) / 6),
+    ∃ t, IsDecomp g t ∧ ∃ p ∈ antidiagonal ((5 * n + 35) / 6),
       t.2.1 ∈ ball p.1 ∧ t.2.2 ∈ ball p.2 := by
   obtain ⟨w, hw, rfl⟩ := hg
   obtain ⟨v, hv, hvw, i, hi⟩ := exists_alt w
@@ -334,7 +335,7 @@ theorem exists_decomp {n : ℕ} {g : Equiv.Perm (ℕ → Bool)} (hg : g ∈ ball
   have h4 : wt (wsec v true) ≤ (5 * n + 35) / 6 - wt (wsec v false) := by omega
   refine ⟨(wbit v false, eval (wsec v false), eval (wsec v true)), fun x ↦ ⟨?_, ?_⟩,
     (wt (wsec v false), (5 * n + 35) / 6 - wt (wsec v false)),
-    Finset.mem_antidiagonal.2 h3, ⟨_, le_rfl, rfl⟩, ⟨_, h4, rfl⟩⟩
+    mem_antidiagonal.2 h3, ⟨_, le_rfl, rfl⟩, ⟨_, h4, rfl⟩⟩
   · rw [← hv]
     exact eval_consBit v false x
   · have h5 := eval_consBit v true x
@@ -353,15 +354,15 @@ theorem ncard_biUnion_finset_le {ι α : Type*} (s : Finset ι) (t : ι → Set 
 
 /-- The recursion for the number of elements of weight at most `n`. -/
 theorem ncard_ball_le (n : ℕ) : (ball n).ncard ≤
-    2 * ∑ p ∈ Finset.antidiagonal ((5 * n + 35) / 6), (ball p.1).ncard * (ball p.2).ncard := by
+    2 * ∑ p ∈ antidiagonal ((5 * n + 35) / 6), (ball p.1).ncard * (ball p.2).ncard := by
   obtain ⟨U, hU⟩ : ∃ U : Set (Equiv.Perm (ℕ → Bool) × Equiv.Perm (ℕ → Bool)),
-    U = ⋃ p ∈ Finset.antidiagonal ((5 * n + 35) / 6), ball p.1 ×ˢ ball p.2 := ⟨_, rfl⟩
+    U = ⋃ p ∈ antidiagonal ((5 * n + 35) / 6), ball p.1 ×ˢ ball p.2 := ⟨_, rfl⟩
   have hUfin : U.Finite := by
     rw [hU]
-    exact Set.Finite.biUnion (Finset.finite_toSet (Finset.antidiagonal ((5 * n + 35) / 6)))
+    exact Set.Finite.biUnion (Finset.finite_toSet (antidiagonal ((5 * n + 35) / 6)))
       fun p _ ↦ (finite_ball _).prod (finite_ball _)
   have hUcard : U.ncard ≤
-      ∑ p ∈ Finset.antidiagonal ((5 * n + 35) / 6), (ball p.1).ncard * (ball p.2).ncard := by
+      ∑ p ∈ antidiagonal ((5 * n + 35) / 6), (ball p.1).ncard * (ball p.2).ncard := by
     rw [hU]
     refine (ncard_biUnion_finset_le _ _).trans (le_of_eq (Finset.sum_congr rfl fun p _ ↦ ?_))
     exact Set.ncard_prod
@@ -416,7 +417,7 @@ theorem exists_theta : ∃ θ : ℝ, 0 ≤ θ ∧ θ < 1 ∧ ∀ x y z : ℝ, 0 
 
 /-- A sequence with the recursion of `Letter.ncard_ball_le` is at most `exp (A n ^ (4/5))`. -/
 theorem exists_bound_of_recursion {N : ℕ → ℕ} (hmono : Monotone N) (h0 : N 0 ≤ 1)
-    (hrec : ∀ n, N n ≤ 2 * ∑ p ∈ Finset.antidiagonal ((5 * n + 35) / 6), N p.1 * N p.2) :
+    (hrec : ∀ n, N n ≤ 2 * ∑ p ∈ antidiagonal ((5 * n + 35) / 6), N p.1 * N p.2) :
     ∃ A : ℝ, 1 ≤ A ∧ ∀ n : ℕ, (N n : ℝ) ≤ Real.exp (A * (n : ℝ) ^ (4 / 5 : ℝ)) := by
   obtain ⟨θ, hθ0, hθ1, hθ⟩ := exists_theta
   obtain ⟨ε, hε⟩ : ∃ ε : ℝ, ε = (1 - θ) / 2 := ⟨_, rfl⟩
@@ -464,10 +465,10 @@ theorem exists_bound_of_recursion {N : ℕ → ℕ} (hmono : Monotone N) (h0 : N
     have hrec' := hrec n
     rw [← hm] at hrec'
     generalize hX : (n : ℝ) ^ (4 / 5 : ℝ) = x at hx0 h7 h2n ⊢
-    have hterm : ∀ p ∈ Finset.antidiagonal m,
+    have hterm : ∀ p ∈ antidiagonal m,
         (N p.1 : ℝ) * (N p.2 : ℝ) ≤ Real.exp (A * (θ * (x + 7))) := by
       intro p hp
-      have hp' : p.1 + p.2 = m := Finset.mem_antidiagonal.1 hp
+      have hp' : p.1 + p.2 = m := mem_antidiagonal.1 hp
       have i1 := ih p.1 (by omega)
       have i2 := ih p.2 (by omega)
       have hcast : (p.1 : ℝ) + (p.2 : ℝ) ≤ 5 / 6 * ((n : ℝ) + 7) := by
@@ -495,9 +496,9 @@ theorem exists_bound_of_recursion {N : ℕ → ℕ} (hmono : Monotone N) (h0 : N
             Real.exp_le_exp.2 (mul_le_mul_of_nonneg_left hs3 hA0)
     generalize hE : Real.exp (A * (θ * (x + 7))) = E at hterm
     have hE0 : 0 ≤ E := by rw [← hE]; exact Real.exp_nonneg _
-    have h1 : (N n : ℝ) ≤ 2 * ∑ p ∈ Finset.antidiagonal m, (N p.1 : ℝ) * (N p.2 : ℝ) := by
+    have h1 : (N n : ℝ) ≤ 2 * ∑ p ∈ antidiagonal m, (N p.1 : ℝ) * (N p.2 : ℝ) := by
       exact_mod_cast hrec'
-    have h2 : ∑ p ∈ Finset.antidiagonal m, (N p.1 : ℝ) * (N p.2 : ℝ) ≤ ((m : ℝ) + 1) * E := by
+    have h2 : ∑ p ∈ antidiagonal m, (N p.1 : ℝ) * (N p.2 : ℝ) ≤ ((m : ℝ) + 1) * E := by
       refine (Finset.sum_le_card_nsmul _ _ _ hterm).trans (le_of_eq ?_)
       rw [Finset.Nat.card_antidiagonal, nsmul_eq_mul, Nat.cast_add_one]
     have h3 : ((m : ℝ) + 1) * E ≤ n * E := by

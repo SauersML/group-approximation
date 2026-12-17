@@ -3,16 +3,17 @@ import GroupApproximation.ThirdParty.HamSandwich.SphereOddDegree.AlgebraicTopolo
 import GroupApproximation.ThirdParty.HamSandwich.SphereOddDegree.AlgebraicTopology.SmallChainsHomologySurjectivity
 
 /-!
-# Homology has compact supports, and open subsets of `ℝⁿ` have no homology in degree `n`
+# Compact supports, and the homology of the complement of a compact set in `ℝⁿ`
 
 * `exists_compact_support`: for every class `a` of singular homology of a space `X` there is a
   compact set `K` such that `a` comes from every subset that contains `K`.
 * `isZero_homology_compl_of_isCompact`: if `C` is a compact subset of a real vector space of
   dimension `n ≥ 2`, then the complement of `C` has no homology in the degrees from `n` on.
 
-This is the first half of Hatcher, *Algebraic Topology*, Lemma 3.27. For a finite union of compact
-convex sets the second statement is `isZero_homology_compl_iUnion`. A class of the complement of
-`C` misses a neighbourhood of `C`, so it misses a finite union of closed balls that covers `C`.
+The second statement is Hatcher, *Algebraic Topology*, Lemma 3.27 (b), for `ℝⁿ`, by the long exact
+sequence of the pair. For a finite union of compact convex sets it is
+`isZero_homology_compl_iUnion`. A class of the complement of `C` misses a neighbourhood of `C`, so
+it misses a finite union of closed balls that covers `C`.
 
 No human expert has reviewed this.
 -/

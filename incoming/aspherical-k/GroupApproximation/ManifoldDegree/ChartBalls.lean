@@ -5,7 +5,7 @@ import GroupApproximation.ManifoldDegree.LocalDegree
 
 `hasBalls_of_chartedSpace`: if a Hausdorff space `M` has charts in a finite dimensional real vector
 space `E`, then every point of `M` has arbitrarily small open neighbourhoods `V` such that some
-continuous map `M → E`, defined on all of `M`, takes `V` homeomorphically onto an open ball.
+continuous map `M → E`, defined on all of `M`, takes `V` homeomorphically onto a convex open set.
 
 The map is a chart, multiplied by a function that is `1` on `V` and `0` far away.
 

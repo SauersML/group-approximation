@@ -55,21 +55,21 @@ theorem val_cons (t : Equiv.Perm (Fin 4)) (b : Bool) (l : List Bool) :
     val t (b :: l) = cond b σ t * val t l := by
   unfold val; rw [List.map_cons, List.prod_cons]
 
-theorem sign_val {t : Equiv.Perm (Fin 4)} (ht : Equiv.Perm.sign t = 1) (l : List Bool) :
-    Equiv.Perm.sign (val t l) = (-1) ^ l.count true := by
+theorem sign_val_eq_one_iff {t : Equiv.Perm (Fin 4)} (ht : Equiv.Perm.sign t = 1) (l : List Bool) :
+    Equiv.Perm.sign (val t l) = 1 ↔ Even (l.count true) := by
   induction l with
-  | nil => rw [val_nil, Equiv.Perm.sign_one, List.count_nil, pow_zero]
+  | nil => exact ⟨fun _ => ⟨0, rfl⟩, fun _ => Equiv.Perm.sign_one⟩
   | cons b l ih =>
-    rw [val_cons, Equiv.Perm.sign_mul, ih]
+    rw [val_cons, Equiv.Perm.sign_mul]
     cases b with
-    | true => rw [cond_true, sign_σ, List.count_cons_self, pow_succ']
-    | false => rw [cond_false, ht, one_mul, List.count_cons_of_ne (by simp)]
+    | true =>
+      rw [cond_true, sign_σ, List.count_cons_self, Nat.even_add_one, ← ih]
+      rcases Int.units_eq_one_or (Equiv.Perm.sign (val t l)) with h | h <;> rw [h] <;> decide
+    | false => rw [cond_false, ht, one_mul, List.count_cons_of_ne (by simp), ih]
 
 theorem even_count {t : Equiv.Perm (Fin 4)} (ht : Equiv.Perm.sign t = 1) {l : List Bool}
-    (h : val t l = 1) : Even (l.count true) := by
-  have h1 := sign_val ht l
-  rw [h, Equiv.Perm.sign_one] at h1
-  exact (neg_one_pow_eq_one_iff_even (by decide)).1 h1.symm
+    (h : val t l = 1) : Even (l.count true) :=
+  (sign_val_eq_one_iff ht l).1 (by rw [h, Equiv.Perm.sign_one])
 
 /-- A word without the pattern `x y` has all letters `y` in front. -/
 theorem eq_of_not_two {x : Bool} (l : List Bool) (h : ¬ [x, !x].Sublist l) :
@@ -84,7 +84,7 @@ theorem eq_of_not_two {x : Bool} (l : List Bool) (h : ¬ [x, !x].Sublist l) :
         by_contra h2
         have h3 : d = !c := by cases c <;> cases d <;> simp_all
         subst h3
-        exact h ((List.singleton_sublist.2 hd).cons₂ c)
+        exact h ((List.singleton_sublist.2 hd).cons_cons c)
       refine ⟨0, l.length + 1, ?_⟩
       rw [List.replicate_zero, List.nil_append, List.replicate_succ,
         ← List.eq_replicate_iff.2 ⟨rfl, h1⟩]
@@ -105,7 +105,7 @@ theorem eq_of_not_three {x : Bool} (l : List Bool) (h : ¬ [!x, x, !x].Sublist l
       exact ⟨a + 1, b, c, by rw [h4, List.replicate_succ, List.cons_append]⟩
     · have h3 : d = !x := by cases d <;> cases x <;> simp_all
       subst h3
-      obtain ⟨b, c, h4⟩ := eq_of_not_two l fun h5 => h (h5.cons₂ _)
+      obtain ⟨b, c, h4⟩ := eq_of_not_two l fun h5 => h (h5.cons_cons _)
       exact ⟨0, b + 1, c, by
         rw [h4, List.replicate_zero, List.nil_append, List.replicate_succ, List.cons_append]⟩
 
@@ -130,7 +130,7 @@ theorem exists_pattern (l : List Bool) (h1 : Even (l.count true)) (h2 : Even (l.
   cases l with
   | nil => rfl
   | cons x l =>
-    obtain ⟨a, b, c, rfl⟩ := eq_of_not_three (x := x) l fun h4 => h3 x (h4.cons₂ x)
+    obtain ⟨a, b, c, rfl⟩ := eq_of_not_three (x := x) l fun h4 => h3 x (h4.cons_cons x)
     have hx : ∀ y : Bool, Even ((x :: (List.replicate a x ++
         (List.replicate b (!x) ++ List.replicate c x))).count y) := by
       intro y; cases y
@@ -477,7 +477,7 @@ def Split (h : FF) : Set (List J) :=
 def pos (g : FF) (x : Bool) : FF := cond x 1 g
 
 /-- Cut a word at the first letter of a pattern. -/
-theorem cut {g : FF} (hg : g ≠ 1) {x : Bool} {l : List Bool} (s : List J) (p : FF)
+theorem cut {g : FF} {x : Bool} {l : List Bool} (s : List J) (p : FF)
     (h : (x :: l).Sublist (rd g p s)) : ∃ s0 s1 : List J, s = s0 ++ none :: s1 ∧
       (bt s0)⁻¹ * p = pos g x ∧ l.Sublist (rd g (pos g x) s1) := by
   induction s generalizing p with
@@ -512,13 +512,13 @@ theorem cut {g : FF} (hg : g ≠ 1) {x : Bool} {l : List Bool} (s : List J) (p :
       refine ⟨some a :: s0, s1, by rw [h2]; rfl, ?_, h4⟩
       rw [bt_cons, mul_inv_rev, mul_assoc, h3]
 
-theorem mem_split_of_pattern {g : FF} (hg : g ≠ 1) {x : Bool} {s : List J} {p : FF}
+theorem mem_split_of_pattern {g : FF} {x : Bool} {s : List J} {p : FF}
     (hs : bt s = 1) (h : [x, !x, x, !x].Sublist (rd g p s)) :
     s ∈ Split (pos g x * (pos g (!x))⁻¹) := by
-  obtain ⟨s0, t1, h1, _, h3⟩ := cut hg s p h
-  obtain ⟨s1, t2, h4, h5, h6⟩ := cut hg t1 _ h3
-  obtain ⟨s2, t3, h7, h8, h9⟩ := cut hg t2 _ h6
-  obtain ⟨s3, t4, h10, h11, _⟩ := cut hg t3 _ h9
+  obtain ⟨s0, t1, h1, _, h3⟩ := cut s p h
+  obtain ⟨s1, t2, h4, h5, h6⟩ := cut t1 _ h3
+  obtain ⟨s2, t3, h7, h8, h9⟩ := cut t2 _ h6
+  obtain ⟨s3, t4, h10, h11, _⟩ := cut t3 _ h9
   have hn : ∀ t : List J, bt (none :: t) = bt t := fun t => by rw [bt_cons]; exact one_mul _
   have e1 : bt (none :: s1) = pos g x * (pos g (!x))⁻¹ := by
     rw [hn, ← h5, mul_inv_rev, inv_inv, mul_inv_cancel_left]
@@ -559,7 +559,7 @@ theorem exists_split {I I' : Set ℕ} (hI : I ⊆ I') {s : List J} (h' : ev I' s
     exact even_count (sign_tI I' k) (hf k q)
   obtain ⟨x, hx⟩ := exists_pattern _ (by rw [count_true_rd]; exact heven p)
     (by rw [count_false_rd (gk_ne_one k)]; exact heven _) hkp
-  have h5 := mem_split_of_pattern (gk_ne_one k) hb hx
+  have h5 := mem_split_of_pattern hb hx
   refine ⟨k, ⟨h3, h2⟩, ?_⟩
   cases x with
   | true =>

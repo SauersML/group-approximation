@@ -50,7 +50,7 @@ theorem mono (h : Within G k x y) (hkl : k ≤ l) : Within G l x y := by
 
 theorem of_le (h : Within G k x y) (hGH : G ≤ H) : Within H k x y := by
   obtain ⟨p, hp⟩ := h
-  exact ⟨p.map (.ofLE hGH), by rwa [SimpleGraph.Walk.length_map]⟩
+  exact ⟨p.map (.ofLE hGH), (SimpleGraph.Walk.length_map (.ofLE hGH) p).trans_le hp⟩
 
 theorem reachable (h : Within G k x y) : G.Reachable x y := by
   obtain ⟨p, -⟩ := h

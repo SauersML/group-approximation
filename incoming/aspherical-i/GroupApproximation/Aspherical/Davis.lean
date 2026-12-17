@@ -15,6 +15,13 @@ signs differ at `j` only are joined by a collar `F j × [-1, 1]`.
   connected and its homotopy groups in degrees at least two vanish.
 * `davis_manifold`: if moreover `W` is a compact manifold with corners whose faces are the mirrors,
   then the reflected space is a closed manifold.
+* `davis_manifold_of_lifts`: the same without an order on the mirrors, with the hypotheses on the lifts
+  as in `Reflection.lean`.  This is the general form.
+
+The order is convenient for the mirrors that come from a triangulation of the boundary, one for each
+simplex, but it is a restriction: the condition on the components contains that `F i` meets `F j` if
+`i ≤ j`, so two mirrors meet if and only if they are comparable.  The right-angled pentagon has no such
+order; `davis_manifold_of_lifts` applies to it.
 
 The condition that the mirrors are locally path connected is automatic for a manifold with corners
 (`locallyJoined_of_corners`).
@@ -133,7 +140,8 @@ variable {W Z J : Type*} [TopologicalSpace W] [TopologicalSpace Z] {p : Z → W}
 Let the finitely many mirrors `F j` be locally path connected and not empty, and let `J` be ordered such
 that only comparable mirrors meet.  Suppose that each component of the preimage of `F j` meets the
 preimages of the mirrors in a chain below `j` in a weakly contractible set.  Then the reflected space
-is path connected, and its homotopy groups in degrees at least two vanish. -/
+is path connected, and its homotopy groups in degrees at least two vanish.  The last hypothesis contains
+that `F i` meets `F j` if `i ≤ j`. -/
 theorem davis_aspherical [Finite J] [PartialOrder J] (hp : IsCoveringMap p)
     (hps : Function.Surjective p) (hZ : WeaklyContractible (univ : Set Z)) {F : J → Set W}
     (hloc : ∀ j, LocallyJoined (F j)) (hne : ∀ j, (F j).Nonempty)
@@ -155,9 +163,30 @@ theorem davis_aspherical [Finite J] [PartialOrder J] (hp : IsCoveringMap p)
   exact ⟨pathConnectedSpace_reflected hp hps hr hE h,
     fun _ hk m => subsingleton_homotopyGroup_reflected hp hps hr hE h hk m⟩
 
-/-- **Davis' reflection theorem for manifolds.**  Let `W` be a compact Hausdorff space with corners, whose
-faces are the mirrors, and suppose the rest as in `davis_aspherical`.  Then the reflected space is a
-closed manifold, it is path connected, and its homotopy groups in degrees at least two vanish. -/
+/-- **Davis' reflection theorem for manifolds, the general form.**  Let `W` be a compact Hausdorff space
+with corners, whose faces are the mirrors `F j`.  Let `p : Z → W` be a covering map, and let the sets
+`E b` be the lifts of the mirrors, such that lifts that meet in pairs have a weakly contractible
+intersection (`IsLift`; for no lifts this says that `Z` is weakly contractible).  Then the reflected
+space is compact and Hausdorff with charts in `H`, so a closed manifold if `H` is a Euclidean space; it
+is path connected, and its homotopy groups in degrees at least two vanish. -/
+theorem davis_manifold_of_lifts [CompactSpace W] [T2Space W] [Finite J] {B : Type*}
+    (hp : IsCoveringMap p) (hps : Function.Surjective p) {F : J → Set W} {r : B → J} {E : B → Set Z}
+    {H : Type*} [TopologicalSpace H] (hr : Function.Surjective r)
+    (hE : ∀ j, p ⁻¹' F j = colour r E j) (h : IsLift r E) (hF : ∀ j, IsClosed (F j))
+    (hcorner : ∀ x : W, ∃ (s : Set J) (O : Type) (_ : TopologicalSpace O)
+      (c : CornerChart F s O), x ∈ c.source ∧
+        ∀ z : (s → ℝ) × O, ∃ e : OpenPartialHomeomorph ((s → ℝ) × O) H, z ∈ e.source) :
+    (CompactSpace (Reflected F) ∧ T2Space (Reflected F) ∧
+      Nonempty (ChartedSpace H (Reflected F))) ∧ PathConnectedSpace (Reflected F) ∧
+        ∀ k : ℕ, 2 ≤ k → ∀ m : Reflected F, Subsingleton (HomotopyGroup.Pi k (Reflected F) m) :=
+  ⟨⟨compactSpace_reflected hF, inferInstance, nonempty_chartedSpace_reflected hcorner⟩,
+    pathConnectedSpace_reflected hp hps hr hE h,
+    fun _ hk m => subsingleton_homotopyGroup_reflected hp hps hr hE h hk m⟩
+
+/-- **Davis' reflection theorem for manifolds, with ordered mirrors.**  Let `W` be a compact Hausdorff
+space with corners, whose faces are the mirrors, and suppose the rest as in `davis_aspherical`.  Then
+the reflected space is compact and Hausdorff with charts in `H`, so a closed manifold if `H` is a
+Euclidean space; it is path connected, and its homotopy groups in degrees at least two vanish. -/
 theorem davis_manifold [CompactSpace W] [T2Space W] [Finite J] [PartialOrder J]
     (hp : IsCoveringMap p) (hps : Function.Surjective p) (hZ : WeaklyContractible (univ : Set Z))
     {F : J → Set W} {H : Type*} [TopologicalSpace H] [LocallyPathConnectedSpace H]

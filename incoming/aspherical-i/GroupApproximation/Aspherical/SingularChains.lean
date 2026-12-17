@@ -79,7 +79,7 @@ theorem formal_chainOf (σ : C(Simp n, X)) : formal n (chainOf σ) = Finsupp.sin
 
 theorem informal_single (σ : C(Simp n, X)) : informal n (Finsupp.single σ 1) = chainOf σ :=
   (Finsupp.linearCombination_single ℤ (v := (chainOf : C(Simp n, X) → (chains X).X n)) 1 σ).trans
-    (one_smul ℤ _)
+    ((int_smul_eq_zsmul _ 1 (chainOf σ)).trans (one_zsmul _))
 
 theorem informal_formal (x : (chains X).X n) : informal n (formal n x) = x := by
   have h : (informal n).comp (formal n) = AddMonoidHom.id ((chains X).X n) :=
@@ -141,7 +141,8 @@ theorem isZero_homology_iff (n : ℕ) : IsZero (Homology (n + 1) X) ↔
   rw [h1, ShortComplex.moduleCat_exact_iff]
   constructor
   · intro h c hc
-    obtain ⟨b, hb⟩ := h (informal (n + 1) c) ((d_informal c).trans (by rw [hc, map_zero]))
+    obtain ⟨b, hb⟩ := h (informal (n + 1) c)
+      ((d_informal c).trans ((congrArg (informal n) hc).trans (map_zero (informal n))))
     have hb' : ((chains X).d (n + 1 + 1) (n + 1)).hom b = informal (n + 1) c := hb
     exact ⟨formal (n + 2) b, by rw [← formal_d, hb', formal_informal]⟩
   · intro h x hx
@@ -182,9 +183,8 @@ theorem simp_zero_eq (u v : Simp 0) : u = v := by
 /-- Two points of a path connected space are the ends of a path. -/
 theorem exists_bdryOne_eq [PathConnectedSpace X] (σ τ : C(Simp 0, X)) :
     ∃ w : C(Simp 1, X), bdryOne w = Finsupp.single σ 1 + Finsupp.single τ (-1) := by
-  obtain ⟨u, hu⟩ : ∃ u : Simp 0, ∀ i, u i = 1 := ⟨⟨_, single_mem_stdSimplex ℝ 0⟩, fun i ↦ by
-    rw [Fin.fin_one_eq_zero i]
-    exact Pi.single_eq_same _ _⟩
+  obtain ⟨u, hu⟩ : ∃ u : Simp 0, ∀ i, u i = 1 :=
+    ⟨⟨fun _ ↦ 1, fun _ ↦ zero_le_one, by simp⟩, fun _ ↦ rfl⟩
   let γ : Path (τ u) (σ u) := PathConnectedSpace.somePath _ _
   let w : C(Simp 1, X) :=
     ⟨fun z ↦ γ.extend (z 1), γ.continuous_extend.comp (continuous_coord 1)⟩

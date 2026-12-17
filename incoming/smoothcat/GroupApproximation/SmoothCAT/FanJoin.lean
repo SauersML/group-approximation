@@ -393,7 +393,8 @@ theorem ray_inl (K : Cx (Fin 3 × A)) (v : Fin 3 × A) (b : Bool) :
   obtain ⟨k, h1, h2⟩ := (chainMap_ne_zero (cvec₁_nonneg (A := A))
     (col_nonneg (cvec₂_nonneg K) (Sum.inl v))).1 h
   rw [← col_inl_ne_zero.1 h1] at h2
-  exact Sum.inl_ne_inr (col_inl_ne_zero.1 h2)
+  have e : ib v = Sum.inr b := col_inl_ne_zero.1 h2
+  exact Sum.inl_ne_inr (show (Sum.inl (io v) : Big A) = Sum.inr b from e)
 
 /-- A new ray has a coordinate at a side exactly if one of its sets contains this side. -/
 theorem ray_inr_ne_zero {K : Cx (Fin 3 × A)} {τ : Finset ((Fin 3 × A) ⊕ Finset (Big A))}
@@ -403,7 +404,8 @@ theorem ray_inr_ne_zero {K : Cx (Fin 3 × A)} {τ : Finset ((Fin 3 × A) ⊕ Fin
   refine (chainMap_ne_zero (io := ib) (cvec₁_nonneg (A := A)) (cvec₂_nonneg K τ)).trans ?_
   constructor
   · rintro ⟨v | σ, h1, h2⟩
-    · exact (Sum.inl_ne_inr (col_inl_ne_zero.1 h2)).elim
+    · have e : ib v = Sum.inr b := col_inl_ne_zero.1 h2
+      exact (Sum.inl_ne_inr (show (Sum.inl (io v) : Big A) = Sum.inr b from e)).elim
     · have hσ : σ ∈ Q₁ K := (hs.1.1.2.2.1 σ h1).1
       exact ⟨σ, (hs.2 _).1 h1, ((cvec_spec hσ.1).2 _).1 h2⟩
   · rintro ⟨σ, h1, h2⟩

@@ -181,7 +181,8 @@ theorem up_down {y₀ : J → ℝ} {p : (s → ℝ) × O} (hp : p ∈ c.bigDomai
   have h1 : c.toFun m.1.1 = (fun r => excess (p.1 r), p.2) := by
     rw [hm]
     exact c.right_inv' (c.mem_target hp)
-  refine Prod.ext (funext fun r => ?_) (congrArg Prod.snd h1)
+  have h4 := congrArg Prod.snd h1
+  refine Prod.ext (funext fun r => ?_) h4
   have h2 : m.1.2 r = clamp (p.1 r) := by
     rw [hm]
     exact c.down_of_mem y₀ p r.2
@@ -222,7 +223,10 @@ theorem exists_chart [Finite J] (m₀ : Reflected F) (h₀ : m₀.1.1 ∈ c.sour
   obtain ⟨g, hg⟩ : ∃ g : (s → ℝ) × O → Reflected F, ∀ p ∈ c.bigDomain,
       (g p).1 = c.down m₀.1.2 p := by
     refine ⟨fun p => if h : p ∈ c.bigDomain then ⟨_, c.down_mem hy₀ h⟩ else m₀, fun p hp => ?_⟩
-    rw [dif_pos hp]
+    have h1 : (if h : p ∈ c.bigDomain then (⟨c.down m₀.1.2 p, c.down_mem hy₀ h⟩ : Reflected F)
+        else m₀) = ⟨c.down m₀.1.2 p, c.down_mem hy₀ hp⟩ := dif_pos hp
+    have h2 := congrArg Subtype.val h1
+    exact h2
   have hfst : Continuous fun m : Reflected F => m.1.1 := continuous_fst.comp continuous_subtype_val
   have hsnd : ∀ j, Continuous fun m : Reflected F => m.1.2 j := fun j =>
     (continuous_apply j).comp (continuous_snd.comp continuous_subtype_val)
@@ -339,7 +343,7 @@ theorem Reflected.continuous_base : Continuous (Reflected.base F) :=
   (continuous_id.prodMk continuous_const).subtype_mk _
 
 omit [TopologicalSpace W] in
-theorem Reflected.retract_base (x : W) : (Reflected.base F x).retract = x := rfl
+theorem Reflected.retract_base (x : W) : Reflected.retract (Reflected.base F x) = x := rfl
 
 /-- The map of the reflected space that belongs to a map `f` of `W` with `f (F j) ⊆ F j`. -/
 def Reflected.map (f : W → W) (hf : ∀ j, MapsTo f (F j) (F j)) (m : Reflected F) : Reflected F :=
@@ -356,7 +360,7 @@ theorem Reflected.map_base {f : W → W} (hf : ∀ j, MapsTo f (F j) (F j)) (x :
 
 omit [TopologicalSpace W] in
 theorem Reflected.retract_map {f : W → W} (hf : ∀ j, MapsTo f (F j) (F j)) (m : Reflected F) :
-    (Reflected.map f hf m).retract = f m.retract := rfl
+    Reflected.retract (Reflected.map f hf m) = f (Reflected.retract m) := rfl
 
 end Manifold
 

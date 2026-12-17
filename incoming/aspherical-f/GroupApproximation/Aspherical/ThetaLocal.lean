@@ -102,6 +102,8 @@ theorem continuous_tw {A : Type*} [TopologicalSpace A] {f : A → V → ℂ} {g 
     rw [e]
     exact (continuous_apply v).comp hg
 
+theorem norm_om_pos (y : V) (x : S.Theta) : 0 < ‖S.om y x.1‖ := lt_of_lt_of_le (by norm_num) (x.2.2.1 y)
+
 /-- Cut the coordinates at `1`. -/
 def cut (x : S.U → ℝ) (v : S.U) : ℝ := min (x v) 1
 

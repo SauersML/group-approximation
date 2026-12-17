@@ -7,14 +7,14 @@ import GroupApproximation.Aspherical.SphereComplement
 
 Let `rel` be a finite or infinite family of words.  `IsBalanced rel` says: in every commutative
 group the equations `rel r = d r` have exactly one solution, for all right sides `d`.  In other
-words, the matrix of the exponent sums is invertible over the integers, and the complex `PC rel` is
-acyclic.
+words, the matrix of the exponent sums is invertible over the integers (for infinite families: with
+an inverse that has finite rows), and the complex `PC rel` is acyclic.
 
 **Theorem** (`nullToPaths_complex`).  If `rel` is balanced, then every map from `PC rel` to a space
 of paths is homotopic to a constant map.
 
-**Corollary** (`compl_complex_sphere`).  If such a complex lies in a sphere, in codimension at least
-two, then its complement is simply connected and has no homology in positive degrees.
+**Corollary** (`compl_complex_sphere`).  If such a complex lies in a great sphere of codimension two
+of a sphere, then its complement is simply connected and has no homology in positive degrees.
 
 An example is Higman's group, see `isBalanced_higman`.  Its complex is acyclic and not contractible.
 

@@ -264,7 +264,7 @@ theorem compare_HI {I I' : Set ℕ} {z e : ℝ} (hz : 6 / 5 ≤ z) (he : 0 ≤ e
     Bdd (HI I') ((1 + e) / z) := by
   have hz0 : 0 < z := by linarith
   refine compare αα_pos αα_sum (L := LM I) (L' := LM I') (hi := 1 / 32) (LM_symm I') rfl hz0 he
-    (by norm_num) hP (fun w v _ hv h h1 h2 => window hz hv h h2 h1) fun w hw hw' => hU w ?_ hw'
+    (by norm_num) hP (fun _ _ _ hv h h1 h2 => window hz hv h h2 h1) fun w hw hw' => hU w ?_ hw'
   have h2 : αα false = 1 / 256 := rfl
   rw [h2] at hw
   linarith

@@ -9,14 +9,16 @@ Let `F j`, for `j` in a finite set `J`, be subsets of a space `W` (the mirrors).
 consists of all `(x, y)` in `W × ℝ ^ J` such that for each `j` the number `y j` is `1` or `-1`, or `x`
 lies in `F j` and `|y j| ≤ 1`.  So for every mirror there are two copies of `W`, at `y j = 1` and at
 `y j = -1`, joined by the collar `F j × [-1, 1]`.  If `J` has one element this is the double of `W`
-along the mirror; in general it is the closed manifold that M. Davis (1983) gets from `W` by
-reflections, for the group of signs.  It retracts to `W`.
+along the mirror, if the mirror has a collar in `W`; in general it is the closed manifold that
+M. Davis (1983) gets from `W` by reflections.  Davis allows all Coxeter groups; here the group is the
+group of signs, so only the right-angled case is treated.  The reflected space retracts to `W`.
 
 Let `p : Z → W` be a surjective covering map.  Suppose that `p ⁻¹' F j` is the disjoint union of sets
 `E b`, the *lifts* of `F j`, each open in the union, and that `⋂ b ∈ τ, E b` is weakly contractible for
 every finite set `τ` of lifts that meet in pairs; for the empty set this says that `Z` is weakly
 contractible.  Then all homotopy groups of the reflected space in degrees at least two vanish
-(`subsingleton_homotopyGroup_reflected`).
+(`subsingleton_homotopyGroup_reflected`).  Every mirror must have a lift, and lifts are not empty, so
+no mirror is empty; for an empty mirror the reflected space would fall into two parts.
 
 The proof writes down a covering space.  The reflected space of `Z` for the mirrors `p ⁻¹' F j` is
 covered by a space `Cover S`, glued from pieces `half S c`, one for each element `c` of the

@@ -103,10 +103,10 @@ theorem IsRad.limsup_eq {L : Law G} (hL : L.Symm) {r : ℝ} (hr : IsRad L r) :
   have hn0 : ∀ n : ℕ, 0 ≤ L.prob n 1 ^ (1 / (n : ℝ)) := fun n =>
     Real.rpow_nonneg (L.prob_nonneg n 1) _
   have hle : ∀ᶠ n : ℕ in atTop, L.prob n 1 ^ (1 / (n : ℝ)) ≤ r := by
-    filter_upwards [eventually_ne_atTop 0] with n hn
+    filter_upwards [eventually_gt_atTop 0] with n hn
     calc L.prob n 1 ^ (1 / (n : ℝ)) ≤ (r ^ n) ^ (1 / (n : ℝ)) :=
           Real.rpow_le_rpow (L.prob_nonneg n 1) (hr.bdd n) (by positivity)
-      _ = r := by rw [one_div]; exact Real.pow_rpow_inv_natCast hr.nonneg hn
+      _ = r := by rw [one_div]; exact Real.pow_rpow_inv_natCast hr.nonneg hn.ne'
   have hco : IsCoboundedUnder (· ≤ ·) atTop fun n : ℕ => L.prob n 1 ^ (1 / (n : ℝ)) :=
     isCoboundedUnder_le_of_le atTop hn0
   have hbo : IsBoundedUnder (· ≤ ·) atTop fun n : ℕ => L.prob n 1 ^ (1 / (n : ℝ)) :=
@@ -203,9 +203,9 @@ theorem spectralRadius_eq_limsup (s : ι → G) : spectralRadius s =
     limsup (fun n : ℕ => (uni s).prob n 1 ^ (1 / (n : ℝ))) atTop := by
   have hc : (0 : ℝ) < Fintype.card ι := Nat.cast_pos.2 Fintype.card_pos
   refine limsup_congr ?_
-  filter_upwards [eventually_ne_atTop 0] with n hn
+  filter_upwards [eventually_gt_atTop 0] with n hn
   rw [cogrowth_eq, Real.mul_rpow (pow_nonneg hc.le n) ((uni s).prob_nonneg n 1), one_div (n : ℝ),
-    Real.pow_rpow_inv_natCast hc.le hn, ← mul_assoc, one_div_mul_cancel hc.ne', one_mul]
+    Real.pow_rpow_inv_natCast hc.le hn.ne', ← mul_assoc, one_div_mul_cancel hc.ne', one_mul]
 
 /-- **The spectral radius is the radius of the walk.** -/
 theorem spectralRadius_eq {s : ι → G} {L : Law G} (hL : L.Symm)

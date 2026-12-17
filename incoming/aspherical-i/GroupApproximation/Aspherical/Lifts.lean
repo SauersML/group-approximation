@@ -12,9 +12,9 @@ components of the preimages of the mirrors, and the hypothesis is reduced to `W`
 * `isLift_of_order`: the case that the mirrors are ordered, and only comparable mirrors meet.
 * `isLift_of_mirrors`: the hypotheses for the mirrors `F j` in `W`.  With a weakly contractible
   covering space `Z` it is enough that
-  - a map of a sphere to an intersection of mirrors extends to the ball if it does so in `W`
-    (`Incompressible`; for aspherical intersections this says that the fundamental group of the
-    intersection injects into that of `W`);
+  - if some mirrors have a common point, then a map of a sphere to their intersection extends to the
+    ball if it does so in `W` (`Incompressible`; for path connected aspherical intersections this
+    says that the fundamental group of the intersection injects into that of `W`);
   - if the mirrors in `s` meet in pairs, then there is one of them, `i`, such that for `i ∈ t ⊆ s` the
     mirrors in `t` have a common point, and each path in `F i` between two such points can be moved
     into the intersection.
@@ -242,7 +242,8 @@ end Components
 /-! ## Extension of maps of spheres -/
 
 /-- A map of a sphere to `A` extends to a map of the ball to `A` if it extends to a map to the whole
-space. -/
+space.  The empty sphere and the sphere of two points are allowed: if the space is path connected, then
+`A` is path connected, and so not empty. -/
 def Incompressible {W : Type*} [TopologicalSpace W] (A : Set W) : Prop :=
   ∀ (ι : Type) [Fintype ι] (f : (ι → ℝ) → W), ContinuousOn f (sphere 0 1) →
     MapsTo f (sphere 0 1) A →
@@ -272,12 +273,13 @@ theorem IsPathConnected.exists_extension {X : Type*} [TopologicalSpace X] {A : S
     ∃ g : (ι → ℝ) → X, ContinuousOn g (closedBall 0 1) ∧ MapsTo g (closedBall 0 1) A ∧
       EqOn g f (sphere 0 1) := by
   obtain ⟨x, hx⟩ := hA.nonempty
-  rcases isEmpty_or_nonempty ι with hι0 | ⟨i⟩
+  rcases isEmpty_or_nonempty ι with hι0 | hι0
   · refine ⟨fun _ => x, continuousOn_const, fun _ _ => hx, fun z hz => ?_⟩
     have h1 : z = 0 := Subsingleton.elim _ _
     have h2 := mem_sphere_zero_iff_norm.1 hz
     rw [h1, norm_zero] at h2
     exact absurd h2 zero_ne_one
+  obtain ⟨i⟩ := hι0
   have hsub : ∀ k : ι, k = i := fun k => Fintype.card_le_one_iff.1 hι k i
   have hs : ∀ e : ℝ, |e| = 1 → (fun _ => e : ι → ℝ) ∈ sphere (0 : ι → ℝ) 1 := by
     intro e he
@@ -326,7 +328,7 @@ theorem weaklyContractible_component (hp : IsCoveringMap p) (hps : Function.Surj
   -- extend in `Z`, then in `A`, then lift
   obtain ⟨g₀, hg₀, _, hg₀f⟩ := hZ.2 ι f hf fun _ _ => mem_univ _
   obtain ⟨g₁, hg₁, hg₁A, hg₁f⟩ := hA ι (p ∘ f) (hp.continuous.comp_continuousOn hf)
-    (fun u hu => pathComponentIn_subset (hfs hu))
+    (fun u hu => show f u ∈ p ⁻¹' A from pathComponentIn_subset (hfs hu))
     ⟨p ∘ g₀, hp.continuous.comp_continuousOn hg₀, fun u hu => congrArg p (hg₀f hu)⟩
   obtain ⟨ρ, hρ, hρb, hρe⟩ := exists_retraction_closedBall ι
   haveI : Nonempty ι := Fintype.card_pos_iff.1 (by omega)
@@ -399,7 +401,7 @@ theorem exists_lift_path (hp : IsCoveringMap p) {x y : W} (γ : Path x y) {z : Z
 theorem isLift_of_mirrors (hp : IsCoveringMap p) (hps : Function.Surjective p)
     (hZ : WeaklyContractible (univ : Set Z)) {F : J → Set W}
     (hloc : ∀ j, LocallyJoined (F j)) (hpath : ∀ j, IsPathConnected (F j))
-    (hinc : ∀ s : Finset J, s.Nonempty → Incompressible (⋂ j ∈ s, F j))
+    (hinc : ∀ s : Finset J, s.Nonempty → (⋂ j ∈ s, F j).Nonempty → Incompressible (⋂ j ∈ s, F j))
     (htop : ∀ s : Finset J, s.Nonempty → (∀ i ∈ s, ∀ j ∈ s, (F i ∩ F j).Nonempty) →
       ∃ i ∈ s, ∀ t ⊆ s, i ∈ t → (⋂ j ∈ t, F j).Nonempty ∧
         ∀ x ∈ ⋂ j ∈ t, F j, ∀ y ∈ ⋂ j ∈ t, F j, ∀ γ : Path x y, (∀ u, γ u ∈ F i) →
@@ -411,7 +413,7 @@ theorem isLift_of_mirrors (hp : IsCoveringMap p) (hps : Function.Surjective p)
   refine isLift_components hZ (fun j z hz => ?_) (fun s hs z hz => ?_) fun s hs hmeet => ?_
   · exact (hloc j).eventually_preimage hp hz
   · rw [hpre] at hz ⊢
-    exact weaklyContractible_component hp hps hZ (hinc s hs) hz
+    exact weaklyContractible_component hp hps hZ (hinc s hs ⟨p z, hz⟩) hz
   · obtain ⟨i, hi, hit⟩ := htop s hs fun j hj k hk => by
       obtain ⟨z, hz1, hz2⟩ := hmeet j hj k hk
       exact ⟨p z, hz1, hz2⟩
@@ -450,14 +452,16 @@ theorem isLift_of_mirrors (hp : IsCoveringMap p) (hps : Function.Surjective p)
     have h2 := hp.liftPath_apply_one_eq_of_homotopicRel hhom z₁ (Δ.map hp.continuous).source δ.source
     obtain ⟨Λ, hΛ⟩ := exists_lift_path hp δ rfl
     have h3 : (hp.liftPath δ z₁ (δ.source.trans rfl)) 1 = z₂ := by
-      refine h2.symm.trans ?_
-      rw [h1]
-      exact Δ.target
+      have h4 := congrArg (fun G : C(I, Z) => G 1) h1
+      exact h2.symm.trans (h4.trans Δ.target)
     have hΛA : range Λ ⊆ p ⁻¹' ⋂ j ∈ t, F j := by
       rintro _ ⟨u, rfl⟩
       show p (Λ u) ∈ ⋂ j ∈ t, F j
       rw [hΛ u]
       exact hδ u
+    haveI : PathConnectedSpace I := isPathConnected_iff_pathConnectedSpace.1
+      ((convex_Icc (0 : ℝ) 1 : Convex ℝ (Icc (0 : ℝ) 1)).isPathConnected
+        ⟨0, left_mem_Icc.2 zero_le_one⟩)
     have h4 : range Λ ⊆ pathComponentIn (p ⁻¹' F i) z := by
       have h5 := (isPathConnected_range Λ.continuous).subset_pathComponentIn
         ⟨0, Λ.source⟩ (hΛA.trans hsub)
@@ -474,7 +478,7 @@ space is path connected, and its homotopy groups in degrees at least two vanish.
 theorem aspherical_reflected [Finite J] (hp : IsCoveringMap p) (hps : Function.Surjective p)
     (hZ : WeaklyContractible (univ : Set Z)) {F : J → Set W}
     (hloc : ∀ j, LocallyJoined (F j)) (hpath : ∀ j, IsPathConnected (F j))
-    (hinc : ∀ s : Finset J, s.Nonempty → Incompressible (⋂ j ∈ s, F j))
+    (hinc : ∀ s : Finset J, s.Nonempty → (⋂ j ∈ s, F j).Nonempty → Incompressible (⋂ j ∈ s, F j))
     (htop : ∀ s : Finset J, s.Nonempty → (∀ i ∈ s, ∀ j ∈ s, (F i ∩ F j).Nonempty) →
       ∃ i ∈ s, ∀ t ⊆ s, i ∈ t → (⋂ j ∈ t, F j).Nonempty ∧
         ∀ x ∈ ⋂ j ∈ t, F j, ∀ y ∈ ⋂ j ∈ t, F j, ∀ γ : Path x y, (∀ u, γ u ∈ F i) →

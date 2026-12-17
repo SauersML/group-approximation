@@ -6,15 +6,17 @@ import GroupApproximation.Aspherical.TwistedComplex
 
 Let `S` be the unit sphere of a finite dimensional space `V` and `K ⊆ Circle × S` closed.  Suppose
 that `K` is homotopy equivalent, over the circle, to the complex of a presentation as in
-`TwistedComplex.lean`: words in `x` and `y_s` whose Fox derivatives by the `y_s` form a permutation
+`TwistedComplex.lean`: words in `x` and `y_s` whose Fox derivatives by the `y_s` form an invertible
 matrix, with `x` going once around the circle.
 
-**Theorem** (`compl_complex_circle`).  If `K` lies in codimension two, then the infinite cyclic
-covering of `Circle × S ∖ K` is simply connected and has no homology in positive degrees.
+**Theorem** (`isZero_homology_compl_complex_circle`).  The infinite cyclic covering of
+`Circle × S ∖ K` has no homology in positive degrees, wherever `K` lies.
+
+**Theorem** (`compl_complex_circle`).  If `K` lies in codimension two, then this covering is also
+simply connected.
 
 So the complement of `K` has the homotopy groups of a circle, for example for the group of
-`knotWord`, whose complex is not homotopy equivalent to a circle.  There is no other hypothesis on
-the way in which `K` lies in `Circle × S`, and no duality theorem is used.
+`knotWord`, whose complex is not homotopy equivalent to a circle.  No duality theorem is used.
 
 The proof.  By `isCircleLike_complex` the cylinder `K × [-1, 1] → suspension K` can be changed, as a
 family of paths over the circle, to a family that depends on the point of the circle only.  This
@@ -258,6 +260,198 @@ theorem cylinder_one (K : Set (Circle × Metric.sphere (0 : V) 1)) (k : K) :
 abbrev Pieces (K : Set (Circle × Metric.sphere (0 : V) 1)) : Type :=
   (I × (K × I)) ⊕ ((I × Circle) ⊕ (I × Circle))
 
+/-- The pieces cover the double mapping cylinder, times the interval. -/
+def piecesMap (K : Set (Circle × Metric.sphere (0 : V) 1)) : C(Pieces K, I × suspension K) :=
+  ⟨Sum.elim (fun x => (x.1, cylinder K x.2))
+    (Sum.elim (fun x => (x.1, lowerApex K x.2)) fun x => (x.1, upperApex K x.2)),
+    (continuous_fst.prodMk ((cylinder K).continuous.comp continuous_snd)).sumElim
+      ((continuous_fst.prodMk ((lowerApex K).continuous.comp continuous_snd)).sumElim
+        (continuous_fst.prodMk ((upperApex K).continuous.comp continuous_snd)))⟩
+
+section Moving
+
+variable {K : Set (Circle × Metric.sphere (0 : V) 1)}
+  (G : C(Circle, PathsOver (lowerApex K) (upperApex K)))
+  (Ψ : C(I × K, PathsOver (lowerApex K) (upperApex K)))
+
+/-- First the paths over `K` move by `Ψ`, then all points move up along the paths of `G`. -/
+def moveFun : Pieces K → suspension K :=
+  Sum.elim (fun x => run (Ψ (clamp (2 * (x.1 : ℝ)), x.2.1))
+      (clamp (max (x.2.2 : ℝ) (2 * (x.1 : ℝ) - 1))))
+    (Sum.elim (fun x => run (G x.2) (clamp (2 * (x.1 : ℝ) - 1))) fun x => upperApex K x.2)
+
+theorem continuous_moveFun : Continuous (moveFun G Ψ) := by
+  have c₁ : Continuous fun x : I × (K × I) => 2 * (x.1 : ℝ) :=
+    continuous_const.mul (continuous_subtype_val.comp continuous_fst)
+  have c₂ : Continuous fun x : I × Circle => 2 * (x.1 : ℝ) - 1 :=
+    (continuous_const.mul (continuous_subtype_val.comp continuous_fst)).sub continuous_const
+  have a₀ : Continuous fun x : I × (K × I) => 2 * (x.1 : ℝ) - 1 := c₁.sub continuous_const
+  have a₁ : Continuous fun x : I × (K × I) => max (x.2.2 : ℝ) (2 * (x.1 : ℝ) - 1) :=
+    (continuous_subtype_val.comp (continuous_snd.comp continuous_snd)).max a₀
+  have a₂ : Continuous fun x : I × (K × I) => Ψ (clamp (2 * (x.1 : ℝ)), x.2.1) :=
+    Ψ.continuous.comp ((clamp.continuous.comp c₁).prodMk (continuous_fst.comp continuous_snd))
+  have c₃ : Continuous fun x : I × (K × I) => run (Ψ (clamp (2 * (x.1 : ℝ)), x.2.1))
+      (clamp (max (x.2.2 : ℝ) (2 * (x.1 : ℝ) - 1))) :=
+    continuous_run.comp (a₂.prodMk (clamp.continuous.comp a₁))
+  have c₄ : Continuous fun x : I × Circle => run (G x.2) (clamp (2 * (x.1 : ℝ) - 1)) :=
+    continuous_run.comp ((G.continuous.comp continuous_snd).prodMk (clamp.continuous.comp c₂))
+  exact c₃.sumElim (c₄.sumElim ((upperApex K).continuous.comp continuous_snd))
+
+/-- The motion, on the pieces. -/
+def moveMap : C(Pieces K, suspension K) := ⟨moveFun G Ψ, continuous_moveFun G Ψ⟩
+
+/-- A point of the pieces lies inside of the cylinder, or it is a lower or an upper apex. -/
+theorem cases_pieces (hG : ∀ z, proj (lowerApex K) (upperApex K) (G z) = z)
+    (hΨ₁ : ∀ k, Ψ (1, k) = G (toCircle K k))
+    (hΨ : ∀ u k, proj (lowerApex K) (upperApex K) (Ψ (u, k)) = toCircle K k) (z : Pieces K) :
+    (∃ (u : I) (k : K) (s : I), z = Sum.inl (u, (k, s)) ∧ 0 < (s : ℝ) ∧ (s : ℝ) < 1) ∨
+      (∃ (u : I) (c : Circle), piecesMap K z = (u, lowerApex K c) ∧
+        moveMap G Ψ z = run (G c) (clamp (2 * (u : ℝ) - 1))) ∨
+      ∃ (u : I) (c : Circle), piecesMap K z = (u, upperApex K c) ∧
+        moveMap G Ψ z = upperApex K c := by
+  revert z
+  rintro (⟨u, k, s⟩ | ⟨u, c⟩ | ⟨u, c⟩)
+  · rcases s.2.1.eq_or_lt with h₀ | h₀
+    · obtain rfl : s = 0 := Subtype.ext h₀.symm
+      refine Or.inr (Or.inl ⟨u, toCircle K k, Prod.ext rfl (cylinder_zero K k), ?_⟩)
+      show run (Ψ (clamp (2 * (u : ℝ)), k)) (clamp (max ((0 : I) : ℝ) (2 * (u : ℝ) - 1))) =
+        run (G (toCircle K k)) (clamp (2 * (u : ℝ) - 1))
+      rcases le_total (u : ℝ) (1 / 2) with hu | hu
+      · have e₁ : max ((0 : I) : ℝ) (2 * (u : ℝ) - 1) = 0 :=
+          max_eq_left (show 2 * (u : ℝ) - 1 ≤ 0 by linarith)
+        have e₂ : clamp (2 * (u : ℝ) - 1) = 0 := clamp_of_nonpos (by linarith)
+        rw [e₁, e₂, clamp_of_nonpos le_rfl, run_zero, run_zero, hΨ, hG]
+      · have e₁ : clamp (2 * (u : ℝ)) = 1 := clamp_of_one_le (by linarith)
+        have e₂ : max ((0 : I) : ℝ) (2 * (u : ℝ) - 1) = 2 * (u : ℝ) - 1 :=
+          max_eq_right (show (0 : ℝ) ≤ 2 * (u : ℝ) - 1 by linarith)
+        rw [e₁, e₂, hΨ₁]
+    · rcases s.2.2.eq_or_lt with h₁ | h₁
+      · obtain rfl : s = 1 := Subtype.ext h₁
+        refine Or.inr (Or.inr ⟨u, toCircle K k, Prod.ext rfl (cylinder_one K k), ?_⟩)
+        show run (Ψ (clamp (2 * (u : ℝ)), k)) (clamp (max ((1 : I) : ℝ) (2 * (u : ℝ) - 1))) =
+          upperApex K (toCircle K k)
+        have e₁ : max ((1 : I) : ℝ) (2 * (u : ℝ) - 1) = 1 :=
+          max_eq_left (show 2 * (u : ℝ) - 1 ≤ 1 by linarith [u.2.2])
+        rw [e₁, clamp_of_one_le le_rfl, run_one, hΨ]
+      · exact Or.inl ⟨u, k, s, rfl, h₀, h₁⟩
+  · exact Or.inr (Or.inl ⟨u, c, rfl, rfl⟩)
+  · exact Or.inr (Or.inr ⟨u, c, rfl, rfl⟩)
+
+/-- The motion is well defined on the double mapping cylinder. -/
+theorem moveMap_congr (hG : ∀ z, proj (lowerApex K) (upperApex K) (G z) = z)
+    (hΨ₁ : ∀ k, Ψ (1, k) = G (toCircle K k))
+    (hΨ : ∀ u k, proj (lowerApex K) (upperApex K) (Ψ (u, k)) = toCircle K k) {z z' : Pieces K}
+    (e : piecesMap K z = piecesMap K z') : moveMap G Ψ z = moveMap G Ψ z' := by
+  have hZ := cases_pieces G Ψ hG hΨ₁ hΨ
+  have ht : ∀ {x x' : I × suspension K}, x = x' →
+      (x.2 : Circle × (V × ℝ)).2.2 = (x'.2 : Circle × (V × ℝ)).2.2 := fun h => by rw [h]
+  have hc : ∀ {x x' : I × suspension K}, x = x' →
+      (x.2 : Circle × (V × ℝ)).1 = (x'.2 : Circle × (V × ℝ)).1 := fun h => by rw [h]
+  rcases hZ z with ⟨u, k, s, rfl, h₀, h₁⟩ | ⟨u, c, hq, hw⟩ | ⟨u, c, hq, hw⟩
+  · rcases hZ z' with ⟨u', k', s', rfl, h₀', h₁'⟩ | ⟨u', c', hq', hw'⟩ | ⟨u', c', hq', hw'⟩
+    · have e₁ : u = u' := (Prod.ext_iff.1 e).1
+      have e₂ : 2 * (s : ℝ) - 1 = 2 * (s' : ℝ) - 1 := ht e
+      have e₃ : s = s' := Subtype.ext (by linarith)
+      subst e₁
+      subst e₃
+      have e₄ : (k : Circle × Metric.sphere (0 : V) 1).1 =
+        (k' : Circle × Metric.sphere (0 : V) 1).1 := hc e
+      have e₅ : (0 : V) + (1 - |2 * (s : ℝ) - 1|) •
+          (((k : Circle × Metric.sphere (0 : V) 1).2 : V) - 0) = 0 + (1 - |2 * (s : ℝ) - 1|) •
+            (((k' : Circle × Metric.sphere (0 : V) 1).2 : V) - 0) :=
+        congrArg (fun x : I × suspension K => (x.2 : Circle × (V × ℝ)).2.1) e
+      simp only [zero_add, sub_zero] at e₅
+      have e₆ : 1 - |2 * (s : ℝ) - 1| ≠ 0 :=
+        (sub_pos.2 (abs_lt.2 ⟨by linarith, by linarith⟩)).ne'
+      have e₇ : k = k' :=
+        Subtype.ext (Prod.ext e₄ (Subtype.ext (smul_right_injective V e₆ e₅)))
+      rw [e₇]
+    · have e₁ : 2 * (s : ℝ) - 1 = -1 := ht (e.trans hq')
+      exact absurd e₁ (by linarith)
+    · have e₁ : 2 * (s : ℝ) - 1 = 1 := ht (e.trans hq')
+      exact absurd e₁ (by linarith)
+  · rcases hZ z' with ⟨u', k', s', rfl, h₀', h₁'⟩ | ⟨u', c', hq', hw'⟩ | ⟨u', c', hq', hw'⟩
+    · have e₁ : (-1 : ℝ) = 2 * (s' : ℝ) - 1 := ht (hq.symm.trans e)
+      exact absurd e₁ (by linarith)
+    · have e₀ := hq.symm.trans (e.trans hq')
+      have e₁ : u = u' := (Prod.ext_iff.1 e₀).1
+      have e₂ : c = c' := hc e₀
+      rw [hw, hw', e₁, e₂]
+    · have e₁ : (-1 : ℝ) = 1 := ht (hq.symm.trans (e.trans hq'))
+      exact absurd e₁ (by norm_num)
+  · rcases hZ z' with ⟨u', k', s', rfl, h₀', h₁'⟩ | ⟨u', c', hq', hw'⟩ | ⟨u', c', hq', hw'⟩
+    · have e₁ : (1 : ℝ) = 2 * (s' : ℝ) - 1 := ht (hq.symm.trans e)
+      exact absurd e₁ (by linarith)
+    · have e₁ : (1 : ℝ) = -1 := ht (hq.symm.trans (e.trans hq'))
+      exact absurd e₁ (by norm_num)
+    · have e₂ : c = c' := hc (hq.symm.trans (e.trans hq'))
+      rw [hw, hw', e₂]
+
+theorem moveMap_zero (hG : ∀ z, proj (lowerApex K) (upperApex K) (G z) = z)
+    (hΨ₀ : ∀ k s, run (Ψ (0, k)) s = cylinder K (k, s)) :
+    ∀ z, (piecesMap K z).1 = 0 → moveMap G Ψ z = (piecesMap K z).2 := by
+  rintro (⟨u, k, s⟩ | ⟨u, c⟩ | ⟨u, c⟩) hu
+  · obtain rfl : u = 0 := hu
+    have e₁ : clamp (2 * ((0 : I) : ℝ)) = 0 :=
+      clamp_of_nonpos (show 2 * (0 : ℝ) ≤ 0 by norm_num)
+    have e₂ : max (s : ℝ) (2 * ((0 : I) : ℝ) - 1) = s :=
+      max_eq_left (show 2 * (0 : ℝ) - 1 ≤ s by linarith [s.2.1])
+    show run (Ψ (clamp (2 * ((0 : I) : ℝ)), k)) (clamp (max (s : ℝ) (2 * ((0 : I) : ℝ) - 1))) =
+      cylinder K (k, s)
+    rw [e₁, e₂, clamp_coe, hΨ₀]
+  · obtain rfl : u = 0 := hu
+    have e₁ : clamp (2 * ((0 : I) : ℝ) - 1) = 0 :=
+      clamp_of_nonpos (show 2 * (0 : ℝ) - 1 ≤ 0 by norm_num)
+    show run (G c) (clamp (2 * ((0 : I) : ℝ) - 1)) = lowerApex K c
+    rw [e₁, run_zero, hG]
+  · rfl
+
+theorem moveMap_one :
+    ∀ z, (piecesMap K z).1 = 1 → (moveMap G Ψ z : Circle × (V × ℝ)).2 = (0, 1) := by
+  rintro (⟨u, k, s⟩ | ⟨u, c⟩ | ⟨u, c⟩) hu
+  · obtain rfl : u = 1 := hu
+    have e₁ : clamp (max (s : ℝ) (2 * ((1 : I) : ℝ) - 1)) = 1 :=
+      clamp_of_one_le (le_max_of_le_right (show (1 : ℝ) ≤ 2 * (1 : ℝ) - 1 by norm_num))
+    show (run (Ψ (clamp (2 * ((1 : I) : ℝ)), k))
+      (clamp (max (s : ℝ) (2 * ((1 : I) : ℝ) - 1))) : Circle × (V × ℝ)).2 = (0, 1)
+    rw [e₁]
+    exact (congrArg (fun w : suspension K => (w : Circle × (V × ℝ)).2)
+      (run_one (Ψ (clamp (2 * ((1 : I) : ℝ)), k)))).trans rfl
+  · obtain rfl : u = 1 := hu
+    have e₁ : clamp (2 * ((1 : I) : ℝ) - 1) = 1 :=
+      clamp_of_one_le (show (1 : ℝ) ≤ 2 * (1 : ℝ) - 1 by norm_num)
+    show (run (G c) (clamp (2 * ((1 : I) : ℝ) - 1)) : Circle × (V × ℝ)).2 = (0, 1)
+    rw [e₁]
+    exact (congrArg (fun w : suspension K => (w : Circle × (V × ℝ)).2) (run_one (G c))).trans rfl
+  · rfl
+
+end Moving
+
+theorem piecesMap_surjective (K : Set (Circle × Metric.sphere (0 : V) 1)) :
+    Function.Surjective (piecesMap K) := by
+  rintro ⟨u, x⟩
+  have key : ∀ (ε : ℝ) (y : (Circle × Metric.sphere (0 : V) 1) × ℝ), y ∈ K ×ˢ arm ε →
+      (y.1.1, coneMap (0 : V) ((y.1.2 : V), y.2)) = (x : Circle × (V × ℝ)) →
+        ∃ z, piecesMap K z = (u, x) := by
+    intro ε y hy e
+    have h₁ := abs_le.1 (show |y.2| ≤ 1 from hy.2.2)
+    refine ⟨Sum.inl (u, (⟨y.1, hy.1⟩, ⟨(y.2 + 1) / 2, by linarith, by linarith⟩)),
+      Prod.ext rfl (Subtype.ext ?_)⟩
+    have e' : 2 * ((y.2 + 1) / 2) - 1 = y.2 := by ring
+    show (y.1.1, coneMap (0 : V) ((y.1.2 : V), 2 * ((y.2 + 1) / 2) - 1)) =
+      (x : Circle × (V × ℝ))
+    rw [e']
+    exact e
+  rcases x.2 with (⟨y, hy, e⟩ | e) | (⟨y, hy, e⟩ | e)
+  · exact key 1 y hy e
+  · have e' : (x : Circle × (V × ℝ)).2 = (0, 1) := e
+    exact ⟨Sum.inr (Sum.inr (u, (x : Circle × (V × ℝ)).1)),
+      Prod.ext rfl (Subtype.ext (Prod.ext rfl e'.symm))⟩
+  · exact key (-1) y hy e
+  · have e' : (x : Circle × (V × ℝ)).2 = (0, -1) := e
+    exact ⟨Sum.inr (Sum.inl (u, (x : Circle × (V × ℝ)).1)),
+      Prod.ext rfl (Subtype.ext (Prod.ext rfl e'.symm))⟩
+
 /-- **The double mapping cylinder of `K → Circle` can be deformed into the circle of its upper
 apexes**, if `K → Circle` looks like the identity of the circle to all spaces of paths. -/
 theorem exists_deformation [FiniteDimensional ℝ V] {K : Set (Circle × Metric.sphere (0 : V) 1)}
@@ -271,172 +465,22 @@ theorem exists_deformation [FiniteDimensional ℝ V] {K : Set (Circle × Metric.
   obtain ⟨G, Ψ, hG, hΨ₀, hΨ₁, hΨ⟩ := h.exists_fibrewise ξ hξ
     (family (a := lowerApex K) (b := upperApex K) (toCircle K) (cylinder K) (cylinder K).continuous
       (cylinder_zero K) (cylinder_one K)) fun _ => rfl
-  let Q : C(Pieces K, I × suspension K) :=
-    ⟨Sum.elim (fun x => (x.1, cylinder K x.2))
-      (Sum.elim (fun x => (x.1, lowerApex K x.2)) fun x => (x.1, upperApex K x.2)),
-      (continuous_fst.prodMk ((cylinder K).continuous.comp continuous_snd)).sumElim
-        ((continuous_fst.prodMk ((lowerApex K).continuous.comp continuous_snd)).sumElim
-          (continuous_fst.prodMk ((upperApex K).continuous.comp continuous_snd)))⟩
-  have c₁ : Continuous fun x : I × (K × I) => 2 * (x.1 : ℝ) :=
-    continuous_const.mul (continuous_subtype_val.comp continuous_fst)
-  have c₂ : Continuous fun x : I × Circle => 2 * (x.1 : ℝ) - 1 :=
-    (continuous_const.mul (continuous_subtype_val.comp continuous_fst)).sub continuous_const
-  have c₃ : Continuous fun x : I × (K × I) => run (Ψ (clamp (2 * (x.1 : ℝ)), x.2.1))
-      (clamp (max (x.2.2 : ℝ) (2 * (x.1 : ℝ) - 1))) :=
-    continuous_run.comp ((Ψ.continuous.comp ((clamp.continuous.comp c₁).prodMk
-      (continuous_fst.comp continuous_snd))).prodMk (clamp.continuous.comp
-        ((continuous_subtype_val.comp (continuous_snd.comp continuous_snd)).max
-          (c₁.sub continuous_const))))
-  have c₄ : Continuous fun x : I × Circle => run (G x.2) (clamp (2 * (x.1 : ℝ) - 1)) :=
-    continuous_run.comp ((G.continuous.comp continuous_snd).prodMk (clamp.continuous.comp c₂))
-  let W : C(Pieces K, suspension K) :=
-    ⟨Sum.elim (fun x => run (Ψ (clamp (2 * (x.1 : ℝ)), x.2.1))
-        (clamp (max (x.2.2 : ℝ) (2 * (x.1 : ℝ) - 1))))
-      (Sum.elim (fun x => run (G x.2) (clamp (2 * (x.1 : ℝ) - 1))) fun x => upperApex K x.2),
-      c₃.sumElim (c₄.sumElim ((upperApex K).continuous.comp continuous_snd))⟩
-  -- a point of the pieces lies inside of the cylinder, or it is a lower or an upper apex
-  have hZ : ∀ z : Pieces K, (∃ (u : I) (k : K) (s : I), z = Sum.inl (u, (k, s)) ∧
-      0 < (s : ℝ) ∧ (s : ℝ) < 1) ∨ (∃ (u : I) (c : Circle), Q z = (u, lowerApex K c) ∧
-        W z = run (G c) (clamp (2 * (u : ℝ) - 1))) ∨
-      ∃ (u : I) (c : Circle), Q z = (u, upperApex K c) ∧ W z = upperApex K c := by
-    rintro (⟨u, k, s⟩ | ⟨u, c⟩ | ⟨u, c⟩)
-    · rcases s.2.1.eq_or_lt with h₀ | h₀
-      · obtain rfl : s = 0 := Subtype.ext h₀.symm
-        refine Or.inr (Or.inl ⟨u, toCircle K k, Prod.ext rfl (cylinder_zero K k), ?_⟩)
-        show run (Ψ (clamp (2 * (u : ℝ)), k)) (clamp (max ((0 : I) : ℝ) (2 * (u : ℝ) - 1))) =
-          run (G (toCircle K k)) (clamp (2 * (u : ℝ) - 1))
-        rcases le_total (u : ℝ) (1 / 2) with hu | hu
-        · have e₁ : max ((0 : I) : ℝ) (2 * (u : ℝ) - 1) = 0 :=
-            max_eq_left (show 2 * (u : ℝ) - 1 ≤ 0 by linarith)
-          have e₂ : clamp (2 * (u : ℝ) - 1) = 0 := clamp_of_nonpos (by linarith)
-          rw [e₁, e₂, clamp_of_nonpos le_rfl, run_zero, run_zero, hΨ, hG]
-        · have e₁ : clamp (2 * (u : ℝ)) = 1 := clamp_of_one_le (by linarith)
-          have e₂ : max ((0 : I) : ℝ) (2 * (u : ℝ) - 1) = 2 * (u : ℝ) - 1 :=
-            max_eq_right (show (0 : ℝ) ≤ 2 * (u : ℝ) - 1 by linarith)
-          rw [e₁, e₂, hΨ₁]
-      · rcases s.2.2.eq_or_lt with h₁ | h₁
-        · obtain rfl : s = 1 := Subtype.ext h₁
-          refine Or.inr (Or.inr ⟨u, toCircle K k, Prod.ext rfl (cylinder_one K k), ?_⟩)
-          show run (Ψ (clamp (2 * (u : ℝ)), k)) (clamp (max ((1 : I) : ℝ) (2 * (u : ℝ) - 1))) =
-            upperApex K (toCircle K k)
-          have e₁ : max ((1 : I) : ℝ) (2 * (u : ℝ) - 1) = 1 :=
-            max_eq_left (show 2 * (u : ℝ) - 1 ≤ 1 by linarith [u.2.2])
-          rw [e₁, clamp_of_one_le le_rfl, run_one, hΨ]
-        · exact Or.inl ⟨u, k, s, rfl, h₀, h₁⟩
-    · exact Or.inr (Or.inl ⟨u, c, rfl, rfl⟩)
-    · exact Or.inr (Or.inr ⟨u, c, rfl, rfl⟩)
-  have hQW : ∀ z z' : Pieces K, Q z = Q z' → W z = W z' := by
-    intro z z' e
-    have ht : ∀ {x x' : I × suspension K}, x = x' →
-        (x.2 : Circle × (V × ℝ)).2.2 = (x'.2 : Circle × (V × ℝ)).2.2 := fun h => by rw [h]
-    have hc : ∀ {x x' : I × suspension K}, x = x' →
-        (x.2 : Circle × (V × ℝ)).1 = (x'.2 : Circle × (V × ℝ)).1 := fun h => by rw [h]
-    rcases hZ z with ⟨u, k, s, rfl, h₀, h₁⟩ | ⟨u, c, hq, hw⟩ | ⟨u, c, hq, hw⟩
-    · rcases hZ z' with ⟨u', k', s', rfl, h₀', h₁'⟩ | ⟨u', c', hq', hw'⟩ | ⟨u', c', hq', hw'⟩
-      · have e₁ : u = u' := (Prod.ext_iff.1 e).1
-        have e₂ : 2 * (s : ℝ) - 1 = 2 * (s' : ℝ) - 1 := ht e
-        have e₃ : s = s' := Subtype.ext (by linarith)
-        subst e₁
-        subst e₃
-        have e₄ : (k : Circle × Metric.sphere (0 : V) 1).1 =
-          (k' : Circle × Metric.sphere (0 : V) 1).1 := hc e
-        have e₅ : (0 : V) + (1 - |2 * (s : ℝ) - 1|) •
-            (((k : Circle × Metric.sphere (0 : V) 1).2 : V) - 0) = 0 + (1 - |2 * (s : ℝ) - 1|) •
-              (((k' : Circle × Metric.sphere (0 : V) 1).2 : V) - 0) :=
-          congrArg (fun x : I × suspension K => (x.2 : Circle × (V × ℝ)).2.1) e
-        simp only [zero_add, sub_zero] at e₅
-        have e₆ : 1 - |2 * (s : ℝ) - 1| ≠ 0 :=
-          (sub_pos.2 (abs_lt.2 ⟨by linarith, by linarith⟩)).ne'
-        have e₇ : k = k' :=
-          Subtype.ext (Prod.ext e₄ (Subtype.ext (smul_right_injective V e₆ e₅)))
-        rw [e₇]
-      · have e₁ : 2 * (s : ℝ) - 1 = -1 := ht (e.trans hq')
-        exact absurd e₁ (by linarith)
-      · have e₁ : 2 * (s : ℝ) - 1 = 1 := ht (e.trans hq')
-        exact absurd e₁ (by linarith)
-    · rcases hZ z' with ⟨u', k', s', rfl, h₀', h₁'⟩ | ⟨u', c', hq', hw'⟩ | ⟨u', c', hq', hw'⟩
-      · have e₁ : (-1 : ℝ) = 2 * (s' : ℝ) - 1 := ht (hq.symm.trans e)
-        exact absurd e₁ (by linarith)
-      · have e₀ := hq.symm.trans (e.trans hq')
-        have e₁ : u = u' := (Prod.ext_iff.1 e₀).1
-        have e₂ : c = c' := hc e₀
-        rw [hw, hw', e₁, e₂]
-      · have e₁ : (-1 : ℝ) = 1 := ht (hq.symm.trans (e.trans hq'))
-        exact absurd e₁ (by norm_num)
-    · rcases hZ z' with ⟨u', k', s', rfl, h₀', h₁'⟩ | ⟨u', c', hq', hw'⟩ | ⟨u', c', hq', hw'⟩
-      · have e₁ : (1 : ℝ) = 2 * (s' : ℝ) - 1 := ht (hq.symm.trans e)
-        exact absurd e₁ (by linarith)
-      · have e₁ : (1 : ℝ) = -1 := ht (hq.symm.trans (e.trans hq'))
-        exact absurd e₁ (by norm_num)
-      · have e₂ : c = c' := hc (hq.symm.trans (e.trans hq'))
-        rw [hw, hw', e₂]
-  have hsurj : Function.Surjective Q := by
-    rintro ⟨u, x⟩
-    have key : ∀ (ε : ℝ) (y : (Circle × Metric.sphere (0 : V) 1) × ℝ), y ∈ K ×ˢ arm ε →
-        (y.1.1, coneMap (0 : V) ((y.1.2 : V), y.2)) = (x : Circle × (V × ℝ)) →
-          ∃ z, Q z = (u, x) := by
-      intro ε y hy e
-      have h₁ := abs_le.1 (show |y.2| ≤ 1 from hy.2.2)
-      refine ⟨Sum.inl (u, (⟨y.1, hy.1⟩, ⟨(y.2 + 1) / 2, by linarith, by linarith⟩)),
-        Prod.ext rfl (Subtype.ext ?_)⟩
-      have e' : 2 * ((y.2 + 1) / 2) - 1 = y.2 := by ring
-      show (y.1.1, coneMap (0 : V) ((y.1.2 : V), 2 * ((y.2 + 1) / 2) - 1)) =
-        (x : Circle × (V × ℝ))
-      rw [e']
-      exact e
-    rcases x.2 with (⟨y, hy, e⟩ | e) | (⟨y, hy, e⟩ | e)
-    · exact key 1 y hy e
-    · have e' : (x : Circle × (V × ℝ)).2 = (0, 1) := e
-      exact ⟨Sum.inr (Sum.inr (u, (x : Circle × (V × ℝ)).1)),
-        Prod.ext rfl (Subtype.ext (Prod.ext rfl e'.symm))⟩
-    · exact key (-1) y hy e
-    · have e' : (x : Circle × (V × ℝ)).2 = (0, -1) := e
-      exact ⟨Sum.inr (Sum.inl (u, (x : Circle × (V × ℝ)).1)),
-        Prod.ext rfl (Subtype.ext (Prod.ext rfl e'.symm))⟩
-  have hquot : IsQuotientMap Q :=
-    Topology.IsClosedMap.isQuotientMap Q.continuous.isClosedMap Q.continuous hsurj
-  let D : C(I × suspension K, suspension K) := hquot.lift W fun z z' e => hQW z z' e
-  have hD : ∀ z, D (Q z) = W z := fun z =>
-    DFunLike.congr_fun (hquot.lift_comp W fun z z' e => hQW z z' e) z
-  have hW₀ : ∀ z, (Q z).1 = 0 → W z = (Q z).2 := by
-    rintro (⟨u, k, s⟩ | ⟨u, c⟩ | ⟨u, c⟩) hu
-    · obtain rfl : u = 0 := hu
-      have e₁ : clamp (2 * ((0 : I) : ℝ)) = 0 :=
-        clamp_of_nonpos (show 2 * (0 : ℝ) ≤ 0 by norm_num)
-      have e₂ : max (s : ℝ) (2 * ((0 : I) : ℝ) - 1) = s :=
-        max_eq_left (show 2 * (0 : ℝ) - 1 ≤ s by linarith [s.2.1])
-      show run (Ψ (clamp (2 * ((0 : I) : ℝ)), k)) (clamp (max (s : ℝ) (2 * ((0 : I) : ℝ) - 1))) =
-        cylinder K (k, s)
-      rw [e₁, e₂, hΨ₀, clamp_coe]
-      rfl
-    · obtain rfl : u = 0 := hu
-      have e₁ : clamp (2 * ((0 : I) : ℝ) - 1) = 0 :=
-        clamp_of_nonpos (show 2 * (0 : ℝ) - 1 ≤ 0 by norm_num)
-      show run (G c) (clamp (2 * ((0 : I) : ℝ) - 1)) = lowerApex K c
-      rw [e₁, run_zero, hG]
-    · rfl
-  have hW₁ : ∀ z, (Q z).1 = 1 → (W z : Circle × (V × ℝ)).2 = (0, 1) := by
-    rintro (⟨u, k, s⟩ | ⟨u, c⟩ | ⟨u, c⟩) hu
-    · obtain rfl : u = 1 := hu
-      have e₁ : clamp (max (s : ℝ) (2 * ((1 : I) : ℝ) - 1)) = 1 :=
-        clamp_of_one_le (le_max_of_le_right (show (1 : ℝ) ≤ 2 * (1 : ℝ) - 1 by norm_num))
-      show (run (Ψ (clamp (2 * ((1 : I) : ℝ)), k))
-        (clamp (max (s : ℝ) (2 * ((1 : I) : ℝ) - 1))) : Circle × (V × ℝ)).2 = (0, 1)
-      rw [e₁, run_one]
-      rfl
-    · obtain rfl : u = 1 := hu
-      have e₁ : clamp (2 * ((1 : I) : ℝ) - 1) = 1 :=
-        clamp_of_one_le (show (1 : ℝ) ≤ 2 * (1 : ℝ) - 1 by norm_num)
-      show (run (G c) (clamp (2 * ((1 : I) : ℝ) - 1)) : Circle × (V × ℝ)).2 = (0, 1)
-      rw [e₁, run_one]
-      rfl
-    · rfl
+  have hΨ₀' : ∀ k s, run (Ψ (0, k)) s = cylinder K (k, s) := fun k s =>
+    congrArg (fun q => run q s) (hΨ₀ k)
+  have hsurj := piecesMap_surjective K
+  have hquot : IsQuotientMap (piecesMap K) :=
+    IsClosedMap.isQuotientMap (piecesMap K).continuous.isClosedMap (piecesMap K).continuous hsurj
+  let D : C(I × suspension K, suspension K) :=
+    hquot.lift (moveMap G Ψ) fun _ _ e => moveMap_congr G Ψ hG hΨ₁ hΨ e
+  have hD : ∀ z, D (piecesMap K z) = moveMap G Ψ z := fun z =>
+    DFunLike.congr_fun
+      (hquot.lift_comp (moveMap G Ψ) fun _ _ e => moveMap_congr G Ψ hG hΨ₁ hΨ e) z
   refine ⟨D, fun x => ?_, fun x => ?_⟩
   · obtain ⟨z, hz⟩ := hsurj (0, x)
-    have h₁ := hW₀ z ((Prod.ext_iff.1 hz).1)
+    have h₁ := moveMap_zero G Ψ hG hΨ₀' z ((Prod.ext_iff.1 hz).1)
     rw [← hz, hD, h₁, hz]
   · obtain ⟨z, hz⟩ := hsurj (1, x)
-    have h₁ := hW₁ z ((Prod.ext_iff.1 hz).1)
+    have h₁ := moveMap_one G Ψ z ((Prod.ext_iff.1 hz).1)
     rw [← hz, hD]
     exact h₁
 
@@ -451,22 +495,17 @@ theorem pathConnectedSpace_of_homotopyEquiv {K K' : Type} [TopologicalSpace K]
   exact ⟨(L.evalAt x).symm.trans (((PathConnectedSpace.somePath (e.toFun x) (e.toFun y)).map
     e.invFun.continuous).trans (L.evalAt y))⟩
 
-/-- **The complement of a twisted complex over the circle.**  Let `K` be a closed subset of
-`Circle × S` that is homotopy equivalent over the circle to the complex of a twisted family of
-words, where the letter `none` winds once around the circle and the other letters are constant.
-Suppose that two independent linear functionals vanish on `K`, and also at some point outside of
-`K`.  Then the infinite cyclic covering of the complement of `K` in `Circle × S` is simply connected
-and has no homology in positive degrees. -/
-theorem compl_complex_circle [FiniteDimensional ℝ V] {S R : Type}
+/-- **The homology of the complement of a twisted complex over the circle.**  Let `K` be a closed
+subset of `Circle × S` that is homotopy equivalent over the circle to the complex of a twisted
+family of words, where the letter `none` winds once around the circle and the other letters are
+constant.  If `K` is not everything, then the infinite cyclic covering of the complement of `K` in
+`Circle × S` has no homology in positive degrees.  Nothing is assumed about the position of `K`. -/
+theorem isZero_homology_compl_complex_circle [FiniteDimensional ℝ V] {S R : Type}
     {rel : R → List (Option S × Bool)} (hrel : IsTwisted rel)
     {f₀ : C(PC rel, Circle)} (hf₀ : IsWinding f₀) {K : Set (Circle × Metric.sphere (0 : V) 1)}
-    (hK : IsClosed K) (e : ContinuousMap.HomotopyEquiv K (PC rel))
-    (he : (f₀.comp e.toFun).Homotopic (toCircle K)) (f g : V →L[ℝ] ℝ) (u v : V) (hfu : f u = 1)
-    (hfv : f v = 0) (hgu : g u = 0) (hgv : g v = 1) (hKf : ∀ q ∈ K, f (q.2 : V) = 0)
-    (hKg : ∀ q ∈ K, g (q.2 : V) = 0) {y : Circle × Metric.sphere (0 : V) 1}
-    (hyf : f (y.2 : V) = 0) (hyg : g (y.2 : V) = 0) (hy : y ∉ K) :
-    SimplyConnectedSpace ↥((unroll K)ᶜ) ∧
-      ∀ j : ℕ, 1 ≤ j → IsZero (Homology j ↥((unroll K)ᶜ)) := by
+    (hK : IsClosed K) (hne : (Kᶜ).Nonempty) (e : ContinuousMap.HomotopyEquiv K (PC rel))
+    (he : (f₀.comp e.toFun).Homotopic (toCircle K)) {j : ℕ} (hj : 1 ≤ j) :
+    IsZero (Homology j ↥((unroll K)ᶜ)) := by
   haveI : PathConnectedSpace K := pathConnectedSpace_of_homotopyEquiv e
   have hc : IsCircleLike (toCircle K) := (isCircleLike_complex hrel hf₀).of_homotopyEquiv e he
   obtain ⟨c, hc'⟩ := exists_circle_map (PC.loop rel none)
@@ -486,8 +525,24 @@ theorem compl_complex_circle [FiniteDimensional ℝ V] {S R : Type}
       exact hf₀.1 t
     exact a₁.trans (a₂.trans (homotopic_of_eq a₃))
   obtain ⟨h, h₀, h₁⟩ := exists_deformation hK hc (e.invFun.comp c) hξ
-  exact ⟨simplyConnectedSpace_compl_circle hK f g u v hfu hfv hgu hgv hKf hKg hyf hyg hy,
-    fun j hj => isZero_homology_compl_circle hK ⟨y, hy⟩ h h₀ h₁ hj⟩
+  exact isZero_homology_compl_circle hK hne h h₀ h₁ hj
+
+/-- **The complement of a twisted complex over the circle.**  Suppose in addition that two
+independent linear functionals vanish on `K`, and also at some point outside of `K`.  Then the
+infinite cyclic covering of the complement of `K` in `Circle × S` is simply connected and has no
+homology in positive degrees. -/
+theorem compl_complex_circle [FiniteDimensional ℝ V] {S R : Type}
+    {rel : R → List (Option S × Bool)} (hrel : IsTwisted rel)
+    {f₀ : C(PC rel, Circle)} (hf₀ : IsWinding f₀) {K : Set (Circle × Metric.sphere (0 : V) 1)}
+    (hK : IsClosed K) (e : ContinuousMap.HomotopyEquiv K (PC rel))
+    (he : (f₀.comp e.toFun).Homotopic (toCircle K)) (f g : V →L[ℝ] ℝ) (u v : V) (hfu : f u = 1)
+    (hfv : f v = 0) (hgu : g u = 0) (hgv : g v = 1) (hKf : ∀ q ∈ K, f (q.2 : V) = 0)
+    (hKg : ∀ q ∈ K, g (q.2 : V) = 0) {y : Circle × Metric.sphere (0 : V) 1}
+    (hyf : f (y.2 : V) = 0) (hyg : g (y.2 : V) = 0) (hy : y ∉ K) :
+    SimplyConnectedSpace ↥((unroll K)ᶜ) ∧
+      ∀ j : ℕ, 1 ≤ j → IsZero (Homology j ↥((unroll K)ᶜ)) :=
+  ⟨simplyConnectedSpace_compl_circle hK f g u v hfu hfv hgu hgv hKf hKg hyf hyg hy,
+    fun _ hj => isZero_homology_compl_complex_circle hrel hf₀ hK ⟨y, hy⟩ e he hj⟩
 
 end
 

@@ -1,0 +1,5 @@
+# price-of-infinity, 2026-12-16 19:40: StationaryFlow: a stationary flow of divergence one has no moment of order 1 - 1/D
+GroupApproximation.StationaryFlow.Statement
+GroupApproximation.StationaryFlow.Estimates GroupApproximation.StationaryFlow.exists_small_step GroupApproximation.StationaryFlow.half_rpow_le GroupApproximation.StationaryFlow.tendsto_tail
+GroupApproximation.StationaryFlow.LowerBound GroupApproximation.StationaryFlow.not_integrable GroupApproximation.StationaryFlow.not_integrable_sum GroupApproximation.StationaryFlow.lowerBoundGroupApproximation.StationaryFlow.lowerBoundAction
+GroupApproximation.StationaryFlow.Tsirelson GroupApproximation.StationaryFlow.not_tsirelsonQuestionOne

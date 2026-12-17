@@ -76,7 +76,7 @@ def BoundaryOfCATZeroFourManifold : Prop :=
 
 /-- The theorem: the two published theorems imply that there is a closed smooth manifold of dimension
 4 with a locally CAT(-1) metric and with the sphere of dimension 3 as boundary at infinity, on which
-no Riemannian metric has nonpositive sectional curvature. NOT YET PROVED IN LEAN. -/
+no Riemannian metric has nonpositive sectional curvature. Proved in `Main.lean`: `mainTheorem`. -/
 def MainTheorem : Prop :=
   SmoothingOfPLFourManifolds → BoundaryOfCATZeroFourManifold → HasExample 4
 

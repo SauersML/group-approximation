@@ -299,7 +299,7 @@ theorem Far.ne_cut {n r : ℕ} {z : ℕ → Bool} (h : Far n r z) : z ≠ cut n 
   exact fun e ↦
     false_ne_true (h.symm.trans ((congrFun e i).trans (cut_of_ne (by omega) top)))
 
-theorem Far.act {n r : ℕ} {z : ℕ → Bool} (h : Far n (r + 1) z) (s : Letter) :
+theorem Far.next {n r : ℕ} {z : ℕ → Bool} (h : Far n (r + 1) z) (s : Letter) :
     Far n r (act s z) := by
   by_cases hs : s = .a
   · obtain ⟨i, h1, h2, h3⟩ := h
@@ -331,7 +331,7 @@ theorem run_far (e : List (Fin 3)) (u : List Letter) : ∀ (r : ℕ) (z : ℕ �
     have h3 : eval (s :: u) z = act s (eval u z) := by
       rw [eval_cons, Equiv.Perm.mul_apply, Letter.perm_apply]
     rw [run_cons, h1, h3]
-    refine ⟨?_, h2.act s⟩
+    refine ⟨?_, h2.next s⟩
     by_cases hs : s = .a
     · subst hs
       exact step_a _
@@ -544,7 +544,7 @@ theorem run_eq_self {u : List Letter} (hu : eval u = 1) {D : ℕ}
     | nil => exact absurd hpD' (Nat.not_lt_zero D)
     | cons v e =>
       rw [List.length_cons] at hpD'
-      refine run_nearNode hu (hD _ (by omega)) hn (some v) z fun i hi ↦ ?_
+      refine run_nearNode (e := e) hu (hD _ (by omega)) hn (some v) z fun i hi ↦ ?_
       by_cases hi' : i + 1 = ν (v :: e).length
       · rw [← hq, ← hi', Nat.add_sub_cancel]
       · exact hz i hi hi'
@@ -567,9 +567,10 @@ theorem finite_moved (hν : ∀ j, 1 ≤ ν j) (hmono : Monotone ν) (hlim : Ten
       {z : ℕ → Bool | ∀ i, ν D ≤ i → z i = true} : Set Pt).Finite :=
     (List.finite_length_le (Fin 3) D).prod (finite_tail (ν D))
   refine (Set.Finite.preimage Subtype.val_injective.injOn h1).subset fun p hp ↦ ?_
+  have hp' : (u.map (sigma hν)).prod p ≠ p := hp
   have h2 : p.1.1.length ≤ D := by
     by_contra h
-    refine hp (Subtype.ext ?_)
+    refine hp' (Subtype.ext ?_)
     rw [prod_sigma_apply]
     exact run_eq_self hu hD p.2 (not_le.1 h)
   exact ⟨h2, fun i hi ↦ p.2 i ((hmono h2).trans hi)⟩
@@ -612,7 +613,7 @@ theorem exists_nearAction (hν : ∀ j, 1 ≤ ν j) (hmono : Monotone ν)
       · rw [map_mul, h2, h2', List.map_append, List.prod_append]
   have hsurj : Function.Surjective φ := by
     intro g
-    obtain ⟨k, u, -, hu⟩ := exists_mem_ball g.2
+    obtain ⟨-, u, -, hu⟩ := exists_mem_ball g.2
     have h : ∀ u : List Letter,
         (φ (u.map FreeGroup.of).prod : Equiv.Perm (ℕ → Bool)) = eval u := by
       intro u

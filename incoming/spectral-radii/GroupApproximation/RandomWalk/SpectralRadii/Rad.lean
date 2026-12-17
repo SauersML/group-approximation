@@ -66,7 +66,7 @@ theorem abs_T_le (L : Law G) (f : G → ℝ) (x : G) : |L.T f x| ≤ L.T (fun y 
   refine (Finset.abs_sum_le_sum_abs _ _).trans_eq (sum_congr rfl fun s _ => ?_)
   rw [abs_mul, abs_of_pos (L.w_pos s)]
 
-theorem fin0_abs {f : G → ℝ} (hf : Fin0 f) : Fin0 fun x => |f x| := by
+theorem fin0_abs {X : Type*} {f : X → ℝ} (hf : Fin0 f) : Fin0 fun x => |f x| := by
   obtain ⟨S, hS⟩ := hf
   exact ⟨S, fun x hx => (congrArg abs (hS x hx)).trans abs_zero⟩
 

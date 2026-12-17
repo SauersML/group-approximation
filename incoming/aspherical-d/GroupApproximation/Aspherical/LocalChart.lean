@@ -56,9 +56,11 @@ theorem exists_ofSets {E F : Type*} [TopologicalSpace E] [TopologicalSpace F] {A
       ∀ a ∈ e.source, (a : E) ∈ U ∧ (e a : F) = f a := by
   classical
   obtain ⟨f', hf'⟩ : ∃ f' : A → B, ∀ a : A, f a ∈ B → (f' a : F) = f a :=
-    ⟨fun a => if h : f a ∈ B then ⟨f a, h⟩ else y, fun a h => by rw [dif_pos h]⟩
+    ⟨fun a => if h : f a ∈ B then ⟨f a, h⟩ else y, fun a h => congrArg Subtype.val
+      (dif_pos h : (if h : f a ∈ B then (⟨f a, h⟩ : B) else y) = ⟨f a, h⟩)⟩
   obtain ⟨g', hg'⟩ : ∃ g' : B → A, ∀ b : B, g b ∈ A → (g' b : E) = g b :=
-    ⟨fun b => if h : g b ∈ A then ⟨g b, h⟩ else x, fun b h => by rw [dif_pos h]⟩
+    ⟨fun b => if h : g b ∈ A then ⟨g b, h⟩ else x, fun b h => congrArg Subtype.val
+      (dif_pos h : (if h : g b ∈ A then (⟨g b, h⟩ : A) else x) = ⟨g b, h⟩)⟩
   have ef : ∀ a : A, (a : E) ∈ U → f a ∈ V → (f' a : F) = f a := fun a h1 h2 => hf' a (mf a a.2 h1 h2)
   have eg : ∀ b : B, (b : F) ∈ V → g b ∈ U → (g' b : E) = g b := fun b h1 h2 => hg' b (mg b b.2 h1 h2)
   have cf : ContinuousOn (fun a : A => f a) {a : A | (a : E) ∈ U} :=

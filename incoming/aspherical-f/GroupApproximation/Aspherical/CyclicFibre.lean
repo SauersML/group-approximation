@@ -46,6 +46,7 @@ theorem ActsOn.continuous {A : Type*} [TopologicalSpace A] (h : ActsOn φ Y) {f 
     (hf : Continuous f) (hg : Continuous g) (hY : ∀ a, g a ∈ Y) : Continuous fun a ↦ φ (f a) (g a) :=
   h.cont.comp_continuous (hf.prodMk hg) fun a ↦ ⟨Set.mem_univ _, hY a⟩
 
+omit [TopologicalSpace X] in
 theorem IsLift.continuous {A : Type*} [TopologicalSpace A] (h : IsLift p φ Y Φ) {f : A → L} {g : A → E}
     (hf : Continuous f) (hg : Continuous g) (hY : ∀ a, p (g a) ∈ Y) : Continuous fun a ↦ Φ (f a) (g a) :=
   h.cont.comp_continuous (hf.prodMk hg) fun a ↦ ⟨Set.mem_univ _, hY a⟩
@@ -334,6 +335,7 @@ theorem fib_covering (h1 : ∃ t, χ t = Multiplicative.ofAdd 1) :
 
 variable (hφ : ActsOn φ Set.univ) (hΦ : IsLift p φ Set.univ Φ) (hφh : ∀ s x, h (φ s x) = turn s * h x)
 
+omit [TopologicalSpace X] in
 include hk hkh hΦ hφh in
 /-- The lifted flow raises the height with speed one. -/
 theorem height_flow (s : ℝ) (e : E) : k (Φ s e) = k e + s := by
@@ -354,10 +356,12 @@ theorem height_flow (s : ℝ) (e : E) : k (Φ s e) = k e + s := by
 def toFib (hs : ∀ s e, k (Φ s e) = k e + s) (e : E) : Fib k :=
   ⟨Φ (-k e) e, by rw [hs, add_neg_cancel]⟩
 
+omit [TopologicalSpace X] in
 include hk hΦ in
 theorem continuous_toFib (hs : ∀ s e, k (Φ s e) = k e + s) : Continuous (toFib (k := k) hs) :=
   (hΦ.continuous hk.neg continuous_id fun _ ↦ Set.mem_univ _).subtype_mk _
 
+omit [TopologicalSpace X] in
 include hΦ in
 theorem toFib_val (hs : ∀ s e, k (Φ s e) = k e + s) (e : Fib k) : toFib (k := k) hs e.1 = e := by
   refine Subtype.ext ?_
@@ -365,6 +369,7 @@ theorem toFib_val (hs : ∀ s e, k (Φ s e) = k e + s) (e : Fib k) : toFib (k :=
   rw [e.2, neg_zero]
   exact hΦ.zero _ (Set.mem_univ _)
 
+omit [TopologicalSpace X] in
 include hk hΦ in
 /-- **The covering of the fibre is simply connected, and has no homology in positive degrees**, if `E` is so. -/
 theorem fib_weakPoint (hs : ∀ s e, k (Φ s e) = k e + s) (hE : IsWeakPoint E) : IsWeakPoint (Fib k) := by

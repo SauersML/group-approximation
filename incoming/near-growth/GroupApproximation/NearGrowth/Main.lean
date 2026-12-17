@@ -40,6 +40,9 @@ theorem exists_tile_sizes {h : ℕ → ℝ} (hh : Tendsto h atTop atTop) :
   classical
   have hP : ∀ n : ℕ, ∃ i₀, ∀ r, i₀ ≤ r → (4 : ℝ) ^ n ≤ h r := fun n ↦
     eventually_atTop.1 (hh.eventually_ge_atTop ((4 : ℝ) ^ n))
+  have key : ∀ n i : ℕ, n ≤ i → (∀ r, i ≤ r → (4 : ℝ) ^ n ≤ h r) →
+      n ≤ Nat.findGreatest (fun n ↦ ∀ r, i ≤ r → (4 : ℝ) ^ n ≤ h r) i := fun _ _ h1 h2 ↦
+    Nat.le_findGreatest h1 h2
   refine ⟨fun i ↦ max 1 (Nat.findGreatest (fun n ↦ ∀ r, i ≤ r → (4 : ℝ) ^ n ≤ h r) i),
     fun j ↦ le_max_left _ _, fun i j hij ↦ ?_, ?_, ?_⟩
   · exact max_le_max le_rfl
@@ -47,13 +50,13 @@ theorem exists_tile_sizes {h : ℕ → ℝ} (hh : Tendsto h atTop atTop) :
   · refine tendsto_atTop.2 fun n ↦ ?_
     obtain ⟨i₀, hi₀⟩ := hP n
     filter_upwards [eventually_ge_atTop i₀, eventually_ge_atTop n] with i h1 h2
-    exact (Nat.le_findGreatest h2 fun r hr ↦ hi₀ r (h1.trans hr)).trans (le_max_right _ _)
+    exact (key n i h2 fun r hr ↦ hi₀ r (h1.trans hr)).trans (le_max_right _ _)
   · obtain ⟨i₀, hi₀⟩ := hP 1
     filter_upwards [eventually_ge_atTop i₀, eventually_ge_atTop 1] with i h1 h2
     have h3 : ∀ r, i ≤ r → (4 : ℝ) ^ 1 ≤ h r := fun r hr ↦ hi₀ r (h1.trans hr)
     have h4 := Nat.findGreatest_spec (P := fun n ↦ ∀ r, i ≤ r → (4 : ℝ) ^ n ≤ h r) h2 h3
-    have h5 : 1 ≤ Nat.findGreatest (fun n ↦ ∀ r, i ≤ r → (4 : ℝ) ^ n ≤ h r) i :=
-      Nat.le_findGreatest h2 h3
+    have h5 := key 1 i h2 h3
+    change (4 : ℝ) ^ max 1 (Nat.findGreatest (fun n ↦ ∀ r, i ≤ r → (4 : ℝ) ^ n ≤ h r) i) ≤ h i
     rw [max_eq_right h5]
     exact h4 i le_rfl
 
@@ -102,8 +105,11 @@ theorem exists_fast_nearAction (h : ℕ → ℝ) (hh : Tendsto h atTop atTop) :
   obtain ⟨q, hq⟩ : ∃ q, q = r / (x * x) := ⟨_, rfl⟩
   have hq1 : q * (x * x) ≤ r := by rw [hq]; exact Nat.div_mul_le_self r _
   have hq2 : r < (q + 1) * (x * x) := by
-    rw [hq, Nat.mul_comm]
-    exact Nat.lt_mul_div_succ r hxx
+    have h5 := Nat.div_add_mod r (x * x)
+    have h6 := Nat.mod_lt r hxx
+    have h7 : (q + 1) * (x * x) = x * x * q + x * x := by ring
+    rw [← hq] at h5
+    omega
   have hqr : q + 1 ≤ r := by
     have h5 : 4 ≤ x * x := Nat.mul_le_mul hx2 hx2
     have h6 : q * 4 ≤ q * (x * x) := Nat.mul_le_mul_left q h5
@@ -181,7 +187,6 @@ theorem not_asympLE_exp {f : ℕ → ℝ}
     have h5 : ‖Real.log (r : ℝ)‖ ≤ 1 * ‖(r : ℝ) ^ γ‖ := h2
     rw [one_mul, Real.norm_of_nonneg (Real.rpow_nonneg hr0.le _)] at h5
     exact (Real.le_norm_self _).trans h5
-  have hγpos : 0 < (r : ℝ) ^ γ := Real.rpow_pos_of_pos hr0 _
   have hy : 1 ≤ (r : ℝ) ^ β := Real.one_le_rpow (by linarith) hβ0.le
   -- the lower bound for the exponent
   have hlow : (r : ℝ) ^ β * (r : ℝ) ^ γ ≤ (r : ℝ) / Real.log r := by

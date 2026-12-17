@@ -5,8 +5,8 @@ import GroupApproximation.SmoothCAT.ExplicitComplex
 /-!
 # The parts of the proof of the main theorem
 
-Each part is STATED here as a proposition, and `mainTheorem_of_parts` proves that the parts together
-give `MainTheorem`. The parts themselves are proved in other files, one file for each.
+Each part is STATED here as a proposition. The parts are proved in other files, and `Main.lean` puts
+them together.
 
 * `CATMinusOneIsCATZero`: a CAT(-1) space is CAT(0).
 * `CartanHadamard`: the universal cover of a compact locally CAT(-1) space is CAT(-1).
@@ -18,8 +18,6 @@ give `MainTheorem`. The parts themselves are proved in other files, one file for
   space with Euclidean tangent spaces, on which the deck transformations are isometries. This follows
   from `LocallyHadamard` (small balls are Hadamard spaces) and from `CartanHadamardZero` (the theorem
   of Cartan and Hadamard for metric spaces, in curvature 0).
-* `NoNonpositiveCurvature`: a compact space that retracts onto the explicit complex has no such
-  metric. (From `HadamardCover` and `ExplicitComplex.exists_potential`.)
 * `Construction`: the closed manifold of dimension 4 that retracts onto the explicit complex. By
   `construction_of_parts` it follows from `SubdivisionExists`, `ThickeningExists` and from
   - `LinksAfterSubdivision`: after the subdivision the links are still spheres, and have no empty
@@ -189,14 +187,6 @@ def ExplicitComplex.complex (F : Type*) [Field F] : Cx (ExplicitComplex.Vert F) 
 /-- The realization of the explicit complex over the field with `11` elements. -/
 abbrev ExplicitSpace : Type := (ExplicitComplex.complex (ZMod 11)).space
 
-/-- PART 11. If a compact connected space `M` retracts onto the explicit complex and has a universal cover, then
-no smooth structure on `M` has a Riemannian metric of nonpositive sectional curvature. -/
-def NoNonpositiveCurvature : Prop :=
-  ∀ (n : ℕ) (M : Type) [TopologicalSpace M] [T2Space M] [CompactSpace M] [ConnectedSpace M] (X : Type)
-    [TopologicalSpace X] [SimplyConnectedSpace X] (cov : X → M), IsCoveringMap cov →
-      Function.Surjective cov → ∀ (i : C(ExplicitSpace, M)) (r : C(M, ExplicitSpace)),
-        (∀ x, r (i x) = x) → ¬ AdmitsNonpositiveCurvature n M
-
 /-- There is a closed piecewise linear manifold of dimension 4 with a locally CAT(-1) metric that
 retracts onto the explicit complex. This follows from other parts: `construction_of_parts`. -/
 def Construction : Prop :=
@@ -365,19 +355,5 @@ theorem nonempty_chartedSpace {H X M : Type*} [TopologicalSpace H] [TopologicalS
              rw [← hfe x]
              exact mem_chart_source H (f x)
            chart_mem_atlas := fun x => ⟨x, rfl⟩ }⟩
-
-/-- **The parts together give the main theorem.** -/
-theorem mainTheorem_of_parts (h1 : CATMinusOneIsCATZero) (h4 : CartanHadamard)
-    (h11 : NoNonpositiveCurvature) (hC : Construction) : MainTheorem := by
-  intro hA hB
-  obtain ⟨P, mP, c1, c2, c3, c4, ⟨cP, pl⟩, i, r, hri⟩ := hC
-  obtain ⟨cs, im⟩ := hA P ⟨cP, pl⟩
-  obtain ⟨X, mX, cov, hcov, hcat, hcomp⟩ := h4 P c3 c4
-  have sc : SimplyConnectedSpace X := hcov.simplyConnected
-  obtain ⟨x⟩ : Nonempty X := inferInstance
-  obtain ⟨cX⟩ : Nonempty (ChartedSpace (EuclideanSpace ℝ (Fin 4)) X) :=
-    nonempty_chartedSpace hcov.isCoveringMap.isLocalHomeomorph
-  exact ⟨P, mP, cs, im, c1, c2, c4, ⟨X, mX, cov, x, hcov, hcat, hB X (h1 X hcat) x⟩,
-    h11 4 P X cov hcov.isCoveringMap hcov.surjective i r hri⟩
 
 end SmoothCAT

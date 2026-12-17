@@ -206,7 +206,7 @@ theorem exists_letter (x : FF) : ∃ j0 : J, ∀ j, j ≠ j0 → x.norm ≤ ((bl
       rw [h1, norm_mk_mul hx]
       · exact Nat.le_succ _
       · rintro ⟨h2, h3⟩
-        exact hj (congrArg some (Prod.ext h2 (by simpa using h3)))
+        exact hj (congrArg some (Prod.ext h2 (by simpa only [Bool.not_not] using congrArg Bool.not h3)))
 
 /-- The walk on the free group alone. -/
 noncomputable def LF : Law FF := Law.mk J (fun _ => 1 / 65) bl (fun _ => by norm_num) AI_w_sum
