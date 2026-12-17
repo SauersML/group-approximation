@@ -1,6 +1,8 @@
-import GroupApproximation.Taut.Bary.Model
+import GroupApproximation.Taut.Bary.Chart
+import GroupApproximation.Taut.Bary.Orth
 import GroupApproximation.Taut.Cayley.Average
 import GroupApproximation.Taut.Det.Jacobian
+import GroupApproximation.Taut.Det.Lines
 import GroupApproximation.Taut.Plane.Cayley
 
 set_option autoImplicit false
