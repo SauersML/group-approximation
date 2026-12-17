@@ -1,5 +1,6 @@
-# grow-corner, 2026-12-17T20:12Z: Growth from a corner: slices, tails, exact exponential moments, and what the energy costs
+# grow-corner, 2026-12-17T20:34Z: Growth from a corner: slices, tails, exact exponential moments, and what the energy costs
 GroupApproximation.Growth.Corner.Speed GroupApproximation.Growth.Corner.balance GroupApproximation.Growth.Corner.flow GroupApproximation.Growth.Corner.slice_mass GroupApproximation.Growth.Corner.tail_mass GroupApproximation.Growth.Corner.moment GroupApproximation.Growth.Corner.speed GroupApproximation.Growth.Corner.scaled_moment
 GroupApproximation.Growth.Corner.BoxMean GroupApproximation.Growth.Corner.corner_mean_one GroupApproximation.Growth.Corner.box_tail GroupApproximation.Growth.Corner.converges GroupApproximation.Growth.Corner.corner_mean_eq
-GroupApproximation.Growth.Corner.Ends GroupApproximation.Growth.Corner.test_mass GroupApproximation.Growth.Corner.end_values
-GroupApproximation.Growth.Corner.Main GroupApproximation.Growth.endValues
+GroupApproximation.Growth.Corner.BoxTest GroupApproximation.Growth.Corner.test_mass
+GroupApproximation.Growth.Corner.Ends GroupApproximation.Growth.Corner.cost_semi_le GroupApproximation.Growth.Corner.cost_back_le GroupApproximation.Growth.Corner.variance_le_cost
+GroupApproximation.Growth.Corner.Several GroupApproximation.Growth.Corner.forward

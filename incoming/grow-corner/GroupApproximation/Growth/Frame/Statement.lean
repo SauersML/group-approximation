@@ -169,6 +169,46 @@ def Falls : Prop :=
     |a - b| ≤ 1 / 2 → 0 ≤ c₀ → 0 ≤ k₀ → c₀ ≤ c₁ → k₀ ≤ k₁ → 0 ≤ t → Rising D F → Rising D G →
       boxJ N a b (grow N m a b c₁ k₁) [(F, t)] G ≤ boxJ N a b (grow N m a b c₀ k₀) [(F, t)] G
 
+/-- **The lower half of the squeeze**, on one interval of time.  For the rule with asymmetry `c` and
+window moves at rate `k` there is a larger asymmetry `c'` such that `J` for the exclusion process
+with `c'` exceeds `J` for the rule by at most a small multiple of two variances at the ends of the
+interval: that of the forward function `V` and that of the backward function `U`.  The number `c'`
+depends on `m`, `c`, `k` and `ε` only. -/
+def LowerSqueeze : Prop :=
+  ∀ (m : ℕ) (c k ε : ℝ), 0 ≤ c → 0 ≤ k → 0 < ε → ∃ c' : ℝ, max c 1 ≤ c' ∧
+    ∀ t₀ D η : ℝ, 0 < η → ∃ N₀ : ℕ, ∀ N ≥ N₀, ∀ (a b t : ℝ) (F G : Front → ℝ),
+      |a| ≤ 1 / 4 → |b| ≤ 1 / 4 → 1 ≤ t → t ≤ t₀ → Rising D F → Rising D G →
+      let V := (grow N m a b c' 0).semi t G
+      let U := (growBack N m a b (max c 1) k).semi t F
+      boxJ N a b (grow N m a b c' 0) [(F, t)] G -
+          ε * (∑' h, boxWeight N a b h * (V h * (1 - V h)) +
+            Real.exp (cornerRate a b * t) * ∑' h, boxWeight N a b h * (U h * (1 - U h))) - η ≤
+        boxJ N a b (grow N m a b c k) [(F, t)] G
+
+/-- **Start by start.**  For an increasing function `G` of the front at the time `t` let `Φ` be its
+mean under the rule with asymmetry `c` and window moves at rate `k`, `Ψ` that under the exclusion
+process with the same `c`, and `Ψ'` that under the exclusion process with a larger asymmetry `c'`,
+all as functions of the start.  Then the integral of `(Ψ - Φ) ^ 2` over all starts is at most that
+of `|Ψ - Ψ'|`, up to a small multiple of `M`.  So if two exclusion processes have nearly the same
+means from most starts, then the rule with window moves has these means too, from most starts.
+
+`M` is a bound for the integral of `G`, or of `1 - G`, on the side where it is finite; for `a = b`
+there is none.  The number `c'` depends on `m`, `c`, `k` and `ε` only. -/
+def StartByStart : Prop :=
+  ∀ (m : ℕ) (c k ε : ℝ), 0 ≤ c → 0 ≤ k → 0 < ε → ∃ c' : ℝ, c ≤ c' ∧
+    ∀ t₀ D η : ℝ, 0 < η → ∃ N₀ : ℕ, ∀ N ≥ N₀, ∀ (a b t M : ℝ) (G : Front → ℝ),
+      |a| ≤ 1 / 4 → |b| ≤ 1 / 4 → 1 ≤ t → t ≤ t₀ → 0 ≤ M → Rising D G →
+      ∑' h, ENNReal.ofReal (boxWeight N a b h * if b < a then G h else 1 - G h) ≤
+        ENNReal.ofReal M →
+      let Φ := (grow N m a b c k).semi t G
+      let Ψ := (grow N m a b c 0).semi t G
+      let Ψ' := (grow N m a b c' 0).semi t G
+      (Summable fun h ↦ boxWeight N a b h * (Ψ h - Φ h) ^ 2) ∧
+        (Summable fun h ↦ boxWeight N a b h * |Ψ h - Ψ' h|) ∧
+        ∑' h, boxWeight N a b h * (Ψ h - Φ h) ^ 2 ≤
+          ∑' h, boxWeight N a b h * |Ψ h - Ψ' h| +
+            ε * (Real.exp (cornerRate a b * t) * M) + η
+
 /-- **The rule in which minima rise and nothing else happens fluctuates least**, up to the constant
 `4`: in equilibrium at slope `0`, in every box, at every time, among all `m`, `c` and `k`. -/
 def LeastSize : Prop :=

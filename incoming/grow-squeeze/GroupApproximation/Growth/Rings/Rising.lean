@@ -254,9 +254,9 @@ theorem card_place_zero (N m : ℕ) : #{x : Place N m | (x : ℤ) < 0 ∧ 0 ≤ 
   have h1 : #(Ico (-(m : ℤ)) 0) = m := by
     rw [Int.card_Ico]
     omega
-  rw [← h1]
-  refine card_le_card_of_injOn (fun x ↦ (x : ℤ)) (fun x hx ↦ ?_) fun x _ y _ e ↦ Subtype.ext e
-  have h2 := (mem_filter.1 hx).2
+  refine (card_le_card_of_injOn (t := Ico (-(m : ℤ)) 0) Subtype.val (fun x hx ↦ ?_)
+    fun x _ y _ e ↦ Subtype.ext e).trans h1.le
+  have h2 := (mem_filter.1 (mem_coe.1 hx)).2
   exact mem_coe.2 (mem_Ico.2 ⟨by omega, h2.1⟩)
 
 /-- **The generator on the exponential of the height**: the constant does not depend on the box. -/
@@ -353,11 +353,13 @@ theorem Rising.mul {D : ℝ} {F G : Front → ℝ} (hF : Rising D F) (hG : Risin
   nonneg h := mul_nonneg (hF.nonneg h) (hG.nonneg h)
   le_one h := mul_le_one₀ (hF.le_one h) (hG.nonneg h) (hG.le_one h)
   low h := by
+    change F h * G h ≤ _
     have h1 := (hF.weaken (le_abs_self D)).low h
     have h2 : F h * G h ≤ F h := mul_le_of_le_one_right (hF.nonneg h) (hG.le_one h)
     have h3 := mul_nonneg (abs_nonneg D) (Real.exp_pos (h 0)).le
     linarith
   high h := by
+    change 1 - F h * G h ≤ _
     have h1 := (hF.weaken (le_abs_self D)).high h
     have h2 := (hG.weaken (le_abs_self D)).high h
     have h3 : F h * (1 - G h) ≤ 1 - G h :=
@@ -384,20 +386,22 @@ theorem Rising.semi {N m : ℕ} {a b p q k r D t : ℝ} {G : Front → ℝ} (hG 
   refine ⟨semi_boxRule_mono hp hq hk ht hT hG.mono,
     fun h ↦ (Rings.semi_mem hR ht (fun g ↦ ⟨hG.nonneg g, hG.le_one g⟩) h).1,
     fun h ↦ (Rings.semi_mem hR ht (fun g ↦ ⟨hG.nonneg g, hG.le_one g⟩) h).2, fun h ↦ ?_, fun h ↦ ?_⟩
-  · have h1 := Rings.semi_le_semi hR ht hT ((tame_expHeight (Or.inl rfl)).affine 0 |D|)
+  · have h1 := Rings.semi_le_semi hR ht hT ((tame_expHeight (s := 1) (Or.inl rfl)).affine 0 |D|)
       (fun g ↦ by
+        change G g ≤ 0 + |D| * expHeight 1 g
         rw [e1, zero_add]
         exact hD.low g) h
-    rw [Rings.semi_affine (tame_expHeight (Or.inl rfl)), zero_add] at h1
+    rw [Rings.semi_affine (tame_expHeight (s := 1) (Or.inl rfl)), zero_add] at h1
     have h2 := mul_le_mul_of_nonneg_left (grow (Or.inl rfl) h) (abs_nonneg D)
     rw [e1] at h2
     linarith
-  · have h1 := Rings.semi_le_semi hR ht ((tame_expHeight (Or.inr rfl)).affine 1 (-|D|)) hT
-      (fun g ↦ by
+  · have h1 := Rings.semi_le_semi hR ht
+      ((tame_expHeight (s := -1) (Or.inr rfl)).affine 1 (-|D|)) hT (fun g ↦ by
+        change 1 + -|D| * expHeight (-1) g ≤ G g
         have h3 := hD.high g
         rw [e2]
         linarith) h
-    rw [Rings.semi_affine (tame_expHeight (Or.inr rfl))] at h1
+    rw [Rings.semi_affine (tame_expHeight (s := -1) (Or.inr rfl))] at h1
     have h2 := mul_le_mul_of_nonneg_left (grow (Or.inr rfl) h) (abs_nonneg D)
     rw [e2] at h2
     linarith

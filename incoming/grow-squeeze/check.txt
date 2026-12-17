@@ -1,5 +1,7 @@
-# grow-squeeze, 2026-12-17T20:18Z: Random growth: a step of the squeeze, the limit, and what the two indicators measure
+# grow-squeeze, 2026-12-17T20:34Z: Random growth: the mean height, the size of the fluctuations from J, a step of the squeeze, the limit
 GroupApproximation.Growth.Squeeze.Limit GroupApproximation.Growth.Squeeze.tendsto_of_squeezedBelow GroupApproximation.Growth.Squeeze.sameSize
 GroupApproximation.Growth.Squeeze.Mass GroupApproximation.Growth.Squeeze.Profile.abs_latticeMass_sub_mass_le GroupApproximation.Growth.Squeeze.Profile.lipschitz_mass
 GroupApproximation.Growth.Squeeze.Moments GroupApproximation.Growth.Squeeze.tendsto_integral_of_lipschitz
-GroupApproximation.Growth.Squeeze.Size GroupApproximation.Growth.Squeeze.tsum_indicators GroupApproximation.Growth.Squeeze.measures_of_mean_zero
+GroupApproximation.Growth.Squeeze.Walk GroupApproximation.Growth.Squeeze.cornerMean_gen_height
+GroupApproximation.Growth.Squeeze.MeanHeight GroupApproximation.Growth.Squeeze.mean_height
+GroupApproximation.Growth.Squeeze.SizeFromJ GroupApproximation.Growth.Squeeze.sizeFromJ

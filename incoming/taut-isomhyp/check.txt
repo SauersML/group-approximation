@@ -1,4 +1,4 @@
-# taut-isomhyp, 2026-12-17T20:30Z: The isometry group of hyperbolic space: unimodular, acts on the boundary, strongly ICC; cocompact groups are lattices in it
+# taut-isomhyp, 2026-12-17T20:34Z: The isometry group of hyperbolic space: unimodular, acts on the boundary, strongly ICC; cocompact groups are lattices in it
 GroupApproximation.Taut.Frame.IsomLattice GroupApproximation.Taut.IsomGroup.isLattice_range GroupApproximation.Taut.IsomGroup.exists_isTautening
 GroupApproximation.Taut.Frame.IsomHyp GroupApproximation.Taut.twoPointHomogeneous_hyp GroupApproximation.Taut.isMulRightInvariant_hyp
 GroupApproximation.Taut.Frame.IsomBoundary GroupApproximation.Taut.buse_isom_smul GroupApproximation.Taut.exists_isom_smul_eq

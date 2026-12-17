@@ -191,7 +191,7 @@ theorem fst_mem_cyl {B : Set Y} (hB : MeasurableSet B) :
     (Prod.fst ⁻¹' B : Set (Y × Conf G)) ∈ cyl Y G :=
   ⟨fun _ => hB, ∅, fun _ _ _ _ => Iff.rfl⟩
 
-omit [MulAction G Y] in
+omit [Group G] [MulAction G Y] in
 theorem snd_mem_cyl {W : Finset (G × G)} {q : (G × G → Prop) → Prop} (hq : DependsOn q (W : Set _)) :
     {z : Y × Conf G | q z.2} ∈ cyl Y G :=
   ⟨fun ω => (MeasurableSet.const (q ω) : MeasurableSet {_y : Y | q ω}), W, fun _ _ _ h =>
@@ -225,7 +225,7 @@ theorem measurableSet_shadow {S : Set (Y × Conf G)} (hS : S ∈ cyl Y G) :
   rw [e]
   exact Finset.measurableSet_biUnion _ fun A _ => h1 _
 
-omit [MulAction G Y] in
+omit [Group G] [MulAction G Y] in
 theorem measurableSet_of_mem_cyl {S : Set (Y × Conf G)} (hS : S ∈ cyl Y G) : MeasurableSet S := by
   classical
   obtain ⟨h1, W, h2⟩ := hS
@@ -247,7 +247,7 @@ theorem measurableSet_of_mem_cyl {S : Set (Y × Conf G)} (hS : S ∈ cyl Y G) : 
   exact (meas_event (P := fun (ω : Conf G) p => ω p) (fun p _ => meas_conf_apply p)
     (dependsOn_isAtom W A)).measurableSet
 
-omit [MulAction G Y] in
+omit [Group G] [MulAction G Y] in
 theorem generateFrom_cyl :
     @Prod.instMeasurableSpace Y (Conf G) _ _ = MeasurableSpace.generateFrom (cyl Y G) := by
   refine le_antisymm ?_ (MeasurableSpace.generateFrom_le fun S hS => measurableSet_of_mem_cyl hS)

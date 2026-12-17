@@ -74,10 +74,12 @@ theorem hasSum_once_pow (R : Rings Ω I) (ψ : Ω → ℝ) (n : ℕ) (x : Ω) :
   have e : (R.once ^ n) ψ x =
       ∑ v : Fin n → I, ((List.ofFn v).map R.rate).prod * ψ (R.run x (List.ofFn v)) :=
     (sumLen_run R ψ n x).symm
-  rw [e]
-  refine h.congr_fun fun y ↦ ?_
-  rw [← sumLen_run, sumLen, sum_mul]
-  exact sum_congr rfl fun v _ ↦ mul_assoc _ _ _
+  have e' : (fun y ↦ (R.once ^ n) (ind y) x * ψ y) = fun y ↦ ∑ v : Fin n → I,
+      ((List.ofFn v).map R.rate).prod * (ind y (R.run x (List.ofFn v)) * ψ y) := funext fun y ↦ by
+    rw [← sumLen_run, sumLen, sum_mul]
+    exact sum_congr rfl fun v _ ↦ mul_assoc _ _ _
+  rw [e, e']
+  exact h
 
 /-! ### A clock without effect -/
 
