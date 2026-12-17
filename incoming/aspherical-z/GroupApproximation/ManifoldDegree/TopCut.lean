@@ -416,8 +416,8 @@ theorem not_isZero_of_line [Nonempty F] (hM : HasBalls E M) (hk : 2 ≤ k)
     isZero_prod_convex (convex_Iio 0) ⟨-1, neg_one_lt_zero⟩ hF
   have h₂ : IsZero (Homology (i + 1) ({p : F × ℝ | p.2 ∈ Set.Ioi (0 : ℝ)} : Set (F × ℝ))) :=
     isZero_prod_convex (convex_Ioi 0) ⟨1, one_pos⟩ hF
-  haveI : IsEmpty ↥(({p : F × ℝ | p.2 ∈ Set.Iio (0 : ℝ)} : Set (F × ℝ))
-      ∩ {p : F × ℝ | p.2 ∈ Set.Ioi (0 : ℝ)}) := ⟨fun x ↦ by
+  haveI : IsEmpty ↥((Prod.snd ⁻¹' Set.Iio (0 : ℝ) : Set (F × ℝ))
+      ∩ (Prod.snd ⁻¹' Set.Ioi (0 : ℝ) : Set (F × ℝ))) := ⟨fun x ↦ by
     have h : x.1.2 < 0 := x.2.1
     have h' : 0 < x.1.2 := x.2.2
     exact lt_asymm h h'⟩

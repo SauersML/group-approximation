@@ -13,7 +13,7 @@ mirrors of `κ`. It shrinks within itself (`shrinks_Face`) in two steps:
   (`S.mid r`) get the norm `1/4`, all others go to `1/2` (`settle`).
 
 What remains is `S.Ends κ r`: here only the directions of the pairs of `S.mid r` are free. `exists_path_Face` moves a point
-of the mirror of `r` into all mirrors of `κ`.
+of `S.Ends {r} r`, the end of the mirror of `r` alone, within this mirror into all mirrors of `κ`.
 -/
 
 namespace GroupApproximation.Aspherical
@@ -407,8 +407,9 @@ theorem quarter_of_outside {x : S.U → ℝ} {y : V} {b : Bool}
   have h5 : ‖S.om y x‖ ^ 2 ≤ 1 / 16 := by nlinarith [norm_nonneg (S.om y x)]
   linarith
 
-/-- A change of a point of `Theta` that does not touch the coordinates in `[1/5, 4/5]`, and keeps the others outside of
-this interval, keeps `Theta`. -/
+/-- Change a point of `Theta` such that it stays in the cube and coordinates that are `0` stay `0`. If the change does not
+touch the coordinates in `[1/5, 4/5]`, and the others do not enter the interior of this interval, then the new point is in
+`Theta`. -/
 theorem mem_Theta_of {x x' : S.U → ℝ} (hx : x ∈ S.Theta) (h01 : InCube x') (hz : ∀ v, x v = 0 → x' v = 0)
     (hm : ∀ v, scale (x v) = 2 → x' v = x v) (ho : ∀ v, scale (x v) ≠ 2 → x' v ≤ 1 / 5 ∨ 4 / 5 ≤ x' v) :
     x' ∈ S.Theta := by

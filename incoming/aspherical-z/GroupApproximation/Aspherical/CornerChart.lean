@@ -5,14 +5,15 @@ import GroupApproximation.Aspherical.Mirrors
 # The reflected space has no corners
 
 Let `K` be a set of functions `x : G → ℝ` with values `≥ 0` that is kept by all changes that make the support smaller and do
-not touch the coordinates in `[1/5, 4/5]` (`Stable`). The part `‖x‖ ≤ 1` of `K` is reflected in the mirrors `mir r x = 0`
-of `Mirrors.lean`: a point of the reflected space is a point `x` with a number `a r = ± mir r x` for each cell `r`.
+not touch the coordinates in `[1/5, 4/5]` (`Stable`). Let `x₀` be a point of the boundary `‖x‖ = 1` of `K`, and `s` the
+finite set of the cells `r` whose mirror `mir r x = 0` (`Mirrors.lean`) contains `x₀`. The part `‖x‖ ≤ 1` of `K` is
+reflected in these mirrors only (`Refl K s`): a point of the reflected space is a point `x` with a number `a r = ± mir r x`
+for each cell `r` in `s`. The other mirrors do not matter near `x₀`; `looks_reflect` in `LocalChart.lean` deals with them.
 
-`looks_corner`: at a point `x₀` of the boundary, with all `a r = 0` for the cells `r` whose mirror contains `x₀`, the
-reflected space looks like `K` itself near `x₀`. Nothing is assumed about `K` as a space. So if `K` is locally `ℝ^n`, then so
-is the reflected space at this point.
+`looks_corner`: at the point `x₀` with all `a r = 0` the reflected space looks like `K` itself near `x₀`. Nothing is assumed
+about `K` as a space. So if `K` is locally `ℝ^n`, then so is the reflected space at this point.
 
-*The formula.* Let `s` be the set of these cells. For numbers `a r`, `r ∈ s`, let `adj x a` be the point with largest value
+*The formula.* For numbers `a r`, `r ∈ s`, let `adj x a` be the point with largest value
 `1 - min a`, in which the weights of the cells of `s` are `mean + (mean a - a r)`, and all other weights are those of `x`.
 If all `a r ≥ 0`, this is the point with the mirror functions `a r`. But the formula makes sense also for negative `a r`,
 and then it gives the points of `K` beyond the boundary. The inverse reads off `sg x r`, a formula for the mirror functions

@@ -149,7 +149,7 @@ theorem isEmbedding_model (C : Finset V) (y₀ : V) :
 
 omit [Fintype V] in
 /-- **Corner coordinates of the local model**, at a point of the boundary. The mirrors are numbered by a set `J` with a map
-to the cells; the numbers `κ r` belong to the mirrors through the point. -/
+to the cells, and every mirror through the point has a number (`hJ`). -/
 theorem cornerAt_model {C : Finset V} {y₀ : V} (h₀ : y₀ ∈ C) (hC : G.IsClique (C : Set V)) {J : Type}
     (cell : J → HalfCube.Cell S.U) (hcell : Function.Injective cell) (q : S.Model C y₀) (h1 : ‖q.1.2‖ = 1)
     (hJ : ∀ r, S.mir r q.1.2 = 0 → ∃ j, cell j = r) :

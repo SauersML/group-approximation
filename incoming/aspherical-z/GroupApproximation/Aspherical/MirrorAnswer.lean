@@ -61,7 +61,8 @@ theorem Reflected.existsUnique_map (hf : ∀ j, MapsTo f (F j) (F j)) {U : Set W
   refine ⟨⟨(x, z.1.2), fun j ↦ Or.inr (hs j)⟩, Subtype.ext (Prod.ext hx rfl), fun m hm ↦ ?_⟩
   have hm' : Reflected.mapC f hf m = z := hm
   have h1 : f m.1.1 = z.1.1 := congrArg (fun q : Reflected F ↦ q.1.1) hm'
-  have h2 : m.1.2 = z.1.2 := congrArg (fun q : Reflected F ↦ q.1.2) hm'
+  have h2' := congrArg (fun q : Reflected F ↦ q.1.2) hm'
+  have h2 : m.1.2 = z.1.2 := h2'
   exact Subtype.ext (Prod.ext (hx' _ h1) h2)
 
 /-- **The self-map of the reflected space forgets a loop**, if `f` does. -/

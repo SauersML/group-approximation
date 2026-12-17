@@ -67,7 +67,7 @@ theorem exists_boundary_Theta [Fintype I] (y : V) (hI : 2 < Fintype.card I) :
   have x4 : ∀ y', y' ≠ y → ∀ b, x (S.ι (y', b)) = if S.ι (y', b) = v then 1 else 0 :=
     fun y' hy b ↦ by
       have h : ¬ ∃ b', S.ι (y', b) = S.ι (y, b') := fun ⟨b', h⟩ ↦
-        hy (congrArg Prod.fst (S.ι.injective h))
+        hy (Prod.ext_iff.1 (S.ι.injective h)).1
       rw [hxw, if_neg h]
   have hcone : x ∈ CliqueCone S.H := by
     refine ⟨x0, fun w w' hne hadj ↦ ?_⟩
@@ -97,7 +97,7 @@ theorem exists_boundary_Theta [Fintype I] (y : V) (hI : 2 < Fintype.card I) :
     by_cases ht : S.ι (y', true) = v
     · have hf : S.ι (y', false) ≠ v := fun hf ↦
         Bool.noConfusion (show true = false from
-          congrArg Prod.snd (S.ι.injective (ht.trans hf.symm)))
+          (Prod.ext_iff.1 (S.ι.injective (ht.trans hf.symm))).2)
       have h1 : (S.om y' x).im = 1 := by
         change x (S.ι (y', true)) - x (S.ι (y', false)) = 1
         rw [x4 y' hy, x4 y' hy, if_pos ht, if_neg hf, sub_zero]

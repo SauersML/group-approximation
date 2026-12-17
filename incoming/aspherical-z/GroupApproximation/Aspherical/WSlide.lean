@@ -22,12 +22,12 @@ noncomputable section
 
 /-! ## 1. Turning in the right half plane -/
 
-theorem turn_im (t : ℝ) : (turn t).im = Real.sin (2 * Real.pi * t) := by
-  have h : turn t = Complex.exp (((2 * Real.pi * t : ℝ) : ℂ) * Complex.I) := by
-    simp only [turn, Complex.ofReal_mul, Complex.ofReal_ofNat]
+theorem turn_im (t : ℝ) : (Sphere.turn t).im = Real.sin (2 * Real.pi * t) := by
+  have h : Sphere.turn t = Complex.exp (((2 * Real.pi * t : ℝ) : ℂ) * Complex.I) := by
+    simp only [Sphere.turn, Complex.ofReal_mul, Complex.ofReal_ofNat]
   rw [h, Complex.exp_ofReal_mul_I_im]
 
-theorem turn_im_pos {t : ℝ} (h0 : 0 < t) (h1 : t < 1 / 2) : 0 < (turn t).im := by
+theorem turn_im_pos {t : ℝ} (h0 : 0 < t) (h1 : t < 1 / 2) : 0 < (Sphere.turn t).im := by
   rw [turn_im]
   have h2 := mul_lt_mul_of_pos_left h1 Real.two_pi_pos
   exact Real.sin_pos_of_pos_of_lt_pi (mul_pos Real.two_pi_pos h0) (by linarith)
@@ -149,8 +149,8 @@ variable {Γ : Type} [Group Γ] (γ : Voltage G Γ) (l : Γ →* Multiplicative 
 def chartZone : Set S.Theta :=
   {x | 0 < (S.phase γ l x).re ∧ (∀ y, 0 < (S.om y x.1).re) ∧ ∀ y ∉ V₁, 5 / 16 < ‖S.om y x.1‖}
 
-theorem isOpen_chartZone : IsOpen (S.chartZone γ l V₁) := by
-  have e : S.chartZone γ l V₁ = {x : S.Theta | 0 < (S.phase γ l x).re} ∩
+theorem isOpen_chartZone : IsOpen (S.chartZone V₁ γ l) := by
+  have e : S.chartZone V₁ γ l = {x : S.Theta | 0 < (S.phase γ l x).re} ∩
       ((⋂ y, {x : S.Theta | 0 < (S.om y x.1).re}) ∩
         ⋂ (y) (_ : y ∉ V₁), {x : S.Theta | 5 / 16 < ‖S.om y x.1‖}) := by
     ext x
@@ -158,13 +158,14 @@ theorem isOpen_chartZone : IsOpen (S.chartZone γ l V₁) := by
   rw [e]
   have h1 : ∀ y, Continuous fun x : S.Theta ↦ S.om y x.1 := fun y ↦
     (S.om_continuous y).comp continuous_subtype_val
-  exact (isOpen_lt continuous_const (Complex.continuous_re.comp (S.continuous_phase γ l))).inter
-    ((isOpen_iInter_of_finite fun y ↦
-      isOpen_lt continuous_const (Complex.continuous_re.comp (h1 y))).inter
-        (isOpen_iInter_of_finite fun y ↦ isOpen_iInter_of_finite fun _ ↦
-          isOpen_lt continuous_const (h1 y).norm))
+  refine IsOpen.inter
+    (isOpen_lt continuous_const (Complex.continuous_re.comp (S.continuous_phase γ l))) (IsOpen.inter ?_ ?_)
+  · exact isOpen_iInter_of_finite fun y ↦
+      isOpen_lt continuous_const (Complex.continuous_re.comp (h1 y))
+  · exact isOpen_iInter_of_finite fun y ↦ isOpen_iInter_of_finite fun _ ↦
+      isOpen_lt continuous_const (h1 y).norm
 
-theorem grows_phase : Grows S.flowT (S.chartZone γ l V₁) (1 / 4)
+theorem grows_phase : Grows S.flowT (S.chartZone V₁ γ l) (1 / 4)
     fun x ↦ (S.phase γ l x).im / (S.phase γ l x).re := by
   intro x hx s h0 h1 hs
   have h2 := S.phase_flowT γ l s x
@@ -179,7 +180,7 @@ theorem grows_phase : Grows S.flowT (S.chartZone γ l V₁) (1 / 4)
 variable {V₁} in
 theorem grows_linear
     (hφ : ∀ y ∈ V₁, 0 < c y ∧ φ (S.w (S.ι (y, true))) = c y ∧ φ (S.w (S.ι (y, false))) = -c y) :
-    Grows S.flowT (S.chartZone γ l V₁) (1 / 4) fun x ↦ φ (S.toFan x.1) := by
+    Grows S.flowT (S.chartZone V₁ γ l) (1 / 4) fun x ↦ φ (S.toFan x.1) := by
   intro x hx s h0 h1 hs
   have h2 : ∀ y, 0 < S.nwt y x.1 → (S.om y x.1).im < (S.om y (S.flow s x.1)).im := fun y hy ↦ by
     have h3 := S.om_flow s x.1 y
@@ -228,7 +229,7 @@ theorem exists_slide_W [Fintype I]
   have hp : ∀ x ∈ K, S.phase γ l x = 1 := fun x hx ↦ by
     obtain ⟨u, h1, h2, h3⟩ := hKl x hx
     exact S.phase_sub γ l h1 h2 h3 hl
-  have hKN : K ⊆ S.chartZone γ l V₁ := fun x hx ↦ by
+  have hKN : K ⊆ S.chartZone V₁ γ l := fun x hx ↦ by
     obtain ⟨u, h1, h2, h3⟩ := hKl x hx
     refine ⟨?_, fun y ↦ ?_, fun y hy ↦ ?_⟩
     · rw [hp x hx, Complex.one_re]
@@ -240,14 +241,14 @@ theorem exists_slide_W [Fintype I]
       rw [h1, S.om_lam_zero h4, norm_one]
       norm_num
   have cp := S.continuous_phase γ l
-  have cf : ContinuousOn (fun x ↦ (S.phase γ l x).im / (S.phase γ l x).re) (S.chartZone γ l V₁) :=
+  have cf : ContinuousOn (fun x ↦ (S.phase γ l x).im / (S.phase γ l x).re) (S.chartZone V₁ γ l) :=
     (Complex.continuous_im.comp cp).continuousOn.div (Complex.continuous_re.comp cp).continuousOn
       fun x hx ↦ hx.1.ne'
   have ct : Continuous S.toFan :=
     continuous_finsetSum _ fun v _ ↦ (continuous_apply v).smul continuous_const
   have cg : Continuous fun x : S.Theta ↦ φ (S.toFan x.1) :=
     φ.continuous_of_finiteDimensional.comp (ct.comp continuous_subtype_val)
-  have hA : ∀ x ∈ S.chartZone γ l V₁,
+  have hA : ∀ x ∈ S.chartZone V₁ γ l,
       x.1 ∈ S.W γ l ↔ (S.phase γ l x).im / (S.phase γ l x).re = 0 := fun x hx ↦ by
     rw [S.mem_W_iff_phase γ l x]
     constructor
@@ -264,8 +265,8 @@ theorem exists_slide_W [Fintype I]
         linarith
       exact Complex.ext (h3.trans Complex.one_re.symm) (h1.trans Complex.one_im.symm)
   obtain ⟨e, he⟩ := S.isFlow_flowT.exists_slide_sub (A := S.W γ l)
-    (B := {x : S.U → ℝ | x ∈ S.Theta ∧ φ (S.toFan x) = 0}) hK hne (S.isOpen_chartZone γ l V₁) hKN
-    (by norm_num : (0 : ℝ) < 1 / 4) cf cg.continuousOn (S.grows_phase γ l V₁)
+    (B := {x : S.U → ℝ | x ∈ S.Theta ∧ φ (S.toFan x) = 0}) hK hne (S.isOpen_chartZone V₁ γ l) hKN
+    (by norm_num : (0 : ℝ) < 1 / 4) cf cg.continuousOn (S.grows_phase V₁ γ l)
     (S.grows_linear γ l hφ) (fun x hx ↦ hx.1) (fun x hx ↦ hx.1) hA
     (fun x _ ↦ ⟨fun h ↦ h.2, fun h ↦ ⟨x.2, h⟩⟩) (fun x hx ↦ (S.mem_W_iff_phase γ l x).2 (hp x hx))
     fun x hx ↦ ⟨x.2, hKφ x hx⟩
