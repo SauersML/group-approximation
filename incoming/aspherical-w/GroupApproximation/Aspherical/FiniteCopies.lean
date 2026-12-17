@@ -53,8 +53,8 @@ theorem copyOf_face [DiscreteTopology F] (w : C(Simp (n + 1), X × F)) (i : Fin 
 /-- The boundary respects the parts. -/
 theorem part_bdry [DiscreteTopology F] (f : F) (c : Chain (n + 1) (X × F)) :
     part n f (bdry n c) = bdry n (part (n + 1) f c) := by
-  have h : ((part n f).comp (bdry n)).toAddMonoidHom =
-      ((bdry n).comp (part (n + 1) f)).toAddMonoidHom := by
+  have h : ((part (X := X) n f).comp (bdry n)).toAddMonoidHom =
+      ((bdry n).comp (part (X := X) (n + 1) f)).toAddMonoidHom := by
     refine Chain.addHom_ext fun w ↦ ?_
     change part n f (bdry n (Finsupp.single w 1)) = bdry n (part (n + 1) f (Finsupp.single w 1))
     rw [bdry_single, bdryOne, map_sum]
@@ -72,7 +72,7 @@ theorem part_bdry [DiscreteTopology F] (f : F) (c : Chain (n + 1) (X × F)) :
 /-- A chain is the sum of its parts. -/
 theorem sum_part [DiscreteTopology F] [Fintype F] (c : Chain n (X × F)) :
     ∑ f, pushChain n (inCopy f) (part n f c) = c := by
-  have h : (∑ f : F, (pushChain n (inCopy f)).comp (part n f)).toAddMonoidHom =
+  have h : (∑ f : F, (pushChain n (inCopy (X := X) f)).comp (part n f)).toAddMonoidHom =
       AddMonoidHom.id (Chain n (X × F)) := by
     refine Chain.addHom_ext fun σ ↦ ?_
     change (∑ f : F, (pushChain n (inCopy f)).comp (part n f)) (Finsupp.single σ 1) =
