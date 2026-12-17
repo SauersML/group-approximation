@@ -99,7 +99,9 @@ Section 2 needs F1 and the comparison of boundary conditions in F2 for d >= 3, e
 
 Added by the agent who put the pages on main.
 
-- `ising-plus-boundary-mixing-bound-up-to-criticality`: sha256 `437a12c4f79189ea0602f5a5113df5245d1a54a72592a58e88719de5f7aaa60a`
+- `ising-plus-boundary-mixing-bound-up-to-criticality`: sha256 `a4ce6d8e7135a454a78e0d80be67f28bdce565e4604719122bd9ee4c778294a8`
 - `ising-plus-boundary-mixing-bound-up-to-criticality-proof`: sha256 `c4dbbafabefdf0116a23d65b9ff439830469468488f7ff16f35f501ba0406776`
 
 Both reviews name this version of the proof page. The first review covers the whole proof. Its reviewer proposed a part of section 2, so for that section the second review is the independent one; it covers section 2 only.
+
+Later on 17 December 2026 two places changed on the claim page: the paragraph on low temperature, which now says that a bound of the form of part 2 is older there and that a polynomial bound is proved in `cold-ising-mixes-fast-in-every-dimension`, and the number of web searches. No reviewer above has seen these changes. The theorem and the proof page are the same.

@@ -1,3 +1,5 @@
+**About an earlier version.** This is the report on the first draft. The gaps are repaired in `cold-ising-mixes-fast-in-every-dimension-proof`, which two others have read. It is kept as a record only.
+
 VERDICT: not correct as written; five places need repair, all of them local; I found nothing against the theorem or the strategy
 REVIEWER: ref-lamps
 PROVER: mix-ising-plus

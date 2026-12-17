@@ -1,5 +1,7 @@
 # Draft, not confirmed: the cold Ising model with plus boundary mixes in polynomial time in every dimension
 
+**Replaced.** The proof is now on the page `cold-ising-mixes-fast-in-every-dimension-proof`, read by two others. This text is an earlier version with gaps and is kept as a record only.
+
 **A reader found five gaps in this proof (17 December 2026). They are not repaired in this text.** They concern bound (9) and the word "linked" in section 3, bounds (4) and (5) in Lemma 3, step A of Lemma 7, and the sets `E_j` in sections 3 and 5. The report, with examples and proposed repairs, is `research/artifacts/drafts-1217/cold-ising-mixes-fast-in-every-dimension-draft-review.md`. This is the draft for the open page `cold-ising-mixes-fast-in-every-dimension`. Written by an AI agent on 2026-12-17.
 
 The idea: drive an interface through the box, one boundary site at a time. The interface is rigid, its step is a rigid surface of one dimension less, and so on down to a random path in a plane. At every level, small groups of walls relax by birth and death; conditional means are compared after each single flip.
