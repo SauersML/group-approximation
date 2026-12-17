@@ -92,7 +92,7 @@ theorem exists_lift [Module ℝ L] [ContinuousSMul ℝ L] (cov : IsCoveringMap p
   have hΦ : ∀ a e (he : p e ∈ Y), Φ a e = K (1, (a, ⟨e, he⟩)) := fun a e he ↦ dif_pos he
   refine ⟨Φ, ⟨?_, fun a e he ↦ ?_, fun e he ↦ ?_⟩⟩
   · rw [continuousOn_iff_continuous_domRestrict]
-    have e1 : (Set.univ ×ˢ (p ⁻¹' Y)).restrict (fun q : L × E ↦ Φ q.1 q.2) =
+    have e1 : (Set.univ ×ˢ (p ⁻¹' Y)).domRestrict (fun q : L × E ↦ Φ q.1 q.2) =
         fun q : (Set.univ ×ˢ (p ⁻¹' Y) : Set (L × E)) ↦ K (1, (q.1.1, ⟨q.1.2, q.2.2⟩)) :=
       funext fun q ↦ hΦ _ _ q.2.2
     rw [e1]

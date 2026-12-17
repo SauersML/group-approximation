@@ -34,8 +34,6 @@ noncomputable section
 
 variable {N : Type*} {E X : Type*} [TopologicalSpace E] [TopologicalSpace X]
 
-/-! ## The boundary of a cube is connected -/
-
 /-! ## When a homotopy group has one element -/
 
 /-- A homotopy group has one element if and only if every map of the cube is null-homotopic. -/
@@ -61,12 +59,6 @@ theorem homotopicRel_mk {A Y : Type*} [TopologicalSpace A] [TopologicalSpace Y] 
       map_zero_left := h0
       map_one_left := h1
       prop' := hS }⟩
-
-/-! ## Covering spaces -/
-
-/-! ## Deformations that move the boundary -/
-
-/-! ## Homotopy equivalences and contractible spaces -/
 
 /-! ## The statements about all degrees -/
 

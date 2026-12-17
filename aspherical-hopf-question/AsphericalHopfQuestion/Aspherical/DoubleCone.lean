@@ -81,7 +81,7 @@ theorem isCompact_arms : IsCompact arms := by
 theorem isCompact_arm (ε : ℝ) : IsCompact (arm ε) :=
   isCompact_arms.of_isClosed_subset
     ((isClosed_eq (continuous_const.mul continuous_abs) continuous_id).inter
-      (isClosed_le continuous_abs continuous_const)) fun _ h => h.2
+      (isClosed_le continuous_abs continuous_const)) fun t (h : t ∈ arm ε) => h.2
 
 theorem continuous_coneMap (a : E) : Continuous (coneMap a) :=
   (continuous_const.add ((continuous_const.sub (continuous_abs.comp continuous_snd)).smul
@@ -118,10 +118,6 @@ theorem starConvex_cone_arm (K : Set E) (a : E) {ε : ℝ} (hε : |ε| = 1) :
     show a + (1 - |μ * ε + ν * t|) • (k - a) = μ • a + ν • (a + (1 - |t|) • (k - a))
     have h₃ : 1 - (μ + ν * |t|) = ν * (1 - |t|) := by linear_combination -hμν
     rw [h₂, h₃, smul_add, smul_smul, ← add_assoc, ← add_smul, hμν, one_smul]
-
-/-! ## 2. The double cone is contractible -/
-
-/-! ## 3. `K` is split -/
 
 end
 

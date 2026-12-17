@@ -187,7 +187,9 @@ theorem isClosed_rayCone {K : Set (Metric.sphere (0 : V) 1)} (hK : IsClosed K) :
     Set.ext fun _ => not_or
   rw [← isOpen_compl_iff, h]
   refine ContinuousOn.isOpen_inter_preimage ?_ isOpen_ne hK'.isOpen_compl
-  exact (continuous_norm.continuousOn.inv₀ fun x hx => norm_ne_zero_iff.2 hx).smul continuousOn_id
+  have h₁ : ContinuousOn (fun x : V => ‖x‖⁻¹) {x : V | x ≠ 0} :=
+    continuous_norm.continuousOn.inv₀ fun x hx => norm_ne_zero_iff.2 hx
+  exact h₁.smul continuousOn_id
 
 theorem mem_rayCone_sphere {K : Set (Metric.sphere (0 : V) 1)} (y : Metric.sphere (0 : V) 1) :
     (y : V) ∈ rayCone K ↔ y ∈ K := by

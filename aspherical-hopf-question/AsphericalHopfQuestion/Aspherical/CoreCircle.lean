@@ -88,7 +88,8 @@ theorem continuousOn_ofKernel :
   refine IsInducing.subtypeVal.continuousOn_iff.2 ?_
   have h1 : ContinuousOn (fun z ↦ (S.coreSum V₁ z)⁻¹ • S.coords z)
       {z | φ z = 0 ∧ 0 < S.coreSum V₁ z} :=
-    ((S.continuous_coreSum V₁).continuousOn.inv₀ fun z hz ↦ hz.2.ne').smul
+    ((S.continuous_coreSum V₁).continuousOn.inv₀
+      fun z (hz : z ∈ {z | φ z = 0 ∧ 0 < S.coreSum V₁ z}) ↦ hz.2.ne').smul
       S.continuous_coords.continuousOn
   exact h1.congr fun z hz ↦ S.ofKernel_val hφ x₀ hz.1 hz.2
 

@@ -34,12 +34,6 @@ namespace AsphericalHopfQuestion.Aspherical
 
 open Set Topology
 
-section PushOff
-
-variable {Y : Type*} [TopologicalSpace Y]
-
-end PushOff
-
 /-- **Extension of a map over the piece `B`.**  Let `Y = A ∪ B` be normal, with `A` and `B` closed,
 and let `g : Y → Z` be continuous on `A`.  Let `u : V → Z` be a map, where `V` is compact, path
 connected, locally path connected and a neighbourhood retract of some `ℝ^ι`.  Near `A ∩ B` the piece

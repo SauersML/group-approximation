@@ -161,13 +161,6 @@ def proj : C(D.double, ι → ℝ) where
   toFun p := p.1.1
   continuous_toFun := by fun_prop
 
-section General
-
-variable {D} {k d : ℕ} (hH : D.AcyclicFrom d) (hι : Fintype.card ι = k + 1) (hk : 1 ≤ k)
-  (hd : d ≤ k) (hD : _root_.IsConnected D.carrier)
-
-end General
-
 end Domain
 
 end AsphericalHopfQuestion.Construction

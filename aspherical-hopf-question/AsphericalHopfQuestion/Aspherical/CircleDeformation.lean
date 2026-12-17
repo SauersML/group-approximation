@@ -351,8 +351,6 @@ theorem exists_deformation_of_motion [FiniteDimensional ℝ V]
     rw [← hz, hD]
     exact h₁
 
-/-! ## 4. The theorem -/
-
 end
 
 end AsphericalHopfQuestion.Aspherical

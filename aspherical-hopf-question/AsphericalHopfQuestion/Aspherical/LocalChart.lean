@@ -149,8 +149,6 @@ theorem ofSets {E F : Type*} [TopologicalSpace E] [TopologicalSpace F] {A : Set 
 
 end Looks
 
-/-! ## Reflection in the zeros of functions -/
-
 end
 
 end AsphericalHopfQuestion.Aspherical

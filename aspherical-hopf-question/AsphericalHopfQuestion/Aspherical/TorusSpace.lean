@@ -351,7 +351,7 @@ theorem mem_turnWall_rest (h : Turnable A y) (f : A) :
     f ∈ (turnWall h).rest ↔ (f.1 y).2 ≠ -1 := by
   have e : (turnWall h).rest = {f : A | (f.1 y).2 = -1}ᶜ := congrArg compl (middle_eq h)
   rw [e]
-  rfl
+  exact Iff.rfl
 
 end TurnWall
 

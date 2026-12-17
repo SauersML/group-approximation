@@ -60,27 +60,6 @@ theorem IsTriv.trans {p q r : Z} {P : Path p q} {P' : Path q r} (hP : IsTriv P)
 
 end IsTriv
 
-section LoopMap
-
-variable {Y Z : Type*} [TopologicalSpace Y] [TopologicalSpace Z] {y : Y}
-
-end LoopMap
-
-section ThereAndBack
-
-variable {Y : Type*} [TopologicalSpace Y] {y : Y}
-
-end ThereAndBack
-
-section Fills
-
-variable {Y Z T : Type*} [TopologicalSpace Y] [TopologicalSpace Z] {y : Y} (G : C(Y, Z))
-  (h : T → Path y y)
-
-variable {G h}
-
-end Fills
-
 end
 
 end AsphericalHopfQuestion.Construction

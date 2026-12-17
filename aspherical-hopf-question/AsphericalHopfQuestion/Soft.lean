@@ -6,6 +6,7 @@ module
 
 public meta import Lean.Elab.Declaration
 public meta import Lean.Elab.Command
+public meta import Lean.Elab.BuiltinCommand
 
 /-!
 # For one diagnostic build only
@@ -34,5 +35,25 @@ def softDeclaration : CommandElab := fun stx ↦ do
     modify fun s ↦ { s with
       messages := saved ++ { s.messages with
         unreported := s.messages.unreported.map softMessage } }
+
+/-- Runs `x` and turns its errors into warnings. -/
+def softly (x : CommandElabM Unit) : CommandElabM Unit := do
+  let saved ← modifyGet fun s ↦ (s.messages, { s with messages := {} })
+  try
+    x
+  catch e =>
+    logException e
+  finally
+    modify fun s ↦ { s with
+      messages := saved ++ { s.messages with
+        unreported := s.messages.unreported.map softMessage } }
+
+/-- The same for lines with variables. -/
+@[command_elab Lean.Parser.Command.variable]
+def softVariable : CommandElab := fun stx ↦ softly (elabVariable stx)
+
+/-- The same for attributes given later. -/
+@[command_elab Lean.Parser.Command.attribute]
+def softAttribute : CommandElab := fun stx ↦ softly (elabAttr stx)
 
 end

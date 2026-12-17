@@ -336,8 +336,6 @@ theorem isOpen_fits : IsOpen {p : (G → ℝ) × (s → ℝ) | Fits s p.1 p.2} :
         ((((continuous_avgs s).comp continuous_fst).add (continuous_avg.comp continuous_snd)).sub
           ((continuous_apply r).comp continuous_snd)))
 
-/-! ## The chart -/
-
 end HalfCube
 
 end

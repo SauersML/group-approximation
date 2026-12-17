@@ -135,13 +135,6 @@ theorem exists_radial (h : IsConical ρ) (hi : IsOpenEmbedding i) {a : ℝ≥0 �
     back ⟨i x, mem_image_of_mem i hx⟩) = i (mix t (a (ρ x)) • x)
   rw [hb x hx]
 
-section Connected
-
-variable {E L N G : Type*} [TopologicalSpace E] [TopologicalSpace L] [Group N] [Group G]
-  [MulAction N E] [MulAction G L] {p : E → W} {s : L → M}
-
-end Connected
-
 /-! ## 3. The classifying map -/
 
 /-- **The classifying map after the exchange.**  Let `p : E → W` be a covering of the Hausdorff

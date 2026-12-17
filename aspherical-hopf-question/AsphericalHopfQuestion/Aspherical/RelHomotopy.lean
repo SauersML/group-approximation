@@ -152,11 +152,4 @@ theorem exists_push (hX : IsEuclideanRetract X) {A : Set X} (hA : IsClosed A)
 
 end Push
 
-section Loops
-
-variable {X T Z : Type*} [TopologicalSpace X] [PathConnectedSpace X] [LocallyPathConnectedSpace X]
-  [TopologicalSpace T] [TopologicalSpace Z] {q : T → Z}
-
-end Loops
-
 end AsphericalHopfQuestion.Aspherical

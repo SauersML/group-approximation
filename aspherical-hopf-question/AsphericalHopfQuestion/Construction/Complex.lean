@@ -211,12 +211,6 @@ instance : PathConnectedSpace (PC rel) := by
 
 variable {Y Z : Type*} [TopologicalSpace Y] [TopologicalSpace Z] {y : Y}
 
-section Out
-
-variable (g : S → Path y y) (d : ∀ r, Path (wordPath g (rel r)) (Path.refl y))
-
-end Out
-
 end PC
 
 end Complex

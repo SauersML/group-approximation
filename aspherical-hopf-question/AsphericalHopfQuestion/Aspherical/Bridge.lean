@@ -46,8 +46,6 @@ open AsphericalHopfQuestion.Construction AsphericalHopfQuestion.ZeroHomology Per
 
 noncomputable section
 
-/-! ## 1. Shift of dimension -/
-
 /-! Over any commutative ring, so that there is only one module structure in sight. -/
 
 section Algebra

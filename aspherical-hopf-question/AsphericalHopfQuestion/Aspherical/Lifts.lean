@@ -243,8 +243,6 @@ theorem isLift_of_order [PartialOrder J] {G : J → Set Z} (hZ : WeaklyContracti
 
 end Components
 
-/-! ## Extension of maps of spheres -/
-
 /-! ## The hypotheses in the base -/
 
 section Base

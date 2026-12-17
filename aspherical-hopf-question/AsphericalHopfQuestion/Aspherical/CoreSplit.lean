@@ -85,6 +85,8 @@ theorem exists_split {Z : Type} [AddCommGroup Z] [Module ℝ Z] [TopologicalSpac
     omega
   let C : F ≃ₗ[ℝ] EuclideanSpace ℝ (Fin n) :=
     LinearEquiv.ofFinrankEq _ _ (h6.trans finrank_euclideanSpace_fin.symm)
+  haveI : ContinuousSMul ℝ (EuclideanSpace ℝ (Fin n) × ℝ) := Prod.continuousSMul
+  haveI : ContinuousSMul ℝ ((EuclideanSpace ℝ (Fin n) × ℝ) × ℝ) := Prod.continuousSMul
   exact ⟨(B.trans ((C.prodCongr (LinearEquiv.refl ℝ ℝ)).prodCongr
     (LinearEquiv.refl ℝ ℝ))).toContinuousLinearEquiv, fun _ ↦ ⟨rfl, rfl⟩⟩
 

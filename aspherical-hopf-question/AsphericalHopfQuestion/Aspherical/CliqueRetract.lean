@@ -177,8 +177,6 @@ theorem isEuclideanRetract_realization [Nonempty V] : IsEuclideanRetract (Realiz
     change cutDown G x.1 v / cutSum G x.1 = x.1 v
     rw [h1, h2, div_one]
 
-/-! ## Compactness -/
-
 end
 
 end AsphericalHopfQuestion.Aspherical

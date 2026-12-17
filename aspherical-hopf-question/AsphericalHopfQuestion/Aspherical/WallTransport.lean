@@ -270,8 +270,6 @@ theorem cross_square (R : Transport X G) {v v' : W} (p : Path v v') :
   rw [r0, r1, c0, c1, ← R.hol_eq_ev, ← R.hol_eq_ev, ← R.hol_eq_ev, ← R.hol_eq_ev] at e
   exact e
 
-/-! ## The extension -/
-
 end Wall
 
 /-! ## Uniqueness -/

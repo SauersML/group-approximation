@@ -42,8 +42,6 @@ open scoped unitInterval
 
 noncomputable section
 
-/-! ## 1. Squares and commuting loops -/
-
 /-! ## 2. The space -/
 
 variable {B M : Type} [TopologicalSpace B] [TopologicalSpace M]
@@ -81,15 +79,6 @@ def family (β : C(X, B)) (P : X × I → M) (hP : Continuous P) (h₀ : ∀ x, 
       ⟨fun t => P (x, t), hP.comp (continuous_const.prodMk continuous_id)⟩
     have hp : Continuous p := ContinuousMap.continuous_of_continuous_uncurry p hP
     exact (β.continuous.prodMk hp).subtype_mk fun x => ⟨h₀ x, h₁ x⟩
-
-/-! ## 3. Moving along paths in the base -/
-
-section Slide
-
-variable {e : C(X, PathsOver a b)} {Γ : C(X × ℝ, B)} {w : C(X, ℝ)} {hw : ∀ x, 0 ≤ w x}
-  {h : ∀ x, Γ (x, 0) = proj a b (e x)}
-
-end Slide
 
 /-! ## 4. Loops with contractible image -/
 
