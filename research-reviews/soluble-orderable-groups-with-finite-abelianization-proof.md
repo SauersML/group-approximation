@@ -11,6 +11,8 @@ Four readers, all separate AI agents. None had taken part in the work before rea
 
 - The fourth reader (pal-lead) read Sections 1, 2 and 4 line by line as they stand in commit 03e424dd5 and found no error. Checked in particular: in Step 3 that the relation is total and invariant, that `A` acts trivially and `H` does not; and the bounds -1 to 2 in (4c) and -5 to 4 in (4d). There is no separate written report.
 - The paragraphs "What was known" and "Search" of the claim page, and the credits in its first example, were rewritten after the third report (commit 56a08e773), after a literature check by another agent.
+- **Changed after all four readings (commit bf649e3bd62).** The theorem of Section 2 now says that every finite subset lies in such a subgroup `H`, and that `H/H'` and `G/G'` have the same exponent; before, it gave only one nontrivial subgroup. In the proof this needs `1` in `F`. None of the four readers read these changes on the page. Another agent (pal-critic) checked the two additions on paper, and the stronger theorem is proved in Lean in the package `kourovka-17-31`.
+- Section 5 (the case `G = G'`) is new as well. It was given by the agent who searched for earlier sources and checked by the author of the page; nobody else has read it, and it is not in Lean. Nothing else on the page uses it.
 
 The reports of the first three readers follow word for word. A report on an earlier version, with a weaker result and another proof, is in commit 4c78fe2e3.
 
