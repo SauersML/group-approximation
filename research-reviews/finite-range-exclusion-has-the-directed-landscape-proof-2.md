@@ -58,10 +58,12 @@ The two pages below have the wider form now and landed together with this one. A
 
 ## Names and versions on main
 
-- `finite-range-exclusion-has-the-directed-landscape`: sha256 `8795b6621a8dcbefa8cc6c3fb27661c7d816b20e53606b3c4ca10714eee11e7c`
+- `finite-range-exclusion-has-the-directed-landscape`: sha256 `8932ea532632983cfa04fca82f87a42e18c9198dfc106e3a2dcbc57e25cd5fcb`
 - `finite-range-exclusion-has-the-directed-landscape-proof`: sha256 `629b38b1c368c781575d4a433e9f56836771e65bf672df7a36928bcd265805ac`
 
 ## Later version, compared line by line (17 December, 14:58)
 
 - Claim, sha256 8795b6621a8dcbefa8cc6c3fb27661c7d816b20e53606b3c4ca10714eee11e7c. Changed since 788d487b: the end of the status line and the new entry "An earlier statement". Nothing else: without these two the text has the old checksum again. The credit is right. I read Theorems 8.6 and 8.7 of version 2 of arXiv:2412.13032 for this: finitely many random starts at time 0, the first in equilibrium, the others with a density and at a tight distance above it at most, finitely many times, every fixed jump law of finite support. That no earlier statement exists for fixed starts and for starts at different times I did not check. The proof is unchanged, 629b38b1. The verdict holds.
 - *What the wider claim needs* is there now: the order lemma without (P) (proof a3dd8050) and the every-start theorem under the same condition (claim a0529b56, proof 74285674). I compared both.
+
+Later on 17 December 2026 four words were added on the claim page, in the description of Theorem 7.7 of arXiv:2412.13032v3: the starts there "grow at most linearly". ref-chains had named this condition in the review of this page. The theorem and the proof page are unchanged.

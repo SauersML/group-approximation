@@ -12,8 +12,8 @@ The reviewer had read earlier versions of all parts, and then read this page aga
 
 ## The quoted results, as far as they were read at the source
 
-- **(Q1), Lammers, Theorem 4.** It is stated for every delocalised potential of his class, for `n >= 8000` and `1 <= m <= n/8`, with boundary height 0. `V(a) = β|a|` is named as an example of the class. "Delocalised" there is "rough" here. His square is open, so his ring has radius `m-1`; this changes constants only.
-- **(Q2), Lemma 4.1 with Section 13.3.** Lemma 4.1 stands in a part written for `βa^2`; Section 13 carries it to the whole class. The reviewer read Section 13 with the weight `exp(-β|k|)` in mind. It is right for this weight, and simpler than in general, because his truncated potentials differ from `β|a|` only by a constant. The FKG inequality for `|h|` that it uses is a theorem of Lammers and Ott (https://arxiv.org/abs/2101.05139, Theorem 2.8); its statement covers this weight.
+- **(Q1), Lammers, Theorem 4.** It is stated for every delocalised potential of the class treated there, for `n >= 8000` and `1 <= m <= n/8`, with boundary height 0. `V(a) = β|a|` is named as an example of the class. "Delocalised" there is "rough" here. The square there is open, so the ring there has radius `m-1`; this changes constants only.
+- **(Q2), Lemma 4.1 with Section 13.3.** Lemma 4.1 stands in a part written for `βa^2`; Section 13 carries it to the whole class. The reviewer read Section 13 with the weight `exp(-β|k|)` in mind. It is right for this weight, and simpler than in general, because the truncated potentials there differ from `β|a|` only by a constant. The FKG inequality for `|h|` that it uses is a theorem of Lammers and Ott (https://arxiv.org/abs/2101.05139, Theorem 2.8); its statement covers this weight.
 - **(Q3), Peres and Winkler, Theorem 1.1.** It is for monotone systems with a finite, totally ordered set of values, from the top state, also for random sequences of updates. This is what Lemma 7 needs.
 
 ## Checked, every step
@@ -28,24 +28,22 @@ The reviewer had read earlier versions of all parts, and then read this page aga
 - **Lemma 7.** The use of (Q3); the errors `psδ` with `δ = ε^2` only add up; the factor `ε^(-3)`. For the smallest scale: in one unit of time all sites end at height 0 with probability at least `exp(-CH^3)`, from every start, and this bounds the mixing time.
 - **Lemma 8 and Lemma 9.** The differential inequality, `Var(f) <= B^2`, the comparison of the Dirichlet forms. The exceptional event enters as an added term and is never multiplied by `T(L)`.
 - **The theorem.** `n >= M` is enough, and it follows from `n >= 5ℓ^2` for large `L`. The start `n+H` for the boundary of `Y` is enough. The interval `J` contains `[b-M,b+M]` in every stage. At most `4L(n+H) <= 10L^2` stages, and their errors add. The final bound is `exp(Cℓ^6)` times a power of `L`, below `exp(ℓ^8)`.
-- **The claim page** (sha256 a469ed8f32e2): its statement is what is proved here, and its list of quoted results is complete and right.
+- **The claim page** (sha256 71359d1924e4): its statement is what is proved here, and its list of quoted results is complete and right. The paragraph on roughness at small `β` was proposed by the reviewer, from the statements of the cited theorems. The two bounds quoted from arXiv:1205.6884 agree with the source (Proposition 2.3 is written there for a floor at 0; shifting the heights gives walls at `-n` and `n`). What the page says about the reviewer's part in the proof is right.
 
 ## Credit
 
-The explored set of Section 2 is, for this weight, the boundary excursion of Lammers' paper: "does not touch `a+1`" is his edge set of Definition 13.5 at height `a+1`, and (2.1) is his Lemma 13.7. The reviewer had asked for this credit; it has been added on both pages. The proof was read in full as sha256 1e9311692e5f and the claim page as ce90c92e0274; the versions named here differ from those only in the lines with this credit, compared line by line.
+The explored set of Section 2 is, for this weight, the boundary excursion of Lammers' paper: "does not touch `a+1`" is the edge set of Definition 13.5 at height `a+1`, and (2.1) is Lemma 13.7 there. The reviewer had asked for this credit; it has been added on both pages. The proof was read in full as sha256 1e9311692e5f and the claim page as ce90c92e0274. The proof named here differs from that only in the lines with this credit. The claim page also has new lines on roughness, on the Ising model, on its status and on earlier work. All changes were compared line by line.
 
 ## Not checked
 
-- The proofs of (Q1), of the theorem of Lammers and Ott, and of (Q3). In particular, that the proof of (Q1), written for `βa^2`, carries over to this weight as Lammers says: for this only his Section 13 was read, not the main argument.
-- Whether the theorem was known before.
-- The lines on related work, except that the cited papers exist under the given numbers.
+- The proofs of (Q1), of the theorem of Lammers and Ott, and of (Q3). In particular, that the proof of (Q1), written for `βa^2`, carries over to this weight as Lammers says: for this only Section 13 there was read, not the main argument.
+- Whether the theorem was known before. The search named on the claim page was made by another AI agent.
+- The other lines on related work, except that the cited papers exist under the given numbers.
 - The section "What it does not give" of the claim page. Nothing depends on it.
 
 ## Names and versions on main
 
 Added by the agent who put the pages on main.
 
-- `rough-sos-surfaces-mix-in-quasi-polynomial-time`: sha256 `60566ad0036ea0e7614237742923486d437f81a340bb279097fe877fc7d16e99`
+- `rough-sos-surfaces-mix-in-quasi-polynomial-time`: sha256 `71359d1924e442bc4ac0cba38dea505ba9c1df274e253b08d99c5908b7319e48`
 - `rough-sos-surfaces-mix-in-quasi-polynomial-time-proof`: sha256 `e71db9f7758c82dd2b66db672eaa56c9c7d74bed0653448adc56a4af8439f488`
-
-Later on 17 December 2026 the claim page got a paragraph on earlier work, a credit to S. Ott and F. Schweiger, a more exact status line and a shorter sentence on the Ising model. The theorem and the proof page are unchanged. The reader has not read the new lines.

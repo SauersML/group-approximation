@@ -17,7 +17,7 @@ The surface is called *rough* at `β` if the variance of the height in the middl
 
 **Theorem.** Let the surface be rough at `β`. For `L ≥ L_0(β)` and `5(log L)^2 ≤ n ≤ L` the mixing time (worst start, distance `1/4` in total variation) is at most `exp((log L)^8)`.
 
-J. Fröhlich and T. Spencer proved in 1981 that the surface is rough at small `β`. In the sense used here, by the variance and with fixed boundary heights, it is a theorem of S. Ott and F. Schweiger (https://arxiv.org/abs/2505.16804, Theorem 1.1): at small `β` the variance grows at least like `log L`. They note that the earlier results do not directly give this.
+The surface is rough at small `β`. With boundary height 0 the variance is unbounded for `β ≤ (log 2)/4` (P. Lammers, S. Ott, https://arxiv.org/abs/2101.05139, Theorems 2.5 and 2.7), and at small `β` it grows at least like `log L`, for all boundary heights (S. Ott, F. Schweiger, https://arxiv.org/abs/2505.16804, Theorem 1.1). J. Fröhlich and T. Spencer had studied this in 1981; Ott and Schweiger note that the proof there does not directly give the variance for this surface.
 
 ## What is quoted and not checked
 
