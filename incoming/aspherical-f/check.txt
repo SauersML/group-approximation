@@ -1,4 +1,14 @@
-# aspherical-f, 2026-12-16 17:16: Half-cubes with explicit barycentric coordinates, moves that prescribe them, and the corner homeomorphism (part F of the aspherical degree-one theorem)
-GroupApproximation.Aspherical.HalfCubes GroupApproximation.Aspherical.HalfCube.wt_chain GroupApproximation.Aspherical.HalfCube.sum_wt GroupApproximation.Aspherical.HalfCube.sum_wt_val GroupApproximation.Aspherical.HalfCube.wt_eq GroupApproximation.Aspherical.HalfCube.continuous_wt GroupApproximation.Aspherical.HalfCube.scale_move
-GroupApproximation.Aspherical.HalfCubeMoves GroupApproximation.Aspherical.HalfCube.wt_move GroupApproximation.Aspherical.HalfCube.move_of_two GroupApproximation.Aspherical.HalfCube.move_outside GroupApproximation.Aspherical.HalfCube.move_self GroupApproximation.Aspherical.HalfCube.move_move GroupApproximation.Aspherical.HalfCube.continuous_move
-GroupApproximation.Aspherical.Corner GroupApproximation.Aspherical.Corner.corner GroupApproximation.Aspherical.Corner.corner_nonneg GroupApproximation.Aspherical.Corner.corner_eq_zero
+# aspherical-f, 2026-12-16 18:53: Part F of the aspherical degree-one theorem: W is compact, and W reflected in its mirrors is locally R^n; with half-cubes, moves, the corner chart, the flow and the chart of W
+GroupApproximation.Aspherical.HalfCubes GroupApproximation.Aspherical.HalfCube.wt_chain GroupApproximation.Aspherical.HalfCube.sum_wt_val GroupApproximation.Aspherical.HalfCube.wt_eq
+GroupApproximation.Aspherical.HalfCubeMoves GroupApproximation.Aspherical.HalfCube.wt_move GroupApproximation.Aspherical.HalfCube.move_move
+GroupApproximation.Aspherical.Corner GroupApproximation.Aspherical.Corner.corner GroupApproximation.Aspherical.Corner.corner_eq_zero
+GroupApproximation.Aspherical.LocalChart GroupApproximation.Aspherical.Looks.exists_ofSets GroupApproximation.Aspherical.looks_reflect GroupApproximation.Aspherical.LocEuc.charted
+GroupApproximation.Aspherical.Mirrors GroupApproximation.Aspherical.HalfCube.comparable GroupApproximation.Aspherical.HalfCube.mir_congr GroupApproximation.Aspherical.HalfCube.continuous_mir
+GroupApproximation.Aspherical.CornerChart GroupApproximation.Aspherical.HalfCube.looks_corner GroupApproximation.Aspherical.HalfCube.looks_inside
+GroupApproximation.Aspherical.Turn GroupApproximation.Aspherical.Sphere.flow_flow GroupApproximation.Aspherical.Sphere.flow_mem_Theta
+GroupApproximation.Aspherical.Height GroupApproximation.Aspherical.Sphere.hAt_flow GroupApproximation.Aspherical.Sphere.isCompact_W GroupApproximation.Aspherical.Sphere.mir_flow
+GroupApproximation.Aspherical.WChart GroupApproximation.Aspherical.Sphere.exists_chart_W
+GroupApproximation.Aspherical.WReflect GroupApproximation.Aspherical.Sphere.locEuc_reflect
+GroupApproximation.Aspherical.CyclicFibre GroupApproximation.Aspherical.exists_lift GroupApproximation.Aspherical.exists_height GroupApproximation.Aspherical.exists_char GroupApproximation.Aspherical.fib_weakPoint GroupApproximation.Aspherical.exists_beta
+GroupApproximation.Aspherical.ThetaLocal GroupApproximation.Aspherical.Sphere.locallyPathConnected_Theta
+GroupApproximation.Aspherical.ThetaHeight GroupApproximation.Aspherical.Voltage.coboundary GroupApproximation.Aspherical.Sphere.exists_level
