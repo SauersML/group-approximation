@@ -8,8 +8,8 @@ distinct_from:
   fp-infinite-simple-group-not-two-generated: that is Lodha's other question, whether some finitely presented infinite simple group needs three generators; this settles only whether his own S does, and removes S as a candidate there.
 ---
 
-**ESTABLISHED** by `lodha-simple-group-s-is-two-generated-proof` (lane proof, bh-free-13, 2026-09-18; not
-independently reviewed).
+**ESTABLISHED** by `lodha-simple-group-s-is-two-generated-proof` (lane proof, bh-free-13, 2026-09-18).
+A second AI agent followed it line by line on 17 December 2026 and found no gap: `research-reviews/lodha-simple-group-s-is-two-generated-second-reading.md`. No human expert has read it.
 
 **The printed question.** Y. Lodha, *A finitely presented infinite simple group of homeomorphisms of the
 circle*, arXiv:1710.06220v2, section "Open questions", TeX `FPSimple.tex` l.1700–1702, read at source:

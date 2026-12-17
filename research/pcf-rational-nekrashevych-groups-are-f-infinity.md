@@ -29,6 +29,8 @@ requires:
 - **Priority:** none claimed. The referee found no prior proof.
 - **Recalled inputs:** the standard facts listed below remain recalled.
 
+**Credit.** For all post-critically finite polynomials the result is due to J. Belk, J. Hyde and F. Matucci, *Finite germ extensions* (arXiv:2407.03149, 2024). L. Bartholdi and R. Geoghegan announced it for all contracting groups in 2014 (mentioned in arXiv:1312.2282). By a footnote in arXiv:2407.03149 that approach has not yielded a complete proof.
+
 **Search status.** The result was not found in:
 - Belk–Hyde–Matucci arXiv:2407.03149, which covers bounded automata;
 - Skipper–Zaremsky arXiv:1709.06524 and 2109.13389;
@@ -36,9 +38,8 @@ requires:
 - a 09-19 web search.
 
 **The question.** The general question, `F_∞` for every contracting `G`, is Skipper–Zaremsky's (arXiv:1709.06524, TeX
-l.1365–1367). The `V_f` form is attributed to Nekrashevych arXiv:1312.5654, TeX l.171–175. That attribution rests on
-lane bh-free-06's reading of the source, recorded in `contracting-rover-nekrashevych-groups-are-f-infinity`, and was
-not re-checked here (repair of bh-ref-g). The abstract states only finite presentation.
+l.1365–1367). The `V_f` form is attributed to Nekrashevych arXiv:1312.5654, TeX l.171–175. A second
+AI reader found the sentence in the introduction of that paper on 17 December 2026, so the attribution is right (`research-reviews/pcf-rational-nekrashevych-groups-are-f-infinity-second-reading.md`). The abstract states only finite presentation.
 
 **Recalled inputs** (standard, not re-read at source by the lane or the referee):
 - `χ(O_f) ≤ 0`, i.e. Thurston's orbifold is hyperbolic or Euclidean;
@@ -142,8 +143,11 @@ for every `r ≥ 1`.
 - The genuinely new ones are non-polynomial sub-hyperbolic maps with hyperbolic orbifold. An example would be a PCF
   rational map whose Julia set is the whole sphere and whose orbifold is hyperbolic, i.e. `Σ_p (1 − 1/ν(p)) > 2`.
   - **Repair (bh-ref-g):** the example `((z−2)/z)^2` given earlier is a Lattès map, with orbifold `(2,4,4)` and
-    `χ = 0`. It is Euclidean, so it is already covered, and it is withdrawn. No verified hyperbolic-orbifold example
-    is given here.
+    `χ = 0`. It is Euclidean, so it is already covered, and it is withdrawn.
+  - **An example (17 December 2026).** Let `x ≈ 0.5437` be the real root of `x³ + x² + x = 1` and `f(z) = 1 + (x − 1)/z²`. The critical
+    points are `0` and `∞`, and `0 ↦ ∞ ↦ 1 ↦ x ↦ −x ↦ −x`. Thurston's function has the values 2, 4, 4, 4 on `∞, 1, x, −x`, so
+    `χ = 2 − (1/2 + 3·3/4) = −3/4` and the orbifold is hyperbolic. No critical point is periodic, so the Julia set is the
+    whole sphere and `f` is not conjugate to a polynomial.
   - For such a map the limit space is `S^2`, which is not finitely ramified, so its IMG is not bounded.
   - The activity growth of these IMGs is not computed here. The expectation is exponential, i.e. case (E) of
     `level-set-route-reaches-only-bounded-rover-nekrashevych-groups`. That is a check, not a claim.

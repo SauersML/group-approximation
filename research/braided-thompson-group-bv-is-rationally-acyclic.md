@@ -18,7 +18,8 @@ For the Brin–Dehornoy braided Thompson group `bV`, `H_n(bV; Q) = 0` for all
 
 This is the rational case of Zaremsky Problem 2.9
 (`zaremsky-2-09-braided-v-acyclic`). It is not an answer to the problem: the
-problem asks for integral acyclicity.
+problem asks for integral acyclicity, which is proved in
+`braided-thompson-group-bv-is-acyclic`.
 
 Proof in the route `braided-thompson-group-bv-is-rationally-acyclic-proof` and
 the three artifact parts. Status: unreviewed as of 2026-09-13.

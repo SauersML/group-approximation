@@ -9,7 +9,7 @@ distinct_from:
   fp-strongly-shift-similar-admits-type-a-action: that is Zaremsky's type (A) theorem; this is about finiteness properties of the Houghton-like groups built from G.
 ---
 
-**ESTABLISHED** (lane proof, below; not independently reviewed; no priority claimed). The imports were read at
+**ESTABLISHED** (lane proof, below; followed step by step by a second AI agent on 17 December 2026, `research-reviews/strongly-shift-similar-type-f-m-passes-to-houghton-like-groups-second-reading.md`; no human expert has read it; no priority claimed). The imports were read at
 source (see `finitary-mixing-preserves-type-f-m` and step 3).
 
 **Priority search** (bounded, 2026-09-18).

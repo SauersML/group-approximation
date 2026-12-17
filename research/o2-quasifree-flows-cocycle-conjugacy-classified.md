@@ -27,3 +27,9 @@ identified.  (If one instead allows cocycle conjugacy AFTER time
 rescaling, the same invariant classifies up to the rescaling of `β`,
 and the generator swap `s_1 ↔ s_2` realizes `λ ↔ 1/λ` after rescaling
 time by `λ`; the plain question STW pose does not permit rescaling.)
+
+**Known before (corrected 17 December 2026).** In this normalisation the answer is short: the KMS inverse temperature `β(λ)`
+does not change under cocycle conjugacy, which is in A. Kishimoto's work of 2002, as a second AI reader found, and it
+determines `λ`. The harder question is whether `β` is a complete invariant for all pairs of positive frequencies
+`(L_1, L_2)` with irrational ratio. R. Neagu, *Generic classification of the quasi-free flows on the Cuntz algebra O_2*
+(arXiv:2509.00829, 2025), proves this for generic pairs. For all pairs it is open as far as we know. So nothing here is claimed as ours.

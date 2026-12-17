@@ -9,7 +9,7 @@ artifacts:
   - research/artifacts/gq-bh-openq-lists.md
 ---
 
-**ESTABLISHED** (lane proof, not independently reviewed). The proof is the one step
+**ESTABLISHED** by `dendrite-group-g3-simple-commutator-subgroup-proof` (the argument is on this page). Two other AI agents checked it, on 2026-09-18 and on 17 December 2026: `research-reviews/dendrite-rearrangement-group-g3-has-simple-commutator-subgroup-second-reading.md`. No human expert has read it. The proof is the one step
 missing from Tarocchi's argument, added to results imported from his paper. No priority
 is claimed beyond a bounded search: arXiv API searches on 2026-09-18 (author Tarocchi;
 "dendrite" in math.GR; "Wazewski") found no later answer.
@@ -50,6 +50,12 @@ groups of fractals: structure and conjugacy*, arXiv:2412.02339, l.5583. Theorem
     `p_0`).
   - (R) `N` contains `[τ_3, g_1]`, `[H,H]` and every `τ_2^ζ g_1^{-z} g_0 g_1^z τ_2^ζ`.
     These are derived from (E) and equation `eq:g0` (l.1455).
+
+**Repair of an imported step (17 December 2026).** The source shows `[τ_n, g_1] ∈ N` with an element `f` that acts on `C(2n)` as
+`g_1` does on `C(n)`, and says that `g_1 f` lies in the kernel of `Φ`. With this `f` one gets `Φ(g_1 f) = (0, −2)`. Let `f`
+act on `C(2n)` as `g_1^(-1)` acts on `C(n)` instead. Then `Φ(g_1 f) = (0, 0)`. The supports of `f` and of `ρ` (inside
+`C(212)`) are disjoint from each other and from those of `τ_n` and `g_1`, so still `[τ_n, g_1] = [τ_n ρ, g_1 f]`. Both
+entries fix `C(22)` pointwise, so (E) applies, also for `n = 3`.
 
 ## Statement
 

@@ -10,7 +10,9 @@ distinct_from:
 
 **ESTABLISHED.** Review PASS by z-verify-groups at 822b3ac5f2
 (`research/artifacts/zp-review-groups-2026-09-13-part2.md` §10, landed d228d90964).
-A novelty check is pending.
+That `B_3` is self-similar
+also follows from D. Kochloukova, arXiv:2603.14556 (March 2026), Theorem 1.1, since `B_3 = <a, b | a^2 = b^3>` is a residually
+finite generalized Baumslag-Solitar group. So the statement for `B_3` is not new; the action below is explicit.
 
 Call a group `G` *self-similar* when it has a
 faithful action on the rooted `d`-regular tree `T_d`, for some `d >= 2`, whose

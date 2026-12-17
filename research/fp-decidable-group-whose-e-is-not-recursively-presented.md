@@ -8,7 +8,7 @@ distinct_from:
   mixed-identities-encode-normal-closure-commutation: that reduces the question to undecidable normal-closure commutation in one fp decidable group; this supplies such a group, with the normal closure replaced by the core of a Mihailova subgroup in a mapping torus.
 ---
 
-**ESTABLISHED** (lane proof, bh-free-08, 2026-09-18; elementary apart from Clapham's embedding theorem; not reviewed. MathOverflow 412219 had no answers when read through the StackExchange API on 2026-09-18. No literature search beyond that; no priority claimed).
+**ESTABLISHED** (lane proof, bh-free-08, 2026-09-18; elementary apart from Clapham's embedding theorem. A second AI agent followed every step on 17 December 2026: `research-reviews/fp-decidable-group-whose-e-is-not-recursively-presented-second-reading.md`; no human expert has read it. MathOverflow 412219 had no answers when read through the StackExchange API on 2026-09-18. A later literature search, listed in that record, found no earlier answer; no priority claimed).
 
 ## Statement
 

@@ -30,5 +30,12 @@ Consequences:
   is 1, `Delta^2` has infinite order in `P_n/N` (via Bieri–Geoghegan–Kochloukova,
   Theorem 1.1).
 
-Status: UNREVIEWED (lane z1-09-pure-braid, 2026-09-13). Novelty check bounded;
-artifact Section 8.
+**Known before.** S. Hughes and D. Kielak, *BNSR invariants and l2-homology* (arXiv:2401.05545, January 2024), Theorem 7.2
+and Example 7.3, have the vanishing part: the top invariant of the pure mapping class group of a punctured sphere is empty
+(the printed index is off by one). *Dense and empty BNSR-invariants of the McCool groups* (arXiv:2505.18826, May 2025) quotes
+it as known. The other part is Zaremsky's own Corollary 3.8 in arXiv:1507.08597. So
+the result is not ours. A second AI reader found this on 17 December 2026; our bounded search (artifact, Section 8) had
+missed it.
+
+Status: the proof here (lane z1-09-pure-braid, 2026-09-13) was read by the same second reader and found right. No human
+expert has read it.

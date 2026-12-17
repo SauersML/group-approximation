@@ -26,4 +26,4 @@ so nonamenability does not give it directly. The recursive colouring that proves
 **Remark.** For fixed `k`, as `n` tends to infinity, the critical probability of bond percolation on these Cayley graphs tends to `1/(2k-1)`, the value for the free group, by Benjamini, Nachmias and Peres (as quoted by Olshanskii and Sapir). This limit does not need the uniform Cheeger
 constant: Easo and Hutchcroft (arXiv:2310.10983, abstract) prove that the critical probability is local. `F` has no nonabelian free subgroup.
 
-**Status of novelty.** Searches on 2026-12-15 found no earlier proof. The uniform bound rests on the proof of nonamenability by OpenAI (23 September 2026) and Kim and Lodha (arXiv:2610.18360).
+**Status of novelty.** Searches on 2026-12-15 and 17 December 2026 found no earlier proof. A second AI agent followed all steps, with nonamenability of `F` taken as established: `research-reviews/thompson-f-is-k-free-like-second-reading.md`. The uniform bound rests on the proof of nonamenability by OpenAI (23 September 2026) and Kim and Lodha (arXiv:2610.18360).

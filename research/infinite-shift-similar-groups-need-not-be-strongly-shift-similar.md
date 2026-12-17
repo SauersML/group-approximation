@@ -8,7 +8,7 @@ distinct_from:
   strongly-shift-similar-type-f-m-passes-to-houghton-like-groups: that proves the finiteness transfer for strongly shift-similar groups; this shows that the class of infinite shift-similar groups is strictly larger.
 ---
 
-**ESTABLISHED** (lane proof, elementary, below; not independently reviewed; no priority claimed). A bounded
+**ESTABLISHED** (lane proof, elementary, below; followed step by step by a second AI agent on 17 December 2026, `research-reviews/infinite-shift-similar-groups-need-not-be-strongly-shift-similar-second-reading.md`; no human expert has read it; no priority claimed). A bounded
 priority search found no later paper on the question. It covered the Semantic Scholar citations of the source,
 which include the planted positive arXiv:2405.18354, plus arXiv metadata and web searches, 2026-09-18.
 
@@ -19,6 +19,8 @@ case, but we do not know of an example where it is not."
 
 **How hard it is.** The answer is an exercise once the question is read in the right way: away from a finite set, "deleting an arrow" is conjugation by the shift (step 1 below). So the question asks for a group of germs that the shift conjugates into a
 proper subgroup of itself, and sparse transpositions give one. The version for finitely generated groups, which is what the source needs, is open: `fg-infinite-shift-similar-groups-are-strongly-shift-similar`.
+
+**As an abstract group.** The source also calls an abstract group shift-similar if it has a suitable embedding into `Sym(N)`. In that reading the example below is not enough: relabelling the windows makes it conjugate to a strongly shift-similar group. The record of 17 December 2026 has a variant for which no embedding at all is strongly shift-similar. It is not finitely generated either.
 
 **Setting (the source's conventions).** `N = {1, 2, ...}`.
 - `psi_j(g) = s_(g(j))^-1 ∘ g|_(N\{j}) ∘ s_j` (Definition 3.1).

@@ -11,7 +11,15 @@ For the Brin–Dehornoy braided Thompson group `bV`, `H_k(bV; Z) = 0` for every
 `k ≥ 1`. This is the affirmative answer to Zaremsky Problem 2.9
 (`zaremsky-2-09-braided-v-acyclic`).
 
+**Status: PROVED (AI proof, 16 September 2026).** The route `braided-thompson-group-bv-is-acyclic-from-cantor-modules` reduces it to
+`cantor-power-function-modules-are-v-acyclic`, and that is proved by `cantor-power-modules-v-acyclic-from-configurations`. On 17 December 2026 a second AI agent
+followed the whole argument and found it right, going directly from `cantor-configuration-function-modules-are-v-acyclic`
+without the modules on the powers `C^j`. Searches found no earlier answer, and the problem is still in Zaremsky's list of
+8 October 2026. No human expert has read the proof.
+
 ## Attempts
+
+*Written before the proof was complete.*
 
 - Degree one holds: `braided-thompson-group-bv-is-perfect`.
 - Rationally it holds in every degree: `braided-thompson-group-bv-is-rationally-acyclic`

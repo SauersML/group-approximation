@@ -29,7 +29,9 @@ the matching leaf of `T_-`, and cabling the corresponding strand of `β`.
 Forgetting braids to permutations gives a surjection `bV → V`. "Acyclic" means
 `H_k(bV; Z) = 0` for every `k ≥ 1`, for the discrete group `bV`.
 
-**Status (bounded search, 2026-09-13).** No answer was found. Sources checked:
+**Status: ANSWERED, yes.** `braided-thompson-group-bv-is-acyclic` is proved (AI proof of 16 September 2026, read by a second AI agent on 17 December 2026; no human expert has read it).
+
+**Bounded search, 2026-09-13.** No answer was found. Sources checked:
 the list itself; the arXiv listings of M. Zaremsky and of X. Wu; Palmer–Wu,
 arXiv:2510.16879 (labelled Thompson groups and twisted Brin–Thompson groups are
 acyclic; braided groups are not treated); Skipper–Wu, arXiv:2106.08751
@@ -52,12 +54,13 @@ searches were exhausted before a full sweep, so the check is bounded.
   `bV → V` has homology built from configuration modules of the Cantor set, and
   Palmer–Wu's acyclic labelled Thompson groups make those modules V-acyclic over
   `Q`. So any nonzero integral homology of `bV` is torsion.
-- Integral reduction: "yes" follows from the single open claim
+- Integral case: "yes" follows from the single claim
   `cantor-power-function-modules-are-v-acyclic`, that `C(C^j, Z)` is V-acyclic
   for all `j ≥ 1`, through the route
-  `braided-thompson-group-bv-is-acyclic-from-cantor-modules`. The crux is
+  `braided-thompson-group-bv-is-acyclic-from-cantor-modules`. That claim was proved on 2026-09-16 by
+  `cantor-power-modules-v-acyclic-from-configurations`. The crux had been
   2-torsion in the Lyndon–Hochschild–Serre spectral sequence of `C(C, Z^j) ⋊ V`.
-- Szymik–Wahl route (open, not needed if the reduction closes): homological
+- Szymik–Wahl route (not carried out, no longer needed): homological
   stability for the braided Higman–Thompson family plus the `E_2` group
   completion of the braided monoidal groupoid of `bV`. A heuristic coequalizer
   model of that completion is contractible, which also predicts "yes".

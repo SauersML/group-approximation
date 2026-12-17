@@ -62,7 +62,13 @@ and `b` have no join.
 - A dual proof for these groups therefore needs a lattice enlargement of `[1,c]_W`. None is known for hyperbolic `W`.
 
 **Verification tier.** Complete hand proof of the criterion (Lemma D and the Proposition), with exact certificates
-checked in `Q(√2, √5)` by a sympy verifier that shares no code with the search. Unrefereed.
+checked in `Q(√2, √5)` by a sympy verifier that shares no code with the search. On 17 December 2026 a second AI agent followed
+the hand proof and confirmed all certificates, and those of the sibling page, with a separate exact program:
+`research-reviews/lanner-tree-noncrossing-intervals-are-not-lattices-second-reading.md`. No human expert has read it.
+
+**Related work.** T. Gobet, arXiv:2609.37867 (30 September 2026), shows that some rank-4 groups whose diagram is a
+4-cycle give no lattice, and calls the question open outside the finite, affine, rank-three and universal cases. These are
+other groups than here.
 
 **Not covered.**
 - The cyclic compact hyperbolic diagrams, where Coxeter elements need not be conjugate.

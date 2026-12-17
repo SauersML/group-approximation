@@ -18,13 +18,19 @@ irrational `λ > 0`.  For irrational `λ < 0` the flow is Rokhlin
 projectionless with a unique tracial ray, and Dean: for GENERIC
 irrational `λ > 0` it is `W ⊗ K` (open for all `λ`).
 
-**ANSWERED (this session): cocycle conjugate iff `λ = μ`** — see
+**ANSWERED as printed: cocycle conjugate iff `λ = μ`** — see
 `o2-quasifree-flows-cocycle-conjugacy-classified` and the solution
 dossier `stw99-lv-quasifree-flow-solution-2026-08-30.md`.  The independent
 route `stw99-lv-via-dual-trace-scaling-spectrum` writes out the
 dual-equivariant exterior-equivalence argument explicitly; it does not rely
 on the false assertion that a particular KMS state is itself invariant under
 cocycle perturbation.
+
+**Known before (corrected 17 December 2026).** In this normalisation the answer is short: the KMS inverse temperature `β(λ)`
+does not change under cocycle conjugacy, which is in A. Kishimoto's work of 2002, as a second AI reader found, and it
+determines `λ`. The harder question is whether `β` is a complete invariant for all pairs of positive frequencies
+`(L_1, L_2)` with irrational ratio. R. Neagu, *Generic classification of the quasi-free flows on the Cuntz algebra O_2*
+(arXiv:2509.00829, 2025), proves this for generic pairs. For all pairs it is open as far as we know. So nothing here is claimed as ours.
 
 ## Attempts
 

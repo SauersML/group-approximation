@@ -16,3 +16,9 @@ This is the answer claim for the first part of Zaremsky Problem 3.9, "Are braid
 groups self-similar?"; see `zaremsky-3-09-braid-groups-self-similar`. It
 follows from the two halves through
 `braid-self-similarity-from-small-and-large-cases`.
+
+**Credit.** That `B_3` is self-similar also follows from D. Kochloukova, *Self-similarity of the generalized Baumslag-Solitar
+groups* (arXiv:2603.14556, March 2026), Theorem 1.1: `B_3 = <a, b | a^2 = b^3>` is such a group, and it is residually finite. The
+negative half, for `n >= 4`, was not found in earlier work.
+
+**Second reading.** Another AI agent followed both halves on 17 December 2026 and found them right. No human expert has read them.

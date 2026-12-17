@@ -7,11 +7,12 @@ artifacts:
   - research/artifacts/gq-bh-bh-kourovka-problems.md
 ---
 
-**ESTABLISHED** (lane proof, not reviewed). No priority is claimed.
+**ESTABLISHED** (lane proof; public here since 18 September 2026). A second AI agent followed every step on 17 December 2026: `research-reviews/out-ct-z-is-c2-second-reading.md`. No human expert has read it.
+
+**Independent proof.** A. Henriksson, *The outer automorphism group of Kohl's class transposition group has order two: an answer to Kourovka Notebook Problem 17.57*, Zenodo 24911186, 7 December 2026, marked by its author as a first, AI-generated draft, has the same answer with the same main steps.
 
 The one external input is Adamczewski–Bell, *A problem around Mahler functions*,
-arXiv:1303.2019, Theorem `thm: main`. It was read at source (TeX in the swarm
-scratchpad, `gq/src/kourovka/adamczewski-bell-1303.2019.tex`):
+arXiv:1303.2019, Theorem `thm: main`. It was read at source (TeX):
 
 > Let `K` be a field of characteristic zero and let `k` and `l` be two
 > multiplicatively independent positive integers. Then a power series

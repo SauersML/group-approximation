@@ -10,7 +10,11 @@ braided Thompson group. This is the negative answer to Zaremsky Problem 2.9
 (`zaremsky-2-09-braided-v-acyclic`); it is the negation of
 `braided-thompson-group-bv-is-acyclic`.
 
+**Status: FALSE.** `braided-thompson-group-bv-is-acyclic` is proved (AI proof, 16 September 2026).
+
 ## Attempts
+
+*Written before that proof.*
 
 - `k = 1` is impossible: `bV` is perfect (`braided-thompson-group-bv-is-perfect`).
 - A nonzero class must be torsion, because `bV` is rationally acyclic

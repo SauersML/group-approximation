@@ -12,8 +12,13 @@ artifacts:
   - research/artifacts/solve-bh-free-solvable-2026-09-13.md
 ---
 
-**ESTABLISHED** by `pbh-wreath-closure-via-free-relative-automorphism-orbits`. Not
-independently reviewed.
+**ESTABLISHED** by `pbh-wreath-closure-via-free-relative-automorphism-orbits` (13 September 2026). A second AI
+agent followed the proof on 17 December 2026 and found it right. No human expert has read it.
+
+**The same theorem elsewhere.** J. Belk, F. Fournier-Facio, J. Hyde and M. Zaremsky prove that the permutational
+Boone--Higman property passes to wreath products in version 3 of arXiv:2503.21882 (17 September 2026), four days
+after the first version of this page, and say that it answers Question 5.7. Versions 1 and 2 do not have it. Their theorem is
+about regular wreath products; the claim here allows every top action with finite stabilizers.
 
 ## Statement
 

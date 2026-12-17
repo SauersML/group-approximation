@@ -9,13 +9,19 @@ Let Thompson's group `V` act diagonally on `C^j`, where `C` is the Cantor set,
 and let `C(C^j, Z)` be the locally constant integer-valued functions. The claim
 is `H_p(V; C(C^j, Z)) = 0` for all `p ≥ 0` and all `j ≥ 1`.
 
-Rationally this holds: Lemma B3 of
+**Status: PROVED** (AI proof, 16 September 2026) by `cantor-power-modules-v-acyclic-from-configurations`. No human expert has read it.
+The acyclicity of `bV` can also be drawn directly from `cantor-configuration-function-modules-are-v-acyclic`, without this
+page, as a second AI reader noted on 17 December 2026.
+
+Rationally this was known before: Lemma B3 of
 `research/artifacts/zp-braided-v-rational-acyclicity-2026-09-13-part2.md`.
-Integrally it would give integral acyclicity of the braided Thompson group
+Integrally it gives integral acyclicity of the braided Thompson group
 `bV` (route `braided-thompson-group-bv-is-acyclic-from-cantor-modules`), which
 answers Zaremsky Problem 2.9 affirmatively.
 
 ## Attempts
+
+*Written before the proof.*
 
 - Degree 0 holds integrally: the coinvariants vanish by the subdivision identity
   `1_U = 1_{U_0} + 1_{U_1}` and transitivity of `V` on boxes of pairwise disjoint
