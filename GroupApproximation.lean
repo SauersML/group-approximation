@@ -5384,7 +5384,9 @@ import GroupApproximation.BieriCentre.Thompson
 import GroupApproximation.BieriCentre.ThompsonMarks
 import GroupApproximation.BieriCentre.ThompsonNice
 import GroupApproximation.BieriCentre.TriFP
+import GroupApproximation.Brown.Collar
 import GroupApproximation.Brown.InverseLimit
+import GroupApproximation.Brown.Schoenflies
 import GroupApproximation.CoInduction.Counting
 import GroupApproximation.CoInduction.Dual
 import GroupApproximation.CoInduction.Induced
