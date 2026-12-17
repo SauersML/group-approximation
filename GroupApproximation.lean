@@ -5355,10 +5355,12 @@ import GroupApproximation.Aspherical.Davis
 import GroupApproximation.Aspherical.DoubleCone
 import GroupApproximation.Aspherical.Exchange
 import GroupApproximation.Aspherical.Extension
+import GroupApproximation.Aspherical.Glue
 import GroupApproximation.Aspherical.HigherHomotopy
 import GroupApproximation.Aspherical.HomotopyAddition
 import GroupApproximation.Aspherical.Inclusions
 import GroupApproximation.Aspherical.Lifts
+import GroupApproximation.Aspherical.LoopHomology
 import GroupApproximation.Aspherical.NbhdExtensor
 import GroupApproximation.Aspherical.NullToPaths
 import GroupApproximation.Aspherical.Pieces
@@ -5374,6 +5376,9 @@ import GroupApproximation.Aspherical.Slices
 import GroupApproximation.Aspherical.SphereComplement
 import GroupApproximation.Aspherical.Splitting
 import GroupApproximation.Aspherical.VanKampen
+import GroupApproximation.Aspherical.WallAspherical
+import GroupApproximation.Aspherical.WallStatement
+import GroupApproximation.Aspherical.WallTransport
 import GroupApproximation.Aspherical.WeakContractible
 import GroupApproximation.Aspherical.WeakOfHomotopy
 import GroupApproximation.Aspherical.ZeroHomology

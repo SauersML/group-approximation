@@ -1,6 +1,0 @@
-# aspherical-wall, 2026-12-16: Gluing a space along a wall: van Kampen without base points, the group of a space cut along a wall as an HNN extension, and the space is aspherical if the wall and its complement are. Green in lane aspherical (faf010f41). Statements read by nil-lead and big-hyp
-GroupApproximation.Aspherical.WallStatement GroupApproximation.Aspherical.Wall.strip_mem_rest
-GroupApproximation.Aspherical.Glue GroupApproximation.Aspherical.gluesOverCover
-GroupApproximation.Aspherical.WallTransport GroupApproximation.Aspherical.extendsOverWall GroupApproximation.Aspherical.uniqueOverWall GroupApproximation.Aspherical.faithfulOverWall
-GroupApproximation.Aspherical.LoopHomology GroupApproximation.Aspherical.isZero_homology_one GroupApproximation.Aspherical.isZero_homology_of_empty
-GroupApproximation.Aspherical.WallAspherical GroupApproximation.Aspherical.asphericalOverWall GroupApproximation.Aspherical.isZero_homology_of_deformation
