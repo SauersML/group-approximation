@@ -154,7 +154,9 @@ theorem byFirst_or_bySecond {k : ℕ} (hG : HasAddresses R G k) {Y : Type w} {Z 
   have hin : ∀ z : Z, LipBy N fun x : G ↦ E (x, z) := by
     intro z x x'
     have a₁ := hE₁ (x, z) (x', z)
-    rwa [Prod.dist_eq, dist_self, max_eq_left dist_nonneg] at a₁
+    have e : dist (x, z) (x', z) = dist x x' := by
+      rw [Prod.dist_eq, dist_self, max_eq_left dist_nonneg]
+    rwa [e] at a₁
   rcases hD G Y (hc₁.mono (le_max_left _ _)) (ConnBy.mono (le_max_right _ _) hc₂)
     (fun p ↦ (F p).1) hF₁.fst
     (fun C ↦ by
