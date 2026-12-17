@@ -25,7 +25,8 @@ equivalence. *Colimits are universal* means: for each map `C -> D` in `M`, pullb
   `bd D_n -> D_n`, and the inclusion `D_{n-1} -> D_n` is anodyne (H, 6.1.1). So `D_n = *` in `M` and `bd D_n = O(S^{n-1})`, and `*` generates. `M` is cocomplete, by
   homotopy colimits of cofibrant objects, as for every combinatorial weak model structure [1, 2]. The object `*` is compact: horns are finite,
   so filtered colimits of fibrant objects are fibrant and commute with `pi_j`. So `M` is compactly generated, hence presentable. It follows
-  that `G` is conservative. Also, `C` is `n`-truncated if and only if `G(C)` is, since `Map(A, C)` is a limit of copies of `G(C)` when `A` is a colimit of copies of `*`.
+  that `G` is conservative. Also, `C` is `n`-truncated if and only if `G(C)` is: the `A` for which `Map(A, C)` is
+  `n`-truncated are closed under colimits, and `*` is one of them when `G(C)` is `n`-truncated.
 - **(b) `*` is the terminal object `1` of `M`.** The terminal polygraph is fibrant. For regular polygraphs the cone in the proof of H, 6.3.8, shows that it is
   contractible. The same proof works for `P+`: by H, 5.4.6, the new cell `Tx` of the cone has source and target with non-zero part in the top
   dimension when `x` is positive, so the cone stays in `P+`; and `x` occurs once in the target of `Tx` and not in its source, so H, 6.1.3 applies.
@@ -94,4 +95,4 @@ same `C`: there `O G(C) = O(CP^infinity)`, and its fibre over `C` has `pi_4 = Z`
 [1] S. Henry, *Weak model categories in classical and constructive mathematics*, arXiv:1807.02650. [2] S. Henry, *Combinatorial and accessible weak model
 categories*, arXiv:2005.02360. [3] D. Ara, F. Metayer, *The Brown-Golasinski model structure on strict infinity-groupoids revisited*, arXiv:1010.2599.
 Related: D. Gepner, J. Kock, *Univalence in locally cartesian closed infinity-categories*, arXiv:1208.1749. Truncated spaces show that universal
-colimits and generation by the terminal object do not suffice in general to give all spaces; here (d) and Step 2 exclude such cases.
+colimits and generation by the terminal object do not suffice in general to give all spaces; here Step 2 excludes such cases.
