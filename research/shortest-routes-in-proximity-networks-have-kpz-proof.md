@@ -572,7 +572,7 @@ Fix a cell `q` with `p = x_q` at distance `> h^10000` from the faces. In each dy
 
 Let `f_X` be the conditional probability that one of these occurs. `P(f_X > p_1^k/2) <= 4 C l^C exp(-(c_0 B_2 - |log p_1|) k)`. Choose `c_0 B_2 > 2 + |log p_1|`. Since `l <= h^8001`, and there are `<= C l^2` candidates, `A_*` large absorbs the powers of `l`. (2.2) fails with probability `<= l^C exp(-c h^(1/5))`. All these costs are decided within `C l` of `X`, outside an event `N_a^c` of chapter 2 with `a = 2l`; count it as a failure too. For `P` large the distances from `p` are as stated. QED
 
-**Tests in rings.** Let `r_j = 2^j >= h`. Let `N*_j` be the event that `N_a(x)` of chapter 2 holds with `a = c_6 r_j`, `c_6 = 1/(4 C_1)` with the `C_1` that belongs to `N_a` for `B = 3`, for all `x` of a net in the ring `r_j <= |x-p| <= 2r_j`; it is decided at distances between `r_j/2` and `4r_j` from `p`, and `P(N*_j fails) <= e^(-c r_j)` for large `h`. For `r_j >= h^5` let
+**Tests in rings.** Let `r_j = 2^j >= h`. Let `N*_j` be the event that `N_a(x)` of chapter 2 holds with `a = c_6 r_j`, `c_6 = 1/(4 C_1)` with `C_1` from the definition of `N_a`, for all `x` of a net in the ring `r_j <= |x-p| <= 2r_j`; it is decided at distances between `r_j/2` and `4r_j` from `p`, and `P(N*_j fails) <= e^(-c r_j)` for large `h`. For `r_j >= h^5` let
 
     Z_j = sup | T(x,y) - |x-y| | / ( k R(r_j/k) )   over r_j <= |x-p| <= 2r_j, |x-y| <= c_6 r_j   (x, y points of the plane or of roads),
 

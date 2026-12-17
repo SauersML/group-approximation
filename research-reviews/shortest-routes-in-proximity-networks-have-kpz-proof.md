@@ -205,10 +205,10 @@ I checked the new Section 7 before I saw in NOTES.md that ref-counting had accep
 ## Names and versions on main
 
 - `shortest-routes-in-proximity-networks-have-kpz-exponents`: sha256 `e6d37e06357b7f6ef679b02e962173d45838613e2a4797f84e03fb57ac9587d0`
-- `shortest-routes-in-proximity-networks-have-kpz-proof`: sha256 `e94569393ff5ff47a739a77e85118041c95ec546e0517bb70368fbc1a68660e4`
+- `shortest-routes-in-proximity-networks-have-kpz-proof`: sha256 `ff15503ff55be0cafd61e7f0415e7c95cd74d1dd9f9a0c82c821b5087ca4bd5a`
 
 Later on 17 December 2026 one credit on the claim page was made exact: the draft `separating.tex` of others proves its lower bound under an extra condition, a strictly favourable crossing on one fixed scale. Only this changed. The readers have not read the new sentence. No statement and no proof here changed.
 
 Later again on 17 December 2026: A note on a published simulation with other exponents was added at the top of the proof page; the proof is unchanged. On the claim page the same note, the final paragraph on what was searched, and credits for related models were added; the statement is unchanged. The readers have not read the new lines.
 
-Later again on 17 December 2026: seven lines of the proof page (117, 145, 201, 439, 571, 575, 634) say more exactly what is meant. ref-counting has read them and accepts this version, see the report above. The author says that ref-fresh-routes, who has read the proof anew, has confirmed the seven lines as well, in a version in which line 575 says in other words which constant `C_1` is meant. No statement changed.
+Later again on 17 December 2026: seven lines of the proof page (117, 145, 201, 439, 571, 575, 634) say more exactly what is meant. ref-counting has read them and accepts this version, see the report above. The author says that ref-fresh-routes, who has read the proof anew, has confirmed the seven lines as well. Line 575 now has the wording that both have confirmed; the report above accepts it too. No statement changed.
