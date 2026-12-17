@@ -30,6 +30,7 @@ Each page says itself whether somebody other than its author has read the proof.
 - `gem-four-gears-in-large-matrices-collapse`: open: Higman's four relations force large matrices over finite fields to be near `1` in rank. Then some group is not weakly sofic, by the route `gem-four-gears-give-a-non-weakly-sofic-group`.
 - `gem-halting-width-gap`: open: from every program compute a puzzle that is cheap in all finite worlds if the program never stops. Implies this page by the route `gem-all-imitation-from-halting-gap`.
 - `gem-burnside-for-rank-models-over-finite-fields`: open: no infinite finitely generated group of some exponent has rank models over finite fields. Then some group is not weakly sofic, by the route `gem-non-weakly-sofic-from-rank-burnside`.
+- `gem-weakly-sofic-amalgams-over-finite-groups`: open: is the free product of two weakly sofic groups with a common finite subgroup weakly sofic? If not, we are done.
 - `gem-fg-group-with-two-classes-is-imitable`: open: is some infinite finitely generated group in which all elements except `1` are conjugate weakly sofic? If not, we are done.
 - `gem-central-quotients-of-weakly-sofic-groups`: open: is a weakly sofic group modulo a central subgroup weakly sofic? A counterexample is a group that is not weakly sofic.
 
@@ -40,6 +41,7 @@ Each page says itself whether somebody other than its author has read the proof.
 - `gem-movement-at-most-m-times-mistakes`: for each of five rulers, a word dies in all imitations exactly if it moves at most `m` times as much as the rules are broken.
 - `gem-two-laws-of-a-finite-world`: a finite world obeys two laws, fair prices and no infinite crowd. Without either of them everything can be imitated.
 - `gem-weakly-sofic-burnside-is-a-rank-question`: for groups of a fixed exponent, weak soficity is a question about ranks over finite fields.
+- `gem-opposite-gears-stay-far-from-solvable-laws`: in Higman's ring of four gears it would be enough to show that opposite gears almost satisfy one solvable law. This holds for every distance.
 - `gem-hyperbolic-failures-in-bounded-exponent`: if a hyperbolic group fails such a property, so does an infinite group of bounded exponent.
 - `gem-exponent-law-for-all-elements-gives-finite`: if all `N`-th powers in the models are uniformly short, the group that is seen is finite.
 - `gem-bounded-rank-finite-list-generates`: simple groups of bounded rank are excluded by one finite list.
@@ -53,6 +55,7 @@ Each page says itself whether somebody other than its author has read the proof.
 
 **Where the fault cannot sit.**
 
+- `gem-only-the-perfect-core-can-fail`: a group is weakly sofic exactly if its largest perfect subgroup is. So only perfect groups matter.
 - `gem-dead-part-is-perfect`: what dies in all weakly sofic imitations is a perfect subgroup. A central, abelian or soluble part never dies alone.
 - `gem-empty-hotel-decides-weak-soficity`: for weak soficity the switches, checks and sign of the hotel do no work. Only its eight shuffles of rooms count, and for them the question is open.
 - `gem-empty-hotel-all-or-nothing`: in these eight shuffles every normal subgroup except `1` contains all programs. So one generator decides.
@@ -63,6 +66,7 @@ Each page says itself whether somebody other than its author has read the proof.
 - `gem-weakly-sofic-groups-closed-under-extensions`: **the class of weakly sofic groups is closed under extensions.** So if some group is not weakly sofic, then some nontrivial group has no weakly sofic quotient except `1`.
 - `gem-weakly-sofic-by-cover-sofic-is-weakly-sofic`: the step before, elementary: measure bad places by how many shifted copies cover everything, not by their share.
 - `gem-weakly-sofic-by-sofic-is-weakly-sofic`: **an extension with weakly sofic kernel and sofic quotient is weakly sofic.** So a group that is not weakly sofic is never put together from sofic groups in finitely many steps.
+- `gem-weak-glue-needs-only-the-edge-groups`: glueing again: it is enough that the common subgroups fit into one weakly sofic group.
 - `gem-abelian-by-sofic-is-weakly-sofic`: an elementary proof that an abelian kernel over a sofic group does no harm.
 - `gem-one-room-hotel-is-weakly-sofic`: one room and one switch are weakly sofic if the other moves form a residually finite group.
 - `gem-central-quotient-with-exact-corrections`: one case of the open question on central quotients: they do no harm if the generators can be corrected exactly.
