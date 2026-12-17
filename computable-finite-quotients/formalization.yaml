@@ -121,7 +121,8 @@ sources:
     relationship: background
     note: >-
       No algorithm finds the first homology of the finitely generated subgroups of a product of two free
-      groups. So no single algorithm finds the finite quotients of all of them. The proof does not use it.
+      groups. The proof gives this already with coefficients modulo 2, so no single algorithm finds the
+      finite quotients of all of them. The proof here does not use it.
 
   - title: The occurrence problem for direct products of groups
     authors: [K. A. Mihailova]
