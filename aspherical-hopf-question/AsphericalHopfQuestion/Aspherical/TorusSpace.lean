@@ -379,6 +379,17 @@ theorem continuous_cut (N : Set V) : Continuous (cut N) := by
     rw [e]
     exact continuous_const
 
+theorem IsTorus.cut {f : V → ℝ × ℂ} (h : IsTorus G f) (N : Set V) : IsTorus G (cut N f) := by
+  refine h.map (fun y ↦ ?_) (fun y hy ↦ ?_)
+  · by_cases hN : y ∈ N
+    · rw [cut_pos f hN]
+      exact h.1 y
+    · rw [cut_neg f hN]
+      exact coord_idle
+  · by_cases hN : y ∈ N
+    · rw [cut_pos f hN, hy]
+    · exact cut_neg f hN
+
 variable {G : SimpleGraph V}
 
 /-- Let `A` be a set of points and `B` a set of points in which only the neighbours of `y` take part.

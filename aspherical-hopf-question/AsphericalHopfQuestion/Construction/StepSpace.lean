@@ -21,9 +21,9 @@ measurability is needed.
 So the quotient `Detect.Cls Q` is covered by the contractible space `StepFun Q`, with group `Q`.  A
 path in it is lifted by `Detect.Lifts`: the loop of `q` lifts to a path from the constant function
 `a` to the constant function `a * q`.  A loop with a lift from `a` to `b` is contractible exactly if
-`a = b`: `Detect.Lifts.homotopic_refl` and `Detect.Lifts.eq_of_homotopic`.
+`a = b`; one direction is `Detect.Lifts.homotopic_refl`.
 
-Functions of this kind go back to Hartman and Mycielski.
+Functions of this kind go back to S. Hartman and J. Mycielski, Colloq. Math. 5 (1958), 167-169.
 -/
 
 @[expose] public section

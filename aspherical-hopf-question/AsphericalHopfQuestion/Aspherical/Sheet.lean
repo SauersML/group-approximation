@@ -19,7 +19,6 @@ avoid this, compose the null-homotopy with a map `c` that fixes its first values
 below, and has all its values in a smaller open set `P`.  So `u` must have its values in `P`
 already.  In the application `P` is `Y` without its mirrors.
 
-* `exists_pushOff`: such a map `c` exists if there are local ones at the points outside `P`.
 * `exists_extension_of_loops`: the extension, with values in the image of `c` on `B`.
 * `exists_homeomorph_over`: a map that is an open embedding on the open set `N` is a homeomorphism
   over every open set `U` whose preimage lies in `N` and that lies in the image of `N`.

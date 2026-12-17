@@ -15,10 +15,10 @@ public import AsphericalHopfQuestion.Aspherical.Mirrors
 Let `K` be a set of functions `x : G → ℝ` with values `≥ 0` that is kept by all changes that make the support smaller and do
 not touch the coordinates in `[1/5, 4/5]` (`Stable`). Let `x₀` be a point of the boundary `‖x‖ = 1` of `K`, and `s` the
 finite set of the cells `r` whose mirror `mir r x = 0` (`Mirrors.lean`) contains `x₀`. The part `‖x‖ ≤ 1` of `K` is
-reflected in these mirrors only (`Refl K s`): a point of the reflected space is a point `x` with a number `a r = ± mir r x`
-for each cell `r` in `s`. The other mirrors do not matter near `x₀`; `looks_reflect` in `LocalChart.lean` deals with them.
+reflected in these mirrors only: a point of the reflected space is a point `x` with a number `a r = ± mir r x`
+for each cell `r` in `s`. The other mirrors do not matter near `x₀`.
 
-`looks_corner`: at the point `x₀` with all `a r = 0` the reflected space looks like `K` itself near `x₀`. Nothing is assumed
+At the point `x₀` with all `a r = 0` the reflected space looks like `K` itself near `x₀`. Nothing is assumed
 about `K` as a space. So if `K` is locally `ℝ^n`, then so is the reflected space at this point.
 
 *The formula.* For numbers `a r`, `r ∈ s`, let `adj x a` be the point with largest value

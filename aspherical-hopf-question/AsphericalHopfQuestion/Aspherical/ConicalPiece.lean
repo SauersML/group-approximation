@@ -580,8 +580,8 @@ theorem exists_cover_lift {W Q : Type} [TopologicalSpace W] [Group Q] {c : C(W, 
   · change c (i v.1.2) = proj (Φ' (1, v))
     rw [hlift, unitInterval.toNNReal_one, one_smul]
 
-/-- **The loops of the covering of `O` go to `1`.**  This is the condition of `exists_exchange` on
-the old piece, for the covering `Cover` with the map `v ↦ i v.1.2`. -/
+/-- **The loops of the covering of `O` go to `1`.**  This is the condition on the old
+piece, for the covering `Cover` with the map `v ↦ i v.1.2`. -/
 theorem eq_one_of_cover {E W N Q L A : Type} [TopologicalSpace E] [TopologicalSpace W]
     [TopologicalSpace L] [Group N] [Group Q] [Group A] [MulAction N E] [MulAction A L]
     {p : E → W} {φ : N →* Q} {F : C(E, StepFun Q)} {c : C(W, Cls Q)} {i : O → W}

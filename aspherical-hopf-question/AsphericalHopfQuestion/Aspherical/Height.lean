@@ -16,7 +16,6 @@ middle. This file proves:
 
 * `hAt_eq`: the value does not depend on `y₀`;
 * `norm_hAt`, `continuousOn_hAt`: it is a continuous map to the unit circle;
-* `hAt_flow`: along the flow it turns with constant speed, `hAt y₀ (flow s x) = exp (2 π i s) * hAt y₀ x`;
 * `isCompact_W`: its fibre `W` is compact;
 * `mir_flow`: near the boundary the flow does not change the mirror functions.
 -/

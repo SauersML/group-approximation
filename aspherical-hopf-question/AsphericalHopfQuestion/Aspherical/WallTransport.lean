@@ -11,12 +11,8 @@ public import AsphericalHopfQuestion.Aspherical.Glue
 /-!
 # Transports over a wall
 
-Proofs of three of the statements of `WallStatement.lean`.
+Proofs of two of the statements of `WallStatement.lean`.
 
-* `extendsOverWall`: a transport on the complement of a wall extends over the wall, with a prescribed
-  value for every crossing.  On the strip `W × ℝ` the extension is written down: move the path away
-  from the wall to height `1` and remember what the vertical way costs.  Then the two parts are glued
-  by `gluesOverCover`.
 * `uniqueOverWall`: two transports that agree on the complement and on the crossings agree on every
   path with ends off the wall.  They differ by a change of coordinates at the points of the wall.
 * `faithfulOverWall`: a presentation of the group gives that the transport is faithful.  The loops of

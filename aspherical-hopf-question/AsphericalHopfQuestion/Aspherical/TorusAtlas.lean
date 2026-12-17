@@ -380,6 +380,8 @@ theorem _root_.AsphericalHopfQuestion.Aspherical.GaugeAtlas.IsPotential.comp
   obtain ⟨i, hi, c, hc⟩ := H (g z₀)
   exact ⟨i, hi, c, (hg.tendsto z₀).eventually hc⟩
 
+/-! ### One vertex turns -/
+
 omit [Fintype V] in
 theorem _root_.AsphericalHopfQuestion.Aspherical.together_turn {f : XX G M} {z : V}
     (hz : ∀ p, f.1 p ≠ idle → Close G z p) : Together G fun p ↦ p = z ∨ f.1 p ≠ idle := by
@@ -391,8 +393,6 @@ theorem _root_.AsphericalHopfQuestion.Aspherical.together_turn {f : XX G M} {z :
   · rw [hq]
     exact (hz p hp).symm
   · exact close_of_busy f.2.1 hp hq
-
-/-! ### One vertex turns -/
 
 variable [DecidableEq V]
 

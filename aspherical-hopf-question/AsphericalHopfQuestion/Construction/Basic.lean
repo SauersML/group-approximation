@@ -13,13 +13,8 @@ public import AsphericalHopfQuestion.Soft
 * `KillsLoop f`: some loop that is not nullhomotopic becomes nullhomotopic under `f`.  This takes
   the place of "not injective on the fundamental group": it needs no base point and does not change
   under homotopies.
-* `FinComplex V`: a finite simplicial complex with vertex set `V`, and `FinComplex.space`, its
-  realization in `V → ℝ`, normalized by `max x = 1`.
 * `Domain ι`: a compact domain `{H ≤ 0}` in `ι → ℝ` with the few properties of `H` that the proof
-  uses.  `Domain.double` is the double; `D.IsCube Q` says that `Q` is the product of `D` with a
-  cube.
-* `PresData`: the letters and the relators of a finite presentation.  A relator may be empty; its
-  disc is then a sphere.
+  uses.  `Domain.double` is the double.
 -/
 
 @[expose] public section
@@ -89,11 +84,5 @@ variable {ι κ : Type} [Fintype ι] [Fintype κ]
 def double (D : Domain ι) : Set ((ι → ℝ) × ℝ) := {p | max (D.H p.1) (|p.2| - 1) = 0}
 
 end Domain
-
-attribute [instance] PresData.fintypeS PresData.fintypeR
-
-namespace PresData
-
-end PresData
 
 end AsphericalHopfQuestion.Construction

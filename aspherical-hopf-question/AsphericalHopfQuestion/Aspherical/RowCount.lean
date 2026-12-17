@@ -11,7 +11,7 @@ public import AsphericalHopfQuestion.Aspherical.RowIso
 /-!
 # The number of vertices of the graph of the row
 
-`exists_rowGraph_isRow` gives a finite graph whose groups form a row.  Here its vertices are counted.  One
+`RowIso.lean` is about a finite graph whose groups form a row.  Here its vertices are counted.  One
 step of the tower, for laps of lengths `m` and `m'`, adds `10 (m + m' + 1)` vertices (`card_grown`).  The
 tower starts with a circle of `4` vertices, and its steps use laps of lengths `8, 4`, then `4, 4`, then
 `4, 4`.  So the graph has `4 + 130 + 90 + 90 = 314` vertices (`exists_rowGraph_card`).

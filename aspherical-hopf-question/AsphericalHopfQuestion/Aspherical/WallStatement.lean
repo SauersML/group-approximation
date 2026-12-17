@@ -24,7 +24,7 @@ faithful transport is an isomorphism of the fundamental group with `G`.
 
 1. `GluesOverCover`: transports on the sets of an open cover that agree on overlaps come from
    exactly one transport on `X`.  This is van Kampen's theorem without base points.
-2. `ExtendsOverWall`, `UniqueOverWall`: a transport on the complement of the wall extends over the
+2. `UniqueOverWall`: a transport on the complement of the wall extends over the
    wall as soon as one says which element belongs to crossing it, with one condition for every path
    in the wall.
 3. `FaithfulOverWall`: if the transport is full and faithful off the wall, and `G` has the universal

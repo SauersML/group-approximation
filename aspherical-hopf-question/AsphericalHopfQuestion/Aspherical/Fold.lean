@@ -16,7 +16,7 @@ joined vertices gives a continuous map between the complexes of cliques (`pushMa
 
 Let `G` sit in `H` by `ι`, with a map `r` back.  If every vertex `u'` can be replaced by `ι (r u')`
 next to all its neighbours, then `H` *folds* onto `G` (`IsFold`), and the two complexes are homotopy
-equivalent (`IsFold.homotopyEquiv`): the homotopy runs along straight segments.
+equivalent: the homotopy runs along straight segments.
 -/
 
 @[expose] public section

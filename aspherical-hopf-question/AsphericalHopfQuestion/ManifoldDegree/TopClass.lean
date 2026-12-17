@@ -16,11 +16,8 @@ Let `M` be a closed connected topological manifold of dimension `n ≥ 2`: a com
 Hausdorff space with charts in `ℝⁿ`.  It need not be smooth, and no orientation is chosen.
 
 * `isZero_or_nonempty_iso_int`: `H_n(M; ℤ)` is `0` or isomorphic to `ℤ`.
-* `injective_of_coversOnce`: let `f : M → N` be a map to another such manifold, and `U ≠ ∅` an open
-  set in `N` such that every point of `U` has exactly one preimage. Then `f` is injective on
-  `H_n( ; ℤ)`.
-* `isIso_of_coversOnce`, `hasDegreeOne_comp_self`: if moreover `N = M`, then `f` is an isomorphism
-  on `H_n(M; ℤ)`, and `f ∘ f` is the identity on it.
+* `hasDegreeOne_comp_self`: if every point of some nonempty open set has exactly one preimage under
+  `f : M → M`, then `f ∘ f` is the identity on `H_n(M; ℤ)`.
 
 If `M` is orientable, the last item means that `f` has degree `1` or `-1`; this is said here in
 words only. If `H_n(M; ℤ) = 0`, it says nothing.

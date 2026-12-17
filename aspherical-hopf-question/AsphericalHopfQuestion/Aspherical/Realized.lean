@@ -16,14 +16,7 @@ group elements on the edges such that the transport is full and faithful, and ev
 to a closed walk at one vertex (`IsRealized`).  So the complex of cliques is a finite classifying
 space of `Γ`, and one can read `Γ` off the edges.
 
-* `isRealized_unit`: the trivial group, by a point.
-* `isRealized_int`: the infinite cyclic group, by a circle with four edges.
-* `IsRealized.hnn`: **if `Γ` is realized, and `a`, `b` in `Γ` have infinite order, then
-  `⟨Γ, t | t * b = a * t⟩` is realized.**
-* `IsRealized.congr`: isomorphic groups.
-
-The graphs are explicit.  In the third statement the new graph contains the old one as a full
-subgraph, see `grow_adj` and `grow_old`.
+`circleLap` is the lap around a circle with four edges, for the infinite cyclic group.
 -/
 
 @[expose] public section

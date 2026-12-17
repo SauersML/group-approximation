@@ -12,7 +12,7 @@ public import AsphericalHopfQuestion.Aspherical.MirrorTorus
 /-!
 # The covering of `W`
 
-`statementWCover`: the statement `StatementWCover` of `Interface.lean` holds. The covering of `W` is the part of the covering
+The covering of `W` is the part of the covering
 `E` of `Theta` where the height of `phase` is `0` (`CyclicFibre.lean`, `ThetaHeight.lean`). Its properties come from those
 of `E`:
 

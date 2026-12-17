@@ -13,22 +13,12 @@ public import AsphericalHopfQuestion.Soft
 `HigherHomotopyTrivial X` says that `π_k(X, x)` has one element for all `k ≥ 2` and all `x`.  A
 space is aspherical if it is connected and has this property.
 
-* `HigherHomotopyTrivial.of_isCoveringMap`: if `E → X` is a covering map onto `X` and `E` has the
-  property, then `X` has it.
-* `HigherHomotopyTrivial.of_isCoveringMap_base`: if `X` has it, then every covering space has it.
-* `HigherHomotopyTrivial.of_contractible`, `HigherHomotopyTrivial.of_dominated`,
-  `HigherHomotopyTrivial.of_homotopyEquiv`: contractible spaces have the property, and it passes
-  along homotopy equivalences.
-* `connectedSpace_and_higherHomotopyTrivial`: if a connected covering space of `X` has the property,
-  then `X` is aspherical.  `connectedSpace_and_higherHomotopyTrivial_of_action` is the case of the
-  quotient by a group action, and `connectedSpace_and_higherHomotopyTrivial_of_contractible` that of
-  a contractible covering space.
-
 Mathlib defines the homotopy groups by maps of the cube `N → I` that send the boundary to the base
-point.  Two facts about the cube carry the proofs: its boundary is connected if `N` has at least two
-elements (`isPreconnected_boundary`), and a map of the cube is null-homotopic relative to the
-boundary as soon as it can be deformed to a constant map through maps that are constant on the
-boundary (`homotopic_const_of_sweep`).
+point.
+
+* `subsingleton_homotopyGroup_iff`: a homotopy group has one element exactly if every such map is
+  null-homotopic relative to the boundary.
+* `homotopicRel_mk`: a homotopy relative to a subset, given as a function on the product.
 -/
 
 @[expose] public section

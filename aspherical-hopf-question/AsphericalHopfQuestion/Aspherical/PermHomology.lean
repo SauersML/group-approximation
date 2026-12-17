@@ -15,8 +15,7 @@ homology of `G` with coefficients in `ℤ[X]` (`isZero_perm`).  This is Shapiro'
 and a cycle meets only finitely many orbits.
 
 If `G` acts on the vertices `V` and the edges `E` of a tree, then `0 → ℤ[E] → ℤ[V] → ℤ → 0` is exact.
-So the homology of `G` is known when that of the stabilizers is (`isZero_of_tree`,
-`isZero_of_perfect_of_tree`).
+So the homology of `G` is known when that of the stabilizers is (`isZero_of_tree`).
 
 "Tree" is used here only through a contraction, `IsTree`: a base vertex and for each vertex a chain
 of edges that leads from the base to it.  No graph theory is needed.

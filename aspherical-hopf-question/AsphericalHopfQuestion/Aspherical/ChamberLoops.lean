@@ -21,7 +21,7 @@ in another piece `S'` along the same intersection.  When is the new space `Z'` s
 * `X` is path connected, and every component of `S'` meets `X` in one path connected set.
 
 Nothing is said about the codimension of the piece, and `X` need not be simply connected.  The proof
-(the idea is due to big-boone) uses transports, that is, functors from the fundamental groupoid to a
+uses transports, that is, functors from the fundamental groupoid to a
 group.  Take a faithful transport `T` on `Z'`.  On `S'` all loops contract, so there `T` is given by
 a function `g` on the points: the value of a path from `x` to `y` is `(g x)⁻¹ * g y`.  Such a
 transport extends over any other set, because `g` need not be continuous.  So `T` on `X`, together
@@ -72,12 +72,12 @@ theorem exists_lift_loop {E K : Type} [TopologicalSpace E] [Group K] [MulAction 
     ∃ (e : E) (k : K) (Γ : Path e (k • e)), ∀ t, q (Γ t) = p t := by
   obtain ⟨e, he⟩ := hq.surjective x
   have h0 : p 0 = q e := p.source.trans he.symm
-  have h1 : ∀ t, q (hq.isCoveringMap.liftPath p e h0 t) = p t := fun t ↦
-    congrFun (hq.isCoveringMap.liftPath_lifts p e h0) t
+  have h1 : ∀ t, q (hq.isCoveringMap.liftPath p.toContinuousMap e h0 t) = p t := fun t ↦
+    congrFun (hq.isCoveringMap.liftPath_lifts p.toContinuousMap e h0) t
   obtain ⟨k, hk⟩ := hq.apply_eq_iff_mem_orbit.1 ((h1 1).trans (p.target.trans he.symm))
-  have hk' : k • e = hq.isCoveringMap.liftPath p e h0 1 := hk
-  exact ⟨e, k, ⟨hq.isCoveringMap.liftPath p e h0, hq.isCoveringMap.liftPath_zero p e h0, hk'.symm⟩,
-    h1⟩
+  have hk' : k • e = hq.isCoveringMap.liftPath p.toContinuousMap e h0 1 := hk
+  exact ⟨e, k, ⟨hq.isCoveringMap.liftPath p.toContinuousMap e h0,
+    hq.isCoveringMap.liftPath_zero p.toContinuousMap e h0, hk'.symm⟩, h1⟩
 
 end Paths
 

@@ -256,7 +256,7 @@ theorem exists_slide_W [Fintype I]
   have cp := S.continuous_phase γ l
   have cf : ContinuousOn (fun x ↦ (S.phase γ l x).im / (S.phase γ l x).re) (S.chartZone V₁ γ l) :=
     (Complex.continuous_im.comp cp).continuousOn.div (Complex.continuous_re.comp cp).continuousOn
-      fun x hx ↦ hx.1.ne'
+      fun x (hx : x ∈ S.chartZone V₁ γ l) ↦ hx.1.ne'
   have ct : Continuous S.toFan :=
     continuous_finsetSum _ fun v _ ↦ (continuous_apply v).smul continuous_const
   have cg : Continuous fun x : S.Theta ↦ φ (S.toFan x.1) :=

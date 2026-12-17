@@ -18,8 +18,7 @@ public import AsphericalHopfQuestion.Aspherical.LoopHomology
 Let `p : E → W` be a covering with group `N`, where `E` is simply connected and has no homology in
 positive degrees.  Let `φ : N → Q` be onto with an acyclic kernel, and `c : W → Cls Q` the map that
 belongs to it.  Take a piece out of `W` and glue in another one; this gives a space `Y`.  Let
-`c' : Y → Cls Q` be a map that agrees with `c` on the common part (`exists_exchange` in the file
-`Exchange` gives one).
+`c' : Y → Cls Q` be a map that agrees with `c` on the common part.
 
 `exchange_cover`: the covering `Pull c'` of `Y`, with group `Q`, is again simply connected and
 without homology in positive degrees, if

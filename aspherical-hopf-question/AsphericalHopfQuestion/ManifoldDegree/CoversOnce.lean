@@ -16,8 +16,6 @@ let `f : M → N` be a map to a space of the same kind.  We say that `f` covers 
 once if it has a continuous inverse over `U` (`CoversOnce`).
 
 * `isZero_or_nonempty_iso_int_of_hasBalls`: `H_{k+1}(M; ℤ)` is `0` or isomorphic to `ℤ`.
-* `injective_of_coversOnce_of_hasBalls`: if `f` covers a nonempty open set once, then it is
-  injective on `H_{k+1}( ; ℤ)`.
 * `comp_self_of_coversOnce_of_hasBalls`: if moreover `N = M`, then `f ∘ f` is the identity on
   `H_{k+1}(M; ℤ)`.
 

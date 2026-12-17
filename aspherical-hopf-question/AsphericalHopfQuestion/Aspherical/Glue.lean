@@ -368,7 +368,7 @@ theorem IsPotential.hol_eq {γ : C(I, X)} {h : I → G} (H : L.IsPotential γ h)
 
 theorem IsPotential.hol_seg {γ : C(I, X)} {h : I → G} (H : L.IsPotential γ h) {a b : I}
     (hab : a ≤ b) : L.hol (seg γ a b) = (h a)⁻¹ * h b := by
-  have e := (H.domRestrict hab).hol_eq
+  have e := (H.restrict hab).hol_eq
   simpa only [Icc.convexComb_zero, Icc.convexComb_one] using e
 
 variable (L)

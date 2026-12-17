@@ -22,8 +22,6 @@ homology in positive degrees.
   `i` it is `exp (2 π ∑ v, x v * c (g i v))`; another vertex changes the sum by an integer.  That it
   induces `c` is seen in the universal covering: there the map lifts to a height (`exp_windHeight`),
   and `Γ` changes the height by `c` (`windHeight_smul`).
-* `Voltage.unroll_acyclic`: **the infinite cyclic covering of the complex is path connected and has
-  no homology in positive degrees.**
 
 The proof.  The universal covering `E` of the complex is the space `GaugeAtlas.Total`.  The map to
 the circle lifts to a height `E → ℝ`, by a formula, and `Γ` changes the height by `c`.  So `E` is a

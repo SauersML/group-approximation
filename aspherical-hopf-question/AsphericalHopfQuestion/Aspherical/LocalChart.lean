@@ -12,8 +12,8 @@ public import AsphericalHopfQuestion.Soft
 
 `Looks x y` says that a neighbourhood of `x` is homeomorphic to a neighbourhood of `y`, with `x` going to `y`. This
 relation can be composed and multiplied. `Looks.ofSets` gives it for two subsets `A`, `B` of larger spaces from a pair of
-formulas `f`, `g` that are inverse to each other where both are defined. `looks_reflect` carries such a chart over to the
-space reflected in the zeros of functions. `LocEuc.charted` makes a charted space from charts at all points.
+formulas `f`, `g` that are inverse to each other where both are defined. Charts at all points
+make a charted space.
 -/
 
 @[expose] public section

@@ -205,7 +205,7 @@ theorem continuousOn_turn (i : ι) :
     continuous_fst.mul ((continuous_reach i).comp continuous_snd)
   have hc : Continuous fun q : ℝ × (ι → ℝ) ↦ tilt i (q.1 * reach i q.2) q.2 :=
     ((continuous_const.sub ha).smul continuous_snd).add (ha.smul continuous_const)
-  exact (hc.norm.continuousOn.inv₀ fun _ hq ↦
+  exact (hc.norm.continuousOn.inv₀ fun q (hq : q ∈ turnDomain ι) ↦
     norm_ne_zero_iff.2 (tilt_reach_ne_zero hq.1.1 hq.1.2 hq.2)).smul hc.continuousOn
 
 /-! ## Undoing the turn on the outer half of the ball -/

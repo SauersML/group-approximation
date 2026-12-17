@@ -11,11 +11,11 @@ public import AsphericalHopfQuestion.Aspherical.Link
 public import AsphericalHopfQuestion.Aspherical.WReflect
 
 /-!
-# `W` is compact, its reflected space has charts, and mirrors that meet are comparable
+# The points of the cone with all pairs of a clique in the middle
 
-* `goodLinks`: for a clique `C` of `G` that is not empty, `2 |C| ≤ |I|`, and the points of the cone over the sphere with
-  all pairs of `C` in the middle form a space `ℝ^(|I| - 2 |C|)`. This comes from the links of the fan (`Link.lean`).
-* `partF`: the three statements. Nothing is assumed.
+* `goodLinks`: for a clique `C` of `G` that is not empty, `2 |C| ≤ |I|`, and the points of the cone over
+  the sphere with all pairs of `C` in the middle form a space `ℝ^(|I| - 2 |C|)`.  This comes from the
+  links of the fan (`Link.lean`).
 -/
 
 @[expose] public section

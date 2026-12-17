@@ -16,7 +16,7 @@ circle on each of them (`cylOpen`), and join the two circles along a seam (`cyli
 
 If one element `w i` is given for each `i`, with
 `g (f i) (f (i+1)) * w (i+1) = w i * g (g i) (g (i+1))`, then all edges of the cylinder have group
-elements (`cylinderVoltage`): the old ones pull back along the fold, and the new edge from the
+elements: the old ones pull back along the fold, and the new edge from the
 circle of `f` at `i` to the circle of `g` at `j` gets `w i * g (g i) (g j)`.
 
 *Where `w` comes from.*  In a group with `a * s = s * b`, where `a` and `b` are the elements of the

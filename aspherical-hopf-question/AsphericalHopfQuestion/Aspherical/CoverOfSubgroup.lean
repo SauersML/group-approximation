@@ -313,6 +313,24 @@ theorem exists_point (e : D.Cover H) :
     rw [h1, hg]
   exact congrArg (fun u : CosetFib H ↦ (⟨z, u⟩ : D.Cover H)) h2
 
+/-- **A loop gives the base point exactly if its class is in `H`.** -/
+theorem point_eq_iff (c : PathClass y₀ y₀) :
+    D.point H c = D.point H (still y₀) ↔ FundamentalGroup.fromPath c ∈ H := by
+  have h1 : D.coord y₀ c = D.coord y₀ (still y₀) * FundamentalGroup.fromPath c :=
+    congrArg FundamentalGroup.fromPath
+      (congrArg (join c) (Path.Homotopic.Quotient.refl_trans (back (D.d y₀ y₀))).symm)
+  constructor
+  · intro e
+    have h2 : CosetFib.mk H (D.coord y₀ c) = CosetFib.mk H (D.coord y₀ (still y₀)) :=
+      Bundle.TotalSpace.mk_injective y₀ e
+    rw [h1] at h2
+    exact CosetFib.mem_of_mk_eq H h2.symm
+  · intro hc
+    have h2 : CosetFib.mk H (D.coord y₀ c) = CosetFib.mk H (D.coord y₀ (still y₀)) := by
+      rw [h1]
+      exact CosetFib.mk_mul H _ hc
+    exact congrArg (fun u : CosetFib H ↦ (⟨y₀, u⟩ : D.Cover H)) h2
+
 /-- If `H` is not the whole group, there is another point over the same point of `Y`. -/
 theorem exists_other_point (hH : H ≠ ⊤) (e : D.Cover H) :
     ∃ e' : D.Cover H, e'.proj = e.proj ∧ e' ≠ e := by
@@ -427,7 +445,48 @@ theorem pathConnectedSpace : PathConnectedSpace (D.Cover H) := by
     exact ⟨γ⟩
   exact ⟨⟨D.point H (still y₀)⟩, fun a b ↦ (h1 a).symm.trans (h1 b)⟩
 
+/-- **The fundamental group of the covering space goes onto `H`.** -/
+theorem range_proj :
+    (FundamentalGroup.mapOfEq (D.proj H) (rfl : D.proj H (D.point H (still y₀)) = y₀)).range = H := by
+  have key : ∀ δ : Path (D.point H (still y₀)) (D.point H (still y₀)),
+      FundamentalGroup.mapOfEq (D.proj H) (rfl : D.proj H (D.point H (still y₀)) = y₀)
+        (FundamentalGroup.fromPath (cls δ))
+          = FundamentalGroup.fromPath (cls (δ.map (D.proj H).continuous)) := fun δ ↦
+    (FundamentalGroup.mapOfEq_apply (D.proj H) rfl _).trans
+      (congrArg FundamentalGroup.fromPath
+        (Path.Homotopic.Quotient.cast_rfl_rfl (cls (δ.map (D.proj H).continuous))))
+  ext c
+  constructor
+  · rintro ⟨a, rfl⟩
+    obtain ⟨δ, hδ⟩ := Path.Homotopic.Quotient.mk_surjective a.toPath
+    obtain rfl : FundamentalGroup.fromPath (cls δ) = a := congrArg FundamentalGroup.fromPath hδ
+    refine (congrArg (· ∈ H) (key δ)).mpr ((D.point_eq_iff H _).1 ?_)
+    -- the path itself is the lift of its image
+    let p : Path y₀ y₀ := δ.map (D.proj H).continuous
+    obtain ⟨γ, hγ⟩ := PathFrame.exists_path p.toContinuousMap p.source p.target D H
+    have h1 : (γ : unitInterval → D.Cover H) = δ :=
+      (D.isCoveringMap H).eq_of_comp_eq γ.continuous δ.continuous (funext hγ) 0
+        (γ.source.trans δ.source.symm)
+    exact γ.target.symm.trans ((congrFun h1 1).trans δ.target)
+  · intro hc
+    obtain ⟨p, hp⟩ := Path.Homotopic.Quotient.mk_surjective c.toPath
+    obtain rfl : FundamentalGroup.fromPath (cls p) = c := congrArg FundamentalGroup.fromPath hp
+    obtain ⟨γ, hγ⟩ := PathFrame.exists_path p.toContinuousMap p.source p.target D H
+    have h1 : D.point H (still y₀) = D.point H (cls p) := ((D.point_eq_iff H (cls p)).2 hc).symm
+    refine ⟨FundamentalGroup.fromPath (cls (γ.cast rfl h1)), (key _).trans ?_⟩
+    exact congrArg (fun r : Path y₀ y₀ ↦ FundamentalGroup.fromPath (cls r))
+      (Path.ext (funext hγ))
+
 end PathFrame
+
+/-- **Every subgroup of the fundamental group belongs to a covering space.** -/
+theorem exists_covering_of_subgroup [PathConnectedSpace Y] (hY : SemilocallySimplyConnected Y) (y₀ : Y)
+    (H : Subgroup (FundamentalGroup Y y₀)) :
+    ∃ (Z : Type u) (_ : TopologicalSpace Z) (q : C(Z, Y)) (z₀ : Z) (h₀ : q z₀ = y₀),
+      IsCoveringMap q ∧ PathConnectedSpace Z ∧ (FundamentalGroup.mapOfEq q h₀).range = H := by
+  obtain ⟨D⟩ := exists_frame hY y₀
+  exact ⟨D.Cover H, inferInstance, D.proj H, D.point H (still y₀), rfl, D.isCoveringMap H,
+    D.pathConnectedSpace H, D.range_proj H⟩
 
 end Lift
 

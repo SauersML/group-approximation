@@ -175,6 +175,26 @@ theorem davis_aspherical [Finite J] [PartialOrder J] (hp : IsCoveringMap p)
   exact ⟨pathConnectedSpace_reflected hp hps hr hE h,
     fun _ hk m => subsingleton_homotopyGroup_reflected hp hps hr hE h hk m⟩
 
+/-- **Davis' reflection theorem for manifolds, the general form.**  Let `W` be a compact Hausdorff space
+with corners, whose faces are the mirrors `F j`.  Let `p : Z → W` be a covering map, and let the sets
+`E b` be the lifts of the mirrors, such that lifts that meet in pairs have a weakly contractible
+intersection (`IsLift`; for no lifts this says that `Z` is weakly contractible).  Then the reflected
+space is compact and Hausdorff with charts in `H`, so a closed manifold if `H` is a Euclidean space; it
+is path connected, and its homotopy groups in degrees at least two vanish. -/
+theorem davis_manifold_of_lifts [CompactSpace W] [T2Space W] [Finite J] {B : Type*}
+    (hp : IsCoveringMap p) (hps : Function.Surjective p) {F : J → Set W} {r : B → J} {E : B → Set Z}
+    {H : Type*} [TopologicalSpace H] (hr : Function.Surjective r)
+    (hE : ∀ j, p ⁻¹' F j = colour r E j) (h : IsLift r E) (hF : ∀ j, IsClosed (F j))
+    (hcorner : ∀ x : W, ∃ (s : Set J) (O : Type) (_ : TopologicalSpace O)
+      (c : CornerChart F s O), x ∈ c.source ∧
+        ∀ z : (s → ℝ) × O, ∃ e : OpenPartialHomeomorph ((s → ℝ) × O) H, z ∈ e.source) :
+    (CompactSpace (Reflected F) ∧ T2Space (Reflected F) ∧
+      Nonempty (ChartedSpace H (Reflected F))) ∧ PathConnectedSpace (Reflected F) ∧
+        ∀ k : ℕ, 2 ≤ k → ∀ m : Reflected F, Subsingleton (HomotopyGroup.Pi k (Reflected F) m) :=
+  ⟨⟨compactSpace_reflected hF, inferInstance, nonempty_chartedSpace_reflected hcorner⟩,
+    pathConnectedSpace_reflected hp hps hr hE h,
+    fun _ hk m => subsingleton_homotopyGroup_reflected hp hps hr hE h hk m⟩
+
 /-- **Davis' reflection theorem for manifolds, with ordered mirrors.**  Let `W` be a compact Hausdorff
 space with corners, whose faces are the mirrors, and suppose the rest as in `davis_aspherical`.  Then
 the reflected space is compact and Hausdorff with charts in `H`, so a closed manifold if `H` is a

@@ -39,8 +39,6 @@ The statements, and where they are proved:
   `ℝ^m` (`Link.lean`).
 * The covering of `Theta` (`IsThetaCover`): `thetaCover` in `ThetaCover.lean`, for a nonempty graph
   with `Voltage.IsUniversal`.
-* `StatementF`: `W` is compact, with charts for the space reflected in its mirrors.
-* `StatementWCover`: the covering of `W`, its mirrors, and the lifts of `beta`.
 -/
 
 @[expose] public section
@@ -94,7 +92,7 @@ variable {V I : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V} {Γ : Type
 
 /-! ## 2. `W`, its covering, its mirrors, its charts, and `beta` -/
 
-/-- The covering of `W` and the mirrors in it, see `StatementWCover`. -/
+/-- The covering of `W` and the mirrors in it. -/
 structure IsWCover [Nonempty V] (S : Sphere G I) (γ : Voltage G Γ) (l : Γ →* Multiplicative ℤ)
     (χ : γ.Cgrp →* Multiplicative ℤ) {E : Type} [TopologicalSpace E] [MulAction χ.ker E]
     (p : E → S.W γ l) : Prop where

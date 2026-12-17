@@ -20,16 +20,10 @@ public import AsphericalHopfQuestion.Aspherical.SphereComplement
 # Paths over a base
 
 Let `a, b : B → M` be maps.  A point of `PathsOver a b` is a point `β` of `B` with a path in `M`
-from `a β` to `b β`.  This file needs no fibration theorem, because all homotopies are written down.
+from `a β` to `b β`.
 
-* `slide`: a family of points of `PathsOver a b` is moved along paths in `B`.  The path that starts
-  at the point `β` is put in front of the path over `β`, and behind it.  The added pieces have a
-  length, and nothing happens where this length is `0`.
-* `exists_loop_of_null`: a loop in `PathsOver a b` whose image in `B` is contractible is homotopic
-  to a loop over one point of `B`.
-* `loopClass_comm`: two such loops commute.  Indeed the loops over one point are loops in a space of
-  paths, and there the fundamental group is commutative.
-* `homotopic_around_square`: a square gives a homotopy between the two ways around it.
+* `PathsOver.proj` is the point of `B`, and `PathsOver.run` the path.
+* `PathsOver.family` makes a map to `PathsOver a b` from a continuous family of points and paths.
 -/
 
 @[expose] public section

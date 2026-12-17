@@ -202,6 +202,13 @@ theorem hc_biprod (i : ℕ) (x : (K ⊞ L).homology i) :
 
 end Complexes
 
+/-- Two chain maps agree because they agree on every chain, by computation. -/
+local macro "degreewise" : tactic => `(tactic|
+  (refine HomologicalComplex.hom_ext _ _ fun _ => ModuleCat.hom_ext (LinearMap.ext fun _ => ?_)
+   first
+   | rfl
+   | exact Subtype.ext rfl))
+
 section Supported
 
 variable {R : Type} [CommRing R] {X Y Z : TopCat.{0}}

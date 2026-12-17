@@ -17,14 +17,6 @@ components of the preimages of the mirrors, and the hypothesis is reduced to `W`
 
 * `isLift_components`: the hypotheses for subsets `G j` of `Z`.
 * `isLift_of_order`: the case that the mirrors are ordered, and only comparable mirrors meet.
-* `isLift_of_mirrors`: the hypotheses for the mirrors `F j` in `W`.  With a weakly contractible
-  covering space `Z` it is enough that
-  - if some mirrors have a common point, then a map of a sphere to their intersection extends to the
-    ball if it does so in `W` (`Incompressible`; for path connected aspherical intersections this
-    says that the fundamental group of the intersection injects into that of `W`);
-  - if the mirrors in `s` meet in pairs, then there is one of them, `i`, such that for `i ∈ t ⊆ s` the
-    mirrors in `t` have a common point, and each path in `F i` between two such points can be moved
-    into the intersection.
 -/
 
 @[expose] public noncomputable section

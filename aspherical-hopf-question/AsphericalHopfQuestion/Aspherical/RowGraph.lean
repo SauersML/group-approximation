@@ -21,8 +21,7 @@ public import AsphericalHopfQuestion.Aspherical.Realized
 * `IsRealized.exists_sub`: so if `Γ` is realized by a finite aspherical graph, then the HNN
   extension over infinite cyclic subgroups is realized together with its subgroup `Γ`.
 * `RowA = ⟨x, y | y₁ * y * y₁⁻¹ = y ^ 2⟩` with `y₁ = x * y * x⁻¹`, and
-  `RowG = ⟨RowA, s | s * x * s⁻¹ = y⟩`.  Both are towers over `ℤ`.  `exists_rowGraph`: **the finite
-  graphs** for the group `RowG` and the subgroup `RowA`.
+  `RowG = ⟨RowA, s | s * x * s⁻¹ = y⟩`.  Both are towers over `ℤ`.
   `RowA` is Baumslag's one-relator group (J. Austral. Math. Soc. 10 (1969), 497-498), also called
   the Baumslag-Gersten group.
 

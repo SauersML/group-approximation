@@ -20,8 +20,6 @@ here they are identified.
 
 * `exists_equiv_hnn`: two HNN extensions over infinite cyclic groups with the same relation are
   isomorphic; the letter goes to the letter or to its inverse.
-* `exists_rowGraph_isRow`: a finite graph with an aspherical complex, a full aspherical
-  subcomplex, and a map to `ℤ`, such that the two groups form a row.
 -/
 
 @[expose] public section

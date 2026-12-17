@@ -14,7 +14,7 @@ public import AsphericalHopfQuestion.Topology.Spheres
 
 Let `E` be a real normed space of dimension `k + 1`, `k ≥ 1`, and `A ⊆ E` a connected union of
 finitely many compact convex sets, for example of closed boxes.  For every `x ∈ A` the inclusion
-`E ∖ A → E ∖ {x}` is an isomorphism on `H_k` (`isIso_setIncl_compl_iUnion`), and `H_k(E ∖ {x})` is
+`E ∖ A → E ∖ {x}` is an isomorphism on `H_k`, and `H_k(E ∖ {x})` is
 infinite cyclic (`nonempty_iso_int_compl_singleton`).
 
 This is the case of Hatcher, *Algebraic Topology*, Lemma 3.27, that is needed for the degree, with

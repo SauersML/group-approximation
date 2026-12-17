@@ -86,9 +86,12 @@ def twist (hU : IsOpen U) (hC : ContinuousOn C U) :
       hC.comp continuous_snd.continuousOn fun _ hp ↦ hp.2
     exact (h1.mul (Circle.exp.continuous.comp continuous_fst).continuousOn).prodMk
       continuous_snd.continuousOn
-  continuousOn_invFun := (Complex.continuousOn_arg.comp
-    ((continuousOn_untwist hC).mono fun _ hq ↦ hq.1) fun _ hq ↦ hq.2).prodMk
-      continuous_snd.continuousOn
+  continuousOn_invFun := by
+    have h1 : ContinuousOn (fun q : Circle × X ↦ Complex.arg (((C q.2)⁻¹ * q.1 : Circle) : ℂ))
+        {q | q.2 ∈ U ∧ (((C q.2)⁻¹ * q.1 : Circle) : ℂ) ∈ Complex.slitPlane} :=
+      Complex.continuousOn_arg.comp ((continuousOn_untwist hC).mono fun _ hq ↦ hq.1)
+        fun _ hq ↦ hq.2
+    exact h1.prodMk continuous_snd.continuousOn
 
 end Twist
 

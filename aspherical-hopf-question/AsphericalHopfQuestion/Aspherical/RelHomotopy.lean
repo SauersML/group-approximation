@@ -10,21 +10,13 @@ public import AsphericalHopfQuestion.Aspherical.Exchange
 public import AsphericalHopfQuestion.Aspherical.Extension
 
 /-!
-# Homotopies that are fixed on a closed set
+# Pushing a neighbourhood of a closed set into it
 
 Let `X` be a compact neighbourhood retract of some `ℝ^ι`, and `A` a closed subset that is a
 neighbourhood retract in `X`.
 
 * `exists_push`: the identity of `X` can be deformed, with `A` fixed, to a map that sends a
   neighbourhood of `A` to `A`.
-* `WeaklyContractible.homotopicRel`: two maps from `X` to a weakly contractible space that agree on
-  `A` are homotopic by a homotopy that is fixed on `A`.
-* `homotopicRel_of_loops`: the same for maps to a space `Z` with a surjective covering map `T → Z`
-  from a weakly contractible space `T`, if `X` is path connected and locally path connected, both
-  maps make all loops contractible, and `A` is connected and not empty.
-
-First push a neighbourhood of `A` to `A`.  Then the two maps agree near `A`, and the homotopy is
-given near the closed set `{0, 1} × X ∪ I × A`; the extension theorem does the rest.
 -/
 
 @[expose] public section

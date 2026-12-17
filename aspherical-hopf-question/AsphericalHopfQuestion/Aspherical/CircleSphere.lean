@@ -31,6 +31,8 @@ theorem exists_chart_circle_sphere {n : ℕ}
     rw [Module.finrank_prod, finrank_euclideanSpace_fin, finrank_euclideanSpace_fin,
       finrank_euclideanSpace_fin]
     omega
+  haveI : ContinuousSMul ℝ (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin (n + 1))) :=
+    Prod.continuousSMul
   let L : (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin (n + 1))) ≃L[ℝ]
       EuclideanSpace ℝ (Fin (n + 2)) := ContinuousLinearEquiv.ofFinrankEq hd
   exact ⟨((chartAt (EuclideanSpace ℝ (Fin 1)) x.1).prod

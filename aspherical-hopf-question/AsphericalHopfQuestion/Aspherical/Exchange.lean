@@ -36,8 +36,8 @@ covered by the contractible space `StepFun Q` of functions `[0, 1) → Q`, with 
   to `1`.  Finitely many steps are enough.
 * `exists_lift_of_loops`: on `V` the map `c` lifts to `StepFun Q`.  By `exists_deck_hom` the lift
   is compatible with a homomorphism `μ : M → Q`.
-* `exists_exchange`: the map `c` extends to the new space.  On `B'` join the lift with any map that
-  is compatible with `μ`.
+* In `ExchangeMap.lean` the map `c` is extended to the new space: on `B'` join the lift with any map
+  that is compatible with `μ`.
 * `not_homotopic_refl_of_lift`: a loop outside of `B` that does not go to `1` in `Q` is not
   contractible in the new space.  This is what is used of the harder half of the theorem of Seifert
   and van Kampen; no fundamental group is computed.
@@ -350,7 +350,7 @@ variable {E W N Q : Type*} [TopologicalSpace E] [TopologicalSpace W] [Group N] [
   {Y : Type*} [TopologicalSpace Y] {A B O : Set Y} {j : Y → W}
 
 /-- **A loop that survives the exchange.**  Let `c'` be a map on the new space `Y` that extends the
-map `c` from `A`, as in `exists_exchange`.  If a loop in `A` lifts to a path from `e` to `n • e`
+map `c` from `A`.  If a loop in `A` lifts to a path from `e` to `n • e`
 with `φ n ≠ 1`, then it is not contractible in `Y`. -/
 theorem not_homotopic_refl_of_lift (hF : ∀ (n : N) (e : E), F (n • e) = φ n • F e)
     (hc : ∀ e, c (p e) = proj (F e)) {c' : C(Y, Cls Q)} (hc' : ∀ y ∈ A, c' y = c (j y))

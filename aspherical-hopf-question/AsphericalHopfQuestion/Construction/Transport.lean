@@ -10,13 +10,7 @@ public import AsphericalHopfQuestion.Construction.Basic
 public import AsphericalHopfQuestion.Construction.Definitions
 
 /-!
-# Self-dominations that kill a loop, and homotopy equivalences
-
-* `SelfDominationExists`: some finite connected complex dominates itself by a map that kills a loop.
-  This file only states it.  `Domination` and `DominationParts` prove it.
-* `exists_transport` and `connectedSpace_of_homotopyEquiv`: such a self-domination, and
-  connectedness, pass to every homotopy equivalent space.
-* `KillsLoop.not_isHomotopyEquivalence`: a map that kills a loop is not a homotopy equivalence.
+# A map that kills a loop is not a homotopy equivalence
 -/
 
 @[expose] public section

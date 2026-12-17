@@ -9,17 +9,15 @@ public import AsphericalHopfQuestion.Soft
 public import AsphericalHopfQuestion.Aspherical.WChart
 
 /-!
-# `W`, reflected in its mirrors, is locally `ℝ^n`
+# What is used for the charts of the reflected space of `W`
 
-`locEuc_reflect`: every point of the reflected space of `W` has a neighbourhood that is homeomorphic to an open piece of
-`ℝ^n`, `n = |I| - 2`. The proof puts together
+About the space of the fan only two things are used, for every clique `C` that is not empty
+(`GoodLinks`): `2 |C| ≤ |I|`, and `Core C` is `ℝ^(|I| - 2 |C|)`.  They are proved in `PartF.lean`, from
+the links of the fan.
 
-* the chart of `W` near a point (`exists_chart_W`): a product of `ℂ`'s with the part `‖b‖ ≤ 1` of `Core C`;
-* `looks_reflect`: a chart of a space gives one of the reflected space;
-* `looks_corner`: the part `‖b‖ ≤ 1` of `Core C`, reflected, looks like `Core C`.
-
-About the space of the fan only two things are used, for every clique `C` that is not empty: `2 |C| ≤ |I|`, and `Core C` is
-`ℝ^(|I| - 2 |C|)`. They are proved in `PartF.lean`, from the links of the fan.
+* `model_euclid`: then the product of `Core C` with one copy of `ℂ` for each vertex of `C` except one
+  is `ℝ^n`, where `n = |I| - 2` is the dimension of `W`.
+* `finite_mirror`: `W` has only finitely many mirrors.
 -/
 
 @[expose] public section
@@ -55,6 +53,8 @@ theorem model_euclid [Fintype I] {C : Finset V} {y₀ : V} (h₀ : y₀ ∈ C) (
     rw [Module.finrank_prod, h1, finrank_euclideanSpace_fin, finrank_euclideanSpace_fin]
     unfold dim
     omega
+  have : ContinuousSMul ℝ ((↥(C.erase y₀) → ℂ) ×
+      EuclideanSpace ℝ (Fin (Fintype.card I - 2 * C.card))) := Prod.continuousSMul
   exact ⟨((Homeomorph.refl _).prodCongr e).trans (ContinuousLinearEquiv.ofFinrankEq h).toHomeomorph⟩
 
 omit [DecidableEq V] in

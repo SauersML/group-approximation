@@ -16,14 +16,10 @@ This is the easy half of the theorem of Seifert and van Kampen.
   holds for the constant path and is kept when a path that stays in one set of an open cover is
   added at the end.
 * `loops A hx`: the classes of the loops at `x` that stay in `A`, a subgroup of `π₁(X, x)`.
-* `iSup_loops`: let open sets `U i` cover `X`, let `x` lie in all of them, and let `U i ∩ U j` be
-  path connected for `i ≠ j`.  Then the subgroups `loops (U i)` generate `π₁(X, x)`.  The sets
-  `U i` themselves need not be connected.
-* `sup_loops`: the case of two sets.
-* `surjective_map_of_isSimplyConnected`: let `V` and `W` be open, and let `V ∩ W` be path connected.
-  If `W` is simply connected, `π₁(V) → π₁(V ∪ W)` is onto.
-* `simplyConnectedSpace_of_union`: if both are simply connected, then so is the union, under the
-  same conditions.
+* `sup_loops`: if two open sets cover `X`, and their intersection is path connected and contains `x`,
+  then the subgroups `loops` of the two sets generate `π₁(X, x)`.
+* `simplyConnectedSpace_of_union`: if two open sets are simply connected and their intersection is path
+  connected, then the union is simply connected.
 
 The other half, which says when a loop is not contractible, is not needed in this generality and is
 not proved here.

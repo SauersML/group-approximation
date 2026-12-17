@@ -22,12 +22,6 @@ homomorphism `φ : N → Q`.  Let `s : L → M` be a covering with group `G`.
 * `exists_lift_deformation`: a deformation of a subset `S` in `X` lifts to every covering of `X`
   with a group, and the lift commutes with the group.  Here a deformation of `S` in `X` is a
   homotopy of maps from `S` to `X` that begins with the inclusion.  The points of `S` may leave `S`.
-* `isPathConnected_preimage_of_deformation`: if the preimage of `S` in the covering is path
-  connected, and `S` can be deformed in `X` into `S₁ ⊆ S`, inside `S₁` for the points of `S₁`, then
-  the preimage of `S₁` is path connected.
-* `IsConical.isPathConnected_preimage_far`, `IsConical.isPathConnected_preimage_near`: two examples.
-  They compare the complement of the core with the complement of `ρ ≤ 1`, and `O` without the core
-  with the part `0 < ρ < 1`.
 * `IsConical.exists_classifying_exchange`: there is a map `c' : Y → Cls Q` that agrees with `c`
   outside of `ρ < 1`, if the preimage of `O` in `L` is path connected and all loops of this preimage
   go to `1` in `Q`.  The old map `c` on `O`, and `c'` on `M` without the core, lift over `L` to

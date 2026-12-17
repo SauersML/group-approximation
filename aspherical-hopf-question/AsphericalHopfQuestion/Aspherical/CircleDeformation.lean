@@ -10,28 +10,18 @@ public import AsphericalHopfQuestion.Aspherical.CircleComplement
 public import AsphericalHopfQuestion.Aspherical.PathsOver
 
 /-!
-# The complement of a twisted complex over the circle
+# Moving a cylinder over the circle
 
-Let `S` be the unit sphere of a finite dimensional space `V` and `K ⊆ Circle × S` closed.  Suppose
-that `K` is homotopy equivalent, over the circle, to the complex of a presentation: words in `x` and
-`y_s` whose Fox derivatives by the `y_s` form an invertible matrix, with `x` going once around the
-circle.
+Let `S` be the unit sphere of a finite dimensional space `V` and `K ⊆ Circle × S` closed.  The
+suspension of `K` over the circle has a circle of lower and a circle of upper apexes, and every point
+of `K` gives a vertical path between them.
 
-**Theorem** (`isZero_homology_compl_complex_circle`).  The infinite cyclic covering of
-`Circle × S ∖ K` has no homology in positive degrees, wherever `K` lies.  Nothing is said about
-degree zero, that is, about the components of the covering.
+* `exists_deformation_of_motion`: suppose that these paths can be moved, as a family of paths over the
+  circle, to a family that depends on the point of the circle only.  Then the double mapping cylinder
+  of `K → Circle` can be deformed into the circle of its upper apexes.
 
-**Theorem** (`compl_complex_circle`).  If `K` lies in codimension two, then this covering is also
-simply connected.
-
-So in codimension two the complement of `K` has the homotopy groups of a circle.  An example is the
-complex of `knotWord`, which is not homotopy equivalent to a circle (not proved here).  No duality
-theorem is used.
-
-The proof.  By `isCircleLike_complex` the cylinder `K × [-1, 1] → suspension K` can be changed, as a
-family of paths over the circle, to a family that depends on the point of the circle only.  This
-gives a deformation of the double mapping cylinder `suspension K` into the circle of its upper
-apexes, and `CircleComplement.lean` applies.
+`AcyclicCovering.lean` uses this for the complement of `K` in `Circle × S`.  No duality theorem is
+used.
 -/
 
 @[expose] public section

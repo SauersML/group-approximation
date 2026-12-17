@@ -22,11 +22,6 @@ Let `K` be a compact subset of a finite dimensional real vector space `E`, and `
 cone of `K` in `E × ℝ` consists of the points `(a + (1 - |s|) (k - a), s)` with `k ∈ K` and
 `|s| ≤ 1`.
 
-* `contractibleSpace_doubleCone`: if every map from `K` to a space of paths is homotopic to a
-  constant map, the double cone is contractible.
-* `IsSplit.of_nullToPaths`: so in this case `K` is split, and `Splitting.lean` gives the homology of
-  the complement of `K`.
-
 The two halves of the double cone are star-shaped, and they meet in `K × {0}`.
 -/
 

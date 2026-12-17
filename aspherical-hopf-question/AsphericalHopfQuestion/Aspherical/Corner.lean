@@ -15,8 +15,8 @@ where the coordinate `i` is the largest. This file gives a homeomorphism from `�
 
 `(t, e) ↦ (max e - e i + t)_i`.
 
-It maps the half-space `0 ≤ t` onto the corner `{a | ∀ i, 0 ≤ a i}` (`corner_nonneg`), and in the boundary `t = 0` it
-maps the sector `i` onto the face `a i = 0` (`corner_eq_zero`). So a manifold whose boundary is cut into mirrors that look
+It maps the half-space `0 ≤ t` onto the corner `{a | ∀ i, 0 ≤ a i}`, and in the boundary `t = 0` it
+maps the sector `i` onto the face `a i = 0`. So a manifold whose boundary is cut into mirrors that look
 like these sectors has corners there, and it can be reflected.
 -/
 

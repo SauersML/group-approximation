@@ -25,13 +25,14 @@ aspherical manifold a homotopy equivalence?  S. Ivanov (MathOverflow 20827, 2010
 fundamental groups of these manifolds are Hopfian; C. Neofytidis (arXiv:2211.06803, Problems 2.11
 and 2.12) asks both.
 
-Homology, closed orientable manifolds and degree one are those of `Construction.Statement`,
-unchanged.
+Homology, closed orientable manifolds and degree one are those of
+`Construction.Definitions`.
 
 * *Aspherical*: connected, and all homotopy groups in degree at least two vanish.  For manifolds
   this is equivalent to "the universal cover is contractible" (Whitehead's theorem, not used here).
-* `NonHopfAnswerIn n`: in dimension `n` the answer is no, already on the fundamental group, and this group has a surjective endomorphism that is not
-  injective, so it is not Hopfian.  That this endomorphism comes from the map is not stated.
+* `NonHopfAnswerIn n`: in dimension `n` the answer is no, already on the fundamental group, and this
+  group has a surjective endomorphism that is not injective, so it is not Hopfian.  That this
+  endomorphism comes from the map is not stated.
 -/
 
 @[expose] public noncomputable section

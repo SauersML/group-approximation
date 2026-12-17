@@ -374,6 +374,7 @@ theorem desuspend_pi (m : ℕ) : ∀ {E : Type} [NormedAddCommGroup E] [NormedSp
     have hd : Module.finrank ℝ ((Fin m → ℝ) × ℝ) = Module.finrank ℝ (Fin (m + 1) → ℝ) := by
       rw [Module.finrank_prod, Module.finrank_fin_fun, Module.finrank_fin_fun,
         Module.finrank_self]
+    have : ContinuousSMul ℝ ((Fin m → ℝ) × ℝ) := Prod.continuousSMul
     let L : ((Fin m → ℝ) × ℝ) ≃L[ℝ] (Fin (m + 1) → ℝ) := ContinuousLinearEquiv.ofFinrankEq hd
     let e : (E × (Fin m → ℝ)) × ℝ ≃ₜ E × (Fin (m + 1) → ℝ) :=
       (Homeomorph.prodAssoc E (Fin m → ℝ) ℝ).trans

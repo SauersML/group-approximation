@@ -9,19 +9,11 @@ public import AsphericalHopfQuestion.Soft
 public import AsphericalHopfQuestion.Construction.Complex
 
 /-!
-# Fillings that a map forgets
+# Paths that are homotopic to a constant path
 
 * `IsTriv P`: the path `P` is homotopic to a constant path, with fixed ends.  In particular its two
   ends are equal.
-* `loopMap G y`: what a map `G` does to the loops at the point `y`.
-* `Fills G h w`: the loop of the word `w` in the loops `h` has a filling that becomes trivial under
-  `G`.
-* `fills_commWord`: if `G` sends the loops `h` to the base point, then every product of commutators
-  `f n f⁻¹ n⁻¹` for which the loop of `n` is contractible has such a filling.
-
-For one commutator let `D` be a contraction of the loop of `n`.  Then `f (D u) f⁻¹ (D u)⁻¹` leads
-from the commutator to `f f⁻¹`.  Under `G` the loops of `f` disappear, and what remains is the image
-of `D u` followed by its own reverse, which is contracted by going less and less far.
+* `IsTriv.trans`: two such paths, one after the other, give a third.
 -/
 
 @[expose] public section

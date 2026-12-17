@@ -197,6 +197,33 @@ theorem Reach.exists_push (hsymm : ∀ a b, adj a b → adj b a) {p : Pile B J} 
       exact ⟨push r adj d q', hq'.cons d hdq',
         fun h => hbq' ((top_push_of_ne hbd q').1 h).2, push_comm hsymm hdb q'⟩
 
+/-- Letters on top of a reachable pile commute. -/
+theorem Reach.adj_of_top (hsymm : ∀ a b, adj a b → adj b a) {p : Pile B J} (hp : Reach r adj p)
+    {a b : B} (ha : Top a p) (hb : Top b p) (hne : a ≠ b) : adj a b := by
+  induction hp with
+  | nil => simp [Top] at ha
+  | @cons q d hq hd ih =>
+    by_cases had : a = d
+    · have hbd : b ≠ d := fun h => hne (had.trans h.symm)
+      rw [had]
+      exact ((top_push_of_ne hbd q).1 hb).1
+    · have ha' := (top_push_of_ne had q).1 ha
+      by_cases hbd : b = d
+      · rw [hbd]
+        exact hsymm d a ha'.1
+      · exact ih ha'.2 ((top_push_of_ne hbd q).1 hb).2
+
+theorem Reach.finite_top {p : Pile B J} (hp : Reach r adj p) : {b | Top b p}.Finite := by
+  induction hp with
+  | nil =>
+    refine Set.finite_empty.subset fun b hb => ?_
+    simp [Top] at hb
+  | @cons q d hq hd ih =>
+    refine (ih.insert d).subset fun b hb => ?_
+    by_cases hbd : b = d
+    · exact Or.inl hbd
+    · exact Or.inr ((top_push_of_ne hbd q).1 hb).2
+
 theorem act_push (hirr : ∀ b, ¬ adj b b) {b : B} (q : Pile B J) :
     act r adj b (push r adj b q) = q := by
   unfold act
@@ -204,6 +231,14 @@ theorem act_push (hirr : ∀ b, ¬ adj b b) {b : B} (q : Pile B J) :
 
 theorem act_of_not_top {b : B} {q : Pile B J} (h : ¬ Top b q) :
     act r adj b q = push r adj b q := if_neg h
+
+theorem Reach.step (hirr : ∀ b, ¬ adj b b) (hsymm : ∀ a b, adj a b → adj b a) {p : Pile B J}
+    (hp : Reach r adj p) (b : B) : Reach r adj (act r adj b p) := by
+  by_cases hb : Top b p
+  · obtain ⟨q, hq, _, rfl⟩ := hp.exists_push hsymm hb
+    rwa [act_push hirr]
+  · rw [act_of_not_top hb]
+    exact hp.cons b hb
 
 theorem Reach.act_act (hirr : ∀ b, ¬ adj b b) (hsymm : ∀ a b, adj a b → adj b a) {p : Pile B J}
     (hp : Reach r adj p) (b : B) : act r adj b (act r adj b p) = p := by

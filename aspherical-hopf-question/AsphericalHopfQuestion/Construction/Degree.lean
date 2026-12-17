@@ -10,26 +10,16 @@ public import AsphericalHopfQuestion.Construction.Basic
 public import AsphericalHopfQuestion.Construction.Boxes
 
 /-!
-# The top homology of the double, and maps that cover the open top once
+# Maps of subspaces that are isomorphisms on homology
 
-Let `D` be a compact connected domain in `ℝ^(k+1)`, `k ≥ 1`, and let `M` be its double, a closed
-manifold of dimension `k + 1`.  Suppose that close to `D`, from inside and from outside, there are
-sets without homology from some degree `d ≤ k` on (`Domain.AcyclicFrom`).
-
-* `Domain.AcyclicFrom.homology_double`: `H_(k+1)(M; ℤ) ≅ ℤ`.
-* `Domain.AcyclicFrom.isIso_of_coversTopOnce`: if `f : M → M` takes a part of the open top
-  homeomorphically onto the open top, and nothing else lands there, then `f` is an isomorphism on
-  `H_(k+1)(M; ℤ)`.
-* `Domain.AcyclicFrom.hasDegreeOne_comp_self`: then `f ∘ f` has degree one.
-
-No relative homology is used.  For a point `y` of the open top `V` the boundary map of
-Mayer-Vietoris for `M = (M ∖ {y}) ∪ V` is an isomorphism `H_(k+1)(M) → H_k(V ∖ {y})`
-(`isIso_mvδ_point`).  It commutes with `f`, and `f` is a homeomorphism near the one preimage of `y`
-(`isIso_of_onePreimage`).  That `V`, and `M` without a large closed part of `V`, have no homology in
-degrees `k` and `k + 1` follows by pushing them along the field `D.dir` into the sets without
-homology (`Domain.AcyclicFrom.isZero_openTop`, `Domain.AcyclicFrom.isZero_compl_topCore`).
-
-`CubeDegree` finds such sets for the product of a domain with a cube.
+* `isIso_setMap_of_isEmbedding`: an embedding of one subspace onto another is an isomorphism on
+  homology.
+* `isIso_setMap_compl`: let `p : M → E` be an open embedding on the open set `V`, and let `V` have no
+  homology near degree `k`.  For `A ⊆ V` with closed image `B` the map `V ∖ A → E ∖ B` is an isomorphism
+  on `H_k`.
+* `isZero_of_factor`: if the identity of `X` factors up to homotopy through a space without homology in
+  degree `i`, then `X` has none.
+* `comp_self_of_iso`: the square of an automorphism of a group isomorphic to `ℤ` is the identity.
 -/
 
 @[expose] public section

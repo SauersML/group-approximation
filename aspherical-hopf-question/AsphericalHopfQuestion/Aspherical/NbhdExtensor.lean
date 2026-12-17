@@ -24,16 +24,9 @@ continuous map from a closed subset of `Z` to `s` extends to a neighbourhood, wi
 * `isEuclideanRetract_of_chartedSpace`: a nonempty compact Hausdorff space with charts in a model
   with corners of finite dimension is a neighbourhood retract of some `ℝ^ι`.  In particular this
   holds for compact topological manifolds without boundary, with boundary and with corners.
-* `isNbhdRetract_boundary`: a closed subset `B` of a compact manifold with boundary that is given by
-  the equation `x 0 = 0` in charts is a neighbourhood retract.
-* `isNbhdRetract_of_collar`: a subset that has a collar is a neighbourhood retract.
 
 Tietze's theorem gives the property in a chart.  For the second statement, embed the space in `ℝ^ι`
-and extend its identity to a neighbourhood; for the third, extend the identity of `B`.  No collar is
-needed there.
-
-It is not proved here that the points with `x 0 = 0` in one chart have this property in every other
-chart (invariance of the boundary).  So the charts that describe `B` are a hypothesis.
+and extend its identity to a neighbourhood.
 -/
 
 @[expose] public noncomputable section

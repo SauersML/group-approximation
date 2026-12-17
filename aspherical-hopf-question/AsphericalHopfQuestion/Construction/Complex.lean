@@ -9,25 +9,17 @@ public import AsphericalHopfQuestion.Soft
 public import AsphericalHopfQuestion.Construction.Basic
 
 /-!
-# The complex of a presentation, its maps and their homotopies
+# The complex of a presentation
 
 For a family of words `rel : R → List (S × Bool)` the space `PC rel` has one point, a loop for every
 letter `s : S`, and a disc for every `r : R`, attached along the word `rel r`.  An empty word is
 allowed; its disc is a sphere.
 
 A disc in a space `Y` with base point `y` is treated as a path in the space of loops `Path y y`: a
-disc with boundary word `w` is a path from `wordPath g w` to the constant loop.  So calculations
-with discs are calculations in the fundamental groupoid of `Path y y`.
+disc with boundary word `w` is a path from `wordPath g w` to the constant loop.
 
-* `PC.out`: loops `g s` and discs `d r` in `Y` give a map `PC rel → Y`, and `PC.comp_out` computes
-  compositions.
-* `PC.homotopic_out`: paths from `g s` to `g' s` in the space of loops, compatible with the discs up
-  to homotopy, give a homotopy between the two maps.
-* `PC.homotopic_out_of_discs`: the case where the loops stay fixed.
 * `PC rel` is path connected, and compact if there are finitely many letters and words.
-
-A homotopy of maps `PC rel → Y` is a map `PC rel → C(I, Y)`, so it is made by `PC.out` as well.  No
-product of quotient maps is needed.
+* `PC.induction`: every point is the base point, or lies on a loop or on a disc.
 -/
 
 @[expose] public section
