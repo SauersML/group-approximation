@@ -1,4 +1,4 @@
-# fm-section, 2026-12-16 22:04: Bowen and Burton, Problems 2 and 18: one group of matrices with a p-adic entry answers both
+# fm-section, 2026-12-16 22:07: Bowen and Burton, Problems 2 and 18: one group of matrices with a p-adic entry answers both
 GroupApproximation.SectionConjecture.Defs
 GroupApproximation.SectionConjecture.Contradiction SectionConjecture.false_of_halves
 GroupApproximation.SectionConjecture.Unroll SectionConjecture.false_of_cocycleModels
