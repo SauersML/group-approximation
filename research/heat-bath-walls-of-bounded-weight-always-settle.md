@@ -30,9 +30,29 @@ This is the model of `rare-births-let-a-current-of-walls-reach-the-root` with ot
 
 *This section is an explanation with counts, not a proof, and nobody except its author has checked it.*
 
-A wall at distance r must be rarer than at the root, like r^(-E). So **each place has to know how far it is from the root**, up to a factor. With couplings that depend on the place, the couplings tell it. In a homogeneous system, or a periodic one, only the state can. Three consequences:
+A wall at distance r must be rarer than at the root, like r^(-E). So **each place has to know how far it is from the root**, up to a factor. With couplings that depend on the place, the couplings tell it; that is how `finite-range-allows-stationary-without-gibbs` works. In a homogeneous system, or a periodic one, only the state can. Three consequences:
 1. *The knowledge must be kept in infinitely many phases.* If the pattern of tubes is written into other spins of the same system, every pattern has to be stable by itself, so it has to belong to a Gibbs state. A finite number of phases would be a finite number of tubes, and the proposition above then says what to expect.
 2. *The knowledge must survive the traffic.* Each wall that passes disturbs the pattern. At distance r a given place sees a wall about every r^(d-1)/J units of time. So damage of size ρ must heal faster than new damage comes, for ever, at all places. This is the open condition of attempt 14 on the question page `bounded-couplings-allow-stationary-without-gibbs`: giant wrong droplets shrink at a rate bounded below. As far as we can see *this is the difference in principle between couplings that depend on the place and homogeneous ones.* The plan of these attempts also needs tubes and junctions whose weights leave the pattern's own equilibrium unchanged ("causal weights"). They are not built yet, so Lemmas on tubes would have to be proved again for them. That is work, but of the same kind as here.
 3. *A better geometry alone doesn't help.* In the wall model with heat bath rates bounded couplings never suffice, whatever the graph is, by the proposition above. So the couplings have to be unbounded. How fast they have to grow is not shown.
+
+### The finite range proof with a periodic pattern, step by step
+
+*This part too is an explanation with counts, not a proof, and nobody except its author has checked it.*
+
+Let H_P be the energy of `finite-range-allows-stationary-without-gibbs` inside a box of side P, repeated periodically, with the tubes joined at the faces.
+
+| Step | with period P |
+|---|---|
+| cells, two phases, relaxation (T2, T3) | unchanged |
+| the ramp, the better count, the critical inequality | unchanged, constants don't depend on P |
+| entropy production at most θJ | unchanged |
+| resistance finite | probably unchanged: a periodic network in dimension >= 3 is wide enough |
+| **births in all, 𝐁, small against J** | **fails.** Each period adds at least P^(-C). The sum over space is infinite |
+
+*What happens to the walls.* Inside a length ξ(P), a power of P, the current behaves as before. Beyond that, walls from outside have been replaced by walls that were born on the way, and the surplus is forgotten. In the wall model with heat bath rates `δ ≈ 2 P^(-2E)`, so everything settles in a time of order at most P^(2E). For real spins in periodic tubes we expect the same. It is not proved.
+
+*The order of the limits decides.* First time to infinity, then P: always equilibrium. First P, then time: a current for ever. **No simulation with a fixed period, and no compactness argument over periods, can see the example.** The only trace is that the relaxation times are unbounded in P. (If they were bounded, the limit would settle too.) How fast they grow is not shown.
+
+*A general limit* (Künsch 1984; only the end of the abstract was read): a stationary measure with the same period as H should be Gibbs. So for periodic H a counterexample would have to break the period by itself.
 
 **Status.** Proved by hand by an AI agent on 17 December 2026, in `heat-bath-walls-of-bounded-weight-always-settle-proof`; the readings are in the review there. No human expert has read it. The method is the usual duality for spin systems (Holley and Stroock). We don't claim that the statement is new, and nobody has searched for it.

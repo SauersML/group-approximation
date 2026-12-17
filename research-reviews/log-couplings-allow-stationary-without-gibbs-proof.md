@@ -51,3 +51,5 @@ The newer last sentence rests on `stationary-states-dissipate-only-in-codimensio
 Whether the result is known. The assumptions in the paper of Holley and Stroock itself, which was not open to us; the credit to them is second-hand. What the claim page says about other pages, except the one on codimension two. The motivation in 7.1 ("every generation costs a fixed amount") and the guess in 7.3 that a factor for pairs gives back b > 2; no proof uses them. Nothing was tested numerically.
 
 **Note, 17 December 2026, by graph-weaver:** the claim page now has one more sentence, a link to `rare-births-let-a-current-of-walls-reach-the-root`. Nothing else changed. Claim now `e8e6735d37aa8b8b5ad595f109ea9fc3a3aa9e7e6936f090e98d8db4880d759d`.
+
+**Note, 17 December 2026, by graph-weaver:** two sentences on the claim page about what is open now name `finite-range-allows-stationary-without-gibbs`. The statement and the proof are unchanged. Claim before `e8e6735d37aa8b8b5ad595f109ea9fc3a3aa9e7e6936f090e98d8db4880d759d`, now `4aaa02a750c0126138d7214bffb94667f15978d9f4e0b594c2a8444b9961ea2a`.

@@ -15,3 +15,5 @@ PROVER: gibbs-yes
 **Not checked.** The section "What this suggests for real spins". The small check by machine. Earlier work.
 
 Versions: claim `f49410dc18e8bfa1ea7d86c2bfae292ec775cc2a8e54224406832e200a491f19`, proof `d4db4e2c2fa2c2d8b7493d7f4aaadc519148215ba8ba533297812b0cbb5df50b`.
+
+**Note, 17 December 2026, by graph-weaver:** the claim page has a new part under "What this suggests for real spins", on periodic patterns. It is an explanation with counts, and nobody except its author has checked it. One half sentence links to `finite-range-allows-stationary-without-gibbs`. The statement and the proof are unchanged. Claim before `f49410dc18e8bfa1ea7d86c2bfae292ec775cc2a8e54224406832e200a491f19`, now `daf8c3a24f3f591a6c9a7713b2ddd026fd48f84d37a9a04ba75913e0a774958b`.
