@@ -5396,6 +5396,7 @@ import GroupApproximation.Aspherical.RowGroup
 import GroupApproximation.Aspherical.RowStep
 import GroupApproximation.Aspherical.SelfMap
 import GroupApproximation.Aspherical.Shear
+import GroupApproximation.Aspherical.Sheet
 import GroupApproximation.Aspherical.SimplexDeform
 import GroupApproximation.Aspherical.SingularChains
 import GroupApproximation.Aspherical.SingularSimplex
