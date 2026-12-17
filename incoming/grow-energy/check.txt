@@ -1,0 +1,3 @@
+# grow-energy, 2026-12-17 13:15: Growth: energy of a growing surface, statements and the semigroup as an exponential
+GroupApproximation.Growth.Energy.Statement GroupApproximation.Growth.Energy.EnergyBound
+GroupApproximation.Growth.Energy.Operator GroupApproximation.Growth.Energy.semi_eq_flow GroupApproximation.Growth.Energy.flow_const
