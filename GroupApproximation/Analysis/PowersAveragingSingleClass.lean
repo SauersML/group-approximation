@@ -159,9 +159,78 @@ theorem eq_one_of_conjClasses_mk_eq_one {g : G}
   rw [ConjClasses.mk_eq_mk_iff_isConj] at h
   exact isConj_one_left.mp h
 
+/-- A combination `∑ⱼ cⱼ xⱼ`, sorted by the values of a function `f` of the index. -/
+theorem sum_smul_eq_sum_sum_ite_smul {α E : Type*} [DecidableEq α] [AddCommMonoid E]
+    [Module ℂ E] {m : ℕ} (c : Fin m → ℂ) (x : Fin m → E) (f : Fin m → α) {s : Finset α}
+    (h : ∀ j, f j ∈ s ∨ c j = 0) :
+    ∑ j : Fin m, c j • x j
+      = ∑ t ∈ s, ∑ j : Fin m, (if f j = t then c j else 0) • x j := by
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun j _ ↦ ?_
+  rw [← Finset.sum_smul, Finset.sum_ite_eq]
+  by_cases hj : f j ∈ s
+  · rw [if_pos hj]
+  · rw [if_neg hj, (h j).resolve_left hj]
+
+/-- A combination of translations without identity term is a finite sum of elements,
+each supported in one non-identity conjugacy class. -/
+theorem exists_translationSum_eq_sum_conjClasses {m : ℕ} {c : Fin m → ℂ} {γ : Fin m → G}
+    (hc : ∀ j, γ j = 1 → c j = 0) :
+    ∃ (S : Finset (ConjClasses G)) (x : ConjClasses G → ReducedGroupCStar G),
+      (∀ t ∈ S, t ≠ ConjClasses.mk (1 : G)) ∧
+        (∀ t ∈ S, IsConjClassCombination G t (x t)) ∧
+          ∑ j : Fin m, c j • reducedLeftRegular G (γ j) = ∑ t ∈ S, x t := by
+  classical
+  refine ⟨(Finset.univ.image (fun j : Fin m ↦ ConjClasses.mk (γ j))).erase
+      (ConjClasses.mk (1 : G)),
+    fun t ↦ ∑ j : Fin m,
+      (if ConjClasses.mk (γ j) = t then c j else 0) • reducedLeftRegular G (γ j),
+    fun t ht ↦ (Finset.mem_erase.mp ht).1, fun t _ ↦ ?_, ?_⟩
+  · refine ⟨m, fun j ↦ if ConjClasses.mk (γ j) = t then c j else 0, γ, fun j ↦ ?_, rfl⟩
+    by_cases hj : ConjClasses.mk (γ j) = t
+    · exact Or.inr hj
+    · exact Or.inl (if_neg hj)
+  · refine sum_smul_eq_sum_sum_ite_smul c (fun j ↦ reducedLeftRegular G (γ j))
+      (fun j ↦ ConjClasses.mk (γ j)) fun j ↦ ?_
+    by_cases hj : γ j = 1
+    · exact Or.inr (hc j hj)
+    · exact Or.inl (Finset.mem_erase.mpr
+        ⟨fun h1 ↦ hj (eq_one_of_conjClasses_mk_eq_one G h1),
+          Finset.mem_image.mpr ⟨j, Finset.mem_univ j, rfl⟩⟩)
+
 /-! ## The estimate -/
 
-set_option maxHeartbeats 1000000 in
+/-- A sum over `s` has norm at most `δ`, if each term has norm at most
+`δ / (|s| + 1)`. -/
+theorem norm_sum_le_of_forall_le_div {ι E : Type*} [SeminormedAddCommGroup E]
+    (s : Finset ι) (f : ι → E) {δ : ℝ} (hδ : 0 ≤ δ)
+    (h : ∀ i ∈ s, ‖f i‖ ≤ δ / ((s.card : ℝ) + 1)) : ‖∑ i ∈ s, f i‖ ≤ δ := by
+  have hs : (0 : ℝ) < (s.card : ℝ) + 1 := Nat.cast_add_one_pos _
+  calc ‖∑ i ∈ s, f i‖ ≤ ∑ i ∈ s, ‖f i‖ := norm_sum_le _ _
+    _ ≤ ∑ _i ∈ s, δ / ((s.card : ℝ) + 1) := Finset.sum_le_sum h
+    _ = (s.card : ℝ) * (δ / ((s.card : ℝ) + 1)) := by
+        rw [Finset.sum_const, nsmul_eq_mul]
+    _ ≤ δ := by
+        rw [← mul_div_assoc, div_le_iff₀ hs]
+        nlinarith [hδ, hs]
+
+/-- A combination of translations without identity term has an average of norm at
+most `δ`: one average, small on every conjugacy class it meets. -/
+theorem exists_norm_average_translationSum_le (h : SingleClassAveragingEstimate G)
+    {m : ℕ} {c : Fin m → ℂ} {γ : Fin m → G} (hc : ∀ j, γ j = 1 → c j = 0)
+    {δ : ℝ} (hδ : 0 < δ) :
+    ∃ (n : ℕ) (g : Fin n → G), 0 < n ∧
+      ‖(n : ℂ)⁻¹ • ∑ i : Fin n, reducedLeftRegular G (g i) *
+          (∑ j : Fin m, c j • reducedLeftRegular G (γ j)) *
+          star (reducedLeftRegular G (g i))‖ ≤ δ := by
+  obtain ⟨S, x, hne, hx, hsum⟩ := exists_translationSum_eq_sum_conjClasses G hc
+  have hS : (0 : ℝ) < (S.card : ℝ) + 1 := Nat.cast_add_one_pos _
+  obtain ⟨n, g, hn, hsmall⟩ :=
+    exists_average_small_on_finset G h S x hne hx _ (div_pos hδ hS)
+  refine ⟨n, g, hn, ?_⟩
+  rw [hsum, reducedAverage_sum G S x g]
+  exact norm_sum_le_of_forall_le_div S _ hδ.le hsmall
+
 /-- **The full averaging estimate follows from the single-class one.**
 
 The support of an approximant meets finitely many conjugacy classes; averaging
@@ -169,151 +238,16 @@ preserves that decomposition, is a contraction, and composes, so the classes can
 be killed one at a time and the composite is still one average. -/
 theorem powersAveragingEstimate_of_singleClass
     (h : SingleClassAveragingEstimate G) : PowersAveragingEstimate G := by
-  classical
   intro a hτa ε hε
-  set δ : ℝ := ε / 4 with hδdef
-  have hδ : 0 < δ := by rw [hδdef]; positivity
-  -- Approximate, and delete the identity coefficient, exactly as in
-  -- `powersAveragingEstimate_of_powersProperty`.
-  obtain ⟨m, c, γ, happrox⟩ := exists_translationSum_approx G a.2 hδ
-  set b : ReducedGroupCStar G := ∑ j : Fin m, c j • reducedLeftRegular G (γ j) with hbdef
-  have hbcoe : (b : GroupHilbert G →L[ℂ] GroupHilbert G)
-      = ∑ j : Fin m, c j • leftRegularOperator G (γ j) := by
-    rw [hbdef]
-    exact coe_translationSum G c γ
-  have hab : ‖a - b‖ < δ := by
-    have hsub : ((a - b : ReducedGroupCStar G) :
-        GroupHilbert G →L[ℂ] GroupHilbert G)
-        = (a : GroupHilbert G →L[ℂ] GroupHilbert G)
-          - ∑ j : Fin m, c j • leftRegularOperator G (γ j) := by
-      have hmap := map_sub (reducedInclusion G) a b
-      rw [reducedInclusion_apply, reducedInclusion_apply, reducedInclusion_apply,
-        hbcoe] at hmap
-      exact hmap
-    have hnorm := happrox
-    rw [← hsub, norm_coe_reducedGroupCStar] at hnorm
-    exact hnorm
-  set c' : Fin m → ℂ := fun j ↦ if γ j = 1 then 0 else c j with hc'
-  set b₀ : ReducedGroupCStar G := ∑ j : Fin m, c' j • reducedLeftRegular G (γ j)
-    with hb₀
-  set κ : ℂ := ∑ j : Fin m, (if γ j = 1 then c j else 0) with hκdef
-  have hsplit : b = b₀ + κ • 1 := by
-    rw [hbdef, hb₀, hκdef, Finset.sum_smul, ← Finset.sum_add_distrib]
-    refine Finset.sum_congr rfl fun j _ ↦ ?_
-    by_cases hγ : γ j = 1
-    · rw [hc']
-      simp [hγ]
-    · simp [hc', hγ]
-  have hτb : canonicalFaithfulTracialState G b = κ := by
-    have hlin : canonicalCoefficientAtOne G b
-        = ∑ j : Fin m,
-          c j * canonicalCoefficientAtOne G (reducedLeftRegular G (γ j)) := by
-      rw [hbdef, map_sum]
-      exact Finset.sum_congr rfl fun j _ ↦ by rw [map_smul, smul_eq_mul]
-    show canonicalCoefficientAtOne G b = κ
-    rw [hlin, hκdef]
-    refine Finset.sum_congr rfl fun j _ ↦ ?_
-    rw [canonicalCoefficientAtOne_reducedLeftRegular]
-    by_cases hγ : γ j = 1 <;> simp [hγ]
-  have hκsmall : ‖κ‖ < δ := by
-    have hbound : ‖canonicalFaithfulTracialState G (b - a)‖ ≤ ‖b - a‖ :=
-      Manuscript.MFRecognition.TensorSynchronization.norm_tracialState_le
-        (canonicalFaithfulTracialState G).toTracialState (b - a)
-    have heq : canonicalFaithfulTracialState G (b - a) = κ := by
-      rw [FaithfulTracialState.map_sub, hτa, hτb, sub_zero]
-    rw [heq] at hbound
-    calc ‖κ‖ ≤ ‖b - a‖ := hbound
-      _ = ‖a - b‖ := by rw [← norm_neg, neg_sub]
-      _ < δ := hab
-  have hab₀ : ‖a - b₀‖ < 2 * δ := by
-    have hdecomp : a - b₀ = (a - b) + κ • (1 : ReducedGroupCStar G) := by
-      rw [hsplit]; abel
-    have hsmul : ‖κ • (1 : ReducedGroupCStar G)‖ ≤ ‖κ‖ := by
-      rw [norm_smul]
-      nlinarith [norm_nonneg κ, norm_one_le_one G,
-        norm_nonneg (1 : ReducedGroupCStar G)]
-    calc ‖a - b₀‖ = ‖(a - b) + κ • (1 : ReducedGroupCStar G)‖ := by rw [hdecomp]
-      _ ≤ ‖a - b‖ + ‖κ • (1 : ReducedGroupCStar G)‖ := norm_add_le _ _
-      _ < δ + δ :=
-          add_lt_add_of_lt_of_le hab (le_of_lt (lt_of_le_of_lt hsmul hκsmall))
-      _ = 2 * δ := by ring
-  -- Split `b₀` into its conjugacy-class components.
-  set T : Finset (ConjClasses G) :=
-    Finset.univ.image (fun j : Fin m ↦ ConjClasses.mk (γ j)) with hT
-  set S : Finset (ConjClasses G) := T.erase (ConjClasses.mk (1 : G)) with hS
-  set x : ConjClasses G → ReducedGroupCStar G := fun t ↦ ∑ j : Fin m,
-    (if ConjClasses.mk (γ j) = t then c' j else 0) • reducedLeftRegular G (γ j)
-    with hxdef
-  have hxone : x (ConjClasses.mk (1 : G)) = 0 := by
-    rw [hxdef]
-    refine Finset.sum_eq_zero fun j _ ↦ ?_
-    by_cases hj : ConjClasses.mk (γ j) = ConjClasses.mk (1 : G)
-    · rw [if_pos hj, hc']
-      simp [eq_one_of_conjClasses_mk_eq_one G hj]
-    · rw [if_neg hj, zero_smul]
-  have hbig : (∑ t ∈ T, x t) = b₀ := by
-    rw [hb₀, hxdef, Finset.sum_comm]
-    refine Finset.sum_congr rfl fun j _ ↦ ?_
-    rw [← Finset.sum_smul, Finset.sum_ite_eq]
-    congr 1
-    exact if_pos (by rw [hT]; exact Finset.mem_image.mpr ⟨j, Finset.mem_univ j, rfl⟩)
-  have hdecomp : b₀ = ∑ t ∈ S, x t := by
-    rw [hS, Finset.sum_erase _ hxone, hbig]
-  have hxne : ∀ t ∈ S, t ≠ ConjClasses.mk (1 : G) := fun t ht ↦
-    (Finset.mem_erase.mp ht).1
-  have hxcls : ∀ t ∈ S, IsConjClassCombination G t (x t) := by
-    intro t _
-    refine ⟨m, fun j ↦ if ConjClasses.mk (γ j) = t then c' j else 0, γ, fun j ↦ ?_, rfl⟩
-    by_cases hj : ConjClasses.mk (γ j) = t
-    · exact Or.inr hj
-    · exact Or.inl (if_neg hj)
-  -- One average, small on every class at once.
-  set η : ℝ := δ / ((S.card : ℝ) + 1) with hηdef
-  have hcardpos : (0 : ℝ) < (S.card : ℝ) + 1 := Nat.cast_add_one_pos _
-  have hη : 0 < η := by rw [hηdef]; exact div_pos hδ hcardpos
-  obtain ⟨n, g, hn, hsmall⟩ :=
-    exists_average_small_on_finset G h S x hxne hxcls η hη
-  have hcard : (S.card : ℝ) * η ≤ δ := by
-    rw [hηdef, ← mul_div_assoc, div_le_iff₀ hcardpos]
-    nlinarith [hδ.le, Nat.cast_nonneg (α := ℝ) S.card]
-  have hb₀est : ‖(n : ℂ)⁻¹ • ∑ i : Fin n,
-      reducedLeftRegular G (g i) * b₀ * star (reducedLeftRegular G (g i))‖ ≤ δ := by
-    rw [hdecomp, reducedAverage_sum]
-    calc ‖∑ t ∈ S, (n : ℂ)⁻¹ • ∑ i : Fin n,
-          reducedLeftRegular G (g i) * x t * star (reducedLeftRegular G (g i))‖
-        ≤ ∑ t ∈ S, ‖(n : ℂ)⁻¹ • ∑ i : Fin n,
-            reducedLeftRegular G (g i) * x t * star (reducedLeftRegular G (g i))‖ :=
-          norm_sum_le _ _
-      _ ≤ ∑ _t ∈ S, η := Finset.sum_le_sum hsmall
-      _ = (S.card : ℝ) * η := by rw [Finset.sum_const, nsmul_eq_mul]
-      _ ≤ δ := hcard
-  -- The difference is handled by the contraction bound.
-  have hdiff : ((n : ℂ)⁻¹ • ∑ i : Fin n,
-        reducedLeftRegular G (g i) * a * star (reducedLeftRegular G (g i)))
-      - ((n : ℂ)⁻¹ • ∑ i : Fin n,
-        reducedLeftRegular G (g i) * b₀ * star (reducedLeftRegular G (g i)))
-      = (n : ℂ)⁻¹ • ∑ i : Fin n,
-        reducedLeftRegular G (g i) * (a - b₀) * star (reducedLeftRegular G (g i)) := by
-    rw [← smul_sub, ← Finset.sum_sub_distrib]
-    simp only [mul_sub, sub_mul]
-  have hdiffbound : ‖((n : ℂ)⁻¹ • ∑ i : Fin n,
-        reducedLeftRegular G (g i) * a * star (reducedLeftRegular G (g i)))
-      - ((n : ℂ)⁻¹ • ∑ i : Fin n,
-        reducedLeftRegular G (g i) * b₀ * star (reducedLeftRegular G (g i)))‖
-      ≤ ‖a - b₀‖ := by
-    rw [hdiff]
-    exact norm_reducedAverage_le G (a - b₀) hn g
+  have hδ : 0 < ε / 4 := by positivity
+  -- Approximate `a` by a finite combination of translations without identity term.
+  obtain ⟨m, c, γ, hc, hab⟩ := exists_translationSum_norm_sub_lt G hτa hδ
+  -- One average, small on every class of that combination at once.
+  obtain ⟨n, g, hn, hest⟩ := exists_norm_average_translationSum_le G h hc hδ
+  -- Averaging is a contraction, which carries the estimate to `a`.
   refine ⟨n, g, hn, ?_⟩
-  set X : ReducedGroupCStar G := (n : ℂ)⁻¹ • ∑ i : Fin n,
-    reducedLeftRegular G (g i) * a * star (reducedLeftRegular G (g i)) with hX
-  set Y : ReducedGroupCStar G := (n : ℂ)⁻¹ • ∑ i : Fin n,
-    reducedLeftRegular G (g i) * b₀ * star (reducedLeftRegular G (g i)) with hY
-  have hXY : (X - Y) + Y = X := by abel
-  calc ‖X‖ = ‖(X - Y) + Y‖ := by rw [hXY]
-    _ ≤ ‖X - Y‖ + ‖Y‖ := norm_add_le _ _
-    _ ≤ ‖a - b₀‖ + δ := add_le_add hdiffbound hb₀est
-    _ ≤ 2 * δ + δ := by linarith [hab₀.le]
-    _ ≤ ε := by rw [hδdef]; linarith
+  exact ((norm_reducedAverage_le_add G a _ hn g).trans
+    (add_le_add hab.le hest)).trans (by linarith)
 
 end
 

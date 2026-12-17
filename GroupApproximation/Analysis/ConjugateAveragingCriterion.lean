@@ -60,151 +60,85 @@ def ConjugateAveragingCriterion : Prop :=
     ∃ (n : ℕ) (g : Fin n → G), 0 < n ∧
       ∀ f ∈ F, ‖(n : ℂ)⁻¹ • ∑ i : Fin n, reducedLeftRegular G (g i * f * (g i)⁻¹)‖ ≤ ε
 
-set_option maxHeartbeats 1000000 in
+/-- Averaging a combination of translations averages each translation. -/
+theorem average_translationSum_eq_sum_smul {m : ℕ} (c : Fin m → ℂ) (γ : Fin m → G)
+    {n : ℕ} (g : Fin n → G) :
+    ((n : ℂ)⁻¹ • ∑ i : Fin n, reducedLeftRegular G (g i) *
+        (∑ j : Fin m, c j • reducedLeftRegular G (γ j)) *
+        star (reducedLeftRegular G (g i)))
+      = ∑ j : Fin m, c j • ((n : ℂ)⁻¹ • ∑ i : Fin n,
+          reducedLeftRegular G (g i * γ j * (g i)⁻¹)) := by
+  have hterm : ∀ i : Fin n,
+      reducedLeftRegular G (g i) *
+          (∑ j : Fin m, c j • reducedLeftRegular G (γ j)) *
+          star (reducedLeftRegular G (g i))
+        = ∑ j : Fin m, c j • reducedLeftRegular G (g i * γ j * (g i)⁻¹) := by
+    intro i
+    rw [Finset.mul_sum, Finset.sum_mul]
+    refine Finset.sum_congr rfl fun j _ ↦ ?_
+    rw [mul_smul_comm, smul_mul_assoc, conj_reducedLeftRegular]
+  rw [Finset.sum_congr rfl fun i _ ↦ hterm i, Finset.sum_comm, Finset.smul_sum]
+  refine Finset.sum_congr rfl fun j _ ↦ ?_
+  rw [Finset.smul_sum, Finset.smul_sum, Finset.smul_sum]
+  exact Finset.sum_congr rfl fun i _ ↦ smul_comm _ _ _
+
+/-- A combination `∑ⱼ cⱼ xⱼ` has norm at most `δ`, if `‖xⱼ‖ ≤ δ / (∑ᵢ ‖cᵢ‖ + 1)`
+wherever `cⱼ ≠ 0`. -/
+theorem norm_sum_smul_le_of_forall_le_div {E : Type*} [SeminormedAddCommGroup E]
+    [NormedSpace ℂ E] {m : ℕ} (c : Fin m → ℂ) (x : Fin m → E) {δ : ℝ} (hδ : 0 ≤ δ)
+    (h : ∀ j, c j = 0 ∨ ‖x j‖ ≤ δ / ((∑ i : Fin m, ‖c i‖) + 1)) :
+    ‖∑ j : Fin m, c j • x j‖ ≤ δ := by
+  have hS : 0 ≤ ∑ i : Fin m, ‖c i‖ := Finset.sum_nonneg fun i _ ↦ norm_nonneg _
+  have hS1 : 0 < (∑ i : Fin m, ‖c i‖) + 1 := by linarith
+  calc ‖∑ j : Fin m, c j • x j‖ ≤ ∑ j : Fin m, ‖c j • x j‖ := norm_sum_le _ _
+    _ ≤ ∑ j : Fin m, ‖c j‖ * (δ / ((∑ i : Fin m, ‖c i‖) + 1)) := by
+        refine Finset.sum_le_sum fun j _ ↦ ?_
+        rw [norm_smul]
+        rcases h j with hc | hx
+        · rw [hc, norm_zero, zero_mul, zero_mul]
+        · exact mul_le_mul_of_nonneg_left hx (norm_nonneg _)
+    _ = (∑ j : Fin m, ‖c j‖) * (δ / ((∑ i : Fin m, ‖c i‖) + 1)) := by
+        rw [Finset.sum_mul]
+    _ ≤ δ := by
+        rw [← mul_div_assoc, div_le_iff₀ hS1]
+        nlinarith [hδ, hS]
+
+/-- If the average is small on the translations by `γⱼ ≠ 1`, it is small on a
+combination of the `λ(γⱼ)` without identity term. -/
+theorem norm_average_translationSum_le {m : ℕ} {c : Fin m → ℂ} {γ : Fin m → G}
+    (hc : ∀ j, γ j = 1 → c j = 0) {δ : ℝ} (hδ : 0 ≤ δ) {n : ℕ} (g : Fin n → G)
+    (hsmall : ∀ j, γ j ≠ 1 →
+      ‖(n : ℂ)⁻¹ • ∑ i : Fin n, reducedLeftRegular G (g i * γ j * (g i)⁻¹)‖
+        ≤ δ / ((∑ i : Fin m, ‖c i‖) + 1)) :
+    ‖(n : ℂ)⁻¹ • ∑ i : Fin n, reducedLeftRegular G (g i) *
+        (∑ j : Fin m, c j • reducedLeftRegular G (γ j)) *
+        star (reducedLeftRegular G (g i))‖ ≤ δ := by
+  rw [average_translationSum_eq_sum_smul G c γ g]
+  refine norm_sum_smul_le_of_forall_le_div c _ hδ fun j ↦ ?_
+  by_cases hγ : γ j = 1
+  · exact Or.inl (hc j hγ)
+  · exact Or.inr (hsmall j hγ)
+
 /-- **Powers' averaging estimate from the averaging criterion.** -/
 theorem powersAveragingEstimate_of_conjugateAveragingCriterion
     (h : ConjugateAveragingCriterion G) : PowersAveragingEstimate G := by
   classical
   intro a hτa ε hε
-  set δ : ℝ := ε / 4 with hδdef
-  have hδ : 0 < δ := by rw [hδdef]; positivity
-  -- Approximate `a` by a finite combination of translations.
-  obtain ⟨m, c, γ, happrox⟩ := exists_translationSum_approx G a.2 hδ
-  set b : ReducedGroupCStar G := ∑ j : Fin m, c j • reducedLeftRegular G (γ j) with hbdef
-  have hbcoe : (b : GroupHilbert G →L[ℂ] GroupHilbert G)
-      = ∑ j : Fin m, c j • leftRegularOperator G (γ j) := by
-    rw [hbdef]
-    exact coe_translationSum G c γ
-  have hab : ‖a - b‖ < δ := by
-    have hsub : ((a - b : ReducedGroupCStar G) :
-        GroupHilbert G →L[ℂ] GroupHilbert G)
-        = (a : GroupHilbert G →L[ℂ] GroupHilbert G)
-          - ∑ j : Fin m, c j • leftRegularOperator G (γ j) := by
-      have hmap := map_sub (reducedInclusion G) a b
-      rw [reducedInclusion_apply, reducedInclusion_apply, reducedInclusion_apply,
-        hbcoe] at hmap
-      exact hmap
-    have hnorm := happrox
-    rw [← hsub, norm_coe_reducedGroupCStar] at hnorm
-    exact hnorm
-  -- Zero the coefficients at the identity.
-  set c' : Fin m → ℂ := fun j ↦ if γ j = 1 then 0 else c j with hc'
-  set b₀ : ReducedGroupCStar G := ∑ j : Fin m, c' j • reducedLeftRegular G (γ j)
-    with hb₀
-  set κ : ℂ := ∑ j : Fin m, (if γ j = 1 then c j else 0) with hκdef
-  have hsplit : b = b₀ + κ • 1 := by
-    rw [hbdef, hb₀, hκdef, Finset.sum_smul, ← Finset.sum_add_distrib]
-    refine Finset.sum_congr rfl fun j _ ↦ ?_
-    by_cases hγ : γ j = 1
-    · rw [hc']
-      simp [hγ]
-    · simp [hc', hγ]
-  have hτb : canonicalFaithfulTracialState G b = κ := by
-    have hlin : canonicalCoefficientAtOne G b
-        = ∑ j : Fin m,
-          c j * canonicalCoefficientAtOne G (reducedLeftRegular G (γ j)) := by
-      rw [hbdef, map_sum]
-      exact Finset.sum_congr rfl fun j _ ↦ by rw [map_smul, smul_eq_mul]
-    show canonicalCoefficientAtOne G b = κ
-    rw [hlin, hκdef]
-    refine Finset.sum_congr rfl fun j _ ↦ ?_
-    rw [canonicalCoefficientAtOne_reducedLeftRegular]
-    by_cases hγ : γ j = 1 <;> simp [hγ]
-  have hκsmall : ‖κ‖ < δ := by
-    have hbound : ‖canonicalFaithfulTracialState G (b - a)‖ ≤ ‖b - a‖ :=
-      Manuscript.MFRecognition.TensorSynchronization.norm_tracialState_le
-        (canonicalFaithfulTracialState G).toTracialState (b - a)
-    have heq : canonicalFaithfulTracialState G (b - a) = κ := by
-      rw [FaithfulTracialState.map_sub, hτa, hτb, sub_zero]
-    rw [heq] at hbound
-    calc ‖κ‖ ≤ ‖b - a‖ := hbound
-      _ = ‖a - b‖ := by rw [← norm_neg, neg_sub]
-      _ < δ := hab
-  have hab₀ : ‖a - b₀‖ < 2 * δ := by
-    have hdecomp : a - b₀ = (a - b) + κ • (1 : ReducedGroupCStar G) := by
-      rw [hsplit]; abel
-    have hsmul : ‖κ • (1 : ReducedGroupCStar G)‖ ≤ ‖κ‖ := by
-      rw [norm_smul]
-      nlinarith [norm_nonneg κ, norm_one_le_one G,
-        norm_nonneg (1 : ReducedGroupCStar G)]
-    calc ‖a - b₀‖ = ‖(a - b) + κ • (1 : ReducedGroupCStar G)‖ := by rw [hdecomp]
-      _ ≤ ‖a - b‖ + ‖κ • (1 : ReducedGroupCStar G)‖ := norm_add_le _ _
-      _ < δ + δ :=
-          add_lt_add_of_lt_of_le hab (le_of_lt (lt_of_le_of_lt hsmul hκsmall))
-      _ = 2 * δ := by ring
-  -- The criterion, at the support of `b₀`.
-  set F : Finset G := (Finset.univ.image γ).erase 1 with hF
-  have hFne : (1 : G) ∉ F := by
-    rw [hF]
-    exact Finset.notMem_erase 1 _
-  set S : ℝ := ∑ j : Fin m, ‖c' j‖ with hS
-  have hSnn : 0 ≤ S := Finset.sum_nonneg fun j _ ↦ norm_nonneg _
-  set η : ℝ := δ / (S + 1) with hη
-  have hηpos : 0 < η := by rw [hη]; exact div_pos hδ (by linarith)
-  obtain ⟨n, g, hn, hsmall⟩ := h F hFne η hηpos
-  -- Averaging `b₀` averages each translation.
-  have havg : (n : ℂ)⁻¹ • ∑ i : Fin n,
-        reducedLeftRegular G (g i) * b₀ * star (reducedLeftRegular G (g i))
-      = ∑ j : Fin m, c' j • ((n : ℂ)⁻¹ • ∑ i : Fin n,
-          reducedLeftRegular G (g i * γ j * (g i)⁻¹)) := by
-    have hterm : ∀ i : Fin n,
-        reducedLeftRegular G (g i) * b₀ * star (reducedLeftRegular G (g i))
-          = ∑ j : Fin m, c' j • reducedLeftRegular G (g i * γ j * (g i)⁻¹) := by
-      intro i
-      rw [hb₀, Finset.mul_sum, Finset.sum_mul]
-      refine Finset.sum_congr rfl fun j _ ↦ ?_
-      rw [mul_smul_comm, smul_mul_assoc, conj_reducedLeftRegular]
-    rw [Finset.sum_congr rfl fun i _ ↦ hterm i, Finset.sum_comm, Finset.smul_sum]
-    refine Finset.sum_congr rfl fun j _ ↦ ?_
-    rw [Finset.smul_sum, Finset.smul_sum, Finset.smul_sum]
-    exact Finset.sum_congr rfl fun i _ ↦ smul_comm _ _ _
-  have hb₀est : ‖(n : ℂ)⁻¹ • ∑ i : Fin n,
-      reducedLeftRegular G (g i) * b₀ * star (reducedLeftRegular G (g i))‖ ≤ δ := by
-    rw [havg]
-    calc ‖∑ j : Fin m, c' j • ((n : ℂ)⁻¹ • ∑ i : Fin n,
-            reducedLeftRegular G (g i * γ j * (g i)⁻¹))‖
-        ≤ ∑ j : Fin m, ‖c' j • ((n : ℂ)⁻¹ • ∑ i : Fin n,
-            reducedLeftRegular G (g i * γ j * (g i)⁻¹))‖ := norm_sum_le _ _
-      _ ≤ ∑ j : Fin m, ‖c' j‖ * η := by
-          refine Finset.sum_le_sum fun j _ ↦ ?_
-          rw [norm_smul]
-          by_cases hγ : γ j = 1
-          · have hc : c' j = 0 := by rw [hc']; simp [hγ]
-            rw [hc, norm_zero, zero_mul, zero_mul]
-          · refine mul_le_mul_of_nonneg_left (hsmall (γ j) ?_) (norm_nonneg _)
-            rw [hF, Finset.mem_erase]
-            exact ⟨hγ, Finset.mem_image.mpr ⟨j, Finset.mem_univ j, rfl⟩⟩
-      _ = S * η := by rw [hS, Finset.sum_mul]
-      _ ≤ δ := by
-          rw [hη, ← mul_div_assoc, div_le_iff₀ (by linarith)]
-          nlinarith [hδ.le, hSnn]
-  -- The difference is handled by the contraction bound.
-  have hdiff : ((n : ℂ)⁻¹ • ∑ i : Fin n,
-        reducedLeftRegular G (g i) * a * star (reducedLeftRegular G (g i)))
-      - ((n : ℂ)⁻¹ • ∑ i : Fin n,
-        reducedLeftRegular G (g i) * b₀ * star (reducedLeftRegular G (g i)))
-      = (n : ℂ)⁻¹ • ∑ i : Fin n,
-        reducedLeftRegular G (g i) * (a - b₀) * star (reducedLeftRegular G (g i)) := by
-    rw [← smul_sub, ← Finset.sum_sub_distrib]
-    simp only [mul_sub, sub_mul]
-  have hdiffbound : ‖((n : ℂ)⁻¹ • ∑ i : Fin n,
-        reducedLeftRegular G (g i) * a * star (reducedLeftRegular G (g i)))
-      - ((n : ℂ)⁻¹ • ∑ i : Fin n,
-        reducedLeftRegular G (g i) * b₀ * star (reducedLeftRegular G (g i)))‖
-      ≤ ‖a - b₀‖ := by
-    rw [hdiff]
-    exact norm_reducedAverage_le G (a - b₀) hn g
+  have hδ : 0 < ε / 4 := by positivity
+  -- Approximate `a` by a finite combination of translations without identity term.
+  obtain ⟨m, c, γ, hc, hab⟩ := exists_translationSum_norm_sub_lt G hτa hδ
+  have hS : 0 < (∑ i : Fin m, ‖c i‖) + 1 :=
+    add_pos_of_nonneg_of_pos (Finset.sum_nonneg fun i _ ↦ norm_nonneg _) one_pos
+  -- The criterion, at the support of the combination.
+  obtain ⟨n, g, hn, hsmall⟩ :=
+    h ((Finset.univ.image γ).erase 1) (Finset.notMem_erase 1 _) _ (div_pos hδ hS)
+  have hest := norm_average_translationSum_le G hc hδ.le g fun j hj ↦
+    hsmall (γ j) (Finset.mem_erase.mpr
+      ⟨hj, Finset.mem_image.mpr ⟨j, Finset.mem_univ j, rfl⟩⟩)
+  -- Averaging is a contraction, which carries the estimate to `a`.
   refine ⟨n, g, hn, ?_⟩
-  set X : ReducedGroupCStar G := (n : ℂ)⁻¹ • ∑ i : Fin n,
-    reducedLeftRegular G (g i) * a * star (reducedLeftRegular G (g i)) with hX
-  set Y : ReducedGroupCStar G := (n : ℂ)⁻¹ • ∑ i : Fin n,
-    reducedLeftRegular G (g i) * b₀ * star (reducedLeftRegular G (g i)) with hY
-  have hXY : (X - Y) + Y = X := by abel
-  calc ‖X‖ = ‖(X - Y) + Y‖ := by rw [hXY]
-    _ ≤ ‖X - Y‖ + ‖Y‖ := norm_add_le _ _
-    _ ≤ ‖a - b₀‖ + δ := add_le_add hdiffbound hb₀est
-    _ ≤ 2 * δ + δ := by linarith [hab₀.le]
-    _ ≤ ε := by rw [hδdef]; linarith
+  exact ((norm_reducedAverage_le_add G a _ hn g).trans
+    (add_le_add hab.le hest)).trans (by linarith)
 
 /-- **Ping-pong families of conjugates give the averaging criterion**: a ping-pong
 family of `n` conjugates averages `λ(f)` to norm at most `2/√n`. -/
