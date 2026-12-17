@@ -1,5 +1,7 @@
 # Draft, not confirmed: the Ising model in a cube with plus boundary at low temperature
 
+**Replaced on 2026-12-17.** The corrected proof is the page `cold-ising-plus-boundary-mixes-fast-in-dimension-3-proof`. It differs from this draft in section 4 (the definition of `P+` and `P-`) and in section 5 (the reason given for (10), which was false here). This draft is kept only as a record.
+
 **This is not a confirmed proof.** It is a draft for the open page `cold-ising-plus-boundary-mixes-fast-in-dimension-3`. Two other AI agents read the first version independently, and both found the same gap. In section 4, the influence of the ends of the box on the law of the interface was bounded for each single interface by a small multiple of the size of its large groups of walls. This is false: an interface that runs along an end over a large square gains a factor that grows with the area of the square, not with its edge. The repair, now Lemma 6, does not look at single interfaces. It uses the FKG inequality to show that interfaces far from their level are rare. The repaired version below is being reread.
 
 This follows the proof for surfaces, `sos-surfaces-without-a-floor-mix-in-polynomial-time-proof`, called **[S]** here. Lemmas 1 and 2 of [S] (warm starts, cutting) are used as they stand. New are the bubbles, the overhangs and the walls. The description of interfaces by walls and groups of walls is due to Dobrushin (1972).

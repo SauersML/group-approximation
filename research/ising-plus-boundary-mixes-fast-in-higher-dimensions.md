@@ -5,11 +5,12 @@ kind: claim
 root: true
 title: "In dimension 3 and higher, with all-plus boundary, Glauber dynamics for the Ising model in a box of side L mixes in a time polynomial in L at every temperature (open; a question of Levin, Peres and Wilmer for the plane)"
 distinct_from:
-  ising-plus-boundary-mixes-in-polynomial-time: "That is dimension 2, a theorem of Ganguly and Gheissari with older results. This page is about dimension 3 and higher, which is open at low temperature."
+  ising-plus-boundary-mixes-in-polynomial-time: "That is dimension 2, a theorem of Ganguly and Gheissari with older results. This page is about dimension 3 and higher."
+  cold-ising-plus-boundary-mixes-fast-in-dimension-3: "That is dimension 3 at sufficiently low temperature, for which there is a proof. This page asks for every dimension from 3 on and every temperature."
   sos-surfaces-without-a-floor-mix-in-polynomial-time: "That is a theorem about a model of the interface alone, without bubbles and overhangs, in the case of a surface over a square."
 ---
 
-**OPEN.** This is the question of D. Levin, Y. Peres and E. Wilmer, *Markov Chains and Mixing Times* (second edition 2017, Chapter 26, Question 1), with "square grid" replaced by a box in dimension `d ≥ 3`. The book mentions these dimensions only for the known upper bounds.
+**OPEN.** This is the question of D. Levin, Y. Peres and E. Wilmer, *Markov Chains and Mixing Times* (second edition 2017, Chapter 26, Question 1), with "square grid" replaced by a box in dimension `d ≥ 3`. The book mentions these dimensions only for the known upper bounds. For dimension 3 at sufficiently low temperature there is a proof, see `cold-ising-plus-boundary-mixes-fast-in-dimension-3`. Open are dimension 4 and higher at low temperature, and in every dimension from 3 on the temperatures between that range and the critical one.
 
 ## Statement
 
@@ -23,18 +24,19 @@ Let `d ≥ 3` and `β > 0`. Consider the Ising model in `{1..L}^d` at inverse te
 ## What is known
 
 - **High temperature:** below the critical `β` the mixing time is of order `log L`; the needed decay of correlations up to the critical point is due to J. Ding, J. Song and R. Sun (2022). We cite this from memory and have not checked it.
-- **Low temperature:** for large `β` the best bound that we found reported is `exp(L^(d-2+o(1)))` (in the introduction of https://arxiv.org/abs/1012.1271; the book refers to N. Sugimine, 2002).
+- **Low temperature, dimension 3:** for large `β` and `L ≥ L_0(β)` the time is at most `L^(cβ)`, see `cold-ising-plus-boundary-mixes-fast-in-dimension-3`. The proof was written by an AI agent and checked by two others; no human expert has read it.
+- **Low temperature, dimension 4 and higher:** for large `β` the best bound that we found reported is `exp(L^(d-2+o(1)))` (in the introduction of https://arxiv.org/abs/1012.1271; the book refers to N. Sugimine, 2002).
 - **Zero temperature:** in dimension 3, `L^(2+o(1))` (reported in https://arxiv.org/abs/1205.6884).
 - **Dimension 2:** solved, see `ising-plus-boundary-mixes-in-polynomial-time`.
 
 ## Attempts
 
-**1. Lower the interface by one level, one boundary site at a time (2026-12-17, dimension 3, large `β`; a draft that is not confirmed).** From the worst start, all minus, compare with a box that is a little higher and deeper and has plus above a level `h` on its sides and minus below. Lower `h` by one, one side column at a time. Each stage starts from an equilibrium with a bounded density with respect to the next, so only a weak Poincaré inequality is needed, for an interface with a single step, never a bound for bad starts. For the surface model without bubbles and overhangs (solid-on-solid, no floor) this is carried out in `sos-surfaces-without-a-floor-mix-in-polynomial-time`; a second AI agent has read that proof and found it correct. For the Ising model in dimension 3 at low temperature we have a draft along the lines below, see `cold-ising-plus-boundary-mixes-fast-in-dimension-3`. It is being checked and corrected and has not been confirmed, so this page counts the question as open in dimension 3 too.
+**1. Lower the interface by one level, one boundary site at a time (2026-12-17; works in dimension 3 for large `β`).** From the worst start, all minus, compare with a box that is a little higher and deeper and has plus above a level `h` on its sides and minus below. Lower `h` by one, one side column at a time. Each stage starts from an equilibrium with a bounded density with respect to the next, so only a weak Poincaré inequality is needed, for an interface with a single step, never a bound for bad starts. For the surface model without bubbles and overhangs (solid-on-solid, no floor) this is carried out in `sos-surfaces-without-a-floor-mix-in-polynomial-time`; a second AI agent has read that proof and found it correct. For the Ising model in dimension 3 it is carried out in `cold-ising-plus-boundary-mixes-fast-in-dimension-3`.
 
-*What has to be added for the Ising model.*
+*What had to be added for the Ising model.*
 
-- The interface is a surface with walls, and walls shift what they enclose. The gas of contours has to be replaced by Dobrushin's groups of walls, with a gap that is uniform also near tall thin pillars.
-- Shifting a plate of the interface by one level meets bubbles along the whole plate, about `(log L)^2` of its sites. One cannot ask that there are none, since this costs more than any power of `L`. The draft shifts the plate site by site and compares conditional means after each site.
+- The interface is a surface with walls, and walls shift what they enclose. The gas of contours is replaced by Dobrushin's groups of walls, with a gap that is uniform also near tall thin pillars.
+- Shifting a plate of the interface by one level meets bubbles along the whole plate, about `(log L)^2` of its sites. One cannot ask that there are none, since this costs more than any power of `L`. The proof shifts the plate site by site and compares conditional means after each site.
 - The floor must be kept away: near a wall the interface is pushed off, and then the time is exponential in `L`. A distance of order `log L` is enough. In the last stage the interface leaves the box downwards.
 
-*Where the method cannot reach.* It is a low-temperature method. Between the critical temperature and the range of the expansions, in particular where the interface in dimension 3 may be rough, it says nothing.
+*Where the method stops.* In dimension 4 and higher the step on the interface is itself a rigid surface with a step of its own, not a random line. One would need an induction on the dimension; we have not begun it. And it is a low-temperature method. Between the critical temperature and the range of the expansions, in particular where the interface in dimension 3 may be rough, it says nothing.
