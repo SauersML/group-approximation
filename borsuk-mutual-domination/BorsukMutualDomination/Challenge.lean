@@ -22,7 +22,7 @@ A question of D. Kołodziejczyk about one polyhedron, arXiv:1411.1032, p. 1:
 > equivalence?
 
 A problem posed by M. Moron, published in J. M. Sanjurjo, *Problems from the Madrid department of
-geometry and topology*, in: E. Pearl (ed.), *Open Problems in Topology II*, 2007, Problem 1436, p. 672,
+geometry and topology*, in: E. Pearl (ed.), *Open Problems in Topology II*, 2007, Problem 1436,
 as quoted in the paper of 2018, Problem 3, p. 51:
 
 > Is there a polyhedron P dominating a sequence of polyhedra {P_i} where P_i homotopy dominates

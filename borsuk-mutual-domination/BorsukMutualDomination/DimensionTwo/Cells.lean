@@ -350,6 +350,35 @@ theorem finite_verts [Finite S] [Finite R] : F.verts.Finite := by
   · exact Or.inl ⟨v, hv, rfl⟩
   · exact Or.inr (Set.mem_iUnion.mpr ⟨r, v, hv, rfl⟩)
 
+/-- A join is compact: it is the image of a compact set under `join`. -/
+theorem isCompact_joint (r : R) (f : (ℝ × ℝ) × (ℝ × ℝ)) : IsCompact (F.joint r f) := by
+  have hs : Continuous fun q : ℝ × (S → ℝ × ℝ) × (ℝ × ℝ) ↦ q.1 := continuous_fst
+  have hx : Continuous fun q : ℝ × (S → ℝ × ℝ) × (ℝ × ℝ) ↦ q.2.1 :=
+    continuous_fst.comp continuous_snd
+  have hp : Continuous fun q : ℝ × (S → ℝ × ℝ) × (ℝ × ℝ) ↦ q.2.2 :=
+    continuous_snd.comp continuous_snd
+  have h1 : Continuous fun q : ℝ × (S → ℝ × ℝ) × (ℝ × ℝ) ↦ 1 - q.1 := continuous_const.sub hs
+  have h2 : Continuous fun q : ℝ × (S → ℝ × ℝ) × (ℝ × ℝ) ↦
+      (join r q.1 q.2.1 q.2.2 : Ambient S R) :=
+    (hs.smul hx).prodMk ((continuous_single (A := fun _ : R ↦ ℝ × (ℝ × ℝ)) r).comp
+      (h1.prodMk (h1.smul hp)))
+  have h3 : IsCompact (Set.Icc (0 : ℝ) 1 ×ˢ segment ℝ (F.lab r f).1 (F.lab r f).2 ×ˢ
+      segment ℝ f.1 f.2) :=
+    isCompact_Icc.prod ((isCompact_segment' (F.lab r f).1 (F.lab r f).2).prod
+      (isCompact_segment' f.1 f.2))
+  have h4 : (fun q : ℝ × (S → ℝ × ℝ) × (ℝ × ℝ) ↦ (join r q.1 q.2.1 q.2.2 : Ambient S R)) ''
+      (Set.Icc (0 : ℝ) 1 ×ˢ segment ℝ (F.lab r f).1 (F.lab r f).2 ×ˢ segment ℝ f.1 f.2) =
+        F.joint r f := by
+    ext z
+    rw [mem_joint]
+    constructor
+    · rintro ⟨⟨s, x, p⟩, ⟨⟨h5, h6⟩, h7, h8⟩, rfl⟩
+      exact ⟨s, x, p, h5, h6, h7, h8, rfl⟩
+    · rintro ⟨s, x, p, h5, h6, h7, h8, rfl⟩
+      exact ⟨(s, x, p), ⟨⟨h5, h6⟩, h7, h8⟩, rfl⟩
+  rw [← h4]
+  exact h3.image h2
+
 theorem isCompact_convex {q : Set (Ambient S R)} (hq : q ∈ F.cells) :
     IsCompact q ∧ Convex ℝ q := by
   have h1 : ∀ a : (S → ℝ × ℝ) × (S → ℝ × ℝ), IsCompact (edge R (segment ℝ a.1 a.2)) ∧
@@ -359,7 +388,7 @@ theorem isCompact_convex {q : Set (Ambient S R)} (hq : q ∈ F.cells) :
   rcases hq with ⟨a, -, rfl⟩ | ⟨r, f, -, rfl⟩ | ⟨r, f, -, rfl⟩
   · exact h1 a
   · exact ⟨isCompact_plate r isCompact_cone, convex_plate r convex_cone⟩
-  · exact ⟨isCompact_convexJoin (h1 (F.lab r f)).1 (isCompact_plate r (isCompact_segment' _ _)),
+  · exact ⟨F.isCompact_joint r f,
       (h1 (F.lab r f)).2.convexJoin (convex_plate r (convex_segment _ _))⟩
 
 theorem nonempty_of_mem_cells {q : Set (Ambient S R)} (hq : q ∈ F.cells) : q.Nonempty := by
