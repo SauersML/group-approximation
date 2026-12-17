@@ -16,7 +16,7 @@ class in their problem list of 1981.
 A stricter form is older. In 1946 Borsuk asked about two ANRs, each of them homeomorphic to a retract of the other: are their homotopy
 groups isomorphic, and are they of the same homotopy type? T. Ganea quotes this in 1952 ([*Remark on R-equivalent
 spaces*](https://real-j.mtak.hu/7426/), p. 295) after S. Eilenberg's problem list of 1949, and proves that the answer is yes under a
-further condition.
+further condition. For ANRs that are not compact, T. E. Stewart's examples of 1958 give the answer no (arXiv:1410.5465, Remark 3.11).
 
 Next to it stands a question posed by M. Moron, published by J. M. Sanjurjo in *Open Problems in Topology II* (edited by E. Pearl,
 2007) as Problem 1436. D. Kołodziejczyk gives it in 2018 (p. 51) as
@@ -28,7 +28,7 @@ Next to it stands a question posed by M. Moron, published by J. M. Sanjurjo in *
 to Borsuk's question is yes (arXiv:1411.1032, p. 2), so two is the smallest possible dimension.
 
 The two questions of 1946, as Ganea quotes them, are about ANRs and do not ask for compactness. Both have the answer no, already for
-compact ANRs. This follows from theorem 1 by a short argument that is not in Lean (see Scope).
+compact ANRs. This follows from the construction by a short argument that is not in Lean (see Scope).
 
 **Why it is interesting.** For sets there is the theorem of Cantor and Bernstein: if each of two sets fits into the other, they have
 the same size. Borsuk asks for the same in topology, where "fits into" means "is a retract up to homotopy". It holds for closed
@@ -138,11 +138,11 @@ That two is the smallest possible dimension is quoted and not proved here. The t
 polyhedra are. The sequence in the proof of theorem 4 has two homotopy types and not infinitely many.
 
 The question of 1946 is not treated in Lean. The argument is this. Thicken the two polyhedra to compact domains `V` and `W` in `ℝ⁵`.
-Let `s : V → W` have a left inverse up to homotopy; we may assume that its values lie in the interior of `W`. For small `ε > 0` the map
-`(v, c) ↦ (s(v) + εc, εv)` embeds `V × [−1, 1]⁵` into `W × [−1, 1]⁵`; this formula is also in aiXiv:2612.02318, Section 4. By Borsuk's
-homotopy extension theorem the image is a retract. The same works with `V` and `W` exchanged. So the two products are compact ANRs of
-dimension ten, each homeomorphic to a retract of the other. Their fundamental groups are those of the polyhedra, `U` and `U × G`, which
-are not isomorphic.
+Let `s : V → W`, with values in the interior of `W`, have the left inverse `r` up to homotopy. For small `ε > 0` the map
+`e(v, c) = (s(v) + εc, εv)` embeds `V × [−1, 1]⁵` into `W × [−1, 1]⁵`; this formula is also in aiXiv:2612.02318, Section 4. On the
+image, the inverse of `e` is homotopic to the restriction of `(w, d) ↦ (r(w), 0)`. So by Borsuk's homotopy extension theorem it extends
+to all of `W × [−1, 1]⁵`, and the image is a retract. The same works with `V` and `W` exchanged. The two products are compact ANRs of
+dimension ten, each homeomorphic to a retract of the other, with the fundamental groups `U` and `U × G`, which are not isomorphic.
 
 ## How it was made
 

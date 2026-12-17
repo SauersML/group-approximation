@@ -143,7 +143,8 @@ sources:
       are absolute neighborhood retracts, are the homotopy groups of A and B isomorphic? Are A and B of
       the same homotopy type?" Ganea proves yes under a condition on the composite of the two embeddings.
       The question does not ask for compactness. The README derives the answer no to the last two questions,
-      already for compact ANRs, from the first compared theorem; this step is not in Lean. Ganea's paper was read, Eilenberg's list was not opened.
+      already for compact ANRs, from the construction behind the first compared theorem; this step is not in
+      Lean. Ganea's paper was read, Eilenberg's list was not opened.
 
   - title: Remark on spaces dominated by manifolds
     authors: [I. Berstein, T. Ganea]
@@ -173,8 +174,8 @@ sources:
     location: "Indag. Math. 20 (1958), 460-462"
     relationship: background
     note: >-
-      ANRs that are not compact, dominate each other and are not homotopy equivalent. Not opened; cited
-      after arXiv:1410.5465.
+      ANRs that are not compact, dominate each other and are not homotopy equivalent. So they also answer
+      the question of 1946 for ANRs that are not compact. Not opened; cited after arXiv:1410.5465, Remark 3.11.
 
   - title: What is the theory of shape?
     authors: [K. Borsuk, J. Dydak]
