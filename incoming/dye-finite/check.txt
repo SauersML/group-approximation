@@ -1,0 +1,3 @@
+# dye-finite, 2026-12-16 21:38: No quantitative Dye theorem: the counting and the induction on tiles
+GroupApproximation.Dye.Counting NoQuantitativeDye.mul_card_label_le
+GroupApproximation.Dye.Tiles NoQuantitativeDye.Tame.far NoQuantitativeDye.one_sub_sum_le_shrink
