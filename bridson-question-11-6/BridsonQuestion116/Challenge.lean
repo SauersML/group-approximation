@@ -17,8 +17,8 @@ page 19), attributed there to M. Bridson, verbatim:
 The first theorem below answers the second part: **yes**, there is such a group.
 
 We read the second part as "Is there any finitely generated group `G` that is quasi-isometric to `G × ℤ`?" Read as "Is this
-so for every finitely generated group?" the answer is no, already for `G = ℤ`. The first part, on Thompson's group, stays
-open. Nothing here is about it.
+so for every finitely generated group?" the answer is no, already for the trivial group. The first part, on Thompson's group,
+stays open. Nothing here is about it.
 
 The second theorem says more. There is a bijection between `G` and `G × ℤ^n`, for every `n`, that changes distances at most
 by a constant factor, although the two groups are not isomorphic for `n ≥ 1`. (No finitely generated group is isomorphic to its

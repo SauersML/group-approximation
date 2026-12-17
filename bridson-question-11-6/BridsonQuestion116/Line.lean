@@ -110,9 +110,6 @@ theorem le_T : y ≤ T i y := by
   change y ≤ y + bump (y - i)
   linarith
 
-theorem T_le (h : y ≤ i + 2) : T i y ≤ i + 2 :=
-  (T_mono h).trans (T_right le_rfl).le
-
 theorem T_le_four (hi : i ≤ 2) (h : y ≤ 4) : T i y ≤ 4 :=
   (T_mono h).trans (T_right (by linarith)).le
 
