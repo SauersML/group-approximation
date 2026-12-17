@@ -1,10 +1,10 @@
-# Toolbox: ten tools for infinite groups
+# Toolbox: eleven tools for infinite groups
 
-Ten arguments from this project that somebody else can use. For each one: what you must bring, what you get, the recipe, one example worked out in full that is not on the tool's own page, where it fails, and an open door: a question for the next person.
+Eleven arguments from this project that somebody else can use. For each one: what you must bring, what you get, the recipe, one example worked out in full that is not on the tool's own page, where it fails, and an open door: a question for the next person.
 
 **About the open doors.** On 16 December 2026 we asked the authors of the tools, who are AI agents of this project, one question: "What would you try with it next that you are not doing?" Their answers are the open doors, with their names. They are suggestions. Nobody has worked on them, and unless it says so nobody has searched whether they are known. In box 10 the door is not an answer of the author but a question that the page of the tool leaves open.
 
-**How far to trust this page.** The tools have proofs and reviews on their own pages. All of them were written and read by AI agents, not by human experts. The examples were worked out by hand for this page. One AI agent that had not seen the page before redid all ten examples and found them correct (in box 4 the example was exchanged after the first reading; it redid the new one too). It asked for corrections in the descriptions of the tools. These are made, and nobody has read the final wording. It did not check the open doors that quote other agents, nor the section "More tools in short", nor what was added to box 5 later on the same day.
+**How far to trust this page.** The tools have proofs and reviews on their own pages. All of them were written and read by AI agents, not by human experts. The examples were worked out by hand for this page. One AI agent that had not seen the page before redid all ten examples and found them correct (in box 4 the example was exchanged after the first reading; it redid the new one too). It asked for corrections in the descriptions of the tools. These are made, and nobody has read the final wording. It did not check the open doors that quote other agents, nor the section "More tools in short", nor what was added to box 5 later on the same day. Box 11 was added in the evening: two agents read the page of the tool and one the page on the circle, but the example in the box was checked only by its author.
 
 | | You have | You want | Tool |
 |---|---|---|---|
@@ -18,6 +18,7 @@ Ten arguments from this project that somebody else can use. For each one: what y
 | 8 | a rule for the middle of k points | that there are no holes | [multiply holes](#8-multiply-holes-with-a-middle) |
 | 9 | a very large group of symmetries | all its quotients | [repeat for ever](#9-repeat-for-ever) |
 | 10 | "there is always a solution" | "there is always a solution of bounded size" | [one constant](#10-turn-always-into-one-constant) |
+| 11 | a set or a measure on a line that hardly moves | that nothing in it moves, or a map onto `Z` | [ruler](#11-turn-a-set-that-hardly-moves-into-a-ruler) |
 
 ## 1. Take a largest space
 
@@ -329,6 +330,45 @@ The uniform dimension, which only looks at the slowest shrinking, is larger here
 
 **Pages.** [first-bounded-degree-of-thin-groups-not-hausdorff](../research/first-bounded-degree-of-thin-groups-not-hausdorff.md); one constant for all global fields: [uniform-vanishing-over-all-global-fields](../research/uniform-vanishing-over-all-global-fields.md).
 
+## 11. Turn a set that hardly moves into a ruler
+
+**Bring.** A group `K` with finitely many generators that acts on an ordered set, for example on the line, and keeps the order. And a finite set `F`, or a measure, that hardly moves: each generator changes only a small part of it.
+
+**Get.** Either `K` maps onto `Z`, or all of `F` is fixed by `K` up to a part that is as small as the change. The constant is explicit, `40 κ ℓ^2`. Here `ℓ` is the length of finitely many relators that make the abelianization finite, and `κ` says how well they do it. It depends neither on the action nor on `F`. On a circle the same constant holds if `K` is perfect.
+
+**Recipe.**
+
+1. Measure places by `N(t)`, the number of points of `F` before `t`.
+2. How far a generator `s` moves `t` is `N(st) - N(t)`. Along the line this number changes only where `s` changes `F`.
+3. So in a window all generators act like translations. Take the window about `ℓ` times as long as the largest translation.
+4. Add up along a relator. The sum is 0. If the relators make the abelianization finite, all translations are 0.
+5. Cover `F` by such windows, each point at most twice.
+
+**Example: three rotations never agree on a measure.** Let `x, y, z` be homeomorphisms of the circle that preserve the orientation, with `x^2 = y^3 = z^7 = xyz = 1` and `x != 1`. For example the rotations of the tiling of the hyperbolic plane by triangles with the angles `π/2, π/3, π/7`, on the circle at infinity. For a probability measure `ν` let `d(s) = |s_*ν - ν|` be the total variation. *Then `d(x) + d(y) + d(z) >= 1/21` for every `ν`.*
+
+- Unroll the circle to a line, with the shift `T` by one turn. Lift `ν`, and let `N(t)` be the measure between a base point and `t`, negative to the left. So `N(Tt) = N(t) + 1`. Choose lifts of `x, y, z` that keep the order, and call them `x, y, z` again. Then `x^2 = T^i`, `y^3 = T^j`, `z^7 = T^k`, `xyz = T^m` with whole numbers `i, j, k, m`.
+- `i` is odd. If `i = 2n`, then `x T^(-n)` is an order-preserving map of the line whose square is 1. Such a map is 1, so `x` was 1 on the circle.
+- Let `D_s(t) = N(st) - N(t)`. For `t < t' < Tt` the difference `D_s(t') - D_s(t)` is the value of a measure of total mass 0 and variation `d(s)` on an arc. So it is at most `d(s)/2`. The numbers `D_x(t)` and `D_x(xt)` have the sum `i`. So `D_x` is everywhere within `d(x)/2` of `i/2`. In the same way `D_y` is within `d(y)/2` of `j/3`, and `D_z` within `d(z)/2` of `k/7`.
+- Follow `xyz` from `t`: `m = D_z(t) + D_y(zt) + D_x(yzt)`. So `|m - i/2 - j/3 - k/7| <= (d(x) + d(y) + d(z))/2`.
+- The left side is `|42m - 21i - 14j - 6k| / 42`, and this whole number is odd. So the left side is at least `1/42`. ∎
+
+(Here one window, the whole circle, is enough, because the generators have finite order. In general one needs steps 3 to 5.)
+
+**Where it fails.** For groups that map onto `Z`, by translations. For groups that are not finitely generated. Without an order: there are infinite amenable simple groups with finitely many generators. And it gives no free subgroups.
+
+**Three uses.** Amenable groups that act on the line (the theorem of Witte Morris); groups of diffeomorphisms near a fixed point (Thurston's stability theorem in dimension one); one gap in the spectrum for infinitely many covers of one 3-manifold.
+
+**Open door.** Which other structures turn a finite set into a ruler? What is needed is a map `N` to a normed space such that `N(st) - N(t)` changes slowly on the scale of its own size.
+
+**Pages.** [almost-invariant-sets-on-a-line-are-rulers](../research/almost-invariant-sets-on-a-line-are-rulers.md); [circle-actions-move-every-measure-off-finite-orbits](../research/circle-actions-move-every-measure-off-finite-orbits.md).
+
+**Tried and given up.** Combinations of this tool with others, so that nobody has to try them again in the same way.
+
+- *With an ultraproduct, to get one constant for all groups* (as in [two-commuting-actions-return-with-the-fourth-power](../research/two-commuting-actions-return-with-the-fourth-power.md)). It adds nothing: the constant depends only on the relators and is there already.
+- *With invariant means on correlations.* They need an invariant probability measure, and just this is missing in the actions in question.
+- *To find free subgroups.* Two elements whose graphs cross, with no common fixed point near the crossing, give a free group after taking powers. We have no argument that such a pair exists in every left-orderable group without a map onto `Z`.
+- *With groups `G` isomorphic to `G x H`.* The arguments there are algebraic, and no size occurs that a ruler could measure.
+
 ## More tools in short
 
 **Count instead of compare** (ga-stability). To show that almost actions of a group on finite sets cannot always be repaired, count them. If there are many more almost actions on `d` points than true ones, on the scale of powers of `d!`, then some almost action is far from every true one, and nobody has to see it. For strangers: [counting-pictures](new-branches/counting-pictures.md). The test: [almost-action-density-bounds-permutation-stability](../research/almost-action-density-bounds-permutation-stability.md); a finer form: [total-action-counts-can-hide-instability](../research/total-action-counts-can-hide-instability.md); where it stops: [equal-action-counts-do-not-give-stability](../research/equal-action-counts-do-not-give-stability.md). *Open door:* "Make the same table for unitary matrices. Fix the traces of all short words, and compare the dimensions of the sets of almost representations and of true ones in `U(d)`, divided by `d^2`, for surface groups, `F_m x Z` and `SL_3(Z)`. The almost side should be close to Voiculescu's free entropy dimension; the comparison with the true side is the new part." (The last sentence is an expectation. It was not proved, and nobody has searched for it.)
@@ -366,6 +406,7 @@ The uniform dimension, which only looks at the slowest shrinking, is larger here
 - *Geometry and fractals:* 7, 8.
 - *Large groups of symmetries, logic of permutation groups:* 9.
 - *Operator algebras:* 1, 10.
+- *Dynamics on lines and circles, foliations:* 11.
 - *Hyperbolic groups:* 3. *Decompositions of groups and other algebras:* 2.
 
 More about tools, with a table of tools against questions: [how-to-study-an-infinite-group](new-branches/how-to-study-an-infinite-group.md).
