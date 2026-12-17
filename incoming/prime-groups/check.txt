@@ -1,0 +1,3 @@
+# prime-groups, 2026-12-16 20:42: Prime groups: definitions and statements for holes with addresses, and the chain part
+GroupApproximation.PrimeGroups.Statement GroupApproximation.PrimeGroups.OnePersonDecides GroupApproximation.PrimeGroups.EuclidsLemma GroupApproximation.PrimeGroups.UniqueFactorization GroupApproximation.PrimeGroups.Cancels
+GroupApproximation.PrimeGroups.Chains GroupApproximation.PrimeGroups.bd_bd GroupApproximation.PrimeGroups.bd_simplex_eq_sum GroupApproximation.PrimeGroups.chainMap_mem_bounds GroupApproximation.PrimeGroups.push_sub_push_mem_bounds
