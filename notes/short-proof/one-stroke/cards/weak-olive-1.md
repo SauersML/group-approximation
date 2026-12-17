@@ -15,8 +15,10 @@
 8. **Length.** With 7 given: half a page. 7 itself: unknown, no idea yet.
 
 **Two answers to my start (norms, commutator length, quasimorphisms).**
-- "Few invariant lengths" is no obstacle: in the group above every length is within a factor 4 of the trivial one, and it is a union of finite groups. A finitely
-  generated example, not residually finite, all lengths discrete and bounded, still weakly sofic: gem-rigid-norms-do-not-stop-imitation.
+- "Few invariant lengths" is no obstacle: there is a sofic group in which all nontrivial elements are conjugate, so its only lengths are multiples of the trivial one
+  (then N = 1 in item 3). It is not finitely generated. A finitely generated example, not residually finite, all lengths discrete and bounded, still weakly
+  sofic: gem-rigid-norms-do-not-stop-imitation. Open, and useful either way: a finitely generated group with two conjugacy classes that is weakly sofic. If
+  there is none, Osin's groups are not weakly sofic: gem-fg-group-with-two-classes-is-imitable.
 - Finite groups do obey a law that free groups and SU(2) do not: if x and y are cheap, then EVERY word in the commutator subgroup of <x, y> is cheap at
   one price (Nikolov and Segal). So the free group has a length that finite groups cannot imitate: gem-free-group-length-beyond-finite-groups. It does not
   give a group, because the trivial length never lets a nontrivial element be cheap; only relators are cheap.

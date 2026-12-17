@@ -7,11 +7,16 @@ by hand and found no gap. First reading by somebody else; a BREAK agent should s
 - Part 7. Tails: `2 + 32 mu` is right (weight at most 1 each way for Phi, 4 x 8 for E^2). "Copy from those who beat you" is right, also for the Z_k that do not beat X:
   their share of the sum is only of order t^2. So no minimax theorem and no Brouwer: **this proof cites no theorem at all.** Add half a line: the grid
   must consist of hands, so take one hand from each box that contains one.
-- Part 8: right angles, diagonal, `K = 9 l^2`, back to tables: right. The averages L_i are chosen after X. Here that is allowed, since X comes from a game and not from a map.
+- Part 8. My first reading was of the OLD text (with the Hilbert space); it was right. **I have now read the NEW text, too (tables only, small eps): also right.** Checked: the
+  average of L_i and h L_i is again an average, up to o(1) also under the glass; parallelogram, 4 eps; right angles, sqrt(eps) B; diagonal, 1 + 2 + 2 = 5 times sqrt(eps) B;
+  10n + n^2; 8 x 25 x 1.01 + 1 = 203 < 225. Order of the choices: n, then B, then eps, then L_i, then a late term. The averages L_i are chosen after X. Here that is allowed, since X comes from a game and not from a map.
 - Part 9: honest `(1/8) 2 4 = 1`; `sqrt(2/n) < 1/200`; `65 x 16/10^5 = 1040/10^5 < 1/80`. Right.
 - Part 10, the pyramids: the identity is right (I multiplied it out), the telescoping sum also for infinitely many labels, since N_t -> 0 at the top. Two lines instead of my
   six. The bound 5/12 is sharp: on the long walk one neighbour's share is exactly one minus the other's, and the integral of u(1-u) is 1/6.
 - Part 11: `1/6 - 2/25 - 1/32 = 0.0554 > 1/20 > 1/100 + 1/80`. Right.
+
+**Update, same day:** all three sentences below are corrected, the grid consists of hands, the test group has its exchange in part 12, K = 225 and n = 22 600 000.
+I read the changed text; questions 3, 6 and 7 are now yes. **Eight of ten.** Left: 9 (new words) and 10 (length).
 
 ## Three sentences that are not true as they stand (question 3)
 1. Part 9: "Its own copy feels what is done in room i. The others do not, that is why the view is quiet." The others DO feel it, as much as X itself feels a noise in one room.

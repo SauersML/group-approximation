@@ -22,10 +22,14 @@
 7. MISSING, exactly. A function f on the cards, defined from the eight permutations of A* for every good imitation, such that fT > max(f1, f2) and
    f2(p1 w) = f2(w), f1(p2 w) = f1(w) hold on more than 11/12 of the cards. Orbits do not do it: one wrong card can glue two orbits.
    The unbeaten list of the paper is what one gets when f(w) is allowed to be a random number (a mixed strategy).
+   ADDED after gem-moth's reading (lemma and item 4 found right): the card never uses that the staff is finite, or that one cheap move runs a program in all rooms.
+   For the endless staff (page gem-hotel-with-endless-staff-has-exact-finite-models) no such f exists. So f must use one of these, and I do not know how.
 8. LENGTH. Without errors half a page plus the hotel. With errors: unknown.
 
-FOR MATRICES. "The largest of three numbers on the same card" has no meaning for matrices: you cannot look at one card twice. The paper replaces it by a row
-of four, and 1/3 by 3/8. So the same words do not lift; the same picture does.
+FOR MATRICES (corrected). It lifts word for word if a room has a SIZE: k_V = sum b b* over an orthonormal basis of the matrices that commute with V.
+Programs of different rooms commute, so the four sizes commute and can be read off together; the switch gives 2 k_T <= k_1, k_2. No mixing is needed, and errors on a
+share < 1/6 are allowed. Page: gem-rooms-of-matrices-draw-lots. The size operator is from gem-no-staircase-for-matrices, a similar election from gem-rascal-2.
+What is still missing is healing: in an imitation "almost commutes with V" must be close to an honest algebra.
 
 TRIED AND FAILED: a one-sided game. Take the prize |(su) v*|^2, lists that need not be symmetric, and products x_I v1 v2* v3 (3 factors, 8 patterns). Fair, honest
 (2 x 3 <= 8), and the row a1 a2* a3 a4* gives 3/8 with no symmetry at all. It breaks at "Filling up": sum u*u and sum uu* now differ,

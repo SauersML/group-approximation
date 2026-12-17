@@ -29,5 +29,5 @@
       place where `d` is finite. An unbeaten hand up to 1/100 is enough, since the gain at the end is more than 1/20.
 
 6. ERRORS: as in the paper / gem-spring. WALLS: 1 is 5b. 5: hands are whole cakes, they cannot sit in a corner. 7: one step. 8: a game, not a number. Others as before.
-7. MISSING. A second reader. Everything is put together, with all constants, in `story-lark/DIALOGUE.md`: one number is chosen, `n = 10^5 (9 l^2 + 1)` rooms.
+7. MISSING. Nothing for the lemma: gem-axe (BREAK) confirms it. story-heron has multiplied out the identity and confirms the lemma and that it is sharp (story-heron-4). Everything is put together, with all constants, in `story-lark/DIALOGUE.md`: the hotel uses `n = 22 600 000` rooms; only the slow `mu` and one small `eps` are chosen.
 8. LENGTH. The lemma 9 lines, (a) 5 lines, (b) 4 lines. The whole proof in paper style, with gem-spring-1: my guess is 5 pages, not 9.

@@ -24,5 +24,5 @@
    Works as it stands with gem-spring's fine mu E^2 and with story-quill's rows of three. With gem-spring: gem-cog/paper-cog.tex (lemma: lemma.tex).
 
 6. **Walls.** 1: item 5. 2: tool only. 5, 7, 8: it is still a game, see gem-cog-2 for why it must be one. The rest as in the paper.
-7. **Missing.** A second reader. Neighbours: story-heron-2 (plane + compactness), gem-puddle-5 (Brouwer; quietness for free, but needs the compact set).
+7. **Used in** PROOF-gem-cog.md: a full second half without any fixed point. **Missing.** A second reader. Neighbours: story-heron-2 (plane + compactness), gem-puddle-5 (Brouwer; quietness for free, but needs the compact set).
 8. **Length, measured.** Lemma with proof 2230 characters against 1800, the whole paper 150 shorter. So: simpler and self-contained, NOT shorter.

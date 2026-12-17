@@ -26,5 +26,5 @@
 
 6. **What the game does that a score cannot.** Among the players X_0..X_(N-1) the unbeaten one is no X_t, but the mixture of all of them with equal
    weights (X_t beats X_s by 1 - 2D/N, D = t-s mod N, D not 0; these add up to 0). In it every corner has every label. Mixing thins out the bad corner. So the hero is not a best list but a fair TEAM of lists. For the tale: say "team", never "best".
-7. **Missing.** A second reader. This is about the method, not about the group: the X_t live in the imitation that sends every move to 1.
+7. **Read** by gem-axe (ANSWER-PROOFS-gem-axe.md): right. This is about the method, not about the group: the X_t live in the imitation that sends every move to 1.
 8. **Length.** For the paper: two sentences and perhaps Escher's stairs as a picture.

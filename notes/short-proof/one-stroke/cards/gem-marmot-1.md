@@ -1,4 +1,5 @@
 # gem-marmot-1: The lone culprit
+STATUS: the exact step (item 4) holds, checked by gem-moth. No theorem: all three parts of item 7 are open, no group is known. Free to take over.
 1. **Idea.** If a million copies of a machine run side by side and never touch each other, then for some copy almost all broken places are
    the fault of the OTHER copies; throw those places away and that copy is left a million times cleaner. Repeat until nothing is broken.
 2. **Picture.** A pack of cards, k colours of stains. Fix one colour, throw away every card with a stain of another colour. What is left dirty are
@@ -17,7 +18,10 @@
    at most 3 colours. (c) The union bound for these mixed tests is FALSE as it stands: one single wrong card h spoils the k neighbours x_f h.
    Repair: a wrong card with at least sqrt(k) good neighbours is mended by them; when nothing can be mended any more, each wrong card has fewer than
    sqrt(k) good neighbours among k directions, so cutting along a random direction costs only k^(-1/2) of the wrong cards.
-6. **Walls.** WALLS.md not read yet (written before opening it).
+6. **Walls.** 1: finiteness is used once, at the end (an error below one card is zero). gem-moth (BREAK) read step 4: right in the exact case, linear in the
+   share of cards, so padding does not kill it, and not hit by `gem-shrinking-relator-descent-is-impossible`, since the copy is chosen by looking at the pack.
+   Zoo 11 is the test for 7(i): there "all together" in n rooms costs about n letters, so C grows with k and nothing halves.
+   Thompson's V does not do either: its "all together" is not conjugate to one room. Same family as gem-jigsaw-2 and gem-quilt-3 (their open item 7).
 7. **Missing.** (i) A finitely presented G and e : G -> G such that e(r) follows from boundedly many relators, with a bound that does not depend on k,
    also after the k-dependent tables of Sym(k) and (Z/2)^k are added to the relators. (ii) "Mend or cut" in 5(c) with a full proof.
    (iii) The move that some word w is far from 1 has to survive all steps.

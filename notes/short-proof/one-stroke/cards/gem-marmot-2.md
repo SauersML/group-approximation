@@ -1,4 +1,5 @@
 # gem-marmot-2: One equation that every finite group can solve
+STATUS: NOT NEW. Same as gem-kite-2; the common form of the width cards is on main as `gem-every-distance-inequality-is-bounded-width`. Set aside.
 1. **Idea.** A group cannot be imitated by any finite things at all as soon as ONE equation, "w is a product of K conjugates of the rules", can be
    solved in every finite group but not among words.
 2. **Picture.** A lock that opens in every finite house with K turns of the key, and never opens in the infinite one.
