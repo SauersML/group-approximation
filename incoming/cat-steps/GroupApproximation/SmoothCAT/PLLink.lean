@@ -327,7 +327,7 @@ theorem exists_isPLHomeo_link {n : ℕ} (hu : {u} ∈ L.faces) {f : (U → ℝ) 
         rw [hx]
         exact h.mapsTo_inv (Set.mem_univ _)
       have e1 : j z + c • w = c • (w + j (c⁻¹ • z)) := by
-        rw [smul_add, ← j.map_smul, smul_inv_smul₀ c0.ne', add_comm]
+        rw [smul_add, ← j.map_smul, smul_inv_smul₀ c0.ne', add_comm (j z)]
       have e2 : g (j z + c • w) = c • x := by rw [e1, hg _ c c0.le, hx]
       have e3 : Q z = c • drop u x := by rw [b, e2, (drop u).map_smul]
       have yD : c • drop u x ∈ (linkCx L u).cone := smul_mem_cone (drop_mem_cone xC k2.ne') c0.le

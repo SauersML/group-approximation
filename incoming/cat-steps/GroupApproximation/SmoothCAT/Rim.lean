@@ -118,7 +118,7 @@ theorem mem_translations {m n k : ℕ} {D : ℝ → ℝ → ℝ → ℝ} {Y V Λ
   ⟨k, V, Λ, iV, iS, iL, U, v, pr, C, u, hk, hU, hx, h⟩
 
 theorem exists_small_smul {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] {C : ℝ}
-    (C0 : 0 < C) (u : V) : ∃ c > 0, C * ‖c • u‖ ≤ 1 := by
+    (C0 : 0 < C) (u : V) : ∃ c : ℝ, 0 < c ∧ C * ‖c • u‖ ≤ 1 := by
   have h : 0 < C * (‖u‖ + 1) := mul_pos C0 (by linarith [norm_nonneg u])
   obtain ⟨c, hc⟩ : ∃ c, c = 1 / (C * (‖u‖ + 1)) := ⟨_, rfl⟩
   have c0 : 0 < c := by
@@ -354,7 +354,7 @@ theorem RimIsServed.band {m : ℕ} (h : RimIsServed m) {L : Type} [MetricSpace L
         exact ⟨g, g1, g2.mono (min_le_right _ _)⟩
     · intro z hz
       obtain ⟨W, hW, r, r0, h3⟩ := h L hL hm ξ z hz
-      obtain ⟨W', sub, op, zW⟩ := mem_nhds_iff.1 hW
+      obtain ⟨W', sub, op, zW⟩ := _root_.mem_nhds_iff.1 hW
       exact ⟨W', mem_nhdsWithin_of_mem_nhds (op.mem_nhds zW), W', op, Subset.rfl, r, r0,
         fun ω hω => h3 ω (sub hω)⟩
   rcases (Wᶜ).eq_empty_or_nonempty with he | hne

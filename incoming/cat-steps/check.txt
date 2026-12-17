@@ -1,4 +1,4 @@
-# cat-steps, 2026-12-16 22:53: The sphere at infinity of a conic CAT(-1) space of dimension 4, all parts; the manifold is conic (repaired)
+# cat-steps, 2026-12-16 23:37: The sphere at infinity of a conic CAT(-1) space of dimension 4, all parts; the manifold is conic (repaired)
 GroupApproximation.SmoothCAT.Across SmoothCAT.isGood_across
 GroupApproximation.SmoothCAT.Arcs SmoothCAT.arc_surj SmoothCAT.arc_ker SmoothCAT.arc_err SmoothCAT.arcsMeet_of_eq SmoothCAT.arcsMeet_of_end SmoothCAT.continuous_circleArc
 GroupApproximation.SmoothCAT.BoundaryMain SmoothCAT.conicBoundary

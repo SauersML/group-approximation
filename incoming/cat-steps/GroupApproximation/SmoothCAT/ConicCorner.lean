@@ -53,7 +53,7 @@ theorem HasCone.pull {m : ℕ} {D : ℝ → ℝ → ℝ → ℝ} {Y Y' : Type} [
 /-! ### The points near a corner -/
 
 /-- A cone chart at `c` over a conic sphere gives cone charts at all points near `c`. -/
-theorem IsConeChart.hasCone {P L : Type} [MetricSpace P] [MetricSpace L] {cell : P → P → Prop}
+theorem IsConeChart.hasCone {P L : Type} [MetricSpace P] [iL : MetricSpace L] {cell : P → P → Prop}
     {len : P → P → ℝ} {cellL : L → L → Prop} {lenL : L → L → ℝ} {ρ₀ : ℝ} {N : Set P} {c : P} {r : P → ℝ}
     {dir : P → L} {m : ℕ} (h : IsConeChart cell len cellL lenL hypLaw ρ₀ N c r dir) (hL : IsConicSphere m L)
     {R : ℝ} (R0 : 0 < R) (R1 : R ≤ 1) (hR : ball c R ⊆ N) :
@@ -83,8 +83,8 @@ theorem IsConeChart.hasCone {P L : Type} [MetricSpace P] [MetricSpace L] {cell :
   refine ⟨S, S0, fun y hy => ?_⟩
   rcases (dist_nonneg : 0 ≤ dist c y).eq_or_lt with y0 | y0
   · have e : c = y := dist_eq_zero.1 y0.symm
-    have k : HasCone (m + 1) hypLaw c S :=
-      ⟨L, ‹MetricSpace L›, dir, hL.compact, hL.spherical, hL.conic, hL.round, C⟩
+    have ro : Nonempty (L ≃ₜ sphere (0 : EuclideanSpace ℝ (Fin (m + 1))) 1) := hL.round
+    have k : HasCone (m + 1) hypLaw c S := ⟨L, iL, dir, hL.compact, hL.spherical, hL.conic, ro, C⟩
     rw [← e]
     exact ⟨S, S0, k⟩
   · -- the ball as a space of its own

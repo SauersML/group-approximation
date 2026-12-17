@@ -17,7 +17,7 @@ namespace SmoothCAT
 
 section Glue
 
-variable {Y : Type*} [TopologicalSpace Y] {A B C P Q : Set Y}
+variable {Y : Type*} {A B C P Q : Set Y}
 
 open Classical in
 /-- The map `T` on `P`, and the identity elsewhere. -/
@@ -31,6 +31,8 @@ theorem glueFun_fix {T : P → Q} (fix : ∀ p : P, (p : Y) ∈ C → (T p : Y) 
   · rw [glueFun_mem T h]
     exact fix ⟨x, h⟩ hx
   · exact dif_neg h
+
+variable [TopologicalSpace Y]
 
 theorem continuous_glueFun {T : P → Q} (cT : Continuous T) (hC : IsClosed C) (hP : IsClosed P)
     (hA : ∀ x ∈ A, x ∈ C ∨ x ∈ P) (fix : ∀ p : P, (p : Y) ∈ C → (T p : Y) = p) :
@@ -95,7 +97,7 @@ theorem exists_homeo_glue (hC : IsClosed C) (hP : IsClosed P) (hQ : IsClosed Q)
       right_inv := fun y => Subtype.ext (glueFun_inv T.symm fix' fix ((hB y).1 y.2))
       continuous_toFun := (continuous_glueFun T.continuous hC hP (fun x hx => (hA x).1 hx) fix).subtype_mk _
       continuous_invFun :=
-        (continuous_glueFun (⇑T.symm).continuous hC hQ (fun y hy => (hB y).1 hy) fix').subtype_mk _ },
+        (continuous_glueFun T.symm.continuous hC hQ (fun y hy => (hB y).1 hy) fix').subtype_mk _ },
     fun x hx => glueFun_fix fix hx, fun x hx => glueFun_mem (⇑T) hx⟩
 
 end Glue

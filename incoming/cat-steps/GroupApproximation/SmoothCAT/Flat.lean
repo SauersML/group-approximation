@@ -136,20 +136,17 @@ theorem isFlatAt_of_serves {m m' : ℕ} {D : ℝ → ℝ → ℝ → ℝ} {Y : T
       rw [e2] at k
       exact k (inb q hq hx t' ht')
   -- the collar
-  obtain ⟨W, hW⟩ : ∃ W : Set (sphere o r), W = {q | dist (q : Y) (x : Y) < ε / (2 * C) ∧ (q : Y) ∈ U} :=
-    ⟨_, rfl⟩
+  obtain ⟨W, hW⟩ : ∃ W : Set (sphere o r), W =
+      {q : sphere o r | dist (q : Y) (x : Y) < ε / (2 * C) ∧ (q : Y) ∈ U} := ⟨_, rfl⟩
   have Wo : IsOpen W := by
     rw [hW]
     exact ((isOpen_ball (x := (x : Y)) (r := ε / (2 * C))).preimage continuous_subtype_val).inter
       (h.isOpen.preimage continuous_subtype_val)
-  have W1 : ∀ q : W, dist ((q : sphere o r) : Y) (x : Y) < ε / (2 * C) := fun q => by
-    have k := q.2
-    rw [hW] at k
-    exact k.1
-  have W2 : ∀ q : W, ((q : sphere o r) : Y) ∈ U := fun q => by
-    have k := q.2
-    rw [hW] at k
-    exact k.2
+  have mW : ∀ q : sphere o r, q ∈ W → dist (q : Y) (x : Y) < ε / (2 * C) ∧ (q : Y) ∈ U := fun q hq => by
+    rw [hW] at hq
+    exact hq
+  have W1 : ∀ q : W, dist ((q : sphere o r) : Y) (x : Y) < ε / (2 * C) := fun q => (mW _ q.2).1
+  have W2 : ∀ q : W, ((q : sphere o r) : Y) ∈ U := fun q => (mW _ q.2).2
   have W3 : ∀ q : W, dist ((q : sphere o r) : Y) o = r := fun q => (q : sphere o r).2
   have xW : x ∈ W := by
     rw [hW]
@@ -176,14 +173,14 @@ theorem isFlatAt_of_serves {m m' : ℕ} {D : ℝ → ℝ → ℝ → ℝ} {Y : T
     have k1 := mul_pos hp σ0
     have k2 := abs_lt.1 (small p.2)
     have k := down _ (W2 p.1) (W1 p.1) (-((p.2 : ℝ) * σ)) 0 (small' p.2) σ3 (by linarith) (by linarith)
-    rw [zero _ (W2 p.1) (W1 p.1) 0 rfl, W3 p.1, ← hc] at k
+    rw [zero _ (W2 p.1) (W1 p.1) 0 rfl, W3 p.1, ← hc p] at k
     have k3 := mul_pos a0 k1
     linarith
   have cneg : ∀ p : W × Ioo (-1 : ℝ) 1, (p.2 : ℝ) < 0 → dist (c p) o < r := fun p hp => by
     have k1 := mul_pos (neg_pos.2 hp) σ0
     have k2 := abs_lt.1 (small p.2)
     have k := down _ (W2 p.1) (W1 p.1) 0 (-((p.2 : ℝ) * σ)) σ3 (small' p.2) (by linarith) (by linarith)
-    rw [zero _ (W2 p.1) (W1 p.1) 0 rfl, W3 p.1, ← hc] at k
+    rw [zero _ (W2 p.1) (W1 p.1) 0 rfl, W3 p.1, ← hc p] at k
     have k3 := mul_pos a0 k1
     linarith
   have czero : ∀ p : W × Ioo (-1 : ℝ) 1, (p.2 : ℝ) = 0 → dist (c p) o = r := fun p hp => by
@@ -196,7 +193,7 @@ theorem isFlatAt_of_serves {m m' : ℕ} {D : ℝ → ℝ → ℝ → ℝ} {Y : T
         C * ((C * dist ((p.1 : sphere o r) : Y) ((p₀.1 : sphere o r) : Y) + |(p.2 : ℝ) - (p₀.2 : ℝ)| * (σ * N)) +
           C * dist ((p.1 : sphere o r) : Y) ((p₀.1 : sphere o r) : Y)) := fun p => by
       have k1 := lipS _ _ (inW p) (inW p₀)
-      rw [← hc, ← hc] at k1
+      rw [← hc p, ← hc p₀] at k1
       have k2 := h.v_le _ (W2 p.1) _ (W2 p₀.1)
       have k3 := h.pr_le _ (W2 p.1) _ (W2 p₀.1)
       have e : v ((p.1 : sphere o r) : Y) + (-((p.2 : ℝ) * σ)) • u -
@@ -207,15 +204,20 @@ theorem isFlatAt_of_serves {m m' : ℕ} {D : ℝ → ℝ → ℝ → ℝ} {Y : T
         ((-(((p.2 : ℝ) - (p₀.2 : ℝ)) * σ)) • u)
       have k5 := nu (-(((p.2 : ℝ) - (p₀.2 : ℝ)) * σ))
       rw [abs_neg, abs_mul, abs_of_pos σ0, mul_assoc] at k5
-      rw [← e] at k4
-      exact k1.trans (mul_le_mul_of_nonneg_left (add_le_add (by linarith) k3) C0.le)
+      have k6 : ‖v ((p.1 : sphere o r) : Y) + (-((p.2 : ℝ) * σ)) • u -
+          (v ((p₀.1 : sphere o r) : Y) + (-((p₀.2 : ℝ) * σ)) • u)‖ ≤
+          C * dist ((p.1 : sphere o r) : Y) ((p₀.1 : sphere o r) : Y) + |(p.2 : ℝ) - (p₀.2 : ℝ)| * (σ * N) := by
+        rw [e]
+        linarith
+      exact k1.trans (mul_le_mul_of_nonneg_left (add_le_add k6 k3) C0.le)
     have c1 : Continuous fun p : W × Ioo (-1 : ℝ) 1 =>
         dist ((p.1 : sphere o r) : Y) ((p₀.1 : sphere o r) : Y) :=
       (continuous_subtype_val.comp (continuous_subtype_val.comp continuous_fst)).dist continuous_const
     have c2 : Continuous fun p : W × Ioo (-1 : ℝ) 1 => |(p.2 : ℝ) - (p₀.2 : ℝ)| :=
       ((continuous_subtype_val.comp continuous_snd).sub continuous_const).abs
-    have c3 := (continuous_const (y := C)).mul ((((continuous_const (y := C)).mul c1).add
-      (c2.mul (continuous_const (y := σ * N)))).add ((continuous_const (y := C)).mul c1))
+    have cC : Continuous fun _ : W × Ioo (-1 : ℝ) 1 => C := continuous_const
+    have cN : Continuous fun _ : W × Ioo (-1 : ℝ) 1 => σ * N := continuous_const
+    have c3 := cC.mul (((cC.mul c1).add (c2.mul cN)).add (cC.mul c1))
     refine squeeze_zero (fun _ => dist_nonneg) bound (c3.tendsto' p₀ 0 ?_)
     show C * ((C * dist ((p₀.1 : sphere o r) : Y) ((p₀.1 : sphere o r) : Y) +
       |(p₀.2 : ℝ) - (p₀.2 : ℝ)| * (σ * N)) + C * dist ((p₀.1 : sphere o r) : Y) ((p₀.1 : sphere o r) : Y)) = 0
@@ -267,7 +269,7 @@ theorem isFlatAt_of_serves {m m' : ℕ} {D : ℝ → ℝ → ℝ → ℝ} {Y : T
   -- the collar is open
   have op : IsOpenMap c := by
     refine isOpenMap_iff_nhds_le.2 fun p₀ A hA => ?_
-    obtain ⟨ε₃, e3, hε⟩ := Metric.mem_nhds_iff.1 (mem_map.1 hA)
+    obtain ⟨ε₃, e3, hε⟩ := Metric.mem_nhds_iff.1 (Filter.mem_map.1 hA)
     obtain ⟨q₀, hq₀⟩ : ∃ q₀ : Y, q₀ = ((p₀.1 : sphere o r) : Y) := ⟨_, rfl⟩
     obtain ⟨s₀, hs₀⟩ : ∃ s₀ : ℝ, s₀ = (p₀.2 : ℝ) := ⟨_, rfl⟩
     obtain ⟨y₀, hy₀⟩ : ∃ y₀ : Y, y₀ = c p₀ := ⟨_, rfl⟩
@@ -406,6 +408,8 @@ theorem isFlatAt_of_serves {m m' : ℕ} {D : ℝ → ℝ → ℝ → ℝ} {Y : T
       have k3 := mul_le_mul_of_nonneg_left (nu (t - t')) C0.le
       have k4 := abs_dist_sub_le (S (v y + t • u, pr y)) (S (v y + t' • u, pr y)) o
       have k5 := mul_le_mul_of_nonneg_right (Real.le_coe_toNNReal (C * N)) (abs_nonneg (t - t'))
+      show dist (dist (S (v y + t • u, pr y)) o) (dist (S (v y + t' • u, pr y)) o) ≤
+        (Real.toNNReal (C * N) : ℝ) * dist t t'
       rw [Real.dist_eq, Real.dist_eq]
       have e3 : C * (|t - t'| * N) = C * N * |t - t'| := by ring
       rw [add_zero] at k2
@@ -453,8 +457,7 @@ theorem isFlatAt_of_serves {m m' : ℕ} {D : ℝ → ℝ → ℝ → ℝ} {Y : T
       show dist q (x : Y) < ε / (2 * C)
       have k := dist_triangle q q₀ (x : Y)
       linarith
-    have final : c (⟨⟨q, z4⟩, qW⟩, ⟨s, abs_lt.1 w3⟩) ∈ A := by
-      refine hε (mem_ball.2 ?_)
+    have close' : dist ((⟨⟨q, z4⟩, qW⟩, ⟨s, abs_lt.1 w3⟩) : W × Ioo (-1 : ℝ) 1) p₀ < ε₃ := by
       rw [Prod.dist_eq]
       refine max_lt ?_ ?_
       · show dist q ((p₀.1 : sphere o r) : Y) < ε₃
@@ -470,6 +473,7 @@ theorem isFlatAt_of_serves {m m' : ℕ} {D : ℝ → ℝ → ℝ → ℝ} {Y : T
       show v y = v q + (-(s * σ)) • u
       rw [z2, w1]
       module
+    have final : c (⟨⟨q, z4⟩, qW⟩, ⟨s, abs_lt.1 w3⟩) ∈ A := hε (mem_ball.2 close')
     rw [e] at final
     exact final
   refine ⟨W, Wo, xW, c, Topology.IsOpenEmbedding.of_continuous_injective_isOpenMap cont inj op, c0,

@@ -155,7 +155,7 @@ theorem isBody_level (h : IsRadial o R c) {t : ℝ} (t0 : 0 < t) (tR : t ≤ R) 
 
 /-! ### A function that is 1 on the ball of radius `R` -/
 
-def roof (o : Y) (R : ℝ) (x : Y) : ℝ := max 0 (min 1 (R + 1 - dist x o))
+noncomputable def roof (o : Y) (R : ℝ) (x : Y) : ℝ := max 0 (min 1 (R + 1 - dist x o))
 
 theorem roof_nonneg : 0 ≤ roof o R x := le_max_left _ _
 
@@ -208,7 +208,7 @@ theorem isBody_roof (h : IsRadial o R c) {p q : ℝ} (p0 : 0 < p) (pq : p ≤ q)
 /-! ### Finitely many bumps -/
 
 /-- The sum of the bumps of radius `ρ z` around the points `z` of `U`. -/
-def bumps (ρ : Y → ℝ) (U : Finset Y) (x : Y) : ℝ := ∑ z ∈ U, bump z (ρ z) x
+noncomputable def bumps (ρ : Y → ℝ) (U : Finset Y) (x : Y) : ℝ := ∑ z ∈ U, bump z (ρ z) x
 
 variable {ρ : Y → ℝ} {U : Finset Y}
 
