@@ -1,4 +1,4 @@
-# gem-crew, 2026-12-17 02:47: Cheap copies look commutative: a list that is its own child, and its family tree
+# gem-crew, 2026-12-17 02:52: Cheap copies look commutative: a list that is its own child, and its family tree
 GroupApproximation.TwoTapes.Crew.Rows GroupApproximation.TwoTapes.Crew.last_latest_le GroupApproximation.TwoTapes.Crew.half_le_first GroupApproximation.TwoTapes.Crew.half_le_middle
 GroupApproximation.TwoTapes.Crew.Patterns GroupApproximation.TwoTapes.Crew.exists_patterns
 GroupApproximation.TwoTapes.Crew.Brood GroupApproximation.TwoTapes.Crew.honest_brood GroupApproximation.TwoTapes.Crew.cov_cut_brood_congr GroupApproximation.TwoTapes.Crew.lnorm_move_brood_le

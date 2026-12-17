@@ -1,4 +1,5 @@
 import GroupApproximation.TwoTapes.Crew.Rows
+import GroupApproximation.TwoTapes.Hotel.CopiesModels
 import GroupApproximation.TwoTapes.Labels.Sift
 
 /-!
@@ -24,6 +25,7 @@ open scoped ComplexOrder
 namespace GroupApproximation.TwoTapes.Crew
 
 open Labels
+open Hotel (mnorm_rsmul)
 
 set_option linter.unusedSectionVars false
 

@@ -1,6 +1,7 @@
 import GroupApproximation.TwoTapes.CovSet
 import GroupApproximation.TwoTapes.Hotel.Brouwer
 import GroupApproximation.TwoTapes.Hotel.Weighing
+import GroupApproximation.TwoTapes.Labels.Sift
 
 /-!
 # Some form stays where it is
@@ -159,6 +160,7 @@ theorem exists_same_form (F : (Vx d → Mat d) → κ → Mat d) (hc : ∀ k, Co
     have hK : ∀ᶠ D in (U : Filter (Matrix (Vx d) (Vx d) ℂ)), D ∈ fullSet d := hU self_mem_nhdsWithin
     have hmem : ((U.map rep : Ultrafilter (Vx d → Mat d)) : Filter (Vx d → Mat d)) ≤ 𝓟 (fullLists (Vx d) d) := by
       rw [le_principal_iff]
+      show ∀ᶠ D in (U : Filter (Matrix (Vx d) (Vx d) ℂ)), rep D ∈ fullLists (Vx d) d
       exact hK.mono fun D hD => hL D hD
     obtain ⟨X, hX, hlim⟩ := isCompact_iff_ultrafilter_le_nhds.1 (fullLists_compact (Vx d) d) (U.map rep) hmem
     have t1 : Tendsto rep U (𝓝 X) := hlim
