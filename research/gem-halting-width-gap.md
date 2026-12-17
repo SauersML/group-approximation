@@ -30,16 +30,16 @@ So nothing is lost by looking for a family. What may be gained is that nobody ha
 
 ## The mirror version, for finite groups
 
-For a finite set `R` and a word `w` in a free group `F` let `FAST_k(R, w)` say: in every finite group, for all values of the letters, `w` is a product of at most `k` conjugates of values of elements of `R` and their inverses. Suppose that there are one number `k` and a computable map `M -> (R, w)` such that
+For a finite set `R` and a word `w` in a free group `F` let `FAST_k(R, w)` say: in every finite group, for all values of the letters, `w` is a product of at most `k` conjugates of values of elements of `R` and their inverses. Suppose that there is a computable map `M -> (R, w, k)`, with `k` a number, such that
 
 - (a'') if `M` runs forever, then `w` is not `1` in `<X | R>`;
-- (b'') if `M` stops, then `FAST_k(R, w)`, with the same `k` for all `M`.
+- (b'') if `M` stops, then `FAST_k(R, w)`.
 
 Then some group is not weakly sofic.
 
-*Proof.* Suppose that all groups are weakly sofic. If `M` runs forever, then `w` is not `1` in `<X | R>`, so this group has finite imitations that keep `w` away from `1`. If `FAST_k(R, w)` were true, then `w` would tend to `1` in all of them, by Step 2 of the route. So `FAST_k(R, w)` is false. If `M` stops, it is true. So `M` runs forever exactly if `FAST_k(R, w)` is false. But if it is false, then some finite group with some values of the letters shows it, and a search finds them. So the halting problem would be decidable. QED
+*Proof.* Suppose that all groups are weakly sofic. If `M` runs forever, then `w` is not `1` in `<X | R>`, so this group has finite imitations that keep `w` away from `1`. If `FAST_k(R, w)` were true, then `w` would tend to `1` in all of them, by Step 2 of the route. So `FAST_k(R, w)` is false. If `M` stops, it is true. So `M` runs forever exactly if `FAST_k(R, w)` is false. But if it is false, then some finite group with some values of the letters shows it, and a search finds them, since `k` can be computed from `M`. So the halting problem would be decidable. QED
 
-Again the converse holds with a constant map. Here the bound must be uniform; in the first version it need not be.
+Again the converse holds with a constant map. Here the bound has to be computable from `M`, for example the same for all `M`; a bound that merely exists is not enough for this proof. In the first version it is enough.
 
 ## Attempts
 
