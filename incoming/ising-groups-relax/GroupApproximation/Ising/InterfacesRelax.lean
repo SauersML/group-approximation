@@ -234,17 +234,7 @@ theorem groupsRelax (hk : 2 ≤ k) (hremoval : Removal k) (hinfluence : Influenc
         rw [h₂]
         exact Finset.mem_insert_self G' 𝒮)
       rw [h₂, Finset.erase_insert hG'] at h₆
-      have h₇ : remove (remove U G) G' = remove U (G ∪ G') := by
-        refine eq_remove_union hk (hflat _ h₅) hGU hGU' fun A ↦ ?_
-        rw [h₆, e, Finset.mem_insert, Finset.mem_insert]
-        constructor
-        · intro hA
-          exact ⟨Or.inr (Or.inr hA), fun e' ↦ hG (by rw [← e']; exact hA),
-            fun e' ↦ hG' (by rw [← e']; exact hA)⟩
-        · rintro ⟨hA | hA | hA, h₇, h₈⟩
-          · exact absurd hA h₇
-          · exact absurd hA h₈
-          · exact hA
+      have h₇ : remove (remove U G) G' = remove U (G ∪ G') := remove_remove hk (hflat U hU) G G'
       have e₁ : w (insert G (insert G' 𝒮)) = W U := by
         rw [← e]
         exact hw U hU

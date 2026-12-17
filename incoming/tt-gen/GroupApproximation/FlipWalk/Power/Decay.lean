@@ -214,7 +214,7 @@ theorem exp_far_le (hp : Params K θ l) (j : ℕ) (s : BinaryTree Unit)
       linarith [psi_nonneg (K := K) hp.θ_nonneg hp.θ_le j s]
     have h3 := exp_le_exp.2 (neg_le_neg (div_le_div_of_nonneg_right h2 (pow_pos hK0 (j + 1)).le))
     linarith [sum_nonneg hs]
-  · push_neg at h
+  · push Not at h
     obtain ⟨i, hi, h1⟩ := h
     have h2 : 1 ≤ exp 3 * exp (-(far (psi K θ i) (hang s L) L' / K ^ (i + 1))) := by
       rw [← exp_add]

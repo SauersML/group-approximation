@@ -98,8 +98,8 @@ theorem massOf_le_two_mul (hd : 2 ≤ d) (hβ : coldFrom d ≤ β) (hΛ : Escape
         (Γ.card : ℝ) * Real.exp (-β * Γ.card) * massOf β η Λ U := by
     intro Γ hΓ
     rw [hC] at hΓ
-    have h₃ : (1 : ℝ) ≤ Γ.card := by
-      exact_mod_cast Finset.card_pos.2 (mem_contours.1 (Finset.mem_filter.1 hΓ).1).2.1
+    have h₃ : (1 : ℝ) ≤ Γ.card := Nat.one_le_cast.2
+      (Finset.one_le_card.2 (mem_contours.1 (Finset.mem_filter.1 hΓ).1).2.1)
     rw [← Finset.sum_filter]
     refine (mass_contour_le hd hΛ U Γ).trans (mul_le_mul_of_nonneg_right ?_ hM)
     exact le_mul_of_one_le_left (Real.exp_pos _).le h₃
@@ -144,7 +144,8 @@ theorem sum_core_le (hd : 2 ≤ d) {X : Finset (Site d)} {A : Finset (Finset (Si
   have h₃ : prob β η Λ X * ∑ V ∈ A, Real.exp (-β * (bdry V).card) * h V ≤ q * massOf β η Λ X := by
     rw [← h₁, Finset.mul_sum]
     refine le_trans (le_of_eq (Finset.sum_congr rfl fun V hV ↦ ?_))
-      (Finset.sum_le_sum_of_subset_of_nonneg hA fun V _ _ ↦ mul_nonneg (prob_pos _).le (hh V))
+      (Finset.sum_le_sum_of_subset_of_nonneg (fun V hV ↦ hA V hV) fun V _ _ ↦
+        mul_nonneg (prob_pos _).le (hh V))
     rw [prob_symmDiff hd (hA V hV)]
     ring
   rw [h₂] at hM
@@ -195,23 +196,24 @@ theorem sq_meanOf_sub_le (hd : 2 ≤ d) (hβ : coldFrom d ≤ β) (hΛ : Escapes
     intro V
     rw [hU', symmDiff_right_comm]
   -- the three parts
-  have h₁ := sum_core_le hd (fun V hV ↦ ((hA V).1 hV).1) hM
-    (h := fun V ↦ (f (symmDiff U V) - x) ^ 2) fun _ ↦ sq_nonneg _
-  have h₂ := sum_core_le hd (fun V hV ↦ ((hA V).1 hV).1) hM
-    (h := fun V ↦ (f (symmDiff U V) - f (symmDiff (symmDiff U V) {v})) ^ 2) fun _ ↦ sq_nonneg _
-  have h₃ := sum_core_le hd (fun V hV ↦ ((hA' V).1 hV).1) hM'
-    (h := fun V ↦ (f (symmDiff U' V) - x') ^ 2) fun _ ↦ sq_nonneg _
-  have hv : ∑ V ∈ farSets η Λ U, prob β η Λ (symmDiff U V) * (f (symmDiff U V) - x) ^ 2 =
-      varOf β η Λ f U := by
-    rw [hx]
-    rfl
-  have hv' : ∑ V ∈ farSets η Λ U', prob β η Λ (symmDiff U' V) * (f (symmDiff U' V) - x') ^ 2 =
-      varOf β η Λ f U' := by
-    rw [hx']
-    rfl
-  rw [hv, ← hz] at h₁
-  rw [← hz] at h₂
-  rw [hv', ← hz] at h₃
+  have h₁ : ∑ V ∈ A, Real.exp (-β * (bdry V).card) * (f (symmDiff U V) - x) ^ 2 ≤
+      2 * z * (varOf β η Λ f U / massOf β η Λ U) := by
+    rw [hz, hx]
+    exact sum_core_le hd (fun V hV ↦ ((hA V).1 hV).1) hM
+      (h := fun V ↦ (f (symmDiff U V) - meanOf β η Λ f U) ^ 2) fun _ ↦ sq_nonneg _
+  have h₂ : ∑ V ∈ A, Real.exp (-β * (bdry V).card) *
+      (f (symmDiff U V) - f (symmDiff (symmDiff U V) {v})) ^ 2 ≤
+        2 * z * ((∑ V ∈ farSets η Λ U, prob β η Λ (symmDiff U V) *
+          (f (symmDiff U V) - f (symmDiff (symmDiff U V) {v})) ^ 2) / massOf β η Λ U) := by
+    rw [hz]
+    exact sum_core_le hd (fun V hV ↦ ((hA V).1 hV).1) hM
+      (h := fun V ↦ (f (symmDiff U V) - f (symmDiff (symmDiff U V) {v})) ^ 2)
+      fun _ ↦ sq_nonneg _
+  have h₃ : ∑ V ∈ A, Real.exp (-β * (bdry V).card) * (f (symmDiff U' V) - x') ^ 2 ≤
+      2 * z * (varOf β η Λ f U' / massOf β η Λ U') := by
+    rw [hz, hx']
+    exact sum_core_le hd (fun V hV ↦ ((hA' V).1 hV).1) hM'
+      (h := fun V ↦ (f (symmDiff U' V) - meanOf β η Λ f U') ^ 2) fun _ ↦ sq_nonneg _
   -- together
   have h₄ : z * (x - x') ^ 2 ≤ 3 * (∑ V ∈ A, Real.exp (-β * (bdry V).card) *
       (f (symmDiff U V) - x) ^ 2 + ∑ V ∈ A, Real.exp (-β * (bdry V).card) *
@@ -333,9 +335,13 @@ theorem sum_paths_le (hd : 2 ≤ d) (hβ : coldFrom d ≤ β) (hΛ : Escapes η 
         ∑ j ∈ Finset.range (len i),
           (meanOf β η Λ f (U i j) - meanOf β η Λ f (U i (j + 1))) :=
       (Finset.sum_range_sub' (fun j ↦ meanOf β η Λ f (U i j)) (len i)).symm
-    have h₄ := sq_sum_le_card_mul_sum_sq (s := Finset.range (len i))
-      (f := fun j ↦ meanOf β η Λ f (U i j) - meanOf β η Λ f (U i (j + 1)))
-    rw [Finset.card_range] at h₄
+    have h₄ : (∑ j ∈ Finset.range (len i),
+        (meanOf β η Λ f (U i j) - meanOf β η Λ f (U i (j + 1)))) ^ 2 ≤
+          len i * ∑ j ∈ Finset.range (len i),
+            (meanOf β η Λ f (U i j) - meanOf β η Λ f (U i (j + 1))) ^ 2 := by
+      have h := sq_sum_le_card_mul_sum_sq (s := Finset.range (len i))
+        (f := fun j ↦ meanOf β η Λ f (U i j) - meanOf β η Λ f (U i (j + 1)))
+      rwa [Finset.card_range] at h
     have h₅ : (len i : ℝ) ≤ k := Nat.cast_le.2 (hlen i hi)
     have h₆ : 0 ≤ ∑ j ∈ Finset.range (len i),
         (meanOf β η Λ f (U i j) - meanOf β η Λ f (U i (j + 1))) ^ 2 :=
@@ -353,7 +359,7 @@ theorem sum_paths_le (hd : 2 ≤ d) (hβ : coldFrom d ≤ β) (hΛ : Escapes η 
     refine (Finset.sum_le_sum h₂).trans ?_
     have h₄ : ∑ q ∈ I, (k : ℝ) * (massOf β η Λ (U q.1 0) *
         (meanOf β η Λ f (U q.1 q.2) - meanOf β η Λ f (U q.1 (q.2 + 1))) ^ 2) =
-          ∑ q ∈ s.sigma fun i ↦ Finset.range (len i), (k : ℝ) * (massOf β η Λ (U q.1 0) *
+          ∑ q ∈ (s.sigma fun i ↦ Finset.range (len i)), (k : ℝ) * (massOf β η Λ (U q.1 0) *
             (meanOf β η Λ f (U q.1 q.2) - meanOf β η Λ f (U q.1 (q.2 + 1))) ^ 2) := by
       rw [hI]
       refine Finset.sum_filter_of_ne fun q _ hq he ↦ hq ?_
@@ -375,9 +381,11 @@ theorem sum_paths_le (hd : 2 ≤ d) (hβ : coldFrom d ≤ β) (hΛ : Escapes η 
     have h' := Finset.mem_filter.1 h.1
     exact Finset.mem_filter.2 ⟨h'.1, h.2, h'.2⟩
   have h₄ := sum_varOf_le hd hβ hΛ hf I (U := fun q ↦ U q.1 q.2)
-    (fun q hq ↦ hU q.1 (hmem q hq).1 q.2 (hmem q hq).2.le) (hcount _ hN) n
+    (fun q hq ↦ hU q.1 (hmem q hq).1 q.2 (hmem q hq).2.le)
+    (hcount (fun q ↦ U q.1 q.2) hN) n
   have h₅ := sum_varOf_le hd hβ hΛ hf I (U := fun q ↦ U q.1 (q.2 + 1))
-    (fun q hq ↦ hU q.1 (hmem q hq).1 (q.2 + 1) (hmem q hq).2) (hcount _ hN') n
+    (fun q hq ↦ hU q.1 (hmem q hq).1 (q.2 + 1) (hmem q hq).2)
+    (hcount (fun q ↦ U q.1 (q.2 + 1)) hN') n
   -- the flips
   obtain ⟨G, hG⟩ : ∃ G : Finset (Site d) → Site d → ℝ, ∀ W x, G W x =
       prob β η Λ W * (f W - f (symmDiff W {x})) ^ 2 := ⟨_, fun _ _ ↦ rfl⟩
@@ -436,7 +444,7 @@ theorem sum_paths_le (hd : 2 ≤ d) (hβ : coldFrom d ≤ β) (hΛ : Escapes η 
     rw [hLdef]
     have h₈ : Λ.card ^ 2 ≤ Λ.card ^ 3 := by
       rcases Nat.eq_zero_or_pos Λ.card with h | h
-      · rw [h]
+      · simp [h]
       · exact Nat.pow_le_pow_right h (by norm_num)
     exact_mod_cast h₈
   have a₁ : ∑ q ∈ I, varOf β η Λ f (U q.1 q.2) ≤ N * (L ^ 3 * E + L ^ 2 * Q) := by
@@ -518,13 +526,15 @@ theorem sum_paths_le_of_labels (hd : 2 ≤ d) (hβ : coldFrom d ≤ β) (hΛ : E
     (hstep : ∀ i ∈ s, ∀ j < len i, U i (j + 1) = U i j ∨
       v i j ∈ Λ ∧ U i (j + 1) = symmDiff (U i j) {v i j})
     (hB : ∀ i ∈ s, ∀ j ≤ len i, massOf β η Λ (U i 0) ≤ K * massOf β η Λ (U i j))
-    (hstart : ∀ r ≤ 1, ∀ (l : D) (V : Finset (Site d)),
+    (hstart : ∀ r : ℕ, r ≤ 1 → ∀ (l : D) (V : Finset (Site d)),
       ((s.sigma fun i ↦ Finset.range (len i)).filter fun q ↦
         label q.1 q.2 = l ∧ U q.1 (q.2 + r) = V).card ≤ K)
     (hlabel : ∀ x ∈ Λ, (((s.sigma fun i ↦ Finset.range (len i)).filter fun q ↦
       U q.1 (q.2 + 1) ≠ U q.1 q.2 ∧ v q.1 q.2 = x).image fun q ↦ label q.1 q.2).card ≤ K)
-    (hsets : ∀ r ≤ 1, ∀ W ⊆ Λ, ∀ l : D, (((s.sigma fun i ↦ Finset.range (len i)).filter fun q ↦
-      label q.1 q.2 = l ∧ Carries η W (U q.1 (q.2 + r))).image fun q ↦ U q.1 (q.2 + r)).card ≤ K) :
+    (hsets : ∀ r : ℕ, r ≤ 1 → ∀ W ⊆ Λ, ∀ l : D,
+      (((s.sigma fun i ↦ Finset.range (len i)).filter fun q ↦
+        label q.1 q.2 = l ∧ Carries η W (U q.1 (q.2 + r))).image
+          fun q ↦ U q.1 (q.2 + r)).card ≤ K) :
     ∑ i ∈ s, massOf β η Λ (U i 0) *
         (meanOf β η Λ f (U i 0) - meanOf β η Λ f (U i (len i))) ^ 2 ≤
       6 * (K : ℝ) ^ 5 * (6 * (Λ.card : ℝ) ^ 3 * Real.exp (3 * β * n) * flipEnergy β η Λ f +

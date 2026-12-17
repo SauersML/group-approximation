@@ -301,7 +301,7 @@ theorem stability (hμ : Invariant G μ) (hT : IsWordTreeing μ T) (F : Finset G
   have hkept : ∀ g ∈ F₁, μ.real {x | K x g ∧ ¬ kept T K (V₂ : Set _) x g} ≤
       c₂ + (edgesOf V₁).card * (c₃ + min c₁ c₃) + min c₁ c₃ := by
     intro g hg
-    refine (measureReal_mono (not_kept_subset (K := K) (g := g) hT.forest (V₁ := V₁) (V₂ := V₂)
+    refine (measureReal_mono (μ := μ) (not_kept_subset (K := K) (g := g) hT.forest (V₁ := V₁) (V₂ := V₂)
       (V₃ := (V₃ : Set _))
       fun w hw v hv => Finset.mem_coe.2 (hV₃ g hg w hw v hv))).trans ?_
     refine (measureReal_union_le _ _).trans (add_le_add ?_ hclosed)
@@ -314,8 +314,11 @@ theorem stability (hμ : Invariant G μ) (hT : IsWordTreeing μ T) (F : Finset G
   have hbig : μ.real {x | ¬ Big (kept T K (V₂ : Set _)) F.card x} ≤
       ((F.card : ℝ) + 1) * (c₁ + min c₁ c₃) +
         (edgesOf V₀).card * (c₂ + (edgesOf V₁).card * (c₃ + min c₁ c₃) + min c₁ c₃) := by
-    refine (measureReal_mono (not_big_subset (T := T) (K := K) (V := (V₂ : Set _)) (V₀ := V₀) (A := A)
-      (by rw [hA]; exact Nat.lt_succ_self _))).trans ?_
+    have hcard : F.card < A.card := by
+      rw [hA]
+      exact Nat.lt_succ_self _
+    have hsub := not_big_subset (T := T) (K := K) (V := (V₂ : Set _)) (V₀ := V₀) (A := A) hcard
+    refine (measureReal_mono (μ := μ) hsub).trans ?_
     refine (measureReal_union_le _ _).trans (add_le_add ?_ ?_)
     · have h1 := real_biUnion_le A (fun a => {x | ¬ Reached K (V₀ : Set _) x a}) hA'
       have h2 : (A.card : ℝ) = (F.card : ℝ) + 1 := by
@@ -340,7 +343,7 @@ theorem stability (hμ : Invariant G μ) (hT : IsWordTreeing μ T) (F : Finset G
       · exact Or.inl (Or.inl h)
       · exact Or.inl (Or.inr h)
       · exact Or.inr h
-    refine lt_of_le_of_lt ((measureReal_mono h1).trans ((measureReal_union_le _ _).trans
+    refine lt_of_le_of_lt ((measureReal_mono (μ := μ) h1).trans ((measureReal_union_le _ _).trans
       (add_le_add ((measureReal_union_le _ _).trans
         (add_le_add hbig (hH' g (Finset.mem_union_left _ hg))))
         (hkept g (Finset.mem_union_left _ hg))))) ?_

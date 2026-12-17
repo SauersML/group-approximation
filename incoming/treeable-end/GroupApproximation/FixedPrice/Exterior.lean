@@ -366,11 +366,11 @@ noncomputable def shift (v : V) : Perm (RowGroup c × Q) where
     y.2 * (q (FreeGroup.mk (eLet (gen c) S (y.1 * (gen c v)⁻¹) (v, true))))⁻¹)
   left_inv y := by
     refine Prod.ext (mul_inv_cancel_right _ _) ?_
-    dsimp only
+    try dsimp only
     rw [mul_inv_cancel_right y.1, mul_inv_cancel_right]
   right_inv y := by
     refine Prod.ext (inv_mul_cancel_right _ _) ?_
-    dsimp only
+    try dsimp only
     rw [inv_mul_cancel_right]
 
 theorem shift_act : ∀ (w : List (V × Bool)) (g : RowGroup c) (k : Q),

@@ -41,9 +41,10 @@ theorem IsCladogram.singleton_mem {S : Finset α} {T : Finset (Finset α)} (h : 
 open Classical in
 /-- All cladograms on the set `S` of leaves. -/
 noncomputable def clads (S : Finset α) : Finset (Finset (Finset α)) :=
-  by classical exact S.powerset.powerset.filter fun T => IsCladogram S T
+  S.powerset.powerset.filter fun T => IsCladogram S T
 
 theorem mem_clads {S : Finset α} {T : Finset (Finset α)} : T ∈ clads S ↔ IsCladogram S T := by
+  classical
   rw [clads, mem_filter]
   exact ⟨fun h => h.2, fun h => ⟨mem_powerset.2 fun C hC => mem_powerset.2 (h.subset C hC), h⟩⟩
 
@@ -219,8 +220,9 @@ theorem isCladogram_join (hA : A ⊆ S) (h₁ : IsCladogram A T₁) (h₂ : IsCl
     · rcases mem_insert.1 hD with rfl | hD
       · exact Or.inl Subset.rfl
       · exact Or.inr (Or.inl (hsub D hD))
-    · rcases mem_insert.1 hD with rfl | hD
-      · exact Or.inl (hsub C ‹C ∈ T₁ ∪ T₂›)
+    · rcases mem_insert.1 hD with hDS | hD
+      · rw [hDS]
+        exact Or.inl (hsub C hC)
       · rcases mem_union.1 hC with hC | hC
         · rcases mem_union.1 hD with hD | hD
           · exact h₁.nested C hC D hD

@@ -1,4 +1,5 @@
 import Mathlib.GroupTheory.Perm.Cycle.Factors
+import Mathlib.Logic.Equiv.Bool
 import Mathlib.Tactic
 
 /-!
@@ -358,7 +359,7 @@ theorem Sph.merge_comp (h : Sph σ α) {x y : D} (ω : D → Bool) (hωσ : ∀ 
 
 /-- Two neighbours `d, σ d` at a vertex can be joined to each other; their old partners are then joined. -/
 theorem Sph.repair (h : Sph σ α) (hinv : ∀ z, α (α z) = z) {d : D} (hd : σ d ≠ d)
-    (hA : α d ≠ d) (hB : α (σ d) ≠ σ d) (hAe : α d ≠ σ d) :
+    (hB : α (σ d) ≠ σ d) (hAe : α d ≠ σ d) :
     Sph σ (swap (σ d) (α d) * (swap d (α (σ d)) * α)) := by
   intro T _ f hσ hα
   have hAB : α d ≠ α (σ d) := fun e => hd (α.injective e).symm
@@ -401,12 +402,12 @@ theorem Sph.repair (h : Sph σ α) (hinv : ∀ z, α (α z) = z) {d : D} (hd : �
 omit [DecidableEq D] in
 /-- A separate edge with both ends at one vertex can be added. -/
 theorem Sph.add_edge (h : Sph σ α) :
-    Sph (Perm.sumCongr σ boolNot) (Perm.sumCongr α boolNot) := by
+    Sph (Perm.sumCongr σ Equiv.boolNot) (Perm.sumCongr α Equiv.boolNot) := by
   classical
   intro T _ f hσ hα
   letI : Fintype (Quotient (Perm.SameCycle.setoid σ)) := Fintype.ofFinite _
   letI : Fintype (Quotient (Perm.SameCycle.setoid (α * σ))) := Fintype.ofFinite _
-  have hV := card_le_nc_of_surjective (Perm.sumCongr σ boolNot)
+  have hV := card_le_nc_of_surjective (Perm.sumCongr σ Equiv.boolNot)
     (Sum.elim (fun z => Sum.inl (cyc σ z)) fun _ => Sum.inr () :
       D ⊕ Bool → Quotient (Perm.SameCycle.setoid σ) ⊕ Unit)
     (by
@@ -418,7 +419,7 @@ theorem Sph.add_edge (h : Sph σ α) :
       · obtain ⟨z, rfl⟩ := Quotient.exists_rep q
         exact ⟨Sum.inl z, rfl⟩
       · exact ⟨Sum.inr true, rfl⟩)
-  have hF := card_le_nc_of_surjective (Perm.sumCongr α boolNot * Perm.sumCongr σ boolNot)
+  have hF := card_le_nc_of_surjective (Perm.sumCongr α Equiv.boolNot * Perm.sumCongr σ Equiv.boolNot)
     (Sum.elim (fun z => Sum.inl (cyc (α * σ) z)) fun b => Sum.inr b :
       D ⊕ Bool → Quotient (Perm.SameCycle.setoid (α * σ)) ⊕ Bool)
     (by

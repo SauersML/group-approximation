@@ -1,2 +1,2 @@
-# ising-walls-count, 2026-12-17 12:29: The number of standard walls of the Ising model
+# ising-walls-count, 2026-12-17 13:01: The number of standard walls of the Ising model
 GroupApproximation.Ising.Walls.Count ColdIsing.Walls.exists_count ColdIsing.Walls.core_connected ColdIsing.Walls.eq_of_core

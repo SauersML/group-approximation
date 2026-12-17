@@ -1,4 +1,5 @@
 import GroupApproximation.FlipWalk.Power.Moves
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 /-!
 # The changes of `psi` get smaller from scale to scale
@@ -459,11 +460,9 @@ theorem root_cross_le (hs : Small K θ l) {k : ℕ} (hk : k < n) :
   have hd := hs.double
   have hK0 : 0 < K := by linarith [hp.K_large]
   have hr : 0 < K ^ (k + 1) := pow_pos hK0 _
-  have hl := hp.l_pos
   have hdrop := drop_psi_nonneg hK0 hp.θ_nonneg hp.θ_le k
   obtain ⟨-, hg2⟩ := up_two_mass_le hs hk
   have hv0 : ∀ s, 0 ≤ up (ex (2 * l) K θ) n (k + 1) s := fun s => (up_pos _ s).le
-  have hm0 : ∀ s, 0 ≤ mass K θ k s := fun s => (mass_pos k s).le
   -- the losses with the weights of the later scales
   obtain ⟨Λ, hΛ⟩ : ∃ Λ : ℝ≥0∞, (mean fun a => mean fun b => ENNReal.ofReal
       (drop (psi K θ k) a b ^ 2 *
@@ -716,7 +715,6 @@ theorem gr_le (hs : Small K θ l) {k : ℕ} (hk : k < n) {κ c : ℝ} (hκ : 0 �
     (hκc : κ * exp (-(K⁻¹ ^ (k + 1) / 16)) ≤ 1 - c) (s : BinaryTree Unit) :
     gr K θ l n k κ s ≤ ENNReal.ofReal (2 / c) := by
   have hK := hs.params.K_large
-  have hq := (inv_pow_bounds hK (k + 1)).1
   have hq2 := (inv_pow_bounds hK (k + 1)).2.2
   refine green_le hs.params (one_le_up_psi hs.double (k + 1))
     ((up_two_le hs (Nat.succ_le_of_lt hk)).trans (ENNReal.ofReal_le_ofReal ?_)) hκ hc hκc s

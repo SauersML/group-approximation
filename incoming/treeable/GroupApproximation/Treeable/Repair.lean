@@ -70,13 +70,10 @@ theorem isLift_position (hT : IsForest T) : IsLift (Gen (good T K V)) (position 
   have hs : IsCocycle (Gen (good T K V)) (position T K V) := isCocycle_coc hf _
   have h1 : IsCocycle (Gen (good T K V)) fun x g => FreeGroup.prod (position T K V x g) := by
     refine ⟨fun {x g h} hx hg => ?_⟩
-    change FreeGroup.prod (position T K V x (g * h))
-      = FreeGroup.prod (position T K V (h • x) g) * FreeGroup.prod (position T K V x h)
     rw [hs.mul hx hg, map_mul]
   have h2 : IsCocycle (Gen (good T K V)) fun (_ : X) (g : G) => g := ⟨fun _ _ => rfl⟩
   refine ⟨hP, hs, fun x g hg => (IsCocycle.eq_on_gen hP h1 h2 (fun x g h => ?_) hg).2⟩
   refine ⟨Gen.edge h, ?_⟩
-  change FreeGroup.prod (position T K V x g) = g
   have h3 : position T K V x g = route K V x g := coc_edge hf _ h
   rw [h3, route, prod_mk_eq]
   exact (pick_spec h.2).2.2
@@ -311,6 +308,7 @@ theorem meas_gen (hact : ∀ g : G, Measurable fun x : X => g • x) {D : X → 
   simp only [gen_iff]
   exact Meas.exists fun w => (meas_allowed hact hD w).and (meas_const _)
 
+omit [Countable G] in
 theorem meas_val {Λ : Type*} [Group Λ] [Countable Λ] (hact : ∀ g : G, Measurable fun x : X => g • x)
     {c : X → G → Λ} (hc : ∀ g, Meas fun x => c x g) (φ : FreeGroup G) :
     Meas fun x => val c x φ := by

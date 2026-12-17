@@ -404,7 +404,6 @@ theorem isForest_tree (h : IsLift P s) : IsForest (tree P s) := by
     rw [h.coc.mul hu hg, pot_lab_smul h hu]
   refine IsForest.of_cocycle h.sub hσ fun x g ht => ⟨ht.2.1, ?_⟩
   obtain ⟨hg1, hg, φ, k, e1, e2⟩ := ht
-  change pot (lab P s x) (s x g) = FreeGroup.of g
   have h1 : pot (lab P s x) φ = 1 := by
     rw [← pot_lab_near h x φ, e1, pot_one]
   have h2 : ¬ s x g = 1 := fun e => hg1 (by rw [← h.prod_eq x g hg, e, map_one])
@@ -413,6 +412,7 @@ theorem isForest_tree (h : IsLift P s) : IsForest (tree P s) := by
 
 /-! #### Measurability -/
 
+omit [MulAction G X] in
 theorem meas_tree [MeasurableSpace X] (hP : ∀ g, Meas fun x => P x g)
     (hs : ∀ g, Meas fun x => s x g) (g : G) : Meas fun x => tree P s x g := by
   have hI : ∀ φ, Meas fun x => φ ∈ places P s x := fun φ =>

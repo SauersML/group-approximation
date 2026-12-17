@@ -185,7 +185,7 @@ theorem sq_le_variance (ψ : BinaryTree Unit → ℝ) (hψ : ∀ t, 0 ≤ ψ t) 
     _ ≤ (∑ x ∈ range (m + 1 + 1) ×ˢ trees (m + 1), (path ψ x.2 x.1 - c x.1) ^ 2) *
         (6 * (((m : ℝ) + 2) * (2 * m + 3) * (m + 1).centralBinom)) :=
       mul_le_mul_of_nonneg_left h3 (sum_nonneg fun x _ => sq_nonneg _)
-    _ = _ := by rw [sum_product]
+    _ = _ := by simp only [sum_product]
 
 end Variance
 

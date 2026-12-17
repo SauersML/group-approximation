@@ -1,5 +1,5 @@
 import GroupApproximation.FlipWalk.Power.Energy
-import GroupApproximation.FlipWalk.Power.Trial
+import GroupApproximation.FlipWalk.Profile
 
 /-!
 # Functions of trees that change little under rotations exist
@@ -316,7 +316,7 @@ theorem profilesExist : ProfilesExist := by
       intro t
       cases t with
       | nil => exact le_rfl
-      | node u a b => exact sq_nonneg _
+      | node _ _ _ => exact sq_nonneg _
     have hi : ∀ t, 0 ≤ inside (psi K θ n) t := fun t => sum_nonneg fun x _ => sq_nonneg _
     refine sum_level_le (fun t => add_nonneg (hi t) (mul_nonneg two_pos.le (hj t))) (by linarith)
       (fun L => (changes_le hs n L).trans (ENNReal.ofReal_le_ofReal ?_)) M

@@ -170,7 +170,8 @@ theorem flip_rotR {l r l' r' : BinaryTree Unit} (i : ℕ)
           rw [mem_chords_node]
           right
           left
-          rw [hsize, show i + (l.numNodes + b.numNodes + 1) + 1 = i + l.numNodes + b.numNodes + 2 by omega] at h1
+          rw [hsize, show i + (l.numNodes + b.numNodes + 1) + 1 =
+            i + l.numNodes + b.numNodes + 2 by omega] at h1
           exact h1
         · refine hkeep d (mem_chords_node.2 (Or.inr (Or.inl hd))) fun e => ?_
           have := chords_bounds _ _ _ hd

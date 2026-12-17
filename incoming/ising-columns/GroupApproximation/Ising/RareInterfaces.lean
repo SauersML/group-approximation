@@ -219,6 +219,13 @@ theorem two_pow_le_exp (n : ℕ) : (2 : ℝ) ^ n ≤ Real.exp n := by
   calc (2 : ℝ) ^ n ≤ Real.exp 1 ^ n := pow_le_pow_left₀ zero_le_two h₁ n
     _ = Real.exp n := by rw [← Real.exp_nat_mul, mul_one]
 
+/-- The interfaces in the class `B`, as a finite set. -/
+theorem exists_lawOf (η : Site d → ZMod 2) (C Λ : Finset (Site d)) (β : ℝ)
+    (B : Finset (Site d) → Prop) : ∃ S ⊆ interfaces η Λ,
+      (∀ U, U ∈ S ↔ U ∈ interfaces η Λ ∧ B U) ∧ lawOf η C Λ β B = ∑ U ∈ S, law η C Λ β U := by
+  classical
+  exact ⟨(interfaces η Λ).filter B, Finset.filter_subset _ _, fun _ ↦ Finset.mem_filter, rfl⟩
+
 /-- **Interfaces with a very large excess are rare.** -/
 theorem lawOf_high_le (hd : 2 ≤ d) (hC : Escapes η C) (hη : NoBubble (bd η))
     (hβ : 8 * (d : ℝ) ≤ β) (n : ℕ) :
@@ -248,10 +255,11 @@ theorem lawOf_high_le (hd : 2 ≤ d) (hC : Escapes η C) (hη : NoBubble (bd η)
       Real.exp ((rim η C).card : ℝ) := fun S hS ↦
     (Finset.sum_le_sum_of_subset_of_nonneg hS fun _ _ _ ↦ pow_nonneg hx _).trans
       ((sum_own_le hd).trans (two_pow_le_exp _))
-  unfold lawOf
-  refine (Finset.sum_le_sum fun U hU ↦ key U (Finset.mem_filter.1 hU).2).trans ?_
+  obtain ⟨S, hS, hmem, e⟩ := exists_lawOf η C C β fun U ↦ cost η C ∅ + n ≤ cost η C U
+  rw [e]
+  refine (Finset.sum_le_sum fun U hU ↦ key U ((hmem U).1 hU).2).trans ?_
   rw [← Finset.mul_sum]
-  refine (mul_le_mul_of_nonneg_left (h₅ _ (Finset.filter_subset _ _)) hK₀).trans (le_of_eq ?_)
+  refine (mul_le_mul_of_nonneg_left (h₅ S hS) hK₀).trans (le_of_eq ?_)
   rw [hK, ← Real.exp_add]
   refine congrArg Real.exp ?_
   ring

@@ -105,10 +105,10 @@ theorem leveled_of_regular {c : Cell k → Col} {x : Cell k} (h : Regular (c x))
 
 /-- **Over no piece of the base does the number of plaquettes grow.** -/
 theorem over_leveled_le {c : Cell k → Col} (hc : ∀ x, IsColumn (c x)) (p : Piece k) :
-    over (leveled c) p ≤ over c p := by
+    platesOver (leveled c) p ≤ platesOver c p := by
   cases p with
   | cell x =>
-    have e : over (leveled c) (Piece.cell x) = 1 := by
+    have e : platesOver (leveled c) (Piece.cell x) = 1 := by
       rw [over_cell]
       change (jumps (flat (height (c x)))).ncard = 1
       rw [jumps_flat, Set.ncard_singleton]
@@ -279,11 +279,11 @@ theorem card_bdry_changed_le (P : Facts k) (hb : IsConfig 0 b) (T : ℤ) :
     · refine Or.inr ⟨?_, h₁⟩
       by_contra h₃
       exact (mem_bdry_changed hb).1 hβ' (iff_of_false h₂ h₃)
-  have h₁ : ∑ p ∈ Q, over (raised T b) p = size b := by
+  have h₁ : ∑ p ∈ Q, platesOver (raised T b) p = size b := by
     rw [size_eq hb hQ]
     exact Finset.sum_congr rfl fun p hp ↦
       over_eq_of_shift P ((hQ p).1 hp) (t := T) fun x _ ↦ rfl
-  have h₂ : ∑ p ∈ Q, over (leveled (raised T b)) p ≤ ∑ p ∈ Q, over (raised T b) p :=
+  have h₂ : ∑ p ∈ Q, platesOver (leveled (raised T b)) p ≤ ∑ p ∈ Q, platesOver (raised T b) p :=
     Finset.sum_le_sum fun p _ ↦ over_leveled_le hu p
   have h₃ : (plaq '' (↑(bdry (changed T b)) : Set (Bond (k + 1)))).ncard =
       (bdry (changed T b)).card := by
@@ -342,7 +342,7 @@ theorem straighten_eq (h : ∀ x ∈ near (bad b), a x = shift T (b x)) {x : Cel
 /-- **Over no piece of the base does the number of plaquettes of the configuration grow.** -/
 theorem over_straighten_le (P : Facts k) (ha : ∀ x, IsColumn (a x))
     (h : ∀ x ∈ near (bad b), a x = shift T (b x)) (p : Piece k) :
-    over (straighten b a) p ≤ over a p := by
+    platesOver (straighten b a) p ≤ platesOver a p := by
   cases p with
   | cell x =>
     by_cases hr : Regular (b x)
@@ -416,7 +416,7 @@ the plaquettes of a configuration are those that touch `Λ` and the others. -/
 theorem cost_add (ha : ∀ x, IsColumn (a x)) (hW : spins η W = spinsOf a) {Q : Finset (Piece k)}
     (hQ : ∀ β ∈ touching Λ, (plaq β).under ∈ Q) :
     cost η Λ W + {q ∈ surface a | q.under ∈ Q ∧ bond q ∉ touching Λ}.ncard =
-      ∑ p ∈ Q, over a p := by
+      ∑ p ∈ Q, platesOver a p := by
   have h01 : ∀ x z, a x z = 0 ∨ a x z = 1 := fun x ↦ (ha x).zero_or_one
   have h₁ : {q ∈ surface a | q.under ∈ Q} =
       plaq '' (↑((touching Λ).filter fun β ↦ bd (spins η W) β ≠ 0) : Set (Bond (k + 1))) ∪
@@ -464,7 +464,7 @@ theorem cost_changed_le (P : Facts k) (hb : IsConfig 0 b) (ha : ∀ x, IsColumn 
       Finset.mem_image_of_mem (fun β ↦ (plaq β).under) hβ⟩
   have h₁ := cost_add ha hW hQ
   have h₂ := cost_add hc hW' hQ
-  have h₃ : ∑ p ∈ Q, over (straighten b a) p ≤ ∑ p ∈ Q, over a p :=
+  have h₃ : ∑ p ∈ Q, platesOver (straighten b a) p ≤ ∑ p ∈ Q, platesOver a p :=
     Finset.sum_le_sum fun p _ ↦ over_straighten_le P ha h p
   have h₄ : {q ∈ surface (straighten b a) | q.under ∈ Q ∧ bond q ∉ touching Λ} =
       {q ∈ surface a | q.under ∈ Q ∧ bond q ∉ touching Λ} := by

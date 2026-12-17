@@ -89,7 +89,6 @@ theorem card_into_insert {T : Finset V} (C : Finset V) {x : V} (hx : x ∉ T) :
       have e2 : π₁ x = π₂ x := congrArg (fun z : (_ : Perm V) × V => z.2) h
       have e3 : y₁ = y₂ := by
         have h3 := congrArg (fun π : Perm V => π x) e1
-        dsimp only at h3
         rwa [Perm.mul_apply, Perm.mul_apply, swap_apply_left, swap_apply_left] at h3
       rw [e2, e3] at e1
       rw [mul_left_cancel e1, e3]

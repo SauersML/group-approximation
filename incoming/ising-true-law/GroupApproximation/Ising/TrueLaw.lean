@@ -37,6 +37,7 @@ theorem lawOf_nonneg (η : Site d → ZMod 2) (C Λ : Finset (Site d)) (β : ℝ
     (B : Finset (Site d) → Prop) : 0 ≤ lawOf η C Λ β B :=
   Finset.sum_nonneg fun U _ ↦ law_nonneg η C Λ β U
 
+open scoped Classical in
 theorem lawOf_add_not (hd : 2 ≤ d) (hΛ : Escapes η Λ) (C : Finset (Site d)) (β : ℝ)
     (B : Finset (Site d) → Prop) :
     lawOf η C Λ β B + lawOf η C Λ β (fun U ↦ ¬ B U) = 1 := by
@@ -326,7 +327,7 @@ theorem escapes_sdiff (hC : Escapes η C) (hD : Escapes η D) (hPD : ∀ x ∈ P
     obtain ⟨i, h⟩ := hD x (hPD x hxP)
     exact ⟨i, h.imp (fun h n ↦ key _ (h n)) fun h n ↦ key _ (h n)⟩
   · have key : ∀ y : Site d, y ∉ C ∧ η y = η x → y ∉ C \ P ∧ η y = η x :=
-      fun y hy ↦ ⟨fun hyC ↦ hy.1 (Finset.mem_sdiff.1 hyC).1, hy.2⟩
+      fun _ hy ↦ ⟨fun hyC ↦ hy.1 (Finset.mem_sdiff.1 hyC).1, hy.2⟩
     obtain ⟨i, h⟩ := hC x hxC
     exact ⟨i, h.imp (fun h n ↦ key _ (h n)) fun h n ↦ key _ (h n)⟩
 
@@ -350,10 +351,10 @@ theorem true_law (hd : 2 ≤ d) (hC : Escapes η C) (hD : Escapes η D) (hDC : D
         law η C C β U ≤ 2 * law η C D β U ∧ law η C D β U ≤ 2 * law η C C β U := by
   -- the two kinds of frozen spins
   obtain ⟨P, hP⟩ : ∃ P : Finset (Site d), ∀ x, x ∈ P ↔ x ∈ C ∧ x ∉ D ∧ η x = 0 :=
-    ⟨(C \ D).filter fun x ↦ η x = 0, fun x ↦ by
+    ⟨(C \ D).filter fun x ↦ η x = 0, fun _ ↦ by
       rw [Finset.mem_filter, Finset.mem_sdiff, and_assoc]⟩
   obtain ⟨M, hM⟩ : ∃ M : Finset (Site d), ∀ x, x ∈ M ↔ x ∈ C ∧ x ∉ D ∧ η x = 1 :=
-    ⟨(C \ D).filter fun x ↦ η x = 1, fun x ↦ by
+    ⟨(C \ D).filter fun x ↦ η x = 1, fun _ ↦ by
       rw [Finset.mem_filter, Finset.mem_sdiff, and_assoc]⟩
   have hcover : ∀ x ∈ C, x ∉ D → x ∈ P ∨ x ∈ M := by
     intro x hx hxD
@@ -465,7 +466,7 @@ theorem sum_sq_mean_le (h₁ : ∑ x ∈ F, p x = 1) (g : Ω → ℝ) (m : ℝ) 
   have e : ∑ x ∈ F, p x * (g x - m) ^ 2 = ∑ x ∈ F, p x * (g x - μ) ^ 2 +
       (2 * (μ - m) * ∑ x ∈ F, p x * g x + (m ^ 2 - μ ^ 2) * ∑ x ∈ F, p x) := by
     rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
-    exact Finset.sum_congr rfl fun x _ ↦ by ring
+    exact Finset.sum_congr rfl fun _ _ ↦ by ring
   rw [e, ← hμ, h₁]
   have h := sq_nonneg (μ - m)
   nlinarith

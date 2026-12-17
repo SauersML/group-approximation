@@ -26,6 +26,16 @@ is the interface.
 * `sum_varOf_le`: the variances, summed over a family of sets `U`, are bounded by the energy.
 * `sum_varOf_interfaces_le`: the mean of the conditional variance, given the interface.
 * `variance_le_of_no_interface`: the whole variance, if the boundary condition is constant.
+
+## What is known
+
+`variance_le_of_no_interface` is a weak Poincaré inequality.  If `n` is a large multiple of the
+logarithm of the number of sites, the constant is a power of this number and the error is small.
+For `d = 2` such an inequality is due to S. Ganguly and R. Gheissari, *Polynomial mixing for 2D
+Ising with plus boundary conditions*, arXiv:2611.31180, Lemma 3.2.  They prove it at every
+temperature below the critical one and for every finite domain, with blocks whose sides are of
+order `log N` and a bound for their relaxation by the cut-width.  Here the proof uses contours
+instead.  It works in every dimension `d ≥ 2`, but only for large `β`.
 -/
 
 set_option autoImplicit false
@@ -90,9 +100,9 @@ theorem sum_through_le (hd : 1 ≤ d) {β : ℝ} (hβ : coldFrom d ≤ β) {S : 
       rw [← exp_neg_coldFrom hd]
       exact Real.exp_le_exp.2 (neg_le_neg hβ)
     have h₂ : (128 * (d : ℝ) ^ 2)⁻¹ = y / 4 := by
-      refine inv_eq_of_eq_inv ?_
-      rw [eq_inv_iff_mul_eq_one₀ (by nlinarith)]
+      refine inv_eq_of_mul_eq_one_right ?_
       linarith
+    rw [h₂] at h₁
     rw [hx]
     linarith
   have hpow : (1 + y) ^ (8 * d) ≤ 2 := by
@@ -120,13 +130,14 @@ theorem sum_through_le (hd : 1 ≤ d) {β : ℝ} (hβ : coldFrom d ≤ β) {S : 
   refine le_trans ?_ hsum
   refine le_trans (Finset.sum_le_sum (g := fun Γ : Finset (Bond d) ↦ x ^ Γ.card) fun Γ _ ↦ ?_)
     (Finset.sum_le_sum_of_subset_of_nonneg (fun Γ hΓ ↦ ?_) fun Γ _ _ ↦ pow_nonneg hx0 _)
-  · have h₁ : (Γ.card : ℝ) ≤ 2 ^ Γ.card := by
-      exact_mod_cast (Nat.lt_two_pow_self (n := Γ.card)).le
+  · have h₀ : Γ.card < 2 ^ Γ.card := Nat.lt_two_pow_self
+    have h₁ : (Γ.card : ℝ) ≤ 2 ^ Γ.card := by exact_mod_cast h₀.le
     have h₂ : Real.exp (-β * Γ.card) = Real.exp (-β) ^ Γ.card := by
       rw [mul_comm, Real.exp_nat_mul]
-    change (Γ.card : ℝ) * Real.exp (-β * Γ.card) ≤ x ^ Γ.card
-    rw [h₂, hx, mul_pow]
-    exact mul_le_mul_of_nonneg_right h₁ (pow_nonneg (Real.exp_pos _).le _)
+    have h₃ : (Γ.card : ℝ) * Real.exp (-β * Γ.card) ≤ x ^ Γ.card := by
+      rw [h₂, hx, mul_pow]
+      exact mul_le_mul_of_nonneg_right h₁ (pow_nonneg (Real.exp_pos _).le _)
+    exact h₃
   · have h := Finset.mem_filter.1 hΓ
     exact Finset.mem_filter.2
       ⟨Finset.mem_powerset.2 (Finset.subset_biUnion_of_mem id h.1), h.2, hS Γ h.1⟩
@@ -142,7 +153,8 @@ theorem sum_long_through_le (hd : 1 ≤ d) {β : ℝ} (hβ : coldFrom d ≤ β)
   rw [Finset.mul_sum]
   refine Finset.sum_le_sum fun Γ hΓ ↦ ?_
   have h := hn Γ (Finset.mem_filter.1 hΓ).1
-  have h₁ : (1 : ℝ) ≤ Γ.card := by exact_mod_cast Nat.one_le_of_lt h
+  have h₀ : 1 ≤ Γ.card := by omega
+  have h₁ : (1 : ℝ) ≤ Γ.card := Nat.one_le_cast.2 h₀
   have h₂ : (n : ℝ) ≤ Γ.card := by exact_mod_cast h.le
   have h₃ : Real.exp (-β * Γ.card) ≤
       Real.exp (-(β - coldFrom d) * n) * Real.exp (-coldFrom d * Γ.card) := by
@@ -212,51 +224,76 @@ theorem places_le (hd : 1 ≤ d) (Λ : Finset (Site d)) {q : ℝ} (hq : 0 ≤ q)
 theorem sum_long_le (hd : 1 ≤ d) {β : ℝ} (hβ : coldFrom d ≤ β) (Λ : Finset (Site d)) (n : ℕ) :
     ∑ Γ ∈ (contours Λ).filter (fun Γ ↦ n < Γ.card), Real.exp (-β * Γ.card) ≤
       Λ.card * Real.exp (-(β - coldFrom d) * n) / 16 := by
-  refine (sum_le_sum_places (T := touching Λ) (fun _ _ ↦ (Real.exp_pos _).le)
-    fun Γ hΓ ↦ ?_).trans (le_trans (Finset.sum_le_sum fun b _ ↦ sum_long_through_le hd hβ
-      (fun Γ hΓ ↦ (mem_contours.1 (Finset.mem_filter.1 hΓ).1).2.2)
-      (fun Γ hΓ ↦ (Finset.mem_filter.1 hΓ).2) b) ?_)
-  · have h := (Finset.mem_filter.1 hΓ).1
-    obtain ⟨b, hb⟩ := (mem_contours.1 h).2.1
-    exact ⟨b, contour_subset h hb, hb⟩
-  · rw [Finset.sum_const, nsmul_eq_mul]
-    exact places_le hd Λ (Real.exp_pos _).le
+  obtain ⟨S, hS⟩ : ∃ S, S = (contours Λ).filter fun Γ ↦ n < Γ.card := ⟨_, rfl⟩
+  have hSc : ∀ Γ ∈ S, Γ ∈ contours Λ ∧ n < Γ.card := by
+    intro Γ hΓ
+    rw [hS] at hΓ
+    exact Finset.mem_filter.1 hΓ
+  have h₁ : ∑ Γ ∈ S, Real.exp (-β * Γ.card) ≤
+      ∑ b ∈ touching Λ, ∑ Γ ∈ S.filter (fun Γ ↦ b ∈ Γ), Real.exp (-β * Γ.card) := by
+    refine sum_le_sum_places (h := fun Γ ↦ Real.exp (-β * Γ.card))
+      (fun _ _ ↦ (Real.exp_pos _).le) fun Γ hΓ ↦ ?_
+    obtain ⟨b, hb⟩ := (mem_contours.1 (hSc Γ hΓ).1).2.1
+    exact ⟨b, contour_subset (hSc Γ hΓ).1 hb, hb⟩
+  have h₂ : ∀ b ∈ touching Λ, ∑ Γ ∈ S.filter (fun Γ ↦ b ∈ Γ), Real.exp (-β * Γ.card) ≤
+      Real.exp (-(β - coldFrom d) * n) * (32 * (d : ℝ) ^ 2)⁻¹ := fun b _ ↦
+    sum_long_through_le hd hβ (fun Γ hΓ ↦ (mem_contours.1 (hSc Γ hΓ).1).2.2)
+      (fun Γ hΓ ↦ (hSc Γ hΓ).2) b
+  rw [← hS]
+  refine (h₁.trans (Finset.sum_le_sum h₂)).trans ?_
+  rw [Finset.sum_const, nsmul_eq_mul]
+  exact places_le hd Λ (Real.exp_pos _).le
 
 /-- **There are not many short contours.** -/
 theorem card_short_le (hd : 1 ≤ d) (Λ : Finset (Site d)) (n : ℕ) :
     (((contours Λ).filter fun Γ ↦ Γ.card ≤ n).card : ℝ) ≤
       Λ.card * Real.exp (coldFrom d * n) / 16 := by
-  have h₁ : (((contours Λ).filter fun Γ ↦ Γ.card ≤ n).card : ℝ) ≤
-      ∑ Γ ∈ (contours Λ).filter (fun Γ ↦ Γ.card ≤ n),
-        Real.exp (coldFrom d * n) * ((Γ.card : ℝ) * Real.exp (-coldFrom d * Γ.card)) := by
-    rw [Finset.card_eq_sum_ones, Nat.cast_sum]
-    refine Finset.sum_le_sum fun Γ hΓ ↦ ?_
-    have h := Finset.mem_filter.1 hΓ
-    have h₂ : (1 : ℝ) ≤ Γ.card := by
-      exact_mod_cast Finset.card_pos.2 (mem_contours.1 h.1).2.1
-    have h₃ : (Γ.card : ℝ) ≤ n := by exact_mod_cast h.2
-    have h₄ : 1 ≤ Real.exp (coldFrom d * n) * Real.exp (-coldFrom d * Γ.card) := by
-      rw [← Real.exp_add]
+  obtain ⟨S, hS⟩ : ∃ S, S = (contours Λ).filter fun Γ ↦ Γ.card ≤ n := ⟨_, rfl⟩
+  have hSc : ∀ Γ ∈ S, Γ ∈ contours Λ ∧ Γ.card ≤ n := by
+    intro Γ hΓ
+    rw [hS] at hΓ
+    exact Finset.mem_filter.1 hΓ
+  obtain ⟨q, hq⟩ : ∃ q : ℝ, q = Real.exp (coldFrom d * n) := ⟨_, rfl⟩
+  have hq0 : 0 ≤ q := by
+    rw [hq]
+    exact (Real.exp_pos _).le
+  have h₁ : ∀ Γ ∈ S, (1 : ℝ) ≤ q * ((Γ.card : ℝ) * Real.exp (-coldFrom d * Γ.card)) := by
+    intro Γ hΓ
+    have h₂ : (1 : ℝ) ≤ Γ.card :=
+      Nat.one_le_cast.2 (Finset.one_le_card.2 (mem_contours.1 (hSc Γ hΓ).1).2.1)
+    have h₃ : (Γ.card : ℝ) ≤ n := Nat.cast_le.2 (hSc Γ hΓ).2
+    have h₄ : 1 ≤ q * Real.exp (-coldFrom d * Γ.card) := by
+      rw [hq, ← Real.exp_add]
       refine Real.one_le_exp ?_
       have h₅ := mul_le_mul_of_nonneg_left h₃ (coldFrom_nonneg hd)
       linarith
-    rw [Nat.cast_one]
-    calc (1 : ℝ) ≤ Γ.card * (Real.exp (coldFrom d * n) * Real.exp (-coldFrom d * Γ.card)) :=
+    calc (1 : ℝ) ≤ Γ.card * (q * Real.exp (-coldFrom d * Γ.card)) :=
           one_le_mul_of_one_le_of_one_le h₂ h₄
-      _ = Real.exp (coldFrom d * n) * ((Γ.card : ℝ) * Real.exp (-coldFrom d * Γ.card)) := by ring
-  refine h₁.trans ?_
-  refine (sum_le_sum_places (T := touching Λ) (fun Γ _ ↦ mul_nonneg (Real.exp_pos _).le
-    (mul_nonneg (Nat.cast_nonneg _) (Real.exp_pos _).le)) fun Γ hΓ ↦ ?_).trans
-      (le_trans (Finset.sum_le_sum fun b _ ↦ ?_) (?_ : ∑ _b ∈ touching Λ,
-        Real.exp (coldFrom d * n) * (32 * (d : ℝ) ^ 2)⁻¹ ≤ _))
-  · have h := (Finset.mem_filter.1 hΓ).1
-    obtain ⟨b, hb⟩ := (mem_contours.1 h).2.1
-    exact ⟨b, contour_subset h hb, hb⟩
-  · rw [← Finset.mul_sum]
+      _ = q * ((Γ.card : ℝ) * Real.exp (-coldFrom d * Γ.card)) := by ring
+  have h₂ : (S.card : ℝ) ≤
+      ∑ Γ ∈ S, q * ((Γ.card : ℝ) * Real.exp (-coldFrom d * Γ.card)) := by
+    have h₃ : (S.card : ℝ) = ∑ _Γ ∈ S, (1 : ℝ) := by
+      rw [Finset.sum_const, nsmul_eq_mul, mul_one]
+    rw [h₃]
+    exact Finset.sum_le_sum h₁
+  have h₃ : ∑ Γ ∈ S, q * ((Γ.card : ℝ) * Real.exp (-coldFrom d * Γ.card)) ≤
+      ∑ b ∈ touching Λ, ∑ Γ ∈ S.filter (fun Γ ↦ b ∈ Γ),
+        q * ((Γ.card : ℝ) * Real.exp (-coldFrom d * Γ.card)) := by
+    refine sum_le_sum_places (h := fun Γ ↦ q * ((Γ.card : ℝ) * Real.exp (-coldFrom d * Γ.card)))
+      (fun _ _ ↦ mul_nonneg hq0 (mul_nonneg (Nat.cast_nonneg _) (Real.exp_pos _).le))
+      fun Γ hΓ ↦ ?_
+    obtain ⟨b, hb⟩ := (mem_contours.1 (hSc Γ hΓ).1).2.1
+    exact ⟨b, contour_subset (hSc Γ hΓ).1 hb, hb⟩
+  have h₄ : ∀ b ∈ touching Λ, ∑ Γ ∈ S.filter (fun Γ ↦ b ∈ Γ),
+      q * ((Γ.card : ℝ) * Real.exp (-coldFrom d * Γ.card)) ≤ q * (32 * (d : ℝ) ^ 2)⁻¹ := by
+    intro b _
+    rw [← Finset.mul_sum]
     exact mul_le_mul_of_nonneg_left (sum_through_le hd le_rfl
-      (fun Γ hΓ ↦ (mem_contours.1 (Finset.mem_filter.1 hΓ).1).2.2) b) (Real.exp_pos _).le
-  · rw [Finset.sum_const, nsmul_eq_mul]
-    exact places_le hd Λ (Real.exp_pos _).le
+      (fun Γ hΓ ↦ (mem_contours.1 (hSc Γ hΓ).1).2.2) b) hq0
+  rw [← hS, ← hq]
+  refine (h₂.trans (h₃.trans (Finset.sum_le_sum h₄))).trans ?_
+  rw [Finset.sum_const, nsmul_eq_mul]
+  exact places_le hd Λ hq0
 
 /-- **The contours that touch a given set of plaquettes**, each with its weight times its size. -/
 theorem sum_touch_le (hd : 1 ≤ d) {β : ℝ} (hβ : coldFrom d ≤ β) {S : Finset (Finset (Bond d))}
@@ -264,19 +301,25 @@ theorem sum_touch_le (hd : 1 ≤ d) {β : ℝ} (hβ : coldFrom d ≤ β) {S : Fi
     ∑ Γ ∈ S.filter (fun Γ ↦ Touch A Γ), (Γ.card : ℝ) * Real.exp (-β * Γ.card) ≤
       A.card / (4 * d) := by
   have hd0 : (0 : ℝ) < d := Nat.cast_pos.2 hd
-  refine (sum_le_sum_places (T := A.biUnion near) (fun Γ _ ↦
-    mul_nonneg (Nat.cast_nonneg _) (Real.exp_pos _).le) fun Γ hΓ ↦ ?_).trans
-      (le_trans (Finset.sum_le_sum fun b _ ↦ sum_through_le hd hβ
-        (fun Γ hΓ ↦ hS Γ (Finset.mem_filter.1 hΓ).1) b) ?_)
-  · obtain ⟨a, ha, b, hb, hab⟩ := (Finset.mem_filter.1 hΓ).2
+  have h₁ : ∑ Γ ∈ S.filter (fun Γ ↦ Touch A Γ), (Γ.card : ℝ) * Real.exp (-β * Γ.card) ≤
+      ∑ b ∈ A.biUnion near, ∑ Γ ∈ (S.filter fun Γ ↦ Touch A Γ).filter (fun Γ ↦ b ∈ Γ),
+        (Γ.card : ℝ) * Real.exp (-β * Γ.card) := by
+    refine sum_le_sum_places (h := fun Γ ↦ (Γ.card : ℝ) * Real.exp (-β * Γ.card))
+      (fun _ _ ↦ mul_nonneg (Nat.cast_nonneg _) (Real.exp_pos _).le) fun Γ hΓ ↦ ?_
+    obtain ⟨a, ha, b, hb, hab⟩ := (Finset.mem_filter.1 hΓ).2
     exact ⟨b, Finset.mem_biUnion.2 ⟨a, ha, hab⟩, hb⟩
-  · rw [Finset.sum_const, nsmul_eq_mul]
-    have h₁ : ((A.biUnion near).card : ℝ) ≤ A.card * (8 * d) := by
-      exact_mod_cast Finset.card_biUnion_le_card_mul A near (8 * d) fun a _ ↦ card_near_le a
-    refine (mul_le_mul_of_nonneg_right h₁ (inv_pos_const hd).le).trans (le_of_eq ?_)
-    have h₂ : (d : ℝ) ≠ 0 := hd0.ne'
-    field_simp
-    ring
+  have h₂ : ∀ b ∈ A.biUnion near, ∑ Γ ∈ (S.filter fun Γ ↦ Touch A Γ).filter (fun Γ ↦ b ∈ Γ),
+      (Γ.card : ℝ) * Real.exp (-β * Γ.card) ≤ (32 * (d : ℝ) ^ 2)⁻¹ := fun b _ ↦
+    sum_through_le hd hβ (fun Γ hΓ ↦ hS Γ (Finset.mem_filter.1 hΓ).1) b
+  refine (h₁.trans (Finset.sum_le_sum h₂)).trans ?_
+  rw [Finset.sum_const, nsmul_eq_mul]
+  have h₃ : ((A.biUnion near).card : ℝ) ≤ A.card * (8 * d) := by
+    exact_mod_cast Finset.card_biUnion_le_card_mul A near (8 * d) fun a _ ↦ card_near_le a
+  refine (mul_le_mul_of_nonneg_right h₃ (inv_pos_const hd).le).trans (le_of_eq ?_)
+  have h₄ : 32 * (d : ℝ) ^ 2 ≠ 0 := (mul_pos (by norm_num) (pow_pos hd0 2)).ne'
+  have h₅ : 4 * (d : ℝ) ≠ 0 := (mul_pos (by norm_num) hd0).ne'
+  rw [← div_eq_mul_inv, div_eq_div_iff h₄ h₅]
+  ring
 
 end Sums
 
@@ -318,7 +361,8 @@ theorem card_bdry (hd : 2 ≤ d) (V : Finset (Site d)) :
     (bdry V).card = ∑ Γ ∈ comps V, Γ.card := by
   have h₁ : ((comps V).biUnion id).card = ∑ Γ ∈ comps V, Γ.card := by
     refine Finset.card_biUnion fun A hA B hB hne ↦ Finset.disjoint_left.2 fun b hb hb' ↦ ?_
-    exact parts_apart near_symm hA hB hne b hb b hb' (near_refl hd b)
+    exact comps_apart (Finset.mem_coe.1 hA) (Finset.mem_coe.1 hB) hne
+      ⟨b, hb, b, hb', near_refl hd b⟩
   rwa [biUnion_comps] at h₁
 
 theorem symmDiff_subset {U V Λ : Finset (Site d)} (hU : U ⊆ Λ) (hV : V ⊆ Λ) :
@@ -463,6 +507,7 @@ noncomputable def farSets (η : Site d → ZMod 2) (Λ U : Finset (Site d)) :
     Finset (Finset (Site d)) :=
   Λ.powerset.filter fun V ↦ Far (bd (spins η U)) (bdry V)
 
+open scoped Classical in
 theorem mem_farSets {U V : Finset (Site d)} :
     V ∈ farSets η Λ U ↔ V ⊆ Λ ∧ Far (bd (spins η U)) (bdry V) := by
   unfold farSets
@@ -623,8 +668,7 @@ theorem varOf_le (hd : 2 ≤ d) (hβ : coldFrom d ≤ β) (hΛ : Escapes η Λ)
   -- the contours of a state, as elements of the type of the contours
   obtain ⟨P, hP⟩ : ∃ P : {V // V ∈ farSets η Λ U} → Finset {Γ // Γ ∈ C},
       ∀ x a, a ∈ P x ↔ a.1 ∈ comps x.1 :=
-    ⟨fun x ↦ Finset.univ.filter fun a ↦ a.1 ∈ comps x.1, fun _ a ↦
-      Finset.mem_filter.trans (and_iff_right (Finset.mem_univ a))⟩
+    ⟨fun x ↦ Finset.univ.filter fun a ↦ a.1 ∈ comps x.1, fun x a ↦ by simp⟩
   obtain ⟨n, hn⟩ : ∃ n : {V // V ∈ farSets η Λ U} → {Γ // Γ ∈ C} → ℕ,
       ∀ x, n x = FiniteMarkov.ind (P x) := ⟨fun x ↦ FiniteMarkov.ind (P x), fun _ ↦ rfl⟩
   have hn1 : ∀ x a, a.1 ∈ comps x.1 → n x a = 1 := by
@@ -677,10 +721,11 @@ theorem varOf_le (hd : 2 ≤ d) (hβ : coldFrom d ≤ β) (hΛ : Escapes η Λ)
     refine ⟨⟨symmDiff x.1 (fill a.1), remove_mem hd hΛ x.2 ha⟩, rfl, (hstep _ _ _).2 ?_⟩
     have h₁ : comps (symmDiff x.1 (fill a.1)) = (comps x.1).erase a.1 :=
       (remove hd hΛ (mem_farSets.1 x.2).1 ha).2.1
-    change a.1 ∉ comps (symmDiff x.1 (fill a.1)) ∧
-      comps x.1 = insert a.1 (comps (symmDiff x.1 (fill a.1)))
-    rw [h₁]
-    exact ⟨Finset.notMem_erase _ _, (Finset.insert_erase ha).symm⟩
+    have h₂ : a.1 ∉ comps (symmDiff x.1 (fill a.1)) ∧
+        comps x.1 = insert a.1 (comps (symmDiff x.1 (fill a.1))) := by
+      rw [h₁]
+      exact ⟨Finset.notMem_erase _ _, (Finset.insert_erase ha).symm⟩
+    exact h₂
   have hdown : ∀ x a, n x a ≠ 0 → ∃ y, n x = n y + Pi.single a 1 := by
     intro x a ha
     have ha' : a.1 ∈ comps x.1 := by
@@ -927,7 +972,7 @@ theorem varOf_le_cut (hd : 2 ≤ d) (hβ : coldFrom d ≤ β) (hΛ : Escapes η 
     have h₁ : 0 < ((comps V).filter fun Γ ↦ n < Γ.card).card :=
       Finset.card_pos.2 ⟨Γ, Finset.mem_filter.2 ⟨hΓ, h⟩⟩
     rw [hT V]
-    exact_mod_cast h₁
+    exact Nat.one_le_cast.2 h₁
   have hUV : ∀ V ∈ farSets η Λ U, symmDiff U V ⊆ Λ := fun V hV ↦
     symmDiff_subset hU (mem_farSets.1 hV).1
   -- the function `k` is constant on the configurations with a long contour
@@ -970,7 +1015,7 @@ theorem varOf_le_cut (hd : 2 ≤ d) (hβ : coldFrom d ≤ β) (hΛ : Escapes η 
           2 * (k (symmDiff U V) - meanOf β η Λ k U) ^ 2 + 2 * (T V * (b - a) ^ 2) := by
         have h₄ := sq_nonneg (f (symmDiff U V) - k (symmDiff U V) -
           (k (symmDiff U V) - meanOf β η Λ k U))
-        nlinarith
+        nlinarith [h₂, h₄]
       have h₅ := mul_le_mul_of_nonneg_left h₃ hp
       linarith
     · rw [hkgood V h]
@@ -1175,9 +1220,10 @@ theorem exists_peeling (m : ℕ) : ∀ V : Finset (Site d), V.card = m → ∃ v
         exact Finset.sum_lt_sum (fun i _ ↦ hxu i)
           ⟨j, Finset.mem_univ j, lt_of_le_of_ne (hxu j) (Ne.symm hj)⟩
       exact absurd (hmax u hu) (not_le.2 h₁)
-    obtain ⟨v₀, hv₀, _, hlow⟩ := ih (V.erase x) (by
-      rw [Finset.card_erase_of_mem hx, hV]
-      rfl)
+    have hcard : (V.erase x).card = m := by
+      have h₁ := Finset.card_erase_of_mem hx
+      omega
+    obtain ⟨v₀, hv₀, _, hlow⟩ := ih (V.erase x) hcard
     obtain ⟨v, hv⟩ : ∃ v : ℕ → Site d, ∀ j, v j = if j < m then v₀ j else x := ⟨_, fun _ ↦ rfl⟩
     have himg : ∀ j ≤ m, (Finset.range j).image v = (Finset.range j).image v₀ := by
       intro j hj
@@ -1369,12 +1415,19 @@ theorem sum_flip_le (hβ : 0 ≤ β) {V : Finset (Site d)} (hV : V ⊆ Λ) (f : 
     intro W
     have h₁ : f W - f (symmDiff W V) = ∑ j ∈ Finset.range m,
         (f (symmDiff W (S j)) - f (symmDiff W (S (j + 1)))) := by
-      rw [Finset.sum_range_sub' (fun j ↦ f (symmDiff W (S j))) m, hS0, hSm]
-      have e : symmDiff W (∅ : Finset (Site d)) = W := symmDiff_bot W
-      rw [e]
-    have h₂ := sq_sum_le_card_mul_sum_sq (s := Finset.range m)
-      (f := fun j ↦ f (symmDiff W (S j)) - f (symmDiff W (S (j + 1))))
-    rw [Finset.card_range] at h₂
+      have e : symmDiff W (S 0) = W := by
+        rw [hS0]
+        exact symmDiff_bot W
+      have h := Finset.sum_range_sub' (fun j ↦ f (symmDiff W (S j))) m
+      calc f W - f (symmDiff W V) = f (symmDiff W (S 0)) - f (symmDiff W (S m)) := by
+            rw [e, hSm]
+        _ = _ := h.symm
+    have h₂ : (∑ j ∈ Finset.range m, (f (symmDiff W (S j)) - f (symmDiff W (S (j + 1))))) ^ 2 ≤
+        m * ∑ j ∈ Finset.range m,
+          (f (symmDiff W (S j)) - f (symmDiff W (S (j + 1)))) ^ 2 := by
+      have h := sq_sum_le_card_mul_sum_sq (s := Finset.range m)
+        (f := fun j ↦ f (symmDiff W (S j)) - f (symmDiff W (S (j + 1))))
+      rwa [Finset.card_range] at h
     rw [h₁]
     refine (mul_le_mul_of_nonneg_left h₂ (prob_pos _).le).trans ?_
     rw [Finset.mul_sum, Finset.mul_sum]
@@ -1640,8 +1693,10 @@ theorem variance_le_of_no_interface (hd : 2 ≤ d) (hβ : coldFrom d ≤ β) (h�
     exact ⟨fun h ↦ h.elim (fun h' ↦ absurd h'.1 (Finset.notMem_empty x)) fun h' ↦ h'.1,
       fun h ↦ Or.inr ⟨h, Finset.notMem_empty x⟩⟩
   have hmass : massOf β η Λ ∅ = 1 := by
+    have h₁ : ∀ V ∈ Λ.powerset, prob β η Λ (symmDiff ∅ V) = prob β η Λ V := fun V _ ↦ by
+      rw [he V]
     unfold massOf
-    rw [hfar, Finset.sum_congr rfl fun V _ ↦ by rw [he V], sum_prob]
+    rw [hfar, Finset.sum_congr rfl h₁, sum_prob]
   have hmean : meanOf β η Λ f ∅ = ∑ W' ∈ Λ.powerset, prob β η Λ W' * f W' := by
     unfold meanOf
     rw [hmass, div_one, hfar]

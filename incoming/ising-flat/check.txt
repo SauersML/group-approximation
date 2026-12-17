@@ -1,0 +1,4 @@
+# ising-flat, 2026-12-17 12:59: Cold Ising model, dimension 3: a flat interface relaxes, from the statements of the parts
+GroupApproximation.Ising.Flat.Reduction ColdIsing.Flat.vari_le_of_close ColdIsing.Flat.vari_le_cut ColdIsing.Flat.vari_le_interfaces ColdIsing.Flat.vari_le_of_pieces ColdIsing.Flat.vari_capped_le
+GroupApproximation.Ising.FlatInterface ColdIsing.Flat.lawsAgree ColdIsing.Flat.surfaceRelaxes_of_pieces ColdIsing.Flat.flatInterface_of_pieces
+GroupApproximation.Ising.Flat.FromPaths ColdIsing.Flat.card_groupsOf_le ColdIsing.Flat.surfaceRelaxes_of_paths ColdIsing.Flat.flatInterface_of_paths

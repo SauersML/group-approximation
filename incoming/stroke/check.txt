@@ -1,4 +1,8 @@
-# stroke, 2026-12-17 12:29: One room is silent, errors small on average: the group
+# stroke, 2026-12-17 12:59: One room is silent, errors small on average: the group
 GroupApproximation.TwoTapes.Silent.Statement GroupApproximation.TwoTapes.Silent.ManyRooms GroupApproximation.TwoTapes.Silent.Family GroupApproximation.TwoTapes.Silent.SilentRooms
 GroupApproximation.TwoTapes.Silent.Litter GroupApproximation.TwoTapes.Silent.litter GroupApproximation.TwoTapes.Silent.brood GroupApproximation.TwoTapes.Silent.child
 GroupApproximation.TwoTapes.Silent.TenLetters GroupApproximation.TwoTapes.Silent.Ten.tenRooms GroupApproximation.TwoTapes.Silent.Ten.tenRooms_c_ne_one GroupApproximation.TwoTapes.Silent.Ten.tenGroup_finitely_presented
+GroupApproximation.TwoTapes.Silent.Lot GroupApproximation.TwoTapes.Silent.exists_good_rooms
+GroupApproximation.TwoTapes.Silent.Rooms GroupApproximation.TwoTapes.Silent.ManyRooms.exists_silentRooms
+GroupApproximation.TwoTapes.Silent.Unbeaten GroupApproximation.TwoTapes.Silent.exists_unbeaten_family
+GroupApproximation.TwoTapes.Silent.ChildFamily GroupApproximation.TwoTapes.Silent.bdd_brood GroupApproximation.TwoTapes.Silent.brood_pairs GroupApproximation.TwoTapes.Silent.lsym_brood GroupApproximation.TwoTapes.Silent.full_child GroupApproximation.TwoTapes.Silent.child_pairs GroupApproximation.TwoTapes.Silent.thin_child

@@ -143,8 +143,8 @@ theorem transport_class (hμ : Invariant G μ) {S : Z → G → Prop} (hS : IsSu
     · have h3 : ¬ S (h⁻¹ • z) h := fun h3 => h2 ((hS.symm_iff z h).1 h3)
       rw [Set.indicator_of_notMem (show h⁻¹ • z ∉ {z | S z h} from h3),
         Set.indicator_of_notMem (show z ∉ {z | S z h⁻¹} from h2), zero_mul, zero_mul]
-  change ∑' h : G, Set.indicator {z | S z h} (1 : Z → ℝ≥0∞) (h⁻¹ • z) *
-      (b (h • h⁻¹ • z) * c (h⁻¹ • z)) = size S z * (b z * c z)
+  refine (?_ : ∑' h : G, Set.indicator {z | S z h} (1 : Z → ℝ≥0∞) (h⁻¹ • z) *
+      (b (h • h⁻¹ • z) * c (h⁻¹ • z)) = size S z * (b z * c z))
   rw [tsum_congr h1, ENNReal.tsum_mul_right, size_eq_tsum]
   congr 1
   exact (Equiv.inv G).tsum_eq fun h => Set.indicator {z | S z h} (1 : Z → ℝ≥0∞) z

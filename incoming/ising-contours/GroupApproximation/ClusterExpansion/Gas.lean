@@ -129,6 +129,7 @@ theorem mob_single (p : P) (c : ℝ) (K : Finset P) :
   rw [Finset.sum_ite_eq']
   exact if_congr (Finset.mem_powerset.trans Finset.singleton_subset_iff) rfl rfl
 
+omit [DecidableEq P] in
 /-- Sums over the subsets with elements that satisfy `s`. -/
 theorem sum_powerset_filter (s : P → Prop) [DecidablePred s] (f : Finset P → ℝ) (S : Finset P) :
     ∑ K ∈ S.powerset, (if ∀ q ∈ K, s q then f K else 0) = ∑ K ∈ (S.filter s).powerset, f K := by
@@ -421,6 +422,7 @@ theorem wt_empty : wt inc w ∅ = 1 := by
 theorem Z_empty : Z inc w ∅ = 1 := by
   rw [Z, Finset.powerset_empty, Finset.sum_singleton, wt_empty]
 
+omit [DecidableRel inc] in
 theorem compat_insert (hs : ∀ p q, inc p q → inc q p) {p : P} {X : Finset P} (hp : p ∉ X) :
     Compat inc (insert p X) ↔ (∀ q ∈ X, q ≠ p ∧ ¬ inc p q) ∧ Compat inc X := by
   constructor
@@ -477,7 +479,8 @@ theorem Z_eq (hs : ∀ p q, inc p q → inc q p) {p : P} {S : Finset P} (hp : p 
       (S.filter fun q ↦ q ≠ p), Finset.mul_sum]
     refine Finset.sum_congr rfl fun X hX ↦ ?_
     rw [wt_insert hs fun h ↦ hp' (Finset.mem_powerset.1 hX h), mul_ite, mul_zero]
-  rw [h₁, Z, Finset.sum_powerset_insert hp', h₂, Z]
+  rw [h₁, Z, Finset.sum_powerset_insert hp', h₂]
+  rfl
 
 end Gas
 
@@ -859,6 +862,7 @@ section Symmetry
 variable {P' : Type*} [DecidableEq P'] {inc : P → P → Prop} [DecidableRel inc] {w : P → ℝ}
   {inc' : P' → P' → Prop} [DecidableRel inc'] {w' : P' → ℝ}
 
+omit [DecidableEq P] [DecidableEq P'] in
 theorem sum_powerset_map (e : P ↪ P') (f : Finset P' → ℝ) (S : Finset P) :
     ∑ K ∈ (S.map e).powerset, f K = ∑ K ∈ S.powerset, f (K.map e) := by
   symm

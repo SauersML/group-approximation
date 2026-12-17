@@ -149,7 +149,7 @@ theorem cost_eq_zero_of_subsingleton [Subsingleton Γ] (a : PMPAction Γ μ) : c
       · rintro rfl
         exact ⟨1, a.act_one x⟩
       · rintro ⟨g, rfl⟩
-        change x = a.act g x
+        refine (?_ : x = a.act g x)
         rw [Subsingleton.elim g 1]
         exact (a.act_one x).symm
   have h2 : graphCost μ (⊥ : SimpleGraph X) = 0 := by

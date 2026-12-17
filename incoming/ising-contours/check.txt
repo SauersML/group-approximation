@@ -1,4 +1,4 @@
-# ising-contours, 2026-12-17 12:06: Cluster expansion of a gas with a hard core, connected sets in graphs, contours of the Ising model in every dimension
+# ising-contours, 2026-12-17 13:00: Cluster expansion of a gas with a hard core, connected sets in graphs, contours of the Ising model in every dimension
 GroupApproximation.ClusterExpansion.LinkedSets LinkedSets.sum_linked_le LinkedSets.card_linked_le LinkedSets.linked_iff LinkedSets.parts_biUnion
 GroupApproximation.ClusterExpansion.Gas PolymerGas.expansion PolymerGas.cluster_eq_zero PolymerGas.Z_union PolymerGas.Z_le PolymerGas.cluster_map
 GroupApproximation.Ising.Grid Contours.exists_potential Contours.eq_of_grad Contours.zero_outside

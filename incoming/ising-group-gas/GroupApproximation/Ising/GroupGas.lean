@@ -303,9 +303,6 @@ theorem cutAbs_le (hD : 1 ≤ D) (hβ : 64 * ((D + 1 : ℕ) : ℝ) ≤ β) {E : 
     cutAbs β (contours Λ) n τ p ≤ 16 * ((D + 1 : ℕ) : ℝ) * ∑ b ∈ visible Λ τ, E b := by
   classical
   have hd : 2 ≤ D + 1 := by omega
-  have hβ₀ : 0 ≤ β := by
-    have h : (0 : ℝ) ≤ ((D + 1 : ℕ) : ℝ) := Nat.cast_nonneg _
-    linarith
   obtain ⟨F, hF⟩ : ∃ F : Finset (Finset (Bond (D + 1))) → ℝ, ∀ K, F K =
       |PolymerGas.cluster Touch (contourWeight β) K| * sizeWeight β K := ⟨_, fun _ ↦ rfl⟩
   have hF₀ : ∀ K, 0 ≤ F K := fun K ↦ by
@@ -340,7 +337,7 @@ theorem cutAbs_le (hD : 1 ≤ D) (hβ : 64 * ((D + 1 : ℕ) : ℝ) ≤ β) {E : 
       exact if_pos ⟨Γ, hΓ, a, ha, hb⟩
     have hfin : |PolymerGas.cluster Touch (contourWeight β) K| ≤ G b K * E b := by
       rw [hGb, hF]
-      exact abs_cluster_le hβ₀ hsize (hE K hlink hpK a haK b hb)
+      exact abs_cluster_le hβ hsize (hE K hlink hpK a haK b hb)
     exact hfin.trans (Finset.single_le_sum (f := fun b ↦ G b K * E b) (hnn K) hvis)
   have hGsum : ∀ b, ∑ K ∈ (contours Λ).powerset, G b K ≤ 16 * ((D + 1 : ℕ) : ℝ) := by
     intro b

@@ -238,6 +238,8 @@ theorem run_sq_add {κ₁ κ₂ κ₃ η : ℝ} (h1 : 0 < κ₁) (h2 : 0 < κ₂
       ENNReal.ofReal (1 + s⁻¹) * stage i (fun t x => ENNReal.ofReal (b t x ^ 2)) := by
     rw [← stage_mul, ← stage_mul, ← stage_add]
     refine stage_le (fun t x htx => (hF t x htx).trans ?_) i
+    change ENNReal.ofReal ((a t x + b t x) ^ 2) ≤ ENNReal.ofReal (1 + s) *
+      ENNReal.ofReal (a t x ^ 2) + ENNReal.ofReal (1 + s⁻¹) * ENNReal.ofReal (b t x ^ 2)
     rw [← ENNReal.ofReal_mul (by positivity), ← ENNReal.ofReal_mul (by positivity),
       ← ENNReal.ofReal_add (by positivity) (by positivity)]
     exact ENNReal.ofReal_le_ofReal (add_sq_le_mul hs _ _)

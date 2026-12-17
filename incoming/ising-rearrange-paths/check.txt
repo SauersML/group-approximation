@@ -1,0 +1,2 @@
+# ising-rearrange-paths, 2026-12-17 13:00: Cold Ising model: a family of labelled paths over a group of walls
+GroupApproximation.Ising.RearrangePaths ColdIsing.RearrangePaths.exists_labelled ColdIsing.RearrangePaths.path_last ColdIsing.RearrangePaths.path_zero ColdIsing.RearrangePaths.cost_path_le ColdIsing.RearrangePaths.mem_path_iff ColdIsing.RearrangePaths.eq_of_carries ColdIsing.RearrangePaths.exists_card_groups_over_le ColdIsing.RearrangePaths.card_labels_le ColdIsing.RearrangePaths.flips_subset

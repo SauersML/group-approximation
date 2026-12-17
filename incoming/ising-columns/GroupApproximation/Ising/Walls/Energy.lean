@@ -146,7 +146,8 @@ theorem three_le_jumps {a : Col} (ha : IsColumn a) (hreg : ¬ Regular a) : 3 ≤
 /-! ## The plaquettes over one piece -/
 
 /-- The number of plaquettes of `c` over the piece `p`. -/
-noncomputable def over (c : Cell k → Col) (p : Piece k) : ℕ := {q ∈ surface c | q.under = p}.ncard
+noncomputable def platesOver (c : Cell k → Col) (p : Piece k) : ℕ :=
+  {q ∈ surface c | q.under = p}.ncard
 
 /-- The number of plaquettes over `p` in the flat configuration: one for a cell, none for a face. -/
 def flatCount : Piece k → ℤ
@@ -187,15 +188,15 @@ theorem fiber_face (c : Cell k → Col) (x : Cell k) (i : Fin k) :
     exact ⟨hz, rfl⟩
 
 theorem over_cell (c : Cell k → Col) (x : Cell k) :
-    over c (Piece.cell x) = (jumps (c x)).ncard := by
-  rw [over, fiber_cell]
+    platesOver c (Piece.cell x) = (jumps (c x)).ncard := by
+  rw [platesOver, fiber_cell]
   refine Set.ncard_image_of_injective _ fun z z' h ↦ ?_
   cases h
   rfl
 
 theorem over_face (c : Cell k → Col) (x : Cell k) (i : Fin k) :
-    over c (Piece.face x i) = {z | c x z ≠ c (x + dir i) z}.ncard := by
-  rw [over, fiber_face]
+    platesOver c (Piece.face x i) = {z | c x z ≠ c (x + dir i) z}.ncard := by
+  rw [platesOver, fiber_face]
   refine Set.ncard_image_of_injective _ fun z z' h ↦ ?_
   cases h
   rfl
@@ -220,7 +221,7 @@ theorem finite_fiber {c : Cell k → Col} (hc : ∀ x, IsColumn (c x)) (p : Piec
 
 /-- Over a good piece there are as many plaquettes as in the flat configuration. -/
 theorem over_of_notMem {c : Cell k → Col} {p : Piece k} (hp : p ∉ bad c) :
-    (over c p : ℤ) = flatCount p := by
+    (platesOver c p : ℤ) = flatCount p := by
   cases p with
   | cell x =>
     have h : Regular (c x) := not_not.1 hp
@@ -237,7 +238,8 @@ theorem over_of_notMem {c : Cell k → Col} {p : Piece k} (hp : p ∉ bad c) :
 /-- If `c` is a vertical shift of `b` near a set that contains `p`, both have equally many
 plaquettes over `p`. -/
 theorem over_eq_of_shift (P : Facts k) {b c : Cell k → Col} {w : Set (Piece k)} {p : Piece k}
-    (hp : p ∈ w) {t : ℤ} (h : ∀ x ∈ near w, c x = shift t (b x)) : over c p = over b p := by
+    (hp : p ∈ w) {t : ℤ} (h : ∀ x ∈ near w, c x = shift t (b x)) :
+    platesOver c p = platesOver b p := by
   cases p with
   | cell x =>
     rw [over_cell, over_cell, h x (P.near_cell hp), jumps_shift, ncard_shift]
@@ -249,7 +251,7 @@ theorem over_eq_of_shift (P : Facts k) {b c : Cell k → Col} {w : Set (Piece k)
 /-! ## The plaquettes over a finite set of pieces -/
 
 theorem ncard_eq_sum_over {c : Cell k → Col} (hc : ∀ x, IsColumn (c x)) (Q : Finset (Piece k)) :
-    {q ∈ surface c | q.under ∈ Q}.ncard = ∑ p ∈ Q, over c p := by
+    {q ∈ surface c | q.under ∈ Q}.ncard = ∑ p ∈ Q, platesOver c p := by
   have hfin : {q ∈ surface c | q.under ∈ Q}.Finite := by
     refine (Q.finite_toSet.biUnion fun p _ ↦ finite_fiber hc p).subset fun q hq ↦ ?_
     exact Set.mem_iUnion₂.2 ⟨q.under, Finset.mem_coe.2 hq.2, hq.1, rfl⟩
@@ -257,7 +259,7 @@ theorem ncard_eq_sum_over {c : Cell k → Col} (hc : ∀ x, IsColumn (c x)) (Q :
     fun _ hq ↦ Finset.mem_coe.2 (hfin.mem_toFinset.1 (Finset.mem_coe.1 hq)).2
   rw [Set.ncard_eq_toFinset_card _ hfin, Finset.card_eq_sum_card_fiberwise H]
   refine Finset.sum_congr rfl fun p hp ↦ ?_
-  rw [over, ← Set.ncard_coe_finset]
+  rw [platesOver, ← Set.ncard_coe_finset]
   refine congrArg Set.ncard ?_
   ext q
   rw [Finset.mem_coe, Finset.mem_filter, hfin.mem_toFinset]
@@ -302,7 +304,7 @@ theorem ncard_irregular {b : Cell k → Col} {Q : Finset (Piece k)} (hQ : ∀ p,
 
 /-- The size of a standard wall is the sum over its bad pieces. -/
 theorem size_eq {b : Cell k → Col} (hb : IsConfig 0 b) {Q : Finset (Piece k)}
-    (hQ : ∀ p, p ∈ Q ↔ p ∈ bad b) : size b = ∑ p ∈ Q, over b p := by
+    (hQ : ∀ p, p ∈ Q ↔ p ∈ bad b) : size b = ∑ p ∈ Q, platesOver b p := by
   rw [← ncard_eq_sum_over hb.column Q, size]
   refine congrArg Set.ncard ?_
   ext q
@@ -311,10 +313,10 @@ theorem size_eq {b : Cell k → Col} (hb : IsConfig 0 b) {Q : Finset (Piece k)}
 /-- **The excess as a sum.**  Over each finite set of pieces that contains the bad ones, the excess
 of `b` is the number of plaquettes minus the number of cells. -/
 theorem excess_eq {b : Cell k → Col} (hb : IsConfig 0 b) {Q : Finset (Piece k)}
-    (hQ : bad b ⊆ ↑Q) : excess b = ∑ p ∈ Q, ((over b p : ℤ) - flatCount p) := by
+    (hQ : bad b ⊆ ↑Q) : excess b = ∑ p ∈ Q, ((platesOver b p : ℤ) - flatCount p) := by
   have hB : ∀ p, p ∈ (finite_bad hb).toFinset ↔ p ∈ bad b := fun p ↦ (finite_bad hb).mem_toFinset
-  have h1 : ∑ p ∈ (finite_bad hb).toFinset, ((over b p : ℤ) - flatCount p) =
-      ∑ p ∈ Q, ((over b p : ℤ) - flatCount p) := by
+  have h1 : ∑ p ∈ (finite_bad hb).toFinset, ((platesOver b p : ℤ) - flatCount p) =
+      ∑ p ∈ Q, ((platesOver b p : ℤ) - flatCount p) := by
     refine Finset.sum_subset (fun p hp ↦ Finset.mem_coe.1 (hQ ((hB p).1 hp))) fun p _ hp ↦ ?_
     rw [over_of_notMem fun h ↦ hp ((hB p).2 h), sub_self]
   rw [← h1, Finset.sum_sub_distrib, ← ncard_irregular hB, excess, size_eq hb hB, Nat.cast_sum]
@@ -340,7 +342,7 @@ theorem two_mul_size_le {b : Cell k → Col} (hb : IsConfig 0 b) :
 
 /-- Over each bad piece there is a plaquette. -/
 theorem one_le_over {b : Cell k → Col} (hb : ∀ x, IsColumn (b x)) {p : Piece k} (hp : p ∈ bad b) :
-    1 ≤ over b p := by
+    1 ≤ platesOver b p := by
   cases p with
   | cell x =>
     have h1 : ¬ Regular (b x) := hp
@@ -371,8 +373,8 @@ theorem notMem_bad_other (P : Facts k) (hb : IsFamily g b₀ F) {b b' : Cell k �
 
 /-- Over each piece the numbers of additional plaquettes add up. -/
 theorem over_compose (P : Facts k) (hb : IsFamily g b₀ F) (p : Piece k) :
-    (over (compose b₀ F) p : ℤ) - flatCount p =
-      ∑ b ∈ insert b₀ F, ((over b p : ℤ) - flatCount p) := by
+    (platesOver (compose b₀ F) p : ℤ) - flatCount p =
+      ∑ b ∈ insert b₀ F, ((platesOver b p : ℤ) - flatCount p) := by
   by_cases h : ∃ b ∈ insert b₀ F, p ∈ bad b
   · obtain ⟨b, hbF, hp⟩ := h
     obtain ⟨w, hw, hpw⟩ := P.exists_wall hp
@@ -394,11 +396,11 @@ theorem ncard_compose (P : Facts k) (hb : IsFamily g b₀ F) {Q : Finset (Piece 
     (hQ : ∀ b ∈ F, bad b ⊆ ↑Q) :
     ({q ∈ surface (compose b₀ F) | q.under ∈ Q}.ncard : ℤ) =
       ({q ∈ surface b₀ | q.under ∈ Q}.ncard : ℤ) + ∑ b ∈ F, excess b := by
-  have h1 : ∑ p ∈ Q, ((over (compose b₀ F) p : ℤ) - flatCount p) =
-      ∑ p ∈ Q, ((over b₀ p : ℤ) - flatCount p) + ∑ b ∈ F, excess b := by
+  have h1 : ∑ p ∈ Q, ((platesOver (compose b₀ F) p : ℤ) - flatCount p) =
+      ∑ p ∈ Q, ((platesOver b₀ p : ℤ) - flatCount p) + ∑ b ∈ F, excess b := by
     rw [Finset.sum_congr rfl fun p _ ↦ over_compose P hb p, Finset.sum_comm,
       Finset.sum_insert (notMem_base P hb)]
-    refine congrArg (fun r : ℤ ↦ (∑ p ∈ Q, ((over b₀ p : ℤ) - flatCount p)) + r)
+    refine congrArg (fun r : ℤ ↦ (∑ p ∈ Q, ((platesOver b₀ p : ℤ) - flatCount p)) + r)
       (Finset.sum_congr rfl fun b hbF ↦ ?_)
     exact (excess_eq (hb.standard b hbF).config (hQ b hbF)).symm
   rw [Finset.sum_sub_distrib, Finset.sum_sub_distrib] at h1

@@ -204,8 +204,6 @@ theorem sum_bin_two (m h : ℕ) (hh : h ≤ m) :
     refine sum_congr rfl fun k _ => ?_
     rw [← mul_sum, map_sum]
     congr 1
-    refine sum_congr rfl fun t _ => ?_
-    rw [bin, bin, Polynomial.C_eq_natCast]
   have hr : ∑ k ∈ range (m + 1), (Polynomial.X : Polynomial ℝ) ^ k *
         (Polynomial.C B - Polynomial.C A +
           Polynomial.C b * ((k : Polynomial ℝ) * ((m : Polynomial ℝ) - k))) =
@@ -472,8 +470,11 @@ theorem sum_lam_path_le (ψ : BinaryTree Unit → ℝ) (hψ : ∀ t, 0 ≤ ψ t)
   obtain ⟨i, j⟩ := ij
   rw [mem_antidiagonal] at hij
   dsimp only at hij ⊢
-  set W : ℝ := ∑ t ∈ trees i, ψ t with hW
-  have hW0 : 0 ≤ W := sum_nonneg fun t _ => hψ t
+  obtain ⟨W, hW⟩ : ∃ W : ℝ, W = ∑ t ∈ trees i, ψ t := ⟨_, rfl⟩
+  rw [← hW]
+  have hW0 : 0 ≤ W := by
+    rw [hW]
+    exact sum_nonneg fun t _ => hψ t
   have hsq : PowerSeries.coeff j (series (Polynomial.X : Polynomial ℝ) (bin 0) ^ (0 + 2)) =
       ∑ ab ∈ antidiagonal j, ((catalan ab.1 : Polynomial ℝ) *
         ∑ h ∈ range (ab.1 + 1), (Polynomial.X : Polynomial ℝ) ^ h) *

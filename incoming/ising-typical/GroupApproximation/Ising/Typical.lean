@@ -205,9 +205,10 @@ theorem IsRare.mass_mem_ge_le (h : IsRare F p fam 𝒳 a) {t : X → ℝ} (ht : 
   have h2 : mass F p (fun ω ↦ G₀ ∈ fam ω ∧ s ≤ ∑ G ∈ fam ω, t G) ≤
       mass F p (fun ω ↦ s + r ≤ ∑ G ∈ fam ω, (t G + if G = G₀ then r else 0)) := by
     refine mass_mono h.nonneg fun ω _ hω ↦ ?_
-    change s + r ≤ ∑ G ∈ fam ω, (t G + if G = G₀ then r else 0)
-    rw [sum_add_distrib, sum_ite_eq' (fam ω) G₀ fun _ ↦ r, if_pos hω.1]
-    linarith [hω.2]
+    have h3 : s + r ≤ ∑ G ∈ fam ω, (t G + if G = G₀ then r else 0) := by
+      rw [sum_add_distrib, sum_ite_eq' (fam ω) G₀ fun _ ↦ r, if_pos hω.1]
+      linarith [hω.2]
+    exact h3
   refine h2.trans (h1.trans (mul_le_mul_of_nonneg_right (Real.exp_le_exp.2 ?_) h.total_nonneg))
   have h3 : ∑ G ∈ 𝒳, (Real.exp (t G + if G = G₀ then r else 0) - 1) * a G ≤
       ∑ G ∈ 𝒳, ((Real.exp (t G) - 1) * a G +
@@ -236,22 +237,22 @@ structure Setting (X C : Type*) where
   /-- the size of a group -/
   size : X → ℕ
   /-- how much of the group `G` lies over the cell `v` or next to it -/
-  over : X → C → ℕ
+  amount : X → C → ℕ
   /-- the group `G` covers or surrounds the cell `u` -/
   around : C → X → Prop
   /-- how much a wall over `v` counts for the cell `u`, for instance `exp (-dist u v)` -/
   near : C → C → ℝ
   /-- a bound for the rows and the columns of `near` -/
   A : ℝ
-  /-- a bound for `over`, in terms of the size -/
+  /-- a bound for `amount`, in terms of the size -/
   K : ℝ
   A_pos : 0 < A
   K_pos : 0 < K
   near_nonneg : ∀ u v, 0 ≤ near u v
   sum_near_le : ∀ (u : C) (U : Finset C), ∑ v ∈ U, near u v ≤ A
   sum_near_le' : ∀ (v : C) (U : Finset C), ∑ u ∈ U, near u v ≤ A
-  sum_over_le : ∀ G ∈ groups, ∑ v ∈ cells, (over G v : ℝ) ≤ K * size G
-  exists_over : ∀ G ∈ groups, ∃ v ∈ cells, over G v ≠ 0
+  sum_amount_le : ∀ G ∈ groups, ∑ v ∈ cells, (amount G v : ℝ) ≤ K * size G
+  exists_amount : ∀ G ∈ groups, ∃ v ∈ cells, amount G v ≠ 0
 
 namespace Setting
 
@@ -266,18 +267,18 @@ open scoped Classical in
 cell add up to at most `1`, and so do those of all groups that cover or surround it. -/
 structure FewGroups (b : ℝ) : Prop where
   over_le : ∀ v ∈ S.cells,
-    ∑ G ∈ S.groups, (if S.over G v = 0 then 0 else S.activity (b / 2) G) ≤ 1
+    ∑ G ∈ S.groups, (if S.amount G v = 0 then 0 else S.activity (b / 2) G) ≤ 1
   around_le : ∀ u ∈ S.cells,
     ∑ G ∈ S.groups, (if S.around u G then S.activity (b / 2) G else 0) ≤ 1
 
 /-- What the group `G` adds to the load of `J`. -/
 noncomputable def pull (J : Finset C) (G : X) : ℝ :=
-  ∑ u ∈ J, ∑ v ∈ S.cells, (S.over G v : ℝ) * S.near u v
+  ∑ u ∈ J, ∑ v ∈ S.cells, (S.amount G v : ℝ) * S.near u v
 
 /-- The *load* of the set `J` of cells: how much is seen from `J` if the groups in `𝒯` are present.
 Each cell counts at least `1`. -/
 noncomputable def load (𝒯 : Finset X) (J : Finset C) : ℝ :=
-  ∑ u ∈ J, ∑ v ∈ S.cells, (1 + ∑ G ∈ 𝒯, (S.over G v : ℝ)) * S.near u v
+  ∑ u ∈ J, ∑ v ∈ S.cells, (1 + ∑ G ∈ 𝒯, (S.amount G v : ℝ)) * S.near u v
 
 /-- The constant in front of the bound for the load. -/
 noncomputable def c : ℝ :=
@@ -285,7 +286,7 @@ noncomputable def c : ℝ :=
 
 /-- The cells over which, or next to which, there are walls of `G`. -/
 def support (G : X) : Finset C :=
-  S.cells.filter fun v ↦ S.over G v ≠ 0
+  S.cells.filter fun v ↦ S.amount G v ≠ 0
 
 open scoped Classical in
 /-- **Typical families.**  All groups are small, the groups around each cell are small together, and
@@ -325,7 +326,7 @@ theorem load_le_add (𝒯 : Finset X) (J : Finset C) :
     S.load 𝒯 J ≤ S.A * #J + ∑ G ∈ 𝒯, S.pull J G := by
   have h1 : S.load 𝒯 J = ∑ u ∈ J, ∑ v ∈ S.cells, S.near u v + ∑ G ∈ 𝒯, S.pull J G := by
     have h2 : ∑ G ∈ 𝒯, S.pull J G =
-        ∑ u ∈ J, ∑ v ∈ S.cells, (∑ G ∈ 𝒯, (S.over G v : ℝ)) * S.near u v := by
+        ∑ u ∈ J, ∑ v ∈ S.cells, (∑ G ∈ 𝒯, (S.amount G v : ℝ)) * S.near u v := by
       simp only [pull, sum_mul]
       rw [sum_comm]
       exact sum_congr rfl fun u _ ↦ sum_comm
@@ -339,30 +340,30 @@ theorem load_le_add (𝒯 : Finset X) (J : Finset C) :
   rw [h1]
   linarith
 
-theorem over_le_size {G : X} (hG : G ∈ S.groups) {v : C} (hv : v ∈ S.cells) :
-    (S.over G v : ℝ) ≤ S.K * S.size G :=
-  (single_le_sum (f := fun v ↦ (S.over G v : ℝ)) (fun _ _ ↦ Nat.cast_nonneg _) hv).trans
-    (S.sum_over_le G hG)
+theorem amount_le_size {G : X} (hG : G ∈ S.groups) {v : C} (hv : v ∈ S.cells) :
+    (S.amount G v : ℝ) ≤ S.K * S.size G :=
+  (single_le_sum (f := fun v ↦ (S.amount G v : ℝ)) (fun _ _ ↦ Nat.cast_nonneg _) hv).trans
+    (S.sum_amount_le G hG)
 
 theorem pull_le {G : X} (hG : G ∈ S.groups) (J : Finset C) :
     S.pull J G ≤ S.A * S.K * S.size G := by
-  have h1 : S.pull J G = ∑ v ∈ S.cells, (S.over G v : ℝ) * ∑ u ∈ J, S.near u v := by
+  have h1 : S.pull J G = ∑ v ∈ S.cells, (S.amount G v : ℝ) * ∑ u ∈ J, S.near u v := by
     simp only [pull, mul_sum]
     exact sum_comm
-  have h2 : ∑ v ∈ S.cells, (S.over G v : ℝ) * ∑ u ∈ J, S.near u v ≤
-      ∑ v ∈ S.cells, (S.over G v : ℝ) * S.A :=
+  have h2 : ∑ v ∈ S.cells, (S.amount G v : ℝ) * ∑ u ∈ J, S.near u v ≤
+      ∑ v ∈ S.cells, (S.amount G v : ℝ) * S.A :=
     sum_le_sum fun v _ ↦ mul_le_mul_of_nonneg_left (S.sum_near_le' v J) (Nat.cast_nonneg _)
-  have h3 : (∑ v ∈ S.cells, (S.over G v : ℝ)) * S.A ≤ S.K * S.size G * S.A :=
-    mul_le_mul_of_nonneg_right (S.sum_over_le G hG) S.A_pos.le
+  have h3 : (∑ v ∈ S.cells, (S.amount G v : ℝ)) * S.A ≤ S.K * S.size G * S.A :=
+    mul_le_mul_of_nonneg_right (S.sum_amount_le G hG) S.A_pos.le
   rw [← sum_mul] at h2
   rw [h1]
   linarith
 
 /-- The walls over one cell, in the mean. -/
-theorem sum_over_mul_le {b : ℝ} (hb : 4 ≤ b) (hS : S.FewGroups b) {v : C} (hv : v ∈ S.cells) :
-    ∑ G ∈ S.groups, (S.over G v : ℝ) * S.activity (3 * b / 4) G ≤ S.K := by
-  have h1 : ∀ G ∈ S.groups, (S.over G v : ℝ) * S.activity (3 * b / 4) G ≤
-      S.K * if S.over G v = 0 then 0 else S.activity (b / 2) G := by
+theorem sum_amount_mul_le {b : ℝ} (hb : 4 ≤ b) (hS : S.FewGroups b) {v : C} (hv : v ∈ S.cells) :
+    ∑ G ∈ S.groups, (S.amount G v : ℝ) * S.activity (3 * b / 4) G ≤ S.K := by
+  have h1 : ∀ G ∈ S.groups, (S.amount G v : ℝ) * S.activity (3 * b / 4) G ≤
+      S.K * if S.amount G v = 0 then 0 else S.activity (b / 2) G := by
     intro G hG
     split_ifs with h0
     · rw [h0, Nat.cast_zero, zero_mul, mul_zero]
@@ -381,9 +382,9 @@ theorem sum_over_mul_le {b : ℝ} (hb : 4 ≤ b) (hS : S.FewGroups b) {v : C} (h
         congr 1
         ring
       have h4 := S.activity_pos (b / 2) G
-      calc (S.over G v : ℝ) * S.activity (3 * b / 4) G
+      calc (S.amount G v : ℝ) * S.activity (3 * b / 4) G
           ≤ S.K * S.size G * S.activity (3 * b / 4) G :=
-            mul_le_mul_of_nonneg_right (S.over_le_size hG hv) (S.activity_pos _ G).le
+            mul_le_mul_of_nonneg_right (S.amount_le_size hG hv) (S.activity_pos _ G).le
         _ = S.K * (S.size G * Real.exp (-(b / 4 * S.size G))) * S.activity (b / 2) G := by
             rw [h3]
             ring
@@ -399,20 +400,20 @@ theorem sum_pull_mul_le {b : ℝ} (hb : 4 ≤ b) (hS : S.FewGroups b) (J : Finse
     ∑ G ∈ S.groups, S.pull J G * S.activity (3 * b / 4) G ≤ S.A * S.K * #J := by
   have h1 : ∑ G ∈ S.groups, S.pull J G * S.activity (3 * b / 4) G =
       ∑ u ∈ J, ∑ v ∈ S.cells,
-        S.near u v * ∑ G ∈ S.groups, (S.over G v : ℝ) * S.activity (3 * b / 4) G := by
+        S.near u v * ∑ G ∈ S.groups, (S.amount G v : ℝ) * S.activity (3 * b / 4) G := by
     simp only [pull, sum_mul, mul_sum]
     rw [sum_comm]
     refine sum_congr rfl fun u _ ↦ ?_
     rw [sum_comm]
     exact sum_congr rfl fun v _ ↦ sum_congr rfl fun G _ ↦ by ring
   have h2 : ∀ u ∈ J, ∑ v ∈ S.cells,
-      S.near u v * ∑ G ∈ S.groups, (S.over G v : ℝ) * S.activity (3 * b / 4) G ≤ S.A * S.K := by
+      S.near u v * ∑ G ∈ S.groups, (S.amount G v : ℝ) * S.activity (3 * b / 4) G ≤ S.A * S.K := by
     intro u _
     have h3 : ∑ v ∈ S.cells,
-        S.near u v * ∑ G ∈ S.groups, (S.over G v : ℝ) * S.activity (3 * b / 4) G ≤
+        S.near u v * ∑ G ∈ S.groups, (S.amount G v : ℝ) * S.activity (3 * b / 4) G ≤
           ∑ v ∈ S.cells, S.near u v * S.K :=
       sum_le_sum fun v hv ↦
-        mul_le_mul_of_nonneg_left (S.sum_over_mul_le hb hS hv) (S.near_nonneg u v)
+        mul_le_mul_of_nonneg_left (S.sum_amount_mul_le hb hS hv) (S.near_nonneg u v)
     rw [← sum_mul] at h3
     exact h3.trans (mul_le_mul_of_nonneg_right (S.sum_near_le u S.cells) S.K_pos.le)
   rw [h1]
@@ -579,15 +580,15 @@ theorem mass_around_le {b : ℝ} (hb : 4 ≤ b) (hS : S.FewGroups b)
 /-- All groups together, at half the inverse temperature. -/
 theorem sum_activity_le {b : ℝ} (hS : S.FewGroups b) :
     ∑ G ∈ S.groups, S.activity (b / 2) G ≤ #S.cells := by
-  have h0 : ∀ G v, (0 : ℝ) ≤ if S.over G v = 0 then 0 else S.activity (b / 2) G := by
+  have h0 : ∀ G v, (0 : ℝ) ≤ if S.amount G v = 0 then 0 else S.activity (b / 2) G := by
     intro G v
     split_ifs
     · exact le_rfl
     · exact (S.activity_pos _ G).le
   have h1 : ∑ G ∈ S.groups, S.activity (b / 2) G ≤
-      ∑ G ∈ S.groups, ∑ v ∈ S.cells, if S.over G v = 0 then 0 else S.activity (b / 2) G := by
+      ∑ G ∈ S.groups, ∑ v ∈ S.cells, if S.amount G v = 0 then 0 else S.activity (b / 2) G := by
     refine sum_le_sum fun G hG ↦ ?_
-    obtain ⟨v, hv, h2⟩ := S.exists_over G hG
+    obtain ⟨v, hv, h2⟩ := S.exists_amount G hG
     have h3 := single_le_sum (fun v _ ↦ h0 G v) hv
     rwa [if_neg h2] at h3
   rw [sum_comm] at h1

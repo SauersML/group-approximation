@@ -383,13 +383,13 @@ theorem isLeveled_seq {V : Type*} [MulAction (FA N) V] {π : V → Seq N}
     rw [inv_smul_smul, h100, flipT_eq_succ]
   refine ⟨fun k x hk i hi => ?_, fun k x hk => ?_, fun k x hk i hi => ?_, fun k x hk => ?_,
     fun y h => ?_, fun y k k' h h' => ?_⟩
-  · change lev (π (elU k i • x)) < lev (π (elU k 99 • x))
+  · refine (?_ : lev (π (elU k i • x)) < lev (π (elU k 99 • x)))
     rw [hU k i x (by omega), h99, lev_shiftS_of_ne (hgood x) hk]
     omega
-  · change levT (π (elU k 100 • x)) < lev (π (elU k 99 • x))
+  · refine (?_ : levT (π (elU k 100 • x)) < lev (π (elU k 99 • x)))
     rw [h100, h99, lev_shiftS_of_ne (hgood x) hk]
     exact Nat.lt_succ_of_le (levT_flipT_le k _)
-  · change lev (π (elU k i • x)) < levT (π (elU k 100 • x))
+  · refine (?_ : lev (π (elU k i • x)) < levT (π (elU k 100 • x)))
     have hk' : π x 1 = 0 := hk
     rw [h100, levT_flipT_of_eq k hk']
     by_cases h : i ≤ 98
@@ -398,7 +398,7 @@ theorem isLeveled_seq {V : Type*} [MulAction (FA N) V] {π : V → Seq N}
     · obtain rfl : i = 99 := by omega
       rw [h99, lev_shiftS_of_eq hk']
       exact Nat.succ_pos _
-  · change lev (π (elU k 99 • x)) = 0
+  · refine (?_ : lev (π (elU k 99 • x)) = 0)
     rw [h99, lev_shiftS_of_eq hk]
   · have h1 : π y 1 ≠ 0 := fun h2 => h (levT_eq_zero.2 h2)
     obtain ⟨k, hk⟩ := Fin.exists_succ_eq.2 h1

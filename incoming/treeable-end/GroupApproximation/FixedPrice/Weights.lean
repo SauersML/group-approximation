@@ -416,7 +416,7 @@ theorem IsPic.rotate {u v : List D} {rest : List (List D)}
       exact (h.cyc _ List.mem_cons_self).rot
     · exact h.cyc r (List.mem_cons_of_mem _ hr)
 
-theorem bar_injective : Function.Injective (bar : A × Bool → A × Bool) := fun x y h => by
+theorem bar_injective : Function.Injective (bar : A × Bool → A × Bool) := fun x _ h => by
   rw [← bar_bar x, h, bar_bar]
 
 theorem invRev_eq (l : List (A × Bool)) : FreeGroup.invRev l = (l.map bar).reverse := rfl

@@ -1,4 +1,4 @@
-# loops-flow, 2026-12-17 12:59: Endless loops: hulls, routes and the decaying unit flow (after OpenAI, Apache-2.0), for checking
+# loops-flow, 2026-12-17 13:01: Endless loops: hulls, routes and the decaying unit flow (after OpenAI, Apache-2.0), for checking
 GroupApproximation.Stirring.Heisenberg.LatticeSteps
 GroupApproximation.Stirring.Heisenberg.LatticePaths OAI.Heisenberg.Geometry.finite_obstacle_connection
 GroupApproximation.Stirring.Heisenberg.LatticeCuts OAI.Heisenberg.Geometry.local_connectivity

@@ -27,7 +27,7 @@ variable {k : ℕ}
 
 /-! ## 1. Cylinders -/
 
-theorem mem_cylinder {Q : Finset (Site k)} {p q : ℕ} {x : Site (k + 1)} :
+private theorem mem_cylinder {Q : Finset (Site k)} {p q : ℕ} {x : Site (k + 1)} :
     x ∈ cylinder Q p q ↔ (-(p : ℤ) ≤ x 0 ∧ x 0 < q) ∧ Fin.tail x ∈ Q := by
   unfold cylinder
   rw [Finset.mem_image]
@@ -47,13 +47,13 @@ theorem mem_cylinder {Q : Finset (Site k)} {p q : ℕ} {x : Site (k + 1)} :
       Fin.cons_self_tail x⟩
 
 /-- A vertical shift does not change the place in the base. -/
-theorem tail_add_single (x : Site (k + 1)) (m : ℤ) :
+private theorem tail_add_single (x : Site (k + 1)) (m : ℤ) :
     (Fin.tail (x + (Pi.single 0 m : Site (k + 1))) : Site k) = Fin.tail x :=
   funext fun i ↦ add_single_ne x (Fin.succ_ne_zero i) m
 
 /-- **From each site outside a cylinder a vertical line leads to infinity outside**, and the flat
 ground state does not change on it. -/
-theorem escapes_cylinder (Q : Finset (Site k)) (p q : ℕ) :
+private theorem escapes_cylinder (Q : Finset (Site k)) (p q : ℕ) :
     Escapes (ground k) (cylinder Q p q) := by
   intro x hx
   refine ⟨0, ?_⟩
@@ -75,14 +75,15 @@ theorem escapes_cylinder (Q : Finset (Site k)) (p q : ℕ) :
       unfold ground
       rw [add_single_same, if_pos h₁, if_pos h₀]
 
-theorem card_cylinder_le (Q : Finset (Site k)) (p q : ℕ) :
+private theorem card_cylinder_le (Q : Finset (Site k)) (p q : ℕ) :
     (cylinder Q p q).card ≤ (p + q) * Q.card := by
   unfold cylinder
   refine Finset.card_image_le.trans (le_of_eq ?_)
   have h : ((q : ℤ) - -(p : ℤ)).toNat = p + q := by omega
   rw [Finset.card_product, Int.card_Ico, h]
 
-theorem card_base_le {L H M : ℕ} {Q : Finset (Site k)} (h : Sizes k L H M Q) : Q.card ≤ H := by
+private theorem card_base_le {L H M : ℕ} {Q : Finset (Site k)} (h : Sizes k L H M Q) :
+    Q.card ≤ H := by
   refine (Finset.card_le_card h.base).trans (le_trans (le_of_eq ?_) h.long)
   have e : ((L : ℤ) + 1 - 1).toNat = L := by omega
   unfold cube
@@ -90,7 +91,8 @@ theorem card_base_le {L H M : ℕ} {Q : Finset (Site k)} (h : Sizes k L H M Q) :
 
 /-! ## 2. The large clusters are negligible -/
 
-theorem tail_small {D β H m : ℝ} (hD : 1 ≤ D) (hH : 1 ≤ H) (hβ : 312 * D ≤ β) (hm : H / 4 ≤ m) :
+private theorem tail_small {D β H m : ℝ} (hD : 1 ≤ D) (hH : 1 ≤ H) (hβ : 312 * D ≤ β)
+    (hm : H / 4 ≤ m) :
     4 * D * (2 * H * H) * Real.exp (-(β - 24 * D) * m) ≤ Real.exp (-(β * H / 8)) := by
   have h₁ : H * H ≤ 4 * Real.exp H := by
     have h := Real.add_one_le_exp (H / 2)
@@ -126,12 +128,15 @@ theorem tail_small {D β H m : ℝ} (hD : 1 ≤ D) (hH : 1 ≤ H) (hβ : 312 * D
 
 /-! ## 3. The two laws agree -/
 
-theorem clusterSum_eq (β : ℝ) (Λ : Finset (Site (k + 1))) (n : ℕ) (U : Finset (Site (k + 1))) :
+private theorem clusterSum_eq (β : ℝ) (Λ : Finset (Site (k + 1))) (n : ℕ)
+    (U : Finset (Site (k + 1))) :
     clusterSum β Λ n U = nearSum β Λ n (bd (spins (ground k) U)) := by
+  classical
   unfold clusterSum nearSum
   exact Finset.sum_congr (Finset.ext fun K ↦ by simp only [Finset.mem_filter]) fun _ _ ↦ rfl
 
-theorem surfaceWeight_eq (β : ℝ) (Q : Finset (Site k)) (H : ℕ) (U : Finset (Site (k + 1))) :
+private theorem surfaceWeight_eq (β : ℝ) (Q : Finset (Site k)) (H : ℕ)
+    (U : Finset (Site (k + 1))) :
     surfaceWeight β Q H U = Real.exp (-(β * ((cost (ground k) (cylinder Q H H) U : ℝ) -
       cost (ground k) (cylinder Q H H) ∅) +
         nearSum β (cylinder Q H H) (H / 4) (bd (spins (ground k) U)))) := by

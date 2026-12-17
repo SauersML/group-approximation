@@ -26,6 +26,16 @@ is the interface.
 * `sum_varOf_le`: the variances, summed over a family of sets `U`, are bounded by the energy.
 * `sum_varOf_interfaces_le`: the mean of the conditional variance, given the interface.
 * `variance_le_of_no_interface`: the whole variance, if the boundary condition is constant.
+
+## What is known
+
+`variance_le_of_no_interface` is a weak Poincaré inequality.  If `n` is a large multiple of the
+logarithm of the number of sites, the constant is a power of this number and the error is small.
+For `d = 2` such an inequality is due to S. Ganguly and R. Gheissari, *Polynomial mixing for 2D
+Ising with plus boundary conditions*, arXiv:2611.31180, Lemma 3.2.  They prove it at every
+temperature below the critical one and for every finite domain, with blocks whose sides are of
+order `log N` and a bound for their relaxation by the cut-width.  Here the proof uses contours
+instead.  It works in every dimension `d ≥ 2`, but only for large `β`.
 -/
 
 set_option autoImplicit false
@@ -124,9 +134,10 @@ theorem sum_through_le (hd : 1 ≤ d) {β : ℝ} (hβ : coldFrom d ≤ β) {S : 
     have h₁ : (Γ.card : ℝ) ≤ 2 ^ Γ.card := by exact_mod_cast h₀.le
     have h₂ : Real.exp (-β * Γ.card) = Real.exp (-β) ^ Γ.card := by
       rw [mul_comm, Real.exp_nat_mul]
-    change (Γ.card : ℝ) * Real.exp (-β * Γ.card) ≤ x ^ Γ.card
-    rw [h₂, hx, mul_pow]
-    exact mul_le_mul_of_nonneg_right h₁ (pow_nonneg (Real.exp_pos _).le _)
+    have h₃ : (Γ.card : ℝ) * Real.exp (-β * Γ.card) ≤ x ^ Γ.card := by
+      rw [h₂, hx, mul_pow]
+      exact mul_le_mul_of_nonneg_right h₁ (pow_nonneg (Real.exp_pos _).le _)
+    exact h₃
   · have h := Finset.mem_filter.1 hΓ
     exact Finset.mem_filter.2
       ⟨Finset.mem_powerset.2 (Finset.subset_biUnion_of_mem id h.1), h.2, hS Γ h.1⟩
@@ -496,6 +507,7 @@ noncomputable def farSets (η : Site d → ZMod 2) (Λ U : Finset (Site d)) :
     Finset (Finset (Site d)) :=
   Λ.powerset.filter fun V ↦ Far (bd (spins η U)) (bdry V)
 
+open scoped Classical in
 theorem mem_farSets {U V : Finset (Site d)} :
     V ∈ farSets η Λ U ↔ V ⊆ Λ ∧ Far (bd (spins η U)) (bdry V) := by
   unfold farSets
@@ -709,10 +721,11 @@ theorem varOf_le (hd : 2 ≤ d) (hβ : coldFrom d ≤ β) (hΛ : Escapes η Λ)
     refine ⟨⟨symmDiff x.1 (fill a.1), remove_mem hd hΛ x.2 ha⟩, rfl, (hstep _ _ _).2 ?_⟩
     have h₁ : comps (symmDiff x.1 (fill a.1)) = (comps x.1).erase a.1 :=
       (remove hd hΛ (mem_farSets.1 x.2).1 ha).2.1
-    change a.1 ∉ comps (symmDiff x.1 (fill a.1)) ∧
-      comps x.1 = insert a.1 (comps (symmDiff x.1 (fill a.1)))
-    rw [h₁]
-    exact ⟨Finset.notMem_erase _ _, (Finset.insert_erase ha).symm⟩
+    have h₂ : a.1 ∉ comps (symmDiff x.1 (fill a.1)) ∧
+        comps x.1 = insert a.1 (comps (symmDiff x.1 (fill a.1))) := by
+      rw [h₁]
+      exact ⟨Finset.notMem_erase _ _, (Finset.insert_erase ha).symm⟩
+    exact h₂
   have hdown : ∀ x a, n x a ≠ 0 → ∃ y, n x = n y + Pi.single a 1 := by
     intro x a ha
     have ha' : a.1 ∈ comps x.1 := by

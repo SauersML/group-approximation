@@ -46,7 +46,10 @@ theorem sum_leaves_succ (m : ℕ) (H : BinaryTree Unit → ℕ → ℝ)
       · refine sum_congr rfl fun h _ => ?_
         have := hr l r h
         rwa [hl'] at this
-    rw [sum_congr rfl fun l hl' => sum_congr rfl fun r hr' => e1 l hl' r hr']
+    have e2 : ∀ l ∈ trees i, ∑ r ∈ trees j, ∑ h ∈ range (m + 1 + 1), H (l △ r) h =
+        ∑ r ∈ trees j, (∑ h ∈ range (i + 1), K r l h + ∑ h ∈ range (j + 1), K l r h) :=
+      fun l hl' => sum_congr rfl fun r hr' => e1 l hl' r hr'
+    rw [sum_congr rfl e2]
     simp only [sum_add_distrib]
     congr 1
     exact sum_comm
@@ -71,6 +74,7 @@ noncomputable def side (x : α) (T : Finset (Finset α)) : Finset (Finset α) :=
 
 theorem mem_side {x : α} {T : Finset (Finset α)} {A : Finset α} :
     A ∈ side x T ↔ A ∈ T ∧ x ∉ A ∧ ∀ C ∈ T, A ⊂ C → x ∈ C := by
+  classical
   rw [side, mem_filter]
 
 /-- The sum of the square roots of the sizes of the branches at the path to `x`. -/
@@ -327,6 +331,7 @@ noncomputable def halves (D : Finset α) (T : Finset (Finset α)) : Finset (Fins
 
 theorem mem_halves {D E : Finset α} {T : Finset (Finset α)} :
     E ∈ halves D T ↔ E ∈ T ∧ E ⊂ D ∧ ∀ C ∈ T, E ⊂ C → ¬C ⊂ D := by
+  classical
   rw [halves, mem_filter]
 
 /-- The squared change of the sum of the square roots when `D` is split into `E` and the rest. -/
@@ -448,9 +453,9 @@ theorem sum_cuts (a : ℕ) (A : Finset α) (hA : A.card = a + 1) :
       have h3 : ∀ T₁ ∈ clads B, ∑ T₂ ∈ clads (A \ B), cuts A (insert A (T₁ ∪ T₂)) =
           cnt (m + 1 - B.card) * (2 * cut A B) := by
         intro T₁ hT₁
-        rw [sum_congr rfl fun T₂ hT₂ =>
-          cuts_join hBA n₁ n₂ (mem_clads.1 hT₁) (mem_clads.1 hT₂), sum_const, nsmul_eq_mul,
-          card_clads c2]
+        have h4 : ∀ T₂ ∈ clads (A \ B), cuts A (insert A (T₁ ∪ T₂)) = 2 * cut A B :=
+          fun T₂ hT₂ => cuts_join hBA n₁ n₂ (mem_clads.1 hT₁) (mem_clads.1 hT₂)
+        rw [sum_congr rfl h4, sum_const, nsmul_eq_mul, card_clads c2]
       rw [sum_congr rfl h3, sum_const, nsmul_eq_mul, card_clads (i := B.card - 1) (by omega), hF,
         cut, c2, hA]
     have hG : ∀ i j : ℕ, (catalan i : ℝ) * catalan j * loss i j =

@@ -236,7 +236,7 @@ theorem sum_parts (B : Finset (Bond d)) (b : Bond d) :
     exact (part_subset near_symm hA' hA hbA' hbA).antisymm
       (part_subset near_symm hA hA' hbA hbA')
   · rw [ind_of_notMem hb]
-    exact Finset.sum_eq_zero fun A hA ↦ ind_of_notMem fun h ↦ hb ((mem_parts.1 hA).1 h)
+    exact Finset.sum_eq_zero fun _ hA ↦ ind_of_notMem fun h ↦ hb ((mem_parts.1 hA).1 h)
 
 /-- **Each site of `V` lies inside a component of the boundary of `V`.** -/
 theorem exists_surround (hd : 2 ≤ d) {V : Finset (Site d)} {x : Site d} (hx : x ∈ V) :
@@ -257,8 +257,9 @@ theorem exists_surround (hd : 2 ≤ d) {V : Finset (Site d)} {x : Site d} (hx : 
     · rw [Finset.mem_union, not_or] at hy
       have h₁ : ∑ A ∈ parts near (bdry V), ind (F A) y = 0 := Finset.sum_eq_zero fun A hA ↦
         ind_of_notMem fun h ↦ hy.2 (Finset.mem_biUnion.2 ⟨A, hA, h⟩)
-      change ind V y - ∑ A ∈ parts near (bdry V), ind (F A) y = 0
-      rw [ind_of_notMem hy.1, h₁, sub_zero]
+      have h₂ : ind V y - ∑ A ∈ parts near (bdry V), ind (F A) y = 0 := by
+        rw [ind_of_notMem hy.1, h₁, sub_zero]
+      exact h₂
     · have h₁ : ∀ A ∈ parts near (bdry V), ind A b =
           ind (F A) b.1 + ind (F A) (b.1 + (Pi.single b.2 1 : Site d)) := by
         intro A hA
@@ -275,11 +276,12 @@ theorem exists_surround (hd : 2 ≤ d) {V : Finset (Site d)} {x : Site d} (hx : 
               (ind (F A) b.1 + ind (F A) (b.1 + (Pi.single b.2 1 : Site d))) :=
             Finset.sum_congr rfl h₁
           _ = _ := Finset.sum_add_distrib
-      change ind V (b.1 + (Pi.single b.2 1 : Site d)) -
+      have h₄ : ind V (b.1 + (Pi.single b.2 1 : Site d)) -
           ∑ A ∈ parts near (bdry V), ind (F A) (b.1 + (Pi.single b.2 1 : Site d)) -
-        (ind V b.1 - ∑ A ∈ parts near (bdry V), ind (F A) b.1) = 0
-      linear_combination h₃ -
-        (ind V b.1 - ∑ A ∈ parts near (bdry V), ind (F A) b.1) * two_eq_zero
+          (ind V b.1 - ∑ A ∈ parts near (bdry V), ind (F A) b.1) = 0 := by
+        linear_combination h₃ -
+          (ind V b.1 - ∑ A ∈ parts near (bdry V), ind (F A) b.1) * two_eq_zero
+      exact h₄
   have h := hz x
   have h₁ : ∑ A ∈ parts near (bdry V), ind (F A) x = 0 :=
     Finset.sum_eq_zero fun A hA ↦ ind_of_notMem (hcon' A hA)

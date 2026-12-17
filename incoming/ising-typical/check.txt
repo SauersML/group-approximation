@@ -1,3 +1,3 @@
-# ising-typical, 2026-12-17 12:29: Rare groups of walls: exponential moments, and typical families
+# ising-typical, 2026-12-17 13:00: Rare groups of walls: exponential moments, and typical families
 GroupApproximation.Ising.Typical ColdIsing.Typical.IsRare.sum_mul_exp_le ColdIsing.Typical.IsRare.mass_ge_le ColdIsing.Typical.IsRare.mass_mem_ge_le ColdIsing.Typical.Setting.mass_load_le ColdIsing.Typical.Setting.mass_mem_load_le ColdIsing.Typical.Setting.mass_around_le ColdIsing.Typical.Setting.mass_large_le ColdIsing.Typical.Setting.mass_not_typical_le ColdIsing.Typical.Setting.IsTypical.mono
 GroupApproximation.Ising.TypicalCells ColdIsing.Typical.exists_sum_exp_neg_dist_le

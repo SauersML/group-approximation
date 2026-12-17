@@ -453,7 +453,8 @@ theorem exists_extension [Countable G] [IsProbabilityMeasure μ] [IsProbabilityM
         (dependsOn_not (dependsOn_exists_word (fun p hp => Finset.mem_coe.2 hp)
           fun w => wordVal w = g))
       rw [h3, ← h4] at h2
-      refine absurd (measureReal_mono fun z hz => ?_) (not_le.2 h2)
+      refine absurd (measureReal_mono (μ := m) ?_) (not_le.2 h2)
+      intro z hz
       rintro ⟨w, _, hw', hg⟩
       exact hz (gen_iff.2 ⟨w, (hword w z).2 hw', hg⟩)
     have h2 : m {z | ¬ Gen T₀ z g} = 0 := (measureReal_eq_zero_iff).1 h1

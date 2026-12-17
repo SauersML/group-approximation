@@ -83,6 +83,7 @@ section Sums
 
 variable {x y : ℝ} {Δ : ℕ}
 
+omit [DecidableEq V] in
 /-- Sums of weights over fewer sets. -/
 theorem sum_filter_le (hx : 0 ≤ x) {S : Finset (Finset V)} {p q : Finset V → Prop} [DecidablePred p]
     [DecidablePred q] (h : ∀ A ∈ S, p A → q A) :
@@ -90,7 +91,7 @@ theorem sum_filter_le (hx : 0 ≤ x) {S : Finset (Finset V)} {p q : Finset V →
   Finset.sum_le_sum_of_subset_of_nonneg
     (fun A hA ↦ Finset.mem_filter.2 ⟨(Finset.mem_filter.1 hA).1,
       h A (Finset.mem_filter.1 hA).1 (Finset.mem_filter.1 hA).2⟩)
-    fun A _ _ ↦ pow_nonneg hx _
+    fun _ _ _ ↦ pow_nonneg hx _
 
 open scoped Classical in
 /-- **Exploration.**  The sum over the sets that can be reached from the open vertices `U`. -/
@@ -263,11 +264,13 @@ open scoped Classical in
 noncomputable def parts (nb : V → Finset V) (B : Finset V) : Finset (Finset V) :=
   B.powerset.filter fun A ↦ A.Nonempty ∧ Linked nb A ∧ Apart nb A (B \ A)
 
+open scoped Classical in
 theorem mem_parts {A B : Finset V} : A ∈ parts nb B ↔
     A ⊆ B ∧ A.Nonempty ∧ Linked nb A ∧ Apart nb A (B \ A) := by
   unfold parts
   rw [Finset.mem_filter, Finset.mem_powerset]
 
+omit [DecidableEq V] in
 /-- A path that leaves `T` has a step that leaves `T`. -/
 theorem exists_step {r : V → V → Prop} {b c : V} (h : Relation.ReflTransGen r b c) (T : V → Prop)
     (hb : T b) (hc : ¬ T c) : ∃ u v, Relation.ReflTransGen r b u ∧ r u v ∧ T u ∧ ¬ T v := by

@@ -207,7 +207,7 @@ theorem isForest_gamTree (hlev : letI := actA N M V; IsLeveled levA levC kind)
         rw [← gensJ_eq]
         exact hs
       obtain ⟨s', h4⟩ := h3
-      change τ (inC N M c • v) s.1 = τ v s.1
+      refine (?_ : τ (inC N M c • v) s.1 = τ v s.1)
       rw [← h4, hτs, hτs]
       exact congrArg (fun w => FreeGroup.of
         (inC N M (k (inA N M (genJ s') • w)) * inA N M (genJ s'))) (hp c v)

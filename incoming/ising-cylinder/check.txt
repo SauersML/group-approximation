@@ -1,0 +1,5 @@
+# ising-cylinder, 2026-12-17 12:59: In a long cylinder a flat interface seldom goes far from its level
+GroupApproximation.Ising.Peel ColdIsing.Peel.Peels.sum_with_le ColdIsing.Peel.Peels.sum_high_le
+GroupApproximation.Ising.Gain ColdIsing.Frame.gain_eq ColdIsing.Frame.gain_eq_groups ColdIsing.Frame.heights_around ColdIsing.Frame.exists_around ColdIsing.Frame.noBubble_ground
+GroupApproximation.Ising.Cylinder ColdIsing.Frame.remove_low ColdIsing.Frame.chance_le ColdIsing.Frame.heights
+GroupApproximation.Ising.CylinderHeights ColdIsing.Frame.cylinderHeights

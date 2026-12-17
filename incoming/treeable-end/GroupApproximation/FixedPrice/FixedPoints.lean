@@ -194,7 +194,6 @@ theorem card_returns_mul_le {a : ℕ → β × Bool} {v : V} {t s : ℕ} (hs : s
     funext b
     by_cases hb : b = (a t).1
     · have h2 := congrArg (fun σ => stp σ (a t)) heq
-      dsimp only at h2
       rw [stp_redirect_self, stp_redirect_self] at h2
       have h3 := mul_left_cancel h2
       rw [hb]

@@ -178,7 +178,6 @@ theorem exists_cocycle_free {S V Λ : Type*} [MulAction (FreeGroup S) V] [Group 
       rw [map_mul]
       exact hx.mul hy
   refine ⟨_, isCocycleOn_of_skew hπ, fun v s => ?_⟩
-  change (π (FreeGroup.of s) (v, 1)).2 = f s v
   rw [hof]
   exact mul_one _
 

@@ -73,10 +73,12 @@ noncomputable def prob (η : Site d → ZMod 2) (C Λ : Finset (Site d)) (β : �
 
 variable {η : Site d → ZMod 2} {C Λ U V : Finset (Site d)} {β : ℝ}
 
+open scoped Classical in
 theorem mem_interfaces : U ∈ interfaces η Λ ↔ U ⊆ Λ ∧ NoBubble (bd (spins η U)) := by
   unfold interfaces
   rw [Finset.mem_filter, Finset.mem_powerset]
 
+open scoped Classical in
 theorem mem_bubbles : V ∈ bubbles η Λ U ↔ V ⊆ Λ ∧ Far (bd (spins η U)) (bdry V) := by
   unfold bubbles
   rw [Finset.mem_filter, Finset.mem_powerset]
@@ -222,7 +224,7 @@ theorem sum_with_contour (hd : 2 ≤ d) (hΛC : Λ ⊆ C) (β : ℝ) (U : Finset
   unfold mass
   rw [Finset.mul_sum, Finset.sum_congr rfl fun V hV ↦ (key V hV).2,
     ← Finset.sum_image (f := fun V ↦ Real.exp (-β * Γ.card) * weight η C β (symmDiff U V)) hinj]
-  refine Finset.sum_le_sum_of_subset_of_nonneg (fun V' hV' ↦ ?_) fun V' _ _ ↦
+  refine Finset.sum_le_sum_of_subset_of_nonneg (fun V' hV' ↦ ?_) fun _ _ _ ↦
     mul_nonneg (Real.exp_pos _).le (weight_pos η C β _).le
   obtain ⟨V, hV, e⟩ := Finset.mem_image.1 hV'
   rw [← e]
@@ -301,7 +303,7 @@ theorem sum_crossing_le (hΛC : Λ ⊆ C) (hβ : 8 * (d : ℝ) ≤ β) (k : Fin 
   refine (Finset.sum_le_sum h₁).trans ?_
   rw [← Finset.mul_sum, mul_comm]
   refine mul_le_mul_of_nonneg_right ?_ (Real.exp_pos _).le
-  refine sum_meeting_le (layer k C s) (fun Γ hΓ ↦ (Finset.mem_filter.1 hΓ).1) fun Γ hΓ ↦ ?_
+  refine sum_meeting_le (layer k C s) (fun _ hΓ ↦ (Finset.mem_filter.1 hΓ).1) fun Γ hΓ ↦ ?_
   obtain ⟨hΓ₁, ⟨b, hb, hbs⟩, _⟩ := Finset.mem_filter.1 hΓ
   exact ⟨b, Finset.mem_filter.2 ⟨contour_subset_touching hΛC hΓ₁ hb, hbs⟩, hb⟩
 
@@ -350,7 +352,7 @@ theorem sum_long_le (hd : 2 ≤ d) (hΛ : Escapes η Λ) (hΛC : Λ ⊆ C) (hβ 
         exact Finset.sum_congr rfl fun Γ _ ↦ (Finset.sum_filter _ _).symm
     _ ≤ ∑ Γ ∈ (contours Λ).filter (fun Γ ↦ (∃ b ∈ Γ, b.1 k = s) ∧ n ≤ Γ.card),
           Real.exp (-β * Γ.card) * mass η C Λ β U :=
-        Finset.sum_le_sum fun Γ hΓ ↦
+        Finset.sum_le_sum fun _ hΓ ↦
           sum_with_contour hd hΛC β U (Finset.mem_filter.1 hΓ).1
     _ ≤ (layer k C s).card * Real.exp (-(β - 8 * d) * n) * mass η C Λ β U := by
         rw [← Finset.sum_mul]
@@ -388,7 +390,7 @@ theorem prob_le_sum_law (hd : 2 ≤ d) (hΛ : Escapes η Λ) (hΛC : Λ ⊆ C) (
       · exact hw _
     exact h₁.trans (le_add_of_nonneg_right (mul_nonneg hR₀ hm))
   · rw [if_neg hB, zero_add, ← Finset.sum_filter, hR]
-    refine le_trans (Finset.sum_le_sum_of_subset_of_nonneg (fun V hV ↦ ?_) fun V _ _ ↦ hw _)
+    refine le_trans (Finset.sum_le_sum_of_subset_of_nonneg (fun V hV ↦ ?_) fun _ _ _ ↦ hw _)
       (sum_long_le hd hΛ hΛC hβ k s n U)
     have hV' := Finset.mem_filter.1 hV
     exact Finset.mem_filter.2 ⟨hV'.1, h U hU hB V hV'.1 hV'.2⟩

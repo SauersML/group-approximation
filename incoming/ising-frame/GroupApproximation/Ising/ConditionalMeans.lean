@@ -526,13 +526,15 @@ theorem sum_paths_le_of_labels (hd : 2 ≤ d) (hβ : coldFrom d ≤ β) (hΛ : E
     (hstep : ∀ i ∈ s, ∀ j < len i, U i (j + 1) = U i j ∨
       v i j ∈ Λ ∧ U i (j + 1) = symmDiff (U i j) {v i j})
     (hB : ∀ i ∈ s, ∀ j ≤ len i, massOf β η Λ (U i 0) ≤ K * massOf β η Λ (U i j))
-    (hstart : ∀ r ≤ 1, ∀ (l : D) (V : Finset (Site d)),
+    (hstart : ∀ r : ℕ, r ≤ 1 → ∀ (l : D) (V : Finset (Site d)),
       ((s.sigma fun i ↦ Finset.range (len i)).filter fun q ↦
         label q.1 q.2 = l ∧ U q.1 (q.2 + r) = V).card ≤ K)
     (hlabel : ∀ x ∈ Λ, (((s.sigma fun i ↦ Finset.range (len i)).filter fun q ↦
       U q.1 (q.2 + 1) ≠ U q.1 q.2 ∧ v q.1 q.2 = x).image fun q ↦ label q.1 q.2).card ≤ K)
-    (hsets : ∀ r ≤ 1, ∀ W ⊆ Λ, ∀ l : D, (((s.sigma fun i ↦ Finset.range (len i)).filter fun q ↦
-      label q.1 q.2 = l ∧ Carries η W (U q.1 (q.2 + r))).image fun q ↦ U q.1 (q.2 + r)).card ≤ K) :
+    (hsets : ∀ r : ℕ, r ≤ 1 → ∀ W ⊆ Λ, ∀ l : D,
+      (((s.sigma fun i ↦ Finset.range (len i)).filter fun q ↦
+        label q.1 q.2 = l ∧ Carries η W (U q.1 (q.2 + r))).image
+          fun q ↦ U q.1 (q.2 + r)).card ≤ K) :
     ∑ i ∈ s, massOf β η Λ (U i 0) *
         (meanOf β η Λ f (U i 0) - meanOf β η Λ f (U i (len i))) ^ 2 ≤
       6 * (K : ℝ) ^ 5 * (6 * (Λ.card : ℝ) ^ 3 * Real.exp (3 * β * n) * flipEnergy β η Λ f +

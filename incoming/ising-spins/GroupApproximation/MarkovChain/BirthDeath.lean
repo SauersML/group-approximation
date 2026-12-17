@@ -345,12 +345,14 @@ theorem variance_le_of_birthDeath (hn : Function.Injective n)
     (d := fun x y ↦ familyDist size (n x) (n y))
     (Λ := fun x y ↦ ∃ b, n x = n y + Pi.single b 1 ∨ n y = n x + Pi.single b 1) ?_ ?_ ?_ f
   · rintro x y ⟨b, h | h⟩
-    · change 0 < familyDist size (n x) (n y)
-      rw [familyDist_single h]
-      exact hsize b
-    · change 0 < familyDist size (n x) (n y)
-      rw [familyDist_comm, familyDist_single h]
-      exact hsize b
+    · have h1 : 0 < familyDist size (n x) (n y) := by
+        rw [familyDist_single h]
+        exact hsize b
+      exact h1
+    · have h1 : 0 < familyDist size (n x) (n y) := by
+        rw [familyDist_comm, familyDist_single h]
+        exact hsize b
+      exact h1
   · intro g M _ hg x y
     refine lipschitz_of_removal hn hdown (fun u v a h ↦ ?_) x y
     have h1 : g u - g v ≤ M * familyDist size (n u) (n v) := hg u v ⟨a, Or.inl h⟩
@@ -360,23 +362,29 @@ theorem variance_le_of_birthDeath (hn : Function.Injective n)
     exact ⟨h1, h2⟩
   · rintro x y ⟨b, h | h⟩ g hg hgxy
     · have h1 : g x - g y = familyDist size (n x) (n y) := hgxy
-      change _ ≤ -(κ * familyDist size (n x) (n y))
-      rw [familyDist_single h] at h1 ⊢
-      exact core x y b h g hg h1
+      have h2 : κ * familyDist size (n x) (n y) = κ * size b := by
+        rw [familyDist_single h]
+      rw [familyDist_single h] at h1
+      have h3 := core x y b h g hg h1
+      rw [← h2] at h3
+      exact h3
     · have h1 : g x - g y = familyDist size (n x) (n y) := hgxy
-      change _ ≤ -(κ * familyDist size (n x) (n y))
-      rw [familyDist_comm, familyDist_single h] at h1 ⊢
-      have h2 := core y x b h (fun u ↦ -g u)
-        (fun u v ↦ by
-          have h3 : g v - g u ≤ familyDist size (n v) (n u) := hg v u
-          rw [familyDist_comm] at h3
-          change -g u - -g v ≤ _
-          linarith)
-        (by
-          change -g y - -g x = _
-          linarith)
-      simp only [mul_neg, sum_neg_distrib] at h2
-      linarith
+      have h2 : κ * familyDist size (n x) (n y) = κ * size b := by
+        rw [familyDist_comm, familyDist_single h]
+      rw [familyDist_comm, familyDist_single h] at h1
+      have h3 : ∀ u v, -g u - -g v ≤ familyDist size (n u) (n v) := by
+        intro u v
+        have h4 : g v - g u ≤ familyDist size (n v) (n u) := hg v u
+        rw [familyDist_comm] at h4
+        linarith
+      have h5 : -g y - -g x = size b := by linarith
+      have h6 := core y x b h (fun u ↦ -g u) h3 h5
+      simp only [mul_neg, sum_neg_distrib] at h6
+      have h7 : ∑ u, ofMoves c T x u * g u - ∑ u, ofMoves c T y u * g u ≤
+          -(κ * familyDist size (n x) (n y)) := by
+        rw [h2]
+        linarith
+      exact h7
 
 /-! ## Families of finite sets -/
 
@@ -422,10 +430,8 @@ theorem ind_eq_iff {P R : Finset A} {a : A} :
     change (if c ∈ insert a R then 1 else 0) =
       (if c ∈ R then 1 else 0) + if c = a then 1 else 0
     by_cases hc : c = a
-    · rw [hc, if_pos (mem_insert_self a R), if_neg ha, if_pos rfl]
-    · by_cases hR : c ∈ R
-      · rw [if_pos (mem_insert_of_mem hR), if_pos hR, if_neg hc]
-      · rw [if_neg (fun h ↦ (mem_insert.1 h).elim hc hR), if_neg hR, if_neg hc]
+    · simp [hc, ha]
+    · by_cases hR : c ∈ R <;> simp [hc, hR]
 
 omit [Fintype A] in
 theorem ind_injective : Function.Injective (ind : Finset A → A → ℕ) := by
@@ -439,6 +445,11 @@ theorem ind_injective : Function.Injective (ind : Finset A → A → ℕ) := by
   · rw [if_neg hP, if_pos hR] at h1
     exact absurd h1.symm one_ne_zero
   · exact ⟨fun h2 ↦ absurd h2 hP, fun h2 ↦ absurd h2 hR⟩
+
+/-- A sum over the members of a finite set, written with the type of the members. -/
+theorem sum_members {B : Type*} (F : Finset B) [Fintype {S // S ∈ F}] (f : B → ℝ) :
+    ∑ S : {S // S ∈ F}, f S.1 = ∑ S ∈ F, f S :=
+  (Finset.sum_subtype F (fun _ ↦ Iff.rfl) f).symm
 
 omit [Fintype A] in
 /-- The rate at which `a` is added to `S`, if the sets of `F` have the weights `w` and every element
@@ -458,7 +469,11 @@ theorem variance_le_of_family {F : Finset (Finset A)}
     (f : Finset A → ℝ) :
     κ * ∑ S ∈ F, w S * (f S - ∑ R ∈ F, w R * f R) ^ 2 ≤
       ∑ S ∈ F, ∑ a ∈ S, w S * (f S - f (S.erase a)) ^ 2 := by
-  have h := variance_le_of_birthDeath (Ω := {S // S ∈ F}) (n := fun S ↦ ind S.1)
+  have h : κ * variance (fun S : {S // S ∈ F} ↦ w S.1) (fun S ↦ f S.1) ≤
+      ∑ S : {S // S ∈ F}, ∑ a : A, ∑ R : {S // S ∈ F},
+        if ind S.1 = ind R.1 + Pi.single a 1 then
+          w S.1 * (ind S.1 a : ℝ) * (f S.1 - f R.1) ^ 2 else 0 :=
+    variance_le_of_birthDeath (Ω := {S // S ∈ F}) (n := fun S ↦ ind S.1)
     (μ := fun S ↦ w S.1) (r := fun S ↦ birthRate F w S.1) (size := size) (κ := κ)
     (fun S R h ↦ Subtype.ext (ind_injective h))
     (by
@@ -468,7 +483,7 @@ theorem variance_le_of_family {F : Finset (Finset A)}
         exact ha (if_neg h0)
       exact ⟨⟨S.1.erase a, hF S.1 S.2 a ha'⟩,
         ind_eq_iff.2 ⟨notMem_erase a S.1, (insert_erase ha').symm⟩⟩)
-    ⟨fun S ↦ (hw S.1 S.2).le, (sum_coe_sort F w).trans hw1⟩ (fun S ↦ hw S.1 S.2)
+    ⟨fun S ↦ (hw S.1 S.2).le, (sum_members F w).trans hw1⟩ (fun S ↦ hw S.1 S.2)
     (by
       intro S R a hSR
       obtain ⟨ha, hS⟩ := ind_eq_iff.1 hSR
@@ -476,9 +491,10 @@ theorem variance_le_of_family {F : Finset (Finset A)}
       have h2 : birthRate F w R.1 a = w S.1 / w R.1 := by
         rw [birthRate, ← hS, if_pos ⟨ha, S.2⟩]
       have h3 := (hw R.1 R.2).ne'
-      change w R.1 * birthRate F w R.1 a = w S.1 * (ind S.1 a : ℝ)
-      rw [h1, h2, Nat.cast_one, mul_one]
-      field_simp)
+      have h4 : w R.1 * birthRate F w R.1 a = w S.1 * (ind S.1 a : ℝ) := by
+        rw [h1, h2, Nat.cast_one, mul_one]
+        field_simp
+      exact h4)
     (by
       intro R a hR
       refine if_neg fun h1 ↦ ?_
@@ -492,14 +508,14 @@ theorem variance_le_of_family {F : Finset (Finset A)}
       exact h1)
     fun S ↦ f S.1
   have hmean : mean (fun S : {S // S ∈ F} ↦ w S.1) (fun S ↦ f S.1) = ∑ R ∈ F, w R * f R :=
-    sum_coe_sort F fun R ↦ w R * f R
+    sum_members F fun R ↦ w R * f R
   have hvar : variance (fun S : {S // S ∈ F} ↦ w S.1) (fun S ↦ f S.1) =
       ∑ S ∈ F, w S * (f S - ∑ R ∈ F, w R * f R) ^ 2 := by
     rw [variance, hmean]
-    exact sum_coe_sort F fun S ↦ w S * (f S - ∑ R ∈ F, w R * f R) ^ 2
+    exact sum_members F fun S ↦ w S * (f S - ∑ R ∈ F, w R * f R) ^ 2
   rw [hvar] at h
   refine h.trans (le_of_eq ?_)
-  rw [← sum_coe_sort F fun S ↦ ∑ a ∈ S, w S * (f S - f (S.erase a)) ^ 2]
+  rw [← sum_members F fun S ↦ ∑ a ∈ S, w S * (f S - f (S.erase a)) ^ 2]
   refine sum_congr rfl fun S _ ↦ ?_
   have h1 : ∑ a ∈ S.1, w S.1 * (f S.1 - f (S.1.erase a)) ^ 2 =
       ∑ a, if a ∈ S.1 then w S.1 * (f S.1 - f (S.1.erase a)) ^ 2 else 0 := by
@@ -514,9 +530,9 @@ theorem variance_le_of_family {F : Finset (Finset A)}
     · intro R _ hR
       refine if_neg fun h3 ↦ ?_
       obtain ⟨h4, h5⟩ := ind_eq_iff.1 h3
-      exact hR (Subtype.ext (by
-        change R.1 = S.1.erase a
-        rw [h5, erase_insert h4]))
+      have h6 : R.1 = S.1.erase a := by
+        rw [h5, erase_insert h4]
+      exact hR (Subtype.ext h6)
     · intro h3
       exact absurd (mem_univ _) h3
   · rw [if_neg ha]

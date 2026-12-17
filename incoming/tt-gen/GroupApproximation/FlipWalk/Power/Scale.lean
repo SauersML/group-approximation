@@ -1,4 +1,4 @@
-import GroupApproximation.FlipWalk.Power.Trial
+import GroupApproximation.FlipWalk.Paths
 import GroupApproximation.FlipWalk.Power.Kernel
 
 /-!

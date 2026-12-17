@@ -221,25 +221,25 @@ theorem IsPic.split [DecidableEq D] {s₁ s₂ : List D} {p q : D} {rest : List 
   rw [run_concat] at h1 h2
   refine ⟨h.inv, h.lab_inv, by rw [hf]; exact hN, ?_, ?_, h.sph.split hpq hsc⟩
   · intro r hr
-    rcases List.mem_cons.1 hr with rfl | hr
+    rcases List.mem_cons.1 hr with rfl | hr₁
     · refine Or.inr ⟨x, (run_concat _ _ _ _).2 ⟨run_congr _ _ _ (fun a ha => hoff a ?_ ?_) h1.1, ?_⟩⟩
       · rintro rfl
         exact hP.1 ha
       · rintro rfl
         exact hQ.1.1 ha
       · rw [Perm.mul_apply, swap_apply_left, h2.2]
-    rcases List.mem_cons.1 hr with rfl | hr
+    rcases List.mem_cons.1 hr₁ with rfl | hr₂
     · refine Or.inr ⟨z, (run_concat _ _ _ _).2 ⟨run_congr _ _ _ (fun a ha => hoff a ?_ ?_) h2.1, ?_⟩⟩
       · rintro rfl
         exact hP.2.1 ha
       · rintro rfl
         exact hQ.1.2.2 ha
       · rw [Perm.mul_apply, swap_apply_right, h1.2]
-    · refine (h.cyc r (List.mem_cons_of_mem _ hr)).congr fun a ha => hoff a ?_ ?_
+    · refine (h.cyc r (List.mem_cons_of_mem _ hr₂)).congr fun a ha => hoff a ?_ ?_
       · rintro rfl
-        exact hP.2.2.2 (List.mem_flatten_of_mem hr ha)
+        exact hP.2.2.2 (List.mem_flatten_of_mem hr₂ ha)
       · rintro rfl
-        exact hQ.2 (List.mem_flatten_of_mem hr ha)
+        exact hQ.2 (List.mem_flatten_of_mem hr₂ ha)
   · intro d hd
     rw [hf] at hd
     rw [hoff d, h.dead d hd]
@@ -276,7 +276,7 @@ theorem IsPic.merge [DecidableEq D] {s₁ s₂ : List D} {p q : D} {rest : List 
   rw [run_concat] at hx hz
   refine ⟨h.inv, h.lab_inv, by rw [hf]; exact hN, ?_, ?_, hs⟩
   · intro r hr
-    rcases List.mem_cons.1 hr with rfl | hr
+    rcases List.mem_cons.1 hr with rfl | hr₁
     · refine Or.inr ⟨x, (run_append _ _ _ _).2 ⟨z, (run_concat _ _ _ _).2
         ⟨run_congr _ _ _ (fun a ha => hoff a ?_ ?_) hx.1, ?_⟩, (run_concat _ _ _ _).2
         ⟨run_congr _ _ _ (fun a ha => hoff a ?_ ?_) hz.1, ?_⟩⟩⟩
@@ -290,12 +290,12 @@ theorem IsPic.merge [DecidableEq D] {s₁ s₂ : List D} {p q : D} {rest : List 
       · rintro rfl
         exact hQ.1.2.2 ha
       · rw [Perm.mul_apply, swap_apply_right, hx.2]
-    · refine (h.cyc r (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ hr))).congr
+    · refine (h.cyc r (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ hr₁))).congr
         fun a ha => hoff a ?_ ?_
       · rintro rfl
-        exact hP.2.2.2 (List.mem_flatten_of_mem hr ha)
+        exact hP.2.2.2 (List.mem_flatten_of_mem hr₁ ha)
       · rintro rfl
-        exact hQ.2 (List.mem_flatten_of_mem hr ha)
+        exact hQ.2 (List.mem_flatten_of_mem hr₁ ha)
   · intro d hd
     rw [hf] at hd
     rw [hoff d, h.dead d hd]
@@ -317,7 +317,7 @@ theorem IsPic.repair (h : IsPic lab σ α vs) {d : D} (hdl : d ∈ vs.flatten) (
   obtain ⟨β, hs, v1, v2, v3, v4, v5⟩ : ∃ β : Perm D, Sph σ β ∧ β d = σ d ∧ β (σ d) = d ∧
       β (α d) = α (σ d) ∧ β (α (σ d)) = α d ∧
       ∀ z, z ≠ d → z ≠ σ d → z ≠ α d → z ≠ α (σ d) → β z = α z := by
-    refine ⟨_, h.sph.repair h.inv hd hA hB hAe, ?_, ?_, ?_, ?_, ?_⟩
+    refine ⟨_, h.sph.repair h.inv hd hB hAe, ?_, ?_, ?_, ?_, ?_⟩
     · rw [Perm.mul_apply, Perm.mul_apply, swap_apply_of_ne_of_ne hA hAB, swap_apply_right]
     · rw [Perm.mul_apply, Perm.mul_apply, swap_apply_right,
         swap_apply_of_ne_of_ne hd.symm hA.symm]
@@ -462,13 +462,13 @@ theorem IsPic.contract {a b : D} {u v : List D} {rest : List (List D)}
 
 /-- A separate vertex with the word `x x⁻¹` can be added. -/
 theorem IsPic.add_edge (h : IsPic lab σ α vs) (x : A × Bool) :
-    IsPic (Sum.elim lab fun b => (x.1, b)) (Perm.sumCongr σ boolNot) (Perm.sumCongr α boolNot)
+    IsPic (Sum.elim lab fun b => (x.1, b)) (Perm.sumCongr σ Equiv.boolNot) (Perm.sumCongr α Equiv.boolNot)
       ([Sum.inr x.2, Sum.inr (!x.2)] :: vs.map (List.map Sum.inl)) := by
   classical
   have hf : (vs.map (List.map (Sum.inl : D → D ⊕ Bool))).flatten = vs.flatten.map Sum.inl :=
     List.map_flatten.symm
   have hrun : ∀ (l : List D) (y z : D), Run σ y l z →
-      Run (Perm.sumCongr σ boolNot) (Sum.inl y) (l.map Sum.inl) (Sum.inl z) := by
+      Run (Perm.sumCongr σ Equiv.boolNot) (Sum.inl y) (l.map Sum.inl) (Sum.inl z) := by
     intro l
     induction l with
     | nil => intro y z h1; exact congrArg Sum.inl h1
@@ -516,7 +516,7 @@ def Fill (ws : List (List (A × Bool))) : Prop :=
 
 theorem fill_nil : Fill ([] : List (List (A × Bool))) :=
   ⟨Empty, inferInstance, fun z => z.elim, 1, 1, [],
-    ⟨fun z => z.elim, fun z => z.elim, List.nodup_nil, fun r hr => absurd hr List.not_mem_nil,
+    ⟨fun z => z.elim, fun z => z.elim, List.nodup_nil, fun _ hr => absurd hr List.not_mem_nil,
       fun z => z.elim, Sph.of_isEmpty _ _⟩, rfl⟩
 
 theorem Fill.nil_cons {ws : List (List (A × Bool))} (h : Fill ws) : Fill ([] :: ws) := by
@@ -619,8 +619,8 @@ theorem Fill.insert (x : A × Bool) {t : List (A × Bool)} {ws : List (List (A �
       · exact h1.cyc r (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ hr))
     · rw [List.map_cons, hrest]
       rfl
-  · have h2 : IsPic (Sum.elim lab fun b => (x.1, b)) (Perm.sumCongr σ boolNot)
-        (Perm.sumCongr α boolNot) (([Sum.inr x.2] ++ [Sum.inr (!x.2)]) ::
+  · have h2 : IsPic (Sum.elim lab fun b => (x.1, b)) (Perm.sumCongr σ Equiv.boolNot)
+        (Perm.sumCongr α Equiv.boolNot) (([Sum.inr x.2] ++ [Sum.inr (!x.2)]) ::
           (s₂.map Sum.inl ++ [Sum.inl q]) :: rest.map (List.map Sum.inl)) := by
       have h3 : (s₂ ++ [q]).map (Sum.inl : D → D ⊕ Bool) = s₂.map Sum.inl ++ [Sum.inl q] := by
         rw [List.map_append, List.map_cons, List.map_nil]

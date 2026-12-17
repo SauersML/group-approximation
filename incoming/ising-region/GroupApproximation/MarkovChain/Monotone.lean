@@ -132,11 +132,11 @@ theorem evolve_comp {Q : Matrix Ω Ω ℝ} {Q' : Matrix Ω' Ω' ℝ} (e : Ω →
           fun z ↦ (ih g z).symm
         have h2 := h (fun z ↦ ∑ u, ((t • Q') ^ k) z u * g u) x
         have h3 : ∀ z, (t • Q') (e x) z * ∑ u, ((t • Q') ^ k) z u * g u =
-            t * (Q' (e x) z * ∑ u, ((t • Q') ^ k) z u * g u) := fun z ↦ mul_assoc _ _ _
+            t * (Q' (e x) z * ∑ u, ((t • Q') ^ k) z u * g u) := fun z ↦ by
+          rw [Matrix.smul_apply, smul_eq_mul, mul_assoc]
         have h4 : ∀ z, (t • Q) x z * ∑ u, ((t • Q) ^ k) z u * g (e u) =
             t * (Q x z * ∑ u, ((t • Q') ^ k) (e z) u * g u) := fun z ↦ by
-          rw [h1 z]
-          exact mul_assoc _ _ _
+          rw [h1 z, Matrix.smul_apply, smul_eq_mul, mul_assoc]
         rw [sum_congr rfl fun z _ ↦ h3 z, sum_congr rfl fun z _ ↦ h4 z, ← mul_sum, ← mul_sum, h2]
     exact fun k ↦ hgen k g
   have h1 := hasSum_exp_sum (t • Q') g (e x)
@@ -178,7 +178,7 @@ theorem spinAt_nonneg (v : V) (σ : V → Bool) : 0 ≤ spinAt v σ := by
 omit [Fintype V] [DecidableEq V] in
 theorem spinAt_mono (v : V) : Monotone (spinAt v) := by
   intro σ τ h
-  have h1 := h v
+  have h1 : σ v ≤ τ v := h v
   unfold spinAt
   cases hσ : σ v <;> cases hτ : τ v
   · simp
@@ -194,7 +194,7 @@ theorem sum_spinAt_add_one_le {σ τ : V → Bool} (h : σ ≤ τ) (hne : σ ≠
   classical
   obtain ⟨w, hw⟩ := Function.ne_iff.1 hne
   have h1 : σ w = false ∧ τ w = true := by
-    have h2 := h w
+    have h2 : σ w ≤ τ w := h w
     cases hσ : σ w <;> cases hτ : τ w
     · exact absurd (hσ.trans hτ.symm) hw
     · exact ⟨rfl, rfl⟩
@@ -237,16 +237,18 @@ theorem tv_le_of_between {ν₁ ν₂ lo hi : (V → Bool) → ℝ} (hν₁ : Is
     exact sum_le_sum fun v _ ↦ spinAt_mono v h
   have hm1 : Monotone fun σ ↦ N σ - a σ := by
     intro σ τ h
-    change N σ - a σ ≤ N τ - a τ
-    by_cases hne : σ = τ
-    · rw [hne]
-    · linarith [hstep σ τ h hne, (ha0 σ).1, (ha0 τ).2]
+    have h1 : N σ - a σ ≤ N τ - a τ := by
+      by_cases hne : σ = τ
+      · rw [hne]
+      · linarith [hstep σ τ h hne, (ha0 σ).1, (ha0 τ).2]
+    exact h1
   have hm2 : Monotone fun σ ↦ N σ + a σ := by
     intro σ τ h
-    change N σ + a σ ≤ N τ + a τ
-    by_cases hne : σ = τ
-    · rw [hne]
-    · linarith [hstep σ τ h hne, (ha0 σ).2, (ha0 τ).1]
+    have h1 : N σ + a σ ≤ N τ + a τ := by
+      by_cases hne : σ = τ
+      · rw [hne]
+      · linarith [hstep σ τ h hne, (ha0 σ).2, (ha0 τ).1]
+    exact h1
   have hsub : ∀ ν : (V → Bool) → ℝ, mean ν (fun σ ↦ N σ - a σ) = mean ν N - mean ν a := by
     intro ν
     simp only [mean, mul_sub, sum_sub_distrib]
@@ -288,28 +290,32 @@ def heatBath (p : (V → Bool) → V → ℝ) : Matrix (V → Bool) (V → Bool)
 theorem isGenerator_heatBath {p : (V → Bool) → V → ℝ} (hp : ∀ σ v, 0 ≤ p σ v ∧ p σ v ≤ 1) :
     IsGenerator (heatBath p) := by
   refine isGenerator_ofMoves (fun σ v ↦ ?_) _
-  change 0 ≤ if σ v then 1 - p σ v else p σ v
-  split_ifs
-  · exact sub_nonneg.2 (hp σ v).2
-  · exact (hp σ v).1
+  have h : 0 ≤ if σ v then 1 - p σ v else p σ v := by
+    split_ifs
+    · exact sub_nonneg.2 (hp σ v).2
+    · exact (hp σ v).1
+  exact h
 
 /-- The generator of the heat bath dynamics, applied to a function. -/
 theorem sum_heatBath_mul (p : (V → Bool) → V → ℝ) (σ : V → Bool) (f : (V → Bool) → ℝ) :
     ∑ τ, heatBath p σ τ * f τ = ∑ v, (p σ v * f (Function.update σ v true) +
       (1 - p σ v) * f (Function.update σ v false) - f σ) := by
+  have key : ∀ v, (if σ v then 1 - p σ v else p σ v) * (f (Function.update σ v (!σ v)) - f σ) =
+      p σ v * f (Function.update σ v true) + (1 - p σ v) * f (Function.update σ v false) -
+        f σ := by
+    intro v
+    have h : Function.update σ v (σ v) = σ := Function.update_eq_self v σ
+    cases hσ : σ v
+    · rw [hσ] at h
+      rw [h]
+      simp only [Bool.not_false, Bool.false_eq_true, if_false]
+      ring
+    · rw [hσ] at h
+      rw [h]
+      simp only [Bool.not_true, if_true]
+      ring
   rw [heatBath, sum_ofMoves_mul]
-  refine sum_congr rfl fun v _ ↦ ?_
-  change (if σ v then 1 - p σ v else p σ v) * (f (Function.update σ v (!σ v)) - f σ) = _
-  have h : Function.update σ v (σ v) = σ := Function.update_eq_self v σ
-  cases hσ : σ v
-  · rw [hσ] at h
-    rw [h]
-    simp only [Bool.not_false, Bool.false_eq_true, if_false]
-    ring
-  · rw [hσ] at h
-    rw [h]
-    simp only [Bool.not_true, if_true]
-    ring
+  exact sum_congr rfl fun v _ ↦ key v
 
 omit [Fintype V] in
 theorem update_le_update {σ τ : V → Bool} (h : σ ≤ τ) (v : V) {a b : Bool} (hab : a ≤ b) :
@@ -429,19 +435,19 @@ theorem rule_le {w w' : (V → Bool) → ℝ} (hw : ∀ σ, 0 < w σ) (hw' : ∀
     (hlat : ∀ σ τ, w σ * w' τ ≤ w (σ ⊓ τ) * w' (σ ⊔ τ)) {σ τ : V → Bool} (h : σ ≤ τ) (v : V) :
     rule w σ v ≤ rule w' τ v := by
   have hinf : Function.update σ v true ⊓ Function.update τ v false = Function.update σ v false := by
+    have e : (true ⊓ false) = false := rfl
     funext u
     rw [Pi.inf_apply]
     by_cases hu : u = v
-    · rw [hu, Function.update_self, Function.update_self, Function.update_self]
-      rfl
+    · rw [hu, Function.update_self, Function.update_self, Function.update_self, e]
     · rw [Function.update_of_ne hu, Function.update_of_ne hu, Function.update_of_ne hu]
       exact inf_eq_left.2 (h u)
   have hsup : Function.update σ v true ⊔ Function.update τ v false = Function.update τ v true := by
+    have e : (true ⊔ false) = true := rfl
     funext u
     rw [Pi.sup_apply]
     by_cases hu : u = v
-    · rw [hu, Function.update_self, Function.update_self, Function.update_self]
-      rfl
+    · rw [hu, Function.update_self, Function.update_self, Function.update_self, e]
     · rw [Function.update_of_ne hu, Function.update_of_ne hu, Function.update_of_ne hu]
       exact sup_eq_right.2 (h u)
   have h1 := hlat (Function.update σ v true) (Function.update τ v false)

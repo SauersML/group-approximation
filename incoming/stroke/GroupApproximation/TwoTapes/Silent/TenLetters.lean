@@ -458,7 +458,7 @@ theorem one_notMem_roomsFrom {k : ℕ} (hk : 1 ≤ k) : 1 ∉ roomsFrom k := fun
 
 theorem turn_one : turn 1 = 1 := rfl
 
-variable {T : Type*} (L : Letters T)
+variable {T : Type} (L : Letters T)
 
 /-- The swap of room `*` with the room `j` does not touch what runs in other rooms. -/
 theorem swp_comm_part {j : ℕ} {Q : Set ℕ} (hj : j ∉ Q) (b : SPerm T) :

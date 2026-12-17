@@ -133,7 +133,7 @@ theorem linked_of_cluster_ne_zero {K : Finset (Finset (Bond d))}
   refine PolymerGas.cluster_eq_zero touch_symm ⟨Γ, Finset.mem_filter.2 ⟨hΓ, hΓB⟩⟩
     ⟨Γ', Finset.mem_filter.2 ⟨hΓ', hΓB'⟩⟩ (Finset.disjoint_filter_filter_not _ _ _)
     (fun p hp q hq hpq ↦ ?_)
-    fun X _ ↦ zero_lt_one.trans_le (PolymerGas.one_le_Z (fun Δ ↦ (Real.exp_pos _).le) X)
+    fun X _ ↦ zero_lt_one.trans_le (PolymerGas.one_le_Z (fun _ ↦ (Real.exp_pos _).le) X)
   have hp' := Finset.mem_filter.1 hp
   have hq' := Finset.mem_filter.1 hq
   obtain ⟨a, ha, a', ha', haa⟩ := hpq
@@ -318,10 +318,10 @@ theorem mass_ratio (hd : 2 ≤ d) (hΛ : Escapes η Λ) (hΛ' : Escapes η (Λ \
       ((contours (Λ \ P)).filter fun Γ ↦ Far (bd (spins η U)) Γ) := ⟨_, rfl⟩
   have hz₀ : 0 < z := by
     rw [hz]
-    exact zero_lt_one.trans_le (PolymerGas.one_le_Z (fun Γ ↦ (Real.exp_pos _).le) _)
+    exact zero_lt_one.trans_le (PolymerGas.one_le_Z (fun _ ↦ (Real.exp_pos _).le) _)
   have hz₀' : 0 < z' := by
     rw [hz']
-    exact zero_lt_one.trans_le (PolymerGas.one_le_Z (fun Γ ↦ (Real.exp_pos _).le) _)
+    exact zero_lt_one.trans_le (PolymerGas.one_le_Z (fun _ ↦ (Real.exp_pos _).le) _)
   have h₁' : mass η C Λ β U = weight η C β U * z := by rw [hz]; exact h₁
   have h₂' : mass η C (Λ \ P) β U = weight η C β U * z' := by rw [hz']; exact h₂
   rw [← hz, ← hz'] at h

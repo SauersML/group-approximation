@@ -158,7 +158,7 @@ theorem Stage.Good.next (hm : Invariant G m) (hν : Invariant G ν) (hπ : Measu
         ⋃ p ∈ Q', {z | ¬ (T' (p.1 • z) p.2 ↔ K' (π (p.1 • z)) p.2)} := by
       rintro z ⟨p, hp, hz⟩
       exact Set.mem_iUnion₂.2 ⟨p, hp, hz⟩
-    refine (measureReal_mono h4).trans ((real_biUnion_le Q' _ fun p hp => ?_).trans hck)
+    refine (measureReal_mono (μ := m) h4).trans ((real_biUnion_le Q' _ fun p hp => ?_).trans hck)
     refine (hm.real_smul (q := fun z => ¬ (T' z p.2 ↔ K' (π z) p.2))
       ((hT'.meas p.2).map₂ (hK'π p.2) fun a b => ¬ (a ↔ b)) p.1).le.trans ?_
     exact (hTK p.2 (Finset.mem_image_of_mem _ hp)).le
@@ -185,7 +185,7 @@ theorem Stage.Good.next (hm : Invariant G m) (hν : Invariant G ν) (hπ : Measu
         intro z hz
         obtain ⟨g, hg, hz'⟩ := missed_pattern.1 hz
         exact Set.mem_iUnion₂.2 ⟨g, hg, hz'⟩
-      exact (measureReal_mono h12).trans ((real_biUnion_le _ _ fun g hg => (hV g hg).le).trans hηk)
+      exact (measureReal_mono (μ := m) h12).trans ((real_biUnion_le _ _ fun g hg => (hV g hg).le).trans hηk)
     have h13 : {y | ∃ g, g ∈ upTo G k ∧ ¬ Reached K' (V : Set (List (G × Bool))) y g}
         = {y | Missed (upTo G k) V (pattern K' y)} := Set.ext fun y => missed_pattern.symm
     rw [h13]

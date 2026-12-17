@@ -12,7 +12,12 @@ the columns of `U`.  This file translates the theorems on walls and groups into 
 * `walls_of_interface`: the walls of an interface are standard walls and connected interfaces, and
   together they give back its columns.
 * `changed_conf`, `eq_of_groupsOf_eq`: an interface is determined by its walls, and by its groups.
-* `eq_remove_union`: removing two groups, one after the other or both at once.
+* `wallsOf_remove`, `groupsOf_remove`: removing walls leaves an interface with the other walls, and
+  removing a group leaves the other groups as they are.
+* `remove_remove`: removing walls in two steps or at once.
+* `eq_of_remove_eq`: an interface is determined by one of its groups and what is left without it.
+
+No bound on the size of the groups is needed here.
 -/
 
 set_option autoImplicit false
@@ -126,35 +131,120 @@ theorem eq_of_groupsOf_eq (hk : 2 ≤ k) {Λ U V : Finset (Site (k + 1))}
     U = V := by
   rw [← changed_conf hk hU, ← changed_conf hk hV, wallsOf_eq_of_groupsOf_eq h]
 
-/-- An interface with the walls of `U` that are not in `A` is `U` without `A`. -/
-theorem eq_remove (hk : 2 ≤ k) {Λ U V : Finset (Site (k + 1))}
-    {A : Finset (Walls.Cell k → Walls.Col)} (hV : V ∈ flatInterfaces Λ)
-    (h : ∀ b, b ∈ wallsOf V ↔ b ∈ wallsOf U ∧ b ∉ A) : V = remove U A := by
-  have e : ∀ F : Finset (Walls.Cell k → Walls.Col), wallsOf V = F →
-      V = changed (Groups.conf F) := by
-    intro F hF
-    rw [← hF]
-    exact (changed_conf hk hV).symm
-  exact e _ (Finset.ext fun b ↦ (h b).trans Finset.mem_sdiff.symm)
+/-- The excess of a group is positive. -/
+theorem one_le_groupExcess (hk : 2 ≤ k) {Λ U : Finset (Site (k + 1))}
+    {G : Finset (Walls.Cell k → Walls.Col)} (hU : U ∈ flatInterfaces Λ) (hG : G ∈ groupsOf U) :
+    1 ≤ groupExcess G := by
+  obtain ⟨c₀, hd⟩ := Groups.exists_countData hk
+  have hsub := (mem_groupsOf.1 hG).subset
+  have hw := (walls_of_interface hk hU).2.2
+  obtain ⟨b, hb⟩ := (mem_groupsOf.1 hG).nonempty
+  have h₁ : 1 ≤ ∑ c ∈ G, Walls.size c := (hd.one_le_size b (hw b (hsub hb))).trans
+    (Finset.single_le_sum (f := Walls.size) (fun _ _ ↦ Nat.zero_le _) hb)
+  have h₂ : 2 * ((∑ c ∈ G, Walls.size c : ℕ) : ℤ) ≤ 3 * groupExcess G :=
+    Groups.two_mul_sum_size_le fun c hc ↦ (hw c (hsub hc)).1.config
+  omega
+
+/-! ## 4. Removing walls -/
+
+section Remove
+
+variable {Λ Λ' U V : Finset (Site (k + 1))} {G : Finset (Walls.Cell k → Walls.Col)}
+
+/-- Connected standard walls without common vertices are the walls of an interface. -/
+theorem interface_of_walls (hk : 2 ≤ k) {F : Finset (Walls.Cell k → Walls.Col)}
+    (hF : Groups.Separate F) (hi : ∀ b ∈ F, Walls.IsInterface b) :
+    columns (changed (Groups.conf F)) = Groups.conf F ∧ Walls.IsInterface (Groups.conf F) ∧
+      wallsOf (changed (Groups.conf F)) = F := by
+  have P := Walls.facts_of_two_le hk
+  have h := Walls.config_of_family P hF.isFamily
+  have ha : Walls.IsConfig 0 (Groups.conf F) := h.1
+  have hfam : Walls.family (Groups.conf F) = F := h.2.2.2
+  obtain ⟨V, hV, -⟩ := Columns.existsUnique_sites ha
+  have hV' : columns V = Groups.conf F := (columns_eq V).trans hV
+  have h₁ : columns (changed (Groups.conf F)) = Groups.conf F := by
+    rw [← hV', changed_columns]
+  refine ⟨h₁, (Walls.isInterface_iff_of_zero hk P ha).2 fun b hb ↦ ?_, ?_⟩
+  · rw [hfam] at hb
+    exact hi b hb
+  · unfold wallsOf
+    rw [h₁]
+    exact hfam
 
 open scoped Classical in
-/-- An interface with all groups of `U` except `G` and `G'` is `U` without the walls of both. -/
-theorem eq_remove_union (hk : 2 ≤ k) {Λ U V : Finset (Site (k + 1))}
-    {G G' : Finset (Walls.Cell k → Walls.Col)} (hV : V ∈ flatInterfaces Λ)
-    (hG : G ∈ groupsOf U) (hG' : G' ∈ groupsOf U)
-    (h : ∀ A, A ∈ groupsOf V ↔ A ∈ groupsOf U ∧ A ≠ G ∧ A ≠ G') : V = remove U (G ∪ G') := by
-  refine eq_remove hk hV fun b ↦ ?_
-  rw [mem_wallsOf, mem_wallsOf]
-  constructor
-  · rintro ⟨A, hA, hb⟩
-    obtain ⟨hA', h₁, h₂⟩ := (h A).1 hA
-    refine ⟨⟨A, hA', hb⟩, fun hb' ↦ ?_⟩
-    rcases Finset.mem_union.1 hb' with hb' | hb'
-    · exact h₁ (group_eq_of_mem hA' hG hb hb')
-    · exact h₂ (group_eq_of_mem hA' hG' hb hb')
-  · rintro ⟨⟨A, hA, hb⟩, hb'⟩
-    refine ⟨A, (h A).2 ⟨hA, fun e ↦ hb' ?_, fun e ↦ hb' ?_⟩, hb⟩
-    · exact Finset.mem_union_left _ (by rw [← e]; exact hb)
-    · exact Finset.mem_union_right _ (by rw [← e]; exact hb)
+theorem walls_remove (hk : 2 ≤ k) (hU : U ∈ flatInterfaces Λ)
+    (A : Finset (Walls.Cell k → Walls.Col)) :
+    columns (remove U A) = Groups.conf (wallsOf U \ A) ∧
+      Walls.IsInterface (Groups.conf (wallsOf U \ A)) ∧ wallsOf (remove U A) = wallsOf U \ A := by
+  obtain ⟨h₁, -, h₂⟩ := walls_of_interface hk hU
+  exact interface_of_walls hk (h₁.subset Finset.sdiff_subset) fun b hb ↦
+    (h₂ b (Finset.sdiff_subset hb)).2
+
+open scoped Classical in
+theorem columns_remove (hk : 2 ≤ k) (hU : U ∈ flatInterfaces Λ)
+    (A : Finset (Walls.Cell k → Walls.Col)) :
+    columns (remove U A) = Groups.conf (wallsOf U \ A) :=
+  (walls_remove hk hU A).1
+
+/-- Without some of its walls an interface is still an interface. -/
+theorem isInterface_remove (hk : 2 ≤ k) (hU : U ∈ flatInterfaces Λ)
+    (A : Finset (Walls.Cell k → Walls.Col)) : Walls.IsInterface (columns (remove U A)) := by
+  rw [columns_remove hk hU A]
+  exact (walls_remove hk hU A).2.1
+
+open scoped Classical in
+/-- **Removing walls leaves the other walls as they are.** -/
+theorem wallsOf_remove (hk : 2 ≤ k) (hU : U ∈ flatInterfaces Λ)
+    (A : Finset (Walls.Cell k → Walls.Col)) : wallsOf (remove U A) = wallsOf U \ A :=
+  (walls_remove hk hU A).2.2
+
+open scoped Classical in
+/-- Removing walls in two steps or at once. -/
+theorem remove_remove (hk : 2 ≤ k) (hU : U ∈ flatInterfaces Λ)
+    (A B : Finset (Walls.Cell k → Walls.Col)) :
+    remove (remove U A) B = remove U (A ∪ B) := by
+  have e : (wallsOf U \ A) \ B = wallsOf U \ (A ∪ B) := by
+    ext b
+    rw [Finset.mem_sdiff, Finset.mem_sdiff, Finset.mem_sdiff, Finset.mem_union, not_or, and_assoc]
+  change changed (Groups.conf (wallsOf (remove U A) \ B)) =
+    changed (Groups.conf (wallsOf U \ (A ∪ B)))
+  rw [wallsOf_remove hk hU A, e]
+
+open scoped Classical in
+/-- **Removing a group leaves the other groups as they are.** -/
+theorem groupsOf_remove (hk : 2 ≤ k) (hU : U ∈ flatInterfaces Λ) (hG : G ∈ groupsOf U) :
+    groupsOf (remove U G) = (groupsOf U).erase G := by
+  have e : ((groupsOf U).erase G).biUnion id = wallsOf U \ G := by
+    ext b
+    rw [Finset.mem_biUnion, Finset.mem_sdiff, mem_wallsOf]
+    constructor
+    · rintro ⟨B, hB, hb⟩
+      obtain ⟨hne, hB'⟩ := Finset.mem_erase.1 hB
+      exact ⟨⟨B, hB', hb⟩, fun hb' ↦ hne (group_eq_of_mem hB' hG hb hb')⟩
+    · rintro ⟨⟨B, hB, hb⟩, hb'⟩
+      exact ⟨B, Finset.mem_erase.2 ⟨fun e ↦ hb' (by rw [← e]; exact hb), hB⟩, hb⟩
+  have hB : ∀ B ∈ (groupsOf U).erase G, Groups.IsGroup Groups.plaqs (Groups.root k) (wallsOf U) B :=
+    fun B hB ↦ mem_groupsOf.1 (Finset.mem_of_mem_erase hB)
+  ext B
+  rw [mem_groupsOf, wallsOf_remove hk hU G, ← e]
+  exact Groups.isGroup_biUnion (Groups.one_le_root hk)
+    (fun B h ↦ (hB B h).isStd (Groups.one_le_root hk))
+    (fun B h B' h' hne ↦ (hB B h).farApart (Groups.one_le_root hk) (hB B' h') hne) B
+
+/-- **An interface is determined by one of its groups and what is left without this group.** -/
+theorem eq_of_remove_eq (hk : 2 ≤ k) (hU : U ∈ flatInterfaces Λ) (hV : V ∈ flatInterfaces Λ')
+    (hG : G ∈ groupsOf U) (hG' : G ∈ groupsOf V) (h : remove U G = remove V G) : U = V := by
+  classical
+  have h₁ : wallsOf U \ G = wallsOf V \ G := by
+    rw [← wallsOf_remove hk hU G, h, wallsOf_remove hk hV G]
+  have h₂ : wallsOf U = wallsOf V := by
+    have e₁ := Finset.sdiff_union_of_subset (mem_groupsOf.1 hG).subset
+    have e₂ := Finset.sdiff_union_of_subset (mem_groupsOf.1 hG').subset
+    rw [h₁] at e₁
+    exact e₁.symm.trans e₂
+  exact (changed_conf hk hU).symm.trans ((congrArg (fun F ↦ changed (Groups.conf F)) h₂).trans
+    (changed_conf hk hV))
+
+end Remove
 
 end ColdIsing.Frame

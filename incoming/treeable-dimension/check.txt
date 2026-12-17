@@ -1,0 +1,5 @@
+# treeable-dimension, 2026-12-17 13:01: Geometric dimension of a free action: dimension at most one means treeable (Gaboriau 2002)
+GroupApproximation.Treeable.Cut GroupApproximation.Treeable.isAcyclic_of_retract GroupApproximation.Treeable.reachable_retract
+GroupApproximation.Treeable.GraphRealization GroupApproximation.Treeable.contractibleSpace_iff
+GroupApproximation.Treeable.DimensionOne GroupApproximation.Treeable.isTreeable_of_vertices GroupApproximation.Treeable.isTreeable_of_finite
+GroupApproximation.Treeable.Dimension GroupApproximation.Treeable.geometricDimensionLE_one_iff GroupApproximation.Treeable.finite_of_geometricDimensionLE_zero GroupApproximation.Treeable.geometricDimensionDependsOnTheAction_of

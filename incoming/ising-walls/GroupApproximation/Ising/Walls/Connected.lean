@@ -68,7 +68,6 @@ theorem isInterface_iff_colour : IsInterface a ↔
     have h₂ : (if R p then (1 : ZMod 2) else 0) = if R q then 1 else 0 := h _ h₁ p hp q hq
     have hRp : R p := by
       rw [hR]
-      exact Relation.ReflTransGen.refl
     have hRq : ¬ R q := by
       rw [hR]
       exact hcon

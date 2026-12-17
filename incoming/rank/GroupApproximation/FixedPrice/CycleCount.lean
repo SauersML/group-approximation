@@ -359,7 +359,7 @@ theorem Sph.merge_comp (h : Sph σ α) {x y : D} (ω : D → Bool) (hωσ : ∀ 
 
 /-- Two neighbours `d, σ d` at a vertex can be joined to each other; their old partners are then joined. -/
 theorem Sph.repair (h : Sph σ α) (hinv : ∀ z, α (α z) = z) {d : D} (hd : σ d ≠ d)
-    (_hA : α d ≠ d) (hB : α (σ d) ≠ σ d) (hAe : α d ≠ σ d) :
+    (hB : α (σ d) ≠ σ d) (hAe : α d ≠ σ d) :
     Sph σ (swap (σ d) (α d) * (swap d (α (σ d)) * α)) := by
   intro T _ f hσ hα
   have hAB : α d ≠ α (σ d) := fun e => hd (α.injective e).symm

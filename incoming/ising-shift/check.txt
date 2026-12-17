@@ -1,2 +1,6 @@
-# ising-shift, 2026-12-17 12:29: Ising model: shifting parts of a surface hardly changes the partition function of the contours
+# ising-shift, 2026-12-17 13:00: Ising model: shifting parts of a surface hardly changes the partition function of the contours
 GroupApproximation.Ising.Compare ColdIsing.Compare.abs_log_sub_le ColdIsing.Compare.sum_near_le ColdIsing.Compare.sum_lost_le ColdIsing.Compare.abs_log_sub_slab_le
+GroupApproximation.Ising.PathMass ColdIsing.PathMass.massOf_le_of_log ColdIsing.PathMass.loss_le_of_shifted ColdIsing.PathMass.exists_massOf_le_of_shifted ColdIsing.PathMass.exists_massOf_le ColdIsing.PathMass.exists_massOf_le_from ColdIsing.PathMass.loss_le_sum
+GroupApproximation.Ising.PathLoss ColdIsing.PathLoss.loss_le_seen ColdIsing.PathLoss.loss_le_of_isTypical
+GroupApproximation.Ising.SweepMass ColdIsing.SweepMass.heights_eq ColdIsing.SweepMass.shifted_conf ColdIsing.SweepMass.exists_mass_le
+GroupApproximation.Ising.RearrangeMass ColdIsing.RearrangeMass.shifted_path ColdIsing.RearrangeMass.exists_path_mass_le ColdIsing.RearrangeMass.exists_mass_le ColdIsing.RearrangeMass.exists_rearranged_loss_le

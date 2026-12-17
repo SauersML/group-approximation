@@ -352,6 +352,7 @@ open scoped Classical in
 noncomputable def contours (Λ : Finset (Site d)) : Finset (Finset (Bond d)) :=
   (Λ.powerset.image bdry).filter fun Γ ↦ Γ.Nonempty ∧ Linked near Γ
 
+open scoped Classical in
 theorem mem_contours {Λ : Finset (Site d)} {Γ : Finset (Bond d)} : Γ ∈ contours Λ ↔
     (∃ V ⊆ Λ, bdry V = Γ) ∧ Γ.Nonempty ∧ Linked near Γ := by
   unfold contours

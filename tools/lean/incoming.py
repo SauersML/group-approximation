@@ -11,6 +11,15 @@ def log(lane): p = f"{D}/logs/{lane}.txt"; return open(p).read() if os.path.exis
 def hold():
     """checks/hold holds a time (seconds). Before it nothing is pushed; the pushes are collected and go up together."""
     p = D + "/hold"; t = float(open(p).read().split()[0]) if os.path.exists(p) else 0; return t if t > time.time() else 0
+def held(change=None):
+    """The noted lanes. change(table) alters them, under a lock: many call nx at the same moment."""
+    p = D + "/held.json"; load = lambda: json.load(open(p)) if os.path.exists(p) else {}
+    if change is None: return load()
+    with open(D + "/held.lock", "w") as l:
+        fcntl.flock(l, fcntl.LOCK_EX); h = load(); change(h)
+        with open(p + ".new", "w") as f: json.dump(h, f)
+        os.replace(p + ".new", p)
+    return h
 def blobs(files, cwd):
     """The ids of many texts, with one git process."""
     with tempfile.TemporaryDirectory() as d:

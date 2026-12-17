@@ -1,4 +1,4 @@
-# ising-frame, 2026-12-17 12:29: Cold Ising model: the statements of two theorems and of the parts of their proof
+# ising-frame, 2026-12-17 13:00: Cold Ising model: the statements of two theorems and of the parts of their proof
 GroupApproximation.Ising.Frame.Theorems ColdIsing.Frame.T1 ColdIsing.Frame.T2
 GroupApproximation.Ising.Frame.Laws ColdIsing.Frame.AtScales.and ColdIsing.Frame.AtScales.mono ColdIsing.Frame.SpinsAgree ColdIsing.Frame.WeightAgrees
 GroupApproximation.Ising.Frame.Surface ColdIsing.Frame.sizes_cube ColdIsing.Frame.Sizes.connected ColdIsing.Frame.B6 ColdIsing.Frame.B7 ColdIsing.Frame.B8

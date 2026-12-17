@@ -198,9 +198,10 @@ theorem variance_le_of_contraction {μ : Ω → ℝ} {Q : Matrix Ω Ω ℝ} (hμ
   refine sum_le_sum fun i _ ↦ ?_
   rcases hl i with hc | hc
   · have h1 : ∑ x, v i x * (s x * g x) = 0 := by
-      rcases isEmpty_or_nonempty Ω with hΩ | ⟨z⟩
+      rcases isEmpty_or_nonempty Ω with hΩ | hΩ
       · exact sum_of_isEmpty _
-      · calc ∑ x, v i x * (s x * g x) = ∑ x, v i z / s z * (μ x * g x) := by
+      · obtain ⟨z⟩ := hΩ
+        calc ∑ x, v i x * (s x * g x) = ∑ x, v i z / s z * (μ x * g x) := by
               refine sum_congr rfl fun x _ ↦ ?_
               rw [← hc x z, ← hss x, div_mul_eq_mul_div, eq_div_iff (hs0 x).ne']
               ring

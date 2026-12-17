@@ -1,2 +1,6 @@
-# ising-pieces, 2026-12-17 12:29: Cold Ising model: a configuration contains few surfaces from the middle of a sweep
-GroupApproximation.Ising.Pieces ColdIsing.Pieces.exists_close ColdIsing.Pieces.exists_pair ColdIsing.Pieces.exists_string ColdIsing.Pieces.card_states_le ColdIsing.Pieces.moved_state
+# ising-pieces, 2026-12-17 13:00: Cold Ising model: lowering part of an interface site by site, and the pieces cut off
+GroupApproximation.Ising.Stack ColdIsing.Stack.lift_near ColdIsing.Stack.state_succ
+GroupApproximation.Ising.Pieces ColdIsing.Pieces.exists_close ColdIsing.Pieces.exists_pair ColdIsing.Pieces.exists_string ColdIsing.Pieces.card_states_le
+GroupApproximation.Ising.Slide ColdIsing.Slide.area_state_le ColdIsing.Slide.moved_state ColdIsing.Slide.cost_le_of_area ColdIsing.Slide.exists_lowering ColdIsing.Slide.conf_site ColdIsing.Slide.conf_injective ColdIsing.Slide.area_conf_le ColdIsing.Slide.moved_conf ColdIsing.Slide.conf_outside
+GroupApproximation.Ising.SweepPaths ColdIsing.SweepPaths.Setting.card_le ColdIsing.SweepPaths.Setting.cost_le ColdIsing.SweepPaths.Setting.exists_labelled
+GroupApproximation.Ising.GroupSetting ColdIsing.GroupSetting.around_group ColdIsing.GroupSetting.setting ColdIsing.GroupSetting.eq_remove

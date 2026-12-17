@@ -166,7 +166,7 @@ theorem cost_withSpins_le (η : Site d → ZMod 2) (C Λ : Finset (Site d)) (c :
     rw [Finset.card_filter]
     exact Finset.sum_congr rfl fun b _ ↦ if_congr (add_ne_zero_iff _ _ c) rfl rfl
   rw [e, e, e, e, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
-  exact Finset.sum_le_sum fun b _ ↦
+  exact Finset.sum_le_sum fun _ _ ↦
     unequal_le (hinter _) (hinter _) (hunion _) (hunion _)
 
 theorem weight_withSpins_le (hβ₀ : 0 ≤ β) (η : Site d → ZMod 2) (C Λ : Finset (Site d))

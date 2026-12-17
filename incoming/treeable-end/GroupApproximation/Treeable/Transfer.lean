@@ -488,7 +488,7 @@ theorem transfer {i : A →* Γ} (hi : Function.Injective i)
           (colour_smul i hact ω) w v).2 h2, h3⟩
       refine Gen.le hH ?_ h4
       rintro u g (h5 | h5)
-      · change θ u g ∈ Subgroup.closure (T : Set D)
+      · refine (?_ : θ u g ∈ Subgroup.closure (T : Set D))
         rw [hθJ u g h5]
         exact one_mem _
       · exact Subgroup.subset_closure (hTmem (Sum.inl g) (Finset.inl_mem_disjSum.2 h5.1) u h5.2)

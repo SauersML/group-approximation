@@ -541,7 +541,6 @@ theorem lineSum_side {δ : Cell k → Fin k → A} (hδ : Closed δ) (e i : Fin 
     exact sub_eq_sub_iff_add_eq_add.2 ((add_comm _ _).trans (h.symm.trans (add_comm _ _)))
   refine (Finset.sum_congr rfl fun m _ ↦ h₁ m).trans ?_
   refine (Finset.sum_range_sub' (fun m : ℕ ↦ δ (x - steps e m) i) n).trans ?_
-  change δ (x - steps e 0) i - δ (x - steps e n) i = δ x i - δ (x - steps e n) i
   rw [steps_zero, sub_zero x]
 
 /-- Two differences with the same change. -/
@@ -719,7 +718,6 @@ theorem sub_part [Nontrivial (Fin k)] (hw : IsWall S w) (hwf : w.Finite)
     (hf : ∀ x i, Piece.face x i ∉ S → f x = f (x + dir i)) :
     ∀ x ∈ near w, ∀ y ∈ near w, f x - part w f x = f y - part w f y := by
   refine const_near (f := fun x ↦ f x - part w f x) hw fun x i v hv hvw ↦ ?_
-  change f x - part w f x = f (x + dir i) - part w f (x + dir i)
   by_cases h : Piece.face x i ∈ w
   · exact sub_eq_of_step (part_step_mem hw hwf hf h).symm
   · rw [hf x i fun hS ↦ h (mem_wall hw hS hv hvw), part_step hw hwf hf h]
@@ -934,7 +932,6 @@ theorem raised [Nontrivial (Fin k)] (hw : IsWall (bad a) w) (hwf : w.Finite) :
   refine bad_eq (a := a) (F := fun x ↦ flat (level a w) + part w a x) (x₀ := top w)
     (wall_subset hw) (fun p hp v hv hvw ↦ mem_wall hw hp hv hvw)
     (fun x hx ↦ (eq_level hw hwf x hx).symm) (fun x i h ↦ ?_) (Or.inl (top_near hw hwf))
-  change flat (level a w) + part w a x = flat (level a w) + part w a (x + dir i)
   rw [part_step hw hwf eq_of_notMem_bad h]
 
 theorem single_apply (x : Cell k) :

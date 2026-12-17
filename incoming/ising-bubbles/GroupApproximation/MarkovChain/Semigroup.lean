@@ -58,7 +58,7 @@ noncomputable def energy (μ : Ω → ℝ) (Q : Matrix Ω Ω ℝ) (f : Ω → �
 /-- The sum over all pairs of `μ x * Q x y * g x` vanishes. -/
 theorem IsGenerator.sum_left {Q : Matrix Ω Ω ℝ} (hQ : IsGenerator Q) (μ g : Ω → ℝ) :
     ∑ x, ∑ y, μ x * Q x y * g x = 0 := by
-  refine sum_eq_zero fun x _ ↦ ?_
+  refine Finset.sum_eq_zero fun x _ ↦ ?_
   calc ∑ y, μ x * Q x y * g x = ∑ y, μ x * g x * Q x y := sum_congr rfl fun y _ ↦ by ring
     _ = 0 := by rw [← mul_sum, hQ.sum_eq_zero x, mul_zero]
 
@@ -137,11 +137,11 @@ theorem hasSum_exp_apply (A : Matrix Ω Ω ℝ) (x y : Ω) :
   letI : NormedRing (Matrix Ω Ω ℝ) := Matrix.linftyOpNormedRing
   letI : NormedAlgebra ℝ (Matrix Ω Ω ℝ) := Matrix.linftyOpNormedAlgebra
   haveI : CompleteSpace (Matrix Ω Ω ℝ) := FiniteDimensional.complete ℝ _
-  let φ : Matrix Ω Ω ℝ →ₗ[ℝ] ℝ :=
+  let entry : Matrix Ω Ω ℝ →ₗ[ℝ] ℝ :=
     { toFun := fun M ↦ M x y
       map_add' := fun _ _ ↦ rfl
       map_smul' := fun _ _ ↦ rfl }
-  exact (LinearMap.toContinuousLinearMap φ).hasSum (NormedSpace.exp_series_hasSum_exp' (𝕂 := ℝ) A)
+  exact (LinearMap.toContinuousLinearMap entry).hasSum (NormedSpace.exp_series_hasSum_exp' (𝕂 := ℝ) A)
 
 /-- The exponential of a multiple of the identity. -/
 theorem exp_smul_one (c : ℝ) :
@@ -233,7 +233,7 @@ theorem IsGenerator.sum_semigroup {Q : Matrix Ω Ω ℝ} (hQ : IsGenerator Q) (t
         rw [← mul_sum, ← mul_sum, hQ.sum_eq_zero z, mul_zero, mul_zero]
       simp only [pow_succ, Matrix.mul_apply]
       rw [sum_comm]
-      exact sum_eq_zero fun z _ ↦ h3 z
+      exact Finset.sum_eq_zero fun z _ ↦ h3 z
   rw [h2] at h1
   exact h1.unique (hasSum_ite_eq 0 1)
 
@@ -311,11 +311,11 @@ theorem hasDerivAt_semigroup (Q : Matrix Ω Ω ℝ) (t : ℝ) (x y : Ω) :
   letI : NormedRing (Matrix Ω Ω ℝ) := Matrix.linftyOpNormedRing
   letI : NormedAlgebra ℝ (Matrix Ω Ω ℝ) := Matrix.linftyOpNormedAlgebra
   haveI : CompleteSpace (Matrix Ω Ω ℝ) := FiniteDimensional.complete ℝ _
-  let φ : Matrix Ω Ω ℝ →ₗ[ℝ] ℝ :=
+  let entry : Matrix Ω Ω ℝ →ₗ[ℝ] ℝ :=
     { toFun := fun M ↦ M x y
       map_add' := fun _ _ ↦ rfl
       map_smul' := fun _ _ ↦ rfl }
-  exact (LinearMap.toContinuousLinearMap φ).hasFDerivAt.comp_hasDerivAt t
+  exact (LinearMap.toContinuousLinearMap entry).hasFDerivAt.comp_hasDerivAt t
     (hasDerivAt_exp_smul_const' (𝕂 := ℝ) Q t)
 
 theorem hasDerivAt_evolve (Q : Matrix Ω Ω ℝ) (f : Ω → ℝ) (t : ℝ) (x : Ω) :

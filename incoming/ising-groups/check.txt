@@ -1,3 +1,5 @@
-# ising-groups, 2026-12-17 12:29: Groups of walls: a group has one outer floor, families of groups, and the number of groups
+# ising-groups, 2026-12-17 13:00: Groups of walls: a group has one outer floor, families of groups, and the number of groups
 GroupApproximation.Ising.Groups ColdIsing.Groups.IsGroup.one_floor ColdIsing.Groups.IsGroup.const ColdIsing.Groups.IsGroup.isStd ColdIsing.Groups.IsGroup.farApart ColdIsing.Groups.isGroup_biUnion ColdIsing.Groups.sum_over_groups ColdIsing.Groups.linked_fat ColdIsing.Groups.card_fat_le ColdIsing.Groups.card_groups_le ColdIsing.Groups.sum_groups_le ColdIsing.Groups.root_pow_le
 GroupApproximation.Ising.GroupsOfWalls ColdIsing.Groups.groups_of_interface ColdIsing.Groups.existsUnique_of_groups ColdIsing.Groups.exists_floor ColdIsing.Groups.outside_group ColdIsing.Groups.outside_const ColdIsing.Groups.exists_card_groups_le ColdIsing.Groups.exists_sum_groups_le
+GroupApproximation.Ising.GroupHeights ColdIsing.Groups.flat_outside_of_escapes ColdIsing.Groups.flat_outside_of_connected ColdIsing.Groups.near_in_box ColdIsing.Groups.card_groupsIn_le ColdIsing.Groups.exists_on_line ColdIsing.Groups.exists_sum_around_le ColdIsing.Groups.groupAround_of_ne ColdIsing.Groups.exists_box ColdIsing.Groups.one_le_excess
+GroupApproximation.Ising.HeightByGroups ColdIsing.Groups.height_bounds ColdIsing.Groups.sum_walls_le_sum_groups

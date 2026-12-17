@@ -170,7 +170,8 @@ theorem flip_rotR {l r l' r' : BinaryTree Unit} (i : ℕ)
           rw [mem_chords_node]
           right
           left
-          rw [hsize] at h1
+          rw [hsize, show i + (l.numNodes + b.numNodes + 1) + 1 =
+            i + l.numNodes + b.numNodes + 2 by omega] at h1
           exact h1
         · refine hkeep d (mem_chords_node.2 (Or.inr (Or.inl hd))) fun e => ?_
           have := chords_bounds _ _ _ hd
@@ -485,7 +486,6 @@ theorem eq_comb (n : ℕ) : ∀ (G : BinaryTree Unit → ℝ),
         subst hl
         have hr : r.numNodes = n := by omega
         refine ih (fun x => G (.nil △ x)) (fun t ht x hx => ?_) r hr
-        change G (.nil △ x) = G (.nil △ t)
         refine hG _ (by rw [numNodes_node, ht, h0, zero_add]) _ ?_
         exact mem_nb_node.2 (Or.inr (Or.inl ⟨x, hx, rfl⟩))
       · obtain ⟨u, v, rfl⟩ := exists_node_of_numNodes h0

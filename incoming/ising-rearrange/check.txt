@@ -1,2 +1,2 @@
-# ising-rearrange, 2026-12-17 12:29: Cold Ising model: making the columns over a group of walls regular
+# ising-rearrange, 2026-12-17 13:00: Cold Ising model: making the columns over a group of walls regular
 GroupApproximation.Ising.Rearrange ColdIsing.Rearrange.abs_height_sub_le ColdIsing.Rearrange.over_leveled_le ColdIsing.Rearrange.mem_changed ColdIsing.Rearrange.card_bdry_changed_le ColdIsing.Rearrange.card_bdry_changed_le_excess ColdIsing.Rearrange.over_straighten_le ColdIsing.Rearrange.spins_changed ColdIsing.Rearrange.straighten_eq_shift ColdIsing.Rearrange.cost_changed_le ColdIsing.Rearrange.card_bdry_beginning_le ColdIsing.Rearrange.card_le_sq ColdIsing.Rearrange.cost_beginning_le ColdIsing.Rearrange.card_changed_le

@@ -493,6 +493,7 @@ noncomputable def exchanges (S : Finset α) (T : Finset (Finset α)) : Finset (F
 
 theorem mem_exchanges {S : Finset α} {T T' : Finset (Finset α)} :
     T' ∈ exchanges S T ↔ IsCladogram S T' ∧ Exch T T' := by
+  classical
   rw [exchanges, mem_filter, mem_clads]
 
 /-- The exchanges that give one more branch at the path to `x`. -/

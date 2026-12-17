@@ -51,6 +51,8 @@ def elU (k : Fin N) : ℕ → FA N
   | 0 => 1
   | i + 1 => elB' k i * elA k * elU k i
 
+theorem elU_succ (k : Fin N) (i : ℕ) : elU k (i + 1) = elB' k i * elA k * elU k i := rfl
+
 /-- The element `g_k = c u_{k,100}`. -/
 def elG (k : Fin N) : FA N := elC * elU k 100
 
@@ -272,6 +274,29 @@ section Generate
 
 variable {levA : Fin N → W → ℕ} {levC : W → ℕ} {kind : Fin N → W → Prop}
 
+/-- If the steps from `x` along `u` and along `c * u` are given, so is the step along `c` between their
+ends. -/
+theorem IsSubrel.of_mul {H Y : Type*} [Group H] [MulAction H Y] {P : Y → H → Prop}
+    (hP : IsSubrel P) {x : Y} {c u : H} (hu : P x u) (hcu : P x (c * u)) : P (u • x) c := by
+  have h := hP.mul (g := c * u) (hP.inv hu) (by rwa [inv_smul_smul])
+  rwa [mul_inv_cancel_right] at h
+
+/-- If the step from `x` along `c * u` and its last part along `c` are given, so is its first part. -/
+theorem IsSubrel.of_mul' {H Y : Type*} [Group H] [MulAction H Y] {P : Y → H → Prop}
+    (hP : IsSubrel P) {x : Y} {c u : H} (hc : P (u • x) c) (hcu : P x (c * u)) : P x u := by
+  have h := hP.mul (g := c⁻¹) hcu (by rw [mul_smul]; exact hP.inv hc)
+  rwa [inv_mul_cancel_left] at h
+
+theorem mem_elB' {P : W → FA N → Prop} (hP : IsSubrel P) (hB : ∀ k i v, P v (elB k i)) (k : Fin N)
+    (m : ℕ) (v : W) : P v (elB' k m) := by
+  by_cases hm : m < 100
+  · have e : (elB' k m : FA N) = elB k ⟨m, hm⟩ := dif_pos hm
+    rw [e]
+    exact hB k _ v
+  · have e : (elB' k m : FA N) = 1 := dif_neg hm
+    rw [e]
+    exact hP.one v
+
 /-- A relation that contains the steps along the first `m` letters of a row contains `u_{k,m}`. -/
 theorem row_mem {P : W → FA N → Prop} (hP : IsSubrel P) (hB : ∀ k i v, P v (elB k i)) {k : Fin N}
     {x : W} (m : ℕ) (h : ∀ i < m, P (elU k i • x) (elA k)) : P x (elU k m) := by
@@ -280,16 +305,7 @@ theorem row_mem {P : W → FA N → Prop} (hP : IsSubrel P) (hB : ∀ k i v, P v
   | succ m ih =>
     have h1 := ih fun i hi => h i (Nat.lt_succ_of_lt hi)
     have h2 := hP.mul h1 (h m (Nat.lt_succ_self m))
-    have h3 : ∀ v, P v (elB' k m) := by
-      intro v
-      by_cases hm : m < 100
-      · have e : (elB' k m : FA N) = elB k ⟨m, hm⟩ := dif_pos hm
-        rw [e]
-        exact hB k _ v
-      · have e : (elB' k m : FA N) = 1 := dif_neg hm
-        rw [e]
-        exact hP.one v
-    have h4 := hP.mul h2 (h3 _)
+    have h4 := hP.mul h2 (mem_elB' hP hB k m _)
     rw [← mul_assoc] at h4
     exact h4
 
@@ -314,21 +330,12 @@ theorem IsLeveled.generates (hlev : IsLeveled levA levC kind) {P : W → FA N �
           ih.1 k _ (Nat.lt_succ_iff.1 (lt_of_lt_of_le (hlev.rowA k x hk i hi) hy))
         have h2 : P (elU k 100 • x) elC :=
           ih.2 _ (Nat.lt_succ_iff.1 (lt_of_lt_of_le (hlev.rowA' k x hk) hy))
-        have h3 := hP.inv h2
-        have e1 : (elC : FA N) • elU k 100 • x = elG k • x := (mul_smul _ _ _).symm
-        rw [e1] at h3
-        have h4 := hP.mul (hG k x) h3
-        have h5 := hP.mul (hP.inv h1) (by rw [inv_smul_smul]; exact h4)
-        have h7 : ∀ z, P z (elB k (99 : Fin 100))⁻¹ := by
-          intro z
-          have h := hP.inv (hB k (99 : Fin 100) ((elB k (99 : Fin 100))⁻¹ • z))
-          rwa [smul_inv_smul] at h
-        have h6 := hP.mul h5 (h7 _)
-        have e2 : ((elB k (99 : Fin 100))⁻¹ * (elC⁻¹ * elG k * (elU k 99)⁻¹) : FA N) = elA k := by
-          have e3 : (elU k 100 : FA N) = elB k (99 : Fin 100) * elA k * elU k 99 := rfl
-          rw [elG, e3]
-          group
-        rwa [e2] at h6
+        have hg := hG k x
+        rw [elG] at hg
+        have h3 : P x (elU k 100) := hP.of_mul' h2 hg
+        have e : elU k 100 = elB' k 99 * elA k * elU k 99 := elU_succ k 99
+        rw [e] at h3
+        exact hP.of_mul' (mem_elB' hP hB k 99 _) (hP.of_mul h1 h3)
       · intro y hy
         by_cases h0 : levC y = 0
         · exact hC0 y h0
@@ -337,9 +344,9 @@ theorem IsLeveled.generates (hlev : IsLeveled levA levC kind) {P : W → FA N �
         rw [inv_smul_smul] at hk
         have h1 : P x (elU k 100) := row_mem hP hB 100 fun i hi =>
           ih.1 k _ (Nat.lt_succ_iff.1 (lt_of_lt_of_le (hlev.rowC k x hk i hi) hy))
-        have h2 := hP.mul (hP.inv h1) (by rw [inv_smul_smul]; exact hG k x)
-        have e : (elG k * (elU k 100)⁻¹ : FA N) = elC := by rw [elG, mul_inv_cancel_right]
-        rwa [e] at h2
+        have hg := hG k x
+        rw [elG] at hg
+        exact hP.of_mul h1 hg
   intro v g
   induction g using FreeGroup.induction_on generalizing v with
   | C1 => exact hP.one v

@@ -28,6 +28,7 @@ theorem mem_prune : C ∈ prune T D ↔ C ≠ ∅ ∧ ∃ B ∈ T, B \ D = C := 
 
 theorem mem_places : x ∈ places T D ↔
     x ∈ prune T D ∧ ∃ s, Siblings T D s ∧ Adjacent (prune T D) s x := by
+  classical
   rw [places, mem_filter]
 
 theorem nonempty_of_mem_prune (hC : C ∈ prune T D) : C.Nonempty :=

@@ -1,5 +1,6 @@
 import Mathlib
 import GroupApproximation.Ising.Contours
+import GroupApproximation.Ising.Stack
 
 /-!
 # Lowering the columns of an interface, and the pieces that are cut off on the way
@@ -14,77 +15,21 @@ into pieces.  This file shows that a configuration `σ` contains only few such s
   `t`, and it does so over `K`.
 * `card_states_le`: at most `c ^ N` surfaces of this kind are made of components of a given `σ`, if
   they agree over `C` and have at most `N` plaquettes over `C ∪ K`.
-* `moved_state`: the surfaces in the middle of a sweep are of this kind.  Here `K` consists of the
-  cells around one slice of the swept set.
+
+The surfaces in the middle of a sweep are of this kind (`moved_conf` in `Ising/Slide`).  There `K`
+consists of the cells around one slice of the swept set.
 -/
 
 set_option autoImplicit false
 
 namespace ColdIsing.Pieces
 
-open LinkedSets Contours
+open LinkedSets Contours Stack
 
 variable {D : ℕ}
 
 /-- In `ZMod 2` every element is its own negative. -/
 theorem twice : ∀ x : ZMod 2, x + x = 0 := by decide
-
-/-! ## 0. Sites over cells -/
-
-section Up
-
-/-- The site over the cell `u` at the height `z`. -/
-def up (u : Site D) (z : ℤ) : Site (D + 1) :=
-  Fin.cons z u
-
-theorem exists_up (x : Site (D + 1)) : ∃ (u : Site D) (z : ℤ), x = up u z :=
-  ⟨Fin.tail x, x 0, (Fin.cons_self_tail x).symm⟩
-
-theorem up_vert (u : Site D) (z m : ℤ) :
-    up u z + (Pi.single 0 m : Site (D + 1)) = up u (z + m) := by
-  funext k
-  refine Fin.cases ?_ (fun j ↦ ?_) k
-  · rw [Pi.add_apply, Pi.single_eq_same]
-    rfl
-  · rw [Pi.add_apply, Pi.single_eq_of_ne (Fin.succ_ne_zero j), add_zero]
-    rfl
-
-theorem up_hor (u : Site D) (z : ℤ) (i : Fin D) :
-    up u z + (Pi.single i.succ 1 : Site (D + 1)) = up (u + (Pi.single i 1 : Site D)) z := by
-  funext k
-  refine Fin.cases ?_ (fun j ↦ ?_) k
-  · rw [Pi.add_apply, Pi.single_eq_of_ne (Fin.succ_ne_zero i).symm, add_zero]
-    rfl
-  · change u j + (Pi.single i.succ 1 : Site (D + 1)) j.succ = u j + (Pi.single i 1 : Site D) j
-    by_cases h : j = i
-    · rw [h, Pi.single_eq_same, Pi.single_eq_same]
-    · have h' : j.succ ≠ i.succ := fun h₀ ↦ h (Fin.succ_injective _ h₀)
-      rw [Pi.single_eq_of_ne h, Pi.single_eq_of_ne h']
-
-/-- The plaquette `b`, shifted vertically by `m`. -/
-def lift (m : ℤ) (b : Bond (D + 1)) : Bond (D + 1) :=
-  (b.1 + (Pi.single 0 m : Site (D + 1)), b.2)
-
-theorem lift_square {x : Site (D + 1)} {i j : Fin (D + 1)} {b : Bond (D + 1)} (m : ℤ)
-    (h : b ∈ square x i j) : lift m b ∈ square (x + (Pi.single 0 m : Site (D + 1))) i j := by
-  have e : ∀ k : Fin (D + 1), x + (Pi.single k 1 : Site (D + 1)) + (Pi.single 0 m : Site (D + 1)) =
-      x + (Pi.single 0 m : Site (D + 1)) + (Pi.single k 1 : Site (D + 1)) :=
-    fun k ↦ add_right_comm _ _ _
-  rcases mem_square.1 h with h | h | h | h
-  · rw [h]
-    exact mem_square.2 (Or.inl rfl)
-  · rw [h]
-    exact mem_square.2 (Or.inr (Or.inl (Prod.ext (e i) rfl)))
-  · rw [h]
-    exact mem_square.2 (Or.inr (Or.inr (Or.inl rfl)))
-  · rw [h]
-    exact mem_square.2 (Or.inr (Or.inr (Or.inr (Prod.ext (e j) rfl))))
-
-theorem lift_near {a b : Bond (D + 1)} (m : ℤ) (h : b ∈ near a) : lift m b ∈ near (lift m a) := by
-  obtain ⟨x, i, j, hij, h₁, h₂⟩ := mem_near.1 h
-  exact mem_near.2 ⟨_, i, j, hij, lift_square m h₁, lift_square m h₂⟩
-
-end Up
 
 /-! ## 1. The cells around a vertex -/
 
@@ -92,29 +37,9 @@ section Around
 
 variable {d : ℕ}
 
-/-- `v` is one of the cells around the vertex `u + (1, …, 1)`. -/
-def Around (u v : Site d) : Prop :=
-  ∀ j, u j ≤ v j ∧ v j ≤ u j + 1
-
 /-- `y` is one of the two sites that the plaquette `b` separates. -/
 def Of (b : Bond d) (y : Site d) : Prop :=
   y = b.1 ∨ y = b.1 + (Pi.single b.2 1 : Site d)
-
-theorem step_le (i k : Fin d) :
-    (0 : ℤ) ≤ (Pi.single i 1 : Site d) k ∧ (Pi.single i 1 : Site d) k ≤ 1 := by
-  rw [Pi.single_apply]
-  split_ifs
-  · exact ⟨zero_le_one, le_rfl⟩
-  · exact ⟨le_rfl, zero_le_one⟩
-
-theorem step_add_le {i j : Fin d} (hij : i ≠ j) (k : Fin d) :
-    (Pi.single i 1 : Site d) k + (Pi.single j 1 : Site d) k ≤ 1 := by
-  by_cases h : k = i
-  · have h' : k ≠ j := fun e ↦ hij (h.symm.trans e)
-    rw [Pi.single_eq_of_ne h', add_zero]
-    exact (step_le i k).2
-  · rw [Pi.single_eq_of_ne h, zero_add]
-    exact (step_le j k).2
 
 /-- The sites of the plaquettes of a unit square lie around one vertex. -/
 theorem around_square {x : Site d} {i j : Fin d} (hij : i ≠ j) {b : Bond d}
@@ -175,17 +100,6 @@ end Around
 /-! ## 2. Moving each site inside its column -/
 
 section Move
-
-/-- The surface with the columns `a`. -/
-def stack (a : Site D → ℤ → ZMod 2) (x : Site (D + 1)) : ZMod 2 :=
-  a (Fin.tail x) (x 0)
-
-/-- Each site `(v, z)` is moved to `(v, θ v z)`. -/
-def move (θ : Site D → ℤ → ℤ) (x : Site (D + 1)) : Site (D + 1) :=
-  up (Fin.tail x) (θ (Fin.tail x) (x 0))
-
-theorem up_tail (x : Site (D + 1)) : up (Fin.tail x) (x 0) = x :=
-  Fin.cons_self_tail x
 
 /-- The sites that are moved into a finite set. -/
 theorem exists_pull {θ : Site D → ℤ → ℤ} (h : ∃ M : ℤ, ∀ v z, |θ v z - z| ≤ M)
@@ -328,6 +242,20 @@ section Pieces
 def Over (Y : Set (Site D)) (b : Bond (D + 1)) : Prop :=
   ∃ y, Of b y ∧ Fin.tail y ∈ Y
 
+/-- Both sites that the plaquette `b` separates lie over cells of `Y`. -/
+def Inside (Y : Set (Site D)) (b : Bond (D + 1)) : Prop :=
+  ∀ y, Of b y → Fin.tail y ∈ Y
+
+theorem inside_hor {Y : Set (Site D)} {v : Site D} (hv : v ∈ Y) (z : ℤ) :
+    Inside Y (up v z, (0 : Fin (D + 1))) := by
+  intro y hy
+  have hy' : y = up v z ∨ y = up v z + (Pi.single 0 1 : Site (D + 1)) := hy
+  rcases hy' with e | e
+  · rw [e]
+    exact hv
+  · rw [e, up_vert]
+    exact hv
+
 /-- The places of two plaquettes differ by at most four in each direction. -/
 def Close (p q : Bond (D + 1)) : Prop :=
   ∀ k, |q.1 k - p.1 k| ≤ 4
@@ -335,17 +263,6 @@ def Close (p q : Bond (D + 1)) : Prop :=
 theorem Close.symm {p q : Bond (D + 1)} (h : Close p q) : Close q p := fun k ↦ by
   rw [abs_sub_comm]
   exact h k
-
-/-- The surface `t` arises from `s` by moving each site inside its column: the spin of `s` at
-`(v, z)` is that of `t` at `(v, θ v z)`.  Around each vertex all sites are moved by the same amount,
-with two exceptions.  Around a vertex all of whose cells belong to `C` nothing is said.  Around a
-vertex all of whose cells belong to `K` the amounts may differ by one from a common value. -/
-structure Moved (C K : Set (Site D)) (s t : Site D → ℤ → ZMod 2) (θ : Site D → ℤ → ℤ) : Prop where
-  bound : ∃ M : ℤ, ∀ v z, |θ v z - z| ≤ M
-  onto : ∀ v y, (∃ z, θ v z = y) ∨ t v y = t v (y + 1) ∧ ∃ z, θ v z = y + 1
-  around : ∀ u, (∀ v, Around u v → v ∈ C) ∨ (∀ v, Around u v → ∀ z, s v z = t v (θ v z)) ∧
-    ∃ m : ℤ, (∀ v, Around u v → ∀ z, θ v z = z + m) ∨
-      (∀ v, Around u v → v ∈ K) ∧ ∀ v, Around u v → ∀ z, z + m - 1 ≤ θ v z ∧ θ v z ≤ z + m + 1
 
 /-- **A finite piece of `t` that has no site over `C` comes close to the rest of `t`, over `K`.**
 Otherwise the piece, moved back, would be a finite piece of `s`, and `s` has none. -/
@@ -496,12 +413,12 @@ theorem exists_close (hD : 1 ≤ D) {C K : Set (Site D)} {s t : Site D → ℤ �
 
 /-- The same for a configuration `σ` and a set `V` of sites whose boundary consists of components
 of `σ`: `spins σ V` is what is left without them.  Every other finite union `∂V₀` of components of
-`σ` that has nothing over `C` comes close to the rest. -/
+`σ` that has no plaquette with both sides over `C` comes close to the rest. -/
 theorem exists_pair (hD : 1 ≤ D) {C K : Set (Site D)} {σ : Site (D + 1) → ZMod 2}
     {V V₀ : Finset (Site (D + 1))} (hV : Isolated (bd σ) (bdry V))
     (hmoved : ∃ s t θ, Moved C K s t θ ∧ NoBubble (bd (stack s)) ∧ spins σ V = stack t)
     (hV₀ : Isolated (bd σ) (bdry V₀)) (hne : (bdry V₀).Nonempty)
-    (hdis : ∀ b ∈ bdry V₀, b ∉ bdry V) (hC : ∀ b ∈ bdry V₀, ¬ Over C b) :
+    (hdis : ∀ b ∈ bdry V₀, b ∉ bdry V) (hC : ∀ b ∈ bdry V₀, ¬ Inside C b) :
     ∃ p ∈ bdry V₀, ∃ q, q ∉ bdry V₀ ∧ q ∉ bdry V ∧ bd σ q ≠ 0 ∧ Over K p ∧ Over K q ∧
       Close p q := by
   obtain ⟨s, t, θ, h, hs, ht⟩ := hmoved
@@ -519,7 +436,7 @@ theorem exists_pair (hD : 1 ≤ D) {C K : Set (Site D)} {σ : Site (D + 1) → Z
     · exact ⟨_, h'⟩
     · exact ⟨_, h'⟩
   obtain ⟨p, hp, q, hq, hq', hpK, hqK, hpq⟩ := exists_close hD h hs hne' hiso fun v hv z ↦
-    notMem_of_no_hor (fun z' h' ↦ hC _ h' ⟨up v z', Or.inl rfl, hv⟩) z
+    notMem_of_no_hor (fun z' h' ↦ hC _ h' (inside_hor hv z')) z
   rw [← ht, bd_spins] at hq'
   have hqV : q ∉ bdry V := by
     intro h'
@@ -645,7 +562,7 @@ theorem card_states_le (hD : 1 ≤ D) {C K : Set (Site D)} (σ : Site (D + 1) �
     (hB : ∀ b, b ∈ B ↔ Over (C ∪ K) b ∧ bd σ b ≠ 0)
     (hiso : ∀ V ∈ 𝒱, Isolated (bd σ) (bdry V))
     (hmoved : ∀ V ∈ 𝒱, ∃ s t θ, Moved C K s t θ ∧ NoBubble (bd (stack s)) ∧ spins σ V = stack t)
-    (hknown : ∀ V ∈ 𝒱, ∀ V' ∈ 𝒱, ∀ b, Over C b → b ∈ bdry V → b ∈ bdry V')
+    (hknown : ∀ V ∈ 𝒱, ∀ V' ∈ 𝒱, ∀ b, Inside C b → b ∈ bdry V → b ∈ bdry V')
     {N : ℕ} (hN : ∀ V ∈ 𝒱, (B \ bdry V).card ≤ N) :
     (𝒱.card : ℝ) ≤ (2 ^ (degree D + 1)) ^ N := by
   classical
@@ -680,7 +597,7 @@ theorem card_states_le (hD : 1 ≤ D) {C K : Set (Site D)} (σ : Site (D + 1) �
     obtain ⟨p, hp, _, _, _, _, hpK, _⟩ := exists_pair hD (V₀ := V₀) (hiso V₂ h₂) (hmoved V₂ h₂)
       (by rw [hV₀]; exact hA) (by rw [hV₀]; exact ⟨a₀, Finset.mem_sdiff.2 ⟨ha₀, ha₀'⟩⟩)
       (fun b hb ↦ by rw [hV₀] at hb; exact (Finset.mem_sdiff.1 hb).2)
-      (fun b hb ⟨y, hy, hy'⟩ ↦ hout b hb ⟨y, hy, Or.inl hy'⟩)
+      (fun b hb hin ↦ hout b hb ⟨b.1, Or.inl rfl, Or.inl (hin b.1 (Or.inl rfl))⟩)
     exact hout p hp (hOverK p hpK)
   have hinj : ∀ V₁ ∈ 𝒱, ∀ V₂ ∈ 𝒱, B \ bdry V₁ = B \ bdry V₂ → V₁ = V₂ := fun V₁ h₁ V₂ h₂ he ↦
     bdry_injective (by omega) ((hsub V₁ h₁ V₂ h₂ he).antisymm (hsub V₂ h₂ V₁ h₁ he.symm))
@@ -819,163 +736,5 @@ theorem card_states_le (hD : 1 ≤ D) {C K : Set (Site D)} (σ : Site (D + 1) �
     _ = (2 ^ (degree D + 1)) ^ N := by rw [← mul_pow, pow_succ, mul_comm (2 : ℝ)]
 
 end Count
-
-/-! ## 6. The surfaces in the middle of a sweep -/
-
-section State
-
-/-- The column `v` of `a` stands at the height `h v`, and the column `x₀` has already come down by
-one at the heights below `z₀`. -/
-def state (a : Site D → ℤ → ZMod 2) (h : Site D → ℤ) (x₀ : Site D) (z₀ : ℤ) (v : Site D) (y : ℤ) :
-    ZMod 2 :=
-  if v = x₀ ∧ y < z₀ then a v (y + 1 - h v) else a v (y - h v)
-
-/-- One step of the sweep changes at most the site `(x₀, z₀)`. -/
-theorem state_succ (a : Site D → ℤ → ZMod 2) (h : Site D → ℤ) (x₀ : Site D) (z₀ : ℤ) {v : Site D}
-    {y : ℤ} (hne : ¬ (v = x₀ ∧ y = z₀)) : state a h x₀ (z₀ + 1) v y = state a h x₀ z₀ v y := by
-  unfold state
-  refine if_congr ⟨fun h' ↦ ⟨h'.1, ?_⟩, fun h' ↦ ⟨h'.1, ?_⟩⟩ rfl rfl
-  · have h₁ : y ≠ z₀ := fun e ↦ hne ⟨h'.1, e⟩
-    have h₂ := h'.2
-    omega
-  · have h₂ := h'.2
-    omega
-
-/-- **The surfaces in the middle of a sweep arise from the interface by moving the sites inside
-their columns.**  Around each vertex either all cells belong to `C`, or none belongs to `X` and the
-height `g` of the group is constant.  Outside `X` the interface `s` consists of the columns of `a`
-at the heights `g`.  The set `R` is swept in the order of the coordinate `c`: the columns in `R'`
-have come down by one from the heights `γ`, the column `x₀` is on its way, and the others wait.
-Then `K` can be the set of the cells next to the slice of `R` that contains `x₀`. -/
-theorem moved_state {C X R R' : Set (Site D)} {s a : Site D → ℤ → ZMod 2} {g γ h : Site D → ℤ}
-    {x₀ : Site D} (z₀ : ℤ) (c : Fin D)
-    (hg : ∀ u, (∀ v, Around u v → v ∈ C) ∨ (∀ v, Around u v → v ∉ X) ∧
-      ∀ v w, Around u v → Around u w → g v = g w)
-    (hs : ∀ v, v ∉ X → ∀ z, s v z = a v (z - g v))
-    (hγ : ∀ v w, g v = g w → γ v = γ w ∧ (v ∈ R ↔ w ∈ R))
-    (hbound : ∃ M : ℤ, ∀ v, |γ v - g v| ≤ M)
-    (hdone : ∀ v ∈ R', v ∈ R ∧ v c ≤ x₀ c ∧ h v = γ v - 1)
-    (hwait : ∀ v, v ∉ R' → h v = γ v ∧ (v ∈ R → x₀ c ≤ v c)) (hx₀ : x₀ ∈ R) (hx₀' : x₀ ∉ R') :
-    Moved C {v | ∃ w ∈ R, w c = x₀ c ∧ ∀ j, |v j - w j| ≤ 1} s (state a h x₀ z₀)
-      fun v z ↦ if v = x₀ ∧ z - g v + h v < z₀ then z - g v + h v - 1 else z - g v + h v := by
-  have hh : ∀ v, h v = γ v ∨ h v = γ v - 1 := by
-    intro v
-    by_cases hv : v ∈ R'
-    · exact Or.inr (hdone v hv).2.2
-    · exact Or.inl (hwait v hv).1
-  refine ⟨?_, fun v y ↦ ?_, fun u ↦ ?_⟩
-  · obtain ⟨M, hM⟩ := hbound
-    refine ⟨M + 2, fun v z ↦ ?_⟩
-    have h₁ := abs_le.1 (hM v)
-    have h₂ := hh v
-    change |(if v = x₀ ∧ z - g v + h v < z₀ then z - g v + h v - 1 else z - g v + h v) - z| ≤ M + 2
-    rw [abs_le]
-    split_ifs
-    · constructor <;> omega
-    · constructor <;> omega
-  · change (∃ z, (if v = x₀ ∧ z - g v + h v < z₀ then z - g v + h v - 1 else z - g v + h v) = y) ∨
-      state a h x₀ z₀ v y = state a h x₀ z₀ v (y + 1) ∧
-        ∃ z, (if v = x₀ ∧ z - g v + h v < z₀ then z - g v + h v - 1 else z - g v + h v) = y + 1
-    by_cases h₁ : v = x₀ ∧ y < z₀
-    · by_cases h₂ : y + 1 < z₀
-      · refine Or.inl ⟨y + 1 + g v - h v, ?_⟩
-        have h₃ : v = x₀ ∧ y + 1 + g v - h v - g v + h v < z₀ := ⟨h₁.1, by omega⟩
-        rw [if_pos h₃]
-        omega
-      · refine Or.inr ⟨?_, y + 1 + g v - h v, ?_⟩
-        · have h₃ : ¬ (v = x₀ ∧ y + 1 < z₀) := fun h' ↦ h₂ h'.2
-          unfold state
-          rw [if_pos h₁, if_neg h₃]
-        · have h₃ : ¬ (v = x₀ ∧ y + 1 + g v - h v - g v + h v < z₀) := by
-            intro h'
-            have h₄ := h'.2
-            omega
-          rw [if_neg h₃]
-          omega
-    · refine Or.inl ⟨y + g v - h v, ?_⟩
-      have h₃ : ¬ (v = x₀ ∧ y + g v - h v - g v + h v < z₀) := by
-        intro h'
-        have h₄ := h'.2
-        exact h₁ ⟨h'.1, by omega⟩
-      rw [if_neg h₃]
-      omega
-  · rcases hg u with hC | ⟨hX, hconst⟩
-    · exact Or.inl hC
-    refine Or.inr ⟨fun v hv z ↦ ?_, ?_⟩
-    · -- the same spin
-      rw [hs v (hX v hv) z]
-      change a v (z - g v) = state a h x₀ z₀ v
-        (if v = x₀ ∧ z - g v + h v < z₀ then z - g v + h v - 1 else z - g v + h v)
-      by_cases h₁ : v = x₀ ∧ z - g v + h v < z₀
-      · have h₀ := h₁.2
-        have h₂ : v = x₀ ∧ z - g v + h v - 1 < z₀ := ⟨h₁.1, by omega⟩
-        have e : z - g v + h v - 1 + 1 - h v = z - g v := by ring
-        rw [if_pos h₁]
-        unfold state
-        rw [if_pos h₂, e]
-      · have e : z - g v + h v - h v = z - g v := by ring
-        rw [if_neg h₁]
-        unfold state
-        rw [if_neg h₁, e]
-    · by_cases hslice : ∃ w, Around u w ∧ w ∈ R ∧ w c = x₀ c
-      · -- next to the slice
-        obtain ⟨w, hw, hwR, hwc⟩ := hslice
-        refine ⟨γ w - g w, Or.inr ⟨fun v hv ↦ ⟨w, hwR, hwc, fun j ↦ ?_⟩, fun v hv z ↦ ?_⟩⟩
-        · have h₁ := hv j
-          have h₂ := hw j
-          rw [abs_le]
-          constructor <;> omega
-        · have h₁ := hconst v w hv hw
-          have h₂ := (hγ v w h₁).1
-          change z + (γ w - g w) - 1 ≤
-              (if v = x₀ ∧ z - g v + h v < z₀ then z - g v + h v - 1 else z - g v + h v) ∧
-            (if v = x₀ ∧ z - g v + h v < z₀ then z - g v + h v - 1 else z - g v + h v) ≤
-              z + (γ w - g w) + 1
-          by_cases h₃ : v = x₀ ∧ z - g v + h v < z₀
-          · have h₄ : v ∉ R' := by
-              rw [h₃.1]
-              exact hx₀'
-            have h₅ := (hwait v h₄).1
-            rw [if_pos h₃]
-            constructor <;> omega
-          · have h₅ := hh v
-            rw [if_neg h₃]
-            constructor <;> omega
-      · -- away from the slice all columns around the vertex have come down, or none has
-        have hself : Around u u := fun j ↦ ⟨le_rfl, by omega⟩
-        have hall : ∀ v, Around u v → h v = h u := by
-          intro v hv
-          have h₁ := hγ v u (hconst v u hv hself)
-          have hcv := hv c
-          by_cases hvR : v ∈ R'
-          · by_cases huR : u ∈ R'
-            · rw [(hdone v hvR).2.2, (hdone u huR).2.2, h₁.1]
-            · exfalso
-              have h₂ := hdone v hvR
-              have h₃ := (hwait u huR).2 (h₁.2.1 h₂.1)
-              have h₄ := h₂.2.1
-              exact hslice ⟨v, hv, h₂.1, by omega⟩
-          · by_cases huR : u ∈ R'
-            · exfalso
-              have h₂ := hdone u huR
-              have h₃ := (hwait v hvR).2 (h₁.2.2 h₂.1)
-              have h₅ := h₂.2.1
-              by_cases h₄ : u c = x₀ c
-              · exact hslice ⟨u, hself, h₂.1, h₄⟩
-              · exact hslice ⟨v, hv, h₁.2.2 h₂.1, by omega⟩
-            · rw [(hwait v hvR).1, (hwait u huR).1, h₁.1]
-        refine ⟨h u - g u, Or.inl fun v hv z ↦ ?_⟩
-        have h₁ : ¬ (v = x₀ ∧ z - g v + h v < z₀) := by
-          intro h'
-          refine hslice ⟨v, hv, ?_, ?_⟩
-          · rw [h'.1]
-            exact hx₀
-          · rw [h'.1]
-        change (if v = x₀ ∧ z - g v + h v < z₀ then z - g v + h v - 1 else z - g v + h v) =
-          z + (h u - g u)
-        rw [if_neg h₁, hall v hv, hconst v u hv hself]
-        ring
-
-end State
 
 end ColdIsing.Pieces

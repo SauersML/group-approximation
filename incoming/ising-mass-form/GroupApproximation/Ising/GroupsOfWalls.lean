@@ -21,6 +21,7 @@ bad pieces that have a common vertex with the cell `u`.  Two walls are close if 
   height of the inner floor of the group.
 * `exists_card_groups_le`, `exists_sum_groups_le`: the number and the total weight of the groups
   near a given cell.
+* `groupsIn`, `GroupAround`: the groups of a finite set of walls, and those around a given cell.
 
 Walls and their groups go back to R. Dobrushin (1972).
 -/
@@ -485,5 +486,21 @@ theorem existsUnique_of_groups (hk : 2 ≤ k) {𝒢 : Finset (Finset (Cell k →
   refine huniq a' ⟨ha', Finset.ext fun b ↦ ?_⟩
   rw [mem_iff_exists_group (n := plaqs) (r := root k) (B := family a'), Finset.mem_biUnion]
   exact ⟨fun ⟨G, hG, hb⟩ ↦ ⟨G, (h' G).1 hG, hb⟩, fun ⟨G, hG, hb⟩ ↦ ⟨G, (h' G).2 hG, hb⟩⟩
+
+/-! ## The groups of a set of walls, and the groups around a cell -/
+
+/-- The wall `b` is around the cell `u`: `u` is near `b`, or `b` changes the column over `u`. -/
+def Around (b : Cell k → Col) (u : Cell k) : Prop := u ∈ near (bad b) ∨ b u ≠ flat 0
+
+/-- One of the walls of `G` is around `u`, by itself. -/
+def GroupAround (G : Finset (Cell k → Col)) (u : Cell k) : Prop := ∃ b ∈ G, Around b u
+
+/-- The groups of a finite set of walls. -/
+noncomputable def groupsIn (F : Finset (Cell k → Col)) : Finset (Finset (Cell k → Col)) :=
+  F.powerset.filter fun G ↦ IsGroup plaqs (root k) F G
+
+theorem mem_groupsIn : G ∈ groupsIn F ↔ IsGroup plaqs (root k) F G := by
+  rw [groupsIn, Finset.mem_filter, Finset.mem_powerset]
+  exact ⟨fun h ↦ h.2, fun h ↦ ⟨h.subset, h⟩⟩
 
 end ColdIsing.Groups

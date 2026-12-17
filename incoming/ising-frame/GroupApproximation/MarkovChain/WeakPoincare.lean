@@ -86,8 +86,9 @@ theorem WeakPoincare.tv_push_le {μ : Ω → ℝ} {Q : Matrix Ω Ω ℝ} {α δ 
     tv (push ν (semigroup Q t)) μ ≤ B * (Real.exp (-(t / α)) + √δ) := by
   obtain ⟨f, hf⟩ : ∃ f : Ω → ℝ, ∀ x, ν x = μ x * f x :=
     ⟨fun x ↦ ν x / μ x, fun x ↦ by
-      change ν x = μ x * (ν x / μ x)
-      rw [mul_div_assoc', mul_div_cancel_left₀ _ (hpos x).ne']⟩
+      have h1 : ν x = μ x * (ν x / μ x) := by
+        rw [mul_div_assoc', mul_div_cancel_left₀ _ (hpos x).ne']
+      exact h1⟩
   have hB0 : 0 ≤ B := by
     have h1 : (1 : ℝ) ≤ B := by
       calc (1 : ℝ) = ∑ x, ν x := hν.sum_eq_one.symm

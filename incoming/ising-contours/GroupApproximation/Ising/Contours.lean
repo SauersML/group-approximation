@@ -352,6 +352,7 @@ open scoped Classical in
 noncomputable def contours (Λ : Finset (Site d)) : Finset (Finset (Bond d)) :=
   (Λ.powerset.image bdry).filter fun Γ ↦ Γ.Nonempty ∧ Linked near Γ
 
+open scoped Classical in
 theorem mem_contours {Λ : Finset (Site d)} {Γ : Finset (Bond d)} : Γ ∈ contours Λ ↔
     (∃ V ⊆ Λ, bdry V = Γ) ∧ Γ.Nonempty ∧ Linked near Γ := by
   unfold contours
@@ -658,7 +659,7 @@ theorem cost_symmDiff (hd : 2 ≤ d) {η : Site d → ZMod 2} {Λ U V : Finset (
     (h : Far (bd (spins η U)) (bdry V)) :
     cost η Λ (symmDiff U V) = cost η Λ U + (bdry V).card := by
   unfold cost
-  rw [← Finset.card_union_of_disjoint]
+  refine Eq.trans ?_ (Finset.card_union_eq_card_add_card.2 ?_)
   · refine congrArg Finset.card (Finset.ext fun b ↦ ?_)
     rw [Finset.mem_union, Finset.mem_filter, Finset.mem_filter, ← spins_spins, bd_spins]
     by_cases hb : b ∈ bdry V

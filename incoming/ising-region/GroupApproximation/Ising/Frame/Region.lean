@@ -98,6 +98,7 @@ theorem ground_of_nonneg {x : Site (k + 1)} (h : ¬ x 0 < 0) : Frame.ground k x 
   unfold Frame.ground
   exact if_neg h
 
+open scoped Classical in
 theorem flatInterfaces_eq (Λ : Finset (Site (k + 1))) :
     Frame.flatInterfaces Λ = interfaces (Frame.ground k) Λ := by
   refine Finset.ext fun U ↦ ?_
@@ -127,6 +128,7 @@ theorem vari_eq (hd : 2 ≤ k + 1) (hΛ : Escapes (Frame.ground k) Λ) (hΛC : �
   rw [avg_eq hd hΛ hΛC β f]
   exact avg_eq hd hΛ hΛC β _
 
+open scoped Classical in
 theorem chance_eq (hd : 2 ≤ k + 1) (hΛ : Escapes (Frame.ground k) Λ) (hΛC : Λ ⊆ C) (β : ℝ)
     (p : Finset (Site (k + 1)) → Prop) :
     Frame.chance (Frame.flatInterfaces Λ) (Bubbles.massOf β (Frame.ground k) Λ) p =
@@ -146,8 +148,8 @@ theorem mem_cylinder {Q : Finset (Site k)} {p q : ℕ} {x : Site (k + 1)} :
   · rintro ⟨y, hy, e⟩
     have h := Finset.mem_product.1 hy
     have h₁ := Finset.mem_Ico.1 h.1
-    have e₁ : x 0 = y.1 := by rw [← e]; rfl
-    have e₂ : Fin.tail x = y.2 := by rw [← e]; rfl
+    have e₁ : x 0 = y.1 := by subst e; rfl
+    have e₂ : Fin.tail x = y.2 := by subst e; rfl
     rw [e₁, e₂]
     exact ⟨h₁.1, h₁.2, h.2⟩
   · intro h

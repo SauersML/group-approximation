@@ -446,7 +446,7 @@ theorem compression [IsFiniteMeasure μ] (hμ : Invariant G μ) {r : Z → ℝ} 
       rintro z g (h2 | h2)
       · exact Gen.edge (Or.inl (hST _ _ (hmS z g h2)))
       · by_cases h3 : L z g
-        · change Gen _ _ (m (g • z) * g * (m z)⁻¹)
+        · refine (?_ : Gen _ _ (m (g • z) * g * (m z)⁻¹))
           rw [hLm z g h3]
           exact hQ'.one _
         · exact Gen.edge (Or.inr (push_edge m ⟨h2, h3⟩))
