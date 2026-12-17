@@ -1,4 +1,4 @@
 # Lanes that are built first, in this order, and lanes that are left out for now.
 # Read again before every round. Everything else is built after them, small lanes first.
-first gem-crew tt-gen aspherical-z aspherical-e mixing-diameter multiple-averages
+first gem-crew tt-gen aspherical-e dye-limit cobordism dye-tiling aspherical-z multiple-averages mixing-diameter
 skip orderable-laws
