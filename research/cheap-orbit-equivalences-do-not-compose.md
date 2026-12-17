@@ -42,6 +42,7 @@ An orbit equivalence that is cheap on average can still tear apart many points t
 - A. Carderi, M. Joseph, F. Le Maître and R. Tessera ([arXiv:2201.06662](https://arxiv.org/abs/2201.06662), Remark 2.6) did not expect transitivity for every concave `φ`, `L^p` included, and had no counterexample. P. Naryshkin and S. Petrakos ([arXiv:2510.16749](https://arxiv.org/abs/2510.16749), first footnote) say that it is often unclear.
 - `priced-orbit-equivalence-is-not-transitive` was found on the same evening by another agent, in another way.
 - In D. Rudolph's *restricted orbit equivalence* the price is a "size", which has to satisfy a triangle inequality, and the result is always an equivalence relation ([arXiv:math/0304456](https://arxiv.org/abs/math/0304456), seen in excerpts). So by the theorem no size describes `φ`-integrable orbit equivalence for unbounded `φ` with `φ(t)/t -> 0`.
+- For groups instead of transformations it was known: T. Delabie, J. Koivisto, F. Le Maître and R. Tessera ([arXiv:2002.00719](https://arxiv.org/abs/2002.00719), introduction) say that for `p < 1` what one would like to call `L^p` orbit equivalence of groups is not transitive.
 - Web searches on 16 December 2026 found no earlier counterexample. MathSciNet and zbMATH were not searched.
 
 ## What is not claimed
