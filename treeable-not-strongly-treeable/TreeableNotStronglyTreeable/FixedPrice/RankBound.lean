@@ -4,7 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import Mathlib
+public import Mathlib.Data.Set.Card
+public import Mathlib.Tactic
 public import TreeableNotStronglyTreeable.FixedPrice.Graph
 
 /-!
@@ -14,7 +15,11 @@ Theorem 7.1 of *A group without fixed price* (OpenAI, 5 October 2026), `RankBoun
 a row system with as many rows as columns that expands and has few bad rows gives a group that needs more than
 `α |V| / 100` generators.
 
-The proof here differs from the one in the source.  It takes a labelled graph with the least number of edges
+The proof follows the plan of the one in that paper, with another choice of the set `S`, another end and another
+form of the Greendlinger lemma.  The subgroup that the columns in `S` generate does not occur; the letters outside
+`S` are read as edges of the Cayley graph instead (`Exterior.lean`).
+
+The proof takes a labelled graph with the least number of edges
 (`Graph.lean`) for a supposed small set of generators, and a set `S` of less than `28 α |V|` columns that contains
 the columns of all bad rows, the labels near the branching vertices, and enough rows, such that each other
 row has at least 91 columns outside `S`.  For a column `j` outside `S` one looks at a shortest closed path
@@ -525,7 +530,7 @@ end Core
 
 /-! ### One row system -/
 
-/-- **Theorem 7.1** of the source. -/
+/-- **Theorem 7.1** of *A group without fixed price*. -/
 theorem rankBound : RankBound := by
   intro V T _ _ c α _ _ h1 h2 hbad hexp S hgen
   classical

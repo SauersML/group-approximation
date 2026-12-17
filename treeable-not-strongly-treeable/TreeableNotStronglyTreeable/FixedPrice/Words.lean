@@ -4,7 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import Mathlib
+public import Mathlib.GroupTheory.FreeGroup.Reduce
+public import Mathlib.Tactic
 
 /-!
 # Words and their values

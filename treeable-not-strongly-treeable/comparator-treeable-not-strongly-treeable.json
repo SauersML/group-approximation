@@ -1,0 +1,12 @@
+{
+  "challenge_module": "TreeableNotStronglyTreeable.Challenge",
+  "solution_module": "TreeableNotStronglyTreeable.Solution",
+  "theorem_names": [
+    "TreeableNotStronglyTreeable.question_VI_2"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

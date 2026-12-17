@@ -4,7 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import Mathlib
 public import TreeableNotStronglyTreeable.Amalgam
 
 /-!
@@ -76,7 +75,8 @@ theorem IsSubrel.pull (hπ : ∀ (g : G') (z : Z'), π (g • z) = q g • π z)
 
 theorem Alt.of_pull (hπ : ∀ (g : G') (z : Z'), π (g • z) = q g • π z)
     {P : Bool → Z → G → Prop} {P₀ : Z → G → Prop} {i : Bool} {z : Z'} {g : G'}
-    (h : Alt (fun i => Treeable.pull q π ρ (P i)) (Treeable.pull q π ρ P₀) i z g) :
+    (h : Alt (fun i => TreeableNotStronglyTreeable.pull q π ρ (P i))
+      (TreeableNotStronglyTreeable.pull q π ρ P₀) i z g) :
     Alt P P₀ i (ρ z • π z) (ρ (g • z) * q g * (ρ z)⁻¹) := by
   induction h with
   | single h1 h2 => exact Alt.single h1 h2
@@ -90,7 +90,8 @@ theorem Alt.of_pull (hπ : ∀ (g : G') (z : Z'), π (g • z) = q g • π z)
 
 theorem IsAmalgam.pull (hπ : ∀ (g : G') (z : Z'), π (g • z) = q g • π z)
     {P : Bool → Z → G → Prop} {P₀ : Z → G → Prop} (hP : IsAmalgam P P₀) :
-    IsAmalgam (fun i => Treeable.pull q π ρ (P i)) (Treeable.pull q π ρ P₀) where
+    IsAmalgam (fun i => TreeableNotStronglyTreeable.pull q π ρ (P i))
+      (TreeableNotStronglyTreeable.pull q π ρ P₀) where
   subrel i := (hP.subrel i).pull hπ
   subrel₀ := hP.subrel₀.pull hπ
   le i _ _ h := hP.le i _ _ h
@@ -220,7 +221,7 @@ theorem IsFreeSpace.double (h : IsFreeSpace G μ) :
         linarith
       have h1 := hr01 z
       have h2 := hr01 z'
-      cases b <;> cases b' <;> simp only [Bool.false_eq_true, if_true, if_false] at e1
+      cases b <;> cases b' <;> simp only [Bool.false_eq_true, ite_true, ite_false] at e1
       · rw [hr' (by linarith : r z = r z')]
       · linarith
       · linarith

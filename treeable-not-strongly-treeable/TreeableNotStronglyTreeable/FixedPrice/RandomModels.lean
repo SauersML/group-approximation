@@ -4,7 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import Mathlib
+public import Mathlib.Algebra.Order.Archimedean.Basic
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Basic.Countable.Basic
+public import Mathlib.Order.Filter.Finite
 public import TreeableNotStronglyTreeable.FixedPrice.Expansion
 public import TreeableNotStronglyTreeable.FixedPrice.FixedPoints
 public import TreeableNotStronglyTreeable.FixedPrice.RankBound
@@ -13,8 +16,8 @@ public import TreeableNotStronglyTreeable.FixedPrice.RankBound
 # Finite models with many generators
 
 Proposition 5.2 of *A group without fixed price* (OpenAI, 5 October 2026), `RandomModels` in `Statement.lean`
-(`randomModels`), and its combination with Theorem 7.1: `ModelsOfLargeRank` for each family of rows by itself
-(`modelsOfLargeRank`), and the bound for the group of all families together (`models_union_rank`).
+(`randomModels`), and its combination with Theorem 7.1: the bound for the group of all families together
+(`models_union_rank`).
 
 By `eventually_few_fixed` and `eventually_expands` each single condition fails for a small share of the
 families only, so for large `n` one family has the first `j` conditions at the same time.  A bad row is a fixed
@@ -260,7 +263,7 @@ theorem exists_stage (u : κ → Fin 99 ↪ β) {α : ℝ} (h1 : α < 1 / 200)
 
 end Choice
 
-/-- **Proposition 5.2** of the source. -/
+/-- **Proposition 5.2** of *A group without fixed price*. -/
 theorem randomModels : RandomModels := by
   intro β κ _ _ u α _ h1 h2
   haveI : Countable (FreeGroup β) :=
@@ -350,21 +353,7 @@ theorem exists_models : ∃ α : ℝ, 0 < α ∧ α < 1 / 200 ∧
 theorem natCard_fin_cast (n : ℕ) : (Nat.card (Fin n) : ℝ) = n := by
   rw [Nat.card_eq_fintype_card, Fintype.card_fin]
 
-/-- Finite models in which each family of rows by itself gives a group that needs many generators. -/
-theorem modelsOfLargeRank : ModelsOfLargeRank := by
-  obtain ⟨α, h0, h1, H⟩ := exists_models
-  refine ⟨α / 100, by linarith, fun β κ _ _ u => ?_⟩
-  obtain ⟨n, σ, hn, hfix, hall⟩ := H β κ u
-  refine ⟨n, σ, hn, hfix, fun j k S hS => ?_⟩
-  obtain ⟨h2, h3⟩ := hall j
-  obtain ⟨h4, h5⟩ := h3 k
-  have h6 := rankBound (Fin (n j)) (Fin (n j)) (modelRows fun i => σ j (u k i)) α rfl h0 h1
-    (by rw [natCard_fin_cast]; exact h2) (by rw [natCard_fin_cast]; exact h5) h4 S hS
-  rw [natCard_fin_cast] at h6
-  have h7 : α / 100 * (n j : ℝ) = α * n j / 100 := by ring
-  exact h7.trans_lt h6
-
-/-- **What the theorem on treeable groups needs.**  The group with the generators `x (k, v)` and the rows of all
+/-- **Finite models that need many generators.**  The group with the generators `x (k, v)` and the rows of all
 families `u k` needs at least `η |κ| n` generators.  It is the free product of the groups of the single families.
 The theorem of Grushko and Neumann is not used. -/
 theorem models_union_rank : ∃ η : ℝ, 0 < η ∧

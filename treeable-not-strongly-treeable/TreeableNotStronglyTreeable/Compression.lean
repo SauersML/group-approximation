@@ -4,7 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import Mathlib
 public import TreeableNotStronglyTreeable.Classes
 
 /-!
@@ -129,7 +128,8 @@ theorem exists_distance (hact : ∀ g : G, Measurable fun z : Z => g • z) {S E
       ∀ z, ¬ Y z → ∃ (h : G) (a : G × Bool), (S z h ∧ StepOK E a (h • z)) ∧
         d (letterVal a • h • z) < d z := by
   let N : Z → Set ℕ := fun z => {n | nearBy S E Y n z}
-  have hmem : ∀ z, nearBy S E Y (sInf (N z)) z := fun z => Nat.sInf_mem (exists_near hS hY hYc z)
+  have hmem : ∀ z, nearBy S E Y (sInf (N z)) z := fun z =>
+    Nat.sInf_mem (s := N z) (exists_near hS hY hYc z)
   have hzero : ∀ z, sInf (N z) = 0 ↔ Y z := by
     intro z
     constructor
@@ -437,8 +437,11 @@ theorem compression [IsFiniteMeasure μ] (hμ : Invariant G μ) {r : Z → ℝ} 
   have hEcost : wordCost μ E' + wordCost μ L ≤ wordCost μ E := by
     rw [wordCost, wordCost, ← ENNReal.tsum_add]
     refine tsum_le_tsum fun g => ?_
-    rw [← measure_union (Set.disjoint_left.2 fun z hz hz' => hz.2 hz') (hL g).measurableSet]
-    exact measure_mono fun z hz => hz.elim (fun h => h.1) (hLE z g)
+    have h1 : Disjoint {z | E' z g} {z | L z g} :=
+      Set.disjoint_left.2 fun z hz hz' => (show E z g ∧ ¬ L z g from hz).2 hz'
+    rw [← measure_union h1 (hL g).measurableSet]
+    exact measure_mono fun z hz =>
+      (show (E z g ∧ ¬ L z g) ∨ L z g from hz).elim (fun h => h.1) (hLE z g)
   refine ⟨push E' m, meas_push hact hE' hm, ?_, ?_, ?_⟩
   · -- the new edges are in `Q`
     rintro z g ⟨a, k, ⟨h1, h2⟩, rfl⟩

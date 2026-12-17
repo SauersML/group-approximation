@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import Mathlib
+public import Mathlib.GroupTheory.Perm.Cycle.Factors
+public import Mathlib.Logic.Equiv.Bool
+public import Mathlib.Tactic
 
 /-!
 # Cycles of permutations under transpositions, and spherical pairs

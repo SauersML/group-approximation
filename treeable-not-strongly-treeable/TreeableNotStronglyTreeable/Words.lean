@@ -4,7 +4,18 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import Mathlib
+public import Mathlib.Combinatorics.SimpleGraph.Acyclic
+public import Mathlib.GroupTheory.FinitelyPresentedGroup
+public import Mathlib.GroupTheory.FreeGroup.Reduce
+public import Mathlib.GroupTheory.NoncommCoprod
+public import Mathlib.GroupTheory.PushoutI
+public import Mathlib.Logic.Equiv.Bool
+public import Mathlib.MeasureTheory.Constructions.UnitInterval
+public import Mathlib.MeasureTheory.Measure.MeasuredSets
+public import Mathlib.MeasureTheory.Measure.SeparableMeasure
+public import Mathlib.Probability.ProductMeasure
+public import Mathlib.SetTheory.Cardinal.Free
+public import Mathlib.Tactic
 
 /-!
 # Oriented graphs on the orbits of an action, paths, and two exchange lemmas

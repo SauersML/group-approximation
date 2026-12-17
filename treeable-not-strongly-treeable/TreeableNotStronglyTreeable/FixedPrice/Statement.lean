@@ -4,7 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import Mathlib
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Data.Set.Card
+public import Mathlib.GroupTheory.PresentedGroup
+public import Mathlib.Order.Filter.AtTopBot.Basic
 
 /-!
 # Finite models with many generators: the statements
@@ -102,18 +105,5 @@ def RankBound : Prop :=
     100 * (badCount c : ℝ) ≤ α * Nat.card V → Expands α c →
     ∀ S : Finset (RowGroup c), Subgroup.closure (S : Set (RowGroup c)) = ⊤ →
       α * Nat.card V / 100 < S.card
-
-/-- What the page on treeable groups needs from the two results, before Grushko's theorem: a bound for each
-family by itself.  The page then adds up the ranks of a free product, and that is Grushko's theorem.  The
-number `η` comes first, and does not depend on the basis or on the number of families. -/
-def ModelsOfLargeRank : Prop :=
-  ∃ η : ℝ, 0 < η ∧ ∀ (β κ : Type) [Finite β] [Finite κ] (u : κ → Fin 99 ↪ β),
-    ∃ (n : ℕ → ℕ) (σ : ∀ j, β → Equiv.Perm (Fin (n j))),
-      Tendsto n atTop atTop ∧
-      (∀ g : FreeGroup β, g ≠ 1 →
-        Tendsto (fun j => ({v | FreeGroup.lift (σ j) g v = v}.ncard : ℝ) / n j) atTop (𝓝 0)) ∧
-      ∀ j k, ∀ S : Finset (RowGroup (modelRows fun i => σ j (u k i))),
-        Subgroup.closure (S : Set (RowGroup (modelRows fun i => σ j (u k i)))) = ⊤ →
-          η * n j < S.card
 
 end TreeableNotStronglyTreeable.FixedPrice

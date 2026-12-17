@@ -17,17 +17,15 @@ The shared block repeats the definitions of `Challenge.lean`, so that all files 
 
 @[expose] public section
 
--- BEGIN SHARED BLOCK (byte-identical in `Challenge.lean` and `Solution.lean`)
+-- BEGIN SHARED BLOCK (byte-identical in `Challenge.lean` and `Defs.lean`)
 
 set_option autoImplicit false
-
 open MeasureTheory
 open scoped ENNReal
 
 namespace TreeableNotStronglyTreeable
 
 section Definitions
-
 variable {Γ : Type*} [Group Γ] {X : Type*} [MeasurableSpace X]
 
 /-- The maps `a g : X → X` are an action of the group `Γ`, and each of them preserves `μ`. -/

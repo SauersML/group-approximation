@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import Mathlib
+public import Mathlib.MeasureTheory.MeasurableSpace.Defs
+public import Mathlib.Order.Lattice.Nat
+public import Mathlib.Tactic
 
 /-!
 # Measurable functions with countably many values, and measurable choices

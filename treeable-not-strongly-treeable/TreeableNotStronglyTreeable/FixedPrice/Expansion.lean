@@ -4,7 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import Mathlib
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Data.Fintype.Perm
+public import Mathlib.Data.Nat.Choose.Bounds
+public import Mathlib.Tactic
 public import TreeableNotStronglyTreeable.FixedPrice.Statement
 
 /-!

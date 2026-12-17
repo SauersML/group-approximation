@@ -4,7 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import Mathlib
 public import TreeableNotStronglyTreeable.Blocks
 public import TreeableNotStronglyTreeable.FixedPrice.RandomModels
 public import TreeableNotStronglyTreeable.Invariant
@@ -28,8 +27,9 @@ The finite models are stated for the points `v, σ_1 v, ..., σ_99 v` with indep
 and here the points of a row are `u_{k,i} v`. Both are the same, because `a_k` and the `u_{k,i}` with
 `i > 0` are, together with `c`, free generators of `A` as well (`toNew`, `toOld`).
 
-The statements are Propositions 5.1 and 5.2 with Theorem 7.1 of OpenAI, *A group without fixed price*
-(2026), put together.
+The method is that of Propositions 5.1 and 5.2 with Theorem 7.1 of OpenAI, *A group without fixed price*
+(2026). The group there has one row of letters and the bound is a small constant; here there are `N` rows,
+and the bound grows with `N`.
 -/
 
 @[expose] public section
@@ -277,8 +277,10 @@ end Models
 
 /-! ### The bound -/
 
-/-- **The letters `a_k` cost a fixed amount each.** There is `η > 0` such that for every `N`, every graph
-that together with `J` generates the letters `a_k`, `k < N`, has cost at least `η N`. -/
+/-- **The letters `a_k` cost a fixed amount each.** Let `A` act on `I ^ Γ` by the Bernoulli shift
+of `Γ`, restricted to the subgroup that `i : A → Γ` embeds. There is `η > 0` such that for every `N`
+and every such action, every graph on `I ^ Γ` that together with `J` generates the letters `a_k`,
+`k < N`, has cost at least `η N`. -/
 theorem exists_rate : ∃ η : ℝ, 0 < η ∧ ∀ N : ℕ, 0 < N →
     ∀ (Γ : Type) [Group Γ] (i : FA N →* Γ), Function.Injective i →
     ∀ (I : Type) [MeasurableSpace I] (p : Measure I) [IsProbabilityMeasure p]
@@ -353,8 +355,9 @@ theorem exists_rate : ∃ η : ℝ, 0 < η ∧ ∀ N : ℕ, 0 < N →
   rw [ENNReal.mul_inv_cancel_right h5 h6, ENNReal.mul_inv_cancel_right h5 h6] at h7
   exact absurd hb2 (not_lt.2 h7)
 
-/-- **Enough blocks.** For some `N`, every graph that together with `J` generates the letters `a_k` has
-cost at least `3`. -/
+/-- **Enough blocks.** For some `N` the following holds for every group `Γ` that contains `A`: if `A`
+acts on `I ^ Γ` by the restricted Bernoulli shift of `Γ`, then every graph on `I ^ Γ` that together
+with `J` generates the letters `a_k` has cost at least `3`. -/
 theorem exists_blocks : ∃ N : ℕ, 0 < N ∧ BlockBound N := by
   obtain ⟨η, hη, H⟩ := exists_rate
   obtain ⟨m, hm⟩ := exists_nat_ge (3 / η)

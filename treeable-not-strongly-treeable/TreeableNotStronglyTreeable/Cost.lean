@@ -4,7 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import Mathlib
 public import TreeableNotStronglyTreeable.Graphs
 
 /-!
@@ -101,7 +100,7 @@ theorem wordCost_congr {D E : X → G → Prop} (h : ∀ᵐ x ∂μ, ∀ g, D x 
     wordCost μ D = wordCost μ E :=
   tsum_congr fun g => measure_congr (by
     filter_upwards [h] with x hx
-    exact propext (hx g))
+    exact hx g)
 
 /-! ### Comparison with graphs -/
 

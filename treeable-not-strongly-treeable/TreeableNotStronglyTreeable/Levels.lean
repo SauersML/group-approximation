@@ -4,7 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import Mathlib
 public import TreeableNotStronglyTreeable.Choice
 public import TreeableNotStronglyTreeable.Rows
 
@@ -154,7 +153,7 @@ noncomputable def levT (x : Seq N) : ℕ := if x 1 = 0 then 0 else lev x + 1
 theorem back_eq_zero {x : Seq N} (hx : ∃ n : ℕ, x (-(n : ℤ)) = 0) : back x = 0 ↔ x 0 = 0 := by
   constructor
   · intro h
-    have h1 : x (-(back x : ℤ)) = 0 := Nat.sInf_mem hx
+    have h1 : x (-(back x : ℤ)) = 0 := Nat.sInf_mem (s := {n : ℕ | x (-(n : ℤ)) = 0}) hx
     rw [h] at h1
     exact h1
   · intro h
@@ -324,14 +323,14 @@ theorem lev_shiftS_of_ne {x : Seq N} (hx : ∃ n : ℕ, x (-(n : ℤ)) = 0) (h :
     refine congrArg x ?_
     push_cast
     ring
-  have h2 : x (-(back x : ℤ)) = 0 := Nat.sInf_mem hx
+  have h2 : x (-(back x : ℤ)) = 0 := Nat.sInf_mem (s := {n : ℕ | x (-(n : ℤ)) = 0}) hx
   have h3 : back (shiftS N x) ≤ back x + 1 := by
     refine Nat.sInf_le ?_
     change shiftS N x (-((back x + 1 : ℕ) : ℤ)) = 0
     rw [h1, h2]
   have h4 : shiftS N x (-(back (shiftS N x) : ℤ)) = 0 := by
     have h5 : ∃ n : ℕ, shiftS N x (-(n : ℤ)) = 0 := ⟨back x + 1, by rw [h1, h2]⟩
-    exact Nat.sInf_mem h5
+    exact Nat.sInf_mem (s := {n : ℕ | shiftS N x (-(n : ℤ)) = 0}) h5
   have h6 : back x + 1 ≤ back (shiftS N x) := by
     obtain ⟨m, hm⟩ : ∃ m, m = back (shiftS N x) := ⟨_, rfl⟩
     rw [← hm] at h4 ⊢

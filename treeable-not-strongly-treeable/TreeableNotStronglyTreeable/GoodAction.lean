@@ -4,7 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import Mathlib
 public import TreeableNotStronglyTreeable.Defs
 public import TreeableNotStronglyTreeable.Group
 public import TreeableNotStronglyTreeable.Levels
@@ -455,17 +454,24 @@ theorem exists_good_treeing (hM : 101 * N < M) : ∃ T : Wsp N M → Gam N M →
     rw [← h7]
     exact ENNReal.add_lt_add_left ENNReal.one_ne_top (ENNReal.add_lt_add_left ENNReal.one_ne_top h2)
 
-/-- **The good action** is free and treeable, and its cost is less than `3`. -/
+/-- **The good action** is free and treeable, its cost is less than `3`, and it maps onto the Bernoulli
+shift: forget the sequence. -/
 theorem goodAction_spec (hM : 101 * N < M) : IsAction (goodAction N M) (goodMeasure N M) ∧
     IsFree (goodAction N M) (goodMeasure N M) ∧ IsTreeable (goodAction N M) (goodMeasure N M) ∧
-    cost (goodAction N M) (goodMeasure N M) < 3 := by
+    cost (goodAction N M) (goodMeasure N M) < 3 ∧
+    ∃ π : Wsp N M → Gam N M → unitInterval,
+      MeasurePreserving π (goodMeasure N M) (shiftMeasure (Gam N M)) ∧
+        ∀ g w, π (goodAction N M g w) = shift (Gam N M) g (π w) := by
   obtain ⟨T, hT, hc⟩ := exists_good_treeing hM
   have hr := measurableEmbedding_embeddingReal (Wsp N M)
   obtain ⟨h1, h2, h3⟩ := treeing_graphOf (invariant_good (N := N) (M := M)) hr.measurable hr.injective
     ae_free_good hT
   have h4 : IsGraphing (goodAction N M) (goodMeasure N M) (graphOf T) := ⟨h1, h2⟩
   exact ⟨⟨one_smul _, mul_smul, invariant_good⟩, ae_free_good, ⟨graphOf T, h4, h3⟩,
-    ((cost_le h4).trans (graphCost_graphOf_le invariant_good hT.meas)).trans_lt hc⟩
+    ((cost_le h4).trans (graphCost_graphOf_le invariant_good hT.meas)).trans_lt hc, Prod.snd,
+    measurePreserving_snd (μ := seqMeasure N)
+      (ν := Measure.infinitePi fun _ : Gam N M => (volume : Measure unitInterval)),
+    fun _ _ => rfl⟩
 
 end Pick
 
