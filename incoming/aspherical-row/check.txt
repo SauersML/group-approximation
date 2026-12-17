@@ -1,0 +1,3 @@
+# aspherical-row, 2026-12-17 01:05: A row of groups in which each kills the next, and Higman's group with four generators; comments corrected
+GroupApproximation.Aspherical.Row AsphericalRow.cellOf AsphericalRow.row_right AsphericalRow.row_left AsphericalRow.exists_surjective_not_injective
+GroupApproximation.Aspherical.Higman4 AsphericalRow.higman_spec AsphericalRow.Higman.gen_zero_zpow AsphericalRow.coprod_to_pushout_injective
