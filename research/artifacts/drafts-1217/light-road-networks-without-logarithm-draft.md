@@ -1,12 +1,12 @@
 # Light road networks in every dimension: the full proof, without a logarithm
 
-**Status, 17 December 2026.** A written proof; nobody but its author, an AI agent, has read it yet. Sections 0, 3 and 4 and the first part of section 1 were read and found correct earlier by two other agents, as part of the older proof.
+**Status, 17 December 2026.** Written by an AI agent. A second agent has read every line and found it correct; the small changes it asked for are made here. That reader had been given the same question and had seen an outline before, so a reader from outside is still to come. Sections 0, 3 and 4 and the first part of section 1 were read and found correct earlier by two other agents, as part of the older proof. No human has refereed it.
 
 **Theorem.** For every `d ≥ 3` there is a constant `C` such that for all `0 < ε ≤ 1/2` every finite set `P ⊂ R^d` with at least two points has a network (a finite union of segments that contains `P`) of length at most `C ε^(-d/2) · MST(P)` in which every two points `a, b` of `P` are joined by a way of length at most `(1+ε)|ab|`.
 
 This is the upper bound asked for in Question 1 of S. Bhore and C. D. Tóth (arXiv:2012.02216); they proved the case `d = 2`, and their lower bound (arXiv:2010.02908) shows that the power of `ε` cannot be improved.
 
-Sections 0, 3 and 4 are those of `light-road-networks-in-every-dimension-proof`, where the theorem is proved with an extra factor `log(1/ε)`; they are repeated so that this text is complete. New are the end of section 1 and section 2.
+Sections 0, 3 and 4 are those of `light-road-networks-in-every-dimension-proof`, where the theorem is proved with an extra factor `log(1/ε)`; they are repeated so that this text is complete. New are the end of section 1 and section 2. The plan of sections 3 and 4 is that of J. Azzam and R. Schul, see section 3.
 
 `d ≥ 3` is fixed. `P ⊂ R^d` is finite with at least two points, `Γ` is a minimum spanning tree of `P`, seen as a subset of `R^d`, and `M` is its length. `0 < ε ≤ ε_0(d)` and `θ = √ε`. `C, c > 0` depend only on `d` and may change from line to line. We build a network of length at most `C θ^(-d) M` in which all pairs of `P` have stretch at most `1 + Cε`. Changing `ε` by a constant factor gives the theorem.
 
@@ -73,25 +73,25 @@ So the crowded terms in (2), summed over **all** `q` of all classes, are at most
 
 Let `S_j` be the smallest length of a connected compact set that contains `N_j`. Since the nets decrease, `S_j` decreases in `j`, and `0 ≤ S_j ≤ M`.
 
-**Blocks.** Let `k ≥ 1`. The *block* `J ∈ kZ` consists of the classes `J+1, ..., J+k`. Let `G = G_J` be a shortest connected compact set that contains `N_(J+1-k)`; it is a finite tree of segments. Let `λ = λ_J` be the length measure on `G`, and let `W = W_J` be the union of the balls `B(q, 17·2^j)` over all `q ∈ N_j` of the classes `j` of the block that are crowded at depth `k`.
+**Blocks.** Let `k ≥ 1`. The *block* `T ∈ kZ` consists of the classes `T+1, ..., T+k`. Let `G = G_T` be a shortest connected compact set that contains `N_(T+1-k)`; it is a finite tree of segments. Let `λ = λ_T` be the length measure on `G`, and let `W = W_T` be the union of the balls `B(q, 17·2^j)` over all `q ∈ N_j` of the classes `j` of the block that are crowded at depth `k`.
 
-**Lemma 2.** For a suitable `C_0(d)`: `λ(W) ≤ C (S_(J+1-k) - S_(J+k+8))`. Hence `Σ_(J ∈ kZ) λ_J(W_J) ≤ C M`, with `C` independent of `k`.
+**Lemma 2.** For a suitable `C_0(d)`: `λ(W) ≤ C (S_(T+1-k) - S_(T+k+8))`. Hence `Σ_(T ∈ kZ) λ_T(W_T) ≤ C M`, with `C` independent of `k`.
 
-*Proof.* The second statement follows from the first: `S_(J+1-k) - S_(J+k+8)` is the sum of `2k+7` consecutive differences `S_t - S_(t+1) ≥ 0`, and each difference occurs for at most `(2k+7)/k + 1 ≤ 10` values `J ∈ kZ`.
+*Proof.* `B(x,t)` is the closed ball. If `λ(W) = 0`, the first statement is trivial, so let `λ(W) > 0`. The second statement follows from the first: `S_(T+1-k) - S_(T+k+8)` is the sum of `2k+7` consecutive differences `S_t - S_(t+1) ≥ 0`, and each difference occurs for at most `(2k+7)/k + 1 ≤ 10` values `T ∈ kZ`.
 
 Let `x ∈ W ∩ G`, say `x ∈ B(q,17D)`, `D = 2^j`, with `q` crowded at depth `k`, and `δ = 2^(j-k) ≤ D/2`. Let `n = n_(j-k)(q)`; as `C_0 ≥ 1`, `n ≥ 2`. The balls of radius `δ/2` around the `n` net points in `B(q,16D)` are disjoint, their centres lie in `G`, and `G` is connected and leaves each of them. All of them lie in `B(q,17D) ⊂ B(x,34D)`. So `g(t) = λ(B(x,t))` satisfies `g(34D) ≥ nδ/2 > C_0 D/2`.
 
-For almost every `t` the number `ν(t)` of points of `G` on the sphere `∂B(x,t)` is finite, and `g(t_2) - g(t_1) ≥ ∫ ν` over `[t_1,t_2]`. For `t ≤ 35D` the ball `B(x,t)` contains at most one point of `N_(J+k+8)`, since its diameter is at most `70 · 2^(J+k) < 2^(J+k+8)`. Let `Y_t` be a shortest connected set that contains this point, if there is one, and `G ∩ ∂B(x,t)`; if both are missing, `Y_t = {x}`. Since `ν` points on a sphere of radius `t` in `R^d` can be joined with length `C t ν^((d-2)/(d-1))`, we have `|Y_t| ≤ C_1 t (1 + ν(t)^((d-2)/(d-1)))`.
+For almost every `t` the number `ν(t)` of points of `G` on the sphere `∂B(x,t)` is finite, and `g(t_2) - g(t_1) ≥ ∫ ν` over `[t_1,t_2]`. For `t ≤ 35D` the ball `B(x,t)` contains at most one point of `N_(T+k+8)`, since its diameter is at most `70 · 2^(T+k) < 2^(T+k+8)`. Let `Y_t` be a shortest connected set that contains this point, if there is one, and `G ∩ ∂B(x,t)`; if both are missing, `Y_t = {x}`. Any `ν ≥ 1` points on a sphere of radius `t` in `R^d` can be joined with length `C t ν^((d-2)/(d-1))`: take a maximal set of points on the sphere with mutual distances at least `r = t ν^(-1/(d-1))`; it has at most `Cν` points, each of them is joined to those within `3r`, at most `C`, which gives a connected set of length at most `Cνr`, and each of the `ν` points is within `r` of it. So we have `|Y_t| ≤ C_1 t (1 + ν(t)^((d-2)/(d-1)))`.
 
 *Claim:* there is `t = t_x` between `34D` and `35D` with `|Y_t| ≤ g(t)/2` and `ν(t) < ∞`. If not, put `γ(t) = g(t)/(140 C_1 D) ≥ C_0/(280 C_1) =: Λ`. For almost all such `t` we get `1 + ν^((d-2)/(d-1)) ≥ g(t)/(2 C_1 · 35 D) = 2γ`. If `Λ ≥ 1`, this gives `ν ≥ γ^((d-1)/(d-2))`. So the increasing function `γ` grows at least like a solution of `γ' = γ^(1+1/(d-2)) / (140 C_1 D)` with `γ ≥ Λ` at the start. Such a solution becomes infinite after the time `140 C_1 (d-2) Λ^(-1/(d-2)) D`, which is less than `D` if `C_0` is large. This is impossible.
 
 The balls `B(x,t_x)`, `x ∈ W ∩ G`, have bounded radii. By the covering theorem of Besicovitch, `W ∩ G` is covered by the unions of at most `C` families, each of which consists of disjoint balls from this collection. One of the families, and then a finite part `F` of it, satisfies `Σ_(B ∈ F) λ(B) ≥ c λ(W)`.
 
-If `G` lies in one of the balls of `F`, then `N_(J+k+8)` has only one point, `S_(J+k+8) = 0`, and the first statement is trivial. Otherwise `G` meets the sphere of each ball in `F`. Replace, for all balls `B ∈ F` at once, `G ∩ B` by the set `Y` of this ball. The new set `G'` is compact and contains `N_(J+k+8)`. It is connected: if `G'` were a union of two disjoint non-empty closed sets, each `Y` would lie in one of them; putting `G ∩ B` into the same part would split `G` in the same way, since `Y ⊃ G ∩ ∂B ≠ ∅`. So
+If `G` lies in one of the balls of `F`, then `N_(T+k+8)` has only one point, `S_(T+k+8) = 0`, and the first statement is trivial. Otherwise `G` meets the sphere of each ball in `F`. Replace, for all balls `B ∈ F` at once, `G ∩ B` by the set `Y` of this ball. The new set `G'` is compact and contains `N_(T+k+8)`. It is connected: if `G'` were a union of two disjoint non-empty closed sets, each `Y` would lie in one of them; putting `G ∩ B` into the same part would split `G` in the same way, since `Y ⊃ G ∩ ∂B ≠ ∅`. So
 
-`S_(J+k+8) ≤ |G'| ≤ S_(J+1-k) - (1/2) Σ_(B ∈ F) λ(B) ≤ S_(J+1-k) - c λ(W)`. ∎
+`S_(T+k+8) ≤ |G'| ≤ S_(T+1-k) - (1/2) Σ_(B ∈ F) λ(B) ≤ S_(T+1-k) - c λ(W)`. ∎
 
-*Proof of part (b) of the Proposition.* Let `k = m`. If `q ∈ N_j` is crowded at depth `m` and `j` is in the block `J`, then, as in the last proof, `n_(j-m)(q) 2^(j-m) ≤ 2 λ_J(B(q,17D))`. For each class `j` every point lies in at most `C` of the balls `B(q,17D)`, `q ∈ N_j`. So the sum over one class is at most `C λ_J(W_J)`, over one block at most `C m λ_J(W_J)`, and over all blocks at most `C m M` by Lemma 2. Finally `ε m ≤ C`. ∎
+*Proof of part (b) of the Proposition.* Let `k = m`. If `q ∈ N_j` is crowded at depth `m` and `j` is in the block `T`, then, as in the last proof, `n_(j-m)(q) 2^(j-m) ≤ 2 λ_T(B(q,17D))`. For each class `j` every point lies in at most `C` of the balls `B(q,17D)`, `q ∈ N_j`. So the sum over one class is at most `C λ_T(W_T)`, over one block at most `C m λ_T(W_T)`, and over all blocks at most `C m M` by Lemma 2. Finally `ε m ≤ C`. ∎
 
 ### 2.2 Counting pairs of places
 
@@ -129,11 +129,11 @@ Sum (4) over `n` and `n'`. By 2 and the choice of the `Q'_(n')` we get at most `
 
 ### 2.3 Two scales overlap little
 
-Fix a block `J` for `k = k_i`, with `G`, `λ`, `W` as in 2.1. In this part all places `q` have classes in this block and are crowded at depth `k`. Then `U(q) ⊂ N_(j-k) ⊂ N_(J+1-k) ⊂ G`. The balls `B(p,δ/2)` around the points `p ∈ N_(j-k)` have disjoint interiors, and `λ(B(p,δ/2)) ≥ δ/2`, since `G` is connected and has points at distance at least `δ` from `p`. Let
+Fix a block `T` for `k = k_i`, with `G`, `λ`, `W` as in 2.1. In this part all places `q` have classes in this block and are crowded at depth `k`. Then `U(q) ⊂ N_(j-k) ⊂ N_(T+1-k) ⊂ G`. The balls `B(p,δ/2)` around the points `p ∈ N_(j-k)` have disjoint interiors, and `λ(B(p,δ/2)) ≥ δ/2`, since `G` is connected and has points at distance at least `δ` from `p`. Let
 
 `f_q = H(q) δ Σ_(p ∈ E(q)) 1_(B(p,δ/2)) / λ(B(p,δ/2))`.
 
-This is a function on `G` with
+The balls may touch, but only in finitely many points of `G`, which have length zero. So this is a function on `G` with, almost everywhere,
 
 `0 ≤ f_q ≤ 2H(q)`,  `∫ f_q dλ = H(q) δ |E(q)|`,  `f_q = 0` outside `B(q,6D) ⊂ W`,  `h X_i(q) ≤ C φ^(-d) ∫ f_q dλ`.  (5)
 
@@ -170,6 +170,8 @@ By Theorem J the terms `C θ^(-d) β^2 D` in (2) cost at most `C θ^(-d) M`, and
 because then the terms `C D θ^(-1)` cost at most `C θ^(-3) M ≤ C θ^(-d) M`.
 
 ## 3. Places of the first two kinds
+
+The plan of this section and the next is that of J. Azzam and R. Schul (Proc. London Math. Soc. 105, 2012, 367–392, arXiv:0912.1356, section 3.2): build where the set is not flat, and each time a sum of `β^2` along the scales has passed a threshold, and pay for both with Theorem J. Their stretch is a constant. The gaps (kind 2), the trees of hops and Lemmas 4 and 5 are there because the stretch here is `1+ε`.
 
 **Kind 1:** all `q` that are not thin. By Theorem J the sum of their `2^j` is at most `C θ^(-2) M`.
 

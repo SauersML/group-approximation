@@ -5,7 +5,7 @@ kind: claim
 title: "In every dimension d >= 3, roads with junctions that keep every detour below a fraction eps need at most C eps^(-d/2) times the length of the shortest spanning tree, with no logarithm"
 ---
 
-**Status, 17 December 2026: open claim.** A written proof exists; nobody but its author, an AI agent, has read it in full. The text is `research/artifacts/drafts-1217/light-road-networks-without-logarithm-draft.md`. A second agent has checked an outline of the new part and found no gap in it. This page becomes a theorem only when somebody who did not work on it has read every line. We have not yet searched for an earlier answer to the sharp form.
+**Status, 17 December 2026: open claim, with a proof that waits for a reader from outside.** The text is `research/artifacts/drafts-1217/light-road-networks-without-logarithm-draft.md`, written by an AI agent. A second agent has read every line and found it correct. That reader had been given the same question and had seen an outline before, so somebody who had no part in the work should still read the new section 2. Another agent on the same question wrote a second, shorter proof with the same count of pairs; the author of the first proof has read it and found no error. No human has refereed either. Two short web searches on 17 December 2026 found no earlier answer to the sharp form; a thorough search, with arXiv's own, is still to be made.
 
 ## Statement
 
@@ -25,11 +25,13 @@ In the older proof the logarithm came only from crowded places: balls of size `D
 
 1. In each crowded ball, choose a part `E` of the points that is spread out as evenly as a `(d-1)`-dimensional set would be, and as large as possible. A greedy choice does it. The number of tubes with two points is then at most the number of points of `E` times the number of directions, times a factor `H ≤ C` that says how many of the directions are really used.
 2. So the cost of the ball can be written as a function on the tree that is at most `2H` everywhere.
-3. Such functions for two different scales `D_1 < D_2` overlap little: the overlap is at most `C (D_1/D_2)^(d-2)` of the smaller one, because the points chosen for `D_2` are spread out inside the balls of size `D_1`. For `d ≥ 3` this is a geometric series.
+3. Such functions for two different scales `D_1 < D_2` overlap little: the overlap is at most `C (D_1/D_2)^(d-2)` of the smaller one (with a larger `C` for the short roads near the points, which is harmless, because these roads cost less), because the points chosen for `D_2` are spread out inside the balls of size `D_1`. For `d ≥ 3` this is a geometric series.
 4. By the inequality of Cauchy and Schwarz, all scales in one block together cost at most a constant times the length of the tree in crowded balls. Before, one had this for each scale separately.
 5. This length is paid by comparing shortest networks through finer and coarser nets, once for each block of scales. The sum over blocks telescopes.
 
+**What it is built on.** The rest is the older proof. Its way of paying for bends, by the numbers `β` and by starting to count again each time their sum has reached a threshold, is that of J. Azzam and R. Schul, *How to take shortcuts in Euclidean space: making a given set into a short quasi-convex set*, Proc. London Math. Soc. 105 (2012), 367–392, [arXiv:0912.1356](https://arxiv.org/abs/0912.1356), section 3.2. The theorem on the numbers `β` is due to P. Jones and K. Okikiolu.
+
 ## Attempts
 
-* *The opposite direction.* We first looked for sets that force more than `ε^(-d/2)`, above all for `d = 3`, where a rough calculation suggested a factor `log log(1/ε)`: a curve whose bends at the scale `2^(-j)` have size about `j^(-1/2)`, thickened and filled at the end. It breaks at this step: the rough calculation counts all tubes of the right position and direction as different. In this example most pairs of points share their tube with many other pairs, about `(D/ρ)^2` of them, where `ρ` is the thickness. So only the scales near `ρ` cost anything. Following this up gave the proof above.
+* *The opposite direction.* We first looked for sets that force more than `ε^(-d/2)`, above all for `d = 3`, where a rough calculation suggested a factor `log log(1/ε)`: a curve whose bends at the scale `2^(-j)` have size about `j^(-1/2)`, thickened and filled at the end. This is a rough calculation too, but it shows where the idea breaks: the rough calculation counts all tubes of the right position and direction as different. In this example most pairs of points share their tube with many other pairs, about `(D/ρ)^2` of them, where `ρ` is the thickness. So only the scales near `ρ` cost anything. Following this up gave the proof above.
 * *A bounded function of the density of the tree.* Not pursued.
