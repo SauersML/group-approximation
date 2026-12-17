@@ -6,8 +6,9 @@ title: In the proof that the hotel with eleven moves has no matrix imitation, Br
 distinct_from:
   hotel-with-eleven-moves-has-no-matrix-imitation: that is the theorem; this is a statement about a shorter way through the second half of its proof.
 ---
-Notation of `hotel-with-eleven-moves-has-no-matrix-imitation-proof` and of `notes/short-proof/short.tex`. The argument below has been checked only by
-its author. No route is attached until somebody else has read it.
+Notation of `hotel-with-eleven-moves-has-no-matrix-imitation-proof` and of `notes/short-proof/short.tex`. The part with the fixed point has been
+read once by a second reader, who found no mistake. The lemma with fixed averages at the end has been checked only by its author. No route is
+attached until there is an independent review.
 
 **Statement.** Fix a term of a model, with matrices of size `d`. Let `Q` be the set of all labelled lists that are full, symmetric and honest, each given
 by its forms `Q_j(r) = sum |<u,r>|^2` over the members `u` with label `j`. No condition on the energy `E` is made. For `X` in `Q` let `T(X) = V+` be
@@ -30,6 +31,25 @@ the list that the last section of the proof builds from `X`. Then
 
 **What it saves.** The minimax theorem, the second player, the condition `E(X)^2 <= lambda` with the numbers `lambda` and `C`. In words: one list comes
 back from the hotel unchanged, and yet it comes back more finely cut.
+
+**Copies are free, with averages that are fixed before the list.** The map `T` needs averages `Lambda_i` that do not depend on `X`. So averages found by a
+limit for each list separately cannot be used here. The following version has fixed ones. For `s` in `S` let `s_+` run `s` in all rooms `k >= 0` at once; it
+is a product of at most five elements of `S`. Take the rooms `0, ..., n-1`. Let `O_i` consist of the `s_k` with `k < n`, `k != i`, and of the `s_+ s_i`, let `M_i` be
+the average of the projections `(1 + g)/2` with `g` in `O_i`, and `Lambda_i = M_i^q`.
+
+*Lemma.* For every `n` there is a `q` with `sum_i E_i(Lambda_i X)^2 <= 201 E(X)^2 + o(1)` for all bounded lists `X`.
+
+*Proof.* Given `e > 0`, there is a `q` with `|(1 - g) Lambda_i v| <= e|v|` for all `g` in `O_i` and all `v`, as in the original proof. Let `b(g) = gX - X`. Then
+`b(gh) = b(g) + g b(h) + o(1)`, and `g b(g) = -b(g)` if `g^2 = 1`. Let every `s_i` and every `g` in `O_i` be a product of at most `C` elements of `S`, let
+`B = C E(X)`, fix `s`, and put `y_i = Lambda_i b(s_i)`.
+- For `g` in `O_i`: `2<y_i, b(g)> = <(1 - g) y_i, b(g)>`, at most `e B^2 + o(1)`.
+- For `k != i`: `s_k y_k = -y_k + o(1)`, so `2|<y_i, y_k>| = |<(1 - s_k) y_i, y_k>| + o(1) <= e B^2 + o(1)`.
+- With `g = s_+ s_i` we have `b(s_+) = b(g) + g b(s_i) + o(1)`. So `<y_i, b(s_+)>` is `<y_i, b(s_i)>` up to `2e B^2 + o(1)`, and `<y_i, b(s_i)> >= |y_i|^2`.
+
+Hence `0 <= |b(s_+) - sum y_i|^2 <= |b(s_+)|^2 - sum |y_i|^2 + (4n + n^2) e B^2 + o(1)`, and `|b(s_+)|^2 <= 25 E(X)^2 + o(1)`. Choose `e` with
+`8(4n + n^2) e C^2 <= 1` and add up over the eight `s`.
+
+With this lemma `K = 201`, and `n = 10^7` rooms are enough. This is the only number that has to be chosen.
 
 ## Attempts
 To shorten the rest in the same way:
