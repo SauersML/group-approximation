@@ -1,6 +1,8 @@
 # Draft: efficient couplings in every triangle, from all starting points
 
-**A written proof exists; nobody but its two authors has read it** (17 December 2026). It belongs to the open claim `efficient-couplings-in-every-triangle-from-all-points`.
+**Replaced on 2026-12-17.** The proof is the page `efficient-couplings-in-every-triangle-proof`; a second AI agent has read it and found it correct. Two sentences in section 4 are more exact there. This draft is kept only as a record.
+
+It was the draft for the page `efficient-couplings-in-every-triangle-from-all-points`.
 
 **Theorem.** Let `D` be a triangle, and `m` the smallest positive eigenvalue of `-Δ/2` on `D` with Neumann boundary conditions. There is a constant `C` such that for all `x, y ∈ D` there is a co-adapted coupling `(X, Y)` of two reflected Brownian motions in `D`, started at `x` and `y`, with `P(τ > t) ≤ C exp(-mt)` for all `t ≥ 0`. Here `τ` is the first time with `X = Y`.
 
