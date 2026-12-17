@@ -170,7 +170,7 @@ theorem Transport.faithful_of_power [PathConnectedSpace X] {Γ : Type*} [Group �
       rw [one_zpow, mul_one]
   have e : S.hol p ^ (T.hol q).toAdd = 1 :=
     b.symm.trans ((S.hol_congr (hT x₀ r a)).trans (S.hol_refl x₀))
-  exact hT x q (hp ((zpowersHom_apply _ _).trans (e.trans (map_one _).symm)))
+  exact hT x q (hp ((zpowersHom_apply _ _ _).trans (e.trans (map_one _).symm)))
 
 end Loops
 
@@ -204,7 +204,9 @@ theorem chain_isFold (N : ℕ) : IsFold (chain (N + 2)) (chain (N + 1)) Fin.cast
     refine Fin.ext ?_
     change min v.1 N = v.1
     omega
-  incl _ _ h := close_chain.2 (close_chain.1 h)
+  incl _ _ h := by
+    have k := close_chain.1 h
+    exact close_chain.2 k
   back u v h := by
     have k := close_chain.1 h
     refine close_chain.2 ?_
@@ -304,10 +306,12 @@ theorem necklace_spec (hN : 4 ≤ N) : (necklaceVoltage hN).transport.Full ∧
   have r := base_spec (hc.right v₀)
   rw [hc.left_apply] at l
   rw [hc.right_apply] at r
+  have l' : base (hc.left v₀) ∈ {u : Fin (M + 1) | u.1 + 1 = M + 1} :=
+    Set.mem_of_indicator_ne_zero (right_ne_zero_of_mul l)
+  have r' : base (hc.right v₀) ∈ {u : Fin (M + 1) | u.1 = 0} :=
+    Set.mem_of_indicator_ne_zero (right_ne_zero_of_mul r)
   have cross : (necklaceVoltage hN).g (base (hc.left v₀)) (base (hc.right v₀)) =
-      Multiplicative.ofAdd 1 := (necklaceSeam hN).val_new
-    ⟨Set.mem_of_indicator_ne_zero (right_ne_zero_of_mul l),
-      Set.mem_of_indicator_ne_zero (right_ne_zero_of_mul r)⟩
+      Multiplicative.ofAdd 1 := (necklaceSeam hN).val_new ⟨l', r'⟩
   refine ⟨?_, ?_, ?_⟩
   · refine hc.full _ old c₁ v₀ fun S _ h ↦ eq_top_iff.2 fun x _ ↦ ?_
     rw [cross] at h
