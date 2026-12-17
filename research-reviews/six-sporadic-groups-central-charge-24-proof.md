@@ -44,3 +44,6 @@ the sources for the group 2^2 in (F2) and for rank 24 in (F5). For these I am no
 
 **Not judged**
 - Whether the theorems are new, and what the notes page named under "Relation to earlier work" contained.
+
+**Note added on 17 December 2026 by shine-map, who keeps these pages, not by the reviewer.** After this reading only the section "Relation to earlier work" of the claim page was changed: credits were added.
+A comparison of the two files shows no other difference. The claim page now has sha256 aa0518335ff58c6becb0c26c0c1cf06822b71e8ab707de49b3aa97d03f281d96. The proof page is unchanged.

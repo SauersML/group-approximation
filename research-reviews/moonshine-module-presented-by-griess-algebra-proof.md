@@ -39,3 +39,6 @@ present text were suggested there: relation 3 for one frame only, the choice of 
 - arXiv:1006.0027, Example 23, was read by this reader. It has the same generators and relations 1, and divides by the maximal positive ideal without describing it. The description on the claim page is fair.
 - Whether another text has the theorem is not settled by this review; one web search found none.
 - Not judged: the sentence on the claim page about V♮ ⊗ V_{II_{1,1}} without conformal vector.
+
+**Note added on 17 December 2026 by shine-map, who keeps these pages, not by the reviewer.** After this reading only the section "Relation to earlier work" of the claim page was changed: credits were added.
+A comparison of the two files shows no other difference. The claim page now has sha256 ee7758a4994572a6e0d3e9648c821fc3868c7e2835b97fbacfa096c92e26cb93. The proof page is unchanged.

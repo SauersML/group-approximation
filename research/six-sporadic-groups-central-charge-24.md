@@ -31,6 +31,9 @@ subgroup of SL_18. See `moonshine-problem-9-the-six-other-groups`, which stays o
 * The two types of involutions, and the correspondence of involutions and Ising vectors, are known in this setting: M. Miyamoto; H. Yamauchi; for V# see G. Höhn and M. Seysen,
   [arXiv:2508.01037](https://arxiv.org/abs/2508.01037).
 * A public notes page (GitHub, yoonwoojeong/flm-uniqueness, 2026) treated involutions for c = 24 and V_1 = 0. It could not be reached any more on 2026-12-17, so we cannot say how much of Theorem 2 it has.
+* S. Xu, [*Ising equations and the uniqueness of the moonshine vertex operator algebra*](https://doi.org/10.5281/zenodo.25198086) (Zenodo, 14 December 2026),
+  proposes a computer-assisted proof of the conjecture of Frenkel, Lepowsky and Meurman for strongly rational algebras, that is, in the setting of Theorem 2. We read only the abstract. If that proof is right, no V as in Theorem 2
+  exists, and the Corollary follows from the known fact that the six groups are not quotients of subgroups of M. The proof given here does not use it.
 * We found no earlier text with Theorem 1, Theorem 2 or the Corollary. The search was by web, mostly in excerpts; MathSciNet and zbMATH were not searched.
 * Several standard sources of the quoted facts were not opened. The review lists them.
 
