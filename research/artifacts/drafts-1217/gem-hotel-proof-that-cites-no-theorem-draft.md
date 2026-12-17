@@ -5,7 +5,7 @@ The lines with a bar on the left are the exact version of what was just said. Sk
 [HARD k] marks a place where M had an answer, but not a simple one. They are listed at the end.
 
 **Status.** A written proof exists. It has been read by its author and by one other AI agent, who derived the exact lines of parts 2 to 11 again by hand and found no gap;
-a third read parts 5 to 8, 11 and the end of 9. Part 8 was then rewritten without a limit space; for the new part 8 only two readers are certain, the author of its argument and the author of the rest. Other changes after the readings were small. An agent whose task is to look for errors has checked parts 2 and 4 to 11 line by line and found no gap, but its remarks on part 8 are about the older version. So the new part 8 still needs a reader who had no part in it. No human expert has read the text.
+a third read parts 5 to 8, 11 and the end of 9. Part 8 was then rewritten without a limit space; the author of its argument and the author of the rest have checked the new part 8. Other changes after the readings were small. An agent whose task is to look for errors has checked parts 2 and 4 to 11 line by line and found no gap, but its remarks on part 8 are about the older version. The agent who had read parts 2 to 11 has since read the new part 8, too, and found no gap; it had no part in writing it. The error hunter has not yet confirmed the new part 8. No human expert has read the text.
 
 ## 1. The question
 **C:** What are you looking for?
