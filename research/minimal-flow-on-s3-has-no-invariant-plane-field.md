@@ -17,7 +17,7 @@ title: "A smooth flow on the three-sphere in which every orbit is dense leaves n
 
 **What it uses.** For part 1 Frobenius' theorem, and the theorem that every foliation of the three-sphere by surfaces has a compact leaf: S. P. Novikov for smooth foliations, V. V. Solodov for topological ones (*Components of topological foliations*, Mat. Sb. 119(161) (1982), 340-354; English in Math. USSR-Sb. 47 (1984), 329-343). *We have seen the abstract of Solodov's paper and quotations from it, not the paper.* For part 2 the theorem that every contact form on the three-sphere has a closed Reeb orbit: H. Hofer, *Pseudoholomorphic curves in symplectizations with applications to the Weinstein conjecture in dimension three*, Invent. Math. 114 (1993). *(From memory.)*
 
-**What it does not say.** Nothing about flows that leave no plane field invariant, and nothing about plane fields that are only continuous.
+**What it does not say.** Nothing about flows that leave no plane field invariant, and nothing about plane fields that are only continuous. For those that contain the flow see `minimal-flow-with-invariant-planes-aspherical` (smooth flows) and `minimal-flows-on-s3-and-continuous-plane-fields` (flows of class `C^1`).
 
 **Use.** `three-sphere-has-a-minimal-flow`.
 
