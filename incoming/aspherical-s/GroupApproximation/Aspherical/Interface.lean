@@ -2,12 +2,11 @@ import GroupApproximation.Aspherical.SphereStatement
 import GroupApproximation.Aspherical.WSpace
 
 /-!
-# The page between the parts D, F and G
+# The page between the parts D and F
 
-**Conditional.**  The final theorem of this plan takes two statements of this page as hypotheses,
-as long as they are not proved in Lean: `StatementF` (`W` is compact, with charts, and mirrors that
-meet are comparable) and `StatementWCover` (the covering of `W`, the lifts of its mirrors and the
-lifts of `beta`).  Do not call the final theorem proved without naming both.
+**Open.**  `StatementF` (`W` is compact, with charts, and mirrors that meet are comparable) and
+`StatementWCover` (the covering of `W`, the lifts of its mirrors and the lifts of `beta`) are not
+proved in this file.  A theorem that takes one of them as a hypothesis is not the final theorem.
 
 Goal: in every dimension `n ≥ 4` a closed aspherical topological manifold with a self-map of degree
 one that is not injective on the fundamental group.  This file fixes the objects that several parts
@@ -24,8 +23,8 @@ almost everything is a formula.  Only `StatementD` is about large dimension.
   contains the doubled graph `G<2>`, two vertices for each vertex `y` of `G`.
 * For each `y` the two coordinates are one complex number `om y`.  It is `1` if `y` is not in the
   support.  `Theta` is where all `‖om y‖ ≥ 1/4`, with equality for some `y`.
-* The circles act on `Theta` by multiplication on `om y`.  The map to the circle is a formula
-  (`hAt`), and it turns exactly with every circle.
+* The circle of `y` turns `om y`; this stays in `Theta` where `‖om y‖ ≤ 1/2`.  The map to the
+  circle is a formula (`hAt`), and it turns exactly with every circle.
 * The mirrors are those of `Mirrors.lean`: `r` belongs to a point of the boundary if no other cell
   has a larger weight there.
 
@@ -36,12 +35,11 @@ moves something.  The space of the fan has any dimension, so that the same parts
 
 What each part has to prove:
 
-* `StatementD`: the sphere exists.  `StatementLink`: its links are cones on spheres.
-* The covering of `Theta` is the theorem `thetaCover` in `ThetaCover.lean`.  It assumes exactly
-  `Voltage.IsUniversal`.
+* `StatementD`: the sphere exists.  `StatementLink`: the cones on its links are spaces `ℝ^m`.
+* The covering of `Theta` (`IsThetaCover`) is to be proved in `ThetaCover.lean`, from
+  `Voltage.IsUniversal` for a nonempty graph.
 * `StatementF`: `W` is compact, with charts for the space reflected in its mirrors.
 * `StatementWCover`: the covering of `W`, its mirrors, and the lifts of `beta`.
-* `StatementG`: near the copy of a subcomplex `W` is an open piece of a sphere.
 -/
 
 namespace GroupApproximation.Aspherical
@@ -56,7 +54,7 @@ namespace Voltage
 
 variable {V : Type} {G : SimpleGraph V} {Γ : Type} [Group Γ] (γ : Voltage G Γ)
 
-/-- `χ : C → ℤ` is `l` on `Γ` and `1` on all `t y`.  Part B gives such a `χ`. -/
+/-- `χ : C → ℤ` is `l` on `Γ` and `1` on all `t y`.  Part C gives such a `χ`. -/
 structure IsChi (l : Γ →* Multiplicative ℤ) (χ : γ.Cgrp →* Multiplicative ℤ) : Prop where
   onG : ∀ a, χ (γ.ofG a) = l a
   onT : ∀ y, χ (γ.t y) = Multiplicative.ofAdd 1
@@ -133,8 +131,7 @@ def StatementF : Prop :=
       ∀ (r r' : S.Mirror γ l) (x : S.W γ l), S.mir r.1 x = 0 → S.mir r'.1 x = 0 →
         r.1 ≤ r'.1 ∨ r'.1 ≤ r.1
 
-/-- **The covering of `W`**, from the covering of `Theta`.  Not proved in Lean.  As long as this is
-so, the final theorem takes it as a visible hypothesis. -/
+/-- **The covering of `W`**, from the covering of `Theta`.  Not proved in this file. -/
 def StatementWCover : Prop :=
   ∀ (V : Type) [Fintype V] [DecidableEq V] [Nonempty V] (G : SimpleGraph V) (I Γ : Type)
     [Fintype I] [Group Γ] (S : Sphere G I) (γ : Voltage G Γ) (l : Γ →* Multiplicative ℤ)
@@ -143,26 +140,6 @@ def StatementWCover : Prop :=
         IsThetaCover S γ p →
           ∃ (E' : Type) (_ : TopologicalSpace E') (_ : MulAction χ.ker E') (p' : E' → S.W γ l),
             IsWCover S γ l χ p'
-
-/-! ## 3. Part G, first half: a chart around the copy of a subcomplex -/
-
-/-- The unit sphere in the kernel of a linear function on the space of the fan. -/
-def Slice (φ : (I → ℝ) →ₗ[ℝ] ℝ) [Fintype I] : Set (I → ℝ) := {z | ‖z‖ = 1 ∧ φ z = 0}
-
-/-- **Part G, first half.**  Let `V₁` be a set of vertices on which `zeta` is `0`, and `φ` a linear
-function with opposite values on the two rays of each `y` in `V₁`.  Then a neighbourhood of the copy
-of the complex of `V₁` in `W` is an open piece of the sphere `Slice φ`; on the copy the
-homeomorphism is the radial projection.  If `S.IsUnit`, then such a `φ` exists, with `c = 1`. -/
-def StatementG : Prop :=
-  ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) (I Γ : Type) [Fintype I] [Group Γ]
-    (S : Sphere G I) (γ : Voltage G Γ) (l : Γ →* Multiplicative ℤ) (V₁ : Set V)
-    (φ : (I → ℝ) →ₗ[ℝ] ℝ) (c : V → ℝ), V₁.Nonempty →
-      (∀ y ∈ V₁, ∀ z ∈ V₁, G.Adj y z → γ.zeta l y z = 0) →
-        (∀ y ∈ V₁, 0 < c y ∧ φ (S.w (S.ι (y, true))) = c y ∧ φ (S.w (S.ι (y, false))) = -c y) →
-          ∃ j : OpenPartialHomeomorph (S.W γ l) (Slice φ),
-            ∀ ξ ∈ Realization G, (∀ y, ξ y ≠ 0 → y ∈ V₁) → ∃ x ∈ j.source,
-              (x : S.U → ℝ) = S.lam ξ ∧
-                (j x : I → ℝ) = ‖S.toFan (S.lam ξ)‖⁻¹ • S.toFan (S.lam ξ)
 
 end Parts
 

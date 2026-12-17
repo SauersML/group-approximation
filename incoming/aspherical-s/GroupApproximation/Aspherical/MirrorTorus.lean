@@ -265,7 +265,6 @@ theorem contractible_Face (hf : γ.transport.Full) (hE : IsThetaCover S γ p) (h
   have hK : K (1, ⟨x, hx⟩) ∈ connectedComponentIn (p ⁻¹' S.Face {r}) x :=
     mem_component (f := fun t : unitInterval ↦ K (t, ⟨x, hx⟩)) (K.continuous.comp (Continuous.prodMk_left _))
       (fun t ↦ KF t _) (b₀ := 0) (by
-        change K (0, ⟨x, hx⟩) ∈ _
         rw [K0]
         exact mem_connectedComponentIn hx) 1
   refine ⟨Q 1, mem_component Q.continuous (fun t ↦ ?_) (b₀ := 0) (by rw [hQ0]; exact hK) 1, ?_⟩

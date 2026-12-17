@@ -118,7 +118,8 @@ theorem locEuc_reflect [Fintype I] (hlink : S.GoodLinks) :
   obtain ⟨κ, hκ⟩ : ∃ κ : s → S.Mirror γ l, ∀ r, (κ r).1 = r.1 :=
     ⟨fun r => ⟨r.1, p.1.1, p.1.1.2, (hs r.1).1 r.2⟩, fun _ => rfl⟩
   have hinj : Function.Injective κ := fun r r' h => Subtype.ext (by rw [← hκ r, ← hκ r', h])
-  have hσ : ∀ r : s, |p.1.2 (κ r)| = S.mir r.1 p.1.1 := fun r => (p.2 (κ r)).trans (by rw [hκ r])
+  have hσ : ∀ r : s, |p.1.2 (κ r)| = S.mir r.1 p.1.1 := fun r => (p.2 (κ r)).trans
+    (congrArg (fun c : HalfCube.Cell S.U => S.mir c (p.1.1 : S.U → ℝ)) (hκ r))
   let q : Reflect (fun (r : s) (q : S.Model C y₀) => S.mir r.1 q.1.2) :=
     ⟨(e p.1.1, fun r => p.1.2 (κ r)), fun r => (hσ r).trans (hmn r.1 r.2 _ hxe)⟩
   have L1 : Looks p q := by
