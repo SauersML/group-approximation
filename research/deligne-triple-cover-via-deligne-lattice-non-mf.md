@@ -11,6 +11,9 @@ requires:
   - deligne-sep7-all-cover-mf-radical-classification
 ---
 
+**Dead.** The first prerequisite is false: the lattice is MF, by `deligne-universal-cover-lattice-is-mf`. The deduction below is correct, but it
+cannot be used. The target stays open, and the other routes to it are not affected.
+
 The argument has three steps.
 1. By item 1 of `deligne-lattice-non-mf-forces-finite-parameter-group`, the first prerequisite gives
    `P_op = (1/m)Z/Z` for one even `m`. The reason: a single irrational norm-parameter glued to the residually finite
@@ -23,6 +26,7 @@ The argument has three steps.
 Those routes exclude the full circle through a quantitative statement about quasi-representations of `Sp_4(Z)`. This
 route excludes it through a qualitative, parameter-free statement about one Kazhdan lattice.
 
+(Written before `(CPE*)` was refuted for this group, by `kazhdan-groups-with-corner-blind-central-unitaries`.)
 Under the instance `(CPE*)` of `commutant-projection-extraction`, the first prerequisite is exactly equivalent to
 finiteness of `P_op` (item 5 of the theorem). So it is then implied by the winding deficit, and it is necessary for
 the flagship.

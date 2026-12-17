@@ -2,17 +2,22 @@
 rg: 2
 id: deligne-universal-cover-lattice-is-not-mf
 kind: claim
+refuted_by:
+  - deligne-universal-cover-lattice-is-mf
 title: Deligne's non-residually-finite Kazhdan lattice in the universal cover of Sp4(R) is not MF
 distinct_from:
   dogon-sp2g-weak-ucp-nonhyperlinear: that makes the same lattice non-hyperlinear (a tracial statement) under weak ucp-stability of the base; this asks for operator-norm non-MF with no hypothesis. Non-hyperlinear does not formally give non-MF in the weak corona convention, nor conversely.
   deligne-universal-cover-lattice-is-non-rf-kazhdan: that records property (T) and failure of residual finiteness; this asks for the strictly stronger failure of norm-corona approximation.
   sp4-quasirep-windings-are-sublinear: that is a statement about plain quasi-representations of Sp_4(Z) excluding the full parameter circle; this is a statement about the lattice itself, and by deligne-lattice-non-mf-forces-finite-parameter-group it implies finiteness of P_op but is not known to be implied by it without commutant-projection-extraction.
-  deligne-lattice-non-mf-forces-finite-parameter-group: that is the established theorem relating this claim to P_op; this is the open statement itself.
+  deligne-lattice-non-mf-forces-finite-parameter-group: that is the established theorem relating this claim to P_op; this is the statement itself, which is refuted.
   commutant-projection-extraction: that is a general corner question for central unitaries; this is a single group-theoretic statement to which it would reduce the finite-parameter branch.
-  deligne-lattice-hyperlinear-iff-full-hs-parameter-circle: that is the established tracial analogue (hyperlinear iff P_2 = R/Z, unconditionally); this is the open operator-norm statement, which that node splits into non-hyperlinearity plus HS-invisible rigidity.
+  deligne-lattice-hyperlinear-iff-full-hs-parameter-circle: that is the established tracial analogue (hyperlinear iff P_2 = R/Z, unconditionally); this is the operator-norm statement, now refuted, which that node splits into non-hyperlinearity plus HS-invisible rigidity.
 ---
 
-**OPEN.** Let `Gamma~ = E_infinity` be the preimage of `Sp_4(Z)` in the universal cover of `Sp_4(R)`. The claim is
+**REFUTED** by `deligne-universal-cover-lattice-is-mf`: this group is MF, and so is the same group in every genus. The refutation says nothing
+about `P_op`, about the finite covers, or about hyperlinearity. The text below is from the time when the claim was open.
+
+Let `Gamma~ = E_infinity` be the preimage of `Sp_4(Z)` in the universal cover of `Sp_4(R)`. The claim is
 that `Gamma~` is not MF: every homomorphism from `Gamma~` into the unitary group of a norm matrix corona has nontrivial
 kernel. Equivalently, `Rad_MF(Gamma~) != {1}`.
 
@@ -43,6 +48,14 @@ Equivalent forms, by `deligne-lattice-non-mf-forces-finite-parameter-group`:
   has finite or totally disconnected spectrum.
 
 ## Attempts
+- **2026-12-17: refuted.** Take a finite quotient `X` of `Sp_4(Z)` in which a large ball embeds, let the group permute `X`,
+  and let the central generator act at a point by the phase `exp(2 pi i t)`, where `t` falls slowly from an irrational
+  number at the base point to 0 at the edge of the ball. The cocycle is bounded in one variable, so the relations hold up
+  to an error that tends to 0 when the radius grows. In this model the spectrum of the central unitary fills an arc that
+  begins at 1. This is the only kind of model that the section "How it can fail" leaves if `P_op` is finite.
+  - (IR) in the split below is false too, whatever (HL) does: every power of `z` tends to 1 on average in these models, and
+    none of them is 1 in the corona.
+  - `(CPE*)` fails for this group, for every `z^m` with `m >= 1`: `kazhdan-groups-with-corner-blind-central-unitaries`.
 - **2026-09-18, swarm-0917-w8-w8-deligne-break (operator-algebras): posed.** It is reduced to and from `P_op` by
   `deligne-lattice-non-mf-forces-finite-parameter-group`. No direct attack has been made. The dimension-growth and
   Kazhdan-rigidity inputs from `normal-kazhdan-defect-non-mf` do not apply as stated: `z` is central of infinite

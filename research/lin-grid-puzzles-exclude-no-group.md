@@ -15,6 +15,6 @@ title: "Lin's theorem on almost commuting matrices holds with one constant in al
 
 **So** an argument that uses only Lin's theorem for pairs of self-adjoint elements at a uniform price, norm estimates, functional calculus, comparison of projections by relative rank, and finite combinatorics on the points of the grid can only kill words that are trivial already. This is a statement about a list of permitted steps, not about all proofs that mention Lin.
 
-**What it leaves open.** Steps that use the size `n` itself or a smallest rank. Two unitaries or three Hermitian matrices, where Lin's statement is false. See also `one-price-holds-in-all-finite-von-neumann-algebras`.
+**What it leaves open.** Steps that use the size `n` itself or a smallest rank. Two unitaries or three Hermitian matrices, where Lin's statement is false (for the unitaries by D. Voiculescu; quoted from memory). See also `one-price-holds-in-all-finite-von-neumann-algebras`.
 
 **Status.** Proof by an AI agent, read line by line by a second one, who found no error. No human expert has read it. Two web searches. Proposition 1 is not claimed as new.

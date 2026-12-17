@@ -87,10 +87,13 @@ z in Rad_MF(E_3).                                      (DER2)
     `(Gamma~, z^m)`: `Gamma~` is MF iff `P_op = R/Z` iff every `E_q` is MF.
   - *New split.* Route `deligne-triple-cover-via-deligne-lattice-non-mf` needs two prerequisites, each of which can
     fail on its own:
-    - `deligne-universal-cover-lattice-is-not-mf` (OPEN), a statement about one torsion-free-up-to-finite-index
+    - `deligne-universal-cover-lattice-is-not-mf` (open then, refuted since), a statement about one torsion-free-up-to-finite-index
       Kazhdan lattice, which is equivalent to the same statement for `Gamma~(3)`;
     - `deligne-finite-parameter-group-has-period-prime-to-three`.
     Under `(CPE*)`, the flagship implies the first prerequisite.
+  - *Later (2026-12-17).* The lattice is MF (`deligne-universal-cover-lattice-is-mf`), so this split is closed. `(CPE*)` is
+    false for it (`kazhdan-groups-with-corner-blind-central-unitaries`), so the conditional converse is empty. The flagship
+    stays open. A proof has to use that the centre of the triple cover is finite.
   - *Not pursued.* Virtual descent to kill the prime three duplicates the DEAD result of swarm-0917-w8-w8-deligne-last1
     on the period claim. The divisibility set `{+-1, +-2}` preserves `(1/6)Z`.
 - **2026-09-18, swarm-0917-w9-w9-deligne-break (operator-algebras): reduced-algebra routes die, in both directions, at

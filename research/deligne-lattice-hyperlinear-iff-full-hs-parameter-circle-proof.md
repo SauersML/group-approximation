@@ -124,7 +124,9 @@ At `q = 3` this is (T5).
 gives `||Theta(z)^(m_2) - 1||_(2,omega) = 0` for every `omega`, which contradicts visibility. So `P_2 = R/Z`, and
 `Gamma~` is hyperlinear by (H2).
 
-**Where (IR) sits.**
+**Where (IR) sits.** (Written before (IR) and `(CPE*)` were refuted for this group, by
+`deligne-universal-cover-lattice-is-mf` and
+`kazhdan-groups-with-corner-blind-central-unitaries`. No step of the proof above uses them.)
 - *Upper bound.* On (HL), (IR) follows from the instance `(CPE*)` of `commutant-projection-extraction` at
   `(Gamma~, z^(m_2))`. Suppose `||Theta(z^(m_2)) - 1|| >= delta`. `(CPE*)` gives a nonzero projection `q` in the
   commutant and `|nu - 1| >= delta` with `||(Theta(z^(m_2)) - nu) q|| <= eta < delta/2`.

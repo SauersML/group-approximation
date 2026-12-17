@@ -2,7 +2,7 @@
 rg: 2
 id: cantor-lamps-are-dense-for-the-canonical-trace
 kind: claim
-title: "Lamps on a Cantor set, seen through the canonical trace of the group, are switched on densely everywhere, whatever group acts; so no argument about invariant random clouds excludes models"
+title: "Lamps on a Cantor set, seen through the canonical trace of the group, are switched on densely everywhere, whatever group acts; so invariance and traces alone cannot exclude matrix models"
 ---
 
 **ESTABLISHED.** Proof: `cantor-lamps-are-dense-for-the-canonical-trace-proof`.
@@ -13,6 +13,6 @@ title: "Lamps on a Cantor set, seen through the canonical trace of the group, ar
 
 **What it closes.** The idea was: in a matrix model the lamps look like a random cloud that `L` leaves invariant, so if `L` allows no invariant cloud, the lamps must be off. But the dense cloud `K = X` is always there, and it is the one that belongs to the regular representation, where `G` does live. No argument from invariance, traces and laws of clouds can exclude it.
 
-**What it leaves open.** A proof that `K = X` is impossible for matrices of finite size at small error. Nobody here has an idea for that.
+**What it leaves open.** A proof that `K = X` is impossible for matrices of finite size at small error. The author has no idea for that.
 
 **Status.** Proof by an AI agent, read line by line by a second one, who found no error. No human expert has read it. No web search was made.

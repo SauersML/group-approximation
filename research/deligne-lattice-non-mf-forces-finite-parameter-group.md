@@ -8,7 +8,7 @@ distinct_from:
   deligne-sep7-norm-parameter-closed-subgroup: that proves P_op is a closed subgroup containing 1/2; this converts the full-circle alternative into an injective corona model of the Deligne lattice and the finite alternative into a spectral constraint on every corona model of it.
   dogon-sp2g-weak-ucp-nonhyperlinear: that makes the same lattice non-hyperlinear under weak ucp-stability of the base; this is about operator-norm MF of the lattice and ties it to the Maslov norm-parameter group, with no stability hypothesis.
   deligne-universal-cover-lattice-is-non-rf-kazhdan: that records property (T) and the failure of residual finiteness; this is about the operator-norm corona radical of the same group.
-  commutant-projection-extraction: that is the general open corner question for central unitaries in a matrix corona; this names the single instance (Gamma~, z^m) that would upgrade the one-way implication here to an equivalence.
+  commutant-projection-extraction: that is the general corner question for central unitaries in a matrix corona, which is refuted; the single instance (Gamma~, z^m) named here, which would have upgraded the one-way implication to an equivalence, is refuted too.
 ---
 
 **ESTABLISHED** (route `deligne-lattice-non-mf-forces-finite-parameter-group-proof`).
@@ -44,10 +44,16 @@ the kernels of all such homomorphisms. `mu_m` is the group of `m`-th roots of un
    - (ii) `deligne-finite-parameter-group-has-period-prime-to-three`.
    Granting `(CPE*)`, the flagship also implies (i). So (i) is then exactly the finite-parameter half.
 
-**What this changes.**
-- The finite-parameter half of the flagship can be attacked as "Deligne's non-residually-finite lattice is not MF",
-  with no cover, no parameter and no cocycle. This is the operator-norm analogue of the question Dogon attacks in the
-  tracial setting (`dogon-sp2g-weak-ucp-nonhyperlinear`).
+**What is known since 17 December 2026.** `Gamma~` is MF: `deligne-universal-cover-lattice-is-mf`. And `(CPE*)` is false for this group, for
+every `m >= 1`: `kazhdan-groups-with-corner-blind-central-unitaries`. The theorem stays true, and this is what is left of it:
+- Items 2 and 4 hold as they stand. The models that show MF have exactly the kind of arc that item 4 demands.
+- Item 1 says nothing new any more, because its conclusion holds without the condition on `P_op`. Whether `P_op` is
+  finite is not decided by this.
+- In item 3 the radical is always trivial. The case `<z^m>` does not occur.
+- Item 5 and every statement made under the assumption `(CPE*)` are empty, because `(CPE*)` is false.
+- In item 6 the prerequisite (i) is false, so this way to the flagship is closed. The flagship itself stays open.
+
+**What this changes** (written before that; a first point, which recommended the way that is now closed, is taken out).
 - Item 4 says what a refutation of (i) must look like when `P_op` is finite: a corona model in which the central
   unitary has an arc of spectrum away from `mu_m`, with no commutant corner cutting that arc. That is exactly the
   residual configuration of `commutant-projection-extraction`. Models built from exact or finite-order central data

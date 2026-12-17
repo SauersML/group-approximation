@@ -7,7 +7,7 @@ target: tree-groups-have-no-regular-invisible-projections
 requires: []
 ---
 
-**1. The path for one tree** (of the kind used by Julg and Valette). Let `V` be the set of vertices, `L` the representation of `G` on `ℓ²(V)`, and `t` in `[0,1]`. For neighbours `x, y` let `c_t(x,y)` be the unitary operator that fixes `δ_z` for `z ≠ x, y` and turns the plane of `δ_x, δ_y` by the angle `a = tπ/2`:
+**1. The path for one tree** (that of Pimsner, after Julg and Valette). Let `V` be the set of vertices, `L` the representation of `G` on `ℓ²(V)`, and `t` in `[0,1]`. For neighbours `x, y` let `c_t(x,y)` be the unitary operator that fixes `δ_z` for `z ≠ x, y` and turns the plane of `δ_x, δ_y` by the angle `a = tπ/2`:
 
     c_t(x,y) δ_y = cos(a) δ_y + sin(a) δ_x,      c_t(x,y) δ_x = cos(a) δ_x - sin(a) δ_y.
 
@@ -43,4 +43,4 @@ over the unit circle. From `R(z) - R(w) = (w - z) R(z) B R(w)`, used on two circ
 
 In the regular representation `R` extends holomorphically to a neighbourhood of the disc, so `λ(U) = 0` and `λ(P) = 0`. By step 4, `P = 0`. Then `P' = P'P' = B(UB)U = 0`. So `S(w)` is the inverse of `wB - C`. QED
 
-**Sources.** P. Julg and A. Valette, *K-theoretic amenability for SL_2(Q_p), and the action on the associated tree*, J. Funct. Anal. 58 (1984), no. 2, 194-215, for the idea of step 1; the path there may be written differently, and step 1 is complete here. Fell's absorption, the Riesz functional calculus and the companion linearization are standard.
+**Sources.** The path of step 1 is that of M. Pimsner, *Cocycles on trees*, J. Operator Theory 17 (1987), 121-128, Lemma 1, after P. Julg and A. Valette, *K-theoretic amenability for SL_2(Q_p), and the action on the associated tree*, J. Funct. Anal. 58 (1984), no. 2, 194-215. E. Guentner and N. Higson, *Weak amenability of CAT(0)-cubical groups*, arXiv:math/0702568, Section 3, have it for all CAT(0) cube complexes. The step from a path to projections in step 3 follows J. Cohen (J. Funct. Anal. 33 (1979), 211-216), M.-D. Choi (Pacific J. Math. 87 (1980), 41-48) and R. Ji and S. Pedersen (*Certain full group C\*-algebras without proper projections*, J. Operator Theory 24 (1990), 239-252). Steps 1 and 3 are complete here. The papers of Julg and Valette and of Cohen are cited through the others; we have not opened them. Fell's absorption, the Riesz functional calculus and the companion linearization are standard.

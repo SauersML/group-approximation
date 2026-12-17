@@ -29,7 +29,8 @@ So `Gamma_n` is not MF. For odd `n` the whole covering kernel is the MF radical.
 - `deligne-sep7-all-cover-mf-radical-classification` is stated for `Sp_4(Z)`. At genus `g >= 3`,
   `(MR2)` is the analogue of its finite alternative with `m = 2`: `Gamma_q` is MF iff `q` divides
   `2`.
-- It does not decide hyperlinearity: MF implies hyperlinear, not conversely.
+- It does not decide hyperlinearity. Neither property implies the other: see `kt-doubles-are-mf-but-not-hyperlinear` and
+  `hyperlinear-not-imply-mf`.
 
 **What it needs.** Only operator-HS rounding for the `[T_2]` lattice `Gamma~_g`. The finite covers
 themselves fail `[T_2]`, so BDL Proposition 1.5 cannot be applied to them through Conjecture 1.8. The

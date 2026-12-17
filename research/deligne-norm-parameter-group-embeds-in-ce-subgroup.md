@@ -53,6 +53,10 @@ also the cocycle that `maslov-ce-subgroup-classifies-finite-deligne-covers` uses
   ```
 
   Without `(CPE*)` this implication is not formal; `deligne-lattice-norm-models-are-tracially-blind` shows why.
+
+  *Later (17 December 2026).* `(CPE*)` is false for this group (`kazhdan-groups-with-corner-blind-central-unitaries`), and
+  `Gamma~` is MF whatever `P_op` is (`deligne-universal-cover-lattice-is-mf`). So the last two statements are empty. The
+  statements on finiteness of `P_op` are not affected.
 - **(NCE5) New decomposition of the flagship.** `deligne-triple-cover-exact-mf-radical` follows from two
   statements, each of which can fail on its own:
   - `deligne-universal-cover-lattice-is-not-hyperlinear`, a statement about one named Kazhdan lattice, equivalent

@@ -66,7 +66,11 @@ model, then conclude norm-triviality `Theta(z^m) = 1` from it.
   - rank-unnormalized data, such as unnormalized Schatten defects, which are unchanged by padding because the
     regular blocks have zero defect.
 
-**Consequence for `deligne-universal-cover-lattice-is-not-mf`.** A proof must use corner or unnormalized data. The
+**Later (17 December 2026).** `Gamma~` is MF: `deligne-universal-cover-lattice-is-mf`. (TB1) and (TB2) are not affected. For `Gamma~` the way
+out through `(CPE*)` is closed, because `(CPE*)` is false for it (`kazhdan-groups-with-corner-blind-central-unitaries`). For the
+finite covers it stays: there `z` has finite order, and its spectral projections commute with the model.
+
+**Consequence for `deligne-universal-cover-lattice-is-not-mf`** (written when that claim was open; it is false). A proof must use corner or unnormalized data. The
 tracial route reaches only finiteness of `P_op` (`deligne-norm-parameter-group-embeds-in-ce-subgroup`). The
 remaining step from finite `P_op` to non-MF of `Gamma~` is exactly corner extraction, which is invisible to the
 shadow by (TB1).

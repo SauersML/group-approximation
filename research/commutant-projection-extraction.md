@@ -6,6 +6,7 @@ title: Corner-invisible central unitaries in a matrix corona are trivial
 refuted_by:
   - cone-fields-refute-commutant-projection-extraction
   - o2-suspension-central-unitary-evades-commutant-corners
+  - kazhdan-groups-with-corner-blind-central-unitaries
 distinct_from:
   corona-corner-detection-criterion: that claim is established and reduces the mechanism to this question; this claim is the residual operator-algebraic hole, stated without any group-theoretic hypothesis beyond centrality.
   commutant-no-growth: that claim bounds the growth of an asymptotic commutant; this one asks for projections inside the relative commutant.
@@ -36,15 +37,21 @@ torsion-free group carrying an infinite-order central mark
 **Known cases.**  True when `Theta(eps)` has finite spectrum — in
 particular when `eps` has finite order, which is the existing theorem — and
 more generally whenever `sp(Theta(eps))` is disconnected, since then the
-separating projection already lies in `C*(Theta(eps)) <= B`.  True also,
-with no spectral hypothesis whatever, when `eps` lies in a **normal
-property-(T) subgroup** of the ambient group: the Kazhdan fixed-space
+separating projection already lies in `C*(Theta(eps)) <= B`.  The conclusion
+also holds, with no spectral hypothesis whatever, when `eps` lies in a
+**normal property-(T) subgroup** of the ambient group **that is invisible
+as a whole**, that is, every element of the subgroup, and not only `eps`,
+satisfies the hypothesis in every corner: the Kazhdan fixed-space
 projection of that subgroup is the required commutant projection, and
 normality is exactly what makes it invariant under the ambient image
-(`normal-kazhdan-defect-non-mf`, machine-checked).  That case does not cover
+(`normal-kazhdan-defect-non-mf`, machine-checked).  (Corrected on
+17 December 2026.  This page used to say that it is enough that `eps` lies
+in such a subgroup.  That is false: Deligne's lattice has (T), is normal in
+itself, and its central element is a counterexample, by
+`kazhdan-groups-with-corner-blind-central-unitaries`.)  That case does not cover
 a central mark on its own, since the cyclic group it generates is amenable
 and never Kazhdan — but it does cover a mark sitting inside a larger normal
-Kazhdan subgroup, and it is why the root's primary route no longer runs
+Kazhdan subgroup that is invisible as a whole, and it is why the root's primary route no longer runs
 through this claim at all.  By
 `corona-corner-detection-criterion` clause 2 the only surviving
 configuration is `sp(Theta(eps))` a connected arc through `1`, or the whole
@@ -202,4 +209,14 @@ mark alone.
      finite-dimensional base cannot occur for Kazhdan `H`: the Kazhdan
      projection of the base subrepresentation is norm-continuous along the
      field.  The Kazhdan instances, including (CPE\*) at `(Gamma~, z^m)`,
-     stay open.
+     stayed open then.
+- **2026-12-17: the Kazhdan instances are refuted too.**  See
+  `kazhdan-groups-with-corner-blind-central-unitaries`.  For Deligne's
+  lattice in every genus `g >= 2`, and for `SL(3,Z) x Z`, there are models
+  by permutation matrices times phases in which a central element is far
+  from 1, and every commuting corner sees it as 1.  So a group hypothesis
+  such as (T) does not save the claim.  The mechanism, a phase that falls
+  to 0 on finite quotients with a uniform gap, is older: it is used in
+  `torus-knot-k34-expander-pair-has-no-eigencorner` and
+  `brieskorn-345-gauge-pair-has-no-eigencorner`, for groups without (T).
+  Both pages refute the claim as well.

@@ -65,7 +65,10 @@ groups with `b_2 >= 1`, and this node calibrates it there.
 
 **Independent second witness (remark, not a route).** Put Cornulier's finitely presented
 non-Hopfian Kazhdan group `Q_C` (`cornulier-non-hopfian-kazhdan-groups-are-mf`) in place of
-`Γ_g`. `Q_C` is MF, hence hyperlinear, and it is not residually finite. By
+`Γ_g`, with `p = 2`. `Q_C` is hyperlinear, by A. Thom, *Examples of hyperlinear groups without
+factorization property*, Groups Geom. Dyn. 4 (2010), as quoted in
+`nonsofic-hyperlinear-mf-weakly-sofic-group`, and it is not residually finite. (This page used to infer
+hyperlinear from MF. That inference is false: `kt-doubles-are-mf-but-not-hyperlinear`.) By
 `flexibly-hs-stable-kazhdan-kernel-quotient-rf-or-nonhyperlinear`, no group mapping onto
 `Q_C` with Kazhdan kernel is flexibly stable. So its Belegradek--Osin covers are unstable
 hyperbolic Kazhdan groups for a reason that does not use `H^2`. That witness gives no `b_2`

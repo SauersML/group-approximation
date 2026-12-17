@@ -9,7 +9,7 @@ distinct_from:
   hs-invisibility-inflation-no-go: that says a corner is mandatory because HS-invisibility of the mark alone gives nothing; this goes further, showing that invisibility in every corner of the relative commutant also gives nothing without a group hypothesis.
   bounded-rank-corners-excluded: that excludes bounded-rank detecting corners for perfect Kazhdan sources; this excludes detecting corners of every rank, but only for a non-Kazhdan source.
   presentation-defect-does-not-control-off-commutant-mass: that is a no-go for conditional-expectation transfer of presentation defect onto a commutant; this is a no-go for extracting a spectral projection of a central unitary from the relative commutant.
-  normal-kazhdan-defect-non-mf: that is the positive case where the mark lies in a normal (T) subgroup; this is the negative case where the only (T)-free input is centrality, and it keeps the positive case as the surviving form (Remark K).
+  normal-kazhdan-defect-non-mf: that is the positive case where a whole normal (T) subgroup is invisible, not only one central element of it; this is the negative case where the only (T)-free input is centrality, and it keeps the positive case as the surviving form (Remark K).
 ---
 
 **ESTABLISHED** (proposed; referee pending) through
@@ -120,7 +120,7 @@ for all small `t`.
 
 So **for Kazhdan `H` the cone mechanism with a finite-dimensional base
 (which is what this node uses: the base is the trivial representation) is
-impossible**.  A counterexample for the Kazhdan instance, for example the
+impossible**.  A counterexample of this kind for the Kazhdan instance, for example the
 (CPE\*) instance at `(Gamma~, z^m)` used by
 `deligne-lattice-non-mf-forces-finite-parameter-group`, must have a base
 fiber with no finite-dimensional subrepresentation that still carries all
@@ -129,6 +129,11 @@ base is the regular representation of `Sp_4(Z)`, reached along the
 norm-continuous twisted-regular path `lambda_{c_t}` (the Maslov cocycle is
 bounded).  But every fiber of that path carries the canonical trace, which
 sees `z` as `e(ct) ≠ 1`, so that path is not a counterexample either.
+
+**Later (17 December 2026).**  The Kazhdan instance is false as well, for
+`Gamma~` and every `z^m`: `kazhdan-groups-with-corner-blind-central-unitaries`.  This
+does not contradict the remark.  In those models the twist changes from
+place to place inside one matrix, and not along a path of representations.
 
 ## Remark T: Thompson test
 

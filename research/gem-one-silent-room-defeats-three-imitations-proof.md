@@ -12,7 +12,7 @@ Notation of the claim page: `gk` means first `k`, then `g`; `S` is the set of se
 ## 1. The hotel obeys the relations, and there `c` is not 1
 There is a lamp for every infinite sequence `t` of integers, and one more lamp `*t` for each. *Room* `k` consists of the lamps `kt`, room `*` of the lamps `*t`. A state is a finite set of lit lamps with a sign. A *program* rearranges the lamps outside room `*`, and then flips the sign if the number of lit lamps in a fixed set outside room `*` is odd.
 
-`f` swaps room `k` with room `-1-k`, and `f'` swaps it with room `-k`. `ι` swaps the lamps `klt` and `β(k,l)t` for `k, l ≥ 0`, where `β` is a bijection from these pairs to the negative integers. `z` flips the sign if the number of lit lamps outside room `*` is odd. `t_+` runs the program `t` in every room `k ≥ 0`. `σ` swaps `*t` and `t`; `p` swaps `*t` and `0t`; `x` switches the lamp `*000...`.
+`f` swaps room `k` with room `-1-k`, and `f'` swaps it with room `-k`. `ι` swaps the lamps `klt` and `j(k,l)t` for `k, l ≥ 0`, where `j` is a bijection from these pairs to the negative integers. `z` flips the sign if the number of lit lamps outside room `*` is odd. `t_+` runs the program `t` in every room `k ≥ 0`. `σ` swaps `*t` and `t`; `p` swaps `*t` and `0t`; `x` switches the lamp `*000...`.
 
 - *`s_+` runs `s` in all rooms `k ≥ 0`.* For the letters this is the definition. For `s = t_+`: `f` carries the rooms `k ≥ 0` to the rooms `k < 0`, and `ι` carries these to the parts `kl` with `k, l ≥ 0`. So `ι f t_+ f ι` runs `t` in each of these parts, and this is `t_+` in every room `k ≥ 0`.
 - `e` carries room `k` to room `k+1`. So `s_[k]` runs `s` in all rooms from `k` on, and `s_k` runs it in room `k` once and in the later rooms twice, that is, not at all.
@@ -64,7 +64,7 @@ This is the only place where the size `d` of the matrices is used.
 
 *Proof.* Add up "thin" over `d²` perpendicular matrices `r` of length 1: `Σ_(gen(u) ≥ m) |u|² ≤ (1-h)^m d²`. Let `B_m` be the sum of `vv*` over the `v` in `X` of generation `m`. Then `F(X,Z) = Σ_m τ(B_m K_m)`, where `-1 ≤ K_m ≤ 1` depends on `Z` only. So if two families have distance `Σ_m τ|B_m - B'_m| ≤ h`, then `F(X,Z)` and `F(X',Z)` differ by at most `h`, for all `Z` at once. The generations `≥ M` have little weight in every family, for large `M`, and `B_0, ..., B_(M-1)` lie in a compact set. So there are finitely many quiet families `N_1, ..., N_Q` such that every quiet family has distance at most `h` from one of them.
 
-Let `X` be a mixture of the `N_q` for which `Σ g_q²` is as small as possible, where `g_q = max(0, F(X,N_q))`. Suppose `g = Σg_q > 0`. Let `M` be the mixture of the `N_q` with weights `g_q/g`, and mix the shares `1-θ` of `X` and `θ` of `M`. At `θ = 0` the derivative of the sum is `2Σ g_q (F(M,N_q) - F(X,N_q)) = 2g F(M,M) - 2Σ g_q² < 0`, as `F(M,M) = 0`. This is impossible. So `F(X,N_q) ≤ 0` for all `q`. For a quiet family `Z` take `N_q` near `Z`: `F(X,Z) = -F(Z,X) ≤ -F(N_q,X) + h = F(X,N_q) + h ≤ h`. ∎
+Let `X` be a mixture of the `N_q` for which `Σ g_q²` is as small as possible, where `g_q = max(0, F(X,N_q))`. Suppose `g = Σg_q > 0`. Let `Y` be the mixture of the `N_q` with weights `g_q/g`, and mix the shares `1-θ` of `X` and `θ` of `Y`. At `θ = 0` the derivative of the sum is `2Σ g_q (F(Y,N_q) - F(X,N_q)) = 2g F(Y,Y) - 2Σ g_q² < 0`, as `F(Y,Y) = 0`. This is impossible. So `F(X,N_q) ≤ 0` for all `q`. For a quiet family `Z` take `N_q` near `Z`: `F(X,Z) = -F(Z,X) ≤ -F(N_q,X) + h = F(X,N_q) + h ≤ h`. ∎
 
 Take such an `X` at each term. Put `X_k = p_k X` for `k = 1, ..., n`. These are full and closed under `*`.
 
@@ -155,7 +155,7 @@ At a late term this is more than `h = 0.01`, against Lemma 2. So `Γ` has no mod
 Nothing in 1 to 3 uses anything from 4 to 6.
 
 ## Which text was read
-Three AI agents have read an earlier text (sha256 `2e1e26e841c11ce4487725d6d3ea368043d8106b03921365d7f6deac4991f2b5`) independently of each other and found it correct. The present page is a rewriting. Another AI agent has read it in full and found it correct. **After that only item (0) in Section 2, the sentence on products in Section 3 and the numbers 468 were added.**
+Three AI agents have read an earlier text (sha256 `2e1e26e841c11ce4487725d6d3ea368043d8106b03921365d7f6deac4991f2b5`) independently of each other and found it correct. The present page is a rewriting. Two AI agents have read it in full and found it correct; one of them had read the earlier text, too. **After that only item (0) in Section 2, the sentence on products in Section 3 and the numbers 468 were added, and two letters were renamed** (`j` in Section 1, `Y` in the proof of Lemma 2). Item (0) was checked by a third agent.
 
 Against the earlier text:
 
@@ -165,4 +165,4 @@ Against the earlier text:
 - The list of relations is shorter by six, which follow from the others. The group is the same.
 - Added sentences: "thin" for `m = 0`; why there is no error in the limit; the identity for averages; the slope bound; what is exact.
 
-*Print:* for a close relative of Lemma 4 see Sauer and Schesler, arXiv:2610.09524v2, Propositions 4.5 and 4.9, and the claim page.
+*Print:* for Lemma 4 see Rosendal, arXiv:1207.3731, Corollary 4 and Theorem 5, and Sauer and Schesler, arXiv:2610.09524v2, Propositions 4.5 and 4.9; for Lemma 2 von Neumann (1928), and Brown and von Neumann (1950). The list is on the claim page.

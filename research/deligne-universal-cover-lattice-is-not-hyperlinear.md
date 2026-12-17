@@ -5,7 +5,7 @@ kind: claim
 title: Deligne's universal-cover lattice over Sp4(Z) is not hyperlinear
 distinct_from:
   dogon-sp2g-weak-ucp-nonhyperlinear: that proves this statement under weak ucp-stability of Sp_2g(Z); this is the unconditional statement at genus two.
-  deligne-universal-cover-lattice-is-not-mf: that is the operator-norm statement about the same lattice; this is the tracial one. Neither is known to imply the other, but both imply finiteness of P_op, and under (CPE*) this one implies that one.
+  deligne-universal-cover-lattice-is-not-mf: that is the operator-norm statement about the same lattice, and it is refuted; this is the tracial one, and it is open.
   deligne-stable-triple-cover-is-not-hyperlinear: that asks for non-hyperlinearity of the triple cover E_3, which is 1/3 notin E_CE; this asks only that E_CE be finite, with no control of its order, so it is implied by the genus-two case of that claim and is not known to imply it.
   maslov-ce-subgroup-classifies-finite-deligne-covers: that classifies the finite covers; this is equivalent to some finite cover being non-hyperlinear, without naming which.
 ---
@@ -35,4 +35,4 @@ closedness.
 
 **What does not transfer.** Non-hyperlinearity is tracial. So by `deligne-lattice-norm-models-are-tracially-blind`
 it cannot by itself say which central powers an operator-norm model kills. Its norm consequence is finiteness of
-`P_op`, and no more without `(CPE*)`.
+`P_op`, and no more: the lattice is MF in any case (`deligne-universal-cover-lattice-is-mf`).

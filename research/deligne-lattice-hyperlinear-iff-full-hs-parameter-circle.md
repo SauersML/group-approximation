@@ -44,6 +44,10 @@ claimed for the standard ultraproduct facts used.
    - (IR) *invisible rigidity at `m_2`*: every corona model of `Gamma~` with `||Theta_n(z)^(m_2) - 1||_2 -> 0`
      has `Theta(z)^(m_2) = 1` in `Q`.
 
+   *Later (17 December 2026).* The claim that is split here is false: `deligne-universal-cover-lattice-is-mf`. (IR) is false whatever
+   (HL) does, because in the models used there every power of `z` tends to 1 in `||.||_2`, and none of them is 1 in `Q`.
+   (H1) to (H4) are not affected, and hyperlinearity of `Gamma~` stays open.
+
 **Class killed.** Every refutation of `deligne-universal-cover-lattice-is-not-mf` that is *tracially visible* also
 proves that `Gamma~` is hyperlinear, so it also refutes the target of `dogon-sp2g-weak-ucp-nonhyperlinear`. Here
 *tracially visible* means an MF embedding `Theta` such that, for every `N >= 1`, some limit trace gives
@@ -55,7 +59,7 @@ with a limit trace faithful on `C*(Theta(z))`.
   parameter within `|I|` of the arc's centre (H1).
 
 What survives is exactly the configuration of `o2-suspension-central-unitary-evades-commutant-corners`: a
-separating arc of `sp(Theta(z))` that carries no mass for any limit trace.
+separating arc of `sp(Theta(z))` that carries no mass for any limit trace. The refutation found later is of this kind.
 
 **Flagship reading.** `1/3 in P_op` implies `1/3 in P_2`. The HS flagship splits as
 ```text

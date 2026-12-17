@@ -140,6 +140,10 @@ Assume `P_op = (1/m)Z/Z`.
 
 ## Step 5: the conditional converse (item 5)
 
+(Later, 17 December 2026: `(CPE*)` is false for this group, by
+`kazhdan-groups-with-corner-blind-central-unitaries`. The deduction in this step is correct, but it is empty. The same holds
+for "Backward under (CPE*)" in Step 6.)
+
 Assume `P_op = (1/m)Z/Z` and `(CPE*)`. Suppose, for contradiction, that some `Theta` has `Theta(z)^m != 1`. Put
 `Z = Theta(z)` and `delta = ||Z^m - 1|| > 0`. Fix `eta in (0,1)`, and let `q`, `mu` be as in `(CPE*)`, with
 `|mu - 1| >= delta` and `||(Z^m - mu) q|| <= eta`.
@@ -175,7 +179,8 @@ contradiction.
 
 ## Step 6: the flagship decomposition (item 6)
 
-**Forward.** Assume (i), that `Gamma~` is not MF. By Step 1, `P_op = (1/m)Z/Z` with `m` even, the evenness coming
+**Forward.** (Later, 17 December 2026: (i) is false, by `deligne-universal-cover-lattice-is-mf`. The deduction is correct, but it can't be used.)
+Assume (i), that `Gamma~` is not MF. By Step 1, `P_op = (1/m)Z/Z` with `m` even, the evenness coming
 from `deligne-sep7-norm-parameter-closed-subgroup`. By (ii), `3 not | m`, so `1/3, 2/3 notin P_op`. The annihilator
 formula of `deligne-sep7-all-cover-mf-radical-classification` at degree three then gives the flagship. This is the
 same last step as in `deligne-triple-cover-via-winding-deficit`.

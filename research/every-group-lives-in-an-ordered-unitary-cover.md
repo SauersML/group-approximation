@@ -11,8 +11,8 @@ title: "Every countable group embeds in the universal cover of the unitary group
 
 **Theorem.** For every countable group `G` there is a II_1 factor `N` and an injective homomorphism from `G` into the universal cover of the unitary group of `N`.
 
-**What it closes.** In `U(n)` "nearly 1 in operator norm" is a statement about this order alone. That suggests looking for a group whose relations push an element upwards for ever. By the theorem, an argument that uses only the order, the central flow, monotone eigenvalue functions and their inequalities also holds in a place where every countable group lives with exact relations. So it cannot show that a group is not MF.
+**What it closes.** In `U(n)` "nearly 1 in operator norm" is a statement about this order alone. That suggests looking for a group whose relations push an element upwards for ever. By the theorem, an argument that uses only the order, the central flow and the monotone functions of the proof (smoothed counts of the eigenvalues that pass an angle) also holds in a place where every countable group lives with exact relations. So it cannot show that a group is not MF.
 
 **What it leaves open.** In the cover of `U(n)` a bounded rising chain converges in norm. In the cover of the unitary group of a II_1 factor it converges only strongly. In `n x n` matrices a chain between 0 and 1 has at most `n/d` steps of norm at least `d`. An argument that really uses this is not covered.
 
-**Status.** Proof by an AI agent, read line by line by a second one, who found no error. No human expert has read it. The quoted theorem is from memory. Not searched on the web.
+**Status.** Proof by an AI agent, read line by line by a second one, who found no error. No human expert has read it. Of the quoted theorem the abstract was seen, the proof was not read. No web search was made for the statement of this page.
