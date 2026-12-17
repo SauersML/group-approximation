@@ -118,8 +118,8 @@ then kappa -> 0. The gaps: the increments of the local times over [j tau,(j+1) t
 
 ## Names and versions on main
 
-- `synchronous-reflected-brownian-motions-exact-rate`: sha256 `4de59546af4c0ae92712439ca2b4294929bdb84ef8e5f2f1df1b2ce6172561ff`
+- `synchronous-reflected-brownian-motions-exact-rate`: sha256 `579f5ab79812a484c603508402d8cefea7e78fb16ec078636c286a3844280770`
 - `synchronous-reflected-brownian-motions-exact-rate-proof`: sha256 `e3fc73ca0c5952b9816f9606e6ba26d30b8aa7cddd724cdda712a3662875842d`
 - `synchronous-reflected-brownian-motions-converge`: sha256 `1cd9838be865661244dcde3dd6f2c15b347e919c9681b15cd8fb610e1a447894`
 
-For the first two pages these are the versions the reviewer confirmed. `synchronous-reflected-brownian-motions-converge` was confirmed as `8cc141e0496a` and has changed since in one place: its first open item now names cusps and boundaries that are rough at every point, and points to `synchronous-reflected-brownian-motions-corners`. The reviewer has not read this sentence.
+The proof page is the version the reviewer confirmed. The first page was confirmed as `4de59546af4c`. After a search for earlier work it changed on 17 December 2026, only in credits and in what is said about the search: the remark on the square with rounded corners is now credited to M. Cranston and Y. Le Jan. The reviewer has not read this change, and the theorem is the same. `synchronous-reflected-brownian-motions-converge` was confirmed as `8cc141e0496a` and has changed since in one place: its first open item now names cusps and boundaries that are rough at every point, and points to `synchronous-reflected-brownian-motions-corners`. The reviewer has not read this sentence.

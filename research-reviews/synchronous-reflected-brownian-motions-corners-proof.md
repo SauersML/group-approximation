@@ -109,7 +109,7 @@ Optional: in the near step the shift by sb needs no smallness for curved sides. 
 
 ## Names and versions on main
 
-- `synchronous-reflected-brownian-motions-corners`: sha256 `9133e8ab0350a8adfacd5bc3aab3b3ddcb1e6ca10f2242585a667a744ccbf855`
-- `synchronous-reflected-brownian-motions-corners-proof`: sha256 `5cbc57ceaaeff72d9858b10659af0b9feae093aa7e66ee94888517f99fd68155`
+- `synchronous-reflected-brownian-motions-corners`: sha256 `69d99202809599a71a020197962ce42f179df0167b1b37cd3dceda1bce02acba`
+- `synchronous-reflected-brownian-motions-corners-proof`: sha256 `399c7aac7dc30059480c401774c04b709d5f448e297d4fc835031fa31d401ad9`
 
-These are the versions the reviewer confirmed.
+The reviewer confirmed these pages as `9133e8ab0350` and `5cbc57ceaaef`. After a search for earlier work they changed on 17 December 2026, only in credits and in what is said about the search: the mechanism at a corner and the path on which one point follows the other are credited to K. Burdzy and Z.-Q. Chen (2002). On the proof page this is one sentence in brackets below Lemma 1. The reviewer has not read these changes. No theorem and no step of the proof is different.

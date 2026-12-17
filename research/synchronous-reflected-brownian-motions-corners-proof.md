@@ -35,7 +35,7 @@ with a local martingale `M`. If `ϱ` tended to `0` in finite time, `M` would ten
 
 **Lemma 1.** For every `ε > 0`, almost surely `|Z_t| < ε` for some `t`.
 
-(This lemma needs no corner. For smooth domains it is Lemma 3.1 of Burdzy, Chen and Jones. Like theirs, the proof lets `X` run after `Y`; a shortest path and compactness make it short.)
+(This lemma needs no corner. For polygons it is Lemma 3.3 of Burdzy and Chen (2002), for smooth domains Lemma 3.1 of Burdzy, Chen and Jones (2006). In both proofs `X` runs after `Y`, in the first one along a shortest line at the start and avoiding the tips, as here. Starting from a pair at the smallest possible distance makes the proof short.)
 
 *Control.* Let `φ` be a polygonal path with `φ(0) = 0`, and let `x(t), y(t)` solve the Skorokhod problem in `D` for the drive `φ`. At almost every time `φ' = y' - η'`, where `η'` is the push and `<y',η'> = 0`. So `|φ'|^2 = |y'|^2 + |η'|^2`, hence `|y'| ≤ |φ'|`, and by Cauchy-Schwarz
 
