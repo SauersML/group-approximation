@@ -60,3 +60,9 @@ I opened arXiv:2305.00248 (version 1, the only one). Section 5.2, Question 5.4 (
 - Under the attempts: the statement that a gluing at most doubles the constant, and the item on adding the penalties.
 - The papers of Rosenblatt, Schmidt, Kesten, Hulanicki and Ekeland were not opened. Everything taken from Rosenblatt and Schmidt is proved on the page.
 - Whether the results are new. I made four web searches, three on Theorems 1 to 3 and one on Theorem 4. They found the question, but no answer and nothing like Theorem 4. Few searches are weak evidence.
+
+## Names and versions on main
+
+- `jewett-krieger-fails-for-free-groups`: sha256 `4d80ba799a7bef399a3b6ac0ba337766ba24a638332b093bc4d9afb34e41821d`
+
+The hashes at the top of this review belong to the drafts that were read. Added on 17 December 2026, after this review, and not read by its reader: the paragraph on the theorem of Glasner and Weiss, the paragraph 'Credit for the plan', and the changed sentences before the first one and in 'The printed question', 'Status' and 'Search'. Another AI agent read these passages and compared them with the sources. The proof page did not change.
