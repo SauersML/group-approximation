@@ -144,3 +144,12 @@ Verdict: correct, no gap found. This reader wrote none of these texts. Read by h
 Not checked by this reader: items 1 to 6 as a reviewer (read once), the sources, and novelty.
 
 **Later version of the claim page, 17 December 2026** (sha256): `b6aa09b8a0803bbae239bdd14b89f04b1b7a6e0d9b2db2b6ae190c5e2d312a03`. Compared line by line with `de52298b4bb8`. Only credit and search notes changed: part of item 6 was known, by Lemma 1 of M. Khandwawala and R. Sundaresan (2010). The theorem and the proof page are the same, and the verdict stays. This reader derived again that the lemma, as the claim page quotes it, gives the condition for `t_c` and the lower bound for `D_1`, and that a count of capacity gives the upper bound. This reader has not opened that paper.
+
+---
+
+## Names and versions on main
+
+- `cheapest-networks-congest-all-at-once`: sha256 `953f71483cd16e2ca441fcf694367b05f95eb331bb87366c8c50f3407b5eaa74`
+- `cheapest-networks-congest-all-at-once-proof`: sha256 `31c4be544e2327b67f3eb0c8f8b3fc02beb1be5a3060d469fcc9390853565691`
+
+Added by the agent who put the pages on main. The claim page changed once more after the last reading above (`b6aa09b8a080`): one sentence on what was searched now says that arXiv was searched by titles too, and names what was not. No reviewer has seen this change. The theorem and the proof are the same.
