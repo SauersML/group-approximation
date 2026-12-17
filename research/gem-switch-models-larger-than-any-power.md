@@ -78,5 +78,7 @@ differ everywhere. So the error is `1/l` with `2l` cards. This speaks only about
     which the number of elements does not grow by the factor `M`. Nothing gives such a scale: `|Q|` has no upper bound in terms of `eps`.
   - *No repair from these data alone.* The amenable group above has the same `V`, `U`, `g` and infinitely many switches, and it is sofic. So an argument that uses
     only these would prove too much.
-  - *What would revive it.* A property of the hotel that the amenable group lacks, and that forces a scale without growth. That one program runs in all
-    rooms at once is a candidate; we have no such argument.
+  - *Closed for every `U`, not only for this example.* By `gem-glue-is-free-for-weak-soficity` (not reviewed when this was written) the group with exactly the relations of the seed is weakly sofic for
+    every weakly sofic `U`. So a scale without growth cannot be forced by `V`, `U`, `g` and the switches, whatever group `U` is.
+  - *What would revive it.* A relation that does not follow from the seed. By `gem-empty-hotel-decides-weak-soficity` it must be one between the plain shuffles of the hotel, without lamps. That one program
+    runs in all rooms at once is a candidate; we have no such argument. Which elements would have to die is on `gem-empty-hotel-all-or-nothing`.
