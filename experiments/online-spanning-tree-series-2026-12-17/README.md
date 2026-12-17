@@ -11,5 +11,10 @@ Calculations for the page `research/online-spanning-tree-cost-has-an-explicit-se
 | `finite.cpp` | exact cost `C_n^P` for `n` up to 62 | `run-e.sh`, `out-e.txt` |
 | `extrap.py` | extrapolation of the series from `out-b.txt` | |
 | `check.py` | short independent recomputation up to weight 8, with the formulas for 2 and 3 pieces | a few seconds |
+| `dual.py`, `dual_random.py` | the second form of the series: exact signs up to weight 9, and for random real sizes | a few seconds |
+| `monotone.py`, `mixed.py` | exact tests of monotonicity and of mixed increments of the coefficients for random sizes | a few seconds |
+| `density_three.py`, `laplace_three.py`, `cone_three.py` | exact formulas for three pieces; test of a cone of densities | a few seconds |
+| `second_derivatives.cpp`, `storage_form.cpp` | best paths, second derivatives of `G` along them, and a quadratic form that would exclude kinks | a few seconds |
+| `densities.py` | the same formulas with sympy, also for four pieces | not run to the end |
 
-All runs were made on GitHub's machines on 17 December 2026.
+The runs with an output file were made on GitHub's machines on 17 December 2026. The programs that take a few seconds were run on a laptop; their output is not kept here. `limit-cost-power-series-2026-12-17` holds the first five calculations once more, with a description.

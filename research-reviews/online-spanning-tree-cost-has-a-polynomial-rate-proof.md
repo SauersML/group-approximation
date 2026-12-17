@@ -13,6 +13,8 @@ Reviewed files (sha256), after the changes asked for below:
 
 **After the changes.** The reviewer read the changed places again, also the new case distinction in the theorem (`n < 1200^13`, where the bound is larger than 2, and `n ≥ 1200^13`), and found the proof page correct as it stands. All required changes R1 to R6 and the advised changes A1, A3 to A8 are in. On the claim page they corrected one remark: with these constants the bound for `√F_n` says something only from about `n = 10^40` on, the one for `C_n^P` only from about `10^44` on. The page now says this.
 
+*Note by the author of the proof, 17 December 2026:* after this review the claim page got credits at the top and a status paragraph at the end. The statement and the proof did not change. The claim page is now `32601dee0407dc82064859fb783b8b94980d7a79699f714f3f3d9013e84c3ee3`.
+
 The first report follows, as it was written before the changes.
 
 # Review: "The cost of the best online spanning tree differs from its limit by at most a constant times n^(-1/13)"

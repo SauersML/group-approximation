@@ -30,7 +30,7 @@ The share `1 - Σ y_i` of the giant has cancelled. Write `G = G_1 + G_2 + ...` w
 
 ## Evidence
 
-Programs and outputs are in `experiments/online-spanning-tree-series-2026-12-17/`.
+Programs and outputs are in `experiments/online-spanning-tree-series-2026-12-17/`. The first five calculations, with a short table of what came out, are also in `experiments/limit-cost-power-series-2026-12-17/`.
 
 * **Signs.** Exact rational arithmetic for all monomials with `Σ i k_i ≤ 12`; arithmetic with 34 digits for all 918219 monomials with `Σ i k_i ≤ 48`. Every coefficient of degree at least 2 is negative.
 * **Real sizes.** The recursion makes sense for pieces with arbitrary real sizes `a, b, c, ...`. Let `f(a,b,...)` be minus the coefficient of `x_a x_b ...` for different pieces. Then

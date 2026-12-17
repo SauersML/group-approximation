@@ -13,6 +13,8 @@ Reviewed files (sha256), after the changes asked for below:
 
 **After the changes.** All four changes have since been made in the text. The reviewer read the changed places again and found both pages correct as they stand. The proof rests on Lemma 1 of the page on the polynomial rate, which has its own review.
 
+*Note by the author of the proof, 17 December 2026:* after this review the claim page got credits at the top and a status paragraph at the end. The statement and the proof did not change. The claim page is now `650ca9d44f7c500fffa140e6f77a4b8d70208d679d122354a73fd00efb5b58f8`.
+
 The first report follows, as it was written before the changes.
 
 # Review: homogeneous potentials reach the online spanning tree cost
