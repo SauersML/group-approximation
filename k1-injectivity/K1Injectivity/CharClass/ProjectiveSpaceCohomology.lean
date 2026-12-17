@@ -158,8 +158,8 @@ meeting in a `W` with the cohomology of `S^{2d+1}`, and if `X` is connected and
 The three degree ranges are: the old even classes `2n`, `1 ≤ n ≤ d`, which come
 from `V` by `bijective_resV`; the new top class in degree `2d+2`, which comes
 from `H^{2d+1}(W)` by `bijective_delta`; and everything else, which dies by
-`eq_zero_of_delta`, except degree `1`, where the connecting map is killed by
-`hres0` instead. -/
+`eq_zero_of_delta`, except degree `1`, where the connecting map is zero
+because `H^0(U) → H^0(W)` is onto. -/
 theorem hasCPCohomology_succ {X U V W : TopCat.{0}} (mv : MVSequence X U V W) (d : ℕ)
     (hU : HasPointCohomology U) (hV : HasCPCohomology V d)
     (hW : HasSphereCohomology W (2 * d + 1))

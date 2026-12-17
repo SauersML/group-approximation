@@ -8,7 +8,7 @@ public import Mathlib
 public import K1Injectivity.CharClass.BundleLineIntert
 public import K1Injectivity.CharClass.BundleLocalOn
 
-/-! # Complex vector bundles in the projection model, XXXI: the cover of a -/
+/-! # Complex vector bundles in the projection model: the cover of a projective bundle -/
 
 @[expose] public section
 

@@ -43,8 +43,8 @@ def FHmat (m : baseM dd) : Matrix (VIdx dd) (VIdx dd) ℂ := Vmat m - sProj m
 /-- `𝟏² ⊕ H`, the complement of the section `e` in `V`. -/
 def EHmat (m : baseM dd) : Matrix (VIdx dd) (VIdx dd) ℂ := Vmat m - eProj m
 
-/-- `F ⊕ H` really is `(𝟏³ − x xᴴ) ⊕ H`; the first block is the repo's `STW59.Fproj`
-evaluated at the point of `S⁵`. -/
+/-- `F ⊕ H` really is `(𝟏³ − x xᴴ) ⊕ H`; the first block is the
+fibre of `F` at the point of `S⁵`. -/
 theorem FHmat_eq_fromBlocks (m : baseM dd) :
     FHmat m = Matrix.fromBlocks (1 - rankOneProj (bVec m)) 0 0 (Hmat m) := by
   rw [FHmat, Vmat, sProj]

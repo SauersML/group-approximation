@@ -8,7 +8,7 @@ public import Mathlib
 public import K1Injectivity.CharClass.BundleGysinPieces
 public import K1Injectivity.CharClass.BundleProjOver
 
-/-! # Complex vector bundles in the projection model, XXXV: the restricted -/
+/-! # Complex vector bundles in the projection model: the restricted hyperplane inclusion -/
 
 @[expose] public section
 

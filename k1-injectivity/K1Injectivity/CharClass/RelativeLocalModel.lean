@@ -119,9 +119,8 @@ theorem eq_smul_localGenerator (r : ℕ)
 
 /-- A homeomorphism `e` of the ambient
 subspaces `D ⊆ X` and `V ⊆ Y` carrying the marked point `z` to the marked point
-`o` induces an isomorphism on the relative cohomology of the punctured pairs. This is the shape produced by `EulerLocalChart.openPartialHomeomorphChartPair`;
-combined with `ne_zero_of_iso` it moves a nonzero local class along a chart with
-no degree computation. -/
+`o` induces an isomorphism on the relative cohomology of the punctured pairs.
+It moves a nonzero local class along a chart with no degree computation. -/
 def relCohomologyCongrPoint {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
     {D : Set X} {V : Set Y} (e : ↥D ≃ₜ ↥V) {z : X} (hz : z ∈ D) {o : Y} (ho : o ∈ V)
     (hzo : (e ⟨z, hz⟩ : ↥V) = ⟨o, ho⟩) (n : ℕ) :

@@ -9,7 +9,7 @@ public import K1Injectivity.CharClass.EulerLocalAssembly
 public import K1Injectivity.CharClass.RelativeLocalModel
 public import K1Injectivity.CharClass.ThomEulerNaturality
 
-/-! # Step C with the local model and the naturality square discharged -/
+/-! # Step C, with the local model and the naturality square -/
 
 @[expose] public section
 

@@ -14,7 +14,7 @@ public import K1Injectivity.CharClass.LemmaTwoGlue
 public import K1Injectivity.CharClass.LemmaTwoStepDLix
 public import K1Injectivity.CharClass.LemmaTwoStepDPinned
 
-/-! # Step D's data over one hypothesis, and Lemma 2 over two -/
+/-! # The data of the even side, from the value on the slice -/
 
 @[expose] public section
 

@@ -60,8 +60,8 @@ theorem lixSliceValue_of_vSliceValue (dd : Fin ℓ → ℕ)
 /-! ## 3. The staged shape, and Lemma 2 -/
 
 /-- **Step D's data at every stage**, over the value statement for `V`.  The
-generators are existential and no longer depend on the mapping torus, since
-`VSliceValue` does not mention it. -/
+generators do not depend on the mapping torus, since `VSliceValue` does not
+mention it. -/
 def data_of_vSliceValue
     (hval : ∀ j : ℕ, ∃ gen : Fin j → TotalH (KnTwo.YTop (baseY (LIX.lixDD j))),
       VSliceValue (LIX.lixDD j) gen) :

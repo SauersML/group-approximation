@@ -7,7 +7,7 @@ module
 public import Mathlib
 public import K1Injectivity.CharClass.CohomologyKunnethSplit
 
-/-! # The Künneth map with a sphere factor, and the exact shape of what is left -/
+/-! # The Künneth map with a sphere factor -/
 
 @[expose] public section
 

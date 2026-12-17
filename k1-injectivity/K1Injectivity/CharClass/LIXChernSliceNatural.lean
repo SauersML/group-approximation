@@ -7,7 +7,7 @@ module
 public import Mathlib
 public import K1Injectivity.CharClass.LIXChernSlice
 
-/-! # `ChernSliceNatural` for `lixChern`, in the shape `hslice` asks for -/
+/-! # Naturality of the Chern classes along the slice -/
 
 @[expose] public section
 

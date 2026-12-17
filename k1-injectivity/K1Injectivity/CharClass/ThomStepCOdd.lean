@@ -23,9 +23,9 @@ noncomputable section
 
 variable {N : Type} [TopologicalSpace N] {twoR : ℕ} {z : N}
 
-/-- **Step C's odd side, with both improvements at once.**  The chart injectivity
-and the naturality square together, so `hgamma` is no longer a hypothesis: it is
-`topClass_eq_of_naturality'` applied to the section as a map of pairs. -/
+/-- **Step C's odd side**, from the chart injectivity and the naturality square; the
+formula for the top class is `topClass_eq_of_naturality'` applied to the section as a
+map of pairs. -/
 theorem topChernClass_ne_zero_odd (hacyclic : PuncturedAcyclic N twoR z)
     {rel chart HrelE HE W : ModuleCat.{0} (ZMod 2)} {r : ℕ}
     (j : rel ⟶ cohomologyZMod2 (TopCat.of N) twoR)

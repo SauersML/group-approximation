@@ -100,8 +100,7 @@ theorem thomLift_injective : Function.Injective (thomLift g) := by
   have := congrFun h (Fin.last r)
   rwa [thomLift_last, thomLift_last] at this
 
-/-- **The kernel of the restriction is exactly the Thom line.**  This is the
-degreewise form of `ker_eq_span_thomGenerator`: it says the relative group of the
+/-- **The kernel of the restriction is exactly the Thom line.**  The relative group of the
 pair is free of rank one on the Thom class, with the top Leray–Hirsch coefficient
 as the parameter. -/
 theorem ker_restrictMap :

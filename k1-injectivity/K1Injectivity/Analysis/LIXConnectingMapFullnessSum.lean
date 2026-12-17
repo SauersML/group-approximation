@@ -135,7 +135,9 @@ theorem isFull_of_forall_stageEval_ne_zero (j : ℕ) {c : StageAlgebra j}
     (y := fun k => ⟨ofFunctionMatrix (Yco ((Fintype.equivFin (EIdx j × EIdx j)).symm k)),
       hYmemS _⟩) ?_
   refine corner_ext ?_
-  rw [coe_stageAlgebra_one, coe_corner_sum]
+  refine (coe_corner_sum (p := stageProj j) (hp := isStarProjection_stageProj j)
+    (Finset.univ : Finset (Fin (Fintype.card (EIdx j × EIdx j)))) _).trans ?_
+  rw [coe_stageAlgebra_one]
   have hterm : ∀ k : Fin (Fintype.card (EIdx j × EIdx j)),
       (((⟨ofFunctionMatrix (Xco ((Fintype.equivFin (EIdx j × EIdx j)).symm k)), hXmemS _⟩ *
         c * ⟨ofFunctionMatrix (Yco ((Fintype.equivFin (EIdx j × EIdx j)).symm k)),
@@ -152,7 +154,8 @@ theorem isFull_of_forall_stageEval_ne_zero (j : ℕ) {c : StageAlgebra j}
         (Yco ((Fintype.equivFin (EIdx j × EIdx j)).symm k)),
       ofFunctionMatrix_mul (Xco ((Fintype.equivFin (EIdx j × EIdx j)).symm k)) Mc,
       hMcdef, ofFunctionMatrix_toFunctionMatrix]
-  rw [Finset.sum_congr rfl fun k _ => hterm k, ← ofFunctionMatrix_sum,
+  refine (Finset.sum_congr rfl fun k _ => hterm k).trans ?_
+  rw [← ofFunctionMatrix_sum,
     Fintype.sum_equiv (Fintype.equivFin (EIdx j × EIdx j)).symm _
       (fun st => Xco st * Mc * Yco st) (fun _ => rfl), hsum]
   rfl

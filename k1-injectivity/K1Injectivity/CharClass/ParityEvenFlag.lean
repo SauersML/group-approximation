@@ -44,8 +44,8 @@ theorem totalH_map_injective_of_leftInv {A B : Type} [TopologicalSpace A]
   rw [← totalH_map_comp, ← totalH_map_comp, hcomp, totalH_map_id, totalH_map_id] at h2
   exact h2
 
-/-- The morphism identity is proved
-pointwise with `TopCat.ext` from `flagSucc_over_base`. -/
+/-- **One stage of the tower.**  Forgetting the last line is injective on cohomology as
+soon as the projection of the projective bundle of the rest is. -/
 theorem flagForget_map_injective (p : Bundle X ι) (n : ℕ)
     (h : Function.Injective
       (TotalH.map (cmap (Bundle.projPi (Bundle.flagRest p n))))) :
@@ -68,9 +68,8 @@ theorem flagProj_zero_map_injective (p : Bundle X ι) :
       exact (Bundle.flagZero p).apply_symm_apply x)
 
 /-- **The whole tower.**  The per-stage hypothesis is asked for only at the stages
-the induction to height `r` actually consumes, `n < r`.  Asking for all `n` would be
-an over-ask, and worse: at `n ≥ r` the rest bundle has rank zero, where the
-projective-bundle statement is not available at all. -/
+the induction to height `r` uses, `n < r`: at `n ≥ r` the rest bundle has rank zero,
+where the projective-bundle statement is not available. -/
 theorem flagProj_map_injective (p : Bundle X ι) :
     ∀ r : ℕ, (∀ n : ℕ, n < r →
         Function.Injective (TotalH.map (cmap (Bundle.flagForget p n)))) →

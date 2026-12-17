@@ -9,7 +9,7 @@ public import K1Injectivity.CharClass.LIXStepESphereModel
 public import K1Injectivity.CharClass.LemmaTwoStepC
 public import K1Injectivity.CharClass.ThomProjectivePunctured
 
-/-! # Step E, with the projective factor discharged -/
+/-! # Step E, with the projective factor -/
 
 @[expose] public section
 

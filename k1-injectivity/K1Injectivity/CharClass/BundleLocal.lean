@@ -7,7 +7,7 @@ module
 public import Mathlib
 public import K1Injectivity.CharClass.BundleChart
 
-/-! # Complex vector bundles in the projection model, VII: local triviality -/
+/-! # Complex vector bundles in the projection model: local triviality -/
 
 @[expose] public section
 

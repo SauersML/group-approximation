@@ -32,11 +32,6 @@ noncomputable abbrev singularChainComplexF2 (X : TopCat.{0}) :
   ((singularChainComplexFunctor (ModuleCat.{0} (ZMod 2))).obj
     (ModuleCat.of (ZMod 2) (ZMod 2))).obj X
 
-/-- The basis chain associated to a singular simplex, with mod-two coefficients. -/
-noncomputable def chainGeneratorF2 (X : TopCat.{0}) (n : ℕ)
-    (σ : singularSimplices X n) : (singularChainComplexF2 X).X n :=
-  (Sigma.ι (fun _ : singularSimplices X n => ModuleCat.of (ZMod 2) (ZMod 2)) σ).hom 1
-
 /-- The mod-two Mayer–Vietoris left map on `H₀`, `H₀(U ∩ V; F₂) → H₀(U; F₂) ⊕ H₀(V; F₂)`. -/
 abbrev circF0_F2 :
     (subChainComplex (ZMod 2) circleTop circBand).homology 0 ⟶

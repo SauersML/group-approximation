@@ -25,7 +25,7 @@ set_option linter.unusedSectionVars false
 /-! ## 1. The straight path between two unit vectors -/
 
 /-- Stated for the Hermitian unit sphere `∑ ‖a i‖² = 1` of `ℂ^ι`, which is the form
-the repo's `unitVectors` takes, so no `EuclideanSpace` type synonym is involved. -/
+`unitVectors` takes, so no `EuclideanSpace` type synonym is involved. -/
 theorem unitVectors_seam_eq_zero_iff {ι : Type*} [Fintype ι] {a b : ι → ℂ}
     (ha : ∑ i, ‖a i‖ ^ 2 = 1) (hb : ∑ i, ‖b i‖ ^ 2 = 1) {τ : ℝ} (_h0 : 0 ≤ τ) (_h1 : τ ≤ 1) :
     (∀ i, ((1 - τ : ℝ) : ℂ) * a i + ((τ : ℝ) : ℂ) * b i = 0)

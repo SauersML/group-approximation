@@ -79,7 +79,7 @@ theorem StagewiseFullTower.isSimpleCStar {A : Type u} [CStarAlgebra A] [PartialO
 /-! ### The positivity-free variant -/
 
 /-- `StagewiseFullTower` from fullness of every nonzero element of a stage, with no order on the
-stages.  See the section note for why both this and `stagewiseFullTower` exist. -/
+stages. -/
 noncomputable def CStarTower.stagewiseFullTowerOfNeZero {A : ℕ → Type u} [∀ n, CStarAlgebra (A n)]
     (T : CStarTower A) [PartialOrder T.Limit] [StarOrderedRing T.Limit]
     (hfull : ∀ (k : ℕ) (a : A k), a ≠ 0 → ∃ j, k ≤ j ∧ IsFull (T.climb j k a)) :

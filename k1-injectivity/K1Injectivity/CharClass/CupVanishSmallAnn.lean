@@ -29,7 +29,7 @@ variable {X : TopCat.{0}}
 /-- **Cycles are boundaries in the small-annihilator complex.**  Stated at the
 submodule rather than at the complex's object, because the coercion out of a
 `ModuleCat` built by `CochainComplex.of` does not reduce to the submodule on its
-own and every consumer wants the underlying cochain. -/
+own. -/
 theorem exists_smallAnn_preimage (X : TopCat.{0}) (𝒰 : OpenCoverData X) (n : ℕ)
     (w : smallAnnSubmodule (ZMod 2) X 𝒰 (n + 1))
     (hw : (smallAnnD (ZMod 2) X 𝒰 (n + 1)).hom w = 0) :

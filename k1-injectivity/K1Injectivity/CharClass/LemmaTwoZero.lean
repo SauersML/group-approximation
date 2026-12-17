@@ -101,7 +101,7 @@ theorem isMTSectionData_blockSplit {V G : M → Matrix (ι ⊕ κ) (ι ⊕ κ) �
 /-! ## 2. The south pole, from its coordinates -/
 
 /-- On the open southern half of a circle chart, horizontal coordinate `0` forces
-height `-1`. Together with `horiz_eq_zero_of_height_eq_one`/`_neg_one` this pins the
+height `-1`. This pins the
 south pole as the unique point of the closed southern half with horizontal
 coordinate `0`. -/
 theorem height_eq_neg_one_of_horiz_eq_zero {y t : Z → ℝ} (hch : IsCircleChart y t) {z : Z}

@@ -7,7 +7,7 @@ module
 public import Mathlib
 public import K1Injectivity.CharClass.BundleLineTriv
 
-/-! # Complex vector bundles in the projection model, XXVII: an intertwiner becomes -/
+/-! # Complex vector bundles in the projection model: an intertwiner becomes an isomorphism -/
 
 @[expose] public section
 

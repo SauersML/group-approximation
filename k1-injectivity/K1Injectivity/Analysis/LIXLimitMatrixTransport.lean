@@ -83,8 +83,7 @@ theorem matrixHom_mem_unitaryComponentOne (n : ℕ) (f : B →⋆ₐ[ℂ] C)
 
 /-! ### `diag (u, 1)` -/
 
-/-- The block sum `diag (u, 1)` commutes with the entrywise map: this is `blockOne_map` at
-`n = 1`, `m = 2`, read through the `1 × 1` identification. -/
+/-- The block sum `diag (u, 1)` commutes with the entrywise map. -/
 theorem matrixHom_diagOne (f : B →⋆ₐ[ℂ] C) (u : unitary B) :
     unitaryHom (matrixHom 2 f) (diagOne u) = diagOne (unitaryHom f u) := by
   refine Subtype.ext (CStarMatrix.ext fun i j => ?_)
@@ -124,8 +123,7 @@ variable {A : ℕ → Type u} [∀ n, CStarAlgebra (A n)] (T : CStarTower A)
 * is null-homotopic in no later stage, and
 * has `diag (u, 1)` null-homotopic already in `M₂(A k)`
 
-produces a unitary `v` of the inductive limit with `v ∉ U₀` and `diag (v, 1) ∈ U₀(M₂)` — exactly
-the hypothesis of `not_k1Inj_of_witness`. -/
+produces a unitary `v` of the inductive limit with `v ∉ U₀` and `diag (v, 1) ∈ U₀(M₂)`. -/
 theorem exists_unitary_witness {k : ℕ} (u : unitary (A k))
     (hstage : ∀ (j : ℕ) (hj : k ≤ j),
       unitaryHom (T.climbHom hj) u ∉ unitaryComponentOne (A j))

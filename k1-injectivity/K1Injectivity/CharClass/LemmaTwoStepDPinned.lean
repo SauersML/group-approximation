@@ -42,7 +42,7 @@ structure WuStepDPinned (dd : Fin ℓ → ℕ)
     Wu.splitA dd (lixChernSplit dd G hGc hGu) q
       = (sliceClass (Finset.univ : Finset (Fin ℓ)) gen dd).coeff q
 
-/-- The pinned data gives the published form. -/
+/-- The data with the splitting pinned gives the data of `WuStepDLix`. -/
 def WuStepDPinned.toWuStepDLix
     {G : baseM dd → Matrix (VIdx dd) (VIdx dd) ℂ} {hGc : Continuous G}
     {hGu : ∀ m, IsCornerUnitary (Vmat m) (G m)} (D : WuStepDPinned dd G hGc hGu) :

@@ -7,7 +7,7 @@ module
 public import Mathlib
 public import K1Injectivity.CharClass.BundleBasic
 
-/-! # Complex vector bundles in the projection model, II: the rank-one calculus -/
+/-! # Complex vector bundles in the projection model: the rank-one calculus -/
 
 @[expose] public section
 

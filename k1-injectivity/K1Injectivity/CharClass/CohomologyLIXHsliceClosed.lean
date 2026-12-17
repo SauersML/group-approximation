@@ -8,7 +8,7 @@ public import Mathlib
 public import K1Injectivity.CharClass.CohomologyLIXHslice
 public import K1Injectivity.CharClass.LIXChernSliceNatural
 
-/-! # `hslice` over one hypothesis -/
+/-! # The slice identification, from one value -/
 
 @[expose] public section
 

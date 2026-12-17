@@ -7,7 +7,7 @@ module
 public import Mathlib
 public import K1Injectivity.CharClass.BundleFrame
 
-/-! # Complex vector bundles in the projection model, XXVI: local triviality over a -/
+/-! # Complex vector bundles in the projection model: local triviality over a subset -/
 
 @[expose] public section
 
@@ -36,7 +36,7 @@ theorem projTrivOn_invFun_mem (p : Bundle X ι) (x₀ : X) (V : Set X) (hV : V �
     (inv_intert_mul (hV z.1.2)) z.2.2
 
 /-- **Local triviality of the projective bundle over any subset of a
-trivialising set.**  `projTriv` is the case `V = trivSet p x₀`. -/
+trivialising set.** -/
 noncomputable def projTrivOn (p : Bundle X ι) (x₀ : X) (V : Set X) (hV : V ⊆ trivSet p x₀) :
     Proj (p.restrictTo V) ≃ₜ ↥V × ↥(projFibreSet (p x₀)) where
   toFun z := ((z : ↥V × Matrix ι ι ℂ).1,

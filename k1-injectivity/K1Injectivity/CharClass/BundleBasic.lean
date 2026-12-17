@@ -7,7 +7,7 @@ module
 public import Mathlib
 public import K1Injectivity.Analysis.LIXProjectiveSpaceModel
 
-/-! # Complex vector bundles in the projection model, I: the objects -/
+/-! # Complex vector bundles in the projection model: the objects -/
 
 @[expose] public section
 
@@ -187,8 +187,7 @@ theorem trace_plusOne (p : Bundle X ι) (x : X) :
 
 /-- **Adding a trivial line adds one to the rank.**  So the projective
 completion `P(p ⊕ 1)` has fibre dimension `p.rank x`, one less than the rank of
-the ambient bundle; a consumer stating a fibre dimension should derive it from
-here rather than assert it. -/
+the ambient bundle. -/
 theorem rank_plusOne (p : Bundle X ι) (x : X) : p.plusOne.rank x = p.rank x + 1 := by
   have h : ((p.plusOne.rank x : ℕ) : ℂ) = ((p.rank x + 1 : ℕ) : ℂ) := by
     rw [← trace_eq_rank, trace_plusOne, trace_eq_rank]
@@ -224,8 +223,7 @@ end Bundle
 
 /-- **Isomorphism of bundles**: a continuous family `v x : Matrix κ ι ℂ` with
 `(v x)ᴴ (v x) = p x` and `(v x) (v x)ᴴ = q x`.  For `κ = ι` this is exactly
-`K1Injectivity.MurrayVonNeumannEquiv` in `Matrix ι ι C(X, ℂ)`
-(`BundleIso.murrayVonNeumannEquiv` and `BundleIso.ofMurrayVonNeumannEquiv`). -/
+Murray–von Neumann equivalence of the two projections in `Matrix ι ι C(X, ℂ)`. -/
 structure BundleIso {X : Type} [TopologicalSpace X] {ι κ : Type} [Fintype ι] [Fintype κ]
     (p : Bundle X ι) (q : Bundle X κ) where
   /-- The implementing family of partial isometries. -/

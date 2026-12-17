@@ -351,21 +351,23 @@ theorem connectFun_injective (i : ℕ) : Function.Injective (connectFun i) := by
 
 /-! ### Bundling into a unital ⋆-algebra homomorphism -/
 
-/-- `connectFun i` as a monoid homomorphism. -/
-def connectMonoidHom (i : ℕ) : StageAlgebra i →* StageAlgebra (i + 1) where
+/-- A map between algebras over `ℂ` that respects scalars sends `0` to `0`. -/
+theorem map_zero_of_map_smul {A B : Type*} [Semiring A] [Semiring B] [Algebra ℂ A] [Algebra ℂ B]
+    {f : A → B} (h : ∀ (c : ℂ) (a : A), f (c • a) = c • f a) : f 0 = 0 := by
+  have h0 := h 0 0
+  rwa [zero_smul, zero_smul] at h0
+
+/-- **`φ_i : A_i → A_{i+1}`, as a unital ⋆-algebra homomorphism over `ℂ`.** -/
+def connect (i : ℕ) : StageAlgebra i →⋆ₐ[ℂ] StageAlgebra (i + 1) where
   toFun := connectFun i
   map_one' := connectFun_one i
   map_mul' := connectFun_mul i
-
-/-- `connectFun i` as a ring homomorphism (`RingHom.mk'` derives `map_zero` from `map_add`
-and the codomain's additive group structure, so it is not proved separately). -/
-def connectRingHom (i : ℕ) : StageAlgebra i →+* StageAlgebra (i + 1) :=
-  RingHom.mk' (connectMonoidHom i) (connectFun_add i)
-
-/-- **`φ_i : A_i → A_{i+1}`, as a unital ⋆-algebra homomorphism over `ℂ`.** -/
-def connect (i : ℕ) : StageAlgebra i →⋆ₐ[ℂ] StageAlgebra (i + 1) :=
-  { AlgHom.mk' (connectRingHom i) (connectFun_smul i) with
-    map_star' := connectFun_star i }
+  map_zero' := map_zero_of_map_smul (connectFun_smul i)
+  map_add' := connectFun_add i
+  commutes' c := by
+    rw [Algebra.algebraMap_eq_smul_one, Algebra.algebraMap_eq_smul_one]
+    exact (connectFun_smul i c 1).trans (congrArg (c • ·) (connectFun_one i))
+  map_star' := connectFun_star i
 
 @[simp]
 theorem connect_apply (i : ℕ) (a : StageAlgebra i) : connect i a = connectFun i a := rfl

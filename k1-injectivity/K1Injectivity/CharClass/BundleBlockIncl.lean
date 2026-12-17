@@ -7,7 +7,7 @@ module
 public import Mathlib
 public import K1Injectivity.CharClass.BundleStabilize
 
-/-! # Complex vector bundles in the projection model, XIII: the block inclusion -/
+/-! # Complex vector bundles in the projection model: the block inclusion -/
 
 @[expose] public section
 

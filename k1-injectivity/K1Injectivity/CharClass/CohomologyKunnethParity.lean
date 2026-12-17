@@ -23,7 +23,7 @@ noncomputable section
 
 namespace KnHemi
 
-/-- The hypothesis "no odd cohomology", in the form the consumers state it. -/
+/-- All cohomology of odd degree vanishes. -/
 def NoOddCohomology (A : Type) [TopologicalSpace A] : Prop :=
   ∀ j : ℕ, Odd j → IsZero (Hmod2 (TopCat.of A) j)
 

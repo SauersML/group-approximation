@@ -87,14 +87,14 @@ def colTwo (X : TopCat.{0}) (n : ℕ) (a : Hmod2 X (n + 2)) (b : Hmod2 X n) :
 
 variable {π : P ⟶ X} {ξ : Hmod2 P 2}
 
-/-- **Leray–Hirsch, spanning half**, in the `GysinData` shape. -/
+/-- **Leray–Hirsch, spanning half**, for a projective line bundle. -/
 theorem lh_surj_of_graded (L : LerayHirschGraded π ξ 2) (n : ℕ) (z : Hmod2 P (n + 2)) :
     ∃ (a : Hmod2 X (n + 2)) (b : Hmod2 X n),
       z = pull π (n + 2) a + cup (pull π n b) ξ := by
   obtain ⟨c, hc⟩ := (bijective_lhSum_of_graded L (n + 2)).2 z
   exact ⟨_, _, by rw [← hc, lhSum_two_apply]⟩
 
-/-- **Leray–Hirsch, freeness half**, in the `GysinData` shape. -/
+/-- **Leray–Hirsch, freeness half**, for a projective line bundle. -/
 theorem lh_uniq_of_graded (L : LerayHirschGraded π ξ 2) (n : ℕ)
     (a : Hmod2 X (n + 2)) (b : Hmod2 X n)
     (h : pull π (n + 2) a + cup (pull π n b) ξ = 0) : a = 0 ∧ b = 0 := by

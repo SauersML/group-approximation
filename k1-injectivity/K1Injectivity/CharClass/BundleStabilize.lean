@@ -7,7 +7,7 @@ module
 public import Mathlib
 public import K1Injectivity.CharClass.BundleClassify
 
-/-! # Complex vector bundles in the projection model, XII: stabilised classifying maps -/
+/-! # Complex vector bundles in the projection model: stabilised classifying maps -/
 
 @[expose] public section
 

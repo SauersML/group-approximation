@@ -115,10 +115,10 @@ theorem mvResV_surjective_of_cpSplit (hd : 1 ≤ d) (hsplit : CPSplit d) (m : �
 /-! ## 4. Uniqueness of the `cpTop`-coefficient -/
 
 set_option maxHeartbeats 1000000 in
-/-- **The `cpTop`-coefficient is unique.**  Over the hypothesis this is no longer
-circular: `δ`-linearity turns the vanishing into a statement on the intersection,
-exactness makes it a sum of restrictions, flatness makes both of those pullbacks
-from the base, and the sphere Künneth's uniqueness finishes. -/
+/-- **The `cpTop`-coefficient is unique.**  `δ`-linearity turns the vanishing into a
+statement on the intersection, exactness makes it a sum of restrictions, flatness makes
+both of those pullbacks from the base, and the uniqueness in the Künneth formula for the
+sphere finishes. -/
 theorem cpTop_cup_injective (hd : 1 ≤ d) (hsplit : CPSplit d) (m : ℕ)
     (b : Hmod2 (TopCat.of U) m)
     (h : cup (cpTop U d) (pull (cpPrU U d) m b) = 0) : b = 0 := by

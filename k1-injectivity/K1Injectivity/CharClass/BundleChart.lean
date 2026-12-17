@@ -7,7 +7,7 @@ module
 public import Mathlib
 public import K1Injectivity.CharClass.BundleSpace
 
-/-! # Complex vector bundles in the projection model, V: the projective completion -/
+/-! # Complex vector bundles in the projection model: the projective completion -/
 
 @[expose] public section
 

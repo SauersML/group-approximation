@@ -8,7 +8,7 @@ public import Mathlib
 public import K1Injectivity.CharClass.BundleCoordEmbed
 public import K1Injectivity.CharClass.BundleInvariance
 
-/-! # Complex vector bundles in the projection model, XVII: the tautological line -/
+/-! # Complex vector bundles in the projection model: the tautological line on the hyperplane -/
 
 @[expose] public section
 

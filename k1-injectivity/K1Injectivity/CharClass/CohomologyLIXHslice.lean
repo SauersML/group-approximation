@@ -7,7 +7,7 @@ module
 public import Mathlib
 public import K1Injectivity.CharClass.CohomologyLIXSliceBridge
 
-/-! # `hslice`, pre-staged over its two inputs -/
+/-! # The slice identification, from naturality and one value -/
 
 @[expose] public section
 

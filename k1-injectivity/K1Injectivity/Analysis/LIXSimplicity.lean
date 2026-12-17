@@ -244,8 +244,8 @@ theorem mem_of_mul_self_le {I : Ideal B} [I.IsTwoSided] (hI : IsClosed (I : Set 
             CStarRing.norm_star_mul_self.symm
         _ = ‖cfc (resCut δ) v * (s * s) * cfc (resCut δ) v‖ := by rw [hstar]
         _ ≤ ‖cfc (resCut δ) v * v * cfc (resCut δ) v‖ :=
-            CStarAlgebra.norm_le_norm_of_nonneg_of_le (conjugate_nonneg_of_nonneg hssnn hr0)
-              (conjugate_le_conjugate_of_nonneg hsv hr0)
+            CStarAlgebra.norm_le_norm_of_le_of_nonneg (conjugate_le_conjugate_of_nonneg hsv hr0)
+              (conjugate_nonneg_of_nonneg hssnn hr0)
         _ ≤ δ := norm_resCut_conj_le hv0 hδ
     have hxnn : (0 : ℝ) ≤ ‖s * cfc (resCut δ) v‖ := norm_nonneg _
     rw [dist_eq_norm, hdiff]
@@ -416,7 +416,7 @@ theorem eq_top_of_stagewise_full [Nonempty ι] (hclosed : ∀ i, IsClosed (S i :
     I = ⊤ := by
   have hb0 : (0 : B) ≤ star x * x := star_mul_self_nonneg x
   have hbI : star x * x ∈ I := Ideal.mul_mem_left I _ hxI
-  have hbne : star x * x ≠ 0 := (CStarRing.star_mul_self_ne_zero_iff x).mpr hx
+  have hbne : star x * x ≠ 0 := star_mul_self_ne_zero.mpr hx
   obtain ⟨j, -, c, hcS, hcI, hc0, hcne⟩ :=
     exists_ge_mem_ideal_of_nonneg hclosed hmono hdense hIclosed hbI hb0 hbne
       (Classical.arbitrary ι)

@@ -30,8 +30,8 @@ variable {X P : TopCat.{0}} {e : Hmod2 X 2}
 `H^n(X)` as soon as the pair of restrictions is bijective on `H^{n+2}(P)` and
 Leray–Hirsch holds in that degree.
 
-This is `GysinData.bijective_cupRight` with the hypotheses named individually, so
-that a consumer whose pair is bijective only in a range can still use it. -/
+The hypotheses are named individually, so that the statement also applies when the
+pair is bijective only in a range of degrees. -/
 theorem bijective_cupRight_of_pieces (proj : P ⟶ X) (taut : Hmod2 P 2)
     (rA rB : (k : ℕ) → Hmod2 P k →+ Hmod2 X k)
     (rA_pull : ∀ (k : ℕ) (a : Hmod2 X k), rA k (pull proj k a) = a)

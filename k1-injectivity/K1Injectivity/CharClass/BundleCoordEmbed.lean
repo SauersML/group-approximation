@@ -8,7 +8,7 @@ public import Mathlib
 public import K1Injectivity.CharClass.BundleBlockIncl
 public import K1Injectivity.CharClass.ProjectiveSpaceHyperplane
 
-/-! # Complex vector bundles in the projection model, XV: coordinate embeddings -/
+/-! # Complex vector bundles in the projection model: coordinate embeddings -/
 
 @[expose] public section
 

@@ -8,7 +8,7 @@ public import Mathlib
 public import K1Injectivity.CharClass.BundleGysinPieces
 public import K1Injectivity.CharClass.BundleReindex
 
-/-! # Complex vector bundles in the projection model, XXIII: two facts a Gysin datum -/
+/-! # Complex vector bundles in the projection model: the sphere bundle of the tautological line -/
 
 @[expose] public section
 

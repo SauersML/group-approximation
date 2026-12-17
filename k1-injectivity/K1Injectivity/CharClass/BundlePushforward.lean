@@ -7,7 +7,7 @@ module
 public import Mathlib
 public import K1Injectivity.CharClass.BundleReindex
 
-/-! # Complex vector bundles in the projection model, XXIV: pushing a bundle along -/
+/-! # Complex vector bundles in the projection model: pushing a bundle along an injection -/
 
 @[expose] public section
 

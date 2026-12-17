@@ -64,8 +64,7 @@ theorem trace_VmatY (y : baseY dd) :
     Matrix.trace (VmatY y) = (((∑ j, dd j : ℕ) + 3 : ℕ) : ℂ) :=
   trace_Vmat ((negEThree, y) : baseM dd)
 
-/-- **The rank, in the form `splitRelation_of_sum` consumes.**  `Bundle.rank`, not the
-trace; the two are different hypotheses in this model. -/
+/-- **The rank of `V`.** -/
 theorem rank_vBundleY (dd : Fin ℓ → ℕ) (y : baseY dd) :
     (vBundleY dd).rank y = (∑ j, dd j) + 3 := by
   have htr : Matrix.trace ((vBundleY dd) y) = ((((∑ j, dd j) + 3 : ℕ) : ℕ) : ℂ) := by

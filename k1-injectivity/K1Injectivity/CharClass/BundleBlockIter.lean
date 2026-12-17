@@ -8,7 +8,7 @@ public import Mathlib
 public import K1Injectivity.CharClass.BundleCoordEmbed
 public import K1Injectivity.CharClass.ProjectiveSpaceIterate
 
-/-! # Complex vector bundles in the projection model, XVIII: the block inclusion is -/
+/-! # Complex vector bundles in the projection model: iterated hyperplane inclusions -/
 
 @[expose] public section
 
@@ -81,7 +81,7 @@ theorem cpEmbed_iterMat_succ (d k : ℕ) :
 
 /-! ### The block inclusion at the iterate's index -/
 
-/-- `blockEquiv` with its congruence aimed at the index the iterate lands in. -/
+/-- Two blocks of size `d + 1`, side by side, as one index of size `2 (d + 1)`. -/
 def blockEquivIter (d : ℕ) : Fin (d + 1) ⊕ Fin (d + 1) ≃ Fin (d + (d + 1) + 1) :=
   finSumFinEquiv.trans (finCongr (by omega))
 
@@ -126,8 +126,8 @@ theorem homotopic_cpBlockInclIter (d : ℕ) :
     (iterMat_isometry d (d + 1))
     (sumInclLeft_conjTranspose_mul_iterMat d) (iterMat_conjTranspose_mul_sumInclLeft d)
 
-/-- Euler-class invariance at the iterate's index, the analogue of
-`homotopic_classifyOne_blockIncl`. -/
+/-- The classifying maps of isomorphic lines become homotopic after the block
+inclusion into a larger projective space. -/
 theorem homotopic_classifyOne_blockInclIter {X : Type} [TopologicalSpace X] {d : ℕ}
     {p q : Bundle X (Fin (d + 1))} (hp : ∀ x, (p x).trace = 1) (hq : ∀ x, (q x).trace = 1)
     (e : BundleIso p q) :

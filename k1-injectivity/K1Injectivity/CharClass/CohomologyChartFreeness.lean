@@ -7,7 +7,7 @@ module
 public import Mathlib
 public import K1Injectivity.CharClass.CohomologyChartTowerTop
 
-/-! # Freeness of the peel tower, discharged -/
+/-! # Freeness of the peel tower -/
 
 @[expose] public section
 

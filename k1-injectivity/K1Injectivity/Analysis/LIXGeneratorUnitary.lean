@@ -588,7 +588,7 @@ theorem continuous_seamGen {X : Type*} [TopologicalSpace X] {ξ : X → n → �
 /-- **A frame of the tautological complement.**  A unitary obeying the
 transport identity conjugates the complement of `p pᴴ` onto the complement of
 `x xᴴ`; over `S⁵ ⊆ ℂ³` with `p = e₃` the right-hand side is exactly
-`STW59.Fproj` read pointwise. -/
+the fibre of `F` at `x`. -/
 theorem conj_one_sub_rk1 {σ : Matrix n n ℂ} {x : n → ℂ}
     (hu : σ * σᴴ = 1) (hv : ∀ v, σ * rk1 p v = rk1 x v) :
     σ * (1 - rk1 p p) * σᴴ = 1 - rk1 x x := by
@@ -941,10 +941,7 @@ theorem isFrameDatum_neg_e3 {x : Fin 3 → ℂ} (hx : x ∈ STW59.unitVectors (F
     exact h (by linear_combination -hc)
 
 /-- **The northern hemisphere trivialisation of `F`.**  The right-hand side is
-`STW59.Fproj` read at `x`: `STW59.matEval x Fproj = 1 - STW59.rankOneProj x`
-by `Fproj_def` and `matEval_hopfProj`, and `rk1 x x = rankOneProj x` is
-`rk1_self`.  That last step is deliberately left to the consumer, so that this
-module does not depend on `LIXBlockProjections`. -/
+the projection onto the complement of the line through `x`. -/
 theorem frameNorth_conj_eq_compl {x : Fin 3 → ℂ} (hx : x ∈ STW59.unitVectors (Fin 3))
     (h : x 2 ≠ -1) :
     frameNorth e3 x * (1 - rk1 e3 e3) * (frameNorth e3 x)ᴴ = 1 - rk1 x x := by

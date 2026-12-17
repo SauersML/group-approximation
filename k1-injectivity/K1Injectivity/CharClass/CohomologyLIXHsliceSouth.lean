@@ -7,7 +7,7 @@ module
 public import Mathlib
 public import K1Injectivity.CharClass.CohomologyLIXHsliceClosed
 
-/-! # `hslice` at the south pole -/
+/-! # The slice identification at the south pole -/
 
 @[expose] public section
 

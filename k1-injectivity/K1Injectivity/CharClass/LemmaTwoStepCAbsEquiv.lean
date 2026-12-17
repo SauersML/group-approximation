@@ -9,7 +9,7 @@ public import K1Injectivity.CharClass.LIXStepESpheresDischarged
 public import K1Injectivity.CharClass.ThomStepCLocal
 public import K1Injectivity.CharClass.ThomTopLineLIX
 
-/-! # Step C with the top line discharged too -/
+/-! # Step C, with the top cohomology of the base computed -/
 
 @[expose] public section
 
@@ -37,8 +37,7 @@ abbreviation for `↥(Metric.sphere (0 : EuclideanSpace ℝ (Fin (n+1))) 1)`, an
 What is **not** free is the homeomorphism itself, and the two five-spheres are **not**
 definitionally equal. `unitVectors n` is a subset of the plain function type `n → ℂ` with
 its Pi norm, while `EuclideanSpace ℝ (Fin 6)` is `WithLp 2 (Fin 6 → ℝ)`, and at this pin
-`WithLp` is a one-field *structure* over a real function type in six coordinates. Anyone reading this as "the models agree, so use `rfl`" will get an
-elaboration failure that does not look like a type mismatch. -/
+`WithLp` is a one-field *structure* over a real function type in six coordinates. -/
 def unitVectorsThreeHomeoSphere : ↥(unitVectors (Fin 3)) ≃ₜ Sphere 5 :=
   unitVectorsThreeHomeo
 

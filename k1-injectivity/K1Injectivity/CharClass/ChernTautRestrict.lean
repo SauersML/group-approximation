@@ -72,7 +72,7 @@ def tautEulerRange [CompactSpace X] [T2Space X] (p : Bundle X ι) :
   pull (cmap (⟨(projInclHomeoRange p).symm, (projInclHomeoRange p).symm.continuous⟩ :
     C(↥(Set.range (projIncl p)), Proj p))) 2 (tautEulerOf p)
 
-/-- **`hξ`**, in the shape `thomData_total_of_lerayHirsch` takes it. -/
+/-- The tautological class of `P(p ⊕ 1)` restricts to `tautEulerRange p` on the hyperplane. -/
 theorem pull_sInclusion_tautEulerOf [CompactSpace X] [T2Space X] (p : Bundle X ι) :
     pull (sInclusion (Set.range (projIncl p))) 2 (tautEulerOf p.plusOne)
       = tautEulerRange p := by

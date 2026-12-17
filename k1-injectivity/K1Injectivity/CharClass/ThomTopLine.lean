@@ -89,13 +89,13 @@ def prodCoverConnecting (A : Type) [TopologicalSpace A] {Y : Type} [TopologicalS
     (mvConnectingIso (X := TopCat.of (A × Y)) (prodOpen A U) (prodOpen A V)
       (prodOpen_sup A hUV) m hU hV hU' hV').toLinearEquiv
 
-/-! ## 4. The circle step, as a named hypothesis -/
+/-! ## 4. The circle step -/
 
 /-- **The one step the Mayer–Vietoris argument does not give.**  Both inductions
 descend to `A × S¹`, where the cover of the circle by two arcs has *disconnected*
-intersection, so the connecting map is no longer an isomorphism: one has to
+intersection, so the connecting map is not an isomorphism: one has to
 compute the rank of the restriction `H^p(A × U) ⊕ H^p(A × V) → H^p(A × S⁰)`.
-That is a genuine computation, carried as a hypothesis here. -/
+This is `circleTopLineStep`, proved in `ThomTopLineCircle`. -/
 def CircleTopLineStep : Prop :=
   ∀ (A : Type) [TopologicalSpace A] (p : ℕ), HasTopLine A p → HasTopLine (A × Sphere 1) (p + 1)
 

@@ -9,7 +9,7 @@ public import Mathlib
 public import K1Injectivity.Singular.Chains
 public import K1Injectivity.Singular.SingularCohomology
 
-/-! # Homotopy invariance of singular cohomology — UNCONDITIONAL -/
+/-! # Homotopy invariance of singular cohomology -/
 
 @[expose] public section
 
@@ -41,8 +41,7 @@ coefficients in `M : ModuleCat R`) induced by two continuous maps `f, g : X ⟶ 
 are chain-homotopic, then the induced pullbacks on the `n`-th singular cohomology
 `Hⁿ(-; M)` are equal.
 
-This is the genuine cohomology consumer of a chain homotopy: it requires no prism
-operator.
+The chain homotopy is a hypothesis, so no prism operator is needed.
 -/
 theorem singularCohomologyMap_eq_of_chainHomotopy
     (R : Type) [CommRing R] (M : ModuleCat.{0} R) (n : ℕ)

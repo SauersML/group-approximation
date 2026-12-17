@@ -230,8 +230,8 @@ all Koszul signs are trivial):
 δ(φ ⌣ ψ) = δφ ⌣ ψ + φ ⌣ δψ.
 ```
 
-This is the chain-map identity that lets the cup product descend to cohomology
-(prompt 06). The `δφ ⌣ ψ` term, naturally of degree `(p+1)+q`, and the
+This is the chain-map identity that lets the cup product descend to cohomology.
+The `δφ ⌣ ψ` term, naturally of degree `(p+1)+q`, and the
 `φ ⌣ δψ` term, of degree `p+(q+1)`, are transported to degree `(p+q)+1` via the
 cochain degree cast. -/
 theorem aw_cochain_leibniz_zmod2 {X : TopCat.{0}} (p q : ℕ)

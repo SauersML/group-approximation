@@ -204,9 +204,9 @@ theorem climb_genUnitary_notMem (h : LemmaTwoHolds) (j : ℕ) (hj : 0 ≤ j) :
       unitary (STW59.StageAlgebra j)) : STW59.StageAlgebra j)) ?_ ?_ ?_ ?_ ?_
   · exact continuous_subtypeVal.comp (γ.continuous.comp continuous_projIcc)
   · intro t
-    exact (γ (Set.projIcc 0 1 zero_le_one t)).2.1
+    exact Unitary.star_mul_self_of_mem (γ (Set.projIcc 0 1 zero_le_one t)).2
   · intro t
-    exact (γ (Set.projIcc 0 1 zero_le_one t)).2.2
+    exact Unitary.mul_star_self_of_mem (γ (Set.projIcc 0 1 zero_le_one t)).2
   · have h0 : Set.projIcc (0 : ℝ) 1 zero_le_one 0 = (0 : unitInterval) := Set.projIcc_left zero_le_one
     rw [h0, γ.source]
     rfl

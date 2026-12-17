@@ -31,10 +31,10 @@ variable {ℓ : ℕ} {dd : Fin ℓ → ℕ}
 
 /-! ## 1. Step D's data, at `lixN` -/
 
-/-- Compared with `WuStepDData`: no `N`,
-`Y`, `S₁`, `S₅`, no projections, no sphere generators, and no `a`/`b` fields. -/
+/-- **The data of the even side of Lemma 2** at the mapping-torus base `lixN dd`, for a
+family `γ` of classes. -/
 structure WuStepDLix (dd : Fin ℓ → ℕ) (γ : ℕ → TotalH (lixN dd)) where
-  
+  /-- The Künneth coordinates of the classes. -/
   S : KnTwo.ChernSplit (baseY dd) (fun k => TotalH.map (Wu.lixIso dd).inv (γ k))
   /-- The splitting principle, with the flag space hidden. -/
   hsplit : Wu.HasSplitting (lixN dd) γ

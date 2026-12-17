@@ -7,7 +7,7 @@ module
 public import Mathlib
 public import K1Injectivity.CharClass.BundleZeroSection
 
-/-! # Complex vector bundles in the projection model, IX: classifying maps -/
+/-! # Complex vector bundles in the projection model: classifying maps -/
 
 @[expose] public section
 

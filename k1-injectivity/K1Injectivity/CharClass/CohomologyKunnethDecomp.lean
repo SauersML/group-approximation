@@ -38,7 +38,7 @@ theorem knTop_sphereTopClass (n : ℕ) (hn : 1 ≤ n) : KnTop n (sphereTopClass 
   rw [← sphereGen_eq_top n hn]
   exact knTop_sphereGen n
 
-/-! ## The consumer-facing statements -/
+/-! ## The statements -/
 
 /-- **Below the sphere dimension every class is pulled back from the base.** -/
 theorem kunneth_low (Y : Type) [TopologicalSpace Y] (n k : ℕ) (hk : k < n)

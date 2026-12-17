@@ -31,7 +31,7 @@ variable (U : Type) [TopologicalSpace U] (d : ℕ)
 
 /-- **Freeness stated index by index.**  A coefficient of a vanishing tower
 vanishes as soon as *its own* power survives the rank, that is as soon as
-`k - j ≤ d + 1`.  Strictly stronger than `PeelFree`, and stated so that the
+`k - j ≤ d + 1`.  Stated so that the
 restriction to the smaller rank is the same tower at the same base degree: no
 index shift, hence no cast, at the step where the induction changes rank. -/
 def PeelFreeAt (d : ℕ) : Prop :=

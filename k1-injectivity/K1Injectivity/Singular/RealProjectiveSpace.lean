@@ -80,10 +80,6 @@ theorem RP.ind {n : ℕ} {motive : RP n → Prop}
     (h : ∀ x : Sphere n, motive (proj n x)) (q : RP n) : motive q :=
   Quotient.inductionOn q h
 
-/-- Every point of `RP n` is the image under `proj n` of some sphere point. -/
-theorem RP.exists_rep {n : ℕ} (q : RP n) : ∃ x : Sphere n, proj n x = q :=
-  Quotient.inductionOn q (fun x => ⟨x, rfl⟩)
-
 /-- Extensionality for continuous maps out of `RP n`: two continuous maps are
 equal if they agree on all representatives `proj n x`. Tagged `@[ext]`, so the
 `ext` tactic reduces a goal `f = g` between maps `C(RP n, β)` directly to the

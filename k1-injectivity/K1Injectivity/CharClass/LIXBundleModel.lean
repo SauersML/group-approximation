@@ -43,8 +43,8 @@ def lixBundle (G : baseM dd → Matrix (VIdx dd) (VIdx dd) ℂ) (hGc : Continuou
 
 /-! ## 2. The rank -/
 
-/-- **`rank W_g = rank V`, everywhere.** The mapping torus has the trace of `V` at every point, and `V` has
-trace `(∑ⱼ dⱼ) + 3`, which is `lixRank dd`. -/
+/-- **`rank W_g = rank V`, everywhere.** The mapping torus has the trace of `V` at every
+point, and `V` has trace `(∑ⱼ dⱼ) + 3`, which is `lixRank dd`. -/
 theorem rank_lixBundle (G : baseM dd → Matrix (VIdx dd) (VIdx dd) ℂ) (hGc : Continuous G)
     (hGu : ∀ m, IsCornerUnitary (Vmat m) (G m)) (p : ↥sphereOne × baseM dd) :
     (lixBundle G hGc hGu).rank p = lixRank dd := by

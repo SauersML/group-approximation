@@ -43,33 +43,6 @@ noncomputable abbrev singularHomologyℤ (n : ℕ) :
     TopCat.{0} ⥤ ModuleCat.{0} ℤ :=
   (singularHomologyFunctor (ModuleCat.{0} ℤ) n).obj (ModuleCat.of ℤ ℤ)
 
-/-- Chain-homotopic integral singular-chain maps induce equal maps on
-singular homology. -/
-theorem singularHomologyMap_eq_of_singularChainHomotopy
-    {X Y : TopCat.{0}} {f g : X ⟶ Y}
-    (H : Homotopy (singularChainℤ.map f) (singularChainℤ.map g)) (n : ℕ) :
-    (singularHomologyℤ n).map f = (singularHomologyℤ n).map g := by
-  change HomologicalComplex.homologyMap (singularChainℤ.map f) n =
-    HomologicalComplex.homologyMap (singularChainℤ.map g) n
-  exact H.homologyMap_eq n
-
-end K1Injectivity.Singular
-
-end
-
-section
-
-open CategoryTheory AlgebraicTopology
-
-namespace K1Injectivity.Singular
-
-/-- Functoriality: the integral singular homology functor preserves composition. -/
-theorem singularHomologyℤ_map_comp {X Y Z : TopCat.{0}}
-    (f : X ⟶ Y) (g : Y ⟶ Z) (n : ℕ) :
-    (singularHomologyℤ n).map (f ≫ g)
-      = (singularHomologyℤ n).map f ≫ (singularHomologyℤ n).map g :=
-  (singularHomologyℤ n).map_comp f g
-
 end K1Injectivity.Singular
 
 end

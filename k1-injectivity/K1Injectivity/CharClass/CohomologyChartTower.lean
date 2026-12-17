@@ -97,8 +97,8 @@ theorem peelTower_succ_of (hd : 1 ≤ d + 1) (m k : ℕ)
 
 set_option maxHeartbeats 1000000 in
 /-- **Every class on `U × ℂP^{d+1}` is a tower.**  The recursion is on the degree,
-not the rank: each peel drops the degree by two, and below two `lhLow_gen`
-finishes.  No truncation is needed, because the coefficients beyond the rank
+not the rank: each peel drops the degree by two, and below two the
+statement is direct.  No truncation is needed, because the coefficients beyond the rank
 multiply powers of the generator that vanish. -/
 theorem exists_peelTower (hd : 1 ≤ d + 1) :
     ∀ (N : ℕ) (z : Hmod2 (cpProdTop U d) N),

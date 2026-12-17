@@ -7,7 +7,7 @@ module
 public import Mathlib
 public import K1Injectivity.CharClass.BundleLineTriv
 
-/-! # Complex vector bundles in the projection model, XXII: rank one, and reindexing -/
+/-! # Complex vector bundles in the projection model: rank one, and reindexing -/
 
 @[expose] public section
 

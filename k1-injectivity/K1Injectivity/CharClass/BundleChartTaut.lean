@@ -8,7 +8,7 @@ public import Mathlib
 public import K1Injectivity.CharClass.BundleLineIntert
 public import K1Injectivity.CharClass.BundleLocalOn
 
-/-! # Complex vector bundles in the projection model, XXXIII: the chart carries the -/
+/-! # Complex vector bundles in the projection model: the chart carries the tautological line -/
 
 @[expose] public section
 

@@ -77,9 +77,7 @@ theorem lhTerm_zero_class {X P : TopCat.{0}} (π : P ⟶ X) (n i : ℕ) (hi : 0 
   · rw [lhTerm_of_gt π (0 : Hmod2 P 2) h]
 
 /-- The zeroth column is the pullback, whatever the class.  `LH.lhTerm_index_zero`
-is the same statement at the degrees `n + 2`; this one is at an arbitrary degree,
-which is what the sum collapse below needs, and it carries a different name for
-that reason rather than shadowing theirs. -/
+is the same statement at the degrees `n + 2`; this one is at an arbitrary degree. -/
 theorem lhTerm_at_index_zero {X P : TopCat.{0}} (π : P ⟶ X) (ξ : Hmod2 P 2) (n : ℕ)
     (a : Hmod2 X (n - 2 * 0)) : lhTerm π ξ n 0 a = pull π n a := by
   rw [lhTerm_of_le π ξ (show 2 * 0 ≤ n by omega), cupPowE_zero, cup_one]
@@ -144,14 +142,10 @@ theorem lixHclass (hGc : Continuous G) (hGu : ∀ m, IsCornerUnitary (Vmat m) (G
           (lixChern dd (mappingTorus Vmat G circHoriz circHeight) hcont hproj
             (lixRank dd)) := by
   have hR : 1 ≤ lixRank dd := one_le_lixRank_dd dd
-  -- The Leray--Hirsch coordinate family of the Thom class, named once.  Writing
-  -- `ThomDeg.thomLift …` inline instead makes `M` a metavariable at the point
-  -- `lhTerm`'s argument is elaborated; that is the trap `LIXThomClassTerm`
-  -- records, and naming the family avoids repeating its `(M := …)` pin.
+  -- the Leray--Hirsch coordinates of the Thom class
   set a := thomJmTotal (lixBundle G hGc hGu) (lixLHplus hGc hGu)
     (lixThomClassTerm hGc hGu) with ha
-  -- `lixPiStar` **is** the pullback along the bundle projection; named rather
-  -- than left as a `rfl` calc step so that a failure here would be reported here.
+  -- `lixPiStar` **is** the pullback along the bundle projection
   have hrhs : pull (cmap (Bundle.totalPi (lixBundle G hGc hGu))) (2 * lixRank dd)
         (lixChern dd (mappingTorus Vmat G circHoriz circHeight) hcont hproj
           (lixRank dd))
@@ -181,10 +175,8 @@ theorem lixHclass (hGc : Continuous G) (hGu : ∀ m, IsCornerUnitary (Vmat m) (G
       rw [← h1, LinearEquiv.apply_symm_apply]
     rw [h2]
     rfl
-  -- `calc` is deliberately not used: the chain starts in `lixHE` and ends in
-  -- `Hmod2 (TopCat.of (Bundle.Total …))`, two spellings of one object that
-  -- `Trans` instance search cannot reconcile because `lixTotalPair` is a plain
-  -- `def`.  `Eq.trans` unifies them, instance search does not.
+  -- `lixHE` and `Hmod2 (TopCat.of (Bundle.Total …))` are the same group; `Eq.trans`
+  -- compares them by unfolding, a `calc` block would not.
   refine (relToAbs_bridgeTotal (lixBundle G hGc hGu) (2 * lixRank dd)
     (lixThomClassTerm hGc hGu)).trans ?_
   rw [hcoord, pull_bridgeChartIncl_lhSum (lixBundle G hGc hGu) (lixRank dd) hR a,

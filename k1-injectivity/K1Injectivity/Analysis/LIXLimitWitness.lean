@@ -8,7 +8,7 @@ public import Mathlib
 public import K1Injectivity.Analysis.LIXEndpointStatement
 public import K1Injectivity.Analysis.LIXLimitMatrixTransport
 
-/-! # Packaging the inductive limit's witness for its endpoint consumer -/
+/-! # The witness in the inductive limit -/
 
 @[expose] public section
 

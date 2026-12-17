@@ -230,7 +230,7 @@ theorem cpSplit_succ (hd : 1 ≤ d) (hgen : CPGenHyp (d + 1)) (hsplit : CPSplit 
 Nothing but `CPGenHyp` is consumed: no basis, no ring, no Gysin sequence.
 
 The hypothesis is needed from rank two upwards only.  Rank one is the base case
-and is unconditional, so a consumer never has to prove `CPGenHyp 1`. -/
+and needs no hypothesis. -/
 theorem cpSplit_of_cpGenHyp (hgen : ∀ e : ℕ, 2 ≤ e → CPGenHyp e) :
     ∀ e : ℕ, 1 ≤ e → CPSplit e := by
   intro e

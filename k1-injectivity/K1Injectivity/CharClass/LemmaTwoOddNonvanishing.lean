@@ -9,7 +9,7 @@ public import K1Injectivity.CharClass.LemmaTwoGlue
 public import K1Injectivity.CharClass.LemmaTwoStepDLix
 public import K1Injectivity.CharClass.SliceValueV
 
-/-! # Lemma 2 from the raw odd-side nonvanishing, with Step D discharged -/
+/-! # Lemma 2 from the nonvanishing on the odd side -/
 
 @[expose] public section
 

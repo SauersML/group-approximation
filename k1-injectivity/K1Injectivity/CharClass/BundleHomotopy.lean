@@ -7,7 +7,7 @@ module
 public import Mathlib
 public import K1Injectivity.CharClass.BundleSpace
 
-/-! # Complex vector bundles in the projection model, IV: the two contractions -/
+/-! # Complex vector bundles in the projection model: the two contractions -/
 
 @[expose] public section
 

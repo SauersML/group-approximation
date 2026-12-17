@@ -111,8 +111,7 @@ set_option maxHeartbeats 1000000 in
 /-- **The Thom coordinates under a base restriction.**  Coordinate by coordinate,
 the coordinates of the restricted class are the restrictions of the coordinates.
 
-This is the lemma `ThomBridgeTotal`'s docstring said did not exist: it is what
-lets a class be pushed across the bridge and then compared with something on the
+So a class can be pushed across the bridge and then compared with a class on the
 other side. -/
 theorem thomJmTotal_restrict [CompactSpace X] [T2Space X] (p : Bundle X ι)
     (U : Set X) [CompactSpace ↥U] [T2Space ↥U] {r : ℕ}

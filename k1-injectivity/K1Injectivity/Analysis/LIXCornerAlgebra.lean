@@ -98,7 +98,7 @@ theorem mem_cornerAlgebra_iff {p : A} {hp : IsStarProjection p} {a : A} :
 
 /-- **`Γ(p)`**: the corner of `A` cut out by the projection `p`.
 
-For `A = M_ι(C(X))` and `p` a projection-valued function this is the repo's stand-in for
+For `A = M_ι(C(X))` and `p` a projection-valued function this is
 the section algebra `Γ(X, End E)` of the endomorphism bundle of the bundle presented by
 `p`. -/
 abbrev Corner (p : A) (hp : IsStarProjection p) := ↥(cornerAlgebra p hp)
@@ -209,47 +209,6 @@ functions so that Mathlib's C-star instances apply directly.  It is a unital
 C-star algebra whenever `X` is compact. -/
 abbrev SectionAlgebra (X : Type*) [TopologicalSpace X] (ι : Type*) [Fintype ι]
     [DecidableEq ι] := C(X, CStarMatrix ι ι ℂ)
-
-/-! ### Instance diagnostics for the ambient algebra -/
-
-section Diagnostics
-
-example (ι : Type*) [Fintype ι] [DecidableEq ι] : Mul (CStarMatrix ι ι ℂ) := inferInstance
-
-example (ι : Type*) [Fintype ι] [DecidableEq ι] :
-    NonUnitalNonAssocSemiring (CStarMatrix ι ι ℂ) := inferInstance
-
-example (ι : Type*) [Fintype ι] [DecidableEq ι] : ContinuousMul (CStarMatrix ι ι ℂ) :=
-  inferInstance
-
-example (ι : Type*) [Fintype ι] [DecidableEq ι] : IsTopologicalSemiring (CStarMatrix ι ι ℂ) :=
-  inferInstance
-
-example (ι : Type*) [Fintype ι] [DecidableEq ι] : CStarAlgebra (CStarMatrix ι ι ℂ) :=
-  inferInstance
-
-example (X : Type*) [TopologicalSpace X] (ι : Type*) [Fintype ι] [DecidableEq ι] :
-    Ring C(X, CStarMatrix ι ι ℂ) := inferInstance
-
-example (X : Type*) [TopologicalSpace X] (ι : Type*) [Fintype ι] [DecidableEq ι] :
-    StarRing C(X, CStarMatrix ι ι ℂ) := inferInstance
-
-example (X : Type*) [TopologicalSpace X] [CompactSpace X] (ι : Type*) [Fintype ι]
-    [DecidableEq ι] : CStarAlgebra C(X, CStarMatrix ι ι ℂ) := inferInstance
-
-example (X : Type*) [TopologicalSpace X] [CompactSpace X] (ι : Type*) [Fintype ι]
-    [DecidableEq ι] (a b c : SectionAlgebra X ι) : a * b * c = a * (b * c) :=
-  mul_assoc a b c
-
-/- **Not a diagnostic that can be stated with the generic lemmas.** The two are defeq but not the same term. A bundled
-query (`Ring`, `StarRing`, `CStarAlgebra`, or `Semigroup` via `mul_assoc` above) commits to
-one internally-consistent instance throughout and succeeds, as the examples above show; a
-bare `Mul (SectionAlgebra X ι)` elaborated fresh for `a * (b + c) = a * b + a * c` or
-`star (a * b) = star b * star a` picks up the *other* branch of the diamond, for which no
-`LeftDistribClass`/compatible `star` instance is registered, and `mul_add`/`star_mul` fail
-outright rather than merely being slow. -/
-
-end Diagnostics
 
 /-! ### Passing between matrices of functions and functions of matrices -/
 

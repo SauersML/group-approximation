@@ -9,7 +9,7 @@ public import K1Injectivity.CharClass.CohomologyShapes
 public import K1Injectivity.CharClass.LIXStepEDischarged
 public import K1Injectivity.CharClass.ThomKunnethSphere
 
-/-! # Step E, with the sphere factors discharged too -/
+/-! # Step E, with the sphere factors -/
 
 @[expose] public section
 

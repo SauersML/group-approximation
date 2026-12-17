@@ -153,11 +153,7 @@ theorem lixLHhyper (hGc : Continuous G) (hGu : ∀ m, IsCornerUnitary (Vmat m) (
   hyperLH_range (lixBundle G hGc hGu) (lixRank dd) (rank_lixBundle G hGc hGu)
     (one_le_lixRank_dd dd)
 
-/-- **The Thom class of the mapping-torus bundle pair, as a term.**  This is the
-`u` of `lix_topClass_ne_zero_of_named`, unconditional and nameable, so that
-`hclass` can be stated about the same class `hu` is about.
-
-Every argument is spelled exactly as the theorem that discharges it spells it. -/
+/-- **The Thom class of the mapping-torus bundle pair.** -/
 def lixThomClassTerm (hGc : Continuous G)
     (hGu : ∀ m, IsCornerUnitary (Vmat m) (G m)) :
     ↥(relCohomology (ZMod 2) (lixTotalPair hGc hGu) (lixPuncturedInTotal hGc hGu)
@@ -174,8 +170,7 @@ def lixThomClassTerm (hGc : Continuous G)
       (one_le_lixRank_dd dd) (lixLHplus hGc hGu))
     (lixTopCoeff dd)
 
-/-- **It is nonzero.**  This is the `hu` of `lix_topClass_ne_zero_of_named`, about
-the named class. -/
+/-- **It is nonzero.** -/
 theorem lixThomClassTerm_ne_zero (hGc : Continuous G)
     (hGu : ∀ m, IsCornerUnitary (Vmat m) (G m)) :
     lixThomClassTerm hGc hGu ≠ 0 :=

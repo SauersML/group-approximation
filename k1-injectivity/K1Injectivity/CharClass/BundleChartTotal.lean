@@ -7,7 +7,7 @@ module
 public import Mathlib
 public import K1Injectivity.CharClass.BundleGysinPieces
 
-/-! # Complex vector bundles in the projection model, XXIX: the chart open is the -/
+/-! # Complex vector bundles in the projection model: the chart open set is the total space -/
 
 @[expose] public section
 

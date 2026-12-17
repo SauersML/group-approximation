@@ -8,7 +8,7 @@ public import Mathlib
 public import K1Injectivity.CharClass.LIXStepCOddRelative
 public import K1Injectivity.CharClass.LIXStepCOddThom
 
-/-! # Step C's odd side, wired to the eight relative terms -/
+/-! # The odd side with its relative cohomology groups -/
 
 @[expose] public section
 

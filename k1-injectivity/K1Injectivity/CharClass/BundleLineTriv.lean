@@ -8,7 +8,7 @@ public import Mathlib
 public import K1Injectivity.CharClass.BundleCoordEmbed
 public import K1Injectivity.CharClass.BundleInvariance
 
-/-! # Complex vector bundles in the projection model, XVI: trivializing a line -/
+/-! # Complex vector bundles in the projection model: trivializing a line -/
 
 @[expose] public section
 
@@ -274,17 +274,14 @@ theorem tautClassifyPlusOne_apply (p : Bundle X ι) (hp : ∀ x, (p x).trace = 1
 /-- **The chart trivialization carries the tautological line to the tautological
 line of `ℂP¹`.**
 
-`projPlusOneHomeoCPOne` identifies the spaces and, by
-`projPlusOneHomeoCPOne_over_base`, commutes with the projection to `X`.  This
-adds the third and last piece of data: the tautological line of `P(p ⊕ 1)` is
-the pullback of the tautological line of `ℂP¹` along the `ℂP¹` component of that
-homeomorphism.  So the identification is one of triples, base map included, and
-a consumer needs no separate argument that the degree-two generator goes to the
-degree-two generator.
+`projPlusOneHomeoCPOne` identifies the spaces and commutes with the projection
+to `X`.  Here the tautological line of `P(p ⊕ 1)` is identified with the pullback
+of the tautological line of `ℂP¹` along the `ℂP¹` component of that
+homeomorphism, so the degree-two generator goes to the degree-two generator.
 
 The chain is `tautIso` along each of the two bundle isomorphisms, pulled back
-along the first `projHomeo`, and then the definitional identity
-`tautLine_eq_comap_cpTaut` at the trivial rank-two bundle. -/
+along the first `projHomeo`, and then a definitional identity
+at the trivial rank-two bundle. -/
 noncomputable def tautLineIsoCPOne (p : Bundle X ι) (hp : ∀ x, (p x).trace = 1)
     (i : ι) (hi : ∀ x, p x i i ≠ 0) :
     BundleIso (tautLine p.plusOne) (comap (tautClassifyPlusOne p hp i hi) (cpTaut 1)) :=

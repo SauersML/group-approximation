@@ -7,7 +7,7 @@ module
 public import Mathlib
 public import K1Injectivity.CharClass.BundleLocal
 
-/-! # Complex vector bundles in the projection model, XX: the part over an open set -/
+/-! # Complex vector bundles in the projection model: the part over an open set -/
 
 @[expose] public section
 
@@ -83,9 +83,7 @@ def projInclOn (p : Bundle X ι) (U : Set X) : C(Proj (p.restrictTo U), Proj p) 
       (continuous_snd.comp continuous_subtypeVal)).subtype_mk _
 
 /-- **Including into the whole projectivisation commutes with the hyperplane
-inclusion.**  By `rfl`: `restrictTo_plusOne` makes the two sides typecheck
-against each other with no transport, and both carry the same padded matrix over
-the same base point. -/
+inclusion.**  Both sides carry the same padded matrix over the same base point. -/
 theorem projInclOn_projIncl [DecidableEq ι] (p : Bundle X ι) (U : Set X)
     (w : Proj (p.restrictTo U)) :
     projInclOn p.plusOne U (projIncl (p.restrictTo U) w)

@@ -133,7 +133,7 @@ theorem htx_inj (u v : TotalH (YTop Y))
       + Wu.tClass (prS1 Y) (sphereTopClass 1 (by omega))
         * Wu.xClass (prS5 Y) (sphereTopClass 5 (by omega))
         * TotalH.map (prY Y) v = 0) : v = 0 := by
-  refine DirectSum.ext _ (fun m => ?_)
+  refine DirectSum.ext fun m => ?_
   show TotalH.component (YTop Y) m v = TotalH.component (YTop Y) m (0 : TotalH (YTop Y))
   rw [map_zero]
   have hc := congrArg (TotalH.component (NTop Y) (1 + 5 + m)) h

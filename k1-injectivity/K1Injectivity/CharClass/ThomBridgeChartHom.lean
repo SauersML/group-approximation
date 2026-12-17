@@ -56,7 +56,7 @@ theorem bridgeChart_hom_eq (p : Bundle X ι) (n : ℕ)
 /-! ## The square for the first two steps -/
 
 /-- **The first two bridge steps are natural in the base.** One application of
-`relPullback_comm_of_map_eq` on top of `bridgeChartIncl_natural`, now that both
+`relPullback_comm_of_map_eq` on top of `bridgeChartIncl_natural`, since both
 steps are a single pullback. -/
 theorem bridgeChart_natural (p : Bundle X ι) (U : Set X) (n : ℕ)
     (ha : ∀ v ∈ ((Subtype.val : Bundle.Total p → X × (ι → ℂ)) ⁻¹' Bundle.puncturedSet p),

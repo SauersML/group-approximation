@@ -145,6 +145,8 @@ theorem relPullback_lixGL_chain (hGc : Continuous G)
   rw [s1, s2, s3]
   simp only [Category.assoc]
 
+-- `{q | q.2 ≠ 0}` and `{q | q.2 ∈ puncturedSet _}` are compared after unfolding.
+set_option backward.isDefEq.respectTransparency false in
 theorem relPullback_lixGR_chain (hGc : Continuous G)
     (hGu : ∀ m, IsCornerUnitary (Vmat m) (G m)) :
     relPullback (ZMod 2) (lixGRmap hGc hGu) (lixGR_mapsTo hGc hGu) (2 * lixRank dd)
@@ -203,7 +205,8 @@ theorem relPullback_lixGR_chain (hGc : Continuous G)
           (RelativeSupport.slice_mapsTo (lixZeroInBall hGc hGu)
             (puncturedSet (lixRank dd))) (2 * lixRank dd) :=
     relPullback_comp (ZMod 2)
-      (RelativeSupport.sliceMap (lixZeroInBall hGc hGu) (Fin (lixRank dd) → ℂ)) _
+      (RelativeSupport.sliceMap (lixZeroInBall hGc hGu) (Fin (lixRank dd) → ℂ))
+      (lixTrivInv hGc hGu ≫ lixInclOn hGc hGu)
       (RelativeSupport.slice_mapsTo (lixZeroInBall hGc hGu) (puncturedSet (lixRank dd)))
       hti hsti (2 * lixRank dd)
   have s4 : relPullback (ZMod 2) (lixTrivInv hGc hGu ≫ lixInclOn hGc hGu) hti

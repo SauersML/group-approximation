@@ -12,7 +12,7 @@ public import K1Injectivity.CharClass.LIXStepCOddWired
 public import K1Injectivity.CharClass.LemmaTwoOddNonvanishing
 public import K1Injectivity.CharClass.LemmaTwoTopClass
 
-/-! # `LIXStepCOddWired` and `LemmaTwoOddNonvanishing`, threaded into one theorem -/
+/-! # Lemma 2 -/
 
 @[expose] public section
 

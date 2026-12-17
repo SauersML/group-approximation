@@ -34,8 +34,8 @@ theorem puncturedAcyclic_sphereOne
 
 /-! ## 2. The five-sphere factor -/
 
-/-- **The five-sphere factor, modulo the model homeomorphism.** Given the homeomorphism between the two
-models, the conclusion transports by `PuncturedAcyclic.congr'`. -/
+/-- **The five-sphere factor, modulo the model homeomorphism.** Given the homeomorphism
+between the two models, the conclusion transports by `PuncturedAcyclic.congr'`. -/
 theorem puncturedAcyclic_unitVectorsThree_of_homeo {E : Type}
     [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     (e : ↥(unitVectors (Fin 3)) ≃ₜ ↥(Metric.sphere (0 : E) 1))

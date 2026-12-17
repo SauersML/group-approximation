@@ -7,7 +7,7 @@ module
 public import Mathlib
 public import K1Injectivity.CharClass.BundleRankOne
 
-/-! # Complex vector bundles in the projection model, III: the spaces -/
+/-! # Complex vector bundles in the projection model: the spaces -/
 
 @[expose] public section
 

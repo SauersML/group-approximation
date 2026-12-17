@@ -7,7 +7,7 @@ module
 public import Mathlib
 public import K1Injectivity.CharClass.BundleSpace
 
-/-! # Complex vector bundles in the projection model, VI: isomorphism invariance -/
+/-! # Complex vector bundles in the projection model: isomorphism invariance -/
 
 @[expose] public section
 

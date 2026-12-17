@@ -7,7 +7,7 @@ module
 public import Mathlib
 public import K1Injectivity.CharClass.BundlePairs
 
-/-! # Complex vector bundles in the projection model, XXX: the total space over a -/
+/-! # Complex vector bundles in the projection model: the total space over a subset -/
 
 @[expose] public section
 
@@ -44,7 +44,7 @@ theorem totalTrivOn_invFun_mem (p : Bundle X ι) (x₀ : X) (V : Set X)
   rw [Matrix.mulVec_mulVec, ← inv_intert_mul (hV w.1.2), ← Matrix.mulVec_mulVec, w.2.2]
 
 /-- **Local triviality of the total space over any subset of a trivialising
-set.**  `totalTriv` is the case `V = trivSet p x₀`. -/
+set.** -/
 noncomputable def totalTrivOn (p : Bundle X ι) (x₀ : X) (V : Set X) (hV : V ⊆ trivSet p x₀) :
     Total (p.restrictTo V) ≃ₜ ↥V × ↥(fibreSet (p x₀)) where
   toFun w := ((w : ↥V × (ι → ℂ)).1,

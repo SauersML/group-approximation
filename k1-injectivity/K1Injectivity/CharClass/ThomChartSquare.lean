@@ -8,7 +8,7 @@ public import Mathlib
 public import K1Injectivity.CharClass.ThomBridgeTotalNatural
 public import K1Injectivity.CharClass.ThomHyperSquare
 
-/-! # The chart square, and the Thom bridge's naturality with nothing left to supply -/
+/-! # The chart square, and the naturality of the Thom bridge -/
 
 @[expose] public section
 
@@ -74,8 +74,8 @@ theorem chartSquare (p : Bundle X ι) (U : Set X) (n : ℕ) :
 
 set_option maxHeartbeats 1000000 in
 /-- **The Thom bridge is natural in the base.**  `bridgeTotal_natural` with both
-of its squares supplied, so a consumer restricting a class of the vector-bundle
-pair to a compact Hausdorff part of the base can carry it across the bridge.
+of its squares supplied, so a class of the vector-bundle
+pair, restricted to a compact Hausdorff part of the base, can be carried across the bridge.
 
 The base of the restriction must be compact Hausdorff, because `bridgeTotal`
 itself is: the statement is unavailable over an arbitrary neighbourhood, and that

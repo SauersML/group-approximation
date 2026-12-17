@@ -7,7 +7,7 @@ module
 public import Mathlib
 public import K1Injectivity.CharClass.BundleGysinPieces
 
-/-! # Complex vector bundles in the projection model, XXXII: `P(p)` as a subset of -/
+/-! # Complex vector bundles in the projection model: `P(p)` as a subset of `P(p ⊕ 1)` -/
 
 @[expose] public section
 

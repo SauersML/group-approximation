@@ -19,7 +19,7 @@ public import K1Injectivity.Singular.SphereModTwoHomologyVanishingMore
 public import K1Injectivity.Singular.SphereModTwoTopClass
 public import K1Injectivity.Singular.Spheres
 
-/-! # Prompt 04 Lean target: construct sphere mod-two top homology generator data -/
+/-! # A generator of the top mod-two homology of the sphere -/
 
 @[expose] public section
 
@@ -32,10 +32,7 @@ open CategoryTheory CategoryTheory.Limits AlgebraicTopology
 
 namespace K1Injectivity.Singular
 
-/-- The generator-only part of the sphere top `F_2`-homology datum.
-
-This deliberately omits the degree-action field of `SphereModTwoTopData e`.
-That action is Prompt 05. -/
+/-- A generator of the top `F_2`-homology of the sphere. -/
 structure SphereModTwoTopGeneratorData (n : Nat) where
   /-- A chosen top class in `H_n(S^n; F_2)`. -/
   g : homologyZMod2 (TopCat.of (Sphere n)) n
@@ -47,7 +44,7 @@ structure SphereModTwoTopGeneratorData (n : Nat) where
 
 /-! ## Transport from an explicit top homology iso -/
 
-/-- A temporary explicit iso package for the top `F_2` homology of the sphere. -/
+/-- The type of isomorphisms of the top `F_2`-homology of the sphere with `F_2`. -/
 def SphereModTwoTopHomologyIso (n : Nat) : Type :=
   homologyZMod2 (TopCat.of (Sphere n)) n ≅ ModuleCat.of (ZMod 2) (ZMod 2)
 
@@ -91,18 +88,16 @@ def sphereModTwoTopGeneratorDataOfIso {n : Nat}
   g_ne := sphereModTwoTopGeneratorOfIso_ne_zero E
   spans := sphereModTwoTopGeneratorOfIso_spans E
 
-/-! ## Main Prompt 04 target -/
+/-! ## The generator -/
 
-/-- Main theorem of Prompt 04: construct the explicit top `F_2` homology iso.
-
-This reuses the already-constructed mod-two top homology iso `sphereModTwoTop_iso`,
-obtained from the mod-two Mayer--Vietoris suspension tower (`sphereModTwoSuspension`)
+/-- **The top `F_2`-homology of the sphere is `F_2`**, by `sphereModTwoTop_iso`, obtained
+from the mod-two Mayer--Vietoris suspension tower (`sphereModTwoSuspension`)
 with the base case `H_1(S^1; F_2) ≅ F_2`. -/
 def construct_sphereModTwoTopHomologyIso (n : Nat) (hn : 1 <= n) :
     SphereModTwoTopHomologyIso n :=
   sphereModTwoTop_iso n hn
 
-/-- Main theorem of Prompt 04: the top `F_2` homology of `S^n`, for `n >= 1`, has
+/-- The top `F_2` homology of `S^n`, for `n >= 1`, has
 one nonzero spanning generator. -/
 def construct_SphereModTwoTopGeneratorData (n : Nat) (hn : 1 <= n) :
     SphereModTwoTopGeneratorData n :=

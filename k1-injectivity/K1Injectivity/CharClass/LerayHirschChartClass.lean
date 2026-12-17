@@ -81,7 +81,7 @@ def chartCP (p : Bundle X ι) (U : Opens (TopCat.of X))
 
 Nothing is transported: the two `comap`s on each side
 are definitionally the ones named here, because `projOverHomeo` preserves the
-matrix and `restrictTo_plusOne` is `rfl`. -/
+matrix. -/
 def chartTautIso (p : Bundle X ι) (U : Opens (TopCat.of X))
     (hp : ∀ x : ↥((U : Opens (TopCat.of X)) : Set X),
       ((p.restrictTo ((U : Opens (TopCat.of X)) : Set X)) x).trace = 1)

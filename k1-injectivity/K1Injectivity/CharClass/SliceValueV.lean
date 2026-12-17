@@ -33,14 +33,6 @@ noncomputable section
 
 variable {ℓ : ℕ} {dd : Fin ℓ → ℕ}
 
-/-- Equal bundles have equal Euler classes; the trace proofs are irrelevant. -/
-theorem lineEulerOf_congr {X : Type} [TopologicalSpace X] {ι : Type} [Fintype ι]
-    [DecidableEq ι] {L L' : Bundle X ι} (h : L = L')
-    (hL : ∀ x, (L x).trace = 1) (hL' : ∀ x, (L' x).trace = 1) :
-    lineEulerOf L hL = lineEulerOf L' hL' := by
-  subst h
-  rfl
-
 /-- The roots of `V`, as the Euler classes of the flat family. -/
 def vRootE (dd : Fin ℓ → ℕ) (l : ℕ) : Hmod2 (TopCat.of (baseY dd)) 2 :=
   lineEulerOf (vLineFlatBundle dd l) (fun y => trace_vLineFlatBundle dd l y)

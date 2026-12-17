@@ -15,7 +15,7 @@ public import K1Injectivity.Singular.SphereModTwoHomologyVanishingMore
 public import K1Injectivity.Singular.SphereModTwoOneBase
 public import K1Injectivity.Singular.Spheres
 
-/-! # Mod-two top homology class of the sphere (Branch 2 construction) -/
+/-! # The top mod-two homology class of the sphere -/
 
 @[expose] public section
 

@@ -86,10 +86,8 @@ theorem range_comp_eq_ker_of_square {A B C D E : Type}
 
 /-- **The coordinate image of the relative group is the kernel of the restriction.**
 
-This is the `habs` of `LIXThomAssembly.thomData_of_absToSub`, at
-`coeff = LinearEquiv.refl` and `g i` multiplication by the `i`-th Chern
-coefficient of the subspace's presentation.  The `hinj0` of that theorem is a
-separate input and is not proved here. -/
+Here `g i` is multiplication by the `i`-th Chern coefficient of the subspace's
+presentation. -/
 theorem range_thomJm_eq_ker_restrictMap (Z : Set P)
     (π : P ⟶ X) (π' : TopCat.of Z ⟶ X) (hπ : sInclusion Z ≫ π = π')
     (ξ : Hmod2 P 2) (ξ' : Hmod2 (TopCat.of Z) 2) (hξ : pull (sInclusion Z) 2 ξ = ξ')

@@ -9,7 +9,7 @@ public import K1Injectivity.CharClass.BundleFrame
 public import K1Injectivity.CharClass.BundleHomotopy
 public import K1Injectivity.CharClass.BundleZeroSection
 
-/-! # Complex vector bundles in the projection model, X: pairs and pullbacks -/
+/-! # Complex vector bundles in the projection model: pairs and pullbacks -/
 
 @[expose] public section
 

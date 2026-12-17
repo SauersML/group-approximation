@@ -8,7 +8,7 @@ public import Mathlib
 public import K1Injectivity.CharClass.BundleInvariance
 public import K1Injectivity.CharClass.BundlePairs
 
-/-! # Complex vector bundles in the projection model, XI: the flag bundle -/
+/-! # Complex vector bundles in the projection model: the flag bundle -/
 
 @[expose] public section
 

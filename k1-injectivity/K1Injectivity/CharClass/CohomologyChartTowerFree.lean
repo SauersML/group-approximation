@@ -30,8 +30,8 @@ variable (U : Type) [TopologicalSpace U] (d : ℕ)
 /-! ## 2. The top coefficient always dies -/
 
 set_option maxHeartbeats 1000000 in
-/-- `peel_base_eq_zero` with the generator on the right, which is the side the
-tower is built on. -/
+/-- **One step of the tower.**  If a class from the base plus a multiple of the
+generator vanishes, the class from the base is zero. -/
 theorem peel_base_eq_zero_right (hd : 1 ≤ d + 1) (n : ℕ)
     (a : Hmod2 (TopCat.of U) (n + 2)) (y : Hmod2 (cpProdTop U d) n)
     (h : pull (cpPrU U d) (n + 2) a
@@ -74,8 +74,8 @@ theorem peelTower_succ_top_eq_zero (hd : 1 ≤ d + 1) (m k : ℕ)
 
 set_option maxHeartbeats 1000000 in
 /-- **The connecting class of the chart cover is nonzero at every rank.**  At rank
-two this was `cpTopPt_zero_ne_zero`; above it the same argument runs on
-`cpTop_cup_injective_closed`, which is now unconditional. -/
+two this is `cpTopPt_zero_ne_zero`; above it the same argument runs on
+`cpTop_cup_injective_closed`. -/
 theorem cpTopPt_ne_zero (d : ℕ) : cpTopPt d ≠ 0 := by
   match d with
   | 0 => exact cpTopPt_zero_ne_zero

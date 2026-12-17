@@ -8,7 +8,7 @@ public import Mathlib
 public import K1Injectivity.CharClass.ThomFreeDegreewise
 public import K1Injectivity.CharClass.ThomStepCEuler
 
-/-! # The residual of Step C, named exactly -/
+/-! # What Step C needs from the Thom class -/
 
 @[expose] public section
 

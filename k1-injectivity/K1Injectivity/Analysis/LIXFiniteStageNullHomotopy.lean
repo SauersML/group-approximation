@@ -193,7 +193,7 @@ unital ⋆-subalgebras `S i`.  If a unitary `a` of `B` that lies in the stage `S
 null-homotopic in the unitary group of `B`, then it is already null-homotopic in the unitary
 group of a later stage `S j`, `j ≥ k`.
 
-The converse inclusion is `joined_of_joinedIn_unitaryIn`, so the two together say
+The converse inclusion is clear, so
 `U₀(B) ∩ U(S k) = ⋃_{j ≥ k} (U₀(S j) ∩ U(S k))`. -/
 theorem exists_ge_joinedIn_one_of_joined (hclosed : ∀ i, IsClosed (S i : Set B))
     (hmono : Monotone S) (hdense : Dense (⋃ i, (S i : Set B)))

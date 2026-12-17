@@ -147,9 +147,7 @@ theorem wu {N F : TopCat.{0}} {r : ℕ} {γ : ℕ → TotalH N} (S : SplittingDa
 
 end SplittingData
 
-/-- **The splitting principle with the flag space and its rank hidden.**  A
-consumer whose record does not otherwise mention the flag bundle wants a single
-`Prop`-valued field, not two extra type parameters; this is that field. -/
+/-- **The splitting principle with the flag space and its rank hidden.** -/
 def HasSplitting (N : TopCat.{0}) (γ : ℕ → TotalH N) : Prop :=
   ∃ (F : TopCat.{0}) (r : ℕ), Nonempty (SplittingData N F r γ)
 
@@ -163,9 +161,8 @@ theorem HasSplitting.wu {N : TopCat.{0}} {γ : ℕ → TotalH N} (hS : HasSplitt
 
 /-! ## 4. The endpoint with `hwu` and `hcartan` collapsed -/
 
-/-- **Lemma 2, the even half, from the `Prop`-valued splitting principle.**  Same
-as `gamma_top_eq_zero_of_splitting` with the flag space and rank hidden, so that
-`hsplit` is one field of a record rather than two type parameters plus a field. -/
+/-- **Lemma 2, the even half, from the `Prop`-valued splitting principle**, with
+the flag space and its rank hidden in `hsplit`. -/
 theorem gamma_top_eq_zero_of_hasSplitting
     {N Y S₁ S₅ : TopCat.{0}}
     (p : N ⟶ Y) (q₁ : N ⟶ S₁) (q₅ : N ⟶ S₅)

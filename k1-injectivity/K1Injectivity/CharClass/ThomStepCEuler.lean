@@ -72,14 +72,7 @@ theorem topChernClass_ne_zero_of_su_ne_zero (hacyclic : PuncturedAcyclic N twoR 
   topChernClass_ne_zero_of_local hacyclic j i hexact absEquiv exc chartIso
     (hsu_of_ne_zero exc chartIso hne) hgamma
 
-/-- The same with the top line as a `Nonempty`, so a consumer holding a
-`HasTopLine` need not perform a `Nonempty.some` of its own.
-
-This is **hygiene, not foundations.** It does not make anything choice-free:
-the mod-2 cohomology development and the Mathlib beneath it use `Classical.choice`
-throughout, and `#print axioms` reports it for every theorem here. What it
-removes is a gratuitous `Nonempty.some` in the *consumer's* own code, which is
-the consumer's responsibility in a way that Mathlib's use is not. -/
+/-- The same with the top line as a `Nonempty`. -/
 theorem topChernClass_ne_zero_of_su_ne_zero_line (hacyclic : PuncturedAcyclic N twoR z)
     {rel chart : ModuleCat.{0} (ZMod 2)} {r : ℕ}
     (j : rel ⟶ cohomologyZMod2 (TopCat.of N) twoR)

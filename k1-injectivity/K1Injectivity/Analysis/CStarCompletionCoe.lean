@@ -55,9 +55,8 @@ normed `A`: the completion adds points but identifies none. -/
 theorem norm_coeStarAlgHom (a : A) : ‖coeStarAlgHom A a‖ = ‖a‖ :=
   Completion.norm_coe a
 
-/-- The canonical map has dense range.  With
-`CStarCompletionHom.extendStarAlgHom_unique` this is what makes an extension
-across the completion unique. -/
+/-- The canonical map has dense range, so a continuous extension across the
+completion is unique. -/
 theorem denseRange_coeStarAlgHom : DenseRange (coeStarAlgHom A) :=
   Completion.denseRange_coe
 

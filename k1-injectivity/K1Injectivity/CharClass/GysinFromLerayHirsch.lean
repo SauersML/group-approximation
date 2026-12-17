@@ -25,9 +25,8 @@ noncomputable section
 
 /-! ## The ring of a space carrying such data -/
 
-/-- **The cup powers of the Euler class never vanish**, in the range where the
-Gysin data exists.  Same walk up the even degrees as `cupPowE_ne_zero`, but
-taking the bijectivity directly rather than through a `GysinSequence`. -/
+/-- **The cup powers of the Euler class never vanish**, in the range where
+cupping with it is bijective.  The proof walks up the even degrees. -/
 theorem cupPowE_ne_zero_of_bijective {X : TopCat.{0}} {e : Hmod2 X 2} (N : ℕ)
     (hbij : ∀ m : ℕ, m < N → Function.Bijective (cupRightE e (2 * m)))
     (hone : (one X) ≠ 0) {m : ℕ} (hm : m ≤ N) : cupPowE e m ≠ 0 := by

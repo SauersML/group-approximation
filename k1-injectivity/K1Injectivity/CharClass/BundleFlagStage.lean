@@ -7,7 +7,7 @@ module
 public import Mathlib
 public import K1Injectivity.CharClass.BundleFlag
 
-/-! # Complex vector bundles in the projection model, XXVIII: one stage of the flag -/
+/-! # Complex vector bundles in the projection model: one stage of the flag tower -/
 
 @[expose] public section
 
@@ -43,7 +43,7 @@ theorem flagZero_invFun_mem (p : Bundle X ι) (x : X) :
 /-- **`Fl₀(p) = X`.**  The first two clauses of `flagSet` are vacuous at `n = 0`
 and the third forces the line family to be zero, so a zero-flag is just a point
 of the base.  This is the base case of an induction up the tower; the inductive
-step goes through `flagForget`, not through `flagOne`. -/
+step goes through `flagForget`. -/
 def flagZero (p : Bundle X ι) : Flag p 0 ≃ₜ X where
   toFun w := (w : X × (ℕ → Matrix ι ι ℂ)).1
   invFun x := ⟨(x, fun _ => 0), flagZero_invFun_mem p x⟩

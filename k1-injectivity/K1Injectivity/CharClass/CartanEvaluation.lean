@@ -47,8 +47,7 @@ functional `Λ`-linear. -/
 noncomputable abbrev trivialCoeff : Module GroupRingZ2 (ZMod 2) :=
   moduleOfInvolution (1 : Module.End (ZMod 2) (ZMod 2)) (one_mul 1)
 
-/-- The generator of the group ring acts trivially on the coefficient module,
-which is the hypothesis `map_one_add_gen_eq_zero` needs. -/
+/-- The generator of the group ring acts trivially on the coefficient module. -/
 lemma trivialCoeff_gen_smul (r : ZMod 2) :
     letI := trivialCoeff
     groupRingGen • r = r :=

@@ -865,33 +865,6 @@ theorem mvShortExact (U V : Opens X) (hUV : U ⊔ V = ⊤) :
     (mvShortComplex R U V hUV).ShortExact :=
   mvShortComplex_shortExact R U V hUV
 
-/-- **Exactness at `H_n(U ∩ V)`** in the Mayer–Vietoris sequence:
-`H_n(C_*^{U,V}(X)) →(δ) H_{n-1}(U ∩ V) →(incl) H_{n-1}(U) ⊕ H_{n-1}(V)`. -/
-theorem mvHomology_exact_inter (U V : Opens X) (hUV : U ⊔ V = ⊤)
-    (i j : ℕ) (hij : (ComplexShape.down ℕ).Rel i j) :
-    (ShortComplex.mk ((mvShortExact R U V hUV).δ i j hij)
-      (HomologicalComplex.homologyMap (mvShortComplex R U V hUV).f j)
-      ((mvShortExact R U V hUV).δ_comp i j hij)).Exact :=
-  (mvShortExact R U V hUV).homology_exact₁ i j hij
-
-/-- **Exactness at `H_n(U) ⊕ H_n(V)`** in the Mayer–Vietoris sequence:
-`H_n(U ∩ V) → H_n(U) ⊕ H_n(V) → H_n(C_*^{U,V}(X))`. -/
-theorem mvHomology_exact_sum (U V : Opens X) (hUV : U ⊔ V = ⊤) (i : ℕ) :
-    (ShortComplex.mk (HomologicalComplex.homologyMap (mvShortComplex R U V hUV).f i)
-      (HomologicalComplex.homologyMap (mvShortComplex R U V hUV).g i)
-      (by rw [← HomologicalComplex.homologyMap_comp, (mvShortComplex R U V hUV).zero,
-        HomologicalComplex.homologyMap_zero])).Exact :=
-  (mvShortExact R U V hUV).homology_exact₂ i
-
-/-- **Exactness at `H_n(C_*^{U,V}(X))`** in the Mayer–Vietoris sequence:
-`H_n(U) ⊕ H_n(V) → H_n(C_*^{U,V}(X)) →(δ) H_{n-1}(U ∩ V)`. -/
-theorem mvHomology_exact_X (U V : Opens X) (hUV : U ⊔ V = ⊤)
-    (i j : ℕ) (hij : (ComplexShape.down ℕ).Rel i j) :
-    (ShortComplex.mk (HomologicalComplex.homologyMap (mvShortComplex R U V hUV).g i)
-      ((mvShortExact R U V hUV).δ i j hij)
-      ((mvShortExact R U V hUV).comp_δ i j hij)).Exact :=
-  (mvShortExact R U V hUV).homology_exact₃ i j hij
-
 /-- Vanishing of `H_i(C_*(U))` and `H_i(C_*(V))` implies vanishing of the middle
 homology `H_i(C_*(U) ⊕ C_*(V))` of the Mayer–Vietoris sequence. -/
 theorem isZero_mvX₂_homology (U V : Opens X) (hUV : U ⊔ V = ⊤) (i : ℕ)

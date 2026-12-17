@@ -192,9 +192,8 @@ theorem splitB_sq (dd : Fin ℓ → ℕ) {γN : ℕ → TotalH (KnTwo.NTop (base
 
 /-! ## 5b. The `ChernSplit`, from the degree concentration alone -/
 
-/-- So the
-splitting is not an obligation for anyone: it follows from `γ k` being the ring
-image of a graded family. -/
+/-- **The splitting of a graded family.**  It follows from `γ k` being the ring
+image of a class of degree `2 k`. -/
 def chernSplitOfGraded (dd : Fin ℓ → ℕ) (γ : ℕ → TotalH (lixN dd))
     (g : ∀ k : ℕ, Hmod2 (lixN dd) (2 * k))
     (hg : ∀ k : ℕ, γ k = TotalH.of (lixN dd) (2 * k) (g k)) :
@@ -225,10 +224,8 @@ theorem lix_gamma_top_eq_zero (dd : Fin ℓ → ℕ) (hC : CartanTotal)
 
 /-! ## 8. The Cartan formula, discharged -/
 
-/-- `CartanTotal`
-was defined as `∀ X, Steenrod.CartanOf X` precisely so that one theorem would
-discharge the Cartan field at every space at once — the mapping-torus base and the
-flag total space together — with no per-space work and no adapter. -/
+/-- **The Cartan formula at every space**, in particular at the mapping-torus base and
+at the flag space. -/
 theorem cartanTotal : CartanTotal := fun X => cartanOf_holds X
 
 end

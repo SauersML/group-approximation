@@ -8,7 +8,7 @@ public import Mathlib
 public import K1Injectivity.CharClass.LIXChernValue
 public import K1Injectivity.CharClass.ParityEvenFlagRelation
 
-/-! # `hsplit` for the LIX mapping torus -/
+/-! # The splitting principle for the mapping torus -/
 
 @[expose] public section
 

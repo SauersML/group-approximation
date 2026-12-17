@@ -7,7 +7,7 @@ module
 public import Mathlib
 public import K1Injectivity.CharClass.BundleLocal
 
-/-! # Complex vector bundles in the projection model, XXXIV: the total space over an -/
+/-! # Complex vector bundles in the projection model: the total space over an open set -/
 
 @[expose] public section
 
