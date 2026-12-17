@@ -235,10 +235,13 @@
 - **Do exactly the one-ended groups with decidable word problem have strongly aperiodic local rules?** (Bitar, 2024; Esnay, Giocanti and Moutot, 2025) [No, both directions fail](research/both-halves-of-the-aperiodic-rule-conjecture-fail.md).
 - **Is a group virtually free if all its subshifts of finite type have computable points?** (Barbieri and Carrasco-Vargas, 2024) [No](research/decidable-domino-on-a-one-ended-nonamenable-group.md).
 - **Can a boundedly acyclic group have bounded cohomology in separable dual modules?** (Campagnolo, Fournier-Facio, Lodha and Moraschini, 2024) [Yes](research/rational-quaternions-separate-two-acyclicity-notions.md).
+- **Is the Bestvina-Brady Dehn function a lower bound for all finitely presented kernels onto Z?** (Zaremsky, 2026) [no: cubic against quadratic](research/raag-kernel-dehn-function-below-bestvina-brady.md).
+- **If a right-angled Artin group virtually maps onto Z with kernel of type F_n, does it itself?** (Zaremsky, 2023) [Yes](research/raag-virtual-fn-kernel-implies-raag-fn-kernel.md).
 - **Is the braided Thompson group bV Hopfian?** (Zaremsky, 2014) [Yes](research/braided-thompson-v-is-hopfian.md).
 - **Are the groups CT_P(Z) pairwise non-isomorphic for different sets P of odd primes?** (Kohl, Kourovka 17.60) [Yes](research/ct-p-z-groups-are-pairwise-nonisomorphic.md).
 - **Does Thompson's group F act coboundedly on the hyperbolic plane?** (Balasubramanya, Fournier-Facio and Zaremsky, 2024) [No](research/thompson-f-has-no-cobounded-action-on-hyperbolic-plane.md).
 - **What are the BNSR invariants of Röver–Nekrashevych groups?** (Zaremsky, Problem 1.14, 2023) [Always the whole character sphere](research/rover-nekrashevych-vdr-sigma-full-for-every-r.md).
+- **Is the Rips complex of every right-angled Artin group eventually contractible in the standard word metric?** (Zaremsky, 2024) [Yes, from k(k+1)-1 on, k the clique number](research/every-raag-is-rips-type-r.md).
 - **Does every virtually torsion-free cubulated group embed in a finitely presented simple group?** (Belk, Bleak, Chatterji, Matucci and Perego, 2026) [Yes](research/virtually-torsion-free-cubulated-groups-satisfy-boone-higman.md).
 - **Is there an explicit finitely presented simple group whose word problem is not primitive recursive?** (Cannonito, Kourovka 7.19) [Yes](research/kourovka-7-19-explicit-fp-simple-group-with-non-pr-word-problem.md).
 - **Does a Rice-Shapiro theorem hold for co-recursive presentations of groups?** (Rauzy, 2024) [No, already for finite groups](research/rice-shapiro-fails-for-lists-of-nontrivial-words.md). [[Lean](GroupApproximation/CoRecursive/Main.lean)]
@@ -305,10 +308,12 @@
 - **Does the tensor product of two C\*-algebras with Cuntz semigroup Cu(Z) have it too?** (Schafhauser, Tikuisis and White, 2025, Problem XCV) [No, even for simple nuclear ones](research/stw95-cu-z-tensor-counterexample.md).
 - **Is the minimal tensor product of pure C\*-algebras always pure?** (Schafhauser, Tikuisis and White, 2025, Problem XCV) [No](research/pure-tensor-entangled-compact-counterexample.md).
 - **Is the C\*-algebra of the second 2-graph of Evans and Sims AF?** (Evans and Sims, 2012) [Yes, it is the stabilized CAR algebra](research/evans-sims-2-graph-algebra-is-af.md).
+- **Are the left and right regular C\*-algebras of a monoid always both nuclear or neither?** (Li, 2017) [No, Thompson's monoid separates them](research/thompson-monoid-left-not-nuclear-right-nuclear.md).
 - **Has an integral ℓ¹-invertible f without integral left inverse always determinant greater than 1?** (Deninger, 2009; Hayes, 2015) [No, not over every group](research/determinant-one-does-not-force-integral-inverse.md).
 - **Which explicit loops generate pi_1(Aut(A)) for the Kirchberg algebra A with the K-theory of A_theta?** (Schafhauser, Tikuisis and White, 2025, Problem L) [Six circle actions on graph algebras](research/stw99-problem-l-explicit-automorphism-loops.md).
 - **Do the rotation loops span a direct summand of pi_1(Aut(A_theta))?** (Schafhauser, Tikuisis and White, 2025) [Yes](research/stw50-rotation-loops-form-a-direct-summand.md).
 - **Do Giol-Kerr crossed products and Villadsen algebras have the same tracial completion?** (Schafhauser, Tikuisis and White, 2025, Problem XXXV) [Yes, all of them share one](research/stw99-problem-xxxv-giol-kerr-tracial-completion.md).
+- **Must an operator with one-point spectrum and slowly growing powers have an invariant subspace?** (Atzmon, 1980) [No, not even on Hilbert space](research/invsub-annihilated-but-transitive.md).
 
 **Graphs, geometry and computation**
 
