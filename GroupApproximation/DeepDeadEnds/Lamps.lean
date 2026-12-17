@@ -4,11 +4,11 @@ import GroupApproximation.DeepDeadEnds.Criterion
 /-!
 # The group
 
-The free group `F` acts on good configurations by `(shift g c) x = c (g x)`. A finite set `A` of
-lamps is seen as the function `c ↦ ∑_{x ∈ A} c x` on good configurations. So there is a lamp at each
-element of `F`, and two finite sets of lamps are the same *pattern* if no good configuration can
-tell them apart. In particular, for each level `Y` and each `g`, the sets `{g · pt Y i} + g A`,
-`i = (A, w)` in `Y`, are all the same.
+The free group `F` acts on good configurations from the right, by `(shift g c) x = c (g x)`. A
+finite set `A` of lamps is seen as the function `c ↦ ∑_{x ∈ A} c x` on good configurations. So there
+is a lamp at each element of `F`, and two finite sets of lamps are the same *pattern* if no good
+configuration can tell them apart. In particular, for each level `Y` and each `g`, the sets
+`{g · pt Y i} + g A`, `i = (A, w)` in `Y`, are all the same.
 
 The patterns form a commutative group `Pattern` on which `F` acts by `act`, and each pattern is a
 product of translates of the one lamp at `1`. Our group is `Pattern ⋊[act] F`.
@@ -27,7 +27,7 @@ lemma sum_symmDiff (A B : Finset F) (f : F → ZMod 2) :
 /-- The good configurations. -/
 abbrev Conf := {c : F → ZMod 2 // Good c}
 
-/-- The action of the free group on good configurations. -/
+/-- The action of the free group on good configurations, from the right. -/
 def shift (g : F) (c : Conf) : Conf := ⟨fun x => c.1 (g * x), c.2.shift g⟩
 
 lemma shift_one (c : Conf) : shift 1 c = c :=

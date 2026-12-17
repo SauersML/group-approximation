@@ -17,10 +17,11 @@ set.** Let the infinite group `Q` act on the commutative group `L`, let `a * a =
 element of `L` be a finite product of translates `φ h a` (a finite set of lamps, one at each `h`).
 Suppose that for each finite generating set `T` of `Q` there is a constant `K` such that for each
 finite `D ⊆ Q` and each `R` some `x` in `L` has these three properties, for all `A ⊆ D` and all `w`
-of length `R`:
+of length `R`, where lengths in `Q` are for `T`:
 
-* `x` is the set `A` of lamps together with one lamp at a place `p A w`;
-* `p A w` lies behind `w`: `|w| + |w⁻¹ (p A w)| ≤ |p A w| + K`;
+* `x` is the product of the lamps in `A` and one lamp at a place `p A w` (two lamps at the
+  same place cancel);
+* `p A w` lies beyond `w`: `|w| + |w⁻¹ (p A w)| ≤ |p A w| + K`;
 * `x` cannot be written without a far lamp: each finite set of lamps that gives `x` has a lamp at
   some `h` with `|p A w| ≤ |h| + K`.
 

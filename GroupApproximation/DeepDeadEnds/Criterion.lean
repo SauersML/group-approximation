@@ -10,7 +10,7 @@ set `A` of lamps that are on, together with the position of the walker. Differen
 be the same element of `L`; that is the point.
 
 Suppose that some element `x` of `L` can be written in many ways: for all sets `A` of lamps near `1`
-and all positions `w` at the distance `R`, it is `A` together with one lamp `p A w` far behind `w`.
+and all positions `w` at the distance `R`, it is `A` together with one lamp `p A w` far beyond `w`.
 Suppose also that `x` cannot be written without a lamp at least as far away as these, up to a
 constant. Then `x` is a deep dead end, for each finite generating set `S` of `L ⋊[φ] Q`:
 

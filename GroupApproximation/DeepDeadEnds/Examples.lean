@@ -14,7 +14,8 @@ always false is caught.
 * `retreatDepth` and `HasBoundedRetreatDepth`: the retreat depth is `0` everywhere in the integers
   with the generator `1`; it is unbounded for the group of the theorem.
 * `far_lamp_criterion`: its hypotheses hold for lamps on the free group with two generators. They
-  fail if different sets of lamps are always different elements, as in the lamplighter groups.
+  fail if the acting group is finitely generated and different sets of lamps are always different
+  elements, as in the lamplighter groups.
 -/
 
 namespace DeadEnds
