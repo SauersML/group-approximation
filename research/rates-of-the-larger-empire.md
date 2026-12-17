@@ -29,7 +29,7 @@ If `I(h) < ∞`, then `r = h(max(|A|,|B|))` percolates, by the other page. For e
 
 ## What is not answered
 
-* Functions `h` with `I(h) = ∞` that grow regularly but do not satisfy (R).
+* Functions `h` with `I(h) = ∞` that grow regularly but do not satisfy (R). The open claim `regular-rates-percolate-iff-the-osgood-integral-is-finite` says that they do not percolate either; its proof has not been read by anybody but its author.
 * The plane itself in (a). The claim holds there for all processes that are limits of processes on tori. A process that is only known to have these rates might have empires that come in from infinity.
 
 ## Attempts

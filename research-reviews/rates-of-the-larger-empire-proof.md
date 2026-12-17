@@ -40,5 +40,7 @@ I read every line first in the author's draft with sha256 `fb24bf7316538d001670f
 
 ## Names and versions on main
 
-- `rates-of-the-larger-empire`: sha256 `23aa83d6fa5968db607226c6d6a00654b5fd47c35a73fb868aebc13fac47f232`
+- `rates-of-the-larger-empire`: sha256 `88593ec17a9be28bb7d700489781ea29b75095c7da93f2739ee21709181f7e35`
 - `rates-of-the-larger-empire-proof`: sha256 `204d682ed23e299c8e97a53613a429885dd03b90e8c079a4f0a6c6ac76d69c88`
+
+Later on 17 December 2026 the claim page got one sentence that points to `regular-rates-percolate-iff-the-osgood-integral-is-finite`, an open claim with an unread draft. The reader has not read this. No statement changed.

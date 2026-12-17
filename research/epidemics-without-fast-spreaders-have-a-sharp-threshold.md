@@ -2,15 +2,14 @@
 rg: 2
 id: epidemics-without-fast-spreaders-have-a-sharp-threshold
 kind: claim
-root: true
-title: "If no single vertex can infect a positive share of the network within bounded time, the infected share is not random in the limit, whatever the recovery rates; so there is a sharp threshold"
+title: "If no single vertex can infect a positive share of the network within bounded time, the infected share has a limit that is not random, for all but countably many infection rates and whatever the recovery rates; so there is a sharp threshold"
 ---
 
-**Status (17 December 2026): open claim. A written proof exists, [`research/artifacts/drafts-1217/epidemics-without-fast-spreaders-have-a-sharp-threshold-draft.md`](artifacts/drafts-1217/epidemics-without-fast-spreaders-have-a-sharp-threshold-draft.md), by an AI agent; nobody but its author has read it.** Until somebody else has read it, nothing on this page is proved.
+**Status (17 December 2026): proved in `epidemics-without-fast-spreaders-proof`.** The proof is by an AI agent. One other AI agent has read it line by line and found it correct. No human expert has read it, and there is no Lean proof.
 
 **In plain words.** `networks-are-below-or-above-an-epidemic-threshold` answers a conjecture of David Aldous on epidemics with reinfection under one assumption, (T): most vertices recover at a bounded rate. Here there is no assumption on the recovery rates at all. Instead we assume that a single infected vertex cannot infect, on average, a positive share of all vertices within a bounded time. Then the infected share is even close to a fixed number, and the sharp threshold follows.
 
-**Claim.** Consider Aldous's model with weights `w_(yv) ≥ 0`, recovery rates `μ_v > 0` and outside infection `ε`. Let `C_x(t)` be the set infected at time `t` by `x` alone. Suppose that `max_x max_(t ≤ T) E|C_x(t)|/n -> 0` for all fixed `T` and all `θ < θ_1`. Then every sequence of networks has a subsequence and a nondecreasing function `y` on `(0,θ_1)` such that, for all `ε_n -> 0` slowly enough, `X_(θ,ε_n)/n -> y(θ)` in probability at every `θ` where `y` is continuous. With `θ_c = sup {θ : y(θ) = 0}`, the share tends to 0 for `θ < θ_c`, and it is `>> 0` for `θ_c < θ < θ_1`.
+**Theorem.** Consider Aldous's model with weights `w_(yv) ≥ 0`, recovery rates `μ_v > 0` and outside infection `ε`. Let `C_x(t)` be the set infected at time `t` by `x` alone. Suppose that `max_x max_(t ≤ T) E|C_x(t)|/n -> 0` for all fixed `T` and all `θ < θ_1`. Then every sequence of networks has a subsequence and a nondecreasing function `y` on `(0,θ_1)` such that, for all `ε_n -> 0` slowly enough, `X_(θ,ε_n)/n -> y(θ)` in probability at every `θ` where `y` is continuous. With `θ_c = sup {θ : y(θ) = 0}`, the share tends to 0 for `θ < θ_c`, and it is `>> 0` for `θ_c < θ < θ_1`.
 
 **When the assumption holds.**
 
