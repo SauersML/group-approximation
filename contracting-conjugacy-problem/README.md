@@ -96,9 +96,10 @@ Almeida, A. C. Dantas and A. S. de Oliveira-Tosti ([2026](https://arxiv.org/abs/
 ray are a classical tool: see the directed automorphisms in Bartholdi, Grigorchuk and Šunić, [*Branch
 groups*](https://arxiv.org/abs/math/0510294) (2003), Definition 1.24, and Bartholdi's group of
 [2003](https://arxiv.org/abs/math/0210471), where a finite simple group acts along the ray `111...`. That paper also uses the
-known trick to reach a smaller set of places by a commutator. In `A₅` it is the idea of D. Barrington (1989); J. P. Wächter
-and A. Weiß ([2019](https://arxiv.org/abs/1906.03424)) used it in automaton groups. That even permutations are commutators is
-a theorem of O. Ore (1951).
+known trick to reach a smaller set of places by a commutator. In `A₅` D. Barrington (1989) used it as a logical "and", and J.
+P. Wächter and A. Weiß ([2019](https://arxiv.org/abs/1906.03424)) did so in automaton groups. They name older forms of the
+idea: A. I. Mal'cev (1962), W. D. Maurer and J. L. Rhodes (1965), K. Krohn, Maurer and Rhodes (1966), and Gurevich, as told
+by G. S. Makanin (1984). That even permutations are commutators is a theorem of O. Ore (1951).
 
 **Contracting groups** are due to V. Nekrashevych, whose definition is used here ([2010](https://arxiv.org/abs/0802.2554),
 Definition 4.2), and go back to Grigorchuk. That they contain no free groups of rank two is Theorem 4.2 of the same paper.

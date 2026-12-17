@@ -422,11 +422,14 @@ acknowledgements: >-
   (1966), as quoted by A. Miasnikov, S. Vassileva and A. Weiß (arXiv:1612.05954);
   S. Luder has orbits in place of orders. The word problem of contracting groups
   was solved by V. Nekrashevych, after R. Grigorchuk. Commutators in the
-  alternating group of degree 5 as a logical "and" are an idea of D. Barrington
-  (1989), used in automaton groups by J. P. Wächter and A. Weiß
-  (arXiv:1906.03424). That even permutations are commutators is a theorem of O.
-  Ore (Proc. Amer. Math. Soc. 2 (1951), 307-314). The works of Barrington, Conway,
-  Kaščák, Matthews, Minsky and Ore, and Nekrashevych's book, were not opened; they
-  are cited as others quote them. The theorem on the halting problem in Mathlib is
-  by M. Carneiro (arXiv:1810.08380). Built on Lean 4 and Mathlib, with the work of
-  all their contributors. We claim no approval by anybody cited here.
+  alternating group of degree 5 were used as a logical "and" by D. Barrington
+  (1989), and in automaton groups by J. P. Wächter and A. Weiß (arXiv:1906.03424),
+  who name older forms of the idea by A. I. Mal'cev (1962), W. D. Maurer and J. L.
+  Rhodes (1965), K. Krohn, Maurer and Rhodes (1966), and Gurevich. That even
+  permutations are commutators is a theorem of O. Ore (Proc. Amer. Math. Soc. 2
+  (1951), 307-314). The works of Barrington, Conway, Kaščák, Krohn, Makanin,
+  Mal'cev, Matthews, Maurer, Minsky, Ore and Rhodes, and Nekrashevych's book, were
+  not opened; they are cited as others quote them. The theorem on the halting
+  problem in Mathlib is by M. Carneiro (arXiv:1810.08380). Built on Lean 4 and
+  Mathlib, with the work of all their contributors. We claim no approval by
+  anybody cited here.
