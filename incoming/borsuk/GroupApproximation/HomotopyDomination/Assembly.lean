@@ -58,7 +58,10 @@ theorem normalClosure_sph {S R : Type} (rel : R → List (S × Bool)) (κ : Type
 /-- An empty relator does not change the group. -/
 noncomputable def spheresEquiv (P : PresData) (κ : Type) [Fintype κ] :
     (P.withSpheres κ).group ≃* P.group :=
-  QuotientGroup.quotientMulEquivOfEq (normalClosure_sph P.rel κ)
+  (QuotientGroup.quotientMulEquivOfEq (normalClosure_sph P.rel κ) :
+    (FreeGroup P.S ⧸ Subgroup.normalClosure
+      (Set.range fun r ↦ FreeGroup.mk (PC.sph P.rel κ r))) ≃*
+    (FreeGroup P.S ⧸ Subgroup.normalClosure (Set.range fun r ↦ FreeGroup.mk (P.rel r))))
 
 /-! ## The pair -/
 
