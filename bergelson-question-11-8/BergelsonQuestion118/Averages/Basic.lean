@@ -108,10 +108,10 @@ def State.core : PreInnerProductSpace.Core ℝ (Bare A) where
 theorem State.exists_isL2 :
     ∃ (L : Type u) (_ : NormedAddCommGroup L) (_ : InnerProductSpace ℝ L) (_ : CompleteSpace L)
       (ι : A →ₗ[ℝ] L), IsL2 s ι := by
-  letI c := s.core
-  letI : SeminormedAddCommGroup (Bare A) :=
+  let c := s.core
+  let : SeminormedAddCommGroup (Bare A) :=
     @InnerProductSpace.Core.toSeminormedAddCommGroup ℝ (Bare A) _ _ _ c
-  letI : InnerProductSpace ℝ (Bare A) := InnerProductSpace.ofCore c
+  let : InnerProductSpace ℝ (Bare A) := InnerProductSpace.ofCore c
   let ι : A →ₗ[ℝ] UniformSpace.Completion (Bare A) :=
     { toFun := fun a => ((show Bare A from a : Bare A) : UniformSpace.Completion (Bare A))
       map_add' := fun a b =>
@@ -254,7 +254,7 @@ lemma convTo_const (hν : ∀ N, IsProbabilityMeasure (ν N)) {E : Type*} [Norme
     [NormedSpace ℝ E] [CompleteSpace E] (F : E) : ConvTo ν (fun _ => F) F := by
   intro ε hε
   refine Eventually.of_forall fun N h => ?_
-  haveI := hν N
+  have := hν N
   simpa using hε.le
 
 variable [Countable Γ] [MeasurableSingletonClass Γ]
@@ -267,7 +267,7 @@ lemma ConvTo.clm (hν : ∀ N, IsProbabilityMeasure (ν N)) {E E' : Type*} [Norm
   obtain ⟨C, hC⟩ := hw
   have hT : 0 < ‖T‖ + 1 := by positivity
   filter_upwards [h (ε / (‖T‖ + 1)) (by positivity)] with N hN x
-  haveI := hν N
+  have := hν N
   rw [T.integral_comp_comm (integrable_of_bdd (ν N) fun g => hC (x * g)), ← map_sub]
   calc ‖T ((∫ g, w (x * g) ∂ν N) - F)‖ ≤ ‖T‖ * ‖(∫ g, w (x * g) ∂ν N) - F‖ := T.le_opNorm _
     _ ≤ ‖T‖ * (ε / (‖T‖ + 1)) := by gcongr; exact hN x
@@ -283,7 +283,7 @@ lemma ConvTo.add (hν : ∀ N, IsProbabilityMeasure (ν N)) {E : Type*} [NormedA
   obtain ⟨C, hC⟩ := hw
   obtain ⟨C', hC'⟩ := hw'
   filter_upwards [h (ε / 2) (by positivity), h' (ε / 2) (by positivity)] with N h1 h2 x
-  haveI := hν N
+  have := hν N
   rw [integral_add (integrable_of_bdd (ν N) fun g => hC (x * g))
     (integrable_of_bdd (ν N) fun g => hC' (x * g)), add_sub_add_comm]
   refine (norm_add_le _ _).trans ?_
@@ -322,7 +322,7 @@ theorem conv_of_approx (hν : ∀ N, IsProbabilityMeasure (ν N)) {E : Type*} [N
   -- the averages of `w` and of its approximations are close
   have hclose : ∀ n N x, ‖(∫ g, w (x * g) ∂ν N) - ∫ g, w' n (x * g) ∂ν N‖ ≤ 1 / ((n : ℝ) + 1) := by
     intro n N x
-    haveI := hν N
+    have := hν N
     rw [← integral_sub (integrable_of_bdd (ν N) fun g => hC (x * g))
       (integrable_of_bdd (ν N) fun g => hC' n (x * g))]
     exact norm_integral_le_of_bdd (ν N) fun g => hd n (x * g)

@@ -69,11 +69,11 @@ theorem exists_generating_measure :
 variable (κ : Measure Γ) [IsProbabilityMeasure κ]
 
 instance isProbabilityMeasure_step (m : ℕ) : IsProbabilityMeasure (step κ m) := by
-  haveI : MeasurableMul₂ Γ := ⟨Measurable.of_discrete⟩
+  have : MeasurableMul₂ Γ := ⟨Measurable.of_discrete⟩
   induction m with
   | zero => exact Measure.dirac.isProbabilityMeasure
   | succ m ih =>
-    haveI := ih
+    have := ih
     exact Measure.probabilitymeasure_of_probabilitymeasures_mconv _ _
 
 lemma integral_step_zero {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]

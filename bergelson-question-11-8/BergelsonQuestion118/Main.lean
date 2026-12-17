@@ -160,8 +160,7 @@ lemma translate_mem_correlationAlgebra (hT : CommutingActions μ k T) (a : G) :
       exact (hf j).comp_measurePreserving (composite_preserves hT hj a)
     · rw [hh2 j hj]
       exact hf j
-  · change correlation μ k T f (a * g) = correlation μ k T h g
-    unfold correlation
+  · unfold correlation
     refine integral_congr_ae (ae_of_all _ fun x => Finset.prod_congr rfl fun j hj => ?_)
     have hj' : j ≤ k := Nat.lt_succ_iff.1 (Finset.mem_range.1 hj)
     have h1 : h j (composite T g j x) = f j (composite T a j (composite T g j x)) :=
@@ -190,7 +189,6 @@ lemma correlationAlgebra_le : correlationAlgebra 𝕜 μ k T ≤ twoSidedAlgebra
   refine Algebra.adjoin_mono ?_
   rintro _ ⟨f, hf, rfl⟩
   refine ⟨f, 1, 1, hf, funext fun g => ?_⟩
-  change correlation μ k T f g = correlation μ k T f (1 * g * 1)
   rw [one_mul, mul_one]
 
 end Algebras
@@ -206,7 +204,7 @@ lemma exists_averaging.{a, b} (G : Type a) [Group G] [Countable G] :
       (_ : MeasurableSingletonClass Γ) (_ : Γ ≃* G) (ν : ℕ → Measure Γ), Averaging ν := by
   letI : MeasurableSpace (Shrink.{b} G) := ⊤
   haveI : MeasurableSingletonClass (Shrink.{b} G) := ⟨fun _ => MeasurableSpace.measurableSet_top⟩
-  haveI : Countable (Shrink.{b} G) := (equivShrink G).symm.injective.countable
+  haveI : Countable (Shrink.{b} G) := (equivShrink.{b} G).symm.injective.countable
   obtain ⟨κ, hκ, hg⟩ := exists_generating_measure (Γ := Shrink.{b} G)
   exact ⟨Shrink.{b} G, inferInstance, inferInstance, inferInstance, inferInstance,
     Shrink.mulEquiv, walk κ, averaging_walk κ hg⟩

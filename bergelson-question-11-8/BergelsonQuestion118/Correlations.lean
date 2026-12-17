@@ -119,7 +119,6 @@ lemma exists_bounded_rep {f : X → 𝕜} (hf : MemLp f ∞ μ) :
     · rw [ite_eq_right hx, norm_zero]
       exact hC0
   · filter_upwards [h1, hfh] with x h2 h3
-    change f x = if ‖h x‖ ≤ C then h x else 0
     rw [h3] at h2 ⊢
     rw [ite_eq_left h2]
 

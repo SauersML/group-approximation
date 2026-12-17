@@ -98,7 +98,7 @@ lemma unshiftHom_comp_shiftHom : (unshiftHom : (ℕ → Γ) →* (ℕ → Γ)).c
     MonoidHom.id _ := by
   ext x i
   change (if i + 1 = 0 then (1 : Γ) else x (i + 1 - 1)) = x i
-  split_ifs <;> first | rfl | omega
+  rw [ite_eq_right (Nat.succ_ne_zero i), Nat.add_sub_cancel]
 
 /-- Forget the first of `n + 1` actions and list the others backwards. -/
 def revHom (n : ℕ) : (ℕ → Γ) →* (ℕ → Γ) where
