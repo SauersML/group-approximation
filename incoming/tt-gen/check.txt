@@ -1,6 +1,0 @@
-# tt-gen, 2026-12-17 05:32: A move that matrices cannot see: the definitions of the paper, and the theorem about the hotel without an assumption, for checking
-GroupApproximation.TwoTapes.Unseen.Seen GroupApproximation.TwoTapes.Unseen.Paper.MF GroupApproximation.TwoTapes.Unseen.Paper.Hyperlinear GroupApproximation.TwoTapes.Unseen.Paper.Sofic GroupApproximation.TwoTapes.Unseen.Paper.MF.of_text GroupApproximation.TwoTapes.Unseen.Paper.Hyperlinear.of_text GroupApproximation.TwoTapes.Unseen.Paper.Sofic.of_text GroupApproximation.TwoTapes.Unseen.Paper.not_mf GroupApproximation.TwoTapes.Unseen.Paper.not_hyperlinear GroupApproximation.TwoTapes.Unseen.Paper.not_sofic
-GroupApproximation.TwoTapes.Unseen.NotMF GroupApproximation.TwoTapes.Unseen.flipSign_unseen_worst GroupApproximation.TwoTapes.Unseen.paperGroup_not_mf GroupApproximation.TwoTapes.Unseen.price_worst
-GroupApproximation.TwoTapes.Unseen.General GroupApproximation.TwoTapes.Unseen.tendsto_of_comm GroupApproximation.TwoTapes.Unseen.unseen
-GroupApproximation.TwoTapes.Unseen.Back GroupApproximation.TwoTapes.Unseen.exists_carry GroupApproximation.TwoTapes.Unseen.exists_rooms GroupApproximation.TwoTapes.Unseen.cg_unseen
-GroupApproximation.TwoTapes.Unseen.Theorem GroupApproximation.TwoTapes.Unseen.flipSign_unseen GroupApproximation.TwoTapes.Unseen.main_theorem GroupApproximation.TwoTapes.Unseen.main_corollary

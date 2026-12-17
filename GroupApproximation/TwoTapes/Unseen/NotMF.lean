@@ -1,5 +1,6 @@
 import GroupApproximation.TwoTapes.Lamps.Usual
 import GroupApproximation.TwoTapes.Unseen.Price
+import GroupApproximation.TwoTapes.Unseen.Seen
 import GroupApproximation.TwoTapes.Unseen.Words
 import GroupApproximation.TwoTapes.Unseen.Worst
 
@@ -10,9 +11,9 @@ The first half of the main theorem of the paper, for the ruler `‖ ‖`.  Nothi
 
 * `flipSign_unseen_worst`: no imitation of the group whose errors are small in the operator norm sees the move `c` that flips the
   sign, although `c ≠ 1`;
-* `paperGroup_not_mf`: so the group is not MF, for the usual definitions: `Text.MF`, where one imitation sees all elements, and
-  `IsCDEOperatorMF`, by Carrión, Dadarlat and Eckhardt.  The demand of the paper is weaker: each element is seen by some
-  imitation.  That the group fails it too follows at once from `flipSign_unseen_worst`; it is not written down in Lean yet.
+* `paperGroup_not_mf`: so the group is not MF.  This holds for the definition of the paper (`Paper.MF`), where the imitation may
+  depend on the element that it sees; for one imitation that sees all elements (`Text.MF`); and for the usual definition by
+  Carrión, Dadarlat and Eckhardt (`IsCDEOperatorMF`);
 * `price_worst`: one constant and finitely many relations, for ten unitary matrices of any size in place of the ten moves.
 
 They hold for every choice of the bijection `β`, which is given by `e` (see `Words.lean`).
@@ -30,10 +31,12 @@ theorem flipSign_unseen_worst (e : ℕ × ℕ ≃ ℕ) (φ : Text.Seq (PaperGrou
     Tendsto (fun n => ‖(φ.map n (flipSign e) : Mat (φ.d n)) - 1‖) atTop (𝓝 0) :=
   worstCase Seven (PaperGroup e) (paperRules e) φ hφ
 
-/-- **The group of the ten moves is not MF.** -/
-theorem paperGroup_not_mf (e : ℕ × ℕ ≃ ℕ) : ¬ Text.MF (PaperGroup e) ∧ ¬ IsCDEOperatorMF (PaperGroup e) := by
-  have h : ¬ Text.MF (PaperGroup e) := fun ⟨φ, h1, h2⟩ => h2 (flipSign e) (flipSign_ne_one e) (flipSign_unseen_worst e φ h1)
-  exact ⟨h, fun h' => h (Text.MF.of_isCDEOperatorMF h')⟩
+/-- **The group of the ten moves is not MF,** for the definition of the paper and for the usual ones. -/
+theorem paperGroup_not_mf (e : ℕ × ℕ ≃ ℕ) :
+    ¬ Paper.MF (PaperGroup e) ∧ ¬ Text.MF (PaperGroup e) ∧ ¬ IsCDEOperatorMF (PaperGroup e) := by
+  have h1 : ¬ Paper.MF (PaperGroup e) := Paper.not_mf (flipSign_ne_one e) (flipSign_unseen_worst e)
+  have h2 : ¬ Text.MF (PaperGroup e) := fun h => h1 (Paper.MF.of_text h)
+  exact ⟨h1, h2, fun h => h2 (Text.MF.of_isCDEOperatorMF h)⟩
 
 /-- **One constant and finitely many relations, for the worst case.**  Let `w` be a product of the ten moves and their inverses
 that is equal to the move `c`.  There are finitely many products `r` that do nothing in the hotel, and a number `C`, such that for
