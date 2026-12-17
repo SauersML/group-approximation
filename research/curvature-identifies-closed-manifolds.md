@@ -6,7 +6,7 @@ root: true
 title: "Every closed manifold of dimension at least five carries a metric whose curvature tensor identifies it up to finite covers, so curvature conditions can express exactly the properties that pass to finite covers"
 ---
 
-**OPEN. A question of our own of 16 December 2026; we found no earlier source for it.** Two partial results have proofs of ours that nobody else has read yet (see "What we can prove"): the statement is true if one derivative of the curvature may be used too, and in even dimensions the curvature tensor alone can tell the sphere from every other closed manifold.
+**OPEN. A question of our own of 16 December 2026; we found no earlier source for it.** A weaker form is proved and was read as correct by one independent reader (an AI): the statement is true if finitely many derivatives of the curvature may be used too, see `curvature-jets-identify-closed-manifolds`. Further partial results have proofs of ours that nobody else has read yet (see "What we can prove"): one derivative is enough from dimension 5 on, and in even dimensions the curvature tensor alone can tell the sphere from every other closed manifold.
 
 ## In plain words
 
@@ -44,13 +44,13 @@ There are only countably many closed manifolds up to diffeomorphism. Take the ne
 - **Without compactness** the topology disappears: https://arxiv.org/abs/1009.2912.
 - *The check of 16 December 2026:* six web searches, read in excerpts only, for the statement, for the question, and for the same thing in the language of local rules and of weak limits; titles in OpenAI's list of preprints. The first two items above are quoted from memory. arXiv itself was not searched.
 
-## What we can prove (not yet read by anybody else)
+## What we can prove
 
-**With derivatives.** *Both conjectures hold for `n >= 5` if the curvature tensor `R` is replaced by the pair `(R, ∇R)`, and for every `n >= 2` if it is replaced by `(R, ∇R, ..., ∇^m R)` with some `m` that depends on `n` only.*
+**With derivatives** (read by one independent reader). *Both conjectures hold for every `n >= 2` if the curvature tensor `R` is replaced by the list `(R, ∇R, ..., ∇^m R)` with some `m` that depends on `n` only.* Proof: `curvature-jets-identify-closed-manifolds-proof`. *For `n >= 5` the pair `(R, ∇R)` is enough* (this sentence has not been read by anybody else yet).
 
 *Idea.* For a generic metric this list, up to rotation, embeds `M` in a manifold `Q`. If the list of `N` is close to that of `M`, project `N` in `Q` to the nearest point of `M`. The last derivative in the list controls the differential of this map, so it is a local diffeomorphism from a closed manifold, hence a finite cover. []
 
-**With the curvature tensor alone**, as in the conjectures:
+**With the curvature tensor alone**, as in the conjectures (not yet read by anybody else):
 
 1. *The sphere.* For every even `n >= 4` there is an open `O(n)`-invariant set `U` in `Curv` such that a closed `n`-manifold has a metric with curvature in `U` if and only if it is diffeomorphic to the standard sphere. Every condition that the round metric satisfies, such as positive or pinched curvature, allows projective space too. In odd dimensions `n >= 5`, `n ≠ 7`, there is still a `U` that `S^n` satisfies and projective space does not.
 2. *Orientation.* For even `n >= 4`, "orientable" is a curvature condition.
