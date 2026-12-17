@@ -5347,12 +5347,14 @@ import GroupApproximation.Manuscript.SimpleKazhdanSofic.KazhdanQuotientExpanders
 import GroupApproximation.Analysis.TwistedGroupVonNeumann
 import GroupApproximation.Analysis.WeaklyRegular
 import GroupApproximation.Aspherical.AllDegrees
+import GroupApproximation.Aspherical.Chambers
 import GroupApproximation.Aspherical.CubeExtension
 import GroupApproximation.Aspherical.CubeSimplex
 import GroupApproximation.Aspherical.Exchange
 import GroupApproximation.Aspherical.Extension
 import GroupApproximation.Aspherical.HigherHomotopy
 import GroupApproximation.Aspherical.HomotopyAddition
+import GroupApproximation.Aspherical.Reflection
 import GroupApproximation.Aspherical.SelfMap
 import GroupApproximation.Aspherical.SimplexDeform
 import GroupApproximation.Aspherical.SingularSimplex
