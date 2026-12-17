@@ -116,6 +116,8 @@ So at most `C` places of each class `j < i*` are charged to `q*`, and their `2^j
 
 ## 4. Places of the third kind: bends that add up
 
+To build again each time a sum of `β^2` has passed a threshold is the plan of Azzam and Schul, as said at the head of Section 3.
+
 At all other places we do not build anything at once, but travel over points of `P` in between.
 
 **Trees of hops.** We go through the classes `j` from below. At any time `𝓘` is the set of places chosen so far. Let `(a,b)` be a pair of class `j`, `q = q(a,b)`. If `q ∈ 𝓘`, the pair is a **leaf**. If not, `q` is thin and not of kind 2. So there is `p ∈ N_(j-m) ∩ B(q,AD)` whose projection to `ab` is between `a + 0.2(b-a)` and `a + 0.8(b-a)`. Then `0.19|ab| ≤ |ap|, |pb| ≤ 0.81|ab|`. The points `a, b, p` are within `β(q)D` of `L(q)`, so `p` is within `Cβ(q)D` of the line `ab`, and
