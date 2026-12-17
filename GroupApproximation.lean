@@ -5370,6 +5370,7 @@ import GroupApproximation.Aspherical.Davis
 import GroupApproximation.Aspherical.DoubleCone
 import GroupApproximation.Aspherical.Ends
 import GroupApproximation.Aspherical.Exchange
+import GroupApproximation.Aspherical.ExchangeMap
 import GroupApproximation.Aspherical.Extension
 import GroupApproximation.Aspherical.FreeAction
 import GroupApproximation.Aspherical.Glue
