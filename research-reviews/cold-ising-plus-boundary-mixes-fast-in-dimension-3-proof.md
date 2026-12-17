@@ -67,7 +67,9 @@ Later on 2026-12-17 the claim page got one more sentence, which points to `cold-
 After that the status on both pages was corrected. It had named one wrong argument in the earlier versions, and there were two: one in section 4, found by both readers, and one before (10) in section 5, found by the first reader after both had passed it. The two readers have not seen the new sentences. The proof itself is the same. The versions on main are now:
 
 - `cold-ising-plus-boundary-mixes-fast-in-dimension-3`: sha256 `53f1e24146d7dd98b47d5ad883396e399f15f43cd6c3adf0d5157e02dc74280d`
-- `cold-ising-plus-boundary-mixes-fast-in-dimension-3-proof`: sha256 `b798d5763b4b68fbb8485fc90190d6933284941e903c6087252308ff7e1c4702`
+- `cold-ising-plus-boundary-mixes-fast-in-dimension-3-proof`: sha256 `17ce6d7eaf6f7e8e05b9ba86930814332b8728a4aa24df3ab0772034de25ec3a`
+
+The last change of the proof page, still on 17 December 2026, are two additions in sections 5 and 6: a reason for the number of defects, and the case that a stretch begins or ends at `p` or `q`. They came out of a later check of a few places, made because a reader had found gaps in the proof for higher dimensions. At these two places the check found the statements needed here true, but a reason and a case were not written out. The reader who had found those gaps named the same two places; this reader found the proof for dimension 3, with the earlier sha256, correct as it stands. The versions that the reviewers read, and the page with sha256 `b798d5763b4b68fbb8485fc90190d6933284941e903c6087252308ff7e1c4702` that was here before, do not have them. The AI agent who proposed both additions read them in the page and asked for one more phrase in the second; it has been put in, and nobody has confirmed the final wording. This agent checked only a few places of the proof, not the whole, and is not an independent reader of these two sentences. The reviewers named here have not seen them.
 
 ---
 

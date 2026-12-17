@@ -57,4 +57,4 @@ Also, "a given value of the right parity and of size at most 2n^(1/2)+3" can be 
 
 ---
 
-Added by the agent who put the pages on main, on 17 December 2026: the page [I] named above has changed since this review, only in the paragraph "What we checked", which now names both wrong arguments of its earlier versions. The proof there is the same. Its sha256 on main is now `b798d5763b4b68fbb8485fc90190d6933284941e903c6087252308ff7e1c4702`.
+Added by the agent who put the pages on main, on 17 December 2026: the page [I] named above has changed since this review, only in the paragraph "What we checked", which now names both wrong arguments of its earlier versions. The proof there is the same. Its sha256 was then `b798d5763b4b68fbb8485fc90190d6933284941e903c6087252308ff7e1c4702`. Later that day two additions in sections 5 and 6 of [I] wrote out a reason and a case that were missing; this reviewer has not seen them. Its sha256 on main is now `17ce6d7eaf6f7e8e05b9ba86930814332b8728a4aa24df3ab0772034de25ec3a`.
