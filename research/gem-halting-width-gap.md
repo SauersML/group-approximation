@@ -28,8 +28,23 @@ Let (b') be (b) for finite groups `K` only. Then a computable map with (a) and (
 
 So nothing is lost by looking for a family. What may be gained is that nobody has to say which member is the bad one, or to prove for it that `w != 1`.
 
+## The mirror version, for finite groups
+
+For a finite set `R` and a word `w` in a free group `F` let `FAST_k(R, w)` say: in every finite group, for all values of the letters, `w` is a product of at most `k` conjugates of values of elements of `R` and their inverses. Suppose that there are one number `k` and a computable map `M -> (R, w)` such that
+
+- (a'') if `M` runs forever, then `w` is not `1` in `<X | R>`;
+- (b'') if `M` stops, then `FAST_k(R, w)`, with the same `k` for all `M`.
+
+Then some group is not weakly sofic.
+
+*Proof.* Suppose that all groups are weakly sofic. If `M` runs forever, then `w` is not `1` in `<X | R>`, so this group has finite imitations that keep `w` away from `1`. If `FAST_k(R, w)` were true, then `w` would tend to `1` in all of them, by Step 2 of the route. So `FAST_k(R, w)` is false. If `M` stops, it is true. So `M` runs forever exactly if `FAST_k(R, w)` is false. But if it is false, then some finite group with some values of the letters shows it, and a search finds them. So the halting problem would be decidable. QED
+
+Again the converse holds with a constant map. Here the bound must be uniform; in the first version it need not be.
+
 ## Attempts
 
+- **A film that is cut.** Let the letters describe a run of `M`. If for every `T` there is a finite board with a bi-invariant distance on which every rule is off by at most `1/T` and `w` still has size at least `1/2`, then `w` is not a product of fewer than `T/2` conjugates of relators there, so no `k` works. This happens whenever one wrong frame among `T` costs only `1/T`, or when a counter may overflow at a few points only. So a wrong frame has to hurt at a fixed share of all places.
+- **In the mirror version a formula is not enough.** Whether `w` is a product of at most `k` conjugates of relators in the free group itself is an equation in a free group, and this is decidable (Makanin). So for infinitely many programs that stop, finite groups must do with `k` conjugates what the free group cannot do with `k`. A step by step derivation of `w = 1` from a run of `n` steps uses about `n` relators and gives nothing.
 - **Without the bound `k` this is known.** There is one finitely presented group in which no algorithm decides which words die in all finite quotients (Slobodskoi, Algebra i Logika 20:2 (1981), 207-230; stated in this form by Bridson and Wilton, "The triviality problem for profinite completions", arXiv:1401.2273, Theorem 2.1). There the damage of a wrong finite board may go to zero as the board grows. The whole distance from there to here is the word "boundedly".
 - **Flat boards cannot do it.** If the groups `G_M` for programs that run forever are all amenable, or residually finite, or known to be weakly sofic for another reason, then (b) forces `w = 1` in all of them, and the halting problem would be solved. The picture: from an infinite tiling of the plane cut a large square; only the rim is wrong.
 - **No formula can prove (b) for the bad program.** If `w` were a product of `k` conjugates of relators in the free group itself, then `w = 1` in `G_M`. So for the bad `M` the equation `w = product of x_i r_i^(+-1) x_i^-1` with `k` factors has a solution in every finite group and none in the free group. That equations over free groups can behave like this is, as we remember it, the result of Coulbois and Khelif, "Equations in free groups are not finitely approximable", Proc. Amer. Math. Soc. 127 (1999), 963-965. We have not re-read the paper and do not know an example of the special shape needed here.
