@@ -2,16 +2,14 @@ VERDICT: correct
 REVIEWER: qi-reader-3
 PROVER: dye-rigid
 
-*Changed after the reading: the name of the proof page was shortened, since names here have at most 58 characters, and the sentence on the claim page about who has read it was brought up to date. Nothing else.*
-
-Review of the claim `orbit-equivalence-has-a-price-for-higher-rank-lattices` (sha256 13790c66e68f) and its proof (sha256 7dfe0c0f364f), 2026-12-16. I read both by hand, line by line, and ran no calculations. The verdict covers both parts of the theorem and the statement on `SL(3,Z)`, given the quoted theorems. It is about orbit equivalence of actions only. I had no part in these pages.
+Review of the claim `orbit-equivalence-has-a-price-for-higher-rank-lattices` (sha256 e96c32b29ea4) and its proof `orbit-equivalence-price-for-higher-rank-lattices-proof` (sha256 be18413a3096), 2026-12-16. I read the earlier versions (13790c66e68f and 7dfe0c0f364f) by hand, line by line, and then every difference to the present ones. I ran no calculations. The verdict covers both parts of the theorem and the statement on `SL(3,Z)`, given the quoted theorems. It is about orbit equivalence of actions only. I had no part in these pages.
 
 ## The quoted theorems and their hypotheses
 
-- *Kida, Theorem 1.4 (arXiv:math/0607601v3; I read the introduction with the statements, not the proofs).* For a surface with `3g + p - 4 > 0` other than `M_(1,2)` and `M_(2,0)`, and a normal subgroup of finite index in the extended mapping class group: if two ergodic, essentially free actions are weakly orbit equivalent, they are conjugate. "Conjugate" there is an honest isomorphism after an automorphism of the group. Nothing is assumed about finite index subgroups acting ergodically; that is needed in his Theorems 1.2 and 1.3 only. So part 1 follows, and it holds for more surfaces than the page says.
+- *Kida, Theorem 1.4 (arXiv:math/0607601v3; I read the introduction with the statements, not the proofs).* For a surface with `3g + p - 4 > 0` other than `M_(1,2)` and `M_(2,0)`, and a normal subgroup of finite index in the extended mapping class group: if two ergodic, essentially free actions are weakly orbit equivalent, they are conjugate. "Conjugate" there is an honest isomorphism after an automorphism of the group. Nothing is assumed about finite index subgroups acting ergodically; that is needed in his Theorems 1.2 and 1.3 only. So part 1 follows, and it is now stated for exactly these surfaces.
 - *Furman, Theorem 4.1 and Lemma 4.6 (arXiv:math/9911262; I read these statements and their proofs).* The map `Φ` exists for every coupling of two lattices, ergodic or not. No integrability is assumed. The group must be simple and connected with finite centre and real rank at least 2. Lemma 4.6 gives exactly the two cases, for a measure on `𝒢/Γ_2` that is invariant and ergodic under `Γ_1`. Finite kernels do not appear, because the centre is trivial. Finite index does appear, in the atomic case, and the page treats it.
 - *Eskin.* I could not open the paper itself. I compared the page with two later papers that restate the theorem. K. Wortman (arXiv:math/0401357): every quasi-isometry of an irreducible lattice that is not cocompact, in a real semisimple group without factors of rank one, has finite distance from a commensurator; `SL_n(Z)`, `n >= 3`, is named as an example, and commensurators are taken in the full automorphism group. C. Druţu (arXiv:math/0612256, Remark 3.2) says the same. This is what part 5 uses.
-- *Lyons and Nazarov (arXiv:0911.0092; I read Remark 2.6 and parts of the proof of Theorem 2.4).* See the first point under "Should be changed".
+- *Lyons and Nazarov (arXiv:0911.0092; I read Remark 2.6 and parts of the proof of Theorem 2.4).* See the first point under "What changed since the first reading".
 - Used without a check, as standard: Howe and Moore, Furstenberg, the density theorem of Borel, property (T) of these lattices, and Elek and Lippner in the form quoted by Lyons and Nazarov.
 
 ## Part 3: every lattice has a price
@@ -38,14 +36,18 @@ Review of the claim `orbit-equivalence-has-a-price-for-higher-rank-lattices` (sh
 - *Random walk.* `u` depends on `ω` and not on the path, so Furstenberg's theorem can be used for each fixed vector. The representation is a sum of irreducible ones, and a nontrivial one has no compact image and no finite invariant family of subspaces. If `u` had a component in one of these, the path would leave each compact set, against the recurrence. So `u` commutes with `𝒢`, and `u = 1` because the centre is trivial.
 - *No measurability of `c(ω)` is needed:* `Φ` is measurable, and its values lie in a countable set. The commensurator is countable because its elements are determined by isomorphisms between subgroups of finite index.
 
-## Should be changed, none of it is a gap in the proof
+## What changed since the first reading, and what I checked
 
-1. *Matching.* The place is Remark 2.6 of Lyons and Nazarov. Its condition is about all sets of measure at most 1/2 in the whole space. For a graph whose two sides are measurable it is never satisfied: take one side, which has measure 1/2 and has the other side as its neighbours. So the remark cannot be quoted word for word. Say that their proof works if the condition is asked on each side. The proof on the page does this.
-2. *Define `φ`-integrable.* The claim page does not say for which group elements, nor whether a constant is allowed as in `∫ φ(|α(g,x)|/C)`. With the definition of the neighbouring pages (for every `g` there is a `C`) the generators are enough, since `φ((a_1 + ... + a_l)/(lC)) <= sum of φ(a_i/C)`. Without the constant one should choose `φ` for all elements `g` at once, which is possible because there are countably many.
-3. *The first property implies the second.* A group that costs nothing also has a price. The three classes are "costs nothing", "has a price but does not cost nothing" and "has no rate". One sentence is enough.
-4. *"Those of a lattice come from conjugacies"* should be "from conjugacies up to finite index". For `n > 1` the two actions need not be conjugate; the cocycles are bounded nevertheless.
-5. *Lemma 4.6 on a coset.* For the coset `𝒢c` it is used with `Γ_1 = Γ` and `Γ_2 = cΓc^(-1)`. This could be said.
-6. *Property (T), last remark.* "At most countably many actions" is stated as a fact without a reference or proof. It is true: if two actions with the orbit relation `R` are close on a finite set of generators, then the diagonal is almost invariant in `L^2(R)`, an invariant vector close to it gives an element of the full group that conjugates them, and the full group is separable.
-7. The two pages `kazhdan-cocycles-into-hyperbolic-groups-have-one-rate` and `no-quantitative-orbit-equivalence-for-free-products` are not on the site at the time of reading. The third class needs the second one. They should land first or together. I read the statement of the second page and not its proof.
+1. *Matching.* The proof page now says that Remark 2.6 of Lyons and Nazarov asks for expansion of all sets of measure at most 1/2 in the whole space, that a graph with two measurable sides never satisfies this, and that their proof works with the condition on each side. Right.
+2. *`φ`-integrable* is defined, for every `g` with a constant `C`. The generators are enough, since `φ((a_1 + ... + a_l)/(C_1 + ... + C_l)) <= sum of φ(a_i/C_i)`. Right.
+3. *The three classes* are "costs nothing", "has a price but does not cost nothing" and "has no rate". The page says so.
+4. *"Conjugacies up to finite index, which have bounded cocycles"*, and the use of Lemma 4.6 for the lattices `Γ` and `cΓc^(-1)`: both right.
+5. *Part 1, the range.* `3g + p > 4` without `(1,2)` and `(2,0)` is the range of Kida's Theorem 1.4 (he writes `κ(M) = 3g + p - 4 > 0`). The group there is the group of isotopy classes of all diffeomorphisms, so the boundary is not fixed point by point. The whole group is allowed, since it is a normal subgroup of index 1.
+6. *Property (T), new sentence.* Right. For the sphere with 5 holes the classes that preserve the orientation and every hole form a subgroup of index 240. Filling one hole maps it onto the same group of the sphere with 4 holes, which is free of rank 2. Property (T) passes to subgroups of finite index and to quotients, and a free group of rank 2 does not have it. The group is in the range of part 1, so it has a price.
+7. The former remark on all groups with property (T) is off the page.
 
 **Search.** One web search for quantitative orbit equivalence of higher rank lattices, seen as excerpts, found nothing of this kind. This is weak evidence, and I make no statement on priority.
+
+## Added when the page was put here
+
+On the claim page one sentence with a link to `kazhdan-groups-have-one-rate-for-orbit-equivalence` was added.
