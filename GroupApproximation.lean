@@ -7244,6 +7244,10 @@ import GroupApproximation.TwoTapes.Rect
 import GroupApproximation.TwoTapes.Ridge
 import GroupApproximation.TwoTapes.RowColumn
 import GroupApproximation.TwoTapes.Separation
+import GroupApproximation.TwoTapes.Silent.Affine
+import GroupApproximation.TwoTapes.Silent.Group
+import GroupApproximation.TwoTapes.Silent.Models
+import GroupApproximation.TwoTapes.Silent.Room
 import GroupApproximation.TwoTapes.Simple
 import GroupApproximation.TwoTapes.SingularValues
 import GroupApproximation.TwoTapes.Smooth
