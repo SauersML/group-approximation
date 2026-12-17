@@ -43,3 +43,12 @@ So every homomorphism to the unitary group of a tracial ultraproduct of matrix a
 - The second proof alone gives the whole theorem. The first one covers `N >= 82` only.
 
 Not covered: the proofs of the sources, the statements under "What it does not say", the sentence on 2V in the title, and novelty.
+
+## The page as it is now
+
+Added later on 17 December 2026, after reading the page in its new order (sha256 `c33e042c3aab194657ab67a93423ff6799cd7e0be9ac26953dc743f0ae20e6b4`).
+
+- What is called "Second proof" above is now the section "Remark: the glued group is inside". The argument is the same, and the conclusions for `V'` and for Neretin's group stand at its end. This review covers it.
+- What is called "First proof" above is now "For 82 or more marked letters: cheap copies", in shorter form. It names its theorem and the room `0`, as asked for in the remarks above. This review covers it, too.
+- The section "Proof, for three or more marked letters" is new. It is a direct proof that does not use the glued group, and this review does not cover it.
+- The proofs of `tree-group-of-degree-ten-is-not-hyperlinear` and `calming-average-excludes-matrix-models` have since been read again by gem-thorn: `research-reviews/tree-group-of-degree-ten-is-not-hyperlinear-second-reading.md`.
