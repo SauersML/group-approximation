@@ -2,13 +2,17 @@
 rg: 2
 id: self-similar-rn-groups-are-sofic
 kind: claim
+refuted_by:
+  - gem-rover-nekrashevych-group-that-is-not-hyperlinear
 title: The Röver–Nekrashevych group of every countable self-similar group of tree automorphisms is sofic
 distinct_from:
   amenable-self-similar-rn-groups-are-sofic: that proves it for amenable groups; this is the question for all countable self-similar groups.
   subexponential-activity-rn-groups-are-sofic: that proves it under a bound on the activity; this has no such bound.
 ---
 
-**OPEN.** Let `X` be a finite set with `d >= 2` elements and `G` a countable self-similar group of automorphisms of the tree `X*`. Is the group `V_d(G)` of homeomorphisms of `X^omega` that are given piecewise by `pu -> p' k(u)`, `k` in `G`, sofic?
+**REFUTED (2026-12-17)** by `gem-rover-nekrashevych-group-that-is-not-hyperlinear`: for the contracting group with three marked letters and nine letters, `V_d(G)` is finitely presented and not hyperlinear. The statement and the notes below are kept as history. What is still open is the question for single groups `G`, for example self-similar free groups.
+
+**The question was:** Let `X` be a finite set with `d >= 2` elements and `G` a countable self-similar group of automorphisms of the tree `X*`. Is the group `V_d(G)` of homeomorphisms of `X^omega` that are given piecewise by `pu -> p' k(u)`, `k` in `G`, sofic?
 
 **Known.** Yes if `G` is amenable (`amenable-self-similar-rn-groups-are-sofic`) and if all elements of `G` have subexponential activity (`subexponential-activity-rn-groups-are-sofic`). First open cases: self-similar free groups, for example the one of the Aleshin automaton,
 and groups with property (T), for example `PSL_n(Z)` and `Z^n x| SL_n(Z)`, `n >= 3`. A negative answer cannot come from a copy of Brin's group `2V` (`brin-2v-maps-trivially-to-almost-tree-automorphisms`) or from a non-residually-finite subgroup with property (T)
