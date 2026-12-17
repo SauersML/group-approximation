@@ -124,5 +124,7 @@ Done on the version before the last, independently of the reading above. The thr
 
 ## Names and versions on main
 
-- `one-route-to-infinity-does-not-force-merging`: sha256 `2b7221ace9959545f7ce8ac398f991b150770f3e0dd80dd420537ca010892258`
+- `one-route-to-infinity-does-not-force-merging`: sha256 `28a0c412d98c080f7cfd0729a09625739e127962e6ca1e21af823fe4f4f908e7`
 - `one-route-to-infinity-does-not-force-merging-proof`: sha256 `7b366fdf36643ade8ec431f521e5ce4ef1de50c1366e17568d18bc3aa2676b5a`
+
+Later on 17 December 2026 the sentence on the searches on `one-route-to-infinity-does-not-force-merging` was brought up to date. The reader has not read this. No statement changed.

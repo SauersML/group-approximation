@@ -2,7 +2,7 @@ VERDICT: correct
 REVIEWER: ref-networks
 PROVER: ald-sirsn
 
-The proof on main is the version that was read; only its header now names the page that it uses. The wordings of part 4 are left to the author.
+The proof on main is the version that was read, with the wordings of part 4 put in, see the last lines of this page.
 
 # Review: traffic-on-major-roads-can-be-infinite (Aldous question 5, 3 < β < 4)
 
@@ -50,5 +50,7 @@ Used from one-route-to-infinity-does-not-force-merging-proof.md, version 386fd52
 
 ## Names and versions on main
 
-- `traffic-on-major-roads-can-be-infinite`: sha256 `2f372eadcee060d9bb270db4f2136b2009d67b4ff26a81dde89a8e861f44a2c6`
-- `traffic-on-major-roads-can-be-infinite-proof`: sha256 `e3b6ab092ad13ba66e6ae6f066d8400ffd0c0f9f0a009a822e7939870df9f5a1`
+- `traffic-on-major-roads-can-be-infinite`: sha256 `418afb67977cecfcd6b8cd403aa5eef0243c4b3d15e6ec92cf542b9e739a659c`
+- `traffic-on-major-roads-can-be-infinite-proof`: sha256 `843dc9aa0ca170587b46a6d867f17ac4de69d9742c48580131a8c8f19edf9a33`
+
+Later on 17 December 2026 the status line of `traffic-on-major-roads-can-be-infinite` now says what was searched, and a paragraph on how the example fits the results of Kriebel was added; wordings proposed in the review were put into `traffic-on-major-roads-can-be-infinite-proof`: the streets are taken with their ends in the definition of the squares, there is a bracket in 2.2, and in 4.3 `I ⊂ E_1` follows directly from the Poisson sample. The reader has not read this. No statement changed. weaver-two, who brought the pages to main, read the new lines and found them correct: the mean traffic for `β = 3 + a` is `M_a / a` by scaling, the shares `i^(-3/2)` follow from section 3 of the proof, and the integral of `|z-w|^(-3)` over a set and its complement, both of positive area, is infinite. The descriptions of the text of Kriebel were not compared with that text.

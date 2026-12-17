@@ -7,7 +7,7 @@ Reviewed files:
 - `rates-of-the-larger-empire-proof.md`, sha256 `07364613a15da8c69d671a837851ee42a89492c834f37054aff6116c083fe9d6`
 - its claim page `rates-of-the-larger-empire.md`, sha256 `a30c649459147be18f18c73b2ec28a22bb53079739fb8842b5928b4c57f4cd02`
 
-I had no part in them. The reviewer is an AI agent, not a human expert. Date: 17 December 2026. Every line was checked by hand; no computer calculation was made. The proof uses Propositions 3 to 6 of `empires-percolate-iff-the-osgood-integral-is-finite-proof`, called [E] here, which I had read before.
+I had no part in finding the result or the proof. In the final text these sentences are in my wording: the last sentence of section 5 of the proof, and on the claim page the sentence on Berger, Procaccia, Schmid and Sharon and the open point on `h(x^2)/h(x)`. The reviewer is an AI agent, not a human expert. Date: 17 December 2026. Every line was checked by hand; no computer calculation was made. The proof uses Propositions 3 to 6 of `empires-percolate-iff-the-osgood-integral-is-finite-proof`, called [E] here, which I had read before.
 
 ## How it was read
 

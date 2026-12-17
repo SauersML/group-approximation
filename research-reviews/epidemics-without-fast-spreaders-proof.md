@@ -99,9 +99,11 @@ Novelty: I did not search. Inequalities of the type "variance <= largest influen
 
 ## Names and versions on main
 
-- `epidemics-without-fast-spreaders-have-a-sharp-threshold`: sha256 `e624a5d9ca58d0f17135f1d37a9258dd6520f9311be2d20b9f9712808f6a74bb`
+- `epidemics-without-fast-spreaders-have-a-sharp-threshold`: sha256 `4b4e998a51d3f7c1d5cf98581a6a864847f1268f829197f4ac66591d43276f8f`
 - `epidemics-without-fast-spreaders-proof`: sha256 `882e41c80b9675f2cdaa023d050dcefb222482d968829570d6617f601d7fb378`
 
 Later on 17 December 2026 the item "Third plan" under the attempts on the claim page got a link to a second draft, which nobody but its author has read, and says what is still missing. The readers have not read these lines. No statement changed.
 
 Later on 17 December 2026 the second and the third plan under the attempts on the claim page were brought up to date: the draft on steady hubs is now `epidemics-with-steady-hubs-have-a-sharp-threshold`, and a third unread draft is linked. The readers have not read these lines. No statement changed.
+
+Later on 17 December 2026 the third plan under the attempts on `epidemics-without-fast-spreaders-have-a-sharp-threshold` was brought up to date: two drafts are now the page `large-outbreaks-of-symmetric-epidemics-meet`, and `few-recoveries-end-an-epidemic` is linked. The section on what is left of the question now lists what was reached for the open case, with a judgement, marked as such, on where all attempts lead. The readers have not read these lines. No statement changed.

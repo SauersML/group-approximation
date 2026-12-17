@@ -47,6 +47,8 @@ Let `ℓ = ε^(-1/4)` in the plane. A route between two towns at distance `D` wi
 
 **Upper bound.** Take about `ε^(-1/2)` directions. For each direction lay parallel roads at distance `√ε ℓ` from each other, with gentle ramps of length `ℓ` between neighbouring roads. Give every town, for each direction, a gentle ramp of length about `ℓ` to the nearest of these roads. Both parts cost `ℓ^3` per town. Any two towns at distance more than a constant times `ℓ` are now joined by a route that never turns away from the straight line by more than a constant times `√ε`. Its detour is a constant times `ε`. Closer pairs are served by smaller copies of the same system, or by direct roads where there are few towns. The costs of the smaller copies form a geometric series.
 
+**All scales at once.** For every small `α`, `least-road-for-nearly-straight-random-networks` builds in the plane one random network with detours of order `α` that has this order of length at every scale at once and looks the same at every scale. In it two routes that meet twice agree in between. Up to a constant factor this answers question 4 (i) of Aldous on scale-invariant networks, for detours near 0. The count of the roads is the same as in the upper bound here; the rule for the routes is different.
+
 ## What was known before
 
 * Aldous and Lando (2015), in the plane: exponent between `3/8` and `3/4` in the average case, between `3/8` and `5/4` in the worst case. The upper bound `3/4` in item 2's setting is theirs.

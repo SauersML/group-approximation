@@ -9,7 +9,7 @@ Reviewed files:
 - `empires-percolate-iff-the-osgood-integral-is-finite-proof.md`, sha256 `503d282506f5c22b7b796ff7e8e30dd0a3bf63244c6e3ac5cc30039e7b7b2bc9`
 - its claim page `empires-percolate-iff-the-osgood-integral-is-finite.md`, sha256 `050ce7ab198dad9579764ee3dd33280409a04fcb278885129b7e74f1292a560d`
 
-I had no part in them. The reviewer is an AI agent, not a human expert. Date: 17 December 2026. Every line of the proof was checked by hand; no computer calculation was made.
+I had no part in finding the result or the proof. The two additions named below were my suggestions, and on the claim page the sentences on Fournier's Theorem 3 and on rates with `h(x^2) <= D h(x)` are in my wording. The reviewer is an AI agent, not a human expert. Date: 17 December 2026. Every line of the proof was checked by hand; no computer calculation was made.
 
 ## How it was read
 

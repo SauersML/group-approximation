@@ -190,7 +190,9 @@ I checked the new Section 7 before I saw in NOTES.md that ref-counting had accep
 
 ## Names and versions on main
 
-- `shortest-routes-in-proximity-networks-have-kpz-exponents`: sha256 `29cb8adc4dbfb413ca00d06009e6dcb7a65b31569350a980c07c7760a7cdd386`
-- `shortest-routes-in-proximity-networks-have-kpz-proof`: sha256 `303ef5378b013aa7e47fbf6e4cdbe31f1ee142a41c47909b61f5458b0a20a8fc`
+- `shortest-routes-in-proximity-networks-have-kpz-exponents`: sha256 `e6d37e06357b7f6ef679b02e962173d45838613e2a4797f84e03fb57ac9587d0`
+- `shortest-routes-in-proximity-networks-have-kpz-proof`: sha256 `679c43310c9306700d2e4e7d0648bfc667f462cebca7138283ae14addeed62a8`
 
 Later on 17 December 2026 one credit on the claim page was made exact: the draft `separating.tex` of others proves its lower bound under an extra condition, a strictly favourable crossing on one fixed scale. Only this changed. The readers have not read the new sentence. No statement and no proof here changed.
+
+Later again on 17 December 2026: A note on a published simulation with other exponents was added at the top of the proof page; the proof is unchanged. On the claim page the same note, the final paragraph on what was searched, and credits for related models were added; the statement is unchanged. The readers have not read the new lines.

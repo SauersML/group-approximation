@@ -157,7 +157,7 @@ One word to add: in Lemma 2(a) "whose interior meets 9Q", otherwise goodness loo
 
 ## Names and versions on main
 
-- `planar-road-nets-fluctuate-at-most-by-cube-root`: sha256 `c9abd0265ec878bcb7bf40d5173dd99709c2fddd9aeabc7582b6ca70fff9a2bd`
+- `planar-road-nets-fluctuate-at-most-by-cube-root`: sha256 `be5929146efdec7dc30fa10eac6c6484d019d351bccf7784c8ebd44d3f9bb3e9`
 - `planar-road-nets-fluctuate-at-most-by-cube-root-proof`: sha256 `9fd6b5dc0ba66a01c973c5407128883534829496a22fc0f07954bcfe6363acf7`
 - `planar-passage-times-fluctuate-at-most-by-cube-root`: sha256 `728a449c6275ad61ebeb5fc1ce396bfb57f3db13d095095f68d9473fed6ff05f`
 
@@ -168,3 +168,5 @@ Then, at the reader's request, the proof page got one more sentence, on the uppe
 Later on 17 December 2026 the claim page got a new sentence on the searches for earlier results. The reader of the proof has not read this. No statement changed.
 
 Later on 17 December 2026 the claim page was brought up to date: `shortest-routes-in-proximity-networks-have-kpz-exponents` now has a proof of the exact orders, and a further search on arXiv found nothing earlier. The reader has not read these lines. The statement and the proof here did not change.
+
+Later again on 17 December 2026: Only the sentence on the search on the claim page was changed. The readers have not read the new lines.

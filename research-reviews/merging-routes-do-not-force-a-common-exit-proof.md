@@ -48,5 +48,7 @@ my repair of 6 (ii) is not used. Novelty not judged.
 
 ## Names and versions on main
 
-- `merging-routes-do-not-force-a-common-exit`: sha256 `3906afc30dffcfcefe8c00ca283015195c12f1e29974301c66216dc6fb69f203`
+- `merging-routes-do-not-force-a-common-exit`: sha256 `77980ed5ad0b4b2ecf4331d857046ed6b4e7973a6636ab932bcda86d8785b141`
 - `merging-routes-do-not-force-a-common-exit-proof`: sha256 `373c098cfa2a2f3caa3771a62a3ee1665e5c3e3613cf33f8622a62eb055467f1`
+
+Later on 17 December 2026 the sentence on the searches on `merging-routes-do-not-force-a-common-exit` was brought up to date. The reader has not read this. No statement changed.

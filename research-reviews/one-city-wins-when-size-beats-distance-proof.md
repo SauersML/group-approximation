@@ -182,7 +182,9 @@ because r^d = C s^(-γ), γ > 1 and d ≥ 2. So the error in (b) is (3.1) again.
 
 ## Names and versions on main
 
-- `one-city-wins-when-size-beats-distance`: sha256 `fdd99014b852a122023a057f8bb0825892e4ea342f5da29d70096ad312c7e0b3`
+- `one-city-wins-when-size-beats-distance`: sha256 `c6f4442b456e6ca9474bbccfc49024246ce2196c0999a9776cc786c5d2a4f4db`
 - `one-city-wins-when-size-beats-distance-proof`: sha256 `c9f9a99da221fde6132fa84643573b080077a03bf941e87fc81ffcdfa04e5c80`
 
 Later on 17 December 2026 three places on the claim page were changed: part 3 now says that it answers a question of Ferudun and quotes it, the item on `2/√3` under "Attempts" says that Ferudun does not claim this border, and the status line says what was searched for part 3. The reader has not read these sentences. The theorem and the proof did not change.
+
+Later on 17 December 2026 the place of the quotation from Ferudun was named and the sentences on the searches were brought up to date on `one-city-wins-when-size-beats-distance`. The reader has not read this. No statement changed.

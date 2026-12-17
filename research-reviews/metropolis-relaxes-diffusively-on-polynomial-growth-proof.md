@@ -27,9 +27,11 @@ The original papers of Delmotte and of Hebisch and Saloff-Coste (a helper read t
 
 ## Names and versions on main
 
-- `metropolis-relaxes-diffusively-on-polynomial-growth`: sha256 `933fe36e3bd15d6fe44a2e8c1e03abd59f735f52c211fa9f64d8960919018805`
+- `metropolis-relaxes-diffusively-on-polynomial-growth`: sha256 `e69fb5ab2f0102f3bf14b5b6e000dd142c7c79df1fbd21ab1cbaedddc6827bd2`
 - `metropolis-relaxes-diffusively-on-polynomial-growth-proof`: sha256 `0d3ea97e5e3207887d66f52dd2b1b5347a035be884e5b4ef99d3b307eeb4d85f`
 
 Later on 17 December 2026 the status paragraph of the claim page got three sentences on a first search for earlier results. The reader has not read them. No statement changed.
 
 Later on 17 December 2026 the sentence on the searches for earlier results on `metropolis-relaxes-diffusively-on-polynomial-growth` was brought up to date: a further search is done and found nothing earlier. The reader has not read it. No statement changed.
+
+Later on 17 December 2026 the sentences on the searches on `metropolis-relaxes-diffusively-on-polynomial-growth` were brought up to date, and a section "Neighbours" was added. The reader has not read this. No statement changed.

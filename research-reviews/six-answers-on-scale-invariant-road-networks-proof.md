@@ -149,8 +149,8 @@ Compared by diff with the versions above. **All six changes are made and hold.**
 
 - `road-networks-have-one-or-two-infinite-road-systems`: sha256 `06cc6bf59d0f40f928d3351ba23354d0df138a207605677a3701565b3c37c2d2`
 - `road-networks-have-one-or-two-infinite-road-systems-proof`: sha256 `e4bf4c4ea8e3044a4a23a59c07f32e32ef9dee0b40af238bbad5a3a908f8c78a`
-- `six-answers-on-scale-invariant-road-networks`: sha256 `30ffd18439b1219a6f163ceb7689279d38f8c6d7bb9e48caed5c9cd4f0b16782`
-- `six-answers-on-scale-invariant-road-networks-proof`: sha256 `39ac1468eb946bb074a136feff0a1f5d90a599f28a0ce5d913ef780c008a6076`
+- `six-answers-on-scale-invariant-road-networks`: sha256 `48dbceb3df23e2aa7ff0adfc7bbc623e50aa6437abe1a87e37175814e36a5e65`
+- `six-answers-on-scale-invariant-road-networks-proof`: sha256 `32668d72d7dcc17b75a3464fd171626098061c154909732c9c4d5761ead7d695`
 
 On 17 December 2026 the claim page got a pointer to `infinite-routes-merge-in-scale-invariant-networks` for question 6 (ii) and (iii), and before that more exact words on the paper of A. Ferudun. The statements and the proof page did not change, and the reader did not read the new lines.
 
@@ -159,3 +159,5 @@ Later on 17 December 2026 the claim page got two pointers to `one-route-to-infin
 Still later on 17 December 2026 the proofs of `one-route-to-infinity-does-not-force-merging` and `merging-routes-do-not-force-a-common-exit` were read and found correct. The claim page now names them as the answers to question 6 (ii) and (iii), and `traffic-on-major-roads-can-be-infinite`, an open claim with an unread draft, for question 5 with `β > 3`. The other statements and the proof page did not change, and the reader did not read the new lines.
 
 Later on 17 December 2026 the lines on question 5 on `six-answers-on-scale-invariant-road-networks` were brought up to date: `traffic-on-major-roads-can-be-infinite` is now proved, and the text of Kriebel is called an unmerged draft. The reader has not read this. No statement proved here changed.
+
+Later on 17 December 2026 the last sentence of section G on `six-answers-on-scale-invariant-road-networks-proof` was brought up to date: networks with road length of this order exist, by `least-road-for-nearly-straight-random-networks`; the table on `six-answers-on-scale-invariant-road-networks` now says for question 4 (i) that the exponent is the true one for `E D_1` near 1, by `least-road-for-nearly-straight-random-networks`. The reader has not read this. No statement changed.

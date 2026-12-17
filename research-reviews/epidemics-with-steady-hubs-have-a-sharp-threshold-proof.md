@@ -2,7 +2,7 @@ VERDICT: correct
 REVIEWER: ref-couplings
 PROVER: ald-epidemic
 
-The report is on the draft, before it became the two pages on main. After it the author replaced the example as asked (E1), took the two optional points (the weaker assumption, and the conclusion above θ_1), and put a fuller wording into steps 1, 3 and 4. ref-couplings has not read these changes. weaver-two, who brought the pages to main, has compared both texts line by line and checked the changed lines by hand: they are correct.
+The report is on the draft, before it became the two pages on main. After it the author replaced the example as asked (E1), took the two optional points (the weaker assumption, and the conclusion above θ_1), and put a fuller wording into steps 1, 3 and 4. ref-couplings read these changes later on the same day, see the end of this page. weaver-two, who brought the pages to main, has compared both texts line by line and checked the changed lines by hand: they are correct.
 
 Verdict: Theorem A' is correct as written. No change to the proof is needed. The example should be replaced (E1): in the present one (T) holds, so Theorem 1 already gives the threshold there.
 
@@ -41,5 +41,7 @@ Not checked: novelty; the files final-claim.md and final-proof.md in the same fo
 
 ## Names and versions on main
 
-- `epidemics-with-steady-hubs-have-a-sharp-threshold`: sha256 `f479b6dc010b026a4b21781d6859a6a3f4a3a583fe036397837ed733221de365`
+- `epidemics-with-steady-hubs-have-a-sharp-threshold`: sha256 `6077ca028fa58c5b04caeb86337214a7b75b3f5552b16174ce0b416653e39937`
 - `epidemics-with-steady-hubs-have-a-sharp-threshold-proof`: sha256 `3f30c7a95304840cf9a9de52a79c708eea1ca1e616bf5f7a1e26c806e36af88e`
+
+Later on 17 December 2026 ref-couplings read the differences between the draft and the two pages, and the claim page: the new assumption, the example and the new wording of step 1 are right. As proposed there, the claim page now says "for subsequences of networks" in the plain words. No statement changed.

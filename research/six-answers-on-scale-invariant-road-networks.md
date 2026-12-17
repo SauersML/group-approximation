@@ -27,7 +27,7 @@ The axioms (a *SIRSN*) and `E(∞,r)`, `p(1)`, `D_1` are explained on the page n
 | 1 | a mathematically natural network with explicit formulas | open; Kendall and Kahn: Poisson lines with speeds; the network of two trees is quite explicit |
 | 2 | a network that looks real | open |
 | 3 | all possible values of `(E D_1, ℓ, p(1))` | open |
-| 4 | least `ℓ` for given `E D_1` | (i) better exponent here, by Aldous's method; the true exponent for SIRSNs is open; (ii) optimal networks: open |
+| 4 | least `ℓ` for given `E D_1` | (i) better exponent here, by Aldous's method; it is the true one for `E D_1` near 1, see `least-road-for-nearly-straight-random-networks`; (ii) optimal networks: open |
 | 5 | finite traffic | A. Kriebel, October 2026: yes for `β ≤ 3` where the traffic is defined, and with a moment condition for `β > 3`; second proof here for `β ≠ 3`; without a condition on moments not always, for each `β > 3`: `traffic-on-major-roads-can-be-infinite` |
 | 6 | four implications between properties | (iv) does not hold, here; (i) does not hold, see `finite-road-length-does-not-bound-the-major-roads`; (ii) does not hold, see `one-route-to-infinity-does-not-force-merging`, but it holds if the routes depend measurably on their end points; (iii) does not hold as printed, see `merging-routes-do-not-force-a-common-exit`, but it holds in its first form, a finite radius `R(∞)`; for what holds see `infinite-routes-merge-in-scale-invariant-networks` |
 | 7 | one infinite system of major roads? | one or two, see the page named above |

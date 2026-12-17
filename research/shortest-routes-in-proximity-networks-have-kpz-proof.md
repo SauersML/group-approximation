@@ -7,6 +7,8 @@ target: shortest-routes-in-proximity-networks-have-kpz-exponents
 requires: [proximity-network-routes-are-at-most-linear]
 ---
 
+**A published simulation disagrees (note of 17 December 2026).** For networks of this class A. P. Kartun-Giles, M. Barthelemy and C. P. Dettmann ([Phys. Rev. E 100, 032315](https://doi.org/10.1103/PhysRevE.100.032315), 2019) report about `2/5` for the standard deviation of the length, where `1/3` is proved here, and about `7/10` for the straying, where `2/3` is proved. The proof does not say how large `r` has to be, so their distances may be too short. We are testing whether this is the reason; forecast and program were published before the run, in [`experiments/route-simulation-1217/`](../experiments/route-simulation-1217/README.md). Until the result is in, readers should know that the two disagree.
+
 # Exact orders, chapter 1. A map cut along two lines, irregular places, and the cost of moving a source
 
 Goal of the four chapters: for the networks below, `c r^(1/3) <= sd(D_r) <= C r^(1/3)` and the wandering has order `r^(2/3)`, without

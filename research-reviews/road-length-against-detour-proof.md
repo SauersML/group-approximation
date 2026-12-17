@@ -131,7 +131,9 @@ mean number with probability at least 1 - exp(-c(eps,d) n). With Lemma 2: L(P,1+
 
 ## Names and versions on main
 
-- `road-length-against-detour`: sha256 `730cc5fe0c3f28db4bafd4c17a4779d67732d1f22e123ecf1ae864849071c1be`
+- `road-length-against-detour`: sha256 `776c42e805ed3997e3a5cdd9bab4064ab03de1bcb11a3890b3120b2d81fab80b`
 - `road-length-against-detour-proof`: sha256 `049532fa07161a0983254c74c7b278462629eb31174325b2407161f51211b4e3`
 
 Later on 17 December 2026 the sentence on arXiv's own search on `road-length-against-detour` was brought up to date. The reader has not read this. No statement changed.
+
+Later on 17 December 2026 a paragraph at the end of "Why it is true" on `road-length-against-detour` now names `least-road-for-nearly-straight-random-networks`. The reader has not read this. No statement changed.
