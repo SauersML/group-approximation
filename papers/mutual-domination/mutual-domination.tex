@@ -32,14 +32,18 @@ That two such polyhedra exist, already in dimension $2$, is proved in Lean, with
 \begin{quote}
 ``Is it true that two ANR's homotopy dominating each other have the same homotopy type?''
 \end{quote}
-ANRs, the absolute neighbourhood retracts, are a large class of spaces; every finite complex is a compact ANR. By a theorem of West every compact ANR is homotopy equivalent to a finite complex, so for these two classes the question is the same \cite[p.~51]{Kol18}. A stricter form is older: in 1946 Borsuk asked it for two ANRs that are homeomorphic to retracts of each other \cite[p.~295]{Ga}. In 1980 Borsuk and J.~Dydak repeat the question of 1967, after an example of two continua in $3$-space \cite[p.~168]{BD}: ``The question if such a situation is possible for polyhedra remains open.'' In 2014 R.~Komendarczyk, S.~Kwasik and W.~Rosicki proposed to begin with groups \cite[Question~3.1, p.~6]{KKR}: ``Find two finitely presented groups $G$ and $H$, such that $G\not\cong H$ which are retracts of each other.'' A group $B$ is a \emph{retract} of $A$ if there are homomorphisms $B\to A\to B$ whose composite is the identity. Such a pair of groups was given before us, on 30~November 2026 \cite{LtSr}, with two steps argued from published theorems and not proved in Lean; a complete Lean proof, for another pair, followed on 8~December \cite{LtS}. We give a third pair of groups, and a direct proof for spaces.
+Every finite complex is a compact ANR (absolute neighbourhood retract). By a theorem of West every compact ANR is homotopy equivalent to a finite complex, so for these two classes the question is the same \cite[p.~51]{Kol18}. A stricter form is older: in 1946 Borsuk asked it for two ANRs that are homeomorphic to retracts of each other \cite[p.~295]{Ga}. For ANRs that are not compact, T.~E.~Stewart gave the answer no in 1958 \cite{Ste}; we know this only through \cite[Remark~3.11]{KKR}.
+
+\hd{An example of 1943.} Before Borsuk asked, R.~H.~Fox \cite[p.~43]{Fox} wrote: ``It may happen, even for compact \emph{ANR}-sets $A$ and $B$, that no map of $A$ into $B$ has a $2$-sided inverse although maps of $A$ into $B$ can be found with either right or left inverses.'' Inverses are meant up to homotopy, so $A$ and $B$ dominate each other. The example there is the product $A$ of countably many figure eights, and $B=S^1\times A$. These two spaces are not ANRs in the sense used here: their fundamental groups are uncountable, and that of a compact ANR is finitely presented. Fox refers to \cite[Theorem~6]{AB}, which is about products of absolute retracts. So the example does not answer the question for ANRs. For compact metric spaces in general it gives the answer no, before the question was asked. We know of no source that discusses this point.
+
+\hd{Later.} In 1980 Borsuk and J.~Dydak repeat the question of 1967 \cite[p.~168]{BD}: ``The question if such a situation is possible for polyhedra remains open.'' In 2014 R.~Komendarczyk, S.~Kwasik and W.~Rosicki proposed to begin with groups \cite[Question~3.1, p.~6]{KKR}: ``Find two finitely presented groups $G$ and $H$, such that $G\not\cong H$ which are retracts of each other.'' A group $B$ is a \emph{retract} of $A$ if there are homomorphisms $B\to A\to B$ whose composite is the identity. Such a pair of groups was given before us, on 30~November 2026 \cite{LtSr}, with two steps argued from published theorems and not proved in Lean; a complete Lean proof, for another pair, followed on 8~December \cite{LtS}. We give a third pair of groups, and a direct proof for spaces.
 
 \begin{theorem}\label{main}
 Let $G$ be a finitely presented group, not trivial, with $G\cong G\times G$. Let a second copy $\Gh$ of $G$ act on the free product $G*\gen t$, on $G$ by conjugation and on $t$ trivially, and put
 \[ U=(G*\gen t)\rtimes\Gh . \]
 Then $U$ and $U\times G$ are finitely presented, retracts of each other, and not isomorphic. And there are finite $2$-dimensional complexes with the fundamental groups $U$ and $U\times G$ that dominate each other. They are not homotopy equivalent.
 \end{theorem}
-So the answer to Borsuk's question is no, already in dimension $2$. For compact ANRs the stricter question of 1946 has the answer no as well (end of Section~\ref{manifolds}). We found no earlier answer (Section~\ref{credit}). Dimension~$2$ is the smallest possible: in dimension~$1$ the answer is yes \cite[p.~1]{Kol}. Groups $G$ as in the theorem exist; the first that we know are due to Ji and Yang \cite{JY} (Section~\ref{credit}).
+So the answer to Borsuk's question is no, already in dimension $2$. For compact ANRs the stricter question of 1946 has the answer no as well (end of Section~\ref{manifolds}). We found no earlier answer (Section~\ref{credit}). Dimension~$2$ is the smallest possible: in dimension~$1$ the answer is yes \cite[p.~1]{Kol}. Groups $G$ as in the theorem exist \cite{JY} (Section~\ref{credit}).
 
 In Theorem~\ref{main} the two spaces differ in their fundamental groups. They need not, and there can be infinitely many of them.
 
@@ -267,14 +271,12 @@ $U$ and $U\times G$ have no finite classifying spaces, since $G$ contains $G^j$,
 
 \hd{What stays open.} Are there two groups as in Theorem~\ref{main} with finite classifying spaces, or with one defining relation \cite[Problem~6]{Kol}? Is there a complex of infinite depth in dimension~$2$?
 
-\hd{Infinitely many retracts.} Ko\l odziejczyk asks for a finitely presented group with infinitely many retracts up to isomorphism \cite[Problem~10, p.~60]{Kol18}. The answer yes follows from a paper of Pickel of 1974 \cite{Pic}, which does not speak of retracts. It has a Noetherian ring $B$ of dimension~$2$, a group $A$ of units of $B$, and infinitely many finitely presented groups $M\rtimes A$, no two isomorphic, where $M$ is a projective $B$-module of rank~$1$. Each $M$ is a summand of $B^3$. So they are all retracts of $B^3\rtimes A$, which is finitely presented by the same argument. Starting from Pickel's groups, Hirshon \cite{Hir} asked when a group has infinitely many decompositions $C\times A_i$ with $C$ fixed.
-
 \section{What this builds on}\label{credit}
 We know the references with a $\dagger$ only from reviews, extracts or papers that quote them.
 
-\hd{The questions.} Borsuk's question is Problem~(12.7) in Chapter~IX of \cite{Bor}, according to \cite[p.~51]{Kol18}. Ganea \cite{Ga} quotes the question of 1946, with Eilenberg's problem list of 1949 among the references, and proves the answer yes under a further condition. Outside compact ANRs the answer ``no'' was known. Stewart \cite{Ste} has ANRs that are not compact, as reported in \cite{KKR}. Robinson \cite[Example~2.15]{Rob} has two compact spaces: the product of countably many figure eights, and its product with a circle. They are not ANRs, and neither are the continua in \cite[Theorem~3.5]{KKR}.
+\hd{The questions.} Borsuk's question is Problem~(12.7) in Chapter~IX of \cite{Bor}, according to \cite[p.~51]{Kol18}. Ganea \cite{Ga} quotes the question of 1946, with Eilenberg's problem list of 1949, which we have not opened, among the references, and proves the answer yes under a further condition. Outside compact ANRs the answer ``no'' was known, by the examples of Stewart and Fox in the introduction. Robinson \cite[Example~2.15]{Rob} gives Fox's example again; other compact spaces that are not ANRs are in \cite[Theorem~3.5]{KKR}.
 
-\hd{Groups that are retracts of each other.} Such a pair is asked for in \cite[Problem~7]{Kol18}, and by M.~Ramana on MathOverflow in 2017; the first ones that we know are in \cite{LtSr} and~\cite{LtS}. Neither group of such a pair is weakly Hopfian, as the way to the other group and back shows. Whether a finitely presented group can fail to be weakly Hopfian was a question of Ko\l odziejczyk \cite[Problem~2]{Kol}; the first complete Lean proof that we know is of 5~December 2026 \cite{LtSa}. Every such group also answers Problem~8 of \cite{Kol18}, on infinite sequences of retractions that are not isomorphisms.
+\hd{Groups that are retracts of each other.} Such a pair is also asked for in \cite[Problem~7]{Kol18}, and by M.~Ramana on MathOverflow in 2017. Neither group of such a pair is weakly Hopfian, as the way to the other group and back shows. Whether a finitely presented group can fail to be weakly Hopfian was a question of Ko\l odziejczyk \cite[Problem~2]{Kol}; the first complete Lean proof that we know is of 5~December 2026 \cite{LtSa}. Every such group also answers Problem~8 of \cite{Kol18}, on infinite sequences of retractions that are not isomorphisms.
 
 \hd{The group $G$.} Hirshon and Meier called it open whether a finitely presented group can satisfy $1\ne G\cong G\times G$ \cite[p.~513]{HM}. The first that we know is due to Ji and Yang \cite{JY}. Another, found independently two days later, is the Steinberg group $\mathrm{St}_5(R)$ of a finitely presented ring $R\cong R\times R$. The way from such a ring to a group, by elementary matrices, was taken before in \cite[Theorem~5.3]{CDI}.
 
@@ -284,8 +286,10 @@ We know the references with a $\dagger$ only from reviews, extracts or papers th
 
 \hd{New,} as far as we know, are Theorems~\ref{many}, \ref{mani} and~\ref{deep}, the group $U$ with its two retractions, and Lemma~\ref{realize}, and with it the answers for polyhedra and compact ANRs to the questions of Borsuk and Moron. We found no earlier answer to these questions, nor to Problem~4 of \cite{Kol18}. Our searches did not cover MathSciNet and Google Scholar, and MathOverflow and zbMATH only in part.
 
+\enlargethispage{1.2\baselineskip}
 {\footnotesize
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt plus .3pt}
+\bibitem{AB} N.~Aronszajn, K.~Borsuk, \emph{Sur la somme et le produit combinatoire des r\'etractes absolus}, Fund.\ Math.\ 18 (1932), 193--197.
 \bibitem{BG} I.~Berstein, T.~Ganea, \emph{Remark on spaces dominated by manifolds}, Fund.\ Math.\ 47 (1959), 45--56.
 \bibitem{Bor} K.~Borsuk, \emph{Theory of Retracts}, Monografie Matematyczne 44, PWN, Warsaw, 1967.$^\dagger$
 \bibitem{BD} K.~Borsuk, J.~Dydak, \emph{What is the theory of shape?}, Bull.\ Austral.\ Math.\ Soc.\ 22 (1980), 161--198.
@@ -293,12 +297,12 @@ We know the references with a $\dagger$ only from reviews, extracts or papers th
 \bibitem{BLMM} E.~I.~Bunina, W.~Lee, A.~Miasnikov, K.~Muliarchyk, \emph{Failure of direct finiteness for group algebras in every odd characteristic}, arXiv:2610.22536 (2026).
 \bibitem{Brown} K.~S.~Brown, \emph{Cohomology of Groups}, Graduate Texts in Mathematics 87, Springer, 1982.
 \bibitem{CDI} I.~Chifan, D.~Drimbe, A.~Ioana, \emph{Property (T) groups with arbitrarily long direct product decompositions}, arXiv:2612.06551 (3 December 2026).
+\bibitem{Fox} R.~H.~Fox, \emph{On homotopy type and deformation retracts}, Ann.\ of Math.\ 44 (1943), 40--50.
 \bibitem{Ga} T.~Ganea, \emph{Remark on $R$-equivalent spaces}, Acta Math.\ Acad.\ Sci.\ Hungar.\ 3 (1952), \href{https://real-j.mtak.hu/7426/}{295--297}.
 \bibitem{AX} GPT-6.2 Astra, submitted by D.~M.~Hamdy, \emph{A proposed counterexample to Hopf's degree-one self-map problem}, \href{https://aixiv.online/abs/2612.02318}{aiXiv:2612.02318} (6 December 2026).
 \bibitem{Hen} A.~Henriksson, \emph{Degree-one self-maps of closed manifolds from one-sided inverses}, preprint, 26 November 2026, \href{https://doi.org/10.5281/zenodo.24571309}{doi:10.5281/zenodo.24571309}.
 \bibitem{Hen2} A.~Henriksson, \emph{Degree-one self-maps with a rational kernel on the universal cover}, preprint, 11 December 2026, \href{https://doi.org/10.5281/zenodo.25106089}{doi:10.5281/zenodo.25106089}.
 \bibitem{Hi} M.~W.~Hirsch, \emph{Immersions of manifolds}, Trans.\ Amer.\ Math.\ Soc.\ 93 (1959), 242--276.$^\dagger$
-\bibitem{Hir} R.~Hirshon, \emph{Direct decompositions of groups with finitely generated commutator quotient group}, J.~Austral.\ Math.\ Soc.\ 28 (1979), 315--320.
 \bibitem{HM} R.~Hirshon, D.~Meier, \emph{Groups with a quotient that contains the original group as a direct factor}, Bull.\ Austral.\ Math.\ Soc.\ 45 (1992), 513--520.
 \bibitem{JZ} A.~Jaikin-Zapirain, \emph{A note on OpenAI's construction of counterexamples to Kaplansky's direct-finiteness conjecture}, arXiv:2611.08268 (2026).
 \bibitem{JY} W.~Ji, J.~Yang, \emph{A universal finitely presented Kazhdan group isomorphic to its direct square}, preprint, 14 December 2026, \href{https://doi.org/10.13140/RG.2.2.26320.14080}{doi:10.13140/RG.2.2.26320.14080}.
@@ -314,9 +318,8 @@ We know the references with a $\dagger$ only from reviews, extracts or papers th
 \bibitem{MD} N.~Mghirbi, S.~Douglas, \emph{Kaplansky's conjectures fail for torsion-free hyperbolic groups in positive characteristic}, arXiv:2611.04599 (2026).
 \bibitem{Neo} C.~Neofytidis, \emph{Geometric structures in topology, geometry, global analysis and dynamics}, arXiv:2211.06803 (2022).
 \bibitem{OAI} OpenAI, \emph{A Counterexample to Kaplansky's Direct-Finiteness Conjecture in Characteristic Two} and \emph{\dots\ in Odd Characteristic}, preprints, 23 and 26 September 2026, \url{https://github.com/openai/math/tree/main/preprints}.
-\bibitem{Pic} P.~F.~Pickel, \emph{Metabelian groups with the same finite quotients}, Bull.\ Austral.\ Math.\ Soc.\ 11 (1974), 115--120.
 \bibitem{RW} C.~Reinfeldt, R.~Weidmann, \emph{Makanin--Razborov diagrams for hyperbolic groups}, Ann.\ Math.\ Blaise Pascal 26 (2019), 119--208.$^\dagger$
-\bibitem{Rob} C.~E.~Robinson, \emph{A Generalization of Retracts}, dissertation, University of Alabama, 1962.$^\dagger$
+\bibitem{Rob} C.~E.~Robinson, \emph{A Generalization of Retracts}, dissertation, University of Alabama, 1962.
 \bibitem{Serre} J.-P.~Serre, \emph{Trees}, Springer, 1980.
 \bibitem{Ste} T.~E.~Stewart, \emph{On $R$-equivalent spaces}, Indag.\ Math.\ 20 (1958), 460--462.$^\dagger$
 \end{thebibliography}}
