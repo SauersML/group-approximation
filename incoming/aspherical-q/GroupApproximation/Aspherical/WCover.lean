@@ -287,7 +287,7 @@ theorem exists_W_cover [DecidableEq V] {Γ : Type} [Group Γ] {γ : Voltage G Γ
       ext z
       refine and_congr_right fun hz ↦ ⟨fun h r' hr' ↦ h r'.1 ((hσ _).2 (Or.inr ⟨r', hr', rfl⟩)), fun h r' hr' ↦ ?_⟩
       rcases (hσ r').1 hr' with e | ⟨a, ha, e⟩
-      · have h3 : S.mir r.1 (p z.1).1 = 0 := connectedComponentIn_subset _ _ hz
+      · have h3 : z ∈ {z : Fib k | S.mir r.1 (p z.1).1 = 0} := connectedComponentIn_subset _ _ hz
         rw [e]
         exact h3
       · rw [← e]
