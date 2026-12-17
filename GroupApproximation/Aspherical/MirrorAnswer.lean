@@ -1,6 +1,6 @@
 import GroupApproximation.Aspherical.CornerAt
 import GroupApproximation.Aspherical.Davis
-import GroupApproximation.Aspherical.Statement
+import GroupApproximation.Aspherical.OntoAnswer
 import GroupApproximation.HopfDegreeOne.Assembly
 import GroupApproximation.ManifoldDegree.TopClass
 
@@ -13,10 +13,10 @@ that forgets a loop, and that is a homeomorphism over some nonempty open set `U`
 
 * `Reflected.existsUnique_map`: over the points of `U` with all signs positive it is one to one.
 * `Reflected.killsLoop_map`: it forgets a loop, because `W` is a retract of the reflected space.
-* `answerIn_of_mirrors`: suppose that the mirrors and their lifts to a weakly contractible covering of `W`
+* `ontoAnswerIn_of_mirrors`: suppose that the mirrors and their lifts to a weakly contractible covering of `W`
   are as in Davis' theorem, and that the top homology of the reflected space is not zero.  Then the
   reflected space is a closed orientable aspherical manifold, and the square of the self-map has degree one
-  and is not injective on the fundamental group.
+  and is onto, but not injective, on the fundamental group.
 
 Nothing here says that such a `W` exists.
 -/
@@ -78,7 +78,7 @@ theorem Reflected.killsLoop_map (hf : ∀ j, MapsTo f (F j) (F j)) {x : W} (l : 
 end Map
 
 /-- **A space with mirrors and a self-map gives a closed aspherical manifold with a self-map of degree one
-that is not injective on the fundamental group.**
+that is onto, but not injective, on the fundamental group.**
 
 `W` is compact and Hausdorff, there are finitely many mirrors `F j`, and `n ≥ 2`.
 * `hF`, `hcorner`: the mirrors are closed, and they are the walls of corner coordinates of `ℝ^n`.
@@ -86,7 +86,7 @@ that is not injective on the fundamental group.**
 * `htop`: the top homology of the reflected space is not zero.
 * `hf`, `hloop`, `hsheet`: `f` keeps the mirrors, forgets a loop, and is a homeomorphism over a nonempty
   open set that meets no mirror. -/
-theorem answerIn_of_mirrors {n : ℕ} (hn : 2 ≤ n) {W Z J : Type} [TopologicalSpace W] [TopologicalSpace Z]
+theorem ontoAnswerIn_of_mirrors {n : ℕ} (hn : 2 ≤ n) {W Z J : Type} [TopologicalSpace W] [TopologicalSpace Z]
     [CompactSpace W] [T2Space W] [Finite J] [PartialOrder J] {F : J → Set W} (hF : ∀ j, IsClosed (F j))
     (hcorner : ∀ x, CornerAt n F x) {p : Z → W} (hp : IsCoveringMap p) (hps : Function.Surjective p)
     (hZ : WeaklyContractible (univ : Set Z)) (hne : ∀ j, (F j).Nonempty)
@@ -98,7 +98,7 @@ theorem answerIn_of_mirrors {n : ℕ} (hn : 2 ≤ n) {W Z J : Type} [Topological
     (hloop : ∃ (x : W) (l : Path x x), ¬ l.Homotopic (Path.refl x) ∧
       (l.map f.continuous).Homotopic (Path.refl (f x)))
     (hsheet : ∃ U : Set W, IsOpen U ∧ U.Nonempty ∧ (∀ j, ∀ x ∈ U, x ∉ F j) ∧
-      ∃ e : ↥(f ⁻¹' U) ≃ₜ ↥U, ∀ x, (e x : W) = f x) : AnswerIn n := by
+      ∃ e : ↥(f ⁻¹' U) ≃ₜ ↥U, ∀ x, (e x : W) = f x) : OntoAnswerIn n := by
   obtain ⟨⟨h1, h2, ⟨h3⟩⟩, h4, h5⟩ := davis_manifold (H := EuclideanSpace ℝ (Fin n)) hp hps hZ hF hcorner
     hne hord hlift
   have h6 : ConnectedSpace (Reflected F) := inferInstance
@@ -118,6 +118,7 @@ theorem answerIn_of_mirrors {n : ℕ} (hn : 2 ≤ n) {W Z J : Type} [Topological
       rw [← h7, e.symm_apply_apply]
   have hS := Reflected.existsUnique_map hf hU1 hUF
   have hSne : (Reflected.sheet F U).Nonempty := ⟨Reflected.base F u, hu, fun _ ↦ one_pos⟩
+  have hons := surjective_map_of_coversOnce hn htop (Reflected.isOpen_sheet hU) hSne hS
   have hkill : KillsLoop ((Reflected.mapC f hf).comp (Reflected.mapC f hf)) :=
     (Reflected.killsLoop_map hf l hl hfl).comp_left _
   exact ⟨Reflected F, inferInstance, (Reflected.mapC f hf).comp (Reflected.mapC f hf),
@@ -129,7 +130,8 @@ theorem answerIn_of_mirrors {n : ℕ} (hn : 2 ≤ n) {W Z J : Type} [Topological
     ⟨h6, h5⟩,
     { degree := hasDegreeOne_comp_self hn (Reflected.isOpen_sheet hU) hSne hS
       notInjective := hkill.exists_not_injective
-      notEquivalence := hkill.not_isHomotopyEquivalence }⟩
+      notEquivalence := hkill.not_isHomotopyEquivalence },
+    fun z ↦ surjective_map_comp (hons z) (hons _)⟩
 
 end
 

@@ -5390,6 +5390,7 @@ import GroupApproximation.Aspherical.CornerAt
 import GroupApproximation.Aspherical.CornerChart
 import GroupApproximation.Aspherical.CornerPush
 import GroupApproximation.Aspherical.CoverOfSubgroup
+import GroupApproximation.Aspherical.CoversOnceOnto
 import GroupApproximation.Aspherical.CubeExtension
 import GroupApproximation.Aspherical.CubeSimplex
 import GroupApproximation.Aspherical.Cut
@@ -5445,6 +5446,7 @@ import GroupApproximation.Aspherical.Mirrors
 import GroupApproximation.Aspherical.NbhdExtensor
 import GroupApproximation.Aspherical.Necklace
 import GroupApproximation.Aspherical.NullToPaths
+import GroupApproximation.Aspherical.OntoAnswer
 import GroupApproximation.Aspherical.PartF
 import GroupApproximation.Aspherical.PathsOver
 import GroupApproximation.Aspherical.PermHomology
@@ -5461,6 +5463,7 @@ import GroupApproximation.Aspherical.RelHomotopy
 import GroupApproximation.Aspherical.Retract
 import GroupApproximation.Aspherical.RetractPieces
 import GroupApproximation.Aspherical.Row
+import GroupApproximation.Aspherical.RowCount
 import GroupApproximation.Aspherical.RowDef
 import GroupApproximation.Aspherical.RowGraph
 import GroupApproximation.Aspherical.RowGroup

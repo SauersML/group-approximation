@@ -5,11 +5,15 @@ import GroupApproximation.Aspherical.RowDef
 /-!
 # A row of groups exists
 
-op-knots' groups, as three HNN extensions over infinite cyclic groups, one on top of the other:
+The groups of the row, as three HNN extensions over infinite cyclic groups, one on top of the other:
 
 * `D = ⟨u, z | z u z⁻¹ = u²⟩`,
 * `A = ⟨D, t | t z t⁻¹ = u⟩`; with `x = t⁻¹` and `y = u` this is `⟨x, y | y₁ y y₁⁻¹ = y²⟩`, `y₁ = x y x⁻¹`,
 * `Gam = ⟨A, s | s x s⁻¹ = u⟩`, with `l : Gam → ℤ`, `l A = 0`, `l s = 1`.
+
+The group `A` is Baumslag's one-relator group, also called the Baumslag-Gersten group: G. Baumslag, *A
+non-cyclic one-relator group all of whose finite quotients are cyclic*, J. Austral. Math. Soc. 10 (1969),
+497-498.
 
 `isRow` says that `Gam`, `l` and the copy of `A` form a row, in the sense of `RowDef.lean`.
 

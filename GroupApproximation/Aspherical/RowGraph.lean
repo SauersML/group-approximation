@@ -15,6 +15,8 @@ import GroupApproximation.Aspherical.Realized
 * `RowA = ⟨x, y | y₁ * y * y₁⁻¹ = y ^ 2⟩` with `y₁ = x * y * x⁻¹`, and
   `RowG = ⟨RowA, s | s * x * s⁻¹ = y⟩`.  Both are towers over `ℤ`.  `exists_rowGraph`: **the graph
   half of Part B**, for the group `RowG` and the subgroup `RowA`.
+  `RowA` is Baumslag's one-relator group (J. Austral. Math. Soc. 10 (1969), 497-498), also called
+  the Baumslag-Gersten group.
 
 That `RowG` is a row (`IsRow` in `RowDef.lean`) is not proved here, but in `RowIso.lean`.
 -/

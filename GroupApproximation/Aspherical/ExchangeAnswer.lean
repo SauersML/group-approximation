@@ -19,8 +19,8 @@ self-map, and the top homology of the reflected space.
 * `exists_lift_on_core`, `IsConical.exists_lift_of_core`: if a self-map of the covering of `W` shifts the
   group of the core to elements that go to `1`, then the classifying map lifts over the image of `O`.
 * `IsConical.exists_exchange_cover`: the new space has a classifying map whose covering is simply connected
-  and acyclic.  `IsConical.answerIn_of_cover`: such a classifying map gives the answer.
-* `answerIn_of_exchange`: the result.  All its hypotheses are about `W` with its covering, its mirrors and
+  and acyclic.  `IsConical.ontoAnswerIn_of_cover`: such a classifying map gives the answer.
+* `ontoAnswerIn_of_exchange`: the result.  All its hypotheses are about `W` with its covering, its mirrors and
   its homeomorphism `β`, about the core and its two embeddings, and about `Circle × S`.
 -/
 
@@ -207,7 +207,7 @@ end IsConical
 
 /-! ## 3. The parts of the assembly
 
-The letters and the hypotheses are those of `answerIn_of_exchange` below, and its comment explains them.
+The letters and the hypotheses are those of `ontoAnswerIn_of_exchange` below, and its comment explains them.
 Each lemma of this section needs only some of them; its own comment names only the main ones.  Three letters
 are new: `c : W → Cls Q` is the classifying map of `φ`, `F : E → StepFun Q` is a lift of it, compatible with
 `φ`, and `c'` is a classifying map of the new space that agrees with `c` away from the piece. -/
@@ -363,9 +363,9 @@ theorem not_isZero_exchange_of_corners [CompactSpace W] [T2Space W] [PathConnect
 
 /-- **The answer from the new space.**  Here `c'` is a classifying map of the new space whose covering is
 weakly contractible, and the reflected new space has top homology.  Two hypotheses are not in
-`answerIn_of_exchange`: in `O`, outside of the core, there is a loop that does not go to `1` (`hloop`), and
+`ontoAnswerIn_of_exchange`: in `O`, outside of the core, there is a loop that does not go to `1` (`hloop`), and
 `β` takes the loops of `O` to loops that go to `1` (`hβ`). -/
-theorem answerIn_of_cover [CompactSpace W] [T2Space W] [CompactSpace S] [T2Space S] [PathConnectedSpace O]
+theorem ontoAnswerIn_of_cover [CompactSpace W] [T2Space W] [CompactSpace S] [T2Space S] [PathConnectedSpace O]
     [Finite J] [PartialOrder J] [Nonempty J] {k : ℕ} (hk : 2 ≤ k) (hp : IsQuotientCoveringMap p N)
     (hφ : Function.Surjective φ) (hF : ∀ (n : N) (e : E), F (n • e) = φ n • F e)
     (hc : ∀ e, c (p e) = proj (F e)) (h : IsConical ρ) (hi : IsOpenEmbedding i) (hi' : IsOpenEmbedding i')
@@ -390,7 +390,7 @@ theorem answerIn_of_cover [CompactSpace W] [T2Space W] [CompactSpace S] [T2Space
     (hloop : ∃ (e : E) (n : N) (Γ : Path e (n • e)), (∀ t, p (Γ t) ∈ i '' {x | ρ x ≠ 0}) ∧ φ n ≠ 1)
     (β : W ≃ₜ W) (hβ : ∀ (x : O) (γ : Path x x), ∃ (e : E) (n : N) (Γ : Path e (n • e)),
       (∀ t, p (Γ t) = β (i (γ t))) ∧ φ n = 1)
-    (hβm : ∀ q w, m q w = 0 → m q (β w) = 0) (hβi : ∀ q x, m q (β (i x)) ≠ 0) : AnswerIn (k + 1) := by
+    (hβm : ∀ q w, m q w = 0 → m q (β w) = 0) (hβi : ∀ q x, m q (β (i x)) ≠ 0) : OntoAnswerIn (k + 1) := by
   obtain ⟨q₀⟩ : Nonempty J := inferInstance
   obtain ⟨w₀, hw₀⟩ := hne q₀
   obtain ⟨f, hf1, hf2, U, hU, hUne, hU0, e, he⟩ := h.exists_mirrorMap_exchange hi hi' hm hm0 hε h0
@@ -408,7 +408,7 @@ theorem answerIn_of_cover [CompactSpace W] [T2Space W] [CompactSpace S] [T2Space
       exact (h0.trans_le (hε q x)).ne' hw
     exact ⟨h.old hi.injective hi'.injective ⟨w, h1⟩,
       (h.mirrorAfter_old_eq_zero_iff hi.injective hi'.injective hm hε q h0 ⟨w, h1⟩).2 hw⟩
-  exact answerIn_of_mirrors (hk.trans k.le_succ)
+  exact ontoAnswerIn_of_mirrors (hk.trans k.le_succ)
     (F := fun q ↦ {y | h.mirrorAfter hi.injective hi'.injective hm hε q y = 0})
     (fun q ↦ isClosed_eq (h.mirrorAfter hi.injective hi'.injective hm hε q).continuous continuous_const)
     (h.cornerAt_exchange hi hi' hm hε h0 hcW hcM) (p := (Pull.down : Pull c' → _))
@@ -454,7 +454,7 @@ homology.
 
 *The homeomorphism* `β` of `W` keeps the mirrors, and `β (O)` does not meet them.  It lifts to `b : E → E`,
 compatible with `τ : N → N`, and `τ` maps the group of the core into the kernel of `φ`. -/
-theorem answerIn_of_exchange {k : ℕ} (hk : 2 ≤ k) {O W S E N Q X L A J : Type} [TopologicalSpace O]
+theorem ontoAnswerIn_of_exchange {k : ℕ} (hk : 2 ≤ k) {O W S E N Q X L A J : Type} [TopologicalSpace O]
     [MulAction ℝ≥0 O] [TopologicalSpace W] [TopologicalSpace S] [TopologicalSpace E]
     [TopologicalSpace X] [TopologicalSpace L] [Group N] [Group Q] [Group A] [MulAction N E]
     [MulAction A L] [CompactSpace W] [T2Space W] [CompactSpace S] [T2Space S]
@@ -497,7 +497,7 @@ theorem answerIn_of_exchange {k : ℕ} (hk : 2 ≤ k) {O W S E N Q X L A J : Typ
     (β : W ≃ₜ W) (hβm : ∀ q w, m q w = 0 → m q (β w) = 0) (hβi : ∀ q x, m q (β (i x)) ≠ 0)
     (b : C(E, E)) (hb : ∀ e, p (b e) = β (p e)) {τ : N → N}
     (hτ : ∀ (n : N) (e : E), b (n • e) = τ n • b e) (hτA : ∀ a, φ (τ (α a)) = 1) :
-    AnswerIn (k + 1) := by
+    OntoAnswerIn (k + 1) := by
   obtain ⟨F, c, hF, hc⟩ := exists_classifying hp φ
   haveI : PathConnectedSpace W := hp.surjective.pathConnectedSpace hp.isCoveringMap.continuous
   obtain ⟨hO, hloop⟩ := h.exists_loop_of_core hp hF hc hi.continuous hi' hjr hrj hju hπ hκ hπA hπ' hα hl
@@ -510,7 +510,7 @@ theorem answerIn_of_exchange {k : ℕ} (hk : 2 ≤ k) {O W S E N Q X L A J : Typ
     obtain ⟨z₀⟩ : Nonempty L := inferInstance
     refine ⟨j (r (j (π z₀).1.2)), ?_⟩
     rw [hjr, h.smul, zero_mul]
-  exact h.answerIn_of_cover hk hp hφ hF hc hi hi' hc' (WeaklyContractible.of_acyclic hs2) hm hm0 hε h0 hne
+  exact h.ontoAnswerIn_of_cover hk hp hφ hF hc hi hi' hc' (WeaklyContractible.of_acyclic hs2) hm hm0 hε h0 hne
     hcW hcM hord hfree hlift (h.not_isZero_exchange_of_corners hk hi hi' hm hε h0 hne hcW htop hcore
       (h.isZero_homology_off hi'.continuous hB' hk)) hloop β
     (h.exists_loop_image_of_core hp hF hc hi.continuous hjr hπ hκ hπA hπ' hl hlA β b hb hτ hτA) hβm hβi

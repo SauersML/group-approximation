@@ -4,24 +4,25 @@ import GroupApproximation.Aspherical.CoreData
 import GroupApproximation.Aspherical.ExchangeAnswer
 import GroupApproximation.Aspherical.Fan
 import GroupApproximation.Aspherical.MirrorExists
-import GroupApproximation.Aspherical.RowIso
+import GroupApproximation.Aspherical.RowCount
 import GroupApproximation.Aspherical.RowQuotient
 import GroupApproximation.Aspherical.RowTower
 import GroupApproximation.Aspherical.ThetaCover
 import GroupApproximation.Aspherical.TopW
 
 /-!
-# Closed aspherical topological manifolds with a degree-one self-map that is not injective on the group
+# Closed aspherical topological manifolds whose fundamental group is not Hopfian
 
-* `answerIn_of_row`: a finite graph with an aspherical complex and a full aspherical subcomplex, whose
+* `ontoAnswerIn_of_row`: a finite graph with an aspherical complex and a full aspherical subcomplex, whose
   groups form a row, gives a closed orientable aspherical manifold of dimension `2 |V| + m + 2`, for
-  every `m`, with a self-map of degree one that is not injective on the fundamental group.
-* `largeAnswer`: **such manifolds exist in every sufficiently large dimension.**
+  every `m`, with a self-map of degree one that is onto, but not injective, on the fundamental group.
+* `ontoAnswerIn_of_le`: **such manifolds exist in every dimension from `630` on.**
+* `nonHopfAnswerIn_of_le`: their fundamental groups are not Hopfian.
 * `not_asphericalHopfQuestion`: so a self-map of a closed orientable aspherical manifold that is an
   isomorphism on the top homology need not be a homotopy equivalence.
 
-Nothing is assumed.  The manifolds are topological; no smooth structure is claimed, and no value of the
-bound for the dimension.
+Nothing is assumed.  The manifolds are topological; no smooth structure is claimed.  The written proof also has
+smooth manifolds, in every dimension from `4` on.
 -/
 
 namespace GroupApproximation.Aspherical
@@ -51,10 +52,10 @@ theorem Sphere.mir_lam_pos {V I : Type} [Fintype V] [Nonempty V] {G : SimpleGrap
   is aspherical (`Voltage.IsUniversal`).
 * `hsub`: the same holds for the full subcomplex on `V₁` and the subgroup `A` (`Voltage.IsSub`).
 * `hA`: `A` and the homomorphism `l : Γ → ℤ` form a row (`IsRow`). -/
-theorem answerIn_of_row {V : Type} [Fintype V] [DecidableEq V] [Nonempty V] {G : SimpleGraph V}
+theorem ontoAnswerIn_of_row {V : Type} [Fintype V] [DecidableEq V] [Nonempty V] {G : SimpleGraph V}
     {Γ : Type} [Group Γ] [Countable Γ] {γ : Voltage G Γ} {l : Γ →* Multiplicative ℤ} {A : Subgroup Γ}
     {V₁ : Set V} (hu : γ.IsUniversal) (hsub : γ.IsSub A V₁) (hA : IsRow l A) (m : ℕ) :
-    AnswerIn (2 * Fintype.card V + m + 1 + 1) := by
+    OntoAnswerIn (2 * Fintype.card V + m + 1 + 1) := by
   -- the groups
   obtain ⟨χ, hχ, hrow, hinj, ⟨e, he⟩, hcount⟩ := RowTower.exists_isRow γ hA
   obtain ⟨Q, _, φ, α, c, hα, hφ, hφk, hc, hck, hαc, hR, hK, hnext⟩ := exists_rowQuotient hinj hrow
@@ -140,7 +141,7 @@ theorem answerIn_of_row {V : Type} [Fintype V] [DecidableEq V] [Nonempty V] {G :
   have hd : S.dim = 2 * Fintype.card V + m + 1 + 1 := by
     change Fintype.card ((V × Bool) ⊕ Fin (m + 4)) - 2 = _
     rw [hcard, Nat.add_sub_cancel]
-  refine answerIn_of_exchange (k := 2 * Fintype.card V + m + 1) ?_ (φ := φ)
+  refine ontoAnswerIn_of_exchange (k := 2 * Fintype.card V + m + 1) ?_ (φ := φ)
     (m := fun (r : S.Mirror γ l) (w : S.W γ l) ↦ S.mir r.1 w.1)
     (j := ⟨S.coreMap h0, S.continuous_coreMap h0⟩) (r := ⟨S.coreProj V₁, S.continuous_coreProj V₁⟩)
     (l := j) (τ := τ) hp hW.point.acyclic hφ hφk hO hi hi' (S.coreMap_coreProj_eq_smul h0)
@@ -164,20 +165,30 @@ theorem answerIn_of_row {V : Type} [Fintype V] [DecidableEq V] [Nonempty V] {G :
   · change t * (α a : γ.Cgrp) * t⁻¹ = t * γ.ofG a * t⁻¹
     rw [hα]
 
-/-- **In every sufficiently large dimension there is a closed orientable aspherical manifold with a
-self-map of degree one that is not injective on the fundamental group.** -/
-theorem largeAnswer : LargeAnswer := by
-  obtain ⟨V, _, _, _, G, Γ, _, _, γ, l, A, V₁, hu, hs, hA⟩ := exists_rowGraph_isRow
-  refine ⟨2 * Fintype.card V + 2, fun n hn ↦ ?_⟩
+/-- **In every dimension from `630` on there is a closed orientable aspherical manifold with a self-map of
+degree one that is onto, but not injective, on the fundamental group.**  Here `630 = 2 * 314 + 2`, and `314` is
+the number of vertices of the graph; it is not claimed that the bound is the best one. -/
+theorem ontoAnswerIn_of_le {n : ℕ} (hn : 630 ≤ n) : OntoAnswerIn n := by
+  obtain ⟨V, _, _, _, G, Γ, _, _, γ, l, A, V₁, hc, hu, hs, hA⟩ := exists_rowGraph_isRow_card
   obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le hn
-  have h : 2 * Fintype.card V + 2 + m = 2 * Fintype.card V + m + 1 + 1 := by omega
-  rw [h]
-  exact answerIn_of_row hu hs hA m
+  have h := ontoAnswerIn_of_row hu hs hA m
+  rw [hc] at h
+  have e : 630 + m = 2 * 314 + m + 1 + 1 := by omega
+  rw [e]
+  exact h
+
+/-- **In every dimension from `630` on there is a closed orientable aspherical manifold whose fundamental group
+is not Hopfian**, and it has a self-map of degree one that is not injective on this group. -/
+theorem nonHopfAnswerIn_of_le {n : ℕ} (hn : 630 ≤ n) : NonHopfAnswerIn n :=
+  (ontoAnswerIn_of_le hn).nonHopfAnswerIn
+
+/-- In every sufficiently large dimension there is a closed orientable aspherical manifold with a self-map of
+degree one that is not injective on the fundamental group. -/
+theorem largeAnswer : LargeAnswer := ⟨630, fun _ hn ↦ (ontoAnswerIn_of_le hn).answerIn⟩
 
 /-- **The answer to the question for aspherical manifolds is no.** -/
-theorem not_asphericalHopfQuestion : ¬ AsphericalHopfQuestion := by
-  obtain ⟨N, h⟩ := largeAnswer
-  exact not_asphericalHopfQuestion_of_answerIn (h N le_rfl)
+theorem not_asphericalHopfQuestion : ¬ AsphericalHopfQuestion :=
+  not_asphericalHopfQuestion_of_answerIn (ontoAnswerIn_of_le le_rfl).answerIn
 
 end
 
