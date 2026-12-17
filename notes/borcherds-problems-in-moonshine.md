@@ -4,7 +4,7 @@ R. E. Borcherds wrote [*Problems in moonshine*](https://math.berkeley.edu/~reb/p
 
 | | Question | Status | Page (in `research/`) |
 |---|---|---|---|
-| 1 | A natural construction of the monster vertex algebra, in one piece | open; the "naive question" at its end has the answer no for conformal vertex algebras (`monster-lorentz-vertex-algebra-not-lattice`) | `moonshine-problem-1-one-piece` |
+| 1 | A natural construction of the monster vertex algebra, in one piece | open; the "naive question" at its end has the answer no for conformal vertex algebras (`monster-lorentz-vertex-algebra-not-lattice`); a presentation by generators and relations is known (`moonshine-module-presented-by-griess-algebra`) | `moonshine-problem-1-one-piece` |
 | 2 | A self-dual integral form of it | **yes**, Carnahan (2017, published 2019) | `moonshine-problem-2-integral-form` |
 | 3 | A group scheme over the integers for the monster Lie algebra | open; groups over the complex numbers exist | `moonshine-problem-3-group-over-the-integers` |
 | 4 | Norton's generalized moonshine | **proved**, Carnahan, with Carnahan and Miyamoto, and Dong, Li and Mason (1997 to 2016) | `moonshine-problem-4-generalized-moonshine` |
