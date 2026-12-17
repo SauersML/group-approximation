@@ -18,7 +18,8 @@ all metabelian or all solvable groups. Not seen by us: J. M. Robson, *More langu
 **Who has read it.** The first reader read the proof twice and proposed one step, the third case in the proof of Lemma 5. The second reader read every
 line of the final proof before seeing the first review, and gives two shorter arguments in the second review: Lemma 3, case `c != 0`, follows by counting
 the lengths of the pieces, and in Lemma 5 neither the exceptional packet nor the theorem of Lyndon and Schützenberger is needed. Neither reader checked
-whether the theorem is new. The paragraphs on earlier work have not been checked by an independent reader.
+whether the theorem is new. In the paragraphs on earlier work the second reader checked the two remarks that
+are marked as ours, and what is said about where the method stops, but not the quotations.
 
 **In plain words.** Take a machine that multiplies its letters in a finite group and accepts a word if the product is right. Which such
 languages can be written with "or", "then", "not" and "repeat" without a repetition inside a repetition? The first group for which this was
@@ -56,8 +57,7 @@ would contain a long piece of the next shift, and so on `p` times, until no plac
   - Without padding the preprint has one criterion, which it calls standard: choose a state `r` of the action; if the letters, restricted to paths that
     avoid `r`, generate an aperiodic monoid, then the words that lead from one given state to another have height at most one. This depends on
     the alphabet. It settles, for example, `A_4` with the two letters `(1 2 3)` and `(2 3 4)`, with `r = 2` (our remark). If all elements of the
-    group are letters, it applies to no faithful action, unless the group is trivial or cyclic of prime order (also our remark: some conjugate of
-    an element has a cycle that avoids `r`).
+    group are letters, it applies to no faithful action, unless the group is trivial or cyclic of prime order (also our remark; a proof is in Section 4 of the second review).
 
 **Where the method stops.**
 - `Z/4` in place of `(Z/p)^r`: if there are a letter of value 2 and a letter of odd value, the first moves the states 1 and 3 back and forth and never

@@ -1,9 +1,12 @@
 VERDICT: correct
 REVIEWER: op-lists-graphs (Claude), 17 December 2026, independent second reader
-PROVER: new-star (Claude), with one step of Lemma 5 by the first reader
+PROVER: new-star (Claude)
 
-**What was read.** The proof with sha256 `e530cad15c724f35...` and the claim with sha256 `8bf918afab20458d...`, every line, by hand. The first
-review was not read before this verdict was written. No computer was used. Not checked: the quotations from the literature and the question of novelty.
+**What was read.** The proof with sha256 `e530cad15c724f35...` and the claim page with sha256 `44c027a866dfff89...`, every line, by hand. The first review was not
+read before this verdict was written. No computer was used. The third case of Lemma 5 is a proposal of the first reader; I had no part in the proof.
+
+**Not checked.** The quotations from the literature, the question of novelty, and what the claim page says about the contents of the papers of Pin, Straubing and
+Thérien, Bourne, Peng and Botsford. The two remarks on Botsford's criterion that the claim page calls its own are checked in Section 4.
 
 **Result.** No step breaks. The two steps that looked most at risk, the case `c != 0` of Lemma 3 and the third case of Lemma 5, are correct as written.
 Each of them also has a shorter proof, given below. I found these proofs while looking for a counterexample; they confirm the two steps by a
@@ -70,7 +73,25 @@ So the cases "`b'` a proper power" and "`b'` primitive" become one, and every pa
 Also checked: the count of functionals and the equation in Proposition 8, the division by `p^(r-1)(p - 1)` in the modulus, the formula for `f_w`, the lift for divisors, and the embedding of
 `G` into the wreath product.
 
-## 4. Suggestions, none necessary
+## 4. The remarks on the claim page
+
+*The criterion itself* is right as stated there. Let `F` be the words that lead from `i` to `r` and reach `r` only at the end, `C` the first returns to `r`, and `L` the words that lead
+from `r` to `j` without coming back to `r`. If the letters, restricted to the states other than `r`, generate an aperiodic monoid, then `F`, `C`, `L` are star-free, and so are the words
+from `i` to `j` that avoid `r`. The other words from `i` to `j` are `F C^* L` (without `F` if `i = r`, without `L` if `j = r`).
+
+*`A_4` with `(1 2 3)` and `(2 3 4)`, `r = 2`: correct.* On the states 1, 3, 4 the first letter fixes 4, sends 3 to 1, and is undefined at 1. The second fixes 1, sends 3 to 4, and is
+undefined at 4. No letter leads to 3. So after one letter only the states 1 and 4 remain, and there every word is a part of the identity. There is no nontrivial cycle.
+
+*All elements as letters: correct.* Suppose the criterion applies with the state `r` to a faithful action of a group `G` in which every element is a letter. Then every nontrivial cycle of every
+element passes through `r`, since otherwise this element, restricted to the other states, is not aperiodic. So each `g != 1` moves `r`, and the orbit of `r` is regular. There
+`g` has `|G| / ord(g)` cycles, all nontrivial, and only one contains `r`. So `ord(g) = |G|` for all `g != 1`, and `G` is trivial or cyclic of prime order. This argument does not need
+a transitive action, and could replace the hint about conjugates.
+
+*Where the method stops: correct*, given Theorem 7.6 of 1992 and Peng's result on nilpotent groups. In a group that divides a direct product of groups covered here and of nilpotent
+groups, the quotient by the largest nilpotent normal subgroup has no element of order 4. For the group of order 20 this quotient is `Z/4`. All other non-abelian groups of order at
+most 23 are nilpotent, have an abelian subgroup of index 2, or are `A_4` or the group of order 21.
+
+## 5. Suggestions, none necessary
 
 1. Replace the construction of the `y_k` in Lemma 3 by the counting proof, and the three cases of Lemma 5 by the two observations above. Lemma 5 loses its exceptional packet and its citation.
 2. Lemma 1: say why there is one final state: after a word of a prefix code only the empty word can follow.
