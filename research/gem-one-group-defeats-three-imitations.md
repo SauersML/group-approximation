@@ -23,6 +23,7 @@ Each page says itself whether somebody other than its author has read the proof.
 
 - `gem-cheap-copies-and-a-hidden-switch`: **the theorem without the hotel**: three properties of a group that finite matrices cannot have together, namely rooms, cheap copies in all rooms, and a switch that is hidden from all rooms but one.
 - `gem-each-matrix-family-has-a-later-quieter-child`: every family of matrices has a child that is quieter and later. With Brouwer's theorem this is a complete argument, by the route `gem-list-that-is-its-own-child`.
+- `gem-hotel-has-no-model-by-contractions`: the proof with matrices that are only contractions. Nothing has to be made unitary again.
 - `gem-hotel-proof-where-a-child-beats-its-parents`: a second half of the proof without the minimax theorem and without Brouwer: some family is not clearly beaten, and then its child beats it.
 - `gem-hotel-proof-with-a-fixed-point`: the older proof with Brouwer in place of the minimax theorem.
 - `gem-hotel-proof-that-cites-no-theorem`: the whole proof as a dialogue. It cites no theorem.
@@ -44,6 +45,7 @@ Each page says itself whether somebody other than its author has read the proof.
 - `gem-copies-are-free`: the disturbances in different rooms are perpendicular.
 - `gem-last-of-three-is-rarely-the-highest`: in a fair row of three the last one is highest with probability at most 5/12, and this is best possible.
 - `gem-end-of-a-row-of-three-is-rarely-the-highest`: the same bound, with the use of three switches.
+- `gem-election-with-many-players`: only one player can beat all the others together. So a size that does not see which piece it measures is the same for all pieces.
 - `gem-three-rooms-draw-lots`: three rooms cannot all lose against the entire hotel on more than 5/6 of the cards.
 - `gem-rooms-of-matrices-draw-lots`: the same for matrices: in the hotel the sizes of the rooms commute, so they can be compared at one place.
 - `gem-three-pieces-cannot-all-have-sizes`: three interchangeable pieces cannot have sizes that respect glueing.
