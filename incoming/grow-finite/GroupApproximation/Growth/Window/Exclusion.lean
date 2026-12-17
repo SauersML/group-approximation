@@ -150,10 +150,11 @@ theorem exists_exclusionOp_eq (p : ℤ →₀ ℝ) (hp : ∀ v, 0 ≤ p v) (hd :
   congr 1
   exact Finset.sum_congr rfl fun x _ ↦ (act_eq_window hN hV.sameEnds x G h).symm
 
-/-- **The squeeze for a mixture of the exclusion process and the strong move.**  The rule
-`(1 - k) (grow + B) + k R` lies, in the sense of `J`, between the rules `grow + (1 - k ± C k) B`. -/
-theorem mixed_squeezed (p : ℤ →₀ ℝ) (hp : ∀ v, 0 ≤ p v) (hd : 0 < Loops.drift p) :
-    ∃ (m : ℕ) (C k₁ : ℝ), 0 < C ∧ 0 < k₁ ∧ ∀ (N : ℕ) [NeZero N], m + 1 < N → 2 < N → ∀ k : ℝ,
+/-- The squeeze for a mixture, if the window and the matrix of the perturbation are given. -/
+theorem mixed_squeezed_of {p : ℤ →₀ ℝ} {V : Matrix (Steps m) (Steps m) ℝ} (hV : Balanced V)
+    (h1 : ∀ (N : ℕ) [NeZero N], m + 1 < N → 2 < N →
+      exclusionOp N ((Loops.drift p)⁻¹ • p) = grow N + total N V) :
+    ∃ C k₁ : ℝ, 0 < C ∧ 0 < k₁ ∧ ∀ (N : ℕ) [NeZero N], m + 1 < N → 2 < N → ∀ k : ℝ,
       0 ≤ k → k ≤ k₁ → ∀ (l : List ((RingHeight N → ℝ) × ℝ)) (G : RingHeight N → ℝ), Tests l G →
         J (fun _ ↦ 1) front (grow N + (1 - k + C * k) • total N (strong m - 1)) l G ≤
             J (fun _ ↦ 1) front ((1 - k) • (grow N + total N (strong m - 1)) +
@@ -161,11 +162,10 @@ theorem mixed_squeezed (p : ℤ →₀ ℝ) (hp : ∀ v, 0 ≤ p v) (hd : 0 < Lo
           J (fun _ ↦ 1) front ((1 - k) • (grow N + total N (strong m - 1)) +
               k • exclusionOp N ((Loops.drift p)⁻¹ • p)) l G ≤
             J (fun _ ↦ 1) front (grow N + (1 - k - C * k) • total N (strong m - 1)) l G := by
-  obtain ⟨m, V, hV, h1⟩ := exists_exclusionOp_eq p hp hd
   obtain ⟨C, k₀, hC, hk₀, h2⟩ := squeezed_holds m V hV
   have h3 : 0 < 1 + k₀ := by linarith
   have h4 : 0 < 1 + C := by linarith
-  refine ⟨m, C, min (k₀ / (1 + k₀)) (1 / (1 + C)), hC,
+  refine ⟨C, min (k₀ / (1 + k₀)) (1 / (1 + C)), hC,
     lt_min (div_pos hk₀ h3) (div_pos zero_lt_one h4), ?_⟩
   intro N _ hN hN' k hk hk' l G hl
   have h5 : k * (1 + k₀) ≤ k₀ := (le_div_iff₀ h3).1 (hk'.trans (min_le_left _ _))
@@ -181,5 +181,19 @@ theorem mixed_squeezed (p : ℤ →₀ ℝ) (hp : ∀ v, 0 ≤ p v) (hd : 0 < Lo
   rw [e2, e2, abs_of_nonneg hk] at h7
   rw [e1]
   exact h7
+
+/-- **The squeeze for a mixture of the exclusion process and the strong move.**  The rule
+`(1 - k) (grow + B) + k R` lies, in the sense of `J`, between the rules `grow + (1 - k ± C k) B`. -/
+theorem mixed_squeezed (p : ℤ →₀ ℝ) (hp : ∀ v, 0 ≤ p v) (hd : 0 < Loops.drift p) :
+    ∃ (m : ℕ) (C k₁ : ℝ), 0 < C ∧ 0 < k₁ ∧ ∀ (N : ℕ) [NeZero N], m + 1 < N → 2 < N → ∀ k : ℝ,
+      0 ≤ k → k ≤ k₁ → ∀ (l : List ((RingHeight N → ℝ) × ℝ)) (G : RingHeight N → ℝ), Tests l G →
+        J (fun _ ↦ 1) front (grow N + (1 - k + C * k) • total N (strong m - 1)) l G ≤
+            J (fun _ ↦ 1) front ((1 - k) • (grow N + total N (strong m - 1)) +
+              k • exclusionOp N ((Loops.drift p)⁻¹ • p)) l G ∧
+          J (fun _ ↦ 1) front ((1 - k) • (grow N + total N (strong m - 1)) +
+              k • exclusionOp N ((Loops.drift p)⁻¹ • p)) l G ≤
+            J (fun _ ↦ 1) front (grow N + (1 - k - C * k) • total N (strong m - 1)) l G := by
+  obtain ⟨m, V, hV, h1⟩ := exists_exclusionOp_eq p hp hd
+  exact ⟨m, mixed_squeezed_of hV h1⟩
 
 end GroupApproximation.Growth.Window
