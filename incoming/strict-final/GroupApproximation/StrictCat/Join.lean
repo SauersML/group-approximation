@@ -797,6 +797,11 @@ def o : Option L.B → Option M.B := Option.map i.toFun
 
 theorem o_inj : Function.Injective i.o := Option.map_injective i.inj
 
+theorem o_refl (b : Option L.B) : (refl L).o b = b := by
+  cases b with
+  | none => rfl
+  | some _ => rfl
+
 theorem o_odim (b : Option L.B) : M.odim (i.o b) = L.odim b := by
   cases b with
   | none => rfl
@@ -835,7 +840,8 @@ def joinRight (K : DirCx) {L M : DirCx} (i : Incl L M) : Incl (K.join L) (K.join
     q.2 (Prod.ext (Prod.mk.inj h).1 (i.o_eq_none (Prod.mk.inj h).2))⟩
   inj q q' h := by
     have h₁ := congrArg Subtype.val h
-    exact Subtype.ext (Prod.ext (congrArg Prod.fst h₁) (i.o_inj (congrArg Prod.snd h₁)))
+    have h₂ : ((q.1.1, i.o q.1.2) : Option K.B × Option M.B) = (q'.1.1, i.o q'.1.2) := h₁
+    exact Subtype.ext (Prod.ext (Prod.mk.inj h₂).1 (i.o_inj (Prod.mk.inj h₂).2))
   dim_eq q := by
     change K.odim q.1.1 + M.odim (i.o q.1.2) - 1 = K.odim q.1.1 + L.odim q.1.2 - 1
     rw [i.o_odim]

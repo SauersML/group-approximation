@@ -16,7 +16,7 @@ is a functor `D_p ⋆ Δ^k ⟶ E`, and these functors fit together (`Diagram.Fam
 functor of the diagram, a face of `Δ^k` gives the functor of the smaller chain, and it is natural in
 `p`. They are chosen by induction on `k` (`Diagram.Family.succ`), each with `DirCx.exists_filler`.
 
-On `Δ^k` this is the map from the nerve of the poset to the nerve of `E` (`Diagram.Family.nerveMap`).
+On `Δ^k` this is the map from the nerve of the poset to that of `E` (`Diagram.Family.nerveMap`).
 The cocycle condition at `b ⋆ Δ^k` says that a strict cocycle, pulled back along this map,
 represents its values on the shapes (`hasNerveMap`).
 -/
@@ -108,11 +108,11 @@ theorem Family.succ {p : E ⟶ EM (ZMod 2 × ZMod 2) 3} (hp : NUCat.TrivFib p) {
       by_cases h : k < N
       · have h' : m < N := by omega
         exact (congrArg (fun q => coneFace (D.good p) f ≫ q) (dif_pos h)).trans
-          ((F.face f t ht h h' p hp hp').trans (dif_pos h').symm)
+          ((F.face f t ht h h' p hp hp').trans (Eq.symm (dif_pos h')))
       · by_cases h' : m < k
         · have h'' : m < N := by omega
           exact (congrArg (fun q => coneFace (D.good p) f ≫ q) (dif_neg h)).trans
-            ((f' m k f t ht (Nat.le_of_lt_succ hk) h' h'' p hp hp').trans (dif_pos h'').symm)
+            ((f' m k f t ht (Nat.le_of_lt_succ hk) h' h'' p hp hp').trans (Eq.symm (dif_pos h'')))
         · obtain rfl : m = k := by omega
           obtain rfl := emb_refl f
           exact (congrArg (fun q => q ≫ _) (coneFace_refl (D.good p) _)).trans
@@ -120,10 +120,10 @@ theorem Family.succ {p : E ⟶ EM (ZMod 2 × ZMod 2) 3} (hp : NUCat.TrivFib p) {
     mid := fun {k} t ht hk p r h hr hp => by
       by_cases h' : k < N
       · exact (congrArg (fun q => coneMap (D.incl h) (D.good p) (D.good r) k ≫ q)
-          (dif_pos h')).trans ((F.mid t ht h' p r h hr hp).trans (dif_pos h').symm)
+          (dif_pos h')).trans ((F.mid t ht h' p r h hr hp).trans (Eq.symm (dif_pos h')))
       · exact (congrArg (fun q => coneMap (D.incl h) (D.good p) (D.good r) k ≫ q)
           (dif_neg h')).trans ((m' k t ht (Nat.le_of_lt_succ hk) p r h hr hp).trans
-            (dif_neg h').symm) }⟩
+            (Eq.symm (dif_neg h'))) }⟩
 
 theorem exists_family {p : E ⟶ EM (ZMod 2 × ZMod 2) 3} (hp : NUCat.TrivFib p) (N : ℕ) :
     Nonempty (D.Family N) := by

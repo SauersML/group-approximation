@@ -74,10 +74,7 @@ theorem coneFace_refl (hK : K.Good) (k : ℕ) :
   have h : (simplexIncl (RelEmbedding.refl (· ≤ ·) : Fin (k + 1) ↪o Fin (k + 1))).joinRight K =
       Incl.refl (K.join (simplex k)) := by
     rw [simplexIncl_refl]
-    refine Incl.ext' fun q => Subtype.ext (Prod.ext rfl ?_)
-    cases q.1.2 with
-    | none => rfl
-    | some _ => rfl
+    exact Incl.ext' fun q => Subtype.ext (Prod.ext rfl (Incl.o_refl q.1.2))
   rw [coneFace, h]
   exact Incl.functor_refl _
 
@@ -318,8 +315,9 @@ theorem exists_filler (hK : K.Good) (hA : K.Acyclic) {E : NUCat.{0}} {n : ℕ}
     have h' : ((j.incl K).toSub (off_closed hT) j.off).trans (restIncl K hT) = j.incl K :=
       Incl.toSub_trans (off_closed hT) (j.incl K) j.off
     rw [h'] at h
-    rw [h, Category.assoc, hF]
-    exact hg j
+    refine (congrArg (fun q => q ≫ F) h).trans ((Category.assoc _ _ _).trans ?_)
+    exact (congrArg (fun q => ((j.incl K).toSub (off_closed hT) j.off).functor (j.good hK) hR ≫ q)
+      hF).trans (hg j)
   exact ⟨F, key .base, fun m f hm => key (.face m f hm)⟩
 
 end DirCx

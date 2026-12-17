@@ -9,10 +9,10 @@ set_option autoImplicit false
 # The category of a good complex has no identities
 
 The mathematics is R. Steiner's, *Omega-categories and chain complexes*, arXiv:math/0403237,
-sections 2 and 3. The condition on dimensions is axiom A.5 of S. Henry, arXiv:1711.00744.
+sections 2 and 3. The condition on dimensions is A.5 in S. Henry, arXiv:1711.00744.
 
 * `DirCx.hasDim_iff`: the dimension of an arrow is the highest dimension in which it is not zero.
-* `DirCx.nonUnital`, `DirCx.nu`: if the basis is good, the arrows form a category without identities.
+* `DirCx.nonUnital`, `DirCx.nu`: for a good basis the arrows form a category without identities.
 * `DirCx.IsAtom`: the atom of a basis element, described by three properties. They determine it
   (`IsAtom.eq_atom`), and if every basis element has such an arrow, the basis is unital
   (`IsAtom.unital`). For the simplex and for joins this is the way to the atoms.
