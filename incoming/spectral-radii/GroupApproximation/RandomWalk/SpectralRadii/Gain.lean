@@ -156,7 +156,7 @@ theorem add_sum_le_gf {I I' : Set ℕ} (hI : I ⊆ I') (S : Finset ℕ) (hS : �
     by_cases h4 : s ∈ S.image cw
     · obtain ⟨j, hj, rfl⟩ := mem_image.1 h4
       rw [if_pos h4, if_pos ((ev_cw I' j).2 (hS j hj).1)]
-    · rw [if_neg h4]; exact zero_le _
+    · rw [if_neg h4]; exact zero_le
 
 /-! ### The Green function of the free group -/
 
@@ -407,7 +407,7 @@ theorem fine {I I' : Set ℕ} (hI : I ⊆ I') {k : ℕ} (hk : ∀ j ∈ I' \ I, 
       rcases h5 with h5 | h5
       · rw [if_pos h5]; exact le_self_add.trans le_add_self
       · rw [if_pos h5]; exact le_add_self.trans le_add_self
-  · rw [if_neg h3]; exact zero_le _
+  · rw [if_neg h3]; exact zero_le
 
 /-! ### The exchange -/
 

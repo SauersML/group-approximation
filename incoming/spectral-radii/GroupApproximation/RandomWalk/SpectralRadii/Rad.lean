@@ -68,7 +68,7 @@ theorem abs_T_le (L : Law G) (f : G → ℝ) (x : G) : |L.T f x| ≤ L.T (fun y 
 
 theorem fin0_abs {f : G → ℝ} (hf : Fin0 f) : Fin0 fun x => |f x| := by
   obtain ⟨S, hS⟩ := hf
-  exact ⟨S, fun x hx => by rw [hS x hx, abs_zero]⟩
+  exact ⟨S, fun x hx => (congrArg abs (hS x hx)).trans abs_zero⟩
 
 section Form
 

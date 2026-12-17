@@ -227,7 +227,8 @@ theorem gap {C : Set ℕ} {z e : ℝ} (hz : 6 / 5 ≤ z) (he : 0 < e) (he1 : e �
     refine window hz (h1 true) (h2 true) (h3 false) ?_
     rw [← hx] at h4 ⊢
     exact h4
-  rw [e1, e2, a1, a2, ← hx, ← hv] at i1 i2
+  rw [e2, a1, a2, ← hx, ← hv] at i1
+  rw [e1, a1, a2, ← hx, ← hv] at i2
   have hX2 : X ≤ 2 := by
     have h5 := gf_le_of_lt_one (AI C) (w := x) (by linarith) (by linarith)
     rw [← hX] at h5

@@ -119,6 +119,6 @@ theorem prob_mono {H : Type*} [Group H] {ι : Type} [Fintype ι] {w : ι → ℝ
   refine ENNReal.tsum_le_tsum fun s => ?_
   by_cases h3 : s.length = n ∧ (s.map g).prod = 1
   · exact (le_of_eq (if_pos h3)).trans (le_of_eq (if_pos ⟨h3.1, h s h3.1 h3.2⟩).symm)
-  · exact (le_of_eq (if_neg h3)).trans (zero_le _)
+  · exact (le_of_eq (if_neg h3)).trans zero_le
 
 end SpectralRadii
