@@ -5432,6 +5432,7 @@ import GroupApproximation.Aspherical.PathsOver
 import GroupApproximation.Aspherical.PermHomology
 import GroupApproximation.Aspherical.Pieces
 import GroupApproximation.Aspherical.Realized
+import GroupApproximation.Aspherical.ReflectedOver
 import GroupApproximation.Aspherical.Reflection
 import GroupApproximation.Aspherical.ReflectionManifold
 import GroupApproximation.Aspherical.RelHomotopy
