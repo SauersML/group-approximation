@@ -5,9 +5,9 @@ import GroupApproximation.HopfDegreeOne.Statement
 # The space `Theta`
 
 A sphere is given by a complete fan whose complex of cliques contains the doubled complex of a graph
-`G`: two vertices for each vertex `y` of `G`.  This file has the definitions only.  That the
-covering exists is to be proved in `ThetaCover.lean`, from `Voltage.IsUniversal` for a nonempty
-graph.
+`G`: two vertices for each vertex `y` of `G`.  This file has the definitions only.  The
+covering exists by `thetaCover` in `ThetaCover.lean`, for a nonempty graph with
+`Voltage.IsUniversal`.
 
 * For each `y` the two coordinates are one complex number `om y`.  It is `1` if both are `0`.
 * `Theta` is the part of the ball where all `‖om y‖ ≥ 1/4`, with equality for some `y`.

@@ -4,9 +4,10 @@ import GroupApproximation.Aspherical.WSpace
 /-!
 # The page between the parts D and F
 
-**Open.**  `StatementF` (`W` is compact, with charts, and mirrors that meet are comparable) and
-`StatementWCover` (the covering of `W`, the lifts of its mirrors and the lifts of `beta`) are not
-proved in this file.  A theorem that takes one of them as a hypothesis is not the final theorem.
+**Status.**  Both statements of this page are proved: `StatementF` (`W` is compact, with charts, and
+mirrors that meet are comparable) by `statementF` in `PartF.lean`, and `StatementWCover` (the
+covering of `W`, the lifts of its mirrors and the lifts of `beta`) by `statementWCover` in
+`WCover.lean`.  They are parts.  The goal below is not a theorem of this file.
 
 Goal: in every dimension `n ≥ 4` a closed aspherical topological manifold with a self-map of degree
 one that is not injective on the fundamental group.  This file fixes the objects that several parts
@@ -33,11 +34,12 @@ almost everything is a formula.  Only `StatementD` is about large dimension.
 the flow.  As `√2 / 4 > 5/16`, both coordinates are between `1/4` and `3/4` wherever the flow
 moves something.  The space of the fan has any dimension, so that the same parts serve dimension 4.
 
-What each part has to prove:
+The parts, and where they are proved:
 
-* `StatementD`: the sphere exists.  `StatementLink`: the cones on its links are spaces `ℝ^m`.
-* The covering of `Theta` (`IsThetaCover`) is to be proved in `ThetaCover.lean`, from
-  `Voltage.IsUniversal` for a nonempty graph.
+* `StatementD`: the sphere exists (`Fan.lean`).  `StatementLink`: the cones on its links are spaces
+  `ℝ^m` (`Link.lean`).
+* The covering of `Theta` (`IsThetaCover`): `thetaCover` in `ThetaCover.lean`, for a nonempty graph
+  with `Voltage.IsUniversal`.
 * `StatementF`: `W` is compact, with charts for the space reflected in its mirrors.
 * `StatementWCover`: the covering of `W`, its mirrors, and the lifts of `beta`.
 -/
@@ -121,7 +123,7 @@ structure IsWCover [Nonempty V] (S : Sphere G I) (γ : Voltage G Γ) (l : Γ →
         ∀ (n n' : χ.ker) (x : E), (n' : γ.Cgrp) = t * n * t⁻¹ → β' (n • x) = n' • β' x
 
 /-- **Part F**: `W` is compact, the reflected space has charts, and mirrors that meet belong to
-comparable cells.  No covering space is used. -/
+comparable cells.  No covering space is used.  Proved in `PartF.lean`. -/
 def StatementF : Prop :=
   ∀ (V : Type) [Fintype V] [DecidableEq V] [Nonempty V] (G : SimpleGraph V) (I Γ : Type)
     [Fintype I] [Group Γ] (S : Sphere G I) (γ : Voltage G Γ) (l : Γ →* Multiplicative ℤ),
@@ -131,7 +133,7 @@ def StatementF : Prop :=
       ∀ (r r' : S.Mirror γ l) (x : S.W γ l), S.mir r.1 x = 0 → S.mir r'.1 x = 0 →
         r.1 ≤ r'.1 ∨ r'.1 ≤ r.1
 
-/-- **The covering of `W`**, from the covering of `Theta`.  Not proved in this file. -/
+/-- **The covering of `W`**, from the covering of `Theta`.  Proved in `WCover.lean`. -/
 def StatementWCover : Prop :=
   ∀ (V : Type) [Fintype V] [DecidableEq V] [Nonempty V] (G : SimpleGraph V) (I Γ : Type)
     [Fintype I] [Group Γ] (S : Sphere G I) (γ : Voltage G Γ) (l : Γ →* Multiplicative ℤ)
