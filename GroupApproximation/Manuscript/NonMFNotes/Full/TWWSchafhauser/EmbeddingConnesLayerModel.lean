@@ -5,8 +5,8 @@ import GroupApproximation.Manuscript.NonMFNotes.Full.TWWSchafhauser.EmbeddingCon
 
 Lane TWWSch3b1 (WO-TWWSch-3b-1), toward `isAmenableTrace_of_isNuclearCStarAlgebra`
 (`non_mf_group_notes.tex`, Tikuisis--White--Winter input to Schafhauser's argument). Source:
-Brown--Ozawa, *C⋆-algebras and finite-dimensional approximations*, Thm 6.2.7 (Connes' trick).
-Adapted from the never-wired foreign `TWWLanes/ConnesTrick` module of the same content.
+Brown--Ozawa, *C⋆-algebras and finite-dimensional approximations*, Thm 6.2.7 (Connes'
+trick).
 
 Take a model `B : A → M_Y` in the eigenbasis of the density, and multiplicities `c : Y → ℕ`.
 Connes' trick uses the new model on `Σ i : Y, Fin (c i)`, which has `c i` copies of the basis

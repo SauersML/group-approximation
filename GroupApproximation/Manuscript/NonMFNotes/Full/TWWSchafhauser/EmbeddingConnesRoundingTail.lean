@@ -5,9 +5,8 @@ import GroupApproximation.Manuscript.NonMFNotes.Full.TWWSchafhauser.EmbeddingCon
 
 Lane TWWSch3b1 (WO-TWWSch-3b-1), toward `isAmenableTrace_of_isNuclearCStarAlgebra`
 (`non_mf_group_notes.tex`, Tikuisis--White--Winter input to Schafhauser's argument). Source:
-Brown--Ozawa, *C⋆-algebras and finite-dimensional approximations*, Thm 6.2.7 (Connes' trick),
-the rounding of the eigenvalue multiplicities. Adapted, after review, from the never-wired
-foreign `TWWLanes/ConnesTrick` rounding module of the same content.
+Brown--Ozawa, *C⋆-algebras and finite-dimensional approximations*, Thm 6.2.7 (Connes'
+trick), the rounding of the eigenvalue multiplicities.
 
 The tail `T_a(i, j) = ∑_{k : cₖ ≤ a} Xᵢₖ Wₖⱼ` only sees rows `k` of `W` with `cₖ ≤ a < cⱼ`.
 With `‖X‖ ≤ K`, the tail part of the layered defect is at most

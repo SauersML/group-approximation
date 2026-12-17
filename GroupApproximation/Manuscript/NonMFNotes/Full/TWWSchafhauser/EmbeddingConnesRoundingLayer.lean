@@ -6,12 +6,11 @@ import GroupApproximation.Sofic.NormTraceGap
 
 Lane TWWSch3b1 (WO-TWWSch-3b-1), toward `isAmenableTrace_of_isNuclearCStarAlgebra`
 (`non_mf_group_notes.tex`, Tikuisis--White--Winter input to Schafhauser's argument). Source:
-Brown--Ozawa, *C⋆-algebras and finite-dimensional approximations*, Thm 6.2.7 (Connes' trick),
-the rounding of the eigenvalue multiplicities. Adapted, after review, from the never-wired
-foreign `TWWLanes/ConnesTrick` rounding module of the same content.
+Brown--Ozawa, *C⋆-algebras and finite-dimensional approximations*, Thm 6.2.7 (Connes'
+trick), the rounding of the eigenvalue multiplicities.
 
 This file supplies the exact formulas for the layered model `layer c M` of
-`ConnesTrick/LayerModel.lean` that the rounding estimate uses.
+`EmbeddingConnesLayerModel.lean` that the rounding estimate uses.
 
 * Sums over `layerModel Y c = Σ i, Fin (c i)` are iterated sums
   `∑ᵢ ∑_{a < cᵢ}` (`sum_layerModel_eq`). In particular the model has `∑ᵢ cᵢ` points

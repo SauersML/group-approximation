@@ -19,7 +19,7 @@ noncomputable section
 
 universe u
 
-/-- **Every tracial state of a separable nuclear C⋆-algebra is locally amenable.** -/
+/-- **Every faithful tracial state of a separable nuclear C⋆-algebra is locally amenable.** -/
 theorem locAmenTrace_nuclearLocallyAmenableTraceStatement :
     NuclearLocallyAmenableTraceStatement.{u} :=
   locAmenTrace_nuclearLocallyAmenableTrace_of_contractionSqrt

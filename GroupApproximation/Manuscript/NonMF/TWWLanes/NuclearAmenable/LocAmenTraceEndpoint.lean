@@ -21,17 +21,14 @@ lane nm-tww-28c composite `NuclearDensity.choiEffrosUcp_nuclearTraceApproxDensit
   after `CoronaChoiEffros.isCompletelyPositiveOnMatrices_of_isCompletelyPositive`.
 * The unit clause is `⟨G, G⟩ = ψ_G 1 = ψ_G (layer 1) = ψ₀ 1 = 1`.
 
-## Truth check and remaining gap
+## What remains after this file
 
-The target `NuclearLocallyAmenableTraceStatement` is **TRUE**: every tracial state of a nuclear
-C⋆-algebra is amenable (Brown--Ozawa 6.2.7).  With this file the target reduces to the single
-Statement `NuclearDensity.ContractionSqrtCommutatorStatement`
-(`locAmenTrace_nuclearLocallyAmenableTrace_of_contractionSqrt`).
-
-**LOUD: that residual is TRUE (a Powers--Størmer type matrix inequality) and it is not strictly
-weaker in logical strength, because every statement in the chain is true.**  It is strictly
-smaller in proof content: a single finite-dimensional inequality, no Choi--Effros.  It is owned
-by the PowersStormer sibling lane; see `LocAmenTraceOutright.lean` for the unconditional wiring.
+The target `NuclearLocallyAmenableTraceStatement` says that faithful tracial states of separable
+nuclear C⋆-algebras are locally amenable.  This is known: every trace on a nuclear C⋆-algebra is
+amenable (Brown, Mem. Amer. Math. Soc. 184 (2006), no. 865, Theorem 4.2.1).  This file reduces
+it to one matrix inequality of Powers--Størmer type
+(`locAmenTrace_nuclearLocallyAmenableTrace_of_contractionSqrt`).  The inequality is proved in
+`NuclearDensity/PowersStormerClose.lean`, and `LocAmenTraceOutright.lean` puts the two together.
 -/
 
 namespace GroupApproximation

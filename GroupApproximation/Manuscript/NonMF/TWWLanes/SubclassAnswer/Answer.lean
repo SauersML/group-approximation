@@ -38,12 +38,11 @@ the full TWW theorem at Kasparov's `KK`, which is not available. The row stays
    a commutative algebra with a faithful trace lies in the class of L317 at every
    `T` (stably finite, satisfies the UCT) and is quasidiagonal.
 
-## Remaining gap
+## The two hypotheses
 
-The two upstream Statements (lanes `nm-tww-02`, `nm-tww-04`), which were not on
-disk when this lane was authored. Each is the faithful-trace case of the
-upstream lane's endpoint, so it is strictly weaker than that endpoint, and it is
-true (see `SubclassAnswer.Interfaces`).
+The theorems below assume the two statements of `Interfaces.lean`. Both are proved
+in later files (`commQDTrace_holds`, `afClosed_afQuasidiagonalTraceStatement_holds`),
+and `AFClosedAnswer.lean` states the results without them.
 -/
 
 namespace GroupApproximation

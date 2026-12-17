@@ -14,10 +14,8 @@ A separable nuclear,  Φ : A →⋆ₐ ℓ∞(M_{X n}) / c₀(M_{X n}),  trω(π
 
 The only step that uses nuclearity is the existence of unital completely positive
 matrix coordinates for `Φ`. That is the Choi--Effros lifting theorem, specialised to the
-matrix-sequence corona, and it is lane `nm-tww-08`
-(`GroupApproximation/Manuscript/NonMF/TWWLanes/CoronaChoiEffros/`). This lane is written in
-parallel with it and nothing from it is on disk yet. Following the author brief, its
-interface is recorded here as `CoronaUCPCoordinatesStatement`. The reduction
+matrix-sequence corona. It is stated here as `CoronaUCPCoordinatesStatement` and proved in
+`TWWLanes/CoronaChoiEffros/Interface.lean` (`coronaUCPCoordinatesStatement`). The reduction
 `isQuasidiagonalTrace_of_traceKernelLift_of_coronaUCPCoordinates` is proved from it.
 
 ## Truth check of the interface
@@ -53,8 +51,7 @@ coronas). Every unital `⋆`-homomorphism from a separable nuclear C⋆-algebra 
 cofinite norm-matrix corona over nonempty finite models has unital completely positive
 matrix coordinates. Their assembled bounded sequence represents the homomorphism.
 
-It is recorded as a proposition and asserted nowhere. See the module docstring for why
-it is true. -/
+It is proved as `CoronaChoiEffros.coronaUCPCoordinatesStatement`. -/
 def CoronaUCPCoordinatesStatement : Prop :=
   ∀ (A : Type u) [CStarAlgebra A] [TopologicalSpace.SeparableSpace A],
     CStarExactness.IsNuclearCStarAlgebra A →

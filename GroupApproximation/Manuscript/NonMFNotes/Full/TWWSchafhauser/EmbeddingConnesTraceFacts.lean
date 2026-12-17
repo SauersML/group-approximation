@@ -10,8 +10,7 @@ Lane TWWSch3b1 (work order WO-TWWSch-3b-1).  This file works toward
 Source: Brown--Ozawa, *C⋆-algebras and finite-dimensional approximations*, Thm 6.2.7
 (the density step of Connes' trick).
 
-The file was adapted, after review, from the never-wired foreign
-`TWWLanes/NuclearDensity/TraceFacts` module, which is WIP-tainted.  Its contents:
+Its contents:
 
 * `apply_star_of_nonneg`: a linear functional that is nonnegative on every `x⋆x` is
   hermitian.

@@ -5,9 +5,8 @@ import GroupApproximation.Manuscript.NonMFNotes.Full.TWWSchafhauser.EmbeddingCon
 
 Lane TWWSch3b1 (WO-TWWSch-3b-1), toward `isAmenableTrace_of_isNuclearCStarAlgebra`
 (`non_mf_group_notes.tex`, Tikuisis--White--Winter input to Schafhauser's argument). Source:
-Brown--Ozawa, *C⋆-algebras and finite-dimensional approximations*, Thm 6.2.7 (Connes' trick),
-the rounding of the eigenvalue multiplicities. Adapted, after review, from the never-wired
-foreign `TWWLanes/ConnesTrick` rounding module of the same content.
+Brown--Ozawa, *C⋆-algebras and finite-dimensional approximations*, Thm 6.2.7 (Connes'
+trick), the rounding of the eigenvalue multiplicities.
 
 Take `cᵢ = ⌊N μᵢ²⌋₊`, `∑ᵢ μᵢ² = 1`, `‖X‖, ‖W‖ ≤ K` and `t η = 1`. Suppose the weighted
 multiplicative defect `∑ᵢⱼ |(V - X W)ᵢⱼ|² μⱼ²` and the commutator weight

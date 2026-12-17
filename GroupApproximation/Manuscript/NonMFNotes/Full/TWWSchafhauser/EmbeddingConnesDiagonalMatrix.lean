@@ -6,8 +6,8 @@ import Mathlib.Analysis.Matrix.Spectrum
 
 Lane TWWSch3b1 (WO-TWWSch-3b-1), toward `isAmenableTrace_of_isNuclearCStarAlgebra`
 (`non_mf_group_notes.tex`, Tikuisis--White--Winter input to Schafhauser's argument). Source:
-Brown--Ozawa, *C⋆-algebras and finite-dimensional approximations*, Thm 6.2.7 (Connes' trick).
-Adapted from the never-wired foreign `TWWLanes/ConnesTrick` module of the same content.
+Brown--Ozawa, *C⋆-algebras and finite-dimensional approximations*, Thm 6.2.7 (Connes'
+trick).
 
 These are the finite-dimensional facts used to move the Hermitian density `T` into diagonal
 form `D = diag(μ)` by a unitary `U`:

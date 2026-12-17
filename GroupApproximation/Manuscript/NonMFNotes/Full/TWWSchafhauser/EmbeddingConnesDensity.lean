@@ -10,9 +10,6 @@ Lane TWWSch3b1 (work order WO-TWWSch-3b-1).  This file works toward
 Source: Brown--Ozawa, *C⋆-algebras and finite-dimensional approximations*, Thm 6.2.7
 (the step from the CPAP to approximately invariant densities).
 
-The file was adapted, after review, from the never-wired foreign
-`TWWLanes/NuclearDensity/Reduction` module, which is WIP-tainted.
-
 Fix a tracial state `τ`, a finite `F` and `ε > 0`.
 
 1. Square-root control gives `F'` and `η`.  Apply the CPAP at `F ∪ F'` with tolerance

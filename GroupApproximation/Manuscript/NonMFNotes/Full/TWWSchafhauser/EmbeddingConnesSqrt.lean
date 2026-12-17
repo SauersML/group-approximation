@@ -13,9 +13,6 @@ Lane TWWSch3b1 (work order WO-TWWSch-3b-1).  This file works toward
 Source: Brown--Ozawa, *C⋆-algebras and finite-dimensional approximations*, Thm 6.2.7
 (the Powers--Størmer step), and Powers--Størmer (1970).
 
-The file was adapted, after review, from the never-wired foreign
-`TWWLanes/NuclearDensity/CloseSqrt` and `CloseSqrtReduction` modules.
-
 `hasSqrtCommutatorControl_of_contraction` derives `HasSqrtCommutatorControl A` from the
 one-contraction statement `ContractionSqrtCommutatorControl`.  Fix a unital `A`, a finite
 `F` and `ε > 0`.

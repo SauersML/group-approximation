@@ -9,9 +9,8 @@ Lane TWWSch3b1 (work order WO-TWWSch-3b-1).  This file works toward
 Source: Brown--Ozawa, *C⋆-algebras and finite-dimensional approximations*, Prop 2.2.6 and
 Thm 6.2.7 (the CPAP as used in Connes' trick).
 
-The file was adapted, after review, from the never-wired foreign
-`TWWLanes/NuclearDensity/CloseCPAP`, `CloseCPAPStar` and `CloseCPAPReduction` modules.
-Here they are restated against this lane's `IsMatrixCPAP` and `IsMatrixLeftBimoduleCPAP`.
+The statements use `IsMatrixCPAP` and `IsMatrixLeftBimoduleCPAP` of
+`EmbeddingConnesDefs.lean`.
 
 `isMatrixCPAP_of_leftBimodule` rebuilds the three clauses that `IsMatrixLeftBimoduleCPAP`
 omits.

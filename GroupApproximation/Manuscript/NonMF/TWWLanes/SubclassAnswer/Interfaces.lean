@@ -27,26 +27,18 @@ Kasparov theory the TWW statement is the open UCT-free problem).
   increasing sequence of injective unital ⋆-homomorphisms from multimatrix
   algebras into `A` whose ranges have dense union. This is the standard
   definition of a unital AF algebra (Bratteli).
-* The two upstream interfaces, as `Statement`s. Lanes `nm-tww-02` (commutative)
-  and `nm-tww-04` (AF) are authored in parallel and are not on disk yet.
+* Two statements about traces, written as propositions and proved in later files.
   - `CommutativeQuasidiagonalTraceStatement`: every faithful tracial state on a
-    separable unital commutative C⋆-algebra is quasidiagonal. This is the
-    faithful-trace special case of lane `nm-tww-02`, which is stated for every
-    tracial state. So the lane's theorem implies it (strictly weaker in logical
-    strength), and it is true: states on `C(X)` are weak⋆ limits of rational
-    averages of point evaluations, and those give unital ⋆-homomorphisms
-    `C(X) → M_N` with the right normalized trace.
+    separable unital commutative C⋆-algebra is quasidiagonal. Proved as
+    `commQDTrace_holds` in `CommQDTrace.lean`. The idea: states on `C(X)` are
+    weak⋆ limits of rational averages of point evaluations, and those give unital
+    ⋆-homomorphisms `C(X) → M_N` with the right normalized trace.
   - `AFQuasidiagonalTraceStatement`: every faithful tracial state on a
-    C⋆-algebra with a `MultimatrixAFPresentation` is quasidiagonal. This is the
-    faithful-trace special case of lane `nm-tww-04`. It is true: a trace on a
-    multimatrix algebra is a convex combination of normalized block traces, so
-    it is approximated by rational amplifications into `M_N`, and these extend
-    to ucp maps on `A` by Arveson.
-
-Once the upstream lanes land, each Statement follows from their endpoints by
-restricting from all tracial states to faithful ones, plus a bridge from
-lane 04's `AFPresentation` to `MultimatrixAFPresentation` if the two structures
-differ.
+    C⋆-algebra with a `MultimatrixAFPresentation` is quasidiagonal. Proved as
+    `afClosed_afQuasidiagonalTraceStatement_holds` in `AFClosed.lean`. The idea: a
+    trace on a multimatrix algebra is a convex combination of normalized block
+    traces, so it is approximated by rational amplifications into `M_N`, and these
+    extend to ucp maps on `A` by Arveson.
 -/
 
 namespace GroupApproximation
@@ -81,23 +73,18 @@ structure MultimatrixAFPresentation (A : Type) [CStarAlgebra A] where
   /-- The union of the ranges is dense. -/
   dense : Dense (⋃ n : ℕ, Set.range ⇑(embed n))
 
-/-! ## The upstream interfaces -/
+/-! ## The two statements about traces -/
 
-/-- **Interface of lane `nm-tww-02`, faithful-trace case.** Every faithful
-tracial state on a separable unital commutative C⋆-algebra is quasidiagonal.
-
-This is true and is implied by lane `nm-tww-02`'s theorem, which covers every
-tracial state. It is not proved here. -/
+/-- **The commutative case.** Every faithful tracial state on a separable unital
+commutative C⋆-algebra is quasidiagonal. Proved as `commQDTrace_holds`. -/
 def CommutativeQuasidiagonalTraceStatement : Prop :=
   ∀ (A : Type) [CStarAlgebra A], TopologicalSpace.SeparableSpace A →
     (∀ a b : A, a * b = b * a) → ∀ τ : FaithfulTracialState A,
       Quasidiagonal.IsQuasidiagonalTrace (fun a : A ↦ τ a)
 
-/-- **Interface of lane `nm-tww-04`, faithful-trace case.** Every faithful
-tracial state on a C⋆-algebra with a unital AF presentation is quasidiagonal.
-
-This is true and is implied by lane `nm-tww-04`'s theorem, which covers every
-tracial state. It is not proved here. -/
+/-- **The AF case.** Every faithful tracial state on a C⋆-algebra with a unital AF
+presentation is quasidiagonal. Proved as
+`afClosed_afQuasidiagonalTraceStatement_holds`. -/
 def AFQuasidiagonalTraceStatement : Prop :=
   ∀ (A : Type) [CStarAlgebra A], MultimatrixAFPresentation A →
     ∀ τ : FaithfulTracialState A,

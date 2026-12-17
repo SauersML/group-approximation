@@ -5,9 +5,8 @@ import GroupApproximation.Manuscript.NonMFNotes.Full.TWWSchafhauser.EmbeddingCon
 
 Lane TWWSch3b1 (WO-TWWSch-3b-1), toward `isAmenableTrace_of_isNuclearCStarAlgebra`
 (`non_mf_group_notes.tex`, Tikuisis--White--Winter input to Schafhauser's argument). Source:
-Brown--Ozawa, *C⋆-algebras and finite-dimensional approximations*, Thm 6.2.7 (Connes' trick).
-Adapted, after review, from the never-wired foreign `TWWLanes/ConnesTrick` endpoint modules
-of the same content.
+Brown--Ozawa, *C⋆-algebras and finite-dimensional approximations*, Thm 6.2.7 (Connes'
+trick).
 
 **Layer rounding** (`layerRounding`). Put `K = 1 + ∑_{x ∈ F} ‖x‖`, `η = ε² / (16 K⁴)`,
 `t = η⁻¹` and `A = 1 + K² (1 + t)`. Then `ε₁ = min (ε/2) (ε² / (16 A))` depends only on `F`

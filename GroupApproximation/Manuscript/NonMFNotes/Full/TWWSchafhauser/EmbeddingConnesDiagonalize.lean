@@ -5,8 +5,8 @@ import GroupApproximation.Manuscript.NonMFNotes.Full.TWWSchafhauser.EmbeddingCon
 
 Lane TWWSch3b1 (WO-TWWSch-3b-1), toward `isAmenableTrace_of_isNuclearCStarAlgebra`
 (`non_mf_group_notes.tex`, Tikuisis--White--Winter input to Schafhauser's argument). Source:
-Brown--Ozawa, *C⋆-algebras and finite-dimensional approximations*, Thm 6.2.7 (Connes' trick).
-Adapted from the never-wired foreign `TWWLanes/ConnesTrick` module of the same content.
+Brown--Ozawa, *C⋆-algebras and finite-dimensional approximations*, Thm 6.2.7 (Connes'
+trick).
 
 `HasApproxInvariantDensities τ` supplies a ucp model `φ` and a Hermitian `T`
 with `tr(T²) = 1`, all clauses stated through traces. Diagonalise `T = U D Uᴴ` with

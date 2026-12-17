@@ -6,7 +6,12 @@ import GroupApproximation.Manuscript.NonMFNotes.Full.TWWSchafhauser.EmbeddingTra
 
 Lane TWWSchafhauser-3b (work order WO-TWWCore-3, piece 3b).  The sources are
 C. Schafhauser, *A new proof of the Tikuisis--White--Winter theorem*, J. reine
-angew. Math. 759 (2020), §2--3, and Brown--Ozawa, Ch. 6.
+angew. Math. 759 (2020), Proposition 1.3(1) and Section 3 (numbers of arXiv:1701.02180), and
+Brown--Ozawa, Ch. 6.
+
+Here `Q^ω` is the tracial ultraproduct of the matrix algebras: bounded sequences modulo those
+that tend to zero in the trace norm `‖·‖₂`.  An embedding into it is weaker than
+quasidiagonality, which needs the norm corona `Q_ω`.
 
 `TracialEmbedding τ X ω` packages what the later pieces (3c: the extension by the
 trace-kernel ideal; 3d: lifting through it) consume:
@@ -28,8 +33,8 @@ Proved here:
   corona `Q_ω` as `π ∘ [lift]`, where `π = traceKernelQuotient`.
 
 For a separable nuclear `A` with a faithful tracial state, the amenability input is
-the Connes--Haagerup theorem (Brown--Ozawa, Thm 6.2.7).  It is not proved in this
-file.
+that every trace on a nuclear C⋆-algebra is amenable (Brown, Mem. Amer. Math. Soc. 184
+(2006), no. 865, Theorem 4.2.1).  It is proved in `EmbeddingConnes.lean`.
 -/
 
 namespace GroupApproximation.Full.TWWSchafhauser
@@ -42,7 +47,7 @@ universe u
 noncomputable section
 
 /-- **A trace-preserving ⋆-homomorphism into the tracial matrix ultraproduct,
-with a ucp lift** (Schafhauser 2020, §3). -/
+with a ucp lift** (Schafhauser 2020, Proposition 1.3(1)). -/
 structure TracialEmbedding {A : Type u} [CStarAlgebra A] (τ : A → ℂ)
     (X : ℕ → FiniteModel) [∀ n, Nonempty (X n)] (ω : Ultrafilter ℕ) where
   /-- The coordinate maps `φ_n : A → M_{X n}`. -/
@@ -70,7 +75,7 @@ def HasTracialEmbedding {A : Type u} [CStarAlgebra A] (τ : A → ℂ) : Prop :=
     (ω : Filter ℕ) ≤ cofinite ∧ Nonempty (@TracialEmbedding A _ τ X hne ω)
 
 /-- **An amenable trace gives a trace-preserving ⋆-homomorphism into `Q^ω` with a
-ucp lift** (Schafhauser 2020, §3; Brown--Ozawa, Ch. 6).  The ultrafilter is any
+ucp lift** (Schafhauser 2020, Proposition 1.3(1); Brown--Ozawa, Ch. 6).  The ultrafilter is any
 free ultrafilter, and the models are shifted past the empty ones. -/
 theorem hasTracialEmbedding_of_isAmenableTrace {A : Type u} [CStarAlgebra A] {τ : A → ℂ}
     (h : Quasidiagonal.IsAmenableTrace τ) (hone : τ 1 = 1) : HasTracialEmbedding τ := by
