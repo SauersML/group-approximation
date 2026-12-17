@@ -13,6 +13,7 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 -/
 
 set_option autoImplicit false
+set_option linter.unusedSectionVars false
 
 open scoped RealInnerProductSpace Matrix
 

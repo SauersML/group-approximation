@@ -13,6 +13,7 @@ its inverse is the one for `-x`, and it takes the centre to `x`.
 -/
 
 set_option autoImplicit false
+set_option linter.unusedSectionVars false
 
 open scoped RealInnerProductSpace Matrix
 

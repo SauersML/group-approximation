@@ -20,6 +20,7 @@ complex numbers and the quaternions.
 -/
 
 set_option autoImplicit false
+set_option linter.unusedSectionVars false
 
 open scoped RealInnerProductSpace
 

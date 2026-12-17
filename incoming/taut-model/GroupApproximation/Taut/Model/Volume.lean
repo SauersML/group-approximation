@@ -16,6 +16,7 @@ acts on that region by linear maps, which preserve `q` and Lebesgue measure.
 -/
 
 set_option autoImplicit false
+set_option linter.unusedSectionVars false
 
 open scoped RealInnerProductSpace Matrix ENNReal
 open MeasureTheory

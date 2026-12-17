@@ -236,25 +236,39 @@ lemma slopes {a b ρ : ℝ} (h1 : 1 ≤ ρ) (h4 : 4 * (|a| + |b|) ≤ ρ) :
 
 /-! ### The comparison -/
 
+lemma abs_place_le {S : Type} [Fintype S] (y : S → ℝ) {ρ : ℝ} (hρ : 1 ≤ ρ) (x : S) :
+    |(place y ρ x : ℝ)| ≤ (∑ x, |y x| + 1) * ρ ^ 2 := by
+  have h1 : |y x| ≤ ∑ x, |y x| :=
+    Finset.single_le_sum (f := fun x ↦ |y x|) (fun x _ ↦ abs_nonneg (y x)) (Finset.mem_univ x)
+  have h2 : |y x * ρ ^ 2| ≤ (∑ x, |y x|) * ρ ^ 2 := by
+    rw [abs_mul, abs_of_nonneg (sq_nonneg ρ)]
+    exact mul_le_mul_of_nonneg_right h1 (sq_nonneg ρ)
+  have h3 : 1 ≤ ρ ^ 2 := one_le_pow₀ hρ
+  have h4 : (place y ρ x : ℝ) ≤ y x * ρ ^ 2 := Int.floor_le _
+  have h5 : y x * ρ ^ 2 < place y ρ x + 1 := Int.lt_floor_add_one _
+  obtain ⟨h6, h7⟩ := abs_le.1 h2
+  rw [add_mul, one_mul]
+  exact abs_le.2 ⟨by linarith, by linarith⟩
+
 /-- The case of an increasing test function of the start. -/
 lemma small_of_isTest (hK : KeepsRising) (hT : TestRises) (hC : Converges) (hS : CornerSqueeze)
-    (hE : ExclusionsAgree) {m : ℕ} {a b c k Q τ : ℝ} {S : Type} [Fintype S] [Nonempty S]
-    {site : ℝ → S → ℤ} {l : List (((S → ℝ) → ℝ) × ℝ)} {Ψ : (S → ℝ) → ℝ} (hab : a ≠ b) (hc : 0 ≤ c)
-    (hk : 0 ≤ k) (hs : ∀ ρ ≥ 1, ∀ x, |(site ρ x : ℝ)| ≤ Q * ρ ^ 2) (hτ : 0 < τ)
+    (hE : ExclusionsAgree) {m : ℕ} {a b c k τ : ℝ} {S : Type} [Fintype S] [Nonempty S]
+    {y : S → ℝ} {l : List (((S → ℝ) → ℝ) × ℝ)} {Ψ : (S → ℝ) → ℝ} (hab : a ≠ b) (hc : 0 ≤ c)
+    (hk : 0 ≤ k) (hτ : 0 < τ)
     (hl : ∀ p ∈ l, IsTest p.1 ∧ 0 < p.2) (hΨ : IsTest Ψ) {F : (S → ℝ) → ℝ} (hF : IsTest F) {ε : ℝ}
     (hε : 0 < ε) :
     ∃ ρ₀ : ℝ, ∀ ρ ≥ ρ₀, 0 < ρ ∧ ∃ N₀ : ℕ, ∀ N ≥ N₀,
-      (Summable fun h ↦ boxWeight N (a / ρ) (b / ρ) h * (onFront (site ρ) ρ 0 F h *
-        gain N m (a / ρ) (b / ρ) c k (τ * ρ ^ 3) (onFronts (site ρ) ρ τ l)
-          (atEnd (site ρ) ρ τ l Ψ) h)) ∧
-      |∑' h, boxWeight N (a / ρ) (b / ρ) h * (onFront (site ρ) ρ 0 F h *
-        gain N m (a / ρ) (b / ρ) c k (τ * ρ ^ 3) (onFronts (site ρ) ρ τ l)
-          (atEnd (site ρ) ρ τ l Ψ) h)| ≤ ε * ρ := by
+      (Summable fun h ↦ boxWeight N (a / ρ) (b / ρ) h * (onFront (place y ρ) ρ 0 F h *
+        gain N m (a / ρ) (b / ρ) c k (τ * ρ ^ 3) (onFronts (place y ρ) ρ τ l)
+          (atEnd (place y ρ) ρ τ l Ψ) h)) ∧
+      |∑' h, boxWeight N (a / ρ) (b / ρ) h * (onFront (place y ρ) ρ 0 F h *
+        gain N m (a / ρ) (b / ρ) c k (τ * ρ ^ 3) (onFronts (place y ρ) ρ τ l)
+          (atEnd (place y ρ) ρ τ l Ψ) h)| ≤ ε * ρ := by
   have hL : ∀ p ∈ (F, τ) :: l, IsTest p.1 ∧ 0 < p.2 := List.forall_mem_cons.2 ⟨⟨hF, hτ⟩, hl⟩
-  obtain ⟨Q₀, hQ₀⟩ := onScale_onFronts hL hΨ Q
+  obtain ⟨Q₀, hQ₀⟩ := onScale_onFronts hL hΨ (∑ x, |y x| + 1)
   obtain ⟨c', hc', ρ₁, h1⟩ := hS m ((F, τ) :: l).length c k (ε / 2) a b (max Q₀ 1) hc hk
     (half_pos hε) hab (le_max_right _ _)
-  obtain ⟨ρ₂, h2⟩ := hE m a b c c' Q site ((F, τ) :: l) Ψ hab hc (hc.trans hc') hs hL hΨ (ε / 2)
+  obtain ⟨ρ₂, h2⟩ := hE m a b c c' y ((F, τ) :: l) Ψ hab hc (hc.trans hc') hL hΨ (ε / 2)
     (half_pos hε)
   refine ⟨max (max ρ₁ ρ₂) (max 1 (4 * (|a| + |b|))), fun ρ hρ ↦ ?_⟩
   have g1 : ρ₁ ≤ ρ := ((le_max_left _ _).trans (le_max_left _ _)).trans hρ
@@ -265,23 +279,23 @@ lemma small_of_isTest (hK : KeepsRising) (hT : TestRises) (hC : Converges) (hS :
   obtain ⟨N₁, h1⟩ := h1 ρ g1
   obtain ⟨N₂, h2⟩ := h2 ρ g2
   refine ⟨hρ0, max N₁ N₂, fun N hN ↦ ?_⟩
-  have hsc := hQ₀ (max Q₀ 1) (le_max_left _ _) (site ρ) ρ 0 g3 (hs ρ g3)
+  have hsc := hQ₀ (max Q₀ 1) (le_max_left _ _) (place y ρ) ρ 0 g3 (abs_place_le y g3)
   rw [zero_mul] at hsc
-  have h3 := h1 N ((le_max_left _ _).trans hN) _ _ (length_onFronts (site ρ) ρ _ 0) hsc
+  have h3 := h1 N ((le_max_left _ _).trans hN) _ _ (length_onFronts (place y ρ) ρ _ 0) hsc
   have h4 := h2 N ((le_max_right _ _).trans hN)
-  have e1 : onFronts (site ρ) ρ 0 ((F, τ) :: l) =
-      (onFront (site ρ) ρ 0 F, τ * ρ ^ 3) :: onFronts (site ρ) ρ τ l := by
+  have e1 : onFronts (place y ρ) ρ 0 ((F, τ) :: l) =
+      (onFront (place y ρ) ρ 0 F, τ * ρ ^ 3) :: onFronts (place y ρ) ρ τ l := by
     rw [onFronts, zero_add]
-  have e2 : atEnd (site ρ) ρ 0 ((F, τ) :: l) Ψ = atEnd (site ρ) ρ τ l Ψ := by
+  have e2 : atEnd (place y ρ) ρ 0 ((F, τ) :: l) Ψ = atEnd (place y ρ) ρ τ l Ψ := by
     rw [atEnd, zero_add]
   rw [e1, e2] at h3
   simp only [e1, e2] at h4
   obtain ⟨s1, s2, s3⟩ := slopes g3 g4
-  have hr : ∀ p ∈ (onFront (site ρ) ρ 0 F, τ * ρ ^ 3) :: onFronts (site ρ) ρ τ l,
+  have hr : ∀ p ∈ (onFront (place y ρ) ρ 0 F, τ * ρ ^ 3) :: onFronts (place y ρ) ρ τ l,
       0 ≤ p.2 ∧ ∃ D, Rising D p.1 := by
     rw [← e1]
-    exact rising_onFronts hT (site ρ) hρ0 hL 0
-  have hG := rising_atEnd hT (site ρ) hρ0 hΨ l τ
+    exact rising_onFronts hT (place y ρ) hρ0 hL 0
+  have hG := rising_atEnd hT (place y ρ) hρ0 hΨ l τ
   obtain ⟨h5, h6⟩ := tsum_gain (summable_chain (N := N) (m := m) hK hC s1 s2 s3 hc hk hG hr)
     (summable_chain (N := N) (m := m) hK hC s1 s2 s3 hc le_rfl hG hr)
   refine ⟨h5, ?_⟩
@@ -294,11 +308,11 @@ lemma small_of_isTest (hK : KeepsRising) (hT : TestRises) (hC : Converges) (hS :
 `ExclusionsAgree`, comes from the literature. -/
 theorem weightsAgree (hK : KeepsRising) (hT : TestRises) (hC : Converges) (hS : CornerSqueeze)
     (hE : ExclusionsAgree) : WeightsAgree := by
-  rintro m a b c k Q τ S _ _ site f l Ψ hab hc hk hs ⟨L, hL⟩ hf hτ hl hΨ ε hε
+  rintro m a b c k τ S _ _ y f l Ψ hab hc hk ⟨L, hL⟩ hf hτ hl hΨ ε hε
   obtain ⟨M, F₁, F₀, hM, hF₁, hF₀, e⟩ := exists_tests_of_lipschitz hL hf
   have hε' : 0 < ε / (2 * M) := by positivity
-  obtain ⟨ρ₁, h1⟩ := small_of_isTest hK hT hC hS hE hab hc hk hs hτ hl hΨ hF₁ hε'
-  obtain ⟨ρ₀, h0⟩ := small_of_isTest hK hT hC hS hE hab hc hk hs hτ hl hΨ hF₀ hε'
+  obtain ⟨ρ₁, h1⟩ := small_of_isTest hK hT hC hS hE hab hc hk hτ hl hΨ hF₁ hε'
+  obtain ⟨ρ₀, h0⟩ := small_of_isTest hK hT hC hS hE hab hc hk hτ hl hΨ hF₀ hε'
   refine ⟨max ρ₁ ρ₀, fun ρ hρ ↦ ?_⟩
   obtain ⟨hρ0, N₁, h1⟩ := h1 ρ ((le_max_left _ _).trans hρ)
   obtain ⟨-, N₀, h0⟩ := h0 ρ ((le_max_right _ _).trans hρ)
@@ -306,21 +320,21 @@ theorem weightsAgree (hK : KeepsRising) (hT : TestRises) (hC : Converges) (hS : 
   obtain ⟨s1, b1⟩ := h1 N ((le_max_left _ _).trans hN)
   obtain ⟨s0, b0⟩ := h0 N ((le_max_right _ _).trans hN)
   set w := boxWeight N (a / ρ) (b / ρ)
-  set g := gain N m (a / ρ) (b / ρ) c k (τ * ρ ^ 3) (onFronts (site ρ) ρ τ l)
-    (atEnd (site ρ) ρ τ l Ψ)
-  have e' : ∑' h, w h * (onFront (site ρ) ρ 0 f h * g h) =
-      M * (∑' h, w h * (onFront (site ρ) ρ 0 F₁ h * g h) -
-        ∑' h, w h * (onFront (site ρ) ρ 0 F₀ h * g h)) := by
+  set g := gain N m (a / ρ) (b / ρ) c k (τ * ρ ^ 3) (onFronts (place y ρ) ρ τ l)
+    (atEnd (place y ρ) ρ τ l Ψ)
+  have e' : ∑' h, w h * (onFront (place y ρ) ρ 0 f h * g h) =
+      M * (∑' h, w h * (onFront (place y ρ) ρ 0 F₁ h * g h) -
+        ∑' h, w h * (onFront (place y ρ) ρ 0 F₀ h * g h)) := by
     rw [← s1.tsum_sub s0, ← tsum_mul_left]
     refine tsum_congr fun h ↦ ?_
-    have h2 : onFront (site ρ) ρ 0 f h =
-        M * (onFront (site ρ) ρ 0 F₁ h - onFront (site ρ) ρ 0 F₀ h) := e _
+    have h2 : onFront (place y ρ) ρ 0 f h =
+        M * (onFront (place y ρ) ρ 0 F₁ h - onFront (place y ρ) ρ 0 F₀ h) := e _
     rw [h2]
     ring
-  change |∑' h, w h * (onFront (site ρ) ρ 0 f h * g h)| ≤ ε * ρ
+  change |∑' h, w h * (onFront (place y ρ) ρ 0 f h * g h)| ≤ ε * ρ
   rw [e', abs_mul, abs_of_pos hM]
-  calc M * |∑' h, w h * (onFront (site ρ) ρ 0 F₁ h * g h) -
-        ∑' h, w h * (onFront (site ρ) ρ 0 F₀ h * g h)|
+  calc M * |∑' h, w h * (onFront (place y ρ) ρ 0 F₁ h * g h) -
+        ∑' h, w h * (onFront (place y ρ) ρ 0 F₀ h * g h)|
       ≤ M * (ε / (2 * M) * ρ + ε / (2 * M) * ρ) :=
         mul_le_mul_of_nonneg_left ((abs_diff_le _ _).trans (add_le_add b1 b0)) hM.le
     _ = ε * ρ := by

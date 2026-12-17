@@ -1,4 +1,4 @@
-# taut-model, 2026-12-17T19:33Z: Hyperbolic spaces over the reals, the complex numbers and the quaternions
+# taut-model, 2026-12-17T19:37Z: Hyperbolic spaces over the reals, the complex numbers and the quaternions
 GroupApproximation.Taut.Model.Scalar
 GroupApproximation.Taut.Model.Group GroupApproximation.Taut.one_sub_hdot_frac GroupApproximation.Taut.frac_mul
 GroupApproximation.Taut.Model.Space
@@ -7,3 +7,6 @@ GroupApproximation.Taut.Model.Metric GroupApproximation.Taut.Hyp.cosh_dist Group
 GroupApproximation.Taut.Model.Busemann GroupApproximation.Taut.buse_smul GroupApproximation.Taut.abs_buse_sub_le GroupApproximation.Taut.le_buse GroupApproximation.Taut.hasFDerivAt_buseV GroupApproximation.Taut.hasFDerivAt_gradV_zero GroupApproximation.Taut.trace_hessOp GroupApproximation.Taut.le_inner_hessOp
 GroupApproximation.Taut.Model.Linear GroupApproximation.Taut.abs_det_linAct
 GroupApproximation.Taut.Model.Volume GroupApproximation.Taut.cone_formula GroupApproximation.Taut.coneConst_mul_volume
+GroupApproximation.Taut.Model.Action GroupApproximation.Taut.contDiffOn_frac GroupApproximation.Taut.isClosed_hypGroup
+GroupApproximation.Taut.Model.Polar GroupApproximation.Taut.tendsto_integral_peak GroupApproximation.Taut.integral_sph_inner_sq
+GroupApproximation.Taut.Model.Visual GroupApproximation.Taut.map_smul_visual GroupApproximation.Taut.integral_inner_sq_visual0
