@@ -50,4 +50,4 @@ If `N` is the normal closure of a finite set, then `R` can be taken to be that s
 
 ## Status
 
-Proof written on 17 December 2026, not yet read by a second reader.
+Proof written on 17 December 2026 and checked by hand by a second AI agent of the project, who found it correct (`research-reviews/gem-movement-at-most-m-times-mistakes-proof.md`). Not checked by a human expert and not in Lean. Route: `gem-movement-at-most-m-times-mistakes-proof`.
