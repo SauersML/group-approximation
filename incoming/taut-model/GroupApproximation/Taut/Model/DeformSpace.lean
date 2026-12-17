@@ -89,8 +89,12 @@ theorem exists_path [Nontrivial (V K n)] (y z : V K n) :
       have h3 : DifferentiableAt ℝ (fun t : ℝ => t * d) t := differentiableAt_id.mul_const d
       exact (h3.sinh.div h3.cosh (Real.cosh_pos _).ne').smul_const _
     have h3 : DifferentiableAt ℝ (fun t : ℝ => ((g • geo ξ (t * d) : Hyp K n) : V K n)) t :=
-      (differentiableAt_frac g (geo ξ (t * d)).norm_lt.le).comp t h2
-    have h4 := (differentiableAt_ch (g • geo ξ (t * d) : Hyp K n).norm_lt).comp t h3
+      DifferentiableAt.comp (g := frac g) (f := fun t : ℝ => (geo ξ (t * d) : V K n)) t
+        (differentiableAt_frac g (geo ξ (t * d)).norm_lt.le) h2
+    have h4 : DifferentiableAt ℝ (fun t : ℝ => ch ((g • geo ξ (t * d) : Hyp K n) : V K n)) t :=
+      DifferentiableAt.comp (g := (ch : V K n → ℝ))
+        (f := fun t : ℝ => ((g • geo ξ (t * d) : Hyp K n) : V K n)) t
+        (differentiableAt_ch (g • geo ξ (t * d) : Hyp K n).norm_lt) h3
     simp only [chart_symm_apply]
     exact h4.smul h3
   refine ⟨fun t => chart.symm (g • geo ξ (t * d)),

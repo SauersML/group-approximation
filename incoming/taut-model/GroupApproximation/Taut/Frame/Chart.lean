@@ -20,8 +20,7 @@ namespace GroupApproximation.Taut
 
 section Chart
 
-variable {K : Type*} [NormedDivisionRing K] [StarRing K] [InnerProductSpace ℝ K] [IsHypScalar K]
-  {n : ℕ}
+variable {K : Type*} [NormedDivisionRing K] [InnerProductSpace ℝ K] {n : ℕ}
 
 /-- The chart: all of `K ^ n` is mapped onto hyperbolic space by `y ↦ y / √(1 + |y|²)`. -/
 noncomputable def chart : V K n ≃ₜ Hyp K n :=
@@ -39,6 +38,8 @@ theorem contDiff_val_chart {k : WithTop ℕ∞} : ContDiff ℝ k fun y : V K n =
     ((contDiff_const.add (contDiff_norm_sq ℝ)).sqrt fun y => (h y).ne').inv
       fun y => Real.sqrt_ne_zero'.mpr (h y)
   exact h1.smul contDiff_id
+
+variable [StarRing K] [IsHypScalar K]
 
 /-- The orthonormal frame at the point `chart y`. -/
 noncomputable def frame (y : V K n) : V K n →L[ℝ] V K n :=

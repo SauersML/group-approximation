@@ -112,7 +112,7 @@ theorem hasFDerivAt_frac_boost_inv (p : Hyp K n) :
   have hD : HasFDerivAt (den (boost p)⁻¹) (c • -(hdotL (p : V K n))) (p : V K n) := by
     rw [hden]
     exact (((hdotL (p : V K n)).hasFDerivAt).const_sub 1).const_smul c
-  have h1 := ((rmulB (K := K) (n := n)).hasFDerivAt.comp (p : V K n) hF).clm_apply hD
+  have h1 := (rmulB (K := K) (n := n)).hasFDerivAt_of_bilinear hF hD
   have h2 : HasFDerivAt (fun x : V K n =>
       x + (c ^ 2 / (1 + c)) • lineProj (p : V K n) x - c • (p : V K n))
       (ContinuousLinearMap.id ℝ (V K n) + (c ^ 2 / (1 + c)) • lineProj (p : V K n)) (p : V K n) :=
@@ -129,12 +129,13 @@ theorem hasFDerivAt_frac_boost_inv (p : Hyp K n) :
     rw [hd, hdot_self, hn, h, mul_inv_cancel₀ hc0.ne', one_mul]
   refine hF.congr_fderiv ?_
   ext1 v
-  have h5 := congrArg (fun A : V K n →L[ℝ] V K n => A v) h4
-  simp only [add_apply, ContinuousLinearMap.comp_apply,
-    ContinuousLinearMap.flip_apply, Function.comp_apply, h0, hdp, map_zero,
-    zero_apply, zero_add] at h5
-  rw [map_smul, rmulB_apply, rmul_one] at h5
-  rw [smul_apply, add_apply, ← h5, smul_smul,
+  have h5 : rmulB (frac (boost p)⁻¹ (p : V K n)) ((c • -hdotL (p : V K n)) v) +
+      rmulB (fderiv ℝ (frac (boost p)⁻¹) (p : V K n) v) (den (boost p)⁻¹ (p : V K n)) =
+      v + (c ^ 2 / (1 + c)) • lineProj (p : V K n) v := DFunLike.congr_fun h4 v
+  have h6 : rmulB (frac (boost p)⁻¹ (p : V K n)) ((c • -hdotL (p : V K n)) v) = 0 := by
+    simp only [h0, map_zero, zero_apply]
+  rw [h6, zero_add, hdp, map_smul, rmulB_apply, rmul_one] at h5
+  rw [smul_apply, add_apply, smul_apply, ContinuousLinearMap.id_apply, ← h5, smul_smul,
     mul_inv_cancel₀ hc0.ne', one_smul]
 
 /-! ## The chart -/
