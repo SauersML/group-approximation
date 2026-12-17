@@ -69,10 +69,12 @@ elements conjugate?". And a contracting group can compute, so the first question
 S. Wilson and P. A. Zalesskii, 1997; Grigorchuk and Wilson, 2000). I. Bondarenko, N. Bondarenko, S. Sidki and F. Zapata
 ([2013](https://arxiv.org/abs/1011.2227)) decide conjugacy in the group of all bounded automorphisms of the tree (Theorem 4).
 For finite-state automorphisms with finite orbit-signalizers they give a criterion for conjugacy in the group of all
-automorphisms (Theorem 2), and for contracting ones a finite-state conjugator is then enough (Theorem 3). Inside a given
-subgroup this is another question, as D. Kahrobaei, A. Malik and D. Savchuk point out
-([2024](https://arxiv.org/abs/2408.14355), page 4). A. Bishop and E. Schesler ([2025](https://arxiv.org/abs/2509.12161))
-constructed a finitely generated branch group with solvable word problem and unsolvable conjugacy problem.
+automorphisms (Theorem 2), and for contracting ones a finite-state conjugator is then enough (Theorem 3). D'Angeli, Rodaro
+and Wächter ([2020](https://arxiv.org/abs/1712.07408)) refer to this paper for the contracting case; its theorems are about
+conjugacy in these large groups. Inside a given subgroup this is another question, as D. Kahrobaei, A. Malik and D. Savchuk
+point out ([2024](https://arxiv.org/abs/2408.14355), page 4). A. Bishop and E. Schesler
+([2025](https://arxiv.org/abs/2509.12161)) constructed a finitely generated branch group with solvable word problem and
+unsolvable conjugacy problem.
 
 **The machine.** L. Bartholdi and I. Mitrofanov ([arXiv 2017](https://arxiv.org/abs/1710.10109), printed 2020) proved: no
 algorithm finds, for a given contracting automaton group, the order of an element or the size of the orbit of a word `aaa...`
