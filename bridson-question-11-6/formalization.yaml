@@ -177,7 +177,7 @@ status:
     the general theorem on absorbing a factor. The first two do not name the group.
     Not formalized: the remark that the group of the proof is not finitely
     presented, and anything about Thompson's group.
-    Compiled under Lean 4.37.0 at commit 2ebaca8c0f6d20e4c5b8a63fe0823e47a753b451; the build also printed
+    Compiled under Lean 4.37.0 at commit 5af0098b10a28d03f99fcfd03376b305d91f1b10; the build also printed
     the axioms and checked every proof again in Lean's kernel.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -236,20 +236,20 @@ alignment:
     - source: "M. Bestvina, Questions in Geometric Group Theory (July 2004), Question 11.6, second part, page 19"
       lean: BridsonQuestion116.exists_quasiIsometric_prod_int
       module: BridsonQuestion116.Challenge
-      status: "proved; compiled under Lean 4.37.0 (commit 2ebaca8c0)"
+      status: "proved; compiled under Lean 4.37.0 (commit 5af0098b1)"
       note: >-
         The full answer to the second part, in the reading given under divergences.
     - source: "The stronger form; it does not come from a paper"
       lean: BridsonQuestion116.exists_bilipschitzEquivalent_prod_int_pow
       module: BridsonQuestion116.Challenge
-      status: "proved; compiled under Lean 4.37.0 (commit 2ebaca8c0)"
+      status: "proved; compiled under Lean 4.37.0 (commit 5af0098b1)"
       note: >-
         One group for all powers of Z, a bijection instead of a quasi-isometry, and
         no isomorphism.
     - source: "The general theorem behind the answer; it does not come from a paper"
       lean: BridsonQuestion116.exists_bilipschitzEquivalent_prod
       module: BridsonQuestion116.Challenge
-      status: "proved; compiled under Lean 4.37.0 (commit 2ebaca8c0)"
+      status: "proved; compiled under Lean 4.37.0 (commit 5af0098b1)"
       note: >-
         IsSwallowable is the condition on three elements in the description.
 
