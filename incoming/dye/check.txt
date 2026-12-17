@@ -1,0 +1,3 @@
+# dye, 2026-12-16 21:53: No quantitative Dye theorem: statement, digits and tiles of the odometer, tower lemma, types, translations
+GroupApproximation.Dye.Model NoQuantitativeDye.TypeModel.Good.typ_zpow_eq NoQuantitativeDye.TypeModel.Good.cnt_typ
+GroupApproximation.Dye.Haar NoQuantitativeDye.ergodic_odometer NoQuantitativeDye.exists_measureReal_eq_le NoQuantitativeDye.exists_forall_measureReal_ne_le
