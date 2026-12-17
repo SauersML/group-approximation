@@ -1,0 +1,2 @@
+# mixing-diameter, 2026-12-16 23:56: mixing time of transitive graphs: Question 8 of the book of Levin, Peres and Wilmer
+GroupApproximation.MixingDiameter.Statement MixingDiameter.QuestionHasPositiveAnswer MixingDiameter.CayleyGraphsExceed
