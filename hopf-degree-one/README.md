@@ -14,12 +14,12 @@ ring.
 a part of the fundamental group. We found no earlier answer to (A).
 
 **The printed question was answered before us.** The first answer that we know is A. Henriksson's, through (B): the preprints of
-[26 November](https://doi.org/10.5281/zenodo.24571309) and [11 December 2026](https://doi.org/10.5281/zenodo.25106089) have, in every
-dimension from 10 on, self-maps of degree one that are isomorphisms on the fundamental group and not homotopy equivalences. A note
-written by an AI system and submitted by D. M. Hamdy on 6 December 2026 ([aiXiv:2612.02318](https://aixiv.online/abs/2612.02318))
-has one in dimension 22. Our proof was found without knowledge of these texts, but they were earlier. Henriksson writes that the
-example "leaves open the separate question whether a self-map of degree +1 can fail to be injective on the fundamental group". This
-is the question answered here.
+[26 November](https://doi.org/10.5281/zenodo.24571309) and [11 December 2026](https://doi.org/10.5281/zenodo.25106089) have, in
+every dimension from 10 on, self-maps of degree one that are isomorphisms on the fundamental group and not homotopy equivalences. A
+note written by an AI system and submitted by D. M. Hamdy on 6 December 2026
+([aiXiv:2612.02318](https://aixiv.online/abs/2612.02318)) has one in dimension 22. We learned of these texts only after our proof
+was complete. Henriksson writes that the example "leaves open the separate question whether a self-map of degree +1 can fail to be
+injective on the fundamental group". This is the question answered here.
 
 **Why it is interesting.** If `M` maps to `N` with degree one, then the fundamental group and the homology of `M` map onto those of
 `N`, so `M` is at least as complicated as `N`. Can a closed manifold be more complicated than itself? It can, and homology with
@@ -66,7 +66,8 @@ formula for it in twice the dimension.
 - `exists_domain_of_presentation`: every finite presentation complex is, up to homotopy, a compact domain in `ℝ⁵`.
 - `nonempty_homotopyEquiv_of_maps`: a homotopy equivalence between two finite unions of closed convex sets, from maps that
   respect the pieces.
-- `exists_smooth_structure_of_shift`: a smooth structure on the zero set of a function that need not have a derivative.
+- `exists_smooth_structure_of_shift`: a smooth structure on the zero set of a continuous function `Φ` on `ℝⁿ⁺¹`, if `|Φ| ≤ b` only
+  on a compact set and `Φ` grows there with speed one along a Lipschitz field of directions. `Φ` needs no derivative.
 - `exists_group_iso_square`: a nontrivial finitely presented group isomorphic to its own square.
 - For Mathlib's singular homology: homotopy invariance, the Mayer-Vietoris sequence, the homology of spheres.
 
@@ -84,13 +85,13 @@ homomorphism from `G ≅ G × G` onto `G` is one of them. J. J. Rolland ([2015](
 construction. One manifold in place of two is in Henriksson's Proposition 3.
 
 **From groups to (A).** Henriksson's Corollary 4 already leads from groups to (A): if a group has a finite aspherical presentation
-and a homomorphism onto itself with a right inverse and a kernel, then a closed manifold of dimension 6 with this group has a
-self-map of degree one with a kernel on the fundamental group. The preprint leaves open whether such a group exists, and we know
-none. A nontrivial group `G ≅ G × G` has no finite aspherical presentation, so the corollary does not apply to it, and a finite
-complex has to be found in another way; this is theorem 4. Added here: this complex, and with it the answer to (A). The argument
-for theorem 4 works for every finitely presented group `G ≅ G × H` with `H ≠ 1`; in Lean it is carried out for one such group. So
-the group of Ji and Yang (below) gives (A) as well. The step from such a group to a finite complex is what we did not find in
-print.
+and a homomorphism onto itself with a right inverse and a nontrivial kernel, then a closed manifold of dimension 6 with this group
+has a self-map of degree one with a nontrivial kernel on the fundamental group. The preprint leaves open whether such a group
+exists, and we know none. A nontrivial group `G ≅ G × G` has no finite aspherical presentation, so the corollary does not apply to
+it, and a finite complex has to be found in another way; this is theorem 4. Added here: this complex, and with it the answer to
+(A). The argument for theorem 4 works for every finitely presented group `G ≅ G × H` with `H ≠ 1`; in Lean it is carried out for
+one such group. So the group of Ji and Yang (below) gives (A) as well. The step from such a group to a finite complex is what we
+did not find in print.
 
 **Complexes that dominate themselves.** D. Kołodziejczyk ([2014](https://arxiv.org/abs/1411.1032)) asked: "Is it true that for
 every polyhedron P, each homotopy domination of P over itself is a homotopy equivalence?" That the answer is no follows from
