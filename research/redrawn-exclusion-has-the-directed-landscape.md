@@ -40,6 +40,6 @@ with one and the same `𝓛` for all `i` and `j`, uniformly for `X` in compact s
 
 ## What it does not say
 
-* Nothing about steep starts, such as the narrow wedge.
+* Nothing here about steep starts. For the narrow wedge see `reversible-moves-keep-the-limit-from-the-narrow-wedge`.
 * Only finitely many times; not a process in time.
 * Nothing about rules whose equilibrium is not known. `order-preserving-growth-has-one-law` stays open.

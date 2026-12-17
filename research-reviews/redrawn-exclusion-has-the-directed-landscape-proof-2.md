@@ -69,3 +69,10 @@ It rests on (E), which I read before, and on what (E) quotes. Of (DZ) I read the
   - *Line 8.* For my part it is right: I tried to break the proof after the repair and did not succeed. I also read the page below this one, as it says.
 
 **Later change, 17 December 2026.** On the claim page two wordings changed: "of which we found no public text" about the later work of Zongrui Yang and Lingfu Zhang, and "the search is not finished". Statement and proof are the same. New version of the claim page: sha256 `6f57aec89da16c1cf0a7379fd4d6c208ba801045abe03508304bbbb136ccddb8`. The readings above are of earlier versions of that page.
+
+**Later change, 17 December 2026.** On the claim page the line on the narrow wedge now points to its own page, and credits were added before. No statement and no proof changed.
+
+## Names and versions on main
+
+- `redrawn-exclusion-has-the-directed-landscape`: sha256 `d638a73f320d9fcbf13f60a77b8e55af49d2758a732eafb6388e5950a39a8643`
+- `redrawn-exclusion-has-the-directed-landscape-proof`: sha256 `e882032a6a35380175c6fe745d2a4dddb95388e01dc9fcc95f9bb5f8d23dc479`

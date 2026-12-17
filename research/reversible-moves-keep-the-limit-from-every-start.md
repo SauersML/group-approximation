@@ -44,7 +44,7 @@ For `m = 2` the rule is an exclusion process with jumps of length up to 2: a par
 ## What it does not say
 
 * Nothing about rules whose equilibrium is not known. So the question `order-preserving-growth-has-one-law` stays open.
-* Only slope 0 (density 1/2) is treated, and starts with a linear bound on both sides. Steep starts, such as the narrow wedge `h_0(x) = |x|`, are not covered.
+* Only slope 0 (density 1/2) is treated, and starts with a linear bound on both sides. Steep starts are not covered here; for the narrow wedge `h_0(x) = |x|` see `reversible-moves-keep-the-limit-from-the-narrow-wedge`.
 * Convergence is at finitely many points, not uniform in `X`, and not as a process in time.
 
 ## Search (17 December 2026)
