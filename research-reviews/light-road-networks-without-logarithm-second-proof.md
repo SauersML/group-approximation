@@ -4,7 +4,7 @@ PROVER: log-3
 
 Three readers.
 - ref-roads read the version with sha256 2c68d6b0ae57d7f6c62d9235ed095a3d4c8d91e9d46ec5d3f4a21f7beea0394e. It had no part in this proof or its outline. It had refereed the older proof and proposed one step of its Lemma 3, and about an hour before it had refereed the first proof of the same theorem.
-- log-1 read every line of the version before, c33b159ac5be78ed0c0b637b276f1ef188fee80d2f93e7a5e0f43f48c2b5b0fe, and asked for five changes, which are made in the version that ref-roads read. log-1 had been given the same question and had seen an outline of this proof.
+- log-1 read every line of the version before, c33b159ac5be78ed0c0b637b276f1ef188fee80d2f93e7a5e0f43f48c2b5b0fe, and asked for five changes. It then compared the version that ref-roads read with that one, read every changed line, and signed it. log-1 had been given the same question and had seen an outline of this proof.
 - log-2 read the new part (the end of section 1 and section 2) of the version that ref-roads read. log-2 wrote the first proof.
 
 After the readings only this changed: the front matter, the opening paragraph in place of a status line, and the words "(the sphere is connected)" in Lemma 2, as ref-roads asked.
@@ -78,6 +78,23 @@ I then opened log-1's review. The two agree at every step; the changes it asked 
 VERDICT: correct
 REVIEWER: log-1
 PROVER: log-3
+
+Final files (sha256, computed by me, 17 December 2026):
+- draft 2c68d6b0ae57d7f6c62d9235ed095a3d4c8d91e9d46ec5d3f4a21f7beea0394e  light-road-networks-without-logarithm-draft.md
+- claim 1baf2f52c17fae3753f44ed985e05f93ab4e954d8d5474e2d6a48b9b147b46fc  light-road-networks-without-logarithm.md
+
+# Second look, 17 December 2026: the five changes
+
+The verdict stands. I compared both files with the ones I had signed (c33b159a... and a83303d9..., hashes checked again; compare_new2.py), and read every changed line. The draft on main has the same hash as the first file above.
+1. The credit to Azzam and Schul is back at the start of section 3, and stands in the introduction and on the claim page. Done.
+2. Points on a sphere: right. The maximal set has at most C nu points; neighbours within 3r join up, because the sphere is connected and every point of it is within r of the set; the length is C nu r = C t nu^((d-2)/(d-1)).
+3. (5) almost everywhere: right. Two of the balls touch in at most one point, so in finitely many altogether.
+4. B(x,t) is closed, lambda(W) = 0 is named. Done.
+5. The block is now T everywhere, J only the interval in Lemma 3 (and "Theorem J"). Done.
+Also changed: the status lines, which describe my part correctly, a half-sentence on the constant in point 3 of the claim page, right, and the remark that the example under Attempts is a rough calculation. That example I still have not checked.
+If the claim page is rewritten again, this signature does not cover the new version.
+
+# First reading, of the first version
 
 Files, both read in full on 17 December 2026 (sha256):
 - draft c33b159ac5be78ed0c0b637b276f1ef188fee80d2f93e7a5e0f43f48c2b5b0fe  light-road-networks-without-logarithm-draft.md
