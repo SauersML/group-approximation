@@ -16,12 +16,12 @@ distinct_from:
 2. There are a finite set `R` of words that are trivial in `G` and a number `K` such that in every compact group `C`, for every tuple `x` in `C^k`, each `x_i` is a product of at most `K` conjugates of elements `r(x)` and `r(x)^-1` with `r` in `R`.
 3. Every imitation of `G` kills every element of `G`.
 
-**Status.** A complete proof is written. It has not been read by anybody but its author, so there is no route here yet and the statement counts as open.
+**Status.** Proved in `gem-every-compact-imitation-is-one-of-two-proof`, which uses `total-collapse-finite-test`. The proof has been read by AI agents only; the route says who checked what.
 
-**What it would give.**
+**What it gives.**
 
-- *One weakest property.* Being imitated by compact groups with bi-invariant metrics follows from each of: sofic, hyperlinear, MF, weakly sofic, linear sofic over any field (through finite groups, `linear-sofic-implies-weakly-sofic-over-every-field`), and approximation in any unitarily invariant norm. For a finitely generated simple group it would be exactly "hyperlinear or weakly sofic".
-- *One group for all rulers.* Take a group that is not hyperlinear and one that is not weakly sofic, and embed their product in a two-generator simple group (`countable-group-embeds-in-two-generator-simple-group`). Both failures pass to the simple group, so by 1 => 3 each of its elements is killed by every imitation. So `gem-one-group-defeats-all-imitation` would hold if and only if `non-weakly-sofic-group-exists` holds. No single construction has to do both jobs.
+- *One weakest property.* Being imitated by compact groups with bi-invariant metrics follows from each of: sofic, hyperlinear, MF, weakly sofic, linear sofic over any field (through finite groups, `linear-sofic-implies-weakly-sofic-over-every-field`), and approximation in any unitarily invariant norm. For a finitely generated simple group it is exactly "hyperlinear or weakly sofic".
+- *One group for all rulers.* Take a group that is not hyperlinear and one that is not weakly sofic, and embed their product in a two-generator simple group (`countable-group-embeds-in-two-generator-simple-group`). Both failures pass to the simple group, so by 1 => 3 each of its elements is killed by every imitation. So `gem-one-group-defeats-all-imitation` holds if and only if `non-weakly-sofic-group-exists` holds. No single construction has to do both jobs.
 - *The unitary part alone.* For a finitely generated simple group, "not hyperlinear" already gives "not MF" and "not sofic". This part is `total-collapse-finite-test`.
 
 **The two properties in 1 are different.** Weakly sofic does not imply hyperlinear (`weakly-sofic-not-hyperlinear`). Whether hyperlinear implies weakly sofic is open (`hyperlinear-non-weakly-sofic-group`).
@@ -37,4 +37,4 @@ distinct_from:
 ## Attempts
 
 - **Domination of single elements is false.** One would like: if `g` in `PU(m)` has singular values dominated by those of `s`, then `g` is a product of boundedly many conjugates of `s` and its inverse. For `s = diag(e^(ia), 1, ..., 1)` and `g = diag(e^(ia/2), 1, ..., 1)` with `a/pi` irrational this fails: the determinant forces about `m` factors. That is why the proof works with commutators `[g, v]` and uses that `G` is perfect.
-- **Unnormalized Schatten norms below 2 by positive definite functions.** For exponent 2 the exterior algebra turns the unnormalized norm into the normalized one (`schatten-classes-nest-modulo-nilpotent-kernels`). For `1 <= p < 2` the function `Tr |1 - u|^p` on `U(d)` is not conditionally negative definite for large `d`: near 1 that would embed the Hermitian matrices with the Schatten `p`-norm isometrically in an `L^p` space. So the same trick does not extend by this road. The theorem above does not need it.
+- **Unnormalized Schatten norms below 2 by positive definite functions.** For exponent 2 the exterior algebra turns the unnormalized norm into the normalized one (`schatten-classes-nest-modulo-nilpotent-kernels`). For `1 <= p < 2` the function `Tr |1 - u|^p` on `U(d)` is not conditionally negative definite for large `d`: near 1 that would embed the Hermitian matrices with the Schatten `p`-norm isometrically in an `L^p` space. So the same trick does not extend by this road. The theorem does not need it.

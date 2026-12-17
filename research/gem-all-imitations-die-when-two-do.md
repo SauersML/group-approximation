@@ -6,7 +6,7 @@ title: Put a group that is not hyperlinear and a group that is not weakly sofic 
 target: gem-one-group-defeats-all-imitation
 requires: [gem-every-compact-imitation-is-one-of-two, non-weakly-sofic-group-exists, non-hyperlinear-group, countable-group-embeds-in-two-generator-simple-group]
 ---
-**Status of the inputs.** `non-weakly-sofic-group-exists` is open. `gem-every-compact-imitation-is-one-of-two` has a written proof that nobody but its author has read. So this route proves nothing yet; it shows what is enough.
+**Status of the inputs.** `non-weakly-sofic-group-exists` is open. `gem-every-compact-imitation-is-one-of-two` has a proof that AI agents have read. So the target stays open, and this route shows what is enough.
 
 **Argument.** Let `A` be a countable group that is not hyperlinear and `B` a countable group that is not weakly sofic. Embed `A x B` in a two-generator nonabelian simple group `S`. Hyperlinearity and weak soficity pass to subgroups, so `S` has neither property. The only nontrivial quotient of `S` is `S` itself, so `S` has no nontrivial hyperlinear quotient and no nontrivial weakly sofic quotient. By 1 => 3 of `gem-every-compact-imitation-is-one-of-two`, every imitation of `S` by compact groups with bi-invariant metrics kills every element of `S`. Take `G = S` and any `c != 1` in `S`.
 
