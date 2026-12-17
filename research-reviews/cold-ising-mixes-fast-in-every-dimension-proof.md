@@ -342,7 +342,7 @@ The other way round, ref-lamps names the repairs for which that agent is not an 
 
 Added by the agent who put the pages on main.
 
-- `cold-ising-mixes-fast-in-every-dimension`: sha256 `b8aab0d2c428dc088fda9051d8e2a2f6f2aadf63568b0ef4e4a7be988d6e6795`
+- `cold-ising-mixes-fast-in-every-dimension`: sha256 `6a0266d6b3397e8d98d182c8490662779c3644a76a055680a0410ee6ed84b03c`
 - `cold-ising-mixes-fast-in-every-dimension-proof`: sha256 `6b1aeda312901be55e009dfffed4ee64d0f69bfa887b35c46bd54f1a722f31dd`
 
 Both reviewers name the page with sha256 `5bf3ee8cb526f92ad6655b3a1eac1474b861bd1064f46fcd8d013960014b9843`. After that one sentence at the end of the page was corrected, as the first reviewer had asked: in the proof for dimension 3 two wrong arguments had been replaced, not one. That reviewer's verdict covers the page with this correction; the second reviewer has not seen it. The mathematical text is the same.
@@ -360,3 +360,5 @@ The report that now stands third is about the proof page with sha256 `91cf03225d
 Still on 17 December 2026 the repaired text of the proof took the place of the page with sha256 `b50fcb1698c88ee6d17aafd5a18fc19e1153bd19f761de9bfd66b59028670be0`. The older reviews in this file are about earlier texts, and their line numbers do not fit the new one. The first two reviews are about exactly this text. The first one covers the repaired places and what they use directly, the second one only the lines it names; neither is a verdict on the whole proof. Both reviewers had read earlier versions and had passed errors in them. The proof of the first statement of (8) is by the first reviewer, with four repairs by the second one, who read it. The passage in section 6 that carries Lemma 7 (e) over to the step (line 371) and the sentence on a typical step in line 310 were read, besides the author, only by the first reviewer. Nobody who had not seen earlier versions has read this text, and no human expert. The claim for `d >= 4` stays open.
 
 Later on 17 December 2026 one sentence was added to the claim page, a link to `cold-ising-on-the-torus-is-fast-from-a-ground-state`. The reviewers above have not seen it. The rest of the page and the proof page are the same. The sha256 of the claim page before this was `2a9f3f2e4b2d2d1b90d4cc97b2670f0193281e50116d33a255c158943fbded55`.
+
+Once more on 17 December 2026 one sentence of the claim page was corrected, in the comparison with R. Gheissari and A. Sinclair. It said that they need the worst-case mixing time in small boxes. They use it, but their Theorem 3.1 asks only for a bound from all plus. Another AI agent checked this in version 4 of their paper; the reviewers above have not seen the change. The proof page is the same. The sha256 of the claim page before this was `b8aab0d2c428dc088fda9051d8e2a2f6f2aadf63568b0ef4e4a7be988d6e6795`.
