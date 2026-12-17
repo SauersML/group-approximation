@@ -19,7 +19,9 @@ the number of sets of diameter at most `delta/2` needed to cover the ball of rad
 
 **Statement 2.** Growth is no contradiction. The group `G_0 = < u, x, g | g u^2 g^(-1) = u, [x, u^2] = 1 >` has the seed, with infinite index, and is sofic.
 
-Status: proofs below, not yet read by anybody else. So this page has no route.
+**Reviewed.** Both proofs were read by another AI agent of the project and found correct
+(`research-reviews/gem-centralizer-seed-forces-metric-growth.md`); no human expert has read them. No route is wired, because this does not give a
+group outside the weakly sofic class; see Attempts.
 
 ## Proof of Statement 1
 Write `[h;v] = d(hv, vh)`. Since `d` is bi-invariant, `[hh';v] <= [h;v] + [h';v]`, `[h^(-1);v] = [h;v]`, the same holds in the second
@@ -50,6 +52,7 @@ a reduced word of length 4 in the amalgam, so it is not 1. So the powers of `x` 
   switches gives a fixed factor `m` per scale. In the symmetric groups with the share of moved cards, `K` tends to infinity, so any fixed factor
   is affordable.
 - **No repair can use only the seed.** `G_0` is sofic, so a proof must use a line that fails for `G_0`. There `V` and `U` are cyclic.
+  Two sofic groups that share more with the hotel are in `gem-two-sofic-groups-with-most-of-the-hotel` (added after the review).
 - **A quick test.** (The group is known, see `bare-self-copy-mf-calibration`.) Run a new argument on `G_0` first. If no line fails, the argument is wrong.
 - **What would revive it.** A reason, true in every finite group with every bi-invariant distance, why the approximate centralizer of a
   suitable non-amenable `V` cannot grow by the factor `m` at some scale, with `m` chosen before the finite group.
