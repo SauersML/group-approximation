@@ -56,5 +56,7 @@ The two additions in the propositions were my suggestions, and they are right. I
 
 ## Names and versions on main
 
-- `empires-percolate-iff-the-osgood-integral-is-finite`: sha256 `806ddb8d2d5c70b337291f727f2b439106793069559bebcebd2727b69da1225a`
+- `empires-percolate-iff-the-osgood-integral-is-finite`: sha256 `98c54a0178bd4999e31fb77b66f1cc8bbdd7e49711a9765cc3fbd47780e52d12`
 - `empires-percolate-iff-the-osgood-integral-is-finite-proof`: sha256 `503d282506f5c22b7b796ff7e8e30dd0a3bf63244c6e3ac5cc30039e7b7b2bc9`
+
+Later on 17 December 2026 one sentence of the claim page changed: `rates-of-the-larger-empire` is no longer called an open claim. The hash above was renewed; the theorem and the proof page did not change.

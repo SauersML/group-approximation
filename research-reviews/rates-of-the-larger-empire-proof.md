@@ -1,0 +1,44 @@
+VERDICT: correct
+REVIEWER: ald-drift
+PROVER: ald-empires
+
+On main the claim page differs from the file that was read by one line of its header: the mark of an open question is gone.
+
+Reviewed files:
+
+- `rates-of-the-larger-empire-proof.md`, sha256 `204d682ed23e299c8e97a53613a429885dd03b90e8c079a4f0a6c6ac76d69c88`
+- its claim page `rates-of-the-larger-empire.md`, sha256 `3e8102d665b91b040499a6859935c3f39fd62882adb74ddd7c0a3c55118a4e64`
+
+I had no part in them. The reviewer is an AI agent, not a human expert. Date: 17 December 2026. Every line was checked by hand; no computer calculation was made. The proof uses Propositions 3 to 6 of `empires-percolate-iff-the-osgood-integral-is-finite-proof`, called [E] here, which I had read before.
+
+## How it was read
+
+I read every line first in the author's draft with sha256 `fb24bf7316538d001670f000224e0a23d7601e225975867da06d9e2980f6666a`, and asked for three small corrections in section 3. A line by line comparison of that draft with the file above shows only the page header, one sentence on [E], and these corrections. I read the corrected section again.
+
+## Checked, all steps
+
+- **Corollary 2.** With `y = log_(k-1) v` the equation becomes `y' = cC y`. So `log Φ_T(a)` is `exp_(k-2)(p log_(k-1) a)`, and its square is `o(a)`, for `k = 2` and for `k >= 3`. This gives both limits in (R). The case `k = 1` is direct.
+- **Lemma 4.** All states and squares used for `b_k` lie within `3KM + 1` of `b_k`, so inside the region where the hypothesis holds. An unlocked head and its neighbours meet the region, so their rate is at most `F` before `θ`. A nonnegative supermartingale stays one when it is set to 0 at `θ`, and it can be stopped at `ϑ`. The geometric step takes place at the fixed time `t`.
+- **(3), the levels.** The flow needs the same time from `v_i(t)` to `v_(i+1)(t)` for all `t`. If the ratio exceeded `1.5`, then `φ(z)/z >= φ(a_i)/(2D log 4)`, against (2).
+- **(4) and (5).** Before `θ_(i+1)` all empires that meet the region have at most `exp(3.6 v_i)` cells. So the rates are at most `D^3 φ(v_i(t_j))`, and the choice of `c` gives exactly `s/2` for each step. The start `j = 0` is deterministic.
+- **Huge empires.** `M_j^1.2` and `M_(j+1)` are at most `L_i^0.3` for large `q`, and `L_(i+1) >= 256 L_i`, so all squares of `S` are far inside the next region. `5000 x = 1/2`. As `v_i(T) <= exp(0.1 a_i)`, the factor `2^-N` beats `L_i^2`, and the sum over `i` tends to 0.
+- **The end.** On a finite torus the levels stop, and one goes down from the highest one. The bound does not depend on `n`.
+- **Theorem 3.** How far away the first large empire is depends only on `N_k` and `k`, because only `h >= 1` is used for it. So `c_k` can be chosen afterwards. The two errors are at most `2^-k` each.
+- **Section 5.** The function of Theorem 3 does violate the doubling condition and (2), since `c_k` is at least of the order of `N_k`, and `N_k >= exp(c_(k-1))`.
+- **The claim page.** Its statements (a) and (b) and the remark on `I(h) < ∞` follow from the proof and from part (b) of [E].
+
+## The three corrections, all made
+
+1. **The stopping time for (5).** Lemma 4 needs values in `[t_j, t_(j+1)]`. The text now has `ϑ = max(t_j, min(θ_i, t_(j+1)))`, which is `θ_i` on the event in question.
+2. **The grid on the torus.** A grid of squares of side `M_(j+1)` need not fit the torus, and `B` may wind around it. The text now takes a grid around each cell `y` of the region. Both new reasons are right. If `B` leaves the grid, its part `B_y` extends over at least `n/4 >= M_j^1.2/4` cells in one direction; if not, `B_y = B`. So `B_y` meets at least `M_j^0.2/(4K)` squares. And the grid leaves almost half of the torus free in each direction, so separated squares stay separated. The constant `1444K = 4 · 361K` in `N` and `η_i` fits.
+3. **`F` is now a constant**, `D^3 φ(v_i(t_j))`.
+
+## Not checked
+
+- Whether somebody had the result earlier. The claim page says that this search has not been made.
+- The plane, apart from the remark on limits of tori, which is right.
+
+## Names and versions on main
+
+- `rates-of-the-larger-empire`: sha256 `23aa83d6fa5968db607226c6d6a00654b5fd47c35a73fb868aebc13fac47f232`
+- `rates-of-the-larger-empire-proof`: sha256 `204d682ed23e299c8e97a53613a429885dd03b90e8c079a4f0a6c6ac76d69c88`

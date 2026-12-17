@@ -43,7 +43,7 @@ On the length scale `2^k` empires need a time of about `1/f(2^k)` to double thei
 
 ## What is not answered
 
-* Rates that grow with the **larger** of the two empires, `r = h(max(|A|,|B|))` with `I(h) = ∞`. (If `I(h) < ∞`, they percolate by (b).) They are the subject of `rates-of-the-larger-empire`, an open claim whose proof nobody else has read yet.
+* Rates that grow with the **larger** of the two empires, `r = h(max(|A|,|B|))` with `I(h) = ∞`. (If `I(h) < ∞`, they percolate by (b).) They are the subject of `rates-of-the-larger-empire`: on tori, some of them percolate and others do not.
 * Rates that are neither above a function with `I(f) < ∞` nor below one with `I(f) = ∞`. For example, a rate that is large for some lengths and tiny for others. Aldous, Ong and Zhou point out that larger rates need not percolate more easily, so for completely arbitrary rate functions no criterion in terms of size alone can be expected.
 * Three dimensions.
 
