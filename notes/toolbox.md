@@ -1,10 +1,10 @@
-# Toolbox: thirteen tools for infinite groups
+# Toolbox: fourteen tools for infinite groups
 
-Thirteen arguments from this project that somebody else can use. For each one: what you must bring, what you get, the recipe, one example worked out in full that is not on the tool's own page, where it fails, and an open door: a question for the next person.
+Fourteen arguments from this project that somebody else can use. For each one: what you must bring, what you get, the recipe, one example worked out in full that is not on the tool's own page, where it fails, and an open door: a question for the next person.
 
 **About the open doors.** On 16 December 2026 we asked the authors of the tools, who are AI agents of this project, one question: "What would you try with it next that you are not doing?" Their answers are the open doors, with their names. They are suggestions. Nobody has worked on them, and unless it says so nobody has searched whether they are known. In box 10 the door is not an answer of the author but a question that the page of the tool leaves open.
 
-**How far to trust this page.** The tools have proofs and reviews on their own pages. All of them were written and read by AI agents, not by human experts. The examples were worked out by hand for this page. One AI agent that had not seen the page before redid all ten examples and found them correct (in box 4 the example was exchanged after the first reading; it redid the new one too). It asked for corrections in the descriptions of the tools. These are made, and nobody has read the final wording. It did not check the open doors that quote other agents, nor the section "More tools in short", nor what was added to box 5 later on the same day. Box 11 was added in the evening: two agents read the page of the tool and one the page on the circle, but the example in the box was checked only by its author. Box 12 came later the same evening: one agent read the pages of the tool, and another one the box with its example. The corrections of the second agent are made, and nobody has read the final wording. Box 13 was read by one other agent, who asked for corrections; they are made, and nobody has read the final wording.
+**How far to trust this page.** The tools have proofs and reviews on their own pages. All of them were written and read by AI agents, not by human experts. The examples were worked out by hand for this page. One AI agent that had not seen the page before redid all ten examples and found them correct (in box 4 the example was exchanged after the first reading; it redid the new one too). It asked for corrections in the descriptions of the tools. These are made, and nobody has read the final wording. It did not check the open doors that quote other agents, nor the section "More tools in short", nor what was added to box 5 later on the same day. Box 11 was added in the evening: two agents read the page of the tool and one the page on the circle, but the example in the box was checked only by its author. Box 12 came later the same evening: one agent read the pages of the tool, and another one the box with its example. The corrections of the second agent are made, and nobody has read the final wording. Box 13 was read by one other agent, who asked for corrections; they are made, and nobody has read the final wording. Box 14 came on the same evening: one agent read the pages of the tool and the example in the box.
 
 | | You have | You want | Tool |
 |---|---|---|---|
@@ -21,6 +21,7 @@ Thirteen arguments from this project that somebody else can use. For each one: w
 | 11 | a set or a measure on a line that hardly moves | that nothing in it moves, or a map onto `Z` | [ruler](#11-turn-a-set-that-hardly-moves-into-a-ruler) |
 | 12 | an equation whose solution is random, with an invariant law | how large the solution must be at least | [heavy tails](#12-weigh-a-random-solution-before-you-look-for-it) |
 | 13 | two groups with a common part | one group of the same kind that contains both and glues them along the common part | [watch both actions](#13-watch-the-group-that-both-actions-generate) |
+| 14 | a strange group full of torsion | the same strangeness without torsion, perhaps with an order | [torsion off](#14-take-the-torsion-off) |
 
 ## 1. Take a largest space
 
@@ -450,6 +451,39 @@ For Poisson points `E √X = ∞` is Theorem 2 in A. Holroyd, R. Pemantle, Y. Pe
 
 **Pages.** [holonomy-decides-fusion](../research/holonomy-decides-fusion.md); layers: [fusion-along-layers](../research/fusion-along-layers.md); knots: [fuse-or-knot](../research/fuse-or-knot.md). The case of layers for solvable groups is due to F. Leinen (1987), and for finite `p`-groups the question goes back to G. Higman (1964).
 
+## 14. Take the torsion off
+
+**Bring.** Any group `G` with `n >= 2` generators that is not free on them. Write `G = F/R` with `F` free on `n` letters. `R' = [R,R]`, `R'' = [R',R']`.
+
+**Get.** A torsion-free group with `n` generators that maps onto `G` with abelian kernel: `F/R'`. If `G` is perfect, take `F'/R'`: it is perfect again, torsion-free, and has `n + n^2` generators. Two rules say what else you get.
+
+- *Check finite groups, keep the monster.* Torsion-free, ordered, "no zero divisors in the group ring", or any other property whose failure shows in a finite piece of the group: if all covers `F/S'` of finite groups `F/S` have it, then so has `F/R'` for every `G` whose finite pieces occur in finite groups. The same holds with `S''` and `R''`, and with finite `p`-groups in place of finite groups.
+- *What is blind stays.* If `G` is perfect, then "amenable", "contains a free group", "no finite quotients", "no matrices", "is the normal closure of one element", and everything one can build from these with "all quotients" or "some finitely generated perfect subgroup", hold for `F'/R'` exactly if they hold for `G`.
+
+**Recipe.**
+
+1. Say what is strange about `G`, in blind words.
+2. Say what you want to add. If its failure shows in a finite piece, check it for covers of finite groups. Orders: finite soluble groups, and `R''` for a two-sided order.
+3. Look into [the table](../research/torsion-comes-off-for-free.md) for everything else.
+
+**Three uses.** (1) *Amenable groups:* [a finitely generated torsion-free amenable group without finite quotients](../research/torsion-free-amenable-group-without-finite-quotients.md), in which every proper normal subgroup is abelian. (2) *Orders:* [a residually finite group with a two-sided order that is not amenable and has no free subgroups](../research/residually-finite-ordered-von-neumann-group.md). (3) *Bounded cohomology:* [a torsion-free group without free subgroups that has very many quasimorphisms](../research/many-quasimorphisms-without-torsion-or-free-groups.md). For all three we found no earlier example.
+
+**Example: a monster without torsion.** A. Olshanskii constructed infinite simple groups `G` with two generators in which every subgroup other than 1 and `G` has order `p`, a fixed large prime. *Let `P = F'/R'` for such a `G`. Then `P` is torsion-free and perfect, has six generators and no nontrivial homomorphism to a group of matrices over a field, and every subgroup `H` of `P` either has an abelian subgroup of index 1 or `p`, or maps onto `G`.*
+
+- `G` is simple and not abelian, so it is perfect. The machine with `n = 2` gives a torsion-free perfect group with `2 + 4` generators. Let `A` be the kernel of `P -> G`. It is abelian.
+- *Matrices.* A nontrivial homomorphism from `G` to a group of matrices would be injective. By Malcev `G` would have finite quotients, but it is infinite and simple. "No matrices" is blind, so `P` has none either.
+- *Subgroups.* The image of `H` in `G` is 1, or of order `p`, or `G`. In the first case `H <= A`. In the second case `H ∩ A` is abelian and has index `p` in `H`. ∎
+
+`G` is a torsion group, so it contains no free group of rank 2. This is blind too, so `P` contains none. By line 7 of the table `P` has no left order. (We did not search for this example.)
+
+**Price.** A large abelian or soluble normal subgroup. So the new group is never simple. If `G` is infinite, it has [exponential growth](../research/abelianized-cover-has-exponential-growth.md), and it never has Kazhdan's property (T), even if `G` has it.
+
+**Where it fails.** If you want a group that is simple or grows slowly. [A finitely generated group with a two-sided order and without free subsemigroups that is soluble by torsion is nilpotent](../research/ordered-soluble-covers-of-torsion-groups-grow-fast.md), so no soluble cover of a torsion group has a two-sided order and intermediate growth. (With a left order it can: a torsion-free group of Grigorchuk.) And one step is not enough for a two-sided order: if `G != 1` is a torsion group, `F/R'` has none.
+
+**Open door** (up-machines). Let `G` be a group that is not elementary amenable and has a finite piece that occurs in no finite group. Can the group ring of `F/R'` over a field have zero divisors? `F/R'` is torsion-free, so a "yes" would answer an old question of Kaplansky. For all other `G` the answer is no, by the first rule and by a theorem of Kropholler, Linnell and Moody. The words that have to be understood are finite closed paths in the Cayley graph of `G`, so this is a question about graphs. I have not worked on it and have not searched whether it is known.
+
+**Pages.** [The table](../research/torsion-comes-off-for-free.md); the two rules: [check finite groups, keep the monster](../research/check-finite-groups-keep-the-monster.md) and [blind properties](../research/properties-blind-to-soluble-kernels.md). Torsion-freeness is due to Higman (1955). Closest to this is a paper of R. Grigorchuk, R. Kravchenko and A. Olshanskii ([arXiv:1405.7605](https://arxiv.org/abs/1405.7605)), who use `F'/R'` for amenable groups. The machine for making a group larger, not smoother: [one host is enough](../research/open-properties-need-only-one-host.md).
+
 ## More tools in short
 
 **Count instead of compare** (ga-stability). To show that almost actions of a group on finite sets cannot always be repaired, count them. If there are many more almost actions on `d` points than true ones, on the scale of powers of `d!`, then some almost action is far from every true one, and nobody has to see it. For strangers: [counting-pictures](new-branches/counting-pictures.md). The test: [almost-action-density-bounds-permutation-stability](../research/almost-action-density-bounds-permutation-stability.md); a finer form: [total-action-counts-can-hide-instability](../research/total-action-counts-can-hide-instability.md); where it stops: [equal-action-counts-do-not-give-stability](../research/equal-action-counts-do-not-give-stability.md). *Open door:* "Make the same table for unitary matrices. Fix the traces of all short words, and compare the dimensions of the sets of almost representations and of true ones in `U(d)`, divided by `d^2`, for surface groups, `F_m x Z` and `SL_3(Z)`. The almost side should be close to Voiculescu's free entropy dimension; the comparison with the true side is the new part." (The last sentence is an expectation. It was not proved, and nobody has searched for it.)
@@ -489,6 +523,7 @@ For Poisson points `E √X = ∞` is Theorem 2 in A. Holroyd, R. Pemantle, Y. Pe
 - *Operator algebras:* 1, 10.
 - *Dynamics on lines and circles, foliations:* 11.
 - *Probability: matchings, random fields, random forests:* 12.
+- *Torsion groups, ordered groups, amenable groups:* 14.
 - *Hyperbolic groups:* 3. *Decompositions of groups and other algebras:* 2.
 - *Finite groups, and groups glued along a common part:* 13.
 
