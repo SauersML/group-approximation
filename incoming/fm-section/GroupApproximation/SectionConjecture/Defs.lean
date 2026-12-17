@@ -220,13 +220,13 @@ a map `Θ` from `[[R]]` to the bijections between subsets of `V` which
 
 Bowen and Burton do not print a definition; they refer to G. Elek and G. Lippner, *Sofic equivalence
 relations* (arXiv:0906.3619). The definition here is Definition 2.1 of L. Cordeiro, *An elementary
-approach to sofic equivalence relations* (arXiv:1608.05608v2), who takes it from N. Ozawa, without
-his condition (i), which he calls unnecessary, and with the measure divided by `ν(S)`. His `[[R]]`
-is taken modulo null sets; this makes no difference, because maps which preserve products and the trace
-preserve the distance as well (his Theorem 2.2). By the remark after his Proposition 2.4 the
-definition is equivalent to the one of L. Păunescu, *On sofic actions and equivalence relations*
-(arXiv:1002.0605), who proves that his agrees with the one of Elek and Lippner. None of this is
-proved in Lean here. -/
+approach to sofic equivalence relations* (arXiv:1608.05608v2), which is taken from N. Ozawa there,
+without condition (i), which is called unnecessary there, and with the measure divided by `ν(S)`.
+In that paper `[[R]]` is taken modulo null sets; this makes no difference, because maps which
+preserve products and the trace preserve the distance as well (Theorem 2.2 there). By the remark
+after Proposition 2.4 there, the definition is equivalent to the one of L. Păunescu, *On sofic
+actions and equivalence relations* (arXiv:1002.0605), where it is proved that this one agrees with
+the one of Elek and Lippner. None of this is proved in Lean here. -/
 def IsSoficRelation (ν : Measure S) (R : S → S → Prop) : Prop :=
   ∀ F : Finset (S ≃. S), (∀ φ ∈ F, IsPartialIsomorphism R φ) → ∀ ε : ℝ, 0 < ε →
     ∃ (V : Type) (_ : Finite V) (_ : Nonempty V) (Θ : (S ≃. S) → (V ≃. V)),
