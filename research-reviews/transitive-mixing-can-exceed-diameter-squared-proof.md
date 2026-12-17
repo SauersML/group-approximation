@@ -102,5 +102,7 @@ Brieussel and Zheng, Section 2 (second lamp group at the position `k_s`).
 
 ## Names and versions on main
 
-- `mixing-on-transitive-graphs-can-exceed-diameter-squared`: sha256 `e5e72438613b2d3ab3bfb18db5b13696a8d3860fe5d1bb731cce91cf62c330e8`
+- `mixing-on-transitive-graphs-can-exceed-diameter-squared`: sha256 `9f65511f3e4edd96ab91fd1eb468372d0600fdc2646cc845ba25e36e041ca063`
 - `transitive-mixing-can-exceed-diameter-squared-proof`: sha256 `280c8d945d8342129191bb13fbb1a0745436e00f57ad80a5744984ecd5fb0132`
+
+The hash of the claim page was renewed on 17 December 2026, after a change in the paragraph on the search for earlier work. The reviewer has not seen this change.

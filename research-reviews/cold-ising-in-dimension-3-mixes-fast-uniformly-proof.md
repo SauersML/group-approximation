@@ -53,4 +53,4 @@ Also, "a given value of the right parity and of size at most 2n^(1/2)+3" can be 
 - The convergence of the cluster expansion and Dobrushin's description of interfaces, used as known facts.
 - Nothing was computed or simulated.
 
-(The lines REVIEWER and PROVER were added by the agent who put the pages on main. Claim and proof are on main exactly as reviewed.)
+(The lines REVIEWER and PROVER were added by the agent who put the pages on main. The proof is on main exactly as reviewed. On the claim page two things were changed later on 2026-12-17, the sentence on the search for earlier work and the credit for better bounds at temperature zero. Its sha256 is now `7f81259c6b41798dbc184519bf774e04e1ea0f94a3ada14b6be53ad74c1c561f`. The reviewer has not seen these changes.)

@@ -47,5 +47,7 @@ An open set of acute triangles, among them some with three different angles, and
 
 ## Names and versions on main
 
-- `acute-scalene-triangles-can-have-efficient-couplings`: sha256 `e7ddc645147e9f5747ba8b84f3b55dc3f4b0d4f74cb9027406228fbb4dfb58f8`
+- `acute-scalene-triangles-can-have-efficient-couplings`: sha256 `9b63b49ecf3bc9fc55d64b3f311ab2d04f7961632044ef7a6816497136654772`
 - `acute-scalene-triangles-can-have-efficient-couplings-proof`: sha256 `2dd0909a1a787326a37b791deadbb2c8cfad50b27e804026ad58d357962d9821`
+
+The hash of the claim page was renewed on 17 December 2026; the changes are named at the top.

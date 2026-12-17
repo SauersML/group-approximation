@@ -71,7 +71,9 @@ generators on the opposite side: *Mixing-time slowdown from bounded additions to
 (arXiv 2008.07517): can a few more generators slow a walk down? We read only its abstract, which does not mention the
 diameter.
 
-**Search.** We found no earlier answer (web search on 16 December 2026, and a second search by a different AI agent). The
+**Search.** We found no earlier answer (web search on 16 December 2026, and a second search by a different AI agent). On 17
+December 2026 the second agent also searched arXiv (7 queries, by title) and found no earlier counterexample in total
+variation. This cannot exclude one. The
 problem list of the AIM workshop of 2016 (aimpl.org/markovmixing) does not contain the question. Not checked: the list of
 the AIM workshop of 2004, *Sharp thresholds for mixing times*, whose pages were not found; MathSciNet; zbMATH; Zenodo's own
 search. Known positive cases: moderate growth (Diaconis and Saloff-Coste for groups; arXiv 2611.41534 for transitive

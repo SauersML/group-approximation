@@ -103,5 +103,7 @@ Limit measures and compactness: this proof uses none, so the two AMS papers play
 
 ## Names and versions on main
 
-- `brownian-approach-directions-sphere-or-hemisphere`: sha256 `3e991093bc68cbc88ac263d2691b5833badde879af3e183ddad0849691c5d244`
+- `brownian-approach-directions-sphere-or-hemisphere`: sha256 `6a0c2db8503f9c56411ab204091f63947c72a12e6f080e3361730c038acfe356`
 - `brownian-approach-directions-sphere-or-hemisphere-proof`: sha256 `4c52020366f243b73f6aaf4159d9b8c0965ecbb238a3b50492332227a707906b`
+
+The hash of the claim page was renewed on 17 December 2026, after changes in its status paragraph: the second proof, and the search for earlier work. The reviewer has not seen these changes.

@@ -37,5 +37,7 @@ Optional wording for a later version, no effect on the verdict: in 5(b), "the su
 
 ## Names and versions on main
 
-- `sos-surfaces-without-a-floor-mix-in-polynomial-time`: sha256 `a9d4b3f84e08de596fde1f551ddbb664e9a8aaa895cd6631190a9e74a7dd4c4c`
+- `sos-surfaces-without-a-floor-mix-in-polynomial-time`: sha256 `0ecd58da0efac891dcd4e2e018cc135074d488b35669013ff5f1344550f39725`
 - `sos-surfaces-without-a-floor-mix-in-polynomial-time-proof`: sha256 `fde46341e0d8bb2e1195b4a661e276f85d2c092d9789788fe24572032ce951ec`
+
+The hash of the claim page was renewed on 17 December 2026, after a change of the sentence on the search for earlier work. The reviewer has not seen this change.
