@@ -70,7 +70,7 @@ theorem continuous_viaEmbedding {X Y : Type*} [TopologicalSpace X] [TopologicalS
 
 /-- A homeomorphism of the domain of an open embedding extends by the identity if it is the identity outside
 a closed set. -/
-theorem exists_extend {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {ψ : Y → X}
+theorem exists_extend_of_eq_self {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {ψ : Y → X}
     (hψ : IsOpenEmbedding ψ) (g : Y ≃ₜ Y) {Z : Set X} (hZ : IsClosed Z) (hZr : Z ⊆ range ψ)
     (hid : ∀ y, ψ y ∉ Z → g y = y) :
     ∃ G : X ≃ₜ X, (∀ y, G (ψ y) = ψ (g y)) ∧ ∀ x, x ∉ range ψ → G x = x := by
@@ -350,7 +350,7 @@ theorem exists_raise [T2Space A] [CompactSpace B] {U : Set B} {δ : ℝ} {c : U 
       · rw [image_eq_zero_of_notMem_tsupport h]
         exact up_zero
     exact Prod.ext rfl (Subtype.ext k)
-  obtain ⟨Θ, h1, h2⟩ := exists_extend hψ g hZ (fun p hp => hrange p (image_subset_range _ _ hp)) hid
+  obtain ⟨Θ, h1, h2⟩ := exists_extend_of_eq_self hψ g hZ (fun p hp => hrange p (image_subset_range _ _ hp)) hid
   refine ⟨Θ, fun b s hs hs' => ?_⟩
   by_cases hb : b ∈ U
   · have hl : ∀ s : ℝ, 0 ≤ s → s ∈ Ioi (-δ) := fun s hs => by
