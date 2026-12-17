@@ -272,9 +272,10 @@ theorem exists_line {U : Set B} {δ : ℝ} {c : U × Ico (0 : ℝ) δ → A} (h�
     fun p hp => ⟨((i ⟨p.1.1, hp⟩).1, ⟨_, hl ⟨p, hp⟩⟩), h3 ⟨p, hp⟩⟩⟩
   refine isOpenEmbedding_of_inverse hψ hO hq h1 (fun y => ?_) h3
   have k : i ⟨c (y.1, ⟨_, hm y⟩), mem_range_self _⟩ = (y.1, ⟨_, hm y⟩) := hc.injective (hci _)
-  refine Prod.ext (congrArg Prod.fst k) (Subtype.ext ?_)
-  have k2 : ((i ⟨c (y.1, ⟨_, hm y⟩), mem_range_self _⟩).2 : ℝ) = max (-(y.2 : ℝ)) 0 :=
-    congrArg (fun q : U × Ico (0 : ℝ) δ => (q.2 : ℝ)) k
+  have k1 := congrArg Prod.fst k
+  have k2' := congrArg (fun q : U × Ico (0 : ℝ) δ => (q.2 : ℝ)) k
+  have k2 : ((i ⟨c (y.1, ⟨_, hm y⟩), mem_range_self _⟩).2 : ℝ) = max (-(y.2 : ℝ)) 0 := k2'
+  refine Prod.ext k1 (Subtype.ext ?_)
   show max (y.2 : ℝ) 0 - ((i ⟨c (y.1, ⟨_, hm y⟩), mem_range_self _⟩).2 : ℝ) = y.2
   rw [k2]
   rcases le_total (y.2 : ℝ) 0 with h | h
@@ -507,8 +508,10 @@ theorem exists_collar_of_raises {f : B → ℝ} (hf : Continuous f) (hf0 : ∀ b
     have hpos : 0 < (Θ.symm p).1.2 := lt_of_le_of_ne hs (Ne.symm hne)
     have k : p = ⟨((Θ.symm p).1.1, f ⟨_, hm⟩ + (Θ.symm p).1.2), add_nonneg (hf0 _).le hs, Or.inl hm⟩ :=
       (Θ.apply_symm_apply p).symm.trans (hΘ ⟨_, hm⟩ (Θ.symm p).1.2 hs (add_nonneg (hf0 _).le hs))
-    have k1 : p.1.1 = (Θ.symm p).1.1 := congrArg (fun z : Outer B => z.1.1) k
-    have k2 : p.1.2 = f ⟨_, hm⟩ + (Θ.symm p).1.2 := congrArg (fun z : Outer B => z.1.2) k
+    have k1' := congrArg (fun z : Outer B => z.1.1) k
+    have k2' := congrArg (fun z : Outer B => z.1.2) k
+    have k1 : p.1.1 = (Θ.symm p).1.1 := k1'
+    have k2 : p.1.2 = f ⟨_, hm⟩ + (Θ.symm p).1.2 := k2'
     have k3 := hp ⟨_, hm⟩ k1
     linarith
   have hc1 : ∀ y, i (Θ.symm (j y)).1.1 = Θ.symm (j y) := by
@@ -537,8 +540,10 @@ theorem exists_collar_of_raises {f : B → ℝ} (hf : Continuous f) (hf0 : ∀ b
     have hs' : 0 ≤ f ⟨_, hm a⟩ + ((Θ (i a)).1.2 - f ⟨_, hm a⟩) := by linarith [hf0 ⟨_, hm a⟩]
     have k : Θ ⟨((Θ (i a)).1.1, (Θ (i a)).1.2 - f ⟨_, hm a⟩), hs, Or.inl (hm a)⟩ = Θ (i a) :=
       (hΘ ⟨_, hm a⟩ _ hs hs').trans (Subtype.ext (Prod.ext rfl (add_sub_cancel _ _)))
-    have k1 : (Θ (i a)).1.2 - f ⟨_, hm a⟩ = (i a).1.2 := congrArg (fun z : Outer B => z.1.2) (Θ.injective k)
-    have k2 : (i a).1.2 = 0 := congrArg (fun z : Outer B => z.1.2) (hi a)
+    have k1' := congrArg (fun z : Outer B => z.1.2) (Θ.injective k)
+    have k2' := congrArg (fun z : Outer B => z.1.2) (hi a)
+    have k1 : (Θ (i a)).1.2 - f ⟨_, hm a⟩ = (i a).1.2 := k1'
+    have k2 : (i a).1.2 = 0 := k2'
     linarith
   have hq0 : ∀ a : {a | 0 < (Θ (i a)).1.2}, 1 - (Θ (i a)).1.2 / f ⟨_, hm a⟩ ∈ Ico (0 : ℝ) 1 := fun a =>
     ⟨sub_nonneg.2 ((div_le_one (hf0 _)).2 (hle a)), sub_lt_self _ (div_pos (hpos a) (hf0 _))⟩
@@ -549,10 +554,12 @@ theorem exists_collar_of_raises {f : B → ℝ} (hf : Continuous f) (hf0 : ∀ b
   have hq : Continuous fun a : {a | 0 < (Θ (i a)).1.2} => (((⟨_, hm a⟩ : B), ⟨_, hq0 a⟩) : B × Ico (0 : ℝ) 1) :=
     hq1.prodMk ((continuous_const.sub ((continuous_outer_snd.comp hΘi).div (hf.comp hq1)
       fun _ => (hf0 _).ne')).subtype_mk hq0)
-  have hy1 : ∀ y : B × Ico (0 : ℝ) 1, (Θ (i (Θ.symm (j y)).1.1)).1.1 = y.1 := fun y =>
-    congrArg (fun z : Outer B => z.1.1) ((hc2 y).trans (hj y))
-  have hy2 : ∀ y : B × Ico (0 : ℝ) 1, (Θ (i (Θ.symm (j y)).1.1)).1.2 = f y.1 * (1 - (y.2 : ℝ)) := fun y =>
-    congrArg (fun z : Outer B => z.1.2) ((hc2 y).trans (hj y))
+  have hy1 : ∀ y : B × Ico (0 : ℝ) 1, (Θ (i (Θ.symm (j y)).1.1)).1.1 = y.1 := fun y => by
+    have k := congrArg (fun z : Outer B => z.1.1) ((hc2 y).trans (hj y))
+    exact k
+  have hy2 : ∀ y : B × Ico (0 : ℝ) 1, (Θ (i (Θ.symm (j y)).1.1)).1.2 = f y.1 * (1 - (y.2 : ℝ)) := fun y => by
+    have k := congrArg (fun z : Outer B => z.1.2) ((hc2 y).trans (hj y))
+    exact k
   have h1 : ∀ y : B × Ico (0 : ℝ) 1, (Θ.symm (j y)).1.1 ∈ {a | 0 < (Θ (i a)).1.2} := fun y => by
     show 0 < (Θ (i (Θ.symm (j y)).1.1)).1.2
     rw [hy2]
@@ -569,15 +576,17 @@ theorem exists_collar_of_raises {f : B → ℝ} (hf : Continuous f) (hf0 : ∀ b
         refine Subtype.ext (Prod.ext rfl ?_)
         show f ⟨_, hm a⟩ * (1 - (1 - (Θ (i a)).1.2 / f ⟨_, hm a⟩)) = (Θ (i a)).1.2
         rw [sub_sub_cancel, mul_comm, div_mul_cancel₀ _ (hf0 _).ne']
-      exact congrArg (fun z : Outer B => z.1.1)
+      have k' := congrArg (fun z : Outer B => z.1.1)
         (((congrArg Θ.symm k).trans (Θ.symm_apply_apply _)).trans (hi a))
+      exact k'
   · have k : Θ (i b) = j (b, ⟨0, by norm_num⟩) := by
       rw [hi, hj]
       refine (hΘ b 0 le_rfl (by linarith [hf0 b])).trans (Subtype.ext (Prod.ext rfl ?_))
       show f b + 0 = f b * (1 - 0)
       rw [add_zero, sub_zero, mul_one]
-    exact congrArg (fun z : Outer B => z.1.1)
+    have k' := congrArg (fun z : Outer B => z.1.1)
       (((congrArg Θ.symm k.symm).trans (Θ.symm_apply_apply _)).trans (hi b))
+    exact k'
 
 /-- **Brown's collar theorem.** A closed subset of a compact Hausdorff space that has a collar near each of its
 points has a collar. -/
