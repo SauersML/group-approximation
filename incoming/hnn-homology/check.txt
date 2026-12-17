@@ -1,9 +1,0 @@
-# hnn-homology, 2026-12-16 20:33: Homology of a group that acts on a tree, the tree of an HNN extension by one derivation, acyclic HNN extensions, and a group in which killing one copy of a subgroup kills all later copies
-GroupApproximation.Aspherical.PermHomology GroupApproximation.Aspherical.PermHomology.isZero_perm GroupApproximation.Aspherical.PermHomology.isZero_of_tree GroupApproximation.Aspherical.PermHomology.isZero_of_perfect_of_tree
-GroupApproximation.Aspherical.HNNTree GroupApproximation.Aspherical.HNNTree.isTree GroupApproximation.Aspherical.HNNTree.isZero_of_hnn GroupApproximation.Aspherical.HNNTree.isZero_of_hnn_of_perfect
-GroupApproximation.Aspherical.Match GroupApproximation.Aspherical.Match.H0π_eq_zero_iff GroupApproximation.Aspherical.Match.mono_third GroupApproximation.Aspherical.Match.coverComplex_shortExact
-GroupApproximation.Aspherical.MatchHNN GroupApproximation.Aspherical.Match.isZero_of_injective_int GroupApproximation.Aspherical.Match.mono_edgeMap GroupApproximation.Aspherical.Match.mono_edgeMap_top GroupApproximation.Aspherical.Match.isZero_add_two
-GroupApproximation.Aspherical.FreeAction GroupApproximation.Aspherical.FreeAction.exists_equivariant GroupApproximation.Aspherical.FreeAction.exists_equivariant_over
-GroupApproximation.Aspherical.RowDef
-GroupApproximation.Aspherical.RowGroup GroupApproximation.Aspherical.RowGroup.isAcyclic_ker_chiA GroupApproximation.Aspherical.RowGroup.isAcyclic_dead GroupApproximation.Aspherical.RowGroup.isRow
-GroupApproximation.Aspherical.RowStep GroupApproximation.Aspherical.RowStep.isRow_map GroupApproximation.Aspherical.RowStep.isRow_ext
