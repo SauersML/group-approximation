@@ -248,7 +248,7 @@ citation, credit). The new sentences are right. In particular the level `i+1` is
 
 ## Names and versions on main
 
-- `light-road-networks-in-every-dimension`: sha256 `757f979b255ef5ff355603fb31bdc73fbf25675bf05a3cc7bd679e4a187751bc`
+- `light-road-networks-in-every-dimension`: sha256 `23433a00a2e3550371fed5cb459649ef10c34d68d5c77c19eb42832b54e54b25`
 - `light-road-networks-in-every-dimension-proof`: sha256 `f6a8ac290038ba36021481acddeb172d300f0681236ec3fe10cb7eb49def7d61`
 
 Later on 17 December 2026 the claim page got more exact sources: who asked first, the version with the earlier upper bound, and a comparison with trees for one root. The theorem, the values in the table and the proof page did not change, and the readers did not read the new lines. The same day the paragraph "Who asked" was changed once more: it quotes the sources in their own words.
@@ -265,3 +265,5 @@ Later on 17 December 2026 the proof page got four clarifications, after question
 The last change of the claim page on 17 December 2026 is one sentence in its status: arXiv's own search has been used now and shows no earlier answer. Its hash above was renewed. The readers did not read this sentence.
 
 Later on 17 December 2026: the item on few roads and little length at the same time now has the exact question, a rough count and three paths. The reader has not read this. No statement and no step of a proof changed.
+
+Later on 17 December 2026 the item on few roads and little length at the same time was changed: for `d ≥ 3` it is settled by `light-and-sparse-steiner-spanners`. The reader has not read this. No statement and no step of the proof changed.

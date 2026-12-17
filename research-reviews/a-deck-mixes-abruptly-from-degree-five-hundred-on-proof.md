@@ -46,7 +46,7 @@ This reviewer proposed the short proof for the chi-squared distance, with the co
 
 ## Names and versions on main
 
-- `a-full-deck-mixes-abruptly-from-degree-five-hundred-on`: sha256 `597c810fa52ea4f309519f3f88fc1616502f899f3b62534584745bc8fccb3002`
+- `a-full-deck-mixes-abruptly-from-degree-five-hundred-on`: sha256 `2dbbccbecc6d2f7a56b9be482c54fc3395c96305fd3deaea194a8844c63ed1dc`
 - `a-deck-mixes-abruptly-from-degree-five-hundred-on-proof`: sha256 `4a3124b3c29588899c59fdfd896c663be17580ff1c8efe061ecf6120ec59deb3`
 
 Later on 17 December 2026 `a-full-deck-mixes-abruptly-from-degree-five-hundred-on` got a pointer to `a-full-deck-on-cubic-graphs-mixes-abruptly`, where the full deck on cubic graphs is settled in total variation, and now says that the degrees from 4 to 499 are open. The reader has not read these lines. No statement and no step of a proof changed.
@@ -54,3 +54,5 @@ Later on 17 December 2026 `a-full-deck-mixes-abruptly-from-degree-five-hundred-o
 Later on 17 December 2026 `a-full-deck-mixes-abruptly-from-degree-five-hundred-on` got a pointer to `a-full-deck-mixes-abruptly-from-degree-sixty-five-on`, where the full deck is settled in total variation from degree 65 on, and now says that the degrees from 4 to 64 are open. The reader has not read these lines. No statement and no step of a proof changed.
 
 Then, also on 17 December 2026, `a-full-deck-mixes-abruptly-from-degree-five-hundred-on` got a pointer to `a-full-deck-on-4-regular-graphs-mixes-abruptly`, where the full deck is settled in total variation for degree 4, and now says that the degrees from 5 to 64 are open. The reader has not read these lines. No statement and no step of a proof changed.
+
+On 17 December 2026 the sentences on the claim page about the fixed degrees from 5 to 64 were changed, because they are settled on `a-full-deck-mixes-abruptly-on-ramanujan-graphs`. The hash above was renewed. No statement and no proof changed, and the readers did not read the new sentences.

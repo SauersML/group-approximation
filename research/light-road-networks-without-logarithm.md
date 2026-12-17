@@ -46,7 +46,7 @@ In the plane `d-2 = 0`, and both arguments say nothing; there the theorem is tha
 
 ## What is still open
 
-Whether one network can attain the lower bounds for the length and for the number of roads at the same time: see item 3 under "What is still open" on `light-road-networks-in-every-dimension`, with a rough count and three paths.
+For `d ≥ 3` one network attains the lower bounds for the length and for the number of roads at the same time, up to a constant: see `light-and-sparse-steiner-spanners`. For the plane this is open; see item 3 under "What is still open" on `light-road-networks-in-every-dimension`, with two paths.
 
 ## Attempts
 

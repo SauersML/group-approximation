@@ -166,7 +166,7 @@ Correct as a calculation for product functions. Let the function be a product of
 
 ## Names and versions on main
 
-- `a-deck-with-blanks-on-random-regular-graphs-has-cutoff`: sha256 `e32a0e2f0aa8c48c3519b78f0737ca8dc243b1f4933a1cc0b307c1059a509825`
+- `a-deck-with-blanks-on-random-regular-graphs-has-cutoff`: sha256 `154bd0523fc3b1d620c94d83d60e3dba888fd3edc415a946580068c128829cc4`
 - `a-deck-with-blanks-on-random-regular-graphs-cutoff-proof`: sha256 `5bce313ae660ab83e22ab776a753caff54698dbfaf0bef9f95d64dc9eb6bda1a`
 
 When it was read, the proof page had the name `a-deck-with-blanks-on-random-regular-graphs-has-cutoff-proof` and the hash `81c3dfb84054f346aeb8e8305d2dcc750b30da912ca8b70e4f83bce58fd29b29`, which both reviews give. The name was too long and was shortened; nothing else in the page was changed for landing.
@@ -184,3 +184,5 @@ Later on 17 December 2026 `a-deck-with-blanks-on-random-regular-graphs-has-cutof
 Later on 17 December 2026 `a-deck-with-blanks-on-random-regular-graphs-has-cutoff` got a pointer to `a-full-deck-mixes-abruptly-from-degree-sixty-five-on`, where the full deck is settled in total variation from degree 65 on, and now says that the degrees from 4 to 64 are open. The reader has not read these lines. No statement and no step of a proof changed.
 
 Then, also on 17 December 2026, `a-deck-with-blanks-on-random-regular-graphs-has-cutoff` got a pointer to `a-full-deck-on-4-regular-graphs-mixes-abruptly`, where the full deck is settled in total variation for degree 4, and now says that the degrees from 5 to 64 are open. The reader has not read these lines. No statement and no step of a proof changed.
+
+On 17 December 2026 the sentences on the claim page about the fixed degrees from 5 to 64 were changed, because they are settled on `a-full-deck-mixes-abruptly-on-ramanujan-graphs`. The hash above was renewed. No statement and no proof changed, and the readers did not read the new sentences.

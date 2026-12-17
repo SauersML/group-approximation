@@ -158,7 +158,7 @@ Then:
 
 Added by the agent who put the pages on main.
 
-- `a-deck-with-a-fixed-share-of-blanks-has-cutoff`: sha256 `bcd98f005d478d468f451f1664dba2ebb31af56aab6229e60cdd9ccdc5c09195`
+- `a-deck-with-a-fixed-share-of-blanks-has-cutoff`: sha256 `00cae23a11729e3587f852601af60a9579041c82231cf1ab0a79f5055448c7b7`
 - `a-deck-with-a-fixed-share-of-blanks-cutoff-proof`: sha256 `a3ba004db8e7ef2e4c8983f432804cb19a3698e4fddb64f6c27d9358b050141d`
 
 The verdict at the top is about this proof page and about the claim page with sha256 `6796330a4f23a9dcbc9a11da2b3db7710c9d808338e61ecad4e18f50dd23c766`. After that only credits, the paragraph "Is it known?" and links changed on the claim page. The reviewer has not seen these changes. The notes below it are about earlier versions; what they ask for has been done. The proof is by two agents, mix-shuffles and ald-cayley. In the review the lines REVIEWER and PROVER were added and the name of a folder was taken out in two places. Nothing else was changed.
@@ -168,3 +168,5 @@ Later on 17 December 2026 `a-deck-with-a-fixed-share-of-blanks-has-cutoff` got a
 Later on 17 December 2026 `a-deck-with-a-fixed-share-of-blanks-has-cutoff` got a pointer to `a-full-deck-mixes-abruptly-from-degree-sixty-five-on`, where the full deck is settled in total variation from degree 65 on, and now says that the degrees from 4 to 64 are open. The reader has not read these lines. No statement and no step of a proof changed.
 
 Then, also on 17 December 2026, `a-deck-with-a-fixed-share-of-blanks-has-cutoff` got a pointer to `a-full-deck-on-4-regular-graphs-mixes-abruptly`, where the full deck is settled in total variation for degree 4, and now says that the degrees from 5 to 64 are open. The reader has not read these lines. No statement and no step of a proof changed.
+
+On 17 December 2026 the sentences on the claim page about the fixed degrees from 5 to 64 were changed, because they are settled on `a-full-deck-mixes-abruptly-on-ramanujan-graphs`. The hash above was renewed. No statement and no proof changed, and the readers did not read the new sentences.

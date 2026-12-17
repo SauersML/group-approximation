@@ -24,6 +24,6 @@ For `τ -> 0` and `l = log D` the right side is `u ((d-2)/d) log D`, the bound o
 
 ## What it gives
 
-Take this bound and `a-random-greedy-set-bounds-the-energy-of-a-full-deck` together. Then for each fixed degree `d` it is enough for the abrupt mixing of a full deck that one number is larger than another on every layer of the deck, and both can be computed with certain error bounds. If this fails, nothing is decided. The programs for the degrees 5 to 64, and the rule for pass or fail, are in `experiments/full-deck-window/`.
+Take this bound and `a-random-greedy-set-bounds-the-energy-of-a-full-deck` together. Then for each fixed degree `d` it is enough for the abrupt mixing of a full deck that one number is larger than another on every layer of the deck, and both can be computed with certain error bounds. If this fails, nothing is decided. The programs for the degrees 5 to 64, and the rule for pass or fail, are in `experiments/full-deck-window/`. For these degrees the full deck is settled with a further bound, see `a-full-deck-mixes-abruptly-on-ramanujan-graphs`.
 
 Proof: `a-short-window-bounds-a-blocked-card-proof`.

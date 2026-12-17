@@ -42,5 +42,7 @@ This reviewer asked for the isomorphism of whole trees instead of balls and for 
 
 ## Names and versions on main
 
-- `a-short-window-bounds-how-fast-a-blocked-card-spreads`: sha256 `02a30e06e9ec4f293d31240c134be8d02defc8abadd48632810abbe2cd8a02f6`
+- `a-short-window-bounds-how-fast-a-blocked-card-spreads`: sha256 `3130cfaf8cab40d9991a9217176d4b73b9b2291a28afac0700610a7f5db1b9e0`
 - `a-short-window-bounds-a-blocked-card-proof`: sha256 `8a21de2fe4c1a4855b86db9dfadb3dc6f6212acefca90233fdc44a27a90539ee`
+
+On 17 December 2026 the sentences on the claim page about the fixed degrees from 5 to 64 were changed, because they are settled on `a-full-deck-mixes-abruptly-on-ramanujan-graphs`. The hash above was renewed. No statement and no proof changed, and the readers did not read the new sentences.
