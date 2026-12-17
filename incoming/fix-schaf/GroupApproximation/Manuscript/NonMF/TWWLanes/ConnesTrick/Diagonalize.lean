@@ -66,9 +66,7 @@ theorem hasDiagonalDensities_of_hasApproxInvariantDensities {τ : A → ℂ}
   refine ⟨Y, conjLinear U ∘ₗ φ, μ, hucp.1, hucp.2, ?_, ?_, ?_, ?_⟩
   · -- normalisation
     rw [hTD, mul_conj hU1, trace_conj_unitary U _ hU1, trace_diagonal_mul_diagonal] at htr
-    first
-      | exact_mod_cast htr
-      | exact Complex.ofReal_eq_one.mp htr
+    exact_mod_cast htr
   · -- trace clause
     intro x hx
     have e : trace (T * φ x * T)

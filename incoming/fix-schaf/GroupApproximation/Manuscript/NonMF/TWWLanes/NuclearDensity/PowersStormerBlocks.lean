@@ -17,6 +17,8 @@ These are block-matrix helpers on `m ⊕ m`:
   off-diagonal block matrix times `G`.
 -/
 
+set_option linter.unusedSectionVars false
+
 namespace GroupApproximation
 namespace Manuscript.NonMF.TWWLanes.NuclearDensity
 
@@ -53,11 +55,17 @@ theorem powersStormer_posSemidef_fromBlocks {P Q : Matrix m m ℂ} (hP : P.PosSe
           * fromCols (1 : Matrix m m ℂ) (0 : Matrix m m ℂ)
         + (fromCols (0 : Matrix m m ℂ) (1 : Matrix m m ℂ))ᴴ * Q
           * fromCols (0 : Matrix m m ℂ) (1 : Matrix m m ℂ) := by
-    rw [Matrix.mul_assoc, Matrix.mul_assoc, mul_fromCols, mul_fromCols,
+    have hP1 : P * fromCols (1 : Matrix m m ℂ) (0 : Matrix m m ℂ)
+        = fromCols P (0 : Matrix m m ℂ) := by
+      rw [mul_fromCols, Matrix.mul_one, Matrix.mul_zero]
+    have hQ1 : Q * fromCols (0 : Matrix m m ℂ) (1 : Matrix m m ℂ)
+        = fromCols (0 : Matrix m m ℂ) Q := by
+      rw [mul_fromCols, Matrix.mul_one, Matrix.mul_zero]
+    rw [Matrix.mul_assoc, Matrix.mul_assoc, hP1, hQ1,
       conjTranspose_fromCols_eq_fromRows_conjTranspose,
       conjTranspose_fromCols_eq_fromRows_conjTranspose, fromRows_mul_fromCols,
       fromRows_mul_fromCols, fromBlocks_add]
-    simp only [conjTranspose_one, conjTranspose_zero, one_mul, zero_mul, mul_one, mul_zero,
+    simp only [conjTranspose_one, conjTranspose_zero, Matrix.one_mul, Matrix.zero_mul,
       add_zero, zero_add]
   rw [e]
   exact (hP.conjTranspose_mul_mul_same _).add (hQ.conjTranspose_mul_mul_same _)

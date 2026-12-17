@@ -20,6 +20,8 @@ The amplification is unital and preserves form complete positivity by
 `ConnesTrick.layerLinear_comp_ucp`.  Everything in this file is proved.
 -/
 
+set_option linter.unusedSectionVars false
+
 namespace GroupApproximation
 namespace Manuscript.NonMF.TWWLanes.NuclearAmenable
 

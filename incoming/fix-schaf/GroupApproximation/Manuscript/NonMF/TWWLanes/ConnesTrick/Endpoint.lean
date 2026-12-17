@@ -90,16 +90,11 @@ theorem connesTrickStatement_of_layerRounding (h : LayerRoundingStatement.{u}) :
   obtain ⟨c, hc1, hc2⟩ := hround Y B μ
     (ucpContractive.norm_le A inferInstance Y B hone hcp) hμ htr hcomm hmul
   obtain ⟨hone', hcp'⟩ := layerLinear_comp_ucp c B hone hcp
-  have e : ∀ x, (layerLinear c ∘ₗ B) x = layer c (B x) := fun x ↦ rfl
   refine ⟨layerModel Y c, layerLinear c ∘ₗ B, hone', hcp', ?_, ?_⟩
   · intro x hx y hy
-    first
-      | exact hc1 x hx y hy
-      | (rw [e, e, e]; exact hc1 x hx y hy)
+    exact hc1 x hx y hy
   · intro x hx
-    first
-      | exact hc2 x hx
-      | (rw [e]; exact hc2 x hx)
+    exact hc2 x hx
 
 #audit_axioms
   GroupApproximation.Manuscript.NonMF.TWWLanes.ConnesTrick.connesTrickStatement_of_layerRounding
