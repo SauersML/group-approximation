@@ -53,7 +53,8 @@ By (B1) the bracket is at least L1(4n/(n-1) + s)|x|^2 + L2(4/3 + s)|y|^2 - s(L1+
 s^2/((a+s)(b+s)) increases with s, so s = 2.4 is enough: the left side is > 286 n^2 + 179 n - 108, the right side is
 < 93 n^2 + 93 n + 24. True for n >= 2. So h = 0 where B is not 0. There |B| is locally constant on the leaf, and |B| is continuous. So on
 almost every leaf B vanishes nowhere or everywhere, and in both cases it is parallel. The holonomy group
-Sp(n)Sp(1) fixes no vector except 0, so B = 0 and V(y) = v does not depend on y. Then b(g) = v - gv. []
+Sp(n)Sp(1) fixes no vector except 0, so B = 0 and V(y) = v does not depend on y. Here v is in L^r(X;H):
+V_0(y) is a finite sum of the b(g) with bounded coefficients, and sigma(y) is in L^r(X;H) for almost every y. And b(g) = v - gv. []
 
 *Checks.* (i) The constants in B.2 and (B1) were recomputed with exact fractions for n = 2, 3: check_q.py, all correct.
 (ii) A barrier: L^p-cohomology of N in degree 1 is non-zero for p > 4n+2 (Pansu), so any such computation must fail there. For

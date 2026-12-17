@@ -25,7 +25,7 @@ title: "Every separable Banach space whose linear isometries act transitively on
 - `skew-operators-in-all-directions-give-transitivity`: if bounded skew operators move every point of the sphere in every direction at bounded cost, the space is transitive. For this road a nonseparable or an approximate finite-dimensional example is enough to answer the question with no.
 - `families-moving-every-line-need-2n-minus-3-operators`: such a family on `R^n`, `n = 2^k + 1`, has dimension at least `2n - 3`.
 - `free-rotations-about-a-point-keep-the-bound`: to a bounded function that a group of rotations changes only by quadratic forms, one can freely add rotations about a point, with the same bound (used in Attempt 11).
-- `pinned-norms-let-points-move-freely`: a norm that is pinned between two quadratic forms at each point allows a new isometry from any given point to any other, with the same constants (used in Attempt 12).
+- `pinned-norms-let-points-move-freely`: if a norm is pinned between two quadratic forms at each point of a set, any point of the set can be moved to any other of the same norm by an isometry of a larger space, with the same constants. In the larger space only the images of the old set are known to be pinned (used in Attempt 12).
 - `stars-of-spaces-of-width-one-keep-width-one`: several first-order pieces glued along a line look, from every point of their sum, like one piece with the same constant.
 - `small-motions-of-old-points-give-transitivity`: for transitivity it is enough that new isometries are close to 1 on the old part of the space.
 

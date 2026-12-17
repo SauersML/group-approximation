@@ -1,0 +1,42 @@
+---
+rg: 2
+id: sp-n-1-and-f4-have-fixed-points-on-explicit-l-p
+kind: claim
+title: "Every isometric action of Sp(n,1), n >= 2, or F_4(-20), or of a lattice in them, on an L^p space has a fixed point for p below an explicit exponent: 8.21 for Sp(2,1), 10 for Sp(3,1), 16.32 for F_4(-20)"
+distinct_from:
+  quaternionic-lattices-have-fixed-points-on-l-r-beyond-four: "That is about measure preserving actions, with values in Hilbert fields, for r up to 4.4. This is about all isometric actions on L^p, with the full range of the same method, and includes F_4(-20)."
+---
+
+**Status, 2026-12-17.** OPEN CLAIM with a written proof, in `research/artifacts/drafts-1217/sp-n-1-and-f4-have-fixed-points-on-explicit-l-p-draft.md`; it builds on Part B of `research/artifacts/drafts-1217/quaternionic-lattices-have-fixed-points-on-l-r-beyond-four-draft.md`. AI proof, read in full by one AI agent, who found it correct; the Bochner formula it rests on was read in full by two. No human has read it. The search
+whether an explicit bound is known has found none so far and is not finished; until then nothing here is called new.
+
+## Statement
+Let r*(n) = 2 + 2 [ (4n-1)(n+1) + (2n+1) sqrt((n+1)(5n+1)) ] / (n+2)^2 for n >= 2, and r*(F) = (26 + 4 sqrt 33)/3.
+**Theorem.** Let G = Sp(n,1), n >= 2, and r* = r*(n), or G = F_4(-20) and r* = r*(F). Let 1 <= p < r*. Then every continuous action of G by affine isometries on a space
+L^p(Z,m) has a fixed point. The same holds for every lattice in G. [(Z,m) is a standard measure space, and the linear part is complex linear. Real L^p spaces are included, by complexification.]
+In the notation of Marrakchi and de la Salle: p_G >= r* and p_Gamma >= r*. (">=", not ">": nothing is said about p = r*.)
+
+| G | r* | known upper bound (Pansu) |
+|---|---|---|
+| Sp(2,1) | (37 + 5 sqrt 33)/8 = 8.215... | 10 |
+| Sp(3,1) | 10 | 14 |
+| Sp(4,1) | 11.29... | 18 |
+| Sp(10,1) | 14.87... | 42 |
+| Sp(n,1), n -> infinity | tends to 10 + 4 sqrt 5 = 18.94..., and stays below it | 4n+2 |
+| F_4(-20) | 16.32... | 22 |
+
+What was asked. Bader, Furman, Gelander and Monod (2007, Question 3.2) ask for the critical exponent of a group with property (T), with Sp(n,1) as example; they allow closed subspaces of L^p,
+which this page doesn't treat. Marrakchi and de la Salle (Compositio Math. 159 (2023), arXiv:2001.02490, p. 18) ask for the exact value of p_G for Sp(n,1) and F_4(-20), and whether it tends to infinity with n.
+They know 2 < p_G <= 4n+2, and 2 < p_G <= 22. Drutu and Mackay (2019, Question 1.4) ask whether the critical exponent of a hyperbolic group with property (T) is the
+conformal dimension of its boundary; here that would be 4n+2 and 22. The Theorem agrees with this and decides none of these questions.
+
+## Why it is true
+The curvature of such a space sees only the 2-planes in the holonomy algebra. The other directions of Lambda^2 give a parallel tensor Q that sees no curvature at all (for Sp(n,1) up to the parallel 4-form, which every curvature tensor ignores), and a Bochner formula
+with Q has no bad term. It is so strongly positive that it survives the weight |B|^(r-2) up to r = r*. This gives fixed points for all actions whose linear part moves points and preserves a measure. And an
+unbounded action on L^p can be turned into an unbounded one of this kind on L^q for every q > p (Marrakchi-de la Salle).
+
+## What is lost between r* and 4n+2 (or 22)
+1. *The primitive.* Part B uses the harmonic primitive. For r > 2 the one that minimises the L^r norm of its derivative is better. Not worked out here.
+2. *The estimate (B1).* It keeps only the part of nabla B that determines the gradient of |B|, and treats its two components as independent. The test function attains (B1) in both components, but not the worst
+   ratio between them.
+3. *The spectral gap.* Q was chosen to see no curvature. A tensor that sees a little of it, paid for by the spectral gap of L^2(Y), is better only if that gap is large. For general Y it is limited by the complementary series.
