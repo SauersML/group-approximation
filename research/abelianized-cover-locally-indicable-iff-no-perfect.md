@@ -52,7 +52,7 @@ A. Navas, *Groups, orders, and laws*, Groups Geom. Dyn. 8 (2014), 863-882, [arXi
 
 A question close to this page: V. Bludov, A. Glass, V. Kopytov and N. Medvedev, *Unsolved problems in ordered and orderable groups*, [arXiv:0906.2621](https://arxiv.org/abs/0906.2621), Problem 3.6, ask whether `F/[H,H]` has a two-sided order whenever `F/H` is left-orderable. It is not answered here.
 
-*Searched on 16 December 2026* by three agents: web searches with excerpts, our own graph, a list of titles of results of OpenAI, the text of Navas, the list of problems of Bludov, Glass, Kopytov and Medvedev, and by keywords the text of the book of Deroin, Navas and Rivas ([arXiv:1408.5805](https://arxiv.org/abs/1408.5805), version 3), which does not mention `F/[N,N]`. In these places we found no earlier answer to Question (ii) and no earlier form of the theorem. Not gone through: the papers that cite Navas, one by one.
+*Searched on 16 December 2026* by three agents: web searches with excerpts, our own graph, a list of titles of results of OpenAI, the text of Navas, the list of problems of Bludov, Glass, Kopytov and Medvedev, and by keywords the text of the book of Deroin, Navas and Rivas ([arXiv:1408.5805](https://arxiv.org/abs/1408.5805), version 3), which does not mention `F/[N,N]`. In these places we found no earlier form of the theorem, and nobody who states the answer to Question (ii); but it follows from the two theorems in print named above. Not gone through: the papers that cite Navas, one by one.
 
 *Step 1 of the proof* is close to Higman's argument that `F/[R,R]` has no torsion.
 
