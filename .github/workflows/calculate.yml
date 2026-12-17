@@ -1,0 +1,71 @@
+# Runs one small calculation: a program in experiments/ that is already on main. So a
+# calculation needs no branch of its own. It writes nothing back. The output is in the
+# log, and it is kept as an artifact of the run for two weeks, together with all files
+# that the program writes into the folder $OUT. Started by hand.
+name: Calculate
+run-name: Calculate ${{ inputs.program }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      program:
+        description: Path of the program on main, experiments/... (.py, .sh, .c or .cpp)
+        required: true
+        type: string
+      arguments:
+        description: Arguments, separated by blanks
+        required: false
+        default: ''
+        type: string
+      minutes:
+        description: Time limit in minutes, at most 340
+        required: false
+        default: '60'
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  calculate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          ref: main
+          persist-credentials: false
+          sparse-checkout: experiments
+
+      - name: Run the program
+        env:
+          PROGRAM: ${{ inputs.program }}
+          ARGUMENTS: ${{ inputs.arguments }}
+          MINUTES: ${{ inputs.minutes }}
+        run: |
+          set -euo pipefail
+          stop() { echo "$1"; exit 1; }
+          [[ $PROGRAM =~ ^experiments/[A-Za-z0-9_./-]+\.(py|sh|c|cpp)$ && $PROGRAM != *..* && -f $PROGRAM ]] || stop "not a program in experiments/ on main: $PROGRAM"
+          [[ $ARGUMENTS =~ ^[A-Za-z0-9_.,:=+\ -]*$ ]] || stop "arguments: only letters, digits, blanks and _ . , : = + -"
+          [[ $MINUTES =~ ^[1-9][0-9]?[0-9]?$ ]] && ((MINUTES <= 340)) || stop "minutes: a number from 1 to 340"
+          read -ra args <<< "$ARGUMENTS" || true
+          export OUT="$RUNNER_TEMP/out" PYTHONUNBUFFERED=1; mkdir -p "$OUT"
+          { echo "commit $(git rev-parse HEAD)"; sha256sum "$PROGRAM"; echo "arguments: $ARGUMENTS"; echo "processors: $(nproc)"; } | tee "$OUT/about.txt"
+          cd "$(dirname "$PROGRAM")"; f=$(basename "$PROGRAM"); exe="$RUNNER_TEMP/program"
+          case $f in
+            *.c) gcc -O2 -march=native -fopenmp -o "$exe" "$f" -lm; cmd=("$exe") ;;
+            *.cpp) g++ -O2 -march=native -fopenmp -std=c++20 -o "$exe" "$f"; cmd=("$exe") ;;
+            *) pip install -q numpy scipy mpmath sympy networkx; pip freeze > "$OUT/packages.txt"
+               if [[ $f == *.py ]]; then cmd=(python3 "$f"); else cmd=(bash "$f"); fi ;;
+          esac
+          code=0; start=$SECONDS
+          timeout -k 30 "${MINUTES}m" "${cmd[@]}" "${args[@]}" 2>&1 | tee "$OUT/output.txt" || code=${PIPESTATUS[0]}
+          echo "exit $code after $((SECONDS - start)) seconds (124: stopped at the time limit)" | tee -a "$OUT/about.txt"
+          exit "$code"
+
+      - uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08 # v4
+        if: always()
+        with:
+          name: calculation
+          path: ${{ runner.temp }}/out
+          retention-days: 14
