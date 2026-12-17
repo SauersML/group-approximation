@@ -1,2 +1,5 @@
-# kharl-tww, 2026-12-17T19:33Z: The fixed-group radical theorem of the notes, from one input only: that countable amenable groups are MF
+# kharl-tww, 2026-12-17T19:35Z: The fixed-group radical theorem of the notes, from one input only: that countable amenable groups are MF; comments and the notes' list of entries say that Kharlampovich's group is proved
 GroupApproximation.Manuscript.NonMFNotes.Full.FixedRadicalMembership.FromAmenable GroupApproximation.Full.NN03.notesFixedRadicalMembership_of_amenableMFInput
+GroupApproximation.Manuscript.NonMFNotes.Full.FixedRadicalMembership.Bridge GroupApproximation.Full.NN03.notesFixedRadicalMembership_of_mfFactor
+GroupApproximation.Manuscript.NonMFNotes.Full.FixedRadicalMembership.Retraction GroupApproximation.Full.NN03.radicalMembership_undecidable_of_mfFactor
+GroupApproximation.Manuscript.NonMFNotes.Full.Root.NonMFNotesFull GroupApproximation.Full.Kharlampovich.exists_presentation_derivedLength_three_wordProblem_undecidable GroupApproximation.Full.NNRoot.notes_thm_fixed_radical_membership_kharlampovich

@@ -1,5 +1,6 @@
-# grow-law, 2026-12-17T19:33Z: Growth: from increasing test functions to convergence in law
+# grow-law, 2026-12-17T19:35Z: Growth: from increasing test functions to convergence in law
 GroupApproximation.Growth.Law.Products GroupApproximation.Growth.Law.bumpsFromTests
 GroupApproximation.Growth.Law.Main GroupApproximation.Growth.Law.lawOfFixedStart GroupApproximation.Growth.Law.lawFromBumps GroupApproximation.Growth.Law.lawFromTests
 GroupApproximation.Growth.Law.Lattice GroupApproximation.Growth.Law.latticeSpreads GroupApproximation.Growth.Law.lawFromLattice
 GroupApproximation.Growth.Law.Paths GroupApproximation.Growth.Law.lawOfPaths GroupApproximation.Growth.Law.lawWithDensity
+GroupApproximation.Growth.Law.RandomStart GroupApproximation.Growth.Law.meansOfRandomStarts

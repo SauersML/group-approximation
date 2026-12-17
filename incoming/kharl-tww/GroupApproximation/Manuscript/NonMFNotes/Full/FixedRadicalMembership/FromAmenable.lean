@@ -13,9 +13,11 @@ Manuscript `non_mf_group_notes.tex`, `thm:fixed-radical-membership`:
 
 The printed proof uses two theorems from the literature.  Kharlampovich's theorem is
 proved in `Kharlampovich.WordProblem`.  The other one, that countable amenable groups are
-MF (Tikuisis--White--Winter), is not proved in the library; its name there is
-`QuasidiagonalMF.AmenableMFInput`.  So this assumption is the only one here, and it is used
-for a single group: a finitely presented solvable group with undecidable word problem.
+MF, is not proved in the library; its name there is `QuasidiagonalMF.AmenableMFInput`.  It is
+the theorem of Tikuisis, White and Winter that the C*-algebras of these groups are
+quasidiagonal, with the standard step from quasidiagonal to MF.  So this assumption is the
+only one here, and it is used for a single group: a finitely presented solvable group with
+undecidable word problem.
 -/
 
 namespace GroupApproximation.Full.NN03
@@ -26,8 +28,8 @@ open PresentationCodes AdianRabinWordProblem
 a finitely presented group that is not MF and for which no algorithm decides which words lie
 in its MF residual.
 
-The assumption is the theorem of Tikuisis, White and Winter in the form for groups.  It is
-not proved in the library, so this is not the closed theorem. -/
+The assumption is the theorem of Tikuisis, White and Winter with the standard step from
+quasidiagonal to MF.  It is not proved in the library, so this is not the closed theorem. -/
 theorem notesFixedRadicalMembership_of_amenableMFInput
     (hMF : QuasidiagonalMF.AmenableMFInput.{0}) :
     ∃ u : PresentationCode, ¬ IsOperatorMF (Carrier u) ∧
