@@ -1,13 +1,13 @@
 import GroupApproximation.Manuscript.NonMFNotes.Full.Kharlampovich.Forward.ConfigStep
-import GroupApproximation.Manuscript.NonMFNotes.Full.Kharlampovich.Solvable.SOLVABLE_MODULE
+import GroupApproximation.Manuscript.NonMFNotes.Full.Kharlampovich.Solvable.ConjCommute
 import Mathlib.GroupTheory.Subgroup.Centralizer
 
 /-!
 # Equivalent configurations give equal configuration elements
 
-Input for `thm:fixed-radical-membership` of `non_mf_group_notes.tex`: the "only if"
-direction of Kharlampovich--Myasnikov--Sapir (arXiv:1204.6506) Theorem `tmm`(b), with
-equation `(e000)`.
+Input for `thm:fixed-radical-membership` of `non_mf_group_notes.tex`: the direction from the
+machine to the group of Theorem 4.3(b) of Kharlampovich--Myasnikov--Sapir
+(arXiv:1204.6506v5).  Equivalent configurations have equal configuration elements in `G(M)`.
 
 The normal closure `T` of the letters `x_u` in `G(M)` is abelian, because any two
 conjugates of `x`-letters commute (`KMS.conj_x_commute`).  `T` contains every
@@ -79,14 +79,14 @@ theorem kLet_x_mem (M : Minsky.Machine K N) (j : Fin (N + 1)) :
 
 end Forward
 
-/-- KMS `(e000)`: one step of the machine preserves the configuration element. -/
+/-- One step of the machine preserves the configuration element. -/
 theorem configElem_eq_of_step (M : Minsky.Machine K N) {c d : Minsky.Cfg K N}
     (h : M.Step c d) : configElem M c = configElem M d :=
   Forward.configElem_eq_of_step_of_abelian M (T := Forward.xSub M) (Forward.xSub_commute M)
     (Forward.kLet_x_mem M) h
 
-/-- KMS Theorem `tmm`(b), "only if": equivalent configurations have equal configuration
-elements in `G(M)`. -/
+/-- KMS Theorem 4.3(b), the direction from the machine to the group: equivalent configurations
+have equal configuration elements in `G(M)`. -/
 theorem configElem_eq_of_equiv (M : Minsky.Machine K N) {c d : Minsky.Cfg K N}
     (h : M.Equiv c d) : configElem M c = configElem M d := by
   have key : ∀ c d : Minsky.Cfg K N, Relation.EqvGen M.Step c d →

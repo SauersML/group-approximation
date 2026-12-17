@@ -6045,6 +6045,7 @@ import GroupApproximation.Manuscript.NonMFNotes.Full.LiteralDecidable.Forward
 import GroupApproximation.Manuscript.NonMFNotes.Full.ExactnessCStar.WeightKernel
 import GroupApproximation.Manuscript.NonMFNotes.Full.Kharlampovich.Forward.ConfigBasic
 import GroupApproximation.Manuscript.NonMFNotes.Full.Kharlampovich.Forward.ConfigStep
+import GroupApproximation.Manuscript.NonMFNotes.Full.Kharlampovich.Forward.Endpoint
 import GroupApproximation.Manuscript.SimpleKazhdanSofic.Full.A2Thom.LEFBound
 import GroupApproximation.Manuscript.SimpleKazhdanSofic.Full.A2Thom.LEF
 import GroupApproximation.Manuscript.NonMFNotes.Full.RCFDecision.Chain
@@ -6702,6 +6703,7 @@ import GroupApproximation.Manuscript.NonMFNotes.Full.TWWKK.StabMatEmbed
 import GroupApproximation.Manuscript.NonMFNotes.Full.TWWSchafhauser.ObstructionExtInverseDilationAssembly
 import GroupApproximation.Manuscript.NonMFNotes.Full.TWWSchafhauser.ObstructionExtInverseLiftForm
 import GroupApproximation.Manuscript.NonMFNotes.Full.Kharlampovich.Solvable.Closure
+import GroupApproximation.Manuscript.NonMFNotes.Full.Kharlampovich.Solvable.ConjCommute
 import GroupApproximation.Manuscript.SimpleKazhdanSofic.Full.LVUnivLocK2.B5Transfer
 import GroupApproximation.Manuscript.SimpleKazhdanSofic.Full.LVUnivLocK2.B5Canonical
 import GroupApproximation.Manuscript.NonMFNotes.Full.Kharlampovich.Solvable.QuotientSolvable
@@ -6781,6 +6783,7 @@ import GroupApproximation.Manuscript.NonMFNotes.Full.TWWSchafhauser.ExtensionAbs
 import GroupApproximation.Manuscript.NonMFNotes.Full.TWWKK.QalgStabMuAux
 import GroupApproximation.Manuscript.NonMFNotes.Full.TWWKK.QalgStabMuCore
 import GroupApproximation.Manuscript.NonMFNotes.Full.TWWKK.QalgStabMuLaws
+import GroupApproximation.Manuscript.NonMFNotes.Full.TWWKK.StabMap
 import GroupApproximation.MeasureFreeFactor.Chains
 import GroupApproximation.MeasureFreeFactor.Converse
 import GroupApproximation.MeasureFreeFactor.Estimate
