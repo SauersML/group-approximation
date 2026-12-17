@@ -31,8 +31,9 @@ The radical is the literal natural-dimension corona radical
 
 What this file does **not** supply is the input group: a finitely presented MF
 group with undecidable word problem.  The manuscript takes Kharlampovich's
-solvable group and gets MF from Tikuisis--White--Winter.  Neither is in the
-repository, so the fixed-group theorem is not closed here.  Its generic part,
+solvable group and gets MF from Tikuisis--White--Winter.  The group is in the
+library (`Kharlampovich.WordProblem`), but not a proof that it is MF, so the
+fixed-group theorem is not closed.  Its generic part,
 `radicalMembership_undecidable_of_mfFactor`, is a theorem about the concrete
 properties of `c` it assumes, and it is audited as a conditional statement.
 
@@ -291,7 +292,8 @@ radical-membership algorithm for `U` would decide the word problem of `A`."
 
 The two hypotheses are the concrete properties of the input code.  Producing a
 code satisfying both is the Kharlampovich + Tikuisis--White--Winter input of the
-printed proof, which is not in the repository. -/
+printed proof.  Kharlampovich's half is proved in `Kharlampovich.WordProblem`; that
+the group is MF is not proved in the library. -/
 theorem radicalMembership_undecidable_of_mfFactor (c : PresentationCode)
     (hMF : IsOperatorMF (Carrier c)) (hWP : ¬ ComputablePred (WordProblem c)) :
     ¬ ComputablePred (RadicalWordAt (fixedRadicalCode c)) := fun h ↦

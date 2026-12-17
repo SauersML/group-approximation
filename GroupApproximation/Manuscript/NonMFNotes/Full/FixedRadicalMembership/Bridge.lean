@@ -7,7 +7,7 @@ import GroupApproximation.Meta.AxiomGuard
 
 Manuscript `non_mf_group_notes.tex`, `thm:fixed-radical-membership`:
 
-> "There is a finitely presented non-MF group `U` for which membership in
+> "There is one fixed finitely presented non-MF group `U` for which membership in
 > `Res_MF(U)` is undecidable."
 
 The radical-word predicate of `thm:mf-radical-arithmetic` is
@@ -17,11 +17,14 @@ definition, the predicate `RadicalWordAt` of
 theorem proved there is restated here in exactly the shape of the fixed-group
 statement.
 
-The input group -- a finitely presented MF group with undecidable word problem
-(Kharlampovich's solvable group, MF by Tikuisis--White--Winter) -- is not in the
-repository.  `notesFixedRadicalMembership_of_mfFactor` therefore takes the two
-concrete properties of an input code `c` as hypotheses; it is not the closed
-theorem, and no closed form is stated.
+The input is a finitely presented MF group with undecidable word problem.  The
+printed proof takes Kharlampovich's solvable group, which is MF by
+Tikuisis--White--Winter.  The group is in the library (`Kharlampovich.WordProblem`);
+that it is MF is not proved there.  `notesFixedRadicalMembership_of_mfFactor`
+therefore takes the two concrete properties of an input code `c` as hypotheses; it
+is not the closed theorem, and no closed form is stated.
+`FixedRadicalMembership.FromAmenable` derives the printed statement from one
+assumption, that countable amenable groups are MF.
 -/
 
 namespace GroupApproximation.Full.NN03

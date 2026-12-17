@@ -20,6 +20,7 @@ import GroupApproximation.Manuscript.NonMFNotes.Full.FixedRadicalMembership.Retr
 import GroupApproximation.Manuscript.NonMFNotes.Full.Gstar.A5Relation
 import GroupApproximation.Manuscript.NonMFNotes.Full.Gstar.Approximation
 import GroupApproximation.Manuscript.NonMFNotes.Full.Gstar.WreathStar
+import GroupApproximation.Manuscript.NonMFNotes.Full.Kharlampovich.DerivedLengthThree
 import GroupApproximation.Manuscript.NonMFNotes.Full.Kharlampovich.SolvableAmenable
 import GroupApproximation.Manuscript.NonMFNotes.Full.LiteralCertificate.Classification
 import GroupApproximation.Manuscript.NonMFNotes.Full.LiteralCertificate.Semantics
@@ -81,8 +82,8 @@ less than the printed claim, and the docstring names the missing clause and
 the lane that is working on it.  No clause is supplied as a hypothesis.
 
 Every numbered claim has at least one entry.  Three are PARTIAL:
-* `thm:fixed-radical-membership`: only the retraction clauses and the
-  conditional shape;
+* `thm:fixed-radical-membership`: the retraction clauses, the conditional shape and
+  Kharlampovich's group; that this group is MF (Tikuisis--White--Winter) is missing;
 * `thm:exact-mf-residual`: the entries here give only the equivalence with
   `IsOperatorMF TerminalAmalgam`; the whole theorem is
   `GroupApproximation.Full.NN01b.notesExactMFResidual` in `ExactResidualMF/Endpoint.lean`;
@@ -358,8 +359,9 @@ alias notes_thm_mf_radical_word_semantics_literal := GroupApproximation.Full.NN0
 /-! ## `thm:fixed-radical-membership` (tex l.1370) -/
 
 /-- `thm:fixed-radical-membership` (`non_mf_group_notes.tex` l.1370): PARTIAL: the closed
-package of the retraction clauses; the closed theorem still needs a finitely presented MF
-group with undecidable word problem (NN03b, NN03c). Alias of
+package of the retraction clauses; the closed theorem still needs that Kharlampovich's group
+is MF. From the assumption that countable amenable groups are MF it is proved in
+`FixedRadicalMembership/FromAmenable.lean`, which has no entry here. Alias of
 `GroupApproximation.Full.NN03.notesFixedRadicalMembershipClauses`. -/
 alias notes_thm_fixed_radical_membership_clauses := GroupApproximation.Full.NN03.notesFixedRadicalMembershipClauses
 
@@ -369,8 +371,14 @@ objects, not input binders). Alias of
 `GroupApproximation.Full.NN03.notesFixedRadicalMembership_of_mfFactor`. -/
 alias notes_thm_fixed_radical_membership_of_mfFactor := GroupApproximation.Full.NN03.notesFixedRadicalMembership_of_mfFactor
 
+/-- `thm:fixed-radical-membership` (`non_mf_group_notes.tex` l.1370): the group of the proof,
+"Kharlampovich's finitely presented solvable group of derived length three with undecidable
+word problem". Alias of
+`GroupApproximation.Full.Kharlampovich.exists_presentation_derivedLength_three_wordProblem_undecidable`. -/
+alias notes_thm_fixed_radical_membership_kharlampovich := GroupApproximation.Full.Kharlampovich.exists_presentation_derivedLength_three_wordProblem_undecidable
+
 /-- `thm:fixed-radical-membership` (`non_mf_group_notes.tex` l.1370): the proof step "it is
-amenable": every solvable group is amenable (Kharlampovich's group itself is lane NN03b).
+amenable": every solvable group is amenable.
 Alias of `GroupApproximation.Full.Kharlampovich.isAmenable_of_isSolvable`. -/
 alias notes_thm_fixed_radical_membership_solvable_amenable := GroupApproximation.Full.Kharlampovich.isAmenable_of_isSolvable
 
