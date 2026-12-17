@@ -1,0 +1,64 @@
+---
+rg: 2
+id: talagrand-many-small-sets-status
+kind: claim
+root: true
+title: "Status, December 2026: of the conjectures in Talagrand's 'Are many small sets explicitly small?' nearly all are settled; the domination conjecture 8.5 and Problem 10.2 are the main ones left"
+---
+
+**A status page, not a theorem of ours.** It goes through every conjecture and problem of Michel Talagrand, *Are many small sets explicitly small?*, STOC 2010, pages 13–36: https://michel.talagrand.net/prizes/small.pdf (DOI 10.1145/1806689.1806693). The numbers are those of this file; the ACM version numbers some items of section 7 differently. It has no route on purpose.
+
+Talagrand's own list of 2026, *The Status of my favorite problems*, https://michel.talagrand.net/Korea2b.pdf, covers several of them. "Read" below means that we read the statement in the source. We checked no proof of others. "No answer found" means just that: web searches and the titles of OpenAI's papers, on 16 December 2026, and no systematic search of arXiv.
+
+## Words
+
+`μ_p` is the law of a random subset `X` of a finite set `S` that contains each point with probability `p`, independently. A family is **`p`-small** if there are sets `I` with `Σ p^|I| ≤ 1/2` such that each member contains one of them; **weakly `p`-small** is the same with fractional weights. A law `ν` on subsets is **`δ`-spread** if a random set `J` with law `ν` satisfies `P(I ⊂ J) ≤ δ^|I|` for all `I`. `T_α ν` is the law of `J` after each point was kept with probability `α`, independently. One law **dominates** another if the two random sets can be coupled so that the first always contains the second.
+
+## The table
+
+| Number | Question, in short | Status | Who |
+|---|---|---|---|
+| 2.1, 3.3 | A balanced set of large Gauss measure: does a bounded number of summands contain a large convex set? | **Yes** | Hua, Song, Tudose, [arXiv:2605.10908](https://arxiv.org/abs/2605.10908) (2026), after Song, [arXiv:2602.22342](https://arxiv.org/abs/2602.22342): `5(A+A+A)` is enough. A new posting by Ercan, [arXiv:2609.38228](https://arxiv.org/abs/2609.38228), claims that the factor 5 can go. Two summands are not enough (Talagrand). Taken from Talagrand's list. |
+| 3.1 | Ultimate Matching Conjecture | **Yes, claimed**, for finite exponents | Goldman, Grotto, Trevisan, *The Ultimate Matching Theorem*, [hexagonmath 2611.00294](https://hexagonmath.org/2611.00294v1) (November 2026); by the authors' account the solution comes from GPT-6. The exponents `(2, ∞)` and `(∞, 2)` are excluded. Known to us at second hand. Whether one constant serves all exponents, as the 2010 wording asks, we could not see. |
+| 5.2, 5.3 | Is a mixture of two simple bounds the only reason for a small `E sup_J card(J ∩ X)`? | **Yes** with a threshold for each covering set; with one threshold for all of them see our example | The first is a case of 5.7 (Park and Pham). The example is `core-with-petals-and-selector-cover-thresholds`; its proof was read by a second AI agent. |
+| 5.4 | Bernoulli conjecture | **Yes** | Bednorz and Latała, *On the boundedness of Bernoulli processes*, Annals of Math. 180 (2014), 1167–1203, [arXiv:1305.4292](https://arxiv.org/abs/1305.4292) |
+| 5.7, 6.4, 6.8 | Selector processes: is the event of a very large supremum `p`-small? | **Yes** | Park and Pham, [arXiv:2204.10309](https://arxiv.org/abs/2204.10309), Annals of Math. 199 (2024), 1293–1321. Sharp form: Pham, [arXiv:2412.03540](https://arxiv.org/abs/2412.03540) (read) |
+| 6.3 | Does weakly `p`-small imply `(p/L)`-small? | **Yes** | OpenAI, 23 September 2026: `expectation-thresholds-are-equivalent`. Earlier, with losses: Pham, [arXiv:2412.03540](https://arxiv.org/abs/2412.03540); Park, [arXiv:2609.14681](https://arxiv.org/abs/2609.14681) |
+| 7.1 | Discrete convexity: are the sets that `q` members of a likely family do not cover `p`-small? | **Yes** | OpenAI, 23 September 2026, with `q = 2^75`; their list names a Lean proof: `talagrand-discrete-convexity-conjecture-holds`. (arXiv:2511.17336 has been withdrawn by its authors.) |
+| 7.2 | The same, weakly `p`-small | **Yes**, with two members | Chen Li, [arXiv:2609.08967](https://arxiv.org/abs/2609.08967) (September 2026) |
+| 7.3, 7.9, 7.12 | Does `μ_p` dominate `T_α ν` for `p`-spread `ν` and one fixed `α`? | **Yes** | Fang and Wang, [arXiv:2609.18458](https://arxiv.org/abs/2609.18458) (read), with the method of Chen Li's paper: `μ_p` dominates `T_α ν` for `δ`-spread `ν` when `αδ(1-p) ≤ p(1-α)` |
+| 8.1 | Kahn–Kalai conjecture | **Yes** | Park and Pham, J. Amer. Math. Soc. 37 (2024), 235–243 |
+| 8.2, 8.3 | Fractional Kahn–Kalai; spread families | **Yes** | Frankston, Kahn, Narayanan, Park, Annals of Math. 194 (2021), 475–495 |
+| 8.4 | Precise form of 8.3: how much of some member is covered at density `p ≥ δ`? | **Yes** | It follows from Pham's Theorem 1.4; the few lines are below |
+| **8.5** | Domination with `α` close to 1 | **No answer found** | See below |
+| 9.1 | Multiplicative form of 7.9 | **Yes** | Park and Talagrand, [arXiv:2609.33644](https://arxiv.org/abs/2609.33644) (read); by their account the proof was found by GPT-6 |
+| 9, remark | 9.1 in the range of 8.5 | **No answer found** | Stronger than 8.5 |
+| **10.2** | One polynomial bound for all increasing families; implies 8.5 | **No answer found** | |
+| 10.6, remark | Is the best constant for the family `{S}` equal to 1? | **No answer found** | A small question |
+| 10.9 | 10.2 for the families "at least `k` points" | **No answer found** | A test case |
+
+## 8.4 from Pham's theorem
+
+*Conjecture 8.4.* All sets of the family `B` have `m` points, and `B` carries a `δ`-spread law. Then for `p ≥ δ`, `E sup_(I in B) |X ∩ I| ≥ m (1 - L exp(-p/(Lδ)))`.
+
+The family `B` is not `δ`-small: from a cover by sets `I` with `Σ δ^|I| ≤ 1/2` we would get `1 ≤ Σ ν(J contains I) ≤ 1/2`. Pham's Theorem 1.4 has a universal constant `C`. With the weights `1/m` on the points of each member it says: for whole `s ≥ 1`, at density `Csδ`, with probability at least `1 - 2^(-s-1)`, some member has at least `(1 - 2^(-s)) m` of its points in `X`. Take `s = floor(p/(Cδ))`. If `s ≥ 1`, the expectation is at least `m (1 - 2·2^(-s)) ≥ m (1 - 4·2^(-p/(Cδ)))`. If `s = 0`, the claimed bound is negative as soon as `L ≥ max(C, 3)`. So 8.4 holds with some universal `L`.
+
+## What is left: Conjecture 8.5
+
+There should be a universal `L` such that for `0 < p < 1/2`, every `δ > 0` and every `δ`-spread `ν`,
+
+`μ_p` dominates `T_α ν` whenever `1 - α ≥ (1-p)^(1/(Lδ))`.
+
+In words: to cover all but a share `e^(-s)` of a `δ`-spread random set, a density of about `sδ` should be enough, in the strong sense of a coupling, and with no dependence on the size of `S`. For `α ≤ 1/2` this follows from the theorem of Fang and Wang. For `α` near 1 their condition needs a density of about `e^s δ`. The conjecture would contain the theorem of Frankston, Kahn, Narayanan and Park.
+
+A relative is Conjecture 4.1 in Tran, [arXiv:2609.20546](https://arxiv.org/abs/2609.20546), where noise is added instead of points being removed. We found no proof of that one either. OpenAI's paper on the second Kahn–Kalai conjecture (24 September 2026) gets around both with a covering theorem for trees.
+
+## Attempts
+
+None of this is a result. It says where simple roads to 8.5 stop. Put `1 - α = e^(-s)`.
+
+- **What is easy.** The case of bounded `s` is known. For a fixed `ν` and `s → ∞` it follows from Jensen's inequality.
+- **A signed kernel in one step**, as in the proofs for bounded `s`. The `L^2` norms, and also the `L^r` norms with `r = 1 + 1/s`, grow too fast for large `s`. The family "at most `n` points" already shows it.
+- **Many small steps, each of which removes a share of `J` and leaves a spread remainder.** In infinitely small steps this does not work. A set `J` that contains exactly one of about `δ^(-k)` disjoint blocks of `k` points, and rarely many blocks and one more point, is an obstacle. With steps of constant size we have neither a proof nor a counterexample. A proof would give 8.5.
+- **Planting `J` in the noise and drawing it again** from the conditional law. The remainder need not be spread: the union can betray a special point of `J` through the region in which the rest of `J` lies.
+- **Problem 10.2 from the dual side.** It asks whether, for every positive measure `λ` on vectors `t ≥ 0` with `∫ t^I dλ ≤ (γq)^I` for all nonempty `I`, the integral of `F(t) = -log P(X_t avoids the family)` is at most `γ F(q)`. Here `X_t` contains the point `i` with probability `1 - exp(-t_i)`. We have not found a counterexample, and have hardly looked for one.
