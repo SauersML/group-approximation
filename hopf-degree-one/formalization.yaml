@@ -187,8 +187,9 @@ status:
   scope: >-
     DegreeOneSelfMap/Challenge.lean states four theorems, and DegreeOneSelfMap/Solution.lean proves them
     from the other modules of the package. Not formalized: anything about maps that are injective on the fundamental
-    group, and anything about dimensions below 10. This
-    arrangement of the files has not been built yet.
+    group, and anything about dimensions below 10. The
+    Lean files were built and checked in commit cf2f597aa, run 49952919896 of GitHub Actions; after it
+    only texts changed.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
