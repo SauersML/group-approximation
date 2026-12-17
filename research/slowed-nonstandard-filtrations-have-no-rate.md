@@ -1,0 +1,40 @@
+---
+rg: 2
+id: slowed-nonstandard-filtrations-have-no-rate
+kind: claim
+title: "A dyadic filtration that is not standard, slowed down and filled up with independent bits, cannot be matched with the standard one at a rate given in advance; with the skew products of amenable group actions that belong to it"
+distinct_from:
+  no-rate-for-nested-finite-equivalence-relations: "That page has an explicit pair on {0,1}^N with the same union, a continuum of hierarchies and actions that are pairwise far apart, and uses no filtration that is not standard. This page gets the existence of such a pair from Vershik's example of 1970, in one page, and for every filtration that is not standard."
+---
+
+**Status, 2026-12-16.** Proved in `slowed-nonstandard-filtrations-have-no-rate-proof`. Statement and proof were written by an AI agent and read by others. No human expert has checked them.
+
+**Short from Vershik 1970, shown here in the form needed for group actions.** The example, and the reason why it is not standard, are A. M. Vershik's. Only the consequence for rates is added here. We found no earlier place where it is drawn.
+
+Hierarchies, the standard hierarchy `𝓔`, matches and rates are defined in `no-rate-for-nested-finite-equivalence-relations`. An ergodic dyadic hierarchy is *standard* if some isomorphism carries `F_n` to `E_n` for all `n`.
+
+**Theorem.** *Let `𝓖` be an ergodic dyadic hierarchy on `Y` that is not standard. Let `f` be a rate, and `u_0 = 0`, `u_(k+1) >= f(f(u_k + 1))` with `u_k - k -> ∞`. On `Y × {0,1}^ℕ` let `F_0` be equality and*
+
+    F_n = G_(k+1) × E_(n-k-1)      for u_k < n <= u_(k+1).
+
+*Then `𝓕` is an ergodic dyadic hierarchy, and no match of `𝓕` and `𝓔` has the rate `f`.*
+
+The numbers `u_k` depend on `f` only, not on `𝓖`. If `𝓖` is standard, then so is `𝓕`.
+
+**Actions.** Let `Λ` be the direct sum of countably many groups of order 2, and `A` an alphabet with 4 letters of equal weight. For numbers `u_k` as above let `π: Λ -> Λ`, `π(s)_k = s_(u_k)`. Let `S_0` be a free action, on `{0,1}^ℕ`, of an infinite, finitely generated amenable group `Γ` that has the orbits of `E_∞`. Then
+
+    T_γ (x,ω) = ( S_0,γ x,  π(S_0,γ x - x) ω )      on {0,1}^ℕ × A^Λ
+
+is a free ergodic action of `Γ`. *For every rate `g` the numbers `u_k` can be chosen such that no orbit equivalence of `T` and `S_0` satisfies the bound with `g` in the theorem for actions of `no-rate-for-nested-finite-equivalence-relations`. If `S_0` has entropy 0, then so has `T`.*
+
+So `T` is a skew product of `S_0` with a Bernoulli shift, and it reads the coordinates of `x` only at the sparse places `u_k`.
+
+## What was known
+
+- Dyadic filtrations that are not standard, and the criterion for standardness, are due to A. M. Vershik (*Decreasing sequences of measurable partitions and their applications*, 1970). In his survey ([arXiv:1705.06619](https://arxiv.org/abs/1705.06619), Section 6.2) he writes that this paper treats Bernoulli actions of the direct sum of groups of order 2 too, and that the reason is a count: the dyadic tree has too few automorphisms. A. M. Stepin (*On entropy invariants of decreasing sequences of measurable partitions*, 1971) observed that the entropy of such an action is an invariant of the filtration. We have not seen these two papers. The count is written out in the proof for completeness.
+- That slowing down does not change whether a filtration is standard is Lemma 10 of G. Ceillier and C. Leuridan, [arXiv:1208.0110](https://arxiv.org/abs/1208.0110).
+- For the question about actions and its first answer see `no-quantitative-ornstein-weiss-theorem`.
+
+## What is not claimed
+
+The explicit map `ψ` of `{0,1}^ℕ`, the levels with `F_N = E_N`, the continuum of objects that are pairwise unmatched, and the explicit homeomorphism of the Cantor set are not obtained in this way. For them see `no-rate-for-nested-finite-equivalence-relations` and `uniqueness-theorems-without-a-rate`.
