@@ -2,40 +2,33 @@
 rg: 2
 id: ghosts-bound-the-rokhlin-supremum-proof
 kind: route
-title: Beside the absorbed factor and a cheap coin, the die partition can be coded with less than its entropy
+title: Beside the absorbed action and independent labels, store the letters of disjoint windows together, which costs less than h per site
 target: ghosts-bound-the-rokhlin-supremum
 requires:
   - seward-per-group-rokhlin-entropy-of-bernoulli-shifts
-  - seward-rokhlin-entropy-subadditivity
   - bernoulli-entropy-or-paradox
 ---
-`R(X)` is Rokhlin entropy and `R(X | F)` its relative form: the infimum of `H(b | F)` over the countable partitions `b` that generate `X` together with the factor `F`. For finite `h`, `R(B_h) = min(h, s(G))`.
+`R` is Rokhlin entropy, `H` Shannon entropy. `R(W | F)` for a factor `F` of `W` is the infimum of `H(b | F)` over the partitions `b` that generate `W` together with `F`.
 
-Suppose `s(G) > h + t`. Choose `c > 0` with `h + t + c <= s(G)`.
+**Proof of the theorem.** Suppose that `h <= s(G)`. Let `B_h = A^G` with `H(A) = h`, and let `z(g)`, `g` in `G`, be the letters of the right side of `X x B_h = B_h`. So `z` is a function of the point of `X x B_h` and determines it. The `z(g)` are independent with entropy `h`. Let `U = (U(g))` be independent labels,
+uniform in `[0,1]`, independent of `X x B_h`.
 
-**A lower bound.** `B_(h+t+c) = B_h x X x Y x B_c`, where `X x Y = B_t`. By subadditivity over the factor `X x Y x B_c = B_(t+c)`,
+*The true price.* `X` is a factor of `X x B_h = B_h`. So `X x [0,1]^G` is a factor of a Bernoulli shift, so it is weakly contained in every free action (Abert and Weiss). `B_h` is free. By Seward (arXiv:1602.06680, Theorem 1.2) and his formula
 
-    h + t + c = R(B_h x X x Y x B_c) <= R(X x Y x B_c) + R(B_h x X x B_c | X x B_c) = t + c + R(B_h x X x B_c | X x B_c).
+    R(X x B_h x [0,1]^G | X x [0,1]^G) = R(B_h) = min(h, s(G)) = h.                                    (1)
 
-Under `B_h x X = B_h` the factor `X` on the left becomes a factor `D` of `B_h`, not a point. Put `D' = D x B_c`, a factor of `B_h x B_c`. So
+*A window that depends on `X`.* If `z` on `K` were independent of `X` for every finite `K` in `G`, then `z` would be independent of `X`. But `X` is a function of `z`, so `X` would be a point. So there is a finite `K` such that `z` on `K` is not independent of `X`. We may enlarge it, so let `1` be in `K`. Then
+`H(z on K | X) < |K| h`. The process is stationary, so the same holds with the same value for each `gK`.
 
-    (1)   R(B_h x B_c | D') >= h.
+*A cheaper code.* Call `g` *chosen* if `U(g) < U(g')` for all `g' != g` such that `gK` and `g'K` meet. There are finitely many such `g'`, so `g` is chosen with a probability `v > 0`. The sets `gK` with `g` chosen are disjoint. So a site lies in their union with probability `v |K|`. Let `b(g)` be
+- the word of `z` on `gK`, if `g` is chosen;
+- a blank, if `g` is not chosen and lies in `g'K` for a chosen `g'`;
+- `z(g)`, in all other cases.
 
-`G` acts freely on `D'`, because it does on `B_c`.
+From `U` and `b` one reads `z`, and so the point of `X x B_h`. So `b` generates together with `X x [0,1]^G`. Which case holds is a function of `U`, and `U` is independent of `(X, z)`. Hence
 
-**A cheaper code** (Seward's argument, https://arxiv.org/abs/1501.03367, Theorem 3.3 and Corollary 3.4). Let `a` be the partition of `B_h` by the symbol at the identity; `H(a) = h`, and `a` with its translates generates `B_h`. `B_c` is independent of `B_h`, so conditioning on `D'` is the same as conditioning on `D` for sets in `B_h`.
+    H(b(1) | X, U) <= v H(z on K | X) + (1 - v |K|) h < v |K| h + (1 - v |K|) h = h.
 
-- If `a` is not independent of `D`, then `H(a | D') = H(a | D) < h`, and `a` generates together with `D'`. This contradicts (1).
-- So `a` and all its translates are independent of `D`. For finite `F` in `G` let `a^F` be the join of the translates of `a` that records the symbols at the places of `F`. Some finite `F`, which we may take to be symmetric and to contain the identity, has `a^F` not
-  independent of `D`, because the `a^F` generate `B_h` and `D` is not a point. Put `d(x) = |F| h - H(a^F | D)(x)`, where `H(. | D)(x)` is the entropy of the conditional law at `x`. Then `d >= 0`, and `d > 0` on a set of positive measure.
-- As `G` acts freely on `D'`, there is a `D'`-measurable set `M` of positive measure on which `d > 0` and such that the translates `fM`, `f` in `F`, are disjoint. Let `b` be the partition that records at a point of `M` the whole pattern `a^F`, records nothing at the
-  other points of the union of the `fM`, and records `a` elsewhere. The set `M` is known to `D'`, so `b` and `D'` together recover `a`, and hence generate. And
+This contradicts (1). []
 
-      H(b | D') = h (1 - |F| measure(M)) + integral over M of (|F| h - d) = h - integral over M of d < h.
-
-  This contradicts (1).
-
-So `s(G) <= h + t`. With `Y = B_h` we have `X x Y = B_h`, that is `t = h`.
-
-**Consequences.** A ghost is an action `X` as in the theorem, so an infinite `s(G)` excludes ghosts. If `B_h = B_h' x Z` with `h < h'`, then `B_(h'-h) x Z` is a ghost, absorbed by `B_h`. So `s(G) <= 2h` for every height `h` of a paradox, and if there is no
-ghost there is no paradox, so an additive entropy exists. For sofic groups `R(B_h) = h` for all finite `h`, so `s(G)` is infinite. If `ST = 1 != TS` in `M_n(F[G])`, then `x -> (Sx, qx)` with `q = 1 - TS` shows that `B_h` absorbs `q(F^G)^n` for `h = n log|F|`. []
+**The consequences.** The first and the second need no more proof; for `ST = 1 != TS` the absorption `X x B_h = B_h` with `h = n log|F|` is in `stable-finiteness-failure-is-algebraic-bernoulli-absorption`. For the third let `B_h = B_h' x Z` with `h < h'`, and `a = h' - h`. Then `B_h = B_h x (B_a x Z)`, so `B_h` absorbs `B_a x Z`, which is not a point. So `s(G) < h`. []
