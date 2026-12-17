@@ -19,7 +19,8 @@ either. So the theorem applies to every locally compact group. Nothing is assume
 actions depend on `g`, and `(X, μ)` is an arbitrary probability space.
 
 **Two limits.**
-* The laws of the actions are assumed at every point of `X`, not only at almost every point.
+* The laws of the actions are assumed at every point of `X`. For laws that hold only at almost every
+  point see `GroupApproximation.BergelsonMeans.AlmostEverywhere`.
 * The question does not say on which side the mean is invariant. The first theorem is about means
   with `m (φ (a * ·)) = m φ`; the algebra of the question is closed under these translations. For
   `k ≥ 2`, nothing is said about means on this algebra that are invariant only under

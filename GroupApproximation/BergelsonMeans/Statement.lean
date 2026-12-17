@@ -21,7 +21,8 @@ author's page, which has the page numbers 28-30):
 
 This file has the definitions that are needed to state the question. They do not use a topology on
 `G`. The answer is in `GroupApproximation.BergelsonMeans.AllGroups`, and the case of countable
-groups, on which it rests, in `GroupApproximation.BergelsonMeans.Main`.
+groups, on which it rests, in `GroupApproximation.BergelsonMeans.Main`. The same answer for actions
+whose laws hold only almost everywhere is in `GroupApproximation.BergelsonMeans.AlmostEverywhere`.
 
 * The actions are numbered from `0`: `T 0, ..., T (k - 1)` are the `T^(1), ..., T^(k)` above.
 * The actions are fixed, and the functions `f_i` vary, as in the question.
