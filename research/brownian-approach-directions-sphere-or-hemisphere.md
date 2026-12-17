@@ -33,6 +33,44 @@ Nothing else is assumed about `D`.
 
 No conformal maps and no regularity of the boundary are used.
 
+## Other processes: what is robust, and what is not
+
+Let `d ≥ 3`, and let `X` now be the diffusion of `L = div(a∇)`, where `a(x)` is a symmetric matrix with measurable entries and `|ξ|²/Λ ≤ a(x)ξ·ξ ≤ Λ|ξ|²` for a fixed `Λ`. The theorem splits into two layers.
+
+**Remark 1 ("all directions, or a Lipschitz graph" is robust).** The addition above holds for every such `L`: almost surely on `{τ < ∞}`, `A` is the whole sphere, or the path ends in a domain `W` above a Lipschitz graph and leaves `W` and `D` at the same moment. In the second case `A` is a closed half sphere if the graph has a tangent plane at almost every exit point of `X` from `W`. This is so whenever Dahlberg's theorem holds for `L`.
+
+**Remark 2 ("half" is not).** For some `L` of this kind and some domain above a Lipschitz graph, `A` is almost surely exactly three quarters of the sphere. Every share strictly between one half and the whole occurs in this way.
+
+*Why Remark 1 holds.* Sections 0 to 5 of the proof page use four things: continuous paths with the strong Markov property; a Green function between two multiples of `|x-y|^(2-d)`, also from below inside balls, so that hitting chances are comparable to Newtonian capacity; a fixed chance to follow a tube whose width is comparable to its length; and the continuity of harmonic functions. For `L` these are classical (Littman, Stampacchia and Weinberger; De Giorgi, Nash and Moser), with constants that depend only on `d` and `Λ` and so do not change when one zooms in. The graph in section 6 and section 7 are geometry and Levy's 0-1 law. In Lemma 8 only the tangent plane comes from Dahlberg's theorem.
+
+One step changes, in case (II) of Lemma 3. The place of arrival on the sphere of `b_ℓ` has a bounded density for Brownian motion, and this can fail for `L`. But only the mean of `e(z, Mŝ)` over the arrival law `ν_ℓ` is needed. Let `g` be the Green function of `L`, `R` the hitting time of `b_ℓ` for the motion that is not killed, `z` a point of `b_(ℓ-1)` (`z = y` if `ℓ = 0`), and `x` any point.
+
+* If `|x - y_ℓ| ≥ s_ℓ/4`, then `g(X_R, x) ≤ C s_ℓ^(2-d)`, since `X_R` is far from `x`.
+* If `|x - y_ℓ| < s_ℓ/4`, then `E_z[g(X_R, x); R < ∞] ≤ g(z, x) ≤ C s_ℓ^(2-d)`, since `g(·, x)` is superharmonic for `L` and `z` is far from `x`.
+
+The law `ν_ℓ` is at most `4/c'` times the law of `X_R` when `z` is chosen by `ν_(ℓ-1)`. Integrating over the equilibrium measure for `L` of `F = Γ ∩ closure B(y, (96M² + 2)s_ℓ)`, whose mass is comparable to `cap(F)`, gives the old bound `C s_ℓ^(2-d) cap(F)`, and the proof goes on as before.
+
+*The example for Remark 2.* The idea: choose an operator whose paths leave through a set `E` of length zero, and let the graph change its slope between `+1` and `-1` at ever smaller scales around `E`. The path then sees both slopes again and again.
+
+1. **Operator.** L. Caffarelli, E. Fabes and C. Kenig, [*Completely singular elliptic-harmonic measures*](https://doi.org/10.1512/iumj.1981.30.30067), Indiana Univ. Math. J. 30 (1981), 917-924, construct an `L` as above in the unit disc whose harmonic measure is carried by a set of length zero. A conformal map carries it to the upper half plane. Let `ω` be its harmonic measure there and `E` a null set that carries `ω`. Points have `ω`-measure zero.
+2. **Graph.** Choose open sets `G_1 ⊃ G_2 ⊃ ... ⊃ E` in the line, with `|G_1| < ∞`. For every component `I` of `G_k` take `δ_I ≤ 1/2` such that the two end pieces of `I` of length `δ_I|I|` have together at most `2^-k ω(I)`; then take `G_(k+1)` with `|G_(k+1) ∩ I| ≤ δ_I|I|/k²`. Let `φ' = (-1)^k` on `G_k \ G_(k+1)` and `φ' = 1` outside `G_1`. Then `φ` is 1-Lipschitz. The map `(x,y) → (x, y + φ(x))` carries `L` to an operator of the same kind in `W = {y > φ(x)}` (outside `W` let `a = 1`), whose paths leave `W` over `E`. "Height" is the height above the graph.
+3. **Scales.** Let `r_I = δ_I|I|/k`. Over `I` the graph is within `2r_I/k` of a line of slope `(-1)^k`. By Borel and Cantelli the exit point lies, for all large `k`, over some `I` and not over its end pieces.
+4. **The path comes from above.** Almost surely, for all large `k`, the path is at some time at height `r_I` over a point of a component `I` of `G_k` with distance at least `δ_I|I|/2` from the ends of `I`. Otherwise, after its last visit to height `r_I`, it runs sideways below this height, from a point over `I` at distance `δ_I|I|/2` from an end, over a length `δ_I|I|/2 = k r_I/2`. From a point where such a run can begin the path leaves over `I` with a fixed chance, so it comes to one with chance at most `C ω(I)`; returns are geometric, if a new one is counted only after the path has moved the distance `4r_I`; and a run has chance at most `C e^(-ck)`. The sum over all `I` and `k` is finite.
+5. **Directions.** Let `σ_k` be the first time at such a place. Then `σ_k → τ`. Let `n_+` and `n_-` be the upper normals of lines of slope `+1` and `-1`, and `V` a small closed cap with `v·n_+ > 0` on `V`. For even `k` a thin tube from `X_(σ_k)` in a direction `-v`, `v` in `V`, leads out of `W`, so `X_(σ_k) - X_τ` has its direction in `V` with a conditional chance at least `c(V) > 0`. By Levy's 0-1 law this happens for infinitely many `k`. The same holds for `n_-` and odd `k`. So `A` contains both half circles `v·n_+ ≥ 0` and `v·n_- ≥ 0`. Since `φ` is 1-Lipschitz, `W` contains no other directions seen from an exit point. So `A` is their union, three quarters of the circle.
+6. **Higher dimension.** Take `W × R^(d-2)` with the Laplacian in the new coordinates. The same tubes give the union of two closed half spheres whose normals are orthogonal, three quarters of the sphere. With slopes `±m` in place of `±1` the share is `1/2 + arctan(m)/π`.
+
+For Brownian motion this cannot happen, because by Dahlberg's theorem its paths do not leave through a set of surface measure zero.
+
+**Open question (jumps).** Let `X` be the isotropic stable process of index `0 < α < 2` in an open set `D`. Is `A` almost surely the whole sphere on `{τ < ∞, X_(τ-) = X_τ}`, that is, for continuous exits? (For `α > 1` every exit from the complement of a hyperplane is of this kind.)
+
+The proof above does not answer this. A jump brings the particle into the forbidden cone at a price that is only a power of (way)/(local size), so step 3 of "Why it is true" fails. An attempt that failed, on the event above:
+
+1. Let `r` be the local size at `X_t`. For every direction `v` and every large `L₀` the path jumps from `X_t` to about `X_t + L₀ r v` with a chance bounded below by a number that depends only on `L₀`, `d` and `α`, so it does this at infinitely many scales before `τ`.
+2. If it then dies near `X_t`, the direction `v` occurs in `A`; if it dies near the place of landing, `-v` occurs.
+3. But it can also die somewhere else, and nothing excludes that the places of landing in direction `v` are always full of small obstacles. So no direction is forced.
+
+*Who checked this section.* Remark 1 and the open question are by the author of the proof and were read by another AI agent that had no part in it. The example for Remark 2 was found by that reader and read by the author of the proof. No human expert has checked them. The classical facts are cited from memory, except that the statement of Caffarelli, Fabes and Kenig was read in their paper. Whether Remark 1, Remark 2 or an answer to the question is known has not been searched.
+
 ## What was known
 
 * **C. Bishop**, [*Brownian motion in Denjoy domains*](https://www.math.stonybrook.edu/~bishop/papers/Brown_in_Denjoy.pdf), Ann. Probab. 1992, section 3: for the complement of a closed subset of a hyperplane, cones inside the hyperplane are either all hit or none, at almost every exit point.
