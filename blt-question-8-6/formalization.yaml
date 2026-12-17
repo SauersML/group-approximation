@@ -132,6 +132,18 @@ sources:
       reason why the group here is residually finite, one pattern at a time. The Lean proof shows what it
       needs directly.
 
+  - title: Finite quotients detecting the central involution in lamplighter extensions
+    authors: [Zixuan He]
+    year: 2026
+    type: paper
+    id: https://doi.org/10.5281/zenodo.25182879
+    location: >-
+      Preprint of 14 December 2026
+    relationship: background
+    note: >-
+      Answers Question 5.2 of Bodart, on the smallest finite quotients in which the central element of such a
+      group survives. Only the description was read. Not used in the formal proof.
+
   - title: Residual finiteness properties of some of Halls groups
     authors: [Lukas Vandeputte]
     year: 2025
@@ -333,7 +345,7 @@ acknowledgements: >-
   matrices, Eckhardt and Tatiana Shulman compared both kinds of stability, and Becker, Lubotzky and
   Thom treated the groups of Herbert Abels. The group is similar to groups introduced by
   Anthony Genevois and studied by Francesco Fournier-Facio and Genevois, by Corentin Bodart, who found when
-  they are residually finite, by Michael Chapman, Yotam Dikstein and Alexander Lubotzky, and by Lukas
+  they are residually finite, by Zixuan He, by Michael Chapman, Yotam Dikstein and Alexander Lubotzky, and by Lukas
   Vandeputte, to groups of Philip Hall, and to products of finite groups as used by
   Bernhard H. Neumann and by Jeremie Brieussel and Tianyi Zheng. The LERF part owes ideas to Philip
   Hall, Yves de Cornulier, Roger C. Alperin, Peter Scott, Henry Wilton, David Hilbert and Otto

@@ -71,7 +71,9 @@ A central element `g` is hidden behind another element `e`. Almost actions can f
   ([MathOverflow 394830](https://mathoverflow.net/q/394830); F. Fournier-Facio and A. Genevois, Proc. Amer.
   Math. Soc. 151, 2023). C. Bodart ([2025](https://arxiv.org/abs/2507.13203), Propositions 5.1 and 5.3)
   proved that such a group is residually finite exactly if its pattern is periodic, and that a subgroup of
-  finite index then embeds in the lamplighter group. M. Chapman, Y. Dikstein and A. Lubotzky
+  finite index then embeds in the lamplighter group. How small the finite quotients can be that show the
+  central element is the subject of a preprint of Z. He
+  ([14 December 2026](https://doi.org/10.5281/zenodo.25182879)). M. Chapman, Y. Dikstein and A. Lubotzky
   ([2024](https://arxiv.org/abs/2410.02913), Section 4, with C. Bodart) showed that one of these groups,
   with a pattern that is not periodic, is amenable and not stable; it is not residually finite, so it is not
   LERF. The group here joins infinitely many periodic patterns. L. Vandeputte
@@ -93,7 +95,7 @@ A central element `g` is hidden behind another element `e`. Almost actions can f
 * **Amenability** is due to J. von Neumann (1929), the condition used here to E. Foelner (1955).
 * **Lean 4 and Mathlib,** with the work of all their contributors.
 
-Not opened: the paper of Glebsky and Rivera on almost solutions, Abels, Genevois, Fournier-Facio and
+Not opened: the paper of Glebsky and Rivera on almost solutions, Abels, He, Genevois, Fournier-Facio and
 Genevois, both papers of P. Hall, Neumann,
 Brieussel and Zheng, M. Hall, Mal'cev, de Cornulier, Scott, von Neumann, Foelner, Hilbert, Schreier, and the
 journal version of the paper with the question. They are cited from the other papers or from general
