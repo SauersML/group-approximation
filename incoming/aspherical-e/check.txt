@@ -1,4 +1,4 @@
-# aspherical-e, 2026-12-17 01:28: The universal covering after the exchange of a piece, and the exchange of a conical neighbourhood
+# aspherical-e, 2026-12-17 01:53: The universal covering after the exchange of a piece, and the exchange of a conical neighbourhood
 GroupApproximation.Aspherical.ChamberHomology GroupApproximation.Aspherical.isZero_homology_of_disjoint GroupApproximation.Aspherical.IsSheet.isZero_homology GroupApproximation.Aspherical.isZero_homology_exchange
 GroupApproximation.Aspherical.ChamberLoops GroupApproximation.Aspherical.hol_eq_one_of_generated GroupApproximation.Aspherical.simplyConnectedSpace_exchange
 GroupApproximation.Aspherical.ChamberCover GroupApproximation.Aspherical.isPiece_of_orbits GroupApproximation.Aspherical.IsSheet.isPathConnected_of_cover GroupApproximation.Aspherical.closure_ker_eq_top GroupApproximation.Aspherical.exchange_cover
