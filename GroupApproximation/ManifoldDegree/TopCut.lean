@@ -14,9 +14,9 @@ defined.
   compact and not empty, then `H_k(F) ≠ 0`.  Here `k ≥ 2`.
 * `not_isZero_of_plane`: the same for `F × ℂ`, for a closed connected manifold `F` of dimension
   `k ≥ 2` in a manifold of dimension `k + 2`.
-* `not_isZero_of_exchange`: let `H_{k+1}(M) ≠ 0`, and let `N` be a space that one gets from `M` when
-  the open piece `B` is exchanged for an open piece `B'` with `H_k(B') = 0`.  Then
-  `H_{k+1}(N) ≠ 0`.
+* `not_isZero_of_exchange`: let `H_{k+1}(M) ≠ 0` and `M = A ∪ B`, with `A` and `B` open and both
+  different from `M`.  Let `N` be a space that one gets from `M` when the open piece `B` is
+  exchanged for an open piece `B'` with `H_k(B') = 0`.  Then `H_{k+1}(N) ≠ 0`.
 
 The reason for the first item: a class that comes from an open set `A ≠ M` has local class zero at
 the points outside of `A`, so it is zero.
@@ -192,8 +192,8 @@ theorem not_isZero_inter (hM : HasBalls E M) (hk : 1 ≤ k) (hE : Module.finrank
   exact h₀ (isZero_of_forall_eq_zero fun a ↦
     eq_zero_of_bd_eq_zero hM hk hE hA hB h hA' hB' (Subsingleton.elim _ _))
 
-/-- **Exchange.**  `N` is the union of the open sets `A'` and `B'`, and `e : A ≃ₜ A'` takes `A ∩ B`
-to `A' ∩ B'`. -/
+/-- **Exchange.** `M` is the union of the open sets `A` and `B`, both different from `M`; `N` is
+the union of the open sets `A'` and `B'`, and `e : A ≃ₜ A'` takes `A ∩ B` to `A' ∩ B'`. -/
 theorem not_isZero_of_exchange (hM : HasBalls E M) (hk : 1 ≤ k) (hE : Module.finrank ℝ E = k + 1)
     {A B : Set M} (hA : IsOpen A) (hB : IsOpen B) (h : A ∪ B = Set.univ) (hA' : A ≠ Set.univ)
     (hB' : B ≠ Set.univ) (h₀ : ¬ IsZero (Homology (k + 1) M)) {N : Type} [TopologicalSpace N]
