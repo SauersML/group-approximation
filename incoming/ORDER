@@ -1,4 +1,4 @@
 # Lanes that are built first, in this order, and lanes that are left out for now.
 # Read again before every round. Everything else is built after them, small lanes first.
-first audit-walk aspherical dye aspherical-h7 spectral-interval prime-groups cat-steps aspherical-n aspherical-f multiple-averages aspherical-o fix-schaf aspherical-l aspherical-b
+first audit-walk aspherical-d aspherical dye aspherical-h7 spectral-interval prime-groups cat-steps aspherical-n aspherical-f multiple-averages aspherical-o fix-schaf aspherical-l aspherical-b
 skip orderable-laws
