@@ -7,7 +7,7 @@ distinct_from:
   total-collapse-holds-for-every-matrix-ideal: "That treats groups without any nontrivial hyperlinear quotient. This follows one central element c of order two, in a group that may have many hyperlinear quotients, such as the hotel."
   hotel-with-eleven-moves-has-no-matrix-imitation: "That excludes three rulers for one group. This is the bridge from every ruler of this kind to the average one; together they exclude all of them for that group."
 ---
-**Status.** Complete proof below, written by one AI agent and not yet read by a second reader. So no route is attached.
+**Status.** Complete proof below, written by one AI agent and read by two others, independently of each other; both found it correct (one review is in `research-reviews/`). No human expert has read it, and it is not in Lean.
 
 **In words.** Call some families of matrices *dust*: dust plus dust is dust, dust times anything bounded is dust, and `1` is not dust. "Small in the worst case", "small on average" and "small share of moved cards" are three kinds of dust. This page says that the
 kind does not matter: whoever imitates a group up to some dust and keeps `c` visible, imitates it on average with `c = -1`.
@@ -29,7 +29,9 @@ For `D x D` matrices let `|m|^2 = Tr(m* m)/D`.
 - *sofic:* the same, since for permutation matrices `|m - m'|^2` is twice the share of cards that differ;
 - *MF:* `J` = sequences with `||x_n|| -> 0`.
 
-Other examples: `rank(x_n)/d_n -> 0`; `||x_n||_p -> 0` for a Schatten norm without normalization; `x_n = 0` for all but finitely many `n`.
+Other examples: `rank(x_n)/d_n -> 0`; `||x_n||_p -> 0` for a Schatten norm without normalization; `x_n = 0` for all but finitely many `n` (for infinitely many indices).
+
+**Every norm that rotations do not change** (added by the second reader). Let `N_d` be norms on `d x d` matrices with `N_d(uxv) = N_d(x)` for unitary `u, v`, and `N_d(1) = 1`. The bounded sequences with `N_(d_n)(x_n) -> 0` form such an ideal: a matrix of norm at most `1` is the average of two unitary ones, so `N(axb) <= ||a|| N(x) ||b||`.
 
 **Corollary.** For the group and the element `c` of `hotel-with-eleven-moves-has-no-matrix-imitation`, every homomorphism to `U(A/J)`, for every `J`, sends `c` to `1`. The proof of that theorem shows that 2 is impossible.
 
@@ -43,7 +45,7 @@ Let `p = (1 - h)/2`, a family of projections. If `p` were in `J`, then `f(c) = 1
 
 *Claim.* Let `z >= 0` be in `J` and `e > 0`. Then there is an `i` with `Tr(p_i z_i p_i) < e Tr(p_i)`. In particular `p_i != 0`.
 
-*Proof.* Suppose `Tr(p_i z_i p_i) >= e D_i` for all `i`, where `D_i = Tr(p_i)`. Let `||z_i|| <= C` for all `i`. On the space of `p_i`, of dimension `D_i`, the matrix `p_i z_i p_i` has eigenvalues in `[0,C]` with sum at least `e D_i`. Let `n_i` of them be at least `e/2`. Then
+*Proof.* Suppose `Tr(p_i z_i p_i) >= e D_i` for all `i`, where `D_i = Tr(p_i)`. Let `||z_i|| <= C` for all `i`, with `C > 0`. On the space of `p_i`, of dimension `D_i`, the matrix `p_i z_i p_i` has eigenvalues in `[0,C]` with sum at least `e D_i`. Let `n_i` of them be at least `e/2`. Then
 `C n_i + (e/2) D_i >= e D_i`, so `D_i <= N n_i` for every whole number `N >= 2C/e`. Let `q_i` be the projection to the eigenvectors of these `n_i` eigenvalues. It is `p_i z_i p_i` times a matrix of norm at most `2/e`. So `q = (q_i)` is in `J`. The space of `p_i` is the orthogonal sum of `N` subspaces of
 dimension at most `n_i`, so `p_i = sum_(k <= N) v_(k,i) q_i v_(k,i)*` with `||v_(k,i)|| <= 1`. Hence `p` is in `J`, a contradiction. QED
 
@@ -58,7 +60,7 @@ Let `m_g = p u_g p`. Since `u_g p - p u_g = y'_g/2`, we have `|(1-p) u_g p| <= |
 - `m_c = p h p = -p`, that is, `-1`.
 
 **Repairing.** Write `m_g = w_g r_g` with `w_g` unitary and `r_g = (m_g* m_g)^(1/2)`. Then `|m_g - w_g| = |r_g - 1| <= |r_g^2 - 1| < sqrt e`. We replace `m_g` by `w_g`, with `w_c = -1` and `w_1 = 1`. All products are right up to `6 sqrt e`. If `g^2 = 1`, then `|w_g^2 - 1| < 6 sqrt e`, and replacing each eigenvalue
-of `w_g` by the nearer one of `1` and `-1` moves `w_g` by at most this much, as above. Now it is self-adjoint. So all products are right up to `24 sqrt e`. Let `F` grow through `G` and `e` tend to `0`. This is 2.
+of `w_g` by the nearer one of `1` and `-1` moves `w_g` by at most this much, as above. Now it is self-adjoint. So all products are right up to `24 sqrt e`. For `g` outside `F` put `g^ = 1`. Let `F` grow through `G` and `e` tend to `0`. This is 2.
 
 **2 => 1.** Let `J` be the sequences with `|x_n| -> 0`. Then `f(g)` = class of `(g^)` is a homomorphism and `f(c) = -1 != 1`. QED
 

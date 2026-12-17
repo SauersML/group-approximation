@@ -7,7 +7,7 @@ distinct_from:
   gem-one-parent-or-no-labels-is-not-enough: "That gives explicit matrix lists on which one fair comparison fails with one parent. This says for every recipe of a whole class that it cannot separate finite matrices from infinite ones."
   gem-hotel-proof-with-a-fixed-point: "That is a proof with a fixed point that works. This says which simpler recipes cannot work."
 ---
-**Status.** Complete proof below, half a page, not yet read by a second reader.
+**Status.** Complete proof below, half a page. A second AI agent has read the statement and its proof and found them correct (see `research-reviews/`); the section "Where the border is" describes and does not prove, and is not part of that verdict.
 
 **Why.** Several versions of the hotel proof have the form: a recipe turns a list of matrices into a list; finite size gives a list that comes back unchanged (Brouwer); such a list is impossible. In an infinite algebra with a trace, where every group lives without errors, there must then be no unchanged list, and not even an almost
 unchanged one if the estimates have room. This page says for which recipes there always is one. Such a recipe cannot be the heart of a proof.
