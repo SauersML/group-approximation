@@ -316,7 +316,9 @@ review:
     Lean checked the proof. A separate AI agent compared the Lean statement with the printed question and
     found that it says the same for every d at least 3. An AI agent that had not written them compared the
     files Window.lean and Main.lean in the folder Crowded with the written proof, step by step. Not every
-    file had a second reader. No human expert has reviewed this work.
+    file had a second reader. An AI agent that wrote no part of the package read README.md, this file,
+    Challenge.lean, Solution.lean and ModelTests.lean, but not the proofs in the other files. No human
+    expert has reviewed this work.
 
 alignment:
   namespace: LightRoadNetworks

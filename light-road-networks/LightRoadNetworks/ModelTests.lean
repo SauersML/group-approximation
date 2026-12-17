@@ -92,6 +92,15 @@ example (hab : a ≠ b) : mstLength {a, b} ≠ 0 := by
   rw [mstLength_pair hab]
   exact (dist_pos.2 hab).ne'
 
+/-- No spanning tree of `P` is shorter than `mstLength P`. -/
+example {P : Finset (EuclideanSpace ℝ (Fin d))} (T : SimpleGraph P) (hT : T.IsTree) :
+    mstLength P ≤ ∑ᶠ e ∈ T.edgeSet, edgeLength (Sym2.map Subtype.val e) := by
+  rw [mstLength]
+  refine csInf_le ⟨0, fun l hl ↦ ?_⟩ ⟨T, hT, rfl⟩
+  obtain ⟨T', -, hl'⟩ := hl
+  rw [hl']
+  exact finsum_nonneg fun e ↦ finsum_nonneg fun _ ↦ edgeLength_nonneg _
+
 open Classical in
 /-- The segment between two points is a Steiner spanner of them, for every `ε ≥ 0`. -/
 example {ε : ℝ} (hε : 0 ≤ ε) : IsSteinerSpanner {a, b} {s(a, b)} ε := by
@@ -119,6 +128,44 @@ example (hab : a ≠ b) (ε : ℝ) : ¬ IsSteinerSpanner {a, b} ∅ ε := by
   have h1 := Walk.adj_snd (p := w) (Walk.not_nil_of_ne hab)
   rw [fromEdgeSet_adj, Finset.mem_coe] at h1
   exact Finset.notMem_empty _ h1.1
+
+open Classical in
+/-- It is not enough that `a` and `b` are joined, the way must also be short: if the only way from `a` to `b` leads over a point
+`c` that is too far away, then the network is not a Steiner spanner of `a` and `b`. -/
+example {ε : ℝ} (hab : a ≠ b) (hc : (1 + ε) * dist a b < dist a c) :
+    ¬ IsSteinerSpanner {a, b} {s(a, c), s(c, b)} ε := by
+  intro h
+  obtain ⟨w, hw⟩ := h a (Finset.mem_insert_self a {b}) b (Finset.mem_insert_of_mem (Finset.mem_singleton_self b))
+  -- every walk from `a` to `b` starts with the segment from `a` to `c`
+  have key : ∀ {x y : EuclideanSpace ℝ (Fin d)} (w : (fromEdgeSet (({s(a, c), s(c, b)} :
+      Finset (Sym2 (EuclideanSpace ℝ (Fin d)))) : Set (Sym2 (EuclideanSpace ℝ (Fin d))))).Walk x y),
+      x = a → y = b → dist a c ≤ (w.edges.map edgeLength).sum := by
+    intro x y w
+    induction w with
+    | nil =>
+      intro hx hy
+      exact absurd (hx.symm.trans hy) hab
+    | @cons x v y hxv p _ =>
+      intro hx _
+      have hp : 0 ≤ (p.edges.map edgeLength).sum := by
+        refine List.sum_nonneg fun l hl ↦ ?_
+        obtain ⟨e', -, he'⟩ := List.mem_map.1 hl
+        rw [← he']
+        exact edgeLength_nonneg e'
+      have h0 : 0 ≤ dist x v := dist_nonneg
+      have h1 := hxv
+      rw [fromEdgeSet_adj, Finset.mem_coe, Finset.mem_insert, Finset.mem_singleton, Sym2.eq_iff, Sym2.eq_iff] at h1
+      rw [Walk.edges_cons, List.map_cons, List.sum_cons, edgeLength_mk]
+      rcases h1.1 with (⟨-, h2⟩ | ⟨h2, h3⟩) | (⟨h2, -⟩ | ⟨h2, -⟩)
+      · have h4 : dist x v = dist a c := by rw [hx, h2]
+        linarith
+      · have h4 : dist x v = dist a c := by rw [h2, h3, _root_.dist_comm]
+        linarith
+      · have h4 : dist a c = 0 := by rw [← h2, hx, _root_.dist_self]
+        linarith
+      · exact absurd (hx.symm.trans h2) hab
+  have h1 := key w rfl rfl
+  linarith
 
 open Classical in
 /-- One cannot change from one segment to another where they cross: two segments without a common end point, the first one from
