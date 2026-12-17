@@ -1,6 +1,8 @@
 # Which lanes are built first. All names and patterns in one line count the same; the lane that waits longest goes first
 # there (see SINCE). Whatever fits no line comes after them. Read again for every build.
 # What closes a proof:
-treeable ising-spins rank treeable-*
+treeable rank treeable-* markov-chain
+# Two lists that the PDF workflow of the notes needs; a short build:
+sentence-records
 # The frames, on which many files stand, and what has waited longest without any log:
 *-frame ising-torus ising-t2
