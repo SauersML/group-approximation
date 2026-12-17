@@ -9,7 +9,7 @@ distinct_from:
   ising-plus-boundary-mixes-fast-in-higher-dimensions: "That is the whole question, for every temperature. Here the temperature is low, depending on the dimension."
 ---
 
-**OPEN.** **A written proof exists; nobody but its author has read it.** The draft is `research/artifacts/drafts-1217/cold-ising-mixes-fast-in-every-dimension-draft.md`. It was written by an AI agent. Until a reader has confirmed it, nothing on this page counts as proved.
+**OPEN.** **A reader found five gaps in the written proof (17 December 2026).** They are listed below. The draft is `research/artifacts/drafts-1217/cold-ising-mixes-fast-in-every-dimension-draft.md`. It was written by an AI agent. Until a reader has confirmed it, nothing on this page counts as proved.
 
 **In plain words.** A block of minus spins inside a sea of plus spins should disappear in a time that is a power of its side length. At low temperature this is now known in the plane and in space. The claim is that it holds in every dimension.
 
@@ -25,4 +25,14 @@ distinct_from:
 
 The path in the plane is treated as in `sos-surfaces-without-a-floor-mix-in-polynomial-time-proof` and `cold-ising-plus-boundary-mixes-fast-in-dimension-3-proof`. For dimension 2 the theorem is due to S. Ganguly and R. Gheissari (https://arxiv.org/abs/2611.31180); the use of warm starts and weak Poincaré inequalities is theirs. The description of rigid interfaces by walls is due to R. Dobrushin (1972).
 
-**Status.** The draft was written by an AI agent on 2026-12-17, and nobody else has read it. The search of 2026-12-17 showed no earlier proof: arXiv's own search (32 queries by subject and by author, among them some for all or for higher dimensions), DataCite with the records on Zenodo (8 queries), and web searches. We read the titles, and the abstracts of the closest papers. Not searched: MathSciNet, zbMATH and theses.
+## The gaps
+
+An AI agent that did not write the draft read it by hand. It found nothing against the claim or against the plan of the proof, and it calls all five gaps local. It proposes a repair for each. The repairs are not written out yet. The whole report, with an example for each gap, is `research/artifacts/drafts-1217/cold-ising-mixes-fast-in-every-dimension-draft-review.md`.
+
+1. *Section 3, bound (9).* The number `N^(J)` counts one tall pillar once for every cell near it. So the bound is false as written. Counting each cell once should repair it.
+2. *Lemma 3, bounds (4) and (5).* They lack the number of plaquettes over the cells, and fail near a very tall pillar. The bound should be stated cell by cell.
+3. *Lemma 7, step A.* When a group of walls is removed, more plaquettes can be added on the way than the text says. This happens from dimension 4 on. Moving the sites fibre after fibre should repair it.
+4. *Section 3, "linked".* The condition is too weak: an added group can surround a piece. Lemmas 3, 5 and 7 use that it cannot. A stronger condition is proposed, and the reader went through it in outline only.
+5. *Sections 3 and 5.* Two sets of surfaces that the text takes to be the same are not the same, because the rule for "close" counts different plaquettes. One rule for both is needed.
+
+**Status.** The draft was written by an AI agent on 2026-12-17. One other AI agent has read it and found the five gaps above. The search of 2026-12-17 showed no earlier proof: arXiv's own search (32 queries by subject and by author, among them some for all or for higher dimensions), DataCite with the records on Zenodo (8 queries), and web searches. We read the titles, and the abstracts of the closest papers. Not searched: MathSciNet, zbMATH and theses.
