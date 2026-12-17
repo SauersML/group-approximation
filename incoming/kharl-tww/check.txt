@@ -1,0 +1,2 @@
+# kharl-tww, 2026-12-17 13:11: The fixed-group radical theorem of the notes, from one input only: that countable amenable groups are MF
+GroupApproximation.Manuscript.NonMFNotes.Full.FixedRadicalMembership.FromAmenable GroupApproximation.Full.NN03.notesFixedRadicalMembership_of_amenableMFInput
