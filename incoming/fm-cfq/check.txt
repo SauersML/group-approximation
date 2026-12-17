@@ -1,0 +1,4 @@
+# fm-cfq, 2026-12-16 18:00: finite shadows: all three forms for Problem 19, integer matrices for Problem 6, and clearer comments
+GroupApproximation.FiniteShadows.Tower GroupApproximation.FiniteShadows.exists_tower GroupApproximation.FiniteShadows.exists_overgroup_of_letters
+GroupApproximation.FiniteShadows.Machine GroupApproximation.FiniteShadows.StackMachine.exists_overgroup_of_rePred GroupApproximation.FiniteShadows.StackMachine.exists_overgroup_haltSet
+GroupApproximation.FiniteShadows.Printed GroupApproximation.FiniteShadows.Printed.exists_subgroup GroupApproximation.FiniteShadows.Printed.problem_19 GroupApproximation.FiniteShadows.Printed.problem_6 GroupApproximation.FiniteShadows.Printed.ByMarkedTables.of_generators
