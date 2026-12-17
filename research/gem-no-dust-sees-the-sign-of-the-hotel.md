@@ -3,13 +3,15 @@ rg: 2
 id: gem-no-dust-sees-the-sign-of-the-hotel
 kind: claim
 title: Four rules for the moves of a countable group force a central element to be lost by every imitation by unitary matrices, whatever errors count as negligible
-artifacts: [notes/short-proof/one-stroke/gem.tex]
+artifacts: [notes/short-proof/one-stroke/any-dust.tex, notes/short-proof/one-stroke/gem.tex]
 distinct_from:
   hotel-with-eleven-moves-has-no-matrix-imitation: "That is one group and three rulers. This is a criterion for every countable group with moves that satisfy four rules, and it covers every ideal of negligible errors at once."
   gem-any-dust-gives-an-average-model: "That is the first half: from any ideal of negligible errors to small average errors with the central element equal to -1. This adds the second half, the contradiction."
   gem-list-that-is-its-own-child: "The same fixed point. Here one switch stands between the two parents, so the child is symmetric without adding adjoints, and two lists take the place of four."
 ---
-**Status.** A complete written proof exists (`notes/short-proof/one-stroke/gem.tex`, a paper of about 6.5 pages that runs through pdfLaTeX without errors). Nobody but its writer has read this text as a whole. Its parts come from proofs on other pages that have been read by others. The new joint and the changes named below have not. So there is no route yet. No human expert has read it, and there is no Lean proof.
+**Status.** A complete written proof exists: `notes/short-proof/one-stroke/any-dust.tex` (9 pages when typeset). An earlier version of it, without Section 5, was read as a whole by several AI agents, by hand, and they found no error in the proof. Section 5 (the shorter ending for the worst case) was read by several AI agents as a separate piece. The joined text has so far been read as a whole by its writer only, so there is no route yet. No human expert has read it, and there is no Lean proof.
+
+The paper `notes/short-proof/one-stroke/gem.tex` proves less with fewer words: only the two sizes of errors that MF, hyperlinear and sofic groups need, the operator norm and the average.
 
 **Setting.** Fix sizes `d_1, d_2, ...`. A *sequence* consists of `d_j x d_j` matrices with bounded operator norms. Some sequences are called *dust*; dust plus dust is dust, and dust times any sequence, on either side, is dust. An *imitation* of `G` gives each `g` a sequence `g^` of unitary matrices such that `g^ k^ - (gk)^` is dust for all `g, k`. It *sees* `c` if `c^ - 1` is not dust. MF, hyperlinear and sofic groups have for each `c` other than `1` an imitation that sees it, for three choices of dust.
 
@@ -21,7 +23,9 @@ distinct_from:
 
 Then no imitation of `G` sees `c`, whatever is called dust. In particular, if `c` is not `1`, then `G` is not MF, not hyperlinear and not sofic. The hotel group with ten generators in the text is an example.
 
-**The proof in five lines.**
+**The worst case alone** has a shorter ending. Let errors be small in operator norm. Take a list of matrices that uses no direction more than once, that the moves in `S` hardly disturb, and that is nearly as large as possible. In a quiet room `i` hang it twice, with the switch in room `0` off and on. The check `z_0` keeps the first and reverses the second, so they are nearly perpendicular. This gives a list more than 1.8 times as large, and `sigma p_i` carries it to one that `S` hardly disturbs. That is impossible in finite dimension.
+
+**The proof for every kind of dust in five lines.**
 1. Any dust gives unitary matrices with small average errors and `c^ = -1`.
 2. *Copies are free:* one move `s_+` pays, by Pythagoras, for the copies of `s` in `n` rooms.
 3. A list of matrices has a *child*: all `v_1 a v_2` with two parents from the list and `a = 1` or `a = x^`, seen from many rooms. By Brouwer's theorem some list is its own child, and by step 2 the moves in `S` hardly disturb it.
@@ -29,5 +33,5 @@ Then no imitation of `G` sees `c`, whatever is called dust. In particular, if `c
 5. Draw two members. The first is later than the second with probability at most 1/2, since the two can change places. But a child is later than a stranger with probability at least 17/32, up to one percent.
 
 ## Attempts
-- *Shorter.* The text has about 6.5 pages; the aim was five. The hotel with its rules, the step from dust to averages, and "copies are free" take about half of it.
+- *Shorter.* The text without the worst case had about 6.5 pages; the aim was five. With it there are 9. The hotel with its rules, the step from dust to averages, and "copies are free" take about half of it.
 - *Rank and arbitrary finite groups.* Not covered. Steps 2 and 5 need right angles and averages, and we know no replacement.
