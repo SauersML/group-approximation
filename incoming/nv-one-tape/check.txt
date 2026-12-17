@@ -1,3 +1,0 @@
-# nv-one-tape, 2026-12-16 22:47: Brin's group nV has property (T) exactly for n >= 2: Thompson's group V does not have it
-GroupApproximation.BrinKazhdan.Commensurated GroupApproximation.BrinKazhdan.HasPropertyT.exists_ncard_symmDiff_le GroupApproximation.BrinKazhdan.exists_unitary_extension
-GroupApproximation.BrinKazhdan.OneTape GroupApproximation.BrinKazhdan.not_hasPropertyT_brinV_one GroupApproximation.BrinKazhdan.hasPropertyT_brinV_iff

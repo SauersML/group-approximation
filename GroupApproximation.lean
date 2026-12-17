@@ -5443,6 +5443,7 @@ import GroupApproximation.BrinKazhdan.Bessel
 import GroupApproximation.BrinKazhdan.Brick
 import GroupApproximation.BrinKazhdan.Cells
 import GroupApproximation.BrinKazhdan.Cesaro
+import GroupApproximation.BrinKazhdan.Commensurated
 import GroupApproximation.BrinKazhdan.Copy
 import GroupApproximation.BrinKazhdan.Defs
 import GroupApproximation.BrinKazhdan.Exchange
@@ -5451,6 +5452,7 @@ import GroupApproximation.BrinKazhdan.Generators
 import GroupApproximation.BrinKazhdan.Hull
 import GroupApproximation.BrinKazhdan.Local
 import GroupApproximation.BrinKazhdan.ModelTests
+import GroupApproximation.BrinKazhdan.OneTape
 import GroupApproximation.BrinKazhdan.Patterns
 import GroupApproximation.BrinKazhdan.PropertyT
 import GroupApproximation.BrinKazhdan.Spread
