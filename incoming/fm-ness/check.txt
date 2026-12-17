@@ -1,4 +1,0 @@
-# fm-ness, 2026-12-16 19:40: Loch Ness monster surface: words with labels, so that the squares of the generators need not be 1
-GroupApproximation.LochNess.Reading GroupApproximation.LochNess.Twist.exists_hom_of_twists GroupApproximation.LochNess.Twist.WeakSystem.Sign.labels
-GroupApproximation.LochNess.CircleFamily GroupApproximation.LochNess.HalfPlane.exists_hom_of_comparison GroupApproximation.LochNess.HalfPlane.exists_hom_of_signs
-GroupApproximation.LochNess.MainCover GroupApproximation.LochNess.lochNessMonster_finite_quotients GroupApproximation.LochNess.exists_hom_of_involutions
