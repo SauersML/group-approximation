@@ -140,12 +140,14 @@ theorem cov_plain_false (a : Fin 4 → Mat d) (Y : κ → Mat d) : cov (plain a 
 theorem bdd_plain {a : Fin 4 → Mat d} (ha : Bdd a) (b : Bool) {Y : κ → Mat d} (hY : Bdd Y) : Bdd (plain a b Y) := by
   cases b
   · exact bdd_of_cov (cov_plain_false a Y) ((hY.lmul hY).lmul ha)
-  · exact ha.lmul (hY.lmul hY)
+  · rw [plain_true]
+    exact ha.lmul (hY.lmul hY)
 
 theorem full_plain {a : Fin 4 → Mat d} (ha : Full a) (b : Bool) {Y : κ → Mat d} (hY : Full Y) : Full (plain a b Y) := by
   cases b
   · exact full_of_cov (cov_plain_false a Y) ((hY.lmul hY).lmul ha)
-  · exact ha.lmul (hY.lmul hY)
+  · rw [plain_true]
+    exact ha.lmul (hY.lmul hY)
 
 theorem lnorm_plain_sub_le {a a' : Fin 4 → Mat d} (ha : Bdd a) (ha' : Bdd a') (b : Bool) {Y Y' : κ → Mat d} (hY : Bdd Y)
     (hY' : Bdd Y') : lnorm (plain a b Y - plain a' b Y') ≤ lnorm (a - a') + 2 * lnorm (Y - Y') := by
