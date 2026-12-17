@@ -6,8 +6,8 @@ import GroupApproximation.Treeable.Weak
 Let the action on `(X, μ)` have a word treeing `T` and be weakly contained in the action on `(Y, ν)`.
 Then there are graphs `K j` on `Y` whose statistics tend to those of `T`. The images of `ν` under
 `y ↦ (y, behaviour of K j at y)` are measures on `Y × Conf G`, where `Conf G` is the compact space of
-all behaviours. They converge along an ultrafilter to an invariant measure `m`
-(`exists_limit_measure`). The space `(Y × Conf G, m)` is an extension of `(Y, ν)`. The second
+all behaviours. They converge along an ultrafilter (`exists_limit_measure`), and the limit `m` is
+invariant. The space `(Y × Conf G, m)` is an extension of `(Y, ν)`. The second
 coordinate has the distribution of `T` and gives a word treeing of the extension, and every finite
 family of sets in the extension can be imitated in `Y`, jointly with given sets of `Y`
 (`exists_extension`).

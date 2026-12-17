@@ -17,8 +17,8 @@ Then
 
 With the good action this gives a treeable group whose Bernoulli shift is not treeable
 (`treeableNotStronglyTreeable_of`). That treeings have minimal cost is a theorem of D. Gaboriau, *Coût des
-relations d'équivalence et des groupes*, Invent. Math. 139 (2000). The lower bound for the Bernoulli shift
-is due to OpenAI, *A group without fixed price* (2026).
+relations d'équivalence et des groupes*, Invent. Math. 139 (2000). The method of the
+lower bound for the Bernoulli shift is that of OpenAI, *A group without fixed price* (2026).
 -/
 
 set_option autoImplicit false

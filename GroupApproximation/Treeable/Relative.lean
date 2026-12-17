@@ -11,9 +11,9 @@ generates them together with `J`, with
 
 `cost F + μ X ≤ cost E + ε`.
 
-This is Proposition 4.1 of OpenAI, *A group without fixed price* (2026). For free groups `J` and other
-cases with known costs such inequalities are due to D. Gaboriau, *Coût des relations d'équivalence et des
-groupes*, Invent. Math. 139 (2000).
+This is Proposition 4.1 of OpenAI, *A group without fixed price* (2026). For amenable `J` the cost of an
+amalgamated product is computed in D. Gaboriau, *Coût des relations d'équivalence et des groupes*, Invent.
+Math. 139 (2000), Théorèmes IV.15 and VI.7.
 -/
 
 set_option autoImplicit false

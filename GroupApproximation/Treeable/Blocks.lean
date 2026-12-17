@@ -8,7 +8,8 @@ import GroupApproximation.Treeable.Rows
 `A → Γ`, every graph that together with the subgroup `J = subJ N` generates the letters `a_k` has cost at
 least `3`. This file only states it. It is the point where the action of `A` on the Bernoulli space is
 compared with finite models, as in Propositions 5.1, 5.2 and Theorem 7.1 of OpenAI, *A group without fixed
-price* (2026).
+price* (2026). The bound is meant for large `N`; for `N ≤ 2` it fails, since the letters `a_k` themselves
+cost `N`.
 -/
 
 set_option autoImplicit false

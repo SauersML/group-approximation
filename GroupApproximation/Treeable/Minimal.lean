@@ -147,7 +147,7 @@ theorem of_pow_injective (g : G) : Function.Injective fun n : ℕ => (FreeGroup.
   have h2 := Multiplicative.ofAdd.injective h1
   simpa using h2
 
-/-- The edges `z → g • z` with one fixed `g` cost at least as little as every graph that generates
+/-- The edges `z → g • z` with one fixed `g` cost at most as much as every graph that generates
 them, if they form a forest. -/
 theorem piece_le [IsFiniteMeasure μ] (hF : IsFreeSpace G μ) {p : Z → Prop} (hp : Meas p) {g : G}
     (hT : IsForest fun z k => p z ∧ k = g) {E : Z → G → Prop} (hE : ∀ g, Meas fun z => E z g)

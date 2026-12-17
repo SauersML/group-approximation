@@ -270,7 +270,7 @@ theorem gen_repaired (hT : IsForest T) (F : Finset G) (x : X) (g : G) :
   gen_replace (good_le T K V) (gen_inner hT F) x g
 
 /-- For labels in `F`, the repaired graph differs from `K` only at points with a small component of
-kept edges, at edges of `T` that are not good, and at edges of `K` that are not kept. -/
+kept edges, at places that no word in `V` reaches, and at edges of `K` that are not kept. -/
 theorem repaired_diff {F : Finset G} {x : X} {g : G} (hg : g ∈ F)
     (h : ¬ (repaired T K V F x g ↔ K x g)) :
     ¬ Big (kept T K V) F.card x ∨ ¬ Reached K V x g ∨ (K x g ∧ ¬ kept T K V x g) := by
