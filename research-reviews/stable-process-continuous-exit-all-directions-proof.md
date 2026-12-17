@@ -40,7 +40,9 @@ I also read the page with the statement (`74f256e966a4f2b188e2f48abc984a45a8c824
 
 ## Names and versions on main
 
-- `stable-process-continuous-exit-all-directions`: sha256 `2f3856cdf196ed2d29b04f7027c74a3152d7fca841e5030884e79dcf1290c462`
+- `stable-process-continuous-exit-all-directions`: sha256 `8158e5b69552fc81709b6671f745e6af5b737813902490199a8bb150b8e7c383`
 - `stable-process-continuous-exit-all-directions-proof`: sha256 `9c019108b27d87ee11da59d85f31058a616603c031eec5cf4c9fd223f66a3809`
 
 Later on 17 December 2026 one sentence in the status paragraph of the statement page was made exact: it now mentions the small correction by this reviewer. Nothing else on that page changed.
+
+After a search for earlier work on 17 December 2026 the section "What was known" of the statement page was written anew: a credit for the case of one point on the line, two neighbouring results, and what was searched. The statement, the status and the proof did not change. This review does not cover that section.

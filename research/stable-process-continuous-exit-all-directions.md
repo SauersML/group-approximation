@@ -29,7 +29,13 @@ The proof is [here](stable-process-continuous-exit-all-directions-proof.md).
 
 ## What was known
 
-The question came up on the page about Brownian motion, as the same question for processes with jumps. It is not in Burdzy's list. Two short web searches found no earlier answer. arXiv, MathSciNet and zbMATH have not been searched for it.
+* **One point on the line.** For `d = 1`, `α > 1` and the line without one point it is known that the path comes from both sides: N. Ikeda and S. Watanabe, *The local structure of a class of diffusions and related problems*, Lecture Notes in Math. 330 (1973), as reported by S. Manabe, [*On the hitting properties of a class of one-dimensional Markov processes*](https://doi.org/10.18910/5378), Osaka J. Math. 12 (1975), 217-266, who extends it to other processes. Manabe also shows that the point is reached from one side only if the jumps up and the jumps down have different indices. So some balance of the jumps is needed. We read the introduction and the theorems of Manabe's paper, not the paper of Ikeda and Watanabe.
+* **Every open set, another question.** K. Bogdan, T. Kulczycki and M. Kwaśnicki, [*Estimates and structure of α-harmonic functions*](https://arxiv.org/abs/math/0607561), Probab. Theory Related Fields 140 (2008), prove a boundary Harnack inequality that is uniform over all open sets. It says nothing about directions, by its abstract, which is all we read. The proof here does not use it.
+* **Conditioned processes.** M. Kwaśnicki, A. Kyprianou, S. Palau and T. Saizmaa, [arXiv:2011.07402](https://arxiv.org/abs/2011.07402), study stable processes that approach a part of a sphere or of a hyperplane, if necessary by conditioning. In the parts we read there is no statement about directions.
+
+For general open sets we found no earlier statement in searches of zbMATH, arXiv, DataCite and the web on 17 December 2026. This cannot exclude one. MathSciNet was not searched.
+
+The question came up on the page about Brownian motion, as the same question for processes with jumps. It is not in Burdzy's list.
 
 ## Status
 
