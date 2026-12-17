@@ -104,5 +104,7 @@ On main the proof page has the shorter name `reversible-moves-limit-from-the-nar
 
 ## Names and versions on main
 
-- `reversible-moves-keep-the-limit-from-the-narrow-wedge`: sha256 `3c5b4c349823cd9d8a115a0550b222304f25330863ca70c450c9ff83c43a6477`
-- `reversible-moves-limit-from-the-narrow-wedge-proof`: sha256 `db9fec72e477afc84f96537176e1118ac9c2e8b3edfcb06849d8a5a575823d98`
+- `reversible-moves-keep-the-limit-from-the-narrow-wedge`: sha256 `023a541029985a7d068c7d7cf3636e6073ce9178d3a4d6917849506e168ea356`
+- `reversible-moves-limit-from-the-narrow-wedge-proof`: sha256 `58cea80119ea7ca14a833c7a0bd5c91873571c314db3e28f14718a16fd5bb47a`
+
+Later on 17 December 2026 both pages changed: a sentence or two on earlier work on each, a constant renamed in Section 5, the FKG inequality taken out of the list of quoted results, and a shorter proof of Corollary 8. This review was written before that. The third review covers the changed lines.

@@ -15,7 +15,7 @@ requires: [reversible-moves-keep-the-limit-from-every-start, redrawn-exclusion-h
 
 **Quoted, not proved here.**
 [RS] the proof page of `reversible-moves-keep-the-limit-from-every-start`. [RL] the proof page of `redrawn-exclusion-has-the-directed-landscape`. [V] `reversible-moves-keep-the-cube-root`, its theorem, and Section 5 of its proof page.
-The one-block estimate, the FKG inequality, and for `𝓛` its continuity, its decay and its composition law (Dauvergne, Ortmann, Virág, arXiv:1812.00309).
+The one-block estimate, and for `𝓛` its continuity, its decay and its composition law (Dauvergne, Ortmann, Virág, arXiv:1812.00309).
 For the bound (i) only [V] and the one-block estimate are used.
 
 ## 0. Setting
@@ -87,6 +87,8 @@ Everywhere and always the steps are at most those of the equilibrium of slope `u
 `e(T) <= 2^(-1/3) K + 2 P(bad) K + C (X_0 + 1)`.
 Take `X_0 = C_6 K^(1/2)` with `2P(bad) <= 1/20`. Then `e(T) <= (9/10) K + C K^(1/2) + C <= K` for `K` large. ∎
 
+The frame of this induction, an equilibrium started afresh at half the way and a term that shrinks by a fixed factor because of the power 1/3, is also that of B. Kołodziejek, E. Sorensen and X. Zeng, arXiv:2612.24334, Lemma 11.8, for growth with a random path. In the place of their path stand Lemma 4 and the one interface.
+
 Here one sees what the power means. With `C Q^2` in Corollary 5(b) the last term would be `C K` with an uncontrolled `C`, and nothing would follow.
 
 ## 4. The full wedge: a law of large numbers
@@ -102,7 +104,7 @@ Average over `v` and `s`. The region has an area of order `δT^2`, so the energy
 
 ## 5. The full wedge: the bound
 
-Let `q` be as in Section 3, `τ' = cq`, `t = (1-τ')T`. Compare with the equilibria of slopes `u ± q/2` as in Section 3. Outside an event `bad'`, decided by the rings up to `t`, with `P(bad') <= C a(t)/(q^2 t) + C/T -> 0` (Lemma 7, used here for slopes up to `u_0 + q`), the profile at time `t` has relative slope at most `q/2` up to distance `qt/4` from `ut`, up to a variable with exponential tail. Farther out its slope is at most 1, but nothing comes from there to the ray in the time `τ'T`, except with probability `e^(-cT)`. So there the valley of slope `q` takes over (Proposition 6). On `bad'` use `h_t(x) <= h_t(ut) + w(x-ut)`, which starts a new, independent wedge. So
+Let `q` be as in Section 3, `τ' = γq` with a small constant `γ > 0`, `t = (1-τ')T`. Compare with the equilibria of slopes `u ± q/2` as in Section 3. Outside an event `bad'`, decided by the rings up to `t`, with `P(bad') <= C a(t)/(q^2 t) + C/T -> 0` (Lemma 7, used here for slopes up to `u_0 + q`), the profile at time `t` has relative slope at most `q/2` up to distance `qt/4` from `ut`, up to a variable with exponential tail. Farther out its slope is at most 1, but nothing comes from there to the ray in the time `τ'T`, except with probability `e^(-cT)`. So there the valley of slope `q` takes over (Proposition 6). On `bad'` use `h_t(x) <= h_t(ut) + w(x-ut)`, which starts a new, independent wedge. So
 `a(T) <= a((1-τ')T) + C(K+1) T^(1/3) + κ(T) a(τ'T)`,      `κ(T) -> 0`,
 and `a(T) <= C' T^(1/3)` follows by induction: once `κ <= τ'/10`, take `C'` large. This is (i). ∎
 
@@ -148,8 +150,7 @@ Let `τ_1 -> 0`. Then `ε -> 0`: by (i) `E 𝔥_ε(0)^+ <= C ε^(1/3)`, and `�
 **(f) Wedges together with all other starts.**
 
 **Corollary 8.** Let the same rings drive finitely many wedges, started at the places `Y_i` at the times `s_i`, and finitely many starts of linear growth as in `redrawn-exclusion-has-the-directed-landscape`. Then all heights at finitely many later points converge together: the starts of linear growth as on that page, and the wedges to `-𝓛(Y_i,s_i;X,t)`, with one and the same `𝓛`.
-*Proof.* Add to the starts of linear growth the valleys `Q|X - Y_i|` at the times `s_i`, for all whole `Q`. By the theorem of that page any finite number of all these converge together.
-*One `𝓛` for all `Q`.* Section 4 of [RL] builds `𝓛` from a countable family of starts, whose slope far out depends on the constant `A` of the given starts. Take these families for all whole `A`, and a subsequence along which all of them, all valleys and all wedges converge together. Let `A < A'`. Every start `f` of the first family has linear growth and falls more slowly than those of the second. So by Section 5 of [RL] both landscapes give the same value `sup over Y of ( f(Y) + 𝓛(Y,s;X,t) )`. Among these `f` there are arbitrarily sharp peaks at all rational places. So the two landscapes are equal.
-*The wedges.* By order a wedge is at least each valley. So its limit at `(X,t)` is at least `inf over Y of ( Q|Y - Y_i| - 𝓛(Y,s_i;X,t) )` for every `Q`, that is, at least `-𝓛(Y_i,s_i;X,t)`. By (ii) both have the same law. Two random variables that are ordered and have the same law are equal almost surely. ∎
+*Proof.* Add to the starts of linear growth the valleys `Q|X - Y_i|` at the times `s_i`, for all whole `Q`. By the theorem of that page any finite number of all these converge together to functions of one `𝓛`. (There a window is drawn from left to right, here all profiles use one random order. By Remark 1 of [RL] this makes no difference.) The law of these functions for a finite list is the marginal of that for a longer one. So the whole countable list converges together to functions of one `𝓛`. Take a subsequence along which the wedges converge as well.
+*The wedges.* By order a wedge is at least each valley. So its limit at `(X,t)` is at least `inf over Y of ( Q|Y - Y_i| - 𝓛(Y,s_i;X,t) )` for every `Q`, that is, at least `-𝓛(Y_i,s_i;X,t)`. By (ii) both have the same law. Two random variables that are ordered and have the same law are equal almost surely. So the limit is the same along every subsequence. ∎
 
 So the law of one height from one wedge was all that was missing for the wedges to join the picture.
