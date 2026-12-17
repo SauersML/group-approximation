@@ -1,0 +1,6 @@
+# cat-charts, 2026-12-16 20:51: Charts of a conic space: composition, translations; the division of a step between two bodies
+GroupApproximation.SmoothCAT.Charts SmoothCAT.isMoves_translations
+GroupApproximation.SmoothCAT.ConicParts SmoothCAT.conicBoundary_of_parts
+GroupApproximation.SmoothCAT.Divide SmoothCAT.isGood_of_easy
+GroupApproximation.SmoothCAT.SphericalLaw SmoothCAT.isLaw_sphLaw
+GroupApproximation.SmoothCAT.Steps SmoothCAT.isGood_of_chain
