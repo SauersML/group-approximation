@@ -47,7 +47,7 @@ theorem exists_mem_boxes {ι J : Type} [Finite J] {l u : J → ι → ℝ} {A : 
 
 /-- Every point `y` has a point `z` that lies in the box `j` whenever `y` lies in the thick
 box `j`. -/
-theorem exists_common_point {ι J : Type} [Finite J] {l u : J → ι → ℝ} {m : ℝ} (hm : 0 < m)
+theorem exists_common_point {ι J : Type} [Finite J] {l u : J → ι → ℝ} {m : ℝ}
     (h : ∀ i j k, 0 < l j i - u k i → m ≤ l j i - u k i) (y : ι → ℝ) :
     ∃ z : ι → ℝ, ∀ j, y ∈ Set.Icc (fun i ↦ l j i - m / 4) (fun i ↦ u j i + m / 4) →
       z ∈ Set.Icc (l j) (u j) := by
@@ -75,7 +75,7 @@ theorem exists_domain_of_boxes {ι J : Type} [Fintype ι] [Fintype J] [Nonempty 
     (u := fun j i ↦ u j i + m / 4) (half_pos hm) gap
   refine ⟨D, ?_⟩
   rw [hD]
-  choose ω hω using exists_common_point (l := l) (u := u) hm hd'
+  choose ω hω using exists_common_point (l := l) (u := u) hd'
   refine nonempty_homotopyEquiv_of_maps
     (fun j ↦ Set.Icc (fun i ↦ l j i - m / 4) fun i ↦ u j i + m / 4)
     (fun j ↦ Set.Icc (l j) (u j)) (fun _ ↦ isClosed_Icc) (fun _ ↦ isClosed_Icc)

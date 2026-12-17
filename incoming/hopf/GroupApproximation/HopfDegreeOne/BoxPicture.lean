@@ -249,6 +249,7 @@ section Wedge
 
 variable {S : Type} [Fintype S] [DecidableEq S]
 
+omit [Fintype S] in
 theorem mem_arm_some {s : S} {i : Fin 5} {X : S → ℝ × ℝ} :
     X ∈ arm (some (s, i)) ↔ ∃ v : ℝ × ℝ, OnArm i v.1 v.2 ∧ (Pi.single s v : S → ℝ × ℝ) = X := by
   constructor
@@ -262,12 +263,15 @@ def InArmBox : Arm S → ℝ → ℝ → Prop
   | none, x, y => 0 ≤ x ∧ x ≤ 0 ∧ 0 ≤ y ∧ y ≤ 0
   | some (s, i), x, y => InBox (2 * num s) (2 * Fintype.card S) i x y
 
+omit [DecidableEq S] in
 theorem two_num_nonneg (s : S) : 0 ≤ 2 * num s := by
   linarith [num_nonneg s]
 
+omit [DecidableEq S] in
 theorem two_num_le (s : S) : 2 * num s + 2 ≤ 2 * Fintype.card S := by
   linarith [num_add_one_le s]
 
+omit [DecidableEq S] in
 theorem InArmBox.bounds {e : Arm S} {x y : ℝ} (h : InArmBox e x y) :
     0 ≤ x ∧ x ≤ 2 * Fintype.card S + 5 / 2 ∧ 0 ≤ y ∧ y ≤ 2 * Fintype.card S := by
   have h0 : (0 : ℝ) ≤ Fintype.card S := Nat.cast_nonneg _
@@ -367,6 +371,7 @@ theorem sum_single (r : R) (k : ℝ × (ℝ × ℝ)) :
   · intro h
     exact absurd (Finset.mem_univ r) h
 
+omit [Fintype R] in
 theorem join_injective {r r' : R} {s s' : ℝ} {x x' : S → ℝ × ℝ} {p p' : ℝ × ℝ}
     (h : join r' s' x' p' = join r s x p) (hs : s < 1) :
     r' = r ∧ s' = s ∧ p' = p ∧ s • x' = s • x := by
@@ -381,6 +386,7 @@ theorem join_injective {r r' : R} {s s' : ℝ} {x x' : S → ℝ × ℝ} {p p' :
   subst h6
   exact ⟨hr, rfl, smul_right_injective _ hs' h5, h1⟩
 
+omit [Fintype R] in
 theorem mem_plate {r : R} {z : Ambient S R} :
     z ∈ plate S r (Metric.closedBall 0 1) ↔
       ∃ p : ℝ × ℝ, ‖p‖ ≤ 1 ∧ z = ((0, Pi.single r (1, p)) : Ambient S R) := by
@@ -470,6 +476,7 @@ def InSide (k : q.K) (w : ℝ × ℝ) : Prop :=
   (q.lo k).1 + 4 * num (q.place k) ≤ w.1 ∧ w.1 ≤ (q.hi k).1 + 4 * num (q.place k) ∧
     (q.lo k).2 ≤ w.2 ∧ w.2 ≤ (q.hi k).2
 
+omit [Fintype S] [DecidableEq R] in
 theorem inSide_iff {k : q.K} {w : ℝ × ℝ} :
     InSide q k w ↔ take (q.place k) w ∈ Set.Icc (q.lo k) (q.hi k) := by
   constructor
@@ -484,12 +491,14 @@ theorem inSide_iff {k : q.K} {w : ℝ × ℝ} :
     have h6 : w.1 - 4 * num (q.place k) ≤ (q.hi k).1 := h3
     exact ⟨by linarith, by linarith, h2, h4⟩
 
+omit [Fintype S] [DecidableEq R] in
 theorem inSide_put {k : q.K} {p : ℝ × ℝ} (hp : p ∈ Set.Icc (q.lo k) (q.hi k)) :
     InSide q k (put (q.place k) p) := by
   rw [inSide_iff, take_put]
   exact hp
 
 variable {q} in
+omit [Fintype S] [DecidableEq R] in
 theorem InSide.inSquare {k : q.K} {w : ℝ × ℝ} (h : InSide q k w) : InSquare (q.place k) w := by
   have h1 := inSquare_put (q.place k) (q.norm_eq k _ ((inSide_iff q).mp h)).le
   rwa [put_take] at h1
@@ -694,6 +703,7 @@ def armHi : Arm S → ℝ × ℝ
       (2 * num s + 5 / 2, 2 * Fintype.card S - 2 * num s - 1),
       (2 * num s + 2, 2 * Fintype.card S - 2 * num s - 1)] : Fin 5 → ℝ × ℝ) i
 
+omit [DecidableEq S] in
 theorem inArmBox_iff (e : Arm S) (x y : ℝ) : InArmBox e x y ↔
     (armLo e).1 ≤ x ∧ x ≤ (armHi e).1 ∧ (armLo e).2 ≤ y ∧ y ≤ (armHi e).2 := by
   rcases e with _ | ⟨s, i⟩
@@ -714,6 +724,7 @@ def boxHi : Name q → Fin 5 → ℝ
       vec (armHi (q.target k)).1 (armHi (q.target k)).2 (put (q.place k) (q.hi k)) 1
   | .inr (.inr r) => vec (2 * Fintype.card S + 5 / 2) (2 * Fintype.card S) (4 * num r + 1, 1) 1
 
+omit [DecidableEq R] in
 theorem vec_mem_iff (j : Name q) (x y : ℝ) (w : ℝ × ℝ) (h : ℝ) :
     vec x y w h ∈ Set.Icc (boxLo q j) (boxHi q j) ↔ InNameBox q j x y w h := by
   rcases j with e | k | r
