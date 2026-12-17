@@ -42,6 +42,16 @@ theorem eq_of_pos_eq (h : AgreeFrom m x y) (h' : pos m x = pos m y) : x = y :=
     · exact pos_eq_iff.1 h' i hi
     · exact h i hi
 
+/-- The digits agree from a lower place on if they do so below `n`. -/
+theorem of_div_eq (h : AgreeFrom n x y) (hd : pos n x / 2 ^ m = pos n y / 2 ^ m) :
+    AgreeFrom m x y := by
+  intro k hk
+  rcases lt_or_ge k n with h1 | h1
+  · have h2 := congrArg (fun v ↦ v.testBit (k - m)) hd
+    simp only [Nat.testBit_div_two_pow, Nat.sub_add_cancel hk] at h2
+    rwa [testBit_pos h1, testBit_pos h1] at h2
+  · exact h k h1
+
 theorem sameTail (h : AgreeFrom m x y) : SameTail (digit x) (digit y) :=
   (Set.finite_lt_nat m).subset fun i hi ↦ by
     by_contra hcon
@@ -79,18 +89,35 @@ theorem exists_agreeFrom_of_sameTail {x y : ℤ_[2]} (h : SameTail (digit x) (di
   have h1 : i ≤ m := hm hcon
   omega
 
-theorem measurableSet_agreeFrom (m : ℕ) (l : ℤ) :
-    MeasurableSet {x : ℤ_[2] | AgreeFrom m x (x + l)} := by
+theorem measurableSet_agreeFrom (m : ℕ) {f g : ℤ_[2] → ℤ_[2]} (hf : Measurable f)
+    (hg : Measurable g) : MeasurableSet {x | AgreeFrom m (f x) (g x)} := by
   have h1 : ∀ i, Measurable fun x : ℤ_[2] ↦ digit x i := fun i ↦
     ((continuous_apply i).comp continuous_digit).measurable
-  have h2 : {x : ℤ_[2] | AgreeFrom m x (x + l)} =
-      ⋂ i, ⋂ (_ : m ≤ i), {x : ℤ_[2] | digit x i = digit (x + (l : ℤ_[2])) i} := by
+  have h2 : {x | AgreeFrom m (f x) (g x)} =
+      ⋂ i, ⋂ (_ : m ≤ i), {x | digit (f x) i = digit (g x) i} := by
     ext x
     simp only [Set.mem_setOf_eq, Set.mem_iInter]
     exact Iff.rfl
   rw [h2]
   exact MeasurableSet.iInter fun i ↦ MeasurableSet.iInter fun _ ↦
-    measurableSet_eq_fun (h1 i) ((h1 i).comp (measurePreserving_add (l : ℤ_[2])).measurable)
+    measurableSet_eq_fun ((h1 i).comp hf) ((h1 i).comp hg)
+
+/-- At most `|a|` of the numbers below `n` leave the range if one adds `a`. -/
+theorem card_leave_le (n : ℕ) (a : ℤ) :
+    #{v ∈ range n | ¬ (0 ≤ (v : ℤ) + a ∧ (v : ℤ) + a < n)} ≤ a.natAbs := by
+  rcases le_total 0 a with ha | ha
+  · refine (card_le_card (t := Ico (n - a.natAbs) n) fun v hv ↦ ?_).trans ?_
+    · obtain ⟨h1, h2⟩ := mem_filter.1 hv
+      have h3 := mem_range.1 h1
+      rw [mem_Ico]
+      omega
+    · rw [Nat.card_Ico]
+      omega
+  · refine (card_le_card (t := range a.natAbs) fun v hv ↦ ?_).trans_eq (card_range _)
+    obtain ⟨h1, h2⟩ := mem_filter.1 hv
+    have h3 := mem_range.1 h1
+    rw [mem_range]
+    omega
 
 /-! ## Walks -/
 
@@ -279,37 +306,22 @@ theorem exists_rel_of_lt {i : ℕ} {z : ℤ_[2]} {n : ℤ} (h0 : 0 ≤ w.p i z +
 theorem ae_exists_rel (w : Walk h) (n : ℤ) :
     ∀ᵐ z ∂haar, ∃ i, 0 ≤ w.p i z + n ∧ w.p i z + n < 2 ^ h i := by
   let A : ℕ → Finset ℕ := fun i ↦
-    {v ∈ range (2 ^ h i) | ¬ (0 ≤ (v : ℤ) + n ∧ (v : ℤ) + n < 2 ^ h i)}
-  have hA : ∀ i, #(A i) ≤ n.natAbs := by
+    {v ∈ range (2 ^ h i) | ¬ (0 ≤ (v : ℤ) + n ∧ (v : ℤ) + n < (2 ^ h i : ℕ))}
+  have hA : ∀ i, #(A i) ≤ n.natAbs := fun i ↦ card_leave_le _ n
+  have h0 : ∀ i, haar.real {z | w.p i z ∈ A i} ≤ (n.natAbs : ℝ) * (1 / 2) ^ i := by
     intro i
-    rcases le_total 0 n with hn | hn
-    · have h1 : A i ⊆ Ico (2 ^ h i - n.natAbs) (2 ^ h i) := fun v hv ↦ by
-        obtain ⟨h1, h2⟩ := mem_filter.1 hv
-        have h3 := mem_range.1 h1
-        have h4 : ((2 ^ h i : ℕ) : ℤ) = 2 ^ h i := by push_cast; rfl
-        rw [← h4] at h2
-        rw [mem_Ico]
-        omega
-      refine (card_le_card h1).trans ?_
-      rw [Nat.card_Ico]
-      omega
-    · have h1 : A i ⊆ range n.natAbs := fun v hv ↦ by
-        obtain ⟨h1, h2⟩ := mem_filter.1 hv
-        have h3 := mem_range.1 h1
-        have h4 : ((2 ^ h i : ℕ) : ℤ) = 2 ^ h i := by push_cast; rfl
-        rw [← h4] at h2
-        rw [mem_range]
-        omega
-      exact (card_le_card h1).trans_eq (card_range _)
-  have h1 := ae_eventually_notMem_of_le (E := fun i ↦ {z | w.p i z ∈ A i}) (C := n.natAbs)
-    (Eventually.of_forall fun i ↦ (w.measureReal_p_mem_le i (A i)).trans (mul_le_mul
-      (Nat.cast_le.2 (hA i)) (pow_le_pow_of_le_one (by norm_num) (by norm_num)
-        w.strictMono_h.le_apply) (by positivity) (by positivity)))
+    have h1 : ((#(A i) : ℕ) : ℝ) ≤ (n.natAbs : ℝ) := Nat.cast_le.2 (hA i)
+    have h2 : (1 / 2 : ℝ) ^ h i ≤ (1 / 2) ^ i :=
+      pow_le_pow_of_le_one (by norm_num) (by norm_num) w.strictMono_h.le_apply
+    refine (w.measureReal_p_mem_le i (A i)).trans ?_
+    exact mul_le_mul h1 h2 (by positivity) (by positivity)
+  have h1 := ae_eventually_notMem_of_le (Eventually.of_forall h0)
   filter_upwards [h1] with z hz
   obtain ⟨i, hi⟩ := hz.exists
   refine ⟨i, ?_⟩
   by_contra hcon
-  exact hi (mem_filter.2 ⟨mem_range.2 (w.p_lt i z), hcon⟩)
+  refine hi (mem_filter.2 ⟨mem_range.2 (w.p_lt i z), ?_⟩)
+  rwa [Nat.cast_pow, Nat.cast_ofNat]
 
 /-! ## The transformation of a walk -/
 
@@ -338,17 +350,17 @@ theorem Follows.ae_rel_zpow {T : ℤ_[2] ≃ᵐ ℤ_[2]} (hT : w.Follows T) :
     rw [h2, sub_add_cancel] at h3
     exact ih.trans h3.symm
 
-theorem measurableSet_rel (n l : ℤ) : MeasurableSet {z : ℤ_[2] | w.Rel n z (z + l)} := by
-  have h1 : {z : ℤ_[2] | w.Rel n z (z + l)} = ⋃ i, {z : ℤ_[2] | AgreeFrom (h i) z (z + l)} ∩
-      {z : ℤ_[2] | (w.p i (z + l) : ℤ) = w.p i z + n} := by
+theorem measurableSet_rel (n : ℤ) {f g : ℤ_[2] → ℤ_[2]} (hf : Measurable f)
+    (hg : Measurable g) : MeasurableSet {z | w.Rel n (f z) (g z)} := by
+  have h1 : {z | w.Rel n (f z) (g z)} = ⋃ i, {z | AgreeFrom (h i) (f z) (g z)} ∩
+      {z | (w.p i (g z) : ℤ) = w.p i (f z) + n} := by
     ext z
     rw [Set.mem_iUnion]
     exact Iff.rfl
   rw [h1]
-  refine MeasurableSet.iUnion fun i ↦ (measurableSet_agreeFrom _ l).inter ?_
-  have h2 : Measurable fun z : ℤ_[2] ↦ (w.p i (z + l), w.p i z) :=
-    ((w.measurable_p i).comp (measurePreserving_add (l : ℤ_[2])).measurable).prodMk
-      (w.measurable_p i)
+  refine MeasurableSet.iUnion fun i ↦ (measurableSet_agreeFrom _ hf hg).inter ?_
+  have h2 : Measurable fun z : ℤ_[2] ↦ (w.p i (g z), w.p i (f z)) :=
+    ((w.measurable_p i).comp hg).prodMk ((w.measurable_p i).comp hf)
   exact h2 (MeasurableSet.of_discrete (s := {v : ℕ × ℕ | (v.1 : ℤ) = v.2 + n}))
 
 /-- **Every walk is followed by an ergodic transformation.** -/
@@ -380,10 +392,11 @@ theorem exists_follows (w : Walk h) :
       (∀ᵐ x ∂haar,
         (Set.range fun g ↦ σ g x) = Set.range fun n : ℤ ↦ (odometer.toEquiv ^ n) x) ∧
       ∀ g, ∀ x ∈ {x : ℤ_[2] | ∀ l : ℤ, x + l ∈ t}, w.Rel g.toAdd x (σ g x) := by
-    refine exists_action_of_relation (R := fun g x y ↦ w.Rel g.toAdd x y) hSm hae
+    refine exists_action_of_relation (R := fun (g : Multiplicative ℤ) x y ↦ w.Rel g.toAdd x y) hSm hae
       (fun x hx l ↦ ?_) (fun x ↦ rel_zero x) (fun g k x y z h2 h3 ↦ ?_) (fun x hx g ↦ ?_)
       (fun x hx g l l' h2 h3 ↦ ?_) (fun x hx l ↦ ?_) (fun g x h2 ↦ ?_)
-      (fun g l ↦ measurableSet_rel _ l)
+      (fun g l ↦ measurableSet_rel _ measurable_id
+        (measurePreserving_add (l : ℤ_[2])).measurable)
     · have hx' : ∀ l : ℤ, x + l ∈ t := hx
       have h2 : ∀ l' : ℤ, x + l + l' ∈ t := by
         intro l'
@@ -419,7 +432,7 @@ theorem exists_follows (w : Walk h) :
       intro g
       have h4 : g = Multiplicative.ofAdd 1 ^ g.toAdd := by
         rw [← ofAdd_zsmul, smul_eq_mul, mul_one, ofAdd_toAdd]
-      rw [h4, map_zpow]
+      rw [h4, _root_.map_zpow]
       induction g.toAdd using Int.induction_on with
       | zero => rfl
       | succ n ih =>
@@ -448,13 +461,7 @@ noncomputable def odometerWalk {h : ℕ → ℕ} (h0 : h 0 = 0) (hh : StrictMono
   p_lt i := pos_lt (h i)
   p_mod i := pos_mod (hh.monotone (Nat.le_succ i))
   div_eq i _ _ ha := div_pos_eq (h (i + 1)) ha
-  agree i z z' ha hd := by
-    intro k hk
-    rcases lt_or_ge k (h (i + 1)) with h1 | h1
-    · have h2 := congrArg (fun v ↦ v.testBit (k - h i)) hd
-      simp only [Nat.testBit_div_two_pow, Nat.sub_add_cancel hk] at h2
-      rwa [testBit_pos h1, testBit_pos h1] at h2
-    · exact ha k h1
+  agree _ _ _ ha hd := ha.of_div_eq hd
 
 theorem follows_odometer {h : ℕ → ℕ} (h0 : h 0 = 0) (hh : StrictMono h) :
     (odometerWalk h0 hh).Follows odometer where

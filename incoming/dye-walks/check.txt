@@ -1,3 +1,6 @@
-# dye-walks, 2026-12-17 05:59: Walks through the orbits of the odometer and their transformations
+# dye-walks, 2026-12-17 06:08: Walks through the orbits of the odometer, their transformations, and what a change of the walk costs
 GroupApproximation.Dye.FolnerTowerLimit NoQuantitativeDye.FolnerTower.hasOdometerOrbits NoQuantitativeDye.exists_action_of_relation
 GroupApproximation.Dye.Walks NoQuantitativeDye.Walk.exists_follows NoQuantitativeDye.follows_odometer
+GroupApproximation.Dye.WalkCost NoQuantitativeDye.Walk.integrablyOrbitEquivalent
+GroupApproximation.Dye.BlockOrders NoQuantitativeDye.BlockOrder.cheap_of_jumps
+GroupApproximation.Dye.Matching NoQuantitativeDye.exists_matching NoQuantitativeDye.Matching.measureReal_bad_le
