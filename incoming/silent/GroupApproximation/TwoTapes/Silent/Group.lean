@@ -430,19 +430,22 @@ theorem sign_comm (g : SilentGroup) : Commute (signOf letter) g := by
     exact Subgroup.mem_centralizer_singleton_iff.2 (mul_inv_eq_one.1 (relator_letter (.sign l))).symm
   exact (Subgroup.mem_centralizer_singleton_iff.1 (h (Subgroup.mem_top g))).symm
 
-/-- The group has a corridor of rooms. -/
-def corridor : Corridor Program SilentGroup where
+theorem corr_mem (p : Program) : corrOf letter p ∈ Subgroup.closure (Set.range fun p => letter (.prog p)) :=
+  mul_mem (mul_mem step_mem (plus_mem p)) (inv_mem step_mem)
+
+/-- The group has a hotel with a lamp. -/
+def lampHotel : LampHotel Program SilentGroup where
   s p := letter (.prog p)
-  plus := plusOf letter
+  corr := corrOf letter
   τ := stepOf letter
   h := lampOf letter
   x := letter .x
   m := letter .m
   c := signOf letter
-  plus_mem := plus_mem
+  corr_mem := corr_mem
   τ_mem := step_mem
-  h_mem := mul_mem (letter_mem (true, .f')) (mul_mem (mul_mem step_mem (plus_mem (false, .f'))) (inv_mem step_mem))
-  plus_sq p := relator_letter (.plusSq p)
+  h_mem := mul_mem (letter_mem (true, .f')) (corr_mem (false, .f'))
+  corr_sq p := Corridor.conj_sq (relator_letter (.plusSq p))
   room_comm p q := mul_inv_eq_one.1 (relator_letter (.rooms p q))
   room_comm_x p := mul_inv_eq_one.1 (relator_letter (.roomX p))
   room_comm_h p := mul_inv_eq_one.1 (relator_letter (.roomH p))
@@ -478,7 +481,7 @@ instance silentGroup_countable : Countable SilentGroup := (PresentedGroup.mk_sur
 sequence of unitary matrices sees all its elements (`Text.MF`), and not in the usual sense of Carrión, Dadarlat and Eckhardt. -/
 theorem silentGroup_not_mf :
     Group.IsFinitelyPresented SilentGroup ∧ ¬ Text.MF SilentGroup ∧ ¬ IsCDEOperatorMF SilentGroup := by
-  have h : ¬ Text.MF SilentGroup := corridor.not_mf ⟨(false, .f)⟩ sign_ne_one
+  have h : ¬ Text.MF SilentGroup := lampHotel.not_mf ⟨(false, .f)⟩ sign_ne_one
   exact ⟨inferInstance, h, fun h' => h (Text.MF.of_isCDEOperatorMF h')⟩
 
 end

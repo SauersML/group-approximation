@@ -323,7 +323,6 @@ theorem sum_hit_mul_hit_le (T₁ T₂ : ℕ) (Y : ℤ) (F : Finset ℤ) :
     exact if_congr eq_sub_iff_add_eq' rfl rfl
   have h3 := P.sum_append_le T₁ T₂ (f := fun w ↦ if P.displacement w = Y then P.weight w else 0)
     fun w ↦ by
-      change 0 ≤ if P.displacement w = Y then P.weight w else 0
       split_ifs
       · exact P.weight_nonneg w
       · exact le_rfl

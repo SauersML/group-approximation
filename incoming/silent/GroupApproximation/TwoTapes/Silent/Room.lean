@@ -3,11 +3,10 @@ import GroupApproximation.TwoTapes.Unseen.Copies
 /-!
 # One room is silent: one average for all actions
 
-`Corridor S G` is what the proof uses about the group: finitely many programs `s t`, for each of them an element `plus t`, the
-step `τ` along the corridor, and the rules (1) to (4).  Three products are made of them:
+`Corridor S G` is what the proof uses about the group: finitely many programs `s t`, for each of them an element `corr t`, which
+runs `s t` in the rooms `1, 2, 3, …`, and the step `τ` along the corridor.  Two products are made of them:
 
-* `corr t = τ * plus t * τ⁻¹`, which runs `s t` in the rooms `1, 2, 3, …`;
-* `rest t = τ * corr t * τ⁻¹`, which runs it in the rooms `2, 3, 4, …`;
+* `rest t = τ * corr t * τ⁻¹`, which runs `s t` in the rooms `2, 3, 4, …`;
 * `room t = corr t * rest t`, which runs it in room `1` alone.
 
 The noise of a family `u` at a vector `v` is `Lamps.en u Φ v`, the sum of all `‖Φ (u t) v - v‖ ^ 2`.
@@ -36,48 +35,24 @@ set_option linter.unusedSectionVars false
 
 noncomputable section
 
-/-- A corridor of rooms: the programs `s t`, the elements `plus t`, the step `τ`, a lamp `x` in room `0` and a move `h` that
-notices it, the move `m` that carries the whole hotel to room `1`, and the sign `c`, with the rules (1) to (4). -/
+/-- A corridor of rooms: the programs `s t`, the same in the rooms `1, 2, 3, …`, and the step `τ` to the next room. -/
 structure Corridor (S G : Type) [Group G] where
   /-- the programs -/
   s : S → G
-  /-- the program in the rooms `0, 1, 2, …` -/
-  plus : S → G
+  /-- the program in the rooms `1, 2, 3, …` -/
+  corr : S → G
   /-- the step along the corridor -/
   τ : G
-  /-- a move that notices the lamp `x` -/
-  h : G
-  /-- the switch of the lamp -/
-  x : G
-  /-- it carries the whole hotel to room `1` -/
-  m : G
-  /-- the change of the sign -/
-  c : G
-  plus_mem : ∀ t, plus t ∈ Subgroup.closure (Set.range s)
+  corr_mem : ∀ t, corr t ∈ Subgroup.closure (Set.range s)
   τ_mem : τ ∈ Subgroup.closure (Set.range s)
-  h_mem : h ∈ Subgroup.closure (Set.range s)
-  /-- (1) twice is nothing -/
-  plus_sq : ∀ t, plus t * plus t = 1
-  /-- (1) what runs in room `1` commutes with what runs in the rooms `2, 3, 4, …` -/
-  room_comm : ∀ t t', Commute (τ * plus t * τ⁻¹ * (τ * (τ * plus t * τ⁻¹) * τ⁻¹)) (τ * (τ * plus t' * τ⁻¹) * τ⁻¹)
-  /-- (2) room `1` is not room `0` -/
-  room_comm_x : ∀ t, Commute (τ * plus t * τ⁻¹ * (τ * (τ * plus t * τ⁻¹) * τ⁻¹)) x
-  room_comm_h : ∀ t, Commute (τ * plus t * τ⁻¹ * (τ * (τ * plus t * τ⁻¹) * τ⁻¹)) h
-  h_sq : h * h = 1
-  /-- (2) the lamp is noticed -/
-  notice : h * x = c * (x * h)
-  /-- (3) from the whole hotel to room `1` -/
-  carry : ∀ t, m * s t = τ * plus t * τ⁻¹ * (τ * (τ * plus t * τ⁻¹) * τ⁻¹) * m
-  /-- (4) the sign -/
-  c_sq : c * c = 1
-  c_comm : ∀ g, Commute c g
+  /-- twice is nothing -/
+  corr_sq : ∀ t, corr t * corr t = 1
+  /-- what runs in room `1` commutes with what runs in the rooms `2, 3, 4, …` -/
+  room_comm : ∀ t t', Commute (corr t * (τ * corr t * τ⁻¹)) (τ * corr t' * τ⁻¹)
 
 namespace Corridor
 
 variable {S G : Type} [Group G] (R : Corridor S G)
-
-/-- The program in the rooms `1, 2, 3, …`. -/
-def corr (t : S) : G := R.τ * R.plus t * R.τ⁻¹
 
 /-- The program in the rooms `2, 3, 4, …`. -/
 def rest (t : S) : G := R.τ * R.corr t * R.τ⁻¹
@@ -90,8 +65,6 @@ def room (t : S) : G := R.corr t * R.rest t
 theorem conj_sq {g b : G} (h : b * b = 1) : g * b * g⁻¹ * (g * b * g⁻¹) = 1 := by
   have h1 : g * b * g⁻¹ * (g * b * g⁻¹) = g * (b * b) * g⁻¹ := by simp only [mul_assoc, inv_mul_cancel_left]
   rw [h1, h, mul_one, mul_inv_cancel]
-
-theorem corr_sq (t : S) : R.corr t * R.corr t = 1 := conj_sq (R.plus_sq t)
 
 theorem rest_sq (t : S) : R.rest t * R.rest t = 1 := conj_sq (R.corr_sq t)
 
@@ -109,9 +82,6 @@ theorem room_sq (t : S) : R.room t * R.room t = 1 := by
     _ = 1 := by rw [R.corr_sq, R.rest_sq, mul_one]
 
 theorem corr_mul_room (t : S) : R.corr t * R.room t = R.rest t := by rw [room, ← mul_assoc, R.corr_sq, one_mul]
-
-theorem corr_mem (t : S) : R.corr t ∈ Subgroup.closure (Set.range R.s) :=
-  mul_mem (mul_mem R.τ_mem (R.plus_mem t)) (inv_mem R.τ_mem)
 
 theorem rest_mem (t : S) : R.rest t ∈ Subgroup.closure (Set.range R.s) :=
   mul_mem (mul_mem R.τ_mem (R.corr_mem t)) (inv_mem R.τ_mem)

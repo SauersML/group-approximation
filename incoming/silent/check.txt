@@ -1,5 +1,5 @@
-# silent, 2026-12-17 12:03: A finitely presented group that is not MF, because one room of a hotel is silent
+# silent, 2026-12-17 12:31: A finitely presented group that is not MF, because one room of a hotel is silent
 GroupApproximation.TwoTapes.Silent.Affine GroupApproximation.TwoTapes.Silent.exists_silent_point
 GroupApproximation.TwoTapes.Silent.Room GroupApproximation.TwoTapes.Silent.Corridor.exists_silent
-GroupApproximation.TwoTapes.Silent.Models GroupApproximation.TwoTapes.Silent.Corridor.not_mf
+GroupApproximation.TwoTapes.Silent.Models GroupApproximation.TwoTapes.Silent.LampHotel.not_mf
 GroupApproximation.TwoTapes.Silent.Group GroupApproximation.TwoTapes.Silent.silentGroup_not_mf GroupApproximation.TwoTapes.Silent.card_letter GroupApproximation.TwoTapes.Silent.card_rule

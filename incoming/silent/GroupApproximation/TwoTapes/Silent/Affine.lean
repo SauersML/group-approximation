@@ -71,6 +71,7 @@ variable [Fintype S]
 /-- The list of the vectors by which the elements `u s` push the point `v`. -/
 def push (u : S → A) (v : E) : PiLp 2 fun _ : S => E := WithLp.toLp 2 fun s => a (u s) v - v
 
+omit [Fintype S] in
 theorem push_apply (u : S → A) (v : E) (s : S) : push a u v s = a (u s) v - v := rfl
 
 theorem push_sq (u : S → A) (v : E) : ‖push a u v‖ ^ 2 = ∑ s, ‖a (u s) v - v‖ ^ 2 := by
@@ -80,6 +81,7 @@ theorem push_sq (u : S → A) (v : E) : ‖push a u v‖ ^ 2 = ∑ s, ‖a (u s)
 /-- The closure of the set of all these lists. -/
 def pushes (u : S → A) : Set (PiLp 2 fun _ : S => E) := closure (Set.range (push a u))
 
+omit [Fintype S] in
 theorem push_mem (u : S → A) (v : E) : push a u v ∈ pushes a u := subset_closure ⟨v, rfl⟩
 
 theorem convex_pushes (u : S → A) : Convex ℝ (pushes a u) := by

@@ -4,8 +4,10 @@ import GroupApproximation.TwoTapes.Unseen.Worst
 /-!
 # One room is silent: no matrices see the sign
 
-`Corridor.awayOp`: in a group with a corridor of rooms, no unitary matrices that respect enough products well enough in the
-operator norm have a matrix near `-1` for the sign `c`.  `Corridor.not_mf`: so the group is not MF if `c ≠ 1`.
+`LampHotel S G` is a corridor with a lamp in room `0` and a move that carries the whole hotel to room `1`.
+
+`LampHotel.awayOp`: in a group with such a hotel, no unitary matrices that respect enough products well enough in the
+operator norm have a matrix near `-1` for the sign `c`.  `LampHotel.not_mf`: so the group is not MF if `c ≠ 1`.
 
 The proof.  Among the lists of matrices of length `1` that the programs hardly move, take one with nearly the least weight.
 The average `Λ` of `Room.lean` makes it a list `Y` that room `1` hardly moves at all.  The lamp `x` turns `Y` into a second list,
@@ -40,12 +42,35 @@ theorem energy_act_le {G σ : Type} [Group G] [Fintype σ] (T : Approx G) (u u' 
   rw [energy_eq]
   linarith [h1 ι Z hZ, h2 ι Z hZ]
 
-namespace Corridor
+/-- A corridor of rooms, a lamp `x` in room `0` and a move `h` that notices it, the move `m` that carries the whole hotel to
+room `1`, and the sign `c`. -/
+structure LampHotel (S G : Type) [Group G] extends Corridor S G where
+  /-- a move that notices the lamp `x` -/
+  h : G
+  /-- the switch of the lamp -/
+  x : G
+  /-- it carries the whole hotel to room `1` -/
+  m : G
+  /-- the change of the sign -/
+  c : G
+  h_mem : h ∈ Subgroup.closure (Set.range s)
+  h_sq : h * h = 1
+  /-- room `1` is not room `0` -/
+  room_comm_x : ∀ t, Commute (corr t * (τ * corr t * τ⁻¹)) x
+  room_comm_h : ∀ t, Commute (corr t * (τ * corr t * τ⁻¹)) h
+  /-- the lamp is noticed -/
+  notice : h * x = c * (x * h)
+  /-- from the whole hotel to room `1` -/
+  carry : ∀ t, m * s t = corr t * (τ * corr t * τ⁻¹) * m
+  c_sq : c * c = 1
+  c_comm : ∀ g, Commute c g
+
+namespace LampHotel
 
 variable {S G : Type} [Fintype S] [Group G]
 
 /-- **In a good enough model for the operator norm, the matrix of `c` is not near `-1`.** -/
-theorem awayOp (R : Corridor S G) (hS : Nonempty S) : Lamps.AwayOp R.c := by
+theorem awayOp (R : LampHotel S G) (hS : Nonempty S) : Lamps.AwayOp R.c := by
   -- the average that makes room `1` silent
   obtain ⟨Λ, hΛ, ⟨C, hC, hnear⟩, hsilent⟩ := R.exists_silent hS (η := (1 / 2) ^ 2) (by norm_num)
   obtain ⟨C', hC', hctl⟩ := Lamps.exists_ctl R.h_mem
@@ -135,10 +160,10 @@ theorem awayOp (R : Corridor S G) (hS : Nonempty S) : Lamps.AwayOp R.c := by
     have h15 := lnorm_sub_le (lconj w Z) (lconj (M.2 R.h) Z) Z
     linarith
 
-/-- **A group with a corridor of rooms is not MF, if its sign `c` is not `1`.** -/
-theorem not_mf (R : Corridor S G) (hS : Nonempty S) (hc : R.c ≠ 1) : ¬ Text.MF G := fun ⟨_, h1, h2⟩ =>
+/-- **A group with such a hotel is not MF, if its sign `c` is not `1`.** -/
+theorem not_mf (R : LampHotel S G) (hS : Nonempty S) (hc : R.c ≠ 1) : ¬ Text.MF G := fun ⟨_, h1, h2⟩ =>
   h2 R.c hc (tendsto_of_awayOp (R.awayOp hS) h1)
 
-end Corridor
+end LampHotel
 
 end GroupApproximation.TwoTapes.Silent

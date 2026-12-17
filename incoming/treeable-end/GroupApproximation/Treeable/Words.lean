@@ -96,7 +96,6 @@ theorem potential_unique {c : FreeGroup G → G → Λ} {F F' : FreeGroup G → 
     F φ * (F 1)⁻¹ = F' φ * (F' 1)⁻¹ := by
   have h := eq_of_invariant (fun φ => (F' φ)⁻¹ * F φ)
     (fun φ g => by
-      change (F' (FreeGroup.of g * φ))⁻¹ * F (FreeGroup.of g * φ) = (F' φ)⁻¹ * F φ
       rw [hF, hF', mul_inv_rev, mul_assoc, inv_mul_cancel_left]) φ 1
   have h1 : (F' φ)⁻¹ * F φ = (F' 1)⁻¹ * F 1 := by
     simpa only [mul_one] using h
@@ -371,8 +370,6 @@ theorem val_mul (c : X → G → Λ) (x : X) (φ ψ : FreeGroup G) :
   have h := potential_unique (c := fun ψ g => c (FreeGroup.prod ψ • FreeGroup.prod φ • x) g)
     (F := fun ψ => val c x (ψ * φ)) (F' := val c (FreeGroup.prod φ • x))
     (fun ψ g => by
-      change val c x (FreeGroup.of g * ψ * φ)
-        = c (FreeGroup.prod ψ • FreeGroup.prod φ • x) g * val c x (ψ * φ)
       rw [mul_assoc, val_of_mul, map_mul, mul_smul])
     (fun ψ g => val_of_mul c _ ψ g) ψ
   have h1 : val c x (ψ * φ) * (val c x φ)⁻¹ = val c (FreeGroup.prod φ • x) ψ := by
@@ -550,7 +547,7 @@ theorem IsForest.move (hT : IsForest T) (hK : ∀ x g, K x g → T x g)
   have agree : ∀ x g, Gen K x g → coc T c x g = τ x g :=
     fun x g h => (IsCocycle.eq_on_gen (isSubrel_gen K) (hσ.mono hle) hτ
       (fun x g h => ⟨Gen.edge h,
-        ((coc_edge hT c (hK x g h)).trans (if_pos h)).trans (coc_edge hKf _ h).symm⟩) h).2
+        ((coc_edge hT c (hK x g h)).trans (if_pos h)).trans (coc_edge hKf (fun _ g => FreeGroup.of g) h).symm⟩) h).2
   have hP := isSubrel_gen T
   refine IsForest.of_cocycle hP hσ fun y k h => ?_
   refine moved_cases (C := fun y k => Gen T y k ∧ coc T c y k = FreeGroup.of k) ?_ ?_ h
