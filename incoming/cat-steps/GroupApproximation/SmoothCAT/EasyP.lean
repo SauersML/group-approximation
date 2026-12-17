@@ -431,7 +431,7 @@ theorem exists_easy_of_cone {D : ℝ → ℝ → ℝ → ℝ} {Y : Type} [Metric
           (by rw [dist_comm b y₀, dist_comm a y₀, d1]; ring) }
   refine ⟨ball z (w / 4), isOpen_ball, mem_ball_self (by linarith only [w0]), ?_⟩
   intro _ _ φ' φ b' b l K hK KW off _ ε ε0
-  have near : ∀ x ∈ K, dist x z < w / 4 := fun x hx => KW hx
+  have near : ∀ x ∈ K, dist x z < w / 4 := fun _ hx => KW hx
   refine isGood_of_fan h κ0 Λ0.le δ0'.le h1 h2 ε0.le F (t₁ := dist y₀ z - w / 4) (t₂ := dist y₀ z + w / 4) hK
     (fun x hx => ?_) (fun x hx => ?_) (fun x hx t ht => ?_) b' b l off
   · show dist x z ≤ w

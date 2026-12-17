@@ -229,7 +229,7 @@ theorem arcsMeet_of_eq (e0 : 0 < e) (W0 : 0 ≤ W) (t0 : 0 ≤ t) (t1 : t ≤ 1)
   have k1 : t * (2 * e * W) ≤ 2 * e * W := mul_le_of_le_one_left p t1
   have k2 : (1 - t) * (2 * e * W) ≤ 2 * e * W := mul_le_of_le_one_left p (by linarith only [t0])
   have k3 : 0 ≤ (1 - t) * (2 * e * W) := mul_nonneg (sub_nonneg.2 t1) p
-  have c : ∀ x : ℝ, x * (2 * e * W) / e = 2 * x * W := fun x => by
+  have c : ∀ x : ℝ, x * (2 * e * W) / e = 2 * x * W := fun _ => by
     rw [div_eq_iff e0.ne']
     ring
   have H : arcH W e (t * (2 * e * W)) = -arcH W e ((1 - t) * (2 * e * W)) := by

@@ -1,7 +1,7 @@
-# cat-steps, 2026-12-16 21:51: The sphere at infinity of a conic CAT(-1) space of dimension 4, from one remaining part; the manifold is conic
+# cat-steps, 2026-12-16 22:10: The sphere at infinity of a conic CAT(-1) space of dimension 4, all parts; the manifold is conic
 GroupApproximation.SmoothCAT.Across SmoothCAT.isGood_across
-GroupApproximation.SmoothCAT.Arcs SmoothCAT.arc_surj SmoothCAT.arc_ker SmoothCAT.arc_err SmoothCAT.arcsMeet_of_eq SmoothCAT.arcsMeet_of_end SmoothCAT.continuous_arc
-GroupApproximation.SmoothCAT.BoundaryMain SmoothCAT.conicBoundary_of_easy
+GroupApproximation.SmoothCAT.Arcs SmoothCAT.arc_surj SmoothCAT.arc_ker SmoothCAT.arc_err SmoothCAT.arcsMeet_of_eq SmoothCAT.arcsMeet_of_end SmoothCAT.continuous_circleArc
+GroupApproximation.SmoothCAT.BoundaryMain SmoothCAT.conicBoundary
 GroupApproximation.SmoothCAT.ChartCone SmoothCAT.chartOfCone
 GroupApproximation.SmoothCAT.Charts SmoothCAT.isMoves_translations
 GroupApproximation.SmoothCAT.ConePoint SmoothCAT.coneOfPoint
@@ -13,10 +13,13 @@ GroupApproximation.SmoothCAT.ConicParts SmoothCAT.conicBoundary_of_parts
 GroupApproximation.SmoothCAT.Discs SmoothCAT.discsOfSteps
 GroupApproximation.SmoothCAT.Divide SmoothCAT.isGood_of_easy
 GroupApproximation.SmoothCAT.EasyP SmoothCAT.exists_easy_of_fibre SmoothCAT.isGood_of_param
+GroupApproximation.SmoothCAT.EasyT SmoothCAT.translationsAreEasy
+GroupApproximation.SmoothCAT.Faces SmoothCAT.exists_sphereRate SmoothCAT.exists_face SmoothCAT.exists_served
 GroupApproximation.SmoothCAT.FirstVariation SmoothCAT.HasLaw.transfer
 GroupApproximation.SmoothCAT.Flat SmoothCAT.isFlatAt_of_serves
 GroupApproximation.SmoothCAT.LensDisc SmoothCAT.lensesAreDiscs
 GroupApproximation.SmoothCAT.LensMotion SmoothCAT.lensesAreServed SmoothCAT.criticalIsolated
+GroupApproximation.SmoothCAT.LensStep SmoothCAT.isGood_lens SmoothCAT.IsTube.exists_sheets SmoothCAT.LensIsDisc.exists_isLens
 GroupApproximation.SmoothCAT.LinksNearby SmoothCAT.linksSphericalNearby
 GroupApproximation.SmoothCAT.Middle SmoothCAT.isGood_middle SmoothCAT.isGood_of_lens
 GroupApproximation.SmoothCAT.Outer SmoothCAT.isGood_outer
@@ -32,4 +35,5 @@ GroupApproximation.SmoothCAT.SphericalConeTheorem SmoothCAT.IsSpherical.of_cone 
 GroupApproximation.SmoothCAT.SphericalLaw SmoothCAT.isLaw_sphLaw
 GroupApproximation.SmoothCAT.Steps SmoothCAT.isGood_of_chain
 GroupApproximation.SmoothCAT.Suspension SmoothCAT.IsSuspension.nonempty_homeomorph
+GroupApproximation.SmoothCAT.Tube SmoothCAT.IsChart.exists_tube SmoothCAT.IsTube.fall
 GroupApproximation.SmoothCAT.TwoLaws SmoothCAT.IsCurved.exists_model
