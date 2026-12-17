@@ -52,7 +52,11 @@ sources:
       two AI agents that had no part in the proof searched for an earlier answer and for earlier work on
       the steps: arXiv, zbMATH, Crossref, the DataCite register, HAL, GitHub, public lists of results found
       with AI, the papers that cite the ones below, and about fifty web searches. No earlier answer was
-      found; the two newest papers on the question, of 11 November and 8 December 2026, treat it as open.
+      found; the two newest papers on the question, of 11 November and 8 December 2026, treat it as open. A
+      newer paper on aspherical spaces was also opened: L. Bartholdi, V. Ionin, A. Kuzminskiy and R. Mikhailov, On
+      the Whitehead asphericity conjecture (arXiv:2612.22493, version 1, 14 December 2026), which has a Lean
+      proof of its main theorem. It is about subcomplexes of aspherical two-dimensional complexes and says
+      nothing about manifolds, maps of degree one or Hopfian groups.
       Not seen: MathSciNet, Google Scholar, Zenodo's own search, the text of Hausmann's paper of 1987, and
       MathOverflow, which could not be opened. A search can miss work, and this is not a certification of
       priority. The same repository has a written proof, not formalized, for smooth manifolds in every
@@ -321,13 +325,15 @@ related_formalizations:
       76202dbbb6610ffcebbccfbf7a56f833a4c2a376, Apache License 2.0: Chains, Cone, Degree0, Homotopy,
       MayerVietoris, SmallChains, SmallSimplices, SubdivisionBoundary, SubdivisionHomotopy, and Spheres in large
       part. They are about singular chains, subdivision, Mayer-Vietoris and the homology of spheres. The files
-      of the source have no copyright line.
+      of the source have no copyright line, and the source has no NOTICE file. Each of the ten files names the
+      source, its licence and the changes at its head.
 
 status:
   scope: >-
     AsphericalHopfQuestion/Challenge.lean states five theorems, and AsphericalHopfQuestion/Solution.lean
     proves them from the other modules of the package. Not formalized: anything about smooth manifolds, and
-    anything about dimensions below 630.
+    anything about dimensions below 630. All files compile;
+    the comparison in Lean's kernel has not come to an end yet.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -391,19 +397,19 @@ alignment:
     - source: C. Neofytidis, arXiv:1712.03582 (2017), Problem 1.2, and arXiv:2211.06803 (2022), Problem 2.12
       lean: AsphericalHopfQuestion.not_neofytidisProblem12
       module: AsphericalHopfQuestion.Challenge
-      status: "proof written, not yet compiled"
+      status: "proved"
       note: >-
         NeofytidisProblem12 is the printed Problem 1.2 for topological manifolds.
     - source: C. Neofytidis, arXiv:2211.06803 (2022), Problem 2.11
       lean: AsphericalHopfQuestion.not_neofytidisProblem211
       module: AsphericalHopfQuestion.Challenge
-      status: "proof written, not yet compiled"
+      status: "proved"
       note: >-
         NeofytidisProblem211 is the printed question for closed connected orientable topological manifolds.
     - source: R. Kirby (ed.), Problems in low-dimensional topology (1995), Problem 5.26, page 277, for aspherical manifolds
       lean: AsphericalHopfQuestion.not_asphericalDegreeOneQuestion
       module: AsphericalHopfQuestion.Challenge
-      status: "proof written, not yet compiled"
+      status: "proved"
       note: >-
         The printed problem is about all closed orientable manifolds; it was answered by A. Henriksson
         (26 November 2026). The statement here is the same question for aspherical ones, the case of degree

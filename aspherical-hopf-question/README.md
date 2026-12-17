@@ -93,7 +93,7 @@ due to M. Davis (1983). Kernels of maps to `ℤ` in groups made from flag comple
 Leary ([2015](https://arxiv.org/abs/1512.06609)) has nested acyclic normal subgroups, indexed by the sets of integers, in groups
 with a finite classifying space and in groups of closed aspherical manifolds, and the shift for the groups that belong to these
 sets. M. Davis, G. Le and K. Schreve (2019) put aspherical manifolds together from thickened tori. The files on singular homology
-are adapted from [HamSandwich](https://github.com/akopjan/HamSandwich), a Lean development by akopjan.
+are adapted, with changes, from [HamSandwich](https://github.com/akopjan/HamSandwich), a Lean development by akopjan.
 
 **Added here:** the row, the homeomorphism of `W` that shifts it and keeps every face, and the exchange. Some sources we know only
 through later texts, among them the papers of Baumslag, Davis (1983) and Mess and the page of Ivanov and Agol.
