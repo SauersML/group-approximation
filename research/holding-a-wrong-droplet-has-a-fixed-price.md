@@ -106,13 +106,17 @@ This is Step 2 of the entropy proof for driven walls behind attempt 14 of `bound
     * If a wall counts by its distance while the place is bad, `S` grows like `w ℓ`, because a droplet that flickers changes the count of all walls at once. *Breaks.*
     * If a wall counts by its chance to get away before it meets the bad place, wall and droplet moving together, `S ≤ 0.2 w/ℓ` for all lengths. *This one works in the test.*
 
-    *Open:* a proof; many heights that share a droplet; many walls on one wire; droplets with a shape.
+    In these rows droplets are common, `Pℓ` of order `0.3` or more, `P` their weight in equilibrium. *For rare droplets* (`Pℓ` far below 1, `ℓ` up to 600) the first and the last of these counts both work, with about `wP` left over (the second was not run). But there a single wire pays about `3w` for every length: a wall that walks away lets the droplet close. The price `w/ℓ` per height needs other heights that hold the droplet meanwhile. **That case, many heights and one rare droplet, is the dangerous one, and it is not tested.**
+
+    *An exact bound for the damage of one wire (in this model; read by hand by a second AI agent).* Count each wall by its chance to get beyond `ℓ` before it is absorbed, seen from the full state. This count is harmonic wherever a wall is present, and births only add to it. A wall that enters at `ℓ` goes from 1 to its chance. So for every `f` the loss is at most `∫ f² dν`, where `ν(s) = π(s) · w · P(a wall that enters at ℓ now is absorbed)` for every state `s` in which a wall can enter, and 0 for the others. In words: what is lost is at most what comes in and is absorbed.
+
+    *Open:* that the price pays for this, `Σ_y ∫ f² dν_y ≤ M 𝓔(f) + (small) ∫ f²`, summed over the heights `y` that share a droplet; many walls on one wire; droplets with a shape.
 
 **What the attempts have in common.** 1, 2, 5 and 6 ask for a relaxation time, that is, for control of the worst configuration. The question needs less: that a large droplet can't be held cheaply. Attempts 7 and 8 use only that, and what they need is an exact small translation, which a lattice doesn't have.
 
 ## Ways on
 
 * A finite-range model on `Z^b`, `b ≥ 3`, with larger alphabet or with moves of several spins, that has two phases and an exact driven dynamics in every direction.
-* The inequality `loss ≤ M 𝓔 + (small)` for the last count of attempt 11, with `M` independent of the length.
+* The inequality at the end of attempt 11, with `M` independent of the length and of the size of the droplet.
 * The version with effective conductances after Lemma 3: a wrong droplet at `x`, with the wires there, has a price of at least `c · cap(x)`, the effective conductance of the wires seen from `x`. It still needs a price for the environment alone.
 * Lemma 2 for a ferromagnet: show that a droplet of radius `ρ` survives a time `ρ^C` with probability at most `exp(−ρ^(C+ε))` from all minus.

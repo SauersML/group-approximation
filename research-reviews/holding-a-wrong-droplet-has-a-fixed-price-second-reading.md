@@ -53,3 +53,14 @@ Same reader, by hand, every step, in the author's text (sha256 beginning `d11544
 - *Not used:* that `μ` is stationary. It is needed only to compare the loss with the current.
 
 **Not checked in this version.** The numbers in attempt 11, the tests of Lemma 4 on random systems, and the new line under "Ways on".
+
+## The bound at the end of attempt 11, added after that on 17 December 2026
+
+Same reader, by hand. **Correct for the model of attempt 11 (one wire, at most one wall outside the open place), after one change.** Page now: sha256 `c44088e62964119afe00836ffde5af8104a217c6f19f74f20fc37c08e5af6f05`.
+
+- *Summation by parts.* The loss is `Σ k (N(s)-N(s'))(f(s)²-f(s')²) = ∫ f² (-L N) dπ`, the crossing at `ℓ` included. This holds for every `f`.
+- *Walls that are present.* Let `N` be the sum, over the walls present, of the chance to get beyond `ℓ` before being absorbed, under the full dynamics from the full state. For these walls the count is a martingale, whatever else happens, new walls included. A wall that has left counts 1.
+- *New walls.* A birth adds a number `>= 0` to `N`. A wall that enters at `ℓ`, at rate `w`, counted 1 before and counts its chance now. So `-L N(s) <= w P(it is absorbed)` in every state in which a wall can enter, and `-L N(s) <= 0` in all others.
+- *The change.* The draft had a further term of order `w²` for an entry while a wall sits at the open place. For a general `f` with `∫ f² = 1` this term would be of order `w`, since `f²` can sit on just these states. It is not needed: with `ν` defined for all states these entries are contained in `∫ f² dν`.
+
+**Not checked:** the numbers in attempt 11, old and new; the same bound for many heights; and the inequality called open there.
