@@ -130,8 +130,7 @@ theorem isForm_bodyBil (z : ℝ) : IsForm (bodyBil (V := V) (W := W) z) where
         ((x + y).2 j - (∑ a, x.1 a + ∑ a, y.1 a)) * (w.2 j - ∑ a, w.1 a)) =
         ∑ j, ((∑ a, x.1 a) * (∑ a, w.1 a) - (x.2 j - ∑ a, x.1 a) * (w.2 j - ∑ a, w.1 a)) +
         ∑ j, ((∑ a, y.1 a) * (∑ a, w.1 a) - (y.2 j - ∑ a, y.1 a) * (w.2 j - ∑ a, w.1 a)) := by
-      rw [← Finset.sum_add_distrib]
-      refine Finset.sum_congr rfl fun j _ => ?_
+      refine Eq.trans (Finset.sum_congr rfl fun j _ => ?_) Finset.sum_add_distrib
       have k : (x + y).2 j = x.2 j + y.2 j := rfl
       rw [k]
       ring
@@ -148,8 +147,7 @@ theorem isForm_bodyBil (z : ℝ) : IsForm (bodyBil (V := V) (W := W) z) where
     have s3 : ∑ j, (t * (∑ a, x.1 a) * (∑ a, w.1 a) -
         ((t • x).2 j - t * ∑ a, x.1 a) * (w.2 j - ∑ a, w.1 a)) =
         t * ∑ j, ((∑ a, x.1 a) * (∑ a, w.1 a) - (x.2 j - ∑ a, x.1 a) * (w.2 j - ∑ a, w.1 a)) := by
-      rw [Finset.mul_sum]
-      refine Finset.sum_congr rfl fun j _ => ?_
+      refine Eq.trans (Finset.sum_congr rfl fun j _ => ?_) (Finset.mul_sum _ _ _).symm
       have k : (t • x).2 j = t * x.2 j := rfl
       rw [k]
       ring
@@ -287,7 +285,7 @@ theorem boostVec_eq (x y : body K X) (u : (V → ℝ) × (W → ℝ)) :
   · module
 
 /-- The boost maps `x` to a positive multiple of `y`. -/
-theorem boostVec_self (x y : body K X) : ∃ k > 0, boostVec z x y x.1 = k • y.1 := by
+theorem boostVec_self (x y : body K X) : ∃ k : ℝ, 0 < k ∧ boostVec z x y x.1 = k • y.1 := by
   have n0 : 0 < bodyForm z x.1 x.1 := by linarith [one_le_bodyForm z x]
   have n1 : 0 < bodyForm z y.1 y.1 := by linarith [one_le_bodyForm z y]
   have r0 := Real.sqrt_pos.2 n0

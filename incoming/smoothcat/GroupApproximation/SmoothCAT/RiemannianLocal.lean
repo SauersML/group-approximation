@@ -256,7 +256,7 @@ theorem norm_frame_sub_lt [IsRiemannianManifold (𝓡 n) N] {z : 𝔼} (hz : z �
     (hin : ∀ x, dist ((extChartAt (𝓡 n) p).symm (e z a)) x < L →
       x ∈ (extChartAt (𝓡 n) p).source ∧ extChartAt (𝓡 n) p x ∈ ball z₀ δ) :
     ‖frame p z b - frame p z a‖ < L := by
-  obtain ⟨_, h0, h1, hσ, hl, hσL⟩ := exists_short_path h
+  obtain ⟨_, h0, h1, hσ, hl, hσL⟩ := exists_short_path (n := n) h
   have k := (enorm_frame_sub_le p g hg H hz ha hb hσ h0 h1 fun t ht => hin _ (hσL t ht)).trans_lt hl
   exact (ENNReal.ofReal_lt_ofReal_iff (dist_nonneg.trans_lt h)).1 ((ofReal_norm _).trans_lt k)
 
