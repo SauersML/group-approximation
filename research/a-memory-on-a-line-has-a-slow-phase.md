@@ -19,11 +19,13 @@ title: "OPEN in general, proved for fast forgetting with a bound for long window
 
 If for ONE stationary measure `C(J)` grows at most exponentially with the length of `J`, then no other stationary measure is fast, whatever its constants are. This is `a-line-has-at-most-one-fast-phase`. The reason in one sentence: a fast phase closes small holes by itself, so letters of it on a Cantor set are enough for a long island; so such islands are cheap in the other phase, and it cannot forget them fast enough. In particular, if a symmetry of the rule exchanges the two states of a memory, both are slow.
 
+**More than "not exponential".** By `two-phases-on-a-line-are-not-both-almost-fast` no two stationary measures both forget like `exp(-g t/(log t)^beta)` with some `beta < 1` (again with a constant that grows at most exponentially with the window for one of them). If one does, every other one forgets no faster than `exp(-K t loglog t/log t)`.
+
 ## What is open
 
 1. **Long windows.** Suppose that every fixed window is forgotten exponentially fast, but `C(J)` grows faster than exponentially, for all phases. The holes still close, as far as fixed windows can see. What is missing: that afterwards the state differs from the phase in few places only, on long intervals. A phase of this kind would not be fast in every sense of the word: if `C(J)` grows at most exponentially, a window of length `l` has forgotten after a time proportional to `l`; if it grows faster, there may be windows of length `l` that remember for much longer than any multiple of `l`. So one can say that such a phase is slow on large scales. But the conjecture as stated above does not say so, and it stays open in this case.
 2. **A slow rival.** Can a fast phase have a rival at all? By the theorem the rival is slow, and islands of the fast phase have in it a probability of `exp(-o(n))`. By `a-fast-decoupled-state-on-a-line-is-alone` the fast phase then has an attraction in space: far surroundings make some wrong words of length `n` cheaper by a factor `exp(cn)`.
-3. **What "slow" means.** The theorem shows only that the forgetting is not exponential. Wrong islands of all sizes `n`, each of which dies in a time proportional to `n`, are enough for that, if their probability is not exponentially small in `n`. In Gács' automaton much more happens. A statement that deserves the word "hierarchical" is still missing.
+3. **What "slow" means.** The theorems show only that the forgetting is not exponential, nor nearly so in the sense above. Wrong islands of all sizes `n`, each of which dies in a time proportional to `n`, are enough for that, if their probability is not exponentially small in `n`. In Gács' automaton much more happens. A statement that deserves the word "hierarchical" is still missing.
 
 ## Attempts that failed
 
