@@ -1,0 +1,13 @@
+{
+  "challenge_module": "LochNessFiniteQuotients.Challenge",
+  "solution_module": "LochNessFiniteQuotients.Solution",
+  "theorem_names": [
+    "LochNessFiniteQuotients.lochNessMonster_every_finite_group",
+    "LochNessFiniteQuotients.exists_hom_of_involutions"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

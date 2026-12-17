@@ -1,0 +1,14 @@
+{
+  "challenge_module": "BridsonQuestion116.Challenge",
+  "solution_module": "BridsonQuestion116.Solution",
+  "theorem_names": [
+    "BridsonQuestion116.exists_quasiIsometric_prod_int",
+    "BridsonQuestion116.exists_bilipschitzEquivalent_prod_int_pow",
+    "BridsonQuestion116.exists_bilipschitzEquivalent_prod"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

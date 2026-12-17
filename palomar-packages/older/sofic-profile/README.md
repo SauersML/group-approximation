@@ -1,0 +1,131 @@
+# A linear group of exponential growth with polynomial sofic profile
+
+This package answers two questions of G. Arzhantseva and P.-A. Cherix and one of H. Bradford about how many
+points are needed to approximate a group by permutations, with a proof checked by Lean 4.
+
+Let G be a group with a finite generating set S. An approximation of order n by permutations of k points is
+a map π from G to Sym(k) that is multiplicative on the ball of radius n up to an error on less than k/n
+points, and that sends different elements of the ball to permutations that differ on more than (1 − 1/n)k
+points. The group is *sofic* if there is such an approximation for every n. The *sofic profile* of G is the
+least possible k, as a function of n.
+
+## The questions
+
+G. Arzhantseva and P.-A. Cherix, *Quantifying metric approximations of discrete groups*, Ann. Fac. Sci.
+Toulouse Math. (6) 33 (2024), 831-877, [doi 10.5802/afst.1788](https://doi.org/10.5802/afst.1788), p. 873:
+
+> Question 6.11. Is β_{G,S}(n) ≼ D^sof_{G,S}(n) for a sofic group G?
+
+> Question 6.13. Does there exist a finitely generated linear group of exponential growth with
+> polynomial/subexponential sofic profile D^sof_{G,S}(n)?
+
+H. Bradford, *Quantifying local embeddings into finite groups*,
+[arXiv:2104.07111v2](https://arxiv.org/abs/2104.07111v2), p. 20 (⋨ stands for the printed sign, "≾ and
+not ≈"):
+
+> Question 7.7. Does there exist a finitely generated LEF group Γ with D^sof_Γ ⋨ L_Γ? How far apart can the
+> growth of D^sof_Γ and L_Γ be?
+
+Here β is the growth function, D^sof the sofic profile, and L_Γ(n) the least order of a finite group into
+which the ball of radius n embeds locally.
+
+**The answers** are: 6.13 yes; 6.11 not in general; 7.7, first sentence, yes. One group does all three.
+
+## The definitions
+
+The answers depend on the exact definition of the sofic profile, so here it is word for word. F is a family
+of groups G_α, each with a bi-invariant distance d_α, a dimension k_α and a constant ε_α > 0.
+
+> **Definition 2.1** (p. 834). Let n ∈ ℕ and ε_α > 0. An (n, ε_α)-approximation of (G, S) by a group G_α is
+> a function π: G → G_α satisfying the following: (1) d_α(π(g)π(h), π(gh)) < 1/n for every g, h ∈ B_{G,S}(n)
+> with gh ∈ B_{G,S}(n), and (2) d_α(π(g), π(h)) > ε_α − 1/n for every g, h ∈ B_{G,S}(n) such that g ≠ h. Such
+> an (n, ε_α)-approximation is said to be of dimension k_α.
+
+> **Definition 2.2** (p. 834). [...] The F-profile of G is the function D^F_{G,S}: ℕ → ℕ ∪ {+∞} defined by
+> D^F_{G,S}(n) = min {k ∈ ℕ | there exists an (n, ε_α)-approximation of G by G_α of dimension k_α = k}. [...]
+
+> **Definition 3.1** (p. 841). A group G is said to be sofic if it is approximable by
+> F^sof = (Sym(n), d_Ham, n, 1)_{n∈ℕ}, in the sense of Definition 2.1. We call sofic profile D^sof_G and sofic
+> dimension dim^sof_G of a sofic group G the F^sof-profile and F^sof-dimension (respectively) for such a choice
+> of the approximating family F = F^sof.
+
+Here d_Ham(σ, τ) = |{i | σ(i) ≠ τ(i)}| / n for σ, τ in Sym(n) (p. 841).
+
+## How this fits with other statements in the paper
+
+At three places the paper gives growth rates that differ from what we get from these definitions. We list
+them so that readers can judge for themselves. Nothing in this list is part of the Lean statement, and none
+of it questions which groups are sofic: only growth rates are concerned.
+
+1. *Proposition 3.3 (p. 842)* says that D^sof is equivalent to a profile defined by finite labelled graphs.
+   In the graph version one good vertex already needs as many vertices as the ball has elements, so for the
+   group used here that profile grows at least exponentially, while D^sof is at most polynomial. A reader who
+   understands Questions 6.11 and 6.13 through the graph profile is asking something else, and this package
+   does not answer that.
+2. *The text after Corollary 4.10 (p. 859)* says that D^sof ≃ Φ for sofic groups that are stable in
+   permutations, where Φ(n) is the least index of a normal subgroup that meets the ball of radius n only in
+   the identity. As we read it, D^sof counts the points that are permuted, while Φ counts the elements of a
+   finite group, and a finite group can act on far fewer points than it has elements. The group used here is
+   stable in permutations (Levit and Lubotzky, [arXiv:1909.11842](https://arxiv.org/abs/1909.11842), Theorem
+   1.4), and its Φ grows at least exponentially.
+3. *Examples 3.4 and 4.11 (1) (pp. 842, 843 and 859)* give D^sof(n) ≃ n^d for ℤ^d. For ℤ³ the definitions
+   give at most 16n²: let v in ℤ³ act on 𝔽_p × 𝔽_p by (s, x) ↦ (s, x + v₁ + v₂s + v₃s²) with a prime
+   2n < p ≤ 4n. Two different elements of the ball of radius n then agree on at most a fraction 2/p < 1/n of
+   the points. This is not formalized here.
+
+## The statement
+
+[`SoficProfile/Challenge.lean`](SoficProfile/Challenge.lean) states the results using only Mathlib and the
+definitions in that file. The group is the subgroup of GL₂(ℚ(t)) generated by the matrices of x ↦ tx and
+x ↦ x + 1. There are three theorems.
+
+- `exponential_growth_and_polynomial_sofic_profile`: the ball of radius n has at least 2^⌊n/2⌋ elements,
+  and the sofic profile is at most (16n² + 2)² for n ≥ 1.
+- `growth_not_le_sofic_profile`: the group is sofic, and its growth function is not ≼ its sofic profile.
+- `sofic_profile_strictly_below_lef_growth`: the group is LEF, its sofic profile is ≾ its LEF growth, and
+  the converse fails.
+
+[`SoficProfile/ModelTests.lean`](SoficProfile/ModelTests.lean) tries the definitions on small examples.
+
+## The proof
+
+Every element of the group is a map x ↦ t^k x + P with an integer k and a Laurent polynomial P with integer
+coefficients. In the ball of radius L, |k| and all exponents and coefficients of P are at most L in absolute
+value.
+
+- Let p be a prime with 8n² + 1 < p ≤ 16n² + 2; it exists by Bertrand's postulate. The group acts on the
+  p(p − 1) pairs (s, x) with s ≠ 0 and x in 𝔽_p: put t = s and apply the affine map to x.
+- Let w ≠ 1 have length at most 2n. The values s for which w acts on x as the identity are zeros of a
+  nonzero polynomial of degree at most 4n, so there are at most 4n of them. For every other s, w fixes at
+  most one x. So w fixes fewer than p(p − 1)/n pairs.
+- Two different elements g, h of the ball of radius n agree at a pair exactly when h⁻¹g fixes it. This
+  gives the bound for the sofic profile. The action also embeds the ball into a finite group, so the group
+  is LEF.
+- The products of m factors, each of them (x ↦ tx) or (x ↦ tx + 1), are all different. This gives 2^m
+  elements in the ball of radius 2m, and every finite group into which the ball embeds has at least as many.
+
+## What is not claimed
+
+- The answers are for the sofic profile as quoted above, and for nothing else.
+- Only an upper bound for the sofic profile is proved. How far apart D^sof and L can be, the second sentence
+  of Question 7.7, is not answered.
+- The method is not new. Acting through reductions modulo a prime is standard, and that such groups
+  exist can also be derived from arguments in [arXiv:0707.1833](https://arxiv.org/abs/0707.1833) and
+  [arXiv:2202.04060](https://arxiv.org/abs/2202.04060).
+- A first answer, with x ↦ 2x and x ↦ x + 1 over ℚ, was committed to the repository
+  [SauersML/group-approximation](https://github.com/SauersML/group-approximation) on 15 December 2026.
+- Searches of arXiv, Zenodo, papers citing the two sources and the Palomar registry on 15 December 2026
+  found no explicit earlier answer. MathSciNet and zbMATH were not searched. A search can miss things.
+
+## Checking it
+
+`comparator-sofic-profile.json` names the compared theorems. The workflow `Palomar package` builds the
+package, prints the axioms of the theorems (only `propext`, `Classical.choice` and `Quot.sound` are allowed)
+and runs the complete Palomar preflight.
+
+## How it was made
+
+Claude (Anthropic) found the argument, wrote the Lean proof and wrote all text, under the author's
+direction. No human expert has reviewed this work.
+
+Released under the Apache License 2.0; see [`LICENSE`](LICENSE).

@@ -1,0 +1,11 @@
+{
+  "challenge_module": "EverySpectralRadius.Challenge",
+  "solution_module": "EverySpectralRadius.Solution",
+  "theorem_names": [
+    "EverySpectralRadius.exists_spectralRadius_eq",
+    "EverySpectralRadius.openProblem71",
+    "EverySpectralRadius.exists_interval_card",
+    "EverySpectralRadius.exists_card_mul_spectralRadius_eq"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

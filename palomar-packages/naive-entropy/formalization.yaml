@@ -1,0 +1,272 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: >-
+    Infinite stabilizers force naive entropy zero, for every countable group (answers Question 9 of
+    Bowen's Examples in the entropy theory of countable group actions)
+  description: >-
+    Let a countable group act on a standard probability space and preserve the measure. If almost every
+    point has an infinite stabilizer, the measure naive entropy of the action is 0. The action need not
+    be ergodic, and there is no other condition on the group. It follows that an ergodic action with
+    positive measure naive entropy has finite stabilizers almost everywhere, which answers a question of
+    L. Bowen from 2017 (arXiv:1704.06349v3, page 59, Question 9) with yes. The question is also asked for
+    topological naive entropy. There the answer is no: the shift of the integers on two symbols has
+    positive topological naive entropy, and the measure of one constant sequence is ergodic and is fixed
+    by the whole group. A stronger example follows from a theorem of C. Liu (arXiv:2607.20735v2, Theorem
+    1.4). Idea of the proof: take a finite set E of group elements with nearly the smallest entropy per
+    element. If g fixes many points, the set E g gives no new information at these points, so the union of
+    E and E g has twice the size but clearly less than twice the entropy, unless E has little entropy
+    there. A theorem of B. H. Neumann on coset covers makes E and E g disjoint if g has infinitely many
+    conjugates; for the elements with finitely many conjugates there are large almost invariant finite
+    sets. The theorem is modelled on Meyerovitch's theorem for sofic entropy and sofic groups; Weiss had
+    pointed out the case of amenable groups. We found no earlier answer for measure naive entropy. AI
+    agents, directed by Sauers, found the argument and wrote the Lean proof and all text, this abstract
+    included. No human expert has reviewed this work.
+  # People only. Never list an AI model, agent or tool in these two fields.
+  authors: [Sauers]
+  responsible_maintainers: [SauersML]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.DS, math.GR]
+  msc2020: ["37A35", "37A15", "28D20", "37B40"]
+
+sources:
+  - title: Infinite stabilizers force naive entropy zero
+    type: original-proof
+    relationship: other
+    contributors:
+      - name: AI agents
+        role: >-
+          found the argument, wrote the Lean proof, the metadata and all text, under the author's
+          direction
+    note: >-
+      The written proof that the Lean proof follows is in the public repository
+      SauersML/group-approximation, page research/positive-naive-entropy-finite-stabilizers-one-doubling.md.
+      The Lean proof was first written there, in the folder GroupApproximation/NaiveEntropy, and adapted here.
+      It proves slow growth by counting words, without amenability, where the page uses Følner sets.
+      AI agents searched for an earlier answer in December 2026, in arXiv, zbMATH, the DataCite register,
+      the lists of papers that cite Bowen, Burton and Meyerovitch, and the web, and found none for measure
+      naive entropy. MathSciNet was not searched, the journal version of Bowen's article was not seen, and
+      most of the citing papers were not opened. This is not a claim of priority.
+
+  - title: Examples in the entropy theory of countable group actions
+    authors: [Lewis Bowen]
+    year: 2017
+    type: paper
+    id: https://arxiv.org/abs/1704.06349
+    location: "arXiv version 3 (December 2018), page 59, Question 9; Definitions 7 and 8"
+    relationship: background
+    note: >-
+      "If Γ ↷^T (X, µ) is ergodic and has positive naive entropy (topological or measure) then is
+      Stab_T(x) finite for a.e. x?" The question is older: versions 1 and 2 (April 2017)
+      ask it for Rokhlin entropy and add that it makes sense with naive entropy too. For Rokhlin
+      entropy the answer is no, by an example of an anonymous reviewer in version 3. The definitions of
+      the statement are those of version 3.
+
+  - title: Positive sofic entropy implies finite stabilizer
+    authors: [Tom Meyerovitch]
+    year: 2016
+    type: paper
+    id: https://arxiv.org/abs/1504.08137
+    location: "arXiv version 3, Theorem 1.1"
+    relationship: background
+    note: >-
+      The analogous theorem for sofic entropy and countable sofic groups; it names a remark of B. Weiss
+      for amenable groups. Its idea that labels repeat along the stabilizer is also used here, for the
+      elements with finitely many conjugates. The argument for elements with infinitely many conjugates
+      has no counterpart there. The theorem itself is not used in the proof.
+
+  - title: >-
+      Finite entropy actions of free groups, rigidity of stabilizers, and a Howe-Moore type phenomenon
+    authors: [Brandon Seward]
+    year: 2016
+    type: paper
+    id: https://arxiv.org/abs/1205.5090
+    location: "J. Anal. Math. 129 (2016), 309-340; arXiv version 4 (January 2015), Theorem 1.1"
+    relationship: background
+    note: >-
+      For finitely generated free groups that are not cyclic: if the f-invariant entropy of an action is
+      defined and is not minus infinity, then in every factor almost every stabilizer is trivial or has
+      finite index. Not used in the proof.
+
+  - title: Zero entropy is generic
+    authors: [Lewis Bowen]
+    year: 2016
+    type: paper
+    id: https://arxiv.org/abs/1603.02621
+    location: "Lemma 9.3"
+    relationship: background
+    note: >-
+      The naive entropy is 0 if infinitely many elements of the group act trivially. Not used in the
+      proof.
+
+  - title: Naive entropy of dynamical systems
+    authors: [Peter Burton]
+    year: 2016
+    type: paper
+    id: https://arxiv.org/abs/1503.06360
+    location: "arXiv version 3 (February 2016); Israel J. Math. 219 (2017), 637-659"
+    relationship: background
+    note: >-
+      Studies naive entropy for measurable and for topological actions of any countable group. Bowen
+      credits topological naive entropy to this work (page 40 of arXiv:1704.06349v3). Not used in the
+      proof.
+
+  - title: >-
+      Li-Yorke chaos along any infinite sequence: relative mixing, sofic and Rokhlin entropy versus
+      naive entropy
+    authors: [Chunlin Liu]
+    year: 2026
+    type: paper
+    id: https://arxiv.org/abs/2607.20735
+    location: "arXiv version 2 (24 September 2026), Theorem 1.4"
+    relationship: background
+    note: >-
+      An earlier and stronger example for the topological half: a subshift with positive topological
+      naive entropy in which all points converge to one common fixed point along a sequence in the
+      group. It follows that the point mass at this point is the only invariant probability measure.
+      This consequence is our remark; the paper does not state it and does not mention Bowen's question.
+      Not used in the proof.
+
+  - title: Krieger's finite generator theorem for actions of countable groups III
+    authors: [Andrei Alpeev, Brandon Seward]
+    year: 2021
+    type: paper
+    id: https://arxiv.org/abs/1705.09707
+    location: "Corollary 1.12; Ergodic Theory Dynam. Systems 41 (2021), 2881-2917"
+    relationship: background
+    note: >-
+      For sofic groups: if almost all stabilizers have at least k elements, the sofic entropy is at most
+      1/k times the Rokhlin entropy; if almost all stabilizers are infinite, the sofic entropy is 0. Not
+      used in the proof.
+
+  - title: Weak containment and Rokhlin entropy
+    authors: [Brandon Seward]
+    year: 2016
+    type: paper
+    id: https://arxiv.org/abs/1602.06680
+    location: "arXiv version 2 (May 2017), Theorems 1.5 and 7.5"
+    relationship: background
+    note: >-
+      For free actions of countably infinite groups the Rokhlin entropy is at most the naive entropy of a
+      generating partition. The README compares the theorem with this. Not used in the proof.
+
+  - title: Groups covered by permutable subsets
+    authors: [Bernhard H. Neumann]
+    year: 1954
+    type: paper
+    location: "J. London Math. Soc. 29 (1954), Lemma 4.1"
+    relationship: background
+    note: >-
+      A group is not a finite union of cosets of subgroups of infinite index. Used from Mathlib, which
+      contains its proof and this reference. The paper was not opened.
+
+  - title: Shearer's inequality and infimum rule for Shannon entropy and topological entropy
+    authors: [Tomasz Downarowicz, Bartosz Frej, Pierre-Paul Romagnoli]
+    year: 2015
+    type: paper
+    id: https://arxiv.org/abs/1502.07459
+    location: "Theorem 4.2 and Section 5; Contemporary Mathematics 669 (2016), 63-75"
+    relationship: background
+    note: >-
+      For amenable groups the infimum over finite sets is the usual entropy of a partition, so for these
+      groups the theorem was known. Section 5 considers the same formula for arbitrary groups. Not used
+      in the proof.
+
+  - title: The structure of finitary permutation groups
+    authors: [Peter M. Neumann]
+    year: 1976
+    type: paper
+    location: "Arch. Math. 27 (1976), 3-17, Lemma 2.3"
+    relationship: background
+    note: >-
+      The separation lemma: if all orbits of a group are infinite, some element moves a given finite set
+      off another one. The lemma exists_translate_apart is the case in which the group acts on itself by
+      conjugation. Not opened; read in Neumann's lecture notes, arXiv:2307.11564, page 14, Theorem 3.1.
+      The proof here uses B. H. Neumann's theorem on cosets directly.
+
+related_formalizations: []
+
+status:
+  scope: >-
+    NaiveEntropy/Challenge.lean states three theorems: the general one, the answer to the question for
+    measure naive entropy, and the answer for topological naive entropy. NaiveEntropy/Defs.lean repeats
+    the definitions for the proof files, and NaiveEntropy/Solution.lean proves the theorems from the other
+    modules. NaiveEntropy/FairCoin.lean, an example in which the hypotheses of the second theorem hold, is
+    not part of the statement. Not formalized: the example that follows from
+    Liu's theorem.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: NaiveEntropy.naiveEntropy_eq_zero_of_infinite_stabilizers
+      file: NaiveEntropy/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-naive-entropy.json
+    - declaration: NaiveEntropy.finite_stabilizers_of_naiveEntropy_pos
+      file: NaiveEntropy/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-naive-entropy.json
+    - declaration: NaiveEntropy.not_topologicalVersion
+      file: NaiveEntropy/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-naive-entropy.json
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      tool_setup: AI agents, directed by the author; Lean compiled on GitHub Actions
+  notes: >-
+    AI agents found the argument and wrote the Lean development, the metadata and all text. The author
+    directed the work. The AI systems used are not named here.
+
+fidelity:
+  divergences: >-
+    The question is split into its two versions, which have different answers. The first theorem is more
+    general than the question: it does not assume that the action is ergodic. The action is a group action
+    at every point, while the article allows exceptions of measure zero; for a countable group
+    these can be removed, and the Challenge says how. In both definitions of naive entropy the finite
+    set W is nonempty, as on page 9 of the article; page 18 leaves the word out. Sets in a partition
+    may be empty, so finite partitions are included. Groups and spaces live in Type, which is no
+    restriction for countable groups and standard Borel spaces.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    The written proof was read by one AI agent other than its author. Three AI agents compared the
+    definitions and the answer to the question with the article, in an earlier form of the statement. An
+    AI agent compared the definitions and all three statements with the article in their present form.
+    All of them found that they match. No human expert has reviewed this work.
+
+alignment:
+  namespace: NaiveEntropy
+  statements:
+    - source: L. Bowen, arXiv:1704.06349v3, Question 9, page 59
+      lean: NaiveEntropy.finite_stabilizers_of_naiveEntropy_pos
+      module: NaiveEntropy.Challenge
+      status: "proved in NaiveEntropy/Solution.lean"
+      note: >-
+        Answers the question for measure naive entropy: yes.
+    - source: L. Bowen, arXiv:1704.06349v3, Question 9, page 59
+      lean: NaiveEntropy.not_topologicalVersion
+      module: NaiveEntropy.Challenge
+      status: "proved in NaiveEntropy/Solution.lean"
+      note: >-
+        Answers the question for topological naive entropy: no.
+
+acknowledgements: >-
+  The question is Lewis Bowen's, and both definitions of naive entropy are taken from Bowen's article;
+  topological naive entropy is due to Peter Burton. Tomasz Downarowicz, Bartosz Frej and Pierre-Paul
+  Romagnoli proved that for amenable groups the infimum formula gives the usual entropy. The theorem is modelled on Tom Meyerovitch's
+  theorem for sofic entropy, whose idea of repeating labels is used here; Benjamin Weiss had pointed
+  out the case of amenable groups, and Andrei Alpeev and Brandon Seward have related theorems for sofic
+  and Rokhlin entropy. For the topological half a stronger example follows from a theorem of Chunlin Liu.
+  The proof uses B. H. Neumann's theorem on coset covers, which is in
+  Mathlib; the lemma made from it is a case of P. M. Neumann's separation lemma. Built on Lean 4 and Mathlib, with the work of all their contributors. We claim no approval by
+  anybody cited here.

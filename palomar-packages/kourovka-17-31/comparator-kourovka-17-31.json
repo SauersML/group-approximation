@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Kourovka1731.Challenge",
+  "solution_module": "Kourovka1731.Solution",
+  "theorem_names": [
+    "Kourovka1731.kourovka_17_31",
+    "Kourovka1731.exists_fg_subgroup_finite_abelianization"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

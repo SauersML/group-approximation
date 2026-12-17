@@ -1,0 +1,448 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: >-
+    A group of type (FP)_∞ whose centre is not finitely generated (a question of Bieri, 1980)
+  description: >-
+    R. Bieri asked in 1980 (Math. Z. 170, page 264) whether every group of type
+    (FP)_∞ has a finitely generated centre. The answer is no: for every integer
+    n ≥ 2 there is a group of type (FP)_∞ whose centre is isomorphic to the
+    additive group of the ring ℤ[1/n]. This is a short step from print. For a prime
+    number p, H. Abels and K. S. Brown (1987) have groups of type F_k with centre
+    ℤ[1/p], for each k, and S. Witzel and M. Zaremsky (arXiv:1405.5491, Theorem
+    8.10) glue them into a group of type F_∞. There the centre is lost; if the first
+    and the last index are never split, it stays, and the answer follows in about
+    ten lines. We found nobody who had said it. New here is a proof, checked by
+    Lean, that quotes none of these theorems and treats all n at once. The group
+    consists of the products of an upper triangular matrix over ℤ[1/n], with rows
+    and columns indexed by the dyadic numbers between 0 and 1, and an element of
+    Thompson's group F, which permutes these numbers; one column and one row are
+    held fixed, and the entry where they meet is central.
+    Type (FP)_∞ is proved with two actions on acyclic complexes: lists of vectors
+    in general position, and cubes of subdivisions with cosets of finite
+    triangular groups. No theorem from the literature is assumed. The result says
+    nothing about groups of type F or FP; for type F this is Problem 5.11 (A) of
+    Kirby's list (1995) and Question 2.5 of I. Belegradek, arXiv:1208.5220. The
+    connectivity lemma of the proof follows an argument of Witzel and Zaremsky.
+    AI agents, directed by Sauers, found the argument and wrote the Lean proof and
+    this text; no human expert has reviewed them.
+  authors: [Sauers]
+  responsible_maintainers: [SauersML]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.GR, math.KT]
+  msc2020: [20J05, 20F65, 20F69]
+
+sources:
+  - title: "A group of type (FP)_∞ whose centre is isomorphic to ℤ[1/n]"
+    type: original-proof
+    relationship: other
+    contributors:
+      - name: "AI agents"
+        role: >-
+          Found the argument, wrote the Lean proof and the prose
+    note: >-
+      In https://github.com/SauersML/group-approximation: the answer, for another
+      group and with quoted theorems, in commit afdaae77e (2026-12-16, 14:56 UTC),
+      page research/type-f-infinity-group-with-centre-z-one-over-p.md; the group
+      and the proof formalized here in commit f000354b1 (2026-12-16, 19:35 UTC),
+      page research/finitary-matrix-group-with-centre-z-one-over-p.md. Web search
+      on 2026-12-16 for Bieri's question, for groups of type F_∞ or FP_∞ with an
+      infinitely generated, divisible or quasi-cyclic centre, and for centres of
+      Thompson groups from cloning systems: no earlier answer was found, and no
+      answer for types FP and F. Kirby's list of 1995 has the question for finite
+      aspherical complexes, and for complexes with finitely many cells in each
+      dimension (Problem 5.11 (A)); it names Conner and Raymond (1977) as a source.
+      The Kourovka Notebook has three other questions of Bieri on type (FP)_∞ (6.3,
+      6.4 and 6.5, from 1978). A second search on the same day, by an agent that had no
+      part in the work, searched the text of about 55 papers for statements on centres,
+      and zbMATH, DataCite, the Palomar registry and the lists of papers that cite
+      Bieri's or that of Witzel and Zaremsky; it found no earlier answer. MathOverflow
+      could not be searched. Ten of the papers that cite Bieri's were not opened, nine of
+      them from before 1996, and the papers that cite Belegradek's were found only in
+      part.
+
+  - title: "A connection between the integral homology and the centre of a rational linear group"
+    authors: [Robert Bieri]
+    year: "1980"
+    type: paper
+    id: "https://doi.org/10.1007/BF01214865"
+    location: "Mathematische Zeitschrift 170 (1980), 263-266; page 264, first comment after Corollary 2"
+    relationship: background
+    note: >-
+      "It would be highly interesting to know whether in fact every group of type
+      (FP)_∞ has finitely generated centre." The third comment on the same page names a
+      finitely presented matrix group of Abels with centre ℤ[1/p].
+  - title: "Finiteness properties of solvable S-arithmetic groups: an example"
+    authors: [Herbert Abels, Kenneth S. Brown]
+    year: "1987"
+    type: paper
+    id: "https://doi.org/10.1016/0022-4049(87)90016-8"
+    location: "J. Pure Appl. Algebra 44 (1987), 77-83"
+    relationship: background
+    note: >-
+      For every n a group of type F_n with centre ℤ[1/p]. Known to us from Theorem
+      7.3 of the paper of Witzel and Zaremsky. Not opened, and not used in the proof.
+  - title: "Thompson groups for systems of groups, and their finiteness properties"
+    authors: [Stefan Witzel, Matthew C. B. Zaremsky]
+    year: "2018"
+    type: paper
+    id: "https://arxiv.org/abs/1405.5491"
+    location: "Groups Geom. Dyn. 12 (2018), 289-358; Theorems 7.3 and 8.10, Section 8.2"
+    relationship: background
+    note: >-
+      Glues matrix groups along Thompson's group F. With the groups of Abels the
+      result is of type F_∞ (Theorem 8.10); the answer is a short step from there.
+      Section 8.2 names the centre of another of their groups, the units of the
+      ring. No theorem of the paper is quoted in the proof, but the connectivity lemma in
+      Links.lean and Cliques.lean is its Proposition 8.3 in homological form, with the
+      exchange argument of its Proposition 5.13, which the authors owe to A. Putman, and
+      the cubes with cosets are of the kind of its Stein-Farley complex.
+  - title: "Infinite presentability of groups and condensation"
+    authors: [Robert Bieri, Yves Cornulier, Luc Guyot, Ralph Strebel]
+    year: "2014"
+    type: paper
+    id: "https://arxiv.org/abs/1010.0271"
+    location: "J. Inst. Math. Jussieu 13 (2014), 811-848; section on the groups of Abels"
+    relationship: background
+    note: >-
+      Section 3.A writes out the centre of the groups of Abels. Not used in the proof.
+
+  - title: "Homological finiteness properties of wreath products"
+    authors: [Laurent Bartholdi, Yves de Cornulier, Dessislava H. Kochloukova]
+    year: "2015"
+    type: paper
+    id: "https://arxiv.org/abs/1406.5261"
+    location: "Q. J. Math. 66 (2015), 437-457; Section 6"
+    relationship: background
+    note: >-
+      The wreath product of a group H with Thompson's group F over the dyadic numbers is
+      of type FP_m exactly when H is. The nearest relative of our group for the action of
+      F. Not used in the proof.
+  - title: "Finiteness properties of stabilisers of oligomorphic actions"
+    authors: [Francesco Fournier-Facio, Peter H. Kropholler, Robert Alonzo Lyman, Matthew C. B. Zaremsky]
+    year: "2025"
+    type: paper
+    id: "https://arxiv.org/abs/2506.02319"
+    location: "Section 2.1 and Appendix"
+    relationship: background
+    note: >-
+      Which groups have actions like that of F on the dyadic numbers. Not used in the proof.
+  - title: "An infinite-dimensional torsion-free FP_∞ group"
+    authors: [Kenneth S. Brown, Ross Geoghegan]
+    year: "1984"
+    type: paper
+    id: "https://doi.org/10.1007/BF01388451"
+    location: "Inventiones Mathematicae 77 (1984), 367-381"
+    relationship: background
+    note: >-
+      Thompson's group F is of type (FP)_∞. Not opened, and not quoted in the proof.
+  - title: "A characteristically simple group"
+    authors: [D. H. McLain]
+    year: "1954"
+    type: paper
+    id: "https://doi.org/10.1017/S0305004100029819"
+    location: "Proc. Cambridge Philos. Soc. 50 (1954), 641-642"
+    relationship: background
+    note: >-
+      Upper triangular matrices with the rational numbers as indices, different from the
+      identity in finitely many places. Our matrices are of this kind. Not opened.
+  - title: "McLain groups over arbitrary rings and orderings"
+    authors: [Manfred Droste, Rüdiger Göbel]
+    year: "1995"
+    type: paper
+    id: "https://doi.org/10.1017/S0305004100073291"
+    location: "Math. Proc. Cambridge Philos. Soc. 117 (1995), 439-467"
+    relationship: background
+    note: >-
+      Such matrix groups in general. Not opened.
+  - title: "An example of a finitely presented solvable group"
+    authors: [Herbert Abels]
+    year: "1979"
+    type: paper
+    id: "https://doi.org/10.1017/CBO9781107325449.008"
+    location: "Homological Group Theory, London Math. Soc. Lecture Note Ser. 36"
+    relationship: background
+    note: >-
+      The first of the groups of Abels. Not opened.
+  - title: "Von Neumann algebras of Thompson-like groups from cloning systems"
+    authors: [Eli Bashwinger, Matthew C. B. Zaremsky]
+    year: "2021"
+    type: paper
+    id: "https://arxiv.org/abs/2104.04826"
+    location: "arXiv:2104.04826"
+    relationship: background
+    note: >-
+      Proposition 3.8: central elements that survive the gluing, for direct powers.
+      Proposition 4.6: the glued groups of Abels have trivial centre, in the form of
+      Witzel and Zaremsky. Not used in the proof.
+  - title: "Groups of piecewise linear homeomorphisms"
+    authors: [Melanie Stein]
+    year: "1992"
+    type: paper
+    id: "https://doi.org/10.1090/S0002-9947-1992-1094555-4"
+    location: "Trans. Amer. Math. Soc. 332 (1992), 477-514"
+    relationship: background
+    note: >-
+      Complexes of cubes for groups like Thompson's, the model for ours. Not opened.
+  - title: "Finiteness and CAT(0) properties of diagram groups"
+    authors: [Daniel S. Farley]
+    year: "2003"
+    type: paper
+    id: "https://doi.org/10.1016/S0040-9383(02)00029-0"
+    location: "Topology 42 (2003), 1065-1082"
+    relationship: background
+    note: >-
+      As the entry before. Not opened.
+  - title: "Introductory notes on Richard Thompson's groups"
+    authors: [J. W. Cannon, W. J. Floyd, W. R. Parry]
+    year: "1996"
+    type: paper
+    location: "Enseign. Math. 42 (1996), 215-256"
+    relationship: background
+    note: >-
+      The action of Thompson's group F on the dyadic numbers, its orbits and
+      stabilizers. Not opened; what is needed is proved here.
+  - title: "Homological dimension of discrete groups"
+    authors: [Robert Bieri]
+    year: "1976"
+    type: other
+    location: "Queen Mary College Mathematics Notes, London"
+    relationship: background
+    note: >-
+      Type (FP)_n and group extensions. Not opened; what is needed is proved here.
+  - title: "Embeddings in finitely presented groups which preserve the center"
+    authors: [Abderezak Ould Houcine]
+    year: "2007"
+    type: paper
+    id: "https://doi.org/10.1016/j.jalgebra.2006.07.015"
+    location: "J. Algebra 307 (2007), 1-23; Corollary 3"
+    relationship: background
+    note: >-
+      A finitely presented group whose centre contains every countable abelian group
+      (known from Belegradek, Remark 2.6), and every recursively presented abelian group
+      as the centre of a finitely presented group (known from arXiv:2510.16879). Not
+      opened.
+  - title: "Obstructions to nonpositive curvature for open manifolds"
+    authors: [Igor Belegradek]
+    year: "2014"
+    type: paper
+    id: "https://arxiv.org/abs/1208.5220"
+    location: "Proc. London Math. Soc. 109 (2014), 763-784; Question 2.5"
+    relationship: background
+    note: >-
+      Asks again, after Kirby's list, whether a group of type F can have a centre that is
+      not finitely generated. That question is not answered here.
+  - title: "Finiteness properties of groups"
+    authors: [Kenneth S. Brown]
+    year: "1987"
+    type: paper
+    id: "https://doi.org/10.1016/0022-4049(87)90015-6"
+    location: "J. Pure Appl. Algebra 44 (1987), 45-75"
+    relationship: background
+    note: >-
+      The method to get finiteness properties from an action on a filtered
+      complex. Not opened; the form that is needed is proved here.
+  - title: "Problems in low-dimensional topology"
+    authors: [Robion Kirby]
+    year: "1995"
+    type: paper
+    id: "https://people.brandeis.edu/~ruberman/K2.pdf"
+    location: "Problem 5.11 (A), page 265, entered by G. Mess"
+    relationship: background
+    note: >-
+      The question for the fundamental groups of finite aspherical complexes, and for
+      complexes with finitely many cells in each dimension. Neither is decided here.
+  - title: "Deforming homotopy equivalences to homeomorphisms in aspherical manifolds"
+    authors: [P. E. Conner, Frank Raymond]
+    year: "1977"
+    type: paper
+    id: "https://doi.org/10.1090/s0002-9904-1977-14179-7"
+    location: "Bull. Amer. Math. Soc. 83 (1977), 36-85"
+    relationship: background
+    note: >-
+      Named by Kirby's list as a source of that question. Not opened.
+  - title: "Finiteness conditions for soluble groups"
+    authors: [P. Hall]
+    year: "1954"
+    type: paper
+    id: "https://doi.org/10.1112/plms/s3-4.1.419"
+    location: "Proc. London Math. Soc. (3) 4 (1954), 419-436; Theorem 6"
+    relationship: background
+    note: >-
+      Every countable abelian group other than 1 is the centre of a group with two
+      generators. Not opened; known from arXiv:1206.2072, Appendix A.
+  - title: "The Frattini subgroups of finitely generated groups"
+    authors: [P. Hall]
+    year: "1961"
+    type: paper
+    id: "https://doi.org/10.1112/plms/s3-11.1.327"
+    location: "Proc. London Math. Soc. (3) 11 (1961), 327-352"
+    relationship: background
+    note: >-
+      The matrix group of size 3. Not opened; known from arXiv:1010.0271, Section 3.A.
+  - title: "Finitely presented group whose center is not finitely generated"
+    authors: [V. N. Remeslennikov]
+    year: "1974"
+    type: paper
+    id: "https://doi.org/10.1007/bf01463142"
+    location: "Algebra and Logic 13 (1974), 258-264"
+    relationship: background
+    note: >-
+      Answers a question of G. Baumslag. Not opened; known from arXiv:2501.18306, Section
+      1.7.2.
+  - title: "Small cancellation theory over groups equipped with an integer-valued length function"
+    authors: [B. M. Hurley]
+    year: "1980"
+    type: paper
+    id: "https://doi.org/10.1016/S0049-237X(08)71337-5"
+    location: "Word Problems II, Stud. Logic Found. Math. 95 (1980), 157-214"
+    relationship: background
+    note: >-
+      A finitely presented group with centre ℚ. Not opened; known from J. Belk, J. Hyde and
+      F. Matucci, arXiv:2005.02036, Remark 5, which names Ould Houcine (2007) for the same.
+  - title: "The topology of discrete groups"
+    authors: [G. Baumslag, E. Dyer, A. Heller]
+    year: "1980"
+    type: paper
+    id: "https://doi.org/10.1016/0022-4049(80)90040-7"
+    location: "J. Pure Appl. Algebra 16 (1980), 1-47; Theorem 7.1"
+    relationship: background
+    note: >-
+      Acyclic groups with any given abelian group as centre. Not opened; known from Bieri
+      (1980) and arXiv:2510.16879.
+  - title: "Embedding groups into acyclic groups"
+    authors: [Martin Palmer, Xiaolei Wu]
+    year: "2025"
+    type: paper
+    id: "https://arxiv.org/abs/2510.16879"
+    location: "Proposition B, Corollaries 0.5 and 0.7"
+    relationship: background
+    note: >-
+      The nearest result in print: every finitely generated abelian group is the centre of
+      an acyclic group of type F_∞. For infinitely generated centres they do not claim
+      type F_∞.
+  - title: "Homology of the full linear group over a local ring, and Milnor's K-theory"
+    authors: [Yu. P. Nesterenko, A. A. Suslin]
+    year: "1990"
+    type: paper
+    id: "https://doi.org/10.1070/im1990v034n01abeh000610"
+    location: "Math. USSR-Izv. 34 (1990), 121-145"
+    relationship: background
+    note: >-
+      Complexes of vectors in general position. Not opened; known from arXiv:2512.18110.
+  - title: "Constructable solvable groups"
+    authors: [Gilbert Baumslag, Robert Bieri]
+    year: "1976"
+    type: paper
+    id: "https://doi.org/10.1007/bf01214937"
+    location: "Math. Z. 151 (1976), 249-257"
+    relationship: background
+    note: >-
+      Soluble groups built up by finite extensions and HNN extensions; the triangular groups
+      of finite size are of this kind. Not opened; known from the Kourovka Notebook, 6.5,
+      and from Belegradek.
+  - title: "A universal group of type F∞"
+    authors: [OpenAI]
+    year: "2026"
+    type: paper
+    id: "https://doi.org/10.83295/tsxu-xdjz"
+    location: "31 October 2026"
+    relationship: background
+    note: >-
+      Near in subject; our search found no word on centres. Not used, not read in
+      full.
+  - title: "Simple F∞ overgroups of groups with decidable word problem"
+    authors: [OpenAI]
+    year: "2026"
+    type: paper
+    id: "https://doi.org/10.83295/wbzp-uy45"
+    location: "31 October 2026"
+    relationship: background
+    note: >-
+      Near in subject; our search found no word on centres. Not used, not read in
+      full.
+
+related_formalizations:
+  - id: "https://palomar-registry.org/entry?id=PALOMAR-2026-09-30-000032"
+    relationship: independent
+    note: >-
+      L. Bartholdi, "Embedding countable groups into groups of type FP_n": every
+      countable group embeds in a group of type FP_n, for each finite n. No code of it is
+      used here, and its statement does not speak about centres.
+
+status:
+  scope: >-
+    The statement: not every group of type (FP)_∞ has a finitely generated
+    centre, and for every integer n ≥ 2 there is one with centre isomorphic to
+    ℤ[1/n]. All of its proof is formalized. Not formalized: anything about the
+    stronger types F_∞, FP and F. The index set and Thompson's group are defined in
+    Lean by the maps that split an interval; that they are the dyadic numbers
+    between 0 and 1 and the group in its usual form was checked on paper only, and
+    the theorem does not depend on it. The whole package was built with Lean
+    4.37.0 in commit 525e256c7, run 49961149117 of GitHub Actions, without errors.
+    The theorem in Solution.lean was compared with the statement in Challenge.lean,
+    and Lean's kernel checked the proofs a second time. After that commit only
+    README.md and this file were changed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: BieriCentre.main_result
+      file: BieriCentre/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-bieri-centre.json
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      tool_setup: AI agents, directed by the author; Lean compiled on GitHub Actions
+  notes: >-
+    A person asked for solved questions to be formalized and directed the work. AI
+    agents chose this question, found the argument and wrote the Lean proof and all
+    text. The AI systems used are not named here.
+
+fidelity:
+  divergences: >-
+    The group is in the lowest universe `Type`. Nothing is lost: a group of type
+    (FP)_∞ is finitely generated, hence countable. No other difference is known.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    A separate agent compared the statement with the printed page and found no
+    difference except the universe. Six agents read the proof on paper by hand.
+    No human expert has reviewed this work.
+
+alignment:
+  namespace: BieriCentre
+  statements:
+    - source: "Bieri 1980, page 264, first comment after Corollary 2"
+      lean: BieriCentre.main_result
+      module: BieriCentre.Challenge
+      status: proved
+      note: "The first part of the theorem is the negative answer; the second part says which centres occur."
+
+acknowledgements: >-
+  The question, and type (FP)_n for group extensions: Robert Bieri. The same
+  question for finite complexes: P. E. Conner and F. Raymond, G. Mess and R. Kirby.
+  Groups with large centres: P. Hall, V. N. Remeslennikov, B. M. Hurley, G. Baumslag, E.
+  Dyer and A. Heller, A. Ould Houcine, M. Palmer and X. Wu. The matrix groups: P. Hall and Herbert
+  Abels, and D. H. McLain, M. Droste and R. Göbel for dense orders of indices; their
+  finiteness properties: H. Abels and K. S. Brown; their centres: R. Bieri (1980), and R.
+  Bieri, Y. Cornulier, L. Guyot and R. Strebel. Constructable soluble groups: G. Baumslag
+  and R. Bieri. Vectors in general position: Yu. P. Nesterenko and A. A. Suslin. The
+  connectivity lemma: S. Witzel and M. C. B. Zaremsky, with an argument of A. Putman. Matrix groups glued
+  along Richard Thompson's group F: S. Witzel and M. C. B. Zaremsky; central
+  elements in such groups: the same two, and E. Bashwinger and M. C. B. Zaremsky.
+  The type of F: K. S. Brown and R. Geoghegan; its action on the dyadic numbers: J.
+  W. Cannon, W. J. Floyd and W. R. Parry; wreath products over this action: L.
+  Bartholdi, Y. de Cornulier and D. H. Kochloukova; such actions in general: F.
+  Fournier-Facio, P. H. Kropholler, R. A. Lyman and M. C. B. Zaremsky. The method of
+  filtered complexes: K. S. Brown; complexes of cubes for groups like Thompson's:
+  M. Stein and D. Farley. Schanuel's lemma. Built on Lean 4 and Mathlib, with the
+  work of all their contributors. We claim no approval by anybody cited here.

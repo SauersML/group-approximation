@@ -1,0 +1,69 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Packaging test: a group whose elements are their own inverses is commutative"
+  description: >-
+    A test of the layout of a small stand-alone Lean package. It proves a
+    textbook exercise: if every element of a group is its own inverse, then the
+    group is commutative. This is not a research result and is not meant for
+    registration. The text was written by AI agents.
+  authors: [Sauers]
+  responsible_maintainers: [SauersML]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.GR]
+  msc2020: ["20A05"]
+
+sources:
+  - title: Groups in which every element squares to the identity are commutative
+    type: folklore
+    relationship: formalizes
+    note: >-
+      A standard first exercise in group theory, found in most textbooks.
+
+related_formalizations: []
+
+status:
+  scope: >-
+    KitTest/Challenge.lean states the exercise and KitTest/Solution.lean proves
+    it. Nothing else is formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: KitTest.main_result
+      file: KitTest/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-kit-test.json
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      tool_setup: AI agents; Lean compiled on GitHub Actions
+  notes: >-
+    AI agents, directed by Sauers, wrote this to test the packaging.
+
+fidelity:
+  divergences: None known.
+
+review:
+  status: unchecked
+  notes: >-
+    No review took place. No human expert has reviewed this work.
+
+alignment:
+  namespace: KitTest
+  statements:
+    - source: The textbook exercise named above
+      lean: KitTest.main_result
+      module: KitTest.Challenge
+      status: not compiled, the only build was cancelled
+      note: >-
+        The second half of the conclusion restates commutativity through the
+        subgroup of elements commuting with a given one.
+
+acknowledgements: Built on Lean 4 and Mathlib.

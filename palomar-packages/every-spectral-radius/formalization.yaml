@@ -1,0 +1,310 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: >-
+    Every number above 0 and up to 1 is the spectral radius of a group
+  description: >-
+    The spectral radius of a group G with a finite symmetric set S of generators is the rate at which the
+    return probabilities of the random walk with steps in S decay. M. Kassabov and I. Pak (Groups Geom.
+    Dyn. 20, 2026, 1493-1521; arXiv:2404.10870v2) write in Section 1.3: "Notably, it is open whether every
+    α ∈ (0,1] is a spectral radius of some finitely generated group". It is their Open Problem 7.1, on which
+    they say that they disagree between themselves. The answer is yes. The compared theorems state: (1) for
+    every r with 0 < r ≤ 1 there are a group and a finite symmetric set of generators without 1 whose spectral
+    radius is r; (2) the set of all spectral radii, for lists of generators, is (0,1]; (3) for every
+    k ≥ 465920 the spectral radii for exactly k generators contain an interval; (4) every real number from some
+    y₀ on is |S| times a spectral radius, which answers a question of J. Bell, H. Liu and M. Mishna
+    (arXiv:2110.00089, Question 4.2) for all large numbers. The proof uses a family of groups with infinitely
+    many relations that can be switched on and off independently. Each relation makes returns more likely.
+    Go through the relations in order and switch one on whenever the spectral radius stays at most r. This
+    ends at exactly r, because each relation is outweighed by all later ones together: long relations are
+    weak, but there are very many of them. A free product with a fixed group makes the difference visible in
+    the spectral radius. This gives an interval of values. Walks that stand still now and then, and
+    independent walks on products, turn the interval into (0,1]. We found no earlier answer. Nothing is
+    assumed from the literature. The proof uses the axioms propext, Classical.choice and Quot.sound. AI
+    agents, directed by Sauers, found the argument and wrote the Lean proof and this text. No human expert
+    has reviewed it.
+  authors: [Sauers]
+  responsible_maintainers: [SauersML]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.GR, math.PR]
+  msc2020: ["20F65", "60G50", "20E06", "05C81", "60B15"]
+
+sources:
+  - title: "Every number above 0 and up to 1 is the spectral radius of a group"
+    type: original-proof
+    relationship: other
+    contributors:
+      - name: AI agents
+        role: >-
+          found the argument and the groups, wrote the Lean proof and the prose, under the author's direction
+    note: >-
+      The answer was first written down, with a proof, in the public repository SauersML/group-approximation,
+      file research/every-number-is-a-spectral-radius.md (commit 5ee3fdcd45c, 16 December 2026, 18:33 UTC).
+      The proof formalized here follows the same idea with other groups. The first Lean version is in the same
+      repository (commit 58442eb034e, 17 December 2026, 05:32 UTC). Literature search by two different AI
+      agents on 16 December 2026: the web for the set of spectral radii, for cogrowth and its gaps, and for
+      later work on arXiv:2404.10870 and arXiv:2110.00089; the titles and abstracts of 2026 in the DataCite
+      registry. We found no earlier answer. The journal version of the paper of Kassabov and Pak, of November
+      2026, still prints the problem. Not opened: the works of Kakeya, Hall, Cartwright and Soardi, Woess,
+      Voiculescu and McLaughlin named below, and Kesten's paper on amenable groups.
+
+  - title: "Monotone parameters on Cayley graphs of finitely generated groups"
+    authors: ["M. Kassabov", "I. Pak"]
+    year: "2026"
+    type: paper
+    id: "https://arxiv.org/abs/2404.10870"
+    location: "Open Problem 7.1, Section 7.4, page 15, and Section 1.3, page 2, arXiv version 2; Groups Geom. Dyn. 20 (2026), 1493-1521"
+    relationship: background
+    note: >-
+      "Open Problem 7.1. We have: X_ρ = (0,1]. Between ourselves, we disagree whether one should believe or
+      disbelieve this claim. While our results seem to suggest a positive answer, they give no intuition
+      whether X_ρ is closed or dense." And on page 2: "Notably, it is open whether every α ∈ (0,1] is a
+      spectral radius of some finitely generated group, cf. [BLM23, Question 4.2]." The paper shows that there
+      are continuum many spectral radii, that for each k ≥ 3 no value for k generators is isolated (Theorem
+      1.2), and that the values for eight generators contain a Cantor set (Section 7.4). The definitions of
+      the Lean statement are those of this paper.
+
+  - title: "Cogrowth series for free products of finite groups"
+    authors: ["J. Bell", "H. Liu", "M. Mishna"]
+    year: "2021"
+    type: paper
+    id: "https://arxiv.org/abs/2110.00089"
+    location: "Question 4.2, page 17, arXiv version 1"
+    relationship: background
+    note: >-
+      "Does there exist α ∈ [2√2, ∞) that cannot be realized as 1/ρ_{G,S} for some finitely generated group G
+      and finite symmetric generating set S?" There ρ_{G,S} is the radius of convergence of the cogrowth
+      series, so 1/ρ_{G,S} is |S| times the spectral radius. The paper shows that no number strictly between 1
+      and 2 or between 2 and 2√2 occurs (Theorem 1.3), and the authors suspect that all numbers from 2√2 on
+      occur (page 4). Here this is shown for all large numbers.
+
+  - title: "Finitely presented groups with transcendental spectral radius"
+    authors: ["C. Bodart", "D. Osin"]
+    year: "2024"
+    type: paper
+    id: "https://arxiv.org/abs/2404.17840"
+    location: "Remark 5.5, page 13, arXiv version 3"
+    relationship: background
+    note: >-
+      A family of groups with two generators whose spectral radii take a continuum of values.
+
+  - title: "On the spectrum of asymptotic entropies of random walks"
+    authors: ["O. Tamuz", "T. Zheng"]
+    year: "2019"
+    type: paper
+    id: "https://arxiv.org/abs/1903.01312"
+    location: "Theorem 1.4, page 4, arXiv version 2"
+    relationship: background
+    note: >-
+      Below the spectral radius of a proper quotient of a free group there are spectral radii of other
+      quotients, as near as one likes.
+
+  - title: "Subgroups of a free group with every growth rate"
+    authors: ["M. Louvaris", "D. T. Wise", "G. Yehuda"]
+    year: "2025"
+    type: paper
+    id: "https://arxiv.org/abs/2505.10650"
+    location: "Theorem 1.1"
+    relationship: background
+    note: >-
+      Every number in [1, 2r - 1] is the growth rate of a subgroup of the free group of rank r. The subgroups
+      are not normal in general.
+
+  - title: "On the growth spectrum of hyperbolic groups"
+    authors: ["R. Coulon", "M. Louvaris", "D. T. Wise", "G. Yehuda"]
+    year: "2026"
+    type: paper
+    id: "https://arxiv.org/abs/2607.02147"
+    location: "Theorem A"
+    relationship: background
+    note: >-
+      The same kind of statement for subgroups of groups that act on hyperbolic spaces.
+
+  - title: "Critical-exponent spectra and rank-two inverse realization on biregular trees"
+    authors: ["S. Kwon"]
+    year: "2026"
+    type: paper
+    id: "https://arxiv.org/abs/2607.21294"
+    location: "Theorem 1.1, arXiv version 2"
+    relationship: background
+    note: >-
+      The same kind of statement for groups that act on biregular trees.
+
+  - title: "About the speed of random walks on solvable groups"
+    authors: ["J. Brieussel"]
+    year: "2015"
+    type: paper
+    id: "https://arxiv.org/abs/1505.03294"
+    relationship: background
+    note: >-
+      Lamp groups in which two generators of a dihedral lamp group stand at distant places. The groups used
+      here are of this kind.
+
+  - title: "Speed of random walks, isoperimetry and compression of finitely generated groups"
+    authors: ["J. Brieussel", "T. Zheng"]
+    year: "2015"
+    type: paper
+    id: "https://arxiv.org/abs/1510.08040"
+    relationship: background
+    note: >-
+      The same kind of lamp groups, used to prescribe the speed of a random walk.
+
+  - title: "On the partial sums of an infinite series"
+    authors: ["S. Kakeya"]
+    year: "1914"
+    type: paper
+    location: "Tôhoku Sci. Rep. 3 (1914), 159-164"
+    relationship: background
+    note: >-
+      The interval lemma is, for sums of subseries, a theorem of Kakeya. Known to us through later papers; not
+      opened by us.
+
+  - title: "Finiteness conditions for soluble groups"
+    authors: ["P. Hall"]
+    year: "1954"
+    type: paper
+    id: "https://doi.org/10.1112/plms/s3-4.1.419"
+    location: "Theorem 6; Proc. London Math. Soc. (3) 4 (1954), 419-436"
+    relationship: background
+    note: >-
+      Continuum many quotients of one group by sets of central commutators. Known to us through later papers;
+      not opened by us.
+
+  - title: "Random walks on free products, quotients and amalgams"
+    authors: ["D. I. Cartwright", "P. M. Soardi"]
+    year: "1986"
+    type: paper
+    id: "https://doi.org/10.1017/S0027763000000507"
+    location: "Nagoya Math. J. 102 (1986), 163-180"
+    relationship: background
+    note: >-
+      The way to express a walk on a free product through walks on the factors was introduced independently by
+      Cartwright and Soardi, W. Woess (Boll. Un. Mat. Ital. (6) 5-B, 1986, 961-982), D. Voiculescu (J. Funct.
+      Anal. 66, 1986, 323-346) and J. C. McLaughlin (thesis, New York University), according to L. Gilch
+      (arXiv:0708.3763). The formula for the spectral radius proved here is of this kind. None of the four was
+      opened by us.
+
+  - title: "Full Banach mean values on countable groups"
+    authors: ["H. Kesten"]
+    year: "1959"
+    type: paper
+    id: "https://doi.org/10.7146/math.scand.a-10568"
+    location: "Math. Scand. 7 (1959), 146-156"
+    relationship: background
+    note: >-
+      The spectral radius is 1 exactly if the group is amenable. This theorem explains the free product in the
+      proof, but it is not used. We did not open this paper. The link between return probabilities and a
+      quadratic form is from Kesten's paper in Trans. Amer. Math. Soc. 92 (1959), 336-354, which we saw.
+
+related_formalizations: []
+
+status:
+  scope: >-
+    EverySpectralRadius/Challenge.lean states, and EverySpectralRadius/Solution.lean proves, that every number
+    in (0,1] is the spectral radius of a group with a finite symmetric set of generators without 1, that the
+    set X_ρ of Kassabov and Pak is (0,1], that the spectral radii for exactly k generators contain an interval
+    for every k ≥ 465920, and that every real number from some y₀ on is |S| times a spectral radius. The set
+    of values for a given number of generators is not determined, and the numbers between 2√2 and y₀ in the
+    question of Bell, Liu and Mishna are not treated.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: EverySpectralRadius.exists_spectralRadius_eq
+      file: EverySpectralRadius/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-every-spectral-radius.json
+    - declaration: EverySpectralRadius.openProblem71
+      file: EverySpectralRadius/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-every-spectral-radius.json
+    - declaration: EverySpectralRadius.exists_interval_card
+      file: EverySpectralRadius/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-every-spectral-radius.json
+    - declaration: EverySpectralRadius.exists_card_mul_spectralRadius_eq
+      file: EverySpectralRadius/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-every-spectral-radius.json
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      tool_setup: AI agents, directed by the author; Lean compiled on GitHub Actions
+  notes: >-
+    AI agents found the argument, wrote the Lean files and the prose, searched the literature and compared
+    the statement with the printed text. Sauers directed the project. The AI systems used are not named
+    here.
+
+fidelity:
+  divergences: >-
+    (1) In XRhoK and XRho a generating set is a list, in which a generator may be repeated or be 1, and |S| is
+    its length. This follows Section 2.2 of the paper, where marked groups are also seen as epimorphisms from
+    the free group of rank k. The other three theorems speak of sets without repetition and without 1. So the
+    answer is the same in both readings. (2) XRho is the union over k ≥ 1; the
+    empty list would give the trivial group the number 0, which the paper excludes. (3) The groups live in
+    Type; a finitely generated group is countable, so this is no restriction. (4) The upper limit is taken in
+    the real numbers; all terms with n ≥ 1 lie between 0 and 1, and the term n = 0 has no influence. (5) The last
+    theorem answers the question of Bell, Liu and Mishna only for the numbers from some y₀ on.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    On 16 and 17 December 2026 a separate AI agent compared the four theorems and all definitions with the
+    printed text of arXiv:2404.10870v2 and of arXiv:2110.00089v1. Its verdict was that they match. On 17
+    December it also read the texts of this package, with the same result. It did not check the proof, and it
+    did not see the journal versions. Another AI agent, which had
+    not found the proof in the written notes, derived each step of that proof again and found no gap; the proof
+    formalized here uses other groups. No human expert has reviewed this work.
+
+alignment:
+  namespace: EverySpectralRadius
+  statements:
+    - source: "M. Kassabov and I. Pak, arXiv:2404.10870v2, Open Problem 7.1, page 15"
+      lean: EverySpectralRadius.openProblem71
+      module: EverySpectralRadius.Challenge
+      status: "proved"
+      note: >-
+        The printed equality of sets, with the definitions of the paper and the differences listed under
+        fidelity.
+    - source: "M. Kassabov and I. Pak, arXiv:2404.10870v2, Section 1.3, page 2, the sentence on every α in (0,1]"
+      lean: EverySpectralRadius.exists_spectralRadius_eq
+      module: EverySpectralRadius.Challenge
+      status: "proved"
+      note: >-
+        Every number in (0,1] occurs, for a set of generators without repetition and without 1.
+    - source: "M. Kassabov and I. Pak, arXiv:2404.10870v2, Section 7.4, page 15, the sets X_{ρ,k}"
+      lean: EverySpectralRadius.exists_interval_card
+      module: EverySpectralRadius.Challenge
+      status: "proved"
+      note: >-
+        Not a printed question. For each k ≥ 465920 the set of spectral radii for k generators contains an
+        interval.
+    - source: "J. Bell, H. Liu and M. Mishna, arXiv:2110.00089v1, Question 4.2, page 17"
+      lean: EverySpectralRadius.exists_card_mul_spectralRadius_eq
+      module: EverySpectralRadius.Challenge
+      status: "proved"
+      note: >-
+        A partial answer: every number from some y₀ on is realized. The numbers between 2√2 and y₀ are not
+        treated.
+
+acknowledgements: >-
+  The question is due to Martin Kassabov and Igor Pak, after a question of Jason Bell, Haggai Liu and Marni
+  Mishna; the definitions are those of Kassabov and Pak, whose results on continuum many, not isolated and
+  Cantor sets of values, together with that of Corentin Bodart and Denis Osin and that of Omer Tamuz and Tianyi
+  Zheng, are the nearest earlier work on groups. For subgroups the same kind of statement was shown by
+  Michail Louvaris, Daniel Wise and Gal Yehuda, by Rémi Coulon with them, and by Sanghoon Kwon. The interval
+  lemma goes back to S. Kakeya, families of groups with freely chosen central relations to P. Hall, and lamp
+  groups with two reflections at distant places to Jérémie Brieussel and Tianyi Zheng. The formula for free
+  products is of the kind found by D. I. Cartwright and P. M. Soardi, J. C. McLaughlin, W. Woess and D.
+  Voiculescu, and the link between return probabilities, amenability and a quadratic form is due to H. Kesten.
+  Built on Lean 4 and Mathlib, with the work of all their contributors. We claim no approval by anybody cited
+  here.

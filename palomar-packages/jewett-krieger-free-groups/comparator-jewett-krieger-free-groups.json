@@ -1,0 +1,10 @@
+{
+  "challenge_module": "JewettKriegerFreeGroups.Challenge",
+  "solution_module": "JewettKriegerFreeGroups.Solution",
+  "theorem_names": [
+    "JewettKriegerFreeGroups.exists_free_ergodic_action_without_model",
+    "JewettKriegerFreeGroups.exists_circle_action_without_model",
+    "JewettKriegerFreeGroups.reappears_of_hasUniquelyErgodicCompactModel"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

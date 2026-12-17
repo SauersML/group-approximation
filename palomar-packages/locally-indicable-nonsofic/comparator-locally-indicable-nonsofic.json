@@ -1,0 +1,6 @@
+{
+  "challenge_module": "LocallyIndicableNonsofic.Challenge",
+  "solution_module": "LocallyIndicableNonsofic.Solution",
+  "theorem_names": ["LocallyIndicableNonsofic.main_result", "LocallyIndicableNonsofic.not_isHyperlinear_of_freeCopies"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

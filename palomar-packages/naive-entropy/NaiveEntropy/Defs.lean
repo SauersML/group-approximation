@@ -1,0 +1,87 @@
+/-
+Copyright (c) 2026 Sauers. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Dynamics.Ergodic.Action.Basic
+public import Mathlib.MeasureTheory.Constructions.Polish.Basic
+public import Mathlib.MeasureTheory.Measure.Real
+public import Mathlib.Topology.Metrizable.Basic
+
+/-!
+# The definitions of the statement
+
+These are the definitions of the Challenge, repeated word for word. They stand apart because the whole proof uses them.
+-/
+
+@[expose] public section
+
+-- BEGIN SHARED BLOCK
+
+set_option autoImplicit false
+
+open MeasureTheory
+
+open scoped ENNReal
+
+namespace NaiveEntropy
+
+/-- The common refinement `P^W` of the families `w⁻¹P`, `w ∈ W`. Its members are given by a choice
+of a member `P (i w)` for each `w ∈ W`; this one consists of all `x` with `w • x ∈ P (i w)` for all
+`w ∈ W`. -/
+def refinement {Γ X ι : Type} [SMul Γ X] (P : ι → Set X) (W : Finset Γ) : (W → ι) → Set X :=
+  fun i => {x | ∀ w : W, (w : Γ) • x ∈ P (i w)}
+
+/-- The sets `P i` are measurable and disjoint, and they cover `X`. -/
+def IsMeasurablePartition {X ι : Type} [MeasurableSpace X] (P : ι → Set X) : Prop :=
+  (∀ i, MeasurableSet (P i)) ∧ (∀ i j, i ≠ j → Disjoint (P i) (P j)) ∧ (⋃ i, P i) = Set.univ
+
+/-- The Shannon entropy `-∑ µ(P i) log µ(P i)`, with values in `[0, ∞]`. -/
+noncomputable def shannonEntropy {X ι : Type} [MeasurableSpace X] (μ : Measure X)
+    (P : ι → Set X) : ℝ≥0∞ :=
+  ∑' i, ENNReal.ofReal (-(μ.real (P i) * Real.log (μ.real (P i))))
+
+/-- The naive entropy of the partition `P`: the infimum of `H(P^W) / |W|` over all finite nonempty
+`W ⊆ Γ`. -/
+noncomputable def naiveEntropyOf (Γ : Type) {X ι : Type} [SMul Γ X] [MeasurableSpace X]
+    (μ : Measure X) (P : ι → Set X) : ℝ≥0∞ :=
+  ⨅ (W : Finset Γ) (_ : W.Nonempty), shannonEntropy μ (refinement P W) / (W.card : ℝ≥0∞)
+
+/-- The measure naive entropy of the action of `Γ` on `(X, μ)`: the supremum over all countable
+measurable partitions of finite entropy. -/
+noncomputable def naiveEntropy (Γ : Type) {X : Type} [SMul Γ X] [MeasurableSpace X]
+    (μ : Measure X) : ℝ≥0∞ :=
+  ⨆ (P : ℕ → Set X) (_ : IsMeasurablePartition P) (_ : shannonEntropy μ P ≠ ∞), naiveEntropyOf Γ μ P
+
+/-- The smallest number of members of the family `U` that cover `X`. -/
+noncomputable def coverNumber {X ι : Type} (U : ι → Set X) : ℕ :=
+  sInf {n | ∃ s : Finset ι, (⋃ i ∈ s, U i) = Set.univ ∧ s.card = n}
+
+/-- The topological naive entropy of the cover `U`: the infimum of `log N(U^W) / |W|` over all
+finite nonempty `W ⊆ Γ`. -/
+noncomputable def topologicalNaiveEntropyOf (Γ : Type) {X ι : Type} [SMul Γ X]
+    (U : ι → Set X) : ℝ≥0∞ :=
+  ⨅ (W : Finset Γ) (_ : W.Nonempty),
+    ENNReal.ofReal (Real.log (coverNumber (refinement U W) : ℝ)) / (W.card : ℝ≥0∞)
+
+/-- The topological naive entropy of the action of `Γ` on `X`: the supremum over all finite open
+covers. -/
+noncomputable def topologicalNaiveEntropy (Γ X : Type) [SMul Γ X] [TopologicalSpace X] : ℝ≥0∞ :=
+  ⨆ (n : ℕ) (U : Fin n → Set X) (_ : ∀ i, IsOpen (U i)) (_ : (⋃ i, U i) = Set.univ),
+    topologicalNaiveEntropyOf Γ U
+
+/-- Question 9 for topological naive entropy, as a proposition: whenever a countable group acts
+continuously on a compact metrizable space with positive topological naive entropy, and `μ` is an
+ergodic probability measure for this action, almost every point has a finite stabilizer. -/
+def TopologicalVersion : Prop :=
+  ∀ (Γ X : Type) [Group Γ] [Countable Γ] [TopologicalSpace X] [CompactSpace X]
+    [TopologicalSpace.MetrizableSpace X] [MeasurableSpace X] [BorelSpace X]
+    [MulAction Γ X] [ContinuousConstSMul Γ X] (μ : Measure X) [IsProbabilityMeasure μ]
+    [ErgodicSMul Γ X μ],
+    0 < topologicalNaiveEntropy Γ X → ∀ᵐ x ∂μ, (MulAction.stabilizer Γ x : Set Γ).Finite
+
+-- END SHARED BLOCK
+
+end NaiveEntropy

@@ -1,0 +1,6 @@
+{
+  "challenge_module": "StwX1.Challenge",
+  "solution_module": "StwX1.Solution",
+  "theorem_names": ["StwX1.exists_separable_amenable_not_quasidiagonal", "StwX1.not_every_amenable_trace_quasidiagonal"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

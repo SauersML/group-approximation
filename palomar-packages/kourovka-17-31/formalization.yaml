@@ -1,0 +1,440 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: >-
+    A nontrivial soluble right-orderable group has infinite abelianization, finitely generated or not
+    (Kourovka Notebook, Problem 17.31)
+  description: >-
+    In 2009 V. V. Bludov and A. H. Rhemtulla asked: "Can a soluble right-orderable group have finite
+    quotient by the derived subgroup?" This is Problem 2.32 of the list of Bludov, Glass, Kopytov and
+    Medvedev (arXiv:0906.2621, June 2009) and, in these words, Problem 17.31 of the Kourovka Notebook
+    (17th issue, 2010). The answer is
+    no, apart from the trivial group. The first compared theorem says: if a group is nontrivial, soluble
+    and right-orderable, then its quotient by the derived subgroup is infinite. New is only the case of
+    groups that are not finitely generated, and not of all of them: for a group with an abelian normal
+    subgroup and finitely generated quotient, so for every metabelian group, the answer follows from a
+    theorem of V. M. Tararin (1994). For finitely generated groups the answer follows from a result
+    that V. M. Tararin announced in 1991, and from the theorem of I. M. Chiswell and P. H. Kropholler
+    (1993). The proof has two parts.
+    The first is the second compared theorem, which mentions no order: if a group G with finite
+    abelianization has a soluble normal subgroup with finitely generated quotient, then every finite
+    subset of G lies in a finitely generated subgroup whose abelianization is finite and has the same
+    exponent as the abelianization of G. Its key step shows that finitely
+    many conjugates of a set of normal generators catch the matching conjugates of any finite set. The
+    second part is known: a nontrivial finitely generated soluble right-orderable group has a nonzero
+    additive map to the real numbers. It is proved here from the definitions. No theorem from the
+    literature is assumed. The proof uses the axioms propext, Classical.choice and Quot.sound. AI
+    agents, directed by Sauers, found the argument and wrote the Lean proof and this text. No human
+    expert has reviewed it.
+  authors: [Sauers]
+  responsible_maintainers: [SauersML]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.GR]
+  msc2020: ["20F60", "20F16", "06F15"]
+
+sources:
+  - title: "A nontrivial soluble right-orderable group has infinite abelianization"
+    type: original-proof
+    relationship: other
+    contributors:
+      - name: "AI agents"
+        role: >-
+          found the argument, wrote the Lean proof and wrote the prose
+    note: >-
+      First committed with a complete proof in SauersML/group-approximation, commit
+      8240678b02c2761b8083d7c582c6247d2e26e831, 2026-12-16 12:32 UTC. Literature search on 16 December
+      2026: arXiv, the web and GitHub, mostly through search excerpts; titles and abstracts of Zenodo
+      records through the DataCite registry; the list of records at nilradical.ai/results, by problem
+      number; the 21 papers that Semantic Scholar lists as citing
+      Chiswell and Kropholler, by title and a few of them by text; and parts of the Russian text of
+      Bludov, Kopytov and Rhemtulla (Algebra i Logika 48:3 (2009), 291-308). No earlier answer was
+      found. A second, separate search on the same day, also in zbMATH, MathOverflow and the papers that
+      cite the list of 2009, by title, found none either. For the second
+      compared theorem and its key step, about twenty web searches on 16 and 17 December, seen mostly as
+      excerpts, topic searches in zbMATH and DataCite, and keyword searches in the text of five papers on
+      right-ordered, locally indicable and solvable groups showed no earlier statement in general; for groups
+      equal to their derived subgroup see the paper of Ivanov and Raad below. The
+      agent who made most of these searches had read an earlier version of this proof before. Not opened, though they treat locally indicable
+      groups: R. Strebel (1974), J. Howie (1981), J. Howie and H. R. Schneebeli (1983), and P. H.
+      Kropholler, Amenability and right orderable groups (1993). MathSciNet was not searched. The two papers of
+      V. M. Tararin listed below were read in the Russian original, the one of 1991 as an abstract. Not
+      opened: the full article behind that abstract, deposited at VINITI (No. 134-B 91); the book of
+      Kopytov and Medvedev on right-ordered groups (1996); Longobardi and Maj, On some classes of
+      orderable groups (1998). Of Longobardi, Maj and Rhemtulla (Proc. Amer. Math. Soc. 128 (2000),
+      637-641) we know only the abstract.
+
+  - title: "Unsolved Problems in Group Theory. The Kourovka Notebook, No. 21"
+    authors: ["E. I. Khukhro (editor)", "V. D. Mazurov (editor)"]
+    year: "2026"
+    type: paper
+    id: "https://arxiv.org/abs/1401.0300"
+    location: "Problem 17.31, page 115, version 52 of 14 December 2026"
+    contributors:
+      - name: "V. V. Bludov"
+        role: problem-proposer
+      - name: "A. H. Rhemtulla"
+        role: problem-proposer
+    relationship: background
+    note: >-
+      "Can a soluble right-orderable group have finite quotient by the derived subgroup?" The problem stands
+      under the heading "Problems from the 17th Issue (2010)"; it was asked in 2009, see the next source.
+
+  - title: "Unsolved problems in ordered and orderable groups"
+    authors: ["V. V. Bludov", "A. M. W. Glass", "V. M. Kopytov", "N. Ya. Medvedev"]
+    year: "2009"
+    type: paper
+    id: "https://arxiv.org/abs/0906.2621"
+    location: "Problem 2.32, page 12; also Problem 3.5, page 19"
+    relationship: background
+    note: >-
+      "Let G be a soluble right-orderable group. Can [G : G′] be finite?" The solution of Problem 3.5
+      gives a soluble orderable group whose quotient by the derived subgroup is periodic.
+
+  - title: "Soluble right orderable groups are locally indicable"
+    authors: ["I. M. Chiswell", "P. H. Kropholler"]
+    year: "1993"
+    type: paper
+    location: "Canad. Math. Bull. 36 (1993), 22-29"
+    relationship: background
+    note: >-
+      The result for finitely generated groups (Theorem A), with a complete published proof. The part that is needed is proved here from
+      the definitions, not assumed. Several steps of that proof are similar to steps in this paper: the
+      convex hull of a normal subgroup (Lemmas 3 and 4), comparing convex hulls (Section 4), counting
+      powers of one element with a bounded error (page 23), and the argument on commutators
+      (Theorem B(ii)).
+
+  - title: "Left ordered groups with no nonabelian free subgroups"
+    authors: ["P. A. Linnell"]
+    year: "2000"
+    type: paper
+    id: "https://arxiv.org/abs/math/0007087"
+    location: "page 1"
+    relationship: background
+    note: >-
+      Source of the definition of a right-ordered group. Quotes Theorem 3 of Tararin (1994).
+
+  - title: "Amenable groups that act on the line"
+    authors: ["D. Witte Morris"]
+    year: "2006"
+    type: paper
+    id: "https://arxiv.org/abs/math/0606232"
+    location: "Algebr. Geom. Topol. 6 (2006), 2509-2518; Theorem B"
+    relationship: background
+    note: >-
+      The result for all finitely generated amenable groups, with an idea of É. Ghys.
+
+  - title: "The space of relative orders and a generalization of Morris indicability theorem"
+    authors: ["Y. Antolín", "C. Rivas"]
+    year: "2021"
+    type: paper
+    id: "https://arxiv.org/abs/1802.05217"
+    location: "J. Topol. Anal. 13 (2021), 75-85; Definition 1.3, Theorem 1.4 and Theorem 3.1 of the preprint"
+    relationship: background
+    note: >-
+      The second part of the proof is a special case of Theorem 3.1; the proof given here is a different
+      one. Relative orders are the total left-invariant preorders of that part. Their
+      space is compact for a finitely generated group; the limit along an ultrafilter used here is a
+      similar argument.
+
+  - title: "Solvable groups and affine actions on the line"
+    authors: ["J. Brum", "N. Matte Bon", "C. Rivas", "M. Triestino"]
+    year: "2025"
+    type: paper
+    id: "https://arxiv.org/abs/2209.00091"
+    location: "J. Éc. polytech. Math. 12 (2025), 23-69; Section 5.2 of version 2 of the preprint"
+    relationship: background
+    note: >-
+      Invariant families of intervals, any two nested or disjoint, from an abelian normal subgroup;
+      similar to the comparison of intervals in the second part of the proof.
+
+  - title: "Solvable groups acting on the line"
+    authors: ["J. F. Plante"]
+    year: "1983"
+    type: paper
+    location: "Trans. Amer. Math. Soc. 278 (1983), 401-414"
+    relationship: background
+    note: >-
+      The idea that conjugation multiplies a translation number by a positive constant, and that
+      these constants give a homomorphism; there for measures. Not opened; cited from Farb and
+      Franks.
+
+  - title: "Group actions on one-manifolds, II: Extensions of Hölder's Theorem"
+    authors: ["B. Farb", "J. Franks"]
+    year: "2001"
+    type: paper
+    id: "https://arxiv.org/abs/math/0102025"
+    location: "Section 3"
+    relationship: background
+    note: >-
+      Explains Plante's idea.
+
+  - title: "Topology on the spaces of orderings of groups"
+    authors: ["A. S. Sikora"]
+    year: "2004"
+    type: paper
+    location: "Bull. London Math. Soc. 36 (2004), 519-526"
+    relationship: background
+    note: >-
+      Compactness of the space of left orders. Not opened; cited from Witte Morris.
+
+  - title: "Right-ordered groups"
+    authors: ["P. Conrad"]
+    year: "1959"
+    type: paper
+    location: "Michigan Math. J. 6 (1959), 267-275"
+    relationship: background
+    note: >-
+      An early study of right-ordered groups. Not opened; cited from Chiswell and Kropholler.
+
+  - title: "Polycyclic right ordered groups"
+    authors: ["A. H. Rhemtulla"]
+    year: "1981"
+    type: paper
+    location: "Lecture Notes in Math. 848 (1981), 230-234"
+    relationship: background
+    note: >-
+      The case of polycyclic groups. Not opened; cited from Chiswell and Kropholler.
+
+  - title: "Right-ordered groups"
+    authors: ["A. H. Rhemtulla"]
+    year: "1972"
+    type: paper
+    id: "https://doi.org/10.4153/CJM-1972-088-x"
+    location: "Canad. J. Math. 24 (1972), 891-895; page 891 and Theorem 1"
+    relationship: background
+    note: >-
+      A forerunner of the question: "We still do not know whether every finitely generated right-ordered
+      group G has the property that G/G' is infinite". Theorem 1 proves it for nontrivial groups with a
+      nilpotent subgroup of finite index.
+
+  - title: "Some questions of the theory of partially ordered groups"
+    authors: ["N. Ya. Medvedev"]
+    year: "1983"
+    type: paper
+    id: "https://doi.org/10.1007/BF01979678"
+    location: "Algebra i Logika 22:4 (1983), 435-442; English in Algebra and Logic 22, 316-321"
+    relationship: background
+    note: >-
+      Soluble groups of finite rank, as V. M. Tararin writes in his thesis of 1998. Not opened.
+
+  - title: "Right-orderable groups (doctoral thesis, in Russian)"
+    authors: ["V. M. Tararin"]
+    year: "1998"
+    type: other
+    id: "https://www.dissercat.com/content/pravouporyadochivaemye-gruppy"
+    location: "Introduction; section 3.1"
+    relationship: background
+    note: >-
+      Tells the history of the finitely generated case and contains a proof in section 3.1. Only the
+      introduction and the references were read.
+
+  - title: "Left ordered amenable and locally indicable groups"
+    authors: ["P. A. Linnell"]
+    year: "1999"
+    type: paper
+    location: "J. London Math. Soc. (2) 60 (1999), 133-142"
+    relationship: background
+    note: >-
+      The result for finitely generated elementary amenable groups. Only the abstract was read.
+
+  - title: "Groups of order automorphisms of ordered sets"
+    authors: ["P. M. Cohn"]
+    year: "1957"
+    type: paper
+    location: "Mathematika 4 (1957), 41-50"
+    relationship: background
+    note: >-
+      Groups of order-preserving maps. Not opened; cited from Rhemtulla (1972).
+
+  - title: "Die Axiome der Quantität und die Lehre vom Mass"
+    authors: ["O. Hölder"]
+    year: "1901"
+    type: paper
+    location: "the theorem on Archimedean orders"
+    relationship: background
+    note: >-
+      Counting powers of one element to get a map to the reals goes back to this theorem. Not
+      opened; cited from general knowledge.
+
+  - title: "On radical right-orderable groups"
+    authors: ["V. M. Tararin"]
+    year: "1991"
+    type: paper
+    id: "https://www.mathnet.ru/eng/smj3534"
+    location: "Sibirsk. Mat. Zh. 32:5 (1991), 203-204, Theorem 1"
+    relationship: background
+    note: >-
+      Abstract of a deposited article; the article itself was not opened. A right-orderable group that is
+      an extension of a radical group by a periodic group has a right order with Archimedean jumps. The
+      finitely generated case of the question follows, because a finitely generated nontrivial group has a
+      largest proper convex subgroup.
+
+  - title: "On convex subgroups of right-ordered groups"
+    authors: ["V. M. Tararin"]
+    year: "1994"
+    type: paper
+    id: "https://www.mathnet.ru/eng/smj711"
+    location: "Sibirsk. Mat. Zh. 35:5 (1994), 1165-1170, Theorem 3 on page 1169; English in Siberian Math. J. 35 (1994), 1036-1039"
+    relationship: background
+    note: >-
+      The nearest earlier theorem that was found for groups that are not finitely generated. The derived
+      subgroup of a soluble right-orderable group that is an extension of an abelian group by a finitely
+      generated group is contained in a proper subgroup that is convex in some right order. So the
+      abelianization of such a group, if it is not trivial, is infinite. The proof uses that the quotient
+      is finitely generated. Read in the Russian original.
+
+  - title: "Every classifiable stably finite C*-algebra has an untwisted étale groupoid model"
+    authors: ["N. A. Ivanov", "A. I. Raad"]
+    year: "2026"
+    type: paper
+    id: "https://arxiv.org/abs/2611.16079"
+    location: "Definition 3.34 and Lemma 3.36(b), page 37"
+    relationship: background
+    note: >-
+      A perfect central extension of a locally perfect group is locally perfect: every finite subset lies in
+      a finitely generated perfect subgroup. If G is equal to its derived subgroup and K is central, this
+      contains the second compared theorem. The case that G is equal to its derived subgroup and K is
+      soluble also has a short direct proof, by induction on the derived length of K; it is not used here.
+
+  - title: "Normal generation of locally compact groups"
+    authors: ["A. Eisenmann", "N. Monod"]
+    year: "2013"
+    type: paper
+    id: "https://arxiv.org/abs/1206.6638"
+    location: "Lemma 4"
+    relationship: background
+    note: >-
+      If G is perfect, N is a soluble normal subgroup and G/N is normally generated by one element, then so
+      is G. The first step of the proof, that the chosen finite set generates G as a normal subgroup, is the
+      same argument.
+
+  - title: "The plus construction and lifting maps from manifolds"
+    authors: ["J.-C. Hausmann", "P. Vogel"]
+    year: "1978"
+    type: paper
+    location: "Proc. Sympos. Pure Math. 32 (1978), 67-76"
+    relationship: background
+    note: >-
+      Work with locally perfect groups. Not opened; cited from J. Rolland, arXiv:1502.04338.
+
+  - title: "Normal relatively convex subgroups of solvable orderable groups"
+    authors: ["V. V. Bludov", "V. M. Kopytov", "A. H. Rhemtulla"]
+    year: "2009"
+    type: paper
+    location: "Algebra i Logika 48:3 (2009), 291-308 (Russian); English in Algebra and Logic 48 (2009), 163-172"
+    relationship: background
+    note: >-
+      A soluble orderable group whose quotient by the derived subgroup is periodic, the solution of Problem
+      3.5 of the list of 2009. Read in part, in the Russian original.
+
+  - title: "Right orderable groups that are not locally indicable"
+    authors: ["G. M. Bergman"]
+    year: "1991"
+    type: paper
+    location: "Pacific J. Math. 147 (1991), 243-248"
+    relationship: background
+    note: >-
+      Right-orderable groups that are equal to their derived subgroup; motivation only. Not opened; cited
+      from Chiswell and Kropholler.
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Kourovka1731/Challenge.lean states, and Kourovka1731/Solution.lean proves, two theorems. A nontrivial
+    soluble right-orderable group has infinite quotient by its derived subgroup. If a group
+    G with finite abelianization has a soluble normal subgroup with finitely generated quotient, then
+    every finite subset of G lies in a finitely generated subgroup whose abelianization is finite and has
+    the same exponent as the abelianization of G. Everything that the proof needs
+    beyond Mathlib is proved in Kourovka1731/Conjugates.lean, Kourovka1731/Preorder.lean and
+    Kourovka1731/Solution.lean. The examples
+    that show that the hypotheses are needed are not formalized, except for the trivial group in
+    Kourovka1731/ModelTests.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: Kourovka1731.kourovka_17_31
+      file: Kourovka1731/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-kourovka-17-31.json
+    - declaration: Kourovka1731.exists_fg_subgroup_finite_abelianization
+      file: Kourovka1731/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-kourovka-17-31.json
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      tool_setup: AI agents, directed by the author; Lean compiled on GitHub Actions
+  notes: >-
+    Sauers directed the work. AI agents found the argument and wrote the Lean files, the metadata and
+    all text. One of the agents that read the proof found the short form of the last step of the first
+    part. The AI systems used are not named here.
+
+fidelity:
+  divergences: >-
+    The printed question does not exclude the trivial group, whose quotient by the derived subgroup is
+    finite; the theorem has the hypothesis Nontrivial G. The theorem says that the quotient is infinite,
+    not that the group has an infinite cyclic quotient. The second compared theorem is not a printed
+    question; it is the general form of the new step of the proof.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    A fresh agent, who saw only Kourovka1731/Challenge.lean and the texts of the two problem lists,
+    compared the statement with the printed question and found that they match. Its three proposed
+    additions to the comments were made afterwards. This was before the second theorem was added. Four
+    agents had read the written proof on which the Lean proof is based, with K = G in the first part, and
+    found no error in its final form; no single one of them read all sections in that form. One of these
+    four also read the complete Lean proof of that version line by line before it first compiled and found
+    no mathematical error. A further agent followed the proof of the second theorem on paper, with the equality
+    of the exponents, and found no gap. The first statement was also compared with
+    the TeX source of the Kourovka Notebook by an agent who did not write it, and they match. An agent
+    who did not write it compared the second statement with its description in README.md and in this file,
+    and they match. On 17 December 2026 (UTC) GitHub Actions built the present Lean files, commit
+    184a389199be82c3e3c8cb2d452d3fb294ca7df2, without errors (run 49943663535). The comparison of both
+    theorems passed, and Lean's kernel accepted the proofs of the 4 modules besides the Challenge once
+    more, without checking Mathlib again. Only texts were changed after that build. No human expert has reviewed this work.
+
+alignment:
+  namespace: Kourovka1731
+  statements:
+    - source: "Kourovka Notebook, Problem 17.31, page 115"
+      lean: Kourovka1731.kourovka_17_31
+      module: Kourovka1731.Challenge
+      status: proved
+      note: >-
+        The theorem is the negative answer to the question, for nontrivial groups.
+    - source: "This package, README.md, second theorem"
+      lean: Kourovka1731.exists_fg_subgroup_finite_abelianization
+      module: Kourovka1731.Challenge
+      status: proved
+      note: >-
+        Not a printed question. The general form of the new step, without any order.
+
+acknowledgements: >-
+  The question is due to V. V. Bludov and A. H. Rhemtulla. Rhemtulla asked in 1972 whether finitely generated
+  right-ordered groups have infinite abelianization, and proved it for groups with a nilpotent subgroup of
+  finite index. N. Ya. Medvedev treated soluble groups of finite rank in 1983, according to V. M. Tararin's
+  thesis of 1998. P. A. Linnell treated elementary amenable groups in 1999. P. M. Cohn studied groups of
+  order-preserving maps in 1957. The question of 2009 is in the list of V. V. Bludov,
+  A. M. W. Glass, V. M. Kopytov and N. Ya. Medvedev and in the Kourovka Notebook, edited by E. I. Khukhro
+  and V. D. Mazurov. The case of finitely generated groups follows from a result that V. M. Tararin announced
+  in 1991; I. M. Chiswell and P. H. Kropholler published a proof in 1993, after A. H. Rhemtulla for polycyclic
+  groups, and D. Witte Morris extended it to amenable groups, with an idea of É. Ghys. Locally perfect groups
+  were studied by J.-C. Hausmann and P. Vogel, and by N. A. Ivanov and A. I. Raad; the first step of the proof
+  is also in a paper of A. Eisenmann and N. Monod. The nearest earlier
+  theorem for other groups is due to V. M. Tararin (1994), quoted by P. A. Linnell. The second part of the proof
+  is a special case of a theorem of Y. Antolín and C. Rivas, with a different proof. Its steps are similar to
+  work of Chiswell and Kropholler, O. Hölder, J. F. Plante (as explained by B. Farb and J. Franks),
+  A. S. Sikora, É. Ghys, and J. Brum, N. Matte Bon, C. Rivas and M. Triestino. Right-ordered groups were
+  studied by P. Conrad. Examples that motivate the theorem are due to G. M. Bergman and to V. V. Bludov,
+  V. M. Kopytov and A. H. Rhemtulla. Built on Lean 4 and Mathlib, with the work of all their contributors. We
+  claim no approval by anybody cited here.

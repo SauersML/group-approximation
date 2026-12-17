@@ -1,0 +1,133 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A Type [A2] Group Action Whose Image Is Not Finitely Presented"
+  description: >-
+    An action of a group G on a non-empty set S is of type [A2] when G is finitely presented, all point
+    stabilizers are finitely generated, and G has finitely many orbits on S x S. Fournier-Facio, Wu and
+    Zaremsky asked (arXiv:2603.24687v2, Question 5.8) whether the image G/ker of such an action can fail
+    to be finitely presented. We prove that it can. The example is a semidirect product of Thompson's
+    group F with a free group of rank two, acting on the positive dyadic rationals. The two free
+    generators act by repeating, on every unit interval, two elements of Thompson's group of the interval
+    that generate a wreath product of Z by Z, and the image of the action retracts onto that wreath
+    product, which is not finitely presented. The answer also follows in a few lines from earlier results
+    of Brin and of Belk and Zaremsky on Thompson's group F, which the proof here does not assume. By
+    Corollary 4.2 of the paper this gives a finitely presented
+    abstract twisted Brin-Thompson group whose simple quotient is not finitely presented; this consequence is not
+    formalized. The definitions of type [A2] and of the kernel are stated over Mathlib alone. The text of
+    this submission, this abstract included, was written by Claude (Anthropic).
+  authors: [Sauers]
+  responsible_maintainers: [SauersML]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.GR]
+  msc2020: ["20F05", "20F65", "20B07", "20E22"]
+
+sources:
+  - title: A type [A2] group action whose image is not finitely presented
+    type: original-proof
+    relationship: other
+    contributors:
+      - name: Astra
+        role: AI system that found the mathematical argument, using a custom proof tool
+      - name: Claude (Anthropic)
+        role: wrote the Lean development, the metadata and all text, under the author's direction
+    note: >-
+      First presented in the repository SauersML/group-approximation in September 2026. Searches of
+      arXiv, Zenodo, papers citing the question, the web and the Palomar registry, last repeated on 16
+      December 2026, found nobody who answers the question. The answer does follow in a few lines from
+      the papers of Brin and of Belk and Zaremsky listed below; see README.md. No claim of priority is
+      made.
+
+  - title: Abstract twisted Brin-Thompson groups
+    authors: [Francesco Fournier-Facio, Xiaolei Wu, Matthew C. B. Zaremsky]
+    year: 2026
+    type: paper
+    id: https://arxiv.org/abs/2603.24687
+    location: Version 2, Question 5.8 (p. 27); Definition 1.3 (pp. 2-3); Corollary 4.2
+    relationship: background
+    note: Asks the question answered here and defines type [A2].
+
+  - title: Finitely presented simple left-orderable groups in the landscape of Richard Thompson's groups
+    authors: [James Hyde, Yash Lodha]
+    year: 2023
+    type: paper
+    id: https://arxiv.org/abs/2302.04805
+    relationship: background
+    note: >-
+      Source of several known facts about Higman-Thompson groups that are reproved here, among them that
+      the elements supported in an interval form a finitely presented group.
+
+  - title: "The chameleon groups of Richard J. Thompson: automorphisms and dynamics"
+    authors: [Matthew G. Brin]
+    year: 1996
+    type: paper
+    id: https://arxiv.org/abs/math/9507205
+    location: Theorem 1(iv)
+    relationship: background
+    note: >-
+      The normalizer of F among the piecewise linear homeomorphisms of the line, with quotient T x T. With
+      the next source it gives a short proof of the answer. Not used in the formal proof.
+
+  - title: Twisted Brin-Thompson groups
+    authors: [James Belk, Matthew C. B. Zaremsky]
+    year: 2022
+    type: paper
+    id: https://arxiv.org/abs/2001.04579
+    location: Corollary E and its proof
+    relationship: background
+    note: >-
+      Orbits and stabilizers of F on the dyadic rationals. The facts needed here are proved in the package.
+
+related_formalizations: []
+
+status:
+  scope: >-
+    TypeA2/Challenge.lean states Question 5.8 with its definitions, and TypeA2/Solution.lean proves it from
+    the other modules of the package.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: TypeA2.exists_isTypeA2_quotient_not_isFinitelyPresented
+      file: TypeA2/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-type-a2.json
+
+automation:
+  methods:
+    - method: agent
+      models: [Astra, Claude (Anthropic)]
+      framework: Claude Code
+      tool_setup: >-
+        Astra worked with a custom proof tool; Claude Code agents wrote the Lean development, which
+        was compiled on remote machines and on GitHub Actions
+  notes: >-
+    Astra found the mathematical argument. Claude wrote the Lean development, the metadata and all
+    text, under the author's direction.
+
+fidelity:
+  divergences: >-
+    Type [A2] is Definition 1.3 of the paper with n = 2, written out: type F2 is Mathlib's finite
+    presentability, type F1 of a point stabilizer is finite generation, and the condition on the empty set
+    and on sets of two or more points adds nothing. Finitely many orbits on pairs is finiteness of the
+    orbit space of the product action. Groups and sets are taken in the lowest universe.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    An AI agent compared the formal statement with the paper. No human expert has reviewed this work.
+
+alignment:
+  namespace: TypeA2
+  statements:
+    - source: Fournier-Facio, Wu and Zaremsky, arXiv:2603.24687v2, Question 5.8 (p. 27)
+      lean: TypeA2.exists_isTypeA2_quotient_not_isFinitelyPresented
+      module: TypeA2.Challenge
+      status: proved
+      note: The question asks for an example; the theorem says that one exists.
+
+acknowledgements: Built on Lean 4 and Mathlib.

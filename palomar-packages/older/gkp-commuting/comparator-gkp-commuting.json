@@ -1,0 +1,6 @@
+{
+  "challenge_module": "GkpCommuting.Challenge",
+  "solution_module": "GkpCommuting.Solution",
+  "theorem_names": ["GkpCommuting.commuting_sofic_actions_need_not_combine", "GkpCommuting.exists_commuting_sofic_actions_not_sofic"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

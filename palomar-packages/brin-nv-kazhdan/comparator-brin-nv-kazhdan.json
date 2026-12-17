@@ -1,0 +1,11 @@
+{
+  "challenge_module": "BrinNvKazhdan.Challenge",
+  "solution_module": "BrinNvKazhdan.Solution",
+  "theorem_names": [
+    "BrinNvKazhdan.hasPropertyT_of_cheapCopies",
+    "BrinNvKazhdan.hasPropertyT_brinV",
+    "BrinNvKazhdan.hasPropertyT_brinTwoV",
+    "BrinNvKazhdan.hasPropertyT_brinV_iff"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

@@ -1,0 +1,112 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "An Infinite Shift-Similar Group That Is Not Strongly Shift-Similar"
+  description: >-
+    Mallery and Zaremsky call a group G of permutations of the natural numbers shift-similar if it is
+    closed under the maps that delete a number j from the domain and its image from the range and then
+    renumber. For an infinite shift-similar group these maps induce one injective endomorphism of the group
+    of germs at infinity, and G is strongly shift-similar if this endomorphism is surjective. They asked
+    (arXiv:2202.00822v2, Question 3.18) whether there is an infinite shift-similar group that is not
+    strongly shift-similar. We prove that there is. With c_m = 4 * 2^m, the example consists of all
+    permutations that, for every k >= 0, fix c_m + k for all large m. A shifted element fixes c_m - 1 for all
+    large m, but the group contains the permutation that exchanges c_m - 2 and c_m - 1 for every m. The
+    example is not finitely generated, and the question is read for subgroups of Sym(N), as in the
+    definition in the paper. The definitions are stated over Mathlib alone. The text of this submission,
+    this abstract included, was written by Claude (Anthropic).
+  authors: [Sauers]
+  responsible_maintainers: [SauersML]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.GR]
+  msc2020: ["20B07", "20B35", "20F65"]
+
+sources:
+  - title: An infinite shift-similar group that is not strongly shift-similar
+    type: original-proof
+    relationship: other
+    contributors:
+      - name: Claude (Anthropic)
+        role: >-
+          found the argument, wrote the Lean proof, the metadata and all text, under the author's direction
+    note: >-
+      An answer with a countable group was first committed to the repository
+      SauersML/group-approximation on 18 September 2026 (commit 6d4b6e87e, 15:15 UTC). The simpler group
+      used here was found on 15 December 2026. Searches of arXiv, Zenodo, papers citing the question, the web and
+      the Palomar registry, last repeated on 16 December 2026, found no earlier answer; MathSciNet and zbMATH
+      were not searched. This is not a certification of priority.
+
+  - title: Houghton-like groups from "shift-similar" groups
+    authors: [Brendan Mallery, Matthew C. B. Zaremsky]
+    year: 2024
+    type: paper
+    id: https://arxiv.org/abs/2202.00822
+    location: >-
+      Version 2, Question 3.18 (p. 16); Definition 3.1 (p. 11); Definition 3.14 and Lemma 3.15 (pp. 15-16);
+      Definition 3.17 (p. 16)
+    relationship: background
+    note: >-
+      Asks the question answered here, "Does there exist an infinite shift-similar group that is not
+      strongly shift-similar?", and defines both notions.
+
+  - title: Property Gamma and McDuff factors from shift-similar and Houghton-like groups
+    authors: [Eli Bashwinger, Patrick DeBonis]
+    year: 2026
+    type: paper
+    id: https://arxiv.org/abs/2611.09227
+    location: Theorem 7.3
+    relationship: background
+    note: >-
+      Later work that says which wobbling groups of metrics on N are shift-similar. It does not discuss the
+      question. Not used in the proof.
+
+related_formalizations: []
+
+status:
+  scope: >-
+    ShiftSimilar/Challenge.lean states Question 3.18 with its definitions, and ShiftSimilar/Solution.lean
+    proves it. That the example is not finitely generated, and what happens for other embeddings of the
+    same abstract group, is not formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: ShiftSimilar.mallery_zaremsky_question_3_18
+      file: ShiftSimilar/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-shift-similar.json
+
+automation:
+  methods:
+    - method: agent
+      models: [Claude (Anthropic)]
+      framework: Claude Code
+      tool_setup: Claude Code agents; Lean was compiled on GitHub Actions
+  notes: >-
+    Claude found the mathematical argument and wrote the Lean proof, the metadata and all text, under the
+    author's direction.
+
+fidelity:
+  divergences: >-
+    The natural numbers start at 0 instead of 1, which is a renumbering. Equality of germs is written as
+    agreement from some point on, which is agreement outside a finite set. The question is read for
+    subgroups of Sym(N), as in Definition 3.17, not for all embeddings of an abstract group.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    An AI agent compared the formal statement with the paper. No human expert has reviewed this work.
+
+alignment:
+  namespace: ShiftSimilar
+  statements:
+    - source: Mallery and Zaremsky, arXiv:2202.00822v2, Question 3.18 (p. 16)
+      lean: ShiftSimilar.mallery_zaremsky_question_3_18
+      module: ShiftSimilar.Challenge
+      status: proved
+      note: The question asks whether such a group exists; the theorem says that one exists.
+
+acknowledgements: Built on Lean 4 and Mathlib.

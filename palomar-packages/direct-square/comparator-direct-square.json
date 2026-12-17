@@ -1,0 +1,6 @@
+{
+  "challenge_module": "DirectSquare.Challenge",
+  "solution_module": "DirectSquare.Solution",
+  "theorem_names": ["DirectSquare.exists_group_iso_square"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

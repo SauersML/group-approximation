@@ -1,0 +1,9 @@
+{
+  "challenge_module": "RatioLimit.Challenge",
+  "solution_module": "RatioLimit.Solution",
+  "theorem_names": [
+    "RatioLimit.exists_swinging_quotient",
+    "RatioLimit.not_forall_aperiodic_strongRatioLimitProperty"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

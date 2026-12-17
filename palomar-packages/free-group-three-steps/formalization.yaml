@@ -1,0 +1,207 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: >-
+    Every free group of finite rank at least two is P P^(-1) P for a finitely generated proper
+    subsemigroup P (Deroin, Navas and Rivas, Question 2.2.45)
+  description: >-
+    Kielak proved that a finitely generated subsemigroup P of a free group F of finite rank at
+    least two is all of F if every element of F is a fraction f g^(-1) with f and g in P or equal
+    to 1. Deroin, Navas and Rivas asked in 2014 whether there are k > 2 and a finitely generated
+    proper subsemigroup P such that every element of F is a product f_1 f_2^(-1) f_3 ... of k
+    factors from P or 1; in the version of 2025 they conjecture that the answer is no.
+    The theorem says yes, for every finite rank
+    at least two and with k = 3. P consists of 1 and of the reduced words that begin with one kind
+    of pair of letters and end with the other kind; it contains no element other than 1 together
+    with its inverse. A second theorem is about all groups: the property passes from a quotient by a
+    finitely generated normal subgroup to the group, with the same k. Kielak's theorem is not used
+    and not formalized. The formal proof uses Mathlib and Lean's three standard axioms only. AI
+    agents, directed by Sauers, found the argument and wrote the Lean proof and all text, this
+    abstract included. No human expert has reviewed it.
+  authors: [Sauers]
+  responsible_maintainers: [SauersML]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.GR]
+  msc2020: ["20E05", "20M05", "06F15"]
+
+sources:
+  - title: Words that begin with an up pair and end with a down pair form a finitely generated semigroup P with F = P P^-1 P
+    type: original-proof
+    relationship: other
+    contributors:
+      - name: AI agents
+        role: >-
+          found the argument and wrote the Lean proof, the metadata and all text, directed by Sauers
+    note: >-
+      Written proof:
+      https://github.com/SauersML/group-approximation/blob/4155b3e6490248e25d1a83cae786ee956e2b1d7b/research/free-group-p-pinverse-p-fg-semigroup-proof.md
+      (also on the main branch). In rank three and higher it uses another
+      semigroup than the formal proof. The same Lean proof for Lean 4.32.0 is in the folder
+      GroupApproximation/ThreeSteps there. The repository also has a written proof for all
+      non-elementary hyperbolic groups, which is not formalized:
+      https://github.com/SauersML/group-approximation/blob/4155b3e6490248e25d1a83cae786ee956e2b1d7b/research/hyperbolic-groups-p-pinverse-p-fg-semigroup-proof.md
+      Literature: on 16 December 2026 two searches by different AI agents found no earlier answer. A third,
+      on the finished text, found the paper of Macedońska and Potyka below on the number of factors, and no
+      earlier answer either; zbMATH, arXiv and the DataCite registry were searched, MathSciNet
+      was not. OpenAlex, OpenCitations and Crossref together list five works that cite Kielak's paper: the
+      book with the question, A. Navas (arXiv:1712.06462), S. Hermiller and Z. Šunić (arXiv:1609.06288), A.
+      Colacito and G. Metcalfe (arXiv:1809.02574), and J. Alonso, Y. Antolín, J. Brum and C. Rivas
+      (arXiv:2001.10286). We looked at every place where the last four cite it: they use the theorem on two
+      factors or what follows from it for left orders, and none of them treats longer products. A search can
+      miss work, and this is not a certification of priority.
+
+  - title: Groups, Orders, and Dynamics
+    authors: [Bertrand Deroin, Andrés Navas, Cristóbal Rivas]
+    type: paper
+    id: https://arxiv.org/abs/1408.5805
+    location: "Section 2.2, Question 2.2.45 (version 3, 18 December 2025)"
+    relationship: background
+    note: >-
+      Asked in 2014: the question is in version 1 of 25 August 2014 as Question 2.2.34, and in
+      version 2 of 4 October 2016 as Question 2.2.38, both without the conjecture. Version 3:
+      "Do there exist k > 2 and a finitely-generated, proper subsemigroup P of F_n such that every
+      element of F_n can be written in the form f_1 f_2^{-1} f_3 ... f_k^{(-1)^{k+1}}, with all f_1,
+      ..., f_k belonging to P u {id}?" The authors "conjecture a negative answer".
+
+  - title: Groups with infinitely many ends are not fraction groups
+    authors: [Dawid Kielak]
+    year: 2015
+    type: paper
+    id: https://arxiv.org/abs/1303.1656
+    location: "Theorem 2.3"
+    relationship: background
+    note: >-
+      Groups Geom. Dyn. 9 (2015), 317-323; first arXiv version 2013. Two factors are never enough for
+      a finitely generated proper subsemigroup. It answers a question of A. Navas. Not used in the
+      proof and not formalized here. Its proof works with the ends of the group; so did the search
+      for our semigroup.
+
+  - title: Explicit left orders on free groups extending the lexicographic order on free monoids
+    authors: [Zoran Šunić]
+    year: 2013
+    type: paper
+    id: https://arxiv.org/abs/1304.0837
+    location: "Theorem 1"
+    relationship: background
+    note: >-
+      A similar idea: positive elements of a free group are recognized by counting certain pairs of
+      neighbouring letters. The sequel, Orders on free groups induced by oriented words
+      (arXiv:1309.6070), also counts pairs of the same sign. Here only the first and the last pair of
+      a word count. Not used in the proof.
+
+  - title: On S-length of groups
+    authors: [Olga Macedońska, Aleksandra Potyka]
+    year: 2008
+    type: paper
+    id: https://journals.us.edu.pl/index.php/AMSIL/article/view/14052
+    location: "Ann. Math. Sil. 22 (2008), 59-67, Examples 1 and 3, Theorems 2 and 4"
+    relationship: background
+    note: >-
+      The number of alternating factors from a generating semigroup and its inverse, suggested by J. Krempa
+      in 1998. Semigroups with as few generators as the group only. Not used in the proof.
+
+  - title: "Multifraction reduction I: The 3-Ore case and Artin-Tits groups of type FC"
+    authors: [Patrick Dehornoy]
+    year: 2017
+    type: paper
+    id: https://arxiv.org/abs/1606.08991
+    relationship: background
+    note: >-
+      J. Comb. Algebra 1 (2017), 185-228. Products a_1 a_2^(-1) a_3 ... with factors from a monoid, and
+      the number of factors that an element needs. It does not treat this question. Not used in the
+      proof.
+
+related_formalizations:
+  - id: https://arxiv.org/abs/2608.31103
+    relationship: independent
+    note: >-
+      Hang Lu Su, Finitely generated positive cones in F_n x Z, with a Lean proof
+      (PALOMAR-2026-10-12-000004): a near question, on left orders. Not used here.
+
+status:
+  scope: >-
+    FreeGroupThreeSteps/Challenge.lean states three theorems with all definitions.
+    FreeGroupThreeSteps/Statement.lean repeats the definitions for the proof files, and
+    FreeGroupThreeSteps/Solution.lean proves the theorems from the other modules of the package.
+    FreeGroupThreeSteps/ModelTests.lean tries the definitions on known examples and is not part of the
+    statement. All files were built and checked in commit 90e6de83a, run 49945733325 of GitHub
+    Actions; after it only texts changed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: DeroinNavasRivas.question_2_2_45
+      file: FreeGroupThreeSteps/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-free-group-three-steps.json
+    - declaration: DeroinNavasRivas.three_factors
+      file: FreeGroupThreeSteps/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-free-group-three-steps.json
+    - declaration: DeroinNavasRivas.of_quotient
+      file: FreeGroupThreeSteps/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-free-group-three-steps.json
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      tool_setup: AI agents, directed by Sauers; Lean was compiled on GitHub Actions
+  notes: >-
+    AI agents, directed by Sauers, found the argument and wrote the Lean proof, the metadata and all
+    text. The AI systems used are not named here. No human expert has reviewed this work.
+
+fidelity:
+  divergences: >-
+    The book writes no condition on the rank n in the question; the theorems are for every finite
+    n >= 2, and the case n = 1 is a test in ModelTests.lean. The products have exactly k factors,
+    each in P or equal to 1. The indices start at 0 in Lean and at 1 in the book. The theorem of_quotient is
+    not in the book.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    Separate AI agents read the written proof and found it correct. The AI agent that wrote the
+    formal statement from the book had no part in the proof, and read the final statement and the
+    build log again after the proof was finished. No human expert has reviewed this work.
+
+alignment:
+  namespace: DeroinNavasRivas
+  statements:
+    - source: Groups, Orders, and Dynamics, arXiv:1408.5805, Question 2.2.45
+      lean: DeroinNavasRivas.question_2_2_45
+      module: FreeGroupThreeSteps.Challenge
+      status: "proved in FreeGroupThreeSteps/Solution.lean"
+      note: >-
+        The theorem gives the full answer yes, for every finite rank n >= 2.
+    - source: Groups, Orders, and Dynamics, arXiv:1408.5805, Question 2.2.45
+      lean: DeroinNavasRivas.three_factors
+      module: FreeGroupThreeSteps.Challenge
+      status: "proved in FreeGroupThreeSteps/Solution.lean"
+      note: >-
+        A stronger form that is not asked for in the book: k = 3, and P contains 1 and no other
+        element together with its inverse.
+    - source: Groups, Orders, and Dynamics, arXiv:1408.5805, Question 2.2.45
+      lean: DeroinNavasRivas.of_quotient
+      module: FreeGroupThreeSteps.Challenge
+      status: "proved in FreeGroupThreeSteps/Solution.lean"
+      note: >-
+        Not asked for in the book. For every group G and every finitely generated normal subgroup N: if G/N
+        has the property of the question with k factors, then so has G.
+
+acknowledgements: >-
+  The question is due to Bertrand Deroin, Andrés Navas and Cristóbal Rivas. It continues a theorem of
+  Dawid Kielak, which answers a question of Andrés Navas. Patrick Dehornoy studied products of the same
+  kind over a monoid. J. Krempa, Olga Macedońska and Aleksandra Potyka studied the number of factors
+  before. The study of semigroups of positive elements
+  in free groups, from which the question comes, owes much to S. H. McCleary, Andrés Navas and
+  Cristóbal Rivas. Zoran Šunić used pairs of neighbouring letters in a similar way. Reduced words are
+  used as in Mathlib's files on free groups by Kenny Lau. Built on Lean 4 and Mathlib, with the work
+  of all their contributors. The README says which works were opened. We claim no approval by anybody cited here.

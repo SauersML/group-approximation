@@ -1,0 +1,221 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: >-
+    Kourovka Problem 17.59: the class transposition group CT(Z) is the group of residue-class-wise
+    affine permutations of Z that fix the nonnegative integers setwise
+  description: >-
+    A permutation of the integers is residue-class-wise affine if, for some modulus m, it is affine
+    on every residue class mod m. A class transposition interchanges two disjoint residue classes
+    by the obvious increasing map and fixes all other integers; the class transpositions generate
+    Kohl's simple group CT(Z). Problem 17.59 of the Kourovka Notebook, posed by S. Kohl, asks
+    whether CT(Z) is the group of all residue-class-wise affine permutations which fix the
+    nonnegative integers setwise. We prove that it is. We also prove a conjecture from the manual
+    of Kohl's GAP package RCWA: every residue-class-wise affine permutation of Z is a product of
+    class shifts, class reflections and class transpositions.
+    The idea is as follows. A residue-class-wise affine permutation that preserves signs maps the
+    classes modulo some L onto the classes of another partition of Z, each by the canonical
+    increasing map. After a common refinement both partitions come from Z by repeated splitting of
+    classes. Swapping disjoint subtrees, the equality of the two orders of a pq-split, and
+    cancellation of a common refinement show that two such partitions with the same number of
+    pieces are related by a product of class transpositions. For the conjecture, class reflections
+    and powers of class shifts reduce the general case to this one, so it is a corollary.
+    The answer to Problem 17.59 follows by a short argument from published results of
+    X. Li and H. Matui on topological full groups, although we have found nobody who says so, and a
+    preprint of A. Henriksson proves the main step independently. No claim of priority is made.
+    The argument is elementary and the formal proof uses Mathlib and Lean's three standard axioms
+    only. The text of this submission, this abstract included, was written by Claude (Anthropic).
+  # People only. Never list an AI model, agent or tool in these two fields.
+  authors: [Sauers]
+  responsible_maintainers: [SauersML]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.GR]
+  msc2020: ["20B07", "20F05"]
+
+sources:
+  - title: Kohl's class transposition group is the sign-preserving residue-class-wise affine group
+    type: original-proof
+    relationship: other
+    contributors:
+      - name: Claude (Anthropic)
+        role: >-
+          AI system that found the argument, wrote the Lean proof, the metadata and all text, under
+          the author's direction
+    note: >-
+      Committed to the public repository SauersML/group-approximation on 18 September 2026:
+      an answer to Problem 17.59 that cites results on groupoids (commit fc9c15d5, 14:13 UTC), the
+      factorization conjecture (3d627a21, 14:55 UTC) and the elementary argument formalized here
+      (0e0c97d1, 15:14 UTC). The answer to Problem 17.59 follows by a short argument from
+      Corollaries D and E of Li's paper and Theorem 4.16 of Matui's, both listed below. We have found
+      nobody who says so, and only AI agents have read that argument. The proof formalized here does
+      not use it. Version 52 of the Kourovka Notebook (14 December 2026)
+      prints the problem without an answer. No claim of priority is made.
+
+  - title: Unsolved Problems in Group Theory. The Kourovka Notebook
+    authors: [E. I. Khukhro, V. D. Mazurov]
+    year: 2026
+    type: problem list
+    id: https://arxiv.org/abs/1401.0300
+    location: Version 52 (14 December 2026), Problems 17.57 (definition of CT(Z)) and 17.59
+    relationship: background
+    contributors:
+      - name: Stefan Kohl
+        role: problem-proposer
+    note: >-
+      Problem 17.59: "A permutation of Z is called residue-class-wise affine if there is a positive
+      integer m such that its restrictions to the residue classes (mod m) are all affine. Is CT(Z)
+      the group of all residue-class-wise affine permutations of Z which fix the nonnegative
+      integers setwise?"
+
+  - title: "RCWA: Residue-Class-Wise Affine Groups"
+    authors: [Stefan Kohl]
+    year: 2026
+    type: software manual
+    id: https://gap-packages.github.io/rcwa/doc/chap2.html
+    location: >-
+      Version 4.10.2 (12 October 2026), sections 2.1 (residue-class-wise affine mappings), 2.2 (the
+      conjecture; class shifts, class reflections, class transpositions) and 2.5-2 (factorization)
+    relationship: background
+    note: >-
+      Section 2.2: "There is computational evidence for the conjecture that any residue-class-wise
+      affine permutation of Z can be factored into members of the following three series of
+      permutations of particularly simple structure". Chapter 2 of version 4.10.0 (30 July 2026)
+      has the same text.
+
+  - title: A simple group generated by involutions interchanging residue classes of the integers
+    authors: [Stefan Kohl]
+    year: 2010
+    type: paper
+    id: https://doi.org/10.1007/s00209-009-0497-8
+    location: Mathematische Zeitschrift 264 (2010), no. 4, 927-938
+    relationship: background
+    note: Introduces CT(Z) and proves that it is simple. Not used in the proof.
+
+  - title: >-
+      Ample groupoids, topological full groups, algebraic K-theory spectra and infinite loop spaces
+    authors: [Xin Li]
+    year: 2025
+    type: paper
+    id: https://doi.org/10.1017/fmp.2024.31
+    location: Forum of Mathematics, Pi 13 (2025), arXiv:2209.08087, Corollaries D and E
+    relationship: background
+    note: >-
+      With the homology computed in arXiv:1808.07807, Theorem 7.11 (C. Farsi, A. Kumjian, D. Pask,
+      A. Sims), it shows that the topological full group whose elements are the piecewise canonical
+      permutations, for a finite set of primes containing 2, is perfect. Together with Matui's
+      theorem this gives the answer to Problem 17.59. Not used in the proof.
+
+  - title: Topological full groups of one-sided shifts of finite type
+    authors: [Hiroki Matui]
+    year: 2015
+    type: paper
+    id: https://arxiv.org/abs/1210.5800
+    location: J. reine angew. Math. 705 (2015), 35-84; Theorem 4.16 in the arXiv version
+    relationship: background
+    note: >-
+      Every nontrivial subgroup of the topological full group normalized by the commutator subgroup
+      contains it. Applied to the normal subgroup generated by the class transpositions. Not used in
+      the proof.
+
+  - title: >-
+      The outer automorphism group of Kohl's class transposition group has order two: an answer to
+      Kourovka Notebook Problem 17.57
+    authors: [Adam Henriksson]
+    year: 2026
+    type: preprint
+    id: https://doi.org/10.5281/zenodo.24911186
+    location: 7 December 2026, Proposition 2.2
+    relationship: background
+    note: >-
+      Proves the same main step as the next entry. It does not mention Problem 17.59. Not used in
+      the proof.
+
+  - title: >-
+      The class transposition groups CT_P(Z) are of type F_infinity: an answer to Kourovka Notebook
+      Problem 17.61
+    authors: [Adam Henriksson]
+    year: 2026
+    type: preprint
+    id: https://doi.org/10.5281/zenodo.24911235
+    location: 7 December 2026, Proposition 2.3 and Remark 4.1(2)
+    relationship: background
+    note: >-
+      Apparently independent work on Problem 17.61. Its Proposition 2.3 and Remark 4.1(2) show, by a
+      different elementary argument, that CT(Z) consists exactly of the permutations of Z that map the classes
+      of one finite partition into residue classes onto those of another by the canonical maps.
+      This is the main step of the answer to Problem 17.59, which the preprint does not mention.
+      Not used in the proof.
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Kourovka1759/Challenge.lean states the answer to Problem 17.59 and the factorization conjecture
+    with their definitions, and Kourovka1759/Solution.lean proves both from the other modules of
+    the package. The simplicity of CT(Z) and the related Problems 17.57, 17.58, 17.60 and 17.61
+    are not formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: Kourovka1759.kourovka_17_59
+      file: Kourovka1759/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-kourovka-17-59.json
+    - declaration: Kourovka1759.kohl_factorization_conjecture
+      file: Kourovka1759/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-kourovka-17-59.json
+
+automation:
+  methods:
+    - method: agent
+      models: [Claude (Anthropic)]
+      framework: Claude Code
+      tool_setup: >-
+        Claude Code agents working in a shared repository; Lean was compiled on remote machines and
+        on GitHub Actions
+  notes: >-
+    The author directed the work. Claude found the argument and wrote the Lean development, the
+    metadata and all text.
+
+fidelity:
+  divergences: >-
+    Problem 17.59 does not explain "affine"; it is read as in the RCWA manual, as n -> (a n + b)/c
+    with integer coefficients, c not zero, on each class, and written without division. The
+    conjecture's "factored into members" is stated as membership in the generated subgroup, which
+    allows inverses; since the inverse of each of the three kinds of permutations is a product of
+    such permutations, this is the same. The second theorem also contains the easy converse of the
+    conjecture.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    A separate AI agent compared the formal statements with the two sources and found them
+    faithful. No human expert has reviewed this work.
+
+alignment:
+  namespace: Kourovka1759
+  statements:
+    - source: Kourovka Notebook, arXiv:1401.0300v52, Problem 17.59
+      lean: Kourovka1759.kourovka_17_59
+      module: Kourovka1759.Challenge
+      status: proved
+      note: The question is a yes/no question about one group; the theorem is the answer yes.
+    - source: RCWA manual, version 4.10.2, section 2.2, the conjecture before 2.2-1
+      lean: Kourovka1759.kohl_factorization_conjecture
+      module: Kourovka1759.Challenge
+      status: proved
+      note: >-
+        A corollary of kourovka_17_59. Stated as an equality of sets, so it also contains the easy
+        converse.
+
+acknowledgements: >-
+  Built on Lean 4 and Mathlib. The problem, the conjecture and all the notions are Stefan Kohl's.
+  Results of Xin Li and Hiroki Matui imply the answer to Problem 17.59, and Adam Henriksson
+  proved its main step independently.

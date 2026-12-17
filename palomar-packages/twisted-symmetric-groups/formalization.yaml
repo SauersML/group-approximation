@@ -1,0 +1,360 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: >-
+    A finite quantum group that acts on finite sets only trivially: twisted
+    alternating and symmetric groups
+  description: >-
+    T. Banica, J. Bichon and B. Collins asked in 2006 (Quantum permutation
+    groups: a survey, arXiv:math/0612724, Section 15, question (2)): "Consider a
+    finite quantum group G obtained as a twisting of S_n. Is it true that G is a
+    quantum permutation group?" The answer is no. For every n
+    at least 7 the twist of the alternating group A_n by the four-group {1,
+    (12)(34), (13)(24), (14)(23)} is a finite quantum group whose only actions on
+    finite sets are the trivial ones. Every action of the same twist of S_n on a
+    finite set factors through the sign, so it is not a quantum permutation
+    group. The three compared theorems state these two results and the negative
+    answer. That every action is trivial, or factors through the sign, follows
+    from the plain no by a known fact on quotients of twisted group algebras
+    (Nichols and Richmond 1996, Nikshych 1998). Idea of the proof: an action of the twisted group on a finite set
+    becomes an action of the ordinary group on a noncommutative algebra. The
+    characters and the traces of this algebra are fixed by a nontrivial element
+    of every conjugate of the four-group, and a group of permutations with this
+    property contains all even permutations. It follows that the even
+    permutations act trivially. The closest earlier results are the finite
+    quantum groups of Banica, Bichon and Natale (2011) that are not quantum
+    permutation groups; they are not twists of S_n. A paper of November 2026
+    (zenodo.23858973, Section 4.1) states without proof that a twist of S_N by an
+    abelian subgroup can be a quantum permutation group only if the twisted
+    algebra of functions on the N points is commutative. This includes the
+    twists used here. Nothing is assumed; the axioms are propext,
+    Classical.choice and Quot.sound. AI agents, directed by
+    Sauers, found the argument and wrote the Lean proof and this text. No human
+    expert has reviewed it.
+  authors: [Sauers]
+  responsible_maintainers: [SauersML]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.QA, math.OA, math.GR]
+  msc2020: ["16T05", "46L65", "20B30", "81R50"]
+
+sources:
+  - title: "Actions of twisted alternating and symmetric groups on finite sets"
+    type: original-proof
+    relationship: other
+    contributors:
+      - name: AI agents
+        role: >-
+          found the argument, wrote the Lean proof and the prose, directed by
+          the author
+    note: >-
+      The page
+      https://github.com/SauersML/group-approximation/blob/f0f077b4f7fb8d990f19a1d2c4de06572b696be0/research/twisted-symmetric-groups-not-quantum-permutation.md
+      was first committed on 16 December 2026, 15:40 UTC. The proof in Lean is a shorter one for finite sets, written on the same day.
+      From standard tools the argument takes about half a page. On that day two
+      searches were made, the second by a different AI agent than the first: the
+      web, arXiv, zbMATH and DataCite, the lists of papers that cite
+      arXiv:math/0612724 and arXiv:1104.1400, and public lists of recent
+      machine-made proofs. A third search on the same day, by another AI agent,
+      also covered MathOverflow and the newest works by author names. No earlier
+      proof was found. Not covered: MathSciNet and Google Scholar. Not opened:
+      the journal version of arXiv:1104.1400 (Adv. Math. 229), J. Bichon's paper
+      of 2000 on twists of S_n by disjoint transpositions, and the papers of
+      Movshev, of Nichols and Richmond, and of Nikshych. This is not a
+      priority claim. The authors were not asked.
+
+  - title: "Quantum permutation groups: a survey"
+    authors: ["Teodor Banica", "Julien Bichon", "Benoît Collins"]
+    year: "2006"
+    type: paper
+    id: "https://arxiv.org/abs/math/0612724"
+    location: "Section 15, question (2), p. 15; definitions in Sections 1, 3, 5 and 15"
+    relationship: background
+    contributors:
+      - name: "Teodor Banica"
+        role: problem-proposer
+      - name: "Julien Bichon"
+        role: problem-proposer
+      - name: "Benoît Collins"
+        role: problem-proposer
+    note: >-
+      Opened. "Consider a finite quantum group G obtained as a twisting of S_n.
+      Is it true that G is a quantum permutation group?" For n = 4 the answer is
+      yes by the list of quantum groups that act on four points in Section 16.
+
+  - title: "Finite quantum groups and quantum permutation groups"
+    authors: ["Teodor Banica", "Julien Bichon", "Sonia Natale"]
+    year: "2011"
+    type: paper
+    id: "https://arxiv.org/abs/1104.1400"
+    location: "Section 1 for the definitions, Theorem 7.4, Remarks 7.5, 7.6 and 7.8, Corollary 7.9, Proposition 8.1, Theorem 8.3"
+    relationship: background
+    note: >-
+      Opened. The first finite quantum groups that are not quantum permutation
+      groups, of dimensions 24, 60 and 120 (Theorem 7.4 and Remark 7.6). They are not twists of S_n: a twist of
+      S_n has two group-like elements, and these have more. The one of dimension
+      24 is the dual of a twist of S_4. By Remark 7.5 the answer to the question
+      is yes for n at most 3. Corollary 7.9: a twist of a quantum permutation
+      group need not be one.
+
+  - title: "Questions on finite quantum permutations"
+    authors: ["Teodor Banica"]
+    year: "2026"
+    type: paper
+    id: "https://doi.org/10.5281/zenodo.24695157"
+    location: "Question 3.7, p. 13, and Proposition 3.6 (30 November 2026)"
+    relationship: background
+    note: >-
+      Opened. Two AI systems are printed as co-authors. Question 3.7 asks the
+      same for every finite group H and every unitary 2-cocycle on C(H). The
+      examples here answer this too, with no; that is not part of the compared
+      theorems. The proof of Proposition 3.6 carries actions on few points back
+      and forth through a twist.
+
+  - title: "K_0-rings and twisting of finite-dimensional semisimple Hopf algebras"
+    authors: ["Dmitri Nikshych"]
+    year: "1998"
+    type: paper
+    location: "Comm. Algebra 26 (1998), 321-342"
+    relationship: background
+    note: >-
+      Not opened; known to us from the paper of Cuadra and Meir, arXiv:1804.01121.
+      Twists of the alternating groups by a four-group; the twist of A_n used here
+      is of this kind.
+
+  - title: "Twisting in group algebras of finite groups"
+    authors: ["M. V. Movshev"]
+    year: "1993"
+    type: paper
+    location: "Funct. Anal. Appl. 27 (1993), 240-244"
+    relationship: background
+    note: >-
+      Not opened; known to us from the paper of Cuadra and Meir. Twists of finite
+      groups from 2-cocycles on abelian subgroups.
+
+  - title: "Non-existence of Hopf orders for a twist of the alternating and symmetric groups"
+    authors: ["Juan Cuadra", "Ehud Meir"]
+    year: "2019"
+    type: paper
+    id: "https://arxiv.org/abs/1804.01121"
+    location: "Theorem 3.3 and Remark 3.4"
+    relationship: background
+    note: >-
+      Opened. The same twists of A_n and S_n, for another question.
+
+  - title: "Simple Hopf algebras and deformations of finite groups"
+    authors: ["César Galindo", "Sonia Natale"]
+    year: "2007"
+    type: paper
+    id: "https://arxiv.org/abs/math/0608734"
+    location: "Section 2.2"
+    relationship: background
+    note: >-
+      Section 2.2 was read. Quotients of a twisted group algebra correspond to
+      hereditary subrings of the Grothendieck ring, which a twist does not
+      change; credited there to Nichols and Richmond (J. Pure Appl. Algebra 106, 1996, not opened)
+      and Nikshych. So an action of a twist of a group is faithful or comes from
+      a twist of a proper quotient.
+
+  - title: "Actions of monoidally equivalent compact quantum groups and applications to probabilistic boundaries"
+    authors: ["An De Rijdt", "Nikolas Vander Vennet"]
+    year: "2010"
+    type: paper
+    id: "https://arxiv.org/abs/math/0611175"
+    location: "Abstract and introduction"
+    relationship: background
+    note: >-
+      Abstract and introduction read. Actions correspond under monoidal
+      equivalence; twists are a special case.
+
+  - title: "Module categories over the Drinfeld double of a finite group"
+    authors: ["Viktor Ostrik"]
+    year: "2003"
+    type: paper
+    id: "https://arxiv.org/abs/math/0202130"
+    location: "Section 3"
+    relationship: background
+    note: >-
+      Section 3 was read. The classification of module categories by subgroups
+      with a 2-cocycle; it can also be used to study the actions of a twist.
+
+  - title: "The Representation Theory of Co-triangular Semisimple Hopf Algebras"
+    authors: ["Pavel Etingof", "Shlomo Gelaki"]
+    year: "1998"
+    type: paper
+    id: "https://arxiv.org/abs/math/9812118"
+    location: "Sections 1 to 3"
+    relationship: background
+    note: >-
+      Sections 1 to 3 were read, with the statement of the main theorem but not
+      its proof. The algebra of functions of a twisted finite group is a sum over
+      double cosets, and its irreducible representations are described.
+
+  - title: "Quantum automorphisms of twisted group algebras and free hypergeometric laws"
+    authors: ["Teodor Banica", "Julien Bichon", "Stephen Curran"]
+    year: "2010"
+    type: paper
+    id: "https://arxiv.org/abs/1002.3146"
+    location: "Theorem 1.3"
+    relationship: background
+    note: >-
+      Section 1 was read up to Theorem 1.3 and its proof. The quantum automorphism
+      groups of a group algebra and of the same algebra twisted by a 2-cocycle are
+      2-cocycle twists of each other.
+
+  - title: "On the maximality conjecture for quantum permutation groups"
+    authors: ["Teodor Banica"]
+    year: "2026"
+    type: paper
+    id: "https://doi.org/10.5281/zenodo.23858973"
+    location: "Section 4.1, p. 17, and Remark 4.2, p. 18 (1 November 2026)"
+    relationship: background
+    note: >-
+      Opened. An AI system is printed as a co-author. Section 4.1 considers the
+      twist of S_N by an abelian subgroup and the algebra of functions on the N
+      points with the twisted product, and says: "For S_N^sigma to be a quantum
+      permutation group, this algebra must be commutative." This includes the
+      twists used here. It is stated there without proof. Remark 4.2 is the case of an abelian group that is regular
+      on all N = n^2 points.
+
+  - title: "Quelques nouvelles déformations du groupe symétrique"
+    authors: ["Julien Bichon"]
+    year: "2000"
+    type: paper
+    location: "C. R. Acad. Sci. Paris 330 (2000)"
+    relationship: background
+    note: >-
+      Not opened; known to us from Section 15 of the survey. Twists of S_2n by the subgroup generated by n disjoint
+      transpositions. By Theorem 15.1 of the survey they are quantum permutation
+      groups that act on 2n points.
+
+  - title: "Quantum groups acting on 4 points"
+    authors: ["Teodor Banica", "Julien Bichon"]
+    year: "2007"
+    type: paper
+    id: "https://arxiv.org/abs/math/0703118"
+    location: "Theorem 1.1 and Lemmas 6.2 to 6.4"
+    relationship: background
+    note: >-
+      The places named here were read. A_5 has exactly one nontrivial twist, and
+      it is a quantum group of permutations of four points; A_5 itself is not.
+
+  - title: "Permutation algebras in fusion categories and weak group-theoreticity"
+    authors: ["Sébastien Palcoux"]
+    year: "2026"
+    type: paper
+    id: "https://hexagonmath.org/pdf/2612.00061v2"
+    location: "Section 2.2, p. 8, and the proof of Theorem 9.9, p. 33"
+    relationship: background
+    note: >-
+      The places named here were read. A twist of a group of permutations of n
+      points is a quantum permutation group if the twisted algebra of functions
+      on these points is commutative. This holds for the four-group generated by
+      (12) and (34) and every n at least 4. The twist of S_4 by its normal
+      four-group is an ordinary group. For five points the proof of Theorem 9.9
+      notes that on an orbit of size four of the four-group used here the twisted
+      algebra is the algebra of 2 x 2 matrices.
+
+  - title: "The quantum permutation envelope of Nikshych's H_p"
+    authors: ["Zixuan He"]
+    year: "2026"
+    type: paper
+    id: "https://doi.org/10.5281/zenodo.24802647"
+    location: "December 2026"
+    relationship: background
+    note: >-
+      Summary read. Other finite quantum groups that are not quantum permutation
+      groups; they are not twists of finite groups.
+
+related_formalizations: []
+
+status:
+  scope: >-
+    TwistedSymmetricGroups/Challenge.lean states, and
+    TwistedSymmetricGroups/Solution.lean proves, for every n at least 7: some
+    twist of A_n is a finite quantum group with only trivial actions on finite
+    sets; some twist of S_n is a finite quantum group whose actions on finite
+    sets factor through the sign, and it is not a quantum permutation group. So
+    the question has a negative answer. Not formalized: n at most 6, twists by
+    other subgroups, and actions on infinite spaces.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: TwistedSymmetricGroups.twisted_alternatingGroup_acts_trivially
+      file: TwistedSymmetricGroups/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-twisted-symmetric-groups.json
+    - declaration: TwistedSymmetricGroups.twisted_symmetricGroup_acts_through_sign
+      file: TwistedSymmetricGroups/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-twisted-symmetric-groups.json
+    - declaration: TwistedSymmetricGroups.not_banicaBichonCollinsQuestion
+      file: TwistedSymmetricGroups/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-twisted-symmetric-groups.json
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      tool_setup: AI agents, directed by the author; Lean compiled on GitHub Actions
+  notes: >-
+    AI agents found the argument, wrote the Lean proof and wrote the text. The
+    author chose the topic and the rules of the work and directed the agents.
+    The AI systems used are not named here.
+
+fidelity:
+  divergences: >-
+    C(G) is described up to isomorphism and not constructed. An action on m
+    points, in print a homomorphism from the Hopf algebra A_s(m), is described by
+    its coefficients, a magic matrix with the printed comultiplication and
+    counit, which is the same. A quantum permutation group is described by an
+    action whose coefficients generate the algebra. The homomorphisms from A_s(m)
+    need not respect the star, so the theorems are at least as strong as in
+    print. The star of a twist of S_n is not tied to the cocycle; in the proof it
+    is the star of C(S_n) twisted by a unitary cocycle. The cocycle identity is
+    the usual one; the two sources do not print it.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    A separate AI agent compared the definitions and the theorems with the
+    printed question and the two sources of the definitions. It did not check
+    the proof, which is checked by Lean only. No human expert has reviewed this
+    work.
+    Built on 16 December 2026 with Lean and Mathlib 4.37.0 (commit 4aa021b97,
+    GitHub Actions run 49946711779): compilation, comparison of the three
+    theorems with the Challenge file, and a second check of the proofs in Lean's
+    kernel. After that commit only texts and one comment changed.
+
+alignment:
+  namespace: TwistedSymmetricGroups
+  statements:
+    - source: "Banica, Bichon, Collins 2006, Section 15, question (2), p. 15"
+      lean: TwistedSymmetricGroups.not_banicaBichonCollinsQuestion
+      module: TwistedSymmetricGroups.Challenge
+      status: proved
+      note: >-
+        The negation of the question for all n together. The theorem
+        twisted_symmetricGroup_acts_through_sign gives a counterexample for every
+        n at least 7.
+
+acknowledgements: >-
+  The question is due to Teodor Banica, Julien Bichon and Benoît Collins, and
+  quantum permutation groups to Shuzhou Wang. The twist by a 2-cocycle is due to
+  Yukio Doi, in the dual form to Vladimir Drinfeld; M. V. Movshev, Michel Enock,
+  Leonid Vainerman and Dmitri Nikshych twisted finite groups by abelian
+  subgroups. An De Rijdt and Nikolas Vander Vennet showed that the actions of
+  monoidally equivalent quantum groups correspond to each other.
+  Teodor Banica, Julien Bichon and Sonia Natale found the first finite quantum
+  groups that are not quantum permutation groups. Sébastien Palcoux described
+  twists of permutation groups that are quantum permutation groups. That
+  permutation groups with short cycles contain the alternating group goes back to
+  Camille Jordan. Built on Lean 4 and Mathlib, with the work of all their
+  contributors. We claim no approval by anybody cited here.

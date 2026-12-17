@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Sigma1Artin.Challenge",
+  "solution_module": "Sigma1Artin.Solution",
+  "theorem_names": [
+    "Sigma1Artin.not_sigma1Conjecture",
+    "Sigma1Artin.sigma1_ne_conjecturedSigma1"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

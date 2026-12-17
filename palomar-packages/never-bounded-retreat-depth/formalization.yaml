@@ -1,0 +1,176 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A finitely generated group that has unbounded retreat depth for every finite generating set"
+  description: >-
+    In the Cayley graph of an infinite finitely generated group, the retreat
+    depth of an element g is the least d such that g lies in an infinite
+    component of the complement of the ball of radius |g| - d - 1. It says how
+    far one has to walk back before one can get away for good. Brieussel and
+    Gournay (Connectedness of spheres in Cayley graphs, arXiv:1606.02506, 2016,
+    Question 9.2, second half) asked whether there is a group that never, that
+    is for no generating set, has bounded retreat depth. The compared theorem
+    says that there is one. The group consists of lamps at the elements of the
+    free group on two letters, where certain sets of lamps are declared equal,
+    and of a walker on the free group. Whoever walks away from a suitable
+    element has changed some lamps when they reach a given distance; by the
+    relations this change is the same as one lamp far behind the place where
+    they stand, so they are at a much shorter element. Functions that satisfy
+    all relations are found by recursion on the length of words, and they give
+    the lower bound for the length, for all generating sets at once. The first
+    half of the question, about connected spheres, is not treated. Nothing is
+    assumed; the axioms are propext, Classical.choice and Quot.sound. The
+    argument, the Lean proof and this text are the work of AI agents, directed
+    by Sauers. No human expert has reviewed it.
+  authors: [Sauers]
+  responsible_maintainers: [SauersML]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.GR, math.CO]
+  msc2020: ["20F65", "20F05", "05C25"]
+
+sources:
+  - title: "A lamp group over the free group on two letters with deep dead ends for every finite generating set"
+    type: original-proof
+    relationship: other
+    contributors:
+      - name: AI agents
+        role: >-
+          found the argument, wrote the Lean proof and the prose, under the
+          author's direction
+    note: >-
+      The page research/lamps-with-far-doubles.md of
+      https://github.com/SauersML/group-approximation, written on 16 December
+      2026.
+      An earlier proof with other methods, by limits of hyperbolic groups, is
+      the page research/deep-dead-ends-for-every-generating-set.md of the same
+      repository. On 16 December 2026 the web, DataCite and lists of titles of
+      recent machine-made proofs were searched for answers to the question. No
+      earlier answer was found. The authors of the question were not asked.
+
+  - title: "Connectedness of spheres in Cayley graphs"
+    authors: ["Jérémie Brieussel", "Antoine Gournay"]
+    year: "2016"
+    type: paper
+    id: "https://arxiv.org/abs/1606.02506"
+    location: "Section 9, Question 9.2, second half; definitions in Section 2.1; arXiv version 1; Algebra and Discrete Mathematics 26 (2018)"
+    relationship: background
+    contributors:
+      - name: "Jérémie Brieussel"
+        role: problem-proposer
+      - name: "Antoine Gournay"
+        role: problem-proposer
+    note: >-
+      "Is there a group which never has connected spheres? never has bounded
+      retreat depth?" The authors name lamps on a tree as a likely candidate for
+      both halves. We read the TeX source on arXiv, not the journal version.
+
+  - title: "Strong depth and quasigeodesics in finitely generated groups"
+    authors: ["Brian Gapinski", "Matthew Horak", "Tyler Weber"]
+    year: "2016"
+    type: paper
+    id: "https://doi.org/10.2140/involve.2016.9.367"
+    location: "Involve 9:3, pages 367-377; introduction"
+    relationship: background
+    note: >-
+      Our source for who introduced the notions: the retreat depth is due to
+      Warshall (2011), the similar strong depth to Lehnert (2009).
+
+  - title: "A group with deep pockets for all finite generating sets"
+    authors: ["Andrew D. Warshall"]
+    year: "2011"
+    type: paper
+    location: "Israel Journal of Mathematics 185, 317-342"
+    relationship: background
+    note: >-
+      The nearest earlier result, cited after Brieussel and Gournay, not opened:
+      the Heisenberg group has unbounded depth in the usual sense for all finite
+      generating sets, while the retreat depth is at most 2 in that example.
+
+  - title: "Strongly t-logarithmic t-generating sets: Geometric properties of some soluble groups"
+    authors: ["Andrew D. Warshall"]
+    year: "2008"
+    type: paper
+    id: "https://arxiv.org/abs/0808.2789"
+    location: "Theorem 2.5, as cited by Brieussel and Gournay"
+    relationship: background
+    note: >-
+      Whether the retreat depth is bounded can depend on the generating set.
+      Cited after Brieussel and Gournay.
+
+  - title: "Dead end words in lamplighter groups and other wreath products"
+    authors: ["Sean Cleary", "Jennifer Taback"]
+    year: "2005"
+    type: paper
+    location: "Quarterly Journal of Mathematics 56:2, 165-178"
+    relationship: background
+    note: >-
+      Lamps as a source of deep dead ends. Cited after Brieussel and Gournay,
+      not opened.
+
+related_formalizations: []
+
+status:
+  scope: >-
+    NeverBoundedRetreatDepth/Challenge.lean states and
+    NeverBoundedRetreatDepth/Solution.lean proves that there is an infinite
+    finitely generated group whose retreat depth is unbounded for every finite
+    generating set. Not treated: the first half of the question, about connected
+    spheres.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: NeverBoundedRetreatDepth.main_result
+      file: NeverBoundedRetreatDepth/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-never-bounded-retreat-depth.json
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      tool_setup: AI agents, directed by the author; Lean compiled on GitHub Actions
+  notes: >-
+    AI agents found the argument, wrote the Lean proof and all text, and compared
+    the statement with the printed question. Sauers directed the work. The AI
+    systems used are not named here.
+
+fidelity:
+  divergences: >-
+    Only the second half of Question 9.2 is answered. As everywhere in the
+    paper, groups are infinite and finitely generated and generating sets are
+    finite. A generating set need not be symmetric. The radius |g| - d - 1 is
+    computed in the integers, and a ball of negative radius is empty. The group
+    is not claimed to be finitely presented, which the question does not ask for.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    A separate agent compared the Lean definitions and the statement with the
+    TeX source of the paper and found that they match. No human expert has
+    reviewed this work.
+
+alignment:
+  namespace: NeverBoundedRetreatDepth
+  statements:
+    - source: "Brieussel and Gournay, arXiv:1606.02506v1, Question 9.2, second half"
+      lean: NeverBoundedRetreatDepth.main_result
+      module: NeverBoundedRetreatDepth.Challenge
+      status: "proof written, not yet compiled"
+      note: >-
+        The theorem is the answer "yes" to the second half of the question. The
+        first half, about connected spheres, is not treated.
+
+acknowledgements: >-
+  The question and the definitions are by Jérémie Brieussel and Antoine Gournay.
+  The retreat depth was introduced by A. D. Warshall, the similar strong depth by
+  J. Lehnert, dead ends by O. V. Bogopol'skii. Lamps as a source of deep dead
+  ends go back to S. Cleary and J. Taback. Similar ideas behind single steps are
+  those of algebraic dynamics (K. Schmidt), small cancellation theory (V. A.
+  Tartakovskii, M. Greendlinger, R. C. Lyndon) and the stability of
+  quasi-geodesics (M. Gromov). Built on Lean 4 and Mathlib, with the work of all
+  their contributors. We claim no approval by anybody cited here.
