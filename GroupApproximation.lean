@@ -7031,6 +7031,15 @@ import GroupApproximation.TwoTapes.CorollaryOperatorMF
 import GroupApproximation.TwoTapes.Count
 import GroupApproximation.TwoTapes.CountWords
 import GroupApproximation.TwoTapes.CovSet
+import GroupApproximation.TwoTapes.Crew.Brood
+import GroupApproximation.TwoTapes.Crew.Cheap
+import GroupApproximation.TwoTapes.Crew.Child
+import GroupApproximation.TwoTapes.Crew.End
+import GroupApproximation.TwoTapes.Crew.Fixed
+import GroupApproximation.TwoTapes.Crew.Later
+import GroupApproximation.TwoTapes.Crew.Patterns
+import GroupApproximation.TwoTapes.Crew.Rows
+import GroupApproximation.TwoTapes.Crew.Tree
 import GroupApproximation.TwoTapes.Cube
 import GroupApproximation.TwoTapes.Defs
 import GroupApproximation.TwoTapes.Diagonal
