@@ -66,9 +66,9 @@ theorem isApprox_inl_single (hE : IsCompleteModule E) (x : ℕ → E.carrier) (n
   obtain ⟨c, hc⟩ : ∃ c : B, c = (((wt n)⁻¹ : ℝ) : ℂ) • b := ⟨_, rfl⟩
   have heq : ((single n b, (0 : E.carrier)) : (prod (standardModule ℕ B) E).carrier)
       = (Adjointable.adjoint (mingoPhillips hE x)).toFun (single n c)
-        - (((0 : (standardModule ℕ B).carrier),
-            E.act (x (Nat.unpair n).1) (((rgen x n : ℝ) : ℂ) • c)) :
-          (prod (standardModule ℕ B) E).carrier) := by
+        - @id (prod (standardModule ℕ B) E).carrier
+          ((0 : (standardModule ℕ B).carrier),
+            E.act (x (Nat.unpair n).1) (((rgen x n : ℝ) : ℂ) • c)) := by
     refine Prod.ext ?_ ?_
     · show single n b = (adjFun hE x (single n c)).1 - 0
       rw [sub_zero, adjFun_single_fst, hc, smul_smul, ← Complex.ofReal_mul,
@@ -94,13 +94,16 @@ theorem isApprox_inl (hE : IsCompleteModule E) (x : ℕ → E.carrier)
   · have h := IsApprox.sum (Adjointable.adjoint (mingoPhillips hE x)) s
       (fun i => ((single i (z.1 i), (0 : E.carrier)) : (prod (standardModule ℕ B) E).carrier))
       fun i _ => isApprox_inl_single hE x i (z.1 i)
-    rw [sum_inl s (fun i => single i (z.1 i)), ← truncate_eq_sum s z] at h
-    exact h
+    have e := congrArg (IsApprox (Adjointable.adjoint (mingoPhillips hE x)))
+      (sum_inl (E := E) s fun i => single i (z.1 i))
+    rw [truncate_eq_sum s z]
+    exact e.mp h
   · have hd : ((truncate s z, (0 : E.carrier)) : (prod (standardModule ℕ B) E).carrier)
           - ((z, (0 : E.carrier)) : (prod (standardModule ℕ B) E).carrier)
         = ((truncate s z - z, (0 : E.carrier)) : (prod (standardModule ℕ B) E).carrier) :=
       Prod.ext rfl (sub_self (0 : E.carrier))
-    rw [hd, Adjointable.norm_inl]
+    refine ((congrArg (prod (standardModule ℕ B) E).norm hd).trans
+      (Adjointable.norm_inl _)).trans_le ?_
     exact (modNorm_sub_comm (standardModule ℕ B) (truncate s z) z).trans_le hs
 
 #audit_axioms GroupApproximation.Manuscript.NonMF.TWWLanes.KasparovStab.isApprox_inl
@@ -120,15 +123,18 @@ theorem isApprox_inr (hE : IsCompleteModule E) (x : ℕ → E.carrier)
       (fun j => (((0 : (standardModule ℕ B).carrier), E.act (x (k j)) (b j)) :
         (prod (standardModule ℕ B) E).carrier))
       fun j _ => isApprox_inr_act hE x (k j) (b j)
-    rw [sum_inr Finset.univ (fun j => E.act (x (k j)) (b j))] at h
-    exact h
+    have e := congrArg (IsApprox (Adjointable.adjoint (mingoPhillips hE x)))
+      (sum_inr Finset.univ fun j => E.act (x (k j)) (b j))
+    exact e.mp h
   · have hd : (((0 : (standardModule ℕ B).carrier), ∑ j, E.act (x (k j)) (b j)) :
           (prod (standardModule ℕ B) E).carrier)
           - (((0 : (standardModule ℕ B).carrier), y) : (prod (standardModule ℕ B) E).carrier)
         = (((0 : (standardModule ℕ B).carrier), ∑ j, E.act (x (k j)) (b j) - y) :
           (prod (standardModule ℕ B) E).carrier) :=
       Prod.ext (sub_self (0 : (standardModule ℕ B).carrier)) rfl
-    rw [hd, Adjointable.norm_inr, modNorm_sub_comm]
+    refine ((congrArg (prod (standardModule ℕ B) E).norm hd).trans
+      (Adjointable.norm_inr _)).trans_le ?_
+    rw [modNorm_sub_comm]
     exact hy
 
 #audit_axioms GroupApproximation.Manuscript.NonMF.TWWLanes.KasparovStab.isApprox_inr
@@ -144,8 +150,7 @@ theorem hasDenseRange_adjoint_mingoPhillips (hE : IsCompleteModule E) (x : ℕ �
     Prod.ext (add_zero p.1).symm (zero_add p.2).symm
   have h := (isApprox_inl hE x p.1).add (Adjointable.adjoint (mingoPhillips hE x))
     (isApprox_inr hE x hx p.2)
-  rw [← hp] at h
-  exact h
+  exact (congrArg (IsApprox (Adjointable.adjoint (mingoPhillips hE x))) hp).mpr h
 
 #audit_axioms GroupApproximation.Manuscript.NonMF.TWWLanes.KasparovStab.hasDenseRange_adjoint_mingoPhillips
 
