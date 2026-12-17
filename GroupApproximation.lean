@@ -5362,10 +5362,13 @@ import GroupApproximation.Aspherical.Chambers
 import GroupApproximation.Aspherical.CircleComplement
 import GroupApproximation.Aspherical.CircleDeformation
 import GroupApproximation.Aspherical.CliqueComplex
+import GroupApproximation.Aspherical.ClsPullback
+import GroupApproximation.Aspherical.Collapse
 import GroupApproximation.Aspherical.Conical
 import GroupApproximation.Aspherical.ConicalDef
 import GroupApproximation.Aspherical.Corner
 import GroupApproximation.Aspherical.CornerAt
+import GroupApproximation.Aspherical.CornerPush
 import GroupApproximation.Aspherical.CubeExtension
 import GroupApproximation.Aspherical.CubeSimplex
 import GroupApproximation.Aspherical.Cylinder
@@ -5374,6 +5377,7 @@ import GroupApproximation.Aspherical.DoubleCone
 import GroupApproximation.Aspherical.Ends
 import GroupApproximation.Aspherical.Exchange
 import GroupApproximation.Aspherical.ExchangeMap
+import GroupApproximation.Aspherical.ExchangeSelfMap
 import GroupApproximation.Aspherical.Extension
 import GroupApproximation.Aspherical.Fan
 import GroupApproximation.Aspherical.FreeAction
@@ -5393,6 +5397,7 @@ import GroupApproximation.Aspherical.LoopHomology
 import GroupApproximation.Aspherical.Match
 import GroupApproximation.Aspherical.MatchHNN
 import GroupApproximation.Aspherical.MirrorExchange
+import GroupApproximation.Aspherical.MirrorSelfMap
 import GroupApproximation.Aspherical.Mirrors
 import GroupApproximation.Aspherical.NbhdExtensor
 import GroupApproximation.Aspherical.NullToPaths
