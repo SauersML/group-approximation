@@ -1,0 +1,2 @@
+# brown, 2026-12-16 18:06: Three theorems of M. Brown as general files: inverse limits first
+GroupApproximation.Brown.InverseLimit Brown.nonempty_homeomorph_inverseLimit
