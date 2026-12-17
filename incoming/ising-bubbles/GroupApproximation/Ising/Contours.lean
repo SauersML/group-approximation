@@ -436,8 +436,7 @@ theorem sum_far (hd : 2 ≤ d) {η : Site d → ZMod 2} {Λ : Finset (Site d)} (
     · rw [hV] at ha
       obtain ⟨A, hA, haA⟩ := Finset.mem_biUnion.1 ha
       exact (hc A hA).2 a haA
-    · change parts near (bdry V) = X
-      rw [hV]
+    · rw [hV]
       exact hparts
   · have hcard : (bdry V).card = ∑ A ∈ parts near (bdry V), A.card := by
       have h₁ : ((parts near (bdry V)).biUnion id).card = ∑ A ∈ parts near (bdry V), A.card := by
