@@ -97,7 +97,7 @@ by a unitary representation with almost invariant vectors and no nonzero invaria
 The action and the set in step 5 are those of B. Hughes ([2009](https://arxiv.org/abs/0804.0610)), who calls this a zipper
 action and finds the idea in Farley's paper. The bound under property (T) is one direction of a theorem of G. Robertson and
 T. Steger ([1998](https://arxiv.org/abs/1302.5789), Theorem 2.1); see also Y. Cornulier
-([2013](https://arxiv.org/abs/1302.5982)), who gives the history of such bounds.
+([2013](https://arxiv.org/abs/1302.5982)), who treats such actions in general and tells some of their history.
 
 **Generators.** Exchanges generate `nV` by a theorem of Brin (2010). For the baker's map the proof here follows Brin's idea:
 modulo exchanges the map is a product of two copies of itself, and copies in disjoint places are equal, so it is trivial
