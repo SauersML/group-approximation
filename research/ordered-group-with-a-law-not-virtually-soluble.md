@@ -12,6 +12,10 @@ distinct_from:
 
 A *law* is a nontrivial reduced word that is 1 for all values of its letters in the group. `[x,y] = x y x^-1 y^-1`, `R' = [R,R]`, `R'' = [R',R']`. A *left order* is a total order with `a < b => ga < gb`. A *two-sided order* also has `a < b => ag < bg`.
 
+**Front theorem.** Let `F/R` be the free group of infinite rank in the variety of groups of exponent 4, with `F` free. Then `L = F/[R,R]` is locally indicable, so it has a left order. It satisfies the law `[x^4, y^4] = 1`, and it is not virtually soluble.
+
+The proof is half a page (step 1 below, and the two remarks after it). The rest of this page gives more: a two-sided order after one more step, and two generators.
+
 **Theorem 1.** Let `F` be a free group and `R` a normal subgroup such that `F/R` is locally finite and locally soluble. Then `F/R'` has a left order, and `F/R''` has a two-sided order.
 
 **Theorem 2.** There is a group `K` with two generators and a two-sided order that satisfies a law and is not virtually soluble. As it is finitely generated, it is not locally soluble. It is elementary amenable. The law is
@@ -22,7 +26,7 @@ A *law* is a nontrivial reduced word that is 1 for all values of its letters in 
 
 ## Who asked
 
-- A. Navas, *Groups, orders, and laws*, Groups Geom. Dyn. 8 (2014), 863-882, [arXiv:1405.0912](https://arxiv.org/abs/1405.0912), Question (i), for a group of orientation-preserving homeomorphisms of the line: "If Γ satisfies a law, must it be virtually-solvable ?" He expected the answer no, "perhaps even in the framework of amenable groups". Theorem 2 says no, with an amenable group with two generators.
+- A. Navas, *Groups, orders, and laws*, Groups Geom. Dyn. 8 (2014), 863-882, [arXiv:1405.0912](https://arxiv.org/abs/1405.0912), Question (i), for a group of orientation-preserving homeomorphisms of the line: "If Γ satisfies a law, must it be virtually-solvable ?" He expected the answer no, "perhaps even in the framework of amenable groups". The front theorem says no, with an amenable group. Theorem 2 has a two-sided order and two generators.
 - The passage from `F/R` to `F/R'`, which removes torsion and keeps a law, is in the same paper, with thanks to Y. de Cornulier.
 - **What was known about these groups.** For `F/R` of exponent 4 the groups `F/R'` are torsion-free by L. G. Kovács (*The thirty-nine varieties*, Math. Sci. 4 (1979), 285-302). V. H. Mikaelian, [arXiv:1201.5322](https://arxiv.org/abs/1201.5322), Example 2.6, uses them, with thanks to Kovács, for torsion-free insoluble groups with a law. That paper does not mention left orders. Its Section 4.2 speaks of two-sided orders on groups built from an ordered group; the groups `F/R'` themselves have none (see the end).
 - **Step 2 below is a case of a known theorem.** D. M. Smirnov (*Right-ordered groups*, Algebra i Logika 5 (1966)) gives two-sided orders on `F/A'` when `F/A` has a suitable system of subgroups with torsion-free abelian factors; R. Botto Mura and A. H. Rhemtulla (*Extensions of orderable groups*, Canad. Math. Bull. 20 (1977), [doi:10.4153/CMB-1977-059-7](https://doi.org/10.4153/CMB-1977-059-7)) quote and extend it. We saw both only in excerpts of the second paper, so we give a proof of the case that we need.
@@ -44,6 +48,13 @@ A *law* is a nontrivial reduced word that is 1 for all values of its letters in 
 - The group `E/E'` is free abelian, and `R' <= E'`. So the image of `H` in `E/E'` is free abelian of finite rank, and by assumption it is 1. Hence `H <= E'/R'`.
 - So `Q`, the image of `H`, is contained in the image `[Q,Q]` of `E'`. A finite soluble group with `Q = [Q,Q]` is 1.
 - So `H` is a subgroup of the free abelian group `R/R'`. It does not map onto `Z`, so `H = 1`.
+
+*Remark.* `Q` is finite and does not map onto `Z`. The map onto `Z` comes from `E/E'`: the map of `H` onto `Q/[Q,Q]` goes through `E/E'`, which has no torsion, because `E` is free. For a torsion-free extension of an abelian group by `Q` in general this fails: see the section on the group of Hantzsche and Wendt on [the page of the criterion](abelianized-cover-locally-indicable-iff-no-perfect.md).
+
+*Proof of the front theorem.* Let now `F/R` be free of infinite rank of exponent 4. By Sanov it is locally finite, and its finite subgroups are 2-groups. So step 1 applies to `L = F/R'`.
+
+- *Law.* `x^4` lies in the abelian group `R/R'` for all `x` in `L`. So `[x^4, y^4] = 1`.
+- *Not virtually soluble.* Otherwise the quotient `F/R` of `L` has a soluble normal subgroup of finite index. The finite quotient has exponent 4, so it is soluble. Then `F/R` is soluble, against Razmyslov. QED
 
 **Step 2. From a series to a two-sided order.** *Let `F` be free, with normal subgroups `F = F_0 >= F_1 >= ... >= F_k = A` such that all `F_i/F_(i+1)` are abelian and torsion-free. Then `F/A'` has a two-sided order.*
 
@@ -94,4 +105,4 @@ For a group `X` let `B(X)` be the group of all functions `f: Z -> X` such that `
 - **One step is not enough for a two-sided order.** `F/R'` with `F/R` of exponent 4 satisfies `[x^4, y^4] = 1`. In a group with a two-sided order this gives `[x,y] = 1`. So `F/R'` has a left order but no two-sided one, and `F/R''` has both.
 - **Other primes.** In place of exponent 4 one can take the locally finite groups of prime exponent `p >= 5`: they form a variety that is not soluble (Bachmuth, Mochizuki and Walkup, Bull. Amer. Math. Soc. 76 (1970), 638-640, for `p = 5`; Razmyslov, 1971).
 - **Infinite Burnside groups do not work.** If `F/R` has finite exponent, then `F/R'` is left-orderable only if `F/R` is locally soluble: [abelianized-cover-locally-indicable-iff-no-perfect](abelianized-cover-locally-indicable-iff-no-perfect.md).
-- **Next question.** Is every left-orderable group with a law amenable? All examples here are. (This is our question; we have not searched whether it was asked.)
+- **Next question.** Is every left-orderable group with a law amenable? All examples here are. By Corollary 6 on [the page of the criterion](abelianized-cover-locally-indicable-iff-no-perfect.md) this is the same question for all groups with a law in which no finitely generated subgroup other than 1 is perfect. (This is our question; a first search found nobody who asks it for ordered groups.)

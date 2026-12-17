@@ -31,6 +31,13 @@ So the answer depends only on the group `F/R`, not on the presentation.
 
 **Corollary 5.** The theorem also holds with the derived subgroups `R^(k)`, `k >= 1`, in place of `[R,R]`: all groups `F/R^(k)` are locally indicable, or none is.
 
+**Corollary 6 (amenability).** These are equivalent:
+
+- (i) there is a left-orderable group with a law that is not amenable;
+- (ii) there is a group with a law that is not amenable and in which no finitely generated subgroup other than 1 is perfect.
+
+For example, a residually soluble group with a law that is not amenable would give a left-orderable one. In (ii) torsion is allowed. Whether a finitely generated residually finite group with a law must be amenable is Problem 20.42 of the Kourovka Notebook (de Cornulier, Mann and Thom; [arXiv:1401.0300](https://arxiv.org/abs/1401.0300), seen in an excerpt). A counterexample there with soluble finite quotients would be of the kind (ii); one with perfect subgroups would not.
+
 In the case of Corollary 4 with `F/R = A_5` and `F` of rank 2, the group `[F,F]/[R,R]` is a finitely generated perfect torsion-free group with a free abelian subgroup of rank 59 and index 60.
 
 ## Who asked
@@ -39,6 +46,8 @@ A. Navas, *Groups, orders, and laws*, Groups Geom. Dyn. 8 (2014), 863-882, [arXi
 
 *Searched on 16 December 2026:* web searches with excerpts, our own graph, and a list of titles of results of OpenAI. We found no earlier answer and no earlier form of the theorem. Not read: the papers that cite Navas, one by one, and most of the book of Deroin, Navas and Rivas ([arXiv:1408.5805](https://arxiv.org/abs/1408.5805)).
 
+*Finite `F/R`.* One direction of Corollary 4 is close to a known theorem. S. Kionke and J. Raimbault, *On geometric aspects of diffuse groups*, Doc. Math. 21 (2016), [arXiv:1411.6449](https://arxiv.org/abs/1411.6449), Theorem 3.5, show that a torsion-free crystallographic group with insoluble holonomy group is not diffuse, so not left-orderable (we saw the statement as quoted in [arXiv:1703.04972](https://arxiv.org/abs/1703.04972)). For soluble holonomy groups both cases occur among all torsion-free crystallographic groups; that `F/[R,R]` is always on the good side is what we did not find.
+
 ## Proof of the theorem
 
 **Step 1: 2 implies 1.** Let `H` be a finitely generated subgroup of `F/R'` that does not map onto `Z`. Let `Q` be its image in `F/R`, and `E` the preimage of `Q` in `F`. Then `R <= E`, `E` is free, and `H <= E/R'`.
@@ -46,6 +55,8 @@ A. Navas, *Groups, orders, and laws*, Groups Geom. Dyn. 8 (2014), 863-882, [arXi
 - `R' <= E'`, so there is a map `E/R' -> E/E'`. The group `E/E'` is free abelian. The image of `H` in it is finitely generated, free abelian, and not infinite, so it is 1. Hence `H <= E'/R'`.
 - So the image `Q` of `H` lies in the image of `E'`, which is `[Q,Q]`. Thus `Q` is perfect, and finitely generated. By 2, `Q = 1`.
 - So `H` lies in `R/R'`, which is free abelian. As `H` does not map onto `Z`, `H = 1`. QED
+
+*Where the map onto `Z` comes from.* If `Q` is not perfect, `Q` itself may have only finite cyclic quotients, and none of them has to lift to a map of `H` onto `Z` in a general extension. Here it does, for this reason: the map `H -> Q -> Q/[Q,Q]` is onto, and it factors as `H -> E/E' -> Q/[Q,Q]`. So the image of `H` in `E/E'` is not 1, and `E/E'` has no torsion because `E` is free. Nothing was assumed on `Q` (finite or infinite) or on `H` (it may be much smaller than `E/R'`).
 
 **Step 2: a perfect subgroup below gives one above.** *Let `E` be a free group of finite rank `r`, `S` a normal subgroup, and `Q = E/S` perfect and not 1. Then `P = E'/S'` is perfect, finitely generated, and not 1.*
 
@@ -89,10 +100,32 @@ More precisely: with `K` as above, `F_2/[N,N]` contains a finitely generated per
 
 **Corollary 5.** `F/R''` is the group `F/[S,S]` with `S = R'`. By the theorem for `S` it is locally indicable if and only if `F/R'` has no nontrivial finitely generated perfect subgroup, that is, by the theorem for `R`, if and only if `F/R'` is locally indicable. Go on by induction.
 
+**Corollary 6.** A group as in (i) is locally indicable by the theorem on laws, so it has the property in (ii). If `G = F/R` is as in (ii), then `F/R'` satisfies a law and is left-orderable by Corollary 1. It maps onto `G`, so it is not amenable. In a residually soluble group a finitely generated perfect subgroup has only trivial images in the soluble quotients, so it is 1. QED
+
 ## What it does not say
 
 - **Without a law or amenability** the two properties are different. There are finitely generated perfect left-orderable groups `G` (Bergman, 1991). For them `F/[R,R]` is left-orderable, as an extension of an abelian torsion-free group by a left-orderable group, but it is not locally indicable.
-- **Torsion-free groups with a holonomy group.** The theorem is about `F/[R,R]` and its subgroups only. The group of Hantzsche and Wendt is torsion-free, abelian by `(Z/2)^2`, and does not map onto `Z`. So it is in no group `F/[R,R]` with `F/R = (Z/2)^2`.
+- **Other torsion-free groups that are abelian by finite.** The theorem is about `F/[R,R]` and its subgroups only. See the next section.
+
+## Why the group of Hantzsche and Wendt does not occur
+
+The group `Γ` of Hantzsche and Wendt is torsion-free, an extension of `Z^3` by `(Z/2)^2`, and it does not map onto `Z`. So "`F/R` is not perfect" cannot be enough for torsion-free extensions in general. Two reasons why `Γ` is in no group `F/[R,R]`:
+
+**Lemma A.** *Let `H != 1` be a finitely generated subgroup of some `F/[R,R]` that does not map onto `Z`. Then the image of `H` in `F/R` is perfect and not 1. In particular `H` is not soluble.*
+
+This is step 1. As `Γ` is soluble, it is in no `F/[R,R]`, whatever `F/R` is.
+
+**Lemma B (the order of the extension class).** *Let `E` be free of finite rank `r`, `S` normal in `E`, and `Q = E/S` finite. Let `H` be a subgroup of `E/S'` that maps onto `Q`, and `M = H ∩ S/S'`. Then the class `c` in `H^2(Q; M)` of the extension `H` of `Q` by `M` has order `|Q|`.*
+
+*Proof.*
+
+- Let `V = S/S'`, and let `u` in `H^2(Q; V)` be the class of `E/S'`. By Magnus there are exact sequences `0 -> V -> ZQ^r -> I -> 0` and `0 -> I -> ZQ -> Z -> 0` with the augmentation ideal `I`. Free modules of the finite group `Q` have no cohomology in positive degrees, also not in Tate's degree 0. So `H^2(Q; V) = H^1(Q; I) = Ĥ^0(Q; Z) = Z/|Q|`.
+- *`u` is a generator.* Let `v` be a class in `H^2(Q; V)`, given by an extension of `Q` by `V`. As `E` is free, the map `E -> Q` lifts to this extension. The lift maps `S` to `V`, so it gives a module map `f: V -> V` with `f_*(u) = v`. An endomorphism of a cyclic group is a multiplication by an integer, so `v` is a multiple of `u`. This holds for all `v`.
+- The inclusion `M -> V` maps `c` to `u`, because `H` is in `E/S'` over `Q`. So the order of `c` is a multiple of `|Q|`. And `|Q|` kills `H^2(Q; M)`. QED
+
+*For `Γ`* the module is `M = Z_1 ⊕ Z_2 ⊕ Z_3`, where `Q = (Z/2)^2` acts on `Z_i` by the `i`-th nontrivial sign. For each `i` choose a subgroup `J` of order 2 that acts on `Z_i` by `-1`. Then `H^2(J; Z_i) = 0`, and restriction to `J` followed by transfer is multiplication by 2 on `H^2(Q; Z_i)`. So `2 c = 0`, while Lemma B asks for order 4.
+
+Lemma B is only a second explanation, for finite `Q`. The theorem does not use it. Lemma A does not use the class, and it holds for finite and infinite `Q`.
 
 ## Uses
 
