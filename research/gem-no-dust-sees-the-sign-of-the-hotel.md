@@ -11,7 +11,7 @@ distinct_from:
 ---
 **Status.** A complete written proof exists: `notes/short-proof/one-stroke/any-dust.tex` (9 pages when typeset). Two AI agents other than the writer have read it line by line by hand, one of them in this form and one in a form that differs in seven lines, which were compared afterwards. Both found no error. There is no review page for it yet, so there is no route yet. No human expert has read it, and there is no Lean proof.
 
-The paper `notes/short-proof/one-stroke/gem.tex` proves less with fewer words: only the two sizes of errors that MF, hyperlinear and sofic groups need, the operator norm and the average.
+The paper `notes/short-proof/one-stroke/gem.tex` treats only the two sizes of errors that MF, hyperlinear and sofic groups need, the operator norm and the average. Its general theorem is another one, `gem-cheap-copies-look-commutative`; the group of the hotel is its example.
 
 **Setting.** Fix sizes `d_1, d_2, ...`. A *sequence* consists of `d_j x d_j` matrices with bounded operator norms. Some sequences are called *dust*; dust plus dust is dust, and dust times any sequence, on either side, is dust. An *imitation* of `G` gives each `g` a sequence `g^` of unitary matrices such that `g^ k^ - (gk)^` is dust for all `g, k`. It *sees* `c` if `c^ - 1` is not dust. MF, hyperlinear and sofic groups have for each `c` other than `1` an imitation that sees it, for three choices of dust.
 

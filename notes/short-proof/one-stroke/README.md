@@ -3,6 +3,10 @@
 The aim is one simple and complete argument that a group exists which no finite system can imitate, for as many meanings of "imitate" as
 possible: sofic, hyperlinear, MF, linear sofic and, if it can be done, weakly sofic. The last one is an open problem.
 
+**The paper** is [gem.pdf](gem.pdf), "A move that matrices cannot see" (source: `gem.tex`). It proves that one group is not sofic, not
+hyperlinear and not MF, from a general theorem on cheap copies. It is written by AI agents, two of them other than the writer have read
+it line by line, and no human expert has checked it.
+
 `cards/` holds the raw idea cards of this search, written by AI agents. **They are ideas, not results.** Many contain a known hole, and some are
 wrong. A card that says "proved" has not been read by anybody else unless a page in `research/` with a review says so.
 
