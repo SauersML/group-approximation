@@ -1,0 +1,4 @@
+# dye-digits, 2026-12-17 01:15: Binary digits of 2-adic integers and the orbits of the odometer
+GroupApproximation.Dye.Factor NoQuantitativeDye.measurePreserving_of_pos NoQuantitativeDye.measurePreserving_factor
+GroupApproximation.Dye.Digits NoQuantitativeDye.digits NoQuantitativeDye.ae_sameTail_iff
+GroupApproximation.Dye.Main NoQuantitativeDye.noRateForExtensions
