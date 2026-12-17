@@ -84,3 +84,9 @@ Let `V_T` be the set of all `v` with `N* M*^j v = 0` for all `j < T`. For `v` in
 *Elements of `V_k` vanish.* Let `v` be in `V_k`. Then `v·x_T = (M*^T v)·x_0` for all `T`. By assumption the limit of its law is the same for every start, and for the start 0 the value is 0. So for every `x_0` we have `(M*^T v)·x_0 = 0` from some time on. Let `S_m` be the closed group of all `x_0` with `(M*^T v)·x_0 = 0` for all `T >= m`. These groups increase, and their union is the compact group of all states. By Baire's theorem one of them is open, so it has finite index. So the increasing groups are at last constant, and one of them is everything. So `M*^T v = 0` for some `T`, and then `M*^k v = 0`.
 
 So at time `k`, for every start, `v·x_k = 0` for `v` in `V_k`, and `v·x_k` is uniform for all other `v`. The laws of all windows at time `k` are determined by this, because the means of all characters are. So the law of `x_k` is the same for every start. ∎
+
+## 7. The lemma on clocks
+
+*Let `P` be the matrix of a Markov chain with `M >= 2` states. Let 1 be a simple eigenvalue and let all others have modulus at most `exp(-g)`, `g > 0`. Let `n` be a function of the state with values in `0, 1, 2, ...`. Suppose that with probability 1 it falls by 1 in a step if it is positive, and takes a value `>= K` after a step from a state with `n = 0`, where `K >= 1`. Then `K <= log(M)/g`.*
+
+*Proof.* Let `1 <= m <= K`. We show that no state `x` can return to itself after exactly `m` steps. Let `n = n(x)`. If `m <= n`, the clock shows `n-m` after `m` steps, and this is not `n`. If `m > n`, the clock shows a number `k >= K` after `n+1` steps. Up to step `m` it runs for `m-n-1 < K` further steps, so it is not set again before, and at step `m` it shows `k-(m-n-1)`. If this were `n`, then `k = m-1 < K`. So all diagonal elements of `P^m` are 0. But the trace of `P^m` is 1 plus the sum of the `m`-th powers of the `M-1` other eigenvalues. So `1 <= (M-1) exp(-gm)`. Take `m = K`. ∎

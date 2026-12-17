@@ -49,7 +49,18 @@ Proof: `every-window-is-forgotten-but-not-the-interval-proof`.
 - Both rules have transitions of probability 0. The theorems say nothing about rules in which every letter has probability at least `p > 0`.
 - In Theorem 2 the clock starts at time 0. From a later time on the same rule forgets small windows more slowly, since its rounds get longer and longer.
 - The rule of Theorem 1 forgets its windows, but not exponentially fast. By the reversible case it could not: its action on the cards is given by a self-adjoint operator, `Q` in the proof.
-- For rules that are not reversible we do not know whether exponential forgetting of every window, with one rate and any constants, is enough. Two ways to refute or prove it failed. Counting entropy does not give a proof: a few fresh random bits can make a window exactly uniform, as Theorem 2 shows. And conserved words, as in Theorem 1, or conserved products in other groups, did not give a counterexample: in the examples we looked at, what is unknown about the position in such a word at time `t` has only `o(t)` bits, and then the windows seem to be forgotten more slowly than exponentially.
+
+## The open case, and what blocks it
+
+*Let the rule be the same at all times, let every letter have probability at least `p > 0`, and let every window be forgotten exponentially fast, with one rate `g` and any constants. Are long intervals forgotten?* We do not know. This is what we tried.
+
+- **Counting entropy is not enough.** A few fresh random bits can make a window exactly uniform. In Theorem 2 each round costs only a small share of the information, and the shares have a finite sum.
+- **Conserved words** as in Theorem 1 did not give a counterexample. In the examples we looked at, what is unknown about the position in such a word at time `t` has only `o(t)` bits, and then the windows seem to be forgotten more slowly than exponentially.
+- **A rule like that of Theorem 2 needs clocks.** If it is the same at all times, the rounds on blocks of length `ℓ` must come back again and again, after times that are long against `ℓ`; otherwise the rounds of all sizes do not fit into the time. So the state must contain clocks that are slow against their length. For a closed system this is impossible. *Take a Markov chain with `M` states whose eigenvalues other than the simple eigenvalue 1 have modulus at most `exp(-g)`. If a clock can be read off from its state that runs down by 1 in every step and is then set to `K` or more, then `K <= log(M)/g`.* On a ring with `L` places `log M` is of order `L`. So such a clock is at most as slow as its length allows.
+- **Where this stops.** The lemma does not carry over to the line for two reasons. The assumption is about windows on the line, which are not closed systems, and says nothing about the eigenvalues on rings. And the lemma counts all states alike, while a clock with rare errors may fail in states that hardly ever occur.
+- **What does carry over to the line.** Let a window show a clock as above, let `C` be the constant of this window, so that `|P(B and A_t) - P(B)P(A)| <= C exp(-gt)` for all events `A`, `B` in it, and let `a > 0` be the probability that the clock shows 0. Then `K <= log(2C/a^2)/g`. *Proof.* A clock that shows 0 now does not show 0 again after exactly `K` steps. So with `A = B = {the clock shows 0}` and `t = K` we get `a^2 <= C exp(-gK)`. ∎ The factor 2 leaves room for rare errors: it is enough that a second 0 after exactly `K` steps has probability at most `a^2/2`. So a window that can read a slow clock has a large constant. But the question allows any constants.
+
+So a proof has to use `p > 0`, or that the rule is the same at all times. A counterexample in the manner of Theorem 2 would need slow clocks that no window can read, or constants that grow faster than exponentially with the length of the window.
 
 ## What was known
 

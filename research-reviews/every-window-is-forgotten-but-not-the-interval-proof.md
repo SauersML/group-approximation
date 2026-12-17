@@ -14,6 +14,8 @@ One AI agent has read the claim and the proof by hand, line by line (sha256 of t
 - *Reversible rules.* The support of the spectral measure, the closed subspace, and the factor 1/4. The coupling that is cited does not use positive probabilities. The remark on `p > 0`: the conditional law of every letter in the pair of states is given by the rule and positive, and on a line there is only one field with such conditional laws.
 - *Linear rules.* The quotients have no torsion, so each change lowers the rank, and there are at most `k` changes; Baire's theorem for the increasing closed groups; all characters of the group of states are covered.
 
+- *Added later: the open case and Section 7* (sha256 of the claim cf4683737d41, of the proof 67ea4f9ab042; the other sections of the proof have not changed). No state can return after exactly `m <= K` steps: both cases, and the clock is not set a second time before step `m`. The trace, with eigenvalues counted with multiplicity. The remark in the claim about windows on the line, with the bound `K <= log(2C/a^2)/g`, was proposed by the reviewer; the author has checked it. That rules like that of Theorem 2 need slow clocks is an explanation, not a proof, and the page uses it only in this way.
+
 **Not checked.** The literature; the page says that no separate search for the example has been made. The statements about other papers are the author's.
 
 **Weakest point.** The page says so itself: both rules have transitions of probability 0, and the second one changes with time. So the case that matters for noisy automata is not decided.
