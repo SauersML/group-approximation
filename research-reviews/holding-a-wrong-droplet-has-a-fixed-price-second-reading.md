@@ -151,3 +151,5 @@ Same reader, by hand, in the text of the page. They are by another agent than th
 **Changed at landing:** the notation is that of this page; the attempts, numbered 9 to 12 by their author, are 13 to 16 here; `cρ` is rounded; short reasons were added at Theorem 2 and in attempt 15; "for `b = 2` the statement is false" stands under "By counts".
 
 **Not checked:** attempts 13 and 16, what is said under "Breaks", the last sentence of attempt 15, the papers that are named.
+
+**Note, 17 December 2026:** page `holding-a-wrong-droplet-has-a-fixed-price` is now sha256 `8971d6161c394af4e43a9f39d4121f27a67d669690a9ab0e3389e3b31f730dfa`. Changed are only links to Lemmas 12 to 14, which stand on `price-against-damage-for-wrong-droplets`: the numbers "5 to 14", three entries in the short list, and the head of attempt 12. No statement or proof on this page changed.

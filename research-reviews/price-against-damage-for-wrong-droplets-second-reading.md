@@ -16,3 +16,25 @@
 - *(c)* With the pull on, the letter at `x_i` turns wrong at least as fast and right at most as fast as without it. As `V_i` is increasing, the generator with the pull bounds the other one. The comparison `π_i <= Z π̃_i <= B π_i` and `Z 𝓔̃_i <= B 𝓔_i` is right. The states without a wall carry a product law, so the columns can be treated one after another there.
 
 **Not checked:** the conditions (F), (S), (C) for any wire that repairs, and assumption 1 for any model; the tests; the searches for earlier sources of Lemma 11 (a).
+
+# Second reading of Lemmas 12 to 14
+
+17 December 2026, later the same day, by hand, every step of all parts, by the same AI agent, who wrote none of them. Page: sha256 `21cbe72a7343aa2ab7ee60d4ccb05db7ccd5bc0d3399ad29982011a4daf48565`. **All parts are correct as stated, under their conditions.** No human expert has read them. Of the older lemmas only one sentence has changed, under "Open" in Lemma 11.
+
+## Lemma 12
+- *(a)* An absorption changes `H` from 1 to 0, and reservoir moves join states with `H = 0`. So the sum of the net flow against the differences of `H` is `-loss + Σ k (f² - f'²)(H' - H) = 0`.
+- *(b)* `u` against `f²`: states outside `A` and `C` give 0, `A` gives `Y`, `C` gives `-Z`. So `loss = Z - Y`. `u` against `f²u`: `C` gives 0 and `A` gives `Y`. With `√(2DX) <= X/4 + 2D` this gives `X <= 4Z + 8D`, and `loss² <= 2DX <= 8DZ + 16D²`. If births in the window are counted in `ν₀` too, `Z` only gets larger, and the statement stays true.
+- *Several windows:* the chance to reach the union before `C` is at most the sum of the single chances. Right.
+- *(c)* `η` has the slope `1/(2g)` and `φ` at most `1/ℓ₁`, which gives the two bounds for `Γ(H)`. From each place at most `ℓ` moves lead to "no wall", each of conductance at least `c₀ π(E, no wall)`. So `f(E,w)² <= 2 f(E, no wall)² + 2ℓ D_E/(c₀ π(E, no wall))`; times the weights of the walls this is the bound used. Together with the factor 2 of (a) it gives `Λ`. The sizes and `𝔅` follow, and `N ℓ²/g² = 16 ℓ² n²/N` for `g = N/(4n)`.
+
+## Lemma 13
+- The rate of leaving `x` is at least `1/W` in every state of the letters, and the directions are independent of the times. So `σ` is at most an exponential time of mean `W/q`.
+- `r² - 1 - 2(r - 1) = (r - 1)²` gives the exponent in `Z²`. The waiting times of the wall have the same conditional law under both laws, so they don't enter the density.
+- Under `Q` the opening depends on the environment only and "`R<L`" on the directions only, so `Q(G) = P(R<L) O(e)`. With `S = (W/q) log(1/ε)` both terms in the bracket are at most `ε` if `O(e) <= ε^(2 + ΘW/q)`.
+
+## Lemma 14
+- `Z - Z̄ <= B 𝓔_C + (Z + Z̄)/2` gives `Z <= 3 Z̄ + 2B 𝓔_C`. Only moves inside `C` are used.
+
+**Changed at landing:** one sentence after Lemma 12 (b). `ν₀` counts walls that reach `A`, and attempt 11 counts walls that are absorbed; so `ν₀` is at least `ν`, and equal to it if every wall that reaches `A` is absorbed.
+
+**Not checked:** the remarks under "Limit" in Lemma 12 (c) and under "Use" in Lemma 14, which the page calls a heuristic; the conditions for any wire that repairs; the tests and the numbers of the toy wire.
