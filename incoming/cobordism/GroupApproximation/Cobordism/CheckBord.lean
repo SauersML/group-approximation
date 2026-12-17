@@ -538,9 +538,11 @@ def two : Curve 2 0 0 where
     change ∀ᶠ v' in 𝓝 v, (if 0 < v' then (0 : Fin 2) else 1) = if 0 < v then 0 else 1
     rcases lt_or_gt_of_ne (two_aux h) with hv | hv
     · filter_upwards [Iio_mem_nhds hv] with v' hv'
-      rw [if_neg (not_lt.2 (le_of_lt hv')), if_neg (not_lt.2 hv.le)]
+      have h1 : v' < 0 := hv'
+      rw [if_neg (not_lt.2 h1.le), if_neg (not_lt.2 hv.le)]
     · filter_upwards [Ioi_mem_nhds hv] with v' hv'
-      rw [if_pos hv', if_pos hv]
+      have h1 : 0 < v' := hv'
+      rw [if_pos h1, if_pos hv]
   transverse _ v _ _ h h0 := by
     have h0' : -2 * v + 0 = 0 := h0
     exact two_aux h (by linarith)
@@ -851,7 +853,8 @@ theorem range_evalPoint_le :
     change F.app (cell 1 0) (op ⦋0⦌) (𝟙 ⦋0⦌) (degenerate ((Bord 1).obj (cell 1 0)) (point 1) (op ⦋0⦌)) = _
     rw [h1, h2]
     rfl
-  have goal := (isFullyDualizable_ofMonoid_iff (A := A) Nat.one_pos _).2 (val_point_invertible F)
+  have goal := (isFullyDualizable_ofMonoid_iff (A := A) Nat.one_pos
+    (val F (pointCell 1 (fun _ => 0) 0))).2 (val_point_invertible F)
   rw [← e.trans e'] at goal
   exact goal
 
