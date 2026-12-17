@@ -1,8 +1,0 @@
-# fm-deadend-spare, 2026-12-16 20:24: retreat depth: clearer comments, code unchanged
-GroupApproximation.DeepDeadEnds.Examples DeadEnds.retreatDepth_num
-GroupApproximation.DeepDeadEnds.WordLength DeadEnds.lt_retreatDepth_iff
-GroupApproximation.DeepDeadEnds.Criterion DeadEnds.exists_lt_retreatDepth
-GroupApproximation.DeepDeadEnds.Lamps DeadEnds.relation DeadEnds.exists_prod_lamp
-GroupApproximation.DeepDeadEnds.Main DeadEnds.exists_far_lamps
-GroupApproximation.DeepDeadEnds.Question92 DeadEnds.far_lamp_criterion DeadEnds.some_group_never_has_bounded_retreat_depth
-GroupApproximation.DeepDeadEnds.Staircase DeadEnds.exists_retreatDepth_eq_half DeadEnds.retreat_ratio_can_be_near_half
