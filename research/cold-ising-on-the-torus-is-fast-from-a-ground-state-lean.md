@@ -31,7 +31,7 @@ The whole proof is in Lean and assumes nothing: `ColdIsing.Torus.randomStart`. T
 2. **Back to single spins.** A contour with at most `k` plaquettes is removed by flipping the spins inside it in a good order, at a cost of `exp(3bk)`. Longer contours are rare. This gives, for each `k` and every function `f` on the configurations of a box `Λ`, the weak Poincaré inequality
    `Var f ≤ |Λ|² exp(3bk) E(f) + |Λ| exp(-(b - b₀) k) (max f - min f)²`, with `b₀ = log(128 d²)` (`Bubbles.variance_le_of_no_interface`). Here `E(f)` is the energy of `f` for the dynamics that redraws one spin at a time.
 3. **Free the sites one at a time.** Begin with all spins frozen at plus. Each equilibrium is a warm start for the next one, with a density of at most `1 + exp(2db)`, and all plus stays below this process and above the equilibrium. The errors add up (`PlusStart.tv_plus_start_le`).
-4. **Choose `k`** of order `(log L)/b`. Then `b` cancels in the exponent of the time (`PlusStart.tv_plus_start_pow`).
+4. **Choose `k`** of order `(log L)/b`. Then `b` cancels in the exponent of the time. This gives the theorem for the box (`PlusStart.tv_plus_start_pow`). For the torus the boxes are small, and `k` is taken of order `log(n/ε)/b` instead.
 
 ## The torus
 
@@ -47,9 +47,8 @@ No step uses that the distance from all plus is sub-multiplicative in time. R. G
 
 ## Where the steps come from
 
-- **Steps 7 and 10** follow Gheissari and Sinclair, who compare the torus with a small box in this way and then use bounds for the worst start in the box.
+- **The plan of steps 5 to 10** is that of Gheissari and Sinclair (section 1.1): a phase that is hard to leave, weak spatial mixing within the phase, which is step 8, a small box with plus outside, and the equilibrium as a mean of the two phases. For the box they use bounds for the worst start. A general criterion of this kind for monotone models is in P. Smolarova's thesis *Rapid mixing beyond worst-case initialisation* (Oxford 2026, https://doi.org/10.5287/ora-6r9mxqbob): Theorem 1.5, stated for the random-cluster model, and Section 3.1.3 for other monotone models. There the mixing in small regions is from the worst start. The thesis names Gheissari and Sinclair as the source of the method. Which parts of it were read is said on the claim page.
 - **Steps 3 and 4** follow S. Ganguly and R. Gheissari (https://arxiv.org/abs/2611.31180, Lemmas 3.2 and 3.9), who prove the weak Poincaré inequality in dimension two by cut-width. Weak Poincaré inequalities are due to M. Röckner and F.-Y. Wang (2001).
 - **Step 1.** Contours, and the bound for long ones in step 5, go back to R. Peierls. Births and deaths of contours are in R. Fernández, P. A. Ferrari and N. L. Garcia (https://arxiv.org/abs/math/9806131). The constant rate comes from the contraction method of M.-F. Chen and the path coupling of R. Bubley and M. Dyer.
 - **Step 2.** A comparison of this kind with single spins is in Z. Chen, A. Galanis, L. A. Goldberg, W. Perkins, J. Stewart and E. Vigoda (https://arxiv.org/abs/1901.06653, sections 5.1 to 5.3), for expander graphs.
-- **The plan of steps 5 to 9.** A general criterion of this kind for monotone models (a phase that is hard to leave, fast mixing in small regions, and weak spatial mixing within the phase) is in P. Smolarova's thesis *Rapid mixing beyond worst-case initialisation* (Oxford 2026, https://doi.org/10.5287/ora-6r9mxqbob): Theorem 1.5, stated for the random-cluster model, and Section 3.1.3 for other monotone models. The thesis names Gheissari and Sinclair as the source of the method. Which parts of it were read is said on the claim page.
 - **Steps 3, 7 and 8** use the inequalities of C. Fortuin, P. Kasteleyn and J. Ginibre and of R. Holley.
