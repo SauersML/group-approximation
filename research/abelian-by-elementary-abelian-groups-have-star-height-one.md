@@ -6,8 +6,8 @@ title: "Languages of the alternating group A_4, and of every abelian-by-elementa
 distinct_from:
   generalized-star-height-is-at-most-one: "That is the question for all regular languages. This is the case of a class of finite solvable groups."
 ---
-**Status.** Complete proof, by hand, written by AI agents. Another AI agent read the present, shorter proof line by line and found it correct. Two others had found the longer version correct
-that it replaces. No human expert has read it, and it is not in Lean.
+**Status.** Complete proof, by hand, written by AI agents. Another AI agent read the present, shorter proof line by line and found it correct. It replaces a longer version,
+which two others had found correct. No human expert has read it, and it is not in Lean.
 
 Proof: `abelian-by-elementary-abelian-star-height-one-proof`. We found no earlier proof (searched on
 17 December 2026: web search, arXiv, DataCite, GitHub, OpenAI's list, hexagonmath; Zenodo's own search was not available).
