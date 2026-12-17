@@ -8,9 +8,11 @@ be mapped to a space `V`, by a map `i`, and let `u : V → Z` be a map with `u �
 If `u` is homotopic to a constant map, then `g` extends to `Y`: `exists_extension_of_homotopy`.
 On `B` run through the homotopy, from `A ∩ B` outwards, and be constant on the rest.
 
-In the application `Y` is the space after the exchange, `V` is a neighbourhood of the old piece, and
-`u` is a map of the old space to the new one.  A loop of `V` that lies in `A` is forgotten by the
-extension, because `u` forgets it: `map_homotopic_refl_of_extension`.
+In the application `Y` is the space after the exchange, `V` is a compact neighbourhood of the old
+piece, and `u` is a map of the old space to the new one; `V` has to be compact because the homotopy
+comes from `nullhomotopic_of_loops`.  (In `Exchange.lean` the letter `V` stands for the infinite
+cyclic covering of a neighbourhood of the old piece.)  A loop of `V` that lies in `A` is forgotten
+by the extension, because `u` forgets it: `map_homotopic_refl_of_extension`.
 -/
 
 namespace GroupApproximation.Aspherical

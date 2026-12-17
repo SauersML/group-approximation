@@ -5356,8 +5356,11 @@ import GroupApproximation.Aspherical.Extension
 import GroupApproximation.Aspherical.HigherHomotopy
 import GroupApproximation.Aspherical.HomotopyAddition
 import GroupApproximation.Aspherical.Lifts
+import GroupApproximation.Aspherical.NbhdExtensor
+import GroupApproximation.Aspherical.Pieces
 import GroupApproximation.Aspherical.Reflection
 import GroupApproximation.Aspherical.ReflectionManifold
+import GroupApproximation.Aspherical.RelHomotopy
 import GroupApproximation.Aspherical.SelfMap
 import GroupApproximation.Aspherical.SimplexDeform
 import GroupApproximation.Aspherical.SingularSimplex

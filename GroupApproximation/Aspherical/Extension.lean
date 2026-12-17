@@ -17,10 +17,12 @@ is restricted to `X`.
 * `WeaklyContractible.exists_equivariant_extension`: the same for maps that are compatible with a
   group acting on a covering of `X`.
 * `WeaklyContractible.exists_extension_of_covering`: the same for maps from `X` to a space that has
-  a weakly contractible covering space.
+  a weakly contractible covering space.  Here the lifted map has to be given over a neighbourhood
+  of `A`.
 * `WeaklyContractible.homotopic`: two maps from `X` to a weakly contractible space are homotopic.
-* `nullhomotopic_of_loops`: let `T → Z` be a covering with `T` weakly contractible.  A map from `X`
-  to `Z` that makes all loops contractible is homotopic to a constant map.
+* `nullhomotopic_of_loops`: let `X` also be path connected and locally path connected, and let
+  `T → Z` be a surjective covering map with `T` weakly contractible.  A map from `X` to `Z` that
+  makes all loops contractible is homotopic to a constant map.
 
 Compact manifolds and finite complexes are neighbourhood retracts of this kind; here this is not
 proved, and it is a hypothesis.
@@ -308,8 +310,8 @@ theorem WeaklyContractible.homotopic (hX : IsEuclideanRetract X)
     map_zero_left := fun x ↦ (hH (0, x) (Or.inl rfl)).trans (if_pos e0)
     map_one_left := fun x ↦ (hH (1, x) (Or.inr rfl)).trans (if_neg e1) }⟩
 
-/-- **A map that makes all loops contractible is null-homotopic**, if the target has a weakly
-contractible covering space. -/
+/-- **A map that makes all loops contractible is null-homotopic**, if `X` is path connected and
+locally path connected and the target has a weakly contractible covering space. -/
 theorem nullhomotopic_of_loops (hX : IsEuclideanRetract X) [PathConnectedSpace X]
     [LocallyPathConnectedSpace X] {Z : Type*} [TopologicalSpace Z] {q : T → Z}
     (hq : IsCoveringMap q) (hq' : Function.Surjective q) (hT : WeaklyContractible (univ : Set T))
@@ -619,7 +621,8 @@ theorem WeaklyContractible.exists_equivariant_extension (hX : IsEuclideanRetract
     exact hgf h2
 
 /-- **Extension of maps into a space with a weakly contractible covering space.**  The map `k` on
-`A` is covered by `f`, and `f` is given over a neighbourhood of `A`. -/
+`A` is covered by `f`, and `f` is given over a neighbourhood of `A`.  Of `q` only this is used:
+it is continuous and does not change under `M`. -/
 theorem WeaklyContractible.exists_extension_of_covering (hX : IsEuclideanRetract X)
     (hp : IsQuotientCoveringMap p M) (hT : WeaklyContractible (univ : Set T)) {A O : Set X}
     (hA : IsClosed A) (hO : IsOpen O) (hAO : A ⊆ O) {f : X' → T} (hf : ContinuousOn f (p ⁻¹' O))
