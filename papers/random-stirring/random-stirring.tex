@@ -1,0 +1,243 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in,top=.8in,bottom=.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}\usetikzlibrary{arrows.meta}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage[hidelinks,pdftitle={Random stirring has infinite cycles from three dimensions on},pdfauthor={Sauers}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\rel}[2]{D(#1\,\|\,#2)}
+\newcommand{\HH}{[H]}
+\setlength{\emergencystretch}{2em}
+\setlist{topsep=3pt,itemsep=1pt,parsep=0pt}
+\makeatletter\renewcommand\section{\@startsection{section}{1}{\z@}{-2.2ex plus -.6ex minus -.2ex}{1ex plus .2ex}{\normalfont\large\bfseries}}\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{1.4ex plus .4ex minus .2ex}{-1em}{\normalfont\normalsize\bfseries}}\makeatother
+\begin{document}
+\begin{center}
+{\Large\bfseries Random stirring has infinite cycles\\[3pt] from three dimensions on}\\[10pt]
+{\large Sauers}\\[4pt]
+December 2026\\[8pt]
+\begin{minipage}{.87\textwidth}\small
+AI agents, directed by the author, found the proof and wrote this text. So far only AI agents have read it; no human expert has reviewed it, and nothing of it is checked in Lean.\\[4pt]
+\textbf{Abstract.} A particle sits on every point of $\Z^d$, and neighbours change places at random times. After a time $\beta$ this is a random permutation of $\Z^d$. We show for every $d\ge3$: at every fixed large time $\beta$ it almost surely has an infinite cycle. This was known for $d\ge5$. Almost all of the work is in a recent preprint of OpenAI on the quantum Heisenberg ferromagnet, which treats permutations with weight two for every cycle. One step of that paper needs the weight two. We replace it by an inequality for products of independent random swaps: many points do not help each other to come back to a given set. The reason is that a swap met by two of them is still a fresh coin when one knows that all have come back. Whether there is a single critical time stays open.
+\end{minipage}
+\end{center}
+
+\section{The theorem}
+Put a particle on every point of $\Z^d$. Every edge between nearest neighbours has its own clock, which rings at the times of a Poisson process of rate $\frac12$; all clocks are independent. When a clock rings, the two particles at the ends of its edge change places. This is random stirring, also called the interchange process. Let $\pi_\beta(x)$ be the place at time $\beta$ of the particle that started at $x$. So $\pi_\beta$ is a random permutation of $\Z^d$. Its cycles arise as follows: go from $x$ to the place where the particle of $x$ is now, then to the place where the particle from there is now, and so on. For small $\beta$ the edges that have rung form finite clusters only, so all cycles are finite.
+
+\begin{theorem}\label{main}
+Let $d\ge3$. There is a $\beta_0<\infty$, depending only on $d$, such that for every $\beta\ge\beta_0$ the permutation $\pi_\beta$ almost surely has an infinite cycle. For these $\beta$ the cycle of the origin is finite with probability at most $(5/\beta)^{10/11}<\frac14$.
+\end{theorem}
+
+The theorem speaks of each time by itself. It does not say that almost surely all times $\beta\ge\beta_0$ have an infinite cycle at once.
+
+\paragraph{What the theorem rests on.} We write \HH{} for the paper \cite{H} of OpenAI, a preprint of September 2026. It proves long cycles in every dimension $d\ge3$ when each cycle carries the weight two, that is, when the probability of every picture of rings is multiplied by $2$ for each of its cycles and then normalized. We use not only the theorem of \HH{} but its proof, Sections 2 to 7: the pins, the exposure of cycles, the return to a single walker, and the induction over all pins. If there is an error in these sections, it is an error here too. What we add to \HH{} is a proof of the inequality of Section~\ref{sec:ineq} and the check, in Section~\ref{sec:run}, of every place where the weight enters. We do not claim that the inequality itself is new.
+
+\paragraph{Who asked, and what was known.} The question goes back to T\'oth \cite{To}. There the magnetization of the Heisenberg ferromagnet is written in terms of the cycles of random stirring, with weight two for each cycle, and its expected phase transition is related to an infinite cycle for large~$\beta$. In the open preprint of \cite{To} we found no conjecture for cycles without weight; Elboim and Sly \cite{ES} state it, and credit it to T\'oth. Angel \cite{An} conjectures, for every transient graph, a critical time below which all cycles are finite and above which there are infinite ones, and asks for $\Z^d$ by name. Alon and Kozma \cite{AK} call it wide open whether long cycles have positive probability in $\Z^3$ for large~$\beta$. Elboim and Sly \cite{ES} proved that there are infinite cycles for $d\ge5$ and large $\beta$. Our theorem answers the question for large times. That there is a single critical time is not proved here, so the conjecture itself stays open. We found no earlier proof for $d=3$ or $d=4$. Three searches are not finished: MathOverflow, OpenAlex, and the arXiv listing of 17~December 2026.
+
+\section{The reason}
+Look at a large cube, and let time run in a circle: whoever arrives at time $\beta$ goes on at time $0$ from the same place, with the same rings. A cycle of the permutation is now a closed line in space and time (Figure~\ref{fig}, left). Mark the boundary of the cube, at all times. If for every cube around the origin the line of the origin reaches its boundary with probability at least $1-p$, then this line is infinite with probability at least $1-p$. So we want: \emph{the line of an inner point rarely misses the boundary.}
+
+\emph{Many points at once.} The proof goes by induction over marked points, or \emph{pins}, inside the cube. The more pins there are, the harder it is to miss them all, and if every point is a pin, there is nothing to show. So the induction begins there and takes the pins away. For this one asks more. Let $T$ be a \emph{sparse} set of $m$ points at one time: they lie far from each other. The chance that all their lines miss all pins should be at most $p^m$, with a small~$p$.
+
+\emph{From many lines to one.} Make the points of $T$ pins too. If their lines miss the old pins, then every point of $T$ comes back to $T$ before it meets an old pin. Let $r$ be the chance of this for a single point, in the mean over~$T$. If the chance for all of them is at most $r^m$, then we have to understand one line only.
+
+\emph{One line.} \HH{} shows that a single line behaves like a random walker who gets fresh rings in every round. The walker moves among obstacles, the cycles that miss all pins; by induction they are rare and small. From three dimensions on, such a walker seldom comes back to a sparse set. Here the long time comes in: in one round the walker can spread far, and then it is seldom at a given point. So $r$ is small, even smaller than $p$, and the induction goes on.
+
+\emph{Why the lines do not help each other.} This is the step for which \HH{} needs the weight two. For weight one we argue as follows. Follow the line of each point of $T$ until it meets the next pin; this is its end. Suppose we are told that all these ends lie in~$T$. Take a ring, or rather a coin that decides whether a swap is done, and suppose that the lines of two points of $T$ meet there. Had the coin fallen the other way, the two lines would have exchanged their ends (Figure~\ref{fig}, right). Both ends lie in $T$, so the news would be the same. Hence the good news says nothing about this coin. If one follows each line alone and adds up how much luck each of them needed, no coin is paid for twice. So the good event needs at least as much luck as all the single lines together, and this gives the bound $r^m$.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[scale=.86,font=\small,>=Stealth,ln/.style={blue!70!black,line width=1.1pt,rounded corners=1.5pt},rs/.style={red!75!black,line width=1.1pt,rounded corners=1.5pt}]
+ % left: one line in the cube
+ \fill[black!18] (-.3,0) rectangle (.12,4.2); \fill[black!18] (4.88,0) rectangle (5.3,4.2);
+ \draw[gray] (-.3,0)--(5.3,0) (-.3,4.2)--(5.3,4.2);
+ \draw[ln] (4,0)--(4,1.95)--(3,2.25)--(3,4.2);
+ \draw[ln] (3,0)--(3,1.3)--(2,1.6)--(2,4.2);
+ \draw[ln] (2,0)--(2,.6)--(1,.9)--(1,4.2);
+ \draw[ln] (1,0)--(1,.6)--(2,.9)--(2,1.3)--(3,1.6)--(3,1.95)--(4,2.25)--(4,3.0)--(4.9,3.3);
+ \draw[gray,line width=.9pt,rounded corners=1.5pt] (4.9,3.0)--(4,3.3)--(4,4.2);
+ \foreach \x/\y in {4/1,3/3.3,3/.7,2/3,1/2.6} \draw[ln,->] (\x,\y)--(\x,\y+.25);
+ \fill (4,0) circle (2.2pt); \node[below] at (4,-.02) {start};
+ \node[below] at (0,-.02) {boundary}; \node[left] at (-.35,0) {$0$}; \node[left] at (-.35,4.2) {$\beta$};
+ \draw[->,gray] (-.6,1.2)--node[left,black]{time}(-.6,3);
+ % right: the flip
+ \begin{scope}[shift={(7.6,0)}]
+  \fill[green!55!black!16] (-.4,3.75) rectangle (1.4,4.2); \fill[green!55!black!16] (3.1,3.75) rectangle (4.9,4.2);
+  \draw[rs] (0,0)--(0,1.8)--(1,2.3)--(1,2.7); \draw[rs,dashed] (1,2.7)--(1,3.4); \draw[rs,->] (1,3.4)--(1,3.85);
+  \draw[ln] (1,0)--(1,1.8)--(0,2.3)--(0,2.7); \draw[ln,dashed] (0,2.7)--(0,3.4); \draw[ln,->] (0,3.4)--(0,3.85);
+  \draw[rs] (3.5,0)--(3.5,2.7); \draw[rs,dashed] (3.5,2.7)--(3.5,3.4); \draw[rs,->] (3.5,3.4)--(3.5,3.85);
+  \draw[ln] (4.5,0)--(4.5,2.7); \draw[ln,dashed] (4.5,2.7)--(4.5,3.4); \draw[ln,->] (4.5,3.4)--(4.5,3.85);
+  \draw[gray,densely dotted,line width=.9pt] (3.5,2.05)--(4.5,2.05);
+  \foreach \x/\t in {0/s,1/t,3.5/s,4.5/t} {\fill (\x,0) circle (2.2pt); \node[below] at (\x,-.05) {$\t$};}
+  \node at (.5,4.45) {in $T$}; \node at (4,4.45) {in $T$};
+  \draw[<->,thick] (1.65,2.05)--node[above]{flip}(2.85,2.05);
+  \node[below] at (.5,-.5) {swap done}; \node[below] at (4,-.5) {swap left out};
+ \end{scope}
+\end{tikzpicture}
+\caption{Left: four inner places and the boundary, which is marked at all times. The four swaps join all places to one line. It starts at the dot and reaches the boundary in its fourth round. Right: two lines meet at a swap. If the swap is left out, the two ends are exchanged, and both still lie in~$T$. The dashed parts may go round many times. They stay where they are; only who walks on them changes.}\label{fig}
+\end{figure}
+
+\section{The inequality}\label{sec:ineq}
+\begin{theorem}\label{ineq}
+Let $\Pi$ be a random permutation of a finite set $V$: a product, in any order, of fixed permutations and of independent swaps, where each swap is a transposition that is carried out with a probability of its own and left out otherwise. Let $S\subseteq V$ be not empty, and for $i\in S$ let $\sigma(i)$ be the next point of $S$ on the cycle of~$i$ (it may be $i$ itself). Then for every $T\subseteq S$ and every function $h\colon S\to[0,\infty)$
+\[
+ \E\prod_{t\in T}h(\sigma(t))\ \le\ \prod_{t\in T}\E\,h(\sigma(t)).
+\]
+In particular $\PP(\sigma(T)\subseteq B)\le\prod_{t\in T}\PP(\sigma(t)\in B)$ for all $B\subseteq S$. The same holds for limits in law of such permutations.
+\end{theorem}
+
+The function must be the same for all points. A fair swap of two points leaves both in their places with probability $\frac12$, and not~$\frac14$.
+
+\paragraph{Lines and coins.} Swap $k$ exchanges $a_k$ and $b_k$ if its coin $\omega_k$ shows $1$, and does nothing if it shows~$0$. Let $w_k$ be the law of $\omega_k$. If a coin is certain, the swap is a fixed permutation, so let both values have positive probability. The \emph{line} of $t\in S$ starts at $t$, goes through the factors of $\Pi$ one after the other, begins again at the first factor when it is through, and ends when it is in $S$ at the end of a round. This end is $\sigma(t)$. A line \emph{meets} $k$ when it comes to this factor at $a_k$ or at~$b_k$. These are the two entrances of~$k$. All factors are bijections, so each entrance is used at most once in total, by all lines and all rounds together. Until a line meets $k$, its course does not depend on~$\omega_k$.
+
+\paragraph{A coin met by two lines of $T$ stays fresh.} Let $X=\prod_{t\in T}h(\sigma(t))$. If $\E X=0$, there is nothing to prove. Otherwise let $\mu$ be the law with density $X/\E X$ with respect to~$\PP$. For $h=\one_B$ this is $\PP$ given that all of $T$ has ended in~$B$.
+
+\begin{lemma}\label{fresh}
+Let $G$ be an event with $\mu(G)>0$ that is unchanged when $\omega_k$ is flipped, and let $k$ be met on $G$ by the lines of two different points of~$T$. Then $\mu(\omega_k=v\mid G)=w_k(v)$.
+\end{lemma}
+\begin{proof}
+On $G$ let $s$ and $t$ be the two points. Their lines use one entrance of $k$ each. So neither has met $k$ before, neither meets it again, and no other line meets it. Flip~$\omega_k$. The two lines run as before until they reach $k$, and then each goes on where the other one went. (On this way a line may come to a swap that it has met before. This does no harm, since the way depends on the coins and not on who walks it.) So $\sigma(s)$ and $\sigma(t)$ change places, and all other ends stay. As $h$ is the same for all points, $X$ stays too. Hence $\one_GX$ is a function of the other coins, and $\E[\one_GX\one(\omega_k=v)]=w_k(v)\,\E[\one_GX]$.
+\end{proof}
+
+\paragraph{The price for one line, and for all.} We write $\rel\cdot\cdot$ for relative entropy. We use its chain rule and its convexity. Follow the line of $t$, and read the coin of every swap that it meets for the first time. Let $Y_t$ be the list of the coins read. The coins read so far determine which swap comes next, and the whole list determines~$\sigma(t)$. Let $\mu_t$ and $\PP_t$ be the laws of $Y_t$ under $\mu$ and under~$\PP$. Let $z$ stand for a beginning of this list after which one more coin is read, let $k=k(z)$ be the swap of this coin, and let $\mu(z)$ be the chance under $\mu$ that $Y_t$ begins with~$z$. We write $\mid z$ for the condition that $Y_t$ begins with~$z$. Under $\PP$ every coin is fresh when it is read: given the coins read before, its law is~$w_k$. So by the chain rule
+\begin{equation}\label{one}
+ \rel{\mu_t}{\PP_t}=\sum_z\mu(z)\,\rel{\mu(\omega_k=\cdot\mid z)}{w_k}.
+\end{equation}
+Now order $T$, and follow the lines one after the other. The line of $t$ reads only the coins that no line of an earlier point has read. Let $Y_{<t}$ be the lists of the earlier points, and let $F$ be the event that $k(z)$ is met by an earlier line; it can be read off from~$Y_{<t}$. Again every coin is fresh under $\PP$ when it is read. Coins that no line of $T$ reads play no part, and $X$ is a function of all the lists. So
+\begin{equation}\label{all}
+ \rel\mu\PP=\sum_{t\in T}\sum_z\mu(z)\,\E_\mu\bigl[\one_{F^c}\,\rel{\mu(\omega_k=\cdot\mid z,Y_{<t})}{w_k}\bigm| z\bigr].
+\end{equation}
+
+\paragraph{Alone it costs no more.} Fix $t$ and $z$. The event that $Y_t$ begins with $z$ and that $F$ holds is unchanged when $\omega_k$ is flipped: it only says how the line of $t$ runs until it meets $k$, and that an earlier line meets~$k$. By Lemma~\ref{fresh}, $\mu(\omega_k=\cdot\mid z,F)=w_k$. So the law $\mu(\omega_k=\cdot\mid z)$ is a mixture. With weight $\mu(F\mid z)$ it is $w_k$, and on $F^c$ it is one of the laws $\mu(\omega_k=\cdot\mid z,Y_{<t})$. The function $\rel\cdot{w_k}$ is convex, and it is zero at~$w_k$. Hence each term of \eqref{one} is at most the term of \eqref{all} with the same $t$ and~$z$, and
+\begin{equation}\label{sum}
+ \sum_{t\in T}\rel{\mu_t}{\PP_t}\ \le\ \rel\mu\PP .
+\end{equation}
+
+\begin{proof}[End of the proof of Theorem \ref{ineq}]
+By the definition of $\mu$ we have $\rel\mu\PP=\E_\mu\log X-\log\E X$, and $\E_\mu\log X$ is the sum of the means of $\log h(\sigma(t))$ under $\mu_t$. Under $\mu$ all $h(\sigma(t))$ are positive. So by \eqref{sum} and Jensen's inequality
+\[
+ \log\E X\ \le\ \sum_{t\in T}\bigl(\E_{\mu_t}\log h(\sigma(t))-\rel{\mu_t}{\PP_t}\bigr)\ \le\ \sum_{t\in T}\log\E\,h(\sigma(t)).
+\]
+Both sides of the inequality are continuous in the law of $\Pi$ on the finite group of all permutations of $V$, so it passes to limits in law.
+\end{proof}
+
+\paragraph{Earlier work.} If $S=V$, every line ends after one round, and $\sigma(T)$ is the set of places of the particles from $T$ in an exclusion process. For the symmetric exclusion process the theorem is then known. It follows from Liggett's comparison with independent particles \cite[Chapter~VIII, Proposition~1.7]{Li}, applied to the function $\prod h(x_i)$; we know this comparison from \cite{GRV}, where it is proved again as part of Theorem~1. For sets, Arratia \cite{Ar} has the case of two particles and Andjel \cite{Ad} that of any number; these we know from \cite{CS}. The exclusion process even keeps the much stronger Rayleigh property of Borcea, Br\"and\'en and Liggett \cite{BBL}. Jiang \cite{Ji} uses the case of independent swaps, with a common bound for the single points, for the Thorp shuffle. For lines that come back to coins they have met before we found nothing. We do not claim that the inequality is new.
+
+\section{The test with pins}\label{sec:pin}
+Let $\Lambda$ be a finite cube in $\Z^d$ and let the stirring use only edges inside~$\Lambda$. Space-time is $\Lambda\times(\mathbb R/\beta\Z)$. Every point of it lies on one closed line. A \emph{pin} is a point of space-time. For a set $E$ of pins let $B_E$ be the set of all points whose line misses~$E$. Let $\partial\Lambda$ be the set of the points of $\Lambda$ with a neighbour outside, and let $\Gamma=\partial\Lambda\times(\mathbb R/\beta\Z)$ be this boundary at all times.
+
+\begin{proposition}[Pin test]\label{pin}
+Let $E$ be a finite set of pins, or such a set together with~$\Gamma$. Let $T$ be a set of $m\ge1$ points at one time, disjoint from~$E$. Let $r=r(E,T)$ be the mean over $i\in T$ of the probability that the line from $i$ comes back to $T$, after a positive time, before it meets~$E$. Then
+\[
+ \PP(T\subseteq B_E)\le r^m .
+\]
+\end{proposition}
+\begin{proof}
+Let first $E$ be finite. Cut the time circle at time $0$ and at all times that occur in $E\cup T$, and let $V$ consist of one copy of $\Lambda$ for each cut. Going from every cut to the next one is a random permutation $\Pi$ of~$V$. It is made of a fixed permutation, which leads from each copy to the next, and of the stirring in the intervals between the cuts. The stirrings in different intervals are independent. Each is a limit in law of products of independent swaps: divide the interval into short pieces, and give every edge in every piece a coin that says whether its clock rings there. So Theorem~\ref{ineq} applies to $\Pi$, with $S=E\cup T$. Here $\sigma(i)$ is the next pin on the line of~$i$. If all lines through $T$ miss $E$, then $\sigma(T)\subseteq T$; and if $\sigma(T)\subseteq T$, then the line of a point of $T$ meets no pins outside~$T$. So $T\subseteq B_E$ means $\sigma(T)\subseteq T$, and $r$ is the mean of $\PP(\sigma(i)\in T)$ over~$T$. Theorem~\ref{ineq} with $h=\one_T$ and the inequality between the arithmetic and the geometric mean give the bound.
+
+Now let $E=E'\cup\Gamma$ with $E'$ finite. Take finite sets of times that increase to a dense set, and put pins on the boundary at these times only. Almost surely there are finitely many rings, and a line that comes to the boundary stays there for a positive time. So for all fine enough sets of times the line through a given point meets these pins if and only if it meets~$\Gamma$, and the same is true for the part of the line of $i$ up to its return to~$T$. Hence both sides of the inequality converge. The bound does not depend on the number of cuts.
+\end{proof}
+
+In \HH{} this is Proposition~3.1. There the bound is $(2r)^m$, and the proof uses polynomials without zeros in a half-plane. It needs the weight two.
+
+\section{The way through the paper of OpenAI}\label{sec:run}
+By a \emph{picture} we mean all rings together. In \HH{} its law depends on the pins: a picture gets the weight $2^n$, where $n$ is the number of its closed lines that miss all pins. For us every line has weight one. So there is \emph{only one law}, that of the independent clocks, whatever the pins are. This makes everything simpler except the pin test. \HH{} allows several particles at each site, in so-called slots, in order to treat higher spins; we use it with one slot. Numbers in this section are those of~\HH; the set $\Gamma$ is called $D_0$ there.
+
+\paragraph{The induction.} Let $L$ be a constant that will be fixed later. A finite set of points at one time is \emph{sparse} if every ball of radius $\rho\ge0$ in the maximum norm, with its centre in $\Z^d$, contains at most $L(1+\rho)^{1/100}$ of them. Let $0<p<1$, let $\beta\ge5p^{-11/10}$, and choose finitely many times on the circle, among them $0$, with gaps of at most~$p^{4d}$. For a set $E$ that consists of $\Gamma$ and of points at these times let $I_p(E)$ be the assertion
+\[
+ \PP(A\subseteq B_E)\le p^{|A|}\qquad\text{for all sparse $A\ne\emptyset$ at one of these times, disjoint from }E .
+\]
+The numbers $\frac1{100}$, $\frac{11}{10}$ and $4d$ are the choices of \HH, and others would do. They have to leave enough room for $\eps(p)=o(p)$ below, and the exponent $\frac1{100}$ has to be positive, so that a large blocked cluster contains a large sparse set.
+
+\begin{proposition}[Return estimate; {\HH} with the changes of Table~\ref{tab}]\label{ret}
+Let $d\ge3$. There are $L\ge1$, $p_0>0$ and a function $\eps(p)=o(p)$, depending only on $d$, such that for all $0<p\le p_0$, all $\beta\ge5p^{-11/10}$ and all cubes, times and sets $E$ as above: if $T\ne\emptyset$ is sparse, at one of these times and disjoint from $E$, and if $I_p(E\cup T)$ holds, then $r(E,T)\le\eps(p)$.
+\end{proposition}
+
+\HH{} proves this for weight two. Below we say what changes for weight one. First we show what follows from it.
+
+\begin{proposition}[Theorem 7.5 of {\HH} for weight one]\label{cube}
+Let $d\ge3$. There is a $p_*<\frac14$, depending only on $d$, such that for all $0<p\le p_*$, all $\beta\ge5p^{-11/10}$ and every cube the line of a given point at time $0$ misses the boundary with probability at most~$p$.
+\end{proposition}
+\begin{proof}
+Choose $p_*\le p_0$ below $\frac14$ and so small that $\eps(p)\le p$ for all $p\le p_*$. We show $I_p(E)$ for all $E$, by induction on the number of points at the chosen times that do not belong to~$E$. If there are none, nothing is asserted. Otherwise let $T\ne\emptyset$ be sparse, at one of the chosen times, and disjoint from~$E$. Then $E\cup T$ leaves out fewer points, so $I_p(E\cup T)$ holds. By Propositions \ref{ret} and~\ref{pin}
+\[
+ \PP(T\subseteq B_E)\le r(E,T)^{|T|}\le\eps(p)^{|T|}\le p^{|T|}.
+\]
+Now take $E=\Gamma$ and a single point for~$T$; it is sparse, since $L\ge1$. A point on the boundary never misses it.
+\end{proof}
+
+\paragraph{How the return estimate is proved.} This is the main part of \HH{}, Sections 4 to~7. We describe it in order to say where the law of the picture is used. Let $E^+=E\cup T$ (this is $P$ in \HH) and $m=|T|$.
+
+\emph{From a line to a walker (Section 4).} Reveal all lines that miss~$E^+$. Given these, the rest of the picture consists of independent rings between the places that are left, the \emph{holes}, under the condition that every remaining line meets~$E^+$ (Proposition~4.1). When a revealed line jumps to a hole, the hole moves to the place that the line has left. An identity for determinants then shows: the chance that the next pin after $i$ lies in $T$ is the same as for a walker who moves through the holes and gets \emph{fresh} rings in every round (Lemma~4.2 to Lemma~4.4). Here the past of the line disappears. Let $U$ be the matrix of one round of this walker, from the time of $T$ to the same time, killed at the boundary only. For a hole $x$ at this time let $f(x)$ be the chance that a walker from $x$ is in $T$ now or after some later round, before it is killed. So $f=1$ on~$T$. With $\ip fg=\sum_xf(x)g(x)$, Lemma~4.5 says
+\begin{equation}\label{energy}
+ m(1-r)\ \ge\ \E\,\ip f{(I-U)f}.
+\end{equation}
+This is an inequality, because the walker now ignores the pins of $E$ away from the boundary and so comes back to $T$ at least as often.
+
+\emph{Obstacles are rare (Section 5).} By $I_p(E^+)$ the chance that all places of a sparse set $A$ are blocked by revealed lines is at most $p^{|A|}$, at each of the chosen times. Between these times something new can happen only if a clock rings nearby, and the times are close together (Lemma~5.1). So near most points of $T$ all but a few places are free, and large blocked clusters are very rare.
+
+\emph{The walker escapes (Sections 6 and 7).} From three dimensions on there are flows of finite energy from a point to infinity that go around such obstacles. With them and with Nash's method one finds that the right side of \eqref{energy} is at least $m(1-\eps(p))$, so $r\le\eps(p)$. The largest term of $\eps(p)$ is a constant times $p^{1.089}$, so $\eps(p)=o(p)$.
+
+\paragraph{Every place where the weight enters.} Table~\ref{tab} lists them. The other statements in Sections 4 to 7 are of two kinds. Some hold for every fixed set of revealed lines, and the law of the picture does not occur in them: Lemma~4.2 and Proposition~4.3, Lemma~5.5 and Proposition~5.6, all of Section~6, and Lemma~7.1. The others are probabilities and means over the revealed lines: Lemma~5.2, Proposition~5.4, Lemma~7.3 and Proposition~7.4. They use only $I_p(E^+)$, the first kind, and the places in the table. Lemmas 4.4 and~4.5 are in the table as (4.11) and~(4.16); their proofs use only the law of the rest, which has no weights.
+
+\begin{table}[!ht]\centering\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.23\textwidth}>{\raggedright\arraybackslash}p{.34\textwidth}>{\raggedright\arraybackslash}p{.36\textwidth}@{}}
+\hline
+in \HH{} & with weight two & with weight one\\\hline
+(2.6), Lemma 2.3 & the law depends on the pins & one law for all sets of pins\\
+Lemma 2.4, (2.9), (2.10) & the mean number of $n$-tuples of different rings is at most $2^n$ times that of a Poisson process & it is equal to that of a Poisson process\\
+Lemma 3.5, Proposition 3.1 & $(2r)^m$; the factor $2^m$ comes from the change of pins from $E^+$ to $E$ & $r^m$, by Proposition \ref{pin}; there is no change of the law\\
+Proposition 4.1, (4.3) to (4.5) & a factor $2^{c}$ for $c$ revealed lines & the factor $1$. Of all sets $A$ of places at time $0$ exactly one is the set of all places on lines that miss $E^+$. So the sum over $A$ that stands for $2^n$ in (4.5) is now equal to~$1$. The law of the rest is the same as before\\
+(4.11), (4.16), (7.2) & mean over the revealed lines, with this factor & the same mean without the factor\\
+Lemma 5.1 & uses (2.9) twice & smaller constants\\
+Lemma 7.2, (7.11) & $(1+\frac12)^R$ for $R$ rings: rate $\frac12$ for a fresh ring, and at most $2\cdot\frac12$ for a ring of the picture & $(\frac12+\frac12)^R$, since both have rate~$\frac12$\\
+Section 7.5 & needs $2\eps(p)\le p$ & needs $\eps(p)\le p$\\\hline
+\end{tabular}
+\caption{Every place in Sections 2 to 7 of \HH{} where the weight of a line enters, except Proposition~2.2, which translates spins into lines and is not used here.}\label{tab}
+\end{table}
+
+Two rows of the table deserve a word. In Lemma~2.4 the bound $2^n$ comes from the fact that one more ring creates at most one new line; without weights the mean number of $n$-tuples of a Poisson process is exact. In Proposition~4.1 the remaining lines all meet $E^+$, so they have weight one in \HH{} too. This is why the walker of Section~4 is the same for both weights. With these changes the proof of Proposition~\ref{ret} is the one in \HH. The order in which the constants are chosen is also the same, and no constant in the estimates is changed when $p$ is made smaller at the end (Section~7.5).
+
+\section{From cubes to the whole space}
+\begin{proof}[Proof of Theorem \ref{main}]
+Let $\beta_0=5p_*^{-11/10}$, let $\beta\ge\beta_0$ and $p=(5/\beta)^{10/11}$. Then $p\le p_*<\frac14$ and $\beta=5p^{-11/10}$, so Proposition~\ref{cube} applies with this~$p$.
+
+\emph{The cycle of the origin.} In the stirring on $\Z^d$ every line jumps with a bounded rate, and there are countably many starting points. So almost surely all lines exist for all times, forwards and backwards, and $\pi_\beta$ is a permutation. Let $\Lambda_N=[-N,N]^d$. Follow the line of the origin, round after round, until it closes or comes to the inner boundary of~$\Lambda_N$. Up to then it uses only clocks of edges inside~$\Lambda_N$. So the probability that it comes to the boundary is the same as in the cube, at least $1-p$. A jump changes the maximum norm by at most~$1$, so these events decrease in $N$, and with probability at least $1-p$ all of them happen. But if the cycle of the origin is finite, its line consists of finitely many rounds with finitely many jumps. It stays in a bounded set and misses the boundary of $\Lambda_N$ for large~$N$. So the cycle is finite with probability at most~$p$.
+
+\emph{Almost surely.} Fix $\beta\ge\beta_0$. Whether $\pi_\beta$ has an infinite cycle depends only on the clocks, and it does not change when the grid is shifted. Put the clocks of the $d$ edges from $x$ to $x+e_1,\dots,x+e_d$ together as one entry at~$x$. These entries are independent and have the same law, and a shift moves all of them together. So the shifts act ergodically, and the event has probability $0$ or~$1$. It is not $0$, since the cycle of the origin is infinite with probability more than~$\frac34$.
+\end{proof}
+
+That this probability is $0$ or $1$ was noted by Angel \cite{An} for general graphs.
+
+\section{What stays open, and what has been checked}
+\paragraph{Open.} Whether there is a single critical time, and what happens at it. Whether all cycles are finite for all $\beta$ in dimension two. How many infinite cycles there are, and how long the long cycles in a finite cube are. The proof gives no useful value for~$\beta_0$, and we do not think that the exponent $\frac{10}{11}$ is the true one.
+
+\paragraph{Checked.} All readers so far are AI agents. Several of them, with no part in finding the proof, have read the inequality, the changes in \HH{} and Section~6 line by line; two of them also followed the arguments of Sections 2 to 7 of \HH{} themselves. They found no gap. The inequality, and \eqref{one}, \eqref{all} and the comparison of their terms, were also computed for $86{,}287$ random products of $2$ to $6$ swaps and fixed permutations on $4$ to $7$ points, with all states listed; up to rounding there was no failure. This is careful reading and not a referee's report.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{AK} G. Alon, G. Kozma, \emph{The probability of long cycles in interchange processes}, Duke Math. J. 162 (2013), 1567--1585, arXiv:1009.3723.
+\bibitem{Ad} E. D. Andjel, \emph{A correlation inequality for the symmetric exclusion process}, Ann. Probab. 16 (1988), 717--721.
+\bibitem{An} O. Angel, \emph{Random infinite permutations and the cyclic time random walk}, Discrete Math. Theor. Comput. Sci. Proc. AC (2003), 9--16.
+\bibitem{Ar} R. Arratia, \emph{The motion of a tagged particle in the simple symmetric exclusion system on $\mathbb Z$}, Ann. Probab. 11 (1983), 362--373.
+\bibitem{BBL} J. Borcea, P. Br\"and\'en, T. M. Liggett, \emph{Negative dependence and the geometry of polynomials}, J. Amer. Math. Soc. 22 (2009), 521--567, arXiv:0707.2340.
+\bibitem{CS} M. Conroy, S. Sethuraman, \emph{Gumbel laws in the symmetric exclusion process}, arXiv:2210.15550.
+\bibitem{ES} D. Elboim, A. Sly, \emph{Infinite cycles in the interchange process in five dimensions}, arXiv:2211.17023.
+\bibitem{GRV} C. Giardin\`a, F. Redig, K. Vafayi, \emph{The inclusion process: duality and correlation inequalities}, arXiv:0906.4664.
+\bibitem{Ji} Y. Jiang, \emph{A subquadratic upper bound for the mixing time of the Thorp shuffle}, arXiv:2610.18884, 2026.
+\bibitem{Li} T. M. Liggett, \emph{Interacting Particle Systems}, Springer, 1985.
+\bibitem{H} OpenAI, \emph{Spontaneous magnetization in the quantum Heisenberg ferromagnet}, preprint, 24 September 2026, \url{https://github.com/openai/math}.
+\bibitem{To} B. T\'oth, \emph{Improved lower bound on the thermodynamic pressure of the spin $1/2$ Heisenberg ferromagnet}, Lett. Math. Phys. 28 (1993), 75--84, preprint mp\_arc 93-62.
+\end{thebibliography}
+\end{document}
