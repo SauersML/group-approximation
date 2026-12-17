@@ -36,5 +36,10 @@ to a rank ultraproduct of groups `GL_n(F)`, `F` finite, is trivial. (If the stat
 - **Solvable finite groups** are no obstacle for the corresponding statement about all finite groups with bi-invariant distances: every quotient
   of `H4` is perfect, and no nontrivial finitely generated perfect group is approximable by finite solvable groups (Nikolov, Schneider and Thom,
   arXiv:1703.06092, Theorem 1). What is left are matrices of growing size.
+- **One solvable law for opposite gears would be enough.** By `gem-opposite-gears-stay-far-from-solvable-laws` the claim is equivalent to this: for
+  some `k`, every word of the `k`-th derived subgroup of the free group on `a, c` has `rank(w(a,c) - 1)` small when the four errors are small. We do
+  not know how to show it for any `k`. This is a place where four differs from five: for five letters a nontrivial sofic quotient exists in
+  which `<a,c>` is metabelian (`long-cyclic-amalgams-are-sofic`), and for four letters no nontrivial quotient has `<a,c>` virtually solvable
+  (`higman-virtually-solvable-edge-images-collapse`).
 - What would revive it: a quantity that changes little when a matrix changes in small rank, and that sees the difference between a cycle of four
   and a cycle of five.
