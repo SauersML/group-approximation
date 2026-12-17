@@ -1,7 +1,8 @@
 """Move Lean files from incoming/LANE/ to their places on main after a green check (plain git, hooks on).
-  land_lean.py LANE -m MSG --read-by NAME [--as NAME] [--commit SHA] [--only FILE,FILE] [--lines-read]    DRY=1 in front checks everything and lands nothing
+  land_lean.py LANE -m MSG --read-by NAME [--as NAME] [--commit SHA] [--only FILE,FILE] [--lines-read] [--changes-read]    DRY=1 in front checks everything and lands nothing
 --read-by: who, other than the author, has read the statements. --commit: an earlier green build instead of the newest. --only: some of its files.
 --lines-read: the log lists lines that main's source check looks at, and you have read them.
+--changes-read: the landing changes files that main already has, and you have read the difference.
 Rule: every project file behind the landed ones is either landed too or the same on main as in the build."""
 import fcntl, os, re, subprocess, sys, time
 from work import CHECKS, G, LOCK, M, R, TRAILER
@@ -14,7 +15,7 @@ a = sys.argv[1:]
 def opt(n):
     if n not in a: return None
     i = a.index(n); v = a[i + 1]; del a[i:i + 2]; return v
-msg, reader, who, C, only = opt("-m"), opt("--read-by"), opt("--as") or "tt-group", opt("--commit"), opt("--only"); lines_read = "--lines-read" in a; a = [x for x in a if x != "--lines-read"]
+msg, reader, who, C, only = opt("-m"), opt("--read-by"), opt("--as") or "tt-group", opt("--commit"), opt("--only"); lines_read, changes_read = "--lines-read" in a, "--changes-read" in a; a = [x for x in a if x not in ("--lines-read", "--changes-read")]
 if len(a) != 1 or not msg or not reader: sys.exit(__doc__)
 lane = a[0]; T, L = f"refs/remotes/origin/lean-next/{lane}", f"refs/remotes/origin/lean-next-log/{lane}"
 def stop(*x): sys.exit("not landed: " + " ".join(map(str, x)))
@@ -69,6 +70,10 @@ for i in range(6):
     if differ: stop("these files behind them are not on main, or differ from the build; land them first or push the lane again:", differ)
     over = [f for f in files if f in main]; base = tree(B)
     if [f for f in over if main[f] != base.get(f)]: stop("changed on main since that build:", [f for f in over if main[f] != base.get(f)])
+    change = [f for f in over if main[f] != mine[f]]
+    if change and not changes_read:
+        d = git("diff", "--no-color", "--no-ext-diff", M, C, "--", *change, cwd=G)
+        stop("main has these files already, and this landing changes them:", change, "\nRead the difference first, above all the lines that go away: if the lane only has an older copy, take the file out with `drop` and build again. Then use --changes-read.\n" + d[:20000] + ("\n[cut]" if len(d) > 20000 else ""))
     lines = git("show", f"{M}:GroupApproximation.lean").split("\n"); new = []
     for f in files:
         l = "import " + mod(f)
