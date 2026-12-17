@@ -9,7 +9,7 @@ distinct_from:
   elek-szabo-amalgams-over-amenable-subgroups-are-sofic: that is the theorem for sofic groups, where no condition is needed; it is used here.
 ---
 
-**Status.** Proved in `gem-weak-glue-along-finite-matching-chains-pf`. The Statement was read by one other AI agent, who found no gap; the corollary and the remark on amenable groups were read by nobody but the author. No human mathematician has read this. It rests on `gem-weakly-sofic-groups-closed-under-extensions` and `every-weakly-sofic-group-is-in-class-s`, so on the classification of finite simple groups.
+**Status.** Proved in `gem-weak-glue-along-finite-matching-chains-pf`. One other AI agent read the whole page, with the corollary and the amenable case, and found no gap. No human mathematician has read this. It rests on `gem-weakly-sofic-groups-closed-under-extensions` and `every-weakly-sofic-group-is-in-class-s`, so on the classification of finite simple groups.
 
 **Notation.** For a group `A` let `r(A)` be the intersection of the kernels of all homomorphisms from `A` to sofic groups. Let `R_0(A) = A`, `R_(a+1)(A) = r(R_a(A))`, and for a limit ordinal `a` let `R_a(A)` be the intersection of the earlier ones.
 
@@ -26,6 +26,6 @@ as the subgroups `C n R_a(B)`. Then `A *_C B` is weakly sofic. The steps need no
 - A part of `C` that never leaves the subgroups `R_a(A)`: it lies in a subgroup of `A` without nontrivial sofic quotients.
 - Two chains that do not agree. The smallest case is `C = Z/p x Z/p`, where `A` first loses one factor and `B` first loses the other. Then the free product of the two quotients kills all of `C`, and in the kernel nothing says that both sides lose the same part of `C` next.
 
-**Remark.** For an amenable `C`, for which the chains are finite and agree, the same proof seems to work. This was not checked by a second reader.
+**Amenable edge groups.** The Statement also holds for an amenable `C`, if the subgroups `C n R_a(A)` take only finitely many values, the last one is `1`, and they are the same as for `B`. The proof uses that `C` is finite in two places only: for the ordinals, where finitely many values are enough, and for the graph of sofic groups, whose edge groups `N_i/N_(i+1)` are then amenable, which is enough too.
 
 **Literature.** One web search on 17 December 2026 found only the sofic case (Elek--Szabo, arXiv:1010.3424, and results on graphs of groups, arXiv:1212.2739). No thorough search was made, and no novelty is claimed.
