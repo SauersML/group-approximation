@@ -1,0 +1,10 @@
+{
+  "challenge_module": "ContractingConjugacyProblem.Challenge",
+  "solution_module": "ContractingConjugacyProblem.Solution",
+  "theorem_names": [
+    "ContractingConjugacyProblem.exists_contracting_conjugacy_undecidable",
+    "ContractingConjugacyProblem.exists_contracting_powers_undecidable",
+    "ContractingConjugacyProblem.computablePred_wordValue_eq_one"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

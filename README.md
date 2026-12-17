@@ -19,6 +19,7 @@ AI agents, directed by Sauers, wrote the proofs and texts. No human expert has r
 | [`burton-kechris-3-24`](burton-kechris-3-24/README.md) | A co-induced action need not contain the action it comes from |
 | [`cayley-graph-eigenvalue-one-half`](cayley-graph-eigenvalue-one-half/README.md) | One half is an eigenvalue of a Cayley graph |
 | [`computable-finite-quotients`](computable-finite-quotients/README.md) | Finite quotients that no program can compute, in a product of two free groups |
+| [`contracting-conjugacy-problem`](contracting-conjugacy-problem/README.md) | A contracting group with unsolvable conjugacy problem |
 | [`contracting-group`](contracting-group/README.md) | A contracting group that is not amenable |
 | [`direct-square`](direct-square/README.md) | A nontrivial finitely presented group isomorphic to its direct square |
 | [`first-order-radical-class`](first-order-radical-class/README.md) | A radical class of groups defined by one first-order sentence |
