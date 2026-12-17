@@ -33,7 +33,7 @@ So late generations are cut into small pieces. For $k=0$ there is nothing to ask
 \[ E(X)\le\varepsilon,\qquad\text{where }\ E(Z)^2=\sum_{s\in S}\abs{sZ-Z}^2 . \]
 The family $1$ is quiet, as $E=0$. Mixtures of quiet families are quiet families.
 
-\section{Nobody beats everybody}
+\section{Somebody is not clearly beaten}
 Two quiet families $X$ and $Z$ play. A pair $v\in X$, $u\in Z$ is drawn with probability $\abs{(\sigma u)v}^2$; as the families are full, these numbers add up to $1$. The later generation wins. So $Z$ wins on average
 \[ F(X,Z)=\sum_{v\in X}\ \sum_{u\in Z}\ \sgn\big(j(u)-j(v)\big)\,\abs{(\sigma u)v}^2 . \]
 \emph{The game is fair:} $F(Z,X)=-F(X,Z)$. For $\hat\sigma^2=1$, so $\abs{(\sigma v)u}=\abs{v(\sigma u)}=\abs{(\sigma u^*)v^*}$, and $X$ and $Z$ are symmetric. In particular $F(Z,Z)=0$: \emph{nobody beats himself.} And a mixture wins and loses the average of what its parts win and lose.
@@ -44,7 +44,9 @@ At each term of the model there is a quiet family $X$ such that $F(X,Z)\le h$ fo
 \begin{proof}
 \emph{Up to $h$ there are only finitely many players.} Let $A_j=\sum vv^*$, where $v$ runs through generation $j$ of $X$. As $\abs{(\sigma u)v}^2=\tau\big(vv^*(\sigma u)^*(\sigma u)\big)$, all that matters of $X$ in the game is the matrices $A_j$. Late generations have little weight: we add up ``fine'' over an orthonormal basis, that is, over $d^2$ matrices $r$, and get $\sum_{j(v)\ge k}\abs v^2\le(1-h)^k\,d^2$. This is the only place where we use that $d$ is finite. So we may forget all generations after a certain one, the same for all families. What is left is a finite number of bounded coordinates. Hence there are quiet families $N_1,\dots,N_M$ such that for every quiet family $X$ one of them satisfies $\abs{F(X,Z)-F(N_a,Z)}\le h$ for all $Z$.
 
-\emph{Nobody beats all of them clearly.} If $F(N_a,Z)>h$ for all $a$, then $Z$ would beat everybody, and so also himself. Hence the points $\big(F(N_1,Z),\dots,F(N_M,Z)\big)$ of $\mathbb R^M$, for all quiet families $Z$, stay out of the corner where all coordinates are larger than $h$. They form a convex set, because we can mix. So a plane separates them from the corner: there are $q_a\ge0$ with sum $1$ such that $\sum_aq_aF(N_a,Z)\le h$ for all $Z$. The mixture of the $N_a$ with the weights $q_a$ is the family $X$ that we want.
+\emph{Copy from those who beat you.} For a mixture $X$ of $N_1,\dots,N_M$ let $g_a=\max\big(0,F(X,N_a)\big)$. We choose the weights such that $\sum g_a^2$ is as small as possible. Suppose that $g=\sum g_a$ is not $0$. Let $C$ be the mixture of the $N_a$ with the weights $g_a/g$, and let $X$ copy a little from it: take the mixture of $X$ and $C$ with the weights $1-t$ and $t$. For small $t>0$ this changes $\sum g_a^2$ by
+\[ 2t\sum_ag_a\big(F(C,N_a)-g_a\big)+O(t^2)=2t\,g\,F(C,C)-2t\sum_ag_a^2+O(t^2)=-2t\sum_ag_a^2+O(t^2)<0 , \]
+which is impossible. So all $g_a$ are $0$, and no $N_a$ beats $X$. If $Z$ is any quiet family and $N_a$ is as good as $Z$ up to $h$, then $F(X,Z)=-F(Z,X)\le-F(N_a,X)+h=F(X,N_a)+h\le h$.
 \end{proof}
 \noindent\emph{From now on $X$ is such a family, one for each term of the model.} We shall construct a quiet family $X'$, the child of $X$, with $F(X,X')>h$. This is the contradiction.
 

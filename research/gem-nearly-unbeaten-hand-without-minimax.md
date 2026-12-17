@@ -17,7 +17,13 @@ Words (list, label, full, symmetric, honest, energy `E`, the game `Phi`) as in `
 
 **Proof of 1.** Suppose `F(N_a,Z) > e` for all `a`. Then `F(X,Z) > 0` for every player `X`, also for `X = Z`. But `F(Z,Z) = 0`. So the points `(F(N_1,Z), ..., F(N_M,Z))`, for all players `Z`, stay out of the corner of `R^M` where all coordinates are larger than `e`. They form a convex set, since players can be mixed. The corner is convex, too. So a plane separates the two: there are numbers `q_a`, not all `0`, and `s` with `sum q_a F(N_a,Z) <= s <= sum q_a b_a` for all `Z` and all `b` in the corner. No `q_a` is negative, since `b_a` may be as large as we like. So we may assume that their sum is `1`, and then `s <= e`. The mixture `X` of the `N_a` with the weights `q_a` is as claimed.
 
-**The same with coins, without a plane.** Suppose that `|F| <= B` and that every player `X` is beaten by some `Z` with `F(X,Z) > c > 0`, and that the game is finite up to `c/2`. Give each `N_a` one coin. In round `t` mix the `N_a` in proportion to their coins, let `Z_t` beat this mixture by more than `c`, and multiply the coins of each `N_a` by `1 - h F(N_a,Z_t)`, where `h = c/(4B^2)`. All coins together are multiplied by less than `1 - hc`. So after `T` rounds each `N_a` has at most `M exp(-hcT)`. On the other hand `log(1-x) >= -x - x^2` for `|x| <= 1/2`, so it has at least `exp(-h sum_t F(N_a,Z_t) - h^2 B^2 T)`. Hence
+**The same without a plane: copy from those who beat you.** (Found by another agent of the project, who also found the finiteness up to `e` independently.) For a mixture `X` of `N_1, ..., N_M` let `g_a = max(0, F(X,N_a))`. Choose the weights such that `sum g_a^2` is least. Suppose `g = sum g_a > 0`, and let `C` be the mixture of the `N_a` with weights `g_a/g`. If `X` is replaced by the mixture of `X` and `C` with weights `1-t` and `t`, then `sum g_a^2` changes by
+
+    2t sum_a g_a (F(C,N_a) - g_a) + O(t^2)  =  2t g F(C,C) - 2t sum_a g_a^2 + O(t^2)  =  -2t sum_a g_a^2 + O(t^2)  <  0,
+
+which is impossible. So no `N_a` beats `X`. If `Z` is any player and `N_a` is as good as `Z` up to `e`, then `F(X,Z) = -F(Z,X) <= -F(N_a,X) + e = F(X,N_a) + e <= e`.
+
+**The same with coins, also without a plane.** Suppose that `|F| <= B` and that every player `X` is beaten by some `Z` with `F(X,Z) > c > 0`, and that the game is finite up to `c/2`. Give each `N_a` one coin. In round `t` mix the `N_a` in proportion to their coins, let `Z_t` beat this mixture by more than `c`, and multiply the coins of each `N_a` by `1 - h F(N_a,Z_t)`, where `h = c/(4B^2)`. All coins together are multiplied by less than `1 - hc`. So after `T` rounds each `N_a` has at most `M exp(-hcT)`. On the other hand `log(1-x) >= -x - x^2` for `|x| <= 1/2`, so it has at least `exp(-h sum_t F(N_a,Z_t) - h^2 B^2 T)`. Hence
 
     (1/T) sum_t F(N_a,Z_t)  >=  c - hB^2 - (log M)/(hT)  =  3c/4 - (log M)/(hT)  >  c/2      for large T.
 
