@@ -192,70 +192,107 @@ theorem continuousOn_turn (i : ι) :
     continuous_fst.mul ((continuous_reach i).comp continuous_snd)
   have hc : Continuous fun q : ℝ × (ι → ℝ) ↦ tilt i (q.1 * reach i q.2) q.2 :=
     ((continuous_const.sub ha).smul continuous_snd).add (ha.smul continuous_const)
-  exact (hc.norm.continuousOn.inv₀ fun q hq ↦
+  exact (hc.norm.continuousOn.inv₀ fun _ hq ↦
     norm_ne_zero_iff.2 (tilt_reach_ne_zero hq.1.1 hq.1.2 hq.2)).smul hc.continuousOn
 
 /-! ## Undoing the turn on the outer half of the ball -/
+
+-- from here on only the lemmas above are used, never the formula
+attribute [local irreducible] turn
 
 variable (ι) in
 /-- The outer half of the ball. -/
 def outerHalf : Set (ι → ℝ) := {z | 1 / 2 ≤ ‖z‖ ∧ ‖z‖ ≤ 1}
 
+omit [DecidableEq ι] in
+theorem norm_ne_zero_of_outer {z : ι → ℝ} (hz : z ∈ outerHalf ι) : ‖z‖ ≠ 0 :=
+  (lt_of_lt_of_le one_half_pos hz.1).ne'
+
+omit [DecidableEq ι] in
+theorem mem_turnDomain_of_outer {z : ι → ℝ} (hz : z ∈ outerHalf ι) :
+    (2 - 2 * ‖z‖, ‖z‖⁻¹ • z) ∈ turnDomain ι := by
+  have h0 : ‖z‖ ≠ 0 := norm_ne_zero_of_outer hz
+  have h1 : 1 / 2 ≤ ‖z‖ := hz.1
+  have h2 : ‖z‖ ≤ 1 := hz.2
+  have h3 : 0 ≤ 2 - 2 * ‖z‖ := by linarith
+  have h4 : 2 - 2 * ‖z‖ ≤ 1 := by linarith
+  have h5 : ‖‖z‖⁻¹ • z‖ = 1 := by
+    rw [norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ h0]
+  exact ⟨⟨h3, h4⟩, h5⟩
+
+theorem continuousOn_turn_outer (i : ι) :
+    ContinuousOn (fun z : ι → ℝ ↦ turn i (2 - 2 * ‖z‖) (‖z‖⁻¹ • z)) (outerHalf ι) := by
+  have k1 : Continuous fun z : ι → ℝ ↦ 2 - 2 * ‖z‖ :=
+    continuous_const.sub (continuous_const.mul continuous_norm)
+  have k2 : ContinuousOn (fun z : ι → ℝ ↦ ‖z‖) (outerHalf ι) := continuous_norm.continuousOn
+  have k3 : ContinuousOn (fun z : ι → ℝ ↦ ‖z‖⁻¹ • z) (outerHalf ι) :=
+    (k2.inv₀ fun _ hz ↦ norm_ne_zero_of_outer hz).smul continuousOn_id
+  have k4 : ContinuousOn (fun z : ι → ℝ ↦ (2 - 2 * ‖z‖, ‖z‖⁻¹ • z)) (outerHalf ι) :=
+    k1.continuousOn.prodMk k3
+  have k5 : MapsTo (fun z : ι → ℝ ↦ (2 - 2 * ‖z‖, ‖z‖⁻¹ • z)) (outerHalf ι) (turnDomain ι) :=
+    fun _ hz ↦ mem_turnDomain_of_outer hz
+  have k6 := (continuousOn_turn i).comp k4 k5
+  exact k6
+
+theorem mapsTo_turn_outer (i : ι) :
+    MapsTo (fun z : ι → ℝ ↦ turn i (2 - 2 * ‖z‖) (‖z‖⁻¹ • z)) (outerHalf ι) (sphere 0 1) := by
+  intro z hz
+  have h1 := mem_turnDomain_of_outer hz
+  have h2 : 0 ≤ 2 - 2 * ‖z‖ := h1.1.1
+  have h3 : 2 - 2 * ‖z‖ ≤ 1 := h1.1.2
+  have h4 : ‖‖z‖⁻¹ • z‖ = 1 := h1.2
+  have h5 : ‖turn i (2 - 2 * ‖z‖) (‖z‖⁻¹ • z)‖ = 1 := norm_turn h2 h3 h4
+  exact mem_sphere_zero_iff_norm.2 h5
+
+/-- The map `g₀` on the inner half of the ball, and the turn undone on the outer half. -/
+def radial (i : ι) (f g₀ : (ι → ℝ) → X) (z : ι → ℝ) : X :=
+  if ‖z‖ ≤ 1 / 2 then g₀ ((2 : ℝ) • z) else f (turn i (2 - 2 * ‖z‖) (‖z‖⁻¹ • z))
+
+omit [TopologicalSpace X] in
+theorem radial_of_le {f g₀ : (ι → ℝ) → X} {z : ι → ℝ} (hz : ‖z‖ ≤ 1 / 2) :
+    radial i f g₀ z = g₀ ((2 : ℝ) • z) := if_pos hz
+
+omit [TopologicalSpace X] in
+theorem radial_of_ge {f g₀ : (ι → ℝ) → X} (h : ∀ z, ‖z‖ = 1 → g₀ z = f (turn i 1 z)) {z : ι → ℝ}
+    (hz : 1 / 2 ≤ ‖z‖) : radial i f g₀ z = f (turn i (2 - 2 * ‖z‖) (‖z‖⁻¹ • z)) := by
+  rcases hz.eq_or_lt with hz' | hz'
+  · have h1 : ‖z‖⁻¹ = 2 := by
+      rw [← hz']
+      norm_num
+    have h2 : 2 - 2 * ‖z‖ = 1 := by
+      rw [← hz']
+      norm_num
+    have h3 : ‖(2 : ℝ) • z‖ = 1 := by
+      rw [norm_smul, ← hz', Real.norm_eq_abs, abs_two]
+      norm_num
+    rw [radial_of_le hz'.symm.le, h1, h2]
+    exact h _ h3
+  · exact if_neg (not_le.2 hz')
+
+theorem continuousOn_radial_outer {f g₀ : (ι → ℝ) → X} (hf : ContinuousOn f (sphere 0 1))
+    (h : ∀ z, ‖z‖ = 1 → g₀ z = f (turn i 1 z)) : ContinuousOn (radial i f g₀) (outerHalf ι) := by
+  have h1 := hf.comp (continuousOn_turn_outer i) (mapsTo_turn_outer i)
+  exact h1.congr fun _ hz ↦ radial_of_ge h hz.1
+
+theorem continuousOn_radial_inner {f g₀ : (ι → ℝ) → X} (hg₀ : Continuous g₀) :
+    ContinuousOn (radial i f g₀) {z : ι → ℝ | ‖z‖ ≤ 1 / 2} := by
+  have h1 : Continuous fun z : ι → ℝ ↦ g₀ ((2 : ℝ) • z) :=
+    hg₀.comp (continuous_const_smul (2 : ℝ))
+  exact h1.continuousOn.congr fun _ hz ↦ radial_of_le hz
+
 /-- If the turned map extends to the ball, then so does the map. -/
 theorem exists_radial {f g₀ : (ι → ℝ) → X} (hf : ContinuousOn f (sphere 0 1))
     (hg₀ : Continuous g₀) (h : ∀ z, ‖z‖ = 1 → g₀ z = f (turn i 1 z)) :
     ∃ g : (ι → ℝ) → X, ContinuousOn g (closedBall 0 1) ∧ EqOn g f (sphere 0 1) := by
-  let g : (ι → ℝ) → X := fun z ↦
-    if ‖z‖ ≤ 1 / 2 then g₀ ((2 : ℝ) • z) else f (turn i (2 - 2 * ‖z‖) (‖z‖⁻¹ • z))
-  have hin : ∀ z, ‖z‖ ≤ 1 / 2 → g z = g₀ ((2 : ℝ) • z) := fun z hz ↦ if_pos hz
-  have hout : ∀ z, 1 / 2 ≤ ‖z‖ → g z = f (turn i (2 - 2 * ‖z‖) (‖z‖⁻¹ • z)) := by
-    intro z hz
-    rcases hz.eq_or_lt with hz' | hz'
-    · have h1 : ‖z‖⁻¹ = 2 := by
-        rw [← hz']
-        norm_num
-      have h2 : 2 - 2 * ‖z‖ = 1 := by
-        rw [← hz']
-        norm_num
-      have h3 : ‖(2 : ℝ) • z‖ = 1 := by
-        rw [norm_smul, ← hz', Real.norm_eq_abs, abs_two]
-        norm_num
-      rw [hin z hz'.symm.le, h1, h2]
-      exact h _ h3
-    · exact if_neg (not_le.2 hz')
   have hA1 : IsClosed {z : ι → ℝ | ‖z‖ ≤ 1 / 2} := isClosed_le continuous_norm continuous_const
   have hA2 : IsClosed (outerHalf ι) := by
     have k1 : IsClosed {z : ι → ℝ | 1 / 2 ≤ ‖z‖} := isClosed_le continuous_const continuous_norm
     have k2 : IsClosed {z : ι → ℝ | ‖z‖ ≤ 1} := isClosed_le continuous_norm continuous_const
     exact k1.inter k2
-  have hc1 : ContinuousOn g {z : ι → ℝ | ‖z‖ ≤ 1 / 2} :=
-    (hg₀.comp (continuous_const_smul (2 : ℝ))).continuousOn.congr fun z hz ↦ hin z hz
-  have hc2 : ContinuousOn g (outerHalf ι) := by
-    have hne : ∀ z ∈ outerHalf ι, ‖z‖ ≠ 0 := fun z hz ↦
-      (lt_of_lt_of_le one_half_pos hz.1).ne'
-    have hq : ContinuousOn (fun z : ι → ℝ ↦ (2 - 2 * ‖z‖, ‖z‖⁻¹ • z)) (outerHalf ι) := by
-      have k1 : Continuous fun z : ι → ℝ ↦ 2 - 2 * ‖z‖ :=
-        continuous_const.sub (continuous_const.mul continuous_norm)
-      have k2 : ContinuousOn (fun z : ι → ℝ ↦ ‖z‖) (outerHalf ι) := continuous_norm.continuousOn
-      have k3 : ContinuousOn (fun z : ι → ℝ ↦ ‖z‖⁻¹ • z) (outerHalf ι) :=
-        (k2.inv₀ hne).smul continuousOn_id
-      exact k1.continuousOn.prodMk k3
-    have hm : MapsTo (fun z : ι → ℝ ↦ (2 - 2 * ‖z‖, ‖z‖⁻¹ • z)) (outerHalf ι) (turnDomain ι) := by
-      intro z hz
-      have h1 : 0 ≤ 2 - 2 * ‖z‖ := by linarith [hz.2]
-      have h2 : 2 - 2 * ‖z‖ ≤ 1 := by linarith [hz.1]
-      have h3 : ‖‖z‖⁻¹ • z‖ = 1 := by
-        rw [norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ (hne z hz)]
-      exact ⟨⟨h1, h2⟩, h3⟩
-    have ht : ContinuousOn (fun z : ι → ℝ ↦ turn i (2 - 2 * ‖z‖) (‖z‖⁻¹ • z)) (outerHalf ι) :=
-      (continuousOn_turn i).comp hq hm
-    have hs : MapsTo (fun z : ι → ℝ ↦ turn i (2 - 2 * ‖z‖) (‖z‖⁻¹ • z)) (outerHalf ι)
-        (sphere 0 1) := by
-      intro z hz
-      have h4 := hm hz
-      exact mem_sphere_zero_iff_norm.2 (norm_turn h4.1.1 h4.1.2 h4.2)
-    exact (hf.comp ht hs).congr fun z hz ↦ hout z hz.1
-  refine ⟨g, (hc1.union_of_isClosed hc2 hA1 hA2).mono ?_, ?_⟩
+  have hc1 : ContinuousOn (radial i f g₀) {z : ι → ℝ | ‖z‖ ≤ 1 / 2} :=
+    continuousOn_radial_inner hg₀
+  have hc2 : ContinuousOn (radial i f g₀) (outerHalf ι) := continuousOn_radial_outer hf h
+  refine ⟨radial i f g₀, (hc1.union_of_isClosed hc2 hA1 hA2).mono ?_, ?_⟩
   · intro z hz
     have hz' : ‖z‖ ≤ 1 := mem_closedBall_zero_iff.1 hz
     rcases le_total ‖z‖ (1 / 2) with h1 | h1
@@ -266,7 +303,7 @@ theorem exists_radial {f g₀ : (ι → ℝ) → X} (hf : ContinuousOn f (sphere
     have h0 : 1 / 2 ≤ ‖z‖ := by linarith
     have h1 : 2 - 2 * ‖z‖ = 0 := by linarith
     have h2 : ‖z‖⁻¹ • z = z := by rw [hz', inv_one, one_smul]
-    rw [hout z h0, h1, h2, turn_zero hz']
+    rw [radial_of_ge h h0, h1, h2, turn_zero hz']
 
 /-! ## The top face -/
 
@@ -336,26 +373,85 @@ theorem toUnit_one : toUnit 1 = 1 := by
 
 /-! ## The extension -/
 
+/-- The turned map on the top face is continuous. -/
+theorem continuous_turned_face {f : (ι → ℝ) → X} (hf : ContinuousOn f (sphere 0 1)) (i : ι) :
+    Continuous fun y : {j // j ≠ i} → I ↦ f (turn i 1 (face i y)) := by
+  have h0 : Continuous fun y : {j // j ≠ i} → I ↦ ((1 : ℝ), face i y) :=
+    continuous_const.prodMk (continuous_face i)
+  have hm : ∀ y : {j // j ≠ i} → I, ((1 : ℝ), face i y) ∈ turnDomain ι :=
+    fun y ↦ ⟨⟨zero_le_one, le_rfl⟩, norm_face i y⟩
+  have h1 := (continuousOn_turn i).comp_continuous h0 hm
+  have h2 : Continuous fun y : {j // j ≠ i} → I ↦ turn i 1 (face i y) := h1
+  have h3 : ∀ y : {j // j ≠ i} → I, turn i 1 (face i y) ∈ sphere (0 : ι → ℝ) 1 :=
+    fun y ↦ mem_sphere_zero_iff_norm.2 (norm_turn zero_le_one le_rfl (norm_face i y))
+  exact hf.comp_continuous h2 h3
+
+/-- A point of the top face is given by its other coordinates. -/
+theorem face_toUnit {z : ι → ℝ} (hz : ‖z‖ = 1) (h1 : z i = 1) :
+    face i (fun j : {j // j ≠ i} ↦ toUnit (z j)) = z := by
+  funext l
+  by_cases hl : l = i
+  · rw [face_of_eq hl, hl, h1]
+  · have h3 : (toUnit (z l) : ℝ) = (z l + 1) / 2 := coe_toUnit (abs_le_one hz.le l)
+    have h4 : face i (fun j : {j // j ≠ i} ↦ toUnit (z j)) l = 2 * (toUnit (z l) : ℝ) - 1 :=
+      face_of_ne hl _
+    rw [h4, h3]
+    ring
+
+omit [Fintype ι] [DecidableEq ι] in
+theorem toUnit_mem_boundary {z : ι → ℝ} {k : ι} (hki : k ≠ i) (hk : |z k| = 1) :
+    (fun j : {j // j ≠ i} ↦ toUnit (z j)) ∈ Cube.boundary {j // j ≠ i} := by
+  have h3 : toUnit (z k) = 0 ∨ toUnit (z k) = 1 := by
+    rcases (abs_eq zero_le_one).1 hk with h1 | h1
+    · right
+      rw [h1]
+      exact toUnit_one
+    · left
+      rw [h1]
+      exact toUnit_neg_one
+  exact ⟨⟨k, hki⟩, h3⟩
+
+omit [TopologicalSpace X] in
+/-- A null-homotopy of the turned map on the top face, read as a map of the ball, is the turned map
+on the whole sphere. -/
+theorem cap_eq {f : (ι → ℝ) → X} {Φ : I × ({j // j ≠ i} → I) → X}
+    (h0 : ∀ y, Φ (0, y) = f (turn i 1 (face i y))) (h1 : ∀ y, Φ (1, y) = f (pole i))
+    (h2 : ∀ t, ∀ y ∈ Cube.boundary {j // j ≠ i}, Φ (t, y) = f (pole i)) {z : ι → ℝ}
+    (hz : ‖z‖ = 1) :
+    Φ (toUnit (-z i), fun j : {j // j ≠ i} ↦ toUnit (z j)) = f (turn i 1 z) := by
+  obtain ⟨k, hk⟩ := exists_abs_eq_one hz
+  by_cases hki : k = i
+  · rw [hki] at hk
+    rcases (abs_eq zero_le_one).1 hk with h3 | h3
+    · -- the top face
+      have e1 : toUnit (-z i) = 0 := by
+        rw [h3]
+        exact toUnit_neg_one
+      rw [e1, h0, face_toUnit hz h3]
+    · -- the bottom face
+      have e1 : toUnit (-z i) = 1 := by
+        rw [h3, neg_neg]
+        exact toUnit_one
+      rw [e1, h1, turn_one (reach_eq_one_of_neg hz.le h3)]
+  · -- the other faces
+    rw [h2 _ _ (toUnit_mem_boundary hki hk), turn_one (reach_eq_one_of_side hki hz.le hk)]
+
 /-- If all maps of the top face that send the boundary to one point are null-homotopic, then maps of
 the sphere extend to the ball. -/
 theorem exists_extension
     (h : ∀ {x : X} (φ : GenLoop {j // j ≠ i} X x), GenLoop.Homotopic φ GenLoop.const)
     {f : (ι → ℝ) → X} (hf : ContinuousOn f (sphere 0 1)) :
     ∃ g : (ι → ℝ) → X, ContinuousOn g (closedBall 0 1) ∧ EqOn g f (sphere 0 1) := by
-  -- the turned map on the top face
-  have hc : Continuous fun y : {j // j ≠ i} → I ↦ f (turn i 1 (face i y)) := by
-    have h0 : Continuous fun y : {j // j ≠ i} → I ↦ ((1 : ℝ), face i y) :=
-      continuous_const.prodMk (continuous_face i)
-    have h1 : Continuous fun y : {j // j ≠ i} → I ↦ turn i 1 (face i y) :=
-      (continuousOn_turn i).comp_continuous h0 fun y ↦ ⟨⟨zero_le_one, le_rfl⟩, norm_face i y⟩
-    exact hf.comp_continuous h1 fun y ↦
-      mem_sphere_zero_iff_norm.2 (norm_turn zero_le_one le_rfl (norm_face i y))
+  have hc := continuous_turned_face hf i
   have hb : ∀ y ∈ Cube.boundary {j // j ≠ i}, f (turn i 1 (face i y)) = f (pole i) :=
     fun y hy ↦ congrArg f (turn_one (reach_face hy))
   obtain ⟨Φ⟩ : (⟨fun y ↦ f (turn i 1 (face i y)), hc⟩ : C({j // j ≠ i} → I, X)).HomotopicRel
       (ContinuousMap.const _ (f (pole i))) (Cube.boundary {j // j ≠ i}) :=
     h (x := f (pole i)) ⟨⟨fun y ↦ f (turn i 1 (face i y)), hc⟩, hb⟩
-  -- its null-homotopy, as a map of the ball
+  have e0 : ∀ y, Φ (0, y) = f (turn i 1 (face i y)) := fun y ↦ Φ.apply_zero y
+  have e1 : ∀ y, Φ (1, y) = f (pole i) := fun y ↦ Φ.apply_one y
+  have e2 : ∀ t, ∀ y ∈ Cube.boundary {j // j ≠ i}, Φ (t, y) = f (pole i) :=
+    fun t y hy ↦ (Φ.eq_fst t hy).trans (hb y hy)
   have hg : Continuous fun z : ι → ℝ ↦
       Φ (toUnit (-z i), fun j : {j // j ≠ i} ↦ toUnit (z j)) := by
     have h1 : Continuous fun z : ι → ℝ ↦ toUnit (-z i) :=
@@ -363,48 +459,7 @@ theorem exists_extension
     have h2 : Continuous fun (z : ι → ℝ) (j : {j // j ≠ i}) ↦ toUnit (z j) :=
       continuous_pi fun j ↦ continuous_toUnit.comp (continuous_apply j.1)
     exact Φ.continuous.comp (h1.prodMk h2)
-  have key : ∀ z : ι → ℝ, ‖z‖ = 1 →
-      Φ (toUnit (-z i), fun j : {j // j ≠ i} ↦ toUnit (z j)) = f (turn i 1 z) := by
-    intro z hz
-    obtain ⟨k, hk⟩ := exists_abs_eq_one hz
-    by_cases hki : k = i
-    · rw [hki] at hk
-      rcases (abs_eq zero_le_one).1 hk with h1 | h1
-      · -- the top face
-        have e1 : toUnit (-z i) = 0 := by
-          rw [h1]
-          exact toUnit_neg_one
-        have e2 : face i (fun j : {j // j ≠ i} ↦ toUnit (z j)) = z := by
-          funext l
-          by_cases hl : l = i
-          · rw [face_of_eq hl, hl, h1]
-          · have h3 : (toUnit (z l) : ℝ) = (z l + 1) / 2 := coe_toUnit (abs_le_one hz.le l)
-            have h4 : face i (fun j : {j // j ≠ i} ↦ toUnit (z j)) l =
-                2 * (toUnit (z l) : ℝ) - 1 := face_of_ne hl _
-            rw [h4, h3]
-            ring
-        rw [e1]
-        exact (Φ.apply_zero _).trans (congrArg (fun w : ι → ℝ ↦ f (turn i 1 w)) e2)
-      · -- the bottom face
-        have e1 : toUnit (-z i) = 1 := by
-          rw [h1, neg_neg]
-          exact toUnit_one
-        rw [e1, turn_one (reach_eq_one_of_neg hz.le h1)]
-        exact Φ.apply_one _
-    · -- the other faces
-      have h2 : (fun j : {j // j ≠ i} ↦ toUnit (z j)) ∈ Cube.boundary {j // j ≠ i} := by
-        have h3 : toUnit (z k) = 0 ∨ toUnit (z k) = 1 := by
-          rcases (abs_eq zero_le_one).1 hk with h1 | h1
-          · right
-            rw [h1]
-            exact toUnit_one
-          · left
-            rw [h1]
-            exact toUnit_neg_one
-        exact ⟨⟨k, hki⟩, h3⟩
-      rw [turn_one (reach_eq_one_of_side hki hz.le hk)]
-      exact (Φ.eq_fst _ h2).trans (hb _ h2)
-  exact exists_radial hf hg key
+  exact exists_radial hf hg fun _ hz ↦ cap_eq (Φ := ⇑Φ) e0 e1 e2 hz
 
 end Turn
 
@@ -418,13 +473,14 @@ theorem HigherHomotopyTrivial.exists_extension_sphere [SimplyConnectedSpace X]
     (hf : ContinuousOn f (sphere 0 1)) :
     ∃ g : (ι → ℝ) → X, ContinuousOn g (closedBall 0 1) ∧ EqOn g f (sphere 0 1) := by
   classical
-  rcases isEmpty_or_nonempty ι with _ | ⟨i⟩
+  rcases isEmpty_or_nonempty ι with _ | hne
   · haveI : Nonempty X := PathConnectedSpace.nonempty
     refine ⟨fun _ ↦ Classical.arbitrary X, continuousOn_const, fun z hz ↦ ?_⟩
     have hz' : ‖z‖ = 1 := mem_sphere_zero_iff_norm.1 hz
     rw [Subsingleton.elim z 0, norm_zero] at hz'
     exact absurd hz' zero_ne_one
-  · exact SphereExtension.exists_extension (i := i)
+  · obtain ⟨i⟩ := hne
+    exact SphereExtension.exists_extension (i := i)
       (fun φ ↦ homotopic_const_of_equiv (Fintype.equivFin {j // j ≠ i}).symm
         (fun g ↦ homotopic_const_of_simplyConnected h _ g) φ) hf
 
