@@ -1,6 +1,0 @@
-# loops-return, 2026-12-17 12:59: Endless loops: minimal hitting function, return energy, killed steps (after OpenAI, Apache-2.0), for checking
-GroupApproximation.Stirring.Heisenberg.MatrixContraction OAI.Heisenberg.MatrixContraction.contraction OAI.Heisenberg.MatrixContraction.two_ends
-GroupApproximation.Stirring.Heisenberg.HittingFunction OAI.Heisenberg.Hitting.hitting_minimal OAI.Heisenberg.Hitting.hitting_energy OAI.Heisenberg.Hitting.affineHit_inverse
-GroupApproximation.Stirring.Heisenberg.MeshEnergy OAI.Heisenberg.MeshPair.sweep_energy OAI.Heisenberg.MeshPair.step_contraction
-GroupApproximation.Stirring.Heisenberg.KilledContractions OAI.Heisenberg.MeshPair.killedSweep_energy OAI.Heisenberg.MeshPair.residualMatrix_substochastic
-GroupApproximation.Stirring.Heisenberg.SerialKernels OAI.Heisenberg.Serial.cyclic_hitting_energy OAI.Heisenberg.Serial.mean_product
