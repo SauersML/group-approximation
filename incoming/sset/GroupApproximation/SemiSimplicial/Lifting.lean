@@ -6,7 +6,7 @@ import GroupApproximation.SemiSimplicial.Defs
 In a semi-simplicial set there are no degenerate simplices, so an injective map `A ⟶ B` is built by
 adding simplices along their boundaries. We choose the lift simplex by simplex, by recursion on the
 dimension. As consequences, trivial fibrations have sections, and their source is a Kan complex if
-the target is one. This is standard (C. P. Rourke, B. J. Sanderson, *Δ-sets I*, 1971).
+the target is one.
 -/
 
 set_option autoImplicit false

@@ -1,0 +1,3 @@
+# grow-ring-box, 2026-12-17T22:22Z: Growth: exclusion processes on long rings and in large boxes have almost the same fluctuations
+GroupApproximation.Growth.Exact.BoxWindow GroupApproximation.Growth.Exact.box_near
+GroupApproximation.Growth.Exact.RingBox GroupApproximation.Growth.Exact.ringBox GroupApproximation.Growth.Exact.boxPoint

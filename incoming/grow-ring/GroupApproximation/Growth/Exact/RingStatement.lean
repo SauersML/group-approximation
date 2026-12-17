@@ -23,7 +23,7 @@ open Finset
 namespace GroupApproximation.Growth.Exact
 
 /-- The exclusion process on the integers modulo `N` with asymmetry `c`. -/
-abbrev exclusion (N : ℕ) (c : ℝ) : Rings (ZMod N → ℤ) (ZMod N ⊕ ZMod N) :=
+abbrev ringRule (N : ℕ) (c : ℝ) : Rings (ZMod N → ℤ) (ZMod N ⊕ ZMod N) :=
   exclusionOn (fun x ↦ x) c
 
 /-- The closed paths with the height `0` at the site `0`. -/
@@ -36,7 +36,7 @@ noncomputable instance {N : ℕ} [NeZero N] : Fintype (Shape N) :=
 /-- The mean of `(h_T(x) - k) ^ 2`, where the start `h_0` is any closed path with `h_0(0) = 0`, all
 equally likely. -/
 noncomputable def spread (N : ℕ) [NeZero N] (c k T : ℝ) (x : ZMod N) : ℝ :=
-  (∑ s : Shape N, (exclusion N c).semi T (fun h ↦ ((h x : ℝ) - k) ^ 2) s.1) /
+  (∑ s : Shape N, (ringRule N c).semi T (fun h ↦ ((h x : ℝ) - k) ^ 2) s.1) /
     Fintype.card (Shape N)
 
 /-- **Asymmetry `c` against asymmetry `0`.** -/

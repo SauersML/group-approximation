@@ -33,19 +33,19 @@ theorem flip_val (y : ZMod N) (s : Shape N) :
   (s.2.1.reflect y).shape_val
 
 /-- A function of closed paths that depends only on their shape has the same mean at all times. -/
-theorem sum_semi_shape (c : ℝ) {f : (ZMod N → ℤ) → ℝ} (hT : (exclusion N c).Tame f)
+theorem sum_semi_shape (c : ℝ) {f : (ZMod N → ℤ) → ℝ} (hT : (ringRule N c).Tame f)
     (hf : ∀ h, IsLoop h → ∀ k, f (pose 1 k h) = f h) (t : ℝ) :
-    ∑ s : Shape N, (exclusion N c).semi t f s.1 = ∑ s : Shape N, f s.1 := by
+    ∑ s : Shape N, (ringRule N c).semi t f s.1 = ∑ s : Shape N, f s.1 := by
   have h1 : ∀ f : (ZMod N → ℤ) → ℝ, (∀ h, IsLoop h → ∀ k, f (pose 1 k h) = f h) →
-      ∀ h, IsLoop h → ∀ k, (exclusion N c).gen f (pose 1 k h) = (exclusion N c).gen f h := by
+      ∀ h, IsLoop h → ∀ k, (ringRule N c).gen f (pose 1 k h) = (ringRule N c).gen f h := by
     intro f hf h hh k
     rw [gen_loop (hh.pose (Or.inl rfl) k), gen_loop hh]
     refine sum_congr rfl fun y _ ↦ ?_
     rw [hh.bend_pose (Or.inl rfl), one_mul, reflect_pose, hf _ (hh.reflect y), hf _ hh]
   have h2 : ∀ f : (ZMod N → ℤ) → ℝ, (∀ h, IsLoop h → ∀ k, f (pose 1 k h) = f h) →
-      ∑ s : Shape N, (exclusion N c).gen f s.1 = 0 := by
+      ∑ s : Shape N, (ringRule N c).gen f s.1 = 0 := by
     intro f hf
-    have k1 : ∀ s ∈ (univ : Finset (Shape N)), (exclusion N c).gen f s.1 =
+    have k1 : ∀ s ∈ (univ : Finset (Shape N)), (ringRule N c).gen f s.1 =
         ∑ y, ((1 + 2 * c) / 2 + 1 / 2 * (bend y s.1 : ℝ)) * (f (s.flip y).1 - f s.1) :=
       fun s _ ↦ (gen_loop s.2.1 c f).trans (sum_congr rfl fun y _ ↦ by
         rw [flip_val, hf _ (s.2.1.reflect y)])
@@ -70,7 +70,7 @@ theorem sum_semi_shape (c : ℝ) {f : (ZMod N → ℤ) → ℝ} (hT : (exclusion
     refine sum_eq_zero fun s _ ↦ ?_
     rw [sum_neg_distrib, ← mul_sum, ← Int.cast_sum, s.2.1.sum_bend, Int.cast_zero, mul_zero,
       neg_zero]
-  have h3 := sum_semi (R := exclusion N c) (s := (univ : Finset (Shape N))) (w := fun _ ↦ (1 : ℝ))
+  have h3 := sum_semi (R := ringRule N c) (s := (univ : Finset (Shape N))) (w := fun _ ↦ (1 : ℝ))
     (x := fun s ↦ s.1) (P := fun f ↦ ∀ h, IsLoop h → ∀ k, f (pose 1 k h) = f h) (c := 0) h1
     (fun f hf ↦ by
       simp only [one_mul]
@@ -86,56 +86,57 @@ theorem natCast_inj_of_lt {a b : ℕ} (ha : a < N) (hb : b < N) (e : (a : ZMod N
   have h2 : (b : ZMod N).val = b := ZMod.val_natCast_of_lt hb
   rw [← h1, ← h2, e]
 
+omit [NeZero N] in
 /-- The step after the site `i`. -/
-def rise (i : ZMod N) (h : ZMod N → ℤ) : ℤ :=
+def stepAt (i : ZMod N) (h : ZMod N → ℤ) : ℤ :=
   h (i + 1) - h i
 
 omit [NeZero N] in
-theorem rise_pose (i : ZMod N) (k : ℤ) (h : ZMod N → ℤ) : rise i (pose 1 k h) = rise i h := by
+theorem stepAt_pose (i : ZMod N) (k : ℤ) (h : ZMod N → ℤ) : stepAt i (pose 1 k h) = stepAt i h := by
   change 1 * h (i + 1) + k - (1 * h i + k) = h (i + 1) - h i
   ring
 
 omit [NeZero N] in
-theorem IsLoop.rise_sq (hh : IsLoop h) (i : ZMod N) : rise i h * rise i h = 1 := by
-  have h1 : rise i h = 1 ∨ rise i h = -1 := by
+theorem IsLoop.stepAt_sq (hh : IsLoop h) (i : ZMod N) : stepAt i h * stepAt i h = 1 := by
+  have h1 : stepAt i h = 1 ∨ stepAt i h = -1 := by
     have h2 := hh i
-    unfold rise
+    unfold stepAt
     omega
   rcases h1 with e | e <;> rw [e] <;> norm_num
 
 omit [NeZero N] in
 /-- The reflection at a site exchanges the two steps next to it. -/
-theorem IsLoop.rise_reflect (hh : IsLoop h) (j : ZMod N) :
-    rise j (Exact.reflect (j + 1) h) = rise (j + 1) h := by
-  unfold rise
+theorem IsLoop.stepAt_reflect (hh : IsLoop h) (j : ZMod N) :
+    stepAt j (Exact.reflect (j + 1) h) = stepAt (j + 1) h := by
+  unfold stepAt
   rw [reflect_self, reflect_ne (hh.ne_right j).symm, add_sub_cancel_right]
   ring
 
 omit [NeZero N] in
-theorem rise_reflect_of_ne (h1 : i ≠ y) (h2 : i + 1 ≠ y) (h : ZMod N → ℤ) :
-    rise i (reflect y h) = rise i h := by
-  unfold rise
+theorem stepAt_reflect_of_ne (h1 : i ≠ y) (h2 : i + 1 ≠ y) (h : ZMod N → ℤ) :
+    stepAt i (reflect y h) = stepAt i h := by
+  unfold stepAt
   rw [reflect_ne h1, reflect_ne h2]
 
 /-- The sum over all shapes of the product of two steps. -/
 noncomputable def corr (i j : ZMod N) : ℝ :=
-  ∑ s : Shape N, (rise i s.1 : ℝ) * (rise j s.1 : ℝ)
+  ∑ s : Shape N, (stepAt i s.1 : ℝ) * (stepAt j s.1 : ℝ)
 
 theorem corr_self (i : ZMod N) : corr i i = Fintype.card (Shape N) := by
   unfold corr
   rw [← card_univ, card_eq_sum_ones, Nat.cast_sum]
   refine sum_congr rfl fun s _ ↦ ?_
-  rw [← Int.cast_mul, s.2.1.rise_sq, Int.cast_one, Nat.cast_one]
+  rw [← Int.cast_mul, s.2.1.stepAt_sq, Int.cast_one, Nat.cast_one]
 
 theorem corr_next (h1 : i ≠ j) (h2 : i ≠ j + 1) : corr i (j + 1) = corr i j := by
-  have k : ∑ s : Shape N, (rise i (s.flip (j + 1)).1 : ℝ) * (rise j (s.flip (j + 1)).1 : ℝ) =
-      ∑ s : Shape N, (rise i s.1 : ℝ) * (rise j s.1 : ℝ) :=
-    (surface (0 : ZMod N)).sum_flip (j + 1) fun s ↦ (rise i s.1 : ℝ) * (rise j s.1 : ℝ)
+  have k : ∑ s : Shape N, (stepAt i (s.flip (j + 1)).1 : ℝ) * (stepAt j (s.flip (j + 1)).1 : ℝ) =
+      ∑ s : Shape N, (stepAt i s.1 : ℝ) * (stepAt j s.1 : ℝ) :=
+    (surface (0 : ZMod N)).sum_flip (j + 1) fun s ↦ (stepAt i s.1 : ℝ) * (stepAt j s.1 : ℝ)
   unfold corr
   rw [← k]
   refine sum_congr rfl fun s _ ↦ ?_
-  rw [flip_val, rise_pose, rise_pose, s.2.1.rise_reflect,
-    rise_reflect_of_ne h2 fun e ↦ h1 (add_right_cancel e)]
+  rw [flip_val, stepAt_pose, stepAt_pose, s.2.1.stepAt_reflect,
+    stepAt_reflect_of_ne h2 fun e ↦ h1 (add_right_cancel e)]
 
 /-- All pairs of different steps have the same correlation. -/
 theorem corr_eq (h1 : i ≠ j) : corr i j = corr i (i + 1) := by
@@ -172,8 +173,8 @@ theorem corr_nonpos (h1 : i ≠ j) : corr i j ≤ 0 := by
     rw [sum_comm]
     refine sum_eq_zero fun s _ ↦ ?_
     have e : ∑ j, s.1 (j + 1) = ∑ j, s.1 j := Equiv.sum_comp (Equiv.addRight (1 : ZMod N)) s.1
-    have e2 : ∑ j, rise j s.1 = 0 := by
-      unfold rise
+    have e2 : ∑ j, stepAt j s.1 = 0 := by
+      unfold stepAt
       rw [sum_sub_distrib, e, sub_self]
     rw [← mul_sum, ← Int.cast_sum, e2, Int.cast_zero, mul_zero]
   rw [← add_sum_erase _ _ (mem_univ i), corr_self,
@@ -191,7 +192,7 @@ noncomputable def gap (x y : ZMod N) : ℝ :=
   ∑ s : Shape N, ((s.1 y : ℝ) - (s.1 x : ℝ)) ^ 2
 
 theorem gap_comm (x y : ZMod N) : gap x y = gap y x :=
-  sum_congr rfl fun s _ ↦ by ring
+  sum_congr rfl fun _ _ ↦ by ring
 
 /-- In equilibrium the variance of a difference of heights is at most the distance. -/
 theorem sum_gap_le (x : ZMod N) (r : ℕ) (hr : r ≤ N) :
@@ -206,7 +207,7 @@ theorem sum_gap_le (x : ZMod N) (r : ℕ) (hr : r ≤ N) :
       push_cast
       ring
     have k1 : ∀ s : Shape N, (s.1 (x + r) : ℝ) - (s.1 x : ℝ) =
-        ∑ n ∈ range r, (rise (x + (n : ZMod N)) s.1 : ℝ) := by
+        ∑ n ∈ range r, (stepAt (x + (n : ZMod N)) s.1 : ℝ) := by
       intro s
       have k2 : ∑ n ∈ range r, ((s.1 (x + ((n + 1 : ℕ) : ZMod N)) : ℝ) -
           (s.1 (x + (n : ZMod N)) : ℝ)) =
@@ -216,7 +217,7 @@ theorem sum_gap_le (x : ZMod N) (r : ℕ) (hr : r ≤ N) :
       rw [k3] at k2
       rw [← k2]
       refine sum_congr rfl fun n _ ↦ ?_
-      unfold rise
+      unfold stepAt
       rw [Int.cast_sub, show x + ((n + 1 : ℕ) : ZMod N) = x + n + 1 by push_cast; ring]
     have k2 : gap x (x + r + 1) = gap x (x + r) +
         2 * ∑ n ∈ range r, corr (x + (n : ZMod N)) (x + r) + corr (x + r) (x + r) := by
@@ -224,7 +225,7 @@ theorem sum_gap_le (x : ZMod N) (r : ℕ) (hr : r ≤ N) :
       rw [sum_comm, mul_sum, ← sum_add_distrib, ← sum_add_distrib]
       refine sum_congr rfl fun s _ ↦ ?_
       rw [← sum_mul, ← k1 s]
-      unfold rise
+      unfold stepAt
       push_cast
       ring
     have k3 : ∑ n ∈ range r, corr (x + (n : ZMod N)) (x + r) ≤ 0 := by
@@ -273,14 +274,14 @@ theorem sqrt_le_add_of_forall {A B C : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B)
   nlinarith
 
 omit [NeZero N] in
-theorem exclusion_nonneg (hc : 0 ≤ c) : (exclusion N c).Nonneg := by
+theorem ringRule_nonneg (hc : 0 ≤ c) : (ringRule N c).Nonneg := by
   rintro (i | i)
   · change 0 ≤ 1 + c
     linarith
   · exact hc
 
 theorem tame_gap (c : ℝ) (x y : ZMod N) :
-    (exclusion N c).Tame fun h ↦ ((h y : ℝ) - (h x : ℝ)) ^ 2 := by
+    (ringRule N c).Tame fun h ↦ ((h y : ℝ) - (h x : ℝ)) ^ 2 := by
   refine tame_of_growth (a := 4) (b := 2) c (by norm_num) fun h K hK hh ↦ ?_
   have k1 : |(h y : ℝ) - (h x : ℝ)| ≤ 2 * K := by
     have k2 : |h y - h x| ≤ 2 * K := by
@@ -306,7 +307,7 @@ theorem tame_gap (c : ℝ) (x y : ZMod N) :
 theorem spread_nonneg (hc : 0 ≤ c) {T : ℝ} (hT : 0 ≤ T) (k : ℝ) (x : ZMod N) :
     0 ≤ spread N c k T x := by
   refine div_nonneg (sum_nonneg fun s _ ↦ ?_) (Nat.cast_nonneg _)
-  have k1 := semi_le_semi (exclusion_nonneg hc) hT (tame_const 0)
+  have k1 := semi_le_semi (ringRule_nonneg hc) hT (tame_const 0)
     (tame_loops c x (mild_sq k)) (fun h ↦ sq_nonneg _) s.1
   rwa [semi_const] at k1
 
@@ -319,12 +320,12 @@ theorem sqrt_spread_le (hc : 0 ≤ c) {T : ℝ} (hT : 0 ≤ T) (k : ℝ) (x y : 
   have t1 := tame_loops c x (mild_sq k)
   have t2 := tame_loops c y (mild_sq k)
   have t3 := tame_gap c x y
-  have k1 : ∀ s : Shape N, (exclusion N c).semi T (fun h ↦ ((h y : ℝ) - k) ^ 2) s.1 ≤
-      (1 + a) * (exclusion N c).semi T (fun h ↦ ((h x : ℝ) - k) ^ 2) s.1 +
-        (1 + 1 / a) * (exclusion N c).semi T (fun h ↦ ((h y : ℝ) - (h x : ℝ)) ^ 2) s.1 := by
+  have k1 : ∀ s : Shape N, (ringRule N c).semi T (fun h ↦ ((h y : ℝ) - k) ^ 2) s.1 ≤
+      (1 + a) * (ringRule N c).semi T (fun h ↦ ((h x : ℝ) - k) ^ 2) s.1 +
+        (1 + 1 / a) * (ringRule N c).semi T (fun h ↦ ((h y : ℝ) - (h x : ℝ)) ^ 2) s.1 := by
     intro s
     rw [← semi_mul_left, ← semi_mul_left, ← semi_add_fun (tame_mul_left t1 _) (tame_mul_left t3 _)]
-    refine semi_le_semi (exclusion_nonneg hc) hT t2
+    refine semi_le_semi (ringRule_nonneg hc) hT t2
       (tame_add (tame_mul_left t1 _) (tame_mul_left t3 _)) (fun h ↦ ?_) s.1
     have a0 := ha.ne'
     have e : (1 + a) * ((h x : ℝ) - k) ^ 2 + (1 + 1 / a) * ((h y : ℝ) - (h x : ℝ)) ^ 2 -

@@ -17,7 +17,9 @@ cohomology factors through `L`.
 The Kan condition cannot be left out: over the semi-simplicial set with one vertex and nothing else,
 every non-empty set of vertices is a trivial fibration.
 
-The result is standard (C. P. Rourke, B. J. Sanderson, *Δ-sets I*, 1971).
+The proof is direct. A trivial fibration `p` has a section `s`; the map `p ≫ s` and the identity are
+two lifts of `p` through `p`, so they are cohomologous by the mixed lifts above, and `s` gives the
+inverse of `p` in cohomology (`trivFib_isInvertedBy_cohomology`).
 -/
 
 set_option autoImplicit false

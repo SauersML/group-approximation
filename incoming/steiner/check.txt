@@ -1,4 +1,4 @@
-# steiner, 2026-12-17T21:44Z: Steiner's freeness theorem: the category of an augmented directed complex with a basis
+# steiner, 2026-12-17T22:22Z: Steiner's freeness theorem: the category of an augmented directed complex with a basis
 GroupApproximation.Steiner.Relation Simpson.InfCat.prod_is_iff
 GroupApproximation.Steiner.Cells Simpson.DirCx.cat
 GroupApproximation.Steiner.Atoms Simpson.DirCx.atom
@@ -7,5 +7,5 @@ GroupApproximation.Steiner.Split Simpson.DirCx.above_swap
 GroupApproximation.Steiner.Lift Simpson.DirCx.Cover.lifts
 GroupApproximation.Steiner.Free Simpson.DirCx.gen_atoms Simpson.DirCx.exists_functor
 GroupApproximation.Steiner.Attach Simpson.steiner_attach Simpson.steiner_once
-GroupApproximation.Steiner.Part Simpson.DirCx.part_good Simpson.DirCx.Incl.exists_step
+GroupApproximation.Steiner.Part Simpson.DirCx.Incl.exists_step
 GroupApproximation.Steiner.Fibration Simpson.exists_lift

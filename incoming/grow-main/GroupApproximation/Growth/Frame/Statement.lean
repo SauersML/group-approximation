@@ -4,8 +4,10 @@ import GroupApproximation.Growth.Frame.Defs
 /-!
 # Reversible moves do not change the limit of a growing front: statements
 
+These are definitions of propositions, not theorems; what is proved is in the files that prove it.
+
 The model is in `Defs.lean`.  This file has the statements that connect the parts of the proof, and
-the squeeze itself.  None of them takes a hypothesis from the literature.
+the statement of the squeeze.  None of them takes a hypothesis from the literature.
 
 `EquilibriumSqueeze` and `CornerSqueeze`: for the rule with asymmetry `c` and window moves at rate
 `k`, the quantity `J` lies between its values for two exclusion processes (`k = 0`), one with the
@@ -147,7 +149,7 @@ def SizeFromJ : Prop :=
       boxJ N 0 0 (grow N m 0 0 c k) [(above 0, T)] (above (T / 2)) ≤
         -(boxSize N (grow N m 0 0 c k) T / 4)
 
-/-! ## Theorem A: the squeeze, without any hypothesis -/
+/-! ## The statement of theorem A: the squeeze, with no hypothesis in it -/
 
 /-- **The squeeze in equilibrium.**  `F` and `G` depend on the heights at the sites in `A`, at the
 beginning and at time `T`.  The number `K` is the width of both, `boxSize` the mean size of the
@@ -172,8 +174,10 @@ def Falls : Prop :=
 /-- **The lower half of the squeeze**, on one interval of time.  For the rule with asymmetry `c` and
 window moves at rate `k` there is a larger asymmetry `c'` such that `J` for the exclusion process
 with `c'` exceeds `J` for the rule by at most a small multiple of two variances at the ends of the
-interval: that of the forward function `V` and that of the backward function `U`.  The number `c'`
-depends on `m`, `c`, `k` and `ε` only. -/
+interval: that of the forward function `V` and that of the backward function `U`.  Here `V` belongs
+to the exclusion process with `c'`, and `U` to the rule with asymmetry `max c 1` and window moves at
+rate `k`, with the time reversed.  A further error `η`, as small as one likes, vanishes in large
+boxes.  The number `c'` depends on `m`, `c`, `k` and `ε` only. -/
 def LowerSqueeze : Prop :=
   ∀ (m : ℕ) (c k ε : ℝ), 0 ≤ c → 0 ≤ k → 0 < ε → ∃ c' : ℝ, max c 1 ≤ c' ∧
     ∀ t₀ D η : ℝ, 0 < η → ∃ N₀ : ℕ, ∀ N ≥ N₀, ∀ (a b t : ℝ) (F G : Front → ℝ),
@@ -213,8 +217,8 @@ def StartByStart : Prop :=
           |(grow N m a b c 0).semi t G h - (grow N m a b c' 0).semi t G h|) +
         ε * (Real.exp (cornerRate a b * t) * M) + η
 
-/-- **The rule in which minima rise and nothing else happens fluctuates least**, up to the constant
-`4`: in equilibrium at slope `0`, in every box, at every time, among all `m`, `c` and `k`.
+/-- **The rule in which minima rise and nothing else happens fluctuates least**, up to the additive
+constant `4`: in equilibrium at slope `0`, in every box, at every time, among all `m`, `c` and `k`.
 
 The principle behind it is known: if two monotone processes have the same invariant law and their
 generators are ordered on pairs of increasing functions, then so are the correlations at all times.
@@ -226,22 +230,24 @@ def LeastSize : Prop :=
 
 /-- The lower bound for the totally asymmetric exclusion process in equilibrium at density `1/2`.
 This is a known theorem: it follows from the limit law of P. L. Ferrari and H. Spohn,
-arXiv:math-ph/0504041, Theorem 1.2, and M. Balázs, E. Cator and T. Seppäläinen,
-arXiv:math/0603306, Theorem 2.1, have the bound for the variance by couplings. -/
+arXiv:math-ph/0504041, Theorem 1.2.  For the passage time of the corner growth model in equilibrium,
+M. Balázs, E. Cator and T. Seppäläinen, arXiv:math/0603306, Theorem 2.1, prove a lower bound of the
+same order for the variance, by couplings. -/
 def TasepFromBelow : Prop :=
   ∃ κ : ℝ, 0 < κ ∧ ∃ T₀ : ℝ, ∀ T ≥ T₀, ∃ N₀ : ℕ, ∀ N ≥ N₀, ∀ m : ℕ,
     κ * T ^ (1 / 3 : ℝ) ≤ boxSize N (grow N m 0 0 0 0) T
 
-/-- **The size of the fluctuations from below, for every rule of the family.**  At every large time
-the mean of `|h_T(0) - T / 2|` is at least `κ * T ^ (1 / 3)`.  The constant `κ` and the time `T₀`
+/-- **The size of the fluctuations from below, for every rule of the family.**  In equilibrium at
+slope `0`, at every large time `T` and in every box that is large enough for `T`, the mean of
+`|h_T(0) - T / 2|` is at least `κ * T ^ (1 / 3)`.  The constant `κ` and the time `T₀`
 are the same for all `m`, `c` and `k`. -/
 def SizeFromBelow : Prop :=
   ∃ κ : ℝ, 0 < κ ∧ ∃ T₀ : ℝ, ∀ T ≥ T₀, ∃ N₀ : ℕ, ∀ N ≥ N₀, ∀ (m : ℕ) (c k : ℝ), 0 ≤ c → 0 ≤ k →
     κ * T ^ (1 / 3 : ℝ) ≤ boxSize N (grow N m 0 0 c k) T
 
 /-- **The size of the fluctuations from above, for every rule of the family.**  In equilibrium at
-slope `0` the mean of `|h_T(0) - T / 2|` is at most a constant times `T ^ (1 / 3)`.  The constant
-depends on `m`, `c` and `k`. -/
+slope `0`, in every box that is large enough for `T`, the mean of `|h_T(0) - T / 2|` is at most a
+constant times `T ^ (1 / 3)`.  The constant depends on `m`, `c` and `k`. -/
 def SizeOfGrowth : Prop :=
   ∀ (m : ℕ) (c k : ℝ), 0 ≤ c → 0 ≤ k → ∃ C : ℝ, ∀ T : ℝ, 1 ≤ T → ∃ N₀ : ℕ, ∀ N ≥ N₀,
     boxSize N (grow N m 0 0 c k) T ≤ C * T ^ (1 / 3 : ℝ)
@@ -283,8 +289,8 @@ def FewSites (G : Front → ℝ) : Prop :=
     ∃ A : Finset ℤ, ∀ h g : Front, (∀ x ∈ A, h x = g x) → G h = G g
 
 /-- `X t` is a process on the line that grows by the rule with the rates `1 + c`, `c`, `k`, from the
-fixed start `h₀`: its heights are right continuous in time, and for every function `G` of finitely
-many heights `G (X t) - ∫ (generator of G) (X s) ds` is a martingale. -/
+fixed start `h₀`: its heights are right continuous in time, and for every bounded function `G` of
+finitely many heights `G (X t) - ∫ (generator of G) (X s) ds` is a martingale. -/
 structure GrowsFrom {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω) (m : ℕ) (c k : ℝ) (h₀ : Front)
     (X : ℝ≥0 → Ω → Front) : Prop where
   prob : IsProbabilityMeasure P

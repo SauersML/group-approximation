@@ -48,7 +48,7 @@ theorem SeenFrom.diff_eq (h : SeenFrom F F' φ) (a : S → ℝ) (y : Y) (s : S) 
 
 theorem SeenFrom.drift_eq (h : SeenFrom F F' φ) (m d : ℝ) (a : S → ℝ) (s : S) :
     F'.drift m d a s = F.drift m d (fun s ↦ φ s + a s) s :=
-  sum_congr rfl fun y _ ↦ by rw [h.coef, h.sgn, h.diff_eq]
+  sum_congr rfl fun _ _ ↦ by rw [h.coef, h.sgn, h.diff_eq]
 
 theorem SeenFrom.energy_eq (h : SeenFrom F F' φ) (a b : S → ℝ) :
     F'.energy a b = F.energy (fun s ↦ φ s + a s) fun s ↦ φ s + b s :=

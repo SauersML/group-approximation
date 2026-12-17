@@ -1,0 +1,16 @@
+# taut-space, 2026-12-17T22:22Z: Hyperbolic spaces over R, C and the quaternions in the ball model: distance, isometry group, Busemann functions, visual measures, invariant volume
+GroupApproximation.Taut.Model.Scalar
+GroupApproximation.Taut.Model.Group GroupApproximation.Taut.one_sub_hdot_frac GroupApproximation.Taut.frac_mul
+GroupApproximation.Taut.Model.Space
+GroupApproximation.Taut.Model.Boost GroupApproximation.Taut.boost_smul_zero GroupApproximation.Taut.continuous_boost
+GroupApproximation.Taut.Model.Metric GroupApproximation.Taut.Hyp.cosh_dist GroupApproximation.Taut.Hyp.isCompact_closedBall_zero
+GroupApproximation.Taut.Model.Busemann GroupApproximation.Taut.buse_smul GroupApproximation.Taut.abs_buse_sub_le GroupApproximation.Taut.le_buse GroupApproximation.Taut.hasFDerivAt_buseV GroupApproximation.Taut.hasFDerivAt_gradV_zero GroupApproximation.Taut.trace_hessOp GroupApproximation.Taut.le_inner_hessOp
+GroupApproximation.Taut.Model.Linear GroupApproximation.Taut.abs_det_linAct
+GroupApproximation.Taut.Model.Volume GroupApproximation.Taut.cone_formula GroupApproximation.Taut.coneConst_mul_volume
+GroupApproximation.Taut.Model.Action GroupApproximation.Taut.contDiffOn_frac_closedBall GroupApproximation.Taut.isClosed_hypGroup
+GroupApproximation.Taut.Model.Polar GroupApproximation.Taut.tendsto_integral_peak GroupApproximation.Taut.integral_sph_inner_sq
+GroupApproximation.Taut.Model.Visual GroupApproximation.Taut.map_smul_visual GroupApproximation.Taut.integral_inner_sq_visual0
+GroupApproximation.Taut.Model.Geodesic GroupApproximation.Taut.dist_geo GroupApproximation.Taut.exists_buse_sub_eq
+GroupApproximation.Taut.Frame.Chart
+GroupApproximation.Taut.Minors.Statement
+GroupApproximation.Taut.Lattice.Statement

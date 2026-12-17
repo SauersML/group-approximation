@@ -12,9 +12,9 @@ steps by at most a constant times `n ^ 2 / (N - n)`, if `|f| ≤ 1`.
 
 The proof has no binomial coefficients.  Let `G` be a function of the first `n` steps.  A reflection
 at a site exchanges the two steps next to it, so all steps outside the window have the same mean
-together with `G` (`sum_mul_rise_eq`).  All steps of a closed path add up to zero, so this mean is
-at most `n / (N - n)` (`abs_sum_mul_rise_le`).  Hence the step `n + 1` is almost independent of the
-first `n`.
+together with `G` (`sum_mul_stepAt_eq`).  All steps of a closed path add up to zero, so this mean is
+at most `n / (N - n)` (`abs_sum_mul_stepAt_le`).  Hence the step `n + 1` is almost independent of
+the first `n`.
 -/
 
 set_option autoImplicit false
@@ -27,44 +27,45 @@ open Rings Variance
 
 variable {N : ℕ} [NeZero N] {a j y : ZMod N} {n : ℕ}
 
+omit [NeZero N] in
 /-- The set of all `i < n` for which the step after the site `a + i` goes up. -/
 def ups (a : ZMod N) (n : ℕ) (s : Shape N) : Finset ℕ :=
-  {i ∈ range n | rise (a + (i : ZMod N)) s.1 = 1}
+  {i ∈ range n | stepAt (a + (i : ZMod N)) s.1 = 1}
 
 omit [NeZero N] in
-theorem rise_cases (s : Shape N) (j : ZMod N) : rise j s.1 = 1 ∨ rise j s.1 = -1 := by
+theorem stepAt_cases (s : Shape N) (j : ZMod N) : stepAt j s.1 = 1 ∨ stepAt j s.1 = -1 := by
   have h := s.2.1 j
-  unfold rise
+  unfold stepAt
   omega
 
 omit [NeZero N] in
-theorem abs_rise (s : Shape N) (j : ZMod N) : |(rise j s.1 : ℝ)| = 1 := by
-  rcases rise_cases s j with e | e
+theorem abs_stepAt (s : Shape N) (j : ZMod N) : |(stepAt j s.1 : ℝ)| = 1 := by
+  rcases stepAt_cases s j with e | e
   · rw [e, Int.cast_one, abs_one]
   · rw [e, Int.cast_neg, Int.cast_one, abs_neg, abs_one]
 
 /-- A function that does not change under the reflection at `j + 1` has the same mean with the step
 after `j` and with the step after `j + 1`. -/
-theorem sum_mul_rise_next {G : Shape N → ℝ} (hG : ∀ s, G (s.flip (j + 1)) = G s) :
-    ∑ s, G s * (rise (j + 1) s.1 : ℝ) = ∑ s, G s * (rise j s.1 : ℝ) := by
-  have k : ∑ s : Shape N, G (s.flip (j + 1)) * (rise j (s.flip (j + 1)).1 : ℝ) =
-      ∑ s, G s * (rise j s.1 : ℝ) :=
-    (surface (0 : ZMod N)).sum_flip (j + 1) fun s ↦ G s * (rise j s.1 : ℝ)
+theorem sum_mul_stepAt_next {G : Shape N → ℝ} (hG : ∀ s, G (s.flip (j + 1)) = G s) :
+    ∑ s, G s * (stepAt (j + 1) s.1 : ℝ) = ∑ s, G s * (stepAt j s.1 : ℝ) := by
+  have k : ∑ s : Shape N, G (s.flip (j + 1)) * (stepAt j (s.flip (j + 1)).1 : ℝ) =
+      ∑ s, G s * (stepAt j s.1 : ℝ) :=
+    (surface (0 : ZMod N)).sum_flip (j + 1) fun s ↦ G s * (stepAt j s.1 : ℝ)
   rw [← k]
   refine sum_congr rfl fun s _ ↦ ?_
-  rw [hG, flip_val, rise_pose, s.2.1.rise_reflect]
+  rw [hG, flip_val, stepAt_pose, s.2.1.stepAt_reflect]
 
 omit [NeZero N] in
 theorem ups_flip (h : ∀ i < n, a + (i : ZMod N) ≠ y ∧ a + (i : ZMod N) + 1 ≠ y) (s : Shape N) :
     ups a n (s.flip y) = ups a n s := by
   refine filter_congr fun i hi ↦ ?_
   obtain ⟨h1, h2⟩ := h i (mem_range.1 hi)
-  rw [flip_val, rise_pose, rise_reflect_of_ne h1 h2]
+  rw [flip_val, stepAt_pose, stepAt_reflect_of_ne h1 h2]
 
 /-- All steps outside the window have the same mean together with a function of the window. -/
-theorem sum_mul_rise_eq (a : ZMod N) (g : Finset ℕ → ℝ) {m : ℕ} (hm : n ≤ m) (hN : m < N) :
-    ∑ s : Shape N, g (ups a n s) * (rise (a + (m : ZMod N)) s.1 : ℝ) =
-      ∑ s : Shape N, g (ups a n s) * (rise (a + (n : ZMod N)) s.1 : ℝ) := by
+theorem sum_mul_stepAt_eq (a : ZMod N) (g : Finset ℕ → ℝ) {m : ℕ} (hm : n ≤ m) (hN : m < N) :
+    ∑ s : Shape N, g (ups a n s) * (stepAt (a + (m : ZMod N)) s.1 : ℝ) =
+      ∑ s : Shape N, g (ups a n s) * (stepAt (a + (n : ZMod N)) s.1 : ℝ) := by
   induction m, hm using Nat.le_induction with
   | base => rfl
   | succ m hm ih =>
@@ -72,7 +73,7 @@ theorem sum_mul_rise_eq (a : ZMod N) (g : Finset ℕ → ℝ) {m : ℕ} (hm : n 
       push_cast
       ring
     rw [← ih (by omega), e]
-    refine sum_mul_rise_next (G := fun s ↦ g (ups a n s)) fun s ↦ congrArg g (ups_flip ?_ s)
+    refine sum_mul_stepAt_next (G := fun s ↦ g (ups a n s)) fun s ↦ congrArg g (ups_flip ?_ s)
     intro i hi
     constructor
     · intro k
@@ -85,8 +86,8 @@ theorem sum_mul_rise_eq (a : ZMod N) (g : Finset ℕ → ℝ) {m : ℕ} (hm : n 
 
 theorem sum_around (a : ZMod N) (F : ZMod N → ℝ) :
     ∑ j, F j = ∑ m ∈ range N, F (a + (m : ZMod N)) := by
-  refine (sum_nbij (fun m : ℕ ↦ a + (m : ZMod N)) (fun m _ ↦ mem_univ _) (fun m hm m' hm' e ↦ ?_)
-    (fun j _ ↦ ?_) fun m _ ↦ rfl).symm
+  refine (sum_nbij (fun m : ℕ ↦ a + (m : ZMod N)) (fun _ _ ↦ mem_univ _) (fun m hm m' hm' e ↦ ?_)
+    (fun j _ ↦ ?_) fun _ _ ↦ rfl).symm
   · have e' : a + (m : ZMod N) = a + (m' : ZMod N) := e
     exact natCast_inj_of_lt (mem_range.1 (mem_coe.1 hm)) (mem_range.1 (mem_coe.1 hm'))
       (add_left_cancel e')
@@ -94,37 +95,37 @@ theorem sum_around (a : ZMod N) (F : ZMod N → ℝ) :
     exact ⟨m, mem_coe.2 (mem_range.2 hm), e⟩
 
 /-- A step outside the window is almost independent of the window. -/
-theorem abs_sum_mul_rise_le (a : ZMod N) {g : Finset ℕ → ℝ} {B : ℝ} (hg : ∀ A, |g A| ≤ B)
+theorem abs_sum_mul_stepAt_le (a : ZMod N) {g : Finset ℕ → ℝ} {B : ℝ} (hg : ∀ A, |g A| ≤ B)
     {K : ℕ} (hn : n ≤ K) (hK : K < N) :
-    |∑ s : Shape N, g (ups a n s) * (rise (a + (n : ZMod N)) s.1 : ℝ)| ≤
+    |∑ s : Shape N, g (ups a n s) * (stepAt (a + (n : ZMod N)) s.1 : ℝ)| ≤
       Fintype.card (Shape N) * B * (K / (N - K)) := by
   obtain ⟨Q, hQ⟩ : ∃ Q : ZMod N → ℝ, ∀ j, Q j =
-      ∑ s : Shape N, g (ups a n s) * (rise j s.1 : ℝ) := ⟨_, fun _ ↦ rfl⟩
+      ∑ s : Shape N, g (ups a n s) * (stepAt j s.1 : ℝ) := ⟨_, fun _ ↦ rfl⟩
   have hB : 0 ≤ B := (abs_nonneg _).trans (hg ∅)
   have hM : (0 : ℝ) ≤ Fintype.card (Shape N) := Nat.cast_nonneg _
   have b1 : ∀ j, |Q j| ≤ Fintype.card (Shape N) * B := fun j ↦ by
     rw [hQ]
     refine (abs_sum_le_sum_abs _ _).trans ((sum_le_sum (g := fun _ ↦ B) fun s _ ↦ ?_).trans
       (le_of_eq ?_))
-    · rw [abs_mul, abs_rise, mul_one]
+    · rw [abs_mul, abs_stepAt, mul_one]
       exact hg _
     · rw [sum_const, card_univ, nsmul_eq_mul]
   have k1 : ∑ j, Q j = 0 := by
     rw [sum_congr rfl fun j _ ↦ hQ j, sum_comm]
     refine sum_eq_zero fun s _ ↦ ?_
     have e : ∑ j, s.1 (j + 1) = ∑ j, s.1 j := Equiv.sum_comp (Equiv.addRight (1 : ZMod N)) s.1
-    have e2 : ∑ j, rise j s.1 = 0 := by
-      unfold rise
+    have e2 : ∑ j, stepAt j s.1 = 0 := by
+      unfold stepAt
       rw [sum_sub_distrib, e, sub_self]
     rw [← mul_sum, ← Int.cast_sum, e2, Int.cast_zero, mul_zero]
   have k2 : ∀ m ∈ Ico n N, Q (a + (m : ZMod N)) = Q (a + (n : ZMod N)) := fun m hm ↦ by
     rw [hQ, hQ]
-    exact sum_mul_rise_eq a g (mem_Ico.1 hm).1 (mem_Ico.1 hm).2
+    exact sum_mul_stepAt_eq a g (mem_Ico.1 hm).1 (mem_Ico.1 hm).2
   rw [sum_around a, ← sum_range_add_sum_Ico _ (hn.trans hK.le), sum_congr rfl k2, sum_const,
     Nat.card_Ico, nsmul_eq_mul, Nat.cast_sub (hn.trans hK.le)] at k1
   have k3 : |∑ m ∈ range n, Q (a + (m : ZMod N))| ≤ n * (Fintype.card (Shape N) * B) := by
     refine (abs_sum_le_sum_abs _ _).trans ((sum_le_sum (g := fun _ ↦
-      (Fintype.card (Shape N) * B : ℝ)) fun m _ ↦ b1 _).trans (le_of_eq ?_))
+      (Fintype.card (Shape N) * B : ℝ)) fun _ _ ↦ b1 _).trans (le_of_eq ?_))
     rw [sum_const, card_range, nsmul_eq_mul]
   have hK' : (0 : ℝ) < N - K := sub_pos.2 (Nat.cast_lt.2 hK)
   have hn' : (n : ℝ) ≤ K := Nat.cast_le.2 hn
@@ -144,7 +145,7 @@ theorem abs_sum_mul_rise_le (a : ZMod N) {g : Finset ℕ → ℝ} {B : ℝ} (hg 
 
 omit [NeZero N] in
 theorem ups_succ (a : ZMod N) (n : ℕ) (s : Shape N) : ups a (n + 1) s =
-    if rise (a + (n : ZMod N)) s.1 = 1 then insert n (ups a n s) else ups a n s := by
+    if stepAt (a + (n : ZMod N)) s.1 = 1 then insert n (ups a n s) else ups a n s := by
   unfold ups
   rw [range_add_one, filter_insert]
 
@@ -169,7 +170,7 @@ theorem sum_ups_close (a : ZMod N) {B : ℝ} {K : ℕ} (hK : K < N) (hn : n ≤ 
       exact hf _
     have h0 := ih (by omega) hf
     have h1 := ih (by omega) b1
-    have h2 := abs_sum_mul_rise_le (n := n) a (g := fun A ↦ f₁ A - f A) (B := 2 * B)
+    have h2 := abs_sum_mul_stepAt_le (n := n) a (g := fun A ↦ f₁ A - f A) (B := 2 * B)
       (fun A ↦ by
         have c0 := abs_le.1 (hf A)
         have c1 := abs_le.1 (b1 A)
@@ -178,19 +179,19 @@ theorem sum_ups_close (a : ZMod N) {B : ℝ} {K : ℕ} (hK : K < N) (hn : n ≤ 
         2 * (Fintype.card (Shape N) * B * (K / (N - K))) := by ring
     rw [e4] at h2
     have e1 : ∀ s : Shape N, f (ups a (n + 1) s) = (f (ups a n s) + f₁ (ups a n s)) / 2 +
-        (f₁ (ups a n s) - f (ups a n s)) * (rise (a + (n : ZMod N)) s.1 : ℝ) / 2 := by
+        (f₁ (ups a n s) - f (ups a n s)) * (stepAt (a + (n : ZMod N)) s.1 : ℝ) / 2 := by
       intro s
       rw [ups_succ, hf₁]
-      rcases rise_cases s (a + (n : ZMod N)) with e | e
+      rcases stepAt_cases s (a + (n : ZMod N)) with e | e
       · rw [if_pos e, e, Int.cast_one]
         ring
-      · have e' : ¬ rise (a + (n : ZMod N)) s.1 = 1 := by omega
+      · have e' : ¬ stepAt (a + (n : ZMod N)) s.1 = 1 := by omega
         rw [if_neg e', e, Int.cast_neg, Int.cast_one]
         ring
     have e2 : ∑ s : Shape N, f (ups a (n + 1) s) =
         (∑ s : Shape N, f (ups a n s) + ∑ s : Shape N, f₁ (ups a n s)) / 2 +
           (∑ s : Shape N, (f₁ (ups a n s) - f (ups a n s)) *
-            (rise (a + (n : ZMod N)) s.1 : ℝ)) / 2 := by
+            (stepAt (a + (n : ZMod N)) s.1 : ℝ)) / 2 := by
       rw [sum_congr rfl fun s _ ↦ e1 s, sum_add_distrib, ← sum_div, ← sum_div, sum_add_distrib]
     have e3 : coin (fun _ ↦ (1 / 2 : ℝ)) (n + 1) f =
         (coin (fun _ ↦ 1 / 2) n f + coin (fun _ ↦ 1 / 2) n f₁) / 2 := by

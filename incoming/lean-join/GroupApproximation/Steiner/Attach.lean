@@ -240,11 +240,16 @@ theorem steiner_attach (L K : DirCx) (hL : L.Good) (hK : K.Good) (i : DirCx.Incl
       exact h2
 
 /-- If `b` occurs once in an arrow of its own dimension, then this arrow is built from the atom of
-`b` by composing with arrows that don't contain `b`. -/
+`b` by composing with arrows that don't contain `b`. In its own dimension an arrow has the same
+source and target values, so it doesn't matter for which `e` the value 1 is given. -/
 theorem steiner_once (L K : DirCx) (hL : L.Good) (hK : K.Good) (i : DirCx.Incl L K) (b : K.B)
     (hb : ∀ a, a ∈ Set.range i.toFun ↔ a ≠ b) (x : K.Cell) (hx : K.cat.HasDim (K.dim b) x)
-    (h1 : x.x true b = 1) :
+    {e : Bool} (h1 : x.x e b = 1) :
     NUCat.Once (i.functor hL hK) (DirCx.atom hK b) x := by
+  have h1' : x.x true b = 1 := by
+    cases e
+    · exact (x.flat (DirCx.hasDim_iff.1 hx).1 rfl).trans h1
+    · exact h1
   have key : ∀ x, K.cat.Gen (DirCx.atom hK) x → (∀ e c, K.dim b < K.dim c → x.x e c = 0) →
       x.x true b = 1 → NUCat.Once (i.functor hL hK) (DirCx.atom hK b) x := by
     intro x hg
@@ -299,6 +304,6 @@ theorem steiner_once (L K : DirCx) (hL : L.Good) (hK : K.Good) (i : DirCx.Incl L
         have h5 := h4.unique h3
         rw [h5] at h0 h2 ⊢
         exact ihz h0 h2
-  exact key x (DirCx.gen_atoms hK x) (DirCx.hasDim_iff.1 hx).1 h1
+  exact key x (DirCx.gen_atoms hK x) (DirCx.hasDim_iff.1 hx).1 h1'
 
 end Simpson

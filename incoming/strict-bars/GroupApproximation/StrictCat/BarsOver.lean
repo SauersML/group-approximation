@@ -63,34 +63,6 @@ theorem val_mul {k : ℕ} (hk : k < n) {x y : E.carrier} (h : E.str.tgt k x = E.
 
 end NUCat
 
-/-! ## The value of an arrow -/
-
-section Value
-
-variable {A : Type u} [AddCommGroup A]
-
-/-- The value of what stands at a place whose unstarred 3-cell has the value `r`. -/
-def St.value (r : A) : St → A
-  | .a => r
-  | _ => 0
-
-/-- The value of what stands in a column, with `r` at the lower and `s` at the upper place. -/
-def Col.value (r s : A) : Col → A
-  | .e _ => 0
-  | .lo x => x.value r
-  | .hi y => y.value s
-  | .both x y => x.value r + y.value s
-
-/-- The sum of the values of the 3-cells in an arrow without a bar, if `a1`, `a3` have the value `v`
-and `b2`, `b4` the value `w`. For arrows with a bar it is not used. -/
-def Arr.value (v w : A) : Arr → A
-  | .L c => c.value v w
-  | .R d => d.value w v
-  | .LR c d => c.value v w + d.value w v
-  | _ => 0
-
-end Value
-
 open NUCat InfCat
 
 /-- **The two bars over `EM A 3`**, for two elements `v`, `w` of `A` that are killed by 2. -/

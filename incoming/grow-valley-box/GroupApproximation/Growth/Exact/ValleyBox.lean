@@ -1,3 +1,4 @@
+import GroupApproximation.Growth.Exact.FrontLift
 import GroupApproximation.Growth.Exact.ValleyEnds
 import GroupApproximation.Growth.Exact.ValleyBoxStatement
 import GroupApproximation.Growth.Rings.Rising
@@ -31,32 +32,6 @@ structure View (N : ℕ) (c p q : ℝ) (τ : Front → ℤ → ℤ) : Prop where
     p * u (τ (h.liftLeft (-N) 1)) + q * u (τ (h.liftLeft (-N) (-1))) = edge c (-N) 1 u (τ h)
   right : ∀ ⦃u : (ℤ → ℤ) → ℝ⦄, Inside N u → ∀ h : Front,
     p * u (τ (h.liftRight N 1)) + q * u (τ (h.liftRight N (-1))) = edge c N (-1) u (τ h)
-
-theorem lift_front (h : Front) (y : ℤ) : lift y h.1 = (h.up y).1 := by
-  funext s
-  have h1 := h.step y
-  have h2 := h.step_left y
-  rw [Front.up_apply]
-  unfold lift
-  by_cases e : h (y - 1) = h (y + 1)
-  · rw [if_pos e, update_apply]
-    have e' : s = y → h s = h y := fun i ↦ by rw [i]
-    unfold Front.Valley
-    split_ifs <;> omega
-  · rw [if_neg e, if_neg (by rintro ⟨⟨i, j⟩, -⟩; exact e (j.trans i.symm))]
-
-theorem drop_front (h : Front) (y : ℤ) : drop y h.1 = (h.down y).1 := by
-  funext s
-  have h1 := h.step y
-  have h2 := h.step_left y
-  rw [Front.down_apply]
-  unfold drop
-  by_cases e : h (y - 1) = h (y + 1)
-  · rw [if_pos e, update_apply]
-    have e' : s = y → h s = h y := fun i ↦ by rw [i]
-    unfold Front.Peak
-    split_ifs <;> omega
-  · rw [if_neg e, if_neg (by rintro ⟨⟨i, j⟩, -⟩; exact e (j.trans i.symm))]
 
 theorem lift_opp (h : Front) (y : ℤ) : (lift y fun s ↦ -h s) = fun s ↦ -h.down y s := by
   funext s

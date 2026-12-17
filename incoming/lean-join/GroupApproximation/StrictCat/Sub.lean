@@ -81,7 +81,7 @@ def sub (K : DirCx) (S : K.B → Prop) [DecidablePred S] (hS : K.Closed S) : Dir
       rw [hS.d_eq_zero c.2 hb, zero_mul]
     exact (sum_part (fun b => K.d c.1 b * K.d b a.1) h).trans (K.bd_bd c.1 a.1)
   aug b hb := by
-    have h (e : Bool) := sum_part (K.bd e b.1) fun a ha => hS.bd_eq_zero e b.2 ha
+    have h (e : Bool) := sum_part (S := S) (K.bd e b.1) fun a ha => hS.bd_eq_zero e b.2 ha
     exact (h true).trans ((K.aug b.1 hb).trans (h false).symm)
 
 section Sub

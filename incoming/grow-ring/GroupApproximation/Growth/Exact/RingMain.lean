@@ -426,11 +426,11 @@ theorem Shape.spin_spin (x : ZMod N) (s : Shape N) : (s.spin x).spin x = s := by
 /-- The start value of `cross` is the second moment for the asymmetry `c`. -/
 theorem cross_start (c T k : ℝ) (x : ZMod N) :
     cross (surface (0 : ZMod N)) (surface x) (fun s : Shape N ↦ (s.1 x : ℝ)) c T k 0 =
-      ∑ s : Shape N, (exclusion N c).semi T (fun h ↦ ((h x : ℝ) - k) ^ 2) s.1 := by
+      ∑ s : Shape N, (ringRule N c).semi T (fun h ↦ ((h x : ℝ) - k) ^ 2) s.1 := by
   rw [cross_zero]
   refine Eq.trans (sum_congr rfl fun s _ ↦ ?_) (Equiv.sum_comp (Function.Involutive.toPerm
     (Shape.spin x) (Shape.spin_spin x)) fun s : Shape N ↦
-      (exclusion N c).semi T (fun h ↦ ((h x : ℝ) - k) ^ 2) s.1)
+      (ringRule N c).semi T (fun h ↦ ((h x : ℝ) - k) ^ 2) s.1)
   have p1 : c + (1 + c) = 1 + 2 * c := by ring
   have p2 : c - (1 + c) = ((-1 : ℤ) : ℝ) := by
     push_cast
@@ -450,7 +450,7 @@ theorem cross_start (c T k : ℝ) (x : ZMod N) :
 /-- The end value of `cross` is the second moment for the asymmetry `0`. -/
 theorem cross_finish (c T k : ℝ) (x : ZMod N) :
     cross (surface (0 : ZMod N)) (surface x) (fun s : Shape N ↦ (s.1 x : ℝ)) c T k T =
-      ∑ s : Shape N, (exclusion N 0).semi T (fun h ↦ ((h x : ℝ) - k) ^ 2) s.1 := by
+      ∑ s : Shape N, (ringRule N 0).semi T (fun h ↦ ((h x : ℝ) - k) ^ 2) s.1 := by
   rw [cross_end]
   refine sum_congr rfl fun s _ ↦ ?_
   have p3 : (1 : ℝ) + 0 = 1 + 2 * 0 := by ring

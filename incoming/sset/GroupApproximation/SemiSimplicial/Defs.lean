@@ -10,8 +10,7 @@ import Mathlib.CategoryTheory.Yoneda
 # Semi-simplicial sets: boundaries, horns, Kan complexes, trivial fibrations
 
 Definitions only, and the few facts that show that they say what they should. The semi-simplex
-category, subfunctors and lifting properties are Mathlib's. The notions are those of
-C. P. Rourke and B. J. Sanderson, *Δ-sets I: homotopy theory*, Quart. J. Math. 22 (1971).
+category, subfunctors and lifting properties are Mathlib's.
 -/
 
 set_option autoImplicit false

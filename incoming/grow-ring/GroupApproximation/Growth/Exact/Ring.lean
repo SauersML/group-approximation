@@ -272,7 +272,7 @@ theorem seenFrom [NeZero N] (x : ZMod N) :
 /-- Functions that grow at most exponentially with the greatest height are tame. -/
 theorem tame_of_growth [NeZero N] (c : ℝ) {f : (ZMod N → ℤ) → ℝ} {a b : ℝ} (ha : 0 ≤ a)
     (hf : ∀ (h : ZMod N → ℤ) (K : ℤ), 0 ≤ K → (∀ r, -K ≤ h r ∧ h r ≤ K) →
-      |f h| ≤ a * Real.exp (b * K)) : (exclusion N c).Tame f := by
+      |f h| ≤ a * Real.exp (b * K)) : (ringRule N c).Tame f := by
   refine tame_of_size (S := fun (h : ZMod N → ℤ) K ↦ ∀ r, -K ≤ h r ∧ h r ≤ K) (fun h ↦ ?_)
     (fun i h K hK hh r ↦ ?_) ha hf
   · exact ⟨∑ r, |h r|, sum_nonneg fun _ _ ↦ abs_nonneg _, fun r ↦ abs_le.1
@@ -310,13 +310,13 @@ theorem tame_of_growth [NeZero N] (c : ℝ) {f : (ZMod N → ℤ) → ℝ} {a b 
 
 /-- Functions of the height at one site that grow at most exponentially are tame. -/
 theorem tame_loops [NeZero N] (c : ℝ) (x : ZMod N) {f : ℤ → ℝ} (hf : Mild f) :
-    (exclusion N c).Tame fun h ↦ f (h x) := by
+    (ringRule N c).Tame fun h ↦ f (h x) := by
   obtain ⟨a, b, ha, hf⟩ := hf
   exact tame_of_growth c ha fun h K hK hh ↦ hf _ K hK (hh x).1 (hh x).2
 
 /-- The generator of the process on a closed path. -/
 theorem gen_loop [NeZero N] (hh : IsLoop h) (c : ℝ) (g : (ZMod N → ℤ) → ℝ) :
-    (exclusion N c).gen g h =
+    (ringRule N c).gen g h =
       ∑ y, ((1 + 2 * c) / 2 + 1 / 2 * (bend y h : ℝ)) * (g (reflect y h) - g h) := by
   rw [gen_apply, Fintype.sum_sum_type, ← sum_add_distrib]
   refine sum_congr rfl fun y _ ↦ ?_
@@ -359,7 +359,7 @@ def place (σ : ℤ) (x : ZMod N) (w : Shape N × ℤ) : ZMod N → ℤ :=
 theorem gen_place [NeZero N] (hσ : σ = 1 ∨ σ = -1) {p q : ℝ} (hp : p + q = 1 + 2 * c)
     (hd : p - q = σ) (x : ZMod N) (g : (ZMod N → ℤ) → ℝ) (w : Shape N × ℤ) :
     ((surface x).rule p q).gen (fun w ↦ g (place σ x w)) w =
-      (exclusion N c).gen g (place σ x w) := by
+      (ringRule N c).gen g (place σ x w) := by
   obtain ⟨s, v⟩ := w
   refine ((surface x).gen_rule p q (fun w ↦ g (place σ x w)) s v).trans (Eq.trans ?_
     (gen_loop (s.2.1.pose hσ (σ * (v - s.1 x))) c g).symm)
@@ -385,7 +385,7 @@ theorem gen_place [NeZero N] (hσ : σ = 1 ∨ σ = -1) {p q : ℝ} (hp : p + q 
 theorem semi_place [NeZero N] (hσ : σ = 1 ∨ σ = -1) {p q : ℝ} (hp : p + q = 1 + 2 * c)
     (hd : p - q = σ) (x : ZMod N) {f : ℤ → ℝ} (hf : Mild f) (t : ℝ) (w : Shape N × ℤ) :
     ((surface x).rule p q).semi t (fun w ↦ f w.2) w =
-      (exclusion N c).semi t (fun h ↦ f (σ * h x)) (place σ x w) := by
+      (ringRule N c).semi t (fun h ↦ f (σ * h x)) (place σ x w) := by
   have hf' : Mild fun v ↦ f (σ * v) := by
     obtain ⟨a, b, ha, hf⟩ := hf
     exact ⟨a, b, ha, fun u K hK h1 h2 ↦ hf _ K hK (by rcases hσ with rfl | rfl <;> omega)
@@ -407,7 +407,7 @@ theorem semi_place [NeZero N] (hσ : σ = 1 ∨ σ = -1) {p q : ℝ} (hp : p + q
 
 /-- The mean height at the site `x` at time `t`, as a function of the start. -/
 noncomputable def level [NeZero N] (c t : ℝ) (x : ZMod N) (h : ZMod N → ℤ) : ℝ :=
-  (exclusion N c).semi t (fun h ↦ (h x : ℝ)) h
+  (ringRule N c).semi t (fun h ↦ (h x : ℝ)) h
 
 theorem place_shape (hh : IsLoop h) (σ : ℤ) (x : ZMod N) :
     place σ x (hh.shape, h x) = pose σ 0 h := by
@@ -447,7 +447,7 @@ theorem diff_mean [NeZero N] (hσ : σ = 1 ∨ σ = -1) {p q : ℝ} (hp : p + q 
 theorem square_shape [NeZero N] (hσ : σ = 1 ∨ σ = -1) {p q : ℝ} (hp : p + q = 1 + 2 * c)
     (hd : p - q = σ) (s : Shape N) (x : ZMod N) (k t : ℝ) :
     (surface x).square p q (k - s.1 x) t s =
-      (exclusion N c).semi t (fun h ↦ (((σ * h x : ℤ) : ℝ) - k) ^ 2) (pose σ 0 s.1) := by
+      (ringRule N c).semi t (fun h ↦ (((σ * h x : ℤ) : ℝ) - k) ^ 2) (pose σ 0 s.1) := by
   have h1 := semi_place hσ hp hd x (mild_sq k) t (s, s.1 x)
   have h2 : place σ x (s, s.1 x) = pose σ 0 s.1 := by
     funext z
@@ -484,8 +484,8 @@ theorem update_about (m y : ZMod N) (κ v : ℤ) (h : ZMod N → ℤ) :
 
 /-- The process does not see the symmetry. -/
 theorem semi_about [NeZero N] (m : ZMod N) (κ : ℤ) (c t : ℝ) (f : (ZMod N → ℤ) → ℝ)
-    (h : ZMod N → ℤ) : (exclusion N c).semi t f (about m κ h) =
-      (exclusion N c).semi t (fun h ↦ f (about m κ h)) h := by
+    (h : ZMod N → ℤ) : (ringRule N c).semi t f (about m κ h) =
+      (ringRule N c).semi t (fun h ↦ f (about m κ h)) h := by
   have key : ∀ (y : ZMod N) (v : ℤ) (h : ZMod N → ℤ),
       (if about m κ h (m - y - 1) = about m κ h (m - y + 1) then
         update (about m κ h) (m - y) (about m κ h (m - y + 1) + v) else about m κ h) =
@@ -518,7 +518,7 @@ theorem level_about [NeZero N] (m : ZMod N) (κ : ℤ) (c t : ℝ) (x : ZMod N) 
   have e : (fun h : ZMod N → ℤ ↦ ((about m κ h x : ℤ) : ℝ)) =
       fun h ↦ (h (m - x) : ℝ) + (κ : ℝ) := funext fun h ↦ Int.cast_add _ _
   refine (semi_about m κ c t (fun h ↦ (h x : ℝ)) h).trans ?_
-  change (exclusion N c).semi t (fun h ↦ ((about m κ h x : ℤ) : ℝ)) h = _
+  change (ringRule N c).semi t (fun h ↦ ((about m κ h x : ℤ) : ℝ)) h = _
   rw [e, semi_add_fun (tame_loops c (m - x) mild_id) (tame_const _), semi_const]
   rfl
 
