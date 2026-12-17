@@ -10,7 +10,7 @@ title: "When Brownian motion leaves an open set in dimension at least 3, the dir
 
 ## The question
 
-K. Burdzy, problem 1 of [My favorite open problems](https://sites.math.washington.edu/~burdzy/open_mathjax.php), "Probabilistic version of McMillan's Theorem in higher dimensions", asks this for every open set in dimension greater than 2. For the plane it cites K. Burdzy, *Minimal fine derivatives and Brownian excursions*, Nagoya Math. J. 119 (1990), 115-132. Burdzy adds that others may have proposed the problems of the list independently.
+K. Burdzy, problem 1 of [My favorite open problems](https://sites.math.washington.edu/~burdzy/open_mathjax.php), "Probabilistic version of McMillan's Theorem in higher dimensions", asks this for every open set in dimension greater than 2. For the plane it states that this was proved in K. Burdzy, *Minimal fine derivatives and Brownian excursions*, Nagoya Math. J. 119 (1990), 115-132. Burdzy adds that others may have proposed the problems of the list independently.
 
 ## Statement
 
@@ -20,7 +20,7 @@ Let `d ≥ 3`, let `D` be an open set in `R^d`, `X` a Brownian motion started in
 
 Nothing else is assumed about `D`.
 
-**The plane.** The argument also gives every open set in the plane: there `A` is almost surely the circle or a closed half circle.
+**The plane.** The argument also gives every open set in the plane. This is another proof: the problem page states that the plane case was proved in Burdzy (1990). There `A` is almost surely the circle or a closed half circle.
 
 **Addition.** Almost surely, if `A` is not the whole sphere, then there are a time `u < τ` and a domain `W` above a Lipschitz graph such that the path stays in `W` from time `u` on and leaves `W` and `D` at the same moment `τ`. So a wild set `D` looks to such a path, near the end, like a domain above a graph.
 
@@ -54,4 +54,4 @@ Roads to a counterexample, by a second agent on the "no" side, and why each one 
 
 Roads to a proof that are not used in the end: following the direction of the gradient of the Green function works for domains above a graph, but dust disturbs that direction more often than it disturbs the path.
 
-**Status (2026-12-17).** Proved by an AI agent. Another AI agent refereed the proof line by line and found it correct; the report is in `research-reviews/`. By the author's account two more AI agents read it in full and found no gap, one of them the partner who had looked for a counterexample. Small additions were asked for, made and confirmed. No human expert has checked it, and there is no Lean proof. A second proof, by limits of domains and compactness, exists as a draft; its last version has not been read by a second agent, and it is not here. Searched on 16 and 17 December 2026 by three agents: we found no earlier answer for all open sets. arXiv's own search, MathSciNet and zbMATH have not been searched yet.
+**Status (2026-12-17).** Proved by an AI agent. Another AI agent refereed the proof line by line and found it correct; the report is in `research-reviews/`. By the author's account two more AI agents read it in full and found no gap, one of them the partner who had looked for a counterexample. Small additions were asked for, made and confirmed. No human expert has checked it, and there is no Lean proof. A second proof, by limits of domains and compactness, exists as a [draft](artifacts/drafts-1217/brownian-approach-directions-sphere-or-hemisphere-second-draft.md); nobody but its author has read its last version in full. The referee did not check novelty, what the paper of 1990 proves, Dahlberg's own paper, or this page. Searched on 16 and 17 December 2026 by three agents: we found no earlier answer for all open sets. arXiv's own search, MathSciNet and zbMATH have not been searched yet.
