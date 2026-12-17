@@ -149,11 +149,26 @@ sources:
       Borsuk's problem, Summa Brasil. Math. 3 (1952), 13-20, is about it according to J. de Groot, Canad. J.
       Math. 9 (1957), 291-297, p. 292. E. Sasiada, Negative solution of I. Kaplansky's first test problem for
       abelian groups and a problem of K. Borsuk concerning cohomology groups, Bull. Acad. Polon. Sci. 9
-      (1961), 331-334, is about it by its title. Neither was opened. The thesis of C. E. Robinson (A
-      Generalization of Retracts, University of Alabama, 1962), Example 2.15, has two compact metric spaces
-      of different homotopy type that are retracts of each other: the product of countably many figure
-      eights, and the product of that space with a circle. They are not ANRs. We know the example from
-      extracts of the thesis, which was not opened.
+      (1961), 331-334, is about it by its title. Neither was opened.
+
+  - title: On homotopy type and deformation retracts
+    authors: [R. H. Fox]
+    year: 1943
+    type: paper
+    location: "Ann. of Math. 44 (1943), 40-50, p. 43"
+    relationship: background
+    note: >-
+      Page 43: "It may happen, even for compact ANR-sets A and B, that no map of A into B has a 2-sided
+      inverse although maps of A into B can be found with either right or left inverses." Inverses are meant
+      up to homotopy. The example is the product of countably many figure eights, and the product of that
+      space with a circle. Each is a retract of the other, and their fundamental groups differ. The two spaces
+      are not ANRs in the sense used here, because their fundamental groups are uncountable and that of a
+      compact ANR is finitely presented. So the example does not answer the question for ANRs. For "ANR-sets"
+      Fox refers to N. Aronszajn and K. Borsuk, Fund. Math. 18 (1932), 193-197, Theorem 6, which is about
+      products of absolute retracts. For compact metric spaces in general the example gives the answer no,
+      before the question was asked. We know of no source that discusses this point. C. E.
+      Robinson, A Generalization of Retracts, thesis, University of Alabama, 1962, Example 2.15, gives the
+      example again, with credit to Fox. The three works were read.
 
   - title: Remark on spaces dominated by manifolds
     authors: [I. Berstein, T. Ganea]
@@ -487,5 +502,5 @@ acknowledgements: >-
   Hartman and J. Mycielski for spaces of step functions, and K. Borsuk, J. Leray and A. Weil for the nerve
   theorem; J. M. Tyrer Jones, D. Meier and R. Hirshon for groups isomorphic to their squares, and G.
   Baumslag and C. F. Miller for one that maps onto its square; I. Berstein, T. Ganea, S. Kwasik, T. E.
-  Stewart and C. E. Robinson for the cases known before, and W. T. Gowers for the same question on Banach spaces. Built on
+  Stewart, R. H. Fox and C. E. Robinson for the cases known before, and W. T. Gowers for the same question on Banach spaces. Built on
   Lean 4 and Mathlib, with the work of all their contributors. We claim no approval by anybody cited here.

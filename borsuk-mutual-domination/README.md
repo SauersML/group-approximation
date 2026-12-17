@@ -28,8 +28,20 @@ Next to it stands a question posed by M. Moron, published by J. M. Sanjurjo in *
 to Borsuk's question is yes (arXiv:1411.1032, p. 2), so two is the smallest possible dimension.
 
 The two questions of 1946, as Ganea quotes them, are about ANRs and do not ask for compactness. With ANRs that are not compact T. E.
-Stewart gave the answer no in 1958 (*On R-equivalent spaces*; see arXiv:1410.5465, Remark 3.11). For compact ANRs the answer to both is
-no as well. This follows from the construction by a short argument that is not in Lean (see Scope).
+Stewart gave the answer no in 1958 (*On R-equivalent spaces*); we know this only from arXiv:1410.5465, Remark 3.11. For compact ANRs the
+answer to both is no as well. This follows from the construction by a short argument that is not in Lean (see Scope).
+
+**An example of 1943.** Before Borsuk asked, R. H. Fox wrote (*On homotopy type and deformation retracts*, Ann. of Math. 44 (1943),
+40-50, p. 43):
+
+> "It may happen, even for compact ANR-sets A and B, that no map of A into B has a 2-sided inverse although maps of A into B can be
+> found with either right or left inverses."
+
+Inverses are meant up to homotopy. The example there is the product of countably many figure eights, and the product of that space with a
+circle. Each is a retract of the other, and their fundamental groups differ. These two spaces are not ANRs in the sense used here, because
+their fundamental groups are uncountable and that of a compact ANR is finitely presented. So the example does not answer the question for
+ANRs. For compact metric spaces in general it gives the answer no, before the question was asked. We know of no source that discusses this
+point. For polyhedra Borsuk still calls the question open in 1980.
 
 **Why it is interesting.** For sets there is the theorem of Cantor and Bernstein: if each of two sets fits into the other, they have
 the same size. Borsuk asks for the same in topology, where "fits into" means "is a retract up to homotopy". It holds for closed
@@ -112,10 +124,10 @@ more than half of the formal proof.
   and H. Hopf 1931 for the group theory). For polyhedra whose fundamental group is polycyclic-by-finite: D. Kołodziejczyk
   ([2005](https://doi.org/10.1016/j.topol.2003.09.016)); see also arXiv:1410.5465, Corollary 1.3. In dimension two D. Kołodziejczyk showed
   in 2016 and 2018 that a condition on the fundamental group is enough.
-- **Outside compact ANRs** the answer "no" was known. T. E. Stewart (1958) has ANRs that are not compact. The thesis of C. E. Robinson
-  (*A Generalization of Retracts*, University of Alabama, 1962, Example 2.15) has two compact spaces that are retracts of each other and
-  differ in their fundamental groups: the product of countably many figure eights, and the product of that space with a circle. They are
-  not ANRs. Komendarczyk, Kwasik and Rosicki construct compact continua that are not ANRs either (arXiv:1410.5465, Theorem 3.5).
+- **Outside compact ANRs** the answer "no" was known. T. E. Stewart (1958) has ANRs that are not compact. The earliest compact example
+  that we know is the one of R. H. Fox (1943) described above. C. E. Robinson's thesis (*A Generalization of Retracts*, University of
+  Alabama, 1962, Example 2.15) gives it again, with credit to Fox. Other compact continua that are not ANRs are in arXiv:1410.5465,
+  Theorem 3.5, by Komendarczyk, Kwasik and Rosicki.
 - **The group `G`.** The first finitely presented group `G ≅ G × G ≠ 1` that we know is due to W. Ji and J. Yang (14 December 2026,
   [doi:10.13140/RG.2.2.26320.14080](https://doi.org/10.13140/RG.2.2.26320.14080)). The one used here is another one. Finitely generated
   ones are due to J. M. Tyrer Jones (1974) and D. Meier (1982), and R. Hirshon and D. Meier (1992) called the finitely presented case
@@ -131,7 +143,7 @@ more than half of the formal proof.
 - **What is added here:** the group `U`, the step from groups to spaces without finite classifying spaces, dimension two, and the formal
   proof. No earlier answer to Borsuk's or to Moron's question was found; `formalization.yaml` says what was searched and what was not.
 
-Borsuk's book, the lists of 1949, 1981 and 2007, Robinson's thesis, the papers of West, Stewart, Berstein and Ganea, Gowers, Kwasik, Tyrer Jones, Meier (1982),
+Borsuk's book, the lists of 1949, 1981 and 2007, the papers of West, Stewart, Berstein and Ganea, Gowers, Kwasik, Tyrer Jones, Meier (1982),
 Baumslag and Miller, and Krstić and McCool, and Kołodziejczyk's of 2005 and 2016 were not opened; they are cited after abstracts, extracts,
 reviews or papers that quote them. We claim no approval by anybody cited here.
 
