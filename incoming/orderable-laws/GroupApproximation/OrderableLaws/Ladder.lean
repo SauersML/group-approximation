@@ -42,6 +42,10 @@ theorem mem_fixer {g : X ≃o X} {x : X} : g ∈ fixer x ↔ g x = x := Iff.rfl
 
 theorem inv_fix {g : X ≃o X} {x : X} (h : g x = x) : g⁻¹ x = x := (fixer x).inv_mem h
 
+theorem pow_zero_apply (f : X ≃o X) (x : X) : (f ^ 0) x = x := by
+  rw [pow_zero]
+  rfl
+
 theorem exists_pow_gt {f : X ≃o X} {a b : X} (ha : a < f a) (hno : ∀ t, a ≤ t → t ≤ b → f t ≠ t) :
     ∃ N : ℕ, ∀ n, N ≤ n → b < (f ^ n) a := by
   have hs : ∀ n : ℕ, (f ^ (n + 1)) a = f ((f ^ n) a) := fun n => by rw [pow_succ', RelIso.mul_apply]
@@ -62,7 +66,7 @@ theorem exists_pow_gt {f : X ≃o X} {a b : X} (ha : a < f a) (hno : ∀ t, a �
     · refine iSup_le fun n => le_trans (hle n) ?_
       rw [hs n]
       exact le_iSup (fun n : ℕ => f ((f ^ n) a)) n
-  exact hno _ (le_iSup_of_le 0 (le_of_eq rfl)) (iSup_le hb) hfix
+  exact hno _ (le_iSup_of_le 0 (le_of_eq (pow_zero_apply f a).symm)) (iSup_le hb) hfix
 
 theorem exists_pow_lt {f : X ≃o X} {a b : X} (hb : f b < b) (hno : ∀ t, a ≤ t → t ≤ b → f t ≠ t) :
     ∃ N : ℕ, ∀ n, N ≤ n → (f ^ n) b < a := by
@@ -84,7 +88,7 @@ theorem exists_pow_lt {f : X ≃o X} {a b : X} (hb : f b < b) (hno : ∀ t, a �
     · refine le_iInf fun n => ?_
       rw [← hs n]
       exact iInf_le (fun n : ℕ => (f ^ n) b) (n + 1)
-  exact hno _ (le_iInf ha) (iInf_le_of_le 0 (le_of_eq rfl)) hfix
+  exact hno _ (le_iInf ha) (iInf_le_of_le 0 (le_of_eq (pow_zero_apply f b))) hfix
 
 theorem push_of_lt {f : X ≃o X} {a b : X} (hab : a ≤ b) (ha : a < f a) (hno : ∀ t, a ≤ t → t ≤ b → f t ≠ t) :
     ∃ N : ℕ, ∀ k : ℤ, N ≤ k.natAbs → b < (f ^ k) a ∨ (f ^ k) b < a := by
@@ -95,7 +99,7 @@ theorem push_of_lt {f : X ≃o X} {a b : X} (hab : a ≤ b) (ha : a < f a) (hno 
       have h2 : ∀ n : ℕ, (f ^ n) b ≤ b := by
         intro n
         induction n with
-        | zero => exact le_of_eq rfl
+        | zero => exact le_of_eq (pow_zero_apply f b)
         | succ n ih =>
           rw [pow_succ, RelIso.mul_apply]
           exact le_trans ((f ^ n).monotone h.le) ih
@@ -149,15 +153,15 @@ theorem ne_of_displaced {j : X ≃o X} {u v t : X} (h : j v < u ∨ v < j u) (h1
 /-- **One element for many intervals.**  If finitely many intervals `[u i, v i]` contain no common fixed point of the group `J`, then
 one element of `J` moves each of them off itself. -/
 theorem displace (J : Subgroup (X ≃o X)) {ι : Type*} (s : Finset ι) :
-    ∀ u v : ι → X, (∀ i ∈ s, u i ≤ v i ∧ ∀ t, u i ≤ t → t ≤ v i → ∃ g ∈ J, g t ≠ t) →
+    ∀ u v : ι → X, (∀ i ∈ s, ∀ t, u i ≤ t → t ≤ v i → ∃ g ∈ J, g t ≠ t) →
       ∃ j ∈ J, ∀ i ∈ s, j (v i) < u i ∨ v i < j (u i) := by
   classical
   induction s using Finset.induction_on with
   | empty => exact fun u v _ => ⟨1, J.one_mem, fun i hi => absurd hi (Finset.notMem_empty i)⟩
-  | insert e s he ih =>
+  | insert e s _ ih =>
     intro u v h
-    obtain ⟨huv, hno⟩ := h e (Finset.mem_insert_self e s)
-    have hs : ∀ i ∈ s, u i ≤ v i ∧ ∀ t, u i ≤ t → t ≤ v i → ∃ g ∈ J, g t ≠ t :=
+    have hno := h e (Finset.mem_insert_self e s)
+    have hs : ∀ i ∈ s, ∀ t, u i ≤ t → t ≤ v i → ∃ g ∈ J, g t ≠ t :=
       fun i hi => h i (Finset.mem_insert_of_mem hi)
     -- an element that carries the interval `e` to the right
     obtain ⟨f, hf, hfu⟩ : ∃ f ∈ J, v e < f (u e) := by
@@ -174,9 +178,7 @@ theorem displace (J : Subgroup (X ≃o X)) {ι : Type*} (s : Finset ι) :
       rwa [RelIso.apply_inv_self] at h1
     -- the other intervals together with their images under `f`
     obtain ⟨g, hg, hd⟩ := ih (fun i => min (u i) (f (u i))) (fun i => max (v i) (f (v i))) (by
-      intro i hi
-      obtain ⟨h1, h2⟩ := hs i hi
-      refine ⟨le_trans (min_le_left _ _) (le_trans h1 (le_max_left _ _)), fun t ht1 ht2 => ?_⟩
+      intro i hi t ht1 ht2
       by_contra hc
       have hc' : ∀ g ∈ J, g t = t := fun g hg => not_not.1 fun h3 => hc ⟨g, hg, h3⟩
       have hft := hc' f hf
@@ -188,7 +190,7 @@ theorem displace (J : Subgroup (X ≃o X)) {ι : Type*} (s : Finset ι) :
       · have h5 := f.lt_iff_lt.2 h4
         rw [hft] at h5
         exact absurd ht2 (not_le.2 (max_lt h4 h5))
-      obtain ⟨g, hg, hgt⟩ := h2 t h3 h4
+      obtain ⟨g, hg, hgt⟩ := hs i hi t h3 h4
       exact hgt (hc' g hg))
     by_cases hA : g (f (v e)) < u e ∨ v e < g (f (u e))
     · refine ⟨g * f, J.mul_mem hg hf, fun i hi => ?_⟩
@@ -360,8 +362,7 @@ theorem walk (h : Ladder f a s M) {N : ℕ} (hN : ∀ i, 0 < i → i < M → ∀
       obtain ⟨k', hk', hkp⟩ := start x (((f i.bodd ^ N) ^ k) q)
       refine ⟨i', _, k', ?_, hp, hk', hkp, by omega, by omega⟩
       rw [hi', hi]
-      revert hb
-      cases x.1 <;> cases y.1 <;> simp
+      exact (Bool.eq_not_iff.2 hb).symm
 
 /-- **A long ladder excludes short relations.** -/
 theorem exists_pow (h : Ladder f a s M) (L : ℕ) (hL : 2 * L + 3 ≤ M) : ∃ N : ℕ, ∀ w : FreeGroup Bool, w ≠ 1 →
@@ -371,19 +372,16 @@ theorem exists_pow (h : Ladder f a s M) (L : ℕ) (hL : 2 * L + 3 ≤ M) : ∃ N
   have hne : w.toWord ≠ [] := fun e => hw (FreeGroup.toWord_eq_nil_iff.1 e)
   have hred : FreeGroup.IsReduced w.toWord := FreeGroup.isReduced_toWord
   have hev : (w.toWord.map (letter fun b => f b ^ N)).prod = 1 := by
-    rw [← hw1]
-    conv_rhs => rw [← FreeGroup.mk_toWord (x := w)]
-    rfl
+    have h1 := FreeGroup.lift_mk (f := fun b => f b ^ N) (L := w.toWord)
+    rw [FreeGroup.mk_toWord, hw1] at h1
+    exact h1.symm
   obtain ⟨x, l, hxl⟩ := List.exists_cons_of_ne_nil hne
   rw [hxl] at hred hev hwL
   rw [List.length_cons] at hwL
   obtain ⟨m, hm1, hm2, hm3⟩ : ∃ m, L < m ∧ m + L < M ∧ ((x :: l).getLast (List.cons_ne_nil x l)).1 = m.bodd := by
     by_cases h1 : ((x :: l).getLast (List.cons_ne_nil x l)).1 = (L + 1).bodd
     · exact ⟨L + 1, by omega, by omega, h1⟩
-    · refine ⟨L + 2, by omega, by omega, ?_⟩
-      rw [Nat.bodd_succ]
-      revert h1
-      cases ((x :: l).getLast (List.cons_ne_nil x l)).1 <;> cases (L + 1).bodd <;> simp
+    · exact ⟨L + 1 + 1, by omega, by omega, (Bool.eq_not_iff.2 h1).trans (Nat.bodd_succ (L + 1)).symm⟩
   obtain ⟨i, q, k, hi, hq, hk, hp, h1, h2⟩ := h.walk hN hm1 hm2 l x hred hm3 (by omega)
   rw [hev, RelIso.one_apply, ← hi] at hp
   by_cases hb : i.bodd = m.bodd
@@ -391,17 +389,13 @@ theorem exists_pow (h : Ladder f a s M) (L : ℕ) (hL : 2 * L + 3 ≤ M) : ∃ N
     rw [← hp] at hp'
     have h5 := h.index_eq (i := i') (m := m) (by omega) (by omega) hp'.1 hp'.2
     rw [h5, ← hb] at hi'
-    revert hi'
-    cases i.bodd <;> simp
+    exact Bool.eq_not_iff.1 hi' rfl
   · have hfm : f i.bodd (s m) = s m := by
       have h3 := h.fix m
-      have h4 : (!m.bodd) = i.bodd := by
-        revert hb
-        cases i.bodd <;> cases m.bodd <;> simp
-      rwa [h4] at h3
+      rwa [← Bool.eq_not_iff.2 hb] at h3
     have h5 : ((f i.bodd ^ N) ^ k) (s m) = s m := (fixer (s m)).zpow_mem ((fixer (s m)).pow_mem hfm N) k
     have h6 : s m = q := ((f i.bodd ^ N) ^ k).injective (h5.trans hp)
-    have h7 := h.index_eq (i := i) (m := m) (by omega) (by omega) (h6 ▸ hq.1) (h6 ▸ hq.2)
+    have h7 := h.index_eq (i := i) (m := m) (by omega) (by omega) (by rw [h6]; exact hq.1) (by rw [h6]; exact hq.2)
     exact hb (by rw [h7])
 
 end Ladder

@@ -30,7 +30,7 @@ theorem shift_of (k : ℤ) : shift (FreeGroup.of k) = FreeGroup.of (k + 1) := rf
 
 theorem shift_pow (n : ℕ) : (shift ^ n) (FreeGroup.of 0) = FreeGroup.of (n : ℤ) := by
   induction n with
-  | zero => rfl
+  | zero => rw [pow_zero, MulAut.one_apply, Nat.cast_zero]
   | succ n ih => rw [pow_succ', MulAut.mul_apply, ih, shift_of, Nat.cast_succ]
 
 /-- The conjugates of one letter under the powers of the other. -/
@@ -67,16 +67,16 @@ def IsLaw (L : Type*) [Group L] (w : FreeGroup ℕ) : Prop := ∀ x : ℕ → L,
 
 theorem IsLaw.two {L : Type*} [Group L] {w : FreeGroup ℕ} (h : IsLaw L w) (x : Bool → L) : FreeGroup.lift x (twoLetters w) = 1 := by
   have h1 : (FreeGroup.lift x).comp twoLetters = FreeGroup.lift fun n => FreeGroup.lift x (twoLetters (FreeGroup.of n)) :=
-    FreeGroup.ext_hom _ _ fun n => by rw [FreeGroup.lift_apply_of]; rfl
-  rw [← MonoidHom.comp_apply, h1]
-  exact h _
+    FreeGroup.ext_hom _ _ fun n => by rw [MonoidHom.comp_apply, FreeGroup.lift_apply_of]
+  exact (DFunLike.congr_fun h1 w).trans (h _)
 
 /-- A law excludes long ladders. -/
 theorem noLadder_of_law {X H : Type*} [CompleteLinearOrder X] [Group H] (φ : H →* (X ≃o X)) {w : FreeGroup ℕ} (hw : w ≠ 1)
     (h : IsLaw H w) : NoLadder φ (2 * (twoLetters w).toWord.length + 3) := by
   intro f a s hf hl
-  obtain ⟨N, hN⟩ := hl.exists_pow _ le_rfl
-  choose y hy using hf
+  obtain ⟨N, hN⟩ := hl.exists_pow (twoLetters w).toWord.length le_rfl
+  have hf' : ∀ b, ∃ y, φ y = f b := hf
+  choose y hy using hf'
   have hne : twoLetters w ≠ 1 := fun e => hw (twoLetters_injective (e.trans (map_one _).symm))
   apply hN (twoLetters w) hne le_rfl
   have h1 : FreeGroup.lift (fun b => f b ^ N) = φ.comp (FreeGroup.lift fun b => y b ^ N) :=
@@ -99,7 +99,10 @@ variable {H : Type*} [Group H] [LinearOrder H]
 
 /-- Left multiplication in a left-ordered group. -/
 def leftMul (hle : ∀ a b c : H, b ≤ c → a * b ≤ a * c) (a : H) : H ≃o H where
-  toEquiv := Equiv.mulLeft a
+  toFun x := a * x
+  invFun x := a⁻¹ * x
+  left_inv x := inv_mul_cancel_left a x
+  right_inv x := mul_inv_cancel_left a x
   map_rel_iff' := by
     intro b c
     show a * b ≤ a * c ↔ b ≤ c
@@ -170,9 +173,7 @@ theorem locallyIndicable_of_law {L : Type*} [Group L] (hL : LeftOrderable L) {w 
   refine exists_hom_int_of_leftOrderable hH hw (fun x => ?_) hg
   apply Subtype.val_injective
   have h1 : (H.subtype).comp (FreeGroup.lift x) = FreeGroup.lift fun n => (x n : L) :=
-    FreeGroup.ext_hom _ _ fun n => by rw [MonoidHom.comp_apply, FreeGroup.lift_apply_of, FreeGroup.lift_apply_of]; rfl
-  show H.subtype (FreeGroup.lift x w) = 1
-  rw [← MonoidHom.comp_apply, h1]
-  exact h _
+    FreeGroup.ext_hom _ _ fun n => (congrArg H.subtype FreeGroup.lift_apply_of).trans FreeGroup.lift_apply_of.symm
+  exact (DFunLike.congr_fun h1 w).trans (h _)
 
 end GroupApproximation.OrderableLaws

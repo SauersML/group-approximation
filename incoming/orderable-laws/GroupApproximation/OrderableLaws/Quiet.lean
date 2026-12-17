@@ -98,8 +98,8 @@ theorem exists_ladder (J : Bool → Subgroup (X ≃o X)) {x₀ : X} (hx₀ : x�
     · exact ⟨s, s, fun h => absurd h hs⟩
   choose A C hAC using hstep
   obtain ⟨s₀, hs1, hs2, hs3⟩ := hJ true x₀ hx₀
-  let s : ℕ → X := fun n => Nat.rec s₀ (fun i x => C i.bodd x) n
-  let a : ℕ → X := fun n => Nat.casesOn n s₀ fun i => A i.bodd (s i)
+  let s : ℕ → X := fun n => Nat.rec (motive := fun _ => X) s₀ (fun i x => C i.bodd x) n
+  let a : ℕ → X := fun n => Nat.casesOn (motive := fun _ => X) n s₀ fun i => A i.bodd (s i)
   have hsucc : ∀ i, s (i + 1) = C i.bodd (s i) := fun i => rfl
   have hasucc : ∀ i, a (i + 1) = A i.bodd (s i) := fun i => rfl
   have hinv : ∀ i, x₀ ≤ s i ∧ s i < ⊤ ∧ s i ∈ fixedBy (J (!i.bodd)) := by
@@ -120,16 +120,11 @@ theorem exists_ladder (J : Bool → Subgroup (X ≃o X)) {x₀ : X} (hx₀ : x�
     · exact k2.2.2.2.1 t h3 (lt_of_le_of_lt h2 k2.2.1)
   have hord : ∀ i, s i < a (i + 1) ∧ a (i + 1) < s (i + 1) := fun i =>
     ⟨(hAC i.bodd (s i) (hinv i)).1, (hAC i.bodd (s i) (hinv i)).2.1⟩
-  have hle : ∀ i, 0 < i → a i ≤ a (i + 1) := by
-    intro i hi
-    obtain ⟨r, rfl⟩ : ∃ r, i = r + 1 := ⟨i - 1, by omega⟩
-    exact (lt_trans (hord r).2 (hord (r + 1)).1).le
   have hone : ∀ b, ∃ j ∈ J b, ∀ i ∈ (Finset.range M).filter (fun i => 0 < i ∧ i.bodd = b),
       j (a (i + 1)) < a i ∨ a (i + 1) < j (a i) := by
     intro b
-    refine displace (J b) _ (fun i => a i) (fun i => a (i + 1)) fun i hi => ?_
+    refine displace (J b) _ (fun i => a i) (fun i => a (i + 1)) fun i hi t h1 h2 => ?_
     obtain ⟨hi1, hi2⟩ := (Finset.mem_filter.1 hi).2
-    refine ⟨hle i hi1, fun t h1 h2 => ?_⟩
     have h3 := hfree i hi1 t h1 h2
     rw [hi2] at h3
     exact exists_ne_of_notMem h3
@@ -166,7 +161,8 @@ theorem Up.conj {g : X ≃o X} (hg : Up g) (k : X ≃o X) : Up (k * g * k⁻¹) 
     have h := (k⁻¹).monotone ht
     rwa [RelIso.inv_apply_self] at h
   have h3 := k.lt_iff_lt.2 (h1 (k⁻¹ t) h2 ((lt_top_iff_apply k⁻¹).2 ht'))
-  rwa [RelIso.apply_inv_self] at h3
+  rw [RelIso.apply_inv_self] at h3
+  exact h3
 
 theorem Quiet.conj {g : X ≃o X} (hg : Quiet g) (k : X ≃o X) : Quiet (k * g * k⁻¹) := by
   intro x hx
@@ -201,7 +197,7 @@ theorem up_or_up_inv {g : X ≃o X} (hg : ¬ Quiet g) : Up g ∨ Up g⁻¹ := by
       have h5 : ∀ n : ℕ, (f ^ n) t ≤ t := by
         intro n
         induction n with
-        | zero => exact le_of_eq rfl
+        | zero => exact le_of_eq (pow_zero_apply f t)
         | succ n ih =>
           rw [pow_succ, RelIso.mul_apply]
           exact le_trans ((f ^ n).monotone h.le) ih
@@ -264,8 +260,9 @@ theorem quiet_closure {M : ℕ} (hM : NoLadder φ M) (F : Finset H) (hF : ∀ h 
       intro t h1 h2 h3
       apply hno t h1 h2
       intro h hh
-      rcases Finset.mem_insert.1 hh with rfl | hh
-      · exact h3 false _ (Subgroup.subset_closure rfl)
+      rcases Finset.mem_insert.1 hh with he | hh
+      · rw [he]
+        exact h3 false _ (Subgroup.subset_closure (Set.mem_singleton _))
       · exact h3 true _ (Subgroup.subset_closure ⟨h, hh, rfl⟩)) M
     exact hM f a s (fun b => hrange b (hf b)) hl
 
@@ -339,16 +336,18 @@ theorem exists_hom_int_of_no_ladder [Group.FG H] {M : ℕ} (hM : NoLadder φ M) 
         rw [inv_mul_cancel]; exact hone
       le_trans := fun a b c hab hbc => by
         show Pos φ (a⁻¹ * c)
-        have h := pos_mul hM hab hbc
+        have h := pos_mul (g := a⁻¹ * b) (h := b⁻¹ * c) hM hab hbc
         rwa [mul_assoc, mul_inv_cancel_left] at h }
   have hle : ∀ g h : H, g ≤ h ↔ Pos φ (g⁻¹ * h) := fun g h => Iff.rfl
-  haveI : MulLeftMono H := ⟨fun a b c hbc => by
+  haveI : MulLeftMono H := ⟨by
+    intro a b c hbc
     show Pos φ ((a * b)⁻¹ * (a * c))
     rw [mul_inv_rev, mul_assoc, inv_mul_cancel_left]
     exact hbc⟩
-  haveI : MulRightMono H := ⟨fun a b c hbc => by
+  haveI : MulRightMono H := ⟨by
+    intro a b c hbc
     show Pos φ ((b * a)⁻¹ * (c * a))
-    have h := pos_conj hbc a⁻¹
+    have h := pos_conj (g := b⁻¹ * c) hbc a⁻¹
     rwa [inv_inv, ← mul_assoc, mul_assoc, ← mul_inv_rev] at h⟩
   apply exists_hom_int
   · intro a b

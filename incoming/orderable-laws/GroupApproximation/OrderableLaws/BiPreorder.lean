@@ -50,15 +50,33 @@ theorem exists_hom_int_of_real {G : Type*} [Group G] [Group.FG G] (ρ : G →* M
   · have h1 : (⟨Multiplicative.toAdd (ρ (g * h)), hA (g * h)⟩ : A)
         = ⟨Multiplicative.toAdd (ρ g), hA g⟩ + ⟨Multiplicative.toAdd (ρ h), hA h⟩ :=
       Subtype.ext (by rw [map_mul]; rfl)
-    rw [h1, map_add, Finsupp.add_apply, ofAdd_add]
+    exact (congrArg (fun z : A => Multiplicative.ofAdd (b.repr z i)) h1).trans (by simp only [map_add, Finsupp.add_apply, ofAdd_add])
   · exact hi (Multiplicative.ofAdd.injective (DFunLike.congr_fun h c))
 
-variable {G : Type*} [Group G] [Preorder G] [MulLeftMono G] [MulRightMono G]
-
-theorem mul_pow_succ_eq (a b : G) (n : ℕ) : (a * b) ^ (n + 1) = a * (b * a) ^ n * b := by
+theorem mul_pow_succ_eq {G : Type*} [Group G] (a b : G) (n : ℕ) : (a * b) ^ (n + 1) = a * (b * a) ^ n * b := by
   induction n with
   | zero => rw [zero_add, pow_one, pow_zero, mul_one]
   | succ n ih => rw [pow_succ, ih, pow_succ (b * a) n]; simp only [mul_assoc]
+
+/-- One element lies above finitely many given ones and their inverses. -/
+theorem exists_upper {G : Type*} [Group G] [Preorder G] (htot : ∀ a b : G, a ≤ b ∨ b ≤ a) (s : Finset G) : ∃ c : G, 1 ≤ c ∧ ∀ x ∈ s, x ≤ c ∧ x⁻¹ ≤ c := by
+  classical
+  have hsup : ∀ a b : G, ∃ c, a ≤ c ∧ b ≤ c := fun a b => by
+    rcases htot a b with h | h
+    · exact ⟨b, h, le_rfl⟩
+    · exact ⟨a, le_rfl, h⟩
+  induction s using Finset.induction_on with
+  | empty => exact ⟨1, le_rfl, fun x hx => absurd hx (Finset.notMem_empty x)⟩
+  | insert y s _ ih =>
+    obtain ⟨c, hc1, hc⟩ := ih
+    obtain ⟨d, hd1, hd2⟩ := hsup y y⁻¹
+    obtain ⟨c', h1, h2⟩ := hsup c d
+    refine ⟨c', le_trans hc1 h1, fun x hx => ?_⟩
+    rcases Finset.mem_insert.1 hx with rfl | hx
+    · exact ⟨le_trans hd1 h2, le_trans hd2 h2⟩
+    · exact ⟨le_trans (hc x hx).1 h1, le_trans (hc x hx).2 h1⟩
+
+variable {G : Type*} [Group G] [Preorder G] [MulLeftMono G] [MulRightMono G]
 
 theorem mul_pow_le {a b : G} (h : b * a ≤ a * b) (n : ℕ) : (a * b) ^ n ≤ a ^ n * b ^ n := by
   induction n with
@@ -75,24 +93,6 @@ theorem le_mul_pow {a b : G} (h : b * a ≤ a * b) (n : ℕ) : b ^ n * a ^ n ≤
     calc b ^ (n + 1) * a ^ (n + 1) = b * (b ^ n * a ^ n) * a := by rw [pow_succ' b, pow_succ a]; simp only [mul_assoc]
       _ ≤ b * (a * b) ^ n * a := mul_le_mul' (mul_le_mul' le_rfl (le_trans ih (pow_le_pow_left' h n))) le_rfl
       _ = (b * a) ^ (n + 1) := (mul_pow_succ_eq b a n).symm
-
-/-- One element lies above finitely many given ones and their inverses. -/
-theorem exists_upper (htot : ∀ a b : G, a ≤ b ∨ b ≤ a) (s : Finset G) : ∃ c : G, 1 ≤ c ∧ ∀ x ∈ s, x ≤ c ∧ x⁻¹ ≤ c := by
-  classical
-  have hsup : ∀ a b : G, ∃ c, a ≤ c ∧ b ≤ c := fun a b => by
-    rcases htot a b with h | h
-    · exact ⟨b, h, le_rfl⟩
-    · exact ⟨a, le_rfl, h⟩
-  induction s using Finset.induction_on with
-  | empty => exact ⟨1, le_rfl, fun x hx => absurd hx (Finset.notMem_empty x)⟩
-  | insert y s _ ih =>
-    obtain ⟨c, hc1, hc⟩ := ih
-    obtain ⟨d, hd1, hd2⟩ := hsup y y⁻¹
-    obtain ⟨c', h1, h2⟩ := hsup c d
-    refine ⟨c', le_trans hc1 h1, fun x hx => ?_⟩
-    rcases Finset.mem_insert.1 hx with rfl | hx
-    · exact ⟨le_trans hd1 h2, le_trans hd2 h2⟩
-    · exact ⟨le_trans (hc x hx).1 h1, le_trans (hc x hx).2 h1⟩
 
 theorem one_le_pow_of {c : G} (hc : 1 ≤ c) (n : ℕ) : 1 ≤ c ^ n := by
   have h := pow_le_pow_left' hc n
@@ -152,9 +152,8 @@ theorem exists_exponent (htot : ∀ a b : G, a ≤ b ∨ b ≤ a) {c : G} (hc : 
   · rw [zpow_add]; exact mul_le_mul' (he1 g) (he1 h)
   · apply le_of_zpow_le hc hc'
     have h1 := le_trans (he1 (g * h)) (mul_le_mul' (hup g) (hup h))
-    rw [← zpow_add] at h1
-    convert h1 using 2
-    omega
+    have h2 : e g + 1 + (e h + 1) = e g + e h + 2 := by ring
+    rwa [← zpow_add, h2] at h1
   · exact le_antisymm (le_of_zpow_le hc hc' (he1 _)) (he2 _ _ le_rfl)
 
 theorem tendsto_div_of_bounded {u : ℕ → ℝ} {C : ℝ} (h : ∀ n, |u n| ≤ C) : Tendsto (fun n : ℕ => u n / n) atTop (𝓝 0) := by
@@ -214,6 +213,7 @@ theorem exists_hom_int [Group.FG G] (htot : ∀ a b : G, a ≤ b ∨ b ≤ a) (h
     refine ⟨-hs.lim, ?_⟩
     have h := (hs.tendsto_lim hbdd).neg
     refine h.congr fun n => ?_
+    show -(-(e (g ^ n) : ℝ) / n) = (e (g ^ n) : ℝ) / n
     rw [neg_div, neg_neg]
   choose ρ hρ using hlim
   have hnear : ∀ (g h : G) (n : ℕ), |(e ((g * h) ^ n) : ℝ) - (e (g ^ n) + e (h ^ n))| ≤ 2 := by
@@ -240,7 +240,7 @@ theorem exists_hom_int [Group.FG G] (htot : ∀ a b : G, a ≤ b ∨ b ≤ a) (h
     have h2 := (hρ (g * h)).sub ((hρ g).add (hρ h))
     have h3 : ρ (g * h) - (ρ g + ρ h) = 0 := by
       refine tendsto_nhds_unique h2 (h1.congr fun n => ?_)
-      rw [sub_div, add_div]
+      simp only [sub_div, add_div]
     linarith
   have hρc : ρ c = 1 := by
     refine tendsto_nhds_unique (hρ c) (tendsto_const_nhds.congr' ?_)
