@@ -88,12 +88,12 @@ proof for actions on the line.
 * **Classical:** the action of a left-ordered group on a chain, free groups of higher rank in the free group of rank
   two, and step 5 (O. Hölder, P. Conrad; the limit exists by M. Fekete's lemma).
 * **Known cases.** Left-orderable groups are locally indicable if they are amenable (Witte Morris, 2006) or have no
-  non-abelian free subsemigroup (Longobardi, Maj and Rhemtulla, 1995 and 2000). For semigroup laws, the laws that
-  equate two positive words, Theorem 1 is due to Longobardi and Maj
-  ([1998](https://doi.org/10.1007/BF02925836)). Linnell (2001) treats a large class of groups without non-abelian free
-  subgroups. A law even implies solubility for groups of analytic diffeomorphisms of a closed interval (Navas, 2014,
-  Theorem A) and of piecewise linear maps of an interval (Bleak, 2009, with Akhmedov, 2003; see also
-  [arXiv:1105.4908](https://arxiv.org/abs/1105.4908)).
+  non-abelian free subsemigroup (Longobardi, Maj and Rhemtulla, 1995 and 2000). This contains Theorem 1 for semigroup
+  laws, the laws that equate two positive words, because a group with such a law has no non-abelian free subsemigroup.
+  Longobardi and Maj state this case in a paper of [1998](https://doi.org/10.1007/BF02925836). Linnell (2001) treats a
+  large class of groups without non-abelian free subgroups. A law even implies solubility for groups of analytic
+  diffeomorphisms of a closed interval (Navas, 2014, Theorem A) and of piecewise linear maps of an interval (Bleak,
+  2009, with Akhmedov, 2003; see also [arXiv:1105.4908](https://arxiv.org/abs/1105.4908)).
 * **Larger groups.** W. C. Holland proved that the group of all automorphisms of a totally ordered set is soluble if
   it satisfies a law ([1985](https://doi.org/10.1090/S0002-9947-1985-0776402-7)), and that lattice-ordered groups with
   a law are normal-valued ([1976](https://doi.org/10.1090/S0002-9939-1976-0406902-0)), hence locally indicable. Every

@@ -221,8 +221,9 @@ sources:
     relationship: background
     note: >-
       Right-orderable groups that satisfy a nontrivial semigroup law are locally indicable. This is the
-      theorem main_result for laws that equate two positive words. The paper also proves that
-      right-orderable 4-Engel groups are nilpotent. Known to us from its review in zbMATH (Zbl 1016.20027).
+      theorem main_result for laws that equate two positive words. Navas (2014, Section 1) credits this case
+      to the paper of 1995 above. The paper also proves that right-orderable 4-Engel groups are nilpotent.
+      Known to us from its review in zbMATH (Zbl 1016.20027).
 
   - title: "Finitely generated infinite simple groups of homeomorphisms of the real line"
     authors: [James Hyde, Yash Lodha]
