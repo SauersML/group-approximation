@@ -13,9 +13,9 @@ A pair `(n, t)` stands for the hyperplane `{p | ⟪n, p⟫ = t}`, and only `‖n
 these pairs that meet a segment has measure at most the volume of the unit ball times the length of
 the segment (`measure_meets_le`). This is the easy half of Crofton's formula.
 
-`sum_measure_le`: let `W x` be finitely many sets of pairs. If each pair lies in at most `C * #X` of
-them, where `X` is any finite set that contains all points in which the hyperplane meets the
-segments, then the measures of the `W x` add up to at most `C` times the volume of the unit ball
+`sum_measure_hyperplanes_le`: let `W x` be finitely many sets of pairs. If each pair lies in at most
+`C * #X` of them, where `X` is any finite set that contains all points in which the hyperplane meets
+the segments, then the measures of the `W x` add up to at most `C` times the volume of the unit ball
 times the sum of the lengths. Only hyperplanes through none of the points `a i` need to be looked
 at, since the others have measure `0`; such a hyperplane meets each segment in at most one point.
 -/
@@ -69,6 +69,7 @@ theorem eq_of_mem_segment {a b p p' n : E} {t : ℝ} (ha : t ≠ inner ℝ n a)
 
 variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 
+omit [FiniteDimensional ℝ E] in
 theorem measurableSet_meets (a b : E) : MeasurableSet (meets a b) := by
   have h1 : IsClosed {x : E × ℝ | ‖x.1‖ ≤ 1} := isClosed_le (by fun_prop) (by fun_prop)
   have h2 : IsClosed {x : E × ℝ | (inner ℝ x.1 a - x.2) * (inner ℝ x.1 b - x.2) ≤ 0} :=
@@ -122,7 +123,8 @@ theorem ae_ne_inner (a : E) : ∀ᵐ x : E × ℝ, x.2 ≠ inner ℝ x.1 a := by
   simpa only [ne_eq, not_not] using h2
 
 /-- **Sets of hyperplanes that are counted by the crossing points.** -/
-theorem sum_measure_le {κ : Type*} {n : ℕ} (a b : Fin n → E) (s : Finset κ) (W : κ → Set (E × ℝ))
+theorem sum_measure_hyperplanes_le {κ : Type*} {n : ℕ} (a b : Fin n → E) (s : Finset κ)
+    (W : κ → Set (E × ℝ))
     (hW : ∀ x ∈ s, MeasurableSet (W x)) (hW1 : ∀ x ∈ s, ∀ w ∈ W x, ‖w.1‖ ≤ 1) (C : ℕ)
     (hC : ∀ (w : E × ℝ) (X : Finset E) (s' : Finset κ), s' ⊆ s → (∀ x ∈ s', w ∈ W x) →
       (∀ p ∈ ⋃ i, segment ℝ (a i) (b i), inner ℝ w.1 p = w.2 → p ∈ X) → s'.card ≤ C * X.card) :

@@ -11,6 +11,7 @@ public import LightRoadNetworks.Measure
 # Two pieces of a connected union of segments that are far from each other
 
 * `exists_path`: a connected finite union of segments is path connected.
+* `hausdorffMeasure_segments_le`: its length is at most the sum of the lengths of the segments.
 * `exists_sees`: let such a set `Γ` have a point in the ball of radius `A * D` around `q` and a
   point outside the ball of radius `2 * A * D`. Then a piece of `Γ` crosses the shell between the
   radii `3 / 2 * A * D` and `2 * A * D`; let `b` and `y` be its ends. For each point `z` of `Γ` in
@@ -21,7 +22,7 @@ public import LightRoadNetworks.Measure
 
 @[expose] public section
 
-open Metric Set
+open Metric Set MeasureTheory
 
 namespace LightRoadNetworks
 
@@ -32,6 +33,15 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 theorem isCompact_seg (a b : E) : IsCompact (segment ℝ a b) := by
   rw [segment_eq_image']
   exact isCompact_Icc.image (by fun_prop)
+
+/-- The length of a finite union of segments is at most the sum of the lengths of the segments. -/
+theorem hausdorffMeasure_segments_le [MeasurableSpace E] [BorelSpace E] {n : ℕ} (a b : Fin n → E) :
+    μH[1] (⋃ i, segment ℝ (a i) (b i)) ≤ ENNReal.ofReal (∑ i, dist (a i) (b i)) := by
+  have h1 : ENNReal.ofReal (∑ i, dist (a i) (b i)) = ∑ i, ENNReal.ofReal (dist (a i) (b i)) :=
+    ENNReal.ofReal_sum_of_nonneg fun i _ => dist_nonneg
+  rw [h1]
+  refine (measure_iUnion_fintype_le _ _).trans (Finset.sum_le_sum fun i _ => ?_)
+  rw [hausdorffMeasure_segment, edist_dist]
 
 /-- A connected finite union of segments is path connected. -/
 theorem exists_path {n : ℕ} (a b : Fin n → E)
@@ -86,7 +96,7 @@ theorem exists_path {n : ℕ} (a b : Fin n → E)
 
 /-- A continuous function that goes from at most `r₁` to at least `r₂` has an interval on which it
 goes from `r₁` to `r₂` and stays between them. -/
-theorem exists_crossing {f : ℝ → ℝ} (hf : Continuous f) {r₁ r₂ : ℝ} (h0 : f 0 ≤ r₁)
+theorem exists_shell_crossing {f : ℝ → ℝ} (hf : Continuous f) {r₁ r₂ : ℝ} (h0 : f 0 ≤ r₁)
     (h12 : r₁ ≤ r₂) (h1 : r₂ ≤ f 1) :
     ∃ t₁ t₂ : ℝ, t₁ ≤ t₂ ∧ f t₁ = r₁ ∧ f t₂ = r₂ ∧ ∀ s ∈ Icc t₁ t₂, r₁ ≤ f s ∧ f s ≤ r₂ := by
   -- the first time at `r₂`
@@ -141,7 +151,7 @@ theorem exists_sees {Γ : Set E}
           dist p q ≤ 2 * A * D ∧ dist p' q ≤ 2 * A * D ∧ D ≤ dist p p' := by
   have hAD : 4 * D ≤ A * D := mul_le_mul_of_nonneg_right hA hD.le
   obtain ⟨γ, hγ, hγ0, hγ1, hγΓ⟩ := hΓ x₀ hx₀ x₁ hx₁
-  obtain ⟨t₁, t₂, ht, hb, hy, hshell⟩ := exists_crossing (f := fun t => dist (γ t) q)
+  obtain ⟨t₁, t₂, ht, hb, hy, hshell⟩ := exists_shell_crossing (f := fun t => dist (γ t) q)
     (hγ.dist continuous_const) (r₁ := 3 / 2 * (A * D)) (r₂ := 2 * A * D)
     (by simp only [hγ0]; linarith) (by linarith) (by simp only [hγ1]; exact h₁)
   have hb' : dist (γ t₁) q = 3 / 2 * (A * D) := hb
@@ -154,7 +164,7 @@ theorem exists_sees {Γ : Set E}
   refine ⟨γ t₁, γ t₂, by linarith, by linarith, hb'.le, fun z hz hzq => ?_⟩
   obtain ⟨δ, hδ, hδ0, hδ1, hδΓ⟩ := hΓ z hz x₁ hx₁
   have h3 := dist_triangle x₁ z q
-  obtain ⟨s₁, s₂, hs, hz1, hz2, hball⟩ := exists_crossing (f := fun t => dist (δ t) z)
+  obtain ⟨s₁, s₂, hs, hz1, hz2, hball⟩ := exists_shell_crossing (f := fun t => dist (δ t) z)
     (hδ.dist continuous_const) (r₁ := 0) (r₂ := D)
     (le_of_eq (by simp only [hδ0, dist_self])) hD.le (by simp only [hδ1]; linarith)
   have hz1' : δ s₁ = z := dist_eq_zero.1 hz1

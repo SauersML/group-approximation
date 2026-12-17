@@ -26,8 +26,9 @@ Let `Γ` be a connected finite union of segments and `(j, q)` a place, with `D =
   (`dist_le_sum`).
 * If not, then the hyperplanes that meet `Γ` in two points of this ball with distance at least `D`
   have measure at least `c * β ^ 2 * D` (`exists_large`). By `exists_card_places_le` a hyperplane
-  that meets `Γ` in `N` points belongs in this way to at most `C * N` places. By `sum_measure_le`
-  the measures add up to at most a constant times the sum of the lengths.
+  that meets `Γ` in `N` points belongs in this way to at most `C * N` places. By
+  `sum_measure_hyperplanes_le` the measures add up to at most a constant times the sum of the
+  lengths.
 -/
 
 @[expose] public section
@@ -47,21 +48,30 @@ def Bends (Γ : Set E) (q : E) (r D β : ℝ) : Prop :=
 
 theorem bends_beta {d : ℕ} (Γ : Set (EuclideanSpace ℝ (Fin d))) (q : EuclideanSpace ℝ (Fin d))
     {r r' : ℝ} (hr : r ≤ r') (D : ℝ) : Bends Γ q r' D (beta Γ q r D) := by
-  refine ⟨Real.sInf_nonneg fun b hb => hb.1, fun h => ?_, fun c hc h p v hv => ?_⟩
+  obtain ⟨S, hS⟩ : ∃ S : Set ℝ, S = {b : ℝ | 0 ≤ b ∧ ∃ p v : EuclideanSpace ℝ (Fin d), ‖v‖ = 1 ∧
+      ∀ x ∈ Γ ∩ closedBall q r, ∃ t : ℝ, dist x (p + t • v) ≤ b * D} := ⟨_, rfl⟩
+  have hβ : beta Γ q r D = sInf S := by rw [hS, beta]
+  have hS0 : ∀ b ∈ S, 0 ≤ b := by
+    intro b hb
+    rw [hS] at hb
+    exact hb.1
+  have hbdd : BddBelow S := ⟨0, fun b hb => hS0 b hb⟩
+  rw [hβ]
+  refine ⟨Real.sInf_nonneg hS0, fun h => ?_, fun c hc h p v hv => ?_⟩
   · by_contra! h1
-    have h2 : {b : ℝ | 0 ≤ b ∧ ∃ p v : EuclideanSpace ℝ (Fin d), ‖v‖ = 1 ∧
-        ∀ x ∈ Γ ∩ closedBall q r, ∃ t : ℝ, dist x (p + t • v) ≤ b * D} = ∅ := by
+    have h2 : S = ∅ := by
       refine eq_empty_of_forall_notMem fun b hb => ?_
+      rw [hS] at hb
       obtain ⟨-, p, v, hv, -⟩ := hb
       exact h1 v hv
-    rw [beta, h2, Real.sInf_empty] at h
+    rw [h2, Real.sInf_empty] at h
     exact lt_irrefl _ h
   · by_contra! h1
-    have h2 : beta Γ q r D ≤ c := by
-      rw [beta]
-      refine csInf_le ⟨0, fun b hb => hb.1⟩ ⟨hc, p, v, hv, fun x hx => ?_⟩
+    have h2 : c ∈ S := by
+      rw [hS]
+      refine ⟨hc, p, v, hv, fun x hx => ?_⟩
       exact h1 x hx.1 ((mem_closedBall.1 hx.2).trans hr)
-    exact absurd h (not_lt.2 h2)
+    exact absurd h (not_lt.2 (csInf_le hbdd h2))
 
 /-- Two points of a connected union of segments have distance at most the sum of the lengths. -/
 theorem dist_le_sum {n : ℕ} (a b : Fin n → E) (h : IsPreconnected (⋃ i, segment ℝ (a i) (b i)))
@@ -135,8 +145,8 @@ theorem sum_two_zpow_le (J : Finset ℤ) (j₀ : ℤ) (h : ∀ j ∈ J, j₀ ≤
     rw [← hk, h2, zpow_add₀ two_ne_zero, zpow_natCast, mul_inv, one_div, inv_pow]
   have h2 : Set.InjOn (fun j : ℤ => (j - j₀).toNat) J := by
     intro i hi j hj hij
-    have h3 := h i hi
-    have h4 := h j hj
+    have h3 := h i (Finset.mem_coe.1 hi)
+    have h4 := h j (Finset.mem_coe.1 hj)
     have h5 : (i - j₀).toNat = (j - j₀).toNat := hij
     omega
   rw [Finset.sum_congr rfl h1, ← Finset.mul_sum, mul_comm]
@@ -242,7 +252,7 @@ theorem exists_large {A : ℝ} (hA : 4 ≤ A) :
     exact h5
 
 /-- **The theorem of Jones and Okikiolu, for numbers `β` as in `Bends`.** -/
-theorem exists_sum_le {A : ℝ} (hA : 4 ≤ A) :
+theorem exists_sum_bends_le {A : ℝ} (hA : 4 ≤ A) :
     ∃ C : ℝ, ∀ (n : ℕ) (a b : Fin n → E), IsPreconnected (⋃ i, segment ℝ (a i) (b i)) →
       ∀ (F : Finset (ℤ × E)) (β : ℤ × E → ℝ),
         (∀ x ∈ F, ∀ y ∈ F, x.1 = y.1 → x ≠ y → (2 : ℝ) ^ x.1 ≤ dist x.2 y.2) →
@@ -375,7 +385,7 @@ theorem exists_sum_le {A : ℝ} (hA : 4 ≤ A) :
       obtain ⟨h2, x₁, hx₁, h3⟩ := hF₂' x hx
       exact hlarge Γ (2 ^ x.1) (β x) x.2 x₁ hpath (hpow x.1) (hβ x h2) hx₁ h3
     choose! W hW hW1 hWvol hWsee using h1
-    have h2 := sum_measure_le a b F₂ W hW hW1 C₀ (by
+    have h2 := sum_measure_hyperplanes_le a b F₂ W hW hW1 C₀ (by
       intro w X s hs hw hX
       have hsep : ∀ x ∈ s, ∀ y ∈ s, x.1 = y.1 → x ≠ y → (2 : ℝ) ^ x.1 ≤ dist x.2 y.2 :=
         fun x hx y hy => hF x (hF₂' x (hs hx)).1 y (hF₂' y (hs hy)).1
@@ -405,7 +415,7 @@ theorem exists_sum_le {A : ℝ} (hA : 4 ≤ A) :
 /-- **The theorem of Jones and Okikiolu for connected finite unions of segments.** -/
 theorem jonesOkikiolu : JonesOkikiolu := by
   intro d A
-  obtain ⟨C, hC⟩ := exists_sum_le (EuclideanSpace ℝ (Fin d)) (le_max_right A 4)
+  obtain ⟨C, hC⟩ := exists_sum_bends_le (EuclideanSpace ℝ (Fin d)) (le_max_right A 4)
   refine ⟨C, fun n a b h F hF => ?_⟩
   refine hC n a b h F
     (fun x => beta (⋃ i, segment ℝ (a i) (b i)) x.2 (A * 2 ^ x.1) (2 ^ x.1)) hF fun x _ => ?_
