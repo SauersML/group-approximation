@@ -41,6 +41,7 @@ variable [Fintype V]
 
 /-! ### The transition matrix -/
 
+open scoped Classical in
 theorem lazyWalk_mulVec (G : SimpleGraph V) (F : V → ℝ) (x : V) :
     (lazyWalk G *ᵥ F) x = 1 / 2 * F x + 1 / 2 * ∑ y, simpleWalk G x y * F y := by
   unfold lazyWalk

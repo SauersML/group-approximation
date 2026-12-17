@@ -4,13 +4,14 @@ import Mathlib
 # Mixing time and diameter of a transitive graph: the question
 
 D. A. Levin and Y. Peres, with contributions by E. L. Wilmer, *Markov Chains and Mixing Times*,
-second edition (2017), Chapter 26, Question 8:
+second edition (2017), Chapter 26, page 361, Question 8:
 
 > For lazy simple random walk on a transitive graph `G` with vertex degree `Δ`, does there exist a
-> universal constant `c` such that the mixing time is at most `c Δ diam²(G)`?
+> universal constant `c` such that the mixing time is at most `c · Δ · diam²(G)`?
 
 This file contains only the definitions that are needed to state the question, as close to the book
-as possible, and the two statements that are proved in `Main.lean`.
+as possible, and two statements. In `Main.lean` the first one, `QuestionHasPositiveAnswer`, is
+refuted, and the second one, `CayleyGraphsExceed`, is proved.
 
 * `lazyWalk G`: the transition matrix of the lazy simple random walk.
 * `stationary G`: its stationary distribution `deg(x) / (2 |E|)`.
@@ -21,8 +22,11 @@ as possible, and the two statements that are proved in `Main.lean`.
 * `CayleyGraphsExceed`: Cayley graphs of degree `4` whose mixing time is larger than any given
   multiple of the square of the diameter.
 
-All graphs are finite and connected, as in the book. They have at least two vertices, because the
-simple random walk is not defined on a single vertex without edges.
+Nothing is stated here about how fast the mixing time can grow: only that no constant is enough.
+
+All graphs are finite and connected; the book does not say it here, but the diameter and the
+convergence to `π` need it. They have at least two vertices, because the simple random walk is not
+defined on a single vertex without edges.
 -/
 
 noncomputable section

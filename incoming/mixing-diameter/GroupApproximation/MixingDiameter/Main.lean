@@ -273,7 +273,8 @@ theorem isRegularOfDegree_congr {V : Type*} {G : SimpleGraph V} {d : ℕ} (i j :
   rwa [Subsingleton.elim j i]
 
 /-- **Question 8 has a negative answer**: there is no constant `c` such that the mixing time of the
-lazy simple random walk is at most `c Δ diam²(G)` for all finite transitive graphs `G`. -/
+lazy simple random walk is at most `c Δ diam²(G)` for all finite connected transitive graphs `G`
+with vertex degree `Δ` and at least two vertices. -/
 theorem not_questionHasPositiveAnswer : ¬QuestionHasPositiveAnswer := by
   rintro ⟨c, hc⟩
   obtain ⟨Γ, iG, iF, S, h1, h2, h3⟩ := cayleyGraphsExceed (c * 4)
