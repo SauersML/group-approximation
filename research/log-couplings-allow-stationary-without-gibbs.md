@@ -22,4 +22,4 @@ that most of them never meet another one, and the root sees a net current, which
 
 For `d >= 5` there is a second, much shorter proof, by an entropy inequality instead of a comparison with independent particles: Section 7 of the proof page.
 
-For `d = 3` the count is at the border and the proof does not work. For `d <= 2` and uniform bounds the theorem of Holley and Stroock forbids such examples.
+For `d = 3` the count is at the border and the proof does not work. For `d <= 2`, finite range, bounded couplings and rates between two positive constants there are no such examples: Step 3 of `stationary-states-dissipate-only-in-codimension-two-proof`, a theorem of Holley and Stroock.
