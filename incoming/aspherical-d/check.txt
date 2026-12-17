@@ -1,0 +1,3 @@
+# aspherical-d, 2026-12-17 01:44: Interface and Theta: the heads name the theorems that prove StatementF, StatementWCover and the covering of Theta. Comments only
+GroupApproximation.Aspherical.Interface GroupApproximation.Aspherical.StatementF GroupApproximation.Aspherical.StatementWCover
+GroupApproximation.Aspherical.Theta GroupApproximation.Aspherical.IsThetaCover
