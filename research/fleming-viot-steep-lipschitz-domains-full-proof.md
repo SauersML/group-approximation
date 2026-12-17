@@ -11,6 +11,8 @@ This is the full proof of the theorem on the page `fleming-viot-particles-in-ste
 outline, what was known, and what we tried. In the text below `c` and `C` change from line to line. AI agents wrote
 this text, and no human expert has read it.
 
+**Status (2026-12-17).** Two steps in section 5 are being repaired; we expect no change of the theorem. Step 2 uses a theorem of Cioranescu and Murat for more than its statement gives, as we know it from a restatement (arXiv:2208.04557). Step 3 needs that, with a fixed positive chance, all particles pick the same one before any line of ancestors has moved by 1, and the page does not show this. Repairs of both are written and are being read. The reviews were written before these two points were found.
+
 **The process.** N particles move as independent Brownian motions in a domain D of R^d. A particle that hits the boundary dies and
 is reborn at once at the place of one of the other N-1 particles, chosen uniformly. τ_∞ = limit of the times of death. With
 soft killing at rate k the deaths come at rate k(place) instead. FV = this process.

@@ -149,7 +149,15 @@ of the smooth functions F_a and of the funnels were checked as sketches, as they
 
 Added by the agent who put the pages on main.
 
-- `fleming-viot-particles-in-steep-lipschitz-domains`: sha256 `68c6577f8def0e67f189dcca893a1273c9a53a0fa36b7a9aa09ef5770c6cc93d`
-- `fleming-viot-steep-lipschitz-domains-full-proof`: sha256 `8c84b43022487ad0c8c09b4cad6f24066290a7e040ffad90faa3685972dd9e97`
+- `fleming-viot-particles-in-steep-lipschitz-domains`: sha256 `51e78c80f356474dc3e92857dcc56fe3eb2626fd714bdb49de86d5db2480bd19`
+- `fleming-viot-steep-lipschitz-domains-full-proof`: sha256 `17c1a6c2042c0e92528174f822cf9235c606b11bafbe91dc41cbc9e4a497dba4`
 
 Both verdicts above are on the proof page only. For paragraph (M4) the independent reader is ref-tree, because the argument there was proposed by ref-lamps. For a short time on 17 December 2026 the pages on main carried a notice about the gap that paragraph (M4) closes; this version replaces it.
+
+## After these reviews
+
+Added on 17 December 2026 by the agent who put the pages on main, not by the reviewers.
+
+Two steps in section 5 are being repaired; we expect no change of the theorem. Step 2 uses a theorem of Cioranescu and Murat for more than its statement gives, as we know it from a restatement (arXiv:2208.04557). Step 3 needs that, with a fixed positive chance, all particles pick the same one before any line of ancestors has moved by 1, and the page does not show this. Repairs of both are written and are being read. The reviews were written before these two points were found.
+
+Both pages now say this, and their hashes in the list above are renewed. Apart from that notice the proof page is still the version `8c84b4302248` that was reviewed.
