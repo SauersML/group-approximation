@@ -1,4 +1,5 @@
-import Mathlib
+import Mathlib.MeasureTheory.MeasurableSpace.Defs
+import Mathlib.Order.Lattice.Nat
 
 /-!
 # Measurable functions with countably many values, and measurable choices
