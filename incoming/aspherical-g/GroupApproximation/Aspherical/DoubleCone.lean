@@ -1,3 +1,4 @@
+import GroupApproximation.HopfDegreeOne.Complex
 import GroupApproximation.Aspherical.NullToPaths
 import GroupApproximation.Aspherical.Splitting
 
@@ -60,7 +61,7 @@ theorem zero_mem_arm (ε : ℝ) : (0 : ℝ) ∈ arm ε :=
   ⟨by rw [abs_zero, mul_zero], by rw [abs_zero]; exact zero_le_one⟩
 
 theorem isCompact_arms : IsCompact arms := by
-  have h : arms = Set.Icc (-1) 1 := Set.ext fun _ => abs_le
+  have h : arms = Set.Icc (-1) 1 := Set.ext fun t => show |t| ≤ 1 ↔ -1 ≤ t ∧ t ≤ 1 from abs_le
   rw [h]
   exact isCompact_Icc
 

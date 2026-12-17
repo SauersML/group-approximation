@@ -82,9 +82,12 @@ theorem squash_unsquash {y : ℝ × P} (h : |y.1| < 1) : squash (unsquash y) = y
   exact smul_inv_smul₀ h₀.ne' y
 
 theorem continuousOn_unsquash :
-    ContinuousOn (unsquash : ℝ × P → ℝ × P) {y | |y.1| < 1} :=
-  ((continuous_const.sub (continuous_abs.comp continuous_fst)).continuousOn.inv₀
-    fun _ hy => (sub_pos.2 hy).ne').smul continuousOn_id
+    ContinuousOn (unsquash : ℝ × P → ℝ × P) {y | |y.1| < 1} := by
+  have h₁ : Continuous fun y : ℝ × P => 1 - |y.1| :=
+    continuous_const.sub (continuous_abs.comp continuous_fst)
+  have h₂ : ContinuousOn (fun y : ℝ × P => (1 - |y.1|)⁻¹) {y | |y.1| < 1} :=
+    h₁.continuousOn.inv₀ fun y hy => (sub_pos.2 (show |y.1| < 1 from hy)).ne'
+  exact h₂.smul continuousOn_id
 
 /-! ## 2. Two ends -/
 
@@ -113,7 +116,7 @@ theorem withEnds_inter (B₁ B₂ : Set (ℝ × P)) :
   ext y
   by_cases h : |y.1| < 1
   · exact (and_congr (mem_withEnds_of_lt h) (mem_withEnds_of_lt h)).trans
-      (mem_withEnds_of_lt h).symm
+      (mem_withEnds_of_lt (B := B₁ ∩ B₂) h).symm
   · exact ((and_congr (mem_withEnds_of_not_lt h) (mem_withEnds_of_not_lt h)).trans
       (and_self_iff)).trans (mem_withEnds_of_not_lt h).symm
 
@@ -122,7 +125,7 @@ theorem withEnds_union (B₁ B₂ : Set (ℝ × P)) :
   ext y
   by_cases h : |y.1| < 1
   · exact (or_congr (mem_withEnds_of_lt h) (mem_withEnds_of_lt h)).trans
-      (mem_withEnds_of_lt h).symm
+      (mem_withEnds_of_lt (B := B₁ ∪ B₂) h).symm
   · exact ((or_congr (mem_withEnds_of_not_lt h) (mem_withEnds_of_not_lt h)).trans
       (or_self_iff)).trans (mem_withEnds_of_not_lt h).symm
 
@@ -302,7 +305,9 @@ theorem continuous_extendEnds [TopologicalSpace X] {F : X × B → ℝ × P} (hF
         (2 * D * (1 + D) + R * (2 + D)) * (1 - |(q.2 : ℝ × P).1|)) (𝓝 q₀) (𝓝 0) := by
       have c := (continuous_const (y := 2 * D * (1 + D) + R * (2 + D))).mul
         ((continuous_const (y := (1 : ℝ))).sub cabs)
-      have c' := c.tendsto q₀
+      have c' : Tendsto (fun q : X × withEnds B =>
+          (2 * D * (1 + D) + R * (2 + D)) * (1 - |(q.2 : ℝ × P).1|)) (𝓝 q₀)
+          (𝓝 ((2 * D * (1 + D) + R * (2 + D)) * (1 - |(q₀.2 : ℝ × P).1|))) := c.tendsto q₀
       rwa [h₁, sub_self, mul_zero] at c'
     have h₃ := squeeze_zero_norm (norm_extendEnds_sub_le hR hFR hD hD₀ hR₀) h₂
     have h₄ := h₃.add (c₂.tendsto q₀)
