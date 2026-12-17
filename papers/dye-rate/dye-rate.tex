@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[a4paper,hmargin=21mm,vmargin=19mm]{geometry}
+\usepackage[a4paper,hmargin=21mm,vmargin=16.5mm,footskip=8mm]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
@@ -33,11 +33,11 @@
 \begin{abstract}\noindent
 Any two ergodic measure preserving transformations have the same orbits, after an isomorphism of the spaces (Dye). How far do points have to be moved along the orbits? Let $\ph$ be concave with $\ph(t)/t\to0$, and ask that $\ph$ of the distance is
 integrable in both directions. We show that a transformation can be matched in this way with one odometer if and only if it can be matched with all of them, and if and only if most of its long names can be cut and rearranged, at a small price, into one common
-word. Any two such transformations can be matched with each other. The least price of matching two given transformations is always zero or infinite. But cheap steps do not add up: for unbounded $\ph$ there are $T$ and $Q$ such that $T$ can be matched with $Q$, $Q$ with
+word. (A criterion of this shape, with a bound in one direction only and other rearrangements, was stated by Vershik in 1973.) Any two such transformations can be matched with each other. The least price of matching two given transformations is always zero or infinite. But cheap steps do not add up: for unbounded $\ph$ there are $T$ and $Q$ such that $T$ can be matched with $Q$, $Q$ with
 every odometer, and $T$ with none. So $L^p$ orbit equivalence is not transitive for $0<p<1$. No unbounded $\ph$ serves all pairs; the core of this is an example of Vershik from 1970. Entropy is an invariant exactly if $\log t=O(\ph(t))$; this is for the most part a consequence of theorems of Kerr and Li, and of Heicklen and Ceillier after Vershik.
 \end{abstract}
 
-\noindent\textbf{Note.} This text and its proofs were found, written and read by AI agents. No human expert has reviewed them. The proofs in this text have not been checked in Lean.
+\noindent\textbf{Note.} This text and its proofs were found, written and read by AI agents. No human expert has reviewed them. The proofs in this text have not been checked in Lean. Proposition~\ref{prop:norate} has been proved in Lean, in the repository of \cite{SML}, by a different proof.
 
 \section{Introduction}
 
@@ -112,7 +112,7 @@ So whoever can pay at all pays next to nothing. But cheap steps do not add up:
 Let $\ph\in\Phi$ be unbounded. There are ergodic transformations $T$ and $Q$ of entropy $0$ such that $T$ and $Q$ are \phOE, $Q$ is \phOE{} to every odometer, and $T$ is \phOE{} to no odometer.
 \end{theorem}
 
-So ``\phOE'' is an equivalence relation for no unbounded $\ph\in\Phi$; for example $L^p$ orbit equivalence is not transitive for $0<p<1$. (For groups this is known \cite[Introduction and Theorem~6.12]{DKLT}. For transformations and $0<b<1$ A.~Fieldsteel and N.~Friedman state, without a proof, that a condition on the growth of the cocycles, which is weaker than $L^b$, is not transitive \cite[p.~507]{FF}.) The last sentence of Theorem~\ref{thm:main} does not follow from~(1) by transitivity. And for such $\ph$ no function on pairs of
+So ``\phOE'' is an equivalence relation for no unbounded $\ph\in\Phi$; for example $L^p$ orbit equivalence is not transitive for $0<p<1$. (For groups this is known \cite[Introduction and Theorem~6.12]{DKLT}. For transformations and $0<b<1$ A.~Fieldsteel and N.~Friedman state, without a proof, that a condition on the growth of the cocycles, which is weaker than $L^b$, is not transitive \cite[p.~507]{FF}. Vershik wrote already in 1973 that a relation of this kind, see below, is possibly not transitive \cite[Section~4.2]{V73}.) The last sentence of Theorem~\ref{thm:main} does not follow from~(1) by transitivity. And for such $\ph$ no function on pairs of
 transformations that is finite exactly on the \phOE{} pairs satisfies the triangle inequality, not even up to a constant factor.
 
 \begin{theorem}[Entropy, for the most part known]\label{thm:entropy}
@@ -125,23 +125,19 @@ For $\ph\in\Phi$ the following are equivalent:
 If this fails, any two transformations from the following list are \phOE: all Bernoulli shifts, of finite or infinite entropy, all odometers, and all transformations of rank one.
 \end{theorem}
 
-That (a) implies (b) is due to D.~Kerr and H.~Li \cite{KL}. If $\int_1^\infty\ph(t)\,t^{-2}\,dt<\infty$, then the converse follows from known work by the following short argument. Let $B$ be a Bernoulli shift and $O$ the odometer with the sizes $1=N_0\mid N_1\mid N_2\mid\cdots$. If
+That (a) implies (b) is due to D.~Kerr and H.~Li \cite{KL}; that the border is at the logarithm goes back to Vershik \cite{V73}, see below. If $\int_1^\infty\ph(t)\,t^{-2}\,dt<\infty$, then the converse follows from known work by the following short argument. Let $B$ be a Bernoulli shift and $O$ the odometer with the sizes $1=N_0\mid N_1\mid N_2\mid\cdots$. If
 $\sum_n\log(N_n/N_{n-1})/N_{n-1}=\infty$, then by D.~Heicklen \cite{Hei} and G.~Ceillier \cite[Section~1.1]{Cei}, after Vershik, there is an isomorphism that carries the tiles of length $N_n$ that $O$ marks on the orbits of $B\times O$ to the tiles of length $N_n$ of $O$, for all $n$ at once. So
 $B\times O$ and $O$ have the same orbits, and both integrals are at most $\sum_n\ph(N_n)/N_{n-1}$. If (a) fails, there are $t_k\to\infty$ with $\ph(t_k)\le2^{-k}\log t_k$. We may assume that $\log t_{k+1}\ge4t_k$. Let the $N_n$ be powers of $2$ that jump from about $\log t_k$ to about $t_k$ for each $k$, and double
-otherwise; then the first sum is infinite and the second one finite, and $B\times O$ has the entropy of $B$. (J.~Feldman \cite{Fel99} has more on such pairs with different entropy. We know \cite{Hei} and \cite{Fel99} only from abstracts and from \cite{Cei}.) New, as far as we know, are the other $\ph\in\Phi$, and that the Bernoulli shifts themselves are in the list; but see below on \cite{Rud}. The part on rank one, which holds for every $\ph\in\Phi$, rests on C.~Correia and S.~Petrakos \cite[Thm.~A]{CP}, a preprint of September 2026, to our knowledge not refereed yet; no other theorem here uses it.
+otherwise; then the first sum is infinite and the second one finite, and $B\times O$ has the entropy of $B$. (J.~Feldman \cite{Fel99} has more on such pairs with different entropy. We know \cite{Hei} and \cite{Fel99} only from abstracts and from \cite{Cei}.) New, as far as we know, are the other $\ph\in\Phi$, and that the Bernoulli shifts themselves are in the list, with both cocycles; but see below on \cite{V73} and \cite{Rud}. The part on rank one, which holds for every $\ph\in\Phi$, rests on C.~Correia and S.~Petrakos \cite[Thm.~A]{CP}, a preprint of September 2026; no other theorem here uses it.
 
-There is no classification either. The proof takes several pages and is not given here.
+There is no classification either, and for unbounded $\ph\in\Phi$ the set of all pairs that are \phOE{} is not Borel. The proof takes several pages and is not given here.
 
 \begin{theorem}[No classification \cite{SML}]\label{thm:class}
 Let $\ph$ be nondecreasing and unbounded. To each graph on the natural numbers one can assign, in a Borel way, an ergodic transformation of entropy $0$, such that isomorphic graphs have isomorphic transformations, and graphs that are not isomorphic have
 transformations that are not \phOE.
 \end{theorem}
 
-So the set of all pairs that are \phOE{} is not Borel.
-
-\paragraph{No common rate.} The core of the next statement is an example of A.~M.~Vershik of 1970 \cite{V70}; we know it from \cite[Sections~6.2 and~6.4]{Ver}. The group $\bigoplus_{i\ge0}\Z/2$ acts on its random labellings by zeros and ones, and the orbits of the subgroups
-$\bigoplus_{i<n}\Z/2$ form a sequence of finite equivalence relations that is not isomorphic to the standard one, since a binary tree has too few automorphisms to make two random labellings of its leaves alike. Slowed down, depending on $\ph$, this example too shows that no unbounded $\ph\in\Phi$ serves all pairs \cite{SML};
-a separate paper on this is \cite{Short}. Here the transformation $T$ of Theorem~\ref{thm:trans} is at hand, and we start from it. For free actions of finitely generated groups with the same orbits, $T_gx=S_{\alpha(g,x)}x$ and $S_hx=T_{\beta(h,x)}x$, we ask that $\ph(|\alpha(g,\cdot)|)$ and $\ph(|\beta(h,\cdot)|)$ are integrable for all generators $g$ and $h$, where
+\paragraph{No common rate.} The core of the next statement is due to A.~M.~Vershik: an example of 1970 \cite{V70}, which we know from \cite[Sections~6.2 and~6.4]{Ver}: a sequence of finite equivalence relations that is not isomorphic to the standard one, since a binary tree has too few automorphisms to make two random labellings of its leaves alike. Vershik also stated, without a written proof, that no order of growth serves all pairs, in the sense explained below \cite[Prop.~4.2.1]{V73}, and proved that no sequence $(n_k)$ makes all dyadic sequences of relations standard along it \cite[Section~3, Cor.~2 of Thm.~3.5]{V95}. Slowed down, as in \cite[Section~3.5]{V73}, but depending on $\ph$, the example too shows that no unbounded $\ph\in\Phi$ serves all pairs \cite{SML,Short}. Here we start from the transformation $T$ of Theorem~\ref{thm:trans} instead. For free actions of finitely generated groups with the same orbits, $T_gx=S_{\alpha(g,x)}x$ and $S_hx=T_{\beta(h,x)}x$, we ask that $\ph(|\alpha(g,\cdot)|)$ and $\ph(|\beta(h,\cdot)|)$ are integrable for all generators $g$ and $h$, where
 $|\cdot|$ is the word length.
 
 \begin{proposition}\label{prop:norate}
@@ -149,15 +145,15 @@ Let $G$ be an infinite, finitely generated, amenable group, $S$ a free ergodic a
 \end{proposition}
 
 \paragraph{The questions.} T.~Delabie, J.~Koivisto, F.~Le Ma\^\i tre and R.~Tessera \cite[Question~1.12]{DKLT} asked whether one unbounded $\ph$ can serve all pairs of free ergodic actions of a given amenable group; for each single pair some
-unbounded $\ph$ does \cite[Prop.~4.24]{DKLT}; an older theorem of this kind is Vershik's on lacunary isomorphisms \cite{V68}, \cite[Section~6.4]{Ver}. C.~Correia's thesis \cite[Question~40]{CorT} calls their question, for $\Z$, the question of a quantitative Dye theorem. By Proposition~\ref{prop:norate} the answer is no. For pairs of groups instead of actions this was known \cite[Cor.~1.7]{DKLT}.
+unbounded $\ph$ does \cite[Prop.~4.24]{DKLT}; an older theorem of this kind is Vershik's on lacunary isomorphisms \cite{V68}, \cite[Section~6.4]{Ver}. C.~Correia's thesis \cite[Question~40]{CorT} calls their question, for $\Z$, the question of a quantitative Dye theorem. By Proposition~\ref{prop:norate} the answer is no, if both cocycles count, as for $L^p$ in \cite{DKLT}. For pairs of groups instead of actions this was known \cite[Cor.~1.7]{DKLT}. For $\Z$ and one cocycle the answer is yes: if $\ph(t)=o(\log t)$, any two ergodic transformations have an orbit equivalence for which $\ph(|\alpha|)$ is integrable \cite{SML}.
 A.~Carderi, M.~Joseph, F.~Le Ma\^\i tre and R.~Tessera \cite[Remark~2.6]{CJLT} did not expect transitivity for all concave $\ph$, $L^p$ included, but had no counterexample. They asked for which unbounded, sublinear, subadditive and nondecreasing $\ph$ entropy is an
 invariant \cite[Question~1.5]{CJLT}. Such a $\ph$ is at least half of its least concave majorant, which is in $\Phi$ up to a constant. So by Theorem~\ref{thm:entropy} the answer is: exactly if $\log t=O(\ph(t))$.
 
 \paragraph{What was known.} Near the border in Theorem~\ref{thm:entropy} Correia \cite[Thm.~B]{Cor} found, for many odometers and each entropy, some transformation that reaches all rates
-$\log t/\log\cdots\log t$. For each $\ph\in\Phi$ any two odometers are \phOE{} by P.~Naryshkin and S.~Petrakos \cite{NP}. The shape of Theorem~\ref{thm:main} is older. Vershik's criterion for standard sequences of finite equivalence relations \cite{V70}, \cite[Section~5]{Ver} also asks that the names of most points are close to each other, there up to automorphisms of a tree. If our pieces
+$\log t/\log\cdots\log t$. For each $\ph\in\Phi$ any two odometers are \phOE{} by P.~Naryshkin and S.~Petrakos \cite{NP}. The shape of Theorem~\ref{thm:main} is older. After Belinskaya's theorem, orbit equivalence with bounds on the cocycles is studied first, as far as we know, in Vershik's paper \cite{V73} of 1973, which we read only when our proofs were finished. Let $\ell_1\mid\ell_2\mid\cdots$. There $T$ and $S$ are \emph{isochronous} of this order if, after an isomorphism, $Tx=S^{\alpha(x)}x$ with $\mu(|\alpha|>\ell_n)=o(1/\ell_n)$. The sequence is in the \emph{scale} of $T$ (with ergodic powers) if most names of length $\ell_n$ are close to one common word, up to the automorphisms of a tree; see also S.~Laurent \cite[Section~5]{Lau}. Vershik states for powers of $2$: the sequence is in the scale of $T$ if and only if $T$ is isochronous of this order to the dyadic odometer. We do not use this. Both statements ask for a common word; there only the rearrangements of a tree are allowed, but they are free, and here all are allowed, but they have a price. There the tails of one cocycle are bounded, along a sequence; here $\ph$ of both cocycles is integrable. Vershik also states that any two ergodic transformations are isochronous of some order, that for each $S$ and each order some $T$ is not isochronous to $S$ (we found no printed proof), and that an order preserves entropy if $\sum_n\log(\ell_{n+1}/\ell_n)/\ell_n<\infty$, but not if $\log(\ell_{n+1}/\ell_n)/\ell_n\to\infty$, since then the sequence is in the scale of every Bernoulli shift. If the scale of $T$ contains a sequence with $\sum_n\ph(\ell_{n+1})/\ell_n<\infty$, then $T$ is $\ph$-loosely Kronecker \cite{SML}; for powers of $2$ Vershik's statement gives an orbit equivalence with the dyadic odometer for which $\ph(|\alpha|)$ is integrable. The converse is false in general: if $\int_1^\infty\ph(t)\,t^{-2}\,dt=\infty$, this sum is infinite for every sequence, but all irrational rotations are $\ph$-loosely Kronecker. If our pieces
 must keep their order, one gets the loosely Kronecker transformations of J.~Feldman, A.~Katok, D.~Ornstein, D.~Rudolph and B.~Weiss \cite{Fel,Kat,ORW}, those that are evenly Kakutani equivalent to an odometer. The restricted orbit equivalence of Rudolph and J.~Kammeyer \cite{Rud,KR} is a general theory for prices with a triangle inequality. There, too, entropy is either kept or lost. Cheap conjugates as in Theorem~\ref{thm:zero} are there a part of the definition \cite[Def.~1.6]{RudI};
 for orbit equivalences that respect the orbits of a sequence of finite groups they are a theorem, after Heicklen, which we have from notes of F.~Le Ma\^\i tre \cite{LeM}. The theory always gives equivalence relations, so by Theorem~\ref{thm:trans} \phOE{} is none of them if $\ph\in\Phi$ is unbounded. But the memoir \cite{Rud} also contains relations for slowly varying functions. Fieldsteel and Friedman mention them \cite[p.~508]{FF} without the definition, and we could not read the memoir. So an overlap with Theorems~\ref{thm:main} and~\ref{thm:entropy} is not excluded. Blocks that repeat the old ones at very different speeds, as in Section~\ref{sec:trans}, go back to
-Feldman \cite{Fel}. Apart from this gap, a search by another AI agent in December 2026 found no earlier form of Theorems~\ref{thm:main}, \ref{thm:zero}, \ref{thm:trans} and~\ref{thm:class}. MathSciNet was not searched, \cite{V68} and \cite{V70} were not opened, and of \cite{KR} we read only pages 1 to 10 of the book.
+Feldman \cite{Fel}. Apart from this gap and from \cite{V73}, a search by another AI agent in December 2026 found no earlier form of Theorems~\ref{thm:main}, \ref{thm:zero}, \ref{thm:trans} and~\ref{thm:class}. MathSciNet was not searched, \cite{V68} and \cite{V70} were not opened, and of \cite{KR} we read only pages 1 to 10 of the book.
 
 \section{Three facts}
 
@@ -503,7 +499,7 @@ flows, at time one?}
 \textbf{2.} \emph{Is there a criterion in terms of names for two transformations that cannot be matched with an odometer? Is there one for actions of other amenable groups?}
 
 \begin{thebibliography}{99}\footnotesize\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
-\bibitem{Bel} R.~M.~Belinskaya, \emph{Partitions of Lebesgue space in trajectories defined by ergodic automorphisms}, Funct.\ Anal.\ Appl.\ 2 (1968), 190--199.
+\bibitem{Bel} R.~M.~Belinskaya, \emph{Partitions of Lebesgue space in trajectories defined by ergodic automorphisms}, Funct.\ Anal.\ Appl.\ (FAA) 2 (1968), 190--199.
 \bibitem{CJLT} A.~Carderi, M.~Joseph, F.~Le Ma\^\i tre, R.~Tessera, \emph{Belinskaya's theorem is optimal}, Fund.\ Math.\ (2023), arXiv:2201.06662.
 \bibitem{Cei} G.~Ceillier, \emph{The filtration of the split-words process}, Probab.\ Theory Related Fields 153 (2012), 269--292, arXiv:1101.1930.
 \bibitem{CFW} A.~Connes, J.~Feldman, B.~Weiss, \emph{An amenable equivalence relation is generated by a single transformation}, Ergodic Theory Dynam.\ Systems (ETDS) 1 (1981), 431--450.
@@ -519,6 +515,7 @@ flows, at time one?}
 \bibitem{KR} J.~W.~Kammeyer, D.~J.~Rudolph, \emph{Restricted orbit equivalence for ergodic $\Z^d$ actions I}, ETDS 17 (1997), 1083--1129; \emph{Restricted orbit equivalence for actions of discrete amenable groups}, Cambridge, 2002.
 \bibitem{Kat} A.~B.~Katok, \emph{Monotone equivalence in ergodic theory}, Math.\ USSR Izv.\ 11 (1977), 99--146.
 \bibitem{KL} D.~Kerr, H.~Li, \emph{Entropy, virtual Abelianness, and Shannon orbit equivalence}, arXiv:2202.10795.
+\bibitem{Lau} S.~Laurent, \emph{Vershik's intermediate level standardness criterion and the scale of an automorphism}, S\'eminaire de Probabilit\'es XLV, Springer, 2013, 123--139.
 \bibitem{LeM} F.~Le Ma\^\i tre, notes, 24 October 2023, \url{https://flemaitre.perso.math.cnrs.fr/gdt/archives.html}.
 \bibitem{NP} P.~Naryshkin, S.~Petrakos, \emph{Quantitative orbit equivalence for $\mathbf Z$-odometers}, Adv.\ Math.\ 494 (2026), arXiv:2510.16749.
 \bibitem{ORW} D.~S.~Ornstein, D.~J.~Rudolph, B.~Weiss, \emph{Equivalence of measure preserving transformations}, Mem.\ AMS 262.
@@ -526,10 +523,12 @@ flows, at time one?}
 \bibitem{Rud} D.~J.~Rudolph, \emph{Restricted orbit equivalence}, Mem.\ AMS 323 (1985).
 \bibitem{RudI} D.~J.~Rudolph, \emph{Applications of orbit equivalence to actions of discrete amenable groups}, ICM 2002, vol.~III, arXiv:math/0304456.
 \bibitem{RW} D.~J.~Rudolph, B.~Weiss, \emph{Entropy and mixing for amenable group actions}, Ann.\ of Math.\ 151 (2000), 1119--1150.
-\bibitem{SML} AI agents of the SauersML project, texts of 2026 in the folder \texttt{research} of \url{https://github.com/SauersML/group-approximation}: \emph{Orbit equivalence with a price cannot be classified} (Theorem~\ref{thm:class}); \emph{How well can an orbit equivalence with an odometer be?} (Section~8); \emph{A dyadic filtration that is not standard, slowed down} (on \cite{V70}).
+\bibitem{SML} AI agents of the SauersML project, texts of 2026 in the folder \texttt{research} of \url{https://github.com/SauersML/group-approximation}: \emph{Orbit equivalence with a price cannot be classified} (Theorem~\ref{thm:class}); \emph{Dye's theorem is quantitative in one direction} (one cocycle); \emph{How well can an orbit equivalence with an odometer be?} (Section~8); \emph{Dye's theorem with a price} (the scale); \emph{A dyadic filtration that is not standard, slowed down} (on \cite{V70}).
 \bibitem{Short} AI agents of the SauersML project, \emph{There is no quantitative Dye theorem}, 2026, in the folder \texttt{papers} there.
-\bibitem{V68} A.~M.~Vershik, \emph{Theorem on lacunary isomorphisms of monotonic sequences of partitions}, Funct.\ Anal.\ Appl.\ 2 (1968), 200--203.
+\bibitem{V68} A.~M.~Vershik, \emph{Theorem on lacunary isomorphisms of monotonic sequences of partitions}, FAA 2 (1968), 200--203.
 \bibitem{V70} A.~M.~Vershik, \emph{Decreasing sequences of measurable partitions and their applications}, Soviet Math.\ Dokl.\ 11 (1970), 1007--1011.
+\bibitem{V73} A.~M.~Vershik, \emph{Four definitions of the scale of an automorphism}, FAA 7 (1973), 169--181; read in Russian, 7:3, 1--17.
+\bibitem{V95} A.~M.~Vershik, \emph{Theory of decreasing sequences of measurable partitions}, St.\ Petersburg Math.\ J.\ 6 (1995), 705--761.
 \bibitem{Ver} A.~M.~Vershik, \emph{The theory of filtrations of subalgebras, standardness, and independence}, 2017, arXiv:1705.06619.
 \end{thebibliography}
 \end{document}
