@@ -55,7 +55,5 @@ relators and with some cells that carry `v` or `v^-1`. Among these diagrams take
 
 ## Attempts
 
-- **What is open.** Families whose differences overlap themselves at every scale without being periodic, for instance words made by repeated substitution.
-  No example with the property above is known to us, and no proof that there is none. If `G` is weakly sofic, there is none, by the argument
-  at the top. Whether every group that is not weakly sofic has such a family is not known to us either.
+- **What was open here, and is answered.** This page asked for families whose differences overlap themselves at every scale without being periodic. No infinite family with the property at the top exists, in any finitely presented group: `gem-cheap-corridors-are-short` (Corollary 1) and, independently, `gem-bounded-pigeonhole-gives-nothing`. Both rest on a theorem of Sela. The theorem of this page is elementary and gives a number, but it says less.
 - **What would revive the idea.** Conjugators taken in the profinite completion, where this diagram argument does not apply.

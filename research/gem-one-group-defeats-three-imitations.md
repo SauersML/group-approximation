@@ -24,7 +24,7 @@ Each page says itself whether somebody other than its author has read the proof.
 - `gem-cheap-copies-and-a-hidden-switch`: **the theorem without the hotel**: three properties of a group that finite matrices cannot have together, namely rooms, cheap copies in all rooms, and a switch that is hidden from all rooms but one.
 - `gem-each-matrix-family-has-a-later-quieter-child`: every family of matrices has a child that is quieter and later. With Brouwer's theorem this is a complete argument, by the route `gem-list-that-is-its-own-child`.
 - `gem-hotel-has-no-model-by-contractions`: the proof with matrices that are only contractions. Nothing has to be made unitary again.
-- `gem-hotel-proof-where-a-child-beats-its-parents`: a second half of the proof without the minimax theorem and without Brouwer: some family is not clearly beaten, and then its child beats it.
+- `gem-hotel-proof-where-a-child-beats-its-parents`: a second half of the proof without the minimax theorem and without Brouwer: some family is not clearly beaten, and then its child beats it. **Proved and read by a second agent**, route `gem-three-imitations-by-a-child-and-a-fair-draw`.
 - `gem-hotel-proof-with-a-fixed-point`: the older proof with Brouwer in place of the minimax theorem.
 - `gem-hotel-proof-that-cites-no-theorem`: the whole proof as a dialogue. It cites no theorem.
 - `gem-one-switch-heights-read-off-afterwards`: the same argument with one switch and one check, and with no generations given beforehand.
@@ -50,6 +50,7 @@ Each page says itself whether somebody other than its author has read the proof.
 - `gem-rooms-of-matrices-draw-lots`: the same for matrices: in the hotel the sizes of the rooms commute, so they can be compared at one place.
 - `gem-three-pieces-cannot-all-have-sizes`: three interchangeable pieces cannot have sizes that respect glueing.
 - `gem-no-staircase-for-matrices`: finitely many unitary matrices that mix well cannot all double one positive matrix, even off a small corner.
+- `gem-two-rival-majorities`: a vector that finitely many row operations and translations hardly move is hardly moved by any translation. No proof uses it so far.
 - `gem-bounded-climb-averages-to-zero`: in a finite world a commutator cannot climb on average.
 
 **What a proof must use.**
