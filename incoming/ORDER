@@ -1,9 +1,14 @@
 # Which lanes are built first. All names and patterns in one line count the same; the lane that waits longest goes first
 # there (see SINCE). Whatever fits no line comes after them. Read again for every build.
-# What closes a proof:
-ising-torus treeable-dimension
-# Two big lanes: one log of each shows the errors of many others that contain the same files.
-grow-main taut-bary
-taut-model taut-frame markov-chain single-imports*
-# Everything else, except the lanes whose files lie almost completely in the two big ones; those come last.
-[!gt]* tr* taut-[!dm]* taut-deform grow-analytic grow-finite grow-law* grow-line grow-loops grow-starts grow-steps grow-valley
+# One lane after the other: these close a proof, or one log of them shows the errors of many others with the same files.
+grow-main
+strict-final
+taut-hyperbolic
+taut-simplex
+taut-bary
+taut-space
+taut-model taut-frame markov-chain
+# Everything else, except the lanes whose files lie almost completely in the big ones; those come after them,
+# and last of all the lanes that only change import lines or are on main already.
+[!gtsi]* i[!s]* ising-[!t]* ising-te* s[!i]* tr* taut-[!dm]* taut-deform grow-analytic grow-finite grow-law* grow-line grow-loops grow-starts grow-steps grow-valley
+grow-* taut-*
