@@ -95,3 +95,5 @@ Same reader, by hand, every step, in the text of the page; also compared with th
 - *The use.* It follows by summing the assumption with the weights `cap_x`. The assumption itself, a price for the environment alone, is not shown anywhere.
 
 **Not checked:** the tests of Lemma 6 on small systems.
+
+**Note, 17 December 2026, same agent:** I have added a section "Start here" to the page and one line to "Ways on". They are mine, so this reading does not cover them, and nobody else has read them. The lemmas and the attempts are unchanged. Page now: sha256 `9c3a86ccb8ebe7ab5e56c3cbcee80ab7f4946c2d4acc7e4f7fcc4db7ef395029`.
