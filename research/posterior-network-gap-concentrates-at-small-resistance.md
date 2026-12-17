@@ -45,6 +45,8 @@ So for large `n` the random process `t -> gap(G(t))` is at each time close to a 
 - **The time needed is `n/λ`.** For the flat prior, `gap(G(t))/λ -> 1` if and only if `tλ/n -> ∞`.
 - **Comparison with counting.** The plain estimate `gap(N/t)` needs only `tλ/log n -> ∞` (same proof, without the term `n`). The flat prior is worse by the factor `n/log n`, because it adds one invented count to each of the `n(n-1)/2` pairs. With the prior density `w^(α-1)` in place of the flat one the curve is `λ + αn/t`, and for `α <= 1/n` a time of larger order than `log n/λ` is enough again.
 
-## What stays open
+## The next question
 
-Aldous and Li ask more in their paper (Sections 1 and 4.1): at times of order one the observed network is not connected, but most vertices lie in one large component. Can one infer from a good restricted gap there that the true network is well connected on most vertices, with minimal assumptions on the rates? He's theorem says nothing about this.
+Aldous and Li ask more in their paper (Sections 1 and 4.1): at times of order one the observed network is not connected, but most vertices lie in one large component. Can one infer from a good restricted gap there that the true network is well connected on most vertices, with minimal assumptions on the rates? He's theorem says nothing about this. The page `observed-connectivity-certifies-true-connectivity` answers it with yes, up to constant factors.
+
+The exact condition for concentration in question 1, for the gap and for many other network quantities, is on the page `network-minimum-predictable-iff-no-rare-edge-matters`.
