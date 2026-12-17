@@ -191,28 +191,37 @@ def Vi : SL ℤ := ⟨!![-1, 1; -1, 0], by simp [Matrix.det_fin_two]⟩
 
 theorem Sm_pow : Sm ^ 4 = 1 := by
   apply Subtype.ext
-  simp [Sm, pow_succ, Matrix.one_fin_two]
+  show (!![0, -1; 1, 0] : Matrix (Fin 2) (Fin 2) ℤ) ^ 4 = 1
+  simp [pow_succ, Matrix.one_fin_two]
 
 theorem Vm_mul_Vi : Vm * Vi = 1 := by
   apply Subtype.ext
-  simp [Vm, Vi, Matrix.one_fin_two]
+  show (!![0, -1; 1, -1] : Matrix (Fin 2) (Fin 2) ℤ) * !![-1, 1; -1, 0] = 1
+  simp [Matrix.one_fin_two]
 
 theorem Vm_pow : Vm ^ 3 = 1 := by
   apply Subtype.ext
-  simp [Vm, pow_succ, Matrix.one_fin_two]
+  show (!![0, -1; 1, -1] : Matrix (Fin 2) (Fin 2) ℤ) ^ 3 = 1
+  simp [pow_succ, Matrix.one_fin_two]
 
 theorem Vm_inv : Vm⁻¹ = Vi := inv_eq_of_mul_eq_one_right Vm_mul_Vi
 
 theorem Sm_mul (A : SL ℤ) : (Sm * A).1 0 0 = -A.1 1 0 ∧ (Sm * A).1 1 0 = A.1 0 0 := by
-  constructor <;> simp [Sm, Matrix.mul_apply, Fin.sum_univ_two]
+  have h : (Sm * A).1 = !![0, -1; 1, 0] * A.1 := rfl
+  rw [h]
+  constructor <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem Vm_mul (A : SL ℤ) :
     (Vm * A).1 0 0 = -A.1 1 0 ∧ (Vm * A).1 1 0 = A.1 0 0 - A.1 1 0 := by
-  constructor <;> simp [Vm, Matrix.mul_apply, Fin.sum_univ_two, sub_eq_add_neg]
+  have h : (Vm * A).1 = !![0, -1; 1, -1] * A.1 := rfl
+  rw [h]
+  constructor <;> simp [Matrix.mul_apply, Fin.sum_univ_two, sub_eq_add_neg]
 
 theorem Vi_mul (A : SL ℤ) :
     (Vi * A).1 0 0 = -A.1 0 0 + A.1 1 0 ∧ (Vi * A).1 1 0 = -A.1 0 0 := by
-  constructor <;> simp [Vi, Matrix.mul_apply, Fin.sum_univ_two]
+  have h : (Vi * A).1 = !![-1, 1; -1, 0] * A.1 := rfl
+  rw [h]
+  constructor <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
 
 /-- The first column has finite slope at most zero. -/
 def Xs : Set (SL ℤ) := {A | A.1 1 0 ≠ 0 ∧ A.1 0 0 * A.1 1 0 ≤ 0}

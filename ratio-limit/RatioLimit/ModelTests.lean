@@ -64,7 +64,7 @@ example : IsAperiodic rest := fun x d h =>
 
 example : StrongRatioLimitProperty rest := fun x y z =>
   ⟨1, (tendsto_const_nhds : Tendsto (fun _ : ℕ => (1 : ℝ)) atTop (𝓝 1)).congr fun m => by
-    rw [stepProb_rest, stepProb_rest, div_one]⟩
+    simp only [stepProb_rest, div_one]⟩
 
 /-! ### A walk of period 2 -/
 
@@ -76,7 +76,9 @@ theorem stepProb_flip (n : ℕ) (x y : ℤˣ) :
   induction n generalizing y with
   | zero =>
     rw [stepProb, pow_zero, mul_one]
-    exact if_congr eq_comm rfl rfl
+    by_cases h : x = y
+    · rw [if_pos h, if_pos h.symm]
+    · rw [if_neg h, if_neg (Ne.symm h)]
   | succ n ih =>
     rw [stepProb, finsum_eq_single _ (x * (-1) ^ n)]
     · rw [ih, if_pos rfl, one_mul, transition, flip]
@@ -127,9 +129,9 @@ example : ¬ StrongRatioLimitProperty flip := by
   intro h
   obtain ⟨L, hL⟩ := h 1 1 1
   have e0 : Tendsto (fun k : ℕ => 2 * k) atTop atTop :=
-    tendsto_atTop_mono (fun k => by omega) tendsto_id
+    tendsto_atTop_mono (fun k => by change k ≤ 2 * k; omega) tendsto_id
   have e1 : Tendsto (fun k : ℕ => 2 * k + 1) atTop atTop :=
-    tendsto_atTop_mono (fun k => by omega) tendsto_id
+    tendsto_atTop_mono (fun k => by change k ≤ 2 * k + 1; omega) tendsto_id
   have h1 : Tendsto (fun _ : ℕ => (1 : ℝ)) atTop (𝓝 L) := (hL.comp e0).congr fun k => by
     change stepProb flip (2 * k) 1 1 / stepProb flip (2 * k) 1 1 = 1
     rw [stepProb_flip_even, div_one]
