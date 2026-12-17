@@ -106,6 +106,52 @@ jobs:
             echo "::error::an unproved statement outside the Challenge"; exit 1
           fi
 
+      # For reading only, after a red build of an unfinished package. Every file that is not built yet is compiled in the
+      # order of the imports, also on top of files with errors. A failed proof counts as `sorry` there, so one log shows
+      # the errors of all files and not only of the first layer. The job stays red.
+      - name: Show the errors of all files at once
+        if: ${{ failure() && needs.pick.outputs.mode == 'library' }}
+        timeout-minutes: 60
+        run: |
+          cat > "$RUNNER_TEMP/Deep.lean" <<'LEAN'
+          import Lean.Elab.Frontend
+          open Lean Elab
+          /-- `FILE MODULE OLEAN`: what `lean -o` does, but the result is also written when the file has errors. -/
+          unsafe def main (args : List String) : IO UInt32 := do
+            let [file, mod, olean] := args | throw (IO.userError "FILE MODULE OLEAN")
+            enableInitializersExecution
+            let inputCtx := Parser.mkInputContext (← IO.FS.readFile file) file
+            let opts := Elab.async.set (Lean.internal.cmdlineSnapshots.set {} true) true
+            let mainModuleName := mod.toName
+            let setup (stx : HeaderSyntax) : Language.ProcessingT IO
+                (Except Language.Lean.HeaderProcessedSnapshot Language.Lean.SetupImportsResult) :=
+              return .ok { mainModuleName, isModule := stx.isModule, imports := stx.imports, opts }
+            let snap ← Language.Lean.process setup none { inputCtx with }
+            let bad ← (Language.toSnapshotTree snap).runAndReport opts false {}
+            let some state := Language.Lean.waitForFinalCmdState? snap | return 2
+            writeModule state.env olean
+            return if bad then 1 else 0
+          LEAN
+          python3 - <<'PY'
+          import graphlib, os, pathlib, re, subprocess
+          deep = os.environ["RUNNER_TEMP"] + "/Deep.lean"
+          out = pathlib.Path(".lake/build/lib/lean")
+          listed = subprocess.check_output(["git", "ls-files", "*.lean"], text=True).split()
+          mods = {f[:-5].replace("/", "."): f for f in listed if "/" in f}
+          line = re.compile(r"^(?:public )?(?:meta )?import (?:all )?([\w.]+)", re.M)
+          needs = {m: [x for x in line.findall(pathlib.Path(f).read_text("utf-8")) if x in mods] for m, f in mods.items()}
+          for m in graphlib.TopologicalSorter(needs).static_order():
+              olean = out / (mods[m][:-5] + ".olean")
+              if olean.exists():
+                  continue
+              print("== " + m, flush=True)
+              olean.parent.mkdir(parents=True, exist_ok=True)
+              try:
+                  subprocess.run(["lake", "env", "lean", "--run", deep, mods[m], m, str(olean)], timeout=900)
+              except subprocess.TimeoutExpired:
+                  print("stopped after 15 minutes", flush=True)
+          PY
+
       - name: Print and check the axioms of every compared declaration
         if: ${{ needs.pick.outputs.mode != 'library' }}
         run: |
