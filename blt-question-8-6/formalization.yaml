@@ -179,7 +179,8 @@ sources:
       Introduction and Section 6
     relationship: background
     note: >-
-      The Grigorchuk group, which is LERF, is permutation stable. Not used in the formal proof.
+      The Grigorchuk group, which is LERF by R. I. Grigorchuk and J. S. Wilson (J. London Math. Soc. 68, 2003,
+      not opened), is permutation stable. Not used in the formal proof.
 
   - title: Free metabelian groups are permutation stable
     authors: [Hiroki Ishikura]
@@ -349,7 +350,8 @@ acknowledgements: >-
   Vandeputte, to groups of Philip Hall, and to products of finite groups as used by
   Bernhard H. Neumann and by Jeremie Brieussel and Tianyi Zheng. The LERF part owes ideas to Philip
   Hall, Yves de Cornulier, Roger C. Alperin, Peter Scott, Henry Wilton, David Hilbert and Otto
-  Schreier; early theorems on LERF groups are due to Marshall Hall and Anatoly I. Mal'cev.
+  Schreier; early theorems on LERF groups are due to Marshall Hall and Anatoly I. Mal'cev, the one
+  on the Grigorchuk group to Rostislav I. Grigorchuk and John S. Wilson.
   Amenability is due to John von Neumann, the criterion used here to Erling Foelner. Built on Lean 4
   and Mathlib, with the work of all their contributors. The README says which works were not
   opened. We claim no approval by anybody cited here.

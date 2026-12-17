@@ -21,7 +21,8 @@ the answer yes. In a LERF group every subgroup is such a limit, so the converse 
 approximation of all subgroups, one at a time, does not make a group stable. A. Levit and A. Lubotzky
 [proved](https://arxiv.org/abs/1909.11842) that wreath products of two finitely generated abelian groups,
 which are LERF, are P-stable. T. Zheng [proved it](https://arxiv.org/abs/1901.04428) for the Grigorchuk
-group, which is LERF too and about which Becker, Lubotzky and Thom had asked as well, and H. Ishikura
+group, which is LERF by a theorem of R. I. Grigorchuk and J. S. Wilson (J. London Math. Soc. 68, 2003) and
+about which Becker, Lubotzky and Thom had asked as well, and H. Ishikura
 [for free metabelian groups](https://arxiv.org/abs/2301.07586), which are LERF by a theorem of
 R. C. Alperin. The group here becomes one of the wreath products when its centre is divided out. So a central
 extension can destroy stability and keep LERF.
@@ -95,7 +96,7 @@ A central element `g` is hidden behind another element `e`. Almost actions can f
 * **Amenability** is due to J. von Neumann (1929), the condition used here to E. Foelner (1955).
 * **Lean 4 and Mathlib,** with the work of all their contributors.
 
-Not opened: the paper of Glebsky and Rivera on almost solutions, Abels, He, Genevois, Fournier-Facio and
+Not opened: the paper of Glebsky and Rivera on almost solutions, Grigorchuk and Wilson, Abels, He, Genevois, Fournier-Facio and
 Genevois, both papers of P. Hall, Neumann,
 Brieussel and Zheng, M. Hall, Mal'cev, de Cornulier, Scott, von Neumann, Foelner, Hilbert, Schreier, and the
 journal version of the paper with the question. They are cited from the other papers or from general
