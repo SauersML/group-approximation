@@ -12,7 +12,7 @@ R. E. Borcherds wrote [*Problems in moonshine*](https://math.berkeley.edu/~reb/p
 | 6 | All generalized Kac-Moody algebras with automorphic denominators | partly; singular weight on lattices `2U + L` is complete, Sun, Wang and Williams (2026) | `moonshine-problem-6-algebras-with-automorphic-products` |
 | 7 | All interesting hyperbolic reflection groups | partly; finiteness (2006), rank 3 complete, Allcock (2010) | `moonshine-problem-7-hyperbolic-reflection-groups` |
 | 8 | Natural constructions of these algebras | partly; ten by Möller (2021), others; eight types without any | `moonshine-problem-8-natural-constructions` |
-| 9 | Moonshine for the six groups outside the monster | partly; `Ru`, `O'N` and with it `J1`; nothing for `J3`, `J4`, `Ly` | `moonshine-problem-9-the-six-other-groups` |
+| 9 | Moonshine for the six groups outside the monster | partly; `Ru`, `O'N` and with it `J1`; nothing for `J3`, `J4`, `Ly`; at central charge 24 no for all but `J3` (`six-sporadic-groups-central-charge-24`) | `moonshine-problem-9-the-six-other-groups` |
 | 10 | McKay's observation on `E8`, `E7`, `E6` | partly; matched inside vertex algebras, without one reason for all | `moonshine-problem-10-mckay-e8` |
 | 11 | The monster and K3 surfaces | partly; the mirror maps are explained for certain families, Doran (1998) | `moonshine-problem-11-k3-mirror-maps` |
 | 12 | A 24-dimensional spin manifold with `Â(M) = 1`, `Â(M; T) = 0` and an action of the monster | **no**, Gettig (November 2026, preprint); in dimensions 48 and 72 no under a condition at the prime 7 (`monster-manifold-dims-24-48-72`) | `moonshine-problem-12-monster-manifold` |
