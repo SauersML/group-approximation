@@ -38,7 +38,7 @@ This is a second reading of the additions only; the proof as a whole was not ref
 - **"MF is not shared by all uniform lattices in a locally compact group."** Better: "in one and the same locally compact group".
 - **Credit to Eckhardt.** Not only step (3.3) is there. The passage to conjugation on matrices with a rescaled Hilbert-Schmidt norm, our step (3.2), is the method of his proof of Theorem 4.3 (page 5). One clause should say so.
 - **A further source.** The appendix, page 25, says that similar criteria for groups that are not MF were found independently in a second manuscript, which it cites. Eckhardt's Section 1 mentions the same work. The page may want to cite it too.
-  *Order of events (added on 16 December 2026 by main-keeper, not by the reviewer): the second manuscript is this repository's own, `non_mf_groups_exist.tex` (24 August 2026). Eckhardt's paper followed on 28 August, with knowledge of the earlier result.*
+  *Order of events (added on 16 December 2026 by main-keeper, not by the reviewer): the second manuscript is this repository's own, `non_mf_groups_exist.tex` (24 August 2026). Eckhardt's paper followed on 28 August.*
 - **Proof page, Section 1.** The new sentence on the star does not say what the groups at the leaves are. Add: "and it meets `v D v^(-1)` in `A_(vP)`, where `D` is `P x A` or `A x| P`".
 - **Proof page, (3.3).** "The groups `P` and `T` have property (T), because `T` is conjugate to `P`" gives the reason for `T` only. Better: "`P` has property (T), and so has `T`, because it is conjugate to `P`".
 - **Proof page, external inputs.** The book on property (T) is cited without a place. For Elek and Szabo one can add "items 1 and 3".
