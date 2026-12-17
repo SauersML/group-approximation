@@ -292,6 +292,16 @@ sources:
     note: >-
       Answers a question of G. Baumslag. Not opened; known from arXiv:2501.18306, Section
       1.7.2.
+  - title: "Small cancellation theory over groups equipped with an integer-valued length function"
+    authors: [B. M. Hurley]
+    year: "1980"
+    type: paper
+    id: "https://doi.org/10.1016/S0049-237X(08)71337-5"
+    location: "Word Problems II, Stud. Logic Found. Math. 95 (1980), 157-214"
+    relationship: background
+    note: >-
+      A finitely presented group with centre ℚ. Not opened; known from J. Belk, J. Hyde and
+      F. Matucci, arXiv:2005.02036, Remark 5, which names Ould Houcine (2007) for the same.
   - title: "The topology of discrete groups"
     authors: [G. Baumslag, E. Dyer, A. Heller]
     year: "1980"
@@ -418,8 +428,8 @@ alignment:
 acknowledgements: >-
   The question, and type (FP)_n for group extensions: Robert Bieri. The same
   question for finite complexes: P. E. Conner and F. Raymond, G. Mess and R. Kirby.
-  Groups with large centres: P. Hall, V. N. Remeslennikov, G. Baumslag, E. Dyer and A.
-  Heller, A. Ould Houcine, M. Palmer and X. Wu. The matrix groups: P. Hall and Herbert
+  Groups with large centres: P. Hall, V. N. Remeslennikov, B. M. Hurley, G. Baumslag, E.
+  Dyer and A. Heller, A. Ould Houcine, M. Palmer and X. Wu. The matrix groups: P. Hall and Herbert
   Abels, and D. H. McLain, M. Droste and R. Göbel for dense orders of indices; their
   finiteness properties: H. Abels and K. S. Brown; their centres: R. Bieri (1980), and R.
   Bieri, Y. Cornulier, L. Guyot and R. Strebel. Constructable soluble groups: G. Baumslag

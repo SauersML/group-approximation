@@ -72,13 +72,15 @@ Steps 3 and 4 use the criterion for actions that is stated below.
 Theorem 6) showed that every countable abelian group other than 1 is the centre of a group with two
 generators. V. N. Remeslennikov ([1974](https://doi.org/10.1007/bf01463142)) gave a finitely presented
 group whose centre is not finitely generated, answering a question of G. Baumslag. On the page of his
-question Bieri names another one, a matrix group of H. Abels with centre ℤ[1/p]. A. Ould Houcine
-([2007](https://doi.org/10.1016/j.jalgebra.2006.07.015)) realized every recursively presented abelian
-group as the centre of a finitely presented group, and has one whose centre contains every countable
-abelian group. Acyclic groups with any given abelian group as centre are due to G. Baumslag, E. Dyer and
-A. Heller ([1980](https://doi.org/10.1016/0022-4049(80)90040-7), Theorem 7.1), and to M. Palmer and X.
-Wu ([2025](https://arxiv.org/abs/2510.16879), Corollaries 0.5 and 0.7) with type F_∞ if the given group
-is finitely generated, and with a finite presentation if it is recursively presented.
+question Bieri names another one, a matrix group of H. Abels with centre ℤ[1/p]. B. M. Hurley
+([1980](https://doi.org/10.1016/S0049-237X(08)71337-5)) and A. Ould Houcine
+([2007](https://doi.org/10.1016/j.jalgebra.2006.07.015)) have finitely presented groups with centre ℚ;
+Ould Houcine realized every recursively presented abelian group as the centre of a finitely presented
+group, and has one whose centre contains every countable abelian group. Acyclic groups with any given
+abelian group as centre are due to G. Baumslag, E. Dyer and A. Heller
+([1980](https://doi.org/10.1016/0022-4049(80)90040-7), Theorem 7.1), and to M. Palmer and X. Wu
+([2025](https://arxiv.org/abs/2510.16879), Corollaries 0.5 and 0.7) with type F_∞ if the given group is
+finitely generated, and with a finite presentation if it is recursively presented.
 
 **The matrix groups** with 1 in both corners are due to P. Hall
 ([1961](https://doi.org/10.1112/plms/s3-11.1.327)) for size 3 and to H. Abels
@@ -123,9 +125,9 @@ form, with the same induction and the same numbers; the exchange of vertices in 
 
 We know the following works only from papers that cite them: Abels; Abels and Brown; Baumslag, Dyer and
 Heller; Bieri's lecture notes; Brown; Brown and Geoghegan; Cannon, Floyd and Parry; Conner and Raymond;
-Droste and Göbel; Farley; Hall; McLain; Nesterenko and Suslin; Ould Houcine; Remeslennikov; Stein. We
-did not open them. We thank the contributors of Lean and Mathlib. We claim no approval by anybody cited
-here.
+Droste and Göbel; Farley; Hall; Hurley; McLain; Nesterenko and Suslin; Ould Houcine; Remeslennikov;
+Stein. We did not open them. We thank the contributors of Lean and Mathlib. We claim no approval by
+anybody cited here.
 
 ## What can be reused
 
