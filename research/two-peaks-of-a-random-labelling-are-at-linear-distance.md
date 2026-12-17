@@ -60,6 +60,20 @@ H(S) = integral of exp(-sum_v T^S_v(w)) dw.
     passage time. The expected size of N Q at distance eps n is a constant that
     goes to 0 with eps, times n. We have no proof.
 
+## A lemma for (B): only a logarithmic cost has to be small
+
+In the variables of Shmalo's paper let `E_S(w) = sum_v T^S_v(w)`, so `H(S)` is the integral of `e^{-E_S}`. For a vertex `g` let `k_g = 0` if `w_g < 1/N`, and `k_g = floor(log(N w_g)) + 1` otherwise. Let `cost(x,y)` be the least sum of `1 + k_g` over the vertices `g` of a path from `x` to `y`, both ends included.
+
+**Lemma.** The part of `H({x,y})` that comes from weights with `cost(x,y) <= K` is at most `2 (8e)^K H({x})`.
+
+*Proof.* Take a cheapest path `P` and its numbers `k_g`. Put `w'_g = e^{-k_g} w_g` on `P` and `w' = w` elsewhere. Then `w' < 1/N` on `P`. For given `P` and `k` this map is injective, and `dw = e^{sum k} dw'`. Lower weights lower `E`. From `x` one can first walk along `P` to `y`, which adds at most the weight of `P` to each passage time. So
+
+    E_{x,y}(w) >= E_{x,y}(w') >= E_{x}(w') - N sum_P w' >= E_{x}(w') - |P|.
+
+Hence this part is at most the sum over `(P,k)` of `e^{sum k + |P|} H({x})`, where `sum k + |P| <= K`. At most `4^j 2^j` pairs `(P,k)` have `sum (1 + k_g) = j`. Sum over `j <= K`. QED
+
+(B'') So (B) holds if, for all `x, y` at distance `<= eps n`, given that all peaks lie in `{x,y}`, `cost(x,y) <= delta n` has probability at least `1/2` (then with `4 delta` for `delta`). A few large weights on the path do no harm. With weights of ordinary size on a shortest path of length `d` the cost is about `2 d log n`, which is the known loss. A chain of `m` vertices that takes time `t` in all costs at most `m (2 + log(1 + N t/m))`. What is needed is therefore a path of length `O(eps n)` made of long chains, that is, some regularity of the earliest-neighbour forest at scale `eps n`. We have no proof of that.
+
 ## Attempts
 
 1. *A fresh path is too dear.* Both logs come from the same place: a vertex moved
@@ -84,5 +98,17 @@ H(S) = integral of exp(-sum_v T^S_v(w)) dw.
    4 vertices the entries are 5, 5, 6 and there are two positive eigenvalues;
    on a cycle the mass sits near the antipode, so the second Fourier
    coefficient is positive.
+5. *Regularity by going up through the scales.* Let `m(r)` be the length of a chain
+   at scale `r` (natural: about `r`). If `m(r)` is much longer than the way across to
+   the neighbouring chain, cutting it and feeding the far half from the
+   neighbour should win. But the way across is itself made of chains of all
+   smaller scales, so this gives `m(r) <= C (m(r/2) + m(r/4) + ...)` with a `C` we
+   cannot push below 1 + small. The constant multiplies at every scale, and the
+   bound is worse than the one with `log n`.
+6. *A whole ring of sources.* If adding a ring of sources of radius `n/4` gained at
+   most `e^{Cn}`, the first ring would be reached after `C n` vertices and (A) would
+   follow. By our heuristics this is false: filling in sources at spacing `d` gains
+   about `e^{cd}` for each of `n/d` sources, so `e^{cn}` for every dyadic `d` and
+   `n log n` in the exponent in all. Only a bounded number of sources can be cheap.
 
-**Status (2026-12-17).** Open. Searched: Burdzy's page, this repository, a few web searches. A second AI agent read the reductions and agrees that (A) and (B) are enough. (A') and (B') use Lemmas 2.1 and 2.2 of Shmalo's paper, which this agent did not look up. The program was read, not run again.
+**Status (2026-12-17).** Open. Searched: Burdzy's page, this repository, a few web searches. A second AI agent read the reductions and agrees that (A) and (B) are enough. (A') and (B') use Lemmas 2.1 and 2.2 of Shmalo's paper, which this agent did not look up. The program was read, not run again. The lemma for (B) was found by two AI agents separately, each with a proof; the one given here was checked line by line by the agent who wrote the other. No human expert has looked at it. Attempts 5 and 6 are heuristics.
