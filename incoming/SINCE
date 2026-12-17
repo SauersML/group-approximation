@@ -1,19 +1,13 @@
 # Lanes that wait for their log, and since when. The first push without an answer counts, a newer one does not move it.
 taut-det 2026-12-17T20:12Z
 taut-frame 2026-12-17T20:45Z
-grow-loops 2026-12-17T21:21Z
-grow-starts 2026-12-17T21:21Z
-taut-simplex 2026-12-17T21:21Z
 single-imports 2026-12-17T21:21Z
 single-imports-b 2026-12-17T21:21Z
 grow-corner 2026-12-17T21:21Z
-lean-em 2026-12-17T21:21Z
 taut-plane 2026-12-17T21:25Z
 grow-squeeze 2026-12-17T21:25Z
-grow-main 2026-12-17T21:25Z
 grow-starts-every 2026-12-17T21:25Z
 taut-quotient 2026-12-17T21:26Z
-taut-bary 2026-12-17T21:26Z
 grow-same 2026-12-17T21:26Z
 grow-law 2026-12-17T21:39Z
 grow-law-apart 2026-12-17T21:39Z
@@ -25,7 +19,6 @@ lean-join 2026-12-17T21:39Z
 grow-finite 2026-12-17T21:39Z
 grow-compare 2026-12-17T21:39Z
 grow-sign 2026-12-17T21:42Z
-taut-model 2026-12-17T21:42Z
 grow-bound 2026-12-17T21:42Z
 strict-bars 2026-12-17T21:42Z
 grow-variance 2026-12-17T21:42Z
@@ -62,10 +55,10 @@ taut-maintwo 2026-12-17T22:08Z
 grow-analytic 2026-12-17T22:14Z
 strict-cat 2026-12-17T22:16Z
 grow-near 2026-12-17T22:22Z
-taut-space 2026-12-17T22:22Z
 grow-ring-box 2026-12-17T22:22Z
 strict-cert 2026-12-17T22:22Z
 strict-final 2026-12-17T22:32Z
 grow-one 2026-12-17T22:41Z
 grow-analytic-tests 2026-12-17T22:52Z
 grow-times 2026-12-17T23:27Z
+grow-coins 2026-12-17T23:35Z

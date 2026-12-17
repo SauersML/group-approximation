@@ -1,0 +1,2 @@
+# grow-coins, 2026-12-17T23:34Z: Growth: Harris inequality for independent steps, and the influences of neighbouring steps
+GroupApproximation.Growth.Exact.Coins GroupApproximation.Growth.Exact.coin_harris GroupApproximation.Growth.Exact.sum_influence_le

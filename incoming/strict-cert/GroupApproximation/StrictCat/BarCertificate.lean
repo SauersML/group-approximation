@@ -154,15 +154,16 @@ end CertCell
 /-- The program `Arr.reachB` finds only composites. -/
 theorem reach_of_reachB (S : Part (H.table hD)) {l : List Arr} (hl : ∀ a ∈ l, a ∈ S.S) :
     ∀ (n : ℕ) (a : Arr), Arr.reachB l n a = true → S.Reach a
-  | 0, a, h => .mem (hl a (of_decide_eq_true h))
+  | 0, a, h => .mem (hl a (Arr.mem_of_memB h))
   | n + 1, a, h => by
     rw [Arr.reachB, Bool.or_eq_true] at h
     rcases h with h | h
-    · exact .mem (hl a (of_decide_eq_true h))
+    · exact .mem (hl a (Arr.mem_of_memB h))
     · obtain ⟨⟨k, b, c⟩, _, h⟩ := List.any_eq_true.1 h
-      simp only [Bool.and_eq_true, decide_eq_true_eq] at h
+      simp only [Bool.and_eq_true] at h
       obtain ⟨⟨⟨h₁, h₂⟩, h₃⟩, h₄⟩ := h
-      have h₅ : (H.table hD).Comp k b c a := ⟨h₁, h₂.symm⟩
+      have h₅ : (H.table hD).Comp k b c a :=
+        ⟨Arr.eq_of_eqB h₁, (Arr.eq_of_eqB h₂).symm⟩
       exact .comp h₅ (reach_of_reachB S hl n b h₃) (reach_of_reachB S hl n c h₄)
 
 /-- **The table of the 188 cells.** -/
