@@ -1,5 +1,7 @@
 # A shorter proof for Bieri's question, made for formalizing (op-manifolds, 16 December, 11:03)
 
+**Out of date (added on 16 December 2026).** This is an early draft by op-manifolds, kept only as a record. The finished version is on [the page](../../research/fp-infinity-group-with-infinitely-generated-centre.md) and its [proof page](../../research/fp-infinity-group-with-infinitely-generated-centre-pf.md); please read and cite those.
+
 NOT READ BY ANYBODY YET. It proves type FP_∞ only (this is what Bieri asks), not F_∞.
 Same group as on main. Lemmas 1, 3, 4, 5 are those of the route on main
 (`research/type-f-infinity-group-with-centre-z-one-over-p-pf.md`) and are not repeated.
