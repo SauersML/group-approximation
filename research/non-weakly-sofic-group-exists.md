@@ -184,6 +184,11 @@ given. Each item is a plan or a step that was tried, the point where it breaks, 
   - *Breaks:* large matrices are the hard part. Solvable groups never imitate a finitely generated perfect group other than `1` (Nikolov, Schneider and Thom, arXiv:1703.06092, Theorem 1), and a finitely generated group with models has
     a nontrivial quotient with models in groups `PSL_n(q)` (Theorem 4 there). Covering gives no bound when `|r|/|w|` tends to `0` while `n` grows. A certificate should be tried on cyclic groups, `S_3`, `A_5`, `S_n`
     and `SL_n(F_p)` with `n` and `p` large, in this order. Howie's pair passes all nilpotent groups and dies at `A_5` (`howie-pro-p-tuple-fails-the-profinite-certificate-at-a5`).
+- **One price per move in `PSL_n(q)`: replace every length by the logarithm of the class size, and compare two small elements by it.**
+  - *Breaks:* class sizes do not see the determinant of the lift near `1`. A transvection `t` and the image `x` of `lambda diag(lambda^(-n), 1, ..., 1)`, `lambda^n != 1`, have nearly equal class sizes, but `x` is no product of fewer than
+    `n - 1` conjugates of `t^(+-1)`. Schneider and Thom (arXiv:1709.06286, Example 1) have the same effect in `SL_q(q)`.
+  - *Revives it:* the determinant is the only obstruction and vanishes on commutators, so there only ranks matter (`gem-relative-covering-needs-the-determinant`, unread). This gives no words: whether some `w`, not a consequence of
+    `r_1, ..., r_k`, has rank at most `C` times the largest rank of an `r_i` in all `PSL_n(q)` stays open.
 - **Contradictions made of rules for ranks over `C` or `Z`, or of `ab = 1`.**
   - *Breaks:* for every group `C[G]` has the rank of von Neumann, with `rank(g - 1) >= 1/2` for `g` not `1`. A certificate of one fixed size cannot work for all large `p`
     (`bounded-char-p-certificates-transfer-to-characteristic-zero`).
