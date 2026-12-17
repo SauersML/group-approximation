@@ -86,6 +86,7 @@ theorem push_denominator_pos (hB : IsClosed B) (hne : B.Nonempty) {p : F × Y}
     exact add_pos_of_nonneg_of_pos (norm_nonneg _) ((hB.notMem_iff_infDist_pos hne).1 h')
   · exact add_pos_of_pos_of_nonneg (norm_pos_iff.2 (sub_ne_zero.2 h)) Metric.infDist_nonneg
 
+omit [NormedSpace ℝ F] in
 theorem one_le_pushFactor (hρ : 0 < ρ) (hB : IsClosed B) (hne : B.Nonempty) {p : F × Y}
     (hp : p ∈ (({b} : Set F) ×ˢ B)ᶜ) {t : ℝ} (ht : 0 ≤ t) : 1 ≤ pushFactor b ρ B t p :=
   le_add_of_nonneg_right (mul_nonneg ht (div_pos hρ (push_denominator_pos hB hne hp)).le)
