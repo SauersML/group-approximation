@@ -18,6 +18,7 @@ AI agents, directed by Sauers, wrote the proofs and texts. No human expert has r
 | [`borsuk-mutual-domination`](borsuk-mutual-domination/README.md) | Two finite polyhedra that dominate each other and are not homotopy equivalent |
 | [`bridson-question-11-6`](bridson-question-11-6/README.md) | A finitely generated group quasi-isometric to its product with the integers |
 | [`brin-2v-kazhdan`](brin-2v-kazhdan/README.md) | The Brin–Thompson group 2V has Kazhdan's property (T) |
+| [`brin-nv-kazhdan`](brin-nv-kazhdan/README.md) | Brin's groups nV have Kazhdan's property (T) for every n at least 2 (in work) |
 | [`burton-kechris-3-24`](burton-kechris-3-24/README.md) | A co-induced action need not weakly contain the action it comes from |
 | [`cayley-graph-eigenvalue-one-half`](cayley-graph-eigenvalue-one-half/README.md) | One half is an eigenvalue of a Cayley graph |
 | [`computable-finite-quotients`](computable-finite-quotients/README.md) | Finite quotients that no program can compute, in a product of two free groups |
