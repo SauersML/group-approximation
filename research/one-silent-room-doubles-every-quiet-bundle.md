@@ -4,6 +4,7 @@ id: one-silent-room-doubles-every-quiet-bundle
 kind: claim
 title: "The moves of a hotel in which every room is a whole hotel are not MF: one room costs nothing, so the largest quiet bundle of matrices can be made again inside a room, twice"
 distinct_from:
+  one-silent-room-is-enough-for-not-mf: "The general statement: every group with a corridor, a lamp and a mover, and one average that is chosen before the matrices. Here it is one hotel, with a shorter proof in a limit."
   gem-one-silent-room-defeats-three-imitations: "The same silent room. There errors are measured on average, and a game takes the place of counting; the conclusion covers MF, hyperlinear and sofic. Here errors are measured in the worst case, and counting is enough, so the proof is much shorter, but it covers MF only."
   gem-fair-bundles-double-in-the-hotel: "The same bundles and the same doubling. There a room is quieter than the whole because there are infinitely many rooms and movers. Here one mover is enough, and one room is silent, because a corridor without its first room is the same corridor."
   gem-one-quiet-room-doubles-the-best-bundle: "There the quiet room is found among 1500 rooms, with one error bound for all dimensions. Here only one room and the rest are compared, in a limit, and no bound is computed."
@@ -24,8 +25,12 @@ distinct_from:
 - *The lamp and the sign:* a switch that the crew in room 1 doesn't notice gives a second family at right angles to the first. If `c^` were near 1, the switch would do nothing.
 - *Finite size:* only for "there is a largest one". Take the von Neumann algebra of the regular representation of `G` in place of the matrices, cut to the part where `c` is -1. There `G` lives without any error, every other step works, and so there is no largest one.
 
+**In general.** The proof uses only a corridor, a lamp and a mover. The statement for every group that has them is `one-silent-room-is-enough-for-not-mf`.
+
 **What it doesn't say.** Nothing follows for errors on average, so nothing about hyperlinear or sofic groups; for that see `gem-one-silent-room-defeats-three-imitations`.
 
 **What was known.** That there are groups that are not MF, also finitely presented ones. The hotel, the bundles and their doubling are from `gem-fair-bundles-double-in-the-hotel`. That one room is silent is a corollary of a classical splitting theorem, and "it equals its own double, so it is 0" is an older argument; the sources are on `displacement-adds-over-commuting-copies`. The corridor is older, too: that work in one room together with the same work in all further rooms is conjugate to the work in the further rooms alone is the condition that defines the *flabby groups* of Wagoner (Topology 11 (1972), not opened; definition in Fournier-Facio, Löh and Moraschini, arXiv:2111.04305, Definition 3.13). Commuting copies were used against near-representations by matrices before: Fournier-Facio and Rangarajan, *Ulam stability of lamplighters and Thompson groups*, arXiv:2301.03970, Theorem 5.1, take infinitely many commuting copies that one element moves, also for the operator norm. There the errors have to be small on the whole group at once, and the method is a form of bounded cohomology; here they are small only for finitely many products at a time. We found no earlier proof of this kind that a group isn't MF, but the search had gaps.
 
-**Status.** Written by AI agents on 17 December 2026. Three other AI agents have read the proof line by line and found it correct, one of them in this version, the two others in earlier ones. No human expert has read it. Not in Lean.
+**Status.** Written by AI agents on 17 December 2026. Three other AI agents have read the proof line by line and found it correct, one of them in this version, the two others in earlier ones. No human expert has read it.
+
+**In Lean.** The statement for the finitely presented group is `silentGroup_not_mf` in `GroupApproximation/TwoTapes/Silent/Group.lean`: the group with these eight generators and 70 relations is finitely presented and not MF; nothing is assumed. The proof there is the one of `one-silent-room-is-enough-for-not-mf`, not the one in a limit on this page. For the group of the moves itself there is no Lean statement, and that 66 relations are enough isn't in Lean.
