@@ -50,13 +50,39 @@ def shiftFun (n : ℕ) : ℕ := if n % 2 = 0 then n + 2 else if n = 1 then 0 els
 /-- `... 5 ← 3 ← 1 ← 0 ← 2 ← 4 ← ...` -/
 def shiftInv (n : ℕ) : ℕ := if n % 2 = 1 then n + 2 else if n = 0 then 1 else n - 2
 
+theorem shiftFun_even {n : ℕ} (h : n % 2 = 0) : shiftFun n = n + 2 := if_pos h
+
+theorem shiftFun_odd {n : ℕ} (h : n % 2 = 1) (h₁ : n ≠ 1) : shiftFun n = n - 2 := by
+  have h₂ : ¬ n % 2 = 0 := by omega
+  rw [shiftFun, if_neg h₂, if_neg h₁]
+
+theorem shiftInv_odd {n : ℕ} (h : n % 2 = 1) : shiftInv n = n + 2 := if_pos h
+
+theorem shiftInv_even {n : ℕ} (h : n % 2 = 0) (h₁ : n ≠ 0) : shiftInv n = n - 2 := by
+  have h₂ : ¬ n % 2 = 1 := by omega
+  rw [shiftInv, if_neg h₂, if_neg h₁]
+
 theorem shiftInv_shiftFun (n : ℕ) : shiftInv (shiftFun n) = n := by
-  unfold shiftFun shiftInv
-  split_ifs <;> omega
+  rcases Nat.mod_two_eq_zero_or_one n with h | h
+  · have h₁ : (n + 2) % 2 = 0 := by omega
+    exact (congrArg shiftInv (shiftFun_even h)).trans
+      ((shiftInv_even h₁ (Nat.succ_ne_zero _)).trans (by omega))
+  · by_cases h₁ : n = 1
+    · subst h₁
+      rfl
+    · have h₂ : (n - 2) % 2 = 1 := by omega
+      exact (congrArg shiftInv (shiftFun_odd h h₁)).trans ((shiftInv_odd h₂).trans (by omega))
 
 theorem shiftFun_shiftInv (n : ℕ) : shiftFun (shiftInv n) = n := by
-  unfold shiftFun shiftInv
-  split_ifs <;> omega
+  rcases Nat.mod_two_eq_zero_or_one n with h | h
+  · by_cases h₁ : n = 0
+    · subst h₁
+      rfl
+    · have h₂ : (n - 2) % 2 = 0 := by omega
+      exact (congrArg shiftFun (shiftInv_even h h₁)).trans ((shiftFun_even h₂).trans (by omega))
+  · have h₁ : (n + 2) % 2 = 1 := by omega
+    have h₂ : n + 2 ≠ 1 := by omega
+    exact (congrArg shiftFun (shiftInv_odd h)).trans ((shiftFun_odd h₁ h₂).trans (by omega))
 
 /-- The permutation `... 5 → 3 → 1 → 0 → 2 → 4 → ...` of the natural numbers. -/
 def shift : Equiv.Perm ℕ where

@@ -65,7 +65,9 @@ theorem exists_relabel {B : Type} [Primcodable B] (φ : Agent → A → B) (hφ 
     (Agent.next_partrec.comp (Computable.const e₀) Computable.snd).map
       ((hφ.comp (Computable.fst.comp Computable.fst) (Computable.fst.comp Computable.snd)).pair
         (Computable.snd.comp Computable.snd)).to₂
-  exact exists_agent (fun e h => (e₀.next A k h).map fun m => (φ e m.1, m.2)) h
+  have h₂ : Partrec₂ fun (e : Agent) (h : List Bool) =>
+      (e₀.next A k h).map fun m => ((φ e m.1, m.2) : Move B k) := h
+  exact exists_agent _ h₂
 
 end Programs
 
