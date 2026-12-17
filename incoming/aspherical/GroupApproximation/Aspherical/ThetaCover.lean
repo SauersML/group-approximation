@@ -51,7 +51,7 @@ theorem dir_circ_mul (s : ℝ) (z : ℂ) : dir (circ s * z) = circ s * dir z := 
 /-- A number of norm at most `1/2` is not on the boundary of the square. -/
 theorem depth_pos {z : ℂ} (h1 : 1 / 4 ≤ ‖z‖) (h2 : ‖z‖ ≤ 1 / 2) : 0 < (toPolar z).1 := by
   have hz := norm_dir (ne_zero_of_quarter h1)
-  exact div_pos (by linarith [rim_gt hz]) (rim_sub_pos hz)
+  exact div_pos (by linarith [brim_gt hz]) (brim_sub_pos hz)
 
 end Circle
 
@@ -380,8 +380,8 @@ theorem lam_eq (η : Realization G) : S.lam η.1 = S.fill (ofComplex η) := by
   have h : ∀ (r : ℝ) (b : Bool), coord (ofPolar (r, 1)) b = 3 / 8 * r := by
     intro r b
     have e : rad (r, 1) = 1 - 3 / 4 * r := by
-      change (1 - r) * rim 1 + r / 4 = _
-      rw [rim_one]
+      change (1 - r) * brim 1 + r / 4 = _
+      rw [brim_one]
       ring
     have h1 : (ofPolar (r, 1)).re = 1 - 3 / 4 * r := by
       change ((rad (r, 1) : ℂ) * 1).re = _

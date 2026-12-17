@@ -56,19 +56,19 @@ theorem sqNorm_one : sqNorm 1 = 1 := by
   rw [sqNorm, Complex.one_re, Complex.one_im, abs_one, abs_zero, add_zero]
 
 /-- The distance to the boundary of the square in the direction `u`. -/
-def rim (u : ℂ) : ℝ := 1 / sqNorm u
+def brim (u : ℂ) : ℝ := 1 / sqNorm u
 
-theorem rim_gt {u : ℂ} (hu : ‖u‖ = 1) : 1 / 2 < rim u :=
+theorem brim_gt {u : ℂ} (hu : ‖u‖ = 1) : 1 / 2 < brim u :=
   one_div_lt_one_div_of_lt (one_pos.trans_le (one_le_sqNorm hu)) (sqNorm_lt_two hu)
 
-theorem rim_sub_pos {u : ℂ} (hu : ‖u‖ = 1) : 0 < rim u - 1 / 4 := by
-  have h := rim_gt hu
+theorem brim_sub_pos {u : ℂ} (hu : ‖u‖ = 1) : 0 < brim u - 1 / 4 := by
+  have h := brim_gt hu
   linarith
 
-theorem rim_one : rim 1 = 1 := by rw [rim, sqNorm_one, div_one]
+theorem brim_one : brim 1 = 1 := by rw [brim, sqNorm_one, div_one]
 
 /-- The norm of the number with the polar coordinates `p`. -/
-def rad (p : ℝ × ℂ) : ℝ := (1 - p.1) * rim p.2 + p.1 / 4
+def rad (p : ℝ × ℂ) : ℝ := (1 - p.1) * brim p.2 + p.1 / 4
 
 /-- The number with the polar coordinates `p`. -/
 def ofPolar (p : ℝ × ℂ) : ℂ := (rad p : ℂ) * p.2
@@ -77,15 +77,15 @@ def ofPolar (p : ℝ × ℂ) : ℂ := (rad p : ℂ) * p.2
 def dir (z : ℂ) : ℂ := z / (‖z‖ : ℂ)
 
 /-- The depth and the direction of a number. -/
-def toPolar (z : ℂ) : ℝ × ℂ := ((rim (dir z) - ‖z‖) / (rim (dir z) - 1 / 4), dir z)
+def toPolar (z : ℂ) : ℝ × ℂ := ((brim (dir z) - ‖z‖) / (brim (dir z) - 1 / 4), dir z)
 
 theorem rad_ge {p : ℝ × ℂ} (hp : Coord p) : 1 / 4 ≤ rad p := by
-  have h2 := mul_nonneg (sub_nonneg.2 hp.2.1) (rim_sub_pos hp.2.2).le
+  have h2 := mul_nonneg (sub_nonneg.2 hp.2.1) (brim_sub_pos hp.2.2).le
   rw [rad]
   linarith
 
-theorem rad_le {p : ℝ × ℂ} (hp : Coord p) : rad p ≤ rim p.2 := by
-  have h2 := mul_nonneg hp.1 (rim_sub_pos hp.2.2).le
+theorem rad_le {p : ℝ × ℂ} (hp : Coord p) : rad p ≤ brim p.2 := by
+  have h2 := mul_nonneg hp.1 (brim_sub_pos hp.2.2).le
   rw [rad]
   linarith
 
@@ -101,8 +101,8 @@ theorem sqNorm_ofPolar {p : ℝ × ℂ} (hp : Coord p) : sqNorm (ofPolar p) ≤ 
 
 theorem ofPolar_idle : ofPolar idle = 1 := by
   have h : rad idle = 1 := by
-    change (1 - (0 : ℝ)) * rim 1 + (0 : ℝ) / 4 = 1
-    rw [rim_one]
+    change (1 - (0 : ℝ)) * brim 1 + (0 : ℝ) / 4 = 1
+    rw [brim_one]
     norm_num
   rw [ofPolar, h, Complex.ofReal_one, one_mul]
   rfl
@@ -121,10 +121,10 @@ theorem dir_mul {r : ℝ} (hr : 0 < r) {u : ℂ} (hu : ‖u‖ = 1) : dir ((r : 
 
 theorem toPolar_ofPolar {p : ℝ × ℂ} (hp : Coord p) : toPolar (ofPolar p) = p := by
   have h : 0 < rad p := lt_of_lt_of_le (by norm_num) (rad_ge hp)
-  have h2 := (rim_sub_pos hp.2.2).ne'
+  have h2 := (brim_sub_pos hp.2.2).ne'
   have hd : dir (ofPolar p) = p.2 := dir_mul h hp.2.2
   refine Prod.ext ?_ hd
-  change (rim (dir (ofPolar p)) - ‖ofPolar p‖) / (rim (dir (ofPolar p)) - 1 / 4) = p.1
+  change (brim (dir (ofPolar p)) - ‖ofPolar p‖) / (brim (dir (ofPolar p)) - 1 / 4) = p.1
   rw [hd, norm_ofPolar hp, div_eq_iff h2, rad]
   ring
 
@@ -133,24 +133,24 @@ theorem ne_zero_of_quarter {z : ℂ} (h : 1 / 4 ≤ ‖z‖) : z ≠ 0 := by
   rw [e, norm_zero] at h
   norm_num at h
 
-theorem norm_le_rim {z : ℂ} (hz : z ≠ 0) (h : sqNorm z ≤ 1) : ‖z‖ ≤ rim (dir z) := by
+theorem norm_le_brim {z : ℂ} (hz : z ≠ 0) (h : sqNorm z ≤ 1) : ‖z‖ ≤ brim (dir z) := by
   refine (le_div_iff₀ (one_pos.trans_le (one_le_sqNorm (norm_dir hz)))).2 ?_
   rw [← sqNorm_mul (norm_nonneg z), mul_dir hz]
   exact h
 
 theorem coord_toPolar {z : ℂ} (h1 : 1 / 4 ≤ ‖z‖) (h2 : sqNorm z ≤ 1) : Coord (toPolar z) := by
   have hz := ne_zero_of_quarter h1
-  have h3 := rim_gt (norm_dir hz)
-  have h4 := norm_le_rim hz h2
+  have h3 := brim_gt (norm_dir hz)
+  have h4 := norm_le_brim hz h2
   refine ⟨div_nonneg (by linarith) (by linarith), ?_, norm_dir hz⟩
   exact div_le_one_of_le₀ (by linarith) (by linarith)
 
 theorem ofPolar_toPolar {z : ℂ} (h1 : 1 / 4 ≤ ‖z‖) : ofPolar (toPolar z) = z := by
   have hz := ne_zero_of_quarter h1
-  have h4 := (rim_sub_pos (norm_dir hz)).ne'
+  have h4 := (brim_sub_pos (norm_dir hz)).ne'
   have h5 : rad (toPolar z) = ‖z‖ := by
-    have h6 : (toPolar z).1 * (rim (dir z) - 1 / 4) = rim (dir z) - ‖z‖ := div_mul_cancel₀ _ h4
-    change (1 - (toPolar z).1) * rim (dir z) + (toPolar z).1 / 4 = ‖z‖
+    have h6 : (toPolar z).1 * (brim (dir z) - 1 / 4) = brim (dir z) - ‖z‖ := div_mul_cancel₀ _ h4
+    change (1 - (toPolar z).1) * brim (dir z) + (toPolar z).1 / 4 = ‖z‖
     linear_combination -h6
   rw [ofPolar, h5]
   exact mul_dir hz
@@ -158,19 +158,19 @@ theorem ofPolar_toPolar {z : ℂ} (h1 : 1 / 4 ≤ ‖z‖) : ofPolar (toPolar z)
 theorem toPolar_one : toPolar 1 = idle := by
   have h : dir 1 = 1 := by rw [dir, norm_one, Complex.ofReal_one, div_one]
   refine Prod.ext ?_ h
-  change (rim (dir 1) - ‖(1 : ℂ)‖) / (rim (dir 1) - 1 / 4) = 0
-  rw [h, rim_one, norm_one, sub_self, zero_div]
+  change (brim (dir 1) - ‖(1 : ℂ)‖) / (brim (dir 1) - 1 / 4) = 0
+  rw [h, brim_one, norm_one, sub_self, zero_div]
 
 theorem depth_of_quarter {z : ℂ} (h : ‖z‖ = 1 / 4) : (toPolar z).1 = 1 := by
-  have h3 := (rim_sub_pos (norm_dir (ne_zero_of_quarter h.ge))).ne'
-  change (rim (dir z) - ‖z‖) / (rim (dir z) - 1 / 4) = 1
+  have h3 := (brim_sub_pos (norm_dir (ne_zero_of_quarter h.ge))).ne'
+  change (brim (dir z) - ‖z‖) / (brim (dir z) - 1 / 4) = 1
   rw [h]
   exact div_self h3
 
 variable {Z : Type*} [TopologicalSpace Z]
 
-theorem continuous_rim {g : Z → ℂ} (hg : Continuous g) (h : ∀ z, ‖g z‖ = 1) :
-    Continuous fun z ↦ rim (g z) :=
+theorem continuous_brim {g : Z → ℂ} (hg : Continuous g) (h : ∀ z, ‖g z‖ = 1) :
+    Continuous fun z ↦ brim (g z) :=
   continuous_const.div (continuous_sqNorm.comp hg) fun z ↦
     (one_pos.trans_le (one_le_sqNorm (h z))).ne'
 
@@ -179,16 +179,16 @@ theorem continuous_ofPolar {g : Z → ℝ × ℂ} (hg : Continuous g) (h : ∀ z
   have h1 : Continuous fun z ↦ (g z).1 := continuous_fst.comp hg
   have h2 : Continuous fun z ↦ (g z).2 := continuous_snd.comp hg
   exact (Complex.continuous_ofReal.comp
-    (((continuous_const.sub h1).mul (continuous_rim h2 h)).add (h1.div_const 4))).mul h2
+    (((continuous_const.sub h1).mul (continuous_brim h2 h)).add (h1.div_const 4))).mul h2
 
 theorem continuous_toPolar {g : Z → ℂ} (hg : Continuous g) (h : ∀ z, 1 / 4 ≤ ‖g z‖) :
     Continuous fun z ↦ toPolar (g z) := by
   have h0 : ∀ z, g z ≠ 0 := fun z ↦ ne_zero_of_quarter (h z)
   have h1 : Continuous fun z ↦ dir (g z) := hg.div (Complex.continuous_ofReal.comp hg.norm)
     fun z ↦ Complex.ofReal_ne_zero.2 (norm_ne_zero_iff.2 (h0 z))
-  have h2 := continuous_rim h1 fun z ↦ norm_dir (h0 z)
+  have h2 := continuous_brim h1 fun z ↦ norm_dir (h0 z)
   exact ((h2.sub hg.norm).div (h2.sub continuous_const)
-    fun z ↦ (rim_sub_pos (norm_dir (h0 z))).ne').prodMk h1
+    fun z ↦ (brim_sub_pos (norm_dir (h0 z))).ne').prodMk h1
 
 /-! ### The two coordinates of a pair -/
 
