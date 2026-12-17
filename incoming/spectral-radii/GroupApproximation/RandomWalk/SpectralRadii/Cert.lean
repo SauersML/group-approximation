@@ -19,28 +19,28 @@ section General
 
 variable {G : Type*} [Group G]
 
+/-- A superharmonic function bounds the probabilities of all places. -/
+theorem prob_le_of_super (L : Law G) {f : G → ℝ} {lam : ℝ} (hl : 0 ≤ lam) (h0 : ∀ x, 0 ≤ f x)
+    (h1 : f 1 = 1) (h : ∀ x, L.T f x ≤ lam * f x) (n : ℕ) (x : G) :
+    L.prob n x ≤ lam ^ n * f x := by
+  induction n generalizing x with
+  | zero =>
+    rw [L.prob_zero, pow_zero, one_mul]
+    by_cases hx : x = 1
+    · rw [hx, dirac_one, h1]
+    · rw [dirac_of_ne hx]; exact h0 x
+  | succ n ih =>
+    rw [L.prob_succ]
+    calc L.T (L.prob n) x ≤ L.T (lam ^ n • f) x :=
+          sum_le_sum fun s _ => mul_le_mul_of_nonneg_left (ih _) (L.w_pos s).le
+      _ = lam ^ n * L.T f x := by rw [L.T_smul]; rfl
+      _ ≤ lam ^ n * (lam * f x) := mul_le_mul_of_nonneg_left (h x) (pow_nonneg hl n)
+      _ = lam ^ (n + 1) * f x := by rw [pow_succ]; ring
+
 /-- A superharmonic function bounds the return probabilities. -/
 theorem bdd_of_super (L : Law G) {f : G → ℝ} {lam : ℝ} (hl : 0 ≤ lam) (h0 : ∀ x, 0 ≤ f x)
-    (h1 : f 1 = 1) (h : ∀ x, L.T f x ≤ lam * f x) : Bdd L lam := by
-  have key : ∀ n x, L.prob n x ≤ lam ^ n * f x := by
-    intro n
-    induction n with
-    | zero =>
-      intro x
-      rw [L.prob_zero, pow_zero, one_mul]
-      by_cases hx : x = 1
-      · rw [hx, dirac_one, h1]
-      · rw [dirac_of_ne hx]; exact h0 x
-    | succ n ih =>
-      intro x
-      rw [L.prob_succ]
-      calc L.T (L.prob n) x ≤ L.T (lam ^ n • f) x :=
-            sum_le_sum fun s _ => mul_le_mul_of_nonneg_left (ih _) (L.w_pos s).le
-        _ = lam ^ n * L.T f x := by rw [L.T_smul]; rfl
-        _ ≤ lam ^ n * (lam * f x) := mul_le_mul_of_nonneg_left (h x) (pow_nonneg hl n)
-        _ = lam ^ (n + 1) * f x := by rw [pow_succ]; ring
-  intro n
-  have h2 := key n 1
+    (h1 : f 1 = 1) (h : ∀ x, L.T f x ≤ lam * f x) : Bdd L lam := fun n => by
+  have h2 := prob_le_of_super L hl h0 h1 h n 1
   rwa [h1, mul_one] at h2
 
 /-- If the return series of a symmetric walk converges at `w`, then so do the series of the other
@@ -247,6 +247,32 @@ theorem weight_identity {a b w v X Y t : ℝ} (hw : 0 < w) (hv : 0 < v) (hX : 0 
     _ = (X + Y * (1 - 1 / Y)) / t := by rw [e1, e2]; ring
     _ = (X + Y - 1) / t := by rw [e3, add_sub_assoc]
 
+/-- If the return series of the walk on the free product converges at `z`, then there are points at
+which both sums in `cert` are equal to `1 / z`. -/
+theorem converse_weights (L : ∀ i, Law (M i)) {z : ℝ} (hz : 0 < z)
+    (hP : Summable fun n => (mix L α hα hs).prob n 1 * z ^ n) :
+    ∃ w : Bool → ℝ, (∀ i, α i * z ≤ w i) ∧
+      (∀ i, Summable fun k => (L i).prob k 1 * w i ^ k) ∧ (∀ i, 1 ≤ gf (L i) (w i)) ∧
+      w false * gf (L false) (w false) =
+        α false * (z * (gf (L false) (w false) + gf (L true) (w true) - 1)) ∧
+      α false / w false + α true * ((1 - 1 / gf (L true) (w true)) / w true) = 1 / z ∧
+      α true / w true + α false * ((1 - 1 / gf (L false) (w false)) / w false) = 1 / z := by
+  obtain ⟨w, h1, h2, h3, h4⟩ := converse L α hα hs hz hP
+  have hw0 : ∀ i, 0 < w i := fun i => (mul_pos (hα i) hz).trans_le (h1 i)
+  have hY : ∀ i, 1 ≤ gf (L i) (w i) := fun i => one_le_gf (L i) (hw0 i).le (h2 i)
+  have hP1 : 1 ≤ gf (mix L α hα hs) z := one_le_gf _ hz.le hP
+  have ht0 : 0 < z * gf (mix L α hα hs) z := mul_pos hz (one_pos.trans_le hP1)
+  have hP0 : (gf (L false) (w false) + gf (L true) (w true) - 1) /
+      (z * gf (mix L α hα hs) z) = 1 / z := by
+    rw [← h4, div_eq_div_iff ht0.ne' hz.ne']; ring
+  have i1 := weight_identity (hw0 false) (hw0 true) (one_pos.trans_le (hY false))
+    (one_pos.trans_le (hY true)) ht0 (h3 false) (h3 true)
+  have i2 := weight_identity (hw0 true) (hw0 false) (one_pos.trans_le (hY true))
+    (one_pos.trans_le (hY false)) ht0 (h3 true) (h3 false)
+  rw [add_comm (gf (L true) (w true))] at i2
+  rw [hP0] at i1 i2
+  exact ⟨w, h1, h2, hY, by rw [h3, h4], i1, i2⟩
+
 /-- **Comparison of two free products.** The first factor is changed. If its return series grows by
 at most `e` at the point that belongs to `z`, then the radius is at most `(1 + e) / z`. -/
 theorem compare {L L' : ∀ i, Law (M i)} (hsym : ∀ i, (L' i).Symm) (ht : L' true = L true)
@@ -258,13 +284,9 @@ theorem compare {L L' : ∀ i, Law (M i)} (hsym : ∀ i, (L' i).Symm) (ht : L' t
       1 ≤ gf (L false) w → w ≤ hi)
     (hU : ∀ w, α false * z ≤ w → w ≤ hi → gf (L' false) w ≤ gf (L false) w + e) :
     Bdd (mix L' α hα hs) ((1 + e) / z) := by
-  obtain ⟨w, h1, h2, h3, h4⟩ := converse L α hα hs hz hP
+  obtain ⟨w, h1, h2, hY, h3, i1, i2⟩ := converse_weights hα hs L hz hP
   have hw0 : ∀ i, 0 < w i := fun i => (mul_pos (hα i) hz).trans_le (h1 i)
-  have hY : ∀ i, 1 ≤ gf (L i) (w i) := fun i => one_le_gf (L i) (hw0 i).le (h2 i)
-  have hP1 : 1 ≤ gf (mix L α hα hs) z := one_le_gf _ hz.le hP
-  have ht0 : 0 < z * gf (mix L α hα hs) z := mul_pos hz (one_pos.trans_le hP1)
-  have hhi' : w false ≤ hi :=
-    hw _ _ (h1 false) (h1 true) (h2 true) (by rw [h3, h4]) (hY false)
+  have hhi' : w false ≤ hi := hw _ _ (h1 false) (h1 true) (h2 true) h3 (hY false)
   have hsum : ∀ i x, Summable fun k => (L' i).prob k x * w i ^ k := by
     intro i x
     refine summable_at (hsym i) (hw0 i) ?_ x
@@ -277,16 +299,6 @@ theorem compare {L L' : ∀ i, Law (M i)} (hsym : ∀ i, (L' i).Symm) (ht : L' t
         (summable_geometric_of_lt_one (hw0 false).le (hhi'.trans_lt hhi))
   have hY' : 1 ≤ gf (L' false) (w false) := one_le_gf _ (hw0 false).le (hsum false 1)
   have hUw := hU _ (h1 false) hhi'
-  have hP0 : (gf (L false) (w false) + gf (L true) (w true) - 1) /
-      (z * gf (mix L α hα hs) z) = 1 / z := by
-    rw [← h4]
-    rw [div_eq_div_iff ht0.ne' hz.ne']; ring
-  have i1 := weight_identity (hw0 false) (hw0 true) (one_pos.trans_le (hY false))
-    (one_pos.trans_le (hY true)) ht0 (h3 false) (h3 true)
-  have i2 := weight_identity (hw0 true) (hw0 false) (one_pos.trans_le (hY true))
-    (one_pos.trans_le (hY false)) ht0 (h3 true) (h3 false)
-  rw [add_comm (gf (L true) (w true))] at i2
-  rw [hP0] at i1 i2
   have hz1 : 1 / z ≤ (1 + e) / z := div_le_div_of_nonneg_right (by linarith) hz.le
   refine cert hα hs L' hw0 hsum fun i => ?_
   cases i with

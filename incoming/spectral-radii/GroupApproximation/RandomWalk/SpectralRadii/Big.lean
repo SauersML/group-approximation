@@ -370,7 +370,7 @@ noncomputable def AI (I : Set ℕ) : Law LL :=
 
 theorem AI_ratl (I : Set ℕ) : Ratl (AI I) := fun _ => ⟨1 / 65, by
   show (1 / 65 : ℝ) = _
-  push_cast; ring⟩
+  norm_num⟩
 
 theorem AI_symm (I : Set ℕ) : (AI I).Symm := by
   refine ⟨Equiv.optionCongr (Equiv.prodCongr (Equiv.refl _)
@@ -523,7 +523,7 @@ theorem mem_split_of_pattern {g : FF} (hg : g ≠ 1) {x : Bool} {s : List J} {p 
   have e1 : bt (none :: s1) = pos g x * (pos g (!x))⁻¹ := by
     rw [hn, ← h5, mul_inv_rev, inv_inv, mul_inv_cancel_left]
   have e2 : bt (none :: s2) = (pos g x * (pos g (!x))⁻¹)⁻¹ := by
-    rw [hn, ← h8, mul_inv_rev, mul_inv_rev, inv_inv, inv_inv, inv_inv]
+    rw [hn, ← h8]
     group
   have e3 : bt (none :: s3) = pos g x * (pos g (!x))⁻¹ := by
     rw [hn, ← h11, mul_inv_rev, inv_inv, mul_inv_cancel_left]
@@ -626,7 +626,8 @@ theorem ev_cw (I : Set ℕ) (k : ℕ) : ev I (cw k) = 1 ↔ k ∈ I := by
       rw [ev_cons, ev_letters]; rfl
     have e3 : ev I (none :: (FreeGroup.invRev (gw k)).map some) = lampI I * sh (gk k)⁻¹ := by
       rw [ev_cons, ev_letters, gk, FreeGroup.inv_mk]; rfl
-    rw [cw, ev_append, ev_append, e2, e3, hu, mul_assoc]
+    have e4 : lampI I * sh (gk k) * (lampI I * sh (gk k)⁻¹) = u := by rw [hu, mul_assoc]
+    rw [cw, ev_append, ev_append, e2, e3, e4]
   have ub : u.b = 1 := by
     rw [hu]
     show (1 : FF) * (gk k * (1 * (gk k)⁻¹)) = 1
