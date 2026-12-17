@@ -359,16 +359,20 @@ theorem mean_eq_two_iff (v : G) : mean (unif κ) v = 2 ↔ r v = v2 := by
     have h4 : ∑ r', unif κ r' * 2 = 2 := by rw [← Finset.sum_mul, h.sum_unif, one_mul]
     have h5 : ∑ r', unif κ r' * val (r' v) = 2 := h1
     rcases lt_or_gt_of_ne h3 with e | e
-    · refine absurd (h5.trans h4.symm) (Finset.sum_lt_sum (fun r' _ ↦ ?_)
-        ⟨r, Finset.mem_univ r, mul_lt_mul_of_pos_left e hr⟩).ne
-      by_cases h' : unif κ r' = 0
-      · rw [h', zero_mul, zero_mul]
-      · exact mul_le_mul_of_nonneg_left (val_low (h.le r' (mem_of_unif h') v) e) (unif_nonneg r')
-    · refine absurd (h5.trans h4.symm) (Finset.sum_lt_sum (fun r' _ ↦ ?_)
-        ⟨r, Finset.mem_univ r, mul_lt_mul_of_pos_left e hr⟩).ne'
-      by_cases h' : unif κ r' = 0
-      · rw [h', zero_mul, zero_mul]
-      · exact mul_le_mul_of_nonneg_left (val_high (h.le r' (mem_of_unif h') v) e) (unif_nonneg r')
+    · have h6 : unif κ r * val (r v) < unif κ r * 2 := mul_lt_mul_of_pos_left e hr
+      have h7 : ∑ r', unif κ r' * val (r' v) < ∑ r', unif κ r' * 2 := by
+        refine Finset.sum_lt_sum (fun r' _ ↦ ?_) ⟨r, Finset.mem_univ r, h6⟩
+        by_cases h' : unif κ r' = 0
+        · rw [h', zero_mul, zero_mul]
+        · exact mul_le_mul_of_nonneg_left (val_low (h.le r' (mem_of_unif h') v) e) (unif_nonneg r')
+      exact h7.ne (h5.trans h4.symm)
+    · have h6 : unif κ r * 2 < unif κ r * val (r v) := mul_lt_mul_of_pos_left e hr
+      have h7 : ∑ r', unif κ r' * 2 < ∑ r', unif κ r' * val (r' v) := by
+        refine Finset.sum_lt_sum (fun r' _ ↦ ?_) ⟨r, Finset.mem_univ r, h6⟩
+        by_cases h' : unif κ r' = 0
+        · rw [h', zero_mul, zero_mul]
+        · exact mul_le_mul_of_nonneg_left (val_high (h.le r' (mem_of_unif h') v) e) (unif_nonneg r')
+      exact h7.ne (h4.trans h5.symm)
   · intro e
     have e' : val (r v) = 2 := by
       rw [e]

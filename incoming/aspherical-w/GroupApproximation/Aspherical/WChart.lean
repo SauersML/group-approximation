@@ -353,6 +353,12 @@ theorem om_spin_ne (u : ℂ) (x : S.U → ℝ) {y : V} (h : y ≠ y₀) : S.om y
   rw [om_put, if_neg h]
 
 omit [Fintype V] in
+theorem spin_of_ne (u : ℂ) (x : S.U → ℝ) {v : S.U} (h : ∀ e, S.ι e ≠ v) :
+    S.spin y₀ u x v = x v := by
+  unfold spin
+  exact S.put_of_ne _ _ h
+
+omit [Fintype V] in
 theorem norm_om_spin {u : ℂ} (hu : ‖u‖ = 1) (x : S.U → ℝ) (y : V) : ‖S.om y (S.spin y₀ u x)‖ = ‖S.om y x‖ := by
   by_cases h : y = y₀
   · rw [h, om_spin_self, norm_mul, hu, one_mul]
@@ -462,6 +468,11 @@ def Model : Set ((↥(C.erase y₀) → ℂ) × (S.U → ℝ)) := {q | q.2 ∈ S
 /-- The point with positive real `om y₀`. -/
 def pt (q : (↥(C.erase y₀) → ℂ) × (S.U → ℝ)) : S.U → ℝ := S.put (S.zz C y₀ q.1 q.2) q.2
 
+theorem pt_of_ne (q : (↥(C.erase y₀) → ℂ) × (S.U → ℝ)) {v : S.U} (h : ∀ e, S.ι e ≠ v) :
+    S.pt C y₀ q v = q.2 v := by
+  unfold pt
+  exact S.put_of_ne _ _ h
+
 theorem om_pt_self (q : (↥(C.erase y₀) → ℂ) × (S.U → ℝ)) : S.om y₀ (S.pt C y₀ q) = (mrad q.1 : ℂ) := by
   unfold pt
   rw [om_put, zz_self]
@@ -489,7 +500,10 @@ theorem continuousOn_pt : ContinuousOn (S.pt C y₀) (S.Good C y₀) := by
         show S.zz C y₀ q.1 q.2 y = S.om y q.2
         unfold zz
         rw [dif_neg hy, if_neg hy']
-  exact S.continuous_put.comp_continuousOn (h1.prodMk continuous_snd.continuousOn)
+  have h2 : ContinuousOn ((fun p : (V → ℂ) × (S.U → ℝ) => S.put p.1 p.2) ∘
+      fun q : (↥(C.erase y₀) → ℂ) × (S.U → ℝ) => (S.zz C y₀ q.1 q.2, q.2)) (S.Good C y₀) :=
+    S.continuous_put.comp_continuousOn (h1.prodMk continuous_snd.continuousOn)
+  exact h2
 
 variable {C y₀}
 
@@ -543,6 +557,11 @@ variable (C y₀) in
 def forth (x : S.U → ℝ) : (↥(C.erase y₀) → ℂ) × (S.U → ℝ) :=
   (fun w => S.om w.1 x / (‖S.om y₀ x‖ : ℂ), S.flat C (1 / 2) x)
 
+theorem back_of_ne (q : (↥(C.erase y₀) → ℂ) × (S.U → ℝ)) {v : S.U} (h : ∀ e, S.ι e ≠ v) :
+    S.back C y₀ γ l q v = q.2 v := by
+  unfold back
+  rw [S.spin_of_ne y₀ _ _ h, S.pt_of_ne C y₀ q h]
+
 theorem continuousOn_back (h₀ : y₀ ∈ C) : ContinuousOn (S.back C y₀ γ l) (S.Model C y₀ ∩ S.Good C y₀) := by
   have h1 : ContinuousOn (S.pt C y₀) (S.Model C y₀ ∩ S.Good C y₀) :=
     (S.continuousOn_pt C y₀).mono Set.inter_subset_right
@@ -586,8 +605,7 @@ theorem back_spec (h₀ : y₀ ∈ C) {q : (↥(C.erase y₀) → ℂ) × (S.U �
       rw [S.om_spin_ne y₀ _ _ hy']
       unfold pt
       rw [om_put, S.zz_not h₀ q.1 q.2 hy]
-    · show S.put _ (S.put _ q.2) v = q.2 v
-      rw [S.put_of_ne _ _ hv, S.put_of_ne _ _ hv]
+    · exact S.back_of_ne γ l q hv
 
 /-- Where the chart is good. -/
 def Mid (C : Finset V) : Set (S.U → ℝ) :=
@@ -599,8 +617,9 @@ theorem isOpen_mid : IsOpen (S.Mid C) := by
     ext x
     simp only [Mid, Set.mem_inter_iff, Set.mem_iInter, Set.mem_setOf_eq]
   rw [e]
-  exact (isOpen_iInter_of_finite fun y => isOpen_lt (S.om_continuous y.1).norm continuous_const).inter
-    (isOpen_iInter_of_finite fun y => isOpen_lt continuous_const (S.om_continuous y.1).norm)
+  refine IsOpen.inter (isOpen_iInter_of_finite fun y => ?_) (isOpen_iInter_of_finite fun y => ?_)
+  · exact isOpen_lt (S.om_continuous y.1).norm continuous_const
+  · exact isOpen_lt continuous_const (S.om_continuous y.1).norm
 
 theorem back_forth (h₀ : y₀ ∈ C) {x : S.U → ℝ} (hx : x ∈ S.W γ l) (hm : x ∈ S.Mid C) :
     S.back C y₀ γ l (S.forth C y₀ x) = x := by
@@ -649,9 +668,7 @@ theorem back_forth (h₀ : y₀ ∈ C) {x : S.U → ℝ} (hx : x ∈ S.W γ l) (
       exact S.om_of_mem_W γ l y₀ hx hhalf
     · rw [S.om_spin_ne y₀ _ _ hy]
       exact hom y hy
-  · show S.put _ (S.put _ (S.flat C (1 / 2) x)) v = x v
-    rw [S.put_of_ne _ _ hv, S.put_of_ne _ _ hv]
-    exact S.flat_other C _ x fun ⟨y, _, b, h⟩ => hv _ h
+  · exact (S.back_of_ne γ l _ hv).trans (S.flat_other C (1 / 2) x fun ⟨y, _, b, h⟩ => hv _ h)
 
 omit [Fintype V] in
 theorem forth_mem {x : S.U → ℝ} (hx : x ∈ S.Theta) (hm : x ∈ S.Mid C) :
