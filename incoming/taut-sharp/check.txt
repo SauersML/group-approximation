@@ -1,0 +1,2 @@
+# taut-sharp, 2026-12-17T21:48Z: Rigidity: the determinant inequality with the smaller exponent
+GroupApproximation.Taut.Cayley.Sharp GroupApproximation.Taut.Cayley.sharpDetInequality GroupApproximation.Taut.Cayley.sharpCayleyInequality GroupApproximation.Taut.Cayley.sharpCayleyMeanInequality
