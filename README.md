@@ -12,6 +12,8 @@
 - **Do commuting sofic actions combine to a sofic action?** (Gao, Kunnawalkam Elayavalli and Patchell, 2024) [No](research/commuting-sofic-actions-need-not-combine.md). [[Lean](Palomar/GKPCommutingActionsChallenge.lean)]
 - **Is every amenable LERF group stable in permutations?** (Becker, Lubotzky and Thom, 2018) [No](research/amenable-lerf-group-not-permutation-stable.md). [[Lean](palomar-packages/blt-question-8-6)]
 - **Do Brin's groups nV have property (T)?** (Zaremsky, 2023; Genevois, 2026; Sauer and Schesler, 2026) [Yes, for every n ≥ 2](research/brin-2v-has-kazhdan-t.md). [[Lean](palomar-packages/brin-nv-kazhdan)]
+- **Is every linear sofic group sofic?** (Arzhantseva and Păunescu, 2012) [No](research/linear-sofic-nonsofic-in-every-characteristic.md).
+- **Is every left-orderable or locally indicable group sofic?** (Jaikin-Zapirain and López-Álvarez, 2018; Kielak and Sun, 2024) [Not all](research/locally-indicable-group-that-is-not-hyperlinear.md). [[Lean](palomar-packages/locally-indicable-nonsofic)]
 
 **Chance, physics and networks**
 
@@ -30,6 +32,14 @@
 - **How many infinite road systems can a scale-invariant road network have?** (Aldous, 2012) [At most two](research/road-networks-have-one-or-two-infinite-road-systems.md).
 - **By how much do shortest routes in random proximity networks vary?** (Aldous; Hirsch, Neuhäuser and Schmidt, 2016) [Length by r^(1/3), place by r^(2/3)](research/shortest-routes-in-proximity-networks-have-kpz-exponents.md).
 - **Can two reflected Brownian motions in a triangle meet at the best rate?** (Burdzy's list, Problem 4) [Yes](research/efficient-couplings-in-every-triangle-from-all-points.md).
+- **Can two reflected Brownian motions with the same noise stay apart in a bounded smooth planar domain?** (Burdzy, Chen and Jones, 2006; Burdzy's list, Problem 5(i)) [No, however many holes it has](research/synchronous-reflected-brownian-motions-converge.md).
+- **Are excursions of random Eulerian circuits on the d-torus, d ≥ 3, always tiny or huge?** (Aldous, 2003) [Yes, never in between](research/random-eulerian-circuits-have-no-medium-excursions.md).
+- **From which directions does Brownian motion approach its exit point in dimension d ≥ 3?** (Burdzy's list, Problem 1) [From all, or from exactly one half](research/brownian-approach-directions-sphere-or-hemisphere.md).
+- **Does an infinite empire appear in finite time if neighbouring regions merge at rate 1?** (Aldous, 2010) [No, nor at any bounded rates](research/bounded-merger-rates-never-make-an-infinite-empire.md).
+- **Does the random walk on a transitive graph of bounded degree mix within diameter squared?** (Peres, 2009) [No, it can need D² log D](research/mixing-on-transitive-graphs-can-exceed-diameter-squared.md). [[Lean](GroupApproximation/MixingDiameter/Main.lean)]
+- **Are Ising updates in fixed order at most a constant factor slower than random ones?** (Levin, Peres and Wilmer, 2009) [No, it can be n times slower](research/ising-sweeps-can-be-n-times-slower-than-random.md).
+- **Do cities in the Aldous–Huang model grow at the predicted rates?** (Aldous and Huang, 2012) [Yes, above the predicted border](research/spatial-city-growth-has-the-predicted-phases.md).
+- **Can Fleming–Viot particles die infinitely often in finite time in a bounded Lipschitz domain?** (Burdzy's list, Problem 6) [Yes, with N ≥ 3, d ≥ 3](research/fleming-viot-particles-in-steep-lipschitz-domains.md).
 
 **Rigidity and dynamics**
 
@@ -42,6 +52,7 @@
 - **Does a co-induced action weakly contain the action it comes from?** (Kechris, 2012) [Not always](research/relative-rokhlin-lemma-fails-for-co-induced-actions.md). [[Lean](palomar-packages/burton-kechris-3-24)]
 - **Does positive naive entropy force finite stabilizers?** (Bowen, 2017) [Yes](research/positive-naive-entropy-forces-finite-stabilizers.md). [[Lean](palomar-packages/naive-entropy)]
 - **Is there one group that measurably contains all others?** (S. Thomas, 2026) [No](research/no-group-measurably-contains-every-fg-group.md).
+- **Is a free action treeable if it weakly contains a free treeable action?** (Burton and Kechris, 2016) [Yes](research/treeability-goes-up-under-weak-containment.md).
 
 **Shapes and spaces**
 
@@ -53,6 +64,7 @@
 - **Does the mapping class group of the Loch Ness monster have finite quotients?** (Chandran, Patel and Vlamis, 2021) [Yes, all finite groups](research/loch-ness-monster-group-maps-onto-every-finite-group.md). [[Lean](palomar-packages/loch-ness-finite-quotients)]
 - **Is every CAT(0) group virtually the group of a simple complex of finite groups?** (Haglund, 2008) [No](research/cat0-group-that-is-never-a-simple-complex-of-groups.md). [[Lean](palomar-packages/haglund-cat0-group)]
 - **Is the Σ¹-conjecture for Artin groups true?** [No](research/artin-sigma1-conjecture-fails-for-an-even-k4-artin-group.md). [[Lean](palomar-packages/sigma1-artin)]
+- **Do two quasi-homeomorphic ANRs have the same shape?** (Borsuk, 1975) [No](research/quasi-homeomorphic-anrs-of-different-homotopy-type.md).
 
 **Infinite groups**
 
@@ -75,6 +87,8 @@
 - **Is every right-orderable n-Engel group nilpotent?** (Traustason, 2009) [Yes](research/left-orderable-n-engel-groups-are-nilpotent.md).
 - **Can a type [A₂] action have an image that is not finitely presented?** (Fournier-Facio, Wu and Zaremsky, 2026) [Yes](research/a2-action-with-non-finitely-presented-image.md). [[Lean](Palomar/TypeA2Challenge.lean)]
 - **Can (1 − x₁)u = bv always be solved in the group ring of Thompson's group F?** (Guba, 2022) [Yes](research/thompson-f-one-minus-x1-is-ore-with-every-element.md). [[Lean](Palomar/GubaThompsonChallenge.lean)]
+- **How undecidable is it whether a finite presentation defines a simple group?** (Miller, 1992; Chiodo, 2011) [Exactly Π⁰₂-complete](research/simplicity-of-fp-groups-is-pi2-complete.md).
+- **Is there a duality group whose dualizing module is not free abelian?** (Bieri, 1976) [Yes, in every dimension n ≥ 3](research/duality-group-with-non-free-dualizing-module.md).
 
 **Operator algebras**
 
@@ -84,6 +98,180 @@
 - **Are all traces on a uniform tracial completion continuous?** (Problem XXII) [No](research/artifacts/stw22-trace-problem-counterexample-audit-2026-08-31.md). [[Lean](Palomar/STWProblemXXIIChallenge.lean)]
 - **Is the Toeplitz algebra of the Dixmier–Douady module properly infinite?** (Blanchard, 2015) [Yes](palomar-packages/older/blanchard-toeplitz/README.md). [[Lean](Palomar/BlanchardToeplitzChallenge.lean)]
 - **Are rationally K-stable AH algebras K-stable?** (Vaidyanathan) [No](research/artifacts/stw59-rational-k-stability-torsion-euler-tower-2026-09-05.md).
+- **Is every W\*-bundle with hyperfinite II₁ fibres over a compact metrizable space trivial?** (Bosa, Brown, Sato, Tikuisis, White and Winter, 2015) [No](research/nontrivial-w-star-bundle-with-r-fibres-exists.md).
+
+## Smaller problems answered
+
+**Can finite things imitate every group?**
+
+- **Is every flexibly permutation-stable group permutation-stable?** (Lubotzky, Kourovka 21.85) [No](research/flexible-and-strict-permutation-stability-differ.md).
+- **Is an action of a free product sofic if its restrictions to the factors are?** (Gao, Kunnawalkam Elayavalli and Patchell, 2024) [Yes](research/free-products-of-sofic-actions-are-sofic.md).
+- **Is a group sofic if its unlabelled Cayley graph is a limit of finite graphs?** (Timár, 2011) [No](research/soficity-not-visible-in-unlabelled-cayley-graphs.md).
+- **Is every unimodular random graph that excludes a minor a limit of finite graphs?** (Solé-Pi, 2025) [Yes](research/unimodular-graphs-that-exclude-a-minor-are-limits.md).
+- **Is a group that is linear sofic in prime characteristic also linear sofic over Q?** (Stolz, 2013) [No](research/linear-soficity-depends-on-the-characteristic.md).
+- **Can a nonabelian simple group be approximated by finite solvable groups?** (Nikolov, Schneider and Thom, 2017) [Yes](research/simple-group-sofic-by-finite-p-groups.md).
+- **Is soficity of a monoid determined by its units and how they act from the right?** (Kambites, 2014) [No](research/soficity-of-monoids-depends-on-nonunit-products.md). [[Lean](palomar-packages/kambites-question-5-4)]
+- **Is every torsion group Ulam stable?** (Fournier-Facio and Rangarajan, 2023) [No](research/torsion-groups-need-not-be-ulam-stable.md).
+- **Is there a residually finite Frobenius stable group without property (T₂)?** (Fournier-Facio, 2026) [Yes](research/rf-frobenius-stable-kazhdan-group-without-t2.md).
+- **Is every extension of a sofic group by a weakly sofic kernel weakly sofic?** (Glebsky, 2023) [Yes](research/gem-weakly-sofic-by-sofic-is-weakly-sofic.md).
+- **Is there a periodic minimal non-sofic group of unbounded exponent?** (Ersoy, 2026) [Yes, continuum many](research/periodic-minimal-nonsofic-unbounded-exponent.md).
+- **Can a linear group of exponential growth have a polynomial sofic profile?** (Arzhantseva and Cherix, 2024) [Yes, Z ≀ Z](research/linear-group-exponential-growth-small-sofic-profile.md). [[Lean](palomar-packages/older/sofic-profile)]
+- **Is the growth of a sofic group always bounded by its sofic profile?** (Arzhantseva and Cherix, 2024) [No](research/linear-group-exponential-growth-small-sofic-profile.md). [[Lean](palomar-packages/older/sofic-profile)]
+- **Can the sofic profile of a LEF group be strictly smaller than its LEF growth?** (Bradford, 2021) [Yes](research/linear-group-exponential-growth-small-sofic-profile.md). [[Lean](palomar-packages/older/sofic-profile)]
+- **Is there an unstable finitely generated group that is fixed-radius BS-rigid?** (Becker, Lubotzky and Mosheiff, 2022) [Yes](research/unstable-group-with-linear-query-tester.md). [[Lean](palomar-packages/older/unstable-rigid)]
+- **Can a finitely presented group be polynomially testable but not stable?** (Bradford, 2026) [Yes](research/unstable-group-with-linear-query-tester.md).
+- **Is the right-angled Coxeter group of K₃,₃ Hilbert-Schmidt stable?** (Spaas, 2026) [No, not even very flexibly](research/virtual-f2xf2-retract-forbids-flexible-stability.md).
+- **Are Berlai's doubles of SL_n(Z[1/p]) over free groups sofic?** (Berlai, 2015) [No, for n ≥ 6](research/berlai-doubles-over-free-groups-are-nonsofic.md).
+- **Does a non-sofic quotient of a uniform lattice always induce a non-co-sofic random subgroup?** (Gelander, 2026) [No](research/one-cayley-graph-for-a-sofic-and-a-nonsofic-group.md).
+- **Does matricial stability imply Hilbert–Schmidt stability?** (Eilers, Shulman and Sørensen, 2018) [No](research/matricial-stability-does-not-imply-hs-stability.md).
+- **Is there a stable group that is not polynomially stable?** (Becker, Lubotzky and Mosheiff, 2022) [Yes, BS(1,m) for every m ≥ 2](research/bs1m-is-stable-but-not-polynomially-stable.md).
+- **Is every finitely presented Sol-approximated group residually finite-solvable?** (Thom, 2018) [No](research/fp-nil-approximated-group-is-not-residually-finite.md).
+- **Is a connected unimodular Lie group sofic if its quotient by the radical is?** (Bowen and Burton, 2021) [No](research/connected-lie-group-that-is-not-sofic.md).
+- **Is the wreath product of a finite group with Z always locally stable?** (Bradford, 2022) [Yes](research/finite-group-wreath-z-is-locally-permutation-stable.md).
+- **Is there a sofic torsion-free Tarski monster?** (Ersoy, 2026) [Yes](research/sofic-torsion-free-tarski-monsters-exist.md).
+- **Can 1/4 in the definition of linear sofic groups be raised in positive characteristic?** (Arzhantseva and Cherix, 2020) [Up to 1/2, and no further](research/linear-sofic-approximations-regular-on-cyclic-subgroups.md).
+- **Is a monoid sofic if its units and their orbit quotients are sofic?** (Kambites, 2014) [No](research/sofic-units-do-not-make-a-monoid-sofic.md). [[Lean](GroupApproximation/SurjunctiveNonsofic/NonsoficMonoid.lean)]
+- **Do left and right soficity coincide for monoids?** (Ceccherini-Silberstein and Coornaert, 2013) [No](research/sofic-units-do-not-make-a-monoid-sofic.md). [[Lean](GroupApproximation/SurjunctiveNonsofic/NonsoficMonoid.lean)]
+- **Is a locally compact group sofic exactly when its Poisson relation is sofic?** (Bowen and Burton, 2021) [No, only one direction holds](research/poisson-relation-of-a-sofic-group-is-sofic.md).
+- **Is a locally compact group sofic if the relation of a section is sofic?** (Bowen and Burton, 2021) [No](research/bowen-burton-section-and-poisson-conjectures-fail.md). [[Lean](palomar-packages/sofic-section-conjecture)]
+- **Is the hyperlinear profile of a free product bounded by those of the factors?** (Arzhantseva and Cherix, 2020) [Yes, with an exponent O(log n)](research/free-products-cost-little-in-the-hyperlinear-profile.md).
+- **Do optimal linear sofic approximations also exist in positive characteristic?** (Mallahi-Karai and Mohammadi Yekta, 2021) [Yes, over every field](research/linear-sofic-approximations-regular-on-cyclic-subgroups.md).
+- **Is every exact group hyperlinear?** (Pestov, 2008) [No](research/exact-groups-need-not-be-hyperlinear.md).
+- **Are unrestricted wreath products of sofic groups sofic?** (Brude and Sasyk, 2020) [Not always](research/unrestricted-wreath-of-sofic-groups-can-be-nonsofic.md).
+- **Is every linear unimodular locally compact group sofic?** (Bowen and Burton, 2021) [No](research/irrational-clock-groups-are-not-sofic.md). [[Lean](palomar-packages/sofic-section-conjecture)]
+- **Do extreme sofic embeddings exist for every sofic group?** (Păunescu, 2014) [No](research/sofic-group-without-extreme-sofic-embeddings.md).
+- **Does a Krein–Milman theorem hold for sofic embeddings?** (Munteanu and Păunescu, 2021) [For F₂ yes, for SL₃(Z) no](research/extreme-sofic-embeddings-dense-or-closed.md).
+- **Has every sofic embedding at most countably many extreme cuts?** (Munteanu and Păunescu, 2026) [Yes](research/extreme-sofic-embeddings-dense-or-closed.md).
+- **Are sofic embeddings with conjugate amplifications conjugate?** (Munteanu and Păunescu, 2026) [Yes, for groups with property (T)](research/extreme-sofic-embeddings-dense-or-closed.md).
+- **Is every finitely presented group stable in p-adic matrices?** (Fournier-Facio, 2021) [No, not the Heisenberg group](research/nonabelian-nilpotent-groups-not-p-adically-stable.md).
+- **Is there a cancellative strongly sofic monoid that lies in no group?** (Ceccherini-Silberstein, Coornaert and Phung, 2024) [Yes, Malcev's monoid of 1937](research/malcev-monoid-is-strongly-sofic.md). [[Lean](GroupApproximation/Sofic/MalcevMonoid.lean)]
+- **Is G ⋊ Z MF for every MF group G?** (Korchagin, 2017) [Not always](research/mf-not-closed-under-integer-extensions.md).
+- **Is every MF group hyperlinear?** (Pestov, 2008) [No](research/kt-doubles-are-mf-but-not-hyperlinear.md).
+- **Are free products and graph products of linear sofic groups linear sofic?** (Alekseev and Bradford, 2026) [Yes](research/linear-sofic-groups-closed-under-graph-products.md).
+- **Are free products and graph products of weakly sofic groups weakly sofic?** (Alekseev and Bradford, 2026) [Yes](research/every-weakly-sofic-group-is-in-class-s.md).
+- **Is every flexibly testable system of relations testable?** (Becker, Lubotzky and Mosheiff, 2020) [No](research/flexible-and-strict-permutation-stability-differ.md).
+
+**Chance, physics and networks**
+
+- **Does a well-connected observed network show that the true network is well connected?** (Aldous, 2016; Aldous and Li, 2018) [Yes, up to a small share of vertices](research/observed-connectivity-certifies-true-connectivity.md).
+- **How much road does a nearly straight scale-invariant road network need?** (Aldous, 2014) [α^(-3/4) per unit area for mean detour α](research/least-road-for-nearly-straight-random-networks.md).
+- **Must a Steiner spanner miss the best length or the best number of edges?** (Bhore and Tóth, 2021) [No, for every d ≥ 3](research/light-and-sparse-steiner-spanners.md).
+- **Do homogeneous potentials reach the limit cost of an online spanning tree?** (Shmalo, 2026) [Yes](research/homogeneous-potentials-reach-spanning-tree-cost.md).
+- **Can a stationary flow on Z² with divergence 1 have a finite mean square root?** (Tsirelson, 2007) [No](research/growth-is-the-price-of-moving-everything-to-infinity.md). [[Lean](GroupApproximation/StationaryFlow)]
+- **Does the online spanning tree cost converge at a polynomial rate?** (Shmalo, 2026) [Yes, at least like n^(-1/13)](research/online-spanning-tree-cost-has-a-polynomial-rate.md).
+- **Does finite road length between random towns force finite length of major roads?** (Aldous, 2012) [No](research/finite-road-length-does-not-bound-the-major-roads.md).
+- **Does the largest common subtree of two random cladograms grow like n^γ?** (Aldous, 2003) [Yes; for the coalescent γ < 1/2](research/largest-common-subtree-has-an-exponent.md).
+- **Can two reflected Brownian motions in a bounded domain stay apart for ever, looking ahead?** (Bramson, Burdzy and Kendall, 2013) [Yes, if it is Lipschitz, d ≥ 2](research/every-lipschitz-domain-has-look-ahead-shy-couplings.md).
+- **In a scale-invariant road network, do merging infinite routes force one common exit?** (Aldous, 2012) [No](research/merging-routes-do-not-force-a-common-exit.md).
+- **Can two reflected Brownian motions stay apart forever in a disc with an off-centre hole?** (Benjamini, Burdzy and Chen, 2007) [No](research/convex-ring-has-a-shy-coupling-only-if-it-can-be-rotated.md).
+- **Do a vertex-transitive graph G and G² have the same first L² Betti number?** (Abért, 2010) [Not always](research/joining-places-at-distance-two-changes-betti.md).
+- **Does the longest route from a point in a scale-invariant road network have finite mean?** (Aldous, 2012) [Not always](research/six-answers-on-scale-invariant-road-networks.md).
+- **Is the scale-invariant road network on k random points of length about ℓk?** (Aldous, 2012) [Not always, up to k^(5/2−δ)](research/six-answers-on-scale-invariant-road-networks.md).
+- **If routes between small discs agree in the middle, do they share one gate?** (Aldous, 2012) [Not always](research/six-answers-on-scale-invariant-road-networks.md).
+- **If size counts at least twice as much as distance, does one city win?** (Aldous, 2007) [Yes](research/one-city-wins-when-size-beats-distance.md).
+- **Can two cities share the population for ever below β/α = 2/√3?** (Ferudun, 2026) [Yes, from 1.154 on](research/one-city-wins-when-size-beats-distance.md).
+- **Does a stronger bond always raise the mixing distance of Ising dynamics at a fixed time?** (Levin, Peres and Wilmer, 2017) [No](research/a-stronger-ising-bond-can-lower-the-mixing-distance.md).
+- **Which merger rates of neighbouring empires create an infinite empire?** (Aldous, Ong and Zhou, 2010) [Rates f(border) with ∫ dx/(x f(x)) finite](research/empires-percolate-iff-the-osgood-integral-is-finite.md).
+- **Must all routes to infinity merge if each point of a scale-invariant network has only one?** (Aldous, 2012) [No](research/one-route-to-infinity-does-not-force-merging.md).
+- **How fast do reversible coagulation–fragmentation processes relax?** (Aldous, 2012) [In bounded time exactly below the condensation density](research/clusters-relax-fast-exactly-below-condensation.md).
+- **When is the spectral gap of a network known only from counts predictable?** (Aldous) [Exactly when no rarely seen edge matters](research/network-minimum-predictable-iff-no-rare-edge-matters.md).
+
+**Rigidity and dynamics**
+
+- **Are ultralimits of uniformly quasi-invariant amenable actions amenable?** (Sayag, 2022) [Exactly for the exact groups](research/ultralimits-of-amenable-actions-detect-exactness.md).
+- **Are only virtually Z and torsion-free virtually Z² groups periodically rigid?** (Bitar, 2024) [No](research/bitar-periodic-rigidity-conjecture-is-false.md).
+- **Is the Bernoulli shift of a nonamenable group strictly below its largest tempered action?** (Burton and Kechris, Problem 10.23) [Yes, for every nonamenable exact group](research/bernoulli-shift-is-not-the-largest-tempered-action.md).
+- **Is cost monotone under weak containment for every countable group?** (Burton and Kechris, Problem 7.4) [Yes](research/fpbs-finite-cost-transfers-up-weak-containment.md).
+- **Is every inverse limit of effective subshifts a factor of an effective system?** (Barbieri, Carrasco-Vargas and Rojas, 2024) [Only if the group is finite](research/limits-of-computable-actions-need-not-be-covered.md). [[Lean](GroupApproximation/EffectiveDynamics/Main.lean)]
+- **Is there a minimal subshift of finite type on Z^d that maps onto all others?** (Hochman, 2009) [No, in every dimension](research/no-universal-minimal-tiling-rule.md).
+- **Does every infinite group have a free ergodic action of positive Rokhlin entropy?** (Seward, 2015) [No](research/tester-host-has-zero-rokhlin-entropy.md).
+- **Is Rokhlin entropy of principal algebraic actions the logarithm of the Fuglede–Kadison determinant?** (Bowen, 2017) [Not over every group](research/tester-host-has-zero-rokhlin-entropy.md).
+- **Is every Borel action of the lamplighter group Z/2 ≀ Z hyperfinite?** (Grebík, Marks, Rozhoň and Shinko, 2026) [Yes, also for Z/2 ≀ Z^d](research/locally-finite-by-nilpotent-borel-actions-hyperfinite.md).
+- **For which φ is entropy an invariant of φ-integrable orbit equivalence?** (Carderi, Joseph, Le Maître and Tessera, 2022) [Exactly when log t = O(φ(t))](research/entropy-is-invariant-exactly-from-log-on.md).
+- **Is the full shift with p symbols indecomposable over groups other than Zᵈ?** (Meyerovitch, 2014) [Yes for RFRS groups, not for all](research/full-p-shift-over-rfrs-groups-is-direct-prime.md).
+- **Can a non-amenable group act faithfully with germs of subexponential growth and complexity?** (Nekrashevych, 2015) [Yes](research/slow-germ-groupoids-do-not-force-amenability.md).
+- **Does some sublinear integrability of an orbit equivalence force Kakutani equivalence?** (Correia, 2025) [No](research/prices-of-orbit-equivalence-with-odometers.md).
+- **Do products of abelian group systems with dense periodic measures have dense periodic measures?** (Yaari, 2025) [No](research/dense-periodic-measures-fail-for-powers-and-products.md).
+- **Are characters of full groups of almost finite systems given by fixed points?** (Dudko and Medynets, 2026) [Yes](research/characters-of-full-groups-of-almost-finite-systems.md).
+- **Is every tempered action by automorphisms weakly contained in the Bernoulli shift?** (Tucker-Drob, 2012) [No, not even SL₂(Z) on the torus](research/smooth-actions-not-weakly-contained-in-bernoulli.md). [[Lean](GroupApproximation/TuckerDrob)]
+
+**Shapes and spaces**
+
+- **Is every bounded real class a real combination of bounded integral classes?** (Frigerio and Sisto, 2020) [No, in every degree n ≥ 2](research/bounded-classes-outside-integral-span-every-degree.md).
+- **Are closed manifolds with maps of degree one in both directions homotopy equivalent?** (Neofytidis, 2022) [No, in every dimension ≥ 5](research/closed-manifolds-with-degree-one-maps-both-ways.md).
+- **Does every closed aspherical manifold bound one whose interior has complete nonpositive curvature?** (Belegradek and Nguyen Phan, 2012; Belegradek, 2013) [No, in every dimension ≥ 4](research/aspherical-manifold-bounding-no-hadamard-quotient.md).
+- **Do reflections of Avramidi's 8-manifold ever give a negative Euler characteristic?** (Avramidi, 2015) [No](research/reflections-keep-l2-homology-above-the-middle.md).
+- **Does the construction of incubulable 3-pseudomanifold groups work with polyhedral metrics?** (Manning and Ruffoni, 2026) [Yes](research/cone-offs-piecewise-hyperbolic-cat-minus-one.md).
+- **Are the homology classes of ℓ¹-seminorm zero always spanned by rational classes?** (Löh, 2022) [No](research/bounded-classes-of-degree-three-not-rational.md).
+
+**Infinite groups**
+
+- **Can the retreat depth in one group approach half of the length?** (Gapinski, Horak and Weber, 2016; Brieussel and Gournay, 2016) [Yes](research/one-group-with-retreat-depth-near-half-the-length.md).
+- **Do products of two lamplighter groups have trivial scaling group?** (Dumoncel, 2026) [Yes, over one-ended finitely presented amenable groups](research/scaling-groups-of-products-multiply.md).
+- **Is the wreath product of a free group and a Hopfian group Hopfian?** (Bradford and Fournier-Facio, 2022) [Yes](research/wreath-with-centreless-hopfian-base-is-hopfian.md).
+- **Does every Artin group of finite type embed in a finitely presented simple group?** (Belk, Bleak, Chatterji, Matucci and Perego, 2026) [Yes](research/spherical-artin-groups-satisfy-boone-higman.md).
+- **Can a group with only Conradian left orders, infinitely many, have no faithful C¹ action?** (Deroin, Navas and Rivas, Question 4.3.20) [Yes](research/conradian-only-group-without-c1-action.md).
+- **Does the pure mapping class group of a finite-rank graph satisfy the strong Tits alternative?** (Domat, Hoganson and Kwak, 2023) [Yes](research/finite-rank-graphs-satisfy-strong-tits-alternative.md).
+- **Is there a first-order definable radical class, not locally finite, other than all groups?** (Plotkin, Kourovka 6.39, 1978) [Yes](research/first-order-radical-class-not-locally-finite.md). [[Lean](palomar-packages/first-order-radical-class)]
+- **Can a group that never splits over virtually abelian groups split over infinitely many F₂?** (Papasoglu, 2004) [Yes](research/infinitely-many-unfolded-splittings-over-f2.md).
+- **Can an infinite finitely generated torsion-free amenable group have no nontrivial finite-dimensional unitary representation?** (Grigorchuk, Kravchenko and Olshanskii, 2014) [Yes](research/torsion-free-amenable-group-without-finite-quotients.md).
+- **Do CT_P(Z) and CT_Q(Z) always generate a proper subgroup of CT_(P ∪ Q)(Z)?** (Kohl, Kourovka 21.75, 2026) [No, they always generate all of it](research/ct-p1-and-ct-p2-always-generate-ct-p1-union-p2.md).
+- **What is the abelianization of Reid's variant of the Higman–Thompson groups with d = 0?** (Reid, MathOverflow 339541, 2019) [Z ⊕ Z/2](research/reid-higman-thompson-variant-d-zero-abelianization.md).
+- **Can an algorithm tell finitely presented simple groups from the trivial group?** (Rauzy, 2021) [No](research/trivial-and-simple-fp-groups-are-inseparable.md).
+- **Does a cancellative semigroup of growth degree d have at least c·n^d elements?** (Grigorchuk, 2026) [Yes](research/cancellative-semigroup-polynomial-lower-bound.md).
+- **Do exactly the one-ended groups with decidable word problem have strongly aperiodic local rules?** (Bitar, 2024; Esnay, Giocanti and Moutot, 2025) [No, both directions fail](research/both-halves-of-the-aperiodic-rule-conjecture-fail.md).
+- **Is a group virtually free if all its subshifts of finite type have computable points?** (Barbieri and Carrasco-Vargas, 2024) [No](research/decidable-domino-on-a-one-ended-nonamenable-group.md).
+- **Can a boundedly acyclic group have bounded cohomology in separable dual modules?** (Campagnolo, Fournier-Facio, Lodha and Moraschini, 2024) [Yes](research/rational-quaternions-separate-two-acyclicity-notions.md).
+- **Is the braided Thompson group bV Hopfian?** (Zaremsky, 2014) [Yes](research/braided-thompson-v-is-hopfian.md).
+- **Are the groups CT_P(Z) pairwise non-isomorphic for different sets P of odd primes?** (Kohl, Kourovka 17.60) [Yes](research/ct-p-z-groups-are-pairwise-nonisomorphic.md).
+- **Does Thompson's group F act coboundedly on the hyperbolic plane?** (Balasubramanya, Fournier-Facio and Zaremsky, 2024) [No](research/thompson-f-has-no-cobounded-action-on-hyperbolic-plane.md).
+- **Does every virtually torsion-free cubulated group embed in a finitely presented simple group?** (Belk, Bleak, Chatterji, Matucci and Perego, 2026) [Yes](research/virtually-torsion-free-cubulated-groups-satisfy-boone-higman.md).
+- **Is there an explicit finitely presented simple group whose word problem is not primitive recursive?** (Cannonito, Kourovka 7.19) [Yes](research/kourovka-7-19-explicit-fp-simple-group-with-non-pr-word-problem.md).
+- **Does a Rice-Shapiro theorem hold for co-recursive presentations of groups?** (Rauzy, 2024) [No, already for finite groups](research/rice-shapiro-fails-for-lists-of-nontrivial-words.md). [[Lean](GroupApproximation/CoRecursive/Main.lean)]
+- **Is every equation over a group solvable in a larger group if its content is nontrivial?** (Klyachko and Thom, 2015) [Yes](research/equations-with-nontrivial-content-are-solvable.md).
+- **Are closed domino snakes decidable on some group that is not virtually free?** (Bartholdi and Salo, 2024) [Yes, even on a one-ended group](research/closed-snakes-decidable-on-a-one-ended-group.md).
+- **Is braided V inner amenable?** (Zaremsky, Problem 2.11) [No](research/braided-v-is-not-inner-amenable.md).
+- **Is CT_P(Z) finitely presented for every finite set P of odd primes?** (Kohl, Kourovka 17.61) [Yes, even of type F_∞](research/ct-p-z-is-a-one-vertex-k-graph-full-group.md).
+- **Does F₂/[N,N] act faithfully on the line if F₂/N is an infinite Burnside group?** (Navas, 2014) [No](research/abelianized-cover-locally-indicable-iff-no-perfect.md).
+- **Is it decidable whether an element of CT(Z) has only finite cycles, or none?** (Kohl, Kourovka 21.74(b), (c)) [No, both are undecidable](research/ct-z-finite-cycle-problems-are-undecidable.md).
+- **Does right-orderability survive making a normal abelian subgroup divisible?** (Bludov, 2009) [Not always](research/divisible-closure-can-destroy-right-orderability.md).
+- **Is every group in the class of Monod and Shalom acylindrically hyperbolic?** (Belegradek, 2013) [No, not even finitely generated ones](research/finitely-generated-torsion-group-in-monod-shalom-class.md). [[Lean](GroupApproximation/MonodShalom/Main.lean)]
+- **Are the pure mapping class groups of the graphs Γ(n,0) and Γ(n,1) isomorphic?** (Domat, Hoganson and Kwak, 2023) [No, for no n](research/free-normal-subgroups-count-rays-of-graphs.md).
+- **Is the infinite pure braid group boundedly acyclic?** (Campagnolo, Fournier-Facio, Lodha and Moraschini, 2023) [No](research/infinite-pure-braid-group-is-not-boundedly-acyclic.md).
+- **If all left orders of a group are Conradian, is it residually almost nilpotent?** (Deroin, Navas and Rivas) [No](research/left-orderable-subexponential-growth-containing-q.md).
+- **Does a near action grow at most as fast as its group?** (Cornulier, 2019) [No, Grigorchuk's group is a counterexample](research/near-actions-can-grow-faster-than-the-group.md). [[Lean](GroupApproximation/NearGrowth)]
+- **Do graph products preserve the permutational Boone–Higman property?** (Belk, Fournier-Facio, Hyde and Zaremsky, 2025) [Yes](research/pbh-class-closed-under-graph-products.md).
+- **Do the simple groups form a Π⁰₂-complete set of marked groups?** (Benli and Kaya, 2019) [Yes](research/simple-marked-groups-are-borel-pi2-complete.md).
+- **Are the amenable, the Hopfian and the co-Hopfian marked groups Π⁰₂-complete sets?** (Benli and Kaya, 2019) [Yes, all three](research/amenable-hopfian-cohopfian-groups-are-borel-pi2-complete.md).
+- **Do any two virtually special hyperbolic groups have a common virtually special quotient?** (Caprace, 2017) [Yes, if both are non-elementary](research/virtually-special-olshanskii-quotients.md).
+- **Is there a group with unbounded retreat depth for every finite generating set?** (Brieussel and Gournay, 2016) [Yes](research/deep-dead-ends-for-every-generating-set.md). [[Lean](palomar-packages/never-bounded-retreat-depth)]
+- **Is every non-elementary virtually special hyperbolic group with trivial finite radical fully residually finite simple?** (Caprace, 2017) [Yes](research/virtually-special-groups-residually-finite-simple.md).
+- **Is G amenable if every partition into n sets has one of density ≥ 1/n?** (Protasov, 2012) [Yes](research/every-colour-rarer-than-its-share.md).
+- **Is every group acting geometrically on a Euclidean building monotileable?** (MacManus and Mineh, 2024) [Yes](research/all-euclidean-building-groups-are-monotileable.md).
+- **Do the Euclidean Artin groups of type B̃_n embed in finitely presented simple groups?** (Belk, Bleak, Matucci and Zaremsky, 2023) [Yes, for every n ≥ 3](research/b-tilde-artin-groups-satisfy-permutational-boone-higman.md).
+- **Does every finitely presented relatively simple pair embed in one with finitely normally generated kernel?** (Fournier-Facio, Wu and Zaremsky, 2026) [No](research/fp-relatively-simple-pair-with-unsolvable-simple-quotient.md).
+- **Are the relatively and the acylindrically hyperbolic groups Borel sets?** (Osin, 2020) [Yes](research/acylindrically-hyperbolic-groups-are-f-sigma.md).
+- **Are all multispinal groups amenable?** (Miller and Steinberg, 2026) [No](research/multispinal-groups-need-not-be-amenable.md). [[Lean](palomar-packages/multispinal-group)]
+
+**Operator algebras**
+
+- **Does Winter's tracial divisibility force uniform property Γ?** (Schafhauser, Tikuisis and White, 2025, Problem XXVIII) [Yes](research/stw99-problem-xxviii-tracial-divisibility-gamma.md).
+- **Is every hyperlinear trace an MF trace?** (Shulman, 2025) [No](research/hyperlinear-trace-not-mf-trace.md).
+- **Can a property (T) II₁ factor contain a weakly dense quasidiagonal or Popa algebra?** (Brown, 2001) [Yes, every separable II₁ factor does](research/property-t-factors-contain-weakly-dense-popa-algebras.md).
+- **Does every amenable type II₁ factorial tracially complete C\*-algebra have property Γ?** (Carrión et al., 2023) [No](research/amenable-factorial-ii1-tracially-complete-without-gamma.md).
+- **Can C\*_r(G) be matricially weakly semiprojective when G is not amenable?** (Eilers, Shulman and Sørensen, 2018) [Yes](research/matricial-stability-does-not-imply-hs-stability.md).
+- **Is the boundary quotient of the right algebra of Thompson's monoid nuclear?** (Li, 2017) [Yes, it is O_∞](research/thompson-monoid-right-regular-algebra-is-o-infinity.md).
+- **Is Poi(B(ℓ²(G))) ⋊ G Connes-embeddable for every hyperlinear group G?** (Gao, 2020) [Yes](research/poisson-crossed-product-over-hyperlinear-embeddable.md).
+- **For which groups G is the Bernoulli crossed product of R by G QWEP?** (Gao, 2020) [Exactly for the hyperlinear ones](research/bernoulli-over-hyperlinear-groups-is-embeddable.md).
+- **Do all finite simple groups act naturally on vertex algebras?** (Borcherds, about 2000) [Yes, each as the full symmetry group](research/finite-groups-as-full-symmetry-of-holomorphic-voas.md).
+
+**Graphs, geometry and computation**
+
+- **Can every polyhedral graph be realized convexly with a bounded number of edge lengths?** (Eppstein, 2020) [No](research/convex-polyhedra-need-many-edge-lengths.md).
+- **Is a set in Z^d with edge boundary excess ε within c√(dε) of a cube?** (Ellis, Friedgut, Kindler and Yehudayoff, 2016) [No, the right order is d√ε](research/lattice-edge-stability-linear-in-dimension.md).
+- **Does every infinite 4-regular vertex-transitive graph have a periodic 2-factor?** (Abrishami, Esperet, Giocanti, Hamann, Knappe and Möller, 2024) [No](research/a-regular-network-with-no-periodic-two-factor.md).
+- **Does every quasi-transitive graph have a periodic non-trivial edge colouring?** (Abrishami, Esperet, Giocanti, Hamann, Knappe and Möller, 2024) [No](research/a-regular-network-with-no-periodic-two-factor.md).
+- **Are minimal faces of every convex-like structure points?** (Munteanu and Păunescu, 2026) [Yes](research/extreme-sofic-embeddings-dense-or-closed.md).
 
 ## Lean
 
