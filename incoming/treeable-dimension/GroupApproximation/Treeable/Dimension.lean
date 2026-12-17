@@ -15,8 +15,8 @@ D. Gaboriau asks in *Invariants ℓ² de relations d'équivalence et de groupes*
 
 The answer is no (`geometricDimensionDependsOnTheAction`): a finitely presented group has a free
 action of dimension `1` and another one, the Bernoulli shift, of larger dimension.  Nothing is
-assumed.  The group is the one of `treeableNotStronglyTreeable`; the lower bound for the cost of
-its shift is due to OpenAI, *A group without fixed price* (2026).
+assumed.  The group is the one of `treeableNotStronglyTreeable`; the method of the lower bound for
+the cost of its shift is that of OpenAI, *A group without fixed price* (2026).
 
 ## How the definition is read
 

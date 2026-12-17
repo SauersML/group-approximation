@@ -1,7 +1,9 @@
 import GroupApproximation.Growth.Law.Statement
-import Mathlib.MeasureTheory.Integral.Bochner.Set
+import Mathlib.Analysis.Normed.Group.InfiniteSum
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+import Mathlib.Topology.Algebra.InfiniteSum.Order
+import Mathlib.Topology.Algebra.InfiniteSum.Ring
 import Mathlib.Topology.Sequences
 
 /-!
@@ -9,12 +11,12 @@ import Mathlib.Topology.Sequences
 
 On a compact set of rescaled starts the difference of the two means is uniformly small: otherwise
 there would be starts in this set with a large difference, and some of them would converge.  A tight
-family of random starts lies in one compact set, up to a small probability.
+family of random starts lies in one compact set, up to a small mass.
 -/
 
 set_option autoImplicit false
 
-open Filter MeasureTheory Set Topology
+open Filter Set Topology
 
 namespace GroupApproximation.Growth.Law
 
@@ -42,38 +44,44 @@ lemma eventually_small_on_compact {K : Set X} (hK : IsCompact K)
 
 /-- See `MeansOfRandomStarts`. -/
 theorem meansOfRandomStarts : MeansOfRandomStarts := by
-  intro X _ _ E _ ι D μ _ 𝒦 C hC hK h ht
+  intro X _ _ E ι D p 𝒦 C B hC hp hs hB hK h ht
   refine tendsto_order.2 ⟨fun a ha ↦ Eventually.of_forall fun n ↦
-    ha.trans_le (integral_nonneg fun v ↦ abs_nonneg (D n v)), fun a ha ↦ ?_⟩
+    ha.trans_le (tsum_nonneg fun v ↦ mul_nonneg (hp n v) (abs_nonneg (D n v))), fun a ha ↦ ?_⟩
   have hC1 : 0 < |C| + 1 := by positivity
-  obtain ⟨K, hK𝒦, hKμ⟩ := ht (a / (3 * (|C| + 1))) (by positivity)
-  have ha3 : 0 < a / 3 := by positivity
-  filter_upwards [hKμ, eventually_small_on_compact (hK K hK𝒦) (h K hK𝒦) ha3] with n h1 h2
-  set T := toMeasurable (μ n) {v | ι n v ∉ K}
-  have hT : MeasurableSet T := measurableSet_toMeasurable _ _
-  have hTμ : (μ n).real T ≤ a / (3 * (|C| + 1)) := by
-    rw [measureReal_def, measure_toMeasurable, ← measureReal_def]
-    exact h1
-  have h3 : ∀ v, |D n v| ≤ a / 3 + T.indicator (fun _ ↦ |C|) v := by
+  have hB1 : 0 < |B| + 1 := by positivity
+  obtain ⟨K, hK𝒦, hKμ⟩ := ht (a / 3 / (|C| + 1)) (by positivity)
+  have h5 : (|C| + 1) * (a / 3 / (|C| + 1)) = a / 3 := mul_div_cancel₀ _ hC1.ne'
+  obtain ⟨δ, hδ, hδB⟩ : ∃ δ : ℝ, 0 < δ ∧ (|B| + 1) * δ = a / 3 :=
+    ⟨a / 3 / (|B| + 1), by positivity, mul_div_cancel₀ _ hB1.ne'⟩
+  filter_upwards [hKμ, eventually_small_on_compact (hK K hK𝒦) (h K hK𝒦) hδ, hB] with n h1 h2 h0
+  have hi : Summable ({v | ι n v ∉ K}.indicator (p n)) := (hs n).indicator _
+  have hi0 : ∀ v, 0 ≤ {v | ι n v ∉ K}.indicator (p n) v := fun v ↦
+    indicator_nonneg (fun v _ ↦ hp n v) v
+  have h3 : ∀ v, p n v * |D n v| ≤
+      δ * p n v + (|C| + 1) * {v | ι n v ∉ K}.indicator (p n) v := by
     intro v
-    by_cases hv : v ∈ T
-    · rw [indicator_of_mem hv]
-      linarith [hC n v, le_abs_self C]
-    · rw [indicator_of_notMem hv, add_zero]
-      refine h2 v (not_not.1 fun hvK ↦ hv ?_)
-      exact subset_toMeasurable (μ n) _ hvK
-  have hi : Integrable (T.indicator fun _ ↦ |C|) (μ n) := (integrable_const _).indicator hT
-  have h4 : ∫ v, |D n v| ∂μ n ≤ ∫ v, (a / 3 + T.indicator (fun _ ↦ |C|) v) ∂μ n :=
-    integral_mono_of_nonneg (Eventually.of_forall fun v ↦ abs_nonneg (D n v))
-      ((integrable_const _).add hi) (Eventually.of_forall h3)
-  have h5 : ∫ v, (a / 3 + T.indicator (fun _ ↦ |C|) v) ∂μ n = a / 3 + (μ n).real T * |C| := by
-    rw [integral_add (integrable_const _) hi, integral_const, probReal_univ, one_smul,
-      integral_indicator_const _ hT, smul_eq_mul]
-  have h6 : (μ n).real T * |C| ≤ a / 3 := by
-    calc (μ n).real T * |C| ≤ a / (3 * (|C| + 1)) * (|C| + 1) :=
-          mul_le_mul hTμ (by linarith) (abs_nonneg C) (by positivity)
-      _ = a / 3 := by
-          rw [← div_div, div_mul_cancel₀ _ hC1.ne']
+    by_cases hv : ι n v ∈ K
+    · have h4 := mul_le_mul_of_nonneg_left (h2 v hv) (hp n v)
+      have h6 := mul_nonneg hC1.le (hi0 v)
+      linarith
+    · have e : {v | ι n v ∉ K}.indicator (p n) v = p n v := indicator_of_mem hv _
+      rw [e]
+      have h4 := mul_le_mul_of_nonneg_left
+        ((hC n v).trans ((le_abs_self C).trans (lt_add_one |C|).le)) (hp n v)
+      have h6 := mul_nonneg hδ.le (hp n v)
+      linarith
+  have hr : Summable fun v ↦ δ * p n v + (|C| + 1) * {v | ι n v ∉ K}.indicator (p n) v :=
+    ((hs n).mul_left δ).add (hi.mul_left (|C| + 1))
+  have hl : Summable fun v ↦ p n v * |D n v| :=
+    Summable.of_nonneg_of_le (fun v ↦ mul_nonneg (hp n v) (abs_nonneg _)) h3 hr
+  have h6 := hl.tsum_le_tsum h3 hr
+  rw [((hs n).mul_left δ).tsum_add (hi.mul_left (|C| + 1)), tsum_mul_left, tsum_mul_left] at h6
+  have h7 : (|C| + 1) * ∑' v, {v | ι n v ∉ K}.indicator (p n) v ≤ a / 3 := by
+    rw [← h5]
+    exact mul_le_mul_of_nonneg_left h1 hC1.le
+  have h8 : δ * ∑' v, p n v ≤ a / 3 := by
+    rw [← hδB, mul_comm (|B| + 1) δ]
+    exact mul_le_mul_of_nonneg_left (by linarith [le_abs_self B]) hδ.le
   linarith
 
 end GroupApproximation.Growth.Law

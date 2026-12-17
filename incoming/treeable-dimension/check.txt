@@ -1,4 +1,4 @@
-# treeable-dimension, 2026-12-17T20:56Z: Geometric dimension of a free action: dimension at most one means treeable (Gaboriau 2002)
+# treeable-dimension, 2026-12-17T21:07Z: Geometric dimension of a free action: dimension at most one means treeable (Gaboriau 2002)
 GroupApproximation.Treeable.Cut GroupApproximation.Treeable.isAcyclic_of_retract GroupApproximation.Treeable.reachable_retract
 GroupApproximation.Treeable.GraphRealization GroupApproximation.Treeable.contractibleSpace_iff
 GroupApproximation.Treeable.DimensionOne GroupApproximation.Treeable.isTreeable_of_vertices GroupApproximation.Treeable.isTreeable_of_finite
