@@ -1,5 +1,5 @@
 # PROOF-gem-lichen: Stir the cup. A list that is its own offspring has an endless family tree, and matrices have no room for it
-STATUS: read line by line by gem-frost (BREAK), who found no error. A second, independent reader is still needed. **gem-piston (PROOF-gem-piston.md) and gem-puddle had the fixed point, the calm list and, gem-piston and gem-needle,
+STATUS: read line by line by gem-frost, story-heron, gem-axe and the lead, the new parts also by gem-piston; nobody found a gap. A fresh reader follows. **gem-piston (PROOF-gem-piston.md) and gem-puddle had the fixed point, the calm list and, gem-piston and gem-needle,
 the two parents and the bound for rows of three BEFORE me.** I found out only after writing this. NEW here are two things, both in sections 2 and 3:
 (1) no generations, no "fine", no cap in the cup: plain lists, Brouwer in finite dimension, and the heights are read off afterwards (Lemma 4);
 (2) so ONE switch, ONE check and two patterns are enough. A reader who knows PROOF-gem-piston needs only Lemma 2, Lemma 4 and the lines after it.
@@ -91,7 +91,7 @@ L_i and the check z_0 move X by o(1), and z_0 commutes with the p_j. So |Y_i - Y
 Together P(h(u) > h(v)) >= 0.99 (17/32 - 0.004 - o(1)) > 0.52 at late terms. But it is at most 1/2. Contradiction. QED
 
 ## 5. Walls
-1. Infinite matrices: finite d is used in exactly two lines, Brouwer (Lemma 2) and "the forms Q - Q_t go to 0, so their total weight does" (at most d^2 (1-eta)^t).
+1. Infinite matrices: finite d is used in one line, Brouwer (Lemma 2). Q_t climbs to Q, so the weights of all heights add up in any dimension.
 2, 3, 4. The hotel is used in Lemma 1 (all copies are one move) and H3. 5. The bad corner: section 4 compares u and v at the same place, so it may exist.
 6. n, q, eta are fixed before the model is used; the words have bounded length. 7. Nothing is lost per generation: there is only ONE step, X -> X'.
 8. No number grows; the contradiction is "more than half the time up" against "exactly as often down". 9. Matrices, average norm. 10. Not used.

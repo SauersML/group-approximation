@@ -1,4 +1,5 @@
 # gem-coral-2: Small twists make only small groups (one principle that is true for all five rulers)
+STATUS: a tool, no contradiction, no group uses it. For all finite groups it rests on Nikolov-Segal, quoted from memory; nobody has checked the wording. Item 7 is the wall gem-library-3 also met.
 
 1. IDEA. In a finite world, a few moves that change almost nothing, and that return after a few repetitions, can never be combined into a move that
    changes a lot, no matter how long you go on.

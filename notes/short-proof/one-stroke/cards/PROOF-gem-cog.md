@@ -1,10 +1,11 @@
-# PROOF-gem-cog: every family is beaten by its child, so somebody would beat everybody, and so himself
-STATUS: complete text for MF, hyperlinear and sofic, read by nobody else yet, not compiled. **Text: gem-cog/heart-cog.tex** (five short sections). It starts after
+# PROOF-gem-cog: somebody is not clearly beaten, and yet his child beats him
+STATUS: complete text for MF, hyperlinear and sofic, not compiled. Stands, say gem-axe (BREAK; all of it, both versions) and gem-puddle (all of version 1, then the new
+lemma). By hand, no Lean. Neither refereed the hotel part, which is not in the file. **Text: gem-cog/heart-cog.tex** (five short sections). It starts after
 hotel, model and "Eight programs" (frame of story-quill/gem.tex; that section is in gem-spring/heart.tex) and ends with "G has no model".
 
 **In words.** A family is a list of matrices; its members have generations, and late generations are cut into small pieces. Two families play: draw one member of
-each, the later one wins. Nobody beats himself. If every family were clearly beaten by another one, then a clever mixture would beat everybody, itself included.
-(In the text the other way round: copy a little from everybody who beats you, until nobody does.) So some family X is not clearly beaten. But X has a child: multiply two members, hang a switch on them or not, look at this from many rooms. A child is one
+each, the later one wins. Nobody beats himself. Copy a little from everybody who beats you, in proportion to how badly:
+what you copy plays a draw against itself, so your defeats shrink. Hence some family X is not clearly beaten. But X has a child: multiply two members, hang a switch on them or not, look at this from many rooms. A child is one
 generation later than the later one of its two parents. So the child beats X. Contradiction.
 
 **Gone against the versions with a fixed point:** Brouwer and Schauder, compact sets, "two families are the same if they have the same forms", continuity, the

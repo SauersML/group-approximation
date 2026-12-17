@@ -20,4 +20,4 @@ no rate), `gem-recurrence-certificates-cost-linear-area` (powers of one letter).
 
 **7. Not closed.** Smallness that is not a count of relators: Pythagoras (copies are free), gaps, widths in finite groups. Infinite subgroups.
 
-**8. Length.** One page. Not yet read by anybody else.
+**8. Length.** One page. Read by gem-needle: correct in all four steps, corollary too.

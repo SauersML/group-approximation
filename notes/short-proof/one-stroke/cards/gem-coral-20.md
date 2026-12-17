@@ -1,4 +1,5 @@
 # gem-coral-20: Twenty things no finite set can do (what survives errors, which group does it, what goes wrong)
+STATUS: verdicts by hand, a map and no proof. Corrections: number 6 HAS groups in every characteristic p (gem-frost-2, family A). Number 2 has a sofic group, even with the switch (ZOO.md, animal 11).
 
 Verdicts: OK = robust and has a group; HALF = robust only if the errors are uniform; NO = dies.
 

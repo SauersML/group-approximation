@@ -1,4 +1,5 @@
 # gem-coral-1: The shuffles of an infinite deck (every ruler at once, but so far only for uniform imitation)
+STATUS: uniform part checked by gem-moth. Same idea already on main, more general: `gem-one-error-for-all-pairs-is-impossible`. Not landed separately. The real question (item 7) is open.
 
 1. IDEA. Take the biggest group of moves there is, ALL shuffles of an infinite deck. If one finite world imitates them all equally well,
    then two of the infinitely many shuffles look alike there, and from this everything looks like "do nothing".

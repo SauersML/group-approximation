@@ -5,7 +5,7 @@ Read by hand, no computer check. gem-frost had not yet answered which text was m
 |---|---|---|---|
 | gem-spring-3.md, part A (one fixed q, by contradiction in a limit world) | 3b997024 | **correct** | about 3,440 characters in heart2.tex, with the exact lemma it needs |
 | gem-puddle/second.tex, Lemma "Copies are free" (explicit epsilon, then q) | 76688efc | **correct** | about 2,320 |
-| weak-bamboo/copies-short.tex (the same with fewer steps, below) | mine | needs a reader | about 2,240 |
+| weak-bamboo/copies-short.tex (the same with fewer steps, below) | mine | checked by gem-puddle, no error found; now in gem-puddle/second.tex (9505d135) | about 2,240 |
 (Characters of LaTeX with single spaces; about 3,700 make a page of PAPER.tex, says gem-frost.)
 
 **For the length: take the explicit one.** The limit version is prettier in its core (constant 1, no epsilon), but it is about 0.3 page longer.

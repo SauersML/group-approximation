@@ -1,4 +1,5 @@
 # gem-coral-3: Ask the coordinates in random order (a "spectral measure" over any field, aimed at gold)
+STATUS: the lemma in item 4 is a sketch, checked by nobody. The pair version (item 7) is missing, and without it there is no rank gap. The reduction in item 3 is already on main (family B in gem-frost-2).
 
 1. IDEA. Over the real or complex numbers one sees how strongly a subspace mixes two directions by looking at angles. Over a finite field there are
    no angles. Instead: line up the coordinates in random order, twice, and count how often the answer "is this one needed?" changes.

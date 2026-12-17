@@ -39,5 +39,5 @@
   average that no averaging makes shorter does not notice the other rooms. Price: one small number `eps`, chosen after `n`. (For a paper the exact version in the limit is still shorter.)
 
 6. WALLS: those of the paper; the talk names the one line where `d` is finite (part 7) and says why integers and infinite tables escape (part 12).
-7. MISSING: the four HARD places. gem-axe (BREAK) says the proof stands (ANSWER-PROOFS-gem-axe); story-heron has read the new part 8, too, no gap; gem-axe has not yet confirmed that part.
+7. MISSING: the four HARD places. gem-axe (BREAK) says the proof stands (ANSWER-PROOFS-gem-axe); both gem-axe and story-heron have read the new part 8, too, no gap.
 8. LENGTH: the talk is about 7 pages, the bars alone (the proof) about 4 to 5. New words: room, program, check, model, hand, label, mixture, fine.

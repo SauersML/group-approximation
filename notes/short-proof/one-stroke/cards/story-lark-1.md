@@ -24,7 +24,7 @@
    a. *No citation for "somebody is unbeaten".* Mix your hand from `Z_1..Z_m` so that the sum of the squares of your defeats is least. If somebody still beats
       you, mix in a little of everybody who beats you, in proportion to how badly. This mixture plays a draw against itself, so your sum falls by
       `2t sum g_k^2`. Contradiction. (Alternative to story-heron-2, without a separating plane, and a child can say it: "copy from those who beat you".)
-   b. *No highest label `L`, no "label L is rare", no `min(L, .)`.* Labels may be any integers `>= -6`. Honest labels die out by themselves: the members with
+   b. (gem-cog found this independently, page gem-nearly-unbeaten-hand-without-minimax.) *No highest label `L`, no "label L is rare", no `min(L, .)`.* Labels may be any integers `>= -6`. Honest labels die out by themselves: the members with
       label `>= J` have together `|.|^2 <= d^2/2^J`. So up to 1/100 there are finitely many hands `Z_1..Z_m`, and (a) applies. This one line is then the ONLY
       place where `d` is finite. An unbeaten hand up to 1/100 is enough, since the gain at the end is more than 1/20.
 
