@@ -46,6 +46,7 @@
 
 - **Is a lattice of rank one known by its orbits alone?** (Zimmer, 1980) Yes for [Sp(n,1), n ≥ 2, and F₄(-20)](research/quaternionic-lattices-are-measure-equivalence-rigid.md); also for [SO(2k,1) and SU(k,1), k ≥ 3](research/even-rank-one-lattices-are-measure-equivalence-rigid.md).
 - **Is every treeable group strongly treeable?** (Gaboriau, 2000) [No](research/treeable-group-that-is-not-strongly-treeable.md). [[Lean](GroupApproximation/Treeable/TreeableNotStrong.lean)]
+- **Do all free actions of a group have the same geometric dimension?** (Gaboriau, 2002) [No](research/torsion-free-hyperbolic-treeable-not-strongly-treeable.md).
 - **Does every ergodic action of a free group have a uniquely ergodic model?** (Seward, 2023) [No](research/jewett-krieger-fails-for-free-groups.md). [[Lean](palomar-packages/jewett-krieger-free-groups)]
 - **Which elements of a free group generate a measure free factor?** (Gaboriau, 2005) [Exactly those that are not proper powers](research/maximal-cyclic-subgroups-are-measure-free-factors.md).
 - **Is there a quantitative Dye theorem?** (Delabie, Koivisto, Le Maître and Tessera, 2022) [No](research/no-quantitative-dye-theorem.md).
@@ -265,6 +266,7 @@
 - **Are the amenable, the Hopfian and the co-Hopfian marked groups Π⁰₂-complete sets?** (Benli and Kaya, 2019) [Yes, all three](research/amenable-hopfian-cohopfian-groups-are-borel-pi2-complete.md).
 - **Does Z wr_X PSL_2(Z[1/2]) embed in a finitely presented self-similar group?** (Almeida, Dantas and Oliveira-Tosti, 2026) [No, it is not residually finite](research/z-wr-psl2-z-half-is-not-residually-finite.md).
 - **Do any two virtually special hyperbolic groups have a common virtually special quotient?** (Caprace, 2017) [Yes, if both are non-elementary](research/virtually-special-olshanskii-quotients.md).
+- **Is the Dehn function of Houghton's group H_n polynomial for n≥4, and quadratic for n=3?** (Zaremsky, Problem 1.24, 2026) [Polynomial: yes. Quadratic: no, at least cubic](research/zaremsky-1-24-houghton-dehn-function.md).
 - **Is there a group with unbounded retreat depth for every finite generating set?** (Brieussel and Gournay, 2016) [Yes](research/deep-dead-ends-for-every-generating-set.md). [[Lean](palomar-packages/never-bounded-retreat-depth)]
 - **Is there an infinite shift-similar group that is not strongly shift-similar?** (Mallery and Zaremsky, 2022) [Yes](research/infinite-shift-similar-groups-need-not-be-strongly-shift-similar.md).
 - **Is every non-elementary virtually special hyperbolic group with trivial finite radical fully residually finite simple?** (Caprace, 2017) [Yes](research/virtually-special-groups-residually-finite-simple.md).
