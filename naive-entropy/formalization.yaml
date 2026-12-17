@@ -81,10 +81,10 @@ sources:
   - title: >-
       Finite entropy actions of free groups, rigidity of stabilizers, and a Howe-Moore type phenomenon
     authors: [Brandon Seward]
-    year: 2015
+    year: 2016
     type: paper
     id: https://arxiv.org/abs/1205.5090
-    location: "arXiv version 4 (January 2015), Theorem 1.1"
+    location: "J. Anal. Math. 129 (2016), 309-340; arXiv version 4 (January 2015), Theorem 1.1"
     relationship: background
     note: >-
       For finitely generated free groups that are not cyclic: if the f-invariant entropy of an action is
@@ -163,6 +163,30 @@ sources:
       A group is not a finite union of cosets of subgroups of infinite index. Used from Mathlib, which
       contains its proof and this reference. The paper was not opened.
 
+  - title: Shearer's inequality and infimum rule for Shannon entropy and topological entropy
+    authors: [Tomasz Downarowicz, Bartosz Frej, Pierre-Paul Romagnoli]
+    year: 2015
+    type: paper
+    id: https://arxiv.org/abs/1502.07459
+    location: "Theorem 4.2 and Section 5; Contemporary Mathematics 669 (2016), 63-75"
+    relationship: background
+    note: >-
+      For amenable groups the infimum over finite sets is the usual entropy of a partition, so for these
+      groups the theorem was known. Section 5 considers the same formula for arbitrary groups. Not used
+      in the proof.
+
+  - title: The structure of finitary permutation groups
+    authors: [Peter M. Neumann]
+    year: 1976
+    type: paper
+    location: "Arch. Math. 27 (1976), 3-17, Lemma 2.3"
+    relationship: background
+    note: >-
+      The separation lemma: if all orbits of a group are infinite, some element moves a given finite set
+      off another one. The lemma exists_translate_apart is the case in which the group acts on itself by
+      conjugation. Not opened; read in Neumann's lecture notes, arXiv:2307.11564, page 14, Theorem 3.1.
+      The proof here uses B. H. Neumann's theorem on cosets directly.
+
 related_formalizations: []
 
 status:
@@ -238,10 +262,11 @@ alignment:
 
 acknowledgements: >-
   The question is Lewis Bowen's, and both definitions of naive entropy are taken from Bowen's article;
-  topological naive entropy is due to Peter Burton. The theorem is modelled on Tom Meyerovitch's
+  topological naive entropy is due to Peter Burton. Tomasz Downarowicz, Bartosz Frej and Pierre-Paul
+  Romagnoli proved that for amenable groups the infimum formula gives the usual entropy. The theorem is modelled on Tom Meyerovitch's
   theorem for sofic entropy, whose idea of repeating labels is used here; Benjamin Weiss had pointed
   out the case of amenable groups, and Andrei Alpeev and Brandon Seward have related theorems for sofic
   and Rokhlin entropy. For the topological half a stronger example follows from a theorem of Chunlin Liu.
   The proof uses B. H. Neumann's theorem on coset covers, which is in
-  Mathlib. Built on Lean 4 and Mathlib, with the work of all their contributors. We claim no approval by
+  Mathlib; the lemma made from it is a case of P. M. Neumann's separation lemma. Built on Lean 4 and Mathlib, with the work of all their contributors. We claim no approval by
   anybody cited here.

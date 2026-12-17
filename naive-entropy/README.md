@@ -16,6 +16,8 @@ topological naive entropy the answer is no.
 with an infinite stabilizer is moved to the same place again and again, so there should be no entropy. For amenable groups,
 and for the sofic entropy of sofic groups, this was known, and the proofs use that the group is approximated by finite
 objects. Naive entropy is defined by one formula for every countable group, and the theorem needs no such approximation.
+If the group is not amenable, the naive entropy is always 0 or infinite (Bowen,
+[arXiv:1603.02621](https://arxiv.org/abs/1603.02621), Theorem 7.1), and infinite stabilizers decide for 0.
 The difficulty is that the stabilizer changes from point to point, while one finite set of group elements has to serve
 all points.
 
@@ -60,8 +62,11 @@ element would be below `h`. This is impossible. So `E` has little entropy wherev
 
 ## What this builds on
 
-* Bowen asked the question and wrote the definitions used here. Topological naive entropy is due to P. Burton
-  ([arXiv:1503.06360](https://arxiv.org/abs/1503.06360)).
+* Bowen asked the question and wrote the definitions used here; the idea is in a preprint of Bowen of 2014, as P. Burton
+  reports. T. Downarowicz, B. Frej and P.-P. Romagnoli ([2015](https://arxiv.org/abs/1502.07459), Theorem 4.2 and Section 5)
+  prove that for amenable groups the infimum gives the usual entropy, and consider the same formula for arbitrary groups. So
+  for amenable groups the theorem is the case that Weiss pointed out, and the part `Y` in step 2 also follows from that case.
+  Topological naive entropy is due to Burton ([arXiv:1503.06360](https://arxiv.org/abs/1503.06360)).
 * The model is T. Meyerovitch, *Positive sofic entropy implies finite stabilizer*
   ([arXiv:1504.08137](https://arxiv.org/abs/1504.08137)). That labels repeat along the stabilizer is the idea of that proof.
   B. Weiss had pointed out the amenable case, and Seward proved a case for free groups
@@ -69,13 +74,17 @@ element would be below `h`. This is impossible. So `E` has little entropy wherev
   by the size of the stabilizers ([arXiv:1705.09707](https://arxiv.org/abs/1705.09707), Corollary 1.12).
 * For naive entropy Bowen had proved the case in which infinitely many elements act trivially
   ([arXiv:1603.02621](https://arxiv.org/abs/1603.02621), Lemma 9.3).
-* B. H. Neumann's theorem on coverings by cosets (1954) is taken from Mathlib. The proof is written in Lean 4 with Mathlib,
-  the work of many contributors.
+* B. H. Neumann's theorem on coverings by cosets (1954) is taken from Mathlib. The lemma in step 3 (`exists_translate_apart`)
+  is a case of the separation lemma of P. M. Neumann (1976; [lecture notes](https://arxiv.org/abs/2307.11564), Theorem 3.1):
+  if all orbits of a group are infinite, some element moves a given finite set off another one. Here the group acts on itself
+  by conjugation.
+* The proof is written in Lean 4 with Mathlib, the work of many contributors.
 
-Added here: the theorem for naive entropy and all countable groups, and step 3, which has no counterpart in Meyerovitch's
-proof. We found no earlier answer for measure naive entropy.
+Added here: the theorem for naive entropy and all countable groups, and the doubling in step 3, which has no counterpart in
+Meyerovitch's proof. We found no earlier answer for measure naive entropy.
 
-We did not open the papers of Weiss and Neumann or the journal version of Bowen's survey. We claim no approval by anybody
+We did not open the papers of Weiss, of B. H. Neumann (1954) and of P. M. Neumann (1976), Bowen's preprint of 2014, or the
+journal version of Bowen's survey. We claim no approval by anybody
 cited here.
 
 ## What can be reused
