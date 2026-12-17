@@ -17,6 +17,8 @@ Then `N` is not amenable. The present proof is of this kind (it uses `p_1, ..., 
 
 **A quick test.** If all programs are checks (they count lit lamps and never move a lamp), then `N` is nilpotent of class 2. So this hotel is out.
 
+**See also.** `gem-hotel-with-endless-staff-has-exact-finite-models` writes down a hotel whose programs also move rooms, and gets finite permutation models without any error for every finite list of the relations.
+
 ## Attempts
 *A hotel with checks only.* For a word `w` in the letters `+, 1, ..., n+4` let `z_w` count the lit lamps in the rooms described by `w`, where `+` means all rooms `k >= 0` at once. All `z_w` commute. Give `z_w` the weight `c_w`, a product of weights of the letters, `1/4` for `+` and `1/(2n+8)` for each number, and measure the disturbance of a list `Z` by `sum_w c_w |z_w Z - Z|^2`. The weights have a finite sum, and by `gem-copies-are-free` the average view of the rooms has a disturbance of at most `144/n` times the old one. This looks like a proof without the programs that rearrange lamps.
 
