@@ -166,6 +166,12 @@ matrices; the worst-case ruler is the operator norm. Where no page is linked, th
   - *Breaks:* `gem-local-point-counts-balance-in-every-group`. Counting colourings instead of points works for shuffles, and for ranks in characteristic `p`.
 - **A proof for shuffles, told as a proof for matrices.**
   - *Breaks:* matrices have no cards that move or stay. `gem-rank-one-minus-ab-proof-of-non-soficity` is an example of a proof that stays with shuffles.
+- **The smallest imitation contains a smaller one.**
+  - *Breaks:* the copy inside obeys its rules with a larger error, and after about `log N` halvings nothing is left of a small error. The variants, and a sofic group that splits perfectly, are in the attempts on `gem-shrinking-relator-descent-is-impossible`.
+- **Count the shuffles that nearly commute with `V`, and with its smaller copy.**
+  - *Breaks:* `gem-almost-commuters-double-for-free`. The number doubles whenever "nearly" is relaxed by a factor of 4, with or without a hidden switch.
+- **A box that contains two copies of itself; two pieces together against a third.**
+  - *Breaks:* with errors on average no size of a piece is known that is stable under small changes, and sofic groups contain the whole picture: attempts on `gem-three-pieces-cannot-all-have-sizes`.
 - **Universal inequalities between average lengths.**
   - *Breaks:* add cards that nobody moves. All shares, ranks and squared Hilbert-Schmidt lengths get multiplied by the same small factor. So "a commutator of two small things is much smaller" is
     true for the operator norm and false on average. "The copy of a relator is always shorter than the relator by a fixed factor" is false as well (`gem-shrinking-relator-descent-is-impossible`).
@@ -198,7 +204,7 @@ Two more, with a mirror and signs: `gem-two-sofic-groups-with-most-of-the-hotel`
 | sofic kernel, **amenable** quotient | harmless (Elek and Szabó, On sofic groups, J. Group Theory 9, 2006) | harmless | **can fail, even for the quotient Z**: `bi-orderable-group-that-is-not-mf` | harmless |
 | locally finite kernel, **residually finite** quotient | can fail: `kun-thom-nonsofic-wreath` | can fail: `kun-thom-wreath-family-is-not-hyperlinear` | can fail: `mf-fails-with-elementary-abelian-kernel` | harmless: `closure-weakly-sofic-class-permanence` |
 | residually finite, modulo a **central** subgroup | can fail, by a preprint: `central-cyclic-quotient-can-destroy-soficity` | harmless: `central-quotients-preserve-hyperlinearity` | harmless: `central-quotients-of-residually-finite-groups-are-mf` | harmless: `central-quotients-of-rf-groups-are-weakly-sofic` |
-| amenable or residually finite pieces glued along **amenable** subgroups | harmless | harmless | harmless: `amenable-edge-graphs-of-rf-groups-are-mf-with-traces` | harmless |
+| amenable or residually finite pieces glued along **amenable** subgroups | harmless (Elek and Szabó): `elek-szabo-amalgams-over-amenable-subgroups-are-sofic` | harmless | harmless: `amenable-edge-graphs-of-rf-groups-are-mf-with-traces` | harmless |
 
 *What follows.* For MF alone, "a good group and one more letter" can be enough. A group that fails all three properties at once cannot have the first, the third or the fourth shape. The second shape does occur among
 the groups that are neither sofic nor hyperlinear. A group that is not weakly sofic has none of the four; more on this at `non-weakly-sofic-group-exists`.

@@ -29,3 +29,5 @@ statement above does the same with errors, for every ruler at once and with no a
   `s` does not commute with `h`. Everything above holds in its finite models.
 - **What would revive it.** A group in which one such `s` produces at least `|M|^c` moves in `A_K(e)`, pairwise far apart modulo `A_H`, with
   `c > 0` independent of the scale; or a finer count than `log |A| / log |M|`, still bounded over all scales, that sees a single `s`.
+- **Counting almost-commuters without the factor `|M|^(1/J)`.** For shuffles plain counting can never work: relaxing "nearly" by a factor of 4 always doubles the number, for a reason that has nothing to do with `H`. Counting only elements that are far apart from each other does see the switch. Both are
+  proved in `gem-almost-commuters-double-for-free`, with the sentence that is then still missing.
