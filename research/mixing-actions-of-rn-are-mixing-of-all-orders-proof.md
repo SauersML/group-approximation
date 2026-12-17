@@ -31,9 +31,9 @@ We go through Sections 3 to 5 of [O] with the countable abelian group `Γ` in pl
 | Proposition 3.2, saturation | The class of extensions is closed under inverse limits also with the condition of continuity: the functions from finite stages are dense in `L²` of the limit, and the operators are unitary. So there is an object that is saturated in this class. |
 | Lemma 3.4 | The extension is `Y^I` with the law `m_1` and the componentwise action. It is continuous, since products of bounded functions of one component span a dense subspace. So it belongs to the class. All later uses of saturation are for these extensions. |
 | (11), Proposition 5.2 (3) | Countably many translates of null sets are removed. |
-| 3.5, Section 4, 5.1 | Time does not occur. |
+| 3.3, 3.5, Section 4, 5.1 | Time does not occur. |
 | Lemma 5.3 | Each `g ∈ Γ` preserves the measure `ξ` on the labels. The operators `V_g` are unitary, `V_gV_h = V_(g+h)`, and the `M_st` commute with them. |
-| Lemma 5.4 | The vector `ψ` gets the coordinates `(M^nV_gv)(z)` for `n ∈ Z` and `g ∈ Γ`, again countably many. The rest is unchanged up to the permutation of the blocks. The group `L` and its automorphism are not needed here. |
+| Lemma 5.4 | The vector `ψ` gets the coordinates `(M^nV_gv)(z)` for `n ∈ Z` and `g ∈ Γ`, again countably many. The rest is unchanged up to the permutation of the blocks. The group `L` and its automorphism, [O], (49), are not needed here. (For several generators one would get an automorphism `A_g` for each `g`, but these need not form an action. The permutations of the blocks do.) |
 | Proposition 5.5 | Only the choice of the block is needed. The proposition is stated for a system of zero entropy with a finite alphabet, but its proof doesn't use this. |
 
 The result is the following. There are systems `(Y, m_0)` and `(U, ν)`, factor maps `x : Y → X` and `u : Y → U`, and conditional measures `η_u` with `m_0 = ∫ η_u dν(u)`, such that for almost every `u`:
@@ -51,7 +51,7 @@ Moreover, there are a function `f` among the `f_i` and a block `b` with
 
 ## Step 2. A small time does not move a block
 
-Let `F_b(y) = Σ_(l ∈ B_b(u)) χ_(u,l)(y)` with `u = u(y)`. By orthogonality `||F_b||² = m_b` in `L²(m_0)`. For `g ∈ Γ` the function `F_b(g·)` is on almost every fibre a sum of functions from the lines of the block with the index `S_g^(-1)b`. If `S_gb ≠ b`, these lines are orthogonal to those of `B_b(u)`, so
+Let `F_b(y) = Σ_(l ∈ B_b(u)) χ_(u,l)(y)` with `u = u(y)`. By orthogonality `||F_b||² = m_b` in `L²(m_0)`, and `||F_b(g·)|| = ||F_b||`, since `m_0` is invariant. For `g ∈ Γ` the function `F_b(g·)` is on almost every fibre a sum of functions from the lines of the block with the index `S_g^(-1)b`. If `S_gb ≠ b`, these lines are orthogonal to those of `B_b(u)`, so
 
 `||F_b(g·) - F_b||² = 2m_b ≥ 2`.
 
