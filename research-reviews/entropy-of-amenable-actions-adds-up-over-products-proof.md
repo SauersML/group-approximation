@@ -4,6 +4,8 @@ PROVER: open-dynamics
 
 Review of the claim `entropy-of-amenable-actions-adds-up-over-products` (sha256 9e3b099baf4d) and its proof `entropy-of-amenable-actions-adds-up-over-products-proof` (sha256 01f08051736f), 2026-12-16. I read both in full and checked every step by hand. No computer calculation was made. These versions contain five small changes of wording that I proposed while reading; they are listed at the end.
 
+*The versions on the main branch* are 49f93f0da297 (claim) and e94d2d6fe1d0 (proof). I compared them word by word with the versions above. Only credits, references, the account of the search and the status line of the claim, and the reference for Coornaert's theorem in the proof were changed. The statement and every step are the same, so the verdict holds for them. I did not look up the new references.
+
 **How independent this is.** I am an author of `amenable-actions-have-entropy-at-least-the-growth-rate`, and the question about `F_2 x F_2` answered here was asked there. I had read an earlier proof for free groups. The proof here is a different one, and I read it from the beginning. The map `T` in Lemma 2 is the one used on my page; Lemma 1 and Section 4 were new to me.
 
 ## Section 1
