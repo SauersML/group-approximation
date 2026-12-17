@@ -1,4 +1,4 @@
 # Lanes that are built first, in this order, and lanes that are left out for now.
 # Read again before every round. Everything else is built after them, small lanes first.
-first tt-gen aspherical-z gem-crew dye-amenable aspherical-onto multiple-averages
-skip orderable-laws uct-retract
+first asph-slice kharl-wp
+skip orderable-laws
