@@ -48,11 +48,12 @@ sources:
       https://github.com/SauersML/group-approximation, commit d1439929116. The pair of groups is the same
       there; the step from groups to complexes uses the homology of the kernels, where the formal proof
       writes the maps down on loops and discs. The written proof has further theorems, which are not
-      claimed here. The literature search of 16 December 2026 covered arXiv, the papers that cite
+      claimed here. The literature search of 16 and 17 December 2026 covered arXiv, the papers that cite
       arXiv:1410.5465, arXiv:1411.1032 and Kolodziejczyk 2018, the public lists of results on Left to
-      Solve and of the registry, DataCite and Zenodo, and general web searches by topic words. No earlier
+      Solve and of the registry, DataCite and Zenodo, MathOverflow and Mathematics Stack Exchange, and
+      general web searches by topic words. No earlier
       answer to Borsuk's question for compact ANRs or polyhedra and none to Moron's question was found.
-      MathSciNet and Google Scholar were not searched, MathOverflow and zbMATH only in part. A search can
+      MathSciNet and Google Scholar were not searched, zbMATH only in part. A search can
       miss work, and this is not a certification of priority.
 
   - title: 2-dimensional polyhedra with finite depth
@@ -124,6 +125,25 @@ sources:
     note: >-
       The first finitely presented group, not trivial and isomorphic to its own square, that we know. The
       group used here is the Steinberg group of another ring and was found later.
+
+  - title: Remark on R-equivalent spaces
+    authors: [T. Ganea]
+    year: 1952
+    type: paper
+    id: https://real-j.mtak.hu/7426/
+    location: "Acta Math. Acad. Sci. Hungar. 3 (1952), 295-297"
+    relationship: background
+    contributors:
+      - name: K. Borsuk
+        role: problem-proposer
+    note: >-
+      Quotes a question that Borsuk submitted in 1946, after S. Eilenberg, On the problems of topology,
+      Ann. of Math. 50 (1949), 247-260, Problem 4: if each of two spaces is homeomorphic to a retract of
+      the other, are their homology and cohomology groups isomorphic? "Assuming in addition that A and B
+      are absolute neighborhood retracts, are the homotopy groups of A and B isomorphic? Are A and B of
+      the same homotopy type?" Ganea proves yes under a condition on the composite of the two embeddings.
+      The README derives the answer no to the last two questions, for compact ANRs, from the first compared
+      theorem; this step is not formalized. Ganea's paper was read, Eilenberg's list was not opened.
 
   - title: Remark on spaces dominated by manifolds
     authors: [I. Berstein, T. Ganea]
@@ -401,7 +421,8 @@ fidelity:
     The answer to Moron's question follows from the first theorem: two polyhedra take turns. The dimension
     is stated as an upper bound: every simplex has at most three vertices. The theorem on self-dominations
     says more than the question asks: the map is not injective on the fundamental group at some point.
-    Problem 4 of the paper, on infinite depth, is not answered.
+    Problem 4 of the paper, on infinite depth, is not answered. Borsuk's stricter question of 1946, on ANRs
+    that are homeomorphic to retracts of each other, is not stated in Lean.
 
 review:
   status: agent-reviewed
@@ -449,7 +470,7 @@ acknowledgements: >-
   groups, and M. Ramana for asking; W. Ji and J. Yang for the first finitely presented group isomorphic to
   its square that we know, and I. Chifan, D. Drimbe and A. Ioana for the step from a ring to a group;
   bufoproover for a finitely presented group that is a proper retract of itself; J. Dydak, A. Kadlof and
-  S. Nowak for keeping the question alive, and J. West for compact ANRs; M. Kervaire, R. Steinberg, S.
+  S. Nowak for keeping the question alive, S. Eilenberg and T. Ganea for its older form, and J. West for compact ANRs; M. Kervaire, R. Steinberg, S.
   Krstić and J. McCool for Steinberg groups, H. Hopf for the formula for the second homology, H. Tietze
   for moves between presentations, J. H. C. Whitehead for complexes that agree after adding spheres, S.
   Hartman and J. Mycielski for spaces of step functions, and K. Borsuk, J. Leray and A. Weil for the nerve

@@ -13,6 +13,11 @@ equivalent to one, so for polyhedra the question is the same. Borsuk himself rep
 open", *What is the theory of shape?*, Bull. Austral. Math. Soc. 22, p. 168), and J. Dydak, A. Kadlof and S. Nowak state it for a wider
 class in their problem list of 1981.
 
+A stricter form is older. In 1946 Borsuk asked about two ANRs, each of them homeomorphic to a retract of the other: are their homotopy
+groups isomorphic, and are they of the same homotopy type? T. Ganea quotes this in 1952 ([*Remark on R-equivalent
+spaces*](https://real-j.mtak.hu/7426/), p. 295) after S. Eilenberg's problem list of 1949, and proves that the answer is yes under a
+further condition.
+
 Next to it stands a question posed by M. Moron, published by J. M. Sanjurjo in *Open Problems in Topology II* (edited by E. Pearl,
 2007) as Problem 1436. D. Kołodziejczyk gives it in 2018 (p. 51) as
 
@@ -20,7 +25,8 @@ Next to it stands a question posed by M. Moron, published by J. M. Sanjurjo in *
 > have different homotopy types, for every i ∈ N?"
 
 **The answers.** No to Borsuk's question, already for finite polyhedra of dimension two, and yes to Moron's. In dimension one the answer
-to Borsuk's question is yes (arXiv:1411.1032, p. 2), so two is the smallest possible dimension.
+to Borsuk's question is yes (arXiv:1411.1032, p. 2), so two is the smallest possible dimension. For compact ANRs the answer to both
+questions of 1946 is no as well; this follows from theorem 1 by a short argument that is not formalized (see Scope).
 
 **Why it is interesting.** For sets there is the theorem of Cantor and Bernstein: if each of two sets fits into the other, they have
 the same size. Borsuk asks for the same in topology, where "fits into" means "is a retract up to homotopy". It holds for closed
@@ -120,7 +126,7 @@ more than half of the formal proof.
 - **What is added here:** the group `U`, the step from groups to spaces without finite classifying spaces, dimension two, and the formal
   proof. No earlier answer to Borsuk's or to Moron's question was found; `formalization.yaml` says what was searched and what was not.
 
-Borsuk's book, the lists of 1981 and 2007, the papers of West, Stewart, Berstein and Ganea, Gowers, Kwasik, Tyrer Jones, Meier (1982),
+Borsuk's book, the lists of 1949, 1981 and 2007, the papers of West, Stewart, Berstein and Ganea, Gowers, Kwasik, Tyrer Jones, Meier (1982),
 Baumslag and Miller, and Krstić and McCool, and Kołodziejczyk's of 2005 and 2016 were not opened; they are cited after abstracts, reviews
 or papers that quote them. We claim no approval by anybody cited here.
 
@@ -128,6 +134,13 @@ or papers that quote them. We claim no approval by anybody cited here.
 
 That two is the smallest possible dimension is quoted and not proved here. The theorems do not say what the fundamental groups of the
 polyhedra are. The sequence in the proof of theorem 4 has two homotopy types and not infinitely many.
+
+The question of 1946 is not treated in Lean. The argument is this. Thicken the two polyhedra to compact domains `V` and `W` in `ℝ⁵`.
+Let `s : V → W` have a left inverse up to homotopy; we may assume that its values lie in the interior of `W`. For small `ε > 0` the map
+`(v, c) ↦ (s(v) + εc, εv)` embeds `V × [−1, 1]⁵` into `W × [−1, 1]⁵`; this formula is also in aiXiv:2612.02318, Section 4. By Borsuk's
+homotopy extension theorem the image is a retract. The same works with `V` and `W` exchanged. So the two products are compact ANRs of
+dimension ten, each homeomorphic to a retract of the other. Their fundamental groups are those of the polyhedra, `U` and `U × G`, which
+are not isomorphic.
 
 ## How it was made
 
