@@ -1,0 +1,103 @@
+# Builds Lean files that wait in incoming/LANE/ (see incoming/README.md) on top of main: every lane on a
+# machine of its own, all at the same time. A red lane stops no other one.
+# Read-only: the log is kept as an artifact of the run, nothing is written back.
+# Started by tools/lean right after a push, with the lanes of that push.
+name: Lean lanes
+
+on:
+  workflow_dispatch:
+    inputs:
+      lanes:
+        description: 'Folders of incoming/ as a JSON list, for example ["rank", "stroke"]'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  lane:
+    name: ${{ matrix.lane }}
+    strategy:
+      fail-fast: false
+      max-parallel: 14 # leaves room for the other repositories, all share the same machines
+      matrix:
+        lane: ${{ fromJSON(inputs.lanes) }}
+    # A build that has begun is finished. Of several newer pushes only the last one waits.
+    concurrency:
+      group: lean-lane-${{ matrix.lane }}
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      LANE: ${{ matrix.lane }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          ref: main # as it is when a machine is free, not when the run was started
+          persist-credentials: false
+          sparse-checkout: |
+            /GroupApproximation/
+            /GroupApproximation.lean
+            /incoming/
+            /scripts/lean_check.sh
+            /lean-toolchain
+            /lakefile.toml
+            /lake-manifest.json
+          sparse-checkout-cone-mode: false
+      # Nothing to do if this state of the folder has been built already. The library is unpacked only
+      # for lanes that import a module of it.
+      - name: What there is to do
+        id: look
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ $LANE =~ ^[a-z0-9-]+$ ]] || { echo "not the name of a lane"; exit 1; }
+          [[ -f incoming/$LANE/check.txt ]] || { echo "nothing waits in incoming/$LANE"; exit 0; }
+          if grep -qxF "$LANE" incoming/PAUSED; then echo "$LANE pauses, see incoming/PAUSED"; exit 0; fi
+          state=$(git rev-parse "HEAD:incoming/$LANE"); name=lane-$LANE-${state:0:12}
+          if [[ $(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=$name&per_page=1" --jq .total_count) == [1-9]* ]]; then echo "$name has a log already"; exit 0; fi
+          cd "incoming/$LANE"
+          comm -13 <(find GroupApproximation -name '*.lean' | sed 's/\.lean$//; s#/#.#g' | sort -u) \
+            <({ grep -rhoE '^(public )?(meta )?import +GroupApproximation[A-Za-z0-9_.]*' --include='*.lean' . | sed 's/.*import *//'; awk '!/^#/ && NF {print $1}' check.txt; } | sort -u) > "$RUNNER_TEMP/library"
+          echo "of the library:"; cat "$RUNNER_TEMP/library"
+          { echo "name=$name"; echo "library=$([[ -s $RUNNER_TEMP/library ]] && echo yes)"; } >> "$GITHUB_OUTPUT"
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        if: steps.look.outputs.name
+        id: elan
+        with:
+          path: ~/.elan
+          key: ${{ runner.os }}-elan-${{ hashFiles('lean-toolchain') }}
+      - if: steps.look.outputs.name && steps.elan.outputs.cache-hit != 'true'
+        run: curl https://raw.githubusercontent.com/leanprover/elan/464c9d28395000a2a0128e07081e4956d50eced2/elan-init.sh -sSf | sh -s -- -y
+      - if: steps.look.outputs.name
+        run: echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        if: steps.look.outputs.name
+        id: deps
+        with:
+          path: .lake/packages
+          key: ${{ runner.os }}-lake-deps-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}
+      - if: steps.look.outputs.name && steps.deps.outputs.cache-hit != 'true'
+        run: lake exe cache get
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        if: steps.look.outputs.library
+        with:
+          path: .lake/build
+          key: ${{ runner.os }}-nonsofic-build-none
+          restore-keys: ${{ runner.os }}-nonsofic-build-
+      # A red lane is a result and no failure of the run; exit code and errors stand in the log.
+      - name: Build
+        if: steps.look.outputs.name
+        env:
+          OUT: ${{ runner.temp }}/log
+          DEEP: 3600
+        run: bash scripts/lean_check.sh "$LANE" | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08 # v4
+        if: steps.look.outputs.name
+        with:
+          name: ${{ steps.look.outputs.name }}
+          path: ${{ runner.temp }}/log
+          if-no-files-found: error
+          retention-days: 14

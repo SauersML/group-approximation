@@ -1,8 +1,9 @@
 """Lean checks from main, without branches: the part behind lane.py.
-  incoming.py serve     one background process for all lanes: starts the workflow lean-check when something waits, fetches logs and PDFs; ends after 40 idle minutes
-  incoming.py news      sleeps until the background process has something new, prints it and ends (no loop)
-A push puts files on main under incoming/LANE/ in one commit [skip ci]. It never takes a file away unless the job names it with `drop`.
-One push per lane and round: while a state waits for its log, the next one is refused (REPLACE=1 if the waiting one is wrong)."""
+  incoming.py serve       one background process for all lanes: fetches logs and PDFs, starts what a push could not start; ends after 40 idle minutes
+  incoming.py wait LANE   sleeps until the log for the files of LANE on main is there, prints it and ends (no loop)
+  incoming.py news        the same for everything new of all lanes
+A push puts files on main under incoming/LANE/ in one commit [skip ci] and starts the workflow lean-lanes, which gives every lane a machine of its own.
+It never takes a file away unless the job names it with `drop`. While a state waits for its log, the next push is refused (REPLACE=1 if the waiting one is wrong)."""
 import fcntl, importlib.util, io, json, os, re, subprocess, sys, tempfile, time, zipfile
 from pathlib import Path
 from work import CHECKS as D, G, HERE, LOCK, M, R, REPO, SET, TRAILER, git, registry
@@ -44,7 +45,7 @@ def scan(files):
 def push(lane, files, listing, msg, drop=()):
     git("fetch", "-q", "origin", f"+refs/heads/main:{M}"); now = tree(lane)
     if listing and now and not built(lane, now) and not os.environ.get("REPLACE"):
-        serve_soon(); sys.exit(f"Nothing was pushed: the files of {lane} that lie on main have no log yet. One push per round. If the waiting ones are wrong, use REPLACE=1.")
+        serve_soon(); sys.exit(f"Nothing was pushed: the files of {lane} that lie on main have no log yet. If the waiting ones are wrong, use REPLACE=1.")
     bad = scan({f"incoming/{lane}/{k}": v for k, v in files.items()})
     if bad: sys.exit("Nothing was pushed. main's source scan refuses these lines, in incoming/ too (no sorry, no axiom, no raised limit):\n  " + "\n  ".join(bad[:40]) + "\nReplace a stand-in by a proof or by a named hypothesis of the theorem.")
     put = {f"incoming/{lane}/{k}": v for k, v in files.items()}; stamp = time.strftime("%Y-%m-%d %H:%M")
@@ -70,8 +71,14 @@ def push(lane, files, listing, msg, drop=()):
         time.sleep(2 + i)
     sha = git("rev-parse", "HEAD", cwd=R); fcntl.flock(lock, fcntl.LOCK_UN); git("fetch", "-q", "origin", f"+refs/heads/main:{M}"); t = tree(lane)
     if not listing: print(f"pushed {sha} - taken out of incoming/{lane}/: {len(old)} files"); return t
-    print(f"pushed {sha} - {len(files)} files are on main in incoming/{lane}/ (state {t[:9]}); the next round of the builder takes them", flush=True)
-    serve_soon(); return t
+    print(f"pushed {sha} - {len(files)} files are on main in incoming/{lane}/ (state {t[:9]})", flush=True)
+    start([lane]); return t
+
+def start(lanes):
+    """A machine for each of these lanes, all at the same time. If GitHub refuses, the background process tries again later."""
+    ok = not os.path.exists(D + "/noround") and gh("workflow", "run", "lean-lanes.yml", *REPO, "-f", "lanes=" + json.dumps(lanes)) is not None
+    if ok: open(D + "/started", "a").write("".join(f"{int(time.time())} {l} {tree(l)}\n" for l in lanes))
+    print(f"{len(lanes)} builds started" if ok else "not started yet, the background process does it", flush=True); serve_soon(); return ok
 
 def serve_soon():
     """Start the background process if none runs."""
@@ -99,16 +106,18 @@ def take(lane, text, run):
     text = f"sha {C}\n" + text.split("\n", 1)[1].replace(f", state {t}\n", f", state {t}\nchecked on main {B}, run {run}\n", 1)
     h = git("hash-object", "-w", "--stdin", inp=text.encode()); L = git("commit-tree", git("mktree", inp=f"100644 blob {h}\tlog.txt\n".encode()), "-m", f"log for {C}")
     git("update-ref", f"refs/remotes/origin/lean-next/{lane}", C); git("update-ref", "--create-reflog", f"refs/remotes/origin/lean-next-log/{lane}", L)
-    open(f"{D}/logs/{lane}.new", "w").write(text); os.replace(f"{D}/logs/{lane}.new", f"{D}/logs/{lane}.txt"); os.makedirs(D + "/built", exist_ok=True); open(f"{D}/built/{lane}-{C[:9]}.txt", "w").write(text); news(f"incoming/{lane}: " + " ".join(text.split("\n")[1:4]))
+    open(f"{D}/logs/{lane}.new", "w").write(text); os.replace(f"{D}/logs/{lane}.new", f"{D}/logs/{lane}.txt"); os.makedirs(D + "/built", exist_ok=True); open(f"{D}/built/{lane}-{C[:9]}.txt", "w").write(text); news(f"incoming/{lane}: " + " ".join(text.split("\n")[1:4])); wake(f"{D}/bells/{lane}")
 
 def news(line):
     open(D + "/news.txt", "a").write(time.strftime("%H:%M ") + line + "\n"); print(time.strftime("%T"), "news:", line, flush=True)
+def wake(bell):
+    if not os.path.exists(bell): return
+    try: f = os.open(bell, os.O_WRONLY | os.O_NONBLOCK); os.write(f, b"new\n"); os.close(f)
+    except OSError: pass   # nobody listens
 def ring():
     """Wake the listener (warm/news.sh) if something is unread. Without a listener nothing happens; the next round rings again."""
     n = len(open(D + "/news.txt").readlines()) if os.path.exists(D + "/news.txt") else 0; s = int(open(D + "/news.seen").read() or 0) if os.path.exists(D + "/news.seen") else 0
-    if n > s and os.path.exists(D + "/bell"):
-        try: f = os.open(D + "/bell", os.O_WRONLY | os.O_NONBLOCK); os.write(f, b"new\n"); os.close(f)
-        except OSError: pass
+    if n > s: wake(D + "/bell")
 def papers():
     """Typesetting runs that were started and are not fetched yet."""
     T = SET
@@ -150,33 +159,24 @@ def serve():
         if papers(): idle = time.time()
         git("fetch", "-q", "origin", f"+refs/heads/main:{M}", ok=True); whole()
         T = {l.split("\t")[1].split("/")[1]: l.split()[2] for l in git("ls-tree", "-d", M, "incoming/", ok=True).stdout.decode().split("\n") if l}
-        # The order of the lanes stands in incoming/ORDER on main; every round of the builder reads it again.
-        skip = [x for l in git("show", f"{M}:incoming/ORDER", ok=True).stdout.decode().split("\n") if l.startswith("skip ") for x in l.split()[1:]]
-        def missing(): return [x for x in T if x not in skip and not built(x, T[x]) and git("cat-file", "-e", f"{M}:incoming/{x}/check.txt", ok=True).returncode == 0]
-        o = gh("run", "list", *REPO, "--workflow", "lean-check.yml", "--limit", "6", "--json", "databaseId,status,conclusion"); runs = json.loads(o) if o else None
-        for r in reversed(runs or []):   # a run hands out its logs after every round, so an open run is read too
-            i = str(r["databaseId"])
-            if i in seen: continue
-            a = gh("api", f"repos/{REPO[1]}/actions/runs/{i}/artifacts?per_page=100")
-            if a is None: continue
-            left = 0
-            for x in sorted(json.loads(a)["artifacts"], key=lambda x: x["created_at"]):
-                k = "artifact" + str(x["id"])
-                if k in seen: continue
-                b = subprocess.run(["gh", "api", f"repos/{REPO[1]}/actions/artifacts/{x['id']}/zip"], capture_output=True)
-                if b.returncode: left += 1; continue
-                with zipfile.ZipFile(io.BytesIO(b.stdout)) as z:
-                    for f in sorted(z.namelist()):
-                        if f.endswith(".txt"): take(f.split("/")[-1].split(".")[0], z.read(f).decode("utf-8", "replace"), i)
-                seen.add(k); open(D + "/runs", "a").write(k + "\n"); idle = time.time()
-            if r["status"] == "completed" and not left: seen.add(i); open(D + "/runs", "a").write(i + "\n"); print(time.strftime("%T"), "run", i, r["conclusion"], flush=True)
-        want = missing()
-        if want and runs is not None:
-            idle = time.time()
-            if all(r["status"] == "completed" for r in runs):
-                # One machine for all lanes, also while registry runs wait: there is never a second run of this builder.
-                if hold() or os.path.exists(D + "/noround"): pass   # noround: lanes may be pushed, but no new run of the builder starts by itself
-                elif gh("workflow", "run", "lean-check.yml", *REPO) is not None: print(time.strftime("%T"), "started for", *want, flush=True); time.sleep(60)
+        skip = git("show", f"{M}:incoming/PAUSED", ok=True).stdout.decode().split("\n"); fresh = []
+        for page in range(1, 6):   # the newest artifacts of the repository: logs of lanes are named lane-LANE-STATE (one builder for all: logs-N)
+            a = gh("api", f"repos/{REPO[1]}/actions/artifacts?per_page=100&page={page}")
+            new = [x for x in json.loads(a or '{"artifacts": []}')["artifacts"] if re.match(r"lane-|logs-\d", x["name"]) and f"artifact{x['id']}" not in seen and not x["expired"]]; fresh += new
+            if not new: break
+        for x in sorted(fresh, key=lambda x: x["created_at"]):   # the oldest first, so that the newest log of a lane stays
+            b = subprocess.run(["gh", "api", f"repos/{REPO[1]}/actions/artifacts/{x['id']}/zip"], capture_output=True)
+            if b.returncode: continue   # next time
+            with zipfile.ZipFile(io.BytesIO(b.stdout)) as z:
+                for f in sorted(z.namelist()):
+                    if f.endswith(".txt"): take(f.split("/")[-1].split(".")[0], z.read(f).decode("utf-8", "replace"), x["workflow_run"]["id"])
+            k = f"artifact{x['id']}"; seen.add(k); open(D + "/runs", "a").write(k + "\n"); idle = time.time()
+        want = [x for x in T if x not in skip and not built(x, T[x]) and git("cat-file", "-e", f"{M}:incoming/{x}/check.txt", ok=True).returncode == 0]
+        if want: idle = time.time()
+        # What nobody has started, or what brought no log in three hours.
+        S = {tuple(l.split()[1:]): float(l.split()[0]) for l in open(D + "/started")} if os.path.exists(D + "/started") else {}
+        late = [x for x in want if S.get((x, T[x]), 0) < time.time() - 10800]
+        if late and not hold(): start(late)
         ring(); time.sleep(300)
 
 def listen():
@@ -186,9 +186,18 @@ def listen():
     if len(open(f).readlines()) <= old: open(D + "/bell").read()
     new = open(f).readlines(); print("".join(new[old:]), end=""); open(s, "w").write(str(len(new)))
 
+def wait(lane):
+    """Sleep on the lane's own named pipe until the log for its files on main is there."""
+    os.makedirs(D + "/bells", exist_ok=True); bell = f"{D}/bells/{lane}"
+    if not os.path.exists(bell): os.mkfifo(bell)
+    serve_soon()
+    while not (tree(lane) and built(lane, tree(lane))): open(bell).read()
+    print(log(lane)[:60000])
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a == ["serve"]: serve()
     elif a == ["start"]: serve_soon()
     elif a == ["news"]: listen()
+    elif len(a) == 2 and a[0] == "wait": wait(a[1])
     else: sys.exit(__doc__)

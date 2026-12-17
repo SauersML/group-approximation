@@ -1,4 +1,4 @@
-"""Put the Lean files of a lane on main under incoming/LANE/, where the workflow lean-check builds them on top of main.
+"""Put the Lean files of a lane on main under incoming/LANE/, where the workflow lean-lanes builds them on top of main, each lane on a machine of its own.
   lane.py push LANE     reads the job  $GA_WORK/tt/jobs/LANE.txt , or every .txt in the folder  $GA_WORK/tt/jobs/LANE/  and pushes once
   lane.py log LANE      the newest log
 DRY=1 checks everything and pushes nothing. REPLACE=1 replaces files that still wait for their log.
@@ -42,4 +42,4 @@ if set(drop) & set(files): sys.exit(f"both file and drop: {sorted(set(drop) & se
 two = names.clashes({f: v.decode("utf-8", "replace") for f, v in files.items() if f.endswith(".lean")})
 if two: print("Warning, this cannot land as it is: these names are declared in another file of the library too.\n" + "\n".join(f"  {n}: {f} and {g}" for n, f, g in two))
 incoming.push(lane, files, "".join(" ".join([m, *t]) + "\n" for m, t in mods.items()), "; ".join(msgs) or lane, drop)
-if mods: print("read the log with: nx", lane, "log")
+if mods: print(f"nx {lane} wait sleeps until the log is there, nx {lane} log prints it")

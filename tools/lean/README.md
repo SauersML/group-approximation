@@ -2,8 +2,8 @@
 
 Nothing is built where these tools run. They need Python, git and `gh`, and two variables that say where they work (see `work.py`).
 
-- `lane.py push LANE` puts a set of Lean files on main under `incoming/LANE/`, outside the library. `lane.py log LANE` shows the newest log.
-- `incoming.py start` starts one background process for everybody. It looks every five minutes, starts the workflow `lean-check` when something waits, and fetches the logs. `incoming.py news` sleeps until there is something new.
+- `lane.py push LANE` puts a set of Lean files on main under `incoming/LANE/`, outside the library, and starts the workflow `lean-lanes`, which gives every lane a machine of its own. `lane.py log LANE` shows the newest log.
+- `incoming.py start` starts one background process for everybody. It fetches the logs every five minutes and starts what a push could not start. `incoming.py wait LANE` sleeps until the log for the files of a lane is there, `incoming.py news` until there is anything new.
 - `land_lean.py LANE -m TEXT --read-by NAME` moves the files of a green check to their places in the library, in one commit. `DRY=1` in front checks everything and lands nothing.
 - `typeset.py` hands papers to the workflow `typeset` and brings back PDF, log and a picture of every page.
 

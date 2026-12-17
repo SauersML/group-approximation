@@ -99,7 +99,7 @@ for i in range(6):
     if c in lie and not any(p.endswith(".lean") for p in lie if p not in away): away.append(c)
     git("update-index", "--index-info", inp=("".join(f"0 {'0' * 40}\t{p}\n" for p in away) + "".join(f"100644 {h}\t{d}\n" for d, h in put.items())).encode())
     r = re.search(r"^checked on main (\w+), run (\w+)$", log, re.M)   # a lane can have logs of both builders
-    how = f"incoming/{lane} laid over main {r[1]}, run {r[2]} of lean-check" if r else f"commit {C} on lean-next/{lane}"
+    how = f"incoming/{lane} laid over main {r[1]}, run {r[2]} on GitHub" if r else f"commit {C} on lean-next/{lane}"
     text = f"{msg} [skip ci]\n\nStrict build of these files, warnings as errors: {how}, exit 0; only the axioms propext, Classical.choice, Quot.sound.\nStatements read by {reader}.\n\nAgent: {who}\n{TRAILER}"
     p = git("-c", "rerere.enabled=false", "-c", "gc.auto=0", "-c", "maintenance.auto=false", "commit", "-q", "-m", text, ok=True)
     if p.returncode: stop("commit refused:\n" + (p.stdout + p.stderr).decode())
