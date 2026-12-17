@@ -11,7 +11,7 @@ The other words are explained in `Statement`.  This file only states the proposi
 prove it.
 
 Two is the smallest possible dimension: for polyhedra of dimension at most one the answer to
-Borsuk's question is yes (D. Kołodziejczyk, arXiv:1411.1032, p. 1).  That is not stated here.
+Borsuk's question is yes (D. Kołodziejczyk, arXiv:1411.1032, pp. 1-2).  That is not stated here.
 -/
 
 namespace GroupApproximation.HomotopyDomination
