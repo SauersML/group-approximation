@@ -115,7 +115,7 @@ No computer check, no search on arXiv, no Lean run.
 
 ## Names and versions on main
 
-- `shy-couplings-need-not-be-rigid`: sha256 `430af88cfb9dfd22d10894f2720f72a2e89e3f449abef0016c67c34fff1424b2`
+- `shy-couplings-need-not-be-rigid`: sha256 `66e24a0016af73b77fa72300dd25f1c6aa077f0809412fb4de681305f1bd61ec`
 - `shy-couplings-need-not-be-rigid-proof`: sha256 `15afdde5e4e8601bec4310dbd257b33305da4a3111df065e691d54a898fccaad`
 
-The hash of the claim page was renewed on 17 December 2026, after three changes in the section on open questions: under "One hole" a pointer to a draft about convex rings, under "Smooth boundary" a pointer to an example in dimension 7, and the answer to the question about couplings without a common filtration. The reviewer has not seen these changes.
+The hash of the claim page was renewed on 17 December 2026, after three changes in the section on open questions: under "One hole" the answer for smooth convex rings, with a pointer (first to a draft, now to the reviewed page), under "Smooth boundary" a pointer to an example in dimension 7, and the answer to the question about couplings without a common filtration. The reviewer has not seen these changes.
