@@ -1,6 +1,6 @@
 # Draft: neighbourhoods of the set of curvature tensors in dimension 4
 
-*Status, 17 December 2026: a plan with three open inputs, (I1), (I2) and (I3) below. The statement is OPEN. A second agent, who had worked on the same question, read case 3 and the 1-jets of case 4 in Section 2 by hand, found one missing choice in case 4, which is now in the text, and nothing else. Nobody but the author has read the rest. Question page: `research/curvature-identifies-closed-manifolds.md`.*
+*Status, 17 December 2026: a plan with three open inputs, (I1), (I2) and (I3) below. The statement is OPEN. A second agent, who had worked on the same question, read case 3 and the 1-jets of case 4 in Section 2 by hand, found one missing choice in case 4, which is now in the text, and nothing else. The same agent redid the computation of the class of `Σ` in Section 1 and found Lemma 2 and Proposition 2 there, which the author has checked. Nobody but the author has read the rest, in particular Propositions 2' and 2''. Question page: `research/curvature-identifies-closed-manifolds.md`.*
 
 *Correction.* Earlier versions of this draft measured the oscillation of the curvature in the maximum norm, and claimed a rate for it. That claim was wrong. If the curvature is within `ε` of `A`, its part along `A` is a singular integral of the error, and such an integral of a bounded function can grow by `ε` at every scale without a bound. The proof for `n >= 5` is not affected: it uses the mean square oscillation, and averages the curvature before it constructs the covering. With the mean square oscillation the step near the surface `Σ` has a gap, which is now (I3).
 
@@ -52,7 +52,30 @@ Suppose not, for a sequence `h_j`, `ε_j -> 0`. Let `s_j` maximize `φ_j(s)/s^α
     w(C/Λ - so(V) - V) = (1 + w_1^2) w(L⊗V) / w(V),      w(L⊗V) = 1 + w_1 + w_2 + w_3 + (l + l^2)w_1,
 
 where `w_i = w_i(V)` and the relation `l^4 = l^3w_1 + l^2w_2 + lw_3 + w_4` is used. There is no term with `l^3`, so the push-forward is 0. []
-*Open:* the higher obstructions, and the codimension of the exceptional pairs `(R,S)`. (The question whether `Σ` can be empty was raised by a second agent, who also noticed that it is never empty for an Einstein metric.)
+*More is needed, and more is true.* If `Σ` is empty, `C/Λ` contains `so(V) ⊕ V` as a subbundle over all of `P(V)`, with a quotient of rank 4. So the classes `w_5, w_6, w_7` of the difference have to vanish themselves. By the formula, in degrees at most 4 on `M`, `w_5 = l^2w_1w_2 + l w_1w_3` and `w_6 = l^2w_1w_3`, and `w_7 = 0`. On a closed 4-manifold Wu's formulas give `w_3 = Sq^1w_2` and `Sq^1w_2 = w_1w_2 + w_3`, so `w_1w_2 = 0`, and then `w_1w_3 = w_1^2w_2 + Sq^1(w_1w_2) = 0`. So all of them vanish, for every closed `M`.
+**Lemma 2 (found by a second agent).** *Let `M` be oriented. Write a curvature tensor as a symmetric operator on `Λ_+ ⊕ Λ_-` with the blocks `X` on `Λ_+`, `Y` on `Λ_-` and `B : Λ_+ -> Λ_-`. On every `Λ_ξ`, `|X| = |B| = |Y|`. So the space `𝓝 = {X = 0}` of all tensors with `W_+ = 0` and scalar curvature 0, of dimension 14, meets every `Λ_ξ` only in 0.*
+
+*Proof.* `Λ_ξ` consists of the symmetric forms on `ξ∧V`. This space of dimension 3 is isotropic for the wedge product, so it is the graph of an isometry `σ : Λ_+ -> Λ_-`. So the elements of `Λ_ξ` have the blocks `X = H`, `B = σH`, `Y = σHσ^T`. []
+
+**Proposition 2 (found by a second agent).** *For every closed oriented `M` there is a section of good pairs `(R,S)` over `M` minus a point, and over `M` if `χ(M) = 0`.*
+
+*Proof.* Every pair with `T` in `𝓝` and `dim T = 10` is good. In terms of `SO(4)`, `𝓝 = S^(0,4) + S^(2,2)`, and the elements of `K_1` with values in `𝓝` form the space `S^(1,5) + S^(3,3) + S^(1,3)`, of dimension 36. For `v ≠ 0` the map `S -> S(v)` from this space to `𝓝` is onto: `S^(3,3)`, the traceless cubic forms, maps onto the traceless quadratic forms (`16 = 9 + 7`), and `S^(1,5)` maps onto the irreducible representation `S^(0,4)` of the stabilizer of `v`. So the pairs for which `τR + S(v) = 0` for some `v ≠ 0` have codimension `14 - 9 = 5`. The tensors `R` in `𝓝` with invertible `B` that are fixed by some `τ ≠ 0` in `so` have codimension 6. A vector field `e` without zeros gives an isometry `Λ_+ -> Λ_-`. Take it as `B`, take `S` and the block `Y` generic, and change `B` a little. []
+
+What is left is one element. For `e` in the unit sphere `S^3` of `V` the pairs of this proof form a family; let `θ` in `π_3(G)` be its class, where `G` is the space of all good pairs over a point. By the codimensions it is well defined. A section over `M` exists if `χ(M)θ = 0`; for `M = S^4` also only if `2θ = 0`.
+
+**Proposition 2'.** *(a) `G` is connected, and `θ` is the class of the orbit map `q -> qP` of one factor `SU(2)` of `Spin(4)`, for every `P` in `G`; for the other factor the class is `-θ`. (b) Let `Γ` be the space of all families of injective maps `so ⊕ V -> C/Λ_ξ`, `[ξ]` in `RP^3`. The image of `4θ` in `π_3(Γ)` is 0.*
+
+*Proof.* (a) The bad pairs form a closed semialgebraic set of codimension 2, so `G` is connected. Identify `V` with the quaternions. If `P_1` belongs to `e = 1`, then `qP_1`, for the left multiplications, belongs to `e = q`. This is the family above, so its class is `θ`. The right multiplication by `q^(-1)` maps 1 to `q^(-1)`, and the inversion of `S^3` has degree -1; so the other factor gives `-θ`. A path in `G` from `P_1` to `P` gives a homotopy between the orbit maps. (b) The bundle `C/Λ` over `RP^3` has rank 14 and is orientable. The Stiefel manifold `V_(14,10)` is 3-connected with `π_4 = Z`, and `π_5`, `π_6` are the stable homotopy groups of `S^4 ∨ Σ^4RP^3`, so both are elementary abelian 2-groups of order 4. So `π_3(Γ)` has a filtration with the quotients of subgroups of `H^1(RP^3; Z) = 0`, `H^2(RP^3; π_5)` and `H^3(RP^3; π_6)`, and `4π_3(Γ) = 0`. []
+
+So the classes of `Γ`, that is, all obstructions that see only the bundles over `P(V)`, vanish for `χ(M)` divisible by 4. Inside the pairs with values in `𝓝`, on the other hand, `θ` has infinite order. `Γ` is much larger than `G`, so (b) does not show that `4θ = 0`.
+
+**Proposition 2'' (the flat limit near `𝓝`).** *Let `R` be in `𝓝` with `dim so·R = 6`. Then `R` has a neighbourhood `U` such that for `R'` in `U` every continuous `u : R^4 -> O(4)·R'` with `Du = 0` is constant.*
+
+*Proof.* `u` has values in one orbit of `SO(4)`, and one may take it to be `SO(4)·R'`. For `R' = R` the values are in the linear space `𝓝`, which meets no `Λ_ζ`, so the Fourier transform of `u` has the support `{0}`, and `u` is constant. In general let `δ` be the distance of `R'` from `R`; then `u = n + r` with `n` in `𝓝` and `|r| <= δ`. The system `D` is elliptic on functions with values in `𝓝`, and `Dn = -Dr`. So `n` is a constant plus a singular integral of `r`, and the mean square oscillation of `u` is at most `Kδ` on all balls. As `so·R` is in `𝓝`, `so·R'` meets no `Λ_ζ` for small `δ`, uniformly. So the decay lemma of the proof for `n >= 5`, without errors, gives `δ_0 > 0` and `ϑ < 1` with: if the oscillation is at most `δ_0` on all balls, then the largest oscillation on balls of radius `ϑs` is at most half of that on balls of radius `s`. For `Kδ <= δ_0` start at the radius `ϑ^(-k)s` and let `k -> ∞`: the oscillation is 0. []
+
+This settles (I1) for an open set of tensors, but not outside a set of codimension 5: `𝓝` has codimension 6 in `C`. Convex integration cannot keep `R` near `𝓝` either, because a neighbourhood of `𝓝` contains only bounded pieces of the spaces `R + Λ_ξ`.
+*A road that does not work.* The forms `|X|^2 - |Y|^2` and `|X|^2 + |Y|^2 - 2|B|^2` vanish on all `Λ_ξ`; they belong to `p_1` and to the Euler class. If a combination of them is positive on the differences of an orbit, one gets `∫|∇u|^2 <= Cr^2` on balls of radius `r`, and no more; this does not exclude solutions that are homogeneous of degree 0. If a combination is definite on `T` over all of `M`, then `χ(M) = 0`, as the second agent found.
+*Open:* whether `χ(M)θ = 0`; the case that `M` is not orientable; and the convex integration, with the codimension of the exceptional pairs `(R,S)`. (The question whether `Σ` can be empty was raised by a second agent, who also noticed that it is never empty for an Einstein metric.)
 
 ## 2. The linear limits
 
@@ -140,6 +163,6 @@ The left side is `∫ χ Pf(R) dν_i + o(1)` times `vol(N_i)`, where `ν_i` is t
 
 1. (I1): the codimension. The rank of `𝓜(R)` will probably not be enough. A proof is not pursued at present.
 2. (I2): the convex integration in Section 2, case 4.
-3. (I3): the thin layers, or a metric with empty `Σ`.
+3. (I3): the thin layers, or a metric with empty `Σ`: the order of `θ`, `M` not orientable, the convex integration.
 4. The places marked "to be written out", and the smoothing at the end of Section 5 near the points of `Σ_0`.
 5. A reader for the analysis (Sections 1, 2, 5) and one for the algebra (Sections 0, 3, 4).
