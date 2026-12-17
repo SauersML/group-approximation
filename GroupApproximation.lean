@@ -6262,8 +6262,15 @@ import GroupApproximation.HopfDegreeOne.SubspaceHomology
 import GroupApproximation.HopfDegreeOne.Tests
 import GroupApproximation.HopfDegreeOne.Tietze
 import GroupApproximation.HopfDegreeOne.Triangulate
+import GroupApproximation.Ising.Bubbles
 import GroupApproximation.Ising.Contours
+import GroupApproximation.Ising.Frame.Laws
+import GroupApproximation.Ising.Frame.Theorems
 import GroupApproximation.Ising.Grid
+import GroupApproximation.Ising.PlusStart
+import GroupApproximation.Ising.PlusStartPower
+import GroupApproximation.Ising.Spins
+import GroupApproximation.Ising.Stages
 import GroupApproximation.Ising.Typical
 import GroupApproximation.Ising.TypicalCells
 import GroupApproximation.Ising.Walls.Compose
