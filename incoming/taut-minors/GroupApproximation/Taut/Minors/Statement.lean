@@ -27,7 +27,7 @@ géométriques*, Acta Math. 183 (1999), 145-169.
 
 open scoped RealInnerProductSpace
 
-namespace Taut
+namespace GroupApproximation.Taut
 
 section General
 
@@ -77,11 +77,11 @@ def TopMinor [FiniteDimensional ℝ E] : Prop :=
 
 variable {E} in
 /-- What is used of the two matrices `H = ∫ dβ_b ⊗ dβ_b dμ` and `K = ∫ Hess β_b dμ` of a probability
-measure `μ` without atoms on the boundary: `H` is positive with trace 1 and its largest eigenvalue
-`‖H‖` is less than 1, and `K ≥ I - H`. -/
+measure `μ` without atoms on the boundary: `H` is positive with trace at most 1 (for a probability
+measure it is equal to 1) and its largest eigenvalue `‖H‖` is less than 1, and `K ≥ I - H`. -/
 structure BarycentrePair (H K : E →L[ℝ] E) : Prop where
   pos : H.IsPositive
-  trace : LinearMap.trace ℝ E (H : E →ₗ[ℝ] E) = 1
+  trace_le : LinearMap.trace ℝ E (H : E →ₗ[ℝ] E) ≤ 1
   lt_one : ‖H‖ < 1
   le : ∀ x, ‖x‖ ^ 2 - ⟪H x, x⟫ ≤ ⟪K x, x⟫
 
@@ -115,4 +115,4 @@ def DeformationBound [FiniteDimensional ℝ E] : Prop :=
 
 end Euclidean
 
-end Taut
+end GroupApproximation.Taut

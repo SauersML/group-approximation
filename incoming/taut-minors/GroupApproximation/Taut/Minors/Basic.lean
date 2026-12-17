@@ -13,7 +13,7 @@ The bound for sums is proved by fixing some of the entries of an alternating for
 an alternating form in the other entries.
 -/
 
-namespace Taut
+namespace GroupApproximation.Taut
 
 variable {E F G : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -109,6 +109,57 @@ theorem minorNorm_one_left (A : E →L[ℝ] F) : minorNorm 1 A = ‖A‖ := by
   refine h1.trans (mul_le_mul_of_nonneg_right ?_ (norm_nonneg x))
   exact mul_le_of_le_one_right (minorNorm_nonneg 1 A) hg
 
+theorem minorNorm_le_one {k : ℕ} {A : E →L[ℝ] F} (hA : ‖A‖ ≤ 1) : minorNorm k A ≤ 1 :=
+  (minorNorm_le_pow k A).trans (pow_le_one₀ (norm_nonneg _) hA)
+
+/-- An isometry behind `B` does not change the norm of the minors. -/
+theorem minorNorm_isometry_comp (k : ℕ) (e : F ≃ₗᵢ[ℝ] G) (B : E →L[ℝ] F) :
+    minorNorm k ((e.toContinuousLinearEquiv : F →L[ℝ] G) ∘L B) = minorNorm k B := by
+  have h1 : ‖(e.toContinuousLinearEquiv : F →L[ℝ] G)‖ ≤ 1 :=
+    ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun x => by
+      rw [one_mul]
+      exact (e.norm_map x).le
+  have h2 : ‖(e.symm.toContinuousLinearEquiv : G →L[ℝ] F)‖ ≤ 1 :=
+    ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun x => by
+      rw [one_mul]
+      exact (e.symm.norm_map x).le
+  refine le_antisymm ((minorNorm_comp_le k _ B).trans
+    (mul_le_of_le_one_left (minorNorm_nonneg k B) (minorNorm_le_one h1))) ?_
+  have h3 : B = (e.symm.toContinuousLinearEquiv : G →L[ℝ] F) ∘L
+      ((e.toContinuousLinearEquiv : F →L[ℝ] G) ∘L B) := by
+    ext x
+    exact (e.symm_apply_apply (B x)).symm
+  calc minorNorm k B
+      = minorNorm k ((e.symm.toContinuousLinearEquiv : G →L[ℝ] F) ∘L
+          ((e.toContinuousLinearEquiv : F →L[ℝ] G) ∘L B)) := congrArg (minorNorm k) h3
+    _ ≤ minorNorm k ((e.toContinuousLinearEquiv : F →L[ℝ] G) ∘L B) :=
+        (minorNorm_comp_le k _ _).trans
+          (mul_le_of_le_one_left (minorNorm_nonneg _ _) (minorNorm_le_one h2))
+
+/-- An isometry in front of `A` does not change the norm of the minors. -/
+theorem minorNorm_comp_isometry (k : ℕ) (A : F →L[ℝ] G) (e : E ≃ₗᵢ[ℝ] F) :
+    minorNorm k (A ∘L (e.toContinuousLinearEquiv : E →L[ℝ] F)) = minorNorm k A := by
+  have h1 : ‖(e.toContinuousLinearEquiv : E →L[ℝ] F)‖ ≤ 1 :=
+    ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun x => by
+      rw [one_mul]
+      exact (e.norm_map x).le
+  have h2 : ‖(e.symm.toContinuousLinearEquiv : F →L[ℝ] E)‖ ≤ 1 :=
+    ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun x => by
+      rw [one_mul]
+      exact (e.symm.norm_map x).le
+  refine le_antisymm ((minorNorm_comp_le k A _).trans
+    (mul_le_of_le_one_right (minorNorm_nonneg k A) (minorNorm_le_one h1))) ?_
+  have h3 : A = (A ∘L (e.toContinuousLinearEquiv : E →L[ℝ] F)) ∘L
+      (e.symm.toContinuousLinearEquiv : F →L[ℝ] E) := by
+    ext x
+    exact congrArg A (e.apply_symm_apply x).symm
+  calc minorNorm k A
+      = minorNorm k ((A ∘L (e.toContinuousLinearEquiv : E →L[ℝ] F)) ∘L
+          (e.symm.toContinuousLinearEquiv : F →L[ℝ] E)) := congrArg (minorNorm k) h3
+    _ ≤ minorNorm k (A ∘L (e.toContinuousLinearEquiv : E →L[ℝ] F)) :=
+        (minorNorm_comp_le k _ _).trans
+          (mul_le_of_le_one_right (minorNorm_nonneg _ _) (minorNorm_le_one h2))
+
 /-- `minorNorm k A` depends continuously on `A`. -/
 theorem continuous_minorNorm (k : ℕ) : Continuous fun A : E →L[ℝ] F => minorNorm k A :=
   continuous_norm.comp ContinuousAlternatingMap.continuous_compContinuousLinearMapCLM
@@ -118,7 +169,7 @@ section Mixed
 variable {ι : Type*} [DecidableEq ι]
 
 /-- An alternating form in the entries of `s`, when the other entries are fixed. -/
-noncomputable def fixOutside (ω : F [⋀^ι]→ₗ[ℝ] ℝ) (s : Finset ι) (v : ι → F) :
+private noncomputable def fixOutside (ω : F [⋀^ι]→ₗ[ℝ] ℝ) (s : Finset ι) (v : ι → F) :
     F [⋀^{i // i ∈ s}]→ₗ[ℝ] ℝ where
   toMultilinearMap := ω.toMultilinearMap.domDomRestrict (fun i => i ∈ s) fun i => v i
   map_eq_zero_of_eq' := by
@@ -128,7 +179,7 @@ noncomputable def fixOutside (ω : F [⋀^ι]→ₗ[ℝ] ℝ) (s : Finset ι) (v
     change ω (fun l => if h : l ∈ s then z ⟨l, h⟩ else v l) = 0
     exact ω.map_eq_zero_of_eq _ ((e i).trans (h.trans (e j).symm)) fun h => hij (Subtype.ext h)
 
-theorem fixOutside_apply (ω : F [⋀^ι]→ₗ[ℝ] ℝ) (s : Finset ι) (v : ι → F)
+private theorem fixOutside_apply (ω : F [⋀^ι]→ₗ[ℝ] ℝ) (s : Finset ι) (v : ι → F)
     (z : {i // i ∈ s} → F) :
     fixOutside ω s v z = ω fun l => if h : l ∈ s then z ⟨l, h⟩ else v l := rfl
 
@@ -228,4 +279,4 @@ theorem minorsOfProduct : MinorsOfProduct E F G := minorNorm_comp_le
 
 theorem minorsOfSum : MinorsOfSum E F := minorNorm_add_le
 
-end Taut
+end GroupApproximation.Taut

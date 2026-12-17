@@ -19,7 +19,7 @@ each `k`-dimensional subspace. Three consequences:
 open scoped RealInnerProductSpace
 open Module
 
-namespace Taut
+namespace GroupApproximation.Taut
 
 variable {E E₁ E₂ F W : Type*}
   [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -110,7 +110,7 @@ theorem minorNorm_succ_le_of_ker {k : ℕ} {A : E₁ →L[ℝ] F} (l : E₁ →�
   ring
 
 /-- The coordinates with respect to an orthonormal family. -/
-noncomputable def coords {k : ℕ} (y : Fin k → E₂) : E₂ →ₗ[ℝ] EuclideanSpace ℝ (Fin k) where
+private noncomputable def coords {k : ℕ} (y : Fin k → E₂) : E₂ →ₗ[ℝ] EuclideanSpace ℝ (Fin k) where
   toFun z := WithLp.toLp 2 fun i => ⟪y i, z⟫
   map_add' z w := by
     ext i
@@ -119,7 +119,7 @@ noncomputable def coords {k : ℕ} (y : Fin k → E₂) : E₂ →ₗ[ℝ] Eucli
     ext i
     simp [real_inner_smul_right]
 
-theorem norm_coords_le {k : ℕ} {y : Fin k → E₂} (hy : Orthonormal ℝ y) (z : E₂) :
+private theorem norm_coords_le {k : ℕ} {y : Fin k → E₂} (hy : Orthonormal ℝ y) (z : E₂) :
     ‖coords y z‖ ≤ ‖z‖ := by
   refine le_of_sq_le_sq ?_ (norm_nonneg z)
   rw [EuclideanSpace.norm_sq_eq]
@@ -233,4 +233,4 @@ theorem topMinor [FiniteDimensional ℝ E] : TopMinor E := by
     rw [h1] at h
     simpa [b.orthonormal.1] using h
 
-end Taut
+end GroupApproximation.Taut

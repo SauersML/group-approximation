@@ -8,14 +8,14 @@ set_option autoImplicit false
 /-!
 # The minors of the derivative of a barycentre map
 
-Let `H` be positive with trace 1 and norm less than 1, `κ = 1 - ‖H‖`, and `K ≥ I - H`. If `K D = B`
+Let `H` be positive with trace at most 1 and norm less than 1, `κ = 1 - ‖H‖`, and `K ≥ I - H`. If `K D = B`
 and `⟨B v, w⟩ ^ 2 ≤ c ^ 2 |v| ^ 2 ⟨H w, w⟩`, then
 
   `minorNorm k D ≤ c ^ k * 2 ^ (k - 1) * κ ^ ((k - 3) / 2)`     for `k ≥ 1`.
 
 So the minors of order at least 3 are bounded without any condition on `κ`. The reason: both `B` and
 `K⁻¹` have one bad direction only. Off the top eigenvector of `H` the form of `H` is at most `κ` and
-at most `1/2`, because the trace is 1. So `|B v| ≤ c κ ^ (1/2) |v|` on a hyperplane, and
+at most `1/2`, because the trace is at most 1. So `|B v| ≤ c κ ^ (1/2) |v|` on a hyperplane, and
 `|K⁻¹ y| ≤ 2 |y|` on another one, while `|B v| ≤ c |v|` and `|K⁻¹ y| ≤ κ⁻¹ |y|` everywhere.
 
 For `k ≥ 3` a bound of this kind is due to G. Besson, G. Courtois and S. Gallot, *Lemme de Schwarz
@@ -24,24 +24,24 @@ réel et applications géométriques*, Acta Math. 183 (1999), 145-169.
 
 open scoped RealInnerProductSpace
 
-namespace Taut
+namespace GroupApproximation.Taut
 
 variable {E E₁ E₂ : Type*}
   [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [NormedAddCommGroup E₁] [InnerProductSpace ℝ E₁]
   [NormedAddCommGroup E₂] [InnerProductSpace ℝ E₂]
 
-theorem inner_self_le_norm (H : E →L[ℝ] E) (x : E) : ⟪H x, x⟫ ≤ ‖H‖ * ‖x‖ ^ 2 := by
+private theorem inner_self_le_norm (H : E →L[ℝ] E) (x : E) : ⟪H x, x⟫ ≤ ‖H‖ * ‖x‖ ^ 2 := by
   calc ⟪H x, x⟫ ≤ ‖H x‖ * ‖x‖ := real_inner_le_norm _ _
     _ ≤ ‖H‖ * ‖x‖ * ‖x‖ := mul_le_mul_of_nonneg_right (H.le_opNorm x) (norm_nonneg x)
     _ = ‖H‖ * ‖x‖ ^ 2 := by ring
 
-theorem inner_unit (H : E →L[ℝ] E) (x : E) :
+private theorem inner_unit (H : E →L[ℝ] E) (x : E) :
     ⟪H (‖x‖⁻¹ • x), ‖x‖⁻¹ • x⟫ = ⟪H x, x⟫ / ‖x‖ ^ 2 := by
   rw [map_smul, real_inner_smul_left, real_inner_smul_right, div_eq_inv_mul, ← inv_pow]
   ring
 
-theorem norm_unit {x : E} (hx : x ≠ 0) : ‖‖x‖⁻¹ • x‖ = 1 := by
+private theorem norm_unit {x : E} (hx : x ≠ 0) : ‖‖x‖⁻¹ • x‖ = 1 := by
   rw [norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ (norm_ne_zero_iff.2 hx)]
 
 /-- The norm of a positive map is attained by its quadratic form. -/
@@ -101,13 +101,8 @@ theorem inner_add_inner_le_trace [FiniteDimensional ℝ E] {H : E →L[ℝ] E} (
 theorem BarycentrePair.exists_direction [FiniteDimensional ℝ E] {H K : E →L[ℝ] E}
     (h : BarycentrePair H K) : ∃ u : E, ∀ x, ⟪x, u⟫ = 0 →
       ⟪H x, x⟫ ≤ (1 - ‖H‖) * ‖x‖ ^ 2 ∧ 2 * ⟪H x, x⟫ ≤ ‖x‖ ^ 2 := by
-  haveI : Nontrivial E := by
-    by_contra hE
-    haveI := not_nontrivial_iff_subsingleton.1 hE
-    have h0 : (H : E →ₗ[ℝ] E) = 0 := Subsingleton.elim _ _
-    have h1 := h.trace
-    rw [h0, map_zero] at h1
-    exact zero_ne_one h1
+  rcases subsingleton_or_nontrivial E with hE | hE
+  · exact ⟨0, fun x _ => by simp [Subsingleton.elim x 0]⟩
   obtain ⟨u, hu, hHu⟩ := exists_inner_eq_norm h.pos
   refine ⟨u, fun x hx => ?_⟩
   have h1 : ⟪H x, x⟫ ≤ (1 - ‖H‖) * ‖x‖ ^ 2 := by
@@ -115,10 +110,10 @@ theorem BarycentrePair.exists_direction [FiniteDimensional ℝ E] {H K : E →L[
     · simp
     · have h2 := inner_add_inner_le_trace h.pos hu (norm_unit hx0)
         (by rw [real_inner_smul_right, real_inner_comm, hx, mul_zero])
-      rw [h.trace, hHu, inner_unit] at h2
+      rw [hHu, inner_unit] at h2
       have h3 : 0 < ‖x‖ ^ 2 := pow_pos (norm_pos_iff.2 hx0) 2
       rw [← div_le_iff₀ h3]
-      linarith
+      linarith [h.trace_le]
   have h2 := inner_self_le_norm H x
   exact ⟨h1, by linarith⟩
 
@@ -176,7 +171,7 @@ theorem BarycentrePair.minorNorm_inverse_le [FiniteDimensional ℝ E] {H K : E �
     rwa [hK.self_apply_inverse] at h1
 
 /-- From a bound for the square of `|w| ^ 2` to a bound for `|w|`. -/
-theorem norm_le_of_sq {w : E} {v : E₁} {s : ℝ} (hs : 0 ≤ s)
+private theorem norm_le_of_sq {w : E} {v : E₁} {s : ℝ} (hs : 0 ≤ s)
     (h : ⟪w, w⟫ ^ 2 ≤ (s * ‖v‖) ^ 2 * ‖w‖ ^ 2) : ‖w‖ ≤ s * ‖v‖ := by
   rcases eq_or_ne w 0 with rfl | hw
   · rw [norm_zero]
@@ -208,7 +203,7 @@ theorem BarycentrePair.minorNorm_right_le [FiniteDimensional ℝ E] {H K : E →
           rw [mul_pow, mul_pow, Real.sq_sqrt hκ.le]
           ring
 
-theorem inv_mul_sqrt_pow {κ : ℝ} (hκ : 0 < κ) (k : ℕ) :
+private theorem inv_mul_sqrt_pow {κ : ℝ} (hκ : 0 < κ) (k : ℕ) :
     κ⁻¹ * √κ ^ k = κ ^ ((((k + 1 : ℕ) : ℝ) - 3) / 2) := by
   rw [Real.sqrt_eq_rpow, ← Real.rpow_natCast, ← Real.rpow_mul hκ.le, ← Real.rpow_neg_one κ,
     ← Real.rpow_add hκ]
@@ -330,4 +325,4 @@ theorem deformationBound [FiniteDimensional ℝ E] : DeformationBound E E₁ E�
         ∑ j ∈ Finset.range (k + 1), (k.choose j : ℝ) * minorNorm j A :=
         mul_le_mul hL' hGk (minorNorm_nonneg _ _) (mul_nonneg hc' h2k)
 
-end Taut
+end GroupApproximation.Taut
