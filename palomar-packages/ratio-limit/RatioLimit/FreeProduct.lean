@@ -122,7 +122,7 @@ theorem good_of_mul_same {i : Bool} {x : CoprodI M} (hx : Good i x) (h1 : x ≠ 
     have h2 : (Word.equivPair i (wd x)).head = 1 :=
       ((lastNe_rcons_of_eq _ ht).1 hx).resolve_right fun h => h rfl
     have h3 : Word.rcons (Word.equivPair i (wd x)) = (Word.equivPair i (wd x)).tail := by
-      unfold Word.rcons; exact dif_pos h2
+      unfold Word.rcons; exact dite_eq_left h2
     refine eq_one_of_toList_nil ?_
     rw [← rcons_equivPair i (wd x), h3, ht]
   · refine (lastNe_rcons_of_ne q ht).2 ?_

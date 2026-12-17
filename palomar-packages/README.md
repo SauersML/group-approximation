@@ -36,6 +36,7 @@ AI agents, directed by Sauers, wrote the proofs and texts. No human expert has r
 | [`kit-test`](kit-test/README.md) | Packaging test |
 | [`kourovka-17-31`](kourovka-17-31/README.md) | A nontrivial soluble right-orderable group has infinite abelianization |
 | [`left-orderable-law`](left-orderable-law/README.md) | A left-orderable group that satisfies a law is locally indicable |
+| [`light-road-networks`](light-road-networks/README.md) | Light road networks in every dimension (in work) |
 | [`locally-indicable-nonsofic`](locally-indicable-nonsofic/README.md) | A left-orderable, locally indicable group that is not hyperlinear |
 | [`loch-ness-finite-quotients`](loch-ness-finite-quotients/README.md) | Every finite group is a quotient of the mapping class group of the Loch Ness monster surface |
 | [`multispinal-group`](multispinal-group/README.md) | A multispinal group that is not amenable |
@@ -43,5 +44,5 @@ AI agents, directed by Sauers, wrote the proofs and texts. No human expert has r
 | [`never-bounded-retreat-depth`](never-bounded-retreat-depth/README.md) | A group in which no finite generating set has bounded retreat depth |
 | [`ratio-limit`](ratio-limit/README.md) | An aperiodic random walk on a group without the strong ratio limit property |
 | [`sigma1-artin`](sigma1-artin/README.md) | The Σ¹-conjecture for Artin groups is false |
-| [`sofic-section-conjecture`](sofic-section-conjecture/README.md) | A group of matrices with one p-adic entry that is not sofic: property (T) of its integral form (in work) |
+| [`sofic-section-conjecture`](sofic-section-conjecture/README.md) | A group of matrices with one p-adic entry that is not sofic, although a section of its action is |
 | [`twisted-symmetric-groups`](twisted-symmetric-groups/README.md) | A finite quantum group that acts on finite sets only trivially |

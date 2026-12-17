@@ -40,8 +40,8 @@ theorem ind_mul_left (H : Subgroup G) {h : G} (hh : h ∈ H) (x : G) : ind H (h 
   have h1 : h * x ∈ H ↔ x ∈ H := H.mul_mem_cancel_left hh
   unfold ind
   by_cases hx : x ∈ H
-  · rw [if_pos hx, if_pos (h1.2 hx)]
-  · rw [if_neg hx, if_neg fun h2 => hx (h1.1 h2)]
+  · rw [ite_eq_left hx, ite_eq_left (h1.2 hx)]
+  · rw [ite_eq_right hx, ite_eq_right fun h2 => hx (h1.1 h2)]
 
 theorem Fin0.ind {H : Subgroup G} (hH : (H : Set G).Finite) : Fin0 (ind H) := by
   refine ⟨hH.toFinset, fun x hx => ?_⟩

@@ -95,8 +95,10 @@ theorem isTheOnlyInvariantMeasure_point (G : Type) [Group G] :
 example (G : Type) [Group G] :
     letI := trivialAction G Bool
     ¬IsTheOnlyInvariantMeasure G coin := by
+  let := trivialAction G Bool
   rintro ⟨-, -, h⟩
-  have h1 : (Measure.dirac true : Measure Bool) = coin := h _ inferInstance ⟨fun _ _ _ => rfl⟩
+  have hinv : SMulInvariantMeasure G Bool (Measure.dirac true) := ⟨fun _ _ _ => rfl⟩
+  have h1 : (Measure.dirac true : Measure Bool) = coin := h _ inferInstance hinv
   have h2 : (Measure.dirac true : Measure Bool) {false} = 0 := by simp [Set.indicator]
   rw [h1] at h2
   exact coin_singleton_ne_zero false h2
@@ -108,8 +110,8 @@ example (G : Type) [Group G] :
     letI := trivialAction G Unit
     HasUniquelyErgodicModel.{0, 0, 0} G (Measure.dirac () : Measure Unit) ∧
       HasUniquelyErgodicCompactModel.{0, 0, 0} G (Measure.dirac () : Measure Unit) := by
-  letI := trivialAction G Unit
-  haveI : ContinuousConstSMul G Unit := ⟨fun _ => continuous_id⟩
+  let := trivialAction G Unit
+  have : ContinuousConstSMul G Unit := ⟨fun _ => continuous_id⟩
   have h := hasUniquelyErgodicModel_self G _ (isTheOnlyInvariantMeasure_point G)
   exact ⟨h, h.compact⟩
 
@@ -118,10 +120,10 @@ actions without a model see the first two theorems of the Solution. -/
 example (G : Type) [Group G] :
     letI := trivialAction G Bool
     ¬HasUniquelyErgodicModel.{0, 0, 0} G coin := by
-  letI := trivialAction G Bool
-  haveI : SMulInvariantMeasure G Bool coin := ⟨fun _ _ _ => rfl⟩
+  let := trivialAction G Bool
+  have : SMulInvariantMeasure G Bool coin := ⟨fun _ _ _ => rfl⟩
   intro h
-  haveI := h.ergodic
+  have := h.ergodic
   have h1 := ErgodicSMul.aeconst_of_forall_preimage_smul_ae_eq (G := G) (μ := coin)
     (measurableSet_singleton true) fun _ => eventuallyEqSet_iff.mpr (ae_of_all _ fun _ => Iff.rfl)
   rcases eventuallyEmptyOrUniv_iff.mp h1 with h2 | h2
@@ -162,14 +164,15 @@ example : ¬AsymptoticallyInvariant (Equiv.Perm Bool) coin fun _ => {true} := by
 example (G : Type) [Group G] :
     letI := trivialAction G Unit
     ReappearsInAlmostInvariantParts G (Measure.dirac () : Measure Unit) := by
-  letI := trivialAction G Unit
-  haveI : ContinuousConstSMul G Unit := ⟨fun _ => continuous_id⟩
-  haveI : MeasurableConstSMul G Unit := ⟨fun _ => measurable_id⟩
-  haveI : SMulInvariantMeasure G Unit (Measure.dirac ()) := ⟨fun _ _ _ => rfl⟩
+  let := trivialAction G Unit
+  have : ContinuousConstSMul G Unit := ⟨fun _ => continuous_id⟩
+  have : MeasurableConstSMul G Unit := ⟨fun _ => measurable_id⟩
+  have : SMulInvariantMeasure G Unit (Measure.dirac ()) := ⟨fun _ _ _ => rfl⟩
   exact reappears_of_hasUniquelyErgodicCompactModel.{0, 0, 0}
     (hasUniquelyErgodicModel_self G _ (isTheOnlyInvariantMeasure_point G)).compact
 
 /-- The essentially free example does not. -/
-example : ¬ReappearsInAlmostInvariantParts F2 mu := not_reappears
+example : ¬ReappearsInAlmostInvariantParts FN mu :=
+  not_reappears (MonoidHom.id FN) (a := FreeGroup.of 1) (b := FreeGroup.of 0) rfl rfl
 
 end JewettKriegerFreeGroups

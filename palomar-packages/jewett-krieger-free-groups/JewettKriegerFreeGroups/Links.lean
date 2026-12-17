@@ -116,13 +116,13 @@ def hlf (z : Torus) : Torus := fun i => if i = (0, 0) then half (z (0, 0)) else 
 /-- The part of the torus where the first coordinate is in `[0, 1/2)`. -/
 def low : Set Torus := {z | half ((2 : ℤ) • z (0, 0)) = z (0, 0)}
 
-theorem dbl_first (z : Torus) : dbl z (0, 0) = (2 : ℤ) • z (0, 0) := if_pos rfl
+theorem dbl_first (z : Torus) : dbl z (0, 0) = (2 : ℤ) • z (0, 0) := ite_eq_left rfl
 
-theorem dbl_of_ne (z : Torus) {i : Ix} (h : i ≠ (0, 0)) : dbl z i = z i := if_neg h
+theorem dbl_of_ne (z : Torus) {i : Ix} (h : i ≠ (0, 0)) : dbl z i = z i := ite_eq_right h
 
-theorem hlf_first (z : Torus) : hlf z (0, 0) = half (z (0, 0)) := if_pos rfl
+theorem hlf_first (z : Torus) : hlf z (0, 0) = half (z (0, 0)) := ite_eq_left rfl
 
-theorem hlf_of_ne (z : Torus) {i : Ix} (h : i ≠ (0, 0)) : hlf z i = z i := if_neg h
+theorem hlf_of_ne (z : Torus) {i : Ix} (h : i ≠ (0, 0)) : hlf z i = z i := ite_eq_right h
 
 theorem dbl_hlf (z : Torus) : dbl (hlf z) = z := by
   funext i
@@ -145,20 +145,20 @@ theorem continuous_dbl : Continuous dbl := by
   refine continuous_pi fun i => ?_
   by_cases h : i = (0, 0)
   · have h1 : (fun z : Torus => dbl z i) = fun z => (2 : ℤ) • z (0, 0) :=
-      funext fun _ => if_pos h
+      funext fun _ => ite_eq_left h
     rw [h1]
     exact continuous_smul_coord 2 (0, 0)
-  · have h1 : (fun z : Torus => dbl z i) = fun z => z i := funext fun _ => if_neg h
+  · have h1 : (fun z : Torus => dbl z i) = fun z => z i := funext fun _ => ite_eq_right h
     rw [h1]
     exact continuous_apply i
 
 theorem measurable_hlf : Measurable hlf := by
   refine Measurable.of_eval fun i => ?_
   by_cases h : i = (0, 0)
-  · have h1 : (fun z : Torus => hlf z i) = fun z => half (z (0, 0)) := funext fun _ => if_pos h
+  · have h1 : (fun z : Torus => hlf z i) = fun z => half (z (0, 0)) := funext fun _ => ite_eq_left h
     rw [h1]
     exact measurable_half.comp (measurable_pi_apply _)
-  · have h1 : (fun z : Torus => hlf z i) = fun z => z i := funext fun _ => if_neg h
+  · have h1 : (fun z : Torus => hlf z i) = fun z => z i := funext fun _ => ite_eq_right h
     rw [h1]
     exact measurable_pi_apply i
 
@@ -190,14 +190,14 @@ theorem measurableSet_low : MeasurableSet low :=
 def midPoint : Torus := fun i => if i = (0, 0) then mid else 0
 
 theorem add_midPoint_first (z : Torus) : (z + midPoint) (0, 0) = z (0, 0) + mid := by
-  have h : midPoint (0, 0) = mid := if_pos rfl
+  have h : midPoint (0, 0) = mid := ite_eq_left rfl
   rw [Pi.add_apply, h]
 
 theorem dbl_add_midPoint (z : Torus) : dbl (z + midPoint) = dbl z := by
   funext i
   by_cases h : i = (0, 0)
   · rw [h, dbl_first, dbl_first, add_midPoint_first, smul_add, two_smul_mid, add_zero]
-  · have h1 : midPoint i = 0 := if_neg h
+  · have h1 : midPoint i = 0 := ite_eq_right h
     rw [dbl_of_ne _ h, dbl_of_ne _ h, Pi.add_apply, h1, add_zero]
 
 /-- The translation by `1/2` exchanges `low` with its complement. -/
@@ -410,17 +410,17 @@ theorem link_up {n : ℕ} {z : Torus} (h : z ∈ arc n) (hl : z ∈ low) :
     link (n, z) = (n + 1, dbl z) := by
   have h1 : ((n, z) : Space) ∈ up := ⟨h, hl⟩
   unfold link
-  exact if_pos h1
+  exact ite_eq_left h1
 
 theorem link_down {n : ℕ} {z : Torus} (h : z ∈ arc n) : link (n + 1, z) = (n, hlf z) := by
   have h1 : ((n + 1, z) : Space) ∈ down := ⟨n, rfl, h⟩
   have h2 : ((n + 1, z) : Space) ∉ up := fun h2 => up_disjoint_down h2 h1
   unfold link
-  exact (if_neg h2).trans (if_pos h1)
+  exact (ite_eq_right h2).trans (ite_eq_left h1)
 
 theorem link_fix {x : Space} (h1 : x ∉ up) (h2 : x ∉ down) : link x = x := by
   unfold link
-  rw [if_neg h1, if_neg h2]
+  rw [ite_eq_right h1, ite_eq_right h2]
 
 /-- The links are an involution. -/
 theorem link_link (x : Space) : link (link x) = x := by

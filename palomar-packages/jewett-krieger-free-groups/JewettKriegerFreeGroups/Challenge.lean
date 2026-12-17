@@ -22,11 +22,14 @@ measure-preserving transformations with uniquely ergodic topological dynamical s
 question asks whether the theorem of R. Jewett (1970) and W. Krieger (1972), which is about the
 group `ℤ`, holds for free groups.
 
-The answer is no for every free group on at least two generators
-(`exists_circle_action_without_model`). For the free group on two generators it is no even if the
-action is essentially free (`exists_free_ergodic_action_without_model`). The reason is a condition
-that holds for all actions of all groups that have a uniquely ergodic model
-(`reappears_of_hasUniquelyErgodicCompactModel`).
+The answer is no for every free group on at least two generators. The question does not say whether
+the actions are to be free, and both cases are answered: every countable free group on at least two
+generators has an essentially free action without such a model
+(`exists_free_ergodic_action_without_model`), and a much shorter proof gives an action on the
+circle that is not essentially free (`exists_circle_action_without_model`).
+
+The reason is a condition that holds for all actions of all groups that have a uniquely ergodic
+model (`reappears_of_hasUniquelyErgodicCompactModel`).
 
 ## How the words of the question are read
 
@@ -47,8 +50,8 @@ that holds for all actions of all groups that have a uniquely ergodic model
 
 ## Limits
 
-* The question does not ask for free actions. The example on the circle is not essentially free, and
-  the essentially free example is for the free group on two generators.
+* The essentially free action is for free groups with a countable set of generators. The example on
+  the circle is for every free group on at least two generators; it is not essentially free.
 * The universe `v` of the space `Y` is arbitrary.
 * No human expert has reviewed this work.
 -/
@@ -128,24 +131,24 @@ def ReappearsInAlmostInvariantParts (G : Type u) [Group G] {X : Type w} [Measura
 
 -- END SHARED BLOCK
 
-/-- **The Jewett-Krieger theorem fails for the free group on two generators, also for free
-actions.** The free group on two generators has an ergodic and essentially free measure-preserving
-action on a standard probability space that has no uniquely ergodic topological model, not even on
-a compact Hausdorff space that is not metrizable. -/
-theorem exists_free_ergodic_action_without_model :
+/-- **The Jewett-Krieger theorem fails for free groups, also for free actions.** Every countable
+free group on at least two generators has an ergodic and essentially free measure-preserving action
+on a standard probability space that has no uniquely ergodic topological model, not even on a
+compact Hausdorff space that is not metrizable. -/
+theorem exists_free_ergodic_action_without_model (S : Type u) [Countable S] [Nontrivial S] :
     ∃ (X : Type) (_ : MeasurableSpace X) (_ : StandardBorelSpace X)
-      (_ : MulAction (FreeGroup (Fin 2)) X) (_ : MeasurableConstSMul (FreeGroup (Fin 2)) X)
+      (_ : MulAction (FreeGroup S) X) (_ : MeasurableConstSMul (FreeGroup S) X)
       (μ : Measure X) (_ : IsProbabilityMeasure μ),
-      ErgodicSMul (FreeGroup (Fin 2)) X μ ∧ EssentiallyFree (FreeGroup (Fin 2)) μ ∧
-      ¬HasUniquelyErgodicModel.{0, v, 0} (FreeGroup (Fin 2)) μ ∧
-      ¬HasUniquelyErgodicCompactModel.{0, v, 0} (FreeGroup (Fin 2)) μ := by
+      ErgodicSMul (FreeGroup S) X μ ∧ EssentiallyFree (FreeGroup S) μ ∧
+      ¬HasUniquelyErgodicModel.{u, v, 0} (FreeGroup S) μ ∧
+      ¬HasUniquelyErgodicCompactModel.{u, v, 0} (FreeGroup S) μ := by
   sorry
 
 /-- **The short answer to the question as printed: no, for every free group on at least two
 generators.** Such a group has an ergodic action on the circle `ℝ/ℤ` with its Haar probability
 measure that has no uniquely ergodic topological model. One generator acts by the rotation by `√2`,
 a second one moves each point by `0` or by `1/2`, and all others act trivially. This action is not
-essentially free. -/
+essentially free, because the square of the second one acts trivially. -/
 theorem exists_circle_action_without_model (S : Type u) [Nontrivial S] :
     ∃ (a b : S) (_ : MulAction (FreeGroup S) UnitAddCircle)
       (_ : MeasurableConstSMul (FreeGroup S) UnitAddCircle), a ≠ b ∧

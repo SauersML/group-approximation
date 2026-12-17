@@ -5,25 +5,27 @@ project:
   name: >-
     An aperiodic random walk on a group without the strong ratio limit property
   description: >-
-    A random walk on a group has the strong ratio limit property (SRLP) if for all x, y, z the quotients
-    of the m-step transition probabilities from x to y and from z to y converge as m tends to infinity.
-    A. Dor-On wrote (Doc. Math. 26, 2021; arXiv:2104.11565v2, page 2): "In general, it is unknown whether
-    or not aperiodic random walks automatically satisfy SRLP." Two later papers, arXiv:2303.10769 and
-    arXiv:2603.05967, print this again. The answer is no. The compared theorems state that there is a
-    group with a finitely supported probability measure, whose support generates the group as a
-    semigroup, such that the random walk is symmetric, stands still with positive probability, is
-    aperiodic, and does not have SRLP: for some x and some a > 0 the quotient for x, 1 and 1 is less than a
-    for infinitely many m and greater than 2a for infinitely many m. The theorem says nothing else about
-    the set of limit points. The group is a free product of two groups, each of them a quotient of
-    a free group times the sixth power of the integers. A walker at home has two doors, one into each
-    factor. Suppose that the return probabilities of one factor decay exponentially and those of the
-    other do not. Then, by an argument with power series, the door of the first factor has a share of
-    less than three tenths in the returns at infinitely many times. Quotients of both kinds are dense in one compact space of
-    normal subgroups, so by the theorem of Baire there is one pair of factors for which this happens to
-    each of the two doors. The share of a door is a sum of quotients with fixed positive weights; if none
-    of them swung by the factor 2, then the shares could not change that much. For graphs with weights such a failure was found by G. Kozma
-    (arXiv:1111.4593), whose idea of two halves that take turns is used here, and an example of F. J.
-    Dyson for Markov chains is older. We found no earlier answer for groups. Nothing is assumed from the
+    A random walk on a group has the strong ratio limit property (SRLP) if for all x, y, z the quotients of
+    the m-step transition probabilities from x to y and from z to y converge as m tends to infinity. A.
+    Dor-On wrote (Doc. Math. 26, 2021; arXiv:2104.11565v2, page 2): "In general, it is unknown whether or
+    not aperiodic random walks automatically satisfy SRLP." Two later papers, arXiv:2303.10769 and
+    arXiv:2603.05967, print this again. The answer is no. The compared theorems state that for every real
+    number K there is a group with a finitely supported probability measure, whose support generates the
+    group as a semigroup, such that the random walk is symmetric, stands still with positive probability and
+    is aperiodic, and for some x and some a > 0 the quotient for x, 1 and 1 is less than a for infinitely
+    many m and greater than K a for infinitely many m. For K > 1 such a walk does not have SRLP, so not
+    every aperiodic random walk has it. The theorems say nothing else about the set of limit points. The
+    group is a free product of two groups, each of them a quotient of a free group times a power of the
+    integers. A walker at home has two doors, one into each factor. Suppose that the return probabilities of
+    one factor decay exponentially and are small enough for a given bound, that those of the other do not
+    decay exponentially, and that the weights of the doors are chosen suitably. Then, by an argument with
+    power series, the door of the first factor has a share below this bound in the returns at infinitely
+    many times. Quotients of both kinds are dense in one compact space of normal subgroups, so by the
+    theorem of Baire there is one pair of factors for which this happens to each of the two doors. The share
+    of a door is a sum of quotients with fixed positive weights; if none of them swung by the factor K, then
+    the shares could not change that much. For graphs with weights such a failure was found by G. Kozma
+    (arXiv:1111.4593), whose idea of two halves that take turns is used here, and an example of F. J. Dyson
+    for Markov chains is older. We found no earlier answer for groups. Nothing is assumed from the
     literature. The proof uses the axioms propext, Classical.choice and Quot.sound. AI agents, directed by
     Sauers, found the argument and wrote the Lean proof and this text. No human expert has reviewed it.
   authors: [Sauers]
@@ -44,18 +46,18 @@ sources:
           found the argument and the groups, wrote the Lean proof and the prose, under the author's direction
     note: >-
       The answer was first written down in the notes of this project, in the public repository
-      SauersML/group-approximation, file research/strong-ratio-limit-property-can-fail.md (commit
-      8255b1bda, 16 December 2026, 14:17 UTC). The theorem there is stronger and its proof is another
-      one. The proof formalized here was found on the same day; it is written out in Section 8 of
-      research/strong-ratio-limit-property-can-fail-proof.md (commit 3af49499904). Literature search by two different AI
-      agents, both on 16 December 2026. The first: the web for "strong ratio limit property" and for "ratio
-      limit" with random walks on groups; later papers that cite arXiv:2104.11565, arXiv:2303.10769 and
-      arXiv:2603.05967. The second searched again and named most of the related work below. We found
-      no earlier answer for groups. The newest related work that was seen is that of Wu and Peng of
-      2 December 2026. Not opened: Chung's book on Markov chains
-      and P. Gerl, Arch. Math. 31 (1978), 611-619. The papers of Gerl and of Y. Guivarc'h in Asterisque 74
-      (1980) were only searched by a program. AI agents compared the bibliographic details of all works named
-      here with Crossref, arXiv or printed reference lists on the same day.
+      SauersML/group-approximation, file research/strong-ratio-limit-property-can-fail.md (commit 8255b1bda,
+      16 December 2026, 14:17 UTC). The theorem there is stronger and its proof is another one. The proof
+      formalized here was found on the same day. An earlier form of it, without the factor K, is written out
+      in Section 8 of research/strong-ratio-limit-property-can-fail-proof.md (commit 3af49499904); the
+      README has the present form. Literature search by two different AI agents, both on 16 December 2026.
+      The first: the web for "strong ratio limit property" and for "ratio limit" with random walks on
+      groups; later papers that cite arXiv:2104.11565, arXiv:2303.10769 and arXiv:2603.05967. The second
+      searched again and named most of the related work below. We found no earlier answer for groups. The
+      newest related work that was seen is that of Wu and Peng of 2 December 2026. Not opened: Chung's book
+      on Markov chains and P. Gerl, Arch. Math. 31 (1978), 611-619. The papers of Gerl and of Y. Guivarc'h
+      in Asterisque 74 (1980) were only searched by a program. AI agents compared the bibliographic details
+      of all works named here with Crossref, arXiv or printed reference lists on 16 and 17 December 2026.
 
   - title: "Toeplitz quotient C*-algebras and ratio limits for random walks"
     authors: ["A. Dor-On"]
@@ -79,7 +81,9 @@ sources:
     note: >-
       Prints the question again: "It is not known whether these limits exist in general". The second
       question of Remark 2.2, whether the ratio-limit boundary depends on the ultrafilter, is not
-      answered here.
+      answered here. The paper also names the cases in which SRLP is known (page 3), among them classes of
+      symmetric aperiodic walks on relatively hyperbolic groups (Corollary 5.1), used there for walks on the
+      free product of Z^5 and Z (Section 7).
 
   - title: "Space-time boundaries for random walks and their application to operator algebras"
     authors: ["A. Dor-On", "I. Gekhtman", "P. Prudnikov"]
@@ -113,10 +117,10 @@ sources:
     location: "Bull. Amer. Math. Soc. 67 (1961), 571-574"
     relationship: background
     note: >-
-      According to E. A. van Doorn (arXiv:1801.00506) the property was introduced for Markov chains by Orey and by
-      W. E. Pruitt (Proc. Amer. Math. Soc. 16, 1965, 196-200). According to A. Dor-On it was first proved for
-      integer lattices by K. L. Chung and P. Erdős (1951) and by H. Kesten (1963). None of these four was opened
-      by us.
+      According to E. A. van Doorn (arXiv:1801.00506) the property was introduced for Markov chains by Orey
+      and by W. E. Pruitt (Proc. Amer. Math. Soc. 16, 1965, 196-200). According to A. Dor-On it was first
+      proved for integer lattices by K. L. Chung and P. Erdős (1951) and by H. Kesten (1963). None of these
+      four was opened by us.
 
   - title: "Random walks on free products, quotients and amalgams"
     authors: ["D. I. Cartwright", "P. M. Soardi"]
@@ -139,10 +143,11 @@ sources:
     location: "Math. Scand. 7 (1959), 146-156"
     relationship: background
     note: >-
-      The return probabilities of a symmetric walk that can reach the whole group decay exponentially exactly if
-      the group is not amenable. The proof shows only the two cases that it needs, one of them with the ping-pong
-      argument, which goes back to F. Klein (Math. Ann. 21, 1883, 141-218). Neither was opened by us; Kesten
-      announces the theorem at the end of his paper in Trans. Amer. Math. Soc. 92 (1959), 336-354, which we saw.
+      The return probabilities of a symmetric walk that can reach the whole group decay exponentially
+      exactly if the group is not amenable. The proof shows only the two cases that it needs, one of them
+      with the ping-pong argument, which goes back to F. Klein (Math. Ann. 21, 1883, 141-218). Neither was
+      opened by us; Kesten announces the theorem at the end of his paper in Trans. Amer. Math. Soc. 92
+      (1959), 336-354, which we saw.
 
   - title: "Degrees of growth of finitely generated groups, and the theory of invariant means"
     authors: ["R. I. Grigorchuk"]
@@ -152,10 +157,10 @@ sources:
     location: "Izv. Akad. Nauk SSSR Ser. Mat. 48 (1984), 939-985; in English in Math. USSR-Izv. 25 (1985), 259-300"
     relationship: background
     note: >-
-      The compact space of groups with marked generators, after C. Chabauty (Bull. Soc. Math. France 78, 1950,
-      143-151) and M. Gromov (Publ. Math. IHES 53, 1981, 53-78). The proof applies the theorem of R. Baire (1899) in
-      a space of this kind; this has been done before, for example by D. Osin (arXiv:2004.07479). These
-      papers of Chabauty, Gromov, Grigorchuk and Baire were not read by us.
+      The compact space of groups with marked generators, after C. Chabauty (Bull. Soc. Math. France 78,
+      1950, 143-151) and M. Gromov (Publ. Math. IHES 53, 1981, 53-78). The proof applies the theorem of R.
+      Baire (1899) in a space of this kind; this has been done before, for example by D. Osin
+      (arXiv:2004.07479). These papers of Chabauty, Gromov, Grigorchuk and Baire were not read by us.
 
   - title: "A two-ended warped product manifold does not satisfy the strong ratio limit property"
     authors: ["B. Li"]
@@ -179,14 +184,56 @@ sources:
       element has negative coefficients, so it is not the step law of a random walk; their group is
       amenable, and there symmetric aperiodic walks have SRLP (Avez 1973).
 
+  - title: "Limite de quotients pour des marches aléatoires sur des groupes"
+    authors: ["A. Avez"]
+    year: "1973"
+    type: paper
+    location: "C. R. Acad. Sci. Paris Sér. A 276 (1973), 317-320"
+    relationship: background
+    note: >-
+      On an amenable group every symmetric aperiodic walk has SRLP. Known to us through later papers; not opened
+      by us.
+
+  - title: "A non-symmetric Kesten criterion and ratio limit theorem for random walks on amenable groups"
+    authors: ["R. Dougall", "R. Sharp"]
+    year: "2024"
+    type: paper
+    id: "https://arxiv.org/abs/2309.01766"
+    location: "Int. Math. Res. Not. 2024, no. 7, 6209-6223"
+    relationship: background
+    note: >-
+      A ratio limit theorem for walks on finitely generated amenable groups that need not be symmetric.
+
+  - title: "Local limit theorem for symmetric random walks in Gromov-hyperbolic groups"
+    authors: ["S. Gouëzel"]
+    year: "2014"
+    type: paper
+    id: "https://doi.org/10.1090/S0894-0347-2014-00788-8"
+    location: "J. Amer. Math. Soc. 27 (2014), 893-928"
+    relationship: background
+    note: >-
+      Symmetric aperiodic walks on hyperbolic groups have SRLP. Known to us through later papers; not opened by
+      us.
+
+  - title: "Some old and basic facts about random walks on groups"
+    authors: ["W. Woess"]
+    year: "2022"
+    type: paper
+    id: "https://arxiv.org/abs/2209.00319"
+    relationship: background
+    note: >-
+      Contains the theorem of P. Gerl (Arch. Math. 31, 1978, 611-619) that the quotient of the probabilities for
+      one place at two consecutive times converges. Gerl's paper was not opened by us.
+
 related_formalizations: []
 
 status:
   scope: >-
-    RatioLimit/Challenge.lean states, and RatioLimit/Solution.lean proves, that there is a group with a
-    symmetric, aperiodic random walk with finitely many kinds of steps and a positive chance to stand
-    still for which one of the quotients is infinitely often less than some a > 0 and infinitely often
-    greater than 2a, and therefore that not every aperiodic random walk has the strong ratio limit property. The stronger theorem of the written notes, on the limit points of the quotients,
+    RatioLimit/Challenge.lean states, and RatioLimit/Solution.lean proves, that for every real number K
+    there is a group with a symmetric, aperiodic random walk with finitely many kinds of steps and a
+    positive chance to stand still for which one of the quotients is infinitely often less than some a > 0
+    and infinitely often greater than K a, and therefore that not every aperiodic random walk has the strong
+    ratio limit property. The stronger theorem of the written notes, on the limit points of the quotients,
     is not formalized.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -217,24 +264,25 @@ fidelity:
   divergences: >-
     (1) The printed text is a remark, not a numbered question; the theorem answers it with no. (2) The
     theorem gives more than was asked: the walk is also symmetric and stands still with positive
-    probability, and there is a gap between the lower and the upper limit of one quotient. (3) The paper asks for a countable group. This is not written in Lean, but it follows,
-    since the group is generated by a finite set. (4) Aperiodic is stated with return times: for each x,
-    only 1 divides all n >= 1 with positive n-step probability from x to x. The paper uses the lengths of
-    all cycles in the graph of the matrix; for a random walk on a group this is the same. (5) A quotient
-    with denominator 0 is 0 in Lean. For an aperiodic walk this touches only finitely many m. (6) A limit
-    is a real number. The limit infinity cannot occur, because the quotients of an aperiodic walk stay
-    between two positive constants for large m (remark after Definition 3.1 of the paper).
+    probability, and the upper limit of one quotient is at least K times the lower limit, for a K given in
+    advance. (3) The paper asks for a countable group. This is not written in Lean, but it follows, since
+    the group is generated by a finite set. (4) Aperiodic is stated with return times: for each x, only 1
+    divides all n >= 1 with positive n-step probability from x to x. The paper uses the lengths of all
+    cycles in the graph of the matrix; for a random walk on a group this is the same. (5) A quotient with
+    denominator 0 is 0 in Lean. For an aperiodic walk this touches only finitely many m. (6) A limit is a
+    real number. The limit infinity cannot occur, because the quotients of an aperiodic walk stay between
+    two positive constants for large m (remark after Definition 3.1 of the paper).
 
 review:
   status: "agent-reviewed"
   notes: >-
     On 16 December 2026 a separate AI agent compared the statement with the printed text and with the
-    definitions in arXiv:2104.11565v2. Its verdict was "same". The
-    same agent later read RatioLimit.exists_swinging_quotient, which was added after that, and found that it
-    says what is written here. It
-    did not check the proof, and it did not compare the journal version. Another AI agent, which had
-    not found the proof, wrote it out in words, derived each step again and found no gap. No human expert has reviewed
-    this work.
+    definitions in arXiv:2104.11565v2. Its verdict was "same". On 17 December the same agent read
+    RatioLimit.exists_swinging_quotient, which was added after that, in the form with 2 in place of K, and
+    found that it says what was written here; it also compared the statements and the header of this package
+    with the text. It did not check the proof, and it did not compare the journal version. Another AI agent,
+    which had not found the proof, wrote an earlier form of it out in words and derived each step again by
+    hand while doing so. No human expert has reviewed this work.
 
 alignment:
   namespace: RatioLimit
@@ -242,26 +290,25 @@ alignment:
     - source: "A. Dor-On, arXiv:2104.11565v2, Section 1, page 2, the remark on aperiodic random walks and SRLP"
       lean: RatioLimit.not_forall_aperiodic_strongRatioLimitProperty
       module: RatioLimit.Challenge
-      status: "proof written, not yet compiled in this package; the version for Lean 4.32.0 compiles"
+      status: "proved"
       note: >-
         The negation of "aperiodic random walks automatically satisfy SRLP", with the definitions of the
         paper and the differences listed under fidelity.
     - source: "A. Dor-On, arXiv:2104.11565v2, Section 1, page 2, the same remark"
       lean: RatioLimit.exists_swinging_quotient
       module: RatioLimit.Challenge
-      status: "proof written, not yet compiled in this package; the version for Lean 4.32.0 compiles"
+      status: "proved"
       note: >-
         The counterexample: a walk that is also symmetric and stands still with positive probability, with
-        an explicit gap between the lower and the upper limit of one quotient.
+        an upper limit of one quotient that is at least K times the lower limit, for any given K.
 
 acknowledgements: >-
   The question is due to Adam Dor-On, who printed it again with Matthieu Dussaule, Ilya Gekhtman and Pavel
-  Prudnikov; the definitions are Dor-On's, and the notion goes back to S. Orey and W. E. Pruitt, with first results by
-  K. L. Chung and P. Erdős and by H. Kesten. The idea that
-  two parts take turns for ever in being the better place for a return is due to Gady Kozma, after an older
-  example of F. J. Dyson. The recursion for free products is of the kind used by D. I. Cartwright and P. M.
-  Soardi, J. C. McLaughlin, W. Woess and D. Voiculescu, the link between amenability and return
-  probabilities is due to H. Kesten, the ping-pong argument goes back to F. Klein, and the compact space of
-  groups to C. Chabauty, M. Gromov and R. I. Grigorchuk; in it the theorem of R. Baire is used, as by
-  D. Osin before. Built on Lean 4
-  and Mathlib, with the work of all their contributors. We claim no approval by anybody cited here.
+  Prudnikov; the definitions are Dor-On's, and the notion goes back to S. Orey and W. E. Pruitt, with first
+  results by K. L. Chung and P. Erdős and by H. Kesten. The idea that two parts take turns for ever in being
+  the better place for a return is due to Gady Kozma, after an older example of F. J. Dyson. The recursion
+  for free products is of the kind used by D. I. Cartwright and P. M. Soardi, J. C. McLaughlin, W. Woess and
+  D. Voiculescu, the link between amenability and return probabilities is due to H. Kesten, the ping-pong
+  argument goes back to F. Klein, and the compact space of groups to C. Chabauty, M. Gromov and R. I.
+  Grigorchuk; in it the theorem of R. Baire is used, as by D. Osin before. Built on Lean 4 and Mathlib, with
+  the work of all their contributors. We claim no approval by anybody cited here.

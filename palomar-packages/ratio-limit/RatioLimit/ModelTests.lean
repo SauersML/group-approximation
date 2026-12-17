@@ -36,9 +36,9 @@ open Filter Topology
 example {G : Type*} [Group G] (μ : G → ℝ) (x y : G) : stepProb μ 1 x y = μ (x⁻¹ * y) := by
   change stepProb μ (0 + 1) x y = _
   rw [stepProb, finsum_eq_single _ x]
-  · rw [stepProb, if_pos rfl, one_mul, transition]
+  · rw [stepProb, ite_eq_left rfl, one_mul, transition]
   · intro z hz
-    rw [stepProb, if_neg (Ne.symm hz), zero_mul]
+    rw [stepProb, ite_eq_right (Ne.symm hz), zero_mul]
 
 /-! ### The trivial group -/
 
@@ -47,7 +47,7 @@ def rest : Unit → ℝ := fun _ => 1
 
 theorem stepProb_rest (n : ℕ) (x y : Unit) : stepProb rest n x y = 1 := by
   induction n generalizing y with
-  | zero => rw [stepProb, if_pos (Subsingleton.elim x y)]
+  | zero => rw [stepProb, ite_eq_left (Subsingleton.elim x y)]
   | succ n ih => rw [stepProb, finsum_unique, ih, one_mul, transition, rest]
 
 example : IsStepLaw rest where
@@ -77,15 +77,15 @@ theorem stepProb_flip (n : ℕ) (x y : ℤˣ) :
   | zero =>
     rw [stepProb, pow_zero, mul_one]
     by_cases h : x = y
-    · rw [if_pos h, if_pos h.symm]
-    · rw [if_neg h, if_neg (Ne.symm h)]
+    · rw [ite_eq_left h, ite_eq_left h.symm]
+    · rw [ite_eq_right h, ite_eq_right (Ne.symm h)]
   | succ n ih =>
     rw [stepProb, finsum_eq_single _ (x * (-1) ^ n)]
-    · rw [ih, if_pos rfl, one_mul, transition, flip]
+    · rw [ih, ite_eq_left rfl, one_mul, transition, flip]
       refine if_congr ?_ rfl rfl
       rw [inv_mul_eq_iff_eq_mul, pow_succ, mul_assoc]
     · intro z hz
-      rw [ih, if_neg hz, zero_mul]
+      rw [ih, ite_eq_right hz, zero_mul]
 
 example : IsStepLaw flip where
   nonneg g := by
@@ -95,12 +95,12 @@ example : IsStepLaw flip where
     · exact le_rfl
   finite_support := Set.toFinite _
   sum_eq_one := by
-    rw [finsum_eq_single flip (-1) fun g hg => if_neg hg]
-    exact if_pos rfl
+    rw [finsum_eq_single flip (-1) fun g hg => ite_eq_right hg]
+    exact ite_eq_left rfl
   generates := by
     have h : (-1 : ℤˣ) ∈ Subsemigroup.closure (Function.support flip) := by
       refine Subsemigroup.subset_closure (Function.mem_support.2 ?_)
-      rw [flip, if_pos rfl]
+      rw [flip, ite_eq_left rfl]
       exact one_ne_zero
     refine eq_top_iff.2 fun g _ => ?_
     rcases Int.units_eq_one_or g with rfl | rfl
@@ -109,10 +109,10 @@ example : IsStepLaw flip where
     · exact h
 
 theorem stepProb_flip_even (k : ℕ) : stepProb flip (2 * k) 1 1 = 1 := by
-  rw [stepProb_flip, (even_two_mul k).neg_one_pow, mul_one, if_pos rfl]
+  rw [stepProb_flip, (even_two_mul k).neg_one_pow, mul_one, ite_eq_left rfl]
 
 theorem stepProb_flip_odd {n : ℕ} (hn : Odd n) : stepProb flip n 1 1 = 0 := by
-  rw [stepProb_flip, hn.neg_one_pow, one_mul, if_neg (by decide)]
+  rw [stepProb_flip, hn.neg_one_pow, one_mul, ite_eq_right (by decide)]
 
 /-- The walk is at home only at even times, so it is not aperiodic. -/
 example : ¬ IsAperiodic flip := by
@@ -159,7 +159,7 @@ example : ¬ IsStepLaw stay := by
     refine Subsemigroup.closure_le.2 fun g hg => ?_
     refine SetLike.mem_coe.2 (Submonoid.mem_toSubsemigroup.2 (Submonoid.mem_bot.2 ?_))
     by_contra hne
-    exact Function.mem_support.1 hg (if_neg hne)
+    exact Function.mem_support.1 hg (ite_eq_right hne)
   have h1 : (-1 : ℤˣ) ∈ (⊥ : Submonoid ℤˣ).toSubsemigroup :=
     hle (by rw [h.generates]; exact Subsemigroup.mem_top _)
   exact absurd (Submonoid.mem_bot.1 (Submonoid.mem_toSubsemigroup.1 h1)) (by decide)

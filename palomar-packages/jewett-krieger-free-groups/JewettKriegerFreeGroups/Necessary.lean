@@ -13,7 +13,9 @@ public import JewettKriegerFreeGroups.Averages
   probability space has a uniquely ergodic model, also only on a compact Hausdorff space, then it
   reappears in its almost invariant parts.
 * `ReappearsInAlmostInvariantParts.eventually_exists`: the same conclusion for every event that
-  depends on finitely many translates of a colouring; this form is convenient for applications.
+  depends on finitely many translates of a colouring.
+* `ReappearsInAlmostInvariantParts.eventually_exists_set`: the same conclusion for a set; this form
+  is convenient for applications.
 
 **Idea of the first theorem.** Let `α` be a colouring of `X = Y` with `k` colours. Choose
 continuous functions `f_i` with values in `[0, 1]` close to the indicators of the colours in `L¹`.
@@ -200,14 +202,14 @@ theorem measureReal_pattern (m : Measure X) {k : ℕ} {γ : X → Fin k} (hγ : 
   by_cases h : ∀ g ∈ F, γ (g⁻¹ • x) = w g
   · have hx : x ∈ {x : X | ∀ g ∈ F, γ (g⁻¹ • x) = w g} := h
     rw [Set.indicator_of_mem hx]
-    exact (Finset.prod_eq_one fun g hg => if_pos (h g hg)).symm
+    exact (Finset.prod_eq_one fun g hg => ite_eq_left (h g hg)).symm
   · have h' : ∃ g ∈ F, γ (g⁻¹ • x) ≠ w g := by
       by_contra hcon
       exact h fun g hg => Classical.byContradiction fun hne => hcon ⟨g, hg, hne⟩
     obtain ⟨g, hg, hne⟩ := h'
     have hx : x ∉ {x : X | ∀ g ∈ F, γ (g⁻¹ • x) = w g} := h
     rw [Set.indicator_of_notMem hx]
-    exact (Finset.prod_eq_zero hg (if_neg hne)).symm
+    exact (Finset.prod_eq_zero hg (ite_eq_right hne)).symm
 
 /-- A product of measurable functions with values in `[0, 1]` is integrable. -/
 theorem integrable_prod_unit (m : Measure X) [IsFiniteMeasure m] {ι : Type*} (F : Finset ι)
@@ -386,9 +388,12 @@ theorem reappears_of_isomorphic {Y : Type v} [TopologicalSpace Y] [CompactSpace 
   have t1 := abs_le.mp (hloc n (pad fun g => w g))
   have t2 := abs_lt.mp (h1 fun g => w g)
   have t3 := abs_le.mp (hlim (pad fun g => w g))
+  have e0 : {x | x ∈ A n ∧ ∀ g ∈ F, κ (φ (g⁻¹ • x)) = w g} =
+      A n ∩ {x | ∀ g ∈ F, κ (φ (g⁻¹ • x)) = w g} := Set.ext fun _ => Iff.rfl
   have e1 : μ.real {x | x ∈ A n ∧ ∀ g ∈ F, κ (φ (g⁻¹ • x)) = w g} / μ.real (A n) =
-      (μ[|A n]).real {x | ∀ g ∈ F, κ (φ (g⁻¹ • x)) = w g} :=
-    (cond_real_eq μ (hA.1 n) _).symm
+      (μ[|A n]).real {x | ∀ g ∈ F, κ (φ (g⁻¹ • x)) = w g} := by
+    rw [e0]
+    exact (cond_real_eq μ (hA.1 n) _).symm
   have e2 : {x | ∀ g ∈ F, κ (φ (g⁻¹ • x)) = w g} =
       {x | ∀ g ∈ F, κ (φ (g⁻¹ • x)) = pad (fun g => w g) g} := hset fun x => κ (φ x)
   change |μ.real {x | x ∈ A n ∧ ∀ g ∈ F, κ (φ (g⁻¹ • x)) = w g} / μ.real (A n)
@@ -460,12 +465,12 @@ theorem ReappearsInAlmostInvariantParts.eventually_exists
       ext x
       constructor
       · intro hx g hg
-        rw [dif_pos hg]
+        rw [dite_eq_left hg]
         exact congrFun hx ⟨g, hg⟩
       · intro hx
         funext g
         have h1 := hx g g.2
-        rw [dif_pos g.2] at h1
+        rw [dite_eq_left g.2] at h1
         exact h1
     have h2 := hw fun g => if h : g ∈ F then w' ⟨g, h⟩ else ⟨0, hk⟩
     rw [hset γ, hset α, cond_real_eq μ (hA.1 n)]
@@ -482,6 +487,65 @@ theorem ReappearsInAlmostInvariantParts.eventually_exists
           exact_mod_cast Finset.card_le_univ W
         exact h3.trans hM
     _ = ε := mul_div_cancel₀ ε hM0.ne'
+
+/-- Two colours are different if and only if exactly one of them is `1`. -/
+theorem ne_iff_fin_two : ∀ a b : Fin 2,
+    a ≠ b ↔ (b = 1 ∧ ¬a = 1) ∨ (a = 1 ∧ ¬b = 1) := by decide
+
+omit [SMulInvariantMeasure G X μ] in
+/-- The condition for sets: for every measurable set `B`, finitely many elements `g i` of the group
+and every `ε > 0` there is for all large `n` a set `C` that has in `A_n` up to `ε` the same measure
+as `B` in the whole space, and is up to `ε` changed as much as `B` by every `g i`. -/
+theorem ReappearsInAlmostInvariantParts.eventually_exists_set
+    (h : ReappearsInAlmostInvariantParts G μ) {A : ℕ → Set X} (hA : AsymptoticallyInvariant G μ A)
+    {B : Set X} (hB : MeasurableSet B) {ι : Type} [Fintype ι] (g : ι → G) {ε : ℝ} (hε : 0 < ε) :
+    ∀ᶠ n in atTop, ∃ C : Set X, MeasurableSet C ∧ |(μ[|A n]).real C - μ.real B| ≤ ε ∧
+      ∀ i, |(μ[|A n]).real (((fun x : X => g i • x) ⁻¹' C) ∆ C)
+        - μ.real (((fun x : X => g i • x) ⁻¹' B) ∆ B)| ≤ ε := by
+  classical
+  let α : X → Fin 2 := fun x => if x ∈ B then 1 else 0
+  have hα : Measurable α := Measurable.ite hB measurable_const measurable_const
+  let F : Finset G := insert 1 (Finset.univ.image fun i => (g i)⁻¹)
+  have h1 : (1 : G) ∈ F := Finset.mem_insert_self _ _
+  have hi : ∀ i, (g i)⁻¹ ∈ F := fun i =>
+    Finset.mem_insert_of_mem (Finset.mem_image_of_mem (fun i => (g i)⁻¹) (Finset.mem_univ i))
+  let W₁ : Finset ({g // g ∈ F} → Fin 2) := Finset.univ.filter fun w => w ⟨1, h1⟩ = 1
+  let W : ι → Finset ({g // g ∈ F} → Fin 2) := fun i =>
+    Finset.univ.filter fun w => w ⟨1, h1⟩ ≠ w ⟨(g i)⁻¹, hi i⟩
+  have h4 : ∀ (γ : X → Fin 2) (x : X), patternAt F γ x ⟨1, h1⟩ = γ x := by
+    intro γ x
+    change γ ((1 : G)⁻¹ • x) = γ x
+    rw [inv_one, one_smul]
+  have e1 : ∀ γ : X → Fin 2, {x | patternAt F γ x ∈ W₁} = γ ⁻¹' {1} := by
+    intro γ
+    ext x
+    have h3 : patternAt F γ x ∈ W₁ ↔ patternAt F γ x ⟨1, h1⟩ = 1 := Finset.mem_filter_univ _
+    rw [h4] at h3
+    exact h3
+  have e2 : ∀ (γ : X → Fin 2) (i : ι), {x | patternAt F γ x ∈ W i} =
+      ((fun x : X => g i • x) ⁻¹' (γ ⁻¹' {1})) ∆ (γ ⁻¹' {1}) := by
+    intro γ i
+    ext x
+    have h3 : patternAt F γ x ∈ W i ↔
+        patternAt F γ x ⟨1, h1⟩ ≠ patternAt F γ x ⟨(g i)⁻¹, hi i⟩ := Finset.mem_filter_univ _
+    have h5 : patternAt F γ x ⟨(g i)⁻¹, hi i⟩ = γ (g i • x) := by
+      change γ (((g i)⁻¹)⁻¹ • x) = γ (g i • x)
+      rw [inv_inv]
+    rw [h4, h5] at h3
+    exact h3.trans (ne_iff_fin_two _ _)
+  have hα1 : α ⁻¹' {1} = B := by
+    ext x
+    change (if x ∈ B then (1 : Fin 2) else 0) = 1 ↔ x ∈ B
+    by_cases h' : x ∈ B <;> simp [h']
+  filter_upwards [h.eventually_exists hA hα F hε] with n hn
+  obtain ⟨γ, hγ, hW⟩ := hn
+  refine ⟨γ ⁻¹' {1}, hγ (measurableSet_singleton 1), ?_, fun i => ?_⟩
+  · have h2 := hW W₁
+    rw [e1 γ, e1 α, hα1] at h2
+    exact h2
+  · have h2 := hW (W i)
+    rw [e2 γ i, e2 α i, hα1] at h2
+    exact h2
 
 end Main
 

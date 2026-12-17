@@ -17,6 +17,8 @@ The group is from A. Thom, *Examples of hyperlinear groups without factorization
 
 namespace GroupApproximation.Full.A2Endpoint
 
+theorem fin_zero_ne_four : (0 : Fin 5) ≠ 4 := by decide
+
 section Shape
 
 variable {R : Type*} [CommRing R]
@@ -51,6 +53,53 @@ theorem IsThomShape.of_mul_eq_one {M N : Matrix (Fin 5) (Fin 5) R} (hM : IsThomS
       _ = (M * N) 4 j := by simp only [Matrix.mul_apply, hM.row]
       _ = (1 : Matrix (Fin 5) (Fin 5) R) 4 j := by rw [h2]
 
+/-- The elementary matrix `e_{ij}(c)` has Thom shape when `i ≠ 5` and `j ≠ 1` (Thom's indices). -/
+theorem isThomShape_transvection {i j : Fin 5} (hi : i ≠ 4) (hj : j ≠ 0) (c : R) :
+    IsThomShape (Matrix.transvection i j c) := by
+  constructor
+  · intro k
+    calc Matrix.transvection i j c k 0
+        = ((1 : Matrix (Fin 5) (Fin 5) R) * Matrix.transvection i j c) k 0 := by
+          rw [Matrix.one_mul]
+      _ = (1 : Matrix (Fin 5) (Fin 5) R) k 0 :=
+          Matrix.mul_transvection_apply_of_ne i j k 0 (Ne.symm hj) c 1
+  · intro l
+    calc Matrix.transvection i j c 4 l
+        = (Matrix.transvection i j c * (1 : Matrix (Fin 5) (Fin 5) R)) 4 l := by
+          rw [Matrix.mul_one]
+      _ = (1 : Matrix (Fin 5) (Fin 5) R) 4 l :=
+          Matrix.transvection_mul_apply_of_ne i j 4 l (Ne.symm hi) c 1
+
+theorem transvection_apply_self {i j : Fin 5} (h : i ≠ j) (c : R) :
+    Matrix.transvection i j c i j = c := by
+  calc Matrix.transvection i j c i j
+      = ((1 : Matrix (Fin 5) (Fin 5) R) * Matrix.transvection i j c) i j := by
+        rw [Matrix.one_mul]
+    _ = (1 : Matrix (Fin 5) (Fin 5) R) i j + c * (1 : Matrix (Fin 5) (Fin 5) R) i i :=
+        Matrix.mul_transvection_apply_same i j i c 1
+    _ = c := by rw [Matrix.one_apply_ne h, Matrix.one_apply_eq, mul_one, zero_add]
+
+/-- `e_15(c)` commutes with every matrix of Thom shape (Thom, §2.1: it is central in `G_0`). -/
+theorem transvection_comm_of_isThomShape {M : Matrix (Fin 5) (Fin 5) R} (hM : IsThomShape M)
+    (c : R) :
+    Matrix.transvection (0 : Fin 5) 4 c * M = M * Matrix.transvection (0 : Fin 5) 4 c := by
+  ext a b
+  by_cases ha : a = 0
+  · subst ha
+    by_cases hb : b = 4
+    · subst hb
+      rw [Matrix.transvection_mul_apply_same, Matrix.mul_transvection_apply_same, hM.row, hM.col,
+        Matrix.one_apply_eq, Matrix.one_apply_eq]
+    · rw [Matrix.transvection_mul_apply_same,
+        Matrix.mul_transvection_apply_of_ne (0 : Fin 5) 4 (0 : Fin 5) b hb, hM.row,
+        Matrix.one_apply_ne (Ne.symm hb), mul_zero, add_zero]
+  · by_cases hb : b = 4
+    · subst hb
+      rw [Matrix.transvection_mul_apply_of_ne (0 : Fin 5) 4 a (4 : Fin 5) ha,
+        Matrix.mul_transvection_apply_same, hM.col, Matrix.one_apply_ne ha, mul_zero, add_zero]
+    · rw [Matrix.transvection_mul_apply_of_ne (0 : Fin 5) 4 a b ha,
+        Matrix.mul_transvection_apply_of_ne (0 : Fin 5) 4 a b hb]
+
 end Shape
 
 section G0
@@ -79,6 +128,27 @@ def thomG0 : Subgroup (Matrix.SpecialLinearGroup (Fin 5) R) where
 
 theorem mem_thomG0 {g : Matrix.SpecialLinearGroup (Fin 5) R} : g ∈ thomG0 R ↔ IsThomShape g.1 :=
   Iff.rfl
+
+/-- The central transvections `a ↦ e_15(a)` of `G_0(R)` (Thom, §2.1). -/
+def thomCentral : Multiplicative R →* thomG0 R where
+  toFun a := ⟨⟨Matrix.transvection (0 : Fin 5) 4 (Multiplicative.toAdd a),
+      Matrix.det_transvection_of_ne (0 : Fin 5) 4 fin_zero_ne_four _⟩,
+    (mem_thomG0 R).2 (isThomShape_transvection fin_zero_ne_four fin_zero_ne_four.symm _)⟩
+  map_one' := by
+    apply Subtype.ext
+    apply Subtype.ext
+    exact Matrix.transvection_zero (0 : Fin 5) 4
+  map_mul' a b := by
+    apply Subtype.ext
+    apply Subtype.ext
+    exact (Matrix.transvection_mul_transvection_same (0 : Fin 5) 4 fin_zero_ne_four
+      (Multiplicative.toAdd a) (Multiplicative.toAdd b)).symm
+
+theorem thomCentral_comm (a : Multiplicative R) (g : thomG0 R) :
+    thomCentral R a * g = g * thomCentral R a := by
+  apply Subtype.ext
+  apply Subtype.ext
+  exact transvection_comm_of_isThomShape ((mem_thomG0 R).1 g.2) (Multiplicative.toAdd a)
 
 end G0
 

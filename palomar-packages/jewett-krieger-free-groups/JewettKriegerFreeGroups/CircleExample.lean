@@ -244,9 +244,9 @@ open Classical in
 /-- The half turn on the set `moved`; all other points are fixed. -/
 def turn (x : UnitAddCircle) : UnitAddCircle := if x ∈ moved then x + halfTurn else x
 
-theorem turn_of_mem {x : UnitAddCircle} (h : x ∈ moved) : turn x = x + halfTurn := if_pos h
+theorem turn_of_mem {x : UnitAddCircle} (h : x ∈ moved) : turn x = x + halfTurn := ite_eq_left h
 
-theorem turn_of_notMem {x : UnitAddCircle} (h : x ∉ moved) : turn x = x := if_neg h
+theorem turn_of_notMem {x : UnitAddCircle} (h : x ∉ moved) : turn x = x := ite_eq_right h
 
 theorem turn_eq (x : UnitAddCircle) :
     turn x = x ∨ turn x = x + ((1 / 2 : ℝ) : UnitAddCircle) := by
@@ -335,7 +335,8 @@ theorem measurePreserving_circle (g : F2) :
     funext second_smul
   have e1' : (fun x : UnitAddCircle => (FreeGroup.of 1 : F2)⁻¹ • x) = fun x => x + -theta :=
     funext second_inv_smul
-  refine measurePreserving_of_generators ?_ ?_ ?_ ?_ g
+  refine measurePreserving_of_generators (S := Fin 2)
+    (Fin.forall_fin_two.mpr ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩) g
   · rw [e0]
     exact measurePreserving_turn
   · rw [e0']
@@ -464,14 +465,14 @@ theorem exists_action_of_surjective {G : Type u} [Group G] (p : G →* F2)
       ErgodicSMul G UnitAddCircle (volume : Measure UnitAddCircle) ∧
       ¬HasUniquelyErgodicModel.{u, v, 0} G (volume : Measure UnitAddCircle) ∧
       ¬HasUniquelyErgodicCompactModel.{u, v, 0} G (volume : Measure UnitAddCircle) := by
-  letI A : MulAction G UnitAddCircle := MulAction.compHom UnitAddCircle p
+  let A : MulAction G UnitAddCircle := MulAction.compHom UnitAddCircle p
   have e : ∀ (g : G) (x : UnitAddCircle), g • x = p g • x := fun _ _ => rfl
-  haveI M : MeasurableConstSMul G UnitAddCircle :=
+  have M : MeasurableConstSMul G UnitAddCircle :=
     ⟨fun g => (measurePreserving_circle (p g)).measurable⟩
-  haveI I : SMulInvariantMeasure G UnitAddCircle (volume : Measure UnitAddCircle) :=
+  have I : SMulInvariantMeasure G UnitAddCircle (volume : Measure UnitAddCircle) :=
     ⟨fun g _ hs => (measurePreserving_circle (p g)).measure_preimage hs.nullMeasurableSet⟩
   have herg : ErgodicSMul G UnitAddCircle (volume : Measure UnitAddCircle) := by
-    haveI := ergodic_circle
+    have := ergodic_circle
     refine ⟨fun {s} hs hinv => ?_⟩
     refine ErgodicSMul.aeconst_of_forall_preimage_smul_ae_eq (G := F2) hs fun f => ?_
     obtain ⟨g, rfl⟩ := hp f
@@ -497,9 +498,9 @@ theorem exists_map_onto {S : Type u} {a b : S} (hab : a ≠ b) :
       p (FreeGroup.of b) = FreeGroup.of 1 ∧ ∀ s, s ≠ a → s ≠ b → p (FreeGroup.of s) = 1 := by
   classical
   let f : S → F2 := fun s => if s = a then FreeGroup.of 0 else if s = b then FreeGroup.of 1 else 1
-  have fa : f a = FreeGroup.of 0 := if_pos rfl
-  have fb : f b = FreeGroup.of 1 := (if_neg hab.symm).trans (if_pos rfl)
-  have fs : ∀ s, s ≠ a → s ≠ b → f s = 1 := fun s h h' => (if_neg h).trans (if_neg h')
+  have fa : f a = FreeGroup.of 0 := ite_eq_left rfl
+  have fb : f b = FreeGroup.of 1 := (ite_eq_right hab.symm).trans (ite_eq_left rfl)
+  have fs : ∀ s, s ≠ a → s ≠ b → f s = 1 := fun s h h' => (ite_eq_right h).trans (ite_eq_right h')
   have hp : ∀ s, FreeGroup.lift f (FreeGroup.of s) = f s := fun s => FreeGroup.lift_apply_of
   refine ⟨FreeGroup.lift f, ?_, (hp a).trans fa, (hp b).trans fb,
     fun s h h' => (hp s).trans (fs s h h')⟩
