@@ -69,7 +69,9 @@ settles. But it shows what is needed: something in the material must stay equall
 
 - **Biased product start,** Ising, low temperature: convergence to one phase (Gheissari and Sly).
 - **All free energy is lost** in the end, for Ising from every translation invariant start: arXiv:2608.13677 (summary only).
-- *Searched on 16 December 2026:* six web searches, read in excerpts, and most of one paper. The question for product starts was not
+- **With driving,** spirals and a beat in the logarithm of the scale are predicted near a critical point of two coupled Ising models:
+  Young, Gorshkov, Foss-Feig, Maghrebi, arXiv:1903.02569 (abstract only). That system is not reversible, so it is outside the question.
+- *Searched on 16 December 2026:* eight web searches, read in excerpts, and most of one paper. The question for product starts was not
   found, neither asked nor answered.
 
 ## Lemma: only slow matter can be restless
@@ -137,10 +139,8 @@ domain has one angle; it changes by the change of `log V` (in the sense of Strat
 weighted by volume. Then the mean angle `m(t)` over space satisfies `m'(t) = E Σ 1/V_i` per unit length, at least `n(t)^2` with the
 density `n` of the walls. From the fair start `n(t)` is about `1/(2 sqrt(π t))`, so `m(t) >= (1/(4π) - o(1)) log t`.
 *Reason.* `d(V log V) = (log V + 1) dV + dt/V` for two walls of variance 1; the first term has mean 0, vanishing and merging
-domains keep `Σ V_i θ_i`, and `n E(1/V) >= n / E(V) = n^2`. *Not shown:* that the spread of the angle stays bounded.
-*A second bound (own, unread).* Between collisions `V_i e^(-θ_i)` is constant. If all angles start at 0, then `Z(t)` is at most the share of space whose
-first domain, or the domain it has merged into, has not vanished by time `t`. So the needle turns at least as fast as minus the logarithm of
-the survival probability of domains, which was studied by P. Krapivsky and E. Ben-Naim (1997, from memory) and falls like a power of `t`.
+domains keep `Σ V_i θ_i`, and `n E(1/V) >= n / E(V) = n^2`. *More seems to be true (own proof, not yet read by a second reader):* `θ - a log t` converges in law, with `1/(4π) <= a <= 1/2`. So the angles stay together and the needle of the toy turns for
+ever. The proof will get its own page when it has been read.
 *Why it is only a toy.* Between collisions the motion is symmetric for the measure `dx dθ`, but merging has no reverse move, so this is
 temperature 0; a one-dimensional material at positive temperature has one equilibrium state and settles. The angles are real
 numbers here, not points of a circle. So the toy shows the mechanism, not a case of the conjecture.

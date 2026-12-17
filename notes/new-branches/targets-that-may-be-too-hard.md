@@ -21,6 +21,9 @@ A list, begun on 16 December 2026. These are questions that we expect not to ans
 | Does Brownian motion reach the edge of a region in space always from a full sphere or from exactly a half-sphere of directions? (Burdzy) | statement and literature only; nobody works on it here | `brownian-approach-directions-sphere-or-hemisphere` |
 | Is there one good notion of a horizon for every infinite group? | open. An argument that the answer is no, already for one group, is written down and has no second reader yet | `every-group-has-one-horizon` |
 | Is there a quantum system with local rules whose energy no finite system comes close to? | begun; nothing written yet | |
+| Does every order-preserving growth on a line have the same rough edge? | in work; for growth that can only grow, the law is claimed by others and unverified; for the exclusion process a proof of one step is written and unread | `order-preserving-growth-has-one-law` |
+| Does the curvature at each point, without its derivatives, identify a closed manifold up to finite covers? | in work; the page says where two ideas died | `curvature-identifies-closed-manifolds` |
+| Does the part of a finite group near a commuting p-subgroup determine the block, as Broué says? | statement and literature only; no road was carried out | `broue-abelian-defect-group-conjecture` |
 | Simpson's conjecture in its general form | begun; nothing written yet | |
 | Which worlds of independent coins are the same, over every group? | stopped, no attempt was made; older failed roads are on the page | `bernoulli-shifts-above-rokhlin-supremum-are-isomorphic` |
 | The Novikov conjecture for all groups: a counterexample | stopped, no attempt was made | `novikov-conjecture-for-all-groups` |
