@@ -65,7 +65,7 @@ What is added here: the four-arc inequality on every surface, hence domains with
 
 ## What is still open
 
-1. Boundaries less smooth than `C^2`. (Convergence is known for bounded polygonal domains and for lip domains, which lie between the graphs of two Lipschitz functions with constants below 1: K. Burdzy and Z.-Q. Chen, Probab. Theory Related Fields 123 (2002), 553-578.)
+1. Boundaries with cusps, and boundaries that are rough at every point. (For piecewise `C^2` boundaries without cusps the two processes always come together: see [rooms with corners](synchronous-reflected-brownian-motions-corners.md). Before that, convergence was known for bounded polygonal domains and for lip domains, which lie between the graphs of two Lipschitz functions with constants below 1: K. Burdzy and Z.-Q. Chen, Probab. Theory Related Fields 123 (2002), 553-578.)
 
 ## Attempts
 

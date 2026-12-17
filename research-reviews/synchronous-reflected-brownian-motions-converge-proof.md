@@ -83,7 +83,9 @@ Compared with PROOF.md line by line, and the new passages checked:
 
 ## Names and versions on main
 
-- `synchronous-reflected-brownian-motions-converge`: sha256 `8cc141e0496a68140890261d3ae65282aa124b7be1b43ec436582fbdef159204`
+- `synchronous-reflected-brownian-motions-converge`: sha256 `1cd9838be865661244dcde3dd6f2c15b347e919c9681b15cd8fb610e1a447894`
 - `synchronous-reflected-brownian-motions-converge-proof`: sha256 `87cae3bb20078b3da1c396b173ace7a3d7609bb1a14b65885a7b6277df2d99e2`
 
 The hash of the claim page was renewed on 17 December 2026, after two changes: the search for earlier work, which the reviewer of this page did not check, and the exact rate, which is now proved on `synchronous-reflected-brownian-motions-exact-rate`. So the second open item is gone, and a sentence under "What more follows" points to the new page. The reviewer has read this second change and confirmed it.
+
+The hash was renewed once more on the same day: its first open item now names cusps and boundaries that are rough at every point, and points to `synchronous-reflected-brownian-motions-corners`. The reviewer has not read this sentence.
