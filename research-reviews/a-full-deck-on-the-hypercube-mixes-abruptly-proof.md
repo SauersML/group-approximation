@@ -42,7 +42,9 @@ D. B. Wilson, arXiv:math/0102193, section 9.1, proves the lower bound `(1-o(1)) 
 
 ## Names and versions on main
 
-- `a-full-deck-on-the-hypercube-mixes-abruptly`: sha256 `a5f572ec8afee58b8fa3810ee099c7a9aba2c61fdb761425e17d829d2a4c09c0`
+- `a-full-deck-on-the-hypercube-mixes-abruptly`: sha256 `aff2f27f9e1589b33d922073df3bcdfa0ab688a7fd31f07bd5745b603628918c`
 - `a-full-deck-on-the-hypercube-mixes-abruptly-proof`: sha256 `5208d4a70e1b3dca26f98834e1097504eb515922114ef04e40bc7f77c3ce232d`
 
 Later on 17 December 2026 the claim page got more exact credits after a separate search for earlier sources, and its hash above was renewed. The theorem and the proof page did not change, and the readers did not read the new lines.
+
+The last change of the claim page on 17 December 2026 is one sentence on arXiv's own search: the titles read there show no earlier result of this kind. The hash above was renewed. The readers did not read this sentence.

@@ -46,7 +46,9 @@ Whether somebody else had the result earlier.
 
 ## Names and versions on main
 
-- `decks-mix-abruptly-when-one-card-spreads-early`: sha256 `90d84ebef6969bde50dd621e8f164caa268cc20cdef6539963064132463573cc`
+- `decks-mix-abruptly-when-one-card-spreads-early`: sha256 `a3a33778a9a0346e2e75b440ff6ebc866897cae5e50829e3f08421d85e230cbb`
 - `decks-mix-abruptly-when-one-card-spreads-early-proof`: sha256 `a94223588d4faee0eb4239d6b08c4dd7529fa08b9cf130ed942ad0d0ef6c3877`
 
 Later on 17 December 2026 the claim page got more exact credits after a separate search for earlier sources, in two steps, and its hash above was renewed. The theorem and the proof page did not change, and the readers did not read the new lines.
+
+The last change of the claim page on 17 December 2026 is one sentence on arXiv's own search: the titles read there show no earlier result of this kind. The hash above was renewed. The readers did not read this sentence.
