@@ -236,7 +236,7 @@ run_cmd do
         ((moduleOf? env n).map Name.getRoot == some `GroupApproximation) == was do
       throwError "{n}: the two tests for the library differ"
   let s0 ← IO.monoMsNow
-  let all := env.constants.fold (init := 0) fun k n _ =>
+  let all : Nat := env.constants.fold (init := 0) fun k n _ =>
     if inCorpusModule env `GroupApproximation n then k + 1 else k
   logInfo m!"{all} names of the library among all"
   let s1 ← IO.monoMsNow
