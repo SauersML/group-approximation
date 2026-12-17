@@ -32,7 +32,7 @@ The paper leaves these questions open.
 
 ## What is known, and what is new here
 
-- That a left amenable, right cancellative semigroup need not be left cancellative is a theorem of M. Klawe (Pacific J. Math. 73 (1977), 91-106, Counterexample 3.5), against a conjecture of Sorenson. With identities added to its two factors, her example is a monoid with the same properties. Such a monoid is (4)-sofic, by its action on itself. So the negative answer in part 1 follows from Klawe's paper in two lines. We found no place where this is said. The example with the circle is of the same kind, and it needs only two generators.
+- That a left amenable, right cancellative semigroup need not be left cancellative is a theorem of M. Klawe (Pacific J. Math. 73 (1977), 91-106, Counterexample 3.5), against a conjecture of Sorenson. With identities added to its two factors, the example there is a monoid with the same properties. Such a monoid is (4)-sofic, by its action on itself. So the negative answer in part 1 follows from Klawe's paper in two lines. We found no place where this is said. The example with the circle is of the same kind, and it needs only two generators. A finitely generated example was known too: Y. Takahashi, *A counterexample to Sorenson's conjecture: the finitely generated case*, Semigroup Forum 67 (2003), 429-431, doi:10.1007/s00233-001-0170-y (we know only its summary).
 - The idea of part 3 is standard: follow the tree of preimages of a point back for `n` steps. Example 4.6 of the paper does this for the doubling map.
 - In part 4 the example with the bicyclic monoid is immediate: the paper itself says that this monoid is not sofic. The statements on groups rest on recent theorems of others: the existence of groups that are not sofic, and the free action of Kun and Thom that is not sofic (arXiv:2608.06222v3, Corollary 3.2; here `kun-thom-free-nonsofic-action`).
 - In part 5 the action is the Bernoulli shift, and the necessary condition is a line. It is probably known to experts.
@@ -52,5 +52,7 @@ The paper leaves these questions open.
 **What it does not say.** We do not know which right cancellative monoids are (4)-sofic, or which have faithful finite-to-one actions. The question of p. 13 how soficity of a system and of its invertible extension are related is not answered here beyond ℕ-actions, where both are sofic. The question about orbit equivalence relations there is a programme, and we say nothing about it.
 
 **Searched on 2026-12-16.** This graph and the titles of OpenAI's preprints; the papers that cite arXiv:1508.02034 (Semantic Scholar lists none); arXiv:2410.17688v2, which does not mention the paper; Zenodo by title; the web (three searches, excerpts only). This is not a priority claim.
+
+**Second reading.** A second AI agent followed every step on 17 December 2026 and found no gap: `research-reviews/open-remarks-of-cannizzo-on-sofic-monoids-second-reading.md`. No human expert has read it. The searches listed there found no earlier answer.
 
 Route: `open-remarks-of-cannizzo-on-sofic-monoids-proof`.
