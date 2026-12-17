@@ -1,0 +1,286 @@
+% One group, one lemma, one game: not MF, not hyperlinear, not sofic. 17 December 2026.
+\documentclass[11pt]{article}
+\usepackage[hmargin=.92in,vmargin=.73in,footskip=22pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,tikz}
+\usetikzlibrary{decorations.pathreplacing}
+\usepackage[font=small,skip=6pt]{caption}
+\usepackage[hidelinks,pdftitle={A hotel that matrices cannot imitate}]{hyperref}
+\newtheoremstyle{near}{5pt plus 2pt}{5pt plus 2pt}{\itshape}{}{\bfseries}{.}{.5em}{}\theoremstyle{near}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem*{proposition}{Proposition}
+\newcommand{\abs}[1]{\lvert #1\rvert}\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[1]{\langle #1\rangle}\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\from}[1]{{\ge #1}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2ex plus -.6ex minus -.2ex}{.8ex plus .2ex}{\normalfont\large\bfseries}}
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{1.4ex plus .5ex minus .2ex}{-.7em}{\normalfont\bfseries}}
+\makeatother
+\newcommand{\hd}[1]{\paragraph*{#1}}
+\setlength{\emergencystretch}{2em}
+\setlength{\textfloatsep}{10pt plus 2pt minus 3pt}\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\makeatletter\g@addto@macro\normalsize{%
+\setlength{\abovedisplayskip}{5pt plus 2pt minus 2pt}\setlength{\belowdisplayskip}{5pt plus 2pt minus 2pt}%
+\setlength{\abovedisplayshortskip}{1pt plus 2pt}\setlength{\belowdisplayshortskip}{4pt plus 2pt minus 2pt}}\makeatother
+\usepackage{enumitem}\setlist{itemsep=1.5pt plus 1pt,topsep=4pt plus 2pt minus 1pt,parsep=0pt}
+\begin{document}
+\title{\vspace{-3.5em}A hotel that matrices cannot imitate}
+\author{Anonymous}
+\date{17 December 2026\vspace{-1em}}
+\maketitle
+{\small\noindent\textbf{Abstract.} We describe a hotel in which every room looks like the whole hotel, and show that finite matrices cannot imitate it, not even if errors only have to be small on average. So the group of its moves is not hyperlinear, not sofic and not MF. The reason: \emph{in this hotel two always fit where one fits, and two are better than one. So nobody is the best. But in a finite world somebody is.} The first section is for everybody.\par}
+
+\section{The proof for everybody}\label{idea}
+\hd{The hotel} has a room for every whole number, and in each room there are endlessly many lamps. They are arranged such that \emph{every room looks like the whole hotel:} in room $1$ there are small rooms with all the numbers again, and so on. A guest can switch one lamp in room $0$ on or off. A crew works in the hotel. It knows only finitely many jobs, such as carrying lamps from room to room. But by doing several of them one after the other it can also do each of them in room $1$ only, or in all the rooms $1,2,3,\dots$ at once. And it has a check: if the number of lit lamps in room $0$ is odd, it turns over a coin on the desk. So the coin is the mark of the lamp: if the guest switches the lamp between two checks, then the two checks together have turned over the coin once. Can finite machines imitate all this? A machine is a rigid motion in a space with $d$ dimensions, where $d$ is finite, but as large as you like. Small mistakes are allowed. But one thing must be visible: turning over the coin has to change something. Turned over twice, it is as before. So there is a part of the space where turning it over (almost) reverses every arrow, and we look only at this part. \emph{We show that it can't be done. The reason is the lamp: whoever sees the coin gets twice the space from the lamp.}
+
+\hd{If the machines made no mistakes,} the following would already be the whole proof. The machines also move square tables of $d\times d$ numbers: each machine is such a table itself, and it moves another one by multiplying it from both sides. These tables form a space with $d^2$ directions, one for each number.
+\begin{itemize}
+\item Take all the tables that the crew leaves alone. They form a space of some dimension $D$.
+\item The crew in room $1$ leaves them alone, too, and it doesn't notice the lamp in room $0$. \emph{So for this crew all of them fit twice, once with the lamp off and once with the lamp on.} (``On'' means: multiplied by the machine that switches the lamp.)
+\item These two copies are at right angles. For the check belongs to the crew: with the lamp off it keeps each of these tables, and with the lamp on it turns over the coin and so reverses it. And what a rigid motion keeps is at right angles to what it reverses.
+\item But room $1$ looks like the whole hotel. So the crew in room $1$ leaves a space of the same dimension $D$ alone. Hence $D\ge2D$.
+\end{itemize}
+This is impossible, since $D$ is finite, and it is not $0$: everybody leaves the table alone that belongs to ``do nothing''.
+
+\hd{But machines make mistakes.} Then ``leaves alone'' only means ``hardly disturbs'', and the tables that are hardly disturbed don't form a space with a dimension. One could double again and again, until all directions are used up. But a little may get lost each time, and $d$ may be as large as you like. So we double only once, and instead of counting we compare. For this we need a fair game. In rock, paper, scissors each choice is beaten by another one. But if you mix all three in equal parts, nobody beats you in the long run. Every fair game for two with finitely many choices has such a mixture \cite{Neumann}. With infinitely many choices this can fail: in ``the larger number wins'' everybody is beaten by somebody. Our players are lists of $d\times d$ tables, and each table in a list belongs to a generation $0,1,2,\dots$ Two players draw one table each (how likely a pair is depends on both tables), and the later generation wins. There are two rules. \emph{The crew hardly disturbs a player.} And \emph{a late generation is paid for with space:} the later it is, the less space it may fill. (Otherwise anybody could call itself generation $1000$.) So very late generations hardly count, and as $d$ is finite, only finitely many players differ by more than a little. \emph{So there is a player $X$ whom nobody clearly beats.}
+
+\begin{figure}[h]\centering
+\begin{tikzpicture}[x=1.05cm,y=1cm,font=\small]
+\begin{scope}[shift={(0,-.62)},y=.42cm]
+\draw[->,line width=.5pt] (0,-.3)--(0,5.7);
+\foreach \j in {0,...,5} {\draw[line width=.3pt,black!35] (.12,\j)--(4.3,\j); \node[left] at (0,\j) {\scriptsize$\j$};}
+\fill (.8,3) circle (2.6pt) (1.9,1) circle (2.6pt) (1.35,4) circle (2.6pt);
+\draw[line width=.5pt] (.8,3)--(1.35,4)--(1.9,1);
+\node[below] at (.8,3) {\scriptsize parent}; \node[below] at (1.9,1) {\scriptsize parent}; \node[above] at (1.35,4) {\scriptsize child};
+\draw[line width=.7pt,fill=white] (3.4,2) circle (2.6pt); \node[below] at (3.4,2) {\scriptsize opponent};
+\end{scope}
+\begin{scope}[shift={(4.9,0)}]
+\fill[black!12] (1,0) rectangle (2,.8);
+\foreach \k in {1,...,6} {\draw[line width=.6pt] (\k,0) rectangle (\k+1,.8); \node at (\k+.5,.4) {$\k$};}
+\node at (7.4,.4) {$\cdots$};
+\draw[decorate,decoration={brace,amplitude=5pt}] (1.02,.92)--(7.6,.92) node[midway,above=5pt] {$N$};
+\draw[decorate,decoration={brace,mirror,amplitude=5pt}] (1.03,-.12)--(1.97,-.12) node[midway,below=5pt] {$a$};
+\draw[decorate,decoration={brace,mirror,amplitude=5pt}] (2.03,-.12)--(7.6,-.12) node[midway,below=5pt] {$N$ again};
+\end{scope}
+\end{tikzpicture}
+\caption{Left: the child comes one generation after the later parent. It can lose only to an opponent who comes later than both parents. Right: why room $1$ is silent.}\label{pic}
+\end{figure}
+
+\hd{Two are better than one.} Two fit where one fits, so two together can play as one player. But two against one is not an even match: \emph{of three who are all alike, the third is later than both others at most one time in three.} For matrices this can fail, because they don't commute. But even then it happens clearly less than half of the time: the first one has the same chance, it never happens to both at once, and at least one time in eight it happens to neither. That is enough. So we make a \emph{child} of $X$. Each of its members has two parents in $X$ and comes one generation after the later one. The three are the two parents and the opponent, and the child can lose only if the opponent is later than both. (With one parent only, the new generation could be of little use, since the generations in $X$ may lie so far apart that one step hardly ever decides.) A child is late as soon as one of its parents is late, so there may be twice as many late ones as the second rule allows. But \emph{the lamp makes twice the space.} The new generation costs a little more, and for this a few newcomers of generation $0$ without parents join. The child clearly beats $X$, whatever $X$ looks like.
+
+\hd{One room is silent.} But is the child a player? The crew must hardly disturb it, and with two parents there is more to disturb. As before, it is enough to look at the crew in one room, say in room $1$, because this room looks like the whole hotel. There it doesn't notice the lamp, or where the parents are, because that concerns other rooms. And it hardly disturbs the parents themselves, because \emph{one room alone is silent.} To see this, let the crew work in all the rooms $1,2,3,\dots$ at once. How loud is it? We measure how far things are moved, and take the square. But first we may shift $X$ a little, such that this number becomes as small as possible. Call it $N$. In the same way, with a shift of its own, let $a$ be the noise of room $1$ alone. The jobs in the rooms $2,3,4,\dots$ know nothing of room $1$, so they don't change this disturbance. But they reverse their own, since each job, done twice, is nothing. So the two disturbances are at right angles, and by Pythagoras their squares add up: $N$ is at least $a$ plus the noise of the rooms $2,3,4,\dots$, each at its quietest. But seen from one room further on, the rooms $2,3,4,\dots$ look exactly like the rooms $1,2,3,\dots$, so they are as loud as those. Hence $N\ge a+N$. So $a=0$, up to the mistakes of the machines: after a little shift room $1$ is as good as silent, and we take the parents from the shifted $X$.
+
+So the child is a player, and it clearly beats $X$. But nobody does. This is a contradiction: there are no such machines. \emph{In this hotel two always fit where one fits, and two are better than one. So nobody is the best. But in a finite world somebody is.}
+
+\medskip\noindent The other sections say the same with all details. They need complex matrices and some geometry in spaces of high dimension.
+
+\section{The result}\label{result}
+A group is a collection of moves that can be undone and done one after the other; $gk$ means: first $k$, then $g$. How large is a $d\times d$ matrix $m$? There are two rulers. For the worst case, $\norm m$ is the greatest length of $mv$ for vectors $v$ of length $1$. For the average, $\abs m^2=\frac1d\sum\abs{m_{ab}}^2$. We have $\abs m\le\norm m$. An \emph{imitation} of a countable group $G$, for one of these rulers, gives each $g\in G$ a sequence of unitary matrices $\hat g_j$ (they change no length) of sizes $d_1,d_2,\dots$ such that $\hat g_j\hat k_j-\widehat{gk}_j\to0$ for all $g,k\in G$. It \emph{sees} $g$ if $\hat g_j-1$ does not tend to $0$. The group $G$ is called
+\begin{itemize}
+\item \emph{MF}, if each $g\ne1$ is seen by an imitation for the ruler $\norm\cdot$;
+\item \emph{hyperlinear}, if each $g\ne1$ is seen by an imitation for the ruler $\abs\cdot$;
+\item \emph{sofic}, if the same is true with matrices $\hat g_j$ that only permute the $d_j$ coordinates.
+\end{itemize}
+The usual definitions \cite[Definition 2.7]{CDE}, \cite[Theorems 3.5 and 3.6]{Pestov} ask for one imitation that sees all $g\ne1$. We only ask for one imitation for each $g$, and even this cannot be had.
+\begin{theorem}\label{main}
+Let $G$ be the group of the hotel in Section \ref{hotel}, and let $c\in G$ be the move that turns the coin. Then $c\ne1$, but no imitation of $G$ sees $c$, for either ruler. So $G$ is not MF, not hyperlinear and not sofic.
+\end{theorem}
+\hd{Where the ideas come from.} Groups without these properties are known: see \cite{Sauers,Eckhardt} for MF, \cite{OpenAI} for sofic and \cite{Liu,ALT} for hyperlinear. The higher Brin--Thompson groups $nV$, for large $n$, have none of the three properties \cite[Theorem 1.4]{SS}. This is another proof, for another group. ``It equals itself plus something, so this is nothing'' is a well-known argument for the homology of groups that contain many copies of themselves, see \cite[Section 3]{FLM} and the papers named there. For motions of a Hilbert space it is in \cite[Propositions 4.5 and 4.9]{SS}; a similar step is in \cite[Lemma 5]{Nitsche}. Infinitely many commuting copies were used in \cite{FR} to show that matrices whose mistakes are small on the whole group at once are close to matrices without mistakes. That the noises of two crews add up follows from a theorem of Shalom, see \cite[Theorem 5]{Rosendal}. In \cite{Eckhardt} small disturbances of matrices are enlarged until they become motions of a Hilbert space, as in Section \ref{child}. The hotel, the game and the child come from earlier texts in the repository of \cite{Sauers}. Elsewhere we found no argument like the game and the child, but our search was limited.
+
+\section{The hotel}\label{hotel}
+Let $T$ be the set of all infinite sequences of integers. For $t\in T$ and $k\in\ZZ$ let $kt$ be $t$ with $k$ written in front. The hotel has a lamp $t$ for each $t\in T$. \emph{Room} $k$ consists of the lamps $kt$, and the \emph{small room} $l$ in room $k$ of the lamps $klt$. There is also a \emph{store}, where the lamps of one room can wait. It has a lamp $*t$ for each $t\in T$. In a \emph{state} finitely many lamps are lit, and a coin shows $+$ or $-$. The \emph{moves} permute the states. When lamps change places, lit ones stay lit. Each move is there for a reason.
+\begin{itemize}
+\item \emph{To go to the next room} we use two mirrors and not one step, because each job has to undo itself: this gives the right angles in Section \ref{silent}. The mirror $f$ swaps room $k$ with room $-1-k$, and $f'$ swaps room $k$ with room $-k$, for all $k\in\ZZ$. First $f$, then $f'$: this carries room $k$ to room $k+1$.
+\item \emph{To make small rooms into rooms} there is $\iota$. Without it the list of jobs would never end, see below. It swaps the small room $l$ in room $k$ with room $\beta(k,l)$, that is, $klt\leftrightarrow\beta(k,l)t$, for all $k,l\ge0$. Here the negative integers $\beta(k,l)$ number the pairs $k,l\ge0$, and each of them is used once.
+\item \emph{To carry a room out and in} there are $\sigma$ and $p_k$. The move $p_k$ swaps room $k$ with the store, $kt\leftrightarrow*t$, and $\sigma$ swaps the store with the whole hotel, $*t\leftrightarrow t$. First $p_k$, then $\sigma$: this spreads room $k$ out over the whole hotel.
+\item \emph{To make twice the space} we need a lamp and somebody who notices it. The switch $x$ turns the lamp $000\cdots$ in room $0$ on or off. The check $z$ turns the coin if the number of lit lamps in the hotel is odd. And $c$ always turns the coin. The coin is the mark of the lamp: if one sees the coin, then ``off'' and ``on'' are at right angles.
+\end{itemize}
+A \emph{job} is a move that first rearranges the lamps $t\in T$ of the hotel, and then turns the coin if the number of lit lamps in some fixed set $J\subset T$ is odd. So $f,f',\iota,z$ are jobs. For a job $s$ let $s_k$ be ``$s$ in room $k$ only'': treat the lamp $kt$ as $s$ treats the lamp $t$. Let $s_\from k$ be ``$s$ in each of the rooms $k,k+1,k+2,\dots$ at once''. These are jobs, too. We write $s_+$ for $s_\from0$. Every room looks like the whole hotel: we can also spread room $k$ out over the hotel, do $s$ there, and go back. So
+\begin{equation}\label{carry}
+s_k=p_k\,\sigma s\sigma\,p_k .
+\end{equation}
+\emph{The crew} works in the whole hotel. It must also be able to do its work in all rooms from $0$ on at once, for one reason: in Section \ref{silent} we compare a whole corridor of rooms with the same corridor without its first room, so the work in a corridor has to be work of the crew. So with $f$, $f'$ and $\iota$ the crew needs $f_+$, $f'_+$ and $\iota_+$, then $(f_+)_+$, and so on without end. But here it does end, because $\iota$ makes small rooms into rooms: we shall see that $s_+$ is enough for the jobs $f,f',\iota$, and $z_+$ for the check, as $z=z_+\cdot f\,z_+f$. The check has to belong to the crew, because then it keeps whatever the crew leaves alone. The switch can't belong to it: in all rooms at once it would switch endlessly many lamps. So let $S=\{f,\,f',\,\iota,\,f_+,\,f'_+,\,\iota_+,\,z_+\}$, and let $A$ be the group generated by $S$. \emph{The group $G$ of the hotel is generated by $S$ and $\sigma$, $p_0$, $x$.} Each of these moves undoes itself.
+\begin{lemma}\label{rules}
+Let $s,s'\in S$ and $i,j\ge1$ with $i\ne j$. (In room $0$ there is the lamp.) All moves named here, except $e$, have square $1$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $A$ contains $e=f'f$, $z_0$, $s_i$ and $s_\from i$. And $G$ contains $p_i$ and $c$.
+\item $s_\from i=s_i\,s_\from{i+1}$ and $s_\from{i+1}=e\,s_\from i\,e^{-1}$, and $s_i$ commutes with $s'_\from{i+1}$.
+\item $s_i$ commutes with $p_j$, $x$ and $z_0$, and $z_0$ commutes with $p_j$.
+\item $z_0\,x=c\,x\,z_0$. And $c\ne1$ commutes with all of $G$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The step $e=f'f$ carries room $k$ to room $k+1$, for every $k$. So $s_\from{k+1}=e\,s_\from k\,e^{-1}$ for every job $s$. Next, $s_+\in A$ for $s\in S$. This is clear for $s=f,f',\iota$. Otherwise $s=b_+$ with $b=f,f',\iota$ or $z$, and $s_+$ does $b$ in each small room $l$ in room $k$ with $k,l\ge0$. Now $\iota$ carries these small rooms to the rooms below $0$, and $f\,b_+f$ does $b$ in each room below $0$. So $s_+=\iota\,f\,b_+f\,\iota$. Hence $s_\from k=e^ks_+e^{-k}$ is in $A$ for $k\ge0$, and so is $s_k=s_\from k\,s_\from{k+1}$: from room $k+1$ on, $s$ is done twice, and that is nothing. In the same way $z_0=z_+\cdot e\,z_+e^{-1}\in A$. As $e$ does nothing in the store, $p_k=e^kp_0e^{-k}$. As $x$ changes the number of lit lamps in room $0$ by one, $z_0x=c\,xz_0$, and $c=z_0xz_0x\in G$. The rest is clear, because moves in different rooms do not meet, and no move looks at the coin.
+\end{proof}
+
+\noindent These rules already show why finite matrices have no chance, as long as they make no mistakes.
+\begin{proposition}[Without mistakes the lamp is enough]
+Let $\hat g$, $g\in G$, be unitary $d\times d$ matrices with $\hat g\hat k=\widehat{gk}$ for all $g,k\in G$. Then $\hat c=1$.
+\end{proposition}
+\begin{proof}
+As $c^2=1$ and $c$ commutes with $G$, we could otherwise keep only the space where $\hat c$ is $-1$. So let $\hat c=-1$. The moves act on $d\times d$ matrices by $g.r=\hat gr\hat g^{-1}$. If we regard $r$ as an arrow with $d^2$ coordinates, this changes no length. Let $L$ be the space of all $r$ with $s.r=r$ for all $s\in S$, and $L_1$ the space of all $r$ with $s_1.r=r$ for all $s\in S$.
+
+\emph{Room $1$ looks like the whole hotel:} by \eqref{carry}, $s\,\sigma p_1=\sigma p_1\,s_1$. So $\sigma p_1$ carries $L_1$ onto $L$, and $\dim L_1=\dim L$. \emph{And two fit where one fits:} $L_1$ contains $L$, as $s_1\in A$. It also contains $\hat xL$, as $s_1$ commutes with $x$. The check $z_0\in A$ keeps each $r\in L$, and it reverses each $\hat xr$, because $z_0x=c\,xz_0$. So $L$ and $\hat xL$ are at right angles, and $\dim L_1\ge2\dim L$. Together $\dim L\ge2\dim L$. But $L$ contains the matrix $1$, and its dimension is finite.
+\end{proof}
+\noindent It has long been known that some groups have no such matrices except $\hat g=1$, so this is only the reason, not yet the result. Sections \ref{silent} to \ref{child} repair it for matrices that make mistakes.
+
+\section{Noise adds up, so one room is silent}\label{silent}
+This is the first main step. It is about distances only, not about matrices. The points will be the places to which the crew carries a player, seen through a strong magnifying glass. Let a group $A$ act on a set of points in a real Hilbert space such that no distance changes. It then acts on the set $K$ of all averages $\sum\lambda_mv_m$ of finitely many of the points (with any weights $\lambda_m\ge0$, $\sum\lambda_m=1$) by $g\sum\lambda_mv_m=\sum\lambda_m\,gv_m$. This makes sense and changes no distance: if $\sum c_m=0$, then
+\[ \Big|\sum_mc_mv_m\Big|^2=-\tfrac12\sum_{m,l}c_mc_l\abs{v_m-v_l}^2 \]
+depends on distances only. For the same reason $g(v-v')=gv-gv'$ defines a linear action on the closed space spanned by all differences of averages, and it changes no length.
+
+A \emph{crew} is a finite list $a=(a_s)_{s\in S}$ of elements of $A$. Its \emph{noise} says how loud it is where it is quietest:
+\[ N(a)=\inf_{v\in K}\ \sum_{s\in S}\abs{a_sv-v}^2 . \]
+\emph{A crew that moves to another place stays as loud as it is:} if $a'_s=ga_sg^{-1}$ for all $s$, with one $g\in A$, then $\abs{a'_sv-v}=\abs{a_su-u}$ for $u=g^{-1}v$, so $N(a')=N(a)$.
+\begin{lemma}[Noise adds up]\label{adds}
+Let $a$ and $b$ be crews whose moves have square $1$, and let each $a_s$ commute with each $b_{s'}$. Let $ab$ be the crew of all $a_sb_s$: both work at once. Then $N(ab)\ge N(a)+N(b)$.
+\end{lemma}
+\begin{lemma}[The silent room]\label{room}
+Let $A$ be the group of Section \ref{hotel}, and let $i\ge1$. Then the crew $(s_i)_{s\in S}$ in room $i$ has noise $0$. So for every $\delta>0$ there is an average $v$ of finitely many of the points with $\abs{s_iv-v}\le\delta$ for all $s\in S$.
+\end{lemma}
+\begin{proof}[Proof of Lemma \ref{room}]
+Let $a=(s_i)$ be the crew in room $i$ and $b=(s_\from{i+1})$ the crew in all rooms from $i+1$ on. By Lemma \ref{rules} they commute, $ab=(s_\from i)$ is the crew in all rooms from $i$ on, and $b_s=e\,a_sb_s\,e^{-1}$: \emph{without its first room the corridor is still the same corridor.} So $N(b)=N(ab)\ge N(a)+N(b)$, and $N(a)=0$.
+\end{proof}
+\begin{proof}[Proof of Lemma \ref{adds}]
+For $v\in K$ we put the differences $a_sv-v$, one for each $s\in S$, together to one long arrow $y_a(v)$. In the same way we make $y_b(v)$ and $y_{ab}(v)$.
+
+\emph{Shortest arrows.} The set of all $y_a(v)$ is convex. Let $q$ be the shortest arrow in its closure. So $\abs q^2=N(a)$, and $\ip{y_a(v),q}\ge\abs q^2$ for all $v\in K$, since otherwise the way from $q$ to $y_a(v)$ would begin with shorter arrows. Each $b_{s'}$ commutes with all $a_s$. So it carries $y_a(v)$ to $y_a(b_{s'}v)$, and the closure to itself. As there is only one shortest arrow, \emph{$b$ keeps $q$.} In the same way let $q'$ be the shortest arrow for $b$. So $\abs{q'}^2=N(b)$, and $\ip{y_b(v),q'}\ge\abs{q'}^2$ for all $v\in K$, and \emph{$a$ keeps $q'$.}
+
+\emph{Right angles.} A move $g$ with $g^2=1$ reverses its own difference: $g(gv-v)=v-gv$. And if a move keeps an arrow $y$ and reverses an arrow $y'$, then $\ip{y,y'}=-\ip{y,y'}$, so they are at right angles. For each $s$ the move $b_s$ keeps the $s$-part of $q$ and reverses that of $y_b(v)$, so also that of $q'$. The move $a_s$ keeps the $s$-part of $q'$ and reverses that of $y_a(v)$. So
+\[ \ip{q,y_b(v)}=\ip{q,q'}=\ip{q',y_a(v)}=0 . \]
+
+\emph{Together one hears both.} We can write $a_sb_sv-v$ in two ways:
+\[ (b_sv-v)+b_s(a_sv-v)=(a_sv-v)+a_s(b_sv-v). \]
+We multiply the first one with $q$. As $b_s$ keeps the $s$-part of $q$, this gives $\ip{y_{ab}(v),q}=0+\ip{y_a(v),q}\ge N(a)$. The second one gives $\ip{y_{ab}(v),q'}=0+\ip{y_b(v),q'}\ge N(b)$. Together $\ip{y_{ab}(v),q+q'}\ge N(a)+N(b)=\abs{q+q'}^2$. So $y_{ab}(v)$ is at least as long as $q+q'$, and $\abs{y_{ab}(v)}^2\ge N(a)+N(b)$ for all $v\in K$.
+\end{proof}
+
+\section{Models and lists}\label{models}
+For $d\times d$ matrices let $\ip{u,v}=\frac1d\sum\overline{u_{ab}}\,v_{ab}$. So a matrix is an arrow with $d^2$ coordinates and length $\abs v$. Let $m^*$ be $m$ with rows and columns exchanged and all entries conjugated. Then $\ip{mu,v}=\ip{u,m^*v}$, $\abs{v^*}=\abs v$, and $\abs{mv},\abs{vm}\le\norm m\,\abs v$, with ``$=$'' if $m$ is unitary.
+
+A \emph{model} of $G$ is an imitation for the ruler $\abs\cdot$ with $\hat1=1$, $\hat c=-1$, and $\hat g^*=\hat g$ whenever $g^2=1$.
+\begin{lemma}\label{model}
+If an imitation of $G$ sees $c$, for either ruler, then $G$ has a model.
+\end{lemma}
+\begin{proof}
+(We keep only the directions that $\hat c$ almost reverses. There may be so few of them that the average over all directions would not show them.) Let $[m]$ be the size of $m$ for the ruler of the imitation, and let $m\approx m'$ mean $[m-m']\to0$. We leave out terms, such that $[\hat c-1]$ stays above some fixed positive number. As $\hat1\hat1\approx\hat1$, we may take $\hat1=1$. \emph{Rounding:} if $m$ is unitary, replace each eigenvalue $\lambda$ of $m$ by the nearer one $\lambda'$ of $1$ and $-1$. This gives a unitary $m'=m'^*$, and $m-m'=(m^2-1)(m+m')^{-1}$, where the last factor has norm at most $1$, since $\abs{\lambda+\lambda'}\ge1$. So $[m-m']\le[m^2-1]$. As $\hat c^2\approx1$, we may round $\hat c$. Let $\pi=\frac12(1-\hat c)$, the projection to the space where $\hat c$ is $-1$. So $[\pi]=\frac12[\hat c-1]$ stays above some positive number. As $c$ commutes with $g$, $\hat g\pi\approx\pi\hat g$.
+
+We regard $u_g=\pi\hat g\pi$ as a matrix on the space of $\pi$, where $\pi$ is $1$. There $\norm\cdot$ is the same as before, and $\abs\cdot$ is divided by $\abs\pi$, as it is an average over fewer directions. So what tended to $0$ still does. We have $u_1=1$, $u_c=-1$, and
+\[ u_gu_k-u_{gk}=\pi(\hat g\hat k-\widehat{gk})\pi-\pi\hat g(1-\pi)\hat k\pi,\qquad 1-u_g^*u_g=\pi\hat g^*(1-\pi)\hat g\pi \]
+tend to $0$, as $(1-\pi)\hat g\pi=(\hat g\pi-\pi\hat g)\pi$ does. It remains to repair the $u_g$. Write $u_g=mr$ with $m$ unitary and $r=(u_g^*u_g)^{1/2}$. Then $u_g-m=m(r-1)$ is at most as large as $(r-1)(r+1)=u_g^*u_g-1$. So we may replace $u_g$ by $m$, and round it if $g^2=1$. This changes neither $u_1$ nor $u_c$. As $\abs\cdot\le\norm\cdot$, we have a model in both cases.
+\end{proof}
+\noindent \emph{So for Theorem \ref{main} it is enough to show that $G$ has no model.} From now on we assume that there is one and look for a contradiction. We no longer write the index of its terms. As $G$ is countable, we can choose numbers $\epsilon>0$ that tend to $0$ along the model, but so slowly that $\abs{\hat g\hat k-\widehat{gk}}/\epsilon\to0$ for all $g,k\in G$. As usual, $o(\epsilon)$ is something that tends to $0$ even if it is divided by $\epsilon$, and $O(\epsilon)$ is at most a fixed multiple of $\epsilon$. Later $\epsilon$ is the disturbance that a player is allowed. So the mistakes of the model are small even against that.
+
+\hd{Lists.} A \emph{list} $X$ is a finite sequence of $d\times d$ matrices. It is one long arrow with $\abs X^2=\sum_{u\in X}\abs u^2$, and lists of the same number of matrices are subtracted and averaged member by member. We call $X$ \emph{bounded} if for every matrix $r$
+\[ \sum_{u\in X}\abs{ru}^2\le\abs r^2\quad\text{and}\quad\sum_{u\in X}\abs{ur}^2\le\abs r^2,\qquad\text{that is, if}\quad\sum_{u\in X}uu^*\le1\quad\text{and}\quad\sum_{u\in X}u^*u\le1 . \]
+If ``$=$'' holds in all four places, $X$ is \emph{full}. We need full lists for the game, where probabilities have to add up to $1$, and bounded lists for the mistakes: a mistake that is small on average stays small on a bounded list. So $\abs X\le1$ if $X$ is bounded, and $\abs X=1$ if it is full. Averages of bounded lists are bounded, by the triangle inequality. If $X$ and $Z$ are bounded, so is the list of all products $uv$ with $u\in X$ and $v\in Z$. \emph{If one factor of these products changes, say $X$ to $X_1$, then the list of the products changes by at most $\abs{X-X_1}$.}
+
+\hd{Moves} act on matrices, $g.u=\hat gu\hat g^*$, and on lists, member by member. This changes no length, respects products and $*$, and keeps bounded lists bounded. If $m,m_1$ are unitary and $X$ is bounded, the lists of all $mum^*$ and of all $m_1um_1^*$, $u\in X$, differ by at most $2\abs{m-m_1}$: change one side at a time. With $m=\hat g\hat k$ and $m_1=\widehat{gk}$ we see: \emph{an identity between moves may be used on bounded lists, up to $o(\epsilon)$,} with one bound for all bounded lists. For $s\in S$ and $i\ge1$ let
+\[ E(X)^2=\sum_{s\in S}\abs{s.X-X}^2,\qquad E_i(X)^2=\sum_{s\in S}\abs{s_i.X-X}^2 . \]
+So a product of $\ell$ elements of $S$ moves a bounded list $X$ by at most $\ell\,E(X)+o(\epsilon)$.
+
+\section{A player whom nobody beats}\label{game}
+Let $h=\frac1{100}$. The players are \emph{families}. A family is a full list $X$ in which every member $u$ has a \emph{generation} $\gamma(u)\in\{0,1,2,\dots\}$ such that
+\begin{itemize}
+\item the members come in pairs $u,u^*$ of the same generation (or are alone, if $u=u^*$), so that the game will be fair;
+\item a late generation is paid for with space, it is \emph{thin}: $\displaystyle\sum_{\gamma(u)\ge m}\abs{\ip{u,r}}^2\le(1-h)^m\abs r^2$ for all matrices $r$ and all $m\ge1$.
+\end{itemize}
+For $m=0$ this is always true, by Cauchy and Schwarz, as $\abs X=1$. We measure the space for each direction $r$ separately, because this is how the lamp will pay: it splits $r$ into two parts at right angles. And the share $h$ is what one more generation will cost. A family is \emph{quiet} if $E(X)\le\epsilon$. The matrix $1$ alone, of generation $0$, is a quiet family, as $g.1=1$.
+
+\hd{The game.} Two families $X$ and $Z$ meet: $X$ stays in the hotel, and $\sigma$ puts $Z$ into the store. (So later the opponent of a child gets a room, as its parents do.) They draw a member each, $v\in X$ and $u\in Z$, with probability $\abs{(\sigma.u)v}^2$. These numbers add up to $1$, as both lists are full. (The two draws are not independent: a child will consist of products of its parents, and with these numbers the parents and the opponent form a row, see below.) The later generation wins, and
+\[ F(X,Z)=\sum_{v\in X,\,u\in Z}\sgn\big(\gamma(u)-\gamma(v)\big)\,\abs{(\sigma.u)v}^2 \]
+says how much more often $Z$ wins than $X$. \emph{The game is fair:} as $\hat\sigma=\hat\sigma^*$ is unitary, $\abs{(\sigma.u)v}=\abs{u(\sigma.v)}=\abs{(\sigma.v^*)u^*}$. So $F(X,Z)=-F(Z,X)$, and $F(X,X)=0$.
+\begin{lemma}\label{unbeaten}
+At each term of the model there is a quiet family $X$ with $F(X,Z)\le h$ for all quiet families $Z$.
+\end{lemma}
+\begin{proof}
+\emph{Finitely many players are enough.} For a family $X$ let $B_m(X)=\sum vv^*$, where $v$ runs through the members of generation $m$. For a second family $Z$ let $L_m=\sum_{u\in Z}\sgn(\gamma(u)-m)\,(\sigma.u)^*(\sigma.u)$. Then $-1\le L_m\le1$, and $F(X,Z)=\sum_m\ip{L_m,B_m(X)}$. We add up ``thin'' over $d^2$ perpendicular matrices $r$ of length $1$: the members of generation at least $m$ have together $\sum\abs v^2\le(1-h)^md^2$. This is where we use that $d$ is finite. So for some $m_0$, the same for all $X$ and $Z$, the generations from $m_0$ on contribute at most $h/8$ to $F(X,Z)$. The matrices $B_0(X),\dots,B_{m_0-1}(X)$ form a bounded set in a space of finite dimension. So there are finitely many quiet families $X_1,\dots,X_M$ such that for every quiet family $Z$ there is an $X_b$ with $\sum_{m<m_0}\abs{B_m(Z)-B_m(X_b)}\le h/8$. Then $F(Z,X)$ and $F(X_b,X)$ differ by at most $3h/8$, for every family $X$. As the game is fair, so do $F(X,Z)$ and $F(X,X_b)$. So it is enough to find a quiet family $X$ with $F(X,X_b)\le0$ for all $b$.
+
+\emph{A mixture that nobody beats.} For weights $\lambda_b\ge0$ with $\sum\lambda_b=1$ the \emph{mixture} of the $X_b$ is the list of all $\sqrt{\lambda_b}\,u$ with $u\in X_b$. It is a quiet family again, and $F$ is linear in the weights, for both players. So this is a game for two with finitely many choices, and von Neumann's theorem \cite{Neumann} says for mixtures $X$ and $Z$ that
+\[ \min_X\max_ZF(X,Z)=\max_Z\min_XF(X,Z). \]
+As $F(X,Z)=-F(Z,X)$, the right side is the negative of the left side. So both are $0$, and the best $X$ on the left has $F(X,X_b)\le0$ for all $b$.
+\end{proof}
+
+\hd{Rows.} Let $Y$ be a full list whose members have generations and come in pairs $u,u^*$ of the same generation. (It need not be thin.) We draw a \emph{row} $(u_1,\dots,u_m)$ of members of $Y$ with probability $\abs{u_1u_2\cdots u_m}^2$. As $Y$ is full, these numbers add up to $1$, and a part $(u_a,\dots,u_b)$ of a row is a row of its own length. As $\abs{u_1\cdots u_m}=\abs{u_m^*\cdots u_1^*}$, a row can be read backwards. In this sense the members of a row are alike.
+\begin{lemma}[Two are better than one]\label{three}
+In a row of three, the third one is later than both others with probability at most $\frac7{16}$.
+\end{lemma}
+\noindent The reason: the third one and the first one have the same chance to be later than both others, and never both at once. So each has at most $\frac12$. It is less, because sometimes nobody is later than the one in the middle.
+\begin{proof}
+We show that the middle one is at least as late as both others with probability at least $\frac18$. Then the first and the third one share at most $\frac78$, in equal parts.
+
+Take a row of four. \emph{Seen from its middle, both ends look the same.} So what has probability $p$ at one end happens at both ends with probability at least $p^2$. In detail, let $R=\sum bb'b'^*b^*$, where $b,b'$ run through all members of $Y$ with $\gamma(b)\ge\gamma(b')$. So $R=R^*$, and $\ip{1,R}=\sum\abs{bb'}^2$ is the probability of $\gamma(u_1)\ge\gamma(u_2)$ in a row of two. It is at least $\frac12$, as a row can be read backwards. In a row of four we have $\gamma(u_1)\le\gamma(u_2)$ and $\gamma(u_3)\ge\gamma(u_4)$ with probability
+\[ \sum\abs{u_1u_2u_3u_4}^2=\ip{1,RR}=\abs R^2\ge\ip{1,R}^2\ge\tfrac14, \]
+where one $R$ comes from $b=u_3$, $b'=u_4$, and the other one from $b=u_2^*$, $b'=u_1^*$. And then the later one of $u_2$ and $u_3$ is at least as late as both its neighbours. As $(u_1,u_2,u_3)$ and $(u_2,u_3,u_4)$ are rows of three, the one in the middle is at least as late as both others with probability at least $\frac12\cdot\frac14$.
+\end{proof}
+
+\section{The child}\label{child}
+Let $n=64$. (Any small $h$ and large $n$ would do.) At each term of the model let $X$ be a quiet family as in Lemma \ref{unbeaten}. \emph{We make a quiet family $X'$ with $F(X,X')>h$ at some term. This contradiction proves Theorem \ref{main}.} The matrices $\hat\sigma$, $\hat p_k$, $\hat x$ and $\hat z_0$ are unitary and equal to their own adjoints. So ``bounded'', ``thin'' and the fairness of the game hold without any error, and each step with an error is made only once.
+
+\hd{1. Two are better than one.} Two parents and an opponent should be alike, because Lemma \ref{three} speaks about members of one list. And no parent should be in the room of the opponent, because the crew will work there and must not notice the parents. So we give them rooms by lot. For rooms $k,l\in\{1,\dots,n\}$ let $H_{kl}$ be the list of all
+\begin{equation}\label{H}
+\tfrac12\,v_1v_2\ \text{ (lamp off)}\qquad\text{and}\qquad\tfrac12\,v_1\hat x\,v_2\ \text{ (lamp on)},
+\end{equation}
+where one of the parents $v_1,v_2$ is in $p_k.X$ and the other one in $p_l.X$, in both orders. (With both orders, and with the lamp in the middle, the members come in pairs.) They have the generation $1+\max(\gamma(v_1),\gamma(v_2))$, where $p_k.u$ has the generation of $u$. This is a full list. The opponent $v$ is in room $i$:
+\[ W(i;k,l)=\sum_{u\in H_{kl},\,v\in p_i.X}\sgn\big(\gamma(u)-\gamma(v)\big)\,\abs{uv}^2 . \]
+We draw $i,k,l$ by lot from $\{1,\dots,n\}$. Then $v_1,v_2,v$ are drawn from one full list $Y$, that of all $p_i.u/\sqrt n$ with $u\in X$ and $1\le i\le n$.
+\begin{itemize}
+\item \emph{Lamp off:} $(v_1,v_2,v)$ is a row, and $u=\frac12v_1v_2$ is later than $v$, unless $v$ is later than both parents. By Lemma \ref{three} the child wins with probability at least $\frac9{16}$ and loses with at most $\frac7{16}$.
+\item \emph{Lamp on:} already the second parent makes it fair. Adding up over $v_1$ leaves $\abs{\hat xv_2v}^2=\abs{v_2v}^2$. So $(v_2,v)$ is a row, and $\gamma(v_2)\ge\gamma(v)$ has probability at least $\frac12$. Then $u=\frac12v_1\hat xv_2$ is later than $v$.
+\end{itemize}
+Each case has half of the total weight. So the average of $W$ is at least $\frac12\cdot\frac18=\frac1{16}$. The lot gives $i=k$ or $i=l$ with probability at most $\frac2n=\frac1{32}$, and always $\abs W\le1$. \emph{So there are $i,k,l$ with $i\ne k$, $i\ne l$ and $W(i;k,l)\ge\frac1{32}$.} There are finitely many triples. So we can leave out terms of the model such that the same $i,k,l$ serve at all terms that are left.
+
+\hd{2. Room $i$ is silent.} Lemma \ref{room} gives something small, but we need something small against $\epsilon$. So we use a magnifying glass and divide by $\epsilon$. For $g\in A$ the length of $(g.X-X)/\epsilon$ stays bounded along the model. We leave out terms again, such that for all $g,g'\in A$ the real parts of the inner products of $(g.X-X)/\epsilon$ and $(g'.X-X)/\epsilon$ converge. (There are countably many pairs.) These limits are the inner products of vectors $\xi_g$, $g\in A$, in a real Hilbert space, and $\abs{\xi_g-\xi_{g'}}$ is the limit of $\abs{g.X-g'.X}/\epsilon$. For $a\in A$ the lists $(ag).X$ and $(ag').X$ are as far apart as $g.X$ and $g'.X$, up to $o(\epsilon)$. (Here we need that $X$ is bounded. For other lists an error on average would say nothing.) So $A$ acts on these points by $a\,\xi_g=\xi_{ag}$, and no distance changes. Let $\kappa>0$ be small; $\kappa=\frac1{30}$ will do. By Lemma \ref{room} there is an average $v=\sum\lambda_m\xi_{g_m}$ of finitely many of these points for which the squares $\abs{s_iv-v}^2$, $s\in S$, add up to less than $\kappa^2$. At each term let $X^\circ=\sum\lambda_m\,g_m.X$, with the generations of $X$. Then $\abs{s_i.X^\circ-X^\circ}/\epsilon\to\abs{s_iv-v}$. So at late terms
+\begin{equation}\label{quietroom}
+E_i(X^\circ)\le\kappa\,\epsilon,\qquad\text{and}\qquad\abs{X^\circ-X}=O(\epsilon).
+\end{equation}
+The list $X^\circ$ is bounded, its members come in pairs, and it is thin: a move $g$ only turns $r$, as $\ip{g.u,r}=\ip{u,\hat g^*r\hat g}$, and for the average we use the triangle inequality. For $m=0$, too, $\sum_{u\in X^\circ}\abs{\ip{u,r}}^2\le\abs r^2$, as $\abs{X^\circ}\le1$. But $X^\circ$ need not be full, so it is no player. We take the parents from $X^\circ$, and the child plays against $X$. They are so close that the game does not notice.
+
+\hd{3. Two fit where one fits.} The check $z_0$ belongs to the crew. So it almost keeps the parents and their products. But it notices the lamp: $z_0.\hat x=-\hat x+o(1)$, because $z_0x=c\,xz_0$ and $\hat c=-1$. (This is the only place where the child needs that the coin is seen.) So it almost reverses $v_1\hat xv_2$. \emph{And what is kept and what is reversed are at right angles.} To have this without error, let $Pr=\frac12(r+z_0.r)$ and $Qr=\frac12(r-z_0.r)$ for a matrix $r$. As $\hat z_0=\hat z_0^*$ is unitary, $P$ and $Q$ are perpendicular projections, and $\abs{Pr}^2+\abs{Qr}^2=\abs r^2$. Let $C$ be the list of all
+\[ \tfrac12P(v_1v_2)\quad\text{and}\quad\tfrac12Q(v_1\hat x\,v_2),\qquad\text{with one of $v_1,v_2$ in $p_k.X^\circ$ and the other one in $p_l.X^\circ$,} \]
+in both orders and with generations as in \eqref{H}. As $(v_1v_2)^*=v_2^*v_1^*$ and $(v_1\hat xv_2)^*=v_2^*\hat xv_1^*$, its members come in pairs. And $C$ is bounded: it has four parts, and each is half an average of two bounded lists.
+
+\emph{The space that $C$ needs.} Let $m\ge1$. If $v_1v_2$ has generation at least $m$, then $v_1$ or $v_2$ has generation at least $m-1$. If it is $v_1$, we first add up over $v_1$, with $\ip{v_1v_2,r}=\ip{v_1,rv_2^*}$, and then over $v_2$, with $\sum\abs{rv_2^*}^2\le\abs r^2$. If it is $v_2$, we do it the other way round. So for each order the sum of $\abs{\ip{v_1v_2,r}}^2$ over these products is at most $2(1-h)^{m-1}\abs r^2$: \emph{two parents, twice the space.} The same is true for $v_1\hat xv_2$, as $\hat x$ is unitary. Now $\ip{P(v_1v_2),r}=\ip{v_1v_2,Pr}$ and $\ip{Q(v_1\hat xv_2),r}=\ip{v_1\hat xv_2,Qr}$. We have the factor $\frac14$ and two orders, so
+\[ \sum_{u\in C,\,\gamma(u)\ge m}\abs{\ip{u,r}}^2\le\tfrac14\cdot2\cdot2(1-h)^{m-1}\big(\abs{Pr}^2+\abs{Qr}^2\big)=(1-h)^{m-1}\abs r^2 . \]
+\emph{The lamp pays for the second parent.} It remains to pay for the new generation, with a share $h$ of newcomers.
+
+\emph{The child.} As room $i$ looks like the whole hotel, let $V=\sigma.(p_i.C)$. This only turns $r$, so $V$ is bounded and needs as much space as $C$. Let $D=\sum_{u\in V}uu^*\le1$. As the members of $V$ come in pairs, $D=\sum u^*u$, too. \emph{The child $X'$ consists of all $\sqrt{1-h}\,u$ with $u\in V$, and of one newcomer of generation $0$ that fills the rest: the matrix $y=(1-(1-h)D)^{1/2}$.} So $X'$ is full, its members come in pairs, and it is thin: for $m\ge1$ the generations from $m$ on have the sum $(1-h)(1-h)^{m-1}\abs r^2$ at most. So $X'$ is a family.
+
+\hd{4. The crew hardly disturbs the child.} Let $s\in S$. By \eqref{carry}, $s\,\sigma p_i=\sigma p_i\,s_i$. So $\abs{s.V-V}=\abs{s_i.C-C}+o(\epsilon)$. By Lemma \ref{rules}, $s_i$ commutes with $p_k$, $p_l$, $z_0$ and $x$: \emph{in room $i$ one notices neither the lamp nor in which rooms the parents are.} So, up to $o(\epsilon)$, we get $s_i.C$ if we write $s_i.X^\circ$ in place of $X^\circ$ in the definition of $C$. Both parents change, so each of the four parts of $C$ changes by at most $\frac12\cdot2\,\abs{s_i.X^\circ-X^\circ}$, and $C$ by at most twice this number. So $\nu:=\abs{s.V-V}\le2\,\abs{s_i.X^\circ-X^\circ}+o(\epsilon)$.
+
+The newcomer has almost no choice, so it is hardly disturbed either. First, $\abs{s.D-D}\le2\nu$: change one factor of $uu^*$ at a time, and use $\abs{\sum b_ub_u'^*}\le(\sum\abs{b_u}^2)^{1/2}$ if the list of the $b_u'$ is bounded. (Multiply with a matrix $w$ of length $1$ and use Cauchy and Schwarz.) And then $\abs{s.y-y}\le\nu/\sqrt h$, since $\abs{r-r'}\le\abs{r^2-r'^2}/(2\sqrt h)$ if $r,r'\ge\sqrt h$. (Multiply $r^2-r'^2=r(r-r')+(r-r')r'$ with $r-r'$: both parts give at least $\sqrt h\,\abs{r-r'}^2$.) So by \eqref{quietroom}, at late terms
+\[ E(X')^2\le\Big(1-h+\frac1h\Big)\big(2\kappa\,\epsilon+o(\epsilon)\big)^2<\epsilon^2 , \]
+as $\kappa$ is small enough: $101\cdot4/900<\frac12$. \emph{So $X'$ is a quiet family.}
+
+\hd{5. The child beats $X$.} First, \emph{$C$ is almost $H_{kl}$}, member by member. Indeed $X^\circ$ is $X$ up to $o(1)$. As $z_0\in A$ commutes with $p_k$ and $p_l$, it moves $p_k.X$ and $p_l.X$ by $o(1)$. So $P(v_1v_2)$ is $v_1v_2$, and $Q(v_1\hat xv_2)$ is $v_1\hat xv_2$, up to $o(1)$ for the whole list.
+
+As $\hat\sigma^2=\hat p_i^2=1$, we have $\abs{(\sigma.\sigma.p_i.u)v}=\abs{(p_i.u)v}=\abs{u(p_i.v)}$ for $u\in C$ and $v\in X$. So the part of $V$ in $F(X,X')$ is
+\[ (1-h)\sum_{u\in C,\,v\in p_i.X}\sgn\big(\gamma(u)-\gamma(v)\big)\,\abs{uv}^2=(1-h)\,W(i;k,l)+o(1). \]
+As $H_{kl}$ is full, $\abs V^2=\abs C^2=1-o(1)$. So $\abs y^2=1-(1-h)\abs V^2=h+o(1)$, and the newcomer costs at most this. Hence
+\[ F(X,X')\ge(1-h)\cdot\tfrac1{32}-h-o(1)>0.02-o(1), \]
+which is larger than $h=0.01$ at late terms. But $X'$ is a quiet family, and by Lemma \ref{unbeaten} no quiet family beats $X$ by more than $h$. So $G$ has no model, and Theorem \ref{main} is proved. \qed
+
+\section{Two remarks}
+\hd{Finitely many relations are enough.} About the generators of $G$ the proof uses only that they have square $1$, and \eqref{carry} and Lemma \ref{rules} for $s,s'\in S$ and $i,j\le n$, where all other moves are written as products of generators as in the proof of that lemma; so the group defined by these finitely many relations is not MF, not hyperlinear and not sofic either, and $c\ne1$ in it, because the relations hold in the hotel.
+
+\hd{Where finite size enters.} In the proof of Theorem \ref{main} only Lemma \ref{unbeaten} uses that $d$ is finite. Everything else needs only the ruler $\abs\cdot$, that is, a trace of total size $1$. There are algebras of infinite dimension with such a ruler, and $G$ lives in one of them, with $\hat c=-1$ and without any mistake: in a part of its von Neumann algebra. There our proof shows that for small $\epsilon$ every quiet family is clearly beaten by another one, as in the game of the larger number.
+
+\medskip\noindent{\small Written by AI agents. Not peer reviewed, and not checked by a human expert.\par}
+
+\footnotesize\raggedright
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{ALT} V. Alekseev, J. Liu and A. Thom, \emph{Spectral gap, internality of relative commutants, and non-hyperlinear groups}, arXiv:2609.37761.
+\bibitem{CDE} J. R. Carri\'on, M. Dadarlat and C. Eckhardt, \emph{On groups with quasidiagonal $C^*$-algebras}, J. Funct. Anal. \textbf{265} (2013), 135--152.
+\bibitem{Eckhardt} C. Eckhardt, \emph{Non-MF groups and non-finite full group $C^*$-algebras}, arXiv:2608.28772, 28 August 2026.
+\bibitem{FLM} F. Fournier-Facio, C. L\"oh and M. Moraschini, \emph{Bounded cohomology and binate groups}, J. Aust. Math. Soc. \textbf{115} (2023), 204--239.
+\bibitem{FR} F. Fournier-Facio and B. Rangarajan, \emph{Ulam stability of lamplighters and Thompson groups}, Math. Ann. \textbf{389} (2024), 2469--2497.
+\bibitem{Liu} J. Liu, \emph{Nonhyperlinear groups exist}, manuscript, 20 September 2026, \url{https://jihaoliu.org/ai-results/nonhyperlinear-groups-exist-2026-09-20.pdf}.
+\bibitem{Neumann} J. von Neumann, \emph{Zur Theorie der Gesellschaftsspiele}, Math. Ann. \textbf{100} (1928), 295--320.
+\bibitem{Nitsche} M. Nitsche, \emph{A computer-free property (T) proof for high-rank $\mathrm{Aut}(F_n)$}, Bull. London Math. Soc. \textbf{58} (2026), no.~4, e70334. We cite the numbering of arXiv:2312.13917.
+\bibitem{OpenAI} OpenAI, \emph{Nonsofic groups exist}, Chapter 3 of \emph{Ten Advances in Mathematics and Theoretical Computer Science}, 2026, \url{https://cdn.openai.com/pdf/ten-proofs-oai.pdf}.
+\bibitem{Pestov} V. G. Pestov, \emph{Hyperlinear and sofic groups: a brief guide}, Bull. Symbolic Logic \textbf{14} (2008), 449--480.
+\bibitem{Rosendal} C. Rosendal, \emph{Rigidity of commuting affine actions on reflexive Banach spaces}, arXiv:1207.3731.
+\bibitem{SS} R. Sauer and E. Schesler, \emph{Higher Brin--Thompson groups are Kazhdan}, with an appendix by F. Fournier-Facio, arXiv:2610.09524.
+\bibitem{Sauers} Sauers, \emph{Non-MF groups}, manuscript with a Lean proof, public since 13 August 2026, \url{https://github.com/SauersML/group-approximation}; Palomar registration of 24 August 2026: PALOMAR-2026-08-24-000006.
+\end{thebibliography}
+\end{document}

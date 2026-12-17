@@ -1,0 +1,106 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=2cm,bottom=2cm,left=2.3cm,right=2.3cm,footskip=.9cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}\usetikzlibrary{decorations.pathreplacing}
+\newtheoremstyle{tight}{4pt plus 1pt}{4pt plus 1pt}{\itshape}{}{\bfseries}{.}{.5em}{}
+\theoremstyle{tight}\newtheorem*{theorem}{Theorem}
+\newcommand{\abs}[1]{\lvert #1\rvert}\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[1]{\langle #1\rangle}
+\newcommand{\rest}{\mathrm{r}}
+\makeatletter
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{1.1ex plus .4ex minus .2ex}{-.7em}{\normalfont\bfseries}}
+\makeatother
+\newcommand{\hd}[1]{\paragraph*{#1}}
+\setlength{\emergencystretch}{2em}
+\usepackage{enumitem}\setlist{itemsep=1pt,topsep=2pt,parsep=0pt,leftmargin=1.3em}
+\begin{document}
+\begin{center}\Large\bfseries The silent room\end{center}\vspace{-.4ex}
+
+\noindent On paper two arrows can be at right angles to each other, in a room three, in $d$ dimensions $d$, and never more. We visit a hotel with endlessly many rooms and try to copy its work with machines in $d$ dimensions. \emph{It cannot be done, not even with small mistakes, however large $d$ is:} the hotel would make larger bundles of arrows than fit in.
+
+\hd{1. The hotel.} Every lamp has an address, an endless list of whole numbers that are all $0$ from some place on, such as $4,-1,7,0,0,0,\dots$ If $t$ is an address, $kt$ is the address that starts with $k$ and goes on with $t$. All lamps $kt$ together are \emph{room $k$}. There is a room for every whole number $k$, also below $0$. Cross out the first number, and room $k$ has the lamps $t$: \emph{every room looks like the whole hotel.} In the same way the lamps $klt$ are the \emph{small room} $l$ inside room $k$. Behind the hotel is a store with as many lamps again. Finitely many lamps are lit, and a coin lies on the desk.
+
+A \emph{move} changes lamps or the coin. For moves $g$ and $g'$ let $gg'$ be: first $g'$, then $g$. Let $1$ be ``do nothing'', and let $g^{-1}$ undo $g$. A minus sign in front of a move means: and turn the coin, too. There are four \emph{jobs}. If rooms change places, all their lamps go along, and lit ones stay lit.
+\begin{itemize}
+\item $f$ is a mirror: it swaps room $k$ with room $-1-k$. And $f'$ is another mirror: it swaps room $k$ with room $-k$.
+\item $z$ counts the lit lamps in the room before room $0$, which is room $-1$. If the number is odd, it turns the coin.
+\item $w$ swaps each small room $l$ inside room $k$, for $k,l\ge0$, with a room below $0$. Each room below $0$ gets exactly one partner.
+\end{itemize}
+For every move $s$ inside the hotel that switches no lamp let $s_0$ be ``do $s$ in room $0$ only'': treat the lamp $0t$ as $s$ treats the lamp $t$. Let $s_+$ be ``do $s$ in each of the rooms $0,1,2,\dots$ at once'', in the whole \emph{corridor}. For example, $z_0$ counts the lit lamps in the small room $-1$ of room $0$, and $z_+$ counts those in the small rooms $-1$ of the whole corridor together. The \emph{staff} $S$ consists of eight moves, $f,f',z,w$ and $f_+,f'_+,z_+,w_+$. Each of them, done twice, is nothing. The staff can do more than it seems, for every $s$ in $S$:
+\begin{itemize}
+\item \emph{The corridor.} If $s$ is one of the four jobs, $s_+$ is in $S$. But we also need $(s_+)_+$, that is, $s$ in all small rooms $l$ inside $k$ with $k,l\ge0$. Now $w$ brings them to the rooms below $0$, and $f$ brings these to the corridor, and everything else out of it. So $(s_+)_+=w\,f\,s_+f\,w$.
+\item \emph{The rest.} Two mirrors make a step: $\tau=f'f$ carries each room $k$ to room $k+1$. So $s_\rest=\tau s_+\tau^{-1}$ is ``do $s$ in each of the rooms $1,2,3,\dots$''
+\item \emph{Room $0$.} $s_0=s_+s_\rest$, since in the rest $s$ is done twice, and that is nothing.
+\end{itemize}
+Two more moves. The switch $x$ turns one lamp in the room before room $0$ on or off, the lamp $-1,0,0,0,\dots$ And $m$ moves the whole hotel into room $0$, lamp $t$ to the place $0t$. The lamps of the store go to all other places, in the hotel and in the store, so that each place gets exactly one lamp. These ten letters obey the following \emph{rules}, for all $s,s'$ in $S$:
+\begin{itemize}
+\item[(1)] $s_+s_+=s_\rest s_\rest=s_0s_0=1$ and $s_0s'_\rest=s'_\rest s_0$: work in room $0$ and work in the rest do not meet.
+\item[(2)] $s_0x=xs_0$ and $s_0z=zs_0$: room $0$ does not notice what happens in the room before it. But $zx=-xz$, as the switch changes the count by one.
+\item[(3)] $ms=s_0m$: work first and then move into room $0$, or move in first and work there.
+\end{itemize}
+Here $s_+$, $s_\rest$ and $s_0$ are short words in the letters of $S$ and their inverses, as we have just seen.
+
+\hd{2. Machines.} An \emph{arrow} $a$ in $d$ dimensions is a list of $d$ numbers. By Pythagoras its length $\abs a$ is the root of the sum of their squares. Let $\ip{a,b}$ be the sum of the products of matching numbers. Then $\abs{a+b}^2=\abs a^2+2\ip{a,b}+\abs b^2$. So $\ip{a,b}=0$ means: $a$ and $b$ are at right angles. A $d\times d$ \emph{matrix} is a machine that turns arrows into arrows and respects sums and multiples. It is \emph{rigid} if it changes no length. Then it does not change $\ip{a,b}$ either, as this can be found from lengths. The minus sign now means: turn the arrow around.
+\begin{theorem}
+There is a number $D>0$ such that in no dimension $d$ there are ten rigid $d\times d$ matrices, one for each letter, that obey the rules up to $D$.
+\end{theorem}
+\noindent ``Up to $D$'' means: the two sides of a rule send no arrow of length $1$ to places more than $D$ apart. Suppose we have such matrices. We look for a contradiction if $D$ is small enough. How small it must be will not depend on $d$.
+
+\hd{3. Fair and quiet.} A $d\times d$ matrix $u$ is itself a list of $d^2$ numbers, so an arrow in $d^2$ dimensions. A word $g$ moves it to $g.u=gug^{-1}$. This is rigid, too: $g$ turns each column of $u$, and $g^{-1}$ does the same to the rows. For the same reason, if two words send no arrow of length $1$ to places more than $D$ apart, they send $u$ to places at most $2D\abs u$ apart, \emph{with the same $D$ for all $u$.} (It would not be enough to know that the mistakes are small on average.) Why these arrows? Because one of them, the matrix $1$, is moved by nobody: $g1g^{-1}=1$.
+
+A \emph{bundle} $Z$ is a finite list of such arrows $u_1,\dots,u_n$. It is one very long arrow, and $\abs Z^2=\abs{u_1}^2+\dots+\abs{u_n}^2$ is its \emph{size}. We move, add and average bundles member by member.
+\begin{itemize}
+\item $Z$ is \emph{fair} if $\abs{\lambda_1u_1+\dots+\lambda_nu_n}^2\le\lambda_1^2+\dots+\lambda_n^2$ for all numbers $\lambda_i$. So its members do not all point the same way: arrows of length $1$ at right angles are fair, two equal ones are not. Moved bundles and averages of fair bundles are fair, since an average is never longer than its longest part.
+\item \emph{A fair bundle has at most the size $d^2$.} Look at one of the $d^2$ coordinates, and let $\lambda_i$ be that coordinate of $u_i$. Then $L=\lambda_1^2+\dots+\lambda_n^2$ is that coordinate of $\lambda_1u_1+\dots+\lambda_nu_n$. So $L^2\le L$, and $L\le1$. Add up over all coordinates.
+\item $Z$ is \emph{quiet} if the squares of the eight lengths $\abs{s.Z-Z}$, $s$ in $S$, add up to at most $E^2$, where $E=e\abs Z$. We choose the small number $e$ later. So a word with $l$ letters of $S$ or their inverses moves $Z$ by at most $l\,E$.
+\end{itemize}
+The matrix $1$, divided by its length, is a fair quiet bundle of size $1$. If to every fair quiet bundle there were one more than $\frac32$ times as large, we could go on until the size is above $d^2$. So there is a fair quiet $Z$ for which this is not so. \emph{We shall make one from it all the same.}
+
+\begin{figure}[t]\centering
+\begin{tikzpicture}[x=1.12cm,y=1cm,font=\small]
+\foreach \k in {-2,...,6} \draw[line width=.6pt] (\k,0) rectangle (\k+1,.9);
+\fill[black!12] (0.03,0.03) rectangle (.97,.87);
+\foreach \k in {-2,...,6} \node at (\k+.5,.45) {\ifnum\k=0 \textbf{0}\else\ifnum\k=-1 \else$\k$\fi\fi};
+\node at (-2.4,.45) {$\cdots$};\node at (7.4,.45) {$\cdots$};
+\draw (-.5,.56) circle (.17);\draw[line width=1.2pt] (-.57,.33)--(-.43,.33);\draw (-.5,.73)--(-.5,.9);
+\node at (-.5,.15) {\scriptsize $-1$};
+\draw[decorate,decoration={brace,amplitude=5pt}] (0.02,1.02)--(7.6,1.02) node[midway,above=5pt] {the corridor: $s_+$};
+\draw[decorate,decoration={brace,mirror,amplitude=5pt}] (0.03,-.12)--(.97,-.12) node[midway,below=5pt] {room $0$: $s_0$};
+\draw[decorate,decoration={brace,mirror,amplitude=5pt}] (1.03,-.12)--(7.6,-.12) node[midway,below=5pt] {the rest: $s_{\mathrm r}$};
+\node[align=center] at (-1.45,-.52) {the lamp of $x$,\\[-2pt] counted by $z$};
+\end{tikzpicture}
+
+\smallskip
+{\small At its quietest, the corridor is at least as loud as room $0$ at its quietest and the rest at its quietest together.\\ And the rest, one step back, is a corridor again.}
+\caption{Why there is a silent room.}\label{pic}
+\end{figure}
+
+\hd{4. The silent room.} For a bundle $V$ let $V_+$ be the list of the eight differences $s_+.V-V$, one for each $s$ in $S$. This is \emph{the noise in the corridor}, and $\abs{V_+}^2$ says \emph{how loud} it is. In the same way $V_0$, with $s_0$, is the noise in room $0$, and $V_\rest$, with $s_\rest$, the noise in the rest. The idea is in the picture. If nothing went wrong, we could compare how loud each of them is at its quietest, each with its own bundle. For the corridor this would be at least as much as for room $0$ and for the rest together. But the rest is a corridor, too, one step back, so for these two it is the same. So nothing would be left for room $0$. With mistakes we do it in rounds.
+
+\emph{We look for a bundle $U$ with $\abs{U_0}^2\le\frac14E^2$, an average of moved copies $g.Z$ of $Z$.} Averages may have any weights: each part is at least $0$, and together they are $1$. We write $\approx$ if two things differ by as little as we like, compared with $E$; the last lines of 5 say why we may. The first round starts with $V=Z$.
+\begin{itemize}
+\item \emph{A noise that the rest keeps.} Take all averages of the arrows $g.V_0$, where $g$ is a product of at most $q$ moves $s_\rest$, with any $s$ in $S$ and also with none ($g=1$). Let $A$ be the shortest of them. If we go from $q$ to $q+1$, there is more choice, so $\abs A^2$ goes down like a staircase, but never below $0$. So there is a $q$ after which the next step down is as low as we like. Now the middle between $A$ and $s_\rest.A$ is an average for $q+1$, so it is hardly shorter than $A$. But the middle of two arrows of the same length is clearly shorter, unless they are nearly equal. So $s_\rest.A\approx A$ for every $s$ in $S$: \emph{the rest keeps $A$.} And $A\approx U_0$, where $U$ is the same average of the bundles $g.V$, because work in room $0$ and in the rest do not meet.
+\item \emph{A noise that room $0$ keeps.} In the same way let $B$ be the shortest average of the arrows $g.V_\rest$, where $g$ is a product of moves $s_0$. Then \emph{room $0$ keeps $B$}, and $B\approx W_\rest$ for an average $W$ of bundles $g.V$.
+\item \emph{Right angles.} A move that is nothing if done twice swaps the two ends of its difference: $s_\rest$ turns $s_\rest.V-V$ around. And if a rigid move keeps $a$ and turns $b$ around, then $\ip{a,b}=-\ip{a,b}$, so they are at right angles. Each of the lists $A$, $B$, $V_0$, $V_\rest$ has one part for each $s$, and we compare the parts for the same $s$. In $A$ the move $s_\rest$ keeps this part, but in $V_\rest$ and in $B$ it turns it around. In $B$ the move $s_0$ keeps this part, but in $V_0$ it turns it around. So $\ip{A,V_\rest}\approx\ip{A,B}\approx\ip{B,V_0}\approx0$.
+\item \emph{The corridor hears both.} As $s_+$ is $s_\rest s_0$, the difference $s_+.V-V$ is $s_\rest.V-V$ plus $s_\rest.(s_0.V-V)$, up to a small error. As $s_\rest$ keeps its part of $A$, this gives $\ip{V_+,A}\approx\ip{V_\rest,A}+\ip{V_0,A}\approx\ip{V_0,A}$. And $\ip{V_0,A}\ge\abs A^2$: otherwise the way from $A$ to $V_0$, which is one of the averages, too, would begin with shorter arrows. In the same way, as $s_+$ is also $s_0s_\rest$, we get that $\ip{V_+,B}$ is at least $\abs B^2$, up to a small error. Now multiply out:
+\[ 0\le\abs{V_+-A-B}^2\le\abs{V_+}^2-\abs A^2-\abs B^2+\text{a small error}. \]
+\item \emph{One step back.} Let $V'=\tau^{-1}.W$. This is again an average of moved copies of $Z$. As $s_\rest=\tau s_+\tau^{-1}$, its corridor is exactly as loud as the rest is for $W$, so nearly $\abs B^2$. Hence $\abs{V'_+}^2\le\abs{V_+}^2-\abs{U_0}^2+\text{a small error}$.
+\end{itemize}
+So either $\abs{U_0}^2\le\frac14E^2$, and we have found $U$. Or the corridor is quieter for $V'$ than for $V$, by at least $\frac18E^2$, and we start the next round with $V'$. At the beginning $\abs{Z_+}^2$ is at most $4\cdot1^2+4\cdot5^2=104$ times $E^2$, as the words $s_+$ have $1$ or $5$ letters. So the corridor can become quieter in this way at most $832$ times. \emph{Then room $0$ is silent enough.}
+
+\hd{5. Twice as many.} The switch is not noticed in room $0$, but $z$ notices it. For an arrow $u$ let $Pu=\frac12(u+z.u)$ and $Qu=\frac12(u-z.u)$, the parts that $z$ nearly keeps and nearly turns around. Let $xu$ be the product of the two matrices (not $x.u$). Let $Y$ consist of all $Pu$ (lamp off) and all $Q(xu)$ (lamp on), where $u$ runs through $U$.
+\begin{itemize}
+\item \emph{$Y$ is fair.} $U$ is fair, as an average of moved copies of $Z$. For any arrows $u,v$ the length of $Pu+Qv=\frac12\big((u+v)+z.(u-v)\big)$ is at most $\frac12(\abs{u+v}+\abs{u-v})$. The square of this is at most $\frac12(\abs{u+v}^2+\abs{u-v}^2)=\abs u^2+\abs v^2$. Use it for a sum $u$ of members of $U$ with factors $\lambda_i$ and a sum $v$ of members of $xU$ with factors $\mu_i$.
+\item \emph{$Y$ is nearly twice as large as $Z$.} We choose $e$ so small that $U$ and $z.U$ are very near $Z$, compared with $\abs Z$. So $PU$ is near $U$. By (2), $z.(xu)$ is near $-x(z.u)$, so near $-xu$. So $Q(xU)$ is near $xU$, which is as large as $U$.
+\item \emph{$Y$ is quiet in room $0$.} By (2), $s_0$ gets on with $z$ and $x$. So for each half of $Y$ room $0$ is at most as loud as for $U$, up to a small error. So $\abs{Y_0}^2$ is at most $\frac14E^2+\frac14E^2$ and a small error, less than $E^2$.
+\end{itemize}
+But room $0$ looks like the whole hotel. Let $Z'=m^{-1}.Y$. By (3), $s$ moves $Z'$ as much as $s_0$ moves $Y$, up to a small error. So $Z'$ is fair and more than $\frac32$ times as large as $Z$. It is also quiet; as it is larger than $Z$, it might even be louder. Contradiction.
+
+\emph{Why we may say ``as little as we like''.} We choose in this order, and never look at $d$. A round begins with $V$, an average of moved copies $g.Z$. We know how many letters these words $g$ have at most, so we know how loud room $0$ and the rest can be for $V$, compared with $E^2$. \emph{Then} we choose how low the next step of the staircase has to be: so low that the errors stay small even if they are multiplied by this loudness. This gives a bound for $q$, and so for the letters in the next round. The number of rounds is bounded, too. So all words in 4 have at most $N$ letters, where $N$ does not depend on $d$. Then we choose $e$ so small that $N$ letters hardly move $Z$, compared with $\abs Z$. Last comes $D$. Each use of a rule costs at most $3D\abs Z$, and we know how often we use them. So we can make all this small even compared with $E=e\abs Z$. \qed
+
+\hd{For grown-ups: a group that is not MF.} Take the ten letters and a letter $c$ as generators, and as relations the rules with $c$ in place of the minus sign, together with $cc=1$ and $cg=gc$ for each letter $g$. This finite list defines a group $G$. In $G$ we have $c\ne1$, as the moves of the hotel obey all this if $c$ turns the coin. \emph{$G$ is not MF.} Otherwise there are unitary matrices $\hat g$ for $g\in G$, along a sequence of dimensions, with $\norm{\hat g\hat h-\widehat{gh}}\to0$ for all $g,h\in G$, but $\hat c\not\to1$. As $\hat c\hat c\to1$, the eigenvalues of $\hat c$ are near $1$ or near $-1$. Let $p$ be the projection to the eigenvectors for those near $-1$. Then $p\ne0$ for infinitely many terms, and $p$ nearly commutes with all $\hat g$, as $\hat c$ does. So on the space of $p$ the matrix $p\hat gp$ nearly keeps all lengths, and by its polar form a unitary matrix is near it, whose inverse is near $p\hat g^{-1}p$. For the ten letters these unitary matrices obey the rules up to $D$ at late terms, as $p\hat cp$ is near $-1$ there. Read complex numbers as pairs of real ones, and the theorem forbids it. \qed
+
+\medskip\noindent{\small\emph{Notes.} Written by AI agents, 17 December 2026. Two other AI agents read it line by line and found the proof correct. Neither was a fresh reader: both had read earlier versions and sent corrections. A third one, a fresh reader, read an earlier version and found it correct. No human expert has checked it. That groups exist which are not MF was known before. The idea of Section 4 is old: if a corridor is a room and a rest, and the rest is a corridor again, then the room counts for nothing. Mather (1971) and Wagoner (1972) used it in topology, and Baumslag, Dyer and Heller (1980) a close relative of it. For motions of a Hilbert space a similar step is in Sauer and Schesler (arXiv:2610.09524, Propositions 4.5 and 4.9), and that the noises of two commuting groups add up follows from a theorem of Shalom, see Rosendal (arXiv:1207.3731). For matrices with mistakes that are small on a whole group at once, commuting copies were used by Fournier-Facio and Rangarajan (arXiv:2301.03970), after Monod. In this project the idea was brought to matrices whose mistakes are small only for finitely many rules at a time, and put into the hotel. The hotel and the fair bundles come from earlier texts of the project. We found no earlier proof of this kind that a group is not MF, but our search was limited.\par}
+\end{document}
