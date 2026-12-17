@@ -20,7 +20,7 @@ height of the two others. With independent steps the mixed starts are the two co
 others are the lines through them.
 
 For `c = 0` this holds for every single outcome of the clocks, because then heights commute with
-minima. For `c > 0` it holds for the mean only. Balázs and Seppäläinen derive bounds for exclusion
+minima. For `c > 0` it is proved here for the mean. Balázs and Seppäläinen derive bounds for exclusion
 processes from a property of this kind, for couplings of second class particles.
 -/
 

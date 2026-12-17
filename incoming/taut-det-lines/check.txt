@@ -1,2 +1,8 @@
-# taut-det-lines, 2026-12-17T20:41Z: The map T of the determinant inequality for the real, complex and quaternionic hyperbolic spaces
+# taut-det-lines, 2026-12-17T21:17Z: The map T of the determinant inequality for the real, complex and quaternionic hyperbolic spaces
 GroupApproximation.Taut.Det.Lines GroupApproximation.Taut.Det.exists_lineMap GroupApproximation.Taut.Det.toMatrix_line
+GroupApproximation.Taut.Det.Statement GroupApproximation.Taut.Det.Bistochastic GroupApproximation.Taut.Det.meanHess GroupApproximation.Taut.Det.DetOfImage GroupApproximation.Taut.Det.EigenInequality GroupApproximation.Taut.Det.DetInequality GroupApproximation.Taut.Det.JacobianBound
+GroupApproximation.Taut.Det.Eigen GroupApproximation.Taut.Det.eigenInequality
+GroupApproximation.Taut.Det.Image GroupApproximation.Taut.Det.detOfImage GroupApproximation.Taut.Det.det_le_of_sub_posSemidef GroupApproximation.Taut.Det.det_le_det
+GroupApproximation.Taut.Det.Main GroupApproximation.Taut.Det.detInequality GroupApproximation.Taut.Det.meanHess_center
+GroupApproximation.Taut.Det.Jacobian GroupApproximation.Taut.Det.jacobianBound GroupApproximation.Taut.Det.meanHess_posDef
+GroupApproximation.Taut.Det.Instances GroupApproximation.Taut.Det.bistochastic_meanConj GroupApproximation.Taut.Det.exists_bistochastic GroupApproximation.Taut.Det.conj_vecMulVec

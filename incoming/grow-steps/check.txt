@@ -1,2 +1,2 @@
-# grow-steps, 2026-12-17T20:28Z: Growth: the mean height of an exclusion process is submodular in the steps of the start
+# grow-steps, 2026-12-17T21:17Z: Growth: the mean height of an exclusion process is submodular in the steps of the start
 GroupApproximation.Growth.Exact.Steps GroupApproximation.Growth.Exact.staysBent GroupApproximation.Growth.Exact.meanHeightBends GroupApproximation.Growth.Exact.fourCorners

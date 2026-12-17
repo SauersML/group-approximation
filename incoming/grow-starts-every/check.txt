@@ -1,0 +1,5 @@
+# grow-starts-every, 2026-12-17T21:17Z: Growth: every start of linear growth, relative to the limit of the exclusion process
+GroupApproximation.Growth.Starts.EveryStatement
+GroupApproximation.Growth.Starts.Reading GroupApproximation.Growth.Starts.exists_reading GroupApproximation.Growth.Starts.exists_limit GroupApproximation.Growth.Starts.near_starts
+GroupApproximation.Growth.Starts.Order GroupApproximation.Growth.Starts.semi_chain_le GroupApproximation.Growth.Starts.le_of_weight
+GroupApproximation.Growth.Starts.Every GroupApproximation.Growth.Starts.startsAgree

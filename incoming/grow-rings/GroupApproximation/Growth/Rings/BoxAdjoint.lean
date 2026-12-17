@@ -103,7 +103,9 @@ theorem boxWeight_congr {N : ℕ} {a b : ℝ} {h g : Front} (h1 : ∀ x : ℤ, x
       (forall₂_congr fun x hx ↦ by rw [h2 x hx])
   unfold boxWeight
   rw [h1 (-N) le_rfl, h2 N le_rfl]
-  exact if_congr ht rfl rfl
+  by_cases e : Tidy N g
+  · rw [if_pos e, if_pos (ht.2 e)]
+  · rw [if_neg e, if_neg (mt ht.1 e)]
 
 theorem boxWeight_of_tidy {N : ℕ} {h : Front} (ht : Tidy N h) (a b : ℝ) : boxWeight N a b h =
     Real.exp (b * h N - a * h (-N)) / ((2 * Real.cosh a) ^ N * (2 * Real.cosh b) ^ N) :=
