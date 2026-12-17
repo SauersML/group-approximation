@@ -8,7 +8,7 @@ import Mathlib
 terms of the return series of the walks on the two factors.
 -/
 
-open RatioLimit
+open RatioLimit RatioLimit.FreeProduct
 
 namespace SpectralRadii
 

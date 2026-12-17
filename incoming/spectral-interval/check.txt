@@ -1,4 +1,4 @@
-# spectral-interval, 2026-12-16 23:32: Spectral radii: an interval for every large number of generators, and all large growth rates
+# spectral-interval, 2026-12-16 23:52: Spectral radii: an interval for every large number of generators, and all large growth rates
 GroupApproximation.RandomWalk.SpectralRadii.Defs
 GroupApproximation.RandomWalk.SpectralRadii.IntervalLemma SpectralRadii.exists_eq_of_exchange
 GroupApproximation.RandomWalk.SpectralRadii.FreeProductRadius SpectralRadii.isGLB_of_isRad_mix
