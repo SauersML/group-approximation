@@ -14,8 +14,10 @@ import GroupApproximation.PropertyT.IntegralColumnPlaneSpectralMassBound
 0 0 1
 ```
 
-It has property (T): `hasKazhdanPropertyT_thomG0_int`. This is well known (B. Bekka, P. de la
-Harpe, A. Valette, *Kazhdan's property (T)*, Chapter 1). The proof assembles what this repository
+It has property (T): `hasKazhdanPropertyT_thomG0_int`. For a similar group of matrices, with four
+blocks and over `ℤ[1/p]`, this is Proposition 2.7 of Y. de Cornulier, *Finitely presentable,
+non-Hopfian groups with Kazhdan's Property (T) and infinite outer automorphism group*
+(arXiv:math/0502140v4). The proof here is another one. It assembles what this repository
 has: property (T) of `SL_3(ℤ)` (`SL3Certificate.sl3_hasKazhdanPropertyT`), the transfer from the
 pair `(ℤ³ ⋊ SL_3(ℤ), ℤ³)` to the kernel of the block map (`hasRelativePropertyT_thomG0_ker`), and
 the spectral measure of an abelian plane.

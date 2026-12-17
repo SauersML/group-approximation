@@ -22,7 +22,8 @@ The example. For a commutative ring `R` let `thomG0 R` be the group of the matri
 0 0 1
 ```
 
-(A. Thom, Groups Geom. Dyn. 4 (2010), 195-208). The corner entries `d` form a central subgroup. Let
+(A. Thom, Groups Geom. Dyn. 4 (2010), 195-208, Section 2.1, after Y. de Cornulier, Proc. Amer. Math.
+Soc. 135 (2007), 951-959, Definition 2.4). The corner entries `d` form a central subgroup. Let
 `R` be the profinite ring `∏ ZMod (n + 1)`. The group `G` consists of the pairs of an element `q` of
 `thomG0 ℤ` modulo its corner, and an element of `thomG0 R` which is equal to `q` modulo the corner.
 The corner of `thomG0 R` is a compact open central subgroup of `G`: the clock. The group `G` acts on
