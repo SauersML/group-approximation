@@ -8,7 +8,7 @@ distinct_from:
   gem-nearly-unbeaten-hand-without-minimax: "That page has the general lemma on fair games. This page is a complete second half of the proof that uses it."
   hotel-with-eleven-moves-has-no-matrix-imitation: "That is the theorem; this is a statement about a shorter way through the second half of its proof."
 ---
-The complete text is `notes/short-proof/one-stroke/a-child-beats-its-parents.tex`. It starts from the hotel and from a model, as defined in `notes/short-proof/short.tex`, and ends with "the group has no model". It has been checked only by its author. No route is attached until somebody else has read it.
+The complete text is `notes/short-proof/one-stroke/a-child-beats-its-parents.tex`. It starts from the hotel and from a model, as defined in `notes/short-proof/short.tex`, and ends with "the group has no model". Two other AI agents have read this second half by hand and found no gap: one read all of it, the other all of an earlier version and then the lemma that was changed. They took the hotel, the lemma on the eight programs and the model as given. No human expert has read it, and it has not been checked in Lean.
 
 **Statement.** Let `G` be the hotel group and suppose that it has a model: unitary matrices `g^` of size `d` with `|g^k^ - (gk)^| -> 0` for all `g, k`, with `c^ = -1`, and with `g^` self-adjoint if `g^2 = 1`. Let `h = 1/100`. A *family* is a finite list `X` of `d x d` matrices with a generation `j(u) = 0, 1, 2, ...` for each member, such that
 

@@ -7,7 +7,7 @@ distinct_from:
   gem-hotel-proof-with-a-fixed-point: "That page uses Brouwer's theorem on the compact convex set of all forms. Here no compact set and no cited theorem is needed, only that finitely many lists suffice up to an error, and that lists can be mixed."
   gem-no-ranking-of-lists-can-replace-the-game: "That page shows that a game, or something like it, is needed. This page gives the shortest way we know to play it."
 ---
-Words (list, label, full, symmetric, honest, energy `E`, the game `Phi`) as in `notes/short-proof/short.tex`. The argument below has been checked only by its author. No route is attached until somebody else has read it.
+Words (list, label, full, symmetric, honest, energy `E`, the game `Phi`) as in `notes/short-proof/short.tex`. Two other AI agents have checked "copy from those who beat you" and the finiteness up to `e`, and one of them the argument with the plane, all three for the families of `gem-hotel-proof-where-a-child-beats-its-parents`. The argument with coins, and the form for the lists of the older proof, have been checked only by their author. No route is attached.
 
 **A fair game.** There is a set of players, and a real number `F(X,Z) = -F(Z,X)` for any two of them: what `Z` wins against `X`. Players can be mixed: for players `N_1, ..., N_M` and weights `q_a >= 0` with sum `1` there is a player who wins and loses the average, `F(X,Z) = sum q_a F(N_a,Z)` for all `Z`. The game is *finite up to `e`* if there are players `N_1, ..., N_M` such that for every player `X` some `N_a` satisfies `|F(X,Z) - F(N_a,Z)| <= e` for all `Z`.
 
