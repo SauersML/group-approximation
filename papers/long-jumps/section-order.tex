@@ -4,10 +4,10 @@ Let all starts use the same clocks, one Poisson clock of rate $p(v)$ for each pa
 that starts below another one stays below it. With long jumps this fails. We show that it fails by a logarithm at most.
 
 \begin{theorem}\label{thm:order}
-Let $p$ have finite support, and let the $v$ with $p(v)>0$ generate $\ZZ$. There are $\lambda>1$ and $C$ such that for all starts
+Let $p$ have finite support, and let the $v$ with $p(v)>0$ generate $\ZZ$. There are $\beta>1$ and $C$ such that for all starts
 $h_0\le g_0$ and all $t\ge0$, $n,\ell\ge1$
 \[
-  \PP\bigl(h_t(x)\le g_t(x)+2\ell\ \text{ for all }|x|\le n\bigr)\ \ge\ 1-C(n+t)\lambda^{-\ell}-Ce^{-n-t}.
+  \PP\bigl(h_t(x)\le g_t(x)+2\ell\ \text{ for all }|x|\le n\bigr)\ \ge\ 1-C(n+t)\beta^{-\ell}-Ce^{-n-t}.
 \]
 \end{theorem}
 
@@ -21,18 +21,18 @@ two marks \emph{disappear}. Otherwise nothing happens. So marks move, or disappe
 \emph{gap} is the set of sites between two neighbouring marks, or outside all of them. $D$ is constant on each gap, and its value on the two outer
 gaps never changes.
 
-\paragraph{The sum.} For $1<\lambda\le2$ put $w(a)=\lambda^{-a}$ and
+\paragraph{The sum.} For $1<\beta\le2$ put $w(a)=\beta^{-a}$ and
 \[
   \Phi=\sum_{\text{gaps}}w(\text{value of }D).
 \]
-Where the order is lost by $\ell$, one term is $\lambda^\ell$. Let $m$ be the largest jump length, and let $a$ be the value of $D$ just left of the
-steps from $i$ to $i+v$. If a mark jumps over marks that are all of its own kind, the values on the gaps are the same as before. If a mark jumps over
-others and both kinds are there, each value changes by at most $1$ after matching the gaps. If two marks disappear, two gaps disappear, and each
+Where the order is lost by $\ell$, one term is $\beta^\ell$. Let $m$ be the largest jump length, and let $a$ be the value of $D$ just left of the
+steps from $i$ to $i+v$. If a mark jumps over others, match the gap in front of each of them before the jump with the gap behind it
+after the jump. The value changes by the difference of the signs of the two marks: by $2$ if they are of different kind, and not at all if they are of the same kind. If two marks disappear, two gaps disappear, and each
 other value changes by at most $1$. So
 \begin{align}
-  &\text{a mark moves: $\Phi$ changes by at most }C(\lambda-1)w(a),\notag\\
+  &\text{a mark moves: $\Phi$ changes by at most }C(\beta-1)w(a),\notag\\
   &\qquad\text{and only if it moves over marks and both kinds are there;}\label{eq:move}\\
-  &\text{two marks disappear: $\Phi$ falls by at least }w(a)/4,\text{ if $\lambda-1$ is small.}\label{eq:fall}
+  &\text{two marks disappear: $\Phi$ falls by at least }w(a)/4,\text{ if $\beta-1$ is small.}\label{eq:fall}
 \end{align}
 So the danger is a leap among close marks of different kind. But close marks of different kind can also meet, and then $\Phi$ falls by much more.
 
@@ -45,62 +45,62 @@ Let two marks of different kind have a good distance $d\le C$. Then a word of at
 whatever the other states are.
 \end{lemma}
 \begin{proof}
-Induction on the length of the path $z_0,\dots,z_q$. For $q=1$ one ring does it. If there are marks between the ends, take two that follow each other along
+Take a path $z_0,\dots,z_q$ without repeated places; induction on $q$. For $q=1$ one ring does it. If there are marks between the ends, take two that follow each other along
 the path and are of different kind. So let the states between be $0$ or $1$. If $z_1$ has a $0$, the mark at $z_0$ moves there by one ring; if
 $z_{q-1}$ has a $1$, the mark at $z_q$ moves there. If neither, some $1$ is followed by a $0$ along the path, and one ring moves the $1$ a place forward;
 after at most $q^2$ such rings one of the first two cases occurs.
 \end{proof}
 
 \paragraph{Knots.} At a bad distance two marks may be stuck: for jumps by $2$ and $3$ to the right, an $A$ next to a $B$, everything empty to the left and
-full to the right, never move. Put $L=2F+m$. A \emph{knot} is a set $Q$ of marks of both kinds such that any two of different kind have a bad distance,
-and every mark outside $Q$ is further than $L$ from every mark in $Q$. Two marks of a knot are at most $2F$ apart, since both are within $F$ of a mark
+full to the right, never move. Put $K=2F+m$. A \emph{knot} is a set $Q$ of marks of both kinds such that any two of different kind have a bad distance,
+and every mark outside $Q$ is further than $K$ from every mark in $Q$. Two marks of a knot are at most $2F$ apart, since both are within $F$ of a mark
 of the other kind, or of each other. So a knot is small, and two knots with a common mark are equal.
 
-A \emph{contact} is a pair of neighbouring marks of different kind at distance at most $L$; its weight is $w(a)$, with $a$ the value of $D$ to its left. It
+A \emph{contact} is a pair of neighbouring marks of different kind at distance at most $K$; its weight is $w(a)$, with $a$ the value of $D$ to its left. It
 is \emph{free} if it lies in no knot. Let $W_t\le\Phi_t$ be the sum of the weights of the free contacts.
 
 \begin{lemma}\label{lem:knots}
-\textup{(i)} Near a free contact, within distance $2F+L$, there are two marks of different kind at a good distance.
+\textup{(i)} Near a free contact, within distance $2F+K$, there are two marks of different kind at a good distance.
 \textup{(ii)} From the beginning of a knot until any later time of its life, the ring that ends it included, the moves of its marks change $\Phi$ by at most
-$C(\lambda-1)w(a)$ in total, where $a$ is the value of $D$ left of the knot, which does not change.
+$C(\beta-1)w(a)$ in total, where $a$ is the value of $D$ left of the knot, which does not change.
 \textup{(iii)} If a ring ties a knot, then just before the ring there was a free contact within distance $C$ of the knot and of the ring.
 \end{lemma}
 \begin{proof}
-(i) Let $X$ be a mark of the contact, and $Q$ the set of all marks within $2F+L$ of $X$. If all distances between different kinds in $Q$ were bad, $Q$ would lie
-within $2F$ of $X$, and all other marks further than $L$ from $Q$. So $Q$ would be a knot.
+(i) Let $X$ be a mark of the contact, and $Q$ the set of all marks within $2F+K$ of $X$. If all distances between different kinds in $Q$ were bad, $Q$ would lie
+within $2F$ of $X$, and all other marks further than $K$ from $Q$. So $Q$ would be a knot.
 
-(ii) A jump length is a good distance, and $m\le L$. So no mark of $Q$ disappears, no mark leaps from outside over one of $Q$ or the other way round, and no
+(ii) A jump length is a good distance, and $m\le K$. So no mark of $Q$ disappears, no mark leaps from outside over one of $Q$ or the other way round, and no
 mark left of $Q$ disappears together with one right of $Q$. So $Q$ stays a set of neighbouring marks, and $a$ stays. The values on the gaps inside $Q$ are
 $a$ plus the partial sums of its signs in some order: boundedly many numbers at a bounded distance from $a$, \emph{however often the marks have moved}.
 
 (iii) Let $Q$ be a knot after the ring and not before. The ring moved at most one mark of $Q$, by at most $m$. So before it the marks of $Q$ were at most
-$2F+m=L$ apart, and between two of different kind there was a contact $\kappa$. Suppose $\kappa$ lay in a knot $Q'$. All marks of $Q$ were within $L$ of $\kappa$, so
+$2F+m=K$ apart, and between two of different kind there was a contact $\kappa$. Suppose $\kappa$ lay in a knot $Q'$. All marks of $Q$ were within $K$ of $\kappa$, so
 $Q\subset Q'$. Let $Z\in Q'\setminus Q$. The ring did not remove $Z$, by the argument in (ii). Before the ring $Z$ was within $2F$ of $Q$, so after it within
-$L$, against the definition of the knot $Q$. So $Q'=Q$, and $Q$ was a knot before. This is a contradiction, and $\kappa$ was free. A ring far from $Q$ does not
+$K$, against the definition of the knot $Q$. So $Q'=Q$, and $Q$ was a knot before. This is a contradiction, and $\kappa$ was free. A ring far from $Q$ does not
 matter for $Q$.
 \end{proof}
 
 \begin{proposition}\label{prop:sum}
-There is $\lambda>1$ with $\EE\,\Phi_t\le5\,\Phi_0$ for all $t\ge0$ and all starts with finitely many marks.
+There is $\beta>1$ with $\EE\,\Phi_t\le5\,\Phi_0$ for all $t\ge0$ and all starts with finitely many marks.
 \end{proposition}
 \begin{proof}
 \emph{Rises.} By \eqref{eq:move} a move that changes $\Phi$ has a contact among its steps. If the contact is in a knot, so are all marks there, and the move is
 counted in Lemma~\ref{lem:knots}(ii). If it is free, charge the change to it; boundedly many clocks reach over it. A knot is charged once in its life, to
 $\Phi_0$ if it is there at time $0$, and otherwise to the free contact of Lemma~\ref{lem:knots}(iii), whose weight is comparable. So the rises up to time $t$ have
-a mean of at most $C_1(\lambda-1)\bigl(\Phi_0+\int_0^t\EE W_s\,ds\bigr)$.
+a mean of at most $C_1(\beta-1)\bigl(\Phi_0+\int_0^t\EE W_s\,ds\bigr)$.
 
 \emph{Falls.} Take a free contact at time $t$. By Lemma~\ref{lem:knots}(i) and Lemma~\ref{lem:word} a word of boundedly many rings near it makes two marks
 disappear. With probability at least $c$ these clocks ring in this order in $(t,t+1]$ and no other clock near them does. Then by \eqref{eq:fall} $\Phi$ falls by at least
 $c\,w(a)$, and one such moment is counted for boundedly many contacts. So the falls in $(t,t+1]$ have a mean of at least $c_1\EE W_t$, with $c_1$ independent of
-$\lambda$. Integrate over $t\in[0,n]$: the falls up to time $n+1$ have a mean of at least $c_1\int_0^n\EE W_t\,dt$.
+$\beta$. Integrate over $t\in[0,n]$: the falls up to time $n+1$ have a mean of at least $c_1\int_0^n\EE W_t\,dt$.
 
-\emph{Balance.} Let $C_1$ be so large that $\Phi$ also rises at a rate of at most $C_1(\lambda-1)\Phi$, and let $C_1(\lambda-1)\le\min(c_1,\frac14)$. Then $\EE\Phi_{n+1}\le\frac54\Phi_0+\frac14\int_n^{n+1}\EE W_t\,dt$. As $W\le\Phi$ and $\Phi$ rises at a rate of
+\emph{Balance.} Let $C_1$ be so large that $\Phi$ also rises at a rate of at most $C_1(\beta-1)\Phi$, and let $C_1(\beta-1)\le\min(c_1,\frac14)$. Then $\EE\Phi_{n+1}\le\frac54\Phi_0+\frac14\int_n^{n+1}\EE W_t\,dt$. As $W\le\Phi$ and $\Phi$ rises at a rate of
 at most $\frac14\Phi$, the integral is at most $2\,\EE\Phi_n$. So $\EE\Phi_{n+1}\le\frac54\Phi_0+\frac12\EE\Phi_n$, and $\EE\Phi_n\le\frac52\Phi_0$ for all $n$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:order}]
-Let there be $M$ marks. As $D\ge0$ at time $0$, $\Phi_0\le M+1$. If $D_t(x)\le-\ell$ for some $x$, then $\Phi_t\ge\lambda^\ell$. So this has probability at most
-$5(M+1)\lambda^{-\ell}$. In general, up to a probability of $Ce^{-n-t}$, the heights on $[-n,n]$ at time $t$ depend only on the clocks and the starts in some
+Let there be $M$ marks. As $D\ge0$ at time $0$, $\Phi_0\le M+1$. If $D_t(x)\le-\ell$ for some $x$, then $\Phi_t\ge\beta^\ell$. So this has probability at most
+$5(M+1)\beta^{-\ell}$. In general, up to a probability of $Ce^{-n-t}$, the heights on $[-n,n]$ at time $t$ depend only on the clocks and the starts in some
 $J=[-A(n+t),A(n+t)]$. Replace $g_0$ by the start that equals $g_0$ on $J$ and has the steps of $h_0$ outside. It is still above $h_0$, and there are at most
 $2A(n+t)+1$ marks.
 \end{proof}
@@ -113,6 +113,6 @@ For every $t>0$ there is $C_0$ such that for all starts $h_0\le g_0$, with proba
 The starts may be random, if they are independent of the clocks.
 \end{corollary}
 \begin{proof}
-Use the theorem with $n=2^jT$ and the smallest $\ell_j$ with $\lambda^{-\ell_j}\le n^{-2}$, for $j=0,1,2,\dots$. The probabilities of failure add up to at most
+Use the theorem with $n=2^jT$ and the smallest $\ell_j$ with $\beta^{-\ell_j}\le n^{-2}$, for $j=0,1,2,\dots$. The probabilities of failure add up to at most
 $C_0/T$.
 \end{proof}
