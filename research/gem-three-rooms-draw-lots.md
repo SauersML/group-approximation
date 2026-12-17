@@ -6,6 +6,7 @@ title: On a finite set of cards, three rooms exchanged by swaps cannot all be be
 distinct_from:
   gem-last-of-three-is-rarely-the-highest: that is about rows of matrices in a labelled list, where one can look at each place only once; this is about permutations, where three numbers can be read off the same card, and it needs no list.
   gem-two-rooms-and-a-switch-are-still-sofic: that is a sofic group with two rooms and no swaps that exchange three rooms; this lemma says what such swaps would add.
+  gem-three-pieces-cannot-all-have-sizes: that is a similar election, where two pieces glued together are exchanged with the third; here a swap exchanges one room with the entire hotel, and the page has the size for finite actions of the hotel. The idea of an election is on that page, too.
 ---
 **Not reviewed.** A complete argument is below, written by its author, hence no route.
 
@@ -52,4 +53,5 @@ Two tests for every attempt.
   matrices, as in the present proof, do not have this problem, because they treat both sides alike.
 - *Lists that are not symmetric.* With the prize `|(sigma u) v*|^2` the game is fair without symmetry, the products `x_I v_1 v_2* v_3` with three factors and eight patterns have honest labels, and the row `a_1 a_2* a_3 a_4*` still gives `3/8`. *The step that breaks:* at the end the new
   list has to be filled up until `sum u* u = 1 = sum u u*`. Without symmetry the two sums differ, and one matrix `y` cannot repair both. *What would revive it:* a list that hardly feels the programs and has two given sums of equal trace that hardly feel them.
-- *The same words for matrices.* Three numbers on the same card have no meaning for matrices, since one cannot look at the same vector twice. This is why the proof for matrices uses rows.
+- *The same words for matrices.* An earlier version of this page said that they do not lift, since one cannot look at the same vector twice. That was too quick. For independent draws from a list it is true, and there the proof for matrices uses
+  rows. For sizes it is not: the sizes of the rooms are commuting matrices, so they can be read off together, and the lemma lifts word for word. See `gem-rooms-of-matrices-draw-lots`.
