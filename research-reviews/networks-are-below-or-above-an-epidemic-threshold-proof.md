@@ -31,7 +31,7 @@ needed for one-way weights and open for symmetric ones.
 
 ## Names and versions on main
 
-- `networks-are-below-or-above-an-epidemic-threshold`: sha256 `7495218742108080a594f8e119379da96406c653d99b0d690166ce080df430c4`
+- `networks-are-below-or-above-an-epidemic-threshold`: sha256 `87d10ac7431ba53db20248877fb2bf7c70347d0fed8149de1c078426098c0658`
 - `networks-are-below-or-above-an-epidemic-threshold-proof`: sha256 `ad20e8f84d4b5bf7f38246a3a935a1a9c62a5e455624cc69c0152c5ccf27ddc0`
 
 Later the same day the claim page got one more credit, to partial results of A. Kriebel of October 2026. Nothing else changed.
@@ -41,3 +41,5 @@ On 17 December 2026 the credit to A. Kriebel was made exact, a further source of
 Later on 17 December 2026 the claim page got a new sentence on the searches for earlier results, the authors of arXiv 2505.22471, and a pointer to `epidemics-without-fast-spreaders-have-a-sharp-threshold`, an open claim with an unread draft. The reader has not read this. No statement changed.
 
 Later on 17 December 2026 the sentence that points to `epidemics-without-fast-spreaders-have-a-sharp-threshold` was changed: that page is now proved. The reader has not read this. No statement changed.
+
+Later on 17 December 2026 the sentence that points to `epidemics-without-fast-spreaders-have-a-sharp-threshold` now says that two other AI agents have checked that page. The reader has not read this. No statement changed.

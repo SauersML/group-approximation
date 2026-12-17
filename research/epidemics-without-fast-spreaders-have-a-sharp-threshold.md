@@ -5,11 +5,13 @@ kind: claim
 title: "If no single vertex can infect a positive share of the network within bounded time, the infected share has a limit that is not random, for all but countably many infection rates and whatever the recovery rates; so there is a sharp threshold"
 ---
 
-**Status (17 December 2026): proved in `epidemics-without-fast-spreaders-proof`.** The proof is by an AI agent. One other AI agent has read it line by line and found it correct. No human expert has read it, and there is no Lean proof.
+**Status (17 December 2026): proved in `epidemics-without-fast-spreaders-proof`.** The proof was written by an AI agent and checked by hand by two other AI agents. No human expert has checked it, and there is no Lean proof.
 
-**In plain words.** `networks-are-below-or-above-an-epidemic-threshold` answers a conjecture of David Aldous on epidemics with reinfection under one assumption, (T): most vertices recover at a bounded rate. Here there is no assumption on the recovery rates at all. Instead we assume that a single infected vertex cannot infect, on average, a positive share of all vertices within a bounded time. Then the infected share is even close to a fixed number, and the sharp threshold follows.
+**In plain words.** `networks-are-below-or-above-an-epidemic-threshold` answers a conjecture of David Aldous on epidemics with reinfection under one assumption, (T): all but a small share of the vertices recover at a bounded rate. Here there is no assumption on the recovery rates at all. Instead we assume that a single infected vertex cannot infect, on average, a positive share of all vertices within a bounded time. Then, along a subsequence of networks and for all but countably many infection rates `θ`, the infected share is even close to a fixed number, and the sharp threshold follows.
 
 **Theorem.** Consider Aldous's model with weights `w_(yv) ≥ 0`, recovery rates `μ_v > 0` and outside infection `ε`. Let `C_x(t)` be the set infected at time `t` by `x` alone. Suppose that `max_x max_(t ≤ T) E|C_x(t)|/n -> 0` for all fixed `T` and all `θ < θ_1`. Then every sequence of networks has a subsequence and a nondecreasing function `y` on `(0,θ_1)` such that, for all `ε_n -> 0` slowly enough, `X_(θ,ε_n)/n -> y(θ)` in probability at every `θ` where `y` is continuous. With `θ_c = sup {θ : y(θ) = 0}`, the share tends to 0 for `θ < θ_c`, and it is `>> 0` for `θ_c < θ < θ_1`.
+
+**Above `θ_1`.** The number of infected vertices increases with `θ`. So if `θ_c < θ_1`, the share is `>> 0` for every `θ > θ_c`, also above `θ_1`, and the full answer to Aldous's question holds for this subsequence without (T).
 
 **When the assumption holds.**
 
@@ -20,10 +22,25 @@ title: "If no single vertex can infect a positive share of the network within bo
 
 ## What is left of Aldous's question
 
-Networks for which most recovery rates are not bounded **and** some vertex infects a positive share within a bounded time. For symmetric weights this is open. For one-way weights the conclusion can fail.
+Pass to a subsequence along which `max_x max_(t ≤ T) E|C_x(t)|/n` converges for all rational `θ` and all integers `T`, and let `θ_1` be the supremum of the `θ` for which all these limits are 0. What is left are networks with these three properties:
+
+- the recovery rates of a positive share of the vertices are not bounded;
+- above `θ_1`, some vertex infects, on average, a positive share of all vertices within a bounded time;
+- `X/n -> 0` for all `θ < θ_1`.
+
+For symmetric weights this case is open. For one-way weights the conclusion can fail.
 
 ## Attempts at the remaining case (symmetric weights)
 
-- **No coin flip at any fixed `θ`.** The plan was to show that the variance of the share vanishes for every `θ`, through the vertices that many backward clusters enter first. It cannot work in this form: a complete block whose rates are multiplied by a very large factor, together with one slow vertex joined to it, should flip a coin at one special `θ`. (This example is a heuristic.) The plan may still work if the vertices recover at rates `o(n)`.
-- **A 0-1 law on the time scale of the infected vertices.** It shows that the state changes rarely on this scale, but the coin may live on a longer scale.
-- **Counting pivotal events.** This gives the claim above. In the remaining case it shows only this: if the coin flip occurs for many `θ`, then with positive probability there is a moment at which a positive share of the network depends on one single vertex. What is missing: for symmetric weights, such a vertex is infected again at once, or the chance of such a moment changes by a large factor when `θ` changes a little.
+Notation: `I` is the infected set at some time `-r`, and `D` is the set of vertices at time `-r` from which the infection reaches a random vertex `v` by time 0. They are independent, and `v` is infected at time 0 if `D` meets `I` (or an outside infection after time `-r` reaches `v`).
+
+- **First plan: no coin flip at any fixed `θ`.** Follow the infection of two random vertices backward in time. If the two backward clusters rarely meet, the variance of the share tends to 0. If they often meet, they do so at a few vertices that many clusters enter. For symmetric weights such a vertex reaches as many vertices as reach it, so each visit should lead to an outside infection. Then `v` is infected as soon as its cluster enters such a vertex, whatever the other cluster does, and the variance is small again.
+  *Where it breaks:* at the step "each visit leads to an outside infection". If a vertex recovers at a rate of order `n` or more, one visit is too short for this. The step cannot be repaired at a fixed `θ`. Take a complete block of `n` vertices with all rates multiplied by a very large factor, and join one slow vertex to all of them. This network should flip a coin at one special `θ`. The second reader computed the exact stationary law for `n = 400` and `ε = 0.1`, with the factor chosen such that the coin is fair at `θ = 2`: the share is above 0.3 with probability 0.002, 0.500 and 0.993 at `θ = 1.95`, `2` and `2.05`. This is a computation for one `n`, not a proof.
+  *What would revive it:* an argument that compares two values of `θ`, or the extra assumption that all recovery rates are `o(n)`.
+- **Second plan: a vertex that can infect a positive share is itself infected almost always.** Then one could treat all such vertices as always infected and apply the theorem to the rest.
+  *Where it breaks:* at this first sentence. In a complete block with infected share 1/2 every vertex can start a large outbreak, but each one is infected only half of the time. The share is nearly constant there for a different reason: a vertex that recovers is not missed, because the others do the same work.
+  *What remains of it:* vertices that are infected with probability near one can indeed be treated as always infected. A written proof exists ([`research/artifacts/drafts-1217/epidemics-with-steady-hubs-draft.md`](artifacts/drafts-1217/epidemics-with-steady-hubs-draft.md)); nobody but its author has read it.
+  *What would revive it:* the same statement for a vertex `x` that does what the others do not do, that is, `D` contains `x` and does not meet the rest of `I`, with positive probability.
+- **Third plan, not finished: rare collapses.** By the counting argument of the proof, a coin flip for many `θ` means that with positive probability a positive share of the network depends, at some moment, on one single vertex. A collapse from a large share should then need only a bounded number of steps, and one of them is the recovery of a vertex `x` that alone would have kept the share large. By symmetry the set that `x` has reached and the set that reaches `x` have the same law and are independent, and both are large. So they have many common vertices on average, and `x` should be infected again at once.
+  *What is missing:* "on average" has to become "with probability near one". The two sets might lie in different parts of the network.
+- **A 0-1 law on the time scale of the infected vertices.** It shows that the state changes rarely on this scale. *Where it breaks:* the coin may live on a longer scale, and then far apart times on the short scale are not independent.

@@ -79,5 +79,7 @@ The claim page has more credits (L. Lovász and B. Szegedy), and the proof has o
 
 ## Names and versions on main
 
-- `vertex-transitive-chains-have-cutoff-or-a-limit-on-tori`: sha256 `f88d15c3687db1d90b504ba3a4e59d04eedaf57b5aef466e76aa12f1a4e69639`
+- `vertex-transitive-chains-have-cutoff-or-a-limit-on-tori`: sha256 `3d77269f93cdb4a98506da592355505c7e37ce995869384e28d74a95b3b24a48`
 - `vertex-transitive-chains-cutoff-or-tori-proof`: sha256 `370605c9d90c185d5166a0874a321594080380fff58df300d6211c0b36db7f71`
+
+Later on 17 December 2026 a credit to E. Nestoridi was added on `vertex-transitive-chains-have-cutoff-or-a-limit-on-tori`, and the status line reports a further search. The reader has not read this. No statement changed.

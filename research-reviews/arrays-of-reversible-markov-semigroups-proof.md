@@ -88,7 +88,9 @@ All ten are in the version named at the top. I read every difference between the
 
 ## Names and versions on main
 
-- `reversible-chain-limits-feller-at-all-times`: sha256 `1b12409f2ef0e1dcb3b4e735936c331b6c962672864499c237f558b7c36709fa`
+- `reversible-chain-limits-feller-at-all-times`: sha256 `2bea7396fae360c865963a9e26d9bf9f2ff8def4d8b3865d56d194142538fac4`
 - `reversible-chain-limits-feller-at-all-times-proof`: sha256 `7b5dc23c0c9c193b6ce2c770e8a6c90f67454c4bebea15a1183e2166c3d59575`
-- `arrays-of-reversible-markov-semigroups`: sha256 `4bc0fbc061de5490d3906ba228f94c4535a3b52b9c8c126d7e37e40a67195c5a`
+- `arrays-of-reversible-markov-semigroups`: sha256 `f69600fbe325fd2e8b2360b8fcd6b93301d092d3adbff34d235be180485eb577`
 - `arrays-of-reversible-markov-semigroups-proof`: sha256 `746fc167899a3247a794604f106e70a7f020f7b70a1005f601da016e91142261`
+
+Later on 17 December 2026 credits to earlier works were added on `reversible-chain-limits-feller-at-all-times`, the last sentence of "No trace is needed" now says what was known before, and the status line reports the search for earlier work; credits to general limit theorems were added on `arrays-of-reversible-markov-semigroups`, and the status line reports the search for earlier work. The reader has not read this. No statement changed.

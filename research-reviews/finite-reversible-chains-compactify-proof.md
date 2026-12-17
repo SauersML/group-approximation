@@ -178,7 +178,9 @@ A separate search then found the manuscript of Zixuan He (12 December 2026), whi
 
 ## Names and versions on main
 
-- `finite-reversible-chains-compactify-to-markov-semigroups`: sha256 `8fca4997f159ed0b0f287853511f9783db1e11a505cd076cebfb5b9a16aa0415`
+- `finite-reversible-chains-compactify-to-markov-semigroups`: sha256 `83859de380adbff17b84c54ca2f157b12852fcc3a5e1d958b344d9684866f602`
 - `finite-reversible-chains-compactify-proof`: sha256 `aeaa98c098eb351ce34bf4470b087dfcfe807f1b697f2fce0079980796fdc79b`
 
 Later on 17 December 2026 the section on open questions of the claim page was replaced: both questions are answered on `reversible-chain-limits-feller-at-all-times` and `arrays-of-reversible-markov-semigroups`. The theorems and the proof page did not change.
+
+Later on 17 December 2026 the status line of `finite-reversible-chains-compactify-to-markov-semigroups` reports a further search. The reader has not read this. No statement changed.

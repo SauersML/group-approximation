@@ -78,7 +78,7 @@ For bond percolation and for SIR epidemics the need for subsequences was pointed
 
 (T) says that "infection from outside is slow" is meant in comparison with recovery. For one-way weights our Theorem 1 needs it. Let a steady source, a complete block of `√n` vertices with critical value 1, infect one vertex `c` at a rate of order 1, and let `μ_c = 1`. Let `c` infect each of `n/2` leaves at rate `θL`, where the leaves have recovery rate `L = L_n -> ∞` and infect nobody. Then for every `θ > 1` vertex `c` is infected at a given time with a probability strictly between 0 and 1. The leaves follow at once: a positive share of them is infected if `c` has been infected for a short time, almost none otherwise. A further complete block of `n/3` vertices with critical value 2 makes the hypotheses true at `θ = 1/2` and `θ = 3`, and the conclusion fails on `(1,2)`.
 
-**Open.** For symmetric weights, as Aldous has them, we do not know whether (T) can be dropped. A partial answer, for networks without fast spreaders, is in `epidemics-without-fast-spreaders-have-a-sharp-threshold`.
+**Open.** For symmetric weights, as Aldous has them, we do not know whether (T) can be dropped. A partial answer, for networks without fast spreaders, checked by two other AI agents, is in `epidemics-without-fast-spreaders-have-a-sharp-threshold`.
 
 ## The question
 
