@@ -41,6 +41,9 @@ So `k_T < min(k_1, k_2)` everywhere, against part 1. Hence there is no such acti
 In an imitation with average errors, take for `C(V)` the matrices that almost commute with finitely many moves of `V`. `gem-no-staircase-for-matrices` lists three missing things: (a) these matrices are close to an honest algebra; (b) an algebra that almost lies in another one does so outside a small
 corner; (c) the space can be cut down to a piece on which the moves mix. **With three commuting rooms, (c) is no longer needed.** The factor 2 leaves room for (b): `k_T < min(k_1, k_2)` is only needed on more than `5/6` of the space.
 
+*A sequel.* For twelve or more rooms `gem-rooms-draw-lots-without-commuting` has a written proof that is meant to replace (b): the algebras only have to be close to each other on average. When this line was written, nobody but its author had
+read it. If it is right, only (a) is left on this road.
+
 **Open.** Is there a hotel, with a program group for which (a) has a short proof, such that `k`, `k_T`, `k_1`, `k_2` can be defined for every good imitation, and satisfy the assumptions of part 1 up to a small share?
 
 - The construction must use that finitely many programs control all the others. Part 1 and part 2 do not use it, and for the hotel of `gem-hotel-with-endless-staff-has-exact-finite-models`, whose programs are not finitely generated, finite models without errors exist on every finite list of relations. In (a) this
