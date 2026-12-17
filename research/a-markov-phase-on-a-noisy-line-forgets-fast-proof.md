@@ -77,3 +77,13 @@ with an interval `W` of length at most `n + at`. For one state `x` we have `D_W(
 `Prob(X_i ≠ Y_i) <= E (D_i/2)^(1/2) + (1-β) Prob(X_(i-1) ≠ Y_(i-1))`.
 
 Sum over `i`. Since the mean of the sum of the `D_i` is `D`, the mean number of different words is at most `β^(-1) (kD/2)^(1/2)`. Multiply by `M` and divide by `n`. ∎
+
+## 4. Rules close by
+
+J. Bérard ([arXiv:2106.07219](https://arxiv.org/abs/2106.07219)) calls a rule on a line with range 1, the same at all places and times, *exponentially ergodic* if there are `a', b' > 0` such that for all `t`, all starts and all finite sets `I` of places the law on `I` at time `t` differs from that of a fixed measure by at most `a' |I| exp(-b't)` in total variation. Corollary 1 there: if such a rule has positive rates, every rule close enough to it is exponentially ergodic, too.
+
+*The condition holds here.* Let `ε(n,t) = ( (1-c)^t (n+at) q/2 )^(1/2)` be the bound of part 1 for intervals of length `n`. Let `I` be a finite set of places. Put two neighbouring places of `I` into the same group if their distance is at most `2rt+1`. For each start the letters at time `t` in different groups are independent, since they depend on disjoint parts of the start and of the noise. A group with `k` places lies in an interval of length at most `k(2rt+1)`. So for two starts the laws on `I` at time `t` differ by at most the sum over the groups of `2ε(k(2rt+1), t)`. This is at most `2|I| ε(2rt+1, t)`, since `ε(kn,t) <= k ε(n,t)`. The same bound holds for `nu` in place of one of the starts, since `nu` is a mean of laws at time `t`. And `ε(2rt+1, t)` falls exponentially fast with `t`.
+
+*Range 1.* Cut the line into blocks of `r` places and take the words on the blocks as letters. This is a rule with range 1 and positive rates, the same at all places and times. A set of `|I|` blocks has `r|I|` places, so the condition holds for it with `ra'` in place of `a'`. Let the probabilities of another rule of range `r`, the same at all places and times, differ from the given ones by less than `d < p`. Then they are at least `1 - d/p` times the given ones, and for words on blocks at least `(1 - d/p)^r` times. This is the closeness that is used in the proof of Corollary 1. So for small `d` the other rule on blocks is exponentially ergodic, and then the other rule forgets every start exponentially fast. ∎
+
+*A slip in the source, repaired.* Corollary 1 rests on Lemma 5 there. Its proof uses Lemma 1 there with `γ = 1/2`, which gives only a probability of about 1/2 that all starts agree. With the square root of the error `ε` of Lemma 1 for `γ`, they disagree with a probability of at most `2ε^(1/2)`, which is exponentially small as stated in Lemma 5.
