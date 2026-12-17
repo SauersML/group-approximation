@@ -20,7 +20,9 @@ Start with the unit squares of the square lattice. `L(A,B)` is the number of com
 * **(a)** If `I(f) = ∞` and `r(A,B) ≤ f(L(A,B))` for all adjacent `A, B`, then almost surely there is no infinite empire at any finite time. It is enough that `r(A,B) ≤ f(4 min(|A|,|B|))`.
 * **(b)** If `I(f) < ∞` and `r(A,B) ≥ f(L(A,B))` for all adjacent `A, B`, then almost surely there is an infinite empire at some finite time.
 
-The rates may depend on shapes, on the rest of the configuration and on the past. Nothing is assumed about `r` being monotone. On tori both parts hold with bounds that do not depend on the size of the torus.
+* **(c)** *The larger empire.* If `r(A,B) ≤ C log(e + max(|A|,|B|))` on tori, with any constant `C`, then at a fixed time the diameter of the empire of 0 stays bounded in probability, uniformly in the size of the torus. The logarithm cannot be replaced by an arbitrary nondecreasing `h` with `I(h) = ∞`: there is such an `h` for which the rates `h(max(|A|,|B|))` give infinite empires at once.
+
+The rates may depend on shapes, on the rest of the configuration and on the past. Nothing is assumed about `r` being monotone. On tori (a) and (b) hold as well, with bounds that do not depend on the size of the torus.
 
 **Consequences.**
 
@@ -38,7 +40,7 @@ On the length scale `2^k` empires need a time of about `1/f(2^k)` to double thei
 
 ## What is not answered
 
-* Rates that grow with the **larger** of the two empires, `r = h(max(|A|,|B|))`. If `I(h) < ∞`, they percolate by (b). If `I(h) = ∞`, anything can happen: Proposition 9 of the draft gives such an `h` for which infinite empires appear at once, because rare large empires swallow everything around them. This `h` jumps very steeply. We expect that `h = C log` still does not percolate, but have no written proof.
+* Rates that grow with the **larger** of the two empires, `r = h(max(|A|,|B|))`. If `I(h) < ∞`, they percolate by (b). If `h ≤ C log`, they do not, by (c). In between, the answer depends on how regular `h` is. In the example with infinite empires at once (Proposition 9 of the draft) `h` jumps very steeply, and rare large empires swallow everything around them. We expect that `h = log · loglog` does not percolate, but have no written proof.
 * Rates that are neither above a function with `I(f) < ∞` nor below one with `I(f) = ∞`. For example, a rate that is large for some lengths and tiny for others. Aldous, Ong and Zhou point out that larger rates need not percolate more easily, so for completely arbitrary rate functions no criterion in terms of size alone can be expected.
 * Three dimensions.
 

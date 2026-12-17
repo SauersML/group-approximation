@@ -246,3 +246,37 @@ If the process is ergodic under translations, then `P(ζ ≤ T)` is 0 or 1, so t
 *They swallow what is around them.* Let `E` be the empire of some `z_j` with at least `N_k` cells at time `δ_k/2`. Take a path of cells from `z_j` to 0 with at most `R_k` steps. As long as 0 is not in `E`, let `p` be the first cell of the path that is not in `E`. The empire of `p` is adjacent to `E`, and they merge at rate at least `c_k`. So 0 is in `E` after a time with mean at most `R_k/c_k`. Choose `c_k ≥ 2^{k+1} R_k/δ_k`. By Markov's inequality this time is at most `δ_k/2` with probability at least `1 - 2^-k`.
 
 So for `k ≥ 1/δ` the empire of 0 has at least `N_k` cells at time `δ` with probability at least `1 - 2^{1-k}`. ∎
+
+## 12. The logarithm of the larger empire still does not percolate
+
+**Proposition 10.** Let `C_0 > 0` and `r(A,B) ≤ C_0 log(e + max(|A|,|B|))` on the tori. Then for every `T`, `sup_n P_n(diam of the empire of 0 at time T ≥ M) → 0` as `M → ∞`. So the same holds for every process in the plane that is a local limit of such processes on tori.
+
+*Proof.* Let `s = 2^-15`, let `K` be as in Proposition 6 and `x = 10^-4`. Put `c = 64 C_0 log K / s`. Let `v` be a large integer, `u_0 = v log 4` and `u(t) = u_0 e^{ct}`. We may assume `n ≥ 10^4 K^2`. For `i = 0, 1, 2, ...` (the *levels*) let
+
+* `𝓡_i` be the set of cells within distance `L_i = exp(2^{i+2} u(T))` of 0 (perhaps the whole torus);
+* `θ_i` be the first time `t ≤ T` at which an empire of diameter `≥ exp(2^{i+1} u(t))` meets `𝓡_i`, and `θ_i = ∞` if there is none;
+* `M^i_j = K^j 4^{2^i v}`, and `t^i_j` the time with `2^i u(t^i_j) = log M^i_j`, that is `2^i u(t^i_j) = 2^i u_0 + j log K`. So `t^i_0 = 0`.
+
+*The product bound on level `i` holds until `θ_{i+1}`.* Fix `i` and leave it out of the notation. We claim: for all `j` with `t_j ≤ T` and `M_j^2 ≤ n`, and all separated squares `b_1, ..., b_m` of side `M_j` at distance at least `8M_j` from the outside of `𝓡_{i+1}`,
+
+(15) `E[Π_k X^{M_j}_{b_k}(t_j); t_j < θ_{i+1}] ≤ x^m`.
+
+For `j = 0` this is clear, since `X^{M_0}_b(0) = 1/M_0 ≤ x` for large `v`. The step from `j` to `j+1` is Proposition 6, with the processes killed at `θ_{i+1}`; all squares and states used for `b_k` lie within `4M_{j+1}` of it, so they are in the region where (15) is known. We have to check the rates. Let `A ⊂ Λ_k` have diameter less than `M_{j+1}`, and let `B` be adjacent to `A`. Before `θ_{i+1}`, both have diameter less than `exp(2^{i+2} u(t))`, so at most `exp(2^{i+3} u(t))` cells, and for `t ≤ t_{j+1}` the rate is at most
+
+`F = 16 C_0 2^i u(t_{j+1}) ≤ 32 C_0 2^i u(t_j)`,
+
+because `u(t_{j+1}) = u(t_j) + 2^{-i} log K ≤ 2u(t_j)`. The step has length `t_{j+1} - t_j = (1/c) log(u(t_{j+1})/u(t_j)) ≤ 2^{-i} log K/(c u(t_j))`. So `F (t_{j+1} - t_j) ≤ 32 C_0 log K / c = s/2`, as needed in Proposition 5.
+
+*Stopping in between.* The same argument with optional stopping gives, for every stopping time `ϑ` with values in `[t_j, t_{j+1}]`,
+
+(16) `E[Π_k X^{M_{j+1}}_{b_k}(ϑ); ϑ < θ_{i+1}] ≤ x^m`
+
+for separated squares of side `M_{j+1}`, since Proposition 5 only uses that a product of values `V` is a nonnegative supermartingale.
+
+*A huge empire on level `i` is very unlikely before one on level `i+1`.* Let `t_j ≤ θ_i ≤ t_{j+1}`, `θ_i ≤ T` and `θ_i < θ_{i+1}`. At time `θ_i` an empire `B` of diameter at least `exp(2 · 2^i u(t_j)) = M_j^2` meets `𝓡_i`; in particular `M_j^2 ≤ n`. In the grid of squares of side `M_{j+1} = K M_j` it meets at least `M_j/K` squares. As in the proof of Proposition 6 there is a set `S` of `N = ⌈M_j/(361K)⌉` separated squares that all meet `B`, connected for the relation "index distance at most 19", containing a square that meets `𝓡_i`. All of them have `X ≥ 1`, and they lie well inside `𝓡_{i+1}`, as `M_j^2 ≤ L_i^{1/2}` and `L_{i+1} = L_i^2`. There are at most `9L_i^2` choices for the first square and `5000^N` for `S`. By (16) with `ϑ = θ_i ∧ t_{j+1}`, and `5000x = 1/2`, this has probability at most `9 L_i^2 2^{-N}`. Sum over the at most `2^i u(T) + 1` values of `j`, with `M_j ≥ exp(2^i u_0)`:
+
+`P(θ_i ≤ T, θ_i < θ_{i+1}) ≤ η_i := 9 (2^i u(T) + 1) exp(2^{i+3} u_0 e^{cT}) 2^{-exp(2^i u_0)/(361K)}`.
+
+*End.* If `θ_i ≤ T`, then `θ_i < θ_{i+1}` or `θ_{i+1} ≤ T`. On the torus no empire has diameter more than `n`, so `θ_i = ∞` for large `i`. Hence `P(θ_0 ≤ T) ≤ Σ_i η_i`. This bound does not depend on `n`, and it tends to 0 as `u_0 → ∞`, because the last factor of `η_i` beats the others. If `θ_0 > T`, then the empire of 0 has diameter less than `exp(2u_0 e^{cT})` at time `T`. ∎
+
+*Remark.* For a process in the plane that is only known to have these rates, the proof gives `P(θ_0 ≤ T) ≤ Σ_i η_i + liminf_i P(θ_i ≤ T)`. The last term stands for empires that come in from infinity. With rates that depend on the larger empire this cannot be excluded by local bounds alone.
