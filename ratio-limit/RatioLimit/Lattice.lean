@@ -37,10 +37,10 @@ def bin (m : ℕ) (j : ℤ) : ℝ := if 0 ≤ j then (m.choose j.toNat : ℝ) el
 theorem bin_succ (m : ℕ) (j : ℤ) : bin (m + 1) j = bin m j + bin m (j - 1) := by
   unfold bin
   rcases lt_trichotomy j 0 with h | h | h
-  · rw [if_neg (by omega), if_neg (by omega), if_neg (by omega), add_zero]
+  · rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega), add_zero]
   · subst h; simp
   · obtain ⟨k, rfl⟩ : ∃ k : ℕ, j = k + 1 := ⟨(j - 1).toNat, by omega⟩
-    rw [if_pos (by omega), if_pos (by omega), if_pos (by omega)]
+    rw [ite_eq_left (by omega), ite_eq_left (by omega), ite_eq_left (by omega)]
     have h1 : ((k : ℤ) + 1).toNat = k + 1 := by omega
     have h2 : ((k : ℤ) + 1 - 1).toNat = k := by omega
     rw [h1, h2, Nat.choose_succ_succ]
@@ -66,7 +66,7 @@ theorem lat₁_prob (n : ℕ) (x : ℤ) :
     rw [Law.prob_zero, bin]
     rcases lt_trichotomy x 0 with h | h | h
     · rw [dirac_of_ne fun h2 => h.ne (ofAdd_eq_one.1 h2)]
-      rw [if_neg (by push_cast; omega), zero_div]
+      rw [ite_eq_right (by push_cast; omega), zero_div]
     · subst h; simp
     · rw [dirac_of_ne fun h2 => h.ne' (ofAdd_eq_one.1 h2)]
       obtain ⟨k, rfl⟩ : ∃ k : ℕ, x = k + 1 := ⟨(x - 1).toNat, by omega⟩
@@ -121,7 +121,7 @@ noncomputable def ret (n : ℕ) : ℝ := (n.centralBinom : ℝ) / 4 ^ n
 theorem lat₁_prob_one (n : ℕ) : lat₁.prob n 1 = ret n := by
   have h := lat₁_prob n 0
   rw [ofAdd_zero] at h
-  rw [h, ret, Nat.centralBinom_eq_two_mul_choose, bin, add_zero, if_pos (Int.natCast_nonneg n),
+  rw [h, ret, Nat.centralBinom_eq_two_mul_choose, bin, add_zero, ite_eq_left (Int.natCast_nonneg n),
     Int.toNat_natCast]
 
 theorem ret_nonneg (n : ℕ) : 0 ≤ ret n := by unfold ret; positivity

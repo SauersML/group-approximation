@@ -271,7 +271,7 @@ theorem small_bound {N : Nml} {k : ℕ} (h : N.1 ≤ (phi k).ker) :
 /-! ### The closure of the nice subgroups -/
 
 /-- The closure of the nice subgroups. -/
-def Sp : Set Nml := closure {N | Nice N.1}
+noncomputable def Sp : Set Nml := closure {N | Nice N.1}
 
 instance : CompactSpace Sp := isCompact_iff_compactSpace.1 isClosed_closure.isCompact
 
@@ -332,7 +332,7 @@ def Low (i : Bool) (N : ℕ) : Set (Bool → Sp) :=
     3 / 10 * (W fun j => (y j).1).prob (n + 1) 1}
 
 theorem continuous_coord (j : Bool) : Continuous fun y : Bool → Sp => (y j).1 :=
-  continuous_subtype_val.comp (continuous_apply j)
+  continuous_subtypeVal.comp (continuous_apply j)
 
 theorem continuous_wt (i : Bool) : Continuous fun y : Bool → Sp => wt (fun j => (y j).1) i := by
   have h : ∀ j, Continuous fun y : Bool → Sp => gr (y j).1 := fun j =>
@@ -356,8 +356,8 @@ theorem dense_low (i : Bool) (N : ℕ) : Dense (Low i N) := by
       else {x : Sp | ∃ k, x.1.1 ≤ (phi k).ker}) := by
     refine dense_pi _ fun j _ => ?_
     by_cases hj : j = i
-    · rw [if_pos hj]; exact dense_nice
-    · rw [if_neg hj]; exact dense_small
+    · rw [ite_eq_left hj]; exact dense_nice
+    · rw [ite_eq_right hj]; exact dense_small
   refine h.mono fun y hy => ?_
   have h1 : Nice (y i).1.1 := by
     have h2 := hy i (Set.mem_univ i)

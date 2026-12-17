@@ -143,10 +143,10 @@ theorem finite_closure_of_comm {Q : Type*} [Group Q] {S : Set Q} (hS : S.Finite)
   have h3 : ∀ x ∈ Subgroup.closure S, ∀ y ∈ Subgroup.closure S, x * y = y * x :=
     fun x hx y hy => Subgroup.mem_centralizer_iff.1 (h2 hy) x hx
   have hfg : Group.FG (Subgroup.closure S) := Subgroup.isMulFG_iff_finite.2 ⟨S, hS, rfl⟩
-  letI : CommGroup (Subgroup.closure S) :=
+  let : CommGroup (Subgroup.closure S) :=
     { (inferInstance : Group (Subgroup.closure S)) with
       mul_comm := fun x y => Subtype.ext (h3 x.1 x.2 y.1 y.2) }
-  haveI : Group.FG (Subgroup.closure S) := hfg
+  have : Group.FG (Subgroup.closure S) := hfg
   refine CommGroup.finite_of_fg_isMulTorsion _ fun x => ?_
   have h4 : ∀ x ∈ Subgroup.closure S, IsOfFinOrder x := by
     intro x hx
@@ -170,7 +170,7 @@ theorem nice_Kinf : Nice Kinf := by
   have h1 := Subgroup.relIndex_ker (D r) (QuotientGroup.mk' Kinf)
   rw [QuotientGroup.ker_mk'] at h1
   rw [h1, D, MonoidHom.map_closure]
-  haveI : Finite (Subgroup.closure (QuotientGroup.mk' Kinf '' gens r)) := by
+  have : Finite (Subgroup.closure (QuotientGroup.mk' Kinf '' gens r)) := by
     refine finite_closure_of_comm ((gens_finite r).image _) ?_ ?_
     · rintro _ ⟨x, ⟨i, hi, hx⟩, rfl⟩ _ ⟨y, ⟨j, hj, hy⟩, rfl⟩
       rw [← map_mul, ← map_mul]
@@ -205,7 +205,7 @@ theorem nice_Kinf : Nice Kinf := by
 /-- Nice subgroups stay nice if they are cut with the kernel of `phiMod k n`. -/
 theorem Nice.inf_ker {N : Subgroup F} (hN : Nice N) (k n : ℕ) [NeZero n] :
     Nice (N ⊓ (phiMod k n).ker) := by
-  haveI := hN.normal
+  have := hN.normal
   refine ⟨inferInstance, inf_le_left.trans hN.le_Kinf, fun r => ?_⟩
   refine Subgroup.relIndex_inf_ne_zero (hN.index_ne_zero r) ?_
   rw [Subgroup.relIndex_ker]
@@ -217,9 +217,9 @@ theorem Nice.inf_ker {N : Subgroup F} (hN : Nice N) (k n : ℕ) [NeZero n] :
       exact Lamp.lam_mem_supp (Finset.mem_Icc.2 ⟨by omega, by omega⟩) _
     · rw [phiMod, MonoidHom.comp_apply, phi_cj_b, Lamp.map_lam]
       exact Lamp.lam_mem_supp (Finset.mem_Icc.2 ⟨by omega, by omega⟩) _
-  haveI := finite_SL n
-  haveI := Lamp.finite_supp (P := SL (ZMod n)) (Finset.Icc (-(k : ℤ)) r)
-  haveI : Finite ((D r).map (phiMod k n)) :=
+  have := finite_SL n
+  have := Lamp.finite_supp (P := SL (ZMod n)) (Finset.Icc (-(k : ℤ)) r)
+  have : Finite ((D r).map (phiMod k n)) :=
     Finite.of_injective _ (Subgroup.inclusion_injective h1)
   exact Nat.card_pos.ne'
 
