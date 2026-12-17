@@ -42,18 +42,16 @@ theorem abs_le_of_mem_ball {n : ℕ} {g : Plane} (hg : g ∈ ball {east, north} 
     |(Multiplicative.toAdd g).1| ≤ n ∧ |(Multiplicative.toAdd g).2| ≤ n := by
   induction n generalizing g with
   | zero =>
-    unfold ball at hg
-    rw [pow_zero, Finset.mem_one] at hg
-    subst hg
+    rw [eq_one_of_mem_ball_zero hg]
+    change |(0 : ℤ)| ≤ ((0 : ℕ) : ℤ) ∧ |(0 : ℤ)| ≤ ((0 : ℕ) : ℤ)
     simp
   | succ n ih =>
-    unfold ball at hg ih
-    rw [pow_succ, Finset.mem_mul] at hg
-    obtain ⟨x, hx, y, hy, rfl⟩ := hg
-    rw [Finset.mem_insert, Finset.mem_union, Finset.mem_inv'] at hy
+    obtain ⟨x, hx, y, hy, rfl⟩ := exists_of_mem_ball_succ hg
     obtain ⟨h1, h2⟩ := ih hx
     obtain ⟨h3, h4⟩ := abs_le_one_of_mem hy
-    rw [toAdd_mul, Prod.fst_add, Prod.snd_add, Nat.cast_succ]
+    change |(Multiplicative.toAdd x).1 + (Multiplicative.toAdd y).1| ≤ ((n + 1 : ℕ) : ℤ) ∧
+      |(Multiplicative.toAdd x).2 + (Multiplicative.toAdd y).2| ≤ ((n + 1 : ℕ) : ℤ)
+    rw [Nat.cast_succ]
     exact ⟨(abs_add_le _ _).trans (add_le_add h1 h3), (abs_add_le _ _).trans (add_le_add h2 h4)⟩
 
 theorem card_ball_plane_le {n : ℕ} (hn : 1 ≤ n) :

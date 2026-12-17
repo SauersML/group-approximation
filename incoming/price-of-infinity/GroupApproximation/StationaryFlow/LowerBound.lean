@@ -52,6 +52,22 @@ theorem mul_inv_mem_ball {S : Finset G} {g s : G} {n : ℕ} (hg : g ∈ ball S n
   exact Finset.mul_mem_mul hg (Finset.mem_insert_of_mem
     (Finset.mem_union_right _ (Finset.inv_mem_inv hs)))
 
+theorem eq_one_of_mem_ball_zero {S : Finset G} {g : G} (h : g ∈ ball S 0) : g = 1 := by
+  classical
+  unfold ball at h
+  rw [pow_zero] at h
+  exact Finset.mem_one.1 h
+
+/-- An element of the ball of radius `n + 1` is one of the ball of radius `n` times one factor. -/
+theorem exists_of_mem_ball_succ {S : Finset G} {n : ℕ} {g : G} (h : g ∈ ball S (n + 1)) :
+    ∃ x ∈ ball S n, ∃ y, (y = 1 ∨ y ∈ S ∨ y⁻¹ ∈ S) ∧ x * y = g := by
+  classical
+  unfold ball at h ⊢
+  rw [pow_succ] at h
+  obtain ⟨x, hx, y, hy, hxy⟩ := Finset.mem_mul.1 h
+  rw [Finset.mem_insert, Finset.mem_union, Finset.mem_inv'] at hy
+  exact ⟨x, hx, y, hy, hxy⟩
+
 open Classical in
 /-- The vertices `g` such that exactly one end of the edge from `g` to `g * s` lies in the ball. -/
 noncomputable def boundary (S : Finset G) (n : ℕ) (s : G) : Finset G :=
