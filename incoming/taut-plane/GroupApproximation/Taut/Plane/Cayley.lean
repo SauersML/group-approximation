@@ -58,7 +58,8 @@ theorem conj_octOne_mul (x : Octonion) : mul (conj octOne) x = x := by
 theorem norm_octOne : ‖octOne‖ = 1 := by
   have h : ⟪octOne, octOne⟫ = 1 := by
     rw [inner_eq]
-    simp [octOne]
+    change (1 : ℝ) * 1 + 0 * 0 + 0 * 0 + 0 * 0 + (0 * 0 + 0 * 0 + 0 * 0 + 0 * 0) = 1
+    norm_num
   rw [real_inner_self_eq_norm_sq] at h
   exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero).1 h
 

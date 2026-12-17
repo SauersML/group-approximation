@@ -9,20 +9,20 @@ A `Diagram` asks for a chain map for every pair `p ≤ r` of the poset and for f
 both are derived from data on the boundary pairs of a cycle of cells alone.
 
 The device is a marking: every element `b` of a shape has a multiplicity `mark b v` in each `v` of
-one common set `V`, and each `b` owns some `v` that occurs once in `b` and in no other element of
-the same dimension in its shape. A chain map that respects the markings is then determined by them
-(`Fits.unique`). So the maps along two different paths of boundary pairs agree.
+one common finite set `V`, and the markings of the elements of one dimension are linearly
+independent, shown by a dual family `dual`. A chain map that respects the markings is then
+determined by them (`Fits.unique`). So the maps along two different paths of boundary pairs agree.
 
 * `CellTable`: the data.
 * `CellTable.toDiagram`, `CellTable.cycle`: the diagram and the cycle that they give.
-* `CellTable.push_eq`: the pushforward of chains, read off from the markings.
+* `CellTable.push_eq`: the pushforward of chains, by the coefficients in the table.
 -/
 
 open CategoryTheory
 
 namespace Simpson
 
-/-- Cells with a boundary modulo 2, a shape over `E` for every cell, and a marked chain map for every
+/-- Cells with a boundary modulo 2, a shape over `E` for every cell, and a marked chain map for each
 boundary pair. -/
 structure CellTable (E : NUCat.{0}) where
   Q : Type
@@ -41,15 +41,17 @@ structure CellTable (E : NUCat.{0}) where
   low : ∀ e b, (shape e).dim b ≤ 5
   map : ∀ e, (shape e).nu (good e) ⟶ E
   V : Type
+  [finV : Fintype V]
   mark : ∀ e, (shape e).B → V → ℕ
-  own : ∀ e, (shape e).B → V
-  mark_own : ∀ e b, mark e b (own e b) = 1
-  mark_ne : ∀ e b b', (shape e).dim b' = (shape e).dim b → b' ≠ b → mark e b' (own e b) = 0
-  step : ∀ e f, bd e f ≠ 0 → ∃ c : DirCx.ChMap (shape f) (shape e),
+  dual : ∀ e, (shape e).B → V → ℤ
+  mark_dual : ∀ e b b', (shape e).dim b' = (shape e).dim b →
+    ∑ v, (mark e b' v : ℤ) * dual e b v = if b' = b then 1 else 0
+  coef : ∀ e f, (shape f).B → (shape e).B → ℕ
+  step : ∀ e f, bd e f ≠ 0 → ∃ c : DirCx.ChMap (shape f) (shape e), c.c = coef e f ∧
     (∀ a v, mark f a v = ∑ b, c.c a b * mark e b v) ∧
       c.functor (good f) (good e) ≫ map e = map f
 
-attribute [instance] CellTable.fin
+attribute [instance] CellTable.fin CellTable.finV
 
 namespace CellTable
 
@@ -65,20 +67,28 @@ def Fits {p r : T.Q} (c : DirCx.ChMap (T.shape p) (T.shape r)) : Prop :=
 /-- The coefficients can be read off from the markings. -/
 theorem Fits.eq_mark {p r : T.Q} {c : DirCx.ChMap (T.shape p) (T.shape r)} (h : Fits c)
     {a : (T.shape p).B} {b : (T.shape r).B} (hd : (T.shape r).dim b = (T.shape p).dim a) :
-    c.c a b = T.mark p a (T.own r b) := by
-  have h₁ : ∑ b', c.c a b' * T.mark r b' (T.own r b) = c.c a b * T.mark r b (T.own r b) := by
-    refine Finset.sum_eq_single b (fun b' _ hb' => ?_) fun hb => absurd (Finset.mem_univ b) hb
+    (c.c a b : ℤ) = ∑ v, (T.mark p a v : ℤ) * T.dual r b v := by
+  have h₁ : ∑ v, (T.mark p a v : ℤ) * T.dual r b v =
+      ∑ b', (c.c a b' : ℤ) * ∑ v, (T.mark r b' v : ℤ) * T.dual r b v := by
+    have h₂ (v : T.V) : (T.mark p a v : ℤ) = ∑ b', (c.c a b' : ℤ) * (T.mark r b' v : ℤ) := by
+      rw [h.1 a v, Nat.cast_sum]
+      exact Finset.sum_congr rfl fun _ _ => Nat.cast_mul _ _
+    simp only [h₂, Finset.sum_mul, Finset.mul_sum]
+    rw [Finset.sum_comm]
+    exact Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => mul_assoc _ _ _
+  rw [h₁, Finset.sum_eq_single b]
+  · rw [T.mark_dual r b b rfl, if_pos rfl, mul_one]
+  · intro b' _ hb'
     by_cases hz : c.c a b' = 0
-    · rw [hz, zero_mul]
-    · rw [T.mark_ne r b b' ((c.dim_eq a b' hz).trans hd.symm) hb', mul_zero]
-  rw [T.mark_own, mul_one] at h₁
-  exact h₁.symm.trans (h.1 a (T.own r b)).symm
+    · rw [hz, Nat.cast_zero, zero_mul]
+    · rw [T.mark_dual r b b' ((c.dim_eq a b' hz).trans hd.symm), if_neg hb', mul_zero]
+  · exact fun hb => absurd (Finset.mem_univ b) hb
 
 theorem Fits.unique {p r : T.Q} {c c' : DirCx.ChMap (T.shape p) (T.shape r)} (h : Fits c)
     (h' : Fits c') : c = c' := by
   refine DirCx.ChMap.ext (funext fun a => funext fun b => ?_)
   by_cases hd : (T.shape r).dim b = (T.shape p).dim a
-  · rw [h.eq_mark hd, h'.eq_mark hd]
+  · exact Nat.cast_injective (R := ℤ) ((h.eq_mark hd).trans (h'.eq_mark hd).symm)
   · rw [c.c_zero hd, c'.c_zero hd]
 
 theorem fits_refl (p : T.Q) : Fits (DirCx.Incl.refl (T.shape p)).toCh := by
@@ -150,7 +160,7 @@ theorem exists_fits {p r : T.Q} (h : p ≤ r) :
   | refl => exact ⟨_, fits_refl p⟩
   | @tail b c _ hs ih =>
     obtain ⟨x, hx⟩ := ih
-    obtain ⟨y, hy⟩ := T.step c b hs
+    obtain ⟨y, _, hy⟩ := T.step c b hs
     have hy' : Fits y := hy
     exact ⟨x.trans y, hx.trans hy'⟩
 
@@ -195,10 +205,9 @@ noncomputable def cycle : T.toDiagram.CellCycle where
 /-- Families of chains on the shapes of a table. -/
 abbrev Chain : Type := ∀ e : T.Q, (T.shape e).B → ZMod 2
 
-/-- The pushforward of a family of chains, read off from the markings. -/
+/-- The pushforward of a family of chains, by the coefficients in the table. -/
 theorem push_eq (m : T.Chain) (e : T.Q) (a : (T.shape e).B) :
-    T.cycle.push m e a = ∑ f, T.bd e f * ∑ b, m f b *
-      (if (T.shape e).dim a = (T.shape f).dim b then (T.mark f b (T.own e a) : ZMod 2) else 0) := by
+    T.cycle.push m e a = ∑ f, T.bd e f * ∑ b, m f b * (T.coef e f b a : ZMod 2) := by
   refine Finset.sum_congr rfl fun f _ => ?_
   by_cases hb : T.bd e f = 0
   · have h₀ : T.cycle.bd e f = 0 := hb
@@ -210,12 +219,10 @@ theorem push_eq (m : T.Chain) (e : T.Q) (a : (T.shape e).B) :
     rw [dif_pos hlt]
     refine congrArg (T.bd e f * ·) (Finset.sum_congr rfl fun b _ => congrArg (m f b * ·) ?_)
     have hle : (f : T.Q) ≤ e := (lt_of_step hb).le
+    obtain ⟨c, hc, hf⟩ := T.step e f hb
+    have hf' : Fits c := hf
     change ((incl hle).c b a : ZMod 2) = _
-    split
-    · rename_i hd
-      rw [(fits_incl hle).eq_mark hd]
-    · rename_i hd
-      rw [(incl hle).c_zero hd, Nat.cast_zero]
+    rw [(fits_incl hle).unique hf', hc]
 
 /-- It is enough to give a table over every strict cup product. -/
 theorem cellCertificate_of_table

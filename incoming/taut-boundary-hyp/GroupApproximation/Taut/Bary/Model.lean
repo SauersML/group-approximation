@@ -20,7 +20,7 @@ the measure seen from the centre is the surface measure of the sphere (`isVisual
 -/
 
 open MeasureTheory Metric Set Filter Topology
-open scoped RealInnerProductSpace ENNReal Pointwise
+open scoped RealInnerProductSpace ENNReal
 
 namespace GroupApproximation.Taut.Bary
 
@@ -110,34 +110,6 @@ theorem homogeneous_hypLines : (hypLines K n).Homogeneous := fun y hy =>
     congrArg Hyp.val (boost_inv_smul (Hyp.mk y (mem_ball_zero_iff.1 hy)))⟩
 
 /-! ### The measure on the boundary -/
-
-section Isometry
-
-variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
-  [MeasurableSpace E] [BorelSpace E]
-
-/-- The surface measure of the sphere is invariant under linear isometries. -/
-theorem toSphere_map (A : E ≃ₗᵢ[ℝ] E) (e : Boundary E ≃ₜ Boundary E)
-    (he : ∀ ξ, (e ξ : E) = A ξ) :
-    (volume : Measure E).toSphere.map e = (volume : Measure E).toSphere := by
-  ext s hs
-  have h1 : Ioo (0 : ℝ) 1 • ((↑) '' (e ⁻¹' s) : Set E) =
-      A ⁻¹' (Ioo (0 : ℝ) 1 • ((↑) '' s : Set E)) := by
-    ext x
-    simp only [mem_preimage, Set.mem_smul, mem_image]
-    constructor
-    · rintro ⟨r, hr, -, ⟨ξ, hξ, rfl⟩, rfl⟩
-      exact ⟨r, hr, e ξ, ⟨e ξ, hξ, rfl⟩, by rw [he, map_smul]⟩
-    · rintro ⟨r, hr, -, ⟨η, hη, rfl⟩, hx⟩
-      refine ⟨r, hr, e.symm η, ⟨e.symm η, ?_, rfl⟩, A.injective ?_⟩
-      · rw [e.apply_symm_apply]
-        exact hη
-      · rw [map_smul, ← he, e.apply_symm_apply, hx]
-  rw [Measure.map_apply e.measurable hs, Measure.toSphere_apply' _ (e.measurable hs),
-    Measure.toSphere_apply' _ hs, h1,
-    A.measurePreserving.measure_preimage_emb A.toHomeomorph.measurableEmbedding]
-
-end Isometry
 
 variable [MeasurableSpace K] [BorelSpace K]
 

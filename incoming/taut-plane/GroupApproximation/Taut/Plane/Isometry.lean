@@ -124,8 +124,6 @@ namespace IsIso
 
 theorem mot_comp (hG : M.IsIso G) (hy : ‖y‖ < 1) : M.IsIso fun p => M.mot y (G p) := by
   refine ⟨fun p hp => norm_mot_lt hy (hG.lt p hp), fun p r hp hr => ?_⟩
-  change M.q (M.mot y (G p)) (M.mot y (G r)) * ((1 - ‖p‖ ^ 2) * (1 - ‖r‖ ^ 2)) =
-    M.q p r * ((1 - ‖M.mot y (G p)‖ ^ 2) * (1 - ‖M.mot y (G r)‖ ^ 2))
   have hp' := hG.lt p hp
   have hr' := hG.lt r hr
   have h1 := q_mot (M := M) hy hp'.le hr'.le
@@ -141,8 +139,6 @@ theorem mot_comp (hG : M.IsIso G) (hy : ‖y‖ < 1) : M.IsIso fun p => M.mot y 
 
 theorem comp {H : E → E} (hG : M.IsIso G) (hH : M.IsIso H) : M.IsIso fun p => G (H p) := by
   refine ⟨fun p hp => hG.lt _ (hH.lt p hp), fun p r hp hr => ?_⟩
-  change M.q (G (H p)) (G (H r)) * ((1 - ‖p‖ ^ 2) * (1 - ‖r‖ ^ 2)) =
-    M.q p r * ((1 - ‖G (H p)‖ ^ 2) * (1 - ‖G (H r)‖ ^ 2))
   have h1 := hG.gap _ _ (hH.lt p hp) (hH.lt r hr)
   have h2 := hH.gap p r hp hr
   have h3 : (1 - ‖H p‖ ^ 2) * (1 - ‖H r‖ ^ 2) ≠ 0 :=

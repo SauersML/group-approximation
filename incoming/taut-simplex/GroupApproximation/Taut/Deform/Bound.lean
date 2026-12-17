@@ -1,6 +1,7 @@
 import GroupApproximation.Taut.Deform.Statement
 import Mathlib.Algebra.QuadraticDiscriminant
 import Mathlib.MeasureTheory.Function.L2Space
+import Mathlib.MeasureTheory.Function.SpecialFunctions.Inner
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 
 /-!

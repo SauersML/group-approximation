@@ -1,0 +1,51 @@
+import GroupApproximation.Taut.Bary.Hyp
+import GroupApproximation.Taut.Boundary.Hyp
+import GroupApproximation.Taut.Frame.Assembly
+import GroupApproximation.Taut.Frame.Two
+import GroupApproximation.Taut.Lattice.Hyp
+import GroupApproximation.Taut.Model.Hyp
+import GroupApproximation.Taut.Simplex.Hyp
+
+/-!
+# Integrable couplings of cocompact lattices in hyperbolic spaces are given by isometries
+
+`theoremOne`: let `H` be the hyperbolic space of dimension `n ≥ 2` over the real numbers, the complex
+numbers or the quaternions, of real dimension at least 4, and let `Γ` be a torsion-free cocompact
+lattice in the group of the hyperbolic form that preserves the orientation. Then every integrable
+ergodic coupling of `Γ` with itself is given by isometries of `H`. No theorem of the literature is a
+hypothesis.
+
+For the real numbers this is contained in Theorem B of U. Bader, A. Furman and R. Sauer
+(arXiv:1006.5193). The proof here is the same for all three kinds of scalars. It uses the barycentre
+method of G. Besson, G. Courtois and S. Gallot. The plan, natural maps for couplings with bounded
+minors of order one less than the dimension, is from A. Savini (arXiv:2003.05237, withdrawn by the
+author in 2022); it follows Sungwoon Kim and Inkang Kim (arXiv:1205.4787), who treat representations.
+-/
+
+set_option autoImplicit false
+
+open MeasureTheory
+
+namespace GroupApproximation.Taut
+
+universe u v
+
+/-- The statement on maps with integrable minors, in the form used in `Frame/Assembly.lean`. -/
+theorem integrableStatement (K : Type u) [NormedDivisionRing K] [StarRing K]
+    [InnerProductSpace ℝ K] [IsHypScalar K] [MeasurableSpace K] [BorelSpace K] (n : ℕ) :
+    IntegrableStatement.{u, v} K n :=
+  fun _ 𝓗 h𝓗 _ hΓ _ _ _ _ _ hc hi i _ hD =>
+    Simplex.exists_integrable_family 𝓗 h𝓗.frame_eq hΓ hc hi i hD.measurableSet
+      hD.isCompact_closure
+
+/-- **Theorem 1.** Every integrable ergodic coupling of a torsion-free cocompact lattice with itself
+is given by isometries of the hyperbolic space, if the real dimension is at least 4. -/
+theorem theoremOne : TheoremOne.{u, v} := by
+  intro K _ _ _ _ n hn hN Γ hΓ hO Ω _ _ _ m hc he hi
+  letI : MeasurableSpace K := borel K
+  haveI : BorelSpace K := ⟨rfl⟩
+  exact isGivenByIsometries_of_pieces (hypSpaceExists K n) (Bary.hypBarycentreExists K n)
+    (hypActionStatement K n) (Boundary.boundaryStatement K n) (degreeStatement K n)
+    (integrableStatement K n) hn hN hΓ hO hc he hi
+
+end GroupApproximation.Taut

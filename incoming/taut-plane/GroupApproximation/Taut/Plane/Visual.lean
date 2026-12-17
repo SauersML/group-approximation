@@ -33,7 +33,16 @@ variable (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 /-- The surface measure of the unit sphere, divided by its total mass. -/
 noncomputable def vis0 : Measure (Bary.Boundary E) := (sph E univ)⁻¹ • sph E
 
-variable {E} (hN : 2 ≤ Module.finrank ℝ E)
+variable {E}
+
+/-- A nonempty open set of the sphere has positive measure. -/
+theorem vis0_ne_zero_of_isOpen {U : Set (Bary.Boundary E)} (hU : IsOpen U) (hne : U.Nonempty) :
+    vis0 E U ≠ 0 := by
+  intro h
+  rw [vis0, Measure.smul_apply, smul_eq_mul, mul_eq_zero, ENNReal.inv_eq_zero] at h
+  exact h.elim (measure_ne_top _ _) (hU.measure_ne_zero _ hne)
+
+variable (hN : 2 ≤ Module.finrank ℝ E)
 
 include hN
 
@@ -46,14 +55,7 @@ theorem isProbabilityMeasure_vis0 : IsProbabilityMeasure (vis0 E) := ⟨by
   rw [vis0, Measure.smul_apply, smul_eq_mul,
     ENNReal.inv_mul_cancel (sph_univ_ne_zero' hN) (measure_ne_top _ _)]⟩
 
-/-- A nonempty open set of the sphere has positive measure. -/
-theorem vis0_ne_zero_of_isOpen {U : Set (Bary.Boundary E)} (hU : IsOpen U) (hne : U.Nonempty) :
-    vis0 E U ≠ 0 := by
-  haveI : Nontrivial E := Module.nontrivial_of_finrank_pos (R := ℝ) (by omega)
-  intro h
-  rw [vis0, Measure.smul_apply, smul_eq_mul, mul_eq_zero, ENNReal.inv_eq_zero] at h
-  exact h.elim (measure_ne_top _ _) (hU.measure_ne_zero _ hne)
-
+open scoped Pointwise in
 theorem vis0_singleton (ζ : Bary.Boundary E) : vis0 E {ζ} = 0 := by
   have h1 : sph E {ζ} = 0 := by
     change (volume : Measure E).toSphere {ζ} = 0
@@ -114,6 +116,7 @@ theorem continuous_busemann_left (hy : ‖y‖ < 1) :
   exact (continuousOn_ell hy).comp_continuous continuous_subtype_val
     fun ξ => sphere_subset_closedBall ξ.2
 
+omit [InnerProductSpace ℝ E] in
 theorem one_sub_sq_pos' {x : E} (hx : ‖x‖ < 1) : 0 < 1 - ‖x‖ ^ 2 := by
   nlinarith [norm_nonneg x]
 
@@ -240,6 +243,7 @@ theorem integral_sph_mot (hN : 2 ≤ Module.finrank ℝ E) (hδ : ∀ ξ : Bary.
 
 /-! ### The measure seen from a point -/
 
+omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
 theorem continuous_exp_busemann (h : ℝ) (hy : ‖y‖ < 1) :
     Continuous fun ξ : Bary.Boundary E => Real.exp (-h * M.lines.busemann ξ y) :=
   Real.continuous_exp.comp (continuous_const.mul (continuous_busemann_left hy))
@@ -314,10 +318,10 @@ theorem vis0_absolutelyContinuous (h : ℝ) (hy : ‖y‖ < 1) :
     (continuous_exp_busemann h hy).measurable).aemeasurable (Eventually.of_forall fun ξ => ?_)
   exact (ENNReal.ofReal_pos.2 (Real.exp_pos _)).ne'
 
-theorem visual_ne_zero_of_isOpen (hN : 2 ≤ Module.finrank ℝ E) (h : ℝ) (hy : ‖y‖ < 1)
-    {U : Set (Bary.Boundary E)} (hU : IsOpen U) (hne : U.Nonempty) :
+theorem visual_ne_zero_of_isOpen (h : ℝ) (hy : ‖y‖ < 1) {U : Set (Bary.Boundary E)}
+    (hU : IsOpen U) (hne : U.Nonempty) :
     M.lines.visual (vis0 E) h y U ≠ 0 := fun h0 =>
-  vis0_ne_zero_of_isOpen hN hU hne (vis0_absolutelyContinuous h hy h0)
+  vis0_ne_zero_of_isOpen hU hne (vis0_absolutelyContinuous h hy h0)
 
 theorem visual_singleton (hN : 2 ≤ Module.finrank ℝ E) (h : ℝ) (y : E) (ξ : Bary.Boundary E) :
     M.lines.visual (vis0 E) h y {ξ} = 0 :=

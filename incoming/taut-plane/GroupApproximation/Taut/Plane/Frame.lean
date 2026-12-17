@@ -105,11 +105,21 @@ theorem pt_ofPt {y : E} (hy : ‖y‖ < 1) : pt (ofPt y) = y :=
 
 theorem pt_zero : pt (0 : E) = 0 := smul_zero _
 
-theorem contDiff_pt {n : WithTop ℕ∞} : ContDiff ℝ n (pt : E → E) :=
-  OpenPartialHomeomorph.contDiff_univUnitBall
+theorem contDiff_pt {n : WithTop ℕ∞} : ContDiff ℝ n (pt : E → E) := by
+  have h1 : ContDiff ℝ n fun y : E => 1 + ‖y‖ ^ 2 :=
+    contDiff_const.add (contDiff_id.norm_sq (𝕜 := ℝ))
+  have h2 : ∀ y : E, 1 + ‖y‖ ^ 2 ≠ 0 := fun y => by positivity
+  have h3 : ∀ y : E, √(1 + ‖y‖ ^ 2) ≠ 0 := fun y => (Real.sqrt_pos.2 (by positivity)).ne'
+  exact ((h1.sqrt h2).inv h3).smul contDiff_id
 
-theorem contDiffOn_ofPt {n : WithTop ℕ∞} : ContDiffOn ℝ n (ofPt : E → E) (ball 0 1) :=
-  OpenPartialHomeomorph.contDiffOn_univUnitBall_symm
+theorem contDiffOn_ofPt {n : WithTop ℕ∞} : ContDiffOn ℝ n (ofPt : E → E) (ball 0 1) := by
+  have h1 : ContDiffOn ℝ n (fun y : E => 1 - ‖y‖ ^ 2) (ball 0 1) :=
+    contDiffOn_const.sub (contDiffOn_id.norm_sq (𝕜 := ℝ))
+  have h2 : ∀ y ∈ ball (0 : E) 1, 0 < 1 - ‖y‖ ^ 2 := fun y hy => by
+    have h := mem_ball_zero_iff.1 hy
+    nlinarith [norm_nonneg y]
+  exact ((h1.sqrt fun y hy => (h2 y hy).ne').inv fun y hy =>
+    (Real.sqrt_pos.2 (h2 y hy)).ne').smul contDiffOn_id
 
 theorem contDiffAt_ofPt {n : WithTop ℕ∞} {y : E} (hy : ‖y‖ < 1) :
     ContDiffAt ℝ n (ofPt : E → E) y :=
@@ -248,6 +258,8 @@ theorem norm_fderiv_mot (hx : ‖x‖ < 1) (v : E) :
 
 /-! ### The determinant -/
 
+section Determinant
+
 variable [FiniteDimensional ℝ E]
 
 /-- The determinant at `x` of the motion that takes `x` to the centre. -/
@@ -270,8 +282,9 @@ theorem det_sq_self {δ : ℕ} (hδ : ∀ ξ : Bary.Boundary E,
     have ha1 : a * (1 - ‖x‖ ^ 2) = 1 := by rw [ha, inv_mul_cancel₀ h0.ne']
     have ha2 : a + (a ^ 2 - a) = a ^ 2 := by ring
     have hS : ∀ v, ‖(fderiv ℝ (M.mot x) x : E →ₗ[ℝ] E) v‖ ^ 2 =
-        ⟪(a • LinearMap.id + (a ^ 2 - a) • (M.lines.proj ξ : E →ₗ[ℝ] E)) v, v⟫ := fun v => by
-      have h1 : ⟪(a • LinearMap.id + (a ^ 2 - a) • (M.lines.proj ξ : E →ₗ[ℝ] E)) v, v⟫ =
+        ⟪(a • LinearMap.id + (a ^ 2 - a) • (M.lines.proj ξ : E →ₗ[ℝ] E) : E →ₗ[ℝ] E) v, v⟫ := by
+      intro v
+      have h1 : ⟪(a • LinearMap.id + (a ^ 2 - a) • (M.lines.proj ξ : E →ₗ[ℝ] E) : E →ₗ[ℝ] E) v, v⟫ =
           a * ‖v‖ ^ 2 + (a ^ 2 - a) * ⟪M.lines.proj ξ v, v⟫ := by
         change ⟪a • v + (a ^ 2 - a) • M.lines.proj ξ v, v⟫ = _
         rw [inner_add_left, real_inner_smul_left, real_inner_smul_left, real_inner_self_eq_norm_sq]
@@ -283,8 +296,10 @@ theorem det_sq_self {δ : ℕ} (hδ : ∀ ξ : Bary.Boundary E,
       generalize ‖x‖ ^ 2 = r at h2 ha1
       have h3 : a ^ 2 * (1 - r) ^ 2 = 1 := by rw [← mul_pow, ha1, one_pow]
       linear_combination a ^ 2 * h2 - d * h3 + (a * ‖v‖ ^ 2 - a * c) * ha1
-    have hsym : ∀ v w, ⟪(a • LinearMap.id + (a ^ 2 - a) • (M.lines.proj ξ : E →ₗ[ℝ] E)) v, w⟫ =
-        ⟪v, (a • LinearMap.id + (a ^ 2 - a) • (M.lines.proj ξ : E →ₗ[ℝ] E)) w⟫ := fun v w => by
+    have hsym : ∀ v w,
+        ⟪(a • LinearMap.id + (a ^ 2 - a) • (M.lines.proj ξ : E →ₗ[ℝ] E) : E →ₗ[ℝ] E) v, w⟫ =
+        ⟪v, (a • LinearMap.id + (a ^ 2 - a) • (M.lines.proj ξ : E →ₗ[ℝ] E) : E →ₗ[ℝ] E) w⟫ := by
+      intro v w
       change ⟪a • v + (a ^ 2 - a) • M.lines.proj ξ v, w⟫ =
         ⟪v, a • w + (a ^ 2 - a) • M.lines.proj ξ w⟫
       rw [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_left,
@@ -345,9 +360,9 @@ theorem det_sq_mot {δ : ℕ} (hδ : ∀ ξ : Bary.Boundary E,
         ring
     _ = (1 - ‖y‖ ^ 2) ^ D := by rw [h3, mul_one]
 
-/-! ### The frame -/
+end Determinant
 
-omit [FiniteDimensional ℝ E]
+/-! ### The frame -/
 
 theorem contDiff_joint {n : WithTop ℕ∞} :
     ContDiff ℝ n fun p : E × E => M.mot (pt p.1) (pt p.2) := by

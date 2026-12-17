@@ -1,6 +1,8 @@
 import GroupApproximation.Taut.Bary.Unique
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.Analysis.Normed.Module.FiniteDimension
+import Mathlib.MeasureTheory.Constructions.HaarToSphere
+import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 
 set_option autoImplicit false
 
@@ -10,6 +12,7 @@ set_option autoImplicit false
 On the boundary such a motion is a linear isometry (`Motion.exists_isometry`). Therefore a measure
 on the sphere that is invariant under linear isometries, and that is carried to the measure seen
 from `y` by one motion with `0 ↦ y`, has this property for all motions (`isVisual_of_isometry`).
+The surface measure of the sphere is invariant under linear isometries (`toSphere_map`).
 -/
 
 open MeasureTheory Metric Set Filter Topology InnerProductSpace
@@ -127,5 +130,36 @@ theorem isVisual_of_isometry [IsProbabilityMeasure ν] (h0 : ∀ ξ, ν {ξ} = 0
   moment := hmom
 
 end Lines
+
+/-! ### The surface measure -/
+
+section Isometry
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  [MeasurableSpace E] [BorelSpace E]
+
+open scoped Pointwise in
+/-- The surface measure of the sphere is invariant under linear isometries. -/
+theorem toSphere_map (A : E ≃ₗᵢ[ℝ] E) (e : Boundary E ≃ₜ Boundary E)
+    (he : ∀ ξ, (e ξ : E) = A ξ) :
+    (volume : Measure E).toSphere.map e = (volume : Measure E).toSphere := by
+  ext s hs
+  have h1 : Ioo (0 : ℝ) 1 • ((↑) '' (e ⁻¹' s) : Set E) =
+      A ⁻¹' (Ioo (0 : ℝ) 1 • ((↑) '' s : Set E)) := by
+    ext x
+    simp only [mem_preimage, Set.mem_smul, mem_image]
+    constructor
+    · rintro ⟨r, hr, -, ⟨ξ, hξ, rfl⟩, rfl⟩
+      exact ⟨r, hr, e ξ, ⟨e ξ, hξ, rfl⟩, by rw [he, map_smul]⟩
+    · rintro ⟨r, hr, -, ⟨η, hη, rfl⟩, hx⟩
+      refine ⟨r, hr, e.symm η, ⟨e.symm η, ?_, rfl⟩, A.injective ?_⟩
+      · rw [e.apply_symm_apply]
+        exact hη
+      · rw [map_smul, ← he, e.apply_symm_apply, hx]
+  rw [Measure.map_apply e.measurable hs, Measure.toSphere_apply' _ (e.measurable hs),
+    Measure.toSphere_apply' _ hs, h1,
+    A.measurePreserving.measure_preimage_emb A.toHomeomorph.measurableEmbedding]
+
+end Isometry
 
 end GroupApproximation.Taut.Bary

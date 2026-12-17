@@ -269,12 +269,12 @@ theorem seenFrom [NeZero N] (x : ZMod N) :
 
 /-! ### The process -/
 
-/-- Functions of the height at one site that grow at most exponentially are tame. -/
-theorem tame_loops [NeZero N] (c : ℝ) (x : ZMod N) {f : ℤ → ℝ} (hf : Mild f) :
-    (exclusion N c).Tame fun h ↦ f (h x) := by
-  obtain ⟨a, b, ha, hf⟩ := hf
+/-- Functions that grow at most exponentially with the greatest height are tame. -/
+theorem tame_of_growth [NeZero N] (c : ℝ) {f : (ZMod N → ℤ) → ℝ} {a b : ℝ} (ha : 0 ≤ a)
+    (hf : ∀ (h : ZMod N → ℤ) (K : ℤ), 0 ≤ K → (∀ r, -K ≤ h r ∧ h r ≤ K) →
+      |f h| ≤ a * Real.exp (b * K)) : (exclusion N c).Tame f := by
   refine tame_of_size (S := fun (h : ZMod N → ℤ) K ↦ ∀ r, -K ≤ h r ∧ h r ≤ K) (fun h ↦ ?_)
-    (fun i h K hK hh r ↦ ?_) ha fun h K hK hh ↦ hf _ K hK (hh x).1 (hh x).2
+    (fun i h K hK hh r ↦ ?_) ha hf
   · exact ⟨∑ r, |h r|, sum_nonneg fun _ _ ↦ abs_nonneg _, fun r ↦ abs_le.1
       (single_le_sum (f := fun r ↦ |h r|) (fun _ _ ↦ abs_nonneg _) (mem_univ r))⟩
   · have key : ∀ (y : ZMod N) (v : ℤ), (v = 1 ∨ v = -1) →
@@ -307,6 +307,12 @@ theorem tame_loops [NeZero N] (c : ℝ) (x : ZMod N) {f : ℤ → ℝ} (hf : Mil
       · have h1 : drop y h = h := if_neg e
         rw [h1]
         exact stay
+
+/-- Functions of the height at one site that grow at most exponentially are tame. -/
+theorem tame_loops [NeZero N] (c : ℝ) (x : ZMod N) {f : ℤ → ℝ} (hf : Mild f) :
+    (exclusion N c).Tame fun h ↦ f (h x) := by
+  obtain ⟨a, b, ha, hf⟩ := hf
+  exact tame_of_growth c ha fun h K hK hh ↦ hf _ K hK (hh x).1 (hh x).2
 
 /-- The generator of the process on a closed path. -/
 theorem gen_loop [NeZero N] (hh : IsLoop h) (c : ℝ) (g : (ZMod N → ℤ) → ℝ) :

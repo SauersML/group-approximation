@@ -317,21 +317,29 @@ theorem eHighArtinHasse_theta_act (act : Q → M → M)
 
 #audit_axioms GroupApproximation.BooneHigman.Metabelian.Coprimary.eHighArtinHasse_theta_act
 
-/-- The pieces put together, for a commutative subalgebra `B` of an arbitrary finite-dimensional
-algebra `A`.  Because `A` is arbitrary, Lean has no endomorphisms to unfold here.  Commutativity
-comes last, so that `θ` and `σ` are stated with the ring structure every subalgebra has. -/
-theorem eHighArtinHasse_pack {A : Type} [Ring A] [Algebra L A] [FiniteDimensional L A]
-    (act : Q → M → M) (B : Subalgebra L A)
+/-- The translation algebra is finite-dimensional, because `V` is. -/
+theorem eHighArtinHasse_alg_finite (V : Submodule L (M → L)) [FiniteDimensional L V]
+    (htrans : ∀ m : M, ∀ f ∈ V, (fun x => f (x + m)) ∈ V) :
+    Module.Finite L (eHighArtinHasse_alg V htrans) :=
+  FiniteDimensional.finiteDimensional_subalgebra _
+
+#audit_axioms GroupApproximation.BooneHigman.Metabelian.Coprimary.eHighArtinHasse_alg_finite
+
+/-- The pieces put together, for a commutative subalgebra `B` of an arbitrary algebra `A`.  Because
+`A` is arbitrary, Lean has no endomorphisms to unfold here.  Only the semiring structure of `A`
+occurs; the subtraction of `B` comes from the field `L`. -/
+theorem eHighArtinHasse_pack {A : Type} [Semiring A] [Algebra L A]
+    (act : Q → M → M) (B : Subalgebra L A) (hfin : Module.Finite L B)
     (θ : Multiplicative M →* B) (σ : Q →* (B ≃ₐ[L] B)) (hθ : Function.Injective θ)
     (hσ : ∀ (q : Q) (m : M),
       θ (Multiplicative.ofAdd (act q m)) = σ q (θ (Multiplicative.ofAdd m)))
-    (hB : IsMulCommutative B) :
+    (hB : ∀ a b : B, a * b = b * a) :
     ∃ (B : Type) (_ : CommRing B) (_ : Algebra L B), Module.Finite L B ∧
       ∃ (θ : Multiplicative M →* B) (σ : Q →* (B ≃ₐ[L] B)), Function.Injective θ ∧
         ∀ (q : Q) (m : M),
           θ (Multiplicative.ofAdd (act q m)) = σ q (θ (Multiplicative.ofAdd m)) :=
-  haveI := hB
-  ⟨B, inferInstance, Subalgebra.algebra B, inferInstance, θ, σ, hθ, hσ⟩
+  ⟨B, { Algebra.semiringToRing L (A := B) with mul_comm := hB }, Subalgebra.algebra B, hfin,
+    θ, σ, hθ, hσ⟩
 
 #audit_axioms GroupApproximation.BooneHigman.Metabelian.Coprimary.eHighArtinHasse_pack
 
@@ -350,13 +358,14 @@ theorem eHighArtinHasse_exists_units_of_polyFun (act : Q → M → M)
       ∃ (θ : Multiplicative M →* B) (σ : Q →* (B ≃ₐ[L] B)), Function.Injective θ ∧
         ∀ (q : Q) (m : M),
           θ (Multiplicative.ofAdd (act q m)) = σ q (θ (Multiplicative.ofAdd m)) := by
-  refine eHighArtinHasse_pack act (eHighArtinHasse_alg V htrans) (eHighArtinHasse_theta V htrans)
-    (eHighArtinHasse_sigma act hadd hmul hone V htrans hact)
+  have hcomm : IsMulCommutative (eHighArtinHasse_alg V htrans) :=
+    Algebra.isMulCommutative_adjoin L (by
+      rintro _ ⟨a, rfl⟩ _ ⟨b, rfl⟩
+      rw [← map_mul, ← map_mul, mul_comm a b])
+  exact eHighArtinHasse_pack act _ (eHighArtinHasse_alg_finite V htrans)
+    (eHighArtinHasse_theta V htrans) (eHighArtinHasse_sigma act hadd hmul hone V htrans hact)
     (eHighArtinHasse_theta_injective V htrans hsep)
-    (eHighArtinHasse_theta_act act hadd hmul hone V htrans hact)
-    (Algebra.isMulCommutative_adjoin L ?_)
-  rintro _ ⟨a, rfl⟩ _ ⟨b, rfl⟩
-  rw [← map_mul, ← map_mul, mul_comm a b]
+    (eHighArtinHasse_theta_act act hadd hmul hone V htrans hact) hcomm.is_comm.comm
 
 #audit_axioms GroupApproximation.BooneHigman.Metabelian.Coprimary.eHighArtinHasse_exists_units_of_polyFun
 

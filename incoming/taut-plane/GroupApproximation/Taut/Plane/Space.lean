@@ -364,7 +364,7 @@ noncomputable def space (hN : 3 ≤ Module.finrank ℝ E) {δ : ℕ} (hδ : ∀ 
   le_β y z ε hε := by
     haveI : Nontrivial E := Module.nontrivial_of_finrank_pos (R := ℝ) (by omega)
     obtain ⟨b, hb⟩ := exists_busemann_sub_eq (M := M) y z
-    refine visual_ne_zero_of_isOpen (by omega) _ (norm_pt_lt y) (isOpen_lt continuous_const
+    refine visual_ne_zero_of_isOpen _ (norm_pt_lt y) (isOpen_lt continuous_const
       ((continuous_busemann_left (norm_pt_lt y)).sub
         (continuous_busemann_left (norm_pt_lt z)))) ⟨b, ?_⟩
     change M.dst y z - ε < M.lines.busemann b (pt y) - M.lines.busemann b (pt z)

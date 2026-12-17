@@ -430,7 +430,7 @@ theorem mot_inv_zero (hy : ‖y‖ < 1) : M.mot (M.mot y 0) 0 = y := by
   rwa [mot_self hy] at h
 
 theorem mot_mot_inv (hy : ‖y‖ < 1) (hp : ‖p‖ ≤ 1) : M.mot y (M.mot (M.mot y 0) p) = p := by
-  have h := mot_inv_mot (M := M) (norm_mot_zero hy) hp
+  have h := mot_inv_mot (M := M) (norm_mot_zero (M := M) hy) hp
   rwa [mot_inv_zero hy] at h
 
 /-! ### Continuity and smoothness -/
