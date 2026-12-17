@@ -9,6 +9,9 @@ artifacts:
   - research/artifacts/power-return-certificates-have-linear-area-2026-09-08.md
 ---
 
+**Dead.** The second prerequisite and the target are both false, by `powers-never-return-at-one-price`. The text below is
+from the time before that.
+
 Use a commutator-type cursor and represent the exponent as data in a
 repeated-squaring execution.  Do not replay the execution to verify it.  The
 machine should emit a terminal word `c_m` whose discrepancy from the

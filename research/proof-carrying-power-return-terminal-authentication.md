@@ -3,11 +3,15 @@ rg: 2
 id: proof-carrying-power-return-terminal-authentication
 kind: claim
 title: A finite cursor machine authenticates every exponent return through one constant-size terminal port
+refuted_by:
+  - powers-never-return-at-one-price
 artifacts:
   - research/artifacts/power-return-certificates-have-linear-area-2026-09-08.md
 distinct_from:
   conjugacy-addressed-opnorm-challenges-are-lossless: that transports a check already known to be a conjugate of a root relator; this must build the terminal semantic equality to the addressed power.
 ---
+
+**REFUTED** by `powers-never-return-at-one-price`: the semantic estimate below holds for no group.
 
 Construct finite syntax which executes repeated squaring for every exponent
 `m`, emits a terminal certificate for `w^m`, and makes the discrepancy between
@@ -35,5 +39,7 @@ ordinary relator area of every nontrivial cursor's return grows at
 least linearly with the exponent. This applies to commutator cursors
 and finitely enlarged presentations. An isolated one-cell port is
 not excluded, but its semantic estimate cannot also come from a
-bounded-area certificate. The analytic semantic estimate remains
-unconstructed.
+bounded-area certificate. The analytic semantic estimate is impossible as
+well: `c_m` differs from a conjugate of `w` by a conjugate of one of finitely
+many fixed words, so it is close to 1 near the trivial model, and Theorem 1 of
+`powers-never-return-at-one-price` applies.

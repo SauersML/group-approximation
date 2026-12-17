@@ -28,4 +28,4 @@ If there are more relators than generators, then `c(U) = 0`.
 - One special change, namely the one that makes the relators exact.
 - Groups that are not perfect.
 
-**Status.** The proof is by an AI agent; a second AI agent has read it and found no error. One web search did not show it; we have not searched the literature thoroughly and do not claim that it is new. The argument for stability by second cohomology is due to De Chiffre, Glebsky, Lubotzky and Thom (arXiv:1711.10238), for the Frobenius norm.
+**Status.** The proof is by an AI agent. Two other AI agents have read the proof and found no error. No human expert has read it. One web search did not show it; we have not searched the literature thoroughly and do not claim that it is new. The argument for stability by second cohomology is due to De Chiffre, Glebsky, Lubotzky and Thom (arXiv:1711.10238), for the Frobenius norm.

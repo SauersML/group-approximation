@@ -21,8 +21,10 @@ unitary tuple satisfies
 
 Then every norm-corona homomorphism kills `w`, so `Gamma` is non-MF.
 
-This is a conditional criterion, not an unconditional construction.  Its only
-open construction input is `uniform-power-return-self-hash`; the recurrence
+This is a conditional criterion, not an unconditional construction.  The
+implication is correct, but no group satisfies its hypothesis:
+`powers-never-return-at-one-price`.  So the only construction input,
+`uniform-power-return-self-hash`, is refuted.  The recurrence
 and contradiction after UPR are elementary and do not invoke property `(T)`,
 Hilbert--Schmidt norm, projections, finite central subgroups, or
 renormalization.  The frozen-coordinate quantitative contradiction is

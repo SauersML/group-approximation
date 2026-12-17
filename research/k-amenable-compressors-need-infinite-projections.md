@@ -102,7 +102,8 @@ two kinds:
 
 For `L = V` (Thompson's group, which embeds in `R^x` and has the Haagerup
 property), the second kind asks for such a projection in the maximal algebra
-of `V`. Whether one exists is not decided here.
+of `V`. None exists: `commensurating-groups-have-no-invisible-projections`
+(added on 17 December 2026).
 
 For amenable `L`, the second kind is empty.
 
