@@ -3,7 +3,7 @@ rg: 2
 id: op-fewest-faces-around-an-axis
 kind: claim
 title: The least number of faces of a centrally symmetric polytope with several groups of mirrors around one axis; for two threefold axes it is 267, attained by a twisted prism
-artifacts: [research/artifacts/op-convex/orbit_count.py, research/artifacts/op-convex/above_middle_below.svg]
+artifacts: [research/artifacts/op-convex/orbit_count.py, research/artifacts/op-convex/orbit_count_out.txt, research/artifacts/op-convex/above_middle_below.svg]
 ---
 **Statement.** Faces are nonempty and a polytope is a face of itself. Let `W` be a finite reflection group on `R^d` whose fixed space is a line, with irreducible components `W_1, …, W_q` of the types `A_n`, `B_n`, `D_n` (`n >= 4`), `H_3`, `F_4`, `H_4`, `I_2(p)` (`p >= 3`). Let `P = -P` be a `W`-invariant convex polytope with interior points. Give each component two numbers:
 
@@ -43,7 +43,7 @@ Filed on 2026-12-16 in commit 4f15792ac, before any computer search for these gr
 1. Two permutation groups `S_3 × S_3` around an axis: a search finds `267` and nothing below. (Proved since: (a) and (b).)
 2. `S_3 × S_5` around an axis. By (a) the least number is at least `2·7·51 + 13·141 = 2547`, and it is at most `2·7·31 + 13·181 = 2787`, by the twisted prism over triangle × 4-simplex. Prediction: `2787`. This is a guess: it says that a small middle block in one group and a large one in the other never save a face.
 
-**Evidence.** The search for both predictions, with `research/artifacts/op-convex/orbit_count.py`, has not run yet (16 December, 09:40). The fresh reader recomputed the cases `A_2 × A_2` (267), `A_2 × A_3` (729) and `A_2 × A_4` (bound 2547) by hand.
+**Evidence.** Both predictions held. The search with `research/artifacts/op-convex/orbit_count.py` ran on 17 December ([output](artifacts/op-convex/orbit_count_out.txt)): for `S_3 × S_3` the smallest number among 346,666 polytopes is `267`, for `S_3 × S_5` it is `2787` among 92,136. Each search was ended by its limit of 240 seconds, so it does not show that nothing smaller exists; for `S_3 × S_5` only the bounds `2547` and `2787` are proved. The fresh reader recomputed the cases `A_2 × A_2` (267), `A_2 × A_3` (729) and `A_2 × A_4` (bound 2547) by hand.
 
 ## Attempts
 
