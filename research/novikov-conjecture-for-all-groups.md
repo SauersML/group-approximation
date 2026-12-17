@@ -45,7 +45,7 @@ Both consequences are in J. Rosenberg, *C*-algebras, positive scalar curvature, 
 
 It is a statement about one group: `one-fp-group-tests-the-novikov-conjecture`.
 
-Which operations keep the conjecture true: `closure-of-the-novikov-conjecture` (open claim, the written proof is unread). In short: directed colimits and the way up from finite index do; for quotients by acyclic normal subgroups it is the whole conjecture. For all groups together, Ogle and Ye ([arXiv:1109.6356](https://arxiv.org/abs/1109.6356)) reduce it to rational isomorphism of L-theory assembly for acyclic groups.
+Which operations keep the conjecture true: `closure-of-the-novikov-conjecture` (proved, with one part resting on two quoted facts). In short: directed colimits and the way up from finite index do; for quotients by acyclic normal subgroups it is the whole conjecture. For all groups together, Ogle and Ye ([arXiv:1109.6356](https://arxiv.org/abs/1109.6356)) reduce it to rational isomorphism of L-theory assembly for acyclic groups.
 
 ## Attempts
 
