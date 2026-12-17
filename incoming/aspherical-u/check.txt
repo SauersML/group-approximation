@@ -1,2 +1,0 @@
-# aspherical-u, 2026-12-16 23:05: Two connected open sets that cover a simply connected space meet in a connected set
-GroupApproximation.Aspherical.ConnectedInter GroupApproximation.Aspherical.isPreconnected_inter GroupApproximation.Aspherical.isPathConnected_inter
