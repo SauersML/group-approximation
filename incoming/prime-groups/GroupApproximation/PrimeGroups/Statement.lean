@@ -5,9 +5,9 @@ import Mathlib
 
 Some infinite groups behave like prime numbers among products: such a group is a coarse retract of a
 product only if it is one of a factor, products of such groups have only one factorization up to
-quasi-isometry, and such a group can be cancelled.  The reason is a *hole with an address*: a cycle
-of dimension `k` that cannot be filled at any scale, together with a counter that sees it, but sees
-no cycle of bounded size elsewhere.
+quasi-isometry, and such a group can be cancelled.  The reason are *holes with addresses*: for every
+scale `s` there is a cycle of dimension `k`, of a fixed scale `s₀`, that cannot be filled at the
+scale `s`, together with a counter that sees it, but sees no cycle of bounded size elsewhere.
 
 This file contains the definitions and the statements, as propositions.  It proves nothing.  The
 proofs are in the other files of this folder; the source is the page
@@ -16,19 +16,28 @@ proofs are in the other files of this folder; the source is the page
 * **Coarse maps.** `CoarseLip`, `Close`, `IsQuasiIsometry`, `CoarseRetract`, `CoarselyConnected`,
   `UnboundedSpace`.
 * **Chains.** A simplex of dimension `j` is a list of `j + 1` points, repetitions allowed.
-  `Chain R X` is the free `R`-module on all lists, and `bd` is the usual boundary.  The empty list is
-  the one simplex of dimension `-1`, so this is the augmented complex.  `rips R X s n` are the chains
-  of lists of length `n` whose points have pairwise distances at most `s`; `cycles R X s k` and
-  `bounds R X s k` are the cycles and the boundaries of dimension `k` in the Rips complex at scale
-  `s`.
-* **Finiteness.** `CoarselyAcyclic R X k`: cycles of dimension less than `k` can be filled at a larger
-  scale that depends only on the scale of the cycle.  For a finitely generated group this is type
-  `FP_k` over `R`, by Brown's criterion.  This is not used here; it is our definition.
-* **Addresses.** `IsAddress` and `HasAddresses`, for metric spaces, and `GroupHasAddresses` for groups
-  with a left invariant metric, where it is enough to look at the point `1`.
+  `Chain R X` is the free `R`-module on all lists, and `bd` is the usual boundary.  The empty list
+  is the one simplex of dimension `-1`, so this is the augmented complex.  `rips R X s n` are the
+  chains of lists of length `n` whose points have pairwise distances at most `s`; `cycles R X s k`
+  and `bounds R X s k` are the cycles and the boundaries of dimension `k` in the Rips complex at
+  scale `s`.
+* **Finiteness.** `CoarselyAcyclic R X k`: cycles of dimension less than `k` can be filled at a
+  larger scale that depends only on the scale of the cycle.  For a finitely generated group this is
+  type `FP_k` over `R`, by Brown's criterion.  This is not used here; it is our definition.
+* **Addresses.** `IsAddress` and `HasAddresses`, for metric spaces, and `GroupHasAddresses` for
+  groups with a left invariant metric, where it is enough to look at the point `1`.
 * **Statements.** `OnePersonDecides`, `EuclidsLemma`, `UniqueFactorization`, `Cancels`.
 
 Products have the maximum metric, as in Mathlib.  It is equivalent to the sum of the metrics.
+
+**Not in this file.**  The core (Lemma 3 of the proof) and invariance under quasi-isometries are in
+`Core.lean`, part 5 of the page (the centre) is in `Groups.lean`, and part 7 (lamplighter groups) in
+`Lamps.lean`.  Parts 6 and 8 (addresses from the top dimension, and from pieces) are not formalized.
+
+**Earlier work.**  For lamplighter groups over `ℤ`, the central argument, and the cancellation of a
+factor `ℤ ^ k` beside such a group, are due to Z. He, *Euclidean cancellation and cardinality
+rigidity for stabilised lamplighters*, 2026, doi:10.5281/zenodo.25038293.  See "Known before" on
+the page.
 
 No human expert has reviewed this.
 -/
@@ -96,8 +105,8 @@ def simplex (l : List X) : Chain R X := Finsupp.single l 1
 /-- The cone with top `x`: it puts `x` in front of every list. -/
 def cone (x : X) : Chain R X →ₗ[R] Chain R X := Finsupp.lmapDomain R R (List.cons x)
 
-/-- The boundary of a list.  The recursion is `∂(x₀, …, xₙ) = (x₁, …, xₙ) - x₀ * ∂(x₁, …, xₙ)`, which
-is the usual alternating sum of the lists with one entry left out. -/
+/-- The boundary of a list.  The recursion is `∂(x₀, …, xₙ) = (x₁, …, xₙ) - x₀ * ∂(x₁, …, xₙ)`,
+which is the usual alternating sum of the lists with one entry left out. -/
 def bdList : List X → Chain R X
   | [] => 0
   | x :: l => simplex l - cone x (bdList l)
@@ -133,8 +142,8 @@ section Addresses
 variable {R : Type u} [CommRing R] {X : Type v} [PseudoMetricSpace X]
 
 /-- The counter `φ` on the cycles of dimension `k` at scale `s` is an *address* near the point `g`,
-with the bounds `D`: it is `0` on boundaries, and it is `0` on every cycle whose points have pairwise
-distances at most `r` and are all farther than `D r` from `g`. -/
+with the bounds `D`: it is `0` on boundaries, and it is `0` on every cycle whose points have
+pairwise distances at most `r` and are all farther than `D r` from `g`. -/
 structure IsAddress {s : ℝ} {k : ℕ} {A : Type*} [AddCommGroup A] (φ : cycles R X s k →+ A) (g : X)
     (D : ℝ → ℝ) : Prop where
   boundary : ∀ w : cycles R X s k, (w : Chain R X) ∈ bounds R X s k → φ w = 0
@@ -146,8 +155,8 @@ variable (R X)
 
 /-- **The holes of `X` have addresses**, in dimension `k ≥ 1` and over `R`.  Cycles of smaller
 dimension can be filled, and there is a scale `s₀` such that for every larger scale `s` there are
-bounds `ρ` and `D` with this property: for every point `g` there are an address near `g` at scale `s`,
-and a cycle of scale `s₀` within distance `ρ` of `g`, on which the address is not `0`.
+bounds `ρ` and `D` with this property: for every point `g` there are an address near `g` at scale
+`s`, and a cycle of scale `s₀` within distance `ρ` of `g`, on which the address is not `0`.
 
 The bounds do not depend on `g`.  The values of the counter may lie in any abelian group; the
 universe is large enough for all quotients of the group of cycles. -/
@@ -180,17 +189,17 @@ def OnePersonDecides (X : Type v) [PseudoMetricSpace X] : Prop :=
   ∀ (n : ℕ) (m : (Fin n → X) → X), CoarseLip m → Close (fun x ↦ m fun _ ↦ x) id →
     ∃ i, Close m fun x ↦ x i
 
-/-- **Euclid's lemma.**  If `X` is a coarse retract of a product of two metric spaces, then it is one
-of a factor. -/
+/-- **Euclid's lemma.**  If `X` is a coarse retract of a product of two metric spaces, then it is
+one of a factor. -/
 def EuclidsLemma (X : Type v) [PseudoMetricSpace X] : Prop :=
   ∀ (Y Z : Type w) [PseudoMetricSpace Y] [PseudoMetricSpace Z],
     CoarseRetract X (Y × Z) → CoarseRetract X Y ∨ CoarseRetract X Z
 
 /-- **Unique factorization.**  Every quasi-isometry `F` from a finite product of unbounded coarsely
-connected spaces `P l` to the product of the `X j` is close to a product of quasi-isometries: there is
-a map `σ` onto the set of the indices `l`, and `F` is close to a map whose coordinate `j` depends only
-on the coordinate `σ j`, such that for each `l` these coordinates together are a quasi-isometry from
-`P l` to the product of the `X j` with `σ j = l`. -/
+connected spaces `P l` to the product of the `X j` is close to a product of quasi-isometries: there
+is a map `σ` onto the set of the indices `l`, and `F` is close to a map whose coordinate `j` depends
+only on the coordinate `σ j`, such that for each `l` these coordinates together are a quasi-isometry
+from `P l` to the product of the `X j` with `σ j = l`. -/
 def UniqueFactorization {n : ℕ} (X : Fin n → Type v) [∀ j, PseudoMetricSpace (X j)] : Prop :=
   ∀ (m : ℕ) (P : Fin m → Type w) [∀ l, PseudoMetricSpace (P l)],
     (∀ l, CoarselyConnected (P l)) → (∀ l, UnboundedSpace (P l)) →
