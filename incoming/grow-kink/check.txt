@@ -1,2 +1,2 @@
-# grow-kink, 2026-12-17T23:47Z: Growth: Harris inequality for what one site changes, forwards and backwards in time
+# grow-kink, 2026-12-17T23:51Z: Growth: Harris inequality for what one site changes, forwards and backwards in time
 GroupApproximation.Growth.Exact.Kink GroupApproximation.Growth.Exact.hasSum_kink GroupApproximation.Growth.Exact.push_le

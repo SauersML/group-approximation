@@ -765,7 +765,7 @@ theorem coin_swing_le (hU : Arched (L + 1) U) (hV : Bowed (L + 1) V) (hk : k ≤
 theorem push_le (hU : Arched (L + 1) U) (hV : Bowed (L + 1) V) (hk : k ≤ 2 * (L + 1))
     (hs : ∀ (v : ℤ) (h : Front),
       swing (L + 1) (siteOf L k) V (h.shift v) = swing (L + 1) (siteOf L k) V h) {M : ℝ}
-    (hM : ∀ h, |swing (L + 1) (siteOf L k) V h| ≤ M)
+    (hM : ∀ h, Tidy (L + 1) h → |swing (L + 1) (siteOf L k) V h| ≤ M)
     (sU : Summable fun h ↦ boxWeight (L + 1) a b h * |U h|) :
     push (L + 1) a b (siteOf L k) U V ≤
       push (L + 1) a b (siteOf L k) U (fun g ↦ (g (siteOf L k) : ℝ)) *
@@ -796,7 +796,11 @@ theorem push_le (hU : Arched (L + 1) U) (hV : Bowed (L + 1) V) (hk : k ≤ 2 * (
   have s3 : Summable fun h ↦ boxWeight (L + 1) a b h * (κ * (swing (L + 1) (siteOf L k) U h *
       swing (L + 1) (siteOf L k) V h)) := by
     refine Summable.of_norm_bounded (s2.abs.mul_left (M / 2)) fun h ↦ ?_
-    have h1 := mul_le_mul_of_nonneg_left (hM h) (mul_nonneg (mul_nonneg
+    by_cases ht : Tidy (L + 1) h
+    swap
+    · exact le_of_eq (by
+        rw [Front.boxWeight_of_not_tidy ht, zero_mul, zero_mul, norm_zero, abs_zero, mul_zero])
+    have h1 := mul_le_mul_of_nonneg_left (hM h ht) (mul_nonneg (mul_nonneg
       (weight_nonneg (L + 1) a b h) hκ0) (abs_nonneg (swing (L + 1) (siteOf L k) U h)))
     rw [Real.norm_eq_abs, abs_mul, abs_mul, abs_mul, abs_mul, abs_mul, abs_mul,
       abs_of_nonneg (weight_nonneg (L + 1) a b h), abs_of_nonneg hκ0, abs_two]

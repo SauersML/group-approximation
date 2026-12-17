@@ -13,14 +13,10 @@ grow-bound 2026-12-17T21:42Z
 strict-bars 2026-12-17T21:42Z
 grow-variance 2026-12-17T21:42Z
 taut-minors 2026-12-17T21:42Z
-taut-fixed 2026-12-17T21:42Z
 grow-rings 2026-12-17T21:42Z
 taut-area 2026-12-17T21:42Z
-taut-integrable 2026-12-17T21:42Z
 grow-quiet 2026-12-17T21:42Z
 grow-words 2026-12-17T21:42Z
-taut-ergodic 2026-12-17T21:44Z
-strict-table 2026-12-17T21:44Z
 taut-lattice 2026-12-17T21:44Z
 taut-lattice-hyp 2026-12-17T21:44Z
 grow-valley 2026-12-17T21:46Z
@@ -50,5 +46,6 @@ grow-push 2026-12-17T23:39Z
 strict-final 2026-12-17T23:43Z
 grow-kink 2026-12-17T23:47Z
 lean-join 2026-12-17T23:47Z
+strict-table 2026-12-17T23:49Z
 sset 2026-12-17T23:49Z
 lean-em 2026-12-17T23:49Z

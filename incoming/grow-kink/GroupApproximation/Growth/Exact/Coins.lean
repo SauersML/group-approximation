@@ -10,7 +10,8 @@ up with the probability `p k`, all steps independent.
   opposite directions, then the mean of the product is at most the product of the means.  The
   direction may depend on the step.
 * `coin_indep`: if every step is seen by at most one of the two functions, there is equality.
-* `sum_influence_le`: let `w` grow with every step up, by at most `2`, and let it be submodular.
+* `sum_influence_le`: let `w` grow with every step up, by at most `2`, and let a second step up add
+  less than the first one.
   Look at the pair of the steps `j` and `j + 1`, with steps of probability `p` before it and of
   probability `q ≤ p` after it.  The mean difference between "up, down" and "down, up" at this pair,
   summed over all `j`, is at most `2`.  Here the law of the other steps depends on `j`.
@@ -190,11 +191,12 @@ theorem coin_window' {a n m : ℕ} (h : a + n ≤ m) (p : ℕ → ℝ) (G : Fins
 
 /-! ### The influences of neighbouring steps -/
 
-/-- `w` grows with every step up, by at most `2`, and it is submodular. -/
+/-- `w` grows with every step up, by at most `2`, and a second step up adds less. -/
 structure Tapered (w : Finset ℕ → ℝ) : Prop where
   up : ∀ (k : ℕ) (A : Finset ℕ), w A ≤ w (insert k A)
   slow : ∀ (k : ℕ) (A : Finset ℕ), w (insert k A) ≤ w A + 2
-  sub : ∀ A B : Finset ℕ, w (A ∪ B) + w (A ∩ B) ≤ w A + w B
+  sub : ∀ (i j : ℕ) (A : Finset ℕ), i < j →
+    w (insert i (insert j A)) + w A ≤ w (insert i A) + w (insert j A)
 
 /-- The difference between "up, down" and "down, up" at the steps `j` and `j + 1`. -/
 def turnover (w : Finset ℕ → ℝ) (j : ℕ) (A : Finset ℕ) : ℝ :=
@@ -294,19 +296,21 @@ theorem Tapered.turnover_le (hw : Tapered w) (hr : 0 ≤ r) (hrq : r ≤ q) (hq 
   have e3 : x + u ≤ y + z := by
     rw [hx, hu, hy, hz, ← ha, ← ha, hE]
     refine coin_mono hp fun A _ ↦ ?_
-    have h1 := hw.sub (insert j (A.erase (j + 1))) (insert (j + 1) (A.erase j))
-    have i1 : insert j (A.erase (j + 1)) ∪ insert (j + 1) (A.erase j) =
+    have h1 := hw.sub j (j + 1) ((A.erase j).erase (j + 1)) (Nat.lt_succ_self j)
+    have i1 : insert j (insert (j + 1) ((A.erase j).erase (j + 1))) =
         insert j (insert (j + 1) A) := by
       ext i
-      simp only [mem_union, mem_insert, mem_erase]
+      simp only [mem_insert, mem_erase]
       by_cases h2 : i = j <;> by_cases h3 : i = j + 1 <;> tauto
-    have i2 : insert j (A.erase (j + 1)) ∩ insert (j + 1) (A.erase j) =
-        (A.erase j).erase (j + 1) := by
+    have i2 : insert j ((A.erase j).erase (j + 1)) = insert j (A.erase (j + 1)) := by
       ext i
-      simp only [mem_inter, mem_insert, mem_erase]
-      have h4 : ¬ (i = j ∧ i = j + 1) := by omega
-      by_cases h2 : i = j <;> by_cases h3 : i = j + 1 <;> tauto
-    rwa [i1, i2] at h1
+      simp only [mem_insert, mem_erase]
+      by_cases h2 : i = j <;> tauto
+    have i3 : insert (j + 1) ((A.erase j).erase (j + 1)) = insert (j + 1) (A.erase j) := by
+      ext i
+      simp only [mem_insert, mem_erase]
+      by_cases h2 : i = j + 1 <;> tauto
+    rwa [i1, i2, i3] at h1
   rw [e0, e1, e2]
   have h4 := mul_nonneg (sub_nonneg.2 hrq) (sub_nonneg.2 e3)
   linarith
