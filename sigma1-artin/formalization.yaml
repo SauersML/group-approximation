@@ -73,14 +73,14 @@ sources:
     location: "Version 1 (29 September 2020), Section 7, example 1 (p. 13)"
     relationship: background
     note: >-
-      Let Γ be a graph with vertices V ∪ W, where V = {v, s}, W = {u, w}, all vertices are linked by an
+      Kochloukova writes: "Let Γ be a graph with vertices V ∪ W, where V = {v, s}, W = {u, w}, all vertices are linked by an
       edge and 2m_{xy} denotes the label of the edge that links x and y. We set m_{v,s} = m_{u,w} = 1,
       m_{u,v} = m_{v,w} = m_{w,s} = 2, m_{s,u} = 3. Consider the character χ : G = G_Γ → ℝ that sends V to
       1 and W to -1. Let χ̄ be the character of G/G'' induced by χ and χ₀ be the character of G/G' induced
       by χ. We will show that Ker(χ̄) is finitely generated though the Σ¹-Conjecture for Artin groups
       predicts that [χ], [-χ] ∉ Σ¹(G), hence if this prediction holds Ker(χ) is not finitely generated but
       we do not know whether this is the case. Justifying this by concrete calculation is surprisingly
-      hard.
+      hard."
 
   - title: "On the Σ¹ and Σ²-invariants of Artin groups"
     authors: [Marcos Escartín-Ferrer]
@@ -218,7 +218,8 @@ status:
     group named there is a counterexample; Sigma1Artin/Solution.lean proves both, with nothing assumed. The higher
     invariants Σⁿ are not defined, and nothing is said about which other Artin groups satisfy the conjecture. All files were
     built and checked with Lean 4.37.0 in commit c4ca1166a, run 49953495784 of GitHub Actions; after it only comments and
-    texts were changed.
+    texts were changed. The package takes the place of an earlier submission of the same name, which contained only the
+    theorem on the kernel of χ.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
