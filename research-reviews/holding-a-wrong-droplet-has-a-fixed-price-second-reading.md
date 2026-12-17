@@ -82,3 +82,16 @@ Same reader, by hand, every step, in the author's text (sha256 beginning `c4b2c4
 **Price and damage at one place.** The conclusion follows from Lemma 5 for walls that enter while the droplet is there, given the price `λ` of the environment alone and the bound for the gap of one wire. The page says now that only these walls are counted.
 
 **Not checked:** the exact numbers for the gap of one wire, the random tests of Lemma 5 and of the identity, and the remark that the wires of attempts 14 and 15 repair a wrong letter.
+
+## Lemma 6, added after that on 17 December 2026
+
+Same reader, by hand, every step, in the text of the page; also compared with the longer text that the third reader signed (sha256 beginning `2a58dfe8`). **Correct, and the shorter text says the same.** Page now: sha256 `d115a88c8196732b3dbe43d4d362aca10759f55e7c7d3b80c275db98127b445e`.
+
+- *Letter.* Both configurations with the bit 0 have probability at least `k_E ρ/2`. Hence the factor 2.
+- *Transport.* After `j` steps the bits at `x` and at the `j`-th place of the way are flipped, all between are back. So the step over a bond depends on `x` and the bond only, and averaging over the ways gives `θ`. The last step ends at a wrong place, where flipping keeps `ρ`, or takes the bit at an end alone.
+- *Factor 4.* A flipped bit costs at most the factor `w` of its place, which is at least `C_v`; if the place is wrong it costs nothing. The bit at `x` costs at most a further `1/2`; only before the first step, with `x` right and its bit 1, it is `w_x/(1+w_x) >= C_v/2`, and there nothing else is flipped. From the second step on a pair comes from two configurations of the other bits. Together `2 · 2`.
+- *Sum.* `3 · 1/2 · 4 = 6` for wrong places, `3 · w_x · 4` for right ones, `3 · 2 · cap_x <= 6` for the letters. For a fixed bond and height the wrong `x` is unique, since in a tree there is one way to the root; the right ones lie on this way, so their `w_x` add up to at most `S`.
+- *`cap_x <= 1`.* With `q` bonds going outward from `x`, `R_x >= (1/w_x) Σ θ² >= 1/(q w_x)`. At an end `R_x = 1/w_x`.
+- *The use.* It follows by summing the assumption with the weights `cap_x`. The assumption itself, a price for the environment alone, is not shown anywhere.
+
+**Not checked:** the tests of Lemma 6 on small systems.
