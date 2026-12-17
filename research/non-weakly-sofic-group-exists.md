@@ -141,6 +141,87 @@ Concrete groups for which the question is open: the binary Leavitt unit group (`
   - *What would revive it.* Finite groups of order divisible by `p` in characteristic `p`, or a count of something that is not a free choice.
 - **Layers and glue.** Extensions never leave the class (form 4). A group glued from pieces is weakly sofic exactly if some weakly sofic group contains fitting copies of the pieces: `gem-glue-is-free-for-weak-soficity` (reviewed).
 
+### Plans for a group that is not weakly sofic, and the step where each one breaks (2026-12-17)
+A *length* on a finite group `K` is `|h| =` the distance from `h` to `1`, for a bi-invariant distance. So `|hk| <= |h| + |k|`, `|h^(-1)| = |h|`, `|khk^(-1)| = |h|`, and nothing else is
+given. Each item is a plan or a step that was tried, the point where it breaks, and what would revive it. Where no page and no paper is named, the reason is complete as written here and has not been reviewed.
+
+- **"In finite groups, if all rules hold, then `w = 1`."**
+  - *Breaks:* this only says that the group is not residually finite. By `glebsky-rivera-w-sofic-criterion` and `gem-every-distance-inequality-is-bounded-width` one needs a number `m` such that in every finite
+    group, for all values of the letters, `w` is a product of at most `m` conjugates of the rules and their inverses. This is necessary too: a bound `|w| <= f(max |r_i|)` with `f(t) -> 0` for `t -> 0` already
+    gives such an `m`.
+  - *Another way to see it:* a group is weakly sofic exactly if it lies in a quotient of a product of finite groups (Glebsky 2023, Lemma 1.2, see `glebsky-weak-soficity-is-metric-free`). Laws of the form "if these
+    equations hold, then that one" do not survive quotients. Laws of the form "for all constants there is a solution" do.
+- **A central sign, lamps, a Clifford cover, a solvable layer that is to die.**
+  - *Breaks:* form 4 above. What dies in every weakly sofic imitation is even a perfect group (`gem-dead-part-is-perfect`), and the lamps, checks and the sign of the hotel do no work for this question
+    (`gem-empty-hotel-decides-weak-soficity`).
+  - *Revives it:* the rank ruler alone, for which no such theorem about extensions is known here. A group without rank models over finite fields leads to a simple group that is not weakly sofic
+    (`non-weakly-sofic-iff-lsf-via-schupp`). One has to say which of the two is proved.
+- **The seed: `g` carries `V` onto the larger `U`, and `x` commutes with `V` but not with `U`.**
+  - *Breaks:* `gem-glue-is-free-for-weak-soficity`. If one weakly sofic group contains fitting copies of all pieces, the glued group is weakly sofic. So over every weakly sofic `U`, however rigid, the seed is harmless. The
+    same holds for doubles of a weakly sofic group along any subgroup.
+  - *How the models cheat:* a gentle slope. Every house of a finite town gets a height, each allowed step changes it by at most `1/n`, and the house that matters is `n` steps away. "Almost unchanged by each step" is
+    true and "unchanged" is badly false (`gem-one-room-hotel-is-weakly-sofic`).
+  - *Revives it:* a relation that does not follow from the seed.
+- **What makes a group nonsofic also makes it not weakly sofic.**
+  - *Breaks:* the Kun-Thom wreath products are not sofic and not hyperlinear, and they are weakly sofic (`weakly-sofic-not-sofic`), also with a sign (`kun-thom-clifford-cover-weakly-sofic`). A residually
+    finite group modulo any central subgroup is weakly sofic (`central-quotients-of-rf-groups-are-weakly-sofic`); it is also hyperlinear and MF, and by a preprint it need not be sofic.
+- **"It is perfect, it is simple, it has no finite quotient."**
+  - *Breaks:* some finitely generated infinite simple groups are amenable (Juschenko and Monod, Annals of Math. 178, 2013), so they have all these properties and are sofic.
+  - *Why it feels easy at first:* these properties do beat finite solvable groups and products of simple groups of bounded rank. The next step, shuffles of many cards, needs a relation that such an amenable group does not have.
+- **A word that dies in shuffles, or in matrices over one field.**
+  - *Breaks:* a sofic group is weakly sofic, and so is a group with rank models over any field (`linear-sofic-implies-weakly-sofic-over-every-field`). If the group lies in the units of a matrix ring over
+    `F_p[H]` or `C[H]` with `H` sofic, it is no example.
+- **Orders of elements, sizes of centralizers, fixed points, an index, "commutes with", the smallest prime.**
+  - *Breaks:* fog. Let a finite group `K'` map onto `K`, and put `|h'| = max(|image of h'|, s)` for `h'` not `1`, with `s > 0` as small as you like. The maximum of two lengths is a length, so every model in `K`
+    is also one in `K'`, and `K'` may be as wild as one wants. Only "is near" survives.
+  - *Revives it:* the same fact as a product of at most `m` conjugates.
+- **"A commutator of two small things is much smaller."**
+  - *Breaks:* in general only `|[a,b]| <= 2 min(|a|, |b|)` holds. With `|[a,b]| <= 4|a||b|` one proves something weaker: under that rule Higman's group fails already (Thom, arXiv:1005.0823, Corollary 3.3).
+- **Averages, Pythagoras, dimensions, cutting to the best corner, exact exponents of the error.**
+  - *Breaks:* with a length also its square root, its minimum with `1`, and the maximum or a weighted sum over the factors of a product are lengths. So the ruler may be a worst case in one factor and an average in the
+    next. Only the number of steps counts.
+- **Solvable, nilpotent or small groups first, the rest by covering.**
+  - *Breaks:* large matrices are the hard part. Solvable groups never imitate a finitely generated perfect group other than `1` (Nikolov, Schneider and Thom, arXiv:1703.06092, Theorem 1), and a finitely generated group with models has
+    a nontrivial quotient with models in groups `PSL_n(q)` (Theorem 4 there). Covering gives no bound when `|r|/|w|` tends to `0` while `n` grows. A certificate should be tried on cyclic groups, `S_3`, `A_5`, `S_n`
+    and `SL_n(F_p)` with `n` and `p` large, in this order. Howie's pair passes all nilpotent groups and dies at `A_5` (`howie-pro-p-tuple-fails-the-profinite-certificate-at-a5`).
+- **Contradictions made of rules for ranks over `C` or `Z`, or of `ab = 1`.**
+  - *Breaks:* for every group `C[G]` has the rank of von Neumann, with `rank(g - 1) >= 1/2` for `g` not `1`. A certificate of one fixed size cannot work for all large `p`
+    (`bounded-char-p-certificates-transfer-to-characteristic-zero`).
+- **Word maps that are one-to-one and have a recipe back.** If `u(w(x)) = x` for all `x` in all groups, or in all solvable groups, with constants from `K`, then `w(u(x)) = x` too, for every `K`.
+  - *Breaks:* `gem-free-k-groups-of-finite-rank-are-hopfian`.
+  - *Revives it:* let `x` run over a finite `p`-group. That fails for some `K`, exactly when a matrix ring over `F_p[K]` is not directly finite (`gem-p-group-alphabets-say-the-same-as-mod-p`).
+    A one-to-one `w` without a recipe back is not covered.
+- **"At some scale the ball does not grow", or a finite net.**
+  - *Breaks:* suppose that all `K` are covered by `C(e)` balls of radius `e`, with one function `C` for all of them. Then the limit of the `K` is a compact group, and finitely generated subgroups of compact groups
+    are residually finite. So the proof shows only that the group is not residually finite. Finding a scale without growth costs about `log |K|` scales (`gem-nested-conjugate-commuters-agree-at-some-zoom`).
+- **A proof that never uses that `K` is finite.**
+  - *Breaks:* every group with the distance "0 if equal, 1 if not" is a group with a bi-invariant distance, and it lives there without errors.
+
+### Plans for "every group is weakly sofic", and the step where each one breaks (2026-12-17)
+- **The proof gives more than it should.** Restrict `K` and look for the line that fails:
+  - shuffles with the share of moved cards: this would make every group sofic, which is false (`hotel-with-eleven-moves-has-no-matrix-imitation`);
+  - solvable `K`: false for `A_5` and for every finitely generated perfect group other than `1`, by Theorem 1 of Nikolov, Schneider and Thom;
+  - matrices with rank over fields of one characteristic `p`: false by a preprint (Mghirbi and Douglas, arXiv:2611.04599; `group-not-linear-sofic-in-any-positive-characteristic-exists`);
+  - lengths with `|[a,b]| <= 4|a||b|`: false for Higman's group, by Thom.
+
+  So a proof must really use large matrices in large characteristic, or something as rich.
+- **"Weakly sofic groups are closed under quotients", or under all glueings.**
+  - *Breaks:* free groups are residually finite and every group is a quotient of one, so this is the whole claim. One fixed group decides it (`fixed-finite-relator-quotient-tests-local-permanence`). For amalgams the right
+    condition is that both pieces fit into one weakly sofic group (`gem-glue-is-free-for-weak-soficity`).
+- **A construction that is continuous in the group.**
+  - *Breaks:* a connected Lie group with its topology embeds in a limit of finite groups with bi-invariant distances only if it is abelian (Nikolov, Schneider and Thom, Theorem 6).
+- **Extend the distance from `K` to a larger finite group.**
+  - *Breaks:* elements become conjugate and lengths collapse. In `Z/2 x Z/2` the three involutions may have the lengths `1`, `1` and `1/100`; in `A_4` they are conjugate. With lamps from a finite perfect group over
+    a free action a small error makes all lamps short, see the attempts on `residually-solvable-by-weakly-sofic-is-weakly-sofic`.
+  - *Revives it:* lamps over an action in which the small error moves only few places, where "few" means that a few shifted copies of them never cover everything
+    (`gem-weakly-sofic-by-cover-sofic-is-weakly-sofic`).
+- **A proof that never mentions matrices.**
+  - *A warning, not a refutation:* it would give rank models over finite fields for every finitely generated simple group (`fg-simple-weakly-sofic-groups-are-finite-field-linear-sofic`). One should find the line where they came in.
+
+**Test groups.** Weakly sofic, so a proof of failure must break on them: the seed over any weakly sofic group; the Kun-Thom wreath products; a double of a weakly sofic group along a wild subgroup; a residually finite group modulo a central subgroup;
+`A_5`; `SL_3(Z)`; a finitely generated infinite simple amenable group. Not decided in this graph: Higman's group with four gears, one-relator groups in general, bi-orderable groups in general. A proof that settles one of these in passing is news or wrong. Groups for shuffles and
+matrices, and a table of harmless shapes for each ruler, are in the attempts on `gem-one-group-defeats-three-imitations`.
+
 ### Earlier
 - **Certificates.** Howie's tuple, the one explicit candidate on record, fails at `A_5` (`howie-pro-p-tuple-fails-the-profinite-certificate-at-a5`). Bounded width over nilpotent groups is automatic for perfect presentations
   (`perfect-group-relator-width-over-nilpotent-groups`), so it carries no information.

@@ -109,3 +109,81 @@ wrong, by group 2. For other groups something weaker may take the place of (f), 
 (e) is one line in the last section.
 
 **Not settled.** (g) looks like a convenience, but we have not rewritten the lemma without it. Not reviewed: the reading of the paper, and the two groups.
+
+### Plans that prove too much, and the step where each one breaks
+Many short proofs followed one of these plans. As stated, none of them can work. "On average" means the share of cards for shuffles and the normalized Hilbert-Schmidt norm for
+matrices; the worst-case ruler is the operator norm. Where no page is linked, the reason is written here in full and nobody but its author has read it.
+
+- **Only lengths, right angles, projections and a trace.**
+  - *Breaks:* every countable group sits without any error in the unitary group of its own von Neumann algebra, and all these rules hold there, `tau(ab) = tau(ba)` included.
+  - *Revives it:* one named step that uses that the number of rows, or of cards, is finite.
+- **"A finite thing cannot have the size of a part of itself."**
+  - *Breaks:* the integers inside the maps `x -> 2x + b` are carried onto a proper part of themselves, and that group is solvable. With a switch added it is still sofic: `G_0` in
+    `gem-centralizer-seed-forces-metric-growth`.
+  - *Revives it:* a reason why a matrix that is hardly moved by the finitely many generators of `V` is hardly moved by all of `V`.
+- **Glue good groups together until the result is bad.**
+  - *Breaks on average:* amalgams and new letters over amenable subgroups keep a group sofic, and so do amenable quotients. For the operator norm this is different. The table at the end says which shape is harmless for which ruler.
+- **Take the largest quiet space, the best vector, the smallest orbit.**
+  - *Breaks on average:* the lazy corner. Take a model with `c = -1` in dimension `d` and add `a d` dimensions on which every other move is `1` and `c = -1`. Only relations that contain `c` are hurt, by at
+    most `2 sqrt(a)`. In the corner all matrix units are left alone by all programs, and there no check notices a switch. So the thing that was chosen may live in the corner completely.
+  - *Revives it:* lists that are full, `sum uu* = 1 = sum u*u`, since they cannot hide in a corner; or the operator norm, where the corner is not allowed. There counting works
+    (`gem-hotel-is-not-mf-by-counting-sleepers`).
+- **"`x` nearly commutes with `V`, so it is near something that commutes with `V`."**
+  - *Breaks:* a shuffle of `M` cards that disagrees with `V` on three cards only, and is far from everything that commutes with `V`. See the attempts on `gem-almost-commuting-is-not-near-commuting`.
+- **Use a relation for all `n`, or for a number of copies that is chosen after the matrices.**
+  - *Breaks, first example:* the `1 x 1` matrix `u = e^(2 pi i/N)` is as near to `1` as you like, and `u^(N/2) = -1`.
+  - *Breaks, second example, with no error at all:* let `S_3 wr Z/L` with `L > 2n+2` act on itself, let `t` turn the ring, and let `a` have two different swaps of `S_3`, one at place `0` and one at place
+    `n+1`. Then `a` commutes with `t^k a t^(-k)` for `k = 1, ..., n`, and for `k = n+1` the two disagree on every card.
+  - *Revives it:* one single move that contains all copies, written with a bounded number of letters. In the hotel this is `s_+`.
+  - *Test:* write down in which order the number of rooms, the accuracy, the averages, the model and the list are chosen. What is chosen after the model may not enter a relation.
+- **Each step doubles something and loses one percent.**
+  - *Breaks:* about `log d` steps are needed, and the losses add up. Example: a card is a word of `L` letters from an alphabet of 128 and a counter modulo `L+1`; `p_i` adds 1 to the counter if the `i`-th letter is
+    the first one of the alphabet. Each `p_i` moves the share `1/128` of the cards, they commute, and their product moves the share `1 - (127/128)^L`: more than half for `L = 100`, 0.9996 for `L = 1000`.
+  - *The same in the hotel:* let `M(C)` be the largest size of a quiet fair bundle that is spread evenly up to a factor `C`. On average one doubling only gives `M((1+o(1)) C) >= (2-o(1)) M(C)`, and as
+    `M <= d^2` this is a contradiction only after about `2 log d` doublings.
+  - *Revives it:* do not repeat. In the operator norm the error is the same for all matrices, so one doubling beats the largest bundle (`gem-fair-bundles-double-in-the-hotel`). On average take a list that is its
+    own child (`gem-list-that-is-its-own-child`).
+- **A score that goes up with every hidden switch.**
+  - *Breaks:* `gem-no-ranking-of-lists-can-replace-the-game`, with the exact form of this obstacle in its attempts.
+- **"Only finitely many matrices are far from each other, so two of them agree."**
+  - *Breaks:* that is true for each single `d`, but the number of `e`-separated unitary `d x d` matrices grows with `d`. It says nothing for all `d` at once.
+- **Every point passes something on, and everybody gains.**
+  - *Breaks:* `gem-local-point-counts-balance-in-every-group`. Counting colourings instead of points works for shuffles, and for ranks in characteristic `p`.
+- **A proof for shuffles, told as a proof for matrices.**
+  - *Breaks:* matrices have no cards that move or stay. `gem-rank-one-minus-ab-proof-of-non-soficity` is an example of a proof that stays with shuffles.
+- **Universal inequalities between average lengths.**
+  - *Breaks:* add cards that nobody moves. All shares, ranks and squared Hilbert-Schmidt lengths get multiplied by the same small factor. So "a commutator of two small things is much smaller" is
+    true for the operator norm and false on average. "The copy of a relator is always shorter than the relator by a fixed factor" is false as well (`gem-shrinking-relator-descent-is-impossible`).
+- **One zoom letter `t`, on average.**
+  - *Breaks:* cut the space into `J` floors and let `t` go up one floor. Things may double from floor to floor, and only the share `1/J` of the space sees an error.
+  - *More exactly:* let `N` be the normal subgroup generated by everything except the zoom letters. The quotient by `N` is generated by the zooms. If `N` is sofic and this quotient is amenable, the group is sofic.
+  - *Revives it:* zooms that generate a group that is not amenable. Whether these can drift too, for example if they generate a free group, we do not know. In the operator norm there is no such drift.
+
+### Groups that can be imitated and look as if they could not
+Run a new proof on each of them. If no line fails, the proof is wrong. The quick exam comes first: a finite group, the integers, a free group, `Z^2` by `SL_2(Z)`, `SL_3(Z)`. All of
+these are sofic, hyperlinear and MF.
+
+| group | why it is harmless | what it refutes |
+|---|---|---|
+| **The ring of coins.** `a_k`, `x_k` of order 2 for all integers `k`; all commute, only `a_k x_k = c x_k a_k`; `t` moves `k` to `k+1`. With `V = <a_1, a_2, ...>`, `U = <a_0, a_1, ...>` and the switch `x_0` it has the whole seed | exact models for every finite list of relations: `n` coins in a ring, `d = 2^n`, `a_k` and `x_k` the two Pauli matrices of coin `k` modulo `n`, `t` turns the ring, `c = -1` | proofs that do not use that `V` is finitely generated; promises "for all `n` at once" |
+| **The clock.** `t a t^(-1) = a^2`, and `p` commutes with `a^2`. It is `G_0` with other letters | two solvable groups glued along the integers. For `N` even let `a` be diagonal with all `N`-th roots of unity, let `p` swap `w` and `-w`, so `p a p^(-1) = -a`, and let `t` match the roots with their squares, with error at most `7/N` even in the operator norm | "`V` is finitely generated, so the count survives small errors" |
+| **The hotel with an endless staff** | exact finite models, `gem-hotel-with-endless-staff-has-exact-finite-models` | hotel proofs that never use that finitely many programs generate all |
+| **The hotel without the exchange** of the hotel with a room outside | sofic, but **not MF**: `bi-orderable-group-that-is-not-mf` | proofs for average errors that never use `sigma` or something in its place |
+| **One zoom letter over a residually finite group** `U`, with `t U t^(-1)` inside `U`, and a letter that commutes with the smaller copy | sofic if all the smaller copies are closed in the profinite topology of `U` (`contraction-trap-groups-are-sofic`). With lamps instead of the letter such groups can fail to be MF (`wreath-sofic-not-mf`) | seed plus any good property of `U` and `V`, for average errors |
+| **Five gears in a ring**, `a_i a_(i+1) a_i^(-1) = a_(i+1)^2` for `i` modulo 5. Finitely presented, no finite quotient | `higman-groups-on-five-or-more-generators-are-sofic`, `higman-groups-on-five-or-more-generators-are-mf`. With four gears it is open | "no finite quotients"; "the smallest prime"; gear arguments that do not count to four |
+| **Thompson's group V.** Finitely presented, simple; a half carries a copy of V, the two halves two commuting copies | sofic by a preprint, `thompson-v-is-sofic` | "two commuting copies of itself"; "size = twice the size"; ping-pong on a circle of addresses |
+| **Amenable monsters.** A finitely presented infinite simple amenable group (`fp-infinite-simple-amenable-group`, a preprint); Houghton's group with three endless corridors | amenable, so sofic, and MF by `amenable-implies-operator-mf` | arguments from simplicity, from finite presentation, from "no representations", from "contains every finite group" |
+| **Two rooms and a switch, with a finite staff**, from Grigorchuk's group: it has a finitely generated subgroup `K` that contains `K x K` | glued from amenable groups along amenable groups, `gem-two-rooms-and-a-switch-are-still-sofic` | "copies are free" without a price. Written in the letters of `K`, one order in all `n` rooms costs at least a constant times `n` letters here, since a word splits into two halves of half the length. The hotel pays 5 letters for all rooms |
+
+Two more, with a mirror and signs: `gem-two-sofic-groups-with-most-of-the-hotel`.
+
+### Which shape is harmless for which ruler
+| shape | sofic | hyperlinear | MF | weakly sofic |
+|---|---|---|---|---|
+| sofic kernel, **amenable** quotient | harmless (Elek and Szabó, On sofic groups, J. Group Theory 9, 2006) | harmless | **can fail, even for the quotient Z**: `bi-orderable-group-that-is-not-mf` | harmless |
+| locally finite kernel, **residually finite** quotient | can fail: `kun-thom-nonsofic-wreath` | can fail: `kun-thom-wreath-family-is-not-hyperlinear` | can fail: `mf-fails-with-elementary-abelian-kernel` | harmless: `closure-weakly-sofic-class-permanence` |
+| residually finite, modulo a **central** subgroup | can fail, by a preprint: `central-cyclic-quotient-can-destroy-soficity` | harmless: `central-quotients-preserve-hyperlinearity` | harmless: `central-quotients-of-residually-finite-groups-are-mf` | harmless: `central-quotients-of-rf-groups-are-weakly-sofic` |
+| amenable or residually finite pieces glued along **amenable** subgroups | harmless | harmless | harmless: `amenable-edge-graphs-of-rf-groups-are-mf-with-traces` | harmless |
+
+*What follows.* For MF alone, "a good group and one more letter" can be enough. A group that fails all three properties at once cannot have the first, the third or the fourth shape. The second shape does occur among
+the groups that are neither sofic nor hyperlinear. A group that is not weakly sofic has none of the four; more on this at `non-weakly-sofic-group-exists`.

@@ -51,6 +51,12 @@ each other place into it, except `p = n - 1`, which goes to `(n-1)/2`. If `y` co
     rank at most 2 and commutes with `x`. But `s'` keeps the interval, so `s'^h` differs from `u = s^h` at `n - 1` places at least. The link between `V` and `U` is lost.
   - *What would revive it.* The sentence for one particular `V` whose models have no such intervals, for example the group of programs of the hotel, or a weaker sentence in which `x`
     is changed only after averaging over many rooms. If the group of programs has an infinite dihedral quotient, the sentence is false there too. The next section reduces this to one question.
+- **The same sentence for shuffles, with three wrong cards.** (Not covered by the review. A small program confirmed the counts for `M = 7, 9, 101, 1001`.)
+  - *The model.* `M >= 7` cards `0, ..., M-1` in a ring, `M` odd. `u` moves `k` to `k+1`, and `g` moves `k` to `k/2` modulo `M`. `x` leaves the even cards alone and moves each odd card two places on, the last one, `M-2`, to `1`.
+  - *The step that breaks.* `g u^2 g^(-1) = u` exactly, and `x u^2` and `u^2 x` disagree on exactly three cards, `M-4`, `M-2` and `M-1`. But `x u` and `u x` disagree on all cards except `M-1`. As `M` is odd, `u` is
+    a power of `u^2`. So a shuffle `y` that commutes with `u^2` commutes with `u`, and it differs from `x` on at least `(M-1)/2` cards.
+  - *What it means.* All wrong cards sit at one seam of the ring. A proof for shuffles that heals `x` first, and then uses the seed without errors, breaks here.
+  - *What would revive it.* A group `V` whose generators control all its copies at once, as in the hotel, so that no such seam can exist.
 
 ## Does the group of programs map onto the infinite dihedral group?
 

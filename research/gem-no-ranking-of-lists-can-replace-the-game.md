@@ -32,3 +32,10 @@ Words (list, label, full, symmetric, honest, forms, best of six) as in `notes/sh
 
 ## Attempts
 **Climb, but always beat the average of all earlier lists.** In a general fair game this can go on for ever, too. Let the players be the points of the disc of radius `sqrt 2` in the plane, and let `Z` win `F(X,Z) = x_1 z_2 - x_2 z_1` against `X`. Suppose the average `M_t` of the first `t` players has length `1`. Turn `M_t` by the angle whose sine is `1/(2t+2)` to get `M_(t+1)`. The new player `Z = M_t + (t+1)(M_(t+1) - M_t)` lies in the disc, since its parts along `M_t` and across it are at most `1` and equal to `1/2`. It wins `1/2` against `M_t`, and `M_(t+1)` is the new average. Yet the centre of the disc is unbeaten. What repairs it is to weight the earlier players by their success and not equally, see `gem-nearly-unbeaten-hand-without-minimax`.
+
+**One number that grows with every hidden switch.** The plan: find a bounded quantity for lists of matrices that goes up by a fixed amount whenever a switch is hidden, and changes little when the list changes little.
+- *The step that breaks.* The lists above can climb and come back, if a share of `1/N` is lost each time. So no score, continuous or not, can go up at every hidden switch when all that is known of the losses is that they are small.
+- *A second obstacle, for the proof that the number grows.* Suppose each step of that proof also holds for infinite matrices with a trace. Every countable group lives there without errors, so the number would grow for ever
+  although it is bounded. So some step must use that the matrices are finite.
+- *An example.* Entropy changes by up to about `log d` times the change of the list, so small losses are not small for it.
+- *What gets around it.* A game, in which A may beat B, B beat C and C beat A; or a list that is its own child (`gem-list-that-is-its-own-child`).
