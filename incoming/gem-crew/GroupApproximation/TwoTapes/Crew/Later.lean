@@ -138,7 +138,8 @@ theorem late_congr {z : κ → ℕ} {Z : κ → Mat d} {l' : κ' → ℕ} {Z' : 
       sel_congr (fun q => ⟨fun hq => not_le.2 hq.1, fun hq => ⟨not_le.1 hq, hk⟩⟩) fun q => rfl
     rw [e1, e2]
     exact sel_not_congr _ h (ht (l v) hk)
-  · rw [sel_none fun q hq => hk hq.2, sel_none fun q hq => hk hq.2]
+  · rw [sel_none (P := fun q => later z l k (q, v)) fun q hq => hk hq.2,
+      sel_none (P := fun q => later l' l k (q, v)) fun q hq => hk hq.2]
 
 /-! ### Fillings and mixtures -/
 
@@ -206,6 +207,7 @@ theorem lost_rows_le (hY : Gens Y l e) {m : Mat d} (hm : Con m) (hζ : sel (fun 
   have e1 : sel (fun q : (ι × ι) × ι => l q.2 = k) (row3 Y m) = sel (fun v => l v = k) fun v => Y v * m := by
     rw [← sel_drop_first (full_two hY).1 (fun v => l v = k) fun v => Y v * m]
     refine sel_congr (fun _ => Iff.rfl) fun q => congrArg msq ?_
+    show Y q.1.1 * Y q.1.2 * Y q.2 * m = Y q.1.1 * Y q.1.2 * (Y q.2 * m)
     exact Matrix.mul_assoc _ _ _
   rw [e1]
   exact (sel_le_of_msq_le _ fun v => hm.msq_right (Y v)).trans hζ

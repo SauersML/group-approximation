@@ -73,7 +73,8 @@ theorem le_late_child (hd : 0 < d) (hn : 2 ≤ n) (h : Patterns R.w R.x a) (h1 :
     exact Nat.cast_pos.2 (by omega)
   have hY := R.gens_copies hn hX
   obtain ⟨c1, c2⟩ := R.lnorm_comm_copies_le hX.full.bdd hρ hρ0
-  have hh' : Honest (R.copies X) (lost η k (copyLab n l)) := honest_lavg fun j => honest_lconj hh (R.r j)
+  have h0 : Honest (R.copies X) fun p : Fin n × J => lost η k l p.2 := honest_lavg fun j => honest_lconj hh (R.r j)
+  have hh' : Honest (R.copies X) (lost η k (copyLab n l)) := h0
   -- the room `0`
   have h2 := le_late_mixed hd h hY (fun p => hl p.2) (h.comm_le c1 c2) (sel_lost_le hd h1 hh')
   -- in each room the lists are close
