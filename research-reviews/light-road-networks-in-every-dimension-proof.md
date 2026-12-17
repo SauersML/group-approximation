@@ -248,5 +248,7 @@ citation, credit). The new sentences are right. In particular the level `i+1` is
 
 ## Names and versions on main
 
-- `light-road-networks-in-every-dimension`: sha256 `89ed2c6cb3808db3a0755ce0698276d9bfbdcadb2e0c81b33ab9b6017d0d01c6`
+- `light-road-networks-in-every-dimension`: sha256 `588c79f2c2b758497d53d2d43bc122059bf0ed629296e1eaee8a2c966ed82fa7`
 - `light-road-networks-in-every-dimension-proof`: sha256 `cb55f3304162d24dd62b1db527082497d7d9995b788cacca1a496f10ed589ab0`
+
+Later on 17 December 2026 the claim page got more exact sources: who asked first, the version with the earlier upper bound, and a comparison with trees for one root. The theorem, the values in the table and the proof page did not change, and the readers did not read the new lines.

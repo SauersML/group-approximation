@@ -7,9 +7,9 @@ title: "In dimension d >= 3, roads with junctions that keep every detour below a
 
 **In plain words.** Given are finitely many points in space, anywhere. The cheapest way to connect them by direct links is the shortest spanning tree. But on this tree the way from one point to another can be very long. How much more must you build so that between any two points the way is at most a fraction `ε` longer than the straight line, if your roads may branch and cross anywhere? The number asked for is the factor by which the length grows compared with the tree, for the worst set of points. In the plane it was known to be of order `1/ε`. In dimension 3 and higher there was a gap between two powers of `ε`. This page closes the gap up to a logarithm: the lower power is the right one.
 
-**Who asked.** The gap is stated in S. Bhore and C. D. Tóth, *Euclidean Steiner spanners: light and sparse* (SIAM J. Discrete Math. 36, 2022, arXiv:2206.09648, section 10), and again as open by D. Frost, K. Kokado and C. D. Tóth, *Euclidean Steiner shallow-light trees in higher dimensions* (arXiv:2605.26633, 26 May 2026, page 1). We came to it from a question of David Aldous, see `road-length-against-detour`.
+**Who asked.** S. Bhore and C. D. Tóth, *Light Euclidean Steiner spanners in the plane* (SoCG 2021, arXiv:2012.02216), name it the central open problem of this area to close the gap between the lower and the upper bound in every dimension. Their Question 1 asks whether a factor of order `ε^(-d/2)` is always enough, and they prove this for `d = 2`. The theorem below gives it for `d ≥ 3` up to the factor `log(1/ε)`; in its exact form the question stays open. The gap is stated again in their *Euclidean Steiner spanners: light and sparse* (SIAM J. Discrete Math. 36, 2022, arXiv:2206.09648, section 10), and as still open by D. Frost, K. Kokado and C. D. Tóth, *Euclidean Steiner shallow-light trees in higher dimensions* (arXiv:2605.26633, 26 May 2026, page 1). We came to it from a question of David Aldous, see `road-length-against-detour`.
 
-**Status.** Proved in `light-road-networks-in-every-dimension-proof`, given two known theorems: the lower bound of Bhore and Tóth, and the theorem of Jones and Okikiolu on sets near curves. The proof was written by an AI agent. Two others checked every step independently of each other and found it correct; the small changes they asked for are made here. No human has refereed it. We found no earlier answer in four web searches on 16 December 2026; arXiv itself could not be searched that night.
+**Status.** Proved in `light-road-networks-in-every-dimension-proof`, given two known theorems: the lower bound of Bhore and Tóth, and the theorem of Jones and Okikiolu on sets near curves. The proof was written by an AI agent. Two others checked every step independently of each other and found it correct; the small changes they asked for are made here. No human has refereed it. We found no earlier answer in four web searches on 16 December 2026. A separate search the same night, which also went through the titles of the papers that cite the earlier bounds, found none either. arXiv itself could not be searched that night.
 
 ## Statement
 
@@ -26,13 +26,13 @@ The bound does not depend on the number of points or on the ratio of the largest
 | dimension | lower bound | upper bound before | now |
 |---|---|---|---|
 | 2 | `1/ε` | `1/ε` (Bhore and Tóth, SoCG 2021) | |
-| `d ≥ 3` | `ε^(-d/2)` | `ε^(-(d+1)/2)`, times logarithms (H. Le and S. Solomon 2020, arXiv:2008.10582, Theorem 1.7 of the 2020 version, as quoted by Bhore and Tóth) | `ε^(-d/2) log(1/ε)` |
+| `d ≥ 3` | `ε^(-d/2)` | `ε^(-(d+1)/2)`, times logarithms (H. Le and S. Solomon 2020, arXiv:2008.10582, Theorem 1.7 of the version of November 2020; it does not depend on the ratio of the distances either) | `ε^(-d/2) log(1/ε)` |
 
 For comparison: without junctions the right power is `ε^(-d)` (Le and Solomon, *Truly optimal Euclidean spanners*). So junctions save exactly the square root, up to logarithms.
 
 ## Why it is true
 
-**One place, one scale.** Look at the points in a ball of size `D`. To join all pairs at distance about `D`, take directions in steps of `√ε`, and for each direction only those parallel strips of width `√ε D` that contain points. Each point reaches its strip through a short tree of roads with about `log(1/ε)` stages: near the point the stages are short and may turn by large angles, further out they are long and nearly straight. The lengths of the stages form a geometric series, so only the last one counts. These trees are close in spirit to the Steiner shallow-light trees of M. Elkin and S. Solomon and of S. Solomon, on which the planar theorem of Bhore and Tóth rests. If the points lie near a tree of length `μD` in this ball, all this costs at most `ε^(-d/2) μD`.
+**One place, one scale.** Look at the points in a ball of size `D`. To join all pairs at distance about `D`, take directions in steps of `√ε`, and for each direction only those parallel strips of width `√ε D` that contain points. Each point reaches its strip through a short tree of roads with about `log(1/ε)` stages: near the point the stages are short and may turn by large angles, further out they are long and nearly straight. The lengths of the stages form a geometric series, so only the last one counts. These trees are close in spirit to the Steiner shallow-light trees of M. Elkin and S. Solomon and of S. Solomon, on which the planar theorem of Bhore and Tóth rests. Those trees serve one root; Frost, Kokado and Tóth show that in every dimension they cost at most a constant times `ε^(-1/2)` times the spanning tree. Here there is no single root: the points must reach strips in up to about `ε^(-(d-1)/2)` directions, and points near each other share their roads. If the points lie near a tree of length `μD` in this ball, all this costs at most `ε^(-d/2) μD`.
 
 **All scales together.** If one did this in every ball of every size, the cost would grow with the number of scales. But most balls need nothing.
 
@@ -45,7 +45,7 @@ The last point is the only source of the logarithm.
 
 ## What is still open
 
-1. **The logarithm.** Is `C ε^(-d/2)` enough, as in the plane? A rough calculation for evenly spread examples suggests yes at least for `d ≥ 4`; we have no proof.
+1. **The logarithm.** Is `C ε^(-d/2)` enough, as in the plane? This is Question 1 of Bhore and Tóth in its exact form. A rough calculation for evenly spread examples suggests yes at least for `d ≥ 4`; we have no proof.
 2. **The constant's dependence on `d`.**
 3. **Few roads and little length at the same time.** Bhore and Tóth conjecture that one network cannot reach both lower bounds, for the number of roads and for the length. We did not count the roads of the network built here.
 
