@@ -46,7 +46,7 @@
 
 - **Is a lattice of rank one known by its orbits alone?** (Zimmer, 1980) Yes for [Sp(n,1), n ≥ 2, and F₄(-20)](research/quaternionic-lattices-are-measure-equivalence-rigid.md); also for [SO(2k,1) and SU(k,1), k ≥ 3](research/even-rank-one-lattices-are-measure-equivalence-rigid.md).
 - **Is every treeable group strongly treeable?** (Gaboriau, 2000) [No](research/treeable-group-that-is-not-strongly-treeable.md). [[Lean](GroupApproximation/Treeable/TreeableNotStrong.lean)]
-- **Do all free actions of a group have the same geometric dimension?** (Gaboriau, 2002) [No](research/torsion-free-hyperbolic-treeable-not-strongly-treeable.md).
+- **Do all free actions of a group have the same geometric dimension?** (Gaboriau, 2002) [No](research/torsion-free-hyperbolic-treeable-not-strongly-treeable.md). [[Lean](GroupApproximation/Treeable/Dimension.lean)]
 - **Does every ergodic action of a free group have a uniquely ergodic model?** (Seward, 2023) [No](research/jewett-krieger-fails-for-free-groups.md). [[Lean](palomar-packages/jewett-krieger-free-groups)]
 - **Which elements of a free group generate a measure free factor?** (Gaboriau, 2005) [Exactly those that are not proper powers](research/maximal-cyclic-subgroups-are-measure-free-factors.md).
 - **Is there a quantitative Dye theorem?** (Delabie, Koivisto, Le Maître and Tessera, 2022) [No](research/no-quantitative-dye-theorem.md).
