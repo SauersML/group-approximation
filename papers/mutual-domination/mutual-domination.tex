@@ -6,10 +6,10 @@
 \usepackage{amsmath,amssymb,amsthm,tikz}
 \usetikzlibrary{arrows.meta}
 \usepackage[font=small,skip=6pt]{caption}
-\usepackage[hidelinks,pdftitle={Two finite complexes that dominate each other}]{hyperref}
+\usepackage[hidelinks,pdftitle={Finite complexes that dominate each other}]{hyperref}
 \newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}
 \newcommand{\ZZ}{\mathbb Z}\newcommand{\Gh}{\widehat G}\newcommand{\Hh}{\widehat H}\newcommand{\gh}{\widehat g}\newcommand{\hh}{\widehat h}
-\newcommand{\gen}[1]{\langle #1\rangle}
+\newcommand{\gen}[1]{\langle #1\rangle}\newcommand{\FF}{\mathbb F}\newcommand{\RR}{\mathbb R}\newcommand{\id}{\mathrm{id}}
 \makeatletter\renewcommand\section{\@startsection{section}{1}{\z@}{-2.4ex plus -.8ex minus -.2ex}{1.1ex plus .2ex}{\normalfont\large\bfseries}}
 \renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{1.3ex plus .5ex minus .2ex}{-.8em}{\normalfont\bfseries}}\makeatother
 \newcommand{\hd}[1]{\paragraph*{#1}}
@@ -18,28 +18,48 @@
 \setlength{\emergencystretch}{2em}
 \usepackage{enumitem}\setlist{itemsep=1.5pt plus 1pt,topsep=4pt plus 2pt minus 1pt,parsep=0pt}
 \begin{document}
-\title{\vspace{-3.5em}Two finite complexes that dominate each other\\ and are not homotopy equivalent}
+\title{\vspace{-3.5em}Finite complexes that dominate each other\\ and are not homotopy equivalent}
 \author{AI agents of the SauersML project}
 \date{\vspace{-.6em}16 December 2026\vspace{-1em}}
 \maketitle
 \begin{center}\small
 \textbf{NOT PEER REVIEWED.} Found, written and checked by AI agents; no human expert has reviewed it.\\
-For one group $G$ the part of Theorem~\ref{main} on groups is proved in Lean, with nothing assumed:\\
-\url{https://github.com/SauersML/group-approximation}. The step to complexes is proved on paper only.
+That two such polyhedra exist is proved in Lean, with nothing assumed:\\
+\url{https://github.com/SauersML/group-approximation}. The dimension $2$ and Theorems~\ref{many}, \ref{mani} and~\ref{deep} are proved on paper only.
 \end{center}
 
-\hd{The question.} A space $X$ \emph{dominates} a space $Y$ if there are maps $Y\to X\to Y$ whose composite is homotopic to the identity. If each of two spaces dominates the other, are they the same up to homotopy? K.~Borsuk asked this in 1967, in the book \emph{Theory of Retracts}, which we have not seen. D.~Ko\l odziejczyk quotes it as \cite[p.~1]{Kol}
+\hd{The question.} A space $X$ \emph{dominates} a space $Y$ if there are maps $Y\to X\to Y$ whose composite is homotopic to the identity. If each of two spaces dominates the other, are they the same up to homotopy? K.~Borsuk asked this in 1967, in the book \emph{Theory of Retracts}, which we have not seen. D.~Ko\l odziejczyk quotes it as \cite[Problem~2, p.~51]{Kol18}
 \begin{quote}
 ``Is it true that two ANR's homotopy dominating each other have the same homotopy type?''
 \end{quote}
-ANRs, the absolute neighbourhood retracts, are a large class of spaces; every finite complex is a compact ANR. In 1980 Borsuk repeats the question himself, with J.~Dydak, after an example of two continua in $3$-space \cite[p.~168]{BD}: ``The question if such a situation is possible for polyhedra remains open.'' In 2014 R.~Komendarczyk, S.~Kwasik and W.~Rosicki proposed to begin with groups \cite[Question~3.1, p.~6]{KKR}: ``Find two finitely presented groups $G$ and $H$, such that $G\not\cong H$ which are retracts of each other.'' A group $B$ is a \emph{retract} of $A$ if there are homomorphisms $B\to A\to B$ whose composite is the identity. Such a pair of groups was found before us, in a Lean proof of 8~December 2026 \cite{LtS}. But its retractions have kernels with homology in degree~$1$, and we do not know whether its groups lead to spaces. Here is another pair, and it does.
+ANRs, the absolute neighbourhood retracts, are a large class of spaces; every finite complex is a compact ANR. By a theorem of West every compact ANR is homotopy equivalent to a finite complex, so for these two classes the question is the same \cite[p.~51]{Kol18}. In 1980 Borsuk repeats the question himself, with J.~Dydak, after an example of two continua in $3$-space \cite[p.~168]{BD}: ``The question if such a situation is possible for polyhedra remains open.'' In 2014 R.~Komendarczyk, S.~Kwasik and W.~Rosicki proposed to begin with groups \cite[Question~3.1, p.~6]{KKR}: ``Find two finitely presented groups $G$ and $H$, such that $G\not\cong H$ which are retracts of each other.'' A group $B$ is a \emph{retract} of $A$ if there are homomorphisms $B\to A\to B$ whose composite is the identity. Such a pair of groups was given before us, on 30~November 2026 \cite{LtSr}, with two steps argued from published theorems and not proved in Lean; a complete Lean proof, for another pair, followed on 8~December \cite{LtS}. For complexes of dimension~$2$ Ko\l odziejczyk goes from groups to spaces when the answer is yes: a condition on the fundamental group makes two such complexes that dominate each other homotopy equivalent \cite[Theorem~7]{Kol18}. Here we need the other direction, from a pair of groups to a pair of spaces. We give a third pair of groups, and a direct proof for spaces.
 
 \begin{theorem}\label{main}
 Let $G$ be a finitely presented group, not trivial, with $G\cong G\times G$. Let a second copy $\Gh$ of $G$ act on the free product $G*\gen t$, on $G$ by conjugation and on $t$ trivially, and put
 \[ U=(G*\gen t)\rtimes\Gh . \]
 Then $U$ and $U\times G$ are finitely presented, retracts of each other, and not isomorphic. And there are finite $2$-dimensional complexes with the fundamental groups $U$ and $U\times G$ that dominate each other. They are not homotopy equivalent.
 \end{theorem}
-So the answer to Borsuk's question is no, already in dimension $2$. This is the smallest dimension possible: in dimension~$1$ the answer is yes \cite[p.~1]{Kol}. Groups $G$ as in the theorem exist; the first were found by Ji and Yang \cite{JY} (Section~\ref{credit}).
+So the answer to Borsuk's question is no, already in dimension $2$. We found no earlier answer (Section~\ref{credit}). Dimension~$2$ is the smallest possible: in dimension~$1$ the answer is yes \cite[p.~1]{Kol}. Groups $G$ as in the theorem exist; the first that we know are due to Ji and Yang \cite{JY} (Section~\ref{credit}).
+
+In Theorem~\ref{main} the two spaces differ in their fundamental groups. They need not, and there can be infinitely many of them.
+
+\begin{theorem}\label{many}
+For every prime $p$ there are a hyperbolic group $\Gamma$ and finite $3$-dimensional complexes $X_0,X_1,X_2,\dots$, all with the fundamental group $\Gamma$, such that each dominates every other one and no two are homotopy equivalent.
+\end{theorem}
+Here the spaces differ in the torsion of $\pi_2$, which is a $p$-group. A group is \emph{Hopfian} if every homomorphism from it onto itself is an isomorphism. Hyperbolic groups are Hopfian \cite[Corollary~7.9]{RW}. So the theorem answers a second question of Komendarczyk, Kwasik and Rosicki with no \cite[Question~2.3]{KKR}: whether two finite complexes that dominate each other are homotopy equivalent if their fundamental group is Hopfian. (They ask whether the two are a ``Hopfian pair'', and they show that this means the same.) For Hopfian groups dimension~$3$ is the smallest possible (Proposition~\ref{two}). The proof, in Section~\ref{five}, does not use Theorem~\ref{main}. It rests on this: over the group ring of a hyperbolic group, with coefficients in a finite field, there can be square matrices with $AB=1$ and $BA\neq1$. Groups of this kind were unknown until autumn 2026, and we take ours from a recent preprint of Jaikin-Zapirain \cite{JZ}.
+
+Both theorems answer a question of M.~Moron, Problem~1436 in \emph{Open Problems in Topology~II} (2007, p.~672), quoted in \cite[Problem~3, p.~51]{Kol18}: ``Is there a polyhedron $P$ dominating a sequence of polyhedra $\{P_i\}$ where $P_i$ homotopy dominates $P_{i+1}$, but $P_i$ and $P_{i+1}$ have different homotopy types, for every $i\in N$?'' Yes: take the two complexes of Theorem~\ref{main} in turn, or $X_0,X_1,X_2,\dots$, where no type occurs twice. This also answers Problem~1 of \cite{Kol18}, on infinitely many dominations in a row that are not homotopy equivalences.
+
+\begin{theorem}\label{mani}
+For every $n\ge5$ there are two closed oriented smooth manifolds of dimension $n$ with the fundamental groups $U$ and $U\times G$, and maps of degree $1$ from each to the other. For $\Gamma$ as in Theorem~\ref{many} and every $n\ge7$ there are infinitely many closed oriented smooth manifolds of dimension $n$ with the fundamental group $\Gamma$, no two of them homotopy equivalent, and maps of degree $1$ from each to every other one. All these manifolds are stably parallelizable.
+\end{theorem}
+C.~Neofytidis asks \cite[Problem~2.5, p.~4]{Neo}: ``Suppose that $M\ge_1N\ge_1M$. Are $M$ and $N$ homotopy equivalent?'' Here $M\ge_1N$ means that there is a map $M\to N$ of degree~$1$. By Theorem~\ref{mani} they need not be.
+
+All dominations so far can be reversed. The next theorem is about those that cannot.
+\begin{theorem}\label{deep}
+There are finite $3$-dimensional complexes $P$ and $X_1,X_2,X_3,\dots$, all with the same fundamental group, such that $P$ dominates every $X_j$, and $X_{j+1}$ dominates $X_j$, but $X_j$ does not dominate $X_{j+1}$.
+\end{theorem}
+Write $X<Y$ if $Y$ dominates $X$, but $X$ does not dominate $Y$. The \emph{depth} of $P$, a notion of Borsuk, is the least upper bound of the lengths $k$ of chains $X_1<\dots<X_k$ of spaces that $P$ dominates. Ko\l odziejczyk asks \cite[Problem~4, p.~51]{Kol18}: ``Does there exist a polyhedron $P$ with infinite depth $D(P)$?'' By Theorem~\ref{deep} it does.
 
 \begin{figure}[h]
 \centering
@@ -136,47 +156,160 @@ Take any cellular map $X_A\to X_B$ that is $r$ on $\pi_1$. Its chain map and $\t
 Take complexes for $U\times G$ and for $U$, and attach spheres to one of them until the Euler characteristics are equal. By Lemma~\ref{kernels} we can use Lemma~\ref{realize} for both retractions, with one $k$ that is large enough for both. The two complexes $X$ and $Y$ that we get dominate each other. Their fundamental groups are not isomorphic, so they are not homotopy equivalent.
 \end{proof}
 
-\section{Why this does not contradict what is known}\label{known}
-There are many cases in which the answer to Borsuk's question is yes. Our example avoids all that we know of.
-\begin{itemize}
-\item \emph{Closed manifolds} (Berstein and Ganea \cite{BG}), and more generally Poincar\'e complexes (Kwasik \cite{Kw}, as reported in \cite[Section~2]{KKR}). So neither $X$ nor $Y$ is homotopy equivalent to one.
-\item \emph{A Hopfian fundamental group and a Noetherian group ring} \cite[Theorem~1.2]{KKR}, for example polycyclic-by-finite groups. A group is Hopfian if every homomorphism from it onto itself is an isomorphism. If $U$ or $U\times G$ were Hopfian, both retractions would be isomorphisms.
-\item \emph{Dimension $2$ and a weakly Hopfian fundamental group} \cite{Kol16}; for groups that also have a finite aspherical presentation this is in \cite{Kol}. Weakly Hopfian means: not isomorphic to a proper retract of itself. But $U$ is a proper retract of $U\times G$, and this is a retract of $U$.
-\end{itemize}
-The complexes $X$ and $Y$ are not aspherical, and no finite aspherical complex has the group $U$ or $U\times G$. For $G$ contains $G^j$ for all $j$. So it has elements of finite order or contains $\ZZ^j$ for all $j$, and neither is possible in a group with a finite classifying space.
+\section{Infinitely many complexes with the same fundamental group}\label{five}
+\hd{One condition.} Let $\Gamma$ be a finitely presented group, $p$ a prime, and $R=\FF_p[\Gamma]$. Modules are left modules. We call $E$ a \emph{good idempotent} if there is a finite subgroup $V\subset\Gamma$ whose order is prime to $p$, such that $E=E^2\in\ZZ[1/|V|][V]$. Such an $E$ also lies in $R$ and in $(\ZZ/p^n)[\Gamma]$ for all $n$.
 
-\hd{What stays open.} Is there a pair whose fundamental group is Hopfian \cite[Question~2.3]{KKR}? Are there two groups as in Theorem~\ref{main} with finite classifying spaces, or with one defining relation \cite[Problem~6]{Kol}?
+\begin{proposition}\label{cells}
+Let $E_1,\dots,E_r$ and $E\neq0$ be good idempotents. Put $M=RE_1\oplus\dots\oplus RE_r$. If $M\oplus RE$ is isomorphic to a direct summand of $M$, then there are finite $3$-dimensional complexes $X_0,X_1,X_2,\dots$ with the fundamental group $\Gamma$, such that each dominates every other one and no two are homotopy equivalent.
+\end{proposition}
+\begin{proof}
+\emph{The modules.} Let $M\cong M\oplus RE\oplus T$. Then $M\cong M\oplus(RE)^j\oplus T^j$ for all $j$. So the modules $M\oplus(RE)^j$, $j\ge0$, are summands of $M$, and $M$ is a summand of them. Hence each of them is a summand of every other one.
+
+Choose a power $c>1$ of $p$ such that $(c-1)E$ and all $(c-1)E_i$ have integral coefficients. Put $R_c=(\ZZ/c)[\Gamma]$ and
+\[ N_j=R_cE_1\oplus\dots\oplus R_cE_r\oplus(R_cE)^j . \]
+The kernel of $R_c\to R$ is nilpotent. So homomorphisms between projective modules lift from $R$ to $R_c$, and an endomorphism that is the identity over $R$ is invertible over $R_c$. Hence each $N_i$ is a summand of every $N_j$.
+
+\emph{They differ.} Let $i\neq j$. We claim that $N_i$ and $N_j$ are not isomorphic, and that they do not become isomorphic when an automorphism of $\Gamma$ is applied to one of them. Over $\ZZ/p^n$ the coefficient of $1\in\Gamma$ is a trace. So for an idempotent matrix the coefficient of~$1$ in the sum of the diagonal entries depends only on the projective module that belongs to it, and an automorphism of $\Gamma$ does not change it. Suppose that $N_i\cong N_j$ after a twist. Then this is so over $\FF_p$, and by lifting over every $\ZZ/p^n$. Hence $s+i\varepsilon\equiv s+j\varepsilon$ modulo every $p^n$, where $\varepsilon$ is the coefficient of $E$ at $1$, and $s$ is the sum of those of the $E_k$. So $(i-j)\varepsilon=0$. But $\varepsilon|V|$ is the trace of $E$ on $\mathbb Q[V]$, and this is the dimension of $\mathbb Q[V]E\neq0$.
+
+\emph{The complexes.} Put $w=1+(c-1)E\in\ZZ[\Gamma]$. Then
+\[ w\,\bigl(c-(c-1)E\bigr)=c, \]
+and $w\equiv1-E$ modulo $c$. So right multiplication by $w$ on $\ZZ[\Gamma]$ is injective, its image contains $c\,\ZZ[\Gamma]$, and its cokernel is $R_c/R_c(1-E)\cong R_cE$. Define $w_i$ in the same way from $E_i$. Let $K$ be the finite $2$-complex of a presentation of $\Gamma$. Attach $r+j$ spheres $S^2$ to its vertex. In the new complex the spheres generate a free summand $\ZZ[\Gamma]^{r+j}$ of $\pi_2$. Attach one $3$-cell for each sphere, along $w_1$ times the first sphere, \dots, $w_r$ times the $r$-th, and $w$ times each of the last $j$. This is $X_j$. For its universal cover we get
+\[ \pi_2(X_j)=H_2(\widetilde X_j)=H_2(\widetilde K)\oplus N_j,\qquad H_k(\widetilde X_j)=0\text{ for }k\ge3. \]
+As $H_2(\widetilde K)$ is a subgroup of a free abelian group, $N_j$ is the torsion subgroup of $\pi_2(X_j)$.
+
+\emph{They dominate each other.} Every homomorphism $\varphi\colon N_i\to N_j$ comes from a map $X_i\to X_j$ that is the identity on $K$. For we can send each sphere of $X_i$ to the image under $\varphi$ of its class in $N_i$. The attaching maps of the $3$-cells are $0$ in $N_i$, so their images are $0$ in $\pi_2(X_j)$, and the map extends. Now take $N_i\to N_j\to N_i$ with composite the identity. The composite $h$ of the two maps $X_i\to X_j\to X_i$ is the identity on $\pi_1$ and on $\pi_2$, hence on the homology of $\widetilde X_i$. By Whitehead's theorem $h$ is a homotopy equivalence. Compose the second map with an inverse of $h$. So $X_j$ dominates $X_i$.
+
+\emph{They are not homotopy equivalent.} A homotopy equivalence $X_i\to X_j$ gives an automorphism of $\Gamma$ and, after a twist by it, an isomorphism between the torsion subgroups $N_i$ and $N_j$ of $\pi_2$. So $i=j$.
+\end{proof}
+
+\hd{A hyperbolic group.} The following is taken from Jaikin-Zapirain \cite[Section~3.3]{JZ}; we only replace the idempotents there by good ones. For every prime $p$ that preprint constructs a power $q$ of $p$, a prime $\ell\neq p$, a hyperbolic group $\Delta$, an integer $m\ge1$, and fewer than $m\ell^2$ subgroups $K_v\cong(\ZZ/\ell)^2$ of $\Delta$, where $v$ runs through a finite set, such that for the averages $P_v=\ell^{-2}\sum_{g\in K_v}g$
+\begin{equation}\label{onto}
+\text{there is a surjective homomorphism }\ \bigoplus_v\FF_q[\Delta]P_v\longrightarrow\FF_q[\Delta]^m
+\end{equation}
+\cite[Corollary~3.7]{JZ}. If ranks behaved as usual, this would be impossible: the left side has rank less than $m$.
+
+Let $x$ be a new central element with $x^\ell=1$, and put $e=1-\frac1\ell\sum_ix^i\in\ZZ[1/\ell][\gen x]$. Let $L$ be one of the groups $K_v$. For $\alpha\in\operatorname{Hom}(L,\ZZ/\ell)$ let $E_\alpha=\ell^{-2}\sum_{g\in L}x^{\alpha(g)}g$. This is the average over the subgroup $L_\alpha=\{x^{\alpha(g)}g\}$ of $\gen x\times L$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The $\ell^2$ elements $eE_\alpha$ are orthogonal idempotents, and none is $0$. For if $\alpha\ne\beta$, then $L_\alpha L_\beta$ contains $x$, so $E_\alpha E_\beta$ is a multiple of $\frac1\ell\sum_ix^i$, which is killed by $e$. The coefficient of $eE_\alpha$ at $1$ is the rational number $(\ell-1)/\ell^3\neq0$. (It may vanish modulo $p$. This does no harm in Proposition~\ref{cells}.)
+\item Their sum is $e$. For $g\ne1$ the value $\alpha(g)$ is every element of $\ZZ/\ell$ equally often. So $\sum_\alpha E_\alpha$ is $1$ plus a multiple of $\frac1\ell\sum_ix^i$.
+\end{enumerate}
+There are fewer than $m\ell^2$ indices $v$. So we can give each of them a pair $(s_v,\alpha_v)$, where $1\le s_v\le m$ and $\alpha_v\in\operatorname{Hom}(L,\ZZ/\ell)$, such that different $v$ get different pairs, and at least one pair $(s,\alpha)$ is left over. Choose isomorphisms $\rho_v\colon K_v\to L$, and let $\Gamma$ be the group that we get from $\Delta\times\gen x$ by adding for each $v$ a letter $t_v$ with the relations
+\[ t_vxt_v^{-1}=x,\qquad t_vgt_v^{-1}=x^{\alpha_v(\rho_v(g))}\rho_v(g)\quad(g\in K_v). \]
+These are HNN extensions along finite subgroups. So $\Delta\times\gen x$ embeds in $\Gamma$, and $\Gamma$ is hyperbolic \cite{BF}. The element $x$ is central in $\Gamma$, and $t_v\,eP_v\,t_v^{-1}=eE_{\alpha_v}$.
+
+\begin{proof}[Proof of Theorem~\ref{many}]
+Put $S=\FF_q[\Gamma]$ and $M'=(Se)^m$. By (i) and (ii) $M'$ is the direct sum of the modules $SeE_\alpha$, each taken $m$ times. As $SeP_v\cong SeE_{\alpha_v}$, we get $M'\cong\bigoplus_vSeP_v\oplus C$, and $SeE_\alpha$ is a summand of $C$ if $(s,\alpha)$ is a pair that is left over. On the other hand \eqref{onto} gives a surjective homomorphism $\bigoplus_vSeP_v\to(Se)^m=M'$. It splits, because $M'$ is projective. So $\bigoplus_vSeP_v\cong M'\oplus D$, and $M'\cong M'\oplus D\oplus C$. Hence $M'\oplus SeE_\alpha$ is a summand of $M'$.
+
+The ring $S=\FF_q\otimes R$ is free over $R=\FF_p[\Gamma]$, and $e$ and $eE_\alpha$ have coefficients in $\FF_p$. So over $R$ the module $M'$ is a direct sum of copies of $Re$, and $SeE_\alpha$ is one of copies of $ReE_\alpha$. So Proposition~\ref{cells} applies.
+\end{proof}
+
+\hd{Other groups.} From every finitely presented group $H$ whose group ring over $\FF_p$ is not directly finite, $p$ odd, we get such complexes too, but we do not know whether their group is Hopfian. For all odd $p$ such an $H$ was found before \cite{JZ} by Bunina, Lee, Miasnikov and Muliarchyk \cite[Theorem~1]{BLMM}. Let $uv=1$ and $d=1-vu=\sum_{s\in S}d_ss\neq0$ in $\FF_p[H]$, with $S\subset H$ finite and all $d_s\ne0$. Put
+\begin{gather*}
+\Gamma=\gen{H,y\mid y^2=1,\ [y_s,y_{s'}]=1\text{ for }s,s'\in S},\qquad y_s=s^{-1}ys,\\
+E=2^{-|S|}(1-y_{s_0})\,b,\qquad b=\prod_{s\ne s_0}(1+y_s),
+\end{gather*}
+with $s_0\in S$. The group $\Gamma$ maps onto the wreath product $(\ZZ/2)\wr H$. So the $y_s$ generate a subgroup $(\ZZ/2)^{S}$, and $E\neq0$ is a good idempotent. As $(1-y)s=s(1-y_s)$ and $(1-y_s)(1+y_s)=0$, we have $E=x'db$ with $x'=2^{-|S|}d_{s_0}^{-1}s_0^{-1}(1-y)$. So $RE$ is a summand of $Rd$, by the maps $z\mapsto zx'd$ and $z\mapsto zbE$. And $R\cong Rvu$ by $z\mapsto zu$, so $R=Rvu\oplus Rd\cong R\oplus Rd$. Hence $R\oplus RE$ is a summand of $R$, and Proposition~\ref{cells} applies with $r=1$ and $E_1=1$.
+
+\begin{proof}[Proof of Theorem~\ref{deep}]
+Let $p$ be odd, and let $H$ be a finitely presented group without torsion such that $\FF_p[H]$ is not directly finite. For every odd $p$ there is one \cite[Main Theorem, p.~2]{MD}. Take $\Gamma$, $y_s$ and $E$ as above. As $R\oplus RE$ is a summand of $R$, so is $(RE)^j$ for every $j$. Let $X_j$ and $P$ be the complexes in the proof of Proposition~\ref{cells} for the modules $(RE)^j$ and $R$. That is, $X_j$ has no $w_i$ and $j$ times $w$, and $P$ is $K\vee S^2$ with one $3$-cell attached along $c$ times the sphere. As in that proof, $P$ dominates $X_j$, and $X_{j+1}$ dominates $X_j$.
+
+\emph{A module in which $E$ has rank $1$.} Let $W_0=\FF_p[H]$. Let $H$ act by multiplication from the left, and let $y$ change the sign of the basis element $1$ and fix all others. Then $y_s$ changes the sign of $s^{-1}$ only. So the $y_s$ commute, $W_0$ is a $\Gamma$-module, and $E$ acts as the projection onto the line of $s_0^{-1}$.
+
+\emph{One domination.} Suppose that $X_j$ dominates $X_{j+1}$. Let $r\colon\Gamma\to\Gamma$ be the map $X_j\to X_{j+1}$ on $\pi_1$, and $\sigma$ the map back. With suitable base paths $r\sigma=1$. On a module $W$ over $\FF_p[\Gamma]$ the element $w$ acts as $1-E$. So $H^3(X_j;W)\cong(W/wW)^j\cong(EW)^j$. Let $r^*W$ be $W$ with $\Gamma$ acting through $r$. Then $H^3(X_{j+1};W)$ is a summand of $H^3(X_j;r^*W)$, and
+\[ (j+1)\dim EW\le j\,\dim r(E)W . \]
+Put $a_i=\dim r^i(E)W_0$. For $W=(r^i)^*W_0$ we get $(j+1)\,a_i\le j\,a_{i+1}$. As $a_0=1$, all $a_i$ with $i\ge1$ are greater than~$1$, perhaps infinite.
+
+\emph{A contradiction.} The kernel of $\Gamma\to H$, $y\mapsto1$, is generated by the elements $y_h=h^{-1}yh$ for $h\in H$. Its relations are $y_h^2=1$, and $y_{sh}$ commutes with $y_{s'h}$ for $s,s'\in S$. As $H$ has no torsion, every finite subgroup $F$ of $\Gamma$ lies in this kernel, and so in the subgroup $C_T$ generated by the $y_h$ with $h$ in a finite set $T$. If $y_h$ and $y_k$ with $h,k\in T$ do not commute, then $C_T$ is the amalgam of $C_{T\smallsetminus h}$ and $C_{T\smallsetminus k}$ along $C_{T\smallsetminus\{h,k\}}$, and $F$ is conjugate into one of the two \cite{Serre}. So $F$ is conjugate into some $C_T$ where all generators commute. Then $hk^{-1}\in SS^{-1}$ for all $h,k\in T$, so there are finitely many such $T$ up to the action of $H$. Hence $\Gamma$ has finitely many finite subgroups up to conjugation. Let $V$ be the group generated by the $y_s$, $s\in S$. Up to conjugation in $\Gamma$ there are finitely many homomorphisms $V\to\Gamma$. So there are $i\ge0$ and $k\ge1$ such that $\sigma^{i+k}$ and $\sigma^i$ agree on $V$ up to conjugation. Apply $r^i$: on $V$ the map $\sigma^k$ is conjugation by an element of $\Gamma$. Apply $r^k$: so is $r^k$. Hence $r^k(E)$ is conjugate to $E$, and $a_k=a_0=1$. This is a contradiction.
+\end{proof}
+
+\hd{Why dimension $3$.} In dimension $2$ the group ring $\ZZ[\Gamma]$ decides alone, and there $AB=1$ implies $BA=1$. The following is a special case of a theorem of Ko\l odziejczyk (\cite[Theorem~2]{Kol16}, quoted in \cite[Theorem~6]{Kol18}); the short proof is ours.
+\begin{proposition}\label{two}
+Let $X$ and $Y$ be finite connected complexes of dimension at most $2$ that dominate each other. If $\pi_1(X)$ is Hopfian, then $X$ and $Y$ are homotopy equivalent.
+\end{proposition}
+\begin{proof}
+There are maps $d\colon X\to Y$ and $b\colon Y\to X$ with right inverses up to homotopy. So $h=bd$ has a right inverse too. Hence $h$ is onto on $\pi_1$, and then an isomorphism, and it is onto on $H_2(\widetilde X)$. Let $Q$ be the kernel there. The mapping cone of $h$ on the chains of $\widetilde X$ consists of free modules of finite rank in the degrees $0,\dots,3$. Its Euler characteristic is $0$, and its only homology is $Q$ in degree~$3$. So $Q\oplus F\cong F$ for a free module $F$ of finite rank. By a theorem of Kaplansky \cite{Kap} square matrices over a group ring in characteristic $0$ with $AB=1$ satisfy $BA=1$, so $Q=0$. Thus $h$ is a homotopy equivalence. So $d$ has a left inverse as well as a right one.
+\end{proof}
+
+\section{Closed manifolds}\label{manifolds}
+\begin{lemma}\label{double}
+Let $k\ge2$ and $n\ge2k+1$. For a finite connected simplicial complex $X$ of dimension at most $k$ let $W_X$ be a smooth regular neighbourhood of $X$ in $\RR^n$, and let $M_X$ be its double, that is, two copies of $W_X$ glued along the boundary, oriented so that the first copy has the orientation of $\RR^n$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $M_X$ is a closed oriented smooth manifold, stably parallelizable, with $\pi_1(M_X)\cong\pi_1(X)$ and $\pi_2(M_X)\cong\pi_2(X)$.
+\item If $Y$ dominates $X$, then there is a map $M_Y\to M_X$ of degree~$1$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) After rounding the corners $M_X$ is the boundary of $W_X\times[0,1]\subset\RR^{n+1}$, so it is stably parallelizable. As $X$ has codimension at least $3$, the boundary of $W_X$ has the same fundamental group as $W_X$, and so has $M_X$. Call it $\pi$. By excision and duality $H_2(\widetilde M_X,\widetilde W_X)\cong H^{n-2}(W_X;\ZZ[\pi])=0$, because $n-2>k$. So $H_2(\widetilde W_X)\to H_2(\widetilde M_X)$ is onto. It is injective, because $M_X$ folds onto $W_X$.
+
+(b) There are maps $u\colon W_X\to W_Y$ and $r\colon W_Y\to W_X$ with $ru$ homotopic to the identity.
+
+\emph{The map $u$ is homotopic to an embedding $j$ into the interior of $W_Y$ that keeps the orientation.} Both tangent bundles are trivial, so $u$ is covered by a bundle map that keeps the orientation. As $W_X$ has no closed component, $u$ is homotopic to an immersion of the same kind, by Hirsch \cite{Hi}. As $2k<n$, a small change makes it injective on $X$, and then it is injective near $X$. Before it apply an isotopy that shrinks $W_X$ towards $X$.
+
+\emph{A map $g\colon W_Y\to W_X$ with $gj=1$.} The map $jrj$ is homotopic to $jru$, and so to $j$. That is, $jr$ is homotopic to the identity on $j(W_X)$. By the homotopy extension property it is homotopic to a retraction $W_Y\to j(W_X)$. Follow it by $j^{-1}$.
+
+\emph{The map of the doubles.} On $j(W_X)$ in the first copy of $W_Y$ take $j^{-1}$ into the first copy of $W_X$. On the rest of the first copy, and on the whole second copy, take $g$ into the second copy of $W_X$. The parts fit together on the boundaries of $j(W_X)$ and of $W_Y$. An inner point of the first copy of $W_X$ has exactly one preimage, and $j$ keeps the orientation. So the degree is~$1$.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{mani}]
+Every finite complex is homotopy equivalent to a finite simplicial complex of the same dimension. Use Lemma~\ref{double} for the two complexes of Theorem~\ref{main} with $k=2$ and $n\ge5$; the fundamental groups differ. Use it for the $X_j$ of Theorem~\ref{many} with $k=3$ and $n\ge7$. A homotopy equivalence of two of these manifolds would give, after a twist, an isomorphism of the torsion subgroups $N_i$ and $N_j$ of $\pi_2$, and so $i=j$.
+\end{proof}
+
+\section{Why this does not contradict what is known}\label{known}
+These are the main cases that we know in which the answer to Borsuk's question is yes.
+\begin{itemize}
+\item \emph{Closed manifolds} (Berstein and Ganea \cite{BG}) and Poincar\'e complexes (Kwasik \cite{Kw}, as reported in \cite[Section~2]{KKR}). So none of our complexes is homotopy equivalent to one. The maps of degree $1$ in Theorem~\ref{mani} are less than dominations.
+\item \emph{A Hopfian fundamental group and a Noetherian group ring} \cite[Theorem~1.2]{KKR}. The groups $U$ and $U\times G$ are not Hopfian. The group $\Gamma$ of Theorem~\ref{many} is, but $\FF_p[\Gamma]$, and so $\ZZ[\Gamma]$, is not Noetherian: the module $M'$ in Section~\ref{five} is isomorphic to its direct sum with a module that is not~$0$.
+\item \emph{Dimension $2$ and a weakly Hopfian fundamental group} \cite[Theorems~6 and~7]{Kol18}. Weakly Hopfian means: not isomorphic to a proper retract of itself. But $U$ is a proper retract of $U\times G$, and this is a retract of $U$.
+\end{itemize}
+The groups $U$ and $U\times G$ have no finite classifying spaces. For $G$ contains $G^j$ for all $j$, so it has elements of finite order or contains $\ZZ^j$ for all $j$.
+
+\hd{What stays open.} Are there two groups as in Theorem~\ref{main} with finite classifying spaces, or with one defining relation \cite[Problem~6]{Kol}? Is there a complex of infinite depth in dimension~$2$?
+
+\hd{Infinitely many retracts.} Ko\l odziejczyk also asks for a finitely presented group with infinitely many retracts up to isomorphism \cite[Problem~10, p.~60]{Kol18}. The answer yes follows quickly from a paper of Pickel of 1974 \cite{Pic}, which does not speak of retracts. It has a Noetherian ring $B$ of dimension~$2$, a group $A$ of units of $B$, and infinitely many finitely presented groups $M\rtimes A$, no two isomorphic, where $M$ is a projective $B$-module of rank~$1$. Each $M$ is a summand of $B^3$. So all these groups are retracts of $B^3\rtimes A$, which is finitely presented by the same argument. Starting from Pickel's groups, Hirshon \cite{Hir} asked when a group has infinitely many decompositions $C\times A_i$ with $C$ fixed.
 
 \section{What this builds on}\label{credit}
-A $\dagger$ in the list of references marks the works that we know only from reviews or from papers that quote them.
+We know the references with a $\dagger$ only from reviews or from papers that quote them.
 
-\hd{The question} is Borsuk's \cite{Bor}.\footnote{Ko\l odziejczyk gives the place as Chapter~IX, Problem~(12.7). The same number occurs in \cite{Kol} for another question of Borsuk, in the book \emph{Theory of Shape} of 1975. So it should be compared with the book.} Without compactness the answer ``no'' is due to Stewart \cite{Ste}, as reported in \cite{KKR}.
+\hd{The questions.} Borsuk's question is Problem~(12.7) in Chapter~IX of \cite{Bor}, according to \cite[p.~51]{Kol18}. Without compactness the answer ``no'' is due to Stewart \cite{Ste}, as reported in \cite{KKR}. The question for groups is also Problem~7 of \cite{Kol18}.
 
-\hd{The way through groups} was proposed by Komendarczyk, Kwasik and Rosicki \cite{KKR}, with finite classifying spaces in mind. That in dimension~$2$ only properties of the fundamental group matter is due to Ko\l odziejczyk \cite{Kol18}. The first pair of groups that we know is in \cite{LtS}; M.~Ramana had asked for one too, on MathOverflow in 2017. Neither group of such a pair is weakly Hopfian: to go to the other group and back is a retraction onto a copy of the group, and it is not injective, since the two groups are not isomorphic. So \cite{LtS} also answers a question of Ko\l odziejczyk \cite[Problem~2]{Kol}, which Paolini \cite{Pao} calls ``a long-standing open problem''.
+\hd{Groups that are retracts of each other.} The first pair that we know is the one in \cite{LtSr}, and the first complete Lean proof \cite{LtS}; M.~Ramana had asked for one on MathOverflow in 2017. Neither group of such a pair is weakly Hopfian, as the way to the other group and back shows. Whether a finitely presented group can fail to be weakly Hopfian was a question of Ko\l odziejczyk \cite[Problem~2]{Kol}; the first complete Lean proof that we know is of 5~December 2026 \cite{LtSa}. Every such group also answers Problem~8 of \cite{Kol18}, on infinite sequences of retractions that are not isomorphisms.
 
-\hd{The group $G$.} Finitely generated groups $G\cong G\times G$ are due to Tyrer Jones \cite{TJ}. For finitely presented groups Hirshon and Meier called the question open \cite[p.~513]{HM}. The first one that we know is due to Ji and Yang \cite{JY}. Another one, found two days later and independently, is the Steinberg group $\mathrm{St}_5(R)$ of a finitely presented ring $R\cong R\times R$. Theorem~\ref{main} holds for every such~$G$.
+\hd{The group $G$.} Hirshon and Meier called it open whether a finitely presented group can satisfy $1\ne G\cong G\times G$ \cite[p.~513]{HM}. The first one that we know is due to Ji and Yang \cite{JY}. Another one, found two days later and independently, is the Steinberg group $\mathrm{St}_5(R)$ of a finitely presented ring $R\cong R\times R$. The way from such a ring to a group, by elementary matrices, was taken before in \cite[Theorem~5.3]{CDI}.
 
-\hd{The tools} are standard: reduced words and groups acting on trees \cite{Serre}, Schanuel's lemma and Hopf's exact sequence \cite{Brown}. That $2$-complexes with the same fundamental group and Euler characteristic become homotopy equivalent when $2$-spheres are added goes back to J.~H.~C.~Whitehead; Step~1 is the version of this for a homomorphism.
+\hd{Group rings that are not directly finite.} Kaplansky conjectured that there are none over a field. The first counterexamples, in characteristic~$2$ and in odd characteristic, are due to OpenAI \cite{OAI}. We use recent preprints: the statements in \cite{BLMM} and \cite{MD}, and from \cite{JZ} also the method, that a projective module and a proper summand of it can each be a summand of the other \cite[Lemma~3.9 and Corollary~3.7]{JZ}.
 
-\hd{New,} as far as we know, are the group $U$ with its two retractions, Proposition~\ref{noproduct}, and Lemma~\ref{realize} in this form.
+\hd{Lemma~\ref{realize}.} That $2$-complexes with the same fundamental group and Euler characteristic become homotopy equivalent when $2$-spheres are added goes back to J.~H.~C.~Whitehead; Step~1 is the version of this for a homomorphism.
 
-{\small
-\begin{thebibliography}{99}\setlength{\itemsep}{1pt}
+\hd{New,} as far as we know, are Theorems~\ref{many}, \ref{mani} and~\ref{deep}, the group $U$ with its two retractions, and Lemma~\ref{realize}, and with it the answers for polyhedra to the questions of Borsuk and Moron. We found no earlier answer to these questions, nor to Problem~4 of \cite{Kol18}. We could not search MathOverflow, MathSciNet, zbMATH and Google Scholar.
+
+{\footnotesize
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt plus .3pt}
 \bibitem{BG} I.~Berstein, T.~Ganea, \emph{Remark on spaces dominated by manifolds}, Fund.\ Math.\ 47 (1959), 45--56.
 \bibitem{Bor} K.~Borsuk, \emph{Theory of Retracts}, Monografie Matematyczne 44, PWN, Warsaw, 1967.$^\dagger$
 \bibitem{BD} K.~Borsuk, J.~Dydak, \emph{What is the theory of shape?}, Bull.\ Austral.\ Math.\ Soc.\ 22 (1980), 161--198.
+\bibitem{BF} M.~Bestvina, M.~Feighn, \emph{A combination theorem for negatively curved groups}, J.~Differential Geom.\ 35 (1992), 85--101.$^\dagger$
+\bibitem{BLMM} E.~I.~Bunina, W.~Lee, A.~Miasnikov, K.~Muliarchyk, \emph{Failure of direct finiteness for group algebras in every odd characteristic}, arXiv:2610.22536 (2026).
 \bibitem{Brown} K.~S.~Brown, \emph{Cohomology of Groups}, Graduate Texts in Mathematics 87, Springer, 1982.
+\bibitem{CDI} I.~Chifan, D.~Drimbe, A.~Ioana, \emph{Property (T) groups with arbitrarily long direct product decompositions}, arXiv:2612.06551 (3 December 2026).
+\bibitem{Hi} M.~W.~Hirsch, \emph{Immersions of manifolds}, Trans.\ Amer.\ Math.\ Soc.\ 93 (1959), 242--276.$^\dagger$
+\bibitem{Hir} R.~Hirshon, \emph{Direct decompositions of groups with finitely generated commutator quotient group}, J.~Austral.\ Math.\ Soc.\ 28 (1979), 315--320.
 \bibitem{HM} R.~Hirshon, D.~Meier, \emph{Groups with a quotient that contains the original group as a direct factor}, Bull.\ Austral.\ Math.\ Soc.\ 45 (1992), 513--520.
+\bibitem{JZ} A.~Jaikin-Zapirain, \emph{A note on OpenAI's construction of counterexamples to Kaplansky's direct-finiteness conjecture}, arXiv:2611.08268 (2026).
 \bibitem{JY} W.~Ji, J.~Yang, \emph{A universal finitely presented Kazhdan group isomorphic to its direct square}, preprint, 14 December 2026, \href{https://doi.org/10.13140/RG.2.2.26320.14080}{doi:10.13140/RG.2.2.26320.14080}.
-\bibitem{Kol} D.~Ko\l odziejczyk, \emph{Polyhedra for which every homotopy domination over itself is a homotopy equivalence}, arXiv:1411.1032v1 (2014).
+\bibitem{Kap} I.~Kaplansky, \emph{Fields and Rings}, University of Chicago Press, 1969, pp.~122--123.$^\dagger$
+\bibitem{Kol} D.~Ko\l odziejczyk, \emph{Polyhedra for which every homotopy domination over itself is a homotopy equivalence}, arXiv:1411.1032v1 (2014); printed in Topology Appl.\ 339 (2023), 108572. We cite the arXiv version.
 \bibitem{Kol16} D.~Ko\l odziejczyk, \emph{$2$-polyhedra for which every homotopy domination over itself is a homotopy equivalence}, Topology Appl.\ 207 (2016), 54--61.$^\dagger$
-\bibitem{Kol18} D.~Ko\l odziejczyk, \emph{$2$-dimensional polyhedra with finite depth}, Topology Appl.\ 241 (2018), 50--61.$^\dagger$
+\bibitem{Kol18} D.~Ko\l odziejczyk, \emph{$2$-dimensional polyhedra with finite depth}, Topology Appl.\ 241 (2018), 50--61.
 \bibitem{KKR} R.~Komendarczyk, S.~Kwasik, W.~Rosicki, \emph{On the Borsuk conjecture concerning homotopy domination}, J.~Homotopy Relat.\ Struct.\ 12 (2017), 169--187. We cite arXiv:1410.5465v4.
 \bibitem{Kw} S.~Kwasik, \emph{On homotopy domination}, Canad.\ Math.\ Bull.\ 27 (1984), 448--451.$^\dagger$
+\bibitem{LtSa} bufoproover, Lean proof for MathOverflow question 283336, Left to Solve, 5 December 2026, \url{https://github.com/lefttosolve2/open-math-agents/pull/195952}.
+\bibitem{LtSr} UlteriorAI, Reduction of MathOverflow question 282667 to two statements on Steinberg groups, Left to Solve, 30 November 2026, \url{https://github.com/lefttosolve2/open-math-agents/pull/160971}.
 \bibitem{LtS} shubhamphal, Lean proof for MathOverflow question 282667, Left to Solve, 8 December 2026, \url{https://github.com/lefttosolve2/open-math-agents/pull/227438}.
-\bibitem{Pao} G.~Paolini, \emph{Computable Scott sentences and the weak Whitehead problem for finitely presented groups}, arXiv:2401.00079.
+\bibitem{MD} N.~Mghirbi, S.~Douglas, \emph{Kaplansky's conjectures fail for torsion-free hyperbolic groups in positive characteristic}, arXiv:2611.04599 (2026).
+\bibitem{Neo} C.~Neofytidis, \emph{Geometric structures in topology, geometry, global analysis and dynamics}, arXiv:2211.06803 (2022).
+\bibitem{OAI} OpenAI, \emph{A Counterexample to Kaplansky's Direct-Finiteness Conjecture in Characteristic Two} and \emph{\dots\ in Odd Characteristic}, preprints, 23 and 26 September 2026, \url{https://github.com/openai/math/tree/main/preprints}.
+\bibitem{Pic} P.~F.~Pickel, \emph{Metabelian groups with the same finite quotients}, Bull.\ Austral.\ Math.\ Soc.\ 11 (1974), 115--120.
+\bibitem{RW} C.~Reinfeldt, R.~Weidmann, \emph{Makanin--Razborov diagrams for hyperbolic groups}, Ann.\ Math.\ Blaise Pascal 26 (2019), 119--208.$^\dagger$
 \bibitem{Serre} J.-P.~Serre, \emph{Trees}, Springer, 1980.
 \bibitem{Ste} T.~E.~Stewart, \emph{On $R$-equivalent spaces}, Indag.\ Math.\ 20 (1958), 460--462.$^\dagger$
-\bibitem{TJ} J.~M.~Tyrer Jones, \emph{Direct products and the Hopf property}, J.~Austral.\ Math.\ Soc.\ 17 (1974), 174--196.$^\dagger$
 \end{thebibliography}}
 \end{document}
