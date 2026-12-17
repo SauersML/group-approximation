@@ -13,6 +13,47 @@ distinct_from:
 
 **Why this page exists.** It is the place where shorter proofs are wired in. A new road is a route with this page as its target. The aim is a complete proof on at most three or four pages that a reader of thirteen can retell.
 
+## The map
+
+Each page says itself whether somebody other than its author has read the proof. "Open" means that nobody has a proof.
+
+**Complete proofs known before this search.** The hotel with eleven moves (`gem-three-imitations-by-the-hotel`), its older form with thirteen moves (`gem-three-imitations-by-lamp-rooms`), a hotel with six moves (`gem-three-imitations-by-three-programs`), a left-orderable group (`gem-three-imitations-by-an-ordered-group`). More groups fail to be hyperlinear: the units of properly infinite rings (`properly-infinite-rings-have-nonhyperlinear-units`), an amalgam over the cube (`wreath-amalgam-over-the-cube-is-not-hyperlinear`).
+
+**Shorter proofs of the hotel theorem.**
+
+- `gem-each-matrix-family-has-a-later-quieter-child`: every family of matrices has a child that is quieter and later. With Brouwer's theorem this is a complete argument, by the route `gem-list-that-is-its-own-child`.
+- `gem-hotel-proof-where-a-child-beats-its-parents`: a second half of the proof without the minimax theorem and without Brouwer: some family is not clearly beaten, and then its child beats it.
+- `gem-hotel-proof-with-a-fixed-point`: the older proof with Brouwer in place of the minimax theorem.
+- `gem-one-switch-heights-read-off-afterwards`: the same argument with one switch and one check, and with no generations given beforehand.
+- `gem-nearly-unbeaten-hand-without-minimax`: the game of the older proof without the minimax theorem.
+- `gem-all-rotation-invariant-norms-fail-at-once`: all rotation-invariant norms on matrices follow from the average one.
+- `gem-fair-bundles-double-in-the-hotel`: for MF alone, with one switch: a quiet bundle can be doubled.
+- `gem-hotel-is-not-mf-by-counting-sleepers`: for MF alone: count the matrices that sleep. A page with a picture.
+- `gem-rank-one-minus-ab-proof-of-non-soficity`: for shuffles alone: `1 - AB` and `1 - BA` have the same rank.
+- `gem-relator-made-of-relators-has-an-orbit-gap`: for shuffles alone: a criterion through commutators of the mistakes.
+
+**Parts.**
+
+- `gem-copies-are-free`: the disturbances in different rooms are perpendicular.
+- `gem-last-of-three-is-rarely-the-highest`: in a fair row of three the last one is highest with probability at most 5/12, and this is best possible.
+- `gem-end-of-a-row-of-three-is-rarely-the-highest`: the same bound, with the use of three switches.
+- `gem-three-rooms-draw-lots`: three rooms cannot all lose against the entire hotel on more than 5/6 of the cards.
+- `gem-three-pieces-cannot-all-have-sizes`: three interchangeable pieces cannot have sizes that respect glueing.
+- `gem-no-staircase-for-matrices`: finitely many unitary matrices that mix well cannot all double one positive matrix, even off a small corner.
+- `gem-bounded-climb-averages-to-zero`: in a finite world a commutator cannot climb on average.
+
+**What a proof must use.**
+
+- `gem-two-sofic-groups-with-most-of-the-hotel`: **two test groups**: they are sofic and have most of the hotel. A new argument must fail on both.
+- `gem-hotel-with-endless-staff-has-exact-finite-models`: without "finitely many programs" there are exact finite models.
+- `gem-hotel-programs-must-be-non-amenable`: the programs and switches cannot generate an amenable group.
+- `gem-one-parent-or-no-labels-is-not-enough`: generations, two parents and four patterns are each needed in the fair comparison.
+- `gem-no-ranking-of-lists-can-replace-the-game`: lists can climb step by step and be back at the start. So no single number can replace the game.
+- `gem-hotel-with-checks-only-can-be-imitated`: open: with checks only, is there an imitation by matrices?
+- `gem-two-rooms-and-a-switch-are-still-sofic`: two rooms with a switch can be sofic, although no finite quotient sees them.
+
+Pages about finite groups with arbitrary distances are listed on `gem-one-group-defeats-all-imitation`.
+
 ## Attempts
 
 Each road has its own page, with an id that starts with `gem-`.
