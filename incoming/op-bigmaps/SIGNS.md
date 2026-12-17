@@ -23,8 +23,12 @@ in which direction along the core, the second is turned against the first.
 the new `B` is `-A`, and `B - A` is unchanged.
 (b) Let `U`, `U'` be two lifts of the same `u` across `x`. Since `u` is simple, no `x^i U` crosses `U'`, so no
 integer lies strictly between the two numbers, and `|s| <= 1` for this pair. So another choice of lifts changes
-`s` by at most 2.
+`s` by at most 2. So the sign is well defined for `N >= 3`, since then `|s| > 2`. For `N = 1` and `N = 2` it can
+depend on the lifts.
 (c) For fixed lifts `s` is exactly additive, `s(U,V) + s(V,Z) = s(U,Z)`, and `s(V,U) = -s(U,V)`.
+(d) The coordinates are not unique: one can change `A` and `B` by homeomorphisms of the line that commute with
+`t -> t + 1`. This changes `a` and `b` by less than 1 each, so `s` by less than 2. For fixed lifts with `N >= 1` the
+sign stays the same, because the equivalence in section 3 describes it without coordinates.
 
 **3. Homeomorphisms keep the sign.** Let `h` fix `p` and preserve the orientation, let `k` be a lift of `h` to the
 plane and `f(g) = k g k^-1`. *Claim: if `N >= 1`, then `f(x)`, `k(U)`, `k(V)` give the same sign as `x`, `U`,
@@ -36,12 +40,15 @@ is `A(U) + i`, and this is larger than `A(V)` if and only if `i > a`, that is, `
 A homeomorphism of the plane keeps the relation "same side of `V`" and the crossings. So it is enough that `k`
 carries the left side of `x` to the left side of `f(x)`. This holds because `k` preserves the orientation and
 carries the direction of `x` to that of `f(x)`. (`k` of the line of `x` need not be geodesic. But it is a line
-with the stabilizer `<f(x)>`, and it has the same two sides near the two ends of the annulus `plane / <f(x)>`.)
+with the stabilizer `<f(x)>`, and it has the same two sides near the two ends of the annulus `plane / <f(x)>`. Only
+the ends of lines over elements of `W` are used, that is, fixed points of elements `g`; `k` carries those of `g` to
+those of `f(g)`. An extension of `k` to the whole circle at infinity is not needed.)
 
 *The same without an orientation of the plane; this is the way for Lean.* Here `c` cuts off a compact piece that
 contains `p`, and the other side is not compact. Let `r` be the loop around `p`.
 (i) Every homomorphism `F -> Z` has the same value on `c`, suitably directed, and on `r`, because `c` and `r` bound
-the compact piece without a disc around `p`. Some homomorphism `X` has `X(r) = 2`.
+the compact piece without a disc around `p`. Some homomorphism `X` has `X(r) = 2`: `S` is not compact, so the class
+of `r` generates a direct summand of `H_1(S - p)`.
 (ii) `f(r)` is conjugate to `r`, not to `r^-1`, because `h` keeps winding numbers around `p`. So `X(f(c)) =
 X(f(r)) = X(r) = X(c)`, by (i) for the homomorphism `X f`. Hence `f(c)` is never conjugate to `c^-1`: every
 element of `W` has a direction, and `f` keeps it.
@@ -51,7 +58,8 @@ The orientation of `S` is used at `p` only.
 
 **4. What it is for.** `W` with the twist numbers is a projection system. After the usual change by a bounded
 amount the distances `d_w(x,y)` satisfy: for three elements `x, y, z` all `w`, up to a bounded number of levels,
-are of one of three kinds, "w sees y and z alike", "w sees x and z alike", "w sees x and y alike". "Alike" means
+are of one of three kinds, "w sees y and z alike", "w sees x and z alike", "w sees x and y alike". The elements
+`x`, `y`, `z` themselves count among the exceptions. "Alike" means
 that all distances at `w` are equal, so the twist number between the two is at most a constant `T`. Choose a set
 `L` of levels, all larger than `T` plus a constant, and elements `g_l` of an arbitrary group `G`. For `w` with
 `d_w(x,y) = l` in `L` put
@@ -61,7 +69,9 @@ that all distances at `w` are equal, so the twist number between the two is at m
 By 2 and 3: `val` is invariant; `val_w(y,x) = val_w(x,y)^-1`; and `val_w(x,y) = val_w(x,z)` if `w` sees `y` and
 `z` alike, since `s` changes by less than its size. Let `word(x,y)` be the product of all `val_w(x,y)`, in the
 order of the `w` on the way from `x` to `y`. If no exceptional level is in `L`, the way from `x` to `y` is `P`
-followed by `Q`, where `P` sees `y, z` alike and `Q` sees `x, z` alike. The way from `y` to `z` is `Q` backwards
+followed by `Q`, where `P` sees `y, z` alike and `Q` sees `x, z` alike. (No `q` of `Q` comes before a `p` of `P`.
+Otherwise `q` sees `p` and `y` alike, so `d_q(p,z) = d_q(y,z)` is large. Then `p` sees `q` and `z` alike, and
+`d_p(x,y) = d_p(z,y)` is small, a contradiction.) The way from `y` to `z` is `Q` backwards
 followed by `R`, and the way from `x` to `z` is `P` followed by `R`. The values on `Q` backwards are the inverses.
 So `word(x,y) word(y,z) = word(x,z)` in every group `G`. Without signs the same proof needs `g_l^2 = 1`.
 
