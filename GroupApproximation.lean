@@ -5403,6 +5403,7 @@ import GroupApproximation.Aspherical.HalfCubes
 import GroupApproximation.Aspherical.Hang
 import GroupApproximation.Aspherical.Height
 import GroupApproximation.Aspherical.HigherHomotopy
+import GroupApproximation.Aspherical.Higman4
 import GroupApproximation.Aspherical.HomotopyAddition
 import GroupApproximation.Aspherical.Inclusions
 import GroupApproximation.Aspherical.Interface
@@ -5434,6 +5435,7 @@ import GroupApproximation.Aspherical.ReflectionManifold
 import GroupApproximation.Aspherical.RelHomotopy
 import GroupApproximation.Aspherical.Retract
 import GroupApproximation.Aspherical.RetractPieces
+import GroupApproximation.Aspherical.Row
 import GroupApproximation.Aspherical.RowDef
 import GroupApproximation.Aspherical.RowGroup
 import GroupApproximation.Aspherical.RowStep
