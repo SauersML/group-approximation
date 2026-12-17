@@ -31,11 +31,15 @@ on:
       - '!non_mf_groups_exist.pdf'
       - '!references/README.md'
       - '!notes/**/*.md'
-      # Nothing in these two folders is built by Lean, except Lean files.
+      # Nothing in these folders is built by Lean, except Lean files.
       - '!research/**'
       - '!experiments/**'
+      - '!papers/**'
+      - '!notes/**'
       - 'research/**/*.lean'
       - 'experiments/**/*.lean'
+      - 'papers/**/*.lean'
+      - 'notes/**/*.lean'
       - 'metadata/CLAIM_MAP.md'
       - 'metadata/CLAIM_SIGNATURES.md'
       - 'metadata/NON_MF_CLAIM_SIGNATURES.md'
