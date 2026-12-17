@@ -13,7 +13,7 @@ title: "Buying a spanning tree of the complete graph one offer at a time, withou
 * **Convergence, and a way to compute the constant:** Zixuan He, *The online minimum spanning-tree limit through finite controlled coalescence*, Zenodo, 7 December 2026, [doi:10.5281/zenodo.24912202](https://doi.org/10.5281/zenodo.24912202).
 * **The two decimals:** Yitzchak Shmalo, *The limiting cost of an online spanning tree lies in [1.8939, 1.8959], and random order is strictly cheaper than Poisson offers at every n*, Zenodo, 9 December 2026, [doi:10.5281/zenodo.25015683](https://doi.org/10.5281/zenodo.25015683), with [source and programs](https://github.com/yspennstate/online-spanning-tree-cost-enclosure).
 
-Nothing on this page is claimed as ours.
+Nothing on this page is claimed as ours. We only wrote out a check of the convergence.
 
 ## Statement
 
@@ -28,7 +28,10 @@ The buyer decides at once and for ever, and must almost surely end with a connec
 2. **(He)** `c` is a limit of finite problems. Let `x_i` be the number of components of size `i`, divided by `n`, for `i ≤ K`, and put all larger components into one pool. Let `J(K,L,A)` be the minimum of (price paid) + `A` · (what is left of the `x_i` at time 1) for the resulting ordinary differential equation, where the controls are the price limits, between 0 and `L`, for each pair of sizes. Then `J_j = J(j^3, j^3, 4j)` satisfies `|c - J_j| ≤ 8/j`.
 3. **(Shmalo)** `1.8939125 ≤ c ≤ 1.89585091`, and `C_n^R < C_n^P` for every `n ≥ 2`.
 
-All three items are reported by others and not refereed. Item 3 uses computer calculations with exact error bounds.
+DERIVATION
+the-online-spanning-tree-cost-converges-proof
+
+The derivation covers items 1 and 2. Item 3 rests on Shmalo's paper, which uses computer calculations with exact error bounds.
 
 ## Why it works
 
@@ -50,4 +53,4 @@ The two bounds meet when first `K` and then `1/h` grow.
 2. **The equation of Aldous, Angel and Berestycki.** They conjecture that the limit cost, as a function of the starting pieces, is the only solution of a certain partial differential equation in infinitely many variables. He's proof goes around this equation. Shmalo lists it as open, too.
 3. **The speed of convergence.** The exact values computed by Shmalo for `n ≤ 86` look like an error of order `1/n`.
 
-**Status (2026-12-16).** Items 1 and 2 are He's theorem and item 3 is Shmalo's; both are preprints of this month, and we know of no referee report. *He's paper:* we could read only its long abstract, which states all constants, since Zenodo did not answer us. An AI agent has written out a proof of items 1 and 2 from these statements as a check. It is with a second reader and will be added here if it stands. *Shmalo's paper:* we read the source once, checked only its Lemmas 5.1 and 5.2 in detail, and did not run the programs, so the two decimals are quoted, not checked. By its own declaration its results were produced with AI systems. Searched on 16 December 2026: this repository and four web searches. We found no earlier proof of convergence. arXiv could not be searched that night.
+**Status (2026-12-16).** Items 1 and 2 are He's theorem and item 3 is Shmalo's; both are preprints of this month, and we know of no referee report. *He's paper:* we could read only its long abstract, which states all constants, since Zenodo did not answer us. The derivation was written by an AI agent from these statements and is not a copy of He's proof; a second AI agent read it line by line on 16 December 2026 and found it correct. *Shmalo's paper:* we read the source once, checked only its Lemmas 5.1 and 5.2 in detail, and did not run the programs, so the two decimals are quoted, not checked. By its own declaration its results were produced with AI systems. Searched on 16 December 2026: this repository and four web searches. We found no earlier proof of convergence. arXiv could not be searched that night.
