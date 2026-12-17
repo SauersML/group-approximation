@@ -32,6 +32,7 @@ The aim is a law with "exactly if" for all networks, or for all groups.
 
 | road | what became of it |
 |---|---|
+| Compute in a group by running the one-dimensional automaton of Gács along lines that are drawn by a stored map of the group | **Failed.** His theorem needs noise that is rare given the whole past. A damaged place of the map is known from the past, so this noise is not of that kind. Another way, without his theorem, is written and waits for a reader: `every-infinite-homogeneous-world-computes-despite-noise` |
 | Independent noise as the lowest step of a ladder of noises, "a group remembers exactly if it is not locally finite" | **Known before**, in substance: true, but put together from large theorems of others. It speaks about one suitable noise only. For all small independent noise the question is **open** |
 | "One bit survives, however the sites are weighted, exactly if the group is exact" | **Failed.** The bit is lost already over every group that embeds coarsely in a Hilbert space, and D. Osajda built such groups that are not exact. By hand, not read by a second reader |
 | One parameter for all properties of groups: count the moves in a game in which no group element may be called by its name | **Stopped.** A draft exists and has not been read by a second reader. With one move the question is that of soficity, which was known (V. Pestov and A. Kwiatkowska), with two moves one sees amenability. It decides no open question |

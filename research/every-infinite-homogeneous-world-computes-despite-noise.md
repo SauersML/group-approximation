@@ -20,29 +20,29 @@ If this is true, reliable computation needs nothing of space except that a conne
 
 ## Precise statement
 
-*Noise.* At every time step every cell fails with probability `ε`, independently. A cell that does not fail follows the rule. In a cell that fails an adversary who knows everything writes any letter.
+*Noise.* At every time step every cell fails with probability `ε`, independently. A cell that does not fail follows the rule. In a cell that fails an adversary, who knows everything that has happened so far, writes any letter.
 
-*A group `G` computes reliably* if there are a cellular automaton `F` over `G`, a letter set `A_1`, an `ε > 0` and a configuration `y` (the background) with the following property. For every program with input `w` and every number `T` one can write down a starting configuration `x(w,T)`. The letter at a place `g` is computed in polynomial time from `w`, from
-the number of digits of `T`, and from `y` near `g`. If `w` stops within `T` steps with the answer "yes" or "no", then at some later time, which can be computed from `w` and `T`, the letter at the neutral element lies in `A_1` with probability at least 2/3 for "yes" and at most 1/3 for "no", whatever the adversary does.
+*A group `G` computes reliably* if there are a cellular automaton `F` over `G`, a set `A_1` of letters, an `ε > 0` and a configuration `y` (the background) with the following property. For every program with input, together a word `w`, there is a starting configuration `x_w`. Its letter at a place `g` is computed in polynomial time from `w`
+and from the part of `y` within `|w|` steps of `g`. If `w` stops with the answer "yes" or "no", then from some time on, at every single time, the letter at the neutral element lies in `A_1` with probability at least 2/3 for "yes" and at most 1/3 for "no", whatever the adversary does.
 
-The same `ε` serves for all programs and all lengths. The time bound on the writing of `x(w,T)` excludes that the answer is already written there.
+The same `F`, `ε` and `y` serve for all programs, however long they run. The background is only meant to be a map of the group, and is no more than that in all constructions below. For groups with solvable word problem one can demand that it is computable; then it cannot hide answers.
 
 **Conjecture.** *A countable group computes reliably if and only if it is not locally finite.*
 
-"Only if" is easy. In a locally finite group the neutral element is connected by the rule with a finite set of cells only. With a fixed positive probability all of them fail at once, and then the start is forgotten there. So the answer has to come before a time that does not depend on `w`, and it is a function of finitely many letters of the start, which were written in polynomial time. Programs that need exponential time cannot be answered like this.
+"Only if" is easy. In a locally finite group the neutral element is connected by the rule with a finite set of cells only. With a fixed positive probability all of them fail at once, and an adversary who then always writes the same letters makes the group forget the start there. So in the long run "yes" and "no" look alike.
 
 ## What falls
 
 *Written on 16 December 2026, not yet read by anybody else.*
 
-1. **Groups with an element of infinite order.** Run the one-dimensional automaton of P. Gács (*Reliable cellular automata with self-organization*, https://arxiv.org/abs/math/0003117) on every coset of the subgroup that this element generates.
-2. **Groups with a finitely generated subgroup that is not amenable,** with or without elements of infinite order; for example free Burnside groups of large odd exponent. We may take the subgroup for `G`.
-   - B. Seward (*Burnside's problem, spanning trees and tilings*, Geom. Topol. 18 (2014), https://arxiv.org/abs/1104.1231) proved that every finitely generated infinite group can be divided into two-sided infinite paths with steps of bounded length. Let `p(g)` say which step leads from `g` to the next place on its path and which one leads back.
-   - *Lemma, with a written proof that waits for a reader; it gets its own page, `non-amenable-groups-keep-every-pattern-in-noise`, after that:* one rule keeps this pattern, and any other, for ever. The places and times at which it is wrong are rare: `k` given ones are wrong together with probability at most `ε_1^k`, and `ε_1` tends to 0 with `ε`.
-   - On a second track each cell follows the rule of Gács with the two neighbours that its own first track names at that moment. A cell departs from the rule of Gács on its path only if it fails or if its first track is wrong. If `k` given cells depart, then at least `k/2` of them fail, or at least `k/2` of them have a wrong first track. So this has probability at most `ε_2^k`, with `ε_2`
-     tending to 0. This is the kind of noise that the automaton of Gács stands.
+1. **Groups with an element of infinite order.** Run the one-dimensional automaton of P. Gács (*Reliable cellular automata with self-organization*, https://arxiv.org/abs/math/0003117, version of 2024) on every coset of the subgroup that this element generates. His Theorem 3.4 gives one fixed rule, a code at most twice as long as the input,
+   and an output that is right with probability at least `1 - δ` at every place and at all late times.
+2. **Groups with a finitely generated subgroup that is not amenable,** with or without elements of infinite order; for example free Burnside groups of large odd exponent. We may take the subgroup for `G`. *The proof is written and waits for a reader. After that it gets two pages of its own,* `non-amenable-groups-keep-every-pattern-in-noise` *and* `non-amenable-groups-compute-reliably-in-noise`.
+   - *A map that is never lost.* A code on long walks lets one rule keep any given pattern for ever. The checks of the code are independent because finite sets expand.
+   - *The map lays out free groups,* by a theorem of K. Whyte. In the free group on `a, b` let the level of a word be the sum of its exponents of `a`. The steps `a^j b a^(-j)` stay in a level, and with many of them each level is a very good expander.
+   - *Each level holds one cell of a line.* All its elements show the same letter and correct each other by majority. The element `a` leads to the next level. So any one-dimensional automaton is followed step by step, without loss of time.
 
-   *To be checked in both cases:* the exact form in which the paper of Gács states computation, as opposed to the memory of one bit, against the definition above.
+   Gács's theorem is not needed here. It would not apply along lines that are drawn by such a map, because his noise has to be rare given the whole past (Definition 2.19), and a damaged place of the map is known from the past.
 
 **What is left is exactly this:** finitely generated infinite groups that are amenable and in which every element has finite order. Grigorchuk's group of intermediate growth is the best known one.
 
@@ -73,4 +73,4 @@ A proof that some group of this kind can*not* keep a bit would be at least as in
 - On regular trees and some other networks: M. McCann and N. Pippenger, https://arxiv.org/abs/0709.0967. Contours for automata over arbitrary countable groups with a height function: J. Swart, R. Szabó and C. Toninelli, https://arxiv.org/abs/2501.09660.
 - M. Harao and S. Noguchi (1975) studied computation on "group graphs" with restricted patterns of errors, according to a survey; not seen by us.
 
-Except for the paper of Gács of 2001, as it is used on other pages here, these are known to us from excerpts.
+Of the paper of Gács of 2001 we have read the statements in Sections 2.5 and 3, not the proofs. The others are known to us from excerpts and from his introduction.
