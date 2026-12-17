@@ -23,7 +23,7 @@ Let `H` be one of the groups, `A` a finite subset of its ball `B_ℓ`, and let `
 
 Let `H` be hyperbolic, not elementary, `v > 0` its growth rate, and `(x|y)_g = (d(x,g) + d(y,g) - d(x,y))/2` the Gromov product. Constants called `c`, `C` depend only on `H` and its generating set. We use:
 
-- (i) `e^(vn) <= |B_n| <= C e^(vn)` (the lower bound holds in every group, the upper one is due to M. Coornaert, *Mesures de Patterson-Sullivan sur le bord d'un espace hyperbolique au sens de Gromov*, Pacific J. Math. 159 (1993), quoted from memory);
+- (i) `e^(vn) <= |B_n| <= C e^(vn)` (the lower bound holds in every group, the upper one is due to M. Coornaert, *Mesures de Patterson-Sullivan sur le bord d'un espace hyperbolique au sens de Gromov*, Pacific J. Math. 159 (1993), 241-270, Théorème 7.2);
 - (ii) `d(g,[x,y]) <= (x|y)_g + c` for every geodesic `[x,y]`;
 - (iii) if `(x|y)_1 > D`, `D` a whole number, the points at distance `D` from 1 on geodesics from 1 to `x` and to `y` have a distance of at most `c`.
 
