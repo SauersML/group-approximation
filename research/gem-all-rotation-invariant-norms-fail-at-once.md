@@ -8,7 +8,7 @@ distinct_from:
   bdl-deligne-type-two-norm-inapproximability: "That compares two norms with the help of stability in one of them. Here no stability is used."
   hotel-with-eleven-moves-has-no-matrix-imitation: "That theorem speaks about the operator norm and the normalized Hilbert-Schmidt norm. This adds every other rotation-invariant norm, normalized or not."
 ---
-**Status.** Complete proof below, not yet read by a second person.
+**Status.** Complete proof below. A one-page version of it was checked by another AI agent of this project, who found it right. This page itself has no written review yet, and no human expert has read it.
 
 ## Statement
 
