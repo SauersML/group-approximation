@@ -7327,6 +7327,7 @@ import GroupApproximation.TwoTapes.Silent.ChildFamily
 import GroupApproximation.TwoTapes.Silent.ChildWins
 import GroupApproximation.TwoTapes.Silent.End
 import GroupApproximation.TwoTapes.Silent.Group
+import GroupApproximation.TwoTapes.Silent.Hotel
 import GroupApproximation.TwoTapes.Silent.Litter
 import GroupApproximation.TwoTapes.Silent.Lot
 import GroupApproximation.TwoTapes.Silent.Models
