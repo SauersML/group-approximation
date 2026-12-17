@@ -14,8 +14,8 @@ public import DegreeOneSelfMap.Topology.Cone
 The chain homotopy between barycentric subdivision, its iterates, and the identity.
 
 Adapted from `akopjan/HamSandwich` (Apache License 2.0, written for Lean 4.28), commit
-`76202dbbb6610ffcebbccfbf7a56f833a4c2a376`. Changed first for Lean and Mathlib 4.32 and then for 4.37;
-shortened to what is used here, renamed and merged.
+`76202dbbb6610ffcebbccfbf7a56f833a4c2a376`. Changed first for Lean and Mathlib 4.32 and then for
+4.37; shortened to what is used here, renamed and merged.
 -/
 
 @[expose] public section
@@ -124,7 +124,8 @@ theorem homotopyFromUniversal_generator (R : Type) [CommRing R] (X : TopCat.{0})
     (T : singularChainGroup R (TopCat.of (Delta n)) (n + 1))
     (σ : singularSimplices X n) :
     (homotopyFromUniversal R X n T).hom (chainGenerator R X n σ)
-      = (singularChainMap R (TopCat.ofHom (singularSimplexAsContinuousMap X n σ)) (n + 1)).hom T := by
+      = (singularChainMap R (TopCat.ofHom (singularSimplexAsContinuousMap X n σ)) (n + 1)).hom
+          T := by
   have h : Sigma.ι (fun (_ : singularSimplices X n) => ModuleCat.of R R) σ
         ≫ homotopyFromUniversal R X n T
       = pushUniversalHom R X n T σ := Sigma.ι_comp_desc _ _
@@ -361,7 +362,8 @@ theorem singularChainMap_barycentricHomotopy (R : Type) [CommRing R]
 theorem barycentricHomotopyUniversal_succ_eq (R : Type) [CommRing R] (m : ℕ) :
     barycentricHomotopyUniversal R (m+1)
       = (coneLinearMap R (m + 1) (m + 1) (deltaBarycenter (m + 1))).hom
-          (chainGenerator R (TopCat.of (Delta (m + 1))) (m + 1) (stdSimplexIdSingularSimplex (m + 1))
+          (chainGenerator R (TopCat.of (Delta (m + 1))) (m + 1)
+              (stdSimplexIdSingularSimplex (m + 1))
             - (barycentricSubdivisionLinearMap R (TopCat.of (Delta (m + 1))) (m + 1)).hom
                 (chainGenerator R (TopCat.of (Delta (m + 1))) (m + 1)
                   (stdSimplexIdSingularSimplex (m + 1)))
@@ -478,12 +480,14 @@ theorem barycentricSubdivisionHomotopy_boundary_formula (R : Type) [CommRing R]
       have hboundaryz : (singularBoundary R (TopCat.of (Delta (m+1))) m).hom z = 0 := by
         rw [hz, map_sub, map_sub,
             boundary_barycentricSubdivision_apply R (TopCat.of (Delta (m+1))) m
-              (chainGenerator R (TopCat.of (Delta (m+1))) (m+1) (stdSimplexIdSingularSimplex (m+1)))]
+              (chainGenerator R (TopCat.of (Delta (m+1))) (m+1)
+                (stdSimplexIdSingularSimplex (m+1)))]
         have hIH := IH (TopCat.of (Delta (m+1)))
           ((singularBoundary R (TopCat.of (Delta (m+1))) m).hom
             (chainGenerator R (TopCat.of (Delta (m+1))) (m+1) (stdSimplexIdSingularSimplex (m+1))))
         rw [homotopyBoundaryTerm_singularBoundary_eq_zero R (TopCat.of (Delta (m+1))) m
-              (chainGenerator R (TopCat.of (Delta (m+1))) (m+1) (stdSimplexIdSingularSimplex (m+1))),
+              (chainGenerator R (TopCat.of (Delta (m+1))) (m+1)
+                (stdSimplexIdSingularSimplex (m+1))),
             add_zero] at hIH
         rw [hIH]; abel
       have hcone := DFunLike.congr_fun
@@ -516,7 +520,8 @@ theorem barycentricSubdivisionHomotopy_boundary_formula (R : Type) [CommRing R]
           hι,
           singularChainMap_barycentricHomotopy R f m
             ((singularBoundary R (TopCat.of (Delta (m+1))) m).hom
-              (chainGenerator R (TopCat.of (Delta (m+1))) (m+1) (stdSimplexIdSingularSimplex (m+1)))),
+              (chainGenerator R (TopCat.of (Delta (m+1))) (m+1)
+                (stdSimplexIdSingularSimplex (m+1)))),
           ← singularChainMap_boundary_apply R f m
             (chainGenerator R (TopCat.of (Delta (m+1))) (m+1) (stdSimplexIdSingularSimplex (m+1))),
           hι]
@@ -648,10 +653,6 @@ noncomputable def barycentricSubdivisionIterChainMap
   match N with
   | 0 => 𝟙 _
   | N + 1 => barycentricSubdivisionChainMap R X ≫ barycentricSubdivisionIterChainMap R X N
-
-@[simp] theorem barycentricSubdivisionIterChainMap_zero
-    (R : Type) [CommRing R] (X : TopCat.{0}) :
-    barycentricSubdivisionIterChainMap R X 0 = 𝟙 _ := rfl
 
 /-- The degree-`n` component of `sd^N` as an `R`-linear map. -/
 noncomputable def barycentricSubdivisionIterLinearMap

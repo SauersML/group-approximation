@@ -33,7 +33,7 @@ theorem isClosedOrientableManifold_unit : IsClosedOrientableManifold 0 Unit wher
   orientable := by
     have : TotallyDisconnectedSpace (TopCat.of Unit) :=
       inferInstanceAs (TotallyDisconnectedSpace Unit)
-    letI : Unique (TopCat.of Unit) := inferInstanceAs (Unique Unit)
+    let : Unique (TopCat.of Unit) := inferInstanceAs (Unique Unit)
     exact ⟨AlgebraicTopology.singularHomologyFunctorZeroOfTotallyDisconnectedSpace
       (ModuleCat.{0} ℤ) (ModuleCat.of ℤ ℤ) (TopCat.of Unit) ≪≫ coproductUniqueIso _⟩
 

@@ -14,8 +14,8 @@ public import DegreeOneSelfMap.Topology.SmallSimplices
 The inclusion of the chains that are small for an open cover induces isomorphisms on homology.
 
 Adapted from `akopjan/HamSandwich` (Apache License 2.0, written for Lean 4.28), commit
-`76202dbbb6610ffcebbccfbf7a56f833a4c2a376`. Changed first for Lean and Mathlib 4.32 and then for 4.37;
-shortened to what is used here, renamed and merged.
+`76202dbbb6610ffcebbccfbf7a56f833a4c2a376`. Changed first for Lean and Mathlib 4.32 and then for
+4.37; shortened to what is used here, renamed and merged.
 -/
 
 @[expose] public section

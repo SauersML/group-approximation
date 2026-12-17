@@ -11,12 +11,12 @@ public import DegreeOneSelfMap.Topology.SubdivisionHomotopy
 /-!
 # Iterated subdivision makes simplices small
 
-The diameters shrink by a fixed factor, so after finitely many steps every piece lies in one set of an
-open cover.
+The diameters shrink by a fixed factor, so after finitely many steps every piece lies in one set of
+an open cover.
 
 Adapted from `akopjan/HamSandwich` (Apache License 2.0, written for Lean 4.28), commit
-`76202dbbb6610ffcebbccfbf7a56f833a4c2a376`. Changed first for Lean and Mathlib 4.32 and then for 4.37;
-shortened to what is used here, renamed and merged.
+`76202dbbb6610ffcebbccfbf7a56f833a4c2a376`. Changed first for Lean and Mathlib 4.32 and then for
+4.37; shortened to what is used here, renamed and merged.
 -/
 
 @[expose] public section
@@ -171,12 +171,6 @@ noncomputable def smallBoundary (R : Type) [CommRing R] (X : TopCat.{0})
   ModuleCat.ofHom
     ((singularBoundary R X n).hom.restrict (singularBoundary_maps_smallChainSubmodule n))
 
-@[simp] theorem smallBoundary_hom_apply
-    {𝒰 : OpenCoverData X} (n : ℕ) (c : smallChainSubmodule R X 𝒰 (n + 1)) :
-    ((smallBoundary R X 𝒰 n).hom c : singularChainGroup R X n)
-      = (singularBoundary R X n).hom (c : singularChainGroup R X (n + 1)) := by
-  rfl
-
 /-- The composite `∂ ∘ ∂` of restricted boundaries vanishes. -/
 theorem smallBoundary_comp_smallBoundary
     {𝒰 : OpenCoverData X} (n : ℕ) :
@@ -201,11 +195,6 @@ noncomputable def smallChainComplex (R : Type) [CommRing R] (X : TopCat.{0})
   ChainComplex.of (fun n => ModuleCat.of R (smallChainSubmodule R X 𝒰 n))
     (fun n => smallBoundary R X 𝒰 n)
     (fun n => smallBoundary_comp_smallBoundary n)
-
-@[simp] theorem smallChainComplex_X
-    {𝒰 : OpenCoverData X} (n : ℕ) :
-    (smallChainComplex R X 𝒰).X n = ModuleCat.of R (smallChainSubmodule R X 𝒰 n) :=
-  rfl
 
 @[simp] theorem smallChainComplex_d
     {𝒰 : OpenCoverData X} (n : ℕ) :
@@ -302,8 +291,9 @@ theorem dist_vertex_step_le (n : ℕ) (V : Fin (n + 1) → E)
     (π : Equiv.Perm (Fin (n + 1))) (l i : Fin (n + 1)) (hi : i ≤ l) :
     dist (V (π i)) (stepVertices n V π l)
       ≤ (l.val : ℝ) / (l.val + 1) * Metric.diam (Set.range V) := by
-  -- By definition of $stepVertices$, we have:
-  have h_step : V (π i) - (stepVertices n V π l) = (l.val + 1 : ℝ)⁻¹ • ∑ j ∈ Finset.Iic l, (V (π i) - V (π j)) := by
+  -- By definition of `stepVertices`, we have:
+  have h_step : V (π i) - (stepVertices n V π l)
+      = (l.val + 1 : ℝ)⁻¹ • ∑ j ∈ Finset.Iic l, (V (π i) - V (π j)) := by
     have hc : ((l.val : ℝ) + 1) ≠ 0 := by positivity
     show V (π i) - (l.val + 1 : ℝ)⁻¹ • ∑ j ∈ Finset.Iic l, V (π j) = _
     rw [Finset.sum_sub_distrib, Finset.sum_const, Fin.card_Iic, smul_sub,
@@ -400,10 +390,6 @@ noncomputable def iterVertices (n : ℕ) :
   | (N + 1), πs, V =>
       stepVertices n (iterVertices n N (fun i => πs i.castSucc) V) (πs (Fin.last N))
 
-@[simp] theorem iterVertices_zero (n : ℕ)
-    (πs : Fin 0 → Equiv.Perm (Fin (n + 1))) (V : Fin (n + 1) → E) :
-    iterVertices n 0 πs V = V := rfl
-
 theorem iterVertices_succ (n N : ℕ)
     (πs : Fin (N + 1) → Equiv.Perm (Fin (n + 1))) (V : Fin (n + 1) → E) :
     iterVertices n (N + 1) πs V
@@ -461,8 +447,10 @@ theorem exists_iteratedSubdivision_affine_diameter_lt (n : ℕ) (eps : ℝ)
     (heps : 0 < eps) :
     ∃ N : ℕ, ∀ (πs : Fin N → Equiv.Perm (Fin (n + 1))),
       Metric.diam (Set.range (iterVertices n N πs (stdVerts n))) < eps := by
-  have := exists_pow_lt_of_lt_one heps ( contractionFactor_lt_one n );
-  exact ⟨ this.choose, fun πs => lt_of_le_of_lt ( iterVertices_diam_le n _ _ _ ) ( lt_of_le_of_lt ( mul_le_of_le_one_right ( pow_nonneg ( contractionFactor_nonneg n ) _ ) ( diam_range_stdVerts_le_one n ) ) this.choose_spec ) ⟩
+  have := exists_pow_lt_of_lt_one heps (contractionFactor_lt_one n)
+  exact ⟨this.choose, fun πs => lt_of_le_of_lt (iterVertices_diam_le n _ _ _)
+    (lt_of_le_of_lt (mul_le_of_le_one_right (pow_nonneg (contractionFactor_nonneg n) _)
+      (diam_range_stdVerts_le_one n)) this.choose_spec)⟩
 
 end BarycentricSubdivisionDiameter
 end DegreeOneSelfMap.Singular
@@ -637,9 +625,6 @@ noncomputable def affineCompLinear (n : ℕ) :
       (affineCompLinear n N (fun i => ρs i.castSucc)).comp
         (affineSubdivLinear n (ρs (Fin.last N)))
 
-@[simp] theorem affineCompLinear_zero (n : ℕ) (ρs : Fin 0 → Equiv.Perm (Fin (n + 1))) :
-    affineCompLinear n 0 ρs = LinearMap.id := rfl
-
 theorem affineCompLinear_succ (n N : ℕ) (ρs : Fin (N + 1) → Equiv.Perm (Fin (n + 1))) :
     affineCompLinear n (N + 1) ρs
       = (affineCompLinear n N (fun i => ρs i.castSucc)).comp
@@ -677,9 +662,6 @@ noncomputable def affineCompMap (n : ℕ) :
   | (N + 1), ρs =>
       (affineCompMap n N (fun i => ρs i.castSucc)).comp
         (affineSubdivContinuousMap n (ρs (Fin.last N)))
-
-@[simp] theorem affineCompMap_zero (n : ℕ) (ρs : Fin 0 → Equiv.Perm (Fin (n + 1))) :
-    affineCompMap n 0 ρs = ContinuousMap.id _ := rfl
 
 theorem affineCompMap_succ (n N : ℕ) (ρs : Fin (N + 1) → Equiv.Perm (Fin (n + 1))) :
     affineCompMap n (N + 1) ρs
@@ -877,8 +859,11 @@ theorem exists_iteratedSubdivision_generator_mem_smallChains
         ∈ smallChainSubmodule R X 𝒰 n := by
   obtain ⟨ N, hN ⟩ := exists_iteratedSubdivision_generator_support_small 𝒰 n σ;
   use N;
-  refine' Submodule.span_le.mpr _ ( support_iteratedSubdivision_generator_subset_affineSummands R n N σ );
-  exact fun x hx => by obtain ⟨ ρs, rfl ⟩ := hx; exact chainGenerator_mem_smallChainSubmodule ( hN ρs ) ;
+  refine' Submodule.span_le.mpr _
+    (support_iteratedSubdivision_generator_subset_affineSummands R n N σ)
+  exact fun x hx => by
+    obtain ⟨ρs, rfl⟩ := hx
+    exact chainGenerator_mem_smallChainSubmodule (hN ρs)
 
 end AffineBarycentricSubdivision
 end DegreeOneSelfMap.Singular
@@ -925,11 +910,14 @@ theorem barycentricSubdivision_maps_smallChainSubmodule (R : Type) [CommRing R]
     ∀ c ∈ smallChainSubmodule R X 𝒰 n,
       (barycentricSubdivisionLinearMap R X n).hom c ∈ smallChainSubmodule R X 𝒰 n := by
   intro c hc
-  have hle : smallChainSubmodule R X 𝒰 n ≤ Submodule.comap (barycentricSubdivisionLinearMap R X n).hom (smallChainSubmodule R X 𝒰 n) := by
+  have hle : smallChainSubmodule R X 𝒰 n ≤
+      Submodule.comap (barycentricSubdivisionLinearMap R X n).hom
+        (smallChainSubmodule R X 𝒰 n) := by
     refine' Submodule.span_le.mpr _;
     rintro _ ⟨σ, hσ, rfl⟩
     rw [SetLike.mem_coe, Submodule.mem_comap, barycentricSubdivisionLinearMap_generator_sum]
-    exact Submodule.sum_mem _ fun π _ => Submodule.smul_mem _ _ ( chainGenerator_mem_smallChainSubmodule ( IsSmallSimplex.barycentricSubdivSimplex hσ π ) )
+    exact Submodule.sum_mem _ fun π _ => Submodule.smul_mem _ _
+      (chainGenerator_mem_smallChainSubmodule (IsSmallSimplex.barycentricSubdivSimplex hσ π))
   exact hle hc
 
 /-
@@ -943,7 +931,9 @@ theorem barycentricSubdivisionIter_maps_smallChainSubmodule (R : Type) [CommRing
   · intro c hc
     rw [barycentricSubdivisionIterLinearMap_zero]
     exact hc
-  · intro c hc; rw [ barycentricSubdivisionIterLinearMap_succ' ] ; exact barycentricSubdivision_maps_smallChainSubmodule R 𝒰 n _ ( ih _ hc ) ;
+  · intro c hc
+    rw [barycentricSubdivisionIterLinearMap_succ']
+    exact barycentricSubdivision_maps_smallChainSubmodule R 𝒰 n _ (ih _ hc)
 
 /-! ## 2. Iterate arithmetic and monotonicity -/
 
@@ -982,7 +972,11 @@ theorem chainGenerator_span_top (R : Type) [CommRing R] (n : ℕ) :
     Submodule.span R (Set.range (chainGenerator R X n)) = ⊤ := by
   apply Submodule.eq_top_iff'.mpr
   intro x
-  have hq_zero : (ModuleCat.ofHom (Submodule.mkQ (Submodule.span R (Set.range (chainGenerator R X n)))) : singularChainGroup R X n ⟶ ModuleCat.of R (singularChainGroup R X n ⧸ Submodule.span R (Set.range (chainGenerator R X n)))) = 0 := by
+  have hq_zero :
+      (ModuleCat.ofHom (Submodule.mkQ (Submodule.span R (Set.range (chainGenerator R X n)))) :
+        singularChainGroup R X n ⟶ ModuleCat.of R
+          (singularChainGroup R X n ⧸ Submodule.span R (Set.range (chainGenerator R X n))))
+        = 0 := by
     refine Limits.Sigma.hom_ext (f := fun _ : singularSimplices X n ↦ ModuleCat.of R R) _ _
       fun σ ↦ ?_
     apply ModuleCat.hom_ext
@@ -1118,7 +1112,11 @@ theorem iteratedSubdivisionHomotopy_preserves_smallChains (R : Type) [CommRing R
   · intro c _
     rw [barycentricSubdivisionIterHomotopyLinearMap_zero]
     exact Submodule.zero_mem _
-  · intro c hc; rw [ barycentricSubdivisionIterHomotopyLinearMap_succ ] ; exact Submodule.add_mem _ ( ih n c hc ) ( barycentricSubdivisionIter_maps_smallChainSubmodule R 𝒰 N ( n + 1 ) _ ( subdivisionHomotopy_preserves_smallChains R 𝒰 n c hc ) ) ;
+  · intro c hc
+    rw [barycentricSubdivisionIterHomotopyLinearMap_succ]
+    exact Submodule.add_mem _ (ih n c hc)
+      (barycentricSubdivisionIter_maps_smallChainSubmodule R 𝒰 N (n + 1) _
+        (subdivisionHomotopy_preserves_smallChains R 𝒰 n c hc))
 
 end AffineBarycentricSubdivision
 end DegreeOneSelfMap.Singular

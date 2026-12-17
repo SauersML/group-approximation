@@ -596,27 +596,6 @@ theorem every_centralExtension_splits
       P.projection.comp s = MonoidHom.id _ :=
   ⟨splittingHom hn P, splittingHom_isSection hn P⟩
 
-/-- The corrected lift of the zero coefficient is the identity, despite the
-fact that the original chosen lift of the identity may be a nontrivial
-central kernel element. -/
-@[simp] theorem correctedRoot_zero
-    (P : CentralExtension Y (SteinbergGroup I R))
-    (i j l : I) (hij : i ≠ j) (hjl : j ≠ l) (hil : i ≠ l) :
-    correctedRoot P i j l hij hjl hil 0 = 1 := by
-  apply commutatorElement_eq_one_iff_commute.mpr
-  have hker : lift P (SteinbergGroup.x j l hjl (0 : R)) ∈
-      P.projection.ker := by
-    rw [MonoidHom.mem_ker, projection_lift, SteinbergGroup.x_zero]
-  have hcenter := P.ker_le_center hker
-  change Commute (lift P (SteinbergGroup.x i j hij 1))
-    (lift P (SteinbergGroup.x j l hjl 0))
-  change lift P (SteinbergGroup.x i j hij 1) *
-      lift P (SteinbergGroup.x j l hjl 0) =
-    lift P (SteinbergGroup.x j l hjl 0) *
-      lift P (SteinbergGroup.x i j hij 1)
-  exact Subgroup.mem_center_iff.mp hcenter
-    (lift P (SteinbergGroup.x i j hij 1))
-
 end KervaireSteinberg
 end DegreeOneSelfMap
 

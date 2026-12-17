@@ -14,8 +14,8 @@ public import DegreeOneSelfMap.Topology.SubdivisionBoundary
 The cone over a chain with a new first vertex.
 
 Adapted from `akopjan/HamSandwich` (Apache License 2.0, written for Lean 4.28), commit
-`76202dbbb6610ffcebbccfbf7a56f833a4c2a376`. Changed first for Lean and Mathlib 4.32 and then for 4.37;
-shortened to what is used here, renamed and merged.
+`76202dbbb6610ffcebbccfbf7a56f833a4c2a376`. Changed first for Lean and Mathlib 4.32 and then for
+4.37; shortened to what is used here, renamed and merged.
 -/
 
 @[expose] public section
@@ -60,8 +60,10 @@ theorem coneTailFun_mem {k : ℕ} (x : Delta (k + 1))
     (hx : (x : Fin (k + 1 + 1) → ℝ) 0 ≠ 1) :
     coneTailFun x ∈ stdSimplex ℝ (Fin (k + 1)) := by
   refine' ⟨ fun i => _, _ ⟩;
-  · exact div_nonneg ( x.2.1 _ ) ( sub_nonneg.2 ( x.2.2 ▸ Finset.single_le_sum ( fun a _ => x.2.1 a ) ( Finset.mem_univ 0 ) ) );
-  · have h_sum : ∑ i : Fin (k + 1), (x : Fin (k + 1 + 1) → ℝ) i.succ = 1 - (x : Fin (k + 1 + 1) → ℝ) 0 := by
+  · exact div_nonneg (x.2.1 _)
+      (sub_nonneg.2 (x.2.2 ▸ Finset.single_le_sum (fun a _ => x.2.1 a) (Finset.mem_univ 0)))
+  · have h_sum : ∑ i : Fin (k + 1), (x : Fin (k + 1 + 1) → ℝ) i.succ
+        = 1 - (x : Fin (k + 1 + 1) → ℝ) 0 := by
       apply eq_sub_of_add_eq'
       rw [← Fin.sum_univ_succ]
       exact x.2.2
@@ -120,7 +122,9 @@ The cone coordinate function always defines a point of `Δⁿ`.
 theorem affineConeMapFun_mem {n k : ℕ} (v : Delta n) (τ : Delta k → Delta n)
     (x : Delta (k + 1)) : affineConeMapFun v τ x ∈ stdSimplex ℝ (Fin (n + 1)) := by
   refine' ⟨ fun j => _, _ ⟩;
-  · exact add_nonneg ( mul_nonneg ( stdSimplex.zero_le x 0 ) ( stdSimplex.zero_le v j ) ) ( mul_nonneg ( sub_nonneg.mpr ( stdSimplex.le_one x 0 ) ) ( stdSimplex.zero_le ( τ ( coneTail x ) ) j ) );
+  · exact add_nonneg (mul_nonneg (stdSimplex.zero_le x 0) (stdSimplex.zero_le v j))
+      (mul_nonneg (sub_nonneg.mpr (stdSimplex.le_one x 0))
+        (stdSimplex.zero_le (τ (coneTail x)) j))
   · show ∑ j : Fin (n + 1), ((x : Fin (k + 1 + 1) → ℝ) 0 * (v : Fin (n + 1) → ℝ) j
       + (1 - (x : Fin (k + 1 + 1) → ℝ) 0) * ((τ (coneTail x)) : Fin (n + 1) → ℝ) j) = 1
     rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum, stdSimplex.sum_eq_one,
@@ -159,7 +163,11 @@ theorem continuousOn_coneTail {k : ℕ} :
   have h_cont_tail : ContinuousOn (fun x : Delta (k + 1) => (coneTail x : Fin (k + 1) → ℝ)) S := by
     refine' ContinuousOn.congr _ _;
     exact fun x i => ( x : Fin ( k + 1 + 1 ) → ℝ ) i.succ / ( 1 - ( x : Fin ( k + 1 + 1 ) → ℝ ) 0 );
-    · exact continuousOn_pi.mpr fun i => ContinuousOn.div ( continuous_apply _ |> Continuous.comp_continuousOn <| continuous_subtypeVal.continuousOn ) ( continuousOn_const.sub <| continuous_apply _ |> Continuous.comp_continuousOn <| continuous_subtypeVal.continuousOn ) fun x (hx : (x : Fin (k + 1 + 1) → ℝ) 0 ≠ 1) => sub_ne_zero_of_ne <| Ne.symm hx;
+    · exact continuousOn_pi.mpr fun i => ContinuousOn.div
+        (continuous_apply _ |> Continuous.comp_continuousOn <| continuous_subtypeVal.continuousOn)
+        (continuousOn_const.sub <|
+          continuous_apply _ |> Continuous.comp_continuousOn <| continuous_subtypeVal.continuousOn)
+        fun x (hx : (x : Fin (k + 1 + 1) → ℝ) 0 ≠ 1) => sub_ne_zero_of_ne <| Ne.symm hx
     · intro x hx; funext i; exact coneTail_apply x hx i;
   exact Topology.IsInducing.subtypeVal.continuousOn_iff.mpr h_cont_tail
 
@@ -213,8 +221,6 @@ noncomputable def affineConeContinuousMap {n k : ℕ} (v : Delta n) (τ : C(Delt
     C(Delta (k + 1), Delta n) :=
   ⟨affineConeMap v (⇑τ), continuous_affineConeMap v τ⟩
 
-@[simp] theorem affineConeContinuousMap_apply {n k : ℕ} (v : Delta n) (τ : C(Delta k, Delta n))
-    (x : Delta (k + 1)) : affineConeContinuousMap v τ x = affineConeMap v (⇑τ) x := rfl
 end AffineBarycentricSubdivision
 end DegreeOneSelfMap.Singular
 

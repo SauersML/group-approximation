@@ -411,12 +411,6 @@ section Out
 
 variable (g : S → Path y y) (d : ∀ r, Path (wordPath g (rel r)) (Path.refl y))
 
-@[simp] theorem out_pt : out g d (pt rel) = y := rfl
-
-@[simp] theorem out_loop (s : S) (t : I) : out g d (loop rel s t) = g s t := rfl
-
-@[simp] theorem out_disc (r : R) (u t : I) : out g d (disc rel r u t) = d r u t := rfl
-
 /-- The map takes a word in the loops of the complex to the word in the given loops. -/
 theorem out_wordPath (w : List (S × Bool)) (t : I) :
     out g d (wordPath (loop rel) w t) = wordPath g w t :=

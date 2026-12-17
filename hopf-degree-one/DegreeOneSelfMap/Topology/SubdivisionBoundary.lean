@@ -14,8 +14,8 @@ public import DegreeOneSelfMap.Topology.Chains
 The faces inside the subdivided simplex cancel in pairs.
 
 Adapted from `akopjan/HamSandwich` (Apache License 2.0, written for Lean 4.28), commit
-`76202dbbb6610ffcebbccfbf7a56f833a4c2a376`. Changed first for Lean and Mathlib 4.32 and then for 4.37;
-shortened to what is used here, renamed and merged.
+`76202dbbb6610ffcebbccfbf7a56f833a4c2a376`. Changed first for Lean and Mathlib 4.32 and then for
+4.37; shortened to what is used here, renamed and merged.
 -/
 
 @[expose] public section
@@ -372,8 +372,6 @@ namespace AffineBarycentricSubdivision
 /-- The last vertex of `Fin (n+2)`. -/
 def lastVertex (n : ℕ) : Fin (n + 2) :=
   ⟨n + 1, by omega⟩
-
-@[simp] theorem lastVertex_val (n : ℕ) : (lastVertex n).val = n + 1 := rfl
 
 /-- Extend a permutation of the first `n+1` indices to a permutation of
 `Fin (n+2)` fixing the last index.
@@ -1052,12 +1050,6 @@ noncomputable def barycentricSubdivisionChainMap
     have hij' : j + 1 = i := hij
     subst hij'
     exact barycentricSubdivisionLinearMap_commutes_boundary R X j
-
-/-- Degree-wise component of the subdivision chain map. -/
-@[simp] theorem barycentricSubdivisionChainMap_f_n
-    (R : Type) [CommRing R] (X : TopCat.{0}) (n : ℕ) :
-    (barycentricSubdivisionChainMap R X).f n = barycentricSubdivisionLinearMap R X n :=
-  rfl
 
 end AffineBarycentricSubdivision
 end DegreeOneSelfMap.Singular

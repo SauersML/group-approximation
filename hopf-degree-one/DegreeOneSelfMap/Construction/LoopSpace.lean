@@ -171,7 +171,7 @@ theorem class_wordSphere {T : Type*} (e : T → Path (Path.refl z) (Path.refl z)
 
 end LoopSpace
 
-open LoopSpace
+open DegreeOneSelfMap.Construction.LoopSpace
 
 /-- **A word in spheres.**  If the word `w` has exponent sum `1` in the letter `i` and `0` in all
 other letters, then the word `w` in the spheres `e k` is homotopic to `e i`. -/

@@ -16,8 +16,8 @@ public import DegreeOneSelfMap.Topology.MayerVietoris
 Homotopy equivalences and homology, and the chains of a subspace.
 
 Adapted from `akopjan/HamSandwich` (Apache License 2.0, written for Lean 4.28), commit
-`76202dbbb6610ffcebbccfbf7a56f833a4c2a376`. Changed first for Lean and Mathlib 4.32 and then for 4.37;
-shortened to what is used here, renamed and merged.
+`76202dbbb6610ffcebbccfbf7a56f833a4c2a376`. Changed first for Lean and Mathlib 4.32 and then for
+4.37; shortened to what is used here, renamed and merged.
 -/
 
 @[expose] public section
@@ -86,27 +86,6 @@ The homeomorphism `topCatSphereHomeomorph` and the categorical isomorphism
 `topCatSphereIso` are both the universe-`ULift` wrapper, so their underlying maps
 are `ULift.down` (forward) and `ULift.up` (backward).  These `rfl` lemmas expose
 that to `simp`, letting downstream proofs evaluate the bridge maps on points. -/
-
-/-- The forward homeomorphism `TopCat.sphere n → Sphere n` is `ULift.down`. -/
-@[simp]
-theorem topCatSphereHomeomorph_apply {n : ℕ} (x : (TopCat.sphere.{u} n : Type u)) :
-    topCatSphereHomeomorph n x = x.down := rfl
-
-/-- The inverse homeomorphism `Sphere n → TopCat.sphere n` is `ULift.up`. -/
-@[simp]
-theorem topCatSphereHomeomorph_symm_apply {n : ℕ} (y : Sphere n) :
-    (topCatSphereHomeomorph n).symm y = (ULift.up y : (TopCat.sphere.{u} n : Type u)) :=
-  rfl
-
-/-- The `hom` component of `topCatSphereIso` acts by `ULift.down`. -/
-@[simp]
-theorem topCatSphereIso_hom_apply {n : ℕ} (x : (TopCat.sphere.{0} n : Type)) :
-    (topCatSphereIso n).hom x = x.down := rfl
-
-/-- The `inv` component of `topCatSphereIso` acts by `ULift.up`. -/
-@[simp]
-theorem topCatSphereIso_inv_apply {n : ℕ} (y : Sphere n) :
-    (topCatSphereIso n).inv y = (ULift.up y : (TopCat.sphere.{0} n : Type)) := rfl
 
 end DegreeOneSelfMap.Singular
 
@@ -342,10 +321,6 @@ def SphereSuspensionTower.orientation (T : SphereSuspensionTower) :
     SphereOrientationPos :=
   ⟨T.iso⟩
 
-@[simp]
-theorem SphereSuspensionTower.orientation_iso (T : SphereSuspensionTower)
-    (n : ℕ) (hn : 1 ≤ n) : T.orientation.iso n hn = T.iso n hn := rfl
-
 end DegreeOneSelfMap.Singular
 
 end
@@ -428,9 +403,6 @@ variable {R : Type} [CommRing R] {X : TopCat.{0}}
 def sInclusion (S : Set X) : TopCat.of S ⟶ X :=
   TopCat.ofHom ⟨Subtype.val, continuous_subtypeVal⟩
 
-@[simp] theorem sInclusion_hom_apply (S : Set X) (x : S) :
-    (ConcreteCategory.hom (sInclusion S)) x = (x : X) := rfl
-
 /-
 Pushing a simplex of the subspace forward along the inclusion lands a simplex
 subordinate to `S`.
@@ -512,7 +484,8 @@ linear map on chain groups; it sends a basis generator `[σ]` to `[g σ]`. -/
 noncomputable def reindexChainMap (R : Type) [CommRing R] {Y : TopCat.{0}} (n : ℕ)
     (g : singularSimplices Y n → singularSimplices X n) :
     singularChainGroup R Y n ⟶ singularChainGroup R X n :=
-  Limits.Sigma.desc (fun s => Limits.Sigma.ι (fun _ : singularSimplices X n => ModuleCat.of R R) (g s))
+  Limits.Sigma.desc
+    (fun s => Limits.Sigma.ι (fun _ : singularSimplices X n => ModuleCat.of R R) (g s))
 
 @[simp] theorem reindexChainMap_generator {Y : TopCat.{0}} (n : ℕ)
     (g : singularSimplices Y n → singularSimplices X n) (σ : singularSimplices Y n) :

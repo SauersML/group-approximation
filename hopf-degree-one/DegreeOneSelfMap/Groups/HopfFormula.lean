@@ -10,8 +10,8 @@ public import DegreeOneSelfMap.Groups.KervaireSteinberg
 /-!
 # Hopf's formula for a superperfect group
 
-For a perfect group all of whose central extensions split, and a free group `F` that maps onto it with
-kernel `N`, every element of `N ∩ [F, F]` lies in `[F, N]`.
+For a perfect group all of whose central extensions split, and a free group `F` that maps onto it
+with kernel `N`, every element of `N ∩ [F, F]` lies in `[F, N]`.
 -/
 
 @[expose] public section
@@ -35,7 +35,8 @@ theorem mk'_eq_one_iff (N : Subgroup F) [N.Normal] (x : F) :
     QuotientGroup.mk' N x = 1 ↔ x ∈ N := by
   rw [← MonoidHom.mem_ker, QuotientGroup.ker_mk']
 
-/-- For a normal subgroup `N` (e.g. the relators `R`), the image of `N` in `F ⧸ [F, N]` is central. -/
+/-- For a normal subgroup `N` (e.g. the relators `R`), the image of `N` in `F ⧸ [F, N]` is
+central. -/
 theorem mk'_mem_center_of_mem (N : Subgroup F) [N.Normal] {r : F} (hr : r ∈ N) :
     QuotientGroup.mk' ⁅(⊤ : Subgroup F), N⁆ r ∈
       Subgroup.center (F ⧸ ⁅(⊤ : Subgroup F), N⁆) := by

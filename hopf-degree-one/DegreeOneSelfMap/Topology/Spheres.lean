@@ -15,8 +15,8 @@ The top homology of a sphere is `ℤ`, the homology above the dimension vanishes
 space without one point has the homotopy type of a sphere.
 
 In large part adapted from `akopjan/HamSandwich` (Apache License 2.0, written for Lean 4.28), commit
-`76202dbbb6610ffcebbccfbf7a56f833a4c2a376`. Changed first for Lean and Mathlib 4.32 and then for 4.37;
-shortened to what is used here, renamed and merged.
+`76202dbbb6610ffcebbccfbf7a56f833a4c2a376`. Changed first for Lean and Mathlib 4.32 and then for
+4.37; shortened to what is used here, renamed and merged.
 -/
 
 @[expose] public section
@@ -46,14 +46,10 @@ theorem norm_northVec : ‖northVec n‖ = 1 :=
   (PiLp.norm_single 2 (fun _ ↦ ℝ) _ _).trans norm_one
 
 theorem northVec_zero : northVec n 0 = 1 := by
-  first
-    | exact Pi.single_eq_same _ _
-    | simp [northVec]
+  simp [northVec]
 
 theorem northVec_succ (i : Fin (n + 1)) : northVec n i.succ = 0 := by
-  first
-    | exact Pi.single_eq_of_ne (Fin.succ_ne_zero i) _
-    | simp [northVec, Fin.succ_ne_zero]
+  simp [northVec, Fin.succ_ne_zero]
 
 /-- The squares of the coordinates of a unit vector add up to one. -/
 theorem sum_sq_of_mem_sphere {m : ℕ} {v : EuclideanSpace ℝ (Fin m)}
@@ -517,15 +513,10 @@ theorem ker_linearEquiv_int_of_finrank_two {M : Type} [AddCommGroup M] [Module �
   let : Module ℤ ↥(LinearMap.ker g) := (LinearMap.ker g).module
   have hfin : Module.Finite ℤ ↥(LinearMap.ker g) :=
     Module.Finite.iff_fg.mpr (IsNoetherian.noetherian (LinearMap.ker g))
-  have hfree : Module.Free ℤ ↥(LinearMap.ker g) := by
-    first
-      | infer_instance
-      | exact Module.free_of_finite_type_torsion_free'
+  have hfree : Module.Free ℤ ↥(LinearMap.ker g) := by infer_instance
   obtain ⟨e⟩ := linearEquiv_int_of_finrank_one key
-  first
-    | exact ⟨e⟩
-    | exact ⟨(Subsingleton.elim (LinearMap.ker g).module
-        (AddCommGroup.toIntModule ↥(LinearMap.ker g))) ▸ e⟩
+  exact ⟨(Subsingleton.elim (LinearMap.ker g).module
+    (AddCommGroup.toIntModule ↥(LinearMap.ker g))) ▸ e⟩
 
 /-
 `S⁰` has exactly two points.
@@ -533,10 +524,7 @@ theorem ker_linearEquiv_int_of_finrank_two {M : Type} [AddCommGroup M] [Module �
 theorem sphere0_equiv_fin2 : Nonempty (Sphere 0 ≃ Fin 2) := by
   let p : Sphere 0 := ⟨EuclideanSpace.single (0 : Fin (0 + 1)) (1 : ℝ),
     mem_sphere_zero_iff_norm.mpr ((PiLp.norm_single 2 (fun _ ↦ ℝ) _ _).trans norm_one)⟩
-  have hp0 : (p.val : EuclideanSpace ℝ (Fin (0 + 1))) 0 = 1 := by
-    first
-      | exact Pi.single_eq_same _ _
-      | simp [p]
+  have hp0 : (p.val : EuclideanSpace ℝ (Fin (0 + 1))) 0 = 1 := by simp [p]
   have hp : p ≠ -p := by
     intro h
     have h0 : (p.val : EuclideanSpace ℝ (Fin (0 + 1))) 0
@@ -602,11 +590,9 @@ theorem reducedH0_sphere0_iso :
   have := hFin
   obtain ⟨e⟩ := ker_linearEquiv_int_of_finrank_two hrank
     (ModuleCat.Hom.hom (H0aug (TopCat.of (Sphere 0)))) (surjective_H0aug _)
-  first
-    | exact ⟨ModuleCat.kernelIsoKer _ ≪≫ LinearEquiv.toModuleIso e⟩
-    | (refine ⟨CategoryTheory.Iso.trans ?_ (LinearEquiv.toModuleIso e)⟩
-       convert ModuleCat.kernelIsoKer _
-       exact Subsingleton.elim _ _)
+  refine ⟨CategoryTheory.Iso.trans ?_ (LinearEquiv.toModuleIso e)⟩
+  convert ModuleCat.kernelIsoKer _
+  exact Subsingleton.elim _ _
 
 /-! ## The kernel of the band augmentation is `ℤ` -/
 
@@ -621,7 +607,8 @@ theorem kerBand_iso :
   refine kernelIsIsoComp (subspaceHomologyIsoℤ circleTop circBand 0).hom
     (H0aug (TopCat.of circBand)) ≪≫ ?_
   refine kernelIsoOfEq hnat.symm ≪≫ ?_
-  exact kernelIsIsoComp (singularHomologyℤ_isoOfHomotopyEquivSpace 0 (sphereBandHomotopyEquiv 0)).hom
+  exact kernelIsIsoComp
+    (singularHomologyℤ_isoOfHomotopyEquivSpace 0 (sphereBandHomotopyEquiv 0)).hom
     (H0aug (TopCat.of (Sphere 0))) ≪≫ reducedH0_sphere0_iso.some
 
 /-! ## The Mayer–Vietoris kernel identity -/
@@ -736,9 +723,11 @@ theorem kerF0_iso_kerBand :
     have hm := congrArg (fun φ => HomologicalComplex.homologyMap φ 0) circF_comp_snd
     rw [HomologicalComplex.homologyMap_comp, HomologicalComplex.homologyMap_neg] at hm
     exact hm
-  have hinjU : Function.Injective (ModuleCat.Hom.hom (subH0aug circleTop (circU : Set circleTop))) :=
+  have hinjU :
+      Function.Injective (ModuleCat.Hom.hom (subH0aug circleTop (circU : Set circleTop))) :=
     (ModuleCat.mono_iff_injective _).mp inferInstance
-  have hinjV : Function.Injective (ModuleCat.Hom.hom (subH0aug circleTop (circV : Set circleTop))) :=
+  have hinjV :
+      Function.Injective (ModuleCat.Hom.hom (subH0aug circleTop (circV : Set circleTop))) :=
     (ModuleCat.mono_iff_injective _).mp inferInstance
   have hUx : ∀ z, (subH0aug circleTop (circU : Set circleTop))
       ((HomologicalComplex.homologyMap (mvInclUV_U ℤ circU circV) 0) z)
@@ -769,10 +758,7 @@ theorem kerF0_iso_kerBand :
     have h : (circF0 ≫ HomologicalComplex.homologyMap circProjV 0) z
         = (-(HomologicalComplex.homologyMap (mvInclUV_V ℤ circU circV) 0)) z :=
       congrArg (fun ψ => ψ z) hsnd
-    first
-      | exact h
-      | (rw [CategoryTheory.comp_apply] at h
-         exact h.trans (by simp))
+    exact h
   have hker : LinearMap.ker (ModuleCat.Hom.hom circF0)
       = LinearMap.ker (ModuleCat.Hom.hom (subH0aug circleTop circBand)) := by
     apply le_antisymm

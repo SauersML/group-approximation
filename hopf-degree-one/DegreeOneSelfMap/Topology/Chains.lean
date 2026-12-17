@@ -14,8 +14,8 @@ Generators of the singular chain groups, faces, and the affine simplices of the 
 subdivision.
 
 Adapted from `akopjan/HamSandwich` (Apache License 2.0, written for Lean 4.28), commit
-`76202dbbb6610ffcebbccfbf7a56f833a4c2a376`. Changed first for Lean and Mathlib 4.32 and then for 4.37;
-shortened to what is used here, renamed and merged.
+`76202dbbb6610ffcebbccfbf7a56f833a4c2a376`. Changed first for Lean and Mathlib 4.32 and then for
+4.37; shortened to what is used here, renamed and merged.
 -/
 
 @[expose] public section
@@ -63,25 +63,12 @@ open CategoryTheory AlgebraicTopology
 
 namespace DegreeOneSelfMap.Singular
 
-/-- Functoriality: the integral singular homology functor preserves identities. -/
-@[simp]
-theorem singularHomologyℤ_map_id (X : TopCat.{0}) (n : ℕ) :
-    (singularHomologyℤ n).map (𝟙 X) = 𝟙 _ :=
-  (singularHomologyℤ n).map_id X
-
 /-- Functoriality: the integral singular homology functor preserves composition. -/
 theorem singularHomologyℤ_map_comp {X Y Z : TopCat.{0}}
     (f : X ⟶ Y) (g : Y ⟶ Z) (n : ℕ) :
     (singularHomologyℤ n).map (f ≫ g)
       = (singularHomologyℤ n).map f ≫ (singularHomologyℤ n).map g :=
   (singularHomologyℤ n).map_comp f g
-
-/-- Functoriality: the integral singular chain complex functor preserves
-identities. -/
-@[simp]
-theorem singularChainℤ_map_id (X : TopCat.{0}) :
-    singularChainℤ.map (𝟙 X) = 𝟙 _ :=
-  singularChainℤ.map_id X
 
 end DegreeOneSelfMap.Singular
 
@@ -430,7 +417,8 @@ theorem singularBoundary_sigma_ι_formula (R : Type) [CommRing R] (X : TopCat.{0
           Sigma.ι (fun (_ : singularSimplices X n) => ModuleCat.of R R)
             (AlexanderWhitney.faceSimplex X n i σ) := by
   rw [singularBoundary,
-    show (((singularChainComplexFunctor (ModuleCat.{0} R)).obj (ModuleCat.of R R)).obj X).d (n + 1) n
+    show (((singularChainComplexFunctor (ModuleCat.{0} R)).obj (ModuleCat.of R R)).obj X).d
+        (n + 1) n
         = (AlternatingFaceMapComplex.obj (singularChainSimplicialModule R X)).d (n + 1) n from rfl,
     AlternatingFaceMapComplex.obj_d_eq, Preadditive.comp_sum]
   apply Finset.sum_congr rfl
@@ -451,8 +439,9 @@ boundary faces:
 ```text
 ∂[σ] = ∑_i (-1)^i [σ ∘ δ_i].
 ```
-This is the concrete face/sign formula for the singular chain complex of Mathlib; it is `AlternatingFaceMapComplex.obj_d_eq` specialised to the singular
-simplicial module, with the integer signs `(-1)^i` interpreted in `R`. -/
+This is the concrete face/sign formula for the singular chain complex of Mathlib; it is
+`AlternatingFaceMapComplex.obj_d_eq` specialised to the singular simplicial module, with the
+integer signs `(-1)^i` interpreted in `R`. -/
 theorem singularBoundary_chainGenerator_formula (R : Type) [CommRing R] (X : TopCat.{0})
     (n : ℕ) (σ : singularSimplices X (n + 1)) :
     (singularBoundary R X n).hom (chainGenerator R X (n + 1) σ)

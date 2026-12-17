@@ -86,9 +86,6 @@ theorem isIso_homologyMap_of_homeomorph (n : ℕ) (e : X ≃ₜ Y) :
 def restrictMap (f : C(X, Y)) {S : Set X} {T : Set Y} (h : Set.MapsTo f S T) : C(S, T) :=
   ⟨h.restrict f S T, f.continuous.restrict h⟩
 
-@[simp] theorem restrictMap_coe (f : C(X, Y)) {S : Set X} {T : Set Y} (h : Set.MapsTo f S T)
-    (x : S) : ((restrictMap f h x : T) : Y) = f x := rfl
-
 /-- The map `H_i(S) → H_i(T)` induced by `f` with `f(S) ⊆ T`. -/
 def setMap (i : ℕ) (f : C(X, Y)) {S : Set X} {T : Set Y} (h : Set.MapsTo f S T) :
     Homology i S ⟶ Homology i T :=

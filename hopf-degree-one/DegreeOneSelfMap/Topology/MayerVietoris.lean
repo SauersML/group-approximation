@@ -15,8 +15,8 @@ The short exact sequence of chain complexes for two open sets that cover a space
 sequence in homology.
 
 Adapted from `akopjan/HamSandwich` (Apache License 2.0, written for Lean 4.28), commit
-`76202dbbb6610ffcebbccfbf7a56f833a4c2a376`. Changed first for Lean and Mathlib 4.32 and then for 4.37;
-shortened to what is used here, renamed and merged.
+`76202dbbb6610ffcebbccfbf7a56f833a4c2a376`. Changed first for Lean and Mathlib 4.32 and then for
+4.37; shortened to what is used here, renamed and merged.
 -/
 
 @[expose] public section
@@ -158,12 +158,6 @@ noncomputable def subBoundary (R : Type) [CommRing R] (X : TopCat.{0})
   ModuleCat.ofHom
     ((singularBoundary R X n).hom.restrict (singularBoundary_maps_subChainSubmodule n))
 
-@[simp] theorem subBoundary_hom_apply
-    {S : Set X} (n : ℕ) (c : subChainSubmodule R X S (n + 1)) :
-    ((subBoundary R X S n).hom c : singularChainGroup R X n)
-      = (singularBoundary R X n).hom (c : singularChainGroup R X (n + 1)) :=
-  rfl
-
 theorem subBoundary_comp_subBoundary
     {S : Set X} (n : ℕ) :
     subBoundary R X S (n + 1) ≫ subBoundary R X S n = 0 := by
@@ -183,11 +177,6 @@ noncomputable def subChainComplex (R : Type) [CommRing R] (X : TopCat.{0})
   ChainComplex.of (fun n => ModuleCat.of R (subChainSubmodule R X S n))
     (fun n => subBoundary R X S n)
     (fun n => subBoundary_comp_subBoundary n)
-
-@[simp] theorem subChainComplex_X
-    {S : Set X} (n : ℕ) :
-    (subChainComplex R X S).X n = ModuleCat.of R (subChainSubmodule R X S n) :=
-  rfl
 
 @[simp] theorem subChainComplex_d
     {S : Set X} (n : ℕ) :
@@ -214,11 +203,6 @@ noncomputable def subChainInclusion (S T : Set X) (h : S ⊆ T) :
     apply Subtype.ext
     rfl
 
-@[simp] theorem subChainInclusion_f_apply
-    {S T : Set X} (h : S ⊆ T) (n : ℕ) (c : subChainSubmodule R X S n) :
-    (((subChainInclusion S T h).f n).hom c).val = (c : singularChainGroup R X n) :=
-  rfl
-
 /-- The inclusion chain map `C_*^S(X; R) ⟶ C_*^𝒰(X; R)` of the subordinate chains
 for a cover member `S` into the small-chain complex. -/
 noncomputable def subChainToSmall (𝒰 : OpenCoverData X) (S : Set X) (hS : S ∈ 𝒰.sets) :
@@ -233,12 +217,6 @@ noncomputable def subChainToSmall (𝒰 : OpenCoverData X) (S : Set X) (hS : S �
     intro c
     apply Subtype.ext
     rfl
-
-@[simp] theorem subChainToSmall_f_apply
-    {𝒰 : OpenCoverData X} {S : Set X} (hS : S ∈ 𝒰.sets) (n : ℕ)
-    (c : subChainSubmodule R X S n) :
-    (((subChainToSmall 𝒰 S hS).f n).hom c).val = (c : singularChainGroup R X n) :=
-  rfl
 
 end DegreeOneSelfMap.Singular
 
@@ -447,13 +425,6 @@ noncomputable def restrictKeep {n : ℕ} (P : singularSimplices X n → Prop) [D
     ModuleCat.of R p ⟶ ModuleCat.of R q :=
   ModuleCat.ofHom (LinearMap.codRestrict q ((keepHom R X P).hom.comp p.subtype)
     (fun c => hmaps c.1 c.2))
-
-@[simp] theorem restrictKeep_val {n : ℕ} (P : singularSimplices X n → Prop) [DecidablePred P]
-    (p q : Submodule R (singularChainGroup R X n))
-    (hmaps : ∀ c ∈ p, (keepHom R X P).hom c ∈ q) (c : p) :
-    (((restrictKeep R P p q hmaps).hom c) : singularChainGroup R X n)
-      = (keepHom R X P).hom (c : singularChainGroup R X n) :=
-  rfl
 
 /-- The predicate "subordinate to `V` but not to `U`". -/
 def IsSubVnotU (U V : Opens X) {n : ℕ} (σ : singularSimplices X n) : Prop :=

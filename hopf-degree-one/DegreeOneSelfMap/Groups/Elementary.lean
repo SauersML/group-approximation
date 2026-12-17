@@ -41,11 +41,6 @@ def elementaryUnit (i j : ι) (h : i ≠ j) (a : R) : (Matrix ι ι R)ˣ where
     have hx := single_mul_self_eq_zero i j h a
     noncomm_ring [hx]
 
-@[simp] theorem elementaryUnit_zero (i j : ι) (h : i ≠ j) :
-    elementaryUnit (R := R) i j h 0 = 1 := by
-  apply Units.ext
-  simp [elementaryUnit]
-
 theorem elementaryUnit_mul (i j : ι) (h : i ≠ j) (a b : R) :
     elementaryUnit i j h a * elementaryUnit i j h b = elementaryUnit i j h (a + b) := by
   apply Units.ext
@@ -115,25 +110,11 @@ variable {I R : Type*} [Fintype I] [DecidableEq I] [Ring R]
 def elementaryRoot (i j : I) (hij : i ≠ j) (a : R) : elementaryGroup I R :=
   ⟨elementaryUnit i j hij a, elementaryUnit_mem i j hij a⟩
 
-@[simp] theorem elementaryRoot_val (i j : I) (hij : i ≠ j) (a : R) :
-    (elementaryRoot i j hij a : (Matrix I I R)ˣ) = elementaryUnit i j hij a := rfl
-
-@[simp] theorem elementaryRoot_zero (i j : I) (hij : i ≠ j) :
-    elementaryRoot (R := R) i j hij 0 = 1 := by
-  apply Subtype.ext
-  exact elementaryUnit_zero i j hij
-
 theorem elementaryRoot_mul (i j : I) (hij : i ≠ j) (a b : R) :
     elementaryRoot i j hij a * elementaryRoot i j hij b =
       elementaryRoot i j hij (a + b) := by
   apply Subtype.ext
   exact elementaryUnit_mul i j hij a b
-
-@[simp] theorem elementaryRoot_neg (i j : I) (hij : i ≠ j) (a : R) :
-    elementaryRoot i j hij (-a) = (elementaryRoot i j hij a)⁻¹ := by
-  apply eq_inv_of_mul_eq_one_right
-  rw [elementaryRoot_mul]
-  simp
 
 /-- Root groups in non-addable positions commute. -/
 theorem elementaryUnit_commute_of_ne
