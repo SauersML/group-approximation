@@ -19,7 +19,6 @@ project:
     and not formalized. The formal proof uses Mathlib and Lean's three standard axioms only. AI
     agents, directed by Sauers, found the argument and wrote the Lean proof and all text, this
     abstract included. No human expert has reviewed it.
-  # People only. Never list an AI model, agent or tool in these two fields.
   authors: [Sauers]
   responsible_maintainers: [SauersML]
   license: Apache-2.0
@@ -107,7 +106,8 @@ status:
     FreeGroupThreeSteps/Statement.lean repeats the definitions for the proof files, and
     FreeGroupThreeSteps/Solution.lean proves the theorems from the other modules of the package.
     FreeGroupThreeSteps/ModelTests.lean tries the definitions on known examples and is not part of the
-    statement.
+    statement. All files were built and checked in commit 90e6de83a, run 49945733325 of GitHub
+    Actions; after it only texts changed.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
