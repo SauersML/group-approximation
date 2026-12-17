@@ -1,15 +1,14 @@
 import GroupApproximation.Aspherical.FanCone
 
 /-!
-# The conical neighbourhood is an open piece of a sphere, and its core is a complex
+# The core of the conical neighbourhood is a complex
 
 Let `S` be a complete fan with a pair of rays for every vertex of the graph `G`, `V₁` a set of
 vertices, and `φ` a linear function with opposite values on the two rays of each pair in `V₁`.
 
-* `Sphere.isOpenEmbedding_toSphere`: the radial projection maps the conical space `S.CoreNbhd V₁ φ`
-  homeomorphically to an open subset of the unit sphere in the kernel of `φ`.
-* `Sphere.isEmbedding_coreMap`, `Sphere.range_coreMap`: the core of this conical space is the complex
-  of cliques of the graph on `V₁`.
+* `Sphere.coords`: the coordinates of a point of the space with respect to the rays of the fan.
+* `Sphere.isEmbedding_coreMap`, `Sphere.range_coreMap`: the core of the conical space
+  `S.CoreNbhd V₁ φ` is the complex of cliques of the graph on `V₁`.
 * `Sphere.coreProj_coreMap`: the conical space retracts to its core.
 -/
 
@@ -19,10 +18,6 @@ open Set Topology
 open scoped NNReal
 
 noncomputable section
-
-/-- The unit sphere in the kernel of a linear function. -/
-abbrev KernelSphere {I : Type} [Fintype I] (φ : (I → ℝ) →ₗ[ℝ] ℝ) : Set (I → ℝ) :=
-  {z | ‖z‖ = 1 ∧ φ z = 0}
 
 namespace Sphere
 
@@ -79,7 +74,7 @@ theorem coreSum_smul {t : ℝ} (ht : 0 ≤ t) (z : I → ℝ) :
   unfold coreSum
   rw [S.coords_smul ht, S.sum_corePart_smul V₁ ht]
 
-/-! ## 2. The radial projection -/
+/-! ## 2. Points of the conical space -/
 
 variable (φ : (I → ℝ) →ₗ[ℝ] ℝ)
 
@@ -96,90 +91,9 @@ theorem toFan_ne_zero (x : S.CoreNbhd V₁ φ) : S.toFan x.1 ≠ 0 := by
   rw [h, h2] at h1
   exact zero_ne_one h1
 
-variable [Fintype I]
-
-theorem norm_toFan_ne_zero (x : S.CoreNbhd V₁ φ) : ‖S.toFan x.1‖ ≠ 0 :=
-  norm_ne_zero_iff.2 (S.toFan_ne_zero V₁ φ x)
-
-theorem toSphere_mem (x : S.CoreNbhd V₁ φ) :
-    ‖‖S.toFan x.1‖⁻¹ • S.toFan x.1‖ = 1 ∧ φ (‖S.toFan x.1‖⁻¹ • S.toFan x.1) = 0 := by
-  constructor
-  · rw [norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ (S.norm_toFan_ne_zero V₁ φ x)]
-  · rw [map_smul, x.2.2.1, smul_zero]
-
-/-- The radial projection of the conical space to the sphere. -/
-def toSphere (x : S.CoreNbhd V₁ φ) : KernelSphere φ :=
-  ⟨‖S.toFan x.1‖⁻¹ • S.toFan x.1, S.toSphere_mem V₁ φ x⟩
-
-theorem coreSum_toSphere (x : S.CoreNbhd V₁ φ) :
-    S.coreSum V₁ (‖S.toFan x.1‖⁻¹ • S.toFan x.1) = ‖S.toFan x.1‖⁻¹ := by
-  rw [S.coreSum_smul V₁ (inv_nonneg.2 (norm_nonneg _)), S.coreSum_toFan V₁ φ x, mul_one]
-
-variable {V₁ φ} [Fintype V]
-
-theorem ofSphere_mem (hφ : ∀ y ∈ V₁, φ (S.w (S.ι (y, true))) + φ (S.w (S.ι (y, false))) = 0)
-    (z : {z : KernelSphere φ // 0 < S.coreSum V₁ z.1}) :
-    (S.coreSum V₁ z.1.1)⁻¹ • S.coords z.1.1 ∈ CliqueCone S.H ∧
-      φ (S.toFan ((S.coreSum V₁ z.1.1)⁻¹ • S.coords z.1.1)) = 0 ∧
-        φ (S.toFan (S.corePart V₁ ((S.coreSum V₁ z.1.1)⁻¹ • S.coords z.1.1))) = 0 ∧
-          ∑ u, S.corePart V₁ ((S.coreSum V₁ z.1.1)⁻¹ • S.coords z.1.1) u = 1 := by
-  have h1 : 0 ≤ (S.coreSum V₁ z.1.1)⁻¹ := inv_nonneg.2 z.2.le
-  have h2 : φ z.1.1 = 0 := z.1.2.2
-  refine ⟨S.cone_smul_mem (S.coords_mem _) h1, ?_, S.apply_toFan_corePart hφ _, ?_⟩
-  · rw [S.fan_smul, S.toFan_coords, map_smul, h2, smul_zero]
-  · rw [S.sum_corePart_smul V₁ h1]
-    exact inv_mul_cancel₀ z.2.ne'
-
-/-- **The conical space is the part of the sphere where the core part is not zero.** -/
-def chartHomeo (hφ : ∀ y ∈ V₁, φ (S.w (S.ι (y, true))) + φ (S.w (S.ι (y, false))) = 0) :
-    S.CoreNbhd V₁ φ ≃ₜ {z : KernelSphere φ // 0 < S.coreSum V₁ z.1} where
-  toFun x := ⟨S.toSphere V₁ φ x, by
-    change 0 < S.coreSum V₁ (‖S.toFan x.1‖⁻¹ • S.toFan x.1)
-    rw [S.coreSum_toSphere V₁ φ x]
-    exact inv_pos.2 (norm_pos_iff.2 (S.toFan_ne_zero V₁ φ x))⟩
-  invFun z := ⟨(S.coreSum V₁ z.1.1)⁻¹ • S.coords z.1.1, S.ofSphere_mem hφ z⟩
-  left_inv x := Subtype.ext (by
-    change (S.coreSum V₁ (‖S.toFan x.1‖⁻¹ • S.toFan x.1))⁻¹ •
-      S.coords (‖S.toFan x.1‖⁻¹ • S.toFan x.1) = x.1
-    rw [S.coreSum_toSphere V₁ φ x, S.coords_smul (inv_nonneg.2 (norm_nonneg _)),
-      S.coords_toFan x.2.1, smul_smul, inv_inv, mul_inv_cancel₀ (S.norm_toFan_ne_zero V₁ φ x),
-      one_smul])
-  right_inv z := Subtype.ext (Subtype.ext (by
-    have h1 : S.toFan ((S.coreSum V₁ z.1.1)⁻¹ • S.coords z.1.1) =
-        (S.coreSum V₁ z.1.1)⁻¹ • z.1.1 := by
-      rw [S.fan_smul, S.toFan_coords]
-    have h2 : ‖z.1.1‖ = 1 := z.1.2.1
-    change ‖S.toFan ((S.coreSum V₁ z.1.1)⁻¹ • S.coords z.1.1)‖⁻¹ •
-      S.toFan ((S.coreSum V₁ z.1.1)⁻¹ • S.coords z.1.1) = z.1.1
-    rw [h1, norm_smul, h2, mul_one, norm_inv, Real.norm_of_nonneg z.2.le, inv_inv, smul_smul,
-      mul_inv_cancel₀ z.2.ne', one_smul]))
-  continuous_toFun := by
-    have h1 : Continuous fun x : S.CoreNbhd V₁ φ ↦ S.toFan x.1 :=
-      S.continuous_fan.comp continuous_subtype_val
-    exact Continuous.subtype_mk
-      (Continuous.subtype_mk ((h1.norm.inv₀ (S.norm_toFan_ne_zero V₁ φ)).smul h1) _) _
-  continuous_invFun := by
-    have h1 : Continuous fun z : {z : KernelSphere φ // 0 < S.coreSum V₁ z.1} ↦ z.1.1 :=
-      continuous_subtype_val.comp continuous_subtype_val
-    exact Continuous.subtype_mk ((((S.continuous_coreSum V₁).comp h1).inv₀ fun z ↦ z.2.ne').smul
-      (S.continuous_coords.comp h1)) _
-
-omit [Fintype V] in
-theorem isOpen_coreSum_pos : IsOpen {z : KernelSphere φ | 0 < S.coreSum V₁ z.1} :=
-  isOpen_lt continuous_const ((S.continuous_coreSum V₁).comp continuous_subtype_val)
-
-/-- **The conical space is an open subset of the sphere.** -/
-theorem isOpenEmbedding_toSphere
-    (hφ : ∀ y ∈ V₁, φ (S.w (S.ι (y, true))) + φ (S.w (S.ι (y, false))) = 0) :
-    IsOpenEmbedding (S.toSphere V₁ φ) :=
-  (S.isOpen_coreSum_pos (V₁ := V₁) (φ := φ)).isOpenEmbedding_subtypeVal.comp
-    (S.chartHomeo hφ).isOpenEmbedding
+variable {φ} [Fintype V]
 
 /-! ## 3. The core -/
-
-omit [Fintype I]
-
-variable (V₁)
 
 open scoped Classical in
 /-- A function on `V₁`, half of it on each ray of the pairs. -/
@@ -244,7 +158,7 @@ theorem sum_corePart (x : S.U → ℝ) :
   have h1 : ∑ e : V × Bool, S.corePart V₁ x (S.ι e) = ∑ u, S.corePart V₁ x u :=
     Fintype.sum_of_injective S.ι S.ι.injective _ _ h0 fun _ ↦ rfl
   have h2 : ∑ᶠ y : V₁, 2 * S.pairMin x y = ∑ᶠ y ∈ V₁, 2 * S.pairMin x y :=
-    finsum_set_coe_eq_finsum_mem V₁
+    finsum_set_coe_eq_finsum_mem (f := fun y ↦ 2 * S.pairMin x y) V₁
   rw [← h1, Fintype.sum_prod_type, h2, finsum_mem_def, finsum_eq_sum_of_fintype]
   refine Finset.sum_congr rfl fun y _ ↦ ?_
   rw [Fintype.sum_bool]
@@ -341,6 +255,15 @@ theorem isEmbedding_coreMap
   Function.LeftInverse.isEmbedding (S.coreProj_coreMap hφ) (S.continuous_coreProj V₁)
     (S.continuous_coreMap hφ)
 
+theorem radius_coreMap
+    (hφ : ∀ y ∈ V₁, φ (S.w (S.ι (y, true))) + φ (S.w (S.ι (y, false))) = 0)
+    (ξ : Realization (G.induce V₁)) : S.radius V₁ φ (S.coreMap hφ ξ) = 0 := by
+  refine NNReal.eq (Eq.trans ?_ NNReal.coe_zero.symm)
+  rw [S.coe_radius]
+  refine Finset.sum_eq_zero fun u _ ↦ ?_
+  change S.doubled V₁ ξ.1 u - S.corePart V₁ (S.doubled V₁ ξ.1) u = 0
+  rw [S.corePart_doubled V₁, sub_self]
+
 /-- **The complex is exactly the core** of the conical space. -/
 theorem range_coreMap
     (hφ : ∀ y ∈ V₁, φ (S.w (S.ι (y, true))) + φ (S.w (S.ι (y, false))) = 0) :
@@ -348,11 +271,7 @@ theorem range_coreMap
   refine Subset.antisymm ?_ fun x hx ↦
     ⟨S.coreProj V₁ x, S.coreMap_coreProj hφ (S.corePart_eq_of_radius V₁ φ hx)⟩
   rintro _ ⟨ξ, rfl⟩
-  refine NNReal.eq (Eq.trans ?_ NNReal.coe_zero.symm)
-  rw [S.coe_radius]
-  refine Finset.sum_eq_zero fun u _ ↦ ?_
-  change S.doubled V₁ ξ.1 u - S.corePart V₁ (S.doubled V₁ ξ.1) u = 0
-  rw [S.corePart_doubled V₁, sub_self]
+  exact S.radius_coreMap hφ ξ
 
 end Sphere
 
