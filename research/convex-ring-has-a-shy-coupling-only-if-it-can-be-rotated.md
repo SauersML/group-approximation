@@ -32,7 +32,7 @@ The idea of a pursuit with Girsanov's theorem is that of M. Bramson, K. Burdzy a
 ## What is still open
 
 * Walls that are not convex, or not smooth. The proof uses convexity in one place only: `|∇h|` has to fall strictly along each line `h = const` from the hole to the outer wall. So for every ring with smooth walls and this property, a co-adapted shy coupling forces a rotation symmetry. Without the property we do not know.
-* An example with one hole that has a shy coupling but no rotation. With two holes there is one: [[shy-couplings-need-not-be-rigid]].
+* An example with one hole that has a shy coupling but no rotation. With two holes there is one: [[shy-couplings-need-not-be-rigid]]. It comes from folding, and with one hole folding cannot give one: [[one-hole-pairs-from-folding-are-rigid]].
 
 Without a common filtration the answer is different: every bounded Lipschitz domain of dimension at least 2, so also every such ring, has a shy coupling, see [[every-lipschitz-domain-has-look-ahead-shy-couplings]].
 

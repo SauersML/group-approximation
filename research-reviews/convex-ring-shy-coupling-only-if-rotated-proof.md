@@ -41,7 +41,7 @@ If only these points and the status line are changed, the verdict carries over.
 
 ## Names and versions on main
 
-- `convex-ring-has-a-shy-coupling-only-if-it-can-be-rotated`: sha256 `92c3356d425a433f8dede98dc11ea2626836d6d3be561bf9f87a3c4aa005ce24`
+- `convex-ring-has-a-shy-coupling-only-if-it-can-be-rotated`: sha256 `fbb3ef08bffdc1fae56642903c4fd8bea839f3680ee9e1eadffb6c291e6409bb`
 - `convex-ring-shy-coupling-only-if-rotated-proof`: sha256 `6f2cc4e47fc8e692e09d1b0417432807d889e0803a24576cd6a5d6f8afe3ea85`
 
-Added by the author of the proof: the page on main is the draft that was read, with a page header instead of the status line and with the sentence of point 1. On the claim page, points 2 to 5 and the status were changed as the review asks; point 4 was added as a remark, the theorem is unchanged.
+Added by the author of the proof: the page on main is the draft that was read, with a page header instead of the status line and with the sentence of point 1. On the claim page, points 2 to 5 and the status were changed as the review asks; point 4 was added as a remark, the theorem is unchanged. Later on 17 December 2026 the claim page got one more link, to `one-hole-pairs-from-folding-are-rigid`, and its checksum was renewed; the reviewer has not seen this change.
