@@ -31,12 +31,13 @@ product of `Q` and `Z`. If one group swallows `Q` and another one swallows `K`, 
 swallows `K`, gives back `Q`, and keeps the `Z`. In the proof `K` has two explicit generators, a
 translation and one piecewise linear map.
 
-**What else can be swallowed.** Section 5 of the proof has two remarks. If `H × L` and `L` can be
-swallowed up to quasi-isometry, then so can `H`. And if `G ≅ G × H` with `G` finitely
+**What else can be swallowed.** Section 5 of the proof has two remarks. If `H × L` and `L` can
+be swallowed up to quasi-isometry, then so can `H`. And if `G ≅ G × H` with `G` finitely
 generated, then `H` has no nontrivial linear representation and no nontrivial finite quotient.
 We do not know whether the free group of rank 2 can be swallowed up to quasi-isometry, or
-whether every finitely generated group can. This section was added after the reading and
-only the author has checked it. Parts of it may be known.
+whether every finitely generated group can. This section was added after the reading and only
+the author has checked it. The part on finite quotients is elementary and is also in a
+preprint of Ji and Yang (doi 10.13140/RG.2.2.26320.14080). More of it may be known.
 
 **Credit.** The first finitely generated groups with `P ≅ P × H`, `H ≠ 1`, are due to Tyrer
 Jones (*Direct products and the Hopf property*, J. Austral. Math. Soc. 17, 1974). Lemma 1 of
