@@ -1,4 +1,4 @@
-# aspherical-f, 2026-12-16 23:26: Part F of the aspherical degree-one theorem: W is compact, and W reflected in its mirrors is locally R^n; with the covering of W, the lifts of its mirrors and of beta
+# aspherical-f, 2026-12-16 23:42: Part F of the aspherical degree-one theorem: W is compact, and W reflected in its mirrors is locally R^n; with the covering of W, the lifts of its mirrors and of beta
 GroupApproximation.Aspherical.HalfCubes GroupApproximation.Aspherical.HalfCube.wt_chain GroupApproximation.Aspherical.HalfCube.sum_wt_val GroupApproximation.Aspherical.HalfCube.wt_eq
 GroupApproximation.Aspherical.HalfCubeMoves GroupApproximation.Aspherical.HalfCube.wt_move GroupApproximation.Aspherical.HalfCube.move_move
 GroupApproximation.Aspherical.Corner GroupApproximation.Aspherical.Corner.corner GroupApproximation.Aspherical.Corner.corner_eq_zero
