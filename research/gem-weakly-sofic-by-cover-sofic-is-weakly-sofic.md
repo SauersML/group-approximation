@@ -23,6 +23,6 @@ Here `F` is the free group on the set `Q`, `pi : F -> Q` is the obvious map, `T`
 
 **Compare soficity.** With "sofic" in place of "weakly sofic" for `E` and `N` the statement is false (`kun-thom-nonsofic-wreath`, given a preprint). The proof shows the difference: the length used here takes a maximum over all places outside a small set, the length for soficity takes an average.
 
-**Literature.** We found no earlier answer for linear sofic quotients: web searches in general terms on 2026-12-17, and Alekseev--Bradford, arXiv:2601.18742v1, whose Corollary 5.2 and Theorem 6.17 (a) treat split extensions with a sofic action. MathSciNet and zbMATH were not searched.
+**Literature.** Restricted wreath products with a sofic acting group are Hayes--Sale, arXiv:1608.02610, Theorem 3 (iv). Alekseev--Bradford, arXiv:2601.18742v1, Corollary 5.2 and Theorem 6.17 (a), treat split extensions with a sofic action. We found no earlier proof. Searched on 2026-12-17: arXiv, zbMATH, Crossref, DataCite, the papers that Semantic Scholar lists as citing Glebsky (2023), and the web. Not searched: MathSciNet, Google Scholar, the papers citing Holt--Rees.
 
 **Status of the checking.** Three agents read the proof and found no mistake, two of them without knowing of each other's verdict; afterwards only wording was changed, as listed in the proof. No human mathematician has read it. The proof is `gem-weakly-sofic-by-cover-sofic-is-weakly-sofic-pf`, its review is in `research-reviews/`.
