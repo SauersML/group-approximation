@@ -134,13 +134,12 @@ theorem subsingleton_of_lower {x₀ : X}
     congrArg cls (Subtype.ext (h3 _ τ hτ))
   have hc : Good (m + 2) x₀ (ContinuousMap.const (Simp (m + 2)) x₀) := fun _ _ ↦ rfl
   have key : ∀ a : HomotopyGroup.Pi (m + 2) X x₀, a = ⟦loopOf _ hc⟧ := fun a ↦ by
-    induction a using Quotient.inductionOn with
-    | h f =>
-      obtain ⟨σ, hσ, rfl⟩ := exists_loopOf f
-      have h6 : L σ = L (ContinuousMap.const (Simp (m + 2)) x₀) :=
-        eq_of_face_eq (m := m + 1) hz hL fun p ↦ ContinuousMap.ext fun u ↦
-          hσ.face p u (used_le_top u)
-      exact Additive.ofMul.injective ((h5 σ hσ).symm.trans (h6.trans (h5 _ hc)))
+    obtain ⟨f, rfl⟩ := Quotient.exists_rep a
+    obtain ⟨σ, hσ, rfl⟩ := exists_loopOf f
+    have h6 : L σ = L (ContinuousMap.const (Simp (m + 2)) x₀) :=
+      eq_of_face_eq (m := m + 1) hz hL fun p ↦ ContinuousMap.ext fun u ↦
+        hσ.face p u (used_le_top u)
+    exact Additive.ofMul.injective ((h5 σ hσ).symm.trans (h6.trans (h5 _ hc)))
   exact ⟨fun a b ↦ (key a).trans (key b).symm⟩
 
 /-- **A simply connected space without homology in positive degrees has trivial homotopy.** -/

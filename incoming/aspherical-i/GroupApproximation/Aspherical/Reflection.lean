@@ -500,10 +500,13 @@ theorem weaklyContractible_model [TopologicalSpace Z] (h : IsLift r E) (c : C) (
     · show |y (r b)| < 1
       rw [y0 b hb, abs_zero]
       exact zero_lt_one
-  · exact (continuous_fst.comp continuous_snd).prodMk (continuous_pi fun j =>
-      ((continuous_const.sub continuous_fst).mul
-        ((continuous_apply j).comp (continuous_snd.comp continuous_snd))).add
-          (continuous_fst.mul continuous_const))
+  · refine (continuous_fst.comp continuous_snd).prodMk (continuous_pi fun j => ?_)
+    have h1 : Continuous fun q : ℝ × Z × (J → ℝ) => 1 - q.1 := continuous_const.sub continuous_fst
+    have h2 : Continuous fun q : ℝ × Z × (J → ℝ) => q.2.2 j :=
+      (continuous_apply j : Continuous fun a : J → ℝ => a j).comp
+        (continuous_snd.comp continuous_snd)
+    have h3 : Continuous fun q : ℝ × Z × (J → ℝ) => q.1 * y j := continuous_fst.mul continuous_const
+    exact (h1.mul h2).add h3
   · rintro ⟨t, x, z⟩ ⟨ht, hp1, hp2, hp3⟩
     have ht0 : (0 : ℝ) ≤ t := ht.1
     have ht1 : (0 : ℝ) ≤ 1 - t := sub_nonneg.2 ht.2

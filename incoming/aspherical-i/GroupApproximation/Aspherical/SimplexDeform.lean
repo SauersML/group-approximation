@@ -26,7 +26,7 @@ def SpheresContract (x₀ : X) (k : ℕ) : Prop :=
 /-- Continue a homotopy after the time `T` for one unit of time, so that at the end the points on
 at most `n` vertices are at `x₀`.  On the boundary nothing moves any more. -/
 theorem exists_finish (hk : n ≤ k ∨ SpheresContract x₀ k) (F : C(Simp k × ℝ, X)) (T : ℝ)
-    (hF : ∀ z j, used z ≤ n → z j = 0 → F (z, T) = x₀) :
+    (hF : ∀ (z : Simp k) (j : Fin (k + 1)), used z ≤ n → z j = 0 → F (z, T) = x₀) :
     ∃ H : C(Simp k × ℝ, X), (∀ z t, t ≤ T → H (z, t) = F (z, t)) ∧
       (∀ z t, T + 1 ≤ t → H (z, t) = H (z, T + 1)) ∧
       (∀ z, used z ≤ n → H (z, T + 1) = x₀) ∧
@@ -119,7 +119,8 @@ theorem exists_next (hS : ∀ j < n, SpheresContract x₀ j) (L : Level n x₀ k
     have hFb' : ∀ j z t, z j = 0 → 0 ≤ t → F (z, t) = L.H (face j σ) (del j z, t) := hFb
     have hT : ((k + 1 : ℕ) : ℝ) = (k : ℝ) + 1 := Nat.cast_succ k
     have hT0 : (0 : ℝ) ≤ (k : ℝ) + 1 := by positivity
-    have hFT : ∀ z j, used z ≤ n → z j = 0 → F (z, (k : ℝ) + 1) = x₀ := fun z j hz hj ↦
+    have hFT : ∀ (z : Simp (k + 1)) (j : Fin (k + 2)), used z ≤ n → z j = 0 →
+        F (z, (k : ℝ) + 1) = x₀ := fun z j hz hj ↦
       (hFb' j z _ hj hT0).trans (L.good _ _ ((used_del hj).trans_le hz))
     obtain ⟨H, h1, h2, h3, h4⟩ :=
       exists_finish ((Nat.lt_or_ge (k + 1) n).symm.imp id (hS (k + 1))) F ((k : ℝ) + 1) hFT

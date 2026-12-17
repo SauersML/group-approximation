@@ -251,7 +251,8 @@ theorem spheresContract (x₀ : X) (k : ℕ) [Subsingleton (HomotopyGroup.Pi k X
   have hg : Good k x₀ u := fun z hz ↦ by
     obtain ⟨j, hj⟩ := exists_zero hz
     exact hu z j hj
-  have h1 : (⟦loopOf u hg⟧ : HomotopyGroup.Pi k X x₀) = ⟦GenLoop.const⟧ := Subsingleton.elim _ _
+  have h1 : (⟦loopOf u hg⟧ : HomotopyGroup.Pi k X x₀) = ⟦GenLoop.const⟧ :=
+    Subsingleton.elim (α := HomotopyGroup.Pi k X x₀) _ _
   have h2 : GenLoop.Homotopic (loopOf u hg) GenLoop.const := Quotient.exact h1
   obtain ⟨F⟩ := h2
   have hFb : ∀ s t, t ∈ Cube.boundary (Fin k) → F (s, t) = x₀ := fun s t ht ↦
@@ -275,7 +276,8 @@ theorem spheresContract (x₀ : X) (k : ℕ) [Subsingleton (HomotopyGroup.Pi k X
   have hN : ∀ s t, hP.lift F' hF (s, toSimp k t) = F (s, t) := fun s t ↦
     DFunLike.congr_fun (hP.lift_comp F' hF) (s, t)
   refine ⟨(hP.lift F' hF).comp ⟨fun p ↦ (Set.projIcc (0 : ℝ) 1 zero_le_one p.2, p.1),
-    (continuous_projIcc.comp continuous_snd).prodMk continuous_fst⟩,
+    ((continuous_projIcc (h := (zero_le_one : (0 : ℝ) ≤ 1))).comp continuous_snd).prodMk
+      continuous_fst⟩,
     fun z s hs ↦ ?_, fun z s hs ↦ ?_, fun z j s hj ↦ ?_⟩
   all_goals
     obtain ⟨t, rfl⟩ := toSimp_surjective z
@@ -356,10 +358,9 @@ theorem val_big_top (t : Cub (m + 1)) (v w : unitInterval) : val (big t v w) (m 
 
 theorem val_update_lt (t : Cub (m + 1)) (v : unitInterval) {j : ℕ} (h : j < m) :
     val (Function.update t (Fin.last m) v) j = val t j := by
-  rw [val_of_lt _ (by omega : j < m + 1), val_of_lt _ (by omega : j < m + 1)]
-  refine congrArg Subtype.val (Function.update_of_ne (fun h1 ↦ ?_) v t)
-  have h2 : j = m := congrArg Fin.val h1
-  omega
+  have h1 : (⟨j, by omega⟩ : Fin (m + 1)) ≠ Fin.last m := fun h2 ↦ h.ne (congrArg Fin.val h2)
+  rw [val_of_lt _ (by omega : j < m + 1), val_of_lt _ (by omega : j < m + 1),
+    Function.update_of_ne h1]
 
 theorem val_update_last (t : Cub (m + 1)) (v : unitInterval) :
     val (Function.update t (Fin.last m) v) m = v := by
@@ -369,7 +370,8 @@ theorem val_update_last (t : Cub (m + 1)) (v : unitInterval) :
 /-- The projection of the line onto the unit interval. -/
 noncomputable def clip (x : ℝ) : unitInterval := Set.projIcc (0 : ℝ) 1 zero_le_one x
 
-theorem continuous_clip : Continuous clip := continuous_projIcc
+theorem continuous_clip : Continuous clip :=
+  continuous_projIcc (h := (zero_le_one : (0 : ℝ) ≤ 1))
 
 theorem clip_coe (u : unitInterval) : clip u = u := Set.projIcc_val _ u
 

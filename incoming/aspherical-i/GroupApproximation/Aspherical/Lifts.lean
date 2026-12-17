@@ -255,7 +255,8 @@ theorem exists_retraction_closedBall (ι : Type) [Fintype ι] :
     ∃ ρ : (ι → ℝ) → (ι → ℝ), Continuous ρ ∧ (∀ z, ρ z ∈ closedBall (0 : ι → ℝ) 1) ∧
       ∀ z ∈ closedBall (0 : ι → ℝ) 1, ρ z = z := by
   refine ⟨fun z i => max (-1) (min 1 (z i)), continuous_pi fun i =>
-    continuous_const.max (continuous_const.min (continuous_apply i)), fun z => ?_, fun z hz => ?_⟩
+    continuous_const.max (continuous_const.min
+      (continuous_apply i : Continuous fun a : ι → ℝ => a i)), fun z => ?_, fun z hz => ?_⟩
   · refine mem_closedBall_zero_iff.2 ((norm_le_iff_abs zero_le_one).2 fun i => abs_le.2 ⟨?_, ?_⟩)
     · exact le_max_left _ _
     · exact max_le (by norm_num) (min_le_left _ _)
@@ -285,8 +286,10 @@ theorem IsPathConnected.exists_extension {X : Type*} [TopologicalSpace X] {A : S
     · exact (le_norm_iff_abs zero_lt_one).2 ⟨i, he.ge⟩
   obtain ⟨γ, hγ⟩ := hA.joinedIn _ (hf (hs (-1) (by norm_num))) _ (hf (hs 1 (by norm_num)))
   refine ⟨fun z => γ (projIcc 0 1 zero_le_one ((z i + 1) / 2)), ?_, fun z _ => hγ _, fun z hz => ?_⟩
-  · exact (γ.continuous.comp (continuous_projIcc.comp
-      (((continuous_apply i).add continuous_const).div_const 2))).continuousOn
+  · have h1 : Continuous fun z : ι → ℝ => (z i + 1) / 2 :=
+      ((continuous_apply i : Continuous fun a : ι → ℝ => a i).add continuous_const).div_const 2
+    have h2 : Continuous fun e : ℝ => projIcc (0 : ℝ) 1 zero_le_one e := continuous_projIcc
+    exact (γ.continuous.comp (h2.comp h1)).continuousOn
   · have h1 : |z i| = 1 := by
       have h2 := mem_sphere_zero_iff_norm.1 hz
       refine le_antisymm ((norm_le_iff_abs zero_le_one).1 h2.le i) ?_

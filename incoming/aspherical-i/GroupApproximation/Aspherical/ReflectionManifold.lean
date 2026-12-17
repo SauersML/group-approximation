@@ -192,8 +192,10 @@ theorem up_down {y₀ : J → ℝ} {p : (s → ℝ) × O} (hp : p ∈ c.bigDomai
 
 theorem continuous_fold :
     Continuous fun p : (s → ℝ) × O => ((fun r => excess (p.1 r), p.2) : (s → ℝ) × O) :=
-  (continuous_pi fun r => continuous_excess.comp ((continuous_apply r).comp continuous_fst)).prodMk
-    continuous_snd
+  have h1 : Continuous fun p : (s → ℝ) × O => fun r => excess (p.1 r) :=
+    continuous_pi fun r => continuous_excess.comp
+      ((continuous_apply r : Continuous fun a : s → ℝ => a r).comp continuous_fst)
+  h1.prodMk continuous_snd
 
 theorem continuousOn_down (y₀ : J → ℝ) : ContinuousOn (c.down y₀) c.bigDomain := by
   have h1 : ContinuousOn (fun p => (c.down y₀ p).1) c.bigDomain :=
@@ -201,8 +203,9 @@ theorem continuousOn_down (y₀ : J → ℝ) : ContinuousOn (c.down y₀) c.bigD
   have h2 : ContinuousOn (fun p => (c.down y₀ p).2) c.bigDomain := by
     refine continuousOn_pi.2 fun j => ?_
     by_cases hj : j ∈ s
-    · exact (continuous_clamp.comp ((continuous_apply (⟨j, hj⟩ : s)).comp
-        continuous_fst)).continuousOn.congr fun p _ => c.down_of_mem y₀ p hj
+    · have h3 : Continuous fun p : (s → ℝ) × O => clamp (p.1 ⟨j, hj⟩) := continuous_clamp.comp
+        ((continuous_apply _ : Continuous fun a : s → ℝ => a ⟨j, hj⟩).comp continuous_fst)
+      exact h3.continuousOn.congr fun p _ => c.down_of_mem y₀ p hj
     · have h3 : Continuous fun _ : (s → ℝ) × O => y₀ j := continuous_const
       exact h3.continuousOn.congr fun p _ => c.down_of_notMem y₀ p hj
   exact h1.prodMk h2
@@ -245,8 +248,11 @@ theorem exists_chart [Finite J] (m₀ : Reflected F) (h₀ : m₀.1.1 ∈ c.sour
         {m | m.1.1 ∈ c.source ∧ ∀ j, j ∉ s → 0 < m₀.1.2 j * m.1.2 j} :=
       c.continuousOn_toFun.comp hfst.continuousOn fun m hm => hm.1
     refine ContinuousOn.prodMk (continuousOn_pi.2 fun r => ?_) (continuous_snd.comp_continuousOn h1)
-    exact (hsnd r).continuousOn.mul (continuousOn_const.add
-      ((continuous_apply r).comp_continuousOn (continuous_fst.comp_continuousOn h1)))
+    have h2 : ContinuousOn (fun m : Reflected F => (c.toFun m.1.1).1 r)
+        {m | m.1.1 ∈ c.source ∧ ∀ j, j ∉ s → 0 < m₀.1.2 j * m.1.2 j} :=
+      (continuous_apply r : Continuous fun a : s → ℝ => a r).comp_continuousOn
+        (continuous_fst.comp_continuousOn h1)
+    exact (hsnd r).continuousOn.mul (continuousOn_const.add h2)
   · rw [IsInducing.subtypeVal.continuousOn_iff]
     exact (c.continuousOn_down m₀.1.2).congr fun p hp => hg p hp
   · have h1 : {m : Reflected F | m.1.1 ∈ c.source ∧ ∀ j, j ∉ s → 0 < m₀.1.2 j * m.1.2 j} =
@@ -306,7 +312,7 @@ theorem isClosed_reflected (hF : ∀ j, IsClosed (F j)) : IsClosed (Reflected F)
   rw [h1]
   refine isClosed_iInter fun j => ?_
   have h2 : Continuous fun m : W × (J → ℝ) => |m.2 j| :=
-    ((continuous_apply j).comp continuous_snd).abs
+    ((continuous_apply j : Continuous fun a : J → ℝ => a j).comp continuous_snd).abs
   exact (((hF j).preimage continuous_fst).inter (isClosed_le h2 continuous_const)).union
     (isClosed_eq h2 continuous_const)
 

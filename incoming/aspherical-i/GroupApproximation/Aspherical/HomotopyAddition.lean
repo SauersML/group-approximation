@@ -69,194 +69,272 @@ theorem alt_row_eq_zero (r : S → A) (T : ℕ → ℕ → S) {N k : ℕ} (hk : 
         rw [h2, one_smul]
     _ = 0 := by rw [mul_smul, h1, smul_zero]
 
+/-! ### Some simple sequences -/
+
+/-- `s` at the places `i` and `i + 1`, else `e`. -/
+def pair (e : S) (i : ℕ) (s : S) (p : ℕ) : S := if p = i ∨ p = i + 1 then s else e
+
+/-- `s` at the place `i + 1` and `t` at the place `i + 3`, else `e`. -/
+def gap (e : S) (i : ℕ) (s t : S) (p : ℕ) : S :=
+  if p = i + 3 then t else if p = i + 1 then s else e
+
+/-- `a`, `c`, `b` at the places `i`, `i + 1`, `i + 2`, else `e`. -/
+def triple (e : S) (i : ℕ) (a c b : S) (p : ℕ) : S :=
+  if p = i + 2 then b else if p = i then a else if p = i + 1 then c else e
+
+theorem gap_low (e : S) (i : ℕ) (s t : S) (p : ℕ) (hp : p < i + 1) : gap e i s t p = e := by
+  unfold gap
+  rw [if_neg (by omega : ¬ p = i + 3), if_neg (by omega : ¬ p = i + 1)]
+
+theorem alt_const {r : S → A} {e : S} (he : r e = 0) (N : ℕ) : alt r N (fun _ ↦ e) = 0 :=
+  Finset.sum_eq_zero fun p _ ↦ by rw [he, smul_zero]
+
+theorem alt_pair {r : S → A} {e : S} (he : r e = 0) {i N : ℕ} (hi : i + 2 ≤ N) (s : S) :
+    alt r N (pair e i s) = 0 := by
+  have h1 : alt r N (pair e i s) =
+      (-1 : ℤ) ^ i • r (pair e i s i) + (-1 : ℤ) ^ (i + 1) • r (pair e i s (i + 1)) := by
+    refine Finset.sum_eq_add_of_mem i (i + 1) (Finset.mem_range.2 (by omega))
+      (Finset.mem_range.2 (by omega)) (by omega) fun c _ hc ↦ ?_
+    have h2 : pair e i s c = e := if_neg (by omega)
+    change (-1 : ℤ) ^ c • r (pair e i s c) = 0
+    rw [h2, he, smul_zero]
+  have h2 : pair e i s i = s := if_pos (Or.inl rfl)
+  have h3 : pair e i s (i + 1) = s := if_pos (Or.inr rfl)
+  have h4 : (-1 : ℤ) ^ i + (-1 : ℤ) ^ (i + 1) = 0 := by ring
+  rw [h1, h2, h3, ← add_smul, h4, zero_smul]
+
+/-! ### The first table -/
+
+/-- The table that treats three faces `a`, `c`, `b`. -/
+def tableA (e : S) (i : ℕ) (a c b t : S) (p q : ℕ) : S :=
+  if p = i then (if q = i + 2 then a else if q = i + 4 then t else e)
+  else if p = i + 1 then
+    (if q = i + 2 then c else if q = i + 3 then b else if q = i + 4 then t else e)
+  else if p = i + 2 then (if q = i + 3 then b else e) else e
+
+section
+
+variable (e : S) (i : ℕ) (a c b t : S)
+
+theorem rowA_zero :
+    row (tableA e i a c b t) i = gap e i a t := by
+  funext p
+  dsimp only [row, tableA, gap]
+  split_ifs <;> first | rfl | (exfalso; omega)
+
+theorem rowA_one (p : ℕ) (hp : p < i + 1) : row (tableA e i a c b t) (i + 1) p = e := by
+  dsimp only [row, tableA]
+  split_ifs <;> first | rfl | (exfalso; omega)
+
+theorem rowA_two :
+    row (tableA e i a c b t) (i + 2) = triple e i a c b := by
+  funext p
+  dsimp only [row, tableA, triple]
+  split_ifs <;> first | rfl | (exfalso; omega)
+
+theorem rowA_three :
+    row (tableA e i a c b t) (i + 3) = pair e (i + 1) b := by
+  funext p
+  dsimp only [row, tableA, pair]
+  split_ifs <;> first | rfl | (exfalso; omega)
+
+theorem rowA_four :
+    row (tableA e i a c b t) (i + 4) = pair e i t := by
+  funext p
+  dsimp only [row, tableA, pair]
+  split_ifs <;> first | rfl | (exfalso; omega)
+
+theorem rowA_else {j : ℕ} (hj : j < i ∨ i + 4 < j) :
+    row (tableA e i a c b t) j = fun _ ↦ e := by
+  funext p
+  dsimp only [row, tableA]
+  split_ifs <;> first | rfl | (exfalso; omega)
+
+end
+
+/-! ### The second table -/
+
+/-- The table that treats a general sequence `x`. -/
+def tableB (e : S) (i : ℕ) (x : ℕ → S) (z : S) (bar : S → S) (p q : ℕ) : S :=
+  if p = i then (if q = i + 1 ∨ q = i + 2 then x i else e)
+  else if p = i + 1 then (if i + 2 ≤ q then x (q - 1) else e)
+  else if p = i + 2 then (if q = i + 3 then z else e)
+  else if p = i + 3 then (if i + 4 ≤ q then bar (x (q - 1)) else e) else e
+
+section
+
+variable (e : S) (i : ℕ) (x : ℕ → S) (z : S) (bar : S → S)
+
+theorem rowB_zero :
+    row (tableB e i x z bar) i = pair e i (x i) := by
+  funext p
+  dsimp only [row, tableB, pair]
+  split_ifs <;> first | rfl | (exfalso; omega)
+
+theorem rowB_one (h0 : ∀ p, p < i → x p = e) : row (tableB e i x z bar) (i + 1) = x := by
+  funext p
+  rcases lt_trichotomy p i with hp | hp | hp
+  · rw [h0 p hp]
+    dsimp only [row, tableB]
+    split_ifs <;> first | rfl | (exfalso; omega)
+  · rw [hp]
+    dsimp only [row, tableB]
+    split_ifs <;> first | rfl | (exfalso; omega)
+  · dsimp only [row, tableB]
+    split_ifs <;> first | rfl | (exfalso; omega)
+
+theorem rowB_two :
+    row (tableB e i x z bar) (i + 2) = triple e i (x i) (x (i + 1)) z := by
+  funext p
+  dsimp only [row, tableB, triple]
+  split_ifs <;> first | rfl | (exfalso; omega)
+
+theorem rowB_three (p : ℕ) (hp : p < i + 1) : row (tableB e i x z bar) (i + 3) p = e := by
+  dsimp only [row, tableB]
+  split_ifs <;> first | rfl | (exfalso; omega)
+
+theorem rowB_big {j : ℕ} (hj : i + 4 ≤ j) :
+    row (tableB e i x z bar) j = gap e i (x (j - 1)) (bar (x (j - 1))) := by
+  funext p
+  dsimp only [row, tableB, gap]
+  split_ifs <;> first | rfl | (exfalso; omega)
+
+theorem rowB_small {j : ℕ} (hj : j < i) :
+    row (tableB e i x z bar) j = fun _ ↦ e := by
+  funext p
+  dsimp only [row, tableB]
+  split_ifs <;> first | rfl | (exfalso; omega)
+
+end
+
+/-! ### The induction -/
+
+/-- The rules for the simplices of dimension `m + 1` that are constant on the boundary: `e` is the
+constant one, and `R x` says that `x 0, …, x (m + 2)` are the faces of a simplex. -/
+structure Rules (m : ℕ) (e : S) (r : S → A) (R : (ℕ → S) → Prop) : Prop where
+  base : r e = 0
+  horn : ∀ (k : ℕ) (x : ℕ → S), k ≤ m + 2 → ∃ y, R fun p ↦ if p = k then y else x p
+  fill : ∀ (T : ℕ → ℕ → S) (k : ℕ), k ≤ m + 3 →
+    (∀ j, j ≤ m + 3 → j ≠ k → R (row T j)) → R (row T k)
+  deg : ∀ (i : ℕ) (s : S), i ≤ m + 1 → R (pair e i s)
+  three : ∀ x, R x → (∀ p, p < m → x p = e) → r (x (m + 1)) = r (x m) + r (x (m + 2))
+
+variable {m i : ℕ} {e : S} {r : S → A} {R : (ℕ → S) → Prop}
+
+theorem Rules.const (h : Rules m e r R) : R fun _ ↦ e := by
+  have h1 : pair e 0 e = fun _ ↦ e := funext fun _ ↦ ite_self _
+  have h2 := h.deg 0 e (Nat.zero_le _)
+  rwa [h1] at h2
+
+/-- Only the last three faces are not constant. -/
+theorem Rules.alt_last (h : Rules m e r R) {x : ℕ → S} (hR : R x) (h0 : ∀ p, p < m → x p = e) :
+    alt r (m + 3) x = 0 := by
+  have h1 : alt r m x = 0 := Finset.sum_eq_zero fun p hp ↦ by
+    rw [h0 p (Finset.mem_range.1 hp), h.base, smul_zero]
+  have h2 : (-1 : ℤ) ^ (m + 1) = -(-1 : ℤ) ^ m := by ring
+  have h3 : (-1 : ℤ) ^ (m + 2) = (-1 : ℤ) ^ m := by ring
+  rw [alt_succ, alt_succ, alt_succ, h1, h.three x hR h0, h2, h3, neg_smul, smul_add]
+  generalize (-1 : ℤ) ^ m • r (x m) = a
+  generalize (-1 : ℤ) ^ m • r (x (m + 2)) = b
+  abel
+
+/-- Only the faces `i`, `i + 1` and `i + 2` are not constant. -/
+theorem Rules.alt_triple (h : Rules m e r R) (hi : i + 1 ≤ m)
+    (P : ∀ x, R x → (∀ p, p < i + 1 → x p = e) → alt r (m + 3) x = 0) {bar : S → S}
+    (hbar : ∀ s, R (gap e i s (bar s))) {a c b : S} (hT : R (triple e i a c b)) :
+    alt r (m + 3) (triple e i a c b) = 0 := by
+  have h1 : R (row (tableA e i a c b (bar a)) (i + 1)) := by
+    refine h.fill _ (i + 1) (by omega) fun j _ hjk ↦ ?_
+    rcases (by omega : j = i ∨ j = i + 2 ∨ j = i + 3 ∨ j = i + 4 ∨ (j < i ∨ i + 4 < j)) with
+      hj | hj | hj | hj | hj
+    · rw [hj, rowA_zero]
+      exact hbar a
+    · rw [hj, rowA_two]
+      exact hT
+    · rw [hj, rowA_three]
+      exact h.deg (i + 1) b (by omega)
+    · rw [hj, rowA_four]
+      exact h.deg i (bar a) (by omega)
+    · rw [rowA_else e i a c b (bar a) hj]
+      exact h.const
+  rw [← rowA_two e i a c b (bar a)]
+  refine alt_row_eq_zero r (tableA e i a c b (bar a)) (by omega) fun j _ hjk ↦ ?_
+  rcases (by omega : j = i ∨ j = i + 1 ∨ j = i + 3 ∨ j = i + 4 ∨ (j < i ∨ i + 4 < j)) with
+    hj | hj | hj | hj | hj
+  · rw [hj, rowA_zero]
+    exact P _ (hbar a) (gap_low e i a (bar a))
+  · rw [hj]
+    exact P _ h1 (rowA_one e i a c b (bar a))
+  · rw [hj, rowA_three]
+    exact alt_pair h.base (by omega) b
+  · rw [hj, rowA_four]
+    exact alt_pair h.base (by omega) (bar a)
+  · rw [rowA_else e i a c b (bar a) hj]
+    exact alt_const h.base _
+
+/-- From sequences that are constant before `i + 1` to those that are constant before `i`. -/
+theorem Rules.alt_step (h : Rules m e r R) (hi : i + 1 ≤ m)
+    (P : ∀ x, R x → (∀ p, p < i + 1 → x p = e) → alt r (m + 3) x = 0) {bar : S → S}
+    (hbar : ∀ s, R (gap e i s (bar s))) {x : ℕ → S} (hR : R x) (h0 : ∀ p, p < i → x p = e) :
+    alt r (m + 3) x = 0 := by
+  obtain ⟨z, hz⟩ : ∃ z, R (triple e i (x i) (x (i + 1)) z) :=
+    h.horn (i + 2) (fun p ↦ if p = i then x i else if p = i + 1 then x (i + 1) else e) (by omega)
+  have h2 : row (tableB e i x z bar) (i + 1) = x := rowB_one e i x z bar h0
+  have h3 : R (row (tableB e i x z bar) (i + 3)) := by
+    refine h.fill _ (i + 3) (by omega) fun j _ hjk ↦ ?_
+    rcases (by omega : j = i ∨ j = i + 1 ∨ j = i + 2 ∨ i + 4 ≤ j ∨ j < i) with
+      hj | hj | hj | hj | hj
+    · rw [hj, rowB_zero]
+      exact h.deg i (x i) (by omega)
+    · rw [hj, h2]
+      exact hR
+    · rw [hj, rowB_two]
+      exact hz
+    · rw [rowB_big e i x z bar hj]
+      exact hbar (x (j - 1))
+    · rw [rowB_small e i x z bar hj]
+      exact h.const
+  have h4 : alt r (m + 3) (row (tableB e i x z bar) (i + 1)) = 0 := by
+    refine alt_row_eq_zero r (tableB e i x z bar) (by omega) fun j _ hjk ↦ ?_
+    rcases (by omega : j = i ∨ j = i + 2 ∨ j = i + 3 ∨ i + 4 ≤ j ∨ j < i) with
+      hj | hj | hj | hj | hj
+    · rw [hj, rowB_zero]
+      exact alt_pair h.base (by omega) (x i)
+    · rw [hj, rowB_two]
+      exact h.alt_triple hi P hbar hz
+    · rw [hj]
+      exact P _ h3 (rowB_three e i x z bar)
+    · rw [rowB_big e i x z bar hj]
+      exact P _ (hbar (x (j - 1))) (gap_low e i _ _)
+    · rw [rowB_small e i x z bar hj]
+      exact alt_const h.base _
+  rwa [h2] at h4
+
 /-- **The combinatorial part of the homotopy addition theorem.**  `S` stands for the simplices of
 dimension `m + 1` that are constant on the boundary, `e` for the constant one, and `R x` says that
 `x 0, …, x (m + 2)` are the faces of a simplex.  The hypotheses say: horns can be filled, in two
 dimensions; degenerate simplices exist; and the sum rule holds when only the last three faces are
-not constant. -/
-theorem alt_eq_zero {m : ℕ} {e : S} {r : S → A} {R : (ℕ → S) → Prop} (he : r e = 0)
+not constant.  The proof is downward induction on the number of constant faces at the beginning. -/
+theorem alt_eq_zero (he : r e = 0)
     (horn : ∀ (k : ℕ) (x : ℕ → S), k ≤ m + 2 → ∃ y, R fun p ↦ if p = k then y else x p)
     (fill : ∀ (T : ℕ → ℕ → S) (k : ℕ), k ≤ m + 3 →
       (∀ j, j ≤ m + 3 → j ≠ k → R (row T j)) → R (row T k))
     (deg : ∀ (i : ℕ) (s : S), i ≤ m + 1 → R fun p ↦ if p = i ∨ p = i + 1 then s else e)
     (three : ∀ x, R x → (∀ p, p < m → x p = e) → r (x (m + 1)) = r (x m) + r (x (m + 2)))
     {x : ℕ → S} (hx : R x) : alt r (m + 3) x = 0 := by
-  have hRe : R fun _ ↦ e := by simpa using deg 0 e (Nat.zero_le _)
-  have alt_e : alt r (m + 3) (fun _ ↦ e) = 0 :=
-    Finset.sum_eq_zero fun p _ ↦ by rw [he, smul_zero]
-  have alt_deg : ∀ (i : ℕ) (s : S), i ≤ m + 1 →
-      alt r (m + 3) (fun p ↦ if p = i ∨ p = i + 1 then s else e) = 0 := by
-    intro i s hi
-    have h1 : alt r (m + 3) (fun p ↦ if p = i ∨ p = i + 1 then s else e) =
-        (-1 : ℤ) ^ i • r (if i = i ∨ i = i + 1 then s else e) +
-          (-1 : ℤ) ^ (i + 1) • r (if i + 1 = i ∨ i + 1 = i + 1 then s else e) := by
-      refine Finset.sum_eq_add_of_mem i (i + 1) (Finset.mem_range.2 (by omega))
-        (Finset.mem_range.2 (by omega)) (by omega) fun c _ hc ↦ ?_
-      change (-1 : ℤ) ^ c • r (if c = i ∨ c = i + 1 then s else e) = 0
-      rw [if_neg (by omega : ¬ (c = i ∨ c = i + 1)), he, smul_zero]
-    have h2 : (-1 : ℤ) ^ i + (-1 : ℤ) ^ (i + 1) = 0 := by ring
-    rw [h1, if_pos (Or.inl rfl), if_pos (Or.inr rfl), ← add_smul, h2, zero_smul]
-  -- Downward induction on the number `i` of constant faces at the beginning.
+  have h : Rules m e r R := ⟨he, horn, fill, deg, three⟩
   have main : ∀ d i, i + d = m → ∀ x, R x → (∀ p, p < i → x p = e) → alt r (m + 3) x = 0 := by
     intro d
     induction d with
     | zero =>
       intro i hi x hR h0
-      have him : i = m := by omega
-      have h1 : alt r m x = 0 := Finset.sum_eq_zero fun p hp ↦ by
-        rw [h0 p (by have := Finset.mem_range.1 hp; omega), he, smul_zero]
-      have h2 : (-1 : ℤ) ^ (m + 1) = -(-1 : ℤ) ^ m := by ring
-      have h3 : (-1 : ℤ) ^ (m + 2) = (-1 : ℤ) ^ m := by ring
-      rw [alt_succ, alt_succ, alt_succ, h1, three x hR (fun p hp ↦ h0 p (by omega)), h2, h3,
-        neg_smul, smul_add]
-      generalize (-1 : ℤ) ^ m • r (x m) = a
-      generalize (-1 : ℤ) ^ m • r (x (m + 2)) = b
-      abel
+      exact h.alt_last hR fun p hp ↦ h0 p (by omega)
     | succ d ih =>
       intro i hi x hR h0
-      have P := ih (i + 1) (by omega)
-      have hbar : ∀ s : S, ∃ s' : S,
-          R fun p ↦ if p = i + 3 then s' else if p = i + 1 then s else e :=
-        fun s ↦ horn (i + 3) (fun p ↦ if p = i + 1 then s else e) (by omega)
-      choose bar hR' using hbar
-      have hbar0 : ∀ s : S, ∀ p, p < i + 1 →
-          (if p = i + 3 then bar s else if p = i + 1 then s else e) = e := fun s p hp ↦ by
-        rw [if_neg (by omega : ¬ p = i + 3), if_neg (by omega : ¬ p = i + 1)]
-      -- First the case of three faces, at `i`, `i + 1` and `i + 2`.
-      have tri : ∀ a c b : S,
-          R (fun p ↦ if p = i + 2 then b else if p = i then a else if p = i + 1 then c else e) →
-          alt r (m + 3)
-            (fun p ↦ if p = i + 2 then b else if p = i then a else if p = i + 1 then c else e) =
-              0 := by
-        intro a c b hT
-        let T : ℕ → ℕ → S := fun p q ↦
-          if p = i ∧ q = i + 2 then a else if p = i ∧ q = i + 4 then bar a else
-          if p = i + 1 ∧ q = i + 2 then c else if p = i + 1 ∧ q = i + 3 then b else
-          if p = i + 1 ∧ q = i + 4 then bar a else if p = i + 2 ∧ q = i + 3 then b else e
-        have h1 : row T i = fun p ↦ if p = i + 3 then bar a else if p = i + 1 then a else e := by
-          funext p
-          dsimp only [row, T]
-          split_ifs <;> first | rfl | (exfalso; omega)
-        have h2 : ∀ p, p < i + 1 → row T (i + 1) p = e := by
-          intro p hp
-          dsimp only [row, T]
-          split_ifs <;> first | rfl | (exfalso; omega)
-        have h3 : row T (i + 2) =
-            fun p ↦ if p = i + 2 then b else if p = i then a else if p = i + 1 then c else e := by
-          funext p
-          dsimp only [row, T]
-          split_ifs <;> first | rfl | (exfalso; omega)
-        have h4 : row T (i + 3) = fun p ↦ if p = i + 1 ∨ p = i + 1 + 1 then b else e := by
-          funext p
-          dsimp only [row, T]
-          split_ifs <;> first | rfl | (exfalso; omega)
-        have h5 : row T (i + 4) = fun p ↦ if p = i ∨ p = i + 1 then bar a else e := by
-          funext p
-          dsimp only [row, T]
-          split_ifs <;> first | rfl | (exfalso; omega)
-        have h6 : ∀ j, j < i ∨ i + 4 < j → row T j = fun _ ↦ e := by
-          intro j hj
-          funext p
-          dsimp only [row, T]
-          split_ifs <;> first | rfl | (exfalso; omega)
-        have hR1 : R (row T (i + 1)) := by
-          refine fill T (i + 1) (by omega) fun j _ hjk ↦ ?_
-          rcases (by omega : j = i ∨ j = i + 2 ∨ j = i + 3 ∨ j = i + 4 ∨ (j < i ∨ i + 4 < j)) with
-            h | h | h | h | h
-          · rw [h, h1]
-            exact hR' a
-          · rw [h, h3]
-            exact hT
-          · rw [h, h4]
-            exact deg (i + 1) b (by omega)
-          · rw [h, h5]
-            exact deg i (bar a) (by omega)
-          · rw [h6 j h]
-            exact hRe
-        rw [← h3]
-        refine alt_row_eq_zero r T (by omega) fun j _ hjk ↦ ?_
-        rcases (by omega : j = i ∨ j = i + 1 ∨ j = i + 3 ∨ j = i + 4 ∨ (j < i ∨ i + 4 < j)) with
-          h | h | h | h | h
-        · rw [h, h1]
-          exact P _ (hR' a) (hbar0 a)
-        · rw [h]
-          exact P _ hR1 h2
-        · rw [h, h4]
-          exact alt_deg (i + 1) b (by omega)
-        · rw [h, h5]
-          exact alt_deg i (bar a) (by omega)
-        · rw [h6 j h]
-          exact alt_e
-      -- Now the general case.
-      obtain ⟨z, hz⟩ := horn (i + 2)
-        (fun p ↦ if p = i then x i else if p = i + 1 then x (i + 1) else e) (by omega)
-      let T : ℕ → ℕ → S := fun p q ↦
-        if p = i ∧ q = i + 1 then x i else if p = i ∧ q = i + 2 then x i else
-        if p = i + 1 ∧ i + 2 ≤ q then x (q - 1) else if p = i + 2 ∧ q = i + 3 then z else
-        if p = i + 3 ∧ i + 4 ≤ q then bar (x (q - 1)) else e
-      have h1 : row T i = fun p ↦ if p = i ∨ p = i + 1 then x i else e := by
-        funext p
-        dsimp only [row, T]
-        split_ifs <;> first | rfl | (exfalso; omega)
-      have h2 : row T (i + 1) = x := by
-        funext p
-        rcases lt_trichotomy p i with hp | hp | hp
-        · rw [h0 p hp]
-          dsimp only [row, T]
-          split_ifs <;> first | rfl | (exfalso; omega)
-        · rw [hp]
-          dsimp only [row, T]
-          split_ifs <;> first | rfl | (exfalso; omega)
-        · dsimp only [row, T]
-          split_ifs <;> first | rfl | (exfalso; omega)
-      have h3 : row T (i + 2) = fun p ↦
-          if p = i + 2 then z else if p = i then x i else if p = i + 1 then x (i + 1) else e := by
-        funext p
-        dsimp only [row, T]
-        split_ifs <;> first | rfl | (exfalso; omega)
-      have h4 : ∀ p, p < i + 1 → row T (i + 3) p = e := by
-        intro p hp
-        dsimp only [row, T]
-        split_ifs <;> first | rfl | (exfalso; omega)
-      have h5 : ∀ j, i + 4 ≤ j → row T j =
-          fun p ↦ if p = i + 3 then bar (x (j - 1)) else if p = i + 1 then x (j - 1) else e := by
-        intro j hj
-        funext p
-        dsimp only [row, T]
-        split_ifs <;> first | rfl | (exfalso; omega)
-      have h6 : ∀ j, j < i → row T j = fun _ ↦ e := by
-        intro j hj
-        funext p
-        dsimp only [row, T]
-        split_ifs <;> first | rfl | (exfalso; omega)
-      have hR3 : R (row T (i + 3)) := by
-        refine fill T (i + 3) (by omega) fun j _ hjk ↦ ?_
-        rcases (by omega : j = i ∨ j = i + 1 ∨ j = i + 2 ∨ i + 4 ≤ j ∨ j < i) with
-          h | h | h | h | h
-        · rw [h, h1]
-          exact deg i (x i) (by omega)
-        · rw [h, h2]
-          exact hR
-        · rw [h, h3]
-          exact hz
-        · rw [h5 j h]
-          exact hR' (x (j - 1))
-        · rw [h6 j h]
-          exact hRe
-      rw [← h2]
-      refine alt_row_eq_zero r T (by omega) fun j _ hjk ↦ ?_
-      rcases (by omega : j = i ∨ j = i + 2 ∨ j = i + 3 ∨ i + 4 ≤ j ∨ j < i) with
-        h | h | h | h | h
-      · rw [h, h1]
-        exact alt_deg i (x i) (by omega)
-      · rw [h, h3]
-        exact tri (x i) (x (i + 1)) z hz
-      · rw [h]
-        exact P _ hR3 h4
-      · rw [h5 j h]
-        exact P _ (hR' (x (j - 1))) (hbar0 (x (j - 1)))
-      · rw [h6 j h]
-        exact alt_e
+      have hbar : ∀ s : S, ∃ t : S, R (gap e i s t) := fun s ↦
+        h.horn (i + 3) (fun p ↦ if p = i + 1 then s else e) (by omega)
+      choose bar hbar' using hbar
+      exact h.alt_step (by omega) (ih (i + 1) (by omega)) hbar' hR h0
   exact main m 0 (Nat.zero_add m) x hx fun p hp ↦ absurd hp (Nat.not_lt_zero p)
 
 end Tables
@@ -397,7 +475,8 @@ theorem exists_degenerate {i : ℕ} (hi : i ≤ m + 1) {σ : C(Simp (m + 1), X)}
 
 /-- The class of a simplex that is constant on the boundary, in additive notation. -/
 noncomputable def cls (s : {σ : C(Simp n, X) // Good n x₀ σ}) :
-    Additive (HomotopyGroup.Pi n X x₀) := Additive.ofMul ⟦loopOf s.1 s.2⟧
+    Additive (HomotopyGroup.Pi n X x₀) :=
+  Additive.ofMul (α := HomotopyGroup.Pi n X x₀) ⟦loopOf s.1 s.2⟧
 
 /-- The simplices `x 0, …, x (n + 1)` are the faces of one simplex. -/
 abbrev IsFaces (x : ℕ → {σ : C(Simp n, X) // Good n x₀ σ}) : Prop :=
@@ -417,7 +496,7 @@ theorem homotopy_addition {W : C(Simp (m + 3), X)} (hW : Good (m + 2) x₀ W) :
   have key : alt cls (m + 1 + 3) x = 0 := by
     refine alt_eq_zero (m := m + 1) (e := e) (R := IsFaces) ?_ ?_ ?_ ?_ ?_ hR
     · have h : loopOf e.1 e.2 = GenLoop.const := GenLoop.ext _ _ fun _ ↦ rfl
-      exact congrArg (fun f ↦ Additive.ofMul (⟦f⟧ : HomotopyGroup.Pi (m + 2) X x₀)) h
+      exact congrArg (fun f ↦ Additive.ofMul (α := HomotopyGroup.Pi (m + 2) X x₀) ⟦f⟧) h
     · intro k y hk
       obtain ⟨W', h1, h2⟩ := exists_good_horn (m := m + 1) (x₀ := x₀) ⟨k, by omega⟩
         (fun j ↦ (y j).1) (fun j _ ↦ (y j).2)
