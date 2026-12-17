@@ -8,7 +8,7 @@ distinct_from:
   growth-is-the-price-of-moving-everything-to-infinity: "That finds the critical power for each growth degree. This finds all moment conditions that are possible, and settles exponential growth."
 ---
 
-**Status, 2026-12-16.** Proved in `integral-test-for-random-primitives-proof`. Statement and proof were written by an AI agent. Another AI agent, who had no part in this page, redid every step by hand and found no gap. No human expert has checked it.
+**Status, 2026-12-16.** Proved in `integral-test-for-random-primitives-proof`. Statement and proof were written by an AI agent. Another AI agent, who had no part in this page, redid every step by hand and found no gap. The table of exact cases was added after that; it only collects statements of the pages it names. No human expert has checked it.
 
 **In one sentence.** A random object with invariant law that trivializes a class which is not trivial for a fixed invariant reason must have a tail of at least `1/t`; and in many cases one integral decides exactly which moments it can have.
 
@@ -64,6 +64,24 @@ Compare this with forms that are not random: on the universal covering of `M` th
 
 **3. Net charge in the hyperbolic plane.** Let `ψ` be a random continuous complex function on the hyperbolic plane whose law is invariant under a cocompact lattice `Γ` without torsion that preserves the orientation, with no zeros on the edges of a `Γ`-invariant triangulation. If the number of zeros in a triangle, counted with sign, is integrable, and its mean, summed over the orbits of triangles, is not 0, then the change `θ` of the argument along some edge has `P(|θ| > t) >= ε/t` for infinitely many `t`, and `|θ| / log(2 + |θ|)` is not integrable for some edge.
 
+## Where the test is exact
+
+*Exact* means: some primitive satisfies `φ(|h_i|)` integrable for all `i` and all test functions with `I_β(φ) < ∞`, and none does for a test function with `I_β(φ) = ∞`. The critical power is `1 - β`.
+
+| class | critical power | `β` | actions with such a primitive | page |
+|---|---|---|---|---|
+| mass in a group of growth degree `d >= 2` | `1 - 1/d` | `1/d` | every free action | Theorem 3 |
+| mass in a group of exponential growth | 1 | 0 | every free action | Theorem 3 |
+| central extension of a virtually nilpotent group, distortion exponent `D >= 2` | `1/D` | `1 - 1/D` | every free action | Theorem 4 |
+| `Z^d`, every class of degree `k` that is not 0, `2 <= k <= d` | `1 - 1/k` | `1/k` | one action; every free action if `k = d` (Theorem 3), or if `k = 2` and the class is integral (Theorem 4) | duality (sizes `a_i = i`, `Q = d`, `w = k`) |
+| Heisenberg group of dimension 3, lines in direction `x` | 1/3 | 2/3 | every free action | Theorem 4 with `D = 3`; one action also by duality |
+| Heisenberg group of dimension 3 times `Z`, lines in direction `x` | 3/5 | 2/5 | one action | duality |
+| Engel group, lines in direction `x_2` | 5/8 | 3/8 | one action | duality |
+| Engel group, lines in direction `x_1` | 5/9 | 4/9 | one action | duality |
+| surface group of genus at least 2, every class of degree 2 that is not 0 | 1 | 0 | one action | classes in `H^2`, part 4 |
+
+*Duality* is `size-duality-decides-the-critical-exponent`: the test is exact whenever large cells of two complementary dimensions have sizes that add up to the growth degree. *Classes in `H^2`* is `which-classes-in-h2-split-in-lp`: it gives a splitting with the tail `C/m`, and for such a tail `φ(|h|)` is integrable if `I_0(φ) < ∞`. In degree 2 `integrable-two-cocycles-split-below-the-dehn-bound` treats every free action of a group of polynomial growth and all integrable cocycles at once, but only powers: all `p < 1/D`, where `D` is an exponent for the filling of closed paths.
+
 ## The border
 
 - *The tail `1/t` cannot be improved for all groups:* Theorem 3 for exponential growth. If `t P(|h| > t)` tended to infinity for its solution, there would be a concave `φ` with `I_0(φ) < ∞` for which `φ(|h_s|)` is not integrable for some `s`.
@@ -83,6 +101,6 @@ Compare this with forms that are not random: on the universal covering of `M` th
 
 ## Attempts
 
-- *Is the test always exact for amenable groups?* That is: if `Φ_c(ℓ)` is comparable to `ℓ^D`, is there over every free action a primitive with `φ(|h_i|)` integrable for all `φ` with `I_β(φ) < ∞`, `β = 1 - 1/D`? Theorem 3 is the highest degree for polynomial growth, Theorem 4 is degree 2 for nilpotent groups. The middle degrees are open.
+- *Is the test always exact for amenable groups?* That is: if `Φ_c(ℓ)` is comparable to `ℓ^D`, is there over every free action a primitive with `φ(|h_i|)` integrable for all `φ` with `I_β(φ) < ∞`, `β = 1 - 1/D`? The table above has all cases that we know. Open are, for groups of polynomial growth: every free action in the degrees between 2 and the highest one; groups without dilations; and classes for which the sizes of complementary cells do not add up to the growth degree. For the Heisenberg groups of dimension 5 and more the numbers are expected but not proved, see the page on duality.
 - *Intermediate growth.* The construction of Theorem 3 works if the sum over `j` of `2^j φ(V(2^j)) / V(2^j)` is finite, `V` the volume of balls. For growth between polynomial and exponential this is stronger than `I_0(φ) < ∞`. Which of the two is right is open.
 - *The first form of part 1 of Theorem 2* was for amenable groups only: the filling function grows faster than every linear function, so some `φ` with `φ(t)/t -> 0` is excluded. Cutting the primitive at its own level sets, in place of a chosen set in the group, removes amenability and gives one `φ` for all groups.
