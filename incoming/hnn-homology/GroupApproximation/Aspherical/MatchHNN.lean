@@ -39,7 +39,6 @@ theorem isZero_trivial_of_pt {Q : Type} [Group Q] (n : ℕ) (h : IsZero (groupHo
     (augment Q Pt) ?_ h
   · change (single Pt.pt (1 : ℤ) : Pt →₀ ℤ) = permRho Q Pt g (single Pt.pt 1)
     rw [permRho_single]
-    rfl
   · refine Rep.hom_ext (Representation.IntertwiningMap.ext (LinearMap.ext_ring ?_))
     change (augment Q Pt).hom (single Pt.pt 1 : Pt →₀ ℤ) = (1 : ℤ)
     rw [augment, permLin_single]
@@ -258,20 +257,23 @@ def resMap {m : ℕ} (h1 : θ (p : G) = Multiplicative.ofAdd 1) (hp : ∀ a : A,
       (permLin (M := perm Q (Cov φ θ)) (secondFun φ θ)
         (secondFun_smul φ θ Q)).hom
         ((edgeRes φ Q h1 hp).f.hom (single g 1 : _ →₀ ℤ))
-    have hf : ∀ c : Cov φ θ, (vertRes φ Q h1).f.hom (single c 1 : _ →₀ ℤ) =
-        (single (covT φ θ p 1 c) 1 - single c 1 : Cov φ θ →₀ ℤ) :=
+    let F : (Cov φ θ →₀ ℤ) →+ (Cov φ θ →₀ ℤ) :=
+      AddMonoidHom.mk' (fun x ↦ (vertRes φ Q h1).f.hom x) fun x y ↦ map_add (vertRes φ Q h1).f.hom x y
+    have hf : ∀ c : Cov φ θ, F (single c 1) = single (covT φ θ p 1 c) 1 - single c 1 :=
       coverComplex_f_single (Q := Q) (vertCover φ h1) (covT_smul φ Q) (covQ_smul φ Q)
     have he : (edgeRes φ Q h1 hp).f.hom (single g 1 : _ →₀ ℤ) =
         (single (g * ofA φ p ^ (1 : ℤ)) 1 - single g 1 : HNNExtension G A B φ →₀ ℤ) :=
       coverComplex_f_single (Q := Q) (edgeCover φ h1 hp) (edgeT_smul φ Q) (edgeQ_smul φ Q) g
     have h0 : (QuotientGroup.mk (g * HNNExtension.t⁻¹) : Cov φ θ) = low φ θ p g 0 :=
       congrArg (QuotientGroup.mk : _ → Cov φ θ) (by simp)
-    have hsum : (vertRes φ Q h1).f.hom (∑ i ∈ Finset.range m, single (low φ θ p g i) 1 : _ →₀ ℤ) =
-        (single (low φ θ p g m) 1 - single (low φ θ p g 0) 1 : Cov φ θ →₀ ℤ) := by
+    have hsum : F (∑ i ∈ Finset.range m, single (low φ θ p g i) 1) =
+        single (low φ θ p g m) 1 - single (low φ θ p g 0) 1 := by
       rw [map_sum, ← Finset.sum_range_sub fun i ↦ (single (low φ θ p g i) 1 : Cov φ θ →₀ ℤ)]
       exact Finset.sum_congr rfl fun i _ ↦ by rw [hf, covT_low]
-    rw [permLin_single, he, map_sub, permLin_single, permLin_single, firstFun,
-      map_sub, hf, hsum, secondFun, secondFun, low_eq φ h1 hm, h0]
+    rw [permLin_single, he, map_sub, permLin_single, permLin_single, firstFun]
+    change F (single (QuotientGroup.mk g) 1 - ∑ i ∈ Finset.range m, single (low φ θ p g i) 1) =
+      (secondFun φ θ (g * ofA φ p ^ (1 : ℤ)) - secondFun φ θ g : Cov φ θ →₀ ℤ)
+    rw [map_sub, hf, hsum, secondFun, secondFun, low_eq φ h1 hm, h0]
     change _ = (single (QuotientGroup.mk (g * ofA φ p ^ (1 : ℤ))) 1 - single (low φ θ p g m) 1) -
       (single (QuotientGroup.mk g) 1 - single (low φ θ p g 0) 1 : Cov φ θ →₀ ℤ)
     change (single (QuotientGroup.mk (g * ofA φ p ^ (1 : ℤ))) 1 - single (QuotientGroup.mk g) 1) -
@@ -284,14 +286,16 @@ def resMap {m : ℕ} (h1 : θ (p : G) = Multiplicative.ofAdd 1) (hp : ∀ a : A,
       (edgeMap (G := Q) (src := src φ) (tgt := tgt φ) (fun q e ↦ src_smul φ q e)
         fun q e ↦ tgt_smul φ q e).hom
         ((edgeRes φ Q h1 hp).g.hom (single g 1 : _ →₀ ℤ))
-    have hf : ∀ c : Cov φ θ, (vertRes φ Q h1).g.hom (single c 1 : _ →₀ ℤ) =
-        (single (covQ φ θ c) 1 : Vert φ →₀ ℤ) :=
+    let F : (Cov φ θ →₀ ℤ) →+ (Vert φ →₀ ℤ) :=
+      AddMonoidHom.mk' (fun x ↦ (vertRes φ Q h1).g.hom x) fun x y ↦ map_add (vertRes φ Q h1).g.hom x y
+    have hf : ∀ c : Cov φ θ, F (single c 1) = single (covQ φ θ c) 1 :=
       coverComplex_g_single (Q := Q) (vertCover φ h1) (covT_smul φ Q) (covQ_smul φ Q)
     have he : (edgeRes φ Q h1 hp).g.hom (single g 1 : _ →₀ ℤ) =
         (single (QuotientGroup.mk g) 1 : Edge φ →₀ ℤ) :=
       coverComplex_g_single (Q := Q) (edgeCover φ h1 hp) (edgeT_smul φ Q) (edgeQ_smul φ Q) g
-    rw [permLin_single, he, secondFun, map_sub, hf, hf, edgeMap, permLin_single]
-    rfl
+    rw [permLin_single, he, secondFun, edgeMap, permLin_single]
+    exact (map_sub F (single (QuotientGroup.mk g) 1) (single (QuotientGroup.mk (g * HNNExtension.t⁻¹)) 1)).trans
+      (congrArg₂ (fun x y : Vert φ →₀ ℤ ↦ x - y) (hf _) (hf _))
 
 end Map
 
