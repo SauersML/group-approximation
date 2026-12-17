@@ -1,2 +1,2 @@
-# fm-bieri, 2026-12-16 17:45: Bieri centre: a group of type FP_infinity is finitely generated
+# fm-bieri, 2026-12-16 18:02: Bieri centre: a group of type FP_infinity is finitely generated
 GroupApproximation.BieriCentre.FiniteGen BieriCentre.ker_fg BieriCentre.IsFPInfinity.fg

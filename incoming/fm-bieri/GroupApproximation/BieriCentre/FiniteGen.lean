@@ -151,8 +151,9 @@ theorem IsFPInfinity.fg {G : Type} [Group G] (h : IsFPInfinity G) : Group.FG G :
   -- a generator of the kernel has its support in `H`, so it dies in `ℤ[G/H]`
   obtain ⟨q, hq1⟩ := exists_quot_hom H
   have hqm : ∀ x : MonoidAlgebra ℤ G,
-      q x = x.coeff.mapDomain (fun g => (g : G ⧸ H)) :=
-    hom_eq_mapDomain (fun g => (g : G ⧸ H)) (fun x => q x) (fun x y => map_add q x y) hq1
+      q x = x.coeff.mapDomain (fun g : G => (g : G ⧸ H)) :=
+    hom_eq_mapDomain (fun g : G => (g : G ⧸ H)) (fun x => q x)
+      (fun x y => map_add q x y) hq1
   have hker : LinearMap.ker f ≤ LinearMap.ker q := by
     rw [← hE, Submodule.span_le]
     intro x hx
@@ -160,13 +161,13 @@ theorem IsFPInfinity.fg {G : Type} [Group G] (h : IsFPInfinity G) : Group.FG G :
       rw [← hE]
       exact Submodule.subset_span hx
     have hx0 : aug G x.coeff = 0 := (hfa x).symm.trans (LinearMap.mem_ker.1 hx1)
-    have h1 : x.coeff.mapDomain (fun g => (g : G ⧸ H)) =
-        x.coeff.mapDomain (fun _ => ((1 : G) : G ⧸ H)) := by
+    have h1 : x.coeff.mapDomain (fun g : G => (g : G ⧸ H)) =
+        x.coeff.mapDomain (fun _ : G => ((1 : G) : G ⧸ H)) := by
       refine Finsupp.mapDomain_congr fun g hg => ?_
       refine QuotientGroup.eq.2 ?_
       rw [mul_one]
       exact inv_mem (hTH g (hT x (Finset.mem_coe.1 hx) g hg))
-    have h2 : x.coeff.mapDomain (fun g => (g : G ⧸ H)) = 0 := by
+    have h2 : x.coeff.mapDomain (fun g : G => (g : G ⧸ H)) = 0 := by
       rw [h1, mapDomain_point, hx0, Finsupp.single_zero]
     exact SetLike.mem_coe.2 (LinearMap.mem_ker.2 ((hqm x).trans h2))
   -- so every element lies in `H`
