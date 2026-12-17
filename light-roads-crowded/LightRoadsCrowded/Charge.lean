@@ -55,6 +55,7 @@ theorem sum_mul_one_sub_le_one (s : Finset ℤ) (F : ℤ → ℝ) (h0 : ∀ j �
         rw [h3 j hj]
       have h6 : F a * ∏ j ∈ s, (1 - F j) ≤ F a := mul_le_of_le_one_right ha0 g2
       have h7 : 0 ≤ F a * ∏ j ∈ s, (1 - F j) := mul_nonneg ha0 g1
+      have h9 : F a * ∏ j ∈ s, (1 - F j) ≤ ∏ j ∈ s, (1 - F j) := mul_le_of_le_one_left g1 ha1
       have h8 : (1 - F a) * ∏ j ∈ s, (1 - F j) = ∏ j ∈ s, (1 - F j) - F a * ∏ j ∈ s, (1 - F j) := by ring
       have h4 := mul_le_mul_of_nonneg_left g3 ha0
       rw [Finset.prod_insert ha, Finset.sum_insert ha, Finset.sum_insert ha, h2, h5, h8]

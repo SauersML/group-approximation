@@ -26,7 +26,7 @@ namespace LightRoadNetworks
 variable {d : ℕ}
 
 /-- The constant for one window. -/
-def windowConst (d B₀ : ℕ) : ℕ :=
+noncomputable def windowConst (d B₀ : ℕ) : ℕ :=
   8 * countConst d * (2 * overlap d) * (2 * B₀ + 2 * d + 2) *
     (2 * Besicovitch.multiplicity (EuclideanSpace ℝ (Fin d)))
 

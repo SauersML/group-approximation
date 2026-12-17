@@ -384,8 +384,10 @@ theorem sum_type_le (hd : 3 ≤ d) (hW : IsWindow P N k G Q) {φ H S : ℝ}
   have hsum := sum_integral_le (μ := (μH[1] : Measure (EuclideanSpace ℝ (Fin d))).restrict G) Q (fun x ↦ x.1)
     (placeFun N k G p) (fun x _ ↦ placeFun_measurable hW) (fun x hx ↦ placeFun_nonneg (hp x hx).nonneg)
     (fun x hx ↦ placeFun_le_one hW hx (hp x hx).nonneg (hp x hx).le_one) hE hzero hm hover hb hhigh
-  rw [Finset.sum_congr rfl fun x hx ↦ placeFun_integral hW hx, measureReal_restrict_apply hE,
-    inter_eq_left.2 hEG] at hsum
+  have hint : ∑ x ∈ Q, ∫ z, placeFun N k G p x z ∂(μH[1] : Measure (EuclideanSpace ℝ (Fin d))).restrict G =
+      ∑ x ∈ Q, 2 ^ (x.1 - k) / 2 * ∑ v ∈ placeNet N k x, p x v :=
+    Finset.sum_congr rfl fun x hx ↦ placeFun_integral hW hx
+  rw [hint, measureReal_restrict_apply hE, inter_eq_left.2 hEG] at hsum
   exact hsum
 
 end

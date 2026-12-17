@@ -96,7 +96,7 @@ theorem card_le_overlap (hN : IsNet P N) (j : ℤ) (z : EuclideanSpace ℝ (Fin 
   have hD : (0 : ℝ) < 2 ^ j := zpow_pos (by norm_num) _
   have hinj : Set.InjOn (fun x : ℤ × EuclideanSpace ℝ (Fin d) ↦ x.2) (u : Set (ℤ × EuclideanSpace ℝ (Fin d))) := by
     intro x hx y hy hxy
-    exact Prod.ext ((hu x hx).1.trans (hu y hy).1.symm) hxy
+    exact Prod.ext ((hu x (Finset.mem_coe.1 hx)).1.trans (hu y (Finset.mem_coe.1 hy)).1.symm) hxy
   have h1 := card_le_of_separated (u.image fun x ↦ x.2) z (r := 2 ^ j) (R := 17 * 2 ^ j) hD (by linarith)
     (fun y hy ↦ by
       obtain ⟨x, hx, rfl⟩ := Finset.mem_image.1 hy
@@ -177,8 +177,8 @@ theorem exists_paying_set (hd : 1 ≤ d) (hN : IsNet P N) (hK : IsCompact K) (hK
     ENNReal.mul_ne_top (ENNReal.mul_ne_top (by norm_num) (ENNReal.natCast_ne_top _)) ha
   -- everything as real numbers
   have h1 := ENNReal.toReal_mono (hBf _ hGl) f5
-  rw [ENNReal.toReal_add (hBf _ hG'l) hEl, ENNReal.toReal_mul, ENNReal.toReal_mul, ENNReal.toReal_mul,
-    ENNReal.toReal_natCast, ENNReal.toReal_ofNat] at h1
+  rw [ENNReal.toReal_add (hBf _ hG'l) hEl] at h1
+  simp only [ENNReal.toReal_mul, ENNReal.toReal_natCast, ENNReal.toReal_ofNat] at h1
   have h2 : (μH[1] G).toReal ≤ netLength N l + η := by
     have h3 := ENNReal.toReal_mono (ENNReal.add_ne_top.2 ⟨hfin l, ENNReal.ofReal_ne_top⟩) g4.le
     rwa [ENNReal.toReal_add (hfin l) ENNReal.ofReal_ne_top, ENNReal.toReal_ofReal hη.le] at h3
@@ -242,7 +242,8 @@ theorem sum_netCount_le (hd : 1 ≤ d) (hN : IsNet P N) (hK : IsCompact K) (hKc 
   have hB : (0 : ℝ) ≤ 4 * overlap d * Besicovitch.multiplicity (EuclideanSpace ℝ (Fin d)) := by positivity
   have h1 : ∑ x ∈ F, (netCount N (x.1 - k) x : ℝ) * 2 ^ (x.1 - k) =
       ∑ j ∈ F.image fun x ↦ x.1, ∑ x ∈ F with x.1 = j, (netCount N (x.1 - k) x : ℝ) * 2 ^ (x.1 - k) :=
-    (Finset.sum_fiberwise_of_maps_to (fun x hx ↦ Finset.mem_image_of_mem _ hx) _).symm
+    (Finset.sum_fiberwise_of_maps_to (s := F) (t := F.image fun x ↦ x.1) (g := fun x ↦ x.1)
+      (fun x hx ↦ Finset.mem_image_of_mem _ hx) fun x ↦ (netCount N (x.1 - k) x : ℝ) * 2 ^ (x.1 - k)).symm
   have h2 : ∀ j ∈ F.image fun x ↦ x.1, ∑ x ∈ F with x.1 = j, (netCount N (x.1 - k) x : ℝ) * 2 ^ (x.1 - k) ≤
       4 * overlap d * Besicovitch.multiplicity (EuclideanSpace ℝ (Fin d)) *
         (netLength N (j - k) - netLength N (j - k + (k + 7 : ℕ))) := by
