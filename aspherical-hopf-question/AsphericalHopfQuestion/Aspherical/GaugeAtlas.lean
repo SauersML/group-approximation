@@ -5,7 +5,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import Mathlib
-public import AsphericalHopfQuestion.Soft
 public import AsphericalHopfQuestion.Aspherical.WallAspherical
 
 /-!
@@ -60,16 +59,6 @@ def comap (A : GaugeAtlas X G ι) (f : C(Y, X)) : GaugeAtlas Y G ι where
   isOpen i := (A.isOpen i).preimage f.continuous
   covers y := A.covers (f y)
   compat i j y hi hj := (f.continuous.tendsto y).eventually (A.compat i j (f y) hi hj)
-
-/-- The same functions, seen in another group. -/
-def push (A : GaugeAtlas X G ι) (φ : G →* H) : GaugeAtlas X H ι where
-  U := A.U
-  k i x := φ (A.k i x)
-  isOpen := A.isOpen
-  covers := A.covers
-  compat i j x hi hj := by
-    filter_upwards [A.compat i j x hi hj] with y hy
-    rw [← map_inv, ← map_inv, ← map_mul, ← map_mul, hy]
 
 /-! ## The transport -/
 

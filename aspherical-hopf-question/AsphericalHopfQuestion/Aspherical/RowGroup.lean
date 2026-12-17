@@ -5,7 +5,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import Mathlib
-public import AsphericalHopfQuestion.Soft
 public import AsphericalHopfQuestion.Aspherical.FreeAction
 public import AsphericalHopfQuestion.Aspherical.MatchHNN
 public import AsphericalHopfQuestion.Aspherical.RowDef

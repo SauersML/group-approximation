@@ -1,0 +1,429 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: >-
+    A closed aspherical manifold whose fundamental group is not Hopfian (Problems 1.2 and 2.11 of
+    C. Neofytidis on self-maps of aspherical manifolds)
+  description: >-
+    C. Neofytidis asked in 2017 (arXiv:1712.03582, Problem 1.2) whether every self-map of non-zero degree
+    of a closed oriented aspherical manifold is a homotopy equivalence or homotopic to a non-trivial
+    covering, and in 2022 (arXiv:2211.06803, Problem 2.11) whether the fundamental group of every
+    aspherical manifold is Hopfian. The case of degree one or minus one is Problem 5.26 of R. Kirby's list
+    (1995), printed there with Hopf's name, for aspherical manifolds. This package answers the three
+    questions: no. In every dimension from 630 on there are a closed connected orientable aspherical
+    topological manifold M and a map from M to M that is the identity on the top homology group, onto on
+    the fundamental group and not injective there. So the fundamental group is not Hopfian, and the map is
+    neither a homotopy equivalence nor homotopic to a covering. The five compared theorems state the
+    manifold with its map, the group, and the three answers. The proof assumes no published theorem. Idea:
+    in a group with a map onto the integers there is a row of copies of Baumslag's one-relator group of
+    1969, such that killing the commutator subgroup of one copy kills all later copies and leaves an
+    infinite cyclic quotient of the copy itself. The group is realized by a finite aspherical complex, the
+    complex by a compact aspherical manifold with corners made from tori, and the shift of the row by a
+    homeomorphism that keeps every face. A neighbourhood of a subcomplex is exchanged for the rest of a
+    circle times a sphere, which kills the commutator subgroup; then the homeomorphism becomes a self-map
+    that forgets a loop. Davis' reflection trick makes the manifold closed. The number 630 comes from a graph
+    with 314 vertices and is not claimed to be the best one. Nothing is said about smooth manifolds. For
+    all closed manifolds, not aspherical ones, A. Henriksson answered Hopf's question before us
+    (26 November 2026). The formal proof uses Mathlib and Lean's three standard axioms only. AI agents,
+    directed by Sauers, found the argument and wrote the Lean proof and all text, this abstract included.
+    No human expert has reviewed this work.
+  authors: [Sauers]
+  responsible_maintainers: [SauersML]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.GT, math.GR, math.AT]
+  msc2020: ["57N65", "57M07", "55M25", "20F65", "20F34"]
+
+sources:
+  - title: A closed aspherical manifold with a self-map of degree one that is onto and not injective on the fundamental group
+    type: original-proof
+    relationship: other
+    contributors:
+      - name: AI agents
+        role: >-
+          found the argument, wrote the Lean proof, the metadata and all text, under the author's
+          direction
+    note: >-
+      The Lean proof was first committed to the public repository SauersML/group-approximation on
+      17 December 2026: at 11:32 UTC for a map that is not injective, in every sufficiently large dimension, and
+      at 11:44 UTC for every dimension from 630 on, with a map that is also onto. On the same day
+      two AI agents that had no part in the proof searched for an earlier answer and for earlier work on
+      the steps: arXiv, zbMATH, Crossref, the DataCite register, HAL, GitHub, public lists of results found
+      with AI, the papers that cite the ones below, and about fifty web searches. No earlier answer was
+      found; the two newest papers on the question, of 11 November and 8 December 2026, treat it as open.
+      Not seen: MathSciNet, Google Scholar, Zenodo's own search, the text of Hausmann's paper of 1987, and
+      MathOverflow, which could not be opened. A search can miss work, and this is not a certification of
+      priority. The same repository has a written proof, not formalized, for smooth manifolds in every
+      dimension from 4 on (first committed on 16 December 2026, 21:24 UTC). Another theorem
+      there, also in Lean, has closed smooth manifolds, not aspherical, in every dimension from 10 on, with a
+      self-map of degree one that is not injective on the fundamental group.
+
+  - title: >-
+      On a problem of Hopf for circle bundles over aspherical manifolds with hyperbolic fundamental groups
+    authors: [Christoforos Neofytidis]
+    year: 2017
+    type: paper
+    id: https://arxiv.org/abs/1712.03582
+    location: "Problem 1.2, the same in versions 1 and 3 (Algebr. Geom. Topol. 23, 2023, 3205-3220)"
+    relationship: background
+    note: >-
+      "(Strong version of Hopf's problem for aspherical manifolds). Is every non-zero degree self-map of a
+      closed oriented aspherical manifold either a homotopy equivalence or homotopic to a non-trivial
+      covering?" Version 1 says after Theorem 1.3: "it is conjectured that the fundamental group of every
+      aspherical manifold is Hopfian"; version 3, the final one, says in Section 2: "It is a long-standing
+      question (motivated by Problem 1.1) whether the fundamental group of every closed aspherical manifold is
+      Hopfian", and in Remark 1.6, for all finite covers, that this "is conjectured to be true". Both refer to
+      B. H. Neumann (1953) for a discussion.
+
+  - title: Geometric structures in topology, geometry, global analysis and dynamics
+    authors: [Christoforos Neofytidis]
+    year: 2022
+    type: paper
+    id: https://arxiv.org/abs/2211.06803
+    location: "Problems 2.11 and 2.12"
+    relationship: background
+    note: >-
+      Problem 2.11: "Is the fundamental group of any aspherical manifold Hopfian?" Problem 2.12: "Is every
+      self-map of an aspherical manifold either a homotopy equivalence (when the degree is ±1) or homotopic
+      to a non-trivial covering?" In this paper "all manifolds are assumed to be closed, oriented and
+      connected". It says that Problem 2.11 has the answer yes in dimension at most 3.
+
+  - title: On π1-injectivity of self-maps in low dimensions
+    authors: [Christoforos Neofytidis]
+    year: 2025
+    type: paper
+    id: https://arxiv.org/abs/2512.07238
+    location: "version 2 (11 November 2026), Theorem 1.3, Problem 1.7 and Remark 5.8"
+    relationship: background
+    note: >-
+      Problem 1.7 repeats Problem 1.2 of 2017. After Theorem 1.8: "no example of a closed aspherical manifold
+      with non-Hopfian fundamental group is known." Theorem 1.3 has injectivity on the fundamental group for
+      geometric 4-manifolds, with a list of exceptions. Printed in manuscripta math. 178 (2026),
+      https://doi.org/10.1007/s00229-026-01763-x. Not used in the proof.
+
+  - title: Are all fundamental groups of aspherical closed smooth manifolds Hopfian?
+    authors: [Sergei Ivanov]
+    year: 2010
+    type: other
+    id: https://mathoverflow.net/questions/20827
+    location: "MathOverflow, question 20827, April 2010"
+    relationship: background
+    note: >-
+      The question for the group, for smooth manifolds. It is not answered here, because the manifolds of
+      this package are topological. I. Agol, answering it on 20 May 2010, proposed a reflection trick of
+      Davis for a map of degree greater than 1. The page could not be opened; both are known to us
+      second-hand.
+
+  - title: Problems in low-dimensional topology
+    authors: [Robion Kirby]
+    year: 1995
+    type: book
+    location: "Problem 5.26, page 277"
+    relationship: background
+    note: >-
+      "Given a closed, orientable M^m, is every map f : M → M of degree ±1 a homotopy equivalence?" The
+      list credits the question to Hopf. It does not mention aspherical manifolds.
+
+  - title: Geometric Hopfian and non-Hopfian situations
+    authors: [Jean-Claude Hausmann]
+    year: 1987
+    type: paper
+    location: "Geometry and Topology (Athens, Ga., 1985), Lecture Notes in Pure and Appl. Math. 105, Dekker, 157-166"
+    relationship: background
+    note: >-
+      Splits Hopf's question into a part on the fundamental group and a part on homology, and has
+      self-maps of other degrees that are not injective on the fundamental group. The text was not seen; known
+      through Kirby's list and the review Zbl 0607.57015.
+
+  - title: On geomorphisms with a fixed target and Hopf problems
+    authors: [Jean-Claude Hausmann]
+    year: 2026
+    type: paper
+    id: https://arxiv.org/abs/2612.12762
+    location: "version 1 (8 December 2026), Remark 9.7"
+    relationship: background
+    note: >-
+      Calls Hopf's question open. Has self-maps of every degree except 1 and -1 that are not injective on the
+      fundamental group; none of the manifolds is said to be aspherical. Not used in the proof.
+
+  - title: Degree-one self-maps of closed manifolds from one-sided inverses
+    authors: [Adam Henriksson]
+    year: 2026
+    type: paper
+    id: https://doi.org/10.5281/zenodo.24571309
+    location: "26 November 2026, Theorem 1"
+    relationship: background
+    note: >-
+      The first answer to Hopf's question for all closed manifolds that we know: for every n from 10 on a
+      closed smooth manifold with a self-map of degree one that is an isomorphism on the fundamental group and
+      not a homotopy equivalence. These manifolds are not aspherical. The preprint says that it is an
+      AI-generated draft and needs independent review. Not used in the proof.
+
+  - title: Groups generated by reflections and aspherical manifolds not covered by Euclidean space
+    authors: [Michael W. Davis]
+    year: 1983
+    type: paper
+    location: "Ann. of Math. 117 (1983), 293-324"
+    relationship: background
+    note: >-
+      The reflection trick: a compact aspherical manifold with suitable faces, reflected in them, gives a
+      closed aspherical manifold. The package proves the form that it needs. Not opened; known through
+      Davis' later papers.
+
+  - title: Examples of Poincaré duality groups
+    authors: [Geoffrey Mess]
+    year: 1990
+    type: paper
+    location: "Proc. Amer. Math. Soc. 110 (1990), 1145-1146"
+    relationship: background
+    note: >-
+      Closed aspherical manifolds whose group is not residually finite, in every dimension from 4 on, by the
+      reflection trick. Such a group can contain a group that is not Hopfian; this alone does not make it
+      non-Hopfian. Not opened; known through M. W. Davis, Exotic aspherical manifolds (2002), Theorem 13.1. Not
+      used in the proof.
+
+  - title: Some two-generator one-relator non-Hopfian groups
+    authors: [Gilbert Baumslag, Donald Solitar]
+    year: 1962
+    type: paper
+    location: "Bull. Amer. Math. Soc. 68 (1962), 199-201"
+    relationship: background
+    note: >-
+      Groups with a finite aspherical complex that are not Hopfian. Thickening the complex gives compact
+      aspherical manifolds with boundary and such a group. Not opened; not used in the proof.
+
+  - title: A non-cyclic one-relator group all of whose finite quotients are cyclic
+    authors: [Gilbert Baumslag]
+    year: 1969
+    type: paper
+    location: "J. Austral. Math. Soc. 10 (1969), 497-498"
+    relationship: background
+    note: >-
+      The group A of the proof, with generators x, y and the relation that y₁ = x y x⁻¹ conjugates y to y²;
+      also called the Baumslag-Gersten group. Not opened; the package proves what it needs.
+
+  - title: Morse theory and finiteness properties of groups
+    authors: [Mladen Bestvina, Noel Brady]
+    year: 1997
+    type: paper
+    location: "Invent. Math. 129 (1997), 445-470"
+    relationship: background
+    note: >-
+      Kernels of maps to the integers in groups made from flag complexes, and their homology. The group of
+      the manifold with corners is such a kernel, with a second group acting on the flag complex. The package
+      proves what it needs. Known to us through later papers.
+
+  - title: Uncountably many groups of type FP
+    authors: [Ian J. Leary]
+    year: 2015
+    type: paper
+    id: https://arxiv.org/abs/1512.06609
+    location: "version 4 (26 April 2018), Theorems 16.5 and 18.1"
+    relationship: background
+    note: >-
+      Nested acyclic normal subgroups, indexed by the sets of integers, in groups with a finite classifying
+      space and in groups of closed aspherical manifolds, and the shift for the groups that belong to these
+      sets. The nearest earlier work to the row of the proof. Not used in the proof.
+
+  - title: Action dimensions of some simple complexes of groups
+    authors: [Michael W. Davis, Giang Le, Kevin Schreve]
+    year: 2019
+    type: paper
+    location: "J. Topol. 12 (2019), 1266-1314, Corollary 3.3"
+    relationship: background
+    note: >-
+      Aspherical manifolds put together from thickened tori, for right-angled Artin groups. The manifold with
+      corners of the proof is built in a similar way. Not used in the proof.
+
+  - title: The action dimension of right-angled Artin groups
+    authors: [Grigori Avramidi, Michael W. Davis, Boris Okun, Kevin Schreve]
+    year: 2016
+    type: paper
+    location: "Bull. London Math. Soc. 48 (2016), 115-126, Proposition 2.2"
+    relationship: background
+    note: >-
+      A complex with doubled vertices as a full subcomplex of a flag triangulation of a sphere. The package
+      has its own explicit triangulation. Not used in the proof.
+
+  - title: Mappings of manifolds and the notion of degree
+    authors: [Paul Olum]
+    year: 1953
+    type: paper
+    location: "Ann. of Math. 58 (1953), 458-480"
+    relationship: background
+    note: >-
+      Credited for the fact that a map of degree one is onto on the fundamental group. The package proves it
+      for maps that cover some open set exactly once. Not opened.
+
+  - title: Endomorphisms of hyperbolic groups I, The Hopf property
+    authors: [Zlil Sela]
+    year: 1999
+    type: paper
+    location: "Topology 38 (1999), 301-321"
+    relationship: background
+    note: >-
+      Torsion-free hyperbolic groups are Hopfian. In dimension at most 3 the groups of closed manifolds are
+      residually finite (J. Hempel, with geometrization), so Hopfian (A. I. Malcev). In these cases Problem
+      2.11 has the answer yes. Not opened; not used in the proof.
+
+  - title: Algebraic Topology
+    authors: [Allen Hatcher]
+    year: 2002
+    type: book
+    location: "Theorem 3.26, Lemma 3.27, Propositions 1.33 and 1.36"
+    relationship: background
+    note: >-
+      The top homology of a closed manifold, the lifting criterion, and the covering space of a subgroup. The
+      package proves them in the forms that it needs.
+
+  - title: Some theorems on absolute neighborhood retracts
+    authors: [Olof Hanner]
+    year: 1951
+    type: paper
+    id: https://doi.org/10.1007/BF02591376
+    location: "Ark. Mat. 1 (1951), 389-408, Theorems 3.2 and 3.3"
+    relationship: background
+    note: >-
+      Being an absolute neighbourhood retract is a local property, for separable metric spaces. The package
+      proves a form for compact subsets of normal spaces, to see that compact manifolds with corners are
+      neighbourhood retracts.
+
+  - title: On a local property of absolute neighbourhood retracts
+    authors: [Takeshi Yajima]
+    year: 1950
+    type: paper
+    id: https://doi.org/10.18910/11557
+    location: "Osaka Math. J. 2 (1950), 59-62"
+    relationship: background
+    note: >-
+      The same for compact metric spaces, before Hanner, who says so.
+
+  - title: On the imbedding of topological groups into connected topological groups
+    authors: [Stanisław Hartman, Jan Mycielski]
+    year: 1958
+    type: paper
+    id: https://doi.org/10.4064/cm-5-2-167-169
+    location: "Colloq. Math. 5 (1958), 167-169"
+    relationship: background
+    note: >-
+      The space of step functions on the interval from 0 to 1 with values in a group. The package uses a space
+      of functions of this kind. Not opened; known through later papers.
+
+related_formalizations:
+  - id: https://github.com/akopjan/HamSandwich
+    title: HamSandwich
+    authors: [akopjan]
+    relationship: adapts
+    note: >-
+      Ten modules in AsphericalHopfQuestion/Topology are adapted from this development, commit
+      76202dbbb6610ffcebbccfbf7a56f833a4c2a376, Apache License 2.0: Chains, Cone, Degree0, Homotopy,
+      MayerVietoris, SmallChains, SmallSimplices, SubdivisionBoundary, SubdivisionHomotopy, and Spheres in large
+      part. They are about singular chains, subdivision, Mayer-Vietoris and the homology of spheres. The files
+      of the source have no copyright line.
+
+status:
+  scope: >-
+    AsphericalHopfQuestion/Challenge.lean states five theorems, and AsphericalHopfQuestion/Solution.lean
+    proves them from the other modules of the package. Not formalized: anything about smooth manifolds, and
+    anything about dimensions below 630.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: AsphericalHopfQuestion.exists_degreeOne_onto_not_injective
+      file: AsphericalHopfQuestion/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-aspherical-hopf-question.json
+    - declaration: AsphericalHopfQuestion.exists_not_isHopfian
+      file: AsphericalHopfQuestion/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-aspherical-hopf-question.json
+    - declaration: AsphericalHopfQuestion.not_neofytidisProblem12
+      file: AsphericalHopfQuestion/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-aspherical-hopf-question.json
+    - declaration: AsphericalHopfQuestion.not_neofytidisProblem211
+      file: AsphericalHopfQuestion/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-aspherical-hopf-question.json
+    - declaration: AsphericalHopfQuestion.not_asphericalDegreeOneQuestion
+      file: AsphericalHopfQuestion/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-aspherical-hopf-question.json
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      tool_setup: AI agents, directed by the author; Lean compiled on GitHub Actions
+  notes: >-
+    AI agents found the argument and wrote the Lean development, the metadata and all text. The author
+    directed the work. The AI systems used are not named here.
+
+fidelity:
+  divergences: >-
+    The printed questions do not say topological or smooth; the manifolds here are topological, and no smooth
+    structure is claimed. A closed manifold is compact, Hausdorff, connected and locally homeomorphic to
+    Euclidean space; "connected" is said in arXiv:2211.06803 and added for arXiv:1712.03582. Orientable means
+    that the top singular homology group with integer coefficients is isomorphic to the integers, which for
+    closed connected manifolds is equivalent to the usual definition; no orientation is chosen. Degree one
+    means that the map is the identity on this group, degree one or minus one that it is an isomorphism there,
+    and non-zero degree that it is not the zero map. A non-trivial covering is a covering map that is not
+    injective. The wording of Problem 2.12 of arXiv:2211.06803 does not exclude degree zero; it refers to
+    Problem 1.2 of arXiv:1712.03582, which does, and which is the statement formalized here.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    An AI agent that had no part in the proof compared the five formal statements and their definitions with
+    the printed questions and found that they match. No human expert has reviewed this work.
+
+alignment:
+  namespace: AsphericalHopfQuestion
+  statements:
+    - source: C. Neofytidis, arXiv:1712.03582 (2017), Problem 1.2, and arXiv:2211.06803 (2022), Problem 2.12
+      lean: AsphericalHopfQuestion.not_neofytidisProblem12
+      module: AsphericalHopfQuestion.Challenge
+      status: "proof written, not yet compiled"
+      note: >-
+        NeofytidisProblem12 is the printed Problem 1.2 for topological manifolds.
+    - source: C. Neofytidis, arXiv:2211.06803 (2022), Problem 2.11
+      lean: AsphericalHopfQuestion.not_neofytidisProblem211
+      module: AsphericalHopfQuestion.Challenge
+      status: "proof written, not yet compiled"
+      note: >-
+        NeofytidisProblem211 is the printed question for closed connected orientable topological manifolds.
+    - source: R. Kirby (ed.), Problems in low-dimensional topology (1995), Problem 5.26, page 277, for aspherical manifolds
+      lean: AsphericalHopfQuestion.not_asphericalDegreeOneQuestion
+      module: AsphericalHopfQuestion.Challenge
+      status: "proof written, not yet compiled"
+      note: >-
+        The printed problem is about all closed orientable manifolds; it was answered by A. Henriksson
+        (26 November 2026). The statement here is the same question for aspherical ones, the case of degree
+        one or minus one of the problems of Neofytidis.
+
+acknowledgements: >-
+  Heinz Hopf is credited with the question for all closed manifolds, in Robion Kirby's list and by
+  Jean-Claude Hausmann, who split it into two parts. Christoforos Neofytidis asked the questions on
+  aspherical manifolds that are answered here, and Sergei Ivanov the one on the groups of smooth ones; Ian
+  Agol proposed the reflection trick in answer to it. B. H. Neumann is cited by Neofytidis for a discussion
+  of the conjecture. Adam Henriksson answered Hopf's question for all closed manifolds before us. The steps
+  go back to Michael W. Davis (reflection trick), Gilbert Baumslag (the one-relator group), Mladen Bestvina
+  and Noel Brady (kernels of maps to the integers), Ian J. Leary (nested acyclic normal subgroups and their
+  shift), Michael W. Davis, Giang Le and Kevin Schreve (aspherical manifolds from tori), Grigori Avramidi,
+  Davis, Boris Okun and Schreve (doubled complexes in spheres), Paul Olum (maps of degree one are onto on
+  the fundamental group), J. H. C. Whitehead (homotopy groups decide, and aspherical spaces glued along a
+  subspace), Egbert van Kampen (the fundamental group of a union), Arnold Shapiro (homology of a subgroup),
+  and Heinrich Tietze, Takeshi Yajima and Olof Hanner (extension of maps, neighbourhood retracts), and
+  Stanisław Hartman and Jan Mycielski (spaces of step functions). Geoffrey Mess found closed aspherical
+  manifolds whose groups are not residually finite, and Baumslag and Donald Solitar groups with finite
+  aspherical complexes that are not Hopfian. John Hempel, A. I. Malcev and Zlil Sela have the cases where
+  the group is Hopfian. Files on singular homology are adapted from HamSandwich by akopjan. Built on Lean 4
+  and Mathlib, with the work of all their contributors. We claim no approval by anybody cited here.

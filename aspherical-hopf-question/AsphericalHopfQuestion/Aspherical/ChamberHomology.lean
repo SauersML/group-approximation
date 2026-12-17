@@ -5,7 +5,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import Mathlib
-public import AsphericalHopfQuestion.Soft
 public import AsphericalHopfQuestion.Aspherical.Inclusions
 public import AsphericalHopfQuestion.Aspherical.SingularChains
 
@@ -176,9 +175,6 @@ def moved (C : Set Z) (q : Q) : Set Z := {z | q • z ∈ C}
 
 theorem IsSheet.moved_subset (h : IsSheet Q C S) (q : Q) : moved C q ⊆ S :=
   fun z hz ↦ (h.mem_iff z).2 ⟨q, hz⟩
-
-theorem IsSheet.subset (h : IsSheet Q C S) : C ⊆ S := fun z hz ↦
-  (h.mem_iff z).2 ⟨1, by rwa [one_smul]⟩
 
 /-- Two translates that meet are equal. -/
 theorem IsSheet.moved_eq (h : IsSheet Q C S) {q q' : Q} {z : Z} (hz : z ∈ moved C q)

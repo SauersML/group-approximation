@@ -5,7 +5,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import Mathlib
-public import AsphericalHopfQuestion.Soft
 public import AsphericalHopfQuestion.Aspherical.Collapse
 public import AsphericalHopfQuestion.Aspherical.ExchangeMap
 public import AsphericalHopfQuestion.Aspherical.RetractPieces
@@ -442,7 +441,7 @@ theorem exists_selfMap_exchange [CompactSpace W] [T2Space W] [LocallyPathConnect
       exact lt_irrefl _ h1
     have hΛ2 : ∀ t, p (Λ t) ∈ i '' {x | ρ x ≤ 1} := fun t ↦ by
       obtain ⟨x, hx, e'⟩ := hΛ t
-      exact ⟨x, le_of_eq hx, e'⟩
+      exact ⟨x, (le_of_eq hx : ρ x ≤ 1), e'⟩
     have hΛc : Continuous fun t ↦ p (Λ t) := hp.isCoveringMap.continuous.comp Λ.continuous
     have hΛ3 : p (Λ 1) = p (Λ 0) := by
       rw [Λ.source, Λ.target]

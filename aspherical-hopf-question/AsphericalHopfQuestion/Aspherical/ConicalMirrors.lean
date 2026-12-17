@@ -5,7 +5,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import Mathlib
-public import AsphericalHopfQuestion.Soft
 public import AsphericalHopfQuestion.Aspherical.ChamberMirrors
 public import AsphericalHopfQuestion.Aspherical.ConicalPiece
 public import AsphericalHopfQuestion.Aspherical.Davis
@@ -97,7 +96,10 @@ theorem weaklyContractible_mirror {S E N Q : Type} [TopologicalSpace S] [Topolog
   have hcc' : ∀ y : range (h.outsideMap hi.injective hi'.injective), c' y = c (e y) := by
     rintro ⟨_, w, rfl⟩
     rw [he]
-    exact hcc _ fun hw ↦ w.2 (image_mono (fun x (hx : ρ x < 1) ↦ (hx.le : ρ x ≤ 1)) hw)
+    refine hcc _ fun hw ↦ w.2 ?_
+    obtain ⟨x, hx, hxw⟩ := hw
+    have hx' : ρ x < 1 := hx
+    exact ⟨x, (hx'.le : ρ x ≤ 1), hxw⟩
   have hT : ∀ k, {w | m k w = 0} ⊆ outside i ρ := by
     rintro k _ hw ⟨x, -, rfl⟩
     exact (h0.trans_le (hε k x)).ne' hw

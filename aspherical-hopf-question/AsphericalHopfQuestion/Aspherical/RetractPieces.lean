@@ -5,9 +5,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import Mathlib
-public import AsphericalHopfQuestion.Soft
 public import AsphericalHopfQuestion.Aspherical.NbhdExtensor
-public import AsphericalHopfQuestion.Aspherical.RelHomotopy
+public import AsphericalHopfQuestion.Aspherical.Exchange
+public import AsphericalHopfQuestion.Aspherical.Extension
 
 /-!
 # Changing a map on a piece that is a neighbourhood retract

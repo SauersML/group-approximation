@@ -5,7 +5,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import Mathlib
-public import AsphericalHopfQuestion.Soft
 
 /-!
 # A space with a given fundamental group, made of functions on `[0, 1)`

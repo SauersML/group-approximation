@@ -5,7 +5,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import Mathlib
-public import AsphericalHopfQuestion.Soft
 public import AsphericalHopfQuestion.Aspherical.Interface
 public import AsphericalHopfQuestion.Aspherical.Realized
 
@@ -18,8 +17,6 @@ public import AsphericalHopfQuestion.Aspherical.Realized
 
 * `grow_isUniversal`, `grow_isSub`: one step of the tower of `Loops.lean` gives both, for
   `⟨Γ, t | t * b = a * t⟩` and the subgroup `Γ`, where `a` and `b` have infinite order.
-* `IsRealized.exists_sub`: so if `Γ` is realized by a finite aspherical graph, then the HNN
-  extension over infinite cyclic subgroups is realized together with its subgroup `Γ`.
 * `RowA = ⟨x, y | y₁ * y * y₁⁻¹ = y ^ 2⟩` with `y₁ = x * y * x⁻¹`, and
   `RowG = ⟨RowA, s | s * x * s⁻¹ = y⟩`.  Both are towers over `ℤ`.
   `RowA` is Baumslag's one-relator group (J. Austral. Math. Soc. 10 (1969), 497-498), also called
@@ -81,21 +78,6 @@ theorem grow_isSub (h : γ.IsUniversal) : (growVoltage l l' hb ha).IsSub
   · exact hf.isUniversal ⟨γ.full_map e h.full, γ.faithful_map e h.faithful, h.asph⟩
 
 end Step
-
-/-- **An HNN extension over infinite cyclic subgroups of a realized group is realized, together with
-the group itself.** -/
-theorem IsRealized.exists_sub {Γ : Type} [Group Γ] (h : IsRealized Γ) {a b : Γ}
-    (hb : Function.Injective (zpowersHom Γ b)) (ha : Function.Injective (zpowersHom Γ a)) :
-    ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V) (_ : Nonempty V) (G : SimpleGraph V)
-      (γ : Voltage G (Letter hb ha)) (V₁ : Set V),
-      γ.IsUniversal ∧ γ.IsSub (HNNExtension.of : Γ →* Letter hb ha).range V₁ := by
-  obtain ⟨V, _, _, G, γ, v₀, h₁, h₂, h₄, h₃⟩ := h
-  obtain ⟨l⟩ := h₃ a
-  obtain ⟨l'⟩ := h₃ b
-  have hu : γ.IsUniversal := ⟨h₁, h₂, h₄⟩
-  exact ⟨Grown l l', inferInstance, Classical.decEq _, ⟨growOld l l' v₀⟩, grow l l',
-    growVoltage l l' hb ha, Set.range (growOld l l'), grow_isUniversal l l' hb ha hu,
-    grow_isSub l l' hb ha hu⟩
 
 /-! ## The groups of the row -/
 

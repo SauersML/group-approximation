@@ -5,7 +5,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import Mathlib
-public import AsphericalHopfQuestion.Soft
 public import AsphericalHopfQuestion.Aspherical.AcyclicCovering
 public import AsphericalHopfQuestion.Aspherical.ChamberCover
 public import AsphericalHopfQuestion.Aspherical.Conical
@@ -802,7 +801,10 @@ def outside (i : O → W) (ρ : O → ℝ≥0) : Set W := (i '' {x | ρ x ≤ 1}
 
 /-- The same part as a part of `W` without the core. -/
 def outsideOff (w : outside i ρ) : Off i ρ :=
-  ⟨w.1, fun hw ↦ w.2 (image_mono (fun x (hx : ρ x = 0) ↦ (hx.trans_le zero_le_one : ρ x ≤ 1)) hw)⟩
+  ⟨w.1, fun hw ↦ w.2 (by
+    obtain ⟨x, hx, hxw⟩ := hw
+    have hx' : ρ x = 0 := hx
+    exact ⟨x, (hx'.trans_le zero_le_one : ρ x ≤ 1), hxw⟩)⟩
 
 /-- The same part in the new space. -/
 def outsideMap (h : IsConical ρ) (hi : Function.Injective i) (hi' : Function.Injective i')
@@ -902,7 +904,10 @@ theorem exchange_cover {E N Q X L A : Type} [TopologicalSpace E] [TopologicalSpa
     · exact Or.inr (mem_range_self b)
   · rintro ⟨_, w, rfl⟩
     rw [he]
-    refine hcc _ fun hw ↦ w.2 (image_mono (fun x (hx : ρ x < 1) ↦ (hx.le : ρ x ≤ 1)) hw)
+    refine hcc _ fun hw ↦ w.2 ?_
+    obtain ⟨x, hx, hxw⟩ := hw
+    have hx' : ρ x < 1 := hx
+    exact ⟨x, (hx'.le : ρ x ≤ 1), hxw⟩
   · rintro ⟨_, w, rfl⟩
     rw [he]
     constructor

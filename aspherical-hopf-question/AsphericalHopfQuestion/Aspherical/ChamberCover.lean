@@ -5,7 +5,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import Mathlib
-public import AsphericalHopfQuestion.Soft
 public import AsphericalHopfQuestion.Aspherical.Bridge
 public import AsphericalHopfQuestion.Aspherical.ChamberHomology
 public import AsphericalHopfQuestion.Aspherical.ChamberLoops
@@ -121,7 +120,7 @@ theorem IsSheet.exists_joinedIn (h : IsSheet Q C S) (hC : IsPathConnected C)
   obtain ⟨q, hq⟩ := (h.mem_iff z).1 hz
   obtain ⟨a, haC, haP⟩ := hne
   have h1 : JoinedIn ((fun w : Z ↦ q⁻¹ • w) '' C) (q⁻¹ • a) (q⁻¹ • q • z) :=
-    (hC.joinedIn a haC (q • z) hq).map (continuous_const_smul q⁻¹)
+    (hC.joinedIn a haC (q • z) hq).map (continuous_const_smul q⁻¹).continuousOn
   have h2 : (fun w : Z ↦ q⁻¹ • w) '' C ⊆ S := by
     rintro _ ⟨w, hw, rfl⟩
     exact h.moved_subset q (smul_inv_smul_mem q ⟨w, hw⟩)
@@ -145,7 +144,7 @@ theorem IsSheet.joinedIn_inter (h : IsSheet Q C S)
     exact h1
   have h1 : JoinedIn ((fun w : Z ↦ q⁻¹ • w) '' (C ∩ P)) (q⁻¹ • q • a) (q⁻¹ • q • b) :=
     (hCP.joinedIn (q • a) ⟨hq, hP q a ha⟩ (q • b) ⟨hq', hP q b hb⟩).map
-      (continuous_const_smul q⁻¹)
+      (continuous_const_smul q⁻¹).continuousOn
   have h2 : (fun w : Z ↦ q⁻¹ • w) '' (C ∩ P) ⊆ P ∩ S := by
     rintro _ ⟨w, hw, rfl⟩
     exact ⟨hP _ _ hw.2, h.moved_subset q (smul_inv_smul_mem q ⟨w, hw.1⟩)⟩
@@ -167,7 +166,7 @@ theorem of_path_of_cover {X ι : Type} [TopologicalSpace X] {U : ι → Set X} (
       ((convex_ball r ε).isPathConnected ⟨r, Metric.mem_ball_self hε⟩).joinedIn r
         (Metric.mem_ball_self hε) r' hr'
     have h2 : JoinedIn (U i) (γ.extend r) (γ.extend r') :=
-      (h1.map γ.continuous_extend).mono (image_subset_iff.2 hb)
+      (h1.map γ.continuous_extend.continuousOn).mono (image_subset_iff.2 hb)
     exact ⟨hT i _ _ h2, hT i _ _ h2.symm⟩
   have h1 : IsClopen {r : ℝ | T (γ.extend r)} := by
     refine ⟨?_, ?_⟩

@@ -5,7 +5,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import Mathlib
-public import AsphericalHopfQuestion.Soft
 public import AsphericalHopfQuestion.Aspherical.ConeSlide
 public import AsphericalHopfQuestion.Aspherical.Conical
 
@@ -112,12 +111,13 @@ theorem exists_conical_nbhd {c : V → ℝ} (hne : V₁.Nonempty)
     isCompact_iff_compactSpace.1 (hc.compact 0)
   have hx₀ : Nonempty {x : S.CoreNbhd V₁ φ | S.radius V₁ φ x ≤ 0} := by
     obtain ⟨y₀, hy₀⟩ := hne
-    have h1 : S.coreMap h0 (vtx (G.induce V₁) ⟨y₀, hy₀⟩) ∈ {x | S.radius V₁ φ x = 0} := by
-      rw [← S.range_coreMap h0]
-      exact mem_range_self _
-    exact ⟨⟨_, le_of_eq h1⟩⟩
+    obtain ⟨x₁, h1⟩ : ∃ x : S.CoreNbhd V₁ φ, S.radius V₁ φ x ≤ 0 :=
+      ⟨S.coreMap h0 (vtx (G.induce V₁) ⟨y₀, hy₀⟩), le_of_eq (S.radius_coreMap h0 _)⟩
+    exact ⟨⟨x₁, h1⟩⟩
+  have c₁ : Continuous fun x : {x : S.CoreNbhd V₁ φ | S.radius V₁ φ x ≤ 0} ↦ h x.1 :=
+    h.continuous.comp continuous_subtypeVal
   have c0 : Continuous fun x : {x : S.CoreNbhd V₁ φ | S.radius V₁ φ x ≤ 0} ↦ (h x.1).1 :=
-    continuous_subtypeVal.comp (h.continuous.comp continuous_subtypeVal)
+    continuous_subtypeVal.comp c₁
   obtain ⟨e₁, he₁⟩ := S.exists_slide_W γ l hl hφ
     (K := range fun x : {x : S.CoreNbhd V₁ φ | S.radius V₁ φ x ≤ 0} ↦
       (⟨(h x.1).1, hT x.1 x.2⟩ : S.Theta))

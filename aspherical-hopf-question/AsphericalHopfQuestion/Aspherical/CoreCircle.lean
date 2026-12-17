@@ -5,7 +5,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import Mathlib
-public import AsphericalHopfQuestion.Soft
 public import AsphericalHopfQuestion.Aspherical.CliqueRetract
 public import AsphericalHopfQuestion.Aspherical.Conical
 public import AsphericalHopfQuestion.Aspherical.FanChart
@@ -85,7 +84,9 @@ theorem toFan_ofKernel {z : I → ℝ} (h1 : φ z = 0) (h2 : 0 < S.coreSum V₁ 
 
 theorem continuousOn_ofKernel :
     ContinuousOn (S.ofKernel hφ x₀) {z | φ z = 0 ∧ 0 < S.coreSum V₁ z} := by
-  refine IsInducing.subtypeVal.continuousOn_iff.2 ?_
+  have h0 : IsInducing (Subtype.val : S.CoreNbhd V₁ φ → S.U → ℝ) :=
+    IsEmbedding.subtypeVal.isInducing
+  refine h0.continuousOn_iff.2 ?_
   have h1 : ContinuousOn (fun z ↦ (S.coreSum V₁ z)⁻¹ • S.coords z)
       {z | φ z = 0 ∧ 0 < S.coreSum V₁ z} :=
     ((S.continuous_coreSum V₁).continuousOn.inv₀

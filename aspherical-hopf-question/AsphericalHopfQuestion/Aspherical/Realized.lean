@@ -5,7 +5,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import Mathlib
-public import AsphericalHopfQuestion.Soft
 public import AsphericalHopfQuestion.Aspherical.TowerAspherical
 
 /-!
@@ -13,7 +12,7 @@ public import AsphericalHopfQuestion.Aspherical.TowerAspherical
 
 A group `Γ` is *realized* by a finite graph if the complex of cliques is aspherical, and there are
 group elements on the edges such that the transport is full and faithful, and every element belongs
-to a closed walk at one vertex (`IsRealized`).  So the complex of cliques is a finite classifying
+to a closed walk at one vertex.  So the complex of cliques is a finite classifying
 space of `Γ`, and one can read `Γ` off the edges.
 
 `circleLap` is the lap around a circle with four edges, for the infinite cyclic group.
@@ -28,24 +27,7 @@ namespace AsphericalHopfQuestion.Aspherical
 
 noncomputable section
 
-/-! ## All elements have laps -/
-
-namespace Lap
-
-variable {V : Type} {G : SimpleGraph V} {Γ : Type} [Group Γ] {γ : Voltage G Γ} {v₀ : V} {a b : Γ}
-
-end Lap
-
-/-! ## Realized groups -/
-
-/-- The complex of cliques of a finite graph is aspherical and has the fundamental group `Γ`, given
-by elements on the edges.  Every element of `Γ` belongs to a closed walk at one vertex `v₀`. -/
-def IsRealized (Γ : Type) [Group Γ] : Prop :=
-  ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V) (G : SimpleGraph V) (γ : Voltage G Γ) (v₀ : V),
-    γ.transport.Full ∧ γ.transport.Faithful ∧ IsAsph (Realization G) ∧
-      ∀ a, Nonempty (Lap γ v₀ a)
-
-/-! ### Isomorphic groups -/
+/-! ## Isomorphic groups -/
 
 section Iso
 
