@@ -73,7 +73,11 @@ of infinitely many two-point walks with suitable rates), the process can jump, a
 Novelty beyond one web search; the arXiv search was closed. The contents of the papers cited only for background, except Towsner (arXiv v3),
 Coifman-Lafon section 2.4 and the titles behind four arXiv numbers (1002.4377, 1205.6553, 1203.5624, math/0609801: all fit).
 
+## Added later
+
+The claim page has more credits (L. Lovász and B. Szegedy), and the proof has one remark on their Theorem 39. The theorems and their proof are the same.
+
 ## Names and versions on main
 
-- `vertex-transitive-chains-have-cutoff-or-a-limit-on-tori`: sha256 `ec2ba6de8fa2f6aa8eea48fdc891a50df838563d8b9c81709703b3086f31105b`
-- `vertex-transitive-chains-cutoff-or-tori-proof`: sha256 `9ff51df74e9fd1ee9802acda28a43561b7d1b9154407c1a49394ea28176802a0`
+- `vertex-transitive-chains-have-cutoff-or-a-limit-on-tori`: sha256 `f88d15c3687db1d90b504ba3a4e59d04eedaf57b5aef466e76aa12f1a4e69639`
+- `vertex-transitive-chains-cutoff-or-tori-proof`: sha256 `370605c9d90c185d5166a0874a321594080380fff58df300d6211c0b36db7f71`

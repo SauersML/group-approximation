@@ -166,7 +166,17 @@ the total variation distance to π tends to 0 at each time t > θ. So the limit 
 Novelty beyond one web search; the arXiv search was closed. The contents of the papers cited only for background, except Towsner (arXiv v3),
 Coifman-Lafon section 2.4 and the titles behind four arXiv numbers (1002.4377, 1205.6553, 1203.5624, math/0609801: all fit).
 
+## Added later, read by the same reader
+
+**New proof (end of section 4: a_i -> a in T, a in D, t_i -> 0 gives P_(t_i)(a_i,.) -> delta_a): correct.** Checked: |Pi_N X_s| <= |Pi_N M_s| and the submartingale
+bound with (4.1), uniform in i because |a_i|_(2 s_0) is bounded; N = 0 bounds the norms, so the laws are tight for each |.|_t and, by a countable intersection, on T;
+P_(s+t_i) f(a_i) -> P_s f(a) by L^2 continuity in both variables; s -> 0 uses a in D; the integral of P_0(b,.) is delta_a, so P_0(b,.) = delta_a for almost all b, and the
+barycentre (4.2) gives b = a. The laws are carried by D, so the convergence also holds on D with its own bounded continuous functions; at t_i = 0 nothing is to be shown.
+Together with t > 0: P_t f is jointly continuous on [0,infinity) x D. Outside D it fails, as the page says.
+
+A separate search then found the manuscript of Zixuan He (12 December 2026), which answers the open part of the question before this work. The claim page says so first.
+
 ## Names and versions on main
 
-- `finite-reversible-chains-compactify-to-markov-semigroups`: sha256 `368835731d2ef7cccb725efb8b7ae7045dd9145446d31844bb7f182f4a7e8a7e`
-- `finite-reversible-chains-compactify-proof`: sha256 `4f633bfc71d82e2edba306ee1ef36860e3069d0d8b82d3008a601c18690c66e3`
+- `finite-reversible-chains-compactify-to-markov-semigroups`: sha256 `190dc919800e72ae31676f005c9674aa82a37cbb61495cf1c04d8a40031a122d`
+- `finite-reversible-chains-compactify-proof`: sha256 `aeaa98c098eb351ce34bf4470b087dfcfe807f1b697f2fce0079980796fdc79b`

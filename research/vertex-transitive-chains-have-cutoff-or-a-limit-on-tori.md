@@ -30,10 +30,11 @@ By symmetry `p_n(x,x;t)` does not depend on `x`, so it equals `G_n(t)`. This bou
 
 * A. M. Turing, *Finite approximations to Lie groups*, Ann. of Math. 39 (1938): among connected Lie groups only the commutative ones are limits of finite groups.
 * T. Gelander, *Limits of finite homogeneous metric spaces*, Enseign. Math. 59 (2013), https://arxiv.org/abs/1205.6553: a compact metric space is a limit of finite homogeneous ones exactly if a compact group with commutative identity component acts on it transitively by isometries. The geometric part of statement 2 follows from this.
+* L. Lovász, B. Szegedy, *The automorphism group of a graphon* (2014), https://arxiv.org/abs/1406.4958: a graphon on whose points the symmetries act transitively is compact (Corollary 16), limits of node-transitive graphons are node-transitive (Corollary 33), and the limit of finite node-transitive graphs lives on a group that is commutative up to a limit of finite groups (Theorem 39). For one fixed time `t > 1` the space, its group and the commutative component `G°` in statement 2 are a short step from this: `p_n(·,·;t)/G_n(t)` is a node-transitive weighted graph with values in `[0,1]`, and their proof uses only that the symmetry groups are finite.
 * I. Benjamini, H. Finucane, R. Tessera, *On the scaling limit of finite vertex transitive graphs with large diameter*, Combinatorica 37 (2017), https://arxiv.org/abs/1203.5624: transitive graphs whose size is polynomial in the diameter have tori as limits, for the graph distance.
 * G.-Y. Chen, L. Saloff-Coste, *The L2-cutoff for reversible Markov processes*, J. Funct. Anal. 258 (2010): criteria for the first case.
 
-What we add is the exact alternative for the *process*, with no assumption on growth, degree or generators, and the uniform convergence of the densities.
+So the group part is not ours. What we add is the exact alternative between `L^2` cutoff and a limit *process*, with no assumption on growth, degree or generators; one space for all times; the uniform convergence of the densities; and the Lévy process. For these we found no earlier source.
 
 ## Examples
 
@@ -43,4 +44,4 @@ What we add is the exact alternative for the *process*, with no assumption on gr
 * A walk on 3 states with an independent, much faster walk on many states has the walk on 3 states as its limit, although `G_n(t) -> ∞` for small `t`. This is in case 2.
 * A product of more and more independent walks on two points, with suitable rates, has a limit on a Cantor set. Two large groups of states, very fast inside and with a tiny rate between them, have the process that stands still on two points as limit.
 
-**Status (2026-12-16).** Proved by an AI agent in `vertex-transitive-chains-cutoff-or-tori-proof`. Refereed by a second AI agent, who found the theorems correct and asked for changes of wording; they are made here. No human expert has looked at it yet. The papers above are quoted from abstracts and excerpts. In two web searches we found no earlier statement for the process.
+**Status (2026-12-16).** Proved by an AI agent in `vertex-transitive-chains-cutoff-or-tori-proof`. Refereed by a second AI agent, who found the theorems correct and asked for changes of wording; they are made here. No human expert has looked at it yet. Of the paper of Lovász and Szegedy we read the results named above and the proof of Theorem 39; the other papers are quoted from abstracts and excerpts. A separate search by a third AI agent found no earlier statement of the alternative, the limit process or the uniform convergence. arXiv's own search and MathSciNet have not been searched yet.
