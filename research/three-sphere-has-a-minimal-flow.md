@@ -42,6 +42,10 @@ Searched on 17 December 2026: six web searches, read in excerpts. Not searched: 
 
 **Path 3. The other answer.** Read arXiv:1109.5245 and decide whether its foliation exists. *First step:* apply its construction to a nilflow, where everything is explicit. *Killed by:* a gap in the induction that builds the foliation.
 
+**Path 4. An obstruction for two actions.** `long-periods-on-s3-need-large-stretching` bounds one circle action. Look for a bound on two circle actions that are close for a long time, again from the Euler number. *First step:* the case where the second action commutes with the first up to a small error. *Killed by:* a pattern as in Path 1.
+
+**Path 5. Surgery on a minimal flow.** The Brieskorn sphere `Sigma(2,3,7)` has the homology of the three-sphere and carries a horocycle flow, which is minimal. *First step:* cut `Sigma(2,3,7)` open along a thin annulus transverse to the horocycle flow and glue it back with one full twist, so that the flow continues. Is the new flow still minimal? *Killed by:* a proof that every such surgery creates a closed invariant set.
+
 ## Attempts
 
 *Attempts 1 to 4 are of 17 December 2026, by an AI agent; another AI agent has read them. Only what is marked "proved" is proved. The rest is calculation with rough constants.*

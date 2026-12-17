@@ -43,3 +43,5 @@ Compared with the text of Shmalo's paper in its public repository: Lemmas 2.1 an
 ## Not checked
 
 Whether these lemmas are known. The sentences on the open page about the screening estimate, and attempts 5 to 7 there, are heuristics and were read as such. The reductions (A''), (B''), (C) and (B''') on that page were read and are right. What is said there about a small simulation was not checked, and the remarks after (R) on all pairs and on peaks back to back were read as heuristics.
+
+**17 December 2026, later.** One sentence on the claim page was changed: it now also names Alexander Russell's note for the representation and the forest. Nothing else changed. New version of the claim: `be8010384f2180f7cfefe0d45c4516db946c6a1e56ea1bc7b8065e18bc3b5881`. The readings above are of earlier versions.

@@ -13,7 +13,7 @@ Take the `n x n` square or torus, with `N = n^2` vertices, and a nonempty set `S
 
     H(S) := P(all peaks lie in S) = integral of exp(-sum_v T^S_v(w)) dw,
 
-where early times stand for high labels. `Q_S` is the law of `w` with density `exp(-sum_v T_v)/H(S)`. Join each `v` outside `S` to its earliest neighbour `p(v)`; this gives a forest, also used in that paper. `s_v` is the size of the subtree of `v`, with `v` included. The representation and the forest are Shmalo's. The lemmas below build on them.
+where early times stand for high labels. `Q_S` is the law of `w` with density `exp(-sum_v T_v)/H(S)`. Join each `v` outside `S` to its earliest neighbour `p(v)`; this gives a forest, also used in that paper. `s_v` is the size of the subtree of `v`, with `v` included. The representation and the forest are in Shmalo's paper, and also, for one peak, in Alexander Russell's note [Separation of two peaks on the square grid](https://github.com/AlexxRussell/open-math-research/tree/main/08-burdzy-twin-peaks-grid) (dated 4 December 2026, public since 9 December). The lemmas below build on them.
 
 For `kappa > 0` and a set `A` of vertices let `D_A = 2 sum_{v in A} log(1 + kappa w_v)`: the price for making `A` fast.
 

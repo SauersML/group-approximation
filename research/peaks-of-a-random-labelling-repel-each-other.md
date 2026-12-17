@@ -2,12 +2,12 @@
 rg: 2
 id: peaks-of-a-random-labelling-repel-each-other
 kind: claim
-title: "Two peaks of a random labelling of the n by n square are almost always farther apart than a constant times n/(log n log log n), because labellings with one more peak are exponentially more numerous (theorem of Yitzchak Shmalo, with a second proof by counting)"
+title: "Two peaks of a random labelling of the n by n square are almost always farther apart than a constant times n/(log n log log n), because labellings with one more peak are exponentially more numerous (theorem of Yitzchak Shmalo and of Alexander Russell, with another proof by counting)"
 artifacts:
   - experiments/random-labelling-peaks/peaks.c
 ---
 
-**Credit first.** The theorem for the square is by Yitzchak Shmalo, [Twin peaks of a random labelling are almost linearly separated](https://doi.org/10.5281/zenodo.24943930), 7 December 2026 (text also in [this repository](https://github.com/yspennstate/twin-peaks-random-labelling-separation)). The proof linked here was found on 16 December without knowledge of that paper, nine days later. We claim no priority; this is a second proof, by another method.
+**Credit first.** The theorem for the square has two earlier sources. One is Yitzchak Shmalo, [Twin peaks of a random labelling are almost linearly separated](https://doi.org/10.5281/zenodo.24943930), 7 December 2026 (text also in [this repository](https://github.com/yspennstate/twin-peaks-random-labelling-separation)). The other is Alexander Russell, [Separation of two peaks on the square grid](https://github.com/AlexxRussell/open-math-research/tree/main/08-burdzy-twin-peaks-grid), dated 4 December 2026, revised on 5 December, public since 9 December. It has explicit constants and holds for every place of the highest label; by its own account the count behind it is proved in Lean. We name both and do not know who was first. The proof linked here was found on 16 December without knowledge of either. We claim no priority. Its Steps 1 and 3 are close to steps in Russell's note. Step 2, where the gain comes from, shares two things with that note: the path of earliest neighbours back to the peak, and the place where `log log n` is lost, the ranks between about `n` and `n log n`. The gain itself is found in another way: by reversing a stretch of that path, where Russell joins a far field to the peak by a new edge.
 
 **In plain words.** Write the numbers from 1 to `n^2` at random into the fields of a square board. A field is a peak if its number is larger than those of all its neighbours. Usually there are very many peaks. Suppose there happen to be exactly two. Then they keep away from each other: their distance is almost the side of the board, up to logarithms. The reason is counting. A second peak far away makes it much easier to arrange the numbers, and two peaks close together help hardly more than one.
 
@@ -36,4 +36,4 @@ For the square and `k = 2` this is Theorem 1.1 of Shmalo's paper (there with `p_
 
 Burdzy asks whether the distance divided by `n` tends to 0. The theorem leaves that open, and Shmalo's paper says so. See `two-peaks-of-a-random-labelling-are-at-linear-distance`.
 
-**Status (2026-12-17).** Second proof by an AI agent in `peaks-of-a-random-labelling-repel-each-other-proof`, read line by line by a second AI agent, who found it correct. Shmalo's paper declares that proof and text were made with AI systems and checked by other AI agents. One of our agents read it once and found no gap; that is not a full check. No human expert has looked at the second proof.
+**Status (2026-12-17).** The proof here is by an AI agent in `peaks-of-a-random-labelling-repel-each-other-proof`, read line by line by a second AI agent, who found it correct. Shmalo's paper declares that proof and text were made with AI systems and checked by other AI agents. One of our agents read it once and found no gap; that is not a full check. Russell's note also names the AI systems it was made with; one of our agents read its proof of the bound once and found no gap. We did not run its Lean files. No human expert has looked at the proof here.

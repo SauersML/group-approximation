@@ -2,12 +2,12 @@
 rg: 2
 id: peaks-of-a-random-labelling-repel-each-other-proof
 kind: route
-title: "Second proof, by counting: free the late growth, then reverse a fast stretch of the way to the source"
+title: "Another proof, by counting: free the late growth, then reverse a fast stretch of the way to the source"
 target: peaks-of-a-random-labelling-repel-each-other
 requires: []
 ---
 
-Words and statement are in `peaks-of-a-random-labelling-repel-each-other`. The theorem for the square is Yitzchak Shmalo's; this is another proof. First the square with `k = 2`, then dimension `D` and `k` peaks at the end.
+Words and statement are in `peaks-of-a-random-labelling-repel-each-other`. The theorem for the square is due to Yitzchak Shmalo and to Alexander Russell; this is another proof. First the square with `k = 2`, then dimension `D` and `k` peaks at the end.
 
 N = n^2, R = floor(n/4), n large, |.| = sup norm.
 

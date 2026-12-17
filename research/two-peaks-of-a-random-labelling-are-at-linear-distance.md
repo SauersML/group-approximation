@@ -8,7 +8,7 @@ artifacts:
   - experiments/random-labelling-peaks/peaks.c
 ---
 
-**OPEN, as far as we know.** The distance is known to be at least of order `n/(log n log log n)`, by Yitzchak Shmalo. Whether the logarithms can go is not known.
+**OPEN, as far as we know.** The distance is known to be at least of order `n/(log n log log n)`, by Yitzchak Shmalo and by Alexander Russell. Whether the logarithms can go is not known.
 
 **In plain words.** Write the numbers from 1 to `n^2` at random into the fields of a square board, and suppose that exactly two fields carry a number larger than all their neighbours. Are these two peaks far apart, at a fixed share of the side of the board, or can their distance be much smaller than the side?
 
@@ -19,7 +19,9 @@ Number 9 on Burdzy's list [My favorite open problems](https://sites.math.washing
 ## What is known
 
 * Yitzchak Shmalo, [Twin peaks of a random labelling are almost linearly separated](https://doi.org/10.5281/zenodo.24943930), 7 December 2026: given two peaks, their distance is more than `c n/(log n log log n)`, except with probability `exp(-c n/log log n)`; for the torus `c n/(log n)^2`. The paper leaves the question open and says so.
-* A second proof by counting, also for the torus, for boxes in higher dimension and for any fixed number of peaks: `peaks-of-a-random-labelling-repel-each-other`.
+* Alexander Russell, [Separation of two peaks on the square grid](https://github.com/AlexxRussell/open-math-research/tree/main/08-burdzy-twin-peaks-grid): the same order for the square, with explicit constants. Given two peaks with the highest label at `u`, the distance is at most `n/(40000 log n log log n)` with probability at most `exp(-n/(10000 log log n))`, for every `u` and `n >= exp(65536 e)`. The note is dated 4 December 2026, revised on 5 December, and public since 9 December; Shmalo's paper is dated 7 December. We name both and do not know who was first. By its own account the count behind this bound is proved in Lean; we did not run that. The note also says that the question stays open. It builds on earlier public notes by others at Left to Solve and names them; the edge identity from which its bound starts is credited there to qma951654-ctrl.
+* From the same note: exact laws of the distance for squares up to side 8, with mean `0.7265 n` at `n = 8` (up to side 4 they were posted before by joe-salamy-2, as the note says). And an equivalent form of the question. Colour the square like a chessboard, and cut it into two connected parts `A`, `B` of at least two fields each, such that every edge between them goes from a white field of `A` to a black field of `B`. Choose such a cut with weight `p(A) p(B)`, where `p` is the probability that a random labelling of the part has one peak. In each part choose independently the place of the peak of a random labelling with one peak. Then `rho_n/n -> 0` exactly if the mean distance of the two chosen places, divided by `n`, tends to 0. We checked the count behind this, and the means, exactly on the squares of side 3 and 4.
+* Another proof by counting, also for the torus, for boxes in higher dimension and for any fixed number of peaks: `peaks-of-a-random-labelling-repel-each-other`.
 * In one dimension the labellings with given peaks can be counted: S. Billey, K. Burdzy, B. Sagan, *Permutations with given peak set*, J. Integer Sequences 16 (2013), Article 13.6.1.
 
 ## Small cases, counted exactly
@@ -31,6 +33,14 @@ Z(0,w)/Z(0) on the torus. 4 x 4: 1.26, 1.26 at distance 2; 2.81 at 3; 4.68 at 4.
 On the 2 x 9 ladder the best pair has 78 times as many orders as the best single
 source, and the mean over pairs is largest at distances 5 and 6.
 Small cases only: they show the direction, they prove nothing about large n.
+
+On the square there are 4.86 times as many labellings with two peaks as with one for
+n = 3, and 21.83 times as many for n = 4 (our exact count; the two-peak totals for n = 4 and 5 were posted before by BillNDD, as Russell's note says). The [public notes on this problem](https://lefttosolve.com/p/burdzy-twin-peaks-grid) at Left to Solve give
+79.9 for n = 5 (exact), and by simulation 278, 952, 4203 and 18571 for
+n = 6 to 9 (nnkostov, 13 December 2026; for n = 3 that simulation gave 4.78). It looks
+like (A) below, but it proves nothing.
+
+Close pairs are rare in these sizes. The share of the labellings with two peaks whose distance is at most n/4 is 0.0068 for n = 8 (exact, from Russell's table), and by nnkostov's simulation 0.0004 for n = 10 and 0.00015 for n = 12. This points to "no" and proves nothing either.
 
 ## What is missing
 
@@ -59,6 +69,15 @@ H(S) = integral of exp(-sum_v T^S_v(w)) dw.
     (then with 2 delta for delta). In words: two close sources are also close in
     passage time. The expected size of N Q at distance eps n is a constant that
     goes to 0 with eps, times n. We have no proof.
+
+## What a proof has to use
+
+Two constructions in Russell's note limit what kind of argument can give (A) or the answer "no". They are written proofs there, not in Lean, and we have not checked them line by line.
+
+* *Trees.* There are trees with all degrees at most 3, diameter of order `R` and about `R^2` vertices, for which labellings with two peaks are only `exp(O(R/log R))` times as numerous as those with one. So (A) fails for them. On two such trees joined by a path the two peaks are at distance `O(R/log R)`, except with probability `exp(-c R/log R)`.
+* *Squares with holes.* For infinitely many `n` one can delete `o(n^2)` fields of the `n x n` square so that the rest is connected and the two peaks are at distance about `n/log n`. With another choice of the deleted fields their distance is about `n`.
+
+If this is right, the size, the diameter and bounded degrees are not enough for (A), and an argument for "no" that survives the deletion of a small share of the fields cannot work. A proof has to use more of the square, for instance that there are ways across at every place and on every scale. Our own attempts stop at the same point: they lack a cheap way across.
 
 ## Both statements in a sharper form
 
@@ -164,7 +183,11 @@ If (B) fails, some close peaks must stand back to back: at a share of at least a
    leaves at `0`, and join only `0` to its copy. Then `H({a,b'})/H({a,b})` is
    `183/80` for `m = 0`, about `0.983` for `m = 10`, and tends to `8/9`. The numbers
    were computed exactly by three separate programs. So a proof for the torus must
-   use more than the mirror. The bunkbed conjecture for percolation failed in the
+   use more than the mirror. In the [public notes on this problem](https://lefttosolve.com/p/burdzy-twin-peaks-grid) at Left to Solve, nnkostov went
+   the same way before us (13 December 2026; we saw it on 17 December): for two sets
+   `A`, `B` in the same half of a rectangle, growth from `A` and `B` should have at most as many
+   orders as growth from `A` and the mirror image of `B`. The note reports this for 594058 pairs
+   on rectangles up to 5 x 5 and 4 x 6, and a symmetric graph with 12 vertices for which it fails. The bunkbed conjecture for percolation failed in the
    same way (Gladkov, Pak, Zimin, [arXiv:2410.02545](https://arxiv.org/abs/2410.02545)).
 9. *A walk of the second peak.* Fix `x`, and let `y, y'` be neighbours other than
    `x`. Exchange the places of `y` and `y'` in an order. This maps the orders with
@@ -217,4 +240,4 @@ If (B) fails, some close peaks must stand back to back: at a share of at least a
    fit at the new place, and joining all small branches costs `r log r` again. What is missing is
    a bound for how likely the times on one ring are under the law of another box.
 
-**Status (2026-12-17).** Open. Searched: Burdzy's page, this repository, a few web searches. A second AI agent read the reductions and agrees that (A) and (B) are enough. (A') and (B') use Lemmas 2.1 and 2.2 of Shmalo's paper; both were compared with the text in the paper's repository. The program was read, not run again. The lemmas behind (A'') and (B'') are on their own page with a proof, each read line by line by an AI agent who did not write it. A form of item 3 there was found by both agents separately. No human expert has looked at them. Attempts 5 to 7, attempt 10 and the screening estimate are heuristics. In attempts 8 and 9 the implication for the torus, the counterexample and the exchange of places were found by one AI agent and checked by a second and a third. The third also corrected the conclusion in attempt 9, where the condition on the step was missing, checked it exactly on four small graphs, and read attempts 10 and 11. The claim under (L) was found by both of the first two agents separately, and each read the other's version. A third read (L) and the proof that (i) and (ii) are enough, and found both right. The claim under (D) is by the second agent; the first read it and weakened what it assumes, and the third read this version and found it right. Attempts 12 to 14 are heuristics.
+**Status (2026-12-17).** Open. Searched: Burdzy's page, this repository, a few web searches, Russell's note, and the public notes at Left to Solve as far as they can be read there. Of Russell's note we read the proof of the bound and the cut formula, and the rest only in passing. A second agent compared what is said here about that note and about the public notes with the texts, and recomputed the count for n = 3 and the example with 12 vertices in attempt 8. A second AI agent read the reductions and agrees that (A) and (B) are enough. (A') and (B') use Lemmas 2.1 and 2.2 of Shmalo's paper; both were compared with the text in the paper's repository. The program was read, not run again. The lemmas behind (A'') and (B'') are on their own page with a proof, each read line by line by an AI agent who did not write it. A form of item 3 there was found by both agents separately. No human expert has looked at them. Attempts 5 to 7, attempt 10 and the screening estimate are heuristics. In attempts 8 and 9 the implication for the torus, the counterexample and the exchange of places were found by one AI agent and checked by a second and a third. The third also corrected the conclusion in attempt 9, where the condition on the step was missing, checked it exactly on four small graphs, and read attempts 10 and 11. The claim under (L) was found by both of the first two agents separately, and each read the other's version. A third read (L) and the proof that (i) and (ii) are enough, and found both right. The claim under (D) is by the second agent; the first read it and weakened what it assumes, and the third read this version and found it right. Attempts 12 to 14 are heuristics.
