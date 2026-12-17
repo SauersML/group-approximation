@@ -23,8 +23,8 @@ with `f_i ∈ L^∞(X, μ)`. The definitions are in `GroupApproximation.Bergelso
 Neither theorem contains the other. On the algebra of the question itself nothing is said about
 means that are invariant under `φ ↦ φ (· * a)`.
 
-There is no other condition on `G`: it need not be amenable. Groups with a topology that is not
-discrete are not treated here.
+There is no other condition on `G`: it need not be amenable. Only countable groups are treated in
+this file. For all other groups see `GroupApproximation.BergelsonMeans.AllGroups`.
 
 **What was known.** For `k = 1` the answer is yes for all locally compact groups, by the theorem of
 C. Ryll-Nardzewski on weakly almost periodic functions; for `k = 2` and amenable groups it is yes by

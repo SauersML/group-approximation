@@ -8,8 +8,8 @@ import Mathlib.RingTheory.Adjoin.Basic
 # Multiple correlations of commuting actions: the question of V. Bergelson
 
 V. Bergelson, *Questions on amenability*, in: Guido's Book of Conjectures, L'Enseignement
-Math. (2) 54 (2008), 32-34, doi:10.5169/seals-109880, asks on p. 34 (the copy on the author's page
-has the page numbers 28-30 and the same text):
+Math. (2) 54 (2008), 32-34, doi:10.5169/seals-109880, asks on p. 34 (quoted from the copy on the
+author's page, which has the page numbers 28-30):
 
 > QUESTION 11.8. Let `G` be a locally compact group, let `k ∈ ℕ` and let `(T_g^(1))_{g∈G}`,
 > `(T_g^(2))_{g∈G}`, ..., `(T_g^(k))_{g∈G}` be `k` commuting measure-preserving actions of `G` on a
@@ -19,8 +19,9 @@ has the page numbers 28-30 and the same text):
 > `φ(g) = ∫ f₀(x) f₁(T_g^(1) x) f₂(T_g^(2) T_g^(1) x) ... f_k(T_g^(k) ... T_g^(2) T_g^(1) x) dμ`,
 > where `f_i ∈ L^∞(X, B, μ)`, `i = 0, 1, ..., k`.
 
-This file has the definitions that are needed to state the question for a group without topology.
-The answer for countable groups is in `GroupApproximation.BergelsonMeans.Main`.
+This file has the definitions that are needed to state the question. They do not use a topology on
+`G`. The answer is in `GroupApproximation.BergelsonMeans.AllGroups`, and the case of countable
+groups, on which it rests, in `GroupApproximation.BergelsonMeans.Main`.
 
 * The actions are numbered from `0`: `T 0, ..., T (k - 1)` are the `T^(1), ..., T^(k)` above.
 * The actions are fixed, and the functions `f_i` vary, as in the question.

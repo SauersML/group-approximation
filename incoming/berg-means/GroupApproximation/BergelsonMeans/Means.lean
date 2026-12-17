@@ -347,7 +347,7 @@ lemma IsLeftInvariantMean.eq (hν : ∀ N, IsProbabilityMeasure (ν N)) {m : �
     (hleft : ∀ (a : G), ∀ φ ∈ 𝒜, (fun g => φ (a * g)) ∈ 𝒜) (φ : 𝒜) {c : 𝕜}
     (h : HasMean e ν (φ : G → 𝕜) c) : m φ = c := by
   obtain ⟨C, hC⟩ := h.bdd
-  refine hm.toIsMean.eq_of_averages hconj φ fun δ hδ => ?_
+  refine hm.toIsMean.eq_of_averages (ι := Γ) hconj φ fun δ hδ => ?_
   obtain ⟨S, β, h1, h2⟩ := exists_finite_average hν (w := fun g => (φ : G → 𝕜) (e g)⁻¹)
     (fun g => hC (e g)⁻¹) h.left hδ
   refine ⟨S, β, fun b => ⟨_, hleft (e b)⁻¹ _ φ.2⟩, h1,
@@ -364,7 +364,7 @@ lemma IsRightInvariantMean.eq (hν : ∀ N, IsProbabilityMeasure (ν N)) {m : �
     (hright : ∀ (a : G), ∀ φ ∈ 𝒜, (fun g => φ (g * a)) ∈ 𝒜) (φ : 𝒜) {c : 𝕜}
     (h : HasMean e ν (φ : G → 𝕜) c) : m φ = c := by
   obtain ⟨C, hC⟩ := h.bdd
-  refine hm.toIsMean.eq_of_averages hconj φ fun δ hδ => ?_
+  refine hm.toIsMean.eq_of_averages (ι := Γ) hconj φ fun δ hδ => ?_
   obtain ⟨S, β, h1, h2⟩ := exists_finite_average hν (w := fun g => (φ : G → 𝕜) (e g))
     (fun g => hC (e g)) h.right hδ
   refine ⟨S, β, fun b => ⟨_, hright (e b) _ φ.2⟩, h1,
