@@ -1,30 +1,25 @@
 import GroupApproximation.RandomWalk.SpectralRadii.Gain
+import GroupApproximation.RandomWalk.SpectralRadii.IntervalLemma
 import GroupApproximation.RandomWalk.SpectralRadii.Second
 import Mathlib
 
 /-!
 # The radii of the family fill an interval
 
-Let `r` be a bound for `HI ∅` which is not a bound for `HI C`, where `C` contains all large numbers.
-Go through the large numbers one after the other and put `k` into the set if `r` is still a bound
-afterwards. The set `UU` that arises satisfies `IsRad (HI UU) r` (`greedy`):
+The interval lemma is applied to the function `rad I`, the radius of the walk `HI I`. By `transfer` it
+can be compared for two sets `I` through the return series of the walks `AI I`:
 
-* `r` is a bound for the finite parts and hence for the whole set;
-* if infinitely many numbers were left out and a smaller number were a bound, then a late number
-  that was left out could have been taken;
-* if only finitely many were left out, then the last of them could have been taken, since it adds
-  less than all the larger ones together (`exchange`).
+* it is monotone;
+* late numbers change it by as little as we like (`coarse`);
+* a late number adds at most as much as all larger ones together (`exchange`).
+
+It remains to see that the interval is not empty: a single number `k` makes `rad` strictly larger
+(`not_bdd_of_isRad`).
 -/
 
 open Finset Filter Topology RatioLimit
 
 namespace SpectralRadii
-
-theorem bound_mono {I I' : Set ℕ} (hI : I ⊆ I') {r : ℝ} (hr : 0 < r) (h : Bdd (HI I') r) :
-    Bdd (HI I) r := by
-  have h1 := transfer (I := I') (I' := I) hr h le_rfl fun w h0 h1 => by
-    rw [add_zero]; exact gf_mono hI (by linarith) (by linarith)
-  rwa [add_zero, one_mul] at h1
 
 theorem exists_large (n : ℕ) : ∃ K, ∀ k, K ≤ k → n ≤ len k := by
   refine ⟨32 ^ n, fun k hk => ?_⟩
@@ -33,138 +28,44 @@ theorem exists_large (n : ℕ) : ∃ K, ∀ k, K ≤ k → n ≤ len k := by
   have h2 : 32 ^ len k ≤ 32 ^ n := Nat.pow_le_pow_right (by norm_num) h.le
   omega
 
-/-! ### The choice -/
+/-- The radius of the walk `HI I`. -/
+noncomputable def rad (I : Set ℕ) : ℝ := (exists_isRad (HI I)).choose
 
-open Classical in
-/-- The numbers below `k` that have been taken. -/
-noncomputable def SS (k0 : ℕ) (r : ℝ) : ℕ → Set ℕ
-  | 0 => ∅
-  | k + 1 => if k0 ≤ k ∧ Bdd (HI (insert k (SS k0 r k))) r then insert k (SS k0 r k)
-    else SS k0 r k
+theorem rad_le_one (I : Set ℕ) : rad I ≤ 1 := (exists_isRad (HI I)).choose_spec.1
 
-/-- All numbers that are taken. -/
-def UU (k0 : ℕ) (r : ℝ) : Set ℕ := {k | k ∈ SS k0 r (k + 1)}
+theorem isRad_rad (I : Set ℕ) : IsRad (HI I) (rad I) := (exists_isRad (HI I)).choose_spec.2
 
-section Choice
+/-- The comparison of two members of the family, for their radii. -/
+theorem rad_le {I I' : Set ℕ} {e : ℝ} (he : 0 ≤ e)
+    (hU : ∀ w : ℝ, 1 / 256 ≤ w → w ≤ 1 / 32 → gf (AI I') w ≤ gf (AI I) w + e) :
+    rad I' ≤ rad I + e := by
+  have h0 := (isRad_rad I).nonneg
+  have he1 : 0 < 1 + e := by linarith
+  have h1 : rad I' ≤ (1 + e) * rad I := by
+    rw [mul_comm, ← div_le_iff₀ he1]
+    refine le_of_forall_gt_imp_ge_of_dense fun q hq => ?_
+    have hq0 : 0 < q := h0.trans_lt hq
+    rw [div_le_iff₀ he1, mul_comm]
+    exact (isRad_rad I').le _ (mul_nonneg he1.le hq0.le)
+      (transfer hq0 ((isRad_rad I).bdd.mono h0 hq.le) he hU)
+  have h2 := mul_le_mul_of_nonneg_left (rad_le_one I) he
+  linarith
 
-variable {k0 : ℕ} {r : ℝ}
+theorem rad_mono : Monotone rad := fun I I' hI => by
+  have h1 := rad_le (I := I') (I' := I) le_rfl fun w h0 h1 => by
+    rw [add_zero]
+    exact gf_mono hI (by linarith) (by linarith)
+  rwa [add_zero] at h1
 
-open Classical in
-theorem SS_succ (k : ℕ) : SS k0 r (k + 1) =
-    if k0 ≤ k ∧ Bdd (HI (insert k (SS k0 r k))) r then insert k (SS k0 r k) else SS k0 r k := rfl
-
-theorem SS_lt (k : ℕ) : ∀ i ∈ SS k0 r k, i < k := by
-  induction k with
-  | zero => intro i hi; exact absurd hi (Set.notMem_empty i)
-  | succ k ih =>
-    intro i hi
-    rw [SS_succ] at hi
-    split_ifs at hi
-    · rcases Set.mem_insert_iff.1 hi with h | h
-      · rw [h]; exact Nat.lt_succ_self k
-      · exact (ih i h).trans (Nat.lt_succ_self k)
-    · exact (ih i hi).trans (Nat.lt_succ_self k)
-
-theorem SS_bdd (h : Bdd (HI ∅) r) (k : ℕ) : Bdd (HI (SS k0 r k)) r := by
-  induction k with
-  | zero => exact h
-  | succ k ih =>
-    rw [SS_succ]
-    split_ifs with h1
-    · exact h1.2
-    · exact ih
-
-theorem mem_SS_succ_of_lt {i k : ℕ} (h : i < k) : i ∈ SS k0 r (k + 1) ↔ i ∈ SS k0 r k := by
-  rw [SS_succ]
-  split_ifs
-  · exact ⟨fun h1 => (Set.mem_insert_iff.1 h1).resolve_left h.ne, fun h1 => Set.mem_insert_of_mem k h1⟩
-  · exact Iff.rfl
-
-theorem mem_UU_iff {i k : ℕ} (h : i < k) : i ∈ UU k0 r ↔ i ∈ SS k0 r k := by
-  induction k with
-  | zero => exact absurd h (Nat.not_lt_zero i)
-  | succ k ih =>
-    rcases (Nat.lt_succ_iff.1 h).lt_or_eq with h1 | h1
-    · rw [mem_SS_succ_of_lt h1]; exact ih h1
-    · rw [h1]; exact Iff.rfl
-
-theorem SS_subset (k : ℕ) : SS k0 r k ⊆ UU k0 r := fun i hi => (mem_UU_iff (SS_lt k i hi)).2 hi
-
-theorem mem_UU {k : ℕ} (hk : k0 ≤ k) (h : Bdd (HI (insert k (SS k0 r k))) r) : k ∈ UU k0 r := by
-  show k ∈ SS k0 r (k + 1)
-  rw [SS_succ, if_pos ⟨hk, h⟩]
-  exact Set.mem_insert k _
-
-end Choice
-
-/-- **The greedy choice.** -/
-theorem greedy {n0 k0 : ℕ}
-    (hex : ∀ k, n0 ≤ len k → ∀ I I2 : Set ℕ, I ⊆ I2 → (∀ i ∈ I, i < k) →
-      (∀ j, k < j → j ∈ I2) → ∀ w : ℝ, 1 / 256 ≤ w → w ≤ 1 / 32 →
-        gf (AI (insert k I)) w ≤ gf (AI I2) w)
-    (hk0 : ∀ k, k0 ≤ k → n0 ≤ len k) {r : ℝ} (hr : 0 < r) (h0 : Bdd (HI ∅) r)
-    (h1 : ¬ Bdd (HI (Set.Ici k0)) r) : IsRad (HI (UU k0 r)) r := by
-  have hlim : Tendsto (fun n : ℕ => (1 + 2 * (1 / 2 : ℝ) ^ n) * r) atTop (𝓝 ((1 + 2 * 0) * r)) :=
-    (((tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num) (by norm_num)).const_mul 2).const_add
-      1).mul_const r
-  rw [mul_zero, add_zero, one_mul] at hlim
-  have hpos : ∀ n : ℕ, (0 : ℝ) ≤ 2 * (1 / 2) ^ n := fun n => by positivity
-  have hU : Bdd (HI (UU k0 r)) r := by
-    refine bdd_of_tendsto hlim fun n => ?_
-    obtain ⟨K, hK⟩ := exists_large n
-    refine transfer hr (SS_bdd (k0 := k0) h0 K) (hpos n) fun w h2 h3 =>
-      coarse (SS_subset K) (fun k hk => hK k ?_) (by linarith) h3
-    by_contra! h4
-    exact hk.2 ((mem_UU_iff h4).1 hk.1)
-  refine ⟨hr.le, hU, fun q hq hqU => ?_⟩
-  by_contra! hqr
-  obtain ⟨q', hq'⟩ : ∃ q', q' = (q + r) / 2 := ⟨_, rfl⟩
-  have hq0 : 0 < q' := by linarith
-  have hqr' : q' < r := by linarith
-  have hqU' : Bdd (HI (UU k0 r)) q' := hqU.mono hq (by linarith)
-  by_cases hinf : ∀ K, ∃ k, K ≤ k ∧ k ∉ UU k0 r
-  · -- infinitely many numbers are missing
-    obtain ⟨n, hn⟩ := exists_pow_lt_of_lt_one
-      (show 0 < (r - q') / (2 * q') from div_pos (by linarith) (by linarith))
-      (show (1 / 2 : ℝ) < 1 by norm_num)
-    rw [lt_div_iff₀ (by linarith)] at hn
-    obtain ⟨K, hK⟩ := exists_large n
-    obtain ⟨k, hk, hkU⟩ := hinf (max K k0)
-    have h2 : Bdd (HI (insert k (UU k0 r))) ((1 + 2 * (1 / 2) ^ n) * q') :=
-      transfer hq0 hqU' (hpos n) fun w h2 h3 =>
-        coarse (Set.subset_insert k _) (fun j hj => by
-          rw [(Set.mem_insert_iff.1 hj.1).resolve_right hj.2]
-          exact hK k ((le_max_left _ _).trans hk)) (by linarith) h3
-    have h3 : Bdd (HI (insert k (UU k0 r))) r :=
-      h2.mono (mul_nonneg (add_nonneg zero_le_one (hpos n)) hq0.le) (by linarith)
-    exact hkU (mem_UU ((le_max_right _ _).trans hk)
-      (bound_mono (Set.insert_subset_insert (SS_subset k)) hr h3))
-  · -- all large numbers are taken
-    push Not at hinf
-    by_cases hall : ∀ k, k0 ≤ k → k ∈ UU k0 r
-    · exact h1 (bound_mono (fun k hk => hall k hk) hr hU)
-    · push Not at hall
-      obtain ⟨k1, hk1, hk1U⟩ := hall
-      classical
-      obtain ⟨m, hm⟩ : ∃ m, m = Nat.find hinf := ⟨_, rfl⟩
-      have hm1 : ∀ j, m ≤ j → j ∈ UU k0 r := by rw [hm]; exact Nat.find_spec hinf
-      have hkm : k1 < m := by
-        by_contra! h2
-        exact hk1U (hm1 k1 h2)
-      obtain ⟨k, rfl⟩ : ∃ k, m = k + 1 := ⟨m - 1, by omega⟩
-      have hkU : k ∉ UU k0 r := by
-        intro h2
-        refine Nat.find_min hinf (m := k) (by omega) fun j hj => ?_
-        rcases hj.eq_or_lt with h3 | h3
-        · rw [← h3]; exact h2
-        · exact hm1 j h3
-      have hk : k0 ≤ k := by omega
-      have h2 := transfer (I := UU k0 r) (I' := insert k (SS k0 r k)) hr hU le_rfl
-        fun w h3 h4 => by
-          rw [add_zero]
-          exact hex k (hk0 k hk) _ _ (SS_subset k) (SS_lt k) (fun j hj => hm1 j hj) w h3 h4
-      rw [add_zero, one_mul] at h2
-      exact hkU (mem_UU hk h2)
+/-- Late numbers change the radius by as little as we like. -/
+theorem rad_late (ε : ℝ) (hε : 0 < ε) :
+    ∃ K : ℕ, ∀ I J : Set ℕ, (∀ j ∈ J, K ≤ j) → rad (I ∪ J) ≤ rad I + ε := by
+  obtain ⟨n, hn⟩ := exists_pow_lt_of_lt_one (half_pos hε) (show (1 / 2 : ℝ) < 1 by norm_num)
+  obtain ⟨K, hK⟩ := exists_large n
+  refine ⟨K, fun I J hJ => ?_⟩
+  have h1 := rad_le (I := I) (I' := I ∪ J) (e := 2 * (1 / 2) ^ n) (by positivity) fun w h0 h1 =>
+    coarse Set.subset_union_left (fun k hk => hK k (hJ k (Or.resolve_left hk.1 hk.2))) (by linarith) h1
+  linarith
 
 /-! ### The strict inequality -/
 
@@ -339,12 +240,18 @@ theorem exists_interval : ∃ a b : ℝ, 0 ≤ a ∧ a < b ∧ b < 1 ∧
     ∀ r, a < r → r < b → ∃ I : Set ℕ, IsRad (HI I) r := by
   obtain ⟨n0, hex⟩ := exchange
   obtain ⟨k0, hk0⟩ := exists_large n0
-  obtain ⟨a, -, ha⟩ := exists_isRad (HI ∅)
-  obtain ⟨b, -, hb⟩ := exists_isRad (HI (Set.Ici k0))
-  refine ⟨a, b, ha.nonneg, ?_, (hb.le _ (by norm_num) (HI_bdd _)).trans_lt (by norm_num),
-    fun r h1 h2 => ⟨UU k0 r, greedy hex hk0 (ha.nonneg.trans_lt h1) (ha.bdd.mono ha.nonneg h1.le)
-      fun h3 => absurd (hb.le r (ha.nonneg.trans h1.le) h3) (not_le.2 h2)⟩⟩
-  by_contra! h1
-  exact not_bdd_of_isRad (Set.mem_Ici.2 (le_refl k0)) ha (hb.bdd.mono hb.nonneg h1)
+  have hb := isRad_rad (Set.Ici k0)
+  refine ⟨rad ∅, rad (Set.Ici k0), (isRad_rad ∅).nonneg, ?_,
+    (hb.le _ (by norm_num) (HI_bdd _)).trans_lt (by norm_num), fun r h1 h2 => ?_⟩
+  · by_contra! h1
+    exact not_bdd_of_isRad (Set.mem_Ici.2 (le_refl k0)) (isRad_rad ∅) (hb.bdd.mono hb.nonneg h1)
+  · obtain ⟨I, rfl⟩ := exists_eq_of_exchange rad_mono rad_late
+      (fun k hk I hI => by
+        have h3 := rad_le (I := I ∪ Set.Ioi k) (I' := insert k I) le_rfl fun w h3 h4 => by
+          rw [add_zero]
+          exact hex k (hk0 k hk) I (I ∪ Set.Ioi k) Set.subset_union_left hI
+            (fun j hj => Set.mem_union_right _ (Set.mem_Ioi.2 hj)) w h3 h4
+        rwa [add_zero] at h3) h1.le h2
+    exact ⟨I, isRad_rad I⟩
 
 end SpectralRadii

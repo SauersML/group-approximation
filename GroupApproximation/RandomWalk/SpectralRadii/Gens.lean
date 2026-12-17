@@ -12,7 +12,7 @@ upper limit in the definition of `spectralRadius s` is the radius of this walk
 A symmetric walk `K` with rational weights on `H` is the image of a walk on `H × V`, where `V` is a
 finite product of groups of order three, whose steps form a symmetric set without repetition and
 without `1`. Since `V` is finite, both walks have the same radius. The steps generate a subgroup,
-and this gives `exists_finset`.
+and this gives `exists_finset_card`.
 -/
 
 open Finset Filter Topology RatioLimit
@@ -335,21 +335,25 @@ theorem marks_not (c : Rep K m) (b : Bool) : marks K m (c, !b) = (marks K m (c, 
   · exact (inv_inv _).symm
   · rfl
 
+/-- The number of marked steps. -/
+theorem card_marks {N : ℕ} (hN : 0 < N) (hm : ∀ s, K.w s = m s / N) :
+    Fintype.card (Rep K m × Bool) = 2 * N := by
+  have hN0 : (0 : ℝ) < N := Nat.cast_pos.2 hN
+  have h1 : ∑ s, m s = N := by
+    have h2 := K.w_sum
+    simp only [hm] at h2
+    rw [← sum_div, div_eq_one_iff_eq hN0.ne'] at h2
+    exact_mod_cast h2
+  rw [Fintype.card_prod, Fintype.card_sigma, Fintype.card_bool]
+  simp only [Fintype.card_fin]
+  rw [h1, mul_comm]
+
 /-- Without the marks we get back the walk `K`. -/
 theorem marks_fst (hK : K.Symm) {N : ℕ} (hN : 0 < N) (hm : ∀ s, K.w s = m s / N)
     [Nonempty (Rep K m × Bool)] (n : ℕ) :
     ((uni (marks K m)).map (MonoidHom.fst H (Tag K m))).prob n = K.prob n := by
-  have hN0 : (0 : ℝ) < N := Nat.cast_pos.2 hN
   have hcard : (Fintype.card (Rep K m × Bool) : ℝ) = 2 * N := by
-    have h1 : ∑ s, (m s : ℝ) = N := by
-      have h2 := K.w_sum
-      simp only [hm] at h2
-      rw [← sum_div, div_eq_one_iff_eq hN0.ne'] at h2
-      exact h2
-    rw [Fintype.card_prod, Fintype.card_sigma, Fintype.card_bool]
-    push_cast
-    simp only [Fintype.card_fin]
-    rw [h1, mul_comm]
+    rw [card_marks hN hm, Nat.cast_mul, Nat.cast_ofNat]
   refine prob_eq_of_T (fun f x => ?_) n
   have h3 : ((uni (marks K m)).map (MonoidHom.fst H (Tag K m))).T f x =
       ∑ p : Rep K m × Bool, 1 / (Fintype.card (Rep K m × Bool) : ℝ) *
@@ -403,7 +407,7 @@ theorem exists_finset_of_injective (hx : Function.Injective x) (h1 : ∀ i, x i 
     (hτ : ∃ τ : Equiv.Perm ι, ∀ i, x (τ i) = (x i)⁻¹) {r : ℝ} (hr : IsRad (uni x) r) :
     ∃ (G : Type) (_ : Group G) (S : Finset G),
       (1 : G) ∉ S ∧ (∀ y ∈ S, y⁻¹ ∈ S) ∧ Subgroup.closure (S : Set G) = ⊤ ∧
-        spectralRadius (fun y : S => (y : G)) = r := by
+        S.card = Fintype.card ι ∧ spectralRadius (fun y : S => (y : G)) = r := by
   classical
   have hmem : ∀ i, x i ∈ Subgroup.closure (Set.range x) := fun i =>
     Subgroup.subset_closure ⟨i, rfl⟩
@@ -413,7 +417,7 @@ theorem exists_finset_of_injective (hx : Function.Injective x) (h1 : ∀ i, x i 
   have hS : ∀ y, y ∈ univ.image g ↔ ∃ i, g i = y := fun y => by
     rw [mem_image]
     exact ⟨fun ⟨i, _, h⟩ => ⟨i, h⟩, fun ⟨i, h⟩ => ⟨i, mem_univ i, h⟩⟩
-  refine ⟨Subgroup.closure (Set.range x), inferInstance, univ.image g, ?_, ?_, ?_, ?_⟩
+  refine ⟨Subgroup.closure (Set.range x), inferInstance, univ.image g, ?_, ?_, ?_, ?_, ?_⟩
   · intro h
     obtain ⟨i, hi⟩ := (hS _).1 h
     exact h1 i (by rw [← hg, hi]; rfl)
@@ -431,6 +435,7 @@ theorem exists_finset_of_injective (hx : Function.Injective x) (h1 : ∀ i, x i 
       exact ⟨fun ⟨i, hi⟩ => ⟨i, by rw [← hg, hi]⟩, fun ⟨i, hi⟩ => ⟨i, Subtype.ext (by rw [hg, hi])⟩⟩
     rw [h2]
     exact Subgroup.closure_closure_coe_preimage
+  · rw [card_image_of_injective _ hginj, card_univ]
   · obtain ⟨e, he⟩ : ∃ e : ι ≃ (univ.image g : Finset (Subgroup.closure (Set.range x))),
         ∀ i, ((e i : (univ.image g : Finset (Subgroup.closure (Set.range x)))) :
           Subgroup.closure (Set.range x)) = g i :=
@@ -443,31 +448,22 @@ theorem exists_finset_of_injective (hx : Function.Injective x) (h1 : ∀ i, x i 
 
 end Closure
 
-/-- **From a symmetric walk with rational weights to a finite set of generators.** -/
-theorem exists_finset {H : Type} [Group H] {K : Law H} (hK : K.Symm) (hq : Ratl K) {r : ℝ}
-    (hr : IsRad K r) : ∃ (G : Type) (_ : Group G) (S : Finset G),
+/-- **From a symmetric walk with rational weights to a finite set of generators.** If `N` is a common
+denominator of the weights, then the set has `2 * N` elements. -/
+theorem exists_finset_card {H : Type} [Group H] {K : Law H} (hK : K.Symm) {N : ℕ} (hN : 0 < N)
+    {m : K.ι → ℕ} (hm : ∀ s, K.w s = m s / N) {r : ℝ} (hr : IsRad K r) :
+    ∃ (G : Type) (_ : Group G) (S : Finset G),
       (1 : G) ∉ S ∧ (∀ x ∈ S, x⁻¹ ∈ S) ∧ Subgroup.closure (S : Set G) = ⊤ ∧
-        spectralRadius (fun x : S => (x : G)) = r := by
+        S.card = 2 * N ∧ spectralRadius (fun x : S => (x : G)) = r := by
   classical
-  obtain ⟨N, hN, m, hm⟩ := exists_denominator hq
-  -- there is at least one step
   have hne : Nonempty (Rep K m × Bool) := by
-    have h1 : (univ : Finset K.ι).Nonempty := by
-      by_contra h2
-      have h3 := K.w_sum
-      rw [not_nonempty_iff_eq_empty.1 h2, sum_empty] at h3
-      exact zero_ne_one h3
-    obtain ⟨s, -⟩ := h1
-    have h4 : 0 < m s := by
-      refine Nat.pos_of_ne_zero fun h5 => ?_
-      have h6 := K.w_pos s
-      rw [hm, h5, Nat.cast_zero, zero_div] at h6
-      exact lt_irrefl 0 h6
-    exact ⟨(⟨s, ⟨0, h4⟩⟩, true)⟩
+    rw [← Fintype.card_pos_iff, card_marks hN hm]
+    exact Nat.mul_pos two_pos hN
   have hτ : ∃ τ : Equiv.Perm (Rep K m × Bool), ∀ p, marks K m (τ p) = (marks K m p)⁻¹ :=
     ⟨Equiv.prodCongr (Equiv.refl _) ⟨Bool.not, Bool.not, Bool.not_not, Bool.not_not⟩,
       fun p => marks_not p.1 p.2⟩
-  exact exists_finset_of_injective marks_injective marks_ne_one hτ
+  obtain ⟨G, hG, S, h1, h2, h3, h4, h5⟩ := exists_finset_of_injective marks_injective marks_ne_one hτ
     (isRad_of_fst hK (uni_symm hτ) (fun n => by rw [marks_fst hK hN hm]) hr)
+  exact ⟨G, hG, S, h1, h2, h3, h4.trans (card_marks hN hm), h5⟩
 
 end SpectralRadii

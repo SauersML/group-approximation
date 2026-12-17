@@ -6670,9 +6670,12 @@ import GroupApproximation.RandomWalk.SpectralRadii.Big
 import GroupApproximation.RandomWalk.SpectralRadii.Cert
 import GroupApproximation.RandomWalk.SpectralRadii.Converse
 import GroupApproximation.RandomWalk.SpectralRadii.Defs
+import GroupApproximation.RandomWalk.SpectralRadii.FreeProductRadius
 import GroupApproximation.RandomWalk.SpectralRadii.Gain
 import GroupApproximation.RandomWalk.SpectralRadii.Gens
 import GroupApproximation.RandomWalk.SpectralRadii.Greedy
+import GroupApproximation.RandomWalk.SpectralRadii.Interval
+import GroupApproximation.RandomWalk.SpectralRadii.IntervalLemma
 import GroupApproximation.RandomWalk.SpectralRadii.Main
 import GroupApproximation.RandomWalk.SpectralRadii.ModelTests
 import GroupApproximation.RandomWalk.SpectralRadii.Rad

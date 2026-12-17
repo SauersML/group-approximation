@@ -30,15 +30,30 @@ Page 2, Section 1.3, verbatim:
 * Section 2.1: "Throughout the paper, all generating sets will be finite and symmetric:
   `S = S⁻¹`." Section 2.2: "Whenever we mention a group `G`, we mean a pair `(G,S)` where
   `S = {s₁, …, s_k}` is a ordered symmetric generating set of `G` of size `k`. [...] We call these
-  marked groups". So a generating set is a list `s : Fin k → G`; the same element may stand in the
-  list several times, and `|S|` is the length `k` of the list. `openProblem71` uses this
-  convention.
-* A reader may prefer sets without repetition, and may not want `1` as a generator. The stronger
-  theorem `exists_spectralRadius_eq` gives such a set for every number.
+  marked groups". Section 2.2 adds that marked groups can be thought of as epimorphisms `F_k ↠ G`, and
+  Section 3.3 uses the trivial group in this way. So an element may stand in the list several times, and
+  `1` may be a generator. `openProblem71` uses this convention: a generating set is a list
+  `s : Fin k → G`, and `|S|` is its length `k`. A reader may prefer sets without repetition and without
+  `1`; `exists_spectralRadius_eq` gives such a set for every number, so the answer is the same in both
+  readings.
 * We ask for at least one generator. (With the empty list, the trivial group would get the number
   `0`, which the paper excludes by writing `X_{ρ,k} ⊂ (0,1]`.)
 * A group with a finite generating set is countable, so it is no restriction that `G` runs through
   the groups in the lowest universe `Type`.
+
+## A fixed number of generators, and the question of Bell, Liu and Mishna
+
+The proof gives an interval of spectral radii for every number `k ≥ 465920` of generators, again for sets
+without repetition and without `1` (`exists_interval_card`). It also shows that no number from some `y₀`
+on is an example for the question [BLM23, Question 4.2] cited above: J. Bell, H. Liu, M. Mishna, *Cogrowth
+series for free products of finite groups*, https://arxiv.org/abs/2110.00089, page 17, verbatim:
+
+> Question 4.2. Does there exist `α ∈ [2√2, ∞)` that cannot be realized as `1/ρ_{G,S}` for some
+> finitely generated group `G` and finite symmetric generating set `S`?
+
+There `ρ_{G,S}` is the radius of convergence of `∑ c(n) zⁿ`, so `1/ρ_{G,S} = limsup c(n)^{1/n}`, which
+is `|S| ρ(G,S)` in the notation used here. `exists_card_mul_spectralRadius_eq` says that every number
+from some `y₀` on is realized. It says nothing about the numbers between `2√2` and `y₀`.
 -/
 
 open Filter
