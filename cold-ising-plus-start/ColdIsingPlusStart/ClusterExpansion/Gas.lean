@@ -26,6 +26,9 @@ The proof uses neither trees nor multisets.  For a function `F` of finite sets l
 the sum of `|mob F K| * θ K` over `K ⊆ S`, where `mob F` is the Möbius inverse.  This is a norm
 that is submultiplicative for the *pointwise* product.  So the norm of `exp F` and of
 `-log (1 - F)` can be estimated by the power series, and the theorem follows by induction on `S`.
+
+The condition on the weights in `expansion` has the form of the one of R. Kotecký and D. Preiss,
+*Cluster expansion for abstract polymer models*, Comm. Math. Phys. 103 (1986), 491-498.
 -/
 
 @[expose] public section

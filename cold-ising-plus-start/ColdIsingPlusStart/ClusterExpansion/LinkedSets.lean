@@ -44,7 +44,7 @@ variable {nb : V → Finset V}
 theorem Reached.eq_empty {U A S : Finset V} (h : Reached nb U A) (hA : A ⊆ S)
     (hU : ∀ u ∈ U, u ∉ S) : A = ∅ := by
   by_contra hne
-  rcases h A (Finset.Subset.refl A) (Finset.nonempty_iff_ne_empty.2 hne) with
+  rcases h A (Finset.Subset.refl A) (Finset.ne_empty_iff_nonempty.1 hne) with
     ⟨b, hb, hb'⟩ | ⟨a, ha, _⟩
   · exact hU b hb' (hA hb)
   · rw [Finset.sdiff_self] at ha
