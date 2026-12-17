@@ -47,7 +47,7 @@ Proof: `a-line-has-at-most-one-fast-phase-proof`.
 ## What it does not say
 
 - A fast phase with a slow rival is not excluded. All we know is that islands of the fast phase are cheap in the slow one.
-- The constant in (Fb) may grow at most exponentially with the length of `J`. If both phases forget every fixed window exponentially fast, but with a constant that grows faster than that, nothing is proved here.
+- The constant in (Fb) may grow at most exponentially with the length of `J`. If both phases forget every fixed window exponentially fast, but with a constant that grows faster than that, nothing is proved here. For monotone rules no such condition is needed (`monotone-rules-on-a-line-have-at-most-one-fast-phase`).
 - It does not say what makes a phase slow, nor that this is hierarchical. All that is shown is that the forgetting in part 2 is not exponential. Islands of `nu` of all sizes `n`, each of which dies in a time proportional to `n`, are enough for that, if their probability is not exponentially small in `n`.
 - No rate is given here for "large `n`" in part 1. For part 2 there is one in `a-rate-for-rivals-of-a-fast-phase`: next to a fast phase every other one forgets no faster than `exp(-K t^a)` with an explicit `a < 1`.
 
