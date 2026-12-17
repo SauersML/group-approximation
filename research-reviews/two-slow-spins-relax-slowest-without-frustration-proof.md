@@ -15,6 +15,8 @@ No gap was found.
 
 **Not checked.** The results cited from Physics Commons, and priority.
 
+**Added later: a numerical test by the same reader.** In floating point, 1500 random systems with 2 to 5 spins, one or two of them slow, random strengths, random signs and random rates. The smallest quotient (gap among odd functions with signs)/(the same without signs) was 1 up to rounding, and the largest quotient (gap with a stronger bond)/(gap before) was 1 up to rounding. So no exception. Program: `experiments/glauber-and-merging-checks/glauber.py`. The sentence "nothing was computed" above is about the first reading.
+
 ## Names and versions on main
 
 - `two-slow-spins-relax-slowest-without-frustration`: sha256 `7e3b3385611af80b64f8de8143e2a5a6659b260c1050f6ce7f4a5e96fccb8963`

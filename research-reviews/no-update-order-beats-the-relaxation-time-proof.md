@@ -13,6 +13,8 @@ AI review, by hand, 17 December 2026, by a reader who had no part in the work. N
 
 No gap was found. An independent proof with the constant 64, written by the reader from a one-line hint, was on main before in `ising-sweeps-gain-at-most-a-logarithm`.
 
+**Added later: a numerical test by the same reader.** In floating point, 300 random systems with 3 to 5 spins and arbitrary interactions, one random fixed order each. The smallest value of `n t_mix(sweep) / t_rel(random updates)` was 0.41, where the statement needs at least 0.05. So no exception, and room to spare in small systems. Program: `experiments/glauber-and-merging-checks/glauber.py`. The sentence "nothing was computed" above is about the first reading.
+
 ## Names and versions on main
 
 - `no-update-order-beats-the-relaxation-time`: sha256 `341a5fe6f8ad1882ff3dd4daba1b83ce93257129c6c72efa6287e76682842f9d`

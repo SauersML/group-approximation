@@ -18,6 +18,8 @@ No gap was found.
 
 **Not checked.** The paper of 2010 and the page were not opened by me; what the claim page says about them is the author's reading. Priority was not judged.
 
+**Added later: an exact test by the same reader.** All graphs with 2 to 5 vertices (up to renaming the vertices), several choices of `R`, `D`, `s` and of the locked heads, 15462 cases in exact fractions. Lemma 2 held in each of them; the largest quotient (sum over the pairs)/(derivative) was 0.924. Two locked heads never raised the value when they merged. For Proposition 3 the real process was computed from its forward equation in floating point, in 188 cases on the same graphs: the largest quotient (real process)/(bound) was 0.90, and in the 33 cases with bound 0 the real value was 0 too. These are small graphs; they test the statements, not the limits in Sections 2 to 4. Program: `experiments/glauber-and-merging-checks/merging.py`. The sentence "nothing was computed" above is about the first reading.
+
 ## Names and versions on main
 
 - `bounded-merger-rates-never-make-an-infinite-empire`: sha256 `b68546ae16f5382ee0f57fd3c1733d276de7885e1ffdcab67e10c230381bdf16`
