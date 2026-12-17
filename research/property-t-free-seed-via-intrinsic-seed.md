@@ -19,6 +19,11 @@ radical, `E` is not MF.  This is exactly `property-t-free-torsion-free-fp-non-mf
 and its proof inherits the no-`(T)` clause.  The acylindrical-hyperbolicity
 clause of `(TFS1)` is discarded.
 
+**Note of 17 December 2026.**  `torsion-free-fp-ah-mf-radical-seed` is answered
+by `intrinsic-mf-radical-seed-via-bi-orderable-group`, without the Higman group.
+So the torsion-free leg below is closed.  The Leavitt leg is open, and with it
+`property-t-free-manuscript-results`.  What follows was written before.
+
 **What this route changes.**  Before this route, the only route that fed
 `torsion-free-fp-ah-mf-radical-seed` toward the goal was
 `property-t-free-torsion-free-via-intrinsic-seed`.  That route also requires

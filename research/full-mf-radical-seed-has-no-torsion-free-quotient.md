@@ -52,5 +52,6 @@ impossibility theorem, and in particular:
 - it does not contradict the archive's torsion-free theorem.
   `defect-saturation-full-mf-radical` builds a torsion-free full-MF-radical
   group directly, with property `(T)`, rather than transferring one out of an
-  arbitrary input; the open target is the property-`(T)`-free version
+  arbitrary input. The property-`(T)`-free version was the open target when
+  this was written; it is answered since 17 December 2026, see
   `property-t-free-torsion-free-full-mf-radical`.
