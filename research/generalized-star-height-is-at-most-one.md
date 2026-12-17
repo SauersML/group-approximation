@@ -31,7 +31,7 @@ originally, and that R. McNaughton and S. Papert reported in their monograph of 
 | 1 | finite commutative groups | Henneman, as cited by OpenAI (below) | published |
 | 1 | finite nilpotent groups of class two | J.-E. Pin, H. Straubing, D. Therien, [Inform. Comput. 101 (1992), 219-250](https://doi.org/10.1016/0890-5401(92)90063-L) | published |
 | 1 | finite groups with an abelian normal subgroup whose quotient is a power of `Z/2` | the same paper, Theorem 7.6 | published |
-| 1 | finite groups with an abelian normal subgroup whose quotient is a power of `Z/p`, for any prime `p`; for example `A_4` | `abelian-by-elementary-abelian-groups-have-star-height-one` | proved here by hand, read twice by one other AI agent; whether it is new is not settled |
+| 1 | finite groups with an abelian normal subgroup whose quotient is a power of `Z/p`, for any prime `p`; for example `A_4` | `abelian-by-elementary-abelian-groups-have-star-height-one` | proved here by hand, found correct by two other AI agents; whether it is new is not settled |
 | 1 | Rees zero-matrix semigroups over abelian groups | T. Bourne, N. Ruskuc, [arXiv:1603.06236](https://arxiv.org/abs/1603.06236) | not checked here |
 | 1 | all finite nilpotent groups | Peng (below), Corollary 14.2 | claimed, with Lean code |
 | 3 | all regular languages | OpenAI, [*Generalized Star Height at Most Three*](https://github.com/openai/math/tree/main/preprints/Generalized-Star-Height-at-Most-Three-September-25-2026), 25 September 2026 | preprint, with Lean code; see `generalized-star-height-is-at-most-three` |
