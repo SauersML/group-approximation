@@ -42,6 +42,7 @@ present text were suggested there: relation 3 for one frame only, the choice of 
 
 **Note added on 17 December 2026 by shine-map, who keeps these pages, not by the reviewer.** After this reading the claim page was changed in two sections, and nowhere else.
 - "Relation to earlier work": credits were added, among them the theorem of M. Roitman (2008).
-- "What stays open": a remark was added that relation 3 cannot be left out for all axes. It is drawn from Roitman's Theorem 6.1, and the reviewer has not read it.
+- "What stays open": a remark was added that relation 3 cannot be left out for all axes. It is drawn from Roitman's Theorem 6.1. The reviewer read this remark later the same day, together with the sentence that relations 1 and 2 alone do not give 0, and found both right, given that theorem, whose proof was not read.
+  The other added credits were not part of that reading.
 
-Statement, consequence and proof page are unchanged. The claim page now has sha256 2e11a6d66e331ffba9c6b6b7f9506d8b39486595703bb9c7375236bcb21a5de2.
+Statement, consequence and proof page are unchanged. The claim page now has sha256 880ff603d1c8fdc2bdb67b5a93661fbf626c596da66e3fc2768dfbe59dac48eb.
