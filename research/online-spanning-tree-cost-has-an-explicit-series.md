@@ -48,6 +48,34 @@ Programs and outputs are in `experiments/online-spanning-tree-series-2026-12-17/
 
 None of this is a proof of any digit.
 
+## A second form in which one property is enough
+
+This part is short algebra; no second reader has checked it yet. Put `X_i = x_i b_i^2`, `R_i = 1/b_i` and `Φ = 2 Σ x_i b_i - G`. Then `dΦ = Σ R_i dX_i`, so `R_i = ∂Φ/∂X_i`, and (1) becomes
+
+`(2E - 1) Φ = (1/2) Σ_i i X_i + (1/4) Σ_(i,j) ij X_i X_j T_ij`, `T_ij = R_i R_j (2 - 2u - 2v + uv)`, `u = R_i/R_(i+j)`, `v = R_j/R_(i+j)`,   (2)
+
+where `E` multiplies a term by its degree. The first terms of `u` and `v` are `u_0 = i/(i+j)` and `v_0 = j/(i+j)`. With `u = u_0 - p`, `v = v_0 - q`
+
+`T_ij = R_i R_j ( u_0 v_0 + (2 - v_0) p + (2 - u_0) q + pq )`.
+
+**So all coefficients of `Φ` are at least 0 as soon as this holds: for all `i < k`, all coefficients of `R_i/R_k` except the first one are at most 0.** We checked this exactly for `Σ i k_i ≤ 9`, and for random real sizes with up to 5 other pieces. The pair (2,4), which destroys the same argument for (1), is no exception here.
+
+On the line of single places `Φ(X) = X/2 + X^2/192 + X^3/2304 + 11731 X^4/209018880 + ...`, and the conjecture reads
+
+`c = max_(X ≥ 0) ( 2√X - Φ(X) )`.
+
+With 1, 2, 3, ..., 9 terms of `Φ` the maximum is 2, 1.9279, 1.9109, ..., 1.8973, decreasing towards 1.8958.
+
+## More patterns
+
+* **Monotone in the tails.** Let `N(s) = Σ_(a ≥ s) x_a/a`. The coefficients of `G_1 - G` as a power series in the function `N` have densities `μ(a,b,...) = ∂_a ∂_b ... (ab... f(a,b,...))`. We have `μ(a,b) = 4a^2b^2/(a+b)^4`. For three pieces `μ` is a quotient whose numerator has 75 terms, all positive. Exact tests with up to 5 pieces gave no negative value. This is stronger than (a).
+* **Along best paths.** The equations for the best paths, integrated numerically for a dozen starting points, gave no sign of a kink. The second derivatives of `G` stay bounded. At `x_1 = 1` we get `∂^2G/∂x_1^2 ≈ -0.41`.
+* **An identity for two best paths from the same start.** Let `Δ` be the difference of the two paths and a bar the mean, let `r_e` be the rate and `θ_e` the price limit of a merger `e`, and let `s` be the time in which `x` falls like `e^(-2s)`. Then
+
+  `∫ e^s ( Σ_e r̄_e (Δθ_e)^2 - (1/2) Σ_(i,j) Δy_i Δy_j Q̄_ij ) ds = 0`
+
+  without any error term. So `G` has no kink at a point if this integral is positive for all pairs of different paths that start there. (Not read by a second reader.)
+
 ## What would prove it
 
 * **Better strategies step by step.** Start with the rule that joins two pieces if the price is below the drop of `G_1` divided by the remaining time, compute its cost, take the rule that belongs to this cost, and so on. Each cost is the value of a linear transport equation, so it has no kinks for `Σ y_i < 1`, and each is the cost of a real strategy as long as the prices are positive. If all of them have only negative coefficients from degree 2 on, then the sums of these coefficients are bounded by `G_1`, and (a) and (b) should follow. For the first rule the signs are right up to weight 10.
@@ -55,10 +83,25 @@ None of this is a proof of any digit.
 
 ## Attempts
 
+On the signs, that is on (a):
+
 1. **Induction on the degree through the bracket in (1).** Let `Q_ij` be the bracket. If all coefficients of all `Q_ij` were positive, (a) would follow at once. They are not: `Q_24` contains `-(16/14175) x_1`. The products `Q_ij/(b_i b_j)` and `Q_ij/b_i^2`, the differences `1/b_(i+j) - 1/b_i - 1/b_j`, and `-b_(i+j)/b_i` have only positive coefficients of degree `≥ 1` up to weight 10. But we found no closed system of recursions between them.
-2. **Coordinates along the best strategy.** With `c_i = lim e^(2t) x_i(t)` as coordinates the equation becomes a system of ordinary differential equations. In them no natural quantity has a sign. In the coordinates `x`, the functions `Σ c_i(x)` and `Σ i c_i(x)` have only positive coefficients (up to weight 9).
-3. **Generating functions.** With `ψ(s) = Σ y_i e^(-is)` the first terms are `G_1 = 2 ∫ sψ ds` and `G_2 = -(1/3) ∫ sψ^2 ds`. The third one is no longer an integral over one variable with a positive kernel.
-4. **Convergence by majorants.** It breaks at large sizes: a piece of size `i` meets small pieces of size `j` at a rate that is `i/j` times too large for a bound by absolute values. The cancellation needs a derivative in the size at each step, and these losses add up.
-5. **Smoothness by a second variation.** This is about the question whether `G` is differentiable. The second variation of the cost along a best path is `∫ ( Σ_e rate_e (δθ_e)^2 - (1/2) Σ_(i,j) w_i w_j Q_ij )`. Kinks are excluded if a matrix `P_ij = λ/(i+j)^2` satisfies a Riccati inequality along all best paths. At the start `x_1 = 1` this holds in one direction that we tested for `λ` between about 2.3 and 8. To prove it everywhere one needs bounds for the `b_i` that are good to about ten percent on the whole space. We do not have them.
+2. **The second form (2).** Here the products are harmless, but the condition on `R_i/R_k` is not linear in `Φ`: one has to show that `1/∂_kΦ` has coefficients `≤ 0` after the first one. We found no induction that gives this back.
+3. **Cones of densities.** The recursion for `μ` does not preserve the cone `|a ∂_a μ| ≤ 2μ`, nor smaller cones of this kind: a kink at `a = b` is enough to make a value for three pieces negative. The class must contain smoothness.
+4. **Laplace transforms.** `f(a,b)/(ab)^2` and `f(a,b,c)/(abc)^2` are Laplace transforms of functions that we know exactly: `min(σ,τ)^2/3` for two pieces, and for `u ≤ v ≤ w`
+
+   `(2/9) u^2` if `w ≥ u+v`, and `(4/15)(u^2 + uw + vw) + (2/45) v^2 - (14/45) w^2` if `w < u+v`.
+
+   The second one is negative just below `w = u+v` when `v > 2.5u`. So the simple guess "completely monotone" is false. The negative part comes only from the term `(1/2) Σ i x_i h_i^2`, `h = ∂(G_1 - G)`. In these variables the equation is short: with `b_i = ∫ β(s) e^(-is) ds` and `φ(s) = 1 - Σ y_i e^(-is)`
+
+   `G = (1/4) ∬ β(s)β(t) ( 1 + φ(s+t)^2 + 2φ(s)φ(t) - 2φ(s+t)(φ(s)+φ(t)) ) ds dt`.
+5. **Coordinates along the best strategy.** With `c_i = lim e^(2t) x_i(t)` as coordinates the equation becomes a system of ordinary differential equations. In them no natural quantity has a sign. In the coordinates `x`, the functions `Σ c_i(x)` and `Σ i c_i(x)` have only positive coefficients (up to weight 9).
+6. **Generating functions.** With `ψ(s) = Σ y_i e^(-is)` the first terms are `G_1 = 2 ∫ sψ ds` and `G_2 = -(1/3) ∫ sψ^2 ds`. The third one is no longer an integral over one variable with a positive kernel.
+7. **Convergence by majorants.** It breaks at large sizes: a piece of size `i` meets small pieces of size `j` at a rate that is `i/j` times too large for a bound by absolute values. The cancellation needs a derivative in the size at each step, and these losses add up.
+
+On the question whether `G` is differentiable:
+
+8. **Smoothness by a second variation.** The second variation of the cost along a best path is `∫ ( Σ_e rate_e (δθ_e)^2 - (1/2) Σ_(i,j) w_i w_j Q_ij )`. Kinks are excluded if a matrix `P_ij = λ/(i+j)^2` satisfies a Riccati inequality along all best paths. At the start `x_1 = 1` this holds in one direction that we tested for `λ` between about 2.3 and 8. With one constant `λ` it fails near `Σ y_i = 1`, because very large pieces have small `i b_i` (down to about 0.7 instead of 2). Up to about `Σ y_i = 0.5` it looks true for `λ ≥ 2`.
+9. **Second derivatives with a sign.** If `∂_l (b_i + b_j - b_(i+j)) ≤ 0` for all sizes, which says that every price limit falls when pieces are added, then the second derivatives are bounded at every inner point (all `y_i > 0`, `Σ y_i < 1`), and kinks are impossible there. In all our numerical tests, with sizes up to 48, this is true. But the inequality is not preserved by the equations alone: when `b` changes by a multiple of `1/i`, it can get lost. A proof needs numbers, not only signs. For single coefficients the inequality is false.
 
 **Status (2026-12-17).** Conjecture and computations by an AI agent. A search by another AI agent on the same day (GitHub, DataCite, the web) found no series and no value of `c` beyond Shmalo's interval; our numbers themselves were not sent to any search service.
