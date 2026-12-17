@@ -15,19 +15,25 @@ A closed orientable irreducible 3-manifold is *geometric*, or a *graph manifold*
 
 The proof gives `N = 2(36 * 504^2 * 49 + 1)`, about 9 * 10^8. No attempt was made to make it small. By Button, `N = 4` is too small.
 
-The same `N` works for compact graph manifolds whose boundary consists of tori: such a manifold is a retract of its double.
+The same `N` works for compact graph manifolds whose boundary consists of tori: such a manifold is a retract of its double. In particular it works for all compact Seifert fibred 3-manifolds. Over the real numbers use the size `2N`, because `GL_N(C)` is a subgroup of `GL_(2N)(R)`.
 
 ## Who asked
 
 - J. O. Button, *A 3-manifold group which is not four dimensional linear*, [arXiv:1210.3068](https://arxiv.org/abs/1210.3068) (2012), introduction: "is there n in N such that all finitely generated 3-manifold groups embed in GL(n,C)?"
-- S. Friedl, M. Gill, S. Tillmann, [arXiv:1703.06609](https://arxiv.org/abs/1703.06609) (2017), a question at the end of the introduction: "Does there exist a natural number n such that the fundamental group of every compact 3-manifold admits a faithful representation into GL(n,C)?"
-- Problem 3.37(b) of the K3 problem list (2026), as cited by X. Wu and S. Ye, [arXiv:2610.17608](https://arxiv.org/abs/2610.17608). They write that their construction gives no such bound. We have not seen the list itself.
+- M. Aschenbrenner, S. Friedl, H. Wilton, *3-manifold groups*, [arXiv:1205.0202v3](https://arxiv.org/abs/1205.0202v3), Question 9.14(2): "Does there exist an n such that every finitely generated 3-manifold group has a faithful representation in GL(n,R)?" They add: "we do not even know whether there is an n such that the fundamental group of any Seifert fibered manifold embeds in GL(n,R)".
+- S. Friedl, M. Gill, S. Tillmann, [arXiv:1703.06609](https://arxiv.org/abs/1703.06609) (2017), Question 1.5(1): "Does there exist a natural number n such that the fundamental group of every compact 3-manifold admits a faithful representation into GL(n,C)?"
+- R. I. Baykur, R. C. Kirby, D. Ruberman (editors), *K3: A New Problem List in Low-Dimensional Topology* (2026), Problem 3.37(b), p. 157: "If so, can one bound the dimension of a faithful linear representation?" Remark 2 there says of Seifert fibred spaces: "it does not appear to be known whether there is a universal upper bound on the dimension of such a representation."
 
-**What is answered and what is not.** The theorem answers the question for all manifolds without mixed summands. For mixed manifolds it stays open here; see `all-3-manifolds-linear-iff-mixed-ones-share-a-size`.
+**What is answered and what is not.** If the proof is right, the remarks on Seifert fibred manifolds are answered, and the questions are answered for all manifolds without mixed summands. For mixed manifolds they stay open here; see `all-3-manifolds-linear-iff-mixed-ones-share-a-size`.
 
-**What was known.** D. T. Wise, [arXiv:2610.13801](https://arxiv.org/abs/2610.13801), and Wu and Ye (both October 2026) proved that every closed graph manifold group is linear. Wise finds 5 x 5 matrices for a subgroup of finite index, Wu and Ye 73 x 73 matrices. The index depends on the manifold, and so does the size for the whole group. The gluing step below is Wise's degree argument. What we add are representations of the original Seifert pieces, whose size does not depend on the piece.
+**What was known.** D. T. Wise, [arXiv:2610.13801](https://arxiv.org/abs/2610.13801), and X. Wu and S. Ye, [arXiv:2610.17608](https://arxiv.org/abs/2610.17608) (both October 2026), proved that every closed graph manifold group is linear.
 
-*Searched on 16 December 2026:* web searches with excerpts, the papers above, our own graph. We found no earlier answer.
+- **A uniform size for a part of the class is due to Wu and Ye.** Their Proposition 3.8 gives the size 73 for all compact graph manifolds whose blocks are products `Q x S^1` with `Q` orientable, of positive genus and with boundary, with any gluing maps. Wise has the size 5 if moreover every `Q` has an even number of boundary circles.
+- For a general graph manifold both papers pass to a finite cover of this kind. The index of the cover depends on the manifold, and so does the size for the whole group. Both papers say that they get no uniform bound in general.
+
+The gluing step below is Wise's degree argument. What we add are representations of the original Seifert pieces, with cone points and any genus, whose size does not depend on the piece.
+
+*Searched on 16 December 2026, by two agents:* web searches with excerpts, the papers above, our own graph. We found no earlier uniform size for all graph manifolds, nor for all Seifert manifolds. Not searched: MathOverflow, MathSciNet, zbMATH, Google Scholar. Not opened: papers of Liu, of Hagen and Przytycki, of Douba and Tsouvalas, and of Wise on tubular groups.
 
 ## The idea
 
