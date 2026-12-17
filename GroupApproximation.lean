@@ -6514,6 +6514,14 @@ import GroupApproximation.RayGraphs.Model
 import GroupApproximation.RayGraphs.Regions
 import GroupApproximation.RayGraphs.Rigidity
 import GroupApproximation.RayGraphs.Wind
+import GroupApproximation.Sigma1.Artin
+import GroupApproximation.Sigma1.Basic
+import GroupApproximation.Sigma1.ConjectureFails
+import GroupApproximation.Sigma1.ConjectureHolds
+import GroupApproximation.Sigma1.Cyclic
+import GroupApproximation.Sigma1.Defs
+import GroupApproximation.Sigma1.Kernel
+import GroupApproximation.Sigma1.Tests
 import GroupApproximation.SoficEntropy.Count
 import GroupApproximation.SoficEntropy.Defs
 import GroupApproximation.SoficEntropy.Main
