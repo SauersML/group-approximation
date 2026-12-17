@@ -148,7 +148,9 @@ theorem range_unr (h : X → Circle) (j : X → P) :
   · rintro ⟨⟨⟨t, x⟩, hx⟩, rfl⟩
     exact ⟨x, Prod.ext (Eq.symm hx) rfl⟩
   · rintro ⟨x, hx⟩
-    exact ⟨⟨(z.1, x), (congrArg Prod.fst hx).symm⟩, Prod.ext rfl (congrArg Prod.snd hx)⟩
+    have h1 : h x = Circle.exp z.1 := congrArg Prod.fst hx
+    have h2 : j x = z.2 := congrArg Prod.snd hx
+    exact ⟨⟨(z.1, x), h1.symm⟩, Prod.ext rfl h2⟩
 
 /-- The infinite cyclic covering, as a subset of `ℝ × P`, if `X` is embedded in `P`. -/
 def unrHomeo (h : X → Circle) {j : X → P} (hj : IsEmbedding j) :
