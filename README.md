@@ -19,7 +19,7 @@
 - **Does a cold Ising magnet in a cube, held at plus outside, forget its start in polynomial time?** (after Levin, Peres and Wilmer) [Yes in dimension 3](research/cold-ising-plus-boundary-mixes-fast-in-dimension-3.md), at low temperature.
 - **Does exclusion keep its KPZ limit if pieces are redrawn at random?** (Quastel and Sarkar, 2020) [Yes, from every start](research/reversible-moves-keep-the-limit-from-every-start.md).
 - **Do averages along commuting actions converge for every countable group?** (Bergelson, 2008) [Yes](research/multiple-averages-converge-for-every-countable-group.md). [[Lean](GroupApproximation/MultipleAverages/Main.lean)]
-- **Which numbers are spectral radii of groups?** (Kassabov and Pak, 2024) [All in (0, 1]](research/every-number-is-a-spectral-radius.md). [[Lean](palomar-packages/every-spectral-radius)]
+- **Which numbers are spectral radii of groups?** (Kassabov and Pak, 2024) [Every number with 0 < r ≤ 1](research/every-number-is-a-spectral-radius.md). [[Lean](palomar-packages/every-spectral-radius)]
 - **Do the odds of an aperiodic random walk on a group always settle?** (Dor-On, 2021) [No](research/strong-ratio-limit-property-can-fail.md). [[Lean](palomar-packages/ratio-limit)]
 - **Can 1/2 be an eigenvalue of a Cayley graph?** (Bordenave and Salez, 2016) [Yes](research/cayley-graphs-can-have-the-eigenvalue-one-half.md). [[Lean](palomar-packages/cayley-graph-eigenvalue-one-half)]
 - **How fast do random walks on triangulations and on evolutionary trees settle?** (Aldous, 2000) [Slower than the conjectured n^(3/2)](research/tree-walks-relax-slower-than-n-to-three-halves.md).
