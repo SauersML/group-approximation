@@ -10,7 +10,7 @@ requires:
 
 *16 December 2026. Written by one AI agent. Nobody else has read it yet.*
 
-All representations are over `C` or over a purely transcendental extension of `C`. A finitely generated group with a faithful representation of size `N` over such a field embeds in `GL_N(C)`.
+All representations are over `C` or over a purely transcendental extension of `C`. A countable group with a faithful representation of size `N` over such a field embeds in `GL_N(C)`, because the matrix entries lie in a countable field of characteristic 0, and every such field embeds in `C`.
 
 ## 0. Peripheral types
 
@@ -24,9 +24,9 @@ Fix `d = 504 = 7 * 72` and `a = 72 * 49 = 3528`, so that `504^2 = 72 a = 72^2 * 
 
 Let `G` be the fundamental group of an orientable Seifert manifold with orientable hyperbolic base orbifold `O`, of genus `g`, with cone points of orders `alpha_1, ..., alpha_r` and with `k` boundary circles. So
 
-`G = < a_j, b_j, x_i, c_e, z | z central, x_i^(alpha_i) z^(beta_i) = 1, [a_1,b_1]...[a_g,b_g] x_1...x_r c_1...c_k = 1 >`,
+`G = < a_j, b_j, x_i, c_e, z | z central, x_i^(alpha_i) z^(beta_i) = 1, [a_1,b_1]...[a_g,b_g] x_1...x_r c_1...c_k = z^b >`,
 
-with `gcd(alpha_i, beta_i) = 1`. The peripheral groups are `P_e = <c_e, z> = Z^2`. In this section the index `e` runs over the boundary circles.
+with `gcd(alpha_i, beta_i) = 1`. If `r >= 1` or `k >= 1` we take `b = 0`, by changing `beta_1` or `c_1`. Only for `r = k = 0` (a circle bundle over a closed surface) `b` may be different from 0. The peripheral groups are `P_e = <c_e, z> = Z^2`. In this section the index `e` runs over the boundary circles.
 
 **Lemma 1.** *Let `zeta^7 = 1`; if `k = 0` let `zeta = 1`. There is an irreducible representation `F_zeta` of `G` of dimension `d` with `z = zeta` in which every `x_i` is diagonalizable and every `c_e` is diagonalizable with each 7th root of unity as an eigenvalue of multiplicity 72. If `zeta = 1` there is also a representation `F''` of dimension `d - 1` with `z = 1` in which `c_e` has the same eigenvalues, with one eigenvalue 1 less.*
 
@@ -36,7 +36,7 @@ with `gcd(alpha_i, beta_i) = 1`. The peripheral groups are `P_e = <c_e, z> = Z^2
 - *For `c_e`:* as in the statement. The determinant is 1, because the product of all 7th roots of unity is 1.
 - *If `g >= 1`:* add two further classes, `Y` with `D` different eigenvalues, and the class of the inverses.
 
-The product of all determinants is 1. Let `mu_s` be the largest multiplicity in the class number `s`. Then `D - mu_s` is at least `D - ceil(D/alpha_i) - 1` for `x_i`, which is at least 250 and grows with `alpha_i`; it is at least 431 for `c_e`, and `D - 1` for the two extra classes. We need that the sum is larger than `2D`. For `D = 504` the values for orders 2, 3, 4, 5, 7 are 251, 335, 377, 402, 431, and 432 for `c_e`. For `D = 503`, needed only if `k >= 1`, they are 250 and 334 for orders 2 and 3, and 431 for `c_e`.
+The product of all determinants is 1. The long relation asks for the product `zeta^b`, and this is 1: `b = 0`, or `k = 0` and `zeta = 1`. Let `mu_s` be the largest multiplicity in the class number `s`. Then `D - mu_s` is at least `D - ceil(D/alpha_i) - 1` for `x_i`, which is at least 250 and grows with `alpha_i`; it is at least 431 for `c_e`, and `D - 1` for the two extra classes. We need that the sum is larger than `2D`. For `D = 504` the values for orders 2, 3, 4, 5, 7 are 251, 335, 377, 402, 431, and 432 for `c_e`. For `D = 503`, needed only if `k >= 1`, they are 250 and 334 for orders 2 and 3, and 431 for `c_e`.
 
 - `g >= 1`: the two extra classes give `2D - 2`, and there is at least one more class, or `g >= 2`. In the last case, if `r = k = 0`, use two pairs of extra classes.
 - `g = 0, k = 0`: every hyperbolic triple of orders dominates `(2,3,7)`, `(2,4,5)` or `(3,3,4)`. The sums are at least 1017, 1030, 1047, and `2D = 1008`. For four cone points, not all of order 2, the sum is at least `3 * 251 + 335`. For five or more it is at least `5 * 251`.
@@ -53,24 +53,24 @@ Note that `F_zeta` restricted to `P_e` is the sum of 72 copies of each character
 
 *Proof.* Let `A = End(F_zeta)`, with `G` acting by conjugation. The centre `z` acts trivially. For `X, Y, C` in `A` let `U(X,Y,C)` be the block matrix with rows `(1, X, C)`, `(0, 1, Y)`, `(0, 0, 1)`. Write `F(s)` also for the block diagonal matrix with three blocks `F_zeta(s)`.
 
-Let `D` be the quotient of `G` by `z` and all `c_e^7`. This is the group of a closed hyperbolic orbifold, because the orders 7 at the cusps keep the base hyperbolic (the sums in Lemma 1 show this, or: a hyperbolic orbifold with cusps stays hyperbolic if the cusps are replaced by cone points of order at least 7). `A` is a representation of `D`, and `H^0(D; A) = C` because `F_zeta` is irreducible. Over `C`, `D` satisfies Poincaré duality in dimension 2, and `A` is self-dual by the trace form. So `H^2(D; A) = C`, and
+Let `Q_G` be the quotient of `G` by `z` and all `c_e^7`. This is the group of a closed hyperbolic orbifold, because the orders 7 at the cusps keep the base hyperbolic (the sums in Lemma 1 show this, or: a hyperbolic orbifold with cusps stays hyperbolic if the cusps are replaced by cone points of order at least 7). `A` is a representation of `Q_G`, and `H^0(Q_G; A) = C` because `F_zeta` is irreducible. Over `C`, `Q_G` satisfies Poincaré duality in dimension 2, and `A` is self-dual by the trace form. So `H^2(Q_G; A) = C`, and
 
-`dim H^1(D; A) = 2 - chi`, with `chi = (2 - 2g) d^2 - sum over s of (d^2 - dim A^s)`,
+`dim H^1(Q_G; A) = 2 - chi`, with `chi = (2 - 2g) d^2 - sum over s of (d^2 - dim A^s)`,
 
-where `s` runs over all `x_i` and `c_e`. As `dim A^s` is at most `d mu_s`, the inequality in Lemma 1 gives `chi < 0` for `g = 0`, and for `g >= 1` this is clear. So `H^1(D; A) != 0`, and by duality there are cocycles `X, Y : D -> A` with `tr (X cup Y) != 0` in `H^2(D; C) = C`.
+where `s` runs over all `x_i` and `c_e`. As `dim A^s` is at most `d mu_s`, the inequality in Lemma 1 gives `chi < 0` for `g = 0`, and for `g >= 1` this is clear. So `H^1(Q_G; A) != 0`, and by duality there are cocycles `X, Y : Q_G -> A` with `tr (X cup Y) != 0` in `H^2(Q_G; C) = C`.
 
-*Choice on the generators.* For `s = x_i` or `s = c_e`, the image of `s` in `D` has finite order. So `X(s) = X_s - s X_s` and `Y(s) = Y_s - s Y_s` for some `X_s, Y_s` in `A`. For any `C_s` in `A` the element `U(X_s, Y_s, C_s) F(s) U(X_s, Y_s, C_s)^(-1)` has the form `U(X(s), Y(s), *) F(s)`. Put
+*Choice on the generators.* For `s = x_i` or `s = c_e`, the image of `s` in `Q_G` has finite order. So `X(s) = X_s - s X_s` and `Y(s) = Y_s - s Y_s` for some `X_s, Y_s` in `A`. For any `C_s` in `A` the element `U(X_s, Y_s, C_s) F(s) U(X_s, Y_s, C_s)^(-1)` has the form `U(X(s), Y(s), *) F(s)`. Put
 
 - `rho(z) = zeta U(0,0,t)`,
 - `rho(x_i) = U(X_s,Y_s,C_s) F(x_i) U(X_s,Y_s,C_s)^(-1) U(0,0,-beta_i t/alpha_i)`,
 - `rho(c_e) = U(X_s,Y_s,C_s) F(c_e) U(X_s,Y_s,C_s)^(-1) U(0,0,h_e(c_e))`,
 - `rho(a_j) = U(X(a_j), Y(a_j), *) F(a_j)`, and the same for `b_j`, with any entries `*`.
 
-Scalar matrices in the corner are central here. So `rho(x_i)^(alpha_i) = zeta^(-beta_i) U(0,0,-beta_i t) = rho(z)^(-beta_i)`. The restriction to `P_e` is conjugate to `p -> U(0,0,h_e(p)) F(p)`, as required. Only the long relation is left. Its value is `U(0,0,Q)` with `Q` in `A`, because `X` and `Y` are cocycles.
+Scalar matrices in the corner are central here. So `rho(x_i)^(alpha_i) = zeta^(-beta_i) U(0,0,-beta_i t) = rho(z)^(-beta_i)`. The restriction to `P_e` is conjugate to `p -> U(0,0,h_e(p)) F(p)`, as required. Only the long relation is left. The product `[rho(a_1),rho(b_1)]...rho(c_k)` is `U(0,0,Q)` with `Q` in `A`, because `X` and `Y` are cocycles and `F_zeta` is a representation with `F_zeta(z^b) = 1`. It has to be `rho(z)^b = U(0,0,bt)`; so we need `Q = b t`.
 
 *What can be changed.* If we change the `C_s` and the entries `*`, then `Q` changes by an arbitrary element of the sum of the subspaces `(1 - w) A`, where `w` runs over the elements `u s u^(-1)` for `s = x_i, c_e` (`u` is the part of the long relation before `s`), and `u a b a^(-1) u^(-1)` and `(ua) b a^(-1) b^(-1) (ua)^(-1)` for the handles. These elements `w` generate `G` modulo `z`. As `(1 - w w')B = (1 - w) w' B + (1 - w') B`, the sum is the span of all `(1 - w)A` with `w` in `G`. Its annihilator under the trace form is `A^G = C`. So the sum is the space of matrices of trace 0. Hence we can reach that `Q` is a scalar `q`, and `q = tr(Q)/d` does not depend on these choices.
 
-*The scalar.* `d q = d (sum of the h_e(c_e) - t sum of the beta_i/alpha_i) + kappa(X,Y)`, where `kappa(X,Y)` is the trace of the corner for `t = 0, h = 0`. In this case all relations of `D` other than the long one hold for `rho`, so `kappa(X,Y)` is the obstruction to lift `(X,Y)`, that is `tr (X cup Y)` evaluated on the fundamental class, up to a nonzero factor. So `kappa` is not 0 for our `X, Y`. Replacing `X` by `lambda X` multiplies `kappa` by `lambda` (conjugate by the block diagonal matrix `(lambda, 1, 1)`). So we can choose `lambda` with `q = 0`. QED
+*The scalar.* We need `q - b t = 0`. Now `d (q - b t) = d (sum of the h_e(c_e) - t sum of the beta_i/alpha_i - b t) + kappa(X,Y)`, where `kappa(X,Y)` is the trace of the corner for `t = 0, h = 0`. In this case the elements `U(X(s), Y(s), *)`, together with the images of the generators `s`, satisfy all relations of `Q_G` other than the long one in the semidirect product of the group of all `U(X,Y,C)` with `Q_G`. So `kappa(X,Y)` is the obstruction to lift `(X,Y)`, that is `tr (X cup Y)` evaluated on the fundamental class, up to a nonzero factor. So `kappa` is not 0 for our `X, Y`. Replacing `X` by `lambda X` multiplies `kappa` by `lambda` (conjugate by the block diagonal matrix `(lambda, 1, 1)`). So we can choose `lambda` with `q = b t`. QED
 
 For `k >= 1` let `W(h)` be the sum of the `W_zeta(h)` over all 7th roots of unity. Then
 
@@ -161,7 +161,7 @@ which is not 0. So `g` acts nontrivially. The representation is faithful, of dim
 **Geometric manifolds.** Let `M` be closed, orientable and geometric.
 
 - For the seven geometries other than that of the universal cover of `SL_2(R)`, the isometry group of the model space is a linear Lie group. (For `S^3`, `S^2 x R`, `R^3`, `H^3` and `H^2 x R` this is clear. For Nil it is the semidirect product of a unipotent group and `O(2)`, for Sol the semidirect product of `R^2 x| R` and a finite group.) `pi_1(M)` is a subgroup of it, except for `S^2 x R`, where `pi_1(M)` is `Z` or the infinite dihedral group. So one size is enough for all of them, and it is small.
-- In the remaining geometry `M` is Seifert fibred over a closed hyperbolic orbifold `O`. Let `R` be the holonomy of `O` in `SO(2,1)`, with kernel `<z>`. Let `G^0` be the centralizer of `z`, of index at most 2. Lemma 2 with `k = 0`, `zeta = 1` and `t = 1` gives a representation of `G^0` of dimension `3 * 504` in which `z` is unipotent and not 1. The sum of `R` and the induced representation is faithful, of dimension at most `3 + 6 * 504`.
+- In the remaining geometry `M` is Seifert fibred over a closed hyperbolic orbifold `O`. Let `R` be the holonomy of `O` in `SO(2,1)`, with kernel `<z>`. Let `G^0` be the centralizer of `z`, of index at most 2. Lemma 2 with `k = 0`, `zeta = 1` and `t = 1` (here `b` may be different from 0, if there are no cone points) gives a representation of `G^0` of dimension `3 * 504` in which `z` is unipotent and not 1. The sum of `R` and the induced representation is faithful, of dimension at most `3 + 6 * 504`.
 
 So every closed orientable irreducible 3-manifold that is not mixed, and `S^2 x S^1`, has a fundamental group in `GL_(N_0)(C)`.
 
