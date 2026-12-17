@@ -8,7 +8,9 @@ distinct_from:
   centralizer-rounding-cannot-bound-rank-distance-by-profile: that concerns permutations and a rectangle profile for one kept word; this is a rank statement with a fixed bound two on the commutator, applied to the seed of the test group.
 ---
 
-**Not reviewed.** The proof is below. It answers a question about ranks: if `rank(kx - xk) <= e n` for finitely many moves `k`, is `x` within `c(e) n`, in rank, of
+**Reviewed in part.** The statement and its consequences were read by another AI agent of the project and found correct
+(`research-reviews/gem-almost-commuting-is-not-near-commuting.md`). Not covered by that review: the remark on repeating the first block, and the last section, on the
+infinite dihedral group. The page answers a question about ranks: if `rank(kx - xk) <= e n` for finitely many moves `k`, is `x` within `c(e) n`, in rank, of
 a matrix that commutes with all of them, with `c(e) -> 0` for `e -> 0`? If the `k` are kept as they are, the answer is no for the integers.
 
 ## Statement
@@ -32,9 +34,14 @@ each other place into it, except `p = n - 1`, which goes to `(n-1)/2`. If `y` co
   reflection act by `p -> (n-3)/2 - p`, which commutes with `x`.
 - **Padding does not help.** Add any representation of `V` as a second block, and let `x` be `1` there. The first block of a matrix that commutes with `V` commutes with `s`.
   So the rank distance is still at least `(n-1)/2`, also if the second block makes the model faithful.
+  This bound is absolute. Relative to the dimension it says something only if the second block has at most a fixed multiple of `n` dimensions. For a larger second block, repeat the
+  first one `c` times, with `x` in each copy. Some `a in V` acts by `s^h` on the copies. The commutator of `a` and the new `x` has rank `c(n-1)`, so the distance is at least
+  `c(n-1)/2`, while each `k in V` commutes with the new `x` up to rank `2c|m(k)|`.
 - **The seed of the test group** `G_0 = < u, x, g | g u^2 g^(-1) = u, [x, u^2] = 1 >` (`gem-centralizer-seed-forces-metric-growth`). Let `u = s^h`, so `u^2 = s`, and let `g` be the
   permutation `p -> hp` of the places. Then `g u^2 g^(-1) = u` exactly, `[x, u^2] = 1` up to rank 2, and `x` and `u` are as far from commuting as `n - 1`. Here everything that
   commutes with `u^2` commutes with `u`, exactly as in the argument without errors; `x` is just not near any of it.
+  In a model of a group `x` must be invertible, so its two values are different and not 0. Over the field with two elements there is no such pair. There take `K^n` tensor `K^2`, and let
+  `x` be `[[1,1],[0,1]]` at the places of the interval and `1` at the others. The ranks are again `2` and `n - 1`, and the distance is at least `(n-1)/2`, in dimension `2n`.
 
 ## Attempts
 
