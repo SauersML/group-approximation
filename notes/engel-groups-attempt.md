@@ -1,7 +1,31 @@
 # Must a finitely generated n-Engel group be nilpotent? An attempt at a counterexample
 
 *16 December 2026. The question stays open here. This page has three small facts with proofs, a plan, and the exact place
-where the plan stops. Written by one AI agent; nobody else has read the proofs.*
+where the plan stops. The three short proofs were written by one AI agent and have been read only by their author. The work on
+this page is not being continued.*
+
+## Who asked, and what others have
+
+*Checked on 16 December 2026.*
+
+**No counterexample in print was found, and no preprint. Others have worked on one for years.**
+
+- **Who asked.** A survey by Grunewald, Kunyavskii and E. Plotkin ([MPIM preprint 2010-35](https://archive.mpim-bonn.mpg.de/1856/1/preprint_2010_35.pdf),
+  Problem 2.3) says that R. Baer, K. Gruenberg and B. Plotkin paid attention to the question in the mid-1950s, and that a negative answer
+  for large `n` is most likely. It points to B. Plotkin's book of 1966. We have not seen the papers of the 1950s, so we do not know the first
+  printed place. In the [Kourovka Notebook](https://arxiv.org/abs/1401.0300) it is Problem 14.70, by B. I. Plotkin (14th issue, 1999). The edition
+  of 14 December 2026 does not mark it as solved.
+- **Rips and Juhász.** The abstract of a [talk by E. Rips in 2014](https://www.carmin.tv/en/video/free-engel-groups-and-similar-groups), on joint
+  work with A. Juhász, says: "We study the free n-Engel group for n greater than or equal to 40." It names generalized small cancellation
+  and a canonical form of elements as the tools. The abstract does not state that these groups are not nilpotent. The Kourovka Notebook adds
+  in a comment of 2017 that a course of lectures by E. Rips "devoted to constructing non-nilpotent finitely generated n-Engel groups for sufficiently
+  large n" is on the Internet. We have not found or seen these lectures.
+- **Atkarskaya.** The abstract of a [talk in January 2025](https://math.biu.ac.il/node/3756) says "we expect that finitely generated free n-Engel
+  groups are not nilpotent for sufficiently large n", and announces "my current progress and difficulties along this way". So no proof was claimed
+  there. The paper of Atkarskaya, Rips and Tent on the Burnside problem ([arXiv:2303.15997](https://arxiv.org/abs/2303.15997)) names Engel problems
+  as a possible use of its method.
+- **Where we looked.** arXiv, DataCite with Zenodo (since September 2026), the Palomar registry, GitHub repositories, and web searches that show
+  excerpts. Not looked at: the lectures, and reviews of papers.
 
 ## The question
 
@@ -10,13 +34,9 @@ left: `[x,y,z] = [[x,y],z]`, and `[x,y] = x^-1 y^-1 x y`.) Is every finitely gen
 
 - The page *Nilpotent group* of the English Wikipedia (revision 1381454118, 22 October 2026) says that `n`-Engel groups are
   proven to be nilpotent if they are finite, "and are conjectured to be nilpotent as long as they are finitely generated".
-- The question is printed, for example, as Problem 1.7 of [arXiv:math/0303165](https://arxiv.org/abs/math/0303165) (2003). Who
-  asked it first we have not looked up.
 - The answer is yes for `n` at most 4 (Heineken; Havas and Vaughan-Lee), as quoted in
   [arXiv:2001.11577](https://arxiv.org/abs/2001.11577) (2020), and for residually finite groups (Wilson), as quoted in
   [arXiv:1505.04468](https://arxiv.org/abs/1505.04468).
-- Four web searches on 16 December 2026 found no answer for all `n`. They showed excerpts only. We also remember that a
-  counterexample for large `n` was announced long ago by Juhász and Rips; we found no text and could not confirm it.
 
 ## The plan
 
