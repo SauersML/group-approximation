@@ -1,0 +1,56 @@
+---
+rg: 2
+id: few-patterns-force-finiteness
+kind: claim
+title: "Over a group with property (T) an infinite subshift has at least exp(cn) patterns on balls of radius n; and every quasi-isometry of such a group has boundedly many local pictures or at least exp(cn)"
+distinct_from:
+  counting-pictures-of-a-quasi-isometry: "There the least number of pictures over all comparisons of two groups is studied. Here one group with (T) is enough, and the gap holds for every single subshift and every single comparison."
+---
+
+**Status, 2026-12-16.** Proved in `few-patterns-force-finiteness-proof`. Statements and proofs were written by AI agents and read by another one. No human expert has checked them.
+
+For the group Z the theorem of Morse and Hedlund says: an infinite subshift has at least n+1 words of length n, and there are subshifts with exactly n+1. Over a group with property (T) the first possible growth is exponential in the radius.
+
+## Statement
+
+*Comparison*, *picture* and p_R are defined in `counting-pictures-of-a-quasi-isometry`.
+
+G is a group with a finite symmetric generating set S and property (T); k > 0 is a Kazhdan constant for S: in a unitary representation without nonzero invariant vectors, every v has an s in S with |sv - v| >= k|v|.
+So if |sv - v| <= t|v| for all s in S, then v is within (t/k)|v| of its projection to the invariant vectors. B_n is the ball of radius n in G.
+
+**Theorem A.** Let G act ergodically on a probability space (O,m), let P be a finite partition, P_N the join of all gP with |g| <= N, and d_N the number of its cells of positive measure. There are e > 0 and
+q > 1, depending only on k, such that: if for ONE N both d_(N+1) <= (1+e) d_N and 2 d_N^2 < q^N, then P generates a finite factor, with at most 2 d_N points.
+
+**Theorem B.** There is c > 0, depending only on k, such that a subshift X over G with liminf (1/n) log p(n) < c is finite. Here p(n) is the number of patterns of X on B_n, and (gx)(h) = x(g^-1 h).
+
+**Theorem C.** Let H be finitely generated. There is c > 0, depending only on k, L and the numbers of generators, such that for every comparison R of G and H with constant L: p_R is bounded, or liminf (1/n) log p_R(n) >= c.
+
+In C the gap holds for every single comparison, not only for the best one. Without (T) this is false: see the Sturmian example in `counting-pictures-of-a-quasi-isometry`. If p_R is bounded, G and H are virtually isomorphic (Theorem 1 of `counting-pictures-of-a-quasi-isometry`), so C contains
+Theorem 11 of that page, without Mackey's theorem and without rigidity of cocycles.
+
+**What is needed of G.** If a subgroup K of infinite index has a Schreier graph G/K with balls of size b(n) around K, the orbit of the indicator function of K, with the zero function if needed, is an infinite subshift with
+p(n) <= b(n) + 1. So the gap in Theorem B implies: in every infinite Schreier graph of G the balls around every vertex grow at least like exp(cn), with one c for all.
+That a group with (T) has no infinite Schreier graph of subexponential growth is known; Gromov (Asymptotic invariants, 1993, Remark 0.5.F) credits it to Kazhdan; see also Stuck (Invent. Math. 109, 1992, Theorem B). Two properties of this kind are in print. *FM* (Cornulier): every action that preserves an invariant mean on the set has a finite orbit. *FG* (Matte Bon,
+arXiv:1801.10133, Definition 1.12 and Remark 1.13): for every subgroup K of infinite index the largest ball of radius n in G/K, over all centres, grows exponentially. (T) implies FM and FM implies FG (Cornulier; Juschenko-de la Salle), and FG does not imply FM (Matte Bon). The gap implies FG.
+*Question.* Does FM, or FG, imply the gap? Does the gap imply FM?
+
+**Nearest question in print.** Nekrashevych (arXiv:1501.00722, introduction) asks whether a non-amenable group can act faithfully on a compact space such that the groupoid of germs has subexponential growth and subexponential complexity. For an infinite group with (T) subexponential growth alone is
+impossible, by the known implication. Theorem B says that for expansive actions of such a group subexponential complexity alone is impossible too, unless the space is finite. (Complexity is counted here by patterns, that is, for the groupoid of the action; we have not compared this in detail with the groupoid of germs.) The question itself, for example for free groups, is not touched.
+
+## What was known
+
+- *The compact half of Theorem A is short from print.* Lubotzky and Zelmanov (Dimension expanders, arXiv:0804.0481, Proposition 2.1) prove, for an irreducible representation on C^n and dim W <= n/2, that some s in S has dim(W + sW) >= (1 + k^2/12) dim W, by the projection to W in the Hilbert-Schmidt operators.
+  The same argument in a representation without finite-dimensional subrepresentations gives dim(W + sW) >= (1 + k^2/2) dim W for all finite-dimensional W. Applied to the functions constant on the cells of P_N it shows: if log d_N has a rate below log(1 + k^2/2), the factor generated by P has discrete spectrum. Our Step 1 is this
+  argument. What we did not find is that the factor is finite, and Theorems B and C. The notion behind it is Bekka's amenable representation (Invent. Math. 100, 1990).
+- *The smooth ancestor.* Zimmer (Spectrum, entropy, and geometric structures for smooth actions of Kazhdan groups, Israel J. Math. 75, 1991), as stated by Fisher (arXiv:0809.4849, Theorem 4.17): a smooth volume preserving action of a group with (T) on a compact manifold that leaves a measurable metric invariant has discrete spectrum.
+  Fisher also reports a result announced by Furman (2002): such an action leaves a measurable metric invariant or has positive random entropy. We have not opened Zimmer's paper; it is the most likely place for an earlier form of Theorem A.
+- *A lower bound on complexity by another mechanism, without (T):* Matte Bon, arXiv:1801.10133, Theorem 9.7, for alternating full groups.
+- *The measure in the proof of Theorem B* is close to Nevo's gap for the Furstenberg entropy of groups with (T); see Bowen, Hartman, Tamuz, arXiv:1406.4488.
+
+## What was searched
+
+26 web searches (patterns of subshifts over groups, slow and scaling entropy, etale groupoids, property (T)) found no earlier source for Theorems A, B and C. Near are also: Veprev, arXiv:2311.17580 (a growth gap for scaling entropy of
+amenable groups); Kun, arXiv:1606.04471, and Kun-Thom, arXiv:1901.03963 (clusters of near symmetries in sofic approximations of groups with (T)), known to us only from extracts, so we do not say that the method is new. MathSciNet and zbMATH were not searched, and the papers that cite Zimmer were not looked through.
+
+## Tests
+No counterexample was found among: one marked point; indicator functions of subgroups of infinite index; sparse unions of cosets of a chain of finite-index subgroups; rotations in compact Lie groups and p-adic groups; the value modulo 3 of a bounded cocycle on a central extension of Sp(2m,Z).
