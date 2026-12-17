@@ -312,7 +312,7 @@ theorem exists_good_set [IsFiniteMeasure ν] [ν.InnerRegularCompactLTTop]
           exact (measure_iUnion_le _).trans (_root_.tsum_le_tsum fun n ↦ (hKlt n).le)
       _ < ν (⋃ n, K n) + δ := ENNReal.add_lt_add_left (measure_ne_top ν _) hsum
   have h2 : Tendsto (fun n ↦ ν (accumulate K n) + δ) atTop (𝓝 (ν (⋃ n, K n) + δ)) :=
-    (tendsto_measure_iUnion_accumulate (μ := ν) (f := K)).add_const δ
+    (tendsto_measure_iUnion_accumulate (μ := ν) (s := K)).add_const δ
   obtain ⟨n₀, hn₀⟩ := (h2.eventually (lt_mem_nhds h1)).exists
   have hAm : MeasurableSet (accumulate K n₀) := (isCompact_accumulate hKc n₀).measurableSet
   have hAmem : ∀ x ∈ accumulate K n₀, ∃ n, n ≤ n₀ ∧ x ∈ K n := fun x hx ↦ mem_accumulate.mp hx
