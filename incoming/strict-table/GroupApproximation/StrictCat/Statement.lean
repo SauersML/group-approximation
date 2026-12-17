@@ -11,17 +11,22 @@ set_option autoImplicit false
 /-!
 # The nerve of a strict category without identities, and what is to be shown about it
 
-Definitions only; nothing is proved or claimed here.
+Definitions only; nothing is proved here.
 
 * `streetNerve`: the functor `C ↦ Hom(O_n, C)`, where `O_n` are R. Street's orientals.
 * `NerveIsNotAnEquivalence`: the nerve takes fibrant categories to Kan complexes and trivial
-  fibrations to trivial fibrations, but the functor that it induces between the two homotopy
-  categories is not an equivalence. This is the negation of the general Simpson conjecture for
-  infinity-groupoids in the form of S. Henry, arXiv:1807.02627, introduction, 1.0.1, and
-  Conjecture 6.4.1.
+  fibrations to trivial fibrations, but the functor that it induces between the two localizations
+  at the trivial fibrations is not an equivalence.
 * `StrictCup`: a strict functor that represents the cup product of two classes of degree 3.
 * `Diagram`, `Diagram.Represents`, `Diagram.CupZero`: finite diagrams of pasting shapes over a
   category, and classes on the nerve of the partially ordered set of such a diagram.
+
+S. Henry states the general Simpson conjecture for positive polygraphs (arXiv:1807.02627, Conjecture
+6.4.1). In the introduction, 1.0.1, it is described as "essentially" the statement that the model
+category of non-unital infinity-categories is Quillen equivalent to that of spaces. With theorems
+printed there, among them Theorem 6.2.5, Conjecture 6.4.1 would make the functor above an
+equivalence. Those theorems are not proved here. That the localization of the fibrant objects at the
+trivial fibrations is the homotopy category is Henry's description after 6.1.8.
 -/
 
 open CategoryTheory Opposite
@@ -41,7 +46,8 @@ def nerve (hK : ∀ C : NUCat.{0}, NUCat.Fibrant C → SSSet.Kan (streetNerve.ob
   functor := SSSet.Kan.lift (NUCat.fibrant.ι ⋙ streetNerve) fun C => hK _ C.property
   map _ _ p hp := hT _ _ p.hom hp
 
-/-- The nerve is well defined on the homotopy categories, and it is not an equivalence. -/
+/-- The nerve is well defined on the localizations of the fibrant objects at the trivial fibrations,
+and it is not an equivalence between them. -/
 def NerveIsNotAnEquivalence : Prop :=
   ∃ hK hT, ¬ (nerve hK hT).IsLocalizedEquivalence
 
@@ -149,16 +155,5 @@ strict cocycle `q` does. -/
 def Transfer : Prop :=
   ∀ (S : StrictCup) (D : Diagram S.E) (x y : ∀ k, (Fin (k + 1) → D.P) → ZMod 2),
     (∃ u, D.Represents 3 (S.fst D) x u) → (∃ u, D.Represents 3 (S.snd D) y u) → D.CupZero x y
-
-/-- To be found: a finite diagram on which the cup product of the two classes does not vanish. -/
-def Certificate : Prop :=
-  ∀ S : StrictCup, ∃ (D : Diagram S.E) (x y : ∀ k, (Fin (k + 1) → D.P) → ZMod 2),
-    (∃ u, D.Represents 3 (S.fst D) x u) ∧ (∃ u, D.Represents 3 (S.snd D) y u) ∧ ¬ D.CupZero x y
-
-/-- The two together exclude a strict cup product. -/
-theorem StrictCup.isEmpty (h : Transfer) (h' : Certificate) : IsEmpty StrictCup :=
-  ⟨fun S => by
-    obtain ⟨D, x, y, hx, hy, hn⟩ := h' S
-    exact hn (h S D x y hx hy)⟩
 
 end Simpson
