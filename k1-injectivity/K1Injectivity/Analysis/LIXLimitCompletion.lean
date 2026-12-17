@@ -14,6 +14,9 @@ public import K1Injectivity.Analysis.LIXLimitTower
 
 @[expose] public section
 
+-- Some types are compared after unfolding their definitions.
+set_option backward.isDefEq.respectTransparency.types false
+
 namespace K1Injectivity
 
 namespace LIX
@@ -85,6 +88,9 @@ theorem limIota_injective (i : ℕ) : Function.Injective (T.limIota i) :=
 @[simp] theorem limIota_climb {k i : ℕ} (h : k ≤ i) (a : A k) :
     T.limIota i (T.climb i k a) = T.limIota k a := by
   rw [T.limIota_apply, T.limIota_apply, T.iota_climb h]
+
+instance instNontrivialLimit [Nontrivial (A 0)] : Nontrivial T.Limit :=
+  (T.limIota_injective 0).nontrivial
 
 /-! ### The stages -/
 

@@ -33,10 +33,11 @@ def toOneByOneHom : A →⋆* CStarMat 1 A where
     rw [CStarMatrix.one_apply, ite_eq_left (Subsingleton.elim i j)]
   map_mul' a b := by
     ext i j
-    rw [CStarMatrix.mul_apply, Fin.sum_univ_one]
+    exact ((CStarMatrix.mul_apply (M := (fun _ _ => a : CStarMat 1 A))
+      (N := (fun _ _ => b : CStarMat 1 A)) (i := i) (k := j)).trans (Fin.sum_univ_one _)).symm
   map_star' a := by
     ext i j
-    rw [CStarMatrix.star_apply]
+    exact (CStarMatrix.star_apply (f := (fun _ _ => a : CStarMat 1 A)) (i := i) (j := j)).symm
 
 @[simp] theorem toOneByOneHom_apply (a : A) (i j : Fin 1) : toOneByOneHom A a i j = a := rfl
 

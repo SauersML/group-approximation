@@ -12,6 +12,9 @@ public import K1Injectivity.CharClass.LemmaTwoBridge
 
 @[expose] public section
 
+-- Some types are compared after unfolding their definitions.
+set_option backward.isDefEq.respectTransparency.types false
+
 namespace K1Injectivity
 namespace LIX
 

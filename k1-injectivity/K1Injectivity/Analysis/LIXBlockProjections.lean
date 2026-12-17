@@ -438,13 +438,13 @@ def HIdx : ℕ → Type
 instance instFintypeHIdx : (i : ℕ) → Fintype (HIdx i)
   | 0 => inferInstanceAs (Fintype Empty)
   | (i + 1) =>
-      let := instFintypeHIdx i
+      letI := instFintypeHIdx i
       inferInstanceAs (Fintype (HIdx i ⊕ NIdx i))
 
 instance instDecidableEqHIdx : (i : ℕ) → DecidableEq (HIdx i)
   | 0 => inferInstanceAs (DecidableEq Empty)
   | (i + 1) =>
-      let := instDecidableEqHIdx i
+      letI := instDecidableEqHIdx i
       inferInstanceAs (DecidableEq (HIdx i ⊕ NIdx i))
 
 /-- The index set of `E_i = 𝟏² ⊕ H_i`. -/

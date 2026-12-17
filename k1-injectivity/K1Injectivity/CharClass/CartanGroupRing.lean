@@ -73,7 +73,7 @@ noncomputable abbrev moduleOfInvolution (τ : Module.End (ZMod 2) V) (hτ : τ *
 /-- The generator of the group ring acts, under `moduleOfInvolution`, exactly as
 `τ`. -/
 theorem moduleOfInvolution_smul (τ : Module.End (ZMod 2) V) (hτ : τ * τ = 1) (v : V) :
-    let := moduleOfInvolution τ hτ
+    letI := moduleOfInvolution τ hτ
     groupRingGen • v = τ v := by
   let := moduleOfInvolution τ hτ
   show (galAlgHom τ hτ groupRingGen) v = τ v

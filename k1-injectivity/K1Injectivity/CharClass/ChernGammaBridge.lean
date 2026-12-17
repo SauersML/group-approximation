@@ -6,10 +6,9 @@ module
 
 public import Mathlib
 public import K1Injectivity.CharClass.ChernClasses
-public import K1Injectivity.CharClass.ChernTotalRing
-public import K1Injectivity.CharClass.CohomologyDegreeZero
 public import K1Injectivity.CharClass.CohomologyLHRingComponent
 public import K1Injectivity.CharClass.CohomologyLHRingData
+public import K1Injectivity.CharClass.CohomologyTotalNontrivial
 
 /-! # The ring Chern class and the degreewise one are the same class -/
 

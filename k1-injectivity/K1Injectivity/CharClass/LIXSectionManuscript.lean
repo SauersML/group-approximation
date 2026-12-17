@@ -8,7 +8,7 @@ public import Mathlib
 public import K1Injectivity.AlgTop.CPTautologicalSection
 public import K1Injectivity.CharClass.LemmaTwoZero
 
-/-! # LIXSection Manuscript -/
+/-! # The section over `S⁵ × ∏ⱼ ℂP^{dⱼ}`, and its single zero -/
 
 @[expose] public section
 

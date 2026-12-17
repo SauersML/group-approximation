@@ -6,14 +6,16 @@ module
 
 public import Mathlib
 public import K1Injectivity.Analysis.LIXConnectingMap
-public import K1Injectivity.Analysis.LIXConnectingMapPoints
-public import K1Injectivity.Analysis.LIXLimitCompletion
+public import K1Injectivity.Analysis.LIXLimitSeparable
 public import K1Injectivity.Analysis.LIXLimitWitness
-public import K1Injectivity.Analysis.LIXStageAlgebra
+public import K1Injectivity.Analysis.LIXStageAlgebraSeparable
 
 /-! # The counterexample algebra for STW Problem LIX -/
 
 @[expose] public section
+
+-- Some types are compared after unfolding their definitions.
+set_option backward.isDefEq.respectTransparency.types false
 
 namespace K1Injectivity
 

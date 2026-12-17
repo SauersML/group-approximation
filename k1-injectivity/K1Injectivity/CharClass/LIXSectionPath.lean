@@ -7,7 +7,7 @@ module
 public import Mathlib
 public import K1Injectivity.CharClass.MappingTorusSection
 
-/-! # LIXSection Path -/
+/-! # The path of fields as a section of the mapping torus -/
 
 @[expose] public section
 

@@ -14,6 +14,34 @@ namespace K1Injectivity
 
 universe u v
 
+section Closure
+
+variable {R : Type u} [TopologicalSpace R] [Ring R] [IsTopologicalRing R]
+
+/-- **The closure of a two-sided ideal is two-sided.**  `Ideal.closure` records only that the
+closure is a left ideal, because that is all `Submodule` sees; right absorption is the mirror
+argument.
+
+Two things have to be said by hand.  `map_mem_closure` must solve `f x =?= a * b` and takes the
+first-order solution `f := (a * ·)`, `x := b`, which is the wrong splitting here, so the
+multiplier is pinned with `(f := fun x => x * b)`.  And the continuity is
+`continuous_mul_const`, not the `mulRight_continuous` that `Ideal.closure`'s own proof mirrors:
+that name is a deprecated alias at this pin, and deprecation is an error under
+`-DwarningAsError=true`. -/
+instance isTwoSided_closure (I : Ideal R) [I.IsTwoSided] : I.closure.IsTwoSided := by
+  constructor
+  intro a b ha
+  have ha' : a ∈ closure (I : Set R) := by
+    rw [← Ideal.coe_closure]
+    exact ha
+  have hmaps : Set.MapsTo (fun x : R => x * b) (I : Set R) (I : Set R) :=
+    fun _ hy => I.mul_mem_right b hy
+  have hmem := map_mem_closure (f := fun x : R => x * b) (continuous_mul_const b) ha' hmaps
+  rw [← Ideal.coe_closure] at hmem
+  exact hmem
+
+end Closure
+
 section Def
 
 variable (A : Type u) [CStarAlgebra A]

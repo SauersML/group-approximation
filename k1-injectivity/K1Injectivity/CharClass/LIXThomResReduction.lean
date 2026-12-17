@@ -5,12 +5,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import Mathlib
-public import K1Injectivity.CharClass.CohomologySphere
+public import K1Injectivity.CharClass.LIXBaseConnected
 public import K1Injectivity.CharClass.LIXRestrictionMap
-public import K1Injectivity.CharClass.LIXSectionManuscript
 public import K1Injectivity.CharClass.LIXThomClassTerm
-public import K1Injectivity.CharClass.LemmaTwoStepCAbsEquiv
-public import K1Injectivity.CharClass.ProjectiveSpaceSymmetry
 
 /-! # `hres` is one nonvanishing statement -/
 

@@ -12,6 +12,9 @@ public import K1Injectivity.Analysis.LIXSimplicity
 
 @[expose] public section
 
+-- Some types are compared after unfolding their definitions.
+set_option backward.isDefEq.respectTransparency.types false
+
 set_option autoImplicit false
 
 namespace K1Injectivity

@@ -8,7 +8,7 @@ public import Mathlib
 public import K1Injectivity.CharClass.MayerVietorisElement
 public import K1Injectivity.CharClass.ProjectiveSpaceCohomology
 
-/-! # Mayer Vietoris Sequence -/
+/-! # The Mayer–Vietoris sequence, packaged -/
 
 @[expose] public section
 

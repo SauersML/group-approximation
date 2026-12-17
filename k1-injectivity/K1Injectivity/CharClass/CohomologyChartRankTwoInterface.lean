@@ -8,7 +8,7 @@ public import Mathlib
 public import K1Injectivity.CharClass.CohomologyChartTautClass
 public import K1Injectivity.CharClass.SteenrodCupOne
 
-/-! # Cohomology Chart Rank Two Interface -/
+/-! # Rank-two Leray–Hirsch over a chart -/
 
 @[expose] public section
 

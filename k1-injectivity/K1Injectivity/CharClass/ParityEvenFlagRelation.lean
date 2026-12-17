@@ -5,8 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import Mathlib
-public import K1Injectivity.CharClass.ChernTotalRing
-public import K1Injectivity.CharClass.CohomologyDegreeZero
+public import K1Injectivity.CharClass.CohomologyTotalNontrivial
 public import K1Injectivity.CharClass.ParityEvenSplitting
 public import K1Injectivity.CharClass.SplitRelationRange
 

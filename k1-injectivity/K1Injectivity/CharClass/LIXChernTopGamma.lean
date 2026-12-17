@@ -10,7 +10,7 @@ public import K1Injectivity.CharClass.LIXChernValue
 public import K1Injectivity.CharClass.LIXThomClassTerm
 public import K1Injectivity.CharClass.LerayHirschGammaIso
 
-/-! # LIXChern Top Gamma -/
+/-! # The top Chern class as a coefficient -/
 
 @[expose] public section
 

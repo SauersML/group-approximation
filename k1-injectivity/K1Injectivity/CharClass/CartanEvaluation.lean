@@ -50,11 +50,9 @@ noncomputable abbrev trivialCoeff : Module GroupRingZ2 (ZMod 2) :=
 /-- The generator of the group ring acts trivially on the coefficient module,
 which is the hypothesis `map_one_add_gen_eq_zero` needs. -/
 lemma trivialCoeff_gen_smul (r : ZMod 2) :
-    let := trivialCoeff
-    groupRingGen • r = r := by
-  let := trivialCoeff
-  rw [moduleOfInvolution_smul]
-  rfl
+    letI := trivialCoeff
+    groupRingGen • r = r :=
+  moduleOfInvolution_smul (1 : Module.End (ZMod 2) (ZMod 2)) (one_mul 1) r
 
 end Coefficients
 

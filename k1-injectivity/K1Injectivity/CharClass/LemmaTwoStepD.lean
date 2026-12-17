@@ -9,7 +9,7 @@ public import K1Injectivity.CharClass.LemmaTwoGlue
 public import K1Injectivity.CharClass.ParityInstance
 public import K1Injectivity.CharClass.SqDataInstance
 
-/-! # Lemma Two Step D -/
+/-! # Step D: the even side -/
 
 @[expose] public section
 

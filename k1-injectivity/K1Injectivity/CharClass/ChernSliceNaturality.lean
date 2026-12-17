@@ -5,10 +5,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import Mathlib
-public import K1Injectivity.CharClass.ChernTotalRing
-public import K1Injectivity.CharClass.CohomologyDegreeZero
 public import K1Injectivity.CharClass.CohomologyLHRingData
 public import K1Injectivity.CharClass.CohomologyParitySlice
+public import K1Injectivity.CharClass.CohomologyTotalNontrivial
 public import K1Injectivity.CharClass.LerayHirschCompact
 
 /-! # Naturality of the mod-2 Chern classes, and the slice -/

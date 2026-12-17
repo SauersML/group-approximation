@@ -5,9 +5,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import Mathlib
+public import K1Injectivity.CharClass.LIXBaseInstances
 public import K1Injectivity.CharClass.LIXBundleModel
 public import K1Injectivity.CharClass.LIXChern
-public import K1Injectivity.CharClass.LIXSectionManuscript
 
 /-! # The Chern classes on a family of constant positive rank -/
 

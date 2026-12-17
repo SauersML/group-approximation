@@ -712,6 +712,7 @@ theorem unit_contract {x : n → ℂ} (hp : star p ⬝ᵥ p = 1) (h : IsEquator 
     star_dotProduct_smul, star_dotProduct_smul, star_dotProduct_smul, star_dotProduct_smul,
     h.unit_x, hp, hxp]
   simp only [Complex.star_def, Complex.conj_ofReal]
+  rw [Complex.star_def] at hcross
   have hab' : ((a : ℝ) : ℂ) * ((a : ℝ) : ℂ) + ((b : ℝ) : ℂ) * ((b : ℝ) : ℂ) = 1 := by
     have h2 : a * a + b * b = 1 := by nlinarith [hab]
     exact_mod_cast h2

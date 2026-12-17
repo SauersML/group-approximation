@@ -8,7 +8,7 @@ public import Mathlib
 public import K1Injectivity.Analysis.LIXObstructionComplementUnitary
 public import K1Injectivity.CharClass.LemmaTwoZero
 
-/-! # Lemma Two Unitary -/
+/-! # From an equivalence of complements to a corner unitary -/
 
 @[expose] public section
 

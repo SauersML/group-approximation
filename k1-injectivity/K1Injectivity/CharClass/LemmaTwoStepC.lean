@@ -9,7 +9,7 @@ public import K1Injectivity.CharClass.EulerLocalAssembly
 public import K1Injectivity.CharClass.LIXStepEBase
 public import K1Injectivity.CharClass.LemmaTwoTopClass
 
-/-! # Lemma Two Step C -/
+/-! # Step C: the odd side -/
 
 @[expose] public section
 

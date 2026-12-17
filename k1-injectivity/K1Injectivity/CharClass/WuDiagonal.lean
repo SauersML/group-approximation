@@ -145,6 +145,8 @@ def sqShift : ℕ → A → A
   | 1, _ => 0
   | (n + 2), u => D.Sq n u
 
+@[simp] theorem sqShift_zero (u : A) : D.sqShift 0 u = 0 := rfl
+
 @[simp] theorem sqShift_one (u : A) : D.sqShift 1 u = 0 := rfl
 
 @[simp] theorem sqShift_add_two (n : ℕ) (u : A) : D.sqShift (n + 2) u = D.Sq n u := rfl

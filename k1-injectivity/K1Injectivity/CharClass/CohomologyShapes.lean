@@ -9,7 +9,7 @@ public import K1Injectivity.CharClass.CohomologyContractible
 public import K1Injectivity.CharClass.CohomologySphere
 public import K1Injectivity.CharClass.ProjectiveSpaceCohomology
 
-/-! # Cohomology Shapes -/
+/-! # The cohomology of a point and of a sphere -/
 
 @[expose] public section
 

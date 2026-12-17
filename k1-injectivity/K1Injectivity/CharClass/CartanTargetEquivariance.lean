@@ -119,8 +119,8 @@ theorem galAlgHom_comm {V W : Type} [AddCommGroup V] [Module (ZMod 2) V]
 equivariance under the generator is its whole content. -/
 theorem dTgt_smul (X : TopCat.{0}) (k : ℕ) (c : GroupRingZ2)
     (y : Steenrod.PairIdx X (k + 1) →₀ ZMod 2) :
-    let := pairModule X (k + 1)
-    let := pairModule X k
+    letI := pairModule X (k + 1)
+    letI := pairModule X k
     Steenrod.dTgt X (ZMod 2) k (c • y) = c • Steenrod.dTgt X (ZMod 2) k y := by
   let := pairModule X (k + 1)
   let := pairModule X k

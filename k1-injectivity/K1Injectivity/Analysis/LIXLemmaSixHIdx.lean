@@ -7,9 +7,12 @@ module
 public import Mathlib
 public import K1Injectivity.Analysis.LIXLemmaTwoProp
 
-/-! # LIXLemma Six HIdx -/
+/-! # The two descriptions of the projection `H` agree -/
 
 @[expose] public section
+
+-- Some types are compared after unfolding their definitions.
+set_option backward.isDefEq.respectTransparency.types false
 
 namespace K1Injectivity
 namespace LIX
@@ -87,17 +90,38 @@ def hIdxFrom : (j : ℕ) → CharClass.HIdx (lixDD j) → STW59.HIdx j
         (fun i k p => (Sum.inl (hIdxFrom j ⟨⟨i, k⟩, p⟩) : STW59.HIdx j ⊕ STW59.NIdx j))
         b.1.1 b.1.2 b.2
 
+/-- On the last block, the index comes from the new summand. -/
+theorem hIdxFrom_last (j : ℕ) (k : Fin (STW59.stageRank j)) (p : Fin (STW59.stageRank j + 1)) :
+    hIdxFrom (j + 1) ⟨⟨Fin.last j, k⟩, p⟩ = (Sum.inr (k, p) : STW59.HIdx (j + 1)) := by
+  have h := Fin.lastCases_last
+    (motive := fun i : Fin (j + 1) =>
+      Fin (STW59.stageRank (i : ℕ)) → Fin (STW59.stageRank (i : ℕ) + 1) → STW59.HIdx (j + 1))
+    (last := fun k p => (Sum.inr (k, p) : STW59.HIdx j ⊕ STW59.NIdx j))
+    (cast := fun i k p => (Sum.inl (hIdxFrom j ⟨⟨i, k⟩, p⟩) : STW59.HIdx j ⊕ STW59.NIdx j))
+  have h' := congrFun (congrFun h k) p
+  exact h'
+
+/-- On an earlier block, the index comes from the previous stage. -/
+theorem hIdxFrom_castSucc (j : ℕ) (i : Fin j) (k : Fin (STW59.stageRank (i : ℕ)))
+    (p : Fin (STW59.stageRank (i : ℕ) + 1)) :
+    hIdxFrom (j + 1) ⟨⟨Fin.castSucc i, k⟩, p⟩
+      = (Sum.inl (hIdxFrom j ⟨⟨i, k⟩, p⟩) : STW59.HIdx (j + 1)) := by
+  have h := Fin.lastCases_castSucc
+    (motive := fun i : Fin (j + 1) =>
+      Fin (STW59.stageRank (i : ℕ)) → Fin (STW59.stageRank (i : ℕ) + 1) → STW59.HIdx (j + 1))
+    (last := fun k p => (Sum.inr (k, p) : STW59.HIdx j ⊕ STW59.NIdx j))
+    (cast := fun i k p => (Sum.inl (hIdxFrom j ⟨⟨i, k⟩, p⟩) : STW59.HIdx j ⊕ STW59.NIdx j)) i
+  have h' := congrFun (congrFun h k) p
+  exact h'
+
 theorem hIdxFrom_hIdxTo : ∀ (j : ℕ) (a : STW59.HIdx j), hIdxFrom j (hIdxTo j a) = a
   | 0 => fun a => a.elim
   | (j + 1) => fun a => by
       cases a with
       | inl a' =>
-          rw [hIdxTo_inl]
-          simp only [hIdxFrom, Fin.lastCases_castSucc]
-          exact congrArg Sum.inl (hIdxFrom_hIdxTo j a')
-      | inr kp =>
-          rw [hIdxTo_inr]
-          simp only [hIdxFrom, Fin.lastCases_last]
+          have h := hIdxFrom_castSucc j (hIdxTo j a').1.1 (hIdxTo j a').1.2 (hIdxTo j a').2
+          exact h.trans (congrArg Sum.inl (hIdxFrom_hIdxTo j a'))
+      | inr kp => exact hIdxFrom_last j kp.1 kp.2
 
 theorem hIdxTo_hIdxFrom : ∀ (j : ℕ) (b : CharClass.HIdx (lixDD j)), hIdxTo j (hIdxFrom j b) = b
   | 0 => fun b => b.1.1.elim0
@@ -109,11 +133,13 @@ theorem hIdxTo_hIdxFrom : ∀ (j : ℕ) (b : CharClass.HIdx (lixDD j)), hIdxTo j
           (p : Fin (STW59.stageRank (i : ℕ) + 1)),
           hIdxTo (j + 1) (hIdxFrom (j + 1) ⟨⟨i, k⟩, p⟩) = ⟨⟨i, k⟩, p⟩) ?_ ?_ i
       · intro k p
-        simp only [hIdxFrom, Fin.lastCases_last]
-        rw [hIdxTo_inr]
+        exact congrArg (hIdxTo (j + 1)) (hIdxFrom_last j k p)
       · intro i' k p
-        simp only [hIdxFrom, Fin.lastCases_castSucc]
-        rw [hIdxTo_inl, hIdxTo_hIdxFrom j ⟨⟨i', k⟩, p⟩]
+        have h := congrArg (hIdxTo (j + 1)) (hIdxFrom_castSucc j i' k p)
+        exact h.trans (congrArg
+          (fun v : CharClass.HIdx (lixDD j) =>
+            (⟨⟨Fin.castSucc v.1.1, v.1.2⟩, v.2⟩ : CharClass.HIdx (lixDD (j + 1))))
+          (hIdxTo_hIdxFrom j ⟨⟨i', k⟩, p⟩))
 
 /-- **The reindexing of the two `H`-index types.** -/
 def hIdxEquiv (j : ℕ) : STW59.HIdx j ≃ CharClass.HIdx (lixDD j) where
@@ -146,15 +172,15 @@ theorem hMatY_castSucc (j : ℕ) (y : STW59.baseY (j + 1))
         intro hc
         injection hc with _ h2
         exact hk h2
-      rw [hMatY_apply_ne (j + 1) y hb,
-        hMatY_apply_ne j (fun l : Fin j => y (Fin.castSucc l)) hb']
+      exact (hMatY_apply_ne (j + 1) y hb p p').trans
+        (hMatY_apply_ne j (fun l : Fin j => y (Fin.castSucc l)) hb' p p').symm
   · have hb : (⟨Fin.castSucc i, k⟩ : CharClass.HBlk (lixDD (j + 1)))
         ≠ ⟨Fin.castSucc i', k'⟩ :=
       fun hc => hi (Fin.castSucc_injective j (congrArg Sigma.fst hc))
     have hb' : (⟨i, k⟩ : CharClass.HBlk (lixDD j)) ≠ ⟨i', k'⟩ :=
       fun hc => hi (congrArg Sigma.fst hc)
-    rw [hMatY_apply_ne (j + 1) y hb,
-      hMatY_apply_ne j (fun l : Fin j => y (Fin.castSucc l)) hb']
+    exact (hMatY_apply_ne (j + 1) y hb p p').trans
+        (hMatY_apply_ne j (fun l : Fin j => y (Fin.castSucc l)) hb' p p').symm
 
 /-- The newest block of `H`, evaluated. -/
 theorem matEval_newBlockY (j : ℕ) (y : STW59.baseY (j + 1))
@@ -185,16 +211,16 @@ theorem hMatY_hIdxTo : ∀ (j : ℕ) (y : STW59.baseY j) (a b : STW59.HIdx j),
               have hne : (⟨Fin.castSucc (hIdxTo j a').1.1, (hIdxTo j a').1.2⟩
                   : CharClass.HBlk (lixDD (j + 1))) ≠ ⟨Fin.last j, kp.1⟩ :=
                 fun hc => Fin.castSucc_ne_last _ (congrArg Sigma.fst hc)
-              rw [hIdxTo_inl, hIdxTo_inr, hMatY_apply_ne (j + 1) y hne]
-              rfl
+              rw [hIdxTo_inl, hIdxTo_inr]
+              exact (hMatY_apply_ne (j + 1) y hne (hIdxTo j a').2 kp.2).trans rfl
       | inr kp =>
           cases b with
           | inl b' =>
               have hne : (⟨Fin.last j, kp.1⟩ : CharClass.HBlk (lixDD (j + 1)))
                   ≠ ⟨Fin.castSucc (hIdxTo j b').1.1, (hIdxTo j b').1.2⟩ :=
                 fun hc => Fin.castSucc_ne_last _ (congrArg Sigma.fst hc).symm
-              rw [hIdxTo_inr, hIdxTo_inl, hMatY_apply_ne (j + 1) y hne]
-              rfl
+              rw [hIdxTo_inr, hIdxTo_inl]
+              exact (hMatY_apply_ne (j + 1) y hne kp.2 (hIdxTo j b').2).trans rfl
           | inr kp' =>
               obtain ⟨k, p⟩ := kp
               obtain ⟨k', p'⟩ := kp'
@@ -209,7 +235,8 @@ theorem hMatY_hIdxTo : ∀ (j : ℕ) (y : STW59.baseY j) (a b : STW59.HIdx j),
                   intro hc
                   injection hc with _ h2
                   exact hk h2
-                rw [ite_eq_right hk, hMatY_apply_ne (j + 1) y hb]
+                rw [ite_eq_right hk]
+                exact hMatY_apply_ne (j + 1) y hb p p'
 
 theorem hMatY_reindex (j : ℕ) (y : STW59.baseY j) :
     hMatY j y

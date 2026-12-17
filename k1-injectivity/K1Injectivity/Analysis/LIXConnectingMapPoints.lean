@@ -11,6 +11,9 @@ public import K1Injectivity.Analysis.LIXBlockProjections
 
 @[expose] public section
 
+-- Some types are compared after unfolding their definitions.
+set_option backward.isDefEq.respectTransparency.types false
+
 set_option autoImplicit false
 
 namespace K1Injectivity
@@ -21,6 +24,10 @@ open scoped Matrix
 noncomputable section
 
 /-! ### Separability of the base spaces -/
+
+instance instSecondCountableMatrix (m n : Type*) [Countable m] [Countable n] :
+    SecondCountableTopology (Matrix m n ℂ) :=
+  inferInstanceAs (SecondCountableTopology (m → n → ℂ))
 
 instance CP.instSecondCountableTopology (d : ℕ) : SecondCountableTopology (CP d) :=
   inferInstanceAs (SecondCountableTopology ↥(cpSet d))

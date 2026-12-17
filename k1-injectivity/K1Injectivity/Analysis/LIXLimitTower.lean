@@ -10,6 +10,9 @@ public import Mathlib
 
 @[expose] public section
 
+-- Some types are compared after unfolding their definitions.
+set_option backward.isDefEq.respectTransparency.types false
+
 namespace K1Injectivity
 
 namespace LIX
@@ -88,17 +91,33 @@ theorem climb_add {k i : ℕ} (h : k ≤ i) (a b : A k) :
   | base => simp only [T.climb_self]
   | succ i h ih => simp only [T.climb_succ h]; rw [ih, map_add]
 
+theorem climb_neg {k i : ℕ} (h : k ≤ i) (a : A k) : T.climb i k (-a) = -T.climb i k a := by
+  induction i, h using Nat.le_induction with
+  | base => simp only [T.climb_self]
+  | succ i h ih => simp only [T.climb_succ h]; rw [ih, map_neg]
+
 theorem climb_star {k i : ℕ} (h : k ≤ i) (a : A k) :
     T.climb i k (star a) = star (T.climb i k a) := by
   induction i, h using Nat.le_induction with
   | base => simp only [T.climb_self]
   | succ i h ih => simp only [T.climb_succ h]; rw [ih, map_star]
 
+theorem climb_smul {k i : ℕ} (h : k ≤ i) (r : ℂ) (a : A k) :
+    T.climb i k (r • a) = r • T.climb i k a := by
+  induction i, h using Nat.le_induction with
+  | base => simp only [T.climb_self]
+  | succ i h ih => simp only [T.climb_succ h]; rw [ih, map_smul]
+
 theorem climb_algebraMap {k i : ℕ} (h : k ≤ i) (r : ℂ) :
     T.climb i k (algebraMap ℂ (A k) r) = algebraMap ℂ (A i) r := by
   induction i, h using Nat.le_induction with
   | base => simp only [T.climb_self]
   | succ i h ih => rw [T.climb_succ h, ih, AlgHomClass.commutes]
+
+theorem climb_norm {k i : ℕ} (h : k ≤ i) (a : A k) : ‖T.climb i k a‖ = ‖a‖ := by
+  induction i, h using Nat.le_induction with
+  | base => rw [T.climb_self]
+  | succ i h ih => rw [T.climb_succ h, T.norm_succHom, ih]
 
 /-- The connecting map from level `k` to level `i`, bundled as a unital ⋆-homomorphism. -/
 def climbHom {k i : ℕ} (h : k ≤ i) : A k →⋆ₐ[ℂ] A i where
@@ -160,13 +179,107 @@ theorem mkAt_eq_mk {i j k : ℕ} {a : A i} {b : A j} (hi : i ≤ k) (hj : j ≤ 
 theorem exists_mkAt (z : T.Colim) : ∃ (i : ℕ) (a : A i), z = T.mkAt i a :=
   Quotient.inductionOn z fun x => ⟨x.1, x.2, rfl⟩
 
+theorem ind {p : T.Colim → Prop} (h : ∀ (i : ℕ) (a : A i), p (T.mkAt i a)) : ∀ z, p z := by
+  intro z
+  obtain ⟨i, a, rfl⟩ := T.exists_mkAt z
+  exact h i a
+
+theorem ind₂ {p : T.Colim → T.Colim → Prop}
+    (h : ∀ (i : ℕ) (a b : A i), p (T.mkAt i a) (T.mkAt i b)) : ∀ z w, p z w := by
+  intro z w
+  obtain ⟨i, a, rfl⟩ := T.exists_mkAt z
+  obtain ⟨j, b, rfl⟩ := T.exists_mkAt w
+  obtain ⟨K, hi, hj⟩ : ∃ K : ℕ, i ≤ K ∧ j ≤ K := ⟨i + j, by omega, by omega⟩
+  have ha : T.mkAt i a = T.mkAt K (T.climb K i a) := (T.mkAt_climb hi a).symm
+  have hb : T.mkAt j b = T.mkAt K (T.climb K j b) := (T.mkAt_climb hj b).symm
+  rw [ha, hb]
+  exact h _ _ _
+
+theorem ind₃ {p : T.Colim → T.Colim → T.Colim → Prop}
+    (h : ∀ (i : ℕ) (a b c : A i), p (T.mkAt i a) (T.mkAt i b) (T.mkAt i c)) : ∀ z w v, p z w v := by
+  intro z w v
+  obtain ⟨i, a, rfl⟩ := T.exists_mkAt z
+  obtain ⟨j, b, rfl⟩ := T.exists_mkAt w
+  obtain ⟨l, c, rfl⟩ := T.exists_mkAt v
+  obtain ⟨K, hi, hj, hl⟩ : ∃ K : ℕ, i ≤ K ∧ j ≤ K ∧ l ≤ K :=
+    ⟨i + j + l, by omega, by omega, by omega⟩
+  have ha : T.mkAt i a = T.mkAt K (T.climb K i a) := (T.mkAt_climb hi a).symm
+  have hb : T.mkAt j b = T.mkAt K (T.climb K j b) := (T.mkAt_climb hj b).symm
+  have hc : T.mkAt l c = T.mkAt K (T.climb K l c) := (T.mkAt_climb hl c).symm
+  rw [ha, hb, hc]
+  exact h _ _ _ _
+
 /-! ### Operations on representatives -/
 
+/-- A binary operation on representatives, computed at the larger of the two levels. -/
+def binAux (op : ∀ n : ℕ, A n → A n → A n) (x y : Σ n, A n) : Σ n, A n :=
+  ⟨max x.1 y.1,
+    op (max x.1 y.1) (T.climb (max x.1 y.1) x.1 x.2) (T.climb (max x.1 y.1) y.1 y.2)⟩
+
+/-- A unary operation on representatives, computed at the level of the representative. -/
+def unAux (op : ∀ n : ℕ, A n → A n) (x : Σ n, A n) : Σ n, A n := ⟨x.1, op x.1 x.2⟩
+
 variable {T}
+
+theorem binAux_rel (op : ∀ n : ℕ, A n → A n → A n)
+    (hop : ∀ {k i : ℕ}, k ≤ i → ∀ a b : A k,
+      T.climb i k (op k a b) = op i (T.climb i k a) (T.climb i k b))
+    {x x' y y' : Σ n, A n} (hx : T.Rel x x') (hy : T.Rel y y') :
+    T.Rel (T.binAux op x y) (T.binAux op x' y') := by
+  obtain ⟨k, hxk, hxk', ex⟩ := hx
+  obtain ⟨l, hyl, hyl', ey⟩ := hy
+  obtain ⟨K, hkK, hlK, hxK, hyK, hxK', hyK'⟩ :
+      ∃ K : ℕ, k ≤ K ∧ l ≤ K ∧ x.1 ≤ K ∧ y.1 ≤ K ∧ x'.1 ≤ K ∧ y'.1 ≤ K :=
+    ⟨k + l + x.1 + y.1 + x'.1 + y'.1, by omega, by omega, by omega, by omega, by omega, by omega⟩
+  refine ⟨K, max_le hxK hyK, max_le hxK' hyK', ?_⟩
+  simp only [binAux]
+  rw [hop (max_le hxK hyK), hop (max_le hxK' hyK'),
+    T.climb_trans (le_max_left x.1 y.1) (max_le hxK hyK),
+    T.climb_trans (le_max_right x.1 y.1) (max_le hxK hyK),
+    T.climb_trans (le_max_left x'.1 y'.1) (max_le hxK' hyK'),
+    T.climb_trans (le_max_right x'.1 y'.1) (max_le hxK' hyK'),
+    climb_eq_mono hxk hxk' hkK ex, climb_eq_mono hyl hyl' hlK ey]
+
+theorem unAux_rel (op : ∀ n : ℕ, A n → A n)
+    (hop : ∀ {k i : ℕ}, k ≤ i → ∀ a : A k, T.climb i k (op k a) = op i (T.climb i k a))
+    {x y : Σ n, A n} (h : T.Rel x y) : T.Rel (unAux op x) (unAux op y) := by
+  obtain ⟨k, hx, hy, e⟩ := h
+  refine ⟨k, hx, hy, ?_⟩
+  show T.climb k x.1 (op x.1 x.2) = T.climb k y.1 (op y.1 y.2)
+  rw [hop hx, hop hy, e]
 
 variable (T)
 
 /-! ### The algebraic structure -/
+
+instance instMul : Mul T.Colim :=
+  ⟨fun z w => Quotient.liftOn₂ z w
+    (fun x y => Quotient.mk T.setoid (T.binAux (fun n => (· * · : A n → A n → A n)) x y))
+    fun _ _ _ _ h₁ h₂ => Quotient.sound (binAux_rel _ (fun h a b => T.climb_mul h a b) h₁ h₂)⟩
+
+instance instAdd : Add T.Colim :=
+  ⟨fun z w => Quotient.liftOn₂ z w
+    (fun x y => Quotient.mk T.setoid (T.binAux (fun n => (· + · : A n → A n → A n)) x y))
+    fun _ _ _ _ h₁ h₂ => Quotient.sound (binAux_rel _ (fun h a b => T.climb_add h a b) h₁ h₂)⟩
+
+instance instNeg : Neg T.Colim :=
+  ⟨fun z => Quotient.liftOn z
+    (fun x => Quotient.mk T.setoid (unAux (fun n => (- · : A n → A n)) x))
+    fun _ _ h => Quotient.sound (unAux_rel _ (fun h a => T.climb_neg h a) h)⟩
+
+instance instStar : Star T.Colim :=
+  ⟨fun z => Quotient.liftOn z
+    (fun x => Quotient.mk T.setoid (unAux (fun n => (star · : A n → A n)) x))
+    fun _ _ h => Quotient.sound (unAux_rel _ (fun h a => T.climb_star h a) h)⟩
+
+instance instSMul : SMul ℂ T.Colim :=
+  ⟨fun r z => Quotient.liftOn z
+    (fun x => Quotient.mk T.setoid (unAux (fun n => (r • · : A n → A n)) x))
+    fun _ _ h => Quotient.sound (unAux_rel _ (fun h a => T.climb_smul h r a) h)⟩
+
+instance instZero : Zero T.Colim := ⟨T.mkAt 0 0⟩
+
+instance instOne : One T.Colim := ⟨T.mkAt 0 1⟩
 
 theorem mkAt_mul_mk {i j k : ℕ} (a : A i) (b : A j) (hi : i ≤ k) (hj : j ≤ k) :
     T.mkAt i a * T.mkAt j b = T.mkAt k (T.climb k i a * T.climb k j b) := by
@@ -196,7 +309,11 @@ theorem mkAt_add_mk {i j k : ℕ} (a : A i) (b : A j) (hi : i ≤ k) (hj : j ≤
   rw [T.mkAt_add_mk a b (le_refl i) (le_refl i)]
   simp only [T.climb_self]
 
+@[simp] theorem mkAt_neg {i : ℕ} (a : A i) : -T.mkAt i a = T.mkAt i (-a) := rfl
+
 @[simp] theorem mkAt_star {i : ℕ} (a : A i) : star (T.mkAt i a) = T.mkAt i (star a) := rfl
+
+@[simp] theorem mkAt_smul {i : ℕ} (r : ℂ) (a : A i) : r • T.mkAt i a = T.mkAt i (r • a) := rfl
 
 @[simp] theorem mkAt_zero (i : ℕ) : T.mkAt i (0 : A i) = 0 :=
   T.mkAt_eq_mk (le_refl i) (Nat.zero_le i)
@@ -205,6 +322,153 @@ theorem mkAt_add_mk {i j k : ℕ} (a : A i) (b : A j) (hi : i ≤ k) (hj : j ≤
 @[simp] theorem mkAt_one (i : ℕ) : T.mkAt i (1 : A i) = 1 :=
   T.mkAt_eq_mk (le_refl i) (Nat.zero_le i)
     (by rw [T.climb_one (Nat.zero_le i)]; simp only [T.climb_self])
+
+instance instAddCommGroup : AddCommGroup T.Colim where
+  add := (· + ·)
+  zero := 0
+  neg := (- ·)
+  nsmul := nsmulRec
+  zsmul := zsmulRec
+  add_assoc := T.ind₃ fun _ a b c => by
+    show T.mkAt _ a + T.mkAt _ b + T.mkAt _ c = T.mkAt _ a + (T.mkAt _ b + T.mkAt _ c)
+    simp only [T.mkAt_add, add_assoc]
+  zero_add := T.ind fun i a => by
+    show T.mkAt 0 (0 : A 0) + T.mkAt i a = T.mkAt i a
+    rw [T.mkAt_add_mk _ a (Nat.zero_le i) (le_refl i), T.climb_zero (Nat.zero_le i)]
+    simp only [T.climb_self, zero_add]
+  add_zero := T.ind fun i a => by
+    show T.mkAt i a + T.mkAt 0 (0 : A 0) = T.mkAt i a
+    rw [T.mkAt_add_mk a _ (le_refl i) (Nat.zero_le i), T.climb_zero (Nat.zero_le i)]
+    simp only [T.climb_self, add_zero]
+  neg_add_cancel := T.ind fun i a => by
+    show -T.mkAt i a + T.mkAt i a = T.mkAt 0 (0 : A 0)
+    rw [T.mkAt_neg, T.mkAt_add, neg_add_cancel]
+    exact T.mkAt_zero i
+  add_comm := T.ind₂ fun _ a b => by
+    show T.mkAt _ a + T.mkAt _ b = T.mkAt _ b + T.mkAt _ a
+    simp only [T.mkAt_add, add_comm]
+
+instance instRing : Ring T.Colim where
+  __ := T.instAddCommGroup
+  mul := (· * ·)
+  one := 1
+  mul_assoc := T.ind₃ fun _ a b c => by
+    show T.mkAt _ a * T.mkAt _ b * T.mkAt _ c = T.mkAt _ a * (T.mkAt _ b * T.mkAt _ c)
+    simp only [T.mkAt_mul, mul_assoc]
+  one_mul := T.ind fun i a => by
+    show T.mkAt 0 (1 : A 0) * T.mkAt i a = T.mkAt i a
+    rw [T.mkAt_mul_mk _ a (Nat.zero_le i) (le_refl i), T.climb_one (Nat.zero_le i)]
+    simp only [T.climb_self, one_mul]
+  mul_one := T.ind fun i a => by
+    show T.mkAt i a * T.mkAt 0 (1 : A 0) = T.mkAt i a
+    rw [T.mkAt_mul_mk a _ (le_refl i) (Nat.zero_le i), T.climb_one (Nat.zero_le i)]
+    simp only [T.climb_self, mul_one]
+  left_distrib := T.ind₃ fun _ a b c => by
+    show T.mkAt _ a * (T.mkAt _ b + T.mkAt _ c) = T.mkAt _ a * T.mkAt _ b + T.mkAt _ a * T.mkAt _ c
+    simp only [T.mkAt_add, T.mkAt_mul, left_distrib]
+  right_distrib := T.ind₃ fun _ a b c => by
+    show (T.mkAt _ a + T.mkAt _ b) * T.mkAt _ c = T.mkAt _ a * T.mkAt _ c + T.mkAt _ b * T.mkAt _ c
+    simp only [T.mkAt_add, T.mkAt_mul, right_distrib]
+  zero_mul := T.ind fun i a => by
+    show T.mkAt 0 (0 : A 0) * T.mkAt i a = T.mkAt 0 (0 : A 0)
+    rw [T.mkAt_mul_mk _ a (Nat.zero_le i) (le_refl i), T.climb_zero (Nat.zero_le i)]
+    simp only [T.climb_self, zero_mul]
+    exact T.mkAt_zero i
+  mul_zero := T.ind fun i a => by
+    show T.mkAt i a * T.mkAt 0 (0 : A 0) = T.mkAt 0 (0 : A 0)
+    rw [T.mkAt_mul_mk a _ (le_refl i) (Nat.zero_le i), T.climb_zero (Nat.zero_le i)]
+    simp only [T.climb_self, mul_zero]
+    exact T.mkAt_zero i
+
+instance instStarRing : StarRing T.Colim where
+  star := (star ·)
+  star_involutive := T.ind fun _ a => by
+    show star (star (T.mkAt _ a)) = T.mkAt _ a
+    simp only [T.mkAt_star, star_star]
+  star_mul := T.ind₂ fun _ a b => by
+    show star (T.mkAt _ a * T.mkAt _ b) = star (T.mkAt _ b) * star (T.mkAt _ a)
+    simp only [T.mkAt_mul, T.mkAt_star, star_mul]
+  star_add := T.ind₂ fun _ a b => by
+    show star (T.mkAt _ a + T.mkAt _ b) = star (T.mkAt _ a) + star (T.mkAt _ b)
+    simp only [T.mkAt_add, T.mkAt_star, star_add]
+
+instance instAlgebra : Algebra ℂ T.Colim where
+  smul := (· • ·)
+  algebraMap :=
+    { toFun := fun r => T.mkAt 0 (algebraMap ℂ (A 0) r)
+      map_one' := by rw [map_one, T.mkAt_one]
+      map_mul' := fun r s => by rw [map_mul, T.mkAt_mul]
+      map_zero' := by rw [map_zero, T.mkAt_zero]
+      map_add' := fun r s => by rw [map_add, T.mkAt_add] }
+  commutes' := fun r => T.ind fun i a => by
+    show T.mkAt 0 (algebraMap ℂ (A 0) r) * T.mkAt i a = T.mkAt i a * T.mkAt 0 (algebraMap ℂ (A 0) r)
+    rw [T.mkAt_mul_mk _ a (Nat.zero_le i) (le_refl i),
+      T.mkAt_mul_mk a _ (le_refl i) (Nat.zero_le i), T.climb_algebraMap (Nat.zero_le i)]
+    simp only [T.climb_self, Algebra.commutes]
+  smul_def' := fun r => T.ind fun i a => by
+    show r • T.mkAt i a = T.mkAt 0 (algebraMap ℂ (A 0) r) * T.mkAt i a
+    rw [T.mkAt_smul, T.mkAt_mul_mk _ a (Nat.zero_le i) (le_refl i),
+      T.climb_algebraMap (Nat.zero_le i)]
+    simp only [T.climb_self]
+    rw [Algebra.smul_def]
+
+instance instStarModule : StarModule ℂ T.Colim where
+  star_smul := fun r => T.ind fun _ a => by
+    show star (r • T.mkAt _ a) = star r • star (T.mkAt _ a)
+    simp only [T.mkAt_smul, T.mkAt_star, star_smul]
+
+/-! ### The colimit norm -/
+
+/-- The colimit norm on representatives: the norm of the representative, which is independent of
+the level because the connecting maps are isometric. -/
+def normFun : T.Colim → ℝ :=
+  Quotient.lift (fun x : Σ n, A n => ‖x.2‖) (by
+    rintro x y ⟨k, hx, hy, e⟩
+    have he := congrArg (fun z : A k => ‖z‖) e
+    simpa only [T.climb_norm hx, T.climb_norm hy] using he)
+
+@[simp] theorem normFun_mkAt (i : ℕ) (a : A i) : T.normFun (T.mkAt i a) = ‖a‖ := rfl
+
+/-- The colimit norm, packaged as a `RingNorm` so that Mathlib supplies the metric. -/
+def colimRingNorm : RingNorm T.Colim where
+  toFun := T.normFun
+  map_zero' := by
+    show T.normFun (T.mkAt 0 (0 : A 0)) = 0
+    rw [T.normFun_mkAt, norm_zero]
+  add_le' := T.ind₂ fun _ a b => by
+    show T.normFun (T.mkAt _ a + T.mkAt _ b) ≤ T.normFun (T.mkAt _ a) + T.normFun (T.mkAt _ b)
+    simp only [T.mkAt_add, T.normFun_mkAt]
+    exact norm_add_le a b
+  neg' := T.ind fun _ a => by
+    show T.normFun (-T.mkAt _ a) = T.normFun (T.mkAt _ a)
+    simp only [T.mkAt_neg, T.normFun_mkAt, norm_neg]
+  mul_le' := T.ind₂ fun _ a b => by
+    show T.normFun (T.mkAt _ a * T.mkAt _ b) ≤ T.normFun (T.mkAt _ a) * T.normFun (T.mkAt _ b)
+    simp only [T.mkAt_mul, T.normFun_mkAt]
+    exact norm_mul_le a b
+  eq_zero_of_map_eq_zero' := T.ind fun i a => by
+    intro h
+    rw [T.normFun_mkAt] at h
+    rw [norm_eq_zero.mp h, T.mkAt_zero]
+
+instance instNormedRing : NormedRing T.Colim := T.colimRingNorm.toNormedRing
+
+@[simp] theorem norm_mkAt (i : ℕ) (a : A i) : ‖T.mkAt i a‖ = ‖a‖ := rfl
+
+instance instNormedStarGroup : NormedStarGroup T.Colim where
+  norm_star_le := T.ind fun _ a => by
+    simp only [T.mkAt_star, T.norm_mkAt, norm_star, le_refl]
+
+instance instCStarRing : CStarRing T.Colim where
+  norm_mul_self_le := T.ind fun _ a => by
+    simp only [T.mkAt_star, T.mkAt_mul, T.norm_mkAt]
+    exact CStarRing.norm_mul_self_le a
+
+instance instNormedAlgebra : NormedAlgebra ℂ T.Colim where
+  __ := T.instAlgebra
+  norm_smul_le := fun r => T.ind fun _ a => by
+    simp only [T.mkAt_smul, T.norm_mkAt]
+    exact norm_smul_le r a
 
 /-! ### The canonical maps from the levels -/
 
@@ -222,11 +486,20 @@ def iota (i : ℕ) : A i →⋆ₐ[ℂ] T.Colim where
 
 @[simp] theorem norm_iota (i : ℕ) (a : A i) : ‖T.iota i a‖ = ‖a‖ := rfl
 
+theorem iota_isometry (i : ℕ) : Isometry (T.iota i) :=
+  AddMonoidHomClass.isometry_of_norm _ (T.norm_iota i)
+
+theorem iota_injective (i : ℕ) : Function.Injective (T.iota i) :=
+  (T.iota_isometry i).injective
+
 @[simp] theorem iota_climb {k i : ℕ} (h : k ≤ i) (a : A k) :
     T.iota i (T.climb i k a) = T.iota k a :=
   T.mkAt_climb h a
 
 theorem exists_iota (z : T.Colim) : ∃ (i : ℕ) (a : A i), z = T.iota i a := T.exists_mkAt z
+
+instance instNontrivial [Nontrivial (A 0)] : Nontrivial T.Colim :=
+  (T.iota_injective 0).nontrivial
 
 end
 

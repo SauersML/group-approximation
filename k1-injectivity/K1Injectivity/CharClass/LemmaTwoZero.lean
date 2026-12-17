@@ -7,7 +7,7 @@ module
 public import Mathlib
 public import K1Injectivity.CharClass.LIXSectionPath
 
-/-! # Lemma Two Zero -/
+/-! # The section of `W_g` has exactly one zero, over the clutched circle -/
 
 @[expose] public section
 

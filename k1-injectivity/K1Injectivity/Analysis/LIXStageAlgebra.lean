@@ -13,6 +13,9 @@ public import K1Injectivity.Analysis.LIXCornerAlgebra
 
 @[expose] public section
 
+-- Some types are compared after unfolding their definitions.
+set_option backward.isDefEq.respectTransparency.types false
+
 set_option autoImplicit false
 
 namespace K1Injectivity
@@ -122,18 +125,6 @@ theorem sectionEval_stageProj (i : ℕ) (w : baseX i) :
 theorem toFunctionMatrix_stageProj (i : ℕ) : toFunctionMatrix (stageProj i) = Eproj i := rfl
 
 abbrev StageAlgebra (i : ℕ) : Type := Corner (stageProj i) (isStarProjection_stageProj i)
-
-section Instances
-
-example (i : ℕ) : CStarAlgebra (StageAlgebra i) := inferInstance
-
-example (i : ℕ) : Ring (StageAlgebra i) := inferInstance
-
-example (i : ℕ) : StarRing (StageAlgebra i) := inferInstance
-
-example (i : ℕ) : NormedAlgebra ℂ (StageAlgebra i) := inferInstance
-
-end Instances
 
 /-- The unit of `A_i` is `E_i`. -/
 @[simp]

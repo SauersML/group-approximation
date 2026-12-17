@@ -6,6 +6,7 @@ module
 
 public import Mathlib
 public import K1Injectivity.CharClass.CartanDiagonalModule
+public import K1Injectivity.Singular.Chains
 
 /-! # The standard simplex is contractible, so its mod-2 homology vanishes -/
 

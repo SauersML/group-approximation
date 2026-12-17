@@ -21,6 +21,10 @@ section Spectral
 
 variable {A : Type u} [inst : CStarAlgebra A]
 
+noncomputable local instance instSpectralPartialOrder (B : Type u) [CStarAlgebra B] :
+    PartialOrder B := CStarAlgebra.spectralOrder B
+
+local instance instSpectralStarOrderedRing (B : Type u) [CStarAlgebra B] :
     StarOrderedRing B := CStarAlgebra.spectralOrderedRing B
 
 variable (A) in

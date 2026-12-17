@@ -5,10 +5,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import Mathlib
-public import K1Injectivity.CharClass.LIXBaseChartHomeo
+public import K1Injectivity.CharClass.LIXExcisionChart
 public import K1Injectivity.CharClass.LIXFullChart
-public import K1Injectivity.CharClass.RelativeLocal
-public import K1Injectivity.CharClass.RelativeLocalModel
 
 /-! # The relative group of the pair, identified with the local model -/
 

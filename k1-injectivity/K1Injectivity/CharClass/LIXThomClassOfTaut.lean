@@ -5,12 +5,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import Mathlib
+public import K1Injectivity.CharClass.LIXBaseInstances
 public import K1Injectivity.CharClass.LIXBundleModel
-public import K1Injectivity.CharClass.LIXSectionManuscript
 public import K1Injectivity.CharClass.LIXThomDatum
 public import K1Injectivity.CharClass.ThomHyperplaneLH
 
-/-! # LIXThom Class Of Taut -/
+/-! # The Thom class of the LIX bundle -/
 
 @[expose] public section
 
