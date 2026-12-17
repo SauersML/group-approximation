@@ -2,6 +2,7 @@
 rg: 2
 id: an-entropy-for-outliers-of-random-permutations
 kind: claim
+root: true
 title: "There is an entropy for representations of free groups that computes the power of 1/n with which an outlier appears among n by n random permutation matrices"
 ---
 

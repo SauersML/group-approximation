@@ -2,6 +2,7 @@
 rg: 2
 id: soficity-can-be-seen-in-the-group-itself
 kind: claim
+root: true
 title: "There is a property of a group, stated without finite models, without 'almost' and without limits, that holds exactly for the sofic groups"
 ---
 

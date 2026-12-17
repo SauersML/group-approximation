@@ -2,6 +2,7 @@
 rg: 2
 id: measure-hyperfinite-relations-are-hyperfinite
 kind: claim
+root: true
 title: "If a countable Borel equivalence relation is given by one transformation almost everywhere, for every probability measure, then it is given by one Borel transformation everywhere"
 distinct_from:
   borel-amenable-iff-measure-hyperfinite: "That is a report that the hypothesis here is the same as Borel amenability. This asks for the conclusion at every point."

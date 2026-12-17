@@ -22,7 +22,7 @@ The aim is a law with "exactly if" for all networks, or for all groups.
 ## Open
 
 1. Which networks can hold a *quantum* bit for ever against such an adversary? Networks that can be cut cheaply cannot. On graphs of large girth fixed local stabilizer checks do not help; rules that change codes and measurements are not excluded.
-2. Is there, for every group that is not locally finite, a rule that keeps a bit under *all* small independent noise? Open here for amenable torsion groups.
+2. Is there, for every group that is not locally finite, a rule that keeps a bit under *all* small independent noise? Open here for amenable torsion groups. The larger question, computing instead of keeping one bit, with three roads: `every-infinite-homogeneous-world-computes-despite-noise`.
 3. Is there an entropy for random permutations that says how rare an outlier is? This is a problem of T. Austin: `an-entropy-for-outliers-of-random-permutations`.
 4. Does a random group lose all its finite quotients at some density below one half? `random-groups-lose-finite-shadow-below-half`.
 

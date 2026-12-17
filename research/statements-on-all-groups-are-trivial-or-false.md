@@ -2,6 +2,7 @@
 rg: 2
 id: statements-on-all-groups-are-trivial-or-false
 kind: claim
+root: true
 title: "In a large and natural class of statements about groups, every statement that is true for all groups is true for a trivial reason"
 ---
 

@@ -2,6 +2,7 @@
 rg: 2
 id: a-table-of-building-blocks-for-amenable-groups
 kind: claim
+root: true
 title: "There is a natural list of amenable groups and of constructions from which every countable amenable group can be built"
 distinct_from:
   amenable-groups-in-fg-simple-amenable-groups: "That asks for one large simple amenable group around each amenable group. This asks for a list of pieces and constructions that gives all of them."
