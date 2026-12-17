@@ -5389,6 +5389,7 @@ import GroupApproximation.Aspherical.Corner
 import GroupApproximation.Aspherical.CornerAt
 import GroupApproximation.Aspherical.CornerChart
 import GroupApproximation.Aspherical.CornerPush
+import GroupApproximation.Aspherical.CoverOfSubgroup
 import GroupApproximation.Aspherical.CubeExtension
 import GroupApproximation.Aspherical.CubeSimplex
 import GroupApproximation.Aspherical.Cut
