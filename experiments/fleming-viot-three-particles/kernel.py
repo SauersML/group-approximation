@@ -12,7 +12,7 @@ import sys
 import numpy as np
 
 
-def run(n, table):
+def kernel(n):
     d = np.pi / (n + 1)
     r = 0.5 / d ** 2
     j = np.arange(1, n + 1, 2)                       # modes that are even around the middle; all functions here are even
@@ -32,7 +32,12 @@ def run(n, table):
         M = r * sum(e[x][:, None] * np.einsum('j,jkl->kl', c * e[x], three) for e in (right, left))
         K = np.einsum('zl,bl,al->zab', ph, ph, ph @ M, optimize=True)
         A[x] = (K - K.transpose(0, 2, 1)) * w[None, :, None] * w[None, None, :]
-    A = A.reshape(m * m, m * m)
+    return A.reshape(m * m, m * m), D0, ph, lam, c, w
+
+
+def run(n, table):
+    A, D0, ph, lam, c, w = kernel(n)
+    m = len(w)
     d0 = D0.reshape(-1)
     up = (np.maximum(A, 0) @ d0 / d0).reshape(m, m)
     down = (np.maximum(-A, 0) @ d0 / d0).reshape(m, m)
@@ -67,8 +72,9 @@ def run(n, table):
                 print('     ' + ' '.join(f'{T[i, l]:8.4f}' for l in k), flush=True)
 
 
-ns = [int(a) for a in sys.argv[1:]] or [3, 5]
-for n in ns:
-    if n % 2 == 0:
-        raise SystemExit('n must be odd')
-    run(n, n == max(ns))
+if __name__ == '__main__':
+    ns = [int(a) for a in sys.argv[1:]] or [3, 5]
+    for n in ns:
+        if n % 2 == 0:
+            raise SystemExit('n must be odd')
+        run(n, n == max(ns))
