@@ -1,0 +1,4 @@
+# aspherical-e, 2026-12-16 20:51: Exchanging a piece of a space: the pulled back covering, homology after the exchange, loops after the exchange
+GroupApproximation.Aspherical.ClsPullback GroupApproximation.Aspherical.Pull.isQuotientCoveringMap_down GroupApproximation.Aspherical.Pull.isQuotientCoveringMap_lift
+GroupApproximation.Aspherical.ChamberHomology GroupApproximation.Aspherical.isZero_homology_of_disjoint GroupApproximation.Aspherical.IsSheet.isZero_homology GroupApproximation.Aspherical.isZero_homology_exchange
+GroupApproximation.Aspherical.ChamberLoops GroupApproximation.Aspherical.hol_eq_one_of_generated GroupApproximation.Aspherical.simplyConnectedSpace_exchange
