@@ -27,6 +27,6 @@ Let `l >= 1` be an integer. Let one Brownian excursion run through `(-1,l+1) x (
 
 ## What it is good for
 
-- The question becomes one about a sequence of exponents, `x_v = 1 + K(v)/π`. Here `x_0 = 1`, since every crossing meets the path. We expect `x_1 = x_2 = 2` (a path without cut points; from memory, not used in the proof). We know no further value.
+- The question becomes one about a sequence of exponents, `x_v = 1 + K(v)/π`. Here `x_0 = 1`, since every crossing meets the path. We expect `x_1 = x_2 = 2` (a path without cut points; see B. Virag, *Brownian beads*, 2003, https://arxiv.org/abs/math/0305163, Theorem 5 and formula (24); the change of coordinates is not written out, and the value is not used in the proof). We know no further value.
 - For "yes" it is enough to show that the exponents rise by amounts whose sum is infinite. For "no" it is enough to bound them.
 - By (c) a proof of "yes" has to live with exponents that grow very slowly.

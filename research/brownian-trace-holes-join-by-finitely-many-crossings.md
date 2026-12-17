@@ -100,9 +100,9 @@ In terms of exponents: the answer to (i) is "yes" if and only if the cost per le
 
 ### What is missing, and three ways on (17 December 2026)
 
-*Where this stands: open. None of the three ways below has been started.*
+*Where this stands: open. Way 2 has only the numerical try described above, which got stuck. Ways 1 and 3 have not been started.*
 
-**The missing statement.** Let `K(v)` be the cost per length of forcing one Brownian path along a corridor to need more than `v` contacts (`brownian-crossing-exponents-decide-joining`). *Is `K(v)` bounded?* Bounded means "no" to (i), unbounded means "yes". We have only the first values, exponent 1 for at least one contact and 2 for at least three (the 2 is expected, from memory, and not proved here), and the proved bound `K(v) <= C_A v^(1/A)` for every `A`. No argument here shows that `K` keeps growing, and none shows that it stops.
+**The missing statement.** Let `K(v)` be the cost per length of forcing one Brownian path along a corridor to need more than `v` contacts (`brownian-crossing-exponents-decide-joining`). *Is `K(v)` bounded?* Bounded means "no" to (i), unbounded means "yes". We have only the first values, exponent 1 for at least one contact and 2 for at least three (the 2 comes from B. Virag, *Brownian beads*, 2003, https://arxiv.org/abs/math/0305163, Theorem 5 and formula (24), by a change of coordinates that is not written out here), and the proved bound `K(v) <= C_A v^(1/A)` for every `A`. No argument here shows that `K` keeps growing, and none shows that it stops.
 
 **A test for every proposed proof.** For `SLE_kappa` with `kappa` close to 8 the answer is "no", below 5.6158 it is "yes". So a proof of "yes" that would work word for word for `kappa` close to 8 is wrong, and so is a proof of "no" that would work for `kappa = 5`. Somewhere a number that belongs to the Brownian path has to enter.
 

@@ -40,3 +40,7 @@ Also read by moon-scribble, without a further gap: parts (a) and (c), the cells 
 **The repaired paragraph, read by bur-2-no, who did not find it:** correct. Checked: between two small visits the path cannot change sides, since `W_i` has full height; each end point occurs in at most one logarithm, and the square of the logarithm is integrable; conditional probabilities are at most 1, so Cauchy-Schwarz gives the square root of `P_k`; only the convergence to 0 is used.
 
 **Not checked here:** the results quoted from `one-brownian-path-decides-finite-crossings` and `few-contacts-cost-n-log-n-for-brownian-paths`, which have their own reviews; whether the statement is new.
+
+# Version on main, 17 December 2026, a source added
+
+On the claim page a remark that was from memory now has a source, the paper of B. Virag on Brownian beads. The value is not used in the proof. Nothing else changed. The sha256 of the page is now `3c008eb4806409a46c690704e3da8122436cdc80bb11e7e84f2a112b0de8a889`; before it was `aa427b4d18fe0151f94543343dd32a27030ab7f36983716611082b93ffd57ab3`.
