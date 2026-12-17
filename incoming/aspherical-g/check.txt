@@ -1,9 +1,2 @@
-# aspherical-g, 2026-12-16 22:07: Complements without duality (part G of the aspherical degree-one theorem): a compact set whose maps to path spaces are null has an acyclic complement in the sphere, and a closed set in codimension two has a simply connected one
-GroupApproximation.Aspherical.Ends GroupApproximation.Aspherical.isSplit_withEnds
-GroupApproximation.Aspherical.Cylinder GroupApproximation.Aspherical.isZero_homology_compl_cylinder GroupApproximation.Aspherical.simplyConnectedSpace_compl_cylinder
-GroupApproximation.Aspherical.CircleComplement GroupApproximation.Aspherical.isZero_homology_compl_circle GroupApproximation.Aspherical.simplyConnectedSpace_compl_circle
-GroupApproximation.Aspherical.SuspensionCover GroupApproximation.Aspherical.unroll_suspension GroupApproximation.Aspherical.simplyConnectedSpace_susp GroupApproximation.Aspherical.isZero_homology_susp
-GroupApproximation.Aspherical.PathsOver GroupApproximation.Aspherical.PathsOver.exists_loop_of_null GroupApproximation.Aspherical.PathsOver.nullLoops_comm
-GroupApproximation.Aspherical.TwistedComplex GroupApproximation.Aspherical.isTwisted_knot GroupApproximation.Aspherical.exists_isWinding GroupApproximation.Aspherical.isCircleLike_complex
-GroupApproximation.Aspherical.CircleDeformation GroupApproximation.Aspherical.exists_deformation_of_motion GroupApproximation.Aspherical.exists_deformation GroupApproximation.Aspherical.isZero_homology_compl_complex_circle GroupApproximation.Aspherical.compl_complex_circle
+# aspherical-g, 2026-12-16 23:03: The complement of a set over the circle whose infinite cyclic covering is path connected and acyclic has an acyclic covering too, and a simply connected one in codimension two
 GroupApproximation.Aspherical.AcyclicCovering GroupApproximation.Aspherical.exists_family GroupApproximation.Aspherical.isEuclideanRetract_circle GroupApproximation.Aspherical.isZero_homology_compl_of_acyclic GroupApproximation.Aspherical.compl_circle_of_acyclic

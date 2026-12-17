@@ -239,7 +239,9 @@ theorem exists_family [CompactSpace X] [T2Space X] (hX : IsEuclideanRetract X) (
     have e : (F (m • b) : ℝ × P).1 =
         (F b : ℝ × P).1 + ((Multiplicative.toAdd m : ℤ) : ℝ) * (2 * Real.pi) :=
       congrArg (fun t : unroll M => (t : ℝ × P).1) (hF m b)
-    refine Prod.ext ?_ (congrArg (fun t : unroll M => (t : ℝ × P).2) (hF m b))
+    have e' : (F (m • b) : ℝ × P).2 = (F b : ℝ × P).2 :=
+      (congrArg (fun t : unroll M => (t : ℝ × P).2) (hF m b)).trans (unroll_smul_snd m (F b))
+    refine Prod.ext ?_ e'
     show (F (m • b) : ℝ × P).1 - ((b : ℝ × X).1 + ((Multiplicative.toAdd m : ℤ) : ℝ) *
       (2 * Real.pi)) = (F b : ℝ × P).1 - (b : ℝ × X).1
     rw [e]
@@ -261,8 +263,9 @@ theorem exists_family [CompactSpace X] [T2Space X] (hX : IsEuclideanRetract X) (
     have e₂ := hf₀ y (hAO hx)
     have e₃ : (F y : ℝ × P).1 = (y : ℝ × X).1 + (g₀ (pullProj φ y)).1 :=
       (congrArg (fun t : unroll M => (t : ℝ × P).1) e₁).trans (congrArg Prod.fst e₂)
+    have e₂' := congrArg Prod.snd e₂
     have e₄ : (F y : ℝ × P).2 = (g₀ (pullProj φ y)).2 :=
-      (congrArg (fun t : unroll M => (t : ℝ × P).2) e₁).trans (congrArg Prod.snd e₂)
+      (congrArg (fun t : unroll M => (t : ℝ × P).2) e₁).trans e₂'
     rw [hg y]
     refine Prod.ext ?_ e₄
     show (F y : ℝ × P).1 - (y : ℝ × X).1 = (g₀ (pullProj φ y)).1
@@ -343,7 +346,7 @@ theorem exists_apex_paths {K : Set (Circle × Metric.sphere (0 : V) 1)}
   have hε' : ∀ x ∈ O, |ε x| = 1 := by
     intro x hx
     have hx' : |2 * (x.2 : ℝ) - 1| ≠ 0 := abs_ne_zero.2 hx
-    show |(2 * (x.2 : ℝ) - 1) / |2 * (x.2 : ℝ) - 1|| = 1
+    show |(2 * (x.2 : ℝ) - 1) / abs (2 * (x.2 : ℝ) - 1)| = 1
     rw [abs_div, abs_abs, div_self hx']
   obtain ⟨g, hg, hgA⟩ := exists_family (isEuclideanRetract_circle.prod isEuclideanRetract_interval)
     φ hT hA hO hAO (g₀ := fun x => ((0 : ℝ), ((0 : V), ε x)))
