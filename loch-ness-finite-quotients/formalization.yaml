@@ -175,8 +175,9 @@ status:
   scope: >-
     LochNessFiniteQuotients/Challenge.lean states three theorems, and LochNessFiniteQuotients/Solution.lean
     proves them from the other modules of the package. That there is only one surface with the properties
-    of the first theorem is the classification of surfaces; it is quoted and not formalized. This
-    arrangement of the files has not been built yet.
+    of the first theorem is the classification of surfaces; it is quoted and not formalized. The whole
+    package compiles, the three theorems have the statements of the Challenge, and Lean's kernel checked
+    the proofs of the package again.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -231,21 +232,21 @@ alignment:
         (2021), Question 2.4, first sentence; the K3 problem list (2026), Problem 2.39 (b)
       lean: LochNessFiniteQuotients.lochNessMonster_finite_quotients
       module: LochNessFiniteQuotients.Challenge
-      status: "proof written, not yet compiled"
+      status: "proved"
       note: >-
         The subgroup of index 2 answers the question. The quotients onto the symmetric groups are more than
         was asked.
     - source: The same question, for the group of all homeomorphisms up to isotopy
       lean: LochNessFiniteQuotients.exists_hom_of_involutions
       module: LochNessFiniteQuotients.Challenge
-      status: "proof written, not yet compiled"
+      status: "proved"
       note: >-
         The homomorphisms take all their values on homeomorphisms that preserve the orientation, so the
         answer does not come from the orientation.
     - source: Strengthening by the authors of the package
       lean: LochNessFiniteQuotients.mappingClassGroup_exists_index_two_hom
       module: LochNessFiniteQuotients.Challenge
-      status: "proof written, not yet compiled"
+      status: "proved"
       note: >-
         Every finite group is a quotient of a subgroup of index 2, not of the mapping class group itself.
 
