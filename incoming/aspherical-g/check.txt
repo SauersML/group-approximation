@@ -1,2 +1,0 @@
-# aspherical-g, 2026-12-16 23:03: The complement of a set over the circle whose infinite cyclic covering is path connected and acyclic has an acyclic covering too, and a simply connected one in codimension two
-GroupApproximation.Aspherical.AcyclicCovering GroupApproximation.Aspherical.exists_family GroupApproximation.Aspherical.isEuclideanRetract_circle GroupApproximation.Aspherical.isZero_homology_compl_of_acyclic GroupApproximation.Aspherical.compl_circle_of_acyclic

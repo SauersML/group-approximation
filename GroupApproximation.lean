@@ -5355,6 +5355,7 @@ import GroupApproximation.Manuscript.SimpleKazhdanSofic.CylinderTables
 import GroupApproximation.Manuscript.SimpleKazhdanSofic.KazhdanQuotientExpanders
 import GroupApproximation.Analysis.TwistedGroupVonNeumann
 import GroupApproximation.Analysis.WeaklyRegular
+import GroupApproximation.Aspherical.AcyclicCovering
 import GroupApproximation.Aspherical.AllDegrees
 import GroupApproximation.Aspherical.BalancedComplex
 import GroupApproximation.Aspherical.Bridge
