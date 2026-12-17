@@ -45,6 +45,53 @@ jobs:
           sparse-checkout-cone-mode: false
       - uses: ./.github/actions/lean-lane
         with: { lane: "${{ matrix.lane }}" }
+      # Machines are scarce and setting one up takes minutes, so each stays as long as lanes wait, at most until its time is up.
+      - uses: ./.github/actions/lean-lane
+      - uses: ./.github/actions/lean-lane
+      - uses: ./.github/actions/lean-lane
+      - uses: ./.github/actions/lean-lane
+      - uses: ./.github/actions/lean-lane
+      - uses: ./.github/actions/lean-lane
+      - uses: ./.github/actions/lean-lane
+      - uses: ./.github/actions/lean-lane
+      - uses: ./.github/actions/lean-lane
+      - uses: ./.github/actions/lean-lane
+      - uses: ./.github/actions/lean-lane
+      - uses: ./.github/actions/lean-lane
+      - uses: ./.github/actions/lean-lane
+      - uses: ./.github/actions/lean-lane
+      - uses: ./.github/actions/lean-lane
+      - uses: ./.github/actions/lean-lane
+      - uses: ./.github/actions/lean-lane
+      - uses: ./.github/actions/lean-lane
+      - uses: ./.github/actions/lean-lane
+      - uses: ./.github/actions/lean-lane
+      - uses: ./.github/actions/lean-lane
+      - uses: ./.github/actions/lean-lane
+      - uses: ./.github/actions/lean-lane
+      - uses: ./.github/actions/lean-lane
+      - uses: ./.github/actions/lean-lane
+      - uses: ./.github/actions/lean-lane
+      - uses: ./.github/actions/lean-lane
+      - uses: ./.github/actions/lean-lane
+      - uses: ./.github/actions/lean-lane
+      - uses: ./.github/actions/lean-lane
+      - uses: ./.github/actions/lean-lane
+      - uses: ./.github/actions/lean-lane
+      - uses: ./.github/actions/lean-lane
+      - uses: ./.github/actions/lean-lane
+      - uses: ./.github/actions/lean-lane
+      - uses: ./.github/actions/lean-lane
+      - uses: ./.github/actions/lean-lane
+      - uses: ./.github/actions/lean-lane
+      - uses: ./.github/actions/lean-lane
+      - uses: ./.github/actions/lean-lane
+      - uses: ./.github/actions/lean-lane
+      - uses: ./.github/actions/lean-lane
+      - uses: ./.github/actions/lean-lane
+      - uses: ./.github/actions/lean-lane
+      - uses: ./.github/actions/lean-lane
+      - uses: ./.github/actions/lean-lane
       - uses: ./.github/actions/lean-lane
       - uses: ./.github/actions/lean-lane
       - uses: ./.github/actions/lean-lane
