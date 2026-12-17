@@ -3,23 +3,22 @@ import GroupApproximation.HopfDegreeOne.Statement
 /-!
 # Self-maps of degree one of closed aspherical manifolds: the statement
 
-**Conditional.**  The final theorem of this plan rests on `StatementF` and `StatementWCover` (in
-`Interface.lean`).  Both are written in Lean in `incoming/aspherical-f`, but neither has been built, so
-neither is proved yet; see `incoming/aspherical/PLAN9.md`.  Do not call the final theorem proved before
-both compile.
+**This file proves none of the answers.**  It states them as propositions, and proves only that an
+answer in one dimension refutes the question.
 
 Hopf's question for aspherical manifolds: is every self-map of degree `±1` of a closed orientable
 aspherical manifold a homotopy equivalence?  S. Ivanov (MathOverflow 20827, 2010) asks whether the
 fundamental groups of these manifolds are Hopfian; C. Neofytidis (arXiv:2211.06803, Problems 2.11
 and 2.12) asks both.
 
-This file only states propositions; it proves none of them.  Homology, closed orientable manifolds
-and degree one are those of `HopfDegreeOne.Statement`, unchanged.
+Homology, closed orientable manifolds and degree one are those of `HopfDegreeOne.Statement`,
+unchanged.
 
 * *Aspherical*: connected, and all homotopy groups in degree at least two vanish.  For manifolds
   this is equivalent to "the universal cover is contractible" (Whitehead's theorem, not used here).
 * `AnswerIn n`: in dimension `n` the answer is no, already on the fundamental group.
-* `NonHopfAnswerIn n`: the map is also onto on the fundamental group, so the group is not Hopfian.
+* `NonHopfAnswerIn n`: also, the fundamental group has a surjective endomorphism that is not
+  injective, so it is not Hopfian.  That this endomorphism comes from the map is not stated.
 * `LargeAnswer`: no in every sufficiently large dimension; the number is not computed.
 * `SmoothAnswer`: no in every dimension from 4 on, with a smooth manifold.
 
