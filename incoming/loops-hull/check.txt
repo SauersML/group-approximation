@@ -1,7 +1,0 @@
-# loops-hull, 2026-12-17 13:02: Filled hulls of finite blocked sets in Z^d and their outer boundaries, for checking
-GroupApproximation.Stirring.Hull.Statement Stirring.Hull.HullLemma Stirring.Hull.ReroutingLemma Stirring.Hull.BoxSize
-GroupApproximation.Stirring.Hull.Basic Stirring.Hull.linked_to Stirring.Hull.linked_coords Stirring.Hull.linked_univ
-GroupApproximation.Stirring.Hull.Rim Stirring.Hull.exists_potential Stirring.Hull.rim_conn
-GroupApproximation.Stirring.Hull.Filled Stirring.Hull.outside_conn Stirring.Hull.hull_finite Stirring.Hull.hull_conn Stirring.Hull.hull_box Stirring.Hull.hull_laminar
-GroupApproximation.Stirring.Hull.Blocks Stirring.Hull.hullLemma Stirring.Hull.boxSize
-GroupApproximation.Stirring.Hull.Reroute Stirring.Hull.exists_rerouting Stirring.Hull.reroutingLemma
