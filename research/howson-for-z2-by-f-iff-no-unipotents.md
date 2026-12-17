@@ -42,7 +42,7 @@ So one part of the space shrinks along the word, and the other part grows.
 
 ## Where the method stops, and what is next
 
-- *Dimension.* Theorem 2 holds for every `n`. For the Howson property of `Z^n x| F` one also needs step 6 for the quotients `Z^n/N` by invariant subgroups. For `n = 2` they are trivial cases. For `n >= 3` this page does not treat them.
+- *Dimension.* Theorem 2 holds for every `n`. For the Howson property of `Z^n x| F` one also needs step 6 for the quotients `Z^n/N` by invariant subgroups. For `n = 2` they are trivial cases. For every `n` they are treated in `howson-for-zn-by-f-hyperbolic-along-reduced-words`: `Z^n x| F` has the property if `F` is free of finite rank and hyperbolic along reduced words. For `n >= 3` the open part is `F` that is not hyperbolic in this sense.
 - *Unipotents.* If `F` has unipotents, some affine actions have finitely generated stabilizers and others have not. We have no criterion for a single action. In the example the affine map `x` over the unipotent `P` has no fixed point; does this always happen in a bad example with `F` of finite index in `SL(2,Z)`?
 - *An algorithm.* The proof of Theorem 2 bounds the finite graph that carries the stabilizer. If `K` and `q` can be computed from the matrices, the intersection can be computed too, and Ventura's question has the answer yes for these groups. This is not written out.
 - *Commensurated subgroups.* `commensurated-hyperbolic-subgroups-break-howson` shows by another way that many groups do not have the property. It does not apply here, because `Z^2` is not hyperbolic.
