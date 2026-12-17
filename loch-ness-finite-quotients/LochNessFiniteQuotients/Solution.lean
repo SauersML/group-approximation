@@ -70,15 +70,16 @@ theorem exists_hom_of_involutions {Q : Type*} [Group Q] [Finite Q]
   obtain ⟨ρ, h1, h2⟩ := HalfPlane.exists_hom_of_comparison
     (Γ := (⊤ : Subgroup (Surface ≃ₜ Surface))) le_top Interlace.isRep_mat
     (fun l _ hg => Interlace.crosses_iff_cr l hg) s hs hs'
-  let I : Subgroup (⊤ : Subgroup (Surface ≃ₜ Surface)) := (isotopic (∅ : Set Surface)).subgroupOf ⊤
   let up : (Surface ≃ₜ Surface) →* (⊤ : Subgroup (Surface ≃ₜ Surface)) :=
-    Subgroup.topEquiv.symm.toMonoidHom
-  refine ⟨(ρ.comp (QuotientGroup.mk' I)).comp up, fun f hf => ?_, fun f hf => h1 (up f) hf,
-    fun q => ?_⟩
+    { toFun := fun f => ⟨f, Subgroup.mem_top f⟩
+      map_one' := Subtype.ext rfl
+      map_mul' := fun _ _ => Subtype.ext rfl }
+  refine ⟨(ρ.comp (QuotientGroup.mk' ((isotopic (∅ : Set Surface)).subgroupOf ⊤))).comp up,
+    fun f hf => ?_, fun f hf => h1 (up f) hf, fun q => ?_⟩
   · rw [isotopicToId_eq] at hf
-    have h3 : QuotientGroup.mk' I (up f) = 1 :=
+    have h3 : QuotientGroup.mk' ((isotopic (∅ : Set Surface)).subgroupOf ⊤) (up f) = 1 :=
       (QuotientGroup.eq_one_iff (up f)).2 (Subgroup.mem_subgroupOf.2 hf)
-    rw [MonoidHom.comp_apply, MonoidHom.comp_apply, h3, map_one]
+    exact (congrArg ρ h3).trans (map_one ρ)
   · obtain ⟨f, hf, h3⟩ := h2 q
     exact ⟨f.1, hf, h3⟩
 
@@ -116,8 +117,7 @@ theorem mappingClassGroup_exists_index_two : ∃ K : Subgroup MappingClassGroup,
   obtain ⟨ρ, h⟩ := mappingClassGroup_exists_hom_perm (Fin 2)
   refine ⟨ρ.ker, ?_⟩
   rw [Subgroup.index_ker, MonoidHom.range_eq_top.2 h, Subgroup.card_top,
-    Nat.card_eq_fintype_card, Fintype.card_perm, Fintype.card_fin]
-  rfl
+    Nat.card_eq_fintype_card, Fintype.card_perm, Fintype.card_fin, Nat.factorial_two]
 
 /-- **The answer.** `Surface` is the Loch Ness monster surface: a connected orientable surface without
 boundary, with one end and infinite genus. Its mapping class group has a subgroup of index 2, and

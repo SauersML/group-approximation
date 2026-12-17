@@ -412,8 +412,10 @@ theorem exists_frame_par {x y w : ℝ} (hX : x ^ 2 + y * w = 0) (hne : w ≠ 0 �
     have hdet : (!![0, -1; 1, -ξ] : Matrix (Fin 2) (Fin 2) ℝ).det = 1 := by
       rw [Matrix.det_fin_two_of]
       ring
-    refine ⟨⟨!![0, -1; 1, -ξ], hdet⟩, -w, neg_ne_zero.2 hw, fun s => ?_⟩
-    rw [inv_val]
+    obtain ⟨h, hh⟩ : ∃ h : SpecialLinearGroup (Fin 2) ℝ, h.1 = !![0, -1; 1, -ξ] :=
+      ⟨⟨_, hdet⟩, rfl⟩
+    refine ⟨h, -w, neg_ne_zero.2 hw, fun s => ?_⟩
+    rw [inv_val, hh]
     change (!![0, -1; 1, -ξ] : Matrix (Fin 2) (Fin 2) ℝ) *
       !![1 + s * (ξ * w), s * -(ξ ^ 2 * w); s * w, 1 - s * (ξ * w)] * !![-ξ, - -1; -1, 0] =
       !![1 + s * 0, s * -w; s * 0, 1 - s * 0]
