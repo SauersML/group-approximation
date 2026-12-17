@@ -49,7 +49,8 @@ sources:
       later work on arXiv:2404.10870 and arXiv:2110.00089; the titles and abstracts of 2026 in the DataCite
       registry. We found no earlier answer. The journal version of the paper of Kassabov and Pak, of November
       2026, still prints the problem. Not opened: the works of Kakeya, Hall, Cartwright and Soardi, Woess,
-      Voiculescu and McLaughlin named below, and Kesten's paper on amenable groups.
+      Voiculescu and McLaughlin named below, those of Bowditch, B. H. Neumann and Soardi alone, and Kesten's
+      paper on amenable groups.
 
   - title: "Monotone parameters on Cayley graphs of finitely generated groups"
     authors: ["M. Kassabov", "I. Pak"]
@@ -64,8 +65,10 @@ sources:
       whether X_ρ is closed or dense." And on page 2: "Notably, it is open whether every α ∈ (0,1] is a
       spectral radius of some finitely generated group, cf. [BLM23, Question 4.2]." The paper shows that there
       are continuum many spectral radii, that for each k ≥ 3 no value for k generators is isolated (Theorem
-      1.2), and that the values for eight generators contain a Cantor set (Section 7.4). The definitions of
-      the Lean statement are those of this paper.
+      1.2), and that the values for eight generators contain a Cantor set (Section 7.4). M. Kassabov announced
+      the results on spectral radii in a talk in 2016 (Section 7.1). The frame of the proof is theirs too: a
+      family of groups indexed by all sets of natural numbers, monotone and continuous in the set (Lemma 1.11).
+      The definitions of the Lean statement are those of this paper.
 
   - title: "Cogrowth series for free products of finite groups"
     authors: ["J. Bell", "H. Liu", "M. Mishna"]
@@ -90,6 +93,18 @@ sources:
     relationship: background
     note: >-
       A family of groups with two generators whose spectral radii take a continuum of values.
+
+  - title: "Growth rates of small cancellation groups"
+    authors: ["A. Erschler"]
+    year: "2001"
+    type: paper
+    id: "https://arxiv.org/abs/math/0103178"
+    location: "Theorem 1 and Proposition 1; Random Walks and Geometry, de Gruyter, 2004, 421-430"
+    relationship: background
+    note: >-
+      A family of groups with two generators, one for every set of natural numbers, with different rates of
+      growth; after B. H. Bowditch (Comment. Math. Helv. 73, 1998, 232-236, not opened by us). The paper asks
+      which numbers are growth rates of groups.
 
   - title: "On the spectrum of asymptotic entropies of random walks"
     authors: ["O. Tamuz", "T. Zheng"]
@@ -133,6 +148,37 @@ sources:
     note: >-
       The same kind of statement for groups that act on biregular trees.
 
+  - title: "Rational group ring elements with kernels having irrational dimension"
+    authors: ["T. Austin"]
+    year: "2009"
+    type: paper
+    id: "https://arxiv.org/abs/0909.2360"
+    location: "Theorem 1.1; Proc. London Math. Soc. (3) 107 (2013), 1424-1448"
+    relationship: background
+    note: >-
+      Lamp groups over a free group, with relations chosen by a set of natural numbers. Not used in the proof.
+
+  - title: "On Turing dynamical systems and the Atiyah problem"
+    authors: ["Ł. Grabowski"]
+    year: "2010"
+    type: paper
+    id: "https://arxiv.org/abs/1004.2030"
+    location: "Theorem 1.3; Invent. Math. 198 (2014), 27-69"
+    relationship: background
+    note: >-
+      Every non-negative real number is an ℓ²-Betti number arising from a finitely generated group. Not used in
+      the proof.
+
+  - title: "Closed manifolds with transcendental L2-Betti numbers"
+    authors: ["M. Pichot", "T. Schick", "A. Żuk"]
+    year: "2010"
+    type: paper
+    id: "https://arxiv.org/abs/1005.1147"
+    location: "Theorem 11.1; J. London Math. Soc., doi 10.1112/jlms/jdv026"
+    relationship: background
+    note: >-
+      The same statement, by the method of Austin. Not used in the proof.
+
   - title: "About the speed of random walks on solvable groups"
     authors: ["J. Brieussel"]
     year: "2015"
@@ -140,8 +186,10 @@ sources:
     id: "https://arxiv.org/abs/1505.03294"
     relationship: background
     note: >-
-      Lamp groups in which two generators of a dihedral lamp group stand at distant places. The groups used
-      here are of this kind.
+      Diagonal products of lamp groups in which two generators of a dihedral lamp group stand at distant places.
+      The groups used here are of this kind, with a free group in place of the integers. Corollary 1.2 shows
+      with them that every number in [1/2, 1] is the upper speed exponent of a random walk. The idea of taking
+      products of marked groups goes back to B. H. Neumann (1937), according to Kassabov and Pak (Section 7.1).
 
   - title: "Speed of random walks, isoperimetry and compression of finitely generated groups"
     authors: ["J. Brieussel", "T. Zheng"]
@@ -184,8 +232,9 @@ sources:
       The way to express a walk on a free product through walks on the factors was introduced independently by
       Cartwright and Soardi, W. Woess (Boll. Un. Mat. Ital. (6) 5-B, 1986, 961-982), D. Voiculescu (J. Funct.
       Anal. 66, 1986, 323-346) and J. C. McLaughlin (thesis, New York University), according to L. Gilch
-      (arXiv:0708.3763). The formula for the spectral radius proved here is of this kind. None of the four was
-      opened by us.
+      (arXiv:0708.3763). Soardi had treated two factors before (Math. Z. 192, 1986,
+      109-116). The formula for the spectral radius proved here is of this kind. None of these works was opened by
+      us.
 
   - title: "Full Banach mean values on countable groups"
     authors: ["H. Kesten"]
@@ -298,13 +347,16 @@ alignment:
 
 acknowledgements: >-
   The question is due to Martin Kassabov and Igor Pak, after a question of Jason Bell, Haggai Liu and Marni
-  Mishna; the definitions are those of Kassabov and Pak, whose results on continuum many, not isolated and
-  Cantor sets of values, together with that of Corentin Bodart and Denis Osin and that of Omer Tamuz and Tianyi
-  Zheng, are the nearest earlier work on groups. For subgroups the same kind of statement was shown by
-  Michail Louvaris, Daniel Wise and Gal Yehuda, by Rémi Coulon with them, and by Sanghoon Kwon. The interval
-  lemma goes back to S. Kakeya, families of groups with freely chosen central relations to P. Hall, and lamp
-  groups with two reflections at distant places to Jérémie Brieussel and Tianyi Zheng. The formula for free
-  products is of the kind found by D. I. Cartwright and P. M. Soardi, J. C. McLaughlin, W. Woess and D.
-  Voiculescu, and the link between return probabilities, amenability and a quadratic form is due to H. Kesten.
-  Built on Lean 4 and Mathlib, with the work of all their contributors. We claim no approval by anybody cited
-  here.
+  Mishna; the definitions and the frame of the proof are those of Kassabov and Pak, whose results on continuum
+  many, not isolated and Cantor sets of values, together with that of Corentin Bodart and Denis Osin and that
+  of Omer Tamuz and Tianyi Zheng, are the nearest earlier work on groups. For subgroups the same kind of
+  statement was shown by Michail Louvaris, Daniel Wise and Gal Yehuda, by Rémi Coulon with them, and by
+  Sanghoon Kwon. Groups chosen by sets of natural numbers were used before by Brian Bowditch, Anna Erschler
+  and Tim Austin, and Łukasz Grabowski and Mikaël Pichot, Thomas Schick and Andrzej Żuk showed that every
+  non-negative real number is an ℓ²-Betti number. The interval lemma goes back to S. Kakeya, families of
+  groups with freely chosen central relations to P. Hall, products of marked groups to B. H. Neumann, and
+  diagonal products of lamp groups with two reflections at distant places to Jérémie Brieussel and Tianyi
+  Zheng. The formula for free products is of the kind found by P. M. Soardi, D. I. Cartwright and Soardi, J.
+  C. McLaughlin, W. Woess and D. Voiculescu, and the link between return probabilities, amenability and a
+  quadratic form is due to H. Kesten. Built on Lean 4 and Mathlib, with the work of all their contributors. We
+  claim no approval by anybody cited here.
