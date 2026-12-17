@@ -50,7 +50,7 @@ theorem part_comm_rest {Q : Set ℕ} {k : ℕ} (hk : k ∈ Q) (a : SPerm T) {b :
     by_cases hi : i ∈ ({k} : Set ℕ)
     · have hi' : i ∈ Q := by rwa [Set.mem_singleton_iff.1 hi]
       rw [only_of_mem hi', only_of_mem hi b, hb, mul_one, one_mul]
-    · rw [only_of_notMem hi, only_of_notMem hi, one_mul, mul_one]
+    · rw [only_of_notMem hi, only_of_notMem hi, one_mul, mul_one, mul_one]
   have h2 := h1.map L.fan
   rw [map_mul] at h2
   exact h2
