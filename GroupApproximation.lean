@@ -5603,6 +5603,7 @@ import GroupApproximation.Dye.Equidistribution
 import GroupApproximation.Dye.Ergodic
 import GroupApproximation.Dye.Factor
 import GroupApproximation.Dye.Fibres
+import GroupApproximation.Dye.Folner
 import GroupApproximation.Dye.Haar
 import GroupApproximation.Dye.Main
 import GroupApproximation.Dye.Model
