@@ -60,9 +60,7 @@ theorem surjective_of_punctured_acyclic (hacyclic : PuncturedAcyclic N twoR z)
   exact ModuleCat.hom_surjective_of_exact_of_subsingleton j i hexact
 
 /-- **Step C, assembled.**  A rank-`r` bundle over `N` carrying a section whose only zero
-is `z` and which is a local homeomorphism there has nonzero top mod-2 Chern class.
-
-The hypotheses, in the order in which the mathematics produces them: -/
+is `z` and which is a local homeomorphism there has nonzero top mod-2 Chern class. -/
 theorem topChernClass_ne_zero (hacyclic : PuncturedAcyclic N twoR z)
     {rel loc : ModuleCat.{0} (ZMod 2)}
     (j : rel ⟶ cohomologyZMod2 (TopCat.of N) twoR)

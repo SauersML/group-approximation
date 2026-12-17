@@ -15,7 +15,9 @@ version 12 June 2025, second version 8 May 2026), Problem LIX:
 > Are all unital simple C*-algebras K₁-injective?
 
 The answer is no. The question is older than this list: B. Blackadar, *K-Theory for Operator
-Algebras* (second edition, 1998), records it as open after 8.1.3.
+Algebras* (second edition, 1998, p. 60), says that it remains an open problem whether the map is
+always an isomorphism when `A` is simple; J. Villadsen showed in 2002 that it need not be
+surjective.
 
 * `not_all_simple_unital_k1Injective` negates the question as printed.
 * `exists_separable_simple_not_k1Injective` gives a separable counterexample.

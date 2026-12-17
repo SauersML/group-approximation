@@ -96,5 +96,3 @@ theorem kunneth_fst_eq_zero (hn : 1 ≤ n) (p : Sphere n) (m : ℕ)
 end
 
 end K1Injectivity.CharClass
-
-/-!  -/

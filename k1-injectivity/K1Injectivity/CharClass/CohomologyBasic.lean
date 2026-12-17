@@ -228,5 +228,3 @@ theorem pull_cup {X Y : TopCat.{0}} (f : X ⟶ Y) {p q : ℕ} (a : Hmod2 Y p) (b
 end
 
 end K1Injectivity.CharClass
-
-/-!  -/

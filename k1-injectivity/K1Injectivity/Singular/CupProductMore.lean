@@ -234,5 +234,3 @@ noncomputable def cochainOne {R : Type} [CommRing R] {Z : TopCat.{0}} :
   rfl
 
 end K1Injectivity.Singular
-
-/-!  -/

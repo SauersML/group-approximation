@@ -34,14 +34,14 @@ theorem kunnethMap_eq (hn : 1 ≤ n) (m : ℕ) (u : Hmod2 (TopCat.of Y) (n + m))
     kunnethMap Y n hn m u v
       = pull (knPrY Y n) (n + m) u + cup (knSigma Y n hn) (pull (knPrY Y n) m v) := rfl
 
-/-- The one statement still missing for the Künneth isomorphism with a sphere
-factor: cupping with the pulled-back fundamental class of the sphere is injective
-on classes pulled back from the base. -/
+/-- The second half of the injectivity of the Künneth map with a sphere factor: cupping
+with the pulled-back fundamental class of the sphere is injective on classes pulled
+back from the base. -/
 def KunnethSecondInjective : Prop :=
   ∀ (hn : 1 ≤ n) (m : ℕ) (v : Hmod2 (TopCat.of Y) m),
     cup (knSigma Y n hn) (pull (knPrY Y n) m v) = 0 → v = 0
 
-/-- **Injectivity of the Künneth map**, granted the second component.  The first
+/-- **Injectivity of the Künneth map**, given its second half.  The first
 component is the slice argument `kunneth_fst_eq_zero`. -/
 theorem kunnethInjective_of_second (p : Sphere n) (h : KunnethSecondInjective Y n)
     (hn : 1 ≤ n) (m : ℕ) (u : Hmod2 (TopCat.of Y) (n + m)) (v : Hmod2 (TopCat.of Y) m)
@@ -54,5 +54,3 @@ theorem kunnethInjective_of_second (p : Sphere n) (h : KunnethSecondInjective Y 
 end
 
 end K1Injectivity.CharClass
-
-/-!  -/

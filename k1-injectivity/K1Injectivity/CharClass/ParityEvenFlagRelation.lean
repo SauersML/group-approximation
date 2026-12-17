@@ -101,7 +101,7 @@ theorem splitRelation_flag [DecidableEq ι] (p : Bundle X ι) (r : ℕ) (hr1 : 1
 
 /-! ## 5. The splitting principle -/
 
-/-- **The splitting principle, with nothing left open.**  Over a compact
+/-- **The splitting principle.**  Over a compact
 non-empty base a bundle of constant positive rank has a `Wu.SplittingData`: the
 flag tower supplies the space, the injectivity, the roots and the relation, and
 the compactness and non-emptiness of the tower are themselves consequences of

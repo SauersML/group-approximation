@@ -28,7 +28,7 @@ set_option linter.unusedSectionVars false
 
 variable {ℓ : ℕ} {dd : Fin ℓ → ℕ} {G : baseM dd → Matrix (VIdx dd) (VIdx dd) ℂ}
 
-/-- **Step C's odd side, collapsed to the three open hypotheses.**  The eight
+/-- **Step C's odd side from three hypotheses.**  The eight
 relative-cohomology terms of `RelativeSupport` are plugged into
 `lix_topClass_ne_zero_of_thom` in place, leaving only `hsq` (the model/restriction
 square), `hres` (injectivity of the restriction) and `hclass` (the Thom class pulls

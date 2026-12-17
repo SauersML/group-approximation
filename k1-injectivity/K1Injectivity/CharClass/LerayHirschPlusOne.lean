@@ -40,7 +40,7 @@ theorem restrictTo_diag (p : Bundle X ι) (i : ι) (W : Opens (TopCat.of X))
 
 /-- **Leray–Hirsch for the projectivised sum of a projection-valued bundle**, over
 the identification of the tautological class on each chart.  The identification is
-the only hypothesis, and it is the only thing not yet statable. -/
+the only hypothesis on the class `ξ`. -/
 theorem lerayHirschGraded_plusOne [Nonempty ι] (p : Bundle X ι)
     (hp : ∀ x, (p x).trace = 1)
     (ξ : Hmod2 (TopCat.of (Bundle.Proj p.plusOne)) 2)

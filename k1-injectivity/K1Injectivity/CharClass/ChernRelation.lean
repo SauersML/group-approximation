@@ -22,10 +22,9 @@ open Polynomial
 
 section Relation
 
--- `B` needs only `Ring`: `PowerBasis` and `aeval` do, and requiring `CommRing` here would
--- force a `CommSemiring` on the total space of a projective bundle, which is exactly the
--- graded-ring instance that is not available until `cup_comm` lands.  Commutativity of `B`
--- is needed only in `section Split`, where a `Finset.prod` is taken in `B`.
+-- `B` needs only `Ring`, because `PowerBasis` and `aeval` need no more. So nothing here asks for
+-- the cup product on the total space of a projective bundle to be commutative. Commutativity of
+-- `B` is needed only in `section Split`, where a `Finset.prod` is taken in `B`.
 variable {A B : Type*} [CommRing A] [Ring B] [Algebra A B]
 
 /-- The **Chern polynomial** of a Leray–Hirsch presentation `pb : PowerBasis A B`:

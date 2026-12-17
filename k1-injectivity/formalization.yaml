@@ -7,20 +7,20 @@ project:
   description: >-
     For a C*-algebra A with unit, let U(A) be its unitary group and U_0(A) the path component of 1. A is called
     K_1-injective if the homomorphism from U(A)/U_0(A) to K_1(A) is injective. Blackadar's K-Theory for Operator
-    Algebras (second edition, 1998) asks whether this map is bijective for every simple C*-algebra with unit;
-    Villadsen (2002) showed that it need not be surjective. Whether it is injective is Problem LIX of "Nuclear
-    C*-algebras: 99 problems" by Schafhauser, Tikuisis and White (arXiv:2506.10902, 2025). The answer is no. The
-    compared theorems state that not every nontrivial simple C*-algebra with unit is K_1-injective, that there is a
-    separable counterexample A, and that A has a unitary u that is not connected to 1 in U(A) although diag(u, 1) is
-    connected to 1 in the unitary group of the 2 x 2 matrices over A. The algebra is an inductive limit of algebras of
-    sections of endomorphism bundles over the 4-sphere times products of complex projective spaces, with point
-    evaluations twisted by line bundles. The unitary comes from the suspension of the Hopf map. A path from u to 1
-    would give a vector bundle whose top Chern class modulo two is both nonzero, because a section of it has exactly
-    one zero, and zero, by Steenrod squares. An independent solution by Andrew S. Toms (arXiv:2609.09535, posted
-    2026-09-08) starts from the same homotopy class and uses a similar inductive limit; its obstruction is proved
-    differently, by spin bordism. The proofs use only the axioms propext, Classical.choice and Quot.sound. AI agents,
-    directed by Sauers, found the argument and wrote the Lean proof and this text. No human expert has reviewed this
-    work.
+    Algebras (second edition, 1998, p. 60) says that it remains an open problem whether this map is always an
+    isomorphism for a simple C*-algebra with unit; Villadsen (2002) showed that it need not be surjective. Whether it
+    is injective is Problem LIX of "Nuclear C*-algebras: 99 problems" by Schafhauser, Tikuisis and White
+    (arXiv:2506.10902, 2025). The answer is no. The compared theorems state that not every nontrivial simple
+    C*-algebra with unit is K_1-injective, that there is a separable counterexample A, and that A has a unitary u that
+    is not connected to 1 in U(A) although diag(u, 1) is connected to 1 in the unitary group of the 2 x 2 matrices
+    over A. The algebra is an inductive limit of algebras of sections of endomorphism bundles over the 4-sphere times
+    products of complex projective spaces, with point evaluations twisted by line bundles. The unitary comes from the
+    suspension of the Hopf map. A path from u to 1 would give a vector bundle whose top Chern class modulo two is both
+    nonzero, because a section of it has exactly one zero, and zero, by Steenrod squares. An independent solution by
+    Andrew S. Toms (arXiv:2609.09535, posted 2026-09-08) starts from the same homotopy class and uses a similar
+    inductive limit; its obstruction is proved differently, by spin bordism. The proofs use only the axioms propext,
+    Classical.choice and Quot.sound. AI agents, directed by Sauers, found the argument and wrote the Lean proof and
+    this text. No human expert has reviewed this work.
   authors: [Sauers]
   responsible_maintainers: [SauersML]
   license: Apache-2.0
@@ -43,11 +43,11 @@ sources:
       It has been public in this repository since 2026-09-05 (commit fb38f13ad, public by 05:08 UTC). It
       states more than the Lean theorems: a nuclear algebra with K_1(A) = 0 and an element of order exactly two. It
       proves the last step with integral K-theory, the Lean proof with mod-2 Chern classes and Steenrod squares. For
-      this package we read Problem LIX and the text around it in arXiv:2506.10902, pages 1 to 4 of arXiv:2609.09535, the
-      introduction of arXiv:2612.11305, Section 4.1 of arXiv:math/0611059 and the first pages of Freudenthal's paper of
-      1938. No earlier answer was found; we do not claim that the search was complete. The other works
-      below were not opened again for this package; what is said about them comes from the notes of an earlier version
-      of this work.
+      this package we read Problem LIX and the text around it in arXiv:2506.10902, page 60 of Blackadar's book, Question 9
+      of Rieffel's paper in Contemp. Math. 62, Section 2 of arXiv:2608.13707, the passages of Borel and Serre named below,
+      pages 1 to 4 of arXiv:2609.09535, the introduction of arXiv:2612.11305, Section 4.1 of arXiv:math/0611059 and the
+      first pages of Freudenthal's paper of 1938. No earlier answer was found; we do not claim that the search was
+      complete. The other works below were not opened for this package; each note names where its statement comes from.
 
   - title: "Nuclear C*-algebras: 99 problems"
     authors: [Christopher Schafhauser, Aaron Tikuisis, Stuart White]
@@ -65,12 +65,22 @@ sources:
     year: 1998
     type: book
     id: https://doi.org/10.1017/9781009701907
-    location: "second edition, after 8.1.3"
+    location: "second edition, p. 60, after Proposition 8.1.3"
     relationship: background
     note: >-
-      Asks whether the map from U(A)/U_0(A) to K_1(A) is bijective for simple C*-algebras with unit, according to
-      arXiv:2609.09535, page 1; the earliest place we know. Not opened again for this package. We did not see the first
+      States as an open problem, with evidence for yes, whether the map is an isomorphism for simple C*-algebras with
+      unit. Read in the author's copy, https://bruceblackadar.com/Mathematics/book6.pdf. We did not see the first
       edition (1986).
+
+  - title: Nonstable K-theory and noncommutative tori
+    authors: [Marc A. Rieffel]
+    year: 1987
+    type: paper
+    id: https://doi.org/10.1090/conm/062/878384
+    location: "Contemp. Math. 62 (1987), 267-279, Question 9, p. 270"
+    relationship: background
+    note: >-
+      Asks for any C*-algebra from which size of matrices on the map to K_1 is injective.
 
   - title: Comparison of projections and unitary elements in simple C*-algebras
     authors: [Jesper Villadsen]
@@ -141,7 +151,7 @@ sources:
     relationship: background
     note: >-
       With the paper of 1999, the shape of the construction: simple inductive limits in which a topological obstruction
-      survives.
+      survives. Not opened; described after arXiv:math/0611059, Section 4.
 
   - title: On the stable rank of simple C*-algebras
     authors: [Jesper Villadsen]
@@ -150,7 +160,22 @@ sources:
     id: https://doi.org/10.1090/S0894-0347-99-00314-8
     relationship: background
     note: >-
-      Simple inductive limits over products of projective spaces with point evaluations.
+      Simple inductive limits over products of projective spaces with point evaluations twisted by line bundles; the
+      algebra here is of this kind. Not opened; described after arXiv:2608.13707, Section 2, and X. Li and A. I. Raad,
+      Constructing C*-diagonals in AH-algebras, Corollaries 4.4 and 4.5.
+
+  - title: A simple separable C*-algebra which is not singly generated
+    authors: [George A. Elliott, Chun Guang Li, Zhuang Niu]
+    year: 2026
+    type: paper
+    id: https://arxiv.org/abs/2608.13707
+    location: "Section 2, Villadsen's construction of the second type"
+    relationship: background
+    note: >-
+      Posted 2026-08-13. Writes out the same kind of limit for another purpose: X_n is the product of X_(n-1) and
+      CP^(2^n), the first space is any compact orientable manifold of dimension at least 2, the point evaluations are
+      twisted by the canonical line bundle, and the trivial bundle is a line. Here the first space is the 4-sphere and
+      the trivial bundle is a plane.
 
   - title: The Elliott conjecture for Villadsen algebras of the first type
     authors: [Andrew S. Toms, Wilhelm Winter]
@@ -169,7 +194,8 @@ sources:
     location: "J. Operator Theory 17(2):237-254, Theorem 2.10"
     relationship: background
     note: >-
-      Stable rank one implies K_1-injectivity, so the algebra here has stable rank at least two.
+      Stable rank one implies K_1-injectivity, so the algebra here has stable rank at least two. Not opened; cited from
+      arXiv:2506.10902.
 
   - title: A class of simple C*-algebras with stable rank one
     authors: [George A. Elliott, Toan M. Ho, Andrew S. Toms]
@@ -179,6 +205,7 @@ sources:
     relationship: background
     note: >-
       Simple diagonal limits have stable rank one. This is why the point evaluations here are twisted by line bundles.
+      Not opened; arXiv:2609.09535, Remark 6.1, gives the same reason.
 
   - title: "Über die Klassen der Sphärenabbildungen I. Große Dimensionen"
     authors: [Hans Freudenthal]
@@ -198,7 +225,19 @@ sources:
     id: https://doi.org/10.2307/1970106
     relationship: background
     note: >-
-      Homotopy groups of unitary groups. The unitary used here dies in U(3) by the periodicity theorem.
+      Homotopy groups of unitary groups. The unitary used here dies in U(3) by the periodicity theorem. A textbook
+      theorem; not opened for this package.
+
+  - title: Groupes de Lie et puissances réduites de Steenrod
+    authors: [Armand Borel, Jean-Pierre Serre]
+    year: 1953
+    type: paper
+    id: https://doi.org/10.2307/2372495
+    location: "Amer. J. Math. 75 (1953), 409-448, Proposition 17.1 and the remark on p. 439"
+    relationship: background
+    note: >-
+      Without the projective spaces, the obstruction here says that the bundle U(3) over the 5-sphere has no section.
+      Borel and Serre prove this with Steenrod squares and name L. Pontrjagin (Comment. Math. Helv. 13, 1940) for it.
 
   - title: La théorie des classes de Chern
     authors: [Alexander Grothendieck]
@@ -208,7 +247,8 @@ sources:
     location: "Bull. Soc. Math. France 86 (1958), 137-154"
     relationship: background
     note: >-
-      Chern classes defined through the projective bundle, as here modulo two. Not opened again for this package.
+      Chern classes defined through the projective bundle, as here modulo two. Textbook material; not opened for this
+      package.
 
   - title: Characteristic Classes
     authors: [John W. Milnor, James D. Stasheff]
@@ -217,7 +257,7 @@ sources:
     id: https://doi.org/10.1515/9781400881826
     relationship: background
     note: >-
-      The Thom class, characteristic classes modulo two and Wu's formula.
+      The Thom class, characteristic classes modulo two and Wu's formula. A textbook; not opened for this package.
 
   - title: Cohomology Operations
     authors: [N. E. Steenrod, D. B. A. Epstein]
@@ -226,7 +266,7 @@ sources:
     id: https://doi.org/10.1515/9781400881673
     relationship: background
     note: >-
-      The Steenrod squares and the Cartan formula.
+      The Steenrod squares and the Cartan formula. A textbook; not opened for this package.
 
   - title: Les i-carrés dans une variété grassmannienne
     authors: [Wen-Tsün Wu]
@@ -236,7 +276,7 @@ sources:
     relationship: background
     note: >-
       The formula for Steenrod squares of characteristic classes, of which one case is used here. The identifier is a
-      reprint of 2008.
+      reprint of 2008. Not opened; the formula is in the textbooks.
 
   - title: Properly infinite C(X)-algebras and K_1-injectivity
     authors: [Étienne Blanchard, Randi Rohde, Mikael Rørdam]
@@ -256,14 +296,16 @@ sources:
     id: https://arxiv.org/abs/2612.11305
     relationship: background
     note: >-
-      Answers that question in the negative, posted 2026-12-07, by another method. Not used here.
+      Answers that question in the negative, posted 2026-12-07, by another method. An earlier note by Blanchard
+      (arXiv:1606.04773, 2016) states the same answer; we did not check it. Not used here.
 
 related_formalizations:
   - id: https://github.com/akopjan/HamSandwich/tree/76202dbbb6610ffcebbccfbf7a56f833a4c2a376
     relationship: builds-on
     note: >-
       The files in K1Injectivity/Singular (singular homology and cohomology, barycentric subdivision, Mayer-Vietoris
-      sequence, cup products, spheres) are adapted from this library, Apache License 2.0.
+      sequence, cup products, spheres) are adapted from this library (Apache License 2.0; its README names the tools
+      that helped to write it).
 
 status:
   scope: >-
@@ -336,14 +378,16 @@ alignment:
       note: "The failure of K_1-injectivity with n = 2 in the definition."
 
 acknowledgements: >-
-  Bruce Blackadar asked whether the map to K_1 is bijective for simple algebras; Klaus Thomsen asked about
-  surjectivity, and Jesper Villadsen settled it. Christopher Schafhauser, Aaron Tikuisis and Stuart White print the
-  question of injectivity. Joachim Cuntz, Marc Rieffel, Huaxin Lin and Xinhui Jiang proved it for large classes. The
-  construction follows the inductive limits of Villadsen, and so does the use of a Chern class, as Andrew Toms and
-  Wilhelm Winter explain it; George Elliott, Toan Ho, Toms and Rieffel showed what the construction has to avoid. The
-  unitary is due to Heinz Hopf and Hans Freudenthal. The obstruction rests on work of Raoul Bott, Alexander
-  Grothendieck, John Milnor, James Stasheff, Norman Steenrod, David Epstein and Wu Wen-Tsün. Étienne Blanchard, Randi
-  Rohde and Mikael Rørdam asked the neighbouring question on properly infinite algebras; Alexander Ravnanger, Rørdam
-  and Ryo Toyota answered it. Andrew S. Toms solved the problem independently. The singular homology is adapted from
+  Marc Rieffel asked from which size of matrices on the map to K_1 is injective; Bruce Blackadar's book names the case
+  of simple algebras as an open problem; Klaus Thomsen asked about surjectivity, and Jesper Villadsen settled it.
+  Christopher Schafhauser, Aaron Tikuisis and Stuart White print the question of injectivity. Joachim Cuntz, Marc
+  Rieffel, Huaxin Lin and Xinhui Jiang proved it for large classes. The construction follows the inductive limits of
+  Villadsen, and so does the use of a Chern class, as Andrew Toms and Wilhelm Winter explain it; George Elliott, Chun
+  Guang Li and Zhuang Niu write out the same kind of limit; Elliott, Toan Ho, Toms and Rieffel showed what the
+  construction has to avoid. The unitary is due to Heinz Hopf and Hans Freudenthal. The obstruction has a model in
+  work of Lev Pontrjagin, Armand Borel and Jean-Pierre Serre, and rests on work of Raoul Bott, Alexander Grothendieck,
+  John Milnor, James Stasheff, Norman Steenrod, David Epstein and Wu Wen-Tsün. Étienne Blanchard, Randi Rohde and
+  Mikael Rørdam asked the neighbouring question on properly infinite algebras; Alexander Ravnanger, Rørdam and Ryo
+  Toyota answered it. Andrew S. Toms solved the problem independently. The singular homology is adapted from
   akopjan/HamSandwich. Built on Lean 4 and Mathlib, with the work of all their contributors. We claim no approval by
   anybody cited here.

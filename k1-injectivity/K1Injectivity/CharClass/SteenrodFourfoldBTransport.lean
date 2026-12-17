@@ -63,8 +63,7 @@ noncomputable def innerSwapFour (X : TopCat.{0}) (k : ℕ) :
 
 /-- **The conjugation.**  The interchange carries swapping inside each block to
 exchanging the blocks.  This is why the second composite intertwines the
-generator with `(13)(24)`, and it is the one line the first version of `compB`
-was missing. -/
+generator with `(13)(24)`. -/
 theorem midSwap_innerSwap (X : TopCat.{0}) (k : ℕ)
     (y : TensorIdx (pairFreeCx X) (pairFreeCx X) k →₀ ZMod 2) :
     midSwap (singFreeCx X) (singFreeCx X) (singFreeCx X) (singFreeCx X) k
