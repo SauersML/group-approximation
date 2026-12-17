@@ -52,7 +52,10 @@ theorem grow_isSub (h : γ.IsUniversal) : (growVoltage l l' hb ha).IsSub
   have hf : IsFold ((grow l l').induce (Set.range (growOld l l'))) G
       (fun v ↦ ⟨growOld l l' v, v, rfl⟩) r :=
     { retract := fun v ↦ growOld_injective l l' (hr _)
-      incl := fun _ _ k ↦ k.imp (fun e ↦ Subtype.ext (congrArg _ e)) (grow_adj l l' hb ha).2
+      incl := fun _ _ k ↦ by
+        rcases k with e | k
+        · exact Or.inl (Subtype.ext (congrArg (growOld l l') e))
+        · exact Or.inr ((grow_adj l l' hb ha).2 k)
       back := fun u u' k ↦ k.imp (congrArg r) fun k ↦
         (grow_adj l l' hb ha).1 ((congrArg₂ (grow l l').Adj (hr u) (hr u')).mpr k)
       near := fun u u' k ↦ (congrArg (Close _ u) (Subtype.ext (hr u'))).mpr k }

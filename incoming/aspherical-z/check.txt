@@ -1,4 +1,4 @@
-# aspherical-z, 2026-12-17 01:29: Closed aspherical manifolds with a degree-one self-map that is not injective on the fundamental group, in every large dimension
+# aspherical-z, 2026-12-17 01:34: Closed aspherical manifolds with a degree-one self-map that is not injective on the fundamental group, in every large dimension
 GroupApproximation.Aspherical.RowIso GroupApproximation.Aspherical.exists_rowGraph_isRow
 GroupApproximation.Aspherical.RowQuotient GroupApproximation.Aspherical.exists_rowQuotient
 GroupApproximation.Aspherical.MirrorExists GroupApproximation.Aspherical.Sphere.nonempty_mirror
