@@ -28,5 +28,7 @@ That the networks of Poisson lines have a measurable choice of routes (it is pla
 
 ## Names and versions on main
 
-- `infinite-routes-merge-in-scale-invariant-networks`: sha256 `b1fa8bc6b8e28e3af43496cae81d7a7e024feabe9a995c262ffad72f5c1c955e`
+- `infinite-routes-merge-in-scale-invariant-networks`: sha256 `980537a1318605d703928c4fc2e38d1054bb72794b5c4bf7a47a6f290ade015e`
 - `infinite-routes-merge-in-scale-invariant-networks-proof`: sha256 `f1f42bb7504f8a40133684b2c0e83aa71be277fa96da1b2f1bced4bc6e3dda83`
+
+Later on 17 December 2026 the claim page got the credits to W. S. Kendall and to E. Gwynne, J. Pfeffer and S. Sheffield, from the report of the agent who searched for earlier work. The reviewer of the proof did not open these two papers. The theorem and the proof page did not change.

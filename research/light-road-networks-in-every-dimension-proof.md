@@ -88,6 +88,8 @@ because then the terms `C D θ^(-1)` cost at most `C θ^(-3) M ≤ C θ^(-d) M`.
 
 ## 3. Places of the first two kinds
 
+The plan of this section and the next is that of J. Azzam and R. Schul (Proc. London Math. Soc. 105, 2012, 367–392, arXiv:0912.1356, section 3.2): build where the set is not flat, and each time a sum of `β^2` along the scales has passed a threshold, and pay for both with Theorem J. Their stretch is a constant. The gaps (kind 2), the trees of hops and Lemmas 4 and 5 are there because the stretch here is `1+ε`.
+
 **Kind 1:** all `q` that are not thin. By Theorem J the sum of their `2^j` is at most `C θ^(-2) M`.
 
 **Kind 2 (gaps):** all thin `q` for which there is a pair `(a,b)` with `q(a,b) = q` such that no point of `N_(j-m) ∩ B(q,AD)` has its projection to the line `ab` in the part between `a + 0.2(b-a)` and `a + 0.8(b-a)`.
