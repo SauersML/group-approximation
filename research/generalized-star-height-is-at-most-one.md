@@ -18,6 +18,11 @@ is a repetition inside a repetition ever really needed?
 union, concatenation, complement in `Sigma^*` and star; its height is the depth of nested stars, and `h(L)` is the least height of an
 expression for `L`. The claim: `h(L) <= 1` for every regular language `L` over every finite alphabet.
 
+**Who asked.** Nobody seems to know. J. Brzozowski and B. Liu
+([arXiv:1012.3962](https://arxiv.org/abs/1012.3962), 2010, introduction) write that it is not clear who considered the problem
+originally, and that R. McNaughton and S. Papert reported in their monograph of 1971 (*Counter-Free Automata*) that it had been open
+"for many years". So the question is older than 1971.
+
 ## What is known
 
 | Bound | For which languages | Source | Checked by whom |
@@ -52,7 +57,7 @@ in all members of the union. This too is claimed there and was not checked by us
 
 ## What we did not find or could not read
 
-- Who raised the question, and when.
+- The passage in the book of McNaughton and Papert itself; we quote it from Brzozowski and Liu.
 - *Generalized Star Height One for Computations via Run Padding*, [Zenodo, 9 October 2026](https://zenodo.org/records/23254500), claims
   height one for a restricted kind of computation, with examples built on the alternating group `A_5`. We know it only from the
   summary in a search result.
