@@ -1,11 +1,12 @@
 import GroupApproximation.Algebra.AmenableInt
 import GroupApproximation.CoInduction.Induced
 import GroupApproximation.CoInduction.PingPong
+import GroupApproximation.CoInduction.PullBack
 
 /-!
 # Burton and Kechris, Problem 3.24: the answer is no
 
-The example: `Δ = SL₃(𝔽₂[t]) × ℤ`, and `Γ` is the first factor. `Δ` acts on `A = 𝔽₂[t]³` by
+The first example: `Δ = SL₃(𝔽₂[t]) × ℤ`, and `Γ` is the first factor. `Δ` acts on `A = 𝔽₂[t]³` by
 matrices, `ℤ` acts trivially, and `X` is the compact group of all additive maps `A → ℤ/2` with its
 Haar measure. The action of `Δ` on `X` is not weakly contained in the action that is co-induced from
 its restriction to `Γ`, for every choice of representatives (`not_containedInCoinduced`).
@@ -17,6 +18,10 @@ the co-induced space that behave like the characters of `e₁, e₂, e₁ + e₂
 changes `f₁`, so this coefficient belongs to a function with finite support on `ℤ` that is invariant
 under translation. So it belongs to `0`, and it is the integral of `f₁`. But this integral is almost
 `0`.
+
+Counterexamples pull back along surjective homomorphisms (`IsCounterexample.comap`). So there is
+one with `Δ = F × ℤ` and `Γ = F × 1` for every countable group `F` that maps onto `SL₃(𝔽₂[t])`, in
+particular for the free group of countable rank.
 -/
 
 set_option autoImplicit false
@@ -426,20 +431,52 @@ theorem not_containedInCoinduced {σ : Δ ⧸ Γ → Δ} (hσ : IsSection Γ σ)
   rw [eq_zero_of_shift hfix] at hp
   linarith
 
-/-- There is a counterexample in which `Γ` is a normal subgroup of infinite index. -/
-theorem counterexampleOfInfiniteIndex : CounterexampleOfInfiniteIndex :=
-  ⟨Δ, TwoDual A, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
-    inferInstance, haar A, inferInstance, haar_singleton, inferInstance, Γ, inferInstance,
-    infinite_Γ, infinite_quotient, actsAmenably, fun _ hσ => not_containedInCoinduced hσ⟩
+/-- The first example. -/
+theorem isCounterexample : IsCounterexample Δ Γ :=
+  ⟨inferInstance, inferInstance, infinite_Γ, infinite_quotient, actsAmenably, TwoDual A,
+    inferInstance, inferInstance, inferInstance, inferInstance, haar A, inferInstance,
+    haar_singleton, inferInstance, fun _ hσ => not_containedInCoinduced hσ⟩
 
-/-- **Burton and Kechris, Problem 3.24.** The answer is no, and there is a counterexample in
-which `Γ` is a normal subgroup of infinite index. -/
-theorem problem_3_24 : ¬Problem324 ∧ CounterexampleOfInfiniteIndex := by
-  refine ⟨fun h => ?_, counterexampleOfInfiniteIndex⟩
-  have hout : IsSection Γ (Quotient.out : Δ ⧸ Γ → Δ) := fun c => QuotientGroup.out_eq' c
-  have := infinite_Γ
-  exact not_containedInCoinduced hout
-    (h Δ (TwoDual A) (haar A) haar_singleton Γ Quotient.out hout actsAmenably)
+/-- There is a counterexample for `F × 1 ≤ F × ℤ` whenever `F` maps onto `SL₃(𝔽₂[t])`. -/
+theorem isCounterexample_of_surjective (F : Type) [Group F] [Countable F] (q : F →* SL(3, R))
+    (hq : Function.Surjective q) : IsCounterexample (F × Multiplicative ℤ) (firstFactor F) := by
+  have h : firstFactor F = Γ.comap (q.prodMap (MonoidHom.id (Multiplicative ℤ))) :=
+    Subgroup.ext fun _ => Iff.rfl
+  rw [h]
+  refine isCounterexample.comap fun g => ?_
+  obtain ⟨f, hf⟩ := hq g.1
+  exact ⟨(f, g.2), Prod.ext hf rfl⟩
+
+/-- Every countable group is a quotient of the free group of countable rank. -/
+theorem exists_surjective_freeGroup (H : Type) [Group H] [Countable H] :
+    ∃ q : FreeGroup ℕ →* H, Function.Surjective q := by
+  obtain ⟨f, hf⟩ := exists_surjective_nat H
+  refine ⟨FreeGroup.lift f, fun h => ?_⟩
+  obtain ⟨n, rfl⟩ := hf h
+  exact ⟨FreeGroup.of n, FreeGroup.lift_apply_of⟩
+
+theorem countable_freeGroup : Countable (FreeGroup ℕ) :=
+  Function.Surjective.countable (f := (FreeGroup.mk : List (ℕ × Bool) → FreeGroup ℕ)) fun g =>
+    Quot.exists_rep g
+
+/-- The counterexample with the free group of countable rank. -/
+theorem isCounterexample_freeGroup :
+    IsCounterexample (FreeGroup ℕ × Multiplicative ℤ) (firstFactor (FreeGroup ℕ)) := by
+  obtain ⟨q, hq⟩ := exists_surjective_freeGroup SL(3, R)
+  have := countable_freeGroup
+  exact isCounterexample_of_surjective _ q hq
+
+/-- **Burton and Kechris, Problem 3.24.** The answer is no. For every countable group `F` that
+maps onto `SL₃(𝔽₂[t])` there is a counterexample with `Δ = F × ℤ` and `Γ = F × 1`, a normal
+subgroup of infinite index. In particular there is one for the free group of countable rank. -/
+theorem problem_3_24 :
+    ¬Problem324 ∧
+      (∀ (F : Type) [Group F] [Countable F]
+        (q : F →* Matrix.SpecialLinearGroup (Fin 3) (Polynomial (ZMod 2))), Function.Surjective q →
+          IsCounterexample (F × Multiplicative ℤ) (firstFactor F)) ∧
+      IsCounterexample (FreeGroup ℕ × Multiplicative ℤ) (firstFactor (FreeGroup ℕ)) :=
+  ⟨isCounterexample.not_problem324, fun F _ _ q hq => isCounterexample_of_surjective F q hq,
+    isCounterexample_freeGroup⟩
 
 end
 
