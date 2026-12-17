@@ -25,8 +25,10 @@ Next to it stands a question posed by M. Moron, published by J. M. Sanjurjo in *
 > have different homotopy types, for every i ∈ N?"
 
 **The answers.** No to Borsuk's question, already for finite polyhedra of dimension two, and yes to Moron's. In dimension one the answer
-to Borsuk's question is yes (arXiv:1411.1032, p. 2), so two is the smallest possible dimension. For compact ANRs the answer to both
-questions of 1946 is no as well; this follows from theorem 1 by a short argument that is not formalized (see Scope).
+to Borsuk's question is yes (arXiv:1411.1032, p. 2), so two is the smallest possible dimension.
+
+The two questions of 1946, as Ganea quotes them, are about ANRs and do not ask for compactness. Both have the answer no, already for
+compact ANRs. This follows from theorem 1 by a short argument that is not in Lean (see Scope).
 
 **Why it is interesting.** For sets there is the theorem of Cantor and Bernstein: if each of two sets fits into the other, they have
 the same size. Borsuk asks for the same in topology, where "fits into" means "is a retract up to homotopy". It holds for closed

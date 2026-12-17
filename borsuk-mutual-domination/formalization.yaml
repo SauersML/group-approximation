@@ -142,8 +142,8 @@ sources:
       the other, are their homology and cohomology groups isomorphic? "Assuming in addition that A and B
       are absolute neighborhood retracts, are the homotopy groups of A and B isomorphic? Are A and B of
       the same homotopy type?" Ganea proves yes under a condition on the composite of the two embeddings.
-      The README derives the answer no to the last two questions, for compact ANRs, from the first compared
-      theorem; this step is not formalized. Ganea's paper was read, Eilenberg's list was not opened.
+      The question does not ask for compactness. The README derives the answer no to the last two questions,
+      already for compact ANRs, from the first compared theorem; this step is not in Lean. Ganea's paper was read, Eilenberg's list was not opened.
 
   - title: Remark on spaces dominated by manifolds
     authors: [I. Berstein, T. Ganea]
