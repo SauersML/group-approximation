@@ -1,0 +1,6 @@
+{
+  "challenge_module": "K1Injectivity.Challenge",
+  "solution_module": "K1Injectivity.Solution",
+  "theorem_names": ["ProblemLIX.not_all_simple_unital_k1Injective", "ProblemLIX.exists_separable_simple_not_k1Injective", "ProblemLIX.exists_separable_simple_stage_two_witness"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
