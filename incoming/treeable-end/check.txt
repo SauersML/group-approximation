@@ -1,3 +1,0 @@
-# treeable-end, 2026-12-17T20:47Z: A treeable group that is not strongly treeable: the comments say what is OpenAI's method and what is new here
-GroupApproximation.Treeable.Bound GroupApproximation.Treeable.exists_rate GroupApproximation.Treeable.exists_blocks
-GroupApproximation.Treeable.TreeableNotStrong GroupApproximation.Treeable.treeableNotStronglyTreeable GroupApproximation.Treeable.notAllTreeableStronglyTreeable
