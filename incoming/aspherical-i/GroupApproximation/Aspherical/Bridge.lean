@@ -180,12 +180,12 @@ theorem bdryRep_shift (hfree : ∀ (q : Q) (e : E), q • e = e → q = 1)
           x ∈ Coinvariants.ker (perm Q C(Simp (n + 1), E)).ρ → x ∈ diffs (bdryRep Q E n)) := by
   induction n with
   | zero =>
-    have h := ker_shift_of_exact _ _ (augment_eq_zero_iff (Q := Q) (E := E))
+    have h := ker_shift_of_exact (bdryRep Q E 0) (augment Q C(Simp 0, E)) augment_eq_zero_iff
       (isAcyclicRep_perm hfree 1)
     exact ⟨fun i hi ↦ h.1 i ((augment_shift hfree).1 (i + 1) hi),
       fun h2 ↦ h.2 ((augment_shift hfree).1 0 h2)⟩
   | succ n ih =>
-    have h := ker_shift_of_exact _ _ (bdryRep_eq_zero_iff (Q := Q) hE n)
+    have h := ker_shift_of_exact (bdryRep Q E (n + 1)) (bdryRep Q E n) (bdryRep_eq_zero_iff hE n)
       (isAcyclicRep_perm hfree (n + 2))
     refine ⟨fun i hi ↦ h.1 i (ih.1 (i + 1) ?_), fun h2 ↦ h.2 (ih.1 0 ?_)⟩
     · rwa [show i + 1 + n + 3 = i + (n + 1) + 3 by omega]
