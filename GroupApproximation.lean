@@ -6781,6 +6781,9 @@ import GroupApproximation.TwoTapes.Defs
 import GroupApproximation.TwoTapes.Diagonal
 import GroupApproximation.TwoTapes.Domination
 import GroupApproximation.TwoTapes.DropRoom
+import GroupApproximation.TwoTapes.Eleven.Moves
+import GroupApproximation.TwoTapes.Eleven.Theorem
+import GroupApproximation.TwoTapes.Eleven.Words
 import GroupApproximation.TwoTapes.Energy
 import GroupApproximation.TwoTapes.Exact
 import GroupApproximation.TwoTapes.ExactTwoV
@@ -6851,6 +6854,13 @@ import GroupApproximation.TwoTapes.Hotel.Winner
 import GroupApproximation.TwoTapes.Hotel.Words
 import GroupApproximation.TwoTapes.Ideal
 import GroupApproximation.TwoTapes.Interface
+import GroupApproximation.TwoTapes.Labels.BestOfSix
+import GroupApproximation.TwoTapes.Labels.Game
+import GroupApproximation.TwoTapes.Labels.Honest
+import GroupApproximation.TwoTapes.Labels.Late
+import GroupApproximation.TwoTapes.Labels.Rooms
+import GroupApproximation.TwoTapes.Labels.Sift
+import GroupApproximation.TwoTapes.Labels.View
 import GroupApproximation.TwoTapes.Lamps.Control
 import GroupApproximation.TwoTapes.Lamps.Corner
 import GroupApproximation.TwoTapes.Lamps.CornerOp
