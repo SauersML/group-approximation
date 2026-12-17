@@ -193,7 +193,7 @@ theorem fderiv_natural_zero (hL : L.Homogeneous) (hν : L.IsVisual ν h)
   refine integral_congr_ae (ae_of_all _ fun ξ => ?_)
   have h5 : ((Motion.refl L).bd (Ψ ξ) : V) = Ψ ξ := rfl
   simp only [h5, id, busemann_zero, grad_zero, mul_zero, Real.exp_zero, one_smul,
-    ContinuousLinearMap.smul_apply, innerSL_apply_apply, inner_neg_left, smul_eq_mul]
+    smul_apply, innerSL_apply_apply, inner_neg_left, smul_eq_mul]
   ring
 
 /-- `Φ` seen after motions of the source and the target. -/

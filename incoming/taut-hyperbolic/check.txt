@@ -1,0 +1,4 @@
+# taut-hyperbolic, 2026-12-17T20:22Z: Rigidity: groups acting on hyperbolic spaces, and cocompact lattices are hyperbolic groups
+GroupApproximation.Taut.Hyperbolic.Action GroupApproximation.Taut.isHyperbolicGroup_of_action
+GroupApproximation.Taut.Hyperbolic.Space GroupApproximation.Taut.fourPoint_hyp GroupApproximation.Taut.isHyperbolicGroup_of_isUniformLattice
+GroupApproximation.Taut.Hyperbolic.Main GroupApproximation.Taut.hyperbolicStatement

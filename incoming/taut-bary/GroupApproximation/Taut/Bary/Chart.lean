@@ -51,9 +51,7 @@ theorem hasFDerivAt_toBall (y : V) : HasFDerivAt toBall (fderiv ℝ (toBall : V 
 
 variable [MeasurableSpace V] [BorelSpace V] [FiniteDimensional ℝ V]
 
-omit [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] in
-theorem measurable_ofBall [NormedSpace ℝ V] [SecondCountableTopology V] :
-    Measurable fun y : V => (√(1 - ‖y‖ ^ 2))⁻¹ • y :=
+theorem measurable_ofBall : Measurable (ofBall : V → V) :=
   (measurable_const.sub (measurable_norm.pow_const 2)).sqrt.inv.smul measurable_id
 
 namespace Lines

@@ -108,9 +108,9 @@ theorem jacobian_of_det (hdet : Det.JacobianBound.{0}) {δ : ℝ}
         LinearMap.toMatrix_id]
     rw [h1]
     refine Matrix.PosDef.of_dotProduct_mulVec_pos (mat_isHermitian b fun v w => ?_) fun x hx => ?_
-    · simp only [ContinuousLinearMap.sub_apply, ContinuousLinearMap.id_apply, inner_sub_left,
+    · simp only [sub_apply, ContinuousLinearMap.id_apply, inner_sub_left,
         inner_sub_right, hH]
-    · rw [star_trivial, dotProduct_mat, ContinuousLinearMap.sub_apply,
+    · rw [star_trivial, dotProduct_mat, sub_apply,
         ContinuousLinearMap.id_apply, inner_sub_right, ← hH, real_inner_self_eq_norm_sq]
       have h2 := hH1 (b.toBasis.equivFun.symm x)
         ((LinearEquiv.map_ne_zero_iff _).2 hx)

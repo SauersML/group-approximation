@@ -191,7 +191,7 @@ theorem busemann_zero : L.busemann ξ 0 = 0 := by
 /-! ### Busemann functions on lines through the centre -/
 
 /-- The sum of three exponentials. -/
-theorem lineSum_eq {v : V} (hv : ‖v‖ = 1) (s : ℝ) :
+theorem lineSum_eq (v : V) (s : ℝ) :
     (1 - 2 * ⟪(ξ : V), v⟫ + ‖L.proj ξ v‖ ^ 2) / 4 * Real.exp (2 * s) +
         (1 + 2 * ⟪(ξ : V), v⟫ + ‖L.proj ξ v‖ ^ 2) / 4 * Real.exp (-2 * s) +
         (1 - ‖L.proj ξ v‖ ^ 2) / 2 =
@@ -228,7 +228,7 @@ theorem busemann_tanh {v : V} (hv : ‖v‖ = 1) (s : ℝ) :
     rw [norm_smul, hv, mul_one, Real.norm_eq_abs, sq_abs, Real.tanh_eq_sinh_div_cosh]
     field_simp
     linarith
-  rw [L.lineSum_eq ξ hv, busemann_eq, h1, Real.log_inv, Real.log_pow, Real.log_pow,
+  rw [L.lineSum_eq ξ v s, busemann_eq, h1, Real.log_inv, Real.log_pow, Real.log_pow,
     Real.log_mul hc.ne' hg.ne']
   push_cast
   ring
@@ -248,13 +248,13 @@ theorem busemann_line {v : V} (hv : ‖v‖ = 1) (s₀ : ℝ) :
   have hS : ∀ s : ℝ, 0 < (1 - 2 * ⟪(ξ : V), v⟫ + ‖L.proj ξ v‖ ^ 2) / 4 * Real.exp (2 * s) +
       (1 + 2 * ⟪(ξ : V), v⟫ + ‖L.proj ξ v‖ ^ 2) / 4 * Real.exp (-2 * s) +
       (1 - ‖L.proj ξ v‖ ^ 2) / 2 := fun s => by
-    rw [L.lineSum_eq ξ hv]
+    rw [L.lineSum_eq ξ v s]
     exact pow_pos (mul_pos (Real.cosh_pos s) (L.gap_pos (tanh_smul_mem hv s))) 2
   have ha1 : (ξ : V) ≠ v → ⟪(ξ : V), v⟫ ≠ 1 := fun h h' =>
     h ((inner_eq_one_iff_of_norm_eq_one (norm_bd ξ) hv).1 h')
-  have ha2 : (ξ : V) ≠ -v → ⟪(ξ : V), v⟫ ≠ -1 := fun h h' =>
-    h ((inner_eq_one_iff_of_norm_eq_one (norm_bd ξ) (by rw [norm_neg, hv])).1
-      (by rw [inner_neg_right, h', neg_neg]))
+  have ha2 : (ξ : V) ≠ -v → ⟪(ξ : V), v⟫ ≠ -1 := fun h h' => by
+    have h3 : ⟪(ξ : V), -v⟫ = 1 := by rw [inner_neg_right, h', neg_neg]
+    exact h ((inner_eq_one_iff_of_norm_eq_one (norm_bd ξ) (by rw [norm_neg, hv])).1 h3)
   simp only [L.busemann_tanh ξ hv]
   set a := ⟪(ξ : V), v⟫ with ha
   set c := ‖L.proj ξ v‖ ^ 2 with hc
@@ -314,16 +314,16 @@ theorem hessAt_apply (y w : V) :
     L.hessAt ξ y w = (1 - ‖y‖ ^ 2)⁻¹ • w + (2 * (1 - ‖y‖ ^ 2)⁻¹ ^ 2) • ⟪y, w⟫ • y +
       (‖L.gap ξ y‖ ^ 2)⁻¹ • L.proj ξ w -
         (2 * (‖L.gap ξ y‖ ^ 2)⁻¹ ^ 2) • ⟪L.gap ξ y, w⟫ • L.gap ξ y := by
-  simp only [hessAt, ContinuousLinearMap.sub_apply, ContinuousLinearMap.add_apply,
-    ContinuousLinearMap.smul_apply, ContinuousLinearMap.id_apply, rankOne_apply]
+  simp only [hessAt, sub_apply, add_apply,
+    smul_apply, ContinuousLinearMap.id_apply, rankOne_apply]
 
 theorem hessAt_zero :
     L.hessAt ξ 0 = ContinuousLinearMap.id ℝ V - (2 : ℝ) • rankOne ℝ (ξ : V) (ξ : V) + L.proj ξ := by
   ext w
   rw [hessAt_apply, gap_zero, norm_bd]
-  simp only [ContinuousLinearMap.sub_apply, ContinuousLinearMap.add_apply,
-    ContinuousLinearMap.smul_apply, ContinuousLinearMap.id_apply, rankOne_apply, norm_zero,
-    inner_zero_left, zero_smul, smul_zero]
+  simp only [sub_apply, add_apply,
+    smul_apply, ContinuousLinearMap.id_apply, rankOne_apply, norm_zero,
+    inner_zero_left, smul_zero]
   module
 
 theorem hasFDerivAt_gap (y : V) : HasFDerivAt (L.gap ξ) (-(L.proj ξ)) y :=
@@ -344,8 +344,8 @@ theorem hasFDerivAt_busemann {y : V} (hy : y ∈ ball (0 : V) 1) :
   rw [hfun]
   refine (h1.sub h2).congr_fderiv ?_
   ext w
-  simp only [grad, ContinuousLinearMap.sub_apply, ContinuousLinearMap.smul_apply,
-    ContinuousLinearMap.comp_apply, ContinuousLinearMap.neg_apply, innerSL_apply_apply,
+  simp only [grad, sub_apply, smul_apply,
+    ContinuousLinearMap.comp_apply, neg_apply, innerSL_apply_apply,
     inner_sub_left, real_inner_smul_left, inner_neg_right, L.inner_gap_proj, smul_eq_mul,
     nsmul_eq_mul, ContinuousLinearMap.id_apply, id]
   push_cast
@@ -362,8 +362,8 @@ theorem hasFDerivAt_grad {y : V} (hy : y ∈ ball (0 : V) 1) :
   refine h4.congr_fderiv ?_
   ext w
   rw [hessAt_apply]
-  simp only [ContinuousLinearMap.sub_apply, ContinuousLinearMap.add_apply,
-    ContinuousLinearMap.smul_apply, ContinuousLinearMap.comp_apply, ContinuousLinearMap.neg_apply,
+  simp only [sub_apply, add_apply,
+    smul_apply, ContinuousLinearMap.comp_apply, neg_apply,
     ContinuousLinearMap.smulRight_apply, innerSL_apply_apply, inner_neg_right, L.inner_gap_proj,
     smul_eq_mul, nsmul_eq_mul, ContinuousLinearMap.id_apply, id, Function.comp_apply]
   push_cast

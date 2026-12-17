@@ -25,9 +25,9 @@ theorem inner_sq_lt_one {ξ : Boundary V} {v : V} (hv : ‖v‖ = 1) (h1 : (ξ :
   have hle := abs_real_inner_le_norm (ξ : V) v
   rw [norm_bd, hv, mul_one] at hle
   have a1 : ⟪(ξ : V), v⟫ ≠ 1 := fun h => h1 ((inner_eq_one_iff_of_norm_eq_one (norm_bd ξ) hv).1 h)
-  have a2 : ⟪(ξ : V), v⟫ ≠ -1 := fun h =>
-    h2 ((inner_eq_one_iff_of_norm_eq_one (norm_bd ξ) (by rw [norm_neg, hv])).1
-      (by rw [inner_neg_right, h, neg_neg]))
+  have a2 : ⟪(ξ : V), v⟫ ≠ -1 := fun h => by
+    have h3 : ⟪(ξ : V), -v⟫ = 1 := by rw [inner_neg_right, h, neg_neg]
+    exact h2 ((inner_eq_one_iff_of_norm_eq_one (norm_bd ξ) (by rw [norm_neg, hv])).1 h3)
   have b1 := lt_of_le_of_ne (abs_le.1 hle).2 a1
   have b2 := lt_of_le_of_ne (abs_le.1 hle).1 (Ne.symm a2)
   nlinarith
@@ -91,8 +91,8 @@ theorem inner_hess (L : Lines V) (μ : Measure (Boundary V)) [IsFiniteMeasure μ
   rw [hess_apply, real_inner_comm,
     ← integral_inner ((L.integrable_hessAt μ).apply_continuousLinearMap v)]
   refine integral_congr_ae (ae_of_all _ fun ξ => ?_)
-  simp only [hessAt_zero, ContinuousLinearMap.sub_apply, ContinuousLinearMap.add_apply,
-    ContinuousLinearMap.smul_apply, ContinuousLinearMap.id_apply, rankOne_apply]
+  simp only [hessAt_zero, sub_apply, add_apply,
+    smul_apply, ContinuousLinearMap.id_apply, rankOne_apply]
   rw [real_inner_comm, inner_add_left, inner_sub_left, real_inner_smul_left, real_inner_smul_left]
 
 theorem hess_pos (L : Lines V) {μ : Measure (Boundary V)} [IsFiniteMeasure μ] (hμ : SmallAtoms μ)
@@ -104,8 +104,8 @@ theorem hess_pos (L : Lines V) {μ : Measure (Boundary V)} [IsFiniteMeasure μ] 
         ⟪v, v⟫ - 2 * (⟪(ξ : V), v⟫ * ⟪(ξ : V), v⟫) + ⟪L.proj ξ v, v⟫) μ := by
       have h1 := ((L.integrable_hessAt μ).apply_continuousLinearMap v).inner_const v
       refine h1.congr (ae_of_all _ fun ξ => ?_)
-      simp only [hessAt_zero, ContinuousLinearMap.sub_apply, ContinuousLinearMap.add_apply,
-        ContinuousLinearMap.smul_apply, ContinuousLinearMap.id_apply, rankOne_apply]
+      simp only [hessAt_zero, sub_apply, add_apply,
+        smul_apply, ContinuousLinearMap.id_apply, rankOne_apply]
       rw [inner_add_left, inner_sub_left, real_inner_smul_left, real_inner_smul_left]
     rw [inner_hess]
     refine integral_pos_of_two hμ ⟨v, mem_sphere_zero_iff_norm.2 hv⟩

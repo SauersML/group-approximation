@@ -162,7 +162,7 @@ theorem meanGrad_eq_zero_iff (μ : Measure (Boundary V)) [IsFiniteMeasure μ] {y
   · intro h
     have h1 := h.unique (L.hasFDerivAt_energy μ hy)
     have h2 := congrArg (fun A : V →L[ℝ] ℝ => A (L.meanGrad μ y)) h1
-    simp only [ContinuousLinearMap.zero_apply, innerSL_apply_apply] at h2
+    simp only [zero_apply, innerSL_apply_apply] at h2
     exact inner_self_eq_zero.1 h2.symm
   · intro h
     have h1 := L.hasFDerivAt_energy μ hy
