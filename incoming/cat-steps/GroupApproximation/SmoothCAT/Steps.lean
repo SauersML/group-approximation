@@ -231,6 +231,7 @@ theorem IsGood.trans_isFair {φ₀ φ₁ φ₂ : Y → ℝ} {ε₁ ε₂ : ℝ} 
   · rw [k9, e2]
     linarith
 
+omit [MetricSpace Y] in
 theorem le_of_steps (n : ℕ) (φ : ℕ → Y → ℝ) (l : ∀ i < n, ∀ x, φ i x ≤ φ (i + 1) x) (x : Y) :
     φ 0 x ≤ φ n x := by
   induction n with
@@ -270,7 +271,7 @@ theorem IsFair.isGood {A η : ℝ} (A0 : 0 ≤ A) (δ0 : 0 ≤ δ) (η0 : 0 ≤ 
     (g : IsFair o c A δ η φ' φ) : IsGood o c (2 * A * δ) (2 * A * η) φ' φ := by
   obtain ⟨ψ, h⟩ := g
   refine ⟨ψ, fun x s hs => ?_⟩
-  obtain ⟨S, -, k1, k2⟩ := h x s hs
+  obtain ⟨S, S0, k1, k2⟩ := h x s hs
   have a1 : A * δ * S ≤ 1 / 2 * S := mul_le_mul_of_nonneg_right hA S0
   have a2 : S ≤ 2 * s + 2 * (A * η) := by linarith
   have a3 : A * δ * S ≤ A * δ * (2 * s + 2 * (A * η)) := mul_le_mul_of_nonneg_left a2 (mul_nonneg A0 δ0)

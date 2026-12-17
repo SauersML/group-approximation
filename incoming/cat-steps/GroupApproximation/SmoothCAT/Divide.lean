@@ -7,18 +7,21 @@ A step from a body to a smaller one is good if it is divided into good steps wit
 
 The small steps have to be bodies of the same kind. The kind is given by MOTIONS: at each point `x` there is a set
 `M x` of motions `m s` with speed at most 1, defined near `x`, for example the translations of a chart. A pair
-`φ' ≤ φ` is SERVED at `x` if one motion in `M x` decreases both functions at a positive rate, near `x`. A set `W` is
-EASY if every step between bodies that is supported in a compact part of `W`, and is served at the points between
-the two boundaries, is good for `δ` and all `ε > 0`.
+`φ' ≤ φ` is SERVED at `x` if one motion in `M x` decreases both functions at a positive rate, near `x`. Let `g` be a
+motion and `N` a set. A set `W` is EASY for `g` and `N` if a step between bodies is good for `δ` and all `ε > 0`
+whenever it is supported in a compact part of `W`, is served by `g` at all points of `N`, and is served at the points
+between the two boundaries.
 
-`isGood_of_easy`: if every point of a compact set `K` has an easy neighbourhood, then every step that is supported
-in `K`, and is served at the points between the two boundaries, is good for `C δ` and all `ε > 0`. The constant `C`
-depends on the rate and on the Lipschitz constant of the two bodies only.
+`isGood_of_easy`: let a step be supported in a compact set `K` and served at the points between the two boundaries.
+If each of these points has easy neighbourhoods, for every motion and every `N`, then the step is good for `C δ` and
+all `ε > 0`. The constant `C` depends on the rate and on the Lipschitz constant of the two bodies only.
 -/
 
 open Set Metric Filter Topology
 
 namespace SmoothCAT
+
+set_option linter.unusedSectionVars false
 
 variable {Y : Type*} [MetricSpace Y] {o : Y} {R : ℝ} {c : ℝ → Y → Y} {κ Λ δ : ℝ} {φ φ' : Y → ℝ}
 
@@ -37,11 +40,20 @@ def Serves (m : ℝ → Y → Y) (x : Y) (r : ℝ) (φ : Y → ℝ) : Prop :=
 def IsServed (M : Y → Set (ℝ → Y → Y)) (φ' φ : Y → ℝ) (x : Y) : Prop :=
   ∃ m ∈ M x, ∃ r > 0, Serves m x r φ' ∧ Serves m x r φ
 
-/-- All steps with support in a compact part of `W` are good. -/
-def IsEasy (o : Y) (R : ℝ) (c : ℝ → Y → Y) (M : Y → Set (ℝ → Y → Y)) (δ κ Λ : ℝ) (W : Set Y) : Prop :=
+/-- All steps with support in a compact part of `W` are good if the motion `g` serves on `N`. -/
+def IsEasy (o : Y) (R : ℝ) (c : ℝ → Y → Y) (M : Y → Set (ℝ → Y → Y)) (δ κ Λ : ℝ) (g : ℝ → Y → Y)
+    (N W : Set Y) : Prop :=
   ∀ φ' φ : Y → ℝ, IsBody o R c κ Λ φ' → IsBody o R c κ Λ φ → (∀ x, φ' x ≤ φ x) →
     ∀ K, IsCompact K → K ⊆ W → (∀ x, x ∉ K → φ' x = φ x) →
-      (∀ x ∈ K, φ' x ≤ 0 → 0 ≤ φ x → IsServed M φ' φ x) → ∀ ε > 0, IsGood o c δ ε φ' φ
+      (∃ r > 0, ∀ x ∈ N, Serves g x r φ' ∧ Serves g x r φ) →
+        (∀ x ∈ K, φ' x ≤ 0 → 0 ≤ φ x → IsServed M φ' φ x) → ∀ ε > 0, IsGood o c δ ε φ' φ
+
+/-- The set `W` is easy for a motion that serves the pair at the rate `r`, or it contains no point between the two
+boundaries. -/
+def Fits (o : Y) (R : ℝ) (c : ℝ → Y → Y) (M : Y → Set (ℝ → Y → Y)) (δ κ Λ : ℝ) (φ' φ : Y → ℝ) (r : ℝ)
+    (W : Set Y) : Prop :=
+  (∃ (g : ℝ → Y → Y) (N : Set Y), (∀ x ∈ N, g ∈ M x ∧ Serves g x r φ' ∧ Serves g x r φ) ∧
+    IsEasy o R c M δ κ Λ g N W) ∨ ∀ x ∈ W, φ' x ≤ 0 → φ x < 0
 
 variable {M : Y → Set (ℝ → Y → Y)} {m : ℝ → Y → Y} {x : Y} {r : ℝ}
 
@@ -314,12 +326,49 @@ end Rest
 
 /-! ### The division -/
 
+theorem Fits.mono {r' : ℝ} {W : Set Y} (h : Fits o R c M δ κ Λ φ' φ r W) (hr : r' ≤ r) :
+    Fits o R c M δ κ Λ φ' φ r' W := by
+  rcases h with ⟨g, N, k, hW⟩ | h
+  · exact Or.inl ⟨g, N, fun x hx => ⟨(k x hx).1, (k x hx).2.1.mono hr, (k x hx).2.2.mono hr⟩, hW⟩
+  · exact Or.inr h
+
+theorem exists_common {Q : ℕ → ℝ → Prop} (anti : ∀ i r r', r' ≤ r → Q i r → Q i r') (n : ℕ)
+    (h : ∀ i < n, ∃ r > 0, Q i r) : ∃ r > 0, ∀ i < n, Q i r := by
+  induction n with
+  | zero => exact ⟨1, one_pos, fun i hi => absurd hi (Nat.not_lt_zero i)⟩
+  | succ n ih =>
+    obtain ⟨r, r0, k⟩ := ih fun i hi => h i (by omega)
+    obtain ⟨r', r0', k'⟩ := h n (by omega)
+    refine ⟨min r r', lt_min r0 r0', fun i hi => ?_⟩
+    rcases (by omega : i < n ∨ i = n) with e | e
+    · exact anti i r _ (min_le_left _ _) (k i e)
+    · rw [e]
+      exact anti n r' _ (min_le_right _ _) k'
+
+/-- If the two boundaries are equal, the step is good. -/
+theorem isGood_of_zeros (h : IsRadial o R c) (κ0 : 0 < κ) (Λ0 : 0 ≤ Λ) (b : IsBody o R c κ Λ φ)
+    (e : ∀ x, φ' x = 0 ↔ φ x = 0) {ε : ℝ} (ε0 : 0 ≤ ε) : IsGood o c δ ε φ' φ := by
+  have e' : Zeros φ' = Zeros φ := Set.ext e
+  refine ⟨Homeomorph.setCongr e', fun x s hs => ?_⟩
+  have hx : φ (x : Y) = 0 := (e x).1 x.2
+  have hxR : dist (x : Y) o ≤ R := b.inside x hx.le
+  have s0 : s = 0 := by
+    refine b.hit_unique h κ0 Λ0 hxR hs ⟨le_rfl, dist_nonneg, ?_⟩
+    rw [h.zero hxR]
+    exact hx
+  have k : dist ((Homeomorph.setCongr e' x : Zeros φ) : Y) (c s (x : Y)) = 0 := by
+    rw [s0, h.zero hxR]
+    exact dist_self _
+  rw [k, s0, mul_zero, zero_add]
+  exact ε0
+
 /-- A step with `φ - φ'` small is divided by means of cut-off functions. -/
 theorem isGood_of_thin (h : IsRadial o R c) (hM : IsMoves M) (κ0 : 0 < κ) (Λ0 : 0 < Λ) (δ0 : 0 ≤ δ)
     (hδ : (1 + 2 * Λ / (κ / 2)) * δ ≤ 1 / 2) {K : Set Y} (hK : IsCompact K) {n : ℕ} {χ : ℕ → Y → ℝ}
     (ℓ0 : 0 ≤ ℓ) (h0 : ∀ i x, 0 ≤ χ i x) (h1 : ∀ i x, χ i x ≤ 1)
     (hl : ∀ i x y, |χ i x - χ i y| ≤ ℓ * dist x y)
-    (hχ : ∀ i < n, ∃ W C, IsEasy o R c M δ (κ / 2) (2 * Λ) W ∧ IsClosed C ∧ C ⊆ W ∧ ∀ x, x ∉ C → χ i x = 0)
+    (hχ : ∀ i < n, ∃ W C, Fits o R c M δ (κ / 2) (2 * Λ) φ' φ r W ∧ IsClosed C ∧ C ⊆ W ∧
+      ∀ x, x ∉ C → χ i x = 0)
     (cov : ∀ x ∈ K, ∃ i < n, χ i x = 1) (b' : IsBody o R c κ Λ φ') (b : IsBody o R c κ Λ φ)
     (l : ∀ x, φ' x ≤ φ x) (off : ∀ x, x ∉ K → φ' x = φ x) (σ0 : 0 ≤ σ) (hσ : ∀ x, φ x - φ' x ≤ σ)
     (small : n * ℓ * σ < r) (small1 : n * ℓ * σ ≤ κ / 2) (small2 : n * ℓ * σ ≤ Λ)
@@ -333,6 +382,11 @@ theorem isGood_of_thin (h : IsRadial o R c) (hM : IsMoves M) (κ0 : 0 < κ) (Λ0
   have body : ∀ i ≤ n, IsBody o R c (κ / 2) (2 * Λ) (blend (rest χ i) φ' φ) := fun i hi => by
     have k := up i hi
     exact (IsBody.blend h b' b l hσ (t0 i) (t1 i) (tl i)).mono (by linarith) (by linarith)
+  have serve : ∀ i ≤ n, ∀ (x : Y) (g : ℝ → Y → Y), g ∈ M x → Serves g x r φ' → Serves g x r φ →
+      Serves g x (r - n * ℓ * σ) (blend (rest χ i) φ' φ) := fun i hi x g hg k1 k2 => by
+    have k := up i hi
+    exact (Serves.blend hM hg k1 k2 l hσ (t0 i) (t1 i) (mul_nonneg (Nat.cast_nonneg i) ℓ0) (tl i)).mono
+      (by linarith)
   have e0 : blend (rest χ 0) φ' φ = φ' := by
     funext x
     simp [blend, rest]
@@ -351,36 +405,71 @@ theorem isGood_of_thin (h : IsRadial o R c) (hM : IsMoves M) (κ0 : 0 < κ) (Λ0
     rw [e0, en] at key
     exact key
   intro i hi
-  obtain ⟨W, C, hE, hC, sub, zero⟩ := hχ i hi
-  refine hE _ _ (body i hi.le) (body (i + 1) hi) (fun x => blend_mono l (rest_succ_le h0 h1 i x)) (K ∩ C)
-    (hK.inter_right hC) (inter_subset_right.trans sub) (fun x hx => ?_) fun x hx h2 h3 => ?_
-  · by_cases hxK : x ∈ K
+  obtain ⟨W, C, hW, hC, sub, zero⟩ := hχ i hi
+  have off' : ∀ x, x ∉ K ∩ C → blend (rest χ i) φ' φ x = blend (rest χ (i + 1)) φ' φ x := fun x hx => by
+    by_cases hxK : x ∈ K
     · have e : χ i x = 0 := zero x fun hxC => hx ⟨hxK, hxC⟩
       simp [blend, rest, e]
     · simp [blend, off x hxK]
-  · obtain ⟨m, hm, k1, k2⟩ := srv x hx.1 ((le_blend l (t1 i) x).trans h2)
-      (h3.trans (blend_le l (t0 (i + 1)) x))
-    have u1 := up i hi.le
-    have u2 := up (i + 1) hi
-    exact ⟨m, hm, r - n * ℓ * σ, by linarith,
-      (Serves.blend hM hm k1 k2 l hσ (t0 i) (t1 i) (mul_nonneg (Nat.cast_nonneg i) ℓ0) (tl i)).mono
-        (by linarith),
-      (Serves.blend hM hm k1 k2 l hσ (t0 (i + 1)) (t1 (i + 1)) (mul_nonneg (Nat.cast_nonneg (i + 1)) ℓ0)
-        (tl (i + 1))).mono (by linarith)⟩
+  rcases hW with ⟨g, N, hg, hE⟩ | hW
+  · refine hE _ _ (body i hi.le) (body (i + 1) hi) (fun x => blend_mono l (rest_succ_le h0 h1 i x)) (K ∩ C)
+      (hK.inter_right hC) (inter_subset_right.trans sub) off'
+      ⟨r - n * ℓ * σ, by linarith, fun x hx => ?_⟩ fun x hx h2 h3 => ?_
+    · obtain ⟨k0, k1, k2⟩ := hg x hx
+      exact ⟨serve i hi.le x g k0 k1 k2, serve (i + 1) hi x g k0 k1 k2⟩
+    · obtain ⟨m, hm, k1, k2⟩ := srv x hx.1 ((le_blend l (t1 i) x).trans h2)
+        (h3.trans (blend_le l (t0 (i + 1)) x))
+      exact ⟨m, hm, r - n * ℓ * σ, by linarith, serve i hi.le x m hm k1 k2, serve (i + 1) hi x m hm k1 k2⟩
+  · intro ε ε0
+    refine isGood_of_zeros h (half_pos κ0) (by linarith : 0 ≤ 2 * Λ) (body (i + 1) hi) (fun x => ?_) ε0.le
+    by_cases hx : x ∈ K ∩ C
+    · have k := hW x (sub hx.2)
+      constructor
+      · intro e
+        have k1 := k ((le_blend l (t1 i) x).trans e.le)
+        have k2 := blend_le l (t0 i) x
+        linarith
+      · intro e
+        have k1 := k ((le_blend l (t1 (i + 1)) x).trans e.le)
+        have k2 := blend_le l (t0 (i + 1)) x
+        linarith
+    · rw [off' x hx]
 
 theorem IsBody.continuous (b : IsBody o R c κ Λ φ) : Continuous φ := by
   refine (LipschitzWith.of_dist_le_mul (K := Real.toNNReal Λ) fun x y => ?_).continuous
   rw [Real.dist_eq]
   exact (b.lip x y).trans (mul_le_mul_of_nonneg_right (Real.le_coe_toNNReal Λ) dist_nonneg)
 
+/-- Every point of `K` has a neighbourhood that fits. -/
+theorem exists_fits (hM : IsMoves M) {K : Set Y}
+    (hE : ∀ z ∈ K, φ' z ≤ 0 → 0 ≤ φ z → ∀ g ∈ M z, ∀ N ∈ 𝓝 z, ∃ W, IsOpen W ∧ z ∈ W ∧
+      IsEasy o R c M δ κ Λ g N W)
+    (cont' : Continuous φ') (cont : Continuous φ)
+    (srv : ∀ x ∈ K, φ' x ≤ 0 → 0 ≤ φ x → IsServed M φ' φ x) :
+    ∀ z ∈ K, ∃ W, IsOpen W ∧ z ∈ W ∧ ∃ r > 0, Fits o R c M δ κ Λ φ' φ r W := by
+  intro z hz
+  by_cases h1 : φ' z ≤ 0
+  · by_cases h2 : 0 ≤ φ z
+    · obtain ⟨g, hg, r, r0, k1, k2⟩ := srv z hz h1 h2
+      have k3 : ∀ᶠ y in 𝓝 z, g ∈ M y ∧ Serves g y r φ' ∧ Serves g y r φ :=
+        (hM.near z g hg).and (k1.near.and k2.near)
+      obtain ⟨W, hW, zW, k⟩ := hE z hz h1 h2 g hg {y | g ∈ M y ∧ Serves g y r φ' ∧ Serves g y r φ} k3
+      exact ⟨W, hW, zW, r, r0, Or.inl ⟨g, _, fun x hx => hx, k⟩⟩
+    · exact ⟨{x | φ x < 0}, isOpen_lt cont continuous_const, not_le.1 h2, 1, one_pos,
+        Or.inr fun x hx _ => hx⟩
+  · exact ⟨{x | 0 < φ' x}, isOpen_lt continuous_const cont', not_le.1 h1, 1, one_pos,
+      Or.inr fun x hx k => absurd k (not_le.2 hx)⟩
+
 /-- THE DIVISION OF A STEP. -/
 theorem isGood_of_easy (h : IsRadial o R c) (hM : IsMoves M) (κ0 : 0 < κ) (Λ0 : 0 < Λ) (δ0 : 0 ≤ δ)
     (hδ : (2 * (1 + 2 * Λ / (κ / 2))) ^ 2 * δ ≤ 1) {K : Set Y} (hK : IsCompact K)
-    (hE : ∀ z ∈ K, ∃ W, IsOpen W ∧ z ∈ W ∧ IsEasy o R c M δ (κ / 2) (2 * Λ) W)
     (b' : IsBody o R c κ Λ φ') (b : IsBody o R c κ Λ φ) (l : ∀ x, φ' x ≤ φ x)
-    (off : ∀ x, x ∉ K → φ' x = φ x) (srv : ∀ x ∈ K, φ' x ≤ 0 → 0 ≤ φ x → IsServed M φ' φ x) :
+    (off : ∀ x, x ∉ K → φ' x = φ x) (srv : ∀ x ∈ K, φ' x ≤ 0 → 0 ≤ φ x → IsServed M φ' φ x)
+    (hE : ∀ z ∈ K, φ' z ≤ 0 → 0 ≤ φ z → ∀ g ∈ M z, ∀ N ∈ 𝓝 z, ∃ W, IsOpen W ∧ z ∈ W ∧
+      IsEasy o R c M δ (κ / 2) (2 * Λ) g N W) :
     ∀ ε > 0, IsGood o c ((2 * (1 + 2 * Λ / (κ / 2))) ^ 2 * δ) ε φ' φ := by
-  obtain ⟨n, χ, ℓ, ℓ0, h0, h1, hl, hχ, cov⟩ := exists_cutoffs hK hE
+  obtain ⟨n, χ, ℓ, ℓ0, h0, h1, hl, hχ, cov⟩ :=
+    exists_cutoffs hK (exists_fits hM hE b'.continuous b.continuous srv)
   -- the difference is bounded
   obtain ⟨σ, σ0, hσ⟩ : ∃ σ, 0 ≤ σ ∧ ∀ x, φ x - φ' x ≤ σ := by
     obtain ⟨σ, hσ⟩ := hK.bddAbove_image (b.continuous.sub b'.continuous).continuousOn
@@ -389,11 +478,20 @@ theorem isGood_of_easy (h : IsRadial o R c) (hM : IsMoves M) (κ0 : 0 < κ) (Λ0
     · exact (hσ (mem_image_of_mem _ hx)).trans (le_max_left _ _)
     · rw [off x hx, sub_self]
       exact le_max_right _ _
-  -- one rate for all points
-  obtain ⟨r, r0, hr⟩ : ∃ r > 0, ∀ x ∈ K ∩ ({x | φ' x ≤ 0} ∩ {x | 0 ≤ φ x}),
+  -- one rate for all points, and for all sets of the cover
+  obtain ⟨r1, r10, hr1⟩ : ∃ r > 0, ∀ x ∈ K ∩ ({x | φ' x ≤ 0} ∩ {x | 0 ≤ φ x}),
       ∃ m ∈ M x, Serves m x r φ' ∧ Serves m x r φ :=
     exists_rate hM (hK.inter_right ((isClosed_le b'.continuous continuous_const).inter
       (isClosed_le continuous_const b.continuous))) fun x hx => srv x hx.1 hx.2.1 hx.2.2
+  obtain ⟨r2, r20, hr2⟩ : ∃ r > 0, ∀ i < n, ∃ W C, Fits o R c M δ (κ / 2) (2 * Λ) φ' φ r W ∧
+      IsClosed C ∧ C ⊆ W ∧ ∀ x, x ∉ C → χ i x = 0 := by
+    refine exists_common (fun i r r' hr => ?_) n fun i hi => ?_
+    · rintro ⟨W, C, k1, k2⟩
+      exact ⟨W, C, k1.mono hr, k2⟩
+    · obtain ⟨W, C, ⟨r, r0, k1⟩, k2⟩ := hχ i hi
+      exact ⟨r, r0, W, C, k1, k2⟩
+  obtain ⟨r, r0, rr1, rr2⟩ : ∃ r > 0, r ≤ r1 ∧ r ≤ r2 :=
+    ⟨min r1 r2, lt_min r10 r20, min_le_left _ _, min_le_right _ _⟩
   -- the number of thin steps
   obtain ⟨μ, μ0, μ1, μ2, μ3⟩ : ∃ μ > 0, μ ≤ r ∧ μ ≤ κ / 2 ∧ μ ≤ Λ :=
     ⟨min r (min (κ / 2) Λ), lt_min r0 (lt_min (half_pos κ0) Λ0), min_le_left _ _,
@@ -431,6 +529,9 @@ theorem isGood_of_easy (h : IsRadial o R c) (hM : IsMoves M) (κ0 : 0 < κ) (Λ0
     ring
   have body : ∀ j ≤ N, IsBody o R c κ Λ (blend (fun _ => 1 - (j : ℝ) / N) φ' φ) := fun j hj =>
     (IsBody.blend h b' b l hσ (t0 j hj) (t1 j) (tl j)).mono (by linarith) (by linarith)
+  have serve : ∀ j ≤ N, ∀ (x : Y) (g : ℝ → Y → Y), g ∈ M x → Serves g x r φ' → Serves g x r φ →
+      Serves g x r (blend (fun _ => 1 - (j : ℝ) / N) φ' φ) := fun j hj x g hg k1 k2 =>
+    (Serves.blend hM hg k1 k2 l hσ (t0 j hj) (t1 j) le_rfl (tl j)).mono (by linarith)
   have chain_le : ∀ j < N, ∀ x, blend (fun _ => 1 - (j : ℝ) / N) φ' φ x ≤
       blend (fun _ => 1 - ((j + 1 : ℕ) : ℝ) / N) φ' φ x := fun j _ x => by
     refine blend_mono l ?_
@@ -448,6 +549,8 @@ theorem isGood_of_easy (h : IsRadial o R c) (hM : IsMoves M) (κ0 : 0 < κ) (Λ0
   have good : ∀ j < N, ∀ ε > 0, IsGood o c (2 * A * δ) ε (blend (fun _ => 1 - (j : ℝ) / N) φ' φ)
       (blend (fun _ => 1 - ((j + 1 : ℕ) : ℝ) / N) φ' φ) := by
     intro j hj
+    have low : ∀ x, blend (fun _ => 1 - (j : ℝ) / N) φ' φ x ≤ 0 → φ' x ≤ 0 := fun x hx =>
+      (le_blend l (t1 j) x).trans hx
     have d1 : ∀ x, blend (fun _ => 1 - ((j + 1 : ℕ) : ℝ) / N) φ' φ x -
         blend (fun _ => 1 - (j : ℝ) / N) φ' φ x ≤ σ / N := fun x => by
       have e : blend (fun _ => 1 - ((j + 1 : ℕ) : ℝ) / N) φ' φ x -
@@ -461,13 +564,21 @@ theorem isGood_of_easy (h : IsRadial o R c) (hM : IsMoves M) (κ0 : 0 < κ) (Λ0
         0 ≤ blend (fun _ => 1 - ((j + 1 : ℕ) : ℝ) / N) φ' φ x →
         ∃ m ∈ M x, Serves m x r (blend (fun _ => 1 - (j : ℝ) / N) φ' φ) ∧
           Serves m x r (blend (fun _ => 1 - ((j + 1 : ℕ) : ℝ) / N) φ' φ) := fun x hx h2 h3 => by
-      obtain ⟨m, hm, k1, k2⟩ := hr x ⟨hx, (le_blend l (t1 j) x).trans h2,
-        h3.trans (blend_le l (t0 (j + 1) hj) x)⟩
-      exact ⟨m, hm, (Serves.blend hM hm k1 k2 l hσ (t0 j hj.le) (t1 j) le_rfl (tl j)).mono (by linarith),
-        (Serves.blend hM hm k1 k2 l hσ (t0 (j + 1) hj) (t1 (j + 1)) le_rfl (tl (j + 1))).mono
-          (by linarith)⟩
+      obtain ⟨m, hm, k1, k2⟩ := hr1 x ⟨hx, low x h2, h3.trans (blend_le l (t0 (j + 1) hj) x)⟩
+      exact ⟨m, hm, serve j hj.le x m hm (k1.mono rr1) (k2.mono rr1),
+        serve (j + 1) hj x m hm (k1.mono rr1) (k2.mono rr1)⟩
+    have d3 : ∀ i < n, ∃ W C, Fits o R c M δ (κ / 2) (2 * Λ) (blend (fun _ => 1 - (j : ℝ) / N) φ' φ)
+        (blend (fun _ => 1 - ((j + 1 : ℕ) : ℝ) / N) φ' φ) r W ∧ IsClosed C ∧ C ⊆ W ∧
+          ∀ x, x ∉ C → χ i x = 0 := fun i hi => by
+      obtain ⟨W, C, k1, k2⟩ := hr2 i hi
+      refine ⟨W, C, ?_, k2⟩
+      rcases k1.mono rr2 with ⟨g, S, hg, hS⟩ | k1
+      · refine Or.inl ⟨g, S, fun x hx => ?_, hS⟩
+        obtain ⟨q0, q1, q2⟩ := hg x hx
+        exact ⟨q0, serve j hj.le x g q0 q1 q2, serve (j + 1) hj x g q0 q1 q2⟩
+      · exact Or.inr fun x hx k => (blend_le l (t0 (j + 1) hj) x).trans_lt (k1 x hx (low x k))
     have k := isGood_of_thin (r := r) (σ := σ / N) h hM κ0 Λ0 δ0 (by rw [← hA]; exact c3) hK ℓ0 h0 h1 hl
-      hχ cov (body j hj.le) (body (j + 1) hj) (chain_le j hj) (fun x hx => by simp [blend, off x hx])
+      d3 cov (body j hj.le) (body (j + 1) hj) (chain_le j hj) (fun x hx => by simp [blend, off x hx])
       (div_nonneg σ0 N0.le) d1 (thin.trans_le μ1) (thin.le.trans μ2) (thin.le.trans μ3) d2
     rw [← hA] at k
     exact k
