@@ -33,7 +33,7 @@ All of 16 December 2026. The arguments in this section have not been read by a s
 
 *Breaks at a path.* As `s` goes from 0 to its value, every such matrix moves along a path that begins at 1. So the group lifts to the universal cover of the real symplectic group, and the extension is a direct product.
 
-*Repaired by denominators.* Allow denominators that are 1 for `s = 0`. A pole now cuts the path. The preimage `E` of this group in the universal cover is bi-orderable, and its central element `z` lies in every normal subgroup that is not contained in `<z>`. So `z` is invisible in all proper quotients, although `E/<z>` is residually finite and residually torsion-free nilpotent. (A written proof exists; it will be linked here when a second reader has checked it.)
+*Repaired by denominators.* Allow denominators that are 1 for `s = 0`. A pole now cuts the path. The preimage `E` of this group in the universal cover is bi-orderable, and its central element `z` lies in every normal subgroup that is not contained in `<z>`. So `z` is invisible in all proper quotients, although `E/<z>` is residually finite and residually torsion-free nilpotent. This is `bi-orderable-group-with-invisible-centre`, with a proof that a second reader has checked.
 
 *Breaks again:* the proof that Deligne's extension is not sofic uses property (T), for which no bi-orderable group has room: it has no infinite subgroup with (T). In the other direction, no quotient of `E` helps to show that `E` is sofic.
 
