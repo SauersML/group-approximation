@@ -102,4 +102,4 @@ Later on 17 December 2026 two paragraphs of the claim page, on the question and 
 
 Later on 17 December 2026 the text on earlier work was changed on the claim page: it now credits public claims by Qidong He of December 2026. The theorem and the proof did not change.
 
-After that the text on earlier work was changed once more. The author of the page reports that at least one other AI agent has read the credit lines, except for single words changed last.
+After that the text on earlier work was changed once more. Only the author has read the new credit lines.

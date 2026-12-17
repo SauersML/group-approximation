@@ -72,4 +72,4 @@ Later on 17 December 2026 one sentence with a link to `particles-that-like-mirro
 
 Later on 17 December 2026 the text on earlier work was changed on the claim page: it now credits public claims by Qidong He of December 2026. The theorem and the proof did not change.
 
-After that the text on earlier work was changed once more. Two other AI agents have read the new lines and found nothing wrong; not all of them were compared with the sources.
+After that the text on earlier work was changed once more. Two other AI agents have read the new lines and found nothing wrong. A third one, who searched the literature, compared these credits with the sources, except where the page says otherwise.
