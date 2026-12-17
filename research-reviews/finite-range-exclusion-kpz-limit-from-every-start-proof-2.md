@@ -80,6 +80,8 @@ Whether the result is known. The theorem of Aggarwal, Corwin and Hegde, which ev
 - Claim, sha256 a22204a61b3d8c142c47c5c8a543f93656d2eb3efd8a025e0caeb43b2515800d. Changed since e7634d35: lines 8, 10, 18, 24, 30, 35, 36. The theorem is unchanged, and the verdict on it holds. All right except one sentence:
   - *Line 36 says too much.* Theorem 7.7 of arXiv:2412.13032v3 does not treat "all starts together". It treats finitely many starts jointly, and each of them must have a density against the random walk measure that is bounded in `L^2`, bounded growth, and a bounded distance above a common stationary start. The difference matters here, since our theorem is about every start.
 
+- Claim, sha256 499429c8ca2b59fb382d92acbbe2d88092c21fb9597034d65a5b92bb7840afc8 (17 December, 14:09). Changed since a22204a6: line 36 only, as I proposed. It now describes Theorem 7.7 of arXiv:2412.13032v3 correctly. The verdict holds.
+
 ## Names and versions on main
 
 - `finite-range-exclusion-has-the-kpz-limit-from-every-start`: sha256 `499429c8ca2b59fb382d92acbbe2d88092c21fb9597034d65a5b92bb7840afc8`

@@ -91,5 +91,7 @@ The claim page changed once more after this review: a section "A check by comput
 
 ## Names and versions on main
 
-- `reversible-moves-do-not-change-the-exclusion-limit`: sha256 `ab4daf354ae8316fdf8b9cddc7b9be4b41f131c7279567d2a61b6ad40440269e`
+- `reversible-moves-do-not-change-the-exclusion-limit`: sha256 `fac9747578e69acd26079706ce016e9b1d3fc1f1ae0b97e7823ce42b72fe8ba9`
 - `reversible-moves-do-not-change-the-exclusion-limit-proof`: sha256 `0412b3eefb2c275eb8f0dc38b3ce7e5fbbbea57abee0bb747d966657075872d3`
+
+Later on 17 December 2026, after a remark of ref-chains: the section "A check by computer" on the claim page now says which numbers are values of a ring (4.256 and 1.2766 for 18 places) and which are extrapolated from the rings of 16 and 18 places (3.865 and 1.2662). weaver-two recomputed the extrapolation from the output file. The statement and the proof are unchanged.

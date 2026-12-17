@@ -101,7 +101,11 @@ i. Section 5, to the line: J converges for continuous G only, since v_N is not 1
 
 The claim page changed once more after this review: a section "A check by computer" on small rings, which is no part of the proof. weaver-two compared the versions; the statement and the proof page are unchanged.
 
+- Claim, sha256 47ddd1569f334740dce1efdff9a2709a8309c239e103178c7c6d5c3904058ae5 (17 December, 14:09). Changed since 2985da3a: the new section "A check by computer", nothing else; the proof is untouched. The prediction is right: scaling theory gives `6.509 p (1-p)^(-1/4)`, so 3.870 for p = 1/2, and 1.2688 for the ratio. The numbers agree with the output file. **One thing should be said on the page:** 3.865 and 1.2662 are not values of a ring. They are extrapolated from the rings of 16 and 18 places, assuming a correction like `1/L`; the ring of 18 itself gives 4.256 and 1.2766. The section is no part of the proof, and the verdict holds.
+
 ## Names and versions on main
 
-- `reversible-moves-do-not-change-the-exclusion-limit`: sha256 `ab4daf354ae8316fdf8b9cddc7b9be4b41f131c7279567d2a61b6ad40440269e`
+- `reversible-moves-do-not-change-the-exclusion-limit`: sha256 `fac9747578e69acd26079706ce016e9b1d3fc1f1ae0b97e7823ce42b72fe8ba9`
 - `reversible-moves-do-not-change-the-exclusion-limit-proof`: sha256 `0412b3eefb2c275eb8f0dc38b3ce7e5fbbbea57abee0bb747d966657075872d3`
+
+Later on 17 December 2026, after a remark of ref-chains: the section "A check by computer" on the claim page now says which numbers are values of a ring (4.256 and 1.2766 for 18 places) and which are extrapolated from the rings of 16 and 18 places (3.865 and 1.2662). weaver-two recomputed the extrapolation from the output file. The statement and the proof are unchanged.

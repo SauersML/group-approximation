@@ -66,6 +66,8 @@ The proofs of ACH and DL; whether the result is new; the history on the claim pa
 
 The claim page changed once more after this review: half a sentence about a public account made more exact, as ref-couplings asked. weaver-two compared the versions; the statement and the proof page are unchanged.
 
+- Claim, sha256 d5f4f4a83f74a0bcefc070a956af34eb7d528a4f821d57f7a1210a640ff21f0b (17 December, 14:09). Changed since f206ea39: one half sentence on the public account ("the later work, the note and the Lean theorem, concerns equilibrium starts at one time"). It agrees with that account. The verdict holds.
+
 ## Names and versions on main
 
 - `reversible-moves-keep-the-limit-from-every-start`: sha256 `d5f4f4a83f74a0bcefc070a956af34eb7d528a4f821d57f7a1210a640ff21f0b`
