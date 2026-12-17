@@ -1299,15 +1299,23 @@ environment.  A quarantine roster cannot outlive the name it quarantines: \
 either restore the package, or delete this line together with whatever \
 replaced it"
   let roots := headlineTheorems ++ zeroInputEndpoints
-  let mut breaches : Array String := #[]
   for r in roots do
     unless env.contains r do
       throwError "literature quarantine: advertised result `{r}` does not \
 exist in the environment"
-    let reachable := reachableFrom env {} (statementConstants env r)
-    let hits := literaturePackages.filter (fun p => reachable.contains p)
-    unless hits.isEmpty do
-      breaches := breaches.push s!"{r} states: {hits}"
+  -- One walk from all statements together decides the check: a package is
+  -- reached from them exactly when one of them reaches it.  A walk of its own
+  -- for each result only serves to name the guilty ones, so it waits for a
+  -- hit.  With about 300 results and a library of this size, walking for each
+  -- of them every time does not finish.
+  let together := reachableFrom env {} (roots.flatMap (statementConstants env))
+  let mut breaches : Array String := #[]
+  unless (literaturePackages.filter (fun p => together.contains p)).isEmpty do
+    for r in roots do
+      let reachable := reachableFrom env {} (statementConstants env r)
+      let hits := literaturePackages.filter (fun p => reachable.contains p)
+      unless hits.isEmpty do
+        breaches := breaches.push s!"{r} states: {hits}"
   unless breaches.isEmpty do
     throwError "literature quarantine breached: the statement of an \
 advertised result mentions a package this repository does not prove.  Such a \

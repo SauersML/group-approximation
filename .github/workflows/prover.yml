@@ -764,7 +764,14 @@ jobs:
       - name: Kernel audit [outcome masked -- read the verdict]
         id: kernel-audit
         continue-on-error: true
-        run: lake env lean scripts/Audit.lean
+        # Line by line, with the memory once a minute: if the machine kills this
+        # step, the log says how far it came and whether memory was the reason.
+        run: |
+          (while sleep 60; do free -m | awk 'NR == 2 { print "memory in use:", $3, "MB, still available:", $7, "MB" }'; done) &
+          watch=$! code=0
+          stdbuf -oL lake env lean scripts/Audit.lean || code=$?
+          kill "$watch" || true
+          exit "$code"
 
       # The name-level claim map says each mapped declaration exists; this
       # step pins what each one *states*.  It regenerates the elaborated

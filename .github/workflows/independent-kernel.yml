@@ -22,7 +22,17 @@ on:
   schedule:
     # Sundays, 05:00 UTC.
     - cron: '0 5 * * 0'
+  # By hand: without inputs the same as every week.  With inputs, only the named
+  # modules are built, from nothing, and only the named theorems are checked,
+  # each with everything it rests on.
   workflow_dispatch:
+    inputs:
+      modules:
+        description: 'Modules to build from nothing, separated by spaces (empty: the whole library)'
+        default: ''
+      theorems:
+        description: 'Full names of the theorems to check, separated by spaces (needed with modules)'
+        default: ''
 
 concurrency:
   group: ${{ github.workflow }}
@@ -43,7 +53,10 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
 
+      # The scan reads all files of the repository.  It says nothing about the
+      # named theorems, so it is left out when there are any.
       - name: Reject forbidden source constructs
+        if: ${{ !inputs.modules }}
         run: |
           python3 scripts/check.py --self-test
           python3 scripts/check.py
@@ -76,6 +89,7 @@ jobs:
             ${{ runner.os }}-lake-deps-
 
       - name: Restore compiled project
+        if: ${{ !inputs.modules }}
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: .lake/build
@@ -88,7 +102,28 @@ jobs:
         run: lake exe cache get
 
       - name: Build project
+        if: ${{ !inputs.modules }}
         run: lake build
+
+      - name: Build the named modules from nothing
+        if: ${{ inputs.modules }}
+        env:
+          MODULES: ${{ inputs.modules }}
+          THEOREMS: ${{ inputs.theorems }}
+        run: |
+          set -euo pipefail
+          [[ $MODULES =~ ^[A-Za-z0-9_.\ ]+$ && -n $THEOREMS ]]
+          read -ra modules <<< "$MODULES"; read -ra theorems <<< "$THEOREMS"
+          echo "commit $(git rev-parse HEAD), ${#modules[@]} modules, ${#theorems[@]} theorems"
+          test ! -e .lake/build/lib
+          lake build "${modules[@]}"
+          { printf 'import %s\n' "${modules[@]}"; printf '#print axioms %s\n' "${theorems[@]}"; } > ../axioms.lean
+          lake env lean ../axioms.lean | tee ../axioms.log
+          test "$(grep -cE 'depends on axioms|does not depend on any axioms' ../axioms.log)" = "${#theorems[@]}"
+          if tr '\n' ' ' < ../axioms.log | grep -oE 'depends on axioms: \[[^]]*\]' | sed 's/.*\[//; s/\]//' |
+              tr ',' '\n' | tr -d ' ' | grep -vxE 'propext|Classical\.choice|Quot\.sound'; then
+            echo "::error::a named theorem rests on another axiom"; exit 1
+          fi
 
       # lean4export is pinned to the exact commit behind the tag matching this
       # project's minor version (a tag can be moved; a SHA cannot) and then
@@ -107,7 +142,7 @@ jobs:
           git -C ../lean4export fetch -q --depth 1 origin "$LEAN4EXPORT_SHA"
           git -C ../lean4export checkout -q FETCH_HEAD
           cd ../lean4export
-          cat ../nonsofic_existence/lean-toolchain > lean-toolchain
+          cat "$GITHUB_WORKSPACE/lean-toolchain" > lean-toolchain
           lake build
           test -x .lake/build/bin/lean4export
 
@@ -161,8 +196,18 @@ jobs:
       # is the check.  Streamed over a pipe so the export never has to be
       # materialised on disk.
       - name: Export and re-check with nanoda
+        env:
+          MODULES: ${{ inputs.modules }}
+          THEOREMS: ${{ inputs.theorems }}
         run: |
           set -euo pipefail
+          if [ -n "$MODULES" ]; then
+            read -ra modules <<< "$MODULES"; read -ra theorems <<< "$THEOREMS"
+            printf 'checking %s\n' "${theorems[@]}"
+            lake env ../lean4export/.lake/build/bin/lean4export "${modules[@]}" -- "${theorems[@]}" \
+            | ../nanoda_lib/target/release/nanoda_bin nanoda-config.json
+            exit
+          fi
           roster="$(sed -n '/^def headlineTheorems/,/\]/p' scripts/Audit.lean \
             | grep -oE '``[A-Za-z0-9_.]+' | sed 's/^``//' \
             | sed 's/^/GroupApproximation./')"
