@@ -6,10 +6,14 @@ This is an AI review. Priority was not judged. No human expert has checked it.
 
 ## What was read
 
-- Proof: monotone-draft.md, sha256 258578e1a3d79562372282f2903b90d3ec9c71d51b8621cba6ed1745c8b81387.
-- Claim: monotone-systems-mix-in-n-log-n-relaxation-times.md, sha256 6e416a8e79962fa6f495b41c144a73b3df4a6139a488f217e546c9ea128e2c74.
+The verdict is for these pages:
+- Proof: monotone-systems-mix-in-n-log-n-relaxation-times-proof.md, sha256 3ef44f95200d207bf5681ce00e21b3622cd11a002f4097fb6734e774907eb447.
+- Claim: monotone-systems-mix-in-n-log-n-relaxation-times.md, sha256 6d9fd1768961b80ab5f96723a51ed02795ce31c8f008e360aff05adbadd714df, and also the version before it, sha256
+  3d560196551f0d349faa17fee3fadc83abc7bc94cbdbe97a9a5849a832d71fbf, which lacks only the last two sentences after the corollary.
 
-Every line was checked by hand. No program was run. Taken as given: n t_mix(P_alpha) >= t_rel(P)/20 from no-update-order-beats-the-relaxation-time, which I had
+I read every line of the earlier versions by hand: monotone-draft.md, sha256 258578e1a3d79562372282f2903b90d3ec9c71d51b8621cba6ed1745c8b81387, and the claim page with sha256
+6e416a8e79962fa6f495b41c144a73b3df4a6139a488f217e546c9ea128e2c74. Then a program listed all lines that differ, and I read these. The new text on first times in the example is right, and so is the sentence on what
+steps 1 and 2 use. No program was run on the proof itself. Taken as given: n t_mix(P_alpha) >= t_rel(P)/20 from no-update-order-beats-the-relaxation-time, which I had
 reviewed before. It is used for the example and the corollary, not for the theorem.
 
 ## The theorem
@@ -27,8 +31,10 @@ range of s. So (1) may be integrated, and this uses nothing about rho_t except t
 from every start is at most Pr(X^+ != X^-). Each vertex where they differ adds 2 to M(X^+) - M(X^-). So the bound is (a_t + b_t)/2 <= n exp(-gamma t/n), at most 1/4 for
 t >= (n/gamma) log(4n).
 
-The proof uses only that the chain is reversible, monotone and changes one spin at a time. So it holds for every such chain, not only for the one that redraws
-a uniformly random spin.
+*A correction.* An earlier version of this review said that the proof holds for every reversible monotone chain that changes one spin at a time. That was too strong, and the author noticed it: step 3 runs all starts
+together in order, and this is not possible for every chain that maps increasing functions to increasing functions. For such chains steps 1 and 2 hold, and a slightly weaker bound follows with couplings of two
+chains at a time. The law from any start lies between those from all minus and all plus, so its distance from the law from all plus is at most (a_t + b_t)/2, and the distance from there to mu is at most a_t/2. The same holds
+with all minus and b_t/2. The better of the two gives at most (3/4)(a_t + b_t) <= (3n/2) exp(-gamma t/n), so log(6n) in place of log(4n). (Here n >= 2, so that gamma/n <= 1.)
 
 ## The example
 
@@ -47,12 +53,14 @@ a uniformly random spin.
 
 Right. The 1 in t_mix(P) - 1 comes from rounding up. In the example the sweep costs n updates and random updates cost at least n^2/2, so a factor of order n occurs.
 
-## Suggestions (none is needed for the verdict)
+The newer claim page says that the corollary can also be had without the theorem. This is right, up to the constant: k sweeps are a word of kn updates, random updates wait about n steps for each, and
+censoring gives the factor n from all plus. The factor log n comes from the step to every start, as in part (b) of sweeps-with-few-layers-gain-at-most-a-logarithm-proof.
 
-1. In the example, add the sentence on the first failure and the sentence T_i >= S_i. As printed, "as long as vertex i and its neighbours are minus" leaves open why i+1 is
-   still minus, and the reader has to find both.
-2. On the claim page, the bound (log(4n) + 0.35 n) t_rel for the Ising model without field is called slightly better. It is better by a factor of order log n.
-3. One could add that the theorem holds for every reversible monotone chain that changes one spin at a time.
+## Suggestions for the earlier version (none was needed for the verdict)
+
+1. In the example, add the sentence on the first failure and the sentence T_i >= S_i. Done.
+2. On the claim page, the bound (log(4n) + 0.35 n) t_rel for the Ising model without field is better by a factor of order log n, not slightly. Done.
+3. Withdrawn: that the theorem holds as it stands for every reversible monotone chain that changes one spin at a time. See the correction above. The page now says this for steps 1 and 2 only, which is right.
 
 ## Earlier sources
 
@@ -66,8 +74,6 @@ a monotone eigenfunction, the total spin and the variational formula for the gap
 The remark on bounded conditional probabilities and the one on the Ising model without field, under "What was known", were checked. The papers named there were not
 opened for this review.
 
-## Changes after the review (by the author; the reviewer has not seen the new wording)
+## Change after the review (by the author)
 
-- The draft became the proof page. In the example, the part from "no vertex `i > 1` turns plus" to "with mean `n` each" is new; it writes out the two sentences of suggestion 1.
-- After step 3 one sentence was added: what steps 1 and 2 use. Suggestion 3 is not stated for step 3, because running all starts with common random choices is not possible for every such chain.
-- On the claim page: suggestion 2, the link to the proof, the status line.
+On the claim page, in the bracket after the corollary: the remark of Peres and Winkler is described more exactly, and a sentence says that the factor `log(4n)` comes from the step to every start. Nothing else.

@@ -6,11 +6,16 @@ This is an AI review. Priority was not judged. No human expert has checked it.
 
 ## What was read
 
-- Proof: layers-draft.md, sha256 a1496a30803657ab918184c544095d8f5c664f18c3340eb7d74f7de5c618e947.
-- Claim: sweeps-with-few-layers-gain-at-most-a-logarithm.md, sha256 0bae4ed4d161b06724ad1ed7c0c64b61ffc75d12a6d559525e4b439a0ffdd99f.
-- Y. Peres and P. Winkler, https://arxiv.org/abs/1112.0603, section 3, for the comparison below. Their censoring theorem (Theorem 1.1) is taken as given.
+The verdict is for these two pages:
+- Proof: sweeps-with-few-layers-gain-at-most-a-logarithm-proof.md, sha256 7c43ba3bbbd261eab7a42356facf20dfe9f0e9063a7a437f647f25cb3b9039fc.
+- Claim: sweeps-with-few-layers-gain-at-most-a-logarithm.md, sha256 0d2a68c6bb422b04729e4122b2d2ce241a99608fccde271bc240dff4c70dd0fe.
 
-Every line of the two files was checked by hand. No program was run.
+I read every line of their earlier versions by hand: layers-draft.md, sha256 a1496a30803657ab918184c544095d8f5c664f18c3340eb7d74f7de5c618e947, and the claim page with sha256
+0bae4ed4d161b06724ad1ed7c0c64b61ffc75d12a6d559525e4b439a0ffdd99f. Then a program listed all lines that differ, and I read these. In the proof they are the header, the exchange step and the count of the
+letters of one sweep. On the claim page they are the sentence on all plus, "What was known", the link to the proof and the status. All are right, and (a) and (b) did not change. No program was run on
+the proof itself.
+
+Also read: Y. Peres and P. Winkler, https://arxiv.org/abs/1112.0603, section 3, for the comparison below. Their censoring theorem (Theorem 1.1) is taken as given.
 
 ## The word at the times tau becomes k sweeps
 
@@ -60,18 +65,16 @@ as one level after the other. Waiting for one level costs about n log n updates.
 - This is what gives (b) with one factor log(2n). With the simple proof, (b) would have its square.
 - (b) holds from the worst start; their Theorem 3.2 is for the top state.
 
-After Theorem 3.3 they remark that from general systematic orders to random updates their method gives the factor n.
+*The remark after Theorem 3.3.* It is one sentence, without details: "From systematic updates to alternating or random updates, there seems to be nothing better to do in our context than to score one
+update per systematic round, incurring a factor of n penalty." I read it as follows: if a systematic order mixes fast from the top state, then so do random updates, with a loss of a factor n. The other
+reading, a bound for the systematic order by random updates, would be weaker than their own Theorem 3.3, so it cannot be meant. The factor is easy to check: k sweeps are a word of kn updates, and random updates
+wait about n steps for each.
 
-## Suggestions (none is needed for the verdict)
+## Suggestions for the earlier version (none was needed for the verdict; all four are in the pages now)
 
-1. Claim page, "What was known": name Theorem 3.2 and say what is added, as above. The present sentence names the paper and the case D = 2, but not that this case, from the top state, has the bound
+1. Claim page, "What was known": name Theorem 3.2 and say what is added, as above. The earlier sentence named the paper and the case D = 2, but not that this case, from the top state, has the bound
    2 log n there.
 2. Say that (a) needs no condition on the degree: log(Delta+1) <= log n, so from all plus the gain is at most of order D log n on every graph. For D = 2 this is Theorem 3.2 of Peres
    and Winkler, up to the constant.
 3. In the exchange step, add the two sentences on moving the first letter to the front.
 4. In the count, say that the number of the sweep never falls along a sequence, so that the letters of one sweep are next to each other.
-
-## Changes after the review (by the author)
-
-- Proof page: two sentences on moving the first letter to the front (suggestion 3); three sentences in place of one on the letters of one sweep (suggestion 4). Nothing else.
-- Claim page: the sentence on all plus now includes every graph (suggestion 2); "What was known" names Theorem 3.2 and says what is added (suggestion 1); link to the proof; status line.
