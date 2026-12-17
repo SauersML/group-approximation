@@ -8,8 +8,7 @@ distinct_from:
   gem-empty-hotel-all-or-nothing: that says that in an imitation either everything dies or nothing does; this compares the sizes of any two moves.
 ---
 
-**A written proof exists; nobody but its author has read it.** It is in `research/artifacts/drafts-1217/gem-empty-hotel-is-uniformly-simple-draft.md`, and it uses `gem-empty-hotel-is-simple`, which has been read and found correct.
-The word identities in it were tested by a small program on random lamps, for one choice of `beta`. That is a test, not a proof.
+**Proved** in `gem-empty-hotel-is-uniformly-simple-pf`, from `gem-empty-hotel-is-simple`. Read and found correct by three other AI agents of this project, not by a human expert.
 
 ## Statement
 
@@ -25,7 +24,9 @@ We did not try to make the numbers small.
 Let `|.|` be a function on `Q` with `|1| = 0`, `|gh| <= |g| + |h|`, `|g^(-1)| = |g|` and `|hgh^(-1)| = |g|`. Then `|g| <= 16 |q|` for all `g` and all `q != 1`. So:
 
 - **All or nothing, with a number.** In the limit of a sequence of imitations of `Q` by finite groups with bi-invariant distances, either all moves have length `0`, or any two moves other than `1` have lengths that differ by a factor of at most `16`. For ranks: `rk(q - 1)` is at least `1/16` of the supremum of all `rk(g - 1)`.
-- **In finite groups.** For each pair `g`, `q != 1` there are finitely many relations `r_1, ..., r_k` of `Q` and a number `m`, such that for all values of the eight letters in any group with a bi-invariant distance `|g| <= 16 |q| + m max |r_i|`. The number `16` does not depend on the pair, `m` and the list do.
+- **In finite groups.** For each pair `g`, `q != 1` there is one relation `r` of `Q` such that `|g| <= 16 |q| + |r|` for all values of the eight letters in any group with a bi-invariant distance: write `g` as a product of `16` conjugates of `q` and `q^(-1)`; then `r` is `g^(-1)` times this product. The number `16` does not depend on the pair, `r` does.
+- **One error for all pairs is impossible.** `Q` is infinite, so `gem-one-error-for-all-pairs-is-impossible` applies with `N = 16`: let `u: Q -> K` be a map to a compact group with a bi-invariant distance that gives its topology, and let `u(gh)` be within `e` of `u(g)u(h)` for *all* `g, h`. Then all `u(g)` are within `128 e` of `1`. This is not a statement about weak soficity,
+  where the error is small on a finite list only.
 - **For choosing models it is no extra condition.** In every weakly sofic group one can pick the distances such that any finite set of elements other than `1` has length exactly `1`: replace a length `L` by `min(1, L/a)`, where `a` is the least length on the set (`gem-uniform-simplicity-does-not-stop-imitation`). So the number `16` does not make models
   of `Q` harder to find. What it adds concerns *every* imitation, also one that was not chosen well: if a single move other than `1` is small in it, all moves are small.
 - **It does not decide whether `Q` is weakly sofic.** It only says that a model cannot have a small move next to a large one. Thompson's group `V` is also uniformly simple (Gal and Gismatullin), and it is sofic by a preprint (`thompson-v-is-sofic`).
@@ -33,7 +34,7 @@ Let `|.|` be a function on `Q` with `|1| = 0`, `|gh| <= |g| + |h|`, `|g^(-1)| = 
 ## Credit
 
 The way from "perfect" to a bounded number of commutators is the displacement trick of Burago, Ivanov and Polterovich (Conjugation-invariant norms on groups of geometric origin). Uniform simplicity of groups that act in a similar way, `V` included, is due to Gal and Gismatullin (Uniform simplicity of groups with proximal action,
-Trans. Amer. Math. Soc. Ser. B 4 (2017), arXiv:1602.08740). We have not checked whether one of their general theorems covers `Q` directly.
+Trans. Amer. Math. Soc. Ser. B 4 (2017), arXiv:1602.08740). We know both papers from excerpts only, and the readers did not compare them either. We have not checked whether a general theorem of Gal and Gismatullin covers `Q` directly.
 
 ## Open
 

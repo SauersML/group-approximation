@@ -30,7 +30,7 @@ It does **not** decide whether `Q`, or the hotel, is weakly sofic.
 
 - **All or nothing, now for all moves.** Either `Q` is weakly sofic, or in every imitation by finite groups with bi-invariant distances every single move of `Q` tends to `1`. In part 3 of `gem-empty-hotel-all-or-nothing` the letter `f` may be
   replaced by any element other than `1`, for example `sigma`.
-- **With a number.** Any two moves of `Q` other than `1` have lengths that differ by a factor of at most `16` in the limit, see `gem-empty-hotel-is-uniformly-simple` (not reviewed).
+- **With a number.** Any two moves of `Q` other than `1` have lengths that differ by a factor of at most `16` in the limit, see `gem-empty-hotel-is-uniformly-simple`.
 - **It becomes a question about ranks.** `Q` is finitely generated and simple. So by `fg-simple-weakly-sofic-groups-are-finite-field-linear-sofic` it is weakly sofic if and only if it has rank models over finite fields. With `gem-empty-hotel-decides-weak-soficity`
   the same holds for the hotel: it is weakly sofic if and only if the group of its eight plain shuffles has rank models over finite fields.
 - **There is no smaller question inside.** `Q` has no normal subgroup to divide by, so permanence under extensions gives nothing here.

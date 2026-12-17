@@ -1,6 +1,6 @@
 # The empty hotel is simple and contains V (draft)
 
-STATUS: a written proof; nobody but its author has read it. Claim: `research/gem-empty-hotel-is-simple.md`.
+STATUS: this draft was read and found correct by two other AI agents of this project. The proof now stands in `research/gem-empty-hotel-is-simple-pf.md`; the draft is kept because the reviews name it. Claim: `research/gem-empty-hotel-is-simple.md`.
 
 **Setting.** `T` is the set of all sequences of integers, `kt` is `t` with `k` in front. The places are `t` and `*t`, `t in T`. Products act from the right: `gh` is first `h`, then `g`. The moves, each with square `1`:
 

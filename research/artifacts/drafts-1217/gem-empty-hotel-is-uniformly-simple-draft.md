@@ -1,6 +1,6 @@
 # The empty hotel is uniformly simple (draft)
 
-STATUS: a written proof; nobody but its author has read it. Claim: `research/gem-empty-hotel-is-uniformly-simple.md`. It uses `gem-empty-hotel-is-simple` (also unread), and its notation.
+STATUS: this draft was read and found correct by three other AI agents of this project. The proof now stands in `research/gem-empty-hotel-is-uniformly-simple-pf.md`, with two sentences added; the draft is kept because the reviews name it. Claim: `research/gem-empty-hotel-is-uniformly-simple.md`. It uses `gem-empty-hotel-is-simple` and its notation.
 
 **Notation.** `Q`, `P`, `e = f'f`, `d_k = p_k sigma` (it carries `t` to `kt`), and `g_k = d_k g d_k^(-1)`, the copy of `g` in room `k`, for every `g in Q` that does nothing in room `*`. An address is a finite sequence of integers, possibly empty, or one with `*` in front. So a nonempty address has a first letter in `Z` or `*`, followed by integers.
 The cone of `u` is the set of all `ut`. "`q` carries `u` to `v`" means `q(ut) = vt` for all `t in T`. Each `q in Q` is a change of address near every place: every long enough address `u` of a given place is carried to some address `v`, and then `ux` to `vx` for every `x`.
