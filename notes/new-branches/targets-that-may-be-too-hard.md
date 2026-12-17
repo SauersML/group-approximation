@@ -11,6 +11,8 @@ A list, begun on 16 December 2026. These are questions that we expect not to ans
 | If orbits look ordered to every measure, are they ordered at every point? (B. Weiss) | in work; so far a reformulation only | `measure-hyperfinite-relations-are-hyperfinite` |
 | Can every infinite homogeneous world host a computer that works although all its parts fail at random? | in work; if the written parts are right, only the amenable groups in which every element has finite order are left. These parts have no second reader yet | `every-infinite-homogeneous-world-computes-despite-noise` |
 | Do all actions of a group with property (T) have the same price, one? | three roads written down, none walked | `fpbs-kazhdan-groups-have-fixed-price-one` |
+| Is there a material that never comes to rest after one sudden cooling, although nothing drives it? | in work; a lemma says that only slow matter can do it, and five ways are written down that failed or were not finished | `restless-matter` |
+| Is taking the antiparticle twice always the same as doing nothing? (Etingof, Nikshych, Ostrik: every fusion category is pivotal) | statement and literature only; no road was tried | `every-fusion-category-is-pivotal` |
 | Is there one good notion of a horizon for every infinite group? | open. An argument that the answer is no, already for one group, is written down and has no second reader yet | `every-group-has-one-horizon` |
 | Is there a quantum system with local rules whose energy no finite system comes close to? | begun; nothing written yet | |
 | Simpson's conjecture in its general form | begun; nothing written yet | |
