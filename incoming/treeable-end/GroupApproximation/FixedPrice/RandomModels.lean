@@ -58,9 +58,6 @@ theorem expo_colWord (u : Fin 99 ↪ β) (m : Fin 99) (i : Fin 100) :
   · have h : (expo (u m) (colWord u i.succ)).toAdd = if u i = u m then 1 else 0 := by
       change (expo (u m) (FreeGroup.of (u i))).toAdd = _
       rw [expo, FreeGroup.lift_apply_of, toAdd_ofAdd]
-      by_cases hum : u i = u m
-      · exact (if_pos hum).trans (if_pos hum).symm
-      · exact (if_neg hum).trans (if_neg hum).symm
     refine h.trans ?_
     by_cases him : i = m
     · exact (if_pos (congrArg u him)).trans (if_pos (congrArg Fin.succ him)).symm
@@ -75,8 +72,11 @@ theorem expo_badWord (u : Fin 99 ↪ β) (m : Fin 99) (i k l j : Fin 100) :
     (expo (u m) (badWord u i k l j)).toAdd =
       -(if i = m.succ then 1 else 0) + (if k = m.succ then 1 else 0) -
         (if l = m.succ then 1 else 0) + if j = m.succ then 1 else 0 := by
-  rw [badWord, map_mul, map_mul, map_mul, map_inv, map_inv, toAdd_mul, toAdd_mul, toAdd_mul,
-    toAdd_inv, toAdd_inv, expo_colWord, expo_colWord, expo_colWord, expo_colWord, sub_eq_add_neg]
+  have h : expo (u m) (badWord u i k l j) = (expo (u m) (colWord u i))⁻¹ *
+      expo (u m) (colWord u k) * (expo (u m) (colWord u l))⁻¹ * expo (u m) (colWord u j) := by
+    simp only [badWord, map_mul, map_inv]
+  rw [h, toAdd_mul, toAdd_mul, toAdd_mul, toAdd_inv, toAdd_inv, expo_colWord, expo_colWord,
+    expo_colWord, expo_colWord, sub_eq_add_neg]
 
 /-- A word with a letter whose exponents do not add up to zero is not trivial. -/
 theorem badWord_ne_one (u : Fin 99 ↪ β) {i k l j : Fin 100} (hij : i ≠ j) (hik : i ≠ k)

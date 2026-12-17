@@ -27,6 +27,7 @@ variable {G : Type*} [Group G] {Z : Type*} [MulAction G Z]
 
 /-! ### Two disjoint parts of a forest -/
 
+omit [Group G] in
 theorem isReduced_append {b : G × Bool} {v : List (G × Bool)} (hv : FreeGroup.IsReduced (b :: v))
     (u : List (G × Bool)) : FreeGroup.IsReduced u →
       (∀ u' a, u = u' ++ [a] → a.1 = b.1 → a.2 = b.2) → FreeGroup.IsReduced (u ++ b :: v) := by
@@ -84,6 +85,7 @@ theorem exists_reduced_of_alt {D : Bool → Z → G → Prop} (hdis : ∀ z g, D
       have h6 := stepOK_inv hb
       have h7 : (b.1, !b.2) = c := by
         refine Prod.ext h4.symm ?_
+        change (!b.2) = c.2
         revert h5
         generalize c.2 = s
         generalize b.2 = t
@@ -136,6 +138,7 @@ theorem le_wordCost_add_kappa [IsFiniteMeasure μ] (hF : IsFreeSpace G μ) {E : 
   refine (le_add_self.trans h).trans (add_le_add (add_le_add le_rfl (kappa_anti ?_)) le_rfl)
   exact fun z g h => h.mono fun _ _ h => Or.inr h
 
+omit [Group G] [Countable G] in
 /-- The powers of a generator are different. -/
 theorem of_pow_injective (g : G) : Function.Injective fun n : ℕ => (FreeGroup.of g) ^ n := by
   intro a b h

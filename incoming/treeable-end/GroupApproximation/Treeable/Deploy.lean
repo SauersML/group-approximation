@@ -83,6 +83,7 @@ noncomputable def totCost [MeasurableSpace Z] (μ : Measure Z) (E : Bool → Z �
     (L : List (Piece G Z)) : ℝ≥0∞ :=
   wordCost μ (E true) + wordCost μ (E false) + (L.map fun p => μ {z | p.dom z}).sum
 
+omit [MulAction G Z] in
 /-- The edges of a graph with finitely many pieces are measurable. -/
 theorem meas_tot [MeasurableSpace Z] {E : Bool → Z → G → Prop} {L : List (Piece G Z)}
     (hE : ∀ i g, Meas fun z => E i z g) (hL : ∀ p ∈ L, Meas p.dom) (g : G) :
@@ -128,6 +129,7 @@ theorem wordCost_piece (p : Z → Prop) (g : G) :
 
 variable [Group G] [MulAction G Z]
 
+omit [MeasurableSpace Z] in
 /-- Pushed edges stay in a relation that contains the old edges and the moves. -/
 theorem push_le {Q E : Z → G → Prop} (hQ : IsSubrel Q) {m : Z → G} (hm : ∀ z, Q z (m z))
     (hE : ∀ z g, E z g → Q z g) {z : Z} {g : G} (h : push E m z g) : Q z g := by
@@ -316,9 +318,9 @@ theorem isGood_double {P : Bool → Z → G → Prop} (hP : ∀ i, IsSubrel (P i
         (((meas_const (j = i)).and (meas_snd_eq false)).and (meas_const _))
   · rcases List.mem_cons.1 hp with rfl | hp
     · exact meas_double fun b => (meas_const (b = true)).and hD
-    · obtain ⟨p, hp, rfl⟩ := List.mem_map.1 hp
+    · obtain ⟨p, hp', rfl⟩ := List.mem_map.1 hp
       exact meas_double fun b => (meas_const (b = false)).and
-        (h.measL p (List.mem_cons_of_mem _ hp))
+        (h.measL p (List.mem_cons_of_mem _ hp'))
   · obtain ⟨z, b⟩ := z
     obtain ⟨g, k⟩ := g
     rcases hz with ⟨rfl, rfl, h1⟩ | ⟨⟨rfl, rfl⟩, h1⟩
@@ -326,7 +328,7 @@ theorem isGood_double {P : Bool → Z → G → Prop} (hP : ∀ i, IsSubrel (P i
     · rw [h1]
       change P j (homeStep D g₁ (z, false) • z)
         (homeStep D g₁ ((1 : G) • z, true) * 1 * (homeStep D g₁ (z, false))⁻¹)
-      rw [homeStep_false, one_smul, one_smul, inv_one, mul_one, mul_one]
+      rw [homeStep_false, one_smul, inv_one, mul_one, mul_one]
       by_cases h2 : D z
       · rw [homeStep_true h2]
         exact (hst z h2).1
@@ -345,10 +347,10 @@ theorem isGood_double {P : Bool → Z → G → Prop} (hP : ∀ i, IsSubrel (P i
         refine steps_upWord (P := P) (fun j z g h => (dpull_base z g).2 h) w _ ?_
         rw [mul_smul]
         exact h3
-    · obtain ⟨p, hp, rfl⟩ := List.mem_map.1 hp
+    · obtain ⟨p, hp', rfl⟩ := List.mem_map.1 hp
       obtain ⟨rfl, h1⟩ := hz
       exact steps_upWord (P := P) (fun j z g h => (dpull_base z g).2 h) _ _
-        (h.steps p (List.mem_cons_of_mem _ hp) z h1)
+        (h.steps p (List.mem_cons_of_mem _ hp') z h1)
   · obtain ⟨z, b⟩ := z
     rcases List.mem_cons.1 hp with rfl | hp
     · obtain ⟨rfl, h1⟩ := hz
@@ -370,10 +372,10 @@ theorem isGood_double {P : Bool → Z → G → Prop} (hP : ∀ i, IsSubrel (P i
           (fun j z g h => gen_lift h) w _ ?_
         rw [mul_smul]
         exact h4
-    · obtain ⟨p, hp, rfl⟩ := List.mem_map.1 hp
+    · obtain ⟨p, hp', rfl⟩ := List.mem_map.1 hp
       obtain ⟨rfl, h1⟩ := hz
       exact steps_upWord (P := fun _ => Gen (tot E (⟨D, (i, g₁) :: (i₂, g₂) :: w⟩ :: L)))
-        (fun j z g h => gen_lift h) _ _ (h.gen p (List.mem_cons_of_mem _ hp) z h1)
+        (fun j z g h => gen_lift h) _ _ (h.gen p (List.mem_cons_of_mem _ hp') z h1)
 
 /-! ### Costs on the double -/
 
@@ -474,7 +476,7 @@ theorem kappa_double_le (hF : IsFreeSpace G μ) {P₀ : Z → G → Prop} (hP₀
     obtain ⟨z, b⟩ := z
     cases b with
     | false =>
-      have e : down D g₁ (z, false) = 1 := Prod.ext (homeStep_false z) rfl
+      have e : down D g₁ (z, false) = 1 := Prod.ext (homeStep_false (D := D) (g₁ := g₁) z) rfl
       rw [e]
       exact hQ'.one _
     | true =>

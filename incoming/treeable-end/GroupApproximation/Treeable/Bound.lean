@@ -202,7 +202,7 @@ def blockU (N : ℕ) (k : Fin N) : Fin 99 ↪ Gens N where
   toFun i := Sum.inr (Sum.inl (k, ⟨i.1, i.2.trans (by norm_num)⟩))
   inj' i i' h := by
     have h1 := (Prod.mk.inj (Sum.inl.inj (Sum.inr.inj h))).2
-    exact Fin.ext (congrArg Fin.val h1)
+    exact Fin.ext (Fin.mk.inj h1)
 
 /-- The rows of all blocks. -/
 abbrev blockRows (σ : Gens N → Equiv.Perm (Fin n)) : Fin N × Fin n → Fin 100 → Fin N × Fin n :=

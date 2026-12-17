@@ -121,6 +121,7 @@ structure Stage.Next (s s' : Stage G Y Z) (ν : Measure Y) (k : ℕ) : Prop wher
 
 variable [Infinite G] [IsProbabilityMeasure m] [IsProbabilityMeasure ν]
 
+omit [IsProbabilityMeasure ν] in
 theorem Stage.Good.next (hm : Invariant G m) (hν : Invariant G ν) (hπ : MeasurePreserving π m ν)
     (hπ' : ∀ (g : G) (z : Z), π (g • z) = g • π z) (him : Imitates (G := G) π m ν)
     {s : Stage G Y Z} {k : ℕ} (hs : s.Good π m k) :

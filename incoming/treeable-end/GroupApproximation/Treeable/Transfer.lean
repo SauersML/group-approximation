@@ -1,4 +1,4 @@
-import GroupApproximation.Treeable.Cost
+import GroupApproximation.Treeable.Compression
 import GroupApproximation.Treeable.Skew
 import Mathlib.Probability.ProductMeasure
 import Mathlib.MeasureTheory.Measure.SeparableMeasure

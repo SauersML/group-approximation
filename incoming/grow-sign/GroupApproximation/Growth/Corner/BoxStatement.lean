@@ -13,8 +13,6 @@ The model is the box of `Frame/Defs.lean`.  Its weights `boxWeight N a b` are mu
   there, for `a < b`.
 * `TestMass`: on the scale of growth, the mass of a test function centred at half the time, on the
   side where it is finite (`side`), is at most a constant times the unit of height.
-* `EndValues`: so is the variance at the end of each interval of time, forwards and backwards.  It
-  is what the energy costs in the squeeze for corners.
 -/
 
 set_option autoImplicit false
@@ -55,32 +53,5 @@ def TestMass : Prop :=
     (∀ x ∈ A, |(x : ℝ)| ≤ Q * ρ ^ 2) → IsTest A (s / 2) (Q * ρ) F →
     ENNReal.ofReal (Real.exp (cornerRate (a / ρ) (b / ρ) * s)) *
       boxMass N (a / ρ) (b / ρ) (side (a / ρ) (b / ρ) F) ≤ ENNReal.ofReal (C * ρ)
-
-/-- What lies before an interval of time, moved by the reversed rule `R'` to its beginning: for the
-list `[(F₁, t₁), ..., (Fⱼ, tⱼ)]` it is `R'.semi tⱼ (R'.semi tⱼ₋₁ (⋯ R'.semi t₁ F₁ ⋯) * Fⱼ)`. -/
-noncomputable def past {I : Type*} [Fintype I] (R' : Rings Front I) :
-    (Front → ℝ) → List ((Front → ℝ) × ℝ) → Front → ℝ
-  | B, [] => B
-  | B, (F, t) :: l => past R' (R'.semi t fun h ↦ B h * F h) l
-
-/-- The length of a list of intervals of time. -/
-def duration (l : List ((Front → ℝ) × ℝ)) : ℝ :=
-  (l.map Prod.snd).sum
-
-/-- **The values at the ends.**  Let the list of functions and times be `l₁ ++ (F, t) :: l₂`, with
-`G` at the end.  On the interval that belongs to `F` the forward function at its beginning is
-`V = semi t (chain l₂ G)`, and the backward function at its end is `U = past (l₁ ++ [(F, t)])`.
-The integrals of `V (1 - V)` and `U (1 - U)`, with the growth of the weights up to these two times,
-are at most a constant times `ρ`.  The constant depends neither on the rates nor on the box. -/
-def EndValues : Prop :=
-  ∀ (n : ℕ) (a b Q : ℝ), a ≠ b → 1 ≤ Q → ∃ C : ℝ, 0 ≤ C ∧ ∀ (ρ : ℝ) (N m : ℕ) (c k t : ℝ)
-    (l₁ l₂ : List ((Front → ℝ) × ℝ)) (F G : Front → ℝ), 1 ≤ ρ → Q * ρ ^ 2 ≤ N → 0 ≤ c → 0 ≤ k →
-    (l₁ ++ (F, t) :: l₂).length ≤ n → OnScale Q ρ 0 (l₁ ++ (F, t) :: l₂) G →
-    let V := (grow N m (a / ρ) (b / ρ) c k).semi t (chain (grow N m (a / ρ) (b / ρ) c k) l₂ G)
-    let U := past (growBack N m (a / ρ) (b / ρ) c k) (fun _ ↦ 1) (l₁ ++ [(F, t)])
-    ENNReal.ofReal (Real.exp (cornerRate (a / ρ) (b / ρ) * duration l₁)) *
-        boxMass N (a / ρ) (b / ρ) (fun h ↦ V h * (1 - V h)) ≤ ENNReal.ofReal (C * ρ) ∧
-      ENNReal.ofReal (Real.exp (cornerRate (a / ρ) (b / ρ) * (duration l₁ + t))) *
-        boxMass N (a / ρ) (b / ρ) (fun h ↦ U h * (1 - U h)) ≤ ENNReal.ofReal (C * ρ)
 
 end GroupApproximation.Growth

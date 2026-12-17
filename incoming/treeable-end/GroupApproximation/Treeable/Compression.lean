@@ -92,6 +92,7 @@ theorem exists_near {S E : Z → G → Prop} {Y : Z → Prop} (hS : IsSubrel S)
 
 variable [Countable G] [MeasurableSpace Z]
 
+omit [Countable G] in
 theorem meas_stepOK (hact : ∀ g : G, Measurable fun z : Z => g • z) {E : Z → G → Prop}
     (hE : ∀ g, Meas fun z => E z g) (a : G × Bool) : Meas fun z => StepOK E a z := by
   obtain ⟨g, b⟩ := a
@@ -317,7 +318,7 @@ theorem exists_moves (hact : ∀ g : G, Measurable fun z : Z => g • z) {S E : 
       rw [it1, it0, it0, hnx1 z ((hd0 z).1 (Nat.le_zero.1 hz)), mul_one]
     | succ n ih =>
       intro z hz
-      rw [it1, it1 n, ih _ (hdn n z hz)]
+      rw [it1 (n + 1) z, it1 n z, ih _ (hdn n z hz)]
   have hitd : ∀ n z, d z ≤ n → it n z = it (d z) z := by
     intro n z hz
     induction n, hz using Nat.le_induction with
@@ -446,7 +447,7 @@ theorem compression [IsFiniteMeasure μ] (hμ : Invariant G μ) {r : Z → ℝ} 
       rintro z g (h2 | h2)
       · exact Gen.edge (Or.inl (hST _ _ (hmS z g h2)))
       · by_cases h3 : L z g
-        · refine (?_ : Gen _ _ (m (g • z) * g * (m z)⁻¹))
+        · refine (?_ : Gen (join T (push E' m)) (m z • z) (m (g • z) * g * (m z)⁻¹))
           rw [hLm z g h3]
           exact hQ'.one _
         · exact Gen.edge (Or.inr (push_edge m ⟨h2, h3⟩))
@@ -466,7 +467,7 @@ theorem compression [IsFiniteMeasure μ] (hμ : Invariant G μ) {r : Z → ℝ} 
     have h6 := hQ'.mul h4 (by rw [mul_smul]; exact h5)
     rwa [inv_mul_cancel_left] at h6
   · -- the cost
-    have hsize := (measurable_size hSm).inv
+    have hsize : Measurable fun z => (size S z)⁻¹ := (measurable_size hSm).inv
     have h1 : kappa μ S ≤ μ {z | M z} + μ {z | V z} := by
       have h2 : kappa μ S = ∫⁻ z, Set.indicator {z | Y z} (fun z => (size S z)⁻¹) z
           + Set.indicator {z | ¬ Y z} (fun z => (size S z)⁻¹) z ∂μ := by

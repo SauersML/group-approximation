@@ -556,7 +556,9 @@ theorem IsBad.of_union {c : κ → T → Fin 100 → V} {k : κ} {t : T}
     refine Or.inr ⟨t', fun h1 => hne (by rw [h1]), x.2, y.2, fun h1 => hxy (Prod.ext ?_ h1),
       ⟨i, congrArg Prod.snd hi⟩, ⟨j, congrArg Prod.snd hj⟩, ⟨i', congrArg Prod.snd hi'⟩,
       ⟨j', congrArg Prod.snd hj'⟩⟩
-    exact (congrArg Prod.fst hi).symm.trans (congrArg Prod.fst hj)
+    have e2 : k' = x.1 := congrArg Prod.fst hi
+    have e3 : k' = y.1 := congrArg Prod.fst hj
+    exact e2.symm.trans e3
 
 theorem GoodSet.union {c : κ → T → Fin 100 → V} {Z : κ → Finset V} (h : ∀ k, GoodSet (c k) (Z k))
     {Z' : Finset (κ × V)} (hZ : ∀ k v, (k, v) ∈ Z' ↔ v ∈ Z k) : GoodSet (unionRows c) Z' := by

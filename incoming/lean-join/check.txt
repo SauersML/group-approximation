@@ -1,2 +1,4 @@
-# lean-join, 2026-12-17T20:28Z: Chain complexes with a basis as strict infinity-categories (Steiner), first files
+# lean-join, 2026-12-17T20:36Z: The simplex as a chain complex and the orientals as a functor (Steiner, 3.8), first build
 GroupApproximation.StrictCat.Basic Simpson.DirCx.cat Simpson.DirCx.nonUnital Simpson.DirCx.IsAtom.unique Simpson.DirCx.Incl.nuMap_atom Simpson.DirCx.Incl.nuMap_trans
+GroupApproximation.StrictCat.Simplex Simpson.DirCx.simplexOn_good Simpson.DirCx.simplexIncl_trans
+GroupApproximation.StrictCat.Orientals Simpson.orientals Simpson.top_hasDim

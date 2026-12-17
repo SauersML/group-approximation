@@ -140,7 +140,7 @@ theorem exists_statClose_of_weakIn [Countable G] {ι : Type*} [Countable ι] [Is
     have h1 := real_event_eq (μ := μ) (W := W₁) (P := pattern D)
       (fun p _ => meas_pattern hμ.measurable hD p) (q := fun _ => True)
       (fun _ _ _ => rfl)
-    rw [Finset.filter_true_of_mem fun _ _ => trivial] at h1
+    rw [Finset.filter_true] at h1
     have h2 : μ.real (Set.univ : Set X) = 1 := probReal_univ
     exact h1.symm.trans h2
   have hNle : ν.real N ≤ n * ((n + 1) * η) := by
@@ -175,7 +175,7 @@ theorem exists_statClose_of_weakIn [Countable G] {ι : Type*} [Countable ι] [Is
         obtain ⟨i, h3, h4, h5⟩ := h
         refine h5 ((hx' _ h3).symm.trans ?_)
         have h6 := hx _ h4
-        have h7 : pattern D (u • x) (1, i) ↔ pattern D x (u, i) := by
+        have h7 : pattern D (u • x) ((1 : G), i) ↔ pattern D x (u, i) := by
           change D ((1 : G) • u • x) i ↔ D (u • x) i
           rw [one_smul]
         exact h7.symm.trans h6
