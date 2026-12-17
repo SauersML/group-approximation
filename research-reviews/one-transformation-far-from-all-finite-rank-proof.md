@@ -2,7 +2,7 @@ VERDICT: correct
 REVIEWER: a967ab9caa2a52ec1
 PROVER: wiki-infinite
 
-*Added by the author. The changes A, B and C that the reader asks for were made on the claim page after the reading. The proof differs from the text that was read in one constant: in the proof of Lemma 1, part 3, the bound `σ_j/4 + 2τ_j` for the points left out is now the weaker bound `σ_j/4 + 4τ_j` (two places), which allows for rounding at the two ends. The author made this change while the reader was at work, and the reader has not seen it. The hashes below are those of the texts that were read.*
+*Added by the author. This is the final review; it replaces an unfinished draft that landed first. The proof on main has the hash named here. The claim page differs from the text that was read in one sentence, the one on transitivity, which the reader asked to change.*
 
 # Review: one-transformation-far-from-all-finite-rank
 

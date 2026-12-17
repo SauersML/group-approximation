@@ -29,13 +29,12 @@ In the proof for one odometer the sizes of its tiles were built into `T`. This i
 
 ## What was known
 
-C. Correia and S. Petrakos ([arXiv:2609.24820](https://arxiv.org/abs/2609.24820)) show that all transformations of rank one are orbit equivalent to each other with every integrability below `L^1`. So for `φ(t) = o(t)` any two transformations of rank one are `φ`-integrably orbit equivalent, and the theorem says that `T` is `φ`-integrably orbit equivalent to none of them, however slow `φ` is. (We do not speak of classes: it is not known whether `φ`-integrable orbit equivalence is transitive.)
+C. Correia and S. Petrakos ([arXiv:2609.24820](https://arxiv.org/abs/2609.24820)) show that all transformations of rank one are orbit equivalent to each other with every integrability below `L^1`. So for `φ(t) = o(t)` any two transformations of rank one are `φ`-integrably orbit equivalent, and the theorem says that `T` is `φ`-integrably orbit equivalent to none of them, however slow `φ` is. (We do not speak of classes: `φ`-integrable orbit equivalence is not an equivalence relation a priori, as Correia notes in [arXiv:2504.02021](https://arxiv.org/abs/2504.02021).)
 
 **What was searched so far.** The searches named in `no-quantitative-dye-theorem`. For this stronger form the reader made one web search and found nothing earlier. MathSciNet and zbMATH were not searched.
 
 ## What is not claimed
 
 - `T` depends on `φ`.
-- The proof uses the integrability of both cocycles. Whether one of them is enough is open for us.
 - The proof uses the integrability of both cocycles. Whether one of them is enough is open for us.
 - Nothing is said about odometers of other groups. For a countable family of odometers of one residually finite amenable group the same `T` could be built; this is not written.
