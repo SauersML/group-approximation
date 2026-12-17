@@ -13,7 +13,9 @@ import GroupApproximation.BieriCentre.FPGroup
 * `stab_fp`: the stabilizer of a cell is of type `FP_n` for all `n`, if all groups `Tri P T` are;
   the proof shows that it is isomorphic to one of them.
 * `exists_reps`: the cells whose tops have at most `r` breakpoints form finitely many orbits.
-* `gam_diag_fp`: so `Gam P F Ω S S` is `FP_n` for all `n`, if all groups `Tri P T` are.
+* `gam_diag_fp`: let `F` and `Ω` have marked partitions with the properties `Marks`, and let `S` be
+  a finite subset of `Ω`. Then `Gam P F Ω S S` is of type `FP_n` for all `n`, if all groups
+  `Tri P T` are.
 -/
 
 set_option autoImplicit false

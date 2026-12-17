@@ -10,8 +10,9 @@ import GroupApproximation.BieriCentre.Position
 An order reversing involution `ρ` of `ι` that is compatible with `F` and `Ω` exchanges rows and
 columns: `(g, g*) ↦ (ρ g* ρ, ρ g ρ)`. So `gam_step` can be used on both sides.
 
-* `gam_fp`: if `Gam P F Ω S S` is of type `FP_n` for all finite `S ⊆ Ω` and all `n`, then so is
-  `Gam P F Ω C Q` for all finite `C, Q ⊆ Ω`.
+* `gam_fp`: let `F` and `Ω` have the properties `Nice` and a mirror `ρ`. If `Gam P F Ω S S` is of
+  type `FP_n` for all finite `S ⊆ Ω` and all `n`, then so is `Gam P F Ω C Q` for all finite
+  `C, Q ⊆ Ω`.
 -/
 
 set_option autoImplicit false
