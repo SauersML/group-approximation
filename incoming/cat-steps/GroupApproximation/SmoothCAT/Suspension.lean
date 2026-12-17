@@ -104,7 +104,7 @@ theorem exists_isSuspension (L : Type) [MetricSpace L] [ne : Nonempty L] (hL : �
     ∃ (S : Type) (_ : MetricSpace S) (rad : S → ℝ) (dir : S → L), IsSuspension True rad dir := by
   obtain ⟨ξ₀⟩ := ne
   have sn : ∀ p : SuspPt L ξ₀, 0 ≤ sin p.rad := fun p => sin_nonneg_of_nonneg_of_le_pi p.mem.1 p.mem.2
-  refine ⟨SuspPt L ξ₀,
+  let i : MetricSpace (SuspPt L ξ₀) :=
     { dist := fun p q => sphLaw p.rad q.rad (dist p.dir q.dir)
       dist_self := fun p => by
         show sphLaw p.rad p.rad (dist p.dir p.dir) = 0
@@ -123,7 +123,8 @@ theorem exists_isSuspension (L : Type) [MetricSpace L] [ne : Nonempty L] (hL : �
         refine SuspPt.ext e1 ?_
         by_cases s0 : sin p.rad = 0
         · exact (p.pole s0).trans (q.pole (by rw [← e1]; exact s0)).symm
-        · exact dist_eq_zero.1 (e2 s0) }, SuspPt.rad, SuspPt.dir, ?_⟩
+        · exact dist_eq_zero.1 (e2 s0) }
+  refine ⟨SuspPt L ξ₀, i, SuspPt.rad, SuspPt.dir, ?_⟩
   exact
     { rad_mem := fun p => p.mem
       full_of := fun _ _ => trivial

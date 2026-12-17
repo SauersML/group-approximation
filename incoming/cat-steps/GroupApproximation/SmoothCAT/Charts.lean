@@ -232,8 +232,8 @@ theorem IsChart.exists_shift (h : IsChart D m k U v pr C) {u : V} (hu : C * ‖u
   refine ⟨g, fun x hx => ?_⟩
   obtain ⟨ε, e0, s⟩ := Metric.isOpen_iff.1 h.image _ ⟨x, hx, rfl⟩
   have d0 : 0 < ε / 2 / C := div_pos (half_pos e0) p1
-  have near : ∀ᶠ y in 𝓝 x, y ∈ U ∧ dist y x < ε / 2 / C :=
-    (h.isOpen.mem_nhds hx : ∀ᶠ y in 𝓝 x, y ∈ U).and (ball_mem_nhds x d0)
+  have nU : ∀ᶠ y in 𝓝 x, y ∈ U := h.isOpen.mem_nhds hx
+  have near : ∀ᶠ y in 𝓝 x, y ∈ U ∧ dist y x < ε / 2 / C := nU.and (ball_mem_nhds x d0)
   refine ⟨ε / 2, half_pos e0, near.mono fun y hy t t0 t1 => ?_⟩
   have k1 : C * dist y x < ε / 2 := by
     have := (lt_div_iff₀ p1).1 hy.2

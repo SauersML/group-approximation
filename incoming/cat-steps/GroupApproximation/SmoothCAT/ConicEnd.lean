@@ -306,7 +306,7 @@ theorem boundaryOfSteps : BoundaryOfSteps := by
     intro n
     have lt : (n : ℝ) * R < ((n : ℝ) + 1) * R := mul_lt_mul_of_pos_right (lt_add_one _) R0
     have fin := (hC (((n : ℝ) + 1) * R) ne).image fun z => dist z o
-    obtain ⟨s, hs, hs'⟩ := ((Ioo_infinite lt).diff fin).nonempty
+    obtain ⟨s, hs, hs'⟩ := ((Ioo_infinite lt).sdiff fin).nonempty
     exact ⟨s, hs.1, hs.2, fun z hz e =>
       hs' ⟨z, ⟨hz, mem_closedBall.2 (e.trans_le hs.2.le)⟩, e⟩⟩
   choose r r1 r2 r3 using regular

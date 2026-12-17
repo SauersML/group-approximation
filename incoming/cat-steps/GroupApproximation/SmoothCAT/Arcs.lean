@@ -247,7 +247,7 @@ theorem arcsMeet_of_end (e0 : 0 < e) (W0 : 0 ≤ W) (t0 : 0 ≤ t) (t1 : t ≤ 1
     (le' : s' (-W) ≤ s (-W)) (h : OnArc (arcOpp s) (arcOpp s') W (-arcT s' W e (t * arcLen s' s W e))
       (-arcH W e (t * arcLen s' s W e)))
     (hω : arcH W e (t * arcLen s' s W e) = W ∨ arcH W e (t * arcLen s' s W e) = -W) : ArcsMeet s' s W e t := by
-  obtain ⟨t', -, -, k1, k2⟩ := arc_surj e0 W0 (neg_le_neg le') h
+  obtain ⟨t', -, -, k1, k2⟩ := arc_surj (s' := arcOpp s) (s := arcOpp s') e0 W0 (neg_le_neg le') h
   suffices q : (1 - t) * arcLen (arcOpp s) (arcOpp s') W e = t' * arcLen (arcOpp s) (arcOpp s') W e by
     exact ⟨by rw [q, k2, neg_neg], by rw [q, k1, neg_neg]⟩
   have g := (onArc_pos e0 W0 le t0 t1).2

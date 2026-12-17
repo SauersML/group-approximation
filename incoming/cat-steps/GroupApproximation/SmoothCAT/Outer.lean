@@ -253,7 +253,7 @@ theorem isGood_outer (h : IsRadial o R c) (hM : IsMoves M) (κ0 : 0 < κ) (Λ0 :
     have j1 : ∀ j : ℕ, ((j + 1 : ℕ) : ℝ) * τ = j * τ + τ := fun j => by
       push_cast
       ring
-    obtain ⟨χ, hχ⟩ : ∃ χ : ℕ → Y → ℝ, χ = fun j x => min (φ2 x) (φ' x + j * τ) := ⟨_, rfl⟩
+    obtain ⟨χ, hχ⟩ : ∃ χ : ℕ → Y → ℝ, χ = fun (j : ℕ) x => min (φ2 x) (φ' x + j * τ) := ⟨_, rfl⟩
     have χe : ∀ j x, χ j x = min (φ2 x) (φ' x + j * τ) := fun j x => by rw [hχ]
     have χl : ∀ j x, φ' x ≤ χ j x := fun j x => by
       rw [χe]
