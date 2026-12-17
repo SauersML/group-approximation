@@ -19,27 +19,22 @@ subgroups `H, K`,
   of the share of points (of the dimension) that is not fixed by all generators of `H`. For other `H` take the supremum over the finitely
   generated subgroups of `H`.
 - (b) Every group has a noise, with `c = 1/2`, namely `n(H) = 1 - 1/|H|`, where `1/|H| = 0` for infinite `H`.
+- (c) Every group has a noise with `c = 1`, namely `n(1) = 0` and `n(H) = 1` for all other `H`.
 
-**Argument for (a).** Fix models with a separation constant `c` and take limits along an ultrafilter. A word of fixed length in the generators
-of `H` agrees with its model outside a share `o(1)`. So a point fixed by the generators is fixed by the word, up to a share `o(1)`; hence `n(H)`
-does not depend on the generators, and rule 2 holds. Conjugation by the model of `g` moves the fixed set of `H` onto that of `gHg^-1`, up to
-`o(1)`; this is rule 1. For rule 3 let `H, K` be finitely generated and `L` a finitely generated subgroup of the intersection. Then
-`Fix(<H,K>)` is the intersection of `Fix(H)` and `Fix(K)`, and `Fix(L)` contains both up to `o(1)`. Counting a union of sets, or the
-dimension of a sum of spaces, gives `n(<H,K>) + n(L) <= n(H) + n(K)`. Take the supremum over `L`, then over the finitely generated subgroups of
-`H` and `K`. Rule 4 is the separation.
+The proof is the route `gem-quiet-zone-rules-hold-in-every-group-pf`.
 
-**Argument for (b).** Rules 1, 2 and 4 are clear. Rule 3 says `1/|H| + 1/|K| <= 1/|H n K| + 1/|<H,K>|`. If one of the two subgroups contains the
-other, both sides are equal. If not, the intersection has index at least 2 in both, so each term on the left is at most half of
-`1/|H n K|`.
+**Where (b) and (c) come from.** For finite `H` the number `1/|H|` is the von Neumann dimension of the `H`-invariant vectors in `l^2(G)`, and for
+infinite `H` there are no such vectors except 0. So (b) is the regular representation of `G`: infinite matrices with a trace. For countable `G`
+the noise in (c) comes from a free action of `G` on a probability space. So a fifth rule that excludes a group must use that the number of
+points, or the dimension, is finite.
 
 **What it does not say.** It says nothing about proofs that use more than these rules, for example that the number of points is finite. It
 says nothing about unitary models with the normalized Hilbert--Schmidt distance: there a matrix close to 1 may fix no vector, and (a) has no
 such form.
 
-**Status.** Both arguments are written out above. There is no route and no written review yet.
-
 ## Attempts
 - The hope was a pattern of conjugate subgroups for which rules 1 to 3 force `n = 0`, against rule 4. By (b) no group has such a pattern.
-- What would revive it: a fifth rule that holds in all finite models and that `1 - 1/|H|` breaks in some group. None is known to us.
+- What would revive it: a fifth rule that holds in all finite models and that both `1 - 1/|H|` and the noise in (c) break in some group. None is
+  known to us.
 - Related wall for ranks in characteristic zero: `c-linear-sofic-iff-bounded-dimension-large-characteristic`, item 3.
 - Related inequality for rank functions on matrices over a ring: `sylvester-rank-functions-are-submodular-on-stacked-rows`.
