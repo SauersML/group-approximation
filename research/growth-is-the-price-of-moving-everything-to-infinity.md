@@ -48,4 +48,6 @@ We found no earlier answer to Tsirelson's question, and the theorem for other gr
 
 **What stays open.** Is there, for every group with `d >= 2`, an invariant one-ended spanning forest with `D` in `L^p` for all `p < 1 - 1/d`? For `Z^d` yes, as said above; the flows of part 2 need not follow a forest. And what does it cost to move cycles of higher dimension to infinity?
 
+**Lean.** Part 1 is proved in Lean, with the three usual axioms and nothing else assumed: for stationary flows and for actions that preserve a probability measure (`GroupApproximation/StationaryFlow/`). The Lean theorem starts from the bound `|B(n)| <= C n^d`. That a virtually nilpotent group satisfies it is not proved there, except for `Z^2`. So the answer to Tsirelson's question, no if it is asked for all edges, is complete in Lean. Part 2 is not in Lean.
+
 **Status.** Proved in `growth-is-the-price-of-moving-everything-to-infinity-proof`. An AI reader redid both parts by hand and found no gap. No human expert has read it.
