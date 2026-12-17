@@ -3,7 +3,8 @@ version: "v0.4"
 
 project:
   name: >-
-    Cyclic subgroups of free groups that are measure free factors: a question of Bridson, Tweedale and Wilton
+    Every maximal cyclic subgroup of a countable free group is a measure free factor: a question of Bridson,
+    Tweedale and Wilton
   description: >-
     A subgroup of a countable group is a measure free factor, in the sense of D. Gaboriau, if for some
     essentially free action of the group that preserves a probability measure the orbit relation of the group
@@ -11,8 +12,8 @@ project:
     2005 M. R. Bridson, M. Tweedale and H. Wilton asked whether each maximal cyclic subgroup of a free group
     is a measure free factor (arXiv:math/0511275, last page), and D. Gaboriau asked for all measure free
     factors of the free group with two generators (arXiv:math/0503181, Question 3.9). The first theorem
-    answers the first question: yes, for every free group of finite rank. The second theorem answers the
-    second question for cyclic subgroups, in every countable free group: a nontrivial element generates a
+    answers the first question: yes, in every countable free group. The second theorem answers the
+    second question for cyclic subgroups: in every countable free group, a nontrivial element generates a
     measure free factor exactly if it is not a proper power. This was known for several families of words
     (Gaboriau 2005; Alonso 2012; Conley, Gaboriau, Marks and Tucker-Drob 2021), and that proper powers do not
     generate measure free factors is a remark of Gaboriau. The idea of the proof: cut the orbits of the
@@ -43,7 +44,7 @@ sources:
     note: >-
       The written proof is in the public repository SauersML/group-approximation, file
       research/maximal-cyclic-subgroups-are-measure-free-factors-pf.md. It was first committed there on 16
-      December 2026 at 16:48 UTC (commit ca3e510cc). The proof formalized here follows the same plan, with
+      December 2026 at 16:48 UTC. The proof formalized here follows the same plan, with
       four changes: free products of relations are treated by linear algebra and not by trees, the element
       need not be cyclically reduced, the random intervals come from 2-adic integers and not from a renewal
       process, and no ergodicity is used. The converse for proper powers is Gaboriau's remark; the proof of
@@ -197,9 +198,10 @@ fidelity:
     Gaboriau calls an action free if almost every point has trivial stabilizer; this is written out here.
     The second condition for free products in that paper speaks of almost every cycle; here it is stated for almost every
     point and every cycle through it whose first step is in the first relation, which is the same because
-    the classes are countable. The probability space lies in the same universe as the group. The free group
-    in the first theorem has finite rank, and the trivial group and the integers are included. The second
-    theorem is stated for every countable free group, not only for two generators.
+    the classes are countable. The probability space lies in the same universe as the group. Bridson,
+    Tweedale and Wilton do not say which rank the free group has; the first theorem is for every countable
+    free group, the trivial group and the integers included. The second theorem is stated for every countable
+    free group, not only for two generators.
 
 review:
   status: agent-reviewed
@@ -215,7 +217,7 @@ alignment:
       lean: CyclicMeasureFreeFactors.bridsonTweedaleWilton
       module: CyclicMeasureFreeFactors.Challenge
       status: proof written, not yet compiled
-      note: The answer to the question is yes, for free groups of finite rank.
+      note: The answer to the question is yes, in every countable free group. The paper does not say which rank is meant.
     - source: D. Gaboriau, arXiv:math/0503181v2, Question 3.9
       lean: CyclicMeasureFreeFactors.isMeasureFreeFactor_zpowers_iff
       module: CyclicMeasureFreeFactors.Challenge

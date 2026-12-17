@@ -24,7 +24,7 @@ AI agents, directed by Sauers, wrote the proofs and texts. No human expert has r
 | [`computable-finite-quotients`](computable-finite-quotients/README.md) | Finite quotients that no program can compute, in a product of two free groups |
 | [`contracting-conjugacy-problem`](contracting-conjugacy-problem/README.md) | A contracting group with unsolvable conjugacy problem |
 | [`contracting-group`](contracting-group/README.md) | A contracting group that is not amenable |
-| [`cyclic-measure-free-factors`](cyclic-measure-free-factors/README.md) | Cyclic subgroups of free groups that are measure free factors |
+| [`cyclic-measure-free-factors`](cyclic-measure-free-factors/README.md) | Every maximal cyclic subgroup of a countable free group is a measure free factor |
 | [`direct-square`](direct-square/README.md) | A nontrivial finitely presented group isomorphic to its direct square |
 | [`every-spectral-radius`](every-spectral-radius/README.md) | Every number above 0 and up to 1 is the spectral radius of a group |
 | [`first-order-radical-class`](first-order-radical-class/README.md) | A radical class of groups defined by one first-order sentence |

@@ -11,10 +11,9 @@ public import CyclicMeasureFreeFactors.Converse
 /-!
 # Cyclic measure free factors of free groups
 
-* `isMeasureFreeFactor_zpowers_iff`: a non-trivial element of a countable free group generates a measure
-  free factor exactly if it is not a proper power.
-* `bridsonTweedaleWilton`: each maximal cyclic subgroup of a free group of finite rank is a measure free
-  factor.
+* `isMeasureFreeFactor_zpowers`: an element `g ≠ 1` of a countable free group that is not a proper power
+  generates a measure free factor.
+* `isMeasureFreeFactor_of_subsingleton`: the trivial group is a measure free factor of itself.
 
 The action is the one of `exists_odometer`, on a 2-adic integer for every right coset of `⟨g⟩`. Its odometer
 cuts the orbits of `⟨g⟩` into intervals with levels (`Odometer.levelData`, `Odometer.ae_good`). The

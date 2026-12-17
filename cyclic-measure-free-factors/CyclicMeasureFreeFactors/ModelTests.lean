@@ -46,6 +46,20 @@ example : ¬ IsFreeProduct (Measure.dirac true) (⊤ : Setoid Bool) ⊥ ⊥ := b
   have h2 : x = !x := h1
   simp at h2
 
+/-! ## The rank of the free group in the first theorem -/
+
+/-- A free group of finite rank is countable, so the first theorem covers it. -/
+example {F : Type} [Group F] [IsFreeGroup F] [Group.FG F] (C : Subgroup F)
+    (hC : Maximal (fun D : Subgroup F => IsCyclic D) C) : IsMeasureFreeFactor C := by
+  haveI : Countable F := by
+    obtain ⟨S, hS, φ, hφ⟩ := Group.fg_iff_exists_freeGroup_hom_surjective.1 ‹Group.FG F›
+    haveI : Countable S := hS.countable.to_subtype
+    haveI : Countable (FreeGroup S) :=
+      Function.Surjective.countable (f := (FreeGroup.mk : List (S × Bool) → FreeGroup S))
+        Quot.mk_surjective
+    exact hφ.countable
+  exact bridsonTweedaleWilton C hC
+
 /-! ## Measure free factors of the free group with two generators -/
 
 /-- The free group with two generators is countable. -/

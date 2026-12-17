@@ -54,16 +54,6 @@ theorem linearCombination_eq_zero {R : Setoid X} (φ : X → k) (hφ : ∀ x y, 
     simp [hφ x y hxy]
   exact h hξ
 
-open Classical in
-/-- `[x] - [y]` lies in `diffSpan k R` only if `x` and `y` are equivalent. -/
-theorem rel_of_sub_mem_diffSpan {R : Setoid X} {x y : X}
-    (h : (single x 1 - single y 1 : X →₀ k) ∈ diffSpan k R) : R x y := by
-  have h0 := linearCombination_eq_zero (fun z => if R z y then (1 : k) else 0) (fun a b hab => by
-    have : R a y ↔ R b y := ⟨fun h => R.trans' (R.symm' hab) h, fun h => R.trans' hab h⟩
-    simp [this]) h
-  by_contra hxy
-  simp [hxy] at h0
-
 /-- The differences along a generating relation are enough. -/
 theorem diffSpan_eqvGen_le (r : X → X → Prop) (W : Submodule k (X →₀ k))
     (h : ∀ x y, r x y → (single x 1 - single y 1 : X →₀ k) ∈ W) :

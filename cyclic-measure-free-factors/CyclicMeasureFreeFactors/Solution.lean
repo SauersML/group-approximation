@@ -34,16 +34,9 @@ namespace CyclicMeasureFreeFactors
 universe u
 
 /-- **The question of Bridson, Tweedale and Wilton, answered yes.** Every maximal cyclic subgroup of
-a free group of finite rank is a measure free factor. -/
-theorem bridsonTweedaleWilton {F : Type u} [Group F] [IsFreeGroup F] [Group.FG F] (C : Subgroup F)
+a countable free group is a measure free factor. -/
+theorem bridsonTweedaleWilton {F : Type u} [Group F] [IsFreeGroup F] [Countable F] (C : Subgroup F)
     (hC : Maximal (fun D : Subgroup F => IsCyclic D) C) : IsMeasureFreeFactor C := by
-  haveI : Countable F := by
-    obtain ⟨S, hS, φ, hφ⟩ := Group.fg_iff_exists_freeGroup_hom_surjective.1 ‹Group.FG F›
-    haveI : Countable S := hS.countable.to_subtype
-    haveI : Countable (FreeGroup S) :=
-      Function.Surjective.countable (f := (FreeGroup.mk : List (S × Bool) → FreeGroup S))
-        Quot.mk_surjective
-    exact hφ.countable
   obtain ⟨g, rfl⟩ := (Subgroup.isCyclic_iff_exists_zpowers_eq C).1 hC.prop
   have hmax : ∀ h : F, g ∈ Subgroup.zpowers h → h ∈ Subgroup.zpowers g := by
     intro h hgh
