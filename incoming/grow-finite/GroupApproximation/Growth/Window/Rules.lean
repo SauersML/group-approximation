@@ -84,6 +84,14 @@ theorem jump_nonneg {R : Rings Ω I} (hR : R.Nonneg) (x y : Ω) : 0 ≤ R.jump x
   · exact hR i
   · exact le_rfl
 
+omit [Fintype I] [Fintype J] in
+/-- A mixture of two rules with nonnegative rates has nonnegative rates. -/
+theorem blend_nonneg {A : Rings Ω I} {B : Rings Ω J} (hA : A.Nonneg) (hB : B.Nonneg) {k : ℝ}
+    (h0 : 0 ≤ k) (h1 : k ≤ 1) : (A.blend B k).Nonneg := by
+  rintro (i | j)
+  · exact mul_nonneg (sub_nonneg.2 h1) (hA i)
+  · exact mul_nonneg h0 (hB j)
+
 /-- The generator on complex functions, by real and imaginary part. -/
 theorem sum_rate_complex (R : Rings Ω I) (G : Ω → ℂ) (x : Ω) :
     ∑ i, (R.rate i : ℂ) * (G (R.move i x) - G x) =

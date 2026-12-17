@@ -67,11 +67,17 @@ theorem abs_height_le (s : Steps m) (k : ℕ) : |height s k| ≤ m + 1 := by
 variable [NeZero N]
 
 /-- Inserting a path changes no height by more than `2 (m + 1)`. -/
-theorem abs_insertPath_sub_le (hN : m + 1 < N) {x : ZMod N} {s : Steps m} {h : RingHeight N}
-    (e : SameEnds (stepsAt m x h) s) (j : ZMod N) :
+theorem abs_insertPath_sub_le (x : ZMod N) (s : Steps m) (h : RingHeight N) (j : ZMod N) :
     |(insertPath x s h).1 j - h.1 j| ≤ 2 * (m + 1) := by
   have h0 : (0 : ℤ) ≤ m := Int.natCast_nonneg m
-  rw [insertPath_val hN e]
+  by_cases e : SameEnds (stepsAt m x h) s ∧ Loops.IsHeight (Loops.put x s h.1)
+  swap
+  · have e1 : insertPath x s h = h := dif_neg e
+    rw [e1, sub_self, abs_zero]
+    linarith
+  have e1 : insertPath x s h = ⟨Loops.put x s h.1, e.2⟩ := dif_pos e
+  rw [e1]
+  change |Loops.put x s h.1 j - h.1 j| ≤ 2 * ((m : ℤ) + 1)
   by_cases hj : (j - x).val < m + 1
   · have h1 := height_site (m := m) h x hj.le
     rw [Loops.add_val_sub] at h1
@@ -109,8 +115,8 @@ theorem finite_heights (D : ℤ) : {h : RingHeight N | |h.1 0| ≤ D}.Finite := 
     linarith [h3.2, h2.2]
 
 /-- A local move changes the reference function at finitely many height functions only. -/
-theorem summable_act_front (hN : m + 1 < N) {K : Matrix (Steps m) (Steps m) ℝ}
-    (hK : ∀ s t, K s t ≠ 0 → SameEnds s t) (h0 : ∀ s, ∑ t, K s t = 0) (x : ZMod N) :
+theorem summable_act_front {K : Matrix (Steps m) (Steps m) ℝ} (h0 : ∀ s, ∑ t, K s t = 0)
+    (x : ZMod N) :
     Summable fun h ↦ act K x front h := by
   have hm : (0 : ℤ) ≤ m := Int.natCast_nonneg m
   have h1 : (Function.support fun h : RingHeight N ↦ act K x front h) ⊆
@@ -122,21 +128,19 @@ theorem summable_act_front (hN : m + 1 < N) {K : Matrix (Steps m) (Steps m) ℝ}
     have key : ∀ s, K (stepsAt m x h) s * front (insertPath x s h) =
         K (stepsAt m x h) s * front h := by
       intro s
-      by_cases h4 : K (stepsAt m x h) s = 0
-      · rw [h4, zero_mul, zero_mul]
-      · have h5 := abs_le.1 (abs_insertPath_sub_le hN (hK _ _ h4) 0)
-        congr 1
-        rcases lt_abs.1 h3 with h6 | h6
-        · have h7 : 0 ≤ h.1 0 := by linarith
-          have h8 : 0 ≤ (insertPath x s h).1 0 := by linarith [h5.1]
-          exact (if_pos h8).trans (if_pos h7).symm
-        · have h7 : ¬ 0 ≤ h.1 0 := by
-            intro h9
-            linarith
-          have h8 : ¬ 0 ≤ (insertPath x s h).1 0 := by
-            intro h9
-            linarith [h5.2]
-          exact (if_neg h8).trans (if_neg h7).symm
+      have h5 := abs_le.1 (abs_insertPath_sub_le x s h 0)
+      congr 1
+      rcases lt_abs.1 h3 with h6 | h6
+      · have h7 : 0 ≤ h.1 0 := by linarith
+        have h8 : 0 ≤ (insertPath x s h).1 0 := by linarith [h5.1]
+        exact (if_pos h8).trans (if_pos h7).symm
+      · have h7 : ¬ 0 ≤ h.1 0 := by
+          intro h9
+          linarith
+        have h8 : ¬ 0 ≤ (insertPath x s h).1 0 := by
+          intro h9
+          linarith [h5.2]
+        exact (if_neg h8).trans (if_neg h7).symm
     change ∑ s, K (stepsAt m x h) s * front (insertPath x s h) = 0
     rw [Finset.sum_congr rfl fun s _ ↦ key s, ← Finset.sum_mul, h0, zero_mul]
   exact summable_of_hasFiniteSupport ((finite_heights _).subset h1)
@@ -147,7 +151,7 @@ theorem summable_act (hN : m + 1 < N) {K : Matrix (Steps m) (Steps m) ℝ}
     {G : RingHeight N → ℝ} (hG : Summable fun h ↦ G h - front h) :
     Summable fun h ↦ act K x G h := by
   have h1 := (tsum_act hN hK x (g := fun _ ↦ 1) ⟨1, fun _ ↦ le_of_eq abs_one⟩ hG).1
-  have h2 := h1.add (summable_act_front hN hK h0 x)
+  have h2 := h1.add (summable_act_front h0 x)
   refine h2.congr fun h ↦ ?_
   have e : act K x G = act K x (fun h ↦ G h - front h) + act K x front := by
     rw [← map_add]
