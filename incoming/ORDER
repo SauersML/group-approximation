@@ -6,6 +6,11 @@ rank
 treeable-*
 berg-ae
 kharl-tww
+# Read already, only the build with single imports is missing:
+ising-walls
+ising-contours
+ising-typical
+single-imports
 # The frames, on which many files stand, and the two large lanes of the Ising model:
 *-frame
 ising-spins
