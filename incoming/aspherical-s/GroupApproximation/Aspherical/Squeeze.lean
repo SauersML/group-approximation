@@ -26,19 +26,6 @@ variable {G : Type*} [Fintype G]
 
 /-! ## The new weights -/
 
-/-- A point of the boundary is not stretched. -/
-theorem stretch_of_one {x : G → ℝ} (h : ‖x‖ = 1) : stretch x = x := by
-  funext v
-  have h' : (9 / 10 : ℝ) ≤ ‖x‖ := by
-    rw [h]
-    norm_num
-  rw [stretch_apply h', h]
-  rcases le_total (x v) (4 / 5) with h1 | h1
-  · exact st_low h1
-  · have e : (5 * (1 - 4 / 5) : ℝ) = 1 := by norm_num
-    rw [st_high h1, e, div_one]
-    ring
-
 /-- The part of `K` in the boundary. -/
 def Rim (K : Set (G → ℝ)) : Set (G → ℝ) := {x | x ∈ K ∧ ‖x‖ = 1}
 
