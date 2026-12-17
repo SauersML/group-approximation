@@ -44,7 +44,7 @@ Known before was that MCS and Rokhlin maximality both imply the constant-point p
 
 1. *Rokhlin-maximal => MCS?* For a base that is a factor of a Bernoulli shift the entropy argument works. For every base it needs `seward-direct-product-relative-rokhlin-entropy-conjecture`.
 2. *Does a finite supremum give a strict automaton without a colouring?* That is: is every surjunctive group Rokhlin-maximal?
-3. *A question that can be tested without this page.* Call a group *absorbing* if `X x B = B` for some action `X` that is not a point and some Bernoulli shift `B` of finite entropy. Absorbing groups are not Rokhlin-maximal (found-object, read by ref-holes; not yet on this site). Suppose that the converse is true as well. A finite supremum is an open condition on marked groups (`rokhlin-maximality-closed-under-local-embeddings`), so then absorbing would be an open condition too. One finitely generated absorbing group that is a limit of groups that are not absorbing would refute the converse.
+3. *A question that can be tested without this page.* Call a group *absorbing* if `X x B = B` for some action `X` that is not a point and some Bernoulli shift `B` of finite entropy. Absorbing groups are not Rokhlin-maximal (`ghosts-bound-the-rokhlin-supremum`). Suppose that the converse is true as well. A finite supremum is an open condition on marked groups (`rokhlin-maximality-closed-under-local-embeddings`), so then absorbing would be an open condition too. One finitely generated absorbing group that is a limit of groups that are not absorbing would refute the converse.
 
 ## Credit and search
 
