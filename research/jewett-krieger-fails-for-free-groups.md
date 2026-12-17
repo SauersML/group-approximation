@@ -10,7 +10,7 @@ All groups are countable and all actions preserve a probability measure on a sta
 
 `Σ_{s ∈ S} ||sf − f||² ≥ c ||f||²`  for all `f ∈ L²(X)` with `∫ f = 0`.
 
-For the group `Z` every ergodic action has a uniquely ergodic model (Jewett and Krieger, 1970). The same holds for all free ergodic actions of amenable groups (A. Rosenthal, unpublished; B. Weiss, arXiv:2501.04445).
+For the group `Z` every ergodic action has a uniquely ergodic model (Jewett and Krieger, 1970). The same holds for all free ergodic actions of amenable groups (A. Rosenthal, unpublished; B. Weiss, arXiv:2501.04445). For a countable residually finite group, the translations on totally disconnected metric compactifications of the group have uniquely ergodic models that are subshifts (P. Cecchi-Bernales, M. I. Cortez and J. Gómez, arXiv:2305.09835, Theorem 1.2).
 
 **Theorem 1.** Let `G` have a subgroup of finite index that maps onto a free product of two nontrivial groups that do not both have order 2. Examples are the free groups `F_r` with `2 ≤ r ≤ ∞`, all such free products, and the fundamental groups of closed surfaces of genus at least 2.
 

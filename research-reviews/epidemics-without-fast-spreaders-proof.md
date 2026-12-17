@@ -99,5 +99,7 @@ Novelty: I did not search. Inequalities of the type "variance <= largest influen
 
 ## Names and versions on main
 
-- `epidemics-without-fast-spreaders-have-a-sharp-threshold`: sha256 `cc18b3c7226e2b645e0eb9d7037fd86869976e58cc1628a70fe0be60c150a194`
+- `epidemics-without-fast-spreaders-have-a-sharp-threshold`: sha256 `f2765d427e8329ad6d9d7f021ee4264e1150ac2fc1af4067d1838874a9775989`
 - `epidemics-without-fast-spreaders-proof`: sha256 `882e41c80b9675f2cdaa023d050dcefb222482d968829570d6617f601d7fb378`
+
+Later on 17 December 2026 the item "Third plan" under the attempts on the claim page got a link to a second draft, which nobody but its author has read, and says what is still missing. The readers have not read these lines. No statement changed.

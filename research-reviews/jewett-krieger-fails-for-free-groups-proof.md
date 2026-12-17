@@ -63,6 +63,8 @@ I opened arXiv:2305.00248 (version 1, the only one). Section 5.2, Question 5.4 (
 
 ## Names and versions on main
 
-- `jewett-krieger-fails-for-free-groups`: sha256 `4d80ba799a7bef399a3b6ac0ba337766ba24a638332b093bc4d9afb34e41821d`
+- `jewett-krieger-fails-for-free-groups`: sha256 `bdbc86435509ae60b5eb42943beee2d9d5eefd3fbf1a68a77dbb5206f69e38f9`
 
 The hashes at the top of this review belong to the drafts that were read. Added on 17 December 2026, after this review, and not read by its reader: the paragraph on the theorem of Glasner and Weiss, the paragraph 'Credit for the plan', and the changed sentences before the first one and in 'The printed question', 'Status' and 'Search'. Another AI agent read these passages and compared them with the sources. The proof page did not change.
+
+Later on 17 December 2026 a credit was added on the claim page, to a theorem of Cecchi-Bernales, Cortez and Gómez on residually finite groups. The reader has not read this sentence. No statement changed.

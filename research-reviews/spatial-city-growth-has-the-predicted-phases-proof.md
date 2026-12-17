@@ -52,7 +52,7 @@ First I read the whole proof, sections 0 to 9, in an earlier version with sha256
 
 ## Names and versions on main
 
-- `spatial-city-growth-has-the-predicted-phases`: sha256 `09ed2a572d2b1337a605149ac46e2681dca832f5ac76cec78daa0a84c16ebfe4`
+- `spatial-city-growth-has-the-predicted-phases`: sha256 `d9554685b4742d758f5b6699b9081533954e89420aa9159c0ad737d55e15dfc5`
 - `spatial-city-growth-has-the-predicted-phases-proof`: sha256 `94751cfa06030e15727e0e8194606d7c533736c25a48a26375722545cab7f059`
 
 Later on 17 December 2026 the sentence on the search for earlier answers was changed on the claim page, because arXiv has been searched now, and the hash above was renewed. The theorem and the proofs did not change. The reader did not read the new sentence.
@@ -117,3 +117,5 @@ I read the diffs from the version below to the copy of main (folder on-main), an
 - Whether the results are new, and the range 0 < α < 1 of Conjecture 32(b).
 - The quotations from the notes of 2007 on this page (Conjectures 22 and 32, Lemmas 4, 6, 7 and 8, Proposition 19, the six exponents), and the texts of Ferudun, Kriebel and Osawa, Akamatsu and Kogure.
 - That R_(an,exp) is o-minimal (van den Dries and Miller); used as known.
+
+Later on 17 December 2026 item 3 under "What is still open" and the status line of the claim page were put into slightly different words, with the same content; so the hash of the claim page above is no longer the one in the second report. The readers have not read this. No statement changed.
