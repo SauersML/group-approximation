@@ -13,6 +13,10 @@ A list, begun on 16 December 2026. These are questions that we expect not to ans
 | Do all actions of a group with property (T) have the same price, one? | three roads written down, none walked | `fpbs-kazhdan-groups-have-fixed-price-one` |
 | Is there a material that never comes to rest after one sudden cooling, although nothing drives it? | in work; a lemma says that only slow matter can do it, and five ways are written down that failed or were not finished | `restless-matter` |
 | Is taking the antiparticle twice always the same as doing nothing? (Etingof, Nikshych, Ostrik: every fusion category is pivotal) | statement and literature only; no road was tried | `every-fusion-category-is-pivotal` |
+| Must a random number whose law is unchanged by doubling and by tripling be completely random, or one of finitely many fractions? (Furstenberg) | literature only; no road was tried. A counterexample was claimed on 13 December 2026, and we have not checked it | `furstenberg-times-two-times-three-measures` |
+| Does every finite world of particles whose size is a whole number come from finite groups? (Etingof, Nikshych, Ostrik) | statement and literature only; nobody works on it here | `weakly-integral-is-weakly-group-theoretical` |
+| Is a topological field theory known completely by its value at a point? (Baez, Dolan, Lurie) | preprints and outlines exist, no proof that is generally accepted; a plan for the statement in Lean | `cobordism-hypothesis` |
+| The Farrell-Jones conjecture for all groups | a table of what is known; no road to the full conjecture was tried | `farrell-jones-conjecture-for-all-groups` |
 | Is there one good notion of a horizon for every infinite group? | open. An argument that the answer is no, already for one group, is written down and has no second reader yet | `every-group-has-one-horizon` |
 | Is there a quantum system with local rules whose energy no finite system comes close to? | begun; nothing written yet | |
 | Simpson's conjecture in its general form | begun; nothing written yet | |
