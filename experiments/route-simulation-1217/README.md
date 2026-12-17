@@ -5,6 +5,7 @@
 * In the direct test of the estimate behind the upper bound, the relative neighbourhood graph is about 3.5 standard errors away from a plain 2/5. For the Gabriel graph the test decides nothing. A 2/5 with a slowly fading correction is not excluded for either network.
 * The fitted powers are about 0.30 for the length and 0.65 for the straying, at distances up to about 2400. Both are below the 1/3 and 2/3 of the theorem, outside our own forecast, and also not the 0.40 and 0.70 of 2019.
 * One of the signs that we had named beforehand as speaking against the theorem has occurred. So a reader who had not seen the proof before read all of it: no error was found, and no step that these results contradict.
+* A second program, which shares no code with the first, gives the same values within the standard errors.
 * A second test and a run at larger distances follow. Their forecasts and rules are at the end of this page.
 
 Everything from here on is in the order in which it was written; later parts say so.
@@ -95,6 +96,22 @@ Two runs of `run.sh now`. The start from a line is complete (400, 100 and 40 map
 **One of the signs named above has occurred.** For large `b` the mean square divided by `b` grows with `n` at fixed `b` by more than three standard errors (Gabriel graph: 4, 5 and 8 standard errors at `b = 64, 128, 256`; relative neighbourhood graph: 4 at `b = 256`). As announced, the proof is being read again. The bound itself is not violated: the values stay below the one at `b = 1`. Our explanation, found only after the result: for `b` near `n^(2/3)` the quotient has to fall, so `n` should be compared at fixed `b/n^(2/3)`. The first run is not precise enough for that: from `n = 4096` to `n = 16384` at `b/n^(2/3) = 0.40` the quotient changes by the factor 1.01 +- 0.07 for the Gabriel graph and 0.88 +- 0.06 for the relative neighbourhood graph, where 2/5 and 7/10 would give 1.14. The mean square also contains a part that does not grow with `b` (about 0.54 and 1.54, estimated from `b = 16` and `b = 32`); with it one expects 1.08 and 1.10 for 2/5, and 0.95 and 0.96 for 1/3. So such a growth is excluded for the second network only, by about 3.5 standard errors; the Gabriel graph decides nothing. The second test below is made for this comparison.
 
 **Corrections (after the result).** In the control, 1/3 and 2/3 with a correction factor `1 + b r^(-1/3)` or `1 + b r^(-2/3)` fit at least as well as a pure power with a free exponent, for the largest distance clearly better. With `r^(-2/3)` the value 2/5 for the length is excluded. With `r^(-1/3)` it is not: `r^(2/5) (1 + 3.3 r^(-1/3))` fits the Gabriel graph about as well. Which of the two corrections is right for these networks is not proved.
+
+## Second program: result (17 December, afternoon)
+`second.py` shares no code with `routes.cpp` and takes triangulation and shortest routes from SciPy. The values of `routes.cpp` were on this page before it ran.
+
+| network, `r` | maps, second and first program | standard deviation of the length | largest distance |
+|---|---|---|---|
+| Gabriel, 24 | 2000, 200 | 0.519 +- 0.008 and 0.537 +- 0.032 | 1.87 and 1.90 |
+| Gabriel, 54 | 2000, 400 | 0.631 +- 0.010 and 0.600 +- 0.021 | 3.06 and 3.03 |
+| Gabriel, 230 | 1000, 400 | 0.964 +- 0.023 and 0.951 +- 0.033 | 7.39 and 7.54 |
+| Gabriel, 965 | 300, 200 | 1.41 +- 0.06 and 1.57 +- 0.07 | 18.6 and 19.0 |
+| relative neighbourhood, 24 | 2000, 200 | 1.15 +- 0.02 and 1.24 +- 0.06 | 2.70 and 2.73 |
+| relative neighbourhood, 54 | 2000, 400 | 1.36 +- 0.02 and 1.34 +- 0.04 | 4.31 and 4.27 |
+| relative neighbourhood, 230 | 1000, 400 | 2.00 +- 0.04 and 2.12 +- 0.08 | 10.4 and 10.8 |
+| relative neighbourhood, 965 | 300, 200 | 3.09 +- 0.11 and 3.24 +- 0.16 | 26.8 and 26.5 |
+
+With the mean length and the start from a line (`n = 1024`, `b = 1` to `64`) these are 38 comparisons. None differs by more than two standard errors of both programs together; the largest difference is 1.8. No limit for this had been fixed beforehand. So a fault in one of the programs does not explain our values, as far as this comparison can see: one standard error of both together is 4 to 6 per cent for the standard deviation and 2 to 3 per cent for the largest distance. It says nothing about distances above 965, and it does not decide between 1/3 and 2/5. The disagreement with 2019 stays unexplained. All values, also for the Delaunay triangulation, are in [`results/second.txt`](results/second.txt).
 
 ## Second test, written before its run
 **What.** Start from a line, program `routes.cpp` unchanged, new maps with numbers from 100000 on. `E(b,n)` is the mean of `(V(y+b) - V(y))^2`, and `G(b,n) = (E(b,n) - E(b/2,n)) / (b/2)`. In `G` a part of `E` that does not grow with `b` cancels (a reader's suggestion). Since `8^(2/3) = 4`, the pairs `(b,n)` and `(4b,8n)` have exactly the same `b/n^(2/3)`. We measure `R = G(4b,8n) / G(b,n)` for

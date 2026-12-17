@@ -1,0 +1,31 @@
+Output of second.py, "7 24 2000 54 2000 230 1000 965 300" and "7 line 1024 100"
+
+delaunay  r=24 maps=2000 mean/r 1.05360  sd 0.2804 (0.0046)  largest distance 1.436 (0.011), at most 3.4 of 37
+gabriel   r=24 maps=2000 mean/r 1.10857  sd 0.5185 (0.0079)  largest distance 1.871 (0.014), at most 4.2 of 37
+rng       r=24 maps=2000 mean/r 1.26636  sd 1.1501 (0.0194)  largest distance 2.697 (0.021), at most 7.0 of 37
+delaunay  r=54 maps=2000 mean/r 1.04837  sd 0.3419 (0.0052)  largest distance 2.303 (0.019), at most 6.0 of 49
+gabriel   r=54 maps=2000 mean/r 1.09847  sd 0.6313 (0.0096)  largest distance 3.059 (0.024), at most 6.9 of 49
+rng       r=54 maps=2000 mean/r 1.24286  sd 1.3563 (0.0224)  largest distance 4.312 (0.033), at most 10.4 of 49
+delaunay  r=230 maps=1000 mean/r 1.04313  sd 0.4963 (0.0112)  largest distance 5.603 (0.061), at most 12.2 of 96
+gabriel   r=230 maps=1000 mean/r 1.08872  sd 0.9644 (0.0231)  largest distance 7.385 (0.079), at most 15.3 of 96
+rng       r=230 maps=1000 mean/r 1.21996  sd 1.9988 (0.0416)  largest distance 10.409 (0.119), at most 25.1 of 96
+delaunay  r=965 maps=300 mean/r 1.04080  sd 0.8101 (0.0365)  largest distance 14.417 (0.286), at most 30.6 of 216
+gabriel   r=965 maps=300 mean/r 1.08451  sd 1.4064 (0.0609)  largest distance 18.595 (0.398), at most 44.0 of 216
+rng       r=965 maps=300 mean/r 1.21093  sd 3.0881 (0.1141)  largest distance 26.793 (0.571), at most 56.4 of 216
+delaunay  line n=1024 maps=100  b=1: 0.3765 (0.0039)  b=2: 0.2183 (0.0022)  b=4: 0.1269 (0.0010)  b=8: 0.0793 (0.0008)  b=16: 0.0537 (0.0009)  b=32: 0.0364 (0.0009)  b=64: 0.0210 (0.0007)
+gabriel   line n=1024 maps=100  b=1: 0.5094 (0.0046)  b=2: 0.3242 (0.0029)  b=4: 0.2089 (0.0019)  b=8: 0.1468 (0.0018)  b=16: 0.1091 (0.0021)  b=32: 0.0828 (0.0023)  b=64: 0.0544 (0.0023)
+rng       line n=1024 maps=100  b=1: 1.1060 (0.0117)  b=2: 0.8259 (0.0092)  b=4: 0.5898 (0.0066)  b=8: 0.4474 (0.0065)  b=16: 0.3595 (0.0077)  b=32: 0.2927 (0.0096)  b=64: 0.2203 (0.0102)
+
+Comparison: second.py / routes.cpp; z is the difference divided by the standard error of both together
+
+gabriel  r=  24  maps 2000 and  200 | sd 0.5185 (0.0079) / 0.5373 (0.0321) z -0.6 | mean/r 1.10857 / 1.10860 z -0.0 | distance 1.871 / 1.896 z -0.5
+rng      r=  24  maps 2000 and  200 | sd 1.1501 (0.0194) / 1.2433 (0.0647) z -1.4 | mean/r 1.26636 / 1.26874 z -0.6 | distance 2.697 / 2.733 z -0.5
+gabriel  r=  54  maps 2000 and  400 | sd 0.6313 (0.0096) / 0.6000 (0.0209) z +1.4 | mean/r 1.09847 / 1.09791 z +0.9 | distance 3.059 / 3.028 z +0.5
+rng      r=  54  maps 2000 and  400 | sd 1.3563 (0.0224) / 1.3427 (0.0438) z +0.3 | mean/r 1.24286 / 1.24177 z +0.8 | distance 4.312 / 4.265 z +0.6
+gabriel  r= 230  maps 1000 and  400 | sd 0.9644 (0.0231) / 0.9506 (0.0331) z +0.3 | mean/r 1.08872 / 1.08885 z -0.5 | distance 7.385 / 7.537 z -1.0
+rng      r= 230  maps 1000 and  400 | sd 1.9988 (0.0416) / 2.1245 (0.0849) z -1.3 | mean/r 1.21996 / 1.21957 z +0.7 | distance 10.409 / 10.784 z -1.6
+gabriel  r= 965  maps  300 and  200 | sd 1.4064 (0.0609) / 1.5735 (0.0706) z -1.8 | mean/r 1.08451 / 1.08448 z +0.2 | distance 18.595 / 19.019 z -0.7
+rng      r= 965  maps  300 and  200 | sd 3.0881 (0.1141) / 3.2362 (0.1589) z -0.8 | mean/r 1.21093 / 1.21079 z +0.5 | distance 26.793 / 26.476 z +0.4
+gabriel  line n=1024: z +0.6 +1.1 +0.8 +0.5 +0.1 +0.5 +0.5
+rng      line n=1024: z -0.3 -0.5 +0.1 -0.4 -0.1 +0.1 +0.6
+38 comparisons (not independent), largest |z| 1.8, above 2: 0, mean square 0.58

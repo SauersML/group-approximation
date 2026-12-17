@@ -204,7 +204,7 @@ I checked the new Section 7 before I saw in NOTES.md that ref-counting had accep
 
 ## Names and versions on main
 
-- `shortest-routes-in-proximity-networks-have-kpz-exponents`: sha256 `976b366d88feac3a00d39d020706e995226437829db7c9f058e202cd4767e5fe`
+- `shortest-routes-in-proximity-networks-have-kpz-exponents`: sha256 `4fc6ef204245efd48d01c968dc844c6ede81ef8f253715d5e3c94044f561c7e6`
 - `shortest-routes-in-proximity-networks-have-kpz-proof`: sha256 `0fad83d8cdd861cff024f33323b28f1a83ad391852c127373b8a91c83486f027`
 
 Later on 17 December 2026 one credit on the claim page was made exact: the draft `separating.tex` of others proves its lower bound under an extra condition, a strictly favourable crossing on one fixed scale. Only this changed. The readers have not read the new sentence. No statement and no proof here changed.
@@ -216,6 +216,8 @@ Later again on 17 December 2026: seven lines of the proof page (117, 145, 201, 4
 Later again on 17 December 2026: the note on the published simulation on the claim page now gives the first results of our own simulation (about 0.30 and 0.65, below 1/3 and 2/3 and outside our forecast) and says that the proof is being read again. The statement and the proof page are unchanged. The readers have not read the new note. ref-fresh-routes confirmed line 439 of the proof page only as a local change and has not refereed the rest of Proposition 7.1.
 
 Later again on 17 December 2026: after the third full reading, reported below, the proof page got Section 8 of chapter 4 (two vertices at distance exactly `r`), two sentences on this case in the Main Theorem and its proof, small clarifications in seven lines, and an up-to-date note at the top. The claim page states this case too, names the networks that are not covered, and says what the third reading found.
+
+Later again on 17 December 2026: one sentence on the claim page now says that a second program gives the same simulated values. The statement and the proof page are unchanged. The readers have not read this sentence.
 
 # The third reader: the whole proof, read anew
 
