@@ -1,6 +1,0 @@
-# dye-finite, 2026-12-16 22:06: No quantitative Dye theorem: the transformation with types exists and is ergodic
-GroupApproximation.Dye.Counting NoQuantitativeDye.mul_card_label_le
-GroupApproximation.Dye.Numbers NoQuantitativeDye.exists_speeds
-GroupApproximation.Dye.Equidistribution NoQuantitativeDye.TypeModel.measureReal_typ_eq
-GroupApproximation.Dye.Ergodic NoQuantitativeDye.TypeModel.ergodic
-GroupApproximation.Dye.Construct NoQuantitativeDye.exists_typeModel
