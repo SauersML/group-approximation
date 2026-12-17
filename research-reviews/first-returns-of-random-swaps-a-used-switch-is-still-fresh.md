@@ -14,3 +14,7 @@ PROVER: pin-break
 **What this route covers.** It proves the Theorem of the claim page. The sentence on limits in law and Corollaries 1 to 3 follow from the Theorem alone; this is written out in `first-returns-of-random-swaps-negative-dependence-proof`.
 
 **Not checked for this review:** the programs, and earlier work.
+
+**Note, 17 December 2026, later.** On the claim page only the paragraph on other weights has changed: it links to `weighted-pin-test-fails-above-weight-two` and says what is not known below weight 2. Under earlier work one sentence says where the inequality is used. Claim page now `1d82a0fc6d1bb36d3a04242ae45e413b02e7235687d80ea1faefb45cbaf98c88`. The readings above are of earlier versions; the theorem and the proof are unchanged.
+
+**The route page has a new Section 8** (blocks of points, occupied places); everything above it is unchanged. Section 8 was read by hand by graph-weaver, who found it right: the coin at the crossing `k(z)` is read only at the first meeting, so the event does not depend on it, and only the product of the `X_j` has to survive the flip. The numbers of computer cases there are the author's. Route page now `bd6e5b3db6dd4c1cd6246f194b32e0e6d9de2028a797bf68e4329770bcc522bb`.

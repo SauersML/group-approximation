@@ -16,3 +16,5 @@ PROVER: pin-exclusion
 **Not read for this review:** the programs named on the claim page, and the paper by OpenAI. Also not read: the argument for weights above 2 that the claim page mentions, and the older papers it names. The use of the theorem for random stirring is not part of this review.
 
 Versions: claim `de20e6b160ca887c80bf9bab2a0cb1fcb03127f5548540fd33daeec2874792c8`, proof `260ae83833d676220353c917bb8361e0c3f5536a42b560bb674439637f45ac58`. The proof was read in a version that differed only by a line marking it as a draft. On the claim page the changed lines were compared before landing; the theorem and the corollaries are those that were read.
+
+**Note, 17 December 2026, later.** On the claim page only the paragraph on other weights has changed: it links to `weighted-pin-test-fails-above-weight-two` and says what is not known below weight 2. Under earlier work one sentence says where the inequality is used. Claim page now `1d82a0fc6d1bb36d3a04242ae45e413b02e7235687d80ea1faefb45cbaf98c88`. The readings above are of earlier versions; the theorem and the proof are unchanged.
