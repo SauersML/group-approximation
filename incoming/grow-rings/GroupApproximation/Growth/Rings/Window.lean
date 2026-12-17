@@ -61,7 +61,7 @@ theorem sum_perm_eq {n b : ℕ} (P Q : Fin n → Prop) [DecidablePred P] [Decida
       rw [e, Equiv.apply_symm_apply, Equiv.symm_apply_apply, ← hβ, Equiv.apply_symm_apply,
         hα] at h2
       exact h2
-  simp only [h]
+  exact if_congr h rfl rfl
 
 namespace Front
 

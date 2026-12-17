@@ -71,7 +71,7 @@ variable {K : Type*} [NormedDivisionRing K] [StarRing K] [InnerProductSpace ℝ 
 /-- A motion after the chart is smooth. -/
 theorem contDiff_val_smul_chart (g : hypGroup K n) :
     ContDiff ℝ 1 fun z : V K n => ((g • chart z : Hyp K n) : V K n) :=
-  ((contDiffOn_frac g).of_le (by simp)).comp_contDiff contDiff_val_chart
+  ((contDiffOn_frac_ball g).of_le (by simp)).comp_contDiff contDiff_val_chart
     fun z => mem_ball_zero_iff.2 (chart z : Hyp K n).norm_lt
 
 theorem chart_symm_eq (p : Hyp K n) :

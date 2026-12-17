@@ -97,7 +97,9 @@ theorem exists_isTwisted {Γ G Ω : Type u} [Group Γ] [Countable Γ] [Group G] 
         ∂μ.map (orbitMap Γ) = m Y := by
       rw [hκ.lintegral_eq hp (measurable_count hm h.measY), ← suspend_apply hm h.measY,
         suspend_comap hD hDm h.mp]
-    have h3 := ae_lt_top (measurable_count hm h.measY).lintegral_kernel (by rw [h2]; exact h.finY)
+    have h3 : ∀ᵐ b ∂μ.map (orbitMap Γ), ∫⁻ x : X, ∑' c : Γ,
+        Y.indicator (1 : Ω → ℝ≥0∞) (((1 : Γ), c) • (x : Ω)) ∂κ b < ∞ :=
+      ae_lt_top (measurable_count hm h.measY).lintegral_kernel (by rw [h2]; exact h.finY)
     filter_upwards [h3] with b hb
     rw [h1]
     exact hb
@@ -114,6 +116,7 @@ theorem exists_isTwisted {Γ G Ω : Type u} [Group Γ] [Countable Γ] [Group G] 
     isCoupling_suspend hD hm hDm (hg b hb).1 h.measY h.domY (hg b hb).2.2.ne
   let T₀ : Set X := orbitMap Γ ⁻¹' Nᶜ
   let θ : Kernel X X := κ.comap (orbitMap Γ) hp
+  haveI : IsFiniteKernel θ := inferInstanceAs (IsFiniteKernel (κ.comap (orbitMap Γ) hp))
   -- the choice
   obtain ⟨L, c, hL, hc, hLP, hcc⟩ := exists_measurable_choice (G := G) θ (T₀ := T₀) (hp hNm.compl)
     (fun t f => IsTwisted ι hD (κ (orbitMap Γ t)) f)
@@ -138,9 +141,8 @@ theorem exists_isTwisted {Γ G Ω : Type u} [Group Γ] [Countable Γ] [Group G] 
     rw [orbitMap_smul]
     exact hx
   have hci : ∀ γ : Γ, ∀ᵐ x ∂μ, c (γ • x) = c x := fun γ => hT₀.mono fun x hx =>
-    hcc _ (hTs γ x hx) _ hx (by
-      change κ (orbitMap Γ (γ • x)) = κ (orbitMap Γ x)
-      rw [orbitMap_smul]) fun f => by rw [orbitMap_smul]
+    hcc _ (hTs γ x hx) _ hx (congrArg (fun b => κ b) (orbitMap_smul γ x)) fun f =>
+      iff_of_eq (congrArg (fun b => IsTwisted ι hD (κ b) f) (orbitMap_smul γ x))
   -- the code as a function of the component
   obtain ⟨g, hgm, hgc⟩ := exists_factor (fun γ => (hμ γ).measurable) hc hci 0
   have hsol : ∀ᵐ b ∂μ.map (orbitMap Γ), IsTwisted ι hD (κ b) fun x => L (g b, x) := by
@@ -148,8 +150,9 @@ theorem exists_isTwisted {Γ G Ω : Type u} [Group Γ] [Countable Γ] [Group G] 
       (F := fun z => L (g z.1, z.2))
       (hL.comp ((hgm.comp measurable_fst).prodMk measurable_snd)))).2 ?_
     filter_upwards [hT₀, hgc] with x h1 h2
-    rw [h2]
-    exact hLP x h1
+    have h3 : IsTwisted ι hD (κ (orbitMap Γ x)) fun y => L (c x, y) := hLP x h1
+    rw [← h2] at h3
+    exact h3
   have hf : Measurable fun x : X => L (c x, x) := hL.comp (hc.prodMk measurable_id)
   refine ⟨fun x => L (c x, x), hf, fun a => ?_⟩
   have hBad : MeasurableSet {x : X | L (c (a • x), a • x) =
@@ -158,12 +161,12 @@ theorem exists_isTwisted {Γ G Ω : Type u} [Group Γ] [Countable Γ] [Group G] 
       ((measurable_const.mul hf).mul (measurable_shift hD hm hDm a))
   refine ae_iff.2 (hκ.measure_eq_zero hp hBad.compl ?_)
   filter_upwards [hsol, hκ.ae_fibre hp hgm, hκ.ae hp hgc, hκ.ae hp (hci a)] with b e1 e2 e3 e4
-  refine ae_iff.1 ?_
-  filter_upwards [e1 a, e2, e3, e4] with x u1 u2 u3 u4
-  have u1' : L (g b, a • x) =
-    ι a * L (g b, x) * (ι (toDom hD ((a, (1 : Γ)) • (x : Ω))))⁻¹ := u1
-  rw [u4, ← u3, u2]
-  exact u1'
+  have h1 : ∀ᵐ x ∂κ b, L (c (a • x), a • x) =
+      ι a * L (c x, x) * (ι (toDom hD ((a, (1 : Γ)) • (x : Ω))))⁻¹ := by
+    filter_upwards [e1 a, e2, e3, e4] with x u1 u2 u3 u4
+    rw [u4, ← u3, u2]
+    exact u1
+  exact ae_iff.1 h1
 
 /-- **Couplings that are not ergodic.** -/
 theorem couplingsTaut_of_ergodic {Γ G : Type u} [Group Γ] [Countable Γ] [Group G]
@@ -178,8 +181,7 @@ theorem couplingsTaut_of_ergodic {Γ G : Type u} [Group Γ] [Countable Γ] [Grou
   obtain ⟨Φ, hΦ, hΦe⟩ := (MeasurableEmbedding.subtype_coe hS).exists_measurable_extend
     h1.measurable fun _ => ⟨1⟩
   refine ⟨Φ, hΦ, fun g k => ?_⟩
-  have h2 := h1.equivariant g k
-  rw [ae_iff, comap_subtype_coe_apply hS] at h2
+  have h2 := (comap_subtype_coe_apply hS m _).symm.trans (ae_iff.1 (h1.equivariant g k))
   rw [ae_iff]
   refine measure_mono_null (fun ω hω => ?_) (measure_union_null h2 hSc)
   by_cases hωS : ω ∈ S

@@ -160,7 +160,7 @@ theorem isOpen_iff_hdist (s : Set (Hyp K n)) :
     refine isOpen_iff_mem_nhds.2 fun x hx => ?_
     obtain ⟨ε, hε, hs⟩ := h x hx
     have hc : Continuous fun y : Hyp K n => hdist x y :=
-      (continuous_hdist (K := K) (n := n)).comp (f := fun y => (x, y))
+      (continuous_hdist (K := K) (n := n)).comp' (f := fun y => (x, y))
         (continuous_const.prodMk continuous_id)
     have ho : {y | hdist x y < ε} ∈ nhds x :=
       (isOpen_lt hc continuous_const).mem_nhds (by simpa [hdist_self] using hε)

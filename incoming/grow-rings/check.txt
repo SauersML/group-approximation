@@ -1,4 +1,4 @@
-# grow-rings, 2026-12-17T20:12Z: Growth: the semigroup of finitely many Poisson clocks, and the growth rule in a box: order, adjoint, growth classes
+# grow-rings, 2026-12-17T20:47Z: Growth: the semigroup of finitely many Poisson clocks, and the growth rule in a box: order, adjoint, growth classes
 GroupApproximation.Growth.Rings.Semigroup GroupApproximation.Growth.Rings.hasSum_semi GroupApproximation.Growth.Rings.semi_add GroupApproximation.Growth.Rings.hasDerivAt_semi GroupApproximation.Growth.Rings.gen_semi
 GroupApproximation.Growth.Rings.Order GroupApproximation.Growth.Rings.hasSum_weight GroupApproximation.Growth.Rings.semi_mono GroupApproximation.Growth.Rings.semi_symm
 GroupApproximation.Growth.Rings.Adjoint GroupApproximation.Growth.Rings.IsAdjoint.kernel GroupApproximation.Growth.Rings.IsAdjoint.pairing GroupApproximation.Growth.Rings.IsAdjoint.sum_semi

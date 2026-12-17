@@ -1,6 +1,7 @@
 import GroupApproximation.Growth.Frame.Statement
 import GroupApproximation.Growth.Line.Continuation
 import GroupApproximation.Growth.Line.Powers
+import GroupApproximation.Growth.Line.States
 
 /-!
 # A process on the line: the derivative of its means
@@ -24,16 +25,8 @@ namespace GroupApproximation.Growth.Line
 
 universe u
 
-theorem measurable_height (x : ℤ) : Measurable fun h : Front ↦ h x :=
-  (measurable_pi_apply x).comp measurable_subtype_coe
-
-/-- A function of finitely many heights is measurable, because these have countably many values. -/
-theorem Sees.measurable {S : Finset ℤ} {F : Front → ℝ} (hF : Sees S F) : Measurable F := by
-  have h1 : F.FactorsThrough fun (h : Front) (x : S) ↦ h x := fun h g e ↦
-    hF h g fun x hx ↦ congrFun e ⟨x, hx⟩
-  obtain ⟨e, he⟩ := (Function.factorsThrough_iff F).1 h1
-  rw [he]
-  exact (measurable_of_countable e).comp (measurable_pi_lambda _ fun x ↦ measurable_height x)
+theorem Sees.measurable {S : Finset ℤ} {F : Front → ℝ} (hF : Sees S F) : Measurable F :=
+  measurable_of_sites hF
 
 /-- The times `(⌊r * (n + 1)⌋₊ + 1) / (n + 1)` tend to `r` from the right. -/
 theorem tendsto_grid (t : ℝ≥0) :
@@ -156,7 +149,7 @@ theorem measurable_path (hX : GrowsFrom P m c k h₀ X) {S : Finset ℤ} {F : Fr
     exact hF _ _ hs
   exact tendsto_const_nhds.congr' (((tendsto_grid z.1.toNNReal).eventually h4).mono fun _ hn ↦ hn.symm)
 
-theorem measurable_past (hX : GrowsFrom P m c k h₀ X) (L : List ((Front → ℝ) × ℝ≥0))
+theorem measurable_past (hX : ∀ t, Measurable (X t)) (L : List ((Front → ℝ) × ℝ≥0))
     (hL : ∀ g ∈ L, FewSites g.1) : Measurable (past X L) := by
   induction L with
   | nil =>
@@ -167,7 +160,7 @@ theorem measurable_past (hX : GrowsFrom P m c k h₀ X) (L : List ((Front → �
     obtain ⟨_, S, hS⟩ := hL g List.mem_cons_self
     have h1 : past X (g :: L) = fun ω ↦ g.1 (X g.2 ω) * past X L ω := funext fun ω ↦ past_cons X g L ω
     rw [h1]
-    exact ((Sees.measurable hS).comp (hX.measurable _)).mul
+    exact ((Sees.measurable hS).comp (hX _)).mul
       (ih fun g' hg' ↦ hL g' (List.mem_cons_of_mem _ hg'))
 
 /-- The mean of the past times a function of the heights at time `t`. -/
@@ -195,7 +188,7 @@ theorem mean_sub (hX : GrowsFrom P m c k h₀ X) {L : List ((Front → ℝ) × �
   have := hX.prob
   obtain ⟨⟨C, hC⟩, S, hS⟩ := hG
   obtain ⟨⟨C', hC'⟩, S', hS'⟩ := hG'
-  have hZ := measurable_past hX L fun g hg ↦ (hL g hg).1
+  have hZ := measurable_past hX.measurable L fun g hg ↦ (hL g hg).1
   have hD0 : ∀ ω : Ω, 0 ≤ D := fun ω ↦ (abs_nonneg _).trans (hD ω)
   -- the integrand on the product of chance and time
   have h1 : Integrable (Function.uncurry fun (ω : Ω) (r : ℝ) ↦

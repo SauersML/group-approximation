@@ -22,8 +22,11 @@ on `E` is written as a vector field: the field `ξ` stands for the form
 
 The three statements are proved in `GroupApproximation.Taut.Stokes.Jacobian`,
 `GroupApproximation.Taut.Stokes.Weak` and `GroupApproximation.Taut.Stokes.Constancy`.
-All of this is classical; the statements are written for the proof that the degree of a measurable
-family of locally Lipschitz maps is one integer.
+The statements are written for the proof that the degree of a measurable family of locally Lipschitz
+maps is one integer. All of this is classical. That the integral of a Jacobian determinant depends
+only on the boundary values is in C. B. Morrey, *Multiple integrals in the calculus of variations*,
+Springer, 1966. That a function with weak derivative zero on a connected open set is constant is in
+L. Schwartz, *Théorie des distributions*, Hermann, 1950.
 -/
 
 set_option autoImplicit false

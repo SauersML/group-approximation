@@ -49,6 +49,7 @@ theorem abs_ind_le (y z : Ω) : |ind y z| ≤ 1 := by
   · rw [ind_of_ne h, abs_zero]
     exact zero_le_one
 
+omit [Fintype I] in
 theorem tame_ind (R : Rings Ω I) (y : Ω) : R.Tame (ind y) :=
   tame_of_bounded (abs_ind_le y)
 
@@ -74,10 +75,12 @@ theorem hasSum_once_pow (R : Rings Ω I) (ψ : Ω → ℝ) (n : ℕ) (x : Ω) :
   have e : (R.once ^ n) ψ x =
       ∑ v : Fin n → I, ((List.ofFn v).map R.rate).prod * ψ (R.run x (List.ofFn v)) :=
     (sumLen_run R ψ n x).symm
-  rw [e]
-  refine h.congr_fun fun y ↦ ?_
-  rw [← sumLen_run, sumLen, sum_mul]
-  exact sum_congr rfl fun v _ ↦ mul_assoc _ _ _
+  have e' : (fun y ↦ (R.once ^ n) (ind y) x * ψ y) = fun y ↦ ∑ v : Fin n → I,
+      ((List.ofFn v).map R.rate).prod * (ind y (R.run x (List.ofFn v)) * ψ y) := funext fun y ↦ by
+    rw [← sumLen_run, sumLen, sum_mul]
+    exact sum_congr rfl fun v _ ↦ mul_assoc _ _ _
+  rw [e, e']
+  exact h
 
 /-! ### A clock without effect -/
 
@@ -157,7 +160,7 @@ theorem IsAdjoint.jump_withIdle (h : IsAdjoint μ R R' c) (x y : Ω) :
   by_cases hxy : x = y
   · subst hxy
     rw [ind_self, jump_self, jump_self]
-    linear_combination -(h.leave_eq x)
+    linear_combination h.leave_eq x
   · rw [ind_of_ne (Ne.symm hxy), mul_zero, zero_add]
     exact h.jump_eq x y hxy
 

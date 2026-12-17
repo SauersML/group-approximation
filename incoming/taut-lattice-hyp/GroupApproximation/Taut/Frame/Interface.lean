@@ -58,7 +58,7 @@ open scoped ChartAction in
 variable {K n} in
 /-- Barycentres are carried to barycentres. -/
 def BarEquivariant {𝓗 : Space (V K n) (Bdry K n)} (𝓑 : Barycentre 𝓗) : Prop :=
-  ∀ (g : hypGroup K n) (μ : Measure (Bdry K n)) [IsProbabilityMeasure μ] [NoAtoms μ],
+  ∀ (g : hypGroup K n) (μ : Measure (Bdry K n)) [IsProbabilityMeasure μ] [NullSingletonClass μ],
     𝓑.bar (μ.map fun b => g • b) = g • 𝓑.bar μ
 
 /-- There is a barycentre with the properties listed in `Deform.Barycentre`. -/

@@ -169,13 +169,65 @@ def Falls : Prop :=
     |a - b| ≤ 1 / 2 → 0 ≤ c₀ → 0 ≤ k₀ → c₀ ≤ c₁ → k₀ ≤ k₁ → 0 ≤ t → Rising D F → Rising D G →
       boxJ N a b (grow N m a b c₁ k₁) [(F, t)] G ≤ boxJ N a b (grow N m a b c₀ k₀) [(F, t)] G
 
+/-- **The lower half of the squeeze**, on one interval of time.  For the rule with asymmetry `c` and
+window moves at rate `k` there is a larger asymmetry `c'` such that `J` for the exclusion process
+with `c'` exceeds `J` for the rule by at most a small multiple of two variances at the ends of the
+interval: that of the forward function `V` and that of the backward function `U`.  The number `c'`
+depends on `m`, `c`, `k` and `ε` only. -/
+def LowerSqueeze : Prop :=
+  ∀ (m : ℕ) (c k ε : ℝ), 0 ≤ c → 0 ≤ k → 0 < ε → ∃ c' : ℝ, max c 1 ≤ c' ∧
+    ∀ t₀ D η : ℝ, 0 < η → ∃ N₀ : ℕ, ∀ N ≥ N₀, ∀ (a b t : ℝ) (F G : Front → ℝ),
+      |a| ≤ 1 / 4 → |b| ≤ 1 / 4 → 1 ≤ t → t ≤ t₀ → Rising D F → Rising D G →
+      let V := (grow N m a b c' 0).semi t G
+      let U := (growBack N m a b (max c 1) k).semi t F
+      boxJ N a b (grow N m a b c' 0) [(F, t)] G -
+          ε * (∑' h, boxWeight N a b h * (V h * (1 - V h)) +
+            Real.exp (cornerRate a b * t) * ∑' h, boxWeight N a b h * (U h * (1 - U h))) - η ≤
+        boxJ N a b (grow N m a b c k) [(F, t)] G
+
+/-- A function of the start with values in `[0, 1]` that goes to `0` on the side where the weight of
+the starts grows.  For `b < a` low starts are heavy, and the function increases; for `a < b` high
+starts are heavy, and it decreases.  For `a = b` there is no such function. -/
+def Cut (D a b : ℝ) (X : Front → ℝ) : Prop :=
+  b < a ∧ Rising D X ∨ a < b ∧ Rising D fun h ↦ 1 - X h
+
+/-- **Start by start.**  Take the mean of `G` at the time `t`, as a function of the start, for three
+rules: with asymmetry `c` and window moves at rate `k`, for the exclusion process with the same `c`,
+and for the exclusion process with a larger asymmetry `c'`.  The integral over all starts of the
+square of the difference of the first two is at most that of the distance of the last two, up to a
+small multiple of the mass `M` of `G`.  Both integrals carry a function `χ` of the start.  So if two
+exclusion processes have nearly the same means from most starts, then the rule with window moves has
+these means too, from most starts.
+
+`χ` and `G` go to `0` on the side where the weight grows.  Without `χ` the integral on the right
+would run over far too many starts: that it is small would not follow from convergence for fixed
+starts.  The number `c'` depends on `m`, `c`, `k` and `ε` only. -/
+def StartByStart : Prop :=
+  ∀ (m : ℕ) (c k ε : ℝ), 0 ≤ c → 0 ≤ k → 0 < ε → ∃ c' : ℝ, c ≤ c' ∧
+    ∀ t₀ D η : ℝ, 0 < η → ∃ N₀ : ℕ, ∀ N ≥ N₀, ∀ (a b t M : ℝ) (χ G : Front → ℝ),
+      |a| ≤ 1 / 4 → |b| ≤ 1 / 4 → 1 ≤ t → t ≤ t₀ → 0 ≤ M → Cut D a b χ → Cut D a b G →
+      ∑' h, ENNReal.ofReal (boxWeight N a b h * G h) ≤ ENNReal.ofReal M →
+      ∑' h, boxWeight N a b h * (χ h *
+          ((grow N m a b c 0).semi t G h - (grow N m a b c k).semi t G h) ^ 2) ≤
+        ∑' h, boxWeight N a b h * (χ h *
+          |(grow N m a b c 0).semi t G h - (grow N m a b c' 0).semi t G h|) +
+        ε * (Real.exp (cornerRate a b * t) * M) + η
+
 /-- **The rule in which minima rise and nothing else happens fluctuates least**, up to the constant
-`4`: in equilibrium at slope `0`, in every box, at every time, among all `m`, `c` and `k`. -/
+`4`: in equilibrium at slope `0`, in every box, at every time, among all `m`, `c` and `k`.
+
+The principle behind it is known: if two monotone processes have the same invariant law and their
+generators are ordered on pairs of increasing functions, then so are the correlations at all times.
+For reversible kernels on finite ordered sets this is Proposition 2.4 of J. A. Fill and J. Kahn,
+arXiv:1109.6075.  Here it is applied to height functions, in the order of the heights. -/
 def LeastSize : Prop :=
   ∀ (N m : ℕ) (c k T : ℝ), 0 < N → 0 ≤ c → 0 ≤ k → 0 ≤ T →
     boxSize N (grow N m 0 0 0 0) T - 4 ≤ boxSize N (grow N m 0 0 c k) T
 
-/-- The lower bound for the totally asymmetric exclusion process in equilibrium at density `1/2`. -/
+/-- The lower bound for the totally asymmetric exclusion process in equilibrium at density `1/2`.
+This is a known theorem: it follows from the limit law of P. L. Ferrari and H. Spohn,
+arXiv:math-ph/0504041, Theorem 1.2, and M. Balázs, E. Cator and T. Seppäläinen,
+arXiv:math/0603306, Theorem 2.1, have the bound for the variance by couplings. -/
 def TasepFromBelow : Prop :=
   ∃ κ : ℝ, 0 < κ ∧ ∃ T₀ : ℝ, ∀ T ≥ T₀, ∃ N₀ : ℕ, ∀ N ≥ N₀, ∀ m : ℕ,
     κ * T ^ (1 / 3 : ℝ) ≤ boxSize N (grow N m 0 0 0 0) T

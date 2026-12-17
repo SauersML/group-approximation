@@ -49,7 +49,7 @@ structure Space (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Me
   h : ℝ
   h_pos : 0 < h
   prob : ∀ y, IsProbabilityMeasure (ν y)
-  noAtoms : ∀ y, NoAtoms (ν y)
+  noAtoms : ∀ y, NullSingletonClass (ν y)
   ac : ∀ y z, ν y ≪ ν z
   L_cont : Continuous fun y => (L y : Lin E)
   L_det : ∀ y, 0 < (L y : Lin E).det
@@ -106,15 +106,15 @@ structure Barycentre (𝓗 : Space E B) where
     ⟪H μ q v, w⟫ = ∫ b, ⟪𝓗.u b q, v⟫ * ⟪𝓗.u b q, w⟫ ∂μ
   /-- `H` is positive with trace 1, without atoms its largest eigenvalue is smaller than 1, and
   `K ≥ I - H` by the first half of (0.1) -/
-  pair : ∀ (μ : Measure B) [IsProbabilityMeasure μ] [NoAtoms μ] q, BarycentrePair (H μ q) (K μ q)
+  pair : ∀ (μ : Measure B) [IsProbabilityMeasure μ] [NullSingletonClass μ] q, BarycentrePair (H μ q) (K μ q)
   /-- the trace of the Hessian of a Busemann function is the volume entropy -/
   K_trace : ∀ (μ : Measure B) [IsProbabilityMeasure μ] q,
     LinearMap.trace ℝ _ (K μ q : E →ₗ[ℝ] E) = 𝓗.h
   /-- smooth dependence of the barycentre of the mixed measures -/
-  smooth : ∀ Ψ : B → B, Measurable Ψ → (∀ y, NoAtoms ((𝓗.ν y).map Ψ)) →
+  smooth : ∀ Ψ : B → B, Measurable Ψ → (∀ y, NullSingletonClass ((𝓗.ν y).map Ψ)) →
     ContDiff ℝ 1 fun p => bar (mix 𝓗 Ψ p)
   /-- (2.1) for the mixed measures, for a change of the two points -/
-  deriv : ∀ Ψ : B → B, Measurable Ψ → (∀ y, NoAtoms ((𝓗.ν y).map Ψ)) →
+  deriv : ∀ Ψ : B → B, Measurable Ψ → (∀ y, NullSingletonClass ((𝓗.ν y).map Ψ)) →
     ∀ (p : ℝ × E × E) (v v' w : E),
     ⟪K (mix 𝓗 Ψ p) (bar (mix 𝓗 Ψ p)) (𝓗.L (bar (mix 𝓗 Ψ p))
       (fderiv ℝ (fun p => bar (mix 𝓗 Ψ p)) p (0, v, v'))), w⟫ =
@@ -123,7 +123,7 @@ structure Barycentre (𝓗 : Space E B) where
     Real.sin p.1 ^ 2 * (𝓗.h * ∫ b, ⟪𝓗.u (Ψ b) (bar (mix 𝓗 Ψ p)), w⟫ *
       ⟪𝓗.u b p.2.2, 𝓗.L p.2.2 v'⟫ ∂𝓗.ν p.2.2)
   /-- Lemma 3 for the natural map `y ↦ bar (Ψ_* ν_y)` -/
-  jac : ∀ Ψ : B → B, Measurable Ψ → (∀ y, NoAtoms ((𝓗.ν y).map Ψ)) → ∀ y,
+  jac : ∀ Ψ : B → B, Measurable Ψ → (∀ y, NullSingletonClass ((𝓗.ν y).map Ψ)) → ∀ y,
     |(frameDeriv 𝓗.L (fun y => bar ((𝓗.ν y).map Ψ)) y).det| ≤ 1 ∧
       (|(frameDeriv 𝓗.L (fun y => bar ((𝓗.ν y).map Ψ)) y).det| = 1 →
         ∀ v, ‖frameDeriv 𝓗.L (fun y => bar ((𝓗.ν y).map Ψ)) y v‖ = ‖v‖)
@@ -137,7 +137,7 @@ structure IsometricAction [FiniteDimensional ℝ E] [BorelSpace E] (𝓗 : Space
   measurable_boundary : ∀ g : Γ, Measurable fun b : B => g • b
   ν_smul : ∀ (g : Γ) y, 𝓗.ν (g • y) = (𝓗.ν y).map fun b => g • b
   measurePreserving : ∀ g : Γ, MeasurePreserving (fun y : E => g • y) 𝓗.vol 𝓗.vol
-  bar_smul : ∀ (g : Γ) (μ : Measure B) [IsProbabilityMeasure μ] [NoAtoms μ],
+  bar_smul : ∀ (g : Γ) (μ : Measure B) [IsProbabilityMeasure μ] [NullSingletonClass μ],
     𝓑.bar (μ.map fun b => g • b) = g • 𝓑.bar μ
 
 /-- A map `Q` of `(Ω × V, ρ₁)` to `(Ω × V, ρ₂)` over `Ω`, with signed Jacobian `J`, has degree `d`:
