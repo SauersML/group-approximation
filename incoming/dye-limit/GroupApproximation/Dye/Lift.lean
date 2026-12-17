@@ -211,7 +211,9 @@ theorem liftFun_of_notMem {y : Y} (hy : y ∉ good σ R T π) (g : G) : liftFun 
 theorem liftFun_one (hfree : ∀ (x : X) (n : ℤ), (R.toEquiv ^ n) x = x → n = 0) (y : Y) :
     liftFun σ R T π 1 y = y := by
   by_cases hy : y ∈ good σ R T π
-  · have h : expo σ R 1 (π y) = 0 := expo_eq hfree hy.2 (by rw [map_one, zpow_zero]; rfl)
+  · have h0 : σ 1 (π y) = (R.toEquiv ^ (0 : ℤ)) (π y) := by
+      rw [map_one, Equiv.Perm.one_apply, zpow_zero, Equiv.Perm.one_apply]
+    have h : expo σ R 1 (π y) = 0 := expo_eq hfree hy.2 h0
     rw [liftFun_of_mem hy, h, zpow_zero, Equiv.Perm.one_apply]
   · exact liftFun_of_notMem hy 1
 
@@ -269,9 +271,7 @@ theorem ae_mem_good (horb : ∀ᵐ x ∂μ, x ∈ sameOrbit σ R) (hT : MeasureP
   filter_upwards [h0, h0'] with y h1 h2
   refine ⟨fun n ↦ ?_, h2⟩
   induction n with
-  | zero =>
-    rw [zpow_zero, zpow_zero]
-    rfl
+  | zero => rw [zpow_zero, zpow_zero, Equiv.Perm.one_apply, Equiv.Perm.one_apply]
   | succ k ih => rw [zpow_succ_apply, zpow_succ_apply, h1, ih]
   | pred k ih =>
     apply R.injective
@@ -368,7 +368,8 @@ theorem tailEquivalent_lift (horb : ∀ᵐ x ∂μ, x ∈ sameOrbit σ R) (hT : 
     refine (measure_mono_ae ?_).trans ((hπ.measure_preimage_le _).trans hn)
     filter_upwards [hgood] with y hy hfar
     intro d hd
-    exact hfar d (lift_eq hfree hy hd)
+    have h : σ a (π y) = (R.toEquiv ^ d.toAdd) (π y) := hd
+    exact hfar d (lift_eq hfree hy h)
   · filter_upwards [h₂ b hb] with n hn
     refine (measure_mono_ae ?_).trans ((hπ.measure_preimage_le _).trans hn)
     filter_upwards [hgood] with y hy hfar

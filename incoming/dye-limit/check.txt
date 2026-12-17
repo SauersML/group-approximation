@@ -1,4 +1,4 @@
-# dye-limit, 2026-12-17 02:37: The action at the end of a tower of finite sets, products and lattices
+# dye-limit, 2026-12-17 02:41: The action at the end of a tower of finite sets, products and lattices
 GroupApproximation.Dye.FolnerTowerLimit NoQuantitativeDye.FolnerTower.hasOdometerOrbits NoQuantitativeDye.hasOdometerOrbits_of_relation
 GroupApproximation.Dye.Products NoQuantitativeDye.HasOdometerOrbits.prod NoQuantitativeDye.hasOdometerOrbits_int_pow
 GroupApproximation.Dye.Lattices NoQuantitativeDye.noRateForGroup_int_pow

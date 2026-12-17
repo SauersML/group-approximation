@@ -51,13 +51,14 @@ theorem exists_exponent {X : Type} [MeasurableSpace X] {μ : Measure X} [IsFinit
     have h3 : μ {x | ¬ ∃ d, p x d} ≤ 0 := by
       refine ge_of_tendsto h2 (h.mono fun n hn ↦ (measure_mono fun x hx ↦ ?_).trans hn)
       intro d hd
-      exact absurd ⟨d, hd⟩ hx
+      exact (hx ⟨d, hd⟩).elim
     have h4 : ∀ᵐ x ∂μ, ∃ d, p x d := ae_iff.2 (le_antisymm h3 bot_le)
     exact h4.mono fun x hx ↦ (hα x hx).1
   · refine lintegral_rateOf_lt_top w μ (fun x ↦ (α x).natAbs) ?_
     refine h.mono fun n hn ↦ (measure_mono fun x hx ↦ ?_).trans hn
     intro d hd
-    exact lt_of_lt_of_le hx ((hα x ⟨d, hd⟩).2 d hd)
+    have h2 : w n < (α x).natAbs := hx
+    exact lt_of_lt_of_le h2 ((hα x ⟨d, hd⟩).2 d hd)
 
 /-- For the powers of two transformations a tail gives back the definition of `Statement`. -/
 theorem integrablyOrbitEquivalent_of_tail {X Y : Type} [MeasurableSpace X] [MeasurableSpace Y]
@@ -71,7 +72,9 @@ theorem integrablyOrbitEquivalent_of_tail {X Y : Type} [MeasurableSpace X] [Meas
     (fun x d ↦ F (S x) = (T.toEquiv ^ d) (F x)) (by
       refine (h1 _ hone).mono fun n hn ↦ (measure_mono fun x hx ↦ ?_).trans hn
       intro d hd
-      exact lt_of_lt_of_le (hx d.toAdd hd) (natAbs_le_len d))
+      have h3 : F (S x) = (T.toEquiv ^ d.toAdd) (F x) :=
+        (congrArg F (zpow_one_apply S x)).symm.trans hd
+      exact lt_of_lt_of_le (hx d.toAdd h3) (natAbs_le_len d))
   have hTF : ∀ᵐ x ∂μ, F (G (T (F x))) = T (F x) := by
     have h := (hT.comp hF).quasiMeasurePreserving.ae hFG
     exact h
@@ -81,7 +84,8 @@ theorem integrablyOrbitEquivalent_of_tail {X Y : Type} [MeasurableSpace X] [Meas
         (measure_mono_ae ?_).trans ((hF.measure_preimage_le _).trans hn)
       filter_upwards [hGF, hTF] with x h3 h4 hx
       intro d hd
-      have h5 : G (T (F x)) = (S.toEquiv ^ d.toAdd) (G (F x)) := hd
+      have h5 : G (T (F x)) = (S.toEquiv ^ d.toAdd) (G (F x)) :=
+        (congrArg G (zpow_one_apply T (F x))).symm.trans hd
       rw [h3] at h5
       have h6 : T (F x) = F ((S.toEquiv ^ d.toAdd) x) := by rw [← h5, h4]
       exact lt_of_lt_of_le (hx d.toAdd h6) (natAbs_le_len d))
@@ -152,8 +156,9 @@ theorem noRateForGroupsWithOdometerOrbits_of_extensions (h : NoRateForExtensions
   have hRm : ∀ d, Measurable (powers odometer d) :=
     fun d ↦ (measurePreserving_powers measurePreserving_odometer d).measurable
   obtain ⟨w₁, hw₁⟩ := exists_tail_of_orbits (A := A) (μ := haar) (ρ := σ) (B := one)
-    (τ' := powers odometer) closure_one hσm hRm fun a _ ↦ horb'.mono fun x hx ↦
-      (hx.1 a).imp fun n hn ↦ hn
+    (τ' := powers odometer) closure_one hσm hRm fun a _ ↦ horb'.mono fun x hx ↦ by
+      obtain ⟨n, hn⟩ := hx.1 a
+      exact ⟨Multiplicative.ofAdd n, hn⟩
   obtain ⟨w₂, hw₂⟩ := exists_tail_of_orbits (A := one) (μ := haar) (ρ := powers odometer) (B := A)
     (τ' := σ) hA hRm hσm fun d _ ↦ horb'.mono fun x hx ↦ hx.2 d.toAdd
   have t₁ : Tail (fun n ↦ w₁ n + w₂ n) A haar σ one (powers odometer) id :=
