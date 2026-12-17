@@ -1,4 +1,3 @@
-import Mathlib.Algebra.BigOperators.Finprod
 import Mathlib.Data.Int.Interval
 import Mathlib.Data.Pi.Interval
 import Mathlib.Order.Interval.Finset.Nat

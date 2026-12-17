@@ -1,5 +1,7 @@
-# grow-variance, 2026-12-17T19:33Z: Growth: the variance of the height of an exclusion process, first files
+# grow-variance, 2026-12-17T20:26Z: Growth: the flat start, the mean height in equilibrium, and the size of the fluctuations as a value of J
 GroupApproximation.Growth.Variance.Statement GroupApproximation.Growth.Variance.varianceBound_of
-GroupApproximation.Growth.Variance.Window GroupApproximation.Growth.Variance.MinPlus.four GroupApproximation.Growth.Variance.raise_path
-GroupApproximation.Growth.Variance.Coin GroupApproximation.Growth.Variance.concaveOn_coin GroupApproximation.Growth.Variance.coin_eq_sum
-GroupApproximation.Growth.Variance.Exact GroupApproximation.Growth.Variance.whole_gen_opened
+GroupApproximation.Growth.Variance.Mix GroupApproximation.Growth.Variance.semi_mul_left GroupApproximation.Growth.Variance.semi_add_fun
+GroupApproximation.Growth.Variance.Steps GroupApproximation.Growth.steps_spread GroupApproximation.Growth.flat_step_sq
+GroupApproximation.Growth.Variance.Exchange GroupApproximation.Growth.hasSum_fronts GroupApproximation.Growth.hasSum_semi_index
+GroupApproximation.Growth.Variance.MeanHeight GroupApproximation.Growth.flat_semi GroupApproximation.Growth.flat_mean_height
+GroupApproximation.Growth.Variance.Size GroupApproximation.Growth.size_from_j

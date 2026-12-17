@@ -1,0 +1,3 @@
+# taut-axis, 2026-12-17T20:26Z: Translations, unipotent elements and rays of hyperbolic space over the reals, the complex numbers and the quaternions
+GroupApproximation.Taut.Boundary.Gauge GroupApproximation.Taut.Boundary.hasGauge_bdry
+GroupApproximation.Taut.Boundary.Axis GroupApproximation.Taut.Boundary.northSouth GroupApproximation.Taut.Boundary.rays GroupApproximation.Taut.Boundary.isPretransitive_bdry
