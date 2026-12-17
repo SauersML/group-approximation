@@ -75,6 +75,7 @@ theorem homotopic_along {f g : C(Y, X)} (H : f.Homotopy g) {y : Y} (p : Path y y
     · exact (H.apply_zero _).symm
     · change H (_, y) = H (_, p 1)
       rw [p.target]
+      rfl
   have h2 : (H.evalAt y).trans (p.map g.continuous) =
       ((c.trans d).map K.continuous).cast e0 e1 := by
     refine Path.ext (funext fun t ↦ ?_)
@@ -82,6 +83,7 @@ theorem homotopic_along {f g : C(Y, X)} (H : f.Homotopy g) {y : Y} (p : Path y y
     split_ifs with ht
     · change H (_, y) = H (_, p 0)
       rw [p.source]
+      rfl
     · exact (H.apply_one _).symm
   rw [h1, h2]
   exact h
