@@ -472,7 +472,7 @@ instance decAll (p : CertCell → Prop) [DecidablePred p] : Decidable (∀ e, p 
       | .rr b => k₉ b
       | .ab b s t => l₁ b s t
       | .tow b s x => l₂ b s x
-      | .fine x y => l₃ x y,
+      | .fine x z => l₃ x z,
       fun h => ⟨⟨fun _ => h _, fun _ _ => h _, fun _ => h _, fun _ => h _⟩,
         ⟨fun _ _ => h _, fun _ _ => h _, fun _ _ => h _, fun _ _ => h _, fun _ _ => h _⟩,
         ⟨fun _ _ => h _, fun _ _ => h _, fun _ _ => h _⟩,
