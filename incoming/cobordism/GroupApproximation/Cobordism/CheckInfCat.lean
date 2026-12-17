@@ -219,6 +219,9 @@ lemma monoidPresheaf_line {n : ℕ} (m : FinPt) (K : Fin n → SimplexCategory�
 lemma bijective_of_eq_self {S : Type u} (f : S → S) (h : ∀ x, f x = x) : Function.Bijective f :=
   ⟨fun x y e => (h x).symm.trans (e.trans (h y)), fun y => ⟨y, h y⟩⟩
 
+/-- The entry of an element of `(A¹)ᵐ`. -/
+abbrev entry {m : ℕ} (z : Fin m → Fin 1 → A) (i : Fin m) (c : Fin 1) : A := z i c
+
 variable (A)
 
 /-- **Check of `SymMonInfCat`**: every commutative monoid is a symmetric monoidal (∞,n)-category in which all
@@ -228,18 +231,18 @@ def ofMonoid (n : ℕ) : SymMonInfCat.{u} n where
   fibrant := isInjFibrant_of_unique _ fun I _ _ _ hi => hi.hom_discrete (Fin I.1.card → A)
   gamma m K := isWeakEq_of_bijective _ fun L => by
     have e : ∀ (x : Fin m → A) (i : Fin m) (c : Fin 1),
-        (show Fin m → Fin 1 → A from (gammaMap (monoidPresheaf A n) m K).app L x) i c = x i :=
+        entry ((gammaMap (monoidPresheaf A n) m K).app L x) i c = x i :=
       fun x i c => sumMap_proj i x c
     constructor
     · intro x y h
       funext i
       exact (e x i 0).symm.trans ((congrArg (fun z : Fin m → Fin 1 → A => z i 0) h).trans (e y i 0))
     · intro z
-      refine ⟨fun i => (show Fin m → Fin 1 → A from z) i 0, ?_⟩
+      refine ⟨fun i => entry z i 0, ?_⟩
       funext i
       funext c
       refine (e _ i c).trans ?_
-      exact congrArg ((show Fin m → Fin 1 → A from z) i) (Subsingleton.elim (0 : Fin 1) c)
+      exact congrArg (entry z i) (Subsingleton.elim (0 : Fin 1) c)
   segal m K i k := isWeakEq_of_bijective _ fun L => by
     constructor
     · intro x y h

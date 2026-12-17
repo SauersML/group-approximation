@@ -12,8 +12,10 @@ Aim: the exact statement of the cobordism hypothesis (framed, for every dimensio
 | `Bord.lean` | framed bordisms with cut points, the presheaf `Bord n`, the point |
 | `Statement.lean` | mapping spaces, evaluation at the point, the statement |
 | `CheckInfCat.lean` | checks: `IsWeakEq` on sets is bijectivity; every commutative monoid is an example |
+| `CheckDualizable.lean` | check: in a commutative monoid, fully dualizable means invertible |
+| `CheckBord.lean` | check: framed parabolas and lines as bordisms; for n = 1 and a commutative monoid as target the value at the point is fully dualizable |
 
-Still to come: checks for `Dualizable.lean` and for `Bord.lean`, among them the case n = 1 with values in a commutative monoid.
+The checks are meant to fail if a definition is wrong. They do not prove the hypothesis in any case: for n = 1 and commutative monoids `CheckBord.lean` has only the half that says that evaluation at the point lands in the fully dualizable objects. The other half needs the classification of framed 1-manifolds.
 
 `PLAN.md` says what exists, which definitions are used and why, whom they come from, and how large the work is.
 
