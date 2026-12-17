@@ -1,4 +1,13 @@
-**A written proof exists; nobody but its author has read it.** It belongs to the claim `sweeps-with-few-layers-gain-at-most-a-logarithm`. Notation as there. AI-written, 17 December 2026.
+---
+rg: 2
+id: sweeps-with-few-layers-gain-at-most-a-logarithm-proof
+kind: route
+title: "Random updates contain k sweeps as soon as every dependency chain of length kD has been run through; censoring compares the two"
+target: sweeps-with-few-layers-gain-at-most-a-logarithm
+requires: []
+---
+
+Notation as on the page of the claim.
 
 # Tools
 
@@ -12,13 +21,13 @@ Let `W` be the word of `k` sweeps. Its letters are the pairs `(j, v)`, `j = 1, .
 
 Let `w_1, w_2, ...` be independent uniform vertices. Define times `τ` letter by letter in the order of `W`: `τ(j, v)` is the first time after the times of all its parents at which `v` is chosen (the first time at all, if there are no parents). Since the letters with the same vertex `u` form a chain of parents, `τ(j, v)` is later than the times of all ancestors.
 
-If all `τ` are at most `T`, then the updates at the times `τ`, in the order of time, contain the letters of `W`, each once, and any two letters with equal or adjacent vertices stand in the same order as in `W`. So this word can be turned into `W` by exchanging neighbouring letters whose updates commute. It gives the same operator as `W`.
+If all `τ` are at most `T`, then the updates at the times `τ`, in the order of time, contain the letters of `W`, each once, and any two letters with equal or adjacent vertices stand in the same order as in `W`. So this word can be turned into `W` by exchanging neighbouring letters whose updates commute. Indeed, no letter with an equal or adjacent vertex stands before the first letter of `W`, so this letter can be moved to the front. Then go on with the rest. It gives the same operator as `W`.
 
 **Claim.** If `T >= 8 n ( k D log(Δ+1) + log(n/δ) )`, then all `τ` are at most `T` with probability at least `1 - δ`.
 
 *Proof.* Since `(j, v)` is an ancestor of `(k, v)`, it is enough to look at the `n` letters `(k, v)`. The first time after `max(s, s')` at which `v` is chosen is the maximum of the first such times after `s` and after `s'`. So `τ(k, v)` is the maximum, over all sequences of letters `e_1, ..., e_L = (k, v)` in which `e_1` has no parents and each `e_i` is a parent of `e_(i+1)`, of the time at which the vertices of `e_1, ..., e_L` have been chosen one after the other: wait for the first vertex, then for the second, and so on.
 
-In such a sequence, letters of the same sweep belong to different, successively adjacent vertices in increasing order, so there are at most `D` of them, and `L <= k D`. Going back from `(k, v)`, there are at most `Δ + 1` choices in each step. Counting a sequence that ends early only once, there are at most `(Δ+1)^(kD)` sequences for each `v`.
+Along such a sequence the number `j` of the sweep never falls, so the letters of one sweep stand next to each other. They belong to different vertices, each adjacent to the next, which `α` visits in this order. So there are at most `D` of them, and `L <= k D`. Going back from `(k, v)`, there are at most `Δ + 1` choices in each step. Counting a sequence that ends early only once, there are at most `(Δ+1)^(kD)` sequences for each `v`.
 
 For one sequence, the vertex waited for is chosen with probability `1/n` in each step. So the waiting is not finished at time `T` only if a binomial variable with parameters `T, 1/n` is less than `L <= k D`. As `T >= 8 n k D log 2 >= 2 n k D`, this is less than half its mean, which has probability at most `e^(-T/(8n))`. Altogether the probability that some `τ` is larger than `T` is at most `n (Δ+1)^(kD) e^(-T/(8n)) <= δ`. QED
 

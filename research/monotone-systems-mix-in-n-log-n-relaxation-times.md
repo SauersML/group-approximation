@@ -17,7 +17,7 @@ Let `μ` be a probability distribution on `{-1,1}^V`, `n = |V|`, that gives ever
 
 **The factor `n` is needed.** For the path with a field in item 5 of `ising-sweeps-gain-at-most-a-logarithm`, `t_rel(P) <= 20 n` and `t_mix(P) >= n^2/2` for large `n`.
 
-**Corollary.** For every monotone system and every order `α` of the vertices, with `P_α` the chain that redraws all spins once in this order, `n t_mix(P_α) >= (t_mix(P) - 1)/(20 n log(4n))`. So a fixed order is never faster than random updates by more than a factor of order `n log n`. The same path shows that a factor of order `n` occurs.
+**Corollary.** For every monotone system and every order `α` of the vertices, with `P_α` the chain that redraws all spins once in this order, `n t_mix(P_α) >= (t_mix(P) - 1)/(20 n log(4n))`. So a fixed order is never faster than random updates by more than a factor of order `n log n`. The same path shows that a factor of order `n` occurs. (The corollary can also be had without the theorem. Peres and Winkler remark after Theorem 3.3 of arXiv:1112.0603 that from general fixed orders to random updates their method gives the factor `n`, for the start "top state".)
 
 DERIVATION
 monotone-systems-mix-in-n-log-n-relaxation-times-proof
