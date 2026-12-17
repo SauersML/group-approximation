@@ -1,0 +1,2 @@
+# aspherical-h5, 2026-12-16 22:16: The classifying map of a space after the exchange of a conical piece
+GroupApproximation.Aspherical.ExchangeMap GroupApproximation.Aspherical.exists_lift_deformation GroupApproximation.Aspherical.isPathConnected_preimage_of_deformation GroupApproximation.Aspherical.IsConical.isPathConnected_preimage_far GroupApproximation.Aspherical.IsConical.isPathConnected_preimage_near GroupApproximation.Aspherical.IsConical.exists_classifying_exchange
