@@ -35,7 +35,7 @@ generators, where `c ^ 2 < |Y|`. This is the notion `SelfCopies`. Then:
 * `SelfCopies.not_isAmenable`: `G` is not amenable.
 
 *The proof of the first statement.* `calm_copy` needs `16 |I| c ^ 2` places, and `Y` may have fewer. So it is applied to
-copies inside copies: `l + 1` levels give `|Y| ^ (l + 1)` places for `c ^ (l + 1)` letters, and this is enough for large `l`,
+copies inside copies: `l + 1` levels give `|Y| ^ (l + 1)` places for `c ^ (l + 1)` generators, and this is enough for large `l`,
 since `c ^ 2 < |Y|`. So the generators of some copy of `G` move some point, not far from `0`, by at most half as much as the
 generators of `G` move `0`. Repeat this inside this copy, and so on. The `k`-th copy of the generators moves a point at a
 bounded distance by at most `2 ^ (-k)`, so it moves `0` by a bounded amount. If only finitely many elements did so, then two

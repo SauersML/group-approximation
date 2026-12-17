@@ -137,7 +137,7 @@ homomorphism `Φ` from the group of all functions `Y → G` to `G`. The copy at 
 `Φ (Pi.mulSingle y g)`, where `Pi.mulSingle y g` is the function with the value `g` at `y` and the value `1` elsewhere. It is
 a copy of `G`, since `Φ` is injective on these functions, and copies at different places commute, since such functions do.
 The element `Φ fun _ => s i` runs the generator `s i` in all copies at once. It is a product of at most `c` generators and
-inverses of generators, and there are more than `c ^ 2` copies. -/
+inverses of generators, and there are more than `c ^ 2` copies. The condition `1 ≤ c` excludes only the trivial case `c = 0`. -/
 structure SelfCopies {G I Y : Type*} [Group G] [Fintype Y] [DecidableEq Y] (s : I → G) (Φ : (Y → G) →* G)
     (c : ℕ) : Prop where
   not_comm : ∃ a b : G, a * b ≠ b * a
