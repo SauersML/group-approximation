@@ -2,7 +2,7 @@ import GroupApproximation.TwistedSymmetric.KleinTwist
 import GroupApproximation.TwistedSymmetric.Rigidity
 
 /-!
-# Twisted alternating and symmetric groups cannot act on finite sets
+# Actions of twisted alternating and symmetric groups on finite sets
 
 **The question.** T. Banica, J. Bichon, B. Collins, *Quantum permutation groups: a survey*, 2006,
 https://arxiv.org/abs/math/0612724, Section 15, question (2): "Consider a finite quantum group `G`
@@ -13,7 +13,7 @@ finite quantum group need not. Twist the alternating group `A_n` or the symmetri
 `n ≥ 7`, by the four-group `{1, (0 1)(2 3), (0 2)(1 3), (0 3)(1 2)}`. An action of a finite quantum
 group with the algebra `H` on `m` points is a homomorphism of Hopf algebras from `A_s(m)` to `H`.
 
-* `exists_twisted_alternatingGroup_without_actions`: every action of the twisted `A_n` on a finite
+* `exists_twisted_alternatingGroup_acting_trivially`: every action of the twisted `A_n` on a finite
   set is trivial.
 * `exists_twisted_symmetricGroup_acting_by_sign`: every action of the twisted `S_n` on a finite set
   factors through the sign.
@@ -296,11 +296,11 @@ end Symmetric
 
 /-! ### The theorems -/
 
-/-- **A finite quantum group that cannot act on any finite set.** For every `n ≥ 7` some twist of
-the alternating group `A_n` is a finite quantum group all of whose actions on finite sets are
+/-- **A finite quantum group that acts on finite sets only trivially.** For every `n ≥ 7` some twist
+of the alternating group `A_n` is a finite quantum group all of whose actions on finite sets are
 trivial. An action on `m` points is a homomorphism of Hopf algebras from `A_s(m)`; it is trivial if
 it takes every `a` to the number `ε(a)`. -/
-theorem exists_twisted_alternatingGroup_without_actions (n : ℕ) (hn : 7 ≤ n) :
+theorem exists_twisted_alternatingGroup_acting_trivially (n : ℕ) (hn : 7 ≤ n) :
     ∃ (H : Type) (_ : Ring H) (_ : StarRing H) (_ : HopfAlgebra ℂ H) (_ : StarModule ℂ H),
       IsFiniteQuantumGroup H ∧ IsTwistOf (FunctionAlgebra (alternatingGroup (Fin n))) H ∧
         ∀ (m : ℕ) (f : MagicAlgebra m →ₐc[ℂ] H) (a : MagicAlgebra m),
