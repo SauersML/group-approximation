@@ -194,8 +194,8 @@ noncomputable def model (hR : ∀ t, R t + t < R (t + 1)) : TypeModel R where
   typ_eq_win := ae_all_iff.2 fun i ↦ ae_typ_eq_win hν i
   typ_T := ae_all_iff.2 fun i ↦ ae_typ_shift hν hR i
 
-theorem model_typ_zpow (hR : ∀ t, R t + t < R (t + 1)) (i : ℕ) (a : ℤ) (y : Track) :
-    (model hν hR).typ i (((model hν hR).T.toEquiv ^ a) y) = (y.2 a i : ℕ) := by
+theorem model_typAt (hR : ∀ t, R t + t < R (t + 1)) (i : ℕ) (a : ℤ) (y : Track) :
+    (model hν hR).typAt i a y = (y.2 a i : ℕ) := by
   have h : ((shift.toEquiv ^ a) y).2 0 = y.2 a := by rw [shift_zpow_snd, zero_add]
   exact congrArg (fun k : ∀ i : ℕ, Fin (2 ^ i) ↦ (k i : ℕ)) h
 
@@ -225,9 +225,8 @@ theorem exists_typeModel {R : ℕ → ℕ} (hR : ∀ t, R t + t < R (t + 1)) :
   obtain ⟨ν, hν⟩ := Track.exists_limit R
   refine ⟨Track.model hν hR, (Track.model hν hR).ergodic hR fun m h1 h2 ↦ ?_⟩
   refine Track.measurableSpace_le m h1 fun i a ↦ ?_
-  have h3 : (fun y : Track ↦ (y.2 a i : ℕ)) = fun y : Track ↦
-      (Track.model hν hR).typ i (((Track.model hν hR).T.toEquiv ^ a) y) :=
-    funext fun y ↦ (Track.model_typ_zpow hν hR i a y).symm
+  have h3 : (fun y : Track ↦ (y.2 a i : ℕ)) = (Track.model hν hR).typAt i a :=
+    funext fun y ↦ (Track.model_typAt hν hR i a y).symm
   rw [h3]
   exact h2 i a
 

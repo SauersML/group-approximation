@@ -316,7 +316,7 @@ variable {E}
 
 /-- The counting: along a tile inside the type `k` every type of level `i` fills its share, up to
 the points from which a period leaves the tile or the block. -/
-theorem Nice.cnt_le {z : ℤ_[2]} (hz : E.Nice z) (hR : StrictMono R) {n i k l : ℕ}
+theorem Nice.cnt_le {z : ℤ_[2]} (hz : E.Nice z) {n i k l : ℕ}
     (hz0 : pos n z = 0) (hk : ∀ q < 2 ^ n, E.L (i + 1) (z + (q : ℕ)) = k) (hl : l < 2 ^ i) :
     2 ^ i * cnt (2 ^ n) (fun q ↦ E.L i (z + (q : ℕ)) = l) ≤
       2 ^ n + 2 ^ i * cnt (2 ^ n) fun q ↦ z + (q : ℤ_[2]) ∈ E.Leaves n i k := by
@@ -377,7 +377,7 @@ theorem Nice.cnt_le {z : ℤ_[2]} (hz : E.Nice z) (hR : StrictMono R) {n i k l :
       by_contra hcon
       rw [hr] at hcon
       exact hmem ⟨hk q hq', Or.inl (not_le.1 hcon).le⟩
-    have h2 := hnice.good.cnt_typ hR (i := i) hl (by
+    have h2 := hnice.good.cnt_typ (i := i) hl (by
       change pos (R (2 ^ (i + 1 + 1))) (M.π (f q)) + 2 ^ (R (2 ^ (i + 1) + M.typ (i + 1) (f q)) + i)
         ≤ 2 ^ R (2 ^ (i + 1 + 1))
       rw [hkq, ← hr]
@@ -390,14 +390,14 @@ theorem Nice.cnt_le {z : ℤ_[2]} (hz : E.Nice z) (hR : StrictMono R) {n i k l :
 
 variable (E)
 
-theorem measureReal_crowded_le (hR : StrictMono R) (n i k : ℕ) :
+theorem measureReal_crowded_le (n i k : ℕ) :
     haar.real (E.Crowded n i k) ≤ 2 ^ i * haar.real (E.Leaves n i k) := by
   refine haar_le_of_tiles n (E.measurableSet_crowded n i k) (E.measurableSet_leaves n i k)
     (by positivity) (E.ae_nice.mono fun z hz hz0 ↦ ?_)
   by_cases h : ∃ q < 2 ^ n, z + ((q : ℕ) : ℤ_[2]) ∈ E.Crowded n i k
   · obtain ⟨q, hq, hk, l, hl, hlt⟩ := h
     rw [base_add_of_base hz0 hq] at hk hlt
-    have h1 := hz.cnt_le hR hz0 hk hl
+    have h1 := hz.cnt_le hz0 hk hl
     have h2 := cnt_le (2 ^ n) fun q ↦ z + (q : ℤ_[2]) ∈ E.Crowded n i k
     have h3 : cnt (2 ^ n) (fun q ↦ z + (q : ℤ_[2]) ∈ E.Crowded n i k) ≤
         2 ^ i * cnt (2 ^ n) fun q ↦ z + (q : ℤ_[2]) ∈ E.Leaves n i k := by omega

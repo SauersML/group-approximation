@@ -6,8 +6,8 @@ import GroupApproximation.Dye.Model
 
 A `Link` is an orbit equivalence of the odometer and a transformation `T` with types, with
 measurable cocycles `α` and `β`, together with bounds for the measures of the sets where `|α|` or
-`|β|` is large.  An integrable orbit equivalence gives a link (`exists_link`); the cocycles are measurable by
-themselves, since the orbits are free.
+`|β|` is large.  An integrable orbit equivalence gives a link (`exists_link`); the
+cocycles are measurable by themselves, since the orbits are free.
 
 `Link.Nice x` says that everything that holds almost everywhere holds along the whole orbit of `x`.
 -/
@@ -207,11 +207,15 @@ structure Nice (x : ℤ_[2]) : Prop where
   good : M.Good (E.F x)
 
 theorem ae_nice : ∀ᵐ x ∂haar, E.Nice x := by
-  have h4 : ∀ᵐ x ∂haar, ∀ a : ℤ, E.F (E.move a x) = (M.T.toEquiv ^ a) (E.F x) :=
-    ae_all_iff.2 fun a ↦
-      ((measurePreserving_zpow M.T M.mp a).comp E.F_mp).quasiMeasurePreserving.ae E.F_G
-  filter_upwards [ae_add_int E.G_F, ae_add_int E.T_F, ae_add_int E.F_succ, h4,
-    E.F_mp.quasiMeasurePreserving.ae M.ae_good] with x h1 h2 h3 h4 h5
+  have h4 : ∀ a : ℤ, ∀ᵐ x ∂haar, E.F (E.move a x) = (M.T.toEquiv ^ a) (E.F x) := by
+    intro a
+    have h5 := (measurePreserving_zpow M.T M.mp a).quasiMeasurePreserving.ae E.F_G
+    have h6 := E.F_mp.quasiMeasurePreserving.ae h5
+    filter_upwards [h6] with x hx
+    exact hx
+  have h7 := E.F_mp.quasiMeasurePreserving.ae M.ae_good
+  filter_upwards [ae_add_int E.G_F, ae_add_int E.T_F, ae_add_int E.F_succ, ae_all_iff.2 h4,
+    h7] with x h1 h2 h3 h4 h5
   exact ⟨h1, h2, h3, h4, h5⟩
 
 theorem ae_nice_move : ∀ᵐ x ∂haar, ∀ a : ℤ, E.Nice (E.move a x) :=

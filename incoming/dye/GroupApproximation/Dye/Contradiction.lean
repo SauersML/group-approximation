@@ -139,7 +139,7 @@ theorem measureReal_bad_le (h : Speeds φ gap R U s D) {i : ℕ} (hi : E.C ≤ i
     intro k hk
     refine (measureReal_union_le _ _).trans (add_le_add ?_ ?_)
     · exact (E.mixed_le h (by omega) i).trans (hexp (by positivity) (by omega))
-    · refine (E.measureReal_crowded_le h.strictMono_run _ i k).trans ?_
+    · refine (E.measureReal_crowded_le _ i k).trans ?_
       refine mul_le_mul_of_nonneg_left ?_ (by positivity)
       exact (E.leaves_le h (mem_range.1 hk) (by omega)).trans (hexp (by positivity) (by omega))
   have h3 : haar.real (⋃ k ∈ range (2 ^ (i + 1)),

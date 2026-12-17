@@ -158,6 +158,7 @@ theorem Good.typ_zpow_eq {y : M.Y} (hy : M.Good y) {i d : ℕ} {a : ℤ} (ha : a
     rw [hyy] at h10
     exact h10.symm
 
+omit hR in
 /-- Along a full period inside a block every type of level `i` occurs equally often. -/
 theorem Good.cnt_typ {y : M.Y} (hy : M.Good y) {i l : ℕ} (hl : l < 2 ^ i)
     (h : pos (R (2 ^ (i + 1 + 1))) (M.π y) + 2 ^ (R (2 ^ (i + 1) + M.typ (i + 1) y) + i) ≤
