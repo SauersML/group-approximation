@@ -77,18 +77,33 @@ section Body
 
 variable {V W : Type*} [Fintype V] [Fintype W] {K : Cx V} {X : V → Cx W} {z : ℝ}
 
-theorem exists_mul_dist_le (hz : 0 < z) (d : MetricSpace (body K X)) (hd : IsBodyMetric K X z d) :
-    ∃ k > 0, ∀ x y : body K X, k * dist x y ≤ @dist _ d.toDist x y := by
+/-- The distance in the surrounding space is at most a multiple of the length of a chain. -/
+theorem exists_mul_dist_le_chain (hz : 0 < z) : ∃ k > 0, ∀ (x y : body K X) (a : ℝ),
+    Chain bodyCell (bodyLen z) x y a → k * dist x.1 y.1 ≤ a := by
   obtain ⟨k, hk, l⟩ := (isCellular_body (K := K) (X := X) hz).lower
+  exact ⟨k, hk, fun x y a q => Chain.lower hk l q⟩
+
+/-- The length of a cell is at most a multiple of the distance in the surrounding space. -/
+theorem exists_bodyLen_le (hz : 0 < z) : ∃ C > 0, ∀ x y : body K X,
+    bodyCell x y → bodyLen z x y ≤ C * dist x.1 y.1 := by
+  obtain ⟨C, hC, l⟩ := (isCellular_body (K := K) (X := X) hz).upper
+  exact ⟨C, hC, l⟩
+
+/-- The distance in the surrounding space, written `dist x.1 y.1` so that it is not confused with the one of `d`,
+is at most a multiple of the new distance. -/
+theorem exists_mul_dist_le (hz : 0 < z) (d : MetricSpace (body K X)) (hd : IsBodyMetric K X z d) :
+    ∃ k > 0, ∀ x y : body K X, k * dist x.1 y.1 ≤ @dist _ d.toDist x y := by
+  obtain ⟨k, hk, l⟩ := exists_mul_dist_le_chain (K := K) (X := X) hz
   refine ⟨k, hk, fun x y => le_of_forall_gt_imp_ge_of_dense fun a ha => ?_⟩
   obtain ⟨b, hb, q⟩ := hd.chain x y a ha
-  exact (Chain.lower hk l q).trans hb.le
+  exact (l x y b q).trans hb.le
 
 variable [DecidableEq V] [DecidableEq W] {v : V} {e : W → ℝ}
 
 /-- Points near the corner in the old metric are in the domain of the chart. -/
-theorem mem_cornerNhd {c : body K X} (hc : c.1 = cornerPt v e) {p : body K X} (h : dist c p < 1) :
+theorem mem_cornerNhd {c : body K X} (hc : c.1 = cornerPt v e) {p : body K X} (h' : dist c.1 p.1 < 1) :
     p ∈ cornerNhd K X v e := by
+  have h : dist c p < 1 := h'
   obtain ⟨h1, h2⟩ := abs_coord_le c p
   refine ⟨?_, fun j => ?_⟩
   · have k := h1 v
@@ -115,7 +130,7 @@ theorem corner_isHyperbolic (h2 : LinkMetricExists) {V W : Type} [Fintype V] [Fi
   obtain ⟨dL, l1, -, -⟩ := h2 (V ⊕ W) (vertexLink K X v) (linkGram z) (isGram_linkGram z _)
   obtain ⟨ρ₀, hρ, chart⟩ := isConeChart_corner hz he hc ξ₀ d hd dL l1
   obtain ⟨k, hk, low⟩ := exists_mul_dist_le hz d hd
-  obtain ⟨C, hC, up⟩ := (isCellular_body (K := K) (X := X) hz).upper
+  obtain ⟨C, hC, up⟩ := exists_bodyLen_le (K := K) (X := X) hz
   have m0 : 0 < min 1 (ρ₀ / C) := lt_min one_pos (div_pos hρ hC)
   have R0 : 0 < min 1 (k * min 1 (ρ₀ / C)) := lt_min one_pos (mul_pos hk m0)
   have sub : @Metric.ball _ d.toPseudoMetricSpace c (min 1 (k * min 1 (ρ₀ / C))) ⊆
@@ -124,7 +139,7 @@ theorem corner_isHyperbolic (h2 : LinkMetricExists) {V W : Type} [Fintype V] [Fi
     have p1 : @dist _ d.toDist c p < min 1 (k * min 1 (ρ₀ / C)) := by
       have p2 : @dist _ d.toDist p c < min 1 (k * min 1 (ρ₀ / C)) := hp
       rwa [@dist_comm _ d.toPseudoMetricSpace] at p2
-    have p3 : dist c p < min 1 (ρ₀ / C) :=
+    have p3 : dist c.1 p.1 < min 1 (ρ₀ / C) :=
       lt_of_mul_lt_mul_left ((low c p).trans_lt (p1.trans_le (min_le_right _ _))) hk.le
     have n := mem_cornerNhd hc (p3.trans_le (min_le_left _ _))
     refine ⟨n, (up c p (corner_star he hc n)).trans_lt ?_⟩

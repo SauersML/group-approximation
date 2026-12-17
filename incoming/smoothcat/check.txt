@@ -1,4 +1,4 @@
-# smoothcat, 2026-12-16 18:12: SmoothCAT: all parts, a theorem without hypotheses; SmoothCAT: M2, the metric on complexes of spherical simplices; SmoothCAT: the link condition (M3) and CAT(1) for all nearby Gram matrices (M6); SmoothCAT: special subdivision of a complex of dimension 3, first build; SmoothCAT: a closed Riemannian manifold is a geodesic space; the universal cover is a Hadamard space (PART 10 from its halves); SmoothCAT: links after the subdivision, the body, the thickening; SmoothCAT: the theorem of Cartan and Hadamard (PART 4); SmoothCAT: small balls of a manifold of nonpositive curvature are Hadamard spaces (PART 10A)
+# smoothcat, 2026-12-16 18:52: SmoothCAT: all parts, a theorem without hypotheses; SmoothCAT: M2, the metric on complexes of spherical simplices; SmoothCAT: the link condition (M3) and CAT(1) for all nearby Gram matrices (M6); SmoothCAT: special subdivision of a complex of dimension 3, first build; SmoothCAT: a closed Riemannian manifold is a geodesic space; the universal cover is a Hadamard space (PART 10 from its halves); SmoothCAT: links after the subdivision, the body, the thickening; SmoothCAT: the theorem of Cartan and Hadamard (PART 4); SmoothCAT: small balls of a manifold of nonpositive curvature are Hadamard spaces (PART 10A)
 GroupApproximation.SmoothCAT.Statement SmoothCAT.question_of_fullAnswer
 GroupApproximation.SmoothCAT.Assumed SmoothCAT.question_of_mainTheorem
 GroupApproximation.SmoothCAT.Hadamard SmoothCAT.IsHadamard.exists_barycentre SmoothCAT.IsHadamard.of_isCAT
@@ -48,6 +48,11 @@ GroupApproximation.SmoothCAT.Links SmoothCAT.linksAfterSubdivision
 GroupApproximation.SmoothCAT.ThickeningCone SmoothCAT.Thicken.exists_isPLHomeo_of_linear SmoothCAT.Thicken.IsSlice.injOn SmoothCAT.Thicken.IsSlice.exists_preimage
 GroupApproximation.SmoothCAT.ThickeningCircle SmoothCAT.Thicken.circle_inj SmoothCAT.Thicken.circle_surj
 GroupApproximation.SmoothCAT.Thickening SmoothCAT.thickeningExists
+GroupApproximation.SmoothCAT.FanCone SmoothCAT.Fan.exists_inverse SmoothCAT.Fan.apply_add_unit
+GroupApproximation.SmoothCAT.FanSlice SmoothCAT.Fan.isSlice
+GroupApproximation.SmoothCAT.FanJoin SmoothCAT.Fan.toE_surj SmoothCAT.Fan.toZ_surj SmoothCAT.Fan.exists_ray
+GroupApproximation.SmoothCAT.FanGlue SmoothCAT.Fan.toFan_injOn SmoothCAT.Fan.toFan_surj SmoothCAT.Fan.exists_norm_le
+GroupApproximation.SmoothCAT.FanExists SmoothCAT.fanExists
 GroupApproximation.SmoothCAT.Spherical SmoothCAT.IsHyperbolic.of_cone SmoothCAT.IsSpherical.exists_add SmoothCAT.isGeodesicSpace_of_points
 GroupApproximation.SmoothCAT.LocalConvexity SmoothCAT.max_principle SmoothCAT.SmallTriangles.convex SmoothCAT.SmallTriangles.mid_sq_le
 GroupApproximation.SmoothCAT.SphericalCone SmoothCAT.smallTriangles_cone
@@ -67,3 +72,5 @@ GroupApproximation.SmoothCAT.FormRules SmoothCAT.fderiv_form_apply SmoothCAT.fde
 GroupApproximation.SmoothCAT.ChartOfMetric SmoothCAT.chartData_chartMetric
 GroupApproximation.SmoothCAT.RiemannianLocal SmoothCAT.exists_hasExpMaps
 GroupApproximation.SmoothCAT.SmallBalls SmoothCAT.smallBallsHadamard SmoothCAT.locallyHadamard
+GroupApproximation.SmoothCAT.LevelSet SmoothCAT.exists_smooth_structure_of_level
+GroupApproximation.SmoothCAT.SmoothShift SmoothCAT.exists_smooth_structure_of_shifts

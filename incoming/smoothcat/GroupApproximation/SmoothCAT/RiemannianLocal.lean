@@ -288,9 +288,13 @@ theorem exists_radius : ∃ R > 0, ∀ x ∈ ball p R, ∃ z ∈ (extChartAt (�
     filter_upwards [extChartAt_source_mem_nhds (I := 𝓡 n) p,
       (continuousAt_extChartAt (I := 𝓡 n) p).preimage_mem_nhds (ball_mem_nhds _ H.δ_pos), hC]
       with x h1 h2 h3
-    refine ⟨h1, h2, fun v b hb => ?_⟩
-    have k := (mfderiv (𝓡 n) 𝓘(ℝ, 𝔼) (extChartAt (𝓡 n) p) x).le_of_opNorm_le h3.le v
-    exact (congrArg (fun b : 𝔼 => ‖b‖) hb).symm.le.trans k
+    -- the target is `𝔼`, with the norm of `𝔼`
+    have k : ∀ L : TangentSpace (𝓡 n) x →L[ℝ] 𝔼, ‖L‖ ≤ C →
+        ∀ (v : TangentSpace (𝓡 n) x) (b : 𝔼), L v = b → ‖b‖ ≤ C * ‖v‖ := by
+      intro L hL v b hb
+      rw [← hb]
+      exact L.le_of_opNorm_le hL v
+    exact ⟨h1, h2, k (mfderiv (𝓡 n) 𝓘(ℝ, 𝔼) (extChartAt (𝓡 n) p) x) h3.le⟩
   obtain ⟨R, R0, hR⟩ := Metric.eventually_nhds_iff_ball.1 near
   refine ⟨min R (ρ / C), lt_min R0 (div_pos H.ρ_pos C0), fun x hx => ?_⟩
   obtain ⟨h1, h2, h3⟩ := hR x (ball_subset_ball (min_le_left _ _) hx)
