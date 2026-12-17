@@ -100,6 +100,15 @@ theorem exists_ten : ∃ m : Fin 10 → PaperGroup e, (∀ i, m i * m i = 1) ∧
   rw [(Fintype.equivFinOfCardEq card_ten).symm.surjective.range_comp (paperMove e)]
   exact closure_paperMove e
 
+/-- **The ten moves of the hotel.**  There are ten of them, each undoes itself, and they generate `G`.  The move `c` that flips the
+sign is not `1`.  And the rules (1) to (4) hold with this `c`, with the first seven moves as the elements of `S`, and with the
+moves `σ` and `x`. -/
+theorem ten_moves : (Fintype.card (Seven ⊕ Extra) = 10 ∧ (∀ i, paperMove e i * paperMove e i = 1) ∧
+      Subgroup.closure (Set.range (paperMove e)) = ⊤) ∧ flipSign e ≠ 1 ∧
+    ∃ R : Rules Seven (PaperGroup e), R.c = flipSign e ∧ (∀ i, R.s i = paperMove e (.inl i)) ∧ R.σ = paperMove e (.inr .σ) ∧
+      R.x = paperMove e (.inr .x) :=
+  ⟨⟨card_ten, paperMove_sq e, closure_paperMove e⟩, flipSign_ne_one e, paperRules e, rfl, fun _ => rfl, rfl, rfl⟩
+
 end
 
 end GroupApproximation.TwoTapes.Unseen

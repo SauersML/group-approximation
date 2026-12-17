@@ -1,6 +1,5 @@
-import GroupApproximation.TwoTapes.Unseen.Copies
 import GroupApproximation.TwoTapes.Unseen.Late
-import GroupApproximation.TwoTapes.Unseen.Statement
+import GroupApproximation.TwoTapes.Unseen.Rules
 import GroupApproximation.TwoTapes.Unseen.Twice
 
 /-!
@@ -9,8 +8,7 @@ import GroupApproximation.TwoTapes.Unseen.Twice
 From the rules (1) to (4): no imitation whose errors are small in the operator norm sees `c`.  This is the theorem `worstCase`,
 the statement `WorstCase` of `Statement.lean`.
 
-* `Rules.crew`: the rules give a crew with `n` rooms, for every `n`, so that "Copies are free" applies;
-* `copyBy_carry`: `σ p` carries what runs in a room to what runs in the whole hotel;
+* `exists_check`: near the matrix of the check there is a self-adjoint unitary matrix;
 * `Rules.awayOp`: in no good enough model for the operator norm the matrix of `c` is near `-1`.  Otherwise all conditions of
   `no_twice` would hold.  The number of rooms is `n ≥ 4 K`, where `K = |S| L² + 1`, and every `s_+` is a product of at most `L`
   elements of `S`.
@@ -24,71 +22,6 @@ namespace GroupApproximation.TwoTapes.Unseen
 open Hotel Labels
 
 set_option linter.unusedSectionVars false
-
-/-! ### In the group -/
-
-section Group
-
-variable {S G : Type} [Group G]
-
-theorem copyBy_sq {σ p b : G} (hσ : σ * σ = 1) (hp : p * p = 1) (hb : b * b = 1) :
-    copyBy σ p b * copyBy σ p b = 1 := by
-  have h1 : ∀ g, σ * (σ * g) = g := fun g => by rw [← mul_assoc, hσ, one_mul]
-  have h2 : ∀ g, p * (p * g) = g := fun g => by rw [← mul_assoc, hp, one_mul]
-  have h3 : ∀ g, b * (b * g) = g := fun g => by rw [← mul_assoc, hb, one_mul]
-  simp only [copyBy, mul_assoc, h1, h2, h3, hp]
-
-/-- `σ p` carries the copy to the original. -/
-theorem copyBy_carry {σ p : G} (hσ : σ * σ = 1) (hp : p * p = 1) (b : G) : b * (σ * p) = σ * p * copyBy σ p b := by
-  have h1 : ∀ g, σ * (σ * g) = g := fun g => by rw [← mul_assoc, hσ, one_mul]
-  have h2 : ∀ g, p * (p * g) = g := fun g => by rw [← mul_assoc, hp, one_mul]
-  simp only [copyBy, mul_assoc, h1, h2]
-
-/-- Every element of `A` is a product of elements of `S`, as each of them undoes itself. -/
-theorem exists_word {s : S → G} (hs : ∀ t, s t * s t = 1) {g : G} (hg : g ∈ Subgroup.closure (Set.range s)) :
-    ∃ w : List S, g = (w.map s).prod := by
-  have hinv : ∀ w : List S, ((w.map s).prod)⁻¹ = (w.reverse.map s).prod := by
-    intro w
-    induction w with
-    | nil => exact inv_one
-    | cons t w ih =>
-      rw [List.map_cons, List.prod_cons, mul_inv_rev, ih, inv_eq_of_mul_eq_one_left (hs t), List.reverse_cons,
-        List.map_append, List.prod_append, List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, mul_one]
-  induction hg using Subgroup.closure_induction with
-  | mem x hx =>
-    obtain ⟨t, rfl⟩ := hx
-    exact ⟨[t], (mul_one (s t)).symm⟩
-  | one => exact ⟨[], rfl⟩
-  | mul x y _ _ hx hy =>
-    obtain ⟨v, rfl⟩ := hx
-    obtain ⟨w, rfl⟩ := hy
-    exact ⟨v ++ w, by rw [List.map_append, List.prod_append]⟩
-  | inv x _ hx =>
-    obtain ⟨w, rfl⟩ := hx
-    exact ⟨w.reverse, hinv w⟩
-
-/-- **The rules give a crew** with `n` rooms, for every `n`. -/
-def Rules.crew (R : Rules S G) (n : ℕ) : Crew S G n where
-  s := R.s
-  copy i t := copyBy R.σ (R.p i) (R.s t)
-  plus := R.plus
-  copy_sq i t := copyBy_sq R.σ_sq (R.p_sq i) (R.s_sq t)
-  plus_sq := R.plus_sq
-  copy_mem i t := R.copy_mem i t
-  plus_mem := R.plus_mem
-  copy_comm i j h := R.copy_comm i j fun h' => h (Fin.ext h')
-  copy_comm_rest i := R.copy_comm_rest i
-
-/-- If `S` is empty, then `c = 1`: the check is trivial, and it still notices the switch. -/
-theorem Rules.c_eq_one (R : Rules S G) (hS : ¬ Nonempty S) : R.c = 1 := by
-  haveI := not_nonempty_iff.1 hS
-  have hz := R.z₀_mem
-  rw [Set.range_eq_empty, Subgroup.closure_empty, Subgroup.mem_bot] at hz
-  have h1 := R.notice
-  rw [hz, one_mul, mul_one] at h1
-  exact mul_right_cancel (b := R.x) (by rw [one_mul]; exact h1.symm)
-
-end Group
 
 /-! ### In one model -/
 
@@ -159,10 +92,7 @@ theorem exists_check {z : G} (hz : z * z = 1) {ε : ℝ} (hε : 0 < ε) : ∀ᶠ
 /-- **In a good enough model for the operator norm, the matrix of `c` is not near `-1`.** -/
 theorem Rules.awayOp (R : Rules S G) (hS : Nonempty S) : Lamps.AwayOp R.c := by
   -- the length of the products
-  obtain ⟨L, hL⟩ : ∃ L : ℕ, ∀ t, ∃ w : List S, w.length ≤ L ∧ R.plus t = (w.map R.s).prod := by
-    choose w hw using fun t => exists_word R.s_sq (R.plus_mem t)
-    exact ⟨Finset.univ.sup fun t => (w t).length, fun t =>
-      ⟨w t, Finset.le_sup (f := fun t => (w t).length) (Finset.mem_univ t), hw t⟩⟩
+  obtain ⟨L, hL⟩ := R.exists_length
   obtain ⟨K, hK⟩ : ∃ K : ℝ, K = Fintype.card S * (L : ℝ) ^ 2 + 1 := ⟨_, rfl⟩
   have hK0 : 0 ≤ K := by rw [hK]; positivity
   -- the number of rooms, and the averages

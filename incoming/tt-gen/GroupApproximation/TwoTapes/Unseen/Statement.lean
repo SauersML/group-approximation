@@ -10,9 +10,12 @@ proofs.  The hotel, its ten moves and the theorem about it are in `Ten.lean`, `W
 
 * `Rules S G`: the rules (1) to (4);
 * `WorstCase`: from the rules, no imitation whose errors are small in the operator norm sees `c`;
+* `AverageCase`: from the rules, no imitation whose errors are small on average sees `c`.  These two together are the sentence
+  "More generally, if a countable group has elements that satisfy the rules (1) to (4), then no imitation of it sees `c`";
 * `Rooms s σ n l`: `n` rooms and copies, where each `s_+` is a product of at most `l` elements of `S`;
-* `CheapCopies`: the theorem "Cheap copies look commutative";
-* `Priced m c`: the corollary with finitely many relations and one constant.
+* `CheapCopies`: the theorem "Cheap copies look commutative", which is another way to the average case for the hotel;
+* `Priced m c`: the corollary with finitely many relations and one constant.  It says something only if `c` is a product of the
+  moves `m` and `c ≠ 1`, so the theorem about the hotel says these two things as well.
 
 What the words of the paper mean here:
 
@@ -77,6 +80,11 @@ structure Rules (S G : Type) [Group G] where
 def WorstCase : Prop :=
   ∀ (S G : Type) [Fintype S] [Group G] (R : Rules S G) (φ : Text.Seq G), φ.IsOpModel →
     Tendsto (fun n => ‖(φ.map n R.c : Mat (φ.d n)) - 1‖) atTop (𝓝 0)
+
+/-- **The average case.**  From the rules: no imitation whose errors are small on average sees `c`. -/
+def AverageCase : Prop :=
+  ∀ (S G : Type) [Fintype S] [Group G] (R : Rules S G) (φ : Text.Seq G), φ.IsModel →
+    Tendsto (fun n => mnorm ((φ.map n R.c : Mat (φ.d n)) - 1)) atTop (𝓝 0)
 
 /-! ### Cheap copies look commutative -/
 

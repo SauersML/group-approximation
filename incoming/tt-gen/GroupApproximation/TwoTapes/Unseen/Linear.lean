@@ -11,6 +11,7 @@ size of `ĉ - 1` is at most a constant times the greatest error at finitely many
 
 * `linear_op`: for the operator norm;
 * `linear_hs`: for the average norm, with squares;
+* `tendsto_of_away`: if `c` stays away from `-1`, then no imitation for the average norm sees `c`;
 * `awayFromMinusOne_of_unseen`: if no imitation of a countable group sees `c`, then `c` stays away from `-1`.
 
 The proof is that of the lemma on signed models in the paper.  The matrices are cut down to the space where `ĉ` is near `-1`, and
@@ -93,6 +94,30 @@ theorem linear_hs (A : AwayFromMinusOne c) : ∃ (F : Finset G) (C : ℝ), 0 ≤
   have h6 : (8 + 8 / r) * M = 8 * M + 8 * (M / r) := by ring
   rw [h5, fsq_neg, h6]
   linarith [hM 1 h1F 1 h1F, hM _ hcF _ hcF]
+
+/-- **If `c` stays away from `-1`, then no imitation sees it,** for the average norm.  (`tendsto_of_awayOp` in `Late.lean` says this
+for the operator norm.) -/
+theorem tendsto_of_away (A : AwayFromMinusOne c) {φ : Text.Seq G} (hφ : φ.IsModel) :
+    Tendsto (fun n => mnorm ((φ.map n c : Mat (φ.d n)) - 1)) atTop (𝓝 0) := by
+  obtain ⟨F, C, hC, h⟩ := linear_hs A
+  have hC1 : 0 < C + 1 := by linarith
+  refine Text.tendsto_zero_of_le (fun n => mnorm_nonneg _) fun ε hε => ?_
+  have hδ : 0 < ε / √(C + 1) := div_pos hε (Real.sqrt_pos.2 hC1)
+  have h1 : ∀ᶠ n in atTop, ∀ a ∈ F, ∀ b ∈ F, mnorm ((φ.map n a : Mat (φ.d n)) * (φ.map n b : Mat (φ.d n))
+      - (φ.map n (a * b) : Mat (φ.d n))) ≤ ε / √(C + 1) :=
+    (eventually_all_finset _).2 fun a _ => (eventually_all_finset _).2 fun b _ => Text.le_of_tendsto_zero (hφ a b) hδ
+  filter_upwards [h1] with n hn
+  have h2 := h (φ.map n) ((ε / √(C + 1)) ^ 2 * φ.d n) fun a ha b hb => by
+    have h3 := hn a ha b hb
+    rw [mnorm_sub_rev] at h3
+    exact Text.fsq_le_of_mnorm (φ.pos n) h3
+  refine mnorm_le_of_fsq (φ.pos n) hε.le (h2.trans ?_)
+  have e : (ε / √(C + 1)) ^ 2 = ε ^ 2 / (C + 1) := by rw [div_pow, Real.sq_sqrt hC1.le]
+  have h4 : C * (ε ^ 2 / (C + 1)) ≤ ε ^ 2 := by
+    rw [← mul_div_assoc, div_le_iff₀ hC1]
+    linarith [sq_nonneg ε]
+  rw [e, ← mul_assoc]
+  exact mul_le_mul_of_nonneg_right h4 (Nat.cast_nonneg _)
 
 /-- **If no imitation of a countable group sees `c`, then `c` stays away from `-1`** in every good enough model.  Otherwise there
 are better and better models with the matrix of `c` near `-1`, and they form an imitation that sees `c`. -/

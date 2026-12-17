@@ -18,7 +18,7 @@ for `w` moves at most `C` times as many cards as the worst of the products for t
 * `priced`: all three together, the statement `Priced` of `Statement.lean`.
 -/
 
-open Filter Matrix Topology
+open Filter Topology
 open scoped Matrix ComplexOrder Matrix.Norms.L2Operator
 
 namespace GroupApproximation.TwoTapes.Unseen
