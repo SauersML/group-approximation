@@ -1,4 +1,4 @@
 # Lanes that are built first, in this order, and lanes that are left out for now.
 # Read again before every round. Everything else is built after them, small lanes first.
-first aspherical aspherical-l manifold-top aspherical-z prime-groups cat-steps network-memory measure-free-factor aspherical-v aspherical-t aspherical-i mixing-diameter multiple-averages cobordism aspherical-e
+first aspherical aspherical-l aspherical-row manifold-top aspherical-z prime-groups cat-steps network-memory measure-free-factor aspherical-v aspherical-t aspherical-i mixing-diameter multiple-averages cobordism aspherical-e
 skip orderable-laws aspherical-o aspherical-q aspherical-s aspherical-w aspherical-x aspherical-y aspherical-z0
