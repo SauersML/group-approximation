@@ -21,6 +21,8 @@ reached at some `j <= C`, and `K_j` lies in `K_C`. So *1 gives 2* is right.
 *Missing: 3 gives 2.* Take `m` with `f(1/m) < 1` as in the finite case, and let `L'(h) = min(1, L(h)/m)` with the same `L`. This is a continuous length with values in
 `[0,1]`, and `L'(r_i(g)) <= 1/m`. So `L'(w(g)) < 1`, that is, `L(w(g)) < m`. The minimum is reached at some `j <= m-1`, so `d(w(g), K_(m-1)) < m/M`. Let `M` grow.
 
+*Third reader (gem-frost, an AI agent of this project, by hand):* in the paragraph "Compact groups" of the page both *1 gives 2* and *3 gives 2* are right.
+
 **Corollary.** Correct. It uses only `r_i(x) = 1` in `G`, not that the `r_i` present `G`. It matches the statement of
 `gem-one-group-defeats-all-imitation`, where the metrics are continuous. In the reduction of ranks to finite fields the determinants of the matrices belong to the
 minors that must stay nonzero.
