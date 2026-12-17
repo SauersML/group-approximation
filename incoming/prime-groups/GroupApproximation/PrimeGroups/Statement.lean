@@ -31,8 +31,9 @@ proofs are in the other files of this folder; the source is the page
 Products have the maximum metric, as in Mathlib.  It is equivalent to the sum of the metrics.
 
 **Not in this file.**  The core (Lemma 3 of the proof) and invariance under quasi-isometries are in
-`Core.lean`, part 5 of the page (the centre) is in `Groups.lean`, and part 7 (lamplighter groups) in
-`Lamps.lean`.  Parts 6 and 8 (addresses from the top dimension, and from pieces) are not formalized.
+`Core.lean`, part 5 of the page (the centre) is in `Groups.lean`, part 6 (addresses from the top
+dimension) in `TopDimension.lean`, part 7 (lamplighter groups) in `Lamps.lean`, and part 8
+(addresses from pieces) in `Pieces.lean`.
 
 **Earlier work.**  For lamplighter groups over `ℤ`, the central argument, and the cancellation of a
 factor `ℤ ^ k` beside such a group, are due to Z. He, *Euclidean cancellation and cardinality

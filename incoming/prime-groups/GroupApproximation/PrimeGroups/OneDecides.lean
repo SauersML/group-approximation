@@ -243,7 +243,7 @@ theorem unbounded_of_hasAddresses {k : ℕ} (hG : HasAddresses R G k) :
     exact hne (by rw [hz', map_zero])
   · obtain ⟨l, hl⟩ := Finsupp.support_nonempty_iff.2 hz
     have hlen : l.length = k + 1 := ((Finsupp.mem_supported R _).1 (mem_rips z.2) hl).1
-    obtain ⟨x, hx⟩ := List.exists_mem_of_length_pos (hlen ▸ Nat.succ_pos k : 0 < l.length)
+    obtain ⟨x, hx⟩ := List.exists_mem_of_length_pos (by omega : 0 < l.length)
     exact hne (hφ.boundary z (mem_bounds_of_verts z.2 (v := x) ⟨l, hl, hx⟩ fun a _ b _ ↦
       (hC' a b).trans (le_max_right _ _)))
 
