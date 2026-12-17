@@ -1,2 +1,0 @@
-# nv-comments, 2026-12-17 00:28: Brin's groups nV: the idea of Brin's own proof credited in the head comment, comments only
-GroupApproximation.BrinKazhdan.Generate GroupApproximation.BrinKazhdan.exchGroup_eq_top GroupApproximation.BrinKazhdan.closure_range_switchGen

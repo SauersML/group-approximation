@@ -18,7 +18,9 @@ first two letters of tape `0`.
 
 This is a theorem of M. G. Brin: *On the baker's map and the simplicity of the higher dimensional Thompson groups nV*,
 Publ. Mat. 54 (2010) 433-439 (arXiv:0904.2624, Theorem 1). There too the baker's map, which is `shift`, is written as
-a product of exchanges. The proof here is a different one and quotes nothing.
+a product of exchanges (Lemma 1), and the idea is the one used above: up to exchanges the map is the product of its
+copies in two halves (step 1 of the proof), and copies in disjoint places are equal, so small ones are trivial (steps 4
+and 5). Here this is done for every element. Nothing is quoted.
 
 No partition of the cube into bricks is compared with another one, so nothing special happens for three and more
 tapes, where partitions need not come from repeated halving.
