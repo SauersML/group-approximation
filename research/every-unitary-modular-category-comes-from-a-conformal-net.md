@@ -56,6 +56,9 @@ invariant that does not see the energy can exclude `Z(F)`.
 **3. The unitary fusion categories `F` with realized centre are closed under products, Morita equivalence, fusion subcategories, and images of dominant tensor functors.** Products and Morita equivalence are clear. For a dominant functor `F -> E` there is a connected commutative algebra in `Z(F)` whose modules in `F` form `E`, and `Z(E)` is
 the category of its local modules in `Z(F)`. For a fusion subcategory `E` of `F`, `Z(E)` is again the category of local modules of a commutative algebra in `Z(F)`, a subalgebra of the Lagrangian algebra that belongs to `F` (Davydov, Müger, Nikshych and Ostrik, https://arxiv.org/abs/1009.2117). In both cases the local extension of the net does it.
 
+A net extension needs a Q-system, and these algebras `A` are Q-systems up to isomorphism. By Theorem 3.2 of Carpi, Gaudio, Giorgetti and Hillier (https://arxiv.org/abs/2211.12790) it is enough that `A` is rigid, that is, that the pairing `e = (projection to the unit) m` on `A x A` is nondegenerate. As `A` is separable and connected, its modules form a semisimple category
+in which `A` has only scalar endomorphisms, so `A` is simple as a module. The kernel of `e` in one factor is a submodule, and it is not all of `A`, because `e(1 x 1) = 1`. So it is zero. Changing the product by an isomorphism of the object keeps it commutative.
+
 So for the centres it is enough to find a Cayley theorem: a family of unitary fusion categories with realized centres such that every unitary fusion category is obtained from the family by these steps. For finite groups the symmetric groups are such a family, realized by permuting the factors of `H x ... x H`.
 
 ## The wall

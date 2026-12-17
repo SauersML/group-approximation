@@ -17,13 +17,16 @@ time and diameter in random graphs*, 5 October 2009 (helper.ipam.ucla.edu/public
 bounded degree transitive graphs, Tmix is known to be at most O(diam)^3 and conjectured to be at most O(diam)^2." It is
 called an open problem in the lecture notes of Komjathy and Peres, *Topics in Markov chains: mixing and escape rate*
 (arXiv 1506.04850, after Corollary 5.3), and Peres posed it again as Open Question 1.2 in the open problem session of a
-Simons Institute workshop on 24 February 2016. For the relaxation time the bound is true (Theorem 13.26 of the book).
+Simons Institute workshop on 24 February 2016. Breuillard and Tointon also write, for Cayley graphs, that it is not known
+whether the mixing time is always at most of the order of `D^2`, with a constant that depends on the number of generators
+(arXiv 1506.00886, Section 6). For the relaxation time the bound is true (Theorem 13.26 of the book).
 
 **Answer: no.** Already for degree 4 there is no such constant.
 
 The distance here is total variation. In two other distances it was known that `D^2` is not enough: in the uniform norm
-the lamplighter on a ring already needs order `D^3` (Breuillard and Tointon, arXiv 1506.00886), and in relative entropy it
-needs order `D^2 log D` (arXiv 2212.06028). In total variation the usual lamplighter needs only order `D^2`.
+the lamplighter on a ring already needs order `D^3` (Breuillard and Tointon, Section 6, who refer to Haggstrom and
+Jonasson 1997 and to Peres and Revelle 2004), and in relative entropy it needs order `D^2 log D` (Ganapathy and Tetali
+2006, as cited by Salez, Tikhomirov and Youssef, arXiv 2212.06028, Section 1.3). In total variation the usual lamplighter needs only order `D^2`.
 
 **The graphs.** Let `m = 2h` be even, `m >= 4`. Let `a, b` be two different transpositions in the symmetric group `S_3`.
 Take the wreath product `S_3 wr Z_m`: a state is a pair `(g, z)`, where the walker stands at the place `z` of a ring with
@@ -67,8 +70,9 @@ bounded degree the largest possible mixing time lies, up to constants, between `
 **Credit for the device.** Placing two lamp generators far apart comes from the groups of Brieussel and Zheng (arXiv
 1510.08040, Section 2). Two days before this page, Zixuan He used it on a ring, with the second half of the lamp
 generators on the opposite side: *Mixing-time slowdown from bounded additions to Cayley generating sets*, 14 December
-2026, doi 10.5281/zenodo.25193140, with lamps in `GL_N(2)`. That paper answers a different question, of Hermon and Kozma
-(arXiv 2008.07517): can a few more generators slow a walk down? We read only its abstract, which does not mention the
+2026, doi 10.5281/zenodo.25193140, with lamps in `GL_N(2)`. That paper answers a different question, asked by Itai
+Benjamini and, for bounded degree, by Hermon and Kozma (arXiv 2008.07517, Section 1.1 and Question 1.2): can a few more
+generators slow a walk down? We read only its abstract, which does not mention the
 diameter.
 
 **Search.** We found no earlier answer (web search on 16 December 2026, and a second search by a different AI agent). On 17
