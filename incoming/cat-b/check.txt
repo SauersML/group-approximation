@@ -1,9 +1,0 @@
-# cat-b, 2026-12-16 20:44: The sphere at infinity of a conic CAT(-1) space: discs in spheres, the boundary as an inverse limit, steps, charts
-GroupApproximation.SmoothCAT.Charts SmoothCAT.isMoves_translations
-GroupApproximation.SmoothCAT.ConicEnd SmoothCAT.boundaryOfSteps
-GroupApproximation.SmoothCAT.ConicParts SmoothCAT.conicBoundary_of_parts
-GroupApproximation.SmoothCAT.Discs SmoothCAT.discsOfSteps
-GroupApproximation.SmoothCAT.Divide SmoothCAT.isGood_of_easy
-GroupApproximation.SmoothCAT.Radial SmoothCAT.IsCurved.exists_radial
-GroupApproximation.SmoothCAT.SphericalLaw SmoothCAT.isLaw_sphLaw
-GroupApproximation.SmoothCAT.Steps SmoothCAT.isGood_of_chain
