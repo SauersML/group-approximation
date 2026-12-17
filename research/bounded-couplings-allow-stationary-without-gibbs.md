@@ -31,6 +31,8 @@ steady current, fed from infinitely far away, keep it out of equilibrium for eve
 | system and measure translation invariant, every `d` | yes | R. Holley (1971) |
 | `d = 1, 2` | yes | R. Holley and D. Stroock (1977); also D. W. Stroock's lectures (see below), chapter XII; extended by B. Jahnel and J. Köppl, arXiv:2303.10640, with rates bounded above and away from zero and without translation invariance |
 | a tree instead of `Z^d`, couplings growing quadratically | no | P. Lammers and F. Toninelli, arXiv:2211.01033 |
+| `Z^d`, every `d >= 1`, couplings growing linearly | no | `stationary-without-gibbs-on-the-line` |
+| `Z^d`, `d >= 3`, bounded and translation invariant energy, positive rates without a common lower bound | no | `stationary-without-gibbs-without-uniform-bounds` |
 | `Z^d`, `d >= 3`, uniform bounds | open, as far as we can find | named as open for `d >= 3` in J. Köppl's public list of counterexamples (November 2026), which does not spell out all hypotheses |
 
 **Where the question is printed.**
