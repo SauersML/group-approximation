@@ -63,7 +63,8 @@ theorem exists_sphereRate (hU : IsChart D m k U v pr C) (hY : IsCurved D Y) {o :
     ∃ κ₃ > 0, ∃ W ∈ 𝓝 z, ∀ x ∈ W, dist x o ≤ R → ∃ η > 0, ∀ s, 0 ≤ s → s ≤ η → s ≤ dist x o →
       c s x ∈ U ∧ dist o' (pr (c s x)) ≤ dist o' (pr x) - κ₃ * s := by
   obtain ⟨e, S, K, M, he⟩ := hY.exists_model
-  obtain ⟨e', S', K', M', -⟩ := (Or.inr ⟨rfl, hU.spherical⟩ : IsCurved sphLaw Ω).exists_model
+  have hΩ : IsCurved sphLaw Ω := Or.inr ⟨rfl, hU.spherical⟩
+  obtain ⟨e', S', K', M', -⟩ := IsCurved.exists_model hΩ
   have C0 : 0 < C := one_pos.trans_le hU.one_le
   have p3 := Real.pi_gt_three
   have dzy := h.dist_left z s₀ hz.le s0.le s1

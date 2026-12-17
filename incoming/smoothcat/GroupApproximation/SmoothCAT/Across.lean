@@ -26,7 +26,7 @@ section Bump
 variable {Y : Type*} [MetricSpace Y] {z x : Y} {ρ : ℝ}
 
 /-- This function is 1 at distance at most `ρ / 2` from `z`, and 0 at distance at least `ρ`. -/
-def bump (z : Y) (ρ : ℝ) (x : Y) : ℝ := max 0 (min 1 (2 - 2 * dist z x / ρ))
+noncomputable def bump (z : Y) (ρ : ℝ) (x : Y) : ℝ := max 0 (min 1 (2 - 2 * dist z x / ρ))
 
 theorem bump_nonneg : 0 ≤ bump z ρ x := le_max_left _ _
 

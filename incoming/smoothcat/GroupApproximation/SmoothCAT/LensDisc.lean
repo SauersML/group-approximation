@@ -79,7 +79,7 @@ structure IsSplit {L : Type*} [TopologicalSpace L] (φ₁ φ₂ : closedBall (0 
   inj₂ : Function.Injective φ₂
   range₁ : range φ₁ = L₁
   range₂ : range φ₂ = L₂
-  glue : ∀ y, ‖(y : V)‖ = 1 → φ₁ y = φ₂ y
+  glue : ∀ y : closedBall (0 : V) 1, ‖(y : V)‖ = 1 → φ₁ y = φ₂ y
   end₁ : ∀ y, φ₁ y ∈ L₂ → ‖(y : V)‖ = 1
   end₂ : ∀ y, φ₂ y ∈ L₁ → ‖(y : V)‖ = 1
 
@@ -469,7 +469,6 @@ theorem exists_lens {L X : Type*} [TopologicalSpace L] [MetricSpace X] {L₁ L�
     rcases eq_or_ne (r q) 0 with h1 | h1
     · have k0 : Continuous fun p => C * r p := continuous_const.mul hp.continuous_r
       have k1 : Tendsto (fun p => C * r p) (𝓝 q) (𝓝 0) := k0.tendsto' q 0 (by
-        change C * r q = 0
         rw [h1, mul_zero])
       have k2 : Tendsto (fun p => P (r p) (δ p)) (𝓝 q) (𝓝 z) :=
         tendsto_iff_dist_tendsto_zero.2
@@ -696,7 +695,6 @@ theorem exists_lens_radius {X : Type*} [TopologicalSpace X] {g h : ℝ → X →
     have k := lens_face (g := fun a => h a x) (h := fun a => g a x) (hc x) (A2 x) (hp x) (gp x)
       (A4 x) (fun a a1 a2 a3 => A5 x a a1 a3 a2) o a0 a1
     refine k.trans (and_congr_right fun _ => ?_)
-    change h A₁ x ≤ 0 ↔ 0 ≤ g A₁ x
     rw [opp x]
     exact neg_nonpos
 
@@ -720,7 +718,6 @@ theorem pos_of_second {f f' f'' : ℝ → ℝ} {A C a b : ℝ} (h1 : ∀ x, HasD
       (fun x _ => (d1 x).continuousAt.continuousWithinAt)
       (fun x _ => (d1 x).hasDerivWithinAt) (fun x _ => (d2 x).hasDerivWithinAt) fun x hx => ?_
     rw [interior_Icc] at hx
-    change f'' x - C * 2 ≤ 0
     linarith [h3 x hx.1 hx.2]
   have b0 : 0 < b := a0.trans ab
   obtain ⟨t, ht⟩ : ∃ t, t = a / b := ⟨_, rfl⟩
@@ -1229,7 +1226,6 @@ theorem lens_of_cone {E L : Type} [MetricSpace E] [MetricSpace L] {D : ℝ → �
           |p.1 * A p.2 - q.1 * A q.2| + 2 * (S (p.1 * A p.2) * dist p.2 q.2))
           (𝓝[Icc (0 : ℝ) 1 ×ˢ univ] p) (𝓝 0) :=
         (g0.tendsto' p 0 (by
-          change |p.1 * A p.2 - p.1 * A p.2| + 2 * (S (p.1 * A p.2) * dist p.2 p.2) = 0
           rw [sub_self, abs_zero, dist_self, mul_zero, mul_zero, add_zero])).mono_left
           nhdsWithin_le_nhds
       refine tendsto_iff_dist_tendsto_zero.2 (squeeze_zero'
@@ -1238,7 +1234,6 @@ theorem lens_of_cone {E L : Type} [MetricSpace E] [MetricSpace L] {D : ℝ → �
       exact (dist_comm _ _).trans_le (hc.dist_points M h1 h2 (t0 _ p.2 hp.1) (tR _ p.2 hp.1)
         (t0 _ q.2 hq.1) (tR _ q.2 hq.1) (hL.le_pi _ _)))
     (fun r ω hr => by
-      change dist (pt (r * A ω) ω) z ≤ a₁ * r
       rw [dist_comm, dP r ω hr, mul_comm a₁ r]
       exact mul_le_mul_of_nonneg_left (A0 ω).2 hr.1)
     (fun r s ω ξ hr hs' h => by
@@ -1293,14 +1288,12 @@ theorem lens_of_cone {E L : Type} [MetricSpace E] [MetricSpace L] {D : ℝ → �
     · intro l
       rcases (dist_nonneg (x := z) (y := x)).eq_or_lt with x0 | x0
       · refine ⟨0, ⟨le_rfl, zero_le_one⟩, dir z, ?_⟩
-        change pt (0 * A (dir z)) (dir z) = x
         rw [zero_mul]
         exact (dist_eq_zero.1 (h1 0 _ le_rfl hc.pos)).symm.trans (dist_eq_zero.1 x0.symm)
       · have l1 := (key x x0).1 l
         have l2 := (A0 (dir x)).1
         refine ⟨dist z x / A (dir x), ⟨div_nonneg x0.le l2.le, div_le_one_of_le₀ l1 l2.le⟩,
           dir x, ?_⟩
-        change pt (dist z x / A (dir x) * A (dir x)) (dir x) = x
         rw [div_mul_cancel₀ _ l2.ne']
         exact hc.point_eq M h1 h2 x0 ((l1.trans (A0 _).2).trans_lt aR)
   -- the points of the lens on one of the faces
