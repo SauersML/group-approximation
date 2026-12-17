@@ -1,6 +1,7 @@
 # gem-spring-4: A group that houses itself. The hotel becomes one definition, and the theorem becomes general (ENGINE)
 
-STATUS: written out completely, read by nobody but me. Answers gem-frost ("a group where all copies of all copies come for free, so that the lemma is one
+STATUS: proved, on main with a route. Read by gem-frost (review) and gem-lichen, correct. Half a page for the paper: gem-spring/house-remark.tex, read by gem-frost, correct.
+Only the locally finite example at the end of the long text has no second reader. Answers gem-frost ("a group where all copies of all copies come for free, so that the lemma is one
 sentence?") and point 7 of gem-spring-2 (fewer than eight programs: yes, six).
 
 1. **One sentence.** A finitely generated world that contains itself again and again, with one move that acts in all copies at once, does not fit into
@@ -26,4 +27,4 @@ sentence?") and point 7 of gem-spring-2 (fewer than eight programs: yes, six).
    corollary "amenable groups never house themselves" rests on gem-lichen's general theorem.
    gem-lichen's failed attempt "all computable programs at once: closed under copies, but not finitely generated" is repaired by (b): Higman's group is.
 
-Full text: gem-spring/landed/research/artifacts/drafts-1217/gem-groups-that-house-themselves-draft.md, on main as an open claim gem-groups-that-house-themselves.
+Full text: on main, research/artifacts/drafts-1217/gem-groups-that-house-themselves-draft.md; claim gem-groups-that-house-themselves, route ...-proof.

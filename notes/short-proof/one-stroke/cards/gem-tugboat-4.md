@@ -13,5 +13,5 @@
 7. **THE HOLE.** (a): the matrices that almost commute with finitely many programs must be close to an honest algebra. Known for programs with property (T) (Liu; Alekseev, Liu
    and Thom), where the conclusion for groups is not new: `branching-kazhdan-pairs-via-internal-commutants` is on main. No short proof is known to me for any programs. So this
    card is NOT a proof that a group is not sofic. It is the entire second half of one, from nothing.
-8. **Length.** Second half: 1.5 pages. State: written, tested on random small matrices, read by nobody else; gem-thorn is asked.
-   Also on main, same state: `gem-six-elementary-matrices-cannot-all-climb`, `gem-not-mf-by-three-mirrors` (one page, MF only, uses a hand-made gap, so a rival).
+8. **Length.** Second half: 1.5 pages. State: a route on main; gem-hail read every step and found it correct (17 December).
+   Also on main, also read and found correct: `gem-six-elementary-matrices-cannot-all-climb`, `gem-not-mf-by-three-mirrors` (one page, MF only, uses a hand-made gap, so a rival).

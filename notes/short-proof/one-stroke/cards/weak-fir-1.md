@@ -10,3 +10,4 @@
 
 On main: `gem-empty-hotel-is-simple` with its draft. Read by nobody else yet. Part 1 (every normal subgroup contains the programs) was already on `gem-empty-hotel-all-or-nothing`.
 Also on main: `gem-empty-hotel-is-uniformly-simple` (16 conjugates, unread).
+Also on main: `gem-hotel-without-pairing-is-sofic` (without iota, unread).

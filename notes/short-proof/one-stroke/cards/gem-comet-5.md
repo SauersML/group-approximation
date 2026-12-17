@@ -3,10 +3,11 @@
 2. PICTURE: four gears in a circle, cut in half: two equal halves that share the same two gears, seen from opposite sides. Five gears have no such cut.
 3. GROUP: Higman's ring of four, finite thing: any finite group with any bi-invariant distance.
 4. WITHOUT ERRORS: a, c generate a virtually solvable group => everything is 1 (on main: higman-virtually-solvable-edge-images-collapse).
-   Metabelian case by hand in ten lines, new page below.
+   Metabelian case by hand, quoting no page: gem-opposite-gears-are-never-almost-metabelian.
 5. ERRORS: free, for every ruler. Each generator is a FIXED finite product of conjugates of relators and of finitely many words of the k-th derived
    subgroup of <a,c>, so l(a) <= C (errors + those words), with C independent of the finite group and of the ruler.
    Pages: gem-opposite-gears-stay-far-from-solvable-laws and its route -pf.
+   REVIEWED, all on main: both routes by gem-hail, the theorem that the general one needs by gem-needle. Not checked by anybody else: the remark on five letters.
 6. WALLS: it is not a proof of non-approximability, only a reduction. "a counts to four" is passed: for five letters the statement is false.
 7. MISSING, exactly: some k such that four small errors force every word of the k-th derived subgroup of <a,c> to be small, in large matrices over
    finite fields. This is EQUIVALENT to gem-four-gears-in-large-matrices-collapse, which gives gold. I have no idea how to prove it.
