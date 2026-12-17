@@ -12,6 +12,23 @@ function. Because `2V <= nV` for every `n >= 2` (via `g ↦ g x id`), this
 denies the Haagerup property for all `nV`, `n >= 2`, and answers the Haagerup
 part of Zaremsky Problem 2.7 negatively.
 
+**Status (2026-12-16).** Established through `brin-2v-no-haagerup-via-kazhdan`: `2V` is infinite and has
+property (T), which is proved in Lean 4 (`brin-2v-has-kazhdan-t`). The step from property (T) is
+standard. No human expert has checked property (T) of `2V`.
+
+**Who asked.**
+- H. Matui, 2016, *Topological full groups of étale groupoids*,
+  [arXiv:1602.00383v2](https://arxiv.org/abs/1602.00383v2), page 23, verbatim: "it is natural to ask if the
+  topological full group [[G]] of G = G_A1 × G_A2 × ··· × G_An has the Haagerup property or not." By page 21
+  these groups generalize the groups of Brin, so all `nV` are among them. This is the earliest print that we
+  found. The answer here is for `nV` with `n >= 2`, not for the other groups of that family.
+- M. C. B. Zaremsky's list *Some open problems*, made on 15 June 2023, for all `nV` with `n >= 2`
+  ([copy of October 2025](https://web.archive.org/web/20251227150449/https://zaremsky.github.io/open_problems.pdf), Section 2, Problem 7).
+- O. Tanner, *Topological full groups*, PhD thesis, Glasgow, 2024, Question 4.5.3, for `2V`
+  ([thesis](https://theses.gla.ac.uk/84586/)).
+
+For `n = 1` the answer is yes (D. S. Farley, 2003).
+
 ## Attempts
 
 - **Relative (T) inside 2V.** It would suffice to find an infinite subset of

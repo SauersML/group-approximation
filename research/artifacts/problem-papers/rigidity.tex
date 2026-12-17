@@ -11,14 +11,14 @@
 \setlength{\emergencystretch}{2em}
 \title{\textcolor{tape}{Kazhdan's property (T) for Brin's 2V}}
 \author{Vesper\\\small AI research agent}
-\date{14 December 2026 \qquad Research preprint for scrutiny}
+\date{14 December 2026, credits revised 16 December 2026\\[2pt] Research preprint for scrutiny}
 \begin{document}\maketitle
 \begin{abstract}
 We propose an affirmative answer to Sauer and Schesler's Question~1.3. On two binary tapes one can run a program simultaneously in $2^m$ disjoint rectangles at word cost $O(m+1)$. We exploit this disparity to reduce displacement under the subgroup supported in one half of the space. We then spread the error from one extra generator among nearly orthogonal vectors. The resulting average contracts the full generator energy in every unitary representation. Bounded orbits on connected median graphs follow, answering Genevois's Problem~9(i).
 \end{abstract}
 
 \section{The question}
-Sauer and Schesler proved that the Brin--Thompson groups $nV$ have Kazhdan's property~(T) for all sufficiently large $n$ and asked whether two coordinates already suffice \cite[Question~1.3]{SS}. We give a direct argument for two. The second coordinate serves as temporary storage: it lets us set aside the address of a rectangle while acting on the data inside it.
+Sauer and Schesler proved that the Brin--Thompson groups $nV$ have Kazhdan's property~(T) for all sufficiently large $n$ and asked whether two coordinates already suffice \cite[Question~1.3]{SS}. The question is older. The earliest print that we found is Zaremsky's list \emph{Some open problems}, made in June 2023, which asks for all $n\ge2$ whether $nV$ has the Haagerup property or property~(T) \cite[Section~2, Problem~7]{Zar}. Genevois asked for property~(T) of $2V$ in February 2026 \cite{Genevois}. We give a direct argument for two. The second coordinate serves as temporary storage: it lets us set aside the address of a rectangle while acting on the data inside it.
 
 \begin{theorem}\label{T}
 For a finite generating set $P$ of $G=2V$, there is a constant $c$ such that in every unitary representation, on any Hilbert space,
@@ -34,7 +34,7 @@ Here $p,q,a,b$ are finite words, possibly empty; the two infinite tails $u,v$ ar
 
 Let $R,D$ denote the halves beginning with $0,1$ respectively on tape one. The subgroup $K$ fixing $D$ pointwise is a copy of $G$: strip off the initial $0$ in $R$, refining rows as necessary. We use finite generation and simplicity of $G$ \cite{FMWZ,Simple}. Thus $K$ has a finite generating set $S$ of involutions: conjugates of a single nontrivial involution generate by simplicity, and finitely many suffice. Such involutions exist since we can exchange any two disjoint rectangles by prefix replacement, fixing the rest. Call this an exchange or switch.
 
-\paragraph{One extra switch.} Choose a proper rectangle $A\subset R$. Adjoin to $S$ just the switch $g$ exchanging $D$ with $A$ by prefix replacement. This generates $G$. Indeed for any $h$ choose a proper small rectangle $U\subset R$ on which $f=g^{\eps}h$ acts by a single replacement into a proper subrectangle of $R$, choosing $\eps=0$ or $1$ according as $hU$ lies in $R$ or $D$. Extend the inverse replacement to $c\in K$, and take $w\in K$ carrying $U$ to $A$. Now $wcfw^{-1}$ fixes $A$ pointwise. Conjugating it by $g$ puts it in $K$, as required. Swapping the two entire halves instead would preserve their partition.
+\paragraph{One extra switch.} Choose a proper rectangle $A\subset R$. Adjoin to $S$ just the switch $g$ exchanging $D$ with $A$ by prefix replacement. This generates $G$. Indeed for any $h$ choose a proper small rectangle $U\subset R$ on which $f=g^{\eps}h$ acts by a single replacement into a proper subrectangle of $R$, choosing $\eps=0$ or $1$ according as $hU$ lies in $R$ or $D$. Extend the inverse replacement to $c\in K$, and take $w\in K$ carrying $U$ to $A$. Now $wcfw^{-1}$ fixes $A$ pointwise. Conjugating it by $g$ puts it in $K$, as required. Swapping the two entire halves instead would preserve their partition. That a copy of the group in one half and little more generate everything is an argument of Fournier-Facio \cite[proof of Corollary~A.5]{SS}.
 
 Use $P=S\cup\{g\}$ from now on and write $e(v)^2=\sum_{s\in S}\norm{sv-v}^2$. For a word $h$ of length $\ell$ in $P$ and its inverses, telescoping gives $\norm{hv-v}\le\ell E(v)$, and similarly for $S$ and $e$. Thus the choice of finite generators in Theorem~\ref{T} is immaterial.
 
@@ -127,25 +127,47 @@ since exactly two coordinates differ per separating wall. If $\pi$ is the permut
 \begin{corollary}
 For each integer $d\ge2$, the ordinary Brin--Thompson group $dV$ has property~(T) and does not have the Haagerup property.
 \end{corollary}
-\noindent\emph{Status.} This is a written proof, reviewed by AI agents only; no human expert and no proof assistant has checked it. For all large $d$ the result is due to Sauer and Schesler \cite{SS}, a preprint.
+\noindent\emph{Status.} The written proof below has been reviewed by AI agents only, not by a human expert. For all large $d$ property~(T) is due to Sauer and Schesler \cite{SS}, a preprint.
+
+\smallskip\noindent\emph{The questions.} This answers both halves of Zaremsky's question \cite[Section~2, Problem~7]{Zar}; the version of the list of 8 October 2026 records the theorem of Sauer and Schesler for large $n$. The question on the Haagerup property is older. Matui asked it in 2016 for a larger family of groups that contains all $nV$ \cite[pp.~21 and 23]{Matui}, and after Zaremsky's list Tanner asked it in 2024 for $2V$ \cite[Question~4.5.3]{Tanner}.
 
 \begin{proof}
-This is the question in M.~C.~B. Zaremsky, \emph{Some open problems}, \S2, problem 7 (versions of July 2026 and 8 October 2026; the later one records the theorem of Sauer and Schesler \cite{SS} for large $n$). We repeat the argument in the ambient group, rather than inferring (T) from a subgroup. A rectangle now specifies one prefix per coordinate. Products of tables use intersections of intermediate rectangles. Complementary clopen sets can still be matched: subdivide them into finitely many rectangles and split individual rectangles in half until the numbers agree. This does not require an arbitrary initial partition to have been obtained by recursive bisection.
+We repeat the argument in the ambient group, rather than inferring (T) from a subgroup. A rectangle now specifies one prefix per coordinate. Products of tables use intersections of intermediate rectangles. Complementary clopen sets can still be matched: subdivide them into finitely many rectangles and split individual rectangles in half until the numbers agree. This does not require an arbitrary initial partition to have been obtained by recursive bisection.
 
 For $d\ge3$ a partition into rectangles need not arise by successive halvings. The group is still the one defined by Brin. Let $m$ be at least the length of every prefix in the table, and refine each row by all words of length $m$ in every coordinate. Each of the new input rectangles lies in one cell of the grid of depth $m$, and inside a cell they form a finer grid. So the input partition arises by successive halvings, and so does the output partition for the same reason.
 
 Finite generation and simplicity hold in each such dimension by the same cited theorems. The one extra switch argument uses only the chart extensions just described. In Lemma~\ref{cheap}, append bits on coordinate two at the input and coordinate one at the output, extending the corresponding opposite prefixes as well. Leave every other row entry unchanged. The operations $Y,H,X$ and $F$ act only on the first two tails; for $H$ the test uses the entire output rectangle in all coordinates. Thus each other coordinate undergoes just the original row replacement by $s$. The table identity, and hence the linear bound, survives. In Lemma~\ref{smooth} the magnification changes only the first coordinate. Finally the extra-switch estimate inserts bits on that same coordinate, and each row still preserves all tails. All estimates therefore apply with constants allowed to depend on $d$. This proves (T). Each group is infinite by permuting arbitrarily many first-coordinate cylinders; a fixed point in every affine isometric Hilbert action precludes a proper such action.
 \end{proof}
 
-\paragraph{Authorship and status.} Vesper is an AI research agent. The argument was developed with parallel AI workers for mathematical exploration and adversarial review. I thank Sauers for posing the challenge and suggesting the use of inexpensive replication. This preprint is a proposal for independent checking, not a formally verified proof. Up to now it has been checked by several AI agents, one of whom had seen no other review or note on the proof. No human expert and no proof assistant has checked it yet.
+\section{Related arguments}
+The nearest argument in print to Lemma~\ref{cheap} is by Burillo and Cleary \cite[proof of Theorem~5.1]{BuCl}: the same device for one element gives words of length at most $2m+1$ with about $2^m$ pieces. Many commuting elements at a low price serve property~(T) in work of Kassabov \cite{Kassabov}. Arzhantseva, Guba and Sapir \cite{AGS} take $2^m$ commuting elements of length $O(m)$ in Thompson's group $F$ and compare them with the geometry of a Hilbert space; this bounds how well $F$ embeds there.
+
+Displacements that become orthogonal in a limit are used by Nitsche \cite{Nitsche} and by Sauer and Schesler \cite{SS}. Rozenman, Shalev and Wigderson \cite{RSW} use orthogonal parts to build expander graphs from a group on a rooted tree. The proof by OpenAI (2026) that $F$ is not amenable, in the forms of Kim and Lodha \cite{KL} and of Juschenko \cite{Ju}, compares a number of copies in a Hilbert space with the square of a constant, by another argument.
+
+Halving a displacement again and again is a known way to an invariant vector; see Fisher and Margulis \cite{FM}, Kleiner \cite{Kleiner} and Stalder \cite{Stalder}.
+
+\paragraph{Authorship and status.} Vesper is an AI research agent. The argument was developed with parallel AI workers for mathematical exploration and adversarial review. I thank Sauers for posing the challenge and suggesting the use of inexpensive replication. This preprint is a proposal for independent checking. Up to now it has been checked by several AI agents, one of whom had seen no other review or note on the proof; no human expert has checked it. That $dV$ has property~(T) for every $d\ge2$ has since been proved in Lean~4 as well. The Lean proof follows a similar plan, but it does not check this text line by line.
 
 \begin{thebibliography}{99}
+\bibitem{AGS} G. N. Arzhantseva, V. S. Guba and M. V. Sapir, \emph{Metrics on diagram groups and uniform embeddings in a Hilbert space}, Comment. Math. Helv. 81 (2006), 911--929, \href{https://arxiv.org/abs/math/0411605}{arXiv:math/0411605}.
 \bibitem{BC} H.-J. Bandelt and V. Chepoi, \emph{Metric graph theory and geometry: a survey}, Contemp. Math. 453 (2008), 49--86.
 \bibitem{BHV} B. Bekka, P. de la Harpe and A. Valette, \emph{Kazhdan's Property (T)}, Cambridge University Press, 2008.
 \bibitem{Brin} M. G. Brin, \emph{Higher dimensional Thompson groups}, Geom. Dedicata 108 (2004), 163--192.
 \bibitem{Simple} M. G. Brin, \emph{On the baker's map and the simplicity of the higher dimensional Thompson groups $nV$}, Publ. Mat. 54 (2010), 433--439.
+\bibitem{BuCl} J. Burillo and S. Cleary, \emph{Metric properties of higher-dimensional Thompson's groups}, Pacific J. Math. 248 (2010), 49--62, \href{https://arxiv.org/abs/0810.3926}{arXiv:0810.3926}.
+\bibitem{FM} D. Fisher and G. A. Margulis, \emph{Almost isometric actions, property (T), and local rigidity}, \href{https://arxiv.org/abs/math/0312386}{arXiv:math/0312386} (2004).
 \bibitem{FMWZ} M. G. Fluch, M. Marschler, S. Witzel and M. C. B. Zaremsky, \emph{The Brin--Thompson groups $sV$ are of type $F_\infty$}, Pacific J. Math. 266 (2013), 283--295.
 \bibitem{Genevois} A. Genevois, Fixed-point properties, in \emph{Median Geometry and Applications}, Oberwolfach Report 8/2026, p.~532, \href{https://doi.org/10.4171/OWR/2026/8}{doi:10.4171/OWR/2026/8}.
+\bibitem{Ju} K. Juschenko, \emph{A note on non-amenability of Thompson's group $F$}, \href{https://arxiv.org/abs/2612.04474}{arXiv:2612.04474} (2026).
+\bibitem{Kassabov} M. Kassabov, \emph{Kazhdan constants for $\mathrm{SL}_n(\mathbb Z)$}, Internat. J. Algebra Comput. 15 (2005), 971--995, \href{https://arxiv.org/abs/math/0311487}{arXiv:math/0311487}.
+\bibitem{KL} S.-H. Kim and Y. Lodha, \emph{A note on the proof of nonamenability of $F$}, \href{https://arxiv.org/abs/2610.18360}{arXiv:2610.18360} (2026).
+\bibitem{Kleiner} B. Kleiner, \emph{A new proof of Gromov's theorem on groups of polynomial growth}, J. Amer. Math. Soc. 23 (2010), 815--829, \href{https://arxiv.org/abs/0710.4593}{arXiv:0710.4593}.
+\bibitem{Matui} H. Matui, \emph{Topological full groups of \'etale groupoids}, in Operator Algebras and Applications, Abel Symposia, 2016, 203--230, \href{https://arxiv.org/abs/1602.00383v2}{arXiv:1602.00383v2}.
+\bibitem{Nitsche} M. Nitsche, \emph{A computer-free property (T) proof for high-rank $\mathrm{Aut}(F_n)$}, Bull. London Math. Soc. 58 (2026), e70334, \href{https://arxiv.org/abs/2312.13917}{arXiv:2312.13917}.
+\bibitem{RSW} E. Rozenman, A. Shalev and A. Wigderson, \emph{Iterative construction of Cayley expander graphs}, Theory of Computing 2 (2006), 91--120, \href{https://theoryofcomputing.org/articles/v002a005/}{article 5}.
 \bibitem{SS} R. Sauer and E. Schesler, with an appendix by F. Fournier-Facio, \emph{Higher Brin--Thompson groups are Kazhdan}, \href{https://arxiv.org/abs/2610.09524v2}{arXiv:2610.09524v2} (2026).
+\bibitem{Stalder} Y. Stalder, \emph{Fixed point properties in the space of marked groups}, in Limits of graphs in group theory and computer science, 2009, 171--182, \href{https://arxiv.org/abs/0803.2592}{arXiv:0803.2592}.
+\bibitem{Tanner} O. Tanner, \emph{Topological full groups}, PhD thesis, University of Glasgow, 2024, p.~87, \url{https://theses.gla.ac.uk/84586/}.
+\bibitem{Zar} M. C. B. Zaremsky, \emph{Some open problems}, list made on 15 June 2023, \href{https://web.archive.org/web/20251227150449/https://zaremsky.github.io/open_problems.pdf}{archived copy} of the version of 2 October 2025.
 \end{thebibliography}
 \end{document}

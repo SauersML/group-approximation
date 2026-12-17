@@ -8,13 +8,20 @@ distinct_from:
   brin-thompson-nv-no-cubical-action-proper-mod-triangular: that kills properness modulo T_n for every commensurating action; this asks whether every such action is bounded outright
 ---
 
-**ESTABLISHED (2026-12-15)** through `brin-thompson-2v-property-fw-from-kazhdan`, if property (T) for `2V` is right. That is a claim of this repository; only AI agents have reviewed it, and no human expert or proof assistant has checked it.
+**ESTABLISHED (2026-12-15)** through `brin-thompson-2v-property-fw-from-kazhdan`. Property (T) of `2V` is proved in Lean 4 (`brin-2v-has-kazhdan-t`). The step from property (T) to bounded orbits is a known theorem (I. Chatterji, C. Druţu and F. Haglund, [arXiv:0704.3749](https://arxiv.org/abs/0704.3749), Theorem 1.2) and is not part of that Lean proof. No human expert has checked property (T) of `2V`.
 
 **Statement.** For every action of `2V` on a set `X` and every commensurated `A ⊆ X`
 (`|gA Δ A| < ∞` for all `g`), the function `ℓ(g) = |gA Δ A|` is bounded on `2V`.
 Equivalently, every action of `2V` on a CAT(0) cube complex has a fixed point.
 
-**Status.** OPEN in the literature. Fournier-Facio–Wu–Zaremsky (arXiv:2603.24687),
+**Who asked.** A. Genevois, February 2026 ([Oberwolfach Report 8/2026](https://doi.org/10.4171/OWR/2026/8), page 532,
+Problem 9, Question i), verbatim: "Does 2V admit an action with unbounded orbits on some
+median graph? Does it satisfy Kazhdan's property (T)?" The second half is older: M. C. B.
+Zaremsky's list *Some open problems* of June 2023 asks for property (T) of all `nV`, `n >= 2`
+([copy of October 2025](https://web.archive.org/web/20251227150449/https://zaremsky.github.io/open_problems.pdf), Section 2, Problem 7). Sauer and Schesler (arXiv:2610.09524v2)
+announce property FW for all `nV`, `n >= 2`, as forthcoming work, without using property (T).
+
+**What was known.** Fournier-Facio–Wu–Zaremsky (arXiv:2603.24687),
 Remark 6.7, verbatim: "To the best of our knowledge it is open whether 2V (more
 generally SV_G for |S|≥2) can act with unbounded orbits on an infinite dimensional
 CAT(0) cube complex. Relatedly, as far as we know, the Haagerup and Kazhdan
