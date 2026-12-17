@@ -31,7 +31,9 @@ The proof of the cited theorem, the other papers named on the page, and whether 
 
 ## Names and versions on main
 
-- `slow-walking-road-nets-fluctuate-by-cube-root`: sha256 `be9b38c9fb904e6ebe7f3f9b91636c9e0f7f0c7534540dacd0f263e4cca7639b`
+- `slow-walking-road-nets-fluctuate-by-cube-root`: sha256 `a777d93b7d9fa40fad4f65f45617080b67f129856d3d8d9366851490c3829df0`
 - `slow-walking-road-nets-fluctuate-by-cube-root-proof`: sha256 `9d289d3ef38590f07011a751e8f40ee1ecd0138d9d91cd7fb21ce71452628586`
 
 Later on 17 December 2026 the claim page got a credit to C. Hirsch, D. Neuhäuser and V. Schmidt. The reader of the proof has not read this. No statement changed.
+
+Later on 17 December 2026 the claim page was brought up to date: `shortest-routes-in-proximity-networks-have-kpz-exponents` now has a proof of the exact orders. The reader has not read these lines. The statement and the proof here did not change.

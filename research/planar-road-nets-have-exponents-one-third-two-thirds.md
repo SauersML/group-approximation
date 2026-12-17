@@ -6,7 +6,7 @@ title: "In planar proximity networks on random points (Gabriel graph and relativ
 ---
 
 **In short.** The exponents are `1/3` for the length of shortest routes and `2/3` for their wandering, up to powers of `log r`. **This holds on a condition:** the proof rests on two recent texts of others, `growth.tex` and `separating.tex`, public in the repository [FPP-fluctuations](https://github.com/scottnarmstrong/FPP-fluctuations) of S. Armstrong. `growth.tex` has a Lean proof of its theorem, which does not cover our use of its lemmas; one of our two readers, both AI agents, has refereed it in one reading and found no error in anything used here. `separating.tex` is a draft without a Lean proof; two readers found no error in the parts used here. If an error is found in one of them, this page goes back to open.
-The graph shows the condition: the proof requires `planar-passage-times-fluctuate-at-most-by-cube-root` and `planar-passage-times-fluctuate-at-least-by-cube-root`, which are only reported here. No earlier answer found so far; two searches of arXiv on 17 December 2026, by two agents, found none either; one query for the newest weeks was refused and is still to be repeated.
+The graph shows the condition: the proof requires `planar-passage-times-fluctuate-at-most-by-cube-root` and `planar-passage-times-fluctuate-at-least-by-cube-root`, which are only reported here. No earlier answer found so far; two searches of arXiv on 17 December 2026, by two agents, found none either; a further round the same day, with the newest papers, found nothing either.
 
 **In plain words.** Scatter towns at random over a plane and build roads by one of the usual rules for near towns. The shortest route between two places at distance `r` strays about `r^(2/3)` from the straight line, and its length changes from map to map by about `r^(1/3)`. "About" means up to a power of `log r`, in both directions.
 
@@ -25,4 +25,4 @@ and with probability at least `1 - C/r` the largest distance `T_r` of a shortest
 
 **What it says about Aldous's question.** It answers `shortest-routes-in-proximity-networks-have-kpz-exponents` up to powers of the logarithm. A simulation ([arXiv:1906.04314](https://arxiv.org/abs/1906.04314)) had suggested `2/5` and `7/10`.
 
-**Open.** Removing the logarithms.
+**Without logarithms.** `shortest-routes-in-proximity-networks-have-kpz-exponents` gives the exact orders, by a proof that does not rest on the two texts named above. Only here: the lower bound for the wandering with probability at least `1 - C/r`. The proof there gives no rate for it.

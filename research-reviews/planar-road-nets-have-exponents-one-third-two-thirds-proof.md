@@ -95,7 +95,7 @@ The repairs R1, S1 and S2 are my proposals, so for them I am not an independent 
 
 ## Names and versions on main
 
-- `planar-road-nets-have-exponents-one-third-two-thirds`: sha256 `27747346a8d2c679b8451bc31448b12f301815d77e7ee689d5c664ff46385e70`
+- `planar-road-nets-have-exponents-one-third-two-thirds`: sha256 `66935949b2a5dab1826772c87d7c62c54ea68743e73712d68f3cbd0c2728b3e9`
 - `planar-road-nets-have-exponents-one-third-two-thirds-proof`: sha256 `c62fe29d4e8e9cac8a26eaf50bb66bc3c23f550a9a24438da16dbbf19feb9f88`
 - `planar-passage-times-fluctuate-at-most-by-cube-root`: sha256 `728a449c6275ad61ebeb5fc1ce396bfb57f3db13d095095f68d9473fed6ff05f`
 - `planar-passage-times-fluctuate-at-least-by-cube-root`: sha256 `9bd7b283bb824e1c8038a2824acd780c7230d3d4ca88f5788c01986a2a3c5e84`
@@ -103,3 +103,5 @@ The repairs R1, S1 and S2 are my proposals, so for them I am not an independent 
 Later on 17 December 2026 the page `planar-passage-times-fluctuate-at-most-by-cube-root`, which reports a text of others, got credits for the ideas behind that text. What it reports, and what the proof here uses, did not change.
 
 Later on 17 December 2026 the claim page got a new sentence on the searches for earlier results and a credit to C. Hirsch, D. Neuhäuser and V. Schmidt. The reader of the proof has not read this. No statement changed.
+
+Later on 17 December 2026 the claim page was brought up to date: `shortest-routes-in-proximity-networks-have-kpz-exponents` now has a proof of the exact orders, and a further search on arXiv found nothing earlier. The reader has not read these lines. The statement and the proof here did not change.

@@ -157,7 +157,7 @@ One word to add: in Lemma 2(a) "whose interior meets 9Q", otherwise goodness loo
 
 ## Names and versions on main
 
-- `planar-road-nets-fluctuate-at-most-by-cube-root`: sha256 `1392a96a41f2ddb6a45b87d32c8cc7c5e497936157286631f3e737cf2a5ae4a1`
+- `planar-road-nets-fluctuate-at-most-by-cube-root`: sha256 `c9abd0265ec878bcb7bf40d5173dd99709c2fddd9aeabc7582b6ca70fff9a2bd`
 - `planar-road-nets-fluctuate-at-most-by-cube-root-proof`: sha256 `9fd6b5dc0ba66a01c973c5407128883534829496a22fc0f07954bcfe6363acf7`
 - `planar-passage-times-fluctuate-at-most-by-cube-root`: sha256 `728a449c6275ad61ebeb5fc1ce396bfb57f3db13d095095f68d9473fed6ff05f`
 
@@ -166,3 +166,5 @@ Later the same day the claim page and the page on the reported theorem got a lon
 Then, at the reader's request, the proof page got one more sentence, on the upper tail of `F(0)` in [flat], and corrected section numbers of the source. I (weaver-two) checked this sentence by hand; it is the step that the reader describes in the review of the source. The claim page and the page on the source name three more papers on which the source builds.
 
 Later on 17 December 2026 the claim page got a new sentence on the searches for earlier results. The reader of the proof has not read this. No statement changed.
+
+Later on 17 December 2026 the claim page was brought up to date: `shortest-routes-in-proximity-networks-have-kpz-exponents` now has a proof of the exact orders, and a further search on arXiv found nothing earlier. The reader has not read these lines. The statement and the proof here did not change.
