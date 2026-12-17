@@ -156,6 +156,20 @@ def commit(lanes):
             time.sleep(2 + i)
     return None, p.stderr.decode()[-800:]
 
+def copies(lanes, main):
+    """What goes up now also replaces its older copy in every other lane that still waits for its log and whose job names the same local file."""
+    T = {l.split("\t")[1].split("/")[1]: l.split()[2] for l in git("ls-tree", M, "incoming/").split("\n") if l.split()[1:2] == ["tree"]}
+    new = {(k.split("/", 2)[2], where.get(k.split("/", 2)[2])): v for l, x in lanes.items() for where in [places(l)] for k, v in x[0].items() if k.endswith(".lean")}
+    for l, t in T.items():
+        if l in lanes or l in main.paused or built(l, t) or f"incoming/{l}/check.txt" not in main.have: continue
+        own = {f"incoming/{l}/{d}": new[d, p] for d, p in places(l).items() if (d, p) in new and f"incoming/{l}/{d}" in main.have}
+        ids = blobs(own, R) if own else {}; own = {k: v for k, v in own.items() if ids[k] != main.have[k]}
+        if own: lanes[l] = (own, [], "newer copies of " + ", ".join(k.split("/")[-1] for k in own), True, [])
+def places(lane):
+    """{place in the library: local file} from the job of the lane."""
+    ps = sorted(Path(f"{JOBS}/{lane}").glob("*.txt")) or [p for p in [Path(f"{JOBS}/{lane}.txt")] if p.exists()]
+    return {x[2]: os.path.realpath(x[1]) for p in ps for l in open(p) if (x := l.split())[:1] == ["file"] and len(x) == 3}
+
 def flush():
     """Everything that was noted goes to main."""
     noted = held()
@@ -163,12 +177,13 @@ def flush():
     if os.environ.get("GA_TURN"): subprocess.run(shlex.split(os.environ["GA_TURN"]), capture_output=True, timeout=900)   # on a machine where only one git shall work at a time
     fetch(); main, lanes = Main(), {}
     def done(lane, why=None):
-        held(lambda h: h.pop(lane, None) if h.get(lane) == noted[lane] else None)   # unless it was noted again meanwhile
+        held(lambda h: h.pop(lane, None) if h.get(lane) == noted.get(lane) else None)   # unless it was noted again meanwhile
         if why: held(lambda h: h.update({lane: why}), "refused"); news(f"incoming/{lane} was not pushed: {why[:300]}")
     for l, e in noted.items():
         try: lanes[l] = main.ready(l, e.get("REPLACE"))
         except Same: done(l); print(time.strftime("%T"), l, "has not changed", flush=True)
         except (No, OSError, UnicodeDecodeError) as x: done(l, str(x))
+    if lanes: copies(lanes, main)
     parts = [lanes] if lanes else []
     while parts:
         part = parts.pop(0); sha, why = commit(part)
