@@ -46,6 +46,8 @@ So over `Z^2` the exact condition is that `∫ φ(t) t^(-3/2) dt` converges at i
 
 **Theorem 4 (central extensions).** *Let `E` be a finitely generated group with a central element `e` of infinite order such that `Γ = E/<e>` is virtually nilpotent, and let `D >= 2` be the distortion exponent of `e`, that is, `c m^(1/D) <= |e^m| <= C m^(1/D)`. Let `β = 1 - 1/D`. Over every free action of `Γ` there is one measurable splitting `B` of `E` such that `φ(|B(g, .)|)` is integrable for all `g` and all test functions with `I_β(φ) < ∞`. If `I_β(φ) = ∞`, there is none for `φ`, over any action.*
 
+*More groups.* If one measures a splitting by the word length in `E` in place of the number `B`, the test is the same for every distortion. The page `extensions-split-just-short-of-a-first-moment` proves this for all amenable groups `Γ` of finite Assouad-Nagata dimension, free actions, and distortion like a power or like `log m`; its part 3 uses Theorem 1. With `ψ(t) = φ(t^D)` the integral of `φ(t) t^(-1/D - 1)` becomes that of `ψ(t) t^(-2)`, so Theorem 4 is the nilpotent case.
+
 ## Uses
 
 **1. Trees that go to infinity.** Let every vertex of a random graph with unimodular law, for example a Cayley graph, choose a neighbour as its parent, such that this gives a forest and the law stays unimodular. Suppose that no vertex has infinitely many descendants, and that all degrees are at most `Δ`. Let `D` be the number of descendants of the root, the root included. Then
@@ -65,6 +67,7 @@ Compare this with forms that are not random: on the universal covering of `M` th
 ## The border
 
 - *The tail `1/t` cannot be improved for all groups:* Theorem 3 for exponential growth. If `t P(|h| > t)` tended to infinity for its solution, there would be a concave `φ` with `I_0(φ) < ∞` for which `φ(|h_s|)` is not integrable for some `s`.
+- *If a centre is distorted, `|B|` alone says too little.* If `|e^m|` is like `log m`, Theorem 2 gives a tail of at least `1/t` for `|B|`, but even `log(1 + |B|)` has no finite mean (`extensions-split-just-short-of-a-first-moment`). If the centre is not distorted, `|B|` and the length are comparable, and Theorem 2 is the stronger statement. Together: a splitting of a central extension by `Z` with integrable length exists over some action if and only if the class has finite order.
 - *Finitely many orbits are needed.* If a tree may have vertices of unbounded degree, use 1 fails: the mass can jump from thin to very thin sets in one step.
 - *For groups that are not amenable, a class may have no measurable primitive at all.* Then Theorem 2 is true but says too little. An example is the class of the preimage of `Sp(4,Z)` in the universal covering group of `Sp(4,R)`; the short argument is at the end of the proof.
 
