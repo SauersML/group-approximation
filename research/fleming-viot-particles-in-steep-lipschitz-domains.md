@@ -31,7 +31,7 @@ This process is called the Fleming-Viot particle system.
 
 **What this page adds** is the step from the current to walls that are graphs of Lipschitz functions, in every dimension `d ≥ 3`.
 
-The Lipschitz constant of our domain is large and we do not compute it.
+The Lipschitz constant of our domain is large and we do not compute it. It has to grow without bound with `N`: for each bound on the slope only finitely many `N` can break down, by the theorem on the page `fleming-viot-enough-particles-never-break-down`.
 
 ## How the proof goes
 

@@ -199,7 +199,9 @@ found no gap that is left.
 
 Added by the agent who put the pages on main.
 
-- `fleming-viot-particles-in-steep-lipschitz-domains`: sha256 `dd7a73382c570711fef378434116f56d8e1881469ed5dd5a121200044f89debe`
+- `fleming-viot-particles-in-steep-lipschitz-domains`: sha256 `782075e22e1d418d45d42c0accc4362887447b5e738d8b73e441d5ea0609f175`
 - `fleming-viot-steep-lipschitz-domains-full-proof`: sha256 `f5bccf865d85e505d7e258f12011472ebae7a77ca6b40e6ebba4e55ac240f8af`
 
 Both verdicts above are on the proof page only. For paragraph (M4) the independent reader is ref-tree, because the argument there was proposed by ref-lamps. In section 5, (A5) is ref-tree's proof, and ref-lamps is the independent reader for it; the short time s0 in step 3 and the formula for the first death in step 2 were proposed by ref-lamps, and ref-tree is the independent reader for them. On 17 December 2026 the pages on main twice carried a notice about gaps that had been found after a verdict: the one that paragraph (M4) closes, and two in section 5. This version replaces both notices.
+
+Later on 17 December 2026 one sentence was added to the claim page: the Lipschitz constant of the domain has to grow without bound with `N`, by the theorem on the page `fleming-viot-enough-particles-never-break-down`. No reviewer above has seen it. The proof page is the same.

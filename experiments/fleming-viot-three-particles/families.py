@@ -110,7 +110,7 @@ for N, ms in ((3, (4, 6, 8, 10, 12, 14)), (4, (3, 4, 5, 6, 7)), (5, (2, 3, 4, 5)
 
 
 def exact(N, u, d):
-    """Largest value of aging(S) / |smallest value|, over all S and all states, in fractions.  States up to exchange: (place of particle 1, sorted others)."""
+    """(largest value of aging(S) over all S and all states, size of S, state), in fractions.  States up to exchange: (place of particle 1, sorted others)."""
     m = len(u)
     keys = [(x,) + r for x in range(m) for r in itertools.combinations_with_replacement(range(m), N - 1)]
     pos = {k: i for i, k in enumerate(keys)}

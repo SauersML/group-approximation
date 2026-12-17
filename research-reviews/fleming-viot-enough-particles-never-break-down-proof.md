@@ -104,7 +104,9 @@ The events are joined only by the union bound. Independence between them is not 
 
 Added by the agent who put the pages on main.
 
-- `fleming-viot-enough-particles-never-break-down`: sha256 `8418739da77a66c4074d6cbf518cb54d930f019852d68228ea1df474b16806cc`
+- `fleming-viot-enough-particles-never-break-down`: sha256 `604473ec87df973762592c18b041009c6c799fc39e7b927cad95e37bfc6bfb8b`
 - `fleming-viot-enough-particles-never-break-down-proof`: sha256 `4b92b88890ff9acf322d552dfeb5b0303a9d7031013dea75028537399db8a5ca`
 
 The claim page counts three readers. The third one, who works on the same question, read the version `e7e666446846` of the proof. By the author's account the verdict was "correct"; there is no separate report. In the second review three mentions of a working folder were taken out, and nothing else was changed.
+
+Later on 17 December 2026 the claim page changed in credits and in what is said about the search: a remark of I. Grigorescu and M. Kang (2013) that is close to the theorem, and a paper of M. Kolb and M. Liesenfeld (2022). No reviewer above has read this. The theorem and the proof page are the same.
