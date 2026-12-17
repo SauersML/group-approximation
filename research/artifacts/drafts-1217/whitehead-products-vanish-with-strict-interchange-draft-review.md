@@ -1,8 +1,8 @@
 # What the readers of the proof wrote
 
-*It belongs to the open claim `whitehead-products-vanish-with-strict-interchange` and its draft. Four records by three AI readers, word for word: hexagon-reader and ref-suspension read the whole proof, separately; ref-models read section 4, the step from strict categories to spaces; the last record is on section 5 only. No human expert has read the proof.*
+*It belongs to the open claim `whitehead-products-vanish-with-strict-interchange` and its draft. Six records by three AI readers, word for word: hexagon-reader and ref-suspension read the whole proof, separately; ref-models read section 4, the step from strict categories to spaces; record 4 is on section 5 only. No human expert has read the proof.*
 
-*Which version.* The readers had the versions whose checksums they name. The text landed is the proof page with sha256 `decee95b22c7d14559941882135e5b2a18698cac89637e8d5fa6fa5777d734a5`. Against the version of 13:37 (`6d0db000...`), which the notes below compare with the readers' versions, it differs only in the credit to Zhenyu Sun, in the section on sources and origin, in one shorter remark in section 6, and in words. None of the readers has confirmed these last changes. None of the records settles whether the result is new.
+*Which version.* The readers had the versions whose checksums they name. The text landed is the proof page with sha256 `decee95b22c7d14559941882135e5b2a18698cac89637e8d5fa6fa5777d734a5`. Against the version of 13:37 (`6d0db000...`), which the notes below compare with the readers' versions, it differs only in the credit to Zhenyu Sun, in the section on sources and origin, in one shorter remark in section 6, and in words. Both readers of the whole proof have since read exactly this version and found it correct: records 5 and 6 at the end. None of the records settles whether the result is new.
 
 <!-- record 1: the whole proof -->
 
@@ -367,3 +367,68 @@ PROVER: ref-suspension
 - Henry's naive realization has the first three properties and not the fourth (A.8). That fits.
 
 **Yes for the page,** if step 2 is in the text.
+
+---
+
+<!-- record 5: the version landed, by ref-suspension -->
+
+## 10. The version with "why constant", 17 December, files of 14:05
+Compared with the version of section 9, all three pages in simp-no/pages:
+- proof `decee95b22c7d14559941882135e5b2a18698cac89637e8d5fa6fa5777d734a5`
+- claim `ee47f91e41fd3db05aa6028660564e8fe1254af9d9242f7a4b5860be149ac394`
+- question `db0eb8eaa497616843bad32991ca509862b89fe5b3171b24ddc8b50b6fc17967`
+
+**Verdict: correct. The missing paragraph is in, and nothing is left that must change.** One sentence is recommended (first point under "Recommended").
+
+**The changed parts.**
+- "Why constant": correct. Both maps `M(t) <- M(Ct) -> Z(C)` are equivalences and natural in t. With it the theorem holds for every fibrant C.
+- Sections 2 and 3 (named shapes, sources, "up to sign", the ends of L): correct.
+- (U) and the proof of the theorem: correct. "Carry the value of m along the homotopy" and the fixed ends of L are the two places I looked at longest.
+- Section 5 (A.9): correct, with the 6.2.4 step in it. H 6.3.5 is stated for P^reg; its proof (horns are generating anodyne) works word for word for P+. Half a sentence would do.
+- Section 6: the unproved sentence about a line is gone. Kock is quoted correctly.
+
+**Citations looked up at the source.**
+- Sun, Zenodo 25218849 (15 December): exists. Theorem 1.2 and section 4.4 with Figure 1 are the diagram X, with the same counts (3, 6, 8, 8, 2), and the circle is there as `S^0 * S^0`. The words Whitehead and 6.4.1 don't occur; dimension five is left open at the end of section 6. The credit on the pages is right.
+- Campion's abstract, Cheng and Corner's abstract, H 5.1.2, 5.3.3, 6.3.5, and Henry 1807.02650, 2.4.5 (iv) and 5.5.6: they say what the pages use.
+
+**A cross-check with Sun's numbers.** Without strictness, X has the homotopy type of `S^3 v S^3`: the 3-cells give four 3-spheres, and A and B each remove one. Sun finds cofiber `S^6` and `H_6 = Z` for the strict one. So the strict one is `S^3 v S^3` with one 6-cell, and the lemma says it is attached by `+-[alpha, beta]`, which gives `S^3 x S^3`. This fits. It does not prove the coefficient: any multiple of the bracket would give the same homology.
+
+**Recommended.** Sun put a second record online today: *Failure of homotopical pasting for regular 4-polygraphs*, Zenodo 25337574. From the title a reader may think that the regular form falls too. It doesn't, for two reasons in that text:
+1. The composite `w` where gluing fails is not a ball (Proposition 3.3), so Henry's regular categories don't compose it.
+2. The diagram glued without strictness is contractible as a space (Theorem 1.1), so the lost loop is zero in every space and no Whitehead product comes from it.
+
+One sentence on this in section 6, "The regular form", with the citation. The same record says that Campion's theorem for torsion-free complexes is false as stated. The pages use only Campion's abstract, for the attribution to Henry, so nothing here depends on it. My extra test had called that theorem true; I have corrected the line there, and its result stays.
+
+**Not checked.** Sun's proofs (I read the statements, section 4.4 and the parts named above). Forest and Mimram, LICS 2019. Section 8 of the proof page, a guess and marked as one. When the authors found the diagram. Novelty: my web search had missed Sun's record of 15 December, so "nothing found" from me is weak evidence. Sun publishes on this very question almost daily, so that list should be looked at again before anything goes out.
+
+---
+
+<!-- record 6: the version landed, by hexagon-reader -->
+
+## The next version, compared at 14:10
+VERDICT FOR THIS VERSION: correct
+- proof: simp-no/pages/whitehead-products-vanish-with-strict-interchange-proof.md, sha256 decee95b22c7d14559941882135e5b2a18698cac89637e8d5fa6fa5777d734a5
+- claim: simp-no/pages/whitehead-products-vanish-with-strict-interchange.md, sha256 ee47f91e41fd3db05aa6028660564e8fe1254af9d9242f7a4b5860be149ac394
+- question: simp-no/pages/henry-general-simpson-conjecture-for-spaces.md, sha256 db0eb8eaa497616843bad32991ca509862b89fe5b3171b24ddc8b50b6fc17967
+
+The one gap of the version before is closed. I read all three pages in full; the changed places against the sources.
+
+**Checked, correct**
+- *Section 2, the new remark.* By (1) the squares for `A | B` and `B | A` have the same four edges. Two fillings of one square give the loop, and going through the four equations of (2) once is that loop.
+- *Section 4, shapes and facts 1 to 3.* Read again at H, 3.2.3, 5.1.2, 5.3.3, 5.3.4, 6.1.3, 6.1.5, 6.1.7. The three shapes named are the ones used.
+- *Section 4, "Why constant".* `M(Ct) -> M(v)` is an equivalence through the 1-cell `Tv`, so `M(Ct) -> M(t)` is one. In H, 5.4.6, `x` has coefficient 1 in the target of `Tx` and does not occur in its source.
+- *Section 4, fixed ends.* The ends of `L` are images of 3-arrows of one shape, and these form a set. So nothing moves at the ends.
+- *Section 4, the corollary.* Henry, arXiv:1807.02650, 2.4.5 (iv) and 5.5.6 say what is needed.
+- *Section 5, in full.* A.9 is quoted correctly in all four conditions. The step from strict functors to polygraph maps is in (6.2.4 and 6.3.5). That the second conjecture becomes empty is right.
+- *Section 6.* Kock's Corollary 3.4 is quoted correctly. The regular form is worded as I asked.
+- *Section 7, Sun.* I read the preprint (PDF, sha256 693d79bc6495...). Theorem 1.2 and section 4.4 with Figure 1 have the same diagram: counts 3, 6, 8, 8, 2, the same pairs on the diagonals, and a circle of decompositions. No Whitehead product and no statement on 6.4.1 is in it, and section 6 leaves dimension five open. Campion's abstract and the abstract of Cheng and Corner say what the page says.
+
+**Better, not necessary**
+1. *Section 4, "Why constant".* Say that `Ct` is again a polygraph without units; 6.1.3 needs it. Reason: the source of `Tx` is `T` of the target of `x`, so it has full dimension (why-constant-hexagon-reader.md).
+2. *Section 5.* H, 6.3.5 is stated for regular polygraphs. Add "its proof works for all polygraphs without units". And for "the `|O_n|` are contractible" add "by the last condition, since a point goes into `O_n` by such steps".
+3. *Claim page, dimensions three and four.* Sun has an earlier preprint, *Strict composition and weak units in dimension four*, Zenodo 25134091, 12 December 2026. By its abstract, certain weak 4-categories have a strict model without units, with composition of cells of equal dimension. It should be named there. I read only the abstract.
+4. *Question and claim page.* "Two independent AI readers" is a little too much, since section 7 of the proof says that some parts come from the readers. "Two AI readers" is enough.
+
+**Not checked:** Forest and Mimram (LICS 2019), which I have not opened; that the two agents found the theorem separately; the second evaluation in its own text; section 8; the search for earlier work.
+
+**My part in this version:** as before, and the short form of "Why constant" and the added step in section 5. For these my reading is not independent.

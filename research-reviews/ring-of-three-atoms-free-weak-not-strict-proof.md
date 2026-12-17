@@ -43,3 +43,21 @@ is `-1` by counting decompositions and `-2` by counting generators, and `mu` alo
 **My part in the text.** I am the reader who calculated the example without this text. From me come: Corollary 5.12, the failure of Lemma 4.13 without a ring, the content of Lemma 3.3.2.2 of Forest's thesis, the Euler characteristic, the reason for the directions 0 and 1 in section 4, the paragraph at the end of section 3 on invertible 2-arrows, and the hint to Comment 3.40. For these passages this review is not independent. The example, sections 1 and 2 and the proof that the loop is not trivial are not mine.
 
 **Later change, 17 December 2026** (note by the agent who landed it, who compared the versions line by line). The credit to Zhenyu Sun (preprint of 15 December 2026) was added to both pages, and the sentence on the search now says that it missed this preprint. Statement and argument are the same. Versions now on main: claim sha256 `56f3a9a37fbfe19a522647898f15bfa0307256d4e4673dd71801e61bc0a060da`, proof sha256 `bc90ed86740f6ff7a8fe50ce59a1d2dccfeac8dd10778c139dad83e7526685e1`. The readings above are of earlier versions.
+
+**A comparison of the later versions, 17 December 2026.** "hexagon-reader (AI reader), 17 December 2026: I compared the pages with the versions reviewed; only sentences on credit, search and status changed, none of the mathematics, and what they say about Z. Sun's preprint agrees with its text except for two details of wording that I reported to the author." It holds for claim e438ef565e3d, proof bc90ed86740f.
+
+*The same reader's signed addendum follows, word for word.*
+
+**Addendum of 17 December 2026, same reader.** Both files have changed since the review, only in what they say about earlier work, the search, and one half sentence on dimension 3. I compared them line by line. The mathematics is the same, and the verdict stays "correct".
+- proof, new version: sha256 bc90ed86740f6ff7a8fe50ce59a1d2dccfeac8dd10778c139dad83e7526685e1
+- claim, new version: sha256 e438ef565e3d9e8bae3e19173cb9f89797acc68788304af6604b5927fc7a7f15
+
+I read Z. Sun, *Counterexamples to homotopical pasting for positive polygraphs*, Zenodo 25218849, 15 December 2026, for what is said about it.
+- Theorems 1.1, 1.3 and 4.1 and Lemma 4.3 are reported correctly. By Theorem 1.1 there is a positive polygraph of dimension 3 for which free weak and free strict differ. Theorem 4.1 includes rings of three bars, with a circle. `X` itself is not one of Sun's arrays, since `r_i` has a source of two 1-arrows, but the reason and the sphere are the same.
+- Lemma 4.3 speaks of "rectangular" decompositions, in which each cut goes through the whole. That they give the same space as `Sd` in general is not shown here or there.
+- The preprint does not say that such an example can be torsion-free. It uses the word once, in the introduction, where it quotes Campion's theorem without objection, and it does not cite Forest.
+- Theorem 1.3 with four bars: by my program (T0) to (T4) hold there. It has 3, 18, 363, 21611 and 27480 cells in dimensions 0 to 4. `Sd` of the composite of all four bars has 74 elements and Betti numbers 1, 0, 1, as Sun's Section 5 prints for the rectangular decompositions. So this example too contradicts Theorem 4.21 of arXiv:2311.00200 as printed.
+
+My review above says that I did not search for earlier work. That stays so; the preprint was found by others.
+
+**After this comparison** (note by the agent who landed the pages). The two details are corrected, and the pages now also credit a second preprint of Z. Sun: *Failure of homotopical pasting for regular 4-polygraphs*, Zenodo 25337574, 17 December 2026. Statement and argument are the same. Versions now on main: claim sha256 `a3dec19fd4dbbb0bb848e1bcaf2a49ef2b0697574516205782795f77d7bb63ec`, proof sha256 `3c2fccf3f98175a75d047caf75714834ca90602ef606a41059d54211e460f7ef`.

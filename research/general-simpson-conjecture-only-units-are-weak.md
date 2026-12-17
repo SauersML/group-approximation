@@ -32,7 +32,7 @@ invertible.
 
 There are several forms, because it is not clear what a category without units is. This one makes strict everything that is not itself an
 identity, whiskering included, so it is the strongest. It has one test that all agree on: when strict units are added, one gets the usual
-strict infinity-categories. A form that makes fewer compositions strict, the *regular* one, is a theorem.
+strict infinity-categories. A form that makes fewer compositions strict, the *regular* one, is a theorem for spaces.
 
 ## What is known
 
@@ -42,7 +42,7 @@ strict infinity-categories. A form that makes fewer compositions strict, the *re
   formulation, that of Kock's fair categories.
 - **Regular form.** Only diagrams that are topological balls, with a sphere as boundary, get a strict composite; whiskering and horizontal
   composition do not. For infinity-groupoids: Henry 2018. For `(infinity,n)`-categories: C. Chanavat and A. Hadzihasanovic,
-  *Semi-strictification of (infinity,n)-categories*, 2025 (arXiv:2507.00146).
+  *Semi-strictification of (infinity,n)-categories*, 2025 (arXiv:2507.00146), for their diagrammatic model. That this model describes the usual `(infinity,n)`-categories is not proved for `n > 0` (Introduction there); Chanavat conjectures that it is a localization of them, trivial for `n <= 3` (arXiv:2603.22242, Introduction). From dimension 4 on, free weak and free strict differ also for regular polygraphs: Z. Sun, *Failure of homotopical pasting for regular 4-polygraphs*, Zenodo 25337574, 17 December 2026, Theorem 1.1.
 - **Compositions of cells of equal dimension, dimension four.** Z. Sun, *Strict composition and weak units in dimension four*, Zenodo 25134091, 12 December 2026, states that weak four-categories with a set of 4-arrows for each boundary have such models: composition of cells of the same dimension is strict, units are weak. This is nearer to Simpson's own form than to the one above. We have read only the abstract.
 - The polygraphs without units form a presheaf category on the shapes of single cells, called plexes (Henry, *Non-unital polygraphs form a
   presheaf category*, arXiv:1711.00744). So no Eckmann-Hilton collapse happens in a free object.
