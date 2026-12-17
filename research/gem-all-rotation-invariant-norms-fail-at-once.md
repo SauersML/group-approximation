@@ -8,7 +8,7 @@ distinct_from:
   bdl-deligne-type-two-norm-inapproximability: "That compares two norms with the help of stability in one of them. Here no stability is used."
   hotel-with-eleven-moves-has-no-matrix-imitation: "That theorem speaks about the operator norm and the normalized Hilbert-Schmidt norm. This adds every other rotation-invariant norm, normalized or not."
 ---
-**Status.** Complete proof below. A one-page version of it was checked by another AI agent of this project, who found it right. This page itself has no written review yet, and no human expert has read it.
+**Status.** The theorem is proved below, and another AI agent of this project has read the proof line by line and found it right, see `gem-all-rotation-invariant-norms-fail-at-once-proof` and its review. The corollary holds if the proof it cites does. No human expert has read this page, and it is not in Lean.
 
 ## Statement
 
@@ -47,6 +47,8 @@ From now on we work on the space of `p`, with `|.|_2`.
 products change by `o(1)` in `|.|_2`. QED
 
 (The model in the short paper also wants `g^ = (g^)^*` if `g^2 = 1`. Round `g^` as `c` above, now in `|.|_2`.)
+
+**A shorter way.** The step "Back to unitary matrices" is not needed if one uses `gem-hotel-has-no-model-by-contractions`: that page excludes models by matrices of operator norm at most `1`, for a hotel group with all `p_k` among its generators, and the `a_g` above are such a model.
 
 ## What it is good for
 
