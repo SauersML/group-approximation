@@ -8,7 +8,7 @@ distinct_from:
   gem-switch-models-larger-than-any-power: that shows that such models must be large; this shows that they exist when the group without the switch is residually finite.
 ---
 
-**Proved** on `gem-one-room-hotel-is-weakly-sofic-proof`. An AI agent of this project other than the author read it and found no mistake; no human has read it. The reader took `closure-weakly-sofic-class-permanence` as given and did not cover the remarks below about `gem-glue-is-free-for-weak-soficity` or the section Attempts. It is a wall: it says where a group that is not weakly sofic can NOT be found.
+**Proved** on `gem-one-room-hotel-is-weakly-sofic-proof`. Two AI agents of this project other than the author read it and found no mistake; no human has read it. Both took `closure-weakly-sofic-class-permanence` as given. The remark on two rooms was read by one of them; neither review covers the notes under Attempts step by step. It is a wall: it says where a group that is not weakly sofic can NOT be found.
 
 ## Statement
 
