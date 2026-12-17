@@ -106,3 +106,63 @@ All spins of generation j have |v| at least `c ℓ^k`, so `K_e <= C log(2+|v|)`.
 2. Lemma 2: the loss argument for u at splitting bonds.
 3. (3): the outer ends are shared equally among the segments of generation j.
 4. Section 6: ways of copies at the moment of splitting.
+
+## 9. A shorter proof for d >= 5
+*Same status as the rest: written by one AI agent, read by nobody else.*
+
+### 9.1 The certificate
+Finite irreducible chain with rates c(ζ,ζ'), generator 𝓛, stationary law μ. No reversibility is needed. For any probability ν > 0 put
+
+    X_ν(ζ) = Σ_ζ' [ ν(ζ') c(ζ',ζ) / ν(ζ) - c(ζ,ζ') ].
+
+**Lemma C.** `∫ X_ν dμ >= 0`.
+*Proof.* Let f = μ/ν. By stationarity `0 = Σ μ(ζ) c(ζ,ζ') log( f(ζ')/f(ζ) ) <= Σ μ(ζ) c(ζ,ζ') ( f(ζ')/f(ζ) - 1 ) = Σ ν(ζ) c(ζ,ζ') ( f(ζ') - f(ζ) ) = Σ f(ζ) ν(ζ) X_ν(ζ)`. ∎
+
+If L is reversible for π and ν = Gπ, then X_ν = LG/G. (The inequality is the usual one behind the relative entropy method; no claim of novelty. With `log a <= 2(√a - 1)` one even gets `∫ X_ν dμ >= D`, D the Dirichlet form of √f with respect to ν.)
+
+**How to use it.** With ν = π every generation of the tree costs a fixed amount, and the bound gets worse with n. Now take for ν a measure that **already carries the current**. Then only what happens to TWO walls at the same place is left in X_ν.
+Together with `∫ 𝓛N dμ = 0` for a function N, a lower bound for the current is a **pointwise** inequality between functions. No history, no coupling, no time scales.
+
+### 9.2 Theorem A again, for d >= 5
+System and tree of Sections 1, 2, 6, now with `b > 3`, which fits into `Z^d` if d - 1 > 3. `α > b + 2`. Let the outer spin u at `e in ∂_n` flip at the rate ι = R/B^n if `η_e = 0` and at the rate 2ι if `η_e = 1`.
+
+**The measure ν.** Conductance of the spin v between e and e': `C_v = w_e q(e,e') = min(w_e, w_e')`. Let R_v = ι · (number of outer ends behind v), so `R_v = R B^(-j)` in generation j. Put
+
+    h_e = 1 + R/w_(e0) + Σ_(v on the way from e_0 to e) R_v / C_v,        φ_e = w_e h_e,
+
+and let ν be the product measure with odds `ν(η_e=1)/ν(η_e=0) = φ_e`. By construction `Σ_(e'~e) C_v (h_e' - h_e) = 0` inside, `= -ι` at the outer ends, and `= R` at `e_0`, where `w_(e0)(h_(e0) - 1) = R`.
+
+**X_ν.** For the spin v between e and e':
+- one particle, at e: `q(e,e') (h_e'/h_e - 1) = C_v (h_e' - h_e)/φ_e`;
+- two: `a_v (1/(h_e h_e') - 1)`;  none: `a_v (φ_e φ_e' - w_e w_e')`.
+- Root: `1/h_(e0) - 1` if occupied, `w_(e0)(h_(e0) - 1) = R` if empty. Outer end: `ι/φ_e - 2ι` if occupied, `2ιφ_e - ι` if empty.
+
+Add up the terms with one particle for a fixed occupied e, as if all neighbours were empty: with the root term and ι/φ_e they cancel exactly. What has to be taken back where both e and e' are occupied gives, with the term for two,
+
+    -B_v,     B_v = [ q(e,e')(h_e'^2 - 1) + q(e',e)(h_e^2 - 1) ] / (h_e h_e')  >= 0.
+
+The constants are `R 1{η_(e0)=0} - Σ_∂ ι = -R η_(e0)`. Hence
+
+    X_ν = Σ_v 1{none} a_v(φ_e φ_e' - w_e w_e') + 2ι Σ_∂ φ_e (1-η_e)  -  R η_(e0)  -  ι Σ_∂ η_e  -  Σ_v 1{two} B_v,
+
+and Lemma C says
+
+    R μ(η_(e0)) + ι Σ_∂ μ(η_e) + Σ_v B_v μ(two at v)   <=   Q' := Σ_v a_v φ_e φ_e' + 2ι Σ_∂ φ_e.                      (9.1)
+
+**B_v is as large as a_v.** `h >= h_(e0) = 1 + R r_0^α >= 2` for r_0 large. If e' is the outer one, `h_e >= R_v/w_e` and `C_v = w_e' >= 2^(-α) w_e`, so `h_e <= h_e' <= (1+2^α) h_e`. With `h^2 - 1 >= ¾h^2` we get `B_v >= ¾ q(e',e) h_e/h_e' >= c a_v`.
+
+**The current.** N = number of particles, `∫ 𝓛N dμ = 0`:
+
+    J_n = R - 3ι Σ_∂ μ(η_e) - 2 Σ_v a_v μ(two at v) + 2 Σ_v b_v μ(none at v)   >=   R - C Q'.                         (9.2)
+
+**Q' is small.** `φ_e = w_e + ρ(e)`, `ρ(e) = w_e (h_e - 1) <= C R (x+1)(X/r_0)^(-b)` by (3). So
+
+    Q' <= C R^2 r_0^3 Σ_j ℓ^((3-b)j) + C r_0^(1-2α) + C R ( r_0^(-α) + R r_0 ).
+
+With `R = c r_0^(-3)`, c small and r_0 large, `J_n >= R/2` for all n. As in Section 3, a limit point of the μ_n is stationary and not Gibbs. ∎
+
+With hops slowed down by X^(-κ) the same works for `b > 3 + κ`, so for `κ < d - 4`.
+
+### 9.3 Remarks
+- *Compared with Sections 4 and 5.* No coupling, no meeting estimate (Lemmas 2 and 3), no tree structure used except to write down h. The price is one dimension: ν does not know that two particles near each other are rarer than φφ'. A ν with a factor for pairs should give back `b > 2`. Not done.
+- *Any tree and any rates.* Let u be the potential of a unit current from far away to the root, for the conductances C_v, and `φ = w (1 + Ru)`. The proof uses only this: `Ru >= 1` everywhere; values of u at neighbouring bonds are comparable; `Σ_v a_v φ_e φ_e' <= cR`, with c small depending on that comparison; and φ -> 0 far out. If some R > 0 satisfies all of it, there is a stationary state that is not Gibbs.

@@ -20,4 +20,6 @@ title: "In every dimension d >= 4 a reversible spin system with couplings growin
 On a tree of spins every unsatisfied bond is a particle. A flip moves one particle, or creates or removes a pair. In every Gibbs state the particles sit independently at the bonds, with known small probabilities. Now feed in particles very far away, at a fixed total rate, on a tree with about `x^b` branches at distance `x`. They walk to the root in a time of order `x^2`. If `b > 2`, they are so thin
 that most of them never meet another one, and the root sees a net current, which no Gibbs state has. A tree with `b > 2` fits into `Z^d` if `d - 1 > 2`.
 
+For `d >= 5` the draft has a second, much shorter proof (its Section 9), by an entropy inequality instead of a comparison with independent particles.
+
 For `d = 3` the count is at the border and the proof does not work. For `d <= 2` and uniform bounds the theorem of Holley and Stroock forbids such examples.
