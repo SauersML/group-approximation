@@ -1,3 +1,0 @@
-# aspherical-j, 2026-12-16 20:24: Part J: a docstring names its condition
-GroupApproximation.Aspherical.SimplexDeform GroupApproximation.ZeroHomology.exists_retraction
-GroupApproximation.Aspherical.ZeroHomology GroupApproximation.ZeroHomology.subsingleton_homotopyGroup GroupApproximation.ZeroHomology.connectedSpace_and_subsingleton
