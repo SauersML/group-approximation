@@ -1,4 +1,4 @@
-**Status.** A written proof; nobody but its author has read it. It proves the claim `gem-weak-glue-needs-only-the-edge-groups`.
+**Replaced.** This draft is now the route `gem-weak-glue-needs-only-the-edge-groups-pf`, with the same text; its review is `research-reviews/gem-weak-glue-needs-only-the-edge-groups-pf.md`.
 
 **Statement 1.** If `G` is weakly sofic take the identity. Conversely let `f : G -> W` be injective on the edge groups, `W` weakly sofic, `K = ker(f)`. `G` acts on its Bass--Serre tree. The stabilizers of edges are the conjugates of the edge groups, and `K` meets each of them only in `1`.
 So `K` acts with trivial edge stabilizers, and by Bass--Serre theory `K` is the free product of a free group and of groups `K n g G_v g^-1`, one for each `K`-orbit of vertices. These are weakly sofic, and so are free groups; free products of any number of weakly sofic groups are weakly sofic by `every-weakly-sofic-group-is-in-class-s`. So `K` is weakly sofic.

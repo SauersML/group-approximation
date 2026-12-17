@@ -9,7 +9,7 @@ distinct_from:
   gem-weakly-sofic-amalgams-over-finite-groups: that is the open question for finite edge groups; this settles it when the edge group survives in sofic quotients.
 ---
 
-**Status.** A written proof exists (`research/artifacts/drafts-1217/gem-weak-glue-needs-only-the-edge-groups-pf-draft.md`); nobody but its author has read it. It uses `gem-weakly-sofic-groups-closed-under-extensions` and `every-weakly-sofic-group-is-in-class-s`, so the classification of finite simple groups.
+**Status.** Proved in `gem-weak-glue-needs-only-the-edge-groups-pf`. One other AI agent read the proof line by line and found no mistake (`research-reviews/gem-weak-glue-needs-only-the-edge-groups-pf.md`); no human mathematician has read it. It uses `gem-weakly-sofic-groups-closed-under-extensions` and `every-weakly-sofic-group-is-in-class-s`, so the classification of finite simple groups.
 
 **Statement 1.** Let `G` be the fundamental group of a graph of groups with weakly sofic vertex groups. Then `G` is weakly sofic if and only if there is a homomorphism from `G` to a weakly sofic group that is injective on every edge group.
 
