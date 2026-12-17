@@ -6265,6 +6265,12 @@ import GroupApproximation.Ising.Contours
 import GroupApproximation.Ising.Grid
 import GroupApproximation.Ising.Typical
 import GroupApproximation.Ising.TypicalCells
+import GroupApproximation.Ising.Walls.Compose
+import GroupApproximation.Ising.Walls.Connected
+import GroupApproximation.Ising.Walls.Decompose
+import GroupApproximation.Ising.Walls.Defs
+import GroupApproximation.Ising.Walls.Energy
+import GroupApproximation.Ising.Walls.Interfaces
 import GroupApproximation.JewettKrieger.Action
 import GroupApproximation.JewettKrieger.Averages
 import GroupApproximation.JewettKrieger.Circle

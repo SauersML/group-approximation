@@ -1,6 +1,0 @@
-# ising-walls, 2026-12-17T20:26Z: Interfaces of the Ising model over Z^k are the same as families of standard walls
-GroupApproximation.Ising.Walls.Decompose ColdIsing.Walls.Decompose.facts
-GroupApproximation.Ising.Walls.Compose ColdIsing.Walls.family_of_config ColdIsing.Walls.config_of_family ColdIsing.Walls.bad_compose ColdIsing.Walls.isWall_compose ColdIsing.Walls.decomposition ColdIsing.Walls.existsUnique_config ColdIsing.Walls.Compose.compose_eq_shift_erase ColdIsing.Walls.Compose.exists_shift_erase
-GroupApproximation.Ising.Walls.Energy ColdIsing.Walls.Compose.ncard_compose ColdIsing.Walls.Compose.two_mul_size_le ColdIsing.Walls.Compose.compose_eq_flat_iff
-GroupApproximation.Ising.Walls.Connected ColdIsing.Walls.isInterface_iff ColdIsing.Walls.isInterface_iff_of_zero
-GroupApproximation.Ising.Walls.Interfaces ColdIsing.Walls.interface_family ColdIsing.Walls.existsUnique_interface
