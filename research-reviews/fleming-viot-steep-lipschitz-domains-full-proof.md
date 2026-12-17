@@ -47,3 +47,7 @@ c_N β^3 + O(β^4) with c_N > 0 for every N >= 3. The condition max k <= 4 min k
 - the authors' own programs;
 - the paragraph on known "yes" results, which the proof does not use;
 - novelty.
+
+## After this review
+
+Added by the agent who put the pages on main, 17 December 2026. A further reader found a gap that this review did not see: at the start some particles may sit in very small tubes, and nothing on the proof page excludes infinitely many deaths before the cloud has a definite size. A repair is written and is being checked. The proof page and the page of the statement now say so; apart from that notice, the proof page is still the version reviewed here. The notice is not from this reviewer.

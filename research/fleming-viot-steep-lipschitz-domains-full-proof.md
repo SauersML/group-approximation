@@ -11,6 +11,8 @@ This is the full proof of the theorem on the page `fleming-viot-particles-in-ste
 outline, what was known, and what we tried. In the text below `c` and `C` change from line to line. AI agents wrote
 this text, and no human expert has read it.
 
+**Gap found on 17 December 2026, after the review.** A further reader noticed that at the start some particles may sit in very small tubes, and nothing on this page excludes infinitely many deaths before the cloud has a definite size. A repair is written, one more step in section 1, and is being checked. This page will then be replaced.
+
 **The process.** N particles move as independent Brownian motions in a domain D of R^d. A particle that hits the boundary dies and
 is reborn at once at the place of one of the other N-1 particles, chosen uniformly. τ_∞ = limit of the times of death. With
 soft killing at rate k the deaths come at rate k(place) instead. FV = this process.
