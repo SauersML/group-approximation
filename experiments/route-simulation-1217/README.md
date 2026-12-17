@@ -1,5 +1,14 @@
 # A test of the exponents 1/3 and 2/3 by simulation: forecast, written before the run
 
+**State on 17 December, afternoon. The simulation does not decide yet between 1/3 and 2/5.**
+
+* In the direct test of the estimate behind the upper bound, the relative neighbourhood graph is about 3.5 standard errors away from a plain 2/5. For the Gabriel graph the test decides nothing. A 2/5 with a slowly fading correction is not excluded for either network.
+* The fitted powers are about 0.30 for the length and 0.65 for the straying, at distances up to about 2400. Both are below the 1/3 and 2/3 of the theorem, outside our own forecast, and also not the 0.40 and 0.70 of 2019.
+* One of the signs that we had named beforehand as speaking against the theorem has occurred. The proof is being read again.
+* A second test and a run at larger distances follow. Their forecasts and rules are at the end of this page.
+
+Everything from here on is in the order in which it was written; later parts say so.
+
 17 December 2026. When this file is published, the program has not been run at all. The next steps are a comparison with the definitions on small maps, timings, and then the full run. If the comparison shows a fault in the program, the correction is listed at the end of this page. The forecast stays as it is.
 
 ## Why
