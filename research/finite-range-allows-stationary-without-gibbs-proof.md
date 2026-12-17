@@ -201,6 +201,11 @@ The energy of a move is weighted with the weights of the strips in which the two
 In both cases a_0² gives at most C p_1 p_2 k_2 (k_1/T) a_0², part of 𝐁.
 *Is the way free?* Yes. A wall of strip 1 between y and the junction would be nearer to y than y', and we would be in Case A. In the case g_1 > g_2 y only moves towards the junction, as y stands in a block, so v >= k_1 >= u. ∎
 
+> **Added on 17 December 2026: a reason that was missing.** Case B uses the weights of two walls up to an absolute factor and does not say why. Here is the reason.
+> Let s be the pattern without y and y'. By the proof of (2.1) the pattern with both has the weight `E( exp(-2K'M_v - 2K'M_v') | s )` relative to s. Let v be at least 2R away from v', from the junction and from all other walls; v' may be anywhere. Then Lemma 4 splits this, up to 1±τ, into p_1 q(v') or p_2 q(v'), for y in strip 1 or 2, with the same `q(v') = E( exp(-2K'M_v') | s )`. So S should read `p_1 (k_1/T) Σ_(v') q(v') max_v a(v,v')²`.
+> Where y moves and y' stands still, q(v') cancels. Where one sums over v', `Σ_(v') q(v') <= C p_2 k_2`: at most CR places are nearer than 2R to the junction or to a third wall, each with q(v') <= r^(Cε) p_2, and R r^(Cε)/k_2 is a gain. The rest of Case B is unchanged.
+> *The first reader noticed the omission while reading a shorter proof by the author, and agrees that this reason fits here. The two reviews of this page are older than the remark and don't mention it. The second reader has not seen it.*
+
 **Why this does not depend on the scale:** the upper bound for Γ(Φ) and the lower bound for the moves of a wall contain the same number 𝐜_k. All else has a gain.
 
 ## 7. Proof of the theorem

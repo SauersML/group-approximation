@@ -83,6 +83,11 @@ In place of 𝐁 we now have
 
   Each move of y, with the other walls fixed, is used a bounded number of times, since y is in the block or within 6k of it. *Several gaps:* if other walls stand in the block, this is done in each gap between them, with the nearest wall there as y'. The weights Σ_v E(Γ(Φ^k)|v) of all gaps together are at most 5D'/k, so their number, which can be large here, plays no role. *The terms with a_0²:* for a given block y' has at most 12k places, each with the weight r^(-2E+Cε) for the pair, by (2.1). So a block gives at most `12k (D/k) r^(-2E+Cε) <= r^(-2E-κ+Cε)` times the mean of f². **The factor k cancels.** By (5.1) a strip gives at most log r times this, part of 𝐁'. ∎
 
+> **Added on 17 December 2026: a reason that was missing.** Case B, which is taken over from the main proof, uses the weights of two walls up to an absolute factor and does not say why. Here is the reason.
+> Let s be the pattern without y and y'. By the proof of (2.1) the pattern with both has the weight `E( exp(-2K'M_v - 2K'M_v') | s )` relative to s. Let v be at least 2R away from v', from the junction and from all other walls; v' may be anywhere. Then Lemma 4 splits this, up to 1±τ, into p_1 q(v') or p_2 q(v'), for y in strip 1 or 2, with the same `q(v') = E( exp(-2K'M_v') | s )`. So S should read `p_1 (j_1/T) Σ_(v') q(v') max_v a(v,v')²`.
+> Where y moves and y' stands still, q(v') cancels. Where one sums over v', `Σ_(v') q(v') <= C p_2 j_2`: at most CR places are nearer than 2R to the junction or to a third wall, each with q(v') <= r^(Cε) p_2, and R r^(Cε)/j_2 is a gain. The rest of Case B is unchanged.
+> *The first reader noticed the omission while reading a shorter proof by the author, and agrees that this reason fits here. The two reviews of this page are older than the remark and don't mention it. The second reader has not seen it.*
+
 *In words:* in the main proof a strip has r/j blocks, here only log r. This is the factor r that d = 4 needs.
 
 ## 5. The rest of the proof
