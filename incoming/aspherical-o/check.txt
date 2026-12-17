@@ -1,4 +1,4 @@
-# aspherical-o, 2026-12-16 21:54: The copy of a flat subcomplex in the space W has a conical neighbourhood: sliding along two flows
+# aspherical-o, 2026-12-16 23:26: The copy of a flat subcomplex in the space W has a conical neighbourhood: sliding along two flows
 GroupApproximation.Aspherical.WSlide GroupApproximation.Aspherical.Sphere.exists_slide_W
 GroupApproximation.Aspherical.ConeSlide GroupApproximation.Aspherical.Sphere.exists_slide_cone GroupApproximation.Aspherical.Sphere.sectionHomeo
 GroupApproximation.Aspherical.ConeEmbed GroupApproximation.Aspherical.Sphere.exists_conical_nbhd
