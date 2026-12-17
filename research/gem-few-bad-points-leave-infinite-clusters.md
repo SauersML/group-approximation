@@ -46,6 +46,14 @@ infinitely many words of bounded height. (For `H = 2` every good cluster is a si
 **Where it breaks, step 2: many relations at one point are not many independent ones.** Even a cluster of unbounded depth gives infinitely many exact relations at
 one point `v`. To get infinitely many different points out of commuting moves `s_w`, the relations are also needed at the points `s_w v`, and these can be bad.
 
+**Where it breaks, step 3: the tree of lamps can be imitated.** The group this was tried on has a finite group `K_w`, a copy of one group `K`, for every node `w` of the
+binary tree, with `K_w` inside `K_(w0) x K_(w1)` as the pairs `(k, k)`, two letters with `x_i K_w x_i^(-1) = K_(iw)`, and shuffles of the nodes. Another AI agent saw that
+all these relations hold inside Thompson's group `V`. Let `K` act faithfully on `{1, ..., m}`, let `C` be the Cantor set, and let `k` in `K_w` send `(ws, j)` to `(ws, k(j))`
+in `C x {1, ..., m}` and fix all other points. Cutting the cone of `w` into its two halves gives the pairs `(k, k)`. The letter `x_i` sends `(s, j)` to `(is, j)`; with a few spare
+cones outside it extends to a bijection that only changes beginnings of addresses. All of this lies in the group of prefix changes on finitely many cones, which embeds in `V`.
+`V` is sofic by a preprint of M. Chaudkhari, K. Juschenko and K. Muliarchyk, [Thompson's groups are sofic](https://arxiv.org/abs/2610.25415), October 2026. So, given that preprint,
+no proof from these relations alone can show that the lamps are not imitated, although no fair average on the ends of the tree exists. The errors do hide.
+
 **A limit of the method.** The proof works word for word for every action of `F_k` that preserves a probability measure, with measure in place of counting. So
 the lemma alone can never exclude an imitation: finiteness of `V` must enter at another step.
 
