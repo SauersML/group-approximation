@@ -23,7 +23,7 @@ variable {J : Type*} {R : Rings Front J} {b l : ℕ} {M : ℝ}
 /-! ### All chains end -/
 
 /-- An exponential weight outweighs the rings of one clock. -/
-theorem lintegral_exp_le (hR : R.Nonneg) (hM : ∀ j, R.rate j ≤ M) (h0 : 0 ≤ M) {a : ℝ} (ha : 0 < a)
+theorem lintegral_exp_le (hM : ∀ j, R.rate j ≤ M) (h0 : 0 ≤ M) {a : ℝ} (ha : 0 < a)
     (e : J × ℕ) (t : ℝ) :
     ∫⁻ v, (if v ≤ t then ENNReal.ofReal (Real.exp (a * v)) else 0) ∂times R e ≤
       ENNReal.ofReal (M / a) * ENNReal.ofReal (Real.exp (a * t)) := by
@@ -50,7 +50,7 @@ theorem lintegral_exp_le (hR : R.Nonneg) (hM : ∀ j, R.rate j ≤ M) (h0 : 0 �
         rw [h2, ← ENNReal.ofReal_mul h0, h3, ENNReal.ofReal_mul (div_nonneg h0 ha.le)]
 
 /-- **Almost surely all chains that begin before the time `T` end.** -/
-theorem ae_exists_chains [DecidableEq J] (hR : R.Nonneg) (hM : ∀ j, R.rate j ≤ M) (h0 : 0 ≤ M)
+theorem ae_exists_chains [DecidableEq J] (hM : ∀ j, R.rate j ≤ M) (h0 : 0 ≤ M)
     {near : ℤ → Finset J} (hn : ∀ x, (near x).card ≤ b) {L : ℤ → J × ℕ → Finset ℤ}
     (hL : ∀ x e, (L x e).card ≤ l) (T : ℕ) (x : ℤ) :
     ∀ᵐ ω ∂field (times R), ∃ k,
@@ -79,7 +79,7 @@ theorem ae_exists_chains [DecidableEq J] (hR : R.Nonneg) (hM : ∀ j, R.rate j �
   refine ae_exists_chains_eq_zero (w := fun v ↦ ENNReal.ofReal (Real.exp (a * v)))
     (q := ENNReal.ofReal (1 / 2)) (fun k ↦ ?_) (ENNReal.ofReal_lt_one.2 (by norm_num))
     ENNReal.ofReal_ne_top
-  exact lintegral_chains_le h6 h3 hL h4 h5 (lintegral_exp_le hR hM h0 ha) h2 k x _ (Nat.cast_nonneg T)
+  exact lintegral_chains_le h6 h3 hL h4 h5 (lintegral_exp_le hM h0 ha) h2 k x _ (Nat.cast_nonneg T)
 
 /-! ### The limit -/
 
@@ -90,7 +90,7 @@ structure Good (near : ℤ → Finset J) (L : ℤ → J × ℕ → Finset ℤ) (
   ends : ∀ (T : ℕ) (x : ℤ), ∃ k,
     chains (fun x ↦ near x ×ˢ Finset.range T) L k x ((T : ℝ), true) ω = 0
 
-theorem ae_good [Countable J] [DecidableEq J] (hR : R.Nonneg) (hM : ∀ j, R.rate j ≤ M) (h0 : 0 ≤ M)
+theorem ae_good [Countable J] [DecidableEq J] (hM : ∀ j, R.rate j ≤ M) (h0 : 0 ≤ M)
     {near : ℤ → Finset J} (hn : ∀ x, (near x).card ≤ b) {L : ℤ → J × ℕ → Finset ℤ}
     (hL : ∀ x e, (L x e).card ≤ l) : ∀ᵐ ω ∂field (times R), Good near L ω := by
   have h1 : ∀ e, ∀ᵐ ω ∂field (times R), ∀ i, (e.2 : ℝ) < (ω e).2 i := fun e ↦
@@ -98,7 +98,7 @@ theorem ae_good [Countable J] [DecidableEq J] (hR : R.Nonneg) (hM : ∀ j, R.rat
       (measurableSet_lt measurable_const measurable_fst)
       ((ae_times_mem R e).mono fun v hv ↦ Eventually.of_forall fun _ ↦ hv.1)
   filter_upwards [ae_simple (times_singleton R), ae_all_iff.2 h1,
-    ae_all_iff.2 fun T ↦ ae_all_iff.2 fun x ↦ ae_exists_chains hR hM h0 hn hL T x] with ω h2 h3 h4
+    ae_all_iff.2 fun T ↦ ae_all_iff.2 fun x ↦ ae_exists_chains hM h0 hn hL T x] with ω h2 h3 h4
   refine ⟨h2, ?_, h4⟩
   rintro e _ ⟨i, rfl⟩
   exact h3 e i
@@ -131,7 +131,7 @@ theorem exists_limit_front [Countable J] [DecidableEq J] (hR : IsShort R b l M) 
       exact Finset.mem_product.2 ⟨(hfin n).mem_toFinset.2 (h e he).1, Finset.mem_range.2 (h e he).2⟩
   have hL : ∀ (x : ℤ) (e : J × ℕ), (insert x (look e.1)).card ≤ l + 1 := fun x e ↦
     (Finset.card_insert_le _ _).trans (Nat.add_le_add_right (hl e.1) 1)
-  obtain ⟨S, hS, hSm, hSg⟩ := (ae_good hR.rate_nonneg hR.rate_le hR.nonneg hn hL).exists_measurable_mem
+  obtain ⟨S, hS, hSm, hSg⟩ := (ae_good hR.rate_le hR.nonneg hn hL).exists_measurable_mem
   -- from some set of clocks on, nothing changes up to the time `T`
   have h1 : ∀ ω ∈ S, ∀ (T : ℕ) (x : ℤ), ∃ N, ∀ n ≥ N, ∀ c : ℝ × Bool, c.1 ≤ T →
       Y ((hfin n).toFinset ×ˢ Finset.range n) c ω x =

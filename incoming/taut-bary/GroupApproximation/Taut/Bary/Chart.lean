@@ -10,8 +10,9 @@ set_option autoImplicit false
 # Barycentres in the chart of the whole Euclidean space
 
 The map `y ↦ y / √(1 + |y|²)` is a chart of the ball. Here the theorems about barycentres in the
-ball are carried to this chart and to orthonormal frames, in the form in which the deformation uses
-them (`barycentre`, a term of `Deform.Barycentre`). The mathematics is in the files that are imported.
+ball are carried to this chart and to orthonormal frames, in the form in which the deformation
+uses them (`barycentre`, a term of `Deform.Barycentre`). The mathematics is in the files that are
+imported.
 -/
 
 open MeasureTheory Metric Set Filter Topology InnerProductSpace
@@ -167,20 +168,20 @@ theorem preimage_singleton (e : B ≃ᵐ Boundary V) (ξ : Boundary V) :
 
 omit [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] in
 theorem smallAtoms_map (e : B ≃ᵐ Boundary V) (μ : Measure B) [IsProbabilityMeasure μ]
-    [NoAtoms μ] : SmallAtoms (μ.map e) := by
+    [NullSingletonClass μ] : SmallAtoms (μ.map e) := by
   haveI := Measure.isProbabilityMeasure_map (μ := μ) e.measurable.aemeasurable
   refine SmallAtoms.of_noAtoms (IsProbabilityMeasure.ne_zero _) fun ξ => ?_
   rw [e.map_apply, preimage_singleton, measure_singleton]
 
 theorem smallAtoms_push (e : B ≃ᵐ Boundary V) (k : V → L.Motion) (μ : Measure B)
-    [IsProbabilityMeasure μ] [NoAtoms μ] (q : V) : SmallAtoms (push e k μ q) :=
+    [IsProbabilityMeasure μ] [NullSingletonClass μ] (q : V) : SmallAtoms (push e k μ q) :=
   (smallAtoms_map e μ).map (k q).bd
 
 /-- A map of the boundary, on the unit sphere. -/
 def conj (e : B ≃ᵐ Boundary V) (Ψ : B → B) : Boundary V → Boundary V := e ∘ Ψ ∘ e.symm
 
 theorem admissible_conj (M : IsModel L ν h e k 𝓗) {Ψ : B → B} (hΨ : Measurable Ψ)
-    (hΨ' : ∀ y, NoAtoms ((𝓗.ν y).map Ψ)) : Admissible ν (conj e Ψ) where
+    (hΨ' : ∀ y, NullSingletonClass ((𝓗.ν y).map Ψ)) : Admissible ν (conj e Ψ) where
   measurable := e.measurable.comp (hΨ.comp e.symm.measurable)
   noAtoms ξ := by
     have h1 : ν = (𝓗.ν 0).map e := by rw [M.ν_eq, toBall_zero, Lines.visual_zero]
@@ -261,7 +262,7 @@ theorem inner_second_push (M : IsModel L ν h e k 𝓗) (μ : Measure B) [IsProb
 section Mixtures
 
 variable (hL : L.Homogeneous) (hν : L.IsVisual ν h) (M : IsModel L ν h e k 𝓗) {Ψ : B → B}
-  (hΨ : Measurable Ψ) (hΨ' : ∀ y, NoAtoms ((𝓗.ν y).map Ψ))
+  (hΨ : Measurable Ψ) (hΨ' : ∀ y, NullSingletonClass ((𝓗.ν y).map Ψ))
 
 include hL hν M hΨ hΨ'
 

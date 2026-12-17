@@ -157,9 +157,9 @@ theorem card_unequal_spread [NeZero n] {v : Site d n} {r : ℕ} (hr : 2 * r + 3 
   · intro e he e' he' h
     have h3 := (ends_mem_box (mem_filter.1 he).1).1
     have h4 := (ends_mem_box (mem_filter.1 he').1).1
-    have h5 : roll v e.1 = roll v e'.1 := congrArg Prod.fst h
-    have h6 : e.2 = e'.2 := congrArg Prod.snd h
-    exact Prod.ext (roll_inj_box (r := r + 1) (by omega) h3 h4 h5) h6
+    have h5 : ((roll v e.1, e.2) : Bond d n) = (roll v e'.1, e'.2) := h
+    obtain ⟨h6, h7⟩ := Prod.mk.inj h5
+    exact Prod.ext (roll_inj_box (r := r + 1) (by omega) h3 h4 h6) h7
   · intro f hf
     have hf1 : spread v r τ f.1 ≠ spread v r τ (tip f) := (mem_filter.1 hf).2
     have h3 : f.1 ∈ cube v r ∨ tip f ∈ cube v r := by

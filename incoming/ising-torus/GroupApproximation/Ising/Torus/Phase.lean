@@ -63,6 +63,7 @@ theorem mem_of_agree (hd : 2 ≤ d) {m r : ℕ} (hn : 2 * (2 * m + 1 + r) + 1 < 
   exact mem_plusPhase.2
     ⟨hτ, (ground_const hd hn' hτ 0 x).trans (h₁.symm.trans (ground_eq_zero hd hn' h x))⟩
 
+omit [NeZero n] in
 theorem mirror_mirror (σ : Config d n) : mirror (mirror σ) = σ :=
   funext fun x ↦ Bool.not_not (σ x)
 

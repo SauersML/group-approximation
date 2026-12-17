@@ -407,7 +407,8 @@ end Phase
 
 /-- The distance to the equilibrium does not increase. -/
 theorem tv_lawFromBoth_anti (b : ℝ) {s t : ℝ} (hst : s ≤ t) :
-    tv (lawFromBoth b t) (gibbs (d := d) (n := n) b) ≤ tv (lawFromBoth b s) (gibbs b) := by
+    tv (lawFromBoth b t) (gibbs (d := d) (n := n) b) ≤
+      tv (lawFromBoth b s) (gibbs (d := d) (n := n) b) := by
   have hQ := isGenerator_glauber (d := d) (n := n) b
   have hK := hQ.isKernel_semigroup (sub_nonneg.2 hst)
   have h1 : ∀ σ τ : Config d n, semigroup (glauber b) t σ τ =
@@ -416,16 +417,19 @@ theorem tv_lawFromBoth_anti (b : ℝ) {s t : ℝ} (hst : s ≤ t) :
     have e : s + (t - s) = t := by ring
     rw [← Matrix.mul_apply, ← semigroup_add, e]
   have h2 : lawFromBoth (d := d) (n := n) b t =
-      push (lawFromBoth b s) (semigroup (glauber b) (t - s)) := by
+      push (lawFromBoth (d := d) (n := n) b s) (semigroup (glauber b) (t - s)) := by
     funext τ
-    unfold lawFromBoth push
-    rw [h1, h1, ← sum_add_distrib, sum_div]
+    have h3 : lawFromBoth b t τ = (semigroup (glauber b) t (fun _ ↦ true) τ +
+        semigroup (glauber b) t (fun _ ↦ false) τ) / 2 := rfl
+    have h4 : push (lawFromBoth b s) (semigroup (glauber b) (t - s)) τ =
+        ∑ ρ : Config d n, (semigroup (glauber b) s (fun _ ↦ true) ρ +
+          semigroup (glauber b) s (fun _ ↦ false) ρ) / 2 * semigroup (glauber b) (t - s) ρ τ := rfl
+    rw [h3, h4, h1, h1, ← sum_add_distrib, sum_div]
     exact sum_congr rfl fun ρ _ ↦ by ring
   have h3 := (reversible_gibbs (d := d) (n := n) b).push_semigroup hQ (t - s)
-  calc tv (lawFromBoth b t) (gibbs (d := d) (n := n) b)
-      = tv (push (lawFromBoth b s) (semigroup (glauber b) (t - s)))
-          (push (gibbs b) (semigroup (glauber b) (t - s))) := by rw [h2, h3]
-    _ ≤ tv (lawFromBoth b s) (gibbs b) := hK.tv_push_le _ _
+  have h4 := hK.tv_push_le (lawFromBoth b s) (gibbs b)
+  rw [← h2, h3] at h4
+  exact h4
 
 /-! ## 5. The constants -/
 

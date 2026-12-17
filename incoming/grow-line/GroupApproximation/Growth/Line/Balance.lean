@@ -36,7 +36,8 @@ theorem ae_simple [Countable E] (hν : ∀ e t, ν e {t} = 0) : ∀ᵐ ω ∂fie
   have h1 : ∀ e e', ∀ᵐ ω ∂field ν, ∀ i, ¬ ∃ v, Rung (drop ω e i) e' v ∧ (ω e).2 i = v := by
     intro e e'
     refine ae_forall_ring ν e (Q := fun t ω ↦ ¬ ∃ v, Rung ω e' v ∧ t = v) ?_ ?_
-    · exact (measurableSet_exists_rung e' (measurableSet_eq_fun measurable_fst measurable_snd)).compl
+    · exact (measurableSet_exists_rung e' (Q := fun t v ↦ t = v)
+        (measurableSet_eq_fun measurable_fst measurable_snd)).compl
     · refine Eventually.of_forall fun t ↦ (ae_ne hν e' t).mono fun ω h ↦ ?_
       rintro ⟨v, ⟨j, hj⟩, hv⟩
       exact h j (hj.trans hv.symm)

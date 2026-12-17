@@ -108,7 +108,7 @@ instance isProbabilityMeasure_poissonClock (ν : Measure ℝ) [IsFiniteMeasure �
     IsProbabilityMeasure (poissonClock ν) := by
   constructor
   rw [← lintegral_one, lintegral_poissonClock]
-  set r : ℝ≥0 := (ν Set.univ).toNNReal with hr
+  set r : ℝ≥0 := (ν Set.univ).toNNReal
   have hr' : ν Set.univ = (r : ℝ≥0∞) := (ENNReal.coe_toNNReal (measure_ne_top ν _)).symm
   have hreal : ν.real Set.univ = (r : ℝ) := by
     rw [measureReal_def, hr']

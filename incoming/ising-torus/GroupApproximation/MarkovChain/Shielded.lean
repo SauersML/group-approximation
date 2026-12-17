@@ -51,6 +51,7 @@ noncomputable def shieldedRegion (a b : E → V) (B : Finset V) (σ : V → Bool
 
 theorem mem_shieldedRegion {u : V} :
     u ∈ shieldedRegion a b B σ ↔ ∃ S, S ⊆ B ∧ Shielded a b σ S ∧ u ∈ S := by
+  classical
   unfold shieldedRegion
   rw [mem_biUnion]
   constructor

@@ -66,7 +66,13 @@ theorem exists_limit {A : Type*} [MeasurableSpace A] {Y : ℕ → A → Front}
     exact MeasurableSet.iInter fun x ↦ MeasurableSet.iUnion fun N ↦ MeasurableSet.iInter fun n ↦
       MeasurableSet.iInter fun _ ↦
         measurableSet_eq_fun (measurable_site (hY n) x) (measurable_site (hY N) x)
-  choose! Z hZ using h1
+  have h2 : ∀ a, ∃ h : Front, (∀ x : ℤ, ∃ N, ∀ n ≥ N, Y n a x = Y N a x) →
+      ∀ x : ℤ, ∀ᶠ n in atTop, Y n a x = h x := fun a ↦ by
+    by_cases ha : ∀ x : ℤ, ∃ N, ∀ n ≥ N, Y n a x = Y N a x
+    · obtain ⟨h, hh⟩ := h1 a ha
+      exact ⟨h, fun _ ↦ hh⟩
+    · exact ⟨Y 0 a, fun h ↦ absurd h ha⟩
+  choose Z hZ using h2
   refine ⟨fun a ↦ if a ∈ {a | ∀ x : ℤ, ∃ N, ∀ n ≥ N, Y n a x = Y N a x} then Z a else Y 0 a,
     measurable_front fun x ↦ ?_, fun a ha x ↦ ?_⟩
   · have h2 : ∀ n, Measurable fun a ↦
@@ -135,9 +141,12 @@ theorem measurableSet_before : MeasurableSet {p : (ℝ × Bool) × ℝ | Before 
 theorem measurableSet_exists_rung {Y : Type*} [MeasurableSpace Y] (e : E) {Q : Y → ℝ → Prop}
     (hQ : MeasurableSet {p : Y × ℝ | Q p.1 p.2}) :
     MeasurableSet {p : Y × (E → Reading) | ∃ v, Rung p.2 e v ∧ Q p.1 v} := by
-  have h1 : Measurable fun p : Reading × Y ↦ ∃ i, Q p.2 (p.1.2 i) :=
-    measurable_rings_prod fun k ↦ Measurable.exists fun i ↦ measurableSet_setOf.1
-      ((measurable_snd.prodMk ((measurable_pi_apply i).comp measurable_fst)) hQ)
+  have h1 : Measurable fun p : Reading × Y ↦ ∃ i, Q p.2 (p.1.2 i) := by
+    refine measurable_rings_prod fun k ↦ ?_
+    have h2 : Measurable fun p : (Fin k → ℝ) × Y ↦ ∃ i, Q p.2 (p.1 i) :=
+      Measurable.exists fun i ↦ measurableSet_setOf.1
+        ((measurable_snd.prodMk ((measurable_pi_apply i).comp measurable_fst)) hQ)
+    exact h2
   have h2 : MeasurableSet {p : Y × (E → Reading) | ∃ i, Q p.1 ((p.2 e).2 i)} :=
     measurableSet_setOf.2
       (h1.comp (((measurable_pi_apply e).comp measurable_snd).prodMk measurable_fst))
@@ -181,7 +190,8 @@ theorem measurable_lastTime (Λ : Finset E) :
         exact ⟨v, ⟨h3, e, he, h4⟩, h5⟩
     rw [h2]
     exact Finset.measurableSet_biUnion Λ fun e _ ↦
-      measurableSet_exists_rung e (measurableSet_before.inter (measurable_snd hB))
+      measurableSet_exists_rung e (Q := fun c v ↦ Before c v ∧ v ∈ B)
+        (measurableSet_before.inter (measurable_snd hB))
   refine measurable_of_Ioi fun a ↦ ?_
   have h3 : (fun z : (ℝ × Bool) × (E → Reading) ↦ lastTime Λ z.1 z.2) ⁻¹' Ioi a =
       {z | ∃ v ∈ rungs Λ z.1 z.2, v ∈ Ioi a} ∪
@@ -191,8 +201,12 @@ theorem measurable_lastTime (Λ : Finset E) :
     · simp [lastTime, h]
     · have h4 : a < lastTime Λ z.1 z.2 ↔ ∃ v ∈ rungs Λ z.1 z.2, a < v :=
         lt_csSup_iff (finite_rungs Λ z.1 z.2).bddAbove h
-      have h5 : ∃ v, v ∈ rungs Λ z.1 z.2 := h
-      simp [h4, h5]
+      constructor
+      · exact fun hz ↦ Or.inl (h4.1 hz)
+      · rintro (hz | hz)
+        · exact h4.2 hz
+        · obtain ⟨v, hv⟩ := h
+          exact (hz.1 ⟨v, hv, mem_univ v⟩).elim
   rw [h3]
   exact (h1 _ measurableSet_Ioi).union ((h1 _ MeasurableSet.univ).compl.inter (MeasurableSet.const _))
 
@@ -299,7 +313,8 @@ theorem measurable_stateN (hmv : ∀ e, Measurable (mv e)) (n : ℕ) :
         {z : (ℝ × Bool) × (E → Reading) | Rung z.2 e (lastTime Λ z.1 z.2)} := by
       intro e
       have h4 : MeasurableSet {p : ℝ × (E → Reading) | ∃ v, Rung p.2 e v ∧ p.1 = v} :=
-        measurableSet_exists_rung e (measurableSet_eq_fun measurable_fst measurable_snd)
+        measurableSet_exists_rung e (Q := fun t v ↦ t = v)
+          (measurableSet_eq_fun measurable_fst measurable_snd)
       have h5 : {z : (ℝ × Bool) × (E → Reading) | Rung z.2 e (lastTime Λ z.1 z.2)} =
           (fun z ↦ (lastTime Λ z.1 z.2, z.2)) ⁻¹'
             {p : ℝ × (E → Reading) | ∃ v, Rung p.2 e v ∧ p.1 = v} := by

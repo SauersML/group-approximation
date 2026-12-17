@@ -129,13 +129,13 @@ theorem Few.above {s : ℕ} {x : K.Cell} {m : K.B → ℕ} (hf : Few s m) (hx : 
     have hw : w a = 0 := by
       rw [Pi.add_apply, Pi.single_eq_same] at h1
       omega
-    rw [hx.eq e c hc.le, comb_add, comb_single, comb_eq_zero (m := w) fun b hb => ?_, add_zero]
-    have hba : b ≠ a := by
-      rintro rfl
-      exact hb hw
-    refine atomX_gt e ((h2 b hba ?_).trans_lt hc)
-    rw [Pi.add_apply, Pi.single_eq_of_ne hba, zero_add]
-    exact hb
+    have h3 : K.comb w e c = 0 := by
+      refine comb_eq_zero fun b hb => ?_
+      have hba : b ≠ a := fun h4 => hb (h4 ▸ hw)
+      refine atomX_gt e ((h2 b hba ?_).trans_lt hc)
+      rw [Pi.add_apply, Pi.single_eq_of_ne hba, zero_add]
+      exact hb
+    rw [hx.eq e c hc.le, comb_add, comb_single, h3, add_zero]
 
 /-- If both factors of `y #_j z` have something above dimension `j`, then `j ≤ s`. -/
 theorem le_of_not_trivial {s j : ℕ} {y z : K.Cell} {h} {m : K.B → ℕ} (hf : Few s m)

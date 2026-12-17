@@ -170,6 +170,7 @@ of the sum of all weights. -/
 theorem sum_not_short_le (hd : 2 ≤ d) {m : ℕ} (hm : 1 ≤ m) (hn : 2 * m + 1 ≤ n) (b : ℝ)
     {S : Finset (Config d n)} (hS : ∀ σ ∈ S, ¬ Short m σ) : ∑ σ ∈ S, weight b σ ≤
       (Real.exp (∑ A ∈ long d n m, bondWeight b A) - 1) * ∑ σ : Config d n, weight b σ := by
+  classical
   obtain ⟨F, hF⟩ : ∃ F : Finset (Finset (Bond d n)) × Config d n → ℝ,
       ∀ p, F p = (∏ A ∈ p.1, bondWeight b A) * weight b p.2 := ⟨_, fun _ ↦ rfl⟩
   have hF0 : ∀ p, 0 ≤ F p := by

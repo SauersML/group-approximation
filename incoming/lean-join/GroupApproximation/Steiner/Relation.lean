@@ -33,7 +33,9 @@ theorem Is.unique {n : ℕ} {x y z z' : X} (h : C.Is n x y z) (h' : C.Is n x y z
   obtain ⟨b, rfl⟩ := h'
   rfl
 
-theorem Is.glue {n : ℕ} {x y z : X} (h : C.Is n x y z) : C.tgt n x = C.src n y := h.1
+theorem Is.glue {n : ℕ} {x y z : X} (h : C.Is n x y z) : C.tgt n x = C.src n y := by
+  obtain ⟨a, -⟩ := h
+  exact a
 
 theorem exists_is {n : ℕ} {x y : X} (h : C.tgt n x = C.src n y) : ∃ z, C.Is n x y z :=
   ⟨_, h, rfl⟩

@@ -262,7 +262,7 @@ theorem exists_barycentre (hn : 2 ≤ n) (hN : 4 ≤ n * Module.finrank ℝ K)
     (hL : ∀ y, (𝓗.L y : V K n →L[ℝ] V K n) = frame y) (hβ : ∀ b y, 𝓗.β b y = buse b (chart y))
     (hν : ∀ y, 𝓗.ν y = visual (chart y)) (hh : 𝓗.h = entropy K n) :
     ∃ 𝓑 : Deform.Barycentre 𝓗, ∀ (g : hypGroup K n) (μ : Measure (Bdry K n))
-      [IsProbabilityMeasure μ] [NoAtoms μ],
+      [IsProbabilityMeasure μ] [NullSingletonClass μ],
       𝓑.bar (μ.map fun b => g • b) = chart.symm (g • chart (𝓑.bar μ)) := by
   have hfin : Module.finrank ℝ (V K n) = n * Module.finrank ℝ K := finrank_V
   have hδ : 1 ≤ Module.finrank ℝ K := Module.finrank_pos

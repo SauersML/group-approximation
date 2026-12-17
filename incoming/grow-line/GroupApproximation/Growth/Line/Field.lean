@@ -92,11 +92,15 @@ noncomputable def sumAt (Φ : ℝ → (E → Reading) → ℝ≥0∞) (e : E) (r
 
 theorem measurable_sumAt {Φ : ℝ → (E → Reading) → ℝ≥0∞} (h : Measurable (Function.uncurry Φ))
     (e : E) : Measurable fun p : Reading × (E → Reading) ↦ sumAt Φ e p.1 p.2 := by
-  refine measurable_rings_prod fun k ↦ Finset.measurable_fun_sum _ fun i _ ↦ ?_
-  have h1 : Measurable fun p : (Fin k → ℝ) × (E → Reading) ↦
-      Function.update p.2 e (dropRing ⟨k, p.1⟩ i) :=
+  refine measurable_rings_prod fun k ↦ ?_
+  have h1 : ∀ i : Fin k, Measurable fun p : (Fin k → ℝ) × (E → Reading) ↦
+      Function.update p.2 e (dropRing ⟨k, p.1⟩ i) := fun i ↦
     measurable_update'.comp (measurable_snd.prodMk ((measurable_dropRing k i).comp measurable_fst))
-  exact h.comp (((measurable_pi_apply i).comp measurable_fst).prodMk h1)
+  have h2 : Measurable fun p : (Fin k → ℝ) × (E → Reading) ↦
+      ∑ i : Fin k, Φ (p.1 i) (Function.update p.2 e (dropRing ⟨k, p.1⟩ i)) :=
+    Finset.measurable_fun_sum _ fun i _ ↦
+      h.comp (((measurable_pi_apply i).comp measurable_fst).prodMk (h1 i))
+  exact h2
 
 theorem measurable_ring_sum {Φ : ℝ → (E → Reading) → ℝ≥0∞} (h : Measurable (Function.uncurry Φ))
     (e : E) : Measurable fun ω : E → Reading ↦ ∑ i, Φ ((ω e).2 i) (drop ω e i) :=
@@ -140,8 +144,10 @@ theorem ae_forall_ring (ν : E → Measure ℝ) [∀ e, IsFiniteMeasure (ν e)] 
     ∀ᵐ ω ∂field ν, ∀ i, Q ((ω e).2 i) (drop ω e i) := by
   classical
   have h1 : Measurable (Function.uncurry fun (t : ℝ) (ω : E → Reading) ↦
-      if Q t ω then (0 : ℝ≥0∞) else 1) :=
-    Measurable.ite hQ measurable_const measurable_const
+      if Q t ω then (0 : ℝ≥0∞) else 1) := by
+    have h2 : Measurable fun p : ℝ × (E → Reading) ↦ if Q p.1 p.2 then (0 : ℝ≥0∞) else 1 :=
+      Measurable.ite hQ measurable_const measurable_const
+    exact h2
   have h2 : ∫⁻ ω, ∑ i, (if Q ((ω e).2 i) (drop ω e i) then (0 : ℝ≥0∞) else 1) ∂field ν = 0 := by
     rw [lintegral_ring_sum ν e h1]
     have h3 : ∀ᵐ t ∂ν e, ∫⁻ ω, (if Q t ω then (0 : ℝ≥0∞) else 1) ∂field ν = 0 := by
@@ -186,13 +192,14 @@ theorem integral_ring_sum_of_nonneg (ν : E → Measure ℝ) [∀ e, IsFiniteMea
     Integrable.of_bound hΦ.aestronglyMeasurable C (Filter.Eventually.of_forall fun z ↦ by
       rw [Real.norm_eq_abs, abs_of_nonneg (h0 _ _)]
       exact hC _ _)
+  have h8 : ∀ z : ℝ × (E → Reading), 0 ≤ Φ z.1 z.2 := fun z ↦ h0 z.1 z.2
   constructor
   · refine ⟨h4.aestronglyMeasurable, ?_⟩
     rw [hasFiniteIntegral_iff_ofReal (Filter.Eventually.of_forall h3), h6,
-      ← hasFiniteIntegral_iff_ofReal (Filter.Eventually.of_forall fun z ↦ h0 _ _)]
+      ← hasFiniteIntegral_iff_ofReal (Filter.Eventually.of_forall h8)]
     exact h7.2
   · rw [integral_eq_lintegral_of_nonneg_ae (Filter.Eventually.of_forall h3) h4.aestronglyMeasurable,
-      h6, integral_eq_lintegral_of_nonneg_ae (Filter.Eventually.of_forall fun z ↦ h0 _ _) h7.1]
+      h6, integral_eq_lintegral_of_nonneg_ae (Filter.Eventually.of_forall h8) h7.1]
 
 /-- **Mecke's formula for bounded real functions.** -/
 theorem integral_ring_sum (ν : E → Measure ℝ) [∀ e, IsFiniteMeasure (ν e)] (e : E)
@@ -202,9 +209,10 @@ theorem integral_ring_sum (ν : E → Measure ℝ) [∀ e, IsFiniteMeasure (ν e
       ∫ ω, ∑ i, Φ ((ω e).2 i) (drop ω e i) ∂field ν =
         ∫ z, Φ z.1 z.2 ∂(ν e).prod (field ν) := by
   have hC0 : 0 ≤ C := (abs_nonneg _).trans (hC 0 fun _ ↦ ⟨0, Fin.elim0⟩)
+  have hC1 : ∀ t ω, 0 ≤ Φ t ω + C := fun t ω ↦ by linarith [neg_le_of_abs_le (hC t ω)]
+  have hC2 : ∀ t ω, Φ t ω + C ≤ C + C := fun t ω ↦ add_le_add (le_of_abs_le (hC t ω)) le_rfl
   obtain ⟨h1, h2⟩ := integral_ring_sum_of_nonneg ν e (Φ := fun t ω ↦ Φ t ω + C) (C := C + C)
-    (hΦ.add_const C) (fun t ω ↦ neg_le_iff_add_nonneg.1 (neg_le_of_abs_le (hC t ω)))
-    fun t ω ↦ add_le_add (le_of_abs_le (hC t ω)) le_rfl
+    (hΦ.add_const C) hC1 hC2
   obtain ⟨h3, h4⟩ := integral_ring_sum_of_nonneg ν e (Φ := fun _ _ ↦ C) (C := C)
     measurable_const (fun _ _ ↦ hC0) fun _ _ ↦ le_rfl
   have h5 : (fun ω : E → Reading ↦ ∑ i, Φ ((ω e).2 i) (drop ω e i)) =

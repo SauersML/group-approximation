@@ -650,7 +650,8 @@ def simplexIncl (f : V ↪o W) : Incl (simplexOn V) (simplexOn W) where
       rwa [hb', Finset.map_nonempty] at this
     exact ⟨⟨s.1.erase v, hne⟩, Subtype.ext hb'.symm⟩
 
-theorem simplexIncl_refl : simplexIncl (RelEmbedding.refl (· ≤ ·) : V ↪o V) = Incl.refl (simplexOn V) :=
+theorem simplexIncl_refl :
+    simplexIncl (RelEmbedding.refl (· ≤ ·) : V ↪o V) = Incl.refl (simplexOn V) :=
   Incl.ext' fun _ => Subtype.ext Finset.map_refl
 
 theorem simplexIncl_trans {X : Type} [Fintype X] [LinearOrder X] (f : V ↪o W) (g : W ↪o X) :

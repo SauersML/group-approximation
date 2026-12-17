@@ -40,9 +40,12 @@ variable {D : ℤ → Finset E} {L : ℤ → E → Finset ℤ}
 
 theorem measurable_sum_rungs {A : Type*} [MeasurableSpace A] {f : A → Reading} (hf : Measurable f)
     {H : A × ℝ → ℝ≥0∞} (hH : Measurable H) : Measurable fun a ↦ ∑ i, H (a, (f a).2 i) := by
-  have h1 : Measurable fun p : Reading × A ↦ ∑ i, H (p.2, p.1.2 i) :=
-    measurable_rings_prod fun k ↦ Finset.measurable_fun_sum _ fun i _ ↦
-      hH.comp (measurable_snd.prodMk ((measurable_pi_apply i).comp measurable_fst))
+  have h1 : Measurable fun p : Reading × A ↦ ∑ i, H (p.2, p.1.2 i) := by
+    refine measurable_rings_prod fun k ↦ ?_
+    have h2 : Measurable fun p : (Fin k → ℝ) × A ↦ ∑ i : Fin k, H (p.2, p.1 i) :=
+      Finset.measurable_fun_sum _ fun i _ ↦
+        hH.comp (measurable_snd.prodMk ((measurable_pi_apply i).comp measurable_fst))
+    exact h2
   exact h1.comp (hf.prodMk measurable_id)
 
 open Classical in
@@ -127,10 +130,12 @@ theorem lintegral_chains_le (hw : Measurable w) (hD : ∀ x, (D x).card ≤ n)
     rw [lintegral_one, measure_univ, pow_zero, one_mul]
     exact h1 _ hc
   | succ k ih =>
-    intro x c hc
+    intro x c _
     -- one ring of the clock `e`, and the chains that go on from it
     have h2 : ∀ e, Measurable (Function.uncurry fun (v : ℝ) (ω : E → Reading) ↦
         if Before c v then ∑ y ∈ L x e, chains D L k y (v, false) ω else 0) := fun e ↦ by
+      change Measurable fun p : ℝ × (E → Reading) ↦
+        if Before c p.1 then ∑ y ∈ L x e, chains D L k y (p.1, false) p.2 else 0
       refine Measurable.ite ?_ (Finset.measurable_fun_sum _ fun y _ ↦ ?_) measurable_const
       · exact (measurable_const.prodMk measurable_fst) measurableSet_before
       · exact (measurable_chains k y).comp ((measurable_fst.prodMk measurable_const).prodMk

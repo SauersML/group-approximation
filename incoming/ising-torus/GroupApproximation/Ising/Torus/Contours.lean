@@ -453,13 +453,11 @@ theorem exists_isle (hd : 2 ≤ d) {σ : Config d n} {A : Finset (Bond d n)}
   · rw [← hk]
     exact Finset.image_subset_image hWbox
 
-omit [NeZero n] in
 open scoped Classical in
 /-- The island with the boundary `A`, if there is one. -/
 def isle (A : Finset (Bond d n)) : Finset (Site d n) :=
   if h : ∃ V, Isle A V then h.choose else ∅
 
-omit [NeZero n] in
 theorem isle_spec {A : Finset (Bond d n)} (h : ∃ V, Isle A V) : Isle A (isle A) := by
   unfold isle
   rw [dif_pos h]
