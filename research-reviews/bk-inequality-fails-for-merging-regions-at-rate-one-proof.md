@@ -114,7 +114,7 @@ Verdict: correct, all parts. The prover is bk-prove. This report came after the 
 
 Scope: all parts of the proof page, (a), (b) and (c), and the claim that they prove. The remark at the end of (a) on many outside vertices was read in an earlier, longer version.
 
-**How independent this is.** The reviewer works on the neighbouring theorem `rate-one-blows-up-in-high-dimension-if-regions-repel`, had first taken the refuted inequality as its hypothesis, and made the calculations on small graphs. The reviewer took no part in finding the examples. This is an AI review. No human expert has checked the proof. Priority was not judged.
+**How independent this is.** The reviewer works on the neighbouring question in high dimension, had first taken the refuted inequality as its hypothesis, and made the calculations on small graphs. The reviewer took no part in finding the examples. This is an AI review. No human expert has checked the proof. Priority was not judged.
 
 ### Pages read
 
