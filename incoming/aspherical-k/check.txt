@@ -1,5 +1,6 @@
-# aspherical-k, 2026-12-16 17:49: The top homology of a closed connected topological manifold is 0 or Z, and a map that covers an open set once is injective on it
+# aspherical-k, 2026-12-16 19:11: The top homology of a closed connected topological manifold is 0 or Z, and a map that covers an open set once is injective on it
 GroupApproximation.ManifoldDegree.CompactSupport GroupApproximation.ManifoldDegree.exists_compact_support GroupApproximation.ManifoldDegree.isZero_homology_compl_of_isCompact
 GroupApproximation.ManifoldDegree.LocalDegree GroupApproximation.ManifoldDegree.alike_all GroupApproximation.ManifoldDegree.eq_zero_of_loc_eq_zero
+GroupApproximation.ManifoldDegree.CoversOnce GroupApproximation.ManifoldDegree.isZero_or_nonempty_iso_int_of_hasBalls GroupApproximation.ManifoldDegree.injective_of_coversOnce_of_hasBalls GroupApproximation.ManifoldDegree.comp_self_of_coversOnce_of_hasBalls GroupApproximation.ManifoldDegree.coversOnce_of_existsUnique
 GroupApproximation.ManifoldDegree.ChartBalls GroupApproximation.ManifoldDegree.hasBalls_of_chartedSpace
 GroupApproximation.ManifoldDegree.TopClass GroupApproximation.ManifoldDegree.isZero_or_nonempty_iso_int GroupApproximation.ManifoldDegree.injective_of_coversOnce GroupApproximation.ManifoldDegree.hasDegreeOne_comp_self GroupApproximation.ManifoldDegree.isIso_of_coversOnce

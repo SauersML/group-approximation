@@ -339,7 +339,7 @@ theorem IsBall.alike_compl (h : IsBall p V) (hk : 1 ≤ k) {C : Set M} (hCV : C 
 theorem IsBall.alike_same [T2Space M] (h : IsBall p V) (hk : 1 ≤ k) {y y' : M} (hy : y ∈ V)
     (hy' : y' ∈ V) : Alike (loc k h.isOpen hy) (loc k h.isOpen hy') := by
   have hK : IsCompact (convexHull ℝ ({p y, p y'} : Set E)) :=
-    (Set.toFinite ({p y, p y'} : Set E)).isCompact_convexHull
+    (Set.toFinite ({p y, p y'} : Set E)).isCompact_convexHull ℝ
   have hKV : convexHull ℝ ({p y, p y'} : Set E) ⊆ p '' V := by
     refine convexHull_min ?_ h.convex
     rintro z (rfl | rfl)
