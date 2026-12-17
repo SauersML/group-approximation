@@ -4,18 +4,24 @@ import GroupApproximation.MultipleAverages.Step
 /-!
 # Multiple ergodic averages converge for every countable group
 
-Let `Γ` be a countable group and `T 0, ..., T (k - 1)` commuting measure-preserving actions of `Γ` on
-a probability space `(X, μ)`. Write `(T^g f)(x) = f (g⁻¹ x)`, and for bounded measurable functions
-`f 0, ..., f (k - 1)` let
+Let `Γ` be a countable group and `T 0, ..., T (k - 1)` commuting measure-preserving actions of `Γ`
+on a probability space `(X, μ)`. Write `(T^g f)(x) = f (g⁻¹ x)`, and for bounded measurable
+functions `f 0, ..., f (k - 1)` let
 
   `u g = T₀^g (f 0) · T₀^g T₁^g (f 1) · ⋯ · T₀^g ⋯ T_{k-1}^g (f (k - 1))`.
 
 `multiple_averages_converge`: there is a function `F ∈ L²(X, μ)` such that, for every probability
-measure `κ` on `Γ` whose support generates `Γ`, the mean of `u (h g)` over the first `N + 1` positions
-`g` of the random walk with steps of law `κ` converges to `F` in `L²(X, μ)`, uniformly in `h ∈ Γ`.
+measure `κ` on `Γ` whose support generates `Γ` as a group, the mean of `u (h g)` over the first
+`N + 1` positions `g` of the random walk with steps of law `κ` converges to `F` in `L²(X, μ)`,
+uniformly in `h ∈ Γ`. There is always such a `κ` (`exists_generating_measure`).
 
 There is no assumption on `Γ`, except that it is countable. For amenable groups and averages over
-Følner sequences this is due to T. Austin and to P. Zorin-Kranich.
+Følner sequences the theorem is due to P. Zorin-Kranich (arXiv:1111.7292, Theorem 1.1). T. Austin
+gave a second proof, together with recurrence (arXiv:1309.4315). For two actions it is due to
+V. Bergelson, R. McCutcheon and Q. Zhang (1997).
+
+These authors write `f (g x)` where we write `f (g⁻¹ x)`. The averages in their form are the case
+`h = 1` of the theorem for the law of the inverses of the steps, and the limit `F` is the same.
 -/
 
 set_option linter.unusedSectionVars false
@@ -31,8 +37,8 @@ section Statement
 
 variable {Γ : Type u} [Group Γ] {X : Type u}
 
-/-- Actions `T 0, T 1, ...` of `Γ` on a measure space that preserve the measure and commute with each
-other. (The maps of one and the same action need not commute.) -/
+/-- Actions `T 0, T 1, ...` of `Γ` on a measure space that preserve the measure and commute with
+each other. (The maps of one and the same action need not commute.) -/
 structure CommutingActions [MeasurableSpace X] (μ : Measure X) (T : ℕ → Γ → X → X) : Prop where
   one : ∀ i x, T i 1 x = x
   mul : ∀ i g h x, T i (g * h) x = T i g (T i h x)
@@ -197,7 +203,8 @@ lemma multi_preserves (hT : CommutingActions μ T) (k : ℕ) (x : ℕ → Γ) :
   | zero => exact MeasurePreserving.id μ
   | succ k ih => exact ih.comp (hT.preserves k (x k))
 
-/-- On sequences that are `g` at the first `j` places and `1` afterwards, `multi` is `partialProd`. -/
+/-- On sequences that are `g` at the first `j` places and `1` afterwards, `multi` is
+`partialProd`. -/
 lemma multi_seg (hT : CommutingActions μ T) (j k : ℕ) (hjk : j ≤ k) (g : Γ) (p : X) :
     multi T k (seg 0 j g) p = partialProd T j g p := by
   have h1 : ∀ i ≤ j, ∀ p, multi T i (seg 0 j g) p = partialProd T i g p := by
@@ -322,8 +329,8 @@ lemma norm_sub_sq_L2 (v F : Lp ℝ 2 μ) {V : X → ℝ} (hV : (v : X → ℝ) =
 
 /-- **Multiple ergodic averages converge for every countable group.** Let `T 0, T 1, ...` be
 commuting measure-preserving actions of a countable group `Γ` on a probability space, `k` a natural
-number, and `f 0, f 1, ...` bounded measurable functions. There is an `F` in `L²` such that for every
-probability measure `κ` on `Γ` whose support generates `Γ`, the means of
+number, and `f 0, f 1, ...` bounded measurable functions. There is an `F` in `L²` such that for
+every probability measure `κ` on `Γ` whose support generates `Γ` as a group, the means of
 `∏ j < k, T₀^(h g) ⋯ T_j^(h g) (f j)` over the first `N + 1` positions `g` of the random walk with
 steps of law `κ` converge to `F` in `L²` for `N → ∞`, uniformly in `h ∈ Γ`. -/
 theorem multiple_averages_converge {T : ℕ → Γ → X → X} (hT : CommutingActions μ T) (k : ℕ)
@@ -354,18 +361,16 @@ theorem multiple_averages_converge {T : ℕ → Γ → X → X} (hT : CommutingA
     calc ‖(∫ g, toL2 μ (U (actW hT k) φ k (h * g)) ∂walk κ N) - F‖ ^ 2 ≤ Real.sqrt ε ^ 2 :=
           pow_le_pow_left₀ (norm_nonneg _) (hN h) 2
       _ = ε := Real.sq_sqrt hε.le
-  -- there is at least one walk: any measure that charges every element
-  by_cases hex : ∃ κ : Measure Γ, IsProbabilityMeasure κ ∧ Subgroup.closure {g | κ {g} ≠ 0} = ⊤
-  · obtain ⟨κ₀, hκ₀, hg₀⟩ := hex
-    have hav₀ := averaging_walk κ₀ hg₀
-    obtain ⟨F, hF⟩ := converges hav₀ k (BM X) (intState μ) (Lp ℝ 2 μ) (toL2 μ) hι _ hW φ
-    refine ⟨F, Lp.memLp F, fun κ hκ hg => ?_⟩
-    have hav := averaging_walk κ hg
-    obtain ⟨F', hF'⟩ := converges hav k (BM X) (intState μ) (Lp ℝ 2 μ) (toL2 μ) hι _ hW φ
-    have e : F' = F := limit_unique hav.prob hav₀ hι hW φ k hF' hF
-    rw [e] at hF'
-    exact key κ hκ F hF'
-  · exact ⟨0, MemLp.zero, fun κ hκ hg => (hex ⟨κ, hκ, hg⟩).elim⟩
+  -- the limit comes from one walk, and it is the same for all walks
+  obtain ⟨κ₀, hκ₀, hg₀⟩ := exists_generating_measure (Γ := Γ)
+  have hav₀ := averaging_walk κ₀ hg₀
+  obtain ⟨F, hF⟩ := converges hav₀ k (BM X) (intState μ) (Lp ℝ 2 μ) (toL2 μ) hι _ hW φ
+  refine ⟨F, Lp.memLp F, fun κ hκ hg => ?_⟩
+  have hav := averaging_walk κ hg
+  obtain ⟨F', hF'⟩ := converges hav k (BM X) (intState μ) (Lp ℝ 2 μ) (toL2 μ) hι _ hW φ
+  have e : F' = F := limit_unique hav.prob hav₀ hι hW φ k hF' hF
+  rw [e] at hF'
+  exact key κ hκ F hF'
 
 end Theorem
 

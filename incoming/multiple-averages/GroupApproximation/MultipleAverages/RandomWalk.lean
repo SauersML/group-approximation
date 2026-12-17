@@ -33,6 +33,23 @@ noncomputable def step (κ : Measure Γ) : ℕ → Measure Γ
 noncomputable def walk (κ : Measure Γ) (N : ℕ) : Measure Γ :=
   ((N + 1 : ℕ) : ℝ≥0∞)⁻¹ • ∑ m ∈ Finset.range (N + 1), step κ m
 
+/-- Every countable group has a probability measure whose support generates it: take one that
+charges every element. So the statements about random walks below are never empty. -/
+theorem exists_generating_measure :
+    ∃ κ : Measure Γ, IsProbabilityMeasure κ ∧ Subgroup.closure {g | κ {g} ≠ 0} = ⊤ := by
+  obtain ⟨c, hc, hsum⟩ := ENNReal.exists_pos_sum_of_countable' (one_ne_zero : (1 : ℝ≥0∞) ≠ 0) Γ
+  have h0 : ∑' g, c g ≠ 0 := fun h => (hc 1).ne' (ENNReal.tsum_eq_zero.1 h 1)
+  have h1 : ∑' g, c g ≠ ∞ := (hsum.trans ENNReal.one_lt_top).ne
+  obtain ⟨p, hp⟩ : ∃ p : PMF Γ, ∀ g, p g ≠ 0 :=
+    ⟨PMF.normalize c h0 h1, fun g => (PMF.mem_support_normalize_iff h0 h1 g).2 (hc g).ne'⟩
+  refine ⟨p.toMeasure, inferInstance, ?_⟩
+  have h : {g | p.toMeasure {g} ≠ 0} = Set.univ := by
+    refine Set.eq_univ_of_forall fun g => ?_
+    change p.toMeasure {g} ≠ 0
+    rw [p.toMeasure_apply_singleton g (measurableSet_singleton g)]
+    exact hp g
+  rw [h, Subgroup.closure_univ]
+
 variable (κ : Measure Γ) [IsProbabilityMeasure κ]
 
 instance isProbabilityMeasure_step (m : ℕ) : IsProbabilityMeasure (step κ m) := by
@@ -188,8 +205,8 @@ lemma abs_walk_absorb_le {φ : Γ → ℝ} (hφ : ∀ g, |φ g| ≤ 1) (M N : �
 
 /-! ### The mean ergodic theorem along the walk -/
 
-/-- If the support of `κ` generates `Γ`, the averages of a unitary representation along the walk
-tend to 0 on vectors that are orthogonal to the invariant ones. -/
+/-- If the support of `κ` generates `Γ` as a group, the averages of a unitary representation
+along the walk tend to 0 on vectors that are orthogonal to the invariant ones. -/
 lemma tendsto_walk_zero (hκ : Subgroup.closure {g | κ {g} ≠ 0} = ⊤) {H : Type*}
     [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H] (π : Γ →* (H →L[ℝ] H))
     (hπ : ∀ g v, ‖π g v‖ = ‖v‖) {ζ : H} (hζ : ∀ η, (∀ g, π g η = η) → ⟪ζ, η⟫_ℝ = 0) :

@@ -11,8 +11,8 @@ countable group (`GroupApproximation.MultipleAverages.Step`).
 * `IsL2 s ι`: the map `ι : A → L` realizes the Hilbert space `L²(A, s)`.
 * `ConvTo ν w F`: the averages of `w : Γ → L` over right translates of the measures `ν N` converge
   to `F`, uniformly over all translates.
-* `Averaging ν`: the only two properties of the measures `ν N` that the proof uses. Random walks have
-  them on every countable group (`GroupApproximation.MultipleAverages.RandomWalk`).
+* `Averaging ν`: the only two properties of the measures `ν N` that the proof uses. Random walks
+  have them on every countable group (`GroupApproximation.MultipleAverages.RandomWalk`).
 -/
 
 set_option linter.unusedSectionVars false

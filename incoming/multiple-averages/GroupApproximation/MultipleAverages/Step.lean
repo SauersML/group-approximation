@@ -10,8 +10,8 @@ group.
 
 The proof is by induction on the number of factors. `Setup` collects the objects of the induction
 step: the limit state `θ`, the Hilbert space `K` of the algebra `corrAlg` spanned by the products of
-`n + 1` factors, the unitary representation `π` of `Γ` on it, and the maps `J r`, which send the last
-function to the product with the other functions `r` fixed.
+`n + 1` factors, the unitary representation `π` of `Γ` on it, and the maps `J r`, which send the
+last function to the product with the other functions `r` fixed.
 
 * If the last function is orthogonal to all `(J r)† η` with `η` invariant under `π`, the averages
   tend to 0 (`Setup.conv_of_orth`).

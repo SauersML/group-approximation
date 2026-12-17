@@ -1,4 +1,4 @@
 # multiple-averages, 2026-12-16: multiple ergodic averages converge for every countable group
 GroupApproximation.MultipleAverages.Step GroupApproximation.MultipleAverages.converges GroupApproximation.MultipleAverages.limit_unique
-GroupApproximation.MultipleAverages.RandomWalk GroupApproximation.MultipleAverages.averaging_walk
+GroupApproximation.MultipleAverages.RandomWalk GroupApproximation.MultipleAverages.averaging_walk GroupApproximation.MultipleAverages.exists_generating_measure
 GroupApproximation.MultipleAverages.Main GroupApproximation.MultipleAverages.multiple_averages_converge
