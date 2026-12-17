@@ -1,0 +1,78 @@
+# Builds the package palomar-packages/endless-loops: random stirring on Z^d has infinite cycles for d >= 3.
+# A project of its own with its own toolchain (Lean 4.35.0), because it requires the library elboim-sly.
+# Lake goes on after an error, so one run shows the errors of all files whose imports are fine.
+name: Endless loops
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'palomar-packages/endless-loops/**'
+      - '.github/workflows/endless-loops.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: endless-loops
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    defaults:
+      run:
+        shell: bash
+        working-directory: palomar-packages/endless-loops
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          sparse-checkout: palomar-packages/endless-loops
+      - name: Install elan
+        run: |
+          curl --fail --location --retry 3 --proto '=https' --tlsv1.2 --output "$RUNNER_TEMP/elan.tar.gz" \
+            https://github.com/leanprover/elan/releases/download/v4.2.3/elan-x86_64-unknown-linux-gnu.tar.gz
+          echo "df0b2b3a439961ffcbb3985214365ffe40f49bc871df04dff268c7d8e21ca8b2  $RUNNER_TEMP/elan.tar.gz" | sha256sum --check
+          mkdir "$RUNNER_TEMP/elan"
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP/elan"
+          "$RUNNER_TEMP/elan/elan-init" -y --no-modify-path --default-toolchain none
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch the dependencies
+        env:
+          MATHLIB_NO_CACHE_ON_UPDATE: 1
+        run: |
+          set -euo pipefail
+          [ -f lake-manifest.json ] || lake update
+          cat lake-manifest.json
+          lake exe cache get
+      - name: Restore what earlier runs built
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: |
+            palomar-packages/endless-loops/.lake/build
+            palomar-packages/endless-loops/.lake/packages/elboimSly/.lake/build
+          key: endless-loops-${{ github.run_id }}
+          restore-keys: endless-loops-
+      - name: Build
+        id: build
+        run: |
+          set -o pipefail
+          lake build EndlessLoops --no-ansi 2>&1 | tee "$RUNNER_TEMP/build.log"
+      - name: Axioms of the main theorems
+        if: hashFiles('palomar-packages/endless-loops/Axioms.lean') != ''
+        run: lake env lean Axioms.lean
+      - name: Keep what was built
+        if: always() && steps.build.outcome != 'skipped'
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: |
+            palomar-packages/endless-loops/.lake/build
+            palomar-packages/endless-loops/.lake/packages/elboimSly/.lake/build
+          key: endless-loops-${{ github.run_id }}
+      - name: Errors
+        if: always() && steps.build.outcome != 'skipped'
+        run: |
+          grep -E '^(error|✖|warning: .*sorry)' "$RUNNER_TEMP/build.log" | head -400 || true
