@@ -1,2 +1,0 @@
-# audit-guard, 2026-12-17 12:02: The test cases of the axiom checker are real statements and no longer True
-GroupApproximation.Meta.AxiomGuard closedAuditCalibration conditionalAuditCalibration

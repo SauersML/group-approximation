@@ -127,9 +127,9 @@ error: 'Lean.ofReduceBool' depends on axioms outside the classical allowlist: [L
 #guard_msgs in
 #audit_axioms Lean.ofReduceBool
 
-theorem closedAuditCalibration : True := True.intro
+theorem closedAuditCalibration : ∃ n : Nat, n * n = 49 := ⟨7, by decide⟩
 
-theorem conditionalAuditCalibration (_h : True) : True := True.intro
+theorem conditionalAuditCalibration (n : Nat) (h : n = 7) : n * n = 49 := by subst h; decide
 
 /-- info: 'closedAuditCalibration' depends on axioms: [] -/
 #guard_msgs in
