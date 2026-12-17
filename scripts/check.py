@@ -36,7 +36,9 @@ LIB = "GroupApproximation"
 # deleted rather than kept behind an unbuilt compatibility root.
 LIBS = (LIB,)
 
-IMPORT_RE = re.compile(r"^import\s+([A-Za-z0-9_.]+)", re.MULTILINE)
+# With the header `module`, a file may also say `public import` and `meta import`.
+IMPORT = r"(?:public\s+)?(?:meta\s+)?import\s+(?:all\s+)?"
+IMPORT_RE = re.compile(rf"^{IMPORT}([A-Za-z0-9_.]+)", re.MULTILINE)
 NATIVE_DECIDE_RE = re.compile(
     r"(?<![A-Za-z0-9_])native_decide(?![A-Za-z0-9_])")
 ADMIT_RE = re.compile(r"(?<![A-Za-z0-9_])admit(?![A-Za-z0-9_])")
@@ -757,11 +759,12 @@ def check_import_placement(root: Path, f: Findings) -> None:
 
     A module docstring counts as a command, because to Lean it is one -- that
     is the whole reason an import cannot follow it.  Ordinary `--` and `/- -/`
-    comments do not.
+    comments do not, and neither do `module` and `prelude` before the first import.
     """
     for path in lean_source_files(root):
         text = path.read_text(encoding="utf-8", errors="replace")
         seen_command: int | None = None
+        seen_import = False
         in_block = False
         for number, raw in enumerate(text.splitlines(), 1):
             line = raw.strip()
@@ -783,7 +786,8 @@ def check_import_placement(root: Path, f: Findings) -> None:
                 if "-/" not in line[2:]:
                     in_block = True
                 continue
-            if line.startswith("import "):
+            if re.match(IMPORT, line):
+                seen_import = True
                 if seen_command is not None:
                     rel = path.relative_to(root)
                     f.add("import after a command",
@@ -791,6 +795,8 @@ def check_import_placement(root: Path, f: Findings) -> None:
                           f"before the first command, and line {seen_command} "
                           "already carries one, so this file does not compile "
                           "and neither does anything importing it")
+                continue
+            if not seen_import and line.split("--")[0].strip() in ("module", "prelude"):
                 continue
             if seen_command is None:
                 seen_command = number
@@ -838,7 +844,13 @@ _TEX = claim_map.TEX_NAME
 
 CLEAN_TREE = {
     f"{LIB}.lean":
-        f"import {LIB}.Alpha\nimport {LIB}.Beta\nimport {LIB}.Endpoint.Audit\n",
+        f"import {LIB}.Alpha\nimport {LIB}.Beta\nimport {LIB}.Endpoint.Audit\n"
+        f"import {LIB}.Gamma\n",
+    # The newer header; Delta is only reached through a `public import`.
+    f"{LIB}/Gamma.lean":
+        f"/- a comment -/\nmodule\n\npublic import {LIB}.Delta\nimport {LIB}.Alpha\n"
+        "/-! a docstring -/\npublic theorem gamma : True := trivial\n",
+    f"{LIB}/Delta.lean": "module\n\npublic theorem delta : True := trivial\n",
     f"{LIB}/Alpha.lean": "theorem alpha : True := trivial\n",
     f"{LIB}/Beta.lean":
         f"import {LIB}.Alpha\n-- an ordinary comment that claims nothing\n"
@@ -863,6 +875,11 @@ PLANTS = [
      {f"{LIB}.lean": f"import {LIB}.Alpha\nimport {LIB}.Beta\n"
                      f"import {LIB}.Endpoint.Audit\n/-! a docstring -/\n"
                      f"import {LIB}.Alpha\n"}),
+    ("import after a command",
+     {f"{LIB}/Delta.lean": f"module\n\nimport {LIB}.Alpha\n/-! a docstring -/\n"
+                           f"public import {LIB}.Beta\n"}),
+    ("import after a command",
+     {f"{LIB}/Delta.lean": f"import {LIB}.Alpha\nmodule\nimport {LIB}.Beta\n"}),
     ("sorry / sorryAx", {f"{LIB}/Alpha.lean": "theorem alpha : True := by sorry\n"}),
     ("sorry / sorryAx",
      {f"{LIB}/Alpha.lean":

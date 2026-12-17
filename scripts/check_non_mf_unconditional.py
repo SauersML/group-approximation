@@ -1914,7 +1914,9 @@ def root_modules(root: Path) -> set[str]:
             source = path.read_text(encoding="utf-8")
         except OSError:
             continue
-        stack.extend(re.findall(r"(?m)^\s*import\s+(GroupApproximation[\w.]*)", source))
+        stack.extend(re.findall(
+            r"(?m)^\s*(?:public\s+)?(?:meta\s+)?import\s+(?:all\s+)?(GroupApproximation[\w.]*)",
+            source))
     return modules
 
 

@@ -83,7 +83,7 @@ jobs:
 
           all_mods = {module_of(p) for p in
                       pathlib.Path("GroupApproximation").rglob("*.lean")}
-          imp_re = re.compile(r"^import\s+(GroupApproximation\.\S+)\s*$", re.M)
+          imp_re = re.compile(r"^(?:public\s+)?(?:meta\s+)?import\s+(?:all\s+)?(GroupApproximation\.\S+)\s*$", re.M)
 
           def imports_of(mod):
               f = pathlib.Path(mod.replace(".", "/") + ".lean")
