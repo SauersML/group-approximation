@@ -21,9 +21,11 @@ Start with the slope `-tanh θ` on the left of the origin and `0` on its right.
 4. In equilibrium the start is lower and the left end rises more slowly (`slope_le`).  So there this
    probability is at least as large.
 
-`tasepFromBelow_of` is the statement `TasepFromBelow` of the frame.  The bound itself is known.  It
-follows from the limit law of P. L. Ferrari and H. Spohn, arXiv:math-ph/0504041, Theorem 1.2, and
-M. Balázs, E. Cator and T. Seppäläinen, arXiv:math/0603306, Theorem 2.1, have it for the variance.
+`tasepFromBelow_of` is the statement `TasepFromBelow` of the frame.  The bound itself is known: it
+follows from the limit law of P. L. Ferrari and H. Spohn, arXiv:math-ph/0504041, Theorem 1.2.  For
+the passage time of the corner growth model in equilibrium, M. Balázs, E. Cator and T. Seppäläinen,
+arXiv:math/0603306, Theorem 2.1, prove a lower bound of the same order for the variance, by
+couplings.
 -/
 
 set_option autoImplicit false

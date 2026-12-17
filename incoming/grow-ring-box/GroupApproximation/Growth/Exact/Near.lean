@@ -11,8 +11,8 @@ clocks do the same to the heights `v ω y`, `-M < y < M`, and all other clocks d
 Rings of any length, boxes with any ends and the whole line do so.
 
 `exists_window`: the mean of a function of the height at `x` after the time `t` is then the same as
-in the window, up to `ε`, if the window is large enough.  How large depends on the function, on `x`,
-`t`, `c`, `ε` and a bound of the first height at `x`, but not on the rule `R`.
+in the window, up to `ε`, if the window is large enough.  How large depends on the growth of the
+function, on `x`, `t`, `c`, `ε` and a bound of the first height at `x`, but not on the rule `R`.
 
 For the proof the window uses the clocks of `R`.  A site is *bad* if the two heights there differ,
 and the ends of the window are always bad.  A ring at `y` can make `y` bad only if `y - 1` or
@@ -712,18 +712,29 @@ def Settles (M : ℕ) (f : ℤ → ℝ) (c t : ℝ) (x : ℤ) (A ε : ℝ) : Pro
         (∀ y : ℤ, -(M : ℤ) < y → y < M → v ω y = g y) → |(v ω x : ℝ)| ≤ A →
         |R.semi t (fun ω ↦ f (v ω x)) ω - (window M c).semi t (fun g ↦ f (g x)) g| ≤ ε
 
-/-- **All rules that show a large window have the same means**, up to `ε`. -/
-theorem exists_window {f : ℤ → ℝ} (hf : Mild f) {t : ℝ} (hc : 0 ≤ c) (ht : 0 ≤ t) (x : ℤ) (A : ℝ)
-    {ε : ℝ} (hε : 0 < ε) : ∃ M : ℕ, Settles M f c t x A ε := by
+/-- The growth of a mild function, in one formula. -/
+theorem exists_growth {f : ℤ → ℝ} (hf : Mild f) :
+    ∃ a b : ℝ, 0 ≤ a ∧ 0 ≤ b ∧ ∀ u : ℤ, |f u| ≤ a * Real.exp (b * |(u : ℝ)|) := by
   obtain ⟨a, b, ha, h1⟩ := hf
-  have h2 : ∀ u : ℤ, |f u| ≤ a * Real.exp (|b| * |(u : ℝ)|) := fun u ↦ by
-    have h3 := h1 u |u| (abs_nonneg _) (neg_abs_le _) (le_abs_self _)
-    refine h3.trans (mul_le_mul_of_nonneg_left (Real.exp_le_exp.2 ?_) ha)
-    rw [Int.cast_abs]
-    exact mul_le_mul_of_nonneg_right (le_abs_self b) (abs_nonneg _)
-  have hb := abs_nonneg b
-  obtain ⟨Q, hQ⟩ : ∃ Q, Q = Real.exp ((1 + 2 * c) * Real.exp (2 * (2 * |b|)) * t) *
-      Real.exp (2 * |b| * A) := ⟨_, rfl⟩
+  refine ⟨a, |b|, ha, abs_nonneg b, fun u ↦ ?_⟩
+  have h3 := h1 u |u| (abs_nonneg _) (neg_abs_le _) (le_abs_self _)
+  refine h3.trans (mul_le_mul_of_nonneg_left (Real.exp_le_exp.2 ?_) ha)
+  rw [Int.cast_abs]
+  exact mul_le_mul_of_nonneg_right (le_abs_self b) (abs_nonneg _)
+
+theorem mild_of_growth {f : ℤ → ℝ} {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)
+    (h : ∀ u : ℤ, |f u| ≤ a * Real.exp (b * |(u : ℝ)|)) : Mild f := by
+  refine ⟨a, b, ha, fun u K _ h1 h2 ↦ (h u).trans ?_⟩
+  refine mul_le_mul_of_nonneg_left (Real.exp_le_exp.2 (mul_le_mul_of_nonneg_left ?_ hb)) ha
+  exact_mod_cast abs_le.2 ⟨h1, h2⟩
+
+/-- **All rules that show a large window have the same means**, up to `ε`.  One window serves for
+all functions that grow with the same constants, and it can be taken as large as one likes. -/
+theorem exists_window {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) {t : ℝ} (hc : 0 ≤ c) (ht : 0 ≤ t)
+    (x : ℤ) (A : ℝ) (m : ℕ) {ε : ℝ} (hε : 0 < ε) : ∃ M : ℕ, m ≤ M ∧
+      ∀ f : ℤ → ℝ, (∀ u : ℤ, |f u| ≤ a * Real.exp (b * |(u : ℝ)|)) → Settles M f c t x A ε := by
+  obtain ⟨Q, hQ⟩ : ∃ Q, Q = Real.exp ((1 + 2 * c) * Real.exp (2 * (2 * b)) * t) *
+      Real.exp (2 * b * A) := ⟨_, rfl⟩
   have hQ0 : 0 < Q := by
     rw [hQ]
     positivity
@@ -744,21 +755,21 @@ theorem exists_window {f : ℤ → ℝ} (hf : Mild f) {t : ℝ} (hc : 0 ≤ c) (
     have h3 := (lt_div_iff₀ (by positivity : 0 < 2 * (P + 1))).1 hn
     have h4 : (0 : ℝ) ≤ (1 / 2) ^ n := by positivity
     linarith
-  refine ⟨n + x.natAbs + 1, by omega, ?_⟩
+  refine ⟨n + x.natAbs + 1 + m, by omega, fun f hf ↦ ⟨by omega, ?_⟩⟩
   intro Ω I _ R v S e h ω g hω hg hωg hA
-  refine (h.close hc (by omega) ⟨a, b, ha, h1⟩ ha hb h2 ht hδ0 hω hg hωg).trans ?_
-  have h3 : Real.exp ((1 + 2 * c) * Real.exp (2 * (2 * |b|)) * t) *
-      Real.exp (2 * |b| * |(v ω x : ℝ)|) ≤ Q := by
+  refine (h.close hc (by omega) (mild_of_growth ha hb hf) ha hb hf ht hδ0 hω hg hωg).trans ?_
+  have h3 : Real.exp ((1 + 2 * c) * Real.exp (2 * (2 * b)) * t) *
+      Real.exp (2 * b * |(v ω x : ℝ)|) ≤ Q := by
     rw [hQ]
     refine mul_le_mul_of_nonneg_left (Real.exp_le_exp.2 ?_) (Real.exp_pos _).le
     exact mul_le_mul_of_nonneg_left hA (by linarith)
-  have h4 : ((1 : ℝ) / 2) ^ (n + x.natAbs + 1 - x.natAbs) ≤ (1 / 2) ^ n :=
+  have h4 : ((1 : ℝ) / 2) ^ (n + x.natAbs + 1 + m - x.natAbs) ≤ (1 / 2) ^ n :=
     pow_le_pow_of_le_one (by norm_num) (by norm_num) (by omega)
   have h5 := mul_le_mul_of_nonneg_left h3 (by linarith : 0 ≤ δ * 2)
   have h6 := mul_le_mul_of_nonneg_left h4 hP0
   have h7 : 2 * a ^ 2 / δ * (Real.exp (4 * (1 + 2 * c) * t) *
-      (2 * (1 / 2) ^ (n + x.natAbs + 1 - x.natAbs))) =
-        P * (1 / 2) ^ (n + x.natAbs + 1 - x.natAbs) := by
+      (2 * (1 / 2) ^ (n + x.natAbs + 1 + m - x.natAbs))) =
+        P * (1 / 2) ^ (n + x.natAbs + 1 + m - x.natAbs) := by
     rw [hP]
     ring
   rw [h7]

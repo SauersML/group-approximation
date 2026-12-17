@@ -12,8 +12,13 @@ all these `a + b` sites are touched; long runs of touched sites are rare (`longR
 that act inside a set of `n` sites ring on average at most `n` times.
 
 `smallTail_line`: both together give `Compare.SmallTail`, with a bound that depends only on the size of
-the windows and on the number `K` and tends to zero as `K` grows.  It does not depend on the length of
-the line, the clocks, their rates or the admissible blocks.
+the windows, on the constant `A` for the number of ways to fill a block, and on the number `K`, and tends
+to zero as `K` grows.  It does not depend on the length of the line, the clocks, their rates or the
+admissible blocks.
+
+That in a short time the sites fall into finite blocks which do not influence each other is an idea of
+T. E. Harris, *Nearest-neighbor Markov interaction processes on multidimensional lattices*, Adv. Math. 9
+(1972), 66-89.  The independence of disjoint sets of clocks is the usual thinning of Poisson processes.
 -/
 
 set_option autoImplicit false

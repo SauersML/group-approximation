@@ -128,6 +128,8 @@ def TailStatement : Prop :=
       ENNReal.ofReal ((1 + 1 / (2 * (a - b))) * Real.exp (-(a - b) * M) * slice n a b y)
 
 /-- **Exact exponential moments.**  The start is the corner at the site `o` with height `0` there.
+The left side is the mean of `exp ((a - b) * height at y)` times the mass `slice n a b o` of the
+corner, and `slice n a b y` is the first value of this mean times the same mass.
 Without the process, `P h g = 1` for `h = g` and `0` otherwise, `r = 1`, this gives the first value. -/
 def MomentStatement : Prop :=
   ∀ (n : ℕ) (p : ℤ) (a b : ℝ) (r : ℝ≥0∞) (P : Height n p → Height n p → ℝ≥0∞) (o y : Fin (n + 2)),
@@ -143,7 +145,8 @@ def SpeedStatement : Prop :=
 /-- **Exponential moments on the scale of growth.**  Heights are measured in units of `ρ`, distances
 in units of `ρ ^ 2`, times in units of `ρ ^ 3`, and the slopes are `a / ρ` and `b / ρ`.  The left side
 is the mean of `exp (θ * (height at y at time t - t / 2))` for the corner at `o`, with
-`θ = (a - b) / ρ`; the bound depends on `a`, `b` and `D` only. -/
+`θ = (a - b) / ρ`, times the mass `slice n (a / ρ) (b / ρ) o` of the corner, and the right side
+carries the same factor.  The constant `C` depends on `a`, `b` and `D` only. -/
 def ScaledMomentStatement : Prop :=
   ∀ (a b D : ℝ), 0 ≤ D → ∃ C : ℝ, ∀ (ρ t : ℝ) (n : ℕ) (p : ℤ)
     (P : Height n p → Height n p → ℝ≥0∞) (o y : Fin (n + 2)), 1 ≤ ρ → 0 ≤ t → t ≤ D * ρ ^ 3 →

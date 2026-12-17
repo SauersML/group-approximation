@@ -88,7 +88,7 @@ theorem go_swap {m : ℕ} (u v : List (Bool × Bool)) (p q : Bool × Bool)
     · rw [List.map_append, List.map_cons, List.map_cons]
       exact h2
 
-section Sort
+section Letters
 
 variable {β : Type*} {dec : β → List (Bool × Bool)} {c m : ℕ}
 
@@ -149,7 +149,7 @@ theorem go_perm (hsw : Swaps dec c m) (L' : List β) : ∀ (L : List β) (U : Li
     rw [e, choose_two_succ, Nat.mul_add]
     exact Nat.add_le_add_right (Nat.mul_le_mul_left c hl) _
 
-end Sort
+end Letters
 
 /-- The same step in both paths. -/
 def dup (b : Bool) : Bool × Bool :=

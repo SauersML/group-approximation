@@ -1,4 +1,5 @@
 import GroupApproximation.Growth.Exact.FrontLift
+import GroupApproximation.Growth.Exact.RingBoxStatement
 import GroupApproximation.Growth.Exact.WindowStart
 import GroupApproximation.Growth.Variance.Box
 
@@ -6,8 +7,9 @@ import GroupApproximation.Growth.Variance.Box
 # From a large box to a window
 
 `box_near`: the box of size `N` starts in equilibrium at slope `0`, with the height `0` at the site
-`0`.  If the window of size `M ≤ N` decides the mean of `f (h x)` up to `ε` (`Settles`), then this
-mean is, up to `ε`, the one in the window with a start of `2 * M` independent fair steps.
+`0`.  If the window of size `M ≤ N` decides the mean of `f (h_t z - h_0 x)` up to `ε`
+(`SettlesGap`), then this mean is, up to `ε`, the one in the window with a start of `2 * M`
+independent fair steps.
 -/
 
 set_option autoImplicit false
@@ -42,7 +44,7 @@ theorem abs_front_le (h : Front) (x : ℤ) : |h x| ≤ |h 0| + |x| := by
   linarith
 
 /-- Functions of one height that grow at most exponentially are tame. -/
-theorem tame_height {m : ℕ} {a b p q k : ℝ} {f : ℤ → ℝ} (hf : Mild f) (x : ℤ) :
+theorem tame_at {m : ℕ} {a b p q k : ℝ} {f : ℤ → ℝ} (hf : Mild f) (x : ℤ) :
     (boxRule N m a b p q k).Tame fun h : Front ↦ f (h x) := by
   obtain ⟨A, B, hA, hf⟩ := hf
   have h1 : (boxRule N m a b p q k).Tame fun h : Front ↦ Real.exp (|B| * |(h 0 : ℝ)|) := by
@@ -114,7 +116,7 @@ theorem shows_box (hc : 0 ≤ c) (h : M ≤ N) (m : ℕ) (a b : ℝ) :
       exact zero_div _
   keeps := fun _ _ _ ↦ trivial
   steps := fun g _ y _ _ ↦ g.step y
-  tame := fun x _ _ _ hf ↦ tame_height hf x
+  tame := fun x _ _ _ hf ↦ tame_at hf x
 
 /-! ### The start -/
 
@@ -144,7 +146,7 @@ theorem frontOf_step (A : Finset ℕ) {k : ℕ} (hk : k < 2 * (L + 1)) :
     rw [hσ] at m1 ⊢
     exact m1.trans decide_eq_true_iff
   have e1 : frontOf L A = cornerFront L σ := by rw [hσ, frontOf]
-  rw [path_succ] at v1
+  rw [path_succ (upSet σ) k] at v1
   rw [e1, e, v1, v0]
   by_cases hA : k ∈ A
   · rw [if_pos hA, if_pos (m.2 hA)]
@@ -175,27 +177,42 @@ theorem stepUp_zero : stepUp 0 = 1 / 2 := by
   rw [stepUp, Real.exp_zero, Real.cosh_zero, mul_one]
 
 /-- **From large boxes to the window.** -/
-theorem box_near (hc : 0 ≤ c) {f : ℤ → ℝ} {t ε : ℝ} {x : ℤ}
-    (h : Settles M f c t x |(x : ℝ)| ε) (hN : 0 < N) (hMN : M ≤ N) (m : ℕ) :
-    |cornerMean N 0 0 ((boxRule N m 0 0 (1 + c) c 0).semi t fun g ↦ f (g x)) -
-      coin (fun _ ↦ 1 / 2) (2 * M) (fromStart M f c t x)| ≤ ε := by
+theorem box_near (hc : 0 ≤ c) {f : ℤ → ℝ} {t ε : ℝ} {x z : ℤ}
+    (h : SettlesGap M f c t x z ε) (hN : 0 < N) (hMN : M ≤ N) (m : ℕ) :
+    |gapMean N m c t x z f - coin (fun _ ↦ 1 / 2) (2 * M) (fromStart M f c t x z)| ≤ ε := by
   obtain ⟨L, rfl⟩ : ∃ L, N = L + 1 := ⟨N - 1, by omega⟩
   have e1 := cornerMean_eq_coin (L := L) 0 0
-    (f := (boxRule (L + 1) m 0 0 (1 + c) c 0).semi t fun g : Front ↦ f (g x))
-    (G := fun A ↦ (boxRule (L + 1) m 0 0 (1 + c) c 0).semi t (fun g : Front ↦ f (g x))
-      (frontOf L A)) fun σ ↦ congrArg _ (cornerFront_eq σ)
+    (f := fun h : Front ↦ (boxRule (L + 1) m 0 0 (1 + c) c 0).semi t
+      (fun g : Front ↦ f (g z - h x)) h)
+    (G := fun A ↦ (boxRule (L + 1) m 0 0 (1 + c) c 0).semi t
+      (fun g : Front ↦ f (g z - frontOf L A x)) (frontOf L A)) fun σ ↦
+        congrArg (fun h : Front ↦ (boxRule (L + 1) m 0 0 (1 + c) c 0).semi t
+          (fun g : Front ↦ f (g z - h x)) h) (cornerFront_eq σ)
   have e2 : split (L + 1) (stepUp 0) (stepUp 0) = fun _ ↦ 1 / 2 := by
     funext k
     rw [stepUp_zero, split, ite_self]
-  rw [e1, e2, ← coin_window (a := L + 1 - M) (n := 2 * M) (m := 2 * (L + 1)) (by omega) (1 / 2)
-    (fromStart M f c t x)]
+  rw [gapMean, e1, e2, ← coin_window (a := L + 1 - M) (n := 2 * M) (m := 2 * (L + 1)) (by omega)
+    (1 / 2) (fromStart M f c t x z)]
   refine abs_coin_sub_le ⟨by norm_num, by norm_num⟩ fun A _ ↦ ?_
   have hs := shows_box (N := L + 1) hc hMN m 0 0
-  refine h.2 hs (ω := frontOf L A) trivial (steps_startOf M _)
-    (fun y h1 h2 ↦ frontOf_eq_startOf hMN A h1.le h2.le) ?_
-  have h3 : |frontOf L A x| ≤ |x| :=
-    (hs.steps (frontOf L A) trivial).abs_le (cornerFront_zero L _) h.1.1.le h.1.2.le
-  change |((frontOf L A x : ℤ) : ℝ)| ≤ |(x : ℝ)|
-  exact_mod_cast h3
+  obtain ⟨g, hg⟩ : ∃ g, g = frontOf L A := ⟨_, rfl⟩
+  have g0 : g 0 = 0 := by
+    rw [hg]
+    exact cornerFront_zero L _
+  have h1 : |g x| ≤ |x| := (hs.steps g trivial).abs_le g0 h.1.1 h.1.2
+  have h2 := h.2 _ h1
+  have h3 : |g z| ≤ |z| := (hs.steps g trivial).abs_le g0 h2.1.1.le h2.1.2.le
+  have h4 : |((g z : ℤ) : ℝ)| ≤ |(z : ℝ)| := by exact_mod_cast h3
+  have h5 : ∀ y : ℤ, -(M : ℤ) ≤ y → y ≤ M →
+      g y = startOf M {i ∈ range (2 * M) | L + 1 - M + i ∈ A} y := fun y a1 a2 ↦ by
+    rw [hg]
+    exact frontOf_eq_startOf hMN A a1 a2
+  have h6 := h2.2 hs (ω := g) trivial
+    (steps_startOf M {i ∈ range (2 * M) | L + 1 - M + i ∈ A})
+    (fun y a1 a2 ↦ h5 y a1.le a2.le) h4
+  change |(boxRule (L + 1) m 0 0 (1 + c) c 0).semi t (fun g : Front ↦ f (g z - frontOf L A x))
+    (frontOf L A) - fromStart M f c t x z {i ∈ range (2 * M) | L + 1 - M + i ∈ A}| ≤ ε
+  rw [fromStart, ← h5 x h.1.1 h.1.2, ← hg]
+  exact h6
 
 end GroupApproximation.Growth.Exact

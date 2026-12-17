@@ -157,6 +157,12 @@ theorem simplexAt_comp {k l : SemiSimplexCategory} (α : k ⟶ SemiSimplexCatego
     congrArg (fun x => t.app (op l) x) h₀
   exact h₁.trans (NatTrans.naturality_apply t β.op a)
 
+theorem simplexAt_congr {k : SemiSimplexCategory} {α β : k ⟶ SemiSimplexCategory.mk N}
+    (e : α = β) (h : α ∈ G.obj (op k)) (h' : β ∈ G.obj (op k)) :
+    simplexAt G t α h = simplexAt G t β h' := by
+  subst e
+  rfl
+
 /-- The value at an atom is the value of a face at its top arrow. -/
 theorem simplexAt_atom {k r : SemiSimplexCategory} (α : k ⟶ SemiSimplexCategory.mk N)
     (h : α ∈ G.obj (op k)) (β : r ⟶ k) {a : (DirCx.simplex k.len).B}
@@ -193,14 +199,9 @@ theorem exists_functor_of_map : ∃ F : (part G).nu (part_good G) ⟶ C,
         e).trans (card_incl_whole (β' ≫ α')))
     obtain rfl : r = r' := SemiSimplexCategory.ext (Nat.succ.inj e₁)
     have e₂ : β ≫ α = β' ≫ α' := hom_eq_of_incl_whole e
-    refine (simplexAt_atom G t α hα β hβ).trans (Eq.trans ?_
-      (simplexAt_atom G t α' hα' β' hβ').symm)
-    have e₃ : (⟨β ≫ α, mem_comp G hα β⟩ :
-        {γ : r ⟶ SemiSimplexCategory.mk N // γ ∈ G.obj (op r)}) =
-          ⟨β' ≫ α', mem_comp G hα' β'⟩ := Subtype.ext e₂
-    exact congrArg (fun γ : {γ : r ⟶ SemiSimplexCategory.mk N // γ ∈ G.obj (op r)} =>
-      NUCat.Hom.toFun (simplexAt G t γ.1 γ.2)
-        (DirCx.atom (DirCx.simplex_good r.len) (DirCx.whole r.len))) e₃
+    exact (simplexAt_atom G t α hα β hβ).trans ((congrArg (fun f : oriental _ ⟶ C =>
+      NUCat.Hom.toFun f (DirCx.atom (DirCx.simplex_good _) (DirCx.whole _)))
+        (simplexAt_congr G t e₂ _ _)).trans (simplexAt_atom G t α' hα' β' hβ').symm)
 
 variable {t}
 
@@ -213,9 +214,10 @@ theorem ι_comp_symm {F : (part G).nu (part_good G) ⟶ C}
       t := by
   ext ⟨k⟩ a
   obtain ⟨α, h⟩ := a
-  have h₁ : orientalMap (SemiSimplexCategory.homEquiv α) ≫ g = simplexAt G t α h := by
-    rw [← toPart_comp G α h, Category.assoc, hg]
-    exact hF k α h
+  have h₁ : orientalMap (SemiSimplexCategory.homEquiv α) ≫ g = simplexAt G t α h :=
+    (congrArg (fun f : oriental k.len ⟶ oriental N => f ≫ g) (toPart_comp G α h)).symm.trans
+      ((Category.assoc _ _ _).trans ((congrArg (fun f : (part G).nu (part_good G) ⟶ C =>
+        toPartFunctor G α h ≫ f) hg).trans (hF k α h)))
   exact h₁
 
 end Part
@@ -260,10 +262,14 @@ theorem trivFib_nerve {C D : NUCat.{0}} {p : C ⟶ D} (hp : NUCat.TrivFib p) :
     have e₂ : orientalMap (SemiSimplexCategory.homEquiv α) ≫ g = v.app (op k) α := by
       rw [hg]
       exact map_yonedaEquiv v α
-    rw [← Category.assoc, ← Category.assoc, toPart_comp, hF, e₁, e₂]
+    exact (Category.assoc _ _ _).symm.trans ((congrArg (fun f : oriental k.len ⟶ oriental N =>
+      f ≫ g) (toPart_comp (boundarySub N) α hα)).trans (e₂.trans (e₁.symm.trans
+        ((congrArg (fun f : oriental k.len ⟶ C => f ≫ p) (hF k α hα)).symm.trans
+          (Category.assoc _ _ _)))))
   obtain ⟨k, hk, hk'⟩ := hσ.lift hp F g h₁
-  refine ⟨⟨yonedaEquiv.symm (show (streetNerve.obj C).obj (op (SemiSimplexCategory.mk N)) from k),
-    ι_comp_symm (boundarySub N) hF k hk, ?_⟩⟩
+  refine CommSq.HasLift.mk' ⟨yonedaEquiv.symm
+    (show (streetNerve.obj C).obj (op (SemiSimplexCategory.mk N)) from k),
+    ι_comp_symm (boundarySub N) hF k hk, ?_⟩
   refine yonedaEquiv.injective ?_
   rw [yonedaEquiv_comp, Equiv.apply_symm_apply, ← hg]
   exact hk'
@@ -299,6 +305,8 @@ theorem atom_opp (e : Bool) :
       if Simplex.par (Finset.univ.erase k) k = e then 1 else 0 := by
   refine (congrArg (fun x : (DirCx.simplex (n + 1)).Cell => x.x e (opp k))
     (DirCx.atom_simplexOn _ _)).trans ?_
+  change Simplex.af e Finset.univ (Finset.univ.erase k) = _
+  unfold Simplex.af
   refine if_congr ⟨fun h => h.2 k ?_, fun h => ⟨Finset.erase_subset _ _, fun w hw => ?_⟩⟩ rfl rfl
   · exact Finset.mem_sdiff.2 ⟨Finset.mem_univ k, fun h' => (Finset.mem_erase.1 h').1 rfl⟩
   · have hw' := (Finset.mem_sdiff.1 hw).2
@@ -373,7 +381,8 @@ theorem mem_hornIncl (a : (bdryCx (n + 1)).B) :
     a ∈ Set.range (hornIncl k).toFun ↔ a ≠ oppB k := by
   constructor
   · rintro ⟨s, rfl⟩ h
-    exact ((faces_horn k s.1).1 s.2).2 (congrArg Subtype.val h)
+    have h' := congrArg Subtype.val h
+    exact ((faces_horn k s.1).1 s.2).2 h'
   · intro h
     exact ⟨⟨a.1, (faces_horn k a.1).2 ⟨a.2, fun h' => h (Subtype.ext h')⟩⟩, Subtype.ext rfl⟩
 
@@ -437,7 +446,7 @@ theorem horn_anodyne : NUCat.Anodyne
       have h₂ : (bdryCx (n + 1)).cat.HasDim n y := (NUCat.Hom.hasDim_iff ((bdryIncl
         (n + 1)).functor (bdryCx_good (n + 1)) (DirCx.simplex_good (n + 1)))).1 h₁
       have hd : (bdryCx (n + 1)).dim (oppB k) = n := opp_dim k
-      refine ⟨y, steiner_once _ _ _ _ _ _ (mem_hornIncl k) y ?_ ?_, h⟩
+      refine ⟨y, steiner_once (e := true) _ _ _ _ _ _ (mem_hornIncl k) y ?_ ?_, h⟩
       · rw [hd]
         exact h₂
       · exact (hval q y h true).trans (if_pos rfl)
@@ -469,7 +478,8 @@ theorem kan_nerve {C : NUCat.{0}} (hC : NUCat.Fibrant C) : Kan (streetNerve.obj 
   have h₂ := (hornIncl k).functor_trans (bdryIncl (n + 1))
     (part_good (avoiding (n + 1) {i | i ≠ k})) (bdryCx_good (n + 1)) (DirCx.simplex_good (n + 1))
   rw [h₁] at h₂
-  exact congrArg (fun f => f ≫ g) h₂
+  exact (congrArg (fun f : (part (avoiding (n + 1) {i | i ≠ k})).nu (part_good _) ⟶
+    oriental (n + 1) => f ≫ g) h₂).trans (Category.assoc _ _ _)
 
 end SSSet
 

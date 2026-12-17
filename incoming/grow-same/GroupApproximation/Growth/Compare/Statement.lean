@@ -20,6 +20,8 @@ outside the block let its density grow at most at a constant rate.
 * `GoodPart`: the comparison, with the remainder `rest`.
 * `RestBound`: the bound for the remainder, for blocks on which the measure is uniform.
 * `OneTime`: both together, for the product of the two sums over flips that bounds a covariance.
+
+These are definitions of propositions, not theorems.
 -/
 
 set_option autoImplicit false
@@ -205,7 +207,8 @@ def RestBound (adj : V → V → Prop) (ht : Ω → V → ℤ) (R : Rings Ω I) 
 /-- **One time.**  The product of the sums of the increments of `F` and of `e^(δ R) G` over the
 flips in a window bounds the covariance of the two functions in the window.  Summed over the windows
 it is at most a constant times the energy between the two, up to a small multiple of the energies of
-`F` and of `G`, and up to `ε` for the blocks that are not admissible. -/
+`F` and of `G`, and up to `M * ε`, where `ε` bounds the part that belongs to blocks that are not
+admissible. -/
 def OneTime (adj : V → V → Prop) (ht : Ω → V → ℤ) (R : Rings Ω I) (supp : I → Finset V)
     (adm : Finset V → Prop) (W : ι → Finset V) (S : Finset V) (ν : Ω → ℝ≥0∞) : Prop :=
   ∀ (δ q C τ : ℝ) (n₁ K M L : ℕ) (N : ℕ → ℝ≥0∞) (ε : ℝ≥0∞),

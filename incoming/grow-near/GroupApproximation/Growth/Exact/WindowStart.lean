@@ -6,8 +6,9 @@ import GroupApproximation.Growth.Variance.Window
 # Starts in a window
 
 `startOf M A` is the start with the height `0` at the site `0` whose step after the site `-M + k`
-goes up if `k ∈ A`, for `k < 2 * M`, and down otherwise.  `fromStart` is the mean of a function of
-one height after some time, for the exclusion process in the window with this start.
+goes up if `k ∈ A`, for `k < 2 * M`, and down otherwise.  `fromStart` is the mean of `f (h z - k)`
+after some time, for the exclusion process in the window with this start and its height `k` at the
+site `x`.
 
 `coin_window`: if one looks at `n` consecutive ones of many independent steps, then they are `n`
 independent steps.
@@ -95,9 +96,33 @@ theorem Steps.abs_le {g : ℤ → ℤ} (hg : Steps M g) (h0 : g 0 = 0) {y : ℤ}
     rw [abs_of_nonpos h]
     exact k.2
 
-/-- The mean of `f (h x)` after the time `t`, in the window with the start `startOf M A`. -/
-noncomputable def fromStart (M : ℕ) (f : ℤ → ℝ) (c t : ℝ) (x : ℤ) (A : Finset ℕ) : ℝ :=
-  (window M c).semi t (fun g ↦ f (g x)) (startOf M A)
+/-- `Settles` for all functions `f (h z - k)` that occur if `k` is the height of the start at the
+site `x`. -/
+def SettlesGap (M : ℕ) (f : ℤ → ℝ) (c t : ℝ) (x z : ℤ) (ε : ℝ) : Prop :=
+  (-(M : ℤ) ≤ x ∧ x ≤ M) ∧
+    ∀ k : ℤ, |k| ≤ |x| → Settles M (fun u ↦ f (u - k)) c t z |(z : ℝ)| ε
+
+theorem exists_gap_window {f : ℤ → ℝ} (hf : Mild f) {t : ℝ} (hc : 0 ≤ c) (ht : 0 ≤ t) (x z : ℤ)
+    {ε : ℝ} (hε : 0 < ε) : ∃ M : ℕ, SettlesGap M f c t x z ε := by
+  obtain ⟨a, b, ha, hb, h1⟩ := exists_growth hf
+  have ha' : 0 ≤ a * Real.exp (b * |(x : ℝ)|) := mul_nonneg ha (Real.exp_pos _).le
+  obtain ⟨M, hM, h2⟩ := exists_window ha' hb hc ht z |(z : ℝ)| x.natAbs hε
+  refine ⟨M, by omega, fun k hk ↦ h2 _ fun u ↦ ?_⟩
+  change |f (u - k)| ≤ _
+  refine (h1 (u - k)).trans ?_
+  rw [mul_assoc, ← Real.exp_add]
+  refine mul_le_mul_of_nonneg_left (Real.exp_le_exp.2 ?_) ha
+  have h3 : |((u - k : ℤ) : ℝ)| ≤ |(x : ℝ)| + |(u : ℝ)| := by
+    have h4 := Rings.abs_sub_le_add (u : ℝ) (k : ℝ)
+    have h5 : |(k : ℝ)| ≤ |(x : ℝ)| := by exact_mod_cast hk
+    rw [Int.cast_sub]
+    linarith
+  have h6 := mul_le_mul_of_nonneg_left h3 hb
+  linarith
+
+/-- The mean of `f (h_t z - h_0 x)` in the window, as a function of the steps of the start. -/
+noncomputable def fromStart (M : ℕ) (f : ℤ → ℝ) (c t : ℝ) (x z : ℤ) (A : Finset ℕ) : ℝ :=
+  (window M c).semi t (fun g ↦ f (g z - startOf M A x)) (startOf M A)
 
 /-! ### Independent steps -/
 

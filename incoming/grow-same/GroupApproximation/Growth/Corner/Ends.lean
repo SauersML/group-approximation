@@ -5,8 +5,8 @@ import GroupApproximation.Growth.Rings.Moves
 # Corners in a box: what the energy costs
 
 The growth rule multiplies the weights by `exp (cornerRate * t)`, so the mass of a function that has
-been moved for the time `t`, with the growth of the weights up to its own time, is the mass of the
-function itself (`cost_semi_le`, and `cost_back_le` for the reversed rule).  For a product of
+been moved for the time `t`, with the growth of the weights up to its own time, is at most the mass
+of the function itself (`cost_semi_le`, and `cost_back_le` for the reversed rule).  For a product of
 functions with values in `[0, 1]` the finite sides add up (`side_mul_le`).  The variance of such a
 function is at most its finite side (`variance_le_cost`).
 -/
@@ -147,13 +147,15 @@ theorem cost_move_le (adj : AdjointRule) {N m : ℕ} {a b p q k t s s' : ℝ} (h
 
 variable {N m : ℕ} {a b c k t : ℝ}
 
-/-- Forwards: the function at the beginning of an interval costs as much as the one at its end. -/
+/-- Forwards: the function at the beginning of an interval costs at most as much as the one at its
+end. -/
 theorem cost_semi_le (adj : AdjointRule) (hN : 0 < N) (hc : 0 ≤ c) (hk : 0 ≤ k) (ht : 0 ≤ t)
     (s : ℝ) {F : Front → ℝ} (hF : InUnit F) :
     cost N a b s ((grow N m a b c k).semi t F) ≤ cost N a b (s + t) F :=
   cost_move_le adj hN (add_nonneg zero_le_one hc) hc hk ht (by ring) hF
 
-/-- Backwards: the function at the end of an interval costs as much as the one at its beginning. -/
+/-- Backwards: the function at the end of an interval costs at most as much as the one at its
+beginning. -/
 theorem cost_back_le (adj : AdjointRule) (hN : 0 < N) (hc : 0 ≤ c) (hk : 0 ≤ k) (ht : 0 ≤ t)
     (s : ℝ) {F : Front → ℝ} (hF : InUnit F) :
     cost N a b (s + t) ((growBack N m a b c k).semi t F) ≤ cost N a b s F :=

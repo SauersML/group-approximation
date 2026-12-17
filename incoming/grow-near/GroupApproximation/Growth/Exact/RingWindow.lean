@@ -1,3 +1,4 @@
+import GroupApproximation.Growth.Exact.RingBoxStatement
 import GroupApproximation.Growth.Exact.RingStart
 import GroupApproximation.Growth.Exact.WindowStart
 
@@ -5,8 +6,9 @@ import GroupApproximation.Growth.Exact.WindowStart
 # From a long ring to a window
 
 `ring_limit`: the ring starts in equilibrium, with the height `0` at the site `0`.  If the window of
-size `M` decides the mean of `f (h x)` up to `ε` (`Settles`), then for all long rings of even length
-this mean is, up to `ε + δ`, the one in the window with a start of `2 * M` independent fair steps.
+size `M` decides the mean of `f (h_t z - h_0 x)` up to `ε` (`SettlesGap`), then for all long rings
+of even length this mean is, up to `ε + δ`, the one in the window with a start of `2 * M`
+independent fair steps.
 -/
 
 set_option autoImplicit false
@@ -171,24 +173,26 @@ theorem unroll_eq_startOf (s : Shape L) {y : ℤ} (h1 : -(M : ℤ) ≤ y) (h2 : 
     unfold stepAt at k
     omega
 
-theorem ring_near [NeZero L] (hc : 0 ≤ c) (hL : 2 * M < L) {f : ℤ → ℝ} {t ε : ℝ} {x : ℤ}
-    (h : Settles M f c t x |(x : ℝ)| ε) (s : Shape L) :
-    |(ringRule L c).semi t (fun h ↦ f (h (x : ZMod L))) s.1 -
-      fromStart M f c t x (ups (-(M : ZMod L)) (2 * M) s)| ≤ ε := by
+theorem ring_near [NeZero L] (hc : 0 ≤ c) (hL : 2 * M < L) {f : ℤ → ℝ} {t ε : ℝ} {x z : ℤ}
+    (h : SettlesGap M f c t x z ε) (s : Shape L) :
+    |(ringRule L c).semi t (fun h ↦ f (h (z : ZMod L) - s.1 (x : ZMod L))) s.1 -
+      fromStart M f c t x z (ups (-(M : ZMod L)) (2 * M) s)| ≤ ε := by
   have hs := shows_ring (M := M) hc hL
-  refine h.2 hs s.2.1 (steps_startOf M _)
-    (fun y h1 h2 ↦ unroll_eq_startOf s h1.le h2.le) ?_
-  have h3 := (hs.steps s.1 s.2.1).abs_le (unroll_zero s) h.1.1.le h.1.2.le
-  exact_mod_cast h3
+  have h1 := (hs.steps s.1 s.2.1).abs_le (unroll_zero s) h.1.1 h.1.2
+  have h2 := h.2 _ h1
+  have h3 := (hs.steps s.1 s.2.1).abs_le (unroll_zero s) h2.1.1.le h2.1.2.le
+  have h4 : |((unroll s.1 z : ℤ) : ℝ)| ≤ |(z : ℝ)| := by exact_mod_cast h3
+  have h5 := h2.2 hs s.2.1 (steps_startOf M (ups (-(M : ZMod L)) (2 * M) s))
+    (fun y a1 a2 ↦ unroll_eq_startOf s a1.le a2.le) h4
+  rw [fromStart, ← unroll_eq_startOf s h.1.1 h.1.2]
+  exact h5
 
 /-- **From long rings to the window.** -/
-theorem ring_limit (hc : 0 ≤ c) {f : ℤ → ℝ} {t ε : ℝ} {x : ℤ}
-    (h : Settles M f c t x |(x : ℝ)| ε) {δ : ℝ} (hδ : 0 < δ) :
+theorem ring_limit (hc : 0 ≤ c) {f : ℤ → ℝ} {t ε : ℝ} {x z : ℤ}
+    (h : SettlesGap M f c t x z ε) {δ : ℝ} (hδ : 0 < δ) :
     ∃ L₀ : ℕ, ∀ (L : ℕ) [NeZero L], L₀ ≤ L → 2 ∣ L →
-      |(∑ s : Shape L, (ringRule L c).semi t (fun h ↦ f (h (x : ZMod L))) s.1) /
-          Fintype.card (Shape L) -
-        coin (fun _ ↦ 1 / 2) (2 * M) (fromStart M f c t x)| ≤ ε + δ := by
-  obtain ⟨G, hG⟩ : ∃ G, G = fromStart M f c t x := ⟨_, rfl⟩
+      |ringGap L c t x z f - coin (fun _ ↦ 1 / 2) (2 * M) (fromStart M f c t x z)| ≤ ε + δ := by
+  obtain ⟨G, hG⟩ : ∃ G, G = fromStart M f c t x z := ⟨_, rfl⟩
   obtain ⟨F, hF⟩ : ∃ F : Finset ℕ → ℝ, ∀ A, F A = G (A ∩ range (2 * M)) := ⟨_, fun _ ↦ rfl⟩
   obtain ⟨B, hB⟩ : ∃ B, B = ∑ A ∈ (range (2 * M)).powerset, |G A| := ⟨_, rfl⟩
   have hFB : ∀ A, |F A| ≤ B := fun A ↦ by
@@ -197,13 +201,14 @@ theorem ring_limit (hc : 0 ≤ c) {f : ℤ → ℝ} {t ε : ℝ} {x : ℤ}
       (mem_powerset.2 inter_subset_right)
   have hFG : ∀ A ⊆ range (2 * M), G A = F A := fun A hA ↦ by rw [hF, inter_eq_left.2 hA]
   obtain ⟨n, hn⟩ := exists_nat_ge (((2 * M : ℕ) : ℝ) * (B * ((2 * M : ℕ) : ℝ)) / δ)
-  refine ⟨2 * M + 1 + n, fun L _ hL h2 ↦ ?_⟩
+  refine ⟨2 * M + 1 + n, ?_⟩
+  intro L _ hL h2
   have hL' : 2 * M < L := by omega
   have hne := nonempty_shape h2
   have hK : (0 : ℝ) < Fintype.card (Shape L) := Nat.cast_pos.2 Fintype.card_pos
   have k := sum_ups_close (-(M : ZMod L)) hL' le_rfl hFB
-  obtain ⟨V, hV⟩ : ∃ V, V = ∑ s : Shape L, (ringRule L c).semi t (fun h ↦ f (h (x : ZMod L))) s.1 :=
-    ⟨_, rfl⟩
+  obtain ⟨V, hV⟩ : ∃ V, V = ∑ s : Shape L, (ringRule L c).semi t
+      (fun h ↦ f (h (z : ZMod L) - s.1 (x : ZMod L))) s.1 := ⟨_, rfl⟩
   -- every single start
   have k1 : |V - ∑ s : Shape L, F (ups (-(M : ZMod L)) (2 * M) s)| ≤
       Fintype.card (Shape L) * ε := by
@@ -230,7 +235,7 @@ theorem ring_limit (hc : 0 ≤ c) {f : ℤ → ℝ} {t ε : ℝ} {x : ℤ}
       linarith
     have h7 := mul_le_mul_of_nonneg_left h4 hδ.le
     linarith
-  rw [← hG, coin_congr hFG, ← hV]
+  rw [← hG, coin_congr hFG, ringGap, ← hV]
   have e : V / Fintype.card (Shape L) - coin (fun _ ↦ 1 / 2) (2 * M) F =
       (V - Fintype.card (Shape L) * coin (fun _ ↦ 1 / 2) (2 * M) F) / Fintype.card (Shape L) := by
     rw [sub_div, mul_div_cancel_left₀ _ hK.ne']

@@ -3,44 +3,66 @@ import GroupApproximation.Growth.Frame.Defs
 import GroupApproximation.Growth.Variance.Mix
 
 /-!
-# From the ring to large boxes: statements
+# From long rings to large boxes and to the line: statements
 
-* `RingBox`: the mean of a function `f` of the height at one site after some time is almost the same
-  for the exclusion process on a long ring and in a large box.  Both start in equilibrium at slope
-  `0`, with the height `0` at the site `0`.  The function may grow exponentially.
-* `BoxPoint`: so the bound of `RingPoint` holds in all large boxes.  At one site the standard
-  deviation of the height around any number `k` for the asymmetry `c` is at least that for the
-  asymmetry `0`, and at most that plus `2 * √R + √(4 * c * T / R)`, for every whole number `R`, up
-  to an error `ε` that is as small as one likes if the box is large enough.
+The exclusion process with asymmetry `c` starts in equilibrium at slope `0`, with the height `0` at
+the site `0`, and one looks at `h_T(z) - h_0(x)`, the height of the site `z` at the time `T` above
+the height of the site `x` at the start.
 
-With `R` close to `√(c * T)` the difference is a constant times `(c * T) ^ (1 / 4)`, while the
+* `RingBox`: the mean of a function `f` of this number is almost the same on every long ring of even
+  length and in every large box.  The function may grow exponentially.
+* `LineLimit`: so in large boxes this mean has a limit, `lineMean c T x z f`.  It is the mean for
+  the process on the whole line.  It does not depend on the parameter `m` of the box, and long rings
+  have the same limit.
+* `LinePoint`: what is known on rings about second moments (`RingSpread`, `RingPoint`) holds in the
+  limit.  The mean of `h_T(z) - h_0(x)` is the same for all asymmetries.  The mean of
+  `(h_T(z) - h_0(x) - k) ^ 2` for the asymmetry `c` is at least that for the asymmetry `0`.  Its
+  square root is larger by at most `2 * √R + √(4 * c * T / R)`, for every whole number `R > 0`.
+
+With `R` close to `√(c * T)` the last bound is a constant times `(c * T) ^ (1 / 4)`, while the
 fluctuations have the order `T ^ (1 / 3)`.
 -/
 
 set_option autoImplicit false
 
-open Finset
+open Filter Finset Topology
 
 namespace GroupApproximation.Growth.Exact
 
-/-- **A long ring and a large box have almost the same means at one site.** -/
+/-- The mean of `f (h_T(z) - h_0(x))` on the ring of length `L`. -/
+noncomputable def ringGap (L : ℕ) [NeZero L] (c T : ℝ) (x z : ℤ) (f : ℤ → ℝ) : ℝ :=
+  (∑ s : Shape L, (ringRule L c).semi T (fun h ↦ f (h (z : ZMod L) - s.1 (x : ZMod L))) s.1) /
+    Fintype.card (Shape L)
+
+/-- The mean of `f (h_T(z) - h_0(x))` in the box of size `N`. -/
+noncomputable def gapMean (N m : ℕ) (c T : ℝ) (x z : ℤ) (f : ℤ → ℝ) : ℝ :=
+  cornerMean N 0 0 fun h ↦ (boxRule N m 0 0 (1 + c) c 0).semi T (fun g ↦ f (g z - h x)) h
+
+/-- **Long rings and large boxes have almost the same means.** -/
 def RingBox : Prop :=
-  ∀ ⦃f : ℤ → ℝ⦄, Variance.Mild f → ∀ ⦃c T : ℝ⦄, 0 ≤ c → 0 ≤ T → ∀ (x : ℤ) ⦃ε : ℝ⦄, 0 < ε →
+  ∀ ⦃f : ℤ → ℝ⦄, Variance.Mild f → ∀ ⦃c T : ℝ⦄, 0 ≤ c → 0 ≤ T → ∀ (x z : ℤ) ⦃ε : ℝ⦄, 0 < ε →
     ∃ N₀ : ℕ, ∀ (L : ℕ) [NeZero L] (N m : ℕ), N₀ ≤ L → 2 ∣ L → N₀ ≤ N →
-      |(∑ s : Shape L, (ringRule L c).semi T (fun h ↦ f (h (x : ZMod L))) s.1) /
-          Fintype.card (Shape L) -
-        cornerMean N 0 0 ((boxRule N m 0 0 (1 + c) c 0).semi T fun h ↦ f (h x))| ≤ ε
+      |ringGap L c T x z f - gapMean N m c T x z f| ≤ ε
 
-/-- The mean of `(h_T(x) - k) ^ 2` in the box of size `N`, for the exclusion process with asymmetry
-`c` in equilibrium at slope `0`, with `h_0(0) = 0`. -/
-noncomputable def boxSpread (N m : ℕ) (c k T : ℝ) (x : ℤ) : ℝ :=
-  cornerMean N 0 0 ((boxRule N m 0 0 (1 + c) c 0).semi T fun h ↦ ((h x : ℝ) - k) ^ 2)
+/-- The mean of `f (h_T(z) - h_0(x))` on the line. -/
+noncomputable def lineMean (c T : ℝ) (x z : ℤ) (f : ℤ → ℝ) : ℝ :=
+  limUnder atTop fun N : ℕ ↦ gapMean N 0 c T x z f
 
-/-- **In large boxes the fluctuations at one site hardly depend on the asymmetry.** -/
-def BoxPoint : Prop :=
-  ∀ ⦃c T : ℝ⦄, 0 ≤ c → 0 ≤ T → ∀ (k : ℝ) (x : ℤ) (R : ℕ), 0 < R → ∀ ⦃ε : ℝ⦄, 0 < ε →
-    ∃ N₀ : ℕ, ∀ N m : ℕ, N₀ ≤ N →
-      √(boxSpread N m 0 k T x) ≤ √(boxSpread N m c k T x) + ε ∧
-        √(boxSpread N m c k T x) ≤ √(boxSpread N m 0 k T x) + 2 * √R + √(4 * c * T / R) + ε
+/-- **The means in large boxes converge**, and those on long rings have the same limit. -/
+def LineLimit : Prop :=
+  ∀ ⦃f : ℤ → ℝ⦄, Variance.Mild f → ∀ ⦃c T : ℝ⦄, 0 ≤ c → 0 ≤ T → ∀ x z : ℤ,
+    (∀ m : ℕ, Tendsto (fun N ↦ gapMean N m c T x z f) atTop (𝓝 (lineMean c T x z f))) ∧
+      ∀ ⦃ε : ℝ⦄, 0 < ε → ∃ L₀ : ℕ, ∀ (L : ℕ) [NeZero L], L₀ ≤ L → 2 ∣ L →
+        |ringGap L c T x z f - lineMean c T x z f| ≤ ε
+
+/-- **On the line the second moment at one site hardly depends on the asymmetry.** -/
+def LinePoint : Prop :=
+  ∀ ⦃c T : ℝ⦄, 0 ≤ c → 0 ≤ T → ∀ x z : ℤ,
+    lineMean c T x z (fun u ↦ (u : ℝ)) = lineMean 0 T x z (fun u ↦ (u : ℝ)) ∧
+      ∀ k : ℝ,
+        lineMean 0 T x z (fun u ↦ ((u : ℝ) - k) ^ 2) ≤
+            lineMean c T x z (fun u ↦ ((u : ℝ) - k) ^ 2) ∧
+          ∀ R : ℕ, 0 < R → √(lineMean c T x z fun u ↦ ((u : ℝ) - k) ^ 2) ≤
+            √(lineMean 0 T x z fun u ↦ ((u : ℝ) - k) ^ 2) + 2 * √R + √(4 * c * T / R)
 
 end GroupApproximation.Growth.Exact
