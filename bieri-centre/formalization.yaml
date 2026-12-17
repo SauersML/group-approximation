@@ -57,11 +57,12 @@ sources:
       dimension (Problem 5.11 (A)); it names Conner and Raymond (1977) as a source.
       The Kourovka Notebook has three other questions of Bieri on type (FP)_∞ (6.3,
       6.4 and 6.5, from 1978). A second search on the same day, by an agent that had no
-      part in the work, went through about 40 papers in full text, the papers that
-      cite Bieri's or that of Witzel and Zaremsky, zbMATH, DataCite and the Palomar
-      registry, and found no earlier answer. MathOverflow could not be searched, and
-      ten of the papers that cite Bieri's were not opened, nine of them from before
-      1996.
+      part in the work, searched the text of about 55 papers for statements on centres,
+      and zbMATH, DataCite, the Palomar registry and the lists of papers that cite
+      Bieri's or that of Witzel and Zaremsky; it found no earlier answer. MathOverflow
+      could not be searched. Ten of the papers that cite Bieri's were not opened, nine of
+      them from before 1996, and the papers that cite Belegradek's were found only in
+      part.
 
   - title: "A connection between the integral homology and the centre of a rational linear group"
     authors: [Robert Bieri]
@@ -321,7 +322,8 @@ sources:
     relationship: background
     note: >-
       The nearest result in print: every finitely generated abelian group is the centre of
-      an acyclic group of type F_∞. For other centres their groups are not of type F_∞.
+      an acyclic group of type F_∞. For infinitely generated centres they do not claim
+      type F_∞.
   - title: "Homology of the full linear group over a local ring, and Milnor's K-theory"
     authors: [Yu. P. Nesterenko, A. A. Suslin]
     year: "1990"
