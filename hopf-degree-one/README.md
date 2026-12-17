@@ -11,7 +11,9 @@ Part (B) asks whether a map that is injective on the fundamental group is an iso
 ring.
 
 **The answer to (A).** No. In every dimension from 10 on there is a closed smooth manifold with a self-map of degree one that forgets
-a part of the fundamental group. We found no earlier answer to (A).
+a part of the fundamental group. We found no earlier answer to (A). For surfaces that are not compact the corresponding answer was
+known: S. Das and S. Gadgil ([2023](https://doi.org/10.5802/crmath.504), Theorem 1) show that every orientable surface whose
+fundamental group is not finitely generated has a proper self-map of degree one that is not injective on the fundamental group.
 
 **The printed question was answered before us.** The first answer that we know is A. Henriksson's, through (B): the preprints of
 [26 November](https://doi.org/10.5281/zenodo.24571309) and [11 December 2026](https://doi.org/10.5281/zenodo.25106089) have, in
@@ -67,7 +69,8 @@ formula for it in twice the dimension.
 - `nonempty_homotopyEquiv_of_maps`: a homotopy equivalence between two finite unions of closed convex sets, from maps that
   respect the pieces.
 - `exists_smooth_structure_of_shift`: a smooth structure on the zero set of a continuous function `Φ` on `ℝⁿ⁺¹`, if `|Φ| ≤ b` only
-  on a compact set and `Φ` grows there with speed one along a Lipschitz field of directions. `Φ` needs no derivative.
+  on a compact set and there is a Lipschitz field of directions such that, near each point of this set, `Φ` grows with speed one
+  along the direction of every point nearby, not only of the point itself. `Φ` needs no derivative.
 - `exists_group_iso_square`: a nontrivial finitely presented group isomorphic to its own square.
 - For Mathlib's singular homology: homotopy invariance, the Mayer-Vietoris sequence, the homology of spheres.
 
@@ -76,8 +79,12 @@ formula for it in twice the dimension.
 **The question.** If every homomorphism from the fundamental group onto itself is injective, a self-map of degree `±1` is a
 homotopy equivalence in dimension at most 4 (G. A. Swarup 1973 in dimension 3, Hausmann 1987, both quoted by R. J. [Daverman
 1993](https://numdam.org/item/CM_1993__86_2_159_0/)), but in general not from dimension 10 on, by Henriksson's Theorem 1. In
-dimension at most 3 the group always has this property (J. Hempel, A. I. Malcev). For degrees other than `1` and `-1` Hausmann has
-self-maps, from dimension 6 on, that are not injective on the fundamental group.
+dimension at most 3 the group always has this property (J. Hempel, A. I. Malcev). S. Wang
+([1993](https://eudml.org/doc/165125)) proved that self-maps of every degree except 0 are injective on the fundamental group of a
+geometric 3-manifold that is not covered by the 3-sphere; by geometrization this is every closed orientable 3-manifold not covered
+by the 3-sphere. C. Neofytidis ([2025](https://arxiv.org/abs/2512.07238), Theorem 1.3) has the same for Thurston's geometric
+4-manifolds and their connected sums, with a list of exceptions. For degrees other than `1` and `-1` Hausmann has self-maps, from
+dimension 6 on, that are not injective on the fundamental group.
 
 **Two different manifolds.** Which homomorphisms come from maps of degree one between two closed manifolds was studied by Hausmann
 in 1982, after a question by S. Cappell. By the condition in the review [Zbl 0555.57005](https://zbmath.org/0555.57005) the
@@ -90,8 +97,11 @@ has a self-map of degree one with a nontrivial kernel on the fundamental group. 
 exists, and we know none. A nontrivial group `G ≅ G × G` has no finite aspherical presentation, so the corollary does not apply to
 it, and a finite complex has to be found in another way; this is theorem 4. Added here: this complex, and with it the answer to
 (A). The argument for theorem 4 works for every finitely presented group `G ≅ G × H` with `H ≠ 1`; in Lean it is carried out for
-one such group. So the group of Ji and Yang (below) gives (A) as well. The step from such a group to a finite complex is what we
-did not find in print.
+one such group. So the group of Ji and Yang (below) gives (A) as well. For a group with a finite classifying space the step from
+the group to a finite complex is immediate and in print: R. Komendarczyk, S. Kwasik and W. Rosicki
+([2014](https://arxiv.org/abs/1410.5465), Section 3) use it for two groups that are retracts of each other, and D. Kołodziejczyk
+(2023) for a group isomorphic to a proper retract of itself. A group `G ≅ G × H` with `H ≠ 1` has no such space. For these groups
+we did not find the step in print.
 
 **Complexes that dominate themselves.** D. Kołodziejczyk ([2014](https://arxiv.org/abs/1411.1032)) asked: "Is it true that for
 every polyhedron P, each homotopy domination of P over itself is a homotopy equivalence?" That the answer is no follows from
