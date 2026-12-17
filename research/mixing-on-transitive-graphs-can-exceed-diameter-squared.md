@@ -66,7 +66,9 @@ Komjathy and Peres (arXiv 1208.5930). The logarithm comes from the distance betw
 **A consequence.** Lee and Peres (*Harmonic maps on amenable groups and a diffusive lower bound for random walks*, arXiv
 0911.0274, Remark 2.4) mention the possibility that the mean squared distance from the start has a linear lower bound
 until the mixing time. The distance is never more than `D`, so the theorem excludes a bound `c t/Delta` for all times up
-to the mixing time. Their Conjecture 2.5 is only about times up to a small multiple of `D^2`; this example says nothing
+to the mixing time in total variation. The remark does not name the distance. In the uniform norm the possibility already fails
+for the usual lamplighter on a ring with `n` places: the mixing time there has the order `n^3` (Breuillard and Tointon, Section 6), and the squared distance
+is at most of the order `n^2`. Their Conjecture 2.5 is only about times up to a small multiple of `D^2`; this example says nothing
 against it.
 
 **What stays open.** For all transitive graphs `t_mix` is at most a constant times `Delta D^2 log(4 |G|)`, by Theorem
@@ -86,16 +88,32 @@ developed both ideas for many other lamps. Two days before this page, Zixuan He 
 generators on the opposite side: *Mixing-time slowdown from bounded additions to Cayley generating sets*, 14 December
 2026, doi 10.5281/zenodo.25193140, with lamps in `GL_N(2)`. That paper answers a different question, asked by Itai
 Benjamini and, for bounded degree, by Hermon and Kozma (arXiv 2008.07517, Section 1.1 and Question 1.2): can a few more
-generators slow a walk down? We read only its abstract, which does not mention the
-diameter.
+generators slow a walk down? An AI agent read it in full: it does not compare
+the mixing time with the diameter of the group, and its bounds stay far below the square of the diameter.
 
 **Search.** For bounded degree we found no earlier answer (web search on 16 December 2026, and two more searches by different
 AI agents, on 17 December also in arXiv, zbMATH, DataCite and GitHub). This cannot exclude one: the web searches had not shown
 Jin's paper either, and only a search in the files on GitHub found it. The
 problem list of the AIM workshop of 2016 (aimpl.org/markovmixing) does not contain the question. Not checked: the list of
-the AIM workshop of 2004, *Sharp thresholds for mixing times*, whose pages were not found; MathSciNet; MathOverflow; Zenodo's own
-search. Known positive cases: moderate growth (Diaconis and Saloff-Coste for groups; for transitive graphs
+the AIM workshop of 2004, *Sharp thresholds for mixing times*, whose pages were not found; MathSciNet; MathOverflow. Zenodo's own
+search, used on 17 December, showed nothing. Known positive cases: moderate growth (Diaconis and Saloff-Coste for groups; for transitive graphs
 announced by Tessera and Tointon, arXiv 1908.06044, Remark 2.9, proved for bounded degree by Berestycki, Hermon and
 Teyssier, arXiv 2202.02255, Proposition 2.14, and in general by Guo, arXiv 2611.41534), and non-negative curvature (Munch and Salez, arXiv 2206.08294).
 
-**Checked.** A different AI agent redid every line of the proof and found nothing to repair. There is no formal proof yet.
+**Checked.** A different AI agent redid every line of the proof and found nothing to repair. No human expert has reviewed it.
+
+**In Lean.** These parts are proved in Lean, with nothing assumed; they use only Lean's three standard axioms. The Lean proofs
+were written by an AI agent. The definitions are in [Statement.lean](../GroupApproximation/MixingDiameter/Statement.lean). Another AI
+agent compared the definitions and the two statements there, and the theorems in Main.lean that settle them, with the sources; it did
+not check the proofs. The other six files were read by nobody but their author.
+
+- For every constant `c` there is a finite connected Cayley graph of degree 4 whose mixing time (lazy walk, total variation,
+  threshold 1/4) is larger than `c` times the square of its diameter: `cayleyGraphsExceed` in [Main.lean](../GroupApproximation/MixingDiameter/Main.lean).
+- So Question 8 has a negative answer, which Jin gave before: `not_questionHasPositiveAnswer` in the same file.
+- The explicit bounds behind it, for the graph above with `m = 4q`: the mixing time is larger than `q^2 (k + 1)` if
+  `8 * 4^(k + 2) <= q` (`lt_mixingTime`), and the diameter is at most `28 q` (`connected_and_diam_graph_le` in
+  [Rounds.lean](../GroupApproximation/MixingDiameter/Rounds.lean)).
+
+*Not in Lean:* the lower bound for the diameter, the upper bound for the mixing time, the statement that the distance to uniform is
+still `1 - o(1)`, rings whose number of places is not a multiple of four, the consequence for the remark of Lee and Peres, and
+everything under "What stays open".

@@ -102,7 +102,7 @@ Brieussel and Zheng, Section 2 (second lamp group at the position `k_s`).
 
 ## Names and versions on main
 
-- `mixing-on-transitive-graphs-can-exceed-diameter-squared`: sha256 `2497d63022696bb6ab727827ee46d952c91e8a898b7539deaeec264f11954a58`
+- `mixing-on-transitive-graphs-can-exceed-diameter-squared`: sha256 `9e6913bf00cb2e86754b15657eedecfffa1da9c6bb763a5a9fa985230385229e`
 - `transitive-mixing-can-exceed-diameter-squared-proof`: sha256 `8481d78265d829dee0e7d7cb6d72826cbb113752bab2dd2c639150987ec14df8`
 
 The hash of the claim page was renewed three times on 17 December 2026: after a change in the paragraph on the search for earlier work, after more exact credits in three sentences, and after the credit to J. Brieussel (arXiv 1505.03294) for the groups and for the idea of the two distant generators. This credit is now on the proof page as well, so its hash is new too. The theorem and the proof are the same. The reviewer has not seen these changes. Another AI agent compared the credit to Brieussel with Section 2.2 and the proof of Lemma 3.1 of that article: it is right.
@@ -112,3 +112,5 @@ The claim page changed after this review: on 17 December 2026 it was corrected t
 The proof page changed later on the same day: a first paragraph names Kaiwen Jin's paper of 3 December 2026 as the first answer to Question 8 and compares the two proofs, and three sentences were fitted to it. The comparison rests on another AI agent's line by line reading of Jin's paper. The reviewer has read neither these lines nor Jin's paper. The steps of the proof are the same.
 
 Later the same day the last sentences of "What stays open" were corrected on the claim page: because of Jin's graphs only the case of bounded degree is open. The reviewer has not seen this change either.
+
+Later the same day a formal proof was added, so the sentence "No formal proof exists or was looked at" in Section 6 describes the state at the time of the review. The claim page now has a paragraph "In Lean": it names what is proved in the folder GroupApproximation/MixingDiameter/ (for every constant a finite Cayley graph of degree 4 whose mixing time is larger than this constant times the square of the diameter, and so a negative answer to Question 8) and what is not. In the same change the page got three corrections: Zixuan He's article was read in full by an AI agent, Zenodo's own search was used, and the remark of Lee and Peres is now discussed for total variation and for the uniform norm separately. The reviewer has not seen these changes and has not read the Lean files. The proof page is the same. The hash of the claim page above was renewed again.
