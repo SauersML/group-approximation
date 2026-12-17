@@ -22,7 +22,7 @@ Each page says itself whether somebody other than its author has read the proof.
 **Shorter proofs of the hotel theorem.**
 
 - `gem-cheap-copies-and-a-hidden-switch`: **the theorem without the hotel**: three properties of a group that finite matrices cannot have together, namely rooms, cheap copies in all rooms, and a switch that is hidden from all rooms but one.
-- `gem-cheap-copies-cannot-be-dropped`: why the third property is needed: a sofic group has rooms and a hidden switch, for all rooms at once, but no cheap copies. Not yet read by a second agent.
+- `gem-cheap-copies-cannot-be-dropped`: why the third property is needed: a sofic group has rooms and a hidden switch, for all rooms at once, but no cheap copies.
 - `gem-no-dust-sees-the-sign-of-the-hotel`: one theorem for the first three properties at once: four rules for the moves force `c` to be lost, whatever errors count as negligible. A paper of about six and a half pages. A second agent read an earlier version completely and found it correct; the text has changed since. Route `gem-three-imitations-by-the-rules-of-dust`.
 - `gem-cheap-copies-without-finite-order`: the same for moves of any order, and for every kind of negligible error; seven homeomorphisms of the plane are an example. Not yet read by a second agent. Route `gem-three-imitations-by-copies-of-any-order`.
 - `gem-cheap-copies-look-commutative`: the same without a switch: if one short order makes a crew do its job in many rooms at once, then in every imitation on average the crew becomes commutative.
@@ -33,7 +33,7 @@ Each page says itself whether somebody other than its author has read the proof.
 - `gem-hotel-proof-where-a-child-beats-its-parents`: a second half of the proof without the minimax theorem and without Brouwer: some family is not clearly beaten, and then its child beats it. **Proved and read by a second agent**, route `gem-three-imitations-by-a-child-and-a-fair-draw`.
 - `gem-hotel-proof-with-a-fixed-point`: the older proof with Brouwer in place of the minimax theorem.
 - `gem-hotel-proof-that-cites-no-theorem`: the whole proof as a dialogue. It cites no theorem. Route `gem-three-imitations-with-no-citation`.
-- `gem-three-imitations-by-the-stirred-cup`: **a complete proof on one page**, with the hotel and the matrices included: seven programs, one switch, and Brouwer's theorem as the only citation. Read by a second agent.
+- `gem-three-imitations-by-the-stirred-cup`: **a complete proof in one text**, with the hotel and the matrices included: seven programs, one switch, and Brouwer's theorem as the only citation. Read by a second agent.
 - `gem-one-switch-heights-read-off-afterwards`: the same argument with one switch and one check, and with no generations given beforehand. Route `gem-three-imitations-by-heights-read-afterwards`.
 - `gem-nearly-unbeaten-hand-without-minimax`: the game of the older proof without the minimax theorem.
 - `gem-all-rotation-invariant-norms-fail-at-once`: all rotation-invariant norms on matrices follow from the average one.
