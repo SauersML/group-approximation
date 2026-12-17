@@ -61,7 +61,7 @@ conjugation and fixes `ℤ`.
 **How far this is from print.** The way through groups was proposed in 2014, and pairs of groups as in steps 1 and 2 are public since 30
 November 2026. Such a pair alone is not enough: the groups have no finite classifying spaces, and with complexes of dimension two the
 numbers of spheres must agree in both directions. This step from groups to spaces is what we did not find in print. Steps 3 and 4 take
-more than half of the formal proof, about 8,300 of 15,100 lines.
+more than half of the formal proof.
 
 ## What others can use
 
@@ -92,13 +92,11 @@ more than half of the formal proof, about 8,300 of 15,100 lines.
 - **Polyhedra that dominate themselves.** Theorem 3 answers a question that D. Kołodziejczyk asked in 2014 (arXiv:1411.1032, p. 1): "Is it
   true that for every polyhedron P, each homotopy domination of P over itself is a homotopy equivalence?" The first answer that we know is
   not ours. It is due to A. Henriksson ([26 November 2026](https://doi.org/10.5281/zenodo.24571309), Proposition 2 and Section 4): a
-  polyhedron of dimension four, with a map that is an isomorphism on the fundamental group. The method is another one. It uses a group
-  ring that is not directly finite, from N. Mghirbi and S. Douglas ([arXiv:2611.04599](https://arxiv.org/abs/2611.04599)), who build on
-  [OpenAI](https://github.com/openai/math/tree/main/preprints/A-Counterexample-to-Kaplanskys-Direct-Finiteness-Conjecture-in-Characteristic-Two-September-23-2026)
-  (23 September 2026). [aiXiv:2612.02318](https://aixiv.online/abs/2612.02318), written by an AI system and submitted by D. M. Hamdy, has
-  another example in Proposition 5 (6 December 2026), of dimension five and without such group rings. A later preprint of A. Henriksson
-  ([11 December 2026](https://doi.org/10.5281/zenodo.25106089), Section 7.2) contains an example of dimension three, again with an
-  isomorphism on the fundamental group. Added here: the dimension is two, and the map is not injective on the fundamental group.
+  polyhedron of dimension four, with a map that is an isomorphism on the fundamental group.
+  [aiXiv:2612.02318](https://aixiv.online/abs/2612.02318), written by an AI system and submitted by D. M. Hamdy, has another example in
+  Proposition 5 (6 December 2026), of dimension five. A later preprint of A. Henriksson ([11 December
+  2026](https://doi.org/10.5281/zenodo.25106089), Section 7.2) contains an example of dimension three, again with an isomorphism on the
+  fundamental group. Added here: the dimension is two, and the map is not injective on the fundamental group.
 - **When the answer to Borsuk's question is yes.** For closed manifolds: I. Berstein and T. Ganea (1959); for Poincaré complexes: S.
   Kwasik ([1984](https://doi.org/10.4153/CMB-1984-069-1)). In dimension one: a finite connected polyhedron is a wedge of circles up to
   homotopy, and two free groups of finite rank that map onto each other have the same rank (arXiv:1411.1032, p. 2, names J. Nielsen 1921
@@ -107,9 +105,6 @@ more than half of the formal proof, about 8,300 of 15,100 lines.
   in 2016 and 2018 that a condition on the fundamental group is enough.
 - **Outside compact ANRs** the answer "no" was known: T. E. Stewart (1958) has ANRs that are not compact, and Komendarczyk, Kwasik and
   Rosicki construct compact continua that are not ANRs (arXiv:1410.5465, Theorem 3.5).
-- **A related question of Borsuk,** of 1968, was answered by D. Kołodziejczyk in
-  [1996](https://eudml.org/doc/212181): one polyhedron can dominate infinitely many homotopy types. In our answer to Moron's
-  question there are only two.
 - **The group `G`.** The first finitely presented group `G ≅ G × G ≠ 1` that we know is due to W. Ji and J. Yang (14 December 2026,
   [doi:10.13140/RG.2.2.26320.14080](https://doi.org/10.13140/RG.2.2.26320.14080)). The one used here is another one. Finitely generated
   ones are due to J. M. Tyrer Jones (1974) and D. Meier (1982), and R. Hirshon and D. Meier (1992) called the finitely presented case
@@ -119,25 +114,20 @@ more than half of the formal proof, about 8,300 of 15,100 lines.
 - **Groups that are proper retracts of themselves.** Both groups of such a pair have this property. D. Kołodziejczyk asked in 2014 for a
   finitely presented one (arXiv:1411.1032, Problem 2). bufoproover gave one before us, in a Lean proof of
   [5 December 2026](https://github.com/lefttosolve2/open-math-agents/pull/195952).
-- **The tools:** free products and reduced words; Hopf's formula for the second homology of a group; Steinberg groups after M. Kervaire
-  and R. Steinberg, and their finite presentations after S. Krstić and J. McCool (1999); Tietze's moves between presentations; J. H. C.
-  Whitehead's theorem that two finite complexes of dimension two with the same group agree after adding spheres, and his collapses; spaces
-  of step functions, as in S. Hartman and J. Mycielski (1958); and, for finite unions of convex sets, a form of the nerve theorem of K.
-  Borsuk, J. Leray and A. Weil.
+- **The tools:** Hopf's formula for the second homology of a group; finite presentations of Steinberg groups after S. Krstić and J. McCool
+  (1999); and J. H. C. Whitehead's theorem that two finite complexes of dimension two with the same group agree after adding spheres, and
+  his collapses. The acknowledgements in `formalization.yaml` name the others.
 - **What is added here:** the group `U`, the step from groups to spaces without finite classifying spaces, dimension two, and the formal
-  proof. No earlier answer to Borsuk's or to Moron's question was found. MathSciNet and Google Scholar were not searched, MathOverflow and
-  zbMATH only in part.
+  proof. No earlier answer to Borsuk's or to Moron's question was found; `formalization.yaml` says what was searched and what was not.
 
 Borsuk's book, the lists of 1981 and 2007, the papers of West, Stewart, Berstein and Ganea, Gowers, Kwasik, Tyrer Jones, Meier (1982),
-Baumslag and Miller, Krstić and McCool, and Hartman and Mycielski, and Kołodziejczyk's of 1996, 2005 and 2016 were not opened; they are
-cited after abstracts, reviews or papers that quote them. We claim no approval by anybody cited here.
+Baumslag and Miller, and Krstić and McCool, and Kołodziejczyk's of 2005 and 2016 were not opened; they are cited after abstracts, reviews
+or papers that quote them. We claim no approval by anybody cited here.
 
 ## Scope
 
-That two is the smallest possible dimension is quoted and not proved here. The theorems do not say what the fundamental
-groups of the polyhedra are.
-The sequence in the proof of theorem 4 has two homotopy types and not infinitely many. Problem 4 of the paper of 2018, on arbitrarily long
-chains of dominations that cannot be reversed, is not answered here.
+That two is the smallest possible dimension is quoted and not proved here. The theorems do not say what the fundamental groups of the
+polyhedra are. The sequence in the proof of theorem 4 has two homotopy types and not infinitely many.
 
 ## How it was made
 

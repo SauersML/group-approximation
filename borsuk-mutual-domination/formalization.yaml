@@ -406,9 +406,10 @@ fidelity:
 review:
   status: agent-reviewed
   notes: >-
-    A separate AI agent compared an earlier version, with three theorems and without the dimension, with
-    pages 50 to 52 of the paper of 2018 and found that the quotations are exact and that the theorems say
-    what the text claims. No human expert has reviewed this work.
+    A separate AI agent compared the four theorems with the printed questions: Problems 2 and 3 on page 51
+    of the paper of 2018, and the first question on page 1 of arXiv:1411.1032. It found that the
+    quotations are exact and that the theorems say what the text claims. It did not check the proofs. No
+    human expert has reviewed this work.
 
 alignment:
   namespace: BorsukMutualDomination
