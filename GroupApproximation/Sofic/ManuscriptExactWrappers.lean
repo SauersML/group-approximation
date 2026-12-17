@@ -586,10 +586,12 @@ printed derivation of `Sofic/CollapsePrintedCorollary.lean`: `p = ½(1 − Θ(k)
 is a projection whose orbit commutes, `thm:projection-collapse` — itself proved
 by the printed corona route of
 `Analysis/CollapsePrintedProjectionCollapse.lean` — makes it commute with the
-full image, so the sign commutes and the commutators die; the universe descent
-is the same as everywhere else in this file. -/
+full image, so the sign commutes and the commutators die.  The proof works in the
+universe of `H` and needs no descent to `Type 0`.  It does not use the premise
+`Countable H`, which stays because the printed theorem has it; the underscore
+marks it as unused. -/
 theorem manuscriptInvolutiveCollapse :
-    ∀ {H : Type u} [Group H] [Countable H]
+    ∀ {H : Type u} [Group H] [_countable : Countable H]
       (L : Subgroup H), HasKazhdanPropertyT.{u, u} ↥L →
       ∀ (s : H), (∀ γ ∈ L, s * γ * s⁻¹ ∈ L) →
       CollapseUniverseScope.involutiveCollapseDefect L s ≤

@@ -1,3 +1,0 @@
-# audit-unused, 2026-12-17 13:01: thm:collapse of the notes: the premise that the proof does not need is marked as such and explained
-GroupApproximation.Sofic.ManuscriptExactWrappers GroupApproximation.ManuscriptExactWrappers.manuscriptInvolutiveCollapse
-GroupApproximation.Sofic.CollapsePrintedCorollary GroupApproximation.CollapsePrintedCorollary.manuscriptInvolutiveCollapse_printed

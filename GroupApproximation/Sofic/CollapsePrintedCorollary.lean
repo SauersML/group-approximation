@@ -39,8 +39,8 @@ clause:
   `involutiveCollapseDefect_le_actualCoronaMFResidual_printed`.
 
 `manuscriptInvolutiveCollapse_printed` restates
-`ManuscriptExactWrappers.manuscriptInvolutiveCollapse` character for
-character, proved through this route.  The finite-stage chain is untouched
+`ManuscriptExactWrappers.manuscriptInvolutiveCollapse` without its premise
+that `H` is countable, proved through this route.  The finite-stage chain is untouched
 and still proves the same statements; as with the transport and the
 central-sign criterion, a consumer picks its route by picking a name.
 
@@ -297,9 +297,10 @@ theorem involutiveCollapseDefect_le_actualCoronaMFResidual_printed
   rintro x ⟨k, hk, γ, hγ, rfl⟩
   exact actualCoronaMFInvisible_of_involutiveWitness_printed hT hcomp hk hγ
 
-/-- **The closed form of `thm:collapse`, by the printed route.**  Statement
-identical to `ManuscriptExactWrappers.manuscriptInvolutiveCollapse`, proved as
-the manuscript proves it: through `thm:projection-collapse`. -/
+/-- **The closed form of `thm:collapse`, by the printed route.**  The statement
+of `ManuscriptExactWrappers.manuscriptInvolutiveCollapse`, without its premise that
+`H` is countable, proved as the manuscript proves it: through
+`thm:projection-collapse`. -/
 theorem manuscriptInvolutiveCollapse_printed :
     ∀ {H : Type u} [Group H]
       (L : Subgroup H), HasKazhdanPropertyT.{u, u} ↥L →
