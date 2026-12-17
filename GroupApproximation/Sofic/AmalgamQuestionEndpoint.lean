@@ -278,7 +278,7 @@ theorem q1_08_actualCoronaMFResidual_ne_bot (A : LampKernelBlockAmalgam) :
   rw [hbot] at hmem
   exact q1_06_collapsed_commutator_ne_one A (Subgroup.mem_bot.mp hmem)
 
-/-- **The conditional amalgam endpoint.**
+/-- **The endpoint that rests on the amalgam decomposition.**
 *If* the lamp
 kernel of the literal group admits the amalgam decomposition of
 `LampKernelBlockAmalgam` — the open group-theoretic input the manuscript

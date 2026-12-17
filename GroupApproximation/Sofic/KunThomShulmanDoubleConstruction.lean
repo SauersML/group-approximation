@@ -185,7 +185,7 @@ form -- and `IsOperatorMF (SymmetricDouble G Γ)` is exactly the `operatorMF`
 field of the datum the repository already quarantines.  So the existing datum,
 unchanged, now settles the free-lamp amalgam as well as the double. -/
 
-/-- At the order-two lamp the construction is a biconditional in both
+/-- At the order-two lamp the construction is an equivalence in both
 directions: the covering *is* the symmetric double, so operator-MF and
 soficity are literally the same question for `G *_Γ G` and for
 `G *_Γ (Γ × C₂)`.  Unconditional. -/

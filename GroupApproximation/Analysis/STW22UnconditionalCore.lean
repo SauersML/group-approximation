@@ -81,9 +81,9 @@ theorem antipodal_stw22_trace_problem_counterexample :
 tracial state which is not a uniform-two-continuous extension of a base trace.
 This is the literal negative answer to the trace-continuity question.
 
-This and the two statements below are the conditional theorems of
-`STW22ConditionalNegativeSolution` with the proved Borsuk--Ulam statement
-substituted for their hypothesis. -/
+This and the two statements below are the theorems whose names end in
+`_of_borsukUlam`, with the proved Borsuk--Ulam statement in place of their
+hypothesis. -/
 theorem not_everyAntipodalCompletionTraceIsContinuousExtension :
     ¬ EveryCompletionTraceIsContinuousExtension antipodalAllTracesGauge
       antipodalAllTracesGauge_isCoordinateNormComparison :=

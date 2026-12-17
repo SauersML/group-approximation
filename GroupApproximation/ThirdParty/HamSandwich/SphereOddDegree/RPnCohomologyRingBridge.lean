@@ -117,7 +117,7 @@ theorem rpAlpha_power_ne_zero {n : ℕ} (Φ : RPnCohomologyToModelHom n) {k : �
   apply modelAlpha_pow_ne_zero n k hk
   rw [← Φ.map_cupPow k, h, map_zero]
 
-/-- **Conditional top-class nonvanishing, in the actual cohomology** — the
+/-- **Top-class nonvanishing, in the actual cohomology,** given the bridge `Φ` — the
 load-bearing `αⁿ ≠ 0` in the genuine `Hⁿ(RPⁿ; F₂)`. -/
 theorem rpAlpha_power_top_ne_zero {n : ℕ} (Φ : RPnCohomologyToModelHom n) :
     cupPowZMod2 Φ.alpha n ≠ 0 :=
@@ -134,15 +134,15 @@ structure RPnCohomologyRingModelEmbedding (n : ℕ) extends RPnCohomologyToModel
   /-- Each graded component `Hᵏ(RPⁿ; F₂) → F₂[α]/(αⁿ⁺¹)` is injective. -/
   injective : ∀ k, Function.Injective (toFun k)
 
-/-- **Conditional truncation relation, in the actual cohomology.** Given the
-injective bridge, `αⁿ⁺¹ = 0` in the genuine `Hⁿ⁺¹(RPⁿ; F₂)`. -/
+/-- **Truncation relation, in the actual cohomology.** Given the
+injective bridge `e`, `αⁿ⁺¹ = 0` in the genuine `Hⁿ⁺¹(RPⁿ; F₂)`. -/
 theorem rpAlpha_power_succ_eq_zero {n : ℕ} (e : RPnCohomologyRingModelEmbedding n) :
     cupPowZMod2 e.alpha (n + 1) = 0 := by
   apply e.injective (n + 1)
   rw [e.toRPnCohomologyToModelHom.map_cupPow (n + 1), map_zero, modelAlpha_pow_succ_eq_zero]
 
-/-- **Conditional full power-vanishing characterization, in the actual cohomology.**
-Given the injective bridge, the cup power `αᵏ` vanishes in `Hᵏ(RPⁿ; F₂)` exactly at
+/-- **Full power-vanishing characterization, in the actual cohomology.**
+Given the injective bridge `e`, the cup power `αᵏ` vanishes in `Hᵏ(RPⁿ; F₂)` exactly at
 and beyond the truncation bound: `αᵏ = 0 ↔ n+1 ≤ k`. -/
 theorem rpAlpha_power_eq_zero_iff {n : ℕ} (e : RPnCohomologyRingModelEmbedding n) (k : ℕ) :
     cupPowZMod2 e.alpha k = 0 ↔ n + 1 ≤ k := by

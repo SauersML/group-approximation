@@ -120,7 +120,7 @@ theorem rankTwelveCorner_hasKazhdanPropertyTComplex_anyUniverse :
 Both groups named in `thm:headline` and in the printed compression
 configuration have property `(T)` in the real orthogonal *and* the textbook
 complex-unitary formulations, against Hilbert spaces in `Type v`, for every
-`v`.  Nothing here is conditional. -/
+`v`.  There are no hypotheses. -/
 theorem rankTwelve_propertyT_universe_profile :
     HasKazhdanPropertyT.{0, v} RankTwelveEndpoint.H ∧
       HasKazhdanPropertyTComplex.{0, v} RankTwelveEndpoint.H ∧

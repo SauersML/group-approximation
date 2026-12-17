@@ -197,7 +197,8 @@ def rpTopCohomologyZMod2_iso {n : ℕ} (c : RPnCellularCochainStructure n) :
     rpTopCohomology n ≅ ModuleCat.of (ZMod 2) (ZMod 2) :=
   rpModTwoCohomologyAdditive c n le_rfl
 
-/-- **The top mod-two cohomology of `RPⁿ` is nonzero (conditional).** -/
+/-- **The top mod-two cohomology of `RPⁿ` is nonzero,** given a cellular cochain
+structure `c` of `RPⁿ`. -/
 theorem rpTopCohomologyZMod2_nonzero {n : ℕ} (c : RPnCellularCochainStructure n) :
     ¬ IsZero (rpTopCohomology n) :=
   isZero_false_of_iso_F2 _ (rpTopCohomologyZMod2_iso c)

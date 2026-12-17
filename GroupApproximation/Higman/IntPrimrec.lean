@@ -171,7 +171,7 @@ theorem encAdd_spec (m k : ℕ) :
 
 /-- **Addition of integers is primitive recursive.**  This is the `hadd`
 hypothesis of `Higman.HigmanCodingDictionary`; supplying it discharges the eight
-theorems there that are stated conditionally on it. -/
+theorems there that take it as a hypothesis. -/
 theorem primrec2_int_add : Primrec₂ ((· + ·) : ℤ → ℤ → ℤ) := by
   refine Primrec₂.ofNat_iff.mpr ?_
   refine Primrec₂.encode_iff.mp ?_

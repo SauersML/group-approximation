@@ -250,7 +250,7 @@ theorem finiteOutputRestrictedComplement_sigma02Complete
     Sigma02Complete (FiniteOutputRestrictedComplement C) :=
   pi02Complete_compl (finiteOutputRestricted_pi02Complete C)
 
-/-- Conditional global `Π⁰₂`-hardness on finite-presentation codes. -/
+/-- Given a compiler `C`: global `Π⁰₂`-hardness on finite-presentation codes. -/
 theorem finiteCodeProperty_pi02Hard_of_compiler
     (C : FinitePresentationSwitchCompiler P) :
     Pi02Hard (AdianRabinGeneral.codeProperty P) := by
@@ -259,7 +259,7 @@ theorem finiteCodeProperty_pi02Hard_of_compiler
   exact ⟨fun n ↦ C.compile (f n), C.computable_compile.comp hf,
     fun n ↦ (hcorrect n).trans (C.correct (f n)).symm⟩
 
-/-- Conditional global `Σ⁰₂`-hardness of the complementary property
+/-- Given a compiler `C`: global `Σ⁰₂`-hardness of the complementary property
 on finite-presentation codes. -/
 theorem finiteCodeProperty_compl_sigma02Hard_of_compiler
     (C : FinitePresentationSwitchCompiler P) :

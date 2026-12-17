@@ -368,7 +368,7 @@ omit [Fintype Generator] [DecidableEq Generator]
     [Fintype TriangleIndex] [DecidableEq TriangleIndex] in
 /-- Every vertex in the committed six-dart one-triangle rotation model has
 degree at least two.  This is the boundary-valence model for the repaired
-conditional interface; no claim is made for the unrelated one-edge spur. -/
+interface; no claim is made for the unrelated one-edge spur. -/
 theorem oneTriangle_vertexDegree_two_le
     (d : VanKampen.OneTriangleDart) :
     2 ≤ VanKampen.oneTriangleCombMap.vertexDegree

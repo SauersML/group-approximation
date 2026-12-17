@@ -229,8 +229,8 @@ theorem paperGroup_not_approximable :
   exact ⟨h2, h1, h3⟩
 
 /-- The same for the definitions of the text, by sequences of matrices.  For a countable group, which `G` is, the
-property in the sense of the repository gives the one in the sense of the text.  This is not proved in this file, and
-both are excluded separately. -/
+property in the sense of the repository gives the one in the sense of the text.  This file does not use that, and
+excludes both separately. -/
 theorem paperGroup_text : ¬ Text.Sofic PaperGroup ∧ ¬ Text.Hyperlinear PaperGroup ∧ ¬ Text.MF PaperGroup :=
   ⟨Text.not_sofic paperGroup_away paperHotel_c_ne_one, Text.not_hyperlinear paperGroup_away paperHotel_c_ne_one,
     Text.not_mf paperGroup_away.awayOp paperHotel_c_ne_one⟩

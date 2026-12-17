@@ -92,8 +92,8 @@ subword solves that code's word problem.
 
 Every ingredient of the right-hand side is computed from `w` by a `List.map`
 and a `List.filter`, and each conjunct is recursively enumerable
-(`Computability.WordProblemRE.rePred_wordProblemPred`).  What is not proved
-here is that the conjunction is. -/
+(`Computability.WordProblemRE.rePred_wordProblemPred`).  Whether the
+conjunction is recursively enumerable too is left open here. -/
 theorem evalRaw_pcGen_eq_one_iff_wordProblem (w : RawWord) :
     evalRaw pcGen w = 1 ↔
       ∀ c ∈ blockList w, wordProblemPred (c, blockWord w c) := by

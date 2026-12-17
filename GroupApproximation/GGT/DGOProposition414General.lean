@@ -39,7 +39,7 @@ namespace GroupApproximation.GGT.OsinComponents
 universe u w
 
 /-- Dahmani--Guirardel--Osin Proposition 4.14, with the original quantifier
-order and both conclusions, without any unproved geometric inputs. -/
+order and both conclusions; no geometric input is assumed. -/
 theorem dgoProposition414Uniform : DGOProposition414Uniform.{u, w} := by
   intro G _ Λ D hhyp hbase mu c hmu _hc
   obtain ⟨C, hC, hbound⟩ :=

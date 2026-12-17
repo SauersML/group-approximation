@@ -55,7 +55,7 @@ theorem diagram_reduced : diagram.Reduced :=
   reduced_of_rCellCount_le_one diagram (by decide)
 
 /-- The entire one-relator planar disc is already outside the historical
-shelling interface, independently of the proposed conjugators. -/
+shelling interface, whatever conjugators are chosen. -/
 theorem no_recorded_relator_shelling (faces : Finset diagram.toCombMap.Face) (gs : List G) :
     ¬ CellShelling diagram faces gs
       (diagram.relatorCells.map (fun C => orientedFaceDarts diagram C.face C.reversed))

@@ -87,8 +87,8 @@ def PrintedAGPInputs : Prop :=
   AGPMatrixReduction ∧ AGPUnitKappa ∧ AGPUnitKappaResidue ∧ AGPUnitK1 ∧
     AGPMenalMoncasiReduction ∧ AGPStepOne
 
-/-- **The printed proof of `thm:mf-quotient-units` quotes Ara--Goodearl--Pardo
-for nothing that is not proved here.** -/
+/-- **Everything that the printed proof of `thm:mf-quotient-units` quotes from
+Ara--Goodearl--Pardo is proved here.** -/
 theorem manuscriptAGPInputs : PrintedAGPInputs :=
   ⟨agpMatrixReduction, agpUnitKappa, agpUnitKappaResidue,
     agpUnitK1_of_kappa agpUnitKappa, agpMenalMoncasiReduction, agpStepOne⟩

@@ -57,12 +57,12 @@ noncomputable def m2Rep :
 
 /-- **The model-first statement is false, with no hypotheses.**
 
-`not_theorem4ModelFirst` is the conditional refutation; this is it evaluated at
+`not_theorem4ModelFirst` is the refutation with a hypothesis; this is it evaluated at
 `M₂(ℂ)`.  Nothing new is proved about Shulman's Theorem 4 — the mathematics is
 entirely in `commute_of_theorem4ModelFirst`, which shows the recorded binder
 forces every separable MF algebra with a faithful representation to be
-commutative.  What changes is the *status* of the row: a conditional refutation
-still reads as an assumption at a glance, and an unconditional one cannot. -/
+commutative.  What changes is the *status* of the row: a refutation with
+a hypothesis still reads as an assumption at a glance, and one without cannot. -/
 theorem not_theorem4ModelFirst_unconditional : ¬ Theorem4ModelFirstStatement := by
   obtain ⟨a, b, hab⟩ := exists_not_commute
   haveI : TopologicalSpace.SeparableSpace M2 := isMFAlgebra_m2.1

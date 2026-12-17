@@ -87,8 +87,8 @@ theorem degreeOfIsoTop_comp {n : ℕ} (e : SphereTopHomologyIso n)
   rw [(singularHomologyℤ n).map_comp, ← map_mul]
   rfl
 
-/-- **Compatibility with the raw `Sphere n` degree.** The conditional degree
-`degreeOfIso e f` is exactly the `TopCat`-degree of the model transport of `f`. -/
+/-- **Compatibility with the raw `Sphere n` degree.** The degree
+`degreeOfIso e f`, which depends on the chosen `e`, is exactly the `TopCat`-degree of the model transport of `f`. -/
 theorem degreeOfIso_eq_degreeOfIsoTop {n : ℕ} (e : SphereTopHomologyIso n)
     (f : C(Sphere n, Sphere n)) :
     degreeOfIso e f = degreeOfIsoTop e (toTopCatSphereSelfMap f) := rfl
