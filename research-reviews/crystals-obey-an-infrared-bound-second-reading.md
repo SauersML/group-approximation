@@ -18,4 +18,6 @@ Later on 17 December 2026 the question page changed again, under "Who asked, and
 
 ## Names and versions on main
 
-- `a-radial-pair-potential-has-a-crystal`: sha256 `6e7e6cb575c2fb4dd353580587114e809a4ce63b4268d7a7435a234934123979`
+- `a-radial-pair-potential-has-a-crystal`: sha256 `8faf10f7b71497d2c324ab709e6386808ee6a1a10155c7cdb355d3e164cae0e1`
+
+Later on 17 December 2026 the line on D. Ruelle was made more exact, after the author of the page had read the paper in full. No second agent has compared it with the paper.

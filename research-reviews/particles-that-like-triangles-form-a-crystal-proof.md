@@ -61,5 +61,7 @@ On main the sentences of the claim page about the paper of D. Ruelle are worded 
 
 ## Names and versions on main
 
-- `particles-that-like-triangles-form-a-crystal`: sha256 `13406187ad503e7c02cce1c4b4f67db7a49bef3fc4bed1181ab13144ed2713e0`
+- `particles-that-like-triangles-form-a-crystal`: sha256 `aa6979aa004c613849d3a29911bcfb505afbd915dd09c10a3e64d63a808bd49c`
 - `particles-that-like-triangles-form-a-crystal-proof`: sha256 `b36d6d52120114534c482e69107abb0de71b866dd72b79a4c81ca66e3986aa29`
+
+Later on 17 December 2026 the credits on the claim page were made more exact, after its author had read the paper of A. van Enter and J. Miękisz: the step that gives weights `≥ 0` is in their Proposition 1, which they quote from the book of R. B. Israel. The theorem and the proof did not change. No second agent has compared the new sentences with that paper.
