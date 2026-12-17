@@ -7,8 +7,8 @@
 Notation as in `curvature-set-identifies-closed-4-manifolds-proof` ("the exact text"): `C` = curvature tensors, dimension 20; `Λ_ξ = {ξ^2∧H}`, dimension 6; `T = so·R + S(V)` = tangent space of `A = A(g)`, dimension 10; `Du = β(∂u)`, a system with constant coefficients on `R^4`, whose symbol at `ζ` has the kernel `Λ_ζ`. Only real `ζ` matter here, because we use Fourier transforms.
 
 **The two open inputs.**
-- **(I1)** *The set of all `R` for which a map from flat `R^4` into the orbit `O(4)·R` can satisfy the Bianchi identity without being constant has codimension at least 5.* Section 4 reduces this to the rank of one explicit matrix with 360 columns that is linear in `R`.
-- **(I2)** *The self-crossings of `A` are harmless.* `A` crosses itself over the finitely many points of `M` where `R` is fixed by an involution `γ` with two eigenvalues -1. Section 2, case 4 gives a sufficient condition, an inequality for the 1-jet of the curvature at these points.
+- **(I1)** *The set of all `R` for which a map from flat `R^4` into the orbit `O(4)·R` can satisfy the Bianchi identity without being constant has codimension at least 5.* Section 4 reduces this to the rank of one explicit matrix with 360 columns that is linear in `R`; the rank is 360 for a generic `R`, but the codimension is not known, and the obvious certificate for it is too large to compute.
+- **(I2)** *The self-crossings of `A` are harmless.* `A` crosses itself over the finitely many points of `M` where `R` is fixed by an involution `γ` with two eigenvalues -1. Section 2, case 4 gives a sufficient condition, an inequality for the 1-jet of the curvature at these points. It fails for all 900 random 1-jets that were tried, and it holds for the special ones constructed there. What is missing is a metric that has such 1-jets at all its crossings.
 
 ## 0. The metric
 
@@ -72,7 +72,14 @@ The sign may change where `v = 0`. Suppose
 - **(I2)** for all real `ζ ≠ 0` the space `(Λ_ζ)_+` of the parts in `C_+` of all elements of `Λ_ζ` meets `T_+ = so_+·R + S(V)_+` only in 0.
 
 `T_+` has dimension 6, and `(Λ_ζ)_+` has dimension at most 6. `W_+` has values in `T_+`, and `DW = 0`. So the Fourier transform of `W_+` is supported in `{0}`, and `W_+` is constant by (3). As `S(v)_+ + τ_+R` determines `v` (for generic `S`), `v` is constant. If `v ≠ 0`, the sign is constant too, by continuity. So `W` has values in `so·R` plus a constant, and `so·R ∩ Λ_ζ = 0`. So `W` is constant.
-*What (I2) needs:* the determinant of `T_+` and `(Λ_ζ)_+` in `C_+` is, after removing factors that belong to the two eigenplanes of `γ`, a form of degree 4 in `ζ` in four variables. (I2) holds if it has no real zeros. `S(V)_+` can be changed at the finitely many points of `Σ_0` without moving the crossing, by elements of `K_1` with values in `C_+`, a space of dimension at least 28. *Another way out, if (I2) cannot be reached:* the tensors fixed by an involution have codimension 4, and an obstruction in `H^4(M; Z/2)` against avoiding them vanishes for every `M`; so one can hope for a metric with `Σ_0` empty by convex integration.
+*1-jets with (I2).* Let `Π_1`, `Π_2` be the eigenplanes of `γ` for -1 and 1. An element of `C_+` consists of `A = R_1212`, `B = R_3434`, a form `q(x,y) = R(x,y,x,y)` of bidegree (2,2) on `Π_1 × Π_2`, and `R_1234`, which is 0 on `T_+`. Let `ζ = (p,r)` with `p, r ≠ 0`, `t = |r|^2/|p|^2`, and `p', r'` orthogonal to `p, r`. Then `(A,B,q)` is in `(Λ_ζ)_+` if and only if `q`, its two first derivatives and its mixed second derivative vanish at the point `(p',r')` of the torus `RP^1 × RP^1`, and `tA = β`, `B = tα`, where `α`, `β` are the coefficients of the two pure squares in the expansion of `q` at this point.
+The elements of `K_1` with values in `C_+` are given by `c` in `S^3Π_1⊗S^2Π_2`, `c'` in `S^2Π_1⊗S^3Π_2` and two linear functions `l`, `l'`: `S(a) = (l(a), 0, D_a c)` for `a` in `Π_1`, `S(b) = (0, l'(b), D_b c')` for `b` in `Π_2`. Take bases `a_0, a_1` and `b_0, b_1` with `l(a_0) = l'(b_0) = 0`, `l(a_1) = l'(b_1) = L`.
+Let `U = S^2_0Π_1 ⊗ S^2_0Π_2`, the forms that are traceless in both variables, of dimension 4. As `cos 2θ, sin 2θ` have a constant Wronskian, `q -> (q, q_x, q_y, q_xy)` is an isomorphism from `U` to `R^4` at every point of the torus. Suppose that the form of `R` is in `U` and not conformal; then the two rotations give two independent elements of `U`. Choose `c`, `c'` so that `D_{a_0}c` and `D_{b_0}c'` complete them to a basis of a space `U'` near `U`, and so that the traces are `tr_2 c = -x_1^3/3 - e x_0^2x_1`, `tr_1 c' = -y_1^3/3 - e y_0^2y_1` with a small `e > 0`. An element of `T_+` with the four conditions at `(p',r')` is determined by its values `A = xL`, `B = yL`, and `β = β_1x + β_2y`, `α = α_1x + α_2y` with bounded coefficients. So the condition on `(x,y)` has the determinant
+
+    (tL - β_1)(L - tα_2) - tα_1β_2 = tL^2 - t^2Lα_2 - β_1L + tO(1).
+
+As `U` has trace 0, and `D_{a_0}c` has the trace `-2e x_0x_1`, one gets `β_1 = -x_1^2 - e x_0^2 - 2ke x_0x_1` at `p' = (x_0,x_1)`, with a bounded function `k`. This is negative for small `e`, because `k^2e^2 < e`. In the same way `α_2 < 0`. So the determinant is positive for all `t > 0` if `L` is large. For `ζ` in `Π_1` an element of `(Λ_ζ)_+` has `q = <x,p>^2 h(y)`, of rank one in `x`, while the traces above are definite; so (I2) holds there too.
+*A metric with such 1-jets.* The tensors fixed by an involution form an irreducible cone `F` of codimension 4. Only an open part `F_good` of it is covered by the construction. Formally the points of `Σ_0` can be moved along `F` into `F_good`. To realize this by a metric one needs convex integration for the condition that the curvature avoids `F - F_good` and the common zeros of `Pf` and `p_1`. This condition is ample if both sets meet the spaces `R + Λ_ξ` in codimension at least 2, for all `R` outside a set of codimension at least 5. For the second set this is clear, because `Pf` and `p_1` are affine on `R + Λ_ξ`. For the first there is only a count of dimensions. *To be written out.*
 
 ## 3. Entire solutions with values in A
 
@@ -87,7 +94,15 @@ Let `u : R^4 -> O(4)·R` with `Du = 0`. As `so·R ∩ Λ_ζ = 0`, `u` is smooth.
     cyc_abc (Γ_a·R)_bcij = 0,      cyc_abc ( e_d(Γ_a)·R )_bcij = 0 for every d,
     e_d(Γ_a) - e_a(Γ_d) = -[Γ_d,Γ_a] + (Γ_d^c_a - Γ_a^c_d) Γ_c .
 
-Take the products of two components of `Γ` (300) and the symmetric part of `e_d(Γ_a)` (60) as independent unknowns. The first equation times the components of `Γ`, and the second one, are linear in these 360 unknowns, with a matrix `𝓜(R)` that is linear in `R`. If `𝓜(R)` has rank 360, `Γ = 0` and `u` is constant. The set of all `R` with smaller rank is a closed cone. *(I1) holds if it meets some 5-dimensional space of tensors only in 0.* This can be tested with Lemma 3 of `generic-bianchi-rigidity-in-dimensions-5-to-8-proof`. By a count, the general expectation for the codimension is 11; the known special solutions (one rotation `τ` with `τR` in `Λ_ξ`) have codimension 5. A generic metric then has rank 360 at every point of `M`.
+Take the products of two components of `Γ` (300) and the symmetric part of `e_d(Γ_a)` (60) as independent unknowns. The first equation times the components of `Γ`, and the second one, are linear in these 360 unknowns, with a matrix `𝓜(R)` that is linear in `R`. If `𝓜(R)` has rank 360, `Γ = 0` and `u` is constant. A computation modulo 251 found rank 360 for random `R`. So the set of all `R` with a smaller rank is a closed cone different from `C`, and (I1) holds if its codimension is at least 5.
+
+*A certificate that is too large.* The cone has codimension at least 5 if it meets some 5-dimensional space of tensors only in 0, and Lemma 3 of `generic-bianchi-rigidity-in-dimensions-5-to-8-proof` turns this into the rank of one large matrix. But 190 of the relations between the rows are the trivial ones between products, what is left has rank 10 and degree 170, and a count shows that the degree in Lemma 3 has to be about 16 for a family with two parameters and about 70 for one with five. The last matrix has about `4·10^8` columns. For two parameters the degrees 4 and 12 were tried, and failed as they must.
+
+*What is known about the solutions.* Let `u` be an entire solution that is not constant, and `r` the largest rank of `du`.
+- `r = 1`: the levels of `u` are hyperplanes, and they are disjoint, so parallel. So `u = u(<ξ,x>)`, and `so·R ∩ Λ_ξ ≠ 0`. This has codimension 5, by a count over the elements of `so`.
+- `r = 3`, if the 4-dimensional space of all `Γ` with the first equation has only finitely many lines of rank 3: along a level the kernel of `du` is constant, so the levels are complete lines; `du` changes by a factor along such a line, so the splitting tensor is a multiple `c` of the identity, and `1 + ct` has no zero, so `c = 0`. So `u` depends on three variables only.
+- If `Γ` is constant in the turning frame, the frame is a flat left-invariant metric on a group, and by Milnor's description of these metrics `r = 1`.
+- `r = 2` and `r = 4` are open.
 
 ## 5. The end
 
@@ -109,7 +124,7 @@ The left side is `∫ χ Pf(R) dν_i + o(1)` times `vol(N_i)`, where `ν_i` is t
 
 ## 6. What has to be done
 
-1. (I1): the rank of `𝓜(R)`, by computer.
-2. (I2): one example of a 1-jet for which the form of degree 4 is definite, for every `R` that occurs, or the way around it.
+1. (I1): the codimension. The next step is to count how often `𝓜(R)` has a smaller rank over small finite fields, which suggests the codimension and shows the types, and then a proof for each type.
+2. (I2): the convex integration in Section 2, case 4.
 3. The places marked "to be written out", and the smoothing at the end of Section 5 near the points of `Σ_0`.
 4. A reader for the analysis (Sections 1, 2, 5) and one for the algebra (Sections 0, 3, 4).
