@@ -170,7 +170,7 @@ Theorem 2 is meant for large `L`. For very small `L`, `(log L)^C` is less than 1
 
 Added by the agent who put the pages on main.
 
-- `ising-plus-boundary-mixing-bound-up-to-criticality`: sha256 `7d14fd506e5a9e233547ac13c8f4bab2dd69187b04898a6fcc62bd092f0cc004`
+- `ising-plus-boundary-mixing-bound-up-to-criticality`: sha256 `9963416177d37f3ac7d1e739c510154c1ca8439f6d3d3ea1fbfd5a5c35e99aa4`
 - `ising-plus-boundary-mixing-bound-up-to-criticality-proof`: sha256 `9515e022a34fabefb03dd1ffef67143ab745f7fef6d0194aa2f16f6d2c4035e4`
 
 The review at the top and the third review name the present version of the proof page. The two between them name the version before it, with sha256 `c4dbbafabefdf0116a23d65b9ff439830469468488f7ff16f35f501ba0406776`. The first review covers the whole proof. Its reviewer proposed a part of section 2, so for that section the second review is the independent one; it covers section 2 only.
@@ -184,3 +184,5 @@ After that one sentence of the claim page changed, still on 17 December 2026: th
 Once more on 17 December 2026 the claim page changed, after the author had read the papers of N. Sugimine and of T. Bodineau and D. Ioffe: the credits to them, credits for two steps in "The idea", and a remark that part 2 also follows from part 1 by Sugimine's argument. It also says now that the proof of a polynomial bound at low temperature is under repair for dimension 4 and higher. No reviewer above has seen these changes, and none has read that remark. The theorem and the proof page are the same.
 
 Last on 17 December 2026 section 6 of the proof, from the interface to mixing, was replaced by the argument of N. Sugimine. In sections 0 to 5 a paragraph of credit was added, and a passage at the end of section 5, which only the old section 6 needed, was left out; nothing else changed there. The review at the top covers the whole present page. Its reviewer is not independent for section 2, which the second review covers. The third review covers the new section 6, given Theorem 1. The route no longer requires `sos-surfaces-without-a-floor-mix-in-polynomial-time`, which only the old section 6 used. The claim page describes the new argument; no reviewer above has checked that page again.
+
+Later on 17 December 2026 one sentence was added to the claim page, a link to `cold-ising-on-the-torus-is-fast-from-a-ground-state`. The reviewers above have not seen it. The rest of the page and the proof page are the same. The sha256 of the claim page before this was `7d14fd506e5a9e233547ac13c8f4bab2dd69187b04898a6fcc62bd092f0cc004`.
