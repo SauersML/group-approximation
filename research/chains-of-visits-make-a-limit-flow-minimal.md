@@ -42,8 +42,29 @@ Then the partners can be chosen so that (V3) holds.
 
 **Nets do not depend on the number of turns.** For each `e > 0` there are finitely many points `q_1, ..., q_Q` of `E`, chosen before `N_n`, such that for every large `N_n` the points `G_n(q_i)` come within `e` of every point of `E`. So for (V2) at the next level it is enough to bring boxes near finitely many places that are known before `N_n`.
 
+**One point per level is enough.** The theorem stays true if (V2) is replaced by
+
+- **(V0)** every box of `P_n` is visited by some box of `P_(n+1)`, for each `n`;
+- **(V2')** there is a dense sequence `p_1, p_2, ...` in `E` such that for each `i` and each `e > 0` there are infinitely many `n` with a box of `P_n` all of whose full circles come within `e` of `p_i`.
+
+**A question about finite patterns.** Let `K` be a non-empty set of patterns in `E`, each with one box called its hub, such that every orbit of `Z` runs through the part `r_0 <= r <= r_1` of some box of each pattern. Suppose that for each `P` in `K`, each box `b` of `P` and each point `y` of `E` there are `k, M` and `sigma > 0` such that for all `e > 0` and all small `h` there is a pattern `P'` in `K`, subordinate to `P` for `k, M, h`, with
+
+1. every box of `P'` visits the hub of `P`, and every box of `P` is visited by some box of `P'`;
+2. the hub of `P'` visits `b`;
+3. all circles of some box of `P'` pass within `e` of `y`.
+
+Then `E` has a minimal flow, as a limit of this kind.
+
+**Wide visits: only density is left of (V2).** Fix `r_0 < q_0 < q_1 < r_1` and take all `k_n` smaller than `q_0 - r_0` and `r_1 - q_1`. A visit is *wide* if on the arc `r` also takes all values in `[q_0, q_1]`. The *inner ring* of a box is its part `q_0 <= r <= q_1` in the turning part. Let `t_n` be the largest distance between two points of the image under `G_(n-1)` of the turning part of a box of `P_n` that have the same `r` and `f`. Suppose (V0), (V1), (V3) with wide visits, `t_n -> 0`, and
+
+- **(C)** every non-empty open set of `E` meets, for infinitely many `n`, the image under `G_(n-1)` of an inner ring of `P_n`.
+
+Then all orbits of the limit are dense.
+
+**A slightly sheared core is allowed.** On `[r_0, r_1]` the function `v` of the device `g_n` may grow slowly instead of being constant: `1 <= v <= 2` and `0 < u <= v' <= c_0/(2 M_n)`, where `c_0` is the slope of the turning. Then `v` is chosen after `M_n` and before `N_n`. All statements above stay true. And one arc across a ring is wound around the whole ring: let `J` be an arc from `r = r_0` to `r = r_1` in the disc, drawn before `N_n`, and `x_0 > 0`. At each height `s` at which `g_n` has made at least the part `x_0` of its turns, the image of `J x s` under `G_n` comes within `A_n/N_n` of every point of the image under `G_(n-1)` of the ring `r_0 <= r <= r_1` at the height `s`.
+
 ## What it does not say
 
-**That such patterns exist is not shown,** on the three-sphere or anywhere else. What stands in the way is on `three-sphere-has-a-minimal-flow`, Attempts 14 to 16. So this is a reduction, not a step towards yes or no by itself.
+**That such patterns exist is not shown,** on the three-sphere or anywhere else. What stands in the way is on `three-sphere-has-a-minimal-flow`, Attempts 14 to 17. So this is a reduction, not a step towards yes or no by itself.
 
-**Status.** Proved by hand by an AI agent on 17 December 2026. A second one read it step by step, found it right with two conditions made explicit (the scaling in the device, and the order of choices), and wrote these pages. The statement on partners was added later the same day, by the same author and with the same reader. No human expert has read it. No search for earlier work was made; we do not call it new.
+**Status.** Proved by hand by an AI agent on 17 December 2026. A second one read it step by step, found it right with two conditions made explicit (the scaling in the device, and the order of choices), and wrote these pages. The statement on partners was added later the same day, by the same author and with the same reader. The last four statements were added on the same day, again by the same author and with the same reader, who put the smaller interval `[q_0, q_1]` into the third one. No human expert has read it. No search for earlier work was made; we do not call it new.

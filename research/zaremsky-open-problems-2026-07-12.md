@@ -11,6 +11,10 @@ M. C. B. Zaremsky, *Some open problems*, version dated July 12, 2026
 (https://zaremsky.github.io/open_problems.pdf, SHA-256
 `d14c2ce7c26b60363693d1c549f5a25d51ab271e15e5ff4fa8215477d30cde50`).
 The list was started on June 15, 2023, and its numbering is fixed.
+On 17 December 2026 this address no longer answered. The Internet Archive has the version of
+8 October 2026 ([archived copy](https://web.archive.org/web/20261130033414/https://zaremsky.github.io/open_problems.pdf)) and that of 2 October 2025
+([archived copy](https://web.archive.org/web/20251227150449/https://zaremsky.github.io/open_problems.pdf)). The pages of the single problems
+still show the old address.
 It has 62 numbered problems in four sections:
 
 1. finiteness properties, BNSR invariants and Dehn functions (25 problems);

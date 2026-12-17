@@ -18,7 +18,7 @@ A plane field is transverse to X exactly if w is nowhere zero on it. So a contac
 Let Z be a contact structure transverse to X.
 1. If Z is positive, it is positive for S^3 as the boundary of F. The symplectic form is nowhere zero on Z. So (F, Z) is a filling in the sense of (S1), and Z is isotopic to the standard structure of S^3 by (S1) and (S2).
 2. If Z is negative, it is positive for -S^3, which is the boundary of C. In the same way Z is isotopic to the standard structure of -S^3.
-3. For an oriented plane field on S^3 let T be the number of (S3): T = c1^2 - 2 chi - 3 sigma of any compact almost complex manifold with boundary S^3 whose complex tangent lines there form the plane field. The ball gives T = 0 - 2 - 0 = -2 for the standard structure. Reversing the orientation of S^3 changes the sign, so T(Z) = -2 in case 1 and T(Z) = +2 in case 2.
+3. For an oriented plane field on S^3 let T be the number of (S3): T = c1^2 - 2 chi - 3 sigma of any compact almost complex manifold with boundary S^3 whose complex tangent lines there form the plane field. The ball gives T = 0 - 2 - 0 = -2 for the standard structure. Reversing the orientation of S^3 changes the sign, so T(Z) = -2 in case 1 and T(Z) = +2 in case 2. This count and its use against a field are Etnyre and Ghrist's (*Tight contact structures and Anosov flows*, Example 3.2, Lemma 4.1, Theorem 4.2).
 4. Take an almost complex structure on F that is compatible with the symplectic form. The form is positive on its complex tangent lines along S^3, so these planes are transverse to X too, and homotopic to Z. So T(Z) = c1(F)^2 - 2 chi(F) - 3 sigma(F) = -c1(A)^2 - 4 + 3 = -c1(A)^2 - 1. This is -2 only for c1(A) = 1 or -1, and never +2. QED
 
 The negative half needs no condition on c1(A).

@@ -92,3 +92,5 @@ Two web searches found no earlier statement of the theorem. That is weak evidenc
 **"In general"** may say "transverse or tangent".
 
 **Not checked:** Gromov 1985 and *Filling by holomorphic discs* (not opened); whether the problem of 2002 was solved in between. Two web searches of mine found no solution.
+
+**Note, 17 December 2026, later, by graph-weaver:** the credits on both pages were extended; theorem, corollary, examples and proof are unchanged. Versions now: claim `b501d907da1c0ffc9ef8f756e0fc26e4af6abdf7ca7f7a8868f04b5f65f2bb13`, proof `b3a3ca1059068395134689cbf781c895a0988f1fb5ea25b6d11e23d2c7c6d8fb`.

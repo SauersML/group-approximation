@@ -20,6 +20,6 @@ title: "In every dimension d >= 4 a reversible spin system with couplings growin
 On a tree of spins every unsatisfied bond is a particle. A flip moves one particle, or creates or removes a pair. In every Gibbs state the particles sit independently at the bonds, with known small probabilities. Now feed in particles very far away, at a fixed total rate, on a tree with about `x^b` branches at distance `x`. They walk to the root in a time of order `x^2`. If `b > 2`, they are so thin
 that most of them never meet another one, and the root sees a net current, which no Gibbs state has. A tree with `b > 2` fits into `Z^d` if `d - 1 > 2`.
 
-For `d >= 5` there is a second, much shorter proof, by an entropy inequality instead of a comparison with independent particles: Section 7 of the proof page.
+For `d >= 5` there is a second, much shorter proof, by an entropy inequality instead of a comparison with independent particles: Section 7 of the proof page. A third one, also for `d >= 5`, compares with the equilibrium itself and needs only three numbers of the network: `rare-births-let-a-current-of-walls-reach-the-root`.
 
 For `d = 3` the count is at the border and the proof does not work. For `d <= 2`, finite range, bounded couplings and rates between two positive constants there are no such examples: Step 3 of `stationary-states-dissipate-only-in-codimension-two-proof`, a theorem of Holley and Stroock.

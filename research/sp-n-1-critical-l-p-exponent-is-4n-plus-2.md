@@ -8,14 +8,14 @@ distinct_from:
 ---
 
 **Status, 2026-12-17. OPEN CLAIM with a written proof,** in `research/artifacts/drafts-1217/sp-n-1-critical-l-p-exponent-is-4n-plus-2-draft.md`; it takes the theorems of Marrakchi and de la Salle and of Pansu as given. AI proof. Two AI agents have each read it in full, without exchanging notes, and found it correct.
-One of them also tested the main inequality for n = 2 and 3 by an independent exact computation. Step 2 was rewritten after that, so that it uses no regularity theorem for r-harmonic functions, and the endpoint p = 4n+2, an argument of one of the readers, was added; both readers have read these two parts as well and found them correct.
+One of them also tested the main inequality for n = 2 and 3 by an independent exact computation. Step 2 was rewritten after that, so that it uses no regularity theorem for r-harmonic functions, and a proof for the endpoint p = 4n+2 was added, which is a known fact once the exponent is known; both readers have read these two parts as well and found them correct.
 The part on F_4(-20) was read by one of them, who had derived it independently by hand. No human has read any of it. The search whether this is known isn't finished: we found no earlier answer to the exact value or the limit. Not searched yet: OpenAlex, MathOverflow, the papers citing three of the sources, MathSciNet, zbMATH, Google Scholar.
 Until then nothing here is called new.
 
 ## Statement
 Let rho(n) = 4n+2 for 2 <= n <= 7, and rho(n) = [ 22n - 4 + 4 sqrt(10(n-1)(n+8)) ]/9 for n >= 8. Let G = Sp(n,1), n >= 2, or a lattice in it.
 **Theorem.** For 1 <= p < rho(n) every continuous action of G by affine isometries on a space L^p(Z,m) has a fixed point. For 2 <= n <= 7 this is sharp: for every p >= 4n+2 there is an action on an L^p space without a fixed point.
-[(Z,m) is a standard measure space, and the linear part is complex linear. Real L^p spaces are included, by complexification. For p > 4n+2 the sharpness is Pansu's theorem.]
+[(Z,m) is a standard measure space, and the linear part is complex linear. Real L^p spaces are included, by complexification. For p > 4n+2 the sharpness is Pansu's theorem. At p = 4n+2 it follows from the exponent, because for groups with property (T) the set of p with fixed points is known to be open.]
 
 In the notation of Marrakchi and de la Salle: p_G = 4n+2 for n = 2,...,7. And p_G >= rho(n) for n >= 8, where rho(n)/n tends to (22 + 4 sqrt 10)/9 = 3.8499..., so p_G tends to infinity with n.
 
@@ -28,7 +28,7 @@ For F_4(-20) and its lattices the same method gives fixed points for p < 21.91, 
 
 What was asked. Marrakchi and de la Salle (arXiv:2001.02490, p. 18) ask for the exact value of p_G for Sp(n,1) and F_4(-20), and whether it tends to infinity with n. Drutu and Mackay (arXiv:1607.04130, Question 1.4) ask whether the critical exponent of a hyperbolic group
 with property (T) is the conformal dimension of its boundary; for these lattices that is 4n+2.
-Not decided here: F_4(-20) between 21.91 and 22; n >= 8 between rho(n) and 4n+2; other hyperbolic groups; closed subspaces of L^p (Bader-Furman-Gelander-Monod, Question 3.2).
+Not decided here: F_4(-20) between 21.91 and 22; n >= 8 between rho(n) and 4n+2; other hyperbolic groups; closed subspaces of L^p (Bader-Furman-Gelander-Monod, Question 3.2); proper actions for all p from the critical exponent on (Drutu-Mackay, Question 1.3 (b)).
 
 ## Why it is true
 A cocycle on L^r has a primitive u with the least energy, an r-harmonic function on N for each point of the measure space. We look for an identity of Bochner type that forces du = 0. It must fail at r = 4n+2, since there Pansu's functions
@@ -47,7 +47,8 @@ What is left: *inequalities* instead of identities. For sections |B|^{r/2}F(v) w
 
 ## Credit
 - *The question:* Bader-Furman-Gelander-Monod (Acta Math. 198 (2007), Question 3.2, with closed subspaces), Chatterji-Drutu-Haglund, Drutu-Mackay (Question 1.4), Marrakchi-de la Salle (exact value and limit). *Upper bounds 4n+2 and 22:* Pansu; Cornulier-Tessera-Valette.
-- *Passage to measure preserving actions, lattices, endpoint:* Marrakchi-de la Salle, Theorems 4.3 and 8.6 and a remark in Section 1.
+- *Passage to measure preserving actions, lattices:* Marrakchi-de la Salle, Theorems 4.3 and 8.6.
+- *Endpoint (for groups with (T) the set of p with fixed points is open):* known; the argument goes back to Fisher and Margulis. See Drutu-Kapovich, Geometric Group Theory (2018), Drutu-Mackay, p. 3, and Marrakchi-de la Salle, p. 2.
 - *Method at p = 2:* integrated formula with a parallel tensor Q, <Q,R> = 0, for unitary coefficients on these spaces: Pansu, Bull. Soc. Math. France 126 (1998), 107-139, section 5, Proposition 3 and Lemma 4; before that Corlette, and Mok-Siu-Yeung (after Calabi, Vesentini, Borel).
 - *p-harmonic maps with vanishing energy as a way to fixed points on L^p:* Bourdon, Publ. Mat. 56 (2012), 375-392, sections 2-4, for actions on 2-complexes; the strategy goes back to Gromov, Random walk in random groups (2003), section 3.11.
 - *Identity (I):* the p-Bochner formula, Uhlenbeck, Acta Math. 138 (1977), Theorem 1.10; Stern, arXiv:2403.19481, Proposition 3.1. *Identity (S):* with the weight |du|^{p-2} and one parallel J, Blacker-Seto, Proc. AMS 147 (2019), arXiv:1804.10876, p. 6.

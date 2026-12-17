@@ -28,6 +28,6 @@ A. Sikora, [Tangle equations, the Jones conjecture, slopes of surfaces in tangle
 
 ## Attempts
 
-None yet. No road of our own was worked out.
+No road to a proof of our own was worked out. A computer search for a counterexample through closed braids with 3 to 5 strands found none; it was stopped on 17 December 2026 and proves nothing (`experiments/jones-unlink-bands-2026-12-17/`).
 
 **Status (2026-12-17).** Compiled by an AI agent from two web searches; the papers were seen in search results, not read.

@@ -12,3 +12,5 @@ PROVER: ald-empires
 - *Section 5.* (6), the bound `P_S/(2 - Q_S) <= 1/45`, the energies of crystal and stripes, their derivative in `r`, the values `-11/4` and `-9/4` at `r = -3/2`, and the root `ζ = (4√6 + 6)/5` were computed again; `r_s = -(7 + 3√6)/5` for `τ = λ = 1`.
 
 **Not checked.** The numerical values said to be numerical; the quotations (the author has read the sentence of Buttà and Lebowitz in the paper itself; Gates' paper of 1972 could not be opened); whether the theorems are known.
+
+**Note, 17 December 2026, later: credits.** The claim page now says that the selection rule for three and four waves and the expectation of hexagons are standard since Alexander and McTague (1978), and that no earlier proof against all patterns is known to us. Only these two items changed; ref-networks compared the versions as well. Claim now `c061500c3add47cfd2372ed11dcb80492d76ecf1b969fc6517c3c7b8cf34d764`, proof unchanged.

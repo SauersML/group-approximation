@@ -54,3 +54,33 @@ Now take the boxes of `P_n` as targets one after the other. For a later target, 
 ## 5. Nets
 
 `G_(n-1)` is fixed, so it is enough to find the points for `g_n`. Outside the boxes `g_n` is the identity. In a box take all points `(r, f, s)` with `r`, `f` and `s` in fine finite nets. At a fixed height `s` the device acts as `p_s R`. Here `R` turns each circle `r = const` by an angle that depends on `r`, `s` and `N_n`, and `p_s` is the isotopy that moves the support of `v`; during the turning `p_s` is the identity, and after the turning back `R` is. A turned net on a circle is a net of the circle, so the image under `R` is again a net of the disc, equally fine. `p_s` has a Lipschitz constant that does not depend on `N_n`: the disc that is shrunk is scaled down, and the ring around it is stretched by a bounded factor. During the turning back the points in the small disc are within `2/N_n` of each other, and nothing changes outside. So the image is a net of the disc in each case, coarser at most by a bounded factor. QED
+
+## 6. One point per level
+
+Fix `i` and `e`. Take `j` with `2^(1-j) < e` and a box `b_j` of `P_j` all of whose full circles come within `e` of `p_i`, by (V2'). Take `n >= j` and `m > n` as in (V3). By (V0), used `n - j` times, a chain leads from some box `b_n` of `P_n` down to `b_j`. By (V3) a chain leads from any box `b_m` of `P_m` to `b_n`. As in section 2 every point of some full circle `S_j` of `b_j` is within `2^(1-j)` of `S_m`, and every orbit piece of the limit of length `T_m` comes within `2^(2-m)` of every point of `S_m`. So it comes within `e + 2^(1-j) + 2^(2-m)` of `p_i`, which is less than `3e` for large `m`. So `p_i` lies in the closure of every orbit, for each `i`. The closure is closed. QED
+
+*The order of choices.* Take a list in which each pair `(p_i, 1/l)` occurs infinitely often, and treat one entry `(p, 1/l)` per level. By section 5 there are finitely many points `y_1, ..., y_Q`, known before `N_n`, such that for each large `N_n` some `G_n(y_a)` is within `1/l` of `p`. Which one it is depends on `N_n`. So one makes a plan for each `y_a` first and takes the smallest `k`, the largest `M` and the smallest `sigma` of these plans. This is allowed: for small `h` a pattern that is subordinate for `k, M, h` is so for a smaller `k` and a larger `M` as well, because a vector `Z + w` with small `w` is a positive multiple of `d/ds + w'` with small `w'`.
+
+## 7. The question about finite patterns
+
+Start with any pattern of `K`. At level `n` take the next entry `(p, 1/l)` of the list and the points `y_1, ..., y_Q` of section 6. Take as `b` the box that the proof for the hub (section 3) asks for. For each `y_a` the assumption gives `k, M, sigma`; take the smallest `k`, the largest `M` and the smallest `sigma`. Now choose `N_n`, then `a` with `G_n(y_a)` within `1/l` of `p`, then `e` so small that `G_n` moves points at distance `e` to a distance of at most `1/l`, then `h_n`, then `P' = P_(n+1)`. By 3 all full circles of some box of `P_(n+1)` come within `2/l` of `p`. This gives (V2'). (V0) is in 1, (V1) holds in `K`, and (V3) follows from 1 and 2 by section 3. Now use section 6. It matters that `k, M, sigma` don't depend on `e`, because `e` is known only after `N_n`. QED
+
+## 8. Wide visits
+
+**If `m` visits `b` widely, then for each full circle `S` of `m` and each `r*` in `[q_0, q_1]` there is a full circle of `b` with `r = r*` all of whose points are within `A_n/N_n` of `S`.** *Proof.* On the arc `s` is monotone, and it changes by at least `sigma_n`. So for large `N_n` the arc has a piece that contains a point with `r = r*` and on which `s` changes by `2/(N_n c_0)`. On it the angle of the image goes once around, and `r` changes by at most `2 M_n/(N_n c_0)`. The rest is as in section 1. QED
+
+*The statement.* Given a point `p` and `e > 0`, take by (C) a large `j` with `t_j < e` and `2^(1-j) < e` and a point `p'` within `e` of `p` on a full circle of a box `b_j` of `P_j` with `r = r*` in `[q_0, q_1]`. Every full circle of `b_j` with this `r*` comes within `t_j` of `p'`, so within `2e` of `p`. Go down a chain as in section 6. Whichever full circle of the box before `b_j` has been reached, it runs near a full circle of `b_j` with `r = r*`. So the proof of section 6 goes through with `2e` in place of `e`. QED
+
+## 9. The sheared core
+
+In a core `g_n` now sends `(r, f, s)` to `(r, f + 2 pi N_n v(r) x(s), s)`, with `x' = c_0` and `0 <= x <= 1`. So it sends `d/ds + w` to
+
+    d/ds + w + 2 pi N_n (c_0 v + x v' w_r) d/df,
+
+where `w_r` is the coefficient of `d/dr` in `w`, at most `M_n`. As `|x v' w_r| <= c_0/2`, the bracket is at least `c_0/2`. This is all that is needed:
+
+- *Lemma 1 of `later-steps-cost-nothing-in-the-cores`:* the unit field `X` on the core is the normalised `d/df + (1/(2 pi N_n c_0 v)) d/ds`, with a Lipschitz constant that does not depend on `N_n`. The image of a good vector is, normalised, within a constant times `(1 + M_n)/N_n` of `X`. The rest is unchanged. With a slope that does not depend on `M_n` the bracket could be negative, and the lemma would fail.
+- *Section 1 and section 8:* the angle changes by at least `pi N_n c_0 - M_n` for each unit of `s`. Only constants change.
+- *Section 5:* `R` still turns each circle.
+
+*The arc.* On a piece of `J` that crosses a small interval of `r`, the angle of `J` changes by at most a bounded amount `K`. The turning adds at least `2 pi N_n x_0 u` times the length of the interval. So on an interval of length `(2 pi + K)/(2 pi N_n x_0 u)` the image runs through all angles. Hence it comes that near to every point of the ring at this height. Now apply `G_(n-1)`. QED

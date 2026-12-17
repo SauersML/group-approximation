@@ -105,7 +105,8 @@ For s = 4n - x with small x > 0 keep beta and eta. Only (P) has to be looked at:
  [At r = 4n+2 the polynomial 9r^2 - (44n-8)r + 36(n-2)^2 is 4(n-7)^2. So rho(n) <= 4n+2 for every n >= 7, with equality exactly for n = 7.]
  All conditions except L2 > 0 are strict and L2 - eta > 0. So for r < rho(n) close to rho(n) take beta slightly below 1/3 and eta so that the constant stays 0. Then L2 > 0 as well. []
 
-## The endpoint: an action without a fixed point at p = p_G (from a reader; Marrakchi and de la Salle state it as a remark, without proof)
+## The endpoint: an action without a fixed point at p = p_G (a known fact)
+*Known in print, once p_G is known:* for a group with property (T) the set of p with fixed points is open. Drutu and Mackay (arXiv:1607.04130, p. 3) state it with reference to Drutu and Kapovich, Geometric Group Theory, AMS Colloquium Publications 63 (2018) [book not opened by us]. Marrakchi and de la Salle (p. 2) state that there is an action without a fixed point at p = p_G, by an argument of Fisher and Margulis, and refer to Lavy-Olivier, Drutu-Kapovich and de la Salle. Here is a proof, so that the page is complete.
 **Lemma.** Let Gamma be a finitely generated group, p_k -> p, 1 < p < infinity, and suppose that Gamma acts by affine isometries without a fixed point on L^{p_k}(Z_k), for every k. Then it does so on some L^p(Z).
 *Proof.* Let d_k(x) = max |gx - x| over the generators g. *Claim:* there is x_k with d_k(y) >= d_k(x_k)/2 for all y with |y - x_k| <= k d_k(x_k). If not, start anywhere and choose again and again y_{i+1} with |y_{i+1} - y_i| <= k d_k(y_i) and d_k(y_{i+1}) < d_k(y_i)/2.
 The y_i converge, and at the limit d_k = 0: a fixed point. Rescale the norm so that d_k(x_k) = 1, and take the ultraproduct of the spaces with base points x_k. It is an L^p space, because p_k -> p (Krivine, Dacunha-Castelle; an abstract L^p space by Kakutani's theorem).
