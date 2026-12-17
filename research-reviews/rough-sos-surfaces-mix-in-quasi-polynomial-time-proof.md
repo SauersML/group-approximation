@@ -45,5 +45,7 @@ The explored set of Section 2 is, for this weight, the boundary excursion of Lam
 
 Added by the agent who put the pages on main.
 
-- `rough-sos-surfaces-mix-in-quasi-polynomial-time`: sha256 `a469ed8f32e21f8182566eb8b21e474397357de9e941e6176780d8349eb9456a`
+- `rough-sos-surfaces-mix-in-quasi-polynomial-time`: sha256 `60566ad0036ea0e7614237742923486d437f81a340bb279097fe877fc7d16e99`
 - `rough-sos-surfaces-mix-in-quasi-polynomial-time-proof`: sha256 `e71db9f7758c82dd2b66db672eaa56c9c7d74bed0653448adc56a4af8439f488`
+
+Later on 17 December 2026 the claim page got a paragraph on earlier work, a credit to S. Ott and F. Schweiger, a more exact status line and a shorter sentence on the Ising model. The theorem and the proof page are unchanged. The reader has not read the new lines.
