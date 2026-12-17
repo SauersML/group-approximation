@@ -95,7 +95,7 @@ theorem goodLinks [Fintype I] : S.GoodLinks := by
   intro C _ hC
   have hb : LinearIndependent ℝ fun e => S.w (pv S C e) := by
     refine Fintype.linearIndependent_iff.2 fun a ha => ?_
-    refine (eq_of_toFan hC zero_mem_link zero_mem_link (a := a) ?_).2
+    refine (eq_of_toFan (S := S) hC zero_mem_link zero_mem_link (a := a) ?_).2
     rw [ha, add_zero]
   have h1 := hb.fintype_card_le_finrank
   rw [Fintype.card_prod, Fintype.card_coe, Fintype.card_bool, Module.finrank_fintype_fun_eq_card] at h1
