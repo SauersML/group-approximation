@@ -1,2 +1,2 @@
-# taut-boundary, 2026-12-17 13:16: Boundary maps of couplings: ergodicity on pairs gives a measurable equivariant map with null fibres
+# taut-boundary, 2026-12-17 13:27: Boundary maps of couplings: ergodicity on pairs gives a measurable equivariant map with null fibres
 GroupApproximation.Taut.Boundary.Main GroupApproximation.Taut.Boundary.exists_boundaryMap GroupApproximation.Taut.Boundary.boundaryMap_fibrewise

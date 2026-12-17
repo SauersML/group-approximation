@@ -77,38 +77,14 @@ def PairErgodic (Λ : Type*) [Group Λ] [MulAction Λ Ω] [MulAction Λ B] (m : 
     (∀ (l : Λ) (ω : Ω) (b b' : B), (l • ω, l • b, l • b') ∈ s ↔ (ω, b, b') ∈ s) →
     m.prod (ν.prod ν) s = 0 ∨ m.prod (ν.prod ν) sᶜ = 0
 
-variable {m : Measure Ω} [SFinite m] {ν : Measure B} [IsProbabilityMeasure ν]
+variable {m : Measure Ω} {ν : Measure B}
 
-theorem ae_left {q : Ω × B → Prop} (h : ∀ᵐ x ∂m.prod ν, q x) :
-    ∀ᵐ x ∂m.prod (ν.prod ν), q (x.1, x.2.1) :=
-  (QuasiMeasurePreserving.prodMap (Measure.QuasiMeasurePreserving.id m)
-    (Measure.quasiMeasurePreserving_fst (μ := ν) (ν := ν))).ae h
-
-theorem ae_right {q : Ω × B → Prop} (h : ∀ᵐ x ∂m.prod ν, q x) :
-    ∀ᵐ x ∂m.prod (ν.prod ν), q (x.1, x.2.2) :=
-  (QuasiMeasurePreserving.prodMap (Measure.QuasiMeasurePreserving.id m)
-    (Measure.quasiMeasurePreserving_snd (μ := ν) (ν := ν))).ae h
-
-theorem ae_of_ae_left {q : Ω × B → Prop} (hq : MeasurableSet {x | q x})
-    (h : ∀ᵐ x ∂m.prod (ν.prod ν), q (x.1, x.2.1)) : ∀ᵐ x ∂m.prod ν, q x := by
-  have hmp : MeasurePreserving (Prod.map (id : Ω → Ω) (Prod.fst : B × B → B))
-      (m.prod (ν.prod ν)) (m.prod ν) :=
-    (MeasurePreserving.id m).prod measurePreserving_fst
-  rw [← hmp.map_eq, ae_map_iff hmp.measurable.aemeasurable hq]
-  exact h
-
-section Invariance
+section Pairs
 
 variable [Countable Λ]
   (hmq : ∀ l : Λ, Measure.QuasiMeasurePreserving (fun ω : Ω => l • ω) m m)
   (hνq : ∀ l : Λ, Measure.QuasiMeasurePreserving (fun b : B => l • b) ν ν)
   (herg : PairErgodic Λ m ν)
-
-include hmq hνq in
-/-- `Λ` preserves the null sets of `Ω × B`. -/
-theorem ae_smul_single (l : Λ) {q : Ω × B → Prop} (h : ∀ᵐ x ∂m.prod ν, q x) :
-    ∀ᵐ x ∂m.prod ν, q (l • x.1, l • x.2) :=
-  (QuasiMeasurePreserving.prodMap (hmq l) (hνq l)).ae h
 
 include hmq hνq herg in
 theorem ae_or_ae_not_pair {p : Ω × B × B → Prop} (hp : MeasurableSet {x | p x})
@@ -121,22 +97,11 @@ theorem ae_or_ae_not_pair {p : Ω × B × B → Prop} (hp : MeasurableSet {x | p
   · exact herg s hs fun l ω b b' => hsinv l (ω, b, b')
 
 include hmq hνq herg in
-theorem ae_or_ae_not_single {p : Ω × B → Prop} (hp : MeasurableSet {x | p x})
-    (hinv : ∀ l : Λ, ∀ᵐ x ∂m.prod ν, (p (l • x.1, l • x.2) ↔ p x)) :
-    (∀ᵐ x ∂m.prod ν, p x) ∨ ∀ᵐ x ∂m.prod ν, ¬ p x := by
-  have hF : Measurable fun x : Ω × B × B => (x.1, x.2.1) :=
-    measurable_fst.prodMk (measurable_fst.comp measurable_snd)
-  have h := ae_or_ae_not_pair hmq hνq herg (p := fun x => p (x.1, x.2.1)) (hF hp)
-    fun l => ae_left (hinv l)
-  rcases h with h | h
-  · exact Or.inl (ae_of_ae_left hp h)
-  · exact Or.inr (ae_of_ae_left (q := fun x => ¬ p x) hp.compl h)
-
-include hmq hνq herg in
 /-- An invariant open condition on pairs of values that holds on the diagonal holds almost
 everywhere. -/
 theorem near_diagonal {Z : Type*} [TopologicalSpace Z] [SecondCountableTopology Z]
-    [MeasurableSpace Z] [OpensMeasurableSpace Z] (hm : m ≠ 0) {f : Ω × B → Z} (hf : Measurable f)
+    [MeasurableSpace Z] [OpensMeasurableSpace Z] [IsProbabilityMeasure ν] (hm : m ≠ 0)
+    {f : Ω × B → Z} (hf : Measurable f)
     {W : Set (Z × Z)} (hW : IsOpen W) (hdiag : ∀ᵐ x ∂m.prod ν, (f x, f x) ∈ W)
     (hinv : ∀ l : Λ, ∀ᵐ x ∂m.prod (ν.prod ν),
       ((f (l • x.1, l • x.2.1), f (l • x.1, l • x.2.2)) ∈ W ↔
@@ -176,7 +141,56 @@ theorem near_diagonal {Z : Type*} [TopologicalSpace Z] [SecondCountableTopology 
   rw [Measure.prod_prod, mul_self_eq_zero] at hnull
   exact hposU.ne' hnull
 
-end Invariance
+end Pairs
+
+variable [IsProbabilityMeasure ν]
+
+section Single
+
+variable [SFinite m]
+
+theorem ae_left {q : Ω × B → Prop} (h : ∀ᵐ x ∂m.prod ν, q x) :
+    ∀ᵐ x ∂m.prod (ν.prod ν), q (x.1, x.2.1) :=
+  (QuasiMeasurePreserving.prodMap (Measure.QuasiMeasurePreserving.id m)
+    (Measure.quasiMeasurePreserving_fst (μ := ν) (ν := ν))).ae h
+
+theorem ae_right {q : Ω × B → Prop} (h : ∀ᵐ x ∂m.prod ν, q x) :
+    ∀ᵐ x ∂m.prod (ν.prod ν), q (x.1, x.2.2) :=
+  (QuasiMeasurePreserving.prodMap (Measure.QuasiMeasurePreserving.id m)
+    (Measure.quasiMeasurePreserving_snd (μ := ν) (ν := ν))).ae h
+
+theorem ae_of_ae_left {q : Ω × B → Prop} (hq : MeasurableSet {x | q x})
+    (h : ∀ᵐ x ∂m.prod (ν.prod ν), q (x.1, x.2.1)) : ∀ᵐ x ∂m.prod ν, q x := by
+  have hmp : MeasurePreserving (Prod.map (id : Ω → Ω) (Prod.fst : B × B → B))
+      (m.prod (ν.prod ν)) (m.prod ν) :=
+    (MeasurePreserving.id m).prod measurePreserving_fst
+  rw [← hmp.map_eq, ae_map_iff hmp.measurable.aemeasurable hq]
+  exact h
+
+variable
+  (hmq : ∀ l : Λ, Measure.QuasiMeasurePreserving (fun ω : Ω => l • ω) m m)
+  (hνq : ∀ l : Λ, Measure.QuasiMeasurePreserving (fun b : B => l • b) ν ν)
+
+include hmq hνq in
+/-- `Λ` preserves the null sets of `Ω × B`. -/
+theorem ae_smul_single (l : Λ) {q : Ω × B → Prop} (h : ∀ᵐ x ∂m.prod ν, q x) :
+    ∀ᵐ x ∂m.prod ν, q (l • x.1, l • x.2) :=
+  (QuasiMeasurePreserving.prodMap (hmq l) (hνq l)).ae h
+
+include hmq hνq in
+theorem ae_or_ae_not_single [Countable Λ] (herg : PairErgodic Λ m ν)
+    {p : Ω × B → Prop} (hp : MeasurableSet {x | p x})
+    (hinv : ∀ l : Λ, ∀ᵐ x ∂m.prod ν, (p (l • x.1, l • x.2) ↔ p x)) :
+    (∀ᵐ x ∂m.prod ν, p x) ∨ ∀ᵐ x ∂m.prod ν, ¬ p x := by
+  have hF : Measurable fun x : Ω × B × B => (x.1, x.2.1) :=
+    measurable_fst.prodMk (measurable_fst.comp measurable_snd)
+  have h := ae_or_ae_not_pair hmq hνq herg (p := fun x => p (x.1, x.2.1)) (hF hp)
+    fun l => ae_left (hinv l)
+  rcases h with h | h
+  · exact Or.inl (ae_of_ae_left hp h)
+  · exact Or.inr (ae_of_ae_left (q := fun x => ¬ p x) hp.compl h)
+
+end Single
 
 /-- The mean over `ν` of a family of measures indexed by `Ω × B`. -/
 noncomputable def fibreMean (ν : Measure B) [IsProbabilityMeasure ν] (q : Kernel (Ω × B) C) :

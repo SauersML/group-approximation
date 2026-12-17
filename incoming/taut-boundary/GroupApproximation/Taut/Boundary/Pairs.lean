@@ -125,11 +125,11 @@ theorem samePair_smul (l : Λ) (x y : C × C) :
   simp only [SamePair, smul_left_cancel_iff]
 
 /-- Numerator of the cross-ratio of two pairs. -/
-def crossNum (κ : C → C → ℝ) (x y : C × C) : ℝ :=
+noncomputable def crossNum (κ : C → C → ℝ) (x y : C × C) : ℝ :=
   κ x.1 y.1 * κ x.1 y.2 * (κ x.2 y.1 * κ x.2 y.2)
 
 /-- One of the two factors of the denominator. -/
-def crossDen (κ : C → C → ℝ) (x : C × C) : ℝ :=
+noncomputable def crossDen (κ : C → C → ℝ) (x : C × C) : ℝ :=
   κ x.1 x.2 * κ x.2 x.1
 
 theorem crossNum_congr (κ : C → C → ℝ) {x y x' y' : C × C} (hx : SamePair x' x)

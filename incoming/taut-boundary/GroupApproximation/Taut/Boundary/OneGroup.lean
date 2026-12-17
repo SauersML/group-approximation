@@ -27,11 +27,11 @@ open scoped ENNReal
 
 namespace GroupApproximation.Taut.Boundary
 
-variable {Λ Ω B C : Type*} [Group Λ] [Countable Λ] [MeasurableSpace Ω] [MeasurableSpace B]
-  [MulAction Λ Ω] [MulAction Λ B]
-  [TopologicalSpace C] [PolishSpace C] [MeasurableSpace C] [BorelSpace C]
-  [MulAction Λ C] [MeasurableConstSMul Λ C]
-  {m : Measure Ω} [SFinite m] {ν : Measure B} [IsProbabilityMeasure ν]
+variable {Λ Ω B C : Type*} [Group Λ] [MeasurableSpace C] [MulAction Λ C]
+
+section Singletons
+
+variable [TopologicalSpace C] [PolishSpace C] [BorelSpace C] [MeasurableConstSMul Λ C]
 
 theorem map_smul_singleton (l : Λ) (μ : Measure C) (c : C) :
     μ.map (l • ·) {c} = μ {l⁻¹ • c} := by
@@ -58,7 +58,10 @@ theorem map_smul_mem_lightAtoms_iff (l : Λ) {μ : Measure C} :
     exact inv_smul_smul l c
   rwa [h2, Measure.map_id] at h1
 
-variable
+end Singletons
+
+variable [Countable Λ] [MeasurableSpace Ω] [MeasurableSpace B] [MulAction Λ Ω] [MulAction Λ B]
+  {m : Measure Ω} [SFinite m] {ν : Measure B} [IsProbabilityMeasure ν]
   (hmq : ∀ l : Λ, Measure.QuasiMeasurePreserving (fun ω : Ω => l • ω) m m)
   (hνq : ∀ l : Λ, Measure.QuasiMeasurePreserving (fun b : B => l • b) ν ν)
   (herg : PairErgodic Λ m ν) (hm : m ≠ 0) (hno : NoFamily Λ C m)
@@ -131,6 +134,8 @@ theorem false_of_light {H : Type*} [MetricSpace H] [SecondCountableTopology H]
   filter_upwards [hp l, hlight, ae_smul_single hmq hνq l hlight] with x h1 h2 h3
   rw [if_pos h3, if_pos h2, h1]
   exact hceq l _ h2
+
+variable [TopologicalSpace C] [PolishSpace C] [BorelSpace C] [MeasurableConstSMul Λ C]
 
 include hmq hνq herg hm hno in
 /-- There is no equivariant family of sets of two points. -/
