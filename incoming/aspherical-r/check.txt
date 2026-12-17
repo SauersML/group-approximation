@@ -1,0 +1,2 @@
+# aspherical-r, 2026-12-16 22:10: A row of groups stays a row in the group of the circles over a finite graph
+GroupApproximation.Aspherical.RowTower GroupApproximation.Aspherical.RowTower.exists_iso GroupApproximation.Aspherical.RowTower.exists_count GroupApproximation.Aspherical.RowTower.exists_isRow
