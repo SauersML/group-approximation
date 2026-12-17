@@ -36,8 +36,8 @@ asks for less:
 For Kasparov's `KK` this is the same class.  If `A` is `KK`-equivalent to a
 commutative `C₀` without unit, then the unitization of `C₀` is `KK`-equivalent
 to `C₀ ⊕ ℂ`, so `A` is a direct summand of it.  Conversely, the sequence of
-form 1 for `A` is a direct summand of the one for `C`, hence exact.  Neither
-argument is formalized here.
+form 1 for `A` is a direct summand of the one for `C`, hence exact.  This is an
+argument on paper; it is not proved in Lean.
 
 Three reasons for this form, in order of weight.
 
@@ -91,10 +91,12 @@ def KKRetract (A C : SepCStarAlgebra.{u}) : Prop :=
 /-- **`A` satisfies the universal coefficient theorem** when it is a direct
 summand, in the sense of `KK`, of a commutative C⋆-algebra with unit.
 
-For Kasparov's `KK` this is Rosenberg--Schochet's characterization of the
-bootstrap class `N`: `A` is `KK`-equivalent to a commutative C⋆-algebra, with
-or without unit.  See the module docstring for the reason why `KK`-equivalence
-to a commutative algebra *with* unit would be too narrow. -/
+The printed definition asks that `A` is `KK`-equivalent to a commutative
+C⋆-algebra, possibly without unit; here `A` is a direct summand of a
+commutative algebra with unit instead, and that the two agree for Kasparov's
+`KK` is an argument on paper, not proved in Lean.  See the module docstring for
+this argument, and for the reason why `KK`-equivalence to a commutative algebra
+*with* unit would be too narrow. -/
 def SatisfiesUCT (A : SepCStarAlgebra.{u}) : Prop :=
   ∃ C : SepCStarAlgebra.{u}, C.IsCommutative ∧ T.KKRetract A C
 

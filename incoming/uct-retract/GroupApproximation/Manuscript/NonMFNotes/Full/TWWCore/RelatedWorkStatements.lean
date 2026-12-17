@@ -22,7 +22,8 @@ passages of `non_mf_groups_exist.tex`.
 
 The UCT is read at a Kasparov theory `T` as `T.SatisfiesUCT`: the algebra is a
 direct summand, in the sense of `T`, of a commutative separable algebra with
-unit.  For Kasparov's `KK` this is Rosenberg--Schochet's characterization, see
+unit.  For Kasparov's `KK` this agrees with Rosenberg--Schochet's
+characterization, by an argument on paper that is not proved in Lean; see
 `Analysis.UniversalCoefficientTheorem`.
 The endpoints are proved at the concrete Kasparov theory `kasparovKK` in
 `Full/TWWCore`.  Nothing here is a hypothesis of any theorem: these are
