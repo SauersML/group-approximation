@@ -1,0 +1,5 @@
+# orderable-laws, 2026-12-16: left-orderable groups with a law are locally indicable
+GroupApproximation.OrderableLaws.Ladder GroupApproximation.OrderableLaws.displace GroupApproximation.OrderableLaws.Ladder.exists_pow
+GroupApproximation.OrderableLaws.BiPreorder GroupApproximation.OrderableLaws.exists_hom_int
+GroupApproximation.OrderableLaws.Quiet GroupApproximation.OrderableLaws.exists_hom_int_of_no_ladder
+GroupApproximation.OrderableLaws.Law GroupApproximation.OrderableLaws.locallyIndicable_of_law
