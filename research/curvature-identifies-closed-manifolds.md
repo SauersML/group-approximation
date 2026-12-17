@@ -83,3 +83,16 @@ Products of curvature behave well in the limit. If metrics converge and their cu
    The idea above replaces this single number by all entries of `R ∧ R`.
 2. **"The Ricci part moves faster than the Weyl part."** The opposite inequality would also exclude mixtures.
    *Where it dies:* it would make the curvature tensor a function of its traceless Ricci part. That part has one dimension less than `A(g)` for a generic metric. So this cannot happen.
+
+### Attempts to refute the conjecture (16 December 2026, by hand, unread by others)
+
+Notation: `Λ` = tensors `x²∧H`; `W`, `Ric0`, `s` = Weyl part, traceless Ricci part, scalar curvature; `c_n = 4(n-3)/(n-2)`.
+
+3. **A folding map with exactly the same tensors.** Every `N` with the same tensors as a generic `(M,g)` has a map `f : N -> M`; it might fold or have degree 0.
+   *Where it dies:* at the second Bianchi identity. It is a linear system for the differential of `f` and the difference of the connections, and for generic `(R, ∇R)`, `n >= 5`, its only solutions are multiples of the identity. If the two sets of tensors are exactly equal, `f` is a covering. A written proof exists and waits for a second reader. *What would save the attempt:* dimension 4, where there are 20 equations for 40 unknowns.
+4. **Fine mixtures of values in `A(g)`.** Then `N` could be any manifold that carries the average.
+   *Where it dies:* for small jumps, because no tangent space of a generic `A(g)` meets `Λ` outside 0 (count of dimensions done for `n = 5`). Finite mixtures built from single waves fail by a count of parameters, which is not a proof. *What is left:* large jumps.
+5. **A manifold on which every metric fails.**
+   *Where it dies:* a generic enough Einstein metric identifies its manifold, also among nearly equal sets (sketch). So a counterexample `M` would have no such Einstein metric, and we know of no obstruction to Einstein metrics in dimension at least 5.
+
+**What these attempts say about a proof.** Let `y` be a point of `M` with `|W|² = c_n |Ric0|²`. The tensor at `y`, turned uniformly in all directions, has constant curvature as its average, and this mixture passes every test by quadratic functions. So a proof with quadratic functions needs a metric on `M` with `|W|² ≠ c_n |Ric0|²` everywhere. Whether every closed `M` has a metric with `|W|² > c_n |Ric0|²` everywhere is open to us. There are more quadratic functions than the entries of `R ∧ R`: all products of two curvature forms are weakly continuous, a space of dimension 225 instead of 15 for `n = 5`.

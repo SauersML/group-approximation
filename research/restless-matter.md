@@ -139,8 +139,8 @@ domain has one angle; it changes by the change of `log V` (in the sense of Strat
 weighted by volume. Then the mean angle `m(t)` over space satisfies `m'(t) = E Σ 1/V_i` per unit length, at least `n(t)^2` with the
 density `n` of the walls. From the fair start `n(t)` is about `1/(2 sqrt(π t))`, so `m(t) >= (1/(4π) - o(1)) log t`.
 *Reason.* `d(V log V) = (log V + 1) dV + dt/V` for two walls of variance 1; the first term has mean 0, vanishing and merging
-domains keep `Σ V_i θ_i`, and `n E(1/V) >= n / E(V) = n^2`. *More seems to be true (own proof, not yet read by a second reader):* `θ - a log t` converges in law, with `1/(4π) <= a <= 1/2`. So the angles stay together and the needle of the toy turns for
-ever. The proof will get its own page when it has been read.
+domains keep `Σ V_i θ_i`, and `n E(1/V) >= n / E(V) = n^2`. *More is true:* `θ - a log t` converges in law, with `1/(4π) <= a <= 1/2`. So the angles stay together and the needle of the toy turns for
+ever. The proof is on the page `one-dimensional-needle-turns-proof`.
 *Why it is only a toy.* Between collisions the motion is symmetric for the measure `dx dθ`, but merging has no reverse move, so this is
 temperature 0; a one-dimensional material at positive temperature has one equilibrium state and settles. The angles are real
 numbers here, not points of a circle. So the toy shows the mechanism, not a case of the conjecture.
