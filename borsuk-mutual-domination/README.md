@@ -95,8 +95,10 @@ more than half of the formal proof, about 8,300 of 15,100 lines.
   polyhedron of dimension four, with a map that is an isomorphism on the fundamental group. The method is another one. It uses a group
   ring that is not directly finite, from N. Mghirbi and S. Douglas ([arXiv:2611.04599](https://arxiv.org/abs/2611.04599)), who build on
   [OpenAI](https://github.com/openai/math/tree/main/preprints/A-Counterexample-to-Kaplanskys-Direct-Finiteness-Conjecture-in-Characteristic-Two-September-23-2026)
-  (23 September 2026). [aiXiv:2612.02318](https://aixiv.online/abs/2612.02318), Proposition 5, has another example (6 December 2026), of
-  dimension five and without such group rings. Added here: the dimension is two, and the map is not injective on the fundamental group.
+  (23 September 2026). [aiXiv:2612.02318](https://aixiv.online/abs/2612.02318), written by an AI system and submitted by D. M. Hamdy, has
+  another example in Proposition 5 (6 December 2026), of dimension five and without such group rings. A later preprint of A. Henriksson
+  ([11 December 2026](https://doi.org/10.5281/zenodo.25106089), Section 7.2) contains an example of dimension three, again with an
+  isomorphism on the fundamental group. Added here: the dimension is two, and the map is not injective on the fundamental group.
 - **When the answer to Borsuk's question is yes.** For closed manifolds: I. Berstein and T. Ganea (1959); for Poincaré complexes: S.
   Kwasik ([1984](https://doi.org/10.4153/CMB-1984-069-1)). In dimension one: a finite connected polyhedron is a wedge of circles up to
   homotopy, and two free groups of finite rank that map onto each other have the same rank (arXiv:1411.1032, p. 2, names J. Nielsen 1921
@@ -106,7 +108,7 @@ more than half of the formal proof, about 8,300 of 15,100 lines.
 - **Outside compact ANRs** the answer "no" was known: T. E. Stewart (1958) has ANRs that are not compact, and Komendarczyk, Kwasik and
   Rosicki construct compact continua that are not ANRs (arXiv:1410.5465, Theorem 3.5).
 - **A related question of Borsuk,** of 1968, was answered by D. Kołodziejczyk in
-  [1996](https://doi.org/10.4064/fm-151-1-39-46): one polyhedron can dominate infinitely many homotopy types. In our answer to Moron's
+  [1996](https://eudml.org/doc/212181): one polyhedron can dominate infinitely many homotopy types. In our answer to Moron's
   question there are only two.
 - **The group `G`.** The first finitely presented group `G ≅ G × G ≠ 1` that we know is due to W. Ji and J. Yang (14 December 2026,
   [doi:10.13140/RG.2.2.26320.14080](https://doi.org/10.13140/RG.2.2.26320.14080)). The one used here is another one. Finitely generated

@@ -214,14 +214,16 @@ sources:
     location: "26 November 2026; Proposition 2 and Section 4"
     relationship: background
     note: >-
-      The first answer that we know to the question whether every domination of a polyhedron over itself is
-      a homotopy equivalence. The polyhedron has dimension four, and the map is an isomorphism on the
+      The first answer that we know to the question whether every domination of a polyhedron over itself
+      is a homotopy equivalence. The polyhedron has dimension four, and the map is an isomorphism on the
       fundamental group; here the dimension is two, and the map is not injective there. The method is
       another one: matrices over a group ring that is not directly finite act on a wedge of Moore spaces.
-      Section 4 names the question of Kolodziejczyk. The preprint says that it is an AI-generated draft and
-      needs independent review. The note aiXiv:2612.02318 (6 December 2026), Proposition 5, has another
-      example, of dimension five and without such group rings; it answers the same question. Both texts were
-      read. Not used in the proof.
+      Section 4 names the question of Kolodziejczyk. The preprint says that it is an AI-generated draft
+      and needs independent review. The note aiXiv:2612.02318 (written by an AI system, submitted by D. M.
+      Hamdy, 6 December 2026), Proposition 5, has another example, of dimension five and without such
+      group rings; it answers the same question. Both texts were read. A later preprint of Henriksson (11
+      December 2026, doi:10.5281/zenodo.25106089, Section 7.2) contains an example of dimension three,
+      again with an isomorphism on the fundamental group. Not used in the proof.
 
   - title: Kaplansky's conjectures fail for torsion-free hyperbolic groups in positive characteristic
     authors: [N. Mghirbi, S. Douglas]
@@ -260,7 +262,7 @@ sources:
     authors: [Danuta Kołodziejczyk]
     year: 1996
     type: paper
-    id: https://doi.org/10.4064/fm-151-1-39-46
+    id: https://eudml.org/doc/212181
     location: "Fund. Math. 151 (1996), 39-46"
     relationship: background
     note: >-
@@ -440,17 +442,17 @@ alignment:
 acknowledgements: >-
   K. Borsuk and M. Moron for the questions, and D. Kolodziejczyk for the paper that states them side by
   side, for the question on self-dominations and for the cases with the answer yes; A. Henriksson, who
-  answered the question on self-dominations before us, and N. Mghirbi, S. Douglas and OpenAI for the group
-  rings behind that answer; R. Komendarczyk, S. Kwasik and W. Rosicki for the way through groups;
-  UlteriorAI and shubhamphal for the earlier pairs of groups, and M. Ramana for asking; W. Ji and J. Yang
-  for the first finitely presented group isomorphic to its square that we know, and I. Chifan, D. Drimbe
-  and A. Ioana for the step from a ring to a group; bufoproover for a finitely presented group that is a
-  proper retract of itself; J. Dydak, A. Kadlof and S. Nowak for keeping the question alive, and J. West
-  for compact ANRs; M. Kervaire, R. Steinberg, S. Krstić and J. McCool for Steinberg groups, H. Hopf for
-  the formula for the second homology, H. Tietze for moves between presentations, J. H. C. Whitehead for
-  complexes that agree after adding spheres, S. Hartman and J. Mycielski for spaces of step functions, and
-  K. Borsuk, J. Leray and A. Weil for the nerve theorem; J. M. Tyrer Jones, D. Meier and R. Hirshon for
-  groups isomorphic to their squares, and G. Baumslag and C. F. Miller for one that maps onto its square;
-  I. Berstein, T. Ganea, S. Kwasik and T. E. Stewart for the cases known before, and W. T. Gowers for the
-  same question on Banach spaces. Built on Lean 4 and Mathlib, with the work of all their contributors. We
-  claim no approval by anybody cited here.
+  answered the question on self-dominations before us; D. M. Hamdy for a note with another example; N.
+  Mghirbi, S. Douglas and OpenAI for the group rings behind Henriksson's answer; R. Komendarczyk, S.
+  Kwasik and W. Rosicki for the way through groups; UlteriorAI and shubhamphal for the earlier pairs of
+  groups, and M. Ramana for asking; W. Ji and J. Yang for the first finitely presented group isomorphic to
+  its square that we know, and I. Chifan, D. Drimbe and A. Ioana for the step from a ring to a group;
+  bufoproover for a finitely presented group that is a proper retract of itself; J. Dydak, A. Kadlof and
+  S. Nowak for keeping the question alive, and J. West for compact ANRs; M. Kervaire, R. Steinberg, S.
+  Krstić and J. McCool for Steinberg groups, H. Hopf for the formula for the second homology, H. Tietze
+  for moves between presentations, J. H. C. Whitehead for complexes that agree after adding spheres, S.
+  Hartman and J. Mycielski for spaces of step functions, and K. Borsuk, J. Leray and A. Weil for the nerve
+  theorem; J. M. Tyrer Jones, D. Meier and R. Hirshon for groups isomorphic to their squares, and G.
+  Baumslag and C. F. Miller for one that maps onto its square; I. Berstein, T. Ganea, S. Kwasik and T. E.
+  Stewart for the cases known before, and W. T. Gowers for the same question on Banach spaces. Built on
+  Lean 4 and Mathlib, with the work of all their contributors. We claim no approval by anybody cited here.
