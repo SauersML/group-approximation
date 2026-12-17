@@ -74,7 +74,7 @@ bounded-merger-rates-never-make-an-infinite-empire-proof
 
 ## Computer checks
 
-**The key inequality.** Lemma 2 of the proof (all possible mergers together cost at most the derivative in `s`) was evaluated for every graph with 2 to 5 vertices, up to repetitions, with clusters of size 1 at the start, `D = 2, 3, 4`, `s = 0.04, 0.1, 0.2, 0.25` and every `R` from 2 to 5. The value `V` was found by going through all policies, the derivative by a difference quotient with step `10^(-6)`. In all 4896 cases the inequality holds (a violation below 0.001 would not have been reported). The largest ratio of the two sides was 0.96, so there is little room to spare. Other starting states and larger graphs were not tried.
+**The key inequality.** Lemma 2 of the proof (all possible mergers together cost at most the derivative in `s`) was evaluated for every graph with 2 to 5 vertices, up to repetitions, with clusters of size 1 at the start, `D = 2, 3, 4`, `s = 0.04, 0.1, 0.2, 0.25` and every `R` from 2 to 5. The value `V` was found by going through all policies, the derivative by a difference quotient with step `10^(-6)`. No violation was found in the 4896 cases. Where the derivative is above 0.001, the largest ratio of the two sides was 0.96, so there is little room to spare. Where it is at most 0.001, a violation below 0.001 would not have been reported. Other starting states and larger graphs were not tried.
 
 **A simulation of `r = 1`** on the torus `(Z/nZ)^2`, started from single cells. The table shows the share of the largest empire, as a mean over 4 runs (2 runs for `n = 2000`).
 

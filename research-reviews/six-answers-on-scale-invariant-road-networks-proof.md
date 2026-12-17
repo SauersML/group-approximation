@@ -149,5 +149,7 @@ Compared by diff with the versions above. **All six changes are made and hold.**
 
 - `road-networks-have-one-or-two-infinite-road-systems`: sha256 `06cc6bf59d0f40f928d3351ba23354d0df138a207605677a3701565b3c37c2d2`
 - `road-networks-have-one-or-two-infinite-road-systems-proof`: sha256 `e4bf4c4ea8e3044a4a23a59c07f32e32ef9dee0b40af238bbad5a3a908f8c78a`
-- `six-answers-on-scale-invariant-road-networks`: sha256 `6c27001657d43e7012e7f4c58a7bace5e411346991f59cfd189316d4550ddd38`
+- `six-answers-on-scale-invariant-road-networks`: sha256 `e5b8b88d7c3a379629eda25d1f507a6edf50ff8e3f84e658169a83911dd9e8f0`
 - `six-answers-on-scale-invariant-road-networks-proof`: sha256 `39ac1468eb946bb074a136feff0a1f5d90a599f28a0ce5d913ef780c008a6076`
+
+On 17 December 2026 the claim page got a pointer to `infinite-routes-merge-in-scale-invariant-networks` for question 6 (ii) and (iii), and before that more exact words on the paper of A. Ferudun. The statements and the proof page did not change, and the reader did not read the new lines.
