@@ -153,20 +153,20 @@ variable {Y Q B : Type} [TopologicalSpace Y] [Group Q] [TopologicalSpace B] {c :
 structure IsPiece (c : C(Y, Cls Q)) (O : Set Y) (P : B → Y) (Φ : C(B, StepFun Q)) : Prop where
   isLocalHomeomorph : IsLocalHomeomorph P
   range_eq : range P = O
-  over : ∀ b, c (P b) = proj (Φ b)
+  over_eq : ∀ b, c (P b) = proj (Φ b)
   injective : ∀ b b', P b = P b' → Φ b = Φ b' → b = b'
   /-- If `q` moves one point of the copy into the copy, then it moves all of them into the copy. -/
   translate : ∀ (q : Q) (b b' : B), P b' = P b → Φ b' = q • Φ b →
     ∀ b₁, ∃ b₂, P b₂ = P b₁ ∧ Φ b₂ = q • Φ b₁
 
 /-- The copy of `B` in the covering. -/
-def IsPiece.copy (h : IsPiece c O P Φ) : Set (Pull c) := range (Pull.lift P Φ h.over)
+def IsPiece.copy (h : IsPiece c O P Φ) : Set (Pull c) := range (Pull.lift P Φ h.over_eq)
 
 theorem IsPiece.isOpenEmbedding (h : IsPiece c O P Φ) :
-    IsOpenEmbedding (Pull.lift P Φ h.over) := by
-  have hcont : Continuous (Pull.lift P Φ h.over) :=
-    Pull.continuous_mk h.isLocalHomeomorph.continuous Φ.continuous h.over
-  have h1 : IsLocalHomeomorph ((Pull.down : Pull c → Y) ∘ Pull.lift P Φ h.over) :=
+    IsOpenEmbedding (Pull.lift P Φ h.over_eq) := by
+  have hcont : Continuous (Pull.lift P Φ h.over_eq) :=
+    Pull.continuous_mk h.isLocalHomeomorph.continuous Φ.continuous h.over_eq
+  have h1 : IsLocalHomeomorph ((Pull.down : Pull c → Y) ∘ Pull.lift P Φ h.over_eq) :=
     h.isLocalHomeomorph
   exact (h1.of_comp Pull.isQuotientCoveringMap_down.isCoveringMap.isLocalHomeomorph
     hcont).isOpenEmbedding_of_injective fun b b' hb ↦
@@ -186,7 +186,7 @@ theorem IsPiece.isSheet (h : IsPiece c O P Φ) :
         rw [h.range_eq]
         exact hz
       obtain ⟨b, hb⟩ := hz'
-      have h1 : proj (Φ b) = proj z.up := by rw [← h.over, hb, z.over]
+      have h1 : proj (Φ b) = proj z.up := by rw [← h.over_eq, hb, z.over_eq]
       obtain ⟨q, hq⟩ := isQuotientCoveringMap_proj.apply_eq_iff_mem_orbit.1 h1
       have hq' : q • z.up = Φ b := hq
       exact ⟨q, b, Pull.ext hb hq'.symm⟩
@@ -286,12 +286,12 @@ variable {W Y Q : Type} [TopologicalSpace W] [TopologicalSpace Y] [Group Q] {c :
 
 theorem over_transfer (h : Y₁ ≃ₜ W₁) (hc : ∀ y : Y₁, c' y = c (h y))
     (z : (down : Pull c' → Y) ⁻¹' Y₁) : c (h ⟨z.1.down, z.2⟩) = proj z.1.up :=
-  (hc ⟨z.1.down, z.2⟩).symm.trans z.1.over
+  (hc ⟨z.1.down, z.2⟩).symm.trans z.1.over_eq
 
 theorem over_transfer_symm (h : Y₁ ≃ₜ W₁) (hc : ∀ y : Y₁, c' y = c (h y))
     (z : (down : Pull c → W) ⁻¹' W₁) : c' (h.symm ⟨z.1.down, z.2⟩) = proj z.1.up := by
   rw [hc, h.apply_symm_apply]
-  exact z.1.over
+  exact z.1.over_eq
 
 /-- **Over the common part the two coverings are the same.** -/
 def transfer (h : Y₁ ≃ₜ W₁) (hc : ∀ y : Y₁, c' y = c (h y)) :
@@ -421,7 +421,7 @@ theorem exchange_cover {E W Y N Q B B' : Type} [TopologicalSpace E] [Topological
   -- the copy of the new piece
   haveI hC' : SimplyConnectedSpace hP'.copy := hP'.homeo.symm.toHomotopyEquiv.simplyConnectedSpace
   have hCP : IsPathConnected (hP'.copy ∩ (Pull.down : Pull c' → Y) ⁻¹' Y₁) := by
-    have h2 : Pull.lift P' Φ' hP'.over '' (Pull.lift P' Φ' hP'.over ⁻¹' (Pull.down ⁻¹' Y₁)) =
+    have h2 : Pull.lift P' Φ' hP'.over_eq '' (Pull.lift P' Φ' hP'.over_eq ⁻¹' (Pull.down ⁻¹' Y₁)) =
         hP'.copy ∩ Pull.down ⁻¹' Y₁ := image_preimage_eq_range_inter
     rw [← h2]
     exact hconn'.image hP'.isOpenEmbedding.continuous

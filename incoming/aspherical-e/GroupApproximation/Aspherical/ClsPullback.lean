@@ -38,7 +38,7 @@ def down (z : Pull c) : X := z.1.1
 /-- The function over it. -/
 def up (z : Pull c) : StepFun Q := z.1.2
 
-theorem over (z : Pull c) : c z.down = proj z.up := z.2
+theorem over_eq (z : Pull c) : c z.down = proj z.up := z.2
 
 theorem ext {z z' : Pull c} (h : z.down = z'.down) (h' : z.up = z'.up) : z = z' :=
   Subtype.ext (Prod.ext h h')
@@ -59,7 +59,7 @@ theorem continuous_mk {Y : Type} [TopologicalSpace Y] {g : Y → X} {F : Y → S
   (hg.prodMk hF).subtype_mk _
 
 instance : MulAction Q (Pull c) where
-  smul q z := mk z.down (q • z.up) (z.over.trans (proj_smul q z.up).symm)
+  smul q z := mk z.down (q • z.up) (z.over_eq.trans (proj_smul q z.up).symm)
   one_smul z := ext rfl (one_smul Q z.up)
   mul_smul q q' z := ext rfl (mul_smul q q' z.up)
 
@@ -81,7 +81,7 @@ theorem isOpenMap_down : IsOpenMap (down : Pull c → X) := by
   have h0 : O' ∈ 𝓝 (z.down, z.up) := hO'.mem_nhds hz
   obtain ⟨u, v, hu, hzu, hv, hzv, huv⟩ := mem_nhds_prod_iff'.1 h0
   have h1 : proj '' v ∈ 𝓝 (c z.down) :=
-    (isQuotientCoveringMap_proj.isCoveringMap.isOpenMap v hv).mem_nhds ⟨z.up, hzv, z.over.symm⟩
+    (isQuotientCoveringMap_proj.isCoveringMap.isOpenMap v hv).mem_nhds ⟨z.up, hzv, z.over_eq.symm⟩
   filter_upwards [hu.mem_nhds hzu, c.continuous.continuousAt.preimage_mem_nhds h1]
     with x hx hx'
   obtain ⟨f, hf, hfx⟩ := hx'
@@ -92,11 +92,11 @@ theorem isQuotientCoveringMap_down : IsQuotientCoveringMap (down : Pull c → X)
   toIsQuotientMap := isOpenMap_down.isQuotientMap continuous_down surjective_down
   continuous_const_smul q :=
     continuous_mk continuous_down ((continuous_const_smul q).comp continuous_up)
-      fun z ↦ z.over.trans (proj_smul q z.up).symm
+      fun z ↦ z.over_eq.trans (proj_smul q z.up).symm
   apply_eq_iff_mem_orbit {z z'} := by
     constructor
     · intro h
-      have h1 : proj z.up = proj z'.up := z.over.symm.trans ((congrArg c h).trans z'.over)
+      have h1 : proj z.up = proj z'.up := z.over_eq.symm.trans ((congrArg c h).trans z'.over_eq)
       obtain ⟨q, hq⟩ := isQuotientCoveringMap_proj.apply_eq_iff_mem_orbit.1 h1
       exact ⟨q, ext h.symm hq⟩
     · rintro ⟨q, rfl⟩
@@ -136,7 +136,7 @@ theorem isQuotientCoveringMap_lift (hp : IsQuotientCoveringMap p N) (hφ : Funct
   have hcont := continuous_lift hp hc
   have hsurj : Function.Surjective (lift p F hc) := fun z ↦ by
     obtain ⟨e, he⟩ := hp.surjective z.down
-    have h1 : proj z.up = proj (F e) := by rw [← z.over, ← hc, he]
+    have h1 : proj z.up = proj (F e) := by rw [← z.over_eq, ← hc, he]
     obtain ⟨q, hq⟩ := isQuotientCoveringMap_proj.apply_eq_iff_mem_orbit.1 h1
     obtain ⟨n, rfl⟩ := hφ q
     exact ⟨n • e, ext ((hp.map_smul n).trans he) ((hF n e).trans hq)⟩

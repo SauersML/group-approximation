@@ -119,7 +119,6 @@ theorem TrivialOn.exists_potential {T : Transport X G} (h : T.TrivialOn S) :
 def ofPotential (g : X → G) : Transport X G where
   hol {x y} _ := (g x)⁻¹ * g y
   hol_trans {x y z} _ _ := by
-    change (g x)⁻¹ * g z = (g x)⁻¹ * g y * ((g y)⁻¹ * g z)
     group
   hol_congr _ := rfl
 
@@ -235,12 +234,13 @@ theorem hol_eq_one_of_generated {E Z K G : Type} [TopologicalSpace E] [Topologic
   have hR : (⊤ : Subgroup K) ≤ R := by
     rw [← hgen, Subgroup.closure_le]
     rintro k ⟨e₀, γ, hγ⟩
-    have h1 : T.hol (γ.map q'.continuous) = 1 :=
-      (T.hol_eq_of_apply_eq (q := (γ.map q'.continuous).cast rfl (hsmul k e₀).symm)
-        fun _ ↦ rfl).trans (hS _ _ fun t ↦ by
-          change q' (γ t) ∈ S
-          rw [hq']
-          exact hγ t)
+    have h0 : T.hol (γ.map q'.continuous) =
+        T.hol ((γ.map q'.continuous).cast rfl (hsmul k e₀).symm) :=
+      T.hol_eq_of_apply_eq fun _ ↦ rfl
+    have h1 : T.hol (γ.map q'.continuous) = 1 := h0.trans (hS _ _ fun t ↦ by
+      change q' (γ t) ∈ S
+      rw [hq']
+      exact hγ t)
     rw [hg'] at h1
     have h3 : ∀ e, g (k • e) = g e := fun e ↦ by
       have h2 := hmove k e e₀

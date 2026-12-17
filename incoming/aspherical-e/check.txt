@@ -1,4 +1,4 @@
-# aspherical-e, 2026-12-16 21:01: The universal covering after the exchange of a piece: pulled back covering, homology, loops, the covering, the lifts of the mirrors
+# aspherical-e, 2026-12-16 21:35: The universal covering after the exchange of a piece: pulled back covering, homology, loops, the covering, the lifts of the mirrors
 GroupApproximation.Aspherical.ClsPullback GroupApproximation.Aspherical.Pull.isQuotientCoveringMap_down GroupApproximation.Aspherical.Pull.isQuotientCoveringMap_lift
 GroupApproximation.Aspherical.ChamberHomology GroupApproximation.Aspherical.isZero_homology_of_disjoint GroupApproximation.Aspherical.IsSheet.isZero_homology GroupApproximation.Aspherical.isZero_homology_exchange
 GroupApproximation.Aspherical.ChamberLoops GroupApproximation.Aspherical.hol_eq_one_of_generated GroupApproximation.Aspherical.simplyConnectedSpace_exchange

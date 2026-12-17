@@ -95,12 +95,15 @@ theorem isZero_homology_of_disjoint (hC : ∀ i, IsOpen (C i)) (hcov : ∀ z, �
       change bdry n (Finsupp.filter (fun σ ↦ κ (n + 1) σ = i) (Finsupp.single w 1)) =
         Finsupp.filter (fun σ ↦ κ n σ = i) (bdry n (Finsupp.single w 1))
       by_cases hw : κ (n + 1) w = i
-      · rw [Finsupp.filter_single_of_pos _ hw, bdry_single, bdryOne, Finsupp.filter_sum]
+      · rw [Finsupp.filter_single_of_pos (fun σ ↦ κ (n + 1) σ = i) hw, bdry_single, bdryOne,
+          Finsupp.filter_sum]
         exact Finset.sum_congr rfl fun j _ ↦
-          (Finsupp.filter_single_of_pos _ ((hface n w j).trans hw)).symm
-      · rw [Finsupp.filter_single_of_neg _ hw, map_zero, bdry_single, bdryOne, Finsupp.filter_sum]
+          (Finsupp.filter_single_of_pos (fun σ ↦ κ n σ = i) ((hface n w j).trans hw)).symm
+      · rw [Finsupp.filter_single_of_neg (fun σ ↦ κ (n + 1) σ = i) hw, map_zero, bdry_single,
+          bdryOne, Finsupp.filter_sum]
         exact (Finset.sum_eq_zero fun j _ ↦
-          Finsupp.filter_single_of_neg _ fun h ↦ hw ((hface n w j).symm.trans h)).symm
+          Finsupp.filter_single_of_neg (fun σ ↦ κ n σ = i)
+            fun h ↦ hw ((hface n w j).symm.trans h)).symm
     exact DFunLike.congr_fun h1 c
   rw [isZero_homology_iff]
   intro c hc
@@ -125,10 +128,11 @@ theorem isZero_homology_of_disjoint (hC : ∀ i, IsOpen (C i)) (hcov : ∀ z, �
     (fun i ↦ Finsupp.filter (fun σ ↦ κ (n + 1) σ = i) c) (c.support.image (κ (n + 1)))
   refine h4.trans ?_
   refine (Finset.sum_eq_single (κ (n + 1) σ) (fun i _ hi ↦ ?_) fun hσ ↦ ?_).trans ?_
-  · exact Finsupp.filter_apply_neg _ _ (Ne.symm hi)
+  · exact Finsupp.filter_apply_neg (a := σ) (fun τ ↦ κ (n + 1) τ = i) c (Ne.symm hi)
   · have h3 : σ ∉ c.support := fun h' ↦ hσ (Finset.mem_image_of_mem _ h')
-    exact (Finsupp.filter_apply_pos _ _ rfl).trans (Finsupp.notMem_support_iff.1 h3)
-  · exact Finsupp.filter_apply_pos _ _ rfl
+    exact (Finsupp.filter_apply_pos (a := σ) (fun τ ↦ κ (n + 1) τ = κ (n + 1) σ) c rfl).trans
+      (Finsupp.notMem_support_iff.1 h3)
+  · exact Finsupp.filter_apply_pos (a := σ) (fun τ ↦ κ (n + 1) τ = κ (n + 1) σ) c rfl
 
 end Disjoint
 
@@ -186,6 +190,7 @@ theorem IsSheet.isOpen_total [ContinuousConstSMul Q Z] (h : IsSheet Q C S) : IsO
   rw [e]
   exact isOpen_iUnion h.isOpen_moved
 
+omit [TopologicalSpace Z] in
 theorem smul_inv_smul_mem (q : Q) (w : C) : q • q⁻¹ • (w : Z) ∈ C := by
   rw [smul_inv_smul]
   exact w.2
@@ -229,15 +234,22 @@ theorem apply_toHomeomorph_symm {j : X → Z} (hj : IsEmbedding j) (z : range j)
     j (hj.toHomeomorph.symm z) = z :=
   congrArg Subtype.val (hj.toHomeomorph.apply_symm_apply z)
 
+theorem symm_mem_preimage {j : X → Z} (hj : IsEmbedding j) {S : Set Z} (z : ↥(range j ∩ S)) :
+    hj.toHomeomorph.symm ⟨z, inter_subset_left z.2⟩ ∈ j ⁻¹' S := by
+  have h := apply_toHomeomorph_symm hj ⟨z, inter_subset_left z.2⟩
+  change j _ ∈ S
+  rw [h]
+  exact inter_subset_right z.2
+
 /-- The intersection of the two sets, seen in `X`. -/
 def interHomeo {j : X → Z} (hj : IsOpenEmbedding j) (S : Set Z) :
     (j ⁻¹' S : Set X) ≃ₜ ↥(range j ∩ S) where
   toFun x := ⟨j x.1, mem_range_self _, x.2⟩
-  invFun z := ⟨hj.isEmbedding.toHomeomorph.symm ⟨z.1, z.2.1⟩, by
-    rw [mem_preimage, apply_toHomeomorph_symm]
-    exact z.2.2⟩
+  invFun z := ⟨hj.isEmbedding.toHomeomorph.symm ⟨z, inter_subset_left z.2⟩,
+    symm_mem_preimage hj.isEmbedding z⟩
   left_inv x := Subtype.ext (hj.isEmbedding.toHomeomorph.symm_apply_apply x.1)
-  right_inv z := Subtype.ext (apply_toHomeomorph_symm hj.isEmbedding ⟨z.1, z.2.1⟩)
+  right_inv z :=
+    Subtype.ext (apply_toHomeomorph_symm hj.isEmbedding ⟨z, inter_subset_left z.2⟩)
   continuous_toFun := (hj.continuous.comp continuous_subtype_val).subtype_mk _
   continuous_invFun := (hj.isEmbedding.toHomeomorph.symm.continuous.comp
     (continuous_subtype_val.subtype_mk _)).subtype_mk _
