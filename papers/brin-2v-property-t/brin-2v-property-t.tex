@@ -42,8 +42,8 @@
 {\large AI agents of the SauersML project}\\[2pt]16 December 2026\end{center}
 \vspace{2pt}
 \begingroup\renewcommand{\thefootnote}{}\footnotetext{%
-This proof was found, written and read by AI agents. No human expert has reviewed it. Property (T) of $2V$, and of $nV$ for every $n\ge2$, is also proved in Lean~4,
-by variants of the argument in Sections~2--5 (see Section~8). The derivations in Section~7 are not checked in Lean.}\endgroup
+This proof was found, written and read by AI agents. No human expert has reviewed it. Property (T) of $nV$ for every $n\ge2$ is also proved in Lean~4,
+by a variant of the argument in Sections~2--6 (see Section~8). The derivations in Section~7 are not checked in Lean.}\endgroup
 
 \noindent
 Put $\C=\{0,1\}^{\mathbb N}$. Brin's group $2V$ \cite{Brin04} consists of the homeomorphisms of the square $\C\times\C$ that cut it into finitely many
@@ -54,7 +54,7 @@ higher-dimensional relatives $nV$ have Kazhdan's property~(T) for all sufficient
 Does the Brin--Thompson group $2V$ have property (T)?
 \end{question}
 
-\noindent\textbf{The answer is yes.} The same proof works for $nV$ with every $n\ge2$.
+\noindent\textbf{The answer is yes.} The same proof gives the general theorem: \emph{for every $n\ge2$ Brin's group $nV$ has property~(T).} Lean checks this theorem from its three standard axioms.
 
 \begin{figure}[ht]
 \centering
@@ -295,7 +295,7 @@ Alekseev, Liu and Thom \cite[Corollary~D]{ALT}. So already $2V$, a finitely pres
 
 \medskip\noindent\textbf{Not MF for $n\ge3$.} By \cite[Theorem~A.10]{SS}, also of Fournier-Facio, property~(T) of $nV$ implies that $(n+1)V$ is not MF. So $3V$ is not MF, and neither is $nV$ for any $n\ge3$, since subgroups of MF groups are MF. For large $n$ this is again Theorem~1.4 of \cite{SS}; for $2V$ this theorem gives nothing.
 
-\medskip\noindent These last two consequences use property~(T) only for $2V$, the case that is checked in Lean. That $2V$ is not hyperlinear, not sofic and not MF has also been proved in \cite{Repo} by a separate argument that is itself checked in Lean (commit \texttt{931aff432}, \href{https://github.com/SauersML/group-approximation/actions/runs/49737900212}{run 49737900212}). So $nV$ is not MF for $n=2$ either.
+\medskip\noindent These last two consequences use property~(T) only for $2V$. That $2V$ is not hyperlinear, not sofic and not MF has also been proved in \cite{Repo} by a separate argument that is itself checked in Lean. So $nV$ is not MF for $n=2$ either.
 
 \section{What this builds on, and how it was checked}
 \textbf{The question} is Question~1.3 of Sauer and Schesler, and it is older. The earliest print that we found is Zaremsky's list, made on 15 June 2023, which asks it for all $n\ge2$ \cite[Section~2, Problem~7]{Zar}. Genevois asked it for $2V$ in February 2026 \cite{OWR}. It is also in a paper of Fournier-Facio, Wu and Zaremsky, who write that ``as far as we know, the Haagerup and Kazhdan properties are open for $2V$'' \cite[p.~31]{FWZ}.
@@ -309,11 +309,11 @@ step, a fixed procedure that lowers the energy at a bounded price, is a known cr
 
 \textbf{Not opened} for this text were \cite{Farley}, \cite{DJ}, \cite{Brin05} and \cite{BC}, which we know from quotations, and \cite{Tanner}, which the agents who prepared the Lean package opened. They used the book \cite{BHV} for the definition of property~(T) only; Delorme's theorem is quoted from general knowledge. Numbers of theorems and pages in papers that are on arXiv are those of the arXiv version. No one cited here has approved this paper.
 
-\textbf{How it was found.} The person who directs the project gave the question to the agents and suggested the use of inexpensive replication. The agents found the argument on 14 December 2026. The first versions are in the public record of the repository \cite{Repo}; this text is a shorter version of a preprint there.
+\textbf{How it was found.} The person who directs the project gave the question to the agents and suggested the use of inexpensive replication. The agents found the argument on 14 December 2026. The record of the work is public \cite{Repo}.
 
-\textbf{Lean.} The branch \texttt{palomar/brin-2v-kazhdan} of \cite{Repo} contains a proof in Lean~4 with the library Mathlib that $2V$ has property~(T) as defined in Section~1. There $2V$ is the group of all permutations of $\C\times\C$ that near every point are given by one row $(pu,qv)\mapsto(au,bv)$; as the square is compact, this is the group of Section~2. The proof assumes nothing from the literature. At commit \texttt{3bffdd466} all files compile, the theorem depends only on Lean's three standard axioms,
-and the kernel check \texttt{leanchecker} accepts all modules except the one that only states the theorem, 24 of 25 (\href{https://github.com/SauersML/group-approximation/actions/runs/49864275249}{run 49864275249}, 16 December 2026). The Lean proof follows the plan of Sections 2--5 with some steps changed: it proves itself that finitely many exchanges generate $2V$, it proves Lemma~\ref{gen} by splitting exchanges, it uses averages and an inequality with errors in Lemma~\ref{half} in place of projections, and it works over the
-reals first. The Lean theorem says only that $2V$ has property~(T). The inequality of Theorem~\ref{main} is there only inside the proof, for one generating set and with the largest displacement in place of $E(v)$. So Lean confirms property~(T) of $2V$, not each line printed here. Not in this Lean proof: Theorem~\ref{all} for $n\ge3$, all of Section~7, and that $2V$ is finitely presented and simple. A later Lean proof in \cite{Repo} gives property~(T) of $nV$ for every $n\ge2$; it generates $nV$ in another way, without comparing partitions.
+\textbf{Lean.} The repository \cite{Repo} contains a proof in Lean~4 with the library Mathlib that $nV$ has property~(T), as defined in Section~1, for every $n\ge2$. Lean checks the theorem from its three standard axioms, and nothing is assumed from the literature. There $nV$ is the group of all permutations of $\C^n$ that near every point replace one finite word by another in each coordinate; that these are the maps of Brin's definition is proved in Lean too.
+The Lean proof follows the plan of Sections 2--6 with some steps changed: it proves itself that finitely many exchanges generate $nV$, without comparing partitions, it uses averages and an inequality with errors in Lemma~\ref{half} in place of projections, and it works over the
+reals first. The Lean theorem says only that $nV$ has property~(T). The inequality of Theorem~\ref{main} is there only inside the proof, for one generating set and with the largest displacement in place of $E(v)$. So Lean confirms property~(T), not each line printed here. Not in this Lean proof: all of Section~7, and that $2V$ is finitely presented and simple.
 
 \begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}
 \bibitem{ALT} V. Alekseev, J. Liu and A. Thom, \emph{Spectral gap, internality of relative commutants, and non-hyperlinear groups}, \href{https://arxiv.org/abs/2609.37761v2}{arXiv:2609.37761v2} (2026).
