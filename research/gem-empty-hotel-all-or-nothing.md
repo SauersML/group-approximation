@@ -55,6 +55,9 @@ In place of `f` one can take every other element of `Q` that is not `1`, by the 
 **Part 4.** `p_0 sigma` conjugates `b` to `b_0`. Programs in different rooms commute. If `b_1` and `b'_1` are different, then `b_1^(-1) b'_1 = c_1` with `1 != c in P`. And `e c_1 e^(-1) = c_2` moves only lamps in room `2`, so
 `c_1` does not commute with `e in U`. `P` is infinite, since `e` has infinite order. So the size bound of `gem-switch-models-larger-than-any-power` holds for the empty hotel.
 
+**Later.** `gem-empty-hotel-is-simple` shows more: `Q` is simple. So `R = Q`, the quotient `Q/R` in part 2 is trivial, and `Q` is weakly sofic exactly if any one move other than `1`, also `sigma` or `p_0`, survives in some imitation by
+finite groups. For the status of that proof see its page.
+
 ## What it says about a proof that the hotel is not weakly sofic
 
 - There is no choice of a clever element: if anything other than `1` in `Q` dies in all imitations, all programs do. The same holds for every other way of imitating in which the limit is again a group, for example ranks over finite fields.
