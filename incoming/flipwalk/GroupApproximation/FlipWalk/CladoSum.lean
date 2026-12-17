@@ -206,7 +206,8 @@ theorem sum_len (m : ℕ) : ∀ (S : Finset α) (x : α) (Φ : ℝ → ℝ), x �
         hcard (A.card - 1) (by omega) A (by omega), hF]
     rw [sum_clads hx hne, sum_congr rfl step, sum_parts hx hS F,
       sum_leaves_succ m (fun t h => Φ (path rt t h)) (fun s b h => Φ (rt s + path rt b h))
-        (fun l r h hh => by rw [path_left _ _ _ hh]) (fun l r h => by rw [path_right]),
+        (fun _ _ _ hh => congrArg Φ (path_left _ _ _ hh))
+        (fun _ _ _ => congrArg Φ (path_right _ _ _ _)),
       mul_sum, mul_sum]
     refine sum_congr rfl fun ij hij => ?_
     obtain ⟨i, j⟩ := ij

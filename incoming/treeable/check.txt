@@ -1,4 +1,4 @@
-# treeable, 2026-12-17 12:03: Treeable groups: treeability goes up under weak containment, and the parts of a treeable group whose Bernoulli shift is not treeable, first draft
+# treeable, 2026-12-17 12:29: Treeable groups: treeability goes up under weak containment, and the parts of a treeable group whose Bernoulli shift is not treeable, first draft
 GroupApproximation.Treeable.Statement
 GroupApproximation.Treeable.Words
 GroupApproximation.Treeable.Choice
@@ -30,3 +30,4 @@ GroupApproximation.Treeable.Group GroupApproximation.Treeable.isForest_gamTree G
 GroupApproximation.Treeable.Levels GroupApproximation.Treeable.isLeveled_seq
 GroupApproximation.Treeable.GoodAction GroupApproximation.Treeable.goodAction_spec
 GroupApproximation.Treeable.Shift GroupApproximation.Treeable.three_le_wordCost GroupApproximation.Treeable.treeableNotStronglyTreeable_of
+GroupApproximation.Treeable.Examples GroupApproximation.Treeable.isStronglyTreeableGroup_freeGroup

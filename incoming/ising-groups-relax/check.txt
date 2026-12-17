@@ -1,0 +1,4 @@
+# ising-groups-relax, 2026-12-17 12:29: Cold Ising model: the gas of the groups of walls relaxes, and the weight of the families with given groups
+GroupApproximation.Ising.GroupRelax ColdIsing.GroupRelax.variance_le ColdIsing.GroupRelax.gas_relaxes ColdIsing.GroupRelax.groups_relax ColdIsing.GroupRelax.sum_containing_le ColdIsing.GroupRelax.sum_size_exp_le ColdIsing.GroupRelax.sum_dist_le
+GroupApproximation.Ising.CappedGroups ColdIsing.Frame.walls_of_interface ColdIsing.Frame.eq_of_groupsOf_eq ColdIsing.Frame.eq_remove_union
+GroupApproximation.Ising.InterfacesRelax ColdIsing.Frame.groupsRelax ColdIsing.Frame.rareGroups

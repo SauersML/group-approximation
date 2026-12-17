@@ -145,7 +145,8 @@ theorem exists_law (hi : Function.Injective i) {B : Set (Γ → I)}
   classical
   obtain ⟨F, S, hS, rfl⟩ := (mem_measurableCylinders B).1 hB
   have hfin : {a : A | a ≠ 1 ∧ ∃ γ ∈ F, i a * γ ∈ F}.Finite := by
-    have h1 : ((F ×ˢ F).image fun q => q.2 * q.1⁻¹ : Finset Γ).toSet.Finite := Finset.finite_toSet _
+    have h1 : (((F ×ˢ F).image fun q => q.2 * q.1⁻¹ : Finset Γ) : Set Γ).Finite :=
+      Finset.finite_toSet _
     refine (h1.preimage hi.injOn).subset ?_
     rintro a ⟨-, γ, h2, h3⟩
     exact Finset.mem_coe.2 (Finset.mem_image.2 ⟨(γ, i a * γ), Finset.mem_product.2 ⟨h2, h3⟩,
@@ -362,7 +363,7 @@ theorem transfer {i : A →* Γ} (hi : Function.Injective i)
       have hqR : q ∈ R := Finset.mem_biUnion.2 ⟨w, hw, List.mem_toFinset.2 hq⟩
       have h7 : F (q.1 • x) q.2 ↔ q.1 • x ∈ C q.2 := by
         by_contra h8
-        exact h4 (Set.mem_biUnion hqR h8)
+        exact h4 (Set.mem_iUnion₂.2 ⟨q, hqR, h8⟩)
       rcases (allowed_iff _ w x).1 h5 q hq with h8 | h8
       · exact Or.inl h8
       · exact Or.inr ⟨Finset.mem_image_of_mem _ hqR, h7.1 h8⟩

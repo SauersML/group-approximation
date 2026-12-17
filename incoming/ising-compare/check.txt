@@ -1,0 +1,2 @@
+# ising-compare, 2026-12-17 12:29: Comparing two numbers by a family of pairs, for the variance of a finite Markov chain
+GroupApproximation.MarkovChain.Compare FiniteMarkov.sum_comp_le_mul_sum FiniteMarkov.card_mul_sq_sub_le

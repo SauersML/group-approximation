@@ -1,0 +1,2 @@
+# ising-region, 2026-12-17 12:29: Cold Ising model: from the long cylinder to the true law, as the frame states it
+GroupApproximation.Ising.Frame.Region ColdIsing.TrueLaw.massOf_eq_law ColdIsing.TrueLaw.trueLaw ColdIsing.TrueLaw.b7

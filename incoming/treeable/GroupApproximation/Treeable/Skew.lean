@@ -108,7 +108,10 @@ theorem IsSkew.mul {g h : G} {s t : Equiv.Perm (V × Λ)} (hs : IsSkew g s) (ht 
   have h1 : ∀ l, (s * t) (v, l) = (g • h • v, (s (h • v, 1)).2 * ((t (v, 1)).2 * l)) := by
     intro l
     rw [Equiv.Perm.mul_apply, ht v l, hs]
-  rw [h1 l, h1 1, mul_smul, mul_one, mul_assoc]
+  rw [h1 l, h1 1]
+  refine Prod.ext (mul_smul g h v).symm ?_
+  change (s (h • v, 1)).2 * ((t (v, 1)).2 * l) = (s (h • v, 1)).2 * ((t (v, 1)).2 * 1) * l
+  rw [mul_one, mul_assoc]
 
 theorem IsSkew.inv {g : G} {s : Equiv.Perm (V × Λ)} (hs : IsSkew g s) : IsSkew g⁻¹ s⁻¹ := by
   have h1 : ∀ v l, s⁻¹ (v, l) = (g⁻¹ • v, ((s (g⁻¹ • v, 1)).2)⁻¹ * l) := by

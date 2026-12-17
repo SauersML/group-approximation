@@ -1,0 +1,2 @@
+# ising-pieces, 2026-12-17 12:29: Cold Ising model: a configuration contains few surfaces from the middle of a sweep
+GroupApproximation.Ising.Pieces ColdIsing.Pieces.exists_close ColdIsing.Pieces.exists_pair ColdIsing.Pieces.exists_string ColdIsing.Pieces.card_states_le ColdIsing.Pieces.moved_state

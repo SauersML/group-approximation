@@ -189,10 +189,14 @@ theorem rpow_three_halves {x : ℝ} (hx : 0 < x) : x ^ (3 / 2 : ℝ) = x * √x 
 
 end Numbers
 
-/-- **The gap of the flip walk, bounded by the changes of a profile.** -/
-theorem gap_of_profile {R D : ℝ} {ψ : BinaryTree Unit → ℝ} (h : IsProfile R D ψ) {m : ℕ}
-    (hm : 152 ≤ m) (hR : 53248 ≤ R) (hRm : R ^ 4 = (m : ℝ) + 3) :
-    (1 - secondEigenvalue (walk (m + 1 + 2))) * (((m : ℝ) + 3) * √((m : ℝ) + 3)) ≤ 49152 * D := by
+/-- A variational bound for all leaves together, for a profile, gives a bound for the gap `g`. -/
+theorem gap_le_of_variance {R D g : ℝ} {ψ : BinaryTree Unit → ℝ} (h : IsProfile R D ψ) {m : ℕ}
+    (hm : 152 ≤ m) (hR : 53248 ≤ R) (hRm : R ^ 4 = (m : ℝ) + 3) (hg : 0 ≤ g)
+    (hA : g * ∑ k ∈ range (m + 1 + 1), ∑ t ∈ trees (m + 1),
+        (path ψ t k - treeMean (path ψ) (m + 1) k) ^ 2 ≤
+      (∑ ij ∈ antidiagonal m, 2 * (∑ t ∈ trees ij.1, (inside ψ t + 2 * join ψ t)) * 4 ^ ij.2) *
+        (1 / (m : ℝ)) / 2) :
+    g * (((m : ℝ) + 3) * √((m : ℝ) + 3)) ≤ 49152 * D := by
   have hm1 : 1 ≤ m := by omega
   have hm1' : (1 : ℝ) ≤ m := by exact_mod_cast hm1
   have hR0 : 0 < R := by linarith
@@ -243,12 +247,19 @@ theorem gap_of_profile {R D : ℝ} {ψ : BinaryTree Unit → ℝ} (h : IsProfile
     refine mul_le_mul_of_nonneg_left ?_ hp.le
     have h3 := h.change (m + 1)
     linarith
-  have hA := gap_mul_sum_variance_le_path ψ hm1
   have hA' := hA.trans (div_le_div_of_nonneg_right
     (mul_le_mul_of_nonneg_right hE (show (0 : ℝ) ≤ 1 / (m : ℝ) by positivity)) zero_le_two)
-  exact power_numbers
-    (sub_pos.2 (secondEigenvalue_lt_one (isWalk_walk hm1) (walk_connected hm1))).le hp hD hm1'
-    (zz_pos _).le hz (Real.sqrt_pos.2 (by positivity)) (Real.sq_sqrt (by positivity)) hA' hB
+  exact power_numbers hg hp hD hm1' (zz_pos _).le hz (Real.sqrt_pos.2 (by positivity))
+    (Real.sq_sqrt (by positivity)) hA' hB
+
+/-- **The gap of the flip walk, bounded by the changes of a profile.** -/
+theorem gap_of_profile {R D : ℝ} {ψ : BinaryTree Unit → ℝ} (h : IsProfile R D ψ) {m : ℕ}
+    (hm : 152 ≤ m) (hR : 53248 ≤ R) (hRm : R ^ 4 = (m : ℝ) + 3) :
+    (1 - secondEigenvalue (walk (m + 1 + 2))) * (((m : ℝ) + 3) * √((m : ℝ) + 3)) ≤ 49152 * D := by
+  have hm1 : 1 ≤ m := by omega
+  exact gap_le_of_variance h hm hR hRm
+    (sub_pos.2 (secondEigenvalue_lt_one (isWalk_walk hm1) (walk_connected hm1))).le
+    (gap_mul_sum_variance_le_path ψ hm1)
 
 /-- **Profiles give a relaxation time of order at least `n ^ (3/2 + β/4)`.** -/
 theorem slowerByAPower_of_profiles (h : ProfilesExist) : SlowerByAPower := by

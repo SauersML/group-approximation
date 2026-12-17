@@ -1,0 +1,4 @@
+# stroke, 2026-12-17 12:29: One room is silent, errors small on average: the group
+GroupApproximation.TwoTapes.Silent.Statement GroupApproximation.TwoTapes.Silent.ManyRooms GroupApproximation.TwoTapes.Silent.Family GroupApproximation.TwoTapes.Silent.SilentRooms
+GroupApproximation.TwoTapes.Silent.Litter GroupApproximation.TwoTapes.Silent.litter GroupApproximation.TwoTapes.Silent.brood GroupApproximation.TwoTapes.Silent.child
+GroupApproximation.TwoTapes.Silent.TenLetters GroupApproximation.TwoTapes.Silent.Ten.tenRooms GroupApproximation.TwoTapes.Silent.Ten.tenRooms_c_ne_one GroupApproximation.TwoTapes.Silent.Ten.tenGroup_finitely_presented

@@ -1,0 +1,2 @@
+# ising-shift, 2026-12-17 12:29: Ising model: shifting parts of a surface hardly changes the partition function of the contours
+GroupApproximation.Ising.Compare ColdIsing.Compare.abs_log_sub_le ColdIsing.Compare.sum_near_le ColdIsing.Compare.sum_lost_le ColdIsing.Compare.abs_log_sub_slab_le

@@ -237,9 +237,17 @@ end Bound
 theorem treeableNotStronglyTreeable_of {N : ℕ} (hN : 0 < N) (hb : BlockBound N) :
     TreeableNotStronglyTreeable := by
   have hM : 101 * N < 101 * N + 1 := Nat.lt_succ_self _
-  exact ⟨Gam N (101 * N + 1), inferInstance, isFinitelyPresented_gam,
+  exact ⟨Gam N (101 * N + 1), inferInstance, inferInstance, isFinitelyPresented_gam,
     ⟨Wsp N (101 * N + 1), inferInstance, inferInstance, goodMeasure N (101 * N + 1), inferInstance,
       goodAction N (101 * N + 1), goodAction_spec hM⟩,
-    three_le_cost_shift hN hb, not_isTreeable_shift hN hb hM⟩
+    isFree_bernoulliShift _, three_le_cost_shift hN hb, not_isTreeable_shift hN hb hM⟩
+
+/-- The group with a treeable free action and a free Bernoulli shift that is not treeable is treeable, and
+it is not strongly treeable. -/
+theorem TreeableNotStronglyTreeable.notAll (h : TreeableNotStronglyTreeable) :
+    NotAllTreeableStronglyTreeable := by
+  obtain ⟨Γ, hΓ, hc, hfp, ⟨X, h1, h2, μ, h3, a, ha, ha', -⟩, hfree, -, hB⟩ := h
+  exact ⟨Γ, hΓ, hc, hfp, ⟨X, h1, h2, μ, h3, a, ha, ha'⟩, fun h' =>
+    hB (h' (Γ → unitInterval) (shiftMeasure Γ) (bernoulliShift Γ) hfree)⟩
 
 end GroupApproximation.Treeable

@@ -1,0 +1,4 @@
+# ising-columns, 2026-12-17 12:29: The Ising model in Z^(k+1) and columns over Z^k; heights of interfaces; interfaces with a large excess are rare
+GroupApproximation.Ising.Columns ColdIsing.Columns.mem_surface_iff ColdIsing.Columns.adjacent_iff_near ColdIsing.Columns.isInterface_iff_noBubble ColdIsing.Columns.isConfig_columns ColdIsing.Columns.existsUnique_sites ColdIsing.Columns.isInterface_columns_iff
+GroupApproximation.Ising.Heights ColdIsing.Heights.abs_jump_le_sum ColdIsing.Heights.lt_sum_of_mem
+GroupApproximation.Ising.RareInterfaces ColdIsing.TrueLaw.sum_own_le ColdIsing.TrueLaw.law_le ColdIsing.TrueLaw.lawOf_high_le ColdIsing.TrueLaw.card_rim_le

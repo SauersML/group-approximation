@@ -1,0 +1,2 @@
+# ising-group-gas, 2026-12-17 12:29: Ising model: two changes of a surface at different places hardly influence each other
+GroupApproximation.Ising.GroupGas ColdIsing.GroupGas.cutSum_away_eq ColdIsing.GroupGas.abs_cutSum_sub_le ColdIsing.GroupGas.abs_cutSum_double_le ColdIsing.GroupGas.cutAbs_over_le ColdIsing.GroupGas.cutAbs_both_le

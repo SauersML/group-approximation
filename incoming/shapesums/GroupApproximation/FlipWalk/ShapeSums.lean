@@ -26,7 +26,7 @@ section Plane
 
 /-- The two exchanges in which the branch `t` at the root goes: for `t = a △ b` the other branch `c`
 is joined with `b` or with `a`. -/
-def turn (ψ : BinaryTree Unit → ℝ) : BinaryTree Unit → BinaryTree Unit → ℝ
+def turnAt (ψ : BinaryTree Unit → ℝ) : BinaryTree Unit → BinaryTree Unit → ℝ
   | .nil, _ => 0
   | .node _ a b, c =>
     (ψ ((a △ b) △ c) - ψ (a △ (b △ c))) ^ 2 + (ψ ((a △ b) △ c) - ψ (b △ (a △ c))) ^ 2
@@ -35,38 +35,39 @@ def turn (ψ : BinaryTree Unit → ℝ) : BinaryTree Unit → BinaryTree Unit �
 def turns : (BinaryTree Unit → ℝ) → BinaryTree Unit → ℝ
   | _, .nil => 0
   | ψ, .node _ l r =>
-    turns (fun x => ψ (x △ r)) l + turns (fun x => ψ (l △ x)) r + (turn ψ l r + turn ψ r l)
+    turns (fun x => ψ (x △ r)) l + turns (fun x => ψ (l △ x)) r + (turnAt ψ l r + turnAt ψ r l)
 
 variable {ψ : BinaryTree Unit → ℝ}
 
-theorem turn_nil (ψ : BinaryTree Unit → ℝ) (c : BinaryTree Unit) : turn ψ .nil c = 0 := rfl
+theorem turnAt_nil (ψ : BinaryTree Unit → ℝ) (c : BinaryTree Unit) : turnAt ψ .nil c = 0 := rfl
 
-theorem turn_node (ψ : BinaryTree Unit → ℝ) (a b c : BinaryTree Unit) : turn ψ (a △ b) c =
+theorem turnAt_node (ψ : BinaryTree Unit → ℝ) (a b c : BinaryTree Unit) : turnAt ψ (a △ b) c =
     (ψ ((a △ b) △ c) - ψ (a △ (b △ c))) ^ 2 + (ψ ((a △ b) △ c) - ψ (b △ (a △ c))) ^ 2 := rfl
 
 theorem turns_nil (ψ : BinaryTree Unit → ℝ) : turns ψ .nil = 0 := rfl
 
 theorem turns_node (ψ : BinaryTree Unit → ℝ) (l r : BinaryTree Unit) : turns ψ (l △ r) =
-    turns (fun x => ψ (x △ r)) l + turns (fun x => ψ (l △ x)) r + (turn ψ l r + turn ψ r l) := rfl
+    turns (fun x => ψ (x △ r)) l + turns (fun x => ψ (l △ x)) r + (turnAt ψ l r + turnAt ψ r l) :=
+  rfl
 
-theorem turn_left (hψ : SwapInvariant ψ) {t t' : BinaryTree Unit} (h : Swap t t')
-    (c : BinaryTree Unit) : turn ψ t c = turn ψ t' c := by
+theorem turnAt_left (hψ : SwapInvariant ψ) {t t' : BinaryTree Unit} (h : Swap t t')
+    (c : BinaryTree Unit) : turnAt ψ t c = turnAt ψ t' c := by
   cases h with
   | root l r =>
-    rw [turn_node, turn_node, hψ _ _ (Swap.left c (Swap.root l r)), add_comm]
+    rw [turnAt_node, turnAt_node, hψ _ _ (Swap.left c (Swap.root l r)), add_comm]
   | left r h =>
-    rw [turn_node, turn_node, hψ _ _ (Swap.left c (Swap.left r h)), hψ _ _ (Swap.left (r △ c) h),
-      hψ _ _ (Swap.right r (Swap.left c h))]
+    rw [turnAt_node, turnAt_node, hψ _ _ (Swap.left c (Swap.left r h)),
+      hψ _ _ (Swap.left (r △ c) h), hψ _ _ (Swap.right r (Swap.left c h))]
   | right l h =>
-    rw [turn_node, turn_node, hψ _ _ (Swap.left c (Swap.right l h)),
+    rw [turnAt_node, turnAt_node, hψ _ _ (Swap.left c (Swap.right l h)),
       hψ _ _ (Swap.right l (Swap.left c h)), hψ _ _ (Swap.left (l △ c) h)]
 
-theorem turn_right (hψ : SwapInvariant ψ) {c c' : BinaryTree Unit} (h : Swap c c')
-    (t : BinaryTree Unit) : turn ψ t c = turn ψ t c' := by
+theorem turnAt_right (hψ : SwapInvariant ψ) {c c' : BinaryTree Unit} (h : Swap c c')
+    (t : BinaryTree Unit) : turnAt ψ t c = turnAt ψ t c' := by
   induction t using BinaryTree.unitRecOn with
   | base => rfl
   | ind a b _ _ =>
-    rw [turn_node, turn_node, hψ _ _ (Swap.right (a △ b) h),
+    rw [turnAt_node, turnAt_node, hψ _ _ (Swap.right (a △ b) h),
       hψ _ _ (Swap.right a (Swap.right b h)), hψ _ _ (Swap.right b (Swap.right a h))]
 
 theorem turns_swap {t t' : BinaryTree Unit} (h : Swap t t') :
@@ -85,13 +86,13 @@ theorem turns_swap {t t' : BinaryTree Unit} (h : Swap t t') :
     have e1 : turns (fun x => ψ (x △ r)) l = turns (fun x => ψ (x △ r)) l' := ih _ (hψ.left r)
     have e2 : turns (fun x => ψ (l △ x)) r = turns (fun x => ψ (l' △ x)) r :=
       congrArg (fun φ => turns φ r) (funext fun x => hψ _ _ (Swap.left x h))
-    rw [turns_node, turns_node, e1, e2, turn_left hψ h r, turn_right hψ h r]
+    rw [turns_node, turns_node, e1, e2, turnAt_left hψ h r, turnAt_right hψ h r]
   | @right l r r' h ih =>
     intro ψ hψ
     have e1 : turns (fun x => ψ (x △ r)) l = turns (fun x => ψ (x △ r')) l :=
       congrArg (fun φ => turns φ l) (funext fun x => hψ _ _ (Swap.right x h))
     have e2 : turns (fun x => ψ (l △ x)) r = turns (fun x => ψ (l △ x)) r' := ih _ (hψ.right l)
-    rw [turns_node, turns_node, e1, e2, turn_right hψ h l, turn_left hψ h l]
+    rw [turns_node, turns_node, e1, e2, turnAt_right hψ h l, turnAt_left hψ h l]
 
 theorem swapInvariant_turns (hψ : SwapInvariant ψ) : SwapInvariant (turns ψ) :=
   fun _ _ h => turns_swap h ψ hψ
@@ -103,15 +104,15 @@ theorem inside_node (ψ : BinaryTree Unit → ℝ) (l r : BinaryTree Unit) : ins
 
 /-- One of the two exchanges is the rotation at the root of `t △ c`, the other one is the rotation
 at the root of `c △ t`. -/
-theorem turn_eq (hψ : SwapInvariant ψ) (t c : BinaryTree Unit) : turn ψ t c =
+theorem turnAt_eq (hψ : SwapInvariant ψ) (t c : BinaryTree Unit) : turnAt ψ t c =
     ∑ x ∈ rotL t c, (ψ (t △ c) - ψ x) ^ 2 + ∑ x ∈ rotR c t, (ψ (c △ t) - ψ x) ^ 2 := by
   induction t using BinaryTree.unitRecOn with
-  | base => rw [turn_nil, rotL, rotR, sum_empty, sum_empty, add_zero]
+  | base => rw [turnAt_nil, rotL, rotR, sum_empty, sum_empty, add_zero]
   | ind a b _ _ =>
     have e1 : ψ (c △ (a △ b)) = ψ ((a △ b) △ c) := hψ _ _ (Swap.root c (a △ b))
     have e2 : ψ ((c △ a) △ b) = ψ (b △ (a △ c)) :=
       (hψ _ _ (Swap.root (c △ a) b)).trans (hψ _ _ (Swap.right b (Swap.root c a)))
-    rw [turn_node, rotL, rotR, sum_singleton, sum_singleton, e1, e2]
+    rw [turnAt_node, rotL, rotR, sum_singleton, sum_singleton, e1, e2]
 
 /-- A sum over two branches, with the names of the branches exchanged. -/
 theorem sum_pairs_swap (m : ℕ) (K : BinaryTree Unit → BinaryTree Unit → ℝ) :
@@ -134,8 +135,8 @@ theorem sum_turns (a : ℕ) : ∀ ψ : BinaryTree Unit → ℝ, SwapInvariant ψ
   · have h1 : ∀ ij ∈ antidiagonal m, ∑ l ∈ trees ij.1, ∑ r ∈ trees ij.2, turns ψ (l △ r) =
         2 * (∑ l ∈ trees ij.1, ∑ r ∈ trees ij.2, inside (fun x => ψ (x △ r)) l +
           ∑ l ∈ trees ij.1, ∑ r ∈ trees ij.2, inside (fun x => ψ (l △ x)) r) +
-        (∑ l ∈ trees ij.1, ∑ r ∈ trees ij.2, turn ψ l r +
-          ∑ l ∈ trees ij.1, ∑ r ∈ trees ij.2, turn ψ r l) := by
+        (∑ l ∈ trees ij.1, ∑ r ∈ trees ij.2, turnAt ψ l r +
+          ∑ l ∈ trees ij.1, ∑ r ∈ trees ij.2, turnAt ψ r l) := by
       intro ij hij
       have hs := mem_antidiagonal.1 hij
       have i1 : ij.1 < m + 1 := by omega
@@ -168,8 +169,8 @@ theorem sum_turns (a : ℕ) : ∀ ψ : BinaryTree Unit → ℝ, SwapInvariant ψ
       intro ij _
       simp only [inside_node, sum_add_distrib]
       ring
-    have h3 := sum_pairs_swap m (turn ψ)
-    have h4 : ∑ ij ∈ antidiagonal m, ∑ l ∈ trees ij.1, ∑ r ∈ trees ij.2, turn ψ l r =
+    have h3 := sum_pairs_swap m (turnAt ψ)
+    have h4 : ∑ ij ∈ antidiagonal m, ∑ l ∈ trees ij.1, ∑ r ∈ trees ij.2, turnAt ψ l r =
         ∑ ij ∈ antidiagonal m, ∑ l ∈ trees ij.1, ∑ r ∈ trees ij.2,
             ∑ x ∈ rotL l r, (ψ (l △ r) - ψ x) ^ 2 +
           ∑ ij ∈ antidiagonal m, ∑ l ∈ trees ij.1, ∑ r ∈ trees ij.2,
@@ -180,7 +181,7 @@ theorem sum_turns (a : ℕ) : ∀ ψ : BinaryTree Unit → ℝ, SwapInvariant ψ
             ∑ x ∈ rotR l r, (ψ (l △ r) - ψ x) ^ 2 :=
         sum_pairs_swap m fun l r => ∑ x ∈ rotR l r, (ψ (l △ r) - ψ x) ^ 2
       rw [← h5]
-      simp only [turn_eq hψ, sum_add_distrib]
+      simp only [turnAt_eq hψ, sum_add_distrib]
     have fin : ∀ P C D R Q : ℕ × ℕ → ℝ,
         ∑ ij ∈ antidiagonal m, D ij = ∑ ij ∈ antidiagonal m, C ij →
         ∑ ij ∈ antidiagonal m, C ij =
@@ -300,10 +301,10 @@ theorem TwoSplits.psi_turned (hψ : SwapInvariant ψ) (h : TwoSplits S D F T) :
   exact h1.trans h2
 
 /-- The exchanges that remove the half `D`, seen on the plane tree. -/
-theorem sum_gone_eq_turn (hψ : SwapInvariant ψ) (h : IsCladogram S T) (hD : D ∈ T)
+theorem sum_gone_eq_turnAt (hψ : SwapInvariant ψ) (h : IsCladogram S T) (hD : D ∈ T)
     (hs : S \ D ∈ T) :
     ∑ T' ∈ (exchanges S T).filter fun T' => D ∉ T', (ψ (shape S T) - ψ (shape S T')) ^ 2 =
-      turn ψ (shape D T) (shape (S \ D) T) := by
+      turnAt ψ (shape D T) (shape (S \ D) T) := by
   obtain ⟨y, hy⟩ := h.nonempty D hD
   by_cases hne : D = {y}
   · have e1 : (exchanges S T).filter (fun T' => D ∉ T') = ∅ := by
@@ -313,7 +314,7 @@ theorem sum_gone_eq_turn (hψ : SwapInvariant ψ) (h : IsCladogram S T) (hD : D 
       rw [hne]
       exact (mem_exchanges.1 h1).1.singleton_mem (h.subset D hD hy)
     have e2 : D.card ≤ 1 := by rw [hne, card_singleton]
-    rw [e1, sum_empty, shape_of_card h.nonempty e2, turn_nil]
+    rw [e1, sum_empty, shape_of_card h.nonempty e2, turnAt_nil]
   · have cD := h.isCladogram_low hD
     obtain ⟨F, -, hF, hE⟩ := cD.exists_split hy hne
     have t : TwoSplits S D F T :=
@@ -339,8 +340,8 @@ theorem sum_gone_eq_turn (hψ : SwapInvariant ψ) (h : IsCladogram S T) (hD : D 
       t.sum_gone fun T' => (ψ (shape S T) - ψ (shape S T')) ^ 2
     rw [g, p0, p1, p2]
     rcases e with e | e
-    · rw [e, turn_node]
-    · rw [e, turn_node, p3, add_comm]
+    · rw [e, turnAt_node]
+    · rw [e, turnAt_node, p3, add_comm]
 
 /-- **The exchanges of one cladogram, seen on its plane tree.** -/
 theorem sum_exchanges_eq_turns (n : ℕ) : ∀ (ψ : BinaryTree Unit → ℝ), SwapInvariant ψ →
@@ -391,8 +392,8 @@ theorem sum_exchanges_eq_turns (n : ℕ) : ∀ (ψ : BinaryTree Unit → ℝ), S
       rw [← h1]
       refine sum_congr rfl fun V hV => ?_
       rw [p0, psi_shape_join hψ hAS n₁ n₂ cA (mem_exchanges.1 hV).1, shape_low]
-    have b3 := sum_gone_eq_turn hψ h hA hB
-    have b4 := sum_gone_eq_turn hψ h hB (by rwa [hAA])
+    have b3 := sum_gone_eq_turnAt hψ h hA hB
+    have b4 := sum_gone_eq_turnAt hψ h hB (by rwa [hAA])
     rw [hAA] at b4
     have fin : ∀ p q r s p' q' r' s' : ℝ, p = p' → q = q' → r = r' → s = s' →
         p + q + r + s = p' + q' + (r' + s') := by
