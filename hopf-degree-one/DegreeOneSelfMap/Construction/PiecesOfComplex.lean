@@ -536,8 +536,26 @@ theorem isCompact_full [DecidableEq S] [DecidableEq R] {rel : R → List (S × B
   have h : IsCompact (Set.Icc (q.lo k) (q.hi k)) := by
     rw [Set.Icc_prod_eq]
     exact isCompact_Icc.prod isCompact_Icc
-  exact isCompact_convexJoin ((isCompact_arm (q.target k)).prod isCompact_singleton)
-    (isCompact_plate (q.place k) h)
+  -- the full join is the image of a compact set under `join`
+  have h1 : Continuous fun t : ℝ × (S → ℝ × ℝ) × (ℝ × ℝ) ↦ t.1 • t.2.1 :=
+    continuous_fst.smul (continuous_fst.comp continuous_snd)
+  have h2 : Continuous fun t : ℝ × (S → ℝ × ℝ) × (ℝ × ℝ) ↦ 1 - t.1 :=
+    continuous_const.sub continuous_fst
+  have h3 : Continuous fun t : ℝ × (S → ℝ × ℝ) × (ℝ × ℝ) ↦ (1 - t.1, (1 - t.1) • t.2.2) :=
+    h2.prodMk (h2.smul (continuous_snd.comp continuous_snd))
+  have h4 : Continuous fun t : ℝ × (S → ℝ × ℝ) × (ℝ × ℝ) ↦ join (q.place k) t.1 t.2.1 t.2.2 :=
+    h1.prodMk ((continuous_single (A := fun _ : R ↦ ℝ × (ℝ × ℝ)) (q.place k)).comp h3)
+  have h5 : full q k = (fun t : ℝ × (S → ℝ × ℝ) × (ℝ × ℝ) ↦ join (q.place k) t.1 t.2.1 t.2.2) ''
+      (Set.Icc (0 : ℝ) 1 ×ˢ arm (q.target k) ×ˢ Set.Icc (q.lo k) (q.hi k)) := by
+    ext z
+    constructor
+    · intro hz
+      obtain ⟨s, x, p, hs0, hs1, hx, hp, rfl⟩ := mem_full.mp hz
+      exact ⟨(s, x, p), ⟨⟨hs0, hs1⟩, hx, hp⟩, rfl⟩
+    · rintro ⟨⟨s, x, p⟩, ⟨⟨hs0, hs1⟩, hx, hp⟩, rfl⟩
+      exact mem_full.mpr ⟨s, x, p, hs0, hs1, hx, hp, rfl⟩
+  rw [h5]
+  exact (isCompact_Icc.prod ((isCompact_arm (q.target k)).prod h)).image h4
 
 theorem convex_full [DecidableEq S] [DecidableEq R] {rel : R → List (S × Bool)}
     (q : Sides rel) (k : q.K) : Convex ℝ (full q k) := by

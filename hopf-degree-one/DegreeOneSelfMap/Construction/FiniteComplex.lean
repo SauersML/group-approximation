@@ -54,7 +54,8 @@ theorem isCompact_space {V : Type} [Fintype V] (L : FinComplex V) : IsCompact L.
   · exact isClosed_iUnion_of_finite fun v ↦ isClosed_eq (continuous_apply v) continuous_const
   · refine (Set.toFinite L.faces).isClosed_biUnion fun s _ ↦ ?_
     have hset : {x : V → ℝ | ∀ v, v ∉ s → x v ≤ 0} = ⋂ v, ⋂ (_ : v ∉ s), {x : V → ℝ | x v ≤ 0} :=
-      Set.ext fun x ↦ Set.mem_iInter₂.symm
+      Set.ext fun x ↦ ⟨fun h ↦ Set.mem_iInter₂.mpr fun v hv ↦ h v hv,
+        fun h v hv ↦ Set.mem_iInter₂.mp h v hv⟩
     rw [hset]
     exact isClosed_iInter fun v ↦ isClosed_iInter fun _ ↦
       isClosed_le (continuous_apply v) continuous_const
