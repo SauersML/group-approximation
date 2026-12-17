@@ -827,6 +827,7 @@ end IsContraction
 
 variable {k : ℕ} {s t : ℝ} {x₀ : X} {h : Chain R X →ₗ[R] Chain R X}
 
+omit [PseudoMetricSpace X] in
 /-- The cross product, up to a boundary. -/
 theorem cross_split (a b : Chain R X) (hsg : sg (h a) = -h (sg a)) :
     crossX a b = bd (cross (h a) b) + (cross (h (bd a)) b + cross (h (sg a)) (bd b))

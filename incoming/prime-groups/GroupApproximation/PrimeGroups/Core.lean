@@ -71,9 +71,7 @@ theorem core {k : ℕ} (hG : Holes R G k) {L : ℝ} (hL : 0 ≤ L) : ∃ D : ℝ
   have hw : push (V p) (z : Chain R G) ∈ cycles R G s k :=
     cycles_mono (by linarith) k (push_mem_cycles hL (hV p) hz)
   refine near_of_seen hφ hL hρ (hV p) hw fun h0 ↦ hne ?_
-  have h := hφ.boundary (⟨push (V p) (z : Chain R G), hw⟩ - z) (key p)
-  rw [map_sub, h0, zero_sub, neg_eq_zero] at h
-  exact h
+  exact (address_eq hφ ⟨push (V p) (z : Chain R G), hw⟩ z (key p)).symm.trans h0
 
 /-! ## 2. Invariance under quasi-isometries -/
 
@@ -156,9 +154,7 @@ theorem hasAddresses_of_quasiIsometric {k : ℕ} (hG : HasAddresses R G k) {H : 
       have h₂ : push (e ∘ f) (z : Chain R G) - push id (z : Chain R G) ∈ bounds R G s₁ k :=
         bounds_mono b₃ k (push_sub_push_mem_bounds hM0 (LipBy.comp hN0 heN hfN) hef hz)
       rw [push_id, ← push_push] at h₂
-      have h₃ := hφ.boundary (τ ⟨push f (z : Chain R G), cycles_mono hs k hz'⟩ - z) h₂
-      rw [map_sub, h₁, zero_sub, neg_eq_zero] at h₃
-      exact h₃
+      exact (address_eq hφ (τ ⟨push f (z : Chain R G), cycles_mono hs k hz'⟩) z h₂).symm.trans h₁
 
 end
 

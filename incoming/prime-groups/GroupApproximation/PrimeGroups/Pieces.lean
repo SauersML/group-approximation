@@ -137,9 +137,7 @@ theorem groupHasAddresses_of_piece {k : ℕ} (hH : GroupHasAddresses R H k)
     have h₂ : push (r ∘ i) (z : Chain R H) - push id (z : Chain R H) ∈ bounds R H s' k :=
       bounds_mono b₄ k (push_sub_push_mem_bounds hM0 (LipBy.comp hL0 hr' hi') hri' hz)
     rw [push_id, ← push_push] at h₂
-    have h₃ := hφ.boundary (τ ⟨push i (z : Chain R H), cycles_mono hs k hz'⟩ - z) h₂
-    rw [map_sub, h₁, zero_sub, neg_eq_zero] at h₃
-    exact h₃
+    exact (address_eq hφ (τ ⟨push i (z : Chain R H), cycles_mono hs k hz'⟩) z h₂).symm.trans h₁
 
 /-- **Addresses from a piece**, at all points.  The metric of `G` is left invariant. -/
 theorem hasAddresses_of_piece [IsIsometricSMul G G] {k : ℕ} (hH : GroupHasAddresses R H k)

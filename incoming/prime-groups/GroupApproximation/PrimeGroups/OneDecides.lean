@@ -290,6 +290,128 @@ theorem near_of_seen {k : ℕ} {s ρ M : ℝ} {A : Type*} [AddCommGroup A] {φ :
     have a₃ := dist_triangle_left (V g) g (V x')
     linarith
 
+/-- An address takes the same value on homologous cycles. -/
+theorem address_eq {k : ℕ} {s : ℝ} {A : Type*} [AddCommGroup A] {φ : cycles R G s k →+ A} {g : G}
+    {E : ℝ → ℝ} (hφ : IsAddress φ g E) (z z₁ : cycles R G s k)
+    (h : (z : Chain R G) - (z₁ : Chain R G) ∈ bounds R G s k) : φ z = φ z₁ := by
+  have h' : φ (z - z₁) = 0 := hφ.boundary (z - z₁) h
+  rwa [map_sub, sub_eq_zero] at h'
+
+/-- An address is additive on a cycle that is homologous to a sum of two. -/
+theorem address_add {k : ℕ} {s : ℝ} {A : Type*} [AddCommGroup A] {φ : cycles R G s k →+ A} {g : G}
+    {E : ℝ → ℝ} (hφ : IsAddress φ g E) (z z₁ z₂ : cycles R G s k)
+    (h : (z : Chain R G) - (z₁ : Chain R G) - (z₂ : Chain R G) ∈ bounds R G s k) :
+    φ z = φ z₁ + φ z₂ := by
+  have h' : φ (z - z₁ - z₂) = 0 := hφ.boundary (z - z₁ - z₂) h
+  rwa [map_sub, map_sub, sub_sub, sub_eq_zero] at h'
+
+section TwoArguments
+
+variable {X₁ : Type w} {X₂ : Type w'} [PseudoMetricSpace X₁] [PseudoMetricSpace X₂] {L : ℝ}
+  {u₁ : G → X₁} {u₂ : G → X₂} {F : X₁ × X₂ → G}
+
+theorem lipBy_left (hL : 0 ≤ L) (hF : LipBy L F) (hu₁ : LipBy L u₁) (p : X₂) :
+    LipBy (L * L + L) fun x ↦ F (u₁ x, p) :=
+  LipBy.comp (g := fun x ↦ (u₁ x, p)) hL hF (hu₁.prodMk (lipBy_const hL p))
+
+theorem lipBy_right (hL : 0 ≤ L) (hF : LipBy L F) (hu₂ : LipBy L u₂) (p : X₁) :
+    LipBy (L * L + L) fun x ↦ F (p, u₂ x) :=
+  LipBy.comp (g := fun x ↦ (p, u₂ x)) hL hF ((lipBy_const hL p).prodMk hu₂)
+
+theorem lipBy_both (hL : 0 ≤ L) (hF : LipBy L F) (hu₁ : LipBy L u₁) (hu₂ : LipBy L u₂) :
+    LipBy (L * L + L) fun x ↦ F (u₁ x, u₂ x) :=
+  LipBy.comp (g := fun x ↦ (u₁ x, u₂ x)) hL hF (hu₁.prodMk hu₂)
+
+theorem lipBy_pair (hL : 0 ≤ L) (hF : LipBy L F) (hu₁ : LipBy L u₁) (hu₂ : LipBy L u₂) :
+    LipBy (L * L + L) fun q : G × G ↦ F (u₁ q.1, u₂ q.2) := by
+  refine LipBy.comp (g := fun q : G × G ↦ (u₁ q.1, u₂ q.2)) hL hF fun q q' ↦ ?_
+  rw [Prod.dist_eq, Prod.dist_eq]
+  have a₁ := mul_le_mul_of_nonneg_left (le_max_left (dist q.1 q'.1) (dist q.2 q'.2)) hL
+  have a₂ := mul_le_mul_of_nonneg_left (le_max_right (dist q.1 q'.1) (dist q.2 q'.2)) hL
+  have a₃ := hu₁ q.1 q'.1
+  have a₄ := hu₂ q.2 q'.2
+  exact max_le (by linarith) (by linarith)
+
+/-- A small step of the second argument. -/
+theorem step_right {c : ℝ} (hL : 0 ≤ L) (hF : LipBy L F) (y : X₁) (p p' : X₂) (hp : dist p p' ≤ c) :
+    dist (F (y, p)) (F (y, p')) ≤ L * c + L := by
+  have a₁ : dist (y, p) (y, p') ≤ c := by
+    rw [Prod.dist_eq]
+    exact max_le ((dist_self y).le.trans (dist_nonneg.trans hp)) hp
+  have a₂ := mul_le_mul_of_nonneg_left a₁ hL
+  have a₃ := hF (y, p) (y, p')
+  linarith
+
+/-- A small step of the first argument. -/
+theorem step_left {c : ℝ} (hL : 0 ≤ L) (hF : LipBy L F) (y : X₂) (p p' : X₁) (hp : dist p p' ≤ c) :
+    dist (F (p, y)) (F (p', y)) ≤ L * c + L := by
+  have a₁ : dist (p, y) (p', y) ≤ c := by
+    rw [Prod.dist_eq]
+    exact max_le hp ((dist_self y).le.trans (dist_nonneg.trans hp))
+  have a₂ := mul_le_mul_of_nonneg_left a₁ hL
+  have a₃ := hF (p, y) (p', y)
+  linarith
+
+/-- **Together is one after the other**, wherever the other argument rests. -/
+theorem one_after_the_other {k : ℕ} {c t s₀ s : ℝ} (hL : 0 ≤ L) (h₁ : ConnBy X₁ c)
+    (h₂ : ConnBy X₂ c) (hu₁ : LipBy L u₁) (hu₂ : LipBy L u₂) (hF : LipBy L F)
+    (hFu : ∀ x, dist (F (u₁ x, u₂ x)) x ≤ L) {g : G} {z : Chain R G} (hz : z ∈ cycles R G s₀ k)
+    (ht : push (fun x ↦ (x, x)) z - push (fun x ↦ (g, x)) z - push (fun x ↦ (x, g)) z
+      ∈ bounds R (G × G) t k)
+    (hs2 : (L * L + L) * t + (L * L + L) ≤ s)
+    (hs3 : (L * L + L) * s₀ + (L * L + L) + 2 * L ≤ s)
+    (hs4 : (L * L + L) * s₀ + (L * L + L) + 2 * (L * c + L) ≤ s) (p₁ : X₁) (p₂ : X₂) :
+    z - push (fun x ↦ F (u₁ x, p₂)) z - push (fun x ↦ F (p₁, u₂ x)) z ∈ bounds R G s k := by
+  have hM0 : 0 ≤ L * L + L := add_nonneg (mul_nonneg hL hL) hL
+  have b₁ : push (fun x ↦ F (u₁ x, u₂ x)) z - z ∈ bounds R G s k := by
+    have h := push_sub_push_mem_bounds (g := id) hM0 (lipBy_both hL hF hu₁ hu₂) hFu hz
+    rw [push_id] at h
+    exact bounds_mono hs3 k h
+  have b₂ : push (fun x ↦ F (u₁ x, u₂ x)) z - push (fun x ↦ F (u₁ g, u₂ x)) z
+      - push (fun x ↦ F (u₁ x, u₂ g)) z ∈ bounds R G s k := by
+    have h := push_mem_bounds hM0 (lipBy_pair hL hF hu₁ hu₂) ht
+    rw [map_sub, map_sub, push_push, push_push, push_push] at h
+    exact bounds_mono hs2 k h
+  have b₃ : push (fun x ↦ F (u₁ x, u₂ g)) z - push (fun x ↦ F (u₁ x, p₂)) z ∈ bounds R G s k :=
+    bounds_mono hs4 k (path_homologous (V := fun p x ↦ F (u₁ x, p)) h₂ hM0
+      (lipBy_left hL hF hu₁) (fun p p' hp x ↦ step_right hL hF (u₁ x) p p' hp) hz (u₂ g) p₂)
+  have b₄ : push (fun x ↦ F (u₁ g, u₂ x)) z - push (fun x ↦ F (p₁, u₂ x)) z ∈ bounds R G s k :=
+    bounds_mono hs4 k (path_homologous (V := fun p x ↦ F (p, u₂ x)) h₁ hM0
+      (lipBy_right hL hF hu₂) (fun p p' hp x ↦ step_left hL hF (u₂ x) p p' hp) hz (u₁ g) p₁)
+  have h := Submodule.add_mem _ (Submodule.add_mem _ (Submodule.sub_mem _ b₂ b₁) b₃) b₄
+  have e : ∀ a b₁ b₂ c₁ c₂ : Chain R G,
+      a - b₁ - b₂ - (a - z) + (b₂ - c₁) + (b₁ - c₂) = z - c₁ - c₂ := by
+    intro a b₁ b₂ c₁ c₂
+    abel
+  rwa [e] at h
+
+/-- The main lemma at one point `g`, for an address near `g` and a cycle that it sees. -/
+theorem main_at_point {k : ℕ} {s₀ s ρ : ℝ} {E : ℝ → ℝ} {g : G} {A : Type*} [AddCommGroup A]
+    {φ : cycles R G s k →+ A} (hφ : IsAddress φ g E) {z : cycles R G s k}
+    (hz : (z : Chain R G) ∈ cycles R G s₀ k) (hρ : ∀ x ∈ verts (z : Chain R G), dist x g ≤ ρ)
+    (hne : φ z ≠ 0) (hL : 0 ≤ L) (hu₁ : LipBy L u₁) (hu₂ : LipBy L u₂) (hF : LipBy L F)
+    (hs : (L * L + L) * s₀ + (L * L + L) ≤ s)
+    (hsplit : ∀ p₁ p₂, (z : Chain R G) - push (fun x ↦ F (u₁ x, p₂)) (z : Chain R G)
+      - push (fun x ↦ F (p₁, u₂ x)) (z : Chain R G) ∈ bounds R G s k) {D : ℝ}
+    (hD : (L * L + L) * ρ + (L * L + L) + E ((L * L + L) * (2 * ρ) + (L * L + L)) ≤ D) :
+    (∀ p₂, dist (F (u₁ g, p₂)) g ≤ D) ∨ ∀ p₁, dist (F (p₁, u₂ g)) g ≤ D := by
+  have hM0 : 0 ≤ L * L + L := add_nonneg (mul_nonneg hL hL) hL
+  have hw : ∀ V : G → G, LipBy (L * L + L) V → push V (z : Chain R G) ∈ cycles R G s k :=
+    fun V hV ↦ cycles_mono hs k (push_mem_cycles hM0 hV hz)
+  -- a cycle that is seen is near `g`
+  have near : ∀ (V : G → G) (hV : LipBy (L * L + L) V), φ ⟨push V (z : Chain R G), hw V hV⟩ ≠ 0 →
+      dist (V g) g ≤ D := fun V hV hVne ↦ (near_of_seen hφ hM0 hρ hV (hw V hV) hVne).trans hD
+  by_cases H : ∀ p₂, φ ⟨push (fun x ↦ F (u₁ x, p₂)) (z : Chain R G),
+      hw _ (lipBy_left hL hF hu₁ p₂)⟩ ≠ 0
+  · exact Or.inl fun p₂ ↦ near _ (lipBy_left hL hF hu₁ p₂) (H p₂)
+  · obtain ⟨p₂, hp₂⟩ := not_forall.1 H
+    replace hp₂ := not_ne_iff.1 hp₂
+    refine Or.inr fun p₁ ↦ near _ (lipBy_right hL hF hu₂ p₁) fun h0 ↦ hne ?_
+    rw [address_add hφ z ⟨_, hw _ (lipBy_left hL hF hu₁ p₂)⟩ ⟨_, hw _ (lipBy_right hL hF hu₂ p₁)⟩
+      (hsplit p₁ p₂), hp₂, h0, add_zero]
+
+end TwoArguments
+
 theorem main_lemma {k : ℕ} (hG : HasAddresses R G k) {L : ℝ} (hL : 0 ≤ L) (c : ℝ) :
     ∃ D : ℝ, ∀ (X₁ : Type w) (X₂ : Type w') [PseudoMetricSpace X₁] [PseudoMetricSpace X₂],
       ConnBy X₁ c → ConnBy X₂ c → ∀ (u₁ : G → X₁) (u₂ : G → X₂) (F : X₁ × X₂ → G),
@@ -297,109 +419,27 @@ theorem main_lemma {k : ℕ} (hG : HasAddresses R G k) {L : ℝ} (hL : 0 ≤ L) 
           ∀ g, (∀ p₂, dist (F (u₁ g, p₂)) g ≤ D) ∨ ∀ p₁, dist (F (p₁, u₂ g)) g ≤ D := by
   obtain ⟨hk1, _, hk, s₀, hs₀⟩ := hG
   obtain ⟨t, ht⟩ := diag_mem_bounds hk1 hk s₀
-  obtain ⟨M, hM⟩ : ∃ M, M = L * L + L := ⟨_, rfl⟩
-  have hM0 : 0 ≤ M := by
-    rw [hM]
-    positivity
-  obtain ⟨s, hs⟩ : ∃ s, s = max (max s₀ (M * t + M))
-    (max (M * s₀ + M + 2 * L) (M * s₀ + M + 2 * (L * c + L))) := ⟨_, rfl⟩
+  obtain ⟨s, hs⟩ : ∃ s, s = max (max s₀ ((L * L + L) * t + (L * L + L)))
+    (max ((L * L + L) * s₀ + (L * L + L) + 2 * L)
+      ((L * L + L) * s₀ + (L * L + L) + 2 * (L * c + L))) := ⟨_, rfl⟩
   have hs1 : s₀ ≤ s := by
     rw [hs]
     exact (le_max_left _ _).trans (le_max_left _ _)
-  have hs2 : M * t + M ≤ s := by
+  have hs2 : (L * L + L) * t + (L * L + L) ≤ s := by
     rw [hs]
     exact (le_max_right _ _).trans (le_max_left _ _)
-  have hs3 : M * s₀ + M + 2 * L ≤ s := by
+  have hs3 : (L * L + L) * s₀ + (L * L + L) + 2 * L ≤ s := by
     rw [hs]
     exact (le_max_left _ _).trans (le_max_right _ _)
-  have hs4 : M * s₀ + M + 2 * (L * c + L) ≤ s := by
+  have hs4 : (L * L + L) * s₀ + (L * L + L) + 2 * (L * c + L) ≤ s := by
     rw [hs]
     exact (le_max_right _ _).trans (le_max_right _ _)
   obtain ⟨ρ, E, hE⟩ := hs₀ s hs1
-  refine ⟨M * ρ + M + E (M * (2 * ρ) + M), ?_⟩
+  refine ⟨(L * L + L) * ρ + (L * L + L) + E ((L * L + L) * (2 * ρ) + (L * L + L)), ?_⟩
   intro X₁ X₂ _ _ h₁ h₂ u₁ u₂ F hu₁ hu₂ hF hFu g
-  -- the maps where only one argument moves
-  have hV₁ : ∀ p, LipBy M fun x ↦ F (u₁ x, p) := fun p ↦ by
-    rw [hM]
-    exact LipBy.comp hL hF (hu₁.prodMk (lipBy_const hL p))
-  have hV₂ : ∀ p, LipBy M fun x ↦ F (p, u₂ x) := fun p ↦ by
-    rw [hM]
-    exact LipBy.comp hL hF ((lipBy_const hL p).prodMk hu₂)
-  have hW : LipBy M fun x ↦ F (u₁ x, u₂ x) := by
-    rw [hM]
-    exact LipBy.comp hL hF (hu₁.prodMk hu₂)
-  have hU : LipBy M fun q : G × G ↦ F (u₁ q.1, u₂ q.2) := by
-    rw [hM]
-    refine LipBy.comp (g := fun q : G × G ↦ (u₁ q.1, u₂ q.2)) hL hF fun q q' ↦ ?_
-    rw [Prod.dist_eq, Prod.dist_eq]
-    have a₁ := mul_le_mul_of_nonneg_left (le_max_left (dist q.1 q'.1) (dist q.2 q'.2)) hL
-    have a₂ := mul_le_mul_of_nonneg_left (le_max_right (dist q.1 q'.1) (dist q.2 q'.2)) hL
-    have a₃ := hu₁ q.1 q'.1
-    have a₄ := hu₂ q.2 q'.2
-    exact max_le (by linarith) (by linarith)
-  have hstep₁ : ∀ p p', dist p p' ≤ c → ∀ x, dist (F (u₁ x, p)) (F (u₁ x, p')) ≤ L * c + L := by
-    intro p p' hp x
-    have a₁ : dist (u₁ x, p) (u₁ x, p') ≤ c := by
-      rw [Prod.dist_eq]
-      exact max_le ((dist_self (u₁ x)).le.trans (dist_nonneg.trans hp)) hp
-    have a₂ := mul_le_mul_of_nonneg_left a₁ hL
-    have a₃ := hF (u₁ x, p) (u₁ x, p')
-    linarith
-  have hstep₂ : ∀ p p', dist p p' ≤ c → ∀ x, dist (F (p, u₂ x)) (F (p', u₂ x)) ≤ L * c + L := by
-    intro p p' hp x
-    have a₁ : dist (p, u₂ x) (p', u₂ x) ≤ c := by
-      rw [Prod.dist_eq]
-      exact max_le hp ((dist_self (u₂ x)).le.trans (dist_nonneg.trans hp))
-    have a₂ := mul_le_mul_of_nonneg_left a₁ hL
-    have a₃ := hF (p, u₂ x) (p', u₂ x)
-    linarith
-  -- together is one after the other, wherever the other argument rests
-  have claim : ∀ z ∈ cycles R G s₀ k, ∀ p₁ p₂,
-      z - push (fun x ↦ F (u₁ x, p₂)) z - push (fun x ↦ F (p₁, u₂ x)) z ∈ bounds R G s k := by
-    intro z hz p₁ p₂
-    have b₁ : push (fun x ↦ F (u₁ x, u₂ x)) z - z ∈ bounds R G s k := by
-      have h := push_sub_push_mem_bounds (g := id) hM0 hW hFu hz
-      rw [push_id] at h
-      exact bounds_mono hs3 k h
-    have b₂ : push (fun x ↦ F (u₁ x, u₂ x)) z - push (fun x ↦ F (u₁ g, u₂ x)) z
-        - push (fun x ↦ F (u₁ x, u₂ g)) z ∈ bounds R G s k := by
-      have h := push_mem_bounds hM0 hU (ht g z hz)
-      rw [map_sub, map_sub, push_push, push_push, push_push] at h
-      exact bounds_mono hs2 k h
-    have b₃ : push (fun x ↦ F (u₁ x, u₂ g)) z - push (fun x ↦ F (u₁ x, p₂)) z ∈ bounds R G s k :=
-      bounds_mono hs4 k
-        (path_homologous (V := fun p x ↦ F (u₁ x, p)) h₂ hM0 hV₁ hstep₁ hz (u₂ g) p₂)
-    have b₄ : push (fun x ↦ F (u₁ g, u₂ x)) z - push (fun x ↦ F (p₁, u₂ x)) z ∈ bounds R G s k :=
-      bounds_mono hs4 k
-        (path_homologous (V := fun p x ↦ F (p, u₂ x)) h₁ hM0 hV₂ hstep₂ hz (u₁ g) p₁)
-    have h := Submodule.add_mem _ (Submodule.add_mem _ (Submodule.sub_mem _ b₂ b₁) b₃) b₄
-    have e : push (fun x ↦ F (u₁ x, u₂ x)) z - push (fun x ↦ F (u₁ g, u₂ x)) z
-          - push (fun x ↦ F (u₁ x, u₂ g)) z - (push (fun x ↦ F (u₁ x, u₂ x)) z - z)
-          + (push (fun x ↦ F (u₁ x, u₂ g)) z - push (fun x ↦ F (u₁ x, p₂)) z)
-          + (push (fun x ↦ F (u₁ g, u₂ x)) z - push (fun x ↦ F (p₁, u₂ x)) z)
-        = z - push (fun x ↦ F (u₁ x, p₂)) z - push (fun x ↦ F (p₁, u₂ x)) z := by
-      abel
-    rwa [e] at h
-  -- the address
   obtain ⟨A, _, φ, z, hφ, hz, hρ, hne⟩ := hE g
-  have hw : ∀ V : G → G, LipBy M V → push V (z : Chain R G) ∈ cycles R G s k := fun V hV ↦
-    cycles_mono (by linarith) k (push_mem_cycles hM0 hV hz)
-  -- a cycle that is seen is near `g`
-  have near : ∀ (V : G → G) (hV : LipBy M V), φ ⟨push V (z : Chain R G), hw V hV⟩ ≠ 0 →
-      dist (V g) g ≤ M * ρ + M + E (M * (2 * ρ) + M) := fun V hV hVne ↦
-    near_of_seen hφ hM0 hρ hV (hw V hV) hVne
-  have sum : ∀ p₁ p₂, φ z = φ ⟨push (fun x ↦ F (u₁ x, p₂)) (z : Chain R G), hw _ (hV₁ p₂)⟩
-      + φ ⟨push (fun x ↦ F (p₁, u₂ x)) (z : Chain R G), hw _ (hV₂ p₁)⟩ := by
-    intro p₁ p₂
-    have h := hφ.boundary (z - ⟨push (fun x ↦ F (u₁ x, p₂)) (z : Chain R G), hw _ (hV₁ p₂)⟩
-      - ⟨push (fun x ↦ F (p₁, u₂ x)) (z : Chain R G), hw _ (hV₂ p₁)⟩) (claim z hz p₁ p₂)
-    rwa [map_sub, map_sub, sub_sub, sub_eq_zero] at h
-  by_cases H : ∀ p₂, φ ⟨push (fun x ↦ F (u₁ x, p₂)) (z : Chain R G), hw _ (hV₁ p₂)⟩ ≠ 0
-  · exact Or.inl fun p₂ ↦ near _ (hV₁ p₂) (H p₂)
-  · obtain ⟨p₂, hp₂⟩ := not_forall.1 H
-    rw [not_not] at hp₂
-    refine Or.inr fun p₁ ↦ near _ (hV₂ p₁) fun h0 ↦ hne ?_
-    rw [sum p₁ p₂, hp₂, h0, add_zero]
+  exact main_at_point hφ hz hρ hne hL hu₁ hu₂ hF (by linarith)
+    (one_after_the_other hL h₁ h₂ hu₁ hu₂ hF hFu hz (ht g z hz) hs2 hs3 hs4) le_rfl
 
 /-! ## 4. The two theorems -/
 
@@ -532,7 +572,7 @@ theorem onePersonDecides_uniform {k : ℕ} (hG : HasAddresses R G k) (n : ℕ) :
         have a₄ := mul_le_mul_of_nonneg_left haa hL0
         have a₅ := dist_triangle4 x (m (Fin.cons a (Function.update (fun _ ↦ y) (i a) x)))
           (m (Fin.cons a' (Function.update (fun _ ↦ y) (i a) x))) y
-        rw [dist_comm x] at a₅
+        rw [dist_comm x (m _)] at a₅
         change dist (m (Fin.cons a (Function.update (fun _ ↦ y) (i a) x)))
           (m (Fin.cons a' (Function.update (fun _ ↦ y) (i a) x))) ≤ L * dist a a' + L at a₃
         linarith
