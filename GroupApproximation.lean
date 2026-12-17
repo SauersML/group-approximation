@@ -5963,6 +5963,8 @@ import GroupApproximation.LochNess.HalfPlane.Peripheral
 import GroupApproximation.LochNess.HalfPlane.Punctured
 import GroupApproximation.LochNess.HalfPlane.Turn
 import GroupApproximation.LochNess.HalfPlane.TwistClasses
+import GroupApproximation.LochNess.HomExtend
+import GroupApproximation.LochNess.HomSurface
 import GroupApproximation.LochNess.Hopf
 import GroupApproximation.LochNess.IndexTwo
 import GroupApproximation.LochNess.Inner
@@ -5981,6 +5983,7 @@ import GroupApproximation.LochNess.Lines
 import GroupApproximation.LochNess.MainCover
 import GroupApproximation.LochNess.Malnormal
 import GroupApproximation.LochNess.Moebius
+import GroupApproximation.LochNess.Monster
 import GroupApproximation.LochNess.Moved
 import GroupApproximation.LochNess.Nested
 import GroupApproximation.LochNess.Patterns
@@ -5990,10 +5993,12 @@ import GroupApproximation.LochNess.Products
 import GroupApproximation.LochNess.ProjectionParity
 import GroupApproximation.LochNess.ProjectionStrong
 import GroupApproximation.LochNess.Projections
+import GroupApproximation.LochNess.Reading
 import GroupApproximation.LochNess.Rings
 import GroupApproximation.LochNess.Strip
 import GroupApproximation.LochNess.Surface
 import GroupApproximation.LochNess.SurfaceLines
+import GroupApproximation.LochNess.SwapQuotient
 import GroupApproximation.LochNess.Turn
 import GroupApproximation.LochNess.TwistCount
 import GroupApproximation.LochNess.TwistLift

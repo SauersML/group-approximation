@@ -3,9 +3,10 @@ import GroupApproximation.LochNess.EvenFree
 /-!
 # Homomorphisms on the group of even words
 
-Let `R` assign to every letter an element of a group `K`, with `R (inv i) = (R i)⁻¹`. If one letter is an
-involution, then `R` extends to a homomorphism from the group of even words to `K` (`exists_evenHom`):
-the word `i₁ ... i₂ₙ` goes to `R i₁ ... R i₂ₙ`.
+Let `R` assign to every letter an element of a group `K`, with `R (inv i) = (R i)⁻¹`. Suppose that
+one letter is an involution, that there are at least two other letters, and that some point lies
+outside all regions. Then `R` extends to a homomorphism from the group of even words to `K`
+(`exists_evenHom`): the word `i₁ ... i₂ₙ` goes to `R i₁ ... R i₂ₙ`.
 
 Words are lists of letters here (`mem_evenGroup_iff`).
 -/

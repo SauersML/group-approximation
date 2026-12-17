@@ -110,8 +110,8 @@ theorem exists_thin_strip [ContinuousConstSMul F P] [ProperlyDiscontinuousSMul F
     rw [h5, chart_zpow Ψ hw, chart_zpow Ψ hw] at h7
     exact absurd h7 (not_le.2 (max_lt hx hgx))
 
-/-- The image of a closed strip is compact. So a twist in this ring is the identity near every point
-outside it, and near the ends of `X`. -/
+/-- The image of a closed strip is compact. If `X` is Hausdorff, the image is closed too, so a twist
+in this ring is the identity near every point outside it, and near the ends of `X`. -/
 theorem isCompact_closedRing (hw : ∀ x, Ψ (w • x) = ((Ψ x).1 + 1, (Ψ x).2)) {a : P → X}
     (ha : Continuous a) (haw : ∀ (n : ℤ) (x : P), a (w ^ n • x) = a x) (c : ℝ) :
     IsCompact (a '' {x | |(Ψ x).2| ≤ c}) := by

@@ -8,8 +8,9 @@ import GroupApproximation.LochNess.ProjectionStrong
 (`IsRep`). `Cr x y` says that the axes of `x` and `y` cross.
 
 A `Family` is a set `W` of closed curves on the surface: each `w : W` is a class `rep w` of elements
-of `F`, closed under conjugation and inversion. No two elements of one class cross (the curve is
-simple), and any two different classes contain elements that cross. The group `G` acts on `W` by
+of `F`, closed under conjugation, and any two elements of a class are conjugate up to inversion.
+Different curves have disjoint classes. No two elements of one class cross (the curve is simple),
+and any two different classes contain elements that cross. The group `G` acts on `W` by
 automorphisms of `F` that keep crossing.
 
 `Family.weakSystem`: the largest twist number of representatives, plus one, is a projection system
@@ -133,7 +134,8 @@ variable {F : Type*} [Group F] {M : F → SpecialLinearGroup (Fin 2) ℤ}
 def Cr (M : F → SpecialLinearGroup (Fin 2) ℤ) (x y : F) : Prop :=
   Cross (toReal (M x)) (toReal (M y))
 
-/-- The number of translates of `z` under the powers of `x` that cross `w`. -/
+/-- The number of integers `i` for which the translate of `z` by `x ^ i` crosses `w`. It is `0` if
+there are infinitely many. -/
 def tw (M : F → SpecialLinearGroup (Fin 2) ℤ) (x z w : F) : ℕ :=
   {i : ℤ | Cr M (x ^ i * z * (x ^ i)⁻¹) w}.ncard
 

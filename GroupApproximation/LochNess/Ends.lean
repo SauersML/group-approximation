@@ -194,8 +194,8 @@ theorem pos_smul [ContinuousConstSMul F P] {C : Set P} (hC : IsPreconnected C) {
   rintro _ ⟨z, hz, rfl⟩
   exact abs_pos.1 (h0 z hz)
 
-/-- **3a.** If no power of `g` is a power of the generator, only finitely many powers of `g` carry a
-compact set to a point near the line. -/
+/-- **3a.** If no nonzero power of `g` is a power of the generator, only finitely many powers of `g`
+carry some point of a given compact set into a given strip around the line. -/
 theorem finite_near [ProperlyDiscontinuousSMul F P] {g : F}
     (hg : ∀ i j : ℤ, g ^ i = l.gen ^ j → i = 0) {K : Set P} (hK : IsCompact K) (c : ℝ) :
     {i : ℤ | ∃ x ∈ K, |l.height (g ^ i • x)| ≤ c}.Finite := by
@@ -448,7 +448,7 @@ theorem exists_height_le {l m : Line F P} (h : m.gen ∈ Subgroup.zpowers l.gen)
   have h1 := hc _ hn
   rwa [l.height_of_mem (Subgroup.zpow_mem _ h n), Real.norm_eq_abs] at h1
 
-/-- The half-plane far above `l` lies on one side of `m`. -/
+/-- If `m` stays in a strip around `l`, the half-plane above this strip lies on one side of `m`. -/
 theorem far_side {l m : Line F P} {c : ℝ} (hc : ∀ x, m.height x = 0 → |l.height x| ≤ c) :
     (∀ x, c < l.height x → 0 < m.height x) ∨ ∀ x, c < l.height x → m.height x < 0 := by
   have hC : IsPreconnected (l.chart.symm '' (univ ×ˢ Ioi c)) :=

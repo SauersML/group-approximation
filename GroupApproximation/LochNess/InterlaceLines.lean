@@ -8,7 +8,8 @@ import GroupApproximation.LochNess.InterlaceSystem
 # A line crosses an element if and only if the axes of the matrices cross
 
 Every element of `surfaceGroup` has an integral matrix (`mat`), after the shift by `1 / 2`, and this
-matrix is unique up to sign (`isRep_mat`).
+matrix is unique up to sign (`rep_sign`). The matrices are a faithful representation up to sign
+(`isRep_mat`).
 
 `crosses_iff_cr`: let `l` be a line with the generator `w`, and let `g` have no power in common with
 `w`. Then `l` crosses `g` if and only if `0 < det (W * G - G * W)` for the matrices `W` and `G`.
@@ -215,7 +216,7 @@ theorem acts_mat (γ : surfaceGroup) : Acts γ.1 (amat γ) := by
 
 theorem tr_amat (γ : surfaceGroup) : tr (amat γ) = tr (toReal (mat γ)) := tr_conj _ _
 
-/-- The trace is twice an odd number. -/
+/-- The square of the trace is at least 4, because the trace is twice an odd number. -/
 theorem four_le_tr (γ : surfaceGroup) : 4 ≤ tr (toReal (mat γ)) ^ 2 := by
   obtain ⟨k, hk⟩ := γ.2
   obtain ⟨r, t, s, q, hm⟩ := entries_of_word hk
@@ -712,7 +713,8 @@ theorem amat_lower_ne_zero {γ : surfaceGroup} (h : 4 < tr (toReal (mat γ)) ^ 2
   rw [h1]
   exact lower_ne_zero h
 
-/-- **A line crosses an element if and only if the axes of the matrices cross.** -/
+/-- **A line crosses an element if and only if the axes of the matrices cross**, if the element and
+the generator of the line have no common power (`Indep`). -/
 theorem crosses_iff_cr (l : Line surfaceGroup Plane) {g : surfaceGroup} (hg : Indep g l.gen) :
     l.Crosses g ↔ Cr mat l.gen g := by
   have hl1 : l.gen.1 ≠ 1 := val_ne_one_of_indep hg.symm

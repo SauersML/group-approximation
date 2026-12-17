@@ -10,7 +10,8 @@ trace zero that fixes it. Then a Moebius map acts by conjugation (`Acts`), and t
 
 `ends_iff_cross`: along the orbit `γ ^ n z` of a hyperbolic map the function `hgt M` has different
 signs for `n → ∞` and `n → -∞` if and only if `0 < det (N * M - M * N)`, where `N` is the matrix of
-`γ`. This connects the topological notion of crossing with the algebraic one.
+`γ`, if the orbits go away from the axis of `M` (`far`, `far'`). This connects the topological
+notion of crossing with the algebraic one.
 -/
 
 noncomputable section

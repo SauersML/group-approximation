@@ -17,8 +17,9 @@ fixed point `rt Z`, conjugation by `X` multiplies both by `K`, and `Z` crosses `
 * `twistNo_triangle`: the triangle inequality with error 1.
 * `twistNo_comm`: the twist number is symmetric.
 * `twistNo_le_one`: the inequality of Behrstock, for an `X` whose translates do not cross.
-* `trace_le_of_five_le`: if the twist number is at least 5, the trace of `X` is at most the trace of
-  `Z` or of `W`. This is used for integral matrices, where a positive determinant is at least 1.
+* `trace_le_of_five_le`: if the twist number is at least 5, and `det (X * Z - Z * X)` and
+  `det (X * W - W * X)` are at least 1, then `tr X ^ 2` is at most `tr Z ^ 2` or `tr W ^ 2`. This is
+  used for integral matrices, where a positive determinant is at least 1.
 -/
 
 noncomputable section
@@ -222,7 +223,8 @@ theorem Cross.four_lt {X Z : SpecialLinearGroup (Fin 2) ℝ} (h : Cross X Z) : 4
 
 /-! ### The twist number -/
 
-/-- The number of translates of `Z` under the powers of `X` that cross `W`. -/
+/-- The number of integers `i` for which the translate of `Z` by `X ^ i` crosses `W`. It is `0` if
+there are infinitely many. -/
 def twistNo (X Z W : SpecialLinearGroup (Fin 2) ℝ) : ℕ :=
   {i : ℤ | Cross (X ^ i * Z * (X ^ i)⁻¹) W}.ncard
 
@@ -298,7 +300,8 @@ theorem twistNo_le_one {Z W : SpecialLinearGroup (Fin 2) ℝ} (h1 : Cross X Z) (
   refine ncard_between_le (m := -1) ?_ ?_ ?_ ?_ <;> push_cast <;>
     linarith [h9.1, h9.2, h10.1, h10.2]
 
-/-- A large twist number bounds the trace of `X`. -/
+/-- A large twist number bounds the square of the trace of `X`, if the two determinants of
+commutators are at least 1. -/
 theorem trace_le_of_five_le {Z W : SpecialLinearGroup (Fin 2) ℝ} (hZ : Cross X Z) (hW : Cross X W)
     (hZ' : 1 ≤ comDet X.1 Z.1) (hW' : 1 ≤ comDet X.1 W.1) (h : 5 ≤ twistNo X Z W) :
     tr X ^ 2 ≤ tr Z ^ 2 ∨ tr X ^ 2 ≤ tr W ^ 2 := by

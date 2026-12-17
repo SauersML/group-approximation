@@ -4,9 +4,9 @@ import GroupApproximation.LochNess.HalfPlane.Classes
 /-!
 # Different classes of circles of the same level cross
 
-`exists_crosses`: let `h` be a homeomorphism of the surface that fixes the point `(0, 0)` and moves the class
-of the `n`-th circle, and let `φ` be the automorphism of a lift of `h`. Then some conjugate of the image of
-`circleGen n` under `φ` crosses the line of the `n`-th circle.
+`exists_crosses`: let `n ≥ 1`, let `h` be a homeomorphism of the surface that fixes the point `(0, 0)` and
+moves the class of the `n`-th circle, and let `φ` be the automorphism of a lift of `h`. Then some conjugate
+of the image of `circleGen n` under `φ` crosses the line of the `n`-th circle.
 -/
 
 namespace GroupApproximation.LochNess.HalfPlane

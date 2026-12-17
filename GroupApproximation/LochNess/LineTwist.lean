@@ -9,10 +9,12 @@ import GroupApproximation.LochNess.TwistLift
 `l` is a line in `P` with a strip of height `ε`. The image of the line is a circle on the
 surface.
 
-`exists_twist_of_line` gives a homeomorphism `T` of the whole surface that preserves the
-orientation, fixes `(0, 0)` and is the identity outside the image of the closed strip of height
-`c`, and a lift `k` of `T` to `P` that is the identity below the line and the generator of the
-line above it. It is the twist that `TwistCount.lean` speaks about.
+`exists_twist_of_line`: let the strip of height `ε` meet its translates only by powers of the
+generator of `l`, and let `0 < c < ε`. Then there is a homeomorphism `T` of the whole surface that
+preserves the orientation, fixes `(0, 0)` and is the identity outside the image of the closed strip
+of height `c`. It has a lift `k` to `P` that in the strip of height `ε` is `(t, r) ↦ (t + θ r, r)`,
+with `θ = 0` at height `-c` and `θ = 1` at height `c`. So `k` is the identity at height `-c` and the
+generator at height `c`. `T` is the twist that `TwistCount.lean` speaks about.
 -/
 
 noncomputable section

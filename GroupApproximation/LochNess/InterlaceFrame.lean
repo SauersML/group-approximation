@@ -109,11 +109,11 @@ theorem cross_dg {l : ℝˣ} (hl : 1 < (l : ℝ) ^ 2) {Z : SpecialLinearGroup (F
 
 /-! ### Fixed points -/
 
-/-- The negative fixed point is `-lf M`. -/
+/-- The negative fixed point is `-lf M`, if `0 < M 0 1 * M 1 0`. -/
 def lf (M : Matrix (Fin 2) (Fin 2) ℝ) : ℝ :=
   √(((M 0 0 - M 1 1) / (2 * M 1 0)) ^ 2 + M 0 1 / M 1 0) - (M 0 0 - M 1 1) / (2 * M 1 0)
 
-/-- The positive fixed point is `rt M`. -/
+/-- The positive fixed point is `rt M`, if `0 < M 0 1 * M 1 0`. -/
 def rt (M : Matrix (Fin 2) (Fin 2) ℝ) : ℝ :=
   √(((M 0 0 - M 1 1) / (2 * M 1 0)) ^ 2 + M 0 1 / M 1 0) + (M 0 0 - M 1 1) / (2 * M 1 0)
 

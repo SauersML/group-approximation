@@ -3,9 +3,10 @@ import GroupApproximation.LochNess.EvenWords
 /-!
 # The group of even words is free
 
-Suppose that one letter `o` is an involution. Then the elements `g o * g i`, for the other letters `i`,
-are a basis of the group of even words. They play ping-pong with the regions `H i`, `i ≠ o`, and the
-images of these regions under `g o`, which lie in `H o`.
+Suppose that one letter `o` is an involution. Suppose also that there are at least two other letters
+and that some point lies outside all regions. Then the elements `g o * g i`, for the other letters
+`i`, are a basis of the group of even words. They play ping-pong with the regions `H i`, `i ≠ o`, and
+the images of these regions under `g o`, which lie in `H o`.
 -/
 
 namespace GroupApproximation.LochNess.PingPong

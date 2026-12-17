@@ -11,9 +11,10 @@ import Mathlib.Topology.LocallyConstant.Basic
 /-!
 # The Loch Ness monster surface and its mapping class group
 
-* `Surface`: the points `(z, w)` of `ℂ × ℂ` with `w ^ 2 = sin (π z)`. It is connected, has one end
-  and infinite genus, so by the classification of surfaces it is the Loch Ness monster surface. The
-  classification is used for the name only.
+* `Surface`: the points `(z, w)` of `ℂ × ℂ` with `w ^ 2 = sin (π z)`. This file proves that it is a
+  connected surface; `Monster.lean` proves that it is orientable and has one end and infinite genus.
+  So it is the Loch Ness monster surface by the classification of surfaces, which is quoted and not
+  proved in Lean. The theorems are about the set of these points.
 * `coord x`: a holomorphic coordinate near `x`. It is `z` if `w ≠ 0` at `x`, and `w` if `w = 0` at
   `x`.
 * `KeepsWinding f x`: `f` keeps the winding numbers of all small closed curves around `x`.

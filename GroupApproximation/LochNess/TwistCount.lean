@@ -9,6 +9,7 @@ of a circle. `T` is a twist about this circle, and `k` is a lift of `T` to `P`. 
 `l` it is `(t, r) ↦ (t + θ r, r)`, where `θ` is the integer `j₀` below and the integer `j₁` above.
 
 `IsTwistLift.crosses_translate`: let the line `x` cross `l`, and let `w` be the generator of `l`.
+Let the group of `l` be malnormal: only its own elements conjugate a nonzero power of `w` into it.
 The lift `k` carries the ends of `x` to the ends of an element `x'` of `F`. Then `x'` crosses the
 line `w ^ i x` for every `i` strictly between `j₀` and `j₁`. So a high power of a twist is far from
 the identity, if one counts how many of the lines `w ^ i x` cross `x'`.
@@ -68,8 +69,9 @@ theorem indep_of_points {r : Line F P} {b : F} {z : P}
   rw [← zpow_natCast, inv_zpow', hm, ← mul_neg, h1] at h3
   exact lt_asymm h2 h3
 
-/-- Let the translate `r` of `l` lie below the translate `q`. If the strips of height `ε` are
-disjoint, then the whole strip around `q` has height at most `-ε` over `r`. -/
+/-- Let `q` and `r` be different translates of `l`, and let `q` lie below `r`, as seen from `r`. If
+the strips of height `ε` are disjoint, then the whole strip around `q` has height at most `-ε` over
+`r`. -/
 theorem far_of_strip {l q r : Line F P} {ε : ℝ} (hd : ∀ (g : F) (x : P), |l.height x| < ε →
       |l.height (g • x)| < ε → g ∈ Subgroup.zpowers l.gen) (hε : 0 < ε) {g h : F}
     (hq : l.IsTranslate q g) (hr : l.IsTranslate r h) (hn : h⁻¹ * g ∉ Subgroup.zpowers l.gen)
@@ -379,7 +381,8 @@ theorem pow_of_smul {k : P ≃ₜ P} {g g' : F} (h : ∀ y, k (g • y) = g' •
   | zero => rw [pow_zero, pow_zero, one_smul, one_smul]
   | succ n ih => rw [pow_succ', mul_smul, h, ih, ← mul_smul, ← pow_succ']
 
-/-- Both ends: the line `w ^ j₁ x` is above `w ^ i x`, and `w ^ j₀ x` below it. -/
+/-- Both ends: if the line `w ^ j₁ x` is above `w ^ i x`, and `w ^ j₀ x` below it, then `w ^ i x`
+crosses `x'`. -/
 theorem crosses_aux (H : IsTwistLift p l ε c θ T k j₀ j₁) (hp : IsQuotientCoveringMap p F)
     {x : Line F P} (h1 : l.Above x.gen) (h2 : l.Below x.gen⁻¹)
     (hm : ∀ g : F, g ∉ Subgroup.zpowers l.gen → ∀ j : ℤ, j ≠ 0 →

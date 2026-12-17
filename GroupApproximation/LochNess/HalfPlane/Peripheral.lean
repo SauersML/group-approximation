@@ -17,8 +17,8 @@ The punctured neighbourhoods of the point come from the horoball at the cusp `0`
 
 A lift carries such a connected set into one translate of the horoball, and only the powers of `loop` carry a
 point of the horoball to a point of the horoball. So the image of `loop` is conjugate to a power of `loop`
-(`exists_conj_loop`). The same holds for the inverse, and `loop` has infinite order in the abelian quotients
-of the group. So the power is `1` or `-1`.
+(`exists_conj_loop`). The same holds for the inverse, and some homomorphism to the integers maps `loop` to
+`2` (`exists_hom_loop`). So the exponent is `1` or `-1`.
 -/
 
 open Topology
@@ -199,7 +199,7 @@ theorem arcPt_mem_piece {Y : ℝ} (hY : 0 < Y) (hY2 : 2 ≤ Y) {s : ℝ} (h1 : -
     change 0 ≤ ((arcPt hY s).1.1 - 0) * ((arcPt hY s).1.1 - 1 / 2) + (arcPt hY s).1.2 ^ 2
     linarith
 
-/-- The parabolic letter carries the left end of the arc to its right end. -/
+/-- The parabolic letter carries the end `s = -2` of the arc to the end `s = 2`. -/
 theorem par_arcPt {Y : ℝ} (hY : 0 < Y) : letterMap .par (arcPt hY (-2)) = arcPt hY 2 := by
   obtain ⟨q, -, q1, eu, ev⟩ := arcPt_spec hY (-2)
   have h : side Letter.par.inv.lo Letter.par.inv.hi (arcPt hY (-2)) = 0 := by

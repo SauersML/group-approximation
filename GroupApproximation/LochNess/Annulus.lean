@@ -11,9 +11,9 @@ A lift of a circle to `P` is given by a chart `Ψ` of the whole plane that makes
 its translates only by powers of `w`, then its image in `X` is a ring:
 
 `exists_annulusChart` gives the chart `e` of this image with `e (a x) = exp (r + 2 π i t)` for
-`Ψ x = (t, r)`. It is the chart that `exists_twist` needs, so there is a Dehn twist about the
-circle. `turn_in_strip` says what this twist does upstairs: `(t, r) ↦ (t + θ / 2 π, r)`, if it turns
-the circle at height `r` by the angle `θ`.
+`Ψ x = (t, r)`. It is the chart that `exists_turn` in `Turn.lean` needs, so there is a Dehn twist
+about the circle. `turn_in_strip` says what this twist does upstairs: `(t, r) ↦ (t + θ / 2 π, r)`,
+if it turns the circle at height `r` by the angle `θ`.
 -/
 
 noncomputable section

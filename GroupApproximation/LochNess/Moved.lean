@@ -7,8 +7,9 @@ import GroupApproximation.LochNess.SurfaceLines
 # The twist about the bridge moves the circle
 
 * `Line.not_crosses_conj`: a line does not cross its own translates.
-* `HalfPlane.pow_smul_baseClass_ne`: let `T` be a twist about the circle below `l`, and let the
-  line `x` cross `l`. For `2 ≤ n` the power `T ^ n` moves the class of the circle below `x`.
+* `HalfPlane.pow_smul_baseClass_ne`: let `T` be a twist about the circle below `l`, let the group of
+  `l` be malnormal, and let the line `x` cross `l`. For `2 ≤ n` the power `T ^ n` moves the class of
+  the circle below `x`.
 * `PingPong.bridge_malnormal`: the group of a bridge is malnormal.
 * `HalfPlane.bridge_moves`: for `2 ≤ n` the `n`-th power of the twist about the bridge moves the
   class of the circle of the same level.
@@ -132,7 +133,9 @@ open PingPong
 variable {Γ : Subgroup (Surface ≃ₜ Surface)} {T : Surface ≃ₜ Surface} {h : T basePoint = basePoint}
   {ε c : ℝ} {θ : ℝ → ℝ} {k : Plane ≃ₜ Plane}
 
-/-- **A power of a twist moves the circles that cross.** -/
+/-- **A power `T ^ n` of a twist, with `2 ≤ n`, moves the circles that cross.** The hypothesis `hm`
+says that the group of `l` is malnormal: only its own elements conjugate a nonzero power of its
+generator into it. -/
 theorem pow_smul_baseClass_ne {l x : Line surfaceGroup Plane} (hx : l.Crosses x.gen)
     (hlx : Indep l.gen x.gen) (hm : ∀ g : surfaceGroup, g ∉ Subgroup.zpowers l.gen → ∀ j : ℤ,
       j ≠ 0 → g⁻¹ * l.gen ^ j * g ∉ Subgroup.zpowers l.gen)

@@ -133,7 +133,8 @@ theorem exists_product (hc : ∀ n, IsClosed (R n)) (hd : Pairwise fun m n => Di
 
 variable {Γ : Subgroup (X ≃ₜ X)} {p : X}
 
-/-- Infinite products in `fixing Γ p`. -/
+/-- Infinite products in `fixing Γ p`. Let `Γ` be given by a local condition, and let `f n` be the
+identity outside `R n`. Then some element of `fixing Γ p` agrees on every `R n` with `f n`. -/
 theorem exists_product_fixing (hΓ : IsLocal Γ) (hc : ∀ n, IsClosed (R n))
     (hd : Pairwise fun m n => Disjoint (R m) (R n)) (hl : LocallyFinite R) (f : ℕ → fixing Γ p)
     (hf : ∀ n, toHomeo (f n) ∈ supportedIn (R n)) :
@@ -152,7 +153,8 @@ theorem exists_product_fixing (hΓ : IsLocal Γ) (hc : ∀ n, IsClosed (R n))
     · exact h2 p fun n hn => hp ⟨n, hn⟩
   exact ⟨⟨⟨F, hF⟩, hFp⟩, h1⟩
 
-/-- Infinite products of products of `a n` and `b n`, which are the identity outside `R n`. -/
+/-- Infinite products of products of `a n` and `b n`, which are the identity outside `R n`, if `Γ`
+is given by a local condition. -/
 theorem exists_product_closure (hΓ : IsLocal Γ) (hc : ∀ n, IsClosed (R n))
     (hd : Pairwise fun m n => Disjoint (R m) (R n)) (hl : LocallyFinite R)
     {a b : ℕ → fixing Γ p} (ha : ∀ n, toHomeo (a n) ∈ supportedIn (R n))
@@ -168,7 +170,8 @@ theorem exists_product_closure (hΓ : IsLocal Γ) (hc : ∀ n, IsClosed (R n))
     · exact hb n
   exact h1 (hf n)
 
-/-- The assumption `hprod` of the abstract theorem, for the classes of circles `c n` in `R n`. -/
+/-- The assumption `hprod` of the abstract theorem, for the classes of circles `c n` in `R n`, if
+`Γ` is given by a local condition. -/
 theorem exists_product_of_closure (hΓ : IsLocal Γ) (hc : ∀ n, IsClosed (R n))
     (hd : Pairwise fun m n => Disjoint (R m) (R n)) (hl : LocallyFinite R) {c : ℕ → Set X}
     (hcR : ∀ n, c n ⊆ R n) {a b : ℕ → fixing Γ p} (ha : ∀ n, toHomeo (a n) ∈ supportedIn (R n))

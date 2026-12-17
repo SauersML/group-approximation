@@ -3,8 +3,9 @@ import GroupApproximation.LochNess.PingPong
 /-!
 # Words with an even number of letters
 
-For letters that play ping-pong, the parity of the number of letters depends only on the group element.
-The elements with an even number of letters form the subgroup `evenGroup`.
+For letters that play ping-pong, the parity of the number of letters depends only on the group
+element. Here we suppose that some point lies outside all regions. The elements with an even number
+of letters form the subgroup `evenGroup`.
 
 * `even_of_word_one`: if a product of `n` letters is `1`, then `n` is even.
 * `exists_zpow_of_mem`: if `γ` has an odd number of letters, then the powers of `γ` in `evenGroup` are the

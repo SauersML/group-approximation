@@ -5,9 +5,9 @@ import GroupApproximation.LochNess.LineTwist
 
 * `exists_twist_off`: if the circle below a line does not meet the compact set `K`, then there
   is a twist about this circle, with its lift, in a compact band that does not meet `K`.
-* `exists_disjoint_bands`: if for every compact set `K` and all large `n` there is a compact set
-  with the property `Q n` that does not meet `K`, then there are such sets for infinitely many
-  `n` that are pairwise disjoint and locally finite.
+* `exists_disjoint_bands`: let the space be locally compact and σ-compact. If for every compact set
+  `K` and all large `n` there is a compact set with the property `Q n` that does not meet `K`, then
+  there are such sets for infinitely many `n` that are pairwise disjoint and locally finite.
 -/
 
 noncomputable section
@@ -22,7 +22,8 @@ section Twist
 
 variable {F P : Type*} [TopologicalSpace P] [Group F] [MulAction F P]
 
-/-- There is a twist about the circle below `l`, with its lift, that is the identity outside `B`. -/
+/-- There is a twist about the circle below `l`, with its lift, that preserves the orientation,
+fixes `(0, 0)` and is the identity outside `B`. -/
 def HasTwist (p : P → {x : Surface // x ≠ basePoint}) (l : Line F P) (B : Set Surface) : Prop :=
   ∃ (T : Surface ≃ₜ Surface) (h : T basePoint = basePoint) (ε c : ℝ) (θ : ℝ → ℝ) (k : P ≃ₜ P),
     T ∈ orientationPreserving ∧ T ∈ supportedIn B ∧
@@ -66,7 +67,7 @@ end Twist
 
 /-! ### All bands -/
 
-/-- **Disjoint bands.** -/
+/-- **Disjoint bands**, in a σ-compact space in which every point has a compact neighbourhood. -/
 theorem exists_disjoint_bands {X : Type*} [TopologicalSpace X] [WeaklyLocallyCompactSpace X]
     [SigmaCompactSpace X] {Q : ℕ → Set X → Prop} (h : ∀ K : Set X, IsCompact K →
       ∀ᶠ n in atTop, ∃ B : Set X, IsCompact B ∧ Disjoint B K ∧ Q n B) :

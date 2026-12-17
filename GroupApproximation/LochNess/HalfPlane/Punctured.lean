@@ -6,9 +6,9 @@ import GroupApproximation.LochNess.HalfPlane.Glue
 /-!
 # The surface without the point `(0, 0)` as a quotient of the half-plane
 
-The letters of `Moebius.lean` are the half turns around `j + i / 2` for `j ≠ 0`, and a parabolic map that
-fixes the cusp `0`. The products of an even number of letters form `surfaceGroup`. Here we show that the
-half-plane modulo `surfaceGroup` is the surface `w ^ 2 = sin (π z)` without the point `(0, 0)`.
+The letters of `Moebius.lean` are the half turns around `j + i / 2` for `j ≠ 0`, a parabolic map that fixes
+the cusp `0`, and its inverse. The products of an even number of letters form `surfaceGroup`. Here we show
+that the half-plane modulo `surfaceGroup` is the surface `w ^ 2 = sin (π z)` without the point `(0, 0)`.
 
 `piece` is the part of the half-plane outside all half-discs of the letters. The map `lift` moves the points
 over `[-1/2, 1/2]` up, so that the two small half circles over `[-1/2, 0]` and `[0, 1/2]` go to the half
@@ -112,7 +112,7 @@ theorem exists_height (i : Letter) (z : Plane) : ∃ κ : ℝ, 0 < κ ∧
     change (parabolic⁻¹ z).1.2 * (16 * ((z.1.1 - -1 / 2) * (z.1.1 - 0) + z.1.2 ^ 2) + 1) = z.1.2
     linear_combination h1
 
-/-- On its half circle a letter is the reflection in the vertical line over its number. -/
+/-- On the half circle of its inverse a letter is the reflection in the vertical line over its number. -/
 theorem letter_reflect {i : Letter} {z : Plane} (h : side i.inv.lo i.inv.hi z = 0) :
     (letterMap i z).1.1 = 2 * cen i - z.1.1 ∧ (letterMap i z).1.2 = z.1.2 := by
   constructor
@@ -169,8 +169,9 @@ theorem redLen_side {i : Letter} {m : ℕ} {γ : Plane ≃ₜ Plane} (h : RedLen
       (side_letter i (γ d)).2 (not_le.1 fun h2 => hij (letter_eq_of_mem (ih.1 d hd) h2))
     exact ⟨fun d hd => (h1 d hd).le, Or.inr h1⟩
 
-/-- A word that carries a point of `piece` to a point of `piece` acts on it like `1` or like one letter
-around whose half circle the point lies, and the parity of the word is the expected one. -/
+/-- A word that carries a point of `piece` to a point of `piece` acts on it like `1`, and then the number of
+letters is even, or like one letter `i`, and then the point lies on the half circle of `i.inv` and the number
+is odd. -/
 theorem word_cases {n : ℕ} {γ : Plane ≃ₜ Plane} (h : Word letters n γ) {d d' : Plane}
     (hd : d ∈ piece) (hd' : d' ∈ piece) (e : γ d = d') :
     (d' = d ∧ Even n) ∨
@@ -214,7 +215,7 @@ theorem normSq_row (c d : ℤ) (z : Plane) : Complex.normSq ((c : ℂ) * (shift'
     Complex.intCast_im, UpperHalfPlane.coe_re, UpperHalfPlane.coe_im, shift'_re, shift'_im]
   ring
 
-/-- Take a word that makes the height maximal. -/
+/-- Some word carries `z` into `piece`: take a word that makes the height maximal. -/
 theorem exists_word_mem_piece (z : Plane) :
     ∃ n, ∃ γ : Plane ≃ₜ Plane, Word letters n γ ∧ γ z ∈ piece := by
   let A : Set (Fin 2 → ℤ) := {q | ∃ n, ∃ γ : Plane ≃ₜ Plane, ∃ a b : ℤ, Word letters n γ ∧
@@ -387,7 +388,7 @@ theorem continuous_extra : Continuous extra := by
   exact continuous_const.max
     ((continuous_const.sub (continuous_const.mul continuous_abs)).div_const 4)
 
-/-- The map from `piece` to `Dom`. -/
+/-- The map that carries `piece` into `Dom`, defined on the whole half-plane. -/
 def lift (z : Plane) : ℍ :=
   ⟨⟨z.1.1 + 1 / 2, √(z.1.2 ^ 2 + extra z.1.1)⟩,
     Real.sqrt_pos.mpr (add_pos_of_pos_of_nonneg (pow_pos z.2 2) (extra_nonneg _))⟩
@@ -442,7 +443,7 @@ theorem half_le_abs {j : ℤ} (hj : j ≠ 0) {u : ℝ} (h1 : (j : ℝ) - 1 / 2 <
     have h3 : (1 : ℝ) ≤ j := by exact_mod_cast (by omega : 1 ≤ j)
     linarith
 
-/-- `lift` carries exactly the points of `piece` to points of `Dom`. -/
+/-- `lift` carries the points of `piece` to points of `Dom`. The converse is `mem_piece_of_lift`. -/
 theorem lift_mem_dom {z : Plane} (hz : z ∈ piece) : lift z ∈ Dom := by
   intro n
   rw [nsq_lift]
@@ -495,7 +496,7 @@ theorem mem_piece_of_lift {z : Plane} (hz : lift z ∈ Dom) : z ∈ piece := by
       have := le_abs_self z.1.1
       linarith
 
-/-- On its half circle a letter becomes the half turn with the same number. -/
+/-- On the half circle of its inverse a letter becomes, after `lift`, the half turn with the same number. -/
 theorem lift_letter {i : Letter} {z : Plane} (h : side i.inv.lo i.inv.hi z = 0) :
     nsq (cen i) (lift z) = 1 / 4 ∧ lift (letterMap i z) = turn (cen i) • lift z := by
   obtain ⟨b1, b2⟩ := side_bounds i.inv.lo_le_hi h.le
@@ -634,7 +635,7 @@ def pairs : Subgroup ((Plane ≃ₜ Plane) × (PuncturedSurface ≃ₜ Punctured
 /-- The action of the pairs on the half-plane. -/
 def onPlane : pairs →* (Plane ≃ₜ Plane) := (MonoidHom.fst _ _).comp pairs.subtype
 
-/-- The action of the pairs on the surface. -/
+/-- The action of the pairs on the surface without the point. -/
 def onSurface : pairs →* (PuncturedSurface ≃ₜ PuncturedSurface) :=
   (MonoidHom.snd _ _).comp pairs.subtype
 
@@ -710,7 +711,7 @@ theorem pieceMap_letter {i : Letter} {d d' : piece} (h : side i.inv.lo i.inv.hi 
   have h3 : lift d'.1 = turn (cen i) • lift d.1 := (congrArg lift h').trans h2
   exact Subtype.ext (base_turn (d := toDom d) (d' := toDom d') h1 h3)
 
-/-- `pieceMap` respects all words. -/
+/-- `piece` and `pieceMap` satisfy the conditions of `Glue.lean`. -/
 theorem isPiece : Piece onPlane onSurface piece pieceMap where
   isClosed := isClosed_piece
   continuous := continuous_pieceMap
@@ -731,8 +732,8 @@ theorem isPiece : Piece onPlane onSurface piece pieceMap where
     · exact ⟨1, Filter.mem_of_superset h Set.subset_union_left⟩
     · exact ⟨pairOf (word_letter letters l), h⟩
 
-/-- Two points of `piece` with the same image up to the exchange of the sheets are equal or differ by a
-letter. -/
+/-- If two points of `piece` have the same image up to the exchange of the sheets, then some pair carries one
+to the other. -/
 theorem exists_pair_of_foldZ {d d' : piece} (h : foldZ (lift d.1) = foldZ (lift d'.1)) :
     ∃ k : pairs, onPlane k d.1 = d'.1 ∧ (onSurface k = 1 ∨ onSurface k = sw) := by
   rcases foldZ_inj (lift_mem_dom d.2) (lift_mem_dom d'.2) h with h1 | ⟨n, h1, h2⟩
@@ -799,7 +800,7 @@ theorem pieceMap_fibre (g : pairs) (d d' : piece) (h : pieceMap d' = onSurface g
 
 /-! ### The image of `piece`, and compact sets -/
 
-/-- The first coordinates of the inverse of `lift`. -/
+/-- The inverse of `lift`, in coordinates. -/
 def unlift (z : ℍ) : ℝ × ℝ := (z.re - 1 / 2, √(z.im ^ 2 - extra (z.re - 1 / 2)))
 
 theorem continuous_unlift : Continuous unlift := by
@@ -931,7 +932,7 @@ instance locallyCompactSpace_plane : LocallyCompactSpace Plane := isOpen_plane.l
 instance locallyPathConnectedSpace_plane : LocallyPathConnectedSpace Plane :=
   isOpen_plane.locallyPathConnectedSpace
 
-/-- The half-plane in real coordinates and Mathlib's upper half-plane. -/
+/-- The shift by `1 / 2` from the half-plane in real coordinates onto Mathlib's upper half-plane. -/
 def planeHomeo : Plane ≃ₜ ℍ where
   toFun := shift'
   invFun w := ⟨(w.re - 1 / 2, w.im), w.im_pos⟩

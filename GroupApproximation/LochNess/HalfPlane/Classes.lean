@@ -8,8 +8,10 @@ generator of a circle. An element `h` of `fixing Γ basePoint` has lifts to the 
 an automorphism `φ` of `surfaceGroup` (`IsLift`). Two lifts of `h` differ by an element of the group, so
 their automorphisms differ by a conjugation (`IsLift.unique`).
 
-* `classGroup Γ c`: the elements `h` for which some lift maps the cyclic group of `c` to itself.
-* `Classes Γ c`: the cosets of this subgroup. They stand for the images of the circle of `c`, up to isotopy.
+* `classGroup Γ c`: the elements `h` for which the automorphism of some lift maps the cyclic group of `c` onto
+  itself.
+* `Classes Γ c`: the cosets of this subgroup. The idea is that they stand for the images of the circle of `c`,
+  up to isotopy. This is not proved here, and no proof uses it.
 * `smul_eq_of_isotopic_one`: homeomorphisms that are isotopic to the identity, where the point stays fixed,
   fix every class.
 * `mem_classGroup_of_fix`: a homeomorphism that is the identity on the image of a connected set with the
@@ -51,7 +53,7 @@ theorem inv (H : IsLift h k φ) : IsLift h⁻¹ k⁻¹ φ⁻¹ := by
     rw [H.map_smul (MulEquiv.symm φ g) (k.symm z), MulEquiv.apply_symm_apply, k.apply_symm_apply,
       k.apply_symm_apply]
 
-/-- An element of the group changes a lift, and its automorphism by a conjugation. -/
+/-- An element of the group times a lift is again a lift, and its automorphism changes by a conjugation. -/
 theorem conj (H : IsLift h k φ) (g : surfaceGroup) : IsLift h (g.1 * k) (MulAut.conj g * φ) := by
   refine ⟨fun z => (congrArg Subtype.val (puncturedCover_smul g (k z))).trans (H.lifts z), fun x z => ?_⟩
   change g • k (x • z) = (g * φ x * g⁻¹) • g • k z
@@ -70,7 +72,8 @@ theorem unique (H : IsLift h k φ) (H' : IsLift h k' φ') : ∃ g : surfaceGroup
 
 end IsLift
 
-/-- A homeomorphism that fixes the point has a lift that preserves the loop around the point. -/
+/-- A homeomorphism that fixes the point has a lift whose automorphism maps `loop` to `loop` or to
+`loop⁻¹`. -/
 theorem exists_isLift {h : Surface ≃ₜ Surface} (hp : h basePoint = basePoint) :
     ∃ k φ, IsLift h k φ ∧ (φ loop = loop ∨ φ loop = loop⁻¹) := by
   obtain ⟨k, φ, h1, h2, h3⟩ := exists_lift_loop h hp
@@ -94,7 +97,7 @@ abbrev cosetAction {G : Type*} [Group G] (H : Subgroup G) : MulAction G (G ⧸ H
 
 variable (Γ : Subgroup (Surface ≃ₜ Surface)) (c : surfaceGroup)
 
-/-- The elements for which some lift maps the cyclic group of `c` to itself. -/
+/-- The elements for which the automorphism of some lift maps the cyclic group of `c` onto itself. -/
 def classGroup : Subgroup (fixing Γ basePoint) where
   carrier := {h | ∃ k φ, IsLift (toHomeo h) k φ ∧ Subgroup.zpowers (φ c) = Subgroup.zpowers c}
   one_mem' := ⟨1, 1, IsLift.one, rfl⟩
@@ -106,7 +109,7 @@ def classGroup : Subgroup (fixing Γ basePoint) where
     refine ⟨k⁻¹, φ⁻¹, H.inv, (zpowers_apply φ⁻¹ e.symm).trans ?_⟩
     rw [MulAut.inv_apply_self]
 
-/-- The classes of the images of the circle of `c`. -/
+/-- The cosets of `classGroup Γ c`, in place of the classes of the images of the circle of `c`. -/
 abbrev Classes : Type := fixing Γ basePoint ⧸ classGroup Γ c
 
 /-- The action on the classes, stated here because the general search for it takes too long. -/

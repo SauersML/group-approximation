@@ -137,7 +137,8 @@ theorem pt_injective {z z' : Plane} (h : pt z = pt z') : z = z' := by
   rw [h3] at h2
   exact (div_left_inj' z'.2.ne').1 h2
 
-/-- **Both ends of a parabolic map are on the same side of an axis.** -/
+/-- **Both ends of a parabolic map are on the same side of an axis**, if its fixed point is not
+an end of the axis (`hMN`). -/
 theorem not_ends_of_parabolic {γ : Plane ≃ₜ Plane} {N M : SpecialLinearGroup (Fin 2) ℝ}
     (hN : Acts γ N) (ht : tr N ^ 2 = 4) (h0 : γ ≠ 1)
     (hMN : ∀ ε : ℝ, ε * ε = 1 → tr N = 2 * ε → ε * (M.1 * N.1).trace ≠ tr M)
@@ -255,7 +256,7 @@ theorem sq_sub_four_ne {t m : ℤ} (ht : 4 < t ^ 2) : m ^ 2 ≠ t ^ 2 - 4 := by
   omega
 
 /-- If an integral nilpotent matrix `(x, y; w, -x)` that is not zero is orthogonal to an integral
-matrix `M`, then `M` has a rational fixed point. So `M` is not hyperbolic. -/
+matrix `M` of determinant one, then `M` has a rational fixed point. So `M` is not hyperbolic. -/
 theorem trace_mul_ne_zero {p q r s x y w : ℤ} (hd : p * s - q * r = 1) (ht : 4 < (p + s) ^ 2)
     (hw : w ≠ 0 ∨ y ≠ 0) (hX : x ^ 2 + y * w = 0) : p * x + q * w + r * y - s * x ≠ 0 := by
   intro h

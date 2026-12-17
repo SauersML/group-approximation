@@ -10,10 +10,10 @@ LEMMAS about the lines of `Ends.lean`, in the plane only.
 * `pos_smul_of_ends`: if the end `w^+` is above the line `x` and `(w⁻¹)^+` below it, and `w` moves
   `x` off itself, then `w` maps the closed upper side of `x` into the open one. So the lines
   `w ^ i x` are ordered like the integers.
-* `exists_next`: among the translates of `l` that separate `l` from the end `b^+` there is a next
-  one, `q`: no translate separates `l` from `q`.
-* `neg_of_next`: the half-plane beyond `q` is disjoint from its images under the powers of the
-  generator of `l`.
+* `exists_next`: let the end `b^+` lie above `l` and `(b⁻¹)^+` below it. Among the translates of `l`
+  that separate `l` from `b^+` there is a next one, `q`: no translate separates `l` from `q`.
+* `neg_of_next`: the half-plane beyond `q` is disjoint from its images under the nonzero powers of
+  the generator of `l`, if these powers move `q` off itself.
 -/
 
 noncomputable section
@@ -160,7 +160,8 @@ theorem iterate_neg {f : P → ℝ} {w : F} (h : ∀ y, 0 ≤ f y → 0 < f (w �
 
 end Shift
 
-/-- `q` is the translate of `l` by `g`, perhaps with above and below exchanged. -/
+/-- `q` is the translate of `l` by `g`, perhaps with above and below exchanged. This compares only
+the heights, not the generators. -/
 def IsTranslate (l q : Line F P) (g : F) : Prop :=
   (∀ y, q.height y = l.height (g⁻¹ • y)) ∨ ∀ y, q.height y = -l.height (g⁻¹ • y)
 
@@ -221,8 +222,9 @@ theorem ne_zero (h : l.IsTranslate q g)
 
 end IsTranslate
 
-/-- **The next translate.** `q` separates `l` from the end `b^+`, and no translate `r` of `l`
-separates `l` from `q`. -/
+/-- **The next translate.** Let `b^+` lie above `l` and `(b⁻¹)^+` below it, and let `b` be no power
+of the generator. Then some translate `q` of `l` separates `l` from the end `b^+`, and no translate
+`r` of `l` separates `l` from `q`. -/
 theorem exists_next [ContinuousConstSMul F P] [ProperlyDiscontinuousSMul F P] (l : Line F P) {b : F}
     (h1 : l.Above b) (h2 : l.Below b⁻¹) (hb : b ∉ Subgroup.zpowers l.gen) (p : P) :
     ∃ (g : F) (q : Line F P), l.IsTranslate q g ∧ (∀ y, l.height y = 0 → q.height y < 0) ∧
@@ -325,7 +327,8 @@ theorem pos_of_next {l q : Line F P} (h1 : ∀ y, l.height y = 0 → q.height y 
       (fun v hv h => absurd (h2 v h) (not_lt.2 hv)) hz.le hp₀.ge hz'
     exact lt_asymm h3 (h1 p₀ hp₀)
 
-/-- **The images of the half-plane beyond the next translate are disjoint.** -/
+/-- **The images of the half-plane beyond the next translate are disjoint from it**, if the nonzero
+powers of the generator of `l` move `q` off itself. -/
 theorem neg_of_next [ContinuousConstSMul F P] {l q : Line F P} {g : F} (hq : l.IsTranslate q g)
     (h1 : ∀ y, l.height y = 0 → q.height y < 0)
     (hmin : ∀ (h : F) (r : Line F P), l.IsTranslate r h →

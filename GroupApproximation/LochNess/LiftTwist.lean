@@ -16,12 +16,14 @@ powers of `w`.
 
 * `lift_strip`: if `k` has this form at one point of the strip, it has it in the whole strip. So it
   is the identity below and `w ^ m` above.
-* `exists_smul_eq_of_not_separated`: if no translate of the line separates `a` from `b`, then `k`
-  acts at `a` and at `b` by the same element of `F`.
+* `exists_smul_eq_of_not_separated`: if `a` and `b` lie outside the strips in which `T` moves
+  points, and no translate of the line separates `a` from `b`, then `k` acts at `a` and at `b` by
+  the same element of `F`.
 * `lift_strip_translate`: in every translate of the strip `k` is a translation along the lines,
   followed by an element `u` of `F`.
-* `lift_half_plane`: so `k` carries the half-planes on both sides of this translate of the line to
-  their images under `u`. For the next translate above the line `u` is `w ^ m`.
+* `lift_half_plane`: so `k`, if it is injective, carries the half-planes on both sides of this
+  translate of the line into their images under `u`. For the next translate above the line `u` is
+  `w ^ m`.
 
 The twists about all other translates play no role for the half-planes. The proofs only use that
 lifts are unique, and that a path can be pushed off the strips which do not separate its ends.
@@ -33,8 +35,9 @@ namespace GroupApproximation.LochNess
 
 open Set Topology
 
-/-- A connected set can be pushed off sets `U i` that do not separate two of its points `a`, `b`.
-The push `ρ i` moves points only to the edge `E i` of `U i`, and fixes `a` and `b`. -/
+/-- A connected set can be pushed off sets `U i` that do not separate two of its points `a`, `b`, if
+it meets only finitely many different sets `U i`. The push `ρ i` moves points only to the edge `E i`
+of `U i`, and fixes `a` and `b`. -/
 theorem exists_avoiding {P ι : Type*} [TopologicalSpace P] {U E : ι → Set P} {ρ : ι → P → P}
     (hρ : ∀ i, Continuous (ρ i)) (h1 : ∀ i x, ρ i x = x ∨ ρ i x ∈ E i) (h2 : ∀ i x, ρ i x ∉ U i)
     (hE : ∀ i j x, x ∈ E i → x ∉ U j) {a b : P} (fa : ∀ i, ρ i a = a) (fb : ∀ i, ρ i b = b)
@@ -95,15 +98,15 @@ theorem continuous_slideTo {f : ℝ → ℝ} (hf : Continuous f) (g : F) :
 variable {Ψ} {w : F}
 
 omit [ContinuousConstSMul F P] in
-/-- The strip of height `c` around the translate by `g` depends only on the coset of `g`. -/
+/-- The height over the translate by `g` depends only on the coset of `g`. -/
 theorem ht_mul_zpow (hw : ∀ x, Ψ (w • x) = ((Ψ x).1 + 1, (Ψ x).2)) (g : F) (n : ℤ) (x : P) :
     ht Ψ (g * w ^ n) x = ht Ψ g x := by
   change (Ψ ((g * w ^ n)⁻¹ • x)).2 = (Ψ (g⁻¹ • x)).2
   rw [mul_inv_rev, ← zpow_neg, mul_smul, chart_zpow Ψ hw]
 
 /-- **Two points that are not separated are moved by the same element.** `k` is a lift of a map `T`
-that is the identity outside the strips of height `c`, and no translate of the line separates `a`
-from `b`. -/
+that is the identity outside the strips of height `c`. Both points lie outside these strips, and no
+translate of the line separates `a` from `b`. -/
 theorem exists_smul_eq_of_not_separated [ProperlyDiscontinuousSMul F P] {p : P → X}
     (hp : IsQuotientCoveringMap p F) (hw : ∀ x, Ψ (w • x) = ((Ψ x).1 + 1, (Ψ x).2)) {ε c : ℝ}
     (hd : ∀ (g : F) (x : P), |(Ψ x).2| < ε → |(Ψ (g • x)).2| < ε → g ∈ Subgroup.zpowers w)
@@ -269,9 +272,9 @@ theorem symm_add_int (hw : ∀ x, Ψ (w • x) = ((Ψ x).1 + 1, (Ψ x).2)) (x : 
     Ψ.symm ((Ψ x).1 + m, (Ψ x).2) = w ^ m • x := by
   rw [← chart_zpow Ψ hw, Ψ.symm_apply_apply]
 
-/-- **The lift in a translate of the strip.** If `k` acts at one point `y` near the edge of the
-translate by `g` as the element `u` of the group, then in this translate `u⁻¹ k` is a translation
-along the lines. -/
+/-- **The lift in a translate of the strip.** Let `y` be a point of the translate by `g`, at a
+height where `θ` is an integer `j`, and let `k` act at `y` as the element `u` of the group. Then in
+this translate `u⁻¹ k` is a translation along the lines, by `θ r - j` at height `r`. -/
 theorem lift_strip_translate {p : P → X} (hp : IsQuotientCoveringMap p F) {ε : ℝ} {T : X → X}
     {θ : ℝ → ℝ} (hθ : Continuous θ) (hw : ∀ x, Ψ (w • x) = ((Ψ x).1 + 1, (Ψ x).2))
     (hT : ∀ x, |(Ψ x).2| < ε → T (p x) = p (Ψ.symm ((Ψ x).1 + θ (Ψ x).2, (Ψ x).2)))
@@ -307,8 +310,9 @@ theorem lift_strip_translate {p : P → X} (hp : IsQuotientCoveringMap p F) {ε 
     (Ψ (g⁻¹ • x)).1 + θ (Ψ (g⁻¹ • x)).2 - j
   rw [Int.cast_neg, sub_eq_add_neg]
 
-/-- **The lift and the half-planes.** In the situation of `lift_strip_translate`, `u⁻¹ k` maps each
-of the two open half-planes beside the translate by `g` of the line into itself. -/
+/-- **The lift and the half-planes.** In the situation of `lift_strip_translate`, let `k` be
+injective. Then `u⁻¹ k` maps each of the two open half-planes beside the translate by `g` of the
+line into itself. -/
 theorem lift_half_plane {p : P → X} (hp : IsQuotientCoveringMap p F) {ε : ℝ} (hε : 0 < ε)
     {T : X → X} {θ : ℝ → ℝ} (hθ : Continuous θ) (hw : ∀ x, Ψ (w • x) = ((Ψ x).1 + 1, (Ψ x).2))
     (hT : ∀ x, |(Ψ x).2| < ε → T (p x) = p (Ψ.symm ((Ψ x).1 + θ (Ψ x).2, (Ψ x).2)))
