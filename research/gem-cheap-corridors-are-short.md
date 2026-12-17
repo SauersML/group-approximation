@@ -4,6 +4,7 @@ id: gem-cheap-corridors-are-short
 kind: claim
 title: Among infinitely many words there are always two whose difference does not build a fixed nontrivial word at a fixed price, so no endless row of guests has cheap certificates for all pairs
 distinct_from:
+  gem-bounded-pigeonhole-gives-nothing: that page is stronger, it excludes shift graphs as well as complete graphs, by the same theorem of Sela; this one adds only that a share of pairs tending to 1 is impossible, too, and treats several relations at once by Ramsey's theorem.
   involution-mark-difference-codes-have-uniform-clique-bound: that has an explicit bound, for marks of order 2 and for differences that are one conjugate of the mark; this has no explicit bound, but holds for every word, for any bounded number of factors, and for commutator tables.
   gem-distinguishable-travellers-overlap-themselves: that restricts the shape of a single difference by a diagram argument; this excludes long families altogether, by a cited theorem of Sela.
   gem-recurrence-certificates-cost-linear-area: that gives a linear lower bound for conjugation by powers of one generator; this treats arbitrary words and gives no rate.
@@ -58,8 +59,8 @@ group of finite rank every Diophantine set `D(p, q)`, coefficients allowed, is *
 
 - **Conjugating elements that depend on the finite group.** By Glebsky and Rivera (J. Algebra 320, 2008) a finitely presented group is not weakly sofic exactly if some `w`, not 1 in the group, is
   in every finite quotient of `F` a product of at most `C` conjugates of relators, with one `C` for all quotients. The conjugating elements need not come from any formula in `F`, and the theorem says nothing about them. So this is no evidence that every group is weakly sofic.
-- **Graphs without large complete subgraphs.** The pigeonhole also works for a graph of certificates that is not complete, if its chromatic number is infinite. There are such graphs without triangles,
-  for instance the shift graphs, whose vertices are the pairs `i < j`, with `(i, j)` joined to `(j, k)`; that their chromatic number is infinite is again Ramsey's theorem.
+- **Graphs of large chromatic number without large complete subgraphs.** The pigeonhole works for them as well. Shift graphs (the pairs `i < j`, with `(i, j)` joined to `(j, k)`) are of this
+  kind; they are not covered here, but they are excluded by Theorem B of `gem-bounded-pigeonhole-gives-nothing`. Graphs with neither large complete graphs nor large shift graphs inside stay open.
 - **Special rulers.** For permutations or for the average norm of matrices, a relation can be cheap although it needs many relators, because errors can be repaired by averaging. The price here
   is the number of relators, which is the right price only if all bi-invariant distances are allowed.
 
@@ -67,5 +68,5 @@ group of finite rank every Diophantine set `D(p, q)`, coefficients allowed, is *
 
 - **An explicit `m_0`.** None is given. It depends on Sela's `N`, which he obtains from a diagram, and on a Ramsey number.
 - **A proof without Sela's theorem.** Known to us only in special cases, see the pages in the list at the top.
-- **Infinite chromatic number.** Open here: let `D` be a Diophantine relation on `F^k` that contains no `(g, g)`. Is the chromatic number of the graph with edges `D` finite? A yes would
-  close the pigeonhole with one bounded formula completely. If no finite quotient of `F` can be used to colour the graph, then we do not know how to colour it.
+- **Infinite chromatic number.** The exact open question, and the reason why Sela's theorem alone does not answer it, are under Attempts in
+  `gem-bounded-pigeonhole-gives-nothing`.
