@@ -6,4 +6,6 @@ Each folder `incoming/LANE/` holds Lean files that somebody is working on, with 
 
 `ORDER` says which lanes are built first and which are left out for now; the builder reads it again before every round.
 
+Put `set_option autoImplicit false` at the top of a new file. The library allows Lean to bind unknown names silently, so a name from a namespace that is not open becomes an arbitrary variable, and the error is then a type mismatch or a timeout inside the statement instead of "unknown identifier".
+
 The rules of main hold here too: no `sorry`, no new axiom, no raised limits.
