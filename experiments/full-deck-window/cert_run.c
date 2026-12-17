@@ -32,7 +32,7 @@ static void law(int d) {
     }
     I[0][0] = I[1][0] = 1;
     for (int m = 0; m < 2; m++) for (int k = 0; k <= D1; k++) {   /* m = 0 lower: subtract the upper integral */
-        double v = k ? pow(G1, k) - I[1 - m][k] : 0; q[m][k] = lbin[D1][k] * pow(1 - G1, D1 - k) * mx(0, m ? v * (1 + 1e-10) + 1e-18 : v * (1 - 1e-10) - 1e-18);
+        double v = k ? pow(G1, k) - I[1 - m][k] : 0; q[m][k] = lbin[D1][k] * pow(1 - G1, D1 - k) * mx(0, m ? v * (1 + 1e-10) : v * (1 - 1e-10));
     }
     memset(PL, 0, sizeof PL); memset(PU, 0, sizeof PU);
     for (int m = 0; m < 2; m++) {
@@ -41,7 +41,7 @@ static void law(int d) {
         memset(pw[m], 0, sizeof pw[m]); pw[m][0][0] = 1;
         for (int r = 1; r <= d; r++) for (int a = 0; a < CAP; a++) if (pw[m][r - 1][a] > 0) for (int j = 0; j <= D1 && a + j < CAP; j++) pw[m][r][a + j] += pw[m][r - 1][a] * th[j];
         for (int n = 1; n <= d; n++) {
-            double v = pow(G1, n) - I[1 - m][n]; v = lbin[d][n] * mx(0, m ? v * (1 + 1e-10) + 1e-18 : v * (1 - 1e-10) - 1e-18);
+            double v = pow(G1, n) - I[1 - m][n]; v = lbin[d][n] * mx(0, m ? v * (1 + 1e-10) : v * (1 - 1e-10));
             for (int m1 = 0; m1 <= n; m1++) for (int a = 0; a < CAP; a++) {
                 double p = v * lbin[n][m1] * pow(0.5, n) * pw[m][d - n][a]; if (p < 1e-40) continue;
                 double (*T)[DM][CAP] = m ? PU : PL; T[0][m1][a] += p; T[1][m1][a] += p * n / d; }

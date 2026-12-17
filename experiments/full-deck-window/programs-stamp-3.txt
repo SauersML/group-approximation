@@ -1,0 +1,3 @@
+repaired 2026-12-17T08:57:04-0600, before the parameter run; replaces the first line of programs-stamp.txt, all other programs are unchanged
+36cf10ec4b293ba06d3a003b17b7a4fb6fa1a33e37896a6b479a840a55045e44  cert_run.c
+6c63f9cd76cf956c2a2856fb1cfb60e9a5225abe2e066cfc5818ac31193599cc  addition-3.md
