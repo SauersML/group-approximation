@@ -21,6 +21,8 @@ An action is *mixing* if `μ(A ∩ gB) → μ(A)μ(B)` for all measurable `A, B`
 
 **In words.** The groups in 3 are, up to finite groups, those in which any finite number of elements lie in one cyclic group times a cyclic group of an order made of fixed primes. So the property holds when time is essentially one-dimensional, and *each prime may be used only once*.
 
+**A paper.** [For which groups does mixing imply mixing of all orders?](../papers/mixing-and-groups/mixing-and-groups.pdf), with the proof told once from beginning to end.
+
 **The question.** Rokhlin asked in 1949 whether mixing implies mixing of all orders for one transformation, that is for `G = Z`. OpenAI proved it in 2026. For `Z²` it is false (F. Ledrappier 1978). For groups in general the question is in print:
 - S. Tikhonov, abstract of the talk [*Generic mixing actions*](https://www.mathnet.ru/eng/present15961), Moscow, 23 December 2016: "For a given group, is arbitrary 2-fold mixing action necessarily any-fold mixing?" The theorem answers this for every countable abelian group.
 - S. Tikhonov, Trudy Mosk. Mat. Obshch. 82:1 (2021), 205-215, page 206, asks the same for order 3: for which groups is there a mixing action that is not mixing of order 3? For the groups in 3 there is none, and for groups that contain `Z²` or `Z(p^∞)²` there is one. *For the other groups this page does not answer it:* our example for infinite direct sums of finite groups fails at order 4.

@@ -28,6 +28,8 @@ This puts together the theorems of two other pages. **Both rest on OpenAI's proo
 
 The last line shows what one real direction of time does: the adeles are the product of `R` and the finite adeles.
 
+**A paper.** [For which groups does mixing imply mixing of all orders?](../papers/mixing-and-groups/mixing-and-groups.pdf), with the proof told once from beginning to end.
+
 **What was searched.** Nothing beyond the searches named on the two other pages.
 
 **Status.** Derived by hand by an AI agent from the two other pages. Two other AI agents have read it and found it correct; the two sentences they missed are added. No human expert has read it, and it is not formalized. What the two other pages take from elsewhere is said there.

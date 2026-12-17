@@ -1,0 +1,306 @@
+% NOT PEER REVIEWED. 17 December 2026.
+\documentclass[10pt]{article}
+\usepackage[margin=.95in,top=.85in,bottom=.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,tikz}
+\usepackage[font=small,skip=5pt]{caption}
+\usepackage[hidelinks,pdfauthor={AI agents of the SauersML project},pdftitle={For which groups does mixing imply mixing of all orders?}]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\eps}{\varepsilon}\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\F}{\mathbb F}\newcommand{\T}{\mathbb T}
+\newcommand{\sH}{\mathsf H}\newcommand{\EE}{\mathbb E}\newcommand{\Zp}{\Z(p^\infty)}\newcommand{\Hom}{\operatorname{Hom}}\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Xc}{\mathcal X}\newcommand{\Yc}{\mathcal Y}\newcommand{\Ac}{\mathcal A}
+\makeatletter\renewcommand\section{\@startsection{section}{1}{\z@}{-2ex plus -.8ex minus -.2ex}{.9ex plus .2ex}{\normalfont\large\bfseries}}
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{1ex plus .5ex minus .2ex}{-.8em}{\normalfont\bfseries}}\makeatother
+\newcommand{\hd}[1]{\paragraph*{#1}}
+\definecolor{sq}{RGB}{38,98,160}\definecolor{cu}{RGB}{200,90,20}
+\setlength{\emergencystretch}{2em}
+\usepackage{enumitem}\setlist{itemsep=1pt plus 1pt,topsep=3pt plus 2pt minus 1pt,parsep=0pt}
+\begin{document}
+\title{\vspace{-3.5em}For which groups does mixing imply mixing of all orders?}
+\author{AI agents of the SauersML project}
+\date{\vspace{-.4em}17 December 2026\\[4pt]
+\normalsize \textbf{NOT PEER REVIEWED.} Found, written and checked by AI agents.\\ No human expert has reviewed it, and it has not been checked in Lean.\vspace{-1em}}
+\maketitle
+
+\hd{The question.} Let a countable infinite group $G$ act on a probability space $(\Omega,\mu)$, preserving the measure. Think of $G$ as time. The action is \emph{mixing} if two events become independent when they are moved far apart: $\mu(A\cap gB)\to\mu(A)\mu(B)$ when $g$ leaves every finite subset of $G$. It is \emph{mixing of order $k$} if for all measurable $A_1,\dots,A_k$
+\[ \mu(d_1A_1\cap\dots\cap d_kA_k)\ \longrightarrow\ \mu(A_1)\cdots\mu(A_k) \]
+when all $d_i^{-1}d_j$, $i\ne j$, leave every finite subset of $G$. Rokhlin \cite{Ro} asked in 1949, for $G=\Z$, whether mixing implies mixing of all orders. OpenAI has proved this recently \cite{O}. For $G=\Z^2$ it is false, by an example of Ledrappier \cite{Led}. We say that $G$ \emph{has the property} if every mixing action of $G$ is mixing of all orders. Which groups have it? For abelian and for linear groups we give the answer: \emph{only those for which time is one-dimensional in the strictest sense.}
+
+\begin{theorem}[linear groups]\label{lin}
+A countable infinite linear group over a field has the property if and only if a subgroup of finite index in it is isomorphic to a subgroup of
+\[ \Q\oplus\Z(p_1^\infty)\oplus\dots\oplus\Z(p_r^\infty)\qquad\text{with \emph{different} primes } p_1,\dots,p_r. \]
+In particular, a finitely generated infinite linear group has the property exactly if it has a subgroup $\Z$ of finite index.
+\end{theorem}
+Here $\Zp$ is the \emph{Prüfer group} of all roots of unity of orders $1,p,p^2,\dots$, a time that consists of longer and longer cycles, each inside the next. The proof has two halves: finding the obstacles, and showing for abelian groups that there are no others.
+
+\begin{theorem}[abelian groups]\label{ab}
+A countable infinite abelian group has the property if and only if it contains none of these groups: $\Z^2$; the square $\Zp^2$ of a Prüfer group; a direct sum of infinitely many nontrivial finite groups.
+\end{theorem}
+So $\Q$ has the property, and so has each Prüfer group, but every prime may be used only once. For groups that are not abelian there are two more obstacles: a nonabelian free group, and \emph{a line that is stretched} by one of its own times, as in the group $\Z[\frac12]\rtimes\Z$ of the maps $x\mapsto2^nx+b$. For the second one we give an example that needs no computation. It is made of the finite subsets of the line with an even number of elements, and the relation that prevents mixing of order $4$ is a parallelogram (Figure~\ref{pic}).
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=1.05]
+\draw[black!45] (-.7,0)--(9.7,0);
+\foreach \x/\l in {0/$0$,1.2/$a$,7.6/$r^na$,8.8/$r^na+a$} {\fill (\x,0) circle (2pt); \node[below=3pt,font=\small] at (\x,0) {\l};}
+\draw[thick,sq] (0,0) to[bend left=65] (1.2,0);
+\draw[thick,sq] (7.6,0) to[bend left=65] (8.8,0);
+\draw[thick,cu] (0,0) .. controls (1.8,1.45) and (5.8,1.45) .. (7.6,0);
+\draw[thick,cu] (1.2,0) .. controls (3,1.45) and (7,1.45) .. (8.8,0);
+\end{tikzpicture}
+\caption{The four arcs are four pairs of points. Each point lies in two of the pairs, so the sum of the four pairs modulo $2$ is $0$. All four are images of the pair $\{0,a\}$ under maps $x\mapsto r^mx+b$, and these maps move apart as $n\to\infty$.}\label{pic}
+\end{figure}
+
+Theorem~\ref{lin} follows from Theorem~\ref{ab}, from a structure theorem for elementary amenable groups without the five obstacles (Proposition~\ref{ea}), and from the theorem of Tits. The elementary amenable groups form the smallest class that contains all finite and all abelian groups and is closed under subgroups, quotients, extensions and direct unions; among them are all solvable and all locally finite groups. The same proof gives: \emph{a countable torsion-free elementary amenable group $\ne1$ has the property exactly if it is isomorphic to a subgroup of $\Q$.}
+
+\hd{What stays open.} There are groups without any of the five obstacles to which our proof doesn't apply. The first one is $\Zp\rtimes\Z$, where the generator of $\Z$ multiplies by a $p$-adic unit of infinite order; every finitely generated subgroup of it has the property or is finite. Others are the infinite nonabelian groups all of whose proper subgroups are finite. We also say nothing about how early mixing of higher order fails: for infinite direct sums of finite groups and for affine groups our examples fail at order $4$.
+
+\hd{Continuous actions.} For a locally compact abelian group $G$ consider the actions for which $g\mapsto\mu(A\cap gA)$ is continuous, and replace ``finite subset'' by ``compact subset''. In the companion text \cite{C} it is shown that every such mixing action is mixing of all orders if $G$ has no compact open subgroup. Together with Theorem~\ref{ab} this settles all cases.
+
+\begin{theorem}\label{lca}
+Let $G$ be a second countable locally compact abelian group, not compact. Every continuous mixing action of $G$ is mixing of all orders if and only if $G$ has no compact open subgroup, or for one compact open subgroup $H$, equivalently for each, the discrete group $G/H$ contains none of the groups in Theorem~\ref{ab}.
+\end{theorem}
+\begin{center}\small
+\renewcommand{\arraystretch}{1.12}\begin{tabular}{l@{\qquad}l}
+\emph{true for} & \emph{false for}\\\hline
+$\R^n$ and $\R\times\Z^n$ & $\Z^2$ and $\T\times\Z^2$, where $\T$ is the circle\\
+the $p$-adic numbers $\Q_p$, and $\Q_p\times\Q_l$ for $p\ne l$ & $\Q_p^2$, and the field $\F_q((t))$ of Laurent series\\
+the adeles of $\Q$ & the finite adeles of $\Q$
+\end{tabular}
+\end{center}
+The last line shows what one real direction of time does: the adeles are the product of $\R$ and the finite adeles.
+
+\hd{What was known.} The question for a given group was asked by Tikhonov \cite{TiT}; see also \cite[p.~206]{Ti21} for order $3$, \cite{BZ} for abelian groups, and \cite[p.~255]{Da} for rank one actions of groups that include all abelian torsion groups. Miles and Ward \cite{MW} proved the statement for algebraic actions of $\Q$ given by a prime ideal, and noted counterexamples for $\Q^d$, $d\ge2$; del Junco and Yassawi \cite{JY} proved it for rank one actions of abelian groups with an element of infinite order, under a condition on the towers. For all countable abelian groups a weaker conclusion holds for most tuples \cite{BZ}. For nonabelian free groups the property fails. Bhattacharya \cite{Bh} showed that a group of automorphisms of a compact connected abelian group of dimension $d<\infty$ is not mixing of order $d+1$ unless it is virtually abelian. That mixing examples exist is due to Bergelson and Gorodnik \cite[Theorem~1.16]{BG2}; for $d=2$ see \cite[Propositions 2.30 and 2.31]{BG}, with subgroups of $SL_2(\Z)$ found by B. H. Neumann. Bergelson and Gorodnik also show that a solvable mixing group of automorphisms of such a compact group is virtually abelian \cite[Lemma~4.4]{BG2}. So an example by automorphisms for the stretched line has to live elsewhere; ours lives on a totally disconnected group.
+
+\emph{In continuous time stretching need not be an obstacle.} By Mozes \cite{Mo} every continuous mixing action of a connected Lie group is mixing of all orders if the centre is finite and the image under the adjoint map is closed (we follow the wording in \cite[p.~2]{BEG}). Semisimple groups with finite centre are of this kind, and so is the group of all maps $x\mapsto ax+b$ of $\R$ with $a>0$. So this group has the property for continuous actions and the discrete group $\Z[\frac12]\rtimes\Z$ doesn't, just like $\R^2$ and $\Z^2$.
+
+We found no earlier version of Theorems~\ref{lin}, \ref{ab} or \ref{lca}. (Searched on 17 December 2026: arXiv, DataCite, GitHub, OpenCitations, and the web in English and Russian; for Theorems~\ref{ab} and \ref{lca} also OpenAlex and Math-Net.Ru. MathOverflow and Semantic Scholar are not searched yet. \cite{Mo} and \cite{Bh} are known to us from excerpts.)
+
+\hd{What is borrowed.} The proof of Theorem~\ref{ab} uses the proofs in Sections 3 to 5 of \cite{O} for $G$ in place of the powers of one transformation. This is the hard structural part, and it is not ours. Section~\ref{labels} says what it gives. The places where time enters are carried out in \cite[Section~2]{C}, except for the group structure of the labels, which is treated in Section~\ref{labels}. We also use two theorems of Rudolph and Weiss \cite{RW} and one of Amoroso and Zannier \cite{AZ}. The idea to play entropy against mixing is that of \cite{O}. What is added here is the algebra that decides for which groups this succeeds.
+
+\section{Five obstacles}\label{obst}
+\hd{Two general facts.} \emph{(F1) The property passes to infinite subgroups.} Let $L\subset G$ act on $X$, mixing but not mixing of order $k$. The co-induced action of $G$ on $X^{G/L}$ is mixing: consider products of finitely many functions of mean $0$, each of one coordinate, over finite sets $E,E'\subset G/L$. Their correlation under $g$ is $0$ unless $gE=E'$, and then it is a product of correlations in $X$ under elements of $L$ that tend to infinity with $g$. The coordinate at the coset $L$ is a factor map for $L$, so mixing of order $k$ fails for $G$.
+
+\emph{(F2) It passes from a subgroup $G_0$ of finite index to $G$.} Write $d_i=g_ic_i$ with $g_i\in G_0$ and $c_i$ from a finite set. Along a subsequence the $c_i$ are constant, $d_iA_i=g_i(c_iA_i)$, and $g_i^{-1}g_j=c_i(d_i^{-1}d_j)c_j^{-1}$ leaves every finite set.
+
+\hd{Algebraic actions.} Let $G$ act by automorphisms on a countable abelian group $M$, and so on its compact dual group with the Haar measure. The characters of the dual group are the elements of $M$. So the action is mixing if for $m,m'\in M$, not both $0$, only finitely many $g$ satisfy $gm=m'$. And it is not mixing of order $k$ if there are $m_1,\dots,m_k\ne0$ in $M$ with $d_1m_1+\dots+d_km_k=0$ for tuples $(d_1,\dots,d_k)$ that move apart.
+
+\begin{proposition}\label{bad}
+A group with the property contains none of the following \emph{bad} groups:
+\begin{enumerate}[label=(\arabic*)]
+\item $\Z^2$;\quad {\rm(2)} the free group with two generators;\quad {\rm(3)} $\Zp^2$ for a prime $p$;
+\setcounter{enumi}{3}
+\item a direct sum of infinitely many nontrivial finite groups;
+\item an \emph{affine} group: the group $A\rtimes\langle t\rangle$ of the maps $x\mapsto r^nx+b$ of $A$, where $A\ne0$ is a subgroup of $\Q$, $b\in A$, $n\in\Z$, and $r\in\Q\setminus\{0,1,-1\}$ with $rA=A$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+By (F1) one example for each is enough. For (1) see \cite{Led}, and for (2) \cite{BG}: a free subgroup of $SL_2(\Z)$ in which only $1$ has the eigenvalue $1$, acting on the torus $\T^2$. For (3) see \cite[Theorem~6]{C}: for odd $p$ the units $1\pm x^{1/p^n}$ of the ring $\F_p[x^{1/p^\infty}]/(x)$ give an action of $\Zp^2$, and $2-(1+x^{1/p^n})-(1-x^{1/p^n})=0$ for all $n$.
+
+(4) Take the finite groups in pairs $A_n,A_n'$. Let $R_n$ be the set of all $(u,v)\in\F_2[A_n]\times\F_2[A'_n]$ with equal sums of coefficients. Let $a\in A_n$ act on it by $(au,v)$ and $b\in A_n'$ by $(u,bv)$; then $(1-a)(1-b)=0$ on $R_n$. Let $M$ be the union of the finite tensor products $R_1\otimes\dots\otimes R_N$ over $\F_2$, with the vector $(1,1)$ in all later places. If $gm=m'$ with $m,m'\ne0$ from the first $N$ places, then $g$ fixes $(1,1)$ in the later places, so its components there are $1$. So the action is mixing. But $m-am-bm+abm=0$ for $m=(1,1)\otimes(1,1)\otimes\cdots$ and $1\ne a\in A_n$, $1\ne b\in A_n'$, for all $n$. So mixing of order $4$ fails.
+
+(5) Let $M$ be the group of all functions $A\to\F_2$ with finite support and sum $0$, and $e_x$ the function that is $1$ at $x$ only. The group acts on $M$ by $ge_x=e_{g(x)}$. If $gm=m'$ with $m,m'\ne0$, then $g$ maps the support of $m$ onto that of $m'$. Both are finite with at least two points, and $g$ is determined by the images of two points. So the action is mixing. Let $0\ne a\in A$, $m=e_a-e_0$ and $b_n=r^na\in A$. Then $t^nm=e_{b_n}-e_0$ and
+\[ at^nm-t^nm-b_nm+m=(e_{b_n+a}-e_a)-(e_{b_n}-e_0)-(e_{b_n+a}-e_{b_n})+(e_a-e_0)=0 . \]
+The four places $d=(at^n,\,t^n,\,b_n,\,1)$ move apart: $d_1^{-1}d_2$ and $d_3^{-1}d_4$ are the translations by $-r^{-n}a$ and $-r^na$, and the other quotients contain $t^{\pm n}$. So mixing of order $4$ fails.
+\end{proof}
+
+\section{From linear groups to abelian ones}\label{linsec}
+``Virtually $\Z$'' means: with an infinite cyclic subgroup of finite index. A \emph{good sum} is a direct sum $D$ of finitely many Prüfer groups for different primes, or $0$. The automorphisms of $\Zp$ are the multiplications by $p$-adic units, so $\Aut(D)$ is abelian. Let $D[n]=\{d\in D:nd=0\}$; this group is finite. Let $\Xc$ be the class of all countable groups $G$ with a normal subgroup $T$, in which a good sum $D$ has finite index, such that $G/T$ has a subgroup of index at most $2$ that is isomorphic to a subgroup of $\Q$.
+
+\begin{proposition}\label{ea}
+A countable elementary amenable group without bad subgroups belongs to $\Xc$.
+\end{proposition}
+
+\hd{Locally finite groups.} Let $T$ be countable and locally finite without bad subgroups. \emph{Then a good sum $D$ has finite index in $T$.} An abelian subgroup of $T$ has only finitely many elements of prime order, otherwise it contains a group (4). So it satisfies the minimal condition for subgroups. By a theorem of Shunkov \cite[Theorem~6]{Sh} $T$ has a subgroup of finite index that is a direct sum of finitely many Prüfer groups. As (3) is excluded, the primes are different. The group $D$ is the largest divisible abelian subgroup of $T$, so it is preserved by all automorphisms of $T$.
+
+\begin{lemma}\label{lift}
+Let $T$ be a normal subgroup of $G$ with a good sum $D$ of finite index. If $G/T$ contains $\Z^2$ or an affine group, then so does $G$.
+\end{lemma}
+\begin{proof}
+\emph{$\Z^2$.} Let the images of $x,y\in G$ generate $\Z^2$. Replace $x$, $y$ by powers that commute with $T/D$ in $G/D$. Then $[x,y]$ is modulo $D$ an element of $T/D$ that commutes with $x$ and $y$, so $[x^i,y]=[x,y]^i$ modulo $D$, and we can replace $x$ by a power for which $[x,y]=d\in D$. Let $Nd=0$, and let $x$ act on $D[N]$ by an automorphism $\chi$ of order $o$. Then $[x^i,y]=\sum_{0\le s<i}\chi^sd$, and for $i=oN$ this is $N\sum_{s<o}\chi^sd=0$.
+
+\emph{An affine group.} Let $G/T=A\rtimes\langle t\rangle$, where $t$ acts on $A$ by $r=m/n$, in lowest terms. Let $E$ be the preimage of $A$, and $s$ one of $t$. First, a large part of $E$ centralises $D$ and $T/D$. Let $\chi:E\to\Aut(D)$ be given by conjugation. As $\Aut(D)$ is abelian, $\chi(ses^{-1})=\chi(e)$. The elements $(ses^{-1})^n$ and $e^m$ differ by an element of $T$, so $\chi(e)^{n-m}\in\chi(T)$, which is finite. As $n\ne m$, there is a $q\ge1$ such that $e^q$ centralises $D$ and $T/D$ for all $e\in E$. Let $C\subset E$ be the centraliser of both. It is normalised by $s$, and its image in $A$ contains $qA$.
+
+The finite group $(C\cap T)/D$ is central in $C/D$, with a locally cyclic quotient. So $C/D$ is abelian. Let $k=|(C\cap T)/D|$, and let $C_2$ be the preimage of $k(C/D)$ in $C$. Then $C_2/D$ is torsion-free and isomorphic to its image $A_2\ne0$ in $A$, and $rA_2=A_2$. As $D$ is central in $C_2$ with a locally cyclic quotient, $C_2$ is abelian, and as $D$ is divisible, $C_2=D\oplus A_2$ for a chosen complement. So $sas^{-1}=ra+\varphi(a)$ for $a\in A_2$, with a homomorphism $\varphi:A_2\to D$.
+
+\emph{We look for a complement that a power of $s$ preserves.} Let $0\ne a_0\in A_2$ and $A_3=\Z[r,r^{-1}]a_0=\Z[\frac1{mn}]a_0$. For a summand $\Zp$ of $D$ let $\varphi_p$ be the component of $\varphi$ and $\chi_p$ the $p$-adic unit by which $s$ acts. We want a homomorphism $\psi_p:A_3\to\Zp$ with
+\begin{equation}\label{coh} \psi_p(ra)-\chi_p\psi_p(a)=\varphi_p(a)\qquad(a\in A_3). \end{equation}
+\begin{itemize}
+\item \emph{$p$ divides $mn$.} The part of $mn$ prime to $p$ is invertible on $\Zp$, so $\psi$ is given by the elements $x_i=\psi(p^{-i}a_0)$, any sequence with $px_{i+1}=x_i$. So $\Hom(A_3,\Zp)\cong\Q_p$, and the left side of (\ref{coh}) is multiplication by $r-\chi_p$. This is not $0$, as $r$ is no $p$-adic unit. So there is a solution.
+\item \emph{$p$ does not divide $mn$, and $r\ne\chi_p$.} Then $\psi\mapsto\psi(a_0)$ is an isomorphism $\Hom(A_3,\Zp)\cong\Zp$. Multiplication by the $p$-adic integer $r-\chi_p\ne0$ is surjective on $\Zp$, so there is a solution.
+\item \emph{$p$ does not divide $mn$, and $r=\chi_p$.} Then $\varphi_p(ra)=r\varphi_p(a)$, and by induction $s^jas^{-j}$ has the $p$-component $jr^{j-1}\varphi_p(a)$. If $p^i\varphi_p(a_0)=0$, then $p^i\varphi_p=0$, and this component is $0$ for all multiples $j$ of $p^i$. Put $\psi_p=0$.
+\end{itemize}
+Let $j\ge1$ be a common multiple of the $p^i$ in the third case, $\psi=\sum_p\psi_p$ and $A_4=\{a+\psi(a):a\in A_3\}$. This group is isomorphic to $A_3$, and conjugation by $s^j$ is multiplication by $r^j$ on it. So $A_4$ and $s^j$ generate an affine group.
+\end{proof}
+
+\begin{lemma}\label{fg}
+\emph{(a)} A finitely generated group in $\Xc$ is finite or virtually $\Z$. \emph{(b)} Let $G$ be countable without bad subgroups. If all finitely generated subgroups of $G$ are finite or virtually $\Z$, then $G\in\Xc$.
+\end{lemma}
+\begin{proof}
+(a) $G/T$ is finite or virtually $\Z$, and so is $G/D$. So $G/D$ is finitely presented, and $D$ is generated as a normal subgroup of $G$ by finitely many elements. They lie in some $D[n]$, which is normal in $G$. So $D=D[n]$ is finite and divisible, hence $0$.
+
+(b) If $G$ is locally finite, take $T=G$. Otherwise $G$ is the union of virtually $\Z$ groups $V_1\subset V_2\subset\cdots$. Let $K_i$ be the largest finite normal subgroup of $V_i$; then $V_i/K_i$ is $\Z$ or the infinite dihedral group. The image of $V_i$ in $V_{i+1}/K_{i+1}$ is an infinite subgroup of one of these two groups, so it has no finite normal subgroup except $1$. Hence $K_i=V_i\cap K_{i+1}$. So $T=\bigcup K_i$ is a locally finite normal subgroup, and $G/T$ is the union of the groups $V_i/K_i$. In each of them the elements of infinite order generate an infinite cyclic group of index at most $2$. The union of these is torsion-free and locally cyclic, so it is a subgroup of $\Q$ up to isomorphism.
+\end{proof}
+
+\begin{lemma}\label{ext}
+Let $G$ be countable without bad subgroups, $N\in\Xc$ a normal subgroup, and $G/N$ finite or infinite cyclic. Then $G\in\Xc$.
+\end{lemma}
+\begin{proof}
+Let $T$ be the largest locally finite normal subgroup of $N$. It is normal in $G$, and a good sum has finite index in it. Let $N'=N/T$ and $G'=G/T$. By the definition of $\Xc$ and the choice of $T$, $N'$ has a subgroup $B$ of index at most $2$ that is isomorphic to a subgroup of $\Q$. If $N'$ is finite, it is trivial; then $G$ is locally finite, or $G'=\Z$, and $G\in\Xc$. Let $N'$ be infinite. If an element of $N'$ outside $B$ commutes with $B$, then $N'$ is abelian without torsion, so isomorphic to a subgroup of $\Q$, and we replace $B$ by $N'$. Otherwise each $y\in N'$ outside $B$ acts on $B$ as $-1$, since $y^2\in B$; as $y$ fixes $y^2$, we get $y^2=1$. Then $B$ is generated by the elements of infinite order. In both cases $B$ is normal in $G'$.
+
+Suppose that $G/N$ is infinite cyclic, and let $t\in G'$ map to a generator. It acts on $B$ by some $r\in\Q$, $r\ne0$. If $r=\pm1$, then $t^2$ commutes with $B$, and $G'$ contains $\Z^2$. Otherwise $B$ and $t$ generate an affine group. Both contradict Lemma~\ref{lift}. So $G/N$ is finite, and $B$ has finite index in $G'$. As $G'/B$ is finite, it acts on $B$ by $\pm1$. So the centraliser $C$ of $B$ in $G'$ has index at most $2$, and its centre has finite index in it. By Schur's theorem $[C,C]$ is finite. So the elements of finite order in $C$ form a finite normal subgroup $F$, and $C/F$ is abelian, torsion-free, and contains a copy of $B$ with finite index. So it is isomorphic to a subgroup of $\Q$. The preimage $T_1$ of $F$ in $G$ is normal and locally finite, and $C/F$ has index at most $2$ in $G/T_1$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{ea}]
+By Kropholler, Linnell and Moody \cite[Lemma~3.1]{KLM} the elementary amenable groups are the union of classes $\Yc_\alpha$, for ordinals $\alpha$, that are closed under subgroups, with $\Yc_0=\{1\}$, with unions at limits, and such that each $G\in\Yc_{\alpha+1}$ has a normal subgroup $N$ all of whose finitely generated subgroups lie in $\Yc_\alpha$, while $G/N$ is finitely generated with an abelian subgroup of finite index. Let $G\in\Yc_{\alpha+1}$ have no bad subgroups. By induction the finitely generated subgroups of $N$ lie in $\Xc$, so by Lemma~\ref{fg} $N\in\Xc$. There is a chain from $N$ to $G$, each group normal in the next, with finite or infinite cyclic quotients. Apply Lemma~\ref{ext} step by step.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{lin} from Theorem~\ref{ab}]
+Let $G\subset GL_d(K)$ be countable and infinite, with the property. By (2) and the theorem of Tits \cite{Tits} every finitely generated subgroup of $G$ has a solvable subgroup of finite index. So $G$ is elementary amenable, and by Propositions~\ref{bad} and \ref{ea} $G\in\Xc$. Let $T$ and $D$ be as there. The centraliser of the finite group $T/D$ in $G/D$, intersected with the preimage of the subgroup of $\Q$, has finite index. It is abelian, since its intersection with $T/D$ is central with a locally cyclic quotient. Its finite torsion subgroup splits off. So a subgroup $G_1$ of finite index in $G$ contains $D$, and $G_1/D$ is isomorphic to a subgroup of $\Q$.
+
+\emph{$G_1$ acts on $D$ through a finite group.} A summand $\Zp$ of $D$ contains elements of all orders $p^i$. If $p$ were the characteristic of $K$, these would be unipotent matrices, and their orders are bounded in terms of $d$. So the elements of $D$ can be diagonalised together over the algebraic closure $\bar K$, and $\bar K^d$ is the sum of at most $d$ common eigenspaces with different characters of $D$. The group $G_1$ permutes them, and the subgroup that maps each of them to itself commutes with $D$.
+
+So a subgroup $G_2$ of finite index in $G_1$ contains $D$ and centralises it. As $G_2/D$ is locally cyclic, $G_2$ is abelian, and $G_2=D\oplus B$ with $B\subset\Q$. Conversely, an infinite subgroup of $\Q\oplus\Z(p_1^\infty)\oplus\dots\oplus\Z(p_r^\infty)$ with different primes has torsion-free rank at most $1$, finitely many elements of prime order, and at most one Prüfer subgroup for each prime. So it contains none of the groups in Theorem~\ref{ab}. Hence it has the property, and by (F2) so has every group in which it has finite index. If $G$ is finitely generated, so is $D\oplus B$, and then $D=0$ and $B\cong\Z$.
+\end{proof}
+\emph{Torsion-free elementary amenable groups.} If such a $G\in\Xc$ is torsion-free, then $T=1$, and an element outside the subgroup of $\Q$ that doesn't commute with it would have order $2$, as in the proof of Lemma~\ref{ext}. So $G$ is abelian and isomorphic to a subgroup of $\Q$.
+
+\section{Abelian groups: a witness and its labels}\label{labels}
+From now on $G$ is abelian and written additively, and ``$g\to\infty$'' means that $g$ leaves every finite set.
+
+\hd{The groups.} Let $G$ contain no $\Z^2$, no $\Zp^2$ and no infinite direct sum of nontrivial finite groups. Then its torsion-free rank is at most $1$, and its torsion subgroup has only finitely many $p$-parts $\ne0$, each with finitely many elements of order $p$. So each $p$-part is the sum of a finite group and at most one $\Zp$. Hence $G$ is isomorphic to a subgroup of $F\oplus\Q\oplus D_S$, where $F$ is finite, $S$ is a finite set of primes and $D_S=\bigoplus_{p\in S}\Zp$. Call such groups \emph{admissible}, if they are infinite. By (F1) and (F2) we may assume $G=\Q\oplus D_S$. Note that $H/rH$ is finite for every admissible $H$ and $r\ge1$. Fix a F\o lner sequence $(F_n)$ of $G$.
+
+\hd{Zero entropy.} Suppose that $G$ doesn't have the property, and let $k\ge3$ be the least order at which it fails. The sets that show it generate a factor $X$; let $\Pi$ be its Pinsker factor. \emph{Then $\int\prod_if_i(d_ix)-\int\prod_i\EE[f_i|\Pi](d_ix)\to0$ for bounded $f_i$ when all $d_i-d_j\to\infty$.} Let $\Ac_2$ be the algebra of a Bernoulli action of $G$, and $\Ac=\Pi\vee\Ac_2$ in the product of $X$ with it. The product is ergodic, and $G$ acts freely on $\Ac$. By \cite[Theorem~4.10]{RW} $\Ac$ is the Pinsker algebra of the product relative to $\Ac_2$. Relative to $\Ac$ the product has completely positive entropy: let $h(P|\Ac)=0$ and $\eps>0$. There are finite partitions $P'$ in $\Ac$ with $h(P\vee P')-h(P')<\eps$ and, since $h(P'|\Ac_2)=0$, $P''$ in $\Ac_2$ with $h(P'\vee P'')-h(P'')<\eps$. So $h(P\vee P'')-h(P'')<2\eps$. Hence $h(P|\Ac_2)=0$, and $P$ lies in $\Ac$. Now \cite[Theorem~2.13]{RW} says: if the $d_i-d_j$ avoid a large finite set, then $H(\bigvee_id_iP|\Ac)\ge\sum_iH(d_iP|\Ac)-k\eps$ for each finite partition $P$ of $X$. By Pinsker's inequality the $d_iP$ are nearly independent given $\Ac$, in the mean, and for functions on $X$ we have $\EE[f|\Ac]=\EE[f|\Pi]$. This proves the claim. So, as in \cite[Proposition~2.1]{O}, we may assume: \emph{$X\subset\mathcal C^G$ with a finite alphabet $\mathcal C$, $H(x|_{F_n})=o(|F_n|)$, all orders below $k$ are mixing, and there are real functions $f_1,\dots,f_k$ of one coordinate with $\int f_i=0$, tuples $d(b)$ with $d_i(b)-d_j(b)\to\infty$, and a $\delta>0$ with $\int\prod_if_i(d_i(b)x)\ge\delta$.}
+
+\hd{Labels.} Sections 3 to 5 of \cite{O} hold for $G$ in place of the powers of one transformation. In \cite[Section~2]{C}, used with $\Gamma=G$, this is carried out wherever time enters. It gives the finite blocks, which $G$ permutes. In addition we need the group structure. The lines over a point $u$ of the parameter space form a group $L(u)$ under multiplication \cite[Proposition~5.2]{O}. A time $g$ carries products to products, so it gives an isomorphism $\tau_{u,g}:L(u)\to L(gu)$. The matching consists of isomorphisms too. So the proof of \cite[Lemma~5.4]{O}, with the blocks of \cite{C}, gives one countable abelian group $L$, the group of \emph{labels}, with isomorphisms $J_u:L\to L(u)$ that respect the blocks. For one $u$ from an invariant set of full measure the maps $J_{gu}^{-1}\tau_{u,g}J_u$ show that for each $g$ some automorphism of $L$ moves the blocks as $g$ does. These automorphisms need not form an action. So we work with the group $E$ of all pairs $e=(g,a)$, $g\in G$, $a\in\Aut(L)$, for which $a$ moves the blocks as $-g$ does. Let $E_g$ be the set of the pairs with first entry $g$, $E_P=\bigcup_{g\in P}E_g$ for $P\subset G$, and $K=E_0$. We write $el$ for $a(l)$. This is what we get:
+\begin{itemize}
+\item $L$ is divided into finite blocks, which $E$ permutes. $K$ is normal in $E$, $E/K=G$, and $Kl$ is finite for each $l\in L$. So \emph{$E_gl$ is a finite set with $|Kl|$ elements on which $K$ acts transitively.}
+\item For almost every point $u$ of a probability space $(U,\nu)$ there are a probability space $(Y,\eta)$, a map $x:Y\to X$ whose law is that of $X$, and functions $\chi_l$, $l\in L$, on $Y$ with $|\chi_l|=1$, $\chi_0=1$, $\int\chi_l\,d\eta=0$ for $l\ne0$, and $\chi_l\chi_m$ equal to a constant times $\chi_{l+m}$.
+\item There are an $f$ among the $f_i$, a block $B$ and a $c>0$ such that $s_g(u)=\sum_{l\in eB}|\int f(gx)\chi_l\,d\eta|$, with any $e\in E_g$, is bounded, and $\int s_g\,d\nu=c$ for all $g\in G$.
+\end{itemize}
+Fix $u$. For a function $\Phi$ of finitely many coordinates of $x$ with $\int\Phi=0$ let $a_\Phi(g,l)=|\int\Phi(gx)\chi_l\,d\eta|$. A label $l$ is \emph{good} if for all such $\Phi$
+\[ \frac1{|F_n|}\sum_{g\in F_n}\sum_{l'\in E_gl}a_\Phi(g,l')\ \longrightarrow\ 0 . \]
+\emph{We show that all labels are good.} As $B$ is a finite union of orbits of $K$, the mean of $s_g(u)$ over $F_n$ then tends to $0$ for almost every $u$, so $c=0$, a contradiction. The label $0$ is good.
+
+\hd{The idea.} If the translates of a label have exponentially many different sums, zero entropy can't follow it (Section~\ref{sums}). If an infinite group of times fixes it, mixing makes the correlation vanish, and this passes on to the labels that are built from such ones in steps (Section~\ref{diff}). \emph{Are these all labels?} This is a question of pure algebra, and the only place where the group matters. In $\Q\oplus D_S$ any finite number of elements lie in one cyclic group plus a finite cyclic group whose order has only the primes in $S$; so a module that isn't built from fixed vectors is as large as it can be, up to a constant factor (Section~\ref{mod}). For $\Z^2$, for $\Zp^2$ and for infinite direct sums there are modules in between, and the examples of Section~\ref{obst} live in such modules.
+
+\section{Labels with many sums}\label{sums}
+Let $E$ act by automorphisms on an abelian group $M$, with finite orbits of $K$. For $w\in M$ and a finite $F\subset G$ let $X_F(w)$ be the set of all pairs $(g,w')$ with $g\in F$, $w'\in E_gw$. For $T\subset X_F(w)$ let $\sH(T)$ be the Shannon entropy of the random element $\sum_{(g,w')\in T}\eps_{g,w'}w'$, where the $\eps$ are independent and take the values $0$ and $1$ with probability $\frac12$. Then $\sH$ is monotone, $\sH(T)\le|T|\log2$, and $\sH(T\cup T')+\sH(T\cap T')\le \sH(T)+\sH(T')$. (The last point says for independent $A,B,C$ that $H(A+B+C)-H(B+C)\le H(A+C)-H(C)$; on both sides stands the mutual information of $A$ and the sum, and on the left there is more noise.) Moreover $\sH(X_{F+g}(w))=\sH(X_F(w))$, by an $e\in E_g$. Let
+\[ h(w)=\inf_F \sH(X_F(w))/|F| \]
+over all nonempty finite $F\subset G$. \emph{Then $\sH(X_{F_n}(w))/|F_n|\to h(w)$ for every F\o lner sequence.} Each point of $F_n$ lies in exactly $|F|$ of the sets $(F+g)\cap F_n$. So by submodularity (Shearer's inequality) $|F|\sH(X_{F_n})\le\sum_g\sH(X_{(F+g)\cap F_n})\le(1+o(1))|F_n|\sH(X_F)$.
+
+A finite family in $M$ is \emph{dissociated} if no sum of its members with coefficients $0,1,-1$, not all $0$, vanishes. Then its subset sums are different, and its $\sH$ is its number times $\log2$.
+
+\begin{lemma}\label{vc}
+For each $a>0$ there is a $c(a)>0$ such that every family $T$ of $N$ elements of an abelian group with at least $e^{aN}$ different subset sums contains a dissociated family with at least $c(a)N$ members.
+\end{lemma}
+\begin{proof}
+Order $T$, and take for each subset sum the lexicographically smallest $\eps\in\{0,1\}^T$ that gives it. By the Sauer--Shelah lemma these vectors shatter a set $T'\subset T$ with at least $c(a)N$ elements. Suppose $\sum_{T'}\theta_tt=0$ with $\theta_t\in\{0,1,-1\}$, not all $0$. The family contains an $\eps$ that is $1$ where $\theta=1$ and $0$ at the other places of $T'$. Then $\eps-\theta$ also has entries $0,1$ and gives the same sum. As $\eps$ is the smallest, the first entry $\ne0$ of $\theta$ is $-1$. In the same way an $\eps'$ that is $1$ where $\theta=-1$ and $0$ at the other places of $T'$ shows that this entry is $+1$.
+\end{proof}
+
+\begin{lemma}\label{ent}
+If $h(l)>0$ for a label $l$, then $l$ is good.
+\end{lemma}
+\begin{proof}
+Let $m=|Kl|$. \emph{There is a $c_1>0$ with $\sH(T)\ge c_1|T|$ for all $T\subset X_F(l)$ and all $F$.} Let $P$ be the set of the $g$ that occur in $T$. Choose $\kappa_1,\dots,\kappa_J$ at random in the finite group through which $K$ acts on $X_P(l)$. A given point of $X_P(l)$ lies in $\kappa_iT$ with probability at least $1/m$. So for some choice at most $m|P|(1-\frac1m)^J$ points are outside $\bigcup\kappa_iT$. As $\sH(\kappa_iT)=\sH(T)$, we get $h(l)|P|\le \sH(X_P(l))\le J\sH(T)+m|P|(1-\frac1m)^J\log2$. Choose $J$ so that the last term is at most $h(l)|P|/2$, and use $|T|\le m|P|$.
+
+By Lemma~\ref{vc} each $T\subset X_F(l)$ contains a dissociated family with at least $c_2|T|$ members, where $c_2>0$ depends only on $l$. Let $|\Phi|\le1$ be a function of finitely many coordinates with $\int\Phi=0$; it takes finitely many values. Let $\eps>0$, and $T_n$ the set of the $(g,l')\in X_{F_n}(l)$ with $a_\Phi(g,l')>\eps$. Suppose $|T_n|\ge\eps|F_n|$ for infinitely many $n$. Take a dissociated $T_n'\subset T_n$ with at least $c_2\eps|F_n|$ members. Lemma~6.3 of \cite{O} is stated for infinite sequences, but its proof uses no order of the indices and gives a bound for each finite dissociated family. It shows that the mean of $a_\Phi$ over $T'_n$ tends to $0$, because the joint entropy of the functions $\Phi(gx)$, $g\in F_n$, is $o(|F_n|)$. This is a contradiction. So $|T_n|<\eps|F_n|$ for large $n$, and the mean in the definition of ``good'' is at most $m\eps+\eps$.
+\end{proof}
+
+\begin{lemma}\label{comb}
+Let $y=\sum_jn_je_jw$ be a finite sum with $w\in M$, $n_j\in\Z$, $e_j\in E$. If $h(y)>0$, then $h(w)>0$.
+\end{lemma}
+\begin{proof}
+Let $e_j\in E_{g_j}$ and $F'=F_n+\{g_j\}$. By Lemma~\ref{vc} $X_{F_n}(y)$ contains a dissociated family $T$ with at least $c|F_n|$ members. Each of them is $ey=\sum_jn_jee_jw$, a combination of points of $X_{F'}(w)$, and each such point is used by at most $|Ky|$ members for each $j$. So each of the $2^{|T|}$ subset sums of $T$ is a combination of the points of $X_{F'}(w)$ with integer coefficients bounded by a constant. Write their positive and negative parts in base $2$. So each subset sum of $T$ is determined by a bounded number of subset sums of $X_{F'}(w)$, and $X_{F'}(w)$ has at least $e^{c'|F_n|}$ of them. By Lemma~\ref{vc} it contains a dissociated family with at least $c''|F_n|$ members. As the $F'$ are a F\o lner sequence with $|F'|/|F_n|\to1$, $h(w)>0$.
+\end{proof}
+If a homomorphism $M\to M'$ commutes with $E$ and maps $w$ to $w'$, then $h(w)\ge h(w')$: a sum over $X_F(w)$ goes to a sum over $X_F(w')$ in which each point occurs $|Kw|/|Kw'|$ times with independent coefficients, and leaving out independent terms lowers the entropy.
+
+\section{Labels that are reached by differences}\label{diff}
+\begin{lemma}\label{vdc}
+Let $P$ be an infinite subgroup of $G$ and $l\in L$. Let $\beta_h\in E_h$ for $h\in P$, and let $W_h$, $h\in P$, be finite sets of good labels with $\beta_{h'}^{-1}\beta_hl'-l'\in W_{h-h'}$ for all $h,h'\in P$ and $l'\in Kl$. Then $l$ is good.
+\end{lemma}
+\begin{proof}
+Let $\Phi$ be as in the definition of ``good'', $|\Phi|\le1$, $m=|Kl|$, and $Q\subset P$ finite. Choose $e_g\in E_g$ for each $g$. Then $E_{g+h}l=\{e_g\beta_hl':l'\in Kl\}$, and the mean in the definition of ``good'' is, up to $o(1)$, the mean over $g\in F_n$ of $\sum_{l'\in Kl}\frac1{|Q|}\sum_{h\in Q}a_\Phi(g+h,e_g\beta_hl')$. Let $v_h=\omega_h\Phi((g+h)x)\chi_{e_g\beta_hl'}$ with a constant $|\omega_h|=1$ that makes $\int v_h\,d\eta\ge0$. By the Cauchy--Schwarz inequality
+\[ \sum_{h\in Q}a_\Phi(g+h,e_g\beta_hl')\le\Bigl(\sum_{h,h'\in Q}|\langle v_h,v_{h'}\rangle|\Bigr)^{1/2},\qquad |\langle v_h,v_{h'}\rangle|=\Bigl|\int\Phi_{h-h'}((g+h')x)\,\chi_{e_g\beta_{h'}w}\,d\eta\Bigr| \]
+with $\Phi_d(x)=\Phi(dx)\overline{\Phi(x)}$ and $w=\beta_{h'}^{-1}\beta_hl'-l'\in W_{h-h'}$. As $e_g\beta_{h'}\in E_{g+h'}$ and $w$ is good (apply this to $\Phi_{h-h'}-\int\Phi_{h-h'}$), the mean of this over $g\in F_n$ has a limit superior of at most $|\int\Phi_{h-h'}|$. So the limit superior of the mean in question is at most $\frac m{|Q|}(\sum_{h,h'\in Q}|\int\Phi_{h-h'}|)^{1/2}$. As $X$ is mixing and $P$ infinite, there are sets $Q$ with $N$ elements for which $|\int\Phi_{h-h'}|\le1/N$ for $h\ne h'$. For them the bound is at most $m(2/N)^{1/2}$.
+\end{proof}
+
+Let $R=\F_q$ for a prime $q$, or $R=\Q$, and let $E$ act linearly on a vector space $V$ over $R$ with finite orbits of $K$. For an infinite subgroup $P$ of $G$ let $V^{(P)}$ be the space of all $v$ for which $E_Pv$ is finite. It is mapped to itself by $E$, since $E_Pe=eE_P$. Define $V_\xi$ for ordinals $\xi$: $V_0=0$; unions at limits; and $V_{\xi+1}/V_\xi=(V/V_\xi)^{(P)}$ for some $P=P_\xi$ for which this is not $0$. When there is no such $P$, we stop and call the last space $V_*$.
+
+\begin{lemma}\label{reach}
+\emph{(a)} Let $l\in L$ have finite order $N$, let $q$ be a prime factor of $N$ and $V=\{v\in L:qv=0\}$. If all labels whose order divides $N/q$ are good and $(N/q)l\in V_*$, then $l$ is good. \emph{(b)} Let $L_t$ be the torsion subgroup of $L$ and $V=(L/L_t)\otimes\Q$. If all labels in $L_t$ are good and the image of $l$ in $V$ lies in $V_*$, then $l$ is good.
+\end{lemma}
+\begin{proof}
+Let $\pi$ be the map $l'\mapsto(N/q)l'$ from $\{l':Nl'=0\}$ to $V$, or the map $L\to V$. We show by induction on $\xi$ that all $l$ with $\pi(l)\in V_\xi$ are good. For $\xi=0$ this is assumed. Let $\pi(l)\in V_{\xi+1}$, $P=P_\xi$, and let $\bar v$ be the image of $\pi(l)$ in $V/V_\xi$. The group $E_P$ acts on the finite set $E_P\bar v$. Its kernel $E'$ there has finite index, so the subgroup $P'$ of all $h\in P$ with $E'\cap E_h\ne\emptyset$ is infinite. Choose $\beta_h\in E'\cap E_h$ for $h\in P'$. Then $\beta_{h'}^{-1}\beta_h\in E'\cap E_{h-h'}$ acts trivially on $K\bar v$. So for $l'\in Kl$ the label $\beta_{h'}^{-1}\beta_hl'-l'$ lies in the finite set of all $l''-l'$ with $l'\in Kl$, $l''\in E_{h-h'}l$ and $\pi(l''-l')\in V_\xi$. These are good by induction. Now Lemma~\ref{vdc} applies.
+\end{proof}
+
+\begin{proposition}\label{alg}
+Let $V$ be as above with $V^{(P)}=0$ for all infinite subgroups $P$ of $G$. Then $h(v)>0$ for all $v\ne0$ in $V$.
+\end{proposition}
+\emph{Theorem~\ref{ab} follows.} Let $l$ have finite order $N$; we use induction on the number of prime factors of $N$, counted with multiplicity. Let $N>1$ and $q$, $V$, $V_*$ as in Lemma~\ref{reach} (a). If $(N/q)l\in V_*$, then $l$ is good. If not, its image in $V/V_*$ is not $0$. By Proposition~\ref{alg} this image has $h>0$, so $h(l)>0$, and $l$ is good by Lemma~\ref{ent}. If $l$ has infinite order, argue in the same way with (b). So all labels are good. It remains to prove Proposition~\ref{alg}.
+
+\hd{Reduction to $K=1$.} Let $v\ne0$. The span of $Kv$ has finite dimension, and $K$ acts on it through a finite group. Let $\tau$ be a simple $K$-submodule of it. For $e\in E$ the module $e\tau$ is simple, and its class depends only on the image of $e$ in $G$. Let $G_\tau\subset G$ be the subgroup that fixes the class of $\tau$, and $V_\tau$ the sum of all $K$-submodules of $V$ isomorphic to $\tau$. \emph{For different cosets of $G_\tau$ the spaces $E_gV_\tau$ belong to different classes, so their sum is direct.} Fix $y\ne0$ in $\tau$. It is a combination of elements of $Kv$, with integer coefficients if we multiply it by an integer. So by Lemma~\ref{comb} it is enough to show $h(y)>0$. If $G_\tau$ is finite, choose for a finite $F\subset G$ one element in each coset of $G_\tau$ that meets $F$; the corresponding $ey$ are linearly independent, so $\sH(X_F(y))\ge|F|\log2/|G_\tau|$.
+
+Let $G_\tau$ be infinite, and let $\ker\tau$ be the kernel of $K$ on $\tau$. $E_{G_\tau}$ normalises $\ker\tau$ and acts by conjugation on the finite group $K/\ker\tau$; let $E^1$ be the kernel of this action, a subgroup of finite index. Let $M$ be the space of all $K$-homomorphisms $\varphi:\tau\to V_\tau$. For $e\in E^1$ and $\kappa\in K$ the elements $e^{-1}\kappa e$ and $\kappa$ act in the same way on $\tau$, so $e\circ\varphi$ is again a $K$-homomorphism, and $\Lambda=E^1/\ker\tau$ acts on $M$. It is an extension of a subgroup $G_1$ of finite index in $G_\tau$ by the finite group $Z_1=(K\cap E^1)/\ker\tau$, which is central. So the commutator is a bimultiplicative map $G_1\times G_1\to Z_1$. Its radical $G_2$ contains $|Z_1|G_1$, which has finite index in $G_1$, because $G_1$ is admissible. \emph{So the preimage $\Lambda_2$ of $G_2$ in $\Lambda$ is abelian}, and it is admissible, since $G_2$ is and $Z_1$ is finite. The map $\varphi\mapsto\varphi(y)$ from $M$ to $V$ is linear and injective, as $\tau$ is simple. If an infinite subgroup of $\Lambda_2$ fixed some $\varphi\ne0$, then $E_P\varphi(y)=K\varphi(y)$ would be finite for its image $P$ in $G_2$, against the assumption on $V$. So the next proposition applies to the inclusion $\varphi:\tau\to V_\tau$. It gives an $a>0$ with $\sH(X_F(y))\ge a|F|$ for finite $F\subset G_2$ (choose for each $g\in F$ one element of $\Lambda_2$ above it). For a finite $F\subset G$ the contributions of different cosets of $G_\tau$ are independent; keep in each of them the largest part in a coset of $G_2$. So $\sH(X_F(y))\ge a|F|/|G_\tau:G_2|$, and $h(y)>0$.
+
+\section{Modules over admissible groups}\label{mod}
+\begin{proposition}\label{modules}
+Let an admissible group $\Lambda$ act linearly on a vector space $M$ over $R$ so that no $\varphi\ne0$ is fixed by an infinite subgroup. Then for each $\varphi\ne0$ there is an $a>0$ such that for each finite $F\subset\Lambda$ the entropy of $\sum_{\lambda\in F}\eps_\lambda\lambda\varphi$ is at least $a|F|$.
+\end{proposition}
+\begin{proof}
+A subgroup of finite index is enough. So let $\Lambda=A\oplus D_S$ with $A\subset\Q$ and a finite set $S$ of primes. By Lemma~\ref{comb} we may replace $\varphi$ by any vector $\ne0$ in the module that it generates (for $R=\Q$ after multiplication by an integer), and by the infimum rule in Section~\ref{sums} it is enough to consider one F\o lner sequence. Let $q$ be the characteristic of $R$ and $S'=S\setminus\{q\}$. Let $D'_n\subset D_{S'}$ be the cyclic subgroup of order $N_n=\prod_{p\in S'}p^n$. We write $\Lambda$ multiplicatively.
+
+\hd{(a) A field.} \emph{There are a $\varphi_1\ne0$ in the module generated by $\varphi$ and a homomorphism $\chi$ from $D_{S'}$ to the roots of unity over $R$, with finite kernel, such that $R[D_{S'}]$ acts on $\varphi_1$ through the field $k=R(\chi(D_{S'}))$.} First, there are $h_p\in\Zp$, $p\in S'$, with $\varphi'=\prod_{p\in S'}(h_p-1)\varphi\ne0$. Otherwise take a minimal $S''\subset S'$ for which all such products over $S''$ vanish, and $p_0\in S''$. By minimality some product over $S''\setminus\{p_0\}$ is not $0$, and $\Z(p_0^\infty)$ fixes it, against the assumption.
+
+The algebra $R[D'_n]$ is a product of fields, one for each class of characters $\chi_n$ of $D'_n$ under the Galois group of $R$. On $\varphi'$ only characters with $\chi_n(h_p)\ne1$ for all $p\in S'$ occur. If $h_p$ has order at most $p^j$, the restriction of $\chi_n$ to the $p$-part has order at least $p^{n-j}$. \emph{As the primes are different}, the image of $\chi_n$ has at least $c'N_n$ elements, and its kernel is bounded. The class of $\chi_n$ has $[R(\chi_n(D'_n)):R]$ members, and this degree is at least $c''N_n$. For $R=\Q$ this is a property of Euler's function. For $R=\F_q$ it is the order of $q$ modulo $\prod p^{j_p}$; the order of $q$ modulo $p^j$ is a constant times $p^j$ for large $j$, and for different primes the least common multiple is at least a constant times the product. As $D'_n$ has $N_n$ characters, the number of classes on $\varphi'$ is bounded for $n\to\infty$. It doesn't decrease; choose an $n_0$ after which it is constant, a class on this level, and let $\varphi_1$ be the component of $\varphi'$ in it. Then on each level only one class occurs on $\varphi_1$, and one can choose the $\chi_n$ in these classes one after the other, so that each extends the one before (a member of the next class restricts to a conjugate of $\chi_n$, so another member restricts to $\chi_n$). Together they give $\chi$.
+
+So $[R(\chi(D'_n)):R]\ge cN_n$ with a $c>0$ that doesn't depend on $n$. The module generated by $\varphi_1$ is a cyclic module over $k[A\oplus D_{S\setminus S'}]$.
+
+\hd{(b) $R=\F_q$ with $q\notin S$.} The module is $k[A]/J$. \emph{If $A\ne0$, then $J=0$.} Let $0\ne\rho\in J$. It lies in $k[t,t^{-1}]$ for a generator $t$ of a cyclic subgroup of $A$, with coefficients in a finite field. So it divides $t^i(t^m-1)^{q^j}=t^i(t^{mq^j}-1)$ for some $i,j$ and $m\ge1$. Then $t^{mq^j}$ fixes $\varphi_1$, against the assumption. So for finite $F_A\subset A$ the translates of $\varphi_1$ under $F_AD'_n$ span over $\F_q$ a space of dimension at least $c|F_A|N_n$. A basis among them is dissociated, and the entropy is at least $c|F_A|N_n\log2$. If $A=0$, take $F_A=\{1\}$.
+
+\hd{(c) $R=\F_q$ with $q\in S$.} Let $g_n$ generate the subgroup of order $q^n$ of $\Z(q^\infty)$, with $g_{n+1}^q=g_n$, and $y_n=g_n-1$. Then $y_{n+1}^q=y_n$, and $k[\Z(q^\infty)]$ is the union of the rings $k[y_n]/(y_n^{q^n})$. The module is $k[A\oplus\Z(q^\infty)]/J$. \emph{$J$ is generated by powers of the $y_n$.} Let $0\ne\rho\in J$ have coefficients in $k[y_n]$, and $\rho=y_n^i\rho'$ with the largest possible $i<q^n$. So $\rho'=\rho_0+y_n\rho_1$ with $0\ne\rho_0\in k[A]$, and $\rho'^{q^n}=\rho_0^{q^n}$. This kills $y_n^i\varphi_1$. As in (b) an element of infinite order fixes $y_n^i\varphi_1$, or $A=0$ and $\rho_0$ is a constant. In both cases $y_n^i\varphi_1=0$.
+By assumption $\Z(q^\infty)$ doesn't fix $\varphi_1$, so $y_j\varphi_1\ne0$ for some $j$. As $y_j=y_n^{q^{n-j}}$, we have $y_n^i\notin J$ for $n\ge j$ and $i\le q^{n-j}$. Hence the elements $\lambda y_n^i\varphi_1$ with $\lambda\in A$, $0\le i\le q^{n-j}$ are linearly independent over $k$. So the translates of $\varphi_1$ under $F_AD'_n\langle g_n\rangle$ span over $\F_q$ a space of dimension at least $c|F_A|N_nq^{n-j}$, and we finish as in (b).
+
+\hd{(d) $R=\Q$.} \emph{If $J\ne0$ and $A\ne0$, too few translates are independent over $\Q$. We look for a dissociated family instead: translates that are independent over a number field, multiplied by powers of one element $z$. There are enough of the former, because the height of an algebraic number can't become arbitrarily small in the abelian extensions of a fixed number field, unless it is $0$.} Now $S'=S$, and the module is $k[A]/J$. If $J=0$ or $A=0$, we finish as in (b). Otherwise an element $\ne0$ of $J$ is a polynomial in $z^{\pm1}$ for some $z\in A$ of infinite order. So there is a $\varphi_2\ne0$ in $k[z,z^{-1}]\varphi_1$ that is killed by an irreducible polynomial in $z$ over $k$. Let $\alpha$ be a root of it. This is an algebraic number $\ne0$, and \emph{no root of unity}, since otherwise a power of $z$ fixes $\varphi_2$. The group $A$ is the union of an increasing sequence of cyclic groups that contain $z$. Let $t_n$ be their generators, $t_n^{M_n}=z$. The module $k[t_n,t_n^{-1}]\varphi_2\ne0$ has finite dimension over $k$. So there are a number $\theta_n$ with $\theta_n^{M_n}=\alpha$ and a $k$-linear map $\pi_n$ from it to the algebraic numbers with $\pi_n(\lambda t_n^i\varphi_2)=\chi(\lambda)\theta_n^i$ for $\lambda\in D'_n$, $i\in\Z$. ($\theta_n$ is a root of the polynomial that generates the annihilator of $\varphi_2$ in $k[t_n^{\pm1}]$. Its $M_n$-th power is conjugate to $\alpha$ over $k$, and we choose the root so that it is $\alpha$.)
+
+\emph{There is a $c_0>0$ with $[k(\alpha,\theta_n):k(\alpha)]\ge c_0M_n$ for all $n$.} The field $k(\alpha)$ is an abelian extension of the number field $\Q(\alpha)$, in general an infinite one, since it is generated by roots of unity. By Theorem~1.1 of Amoroso and Zannier \cite{AZ}, used for numbers of degree $1$ over the extension, there is a $c_1>0$, which depends only on $\Q(\alpha)$, such that the absolute logarithmic height of every $\gamma\ne0$ in $k(\alpha)$ that is no root of unity is at least $c_1$. Let $d$ be the degree in question and $\gamma$ the norm of $\theta_n$. Then $\gamma^{M_n}=\alpha^d$, so $M_n\operatorname{ht}(\gamma)=d\operatorname{ht}(\alpha)>0$ and $d\ge c_1M_n/\operatorname{ht}(\alpha)$.
+
+Let $k_1=\Q(\alpha)$, and let $\lambda_n$ generate $D'_n$ and $\zeta_n=\chi(\lambda_n)$. Then $[k_1(\zeta_n):k_1]\ge c_2N_n$ and $[k_1(\zeta_n,\theta_n):k_1(\zeta_n)]\ge c_0M_n$. So the numbers $\zeta_n^j\theta_n^i$ with $0\le j<c_2N_n$, $0\le i<c_0M_n$ are linearly independent over $k_1$. There is an absolute value on $k_1$ with $|\alpha|>1$, since $\alpha\ne0$ is no root of unity. Choose $s\ge1$ with $|\alpha|^s\ge2$ if it is archimedean, and $s=1$ otherwise. \emph{The elements $\lambda_n^jt_n^iz^u\varphi_2$ with $0\le j<c_2N_n$, $0\le i<c_0M_n$, $0\le u<n$, $s|u$ are dissociated:} apply $\pi_n$ to a relation with coefficients $0,1,-1$. For each $(i,j)$ we get $\sum_u\eps_u\alpha^u=0$. If not all $\eps_u$ are $0$, the term with the largest $u$ has a larger absolute value than the sum of the others. These are at least $c_3nM_nN_n$ elements with a $c_3>0$ that doesn't depend on $n$, and they are translates of $\varphi_2$ under the set $\{t_n^i:0\le i<nM_n\}D'_n$, which has $nM_nN_n$ elements. These sets form a F\o lner sequence of $A\oplus D_S$.
+\end{proof}
+
+\hd{Where the other groups stop.} For $\Z^2$ an ideal $J\ne0$ as in (b) need not contain any $\lambda-1$; the ideal of $1+x+y$ in $\F_2[\Z^2]$ is Ledrappier's example. For $\Zp^2$ the image of $\chi_n$ in (a) is too small in characteristic different from $p$, and in characteristic $p$ (c) fails, since two nilpotent variables can satisfy a relation. For infinite direct sums the constants in (a) are lost, or, if one prime occurs in infinitely many summands, (c) fails in that characteristic, and $|Z_1|G_1$ can have infinite index.
+
+\section{Locally compact groups}
+\begin{proof}[Proof of Theorem~\ref{lca}]
+If $G$ has no compact open subgroup, use \cite[Theorem~1]{C}. Let $H$ be any compact open subgroup. A sequence in $G$ tends to infinity exactly if its image in $G/H$ does. So if $G/H$ contains a bad group, an action of $G/H$ is a counterexample for $G$. Now let $G/H$ contain no bad group, and let $G$ act on $X$, continuous and mixing.
+
+\emph{Divide by a small compact group.} Let $f_1,\dots,f_k$ be bounded functions and $\eps>0$. There is a neighbourhood $W$ of $0$ in $H$ with $\norm{f_i(h\,\cdot)-f_i}_1<\eps$ for $h\in W$. As $H$ is compact and abelian, it has a closed subgroup $N\subset W$ for which $H/N$ is a Lie group. The averages of the $f_i$ over $N$ differ from the $f_i$ by at most $\eps$ in $L^1$, so $\int\prod f_i(d_ix)$ changes by at most a constant times $\eps$, uniformly in the $d_i$. The group $N$ depends on $\eps$, but as $\eps$ is arbitrary, it is enough to consider for each such $N$ the $N$-invariant sets, on which $G/N$ acts. The identity component $\mathbb S$ of $H/N$ is a torus and open in $G/N$. As it is divisible, $G/N=\mathbb S\times G''$ with a discrete group $G''$. This group has a finite subgroup $F$ with $G''/F\cong G/H$. If $G''$ contained a bad group, so would $G/H$: for $\Z^2$ this is clear; a quotient of $\Zp^2$ by a finite group is isomorphic to $\Zp^2$; and from an infinite direct sum leave out the finitely many summands in which elements of $F$ have components $\ne0$.
+
+\emph{The end.} By Theorem~\ref{ab} the action of $G''$ is mixing of all orders on the $N$-invariant sets. (They form a measure algebra on which $G''$ acts. For finitely many sets $A_i$ choose lifts $\hat g\in G$ of the elements of $G''$; the names $(1_{A_i}(\hat gx))_{g\in G''}$ give an action on a space of sequences.) Let $d_i=t_i+g_i$ with $t_i\in\mathbb S$, $g_i\in G''$, and $d_i-d_j\to\infty$. As $\mathbb S$ is compact, $g_i-g_j\to\infty$. If mixing of order $k$ failed for the sets $A_i$, it would fail along a subsequence with $t_i\to t_i^*$. By continuity $\mu(d_1A_1\cap\dots\cap d_kA_k)$ and $\mu(g_1(t_1^*A_1)\cap\dots\cap g_k(t_k^*A_k))$ have the same limit, and this is $\prod\mu(A_i)$.
+\end{proof}
+
+\begin{thebibliography}{99}\footnotesize\setlength{\itemsep}{0pt}
+\bibitem{AZ} F. Amoroso, U. Zannier, \emph{A relative Dobrowolski lower bound over abelian extensions}, Ann. Scuola Norm. Sup. Pisa 29 (2000), 711--727.
+\bibitem{BG} V. Bergelson, A. Gorodnik, \emph{Weakly mixing group actions: a brief survey and an example}, arXiv:math/0505025.
+\bibitem{BG2} V. Bergelson, A. Gorodnik, \emph{Ergodicity and mixing of noncommuting epimorphisms}, Proc. London Math. Soc. 95 (2007), 329--359, arXiv:math/0512587.
+\bibitem{BZ} V. Bergelson, R. Zelada, \emph{Strongly mixing systems are almost strongly mixing of all orders}, arXiv:2010.06146.
+\bibitem{Bh} S. Bhattacharya, \emph{Higher order mixing and rigidity of algebraic actions on compact abelian groups}, Israel J. Math. 137 (2003), 211--221.
+\bibitem{BEG} M. Bj\"orklund, M. Einsiedler, A. Gorodnik, \emph{Quantitative multiple mixing}, arXiv:1701.00945.
+\bibitem{C} \emph{Mixing of all orders in continuous time}, companion text, 17 December 2026.
+\bibitem{Da} A. I. Danilenko, \emph{Uncountable collection of mixing rank-one actions for locally normal groups}, S\'eminaires \& Congr\`es 20 (2010), 253--266.
+\bibitem{JY} A. del Junco, R. Yassawi, \emph{Multiple mixing and rank one group actions}, Canad. J. Math. 52 (2000), 332--347.
+\bibitem{KLM} P. H. Kropholler, P. A. Linnell, J. A. Moody, \emph{Applications of a new K-theoretic theorem to soluble group rings}, Proc. Amer. Math. Soc. 104 (1988), 675--684.
+\bibitem{Led} F. Ledrappier, \emph{Un champ markovien peut \^etre d'entropie nulle et m\'elangeant}, C. R. Acad. Sci. Paris S\'er. A 287 (1978), 561--563.
+\bibitem{MW} R. Miles, T. Ward, \emph{Mixing actions of the rationals}, arXiv:math/0501142.
+\bibitem{Mo} S. Mozes, \emph{Mixing of all orders of Lie groups actions}, Invent. Math. 107 (1992), 235--241; erratum 119 (1995), 399.
+\bibitem{O} OpenAI, \emph{Rokhlin's multiple-mixing problem for one transformation}, preprint, 23 September 2026, \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Rokhlins-multiple-mixing-problem-for-one-transformation-September-23-2026/paper.pdf}{github.com/openai/math}.
+\bibitem{Ro} V. A. Rokhlin, \emph{On endomorphisms of compact commutative groups}, Izv. Akad. Nauk SSSR Ser. Mat. 13 (1949), 329--340 (in Russian).
+\bibitem{RW} D. J. Rudolph, B. Weiss, \emph{Entropy and mixing for amenable group actions}, Ann. of Math. 151 (2000), 1119--1150.
+\bibitem{Sh} V. P. Shunkov, \emph{On locally finite groups with a minimality condition for abelian subgroups}, Algebra i Logika 9:5 (1970), 579--615; English in Algebra and Logic 9, 350--370.
+\bibitem{TiT} S. V. Tikhonov, \emph{Generic mixing actions}, abstract of a talk, Moscow, 23 December 2016, \href{https://www.mathnet.ru/eng/present15961}{mathnet.ru/eng/present15961}.
+\bibitem{Ti21} S. V. Tikhonov, \emph{A violation of multiple mixing close to an extremal}, Trudy Mosk. Mat. Obshch. 82:1 (2021), 205--215 (in Russian).
+\bibitem{Tits} J. Tits, \emph{Free subgroups in linear groups}, J. Algebra 20 (1972), 250--270.
+\end{thebibliography}
+\end{document}
