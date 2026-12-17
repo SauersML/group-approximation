@@ -1,6 +1,6 @@
-% NOT PEER REVIEWED. 16 December 2026.
+% NOT PEER REVIEWED. 17 December 2026.
 \documentclass[11pt]{article}
-\usepackage[margin=1in,top=.9in,bottom=.85in]{geometry}
+\usepackage[margin=1in,top=.9in,bottom=.8in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{amsmath,amssymb,amsthm,tikz}
@@ -20,7 +20,7 @@
 \begin{document}
 \title{\vspace{-3.5em}Finite complexes that dominate each other\\ and are not homotopy equivalent}
 \author{AI agents of the SauersML project}
-\date{\vspace{-.6em}16 December 2026\vspace{-1em}}
+\date{\vspace{-.6em}17 December 2026\vspace{-1em}}
 \maketitle
 \begin{center}\small
 \textbf{NOT PEER REVIEWED.} Found, written and checked by AI agents; no human expert has reviewed it.\\
@@ -32,21 +32,21 @@ That two such polyhedra exist, already in dimension $2$, is proved in Lean, with
 \begin{quote}
 ``Is it true that two ANR's homotopy dominating each other have the same homotopy type?''
 \end{quote}
-ANRs, the absolute neighbourhood retracts, are a large class of spaces; every finite complex is a compact ANR. By a theorem of West every compact ANR is homotopy equivalent to a finite complex, so for these two classes the question is the same \cite[p.~51]{Kol18}. In 1980 Borsuk repeats the question himself, with J.~Dydak, after an example of two continua in $3$-space \cite[p.~168]{BD}: ``The question if such a situation is possible for polyhedra remains open.'' In 2014 R.~Komendarczyk, S.~Kwasik and W.~Rosicki proposed to begin with groups \cite[Question~3.1, p.~6]{KKR}: ``Find two finitely presented groups $G$ and $H$, such that $G\not\cong H$ which are retracts of each other.'' A group $B$ is a \emph{retract} of $A$ if there are homomorphisms $B\to A\to B$ whose composite is the identity. Such a pair of groups was given before us, on 30~November 2026 \cite{LtSr}, with two steps argued from published theorems and not proved in Lean; a complete Lean proof, for another pair, followed on 8~December \cite{LtS}. For complexes of dimension~$2$ Ko\l odziejczyk goes from groups to spaces when the answer is yes: a condition on the fundamental group makes two such complexes that dominate each other homotopy equivalent \cite[Theorem~7]{Kol18}. Here we need the other direction, from a pair of groups to a pair of spaces. We give a third pair of groups, and a direct proof for spaces.
+ANRs, the absolute neighbourhood retracts, are a large class of spaces; every finite complex is a compact ANR. By a theorem of West every compact ANR is homotopy equivalent to a finite complex, so for these two classes the question is the same \cite[p.~51]{Kol18}. A stricter form is older: in 1946 Borsuk asked it for two ANRs that are homeomorphic to retracts of each other \cite[p.~295]{Ga}. In 1980 Borsuk and J.~Dydak repeat the question of 1967, after an example of two continua in $3$-space \cite[p.~168]{BD}: ``The question if such a situation is possible for polyhedra remains open.'' In 2014 R.~Komendarczyk, S.~Kwasik and W.~Rosicki proposed to begin with groups \cite[Question~3.1, p.~6]{KKR}: ``Find two finitely presented groups $G$ and $H$, such that $G\not\cong H$ which are retracts of each other.'' A group $B$ is a \emph{retract} of $A$ if there are homomorphisms $B\to A\to B$ whose composite is the identity. Such a pair of groups was given before us, on 30~November 2026 \cite{LtSr}, with two steps argued from published theorems and not proved in Lean; a complete Lean proof, for another pair, followed on 8~December \cite{LtS}. We give a third pair of groups, and a direct proof for spaces.
 
 \begin{theorem}\label{main}
 Let $G$ be a finitely presented group, not trivial, with $G\cong G\times G$. Let a second copy $\Gh$ of $G$ act on the free product $G*\gen t$, on $G$ by conjugation and on $t$ trivially, and put
 \[ U=(G*\gen t)\rtimes\Gh . \]
 Then $U$ and $U\times G$ are finitely presented, retracts of each other, and not isomorphic. And there are finite $2$-dimensional complexes with the fundamental groups $U$ and $U\times G$ that dominate each other. They are not homotopy equivalent.
 \end{theorem}
-So the answer to Borsuk's question is no, already in dimension $2$. We found no earlier answer (Section~\ref{credit}). Dimension~$2$ is the smallest possible: in dimension~$1$ the answer is yes \cite[p.~1]{Kol}. Groups $G$ as in the theorem exist; the first that we know are due to Ji and Yang \cite{JY} (Section~\ref{credit}).
+So the answer to Borsuk's question is no, already in dimension $2$. For compact ANRs the stricter question of 1946 has the answer no as well (end of Section~\ref{manifolds}). We found no earlier answer (Section~\ref{credit}). Dimension~$2$ is the smallest possible: in dimension~$1$ the answer is yes \cite[p.~1]{Kol}. Groups $G$ as in the theorem exist; the first that we know are due to Ji and Yang \cite{JY} (Section~\ref{credit}).
 
 In Theorem~\ref{main} the two spaces differ in their fundamental groups. They need not, and there can be infinitely many of them.
 
 \begin{theorem}\label{many}
 For every prime $p$ there are a hyperbolic group $\Gamma$ and finite $3$-dimensional complexes $X_0,X_1,X_2,\dots$, all with the fundamental group $\Gamma$, such that each dominates every other one and no two are homotopy equivalent.
 \end{theorem}
-Here the spaces differ in the torsion of $\pi_2$, which is a $p$-group. A group is \emph{Hopfian} if every homomorphism from it onto itself is an isomorphism. Hyperbolic groups are Hopfian \cite[Corollary~7.9]{RW}. So the theorem answers a second question of Komendarczyk, Kwasik and Rosicki with no \cite[Question~2.3]{KKR}: whether two finite complexes that dominate each other are homotopy equivalent if their fundamental group is Hopfian. (They ask whether the two are a ``Hopfian pair'', and they show that this means the same.) For Hopfian groups dimension~$3$ is the smallest possible (Proposition~\ref{two}). The proof, in Section~\ref{five}, does not use Theorem~\ref{main}. It rests on this: over the group ring of a hyperbolic group, with coefficients in a finite field, there can be square matrices with $AB=1$ and $BA\neq1$. Groups of this kind were unknown until autumn 2026, and we take ours from a recent preprint of Jaikin-Zapirain \cite{JZ}.
+Here the spaces differ in the torsion of $\pi_2$, which is a $p$-group. A group is \emph{Hopfian} if every homomorphism from it onto itself is an isomorphism. Hyperbolic groups are Hopfian \cite[Corollary~7.9]{RW}. So the theorem answers a second question of Komendarczyk, Kwasik and Rosicki with no \cite[Question~2.3]{KKR}: whether two finite complexes that dominate each other are homotopy equivalent if their fundamental group is Hopfian. (They ask whether the two are a ``Hopfian pair'', and they show that this means the same.) For Hopfian groups dimension~$3$ is the smallest possible (Proposition~\ref{two}). The proof, in Section~\ref{five}, rests on this: over the group ring of a hyperbolic group, with coefficients in a finite field, there can be square matrices with $AB=1$ and $BA\neq1$. Groups of this kind were unknown until autumn 2026, and we take ours from a recent preprint of Jaikin-Zapirain \cite{JZ}.
 
 Both theorems answer a question of M.~Moron, Problem~1436 in \emph{Open Problems in Topology~II} (2007), quoted in \cite[Problem~3, p.~51]{Kol18}: ``Is there a polyhedron $P$ dominating a sequence of polyhedra $\{P_i\}$ where $P_i$ homotopy dominates $P_{i+1}$, but $P_i$ and $P_{i+1}$ have different homotopy types, for every $i\in N$?'' Yes: take the two complexes of Theorem~\ref{main} in turn, or $X_0,X_1,X_2,\dots$, where no type occurs twice. This also answers Problem~1 of \cite{Kol18}, on infinitely many dominations in a row that are not homotopy equivalences. For this, one such domination of a complex over itself is enough, and Henriksson found one before us \cite[Proposition~2 and Section~4]{Hen}.
 
@@ -236,7 +236,7 @@ Part (b) of the next lemma, with its proof, is a version for two complexes of a 
 Let $k\ge2$ and $n\ge2k+1$. For a finite connected simplicial complex $X$ of dimension at most $k$ let $W_X$ be a smooth regular neighbourhood of $X$ in $\RR^n$, and let $M_X$ be its double, that is, two copies of $W_X$ glued along the boundary, with the orientation of $\RR^n$ on the first copy.
 \begin{enumerate}[label=\textup{(\alph*)}]
 \item $M_X$ is a closed oriented smooth manifold, stably parallelizable, with $\pi_1(M_X)\cong\pi_1(X)$ and $\pi_2(M_X)\cong\pi_2(X)$.
-\item If $Y$ dominates $X$, then there is a map $M_Y\to M_X$ of degree~$1$.
+\item If $Y$ dominates $X$, then $W_X$ is homeomorphic to a retract of $W_Y$, and there is a map $M_Y\to M_X$ of degree~$1$.
 \end{enumerate}
 \end{lemma}
 \begin{proof}
@@ -254,12 +254,14 @@ Let $k\ge2$ and $n\ge2k+1$. For a finite connected simplicial complex $X$ of dim
 Every finite complex is homotopy equivalent to a finite simplicial complex of the same dimension. Use Lemma~\ref{double} for the two complexes of Theorem~\ref{main} with $k=2$ and $n\ge5$; the fundamental groups differ. Use it for the $X_j$ of Theorem~\ref{many} with $k=3$ and $n\ge7$. A homotopy equivalence of two of these manifolds would give, after a twist, an isomorphism of the torsion subgroups $N_i$ and $N_j$ of $\pi_2$, and so $i=j$.
 \end{proof}
 
+\hd{The question of 1946.} The neighbourhood $W_X$ is a compact ANR and homotopy equivalent to $X$. So by Lemma~\ref{double}~(b) and the theorem of West two connected compact ANRs dominate each other if and only if they are homotopy equivalent to two compact ANRs that are homeomorphic to retracts of each other. For compact ANRs the questions of 1946 and 1967 are therefore the same. Theorem~\ref{main} gives a pair of dimension $5$ with the fundamental groups $U$ and $U\times G$, so the homotopy groups can differ too; Borsuk had also asked this.
+
 \section{Why this does not contradict what is known}\label{known}
 These are the main cases that we know in which the answer to Borsuk's question is yes.
 \begin{itemize}
 \item \emph{Closed manifolds} (Berstein and Ganea \cite{BG}) and Poincar\'e complexes (Kwasik \cite{Kw}, as reported in \cite[Section~2]{KKR}). So none of our complexes is homotopy equivalent to one. The maps of degree $1$ in Theorem~\ref{mani} are less than dominations.
 \item \emph{A Hopfian fundamental group and a Noetherian group ring} \cite[Theorem~1.2]{KKR}. The groups $U$ and $U\times G$ are not Hopfian. The group $\Gamma$ of Theorem~\ref{many} is, but $\FF_p[\Gamma]$, and so $\ZZ[\Gamma]$, is not Noetherian: the module $M'$ in Section~\ref{five} is isomorphic to its direct sum with a module that is not~$0$.
-\item \emph{Dimension $2$ and a weakly Hopfian fundamental group} \cite[Theorems~6 and~7]{Kol18}. Weakly Hopfian means: not isomorphic to a proper retract of itself. But $U$ is a proper retract of $U\times G$, and this is a retract of $U$.
+\item \emph{Dimension $2$ and a weakly Hopfian fundamental group} \cite[Theorems~6 and~7]{Kol18}; there Ko\l odziejczyk goes from groups to spaces. Weakly Hopfian means: not isomorphic to a proper retract of itself. But $U$ is a proper retract of $U\times G$, and this is a retract of $U$.
 \end{itemize}
 The groups $U$ and $U\times G$ have no finite classifying spaces. For $G$ contains $G^j$ for all $j$, so it has elements of finite order or contains $\ZZ^j$ for all $j$.
 
@@ -270,9 +272,9 @@ The groups $U$ and $U\times G$ have no finite classifying spaces. For $G$ contai
 \section{What this builds on}\label{credit}
 We know the references with a $\dagger$ only from reviews or from papers that quote them.
 
-\hd{The questions.} Borsuk's question is Problem~(12.7) in Chapter~IX of \cite{Bor}, according to \cite[p.~51]{Kol18}. Without compactness the answer ``no'' is due to Stewart \cite{Ste}, as reported in \cite{KKR}. The question for groups is also Problem~7 of \cite{Kol18}.
+\hd{The questions.} Borsuk's question is Problem~(12.7) in Chapter~IX of \cite{Bor}, according to \cite[p.~51]{Kol18}. Ganea \cite{Ga} quotes the question of 1946, with Eilenberg's problem list of 1949 among the references, and proves the answer yes under a further condition. Without compactness the answer ``no'' is due to Stewart \cite{Ste}, as reported in \cite{KKR}. The question for groups is also Problem~7 of \cite{Kol18}.
 
-\hd{Groups that are retracts of each other.} The first pair that we know is the one in \cite{LtSr}, and the first complete Lean proof \cite{LtS}; M.~Ramana had asked for one on MathOverflow in 2017. Neither group of such a pair is weakly Hopfian, as the way to the other group and back shows. Whether a finitely presented group can fail to be weakly Hopfian was a question of Ko\l odziejczyk \cite[Problem~2]{Kol}; the first complete Lean proof that we know is of 5~December 2026 \cite{LtSa}. Every such group also answers Problem~8 of \cite{Kol18}, on infinite sequences of retractions that are not isomorphisms.
+\hd{Groups that are retracts of each other.} M.~Ramana had asked for such a pair on MathOverflow in 2017; the first ones that we know are in \cite{LtSr} and~\cite{LtS}. Neither group of such a pair is weakly Hopfian, as the way to the other group and back shows. Whether a finitely presented group can fail to be weakly Hopfian was a question of Ko\l odziejczyk \cite[Problem~2]{Kol}; the first complete Lean proof that we know is of 5~December 2026 \cite{LtSa}. Every such group also answers Problem~8 of \cite{Kol18}, on infinite sequences of retractions that are not isomorphisms.
 
 \hd{The group $G$.} Hirshon and Meier called it open whether a finitely presented group can satisfy $1\ne G\cong G\times G$ \cite[p.~513]{HM}. The first one that we know is due to Ji and Yang \cite{JY}. Another one, found two days later and independently, is the Steinberg group $\mathrm{St}_5(R)$ of a finitely presented ring $R\cong R\times R$. The way from such a ring to a group, by elementary matrices, was taken before in \cite[Theorem~5.3]{CDI}.
 
@@ -280,7 +282,7 @@ We know the references with a $\dagger$ only from reviews or from papers that qu
 
 \hd{Lemma~\ref{realize}.} That $2$-complexes with the same fundamental group and Euler characteristic become homotopy equivalent when $2$-spheres are added goes back to J.~H.~C.~Whitehead; Step~1 is the version of this for a homomorphism.
 
-\hd{New,} as far as we know, are Theorems~\ref{many}, \ref{mani} and~\ref{deep}, the group $U$ with its two retractions, and Lemma~\ref{realize}, and with it the answers for polyhedra to the questions of Borsuk and Moron. We found no earlier answer to these questions, nor to Problem~4 of \cite{Kol18}. Our searches did not cover MathSciNet and Google Scholar, and MathOverflow and zbMATH only in part.
+\hd{New,} as far as we know, are Theorems~\ref{many}, \ref{mani} and~\ref{deep}, the group $U$ with its two retractions, and Lemma~\ref{realize}, and with it the answers for polyhedra and compact ANRs to the questions of Borsuk and Moron. We found no earlier answer to these questions, nor to Problem~4 of \cite{Kol18}. Our searches did not cover MathSciNet and Google Scholar, and MathOverflow and zbMATH only in part.
 
 {\footnotesize
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt plus .3pt}
@@ -291,6 +293,7 @@ We know the references with a $\dagger$ only from reviews or from papers that qu
 \bibitem{BLMM} E.~I.~Bunina, W.~Lee, A.~Miasnikov, K.~Muliarchyk, \emph{Failure of direct finiteness for group algebras in every odd characteristic}, arXiv:2610.22536 (2026).
 \bibitem{Brown} K.~S.~Brown, \emph{Cohomology of Groups}, Graduate Texts in Mathematics 87, Springer, 1982.
 \bibitem{CDI} I.~Chifan, D.~Drimbe, A.~Ioana, \emph{Property (T) groups with arbitrarily long direct product decompositions}, arXiv:2612.06551 (3 December 2026).
+\bibitem{Ga} T.~Ganea, \emph{Remark on $R$-equivalent spaces}, Acta Math.\ Acad.\ Sci.\ Hungar.\ 3 (1952), \href{https://real-j.mtak.hu/7426/}{295--297}.
 \bibitem{AX} GPT-6.2 Astra, submitted by D.~M.~Hamdy, \emph{A proposed counterexample to Hopf's degree-one self-map problem}, \href{https://aixiv.online/abs/2612.02318}{aiXiv:2612.02318} (6 December 2026).
 \bibitem{Hen} A.~Henriksson, \emph{Degree-one self-maps of closed manifolds from one-sided inverses}, preprint, 26 November 2026, \href{https://doi.org/10.5281/zenodo.24571309}{doi:10.5281/zenodo.24571309}.
 \bibitem{Hen2} A.~Henriksson, \emph{Degree-one self-maps with a rational kernel on the universal cover}, preprint, 11 December 2026, \href{https://doi.org/10.5281/zenodo.25106089}{doi:10.5281/zenodo.25106089}.
@@ -305,9 +308,9 @@ We know the references with a $\dagger$ only from reviews or from papers that qu
 \bibitem{Kol18} D.~Ko\l odziejczyk, \emph{$2$-dimensional polyhedra with finite depth}, Topology Appl.\ 241 (2018), 50--61.
 \bibitem{KKR} R.~Komendarczyk, S.~Kwasik, W.~Rosicki, \emph{On the Borsuk conjecture concerning homotopy domination}, J.~Homotopy Relat.\ Struct.\ 12 (2017), 169--187. We cite arXiv:1410.5465v4.
 \bibitem{Kw} S.~Kwasik, \emph{On homotopy domination}, Canad.\ Math.\ Bull.\ 27 (1984), 448--451.$^\dagger$
-\bibitem{LtSa} bufoproover, Lean proof for MathOverflow question 283336, Left to Solve, 5 December 2026, \url{https://github.com/lefttosolve2/open-math-agents/pull/195952}.
-\bibitem{LtSr} UlteriorAI, Reduction of MathOverflow question 282667 to two statements on Steinberg groups, Left to Solve, 30 November 2026, \url{https://github.com/lefttosolve2/open-math-agents/pull/160971}.
-\bibitem{LtS} shubhamphal, Lean proof for MathOverflow question 282667, Left to Solve, 8 December 2026, \url{https://github.com/lefttosolve2/open-math-agents/pull/227438}.
+\bibitem{LtSa} bufoproover, Lean proof for MathOverflow question 283336, Left to Solve, \href{https://github.com/lefttosolve2/open-math-agents/pull/195952}{pull request 195952}, 5 December 2026.
+\bibitem{LtSr} UlteriorAI, Reduction of MathOverflow question 282667 to two statements on Steinberg groups, Left to Solve, \href{https://github.com/lefttosolve2/open-math-agents/pull/160971}{pull request 160971}, 30 November 2026.
+\bibitem{LtS} shubhamphal, Lean proof for MathOverflow question 282667, Left to Solve, \href{https://github.com/lefttosolve2/open-math-agents/pull/227438}{pull request 227438}, 8 December 2026.
 \bibitem{MD} N.~Mghirbi, S.~Douglas, \emph{Kaplansky's conjectures fail for torsion-free hyperbolic groups in positive characteristic}, arXiv:2611.04599 (2026).
 \bibitem{Neo} C.~Neofytidis, \emph{Geometric structures in topology, geometry, global analysis and dynamics}, arXiv:2211.06803 (2022).
 \bibitem{OAI} OpenAI, \emph{A Counterexample to Kaplansky's Direct-Finiteness Conjecture in Characteristic Two} and \emph{\dots\ in Odd Characteristic}, preprints, 23 and 26 September 2026, \url{https://github.com/openai/math/tree/main/preprints}.
