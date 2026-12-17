@@ -1,3 +1,4 @@
+import GroupApproximation.Aspherical.CliqueRetract
 import GroupApproximation.Aspherical.FanChart
 import GroupApproximation.Aspherical.Conical
 import GroupApproximation.Aspherical.Twist
@@ -223,10 +224,10 @@ theorem exists_conical_circle [Fintype I] (hne : V₁.Nonempty)
     rw [h, a0 ξ] at h2
     have h3 : A (S.toFan (S.coreMap hφ ξ).1) = 0 := h2
     exact S.toFan_ne_zero V₁ φ _ (A.map_eq_zero_iff.1 h3)
-  obtain ⟨y₀, hy₀⟩ := hne
-  have x₀ : S.CoreNbhd V₁ φ := S.coreMap hφ (vtx (G.induce V₁) ⟨y₀, hy₀⟩)
-  have s₀ : Metric.sphere (0 : E) 1 :=
-    ⟨_, normalized_mem (d0 (vtx (G.induce V₁) ⟨y₀, hy₀⟩))⟩
+  haveI : Nonempty V₁ := hne.to_subtype
+  obtain ⟨ξ₀⟩ : Nonempty (Realization (G.induce V₁)) := nonempty_realization _
+  have x₀ : S.CoreNbhd V₁ φ := S.coreMap hφ ξ₀
+  have s₀ : Metric.sphere (0 : E) 1 := ⟨_, normalized_mem (d0 ξ₀)⟩
   -- the embedding in the sphere
   let j : Realization (G.induce V₁) → Metric.sphere (0 : E) 1 := fun ξ ↦
     direction s₀ (S.dirPart A (S.coreMap hφ ξ))
