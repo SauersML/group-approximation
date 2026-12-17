@@ -23,7 +23,7 @@ however weak, holds for all pairs. Let $G$ be an infinite, finitely generated, a
 such that no orbit equivalence with $S$ has $\varphi$-integrable cocycles. This answers a question of Delabie, Koivisto, Le Ma\^\i tre and Tessera. For $G=\Z$ the action is explicit: it is built on an example of Vershik from 1970, slowed down.
 \end{abstract}
 
-\noindent\textbf{Note.} This text and its proofs were found, written and read by AI agents. No human expert has reviewed them, and nothing in them has been checked in Lean.
+\noindent\textbf{Note.} This text and its proofs were found, written and read by AI agents. No human expert has reviewed them. For $G=\Lambda=\Z$ and the dyadic odometer $S$, Theorem~\ref{thm:A} without the statement on the entropy has been proved in Lean, in the repository of \cite{DR}, but by a different proof. The proof given here has not been checked in Lean.
 
 \section{Introduction}
 
@@ -59,11 +59,11 @@ labellings of the leaves alike. This example and this count are the core of our 
 the theorem, since an orbit equivalence does not carry one sequence onto the other; it only interleaves them, with a loss on both sides. We fill the pauses between the $u_k$ with independent digits and show that then even an interleaving is impossible (Lemma~\ref{lem:tree}).
 
 \paragraph{What else was known.} For $\Z$ and $\varphi(t)\ge c\log(1+t)$ an orbit equivalence as above preserves the entropy, by D.~Kerr and H.~Li \cite{KL}; see \cite{CJLT}. So the content of the theorem is in slower functions, and in entropy $0$. For pairs
-of \emph{groups} it is known that no $\varphi$ is universal: for all amenable $\Lambda$ and all $\varphi$ there is an amenable group without a $\varphi$-integrable measure equivalence coupling to $\Lambda$ \cite[Cor.~1.7; Cor.~5 on arXiv]{DKLT}. In the other direction, for every
+of \emph{groups} it is known that no $\varphi$ is universal: for all amenable $\Lambda$ and all $\varphi$ there is an amenable group without a $\varphi$-integrable measure equivalence coupling to $\Lambda$ \cite[Cor.~1.7; Cor.~5 on arXiv]{DKLT}; between $\Z^n$ and $\Z^m$, $n>m$, the exact threshold on the scale of iterated logarithms is due to C.-H.~Jiao \cite{Ji}. In the other direction, for every
 sublinear $\varphi$ any two transformations of rank one are $\varphi$-integrably orbit equivalent \cite[Thm.~A]{CP}; for odometers this is due to P.~Naryshkin and S.~Petrakos \cite{NP}. The step from $R$ to $T$ in \eqref{eq:Z}, a lift through a factor map along the
 orbits, is used by C.~Correia and S.~Petrakos in the proof of \cite[Thm.~B]{CP}, and for direct products in \cite[Section~2]{RW}. That integrable equivalences can be composed, with a loss, is \cite[Prop.~2.26]{DKLT} for couplings of groups; we use a crude pointwise form, Lemma~\ref{lem:rate}.
 
-We found no earlier answer to the question. In December 2026 we searched the web, the records of arXiv papers at DataCite, and zbMATH Open; MathSciNet and the arXiv listing of the last weeks were not searched.
+We found no earlier answer to the question. In December 2026 we searched arXiv, zbMATH Open and the web; MathSciNet was not searched.
 
 \section{The action \texorpdfstring{$T$}{T}}\label{sec:T}
 
@@ -172,7 +172,7 @@ binary tree. For each of them at least $N/2$ of the $N$ pairs have equal colours
 \begin{remark}
 (1) Both cocycles are used: \eqref{eq:nest} has two inclusions. If only one cocycle has to be $\varphi$-integrable, the proof does not apply.
 (2) One action $T$ serves countably many functions $\varphi_i\to\infty$ and actions $S_i$ at once, since \eqref{eq:f} is needed for large $n$ only: take $f$ with $f(n)\ge f_i(n)$ for $n\ge i$.
-(3) The question in \cite{DKLT} is about increasing functions, and Theorem~\ref{thm:A} answers it in full. In \cite[Question~40]{CorT} the function is only called unbounded; unbounded functions that do not tend to infinity are not treated here.
+(3) The question in \cite{DKLT} is about increasing functions, and Theorem~\ref{thm:A} answers it in full. In \cite[Question~40]{CorT} the function is only called unbounded; with the constant $C$ in our definition, Theorem~\ref{thm:A} is false for some unbounded functions that do not tend to infinity: if $\varphi$ vanishes outside the whole numbers and at $0$, every orbit equivalence will do, with an irrational $C$.
 (4) In a talk of October 2026 \cite{CorS} C.~Correia asked the question again, and also whether any two transformations are $\log^\beta$-integrably orbit equivalent for $\beta<1$, and whether any two with the same entropy are
 $\log$-integrably orbit equivalent. By Theorem~\ref{thm:A} for $S=R$, with $\varphi(t)=\log(1+t)^\beta$ and $\varphi(t)=\log(1+t)$, both answers are no.
 (5) For concave sublinear $\varphi$ a criterion for the transformations that are $\varphi$-integrably orbit equivalent to an odometer, and another proof of Theorem~\ref{thm:A}, without the statement on the entropy, are in \cite{DR}.
@@ -188,6 +188,7 @@ $\log$-integrably orbit equivalent. By Theorem~\ref{thm:A} for $S=R$, with $\var
 \bibitem{DKLT} T.~Delabie, J.~Koivisto, F.~Le Ma\^\i tre, R.~Tessera, \emph{Quantitative measure equivalence between amenable groups}, Ann.\ H.\ Lebesgue 5 (2022), 1417--1487, arXiv:2002.00719.
 \bibitem{DHZ} T.~Downarowicz, D.~Huczek, G.~Zhang, \emph{Tilings of amenable groups}, J.\ reine angew.\ Math.\ 747 (2019), 277--298, arXiv:1502.02413.
 \bibitem{Dye} H.~A.~Dye, \emph{On groups of measure preserving transformations. I}, Amer.\ J.\ Math.\ 81 (1959), 119--159.
+\bibitem{Ji} C.-H.~Jiao, \emph{Sharp iterated-logarithmic thresholds for quantitative measure and orbit equivalence between integer lattices}, arXiv:2609.15816.
 \bibitem{KL} D.~Kerr, H.~Li, \emph{Entropy, virtual Abelianness, and Shannon orbit equivalence}, arXiv:2202.10795.
 \bibitem{La} S.~Laurent, \emph{Standardness and nonstandardness of next-jump time filtrations}, Electron.\ Commun.\ Probab.\ 18 (2013), no.~56.
 \bibitem{NP} P.~Naryshkin, S.~Petrakos, \emph{Quantitative orbit equivalence for $\mathbf Z$-odometers}, Adv.\ Math.\ 494 (2026), arXiv:2510.16749.
