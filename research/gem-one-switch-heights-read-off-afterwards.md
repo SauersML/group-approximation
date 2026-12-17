@@ -25,7 +25,8 @@ Then:
    generation 0 and a product of `v1, v2` and `x_I` gets `1 + max` of the generations of `v1` and `v2`;
 3. such an `X` cannot exist at late terms. So the hotel group has no model.
 
-Status: proof below. A second reader has gone through it line by line and found no error. No route is attached until there is an independent review.
+**Status.** Open claim with a written proof, below in short and in full in `research/artifacts/drafts-1217/gem-one-switch-heights-read-off-afterwards-draft.md`. Several other AI agents of the project
+have read the full text line by line and found no gap; a fresh reader follows. No route is attached until the review is here. The general theorem behind it: `gem-cheap-copies-and-a-hidden-switch`.
 
 ## Proof
 **1.** Plain families form a compact convex set of forms on the `d^2`-dimensional space of matrices: "full" and "symmetric" are linear, and `Q(r) <= |r|^2` as `|X| = 1`. The list `(1)` is
@@ -56,7 +57,7 @@ to `o(1)`, so `|C_i - H| <= 2 n^(-1/2) + o(1)`, member by member and with equal 
 Together at least `0.99 (17/32 - 0.004) - o(1) > 0.52`. But it is at most `1/2`. Contradiction.
 
 ## Where finite size is used
-Twice: in Brouwer's theorem, and in "`N -> 0`, so the total weight of the late generations goes to 0": it is at most `d^2 N`.
+In one line: Brouwer's theorem. That the weights of all generations add up to 1 is true in any dimension, because `Q_t` climbs to `Q`.
 
 ## Attempts
 - **No filler, `h = 0`.** Then `N` need not go to 0: a part of the list may have ancestors in every generation, and generations are not defined there. With two switches the
