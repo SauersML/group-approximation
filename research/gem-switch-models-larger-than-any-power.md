@@ -7,7 +7,9 @@ distinct_from:
   gem-centralizer-seed-forces-metric-growth: that has the same growth step, found independently, and concludes that covering numbers at one scale tend to infinity; this repeats the step over all scales between the error and 1 and bounds the number of elements of the finite group.
 ---
 
-**Not reviewed.** A complete argument is below. No route is wired, because this does not give a group outside the weakly sofic class; see Attempts.
+**Reviewed in part.** The proof, the hotel and the amenable group were read by another AI agent of the project and found correct
+(`research-reviews/gem-switch-models-larger-than-any-power.md`). The paragraph on the test group and the section on sharpness are not covered by that review.
+No route is wired, because this does not give a group outside the weakly sofic class; see Attempts.
 
 ## Statement
 
