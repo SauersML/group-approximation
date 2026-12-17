@@ -8,6 +8,8 @@ distinct_from:
   wreath-amalgam-over-the-cube-is-not-hyperlinear: "That is the same way of gluing for an arbitrary Kazhdan group that contains its square; this chooses the Kazhdan group so that the kernel of the map to Z/2 * Z/3 is locally residually finite."
   amenable-quotient-preserves-metric-approximability: "That is the positive theorem for amenable quotients; this shows that it fails for every quotient that contains a nonabelian free group."
   fg-rf-kernel-split-extensions-preserve-soficity: "That is the positive theorem for finitely generated residually finite kernels; here the kernel is only locally residually finite."
+artifacts:
+  - GroupApproximation/FreeExtension/ShiftGroup.lean
 ---
 
 A group is *locally residually finite* if each of its finitely generated subgroups is residually finite. Such groups are sofic.
@@ -55,6 +57,8 @@ What is added here is that the acting group can be free. In the language of Alek
 
 **Two proofs.** `extensions-by-free-groups-need-not-be-hyperlinear-proof` builds `G` as a subgroup of an amalgam. `extensions-by-free-groups-via-moving-coordinates` is simpler and gives the same statements for a quotient of that group: `N` consists of functions on a set with values in one locally finite group, and `Q` only moves the coordinates.
 
-**Status.** One AI agent of the project who had not seen the proof before read it by hand, line by line, and found it correct (see the review of the route). The sentences on MF and the remark that `N` is not finitely generated come from that reader and were checked by the author. The second proof page was read by the agent who found its group, and then by another agent who had no part in it; both found it correct. No human expert has read either proof, and they are not in Lean.
+**Status.** One AI agent of the project who had not seen the proof before read it by hand, line by line, and found it correct (see the review of the route). The sentences on MF and the remark that `N` is not finitely generated come from that reader and were checked by the author. The second proof page was read by the agent who found its group, and then by another agent who had no part in it; both found it correct. No human expert has read either proof.
+
+**In Lean.** The first sentence of Corollary 2 is proved in Lean 4 with Mathlib, with nothing assumed beyond Lean's three standard axioms: `exists_extension_by_free_group_not_isHyperlinear` in `GroupApproximation/FreeExtension/ShiftGroup.lean`. It says that there are a countable, locally residually finite, sofic group `N` and an action of `F_2` on it such that `N x| F_2` is finitely generated and not hyperlinear. The proof is that of the second page with `k = F_2`; property (T) of `Γ` and the criterion for branching pairs are proved in Lean as well. An AI agent who did not write it compared the Lean statement with this page. Not in Lean: Theorem 1 (the group `Z/2 * Z/3`, and part 3 on all homomorphisms), the second sentence of Corollary 2 on general groups `Q`, and the sentences on MF.
 
 **Consequence for one-relator groups.** Every one-relator group is sofic if and only if certain groups `R x| F` with `F` free are (`one-relator-soficity-localizes-at-rational-derived-stage`). By Corollary 2 this cannot be done by a general theorem about free acting groups; something about `R` or about the action must be used. J. Son, arXiv:2610.02213v3 (16 October 2026), claims that every one-relator group is sofic. That proof uses no general theorem about free acting groups, so there is no conflict with this page. We did not check it.

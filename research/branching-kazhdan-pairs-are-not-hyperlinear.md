@@ -7,6 +7,8 @@ distinct_from:
   kazhdan-compression-pairs-normalize-all-tracial-models: "That needs the ambient group to be Kazhdan; this has no hypothesis on the ambient group, and uses two commuting subgroups instead."
   brin-2v-tracial-collapse: "That is a quantitative statement for the one group 2V; this is a qualitative criterion for a class of groups."
   a-t-menable-groups-have-no-rigid-compression-defect: "That is a limit of the compression method in Haagerup groups; this is a positive criterion."
+artifacts:
+  - GroupApproximation/TwoTapes/Branching/Criterion.lean
 ---
 
 **What this rests on.** The route `branching-kazhdan-pairs-via-internal-commutants` uses one deep input, `kazhdan-commutants-are-internal`. It is due to Jihao Liu (*Nonhyperlinear groups exist*, manuscript of 20 September 2026, Theorem 1.2 / 6.7), and a derivation from that manuscript was accepted on main before this node was written (`kazhdan-internality-from-blocks-and-exhaustion`). It is also Theorem B of a preprint of autumn 2026 (arXiv:2609.37761v2), whose proofs are based on that manuscript, so the two are not independent. The proof of Theorem B was read in this lane on 2026-12-15 by three fresh AI referees, each on a different part (sections 2 and 3; section 4; section 5 and the deduction of Theorem B in section 6), and none found a gap. So each part was read once here. It is not machine-checked,
@@ -32,6 +34,16 @@ numbers, with any dimensions `d_k ≥ 1`. Then for every homomorphism `π : G �
 
 `G` is arbitrary: it need not be finitely generated, and property (T) is not assumed for it. There are such pairs in groups
 without property (T): see `wreath-amalgam-over-the-cube-is-not-hyperlinear`.
+
+**In Lean.** `GroupApproximation/TwoTapes/Branching/Criterion.lean` proves this with nothing assumed beyond Lean's three standard axioms. The Lean theorem speaks of families of maps `φ_i : G → U(n_i)` that are asymptotically
+multiplicative in the normalized Hilbert-Schmidt norm along an arbitrary filter. It says that the matrices of any two elements of `A` asymptotically commute, and so do those of any two elements of `D` (`IsBranchingPair.tendsto_comm`,
+`tendsto_comm'`). For ultrafilters this is the theorem above, since unitaries of the ultraproduct lift to unitary matrices. Every element of the normal closure of `[A,A]` tends to 1 (`asympTrivial`), and if `A` is not abelian, `G` is neither
+hyperlinear nor sofic (`not_isHyperlinear`, `not_isSofic`). The proof follows the route `branching-kazhdan-pairs-via-prediction`. An AI agent who did not write it compared the Lean statements with this page.
+
+**A more general form, also in that file.** Say that `D` *branches into* `A` if for every `n` there are `r_1, …, r_n` in `G` such that `r_i^(-1) r_j` conjugates `D` into `A` for all `i ≠ j`. Let `A` and `D` be Kazhdan subgroups that commute
+elementwise, each branching into the other, and let `φ_i` be as above. Take `a, a'` in `A` and `d, d'` in `D`. At each stage take the smaller one of `‖[φ_i(a), φ_i(a')]‖_2` and `‖[φ_i(d), φ_i(d')]‖_2`. It tends to 0 (`tendsto_min_comm`). So if
+neither `A` nor `D` is abelian, `G` is not hyperlinear (`not_isHyperlinear_of_branches`). In a branching pair each of the two groups branches into the other: with `y` in `Y` take the words `(y x_2)^i y x_1` for `D` into `A`, and `(x_2 y)^i x_1 y`
+for `A` into `D`.
 
 ## What each hypothesis does
 
