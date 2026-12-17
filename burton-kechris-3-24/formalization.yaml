@@ -183,9 +183,9 @@ sources:
     location: "Adv. Math. 302 (2016), 309-322"
     relationship: background
     note: >-
-      Shows that a distal action that is weakly contained in a strongly ergodic action is a factor of
-      it. Step 2 and the steps after it have a similar aim: to turn an approximate imitation into an
-      exact algebraic object. The action of this package is not distal, so the theorem does not
+      Shows that a measure distal action that is weakly contained in a strongly ergodic action is a
+      factor of it. Step 2 and the steps after it have a similar aim: to turn an approximate imitation into an
+      exact algebraic object. The action of this package is not measure distal, so the theorem does not
       apply to it. Not used in the proof.
 
   - title: Bounded generation and Kazhdan's property (T)

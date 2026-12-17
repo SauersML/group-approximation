@@ -70,11 +70,11 @@ factor cannot be left out. L. Gohla and A. Thom refer to the question in
 and Tucker-Drob, or their Remark 3 for finite index, gives what is needed there. What is added here are the
 counterexamples.
 
-Step 3 follows an idea of M. Burger (1991; not opened), which
-[Y. Shalom](https://doi.org/10.1007/BF02698832) (1999) carried over to polynomial rings;
-[M. Kassabov](https://arxiv.org/abs/math/0502237) (2005) defines the regions by comparing degrees, as here. Step 4 is close to the
-Fourier proof of the linearity test of M. Blum, M. Luby and R. Rubinfeld (1993) by [M. Bellare, D. Coppersmith, J. Håstad, M. Kiwi and M. Sudan](https://doi.org/10.1109/18.556674) (1996). Kechris's
-article was read in the author's copy, not in the journal. We claim no approval by anybody cited here.
+Step 3 follows an idea of M. Burger (1991), which [Y. Shalom](https://doi.org/10.1007/BF02698832) (1999) carried over to polynomial
+rings; [M. Kassabov](https://arxiv.org/abs/math/0502237) (2005) defines the regions by comparing degrees, as here. Step 4 is close to
+the Fourier proof of the linearity test of M. Blum, M. Luby and R. Rubinfeld (1993) by [M. Bellare, D. Coppersmith, J. Håstad, M. Kiwi
+and M. Sudan](https://doi.org/10.1109/18.556674) (1996). Of the works named here without a link, only Kechris's article of 2012 was
+opened, in the author's copy. We claim no approval by anybody cited here.
 
 ## What can be used elsewhere
 
