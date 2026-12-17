@@ -16,7 +16,8 @@ projection
 
   `P u = (1 + ∑ i, ⟨S i u, u⟩ S i) / 2`.
 
-It is quadratic in `u`, and so there is a linear map `T` on matrices with
+That these are the lines of `𝕆²` is not proved in this file. The projection is quadratic in `u`, and
+so there is a linear map `T` on matrices with
 `T (u uᵀ) = (P u - u uᵀ) / 7` for all unit vectors `u`. It preserves the identity, the trace and
 positivity.
 
@@ -104,7 +105,9 @@ def CayleyDeterminant : Prop :=
     ∀ H : Matrix (Fin 16) (Fin 16) ℝ, H.PosSemidef → det H ≤ det (cayleyMap S H)
 
 /-- The inequality for the Cayley plane, with its case of equality. Here `16` is the dimension and
-`22 = 16 + 8 - 2` the volume entropy. A quotient by 0 is 0 in Lean; this excludes nothing. -/
+`22 = 16 + 8 - 2` the volume entropy. The determinant below the line is 0 only if `H` is a
+projection of rank one, and then `det H = 0` too; both parts are trivial there, since a quotient by
+0 is 0 in Lean. -/
 def CayleyInequality : Prop :=
   ∀ S : Fin 9 → Matrix (Fin 16) (Fin 16) ℝ, IsSymmSystem S →
     ∀ H : Matrix (Fin 16) (Fin 16) ℝ, H.PosSemidef → trace H = 1 →
