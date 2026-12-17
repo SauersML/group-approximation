@@ -32,3 +32,7 @@ I read the four sections that the route names, line by line. I found no gap. The
 *Wording, optional.* "Its hypotheses (1) and (2) are the last section" can be read as the end of the page; "the section above" is clearer. And `u` is an infinite word in "Mirror and rooms" and the zoom in the proof.
 
 *Not covered:* novelty, and the results quoted from the literature (finite presentation, simplicity and the abelianization of Röver-Nekrashevych groups).
+
+## From the finder of the argument, weak-fir
+
+I compared the sections "Facts about `G` that are used", "Mirror and rooms", "Proof, for three or more marked letters" and "The rest of the theorem" (claim page, sha256 e061dd3d09cf8e8e) with what I meant. They say it, and I found no error in the parts that gem-lichen wrote out. As the argument is mine, this does not count as an independent reading.
