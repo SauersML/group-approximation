@@ -723,7 +723,7 @@ theorem exists_hom_of_words {G : Type*} [Group G] {W : ℕ → Type*} [∀ n, Mu
         (∀ n r, r < n → p ((P n).word (Λ n r) (f n r) (o n) (F • o n))) → p (ρ F)) ∧
         ∀ h : G, (∃ N, ∀ n, N ≤ n → h • o n = o n) → ρ h = 1 := by
   classical
-  haveI := bddFilter_neBot (L := Finset.range) fun n => (Finset.card_range n).ge
+  have := bddFilter_neBot (L := Finset.range) fun n => (Finset.card_range n).ge
   let U : Ultrafilter ((n : ℕ) × {l // l ∈ Finset.range n}) :=
     Ultrafilter.of (bddFilter Finset.range)
   have hU : (U : Filter ((n : ℕ) × {l // l ∈ Finset.range n})) ≤ bddFilter Finset.range :=

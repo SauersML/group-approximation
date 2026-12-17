@@ -308,7 +308,7 @@ theorem le_or_exists (D : Domain l E u) (D' : Domain z E' u)
   by_cases h : E ≤ E'
   · exact Or.inl h
   right
-  obtain ⟨a, ha, ha'⟩ := SetLike.not_le_iff_exists.1 h
+  obtain ⟨a, ha, ha'⟩ := not_le_iff_exists_mem_notMem.1 h
   rw [D'.mem_iff] at ha'
   obtain ⟨g, hg⟩ := not_forall.1 ha'
   refine ⟨g⁻¹, D.mem_of_same _ fun h => ?_⟩

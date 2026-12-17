@@ -188,7 +188,8 @@ theorem above_iff_of_lifts {n : ℕ} (hn : 1 ≤ n) {h h' : fixing orientationPr
     (smul_baseClass_eq_iff h h').1 e
   have L : IsLift (toHomeo (h⁻¹ * h')) (k⁻¹ * k') (φ⁻¹ * φ') := H.inv.mul H'
   obtain ⟨g, hg⟩ := exists_zpowers_eq h1 L
-  have hw : ∀ x, KeepsWinding (toHomeo (h⁻¹ * h')) x := (h⁻¹ * h').1.2
+  have hw : ∀ x, KeepsWinding (toHomeo (h⁻¹ * h')) x :=
+    mem_orientationPreserving.1 (h⁻¹ * h').1.2
   have hc : g * (φ⁻¹ * φ') (circleGen n) * g⁻¹ = circleGen n :=
     conj_eq_of_conj_eq_or_inv (hw basePoint) (toHomeo_fix _) L
       (eq_or_eq_inv_of_zpowers (b := circleGen n)

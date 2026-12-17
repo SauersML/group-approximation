@@ -177,7 +177,7 @@ example : Nontrivial MappingClassGroup := by
     have h3 : (Equiv.swap 0 1 : Equiv.Perm (Fin 2)) 0 = 0 := by rw [h2, Equiv.Perm.one_apply]
     rw [Equiv.swap_apply_left] at h3
     exact absurd h3 (by decide)
-  haveI : Nontrivial (Equiv.Perm (Fin 2)) := ⟨⟨_, _, h1⟩⟩
+  have : Nontrivial (Equiv.Perm (Fin 2)) := ⟨⟨_, _, h1⟩⟩
   exact h.nontrivial
 
 end LochNessFiniteQuotients
