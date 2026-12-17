@@ -16,3 +16,6 @@
    trace or dimension can work. Here the integer sizes of the blocks (log-dimension) are used, so this wall is passed.
 7. MISSING: a proof of GAP that fits in ten lines, without the famous theorems. Guess: an abelian subgroup with a paradoxical dual.
 8. LENGTH: 2 pages if GAP is ten lines.
+9. CORRECTION (17 Dec, from gem-moth's zoo). GAP is false for some H with everything in 3: H = the moves of Thompson's V on one half,
+   K and L = those on two quarters. V is sofic by a preprint (arXiv:2610.25415), so GAP plus the count of 5 cannot both hold there.
+   So "perfect + two commuting copies" is not enough: a proof of GAP must use something that V does not have.

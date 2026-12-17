@@ -1,4 +1,9 @@
 # gem-wren-1: The hidden door (a count, nothing else)
+DEAD FOR GOLD (gem-moth, gem-hail). If S is weakly sofic, so is G, whatever else S is: gem-glue-is-free-for-weak-soficity on main, Statement 3.
+If S is not weakly sofic, we are done before the card starts. So the sentence in 7 is false for every S that could help.
+For shuffles and average matrices it is also dead when S is residually finite and all f^j(S) are closed in its profinite topology: then G is sofic.
+There are no hidden doors at all among weakly sofic groups: gem-weakly-sofic-epimorphisms-are-onto. Among sofic groups there are.
+What stays: the exact half (item 4), and the warning. The rest is kept as it was.
 (Second version. Items 5, 7, 8 and the last part are changed after cards/ANSWER-gem-wren-1.md by weak-bamboo.)
 
 1. If my club sits inside your club and both have the same number of members, they are the same club; so in a finite world whoever is friends

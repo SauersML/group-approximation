@@ -1,4 +1,5 @@
 # Count the colourings: a rule that turns colourings of n colours into colourings of n+1 colours without ever repeating itself
+STATUS: NOT NEW. The proof is in gem-puddle-4, and by gem-frost-2 (family A) such groups EXIST in every characteristic p, so "open as far as I know" below is out of date. Item 1 is on main as `gem-local-point-counts-balance-in-every-group`; item 2 is in WEAK.md. Never hyperlinear or MF. Dropped.
 In one sentence: N cards can be coloured in 2^N ways, so no fair rule turns two-colourings into four-colourings without two of them becoming the same.
 
 **Picture.** Every card looks only at a few cards nearby (reached by fixed moves of G) and picks its new colour from what it sees. On finitely many

@@ -12,14 +12,16 @@
 6. WALLS. 1: only "the set of lists is compact" uses d (generation j needs 2^j directions, there are d^2). 2: good groups have no hotel; "copies are free
    + the check feels its switch" fails there. 3, 4: not used. 5: the draw compares u and v at the same place, so a bad corner is compared with
    itself. 6: finitely many moves, fixed before the model. 7: one step only. 8: no number grows; the comparison is a draw. 9: matrices. 10: nothing uniform in d.
-7. MISSING. A second reader. (Sections 1-3 of the paper are kept: hotel, model, copies are free.)
-8. LENGTH. Sections 4, 5, 6 of PAPER.tex (3.5 pages) become about 1.5. Whole paper about 6.5 pages. Not bronze yet: hotel and "copies are free" must shrink too.
+7. MISSING. Nothing known: gem-needle and gem-magpie read it and it stands. PROOF-gem-lichen.md is shorter (one switch), build on that. (Sections 1-3 of the paper are kept: hotel, model, copies are free.)
+8. LENGTH, measured on real TeX (gem-piston/mid.tex, whole text gem-piston/paper-piston.tex, never compiled): from "The numbers" to the end
+   13562 -> 9561 characters, whole paper 32339 -> 28309, so about 9 -> 7.9 pages. Fewer ideas, but NOT bronze. Hotel, model and "copies are free"
+   are more than half of what is left.
 
 ## What it replaces
 | present paper | now | why it cannot go lower (proofs in the Cairn page gem-one-parent-or-no-labels-is-not-enough) |
 |---|---|---|
 | integer labels from -7 to L, cap L, "L is rare" | the generation 0, 1, 2, ... of a matrix in its family tree | without labels no fair game sees the gain: average it over all symmetries of the Pauli matrices and it is 0 |
-| 16 patterns, 4 switches, 4 checks | 4 patterns, 2 switches, 2 checks | "later of two parents" costs a factor 2, "one later" another 2 |
+| 16 patterns, 4 switches, 4 checks | 4 patterns, 2 switches, 2 checks | CORRECTED: it can go lower. 4 is forced only if generations count in powers of 2. gem-lichen: 2 patterns, 1 switch. Below that nothing: without a switch the list (1) is its own child |
 | 3 copies on each side | 2 parents | with ONE parent: generations with P(j) = e(1-e)^j. The child has the same generations up to 2e, so no rule that compares generations sees a gain |
 | minimax, fair game, unbeaten list | Brouwer, X = X' | some fixed point or minimax theorem is needed: this is where "finite" enters |
 | quiet, lambda, C, 10^-5, "The numbers" | nothing; one number n | |

@@ -21,14 +21,15 @@
 
 8. LENGTH. With the shelves about 7 to 8 pages, or 1 page less with gem-spring-1. With the sentence in 7, about 3.
 
-## The four pictures, and which proof each belongs to
+## The five pictures, and which proof each belongs to
 | file in story-ink/ | it proves | use it when |
 |---|---|---|
 | p4-a-hotel-in-its-own-room | no exact imitation by d x d matrices | the winner has the seed "part as large as the whole" (also over a field, by dimensions) |
 | p1-six-where-four-is-the-most | not MF, errors included | the winner counts something that is a whole number |
 | p2-the-long-diagonal | copies are free | the winner needs Pythagoras |
 | p3-one-shelf-higher | the new list wins | the winner still has labels |
+| p5-a-family-that-is-its-own-child | not sofic, not hyperlinear, not MF | the winner is the fixed point with two parents (`gem-one-switch-heights-read-off-afterwards`) |
 
-My choice for THE picture is p1. All cats are `\cat` of the paper; `sleeper.tex` adds the same cat asleep (`\sleeper[lamp,down]{x}{y}{scale}`).
-`ink.py` writes TikZ and SVG from one description. All four SVG files have been rendered and
+My choice for THE picture is p1 for MF alone, and p5 if one proof does all three rulers. All cats are `\cat` of the paper; `sleeper.tex` adds the same cat asleep (`\sleeper[lamp,down]{x}{y}{scale}`).
+`ink.py` writes TikZ and SVG from one description. All five SVG files have been rendered and
 looked at (`look.sh` does it). The TikZ versions come from the same description but have not been compiled yet. If your proof wins, tell me its steps and I draw it.

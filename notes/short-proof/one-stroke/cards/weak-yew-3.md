@@ -1,4 +1,4 @@
-# weak-yew-3: Switches can be counted over every field
+# weak-yew-3: Switches can be counted over every field (same plan as weak-willow-3, found separately; see also gem-mirror-3)
 1. **Idea.** A switch (do it twice, nothing happened) splits any room into what it keeps and what it flips, and we can count both, in every number system.
 2. **Picture.** A row of commuting switches cuts the room into boxes, one for every on/off pattern. Whoever moves the switches moves the boxes, and a
    box and its image are equally big.

@@ -1,4 +1,6 @@
 # A move is a slice of cake: draw it as its graph, and count dimensions instead of taking averages.
+STATUS: OPEN HOLE. The edge lemma is family F of gem-frost-2 (almost commuting with few = near commuting with all), false for infinite H in general.
+gem-moth (ZOO.md, animal 5): with H residually finite, closed copies t^j H t^-j and only ONE letter t the group is sofic, so the edge lemma is false for all such H.
 Kind FREE, gem-otter, card 2. Aim: the hotel argument for ranks over every field, so with card 1 for all finite groups.
 
 **Picture.** A matrix x on V is the slice W_x = {(v, xv)} of the double cake V+V. "x commutes with h" says "h maps the slice to itself".

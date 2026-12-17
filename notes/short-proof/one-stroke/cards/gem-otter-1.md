@@ -1,4 +1,7 @@
 # In a simple group nobody gets only a crumb: if one move is visible, all moves are visible at the same size.
+STATUS: NOT NEW. Already on main: `fg-simple-weakly-sofic-groups-are-finite-field-linear-sofic`, `non-weakly-sofic-iff-non-finite-field-linear-sofic-group`. Use those pages.
+COMPARED (17 Dec): this card starts from the statement of the published Theorem 4, so it does NOT close the step sketched in print. Main already proves that step in full:
+`conjugacy-and-projective-rank-null-sequences-agree`. With it, `fg-simple-weak-sofic-linear-sofic-via-nst-conjugacy` needs no scale argument. No second route landed.
 Kind FREE, gem-otter, card 1. WHAT IT WOULD GIVE: gold becomes silver. "Some group is not weakly sofic" <=> "some group is not linear sofic over finite fields".
 
 **Picture.** A cake is shared among all moves of G. In a simple group every move is a product of finitely many copies (conjugates) of any other

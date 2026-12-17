@@ -1,4 +1,5 @@
 # gem-hourglass-3: the smallest good imitation contains a smaller one (infinite descent)
+STATUS: DUPLICATE, set aside. Family D in gem-frost-2 (gem-chess-1, gem-moss-2, gem-pebble-2 and others); see also `gem-shrinking-relator-descent-is-impossible` on main.
 1. **Idea.** Take the smallest imitation that is good enough. The group forces a smaller one inside it that is just as good. Impossible.
 2. **Picture.** An hourglass inside an hourglass. The sand is the errors: each half gets half of the sand, never more.
 3. **Group.** G contains a copy G1 of itself and an element a of order 2 that commutes with G1. If G shuffles N cards, then G1 shuffles the

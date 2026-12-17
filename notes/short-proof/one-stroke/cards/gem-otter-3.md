@@ -1,4 +1,5 @@
 # Cut the cake: if the whole has few bad crumbs per cherry, one of the pieces does too. Keep cutting until the piece is one crumb.
+STATUS: NO PROOF. 3 is family D of gem-frost-2, mostly shut there (C <= 1 fails for average rulers). 3b is family C, a restatement of the whole problem.
 Kind FREE, gem-otter, card 3. (3b at the end is a different idea: infinitely many sweets, finitely many boxes.)
 
 **Picture.** bad = number of cards where some rule fails. good = number of cards that the move w really moves. Not sofic means exactly:

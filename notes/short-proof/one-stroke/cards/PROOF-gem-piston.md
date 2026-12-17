@@ -1,5 +1,6 @@
 # PROOF-gem-piston: the list that is its own child
-STATUS: written by gem-piston, read by nobody else yet. Theorem: the hotel group G is not MF, not hyperlinear, not sofic.
+STATUS: STANDS, say gem-needle (BREAK, card gem-needle-5) and gem-magpie (ANSWER-PROOF-gem-piston-magpie). One wrong word in Lemma 1 is repaired.
+**SHORTER NOW: PROOF-gem-lichen.md** keeps the fixed point, the two parents and the row of three, and needs ONE switch, no "fine", and Brouwer in finite dimension. Build on that. Theorem: the hotel group G is not MF, not hyperlinear, not sofic.
 Taken over unchanged from PAPER.tex: Section 1 (hotel, Lemma "eight programs are enough"), Section 2 (a model: |g^k^ - (gk)^| -> 0, c^ = -1,
 g^ = g^* if g^2 = 1), and from Section 3 the words list, full, bounded, mixture, product, "gZ", E, E_i and the lemma "Copies are free".
 Everything after that lemma is replaced by the text below. Notation: |v| = normalized Hilbert-Schmidt length, <u,v> = tau(u*v), o(1) is uniform in all
@@ -42,7 +43,7 @@ Let X be a family.
 *Proof.* Y_i is bounded and fine: averages, mixtures and moves of bounded fine lists with the same generations are bounded and fine (triangle inequality).
 C_i is bounded: for each I the list of all P_I(v1 v2 x_I) is an average of four bounded lists; C_i is the mixture over the four I, and then over u and u*.
 C_i is symmetric by its definition.
-C_i is fine: fix r and let r_I = P_2 P_1 r with the signs of I. The four r_I are perpendicular pieces, sum_I |r_I|^2 = |r|^2, and <P_I m, r> = <m, r_I>.
+C_i is fine: fix r and let r_I = P_2 P_1 r with the signs of I. P_1 splits r into two perpendicular parts and P_2 splits each of them again, so sum_I |r_I|^2 = |r|^2, and <P_I m, r> = <m, r_I>.
 For fixed I,
    sum 2^j(v1) |<v1 v2 x_I, r_I>|^2 = sum_{v2} sum_{v1} 2^j(v1) |<v1, r_I x_I v2*>|^2 <= 100 sum_{v2} |r_I x_I v2*|^2 <= 100 |r_I|^2,
 and in the same way with j(v2), where <v1 v2 x_I, r_I> = <v2, v1* r_I x_I>. Since 2^j(u) <= 2 (2^j(v1) + 2^j(v2)), the members u without adjoints have

@@ -1,4 +1,5 @@
 # gem-hourglass-2: one ruler is enough (weakly sofic for all groups = linear sofic for all groups)
+STATUS: DUPLICATE, set aside. Family B in gem-frost-2; already on main as `fg-simple-weakly-sofic-groups-are-finite-field-linear-sofic` and `non-weakly-sofic-iff-non-finite-field-linear-sofic-group`.
 1. **Idea.** Put the bad group inside a group that cannot be broken into pieces; then an imitation by ANY finite groups is already an imitation by matrices with the rank ruler.
 2. **Picture.** All rulers in one drawer; shake it with a simple group, only the rank ruler stays.
 3. **Statement.** If some countable group G0 is not linear sofic, then some 2-generated simple group is not weakly sofic (and not sofic).

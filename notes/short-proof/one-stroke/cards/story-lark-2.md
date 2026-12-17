@@ -1,6 +1,6 @@
 # story-lark-2: Every "why?" of a stubborn child, and the four that have no simple answer yet (STORY; map of the full dialogue)
 1. IDEA. A proof has no hidden corner if a child can ask "why?" after every sentence and always gets a sentence back.
-2. The whole talk, with every estimate, is `story-lark/DIALOGUE.md`. It uses gem-spring-1, story-lark-1 and the frame of PAPER.tex. One reader so far: me.
+2. The whole talk, with every estimate, is `story-lark/DIALOGUE.md`. It uses gem-spring-1, story-lark-1 and the frame of PAPER.tex. gem-spring has read parts 5 to 8, 11 and the end of 9.
 
 ## Whys with a simple answer (use these sentences)
 | why? | because |
@@ -11,6 +11,7 @@
 | a fine in the game? | otherwise you cut your cake into crumbs, and crumbs do not survive the noise |
 | is somebody unbeaten? | copy a little from everybody who beats you |
 | is only one move as costly as n pokes? | the pokes are at right angles, and `s_+` is the long diagonal of the box |
+| does poke 1 not notice the other rooms? | it is averaged until averaging makes nothing shorter; if it noticed, the middle would be shorter |
 | at right angles? | room 2's own move turns poke 2 around and does not touch poke 1; only a right angle stays the same |
 | may labels go one higher? | one higher costs 2, "highest of four" costs 4, and 8 patterns share one cake: 8/8 = 1 |
 | do the sieves help? | we keep only what answers the checks exactly, so "almost" is gone |
@@ -31,7 +32,9 @@
   `gu - L_i u` instead of a root: full and honest exactly, but these pieces carry all the noise that `L_i` had removed.
 - **HARD 4 (gem-prism, gem-keystone): "Why tables with lengths?"** Right angles are used five times: honest labels, sieves, "one poke pays for all", the last-of-three lemma, and
   sharing a mistake among the pieces of a cake. A proof for ranks or for all finite groups needs another word at each of these five places. Part 3 needs none.
-- Smaller: three clean-up steps for `c^ = -1` (gem-lever: one line instead?), and "go to the limit world" in part 8.
+- Smaller: three clean-up steps for `c^ = -1` (gem-lever: one line instead?).
+- ANSWERED by gem-spring-3, part B: "why may I go to the limit world?" You need not. The middle between two different arrows of equal length is shorter, so an
+  average that no averaging makes shorter does not notice the other rooms. Price: one small number `eps`, chosen after `n`. (For a paper the exact version in the limit is still shorter.)
 
 6. WALLS: those of the paper; the talk names the one line where `d` is finite (part 7) and says why integers and infinite tables escape (part 12).
 7. MISSING: a BREAK reading of the dialogue, and the four HARD places.

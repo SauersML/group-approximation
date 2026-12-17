@@ -12,7 +12,9 @@
    This is close to Nikolov-Schneider-Thom, "Some remarks on finitarily approximable groups": to be checked.
 5. ERRORS. None beyond the bounded widths.
 6. WALLS. Not read yet.
-7. MISSING. Gold becomes: "one f.p. group without finite quotients which is not linear sofic, uniformly over all
+7. WARNING (gem-moth): "f.p. without finite quotients" alone is harmless, there are imitable ones, even simple and
+   amenable. The reduction is on main, see ONE-RULER.md. Left: one group without rank models in large characteristic.
+   MISSING. Gold becomes: "one f.p. group without finite quotients which is not linear sofic, uniformly over all
    finite fields". The rank ruler has no averaging and no positivity, so the proof must be pure dimension counting.
    It must also beat characteristic going to infinity, where the group's own rank function (from L(G)) always
    exists: so it has to use dimensions of commutants or something else that a mere trace does not see.

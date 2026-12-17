@@ -17,5 +17,7 @@ This is NOT the game of my start. The safety filter stopped that step, and I lef
    - 2: stops us. An amenable group (lamps over Z[1/2] x| Z) has the same V, U, g and switches. It is sofic, and its models are just large.
    - 5: harmless for a bi-invariant distance as used here, since only commutators of fixed elements are measured.
    - 6: F depends on M, eps comes after it. 7, 8: this is exactly where it dies; N(t) may grow at every one of the log(1/eps) scales.
-7. **Missing.** One scale t between eps and 1 at which N(2Kt) < M N(t), forced by something the hotel has and the amenable group has not.
+7. **Missing.** One scale t between eps and 1 at which N(2Kt) < M N(t). gem-hail: V, U, g and the switches can never force it, whatever group U is (N3 in
+   WALLS-WEAK.md), and lamps do not matter (N2). So it needs a relation between the plain shuffles that is more than the seed. I have none.
+   What must die in the empty hotel: all programs at once, or nothing. Page `gem-empty-hotel-all-or-nothing`, not reviewed.
 8. **Length.** The size bound: half a page. A proof that some group is not weakly sofic: I have none, so no guess.

@@ -1,4 +1,5 @@
 # As many questions as unknowns: among matrices the puzzle always has an answer, so a group with an unanswerable puzzle has no imitation
+STATUS: NOT NEW. Main has `kervaire-laudenbach-holds-for-hyperlinear`, `kervaire-laudenbach-holds-for-mf`, `amplified-algebraic-roots-for-nonsingular-equations`. Same shape as gem-yeti-1. No group known. Dropped.
 In one sentence: count the answers of a puzzle with n unknown moves and n equations; among matrices the count is never zero, in our group it is.
 
 **Picture.** A machine with n knobs and n dials. Turn the knobs once around, and the dials go around a fixed non-zero number of times. So every

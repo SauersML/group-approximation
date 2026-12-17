@@ -1,13 +1,15 @@
-# gem-mirror-1: The staircase that only goes up
+# gem-mirror-1: The staircase that only goes up (version 2, after gem-moth's zoo and gem-tugboat-1)
 1. In a finite house you cannot have a staircase on which every step, by every door, leads up: somebody lives on the top floor.
-2. Picture: Escher's endless stairs. n people stand on floors b(v). Each door s_i moves everybody. Rule: door s_i always leads to a higher floor.
-3. Group K with doors (generators) s_1..s_k, sitting in a bigger group with a subgroup G such that s_i^-1 G s_i is larger than G for EVERY i.
-   Floor of v = size of the room (orbit) of v under G. Moving by s_i turns the G-room into the room of a larger group, so the floor goes up.
-4. Without errors: the person in the biggest room moves by s_1 into a bigger one. Contradiction. One generator is enough.
-5. With errors: a few people may fall from the top to the bottom. With ONE door this really happens (floors 1..J, only the share 1/J falls), so one
-   door s with sGs^-1 inside G is never enough by counting alone. With doors generating a K that mixes well: let A be the upper half of the
-   people. Every door maps A into A up to the few who fall, so A is a half that hardly leaks through any door. A well mixing K has no such half.
-   This step is two lines, and it needs only an ORDER on people, not sizes, so it does not care about multi-scale behaviour.
-6. Walls: not yet read (rule of the brief). My own worry: "rooms of G" must make sense although long words in G carry large errors.
-7. Missing, exactly: a finite list of relations that forces, in every good imitation, (a) K to mix and (b) an order on V that every s_i raises.
-8. Length if both had elementary reasons: 3 pages.
+2. Picture: Escher's endless stairs. People stand on floors. Each door t_i moves everybody, and door t_i always leads to a higher floor.
+3. Group: H, several doors t_i with t_i H t_i^-1 inside H, and c that commutes with all t_i H t_i^-1 but is turned by a character of H.
+   One door is not enough (zoo 5: drift). The doors must have no homomorphism to Z that is positive on all of them. Candidate: gem-tugboat-1, item 7.
+4. Without errors, for matrices: A = everything that commutes with H, a_j an orthonormal basis of A, k = sum a_j a_j*. This matrix is the floor.
+   t_i carries A onto an algebra that contains A and A c, perpendicular to each other. So t_i k t_i* >= 2k. Take the trace: impossible.
+5. Errors: solved for the staircase itself. If the doors mix, the doubling must fail on a share of at least g^2/(24m + 8g^2) of the space, whatever d and k are.
+   Half a page, complete, not yet reviewed: page gem-no-staircase-for-matrices. The size operator is Thom's (arXiv:2609.27795), not mine.
+6. Walls. 1: finiteness is used where k is defined (dim A finite). 3, 11, drift: one door never mixes. 5: the corner is allowed. 8: k is not bounded, and
+   only f(k) = k/(k+s) is used, with s chosen for each d. Gold: no (zoo 9). Rank ruler: no version, the proof needs positivity.
+7. Missing, exactly: from a model with average errors, (a) an honest algebra A close to what almost commutes with H, (b) the inclusion outside a small
+   corner, (c) a piece of the space on which the doors mix and the errors stay small. For (a) I know only a citation (Alekseev, Liu, Thom).
+8. Length: about 3 pages plus that citation, or, self-contained, my guess is 6 or more. So today this does not beat the present paper. It also leans on
+   mixing of H and of the doors, for which rule 5 of the brief may be a reason to say no.

@@ -12,4 +12,5 @@
    over finite fields with the rank ruler (Nikolov, Schneider, Thom). Take one block with p = 2 and one with p = 3: every field misses one of them.
 7. Missing, exactly: "if y nearly commutes, in rank, with the generators, then y is close in rank to something that nearly commutes with all of
    U", over fields of characteristic not p, with constants that do not depend on the field or on dim V.
+   For the integers the answer is NO (weak-poplar-2, page gem-almost-commuting-is-not-near-commuting), so a proof must use the group.
 8. If 7 holds: 4 pages plus one citation. Honest state: 7 is open for me, the rest needs care.

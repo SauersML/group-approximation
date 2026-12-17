@@ -1,4 +1,7 @@
 # weak-willow-1: Every ruler is secretly rank
+STATUS: KNOWN, already on main (see ONE-RULER.md). Only the tensor-power step in 5 is a different way; gem-hail checked it, with two corrections:
+use min(d, 1/2), since the scalar c may lie outside F_q, and the upper bound for t is 4d, not 2d (harmless, only t >= d is used).
+Still unproved here: the ratio form of the covering lemma in 4, which weak-hazel-2 needs too.
 1. **For a child.** You may choose any finite world and any fair ruler, but if the group is simple (it cannot be partly squashed), the only
    ruler that can still help you is one: "how many directions does this matrix move?"
 2. **Picture.** A drawer full of strange rulers. A simple group shakes the drawer, and all of them fall out except the rank ruler.

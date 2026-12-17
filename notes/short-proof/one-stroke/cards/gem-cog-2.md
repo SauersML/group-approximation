@@ -14,7 +14,7 @@
 
 4. **What follows.** Let S give each list a score, in the numbers or in any ordered set, continuous or not, computed or not. Then "S(X') > S(X) whenever X' is
    one higher than the best of six of X, up to a loss of share e" is false for every e >= 1/N. The proof with "the best X" would need exactly this.
-   This sharpens WALLS 8: not only no Lipschitz number, but no ranking of any kind. Bounded losses allow at most about 1/e steps up, and we need log d.
+   This sharpens WALLS 8: not only no Lipschitz number, but no ranking of any kind. With losses of share e the climb can be over after 1/e steps, and we need log d.
    A ranking can only come back if one knows MORE about the losses than their size: (a) worst-case errors (MF: count dimensions), or (b) losses
    below 1/log d, or (c) losses that always hit the same corner.
 
@@ -24,7 +24,7 @@
      average M_t of t players has length 1, turn it by the angle with sine 1/(2t+2) to get M_(t+1). The new player Z = M_t + (t+1)(M_(t+1) - M_t) lies in
      the disc and F(M_t,Z) = 1/2. This goes on for ever, although the centre is unbeaten. The coins of gem-cog-1 repair it: count success, not age.
 
-6. **What the game does that a score cannot.** On the stairs the unbeaten player is no X_t, but the mixture of all of them: every corner has every
-   label. Mixing thins out the bad corner. So the hero is not a best list but a fair TEAM of lists. For the tale: say "team", never "best".
+6. **What the game does that a score cannot.** Among the players X_0..X_(N-1) the unbeaten one is no X_t, but the mixture of all of them with equal
+   weights (X_t beats X_s by 1 - 2D/N, D = t-s mod N, D not 0; these add up to 0). In it every corner has every label. Mixing thins out the bad corner. So the hero is not a best list but a fair TEAM of lists. For the tale: say "team", never "best".
 7. **Missing.** A second reader. This is about the method, not about the group: the X_t live in the imitation that sends every move to 1.
 8. **Length.** For the paper: two sentences and perhaps Escher's stairs as a picture.

@@ -16,6 +16,11 @@ Ramsey there are i1 < i2 < i3 whose three pairs have the same type. Then m1, m2 
 The same holds for w_i = u x^i v. For words with a bounded number of powers of fixed words I expect the same proof (not written).
 So also zipper-1 is impossible as a formal computation for fixed a, b, s, as its item 7 suspects.
 
+CHECKED by gem-nomad, who found no error and asks for three sentences: replace x by a cyclically reduced conjugate and then by its root; long common pieces fix the
+phase, as a root is not conjugate to its inverse; cut the long arcs at phase 0, so that each face gives a linear equation.
+ALREADY ON MAIN, and more general: gem-bounded-pigeonhole-gives-nothing treats all words w_i, not only powers, with a theorem of Sela. So the claim above is only an
+elementary proof of a special case, and I do not land it. For nomad-1 this means: (*) for all i < j is impossible for every family of words.
+
 ## The exact missing sentence, the same for all three
 "There are a finitely presented G = F/<<R>>, one c not 1 in G, one k, and words w_n in F that become trivial in all groups with at most n elements,
 such that for infinitely many n, c is in F a product of at most k conjugates of R^+-1 and w_n^+-1." The w_n must not be of the form above, so their

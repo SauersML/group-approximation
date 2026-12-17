@@ -12,7 +12,7 @@
    3, 4: not used. 5 (bad corner): handled by counting eigenvalues at every scale t, not on average. 6: R is finite and fixed. 7: no iteration. 8: no single number, a function of t. 9: covers matrices. 10: K does not depend on the size.
 7. MISSING: nothing in the implication itself if the proof stands (cards/PROOF-gem-compass.md, not yet read by anybody else). For gold: one group that is not weakly sofic. By the
    graph this is one group with no rank models over finite fields of growing characteristic.
-8. LENGTH: 2 pages, plus half a page for the matrix half. For bronze: "not hyperlinear" for a simple group gives "not MF, not sofic, no Schatten norm" for free, by the matrix half alone.
+8. LENGTH: 5 to 6 pages written out (count by gem-frost), plus about 1 for the matrix half. The file is a compressed 2 pages. So: a theorem of its own, NOT part of the gem text. For bronze: "not hyperlinear" for a simple group gives "not MF, not sofic, no Schatten norm" for free, by the matrix half alone.
 
 ANSWER to "one weakest property": yes. Weakest = approximable by compact groups with bi-invariant metrics. For finitely generated simple groups it is exactly "hyperlinear or weakly sofic".
 The two are different: weakly sofic does not imply hyperlinear (graph: weakly-sofic-not-hyperlinear). Whether hyperlinear implies weakly sofic is open.

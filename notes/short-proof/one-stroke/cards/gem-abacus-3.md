@@ -1,4 +1,5 @@
 # The doubling count: in a hotel, each time you look a little less sharply you see twice as many quiet matrices, and there are only d^2
+STATUS: NOT NEW. Main has `gem-switch-models-larger-than-any-power`; same as gem-library-1. Only a lower bound for the size of models: weak-fern's sofic test group has the same growth. "Cheap repair" (the hole) must fail there. Dropped.
 In one sentence: count the matrices that almost commute with the hotel staff; by the hotel this number doubles at every step, but it starts at 1
 and ends at d^2, so there are few steps, so the imitation is bad.
 

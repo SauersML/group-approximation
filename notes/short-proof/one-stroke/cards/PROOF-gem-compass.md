@@ -29,18 +29,18 @@ FIN then holds for profinite groups H: the set of products of <= k0 conjugates i
 As [ab,v] = a[b,v]a^-1 [a,v] and [a^-1,v] = a^-1 [a,v]^-1 a, c_i is a product of <= L conjugates of elements [x_j, v]^(+-1), v a word.
 Let R contain the words of TC, FIN and all p_i; q = |R|. Given a tuple x, call g SHORT if it is a product of boundedly many conjugates of r(x)^(+-1), r in R; the bound may
 depend on G, R, C0, k0, L only. A BLOCK of s is an element (a s a^-1)(b s^-1 b^-1). Blocks of s contain 1 and are closed under conjugation and inverses.
-If u, u' are tuples with u'_i = b_i u_i then w(u') = (product of |w| conjugates of b_j^(+-1)) * w(u). (*)
+If u, u' are tuples with u'_i = b_i u_i then w(u') = (product of |w| conjugates of b_j^(+-1)) * w(u). (0)
 
 ## Step 1: connected
 Let x in C^k, H the closure of <x>, H0 its identity component. H/H0 is profinite, so x_i = w_i h_i with w_i a product of <= k0 conjugates of relators r(x)^(+-1)
-and h_i in H0. By (*) every r(h) is short. So it is enough to show that the h_i are products of boundedly many conjugates of the r(h)^(+-1). Now C := H0.
+and h_i in H0. By (0) every r(h) is short. So it is enough to show that the h_i are products of boundedly many conjugates of the r(h)^(+-1). Now C := H0.
 
 ## Step 2: simple factors, and the centre
 C/Z(C) is a product of centreless compact connected simple Lie groups P_j (structure of compact connected groups).
 **Claim.** There is N such that for all such P, all h in P^k, all i and v in P, [h_i, v] is a product of <= N blocks of elements r(h), r in R.
 Given the Claim: write R = r_1..r_q and use the pattern (block of r_1(h))..(block of r_q(h)) N times; blocks may be 1, so the same pattern serves all P_j.
 Lifting the conjugators to C, [h_i,v] = (Nq blocks) * (central). So h_i = c_i(h) p_i(h) = B_i z_i, B_i a product of boundedly many conjugates of r(h)^(+-1), z_i central.
-The tuple z = B^-1 h is central and p_i has exponent vector e_i, so z_i = p_i(z), and by (*) this is p_i(h) times conjugates of B_j^(+-1). So z_i, and h_i, are short. QED
+The tuple z = B^-1 h is central and p_i has exponent vector e_i, so z_i = p_i(z), and by (0) this is p_i(h) times conjugates of B_j^(+-1). So z_i, and h_i, are short. QED
 
 ## Step 3: proof of the Claim
 Let Phi be the roots of P. For g in P (conjugate into the torus T) nu(Ad g; t) = #{alpha in Phi: |alpha(g) - 1| > t}. TC for the tuple Ad h:
@@ -55,7 +55,8 @@ The coroots of the orbit span, so X is a combination of n of them with coefficie
 
 **3b. SU(n), Sp(n), SO(2n), n >= 12** (P is the quotient by the centre; blocks and commutators do not see the centre). Torus coordinates a_1..a_n. Roots: a_i - a_j for SU;
 +-a_i +- a_j otherwise, and +-2a_i for Sp. For coordinates i, j put v(i,j) = |a_i - a_j|* for SU, max(|a_i - a_j|*, |a_i + a_j|*) otherwise.
-*Greedy pairs.* Take a pair with v largest, remove it, repeat: disjoint pairs l = 1..m, m = floor(n/2), values t_1 >= .. >= t_m (write t_l(s)). Two coordinates outside
+*Greedy pairs.* Take a pair with v largest, remove it, repeat: disjoint pairs l = 1..m, m = floor(n/2), values t_1 >= .. >= t_m (write t_l(s)). Ties are possible: fix one choice of
+torus coordinates and pairs for each element once and for all. Two coordinates outside
 the first l-1 pairs have v <= t_l. M(s;t) = #{l: t_l > t}.
  (i) nu(s;t) <= 8n M(s;t/2). Let M = M(s;t/2). If M = m, nu <= |Phi| <= 2n^2 <= 8nm. If M < m, roots that avoid the first M pairs are <= t (for 2a_i use
  2a_i = (a_i - a_j) + (a_i + a_j) with another free j); each of the 2M coordinates lies in <= 4n roots.
@@ -65,7 +66,8 @@ With (1): M(h_i;2t) <= 24 C0 sum_r M(r(h); t/(2C0)). Put C1 = 24 C0 q. Then t_l(
 *Balanced elements.* b(y_1..y_J), J <= n/3, has coordinates y_1, -y_1, y_2, -y_2, .., y_J, -y_J, 0, .., 0.
  (iii) If |y_l| <= t_l(s) for all l then b(y) is a block of s. On a pair with v = |a_i - a_j|*, s is a scalar times D with |w| >= t_l; take g in the product of the
  commuting SU(2)'s in s^-1 g s g^-1. If v = |a_i + a_j|*, use the SU(2) after changing the sign of coordinate j and get (y,y), conjugate to (y,-y) by a sign change (in
- SO(2n) a second sign change at a coordinate with angle 0). Permutations put the pairs in standard places.
+ SO(2n) a second sign change at a coordinate with angle 0). Such a coordinate always exists: s may have none, but the block does, because we use
+ only J <= n/3 of the pairs and take g = 1 elsewhere, so at least n - 2J >= n/3 coordinates of the block are 0. Permutations put the pairs in standard places.
  (iv) If |y_j| <= c max_r t_ceil(j/D)(r(h)), c and D integers, then b(y) is a product of <= cDq blocks: sort the j by j mod D and by the r of the maximum; in one class j -> ceil(j/D)
  is injective, so b(y/c restricted to the class) is a block by (iii); take c-th powers and multiply the commuting pieces.
 *Angles of h = h_i.* Let c* be a coordinate outside the first m-1 pairs. Let z = a_c* (SU), or the one of 0, pi nearest to a_c* (Sp, SO). e^(iz) is a scalar, central in U(n), Sp(n), SO(2n).
@@ -75,20 +77,22 @@ With (1): M(h_i;2t) <= 24 C0 sum_r M(r(h); t/(2C0)). Put C1 = 24 C0 q. Then t_l(
  = product of <= 12 v_b supported on <= p of its coordinates. [h',v] is a product of <= 144 conjugates of the [h_a, v_b]. h_a, v_b live on a subspace W with floor(n/3) coordinates;
  take two more copies W', W'' orthogonal to it and to each other. Put A = h_a + h_a^-1 + 1, V = v_b + 1 + v_b^-1 on W + W' + W''. Then [A,V] = [h_a,v_b] + 1 + 1, and
  A, V have determinant 1. So [h_a,v_b] = A * V A^-1 V^-1 is a product of two conjugates of A^(+-1), and A is conjugate to b(y), y = the <= p <= n/6 angles of h_a in decreasing order.
- The j-th is <= (3pi/2) t_ceil(j/2)(h) <= 6 pi C0 max_r t_ceil(j/(2C1))(r(h)) by (2). By (iv) the number of blocks is bounded. This proves the Claim for these groups.
+ The j-th is <= (3pi/2) t_ceil(j/2)(h) <= 6 pi C0 max_r t_ceil(j/(2C1))(r(h)) by (2). By (iv) with D = 2C1 and c = 6 pi C0 rounded up, the number of blocks is bounded. This proves the Claim for these groups.
 
 **3c. SO(2n+1), n >= 12.** Extra roots +-a_i; no centre. Pairs, t_l and M use only the roots +-a_i +- a_j as for SO(2n); (iii), (iv), "angles" and "three copies" hold as before,
  except that z = pi is not central. For s let z_s in {0,pi} be as above, and M'(s;t) = M(s;t) + [z_s = pi].
- (i') nu(s;t) <= 12n M'(s;t/3): if z_s = 0, a coordinate outside the first M(s;t/3) pairs has |a_i|* <= t; if z_s = pi add 2n for all short roots.
+ (i') nu(s;t) <= 12n M'(s;t/3): if M(s;t/3) = m, all 2n^2 roots are <= 12nm. Otherwise, if z_s = 0, a coordinate outside the first M(s;t/3) pairs has |a_i|* <= t; if z_s = pi add 2n for all short roots.
  (ii') nu(s;t) >= (n/6) M'(s;2t) for t <= 1/2: if z_s = pi then |a_c*|* >= sqrt 2, and a_c* = (a_c* - a_c) + a_c gives a root > t for each c.
  So for t <= 1/2: M'(h_i;2t) <= 72 C0 sum_r M'(r(h); t/(3C0)). Put C1 = 72 C0 q. Let rho(y) be the rotation by y in one plane.
+ *The factor 12 C0 below.* Let T be the maximum on the right. If 3 C0 T <= 1/2, use the inequality with t = 3 C0 T; it gives t_l(h_i) <= 6 C0 T. Otherwise 12 C0 T > 2 >= t_l(h_i).
  *Case A: z_s = pi for some s = r(h).* The coordinate c* of s has |a| >= pi/2. In SO(3) on its plane and the fixed line the SU(2) fact with w = a gives rotations by 2y, |y| <= |a|, so all: every
  rho(y) is a block of s. The inequality gives M(h_i;2t) <= C1 (1 + max_r M(r(h); t/(3C0))), so t_l(h_i) <= 12 C0 max_r t_ceil(l/(2C1))(r(h)) for l >= 2C1. In b(y) the
- pairs with j < 4C1 are 8C1 rotations rho; the others are covered by (iv).
- *Case B: no such r.* Then t_l(h_i) <= 12 C0 max_r t_ceil(l/C1)(r(h)) for all l, and (iv) applies. If z_{h_i} = pi then with t = 1/2 some t_1(r(h)) > 1/(6C0), so (y,-y) and (y,y) are blocks for
+ pairs with j < 4C1 are 8C1 rotations rho; the others are covered by (iv) with D = 4C1 and c = 18 pi C0 rounded up.
+ *Case B: no such r.* (If all t_1(r(h)) are small this is harmless: then M'(h_i;1) = 0, so z_{h_i} = 0, and only (iv) is needed.) Then t_l(h_i) <= 12 C0 max_r t_ceil(l/C1)(r(h)) for all l, and (iv) applies with D = 2C1 and the same c. If z_{h_i} = pi then with t = 1/2 some t_1(r(h)) > 1/(6C0), so one of (y,-y), (y,y) is a block by (iii), and then both are
+ (sign change), for
  |y| <= 1/(6C0), rho(2y) is a product of two blocks, and every rho(y) is a product of <= 24 C0 blocks.
  *Both cases.* If z_{h_i} = pi write h_i = k h' with k = -1 on the n planes, +1 on the line. [k h', v] = k [h',v] k^-1 [k,v], and [k,v] = Ref * v Ref v^-1 with Ref the reflection in the line's
  orthogonal hyperplane: a product of two reflections, so a rho(y). [h',v] is treated as in 3b. QED
 
 ## What is used
-TC (proved in the graph, half a page, elementary), the structure theorem for compact connected groups, root systems. No property (T), no spectral gap, no classification of finite groups.
+TC (`total-collapse-finite-test`), the structure theorem for compact connected groups, root systems, and for Corollary B Schupp's embedding theorem.

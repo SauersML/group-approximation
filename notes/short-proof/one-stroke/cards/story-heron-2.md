@@ -1,5 +1,6 @@
 # story-heron-2: Two repairs with proofs: a fair game needs no citation, and four factors with three switches are enough
-Both fit PAPER.tex and also gem-spring's version. Nobody else has read them yet.
+**OVERTAKEN (17 Dec).** Part 2: gem-piston has a two-line proof with m <= 7/16, use that one; story-lark-1 has a two-line proof of my 5/12, which is sharp. Part 1: with the fixed point (gem-piston, gem-puddle,
+gem-lichen) the paper needs no minimax at all. Kept as a record; see story-heron-3. Both fit PAPER.tex and also gem-spring's version. Nobody else has read them yet.
 
 ## 1. A fair game has an unbeaten player (replaces the citation of Sion)
 **Lemma.** Q is a nonempty compact convex set in a space of finite dimension. F(X,Z) is continuous on Q x Q, affine in X and affine in Z, and F(X,X) = 0.

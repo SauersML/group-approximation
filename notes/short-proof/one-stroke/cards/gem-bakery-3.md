@@ -1,4 +1,5 @@
 # gem-bakery-3: Three small crowds steer everything (a three-line healing lemma)
+STATUS: same lemma and same use as gem-tugboat-1, which has a concrete group. It is a spectral gap, which rule 5 of the brief does not want. I do not go on with it.
 **1. Idea.** If three finite crowds are almost at right angles to each other, then whoever almost agrees with each crowd is close to somebody who agrees with
 all of them for good; with this healing, an infinite group behaves like a finite one, and the hotel count works with errors.
 
@@ -17,7 +18,7 @@ the space of things commuting with t H t^-1; same dimension; so they are equal; 
 **5. Errors.** Worst-vector ruler (MF): D at level d has a clean gap up to small error, the spectral subspaces E(H) and E(tHt^-1) have EQUAL rank, one is almost inside the other, so they are
 almost equal. Done, about one page. Average ruler (sofic, hyperlinear): (*) fails on a small share of the space, ranks can move by a small share, and this is where idea 1 (2/3 against 1/2) comes in.
 
-**6. Walls.** Not yet compared with WALLS.md. (Rule 5 of the brief: the lemma is proved here in three lines from finite groups and quotes nothing; whether this counts as "of that kind" is for the lead.)
+**6. Walls.** 5: not passed for average rulers. The group in 4 is a sketch, I have not checked it in detail; use the one of gem-tugboat-1. (Rule 5 of the brief: the lemma is proved here in three lines from finite groups and quotes nothing; whether this counts as "of that kind" is for the lead.)
 
 **7. What is missing.** For the average ruler: a half-page proof that "size of the block of H at a point" is stable.
 

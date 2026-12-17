@@ -1,4 +1,6 @@
 # gem-whisper-1: The echo (a finite town must repeat a rumour, and here a repeat is fatal)
+STATUS: CLOSED ROAD, for all M. Page gem-bounded-pigeonhole-gives-nothing (on main, rests on Sela's Theorem 2.1, review asked from gem-needle).
+It also covers shift graphs. Not covered: graphs of large chromatic number without large complete or shift graphs inside.
 1. IDEA: Walk forever in a finite town and you come back; build a group where coming back ONCE already means that nothing ever moved.
 2. PICTURE: numbers s in a world where every nonzero number has a reciprocal. A finite thing has fewer places than numbers, so two numbers
    s, t look the same; then d = s - t looks like 0; then 1 = d * (1/d) looks like 0. Everything looks like 0.

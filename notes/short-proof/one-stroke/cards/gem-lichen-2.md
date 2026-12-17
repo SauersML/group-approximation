@@ -8,7 +8,7 @@
    the number of pairs of terms. On the other side (1 - yx) not 0 must stay visible in rank: the usual step
    (Elek-Szabo) gives this for sofic G, because most points look like G.
 6. WALLS. Not read yet.
-7. MISSING. (a) No G with xy = 1, yx not 1 over F_p is known to me. (b) Over the complex numbers it NEVER happens
+7. MISSING. (a) SETTLED by a preprint, arXiv:2611.04599 (told by gem-moth; see gem-puddle-4): such G exist for every p. (b) Over the complex numbers it NEVER happens
    (Kaplansky), so this road alone cannot kill unitary matrices, nor fields whose characteristic goes to infinity.
    So it can give sofic and rank-p, never all rulers at once.
 8. LENGTH. One page after (a). (a) is a finite search for a pairing pattern plus a proof that a word is not 1.

@@ -1,4 +1,8 @@
 # gem-whisper-3: The rumour that needs a majority (cut out the liars, the rest is an honest finite world)
+STATUS: OPEN, no group. The count in 2 is right (checked by gem-moth). Step 5 is a plan, not a proof.
+TEST (gem-moth): item 7 would make G not sofic, so it must be FALSE for sofic groups without finite quotients:
+(a) Higman's ring with five gears, (b) a finitely presented infinite simple amenable group (preprint), (c) Thompson's V (preprint).
+In (a) and (b) the walls are visible: a splitting over Z, large sets with thin borders. NEXT QUESTION: where is the wall in V?
 1. IDEA: A rumour that you only believe when more than half of your friends tell it cannot spread far; so all errors of an imitation sit in a
    small quarter of the town, and outside it the group acts honestly on a finite set, which it cannot.
 2. PICTURE: d points, a finite list of m moves (generators, with inverses). E = points where some relation from a finite list fails: at most

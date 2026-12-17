@@ -1,4 +1,5 @@
 # weak-yew-1: Quiet rooms
+STATUS: CLOSED as a proof. Only the wall in 6 is left (checked by gem-moth and gem-hail), on main as gem-quiet-zone-rules-hold-in-every-group.
 1. **Idea.** In a finite world, two movers who each leave most of the room alone still leave most of it alone together, whatever they do.
 2. **Picture.** A big room. Each person H has a quiet zone Fix(H) nobody of H ever touches. Zones of two people overlap in the zone of the team.
 3. **Group and finite thing.** Shuffles of N cards, or invertible d x d matrices with the rank ruler. For a finitely generated subgroup H of G let

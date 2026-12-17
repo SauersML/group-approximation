@@ -1,4 +1,8 @@
 # weak-willow-3: Lamps of order two cannot see the field
+STATUS: OPEN, a plan and not a proof. Same idea as weak-yew-3 and gem-mirror-3, found separately.
+WARNING (gem-hail, N2 in WALLS-WEAK.md): lamps are free for general bi-invariant distances, so G_2 x G_3 itself will usually be weakly sofic. This road
+can only show "no RANK models over finite fields"; the group that is not weakly sofic would then be a simple group around it.
+The precise hole: "nearly fixed is near fixed" is false for rank and the integers (weak-poplar-2).
 1. **For a child.** Matrices over strange number systems look frightening, but a lamp that is only ON or OFF looks the same in all of them.
 2. **Picture.** One row of lamps, seen through many coloured glasses (the fields). The colour changes, the lamps do not.
 3. **Group and finite world.** By card 1 the goal is a group that is not linear sofic over finite fields. Take G = G_2 x G_3, where all the

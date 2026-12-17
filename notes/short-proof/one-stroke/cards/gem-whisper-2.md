@@ -1,4 +1,5 @@
 # gem-whisper-2: All rulers are one ruler (gold needs only the rank ruler over finite fields)
+STATUS: KNOWN, already on main and found by several others, see ONE-RULER.md. Nothing new here.
 1. IDEA: Put your bad group inside a simple group; then you only have to check ONE kind of finite thing, square tables over finite fields.
 2. PICTURE: a simple group cannot be broken into pieces. A finite group is a tower of floors (solvable floors, floors of simple groups). The
    simple group, imitated by the tower, must fit on ONE floor. Solvable floors are impossible. What is left: PSL_n(q), and there every

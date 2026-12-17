@@ -22,9 +22,11 @@ which commutes with S up to 2e, so x would up to 2e + 2d < 4d.) All of them lie 
 scale e to scale Le + o', in every ruler.
 
 ## The exact missing sentence, repaired
-"There is S (finitely generated, with an injective f that is not onto) such that in every good imitation of G there is one scale e < d where the numbers
+"There is S (finitely generated, with an injective f that is not onto) such that in every good imitation of H = <S, t> there is one scale e < d where the numbers
 P at the scales e and Le + o' differ by a factor less than 2." For S = Z it is false, since that G is sofic. So the proof must use S, and nothing in the
 card says how. This is the same wall as in weak-fern-1, item 8.
+(CORRECTED, found by gem-wren: I had written "imitation of G". Doubling is proved for every good imitation of G, so there the sentence only says that G has
+none. It must be about H, without k. gem-wren has also checked the claim above and found no error.)
 
 ## Walls
 - 1: passed (counting). 2, 11: your smallest case is the test group of wall 11, you say so. 3, 4: S must not be amenable.
