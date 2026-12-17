@@ -95,8 +95,10 @@ theorem isTheOnlyInvariantMeasure_point (G : Type) [Group G] :
 example (G : Type) [Group G] :
     letI := trivialAction G Bool
     ¬IsTheOnlyInvariantMeasure G coin := by
+  let := trivialAction G Bool
   rintro ⟨-, -, h⟩
-  have h1 : (Measure.dirac true : Measure Bool) = coin := h _ inferInstance ⟨fun _ _ _ => rfl⟩
+  have hinv : SMulInvariantMeasure G Bool (Measure.dirac true) := ⟨fun _ _ _ => rfl⟩
+  have h1 : (Measure.dirac true : Measure Bool) = coin := h _ inferInstance hinv
   have h2 : (Measure.dirac true : Measure Bool) {false} = 0 := by simp [Set.indicator]
   rw [h1] at h2
   exact coin_singleton_ne_zero false h2

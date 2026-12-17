@@ -258,14 +258,14 @@ alignment:
     - source: B. Seward, arXiv:2305.00248v1, Question 5.4, page 12
       lean: JewettKriegerFreeGroups.exists_free_ergodic_action_without_model
       module: JewettKriegerFreeGroups.Challenge
-      status: "proof written; not yet compiled in this package"
+      status: "proved in JewettKriegerFreeGroups/Solution.lean"
       note: >-
         Answers the question with no, for every countable free group on at least two generators, by an
         essentially free action.
     - source: B. Seward, arXiv:2305.00248v1, Question 5.4, page 12
       lean: JewettKriegerFreeGroups.exists_circle_action_without_model
       module: JewettKriegerFreeGroups.Challenge
-      status: "proof written; not yet compiled in this package"
+      status: "proved in JewettKriegerFreeGroups/Solution.lean"
       note: >-
         Answers the question with no, for every free group on at least two generators, by an action that
         is not essentially free.
