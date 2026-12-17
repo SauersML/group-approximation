@@ -91,7 +91,7 @@ theorem not_connected_living {q : ℕ} (hq' : 3 ≤ q)
   have h1 : (1 : ℝ) = -1 := h
   linarith
 
-/-- **The kernel in Kochloukova's example is finitely generated**, for every odd `q`. -/
+/-- **The kernel in Kochloukova's example is finitely generated**, for every odd `q ≥ 3`. -/
 theorem example_ker_fg {q : ℕ} (hq : Odd q) (hq' : 3 ≤ q)
     (χ : (exampleGraph q hq').ArtinGroup →* Multiplicative ℝ)
     (hχ : ∀ x, χ (PresentedGroup.of x) = Multiplicative.ofAdd (weight x)) : χ.ker.FG := by
