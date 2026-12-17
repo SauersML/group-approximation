@@ -5358,6 +5358,7 @@ import GroupApproximation.Analysis.WeaklyRegular
 import GroupApproximation.Aspherical.AcyclicCovering
 import GroupApproximation.Aspherical.AllDegrees
 import GroupApproximation.Aspherical.BalancedComplex
+import GroupApproximation.Aspherical.BallTop
 import GroupApproximation.Aspherical.Bridge
 import GroupApproximation.Aspherical.ChamberCover
 import GroupApproximation.Aspherical.ChamberHomology
@@ -5373,6 +5374,8 @@ import GroupApproximation.Aspherical.CliqueCylinder
 import GroupApproximation.Aspherical.CliqueRetract
 import GroupApproximation.Aspherical.ClsPullback
 import GroupApproximation.Aspherical.Collapse
+import GroupApproximation.Aspherical.ConeEmbed
+import GroupApproximation.Aspherical.ConeSlide
 import GroupApproximation.Aspherical.Conical
 import GroupApproximation.Aspherical.ConicalDef
 import GroupApproximation.Aspherical.ConicalMirrors
@@ -5444,7 +5447,11 @@ import GroupApproximation.Aspherical.PathsOver
 import GroupApproximation.Aspherical.PermHomology
 import GroupApproximation.Aspherical.Pieces
 import GroupApproximation.Aspherical.Realized
+import GroupApproximation.Aspherical.ReflectedBall
+import GroupApproximation.Aspherical.ReflectedConnected
+import GroupApproximation.Aspherical.ReflectedExchange
 import GroupApproximation.Aspherical.ReflectedOver
+import GroupApproximation.Aspherical.ReflectedPiece
 import GroupApproximation.Aspherical.Reflection
 import GroupApproximation.Aspherical.ReflectionManifold
 import GroupApproximation.Aspherical.RelHomotopy
@@ -5452,7 +5459,9 @@ import GroupApproximation.Aspherical.Retract
 import GroupApproximation.Aspherical.RetractPieces
 import GroupApproximation.Aspherical.Row
 import GroupApproximation.Aspherical.RowDef
+import GroupApproximation.Aspherical.RowGraph
 import GroupApproximation.Aspherical.RowGroup
+import GroupApproximation.Aspherical.RowIso
 import GroupApproximation.Aspherical.RowQuotient
 import GroupApproximation.Aspherical.RowStep
 import GroupApproximation.Aspherical.RowTower
@@ -5468,6 +5477,7 @@ import GroupApproximation.Aspherical.Slide
 import GroupApproximation.Aspherical.SphereComplement
 import GroupApproximation.Aspherical.SphereStatement
 import GroupApproximation.Aspherical.Splitting
+import GroupApproximation.Aspherical.Squeeze
 import GroupApproximation.Aspherical.Statement
 import GroupApproximation.Aspherical.SuspensionCover
 import GroupApproximation.Aspherical.Theta
@@ -5476,6 +5486,7 @@ import GroupApproximation.Aspherical.ThetaHeight
 import GroupApproximation.Aspherical.ThetaLocal
 import GroupApproximation.Aspherical.ThetaRetract
 import GroupApproximation.Aspherical.Thick
+import GroupApproximation.Aspherical.TopW
 import GroupApproximation.Aspherical.TorusAtlas
 import GroupApproximation.Aspherical.TorusGroup
 import GroupApproximation.Aspherical.TorusInduction
