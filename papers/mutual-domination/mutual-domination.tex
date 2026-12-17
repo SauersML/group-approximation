@@ -24,8 +24,8 @@
 \maketitle
 \begin{center}\small
 \textbf{NOT PEER REVIEWED.} Found, written and checked by AI agents; no human expert has reviewed it.\\
-That two such polyhedra exist is proved in Lean, with nothing assumed:\\
-\url{https://github.com/SauersML/group-approximation}. The dimension $2$ and Theorems~\ref{many}, \ref{mani} and~\ref{deep} are proved on paper only.
+That two such polyhedra exist, already in dimension $2$, is proved in Lean, with nothing assumed:\\
+\url{https://github.com/SauersML/group-approximation}. Theorems~\ref{many}, \ref{mani} and~\ref{deep} are proved on paper only.
 \end{center}
 
 \hd{The question.} A space $X$ \emph{dominates} a space $Y$ if there are maps $Y\to X\to Y$ whose composite is homotopic to the identity. If each of two spaces dominates the other, are they the same up to homotopy? K.~Borsuk asked this in 1967, in the book \emph{Theory of Retracts}, which we have not seen. D.~Ko\l odziejczyk quotes it as \cite[Problem~2, p.~51]{Kol18}
@@ -48,7 +48,7 @@ For every prime $p$ there are a hyperbolic group $\Gamma$ and finite $3$-dimensi
 \end{theorem}
 Here the spaces differ in the torsion of $\pi_2$, which is a $p$-group. A group is \emph{Hopfian} if every homomorphism from it onto itself is an isomorphism. Hyperbolic groups are Hopfian \cite[Corollary~7.9]{RW}. So the theorem answers a second question of Komendarczyk, Kwasik and Rosicki with no \cite[Question~2.3]{KKR}: whether two finite complexes that dominate each other are homotopy equivalent if their fundamental group is Hopfian. (They ask whether the two are a ``Hopfian pair'', and they show that this means the same.) For Hopfian groups dimension~$3$ is the smallest possible (Proposition~\ref{two}). The proof, in Section~\ref{five}, does not use Theorem~\ref{main}. It rests on this: over the group ring of a hyperbolic group, with coefficients in a finite field, there can be square matrices with $AB=1$ and $BA\neq1$. Groups of this kind were unknown until autumn 2026, and we take ours from a recent preprint of Jaikin-Zapirain \cite{JZ}.
 
-Both theorems answer a question of M.~Moron, Problem~1436 in \emph{Open Problems in Topology~II} (2007, p.~672), quoted in \cite[Problem~3, p.~51]{Kol18}: ``Is there a polyhedron $P$ dominating a sequence of polyhedra $\{P_i\}$ where $P_i$ homotopy dominates $P_{i+1}$, but $P_i$ and $P_{i+1}$ have different homotopy types, for every $i\in N$?'' Yes: take the two complexes of Theorem~\ref{main} in turn, or $X_0,X_1,X_2,\dots$, where no type occurs twice. This also answers Problem~1 of \cite{Kol18}, on infinitely many dominations in a row that are not homotopy equivalences.
+Both theorems answer a question of M.~Moron, Problem~1436 in \emph{Open Problems in Topology~II} (2007, p.~672), quoted in \cite[Problem~3, p.~51]{Kol18}: ``Is there a polyhedron $P$ dominating a sequence of polyhedra $\{P_i\}$ where $P_i$ homotopy dominates $P_{i+1}$, but $P_i$ and $P_{i+1}$ have different homotopy types, for every $i\in N$?'' Yes: take the two complexes of Theorem~\ref{main} in turn, or $X_0,X_1,X_2,\dots$, where no type occurs twice. This also answers Problem~1 of \cite{Kol18}, on infinitely many dominations in a row that are not homotopy equivalences. For this, one such domination of a complex over itself is enough, and Henriksson found one before us \cite[Proposition~2 and Section~4]{Hen}.
 
 \begin{theorem}\label{mani}
 For every $n\ge5$ there are two closed oriented smooth manifolds of dimension $n$ with the fundamental groups $U$ and $U\times G$, and maps of degree $1$ from each to the other. For $\Gamma$ as in Theorem~\ref{many} and every $n\ge7$ there are infinitely many closed oriented smooth manifolds of dimension $n$ with the fundamental group $\Gamma$, no two of them homotopy equivalent, and maps of degree $1$ from each to every other one. All these manifolds are stably parallelizable.
@@ -163,7 +163,7 @@ Take complexes for $U\times G$ and for $U$, and attach spheres to one of them un
 Let $E_1,\dots,E_r$ and $E\neq0$ be good idempotents. Put $M=RE_1\oplus\dots\oplus RE_r$. If $M\oplus RE$ is isomorphic to a direct summand of $M$, then there are finite $3$-dimensional complexes $X_0,X_1,X_2,\dots$ with the fundamental group $\Gamma$, such that each dominates every other one and no two are homotopy equivalent.
 \end{proposition}
 \begin{proof}
-\emph{The modules.} Let $M\cong M\oplus RE\oplus T$. Then $M\cong M\oplus(RE)^j\oplus T^j$ for all $j$. So the modules $M\oplus(RE)^j$, $j\ge0$, are summands of $M$, and $M$ is a summand of them. Hence each of them is a summand of every other one.
+\emph{The modules.} Let $M\cong M\oplus RE\oplus T$. Then $M\cong M\oplus(RE)^j\oplus T^j$ for all $j$. So $M$ and each $M\oplus(RE)^j$ are summands of each other, and then so are any two of these modules.
 
 Choose a power $c>1$ of $p$ such that $(c-1)E$ and all $(c-1)E_i$ have integral coefficients. Put $R_c=(\ZZ/c)[\Gamma]$ and
 \[ N_j=R_cE_1\oplus\dots\oplus R_cE_r\oplus(R_cE)^j . \]
@@ -190,7 +190,7 @@ As $H_2(\widetilde K)$ is a subgroup of a free abelian group, $N_j$ is the torsi
 
 Let $x$ be a new central element with $x^\ell=1$, and put $e=1-\frac1\ell\sum_ix^i\in\ZZ[1/\ell][\gen x]$. Let $L$ be one of the groups $K_v$. For $\alpha\in\operatorname{Hom}(L,\ZZ/\ell)$ let $E_\alpha=\ell^{-2}\sum_{g\in L}x^{\alpha(g)}g$. This is the average over the subgroup $L_\alpha=\{x^{\alpha(g)}g\}$ of $\gen x\times L$.
 \begin{enumerate}[label=\textup{(\roman*)}]
-\item The $\ell^2$ elements $eE_\alpha$ are orthogonal idempotents, and none is $0$. For if $\alpha\ne\beta$, then $L_\alpha L_\beta$ contains $x$, so $E_\alpha E_\beta$ is a multiple of $\frac1\ell\sum_ix^i$, which is killed by $e$. The coefficient of $eE_\alpha$ at $1$ is the rational number $(\ell-1)/\ell^3\neq0$. (It may vanish modulo $p$. This does no harm in Proposition~\ref{cells}.)
+\item The $\ell^2$ elements $eE_\alpha$ are orthogonal idempotents, and none is $0$. For if $\alpha\ne\beta$, then $L_\alpha L_\beta$ contains $x$, so $E_\alpha E_\beta$ is a multiple of $\frac1\ell\sum_ix^i$, which is killed by $e$. The coefficient of $eE_\alpha$ at $1$ is the rational number $(\ell-1)/\ell^3\neq0$. (It may vanish modulo $p$; this does no harm.)
 \item Their sum is $e$. For $g\ne1$ the value $\alpha(g)$ is every element of $\ZZ/\ell$ equally often. So $\sum_\alpha E_\alpha$ is $1$ plus a multiple of $\frac1\ell\sum_ix^i$.
 \end{enumerate}
 There are fewer than $m\ell^2$ indices $v$. So we can give each of them a pair $(s_v,\alpha_v)$, where $1\le s_v\le m$ and $\alpha_v\in\operatorname{Hom}(L,\ZZ/\ell)$, such that different $v$ get different pairs, and at least one pair $(s,\alpha)$ is left over. Choose isomorphisms $\rho_v\colon K_v\to L$, and let $\Gamma$ be the group that we get from $\Delta\times\gen x$ by adding for each $v$ a letter $t_v$ with the relations
@@ -200,7 +200,7 @@ These are HNN extensions along finite subgroups. So $\Delta\times\gen x$ embeds 
 \begin{proof}[Proof of Theorem~\ref{many}]
 Put $S=\FF_q[\Gamma]$ and $M'=(Se)^m$. By (i) and (ii) $M'$ is the direct sum of the modules $SeE_\alpha$, each taken $m$ times. As $SeP_v\cong SeE_{\alpha_v}$, we get $M'\cong\bigoplus_vSeP_v\oplus C$, and $SeE_\alpha$ is a summand of $C$ if $(s,\alpha)$ is a pair that is left over. On the other hand \eqref{onto} gives a surjective homomorphism $\bigoplus_vSeP_v\to(Se)^m=M'$. It splits, because $M'$ is projective. So $\bigoplus_vSeP_v\cong M'\oplus D$, and $M'\cong M'\oplus D\oplus C$. Hence $M'\oplus SeE_\alpha$ is a summand of $M'$.
 
-The ring $S=\FF_q\otimes R$ is free over $R=\FF_p[\Gamma]$, and $e$ and $eE_\alpha$ have coefficients in $\FF_p$. So over $R$ the module $M'$ is a direct sum of copies of $Re$, and $SeE_\alpha$ is one of copies of $ReE_\alpha$. So Proposition~\ref{cells} applies.
+The ring $S=\FF_q\otimes R$ is free over $R=\FF_p[\Gamma]$, and $e$ and $eE_\alpha$ have coefficients in $\FF_p$. So over $R$ the modules $M'$ and $SeE_\alpha$ are direct sums of copies of $Re$ and of $ReE_\alpha$, and Proposition~\ref{cells} applies.
 \end{proof}
 
 \hd{Other groups.} From every finitely presented group $H$ whose group ring over $\FF_p$ is not directly finite, $p$ odd, we get such complexes too, but we do not know whether their group is Hopfian. For all odd $p$ such an $H$ was found before \cite{JZ} by Bunina, Lee, Miasnikov and Muliarchyk \cite[Theorem~1]{BLMM}. Let $uv=1$ and $d=1-vu=\sum_{s\in S}d_ss\neq0$ in $\FF_p[H]$, with $S\subset H$ finite and all $d_s\ne0$. Put
@@ -232,7 +232,7 @@ There are maps $d\colon X\to Y$ and $b\colon Y\to X$ with right inverses up to h
 
 \section{Closed manifolds}\label{manifolds}
 \begin{lemma}\label{double}
-Let $k\ge2$ and $n\ge2k+1$. For a finite connected simplicial complex $X$ of dimension at most $k$ let $W_X$ be a smooth regular neighbourhood of $X$ in $\RR^n$, and let $M_X$ be its double, that is, two copies of $W_X$ glued along the boundary, oriented so that the first copy has the orientation of $\RR^n$.
+Let $k\ge2$ and $n\ge2k+1$. For a finite connected simplicial complex $X$ of dimension at most $k$ let $W_X$ be a smooth regular neighbourhood of $X$ in $\RR^n$, and let $M_X$ be its double, that is, two copies of $W_X$ glued along the boundary, with the orientation of $\RR^n$ on the first copy.
 \begin{enumerate}[label=\textup{(\alph*)}]
 \item $M_X$ is a closed oriented smooth manifold, stably parallelizable, with $\pi_1(M_X)\cong\pi_1(X)$ and $\pi_2(M_X)\cong\pi_2(X)$.
 \item If $Y$ dominates $X$, then there is a map $M_Y\to M_X$ of degree~$1$.
@@ -279,7 +279,7 @@ We know the references with a $\dagger$ only from reviews or from papers that qu
 
 \hd{Lemma~\ref{realize}.} That $2$-complexes with the same fundamental group and Euler characteristic become homotopy equivalent when $2$-spheres are added goes back to J.~H.~C.~Whitehead; Step~1 is the version of this for a homomorphism.
 
-\hd{New,} as far as we know, are Theorems~\ref{many}, \ref{mani} and~\ref{deep}, the group $U$ with its two retractions, and Lemma~\ref{realize}, and with it the answers for polyhedra to the questions of Borsuk and Moron. We found no earlier answer to these questions, nor to Problem~4 of \cite{Kol18}. We could not search MathOverflow, MathSciNet, zbMATH and Google Scholar.
+\hd{New,} as far as we know, are Theorems~\ref{many}, \ref{mani} and~\ref{deep}, the group $U$ with its two retractions, and Lemma~\ref{realize}, and with it the answers for polyhedra to the questions of Borsuk and Moron. We found no earlier answer to these questions, nor to Problem~4 of \cite{Kol18}. Our searches did not cover MathSciNet and Google Scholar, and MathOverflow and zbMATH only in part.
 
 {\footnotesize
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt plus .3pt}
@@ -293,6 +293,7 @@ We know the references with a $\dagger$ only from reviews or from papers that qu
 \bibitem{Hi} M.~W.~Hirsch, \emph{Immersions of manifolds}, Trans.\ Amer.\ Math.\ Soc.\ 93 (1959), 242--276.$^\dagger$
 \bibitem{Hir} R.~Hirshon, \emph{Direct decompositions of groups with finitely generated commutator quotient group}, J.~Austral.\ Math.\ Soc.\ 28 (1979), 315--320.
 \bibitem{HM} R.~Hirshon, D.~Meier, \emph{Groups with a quotient that contains the original group as a direct factor}, Bull.\ Austral.\ Math.\ Soc.\ 45 (1992), 513--520.
+\bibitem{Hen} A.~Henriksson, \emph{Degree-one self-maps of closed manifolds from one-sided inverses}, preprint, 26 November 2026, \href{https://doi.org/10.5281/zenodo.24571309}{doi:10.5281/zenodo.24571309}.
 \bibitem{JZ} A.~Jaikin-Zapirain, \emph{A note on OpenAI's construction of counterexamples to Kaplansky's direct-finiteness conjecture}, arXiv:2611.08268 (2026).
 \bibitem{JY} W.~Ji, J.~Yang, \emph{A universal finitely presented Kazhdan group isomorphic to its direct square}, preprint, 14 December 2026, \href{https://doi.org/10.13140/RG.2.2.26320.14080}{doi:10.13140/RG.2.2.26320.14080}.
 \bibitem{Kap} I.~Kaplansky, \emph{Fields and Rings}, University of Chicago Press, 1969, pp.~122--123.$^\dagger$
