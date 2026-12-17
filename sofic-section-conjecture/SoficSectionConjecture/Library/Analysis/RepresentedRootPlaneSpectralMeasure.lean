@@ -14,7 +14,7 @@ public import SoficSectionConjecture.Library.Analysis.CommutativeStateSpectralMe
 After M. Kassabov, *Universal lattices and unbounded rank expanders*.
 -/
 
-@[expose] public section
+@[expose] public noncomputable section
 
 namespace GroupApproximation
 

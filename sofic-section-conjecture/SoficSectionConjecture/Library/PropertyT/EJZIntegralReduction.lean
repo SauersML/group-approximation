@@ -14,7 +14,7 @@ public import SoficSectionConjecture.Library.Steinberg.FreeRingPresentation
 After M. Ershov and A. Jaikin-Zapirain, *Property (T) for noncommutative universal lattices*.
 -/
 
-@[expose] public section
+@[expose] public noncomputable section
 
 namespace GroupApproximation
 

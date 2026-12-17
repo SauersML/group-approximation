@@ -11,7 +11,7 @@ public import SoficSectionConjecture.Library.Kazhdan.Kazhdan
 # Fixed subspaces of subgroup representations
 -/
 
-@[expose] public section
+@[expose] public noncomputable section
 
 namespace GroupApproximation
 
@@ -46,8 +46,8 @@ noncomputable def restrictToInvariantSubspace
         norm_map' := fun x ↦ (ρ g).norm_map x.1 }
       (by
         intro y
-        refine ⟨⟨ρ g⁻¹ y.1, hU g⁻¹ y.1 y.2⟩, ?_⟩
-        ext
+        refine ⟨⟨ρ g⁻¹ y.1, hU g⁻¹ y.1 y.2⟩, Subtype.ext ?_⟩
+        change ρ g (ρ g⁻¹ y.1) = y.1
         simp)
   map_one' := by
     ext x
@@ -55,6 +55,7 @@ noncomputable def restrictToInvariantSubspace
   map_mul' := by
     intro g h
     ext x
+    change ρ (g * h) x.1 = ρ g (ρ h x.1)
     simp [map_mul]
 
 @[simp] theorem restrictToInvariantSubspace_apply

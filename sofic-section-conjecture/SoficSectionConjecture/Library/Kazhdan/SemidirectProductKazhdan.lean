@@ -11,7 +11,7 @@ public import SoficSectionConjecture.Library.Kazhdan.KazhdanFixedSpace
 # Property `(T)` for semidirect products
 -/
 
-@[expose] public section
+@[expose] public noncomputable section
 
 namespace GroupApproximation
 

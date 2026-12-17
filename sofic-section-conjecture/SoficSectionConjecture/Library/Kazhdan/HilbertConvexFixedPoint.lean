@@ -11,7 +11,7 @@ public import SoficSectionConjecture.Library.Kazhdan.KazhdanFixedSpace
 # Fixed points from bounded orthogonal orbits
 -/
 
-@[expose] public section
+@[expose] public noncomputable section
 
 namespace GroupApproximation
 

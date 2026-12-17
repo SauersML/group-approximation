@@ -14,7 +14,7 @@ public import SoficSectionConjecture.Library.PropertyT.A2MagicEnergy
 After M. Ershov and A. Jaikin-Zapirain, *Property (T) for noncommutative universal lattices*.
 -/
 
-@[expose] public section
+@[expose] public noncomputable section
 
 namespace GroupApproximation
 

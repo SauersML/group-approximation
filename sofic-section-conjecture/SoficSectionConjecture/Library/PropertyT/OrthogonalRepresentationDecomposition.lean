@@ -11,7 +11,7 @@ public import SoficSectionConjecture.Library.PropertyT.FiniteClassTwoOrthogonali
 # Orthogonal decomposition of finite-group representations
 -/
 
-@[expose] public section
+@[expose] public noncomputable section
 
 namespace GroupApproximation
 

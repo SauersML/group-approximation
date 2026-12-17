@@ -14,7 +14,7 @@ public import SoficSectionConjecture.Library.Steinberg.GeneralRankElementaryProp
 After M. Ershov and A. Jaikin-Zapirain, *Property (T) for noncommutative universal lattices*.
 -/
 
-@[expose] public section
+@[expose] public noncomputable section
 
 namespace GroupApproximation
 

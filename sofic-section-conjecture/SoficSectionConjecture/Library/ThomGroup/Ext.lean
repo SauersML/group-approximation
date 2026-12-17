@@ -11,7 +11,7 @@ public import SoficSectionConjecture.Library.Kazhdan.HilbertConvexFixedPoint
 # Relative property (T) and the extension lemma
 -/
 
-@[expose] public section
+@[expose] public noncomputable section
 
 namespace GroupApproximation.Full.A2ThomT
 

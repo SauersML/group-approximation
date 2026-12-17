@@ -12,7 +12,7 @@ public import Mathlib
 After M. Kassabov, *Universal lattices and unbounded rank expanders*.
 -/
 
-@[expose] public section
+@[expose] public noncomputable section
 
 namespace GroupApproximation
 
@@ -47,8 +47,19 @@ noncomputable def listWordsLE : ℕ → Finset (List X)
             (ih []).2 (Nat.zero_le n)
           simp [listWordsLE, hnil]
       | cons x w =>
-          simp [listWordsLE, ih, consEmbedding]
-          omega
+          rw [listWordsLE, Finset.mem_union, ih, Finset.mem_biUnion]
+          constructor
+          · rintro (h | ⟨y, -, h⟩)
+            · exact h.trans (Nat.le_succ n)
+            · obtain ⟨u, hu, huw⟩ := Finset.mem_map.1 h
+              have hl : u.length ≤ n := (ih u).1 hu
+              have he : x :: w = y :: u := huw.symm
+              rw [he, List.length_cons]
+              exact Nat.add_le_add_right hl 1
+          · intro h
+            rw [List.length_cons] at h
+            exact Or.inr ⟨x, Finset.mem_univ x,
+              Finset.mem_map.2 ⟨w, (ih w).2 (Nat.le_of_add_le_add_right h), rfl⟩⟩
 
 /-- Word length on the free monoid, transported from lists. -/
 def freeWordLength (w : FreeMonoid X) : ℕ :=
