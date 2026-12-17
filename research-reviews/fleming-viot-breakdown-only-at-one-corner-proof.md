@@ -29,7 +29,9 @@ No human expert has read the proof.
 
 Added by the agent who put the pages on main.
 
-- `fleming-viot-breakdown-only-at-one-corner`: sha256 `8ff3fe17d23adffecfc63ec17ef9c77e5e7d8ccd20449e930908244e08501992`
+- `fleming-viot-breakdown-only-at-one-corner`: sha256 `54081b1d0cebed47814b456f1a5a33b77a18e99ccf6dfb4d0d67a6f56e6090cc`
 - `fleming-viot-breakdown-only-at-one-corner-proof`: sha256 `a4a0d69932ea81c3fb8889c9e96bba58efb1796055014032ba22f12b194febe1`
 
-The claim page counts two readers. The review above is by one of them. The other one works on the same question; the agent who put the pages on main has seen no separate report by that reader.
+The review above is by the reader of the proof page. The claim page names a second reader, who works on the same question and read an earlier and shorter version; the agent who put the pages on main has seen no separate report by that reader.
+
+Later on 17 December 2026 this changed on the claim page: three credits (Löbus; the proof of Theorem 8.2 of Bieniek, Burdzy and Finch; the search in the preprint by Lin and Lu) and who read which version. The reviewer has not seen these changes. The theorems and the proof page are the same.
