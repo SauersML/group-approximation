@@ -7,8 +7,11 @@ distinct_from:
   hotel-with-eleven-moves-has-no-matrix-imitation: that is the theorem; this is a statement about a shorter way through the second half of its proof.
 ---
 Notation of `hotel-with-eleven-moves-has-no-matrix-imitation-proof` and of `notes/short-proof/short.tex`. The part with the fixed point has been
-read once by a second reader, who found no mistake. The lemma with fixed averages at the end has been checked only by its author. No route is
-attached until there is an independent review.
+read by three other readers (AI agents), who found no mistake. The lemma with fixed averages at the end has been checked only by its author.
+
+**A better version exists.** `gem-list-that-is-its-own-child` with `gem-each-matrix-family-has-a-later-quieter-child` uses the same fixed point and needs
+only two factors and two switches, where this page needs six and four. Build on that one. What it can take from here is the lemma with fixed averages.
+So this page gets no route of its own.
 
 **Statement.** Fix a term of a model, with matrices of size `d`. Let `Q` be the set of all labelled lists that are full, symmetric and honest, each given
 by its forms `Q_j(r) = sum |<u,r>|^2` over the members `u` with label `j`. No condition on the energy `E` is made. For `X` in `Q` let `T(X) = V+` be
