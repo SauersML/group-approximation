@@ -210,8 +210,9 @@ theorem sum_depth_pos (f : XX G M) : 0 < ∑ z, (f.1 z).1 := by
 noncomputable def depthPt : C(XX G M, Realization G) where
   toFun f := ⟨fun y ↦ (f.1 y).1 / ∑ z, (f.1 z).1,
     ⟨fun y ↦ div_nonneg (f.2.1.1 y).1 (sum_depth_pos f).le, fun y z hyz ha ↦
-      (f.2.1.2 y z hyz ha).imp (fun h ↦ by rw [h]; exact zero_div _)
-        fun h ↦ by rw [h]; exact zero_div _⟩,
+      (f.2.1.2 y z hyz ha).imp
+        (fun h ↦ (congrArg (fun p : ℝ × ℂ ↦ p.1 / ∑ z, (f.1 z).1) h).trans (zero_div _))
+        fun h ↦ (congrArg (fun p : ℝ × ℂ ↦ p.1 / ∑ z, (f.1 z).1) h).trans (zero_div _)⟩,
     Set.toFinite _, by
       rw [finsum_eq_sum_of_fintype, ← Finset.sum_div, div_self (sum_depth_pos f).ne']⟩
   continuous_toFun := Continuous.subtype_mk (continuous_pi fun y ↦
@@ -255,21 +256,40 @@ theorem ofComplex_mem (ξ : Realization G) : ofComplex ξ ∈ XX G M := by
     rw [e] at h ⊢
     exact div_self h
 
+theorem continuous_ofComplex : Continuous fun ξ : Realization G ↦ ofComplex ξ := by
+  refine continuous_pi fun y ↦ ?_
+  have h1 : Continuous fun ξ : Realization G ↦ ξ.1 y :=
+    (continuous_apply y).comp continuous_subtype_val
+  have h2 : Continuous fun ξ : Realization G ↦ ‖ξ.1‖ := continuous_norm.comp continuous_subtype_val
+  exact (h1.div h2 fun ξ ↦ (complexNorm_pos ξ).ne').prodMk continuous_const
+
+/-- Turn all points of the circle to `1`. -/
+noncomputable def spinAll (t : ℝ) (f : V → ℝ × ℂ) (y : V) : ℝ × ℂ := ((f y).1, spin t (f y).2)
+
+theorem spinAll_mem (t : ℝ) {f : V → ℝ × ℂ} (hf : f ∈ XX G ∅) : spinAll t f ∈ XX G ∅ := by
+  refine ⟨hf.1.map (fun y ↦ ⟨(hf.1.1 y).1, (hf.1.1 y).2.1, norm_spin _ _⟩) fun y hy ↦ ?_,
+    fun y _ ↦ spin_ne _ _, hf.2.2⟩
+  change ((f y).1, spin t (f y).2) = idle
+  rw [hy]
+  exact Prod.ext rfl (spin_self _)
+
+theorem continuous_spinAll :
+    Continuous fun q : I × XX G (∅ : Set V) ↦ spinAll (q.1 : ℝ) q.2.1 := by
+  refine continuous_pi fun y ↦ ?_
+  have h1 : Continuous fun q : I × XX G (∅ : Set V) ↦ (q.2.1 y).1 :=
+    (continuous_depth y).comp continuous_snd
+  have h2 : Continuous fun q : I × XX G (∅ : Set V) ↦ (q.2.1 y).2 :=
+    (continuous_at_vertex y).comp continuous_snd
+  have h3 : Continuous fun q : I × XX G (∅ : Set V) ↦ (q.1 : ℝ) :=
+    continuous_subtype_val.comp continuous_fst
+  exact h1.prodMk (continuous_spin h3 h2 (fun q ↦ (q.2.2.1.1 y).2.2)
+    fun q ↦ q.2.2.2.1 y (Set.notMem_empty y))
+
 /-- **`XX G ∅` deforms to the complex of cliques.** -/
 noncomputable def depthRetract (G : SimpleGraph V) : Retract (XX G ∅) (Realization G) where
-  i := ⟨fun ξ ↦ ⟨ofComplex ξ, ofComplex_mem ξ⟩, Continuous.subtype_mk (continuous_pi fun y ↦
-    (((continuous_apply y).comp continuous_subtype_val).div (continuous_norm.comp
-      continuous_subtype_val) fun ξ ↦ (complexNorm_pos ξ).ne').prodMk continuous_const) _⟩
+  i := ⟨fun ξ ↦ ⟨ofComplex ξ, ofComplex_mem ξ⟩, continuous_ofComplex.subtype_mk _⟩
   r := depthPt
-  H := ⟨fun q ↦ ⟨fun y ↦ ((q.2.1 y).1, spin (q.1 : ℝ) (q.2.1 y).2),
-      q.2.2.1.map (fun y ↦ ⟨(q.2.2.1.1 y).1, (q.2.2.1.1 y).2.1, norm_spin _ _⟩)
-        (fun y hy ↦ by rw [hy]; exact Prod.ext rfl (spin_self _)),
-      fun y _ ↦ spin_ne _ _, q.2.2.2.2⟩,
-    Continuous.subtype_mk (continuous_pi fun y ↦
-      ((continuous_depth y).comp continuous_snd).prodMk
-        (continuous_spin (continuous_subtype_val.comp continuous_fst)
-          ((continuous_at_vertex y).comp continuous_snd) (fun q ↦ (q.2.2.1.1 y).2.2)
-            fun q ↦ q.2.2.2.1 y (Set.notMem_empty y))) _⟩
+  H := ⟨fun q ↦ ⟨spinAll (q.1 : ℝ) q.2.1, spinAll_mem _ q.2.2⟩, continuous_spinAll.subtype_mk _⟩
   r_i ξ := by
     refine Subtype.ext (funext fun y ↦ ?_)
     change ξ.1 y / ‖ξ.1‖ / ∑ z, ξ.1 z / ‖ξ.1‖ = ξ.1 y
@@ -283,8 +303,8 @@ noncomputable def depthRetract (G : SimpleGraph V) : Retract (XX G ∅) (Realiza
     have hs := sum_depth_pos f
     have h1 : ‖fun y ↦ (f.1 y).1 / ∑ z, (f.1 z).1‖ = 1 / ∑ z, (f.1 z).1 := by
       refine le_antisymm ((pi_norm_le_iff_of_nonneg (one_div_pos.2 hs).le).2 fun y ↦ ?_) ?_
-      · rw [Real.norm_of_nonneg (div_nonneg (f.2.1.1 y).1 hs.le)]
-        exact div_le_div_of_nonneg_right (f.2.1.1 y).2.1 hs.le
+      · exact (Real.norm_of_nonneg (div_nonneg (f.2.1.1 y).1 hs.le)).le.trans
+          (div_le_div_of_nonneg_right (f.2.1.1 y).2.1 hs.le)
       · obtain ⟨w, hw⟩ := f.2.2.2
         have h2 := norm_le_pi_norm (fun y ↦ (f.1 y).1 / ∑ z, (f.1 z).1) w
         have h3 : (f.1 w).1 / ∑ z, (f.1 z).1 ≤ ‖fun y ↦ (f.1 y).1 / ∑ z, (f.1 z).1‖ :=

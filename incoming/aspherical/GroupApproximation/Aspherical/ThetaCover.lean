@@ -63,9 +63,8 @@ variable {V I : Type} {G : SimpleGraph V} (S : Sphere G I)
 
 theorem rot_ι (a : V → ℝ) (x : S.U → ℝ) (e : V × Bool) :
     S.rot a x (S.ι e) = coord (circ (a e.1) * S.om e.1 x) e.2 :=
-  (S.ι.injective.extend_apply _ _ e).trans (by
-    change coord (Complex.exp (2 * Real.pi * a e.1 * Complex.I) * S.om e.1 x) e.2 = _
-    rw [exp_eq_circ])
+  (S.ι.injective.extend_apply _ _ e).trans
+    (congrArg (fun z : ℂ ↦ coord (z * S.om e.1 x) e.2) (exp_eq_circ (a e.1)))
 
 theorem rot_other (a : V → ℝ) (x : S.U → ℝ) {v : S.U} (h : ¬ ∃ e, S.ι e = v) :
     S.rot a x v = x v :=
@@ -232,10 +231,11 @@ theorem push_eq {ξ : Realization (γ.cover ⊤ Set.univ)} {a : CoverV V Γ} (ha
   apply hb
   refine Subtype.ext ?_
   have h1 := (eq_sheetPt_of_ne ha h).1
-  rw [b.2] at h1
+  have h2 : ((b.1).2 : V) = z := b.2
+  rw [h2] at h1
   exact h1
 
-/-- The straight description: the vertices over `z` seen from `a` and from another vertex agree. -/
+/-- The vertex over the vertex below `a`, seen from `a`, is `a` itself. -/
 theorem sheetPt_self (a : CoverV V Γ) : γ.sheetPt a a.2 = a := by
   refine Prod.ext (Subtype.ext ?_) rfl
   change (a.1 : Γ) * γ.g a.2 a.2 = a.1
@@ -269,7 +269,8 @@ theorem push_mem [Finite V] (ξ : Realization (γ.cover ⊤ Set.univ)) :
       rw [Finset.coe_image]
       exact ⟨b.2, Finset.mem_coe.2 (Finset.mem_univ _), (eq_sheetPt_of_ne ha hb).1.symm⟩
     have h1 := ξ.2.2.2
-    rw [finsum_eq_sum_of_support_subset _ hsub, Finset.sum_image fun _ _ _ _ h ↦ hinj h] at h1
+    rw [finsum_eq_sum_of_support_subset _ hsub, Finset.sum_image
+      fun y _ z _ (h : γ.sheetPt a y = γ.sheetPt a z) ↦ hinj h] at h1
     rw [finsum_eq_sum_of_fintype]
     exact (Finset.sum_congr rfl fun z _ ↦ push_eq ha z).trans h1
 
@@ -326,7 +327,8 @@ theorem height_eq {ξ : Realization (γ.cover ⊤ Set.univ)} {a : CoverV V Γ} (
   rw [height, h3, mul_assoc, γ.g_tri h2 (close_of_push ha hb) (close_of_push h0 hb)]
 
 theorem isPotential_height :
-    (γ.torusAtlas Set.univ).IsPotential (fun ξ ↦ torusPt ξ) γ.height := by
+    (γ.torusAtlas Set.univ).IsPotential
+      (fun ξ : Realization (γ.cover ⊤ Set.univ) ↦ torusPt ξ) γ.height := by
   intro ξ₀
   obtain ⟨a, ha⟩ := exists_ne_zero ξ₀
   have low0 : ∀ f : V → ℝ × ℂ, low ∅ f = 0 := fun f ↦

@@ -189,7 +189,7 @@ theorem isOpen_chart [Finite V] (i : V × Finset V) : IsOpen (chart G M i) := by
         Set.ext fun f ↦ ⟨fun h ↦ h.2 hz, fun h ↦ ⟨fun h' ↦ absurd h' hz, fun _ ↦ h⟩⟩
       rw [e]
       exact isOpen_compl_singleton.preimage (continuous_at_vertex z)
-  have e : chart G M i = {f | 0 < (f.1 i.1).1} ∩
+  have e : chart G M i = {f : XX G M | 0 < (f.1 i.1).1} ∩
       ⋂ z, {f : XX G M | (z ∈ i.2 → (f.1 z).2 ≠ 1) ∧ (z ∉ i.2 → (f.1 z).2 ≠ -1)} :=
     Set.ext fun f ↦ ⟨fun h ↦ ⟨h.1, Set.mem_iInter.2 h.2⟩, fun h ↦ ⟨h.1, Set.mem_iInter.1 h.2⟩⟩
   rw [e]
@@ -325,7 +325,7 @@ def torusAtlas (M : Set V) : GaugeAtlas (XX G M) γ.Cgrp (V × Finset V) where
 theorem ev_chart {i : V × Finset V} {c : C(I, XX G M)} (h : ∀ t, c t ∈ chart G M i) :
     (γ.torusAtlas M).transport.ev c = (γ.gau i.1 (low i.2 (c 0).1) (c 0))⁻¹ *
       γ.gau i.1 (low i.2 (c 1).1) (c 1) :=
-  (γ.torusAtlas M).ev_transport h
+  (γ.torusAtlas M).ev_transport (i := i) (γ := c) h
 
 /-- Transports are equal if they agree in the charts that use only vertices of `M`. -/
 theorem _root_.GroupApproximation.Aspherical.torus_ext {H : Type*} [Group H]
@@ -354,7 +354,8 @@ theorem isPotential_gau {Z : Type*} [TopologicalSpace Z] {F : Z → XX G M} (hF 
     γ.gau_mul_inv (hK z) (hb z) (hb z y (busy_of_depth (hd z).ne'))
       (hb z y (busy_of_depth (hd z).ne')) (hn z) fun p hp ↦ hb z p (busy_of_low h1 p hp)
   refine ⟨(y, τ), hτ, γ.gau y (n z₀) (F z₀) * (γ.gau y (low τ (F z₀).1) (F z₀))⁻¹, ?_⟩
-  filter_upwards [hz, (hF.tendsto z₀).eventually ((isOpen_chart (y, τ)).mem_nhds hτ)] with z h1 h2
+  filter_upwards [hz, (hF.tendsto z₀).eventually_mem ((isOpen_chart (y, τ)).mem_nhds hτ)]
+    with z h1 h2
   change γ.gau y (n z) (F z) = γ.gau y (n z₀) (F z₀) * (γ.gau y (low τ (F z₀).1) (F z₀))⁻¹ *
     γ.gau y (low τ (F z).1) (F z)
   rw [both z₀ hτ, ← h1, ← both z h2, inv_mul_cancel_right]
@@ -393,8 +394,9 @@ theorem isPotential_turn {F : ℝ → XX G M} (hF : Continuous F) {y z : V} (θ 
     (fun s p ↦ p = z ∨ (F s).1 p ≠ idle) (fun s ↦ together_turn (hz s)) (fun s p h ↦ Or.inr h)
     (fun s p h ↦ ?_) hd fun s₀ ↦ ?_
   · by_contra h'
-    rw [not_or] at h'
-    exact h (Pi.single_eq_of_ne h'.1 _)
+    have h2 : ¬ (p = z ∨ (F s).1 p ≠ idle) := h'
+    rw [not_or] at h2
+    exact h (Pi.single_eq_of_ne h2.1 _)
   obtain ⟨τ, hτ⟩ := exists_minus (F s₀).1
   refine ⟨τ, mem_chart (hd s₀) hτ, ?_⟩
   have others : ∀ s p, p ≠ z → low τ (F s).1 p = 0 := by
@@ -412,14 +414,18 @@ theorem isPotential_turn {F : ℝ → XX G M} (hF : Continuous F) {y z : V} (θ 
       exact h2
     · have h1 : circ (s₀ + θ) ≠ -1 := fun e ↦ h ((hτ z).2 ((hu s₀).trans e))
       filter_upwards [(hs.tendsto s₀).eventually (eventually_wind h1)] with s h2
-      rw [low_neg h, low_neg h, h2]
+      have h3 : wind (s + θ) = wind (s₀ + θ) := h2
+      rw [low_neg h, low_neg h, h3]
   filter_upwards [hzz] with s h1
-  funext p
-  by_cases hp : p = z
-  · rw [hp, Pi.sub_apply, Pi.sub_apply, Pi.single_eq_same, Pi.single_eq_same]
-    exact h1
-  · rw [Pi.sub_apply, Pi.sub_apply, Pi.single_eq_of_ne hp, Pi.single_eq_of_ne hp, others s p hp,
-      others s₀ p hp]
+  have h2 : (Pi.single z (wind (s + θ)) : V → ℤ) - low τ (F s).1 =
+      (Pi.single z (wind (s₀ + θ)) : V → ℤ) - low τ (F s₀).1 := by
+    funext p
+    by_cases hp : p = z
+    · rw [hp, Pi.sub_apply, Pi.sub_apply, Pi.single_eq_same, Pi.single_eq_same]
+      exact h1
+    · rw [Pi.sub_apply, Pi.sub_apply, Pi.single_eq_of_ne hp, Pi.single_eq_of_ne hp,
+        others s p hp, others s₀ p hp]
+  exact h2
 
 /-- What a turn does to the function `gau`. -/
 theorem gau_turn {f : XX G M} {y z : V} (hd : 0 < (f.1 y).1)

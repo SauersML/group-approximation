@@ -88,19 +88,25 @@ theorem twoPt_update (y z : V) (v v' w : ℂ) :
 
 theorem twoPt_mem {y z : V} (hyz : G.Adj y z) {v w : ℂ} (hv : ‖v‖ = 1) (hw : ‖w‖ = 1)
     (hy : v = -1 → y ∈ M) (hz : z ∈ M) : twoPt y z v w ∈ XX G M := by
-  refine ⟨((isTorus_idle G).update ⟨le_rfl, zero_le_one, hw⟩ fun p _ _ ↦ Or.inr rfl).update
-    ⟨zero_le_one, le_rfl, hv⟩ fun p hp ha ↦ Or.inr ?_, fun p hp ↦ ?_, y, by rw [twoPt_y]⟩
-  · have hpz : p ≠ z := fun e ↦ ha (e ▸ hyz)
+  have t1 : IsTorus G (Function.update (fun _ ↦ idle) z ((0 : ℝ), w)) :=
+    (isTorus_idle G).update ⟨le_rfl, zero_le_one, hw⟩ fun _ _ _ ↦ Or.inr rfl
+  have t2 : IsTorus G (Function.update (Function.update (fun _ ↦ idle) z ((0 : ℝ), w)) y
+      ((1 : ℝ), v)) := by
+    refine t1.update ⟨zero_le_one, le_rfl, hv⟩ fun p _ ha ↦ Or.inr ?_
+    have hpz : p ≠ z := fun e ↦ ha (by rw [e]; exact hyz)
     exact Function.update_of_ne hpz _ _
-  · by_cases h1 : p = y
-    · rw [h1, twoPt_y]
-      exact fun e ↦ hp (h1 ▸ hy e)
-    · have h2 : p ≠ z := fun e ↦ hp (e ▸ hz)
-      rw [twoPt_other h1 h2]
-      exact snd_idle_ne
+  refine ⟨t2, fun p hp ↦ ?_, y, by rw [twoPt_y]⟩
+  by_cases h1 : p = y
+  · rw [h1, twoPt_y]
+    exact fun e ↦ hp (by rw [h1]; exact hy e)
+  · have h2 : p ≠ z := fun e ↦ hp (by rw [e]; exact hz)
+    rw [twoPt_other h1 h2]
+    exact snd_idle_ne
 
-theorem continuous_twoPt (y z : V) (v : ℂ) : Continuous fun s : ℝ ↦ twoPt y z v (circ s) :=
-  (continuous_const.update z (continuous_const.prodMk continuous_circ)).update y continuous_const
+theorem continuous_twoPt (y z : V) (v : ℂ) : Continuous fun s : ℝ ↦ twoPt y z v (circ s) := by
+  have h1 : Continuous fun _ : ℝ ↦ (fun _ ↦ idle : V → ℝ × ℂ) := continuous_const
+  have h2 : Continuous fun s : ℝ ↦ ((0 : ℝ), circ s) := continuous_const.prodMk continuous_circ
+  exact (h1.update z h2).update y continuous_const
 
 end Points
 
@@ -186,7 +192,7 @@ variable [DecidableEq V] {M : Set V} {y : V}
 def wallPt (G : SimpleGraph V) (M : Set V) (y : V) : AtWall (XX G (insert y M)) y :=
   ⟨⟨Function.update (fun _ ↦ idle) y (1, -1), (isTorus_idle G).update
       ⟨zero_le_one, le_rfl, by rw [norm_neg, norm_one]⟩ fun _ _ _ ↦ Or.inr rfl, fun p hp ↦ by
-        have h : p ≠ y := fun e ↦ hp (e ▸ Set.mem_insert y M)
+        have h : p ≠ y := fun e ↦ hp (Set.mem_insert_iff.2 (Or.inl e))
         rw [Function.update_of_ne h]
         exact snd_idle_ne, y, by rw [Function.update_self]⟩, by
     change (Function.update (fun _ ↦ idle) y (1, -1) y : ℝ × ℂ).2 = -1
@@ -229,13 +235,15 @@ theorem hol_cross_wall (M : Set V) (y : V) :
       by_cases hp : p = y
       · rw [hp, low_pos (Finset.mem_singleton_self y), val_y, Pi.single_eq_same]
         exact hn
-      · rw [low_neg fun e ↦ hp (Finset.mem_singleton.1 e), Pi.single_eq_of_ne hp]
+      · have hp' : p ∉ ({y} : Finset V) := fun e ↦ hp (Finset.mem_singleton.1 e)
+        rw [low_neg hp', Pi.single_eq_of_ne hp]
     rw [gau, hb, hl, γ.self, map_one, mul_one]
   have g0 := hg 0 0 (lower_nonneg (kap_im_nonneg (by rw [coe_zero_I]; norm_num)))
   have g1 := hg 1 1 (lower_neg (kap_im_neg (by rw [coe_one_I]; norm_num)))
-  rw [Transport.hol_eq_ev, ← hc, ev_torusT, γ.ev_chart hchart]
-  change γ.toPart _ ((γ.gau y (low {y} (c 0).1) (c 0))⁻¹ * γ.gau y (low {y} (c 1).1) (c 1)) = _
-  rw [g0, g1, Pi.single_zero, γ.tor_zero, inv_one, one_mul, γ.tor_single, γ.tt_self]
+  have h1 : (γ.torusAtlas (insert y M)).transport.ev c =
+      (γ.gau y (low {y} (c 0).1) (c 0))⁻¹ * γ.gau y (low {y} (c 1).1) (c 1) := γ.ev_chart hchart
+  rw [g0, g1, Pi.single_zero, γ.tor_zero, inv_one, one_mul, γ.tor_single, γ.tt_self] at h1
+  rw [Transport.hol_eq_ev, ← hc, ev_torusT, h1]
 
 /-- The loop in the wall of `y` where a neighbour `z` turns. -/
 def wallLoop {z : V} (hyz : G.Adj y z) (hz : z ∈ M) :
@@ -244,8 +252,8 @@ def wallLoop {z : V} (hyz : G.Adj y z) (hz : z ∈ M) :
     (fun _ ↦ Set.mem_insert y M) (Set.mem_insert_of_mem y hz)⟩, by
       change (twoPt y z (-1) (circ t) y).2 = -1
       rw [twoPt_y]⟩
-  continuous_toFun := (((continuous_twoPt y z (-1)).comp continuous_subtype_val).subtype_mk
-    _).subtype_mk _
+  continuous_toFun := by
+    exact (((continuous_twoPt y z (-1)).comp continuous_subtype_val).subtype_mk _).subtype_mk _
   source' := by
     refine Subtype.ext (Subtype.ext ?_)
     change twoPt y z (-1) (circ 0) = Function.update (fun _ ↦ idle) y (1, -1)

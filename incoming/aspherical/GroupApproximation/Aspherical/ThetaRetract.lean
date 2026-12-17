@@ -350,17 +350,23 @@ theorem polar_mem {x : S.U → ℝ} (hx : x ∈ S.Theta) :
   refine ⟨⟨fun y ↦ coord_toPolar (hx.2.1 y) (S.sqNorm_om hx.1 y), fun y z hyz ha ↦ ?_⟩,
     fun y hy ↦ absurd (Set.mem_univ y) hy, ?_⟩
   · by_cases h : S.om y x = 1
-    · left
-      rw [h, toPolar_one]
-    · right
-      obtain ⟨b, hb⟩ := S.exists_of_om_ne h
+    · have e : toPolar (S.om y x) = idle := by rw [h, toPolar_one]
+      exact Or.inl e
+    · obtain ⟨b, hb⟩ := S.exists_of_om_ne h
       have h1 : S.om z x = 1 := S.om_eq_one fun b' ↦
         (hx.1.1.2 (S.ι (y, b)) (S.ι (z, b'))
           (fun e ↦ hyz (congrArg Prod.fst (S.ι.injective e)))
           fun e ↦ ((S.full _ _).1 e).2.elim hyz ha).resolve_left hb
-      rw [h1, toPolar_one]
+      have e : toPolar (S.om z x) = idle := by rw [h1, toPolar_one]
+      exact Or.inr e
   · obtain ⟨y, hy⟩ := hx.2.2
     exact ⟨y, depth_of_quarter hy⟩
+
+theorem continuous_polar : Continuous fun x : S.Theta ↦ fun y ↦ toPolar (S.om y x.1) := by
+  refine continuous_pi fun y ↦ ?_
+  have h1 : Continuous fun x : S.Theta ↦ S.om y x.1 :=
+    (S.continuous_om y).comp continuous_subtype_val
+  exact continuous_toPolar h1 fun x ↦ x.2.2.1 y
 
 /-! ## The deformation -/
 
@@ -415,9 +421,7 @@ theorem continuous_shrink : Continuous fun q : I × S.Theta ↦ S.shrink (q.1 : 
 /-- **`Theta` deforms to the space of tori.** -/
 def thetaRetract : Retract S.Theta (XX G Set.univ) where
   i := ⟨fun f ↦ ⟨S.fill f.1, S.fill_mem f.2⟩, S.continuous_fill.subtype_mk _⟩
-  r := ⟨fun x ↦ ⟨fun y ↦ toPolar (S.om y x.1), S.polar_mem x.2⟩,
-    Continuous.subtype_mk (continuous_pi fun y ↦ continuous_toPolar
-      ((S.continuous_om y).comp continuous_subtype_val) fun x ↦ x.2.2.1 y) _⟩
+  r := ⟨fun x ↦ ⟨fun y ↦ toPolar (S.om y x.1), S.polar_mem x.2⟩, S.continuous_polar.subtype_mk _⟩
   H := ⟨fun q ↦ ⟨S.shrink (q.1 : ℝ) q.2.1, S.shrink_mem q.1 q.2.2⟩,
     S.continuous_shrink.subtype_mk _⟩
   r_i f := by
