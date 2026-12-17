@@ -1,0 +1,7 @@
+# module, then the theorems and definitions whose axioms are printed
+GroupApproximation.Cobordism.Index GroupApproximation.Cobordism.circle GroupApproximation.Cobordism.cutMap_eq_some_iff
+GroupApproximation.Cobordism.InfCat GroupApproximation.Cobordism.SymMonInfCat
+GroupApproximation.Cobordism.Dualizable GroupApproximation.Cobordism.fullyDualizable
+GroupApproximation.Cobordism.Bord GroupApproximation.Cobordism.Bord GroupApproximation.Cobordism.pull_pointCell
+GroupApproximation.Cobordism.Statement GroupApproximation.Cobordism.CobordismHypothesis
+GroupApproximation.Cobordism.CheckInfCat GroupApproximation.Cobordism.isWeakEq_discrete_iff GroupApproximation.Cobordism.ofMonoid GroupApproximation.Cobordism.tensor_ofMonoid
