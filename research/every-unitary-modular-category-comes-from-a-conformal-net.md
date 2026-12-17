@@ -40,7 +40,7 @@ centres as 1.2, and the reversal of the braiding as 1.4; Evans and Gannon ask it
   are closed under cosets without any finiteness assumption. For vertex algebras the general question is Conjecture 2.1 in Dong, Li, Ren and Wang (https://arxiv.org/abs/2610.26907), who settle many families.
 - A web search on 16 December 2026 found neither a proof nor a counterexample.
 
-## Two remarks with short proofs
+## Three remarks with short proofs
 
 These are probably known to experts.
 
@@ -52,6 +52,11 @@ So the claim is equivalent to two statements together: every `Z(F)` is realized,
 **2. On a Drinfeld centre, an obstruction has to use strictly positive energy.** Let `L` be the Lagrangian algebra of `Z(F)` that belongs to `F`, and `H` a holomorphic net. The surface vectors of `L` times the partition functions of `H` are
 invariant under mapping classes, are compatible with gluing, are reflection positive, and have central charge divisible by 8. The only thing wrong with this family is that some nontrivial charges have lowest energy 0. So no
 invariant that does not see the energy can exclude `Z(F)`.
+
+**3. The unitary fusion categories `F` with realized centre are closed under products, Morita equivalence, fusion subcategories, and images of dominant tensor functors.** Products and Morita equivalence are clear. For a dominant functor `F -> E` there is a connected commutative algebra in `Z(F)` whose modules in `F` form `E`, and `Z(E)` is
+the category of its local modules in `Z(F)`. For a fusion subcategory `E` of `F`, `Z(E)` is again the category of local modules of a commutative algebra in `Z(F)`, a subalgebra of the Lagrangian algebra that belongs to `F` (Davydov, Müger, Nikshych and Ostrik, https://arxiv.org/abs/1009.2117). In both cases the local extension of the net does it.
+
+So for the centres it is enough to find a Cayley theorem: a family of unitary fusion categories with realized centres such that every unitary fusion category is obtained from the family by these steps. For finite groups the symmetric groups are such a family, realized by permuting the factors of `H x ... x H`.
 
 ## The wall
 
@@ -92,9 +97,11 @@ There is also a count. With `D` primary fields there are about `D^3` couplings a
   shown. To get inclusions with symmetry `F`, take particles on a half-line that carry an object `X` of `F` and an exchange matrix `S(t)` in `End(X x X)`, `t` real, with the Yang-Baxter equation, unitarity, and crossing, where crossing is the quarter rotation of diagrams. For numerical `S` this is known, and the net is conformal on the part of the space that local
   observables reach (Bostelmann, Lechner and Morsella, https://arxiv.org/abs/1105.2781). For `S` in a fusion category we found no such construction; crossing for such `S` is discussed by Copetti, Cordova and Komatsu (https://arxiv.org/abs/2403.04835).
   *Constant `S` gives only integers.* Let `X` be simple and symmetrically self-dual, `S = T` constant, `T^2 = 1`, with the braid relation and invariant under the quarter rotation. Then `ev T = c ev` with `c^2 = 1`, and by the rotation the partial trace of `T` is `c` too. So `T` gives representations of the symmetric groups in which a permutation of `n` points has
-  unnormalized trace `c^(n-k) d^k`, `k` its number of cycles, `d = d_X`. For `c = 1` the antisymmetrizer has trace `d(d-1)...(d-n+1)/n!`, for `c = -1` the symmetrizer has. This must be non-negative for all `n`, so `d` is an integer. (A short argument, probably known, read by nobody but its author.) This is why free fields serve groups and not general `F`.
+  unnormalized trace `c^(n-k) d^k`, `k` its number of cycles, `d = d_X`. For `c = 1` the antisymmetrizer has trace `d(d-1)...(d-n+1)/n!`, for `c = -1` the symmetrizer has. This must be non-negative for all `n`, so `d` is an integer. (A short argument, probably known, checked by one other reader.) This is why free fields serve groups and not general `F`.
   *Where it died:* a non-constant `S` in a general `F` is an integrable model with symmetry `F`, and nothing provides one. The solution that exists for every self-dual `X`, `sinh(m(i pi - t)) 1 + sinh(m t) coev ev` up to a numerical factor, has `d = 2 cos(pi m)`. For `d < 2` it has limits at large `t`, which are braidings. For `d > 2` the number `m` is imaginary and
   the ratio of the two terms is periodic in `t`, without limits. This is the same obstruction as the central charges `13 + ir` above. Even with a good `S`, it is not shown that any local observables exist.
   *What would revive it:* for each `F`, a solution `S(t)` with limits at both ends, using more of `End(X x X)` than `1` and `coev ev`, and a bound that makes the relative commutant large.
 - **General position for half-sided inclusions (2026-12-17).** One might hope that among all inclusions with symmetry `F` most are local. *Where it died:* it goes the wrong way. For a fixed bound `c`, "a given vector is approximated within `e` by local observables of norm at most `c`" is a condition that survives limits, not small changes. So
   locality passes to limits when the bounds are uniform, but it is not generic. *What would revive it:* critical chains with symmetry `F` and bounds that are uniform in the length of the chain.
+- **A Cayley theorem for fusion categories (2026-12-17).** By remark 3 a universal family would settle the Drinfeld centres. The realized candidates are the categories of loop groups and what comes from them by permuting tensor factors. *Where it died:* a group sits in a symmetric group, and an extension of groups in a wreath product, through the diagonal `g -> (g, ..., g)`.
+  For fusion categories `X -> X x ... x X` respects tensor products but not sums, so it is not a functor of the required kind; it is one only for invertible objects. This is the same failure as for free fields. *What would revive it:* any other construction that places all `F` in one realized family, or an `F` that provably lies in none.
