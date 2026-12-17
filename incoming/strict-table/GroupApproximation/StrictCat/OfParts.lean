@@ -150,7 +150,7 @@ noncomputable def toTable : CellTable E where
   dual e b v := (P.part e).dual b.1 v
   mark_dual e b b' h := Part.mark_dual (S := P.part e) b b' h
   coef e f a b := if T.dim b.1 = T.dim a.1 then
-    ((∑ v, (T.mk a.1 false v : ℤ) * (P.part e).dual b.1 v : ℤ) : ZMod 2) else 0
+    ((∑ v, (T.mark a.1 false v : ℤ) * (P.part e).dual b.1 v : ℤ) : ZMod 2) else 0
   step e f h := by
     obtain ⟨c, h₁, h₂, h₃⟩ := Part.exists_chMap (S := P.part e) (S' := P.part f) (P.reach e f h)
     refine ⟨c, fun a b => ?_, h₂, h₃⟩
@@ -174,7 +174,7 @@ theorem sum_part (S : Part T) (F : T.A → ZMod 2) (h : ∀ a, a ∉ S.S → F a
 variable (T) in
 /-- The marks of an arrow in its own dimension, modulo 2. -/
 def mu (a : T.A) (v : T.V) : ZMod 2 :=
-  ((if T.vdim v = T.dim a then T.mk a true v else 0 : ℕ) : ZMod 2)
+  ((if T.vdim v = T.dim a then T.mark a true v else 0 : ℕ) : ZMod 2)
 
 /-- What remains to be verified: `m` and `w` are families of chains of arrows, `z` and `z'` the
 values of the two classes on the arrows. -/
@@ -232,7 +232,7 @@ theorem bdry_eq_push (m : P.Q → T.A → ZMod 2) (hm : ∀ e a, m e a ≠ 0 →
             mu T (T.f true b.1) v + mu T (T.f false b.1) v := by
         have hd : 0 < T.dim b.1 := by rw [he b.1 hb₀]; exact Nat.succ_pos n
         have h₂ := congrArg (Int.cast : ℤ → ZMod 2) (G.sum_bd1_sub (c := b)
-          (fun a => (((if T.vdim v = T.dim a.1 then T.mk a.1 true v else 0 : ℕ) : ℤ))) hd)
+          (fun a => (((if T.vdim v = T.dim a.1 then T.mark a.1 true v else 0 : ℕ) : ℤ))) hd)
         rw [Int.cast_sum, Int.cast_sub, Int.cast_natCast, Int.cast_natCast,
           (P.part e).glob_f true b hd, (P.part e).glob_f false b hd, CharTwo.sub_eq_add] at h₂
         refine Eq.trans (Finset.sum_congr rfl fun a _ => ?_) h₂

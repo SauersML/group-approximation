@@ -2,7 +2,7 @@
 Two crossing bars in a strict infinity-category: `A | B = B | A`.
 
 The definition, `InfCat` in `Cat.lean`, is S. Henry, arXiv:1711.00744, Definition 1.1.1 (R. Street's
-one-sorted definition), and A.5 for the ones without identities, axiom by axiom and in the same
+one-sorted definition), and A.5 for the ones without identities, rule by rule and in the same
 order. No library is used.
 
 The diagram and its loop of interchange laws are in print: Zhenyu Sun, *Counterexamples to
@@ -26,47 +26,47 @@ namespace InfCat
 variable {X : Type u} (C : InfCat X)
 
 /-- The composite as a relation: `z` is `x #_n y`. All calculations are done with it. -/
-def Is (n : Nat) (x y z : X) : Prop := ∃ h, C.comp n x y h = z
+def IsMul (n : Nat) (x y z : X) : Prop := ∃ h, C.comp n x y h = z
 
 variable {C}
 
-theorem Is.unique {n x y z z'} (h : C.Is n x y z) (h' : C.Is n x y z') : z = z' := by
+theorem IsMul.unique {n x y z z'} (h : C.IsMul n x y z) (h' : C.IsMul n x y z') : z = z' := by
   obtain ⟨a, rfl⟩ := h; obtain ⟨b, rfl⟩ := h'; rfl
 
-theorem Is.glue {n x y z} (h : C.Is n x y z) : C.tgt n x = C.src n y := h.1
+theorem IsMul.glue {n x y z} (h : C.IsMul n x y z) : C.tgt n x = C.src n y := h.1
 
-theorem Is.src {n x y z} (h : C.Is n x y z) : C.src n z = C.src n x := by
+theorem IsMul.src {n x y z} (h : C.IsMul n x y z) : C.src n z = C.src n x := by
   obtain ⟨a, rfl⟩ := h; exact C.src_comp ..
 
-theorem Is.tgt {n x y z} (h : C.Is n x y z) : C.tgt n z = C.tgt n y := by
+theorem IsMul.tgt {n x y z} (h : C.IsMul n x y z) : C.tgt n z = C.tgt n y := by
   obtain ⟨a, rfl⟩ := h; exact C.tgt_comp ..
 
-theorem Is.src_gt {n k x y z} (h : C.Is n x y z) (hk : n < k) :
-    C.Is n (C.src k x) (C.src k y) (C.src k z) := by
+theorem IsMul.src_gt {n k x y z} (h : C.IsMul n x y z) (hk : n < k) :
+    C.IsMul n (C.src k x) (C.src k y) (C.src k z) := by
   obtain ⟨a, rfl⟩ := h
   obtain ⟨b, e⟩ := C.src_comp_gt x y a hk
   exact ⟨b, e.symm⟩
 
-theorem Is.tgt_gt {n k x y z} (h : C.Is n x y z) (hk : n < k) :
-    C.Is n (C.tgt k x) (C.tgt k y) (C.tgt k z) := by
+theorem IsMul.tgt_gt {n k x y z} (h : C.IsMul n x y z) (hk : n < k) :
+    C.IsMul n (C.tgt k x) (C.tgt k y) (C.tgt k z) := by
   obtain ⟨a, rfl⟩ := h
   obtain ⟨b, e⟩ := C.tgt_comp_gt x y a hk
   exact ⟨b, e.symm⟩
 
 /-- Composing with an end changes nothing. -/
-theorem is_left {n s x} (h : C.src n x = s) : C.Is n s x x := by
+theorem isMul_left {n s x} (h : C.src n x = s) : C.IsMul n s x x := by
   subst h
   exact ⟨C.tgt_src_ge x (Nat.le_refl n), C.src_comp_self ..⟩
 
-theorem is_right {n t x} (h : C.tgt n x = t) : C.Is n x t x := by
+theorem isMul_right {n t x} (h : C.tgt n x = t) : C.IsMul n x t x := by
   subst h
   exact ⟨(C.src_tgt_ge x (Nat.le_refl n)).symm, C.comp_tgt_self ..⟩
 
 /-- Interchange, in the form in which it is used: rows `x y`, `z w` in direction `n`,
 columns in direction `k < n`. -/
-theorem Is.inter {k n x y z w xy zw xz yw t} (hk : k < n)
-    (h₁ : C.Is n x y xy) (h₂ : C.Is n z w zw) (h₃ : C.Is k xy zw t)
-    (h₄ : C.Is k x z xz) (h₅ : C.Is k y w yw) : C.Is n xz yw t := by
+theorem IsMul.inter {k n x y z w xy zw xz yw t} (hk : k < n)
+    (h₁ : C.IsMul n x y xy) (h₂ : C.IsMul n z w zw) (h₃ : C.IsMul k xy zw t)
+    (h₄ : C.IsMul k x z xz) (h₅ : C.IsMul k y w yw) : C.IsMul n xz yw t := by
   obtain ⟨a, rfl⟩ := h₁; obtain ⟨b, rfl⟩ := h₂; obtain ⟨c, rfl⟩ := h₃
   obtain ⟨d, rfl⟩ := h₄; obtain ⟨e, rfl⟩ := h₅
   obtain ⟨d', e', f, h⟩ := C.interchange x y z w a b c hk
@@ -90,10 +90,10 @@ noncomputable def mul (C : InfCat X) (n : Nat) (x y : X) : X :=
 theorem mul_eq {n x y} (h : C.tgt n x = C.src n y) : C.mul n x y = C.comp n x y h := by
   simp [mul, h]
 
-theorem Is.mul {n x y z} (h : C.Is n x y z) : C.mul n x y = z := by
+theorem IsMul.mul {n x y z} (h : C.IsMul n x y z) : C.mul n x y = z := by
   obtain ⟨a, rfl⟩ := h; exact mul_eq a
 
-theorem is_mul {n x y} (h : C.tgt n x = C.src n y) : C.Is n x y (C.mul n x y) :=
+theorem isMul_mul {n x y} (h : C.tgt n x = C.src n y) : C.IsMul n x y (C.mul n x y) :=
   ⟨h, (mul_eq h).symm⟩
 
 /-- `x : s → t` in direction `n`: the `n`-source of `x` is `s`, the `n`-target is `t`. -/
@@ -117,22 +117,22 @@ theorem rest_tgt {m n x s t} (h : C.Hom m x s t) (hm : m ≤ n) : C.Hom n t t t 
 
 theorem mul {n x y s t r} (h : C.Hom n x s t) (h' : C.Hom n y t r) :
     C.Hom n (C.mul n x y) s r :=
-  have i := is_mul (h.tgt.trans h'.src.symm)
+  have i := isMul_mul (h.tgt.trans h'.src.symm)
   ⟨i.src.trans h.src, i.tgt.trans h'.tgt⟩
 
 /-- Composing in a direction `k` below `n`: source and target are composed in the same way. -/
 theorem mul_gt {k n x y s t s' t' p q r} (hx : C.Hom n x s t) (hy : C.Hom n y s' t')
     (h : C.Hom k x p q) (h' : C.Hom k y q r) (hk : k < n) :
     C.Hom n (C.mul k x y) (C.mul k s s') (C.mul k t t') := by
-  have i := is_mul (h.tgt.trans h'.src.symm)
+  have i := isMul_mul (h.tgt.trans h'.src.symm)
   have a := (i.src_gt hk).mul
   have b := (i.tgt_gt hk).mul
   rw [hx.src, hy.src] at a
   rw [hx.tgt, hy.tgt] at b
   exact ⟨a.symm, b.symm⟩
 
-theorem left {n x s t} (h : C.Hom n x s t) : C.mul n s x = x := (is_left h.src).mul
-theorem right {n x s t} (h : C.Hom n x s t) : C.mul n x t = x := (is_right h.tgt).mul
+theorem left {n x s t} (h : C.Hom n x s t) : C.mul n s x = x := (isMul_left h.src).mul
+theorem right {n x s t} (h : C.Hom n x s t) : C.mul n x t = x := (isMul_right h.tgt).mul
 
 /-- Interchange: `x` before `y` and `z` before `w` in direction `n`, the first pair before the
 second in direction `k < n`. -/
@@ -146,13 +146,13 @@ theorem inter {k n x y z w s t r s' t' r' p q o} (hk : k < n)
     ⟨by rw [← C.src_tgt_lt z hk, hz.tgt, kt'.src], by rw [← C.tgt_tgt_lt z hk, hz.tgt, kt'.tgt]⟩
   have ky := hy.low kt hk
   have kw := hw.low kt' hk
-  have i₁ := is_mul (hx.tgt.trans hy.src.symm)
-  have i₂ := is_mul (hz.tgt.trans hw.src.symm)
+  have i₁ := isMul_mul (hx.tgt.trans hy.src.symm)
+  have i₂ := isMul_mul (hz.tgt.trans hw.src.symm)
   have g : C.tgt k (C.mul n x y) = C.src k (C.mul n z w) := by
     rw [← C.tgt_src_lt _ hk, i₁.src, C.tgt_src_lt _ hk, ← C.src_src_lt _ hk, i₂.src,
       C.src_src_lt _ hk, kx.tgt, kz.src]
-  exact (Is.inter hk i₁ i₂ (is_mul g) (is_mul (kx.tgt.trans kz.src.symm))
-    (is_mul (ky.tgt.trans kw.src.symm))).mul.symm
+  exact (IsMul.inter hk i₁ i₂ (isMul_mul g) (isMul_mul (kx.tgt.trans kz.src.symm))
+    (isMul_mul (ky.tgt.trans kw.src.symm))).mul.symm
 
 end Hom
 
@@ -282,8 +282,7 @@ noncomputable def barA (C : InfCat X) (f1 g3 A u v : X) : X :=
 noncomputable def barB (C : InfCat X) (f3 g1 B u v : X) : X :=
   C.tower (C.mul 0 u g1) B (C.mul 0 f3 v)
 
-/-- (Working version, with the existence of the outer composites.) The closed chain of the four equations. `A | B` is "first `A`, then `B`" in direction 2.
-Both orders are equal to "one after the other" in direction 3, in two ways. -/
+/-- `loop`, together with the existence of the outer composites. -/
 theorem loop_full (h : Bars C x0 x1 x2 f1 f2 f3 g1 g2 g3 P1 P1' P2 P2' P3 P3' P4 P4'
       a1 a1s a3 a3s b2 b2s b4 b4s A B) :
     let AB := C.mul 2 (barA C f1 g3 A P4 P2) (barB C f3 g1 B P1' P3')
@@ -440,7 +439,7 @@ theorem loop_full (h : Bars C x0 x1 x2 f1 f2 f3 g1 g2 g3 P1 P1' P2 P2' P3 P3' P4
 Both orders are equal to "one after the other" in direction 3, in two ways.
 Every composite in the statement exists, see `loop_exists`, `barA_exists`, `barB_exists`,
 `bars_exist`.
-Associativity (axiom 6) and the axioms of A.5 are not used. -/
+Associativity (rule 6) and the rules of A.5 are not used. -/
 theorem loop (h : Bars C x0 x1 x2 f1 f2 f3 g1 g2 g3 P1 P1' P2 P2' P3 P3' P4 P4'
       a1 a1s a3 a3s b2 b2s b4 b4s A B) :
     let AB := C.mul 2 (barA C f1 g3 A P4 P2) (barB C f3 g1 B P1' P3')
@@ -532,7 +531,7 @@ end InfCat
 /-! ## The hypotheses can be met
 
 The non-unital category with exactly one arrow in each dimension (the terminal one). It satisfies
-both axioms of A.5 and contains two bars with all cells in the right dimensions. -/
+both rules of A.5 and contains two bars with all cells in the right dimensions. -/
 
 /-- One arrow in each dimension: the arrow `n` has dimension `n`. -/
 def oneEach : InfCat Nat where
@@ -583,14 +582,5 @@ theorem oneEach_bars :
     InfCat.Bars oneEach 0 0 0 1 1 1 1 1 1 2 2 2 2 2 2 2 2 3 3 3 3 3 3 3 3 4 4 := by
   have e : oneEach.mul 0 3 3 = 3 := oneEach_mul rfl
   constructor <;> (try rw [e]) <;> exact ⟨rfl, rfl⟩
-
-#print axioms InfCat.loop
-#print axioms InfCat.bars_commute
-#print axioms InfCat.loop_exists
-#print axioms InfCat.bars_exist
-#print axioms InfCat.barA_exists
-#print axioms InfCat.barB_exists
-#print axioms oneEach_nonUnital
-#print axioms oneEach_bars
 
 end Simpson

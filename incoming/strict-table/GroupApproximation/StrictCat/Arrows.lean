@@ -6,8 +6,8 @@ set_option autoImplicit false
 /-!
 # Shapes cut out of one table of arrows
 
-`ArrowTable D`: finitely many arrows of a category `D`, closed under sources and targets, with marks.
-The mark of an arrow says how often each element of a common set `V` occurs in its source and in
+`ArrowTable D`: finitely many arrows of a category `D`, closed under sources and targets, with
+marks. The mark of an arrow says how often each element of a common set `V` occurs in its source and in
 its target half; `V` stands for the cells of one big picture. `Comp k a b c` is a list of composites
 `c = a #_k b` that hold in `D` and for the marks.
 
@@ -55,15 +55,15 @@ structure ArrowTable (D : NUCat.{0}) where
   V : Type
   [finV : Fintype V]
   vdim : V → ℕ
-  mk : A → Bool → V → ℕ
-  mk_top : ∀ a v, vdim v = dim a → mk a false v = mk a true v
-  mk_gt : ∀ a e v, dim a < vdim v → mk a e v = 0
-  mk_lt : ∀ a e v, vdim v < dim a → mk a e v = mk (f e a) e v
+  mark : A → Bool → V → ℕ
+  mk_top : ∀ a v, vdim v = dim a → mark a false v = mark a true v
+  mk_gt : ∀ a e v, dim a < vdim v → mark a e v = 0
+  mk_lt : ∀ a e v, vdim v < dim a → mark a e v = mark (f e a) e v
   Comp : ℕ → A → A → A → Prop
   comp_val : ∀ k a b c, Comp k a b c → D.str.Is k (val a) (val b) (val c)
   comp_fit : ∀ k a b c, Comp k a b c → ∀ e v,
-    cutMark vdim true k (mk a) e v = cutMark vdim false k (mk b) e v
-  comp_mk : ∀ k a b c, Comp k a b c → ∀ e v, mk c e v = compMark vdim k (mk a) (mk b) e v
+    cutMark vdim true k (mark a) e v = cutMark vdim false k (mark b) e v
+  comp_mk : ∀ k a b c, Comp k a b c → ∀ e v, mark c e v = compMark vdim k (mark a) (mark b) e v
 
 attribute [instance] ArrowTable.dec ArrowTable.finV
 
@@ -77,7 +77,7 @@ structure Part {D : NUCat.{0}} (T : ArrowTable D) where
   dual : T.A → T.V → ℤ
   dual_dim : ∀ a ∈ S, ∀ v, T.vdim v ≠ T.dim a → dual a v = 0
   mk_dual : ∀ a ∈ S, ∀ b ∈ S, T.dim b = T.dim a →
-    ∑ v, (T.mk b true v : ℤ) * dual a v = if b = a then 1 else 0
+    ∑ v, (T.mark b true v : ℤ) * dual a v = if b = a then 1 else 0
 
 namespace Part
 
@@ -154,18 +154,19 @@ variable {S}
 
 /-- The arrow `x` of the shape has the marks `m`. -/
 def Marks (x : S.cx.Cell) (m : Bool → T.V → ℕ) : Prop :=
-  ∀ e v, ∑ b : S.glob.B, (if T.dim b.1 = T.vdim v then x.x e b * T.mk b.1 true v else 0) = m e v
+  ∀ e v, ∑ b : S.glob.B, (if T.dim b.1 = T.vdim v then x.x e b * T.mark b.1 true v else 0) = m e v
 
 /-- The marks determine the arrow. -/
 theorem Marks.x_eq {x : S.cx.Cell} {m : Bool → T.V → ℕ} (h : Marks x m) (e : Bool)
     (b : S.glob.B) : (x.x e b : ℤ) = ∑ v, (m e v : ℤ) * S.dual b.1 v := by
   have h₁ (v : T.V) : (m e v : ℤ) * S.dual b.1 v = ∑ c : S.glob.B,
-      ((if T.dim c.1 = T.vdim v then x.x e c * T.mk c.1 true v else 0 : ℕ) : ℤ) *
+      ((if T.dim c.1 = T.vdim v then x.x e c * T.mark c.1 true v else 0 : ℕ) : ℤ) *
         S.dual b.1 v := by
     rw [← h e v, Nat.cast_sum, Finset.sum_mul]
   rw [Finset.sum_congr rfl fun v _ => h₁ v, Finset.sum_comm, Finset.sum_eq_single b]
-  · have h₂ (v : T.V) : ((if T.dim b.1 = T.vdim v then x.x e b * T.mk b.1 true v else 0 : ℕ) : ℤ) *
-        S.dual b.1 v = (x.x e b : ℤ) * ((T.mk b.1 true v : ℤ) * S.dual b.1 v) := by
+  · have h₂ (v : T.V) :
+        ((if T.dim b.1 = T.vdim v then x.x e b * T.mark b.1 true v else 0 : ℕ) : ℤ) *
+        S.dual b.1 v = (x.x e b : ℤ) * ((T.mark b.1 true v : ℤ) * S.dual b.1 v) := by
       by_cases hv : T.dim b.1 = T.vdim v
       · rw [if_pos hv, Nat.cast_mul, mul_assoc]
       · rw [S.dual_dim b.1 b.2 v fun h => hv h.symm, mul_zero, mul_zero, mul_zero]
@@ -174,8 +175,8 @@ theorem Marks.x_eq {x : S.cx.Cell} {m : Bool → T.V → ℕ} (h : Marks x m) (e
   · intro c _ hc
     by_cases hd : T.dim c.1 = T.dim b.1
     · have h₂ (v : T.V) :
-          ((if T.dim c.1 = T.vdim v then x.x e c * T.mk c.1 true v else 0 : ℕ) : ℤ) *
-            S.dual b.1 v = (x.x e c : ℤ) * ((T.mk c.1 true v : ℤ) * S.dual b.1 v) := by
+          ((if T.dim c.1 = T.vdim v then x.x e c * T.mark c.1 true v else 0 : ℕ) : ℤ) *
+            S.dual b.1 v = (x.x e c : ℤ) * ((T.mark c.1 true v : ℤ) * S.dual b.1 v) := by
         by_cases hv : T.dim c.1 = T.vdim v
         · rw [if_pos hv, Nat.cast_mul, mul_assoc]
         · rw [S.dual_dim b.1 b.2 v fun h => hv (hd.trans h.symm), mul_zero, mul_zero, mul_zero]
@@ -257,7 +258,7 @@ theorem Marks.comp {x y : S.cx.Cell} {m m' : Bool → T.V → ℕ} (h : Marks x 
 /-- The marks of an atom from the dimension of the arrow upwards. -/
 theorem marks_atom_ge (a : S.glob.B) (e : Bool) (v : T.V) (hv : T.dim a.1 ≤ T.vdim v) :
     ∑ b : S.glob.B, (if T.dim b.1 = T.vdim v then
-      (DirCx.atom S.good a).x e b * T.mk b.1 true v else 0) = T.mk a.1 e v := by
+      (DirCx.atom S.good a).x e b * T.mark b.1 true v else 0) = T.mark a.1 e v := by
   rcases Nat.lt_or_ge (T.dim a.1) (T.vdim v) with hv' | hv'
   · rw [T.mk_gt a.1 e v hv']
     refine Finset.sum_eq_zero fun b _ => ?_
@@ -267,7 +268,7 @@ theorem marks_atom_ge (a : S.glob.B) (e : Bool) (v : T.V) (hv : T.dim a.1 ≤ T.
       rw [if_pos hb, h₁, zero_mul]
     · rw [if_neg hb]
   · have hv₀ : T.vdim v = T.dim a.1 := by omega
-    have h₁ : T.mk a.1 e v = T.mk a.1 true v := by
+    have h₁ : T.mark a.1 e v = T.mark a.1 true v := by
       cases e
       · exact T.mk_top a.1 v hv₀
       · rfl
@@ -284,7 +285,7 @@ theorem marks_atom_ge (a : S.glob.B) (e : Bool) (v : T.V) (hv : T.dim a.1 ≤ T.
 
 /-- The atom of an arrow of the part has the marks of that arrow. -/
 theorem marks_atom (n : ℕ) : ∀ a : S.glob.B, T.dim a.1 = n →
-    Marks (DirCx.atom S.good a) (T.mk a.1) := by
+    Marks (DirCx.atom S.good a) (T.mark a.1) := by
   induction n with
   | zero =>
     intro a ha e v
@@ -326,7 +327,7 @@ variable {S}
 
 /-- A reached arrow is an arrow of the shape: with the same marks and with the right value. -/
 theorem Reach.exists_cell {a : T.A} (h : S.Reach a) :
-    ∃ x : S.cx.Cell, Marks x (T.mk a) ∧ S.map.toFun x = T.val a := by
+    ∃ x : S.cx.Cell, Marks x (T.mark a) ∧ S.map.toFun x = T.val a := by
   induction h with
   | @mem a h =>
     let b : S.glob.B := (⟨a, h⟩ : {a // a ∈ S.S})
@@ -346,7 +347,7 @@ theorem Reach.exists_cell {a : T.A} (h : S.Reach a) :
 /-- The arrow of the shape that belongs to a reached arrow. -/
 noncomputable def Reach.cell {a : T.A} (h : S.Reach a) : S.cx.Cell := Classical.choose h.exists_cell
 
-theorem Reach.marks {a : T.A} (h : S.Reach a) : Marks h.cell (T.mk a) :=
+theorem Reach.marks {a : T.A} (h : S.Reach a) : Marks h.cell (T.mark a) :=
   (Classical.choose_spec h.exists_cell).1
 
 theorem Reach.map_cell {a : T.A} (h : S.Reach a) : S.map.toFun h.cell = T.val a :=
@@ -393,7 +394,7 @@ noncomputable def coef (h : ∀ a ∈ S'.S, S.Reach a) (a : S'.glob.B) (b : S.gl
 /-- Modulo 2 the coefficients can be computed from the table. -/
 theorem coef_eq (h : ∀ a ∈ S'.S, S.Reach a) (a : S'.glob.B) (b : S.glob.B) :
     (coef h a b : ℤ) =
-      if T.dim b.1 = T.dim a.1 then ∑ v, (T.mk a.1 false v : ℤ) * S.dual b.1 v else 0 := by
+      if T.dim b.1 = T.dim a.1 then ∑ v, (T.mark a.1 false v : ℤ) * S.dual b.1 v else 0 := by
   by_cases hd : T.dim b.1 = T.dim a.1
   · rw [coef, if_pos hd, if_pos hd]
     exact (h a.1 a.2).marks.x_eq false b
@@ -462,7 +463,7 @@ noncomputable def chMap (h : ∀ a ∈ S'.S, S.Reach a) : DirCx.ChMap S'.cx S.cx
 
 /-- The marks of an element, in its own dimension only. -/
 def mark (S : Part T) (b : S.glob.B) (v : T.V) : ℕ :=
-  if T.vdim v = T.dim b.1 then T.mk b.1 true v else 0
+  if T.vdim v = T.dim b.1 then T.mark b.1 true v else 0
 
 theorem mark_dual (b b' : S.glob.B) (h : T.dim b'.1 = T.dim b.1) :
     ∑ v, (S.mark b' v : ℤ) * S.dual b.1 v = if b' = b then 1 else 0 := by
@@ -494,12 +495,12 @@ theorem mark_chMap (h : ∀ a ∈ S'.S, S.Reach a) (a : S'.glob.B) (v : T.V) :
 /-- The chain map takes the atom of an arrow to this arrow. -/
 theorem push_atom (h : ∀ a ∈ S'.S, S.Reach a) (a : S'.glob.B) :
     (chMap h).push (DirCx.atom S'.good a) = (h a.1 a.2).cell := by
-  refine Marks.unique (m := T.mk a.1) (fun e v => ?_) (h a.1 a.2).marks
+  refine Marks.unique (m := T.mark a.1) (fun e v => ?_) (h a.1 a.2).marks
   rw [← marks_atom _ a rfl e v]
   have h₁ (b : S.glob.B) : ((chMap h).push (DirCx.atom S'.good a)).x e b =
       ∑ c : S'.glob.B, (DirCx.atom S'.good a).x e c * coef h c b := rfl
   have h₂ (b : S.glob.B) : (if T.dim b.1 = T.vdim v then
-      ((chMap h).push (DirCx.atom S'.good a)).x e b * T.mk b.1 true v else 0) =
+      ((chMap h).push (DirCx.atom S'.good a)).x e b * T.mark b.1 true v else 0) =
         ∑ c : S'.glob.B, (DirCx.atom S'.good a).x e c * (coef h c b * S.mark b v) := by
     by_cases hb : T.dim b.1 = T.vdim v
     · rw [if_pos hb, h₁, Finset.sum_mul, mark, if_pos hb.symm]
@@ -524,7 +525,7 @@ theorem chMap_map (h : ∀ a ∈ S'.S, S.Reach a) :
 /-- **Main result.** -/
 theorem exists_chMap (h : ∀ a ∈ S'.S, S.Reach a) : ∃ c : DirCx.ChMap S'.cx S.cx,
     (∀ a b, (c.c a b : ℤ) =
-      if T.dim b.1 = T.dim a.1 then ∑ v, (T.mk a.1 false v : ℤ) * S.dual b.1 v else 0) ∧
+      if T.dim b.1 = T.dim a.1 then ∑ v, (T.mark a.1 false v : ℤ) * S.dual b.1 v else 0) ∧
     (∀ a v, S'.mark a v = ∑ b, c.c a b * S.mark b v) ∧
       c.functor S'.good S.good ≫ S.map = S'.map :=
   ⟨chMap h, coef_eq h, mark_chMap h, chMap_map h⟩

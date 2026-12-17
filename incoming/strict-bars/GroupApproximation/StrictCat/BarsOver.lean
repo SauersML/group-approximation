@@ -8,9 +8,10 @@ parallel ends in `E` can have every value that `EM A 3` allows. The bar `A` runs
 the value `v + v` to one with the value `0`, and in dimension 4 this needs `v + v = 0`.
 
 Only existence is claimed, so the cells need not be different: one point, one 1-cell `f` and one
-2-cell `P` do for all places.
+2-cell `P` do for all places. The value of every composite without a bar is the sum of the values of
+its cells (`Arr.value`).
 -/
-import GroupApproximation.StrictCat.TwoBars
+import GroupApproximation.StrictCat.BarArrows
 import GroupApproximation.StrictCat.EM
 import Mathlib.Data.ZMod.Basic
 
@@ -62,26 +63,50 @@ theorem val_mul {k : ℕ} (hk : k < n) {x y : E.carrier} (h : E.str.tgt k x = E.
 
 end NUCat
 
+/-! ## The value of an arrow -/
+
+section Value
+
+variable {A : Type u} [AddCommGroup A]
+
+/-- The value of what stands at a place whose unstarred 3-cell has the value `r`. -/
+def St.value (r : A) : St → A
+  | .a => r
+  | _ => 0
+
+/-- The value of what stands in a column, with `r` at the lower and `s` at the upper place. -/
+def Col.value (r s : A) : Col → A
+  | .e _ => 0
+  | .lo x => x.value r
+  | .hi y => y.value s
+  | .both x y => x.value r + y.value s
+
+/-- The sum of the values of the 3-cells in an arrow without a bar, if `a1`, `a3` have the value `v`
+and `b2`, `b4` the value `w`. For arrows with a bar it is not used. -/
+def Arr.value (v w : A) : Arr → A
+  | .L c => c.value v w
+  | .R d => d.value w v
+  | .LR c d => c.value v w + d.value w v
+  | _ => 0
+
+end Value
+
 open NUCat InfCat
 
 /-- **The two bars over `EM A 3`**, for two elements `v`, `w` of `A` that are killed by 2. -/
 theorem exists_bars_of_two {A : Type u} [AddCommGroup A] {E : NUCat.{u}} {p : E ⟶ EM A 3}
     (hp : TrivFib p) {v w : A} (hv : v + v = 0) (hw : w + w = 0) :
-    ∃ x0 x1 x2 f1 f2 f3 g1 g2 g3 P1 P1' P2 P2' P3 P3' P4 P4' a1 a1s a3 a3s b2 b2s b4 b4s α β :
-        E.carrier,
-      Bars E.str x0 x1 x2 f1 f2 f3 g1 g2 g3 P1 P1' P2 P2' P3 P3' P4 P4'
-        a1 a1s a3 a3s b2 b2s b4 b4s α β ∧
-      EM.val (p.toFun a1) = v ∧ EM.val (p.toFun a3) = v ∧
-      EM.val (p.toFun b2) = w ∧ EM.val (p.toFun b4) = w ∧
-      EM.val (p.toFun a1s) = 0 ∧ EM.val (p.toFun a3s) = 0 ∧
-      EM.val (p.toFun b2s) = 0 ∧ EM.val (p.toFun b4s) = 0 := by
+    ∃ D : Cells E.carrier, D.Drawn E.str ∧ D.HasDims E.str ∧
+      ∀ t : Arr, t.dim ≤ 3 → EM.val (p.toFun (D.val E.str t)) = t.value v w := by
   have refl {m : ℕ} {x : E.carrier} (h : E.str.HasDim m x) : E.Parallel m x x :=
     ⟨h, h, fun _ _ => ⟨rfl, rfl⟩⟩
   -- one point, one 1-cell, one 2-cell
-  obtain ⟨x, hx, -⟩ := hp 0 PUnit.unit (EM.mk 0 0 fun _ => rfl) (EM.hasDim_iff.2 (EM.dim_mk _ _ _))
+  obtain ⟨x, hx, ex⟩ := hp 0 PUnit.unit (EM.mk 0 0 fun _ => rfl)
+    (EM.hasDim_iff.2 (EM.dim_mk _ _ _))
   have hx : E.str.HasDim 0 x := hx
-  obtain ⟨f, df, hf, -⟩ := exists_arrow hp (refl hx) 0 (fun _ => rfl) (by omega) (by omega)
-  obtain ⟨P, dP, hP, -⟩ := exists_arrow hp (refl df) 0 (fun _ => rfl) (by omega) (by omega)
+  have vx : EM.val (p.toFun x) = 0 := by rw [ex, EM.val_mk]
+  obtain ⟨f, df, hf, vf⟩ := exists_arrow hp (refl hx) 0 (fun _ => rfl) (by omega) (by omega)
+  obtain ⟨P, dP, hP, vP⟩ := exists_arrow hp (refl df) 0 (fun _ => rfl) (by omega) (by omega)
   -- the 3-cells, with the values `v`, `w`, `0`
   have cell (r : A) := exists_arrow hp (refl dP) r (by omega) (by omega) (by omega)
   obtain ⟨a, da, ha, va⟩ := cell v
@@ -92,40 +117,77 @@ theorem exists_bars_of_two {A : Type u} [AddCommGroup A] {E : NUCat.{u}} {p : E 
     (hc.low hP (by decide)).low hf (by decide)
   have bar {c : E.carrier} {r : A} (dc : E.str.HasDim 3 c) (hc : E.str.Hom 2 c P P)
       (vc : EM.val (p.toFun c) = r) (hr : r + r = 0) :
-      ∃ α, E.str.Hom 3 α (E.str.mul 0 c c) (E.str.mul 0 o o) := by
+      ∃ α, E.str.HasDim 4 α ∧ E.str.Hom 3 α (E.str.mul 0 c c) (E.str.mul 0 o o) := by
     have glue {d : E.carrier} (hd : E.str.Hom 2 d P P) : E.str.tgt 0 d = E.str.src 0 d :=
       (loop0 hd).tgt.trans (loop0 hd).src.symm
     have dim {d : E.carrier} (dd : E.str.HasDim 3 d) (hd : E.str.Hom 2 d P P) :
-        E.str.HasDim 3 (E.str.mul 0 d d) := by
-      rw [mul_eq (glue hd)]
-      exact E.nonUnital.comp_dim 0 3 3 d d (glue hd) dd dd
+        E.str.HasDim 3 (E.str.mul 0 d d) :=
+      mul_dim E.nonUnital dd dd (loop0 hd) (loop0 hd)
     have ends {d : E.carrier} (hd : E.str.Hom 2 d P P) :
         E.str.Hom 2 (E.str.mul 0 d d) (E.str.mul 0 P P) (E.str.mul 0 P P) :=
       hd.mul_gt hd (loop0 hd) (loop0 hd) (by decide)
-    obtain ⟨α, -, hα, -⟩ := exists_arrow hp
+    obtain ⟨α, dα, hα, -⟩ := exists_arrow hp
       (parallel_of_hom (dim dc hc) (dim d0 h0) (ends hc) (ends h0)) 0 (fun _ => rfl)
       (fun _ => by rw [val_mul (by decide) (glue hc), vc, hr])
       (fun _ => by rw [val_mul (by decide) (glue h0), v0, add_zero])
-    exact ⟨α, hα⟩
-  obtain ⟨α, hα⟩ := bar da ha va hv
-  obtain ⟨β, hβ⟩ := bar db hb vb hw
-  exact ⟨x, x, x, f, f, f, f, f, f, P, P, P, P, P, P, P, P, a, o, a, o, b, o, b, o, α, β,
-    ⟨hf, hf, hf, hf, hf, hf, hP, hP, hP, hP, hP, hP, hP, hP, ha, h0, ha, h0, hb, h0, hb, h0,
-      hα, hβ⟩, va, va, vb, vb, v0, v0, v0, v0⟩
+    exact ⟨α, dα, hα⟩
+  obtain ⟨α, dα, hα⟩ := bar da ha va hv
+  obtain ⟨β, dβ, hβ⟩ := bar db hb vb hw
+  -- what stands at a place, with the 3-cell `c`
+  let at' (c : E.carrier) : St → E.carrier
+    | .p | .p' => P
+    | .a => c
+    | .s => o
+  have dim {c : E.carrier} (dc : E.str.HasDim 3 c) (y : St) : E.str.HasDim y.dim (at' c y) := by
+    cases y <;> assumption
+  have hom1 {c : E.carrier} (hc : E.str.Hom 2 c P P) (y : St) : E.str.Hom 1 (at' c y) f f := by
+    cases y with
+    | p | p' => exact hP
+    | a => exact hc.low hP (by decide)
+    | s => exact h0.low hP (by decide)
+  have hom2 {c : E.carrier} (hc : E.str.Hom 2 c P P) (y : St) :
+      E.str.Hom 2 (at' c y) (at' c y.src) (at' c y.tgt) := by
+    cases y with
+    | p | p' => exact dP.rest (Nat.le_refl 2)
+    | a => exact hc
+    | s => exact h0
+  have val {c : E.carrier} {r : A} (hc : EM.val (p.toFun c) = r) (y : St) :
+      EM.val (p.toFun (at' c y)) = y.value r := by
+    cases y <;> assumption
+  let D : Cells E.carrier :=
+    ⟨fun _ => x, fun _ => f, fun _ => f, at' a, at' b, at' b, at' a, α, β⟩
+  have hD : D.HasDims E.str :=
+    ⟨fun _ => hx, fun _ => df, fun _ => df, dim da, dim db, dim db, dim da, dα, dβ⟩
+  have H : D.Drawn E.str := Cells.drawn_of_dims hD (fun _ => hf) (fun _ => hf) (hom1 ha) (hom1 hb)
+    (hom1 hb) (hom1 ha) (hom2 ha) (hom2 hb) (hom2 hb) (hom2 ha) hα hβ
+  -- the values of the composites
+  have col {c d : E.carrier} {r s : A} (hc : E.str.Hom 2 c P P) (hd : E.str.Hom 2 d P P)
+      (vc : EM.val (p.toFun c) = r) (vd : EM.val (p.toFun d) = s) (y : Col) :
+      EM.val (p.toFun (Column.val E.str (fun _ => f) (at' c) (at' d) y)) = y.value r s := by
+    cases y with
+    | e i => exact vf
+    | lo y => exact val vc y
+    | hi y => exact val vd y
+    | both y z =>
+      refine (val_mul (by decide) ((hom1 hc y).tgt.trans (hom1 hd z).src.symm)).trans ?_
+      rw [val vc, val vd]
+      rfl
+  refine ⟨D, H, hD, fun t ht => ?_⟩
+  cases t with
+  | pt i => exact vx
+  | L c => exact col ha hb va vb c
+  | R d => exact col hb ha vb va d
+  | LR c d =>
+    refine (val_mul (by decide) ((H.L.val0 c).tgt.trans (H.R.val0 d).src.symm)).trans ?_
+    exact congr (congrArg HAdd.hAdd (col ha hb va vb c)) (col hb ha vb va d)
+  | A u v => exact absurd ht (by decide : ¬ 4 ≤ 3)
+  | B u v => exact absurd ht (by decide : ¬ 4 ≤ 3)
+  | AB => exact absurd ht (by decide)
 
 /-- The case that is used: `A` is the group with four elements killed by 2. -/
 theorem exists_bars {E : NUCat.{0}} {p : E ⟶ EM (ZMod 2 × ZMod 2) 3} (hp : TrivFib p) :
-    ∃ x0 x1 x2 f1 f2 f3 g1 g2 g3 P1 P1' P2 P2' P3 P3' P4 P4' a1 a1s a3 a3s b2 b2s b4 b4s α β :
-        E.carrier,
-      Bars E.str x0 x1 x2 f1 f2 f3 g1 g2 g3 P1 P1' P2 P2' P3 P3' P4 P4'
-        a1 a1s a3 a3s b2 b2s b4 b4s α β ∧
-      EM.val (p.toFun a1) = (1, 0) ∧ EM.val (p.toFun a3) = (1, 0) ∧
-      EM.val (p.toFun b2) = (0, 1) ∧ EM.val (p.toFun b4) = (0, 1) ∧
-      EM.val (p.toFun a1s) = 0 ∧ EM.val (p.toFun a3s) = 0 ∧
-      EM.val (p.toFun b2s) = 0 ∧ EM.val (p.toFun b4s) = 0 :=
+    ∃ D : Cells E.carrier, D.Drawn E.str ∧ D.HasDims E.str ∧
+      ∀ t : Arr, t.dim ≤ 3 → EM.val (p.toFun (D.val E.str t)) = t.value (1, 0) (0, 1) :=
   exists_bars_of_two hp (by decide) (by decide)
 
 end Simpson
-
-#print axioms Simpson.exists_bars_of_two
-#print axioms Simpson.exists_bars

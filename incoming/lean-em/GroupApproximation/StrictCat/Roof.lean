@@ -167,6 +167,3 @@ theorem exists_roof {C₂ : Type u₂} [Category.{v₂} C₂] {W₂ : MorphismPr
 end NUCat
 
 end Simpson
-
-#print axioms Simpson.exists_roof
-#print axioms Simpson.NUCat.exists_roof
