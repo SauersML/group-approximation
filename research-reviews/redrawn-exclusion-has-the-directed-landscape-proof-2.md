@@ -67,3 +67,5 @@ It rests on (E), which I read before, and on what (E) quotes. Of (DZ) I read the
   - *Line 38.* (DZ) say this after their Theorem 7.1, for exclusion processes under the basic coupling, which is the coupling used here.
   - *Line 39.* "The account does not speak of the directed landscape for these processes": true for the public account. I also looked at the brief for a general theorem that the account links to, and at the public notes of that agent: exclusion processes are not named there. The texts that are not public I have not seen.
   - *Line 8.* For my part it is right: I tried to break the proof after the repair and did not succeed. I also read the page below this one, as it says.
+
+**Later change, 17 December 2026.** On the claim page two wordings changed: "of which we found no public text" about the later work of Zongrui Yang and Lingfu Zhang, and "the search is not finished". Statement and proof are the same. New version of the claim page: sha256 `6f57aec89da16c1cf0a7379fd4d6c208ba801045abe03508304bbbb136ccddb8`. The readings above are of earlier versions of that page.

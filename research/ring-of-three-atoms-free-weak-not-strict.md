@@ -1,0 +1,31 @@
+---
+rg: 2
+id: ring-of-three-atoms-free-weak-not-strict
+kind: claim
+title: "Torsion-free is not enough: with a ring of three atoms, the free weak category on a pasting diagram is not the strict one"
+---
+
+**Proved** in `ring-of-three-atoms-free-weak-not-strict-proof`. Written by an AI agent. One AI reader calculated the example from nothing, without this text; a second one checked the text; each used an own program. No human has checked it.
+
+**In plain words.** In a pasting diagram two steps that do not touch can be done in either order. In a strict category the two orders are equal; in a weak one there is an arrow between them. Now take three steps such that any two can be
+done side by side, but never all three, as in rock, paper, scissors. The six orders and the six exchanges form a hexagon, and nothing fills it.
+
+**Statement.** There is a torsion-free complex `X` in the sense of S. Forest (arXiv:1903.00282), of dimension 4, with 24 generators above dimension 1, and a composite cell `mu` of it with three 4-dimensional generators, such that
+1. the poset `Sd(mu)` of proper decompositions of `mu` is a circle, not contractible;
+2. the free weak `(infinity,4)`-category on the generators of `X` is not the free strict one: it has a loop of 4-arrows of infinite order.
+
+**The condition that is missing.** Torsion-free forbids two atoms that block each other. Here three atoms block each other in a ring. If there are no rings of any length, `Sd(mu)` is contractible: `pasting-without-rings-is-contractible`.
+
+**What this contradicts, as printed.** Theorem 4.21, Theorem 5.11 and Corollary 5.12 of T. Campion, *An (infinity,n)-categorical pasting theorem*, arXiv:2311.00200, version 1 (2023), are stated for all torsion-free complexes; by this example they need a condition on rings. The abstract there also speaks of "Henry's conjecture that the pushouts assembling any non-unital computad are similarly preserved"; by this
+example that does not hold in dimension 4. C. Chanavat (arXiv:2603.22242, Comment 3.40) writes of the statement that the free weak and the free strict category agree: "It is believed that Corollary 3.38 holds of any regular (and even positive) polygraph." `X` is positive and not regular, so this concerns the words in brackets only.
+
+**What stays true.** For complexes without rings, among them orientals, cubes and the objects of Theta, Theorem 4.21 holds by the page just named, and Theorem 5.11 follows from it by section 5 of the same preprint. Sections 2 and 3 there do not use the lemmas concerned. For diagrams made of balls whose frames have no rings, both are theorems of
+C. Chanavat (arXiv:2603.22242, 2026, Theorems 2.52 and 3.17).
+
+**What this page does not decide.** C. Simpson's own conjectures (arXiv:math/9810059, 1998) are NOT decided here: Conjecture 1 is about spaces, and the n-snucategories of Conjecture 2, called "of a considerably more speculative nature" there, have no general strict whiskering, as we read them; the same holds for J. Kock's fair
+n-categories (arXiv:math/0507116, 7.6). The general form for spaces (S. Henry, arXiv:1807.02627, Conjecture 6.4.1) and for `(infinity,1)` is not decided by this page: the loop found here becomes trivial there (`ring-of-three-atoms-free-weak-not-strict-proof`, end of section 3). The regular form, in which only balls have a strict composite, is Henry's theorem for spaces and is not affected.
+
+**Nearest earlier observations.** C. Chanavat (arXiv:2603.22242, Comment 2.53): without a condition on rings `Sd` need not be contractible, for a diagram from A. Hadzihasanovic's book whose category is not free; in the example here the category is free. J. Kock, *Note on commutativity in double semigroups and two-fold monoidal categories*, arXiv:math/0608452 (2006): Proposition 2.3 is a chain of twelve "slidings", each a strict equality, that swaps two elements, and by Corollary 3.4 strict composition and strict interchange with weak units do not give all simply connected homotopy 3-types when there is only
+one object and one arrow.
+
+**Search.** On 17 December 2026: arXiv, the papers citing Henry's two papers and Forest's (Semantic Scholar, by title), and about ten web searches. We found nobody who states this, and no later version of or correction to arXiv:2311.00200. NOT searched yet: OpenAlex, zbMATH, MathSciNet, MathOverflow, most theses. We do not claim that this is new.

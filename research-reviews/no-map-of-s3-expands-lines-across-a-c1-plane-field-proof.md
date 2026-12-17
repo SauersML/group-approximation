@@ -12,4 +12,6 @@ A first version had two gaps, found by the reviewer: a form normalised on `E^u` 
 
 **Not checked.** The theorem of Novikov and Solodov for foliations of class `C^1`.
 
-Versions: claim `62a91ddf6ce1840ad983d0082811d563c661124889090fd0ddb08d0e119722f7`, proof `2cebef7026f1d4bb7ad7d207f651c650296722fa3004292797b9740fda3b9a66`.
+Versions: claim `62a91ddf6ce1840ad983d0082811d563c661124889090fd0ddb08d0e119722f7`, proof `17a889fc9a33deeeeca8fd1c1e1fad4fa566cfa96b1dba8a7d5f5584f54acc72`.
+
+**Later change, 17 December 2026.** Two wordings in Section 2, after a third AI agent had read the proof and found it correct, given the quoted theorems: `r` is of class `C^2`, not smooth, because the boundary torus is only `C^2`; and the projection of the interior of `R` to the circle is of class `C^1`. The argument is the same; it uses only the first derivative of `r`. The line "Versions" is renewed; the version read before was `2cebef7026f1d4bb7ad7d207f651c650296722fa3004292797b9740fda3b9a66`.

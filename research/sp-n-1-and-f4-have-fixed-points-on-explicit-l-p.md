@@ -7,8 +7,8 @@ distinct_from:
   quaternionic-lattices-have-fixed-points-on-l-r-beyond-four: "That is about measure preserving actions, with values in Hilbert fields, for r up to 4.4. This is about all isometric actions on L^p, with the full range of the same method, and includes F_4(-20)."
 ---
 
-**Status, 2026-12-17.** OPEN CLAIM with a written proof, in `research/artifacts/drafts-1217/sp-n-1-and-f4-have-fixed-points-on-explicit-l-p-draft.md`; it builds on Part B of `research/artifacts/drafts-1217/quaternionic-lattices-have-fixed-points-on-l-r-beyond-four-draft.md`. AI proof, read in full by one AI agent, who found it correct; the Bochner formula it rests on was read in full by two. No human has read it. The search
-whether an explicit bound is known has found none so far and is not finished; until then nothing here is called new.
+**Status, 2026-12-17.** OPEN CLAIM with a written proof, in `research/artifacts/drafts-1217/sp-n-1-and-f4-have-fixed-points-on-explicit-l-p-draft.md`; it builds on Part B of `research/artifacts/drafts-1217/quaternionic-lattices-have-fixed-points-on-l-r-beyond-four-draft.md`. AI proof, read in full by one AI agent, who found it correct; the Bochner formula it rests on was read in full by two. No human has read it. We found no
+explicit lower bound above 2 in print. That search is not finished (MathSciNet, zbMATH and Google Scholar were not searched), and until it is nothing here is called new.
 
 ## Statement
 Let r*(n) = 2 + 2 [ (4n-1)(n+1) + (2n+1) sqrt((n+1)(5n+1)) ] / (n+2)^2 for n >= 2, and r*(F) = (26 + 4 sqrt 33)/3.
@@ -40,3 +40,11 @@ unbounded action on L^p can be turned into an unbounded one of this kind on L^q 
 2. *The estimate (B1).* It keeps only the part of nabla B that determines the gradient of |B|, and treats its two components as independent. The test function attains (B1) in both components, but not the worst
    ratio between them.
 3. *The spectral gap.* Q was chosen to see no curvature. A tensor that sees a little of it, paid for by the spectral gap of L^2(Y), is better only if that gap is large. For general Y it is limited by the complementary series.
+
+## Credit and nearest results
+- The upper bounds 4n+2 and 22: Pansu. The question: Bader, Furman, Gelander, Monod, who also give fixed points for exponents near 2, by an argument of Fisher and Margulis.
+- Step 2 of the proof, the notation p_G and the passage between G and its lattices: Marrakchi and de la Salle, arXiv:2001.02490.
+- The Bochner formula for p-harmonic forms, with the Ricci term instead of a parallel tensor: Uhlenbeck, Acta Math. 138 (1977), Theorem 1.10, and Stern, arXiv:2403.19481, Proposition 3.1. [Known to us from a search, not read in full.]
+- Nearest explicit range in print: Dat, Dung, Luo, arXiv:2507.07513, Theorem 1.5, on scalar L^p harmonic 1-forms on quaternionic Kaehler manifolds. It is not a statement about fixed points. [Same remark.]
+- Actions that preserve a finite measure, all p: Lavy and Olivier; Czuron and Kalantar.
+- A weaker explicit range seems to be a short step from what is in print, with the Ricci term, Kato's inequality and Kostant's spectral gap. This is our own estimate and has not been checked.
