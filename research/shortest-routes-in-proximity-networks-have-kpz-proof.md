@@ -7,7 +7,7 @@ target: shortest-routes-in-proximity-networks-have-kpz-exponents
 requires: [proximity-network-routes-are-at-most-linear]
 ---
 
-**A published simulation disagrees (note of 17 December 2026).** For networks of this class A. P. Kartun-Giles, M. Barthelemy and C. P. Dettmann ([Phys. Rev. E 100, 032315](https://doi.org/10.1103/PhysRevE.100.032315), 2019) report about `2/5` for the standard deviation of the length, where `1/3` is proved here, and about `7/10` for the straying, where `2/3` is proved. The proof does not say how large `r` has to be, so their distances may be too short. We are testing whether this is the reason; forecast and program were published before the run, in [`experiments/route-simulation-1217/`](../experiments/route-simulation-1217/README.md). Until the result is in, readers should know that the two disagree.
+**A published simulation disagrees (note of 17 December 2026).** For networks of this class A. P. Kartun-Giles, M. Barthelemy and C. P. Dettmann ([Phys. Rev. E 100, 032315](https://doi.org/10.1103/PhysRevE.100.032315), 2019) report about `2/5` for the standard deviation of the length, where `1/3` is proved here, and about `7/10` for the straying, where `2/3` is proved. The proof does not say how large `r` has to be, so their distances may be too short. Our own simulation, at distances up to about 2400, gives about `0.30` and `0.65`: neither the values of 2019 nor yet those of the theorem. It does not decide between `1/3` and `2/5`, and larger distances are to follow; see the claim page and [`experiments/route-simulation-1217/`](../experiments/route-simulation-1217/README.md). After these first results a third reader, who had not seen the proof before, read all of it and found no error, and no step that the simulation contradicts.
 
 # Exact orders, chapter 1. A map cut along two lines, irregular places, and the cost of moving a source
 
@@ -247,7 +247,7 @@ centres, of diameter `<= s/128`, within distance `C_0 W_s` of the line through t
 
 *Proof.* **Short connections.** Let `e` be a unit vector, `16 <= t <= L`, and let `P` be a rectangle with centre `te`, a side parallel to `e`, diameter `<= t/8`, within distance `D W_t` of the axis `Re`. We claim
 
-    sup over z in P of ( T(0,z) - e.z )  <=  C D^2 Q_t + U,      |U|_1 <= C Q_t,   C independent of D.         (2.1)
+    sup over z in P of ( T(0,z) - e.z )  <=  C D^2 Q_t + U,      |U|_1 <= C Q_t,   C independent of D >= 1.    (2.1)
 
 Halve both sides again and again. For a rectangle of generation `j` with centre `z_j` put `y_j = z_j - 2^(-j) t e`; so `y_0 = 0`. If `z_(j+1)` is a child, `y_(j+1) - y_j` is `2^(-j-1)` times a corner of `P`. Its length is between `2^(-j) t/3` and `2^(-j) t`, and it exceeds its projection to `e` by at most `C D^2 2^(-j) Q_t`. There are at most `C 4^j` such steps; the maximum of the
 errors has norm at most `C (j+1) Q_(2^(-j) t) = C (j+1) 2^(-j alpha) Q_t`. Stop when `2^(-j) t < t^(alpha/2)`, and reach all points of the small rectangle by (1.1), with an error of norm `<= C t^(alpha/2) log t <= C Q_t`. The series converge. This is (2.1).
@@ -653,6 +653,8 @@ Let `T_r` be the largest distance of a point of the shortest route from the segm
 
     P( c' r^(2/3) <= T_r <= C' r^(2/3) ) >= 1 - eps      for all large r.
 
+All this holds for the shortest route between the vertices nearest to `0` and `r e_1`. It also holds for two vertices at distance exactly `r`, that is, for points put at `0` and `r e_1`; then the bound for the mean reads `|E D_r - mu r| <= C r^(1/3)`.
+
 Both bounds are proved by contradiction, along subsequences; so none of the constants gets an explicit value. The upper bounds are Corollary 5.2 of chapter 3. For the lower bounds we move one source *away* from the other. The plan of Sections 1 to 5 is that of the draft `research/archive/20261213T021053Z/separating.tex` in github.com/scottnarmstrong/FPP-fluctuations (for bounded densities of unit range, without a Lean proof). Written here: the local scales, the network version of the transfer, a way to let two routes meet at an irregular place (Section 5), and Section 7.
 
 **Order of the constants.** `b_* >= 1` (Section 5); then `C_b` (Lemma 2.2); `B`; small `gamma`, then small `lam`; `k`; then `L` large; `D_*` = first power of 2 above `L^(10^6)`; `R_*` = a power of 2 with `R_* >= D_*^8`; and at last `n -> infinity`. In this chapter `C, c` do not depend on `L, R_*, n, a, b`.
@@ -671,12 +673,12 @@ Fix integers `a < b` and a real `c`. We compare `U = min(F(a), F(b)+c)` with `U~
 
 ## 2. The price of the transfer
 
-**Rough directions.** For a cell `q` and a power of 2 `r` let `Sh_r(q)` be the event that, for all `x, y in M_n ∩ B(x_q, C_0 r)`, every route of `G` from `x` to `y` costs at least `|x-y| - r^(0.95)`, and, if `n >= r/C_0`, `d(x,y) <= |x-y| + r^(0.97)`. By Lemma 4.2 of chapter 2 it fails with probability `<= C exp(-c r^sigma)`; with the event `N_r` of chapter 2 in its definition it is decided in `B(x_q, C r)`. For a source `o` let `Dir(o,R_0)` be the conclusion
+**Rough directions.** For a cell `q` and a power of 2 `r` let `Sh_r(q)` be the event that, for all `x, y in M_n ∩ B(x_q, C_0 r)` (`C_0 >= 8` a constant), every route of `G` from `x` to `y` costs at least `|x-y| - r^(0.95)`, and, if `n >= r/C_0`, `d(x,y) <= |x-y| + r^(0.97)`. By Lemma 4.2 of chapter 2 it fails with probability `<= C exp(-c r^sigma)`; with the event `N_r` of chapter 2 in its definition it is decided in `B(x_q, C r)`. For a source `o` let `Dir(o,R_0)` be the conclusion
 of Lemma 5.1 of chapter 2 for `R_0` and all routes from `o` of cost `<= F(o) + b_*`. It fails with probability `<= C exp(-c R_0^sigma)`, and it does not depend on `c`.
 
 **Lemma 2.1 (rough directions).** Let `l_0` be large (depending on `b_*`), `|x_q - o| >= 8 l_0`, and suppose `Sh_r(q)` for all `r >= l_0` and `Dir(o, |x_q-o|/4)`. Let `g` be a route from `o` to the right face of cost `<= F(o) + b_*`, and `x` a point of `g` with `|x-x_q| <= mu + 2`. Then for every point `y` of `g` with `r = |x-y| >= 8 l_0`, the angle between `e_1` and the direction from the earlier to the later of the two points is at most `C r^(-1/100)`.
 
-*Proof.* `d_0 = |x-o|`. Let `z_0` be the last point of `g` on the left face, `f` its end. By `Dir`, `|z_0-o| <= d_0^(0.6)`, the part up to `z_0` stays within `C d_0^(0.6)` of `o`, and `x` comes after `z_0`. After `z_0` the route is free. By `Dir` every point `x'` of `g` with `|x'-o| >= |x_q-o|/4` satisfies `|x'-o| <= 2 (x'-o).e_1 <= 2n`. This holds for `x`; so `|x_q-o| <= 2n + mu + 2`, all of `g` lies in `B(x_q, 5n)`, and `r <= 4n`. By `Sh` at a multiple of `n`, for points `z_0, ..., f` of the route in order the sum of the distances is at most `n + C n^(0.97)`. So a chord between two such points (up to three points between `z_0` and `f`) is longer than its projection to
+*Proof.* `d_0 = |x-o|`. Let `f` be the first point of `g` on the right face. Up to `f` the route costs at least `F(o)`, so after `f` at most `b_*`, and it stays within `mu b_*` of `f`. If one of `x, y` comes after `f`, put `f` in its place: this changes the direction by at most `C b_*/r`, which is less than `r^(-1/100)` for large `l_0`. (Then `mu + 2` becomes `mu + 2 + mu b_*` and `r` drops by at most `mu b_*`, which is harmless for large `l_0`. Both cannot come after `f`, as `r >= 8 l_0`.) So we may assume that `g` ends in `f`. Let `z_0` be its last point on the left face. By `Dir`, `|z_0-o| <= d_0^(0.6)`, the part up to `z_0` stays within `C d_0^(0.6)` of `o`, and `x` comes after `z_0`. After `z_0` the route is free. By `Dir` every point `x'` of `g` with `|x'-o| >= |x_q-o|/4` satisfies `|x'-o| <= 2 (x'-o).e_1 <= 2n`. This holds for `x`; so `|x_q-o| <= 2n + mu + 2`, all of `g` lies in `B(x_q, 5n)`, and `r <= 4n`. By `Sh` at a multiple of `n`, for points `z_0, ..., f` of the route in order the sum of the distances is at most `n + C n^(0.97)`. So a chord between two such points (up to three points between `z_0` and `f`) is longer than its projection to
 `e_1` by at most `C n^(0.97)`; if its length is `>= n/8`, its angle with `e_1` is `<= C n^(-0.015)`.
 
 One of `z_0, f`, say `e`, has distance `>= n/2` from `x`. *`y` on the side of `e`.* If `r < n/8`, choose a point `y_1` further on this side at distance `2r` from `x`. The triangle `x, y, y_1` has excess `<= C r^(0.97)`, so by the cosine law the directions from `x` to `y` and to `y_1` differ by `<= C r^(-0.015)`. Repeat until the distance is `>= n/8`, and sum. *`y` on the other side, not before `z_0`.* If `r < n/8`, compare with the point at distance `r` on the side of `e`: the triangle through `x` has excess `<= C r^(0.97)`. *`y` before `z_0`.*
@@ -722,7 +724,7 @@ Fix a cell `q`, `p = x_q`, at distance `>= D_*^2` from both faces. `xi = x_1 - p
 
     Z_j = sup | T(x,y) - |x-y| | / ( R(r_j) (1 + (|eta(x)| + |eta(y)|)/w(r_j))^tau )    over r_j <= |x-p| <= 2r_j, |x-y| <= c_0 r_j
 
-(points of the plane and of roads), and `Z_j = infinity` if the event `N*_j` of chapter 3, Section 3, fails. For `L^(1/10) <= r_j < L^(1/2)` let `Z_j = 0` or `infinity`, according to `N*_j`. `Z_j` is decided at distances between `r_j/2` and `4r_j` from `p`.
+(points of the plane and of roads; `c_0 <= c_6`, the constant of chapter 3, Section 3), and `Z_j = infinity` if the event `N*_j` defined there fails. For `L^(1/10) <= r_j < L^(1/2)` let `Z_j = 0` or `infinity`, according to `N*_j`. `Z_j` is decided at distances between `r_j/2` and `4r_j` from `p`.
 
 **Lemma 3.1.** Where `N*_j` holds, `Z_j` is bounded by a variable of norm `<= C`; and `P(N*_j fails) <= e^(-c r_j)`.
 
@@ -741,12 +743,12 @@ Fix a cell `q`, `p = x_q`, at distance `>= D_*^2` from both faces. `xi = x_1 - p
 
     | T(x,y) - |x-y| | <= C b_j^2 R(r) (1 + (|eta(x)|+|eta(y)|)/w(r))^tau.
 
-*Proof.* As in Lemma 3.2 of chapter 3, cut the segment, or a shortest route, into pieces of length `c_0 r_d` in the ring `r_d`, a bounded number for each ring outside `B(p,L^(1/2))`, and one piece for this disc. As there, two points of `B(p,2L^(1/2))` are joined at a cost `<= C L^(1/2)`: by the rings from `L^(1/10)` on, and inside by (1.1) of chapter 3, at a cost `<= L^(1/2)`. So the error of this piece is `<= C L^(1/2) <= R(r)`. Let `Y` be the largest `|eta|` on the segment or route. For `d <= j`: `b_d <= b_j 2^(eps(j-d))`, `R(r_d) <= C 2^(-alpha(j-d)) R(r)`, `w(r) <= C 2^(0.85(j-d)) w(r_d)`. As `eps + 0.85 tau < alpha`, the errors add up to at most `C b_j R(r)(1 + Y/w(r))^tau`. For the segment `Y <= Y_0 = max(|eta(x)|,|eta(y)|)`; this is the upper
+*Proof.* As in Lemma 3.2 of chapter 3, cut the segment, or a shortest route, into pieces of length `c_0 r_d` in the ring `r_d`, a bounded number for each ring outside `B(p,L^(1/2))`, and one piece for this disc. As there, two points of `B(p,2L^(1/2))` are joined at a cost `<= C L^(1/2)`: by the rings from `L^(1/10)` on, and inside by (1.1) of chapter 3, at a cost `<= C L^(1/2)`. So the error of this piece is `<= C L^(1/2) <= R(r)`. Let `Y` be the largest `|eta|` on the segment or route. For `d <= j`: `b_d <= b_j 2^(eps(j-d))`, `R(r_d) <= C 2^(-alpha(j-d)) R(r)`, `w(r) <= C 2^(0.85(j-d)) w(r_d)`. As `eps + 0.85 tau < alpha`, the errors add up to at most `C b_j R(r)(1 + Y/w(r))^tau`. For the segment `Y <= Y_0 = max(|eta(x)|,|eta(y)|)`; this is the upper
 bound. The route passes a point at height `Y`, so the lengths of its chords add up to at least `|x-y| + c(Y-Y_0)^2/r`. With the upper bound, `((Y-Y_0)/w(r))^2 <= C b_j (1+Y/w(r))^tau`, hence `Y/w(r) <= C(1 + Y_0/w(r) + b_j)`. Insert this. QED
 
 **Lemma 3.4 (alignment).** Suppose also `Sh_r(q)` for `r >= D_*/16` and `Dir(o, |p-o|/4)`. Let `g` be a route from `o` to the right face of cost `<= F(o)+b_*` through a point `z` with `|z-p| <= mu+2`. All points `x` of `g` with `-5l <= xi(x) <= -l` satisfy `|eta(x)| <= C_B w(l)`, with `C_B` independent of `k`.
 
-*Proof.* Let `kap = 1/100`, `a_j = w(r_j)/r_j`. For a point `x` of `g` with `r = |x-z| in [l/2,D_*]`, `2^j <= r < 2^(j+1)`, let `v(x)` be the direction from the earlier to the later one of `x, z`. Let `M_1` be the supremum of `|v(x)-e_1| / ( D_*^(-kap) + 2^(2eps|j-i|) a_j )`. For `r >= D_*/2` the quotient is bounded by Lemma 2.1. For `r < D_*/2` take `y` further on the same side at distance `2r` from `z`; it exists, since both ends are far. By Lemma 3.3 the triangle `z, x, y` has excess at most `C b_j^2 R(r) (1 + ...)^tau`, and `|eta(x)|/w(r) <= C |v(x)-e_1|/a_j + 1`. By the cosine
+*Proof.* Let `kap = 1/100`, `a_j = w(r_j)/r_j`. For a point `x` of `g` with `r = |x-z| in [l/2,D_*]`, `2^j <= r < 2^(j+1)`, let `v(x)` be the direction from the earlier to the later one of `x, z`. Let `M_1` be the supremum of `|v(x)-e_1| / ( D_*^(-kap) + 2^(2eps|j-i|) a_j )`. For `r >= D_*/2` the quotient is bounded by Lemma 2.1. For `r < D_*/2` take `y` further on the same side at distance `2r` from `z`; it exists, since both ends are far. (`z` comes before the first point `f` of `g` on the right face, because after `f` the route stays within `mu b_*` of `f`.) By Lemma 3.3 the triangle `z, x, y` has excess at most `C b_j^2 R(r) (1 + ...)^tau`, and `|eta(x)|/w(r) <= C |v(x)-e_1|/a_j + 1`. By the cosine
 law, since `R(r)/r = a_j^2` up to constants,
 
     |v(x)-v(y)| <= C B 2^(eps|j-i|) a_j [ 1 + M_1( D_*^(-kap)/a_j + 2^(2eps|j-i|) ) ]^(tau/2).
@@ -854,7 +856,7 @@ So `∫ P(there is a switch, good at some i) dc >= c_2/8` over the window (4.2),
 
     ∫ E Z(c) dc >= (p_1^k/2) (g_0 H_i/2) ∫ P(good at i) dc   for each i,   and summing over i,   ∫ E Z(c) dc >= c p_1^k g_0 c_2 min_i H_i / |II| >= c(k) L^5/log L.
 
-As in Proposition 8.1 of chapter 1, over `|c| <= K(r+R_*+2)`,
+As in Proposition 8.1 of chapter 1, over `|c| <= K(r+R_*+2)` (the window (4.2) lies in there, since `|Delta| <= Kr` and `R_* >= b_*`),
 
     C_n(r) - C_n(r+R_*) = ∫ (E U~ - E U) dc = ∫ E L(c) dc - ∫ E Z(c) dc <= C_b - c(k) L^5/log L,
 
@@ -895,7 +897,25 @@ Choose `K` with `P(|D_(0,1)(0,0)| > K) <= p/2`; this does not depend on `k`. By 
 
 In words: a route that stays close to the line would be a chain of `k` independent pieces. Their sum would vary by `k^(1/2) (r/k)^(1/3) = k^(1/6) r^(1/3)`, more than the length does.
 
-**Proof of the Main Theorem.** `mu > 1` is Lemma 7.0 of chapter 2. `D_r = mu T(0, r e_1)`. Corollary 5.2 of chapter 3 gives the upper bounds, Theorem 6.3 the lower bound for the standard deviation, and Theorem 7.1 the lower bound for the wandering. QED
+**Proof of the Main Theorem.** `mu > 1` is Lemma 7.0 of chapter 2. `D_r = mu T(0, r e_1)`. Corollary 5.2 of chapter 3 gives the upper bounds, Theorem 6.3 the lower bound for the standard deviation, and Theorem 7.1 the lower bound for the wandering. This is for the vertices nearest to `0` and `r e_1`; for two vertices at distance exactly `r` see Corollary 8.1. QED
+
+## 8. Two vertices at distance r
+
+So far the ends of the route are the vertices nearest to `0` and `r e_1`. Now let them be two vertices at distance exactly `r`. By the Mecke formula this means: put points at `0` and `r e_1`, and take the shortest route between them in the network on `w' = w ∪ {0, r e_1}`.
+
+**Corollary 8.1.** What the Main Theorem says for the vertices nearest to `0` and `r e_1` holds for these routes too, with `|E D_r - mu r| <= C r^(1/3)` for the mean.
+
+*Proof.* `X_r` is the cost for `w` as before, `X'_r` the cost of the shortest route from `0` to `r e_1` for `w'`. Let `q_0, q_1` be the cells of `0` and `r e_1`, and `i_0 = I(q_0)`, `i_1 = I(q_1)`, both for `w`. We show
+
+    |X_r - X'_r| <= C (i_0^4 + i_1^4).                                                                                      (8.1)
+
+*First case: `i_0 + i_1 <= r/8`.* The discs `B(x_(q_0), 4i_0)` and `B(x_(q_1), 4i_1)` are disjoint, and each new point lies in the disc of radius `i_0` or `i_1` around the centre of its cell. Use Lemma 4.1 of chapter 1 at both places, one after the other. Both maps have the same fences `Pi_0`, `Pi_1`, of cost `<= i_0^4` and `<= i_1^4`, and the same edges outside them. The four ends lie inside the fences, the nearest vertices because `rho(q_0) <= i_0`, `rho(q_1) <= i_1`. Inside a fence of scale `a` there are at most `2a^(5/2) + 1` vertices, and edges there are shorter than `3.1a`. So by item 4 of the lemma every vertex inside is joined to the fence at a cost `<= a^4`, in both maps. Take the shortest route in one map, from its last point on `Pi_0` to the next one on `Pi_1`. This part lies outside both fences, so it is a route of the other map. Add ways along the fences and to the ends; they cost at most `2(i_0^4 + i_1^4)`.
+
+*Second case: `i_0 + i_1 > r/8`.* Let `a` be the least power of 2 with `a >= max(i_0, i_1, 2r)`; so `a <= 64 max(i_0, i_1)`. All four ends lie in `B(x_(q_0), a)`: the vertex nearest to `r e_1` is within `sqrt2 s(q_1) <= i_1/15` of it, because the grid square that contains `r e_1` holds a point, and `r + 1 + a/15 < a`. And `In_a(q_0)` and `Out_a(q_0)` hold. So by the fence of scale `a` around `x_(q_0)` both costs are at most `3a^4`.
+
+*Length.* By (8.1) and (5.1) of chapter 1 every moment of `X_r - X'_r` is bounded, uniformly in `r`. So standard deviation and mean change by at most a constant.
+
+*Straying.* Given `eps`, there is a constant `A` with `i_0, i_1 <= A` outside an event of probability `<= eps/2`. Then we are in the first case for large `r`, and the shortest route for `w'` gives a route for `w` between the nearest vertices whose cost is at most `X_r + C_A`. The two agree except within `C_A` of the ends: up to its last point on `Pi_0` the first one costs at most `2i_0^4`, and in the same way at the other end. So it is enough to have both bounds for all routes of `w` of cost `<= X_r + C_A`. *From above:* in Lemma 2.2 of chapter 2 and in Corollary 5.2 of chapter 3 a larger excess only adds a constant, and `C Q_s` or `C r^(1/3)` absorbs it. *From below:* in the proof of Theorem 7.1 the sum of the costs between the lines is then `X_r` up to `C_A` and local errors. After division by `r^(1/3)` this vanishes, and (7.1) follows as before. QED
 
 ---
 

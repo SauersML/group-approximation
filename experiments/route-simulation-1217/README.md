@@ -4,7 +4,7 @@
 
 * In the direct test of the estimate behind the upper bound, the relative neighbourhood graph is about 3.5 standard errors away from a plain 2/5. For the Gabriel graph the test decides nothing. A 2/5 with a slowly fading correction is not excluded for either network.
 * The fitted powers are about 0.30 for the length and 0.65 for the straying, at distances up to about 2400. Both are below the 1/3 and 2/3 of the theorem, outside our own forecast, and also not the 0.40 and 0.70 of 2019.
-* One of the signs that we had named beforehand as speaking against the theorem has occurred. The proof is being read again.
+* One of the signs that we had named beforehand as speaking against the theorem has occurred. So a reader who had not seen the proof before read all of it: no error was found, and no step that these results contradict.
 * A second test and a run at larger distances follow. Their forecasts and rules are at the end of this page.
 
 Everything from here on is in the order in which it was written; later parts say so.
