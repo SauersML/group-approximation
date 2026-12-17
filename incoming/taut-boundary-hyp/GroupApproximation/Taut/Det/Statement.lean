@@ -17,7 +17,9 @@ that keeps positivity, the trace and the identity. This file states, for every s
 
 No geometry is used. The inequality for `K` is due to G. Besson, G. Courtois and S. Gallot
 (Geom. Funct. Anal. 5 (1995), 731-799, Appendix B), and for the octonions to Y. Ruan
-(Math. Z. 306 (2024), Paper No. 4, Corollary 4.9, arXiv:2203.14418).
+(Math. Z. 306 (2024), Paper No. 4, Corollary 4.9, arXiv:2203.14418). `DetOfImage` is the case of
+matrices of a theorem of S. Nayak (J. Funct. Anal. 274 (2018), 2978-3002, arXiv:1704.05421,
+Corollary 4.16).
 -/
 
 set_option autoImplicit false

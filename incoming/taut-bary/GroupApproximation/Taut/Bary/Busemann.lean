@@ -252,9 +252,10 @@ theorem busemann_line {v : V} (hv : ‖v‖ = 1) (s₀ : ℝ) :
     exact pow_pos (mul_pos (Real.cosh_pos s) (L.gap_pos (tanh_smul_mem hv s))) 2
   have ha1 : (ξ : V) ≠ v → ⟪(ξ : V), v⟫ ≠ 1 := fun h h' =>
     h ((inner_eq_one_iff_of_norm_eq_one (norm_bd ξ) hv).1 h')
+  have hv' : ‖-v‖ = 1 := by rw [norm_neg, hv]
   have ha2 : (ξ : V) ≠ -v → ⟪(ξ : V), v⟫ ≠ -1 := fun h h' => by
     have h3 : ⟪(ξ : V), -v⟫ = 1 := by rw [inner_neg_right, h', neg_neg]
-    exact h ((inner_eq_one_iff_of_norm_eq_one (norm_bd ξ) (by rw [norm_neg, hv])).1 h3)
+    exact h ((inner_eq_one_iff_of_norm_eq_one (norm_bd ξ) hv').1 h3)
   simp only [L.busemann_tanh ξ hv]
   set a := ⟪(ξ : V), v⟫ with ha
   set c := ‖L.proj ξ v‖ ^ 2 with hc

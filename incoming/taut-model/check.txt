@@ -1,4 +1,4 @@
-# taut-model, 2026-12-17T20:41Z: Hyperbolic spaces over the reals, the complex numbers and the quaternions
+# taut-model, 2026-12-17T20:43Z: Hyperbolic spaces over the reals, the complex numbers and the quaternions
 GroupApproximation.Taut.Model.Scalar
 GroupApproximation.Taut.Model.Group GroupApproximation.Taut.one_sub_hdot_frac GroupApproximation.Taut.frac_mul
 GroupApproximation.Taut.Model.Space
@@ -13,4 +13,3 @@ GroupApproximation.Taut.Model.Visual GroupApproximation.Taut.map_smul_visual Gro
 GroupApproximation.Taut.Model.Geodesic GroupApproximation.Taut.dist_geo GroupApproximation.Taut.exists_buse_sub_eq
 GroupApproximation.Taut.Model.Frame GroupApproximation.Taut.hasFDerivAt_frame GroupApproximation.Taut.frame_apply GroupApproximation.Taut.det_frame_pos
 GroupApproximation.Taut.Model.DeformSpace GroupApproximation.Taut.hypSpace GroupApproximation.Taut.exists_path
-GroupApproximation.Taut.Model.Hyp GroupApproximation.Taut.hypSpaceExists

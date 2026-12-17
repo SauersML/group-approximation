@@ -19,18 +19,31 @@ namespace Simpson
 /-- Street's `n`-th oriental. -/
 def oriental (n : ℕ) : NUCat.{0} := (DirCx.simplex n).nu (DirCx.simplex_good n)
 
+/-- The functor of an injective order preserving map of the vertices. -/
+def orientalMap {n m : ℕ} (f : Fin (n + 1) ↪o Fin (m + 1)) : oriental n ⟶ oriental m :=
+  (DirCx.simplexIncl f).functor (DirCx.simplex_good n) (DirCx.simplex_good m)
+
+theorem orientalMap_refl (n : ℕ) :
+    orientalMap (RelEmbedding.refl (· ≤ ·) : Fin (n + 1) ↪o Fin (n + 1)) = 𝟙 (oriental n) := by
+  unfold orientalMap
+  rw [DirCx.simplexIncl_refl]
+  exact DirCx.Incl.functor_refl (DirCx.simplex_good n)
+
+theorem orientalMap_trans {n m k : ℕ} (f : Fin (n + 1) ↪o Fin (m + 1))
+    (g : Fin (m + 1) ↪o Fin (k + 1)) :
+    orientalMap (f.trans g) = orientalMap f ≫ orientalMap g := by
+  unfold orientalMap
+  rw [DirCx.simplexIncl_trans]
+  exact DirCx.Incl.functor_trans _ _ (DirCx.simplex_good n) (DirCx.simplex_good m)
+    (DirCx.simplex_good k)
+
 /-- The orientals, as a functor on the finite ordinals with the injective maps. -/
 def orientals : SemiSimplexCategory ⥤ NUCat.{0} where
   obj n := oriental n.len
-  map f := (DirCx.simplexIncl (SemiSimplexCategory.homEquiv f)).nuMap _ _
-  map_id n := by
-    rw [SemiSimplexCategory.homEquiv_id]
-    exact (congrArg (fun i => DirCx.Incl.nuMap i _ _) DirCx.simplexIncl_refl).trans
-      (DirCx.Incl.nuMap_refl _)
-  map_comp f g := by
-    rw [SemiSimplexCategory.homEquiv_comp]
-    exact (congrArg (fun i => DirCx.Incl.nuMap i _ _) (DirCx.simplexIncl_trans _ _)).trans
-      (DirCx.Incl.nuMap_trans _ _ _ _ _)
+  map f := orientalMap (SemiSimplexCategory.homEquiv f)
+  map_id n := orientalMap_refl n.len
+  map_comp f g := orientalMap_trans (SemiSimplexCategory.homEquiv f)
+    (SemiSimplexCategory.homEquiv g)
 
 /-- The top arrow of an oriental: the atom of the whole simplex. -/
 def top (n : ℕ) : (oriental n).carrier :=

@@ -14,8 +14,8 @@ The explicit model `Hyp K n` satisfies the hypotheses of the general theorems: t
 `K`-lines (`hypLines`), the motions are given by the group of the hyperbolic form (`hypMotion`), and
 the measure seen from the centre is the surface measure of the sphere (`isVisual_hypMeasure`).
 
-* `hypBar` is the barycentre of a measure on the boundary whose atoms are all smaller than 1/2. It is
-  measurable, and the group carries barycentres to barycentres (`hypBar_smul`).
+* `hypBar` is the barycentre of a measure on the boundary whose atoms are all smaller than 1/2. It
+  is measurable, and the group carries barycentres to barycentres (`hypBar_smul`).
 * `exists_barycentre` gives the barycentre in the chart, for the deformation.
 -/
 

@@ -23,15 +23,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E]
   {B : Type*} [MeasurableSpace B] {𝓗 : Space E B}
 
-section
-
-variable (𝓑 : Barycentre 𝓗) {Ψ : B → B} (hΨ : Admissible 𝓗 Ψ)
-  (hiso : ∀ y v, ‖frameDeriv 𝓗.L (natural 𝓑 Ψ) y v‖ = ‖v‖)
-
-include hΨ hiso
-
 /-- The natural map carries Busemann functions to Busemann functions, up to constants. -/
-theorem busemann_natural : ∀ᵐ b ∂𝓗.ν 0, ∀ y z,
+theorem busemann_natural (𝓑 : Barycentre 𝓗) {Ψ : B → B} (hΨ : Admissible 𝓗 Ψ)
+    (hiso : ∀ y v, ‖frameDeriv 𝓗.L (natural 𝓑 Ψ) y v‖ = ‖v‖) : ∀ᵐ b ∂𝓗.ν 0, ∀ y z,
     𝓗.β (Ψ b) (natural 𝓑 Ψ y) - 𝓗.β (Ψ b) (natural 𝓑 Ψ z) = 𝓗.β b y - 𝓗.β b z := by
   have hF : ∀ y, HasFDerivAt (natural 𝓑 Ψ) (fderiv ℝ (natural 𝓑 Ψ) y) y := fun y =>
     ((contDiff_natural 𝓑 hΨ).differentiable one_ne_zero y).hasFDerivAt
@@ -49,13 +43,16 @@ theorem busemann_natural : ∀ᵐ b ∂𝓗.ν 0, ∀ y z,
       (fun y => (h1 y).fderiv) y z
   linarith
 
-theorem norm_L_fderiv_natural (y v : E) :
+omit [FiniteDimensional ℝ E] [BorelSpace E] in
+theorem norm_L_fderiv_natural (𝓑 : Barycentre 𝓗) {Ψ : B → B}
+    (hiso : ∀ y v, ‖frameDeriv 𝓗.L (natural 𝓑 Ψ) y v‖ = ‖v‖) (y v : E) :
     ‖𝓗.L (natural 𝓑 Ψ y) (fderiv ℝ (natural 𝓑 Ψ) y v)‖ = ‖𝓗.L y v‖ := by
   have h := hiso y (𝓗.L y v)
   rwa [frameDeriv_apply, ContinuousLinearEquiv.symm_apply_apply] at h
 
 /-- Distances do not become smaller. -/
-theorem dist_le_dist_natural (y z : E) :
+theorem dist_le_dist_natural (𝓑 : Barycentre 𝓗) {Ψ : B → B} (hΨ : Admissible 𝓗 Ψ)
+    (hiso : ∀ y v, ‖frameDeriv 𝓗.L (natural 𝓑 Ψ) y v‖ = ‖v‖) (y z : E) :
     𝓗.dist y z ≤ 𝓗.dist (natural 𝓑 Ψ y) (natural 𝓑 Ψ z) := by
   refine le_of_forall_pos_le_add fun ε hε => ?_
   have h1 : ∀ᵐ b ∂𝓗.ν y, 𝓗.β (Ψ b) (natural 𝓑 Ψ y) - 𝓗.β (Ψ b) (natural 𝓑 Ψ z) =
@@ -68,8 +65,10 @@ theorem dist_le_dist_natural (y z : E) :
   have h3 := 𝓗.β_le (Ψ b) (natural 𝓑 Ψ y) (natural 𝓑 Ψ z)
   linarith
 
+omit [FiniteDimensional ℝ E] [BorelSpace E] in
 /-- Distances do not become larger. -/
-theorem dist_natural_le_dist (y z : E) :
+theorem dist_natural_le_dist (𝓑 : Barycentre 𝓗) {Ψ : B → B} (hΨ : Admissible 𝓗 Ψ)
+    (hiso : ∀ y v, ‖frameDeriv 𝓗.L (natural 𝓑 Ψ) y v‖ = ‖v‖) (y z : E) :
     𝓗.dist (natural 𝓑 Ψ y) (natural 𝓑 Ψ z) ≤ 𝓗.dist y z := by
   refine le_of_forall_pos_le_add fun ε hε => ?_
   obtain ⟨b, hb⟩ := (frequently_ae_iff.2
@@ -89,22 +88,26 @@ theorem dist_natural_le_dist (y z : E) :
     (fun t ht => by
       rw [(hd t (interior_subset ht)).deriv]
       refine (neg_le_abs _).trans ((abs_real_inner_le_norm _ _).trans ?_)
-      rw [𝓗.norm_u, one_mul, norm_L_fderiv_natural 𝓑 hΨ hiso]
+      rw [𝓗.norm_u, one_mul, norm_L_fderiv_natural 𝓑 hiso]
       exact (hc t (interior_subset ht)).2)
     0 (Set.left_mem_Icc.2 zero_le_one) 1 (Set.right_mem_Icc.2 zero_le_one) zero_le_one
   simp only [h0, h1] at h2
   linarith
 
 /-- **A natural map whose derivative is an isometry at every point preserves the distance.** -/
-theorem dist_natural (y z : E) :
+theorem dist_natural (𝓑 : Barycentre 𝓗) {Ψ : B → B} (hΨ : Admissible 𝓗 Ψ)
+    (hiso : ∀ y v, ‖frameDeriv 𝓗.L (natural 𝓑 Ψ) y v‖ = ‖v‖) (y z : E) :
     𝓗.dist (natural 𝓑 Ψ y) (natural 𝓑 Ψ z) = 𝓗.dist y z :=
   le_antisymm (dist_natural_le_dist 𝓑 hΨ hiso y z) (dist_le_dist_natural 𝓑 hΨ hiso y z)
 
-theorem natural_injective : Function.Injective (natural 𝓑 Ψ) := fun y z h => by
+theorem natural_injective (𝓑 : Barycentre 𝓗) {Ψ : B → B} (hΨ : Admissible 𝓗 Ψ)
+    (hiso : ∀ y v, ‖frameDeriv 𝓗.L (natural 𝓑 Ψ) y v‖ = ‖v‖) : Function.Injective (natural 𝓑 Ψ) := fun y z h => by
   refine 𝓗.eq_of_dist y z ?_
   rw [← dist_natural 𝓑 hΨ hiso, h, 𝓗.dist_self]
 
-theorem isOpenMap_natural : IsOpenMap (natural 𝓑 Ψ) := by
+omit [BorelSpace E] in
+theorem isOpenMap_natural (𝓑 : Barycentre 𝓗) {Ψ : B → B} (hΨ : Admissible 𝓗 Ψ)
+    (hiso : ∀ y v, ‖frameDeriv 𝓗.L (natural 𝓑 Ψ) y v‖ = ‖v‖) : IsOpenMap (natural 𝓑 Ψ) := by
   let D : E → E →ₗᵢ[ℝ] E := fun y =>
     ⟨(frameDeriv 𝓗.L (natural 𝓑 Ψ) y).toLinearMap, hiso y⟩
   let A : E → E ≃L[ℝ] E := fun y =>
@@ -119,7 +122,8 @@ theorem isOpenMap_natural : IsOpenMap (natural 𝓑 Ψ) := by
   rw [hA y]
   exact (contDiff_natural 𝓑 hΨ).contDiffAt.hasStrictFDerivAt one_ne_zero
 
-theorem natural_surjective : Function.Surjective (natural 𝓑 Ψ) := by
+theorem natural_surjective (𝓑 : Barycentre 𝓗) {Ψ : B → B} (hΨ : Admissible 𝓗 Ψ)
+    (hiso : ∀ y v, ‖frameDeriv 𝓗.L (natural 𝓑 Ψ) y v‖ = ‖v‖) : Function.Surjective (natural 𝓑 Ψ) := by
   have h1 : IsOpen (Set.range (natural 𝓑 Ψ)) := (isOpenMap_natural 𝓑 hΨ hiso).isOpen_range
   have h2 : IsClosed (Set.range (natural 𝓑 Ψ)) := by
     refine isClosed_of_closure_subset fun w hw => ?_
@@ -139,8 +143,6 @@ theorem natural_surjective : Function.Surjective (natural 𝓑 Ψ) := by
       exact h8.le
     exact Set.image_subset_range _ _ (closure_minimal h7 h6 h5)
   exact Set.range_eq_univ.1 (IsClopen.eq_univ ⟨h2, h1⟩ (Set.range_nonempty _))
-
-end
 
 /-- **A natural map with Jacobian `±1` everywhere is an isometry of the space onto itself.** -/
 theorem natural_isometry (𝓑 : Barycentre 𝓗) {Ψ : B → B} (hΨ : Admissible 𝓗 Ψ)

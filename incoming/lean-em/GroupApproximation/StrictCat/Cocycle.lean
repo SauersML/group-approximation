@@ -1,5 +1,5 @@
 import GroupApproximation.StrictCat.EM
-import GroupApproximation.StrictCat.Basic
+import GroupApproximation.StrictCat.Nu
 import Mathlib.Algebra.Module.BigOperators
 import Mathlib.Data.Fintype.Sets
 
@@ -15,7 +15,7 @@ basis elements of dimension `n` that vanishes on boundaries.
   `x` in dimension `n` (`DirCx.toHom`). The target half gives the same sum, since `c` is a cocycle.
 * From a functor one gets the function `b ↦` element of the atom of `b`. That it is a cocycle, and
   that it determines the functor, uses that every arrow of `νK` is a composite of atoms
-  (`DirCx.Generated`, Steiner's theorem).
+  (Steiner's theorem, `InfCat.Gen`).
 -/
 
 set_option autoImplicit false
@@ -31,11 +31,6 @@ variable {K : DirCx} {A : Type} [AddCommGroup A] {n : ℕ}
 /-- Cocycles of degree `n` with values in `A`. -/
 def Cocycle (K : DirCx) (A : Type) [AddCommGroup A] (n : ℕ) : Type :=
   {c : {b // K.dim b = n} → A // ∀ e, K.dim e = n + 1 → ∑ b, K.d e b.1 • c b = 0}
-
-/-- Every arrow is a composite of atoms, as a principle of induction. -/
-def Generated (hK : K.Good) : Prop :=
-  ∀ P : K.Cell → Prop, (∀ b, P (atom hK b)) →
-    (∀ k x y h, P x → P y → P (Cell.comp k x y h)) → ∀ x, P x
 
 /-! ### The sum of a function over one half of an arrow -/
 
@@ -57,32 +52,31 @@ theorem eval_of_dim_lt {s : Bool} {m : ℕ} {x : K.Cell} (h : K.cat.HasDim m x) 
     eval c s x = 0 :=
   eval_eq_zero c fun b hb => (hasDim_iff.1 h).1 s b (by omega)
 
-theorem eval_trunc_lt {s t : Bool} {k : ℕ} (hk : k < n) (x : K.Cell) :
-    eval c t (x.trunc s k) = 0 :=
-  eval_eq_zero c fun b hb => by rw [trunc_x, if_neg (by omega), if_neg (by omega)]
+theorem eval_cut_lt {s t : Bool} {k : ℕ} (hk : k < n) (x : K.Cell) :
+    eval c t (x.cut s k) = 0 :=
+  eval_eq_zero c fun _ hb => Cell.cut_gt x t (by omega)
 
-theorem eval_trunc_gt {s t : Bool} {k : ℕ} (hk : n < k) (x : K.Cell) :
-    eval c t (x.trunc s k) = eval c t x :=
-  eval_congr c fun b hb => by rw [trunc_x, if_pos (by omega)]
+theorem eval_cut_gt {s t : Bool} {k : ℕ} (hk : n < k) (x : K.Cell) :
+    eval c t (x.cut s k) = eval c t x :=
+  eval_congr c fun _ hb => Cell.cut_lt x t (by omega)
 
-theorem eval_trunc_self {s t : Bool} (x : K.Cell) : eval c t (x.trunc s n) = eval c s x :=
-  eval_congr c fun b hb => by rw [trunc_x, if_neg (by omega), if_pos hb]
+theorem eval_cut_self {s t : Bool} (x : K.Cell) : eval c t (x.cut s n) = eval c s x :=
+  eval_congr c fun _ hb => Cell.cut_eq x t hb
 
 theorem eval_comp_lt {s : Bool} {k : ℕ} (hk : k < n) (x y : K.Cell)
-    (h : x.trunc true k = y.trunc false k) :
+    (h : x.cut true k = y.cut false k) :
     eval c s (x.comp k y h) = eval c s x + eval c s y := by
   unfold eval
   rw [← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl fun b _ => ?_
-  have hb := b.2
-  rw [comp_x, if_neg (by omega), if_neg (by omega), add_smul]
+  rw [Cell.comp_gt h s (by rw [b.2]; exact hk), add_smul]
 
-theorem eval_comp_ge {k : ℕ} (hk : n ≤ k) (x y : K.Cell) (h : x.trunc true k = y.trunc false k) :
+theorem eval_comp_ge {k : ℕ} (hk : n ≤ k) (x y : K.Cell) (h : x.cut true k = y.cut false k) :
     eval c false (x.comp k y h) = eval c false x :=
   eval_congr c fun b hb => by
     rcases Nat.lt_or_eq_of_le hk with h' | h'
-    · rw [comp_x, if_pos (by omega)]
-    · rw [comp_x, if_neg (by omega), if_pos (by omega), cond_false]
+    · exact Cell.comp_lt h false (by omega)
+    · exact Cell.comp_false h (by omega)
 
 theorem eval_atom {x : K.Cell} (b : {b // K.dim b = n}) (h : IsAtom x b.1) (s : Bool) :
     eval c s x = c b := by
@@ -135,22 +129,22 @@ theorem eval_true (c : K.Cocycle A n) (x : K.Cell) : eval c.1 true x = eval c.1 
 /-! ### The dimension of an arrow -/
 
 /-- The dimension of an arrow of `νK`. -/
-noncomputable def cellDim (x : K.Cell) : ℕ := (EM.exists_hasDim K.cat x).choose
+noncomputable def cellDim (x : K.Cell) : ℕ := (K.cat.exists_hasDim x).choose
 
 theorem hasDim_cellDim (x : K.Cell) : K.cat.HasDim (cellDim x) x :=
-  (EM.exists_hasDim K.cat x).choose_spec
+  (K.cat.exists_hasDim x).choose_spec
 
 theorem cellDim_eq {m : ℕ} {x : K.Cell} (h : K.cat.HasDim m x) : cellDim x = m :=
-  EM.hasDim_unique K.cat (hasDim_cellDim x) h
+  (hasDim_cellDim x).unique h
 
-theorem cellDim_trunc (hK : K.Good) (s : Bool) (k : ℕ) (x : K.Cell) :
-    cellDim (x.trunc s k) = min k (cellDim x) := by
+theorem cellDim_cut (hK : K.Good) (s : Bool) (k : ℕ) (x : K.Cell) :
+    cellDim (x.cut s k) = min k (cellDim x) := by
   have h := hasDim_cellDim x
   rcases Nat.lt_or_ge k (cellDim x) with hk | hk
-  · rw [cellDim_eq (hK.trunc_dim (s := s) h hk)]
+  · rw [cellDim_eq (hK.cut_dim (s := s) h hk)]
     omega
-  · have e : x.trunc s k = x :=
-      trunc_eq_self_iff.2 fun e b hb => (hasDim_iff.1 h).1 e b (by omega)
+  · have e : x.cut s k = x :=
+      cut_eq_self_iff.2 fun e b hb => (hasDim_iff.1 h).1 e b (by omega)
     rw [e]
     omega
 
@@ -160,30 +154,30 @@ theorem cellDim_trunc (hK : K.Good) (s : Bool) (k : ℕ) (x : K.Cell) :
 noncomputable def toArrow (c : K.Cocycle A n) (x : K.Cell) : (EM A n).carrier :=
   EM.mk (cellDim x) (eval c.1 false x) fun h => eval_of_dim_lt c.1 (hasDim_cellDim x) h
 
-theorem toArrow_trunc (hK : K.Good) (c : K.Cocycle A n) (s : Bool) (k : ℕ) (x : K.Cell) :
-    toArrow c (x.trunc s k) = (EM A n).str.src k (toArrow c x) := by
+theorem toArrow_cut (hK : K.Good) (c : K.Cocycle A n) (s : Bool) (k : ℕ) (x : K.Cell) :
+    toArrow c (x.cut s k) = (EM A n).str.src k (toArrow c x) := by
   refine EM.ext ?_ ?_
-  · exact cellDim_trunc hK s k x
-  · change eval c.1 false (x.trunc s k) = _
+  · exact cellDim_cut hK s k x
+  · change eval c.1 false (x.cut s k) = _
     rcases Nat.lt_trichotomy k n with hk | hk | hk
-    · rw [eval_trunc_lt c.1 hk, EM.val_src_lt hk]
+    · rw [eval_cut_lt c.1 hk, EM.val_src_lt hk]
     · subst hk
-      rw [eval_trunc_self, EM.val_src le_rfl]
+      rw [eval_cut_self, EM.val_src le_rfl]
       cases s
       · rfl
       · exact eval_true c x
-    · rw [eval_trunc_gt c.1 hk, EM.val_src hk.le]
+    · rw [eval_cut_gt c.1 hk, EM.val_src hk.le]
       rfl
 
 /-- The functor of a cocycle. -/
 noncomputable def toHom (hK : K.Good) (c : K.Cocycle A n) : K.nu hK ⟶ EM A n :=
   NUCat.Hom.mk (C := K.nu hK) (D := EM A n) (toArrow c)
-    (fun k x => toArrow_trunc hK c false k x)
-    (fun k x => toArrow_trunc hK c true k x)
+    (fun k x => toArrow_cut hK c false k x)
+    (fun k x => toArrow_cut hK c true k x)
     (fun k x y h => by
       have h' : (EM A n).str.tgt k (toArrow c x) = (EM A n).str.src k (toArrow c y) :=
-        (toArrow_trunc hK c true k x).symm.trans
-          ((congrArg (toArrow c) h).trans (toArrow_trunc hK c false k y))
+        (toArrow_cut hK c true k x).symm.trans
+          ((congrArg (toArrow c) h).trans (toArrow_cut hK c false k y))
       refine ⟨h', EM.ext ?_ ?_⟩
       · exact cellDim_eq (comp_dim h (hasDim_cellDim x) (hasDim_cellDim y))
       · rcases Nat.lt_or_ge k n with hk | hk
@@ -202,47 +196,50 @@ variable {hK : K.Good} (F : K.nu hK ⟶ EM A n)
 /-- The values of a functor on the atoms of dimension `n`. -/
 noncomputable def onAtoms (b : {b // K.dim b = n}) : A := EM.value F (atom hK b.1)
 
-theorem value_of_le (hgen : Generated hK) (x : K.Cell) :
+theorem value_of_le {x : K.Cell} (hx : K.cat.Gen (atom hK) x) :
     ∀ m, K.cat.HasDim m x → m ≤ n → EM.value F x = eval (onAtoms F) false x := by
-  refine hgen (fun x => ∀ m, K.cat.HasDim m x → m ≤ n →
-    EM.value F x = eval (onAtoms F) false x) (fun b m hm hmn => ?_)
-    (fun k x y h hx hy m hm hmn => ?_) x
-  · have hd : K.cat.HasDim (K.dim b) (atom hK b) := (isAtom_atom hK b).hasDim
-    have e : K.dim b = m := EM.hasDim_unique K.cat hd hm
+  induction hx with
+  | gen b =>
+    intro m hm hmn
+    have e : K.dim b = m := (isAtom_atom hK b).hasDim.unique hm
     rcases Nat.lt_or_eq_of_le hmn with h | h
     · rw [eval_of_dim_lt _ hm h]
       exact EM.value_eq_zero F hm h
     · exact (eval_atom (onAtoms F) ⟨b, e.trans h⟩ (isAtom_atom hK b) false).symm
-  · have hp := hasDim_cellDim x
+  | @comp k x y z hz _ _ hx hy =>
+    intro m hm hmn
+    obtain ⟨h, rfl⟩ := hz
+    have hp := hasDim_cellDim x
     have hq := hasDim_cellDim y
-    have e : max (cellDim x) (cellDim y) = m :=
-      EM.hasDim_unique K.cat (comp_dim h hp hq) hm
+    have e : max (cellDim x) (cellDim y) = m := (comp_dim h hp hq).unique hm
     have ex := hx _ hp (by omega)
     have ey := hy _ hq (by omega)
     rcases Nat.lt_or_ge k n with hk | hk
-    · rw [eval_comp_lt _ hk, ← ex, ← ey]
-      exact EM.value_comp_lt F hk x y h
-    · rw [eval_comp_ge _ hk, ← ex]
-      exact EM.value_comp_ge F hk x y h
+    · refine (EM.value_comp_lt F hk x y h).trans ?_
+      rw [ex, ey]
+      exact (eval_comp_lt _ hk x y h).symm
+    · refine (EM.value_comp_ge F hk x y h).trans ?_
+      rw [ex]
+      exact (eval_comp_ge _ hk x y h).symm
 
 /-- Above dimension `n` a functor gives the sum over either half. -/
-theorem value_of_gt (hgen : Generated hK) {m : ℕ} {x : K.Cell} (h : K.cat.HasDim m x)
+theorem value_of_gt (hgen : ∀ x, K.cat.Gen (atom hK) x) {m : ℕ} {x : K.Cell} (h : K.cat.HasDim m x)
     (hm : n < m) (s : Bool) : EM.value F x = eval (onAtoms F) s x := by
-  have e := value_of_le F hgen (x.trunc s n) n (hK.trunc_dim h hm) le_rfl
-  rw [eval_trunc_self] at e
+  have e := value_of_le F (hgen (x.cut s n)) n (hK.cut_dim h hm) le_rfl
+  rw [eval_cut_self] at e
   rw [← e]
   cases s
   · exact (EM.value_src F le_rfl x).symm
   · exact (EM.value_tgt F le_rfl x).symm
 
 /-- A functor is determined by its values on the atoms of dimension `n`. -/
-theorem value_eq (hgen : Generated hK) (x : K.Cell) :
+theorem value_eq (hgen : ∀ x, K.cat.Gen (atom hK) x) (x : K.Cell) :
     EM.value F x = eval (onAtoms F) false x := by
   rcases Nat.lt_or_ge n (cellDim x) with h | h
   · exact value_of_gt F hgen (hasDim_cellDim x) h false
-  · exact value_of_le F hgen x _ (hasDim_cellDim x) h
+  · exact value_of_le F (hgen x) _ (hasDim_cellDim x) h
 
-theorem onAtoms_cocycle (hgen : Generated hK) (e : K.B) (he : K.dim e = n + 1) :
+theorem onAtoms_cocycle (hgen : ∀ x, K.cat.Gen (atom hK) x) (e : K.B) (he : K.dim e = n + 1) :
     ∑ b : {b // K.dim b = n}, K.d e b.1 • onAtoms F b = 0 := by
   have ha := isAtom_atom hK e
   have hm : n < K.dim e := by omega
@@ -257,7 +254,7 @@ end Functor
 
 /-- **Strict functors from `νK` to `EM A n` are cocycles**, if `νK` is generated by its atoms. -/
 noncomputable def homEquivOfGenerated (A : Type) [AddCommGroup A] (n : ℕ) (hK : K.Good)
-    (hgen : Generated hK) : (K.nu hK ⟶ EM A n) ≃ K.Cocycle A n where
+    (hgen : ∀ x, K.cat.Gen (atom hK) x) : (K.nu hK ⟶ EM A n) ≃ K.Cocycle A n where
   toFun F := ⟨onAtoms F, onAtoms_cocycle F hgen⟩
   invFun c := toHom hK c
   left_inv F := NUCat.hom_ext fun x => EM.ext

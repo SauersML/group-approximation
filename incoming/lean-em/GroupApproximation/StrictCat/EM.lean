@@ -1,6 +1,6 @@
 import GroupApproximation.StrictCat.Cat
+import GroupApproximation.Steiner.Relation
 import Mathlib.Algebra.Group.Basic
-import Mathlib.Data.Nat.Find
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.SplitIfs
 
@@ -238,24 +238,12 @@ def EM (A : Type u) [AddCommGroup A] (n : ℕ) : NUCat.{u} :=
 
 namespace EM
 
-/-! ### Dimensions in any category -/
-
-theorem exists_hasDim {X : Type u} (C : InfCat X) (x : X) : ∃ m, C.HasDim m x := by
-  classical
-  have h : ∃ m, C.src m x = x := (C.exists_dim x).imp fun _ h => h.1
-  exact ⟨Nat.find h, Nat.find_spec h, fun l hl => Nat.find_min h hl⟩
-
-theorem hasDim_unique {X : Type u} (C : InfCat X) {l m : ℕ} {x : X} (h : C.HasDim l x)
-    (h' : C.HasDim m x) : l = m := by
-  rcases Nat.lt_trichotomy l m with hl | hl | hl
-  · exact absurd h.1 (h'.2 l hl)
-  · exact hl
-  · exact absurd h'.1 (h.2 m hl)
+/-! ### Functors reflect the dimension -/
 
 theorem hasDim_of_map {C D : NUCat.{u}} (g : C ⟶ D) {m : ℕ} {x : C.carrier}
     (h : D.str.HasDim m (g.toFun x)) : C.str.HasDim m x := by
-  obtain ⟨l, hl⟩ := exists_hasDim C.str x
-  have e : l = m := hasDim_unique D.str (g.map_dim l x hl) h
+  obtain ⟨l, hl⟩ := C.str.exists_hasDim x
+  have e : l = m := (g.map_dim l x hl).unique h
   exact e ▸ hl
 
 /-! ### Element and dimension of an arrow -/

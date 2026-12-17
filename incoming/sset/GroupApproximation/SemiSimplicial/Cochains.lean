@@ -114,8 +114,7 @@ def cutδ {X : SSSet} {n : ℕ} (r : ℕ → X.obj (op ⟨n⟩) → A) (j : ℕ)
 
 theorem cutδ_cutδ {X : SSSet} {n : ℕ} (r : ℕ → X.obj (op ⟨n⟩) → A) (j : ℕ)
     (u : X.obj (op ⟨n + 2⟩)) : cutδ (cutδ r) j u = 0 := by
-  unfold cutδ
-  simp only [Finset.smul_sum]
+  simp only [cutδ, Finset.smul_sum]
   refine alternating_sum_eq_zero
     (fun (i : Fin (n + 3)) (l : Fin (n + 2)) => r (cut l (cut i j)) (X.face l (X.face i u))) ?_
   intro l i hli
@@ -221,7 +220,7 @@ theorem Kan.exists_cutδ_eq {X : SSSet} (hX : Kan X) {N : ℕ} (s : ℕ → X.ob
           (if j + 1 ≤ i.val then (-1 : ℤ) ^ (i : ℕ) • ψ (X.face i u) else 0) := by
         rw [← hψ u, add_sub_cancel]
       rw [e]
-      unfold cutδ
+      simp only [cutδ]
       rw [← Finset.sum_add_distrib]
       refine Finset.sum_congr rfl fun i _ => ?_
       by_cases h : j + 1 ≤ i.val
@@ -230,7 +229,7 @@ theorem Kan.exists_cutδ_eq {X : SSSet} (hX : Kan X) {N : ℕ} (s : ℕ → X.ob
       · have c : cut i.val (j + 1) = j := if_pos (by omega)
         rw [if_neg h, c, if_neg (by omega), add_zero]
     · rw [← hr j' h u]
-      unfold cutδ
+      simp only [cutδ]
       refine Finset.sum_congr rfl fun i _ => ?_
       have c : cut i.val j' ≤ j' := by
         unfold cut

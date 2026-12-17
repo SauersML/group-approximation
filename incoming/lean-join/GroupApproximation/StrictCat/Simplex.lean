@@ -1,8 +1,9 @@
-import GroupApproximation.StrictCat.Basic
+import GroupApproximation.StrictCat.Maps
 import Mathlib.Algebra.Order.Ring.GeomSum
 import Mathlib.Algebra.Ring.Parity
 import Mathlib.Data.Finset.Card
 import Mathlib.Data.Fintype.Sets
+import Mathlib.Tactic.Ring
 
 set_option autoImplicit false
 
@@ -83,7 +84,7 @@ theorem alt_sum {ι : Type} [LinearOrder ι] (p : ι → Bool) (e : Bool) (U : F
       forall_mem_insert a s _
     have key (x y : ℤ) (b : Bool) : cond e x y * sgn b + (if (b ^^ true) = e then x - y else 0) =
         (if b = true then x else 0) - (if b = false then y else 0) := by
-      cases b <;> cases e <;> simp [sgn]
+      cases b <;> cases e <;> simp [sgn] <;> ring
     rw [sum_insert ha, if_congr h₁ rfl rfl, h₃, if_congr (h₄ true) rfl rfl,
       if_congr (h₄ false) rfl rfl, ite_and, ite_and, ← key]
     cases e <;> rfl
@@ -255,6 +256,7 @@ theorem af_bdry [Fintype V] (e : Bool) (c a : Finset V) :
     refine (sum_congr rfl fun u hu => ?_).trans ((alt_sum (par a) e (c \ a)).trans ?_)
     · rw [af_insert ha hu, Nat.cast_ite, Nat.cast_one, Nat.cast_zero]
     · simp only [Nat.cast_ite, Nat.cast_one, Nat.cast_zero]
+      exact congrArg₂ (· - ·) (if_congr Iff.rfl rfl rfl) (if_congr Iff.rfl rfl rfl)
   · rw [af_zero ha, af_zero ha, sub_self]
     refine sum_eq_zero fun u _ => ?_
     have h : ¬ insert u a ⊆ c := fun h => ha ((subset_insert u a).trans h)
@@ -363,7 +365,7 @@ theorem sum_fbd_edge [Fintype V] {s : Finset V} (h : s.card = 2) :
 def ht [Fintype V] (t : V) : ℕ := (univ.filter (t < ·)).card
 
 theorem ht_lt [Fintype V] {t t' : V} (h : t < t') : ht t' < ht t := by
-  refine card_lt_card (ssubset_iff_subset_ne.2 ⟨fun w hw => ?_, fun h' => ?_⟩)
+  refine card_lt_card (Finset.ssubset_iff_subset_ne.2 ⟨fun w hw => ?_, fun h' => ?_⟩)
   · exact mem_filter.2 ⟨mem_univ w, h.trans (mem_filter.1 hw).2⟩
   · have h₁ : t' ∈ univ.filter (t < ·) := mem_filter.2 ⟨mem_univ t', h⟩
     rw [← h'] at h₁
@@ -396,7 +398,8 @@ theorem lex_lt [Fintype V] {S T : Finset V} {v : V} (hT : v ∈ T) (hS : v ∉ S
   have h₃ : 2 ^ ht v ≤ ∑ t ∈ T with ¬ t < v, 2 ^ ht t :=
     single_le_sum (f := fun t => 2 ^ ht t) (fun _ _ => Nat.zero_le _)
       (mem_filter.2 ⟨hT, lt_irrefl v⟩)
-  linarith
+  rw [← e₁, ← e₂]
+  exact Nat.add_lt_add_of_le_of_lt h₂ (h₁.trans_le h₃)
 
 /-- How many elements of `s` are at most `t`. -/
 def upto (s : Finset V) (t : V) : ℕ := (s.filter (· ≤ t)).card
@@ -424,7 +427,9 @@ theorem upto_self {s : Finset V} {v : V} (hv : v ∈ s) : upto s v = below s v +
       · rw [h']
         exact ⟨hv, le_rfl⟩
       · exact ⟨hw, h'.le⟩
-  rw [upto, h, card_insert_of_notMem fun h' => lt_irrefl v (mem_filter.1 h').2, below]
+  have hv' : v ∉ s.filter (· < v) := fun h' => lt_irrefl v (mem_filter.1 h').2
+  rw [upto, h]
+  exact card_insert_of_notMem hv'
 
 /-- The places of Steiner's total order (his Example 3.8), as binary numbers: the digit at the
 vertex `t` is 1 if an even number of elements of `s` is at most `t`. -/
@@ -497,7 +502,7 @@ theorem af_vertex [Fintype V] (e : Bool) {c : Finset V} (hc : c.Nonempty) :
     rw [par_singleton] at p₂
     rcases lt_or_gt_of_ne hxv with h' | h'
     · rw [decide_eq_false (lt_asymm h')] at p₁
-      rw [decide_eq_true h', ← p₁] at p₂
+      rw [decide_eq_true h'] at p₂
       cases e <;> simp at p₁ p₂
     · rw [decide_eq_true h'] at p₁
       rw [decide_eq_false (lt_asymm h')] at p₂
@@ -505,6 +510,38 @@ theorem af_vertex [Fintype V] (e : Bool) {c : Finset V} (hc : c.Nonempty) :
   · refine if_pos ⟨singleton_subset_iff.2 hv, fun w hw => ?_⟩
     obtain ⟨hw, hwv⟩ := mem_sdiff.1 hw
     rw [par_singleton, h w hw fun h' => hwv (mem_singleton.2 h'), Bool.not_not]
+
+/-! ## Maps of the vertices -/
+
+variable {W : Type} [LinearOrder W]
+
+theorem below_map (f : V ↪o W) (s : Finset V) (v : V) :
+    below (s.map f.toEmbedding) (f v) = below s v := by
+  rw [below, filter_map, card_map]
+  refine congrArg card (filter_congr fun w _ => ?_)
+  exact f.lt_iff_lt
+
+theorem erase_map (f : V ↪o W) (s : Finset V) (v : V) :
+    (s.map f.toEmbedding).erase (f v) = (s.erase v).map f.toEmbedding :=
+  (map_erase f.toEmbedding s v).symm
+
+theorem fbd_map (f : V ↪o W) (e : Bool) (s a : Finset V) :
+    fbd e (s.map f.toEmbedding) (a.map f.toEmbedding) = fbd e s a := by
+  refine if_congr ⟨?_, ?_⟩ rfl rfl
+  · rintro ⟨w, hw, ha, hp⟩
+    obtain ⟨v, hv, rfl⟩ := mem_map.1 hw
+    refine ⟨v, hv, map_injective f.toEmbedding (ha.trans (erase_map f s v)), ?_⟩
+    have h := below_map f s v
+    unfold below at h
+    rw [← h]
+    exact hp
+  · rintro ⟨v, hv, ha, hp⟩
+    refine ⟨f v, mem_map_of_mem f.toEmbedding hv, ?_, ?_⟩
+    · rw [erase_map, ha]
+    · have h := below_map f s v
+      unfold below at h
+      rw [h]
+      exact hp
 
 end Simplex
 
@@ -583,7 +620,7 @@ theorem simplexOn_good (V : Type) [Fintype V] [LinearOrder V] : (simplexOn V).Go
     · refine ⟨⟨s.1.erase m, v, Finset.mem_erase.2 ⟨hmv.ne', hv⟩⟩, ?_⟩
       refine ne_of_eq_of_ne (b := 1) (if_pos ⟨m, hm, rfl, par_eq_iff.1 hpm⟩) one_ne_zero
   order := ⟨fun s => rk s.1, fun _ _ => ⟨rk_lt_of_source, rk_lt_of_target⟩⟩
-  unital c := ⟨simplexAtom c, simplexAtom_isAtom c⟩
+  unital e c := (simplexAtom_isAtom c).unital e
 
 theorem atom_simplexOn (h : (simplexOn V).Good) (c : (simplexOn V).B) :
     atom h c = simplexAtom c :=
@@ -598,40 +635,12 @@ theorem simplex_good (n : ℕ) : (simplex n).Good := simplexOn_good _
 
 variable {W : Type} [Fintype W] [LinearOrder W]
 
-theorem below_map (f : V ↪o W) (s : Finset V) (v : V) :
-    below (s.map f.toEmbedding) (f v) = below s v := by
-  rw [below, Finset.filter_map, Finset.card_map]
-  refine congrArg Finset.card (Finset.filter_congr fun w _ => ?_)
-  exact f.lt_iff_lt
-
-theorem erase_map (f : V ↪o W) (s : Finset V) (v : V) :
-    (s.map f.toEmbedding).erase (f v) = (s.erase v).map f.toEmbedding :=
-  (Finset.map_erase f.toEmbedding s v).symm
-
-theorem fbd_map (f : V ↪o W) (e : Bool) (s a : Finset V) :
-    fbd e (s.map f.toEmbedding) (a.map f.toEmbedding) = fbd e s a := by
-  refine if_congr ⟨?_, ?_⟩ rfl rfl
-  · rintro ⟨w, hw, ha, hp⟩
-    obtain ⟨v, hv, rfl⟩ := Finset.mem_map.1 hw
-    refine ⟨v, hv, Finset.map_injective f.toEmbedding (ha.trans (erase_map f s v)), ?_⟩
-    have h := below_map f s v
-    unfold below at h
-    rw [← h]
-    exact hp
-  · rintro ⟨v, hv, ha, hp⟩
-    refine ⟨f v, Finset.mem_map_of_mem f.toEmbedding hv, ?_, ?_⟩
-    · rw [erase_map, ha]
-    · have h := below_map f s v
-      unfold below at h
-      rw [h]
-      exact hp
-
 /-- An order embedding of the vertices gives an inclusion of the simplices. -/
 def simplexIncl (f : V ↪o W) : Incl (simplexOn V) (simplexOn W) where
-  f s := ⟨s.1.map f.toEmbedding, s.2.map⟩
+  toFun s := ⟨s.1.map f.toEmbedding, s.2.map⟩
   inj s t h := Subtype.ext (Finset.map_injective f.toEmbedding (congrArg Subtype.val h))
-  dim s := congrArg (· - 1) (Finset.card_map f.toEmbedding)
-  bd e s a := fbd_map f e s.1 a.1
+  dim_eq s := congrArg (· - 1) (Finset.card_map f.toEmbedding)
+  bd_eq e s a := fbd_map f e s.1 a.1
   closed e s b h := by
     obtain ⟨w, hw, hb, _⟩ := exists_of_fbd h
     obtain ⟨v, _, rfl⟩ := Finset.mem_map.1 hw
@@ -641,7 +650,7 @@ def simplexIncl (f : V ↪o W) : Incl (simplexOn V) (simplexOn W) where
       rwa [hb', Finset.map_nonempty] at this
     exact ⟨⟨s.1.erase v, hne⟩, Subtype.ext hb'.symm⟩
 
-theorem simplexIncl_refl : simplexIncl (OrderEmbedding.refl V) = Incl.refl (simplexOn V) :=
+theorem simplexIncl_refl : simplexIncl (RelEmbedding.refl (· ≤ ·) : V ↪o V) = Incl.refl (simplexOn V) :=
   Incl.ext' fun _ => Subtype.ext Finset.map_refl
 
 theorem simplexIncl_trans {X : Type} [Fintype X] [LinearOrder X] (f : V ↪o W) (g : W ↪o X) :

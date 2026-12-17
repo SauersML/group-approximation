@@ -47,6 +47,7 @@ section Admissible
 
 variable [MeasurableSingletonClass B] {Ω : Type*} [MeasurableSpace Ω] {m : Measure Ω}
 
+omit [FiniteDimensional ℝ E] [BorelSpace E] in
 /-- A family of boundary maps can be changed on a null set so that all of its members are
 admissible. -/
 theorem exists_admissible {Φ : Ω × B → B} (hΦ : Measurable Φ)
@@ -147,7 +148,7 @@ theorem exists_equivariant_isometries [MeasurableSingletonClass B] (𝓑 : Baryc
   have hne : ∀ i, (m.prod 𝓗.vol).restrict (X i ×ˢ D) ≠ 0 := by
     intro i h
     have h1 := ae_ae_of_ae_restrict hinv hΓ.measurePreserving i (hXm i) (hX i) hDm hD
-      (P := fun _ => False) (fun γ => ae_of_all _ fun ω y h => h) (by rw [h]; simp)
+      (P := fun _ => False) (fun _ => ae_of_all _ fun _ _ h => h) (by rw [h]; simp)
     refine hm (ae_eq_bot.1 (eventually_false_iff_eq_bot.1 (h1.mono fun ω hω => ?_)))
     exact vol_ne_zero (ae_eq_bot.1 (eventually_false_iff_eq_bot.1 hω))
   -- the natural maps have degrees, and these are not zero
@@ -177,8 +178,8 @@ theorem exists_equivariant_isometries [MeasurableSingletonClass B] (𝓑 : Baryc
       |(frameDeriv 𝓗.L (natural 𝓑 fun b => Φ' true (ω, b)) y).det| = 1 := by
     haveI := hfin true
     haveI := hfin false
-    have h1 := (abs_jac_eq_one (fun γ => ae_of_all _ fun ω y => rfl)
-      (fun γ => ae_of_all _ fun ω y => rfl) hd hd' hd0 hd'0 (hJm true).aestronglyMeasurable
+    have h1 := (abs_jac_eq_one (fun _ => ae_of_all _ fun _ _ => rfl)
+      (fun _ => ae_of_all _ fun _ _ => rfl) hd hd' hd0 hd'0 (hJm true).aestronglyMeasurable
       (ae_of_all _ fun p => (𝓑.jac _ (ha true p.1).measurable (ha true p.1).noAtoms p.2).1)
       (ae_of_all _ fun p => (𝓑.jac _ (ha false p.1).measurable (ha false p.1).noAtoms p.2).1)).2
     have h2 := ae_ae_of_ae_restrict hinv hΓ.measurePreserving true (hXm true) (hX true) hDm hD
@@ -214,7 +215,7 @@ theorem exists_equivariant_isometries [MeasurableSingletonClass B] (𝓑 : Baryc
     exact Measurable.ite hT measurable_const ((hFm true).comp measurable_prodMk_right)
   · by_cases hω : ω ∈ T
     · simp only [if_pos hω]
-      exact ⟨Function.bijective_id, fun y z => rfl⟩
+      exact ⟨Function.bijective_id, fun _ _ => rfl⟩
     · simp only [if_neg hω]
       refine natural_isometry 𝓑 (ha true ω) ?_
       by_contra h

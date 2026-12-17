@@ -160,6 +160,7 @@ theorem integrable_of_continuous {W : Type*} [NormedAddCommGroup W] {F : Boundar
   obtain ⟨C, hC⟩ := isCompact_univ.exists_bound_of_continuousOn hF.continuousOn
   exact Integrable.of_bound hF.aestronglyMeasurable C (ae_of_all _ fun ξ => hC ξ (mem_univ _))
 
+omit [MeasurableSpace V] [BorelSpace V] in
 theorem continuous_rankOne_bd : Continuous fun ξ : Boundary V => rankOne ℝ (ξ : V) (ξ : V) := by
   rw [continuous_clm_apply]
   intro y
@@ -177,7 +178,7 @@ theorem inner_second (μ : Measure (Boundary V)) [IsFiniteMeasure μ] (v u : V) 
 
 theorem second_symm (μ : Measure (Boundary V)) [IsFiniteMeasure μ] (v u : V) :
     ⟪second μ v, u⟫ = ⟪v, second μ u⟫ := by
-  rw [real_inner_comm v, inner_second, inner_second]
+  rw [real_inner_comm _ v, inner_second, inner_second]
   exact integral_congr_ae (ae_of_all _ fun ξ => mul_comm _ _)
 
 theorem second_nonneg (μ : Measure (Boundary V)) [IsFiniteMeasure μ] (v : V) :
@@ -218,6 +219,7 @@ theorem second_lt {μ : Measure (Boundary V)} [IsProbabilityMeasure μ] (hμ : S
   rw [h3]
   exact mul_lt_of_lt_one_right (pow_pos hn 2) h2
 
+omit [BorelSpace V] in
 /-- Linear functionals commute with the integral. -/
 theorem linear_integral (l : (V →L[ℝ] V) →ₗ[ℝ] ℝ) {F : Boundary V → V →L[ℝ] V}
     {μ : Measure (Boundary V)} (hF : Integrable F μ) : l (∫ ξ, F ξ ∂μ) = ∫ ξ, l (F ξ) ∂μ :=
@@ -303,8 +305,8 @@ theorem naturalDeriv_sq_le (hL : L.Homogeneous) (hν : L.IsVisual ν h)
     rw [norm_pow]
     exact pow_le_pow_left₀ (norm_nonneg _) (hbd _ _) 2
   have hsec : ⟪second (ν.map Ψ) u, u⟫ = ∫ ξ : Boundary V, ⟪(Ψ ξ : V), u⟫ ^ 2 ∂ν := by
-    rw [inner_second, integral_map hΨ.measurable.aemeasurable
-      ((hc u).mul (hc u)).aestronglyMeasurable]
+    have hcu : Continuous fun η : Boundary V => ⟪(η : V), u⟫ * ⟪(η : V), u⟫ := (hc u).mul (hc u)
+    rw [inner_second, integral_map hΨ.measurable.aemeasurable hcu.aestronglyMeasurable]
     exact integral_congr_ae (ae_of_all _ fun ξ => (sq _).symm)
   have hcs := sq_integral_mul_le i1 i2 i3
   rw [hν.moment, ← hsec] at hcs

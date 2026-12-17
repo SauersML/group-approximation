@@ -25,7 +25,7 @@ theorem second_isPositive (μ : Measure (Boundary V)) [IsFiniteMeasure μ] :
     (second μ).IsPositive :=
   (ContinuousLinearMap.isPositive_iff _).2 ⟨fun v u => second_symm μ v u, second_nonneg μ⟩
 
-omit [BorelSpace V] [FiniteDimensional ℝ V] in
+omit [InnerProductSpace ℝ V] [BorelSpace V] [FiniteDimensional ℝ V] in
 theorem nontrivial_of_measure (μ : Measure (Boundary V)) [IsProbabilityMeasure μ] :
     Nontrivial V := by
   obtain ⟨ξ⟩ : Nonempty (Boundary V) := nonempty_of_isProbabilityMeasure μ

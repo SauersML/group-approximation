@@ -1,4 +1,4 @@
-# taut-bary, 2026-12-17T20:22Z: Barycentres of measures on the boundary of a hyperbolic space, and natural maps
+# taut-bary, 2026-12-17T20:43Z: Barycentres of measures on the boundary of a hyperbolic space, and natural maps
 GroupApproximation.Taut.Bary.Busemann GroupApproximation.Taut.Bary.Lines.busemann_line GroupApproximation.Taut.Bary.Lines.hasFDerivAt_grad GroupApproximation.Taut.Bary.Lines.continuousOn_hessAt
 GroupApproximation.Taut.Bary.Param GroupApproximation.Taut.Bary.Lines.smoothFamily_busemann GroupApproximation.Taut.Bary.Lines.smoothFamily_grad
 GroupApproximation.Taut.Bary.Energy GroupApproximation.Taut.Bary.Lines.energyProper GroupApproximation.Taut.Bary.Lines.exists_isBar
@@ -11,3 +11,5 @@ GroupApproximation.Taut.Bary.Minors GroupApproximation.Taut.Bary.Lines.barycentr
 GroupApproximation.Taut.Bary.Mix GroupApproximation.Taut.Bary.Lines.mixed_smooth
 GroupApproximation.Taut.Bary.Orth GroupApproximation.Taut.Bary.Lines.isVisual_of_isometry
 GroupApproximation.Taut.Bary.Chart GroupApproximation.Taut.Bary.IsModel.barycentre GroupApproximation.Taut.Bary.IsModel.cbar_map
+GroupApproximation.Taut.Bary.Model GroupApproximation.Taut.Bary.exists_barycentre GroupApproximation.Taut.Bary.hypBar_smul GroupApproximation.Taut.Bary.measurable_hypBar GroupApproximation.Taut.Bary.isVisual_hypMeasure
+GroupApproximation.Taut.Bary.Hyp GroupApproximation.Taut.Bary.hypBarycentreExists

@@ -25,9 +25,10 @@ theorem inner_sq_lt_one {ξ : Boundary V} {v : V} (hv : ‖v‖ = 1) (h1 : (ξ :
   have hle := abs_real_inner_le_norm (ξ : V) v
   rw [norm_bd, hv, mul_one] at hle
   have a1 : ⟪(ξ : V), v⟫ ≠ 1 := fun h => h1 ((inner_eq_one_iff_of_norm_eq_one (norm_bd ξ) hv).1 h)
+  have hv' : ‖-v‖ = 1 := by rw [norm_neg, hv]
   have a2 : ⟪(ξ : V), v⟫ ≠ -1 := fun h => by
     have h3 : ⟪(ξ : V), -v⟫ = 1 := by rw [inner_neg_right, h, neg_neg]
-    exact h2 ((inner_eq_one_iff_of_norm_eq_one (norm_bd ξ) (by rw [norm_neg, hv])).1 h3)
+    exact h2 ((inner_eq_one_iff_of_norm_eq_one (norm_bd ξ) hv').1 h3)
   have b1 := lt_of_le_of_ne (abs_le.1 hle).2 a1
   have b2 := lt_of_le_of_ne (abs_le.1 hle).1 (Ne.symm a2)
   nlinarith
@@ -40,7 +41,7 @@ section Weighted
 
 variable {Z : Type*} [MeasurableSpace Z] {lam : Measure Z}
 
-omit [InnerProductSpace ℝ V] in
+omit [InnerProductSpace ℝ V] [BorelSpace V] in
 theorem integral_weighted {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
     {Ψ : Z → Boundary V} (hΨ : Measurable Ψ) {f : Z → ℝ} (hf : AEStronglyMeasurable f lam)
     (h0 : ∀ z, 0 ≤ f z) {F : Boundary V → W}
@@ -102,7 +103,8 @@ theorem hess_pos (L : Lines V) {μ : Measure (Boundary V)} [IsFiniteMeasure μ] 
     have hv' : ‖-v‖ = 1 := by rw [norm_neg, hv]
     have hint : Integrable (fun ξ : Boundary V =>
         ⟪v, v⟫ - 2 * (⟪(ξ : V), v⟫ * ⟪(ξ : V), v⟫) + ⟪L.proj ξ v, v⟫) μ := by
-      have h1 := ((L.integrable_hessAt μ).apply_continuousLinearMap v).inner_const v
+      have h1 : Integrable (fun ξ : Boundary V => ⟪L.hessAt ξ 0 v, v⟫) μ :=
+        ((L.integrable_hessAt μ).apply_continuousLinearMap v).inner_const v
       refine h1.congr (ae_of_all _ fun ξ => ?_)
       simp only [hessAt_zero, sub_apply, add_apply,
         smul_apply, ContinuousLinearMap.id_apply, rankOne_apply]

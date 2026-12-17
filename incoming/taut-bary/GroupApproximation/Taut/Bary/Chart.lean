@@ -9,9 +9,9 @@ set_option autoImplicit false
 /-!
 # Barycentres in the chart of the whole Euclidean space
 
-The map `y ↦ y / √(1 + |y|²)` is a chart of the ball. Here the theorems about barycentres in the ball
-are carried to this chart and to orthonormal frames, in the form in which the deformation uses them
-(`barycentre`, a term of `Deform.Barycentre`). The mathematics is in the files that are imported.
+The map `y ↦ y / √(1 + |y|²)` is a chart of the ball. Here the theorems about barycentres in the
+ball are carried to this chart and to orthonormal frames, in the form in which the deformation uses
+them (`barycentre`, a term of `Deform.Barycentre`). The mathematics is in the files that are imported.
 -/
 
 open MeasureTheory Metric Set Filter Topology InnerProductSpace

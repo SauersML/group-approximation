@@ -1,3 +1,4 @@
+import GroupApproximation.Steiner.Defs
 import Mathlib.CategoryTheory.Category.Basic
 import Mathlib.Order.Basic
 
@@ -15,42 +16,6 @@ open CategoryTheory
 namespace Simpson
 
 universe u
-
-/-- S. Henry, arXiv:1711.00744, Definition 1.1.1. `src k`, `tgt k` are `pi_k^-`, `pi_k^+`, and
-`comp n x y h` is `x #_n y`, which exists exactly if `pi_n^+ x = pi_n^- y`. -/
-structure InfCat (X : Type u) where
-  src : ℕ → X → X
-  tgt : ℕ → X → X
-  comp : (n : ℕ) → (x y : X) → tgt n x = src n y → X
-  exists_dim : ∀ x, ∃ n, src n x = x ∧ tgt n x = x
-  src_src_lt : ∀ {n m} x, n < m → src n (src m x) = src n x
-  src_tgt_lt : ∀ {n m} x, n < m → src n (tgt m x) = src n x
-  tgt_src_lt : ∀ {n m} x, n < m → tgt n (src m x) = tgt n x
-  tgt_tgt_lt : ∀ {n m} x, n < m → tgt n (tgt m x) = tgt n x
-  src_src_ge : ∀ {n m} x, m ≤ n → src n (src m x) = src m x
-  src_tgt_ge : ∀ {n m} x, m ≤ n → src n (tgt m x) = tgt m x
-  tgt_src_ge : ∀ {n m} x, m ≤ n → tgt n (src m x) = src m x
-  tgt_tgt_ge : ∀ {n m} x, m ≤ n → tgt n (tgt m x) = tgt m x
-  src_comp_self : ∀ n x (h : tgt n (src n x) = src n x), comp n (src n x) x h = x
-  comp_tgt_self : ∀ n x (h : tgt n x = src n (tgt n x)), comp n x (tgt n x) h = x
-  src_comp : ∀ n x y h, src n (comp n x y h) = src n x
-  tgt_comp : ∀ n x y h, tgt n (comp n x y h) = tgt n y
-  src_comp_gt : ∀ {n k} x y h, n < k → ∃ h', src k (comp n x y h) = comp n (src k x) (src k y) h'
-  tgt_comp_gt : ∀ {n k} x y h, n < k → ∃ h', tgt k (comp n x y h) = comp n (tgt k x) (tgt k y) h'
-  assoc : ∀ n x y z h₁ h₂, ∃ h₃ h₄, comp n x (comp n y z h₁) h₂ = comp n (comp n x y h₃) z h₄
-  assoc' : ∀ n x y z h₃ h₄, ∃ h₁ h₂, comp n (comp n x y h₃) z h₄ = comp n x (comp n y z h₁) h₂
-  interchange : ∀ {k n} x y z w h₁ h₂ h₃, k < n → ∃ h₄ h₅ h₆,
-    comp k (comp n x y h₁) (comp n z w h₂) h₃ = comp n (comp k x z h₄) (comp k y w h₅) h₆
-
-/-- `x` has dimension exactly `n`. -/
-def InfCat.HasDim {X : Type u} (C : InfCat X) (n : ℕ) (x : X) : Prop :=
-  C.src n x = x ∧ ∀ m < n, C.src m x ≠ x
-
-/-- S. Henry, arXiv:1711.00744, A.5. -/
-structure InfCat.NonUnital {X : Type u} (C : InfCat X) : Prop where
-  src_dim : ∀ n m x, C.HasDim m x → n < m → C.HasDim n (C.src n x)
-  tgt_dim : ∀ n m x, C.HasDim m x → n < m → C.HasDim n (C.tgt n x)
-  comp_dim : ∀ k n m x y h, C.HasDim n x → C.HasDim m y → C.HasDim (max n m) (C.comp k x y h)
 
 /-- A strict infinity-category without identities. -/
 structure NUCat where

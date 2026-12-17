@@ -38,9 +38,7 @@ def coloured (Z : SSSet) : SSSet where
     ext w : 1
     refine Prod.ext (Functor.map_id_apply Z k w.1) (funext fun x => ?_)
     change w.2 (vert (𝟙 k.unop) x) = w.2 x
-    unfold vert
-    rw [SemiSimplexCategory.homEquiv_id]
-    rfl
+    rw [vert_id]
   map_comp f g := by
     ext w : 1
     refine Prod.ext (Functor.map_comp_apply Z f g w.1) (funext fun x => ?_)
@@ -77,7 +75,7 @@ theorem TrivFib.exists_mix {X Y Z : SSSet} {p : X ⟶ Y} (hp : TrivFib p) (f g :
         · exact NatTrans.naturality_apply g β.op z
         · exact NatTrans.naturality_apply f β.op z)
   let v : coloured Z ⟶ Y :=
-    homMk (B := coloured Z) 
+    homMk (B := coloured Z)
       (fun k (w : Z.obj (op k) × (Fin (k.len + 1) → Bool)) => (f ≫ p).app (op k) w.1)
       (fun k l β _ (w : Z.obj (op k) × (Fin (k.len + 1) → Bool)) =>
       NatTrans.naturality_apply (f ≫ p) β.op w.1)
@@ -136,11 +134,12 @@ theorem TrivFib.exists_eq_δ {X Y Z : SSSet} {p : X ⟶ Y} (hp : TrivFib p) (hZ 
     rw [e, hg, sub_self]
   have hs : ∀ j u, cutδ s j u = 0 := by
     intro j u
-    have e1 : δ (N + 1) c (T ⟨N + 2⟩ (fun a => decide (a.val < j)) u) = 0 := by rw [hc]; rfl
-    have e2 : δ (N + 1) c (g.app (op ⟨N + 2⟩) u) = 0 := by rw [hc]; rfl
+    have e1 : δ (N + 1) c (T ⟨N + 2⟩ (fun a => decide (a.val < j)) u) = 0 :=
+      congrFun hc _
+    have e2 : δ (N + 1) c (g.app (op ⟨N + 2⟩) u) = 0 := congrFun hc _
     refine Eq.trans ?_ (sub_eq_zero.2 (e1.trans e2.symm))
     rw [δ_apply, δ_apply, ← Finset.sum_sub_distrib]
-    unfold cutδ
+    simp only [cutδ]
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [← smul_sub]
     congr 1
@@ -164,7 +163,7 @@ theorem TrivFib.exists_eq_δ {X Y Z : SSSet} {p : X ⟶ Y} (hp : TrivFib p) (hZ 
     change c (T ⟨N + 1⟩ (fun a : Fin (N + 1 + 1) => decide (a.val < N + 2)) z) - _ = _
     rw [e, hf]
   rw [← e1, ← hr (N + 2) le_rfl z, δ_apply]
-  unfold cutδ
+  simp only [cutδ]
   refine Finset.sum_congr rfl fun i _ => ?_
   have c' : cut i.val (N + 2) = N + 1 := if_pos i.isLt
   rw [c']
@@ -184,18 +183,15 @@ def cohomologous (X : SSSet) (A : Type*) [AddCommGroup A] (N : ℕ) :
 /-- A cocycle pulled back along a map. -/
 def pull {X Y : SSSet} (f : X ⟶ Y) {N : ℕ} (c : {c : Y.obj (op ⟨N + 1⟩) → A // δ (N + 1) c = 0}) :
     {c : X.obj (op ⟨N + 1⟩) → A // δ (N + 1) c = 0} :=
-  ⟨fun x => c.1 (f.app (op ⟨N + 1⟩) x), by
-    funext x
-    rw [δ_app, c.2]
-    rfl⟩
+  ⟨fun x => c.1 (f.app (op ⟨N + 1⟩) x),
+    funext fun x => (δ_app f (N + 1) c.1 x).trans (congrFun c.2 _)⟩
 
 theorem pull_rel {X Y : SSSet} (f : X ⟶ Y) {N : ℕ}
     ⦃c c' : {c : Y.obj (op ⟨N + 1⟩) → A // δ (N + 1) c = 0}⦄
     (h : (cohomologous Y A N).r c c') : (cohomologous X A N).r (pull f c) (pull f c') := by
   obtain ⟨w, hw⟩ := h
-  refine ⟨fun x => w (f.app (op ⟨N⟩) x), funext fun x => ?_⟩
-  rw [δ_app, ← hw]
-  rfl
+  exact ⟨fun x => w (f.app (op ⟨N⟩) x),
+    funext fun x => (congrFun hw _).trans (δ_app f N w x).symm⟩
 
 universe a
 

@@ -35,10 +35,12 @@ section Analysis
 
 variable (𝓑 : Barycentre 𝓗) {Φ : Ω × B → B} (S : Ω → E → E)
 
+omit [FiniteDimensional ℝ E] [BorelSpace E] [MeasurableSpace Ω] in
 theorem roundTrip_zero (ω : Ω) : roundTrip 𝓑 Φ S 0 ω = fun y => y := by
   funext y
   rw [roundTrip, mix_zero, 𝓑.bar_ν]
 
+omit [FiniteDimensional ℝ E] [BorelSpace E] [MeasurableSpace Ω] in
 theorem roundTrip_pi_div_two (ω : Ω) : roundTrip 𝓑 Φ S (Real.pi / 2) ω =
     fun y => natural 𝓑 (fun b => Φ (ω, b)) (S ω y) := by
   funext y
@@ -46,6 +48,7 @@ theorem roundTrip_pi_div_two (ω : Ω) : roundTrip 𝓑 Φ S (Real.pi / 2) ω =
 
 variable {S}
 
+omit [FiniteDimensional ℝ E] [BorelSpace E] [MeasurableSpace Ω] in
 theorem contDiff_roundTrip (ha : ∀ ω, Admissible 𝓗 fun b => Φ (ω, b))
     (hS : ∀ ω, ContDiff ℝ 1 (S ω)) (s : ℝ) (ω : Ω) : ContDiff ℝ 1 (roundTrip 𝓑 Φ S s ω) :=
   (𝓑.smooth _ (ha ω).measurable (ha ω).noAtoms).comp
@@ -57,6 +60,7 @@ theorem measurable_roundTrip (hΦ : Measurable Φ) (ha : ∀ ω, Admissible 𝓗
   (measurable_bar_mix 𝓑 hΦ ha).comp
     ((measurable_const.prodMk (measurable_snd.prodMk hS)).prodMk measurable_fst)
 
+omit [BorelSpace E] [MeasurableSpace Ω] in
 /-- The Jacobian of the deformation is continuous in the time. -/
 theorem continuous_det_roundTrip (ha : ∀ ω, Admissible 𝓗 fun b => Φ (ω, b))
     (hS : ∀ ω, ContDiff ℝ 1 (S ω)) (ω : Ω) (y : E) :
@@ -82,6 +86,7 @@ noncomputable def minorBound (𝓗 : Space E B) (S : Ω → E → E) (k : ℕ) (
   (2 * 𝓗.h) ^ k * 2 ^ (k - 1) *
     ∑ j ∈ Finset.range (k + 1), (k.choose j : ℝ) * minorNorm j (frameDeriv 𝓗.L (S p.1) p.2)
 
+omit [FiniteDimensional ℝ E] [BorelSpace E] in
 theorem integrable_minorBound {ρ : Measure (Ω × E)} {S : Ω → E → E} {k : ℕ}
     (h : ∀ j ≤ k, Integrable (fun p : Ω × E => minorNorm j (frameDeriv 𝓗.L (S p.1) p.2)) ρ) :
     Integrable (minorBound 𝓗 S k) ρ :=
@@ -99,6 +104,7 @@ theorem integrable_minorNorm {ρ : Measure (Ω × E)} {Q : Ω → E → E}
   rw [Real.norm_of_nonneg (minorNorm_nonneg _ _)]
   exact h p
 
+omit [MeasurableSpace Ω] in
 theorem minorNorm_roundTrip_le (𝓑 : Barycentre 𝓗) {Φ : Ω × B → B} {S : Ω → E → E}
     (ha : ∀ ω, Admissible 𝓗 fun b => Φ (ω, b)) (hS : ∀ ω, ContDiff ℝ 1 (S ω)) (s : ℝ) {k : ℕ}
     (hk : 3 ≤ k) (p : Ω × E) :
@@ -183,7 +189,7 @@ theorem natural_degree_ne_zero (hN : 4 ≤ Module.finrank ℝ E) (hΓ : Isometri
   have hQm := measurable_roundTrip 𝓑 hΦm ha hSm
   have key : dS * d = 1 := by
     refine degree_mul_eq_one hρ (Inv₁ := Invariant (Γ := Γ) m i) (Inv₂ := Invariant (Γ := Γ) m j)
-      (fun γ => ae_of_all _ fun ω y => rfl)
+      (fun _ => ae_of_all _ fun _ _ => rfl)
       (fun s p => (frameDeriv 𝓗.L (roundTrip 𝓑 Φ S s p.1) p.2).det) (roundTrip 𝓑 Φ S)
       (minorBound 𝓗 S (Module.finrank ℝ E)) (integrable_minorBound hSi) (fun s => ?_) ?_
       (fun s => ?_) (fun s => ?_) ?_ hdS hd ?_ ⟨1, fun p => ?_⟩ ?_ (Real.pi / 2) ?_

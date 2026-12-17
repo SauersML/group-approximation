@@ -554,7 +554,7 @@ theorem coshD_geo (g : hypGroup K n) (b : Bdry K n) (t : ℝ) :
     have h1 := form_mulVec g (lift (anti b : V K n)) (lift (b : V K n))
     rw [hgb, form_colMul_right, form_anti_lift] at h1
     rw [← mul_inv_cancel_right₀ hδ (form (g.1.1 *ᵥ lift (anti b : V K n)) _), h1, smul_mul_assoc,
-      one_mul, inv_eq_smul_star hδ, smul_smul]
+      one_mul, inv_eq_smul_star_of_ne hδ, smul_smul]
   rw [coshD_smul_left, ch_smul_lift_geo, ch_smul_lift_geo, Matrix.mulVec_add, Matrix.mulVec_smul,
     Matrix.mulVec_smul, hgb]
   have hD : 0 < ‖den g (b : V K n)‖ := norm_pos_iff.2 hδ

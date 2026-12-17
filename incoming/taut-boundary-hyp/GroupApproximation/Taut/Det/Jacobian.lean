@@ -139,9 +139,6 @@ theorem jacobianBound : JacobianBound.{u} := by
   have hr0 : 0 ≤ r := by
     rw [hr, ← hk]
     exact div_nonneg (Real.sqrt_nonneg _) hK.le
-  have hR0 : 0 < R := by
-    rw [hR]
-    exact pow_pos (div_pos (Real.sqrt_pos.2 hN0) hh0) _
   have hr2 : r ^ 2 * k ^ 2 = H.det := by
     rw [hr, ← hk, div_pow, Real.sq_sqrt hdH, div_mul_cancel₀ _ (pow_ne_zero 2 hK.ne')]
   -- the constant `c = (h² / N) ^ N` satisfies `c R² = 1`

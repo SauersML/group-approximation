@@ -1,4 +1,4 @@
-# sset, 2026-12-17T20:41Z: Semi-simplicial Kan complexes: maps that agree in the localization are cohomologous
+# sset, 2026-12-17T20:43Z: Semi-simplicial Kan complexes: maps that agree in the localization are cohomologous
 GroupApproximation.SemiSimplicial.Defs Simpson.SSSet.δ_apply
 GroupApproximation.SemiSimplicial.Lifting Simpson.SSSet.TrivFib.hasLiftingProperty Simpson.SSSet.TrivFib.exists_section Simpson.SSSet.TrivFib.kan
 GroupApproximation.SemiSimplicial.Horns Simpson.SSSet.Kan.fill_ge Simpson.SSSet.Kan.exists_cone

@@ -58,7 +58,7 @@ theorem visual_zero (L : Lines V) (ν : Measure (Boundary V)) (h : ℝ) : L.visu
 
 variable {L : Lines V} {ν : Measure (Boundary V)} {h : ℝ}
 
-omit [FiniteDimensional ℝ V] in
+omit [BorelSpace V] [FiniteDimensional ℝ V] in
 theorem IsVisual.exists_motion (hL : L.Homogeneous) (hν : L.IsVisual ν h) {y : V}
     (hy : y ∈ ball (0 : V) 1) : ∃ g : L.Motion, g.toFun 0 = y ∧ L.visual ν h y = ν.map g.bd := by
   obtain ⟨g, hg⟩ := hL y hy
@@ -146,22 +146,35 @@ theorem naturalEquivariant (hL : L.Homogeneous) : L.NaturalEquivariant := by
 
 /-! ### Measurability in all variables -/
 
+omit [MeasurableSpace V] [BorelSpace V] [FiniteDimensional ℝ V] in
+theorem continuous_visualDensity (L : Lines V) (h : ℝ) :
+    Continuous fun q : Boundary V × ball (0 : V) 1 =>
+      ENNReal.ofReal (Real.exp (-h * L.busemann q.1 (q.2 : V))) := by
+  have h0 : Continuous fun q : Boundary V × ball (0 : V) 1 => (q.1, (q.2 : V)) := by fun_prop
+  have h1 : Continuous fun q : Boundary V × ball (0 : V) 1 => L.busemann q.1 (q.2 : V) :=
+    L.continuousOn_busemann.comp_continuous h0 fun q => ⟨mem_univ _, q.2.2⟩
+  exact ENNReal.continuous_ofReal.comp (Real.continuous_exp.comp (continuous_const.mul h1))
+
+theorem measurable_visualDensity (L : Lines V) (h : ℝ) {X : Type*} [MeasurableSpace X]
+    {a : X → Boundary V} {b : X → ball (0 : V) 1} (ha : Measurable a) (hb : Measurable b) :
+    Measurable fun x => ENNReal.ofReal (Real.exp (-h * L.busemann (a x) (b x : V))) := by
+  have h1 := (L.continuous_visualDensity h).measurable
+  have h2 := h1.comp (ha.prodMk hb)
+  exact h2
+
 theorem naturalMeasurable (hL : L.Homogeneous) (Ω : Type*) [MeasurableSpace Ω] :
     L.NaturalMeasurable Ω := by
   intro ν h Φ hν hΦ
   haveI := hν.prob
   refine (barMeasurable hL).comp (Measure.measurable_of_measurable_coe _ fun s hs => ?_)
   have hb : Measurable fun q : (Ω × ball (0 : V) 1) × Boundary V =>
-      ENNReal.ofReal (Real.exp (-h * L.busemann q.2 (q.1.2 : V))) := by
-    have h1 : Continuous fun q : Boundary V × ball (0 : V) 1 => L.busemann q.1 (q.2 : V) :=
-      L.continuousOn_busemann.comp_continuous (f := fun q : Boundary V × ball (0 : V) 1 =>
-        (q.1, (q.2 : V))) (by fun_prop) fun q => ⟨mem_univ _, q.2.2⟩
-    have h2 : Continuous fun q : Boundary V × ball (0 : V) 1 =>
-        ENNReal.ofReal (Real.exp (-h * L.busemann q.1 (q.2 : V))) :=
-      ENNReal.continuous_ofReal.comp (Real.continuous_exp.comp (continuous_const.mul h1))
-    exact h2.measurable.comp (measurable_snd.prodMk measurable_fst.snd)
-  have hS : MeasurableSet {q : (Ω × ball (0 : V) 1) × Boundary V | Φ q.1.1 q.2 ∈ s} :=
-    (hΦ.comp (measurable_fst.fst.prodMk measurable_snd)) hs
+      ENNReal.ofReal (Real.exp (-h * L.busemann q.2 (q.1.2 : V))) :=
+    L.measurable_visualDensity h measurable_snd (measurable_snd.comp measurable_fst)
+  have hpair : Measurable fun q : (Ω × ball (0 : V) 1) × Boundary V => (q.1.1, q.2) :=
+    (measurable_fst.comp measurable_fst).prodMk measurable_snd
+  have hS : MeasurableSet {q : (Ω × ball (0 : V) 1) × Boundary V | Φ q.1.1 q.2 ∈ s} := by
+    have h1 := hΦ.comp hpair
+    exact h1 hs
   have hm := (hb.indicator hS).lintegral_prod_right' (ν := ν)
   refine hm.congr ?_
   funext p

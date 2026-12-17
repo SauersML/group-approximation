@@ -14,7 +14,12 @@ matrix `weight T V W`. With the concavity of the logarithm this gives `det A ≤
 `B - T A` is positive semidefinite (`det_le_of_sub_posSemidef`). For `B = T A` this is
 `DetOfImage`, and for `T = 1` it says that the determinant is monotone.
 
-That `det (T H) ≥ det H` holds for the map `T` of the Cayley plane was left open by Y. Ruan
+`DetOfImage` is known: it is the case of matrices of S. Nayak, *The Hadamard determinant
+inequality - extensions to operators on a Hilbert space*, J. Funct. Anal. 274 (2018), 2978-3002
+(arXiv:1704.05421), Corollary 4.16, on positive maps of finite von Neumann algebras that keep the
+trace and the identity. For real matrices apply it to `X ↦ T ((X + Xᵀ) / 2)`.
+
+Whether `det (T H) ≥ det H` holds for the map `T` of the Cayley plane is left undecided by Y. Ruan
 (arXiv:2203.14418, (15) and p. 13); there the inequality for the mean Hessian is proved by
 another way.
 -/

@@ -47,9 +47,8 @@ theorem exists_factor {k : SemiSimplexCategory} {n : ℕ} (α : k ⟶ ⟨n + 1�
   apply hom_ext_vert
   intro x
   rw [vert_comp, vert_coface, ← hg x]
-  unfold vert
-  rw [Equiv.apply_symm_apply]
-  rfl
+  exact congrArg i.succAbove (congrArg (fun e : Fin (k.len + 1) ↪o Fin (n + 1) => e x)
+    (SemiSimplexCategory.homEquiv.apply_symm_apply (OrderEmbedding.ofStrictMono g hm)))
 
 /-- What two facets have in common. -/
 theorem exists_common {k : SemiSimplexCategory} {n : ℕ} {a b : k ⟶ ⟨n + 1⟩} {i l : Fin (n + 2)}
@@ -122,9 +121,7 @@ theorem Compat.exists_glue {X : SSSet} {n : ℕ} {J : Set (Fin (n + 2))}
   obtain ⟨α, i, hi, h⟩ := α
   obtain ⟨a, ha⟩ := exists_factor (k := k) α i h
   rw [ht k ⟨α, i, hi, h⟩ i hi a ha, ← map_op_comp]
-  refine ht l _ i hi (β ≫ a) ?_
-  rw [Category.assoc, ha]
-  rfl
+  exact ht l _ i hi (β ≫ a) ((Category.assoc _ _ _).trans (congrArg (β ≫ ·) ha))
 
 /-- Horn filling for families of facets. -/
 theorem Kan.fill_horn {X : SSSet} (hX : Kan X) {n : ℕ} (k : Fin (n + 2))
@@ -184,7 +181,7 @@ theorem Kan.fill_ge {X : SSSet} (hX : Kan X) {J : ℕ} (hJ : 1 ≤ J) :
       rw [y2 l.succ (by simp only [Fin.val_succ]; omega)]
       by_cases h2 : i.val = J
       · obtain rfl : i = ⟨J, hj⟩ := Fin.ext h2
-        rw [y1 _ rfl]
+        rw [y1 (Fin.castSucc ⟨J, hj⟩) rfl]
         exact hw l hil'
       · rw [y2 i.castSucc h2]
         refine hx.face_eq hil ?_ ?_

@@ -30,10 +30,12 @@ def vert {k m : SemiSimplexCategory} (α : k ⟶ m) (x : Fin (k.len + 1)) : Fin 
   SemiSimplexCategory.homEquiv α x
 
 theorem vert_comp {k l m : SemiSimplexCategory} (α : k ⟶ l) (β : l ⟶ m) (x : Fin (k.len + 1)) :
-    vert (α ≫ β) x = vert β (vert α x) := by
-  unfold vert
-  rw [SemiSimplexCategory.homEquiv_comp]
-  rfl
+    vert (α ≫ β) x = vert β (vert α x) :=
+  congrArg (fun e : Fin (k.len + 1) ↪o Fin (m.len + 1) => e x)
+    (SemiSimplexCategory.homEquiv_comp α β)
+
+theorem vert_id {k : SemiSimplexCategory} (x : Fin (k.len + 1)) : vert (𝟙 k) x = x :=
+  congrArg (fun e : Fin (k.len + 1) ↪o Fin (k.len + 1) => e x) (SemiSimplexCategory.homEquiv_id k)
 
 theorem vert_strictMono {k m : SemiSimplexCategory} (α : k ⟶ m) : StrictMono (vert α) :=
   (SemiSimplexCategory.homEquiv α).strictMono
@@ -92,10 +94,9 @@ def coface {n : ℕ} (i : Fin (n + 2)) :
   SemiSimplexCategory.homEquiv.symm (Fin.succAboveOrderEmb i)
 
 theorem vert_coface {n : ℕ} (i : Fin (n + 2)) (x : Fin (n + 1)) :
-    vert (coface i) x = i.succAbove x := by
-  unfold vert coface
-  rw [Equiv.apply_symm_apply]
-  rfl
+    vert (coface i) x = i.succAbove x :=
+  congrArg (fun e : Fin (n + 1) ↪o Fin (n + 2) => e x)
+    (SemiSimplexCategory.homEquiv.apply_symm_apply (Fin.succAboveOrderEmb i))
 
 /-- The facet of `x` opposite to the vertex `i`. -/
 def face (X : SSSet) {n : ℕ} (i : Fin (n + 2)) (x : X.obj (op ⟨n + 1⟩)) : X.obj (op ⟨n⟩) :=

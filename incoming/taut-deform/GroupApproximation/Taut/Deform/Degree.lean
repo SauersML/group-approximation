@@ -73,7 +73,7 @@ theorem degree_mul_eq_one {ρ₁ ρ₂ : Measure (Ω × V)} [IsFiniteMeasure ρ�
   have h6 : d t₁ = d 0 := integer_family_const ρ₁ J g hg hJm hJc hJb _ hc d h2 t₁ 0
   have h7 : ∫ p, J t₁ p ∂ρ₁ = dS * (dF * ρ₁.real Set.univ) := by
     rw [integral_congr_ae h₁, ← hF.integral_jac h1, ← hS JF hJF hJFb hJFi]
-    exact integral_congr_ae (Filter.Eventually.of_forall fun p => mul_comm _ _)
+    exact integral_congr_ae (Filter.Eventually.of_forall fun _ => mul_comm _ _)
   have h8 : ((dS * dF : ℤ) : ℝ) = 1 := by
     refine mul_right_cancel₀ hc ?_
     rw [Int.cast_mul, mul_assoc, ← h7, h2 t₁, h6, h3]
@@ -95,7 +95,7 @@ theorem HasDegree.volume_le {ρ₁ ρ₂ : Measure (Ω × V)} [IsFiniteMeasure �
           rw [h.integral_jac h1, abs_mul, abs_of_nonneg (measureReal_nonneg (μ := ρ₂))]
       _ ≤ ∫ p, |J p| ∂ρ₁ := abs_integral_le_integral_abs
   · have h3 : ∫ p, |J p| ∂ρ₁ ≤ ∫ _, (1 : ℝ) ∂ρ₁ :=
-      integral_mono_of_nonneg (Filter.Eventually.of_forall fun p => abs_nonneg _)
+      integral_mono_of_nonneg (Filter.Eventually.of_forall fun _ => abs_nonneg _)
         (integrable_const _) hJ
     simpa using h3
 
