@@ -1,0 +1,2 @@
+# jewett-krieger, 2026-12-16 20:24: uniquely ergodic models: a question attributed to Seward
+GroupApproximation.JewettKrieger.Statement JewettKrieger.hasUniquelyErgodicModel_self JewettKrieger.HasUniquelyErgodicModel.compact

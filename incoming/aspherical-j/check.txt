@@ -1,6 +1,3 @@
-# aspherical-j, 2026-12-16 18:41: Part J: a simply connected space without homology in positive degrees has trivial homotopy groups
-GroupApproximation.Aspherical.SingularSimplex GroupApproximation.ZeroHomology.exists_horn GroupApproximation.ZeroHomology.agree_of_face_eq GroupApproximation.ZeroHomology.exists_extend
+# aspherical-j, 2026-12-16 20:24: Part J: a docstring names its condition
 GroupApproximation.Aspherical.SimplexDeform GroupApproximation.ZeroHomology.exists_retraction
-GroupApproximation.Aspherical.CubeSimplex GroupApproximation.ZeroHomology.exists_loopOf GroupApproximation.ZeroHomology.spheresContract GroupApproximation.ZeroHomology.loop_add
-GroupApproximation.Aspherical.HomotopyAddition GroupApproximation.ZeroHomology.alt_eq_zero GroupApproximation.ZeroHomology.homotopy_addition
 GroupApproximation.Aspherical.ZeroHomology GroupApproximation.ZeroHomology.subsingleton_homotopyGroup GroupApproximation.ZeroHomology.connectedSpace_and_subsingleton

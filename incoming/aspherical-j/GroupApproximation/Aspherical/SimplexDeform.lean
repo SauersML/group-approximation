@@ -24,7 +24,8 @@ def SpheresContract (x₀ : X) (k : ℕ) : Prop :=
       (∀ z t, 1 ≤ t → N (z, t) = x₀) ∧ ∀ z j t, z j = 0 → N (z, t) = x₀
 
 /-- Continue a homotopy after the time `T` for one unit of time, so that at the end the points on
-at most `n` vertices are at `x₀`.  On the boundary nothing moves any more. -/
+at most `n` vertices are at `x₀`.  The boundary points among them have to be there at the time `T`
+already (`hF`), because on the boundary nothing moves any more. -/
 theorem exists_finish (hk : n ≤ k ∨ SpheresContract x₀ k) (F : C(Simp k × ℝ, X)) (T : ℝ)
     (hF : ∀ (z : Simp k) (j : Fin (k + 1)), used z ≤ n → z j = 0 → F (z, T) = x₀) :
     ∃ H : C(Simp k × ℝ, X), (∀ z t, t ≤ T → H (z, t) = F (z, t)) ∧

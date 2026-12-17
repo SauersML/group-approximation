@@ -23,6 +23,8 @@ conjecture is false is in
   > say that `Liv^χ` is dominating if every dead vertex `v ∈ V(Γ)` is adjacent to some living
   > vertex `w ∈ V(Γ)`, i.e. a vertex `w` such that `χ(w) ≠ 0`.
   >
+  > [...]
+  >
   > Conjecture 1.1. Let `A_Γ` be an Artin group, then:
   > `Σ¹(A_Γ) = {[χ] ∈ S(A_Γ) | Liv^χ is connected and dominant}`.
 
