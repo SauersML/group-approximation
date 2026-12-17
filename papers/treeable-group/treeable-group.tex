@@ -17,7 +17,8 @@
 \title{A treeable group that is not strongly treeable}
 \author{}
 \date{\normalsize NOT PEER REVIEWED. Written by AI agents and read by other AI agents;\\
-no human expert has checked it, and it is not formalized.}
+no human expert has checked it. Theorem~\ref{thm:weak} and a part of Theorem~\ref{thm:hyp}\\
+are proved in Lean; Section~1 says which part.}
 \begin{document}
 \maketitle
 
@@ -101,6 +102,14 @@ Theorem~\ref{thm:hyp} needs these and the bound for amalgams (Proposition 4.1 th
 From Gaboriau \cite{G1} we use throughout: a treeing attains the cost (IV.1); a graph of finite cost that attains the cost is a
 treeing (I.11); a free group of rank $r$ has cost $r$ in all free actions; subrelations of treeable relations are treeable (IV.4); all
 treeings of free actions of one group have the same cost (VI.21).
+
+\medskip
+{\sloppy\noindent\textbf{What is proved in Lean.} Theorem~\ref{thm:weak}, for every countable group (\texttt{treeabilityGoesUp}). Of
+Theorem~\ref{thm:hyp} a version for a finitely presented group with torsion, of the form $A*_J(J\times C_M)$ as in Section~5: it has a treeable free
+action and its Bernoulli shift is not treeable (\texttt{treeableNotStronglyTreeable}); the geometric dimension is $1$ for one free action and larger than $1$ for the Bernoulli shift
+(\texttt{geometricDimensionDependsOnTheAction}). Nothing is assumed; what is needed of \cite{FP} is proved there as well. The dimension is defined
+there with subcomplexes of the universal complex; that every complex embeds in it \cite[Lemme 2.8]{G4} is not proved in Lean. Not in Lean either: the hyperbolic group,
+the value $2$, Theorem~\ref{thm:free} and Corollary~\ref{cor:weak}.\par}
 
 \medskip
 \noindent\textbf{The idea.} The group of \cite{FP} contains a free group $A$ and a subgroup $J$ of the same rank, such that in the
@@ -205,6 +214,8 @@ Now (a) and (b) are clear. Identify $P_k$ with $X$ by $\beta_{k,0}$, let $u_{k,i
 \end{proof}
 
 The induction in the next proof has the same pattern as \cite[Proposition 2.4]{FP}, where a height coordinate gives free actions of cost close to $1$.
+The idea is older: Poulin and Wr\'obel \cite[Theorem 3.4]{PW} use a free action that counts how far one has advanced, and leave out nearly all edges with one label, because a relation
+recovers them one after the other. They note that this gives no bound for the Bernoulli shift \cite[Remark 3.6]{PW}.
 Here the letters of level $0$ have measure exactly $1$, and so the graph has no cycles.
 
 \begin{proof}[Proof of Proposition~\ref{prop:good}]
@@ -368,6 +379,7 @@ Theorem~\ref{thm:weak} is false for actions that are not free: the trivial actio
 \bibitem[KM]{KM} O. Kharlampovich, A. Myasnikov, \emph{Hyperbolic groups and free constructions}, Trans. Amer. Math. Soc. 350 (1998), 571--613.
 \bibitem[L]{L} A. Lubotzky, \emph{Expander graphs in pure and applied mathematics}, arXiv:1105.2389.
 \bibitem[PSV]{PSV} S. Popa, D. Shlyakhtenko, S. Vaes, \emph{Classification of regular subalgebras of the hyperfinite {\rm II}$_1$ factor}, J. Math. Pures Appl. 140 (2020), 280--308, arXiv:1811.06929.
+\bibitem[PW]{PW} A. Poulin, K. Wr\'obel, \emph{Cost of one-relator groups}, arXiv:2606.23506.
 \bibitem[TD]{TD} R. Tucker-Drob, \emph{Shift-minimal groups, fixed price $1$, and the unique trace property}, arXiv:1211.6395.
 \end{thebibliography}
 \end{document}

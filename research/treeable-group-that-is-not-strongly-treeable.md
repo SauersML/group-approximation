@@ -80,7 +80,7 @@ The `101N` generators of `J` and `E` together are a graphing of `R_A` of cost `1
 
 **Corollary.** *`Γ` has a treeable free pmp action of cost `2 + (101N - 1)/M < 3`.*
 
-The induction on the level in the proof of Proposition 1 has the same pattern as [FP, Proposition 2.4], where a height coordinate gives free actions of cost close to 1. Here the letters of level 0 have measure exactly 1, and so the graphing has no cycles.
+The induction on the level in the proof of Proposition 1 has the same pattern as [FP, Proposition 2.4], where a height coordinate gives free actions of cost close to 1. The idea is older: A. Poulin and K. Wróbel (*Cost of one-relator groups*, arXiv:2606.23506, first version of 22 June 2026, Theorem 3.4) use a free action that counts how far one has advanced, and leave out nearly all edges with one label, because a relation recovers them one after the other. They note that this gives no bound for the Bernoulli shift (Remark 3.6), and they have no treeings there. Here the letters of level 0 have measure exactly 1, and so the graphing has no cycles.
 
 Proposition 1 says that `J` is a measure free factor of `A`. That amalgams over a measure free factor stay treeable is known: D. Gaboriau, math/0503181, Theorem 3.6, and in the form needed here J. Alonso, arXiv:1202.0571, Theorem 2.18. We give the argument for completeness, and to have the cost.
 
