@@ -75,6 +75,11 @@ Generations in place of labels with a cap, two parents in place of six factors, 
 Why none of the first three can be made smaller: `gem-one-parent-or-no-labels-is-not-enough`.
 
 ## Attempts
+- **Without the lemma that finitely many programs generate all copies.** Tempting: let `A` be any countable group of programs that is closed under copies. For a
+  family `X = X'` and a program `a` with `a^2 = 1` the estimate gives `|aX - X|^2 <= (1/2) max |bX - X|^2 + o(1)`, where `b` runs through the copies `a_i` and "`a` in all rooms at once". Repeat it
+  `m` times and use that no program moves a bounded list by more than 2: `X` becomes as quiet as we like for each fixed `a`. It breaks here: the averages `L_i` must then contain moves of depth
+  `m`, many times each, and for the deepest ones we know only the bound 2. So `L_i X` need not be close to `X`, and part 3 is lost. With finitely many generators the chain of
+  estimates closes, and this is what the lemma is for. What would revive it: averages `L_i` that make every family quieter and still move a fixed family `X = X'` by little.
 - **The same with one parent.** Fails, see the page just named.
 - **A proof of the lemma by counting generations of the whole family (without the draw).** Fails: with errors of weight `e` per step the weights
   `e(1-e)^j` of the generations are a fixed point. The two members must be compared at the same place, which is what `|(sigma u) v|^2` does.
