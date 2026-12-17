@@ -4,7 +4,7 @@
 
 **Can finite things imitate every group?**
 
-- **Is every countable group MF?** [No](research/finitely-presented-sofic-non-mf.md). [[Lean](Palomar/Challenge.lean)]
+- **Is every countable group MF?** (Dadarlat, 2020) [No](research/finitely-presented-sofic-non-mf.md). [[Lean](Palomar/Challenge.lean)]
 - **Is every surjunctive group sofic?** (Ceccherini-Silberstein and Coornaert, 2010) [No](research/surjunctive-nonsofic-group-exists.md). [[Lean](Palomar/SurjunctiveNonsoficChallenge.lean)]
 - **Can an infinite simple group with property (T) be sofic?** (Brown, 2001; Ozawa, 2003; Pestov, 2008) [Yes](GroupApproximation/Pestov91/WitnessAssembly.lean). [[Lean](Palomar/Pestov91Challenge.lean)]
 - **Does every group have a largest normal sofic subgroup?** (de la Harpe, in Pestov's survey, 2008) [No](research/no-sofic-radical-and-no-hyperlinear-radical.md).
@@ -85,18 +85,33 @@
 - **Is the Toeplitz algebra of the Dixmier–Douady module properly infinite?** (Blanchard, 2015) [Yes](palomar-packages/older/blanchard-toeplitz/README.md). [[Lean](Palomar/BlanchardToeplitzChallenge.lean)]
 - **Are rationally K-stable AH algebras K-stable?** (Vaidyanathan) [No](research/artifacts/stw59-rational-k-stability-torsion-euler-tower-2026-09-05.md).
 
-Many smaller questions, word for word, with the answers: [printed questions](notes/ga-printed-questions-2026-12-16.md).
-
 ## Lean
 
-| What | Where | How it is checked |
+**The folders**
+
+| Folder | What is in it |
+| --- | --- |
+| [`GroupApproximation/`](GroupApproximation) | The library: about 12,000 files, Lean 4.32.0 with Mathlib, no `sorry`, only Lean's three standard axioms |
+| [`Palomar/`](Palomar) | Main theorems in two files each: `*Challenge.lean` is the statement in plain Mathlib, `*Solution.lean` the proof from the library |
+| [`palomar-packages/`](palomar-packages) | One small project per solved problem, Lean 4.37.0, builds by itself, for the [Palomar registry](https://palomar-registry.org) |
+| [`incoming/`](incoming) | New proofs that are being built; they move into the library when they are green |
+| [`scripts/`](scripts), [`tools/`](tools) | Builds and checks: axioms, statements against the papers, a [second kernel](.github/workflows/independent-kernel.yml) |
+
+**Inside the library**
+
+| Area | Folders | Contents |
 | --- | --- | --- |
-| Library | [`GroupApproximation/`](GroupApproximation) | Lean 4.32.0, Mathlib 4.32.0. No `sorry`, no axioms beyond Lean's three standard ones, warnings are errors |
-| Last complete check | tag [`verified`](https://github.com/SauersML/group-approximation/tree/verified) | The whole library in one run (23 August 2026). Newer files are checked in runs of their own |
-| Work in progress | [`incoming/`](incoming) | Each folder is built on its own; it moves into the library when it is green and the statement has been read |
-| Statements to read | [`Palomar/`](Palomar) | `*Challenge.lean` states a theorem using only Mathlib, `*Solution.lean` proves it, Comparator checks that both say the same |
-| Single packages | [`palomar-packages/`](palomar-packages) | One question, one theorem, one small project each, for the [Palomar registry](https://palomar-registry.org). Most use Lean 4.37.0 |
-| Second kernel | [`independent-kernel.yml`](.github/workflows/independent-kernel.yml) | A kernel written independently of Lean's checks selected theorems again |
+| Finite models of groups | [`Sofic`](GroupApproximation/Sofic), [`KunThom`](GroupApproximation/KunThom), [`Kun`](GroupApproximation/Kun), [`Criterion`](GroupApproximation/Criterion), [`Stability`](GroupApproximation/Stability), [`SurjunctiveNonsofic`](GroupApproximation/SurjunctiveNonsofic) | Sofic, hyperlinear and MF groups, what keeps these properties, groups without them, stability |
+| Property (T) | [`Kazhdan`](GroupApproximation/Kazhdan), [`PropertyT`](GroupApproximation/PropertyT), [`PropertyTT`](GroupApproximation/PropertyTT), [`Pestov91`](GroupApproximation/Pestov91) | Fixed points, spectral criteria, a simple sofic group with (T) |
+| Thompson's and Brin's groups | [`TwoTapes`](GroupApproximation/TwoTapes), [`BrinKazhdan`](GroupApproximation/BrinKazhdan), [`ThompsonOre`](GroupApproximation/ThompsonOre), [`ClassTransposition`](GroupApproximation/ClassTransposition) | 2V has no finite models, nV and property (T), equations in the group ring of F, Kohl's groups |
+| Embedding theorems | [`Higman`](GroupApproximation/Higman), [`BooneHigman`](GroupApproximation/BooneHigman), [`BooneHigmanLinear`](GroupApproximation/BooneHigmanLinear), [`Steinberg`](GroupApproximation/Steinberg) | Higman's embedding theorem, the Boone–Higman conjecture for linear and metabelian groups |
+| Infinite groups | [`GGT`](GroupApproximation/GGT), [`Algebra`](GroupApproximation/Algebra), [`GroupTheory`](GroupApproximation/GroupTheory), [`Contracting`](GroupApproximation/Contracting), [`BieriCentre`](GroupApproximation/BieriCentre), [`QITimesZ`](GroupApproximation/QITimesZ), [`Sigma1`](GroupApproximation/Sigma1) | Van Kampen diagrams, hyperbolic groups, small cancellation, normal forms, HNN extensions, self-similar groups, finiteness properties |
+| Topology | [`CharClass`](GroupApproximation/CharClass), [`AlgTop`](GroupApproximation/AlgTop), [`Aspherical`](GroupApproximation/Aspherical), [`HopfDegreeOne`](GroupApproximation/HopfDegreeOne), [`HomotopyDomination`](GroupApproximation/HomotopyDomination), [`LochNess`](GroupApproximation/LochNess) | Singular homology, vector bundles, Chern classes, maps of degree one, homotopy domination, mapping class groups |
+| Operator algebras | [`Analysis`](GroupApproximation/Analysis), [`KOne`](GroupApproximation/KOne), [`KTheory`](GroupApproximation/KTheory), [`Leavitt`](GroupApproximation/Leavitt), [`GraphCStar`](GroupApproximation/GraphCStar), [`STW`](GroupApproximation/STW), [`Toeplitz`](GroupApproximation/Toeplitz) | C\*-algebras, traces, K-theory, graph algebras, answers to the 99 problems |
+| Dynamics | [`Dye`](GroupApproximation/Dye), [`JewettKrieger`](GroupApproximation/JewettKrieger), [`MeasureFreeFactor`](GroupApproximation/MeasureFreeFactor), [`MultipleAverages`](GroupApproximation/MultipleAverages), [`CoInduction`](GroupApproximation/CoInduction), [`NaiveEntropy`](GroupApproximation/NaiveEntropy) | Measure-preserving actions, orbit equivalence, ergodic averages, entropy |
+| Probability | [`RandomWalk`](GroupApproximation/RandomWalk), [`KassabovPak`](GroupApproximation/KassabovPak), [`HalfEigenvalue`](GroupApproximation/HalfEigenvalue), [`MixingDiameter`](GroupApproximation/MixingDiameter), [`Percolation`](GroupApproximation/Percolation), [`Ising`](GroupApproximation/Ising) | Random walks on groups, spectra of Cayley graphs, mixing times, percolation |
+| Decidability | [`Computability`](GroupApproximation/Computability), [`EffectiveDynamics`](GroupApproximation/EffectiveDynamics), [`FiniteShadows`](GroupApproximation/FiniteShadows) | Word problems, how hard properties of groups are to decide |
+| Our papers | [`Manuscript`](GroupApproximation/Manuscript) | The papers on MF groups, sentence by sentence |
 
 To build the library: `lake exe cache get`, then `lake build GroupApproximation`.
 
