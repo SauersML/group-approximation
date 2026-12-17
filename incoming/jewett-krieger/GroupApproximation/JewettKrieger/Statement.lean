@@ -31,7 +31,7 @@ We found no earlier answer. No human expert has reviewed this.
 This file contains the definitions and the statements only.
 -/
 
-open MeasureTheory Filter Topology
+open MeasureTheory Filter Topology TopologicalSpace
 open scoped Pointwise symmDiff
 
 namespace JewettKrieger
