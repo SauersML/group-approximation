@@ -31,6 +31,7 @@ What the Lean theorem does not say:
 |---|---|
 | A simply connected space without homology in positive degrees has trivial homotopy groups | `ZeroHomology.lean` |
 | Higher homotopy groups of a space and of a covering; a space with a contractible covering is aspherical | `HigherHomotopy.lean` |
+| Every subgroup of the fundamental group of a path connected, locally path connected and semilocally simply connected space belongs to a covering space; the lifting criterion | `CoverOfSubgroup.lean` |
 | Maps from a closed neighbourhood retract to a weakly contractible space extend; the same over a covering | `Extension.lean` |
 | The loops of a union of open sets are products of loops in the pieces | `VanKampen.lean` |
 | Compact sets in a sphere, or in circle times sphere, with an acyclic and simply connected complement; no duality is used | `SphereComplement.lean`, `CircleComplement.lean` |

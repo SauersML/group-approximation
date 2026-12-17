@@ -372,6 +372,7 @@ in `LICENSE`.
 | Rigidity | `PropertyT/`, `Kazhdan/`, `PropertyTT/` | Fixed-point methods, relative property (T), spectral and Hodge certificates, and property (TT)/T |
 | Analysis | `Analysis/`, `KOne/`, `Leavitt/`, `Steinberg/` | Matrix estimates, projections, traces, C*-algebras, K-theory, and noncommutative rings |
 | Other group constructions | `Kun/`, `KunThom/`, `Quantum/`, `Monsters/`, `TwoTapes/` | Graph, permutation, quantum, and embedding constructions; Brin's group 2V |
+| Topology | `Aspherical/`, `ManifoldDegree/`, `HopfDegreeOne/` | [The covering space of every subgroup of the fundamental group](GroupApproximation/Aspherical/CoverOfSubgroup.lean) (for path connected, locally path connected and semilocally simply connected spaces), aspherical spaces, reflections, top homology and maps of degree one of closed manifolds |
 | Public and checked interfaces | `Endpoint/`, `Meta/`, `Computability/`, `Manuscript/` | Stable exports, certificate replay, computability wrappers, statement matching, and axiom audits |
 
 
