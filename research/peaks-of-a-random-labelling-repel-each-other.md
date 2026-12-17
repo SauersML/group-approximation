@@ -30,7 +30,7 @@ q = c n/log log n if D = 2 and q = c n/log n if D >= 3:
 2. given exactly k peaks, the probability that some two of them are at distance
    <= c q/log n is at most e^{-q/3}.
 
-For the square and `k = 2` this is Theorem 1.1 of Shmalo's paper (there with `p_2/p_1 >= exp(c n/log log n)` for the probabilities of two peaks and of one). For the torus that paper states the distance `c n/(log n)^2`. By our reading its Lemmas 2.1 to 3.3 hold on every finite connected graph, so they also give `c n/(log n)^2` for boxes in dimension 3 and more and for a fixed number of peaks, although this is not written there. The `log log n` for the torus and for three or more peaks in the plane comes out of the counting proof; this is a remark, not a new idea.
+For the square and `k = 2` this is Theorem 1.1 of Shmalo's paper (there with `p_2/p_1 >= exp(c n/log log n)` for the probabilities of two peaks and of one). For the torus that paper states the distance `c n/(log n)^2`. Its last remark says that its lemmas hold on every finite connected graph. By our reading they therefore also give `c n/(log n)^2` for boxes in dimension 3 and more and for a fixed number of peaks, although this is not written there. The `log log n` for the torus and for three or more peaks in the plane comes out of the counting proof; this is a remark, not a new idea.
 
 ## What it does not say
 

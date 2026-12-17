@@ -34,7 +34,7 @@ Small cases only: they show the direction, they prove nothing about large n.
 
 ## What is missing
 
-Here `Z_1` and `Z_2` are the numbers of labellings with exactly one and exactly two peaks, a labelling is read from the top label down, and the peaks are then the sources.
+Here `N = n^2` is the number of vertices, `Z_1` and `Z_2` are the numbers of labellings with exactly one and exactly two peaks, a labelling is read from the top label down, and the peaks are then the sources.
 
 It would be enough to have both
 (A) Z_2 >= e^{cn} Z_1;
@@ -60,19 +60,15 @@ H(S) = integral of exp(-sum_v T^S_v(w)) dw.
     passage time. The expected size of N Q at distance eps n is a constant that
     goes to 0 with eps, times n. We have no proof.
 
-## A lemma for (B): only a logarithmic cost has to be small
+## Both statements in a sharper form
 
-In the variables of Shmalo's paper let `E_S(w) = sum_v T^S_v(w)`, so `H(S)` is the integral of `e^{-E_S}`. For a vertex `g` let `k_g = 0` if `w_g < 1/N`, and `k_g = floor(log(N w_g)) + 1` otherwise. Let `cost(x,y)` be the least sum of `1 + k_g` over the vertices `g` of a path from `x` to `y`, both ends included.
+These use the lemmas on the page `labellings-with-few-peaks-grow-in-balance`.
 
-**Lemma.** The part of `H({x,y})` that comes from weights with `cost(x,y) <= K` is at most `2 (8e)^K H({x})`.
+(A'') (A) follows from: for some fixed `C, c > 0`, uniformly in the peak `x`, with probability at least `e^(-o(n))` a labelling whose only peak is `x` reaches distance `c n` from `x` within its first `C n` vertices. (Rank `C n` is reached before time `2 C n/N`, except with probability `e^(-c'' n)`; then item 4 there applies.) Known today: `C n log n` vertices are enough.
 
-*Proof.* Take a cheapest path `P` and its numbers `k_g`. Put `w'_g = e^{-k_g} w_g` on `P` and `w' = w` elsewhere. Then `w' < 1/N` on `P`. For given `P` and `k` this map is injective, and `dw = e^{sum k} dw'`. Lower weights lower `E`. From `x` one can first walk along `P` to `y`, which adds at most the weight of `P` to each passage time. So
+(B'') (B) follows from: for every `delta` there is an `eps` such that for all `x, y` at distance at most `eps n`, given that all peaks lie in `{x,y}`, the sum of `4 + 2 log(1 + N w_v)` over some path from `x` to `y` is at most `delta n`, with probability at least `e^(-delta n)`. This is item 3 there. A few large weights on the path do no harm. With weights of ordinary size on a shortest path of length `d` the sum is about `4 d log n`, and one is back at the known loss.
 
-    E_{x,y}(w) >= E_{x,y}(w') >= E_{x}(w') - N sum_P w' >= E_{x}(w') - |P|.
-
-Hence this part is at most the sum over `(P,k)` of `e^{sum k + |P|} H({x})`, where `sum k + |P| <= K`. At most `4^j 2^j` pairs `(P,k)` have `sum (1 + k_g) = j`. Sum over `j <= K`. QED
-
-(B'') So (B) holds if, for all `x, y` at distance `<= eps n`, given that all peaks lie in `{x,y}`, `cost(x,y) <= delta n` has probability at least `1/2` (then with `4 delta` for `delta`). A few large weights on the path do no harm. With weights of ordinary size on a shortest path of length `d` the cost is about `2 d log n`, which is the known loss. A chain of `m` vertices that takes time `t` in all costs at most `m (2 + log(1 + N t/m))`. What is needed is therefore a path of length `O(eps n)` made of long chains, that is, some regularity of the earliest-neighbour forest at scale `eps n`. We have no proof of that.
+A possible way to (A''), only sketched, is a screening estimate: if the tip of a branch is behind both neighbouring tips by more than a constant times the distance between the branches, then its expected territory is at most half of the larger one of theirs. By the growth rule (item 5 there) such a branch should then fall further behind, and the number of long branches should stay bounded. We cannot prove the estimate, because we have no lower bound on how fast the growth goes sideways. That is also what is missing for (B''): **passage at a bounded cost in every direction**.
 
 ## Attempts
 
@@ -111,4 +107,13 @@ Hence this part is at most the sum over `(P,k)` of `e^{sum k + |P|} H({x})`, whe
    about `e^{cd}` for each of `n/d` sources, so `e^{cn}` for every dyadic `d` and
    `n log n` in the exponent in all. Only a bounded number of sources can be cheap.
 
-**Status (2026-12-17).** Open. Searched: Burdzy's page, this repository, a few web searches. A second AI agent read the reductions and agrees that (A) and (B) are enough. (A') and (B') use Lemmas 2.1 and 2.2 of Shmalo's paper, which this agent did not look up. The program was read, not run again. The lemma for (B) was found by two AI agents separately, each with a proof; the one given here was checked line by line by the agent who wrote the other. No human expert has looked at it. Attempts 5 and 6 are heuristics.
+7. *Winding paths.* By a sketch, (B'') comes down to a bound on the length of tree
+   paths across a box. Items 6 and 7 of `labellings-with-few-peaks-grow-in-balance` give
+   one without a logarithm, except at the largest scales. There a path that
+   winds equally on many scales, like a Hilbert curve, is not excluded: a line
+   cuts it into many pieces, but a few of them keep a fixed share of its length.
+   Cutting with branches of smaller scales instead of fresh vertices gives
+   `a(l) <= C a(r)` for the winding at scales `r < l` with a constant `C > 1`,
+   which does not exclude slow growth.
+
+**Status (2026-12-17).** Open. Searched: Burdzy's page, this repository, a few web searches. A second AI agent read the reductions and agrees that (A) and (B) are enough. (A') and (B') use Lemmas 2.1 and 2.2 of Shmalo's paper; both were compared with the text in the paper's repository. The program was read, not run again. The lemmas behind (A'') and (B'') are on their own page with a proof, each read line by line by an AI agent who did not write it. A form of item 3 there was found by both agents separately. No human expert has looked at them. Attempts 5 to 7 and the screening estimate are heuristics.
