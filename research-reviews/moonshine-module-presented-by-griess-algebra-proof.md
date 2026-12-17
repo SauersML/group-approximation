@@ -45,4 +45,4 @@ present text were suggested there: relation 3 for one frame only, the choice of 
 - "What stays open": a remark was added that relation 3 cannot be left out for all axes. It is drawn from Roitman's Theorem 6.1. The reviewer read this remark later the same day, together with the sentence that relations 1 and 2 alone do not give 0, and found both right, given that theorem, whose proof was not read.
   The other added credits were not part of that reading.
 
-Statement, consequence and proof page are unchanged. The claim page now has sha256 880ff603d1c8fdc2bdb67b5a93661fbf626c596da66e3fc2768dfbe59dac48eb.
+Statement, consequence and proof page are unchanged. The claim page now has sha256 197e2620836eca390cc16f4495c301936cbf17d1c4be1eba192615dcb93c30e3.
