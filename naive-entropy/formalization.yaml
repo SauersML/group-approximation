@@ -23,7 +23,6 @@ project:
     pointed out the case of amenable groups. We found no earlier answer for measure naive entropy. AI
     agents, directed by Sauers, found the argument and wrote the Lean proof and all text, this abstract
     included. No human expert has reviewed this work.
-  # People only. Never list an AI model, agent or tool in these two fields.
   authors: [Sauers]
   responsible_maintainers: [SauersML]
   license: Apache-2.0
