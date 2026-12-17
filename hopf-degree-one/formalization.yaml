@@ -3,8 +3,8 @@ version: "v0.4"
 
 project:
   name: >-
-    A self-map of degree one of a closed manifold that is not a homotopy equivalence (Hopf's question,
-    Problem 5.26 of Kirby's list)
+    A self-map of degree one that is not injective on the fundamental group (Hopf's question,
+    Problem 5.26 (A) of Kirby's list)
   description: >-
     R. Kirby's list of problems in low-dimensional topology (1995) asks, with Hopf's name, whether every
     self-map of degree one or minus one of a closed orientable manifold is a homotopy equivalence.
@@ -15,8 +15,7 @@ project:
     manifold M and a map from M to M that is the identity on the top homology group and not injective on
     the fundamental group. The proof assumes no published theorem. A second compared theorem says that
     the question as printed has the answer no, which was Henriksson's result. A third one is the general
-    step, also due to Henriksson, here with a formal proof: a finite connected
-    simplicial complex X with v vertices and a self-map r that has a right inverse up to homotopy sit,
+    step, also due to Henriksson, here with a formal proof: a finite connected simplicial complex X with v vertices and a self-map r that has a right inverse up to homotopy sit,
     in every dimension from 2v + 2 on, inside a closed manifold with a self-map of degree one or minus
     one that is r on X. A fourth one gives a finite connected simplicial complex that dominates itself
     by a map that is not injective on the fundamental group. Idea: there is a nontrivial finitely
@@ -38,7 +37,7 @@ classification:
   msc2020: ["57N65", "55M25", "57R19", "20F05", "55P15"]
 
 sources:
-  - title: A self-map of degree one that is not a homotopy equivalence
+  - title: A self-map of degree one that is not injective on the fundamental group
     type: original-proof
     relationship: other
     contributors:
@@ -413,20 +412,20 @@ review:
 alignment:
   namespace: DegreeOneSelfMap
   statements:
-    - source: R. Kirby (ed.), Problems in low-dimensional topology (1995), Problem 5.26, page 277
-      lean: DegreeOneSelfMap.not_kirbyProblem526
-      module: DegreeOneSelfMap.Challenge
-      status: "proved"
-      note: >-
-        KirbyProblem526 is the printed question for closed connected orientable topological manifolds. The
-        answer was first given by A. Henriksson (26 November 2026).
-    - source: The same problem, part (A)
+    - source: R. Kirby (ed.), Problems in low-dimensional topology (1995), Problem 5.26, page 277, part (A)
       lean: DegreeOneSelfMap.smoothDegreeOneAnswer
       module: DegreeOneSelfMap.Challenge
       status: "proved"
       note: >-
         Smooth manifolds in every dimension from 10 on, and a map of degree one that is not
         injective on the fundamental group.
+    - source: The same problem as printed
+      lean: DegreeOneSelfMap.not_kirbyProblem526
+      module: DegreeOneSelfMap.Challenge
+      status: "proved"
+      note: >-
+        KirbyProblem526 is the printed question for closed connected orientable topological manifolds. The
+        answer was first given by A. Henriksson (26 November 2026).
     - source: D. Kołodziejczyk, arXiv:1411.1032, first question of the introduction
       lean: DegreeOneSelfMap.exists_selfDomination
       module: DegreeOneSelfMap.Challenge

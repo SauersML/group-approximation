@@ -1,22 +1,24 @@
-# Hopf's question on maps of degree one: the answer is no
+# A self-map of degree one that is not injective on the fundamental group
 
-**The question.** Map a closed manifold to itself so that, counted with signs, almost every point is hit exactly once. Must the
-map be a homotopy equivalence? R. Kirby's *Problems in low-dimensional topology* (1995) prints this as Problem 5.26, with Hopf's
-name:
+**The question.** Map a closed manifold to itself so that, counted with signs, almost every point is hit exactly once. On the
+fundamental group such a map is always onto. Must it be injective there? J.-C. Hausmann writes in 1987 that this question "was
+raised by H. Hopf around 1931". It is part (A) of Problem 5.26 in R. Kirby's *Problems in low-dimensional topology* (1995), which is
+printed there with Hopf's name:
 
 > "Given a closed, orientable Mᵐ, is every map f : M → M of degree ±1 a homotopy equivalence?"
 
-Such a map is always onto on the fundamental group. So the list asks two things, after J.-C. Hausmann: (A) is it injective there,
-and (B) if so, is it an isomorphism on homology with coefficients in the group ring? Hausmann writes in 1987 that (A) "was raised by
-H. Hopf around 1931".
+The list splits the problem, after Hausmann: (A) is `f` injective on the fundamental group, and (B) if so, is it an isomorphism on
+homology with coefficients in the group ring?
 
-**The answer.** No, to both. The first answer to the printed question that we know is A. Henriksson's, through (B): the preprints of
-[26 November](https://doi.org/10.5281/zenodo.24571309) and [11 December 2026](https://doi.org/10.5281/zenodo.25106089) have, in every dimension
-from 10 on, self-maps of degree one that are isomorphisms on the fundamental group and not homotopy equivalences. A note written by
-an AI system and submitted by D. M. Hamdy on 6 December 2026 ([aiXiv:2612.02318](https://aixiv.online/abs/2612.02318)) has one in
-dimension 22. Henriksson writes that the example "leaves open the separate question whether a self-map of degree +1 can fail to be
-injective on the fundamental group". This package answers that question, (A): in every dimension from 10 on there is a closed smooth
-manifold with a self-map of degree one that forgets a part of the fundamental group. We found no earlier answer to (A).
+**The answer to (A).** No. In every dimension from 10 on there is a closed smooth manifold with a self-map of degree one that forgets
+a part of the fundamental group. We found no earlier answer to (A).
+
+**The printed question was answered before us.** The first answer that we know is A. Henriksson's, through (B): the preprints of
+[26 November](https://doi.org/10.5281/zenodo.24571309) and [11 December 2026](https://doi.org/10.5281/zenodo.25106089) have, in every
+dimension from 10 on, self-maps of degree one that are isomorphisms on the fundamental group and not homotopy equivalences. A note
+written by an AI system and submitted by D. M. Hamdy on 6 December 2026 ([aiXiv:2612.02318](https://aixiv.online/abs/2612.02318))
+has one in dimension 22. Henriksson writes that the example "leaves open the separate question whether a self-map of degree +1 can
+fail to be injective on the fundamental group". This is the question answered here.
 
 **Why it is interesting.** If `M` maps to `N` with degree one, then `M` is at least as complicated as `N`: its fundamental group
 and its homology map onto those of `N`. So the question asks whether a closed manifold can be more complicated than itself. It
@@ -31,11 +33,12 @@ Nothing is assumed: no published theorem stands as a hypothesis.
    equivalence.
 2. **`not_kirbyProblem526`.** The question as printed, for topological manifolds and degree `±1`, has the answer no. Henriksson had
    this answer before us; here it follows from theorem 1.
-3. **`exists_manifold_of_selfDomination`.** The step from complexes to manifolds. It is Henriksson's (26 November 2026,
-   Proposition 3), by the same construction and in more dimensions: from `2d + 2` on, where `d` is the dimension of the complex. Here
-   it is proved in Lean, in this form. Let `X` be a finite connected simplicial complex with `v` vertices, and let `r, s : X → X` be maps such that `r ∘ s` is homotopic to the identity. Then in
-   every dimension from `2v + 2` on there is a closed smooth manifold `M` that contains `X` as a retract up to homotopy, with a
-   self-map of degree `±1` that is `r` on `X`. Whatever `r` forgets, this map forgets too.
+3. **`exists_manifold_of_selfDomination`.** The step from complexes to manifolds. It is Henriksson's (26 November 2026, Proposition
+   3), by the same construction and in more dimensions: from `2d + 2` on, where `d` is the dimension of the complex. Here it is
+   proved in Lean, in this form. Let `X` be a finite connected simplicial complex with `v` vertices, and let `r, s : X → X` be maps
+   such that `r ∘ s` is homotopic to the identity. Then in every dimension from `2v + 2` on there is a closed smooth manifold `M`
+   that contains `X` as a retract up to homotopy, with a self-map of degree `±1` that is `r` on `X`. Whatever `r` forgets, this map
+   forgets too.
 4. **`exists_selfDomination`.** There are a finite connected simplicial complex `X` and maps `r, s : X → X` such that `r ∘ s` is
    homotopic to the identity, but `r` is not injective on the fundamental group. This is a step of the proof that is of use by
    itself.
@@ -65,19 +68,14 @@ small copy by a formula in twice the dimension, as in the second move.
 
 ## What others can use
 
-- **`exists_degreeOne_of_selfDomination`.** By theorem 3, a finite complex with a self-map that has a right inverse up to homotopy
-  but is not a homotopy equivalence gives closed manifolds with self-maps of degree one that are not homotopy equivalences.
-- **`Domain.exists_manifold_of_selfDomination`.** The same for a compact domain in `ℝᵐ`, in every dimension from `2m` on.
 - **`exists_domain_of_presentation`.** The complex of every finite presentation, with any number of generators and relators, is
   homotopy equivalent to a compact domain in `ℝ⁵`.
 - **`nonempty_homotopyEquiv_of_maps`.** Take two finite families of closed convex sets with the same index set. If there are maps
   in both directions, continuous or not, that respect the pieces, then the two unions are homotopy equivalent.
-- **`tietzeEquivalence`.** Two finite presentations of the same group give homotopy equivalent complexes, once spheres are added
-  to both; the numbers of spheres are explicit.
 - **`exists_smooth_structure_of_shift`.** Let `Φ` be a continuous function on `ℝⁿ⁺¹` such that `|Φ| ≤ b` on a compact set only.
   If `Φ` grows there with speed one along a Lipschitz field of directions, then the zero set of `Φ` is a smooth manifold. `Φ` needs
   no derivative.
-- **`exists_group_iso_square`.** A nontrivial finitely presented group isomorphic to its own square.
+- **`exists_group_iso_square`.** There is a nontrivial finitely presented group isomorphic to its own square.
 
 Also included, for Mathlib's singular homology: homotopy invariance, the Mayer-Vietoris sequence and the homology of spheres.
 
@@ -113,11 +111,11 @@ That the answer is no follows from OpenAI's [*A Counterexample to Kaplansky's Di
 (23 September 2026, Theorem 1.1), by an argument of Henriksson (26 November 2026, Proposition 2), which is not formalized here.
 aiXiv:2612.02318, Proposition 5, has another example. Here the map moreover is not injective on the fundamental group.
 
-Sketch of Henriksson's argument for the prime 2: the paper of OpenAI gives a finitely presented group `G`, a finite field `F` of characteristic 2 and `u`, `v` in `F[G]` with `uv = 1`
-and `vu ≠ 1`. Read them as `k × k` matrices over `F₂[G]`, and lift these to `ℤ/4[G]` so that still `uv = 1`. Let `P` be the 3-sphere
-with a 4-cell attached by degree 2; up to homotopy its self-maps are `ℤ/4`. So the matrices give self-maps of the wedge of `k` copies
-of `P` and a finite 2-complex with group `G`. The map of `u` has the map of `v` as a right inverse, but it is not injective on `H₃` of
-the universal cover.
+Sketch of Henriksson's argument for the prime 2: the paper of OpenAI gives a finitely presented group `G`, a finite field `F` of
+characteristic 2 and `u`, `v` in `F[G]` with `uv = 1` and `vu ≠ 1`. Read them as `k × k` matrices over `F₂[G]`, and lift these to
+`ℤ/4[G]` so that still `uv = 1`. Let `P` be the 3-sphere with a 4-cell attached by degree 2; up to homotopy its self-maps are `ℤ/4`.
+So the matrices give self-maps of the wedge of `k` copies of `P` and a finite 2-complex with group `G`. The map of `u` has the map
+of `v` as a right inverse, but it is not injective on `H₃` of the universal cover.
 
 **On the group.** Finitely generated groups with `G ≅ G × G` are due to J. M. Tyrer Jones (1974) and D. Meier (1982). According to a
 review, R. Hirshon announced in 1986 a finitely presented group that is a proper direct factor of itself. Whether a nontrivial
