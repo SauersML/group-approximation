@@ -1,0 +1,159 @@
+import GroupApproximation.SemiSimplicial.Defs
+import GroupApproximation.StrictCat.Acyclic
+import GroupApproximation.StrictCat.CatMathlib
+import GroupApproximation.StrictCat.EM
+import GroupApproximation.StrictCat.Maps
+import GroupApproximation.StrictCat.Orientals
+import Mathlib.CategoryTheory.Localization.LocalizerMorphism
+
+set_option autoImplicit false
+
+/-!
+# The nerve of a strict category without identities, and what is to be shown about it
+
+Definitions only; nothing is proved here.
+
+* `streetNerve`: the functor `C ↦ Hom(O_n, C)`, where `O_n` are R. Street's orientals.
+* `NerveIsNotAnEquivalence`: the nerve takes fibrant categories to Kan complexes and trivial
+  fibrations to trivial fibrations, but the functor that it induces between the two localizations
+  at the trivial fibrations is not an equivalence.
+* `StrictCup`: a strict functor that represents the cup product of two classes of degree 3.
+* `Diagram`, `Diagram.Represents`, `Diagram.CupZero`: finite diagrams of pasting shapes over a
+  category, and classes on the nerve of the partially ordered set of such a diagram.
+
+S. Henry states the general Simpson conjecture for positive polygraphs (arXiv:1807.02627, Conjecture
+6.4.1). In the introduction, 1.0.1, it is described as "essentially" the statement that the model
+category of non-unital infinity-categories is Quillen equivalent to that of spaces. With theorems
+printed there, among them Theorem 6.2.5, Conjecture 6.4.1 would make the functor above an
+equivalence. Those theorems are not proved here. That the localization of the fibrant objects at the
+trivial fibrations is the homotopy category is Henry's description after 6.1.8.
+-/
+
+open CategoryTheory Opposite
+
+namespace Simpson
+
+/-! ## The nerve -/
+
+/-- The Street nerve: `n ↦ Hom(O_n, C)`. -/
+def streetNerve : NUCat.{0} ⥤ SSSet :=
+  yoneda ⋙ (Functor.whiskeringLeft _ _ _).obj orientals.op
+
+/-- The nerve as a functor between the fibrant objects, compatible with trivial fibrations. -/
+def nerve (hK : ∀ C : NUCat.{0}, NUCat.Fibrant C → SSSet.Kan (streetNerve.obj C))
+    (hT : ∀ (C D : NUCat.{0}) (p : C ⟶ D), NUCat.TrivFib p → SSSet.TrivFib (streetNerve.map p)) :
+    LocalizerMorphism NUCat.trivFib.{0} SSSet.trivFib where
+  functor := SSSet.Kan.lift (NUCat.fibrant.ι ⋙ streetNerve) fun C => hK _ C.property
+  map _ _ p hp := hT _ _ p.hom hp
+
+/-- The nerve is well defined on the localizations of the fibrant objects at the trivial fibrations,
+and it is not an equivalence between them. -/
+def NerveIsNotAnEquivalence : Prop :=
+  ∃ hK hT, ¬ (nerve hK hT).IsLocalizedEquivalence
+
+/-! ## Strict cup products -/
+
+section Faces
+
+variable {E : NUCat.{0}}
+
+/-- The face of `s` that is given by an order embedding of the vertices. -/
+def faceOf {m n : ℕ} (f : Fin (m + 1) ↪o Fin (n + 1)) (s : oriental n ⟶ E) : oriental m ⟶ E :=
+  orientalMap f ≫ s
+
+/-- The face opposite to the vertex `i`. -/
+def faceAt {n : ℕ} (i : Fin (n + 2)) (s : oriental (n + 1) ⟶ E) : oriental n ⟶ E :=
+  faceOf (Fin.succAboveOrderEmb i) s
+
+/-- The face on the first four of seven vertices. -/
+def front (s : oriental 6 ⟶ E) : oriental 3 ⟶ E := faceOf (Fin.castLEOrderEmb (by omega)) s
+
+/-- The face on the last four of seven vertices. -/
+def back (s : oriental 6 ⟶ E) : oriental 3 ⟶ E := faceOf (Fin.natAddOrderEmb 3) s
+
+end Faces
+
+/-- What the conjecture would give: a strict cocycle `q` which is, up to the coboundary of `w`, the
+cup product of the two classes of degree 3 in `p`. -/
+structure StrictCup where
+  E : NUCat.{0}
+  p : E ⟶ EM (ZMod 2 × ZMod 2) 3
+  p_triv : NUCat.TrivFib p
+  q : E ⟶ EM (ZMod 2) 6
+  w : (oriental 5 ⟶ E) → ZMod 2
+  hw : ∀ s : oriental 6 ⟶ E,
+    EM.val (q.toFun (s.toFun (top 6))) =
+      (EM.val (p.toFun ((front s).toFun (top 3)))).1 *
+        (EM.val (p.toFun ((back s).toFun (top 3)))).2 + ∑ i : Fin 7, w (faceAt i s)
+
+/-! ## Finite diagrams of pasting shapes -/
+
+/-- A finite poset of acyclic (in particular non-empty) pasting shapes of dimension at most 5, with
+functors to `E`. The functors between the shapes are given by chain maps; they need not be
+inclusions, but may take a cell to a composite. -/
+structure Diagram (E : NUCat.{0}) where
+  P : Type
+  [fin : Fintype P]
+  [ord : PartialOrder P]
+  shape : P → DirCx
+  good : ∀ p, (shape p).Good
+  acyclic : ∀ p, (shape p).Acyclic
+  low : ∀ p b, (shape p).dim b ≤ 5
+  incl : ∀ {p r : P}, p ≤ r → DirCx.ChMap (shape p) (shape r)
+  incl_comp : ∀ {p r s : P} (h : p ≤ r) (k : r ≤ s), (incl h).trans (incl k) = incl (h.trans k)
+  map : ∀ p, (shape p).nu (good p) ⟶ E
+  incl_map : ∀ {p r : P} (h : p ≤ r), (incl h).functor (good p) (good r) ≫ map r = map p
+
+attribute [instance] Diagram.fin Diagram.ord
+
+namespace Diagram
+
+variable {E : NUCat.{0}} (D : Diagram E)
+
+/-- `x` is a cochain of degree `n` on the nerve of the poset that represents the same class as the
+cocycle `z` on the shapes: their difference is the coboundary of `u` in the total complex. A chain
+is a strictly increasing `t : Fin (k + 1) → P`; `u k t p b` matters only for `p = t 0`. -/
+structure Represents (n : ℕ) (z : ∀ p, (D.shape p).B → ZMod 2)
+    (x : ∀ k, (Fin (k + 1) → D.P) → ZMod 2)
+    (u : ∀ k, (Fin (k + 1) → D.P) → ∀ p, (D.shape p).B → ZMod 2) : Prop where
+  zero : ∀ (t : Fin 1 → D.P) (b : (D.shape (t 0)).B), (D.shape (t 0)).dim b = n →
+    z (t 0) b + (if (D.shape (t 0)).dim b = 0 then x 0 t else 0) =
+      ∑ a, ((D.shape (t 0)).d b a : ZMod 2) * u 0 t (t 0) a
+  succ : ∀ (k : ℕ) (t : Fin (k + 2) → D.P) (ht : StrictMono t) (b : (D.shape (t 0)).B),
+    k + 1 + (D.shape (t 0)).dim b = n →
+    (if (D.shape (t 0)).dim b = 0 then x (k + 1) t else 0) =
+      ∑ a, ((D.shape (t 0)).d b a : ZMod 2) * u (k + 1) t (t 0) a +
+      ∑ i : Fin (k + 1), u k (t ∘ i.succ.succAbove) (t 0) b +
+      ∑ a, ((D.incl (ht.monotone (Fin.zero_le 1))).c b a : ZMod 2) * u k (t ∘ Fin.succ) (t 1) a
+
+/-- The cup product of `x` and `y` is a coboundary on the nerve of the poset. -/
+def CupZero (x y : ∀ k, (Fin (k + 1) → D.P) → ZMod 2) : Prop :=
+  ∃ w : (Fin 6 → D.P) → ZMod 2, ∀ t : Fin 7 → D.P, StrictMono t →
+    x 3 (fun i => t (Fin.castLE (by omega) i)) * y 3 (fun i => t (Fin.natAdd 3 i)) =
+      ∑ i : Fin 7, w (t ∘ i.succAbove)
+
+end Diagram
+
+namespace StrictCup
+
+variable (S : StrictCup) (D : Diagram S.E)
+
+/-- The first strict class on the shapes of a diagram; zero outside dimension 3. -/
+def fst (p : D.P) (b : (D.shape p).B) : ZMod 2 :=
+  if (D.shape p).dim b = 3 then
+    (EM.val (S.p.toFun ((D.map p).toFun (DirCx.atom (D.good p) b)))).1 else 0
+
+/-- The second strict class on the shapes of a diagram; zero outside dimension 3. -/
+def snd (p : D.P) (b : (D.shape p).B) : ZMod 2 :=
+  if (D.shape p).dim b = 3 then
+    (EM.val (S.p.toFun ((D.map p).toFun (DirCx.atom (D.good p) b)))).2 else 0
+
+end StrictCup
+
+/-- To be shown: on every finite diagram the cup product of the two classes vanishes, because the
+strict cocycle `q` does. -/
+def Transfer : Prop :=
+  ∀ (S : StrictCup) (D : Diagram S.E) (x y : ∀ k, (Fin (k + 1) → D.P) → ZMod 2),
+    (∃ u, D.Represents 3 (S.fst D) x u) → (∃ u, D.Represents 3 (S.snd D) y u) → D.CupZero x y
+
+end Simpson
