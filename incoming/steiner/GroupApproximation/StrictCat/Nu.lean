@@ -1,4 +1,4 @@
-import GroupApproximation.StrictCat.Cat
+import GroupApproximation.StrictCat.CatMathlib
 import GroupApproximation.Steiner.Atoms
 import Mathlib.Data.Finset.Max
 import Mathlib.Tactic.Positivity
@@ -17,8 +17,6 @@ sections 2 and 3. The condition on dimensions is axiom A.5 of S. Henry, arXiv:17
   (`IsAtom.eq_atom`), and if every basis element has such an arrow, the basis is unital
   (`IsAtom.unital`). For the simplex and for joins this is the way to the atoms.
 -/
-
-open CategoryTheory
 
 namespace Simpson
 

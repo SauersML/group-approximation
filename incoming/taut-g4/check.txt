@@ -1,0 +1,2 @@
+# taut-g4, 2026-12-17T21:00Z: The isometry group of the quaternionic hyperbolic space is taut, and all groups measure equivalent to a lattice, from Theorem 2
+GroupApproximation.Taut.Couplings.Isom GroupApproximation.Taut.Couplings.isTaut_isom GroupApproximation.Taut.Couplings.isTaut_of_theoremTwo GroupApproximation.Taut.Couplings.rigidity_of_theoremTwo GroupApproximation.Taut.Couplings.rigidity_self_of_theoremTwo

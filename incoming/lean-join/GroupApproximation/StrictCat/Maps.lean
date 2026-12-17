@@ -1,3 +1,4 @@
+import GroupApproximation.StrictCat.CatMathlib
 import GroupApproximation.StrictCat.Nu
 
 set_option autoImplicit false
@@ -138,9 +139,8 @@ theorem push_hasDim {n : ℕ} {x : K.Cell} (h : K.cat.HasDim n x) : L.cat.HasDim
   have hd := g.dim_eq a b hb
   refine hasDim_iff.2 ⟨fun e b' hb' => g.pushX_zero fun a' ha' => h₀ e a' (by omega), b,
     by omega, fun hz => ?_⟩
-  have hz' := (Finset.sum_eq_zero_iff_of_nonneg fun _ _ => Nat.zero_le _).1 hz a
-    (Finset.mem_univ a)
-  exact (Nat.mul_ne_zero hx hb) hz'
+  have hz₁ : ∑ a', x.x false a' * g.c a' b = 0 := hz
+  exact Nat.mul_ne_zero hx hb (Finset.sum_eq_zero_iff.1 hz₁ a (Finset.mem_univ a))
 
 /-- The functor of a chain map. -/
 def functor (hK : K.Good) (hL : L.Good) : K.nu hK ⟶ L.nu hL :=
@@ -173,6 +173,7 @@ def trans (h : ChMap L M) : ChMap K M where
     rw [Finset.sum_comm]
     exact Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => (mul_assoc _ _ _).symm
   aug a ha := by
+    change ∑ c, ∑ b, g.c a b * h.c b c = 1
     rw [Finset.sum_comm]
     refine (Finset.sum_congr rfl fun b _ => ?_).trans (g.aug a ha)
     rw [← Finset.mul_sum]
@@ -183,9 +184,8 @@ def trans (h : ChMap L M) : ChMap K M where
     obtain ⟨b, hb⟩ := g.pos a
     obtain ⟨c, hc⟩ := h.pos b
     refine ⟨c, fun hz => ?_⟩
-    have hz' := (Finset.sum_eq_zero_iff_of_nonneg fun _ _ => Nat.zero_le _).1 hz b
-      (Finset.mem_univ b)
-    exact (Nat.mul_ne_zero hb hc) hz'
+    have hz₁ : ∑ b', g.c a b' * h.c b' c = 0 := hz
+    exact Nat.mul_ne_zero hb hc (Finset.sum_eq_zero_iff.1 hz₁ b (Finset.mem_univ b))
 
 theorem push_trans (h : ChMap L M) (x : K.Cell) : (g.trans h).push x = h.push (g.push x) := by
   refine cell_eq fun e c => ?_
@@ -258,6 +258,8 @@ def toCh : ChMap K L where
     have hab : i.toFun a = b := Classical.byContradiction fun h' => h (if_neg h')
     rw [← hab, i.dim_eq]
   comm a b := by
+    change ∑ e, ((if i.toFun a = e then 1 else 0 : ℕ) : ℤ) * L.d e b =
+      ∑ e, K.d a e * ((if i.toFun e = b then 1 else 0 : ℕ) : ℤ)
     have h₁ : ∑ e, ((if i.toFun a = e then 1 else 0 : ℕ) : ℤ) * L.d e b = L.d (i.toFun a) b := by
       rw [Finset.sum_eq_single (i.toFun a)]
       · rw [if_pos rfl, Nat.cast_one, one_mul]
@@ -276,11 +278,16 @@ def toCh : ChMap K L where
       refine (Finset.sum_eq_zero fun e _ => ?_).symm
       rw [if_neg fun h => hb ⟨e, h⟩, Nat.cast_zero, mul_zero]
   aug a _ := by
+    change ∑ b, (if i.toFun a = b then 1 else 0) = 1
     rw [Finset.sum_eq_single (i.toFun a)]
     · exact if_pos rfl
     · exact fun e _ he => if_neg fun h => he h.symm
     · exact fun h => absurd (Finset.mem_univ _) h
-  pos a := ⟨i.toFun a, by rw [if_pos rfl]; exact one_ne_zero⟩
+  pos a := by
+    refine ⟨i.toFun a, ?_⟩
+    change (if i.toFun a = i.toFun a then 1 else 0) ≠ 0
+    rw [if_pos rfl]
+    exact one_ne_zero
 
 /-- An arrow of `νK`, seen in `νL`. -/
 def push (x : K.Cell) : L.Cell := i.toCh.push x

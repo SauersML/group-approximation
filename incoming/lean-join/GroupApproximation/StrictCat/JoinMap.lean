@@ -18,6 +18,7 @@ third complex, and so can the functor.
 * `DirCx.joinInl_joinMap`, `DirCx.joinInr_joinMap`: it is `g` on the first part and the identity on
   the second.
 * `DirCx.joinRight_joinMap`: it is natural in the second part.
+* `DirCx.joinMap_atom`: the top part of the image of an atom.
 -/
 
 open CategoryTheory
@@ -29,11 +30,6 @@ namespace DirCx
 variable {K L M N : DirCx}
 
 /-! ## Every functor comes from a chain map -/
-
-theorem exists_hasDim (x : K.Cell) : ∃ n, K.cat.HasDim n x := by
-  classical
-  have h : ∃ n, K.cat.src n x = x := (K.cat.exists_dim x).imp fun _ h => h.1
-  exact ⟨Nat.find h, Nat.find_spec h, fun _ hm => Nat.find_min h hm⟩
 
 theorem hasDim_le {n j : ℕ} {x : K.Cell} (h : K.cat.HasDim n x)
     (hj : ∀ e a, j < K.dim a → x.x e a = 0) : n ≤ j := by
@@ -101,8 +97,8 @@ theorem val_top {j : ℕ} {x : K.Cell} (hx : K.cat.Gen (atom hK) x) :
     obtain ⟨hc, rfl⟩ := h
     have hc₁ : x.cut true n = y.cut false n := hc
     have hj₁ : ∀ e a, j < K.dim a → (x.comp n y hc₁).x e a = 0 := hj
-    obtain ⟨p, hp⟩ := exists_hasDim x
-    obtain ⟨q, hq⟩ := exists_hasDim y
+    obtain ⟨p, hp⟩ := InfCat.exists_hasDim (C := K.cat) x
+    obtain ⟨q, hq⟩ := InfCat.exists_hasDim (C := K.cat) y
     have hpq := hasDim_le (comp_dim hc₁ hp hq) hj₁
     have hx := ihx (fun e a ha => (hasDim_iff.1 hp).1 e a (by omega))
     have hy := ihy (fun e a ha => (hasDim_iff.1 hq).1 e a (by omega))
@@ -379,7 +375,8 @@ def join (M : DirCx) : ChMap (K.join M) (L.join M) where
         (by simp only [jd_empty_left, mul_zero])
       refine Eq.trans (Finset.sum_congr rfl fun q _ => ?_)
         (h₂.trans ((g.jc_comm p.1 (none, none)).trans ?_))
-      · by_cases hq : g.jc p.1 q.1 = 0
+      · change (g.jc p.1 q.1 : ℤ) = (g.jc p.1 q.1 : ℤ) * L.jd M q.1 (none, none)
+        by_cases hq : g.jc p.1 q.1 = 0
         · rw [hq, Nat.cast_zero, zero_mul]
         · obtain ⟨h₃, h₄⟩ := g.jc_ne hq
           have h₅ : L.odim q.1.1 + M.odim q.1.2 = 1 := by
@@ -621,6 +618,19 @@ theorem joinRight_joinMap (i : Incl M N) (g : K.nu hK ⟶ L.nu hL) (hM : M.Good)
     (join_good hL hM) (join_good hL hN)
   rw [joinRight_ch] at h₁
   exact h₁.symm.trans h₂
+
+/-- The top part of the image of the atom of `c ⋆ m` is the top part of the image of the atom of
+`c`, joined with `m`. -/
+theorem joinMap_atom (g : K.nu hK ⟶ L.nu hL) (hM : M.Good) (p : (K.join M).B) (r : (L.join M).B)
+    (h : (L.join M).dim r = (K.join M).dim p) (e : Bool) :
+    (val (joinMap g hM) (atom (join_good hK hM) p)).x e r = (ofHom g).jc p.1 r.1 := by
+  have h₁ : mat (joinMap g hM) p r = (ofHom g).jc p.1 r.1 :=
+    congrFun (congrFun (congrArg ChMap.c (ofHom_functor (hK := join_good hK hM)
+      (hL := join_good hL hM) ((ofHom g).join M))) p) r
+  rw [mat, if_pos h] at h₁
+  cases e
+  · exact (Cell.flat _ (hasDim_iff.1 (val_hasDim (joinMap g hM) p)).1 h).symm.trans h₁
+  · exact h₁
 
 end JoinMap
 

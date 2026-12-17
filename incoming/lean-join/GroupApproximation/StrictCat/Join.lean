@@ -261,7 +261,6 @@ theorem tsum_right (f : X → ℤ) (g : Y → ℤ) (a : X) (b : Y) (F : X × Y �
   refine Eq.trans (Finset.sum_congr rfl fun q _ => ?_) h
   rw [if_congr (eq_comm (a := q.2)) rfl rfl, if_congr (eq_comm (a := q.1)) rfl rfl]
 
-omit [Fintype X] [Fintype Y] [DecidableEq X] [DecidableEq Y] in
 theorem cast_ite_sub (c : Prop) [Decidable c] (m n : ℕ) :
     ((if c then m else 0 : ℕ) : ℤ) - ((if c then n else 0 : ℕ) : ℤ) =
       if c then (m : ℤ) - n else 0 := by
@@ -399,16 +398,15 @@ theorem jd_empty_right {p : Option K.B × Option L.B} (h : K.odim p.1 + L.odim p
       change (if some b = none then K.od none none else 0) +
         (if (none : Option K.B) = none then K.sg none * L.od (some b) none else 0) = 1
       have hs : K.sg none = 1 := rfl
-      rw [if_neg (Option.some_ne_none b), if_pos rfl, od_some_none, if_pos (by omega), hs]
-      rfl
+      rw [if_neg (Option.some_ne_none b), if_pos rfl, od_some_none, if_pos (by omega), hs, mul_one,
+        zero_add]
   | some a =>
     cases b with
     | none =>
       have ha : K.dim a + 1 + 0 = 1 := h
       change (if (none : Option L.B) = none then K.od (some a) none else 0) +
         (if some a = none then K.sg (some a) * L.od none none else 0) = 1
-      rw [if_neg (Option.some_ne_none a), if_pos rfl, od_some_none, if_pos (by omega)]
-      rfl
+      rw [if_neg (Option.some_ne_none a), if_pos rfl, od_some_none, if_pos (by omega), add_zero]
     | some b =>
       have hab : K.dim a + 1 + (L.dim b + 1) = 1 := h
       omega
@@ -503,7 +501,8 @@ def join (K L : DirCx) : DirCx where
     have h₁ : ∑ q : {p : Option K.B × Option L.B // p ≠ (none, none)}, K.jd L p.1 q.1 = 0 := by
       refine Eq.trans (Finset.sum_congr rfl fun q _ => ?_)
         ((sum_ne (fun q => K.jd L p.1 q * K.jd L q (none, none)) ?_).trans (jd_jd p.1 (none, none)))
-      · by_cases hq : K.odim q.1.1 + L.odim q.1.2 = 1
+      · change K.jd L p.1 q.1 = K.jd L p.1 q.1 * K.jd L q.1 (none, none)
+        by_cases hq : K.odim q.1.1 + L.odim q.1.2 = 1
         · rw [jd_empty_right hq, mul_one]
         · rw [jd_eq_zero (p := p.1) (r := q.1) (by omega), zero_mul]
       · simp only [jd_empty_left, mul_zero]
@@ -589,7 +588,9 @@ def twCell {p : Option K.B × Option L.B} (hp : p ≠ (none, none)) (hy : K.OAto
       refine Eq.trans (Finset.sum_congr rfl fun q _ => ?_)
         ((sum_ne (fun q => (tw y z e q : ℤ) * K.jd L q (none, none)) ?_).trans
           ((tw_bdry hy.bdry hz.bdry e (none, none)).trans ?_))
-      · have hq := odim_pos q.2
+      · change ((if K.odim q.1.1 + L.odim q.1.2 - 1 = 0 then tw y z e q.1 else 0 : ℕ) : ℤ) =
+          (tw y z e q.1 : ℤ) * K.jd L q.1 (none, none)
+        have hq := odim_pos q.2
         by_cases h : K.odim q.1.1 + L.odim q.1.2 = 1
         · rw [if_pos (by omega), jd_empty_right h, mul_one]
         · have h₀ : K.odim (none : Option K.B) + L.odim (none : Option L.B) + 1 = 1 := rfl
@@ -599,8 +600,9 @@ def twCell {p : Option K.B × Option L.B} (hp : p ≠ (none, none)) (hy : K.OAto
       · rw [tw_empty hp hy hz, tw_empty hp hy hz]
         rfl
     rw [← Nat.cast_sum] at h₁
-    refine (Finset.sum_filter _ _).trans ?_
-    exact_mod_cast h₁
+    refine (Finset.sum_filter _ _).trans (Nat.cast_injective (R := ℤ) ?_)
+    rw [Nat.cast_one]
+    exact h₁
   bdry e r := by
     refine (sum_ne (fun q => (tw y z e q : ℤ) * K.jd L q r.1) ?_).trans
       (tw_bdry hy.bdry hz.bdry e r.1)
@@ -620,7 +622,8 @@ theorem twCell_isAtom (p : (K.join L).B) (hy : K.OAtom y p.1.1) (hz : L.OAtom z 
     have hq := odim_pos q.2
     change y e q.1.1 * z (xor e (K.fl q.1.1)) q.1.2 = _
     by_cases hqp : q = p
-    · rw [if_pos hqp, hqp, hy.top _ _ rfl, hz.top _ _ rfl, if_pos rfl, if_pos rfl]
+    · rw [if_pos hqp, hqp, hy.top _ _ rfl, hz.top _ _ rfl, if_pos rfl, if_pos rfl,
+        mul_one]
     · rw [if_neg hqp]
       rcases Nat.lt_trichotomy (K.odim q.1.1) (K.odim p.1.1) with h₁ | h₁ | h₁
       · rw [hz.above _ _ (show L.odim p.1.2 < L.odim q.1.2 by omega), mul_zero]
@@ -667,9 +670,7 @@ theorem join_good {K L : DirCx} (hK : K.Good) (hL : L.Good) : (K.join L).Good wh
     rcases Nat.lt_or_ge (K.odim a) 2 with ha | ha
     · rcases Nat.lt_or_ge (L.odim b) 2 with hb | hb
       · cases e
-        · have hf : K.fl a = true := by
-            rw [fl, show K.odim a = 1 by omega]
-            rfl
+        · have hf : K.fl a = true := decide_eq_true (Nat.odd_iff.2 (by omega))
           refine ⟨⟨(a, none), fun h₁ => ?_⟩, jbd_right (e := false) (a := a) (b' := none) ?_⟩
           · have h₂ : a = none := congrArg Prod.fst h₁
             have h₃ : K.odim a = 0 := by rw [h₂]; rfl

@@ -13,7 +13,8 @@ equivalent to `Γ`.
 
 Two statements are hypotheses here, because they are proved in other parts: Theorem 2 on the ergodic
 couplings of `Γ` with itself, and the theorem of U. Bader, A. Furman and R. Sauer (arXiv:1006.5193,
-Theorem 2.1) that this is enough, `Couplings.RigidityStatement`.
+Theorem 2.1) that this is enough, `Couplings.RigidityStatement`. `Couplings/Isom.lean` puts in the
+proof of the second.
 -/
 
 set_option autoImplicit false

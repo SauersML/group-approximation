@@ -1,4 +1,5 @@
 import GroupApproximation.Steiner.Lift
+import GroupApproximation.StrictCat.CatMathlib
 import GroupApproximation.StrictCat.Nu
 
 /-!
@@ -169,7 +170,7 @@ theorem cover_graph (hK : K.Good) {γ : K.B → D.carrier}
     rcases Nat.lt_or_ge n (K.dim b) with hn | hn
     · exact hs b n hn
     · have h1 : (K.cat.prod D.str).src n (graph hK γ b) = graph hK γ b :=
-        Prod.ext ((isAtom_atom hK b).hasDim.src_eq hn) ((hγ b).src_eq hn)
+        Prod.ext ((isAtom_atom hK b).hasDim.src_ge hn) ((hγ b).src_ge hn)
       rw [h1]
       exact .gen b
   gen_tgt n _ hx := by
@@ -177,14 +178,14 @@ theorem cover_graph (hK : K.Good) {γ : K.B → D.carrier}
     rcases Nat.lt_or_ge n (K.dim b) with hn | hn
     · exact ht b n hn
     · have h1 : (K.cat.prod D.str).tgt n (graph hK γ b) = graph hK γ b :=
-        Prod.ext ((isAtom_atom hK b).hasDim.tgt_eq hn) ((hγ b).tgt_eq hn)
+        Prod.ext ((isAtom_atom hK b).hasDim.tgt_ge hn) ((hγ b).tgt_ge hn)
       rw [h1]
       exact .gen b
   ident n p hp h0 := by
     obtain ⟨m, h1, h2⟩ := exists_dim_of_gen hK hγ hp
     have h3 : p.1.cut false n = p.1 := cut_eq_self_iff.2 h0
     have hm : m ≤ n := h1.le_of_src_eq h3
-    exact ⟨Prod.ext (h1.src_eq hm) (h2.src_eq hm), Prod.ext (h1.tgt_eq hm) (h2.tgt_eq hm)⟩
+    exact ⟨Prod.ext (h1.src_ge hm) (h2.src_ge hm), Prod.ext (h1.tgt_ge hm) (h2.tgt_ge hm)⟩
 
 /-- **`νK` is free on its atoms.** Arrows `γ b` of dimension `dim b` in a category without
 identities, whose ends are built from the other `γ` in the way in which the ends of the atoms are
