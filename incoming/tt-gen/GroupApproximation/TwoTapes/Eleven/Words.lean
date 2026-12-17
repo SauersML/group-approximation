@@ -22,7 +22,11 @@ eleven moves is `PaperGroup e`, which is `hotelGroup words e`.  The rest of the 
 | `x` | switches the lamp `*000…` | `x_spec` |
 
 Here `β(k, l) = -1 - e(k, l)`.  Every bijection from the pairs of integers `k, l ≥ 0` to the negative integers has this
-form, for one bijection `e : ℕ × ℕ ≃ ℕ`.
+form, for one bijection `e : ℕ × ℕ ≃ ℕ`.  (The text uses the letter `e` for the program `f' f`, which is something else.)
+
+A program `b` is given by `b.perm`, how it rearranges the lamps, and by `b.sgn`, which is `-1` at the lamps that count.
+`move_apply` in `Lamps/Signed.lean` says what the move `move b` does with a state: the lit lamps are carried along by
+`b.perm`, and each lit lamp multiplies the sign of the state by its `b.sgn`.
 -/
 
 namespace GroupApproximation.TwoTapes.Eleven

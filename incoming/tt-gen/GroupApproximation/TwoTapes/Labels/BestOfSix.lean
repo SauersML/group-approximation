@@ -374,7 +374,8 @@ theorem top_le (hd : 0 < d) (hM : 128000 * (d : ℝ) ^ 2 ≤ 2 ^ M) {l : ι → 
     ∑ c : Four M, (if c.2.2 = Fin.last M then (1 : ℝ) else 0) * quad l Y c ≤ 1 / 1000 := by
   have h1 : ∑ c : Four M, (if c.2.2 = Fin.last M then (1 : ℝ) else 0) * quad l Y c
       = ∑ j, (if l j = Fin.last M then (1 : ℝ) else 0) * msq (Y j) := by
-    rw [← sum_rows l Y fun c => if c.2.2 = Fin.last M then (1 : ℝ) else 0, sum_rows_cube]
+    refine (sum_rows l Y fun c => if c.2.2 = Fin.last M then (1 : ℝ) else 0).symm.trans
+      ((sum_rows_cube l Y fun c => if c.2.2 = Fin.last M then (1 : ℝ) else 0).trans ?_)
     refine Finset.sum_congr rfl fun j _ => ?_
     show ∑ p, (if l j = Fin.last M then (1 : ℝ) else 0) * msq (cube Y p * Y j) = _
     rw [← Finset.mul_sum, sum_msq_full (full_cube hY).1]

@@ -279,12 +279,12 @@ theorem duelC_swap {s : UMat d} (hs : s * s = 1) (Q P : Fin (M + 1) → Matrix (
 def duelL (s : UMat d) : (Fin (M + 1) → Matrix (Vx d) (Vx d) ℂ) →ₗ[ℝ] (Fin (M + 1) → Matrix (Vx d) (Vx d) ℂ) →ₗ[ℝ] ℝ :=
   LinearMap.mk₂ ℝ (duelC s)
     (fun Q Q' P => by
-      simp only [duelC, Pi.add_apply, map_add, Matrix.mul_add, mul_add, Finset.sum_add_distrib])
+      simp only [duelC, Pi.add_apply, map_add, mul_add, Finset.sum_add_distrib])
     (fun c Q P => by
       simp only [duelC, Pi.smul_apply, map_smul, Matrix.mul_smul, smul_eq_mul, Finset.mul_sum]
       exact Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => by ring)
     (fun Q P P' => by
-      simp only [duelC, Pi.add_apply, map_add, Matrix.mul_add, Matrix.add_mul, mul_add, Finset.sum_add_distrib])
+      simp only [duelC, Pi.add_apply, map_add, Matrix.add_mul, mul_add, Finset.sum_add_distrib])
     (fun c Q P => by
       simp only [duelC, Pi.smul_apply, map_smul, Matrix.mul_smul, Matrix.smul_mul, smul_eq_mul, Finset.mul_sum]
       exact Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => by ring)
