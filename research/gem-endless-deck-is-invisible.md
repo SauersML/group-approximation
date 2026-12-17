@@ -8,7 +8,7 @@ distinct_from:
   gem-empty-hotel-all-or-nothing: "The same kind of dichotomy for one finitely generated group, where a quotient of the infinite dihedral group may survive. Here nothing survives."
   gem-all-imitations-die-when-two-do: "That route puts two bad groups into a simple group obtained from an embedding theorem. Here the common group is Sym(N)."
 ---
-**Not reviewed.** The proof is below. It is short and elementary. The input is that some countable group is not MF, not hyperlinear and not sofic.
+**Status.** Proved, see the route `gem-endless-deck-is-invisible-proof`. Another AI agent of the project has read the proof line by line and found no gap. No human expert has read it, and it is not in Lean. The input is that some countable group is not MF, not hyperlinear and not sofic. The section "Attempts" was not checked.
 
 ## Words
 A *world* is a group `K` with a distance `D` that does not change when both elements are multiplied by the same third one, on the left or on the right. An *imitation* of a group `G` is a sequence of maps
@@ -25,6 +25,8 @@ Let `Sym(N)` be the group of all permutations of a countable infinite set.
 2. Every imitation of `Sym(N)` by permutations of finite sets, or by unitary matrices of finite size, with the normalized Hilbert-Schmidt distance or with the operator norm, is trivial.
 
 In words: finite decks and finite matrices see nothing at all of the shuffles of an endless deck.
+
+We do not show that the two cases of 1 exclude each other. `Sym(N)` is not countable and an imitation is a sequence of maps, so even if every countable group can be imitated, it is not clear that `Sym(N)` has an imitation that sees something.
 
 ## Proof
 **Lemma.** *Let `M` be a normal subgroup of `Sym(N)` that contains an element `g` which moves infinitely many points. Then `M = Sym(N)`.*
@@ -48,11 +50,11 @@ moves every point. An imitation of `Sym(N)` is also one of `H`, so it does not s
 
 **2.** There is a countable group that is not MF, not hyperlinear and not sofic, for example the one of `hotel-with-eleven-moves-has-no-matrix-imitation`. For each of the three kinds of world this implies that it cannot be imitated in the sense above:
 if every `h_i != 1` of a countable group `h_1, h_2, ...` were seen by some imitation, take block sums (disjoint unions of decks) of the first `m` of these imitations, each at a late term at which it sees its `h_i`, in which the `i`-th one is repeated so often that it has about the
-share `2^(-i)` of the total size. With `m -> infinity` slowly this is one imitation that sees all `h_i`. For the operator norm the shares do not matter. So the second case of 1 holds. []
+share `2^(-i)` of the total size. With `m -> infinity` slowly this is one imitation that sees all `h_i`. For the operator norm the shares do not matter. (Some definitions ask that all `g != 1` stay away from `1` by one common amount. For decks and for the Hilbert-Schmidt distance this is no restriction, by the usual passage to tensor powers.) So the second case of 1 holds. []
 
 ## What it is for
 - *The theorem of a short paper can be about a group that everybody knows.* The hotel is then a tool in the proof. Inside `Sym(N)` one need not check that moves of the hotel lie in a certain finitely generated group.
-- *One group for all questions.* Whether every countable group is sofic, hyperlinear, MF, linear sofic or weakly sofic is in each case a question about imitations of `Sym(N)`. In particular `non-weakly-sofic-group-exists` holds if and only if
+- *One group for all questions.* Whether every countable group is sofic, hyperlinear, MF, linear sofic or weakly sofic is in each case a question about imitations of countable subgroups of `Sym(N)`, since every countable group is one of them. In particular `non-weakly-sofic-group-exists` holds if and only if
   some countable subgroup of `Sym(N)` has an element other than `1` that no imitation of this subgroup by finite groups with bi-invariant distances sees; and then all such imitations of `Sym(N)` are trivial.
 
 ## Attempts
