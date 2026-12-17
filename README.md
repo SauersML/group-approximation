@@ -23,6 +23,7 @@ AI agents, directed by Sauers, wrote the proofs and texts. No human expert has r
 | [`brin-nv-kazhdan`](brin-nv-kazhdan/README.md) | Brin's groups nV have Kazhdan's property (T) for every n ≥ 2 |
 | [`burton-kechris-3-24`](burton-kechris-3-24/README.md) | A co-induced action need not weakly contain the action it comes from |
 | [`cayley-graph-eigenvalue-one-half`](cayley-graph-eigenvalue-one-half/README.md) | One half is an eigenvalue of a Cayley graph |
+| [`cayley-plane-determinant`](cayley-plane-determinant/README.md) | A determinant inequality for the Cayley hyperbolic plane (in work) |
 | [`computable-finite-quotients`](computable-finite-quotients/README.md) | Finite quotients that no program can compute, in a product of two free groups |
 | [`contracting-conjugacy-problem`](contracting-conjugacy-problem/README.md) | A contracting group with unsolvable conjugacy problem |
 | [`contracting-group`](contracting-group/README.md) | A contracting group that is not amenable |
