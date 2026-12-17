@@ -209,6 +209,11 @@ theorem isSymm_gens (hq : 0 < q) : IsSymm (gens q) := by
     · rw [inv_eq_of_mul_eq_one_right (turn_mul_turn sb_mul_sb (opp q))]
       exact hs
 
+/-- **The degree of every vertex is `4`**, however the finite set of neighbours is given. -/
+theorem degree_graph (hq : 0 < q) (x : Conf q) (i : Fintype ((graph q).neighborSet x)) :
+    @SimpleGraph.degree (Conf q) (graph q) x i = 4 :=
+  (@IsSymm.degree_eq _ _ _ (isSymm_gens hq) x i).trans (card_gens hq)
+
 /-! ### The walk -/
 
 variable [NeZero q]

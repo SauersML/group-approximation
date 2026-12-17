@@ -147,8 +147,7 @@ theorem sum_stationary_event_le {η : ℝ} (hη : 0 < η) :
   classical
   have hq : 0 < q := NeZero.pos q
   have hp : ∀ c, stationary (graph q) c = 1 / (Fintype.card (Conf q) : ℝ) :=
-    stationary_eq (by norm_num : 0 < 4) fun x =>
-      ((isSymm_gens hq).degree_eq x).trans (card_gens hq)
+    stationary_eq (by norm_num : 0 < 4) fun x => degree_graph hq x _
   have h1 : ∀ g : ZMod (4 * q) → P3, ∑ z : ZMod (4 * q),
       1 / (Fintype.card (Conf q) : ℝ) * ind (event q (2 * q * η)) ⟨g, z⟩ =
         if 2 * q * η ≤ total g then wt (fun _ => unif) g else 0 := fun g => by
@@ -256,7 +255,8 @@ theorem cayleyGraphsExceed : CayleyGraphsExceed := by
   haveI : NeZero q := ⟨hq0.ne'⟩
   obtain ⟨h1, h2⟩ := connected_and_diam_graph_le hq0
   refine ⟨Conf q, Conf.instGroup, Conf.instFintype, (gens q : Set (Conf q)), h1,
-    fun x => ((isSymm_gens hq0).degree_eq x).trans (card_gens hq0), ?_⟩
+    fun x => degree_graph hq0 x _, ?_⟩
+  change c * ((graph q).diam : ℝ) ^ 2 < (mixingTime (graph q) : ℝ)
   have h3 : ((q ^ 2 * (k + 1) : ℕ) : ℝ) < mixingTime (graph q) :=
     Nat.cast_lt.mpr (lt_mixingTime hq.ge)
   have h4 : ((graph q).diam : ℝ) ≤ ((7 * (4 * q) : ℕ) : ℝ) := Nat.cast_le.mpr h2
@@ -283,7 +283,7 @@ theorem not_questionHasPositiveAnswer : ¬QuestionHasPositiveAnswer := by
   rintro ⟨c, hc⟩
   obtain ⟨Γ, iG, iF, S, h1, h2, h3⟩ := cayleyGraphsExceed (c * 4)
   haveI : Nontrivial Γ := by
-    have h4 := (by norm_num : 0 < 4).trans_eq (h2.degree_eq 1).symm
+    have h4 := (by norm_num : 0 < 4).trans_eq (h2 1).symm
     rw [SimpleGraph.degree_pos_iff_exists_adj] at h4
     obtain ⟨y, hy⟩ := h4
     exact ⟨1, y, hy.ne⟩
