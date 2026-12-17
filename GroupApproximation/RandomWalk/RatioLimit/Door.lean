@@ -26,9 +26,9 @@ Only partial sums `f_M(z) = ∑_{n ≤ M} f n * z ^ n` are used.
 * If the partial sums of `P` are bounded at `z > 0`, then `α i * z * U_i(z) ≤ 1` for the factor whose
   series diverges beyond `1`. The balance of the weights then gives the same for the other factor
   (`TwoDoors.bounds`). So the set `Z` of these `z` is bounded and contains its supremum `R`.
-* If the door of the other factor is used in at least three tenths of all cases from some time on, then
+* If the door of the other factor has a share of at least `θ` in all cases from some time on, then
   the partial sums of `P` are bounded at some `x > R` too, because the series of the other factor
-  grows with slope at most `1 / 4` near `1` (`TwoDoors.extend`). This is a contradiction.
+  grows with slope at most `5 / 6 * θ` near `1` (`TwoDoors.extend`). This is a contradiction.
 -/
 
 open Finset
@@ -416,13 +416,14 @@ theorem TwoDoors.bounds (D : TwoDoors p α B u H) (i : Bool) (hsum : ∀ j, Summ
   have h8 := mul_lt_mul_of_pos_left h (by linarith : (0 : ℝ) < ∑' k, B (!i) k)
   linarith
 
-/-- If door `j` is used in at least three tenths of all cases from time `N` on, and the series of the
-factor `j` has a small derivative near `1`, then the return series converges beyond `R`. -/
-theorem TwoDoors.extend (D : TwoDoors p α B u H) (j : Bool) {R c σ : ℝ} {N : ℕ} (hR : 0 < R)
+/-- If door `j` has a share of at least `θ` in all cases from time `N` on, and the series of the
+factor `j` has a derivative of at most `5 / 6 * θ` near `1`, then the return series converges
+beyond `R`. -/
+theorem TwoDoors.extend (D : TwoDoors p α B u H) (j : Bool) {R c σ θ : ℝ} {N : ℕ} (hR : 0 < R)
     (hc : ∀ M, partialEval p M R ≤ c) (hy : ∀ M, α j * R * partialEval (u j) M R ≤ 1)
-    (hσ : 0 < σ) (hs : Summable fun k : ℕ => (k : ℝ) * B j k * (1 + σ) ^ k)
-    (hs' : ∑' k : ℕ, (k : ℝ) * B j k * (1 + σ) ^ k ≤ 1 / 4)
-    (hN : ∀ n, N ≤ n → 3 / 10 * p (n + 1) ≤ α j * H j 1 n) :
+    (hθ : 0 < θ) (hσ : 0 < σ) (hs : Summable fun k : ℕ => (k : ℝ) * B j k * (1 + σ) ^ k)
+    (hs' : ∑' k : ℕ, (k : ℝ) * B j k * (1 + σ) ^ k ≤ 5 / 6 * θ)
+    (hN : ∀ n, N ≤ n → θ * p (n + 1) ≤ α j * H j 1 n) :
     ∃ x, R < x ∧ ∃ c, ∀ M, partialEval p M x ≤ c := by
   have hu := D.u_nonneg j
   have hα := D.α_pos j
@@ -495,8 +496,8 @@ theorem TwoDoors.extend (D : TwoDoors p α B u H) (j : Bool) {R c σ : ℝ} {N :
       obtain ⟨a1, a2⟩ := D.H_le j hR.le hx.le M M le_rfl 1
       obtain ⟨_, c2⟩ := pair_mul hR.le (sub_nonneg.2 hx.le) (partialEval_nonneg hH M hR.le)
         (partialEval_sub_nonneg hH M hR.le hx.le) le_rfl le_rfl a1 a2
-      have s1 : ∑ n ∈ range (M + 1), 10 / 3 * (α j * H j 1 n * (x ^ (n + 1) - R ^ (n + 1))) =
-          10 / 3 * (α j * (x * partialEval (H j 1) M x - R * partialEval (H j 1) M R)) := by
+      have s1 : ∑ n ∈ range (M + 1), θ⁻¹ * (α j * H j 1 n * (x ^ (n + 1) - R ^ (n + 1))) =
+          θ⁻¹ * (α j * (x * partialEval (H j 1) M x - R * partialEval (H j 1) M R)) := by
         unfold partialEval
         rw [mul_sum, mul_sum, ← sum_sub_distrib, mul_sum, mul_sum]
         exact sum_congr rfl fun n _ => by ring
@@ -523,7 +524,7 @@ theorem TwoDoors.extend (D : TwoDoors p α B u H) (j : Bool) {R c σ : ℝ} {N :
         refine (mul_le_mul_of_nonneg_left q5 (D.B_nonneg j (k + 1))).trans (le_of_eq ?_)
         ring
       have s4 : ∑ k ∈ range (M + 1), r * (((k + 1 : ℕ) : ℝ) * B j (k + 1) * (1 + σ) ^ (k + 1)) ≤
-          r * (1 / 4) := by
+          r * (5 / 6 * θ) := by
         rw [← mul_sum]
         refine mul_le_mul_of_nonneg_left ?_ hr0
         have w := hs.sum_le_tsum (range (M + 1 + 1)) fun k _ =>
@@ -532,22 +533,29 @@ theorem TwoDoors.extend (D : TwoDoors p α B u H) (j : Bool) {R c σ : ℝ} {N :
         rw [sum_range_succ' _ (M + 1), Nat.cast_zero, zero_mul, zero_mul, add_zero] at w
         exact w.trans hs'
       have s5 : α j * (x * partialEval (H j 1) M x - R * partialEval (H j 1) M R) ≤
-          r * (1 / 4) := by
+          r * (5 / 6 * θ) := by
         refine (mul_le_mul_of_nonneg_left c2 hα.le).trans ?_
         rw [s2]
         exact (sum_le_sum s3).trans s4
       -- the comparison of the return series with this part
       have s6 : ∑ n ∈ range (M + 1), p (n + 1) * (x ^ (n + 1) - R ^ (n + 1)) ≤
           ∑ n ∈ range N, p (n + 1) * (x ^ (n + 1) - R ^ (n + 1)) +
-            ∑ n ∈ range (M + 1), 10 / 3 * (α j * H j 1 n * (x ^ (n + 1) - R ^ (n + 1))) := by
+            ∑ n ∈ range (M + 1), θ⁻¹ * (α j * H j 1 n * (x ^ (n + 1) - R ^ (n + 1))) := by
         refine sum_range_le_add (fun n => mul_nonneg (D.p_nonneg _) (hw _))
-          (fun n => mul_nonneg (by norm_num) (mul_nonneg (mul_nonneg hα.le (hH n)) (hw _)))
+          (fun n => mul_nonneg (inv_nonneg.2 hθ.le) (mul_nonneg (mul_nonneg hα.le (hH n)) (hw _)))
           (fun n hn => ?_) (M + 1)
-        linarith [mul_le_mul_of_nonneg_right (hN n hn) (hw (n + 1))]
+        have t := mul_le_mul_of_nonneg_left
+          (mul_le_mul_of_nonneg_right (hN n hn) (hw (n + 1))) (inv_nonneg.2 hθ.le)
+        rw [mul_assoc θ, inv_mul_cancel_left₀ hθ.ne'] at t
+        exact t
       have s7 : partialEval p (M + 1) x - partialEval p (M + 1) R =
           ∑ n ∈ range (M + 1), p (n + 1) * (x ^ (n + 1) - R ^ (n + 1)) := by
         rw [partialEval_succ, partialEval_succ, add_sub_add_left_eq_sub, ← sum_sub_distrib]
         exact sum_congr rfl fun n _ => by ring
+      have s8 : θ⁻¹ * (α j * (x * partialEval (H j 1) M x - R * partialEval (H j 1) M R)) ≤
+          5 / 6 * r := by
+        refine (mul_le_mul_of_nonneg_left s5 (inv_nonneg.2 hθ.le)).trans (le_of_eq ?_)
+        rw [show r * (5 / 6 * θ) = θ * (5 / 6 * r) by ring, inv_mul_cancel_left₀ hθ.ne']
       rw [s7]
       rw [s1] at s6
       linarith
@@ -555,15 +563,15 @@ theorem TwoDoors.extend (D : TwoDoors p α B u H) (j : Bool) {R c σ : ℝ} {N :
 
 /-- If the return series of the factor `i` diverges beyond `1`, the one of the other factor does not
 and has a small derivative there, and the weights are proportional to the values of the two series at
-`1`, then at infinitely many times the door of the other factor is used in less than three tenths
-of the cases. -/
+`1`, then at infinitely many times the door of the other factor has a share of less than `θ` in all
+cases. -/
 theorem TwoDoors.exists_lt {p : ℕ → ℝ} {α : Bool → ℝ} {B u : Bool → ℕ → ℝ} {H : Bool → ℕ → ℕ → ℝ}
-    (D : TwoDoors p α B u H) (i : Bool) (hsum : ∀ j, Summable (B j))
+    (D : TwoDoors p α B u H) {θ : ℝ} (hθ : 0 < θ) (i : Bool) (hsum : ∀ j, Summable (B j))
     (hbal : α i * ∑' k, B (!i) k = α (!i) * ∑' k, B i k)
     (hA : ∀ y : ℝ, 1 < y → ¬ Summable fun k => B i k * y ^ k)
     (hB : ∃ σ : ℝ, 0 < σ ∧ Summable (fun k : ℕ => (k : ℝ) * B (!i) k * (1 + σ) ^ k) ∧
-      ∑' k : ℕ, (k : ℝ) * B (!i) k * (1 + σ) ^ k ≤ 1 / 4)
-    (N : ℕ) : ∃ n, N ≤ n ∧ α (!i) * H (!i) 1 n < 3 / 10 * p (n + 1) := by
+      ∑' k : ℕ, (k : ℝ) * B (!i) k * (1 + σ) ^ k ≤ 5 / 6 * θ)
+    (N : ℕ) : ∃ n, N ≤ n ∧ α (!i) * H (!i) 1 n < θ * p (n + 1) := by
   obtain ⟨σ, hσ, hs, hs'⟩ := hB
   by_contra! hcon
   obtain ⟨Z, hZ⟩ : ∃ Z : Set ℝ, ∀ z, z ∈ Z ↔ 0 ≤ z ∧ ∃ c, ∀ M, partialEval p M z ≤ c :=
@@ -596,7 +604,7 @@ theorem TwoDoors.exists_lt {p : ℕ → ℝ} {α : Bool → ℝ} {B u : Bool →
     rw [le_div_iff₀ (mul_pos (D.α_pos i) hR)]
     linarith
   obtain ⟨x, hx, c, hc⟩ :=
-    D.extend (!i) hR hRb (D.bounds i hsum hbal hA hR hRb).2 hσ hs hs' hcon
+    D.extend (!i) hR hRb (D.bounds i hsum hbal hA hR hRb).2 hθ hσ hs hs' hcon
   exact absurd (le_csSup hbdd ((hZ x).2 ⟨(hR.trans hx).le, c, hc⟩)) (not_le.2 hx)
 
 end Doors

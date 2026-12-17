@@ -129,8 +129,6 @@ theorem map_lam (φ : P →* P') (i : ℤ) (u : P) : map φ (lam i u) = lam i (�
   · by_cases h : j = i <;> simp [lam_f, h]
   · simp
 
-theorem map_tz (φ : P →* P') (i : ℤ) : map φ (tz i) = tz i := by ext j <;> simp
-
 /-- The elements without shift whose lamps are off outside a finite set. -/
 def supp (W : Finset ℤ) : Subgroup (Lamp P) where
   carrier := {x | x.m = 0 ∧ ∀ j ∉ W, x.f j = 1}

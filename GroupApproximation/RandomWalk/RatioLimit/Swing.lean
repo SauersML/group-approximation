@@ -4,22 +4,23 @@ import Mathlib.Order.ConditionallyCompleteLattice.Basic
 import Mathlib.Order.Filter.AtTopBot.Basic
 
 /-!
-# Quotients which swing by the factor 2
+# Quotients which swing by a factor `K`
 
-A sequence *swings* if for some `a > 0` it is below `a` infinitely often and above `2 * a` infinitely
-often. A sequence which neither tends to `0` nor to infinity and does not swing stays, from some time
-on, between two numbers `l` and `7 / 3 * l` (`exists_bounds`). For a symmetric walk and a step `s` this
-applies to the quotients `p n s⁻¹ / p n 1`: if they tended to `0` or to infinity, then the return
-probabilities would at least double at each time, but they are at most `1`.
+A sequence *swings* by the factor `K` if for some `a > 0` it is below `a` infinitely often and above
+`K * a` infinitely often. A sequence which neither tends to `0` nor to infinity and does not swing
+stays, from some time on, between two numbers `l` and `7 / 6 * K * l` (`exists_bounds`). For a
+symmetric walk and a step `s` this applies to the quotients `p n s⁻¹ / p n 1`: if they tended to `0`
+or to infinity, then the return probabilities would at least double at each time, but they are at
+most `1`.
 -/
 
 open Filter
 
 namespace RatioLimit
 
-/-- The sequence is below some `a > 0` infinitely often and above `2 * a` infinitely often. -/
-def Swings (ρ : ℕ → ℝ) : Prop :=
-  ∃ a, 0 < a ∧ (∃ᶠ n in atTop, ρ n < a) ∧ ∃ᶠ n in atTop, 2 * a < ρ n
+/-- The sequence is below some `a > 0` infinitely often and above `K * a` infinitely often. -/
+def Swings (K : ℝ) (ρ : ℕ → ℝ) : Prop :=
+  ∃ a, 0 < a ∧ (∃ᶠ n in atTop, ρ n < a) ∧ ∃ᶠ n in atTop, K * a < ρ n
 
 /-- Positive numbers which are at most `1` do not double at each time. -/
 theorem not_eventually_double {q : ℕ → ℝ} (h0 : ∀ n, 0 < q n) (h1 : ∀ n, q n ≤ 1) :
@@ -40,13 +41,13 @@ theorem not_eventually_double {q : ℕ → ℝ} (h0 : ∀ n, 0 < q n) (h1 : ∀ 
   linarith [h2 k, h1 (N + k)]
 
 /-- A sequence which does not swing, and tends neither to `0` nor to infinity, stays between two
-positive numbers with quotient `7 / 3`. -/
-theorem exists_bounds {ρ : ℕ → ℝ} (h : ¬ Swings ρ) {a₀ b₀ : ℝ} (ha₀ : 0 < a₀)
+positive numbers with quotient `7 / 6 * K`. -/
+theorem exists_bounds {K : ℝ} (hK : 0 < K) {ρ : ℕ → ℝ} (h : ¬ Swings K ρ) {a₀ b₀ : ℝ} (ha₀ : 0 < a₀)
     (h0 : ¬ ∀ᶠ n in atTop, ρ n ≤ a₀) (h1 : ¬ ∀ᶠ n in atTop, b₀ ≤ ρ n) :
-    ∃ l, 0 < l ∧ ∀ᶠ n in atTop, l ≤ ρ n ∧ ρ n ≤ 7 / 3 * l := by
+    ∃ l, 0 < l ∧ ∀ᶠ n in atTop, l ≤ ρ n ∧ ρ n ≤ 7 / 6 * K * l := by
   obtain ⟨A, hA⟩ : ∃ A : Set ℝ, ∀ a, a ∈ A ↔ 0 < a ∧ ∀ᶠ n in atTop, a ≤ ρ n :=
     ⟨{a | 0 < a ∧ ∀ᶠ n in atTop, a ≤ ρ n}, fun _ => Iff.rfl⟩
-  have h2 : ∀ a, 0 < a → a ∉ A → ∀ᶠ n in atTop, ρ n ≤ 2 * a := by
+  have h2 : ∀ a, 0 < a → a ∉ A → ∀ᶠ n in atTop, ρ n ≤ K * a := by
     intro a ha hn
     have h3 : ∃ᶠ n in atTop, ρ n < a := by
       by_contra h4
@@ -55,14 +56,15 @@ theorem exists_bounds {ρ : ℕ → ℝ} (h : ¬ Swings ρ) {a₀ b₀ : ℝ} (h
     by_contra h4
     rw [not_eventually] at h4
     exact h ⟨a, ha, h3, h4.mono fun n h5 => not_le.1 h5⟩
-  have hne : a₀ / 2 ∈ A := by
+  have hne : a₀ / K ∈ A := by
     by_contra hn
-    exact h0 ((h2 (a₀ / 2) (half_pos ha₀) hn).mono fun n h4 => by linarith)
+    refine h0 ((h2 (a₀ / K) (div_pos ha₀ hK) hn).mono fun n h4 => ?_)
+    rwa [mul_div_cancel₀ _ hK.ne'] at h4
   have hb : BddAbove A := by
     refine ⟨b₀, fun a ha => ?_⟩
     by_contra hn
     exact h1 (((hA a).1 ha).2.mono fun n h4 => (not_le.1 hn).le.trans h4)
-  have hs : 0 < sSup A := (half_pos ha₀).trans_le (le_csSup hb hne)
+  have hs : 0 < sSup A := (div_pos ha₀ hK).trans_le (le_csSup hb hne)
   obtain ⟨l, hl, hl'⟩ := exists_lt_of_lt_csSup ⟨_, hne⟩ (by linarith : 6 / 7 * sSup A < sSup A)
   have hl0 : 0 < l := ((hA l).1 hl).1
   have h3 : 7 / 6 * l ∉ A := by
@@ -84,15 +86,15 @@ theorem weight_mul_prob_le (L : Law G) (s : L.ι) (n : ℕ) (x : G) :
     (fun s _ => mul_nonneg (L.w_pos s).le (L.prob_nonneg n _)) (Finset.mem_univ s)
 
 /-- For a symmetric walk, the quotients that belong to a step stay between two positive numbers with
-quotient `7 / 3`, unless they swing. -/
-theorem Symm.exists_bounds (h : L.Symm) (h1 : ∀ n, 0 < L.prob n 1) (s : L.ι)
-    (hs : ¬ Swings fun n => L.prob n (L.g s)⁻¹ / L.prob n 1) :
+quotient `7 / 6 * K`, unless they swing by the factor `K`. -/
+theorem Symm.exists_bounds (h : L.Symm) {K : ℝ} (hK : 0 < K) (h1 : ∀ n, 0 < L.prob n 1) (s : L.ι)
+    (hs : ¬ Swings K fun n => L.prob n (L.g s)⁻¹ / L.prob n 1) :
     ∃ l, 0 < l ∧ ∀ᶠ n in atTop, l ≤ L.prob n (L.g s)⁻¹ / L.prob n 1 ∧
-      L.prob n (L.g s)⁻¹ / L.prob n 1 ≤ 7 / 3 * l := by
+      L.prob n (L.g s)⁻¹ / L.prob n 1 ≤ 7 / 6 * K * l := by
   obtain ⟨e, he⟩ := h
   have hw := L.w_pos s
   have hd := not_eventually_double h1 fun n => L.prob_le_one n 1
-  refine RatioLimit.exists_bounds hs (a₀ := L.w s / 2) (b₀ := 2 / L.w s) (half_pos hw)
+  refine RatioLimit.exists_bounds hK hs (a₀ := L.w s / 2) (b₀ := 2 / L.w s) (half_pos hw)
     (fun h2 => hd ?_) (fun h2 => hd ?_)
   · filter_upwards [(tendsto_add_atTop_nat 1).eventually h2] with n h3
     have h4 : L.prob (n + 1) (L.g s)⁻¹ / L.prob (n + 1) 1 ≤ L.w s / 2 := h3

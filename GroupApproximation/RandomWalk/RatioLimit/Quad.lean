@@ -298,12 +298,6 @@ theorem T_iter_rshift (L : Law G) (h : G) (n : ℕ) (f : G → ℝ) :
   | zero => rfl
   | succ n ih => rw [Function.iterate_succ_apply, T_rshift, ih]; rfl
 
-theorem T_iter_add (L : Law G) (n : ℕ) (f g : G → ℝ) :
-    L.T^[n] (f + g) = L.T^[n] f + L.T^[n] g := by
-  induction n generalizing f g with
-  | zero => rfl
-  | succ n ih => rw [Function.iterate_succ_apply, T_add, ih]; rfl
-
 theorem T_iter_smul (L : Law G) (n : ℕ) (c : ℝ) (f : G → ℝ) : L.T^[n] (c • f) = c • L.T^[n] f := by
   induction n generalizing f with
   | zero => rfl
