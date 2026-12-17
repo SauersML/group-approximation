@@ -148,7 +148,7 @@ theorem above_iff_of_fix {n : ℕ} (hn : 1 ≤ n) {k : Plane ≃ₜ Plane}
         (fun x hx => Line.height_flip_pos.2 (h.1 x hx))
         (fun x hx => Line.height_flip_neg.2 (h.2 x hx)) (hW hw)).1
     have h2 : (circleLine n hn).Below (φ w) ↔ (circleLine n hn).Above w :=
-      (h1.trans Line.above_flip).symm.trans Line.above_map
+      (h1.trans (circleLine n hn).above_flip).symm.trans Line.above_map
     exact ⟨fun h3 h4 => Line.not_above_and_below h3 (h2.2 h4), fun h3 =>
       ((circleLine n hn).above_or_below (noPower_map hc hw)).resolve_right fun h4 => h3 (h2.1 h4)⟩
 

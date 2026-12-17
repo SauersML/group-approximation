@@ -1,4 +1,4 @@
-# op-bigmaps, 2026-12-16 19:45: Loch Ness monster surface: the twists around the circles have a sign, and every finite group is a quotient of the mapping class group. Reading, HomSurface, LevelsCover and CircleFamily are unchanged copies from incoming/fm-ness
+# op-bigmaps, 2026-12-16 20:34: Loch Ness monster surface, every finite group: two repairs; the four files on words with labels are in the library now
 GroupApproximation.LochNess.Homologous GroupApproximation.LochNess.PingPong.map_circleGen
 GroupApproximation.LochNess.LoopWinding GroupApproximation.LochNess.HalfPlane.exists_direction GroupApproximation.LochNess.HalfPlane.conj_eq_of_conj_eq_or_inv
 GroupApproximation.LochNess.SideKeep GroupApproximation.LochNess.PingPong.above_iff_of_fix GroupApproximation.LochNess.HalfPlane.above_iff_of_lifts

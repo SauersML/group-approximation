@@ -336,7 +336,6 @@ theorem exists_hom_direction : ∃ X : surfaceGroup →* Multiplicative ℤ, X l
     have b3 := (hw (fun s => h (γ s)) (h.continuous.comp hγ) (fun s => ⟨(hγN s).2.2,
       fun e => hγp s (h.injective (e.trans hp.symm))⟩) (congrArg h hγ1)).1 m b1
     have b4 := lifted (fun s => k (σ s)) (φ loop) (k.continuous.comp hσ) (by
-      change k (σ 1) = φ loop • k (σ 0)
       rw [hσ1, H.map_smul])
     have b5 : (fun s => zCoord (puncturedCover (k (σ s))).1) = fun s => zCoord (h (γ s)) := by
       funext s
