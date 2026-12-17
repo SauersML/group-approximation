@@ -11,10 +11,12 @@ requires: [cold-tubes-relax-fast-except-for-signs]
 
 **Which question this is about: the couplings DEPEND ON THE PLACE.** It says nothing about homogeneous systems, such as the nearest neighbour Ising model with one constant. 
 
+**d = 4:** this page treats d >= 5. The page `finite-range-allows-stationary-without-gibbs-d4-proof` changes one step and gives d >= 4.
+
 **Earlier work.**
 - *The printed question.* D. W. Stroock, Lectures on Infinite Interacting Systems (Kyoto University, 1978), p. 70, Problem (2)(ii): "If G(J) has exactly one element, is {T_t, t > 0} ergodic? For d = 1 or 2, the results of section XII provides us with an affirmative answer. Is the restriction on dimension necessary?" The potentials there have finite range and may depend on the place; shift invariance is only named as a condition that one might add. Which rates are meant ("all reasonable choices") stays vague; ours are finite range, between two positive constants, and in detailed balance. For these the theorem says: no, not ergodic in general for d >= 5.
 - *Dimensions 1 and 2.* By a theorem of R. Holley and D. Stroock (1977) every stationary measure is a Gibbs measure there, for every finite range potential, also one that depends on the place. In this generality it fails for d >= 5. (Known to us from Section XII of Stroock's lectures; the paper itself was not opened.)
-- *What is NOT answered:* d = 3 and d = 4; potentials that are the same everywhere (R. Durrett, Stoch. Proc. Appl. 11, 1981, p. 131); the Ising model with one constant (T. Liggett, PNAS 107, 2010, p. 16413).
+- *What is NOT answered:* d = 3 (for d = 4 see `finite-range-allows-stationary-without-gibbs-d4-proof`); potentials that are the same everywhere (R. Durrett, Stoch. Proc. Appl. 11, 1981, p. 131); the Ising model with one constant (T. Liggett, PNAS 107, 2010, p. 16413).
 - *P. Lammers, F. Toninelli* (arXiv:2211.01033) gave the first stationary measure of this kind, on a regular tree, with couplings that grow without bound. For the Ising model on Z^d, d >= 3, they call the question open and expect no difference to d = 1, 2 (Section 1.2). This is no contradiction, read as a sentence about equal couplings: here they depend on the place, and three spins interact at the junctions.
 - *J.-D. Deuschel, J. Köppl, Y. Steenbeck, T. Worschech* (arXiv:2609.07622) are nearest in mechanism. In their linear model with real spins, let the conductances grow less than quadratically, for example lie between two positive constants in d >= 3. Then every stationary measure on configurations of at most polynomial growth is a Gibbs measure (Theorem 2.7). This is no contradiction: walls are born and annihilate, and that is not linear.
 

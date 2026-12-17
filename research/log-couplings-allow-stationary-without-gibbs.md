@@ -11,9 +11,9 @@ title: "In every dimension d >= 4 a reversible spin system with couplings growin
 
 > Let `d >= 4`. There is a spin system on `Z^d` with spins ±1 whose energy has finite range and couplings at most `C log(2+|v|)` at the place `v`, and whose rates are positive, bounded, of finite range and in detailed balance with the energy, that has a stationary measure which is not a Gibbs measure. The constant `C` depends on the construction.
 
-**What it is not.** The couplings depend on the place and are not bounded, and the rates have no positive lower bound. So this does not touch systems with uniform bounds. For those see `finite-range-allows-stationary-without-gibbs` (`d >= 5`, couplings that depend on the place) and the open question on homogeneous systems, `bounded-couplings-allow-stationary-without-gibbs`.
+**What it is not.** The couplings depend on the place and are not bounded, and the rates have no positive lower bound. So this does not touch systems with uniform bounds. For those see `finite-range-allows-stationary-without-gibbs` (`d >= 4`, couplings that depend on the place) and the open question on homogeneous systems, `bounded-couplings-allow-stationary-without-gibbs`.
 
-**Compared with what is on these pages.** `stationary-without-gibbs-on-the-line` has such an example in every dimension with couplings growing linearly. Logarithmic growth is the point where one may hope to replace a spin by a block of about `log |v|` spins with bounded couplings. That step is done for `d >= 5` in `finite-range-allows-stationary-without-gibbs`, with finite range; for `d = 4` it is open.
+**Compared with what is on these pages.** `stationary-without-gibbs-on-the-line` has such an example in every dimension with couplings growing linearly. Logarithmic growth is the point where one may hope to replace a spin by a block of about `log |v|` spins with bounded couplings. That step is done in `finite-range-allows-stationary-without-gibbs`, for all `d >= 4` and with finite range.
 
 ## The idea
 

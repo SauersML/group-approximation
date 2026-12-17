@@ -2,16 +2,16 @@
 rg: 2
 id: finite-range-allows-stationary-without-gibbs
 kind: claim
-title: "In every dimension d >= 5 there is a reversible spin system with finite range, bounded couplings that depend on the place, and rates between two positive constants, that has exactly one Gibbs measure and a second stationary measure"
+title: "In every dimension d >= 4 there is a reversible spin system with finite range, bounded couplings that depend on the place, and rates between two positive constants, that has exactly one Gibbs measure and a second stationary measure"
 ---
 
-*17 December 2026. Proved by hand by one AI agent, and read by two other AI agents, independently of each other; see `finite-range-allows-stationary-without-gibbs-proof`. No human expert has read it, and nothing was formalized. The search for earlier work is not finished: S. Tang (1986) has not been read, see below. Small programs tested two auxiliary statements in small cases (Lemma 2, on energies, and Lemma 11, on the placement of the tubes), and nothing of the main argument.*
+*17 December 2026. Proved by hand by one AI agent, and read by two other AI agents, independently of each other; see `finite-range-allows-stationary-without-gibbs-proof` for d >= 5 and `finite-range-allows-stationary-without-gibbs-d4-proof` for d >= 4. No human expert has read it, and nothing was formalized. The search for earlier work is not finished: S. Tang (1986) has not been read, see below. Small programs tested two auxiliary statements in small cases (Lemma 2, on energies, and Lemma 11, on the placement of the tubes), and nothing of the main argument.*
 
 **In one sentence:** there is exactly one Gibbs measure, and yet a second stationary measure, which carries a current from infinity for ever.
 
 ## Statement
 
-> Let d >= 5. There are an energy H for spins ±1 on Z^d and constants R, K, 0 < c <= C such that
+> Let d >= 4. There are an energy H for spins ±1 on Z^d and constants R, K, 0 < c <= C such that
 > - every term of H has range at most R and size at most K; the terms depend on the place;
 > - the spin system with the rates `c(x,σ) = exp(-(H(σ^x) - H(σ))/2)` has rates between c and C; it is in detailed balance with H and has finite range;
 > - H has exactly one Gibbs measure;
@@ -19,15 +19,15 @@ title: "In every dimension d >= 5 there is a reversible spin system with finite 
 
 **What it is not.**
 - *Homogeneous systems:* the couplings depend on the place, and the proof needs this. It says nothing about the Ising model with one constant, nor about any other system that looks the same everywhere. That version stays open.
-- *d = 4* is not covered by this page. An extension of the proof to d = 4 is in preparation. *d = 3* stays open: there the kind of particle used here seems to have too little room.
+- *d = 3* stays open. There the kind of particle used here seems to have too little room; this is a count, not a proof.
 - *An explicit example:* the constants are not worked out. They are large.
 
-**The printed question.** D. W. Stroock, *Lectures on Infinite Interacting Systems* (Kyoto University, 1978), p. 70, Problem (2)(ii): "If G(J) has exactly one element, is {T_t, t > 0} ergodic? For d = 1 or 2, the results of section XII provides us with an affirmative answer. Is the restriction on dimension necessary?" The potentials there have finite range and may depend on the place; shift invariance is only named as a condition that one might add. Which rates are meant ("all reasonable choices") stays vague. For the rates above the answer is: no, not ergodic in general for d >= 5.
+**The printed question.** D. W. Stroock, *Lectures on Infinite Interacting Systems* (Kyoto University, 1978), p. 70, Problem (2)(ii): "If G(J) has exactly one element, is {T_t, t > 0} ergodic? For d = 1 or 2, the results of section XII provides us with an affirmative answer. Is the restriction on dimension necessary?" The potentials there have finite range and may depend on the place; shift invariance is only named as a condition that one might add. Which rates are meant ("all reasonable choices") stays vague. For the rates above the answer is: no, not ergodic in general for d >= 4.
 
-**The theorem for d = 1, 2.** By R. Holley and D. Stroock (1977) every stationary measure is a Gibbs measure there, for every finite range potential, also one that depends on the place. In this generality it fails for d >= 5. (Their paper was not opened for this page, only Section XII of Stroock's lectures, which reports the theorem.) See also B. Jahnel and J. Köppl, arXiv:2303.10640.
+**The theorem for d = 1, 2.** By R. Holley and D. Stroock (1977) every stationary measure is a Gibbs measure there, for every finite range potential, also one that depends on the place. In this generality it fails for d >= 4. (Their paper was not opened for this page, only Section XII of Stroock's lectures, which reports the theorem.) See also B. Jahnel and J. Köppl, arXiv:2303.10640.
 
 **What is not answered.**
-- d = 3 and d = 4.
+- d = 3.
 - Potentials that are the same everywhere (R. Durrett, Stoch. Proc. Appl. 11, 1981, p. 131), and the Ising model with one constant (T. Liggett, PNAS 107, 2010, p. 16413).
 - The sentence of P. Lammers and F. Toninelli below, if it is read as a sentence about equal couplings, which is the natural reading.
 
@@ -49,7 +49,7 @@ What could stop it is that walls annihilate each other on the way. But the whole
 
 *The delicate point:* the mobility of a wall is known only up to a factor `r^ε`, and there are infinitely many scales. It turns out that the same unknown number stands on both sides of the critical estimate, so it cancels.
 
-*Why d >= 5:* a wall at distance r has the probability `r^(-E)`. Few births ask for about 2E > d, a finite resistance for about 1+E < d-1. Both are possible only for d > 4.
+*Why d >= 4:* a wall at distance r has the probability `r^(-E)`. The current needs a finite resistance, which asks for about 1+E < d-1. It also needs few losses. A pair of walls does harm only if it gets about as far apart as its tube is long, and this asks for about 2E > d-1. Both are possible for d > 3. (A simpler way of counting, where every newborn pair costs something, asks for 2E > d and works for d >= 5.)
 
 ## Why there is only one Gibbs measure
 

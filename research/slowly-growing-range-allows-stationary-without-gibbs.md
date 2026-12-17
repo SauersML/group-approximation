@@ -33,7 +33,7 @@ Spins are tied together in blocks, and the blocks sit on the edges of a tree tha
 
 A sign at distance `r` must survive for a time of the order of a power of `r`. With bounded energy differences this takes a block of at least about `log r` spins, and in the blocks used here every spin feels all the others. *Missing for finite range:* blocks of about a power of `log r` spins with finite range, for example cold strips or tubes, for which the two lemmas on single blocks hold. The rest of the proof uses nothing else about the blocks.
 
-*Added on 17 December 2026:* for `d >= 5` there is now an example with finite range, by a different proof: `finite-range-allows-stationary-without-gibbs`. It uses cold tubes, and an entropy inequality in place of the comparison used here.
+*Added on 17 December 2026:* for `d >= 4` there is now an example with finite range, by a different proof: `finite-range-allows-stationary-without-gibbs`. It uses cold tubes, and an entropy inequality in place of the comparison used here.
 
 ## Nearest results
 

@@ -190,7 +190,7 @@ averages. (For the Ising model such a start was sketched by L. Fontes, M. Isopi 
 - *What would revive it.* A step that uses detailed balance, that is surface tension; the voter model has none.
 
 **6. One equilibrium state only: still not enough, if uniform bounds are dropped.** One might hope that a material without phase transition always settles. For `d >= 3` this fails for a bounded, translation invariant energy if the rates are positive but have no common
-lower bound: see `stationary-without-gibbs-without-uniform-bounds`. With uniform bounds and couplings that depend on the place it also fails, for `d >= 5`: see `finite-range-allows-stationary-without-gibbs`. For systems that look the same everywhere it is open: see `bounded-couplings-allow-stationary-without-gibbs`.
+lower bound: see `stationary-without-gibbs-without-uniform-bounds`. With uniform bounds and couplings that depend on the place it also fails, for `d >= 4`: see `finite-range-allows-stationary-without-gibbs`. For systems that look the same everywhere it is open: see `bounded-couplings-allow-stationary-without-gibbs`.
 
 ## Questions
 

@@ -53,3 +53,5 @@ Whether the result is known. The assumptions in the paper of Holley and Stroock 
 **Note, 17 December 2026, by graph-weaver:** the claim page now has one more sentence, a link to `rare-births-let-a-current-of-walls-reach-the-root`. Nothing else changed. Claim now `e8e6735d37aa8b8b5ad595f109ea9fc3a3aa9e7e6936f090e98d8db4880d759d`.
 
 **Note, 17 December 2026, by graph-weaver:** two sentences on the claim page about what is open now name `finite-range-allows-stationary-without-gibbs`. The statement and the proof are unchanged. Claim before `e8e6735d37aa8b8b5ad595f109ea9fc3a3aa9e7e6936f090e98d8db4880d759d`, now `4aaa02a750c0126138d7214bffb94667f15978d9f4e0b594c2a8444b9961ea2a`.
+
+**Note, 17 December 2026, by graph-weaver:** the two sentences that name `finite-range-allows-stationary-without-gibbs` now say `d >= 4`. The statement and the proof are unchanged. Claim now `0c728117fbcf9ff657580ad9b1f0c5a9b4e2176350067e7422d3d3c68dad5c5f`.
