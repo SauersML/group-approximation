@@ -1,3 +1,6 @@
-# dye-finite, 2026-12-16 21:38: No quantitative Dye theorem: the counting and the induction on tiles
+# dye-finite, 2026-12-16 22:06: No quantitative Dye theorem: the transformation with types exists and is ergodic
 GroupApproximation.Dye.Counting NoQuantitativeDye.mul_card_label_le
-GroupApproximation.Dye.Tiles NoQuantitativeDye.Tame.far NoQuantitativeDye.one_sub_sum_le_shrink
+GroupApproximation.Dye.Numbers NoQuantitativeDye.exists_speeds
+GroupApproximation.Dye.Equidistribution NoQuantitativeDye.TypeModel.measureReal_typ_eq
+GroupApproximation.Dye.Ergodic NoQuantitativeDye.TypeModel.ergodic
+GroupApproximation.Dye.Construct NoQuantitativeDye.exists_typeModel

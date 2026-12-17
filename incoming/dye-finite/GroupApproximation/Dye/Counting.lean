@@ -1,6 +1,4 @@
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.Group.End
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib
 
 /-!
 # A finite set that is seldom left sees a label as often as one period does
