@@ -74,16 +74,16 @@ theorem corner_spec (b : OrthonormalBasis (Fin d) ℝ (EuclideanSpace ℝ (Fin d
   have h2 : ∀ i, 0 < (if i = o then h else s) := by
     intro i
     by_cases hi : i = o
-    · rw [if_pos hi]
+    · rw [ite_eq_left hi]
       exact hh
-    · rw [if_neg hi]
+    · rw [ite_eq_right hi]
       exact hs
   obtain ⟨g, hg, hg'⟩ := exists_eq_smul_add b o hs.le (y - corner b o h s (boxIndex b o h s y)) (by
     intro i hi
     have h3 := sub_floor_bounds (h2 i) (inner ℝ (b i) y)
     rw [h1 i, abs_of_nonneg h3.1]
     refine h3.2.trans (le_of_eq ?_)
-    rw [if_neg hi])
+    rw [ite_eq_right hi])
   have h4 := sub_floor_bounds (h2 o) (inner ℝ (b o) y)
   refine ⟨inner ℝ (b o) (y - corner b o h s (boxIndex b o h s y)), g, ?_, ?_, ?_, hg'⟩
   · rw [add_assoc, ← hg]
@@ -92,7 +92,7 @@ theorem corner_spec (b : OrthonormalBasis (Fin d) ℝ (EuclideanSpace ℝ (Fin d
     exact h4.1
   · rw [h1 o]
     refine h4.2.trans (le_of_eq ?_)
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
 
 /-- The difference of two points in one box. -/
 theorem sub_spec (b : OrthonormalBasis (Fin d) ℝ (EuclideanSpace ℝ (Fin d))) (o : Fin d) {h s : ℝ} (hh : 0 < h)
@@ -153,20 +153,20 @@ theorem abs_index_sub_le (b : OrthonormalBasis (Fin d) ℝ (EuclideanSpace ℝ (
   by_cases e : i = o
   · have h2 : boxIndex b o h s y o = ⌊inner ℝ (b o) y / h⌋ := by
       change ⌊inner ℝ (b o) y / (if o = o then h else s)⌋ = _
-      rw [if_pos rfl]
+      rw [ite_eq_left rfl]
     have h3 : boxIndex b o h s y' o = ⌊inner ℝ (b o) y' / h⌋ := by
       change ⌊inner ℝ (b o) y' / (if o = o then h else s)⌋ = _
-      rw [if_pos rfl]
+      rw [ite_eq_left rfl]
     rw [e, h2, h3]
     refine key h _ _ hh ?_
     rw [h1]
     exact ho
   · have h2 : boxIndex b o h s y i = ⌊inner ℝ (b i) y / s⌋ := by
       change ⌊inner ℝ (b i) y / (if i = o then h else s)⌋ = _
-      rw [if_neg e]
+      rw [ite_eq_right e]
     have h3 : boxIndex b o h s y' i = ⌊inner ℝ (b i) y' / s⌋ := by
       change ⌊inner ℝ (b i) y' / (if i = o then h else s)⌋ = _
-      rw [if_neg e]
+      rw [ite_eq_right e]
     rw [h2, h3]
     refine key s _ _ hs ?_
     rw [h1]

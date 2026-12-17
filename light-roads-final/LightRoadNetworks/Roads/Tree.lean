@@ -99,7 +99,7 @@ theorem exists_shorter_graph (W : Sym2 V → ℝ) (hW : ∀ e, 0 ≤ W e) (S : F
   · have hab' : s(b, a) ∈ S := by
       rw [Sym2.eq_swap]
       exact hab
-    refine exists_shorter_graph_aux W hW S hS hab' ?_ ?_
+    refine exists_shorter_graph_aux W hW S hS (a := b) (b := a) (v := v) hab' ?_ ?_
     · rw [Sym2.eq_swap (a := v) (b := a), Sym2.eq_swap (a := b) (b := a)]
       exact h1
     · rw [Sym2.eq_swap (a := b) (b := a)]
@@ -113,7 +113,9 @@ theorem edgeLength_mk (a b : EuclideanSpace ℝ (Fin d)) : edgeLength s(a, b) = 
 
 theorem edgeLength_nonneg (e : Sym2 (EuclideanSpace ℝ (Fin d))) : 0 ≤ edgeLength e := by
   induction e with
-  | _ a b => exact dist_nonneg
+  | _ a b =>
+    rw [edgeLength_mk]
+    exact dist_nonneg
 
 /-- **A shortest connected graph on `P`**, as a list of segments. -/
 theorem exists_segments (P : Finset (EuclideanSpace ℝ (Fin d))) (hP : P.Nontrivial) :
@@ -129,8 +131,9 @@ theorem exists_segments (P : Finset (EuclideanSpace ℝ (Fin d))) (hP : P.Nontri
   have hWmk : ∀ x y : P, W s(x, y) = dist x.1 y.1 := fun x y ↦ rfl
   -- a shortest one
   obtain ⟨S, hS, hmin⟩ := Finset.exists_min_image
-    ((Finset.univ : Finset (Finset (Sym2 P))).filter fun S ↦ (fromEdgeSet (S : Set (Sym2 P))).Connected)
-    (fun S ↦ ∑ e ∈ S, W e) ⟨Finset.univ, Finset.mem_filter.2 ⟨Finset.mem_univ _, by
+    ((Finset.univ : Finset (Finset (Sym2 P))).filter fun S : Finset (Sym2 P) ↦
+      (fromEdgeSet (S : Set (Sym2 P))).Connected)
+    (fun S : Finset (Sym2 P) ↦ ∑ e ∈ S, W e) ⟨Finset.univ, Finset.mem_filter.2 ⟨Finset.mem_univ _, by
       rw [Finset.coe_univ, fromEdgeSet_univ]
       exact connected_top⟩⟩
   have hSc := (Finset.mem_filter.1 hS).2

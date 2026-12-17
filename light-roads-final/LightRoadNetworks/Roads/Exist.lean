@@ -111,8 +111,7 @@ theorem exists_isNet (P : Finset (EuclideanSpace ℝ (Fin d))) :
       linarith
   refine ⟨fun j ↦ M (j - j₀).toNat, fun j ↦ hsub _, fun i j hij ↦ hanti (Int.toNat_le_toNat (by linarith)),
     ⟨j₀, fun j hj ↦ ?_⟩, fun j ↦ ?_, fun j ↦ ?_⟩
-  · change M (j - j₀).toNat = P
-    rw [Int.toNat_of_nonpos (by linarith), hM0]
+  · rw [Int.toNat_of_nonpos (by linarith), hM0]
   · rcases le_total j₀ j with hj | hj
     · have h1 := hsep (j - j₀).toNat
       rw [Int.toNat_of_nonneg (by linarith), add_sub_cancel] at h1
@@ -127,8 +126,7 @@ theorem exists_isNet (P : Finset (EuclideanSpace ℝ (Fin d))) :
       have h2 : (0 : ℝ) < 2 ^ (j₀ + 1) := by positivity
       exact ⟨y, hy, by linarith⟩
     · refine ⟨x, ?_, ?_⟩
-      · change x ∈ M (j - j₀).toNat
-        rw [Int.toNat_of_nonpos (by linarith), hM0]
+      · rw [Int.toNat_of_nonpos (by linarith), hM0]
         exact hx
       · rw [dist_self]
         positivity
