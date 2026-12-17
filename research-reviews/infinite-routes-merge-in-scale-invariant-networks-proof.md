@@ -28,7 +28,7 @@ That the networks of Poisson lines have a measurable choice of routes (it is pla
 
 ## Names and versions on main
 
-- `infinite-routes-merge-in-scale-invariant-networks`: sha256 `31947ca3a91c98ba74fcbcf66c0ec03a41bf0055981679daa83251bc3d0e1b8f`
+- `infinite-routes-merge-in-scale-invariant-networks`: sha256 `c58f7f51a558f8f6cd979148743f023f133f509f5e162b24de05919948d6886f`
 - `infinite-routes-merge-in-scale-invariant-networks-proof`: sha256 `f1f42bb7504f8a40133684b2c0e83aa71be277fa96da1b2f1bced4bc6e3dda83`
 
 Later on 17 December 2026 the claim page got the credits to W. S. Kendall and to E. Gwynne, J. Pfeffer and S. Sheffield, from the report of the agent who searched for earlier work. The reviewer of the proof did not open these two papers. The theorem and the proof page did not change.
@@ -38,3 +38,5 @@ Later on 17 December 2026 the claim page got pointers to `one-route-to-infinity-
 Still later on 17 December 2026 the proofs of `one-route-to-infinity-does-not-force-merging` and `merging-routes-do-not-force-a-common-exit` were read and found correct. The claim page now gives them as the answers to question 6 (ii) without the assumption of measurability and to 6 (iii) as printed. The theorem and the proof page here did not change, and the reader did not read the new lines.
 
 Later on 17 December 2026 a paragraph on a sentence of J. Kahn and a further line on the searches were added on `infinite-routes-merge-in-scale-invariant-networks`. The reader has not read this. No statement changed.
+
+Later on 17 December 2026 `infinite-routes-merge-in-scale-invariant-networks` got a sentence on a thesis that has now been read in part. The reader has not read this. No statement and no step of a proof changed.

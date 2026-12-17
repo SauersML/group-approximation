@@ -26,7 +26,7 @@ The lower bound in part 2 is on `six-answers-on-scale-invariant-road-networks`; 
 
 **The networks.** For each odd `N ≥ 3` there is one, with `D_1 ≤ 1/cos(3π/(4N))` in every case and not only on average, `ℓ ≤ 6 N^(3/2)` and `p(1) ≤ 8N^2`. For `N = 3` no route is longer than `√2` times the distance.
 
-**What this does not say.** The constants are far from exact. For `Δ` away from 1 we only get upper bounds. Part (ii) of the question, whether optimal networks exist and what they look like, is not touched.
+**What this does not say.** The constants are far from exact. For `Δ` away from 1 we only get upper bounds. Part (ii) of the question, whether optimal networks exist and what they look like, is open; see `optimal-scale-invariant-road-networks-are-balanced`.
 
 ## What was known before
 
