@@ -6,28 +6,48 @@ root: true
 title: "Every weakly integral fusion category is weakly group-theoretical"
 ---
 
-**OPEN, as far as we could find.** P. Etingof, D. Nikshych and V. Ostrik ask it as Question 2 in *Weakly group-theoretical and solvable fusion categories* (2008), https://arxiv.org/abs/0809.3031: "Does there exist a weakly integral fusion category which is not weakly group-theoretical?" The title of this page is the answer "no". This page records the question and a literature check of 16 December 2026. It contains no mathematics of ours.
+**OPEN, as far as we could find.** This is the positive answer to Question 2 in Section 11 of P. Etingof, D. Nikshych and V. Ostrik, *Weakly group-theoretical and solvable fusion categories*, Advances in Mathematics 226 (2011), 176–205, https://arxiv.org/abs/0809.3031. They ask it the other way round: does there exist a weakly integral fusion category which is not weakly group-theoretical? This page only records the question and a literature check of 16 December 2026. It contains no mathematics of ours.
 
 ## In plain words
 
-A fusion category describes a finite world of particles that can fuse. Every such world has a size, a number that need not be a whole number. The worlds that are built from finite groups, step by step, have whole numbers as sizes. Is the converse true: if the size is a whole number, does the world come from finite groups?
+A fusion category is a finite quantum symmetry, and it has a total size. If that size is a whole number, is the symmetry always built from ordinary finite groups in a controlled way? Or is there one that groups cannot make?
 
 ## Precise statement
 
-A fusion category over the complex numbers is *weakly integral* if its Frobenius-Perron dimension is a whole number. It is *nilpotent* if it can be reached from the category of vector spaces by finitely many extensions by finite groups. It is *weakly group-theoretical* if it is Morita equivalent to a nilpotent one. **Conjecture.** *Weakly integral implies weakly group-theoretical.*
+All categories are over the complex numbers, and dimension means Frobenius–Perron dimension. A fusion category is *weakly integral* if its dimension is an integer. It is *weakly group-theoretical* if it is categorically Morita equivalent to a nilpotent fusion category.
+
+**Question.** *Is every weakly integral fusion category weakly group-theoretical?*
 
 ## What is known
 
-- **Small sizes:** no counterexample of dimension below 120, and none of dimension below 1800 among the braided ones (J. Dong, *Classification of certain weakly integral fusion categories*, https://arxiv.org/abs/2103.04553, abstract). Etingof, Nikshych and Ostrik had the bound 84.
-- **Two prime factors:** a category of dimension `p^a q^b`, with primes `p` and `q`, is solvable, so it is weakly group-theoretical. This is the counterpart of Burnside's theorem, in the paper of Etingof, Nikshych and Ostrik. The exact statement is recalled and was not looked up.
-- **A way to a counterexample:** in a weakly group-theoretical category the dimension of each simple object divides the dimension of the category, in the sense of their Theorem 1.5. A weakly integral category without this property would settle the question.
-- **Small particles:** a braided weakly integral category whose simple objects have dimension at most 2 is solvable (https://arxiv.org/abs/1205.2394).
-- **Simple integral modular categories:** one that is not pointed would be a counterexample. A search by computer found none of rank below 12 (https://arxiv.org/abs/2102.01663).
+- **Two primes.** Etingof, Nikshych and Ostrik prove in the same paper that every fusion category of dimension `p^a q^b`, with `p` and `q` prime, is solvable, and so weakly group-theoretical. This carries Burnside's theorem over from groups.
+- **An equivalent form for simple categories.** A simple integral fusion category that is not weakly group-theoretical exists if and only if a non-pointed simple integral modular category exists. The overview below cites this as Theorem 5.8 of Z. Liu, S. Palcoux and Y. Ren, *Interpolated family of non-group-like simple integral fusion rings of Lie type*, https://arxiv.org/abs/2102.01663.
+- **Older bounds.** J. Dong, *Classification of certain weakly integral fusion categories*, Chinese Annals of Mathematics B 47 (2026), 555–572, https://doi.org/10.1007/s11401-026-0019-6: according to the search excerpts, the answer is yes for weakly integral braided categories of dimension below 1800.
 
-*How this was checked:* two web searches on 16 December 2026, read in excerpts, and one abstract. They found neither a proof nor a counterexample. None of the papers was read in full, so what is said about them here should be compared with the papers before anybody builds on it.
+- **All weakly integral categories of small dimension.** By the abstract of the same paper of Dong (https://arxiv.org/abs/2103.04553), every weakly integral fusion category of dimension below 120 is solvable or group-theoretical. Etingof, Nikshych and Ostrik had the bound 84.
+- **Small simple objects.** A braided weakly integral category whose simple objects have dimension at most 2 is solvable (https://arxiv.org/abs/1205.2394, from an excerpt).
+- **A way to a counterexample.** In a weakly group-theoretical category the dimensions of the simple objects divide the dimension of the category, in the sense of Theorem 1.5 of Etingof, Nikshych and Ostrik. A weakly integral category without this property would settle the question.
 
 A neighbouring question about the same objects: `every-fusion-category-is-pivotal`.
 
+## Claimed bounds, human verification pending
+
+S. Burciu, J. Dong and S. Palcoux, *Investigating the weakly group-theoretical problem for fusion categories*, overview of 7 December 2026, https://github.com/sebastienpalcoux/WGT-fusion-categories, still lists the question as open. It carries its own warning: "Prepared with GPT-6 Astra; human verification pending." So what follows are claims of that overview, not settled results:
+
+- Every weakly integral fusion category of dimension below 5400 is weakly group-theoretical.
+- Every weakly integral braided fusion category of dimension below 5400² = 29,160,000 is weakly group-theoretical.
+- A non-pointed simple integral modular category has rank at least 45, and at least 217 if its dimension is odd.
+
+The overview gives no proofs and refers to longer manuscripts in the same repository. We read only the overview.
+
+## Was it settled since? The check of 16 December 2026
+
+We found no proof and no counterexample. That is a weak statement, because the check was short:
+
+- About seven web searches, read in excerpts: for a proof, for a counterexample, for the equivalent form, and by names of people who work on it.
+- Two searches by title in OpenAI's public list of 783 preprints, as of that morning: nothing on this question.
+- *Not done:* a search by author or abstract on arXiv itself. Apart from the overview, none of the papers above was read in full for this page, so its statements about them should be compared with the papers before anybody builds on them.
+
 ## Attempts
 
-- None. Nobody here has worked on it.
+- 16 December 2026: stopped after the literature check, no road was tried.

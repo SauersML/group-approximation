@@ -17,6 +17,8 @@ A list, begun on 16 December 2026. These are questions that we expect not to ans
 | Does every finite world of particles whose size is a whole number come from finite groups? (Etingof, Nikshych, Ostrik) | statement and literature only; nobody works on it here | `weakly-integral-is-weakly-group-theoretical` |
 | Is a topological field theory known completely by its value at a point? (Baez, Dolan, Lurie) | preprints and outlines exist, no proof that is generally accepted; a plan for the statement in Lean | `cobordism-hypothesis` |
 | The Farrell-Jones conjecture for all groups | a table of what is known; no road to the full conjecture was tried | `farrell-jones-conjecture-for-all-groups` |
+| Is a repetition inside a repetition ever needed to describe a regular language, if "not" is allowed? | literature only; no road was tried. Three levels suffice (OpenAI), two are claimed | `generalized-star-height-is-at-most-one` |
+| Does Brownian motion reach the edge of a region in space always from a full sphere or from exactly a half-sphere of directions? (Burdzy) | statement and literature only; nobody works on it here | `brownian-approach-directions-sphere-or-hemisphere` |
 | Is there one good notion of a horizon for every infinite group? | open. An argument that the answer is no, already for one group, is written down and has no second reader yet | `every-group-has-one-horizon` |
 | Is there a quantum system with local rules whose energy no finite system comes close to? | begun; nothing written yet | |
 | Simpson's conjecture in its general form | begun; nothing written yet | |

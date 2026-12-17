@@ -27,5 +27,5 @@ the bound three applies to the word problem of every finite group, whatever the 
 most two the bound one was known. It also applies to regular languages that belong to infinite groups, for example to the geodesic
 words of a hyperbolic group (regular by Cannon and Gromov) and to the words that lie in a subgroup of finite index.
 
-**Not said.** It is not known whether height one always suffices; the paper gives no language of height two. No bound on the length
+**Not said.** It is not known whether height one always suffices; the paper gives no language of height two. The question has its own page, `generalized-star-height-is-at-most-one`; there you also find a claim of December 2026 that two levels suffice. No bound on the length
 of the expression is claimed.
