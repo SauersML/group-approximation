@@ -45,5 +45,7 @@ In [D] some repairs were proposed by this reviewer, and on both pages some wordi
 
 ## Names and versions on main
 
-- `a-full-deck-on-cubic-graphs-mixes-abruptly`: sha256 `a23ca32ac7d1bb2dd2c0bf525d54774ba7a421d4fdcd9edd32349dd95c4f7090`
+- `a-full-deck-on-cubic-graphs-mixes-abruptly`: sha256 `0d1bec46a23ca7484c73f7f13914293b252abd1763c4452a1f5a4862957b019e`
 - `a-full-deck-on-cubic-graphs-mixes-abruptly-proof`: sha256 `f214dbab69f53ffe243bcad748f20821dff3a8cb7f957877e7b57eb853fe6a7c`
+
+Later on 17 December 2026 `a-full-deck-on-cubic-graphs-mixes-abruptly` got a pointer to `a-full-deck-mixes-abruptly-from-degree-sixty-five-on`, where the full deck is settled in total variation from degree 65 on, and now says that the degrees from 4 to 64 are open. The reader has not read these lines. No statement and no step of a proof changed.
