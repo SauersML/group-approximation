@@ -38,7 +38,7 @@ On the length scale `2^k` empires need a time of about `1/f(2^k)` to double thei
 
 ## What is not answered
 
-* Rates that grow with the **larger** of the two empires, such as `r = f(max(|A|,|B|))` with `I(f) = ∞`. Part (b) covers them if `I(f) < ∞`.
+* Rates that grow with the **larger** of the two empires, `r = h(max(|A|,|B|))`. If `I(h) < ∞`, they percolate by (b). If `I(h) = ∞`, anything can happen: Proposition 9 of the draft gives such an `h` for which infinite empires appear at once, because rare large empires swallow everything around them. This `h` jumps very steeply. We expect that `h = C log` still does not percolate, but have no written proof.
 * Rates that are neither above a function with `I(f) < ∞` nor below one with `I(f) = ∞`. For example, a rate that is large for some lengths and tiny for others. Aldous, Ong and Zhou point out that larger rates need not percolate more easily, so for completely arbitrary rate functions no criterion in terms of size alone can be expected.
 * Three dimensions.
 
@@ -48,6 +48,14 @@ On the length scale `2^k` empires need a time of about `1/f(2^k)` to double thei
 * **An integral quantity for (b).** Let `w(a) = ∫_a^∞ dx/(x f(√x))`. The mean of `w(area of the empire of 0)` falls at each merger, and if large empires had enough contact with each other it would reach 0 in finite time. This breaks at thin layers of dust between large empires: they take almost no area, so no mean value sees them. The proof by scales deals with the dust by its probability.
 * **Letting the exponent of the tail get worse at each step of (a).** With rates `f(M^2)` at scale `M` and no use of the rarity of large empires, one only gets that `r ≤ f(L)` does not percolate if `f(x)/log x` has lower limit 0.
 
+## Computer checks
+
+Only the tool of part (a) was checked, not the theorem. `experiments/merging-regions/check2.py` goes through all graphs with at most 4 vertices, all target sets, at most two locked vertices at the start, `D = 2, 3, 4` and `s = 0.04, 0.1, 0.2, 0.25` (`D` is the largest number of neighbours a picked vertex may have). No failures were found in
+
+* the inequality of Lemma 2 (26964 cases, largest ratio of the two sides 0.96, tolerance 0.001),
+* the statement that merging two locked vertices does not raise `V` (12924 cases),
+* the bound of Proposition 3 against the exact mean of the real process at time `t = s`, with rate 1 for ordinary pairs and rate 10 for locked pairs (26964 cases).
+
 ## Status
 
-Proof written on 17 December 2026 by the author of the page on bounded rates. It has not been read by anybody else, and no computer check of the new parts has been made. A search for earlier results on this criterion has not been made yet; we do not claim priority.
+Proof written on 17 December 2026 by the author of the page on bounded rates. It has not been read by anybody else. A search for earlier results on this criterion has not been made yet; we do not claim priority.

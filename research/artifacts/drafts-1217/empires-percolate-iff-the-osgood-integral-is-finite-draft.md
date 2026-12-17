@@ -234,3 +234,15 @@ If the process is ergodic under translations, then `P(ζ ≤ T)` is 0 or 1, so t
 * **Lower bound on `r`**: at the start of the induction (every empire merges at rate at least `f(1)`) and in "Decay".
 * **The plane**: Part A uses `3v` for the number of edges. Part B uses that the outer border of an empire is one circuit.
 * **No monotonicity in `r`** is used, and no correlation inequality.
+
+## 11. The smaller empire cannot be replaced by the larger one in (a)
+
+**Proposition 9.** There is a nondecreasing `h` with `I(h) = ∞` such that the rates `r(A,B) = h(max(|A|,|B|))` give infinite empires at once: for all `δ > 0` and `N` the empire of 0 at time `δ` has at least `N` cells with probability tending to 1 as the torus grows. (So in the plane there is no process with these rates and only finite empires up to a positive time.)
+
+*Proof.* Let `N_1 = 1` and `δ_k = 1/k`. Let `h = c_k` on `[N_k, N_{k+1})`, where `1 ≤ c_1 ≤ c_2 ≤ ...` and `N_{k+1} = N_k ⌈e^{c_k}⌉`. Each of these intervals contributes at least 1 to `I(h)`, so `I(h) = ∞` for every choice of the `c_k`. We choose `c_k` when `N_k` is known.
+
+*Large empires exist somewhere, however large `c_k` is.* Take cells `z_1, ..., z_m` with mutual distances at least `3N_k`. As long as the empires of some of them have fewer than `N_k` cells, these empires are not adjacent, so they have no mergers in common, and each of them merges at rate at least `h(1) ≥ 1`. Each merger adds a cell. So the probability that all `m` empires have fewer than `N_k` cells at time `δ_k/2` is at most `(1 - p_k)^m`, where `p_k > 0` is the probability that a Poisson variable with mean `δ_k/2` is at least `N_k`. Choose `m` with `(1 - p_k)^m ≤ 2^-k`, and let `R_k` be such that the `m` cells can be placed within `R_k` steps of 0. Then `R_k` depends on `N_k` and `k` only.
+
+*They swallow what is around them.* Let `E` be the empire of some `z_j` with at least `N_k` cells at time `δ_k/2`. Take a path of cells from `z_j` to 0 with at most `R_k` steps. As long as 0 is not in `E`, let `p` be the first cell of the path that is not in `E`. The empire of `p` is adjacent to `E`, and they merge at rate at least `c_k`. So 0 is in `E` after a time with mean at most `R_k/c_k`. Choose `c_k ≥ 2^{k+1} R_k/δ_k`. By Markov's inequality this time is at most `δ_k/2` with probability at least `1 - 2^-k`.
+
+So for `k ≥ 1/δ` the empire of 0 has at least `N_k` cells at time `δ` with probability at least `1 - 2^{1-k}`. ∎
