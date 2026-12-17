@@ -57,7 +57,7 @@ example : IsAspherical Unit := by
 
 /-- Two points are not connected, so they are not aspherical. -/
 example : ¬ IsAspherical Bool := fun h ↦ by
-  haveI := h.1
+  have := h.1
   obtain ⟨x, hx⟩ := (isPreconnected_univ (α := Bool)).subsingleton.eq_empty_or_singleton.resolve_left
     Set.univ_nonempty.ne_empty
   have h1 : (true : Bool) ∈ ({x} : Set Bool) := hx ▸ Set.mem_univ _
@@ -78,8 +78,10 @@ example : ¬ IsHopfian (ℕ → Multiplicative ℤ) := by
   intro h
   have h1 : Function.Injective φ := h φ fun b ↦ ⟨fun n ↦ b (n - 1), rfl⟩
   have h2 : (fun n ↦ if n = 0 then Multiplicative.ofAdd (1 : ℤ) else 1) = (1 : ℕ → Multiplicative ℤ) :=
-    h1 (funext fun n ↦ if_neg n.succ_ne_zero)
-  exact one_ne_zero (Multiplicative.ofAdd.injective (congrFun h2 0))
+    h1 (funext fun n ↦ by
+      change (if n + 1 = 0 then Multiplicative.ofAdd (1 : ℤ) else 1) = (1 : Multiplicative ℤ)
+      simp)
+  simpa using congrFun h2 0
 
 /-! ## Maps -/
 
@@ -93,15 +95,15 @@ example : ¬ IsHomotopyEquivalence (ContinuousMap.const Bool true) := by
   rintro ⟨e, he⟩
   obtain ⟨F⟩ := e.left_inv
   have h1 : ∀ b : Bool, e.invFun true = b := fun b ↦ by
-    have h2 : F (0, b) = F (1, b) := PreconnectedSpace.constant inferInstance
-      (f := fun t : unitInterval ↦ F (t, b)) (F.continuous.comp (by fun_prop))
+    have hc : Continuous fun t : unitInterval ↦ F (t, b) := F.continuous.comp (by fun_prop)
+    have h2 : F (0, b) = F (1, b) := hc.isConst_of_preconnectedSpace 0 1
     have h3 : e.invFun (e.toFun b) = b := (F.apply_zero b).symm.trans (h2.trans (F.apply_one b))
     rwa [he, ContinuousMap.const_apply] at h3
   exact Bool.noConfusion ((h1 true).symm.trans (h1 false))
 
 /-- A constant map of two points is a covering map with two points over one of them. -/
 example : IsHomotopicToNontrivialCovering (ContinuousMap.const Bool true) :=
-  ⟨_, .refl _, .of_discreteTopology, fun h ↦ Bool.noConfusion (h (a₁ := true) (a₂ := false) rfl)⟩
+  ⟨_, .refl _, .of_discreteTopology _, fun h ↦ Bool.noConfusion (h (a₁ := true) (a₂ := false) rfl)⟩
 
 /-- The identity of a point is not homotopic to a non-trivial covering. -/
 example : ¬ IsHomotopicToNontrivialCovering (ContinuousMap.id Unit) := fun ⟨_, _, _, h⟩ ↦
