@@ -47,7 +47,7 @@ Theorem 1.7 of Blanca, Caputo, Chen, Parisi, Štefankovič and Vigoda says: for 
 
 Take for `α` the law of `R`; every vertex lies in `R` with probability `θ`. Take for `h` the density of `λ` with respect to `nu` on `W`. Then `Ent h = D_W(λ|nu)` and `nu[Ent_A h] = D^A(λ)`. This is (E). ∎
 
-*The quoted theorem, word for word* (arXiv:2103.07459, page 5):
+*The quoted theorem, word for word* (arXiv:2103.07459, version 1, page 5):
 
 > **Theorem 1.7.** For an arbitrary spin system on a graph of maximum degree Δ, if the system is η-spectrally independent and b-marginally bounded, then general block factorization of entropy (1.5) holds with constant C = C(b, η, Δ). Moreover, all heat-bath block dynamics have optimal mixing and optimal entropy decay. The constant C satisfies C = (2/b)^(O(Δ(1+η/b))).
 
