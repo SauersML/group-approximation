@@ -19,6 +19,7 @@ jobs:
     timeout-minutes: 340
     strategy:
       fail-fast: false
+      max-parallel: 2 # the other runs of this account need machines too
       matrix:
         part: [0, 1, 2, 3]
     steps:
