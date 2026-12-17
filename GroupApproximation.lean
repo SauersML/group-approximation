@@ -6194,6 +6194,16 @@ import GroupApproximation.GGT.VanKampen.GreendlingerLeaf.P01CellJunctionValue.Re
 import GroupApproximation.GGT.VanKampen.GreendlingerLeaf.P07LakeExclusion.LakeFillExterior
 import GroupApproximation.GGT.VanKampen.GreendlingerLeaf.P07LakeExclusion.LakeFillWalk
 import GroupApproximation.GGT.VanKampen.GreendlingerLeaf.P10ChordLift.Refinement
+import GroupApproximation.Growth.Frame.Defs
+import GroupApproximation.Growth.Rings.Adjoint
+import GroupApproximation.Growth.Rings.BoxAdjoint
+import GroupApproximation.Growth.Rings.Defs
+import GroupApproximation.Growth.Rings.Lists
+import GroupApproximation.Growth.Rings.Moves
+import GroupApproximation.Growth.Rings.Order
+import GroupApproximation.Growth.Rings.Rising
+import GroupApproximation.Growth.Rings.Semigroup
+import GroupApproximation.Growth.Rings.Window
 import GroupApproximation.HaglundCat0Group.Action
 import GroupApproximation.HaglundCat0Group.Comparison
 import GroupApproximation.HaglundCat0Group.Defs
