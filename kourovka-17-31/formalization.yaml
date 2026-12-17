@@ -6,18 +6,20 @@ project:
     A nontrivial soluble right-orderable group has infinite abelianization, finitely generated or not
     (Kourovka Notebook, Problem 17.31)
   description: >-
-    Problem 17.31 of the Kourovka Notebook, posed by V. V. Bludov and A. H. Rhemtulla, asks: "Can a
-    soluble right-orderable group have finite quotient by the derived subgroup?" The same question is
-    Problem 2.32 of the list of Bludov, Glass, Kopytov and Medvedev (arXiv:0906.2621). The answer is
+    In 2009 V. V. Bludov and A. H. Rhemtulla asked: "Can a soluble right-orderable group have finite
+    quotient by the derived subgroup?" This is Problem 2.32 of the list of Bludov, Glass, Kopytov and
+    Medvedev (arXiv:0906.2621, June 2009) and, in these words, Problem 17.31 of the Kourovka Notebook
+    (17th issue, 2010). The answer is
     no, apart from the trivial group. The compared theorem says: if a group is nontrivial, soluble and
     right-orderable, then its quotient by the derived subgroup is infinite. New is only the case of
-    groups that are not finitely generated. For finitely generated groups the answer follows at once
-    from Chiswell and Kropholler (1993). The proof has two parts.
+    groups that are not finitely generated. For finitely generated groups the answer follows from a result
+    that V. M. Tararin announced in 1991, and from the theorem of I. M. Chiswell and P. H. Kropholler
+    (1993). The proof has two parts.
     First, a nontrivial soluble group with finite abelianization has a nontrivial finitely generated
     subgroup without nonzero additive maps to the real numbers; the key step shows that finitely many
     conjugates of a set of normal generators catch the matching conjugates of any finite set. Second,
-    a nontrivial finitely generated soluble right-orderable group has such a map; this part of the
-    theorem of Chiswell and Kropholler is proved here from the definitions. No theorem from the
+    a nontrivial finitely generated soluble right-orderable group has such a map; this known
+    part is proved here from the definitions. No theorem from the
     literature is assumed. The proof uses the axioms propext, Classical.choice and Quot.sound. AI
     agents, directed by Sauers, found the argument and wrote the Lean proof and this text. No human
     expert has reviewed it.
@@ -47,9 +49,9 @@ sources:
       Chiswell and Kropholler, by title and a few of them by text; and parts of the Russian text of
       Bludov, Kopytov and Rhemtulla (Algebra i Logika 48:3 (2009), 291-308). No earlier answer was
       found. A second, separate search on the same day, also in zbMATH, MathOverflow and the papers that
-      cite the list of 2009, by title, found none either. MathSciNet was not searched. Not opened: V. M. Tararin, On convex subgroups of right-ordered groups (Siberian Math. J. 35
-      (1994), 1036-1039), of which only the quotation of its Theorem 3 by Linnell and the review Zbl 0851.06006 were
-      seen; the book of
+      cite the list of 2009, by title, found none either. MathSciNet was not searched. The two papers of
+      V. M. Tararin listed below were read in the Russian original, the one of 1991 as an abstract. Not
+      opened: the full article behind that abstract, deposited at VINITI (No. 134-B 91); the book of
       Kopytov and Medvedev on right-ordered groups (1996); Longobardi and Maj, On some classes of
       orderable groups (1998). Of Longobardi, Maj and Rhemtulla (Proc. Amer. Math. Soc. 128 (2000),
       637-641) we know only the abstract.
@@ -88,7 +90,7 @@ sources:
     location: "Canad. Math. Bull. 36 (1993), 22-29"
     relationship: background
     note: >-
-      The result for finitely generated groups (Theorem A). The part that is needed is proved here from
+      The result for finitely generated groups (Theorem A), with a complete published proof. The part that is needed is proved here from
       the definitions, not assumed. Several steps of that proof are similar to steps in this paper: the
       convex hull of a normal subgroup (Lemmas 3 and 4), comparing convex hulls (Section 4), counting
       powers of one element with a bounded error (page 23), and the argument on commutators
@@ -102,7 +104,7 @@ sources:
     location: "page 1"
     relationship: background
     note: >-
-      Source of the definition of a right-ordered group, and of our knowledge of Tararin's theorem.
+      Source of the definition of a right-ordered group. Quotes Theorem 3 of Tararin (1994).
 
   - title: "Amenable groups that act on the line"
     authors: ["D. Witte Morris"]
@@ -196,16 +198,52 @@ sources:
       Counting powers of one element to get a map to the reals goes back to this theorem. Not
       opened; cited from general knowledge.
 
+  - title: "On radical right-orderable groups"
+    authors: ["V. M. Tararin"]
+    year: "1991"
+    type: paper
+    id: "https://www.mathnet.ru/eng/smj3534"
+    location: "Sibirsk. Mat. Zh. 32:5 (1991), 203-204, Theorem 1"
+    relationship: background
+    note: >-
+      Abstract of a deposited article; the article itself was not opened. A right-orderable group that is
+      an extension of a radical group by a periodic group has a right order with Archimedean jumps. The
+      finitely generated case of the question follows, because a finitely generated nontrivial group has a
+      largest proper convex subgroup.
+
   - title: "On convex subgroups of right-ordered groups"
     authors: ["V. M. Tararin"]
     year: "1994"
     type: paper
-    location: "Siberian Math. J. 35 (1994), 1036-1039, Theorem 3"
+    id: "https://www.mathnet.ru/eng/smj711"
+    location: "Sibirsk. Mat. Zh. 35:5 (1994), 1165-1170, Theorem 3 on page 1169; English in Siberian Math. J. 35 (1994), 1036-1039"
     relationship: background
     note: >-
-      The nearest earlier theorem that was found for groups that are not finitely
-      generated: extensions of an abelian group by a finitely generated soluble group. Not opened;
-      cited from Linnell.
+      The nearest earlier theorem that was found for groups that are not finitely generated. The derived
+      subgroup of a soluble right-orderable group that is an extension of an abelian group by a finitely
+      generated group is contained in a proper subgroup that is convex in some right order. So the
+      abelianization of such a group, if it is not trivial, is infinite. The proof uses that the quotient
+      is finitely generated. Read in the Russian original.
+
+  - title: "On normal relatively convex subgroups of soluble orderable groups"
+    authors: ["V. V. Bludov", "V. M. Kopytov", "A. H. Rhemtulla"]
+    year: "2009"
+    type: paper
+    location: "Algebra i Logika 48:3 (2009), 291-308 (Russian); English in Algebra and Logic 48 (2009), 163-172"
+    relationship: background
+    note: >-
+      A soluble orderable group whose quotient by the derived subgroup is periodic, the solution of Problem
+      3.5 of the list of 2009. Title translated from the Russian; read in part.
+
+  - title: "Right orderable groups that are not locally indicable"
+    authors: ["G. M. Bergman"]
+    year: "1991"
+    type: paper
+    location: "Pacific J. Math. 147 (1991), 243-248"
+    relationship: background
+    note: >-
+      Right-orderable groups that are equal to their derived subgroup; motivation only. Not opened; cited
+      from Chiswell and Kropholler.
 
 related_formalizations: []
 
@@ -268,13 +306,15 @@ alignment:
         The theorem is the negative answer to the question, for nontrivial groups.
 
 acknowledgements: >-
-  The question is due to V. V. Bludov and A. H. Rhemtulla, in the Kourovka Notebook edited by
-  E. I. Khukhro and V. D. Mazurov; it is also in the list of V. V. Bludov, A. M. W. Glass, V. M. Kopytov and
-  N. Ya. Medvedev. The case of finitely generated groups is due to I. M. Chiswell and P. H. Kropholler,
-  after A. H. Rhemtulla for polycyclic groups, and in greater generality to D. Witte Morris with an idea
-  of É. Ghys. The second part of the proof is a special case of Theorem 3.1 of Y. Antolín and C. Rivas,
-  with a different proof. Steps of the proof are similar to work of these authors and of O. Hölder, P. Conrad,
-  J. F. Plante (as explained by B. Farb and J. Franks), A. S. Sikora, Y. Antolín and C. Rivas, and
-  J. Brum, N. Matte Bon, C. Rivas and M. Triestino. The nearest earlier theorem for other groups is due
-  to V. M. Tararin, quoted by P. A. Linnell. Built on Lean 4 and Mathlib, with the work of all their
-  contributors. We claim no approval by anybody cited here.
+  The question is due to V. V. Bludov and A. H. Rhemtulla. It is in the list of V. V. Bludov,
+  A. M. W. Glass, V. M. Kopytov and N. Ya. Medvedev and in the Kourovka Notebook, edited by E. I. Khukhro
+  and V. D. Mazurov. The case of finitely generated groups follows from a result that V. M. Tararin announced
+  in 1991; I. M. Chiswell and P. H. Kropholler published a proof in 1993, after A. H. Rhemtulla for polycyclic
+  groups, and D. Witte Morris extended it to amenable groups, with an idea of É. Ghys. The nearest earlier
+  theorem for other groups is due to V. M. Tararin (1994), quoted by P. A. Linnell. The second part of the proof
+  is a special case of a theorem of Y. Antolín and C. Rivas, with a different proof. Its steps are similar to
+  work of Chiswell and Kropholler, O. Hölder, J. F. Plante (as explained by B. Farb and J. Franks),
+  A. S. Sikora, É. Ghys, and J. Brum, N. Matte Bon, C. Rivas and M. Triestino. Right-ordered groups were
+  studied by P. Conrad. Examples that motivate the theorem are due to G. M. Bergman and to V. V. Bludov,
+  V. M. Kopytov and A. H. Rhemtulla. Built on Lean 4 and Mathlib, with the work of all their contributors. We
+  claim no approval by anybody cited here.

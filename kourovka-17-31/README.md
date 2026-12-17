@@ -1,169 +1,102 @@
-# A nontrivial soluble right-orderable group has infinite abelianization, finitely generated or not
-
-*New is only the case of groups that are not finitely generated. For finitely generated groups the
-answer follows at once from Chiswell and Kropholler (1993).*
-
-A group is *right-orderable* if it has a total order such that `a < b` implies `a c < b c`. This
-package proves that the quotient of a nontrivial soluble right-orderable group by its derived subgroup
-is infinite.
-
-## What this builds on
-
-**The question.** It was asked by V. V. Bludov and A. H. Rhemtulla in the *Kourovka Notebook*, edited by
-E. I. Khukhro and V. D. Mazurov, 17th issue (2010). It is also in the list of V. V. Bludov, A. M. W. Glass,
-V. M. Kopytov and N. Ya. Medvedev, on arXiv since June 2009.
-
-**The notions.**
-
-- Right-ordered groups are defined here as in Chiswell and Kropholler, page 22, and in Linnell, page 1. They
-  were studied by P. Conrad, *Right-ordered groups*, Michigan Math. J. 6 (1959), 267-275.
-- The total left-invariant preorders of the second part are the *relative orders* of Y. Antolín and
-  C. Rivas, *The space of relative orders and a generalization of Morris indicability theorem*,
-  J. Topol. Anal. 13 (2021), 75-85, [arXiv:1802.05217](https://arxiv.org/abs/1802.05217), Definition 1.3, which
-  they call folklore.
-
-**Finitely generated groups.** That nontrivial finitely generated soluble right-orderable groups map onto
-the integers is Theorem A of I. M. Chiswell and P. H. Kropholler, *Soluble right orderable groups are locally
-indicable*, Canad. Math. Bull. 36 (1993), 22-29. It generalises a result of A. H. Rhemtulla on polycyclic
-groups (*Polycyclic right ordered groups*, Lecture Notes in Math. 848 (1981), 230-234). D. Witte Morris
-proved it for all amenable groups, with an idea of É. Ghys. So the *statement* of the second part below,
-`hasHom_of_preorder`, is not new: the group acts on the ordered set of classes of the preorder, and
-Theorem A applies to the quotient that acts faithfully. It is also a special case of Theorem 3.1 of Antolín and
-Rivas: a finitely generated group with a proper, relatively convex and co-amenable subgroup maps onto the
-integers. Here that subgroup consists of the elements equivalent to 1; it contains a term of the derived
-series, and so it is co-amenable. The proof given here is a different one. It starts from the definitions, and
-most of its steps have forerunners:
-
-- *The coarser preorder* corresponds to the convex hull of a normal subgroup and the order on its cosets:
-  Chiswell and Kropholler, Lemmas 3 and 4.
-- *Comparing the intervals spanned by the powers of an element* is similar to the comparison of convex hulls
-  inside an abelian normal subgroup in Section 4 of Chiswell and Kropholler. It is also similar to the invariant
-  families of intervals, any two of them nested or disjoint, which J. Brum, N. Matte Bon, C. Rivas and
-  M. Triestino obtain from an abelian normal subgroup (*Solvable groups and affine actions on the line*,
-  J. Éc. polytech. Math. 12 (2025), 23-69, [arXiv:2209.00091](https://arxiv.org/abs/2209.00091), Section 5.2).
-- *The limit along an ultrafilter* is a compactness argument. Lemma 8 of Chiswell and Kropholler is one, too.
-  The space of all left orders of a group is compact by A. S. Sikora, *Topology on the spaces of orderings of
-  groups*, Bull. London Math. Soc. 36 (2004), 519-526, and by an observation of Ghys that Witte Morris
-  reports; for relative orders see Theorem 1.4 of Antolín and Rivas.
-- *Counting powers of one element* goes back to O. Hölder's theorem on Archimedean orders (1901). Chiswell and
-  Kropholler do it for a central element in a group that need not be commutative, and note that the count is
-  additive up to an error of 0 or 1 (page 23, and the proof of Theorem B(iv)).
-- *That conjugation multiplies the map `t` by a positive number, and that these numbers give a map to the
-  reals*, is the idea of J. F. Plante, *Solvable groups acting on the line*, Trans. Amer. Math. Soc. 278 (1983),
-  401-414, there for measures. B. Farb and J. Franks explain it in *Group actions on one-manifolds, II:
-  Extensions of Hölder's Theorem*, [arXiv:math/0102025](https://arxiv.org/abs/math/0102025), Section 3.
-- *That `t` vanishes on commutators*, because a commutator with a power grows while the count stays bounded, is
-  close to the proof of Theorem B(ii) of Chiswell and Kropholler.
-
-**Groups that are not finitely generated.** The nearest earlier theorem that was found is V. M. Tararin's, see
-the next section. That a soluble group with finite abelianization is generated, as a normal subgroup, by
-representatives of the abelianization is standard. For the main step of the first part, `catch_conjugates`, no
-earlier source was found.
-
-**Lean 4 and Mathlib,** with the work of all their contributors.
-
-*What was opened:* the paper of Chiswell and Kropholler; the introduction and Section 1 of Witte Morris; the
-introduction of Antolín and Rivas and their Theorem 3.1; in Brum et al. and in Farb and Franks the passages
-named above; page 1 of Linnell; and the two problem lists. The works of Conrad, Hölder, Plante, Rhemtulla, Sikora and Tararin were not
-opened; they are cited from these papers or, for Hölder, from general knowledge.
-
-We claim no approval by anybody cited here.
+# A nontrivial soluble right-orderable group has infinite abelianization
 
 ## The question
 
-*Unsolved Problems in Group Theory. The Kourovka Notebook*, No. 21, arXiv:1401.0300v52
-(14 December 2026), Problem 17.31, page 115, V. V. Bludov and A. H. Rhemtulla:
+In 2009 V. V. Bludov and A. H. Rhemtulla asked:
 
 > Can a soluble right-orderable group have finite quotient by the derived subgroup?
 
-It is also Problem 2.32 of V. V. Bludov, A. M. W. Glass, V. M. Kopytov and N. Ya. Medvedev, *Unsolved
-problems in ordered and orderable groups*, arXiv:0906.2621, page 12.
+This is Problem 2.32 in the [list of V. V. Bludov, A. M. W. Glass, V. M. Kopytov and N. Ya.
+Medvedev](https://arxiv.org/abs/0906.2621) (June 2009) and, in these words, Problem 17.31 of the
+[*Kourovka Notebook*](https://arxiv.org/abs/1401.0300) (17th issue, 2010). A group is *right-orderable* if it has a total order such
+that `a < b` implies `a c < b c`.
 
-**The question was asked in 2009.** The arXiv list, posted on 15 June 2009, has it under the heading "New
-problems". The Notebook has it since 2010, under the heading "Problems from the 17th Issue (2010)". No older
-source was found; the Russian list that the arXiv list continues was not opened.
+## The answer
 
-**The answer is no, apart from the trivial group.**
+**No, apart from the trivial group: a nontrivial soluble right-orderable group has infinite abelianization.**
 
-What was known before: for finitely generated groups the result is due to I. M. Chiswell and
-P. H. Kropholler (Canad. Math. Bull. 36 (1993), 22-29). D. Witte Morris, *Amenable groups that act on
-the line* (Algebr. Geom. Topol. 6 (2006), 2509-2518), gives the same for all finitely generated
-amenable groups. Both prove that the group is locally indicable, which says nothing about the
-abelianization of a group that is not finitely generated. The nearest earlier result that was found for other
-groups is a theorem of V. M. Tararin on extensions of an abelian group by a finitely generated soluble group
-(*On convex subgroups of right-ordered groups*, Siberian Math. J. 35 (1994), 1036-1039, Theorem 3). That paper
-was not opened; the theorem is cited as P. A. Linnell quotes it, *Left ordered groups with no
-nonabelian free subgroups*, [arXiv:math/0007087](https://arxiv.org/abs/math/0007087), page 1.
+New is only the case of groups that are not finitely generated.
 
-On 16 December 2026 two separate searches by AI agents found no earlier answer for groups that are not
-finitely generated. Among other places arXiv, zbMATH and the DataCite register, which contains Zenodo, were
-searched; MathSciNet was not. Tararin's paper and the book of V. M. Kopytov and N. Ya. Medvedev, *Right-ordered
-groups* (1996), were not opened. A search can miss work, and no claim of priority is made. `formalization.yaml`
-says more about what was searched.
+Right-orderable groups are the groups that act faithfully on some totally ordered set and preserve the order. In general they can be
+equal to their derived subgroup, as G. M. Bergman showed in 1991. Soluble ones behave better: each nontrivial finitely generated
+subgroup maps onto the integers. But a group that is not finitely generated is only the union of such subgroups, and their maps need
+not fit together. There is even a soluble group with a two-sided order whose abelianization is periodic
+([Problem 3.5 of the list](https://arxiv.org/abs/0906.2621), solved by Bludov, Kopytov and Rhemtulla), so it has no map onto the
+integers at all. The theorem says that nevertheless the abelianization is never finite.
 
-## The statement
+## The theorem
 
-[`Kourovka1731/Challenge.lean`](Kourovka1731/Challenge.lean) uses only Mathlib and one definition,
-`RightOrderable`, which writes out the four conditions on a strict total order that is invariant under
-multiplication from the right. The theorem `kourovka_17_31` says: if `G` is a group with at least two
-elements, soluble and right-orderable, then `G ⧸ commutator G` is infinite.
+**`kourovka_17_31`.** Let `G` be a group with at least two elements that is soluble and right-orderable. Then the quotient of `G` by
+its derived subgroup is infinite.
 
-Differences from the printed question:
+No theorem from the literature is assumed. The definition of right-orderable is written out; everything else in the statement is
+Mathlib's.
 
-- The question does not exclude the trivial group, for which the answer is trivially yes. The theorem
-  has the hypothesis `Nontrivial G`.
-- The theorem says that the quotient is infinite, not that `G` maps onto the integers. That would be
-  false in general: by the solution of Problem 3.5 of arXiv:0906.2621 there is a soluble orderable
-  group whose quotient by the derived subgroup is periodic.
+## The idea
 
-## The proof
+Suppose that `G` is a counterexample. Then some nontrivial finitely generated subgroup `H` has no nonzero homomorphism to the real
+numbers. But `H` is soluble and right-orderable, and such a homomorphism must exist.
 
-No theorem from the literature is assumed. Suppose that `G` is nontrivial, soluble and right-orderable,
-with finite abelianization.
+1. **Finitely many normal generators.** Choose a finite set `E` of representatives of the abelianization. Since `G` is soluble, `E`
+   generates `G` as a normal subgroup.
+2. **Catching conjugates.** For every finite set `X` there is a finite nonempty set `F` such that, for *every* `g` in `F`, the
+   conjugate `g X g⁻¹` lies in the subgroup `H` generated by the elements `f e f⁻¹` with `f` in `F` and `e` in `E`. To see this, write
+   `X` through conjugates `r e r⁻¹` and go down the derived series. The trick is to apply the previous stage to the conjugating
+   elements `r`, not to `X`.
+3. **The choice of `X`.** Each `e` in `E` has a power that is a product of commutators. Let `X` contain the elements that occur in
+   them. Then each generator `g e g⁻¹` of `H` has a power in the derived subgroup of `H`. So `H` has no nonzero homomorphism to the
+   real numbers.
+4. **The homomorphism.** Take a finitely generated group with a nontrivial total left-invariant preorder, and let `A` be the last term
+   of the derived series that is not trivial for it. Either a coarser preorder, or a limit of preorders along an ultrafilter, makes `A`
+   trivial, and induction applies. Or the powers of one element `a` of `A` reach above and below everything. Then counting powers of
+   `a` gives an additive map `t` on `A`, and conjugation by `h` multiplies `t` by a number `c(h) > 0`. If `c` is not constant, its
+   logarithm is the homomorphism. If `c = 1`, the count is additive on the whole group up to a bounded error, and so `t` vanishes on
+   commutators. This is only possible if `A` is the whole group, and then `t` is the homomorphism.
 
-**First part** (`Kourovka1731/Conjugates.lean`). A finite set `E` of representatives of the
-abelianization generates `G` as a normal subgroup, because `G` is soluble. For every finite set `X`
-there is a finite nonempty set `F` such that, for all `g` in `F`, the conjugate `g X g⁻¹` lies in the
-subgroup `H` generated by the conjugates of `E` by elements of `F` (`catch_conjugates`). The proof goes
-down the derived series: write `X` through conjugates of `E`, and apply the previous stage to the
-conjugating elements. Now choose `X` so large that each `e` in `E` has a power in the derived subgroup
-of the group generated by `X`. The conjugates of `e` that generate `H` then have powers in the derived
-subgroup of `H`. So `H` is finitely generated and nontrivial, and every additive map from `H` to the
-real numbers is zero.
+## What this builds on
 
-**Second part** (`Kourovka1731/Preorder.lean`). A finitely generated group with a nontrivial total
-left-invariant preorder, for which some term of the derived series is trivial, has a nonzero additive
-map to the real numbers (`hasHom_of_preorder`). This contains what is needed of the theorem of Chiswell
-and Kropholler. It is an induction on the number of that term. Let `A` be the term before it. Either a
-coarser preorder or a preorder built with an ultrafilter makes `A` trivial, and the induction applies;
-or the powers of one element `a` of `A` reach above and below every element. In the last case counting
-powers of `a` gives an additive map `t` on `A`, and conjugation by `h` multiplies `t` by a positive
-number `c(h)`. If `c` is not constant, its logarithm is the map. If `c = 1`, then counting powers of
-`a` is additive on the whole group up to a bounded error, and so `t` vanishes on commutators; this is
-only possible if `A` is the whole group, and then `t` is the map.
+Works marked ° were not opened; they are cited from the others.
 
-`Kourovka1731/Solution.lean` puts the two parts together: `H` is soluble and right-orderable, so it has
-a nonzero additive map to the real numbers, a contradiction.
+* **Finitely generated groups.** V. M. Tararin announced in 1991 that every right-orderable group that is an extension of a radical
+  group by a periodic group has a right order with Archimedean jumps ([*On radical right-orderable
+  groups*](https://www.mathnet.ru/eng/smj3534), Sibirsk. Mat. Zh. 32:5, an abstract; the full article° was deposited). The finitely
+  generated case follows. I. M. Chiswell and P. H. Kropholler published a proof in 1993 ([*Soluble right orderable groups are locally
+  indicable*](https://doi.org/10.4153/CMB-1993-004-2), Canad. Math. Bull. 36), after A. H. Rhemtulla° for polycyclic groups (1981).
+  D. Witte Morris extended it to [amenable groups](https://arxiv.org/abs/math/0606232) (2006), with an idea of É. Ghys.
+* **Other groups.** Tararin's [*On convex subgroups of right-ordered groups*](https://www.mathnet.ru/eng/smj711) (Sibirsk. Mat.
+  Zh. 35:5, 1994), Theorem 3: if a soluble right-orderable group is an extension of an abelian group by a finitely generated group, its
+  derived subgroup lies in a proper subgroup that is convex in some right order. So its abelianization is infinite, if the group is
+  not trivial. The proof uses that the quotient is finitely generated. What is added here is the general case, by steps 1 to 3. No
+  earlier source was found for step 2.
+* **Step 4** is a special case of Theorem 3.1 of [Y. Antolín and C. Rivas](https://arxiv.org/abs/1802.05217) on relative orders, with a
+  different proof. Its parts have forerunners. Convex hulls of normal subgroups, counting powers with a bounded error, and the argument
+  on commutators are in Chiswell and Kropholler. Counting powers goes back to O. Hölder° (1901). Nested intervals from an abelian
+  normal subgroup are used by [J. Brum, N. Matte Bon, C. Rivas and M. Triestino](https://arxiv.org/abs/2209.00091). The limit is like
+  the compactness of the space of orders (A. S. Sikora°, Ghys). The factor `c` is an idea of J. F. Plante° (1983), explained by
+  [B. Farb and J. Franks](https://arxiv.org/abs/math/0102025).
+* **Right-ordered groups** were studied by P. Conrad° (1959). Bergman's examples are in Pacific J. Math. 147 (1991)°.
+* **Lean 4 and Mathlib**, with the work of all their contributors.
 
-## Checking it
+We found no earlier answer for groups that are not finitely generated. The book of V. M. Kopytov and N. Ya. Medvedev, *Right-ordered
+groups* (1996), was not opened. We claim no approval by anybody cited here.
 
-`comparator-kourovka-17-31.json` names the compared theorem. The workflow
-`Palomar package` builds the package, prints the axioms of the compared theorem
-(only `propext`, `Classical.choice` and `Quot.sound` are allowed), checks every proof of the package once more in
-Lean's kernel (Mathlib is not checked again) and, when the commit message asks for it, runs the complete Palomar
-preflight. `Kourovka1731/ModelTests.lean` tries the definition on known examples and is not part of the statement.
+## What can be reused
 
-On 16 December 2026 the workflow built commit `7d871e77f80b73f2616152b79b6678aa11a6e820` without errors
-([run 49905814725](https://github.com/SauersML/group-approximation/actions/runs/49905814725)). The compared theorem
-depends only on the three axioms above. The kernel check accepted `Preorder`, `Conjugates`, `Solution` and
-`ModelTests`. The only `sorry` is the one in `Challenge.lean`, which states the theorem without proof. The build was
-made when the package had a branch of its own. It has been moved into this folder since, and no Lean file was
-changed.
+* **`catch_conjugates`**, for all groups. Let `E` generate `G` as a normal subgroup, and let `d` be a natural number. For every finite
+  set `X` in `G` there is a finite nonempty set `F` in `G` such that, for all `g` in `F` and `x` in `X`, the element `g x g⁻¹` lies in
+  the product of the `d`-th derived subgroup of `G` and the subgroup generated by all `f e f⁻¹` with `f` in `F` and `e` in `E`.
+* **`exists_finite_no_hom`**, without any order. A nontrivial soluble group with finite abelianization has a nontrivial finitely
+  generated subgroup without nonzero homomorphisms to the real numbers.
+* **`hasHom_of_preorder`.** Let `H` be a finitely generated group with a total left-invariant preorder for which not all elements are
+  equivalent to `1`. If all elements of some term of the derived series are equivalent to `1`, then `H` has a nonzero homomorphism to the
+  real numbers.
+
+## Scope
+
+The theorem says that the abelianization is infinite, not that the group maps onto the integers; the example above shows that this can
+fail. The trivial group is excluded by a hypothesis.
 
 ## How it was made
 
-AI agents, directed by Sauers, found the argument, checked it and wrote the Lean files and all text. One of
-the agents that read the proof found the short form of the last step of the first part. The AI systems used are
-not named here. No human expert has reviewed this work.
-
-Released under the Apache License 2.0; see [`LICENSE`](LICENSE).
+AI agents, directed by Sauers, found the argument and wrote the Lean proof and all text. The AI systems used are not named here. The
+proof uses Mathlib and Lean's three standard axioms. No human expert has reviewed this work. Licence: Apache 2.0.

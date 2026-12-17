@@ -26,7 +26,7 @@ AI agents, directed by Sauers, wrote the proofs and texts. No human expert has r
 | [`hopf-degree-one`](hopf-degree-one/README.md) | Hopf's question on maps of degree one: the answer is no |
 | [`kambites-question-5-4`](kambites-question-5-4/README.md) | Soficity of a monoid is not determined by the right action of its units |
 | [`kit-test`](kit-test/README.md) | Packaging test |
-| [`kourovka-17-31`](kourovka-17-31/README.md) | A nontrivial soluble right-orderable group has infinite abelianization, finitely generated or not |
+| [`kourovka-17-31`](kourovka-17-31/README.md) | A nontrivial soluble right-orderable group has infinite abelianization |
 | [`locally-indicable-nonsofic`](locally-indicable-nonsofic/README.md) | A left-orderable, locally indicable group that is not hyperlinear |
 | [`multispinal-group`](multispinal-group/README.md) | A multispinal group that is not amenable |
 | [`naive-entropy`](naive-entropy/README.md) | Infinite stabilizers force naive entropy zero |
