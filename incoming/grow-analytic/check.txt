@@ -1,4 +1,4 @@
-# grow-analytic, 2026-12-17T20:16Z: Growth: bounded analytic functions of a perturbation, and contractions in a complex neighbourhood
+# grow-analytic, 2026-12-17T22:14Z: Growth: bounded analytic functions of a perturbation, and contractions in a complex neighbourhood
 GroupApproximation.Growth.Analytic.Statement
 GroupApproximation.Growth.Analytic.Vitali GroupApproximation.Growth.Analytic.exists_limit GroupApproximation.Growth.Analytic.tendsto_of_small
 GroupApproximation.Growth.Analytic.Contraction GroupApproximation.Growth.Analytic.norm_exp_smul_le_one GroupApproximation.Growth.Analytic.differentiable_evolve_mix
@@ -8,3 +8,4 @@ GroupApproximation.Growth.Analytic.Chains GroupApproximation.Growth.Analytic.cha
 GroupApproximation.Growth.Analytic.Main GroupApproximation.Growth.Analytic.vitali GroupApproximation.Growth.Analytic.contracts GroupApproximation.Growth.Analytic.stripIsDomain GroupApproximation.Growth.Analytic.nonpositiveInStrip GroupApproximation.Growth.Analytic.energyOfKernel GroupApproximation.Growth.Analytic.chainComparison GroupApproximation.Growth.Analytic.fromSmallToAll
 GroupApproximation.Growth.Analytic.Clocks GroupApproximation.Growth.Rings.exists_generator GroupApproximation.Growth.Rings.energy_of_chains GroupApproximation.Growth.Rings.exists_multiply GroupApproximation.Growth.Rings.isAdjoint_restrict GroupApproximation.Growth.Rings.semi_restrict
 GroupApproximation.Growth.Analytic.Blend GroupApproximation.Growth.Rings.tendsto_of_small_blend
+GroupApproximation.Growth.Analytic.Series GroupApproximation.Growth.Analytic.hasSum_exp_apply GroupApproximation.Growth.Analytic.exp_apply_eq_tsum

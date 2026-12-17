@@ -1,5 +1,6 @@
 import GroupApproximation.Growth.Analytic.Chains
 import GroupApproximation.Growth.Analytic.Energy
+import GroupApproximation.Growth.Analytic.Series
 import GroupApproximation.Growth.Rings.Semigroup
 
 /-!
@@ -52,12 +53,22 @@ theorem semi_restrict (R : Rings Ω I) (S : Set Ω) (hS : ∀ i, ∀ x ∈ S, R.
 theorem jump_restrict (R : Rings Ω I) (S : Set Ω) (hS : ∀ i, ∀ x ∈ S, R.move i x ∈ S) (x y : S) :
     (R.restrict S hS).jump x y = R.jump x y := by
   unfold jump
-  exact sum_congr rfl fun i _ ↦ if_congr Subtype.ext_iff rfl rfl
+  refine sum_congr rfl fun i _ ↦ ?_
+  by_cases h : (R.restrict S hS).move i x = y
+  · have h' : R.move i x = (y : Ω) := congrArg Subtype.val h
+    exact (if_pos h).trans (if_pos h').symm
+  · have h' : ¬R.move i x = (y : Ω) := fun e ↦ h (Subtype.ext e)
+    exact (if_neg h).trans (if_neg h').symm
 
 theorem leave_restrict (R : Rings Ω I) (S : Set Ω) (hS : ∀ i, ∀ x ∈ S, R.move i x ∈ S) (x : S) :
     (R.restrict S hS).leave x = R.leave x := by
   unfold leave
-  exact sum_congr rfl fun i _ ↦ if_congr Subtype.ext_iff rfl rfl
+  refine sum_congr rfl fun i _ ↦ ?_
+  by_cases h : (R.restrict S hS).move i x = x
+  · have h' : R.move i x = (x : Ω) := congrArg Subtype.val h
+    exact (if_pos h).trans (if_pos h').symm
+  · have h' : ¬R.move i x = (x : Ω) := fun e ↦ h (Subtype.ext e)
+    exact (if_neg h).trans (if_neg h').symm
 
 /-- A measure that is constant on the smaller set becomes the counting measure. -/
 theorem isAdjoint_restrict {R : Rings Ω I} {R' : Rings Ω I'} {μ : Ω → ℝ} {w : ℝ}
@@ -184,15 +195,6 @@ theorem hasSum_kernel_mul (R : Rings Ω I) (x : Ω) (G : Ω → ℂ) :
 
 /-! ### The operator -/
 
-/-- The value at a state, as a continuous linear functional. -/
-noncomputable def coord (x : Ω) : lp (fun _ : Ω ↦ ℂ) 2 →L[ℂ] ℂ :=
-  LinearMap.mkContinuous
-    { toFun := fun G ↦ G x
-      map_add' := fun _ _ ↦ rfl
-      map_smul' := fun _ _ ↦ rfl } 1 fun G ↦ by
-    rw [one_mul]
-    exact lp.norm_apply_le_norm (by norm_num) G x
-
 /-- If a bounded operator acts as the generator, its exponential acts as the semigroup. -/
 theorem exp_apply_eq_semi {R : Rings Ω I} {Q : lp (fun _ : Ω ↦ ℂ) 2 →L[ℂ] lp (fun _ : Ω ↦ ℂ) 2}
     (hQ : ∀ G x, Q G x = ∑ i, (R.rate i : ℂ) * (G (R.move i x) - G x)) (t : ℝ)
@@ -202,36 +204,14 @@ theorem exp_apply_eq_semi {R : Rings Ω I} {Q : lp (fun _ : Ω ↦ ℂ) 2 →L[�
     refine tame_of_bounded (M := ‖G‖) fun y ↦ ?_
     have h1 : ‖G y‖ ≤ ‖G‖ := lp.norm_apply_le_norm (by norm_num) G y
     rwa [hg y, Complex.norm_real, Real.norm_eq_abs] at h1
-  have hpow : ∀ (n : ℕ) (y : Ω), (Q ^ n) G y = (((R.gen ^ n) g y : ℝ) : ℂ) := by
-    intro n
-    induction n with
-    | zero =>
-      intro y
-      rw [pow_zero, pow_zero]
-      exact hg y
-    | succ n ih =>
-      intro y
-      rw [pow_succ', pow_succ']
-      change Q ((Q ^ n) G) y = ((R.gen ((R.gen ^ n) g) y : ℝ) : ℂ)
-      rw [hQ, gen_apply, Complex.ofReal_sum]
-      exact sum_congr rfl fun i _ ↦ by rw [ih, ih, Complex.ofReal_mul, Complex.ofReal_sub]
-  have h1 := (coord x).hasSum ((ContinuousLinearMap.apply ℂ (lp (fun _ : Ω ↦ ℂ) 2) G).hasSum
-    (NormedSpace.exp_series_hasSum_exp' (𝕂 := ℂ) ((t : ℂ) • Q)))
-  have h2 : HasSum (fun n : ℕ ↦ ((t ^ n / (n ! : ℝ) * (R.gen ^ n) g x : ℝ) : ℂ))
-      (NormedSpace.exp ((t : ℂ) • Q) G x) := by
-    have e : (fun n : ℕ ↦ ((t ^ n / (n ! : ℝ) * (R.gen ^ n) g x : ℝ) : ℂ)) = fun n : ℕ ↦
-        coord x (ContinuousLinearMap.apply ℂ (lp (fun _ : Ω ↦ ℂ) 2) G
-          (((n ! : ℂ)⁻¹) • ((t : ℂ) • Q) ^ n)) := by
-      funext n
-      rw [smul_pow]
-      change _ = (n ! : ℂ)⁻¹ * ((t : ℂ) ^ n * (Q ^ n) G x)
-      rw [hpow, Complex.ofReal_mul, Complex.ofReal_div, Complex.ofReal_pow, Complex.ofReal_natCast]
-      ring
-    rw [e]
-    exact h1
+  have hQ' : ∀ (F : lp (fun _ : Ω ↦ ℂ) 2) (f : Ω → ℝ), (∀ y, F y = (f y : ℂ)) →
+      ∀ y, Q F y = (R.gen f y : ℂ) := by
+    intro F f hf y
+    rw [hQ, gen_apply, Complex.ofReal_sum]
+    exact sum_congr rfl fun i _ ↦ by rw [hf, hf, Complex.ofReal_mul, Complex.ofReal_sub]
   have h3 : HasSum (fun n : ℕ ↦ ((t ^ n / (n ! : ℝ) * (R.gen ^ n) g x : ℝ) : ℂ))
       ((R.semi t g x : ℝ) : ℂ) := Complex.ofRealCLM.hasSum (hasSum_semi hb t x)
-  exact h2.unique h3
+  exact (hasSum_exp_apply hQ' t hg x).unique h3
 
 /-- **The generator on `ℓ²`.** -/
 theorem exists_generator {R : Rings Ω I} {R' : Rings Ω I'} (h : IsAdjoint (fun _ ↦ 1) R R' 0) :
